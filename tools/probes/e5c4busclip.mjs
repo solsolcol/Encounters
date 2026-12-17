@@ -16,10 +16,18 @@ const ENDS = (process.env.ENDS || 'B,C,D').split(','), STEP = +(process.env.STEP
    nothing); a pair nearer than NEAR metres (0.04) is written, with the moment and where. T0 and T1 (a mark of the ending's clock or
    seconds) bound the window read) */
 const PEOPLE = !!process.env.PEOPLE, NEAR = +(process.env.NEAR || 0.04), T0 = process.env.T0 || '', T1 = process.env.T1 || '';
+/* (17 Dec 2026, R113: "they walk too fast in an awkward and jerky manner"): PACE=1 also writes where every person drawn stands at
+   each moment and reads, a person at a time, how fast they go over the ground (m/s, from step to step), how fast that changes
+   (m/s a second: a jolt is a spike), and how fast they turn (degrees a second); FAST (1.9 m/s) is a walk too quick for these
+   people. SWAPJS=key=file.js serves the chapter's script from disk (filmshots.mjs's own) */
+const PACE = !!process.env.PACE, FAST = +(process.env.FAST || 1.9);
 const b = await chromium.launch(LAUNCH);
 for (const K of ENDS) {
   const ctx = await b.newContext({ viewport: { width: 1280, height: 800 } });
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+  p.on('console', m => { if (/^e5c4 ending/.test(m.text())) errs.push('WARN ' + m.text()); });
+  for (const [key, file] of (process.env.SWAPJS || '').split(',').filter(Boolean).map(q => q.split('=')))
+    await p.route(new RegExp('/assets/' + key + '\\.[0-9a-f]+\\.js$'), (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: fs.readFileSync(file) }));
   await p.goto(PAGE + '?ch=e5c4', { waitUntil: 'load', timeout: 300000 });
   await p.waitForFunction(() => !!window.__enc, null, { timeout: 900000 });
   await p.evaluate(() => document.getElementById('startBtn').click());
@@ -38,7 +46,7 @@ for (const K of ENDS) {
   if (!began) { console.log(K, 'the film never began'); await ctx.close(); continue; }
   const end = await p.evaluate((K) => window.__enc.stage.dbg.clocks.end()[K].end || 120, K);
   const win = await p.evaluate(([K, a, b, end]) => { const C = window.__enc.stage.dbg.clocks.end()[K], at = (v, d) => v === '' ? d : Number.isFinite(+v) ? +v : (C[v] != null ? C[v] : d); return [at(a, 0), at(b, end)]; }, [K, T0, T1, end]);
-  const row = await p.evaluate(async ({ end, STEP, R, PEOPLE, NEAR, win }) => {
+  const row = await p.evaluate(async ({ end, STEP, R, PEOPLE, NEAR, win, PACE }) => {
     const E = window.__enc, sc = E.scene, THREE = E.stage.dbg.THREE, cast = E.stage.dbg.cast;
     const parts = [];
     for (const nm of ['busstop', 'bin']) { const o = sc.getObjectByName(nm); if (!o) continue; o.updateWorldMatrix(true, true);
@@ -47,12 +55,13 @@ for (const K of ENDS) {
         const bb = m.geometry.boundingBox.clone().applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, m.matrixWorld));
         if (bb.max.y < 0.05 || bb.min.y > 1.7) return;
         parts.push({ o: nm, name: m.name || (m.material && m.material.name) || 'mesh', bb, inv }); }); }
-    const clips = [], q = new THREE.Vector3(), pairs = [], v = new THREE.Vector3();
+    const clips = [], q = new THREE.Vector3(), pairs = [], v = new THREE.Vector3(), track = [];
     const skinPts = (P) => { const out = []; if (!P.model) return out; P.model.updateMatrixWorld(true);
       P.model.traverse(o => { if (!o.isSkinnedMesh || !o.visible) return; const pos = o.geometry.attributes.position; o.skeleton && o.skeleton.update();
         for (let j = 0; j < pos.count; j += 60) { o.getVertexPosition(j, v); v.applyMatrix4(o.matrixWorld); if (v.y > 0.06) out.push(v.x, v.y, v.z); } }); return out; };
     for (let t = win[0]; t <= win[1]; t += STEP) {
       E.cine.seek(t);
+      if (PACE) for (const n in cast) { const P = cast[n]; if (!P || !P.group || !P.group.visible || P.hidden) continue; track.push([+t.toFixed(2), n, +P.group.position.x.toFixed(4), +P.group.position.z.toFixed(4), +P.group.rotation.y.toFixed(4)]); }
       if (PEOPLE) { const L = []; for (const n in cast) { const P = cast[n]; if (!P || !P.group || !P.group.visible || P.hidden || !P.ready) continue;
           const pts = skinPts(P); if (!pts.length) continue; let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
           for (let i = 0; i < pts.length; i += 3) { if (pts[i] < x0) x0 = pts[i]; if (pts[i] > x1) x1 = pts[i]; if (pts[i + 2] < z0) z0 = pts[i + 2]; if (pts[i + 2] > z1) z1 = pts[i + 2]; }
@@ -70,16 +79,27 @@ for (const K of ENDS) {
           const dx = Math.min(q.x - (pa.bb.min.x - R), (pa.bb.max.x + R) - q.x), dz = Math.min(q.z - (pa.bb.min.z - R), (pa.bb.max.z + R) - q.z);
           if (dx > 0 && dz > 0) clips.push({ t: +t.toFixed(2), who: n, part: pa.o + ':' + pa.name, deep: +Math.min(dx, dz).toFixed(3) }); } }
     }
-    return { parts: parts.length, clips, pairs };
-  }, { end, STEP, R, PEOPLE, NEAR, win });
+    return { parts: parts.length, clips, pairs, track };
+  }, { end, STEP, R, PEOPLE, NEAR, win, PACE });
   /* the moments grouped: a run of clips of one person on one part is one stretch */
   const runs = []; for (const c of row.clips) { const r = runs.find(x => x.who === c.who && x.part === c.part && c.t - x.t1 <= STEP * 1.5);
     if (r) { r.t1 = c.t; r.deep = Math.max(r.deep, c.deep); } else runs.push({ who: c.who, part: c.part, t0: c.t, t1: c.t, deep: c.deep }); }
   const pruns = []; for (const c of row.pairs || []) { const r = pruns.find(x => x.a === c.a && x.b === c.b && c.t - x.t1 <= STEP * 1.5);
     if (r) { r.t1 = c.t; if (c.d < r.d) { r.d = c.d; r.at = c.at; } } else pruns.push({ a: c.a, b: c.b, t0: c.t, t1: c.t, d: c.d, at: c.at }); }
-  const out = { end: K, length: end, window: win, parts: row.parts, clips: row.clips.length, runs, people: PEOPLE ? pruns : undefined, errs: errs.slice(0, 5) };
+  let pace;
+  if (PACE) { pace = {}; const by = {}; for (const [t, n, x, z, ry] of row.track) (by[n] = by[n] || []).push({ t, x, z, ry });
+    fs.writeFileSync(OUT + '/track-' + K + '.json', JSON.stringify(by));
+    for (const n in by) { const L = by[n]; let vmax = 0, vt = 0, amax = 0, at = 0, wmax = 0, wt = 0, fast = 0, pv = null, walked = 0;
+      for (let i = 1; i < L.length; i++) { const dt = L[i].t - L[i - 1].t; if (dt <= 0 || dt > STEP * 1.6) { pv = null; continue; }
+        const d = Math.hypot(L[i].x - L[i - 1].x, L[i].z - L[i - 1].z), vv = d / dt; walked += d;
+        if (vv > vmax) { vmax = vv; vt = L[i].t; } if (vv > FAST) fast += dt;
+        const w = Math.abs(Math.atan2(Math.sin(L[i].ry - L[i - 1].ry), Math.cos(L[i].ry - L[i - 1].ry))) / dt * 180 / Math.PI; if (w > wmax) { wmax = w; wt = L[i].t; }
+        if (pv != null) { const a = Math.abs(vv - pv) / dt; if (a > amax) { amax = a; at = L[i].t; } } pv = vv; }
+      pace[n] = { walked: +walked.toFixed(2), vmax: +vmax.toFixed(2), at: vt, fastSecs: +fast.toFixed(2), accMax: +amax.toFixed(2), accAt: at, turnMax: +wmax.toFixed(0), turnAt: wt }; } }
+  const out = { end: K, length: end, window: win, parts: row.parts, clips: row.clips.length, runs, people: PEOPLE ? pruns : undefined, pace, errs: errs.slice(0, 5) };
   fs.appendFileSync(OUT + '/out.jsonl', JSON.stringify(out) + '\n');
   console.log(K, 'parts', row.parts, 'clip samples', row.clips.length, JSON.stringify(runs)); if (PEOPLE) console.log(K, 'people nearer than', NEAR, JSON.stringify(pruns));
+  if (PACE) for (const n in pace) console.log(K, n, JSON.stringify(pace[n]));
   await ctx.close();
 }
 await Promise.race([b.close(), new Promise(r => setTimeout(r, 10000))]);

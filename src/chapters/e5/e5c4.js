@@ -9943,7 +9943,99 @@
       const d2 = P.acts[tk.take].getClip().duration;
       pose(P, rest, t, true, tk.take, tk.k, tk.t2 % d2);
     }
-    function ringF(t, T) { for (const n of RING.order) { const q = RING.at[n]; if (T) standTalkF(cast[n], q.x, q.z, q.ry, t + RING.order.indexOf(n) * 0.41, T, SAID.open, t); else standF(cast[n], q.x, q.z, q.ry, t + RING.order.indexOf(n) * 0.41); } }
+    /* ================================================================ WHO EACH ONE TALKS TO (R112, 17 Dec 2026, Chad: "In the
+       chapter intro cutscene, when the devotees talk one by one talking to each other, it will be better if the characters turn
+       slightly to face the person that they are talking about, then slightly turn back to face the camera when they are done
+       with their lines, but ease the speed so it looks more natural."). In the ring each one who speaks turns a little toward
+       the one the line is said to (RING_TO: Rose to Uncle Benny, Auntie Lily to Ryan, Desmond to Jason; 'me' is his eyes, the
+       camera): the body a share of the way (RTURN.body, never past RTURN.cap), turned about its own hips so nobody slides on the
+       spot; the head the rest of the way within a neck's reach (lookNow, the films' own look, laid after the pose and undone by
+       the next: v11.5). Eased in from just before the line (RTURN.lead) and back after it (RTURN.tail) to where each stood,
+       facing the ring's middle, which is his eyes; the head a little ahead of the body, as a person's is. Two turns of one
+       person close together glide from the one to the other with no return between (RTURN.glide). And where Jason says
+       "Auntie, Brother is here what.", the plan's own direction (its 8: "they all look at him", written and never built) is
+       built by the same turn: the ring, a little staggered, looks at him from Jason's "Brother" until Desmond gives in; Ryan
+       keeps to the trees, as the plan has him. A pure function of the film's clock (v6.4): a seek, a skip and a slow phone land
+       on one picture */
+    const RING_TO = { bn54o1: 'rose', rs54o1: 'benny', ly54o1: 'ryan', ry54o1: 'lily', ly54o2: 'me', js54o1: 'me', ml54o1: 'jason', js54o2: 'meiling',
+                      ds54o1: 'jason', js54o3: 'desmond', ly54o3: 'jason', js54o4: 'lily', ds54o2: 'me', ly54o4: 'ryan', ry54o2: 'lily' };
+    /* (the numbers: the body a share of the way, never past cap; the head the rest within reach (radians); each turn begins
+       `lead` s before the line and goes back `tail` s after it; no turn of the face faster than faceRate, nor of the body
+       than bodyRate, degrees a second at its quickest, and none quicker than its least seconds (minH, minB, minOut): measured
+       on build 120's first cut, a head swung from him to Ryan in a tenth of a second and the quickest turns ran at 160 to
+       210 degrees a second; "ease the speed so it looks more natural") */
+    const RTURN = { body: 0.4, cap: 0.55, reach: 0.6, lead: 0.45, tail: 0.4, glide: 0.7, look: 0.8, faceRate: 110, bodyRate: 50, minH: 1.0, minB: 1.1, minOut: 1.2,
+                    stag: [0, 0.25, 0.1, 0, 0.35, 0.05, 0.2, 0.3, 0.15] };
+    const rtEase = (x) => x * x * x * (x * (x * 6 - 15) + 10), rtD = (a) => Math.atan2(Math.sin(a), Math.cos(a)), rtDeg = 180 / Math.PI;
+    /* where a turn looks: his eyes, or a face in the ring */
+    const rtPt = (to) => to === 'me' ? [RING.me[0], EYE, RING.me[1]] : [RING.at[to].x, 1.55, RING.at[to].z];
+    /* a look's direction against where n stood (rel), the body's share of it, and where the face ends up (body and head) */
+    const rtRel = (n, yaw) => rtD(yaw - RING.at[n].ry);
+    const rtBody = (rel) => Math.max(-RTURN.cap, Math.min(RTURN.cap, rel * RTURN.body));
+    const rtFace = (rel) => { const b = rtBody(rel); return b + Math.max(-RTURN.reach, Math.min(RTURN.reach, rel - b)); };
+    /* each one's turns as keys { t, to } (to null: back to rest): each line an interval, the latest begun one ruling while it
+       runs; a return followed within RTURN.glide by a new turn is dropped. Made once a clock */
+    const RT_AIMS = new WeakMap();
+    function ringAims(T) {
+      if (RT_AIMS.has(T)) return RT_AIMS.get(T);
+      const I = {}; for (const n of RING.order) I[n] = [];
+      for (const key of SAID.open) { const to = RING_TO[key]; if (T[key] == null || !to || !LINES[key]) continue; const w = WHO_KEY[LINES[key][0]];
+        if (w && I[w]) I[w].push({ a: T[key] - RTURN.lead, b: T[key] + (SECS[key] || 2.5) + RTURN.tail, to }); }
+      if (T.js54o4 != null && T.ds54o2 != null) { const a = T.js54o4 + RTURN.look, b = T.ds54o2 + (SECS.ds54o2 || 2.5) + RTURN.tail;
+        RING.order.forEach((n, i) => { if (n !== 'ryan') I[n].push({ a: a + RTURN.stag[i], b: b + RTURN.stag[i] * 1.4, to: 'me' }); }); }
+      const A = {};
+      for (const n of RING.order) { const L = I[n], ts = [...new Set(L.flatMap(e => [e.a, e.b]))].sort((x, y) => x - y), K = [];
+        let cur = null;
+        for (const t of ts) { let best = null; for (const e of L) if (e.a <= t && t < e.b && (!best || e.a > best.a)) best = e;
+          const to = best ? best.to : null; if (to !== cur) { K.push({ t, to }); cur = to; } }
+        A[n] = K.filter((e, i) => !(e.to == null && K[i + 1] && K[i + 1].to != null && K[i + 1].t - e.t < RTURN.glide)); }
+      RT_AIMS.set(T, A); return A;
+    }
+    /* n's turn at the film's moment t: { body: the turn laid on the body, k: how far the head looks, tp: where }. What moves is
+       THE FACE'S OWN DIRECTION round where n stands (`face`, against where n stood: body and head together, never past the
+       neck's reach of the body), never the point looked at: a point moved on a straight line from him to Ryan passes in front
+       of Auntie Lily, and her head swung 58 degrees in a tenth of a second (build 120's first cut); its direction swept 139
+       degrees for a face that turns 92, and ran at 161 degrees a second (its second cut). Each turn's seconds come from how
+       far the face and the body go (faceRate, bodyRate), so a long turn is slower, never snappier */
+    function ringTurn(n, t, T) {
+      const K = ringAims(T)[n]; if (!K || !K.length || t < K[0].t) return null;
+      const q = RING.at[n]; let body = 0, k = 0, face = 0, dist = 2, y = 1.55;
+      for (let i = 0; i < K.length; i++) { const e = K[i]; if (t < e.t) break;
+        const x = Math.min(t, i + 1 < K.length ? K[i + 1].t : t) - e.t, look = k > 0.002;
+        if (e.to != null) { const g = rtPt(e.to), rel = rtRel(n, Math.atan2(g[0] - q.x, g[2] - q.z)), gd = Math.hypot(g[0] - q.x, g[2] - q.z);
+          const fT = rtFace(rel), bT = rtBody(rel), f0 = look ? face : 0;
+          const dH = Math.max(RTURN.minH, 1.875 * Math.abs(fT - f0) * rtDeg / RTURN.faceRate), dB = Math.max(RTURN.minB, 1.875 * Math.abs(bT - body) * rtDeg / RTURN.bodyRate);
+          const uH = c01(x / dH), uP = rtEase(uH);
+          if (look) { face = lp(face, fT, uP); dist = lp(dist, gd, uP); y = lp(y, g[1], uP); } else { face = fT; dist = gd; y = g[1]; }
+          body = lp(body, bT, rtEase(c01(x / dB))); k = lp(k, 1, uH); }
+        else { const dH = Math.max(RTURN.minOut, 1.875 * Math.abs(face) * k * rtDeg / RTURN.faceRate), dB = Math.max(RTURN.minOut, 1.875 * Math.abs(body) * rtDeg / RTURN.bodyRate);
+          body = lp(body, 0, rtEase(c01(x / dB))); k = lp(k, 0, c01(x / dH)); } }
+      const a = q.ry + face;
+      return { body, k, tp: [q.x + Math.sin(a) * dist, y, q.z + Math.cos(a) * dist] };
+    }
+    /* the body turned by dB about its own hips, not the spot it was put on (a take holds the hips off it) */
+    const _rtA = new THREE.Vector3(), _rtB = new THREE.Vector3(), _rtQ = new THREE.Quaternion();
+    /* THE HEAD TURNS, IT DOES NOT NOD: the look's point is set at the height the face already looks along (its take's own
+       nod kept), so the head only turns. Aimed at a face's height, it lifted Auntie Lily's chin to the sky as she turned to
+       Ryan (build 120's first cut): her talking take looks down as she speaks, and the look brought it level and past */
+    function lookLevel(P, tp, k) {
+      if (!P.head || !P.headRest) return;
+      P.group.updateWorldMatrix(true, true); P.head.getWorldPosition(_rtA); P.head.getWorldQuaternion(_rtQ);
+      _rtB.set(0, 0, 1).applyQuaternion(P.headRest).applyQuaternion(_rtQ);
+      const dh = Math.hypot(tp[0] - _rtA.x, tp[2] - _rtA.z), fh = Math.max(1e-3, Math.hypot(_rtB.x, _rtB.z));
+      lookNow(P, [tp[0], _rtA.y + _rtB.y / fh * dh, tp[2]], k, RTURN.reach, 0);
+    }
+    function pivotHips(P, ry, dB) {
+      if (!P.hips) return; const g = P.group;
+      g.rotation.y = ry; P.hips.getWorldPosition(_rtA);
+      g.rotation.y = ry + dB; P.hips.getWorldPosition(_rtB);
+      g.position.x += _rtA.x - _rtB.x; g.position.z += _rtA.z - _rtB.z; g.updateWorldMatrix(true, true);
+    }
+    function ringF(t, T) { for (const n of RING.order) { const q = RING.at[n];
+        if (T) { const P = cast[n], tw = ringTurn(n, t, T), dB = tw ? tw.body : 0;
+          standTalkF(P, q.x, q.z, q.ry + dB, t + RING.order.indexOf(n) * 0.41, T, SAID.open, t);
+          if (tw && P && P.ready) { if (Math.abs(dB) > 1e-4) pivotHips(P, q.ry, dB); if (tw.k > 0.002 && tw.tp) lookLevel(P, tw.tp, tw.k); } }
+        else standF(cast[n], q.x, q.z, q.ry, t + RING.order.indexOf(n) * 0.41); } }
     function picOpen(T) {
       const eye = [RING.me[0], EYE, RING.me[1]], mid = [RING.c[0], 1.45, RING.c[1]];
       const keys = [keyAt(0, 'ring', eye, mid, { cut: true, fp: 66, fd: 56 })];
@@ -10272,7 +10364,10 @@
       /* (M9, the taste gate's rows 9 and 13: Jason, Benny, Rose and Mei Ling smile in their resting faces, and the ring's middle
          places face his eyes: Benny stood half the frame across, beaming up into the tree, in "the ring" (endB93 08). The four
          who smile take the ring's two ends, the four whose faces are still its middle) */
-      const order = ['meiling', 'jason', 'lily', 'ravi', 'desmond', 'mala', 'rose', 'benny'];
+      /* (R113: the order since build 120. The ring now stands on one side, from the wide shot's middle (the village side, 0
+         degrees: "the ring", the film's own shot toward p0) round to the west; the three nearest that shot's middle and the one
+         at its edge are the four whose faces are still, the four who smile at the far west end, out of it) */
+      const order = ['lily', 'ravi', 'desmond', 'mala', 'meiling', 'benny', 'rose', 'jason'];
       /* (R55, 15 Dec 2026, his picture: Auntie Rose's place in the ring was behind the bus shelter's perforated back panel and
          she was seen through it, half there. NOBODY STANDS IN THE SHELTER OR BEHIND IT: its whole footprint, and the space
          behind its back panel a person can be seen through, is kept clear; a place in it is moved past the shelter's nearer
@@ -10294,14 +10389,22 @@
       /* a way from a to b that never crosses the shelter or the bin: straight if it can, else along the footway round the shelter's
          end (and past the bin) and out to the place */
       const segBlocked = (p, q) => { for (let i = 0; i <= 24; i++) { const u = i / 24, [lx, lz] = toL(lp(p[0], q[0], u), lp(p[1], q[1], u)); if (blocked(lx, lz, 0.35)) return true; } return false; };
-      /* (walked by the morning's walkPathF, c_ymorning.js: one way of several legs, eased at its ends, a corner a turn) */
+      /* (walked until build 119 by the morning's walkPathF, c_ymorning.js; since R113 the eight walk ways of their own (bWalks)
+         and segBlocked is the net under them: a way of theirs that meets the shelter or the bin is said in the console) */
       const route = (a, b) => { if (!segBlocked(a, b)) return [a, b]; const [blx] = toL(b[0], b[1]), sg = blx < 0 ? -1 : 1;
         const w1 = toW(sg * 2.75, lzF), out = [a, w1]; if (segBlocked(w1, b)) out.push(toW(sg * Math.max(2.75, Math.abs(bLx) + 0.95), lzF)); out.push(b); return out; };
-      order.forEach((n, i) => { const ang = (-105 + 210 * i / (order.length - 1)) * Math.PI / 180, r = 2.5 + (i % 2) * 0.35, ca = Math.cos(ang), sa = Math.sin(ang);
+      /* (R113, 17 Dec 2026, Chad: "For option2 cutscene, when all the devotees walk to under the tree to look up, they walk too fast
+         in an awkward and jerky manner, and some of them clip into each other or into the bus stop. Make it more natural and avoid
+         clipping." Measured on build 119 (tools/probes/e5c4busclip.mjs PACE=1 PEOPLE=1): the shelter and the bin take the ring's
+         whole right side, the places at -105 to -15 degrees; clearOfShelter moved three of them onto one spot past the bin, Jason
+         and Mei Ling standing inside each other to the film's end, and Ravi's to 0.7 m from Ryan. THE RING STANDS WHERE THERE IS
+         ROOM: from -2 to 117 degrees, 17 apart, in two rows (2.55 m and 3.0 m from its middle), each place about 0.93 m from the
+         next; clearOfShelter kept as the net under it) */
+      order.forEach((n, i) => { const ang = (-2 + 17 * i) * Math.PI / 180, r = 2.55 + (i % 2) * 0.45, ca = Math.cos(ang), sa = Math.sin(ang);
         const dx = (v[0] * ca - v[1] * sa) / vl, dz = (v[0] * sa + v[1] * ca) / vl, [x, z] = clearOfShelter(C[0] + dx * r, C[1] + dz * r);
         ring[n] = { x, z, ry: Math.atan2(C[0] - x, C[1] - z) }; });
       const tipOrder = ['rose', 'meiling', 'jason', 'benny', 'lily', 'desmond', 'ravi', 'mala'];
-      return { p0, c, p2, C, others, ring, tipOrder, route };
+      return { p0, c, p2, C, others, ring, tipOrder, route, segBlocked };
     })();
     /* (build 112: his walk round Ryan begun as he says "Everybody stop. Stay where you are." and ended where it always ended, at a
        walker's own pace along the curve by its LENGTH: one smooth curve of the curve's own parameter over 4.6 s had reached 4.7 m/s
@@ -10315,6 +10418,81 @@
     function bGoP(T) { return walkProf(WLK.ft, T.zv54B1 + 0.6, T.go + 4.6); }
     function bGoEye(T) { const P = bGoP(T), k = bArcK(P.u), u = 1 - k, x = u * u * BST.p0[0] + 2 * u * k * BST.c[0] + k * k * BST.p2[0], z = u * u * BST.p0[1] + 2 * u * k * BST.c[1] + k * k * BST.p2[1];
       const [bx, by] = wkBob(P.u * BLEN[BLEN.length - 1], P.v); return [x + bx * 0.6, EYE + by, z + bx * 0.8]; }
+    /* ================================================================ THE EIGHT COME TO THE RING (R113, 17 Dec 2026: "they walk
+       too fast in an awkward and jerky manner, and some of them clip into each other or into the bus stop"). Measured on build 119:
+       each of the eight was eased from its place in the line to the ring by one smooth curve over a fixed time, 9 to 18 m in 6 to
+       12 s, so they ran through 2.3 to 4.3 m/s, turned at the corners of their ways at up to 800 degrees a second, and walked
+       through one another where their ways crossed. NOW EACH ONE WALKS: a way of its own (B_WAY: out of the line past whoever
+       still stands in front, down the road on the side its place is on, in to its place from outside the ring, never across it),
+       its corners rounded (bRound), at a walker's pace (B_WAY's v: 1.3 to 1.4 m/s), getting up to it and slowing to a stop as a
+       person does (goneBy), its own walk at its own beat (gaitF), turning into the way and, at the ring, round to its middle at
+       a person's rate. WHO GOES WHEN: the line peels off from its front, the left file straight down to the ring's near side, the
+       four who smile across to the west side behind them and down it, out of the breath's close shot all the way (M9: Jason's
+       resting face smiles, endB93 04, and he once walked in behind Ryan through the breath), Rose in time for her line, Mei Ling
+       and Jason for theirs; and each start held back by fifths of a second until that one's way keeps 0.8 m from everybody,
+       walking or standing, all the way (bWalks).
+       A pure function of the film's clock (v6.4): the ways and the starts are worked out once for the clock */
+    const B_ORDER = ['desmond', 'rose', 'ravi', 'mala', 'jason', 'benny', 'meiling', 'lily'];
+    /* each one's way: `s` steps from its place in the line, `d` from its place in the ring (world metres: the road runs along -z
+       here), `v` its walking speed, `base` its first moment, `by` the moment it must stand by (for its line) */
+    const B_WAY = {
+      desmond: { s: [[-0.65, -6.39]], d: [], v: 1.3, base: (T) => T.go + 0.07 },
+      rose: { s: [[-0.91, -0.80], [-0.91, -5.50]], d: [[-0.86, 4.65], [-1.21, 0.95]], v: 1.4, base: (T) => T.go + 0.07, by: (T) => T.ring + 0.45 },
+      ravi: { s: [[-0.26, -6.82]], d: [], v: 1.3, base: (T) => T.go + 0.67 },
+      mala: { s: [[-0.35, -3.96]], d: [[0.65, 2.97]], v: 1.3, base: (T) => T.go + 1.27 },
+      jason: { s: [[-1.05, -1.94]], d: [[-0.20, 7.04], [-1.10, 3.04], [-1.25, 0.84]], v: 1.35, base: (T) => T.go + 1.67, by: (T) => T.js54B1 - 0.4 },
+      benny: { s: [[-0.76, -2.70]], d: [[0.12, 5.69], [-0.88, 2.09]], v: 1.3, base: (T) => T.go + 2.27 },
+      meiling: { s: [[-0.74, -2.65]], d: [[-0.29, 4.89], [-1.24, 0.94]], v: 1.35, base: (T) => T.go + 2.87, by: (T) => T.ml54B1 - 0.4 },
+      lily: { s: [[-0.40, -5.61]], d: [[0.10, 2.64]], v: 1.3, base: (T) => T.go + 3.47 }
+    };
+    const B_MIN = 0.8, B_UP = 0.8, B_DOWN = 1.0;
+    /* a way's corners rounded (each a curve of up to 0.9 m either side of it), with its length so far at each point */
+    function bRound(pts) {
+      const P = [pts[0]];
+      for (let i = 1; i < pts.length - 1; i++) { const a = pts[i - 1], b = pts[i], c = pts[i + 1], la = Math.hypot(a[0] - b[0], a[1] - b[1]), lc = Math.hypot(c[0] - b[0], c[1] - b[1]);
+        const r = Math.min(0.9, la * 0.45, lc * 0.45), p = [b[0] + (a[0] - b[0]) * r / la, b[1] + (a[1] - b[1]) * r / la], q = [b[0] + (c[0] - b[0]) * r / lc, b[1] + (c[1] - b[1]) * r / lc];
+        for (let k = 0; k <= 8; k++) { const u = k / 8, w = 1 - u; P.push([w * w * p[0] + 2 * w * u * b[0] + u * u * q[0], w * w * p[1] + 2 * w * u * b[1] + u * u * q[1]]); } }
+      P.push(pts[pts.length - 1]);
+      const L = [0]; for (let i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
+      return { P, L };
+    }
+    function bPt(w, d) { const { P, L } = w.path; d = Math.max(0, Math.min(w.L, d)); let i = 1; while (i < P.length - 1 && L[i] < d) i++;
+      const u = (d - L[i - 1]) / Math.max(1e-6, L[i] - L[i - 1]); return [lp(P[i - 1][0], P[i][0], u), lp(P[i - 1][1], P[i][1], u)]; }
+    /* the way's heading at d, read over half a metre of it */
+    function bHead(w, d) { const a = bPt(w, Math.max(0, Math.min(w.L - 0.5, d - 0.25))), b = bPt(w, Math.max(0.5, Math.min(w.L, d + 0.25))); return Math.atan2(b[0] - a[0], b[1] - a[1]); }
+    const bTc = (w) => Math.max(B_UP + B_DOWN, (w.L - w.v * B_UP / 2 - w.v * B_DOWN / 2) / w.v + B_UP + B_DOWN);
+    const bAt = (w, t) => bPt(w, goneBy(t - w.t0, w.v, B_UP, w.L, B_DOWN));
+    const BW_CACHE = new WeakMap();
+    function bWalks(T) {
+      if (BW_CACHE.has(T)) return BW_CACHE.get(T);
+      const others = BST.others, stand = {}, done = [], W = {}, tEnd = T.walk != null ? T.walk : T.ring + 12;
+      others.forEach((n, i) => { const q0 = lineSpot(i, others.length, STATION.turn.line.s, STATION.turn.line.dir), [x, z] = roadPos(q0.s, q0.d); stand[n] = { S: [x, z], ry0: q0.ry, i }; });
+      for (const n of B_ORDER) { const R = B_WAY[n], st = stand[n], q = BST.ring[n]; if (!R || !st || !q) continue;
+        const S = st.S, D = [q.x, q.z], pts = [S].concat(R.s.map(o => [S[0] + o[0], S[1] + o[1]]), R.d.map(o => [D[0] + o[0], D[1] + o[1]]), [D]), path = bRound(pts);
+        for (let k = 1; k < path.P.length; k++) if (BST.segBlocked(path.P[k - 1], path.P[k])) { console.warn('e5c4 ending B: ' + n + "'s way meets the bus stop"); break; }
+        let best = null;
+        for (let k = 0; k <= 40; k++) { const w = { n, path, L: path.L[path.L.length - 1], v: R.v, t0: R.base(T) + 0.2 * k, ry0: st.ry0, ryEnd: q.ry, i: st.i }; let worst = 9;
+          for (let t = 0; t < tEnd; t += 0.1) { const p = bAt(w, t);
+            for (const o of done) { const g = bAt(o, t), dd = Math.hypot(p[0] - g[0], p[1] - g[1]); if (dd < worst) worst = dd; }
+            for (const m of others) if (m !== n && !W[m] && stand[m]) { const g = stand[m].S, dd = Math.hypot(p[0] - g[0], p[1] - g[1]); if (dd < worst) worst = dd; } }
+          if (!best || worst > best.worst) best = { w, worst }; if (worst >= B_MIN) break; }
+        const w = best.w; w.arrive = w.t0 + bTc(w); done.push(w); W[n] = w;
+        if (best.worst < B_MIN) console.warn('e5c4 ending B: ' + n + ' comes within ' + best.worst.toFixed(2) + ' m of another');
+        if (R.by && w.arrive > R.by(T)) console.warn('e5c4 ending B: ' + n + ' stands at ' + w.arrive.toFixed(1) + ' s, after ' + R.by(T).toFixed(1) + ' s'); }
+      BW_CACHE.set(T, W); return W;
+    }
+    /* one of the eight at the film's moment t on its way (w): standing in the line before it, walking it, then turned to the ring */
+    function bWalkF(P, n, w, t) {
+      if (!P) return;
+      const tau = t - w.t0, Tc = bTc(w), d = goneBy(tau, w.v, B_UP, w.L, B_DOWN), [x, z] = bPt(w, d), hd = bHead(w, d);
+      const in0 = bHead(w, 0.3), tIn = Math.max(0.7, 1.875 * Math.abs(angTo(w.ry0, in0)) * 180 / Math.PI / 150), hEnd = bHead(w, w.L), tOut = Math.max(0.8, 1.875 * Math.abs(angTo(hEnd, w.ryEnd)) * 180 / Math.PI / 120);
+      let ry;
+      if (tau <= 0) ry = w.ry0;
+      else if (tau < Tc - 0.3) ry = w.ry0 + angTo(w.ry0, hd) * smo(c01(tau / tIn));
+      else ry = hd + angTo(hd, w.ryEnd) * smo(c01((tau - Tc + 0.3) / tOut));
+      const mv = tau <= 0 || tau >= Tc ? 0 : Math.min(smo(c01(tau / 0.5)), smo(c01((Tc - tau) / 0.6)));
+      gaitF(P, n, x, z, ry, d, mv, false, t, w.i * 0.29);
+    }
     const ryanFace = () => { const P = cast.ryan; if (P && P.ready && P.head && P.group.visible) { P.group.updateWorldMatrix(true, true); P.head.getWorldPosition(_fvB); return [_fvB.x, _fvB.y + 0.04, _fvB.z]; } const R = TURNAT.ryan; return [R.x, 1.55, R.z]; };
     const _fvB = new THREE.Vector3(), _fvC = new THREE.Vector3();
     const crownPt = () => [CROWN[0].x, CROWN[0].y, CROWN[0].z];
@@ -10355,15 +10533,11 @@
         const P = cast.ryan; standF(P, R.x, R.z, R.ry, t);
         if (P && P.ready) { const e = smo(c01((t - T.blow - 0.35) / 0.9)), cp = crownPt(); camera.getWorldPosition(_fvC);
           lookNow(P, [lp(cp[0], _fvC.x, e), lp(cp[1], _fvC.y, e), lp(cp[2], _fvC.z, e)], 1, 0.95, 0); }
-        /* the eight: from where they stood by the lamp, back along the path to the ring, slowly; then their faces tip up */
-        BST.others.forEach((n, i) => { const q0 = lineSpot(i, BST.others.length, STATION.turn.line.s, STATION.turn.line.dir), a = roadPos(q0.s, q0.d), q = BST.ring[n];
-          /* (M9, the taste gate's row 9: Jason's body smiles in its resting face, and walking in behind Ryan he grinned through
-             the breath's close shot (endB93 04). He, Benny and Mei Ling (no line in this ending, and smiling too) keep their
-             places behind his eyes until the breath is given, then come to the ring last; Rose, who speaks at the ring, comes
-             with the rest) */
-          const late = n === 'jason' ? 0 : n === 'benny' ? 1 : n === 'meiling' ? 2 : -1;
-          walkPathF(cast[n], BST.route(a, [q.x, q.z]), late >= 0 ? T.blow + 1.4 + 0.4 * late : T.go + 1.4 + 0.33 * i, late >= 0 ? T.ring + 1.4 + 0.4 * late : T.ring - 0.6 + 0.12 * i, t, q.ry, q0.ry);
-          const j = BST.tipOrder.indexOf(n), tip = T.ring + 0.6 + 0.55 * j;
+        /* the eight: from where they stood by the lamp, back along the path to the ring, at a walker's pace (bWalks: R113); then
+           their faces tip up, each once it stands there */
+        const BW = bWalks(T);
+        BST.others.forEach((n) => { const w = BW[n]; if (!w) return; bWalkF(cast[n], n, w, t);
+          const j = BST.tipOrder.indexOf(n), tip = Math.max(T.ring + 0.6 + 0.55 * j, w.arrive + 0.5);
           if (cast[n] && cast[n].ready && t > tip) lookNow(cast[n], crownPt(), smo(c01((t - tip) / 0.8)), 0.95, 0); });
       }, (t) => {
         hairFilm(t < T.walk, c01((t - T.blow - 0.3) / 0.6), t);
