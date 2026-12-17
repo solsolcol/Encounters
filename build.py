@@ -1102,6 +1102,8 @@ ASSETS = {
     # e5c4 (props): the road's bank (his R108)
     'w54bush':      ('assets/w54bush.glb', True, False),     # the bank's own bush (NEW, 17 Dec 2026): a wild simpoh air, this island's roadside shrub; a checked reference picture, Meshy's image-to-3D and its remesh at 4,000, crossed with its own crown turned 90 degrees (tools/treecross.mjs: a generator given one side view makes a fan), 7,628 triangles, unit height (masters/v32.0/props/make.sh)
     # <<< e5c4 keys: the rows end <<<
+    # >>> e5c5 keys: written by masters/v33.0/keys.py from its table (edit the table, not these rows) >>>
+    # <<< e5c5 keys: the rows end <<<
     'e4buddha':     ('assets/e4buddha.glb', True, False),     # e4c1 v24.14: Chad's seated Buddha — "Yoga - Buddha" by T.Koeniger (Sketchfab, CC-BY-4.0), 0.32 m, 112k -> 50k triangles, base colour JPEG 2048 (tools/prepstatic.mjs), on the altar's top tier
     # e3c2 v19.6: the evening chant's crowd is Chad's congregation — his four
     # in white (two women, two men), Mixamo's Praying and Kneeling Idle applied
@@ -1301,6 +1303,8 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            'w54stalla', 'w54stallb', 'w54hawkname', 'w54poster', 'w54view', 'w54carfar', 'w54suvfar', 'w54pocong',
            'w54sky', 'w54tree', 'w54treefar', 'w54bush',
            # <<< e5c4 keys <<<
+           # >>> e5c5 keys (masters/v33.0/keys.py) >>>
+           # <<< e5c5 keys <<<
            }   # v16.6: episode 3's too — the single-file build carries episode 1 alone (and v24.0: episode 4's)
 HOSTED_ONLY |= E2_ONLY
 

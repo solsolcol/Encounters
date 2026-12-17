@@ -1,0 +1,62 @@
+    /* ================================================================ THE CHAPTER'S SHARED CAST (masters/v33.0/parts/c_cast.js)
+         cast.cheryl  CHERYL, his friend on the trip (the plan's 7): made here end to end his way (a reference in his A pose,
+                      measured; Meshy's model with no pose setting; rigged at Meshy with NO finger bones; Meshy's own takes on
+                      her own rig, played as they come; no code pass on her hands, `P.ht = null`): in the taxi, at the desk,
+                      at her door, in her room, in every ending. Her story's importance gives her the full body within 2.2 m
+                      (v26.5: `skins`, landed with her prep: M3)
+       The night clerk and the taxi driver are bodies the game already has (the plan's 7), each counted and declared at M3
+       (CP3.4). Nobody is a block figure: a body is not drawn at all until its model has landed (v21.16). */
+
+    /* ---------------------------------------------------------------- THE COPIED LAWS THE PEOPLE'S MACHINERY READS
+       (episode 5 chapter 1's, as it stands: assemble.py pins its sha1): Grandmaster Pho's posture numbers and looks (he is
+       not in this chapter; the machinery names them), chapter 3's numbers for a body seated cross-legged */
+//@@COPY 5075-6852 :: /* R43 (Chad, 18 Nov 2026: "There are also some skin colour bits on the back of his robe that can be easily seen
+
+    /* ---------------------------------------------------------------- A BODY'S ELBOW LIFT (episode 5 chapter 1's R104, copied
+       with the people: laid only on a body given `P.lift5`: nobody here) */
+//@@COPY 6991-7020 :: const _lfA = new THREE.Vector3(), _lfB = new THREE.Vector3()
+
+    /* ---------------------------------------------------------------- THE CAST */
+    const cast = {};
+    const at0 = (p, k) => (STATION[p] && STATION[p][k]) || null;
+    /* HER TAKES, Meshy's own on her own rig (masters/v33.0/people/takes.sh; the plan's 7), measured before they are cast
+       (M3, CP3.3). Until her file lands nothing is drawn and no take is asked for */
+    const TAKES = {
+      cheryl: { rest: 'Idle_3', walk: 'Walking', talk: 'Talk_with_Hands_Open' }
+    };
+    function castOne(name, key, st) {
+      const S0 = st || { x: 0, z: 0, ry: 0 }, T = TAKES[name];
+      const P = mkPerson(key, S0.x, S0.z, S0.ry, { y: 0, take: T.rest, talk: T.talk, blobW: 0.7, blobD: 0.5,
+        headDamp: { [T.talk]: [0.5] }, hdBones: ['Spine', 'neck', 'Head'], pace: true });
+      P.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 };
+      P.ht = null;                                                 // (R45 to R55 of e5c1: no code pass on a hand made here)
+      P.stillTalk = true;
+      P.hidden = !st; P.group.visible = false;
+      return P;
+    }
+    cast.cheryl = castOne('cheryl', 'p55cheryl', at0('hers', 'cheryl'));
+
+    /* ================================================================ THE WORLD'S PHASES (the hooks: c_play.js book() and
+       applyPhase() call worldPhase, d_play.js's frame calls worldFrame, its reset worldReset). Each person at the station of
+       the phase (null: not in the place) */
+    let worldAt = null;
+    function standAt(P, st) {
+      if (!P) return;
+      if (!st) { P.hidden = true; P.group.visible = false; return; }
+      P.hidden = false;
+      put(P, st.x, st.z, st.ry, st.y != null ? st.y : 0);
+      if (P.ready) P.group.visible = true;
+    }
+    function worldPhase(p, place = true) {
+      const st = STATION[p] || STATION.room; worldAt = p;
+      standAt(cast.cheryl, st.cheryl || null);
+      if (place && st.at) { yaw.position.set(st.at.x, EYE, st.at.z); yaw.rotation.y = st.at.ry; pitch.rotation.x = -0.05; }
+    }
+    function worldFrame(wdt, st) {
+      peopleTick(wdt, st !== 'cine');
+      if (st !== 'cine') { peopleLevels(); lodTick(); }
+    }
+    function worldReset() { worldAt = null; worldRest(); worldPhase('room', false); }
+    /* ready only once every model is unpacked and every body that has landed is set up: all of it under the curtain
+       (episode 4 chapter 4's R51; v14.15) */
+    function worldReady() { return parsePend === 0 && people.every(P => P.ready || !have(P.key)); }

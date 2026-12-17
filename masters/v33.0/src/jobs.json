@@ -4,6 +4,9 @@
   "expires_at": 1797802479583,
   "image": "masters/v33.0/src/people/refs/cheryl-a2w.png",
   "image_to_3d": "01a285ec-20d0-740f-bc91-3dfc4cf4f9b7",
+  "remesh": {
+   "40000": "01a28611-bbc6-76a9-8012-b6220833c85d"
+  },
   "rig": "01a285ef-4136-768c-95d4-3caebc7164b3",
   "rig_credits": 5,
   "rig_settings": {
@@ -39,12 +42,64 @@
    "pre": 30445836
   },
   "takes": {
+   "phone": {
+    "actions": [
+     312
+    ],
+    "credits": 3,
+    "size": 75387772,
+    "task": "01a2860a-4bdd-731e-aeba-f2e871fa6a5f"
+   },
+   "react": {
+    "actions": [
+     543,
+     562,
+     519,
+     367,
+     344,
+     31
+    ],
+    "credits": 18,
+    "size": 75733020,
+    "task": "01a28600-72b8-7560-a0cd-5f84cca91d36"
+   },
+   "sit": {
+    "actions": [
+     32,
+     363
+    ],
+    "credits": 6,
+    "size": 75270380,
+    "task": "01a28607-7603-722d-94bd-448bade67a1c"
+   },
+   "stand": {
+    "actions": [
+     0,
+     11,
+     12,
+     243,
+     249
+    ],
+    "task": "01a285f3-405b-741b-8905-700e0d0ac9b3"
+   },
+   "talk": {
+    "actions": [
+     47,
+     313,
+     309
+    ],
+    "credits": 9,
+    "size": 75335956,
+    "task": "01a285fd-27f5-7077-9509-4802d75f5195"
+   },
    "walk": {
     "actions": [
      1,
      115,
      30
     ],
+    "credits": 9,
+    "size": 75229560,
     "task": "01a285f0-e292-7751-9f33-ad682b59f5a6"
    }
   }

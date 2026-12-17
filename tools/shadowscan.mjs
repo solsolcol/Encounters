@@ -12,6 +12,7 @@ const ALLOWED = new Set([
   'e5c4.js:L1',      // a leg's length inside the arm solver (its own block): never meant the road's lane
   'e5c4.js:THREE',   // a loader's own parameter, handed THREE by its caller
   'e5c4.js:P3',      // the copied film machinery's spline point, beside the films' place helper P3 (each in its own scope)
+  'e5c5.js:THREE',   // a loader's own parameter, handed THREE by its caller (the people machinery copied from chapter 1, as e5c4's)
 ]);
 const files = process.argv.slice(2).length ? process.argv.slice(2) : (function walk(d) { return readdirSync(d).flatMap(f => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : p.endsWith('.js') ? [p] : []; }); })('src/chapters');
 const CAPS = /^[A-Z][A-Z0-9_]+$/;

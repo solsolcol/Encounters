@@ -1,0 +1,249 @@
+/* Episode 5 · Chapter 5 · "The Mirror That Wouldn't Stop Banging"
+   ---------------------------------------------------------------------------
+   THE LAST CHAPTER OF CASE FILE 5, "The Signal And The Translator", AND OF SEASON 1: S1·20, case eight. A trip to Thailand
+   with a friend; the hotel gives them two rooms side by side; in his room, banging inside the wall, near the mirror; her
+   knock ("Are you pranking me? Were you knocking on my door?"); in her room, one side of her mirror shaking with neither of
+   them near it; the familiar feeling; a connection that takes his body while he can still see and hear; an exchange,
+   words in his mouth that are not his, then a pause, then an answer again; the quiet; one strong instinct: change the
+   room. "Not every encounter needs to be fought."
+
+   THIS FILE IS GENERATED (masters/v33.0/assemble.py, from masters/v33.0/parts/*.js and the script,
+   masters/v33.0/script/lines.json): edit the parts and the script and assemble again, never this file.
+   docs/V33.0-E5C5-PLAN.md is the design (its 0 Chad's words, the contract; its 4 the creative direction; its 5 the
+   storytelling direction; its 8 the story beat by beat and every line; its 9 THE NIGHT, the game; its 10 the decision;
+   its 11 the four endings; its 12 the lesson card; its 13 the films; its 14 the sound); docs/V33.0-E5C5-BUILD.md is where
+   the build stands (read it first).
+
+   CHAD'S DIRECTION (17 Dec 2026, the plan's R3 and R6): "Build all as written", shown to him once, whole; the night
+   played as a horror drama in the style of Until Dawn: choices with a moth, quick moments, DON'T MOVE, HOLD YOUR BREATH,
+   glimpses; no game over.
+
+   THE THREE LAWS (the plan's 4.2; every scene, shot, sound and rule of play obeys them):
+     1 NOTHING IS FOUGHT. There is no way to fight anywhere in the chapter; the hardest thing asked of the player is to
+       hold still. What is in the wall is the being of that room, with its own reason for being there, never an enemy.
+     2 EVERYTHING COMES IN PAIRS. Two rooms, two mirrors back to back, two friends; a blow and its answer; a word and a
+       pause.
+     3 THE EXCHANGE IS THE TOP. Every scene leads to the few minutes his mouth speaks for something else, and every
+       ending is about what that cost the one beside him.
+
+   FAIRNESS (the standing rule: no practice and no practitioner is ever the villain; nor a person of the place): the clerk
+   is kind and asks no question; Cheryl is never mocked, and no ending blames her; the hotel is a kind of place, never a
+   real one named; the belief about mirrors is popular belief, said by Cheryl if at all (docs/research/V33.0-BANGKOK.md).
+   WHAT COMES THROUGH HIM is the Thevada's voice in his own mouth, in no language, never captioned (its words are not his
+   to tell). Grandmaster Pho is not in this chapter.
+
+   EVERY ENDING STOPS THAT NIGHT OR THE NEXT MORNING: nothing of the next season is shown. */
+
+(() => {
+  'use strict';
+
+  let S = null;
+
+  /* ---------------------------------------------------- the light (painted, never a lamp added on screen: v15.1)
+     The looks of the plan's 4.4, each the sky, the fog and the three global lights; the places' own light is painted
+     (b_world.js: the lamps' pools, the wall lamps, the street's signs). A HOTEL AT NIGHT: warm lamps and dark wood; the
+     city's light through the glass; the exchange's white is an effect at the edges of his sight, never a light here */
+  const sky = (o) => Object.assign({ stars: 0, moon: 0, sun: 0, clouds: 0 }, o);
+  /* HIS ROOM, 914, with its main light on: warm and even, the city's blue through the sheer */
+  const ROOM = sky({
+    stops: [[0.00, '#1e2230'], [0.46, '#262838'], [0.50, '#3e3648'], [0.53, '#342f44'], [0.60, '#22253a'], [0.80, '#151a2e'], [1.00, '#0e1224']],
+    bg: 0x10131f, fog: [0x14141c, 0.006],
+    hemi: [0xffe2c0, 0x3a2e28, 0.66], key: [0xffd2a0, 0.56, 1.6, 2.2, -0.8], fill: [0x8088a8, 0.2],
+    vmHemi: [0xffe2c0, 0x3a2e28, 0.66], vmKey: [0xffd2a0, 0.5] });
+  /* A ROOM ON ITS LAMPS (the main light off: his after the order, hers as he follows her in): the bedside lamps' warm pools,
+     the rest of the room falling into the city's blue */
+  const LAMPS = sky({
+    stops: [[0.00, '#1a1e2c'], [0.46, '#20222f'], [0.50, '#30293a'], [0.53, '#2a2536'], [0.60, '#1c1f30'], [0.80, '#121626'], [1.00, '#0c0f1e']],
+    bg: 0x0c0e16, fog: [0x101016, 0.008],
+    hemi: [0xffc890, 0x221a16, 0.36], key: [0xffb878, 0.3, 2.4, 1.4, -1.4], fill: [0x5a6688, 0.12],
+    vmHemi: [0xffc890, 0x221a16, 0.36], vmKey: [0xffb878, 0.28] });
+  /* THE NINTH FLOOR'S CORRIDOR: wall lamps in a row, warm on dark wood and the red-and-gold carpet */
+  const HALL = sky({
+    stops: [[0.00, '#1e2230'], [0.50, '#262a38'], [1.00, '#0e1224']],
+    bg: 0x100e0e, fog: [0x161210, 0.007],
+    hemi: [0xffdcb0, 0x3a2a20, 0.6], key: [0xffd09a, 0.46, 0.2, 3.0, 0.1], fill: [0x8a7a78, 0.2],
+    vmHemi: [0xffdcb0, 0x3a2a20, 0.6], vmKey: [0xffd09a, 0.42] });
+  /* THE TWELFTH FLOOR (the endings' new rooms): a cooler corridor, its carpet blue-grey, so the move is felt */
+  const HALL12 = sky({
+    stops: [[0.00, '#1e2230'], [0.50, '#262a38'], [1.00, '#0e1224']],
+    bg: 0x0e1014, fog: [0x121418, 0.007],
+    hemi: [0xe8eef8, 0x2e3036, 0.58], key: [0xf0f2f8, 0.44, 0.2, 3.0, 0.1], fill: [0x8894a8, 0.2],
+    vmHemi: [0xe8eef8, 0x2e3036, 0.58], vmKey: [0xf0f2f8, 0.4] });
+  /* THE LOBBY at night: polished stone under warm downlights, the long wooden desk, the street's light through the glass */
+  const LOBBY = sky({
+    stops: [[0.00, '#262838'], [0.46, '#302c40'], [0.50, '#4e4054'], [0.53, '#423a52'], [0.60, '#2a2a40'], [0.80, '#181c32'], [1.00, '#101426']],
+    bg: 0x14161f, fog: [0x1a1a24, 0.005],
+    hemi: [0xffe6c8, 0x3c3430, 0.66], key: [0xffe0b8, 0.52, -0.6, 2.6, 1.2], fill: [0x7a88b0, 0.22],
+    vmHemi: [0xffe6c8, 0x3c3430, 0.66], vmKey: [0xffe0b8, 0.46] });
+  /* THE STREET AT NIGHT (the opening): the city's haze lit orange from below, the railway's concrete, shop light */
+  const STREET = sky({
+    stops: [[0.00, '#2e2a36'], [0.44, '#3a3240'], [0.50, '#64505a'], [0.53, '#544452'], [0.60, '#34304a'], [0.75, '#20243c'], [1.00, '#12162c']],
+    bg: 0x181a26, fog: [0x26222c, 0.01],
+    hemi: [0xe8c8a4, 0x2e2a28, 0.52], key: [0xffb87a, 0.44, 0.6, 2.6, 2.2], fill: [0x6a78a8, 0.24],
+    vmHemi: [0xe8c8a4, 0x2e2a28, 0.52], vmKey: [0xffb87a, 0.4] });
+  /* THE TAXI'S BACK SEAT (the opening's first shots): dark, the city's lights streaming over the window, her phone's glow */
+  const TAXI = sky({
+    stops: [[0.00, '#2e2a36'], [0.50, '#3a3240'], [1.00, '#12162c']],
+    bg: 0x0c0c12, fog: [0x101016, 0.01],
+    hemi: [0xb8b0c8, 0x1a1818, 0.3], key: [0xffb87a, 0.22, -1.6, 1.4, 0.4], fill: [0x5a6a98, 0.14],
+    vmHemi: [0xb8b0c8, 0x1a1818, 0.3], vmKey: [0xffb87a, 0.2] });
+  /* SEVEN IN THE MORNING (ending D's breakfast room): grey turning to day through tall windows */
+  const MORNING = sky({
+    stops: [[0.00, '#e6d6bc'], [0.10, '#dcd2c2'], [0.30, '#b4c4d6'], [0.60, '#88a8cc'], [1.00, '#5e88c0']],
+    bg: 0xb4c4d6, fog: [0xc8d0d8, 0.0024],
+    hemi: [0xf4f0ea, 0x7a6e62, 0.92], key: [0xffeed4, 0.8, 1.8, 2.4, 1.6], fill: [0xa8b8d4, 0.3],
+    sun: 0.4,
+    vmHemi: [0xf4f0ea, 0x7a6e62, 0.92], vmKey: [0xffeed4, 0.72] });
+  const PRESETS = { ROOM, LAMPS, HALL, HALL12, LOBBY, STREET, TAXI, MORNING };
+
+//@@LINES
+
+  /* A FILM'S TIMES are built from SECS (chapter 3's tl, as episode 4 and episode 5's chapters have it): a list of ['line',
+     gap], [secs] (a pause) and ['@mark'] (a named moment); the answer maps every line and mark to its start on the film's
+     own clock, and `end` to where the list ends, so the cues and the pictures read the same numbers, and a measured take
+     moves everything after it (v5.15) */
+  function tl(start, list) {
+    const T = {}; let t = start;
+    for (const it of list) {
+      if (typeof it[0] === 'number') { t += it[0]; continue; }
+      if (it[0][0] === '@') { T[it[0].slice(1)] = t; continue; }
+      T[it[0]] = t; t += (SECS[it[0]] || 2.5) + (it[1] || 0);
+    }
+    T.end = t;
+    return T;
+  }
+
+  const DATA = {
+    id: 5,
+    episode: 5,
+    /* (the casebook's own title: v23.3) */
+    title: 'The Mirror That Wouldn’t Stop Banging',
+    cardLabel: 'Chapter 5',
+    cardTitle: 'The Mirror That Wouldn’t Stop Banging',
+    /* (mine: the plan writes none; plain words, the opening's own situation) */
+    brief: 'You are on a trip to Thailand with your friend Cheryl. The hotel has given you two rooms side by side.',
+    /* THE DECISION (the plan's 10; Chad's R3: "Build all as written"), at the case's own turning point: the end of THE MIRROR,
+       one side of her mirror shaking and her beside him. Its question and its four answers word for word; ranks A best,
+       B good, C bad, D worst; not timed (the one choice of the night with no ring). Four KINDS of answer: send her out and
+       let it come (trust, and care); run together (flight); keep her with you and give her a job (using her); lie to her
+       and move her (deceit). Checked against all twenty-five earlier decisions in the plan's 10.
+       THE DELTAS are the plan's own (its 10: sanity / awareness / wisdom), D critical.
+       EACH `say` is the plan's own line under the card (held to the script's zv55A to zv55D by the assembler).
+       EACH `teach` is the plan's own card teaching (its 10) */
+    prompt: 'Something is about to come through you, and she’s right beside you. What do you tell her?',
+    choices: [
+      { k: 'A', text: 'Wait outside. Don’t come in until I come out.',
+        d: { sanity: 12, awareness: 24, wisdom: 30 }, verdict: 'best',
+        say: 'I sent her out, and let it talk.',
+        teach: 'Some things aren’t for anyone else to see. I sent her out, let it talk, and did what I was told after.' },
+      { k: 'B', text: 'Come on. We’re leaving. Now.',
+        d: { sanity: 6, awareness: 12, wisdom: 15 }, verdict: 'good',
+        say: 'It caught me at the door.',
+        teach: 'It was already coming through me. It caught me at the door, with her right behind me. I should have sent her on first.' },
+      { k: 'C', text: 'Stay next to me. If anything goes wrong, shake me.',
+        d: { sanity: -9, awareness: 6, wisdom: -12 }, verdict: 'bad',
+        say: 'She shook me, like I told her to.',
+        teach: 'I gave her a job in something she couldn’t understand. She did it because I asked, and it broke the conversation halfway.' },
+      { k: 'D', text: 'It’s just the pipes. Swap rooms with me and go to sleep.',
+        d: { sanity: -18, awareness: -9, wisdom: -27 }, verdict: 'worst', critical: true,
+        say: 'I told her it was the pipes.',
+        teach: 'I told her it was the pipes so she would sleep. She was alone on the other side of the wall with it.' }
+    ],
+    /* THE LESSON CARD (the plan's 12; Chad's R3 took its default: Subhāsitajaya, SN 11.5): the case file's own words first,
+       then the Pali naming the structure of what happened in that room and of how the night is played: two kinds of being
+       settling it by speaking in turn, not by fighting (SN 11.5, the Subhāsitajaya Sutta, sn11.5:1.4 and 14.4 to 14.6, read
+       at the source on SuttaCentral on 17 Dec 2026) */
+    core: 'Not every encounter needs to be fought. Sometimes it can be talked out, and wisdom is knowing the difference. Sensitivity lets you know something is there. Cultivation teaches you how to communicate. Wisdom tells you when not to confront.<br><i>Subhāsitajaya: victory by fine words; when the gods and the titans met for war, they settled it by speaking in turn, and the words that did not call for violence won (SN 11.5).</i>',
+
+    /* THE WORLD (masters/v33.0/parts/b_world.js; the plan's 6): units metres, y up. The hotel's places as pocket worlds,
+       each drawn only while the lens stands in it (b_world.js worldTick). b_world.js sets the spawn, the decision's anchor
+       and the bounds from its places (the numbers below are overwritten there) */
+    spawn:     { x: 0.0, y: 1.62, z: 0.0, rot: 0.0 },
+    shrine:    { x: 0.0, z: 0.0 },               // the engine's anchor (ghost: null): her mirror, where the question opens
+    ghostHome: { x: 0.0, z: 0.0 },
+    bounds:    { minX: -40.0, maxX: 40.0, minZ: -40.0, maxZ: 40.0 },
+
+    ghost: null,
+    fireLight: null,
+    daylight: ROOM,
+    render: { freePictures: true },
+    /* SPIRIT VISION (chapter 4's fiftieth seam, as episode 5's chapters tuned it): offered in his room and hers (the plan's
+       8): it shows the room in the mirror darker on the banging side, and the night's three glimpses glowing faintly. Its
+       own sounds, this chapter's copies (u55vison, u55visoff, its heart, bed and music: v7.1, as e5c4's R79 learned), made
+       with the chapter's sound (M8); until then it opens and closes silently */
+    vision: { rmax: 60, sky: 60, outSecs: 2.2, inSecs: 1.6, band: 0.27, line: 0.24,
+              front: 0x3a96ff, glow: 0.32, burn: 3.2, laid: 0.55, linger: 0.7, detail: 1 },
+    /* (in the run from its first LIVE build, which is its last: Chad's pick of 17 Dec 2026, "Build all as written", shown
+       to him once, whole; never a preview chapter, v27.0. Until then nothing of it is deployed: the tracker's rule 1) */
+
+    assets: [
+      /* >>> this chapter's own keys: written by masters/v33.0/keys.py (edit its table, not this list) >>> */
+      /* <<< this chapter's own keys <<< */
+    ],
+    /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
+    reuse: {},
+    /* what it takes from episodes 4 and 5, declared all the same (v17.4: any reuse is declared); b_world.js and c_cast.js
+       add theirs (WORLD_REUSE, CAST_REUSE) */
+    reuseInEpisode: {},
+    /* WHAT WEARS A ROLE UNTIL ITS OWN MODEL LANDS (c_cast.js and b_world.js add theirs) */
+    placeholders: {},
+    items: [],
+
+    musicVol: 0,
+    /* THE CHAPTER'S OWN MIX from its first build (the engine's 87th seam; R58 of e5c3: "The background music is all too
+       soft"): the background dips under a line and a limiter holds the sum under full scale; measured film by film as the
+       game plays it (tools/probes/mixrender.mjs) before it goes live */
+    mix: { duck: 0.2, limit: true },
+    /* THE BEDS (the plan's 14) and the play's loops, each declared at 0 and eased by the play's mixer by place and beat
+       (c_play.js bedsTick). None is made yet (M8): a bed is named here only once its file is in the build (chaptertest) */
+    ambience: { beds: [] },
+    voiceLine: null,
+
+    words: {
+      approach: '',
+      act: 'E to act',
+      actTouch: 'Tap to act',
+      interact: 'E to answer',
+      interactTouch: 'Tap to answer',
+      actLine: 'Press E to answer',
+      actLineTouch: 'Tap to answer',
+      /* EVERY WORD THE PLAYER READS IS PLAIN, DIRECT, EVERYDAY ENGLISH (Chad, R112 of episode 4 chapter 5). The orders are the
+         plan's own (its 8 and 9), word for word; the marks' words are mine (each names the thing by what the player sees) */
+      objBag: 'Put your bag down.',
+      hotBag: 'Put the bag down',
+      objCurtains: 'Close the curtains.',
+      hotCurtains: 'Close the curtains',
+      objLight: 'Turn off the main light.',
+      hotLight: 'Turn off the light',
+      objFind: 'Find where the banging is coming from.',
+      objDoor: 'Answer the door.',
+      hotDoor: 'Answer the door',
+      objLook: 'Look around her room.',
+      hotCase: 'Her suitcase',
+      hotTable: 'The dressing table',
+      hotWindow: 'The window',
+      hotGlimpse: 'Look closer',
+      /* THE NIGHT'S CARD (the plan's 9.2): the five things the player does, taught once, with START (v8.7); each also says its
+         own short words where it first happens. The input named for the device (v18.5) */
+      nightTitle: 'THE NIGHT',
+      nightBrief: 'Some choices change what happens later. A moth at the lamp means one just did.',
+      nightTouch: 'Quick moments: tap the mark before its ring closes.\nDON’T MOVE: keep your finger perfectly still.\nHOLD YOUR BREATH: hold, and let go the moment the banging stops.',
+      nightKey: 'Quick moments: press E or click the mark before its ring closes.\nDON’T MOVE: hold Space and leave the mouse still.\nHOLD YOUR BREATH: hold Space, and let go the moment the banging stops.',
+      mothSaid: 'This will change what happens.',
+      pickHello: 'Say: “Hello?”',
+      pickQuiet: 'Stay quiet.',
+      pickTruth: '“Something’s in that wall.”',
+      pickPipes: '“Old building. Pipes, maybe.”',
+      quickHer: 'Tap to catch her',
+      quickHerKey: 'Press E to catch her',
+      quickMirror: 'Catch it',
+      quickDoor: 'Open the door for her',
+      stillWord: 'Don’t move',
+      breathWord: 'Let go when it stops',
+      breathFirst: 'Hold while it bangs. Let go when it stops.',
+      changeRoom: 'CHANGE THE ROOM',
+      /* (the decision's thing to press, her mirror, if he steps back from the question: mine) */
+      hotAsk: 'Decide'
+    },
+    sayPrefix: 'zv55'
+  };
