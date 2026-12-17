@@ -1,7 +1,16 @@
 {
  "p55cheryl": {
+  "credits": 40,
+  "expires_at": 1797802479583,
   "image": "masters/v33.0/src/people/refs/cheryl-a2w.png",
   "image_to_3d": "01a285ec-20d0-740f-bc91-3dfc4cf4f9b7",
+  "rig": "01a285ef-4136-768c-95d4-3caebc7164b3",
+  "rig_settings": {
+   "height_meters": 1.62,
+   "include_fingers": false,
+   "input_task_id": "01a285ec-20d0-740f-bc91-3dfc4cf4f9b7",
+   "skeleton_template": "meshyrig"
+  },
   "settings": {
    "ai_model": "latest",
    "enable_pbr": true,
@@ -19,6 +28,10 @@
    "texture_model": "meshy-7",
    "texture_resolution": "8k",
    "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 68702016,
+   "pre": 30445836
   }
  }
 }

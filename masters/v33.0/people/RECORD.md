@@ -25,3 +25,23 @@ along the edge, the fingers together. cheryl-a2w.png sha256 8f64e88a340ea74f… 
 **The model** (masters/v33.0/people/meshy.py, jobs-cheryl.json; image-to-3D at its highest settings, no pose setting):
 task 01a285ec-20d0-740f-bc91-3dfc4cf4f9b7, started 17 Dec 2026 (Meshy held 13,133 credits). In the ledger,
 masters/v33.0/src/jobs.json. NEXT: the face gate (tools/probes/facegate.mjs), then the rig (FINGERS=0), then her takes.
+
+**The model came back** 17 Dec 2026: 40 credits; original-p55cheryl.glb (300,000 triangles, one 8,192 sheet, 1.90 units
+tall) and preremesh-p55cheryl.glb (the untouched surface), with Meshy's four thumbnails, in masters/v33.0/src/people/.
+
+**THE FACE GATE** (tools/probes/facegate.mjs, 17 Dec 2026; pictures in the scratchpad's e55/face: the head from the front,
+both three-quarters and both sides, painted, lit and as bare shape; the body from its four sides): PASSED, beside her
+reference picture. Her face reads as the picture's: the eyes clear and level, the nose, the lips, the hair tucked behind
+the ears, the shape whole with nothing fused (no glasses were asked). To mend at prep, in the paint only:
+1. a short dark stroke at the inner corner of each eye, beside the nose (an eyelash painted onto the skin);
+2. a few dark specks on the top of each ear;
+3. a thin pale seam in the hair above the left ear;
+4. the ragged edge where the hair meets the collar at the back (as every Meshy person has).
+SAID PLAINLY: her mouth's corners lift very slightly (a faint closed smile) where the picture asked a neutral face. It is
+far less than e5c4's Benny, Rose and Mei Ling, who were asked a warm smile. It is judged in the game's own pictures of
+her frightened moments (her fall, C's crying, D's corridor); if it reads as a smile there, it goes to him with the price
+of another model (40 credits), never made again without his yes (v28.0).
+The body: the shirt's stripes, the linen trousers, woven tan sandals; the hands edge-on as in the picture, the fingers
+separate (no finger bones: they stay as modelled).
+
+**The rig**: FINGERS=0, 1.62 m, started 17 Dec 2026 (masters/v33.0/src/people/p55cheryl-rig.log; its id in the ledger).
