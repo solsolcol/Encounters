@@ -10721,6 +10721,19 @@ What the baseline contains, by release:
   for any talk ran it 40 s on the group's other lines; holding it for his own later thoughts joined the first half into
   one. Tracker CP10.17.
 
+- **v32.0 build 120** (17 Dec 2026, deploy `6b23eb5fefaddc1d54d51e8b`, 825 of 825 files identical). His R112: in the opening
+  film each devotee who speaks turns a little toward the one the line is said to (the body up to 31.5 degrees about its own
+  hips, the head the rest within the neck's reach, without nodding), then back, eased, every turn's speed set by how far it
+  goes; and the plan's own "they all look at him" at Jason's "Brother is here", never built before, built by the same turn.
+  Measured by a new check (tools/probes/e5c4ringturn.mjs): its first cut swung Auntie Lily's head 58 degrees in a tenth of a
+  second and lifted her chin to the sky, both mended; the face never faster than about 110 degrees a second. His R113: ending
+  B's eight walked to the ring at 2.3 to 4.3 m/s, spun at the corners at up to 800 degrees a second, and Jason and Mei Ling
+  stood inside each other (the bus shelter takes the ring's right side, and three places had been pushed onto one spot):
+  the ring now stands where there is room, the four whose resting faces smile at its far end out of the wide shot (the
+  first cut's own pictures showed them in its middle), and each walks a way of its own at 1.3 to 1.4 m/s, the starts held
+  back until everyone keeps 0.8 m apart, simulated first and measured after (tools/probes/e5c4busclip.mjs PACE=1). Tracker
+  CP10.18.
+
 ## The sheet, version by version
 
 **v180, PUBLISHED 16 Dec 2026** (`masters/v32.0/masterz-text-v180.xlsx`, sha256 697939fc...71a6e9aa; id `1BV1CMVM0o6aS39o_z2MVkpeO9CI0t9Ihdmp9YUbMgrA`): made by `textsync export` from the tree of episode 5 chapter 4's build 110 (commit 091a620a). Against v179, exactly the rows changed: EPISODE 5 eight added (`e5c4.words.rgChantReady`, `rgSwarm`, `rgSwarmChant`, `rgBackAll`, `rbJob3`, `rbHold`, `rbNoBlow`, `rbFree`: CHANT ALOUD's swarms and the tree's last hold, R100), six gone (`evClearTitle`, `evClearBrief`, `evClearTouch`, `evClearKey`, `blowLabel`, `blowFace`: the walk in's first game, taken out at R98), one changed (`rgBrief`, its fifth point: save CHANT ALOUD for when too many come at once); VOICE LINES nine added (`zv54f5` to `zv54f7` the premonition, R101; `zv54g101` to `zv54g103` the swarms and the last hold, R100; `zv54u9` to `zv54u11` a hit's groans, R103). Read back tab by tab (one `get_spreadsheet` call, `tools/sheetgrid.py`, `tools/sheetcmp.py`): 16,533 cells, 0 mismatched.

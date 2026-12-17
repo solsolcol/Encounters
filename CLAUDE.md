@@ -2095,7 +2095,10 @@ sheet, two louvred lanterns, the grey awning, its green wave sign), and his R7's
 the same day (deploy `6b236b537a138aaea72364a1`): R6's sweep (the forest walls dark under their crowns, no slit of sky; the hall's
 frame and lamp) and his R107/R108 (the bank's bushes a wild simpoh air made on Meshy, nothing else of them changed); CP10.16. Build 119 live
 the same day (deploy `6b23aee28275d45f36b800e4`): his R110/R111, the walk in's whispered chant comes and goes, faded in and out
-(measured by tools/probes/e5c4chant.mjs); CP10.17. Its tracker **docs/V32.0-E5C4-BUILD.md** (read it first:
+(measured by tools/probes/e5c4chant.mjs); CP10.17. Build 120 live the same day (deploy `6b23eb5fefaddc1d54d51e8b`): his R112 and
+R113, the opening's speakers turn a little to whom they talk to and back, eased (tools/probes/e5c4ringturn.mjs); ending B's walk
+to the tree at a walker's pace on ways of their own, nobody through anybody or the bus stop, the ring dealt again where there
+is room (tools/probes/e5c4busclip.mjs PACE=1); CP10.18. Its tracker **docs/V32.0-E5C4-BUILD.md** (read it first:
 milestones M0 to M10, each checkpoint ticked and pushed as it lands), its plan docs/V32.0-E5C4-PLAN.md (written at his R77
 of e5c3's plan, his R1 there: the creative direction, the storytelling direction, what made e5c3 poor and what changes,
 every scene and ending line by line, the checks that run before its first live build). APPROVED by his taps (R2, R4):
