@@ -2106,6 +2106,7 @@ built as written and shown to him ONCE, whole; the four answers kept; the walk b
 card *amanasikāra* (MN 20); two new men, Jason and Ryan; the game the on-rails golden-breath game his R13 to R40 asked
 for (KEEP THEM WALKING replaced). Its code read: docs/V32.0-E5C4-CODEREVIEW.md. **`src/chapters/e5/e5c4.js` is
 GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the parts, never the chapter file.
+**e5c5, The Mirror That Wouldn't Stop Banging** (S1·20, case eight, Season 1's finale: a trip to Thailand with a friend, two hotel rooms side by side, banging near the mirror, her knock, one side of her mirror shaking, the Thevada speaking through his mouth to whatever was in that room, and one instinct: change the room) is BEING BUILT from 17 Dec 2026 from its plan, docs/V33.0-E5C5-PLAN.md (his R3 tap: "Build all as written", shown to him ONCE when whole; R6: the night played as a horror drama in the style of Until Dawn: choices with a moth, quick moments, DON'T MOVE, HOLD YOUR BREATH, glimpses; no game over, no cheap jump scares). Its tracker **docs/V33.0-E5C5-BUILD.md** (read it first). VERSION 33.0. **`src/chapters/e5/e5c5.js` will be GENERATED** by masters/v33.0/assemble.py from masters/v33.0/parts/*.js: edit the parts, never the chapter file.
 
 ### Docs every session uses
 
