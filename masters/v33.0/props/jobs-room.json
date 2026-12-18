@@ -1,0 +1,7 @@
+[{"name": "f55bed", "image": "masters/v33.0/src/props/refs/bed-a1.png", "kind": "prop", "polys": 60000},
+ {"name": "f55chair", "image": "masters/v33.0/src/props/refs/chair-a1.png", "kind": "prop", "polys": 40000},
+ {"name": "f55case", "image": "masters/v33.0/src/props/refs/case-a1.png", "kind": "prop", "polys": 20000},
+ {"name": "f55pack", "image": "masters/v33.0/src/props/refs/pack-a1.png", "kind": "prop", "polys": 20000},
+ {"name": "f55slip", "image": "masters/v33.0/src/props/refs/slippers-a1.png", "kind": "prop", "polys": 12000},
+ {"name": "f55mbag", "image": "masters/v33.0/src/props/refs/mbag-a1.png", "kind": "prop", "polys": 10000},
+ {"name": "f55kettle", "image": "masters/v33.0/src/props/refs/kettle-a1.png", "kind": "prop", "polys": 10000}]

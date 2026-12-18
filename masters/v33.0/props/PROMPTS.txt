@@ -1,0 +1,66 @@
+v33.0 · THE PICTURES MADE FOR EPISODE 5 CHAPTER 5'S THINGS (each prompt word for word; every picture opened at full size
+before it goes to Meshy; the files are kept in masters/v33.0/src/props/, which git ignores, and in the sources' branch)
+
+Made 18 Dec 2026 through the ElevenLabs connector (flow TzoL7x8Ukc7cxn5Ik0Yn, the chapter's own), model
+gpt-image-2.6-sunburst, aspect 1:1, 2K, quality max, background opaque, ONE take each (priced first: 18,290 credits
+estimated for the seven; 2,613 charged a take). The room's things the plan's 6.1 lists that are not simple enough for
+code (R13 of e5c1: a chair of many parts, a bed's soft cloth, a bag, a slipper); everything else in the rooms is made in
+code with real bevels and wear.
+
+1. THE BED (both rooms; node Eu8odYjvTxNpeWPNHJgN, session mOKnTmOIsj3fLuGnuDZt)
+   A clean product photograph for building a 3D model: a single hotel double bed standing alone on a plain seamless pure
+   white studio background, seen in three-quarter view from the foot of the bed and a little above. A tall padded
+   headboard upholstered in plain warm beige linen fabric, simple rectangular shape with fine vertical channel
+   stitching; a low dark walnut wooden base frame on short legs; a crisp white duvet neatly made and tucked, two plump
+   white pillows standing against the headboard; a narrow deep red silk bed runner with a thin gold woven border lying
+   across the foot of the bed. The whole bed fully in frame with clear space around it. Even soft studio lighting, no
+   harsh shadows, no shadow on the white floor. Photorealistic, natural colours, sharp focus. No people, no other
+   furniture, no lamps, no text, no logos.
+
+2. THE ARMCHAIR BY THE WINDOW (both rooms; node 2ILTZr0u3S8W7stmZunc, session gej1JnmZbj0zKmmiFTOe)
+   A clean product photograph for building a 3D model: a single hotel room lounge armchair standing alone on a plain
+   seamless pure white studio background, three-quarter front view from slightly above. A comfortable mid-century style
+   armchair upholstered in a muted dusty teal woven fabric: a gently curved padded back, padded arms, one thick seat
+   cushion, four short tapered dark walnut wooden legs. The whole chair fully in frame with clear space around it. Even
+   soft studio lighting, no harsh shadows, no shadow on the white floor. Photorealistic, natural colours, sharp focus.
+   No people, no cushions or throws on it, no other objects, no text, no logos.
+
+3. HER SUITCASE (916; node cx3csYmmhpoIISwDu5Ov, session eCvOvBLxRofiTdbbRPtL)
+   A clean product photograph for building a 3D model: one hard-shell four-wheel carry-on suitcase standing upright alone
+   on a plain seamless pure white studio background, three-quarter front view from slightly above. Matte dusty rose pink
+   polycarbonate shell with fine vertical ridges, a black telescopic handle fully pushed down, a black top carry handle,
+   a black side carry handle, four small black spinner wheels, a simple black zip running around its middle. Slightly
+   scuffed from travel. The whole suitcase fully in frame with clear space around it. Even soft studio lighting, no
+   shadow on the white floor. Photorealistic, natural colours, sharp focus. No tags, no stickers, no text, no logos, no
+   brand names.
+
+4. HIS BACKPACK (914, P1 "Put your bag down"; node j6MydaLh4CUIkdXuVjoj, session rPJq4DGmH8TWvv5BKb5Z)
+   A clean product photograph for building a 3D model: one plain charcoal grey travel backpack standing upright on its
+   own alone on a plain seamless pure white studio background, three-quarter front view from slightly above. Medium
+   size, packed full and rounded, sturdy matte nylon, a large front zip pocket, a top grab handle, padded black shoulder
+   straps visible at its side, black zips with short cord pulls. Slightly worn from travel. The whole backpack fully in
+   frame with clear space around it. Even soft studio lighting, no shadow on the white floor. Photorealistic, natural
+   colours, sharp focus. No patches, no tags, no text, no logos, no brand names.
+
+5. HER SLIPPERS (916, glimpse 1's slippers; node ogSqpOXmNeJkMxPr6uGK, session 5uFLpsDs4LUbNCGfXXog). On LIGHT GREY, not
+   white: a white thing on white is a shape the generator cannot cut out.
+   A clean product photograph for building a 3D model: one pair of white disposable hotel slippers in soft terry cloth,
+   closed toes, flat thin padded soles, placed side by side a little apart and slightly splayed, seen in three-quarter
+   view from above, alone on a plain seamless light grey studio background so the white slippers stand out clearly with
+   soft grey shading in their folds. Even soft studio lighting, no shadow on the floor. Photorealistic, sharp focus. No
+   text, no logos, no embroidery, nothing else in the picture.
+
+6. HER MAKE-UP BAG (916, glimpse 3; node q3OIl0ioVWrghCP3T1z9, session SV7PYZv5hm5Wx5V0uARB)
+   A clean product photograph for building a 3D model: one small zipped cosmetic pouch lying alone on a plain seamless
+   pure white studio background, three-quarter view from above. Soft quilted fabric in muted terracotta orange with
+   diamond stitching, slightly plump with things inside, a gold metal zip along its top with a small leather pull tab.
+   Even soft studio lighting, no shadow on the white floor. Photorealistic, natural colours, sharp focus. No text, no
+   logos, no brand names, nothing else in the picture.
+
+7. THE ROOM'S KETTLE (both rooms' tray; node 0ikvum7BoFEXR4ROGEQO, session Mclx9BkopyChEJ7CuWA0). On light grey (white).
+   A clean product photograph for building a 3D model: one small electric kettle of the kind found on a hotel room tray,
+   standing alone on its round power base on a plain seamless light grey studio background, three-quarter view from
+   slightly above. Glossy white body with a brushed stainless steel band around its middle, a short spout, a flip lid on
+   top, a curved handle on the side, a small switch at the handle's foot. Even soft studio lighting, no shadow on the
+   floor. Photorealistic, sharp focus. No text, no logos, no brand names, no water level markings, nothing else in the
+   picture.

@@ -23,7 +23,8 @@ case ${1:-lab} in
   lab) T="$SRC/take-$n-walking.glb:Walking $SRC/take-$n-walk.glb:Walking_Woman,Quick_Walk,Casual_Walk $SRC/take-$n-stand.glb:Idle,Idle_02,Idle_03,Idle_3,Idle_9
           $SRC/take-$n-talk.glb:Listening_Gesture,Talk_with_Hands_Open,Talk_with_Left_Hand_on_Hip
           $SRC/take-$n-react.glb:Step_Back,Stumble_Walk,sliding_stumble,SideLying_Reach_Help,Stand_Up1,Catching_Breath
-          $SRC/take-$n-sit.glb:Chair_Sit_Idle_F,Sit_Cross_Legged_on_Floor $SRC/take-$n-phone.glb:Phone_Conversation";;
+          $SRC/take-$n-sit.glb:Chair_Sit_Idle_F,Sit_Cross_Legged_on_Floor $SRC/take-$n-phone.glb:Phone_Conversation
+          $SRC/take-$n-asleep.glb:Asleep_Chair $SRC/take-$n-cry.glb:Cry_Seated $SRC/take-$n-tremble.glb:Tremble";;
   cast) T="${CAST:?CAST is the picked takes, as lab's list}";;
 esac
 node tools/mergetakes.mjs merge $SRC/body-$n-40000.glb $SRC/merged-$n.glb $T >> $log 2>&1 || { echo "$n: merge failed (see $log)"; exit 1; }

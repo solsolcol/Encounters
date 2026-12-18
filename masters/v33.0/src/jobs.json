@@ -1,4 +1,184 @@
 {
+ "_motions": {
+  "c55asleep": {
+   "credits": 10,
+   "duration": 6.0,
+   "expires_at": 1797814202190,
+   "prompt": "A young woman asleep sitting in an armchair: her head resting tilted against the chair's side wing, her body slightly curled toward that side, both hands resting flat on her thighs with the palms down and the fingers straight, slow sleeping breaths, otherwise very still.",
+   "size": 17117580,
+   "task": "01a286a0-0796-70b1-8110-143fc9ff09af"
+  },
+  "c55cry": {
+   "credits": 10,
+   "duration": 6.0,
+   "expires_at": 1797814187257,
+   "prompt": "A young woman sitting on the front edge of an armchair crying quietly: head bowed, shoulders shaking with small sobs, both hands resting flat on her thighs with the palms down and the fingers straight, never touching her face.",
+   "size": 17115724,
+   "task": "01a286a0-0787-7410-a4b5-48cdf749e432"
+  },
+  "c55tremble": {
+   "credits": 10,
+   "duration": 5.0,
+   "expires_at": 1797814219476,
+   "prompt": "A frightened young woman standing still in a corridor, her arms held close to her sides, trembling, her shoulders raised, glancing quickly behind her once and back, shifting her weight from foot to foot.",
+   "size": 17073324,
+   "task": "01a286a0-0784-75f0-89fe-b738ff173c75"
+  }
+ },
+ "f55bed": {
+  "image": "masters/v33.0/src/props/refs/bed-a1.png",
+  "image_to_3d": "01a286a5-b01a-74f7-b374-81c3c273c0e6",
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 60000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  }
+ },
+ "f55case": {
+  "image": "masters/v33.0/src/props/refs/case-a1.png",
+  "image_to_3d": "01a286a5-c9cf-7248-b063-99df73d1b4ac",
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 20000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  }
+ },
+ "f55chair": {
+  "image": "masters/v33.0/src/props/refs/chair-a1.png",
+  "image_to_3d": "01a286a5-bb03-74a8-a4c4-1c4f2ff39bf6",
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 40000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  }
+ },
+ "f55kettle": {
+  "image": "masters/v33.0/src/props/refs/kettle-a1.png",
+  "image_to_3d": "01a286a5-fb66-71d1-969e-93fb6bf187a7",
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 10000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  }
+ },
+ "f55mbag": {
+  "image": "masters/v33.0/src/props/refs/mbag-a1.png",
+  "image_to_3d": "01a286a5-ed44-70ea-9959-a6a7d62c4a7e",
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 10000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  }
+ },
+ "f55pack": {
+  "image": "masters/v33.0/src/props/refs/pack-a1.png",
+  "image_to_3d": "01a286a5-d5c8-7254-90f7-f1405a84d6a9",
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 20000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  }
+ },
+ "f55slip": {
+  "image": "masters/v33.0/src/props/refs/slippers-a1.png",
+  "image_to_3d": "01a286a5-e25f-72ec-a374-eebb04e92c55",
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 12000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  }
+ },
  "p55cheryl": {
   "credits": 40,
   "expires_at": 1797802479583,
@@ -42,6 +222,18 @@
    "pre": 30445836
   },
   "takes": {
+   "asleep": {
+    "credits": 3,
+    "motion": "01a286a0-0796-70b1-8110-143fc9ff09af",
+    "size": 75498620,
+    "task": "01a286a0-fd9e-72c4-832a-7abbdae1cbd6"
+   },
+   "cry": {
+    "credits": 3,
+    "motion": "01a286a0-0787-7410-a4b5-48cdf749e432",
+    "size": 75498616,
+    "task": "01a286a0-fdac-7262-8a95-016f0eb8015d"
+   },
    "phone": {
     "actions": [
      312
@@ -91,6 +283,12 @@
     "credits": 9,
     "size": 75335956,
     "task": "01a285fd-27f5-7077-9509-4802d75f5195"
+   },
+   "tremble": {
+    "credits": 3,
+    "motion": "01a286a0-0784-75f0-89fe-b738ff173c75",
+    "size": 75469720,
+    "task": "01a286a0-fc95-754b-8da7-1cfb408209cf"
    },
    "walk": {
     "actions": [
