@@ -38,8 +38,11 @@
   const WORLD_AT = {
     /* his first place in 914 (play begins where the opening film ends: just inside his door, looking into the room) */
     spawn: { x: FL9.x + RIN.x0 + 0.65, z: FL9.z + doorZ(B914), ry: -Math.PI / 2 },
-    /* the question opens before 916's mirror (the plan's 10: at the end of THE MIRROR): the engine's anchor */
-    ask: { x: FL9.x + RIN.x0 + 5.85, z: ZSHARE - 0.06 - 0.9 }
+    /* the question opens before 916's mirror (the plan's 10: at the end of THE MIRROR): the engine's anchor. (M7: TO ITS
+       SIDE, 0.85 m along the wall from its middle and 1.45 m out: straight in front of it the glass would show where he
+       stands, and nobody stands there (the plan's 4.7 and 13: his face is never in a mirror, and no mirror may show his
+       empty place); from here it shows the window and the city, and nobody of him) */
+    ask: { x: FL9.x + RIN.x0 + 5.0, z: ZSHARE - 0.06 - 1.45 }
   };
   Object.assign(DATA.spawn, { x: WORLD_AT.spawn.x, z: WORLD_AT.spawn.z, rot: WORLD_AT.spawn.ry });
   Object.assign(DATA.shrine, { x: WORLD_AT.ask.x, z: WORLD_AT.ask.z });
@@ -51,8 +54,19 @@
   const WORLD_REUSE = {
     /* (build 17) parked on the street's near pavement past the porch: episode 4 chapter 1's underbone motorbike (v24.20, met
        under the first master's house); Bangkok's pavements are lined with the same kind */
-    e4moto: 'e4c1 (v24.20): the underbone motorbike, parked on the hotel street\'s pavement'
+    e4moto: 'e4c1 (v24.20): the underbone motorbike, parked on the hotel street\'s pavement',
+    /* (M7) the breakfast room dressed, ending D's last picture: the cafe's bentwood chairs, and his own phone, plate, cup,
+       saucer and napkin on his table laid for one */
+    w52chair: 'e5c2 (v30.0): the cafe\'s bentwood bistro chair, two at each breakfast table',
+    w52kopi: 'e5c2 (v30.0): a cup of coffee on its saucer, at his place in the breakfast room',
+    w52saucer: 'e5c2 (v30.0): the cup\'s saucer and spoon',
+    w52napkin: 'e5c2 (v30.0): a folded paper napkin by his plate',
+    w51plate: 'e5c1 (v29.0): a white porcelain plate, made a breakfast plate\'s size',
+    e4phone: 'e4c2 (v25.5): his own phone, face up on his breakfast table as her message comes'
   };
+  /* (episodes 1 to 3, declared all the same: v17.4) Chad's buffet warmers, on the breakfast room's counter */
+  Object.assign(DATA.reuse, { foodwarmer: 'e2c2 (v10.1): Chad\'s own buffet warmers, on the hotel breakfast room\'s counter' });
+  if (!DATA.assets.includes('foodwarmer')) DATA.assets.push('foodwarmer');
   for (const k of Object.keys(WORLD_REUSE)) if (!DATA.assets.includes(k)) DATA.assets.push(k);
   Object.assign(DATA.reuseInEpisode, WORLD_REUSE);
   /* THE HOTEL'S THINGS made at Meshy his way (M4), by the keys THINGS lands them under (masters/v33.0/props/keys.json;
@@ -711,7 +725,7 @@
     const linenTex = tex(done(THREE, wLinen(), false)); linenTex.anisotropy = 8;
     const mLampShade = M({ color: 0xf0e2c4, map: linenTex, roughness: 0.92, emissive: 0x806030, emissiveMap: linenTex, side: THREE.DoubleSide });
     const mBulb = B({ color: 0xfff2d0 });
-    const mShard = B({ color: 0xbfc6cc, side: THREE.DoubleSide });
+    const mShard = B({ color: 0x7c838b, side: THREE.DoubleSide });
     /* (the air conditioner: a warm white plastic, its front panel a little glossier, its slots dark, its one lamp green) */
     const mACw = M({ color: 0xe9e6de, roughness: 0.42, emissive: 0x0e0e0c }), mACp = M({ color: 0xf1efe9, roughness: 0.28, emissive: 0x101010 });
     const mACslot = M({ color: 0x1b1b1a, roughness: 0.85 }), mACled = B({ color: 0x5cff9a });
@@ -1419,6 +1433,7 @@
         for (const s of [-1, 1]) rb(mPadded, ae, 0.5, ad + s * 0.32, 0.72, 0.16, 0.1, 0.03);
         flush(cG);
         sol(ae - 0.38, ad - 0.38, ae + 0.38, ad + 0.38, 0.9); R.chairAt = [X(ae), 0.45, Z(ad)];
+        R.chairRy = Math.atan2(-side * Math.cos(0.42), -dir * Math.sin(0.42));              // (M7: the way a sitter in it faces)
         if (have(WK.chair)) place(name + 'Chair', WK.chair, X(ae), 0, Z(ad), Math.atan2(-side * Math.cos(0.42), -dir * Math.sin(0.42)), { parent: G, h: 0.84, done: () => { cG.visible = false; } }); }
       /* (build 7) the slippers by the bed's near side, toes out; in hers, her water glass on her near bedside table and her
          make-up bag on her dressing table (the night's glimpses look at these three: c_play.js SPOT) */
@@ -1600,14 +1615,18 @@
           '  vec3 b = texture2DProj(tDiffuse, u).rgb;',
           '  vec3 c = vec3(ov(b.r, tint.r), ov(b.g, tint.g), ov(b.b, tint.b)) * dim * lit;',
           '  if (press > 0.001) {',
-          '    vec2 q = (vLoc - pc) * gs;',
-          '    float n = vn(q * 9.0 + vec2(rT * 0.5, -rT * 0.35)) * 0.6 + vn(q * 23.0 - vec2(rT * 0.9, rT * 0.2)) * 0.4;',
-          '    float r = 0.05 + press * 0.27, d = length(q) + (n - 0.5) * 0.09;',
-          '    float core = 1.0 - smoothstep(r * 0.6, r, d);',
-          '    float rim = smoothstep(r * 0.62, r, d) * (1.0 - smoothstep(r, r * 1.3, d));',
-          '    c = mix(c, vec3(0.012, 0.008, 0.008), core * min(1.0, press * 1.5));',
-          '    c += vec3(0.3, 0.025, 0.015) * rim * min(1.0, press * 1.3); }',
-          '  if (cs > 0.001) { c *= 1.0 - cs * 0.5; c = mix(c, vec3(0.88, 0.9, 0.93), ln * 0.6); }',
+          '    vec2 q = (vLoc - pc) * gs; float an = atan(q.y, q.x);',
+          '    float n1 = vn(q * 7.0 + vec2(rT * 0.4, -rT * 0.3)), n2 = vn(q * 21.0 - vec2(rT * 0.8, rT * 0.25));',
+          '    float n3 = vn(vec2(an * 2.4 + rT * 0.15, rT * 0.55)) * 0.6 + vn(vec2(an * 5.1 - rT * 0.2, rT * 0.9)) * 0.4;',
+          '    float r = 0.06 + press * 0.26, d = length(q) + (n1 - 0.5) * 0.55 * r + (n3 - 0.5) * 0.7 * r;',
+          '    float core = 1.0 - smoothstep(r * 0.3, r * 1.05, d);',
+          '    float halo = 1.0 - smoothstep(r * 0.85, r * 2.0, d);',
+          '    float ember = smoothstep(r * 0.55, r * 0.95, d) * (1.0 - smoothstep(r * 0.95, r * 1.4, d)) * smoothstep(0.35, 0.8, n2);',
+          '    float pk = min(1.0, press * 1.5);',
+          '    c *= 1.0 - halo * 0.5 * pk;',
+          '    c = mix(c, vec3(0.008, 0.005, 0.005), core * pk * (0.7 + 0.3 * n2));',
+          '    c += vec3(0.24, 0.02, 0.012) * ember * pk; }',
+          '  if (cs > 0.001) { c *= 1.0 - cs * 0.5; c = mix(c, vec3(0.86, 0.88, 0.91), ln * 0.4); }',
           '  c *= 1.0 - crack * 0.12 * step(crackS, 1.2);',
           '  gl_FragColor = vec4(c, 1.0);',
           '  #include <tonemapping_fragment>',
@@ -1999,6 +2018,25 @@
       lathe(mSteelDark, [[0.0, 0], [0.24, 0], [0.24, 0.015], [0.0, 0.015]], tx, 0, tz, 20);
       solidXZ(tx - 0.42, tz - 0.42, tx + 0.42, tz + 0.42, 0.8); BREAKFAST.push([tx, tz]); }
     flush(gL);
+    /* (M7) THE BREAKFAST ROOM DRESSED: ending D's last picture, "breakfast for one", was six bare tables on a bare floor
+       (build 38). Two of the cafe's bentwood chairs at each table (episode 5 chapter 2's, declared: WORLD_REUSE); the buffet
+       along the back wall, a counter in code with Chad's own chafing dishes on it (episode 2 chapter 2's, declared); and HIS
+       TABLE by the window laid for one: a plate, a cup of coffee on its saucer, a napkin, his phone face up (episode 4
+       chapter 2's, his own); the chair across from him empty, the morning in the window behind it */
+    const BKT = BREAKFAST[4];
+    for (const [tx, tz] of BREAKFAST) for (const sx of [-1, 1]) {
+      const cx = tx + sx * 0.58;
+      place('bkChair' + Math.round(tx * 10) + (sx > 0 ? 'E' : 'W') + Math.round(tz * 10), 'w52chair', cx, 0, tz, sx > 0 ? -Math.PI / 2 : Math.PI / 2, { parent: gL, h: 0.86 }); }
+    { const cx = BR.x0 + 3.4, cz = BR.z0 + 0.42;
+      rbox(mWood, cx, 0.44, cz, 4.4, 0.88, 0.62, 0.02); rbox(mStone, cx, 0.895, cz, 4.48, 0.03, 0.68, 0.01);
+      solidXZ(cx - 2.24, cz - 0.34, cx + 2.24, cz + 0.34, 0.9);
+      for (let i = 0; i < 4; i++) place('bkWarm' + i, 'foodwarmer', cx - 1.6 + i * 1.07, 0.91, cz, 0, { parent: gL, h: 0.3 }); }
+    { const [tx, tz] = BKT, top = 0.752;
+      place('bkPlate', 'w51plate', tx - 0.2, top, tz, 0, { parent: gL, h: 0.024 });
+      place('bkSaucer', 'w52saucer', tx - 0.12, top, tz - 0.22, 0, { parent: gL, h: 0.018 });
+      place('bkCup', 'w52kopi', tx - 0.12, top + 0.012, tz - 0.22, Math.PI * 0.8, { parent: gL, h: 0.068 });
+      place('bkNapkin', 'w52napkin', tx - 0.24, top, tz + 0.21, 0.3, { parent: gL, h: 0.004 });
+      place('bkPhone', 'e4phone', tx - 0.06, top, tz + 0.13, -0.2, { parent: gL }); }
 
     /* ================================================================ THE STREET AT NIGHT (the opening): the porch over the
        drop-off, its drive, the road under the elevated railway's concrete, its pillars and its deck (M4: the plan's 6.1, its
@@ -2447,7 +2485,10 @@
          (between the knock's two films: a station of play, never a saved phase) */
       door:  { at: { x: FL9.x + 1.3, z: FL9.z + doorZ(B914), ry: Math.PI / 2 }, cheryl: { x: FL9.x - 0.25, z: FL9.z + doorZ(B914) - 0.25, ry: Math.PI / 2 }, clerk: null },
       /* the question: before her mirror, she at his shoulder */
-      ask:   { at: { x: WORLD_AT.ask.x, z: WORLD_AT.ask.z, ry: 0 }, cheryl: { x: WORLD_AT.ask.x - 0.55, z: WORLD_AT.ask.z - 0.15, ry: Math.PI }, clerk: null },
+      /* (M7: he to the mirror's side, looking at it; she at his left shoulder, a little behind, where she steadied herself
+         after the stumble (c_yfilm.js HER_BACK), turned to him) */
+      ask:   { at: { x: WORLD_AT.ask.x, z: WORLD_AT.ask.z, ry: Math.atan2(-(R6.mirror.at[0] - WORLD_AT.ask.x), -(R6.mirror.at[2] - WORLD_AT.ask.z)) },
+               cheryl: { x: R6.X(5.45), z: R6.Z(1.95), ry: Math.atan2(WORLD_AT.ask.x - R6.X(5.45), WORLD_AT.ask.z - R6.Z(1.95)) }, clerk: null },
       /* (the films' own: the clerk at his desk) */
       lobby: { clerk: { x: DESK.x0 - 0.45, z: LOB.z - 3.6, ry: Math.PI / 2 } }
     };

@@ -1,0 +1,59 @@
+/* e5c5shots.mjs (v33.0, M7) · EPISODE 5 CHAPTER 5'S ENDINGS PHOTOGRAPHED AT NAMED MOMENTS, for their staging: the night's
+   moments inside each are let pass (each minigame aborted the frame it opens, so the film runs on its own clock), and as the
+   film's clock passes each moment named the film is held there (the engine's own pause), photographed, and let go. For the
+   framing and the staging only; e5c5exch.mjs plays the night as a player does.
+     ENC_DIST=<snapshot> CHROMIUM_PATH=... ENDS=A,B,C,D [LEDGER=H,P] [PHONE=1] [DPR=2] [AT=<list>] OUT=<dir>
+       node tools/probes/e5c5shots.mjs
+   AT: moments as a field of the ending's clock and an offset ('link+2', 'catch+1.2', 'black-0.3', or seconds '1.5'); a field
+   the ending has not is left out */
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+import { LAUNCH, PAGE, toPlay } from '../../testlib.mjs';
+const ENDS = (process.env.ENDS || 'A,B,C,D').split(',').filter(Boolean), PHONE = !!process.env.PHONE, LEDGER = process.env.LEDGER || '';
+const DPR = +(process.env.DPR || (PHONE ? 2 : 1)), OUT = process.env.OUT || '/tmp/e5c5shots'; fs.mkdirSync(OUT, { recursive: true });
+const AT = (process.env.AT || '1.0,ch55a2,ch55b1+2,ch55b2,ch55d2+2,ch55d8+2,door,link-1,link+2,a2+1,dm+4,dm+2.6,quiet+0.5,walkin+2,hook+0.8,catch+1.2,change+1.6,out+2.5,out+7,ch55a3+1,ch55d3+1,ch55c3+1,lobby+1.2,after+1.5,black-0.3').split(',').filter(Boolean);
+const T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0) + 's', ...a);
+const b = await chromium.launch(LAUNCH);
+let errs = 0;
+for (const K of ENDS) {
+  const ctx = await b.newContext(PHONE ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: DPR, hasTouch: true, isMobile: true } : { viewport: { width: 1280, height: 800 }, deviceScaleFactor: DPR });
+  const p = await ctx.newPage();
+  p.on('pageerror', (e) => { errs++; log('PAGE ERROR', String(e).slice(0, 300)); });
+  p.on('console', (m) => { if (m.type() === 'error' || /e5c5/.test(m.text())) log('console', m.type(), m.text().slice(0, 240)); });
+  const boot = async () => { await p.goto(PAGE, { waitUntil: 'load', timeout: 300000 }); await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000 }); };
+  const tapEl = async (id) => { await p.waitForFunction((id) => { const e = document.getElementById(id), r = e && e.getBoundingClientRect(); return !!r && r.width > 0; }, id, { timeout: 300000, polling: 300 });
+    const r = await p.evaluate((id) => { const q = document.getElementById(id).getBoundingClientRect(); return { x: q.x + q.width / 2, y: q.y + q.height / 2 }; }, id);
+    if (PHONE) await p.touchscreen.tap(r.x, r.y); else await p.mouse.click(r.x, r.y); };
+  /* a save of the game's own making at the question with the ledger given, Continue tapped (e5c5save.mjs's way) */
+  await boot(); await p.evaluate(() => window.__enc.clearCheckpoint()); await boot();
+  await tapEl('startBtn'); await toPlay(p, 1500000);
+  await p.evaluate(() => window.__enc.saveCheckpoint && window.__enc.saveCheckpoint());
+  const base = (await p.evaluate(() => window.__enc.loadCheckpoint())) || {};
+  const save = JSON.parse(JSON.stringify(base)); save.ch = 'e5c5'; save.phase = 'ask:' + LEDGER;
+  await p.addInitScript((s) => { try { if (!sessionStorage.getItem('shSave')) { sessionStorage.setItem('shSave', '1'); localStorage.setItem('mz.encounters.checkpoint', s); } } catch {} }, JSON.stringify(save));
+  await boot(); await tapEl('startBtn');
+  await p.waitForFunction(() => window.__enc.getState() === 'decide', null, { timeout: 1500000, polling: 300 });
+  await new Promise(r => setTimeout(r, 1200));
+  const bt = await p.evaluate((i) => { const B = [...document.querySelectorAll('#choices button.choice')], r = B[i] && B[i].getBoundingClientRect(); return r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; }, 'ABCD'.indexOf(K));
+  if (PHONE) await p.touchscreen.tap(bt.x, bt.y); else await p.mouse.click(bt.x, bt.y);
+  await p.waitForFunction(() => window.__enc.getState() === 'cine' && window.__enc.stage.films.T, null, { timeout: 120000, polling: 200 });
+  const T = await p.evaluate(() => JSON.parse(JSON.stringify(window.__enc.stage.films.T)));
+  const at = []; for (const a of AT) { const m = /^([a-zA-Z_][a-zA-Z0-9_]*)?([+-][0-9.]+)?$/.exec(a.trim()); if (!m) continue;
+    const base0 = m[1] ? T[m[1]] : 0; if (m[1] && !Number.isFinite(base0)) continue; const t = (base0 || 0) + (m[2] ? +m[2] : 0); if (m[1] || m[2]) at.push([a, t]); else at.push([a, +a]); }
+  at.sort((x, y) => x[1] - y[1]);
+  log(K, 'ledger', LEDGER || '(none)', 'end', T.end.toFixed(1), 'moments', at.map(q => q[0] + '@' + q[1].toFixed(1)).join(' '));
+  let n = 0;
+  for (const [name, t] of at) {
+    const ok = await p.waitForFunction((t) => { const E = window.__enc; if (E.kit.eventActive && E.kit.eventActive()) E.kit.abortEvent();
+      return E.getState() !== 'cine' || E.cine.t() >= t; }, t, { polling: 'raf', timeout: 900000 }).then(() => true).catch(() => false);
+    if (!ok) { log('did not reach', name); continue; }
+    const st = await p.evaluate(() => { const E = window.__enc; if (E.getState() !== 'cine') return null; E.cine.seek(E.cine.t()); return { t: E.cine.t(), shot: E.stage.films.shot ? E.stage.films.shot() : '' }; });
+    if (!st) { log('the film ended before', name); break; }
+    await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+    const f = `${OUT}/${K}${PHONE ? 'p' : 'd'}-${String(++n).padStart(2, '0')}-${name.replace(/[^a-z0-9+.-]/gi, '_')}.png`;
+    await p.screenshot({ path: f, timeout: 300000 }); log('shot', name, 'at', st.t.toFixed(2), st.shot, f.split('/').pop());
+    await p.evaluate(() => window.__enc.cine.resume());
+  }
+  await ctx.close();
+}
+log('ERRORS', errs); await b.close(); process.exit(errs ? 1 : 0);
