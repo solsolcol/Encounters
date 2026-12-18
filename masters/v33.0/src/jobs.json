@@ -53,6 +53,8 @@
   }
  },
  "f55cart": {
+  "credits": 40,
+  "expires_at": 1797818966503,
   "image": "masters/v33.0/src/props/refs/cart-a1.png",
   "image_to_3d": "01a286e5-2254-70e6-9cc1-093e4b8d7867",
   "settings": {
@@ -72,6 +74,9 @@
    "texture_model": "meshy-7",
    "texture_resolution": "8k",
    "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 44603732
   }
  },
  "f55case": {
@@ -126,6 +131,33 @@
   },
   "sizes": {
    "glb": 82820840
+  }
+ },
+ "f55foodcart": {
+  "credits": 40,
+  "expires_at": 1797820169331,
+  "image": "masters/v33.0/src/props/refs/foodcart-a1.png",
+  "image_to_3d": "01a286f8-def1-72cb-b034-0e1eef0e69c2",
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 40000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 68066536
   }
  },
  "f55kettle": {
@@ -210,6 +242,8 @@
   }
  },
  "f55palm": {
+  "credits": 40,
+  "expires_at": 1797818868854,
   "image": "masters/v33.0/src/props/refs/palm-a1.png",
   "image_to_3d": "01a286e5-2ed7-7670-bd04-bd846cdffc9d",
   "settings": {
@@ -229,6 +263,9 @@
    "texture_model": "meshy-7",
    "texture_resolution": "8k",
    "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 59024492
   }
  },
  "f55slip": {
@@ -256,6 +293,60 @@
   },
   "sizes": {
    "glb": 44186244
+  }
+ },
+ "f55sofa": {
+  "credits": 40,
+  "expires_at": 1797820115752,
+  "image": "masters/v33.0/src/props/refs/sofa-a1.png",
+  "image_to_3d": "01a286f8-ec63-7584-b729-1672163716a5",
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 40000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 56194488
+  }
+ },
+ "f55taxi": {
+  "credits": 40,
+  "expires_at": 1797820105889,
+  "image": "masters/v33.0/src/props/refs/taxi-a1.png",
+  "image_to_3d": "01a286f8-d3d2-7544-98f0-f31c451c384b",
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 60000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 50915584
   }
  },
  "p55cheryl": {

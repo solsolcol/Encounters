@@ -75,16 +75,18 @@
     bg: 0x14161f, fog: [0x1a1a24, 0.005],
     hemi: [0xffe6c8, 0x3c3430, 0.66], key: [0xffe0b8, 0.52, -0.6, 2.6, 1.2], fill: [0x7a88b0, 0.22],
     vmHemi: [0xffe6c8, 0x3c3430, 0.66], vmKey: [0xffe0b8, 0.46] });
-  /* THE STREET AT NIGHT (the opening): the city's haze lit orange from below, the railway's concrete, shop light */
+  /* THE STREET AT NIGHT (the opening): the city's haze lit orange from below, the railway's concrete, shop light. (build 21) Its
+     sky a dark warm brown overhead as the rooms' view of the same city has it (the navy was another city's), and its haze the
+     colour of the glow at the horizon, so the long road and the viaduct fade into it, never stopping on an edge */
   const STREET = sky({
-    stops: [[0.00, '#2e2a36'], [0.44, '#3a3240'], [0.50, '#64505a'], [0.53, '#544452'], [0.60, '#34304a'], [0.75, '#20243c'], [1.00, '#12162c']],
-    bg: 0x181a26, fog: [0x26222c, 0.01],
+    stops: [[0.00, '#2c2630'], [0.44, '#3c3240'], [0.50, '#584852'], [0.53, '#52434c'], [0.60, '#3e3440'], [0.75, '#2c2530'], [1.00, '#1a161e']],
+    bg: 0x1a161e, fog: [0x544650, 0.0125],
     hemi: [0xe8c8a4, 0x2e2a28, 0.52], key: [0xffb87a, 0.44, 0.6, 2.6, 2.2], fill: [0x6a78a8, 0.24],
     vmHemi: [0xe8c8a4, 0x2e2a28, 0.52], vmKey: [0xffb87a, 0.4] });
   /* THE TAXI'S BACK SEAT (the opening's first shots): dark, the city's lights streaming over the window, her phone's glow */
   const TAXI = sky({
-    stops: [[0.00, '#2e2a36'], [0.50, '#3a3240'], [1.00, '#12162c']],
-    bg: 0x0c0c12, fog: [0x101016, 0.01],
+    stops: [[0.00, '#2c2630'], [0.50, '#3c3240'], [1.00, '#1a161e']],
+    bg: 0x0c0c12, fog: [0x544650, 0.0125],
     hemi: [0xb8b0c8, 0x1a1818, 0.3], key: [0xffb87a, 0.22, -1.6, 1.4, 0.4], fill: [0x5a6a98, 0.14],
     vmHemi: [0xb8b0c8, 0x1a1818, 0.3], vmKey: [0xffb87a, 0.2] });
   /* SEVEN IN THE MORNING (ending D's breakfast room): grey turning to day through tall windows */
@@ -179,7 +181,8 @@
     assets: [
       /* >>> this chapter's own keys: written by masters/v33.0/keys.py (edit its table, not this list) >>> */
       'p55cheryl', 'w55bed', 'w55chair', 'w55case', 'w55bag', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9',
-      'w55city12', 'w55signs',
+      'w55city12', 'w55street', 'w55signs', 'w55trolley', 'w55plant', 'w55painting', 'w55sofa', 'w55foodcart',
+      'w55taxi',
       /* <<< this chapter's own keys <<< */
     ],
     /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */

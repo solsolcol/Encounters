@@ -109,3 +109,62 @@ code with real bevels and wear.
    whole plant and its pot fully in frame with clear space around it. Even soft studio lighting, no harsh shadows, no
    shadow on the floor. Photorealistic, natural colours, sharp focus. No people, no text, no logos, nothing else in the
    picture.
+
+12. THE FAR SIDE OF THE ROAD (the street's opening, set A: the plan's 6.1; node O4HnK4HJ8IWjj1L9eE8K, session
+    kfnafND2qrsFg0Vu1dKW). 3:1, 4K, quality max, one take (984 credits). Laid as the buildings across the road, its foot
+    on the far kerb; no people in it (a body painted onto a picture never stands for one: v21.16), no railway (the deck
+    and its train are built), no readable word (v9.3; R49: words in another script are drawn here, never generated).
+   A wide realistic photograph at night looking straight across a wide city road in an older central district of
+   Bangkok at the row of buildings on the far side, the camera level at standing height, the bottom edge of the picture
+   exactly at the far pavement's kerb. A continuous row of old three to five storey concrete shophouses from the 1970s
+   to the 1990s with their ground floors as shops: a small brightly lit 24-hour convenience store with a plain white and
+   green fascia and no readable name, a noodle shop closing for the night with its folding steel shutter half down and
+   plastic stools stacked by the door, a pharmacy with a glowing green cross sign, a closed gold shop with its shutter
+   down, a small massage shop with a warm lit doorway, a closed tailor; above them older windows with metal grilles,
+   some lit behind curtains, many air-conditioner units, faded paint and water stains, a tangle of black electricity
+   and telephone cables hanging along the front between concrete poles; two street food carts closed up on the far
+   pavement under small tarpaulins, a row of parked motorbikes along the pavement, a few potted plants. A humid night
+   sky above the roofs glowing faint orange-grey from the city. Warm orange street light mixed with the shops' white
+   light, the pavement damp and reflecting the lights. Realistic natural night colours, sharp across the whole width.
+   No people, no moving vehicles, no elevated railway, no readable text, no logos, no brand names, every sign's
+   lettering too small or too blurred to read.
+
+13. THE LOBBY'S THAI PAINTING (set B; node JCzuJ5ibAvQhT0t3xkWA, session C8mwreZrx2O71o8XkM3C). 3:2, 2K, max, one take
+    (1,355 credits). A painting is a prop (v21.16): its small figures in boats are paint. No temple, no Buddha image, no
+    sacred figure (a sacred image begins as real photographs: v24.19; none is wanted on a hotel's wall).
+   A traditional Thai painting in the classic Siamese style, for a hotel lobby wall: a peaceful scene of a wide canal at
+   dawn in old Siam, wooden houses on stilts with steep roofs along its banks, long wooden boats carrying fruit and
+   flowers with small figures in straw hats paddling them, coconut palms and banana plants, distant misty hills, a soft
+   golden sky, painted in fine detail in muted greens, ochres and deep reds with thin gold leaf highlights on the water
+   and the roofs. The painting fills the whole picture edge to edge, seen straight on and flat, no frame, no wall, no
+   shadow, no text, no signature, no temples, no Buddha images, no religious figures.
+
+14. THE TAXI (F0: it turns in under the porch; node xX9ov1atqNFvXkBOlfPa, session yKuqJ5YCxE07YEfpAH7Q). 1:1, 2K, max,
+    one take (2,613). Bangkok's metered taxis are plain saloons in a fleet colour; pink is one; its roof box is left
+    without words here (no operator's name: v9.3).
+   A clean product photograph for building a 3D model: one Bangkok metered taxi standing alone on a plain seamless pure
+   white studio background, three-quarter front view from slightly above. A plain four-door mid-size saloon car of the
+   early 2010s painted glossy bright pink all over, a small plain white roof sign box on its roof with no lettering,
+   black plastic bumper trims, clean windows with a dark interior behind them, black tyres on simple silver wheels,
+   blank licence plates. Slightly used. The whole car fully in frame with clear space around it. Even soft studio
+   lighting, no harsh shadows, no shadow on the white floor. Photorealistic, natural colours, sharp focus. No people, no
+   text, no numbers, no lettering on the plates, no logos, no brand badges.
+
+15. THE FOOD CART (the near pavement by the porch; node ABdAeAfHxtmlSOlcMjoR, session UvtpmaLw8PUM8zsI5rGh). 1:1, 2K,
+    max, one take (2,613).
+   A clean product photograph for building a 3D model: one Thai street food noodle cart closed up for the night,
+   standing alone on a plain seamless pure white studio background, three-quarter front view from slightly above. A
+   stainless steel cart on three small rubber wheels with a tall glass display case on top, its glass a little greasy, a
+   few stacked metal bowls inside the case, a big soup pot with its lid on beside it, a red plastic stool and a small gas
+   cylinder tucked underneath, a folded faded umbrella tied to its side. Slightly worn and scratched. The whole cart
+   fully in frame with clear space around it. Even soft studio lighting, no harsh shadows, no shadow on the white floor.
+   Photorealistic, natural colours, sharp focus. No people, no food visible, no text, no signs, no logos.
+
+16. THE LOBBY'S SOFA (set B, two of it; node yPxdm5eQ5zJH9sryuUay, session YyDULu8uhQNURkJF2f66). 1:1, 2K, max, one take
+    (2,613).
+   A clean product photograph for building a 3D model: one three-seat hotel lobby sofa from the 1990s standing alone on
+   a plain seamless pure white studio background, three-quarter front view from slightly above. Deep burgundy red velvet
+   upholstery, a tightly padded back and three seat cushions, rolled arms, a carved dark teak wooden rail along its base
+   and along the top of its back, short turned dark wooden legs. Slightly worn. The whole sofa fully in frame with clear
+   space around it. Even soft studio lighting, no harsh shadows, no shadow on the white floor. Photorealistic, natural
+   colours, sharp focus. No people, no cushions or throws on it, no text, no logos.

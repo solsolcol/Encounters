@@ -58,5 +58,47 @@
   "key": "w55signs",
   "file": "w55signs.webp",
   "note": "the corridors' evacuation plans, the hose reel's front, the extinguisher's and the lift's fire signs, the do-not-disturb card: Thai and English drawn into one picture (props/signs.py)"
+ },
+ {
+  "group": "the hotel's things, made his way (18 Dec 2026)",
+  "key": "w55trolley",
+  "file": "w55trolley.glb",
+  "note": "the housekeeping cart parked in the ninth floor's corridor, Meshy 40,000 (props/PROMPTS.txt 10)"
+ },
+ {
+  "group": "the hotel's things, made his way (18 Dec 2026)",
+  "key": "w55plant",
+  "file": "w55plant.glb",
+  "note": "the potted areca palm in the lobby and by the porch's doors, Meshy 50,000 (props/PROMPTS.txt 11)"
+ },
+ {
+  "group": "the city through the windows (18 Dec 2026)",
+  "key": "w55street",
+  "file": "w55street.webp",
+  "note": "the shophouses across the road at night and the hotel's neighbours, its sky made over it (props/street.py)"
+ },
+ {
+  "group": "the hotel's things, made his way (18 Dec 2026)",
+  "key": "w55painting",
+  "file": "w55painting.webp",
+  "note": "the lobby's Thai painting over the sofas: a canal at dawn in old Siam (props/painting.py)"
+ },
+ {
+  "group": "the hotel's things, made his way (18 Dec 2026)",
+  "key": "w55sofa",
+  "file": "w55sofa.glb",
+  "note": "the lobby's two sofas: a 1990s three-seater in burgundy velvet on carved teak, Meshy 40,000 (props/PROMPTS.txt 16)"
+ },
+ {
+  "group": "the hotel's things, made his way (18 Dec 2026)",
+  "key": "w55foodcart",
+  "file": "w55foodcart.glb",
+  "note": "the street's noodle carts closed for the night, Meshy 40,000 (props/PROMPTS.txt 15)"
+ },
+ {
+  "group": "the hotel's things, made his way (18 Dec 2026)",
+  "key": "w55taxi",
+  "file": "w55taxi.glb",
+  "note": "the opening's taxi at the porch, a Bangkok metered taxi, Meshy 60,000 (props/PROMPTS.txt 14)"
  }
 ]

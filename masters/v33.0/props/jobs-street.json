@@ -1,0 +1,3 @@
+[{"name": "f55taxi", "image": "masters/v33.0/src/props/refs/taxi-a1.png", "kind": "prop", "polys": 60000},
+ {"name": "f55foodcart", "image": "masters/v33.0/src/props/refs/foodcart-a1.png", "kind": "prop", "polys": 40000},
+ {"name": "f55sofa", "image": "masters/v33.0/src/props/refs/sofa-a1.png", "kind": "prop", "polys": 40000}]

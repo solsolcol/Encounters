@@ -10,10 +10,13 @@ raqm with Loma (fonts-tlwg), English in Liberation Sans. No brand, no operator, 
   the fire extinguisher's sign over it
   a "please do not disturb" card on a door's lever (its hole for the lever cut out: alpha)
   "in case of fire, do not use the lift" beside the lift's call buttons
+  the roof's lit sign, "โรงแรม HOTEL" in red with its glow (build 17: never a name, only what it is), its ground clear
+  the lobby's four world clocks over the desk (Bangkok, London, New York, Tokyo at twenty to eleven at night in Bangkok:
+    the hour they check in) and the desk's RECEPTION in gilt letters with its Thai
 Each piece's pixel box is printed for b_world.js's SIGNS table (u0, v0, u1, v1 of the picture, v from its top).
     python3 -I masters/v33.0/props/signs.py"""
 import json, os
-from PIL import Image, ImageDraw, ImageFont, features
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, features
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 assert features.check('raqm'), 'Thai needs raqm to shape its marks'
 TH = '/usr/share/fonts/opentype/tlwg/Loma.otf'
@@ -160,6 +163,50 @@ text((x0 + 262, y0 + 96), 'ขณะเกิดเพลิงไหม้', th
 text((x0 + 262, y0 + 142), 'IN CASE OF FIRE', f(ENB, 24), INK, 'mm')
 text((x0 + 262, y0 + 174), 'DO NOT USE LIFT', f(ENB, 24), INK, 'mm')
 BOX['lift'] = (x0, y0, x0 + w, y0 + h)
+
+# THE ROOF'S LIT SIGN (836 x 300: 7.2 x 2.6 m on its frame): red letters with a soft glow, the rest clear (alpha)
+x0, y0, w, h = 184, 1080, 836, 300
+lay = Image.new('RGBA', (w, h), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
+ld.text((w / 2, 74), 'โรงแรม', font=th(THB, 92), fill=(255, 58, 36, 255), anchor='mm', language='th')
+ld.text((w / 2, 210), 'HOTEL', font=ImageFont.truetype(ENB, 150, layout_engine=ImageFont.Layout.RAQM), fill=(255, 58, 36, 255), anchor='mm')
+glow = lay.filter(ImageFilter.GaussianBlur(14))
+ga = glow.split()[3].point(lambda v: int(v * 0.7))
+glow.putalpha(ga)
+core = Image.new('RGBA', (w, h), (0, 0, 0, 0)); cd2 = ImageDraw.Draw(core)
+cd2.text((w / 2, 74), 'โรงแรม', font=th(THB, 92), fill=(255, 214, 200, 255), anchor='mm', language='th', stroke_width=0)
+cd2.text((w / 2, 210), 'HOTEL', font=ImageFont.truetype(ENB, 150, layout_engine=ImageFont.Layout.RAQM), fill=(255, 214, 200, 255), anchor='mm')
+core = core.filter(ImageFilter.GaussianBlur(1.2))
+sign = Image.alpha_composite(glow, lay)
+inner = Image.new('RGBA', (w, h), (0, 0, 0, 0)); inner.paste(core, (0, 0), core.split()[3].point(lambda v: int(v * 0.55)))
+sign = Image.alpha_composite(sign, inner)
+img.alpha_composite(sign, (x0, y0))
+BOX['hotel'] = (x0, y0, x0 + w, y0 + h)
+
+# THE WORLD CLOCKS (four cells of 250 x 144: the face 120 across, its city under it) and RECEPTION (418 x 250, gilt)
+import math
+def clock(cx, cy, r, hh, mm):
+    d.ellipse((cx - r - 6, cy - r - 6, cx + r + 6, cy + r + 6), fill=(176, 140, 72, 255))
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(246, 242, 232, 255))
+    for k in range(12):
+        a = k * math.pi / 6; r0 = r * (0.78 if k % 3 else 0.7)
+        d.line([(cx + r0 * math.sin(a), cy - r0 * math.cos(a)), (cx + r * 0.9 * math.sin(a), cy - r * 0.9 * math.cos(a))], fill=INK, width=4 if k % 3 == 0 else 2)
+    ah = ((hh % 12) + mm / 60) * math.pi / 6; am = mm * math.pi / 30
+    d.line([(cx, cy), (cx + r * 0.5 * math.sin(ah), cy - r * 0.5 * math.cos(ah))], fill=INK, width=6)
+    d.line([(cx, cy), (cx + r * 0.78 * math.sin(am), cy - r * 0.78 * math.cos(am))], fill=INK, width=4)
+    d.ellipse((cx - 5, cy - 5, cx + 5, cy + 5), fill=(176, 140, 72, 255))
+for i, (city, hh, mm) in enumerate((('BANGKOK', 22, 40), ('LONDON', 15, 40), ('NEW YORK', 10, 40), ('TOKYO', 0, 40))):
+    x0 = 8 + i * 254
+    clock(x0 + 125, 1390 + 62, 54, hh, mm)
+    d.rounded_rectangle((x0 + 40, 1514, x0 + 210, 1534), 3, fill=(176, 140, 72, 255))
+    text((x0 + 125, 1524), city, f(ENB, 16), (30, 24, 14, 255), 'mm')
+    BOX['clock%d' % i] = (x0 + 125 - 62, 1390, x0 + 125 + 62, 1390 + 124)
+    BOX['plaque%d' % i] = (x0 + 40, 1514, x0 + 210, 1534)
+x0, y0, w, h = 604, 826, 418, 250
+gold = (214, 178, 104, 255)
+text((x0 + w / 2, y0 + 90), 'RECEPTION', ImageFont.truetype(SER, 62, layout_engine=ImageFont.Layout.RAQM), gold, 'mm')
+d.line([(x0 + 60, y0 + 140), (x0 + w - 60, y0 + 140)], fill=gold, width=3)
+text((x0 + w / 2, y0 + 190), 'แผนกต้อนรับ', th(THB, 50), gold, 'mm', 'th')
+BOX['reception'] = (x0, y0, x0 + w, y0 + h)
 
 dst = os.path.join(ROOT, 'assets', 'w55signs.webp')
 tmp = dst + '.new'                                       # (a new file renamed over the old: LEARNINGS, the hard-linked snapshots)

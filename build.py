@@ -1116,8 +1116,16 @@ ASSETS = {
     # e5c5 (props): the city through the windows (18 Dec 2026)
     'w55city9':     ('assets/w55city9.webp', True, False),     # the city from the ninth floor's windows, its viaduct (props/city.py)
     'w55city12':    ('assets/w55city12.webp', True, False),     # the city from the twelfth floor's windows, the river (props/city.py)
+    'w55street':    ('assets/w55street.webp', True, False),     # the shophouses across the road at night and the hotel's neighbours, its sky made over it (props/street.py)
     # e5c5 (props): the hotel's signs (18 Dec 2026)
     'w55signs':     ('assets/w55signs.webp', True, False),     # the corridors' evacuation plans, the hose reel's front, the extinguisher's and the lift's fire signs, the do-not-disturb card: Thai and English drawn into one picture (props/signs.py)
+    # e5c5 (props): the hotel's things, made his way (18 Dec 2026)
+    'w55trolley':   ('assets/w55trolley.glb', True, False),     # the housekeeping cart parked in the ninth floor's corridor, Meshy 40,000 (props/PROMPTS.txt 10)
+    'w55plant':     ('assets/w55plant.glb', True, False),     # the potted areca palm in the lobby and by the porch's doors, Meshy 50,000 (props/PROMPTS.txt 11)
+    'w55painting':  ('assets/w55painting.webp', True, False),     # the lobby's Thai painting over the sofas: a canal at dawn in old Siam (props/painting.py)
+    'w55sofa':      ('assets/w55sofa.glb', True, False),     # the lobby's two sofas: a 1990s three-seater in burgundy velvet on carved teak, Meshy 40,000 (props/PROMPTS.txt 16)
+    'w55foodcart':  ('assets/w55foodcart.glb', True, False),     # the street's noodle carts closed for the night, Meshy 40,000 (props/PROMPTS.txt 15)
+    'w55taxi':      ('assets/w55taxi.glb', True, False),     # the opening's taxi at the porch, a Bangkok metered taxi, Meshy 60,000 (props/PROMPTS.txt 14)
     # <<< e5c5 keys: the rows end <<<
     'e4buddha':     ('assets/e4buddha.glb', True, False),     # e4c1 v24.14: Chad's seated Buddha — "Yoga - Buddha" by T.Koeniger (Sketchfab, CC-BY-4.0), 0.32 m, 112k -> 50k triangles, base colour JPEG 2048 (tools/prepstatic.mjs), on the altar's top tier
     # e3c2 v19.6: the evening chant's crowd is Chad's congregation — his four
@@ -1320,7 +1328,8 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            # <<< e5c4 keys <<<
            # >>> e5c5 keys (masters/v33.0/keys.py) >>>
            'p55cheryl', 'w55bed', 'w55chair', 'w55case', 'w55bag', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9',
-           'w55city12', 'w55signs',
+           'w55city12', 'w55street', 'w55signs', 'w55trolley', 'w55plant', 'w55painting', 'w55sofa', 'w55foodcart',
+           'w55taxi',
            # <<< e5c5 keys <<<
            }   # v16.6: episode 3's too — the single-file build carries episode 1 alone (and v24.0: episode 4's)
 HOSTED_ONLY |= E2_ONLY

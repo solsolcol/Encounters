@@ -16,3 +16,18 @@ node tools/prepmeshy.mjs $SRC/original-f55mbag.glb assets/w55mbag.glb 0.22 w 1 0
 # (the kettle's steel band came back a mirror with nothing to reflect: black in every picture; read as paint, a satin
 #  floor and its base colour brought back toward the grey of its picture: PAINT=metal x0.2, roughness at least 0.35, d 0.25)
 PAINT=0.2,0.35,0.25 node tools/prepmeshy.mjs $SRC/original-f55kettle.glb assets/w55kettle.glb 0.24 h 1 0 1024
+# ---- THE CORRIDOR'S CART AND THE LOBBY'S PALM (18 Dec 2026; CP4.1, CP4.3): props/PROMPTS.txt 10 and 11, both passed full
+# size; Meshy's image-to-3D (props/jobs-corridor.json: the cart 40,000, the palm 50,000; 40 credits each), photographed on
+# their own from four sides (tools/shootmodel.mjs) before they were placed: the cart as its picture to the last bottle, the
+# palm full from every side (no flat card).
+#   python3 -I masters/v33.0/people/meshy.py model masters/v33.0/props/jobs-corridor.json
+node tools/prepmeshy.mjs $SRC/original-f55cart.glb assets/w55trolley.glb 1.1 h 1 0 2048    # 1.24 long, 1.10 tall, 0.40 deep
+node tools/prepmeshy.mjs $SRC/original-f55palm.glb assets/w55plant.glb 1.6 h 1 0 2048      # 1.60 tall, its fronds 0.97 across
+# ---- THE STREET'S TAXI AND NOODLE CART, THE LOBBY'S SOFA (18 Dec 2026; CP4.3): props/PROMPTS.txt 14 to 16, each passed full
+# size; Meshy's image-to-3D (props/jobs-street.json: the taxi 60,000, the cart and the sofa 40,000; 40 credits each),
+# photographed on their own from four sides before they were placed: the taxi pink with its blank roof box (its nose to -x),
+# the cart black steel with its pot, bowls, red stool, gas bottle and tied umbrella, the sofa's velvet and carved teak.
+#   python3 -I masters/v33.0/people/meshy.py model masters/v33.0/props/jobs-street.json
+node tools/prepmeshy.mjs $SRC/original-f55taxi.glb assets/w55taxi.glb 4.6 w 1 0 2048        # 4.60 long, 1.91 wide, 1.76 to the roof box
+node tools/prepmeshy.mjs $SRC/original-f55foodcart.glb assets/w55foodcart.glb 1.85 h 1 0 2048  # 1.85 tall, 1.68 long, 0.84 deep
+node tools/prepmeshy.mjs $SRC/original-f55sofa.glb assets/w55sofa.glb 2.05 w 1 0 2048       # 2.05 long, 1.09 to its crest, 0.78 deep
