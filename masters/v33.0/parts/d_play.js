@@ -122,6 +122,9 @@
       info: () => ({ phase, mark: mark(), t: +dayClock.t.toFixed(2), queued: lineQ.length, heard: [...heard], until: +speak.until.toFixed(2),
                      pending: speak.pending ? speak.pending.name : null, applied: booted, busy: play.busy, decOpen, story: storySnap(), world: WORLD.state() }),
       sayLine, queueLine, queueFn, queueGap, dayClock, after,
+      /* (M6: the exchange's live sounds, played inside a breath or DON'T MOVE while the film's clock stands: the play's own
+         sound, which plays nothing for a sound not yet made) */
+      sfx: sfx55,
       /* (a probe's handle on the script as the chapter holds it) */
       script: { SECS, LINES, SAID, VOICED },
       films: FILMSAPI,

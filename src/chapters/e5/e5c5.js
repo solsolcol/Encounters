@@ -398,10 +398,14 @@
       quickHer: 'Tap to catch her',
       quickHerKey: 'Press E to catch her',
       quickMirror: 'Catch it',
+      quickMirrorKey: 'Press E to catch it',
       quickDoor: 'Open the door for her',
+      quickDoorKey: 'Press E to open the door for her',
       stillWord: 'Don’t move',
       breathWord: 'Let go when it stops',
       breathFirst: 'Hold while it bangs. Let go when it stops.',
+      breathHold: 'Hold while it bangs.',
+      breathGo: 'Let go.',
       changeRoom: 'CHANGE THE ROOM',
       /* (the decision's thing to press, her mirror, if he steps back from the question: mine) */
       hotAsk: 'Decide'
@@ -3771,6 +3775,7 @@
     const linenTex = tex(done(THREE, wLinen(), false)); linenTex.anisotropy = 8;
     const mLampShade = M({ color: 0xf0e2c4, map: linenTex, roughness: 0.92, emissive: 0x806030, emissiveMap: linenTex, side: THREE.DoubleSide });
     const mBulb = B({ color: 0xfff2d0 });
+    const mShard = B({ color: 0xbfc6cc, side: THREE.DoubleSide });
     /* (the air conditioner: a warm white plastic, its front panel a little glossier, its slots dark, its one lamp green) */
     const mACw = M({ color: 0xe9e6de, roughness: 0.42, emissive: 0x0e0e0c }), mACp = M({ color: 0xf1efe9, roughness: 0.28, emissive: 0x101010 });
     const mACslot = M({ color: 0x1b1b1a, roughness: 0.85 }), mACled = B({ color: 0x5cff9a });
@@ -4426,9 +4431,16 @@
         const frame = new THREE.Group(); mg.add(frame);
         for (const [cx, cy, w, h] of [[0, fh / 2 - 0.03, fw, 0.06], [0, -fh / 2 + 0.03, fw, 0.06], [-fw / 2 + 0.03, 0, 0.06, fh], [fw / 2 - 0.03, 0, 0.06, fh]]) {
           const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, ft), mGilt); m.position.set(cx, cy, ft / 2); frame.add(m); owned.push(m.geometry); }
-        const glass = new THREE.Mesh(new THREE.PlaneGeometry(fw - 0.1, fh - 0.1), mMirror); glass.position.set(0, 0, ft * 0.6); frame.add(glass); owned.push(glass.geometry);
-        mirrorLive(glass);                                                                   // (build 7: the room in the glass)
-        R.mirror = { g: mg, frame, glass, w: fw, h: fh, at: [X(te), 1.55, Z(0.02)], face: dir };
+        const glass = new THREE.Mesh(new THREE.PlaneGeometry(fw - 0.1, fh - 0.1, 24, 28), mMirror); glass.position.set(0, 0, ft * 0.6); frame.add(glass); owned.push(glass.geometry);
+        const gm = mirrorLive(glass, fw - 0.1, fh - 0.1);                                    // (build 7: the room in the glass)
+        /* (M6) its shards, for the night it falls: small pieces of the glass on the dressing table before it, hidden until then */
+        const sh = new THREE.Group(); sh.name = name + "'s broken glass"; sh.visible = false; G.add(sh);
+        { const Rr = rng(55370 + bi * 7 + (name === 'r916' ? 3 : 0));
+          for (let i = 0; i < 9; i++) { const a = 0.012 + Rr() * 0.03, g = new THREE.BufferGeometry();
+            g.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0, a, 0, a * (0.3 + Rr() * 0.6), a * (Rr() - 0.4), 0, -a * (0.6 + Rr() * 0.5)], 3));
+            g.computeVertexNormals(); owned.push(g);
+            const m = new THREE.Mesh(g, mShard); m.position.set(X(te + (Rr() - 0.5) * 0.9), 0.763 + Rr() * 0.002, Z(0.16 + Rr() * 0.3)); m.rotation.y = Rr() * 6.28; sh.add(m); } }
+        R.mirror = { g: mg, frame, glass, w: fw, h: fh, at: [X(te), 1.55, Z(0.02)], face: dir, u: gm.uniforms, shards: sh, pose: 'hang' };
       }
       /* THE OTHER WALL: the wardrobe by the entry, the luggage rack (P1: "Put your bag down"), the television on its low
          cabinet facing the bed, the minibar and the kettle's tray */
@@ -4538,7 +4550,66 @@
        for one picture, never four) */
     const MIR = { busy: false, n: 0, list: [], warmed: false, sz: new THREE.Vector2(),
                   rt: tex(new THREE.WebGLRenderTarget(256, 256, { samples: 4, type: THREE.HalfFloatType })) };
-    function mirrorLive(glass) {
+    /* (M6) THE CRACK: lines out from where it touched, each a little crooked, branching now and then, rings of short ones
+       round the middle; drawn once, laid on the glass about the touch at a scale (small for a flinch, the whole glass when
+       it falls) */
+    /* THE CRACK, drawn once as a map of the glass's own pieces (the first was white lines painted over the picture, and read
+       as lines, not glass: build 33's pictures). A spider's web from where it was struck, rays out and rings across them;
+       each piece of glass between the breaks tilts a little, so what it shows is moved and its light differs (R and G, 128 =
+       still), and the breaks are thin bright edges (B). Every ray ends inside the map, so a small crack never shows its
+       square. crackS 3 is a hand's width, 0.66 the whole glass. Read as numbers, so no colour space; its smaller copies
+       average the thin edges far off instead of letting them sparkle */
+    const crackTex = (() => {
+      const R = rng(55361), N = 1024, C = N / 2, TAU = Math.PI * 2;
+      const [ca, xa] = wCanvas(N, N), [cb, xb] = wCanvas(N, N);
+      const nR = 15, rays = [];
+      for (let i = 0; i < nR; i++) {
+        const end = N * (0.4 + R() * 0.08), pts = []; let a = (i / nR) * TAU + (R() - 0.5) * 0.24;
+        for (let r = 0; r < end; r += 10 + R() * 8) { a += (R() - 0.5) * 0.07; pts.push([r, a]); }
+        pts.push([end, a]); rays.push({ pts, end, w: 1.3 + R() * 0.8 });
+      }
+      const angAt = (ray, r, wrap) => { const P = ray.pts; let a = P[P.length - 1][1];
+        for (let j = 1; j < P.length; j++) if (P[j][0] >= r) { const u = (r - P[j - 1][0]) / ((P[j][0] - P[j - 1][0]) || 1); a = P[j - 1][1] + (P[j][1] - P[j - 1][1]) * u; break; }
+        return a + (wrap ? TAU : 0); };
+      const at = (r, a) => [C + Math.cos(a) * r, C + Math.sin(a) * r];
+      xa.fillStyle = 'rgb(128,128,0)'; xa.fillRect(0, 0, N, N);
+      xb.fillStyle = '#000'; xb.fillRect(0, 0, N, N); xb.lineCap = 'round'; xb.lineJoin = 'round';
+      const RINGS = [0.028, 0.06, 0.11, 0.18, 0.27, 0.36];
+      for (let i = 0; i < nR; i++) {
+        const A = rays[i], B = rays[(i + 1) % nR], wrap = i === nR - 1, top = Math.min(A.end, B.end);
+        const radii = [0]; RINGS.forEach((q, j) => { const r = N * q * (0.88 + R() * 0.24); if (r < top - 14 && (j === 0 || R() < 0.72)) radii.push(r); });
+        radii.push(top);
+        for (let j = 0; j + 1 < radii.length; j++) {
+          const r0 = radii[j], r1 = radii[j + 1], P = [];
+          for (let r = r0; r < r1; r += 8) P.push(at(r, angAt(A, r)));
+          const a1 = angAt(A, r1), b1 = angAt(B, r1, wrap);
+          for (let m = 0; m <= 6; m++) P.push(at(r1, a1 + (b1 - a1) * m / 6));
+          for (let r = r1; r > r0; r -= 8) P.push(at(r, angAt(B, r, wrap)));
+          if (r0 > 0) { const a0 = angAt(A, r0), b0 = angAt(B, r0, wrap); for (let m = 6; m >= 0; m--) P.push(at(r0, a0 + (b0 - a0) * m / 6)); }
+          const mg = 1.0 - 0.55 * (r1 / (N * 0.48)), dx = (R() * 2 - 1) * mg, dy = (R() * 2 - 1) * mg;
+          xa.fillStyle = 'rgb(' + Math.round(128 + dx * 110) + ',' + Math.round(128 + dy * 110) + ',0)';
+          xa.beginPath(); P.forEach((p, n) => n ? xa.lineTo(p[0], p[1]) : xa.moveTo(p[0], p[1])); xa.closePath(); xa.fill();
+          /* the ring's break across this piece, where there is one */
+          if (j + 1 < radii.length - 1) { xb.strokeStyle = 'rgba(255,255,255,' + (0.55 + R() * 0.35).toFixed(2) + ')'; xb.lineWidth = 0.8 + R() * 0.5;
+            xb.beginPath(); for (let m = 0; m <= 6; m++) { const q = at(r1 * (0.985 + R() * 0.03), a1 + (b1 - a1) * m / 6); m ? xb.lineTo(q[0], q[1]) : xb.moveTo(q[0], q[1]); } xb.stroke(); }
+        }
+      }
+      /* the rays, thinning as they run out, a few short branches off them */
+      for (const ray of rays) { const P = ray.pts;
+        for (let j = 1; j < P.length; j++) { const u = P[j][0] / ray.end, q0 = at(P[j - 1][0], P[j - 1][1]), q1 = at(P[j][0], P[j][1]);
+          xb.strokeStyle = 'rgba(255,255,255,' + (0.95 - 0.45 * u).toFixed(2) + ')'; xb.lineWidth = ray.w * (1 - 0.55 * u);
+          xb.beginPath(); xb.moveTo(q0[0], q0[1]); xb.lineTo(q1[0], q1[1]); xb.stroke();
+          if (R() < 0.08 && u > 0.2 && u < 0.85) { let a = P[j][1] + (R() < 0.5 ? -1 : 1) * (0.4 + R() * 0.5), q = q1;
+            xb.lineWidth = 0.7; xb.strokeStyle = 'rgba(255,255,255,0.5)'; xb.beginPath(); xb.moveTo(q[0], q[1]);
+            for (let m = 0; m < 4; m++) { a += (R() - 0.5) * 0.4; q = [q[0] + Math.cos(a) * 9, q[1] + Math.sin(a) * 9]; xb.lineTo(q[0], q[1]); } xb.stroke(); } } }
+      /* where it struck, the glass crushed white */
+      { const g = xb.createRadialGradient(C, C, 0, C, C, N * 0.016); g.addColorStop(0, 'rgba(255,255,255,0.95)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+        xb.fillStyle = g; xb.beginPath(); xb.arc(C, C, N * 0.016, 0, TAU); xb.fill(); }
+      const ia = xa.getImageData(0, 0, N, N), ib = xb.getImageData(0, 0, N, N), d = ia.data, e = ib.data;
+      for (let n = 0; n < d.length; n += 4) { d[n + 2] = e[n]; d[n + 3] = 255; }
+      xa.putImageData(ia, 0, 0);
+      const t = tex(new THREE.CanvasTexture(ca)); t.colorSpace = THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.anisotropy = 4; return t; })();
+    function mirrorLive(glass, gw = 0.86, gh = 1.02) {
       const rt = MIR.rt;
       /* (the picture at this share of the screen's own pixels, its edges smoothed by four samples: a phone's was 0.45 with
          none, and its glass showed every edge of the room in steps (CP5.1's pictures, 18 Dec 2026); a phone is held to the
@@ -4547,14 +4618,51 @@
       const tm = new THREE.Matrix4(), cam = new THREE.PerspectiveCamera(), pl = new THREE.Plane(), nrm = new THREE.Vector3(), at = new THREE.Vector3(),
             eye = new THREE.Vector3(), rot = new THREE.Matrix4(), look = new THREE.Vector3(), view = new THREE.Vector3(), tgt = new THREE.Vector3(),
             clip = new THREE.Vector4(), q = new THREE.Vector4();
+      /* (M6, the night's exchange: the plan's 9.5) the glass RIPPLES on the side that is struck as the room speaks (the
+         picture in it moved like water there); A DARK SHAPE PRESSES OUT of it toward him at the fifth answer (the glass
+         bulges about it, the room in it bent round it; at its middle nearly black, smoke at its edge and red there; no
+         figure: the plan's 4.3); where it touched, a CRACK; fallen, cracked all over. Each zero is the glass as it was */
       const mat = new THREE.ShaderMaterial({
-        uniforms: { tDiffuse: { value: rt.texture }, textureMatrix: { value: tm }, tint: { value: new THREE.Color(0x8e959c) }, dim: { value: 0.86 } },
-        vertexShader: 'uniform mat4 textureMatrix; varying vec4 vUv;\nvoid main() { vUv = textureMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-        fragmentShader: ['uniform sampler2D tDiffuse; uniform vec3 tint; uniform float dim; varying vec4 vUv;',
-          'float ov(float b, float c) { return b < 0.5 ? 2.0 * b * c : 1.0 - 2.0 * (1.0 - b) * (1.0 - c); }',
+        uniforms: { tDiffuse: { value: rt.texture }, textureMatrix: { value: tm }, tint: { value: new THREE.Color(0x8e959c) }, dim: { value: 0.86 },
+                    ripple: { value: 0 }, rT: { value: 0 }, side: { value: -1 }, press: { value: 0 }, pc: { value: new THREE.Vector2(0.44, 0.56) },
+                    gs: { value: new THREE.Vector2(gw, gh) }, crack: { value: 0 }, crackS: { value: 2.4 }, crackTex: { value: crackTex } },
+        vertexShader: ['uniform mat4 textureMatrix; uniform float press; uniform vec2 pc; uniform vec2 gs; varying vec4 vUv; varying vec2 vLoc;',
           'void main() {',
-          '  vec3 b = texture2DProj(tDiffuse, vUv).rgb;',
-          '  vec3 c = vec3(ov(b.r, tint.r), ov(b.g, tint.g), ov(b.b, tint.b)) * dim;',
+          '  vec3 p = position; vLoc = p.xy / gs + 0.5;',
+          '  vec2 q = (vLoc - pc) * gs;',
+          '  p.z += press * 0.085 * exp(-dot(q, q) / (0.012 + 0.05 * press));',
+          '  vUv = textureMatrix * vec4(p, 1.0); gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); }'].join('\n'),
+        fragmentShader: ['uniform sampler2D tDiffuse; uniform vec3 tint; uniform float dim; varying vec4 vUv; varying vec2 vLoc;',
+          'uniform float ripple; uniform float rT; uniform float side; uniform float press; uniform vec2 pc; uniform vec2 gs;',
+          'uniform float crack; uniform float crackS; uniform sampler2D crackTex;',
+          'float ov(float b, float c) { return b < 0.5 ? 2.0 * b * c : 1.0 - 2.0 * (1.0 - b) * (1.0 - c); }',
+          'float hs(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+          'float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);',
+          '  return mix(mix(hs(i), hs(i + vec2(1.0, 0.0)), f.x), mix(hs(i + vec2(0.0, 1.0)), hs(i + vec2(1.0, 1.0)), f.x), f.y); }',
+          'void main() {',
+          '  vec4 u = vUv; float ln = 0.0, lit = 1.0;',
+          '  if (ripple > 0.001) {',
+          '    float m = smoothstep(-0.05, 0.3, (vLoc.x - 0.5) * side);',
+          '    float w = sin(vLoc.y * 38.0 + rT * 9.0) * 0.6 + sin(vLoc.y * 21.0 - rT * 6.0 + vLoc.x * 9.0) * 0.4;',
+          '    u.xy += vec2(w, w * 0.5) * ripple * m * 0.012 * u.w; }',
+          '  if (crack > 0.001) { vec2 cu = (vLoc - pc) * gs / gs.y * crackS + 0.5;',
+          '    float inb = step(0.0, cu.x) * step(cu.x, 1.0) * step(0.0, cu.y) * step(cu.y, 1.0) * crack;',
+          '    vec4 ck = texture2D(crackTex, cu);',
+          '    u.xy += (ck.rg - 0.5) * 0.045 * inb * u.w;',
+          '    lit = 1.0 + (ck.r - ck.g) * 0.5 * inb;',
+          '    ln = min(1.0, ck.b * 1.5) * inb; }',
+          '  vec3 b = texture2DProj(tDiffuse, u).rgb;',
+          '  vec3 c = vec3(ov(b.r, tint.r), ov(b.g, tint.g), ov(b.b, tint.b)) * dim * lit;',
+          '  if (press > 0.001) {',
+          '    vec2 q = (vLoc - pc) * gs;',
+          '    float n = vn(q * 9.0 + vec2(rT * 0.5, -rT * 0.35)) * 0.6 + vn(q * 23.0 - vec2(rT * 0.9, rT * 0.2)) * 0.4;',
+          '    float r = 0.05 + press * 0.27, d = length(q) + (n - 0.5) * 0.09;',
+          '    float core = 1.0 - smoothstep(r * 0.45, r, d);',
+          '    float rim = smoothstep(r * 0.62, r, d) * (1.0 - smoothstep(r, r * 1.3, d));',
+          '    c = mix(c, vec3(0.012, 0.008, 0.008), core * min(1.0, press * 1.5));',
+          '    c += vec3(0.5, 0.04, 0.025) * rim * min(1.0, press * 1.3); }',
+          '  if (ln > 0.001) c = mix(c, vec3(0.86, 0.89, 0.92), ln * 0.8);',
+          '  c *= 1.0 - crack * 0.12 * step(crackS, 1.2);',
           '  gl_FragColor = vec4(c, 1.0);',
           '  #include <tonemapping_fragment>',
           '  #include <colorspace_fragment>',
@@ -4602,6 +4710,7 @@
         renderer.getDrawingBufferSize(MIR.sz); wc.aspect = MIR.sz.x / Math.max(1, MIR.sz.y); wc.updateProjectionMatrix();
         wc.position.copy(wv).addScaledVector(wn, 2.2); wc.position.y += 0.07; wc.lookAt(wv); wc.updateMatrixWorld();
         draw(renderer, sc, wc); } });
+      return mat;
     }
     /* the mirrors' warm: a mesh that is never shown, so only the engine's warm passes (which show everything for one drawing,
        under the curtain) ever draw it; the first such pass with the world ready draws each mirror's picture once */
@@ -4615,10 +4724,33 @@
         MIR.warmed = true; for (const M0 of MIR.list) M0.warm(r, sc);
       };
     }
+    /* (M6) THE MIRROR AT THE END OF THE EXCHANGE (the plan's 9.5): `hang` on its hooks; `in`, caught, set down on the
+       dressing table against the wall with its face in (the wall either side of the table leaves no room for it to stand
+       on the carpet: the lamps' table one side, the window's curtain the other, the stool before it); `broken`, missed: it
+       dropped from its hooks onto the dressing table, leaning on the wall a little crooked, its glass shattered, its pieces
+       on the table. Each pose is laid by mirrorAt (a pose that is not `hang` holds still) */
+    function mirrorPose(name, pose = 'hang') {
+      const R = ROOMS[name]; if (!R || !R.mirror) return;
+      R.mirror.pose = pose; R.mirror.shards.visible = pose === 'broken';
+      if (pose === 'broken') mirrorFx(name, { crack: 1, crackS: 0.66, pc: [0.47, 0.55] });
+      else if (pose === 'hang') mirrorFx(name, null);
+    }
+    /* the glass's moments: `ripple` (0..1) on the side struck, `t` its clock, `side`, `press` the shape (0..1) at `pc` (a
+       place on the glass, 0..1 across and up), `crack` (0..1) at `pc` at `crackS` (3 a hand's width, 0.66 the whole glass);
+       null puts the glass back as it was */
+    function mirrorFx(name, o) {
+      const R = ROOMS[name]; if (!R || !R.mirror || !R.mirror.u) return; const U = R.mirror.u;
+      if (!o) { U.ripple.value = 0; U.press.value = 0; U.crack.value = 0; U.crackS.value = 2.4; return; }
+      if (o.ripple != null) U.ripple.value = +o.ripple || 0; if (o.t != null) U.rT.value = +o.t || 0; if (o.side != null) U.side.value = o.side;
+      if (o.press != null) U.press.value = +o.press || 0; if (o.pc) U.pc.value.set(o.pc[0], o.pc[1]);
+      if (o.crack != null) U.crack.value = +o.crack || 0; if (o.crackS != null) U.crackS.value = +o.crackS || 2.4;
+    }
     function mirrorAt(name, shake = 0, t = 0, side = -1, tilt = 0) {
       const R = ROOMS[name]; if (!R || !R.mirror) return;
       const F = R.mirror.frame, a = shake * (Math.sin(t * 61) * 0.6 + Math.sin(t * 37 + 1.3) * 0.4);
       F.rotation.set(0, 0, 0); F.position.set(0, 0, 0);
+      if (R.mirror.pose === 'in') { F.rotation.set(-0.09, Math.PI, 0); F.position.set(0, -0.232, 0.085); return; }
+      if (R.mirror.pose === 'broken') { F.rotation.set(-0.09, 0, 0.05); F.position.set(0.02, -0.207, 0.035); return; }
       /* struck on one side, it rocks about the other hook: a turn about its upright middle and a little lift on that side */
       F.rotation.y = a * 0.035 * side; F.rotation.z = a * 0.02 * -side; F.position.z = Math.abs(a) * 0.012;
       if (tilt > 0) { F.rotation.x = -tilt * 0.9; F.position.z += tilt * 0.12; F.position.y = -tilt * 0.35; }
@@ -5349,7 +5481,7 @@
       liftDoors(9, 1); liftDoors(12, 1); liftDoors('L', 0);
       liftCall(9, false); liftCall(12, false);
       lampsAll(9, 1); lampsAll(12, 1);
-      for (const n of Object.keys(ROOMS)) { curtainsAt(n, 0); mirrorAt(n, 0); }
+      for (const n of Object.keys(ROOMS)) { curtainsAt(n, 0); mirrorPose(n, 'hang'); mirrorAt(n, 0); }
       liftNum('9');
       for (const k of Object.keys(lookOver)) delete lookOver[k];
       worldLook('ROOM');
@@ -5402,7 +5534,7 @@
     /* (build 7) his backpack on 914's rack, from the moment he puts it down (the play derives it from its ledger every frame) */
     function bagOn(on) { const g = ROOMS.r914 && ROOMS.r914.bagG; if (g && g.visible !== !!on) g.visible = !!on; }
     const WORLD = { things, look: worldLook, light: worldLight, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, liftCall, liftNum, lampK, lampsAll,
-                    curtainsAt, mirrorAt, FLOORS, ROOMS, bagOn, taxi: taxiG,
+                    curtainsAt, mirrorAt, mirrorPose, mirrorFx, FLOORS, ROOMS, bagOn, taxi: taxiG,
                     place: { FL9, FL12, LOB, COR, BAYS, CAR, RIN, LB, DESK, BR, ST, B914, B916, ZSHARE, doorZ },
                     state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), pocket: pocketW,
                                     doors: { '914': FLOORS[9].doors['914'].k, '916': FLOORS[9].doors['916'].k },
@@ -7799,6 +7931,7 @@
     }
     function storyReset() {
       play.run++; play.busy = false; play.found = new Set(); decOpen = false;
+      recReset(); exReset();
       soundReset();
       if (kit && kit.captions) kit.captions(null);
       playClear();
@@ -8010,9 +8143,30 @@
           if (post) post(t);
           f1Levels();
         },
-        end() { F1.film = ''; if (kit && kit.press) kit.press(0); for (const n of Object.keys(WORLD.ROOMS)) WORLD.mirrorAt(n, 0); if (onEnd) onEnd(); }
+        end() { F1.film = ''; if (kit && kit.press) kit.press(0); for (const n of Object.keys(WORLD.ROOMS)) { WORLD.mirrorPose(n, 'hang'); WORLD.mirrorAt(n, 0); } exReset(); if (onEnd) onEnd(); }
       };
     }
+    /* (M6) THE EXCHANGE'S LIVE STATE (the plan's 9.5; written by y_endings.js's exchange as he holds his breath, read by
+       the ending's picture every frame): while a breath or DON'T MOVE is open the film's own clock stands still (eventWait),
+       so what moves then (the mirror's shake and its rippling glass, the shape pressing out of it, Cheryl's pull on his arm)
+       moves on the wall clock from here. `on` the exchange under way; `shake` and `ripple` the room speaking; `press` the
+       shape (0..1) at `pc`; `crack` where it touched; `tilt` the mirror off a hook; `pose` its end (hang, in, broken);
+       `jolt` a pull on his arm (its strength, easing off) */
+    const EX0 = () => ({ on: false, shake: 0, ripple: 0, press: 0, pc: [0.44, 0.58], crack: 0, crackS: 2.4, tilt: 0, pose: 'hang', jolt: 0, joltAt: 0,
+                         black: false, late: false, flinch: false, flinch1At: null, flinch2At: null, lastT: 0, breath: false, knocked: {}, pulled: false, nextBang: 0 });
+    const EX = EX0();
+    function exReset() { Object.assign(EX, EX0()); }
+    /* THE NIGHT'S RECORD of the exchange (the card at the end reads it: the plan's 9.6; CP6.3): clean answers of seven, held
+       past the window, early, flinches, the mirror caught (true, false or null where there was no catch), A's door, a
+       black-out, the instinct pressed. Kept past the film's end; put back by the chapter's reset (storyReset) */
+    const REC0 = () => ({ clean: 0, held: 0, early: 0, flinch: 0, mirror: null, door: null, black: false, changed: false });
+    const REC = REC0();
+    function recReset() { Object.assign(REC, REC0()); }
+    /* where the exchange's quick moments are marked: the mirror's hook on its struck side (his left as he faces it), and her
+       door's handle (A, with the pipes) */
+    const _hk = new THREE.Vector3();
+    const hookAt = () => { const M = R6.mirror; M.g.updateMatrixWorld(true); M.g.localToWorld(_hk.set(-0.36, 0.5, 0.06)); return { x: _hk.x, y: _hk.y, z: _hk.z }; };
+    const doorAt = () => ({ x: FL9.x + RIN.x0 + 0.3, y: 1.05, z: FL9.z + doorZ(B916) });
     /* where Cheryl stands in a film: her station's place, else a point given */
     const herAt = (x, z, ry, t) => standF(cast.cheryl, x, z, ry, t);
 
@@ -8196,15 +8350,28 @@
       ];
       const looks = [[0, 'LAMPS'], [T.lobby, 'LOBBY'], [T.after, k === 'D' ? 'MORNING' : 'HALL12']];
       return stubFilm('end' + k, keys, looks, (t) => {
-        if (t < T.lobby) { herAt(STATION.ask.cheryl.x, STATION.ask.cheryl.z, STATION.ask.cheryl.ry, t); WORLD.mirrorAt('r916', t >= T.link && t < T.quiet ? 0.6 : 0, t, -1, 0); }
+        if (t < T.lobby) {
+          herAt(STATION.ask.cheryl.x, STATION.ask.cheryl.z, STATION.ask.cheryl.ry, t);
+          /* (M6) the exchange drives the mirror from its live state; before it and after it, the film's own clock */
+          if (EX.on) { const now = performance.now() / 1000;
+            WORLD.mirrorPose('r916', EX.pose); WORLD.mirrorAt('r916', EX.shake, now, -1, EX.tilt);
+            WORLD.mirrorFx('r916', { ripple: EX.ripple, t: now, side: -1, press: EX.press, pc: EX.pc, crack: EX.crack, crackS: EX.crackS }); }
+          else { WORLD.mirrorPose('r916', EX.pose); WORLD.mirrorAt('r916', t >= T.link && t < T.quiet ? 0.6 : 0, t, -1, 0); }
+        }
         else hideF(cast.cheryl);
+      }, () => {
+        /* a pull on his arm (B's second answer): the lens knocked aside and easing back on the wall clock */
+        if (!(EX.jolt > 0)) return;
+        const u = performance.now() / 1000 - EX.joltAt, k0 = EX.jolt * Math.exp(-u * 3.2);
+        if (k0 < 0.002) { EX.jolt = 0; return; }
+        camera.rotation.z += Math.sin(u * 23) * 0.03 * k0; camera.rotation.y += Math.sin(u * 17 + 0.7) * 0.05 * k0;
       });
     }
 
     /* ================================================================ WHAT THE OTHER PIECES TAKE FROM HERE */
     const FILMSAPI = {
-      films: { open: picOpen, knock: picKnock, knockB: picKnockB, mirror: picMirror, mirrorB: picMirrorB, glimpse: picGlimpse, tripAt },
-      end: endPic,
+      films: { open: picOpen, knock: picKnock, knockB: picKnockB, mirror: picMirror, mirrorB: picMirrorB, glimpse: picGlimpse, tripAt, hookAt, doorAt },
+      end: endPic, ex: EX, exReset, rec: REC, recReset,
       helpers: { track: f1Track, look: f1Look, lens: f1Lens, aim: f1Aim, levels: f1Levels },
       state: () => ({ film: F1.film, shot: F1.shot, look: F1.lit }),
       people: () => people, shot: () => F1.shot
@@ -8333,6 +8500,9 @@
       info: () => ({ phase, mark: mark(), t: +dayClock.t.toFixed(2), queued: lineQ.length, heard: [...heard], until: +speak.until.toFixed(2),
                      pending: speak.pending ? speak.pending.name : null, applied: booted, busy: play.busy, decOpen, story: storySnap(), world: WORLD.state() }),
       sayLine, queueLine, queueFn, queueGap, dayClock, after,
+      /* (M6: the exchange's live sounds, played inside a breath or DON'T MOVE while the film's clock stands: the play's own
+         sound, which plays nothing for a sound not yet made) */
+      sfx: sfx55,
       /* (a probe's handle on the script as the chapter holds it) */
       script: { SECS, LINES, SAID, VOICED },
       films: FILMSAPI,
@@ -8365,26 +8535,198 @@
   /* WHAT THE NIGHT LEFT (the plan's 9.4), read off the stage as the ending begins */
   const ledgerOf = (api) => new Set((api && api.stage && api.stage.ledger) ? api.stage.ledger() : []);
   const has = (L, c) => L.has(c);
-  /* each ending's clock from its ledger: the connection (@link) and the quiet (@quiet) where the exchange will be played,
-     the lobby (@lobby) and what comes after (@after) */
+  /* THE EXCHANGE, PLAYED (M6, CP6.2; the plan's 9.5, the case's heart, in all four endings). SEVEN ANSWERS: each one HOLD
+     YOUR BREATH (the breath kind: his holding opens the room's turn, the banging and the glass rippling on its struck side
+     for `turn` seconds of his holding; then it stops, and he lets go inside `win`: in it, a clean answer; before it, he
+     interrupts and the turn is taken once more; held past it, he gasps, Sanity -4, and it counts as held), each answered
+     by the voice in his mouth for `ans` seconds of the film (the white at the edges of his sight brightening). AT THE FIFTH,
+     DON'T MOVE (the hold kind's ring, 8 s, the film running on under it while the shape presses out of the glass toward
+     him): held, it sinks back; flinched, the glass cracks where it touched, Sanity -10, and it comes again (a second DON'T
+     MOVE, 6 s). After the seventh, THE QUIET; then (A, B, D) the hook the night loosened gives: QUICK "Catch it" (caught:
+     set down face in; missed: it drops onto the dressing table and the glass breaks); then THE INSTINCT, CHANGE THE ROOM,
+     pressed (never a timer). EACH ENDING'S OWN: B, Cheryl pulls his arm and says his name as the second turn begins (a
+     window harder to judge); C, she shakes him at the fifth as he asked: the shape snaps back, the mirror lurches off a hook
+     (QUICK at once), then it takes him again with a second DON'T MOVE; D, her knocks through the wall in the second and
+     third turns (the banging pausing under them: a let-go there is early), her scream through the wall at the fifth.
+     "Hello?" (the ledger's H) shortens the first two windows; A with the pipes (P) has her argue at the door and a QUICK
+     to open it for her (missed: the first turn starts late). Sanity at 12 or under: he blacks out, and the rest runs
+     without him (the plan's 9.6) */
+  const EXCH = { turn: [5.2, 5.8, 4.8, 6.4, 0, 6.9, 7.6], win: [0.70, 0.66, 0.60, 0.55, 0, 0.50, 0.45], roused: 0.15,
+                 ans: 3.4, dm: 8.0, dm2: 6.0, held: 4, flinch: 10, floor: 12, close: 1.15, lateFirst: 1.2 };
+  /* each ending's clock from its ledger: the connection (@link), the seven answers (@a1 to @a7, the fifth DON'T MOVE at
+     @dm and @dm2), the quiet (@quiet), the hook and its catch (@hook, @catch), the instinct (@change), the lobby (@lobby)
+     and what comes after (@after) */
   function endClock(k, L) {
     const P = has(L, 'P'), X = has(L, 'X');
-    const link = [['@link'], [0.6], ['zv55l1', 0.8], ['zv55l2', 1.2], ['zv55l3', 1.0], ['@quiet'], [1.0], ['zv55q1', 0.8], ['zv55q2', 1.0]];
+    const link = [['@link'], [0.6], ['zv55l1', 0.5],
+      ['@a1'], [EXCH.ans], ['zv55l2', 0.4],
+      ['@a2'], [EXCH.ans], ['@a3'], [EXCH.ans], ['@a4'], [EXCH.ans],
+      ['zv55l3', 0.3], ['@dm'], [EXCH.dm + 0.8], ['@dm2'], [EXCH.dm2 + 0.8],
+      ['@a6'], [EXCH.ans], ['@a7'], [EXCH.ans],
+      ['@quiet'], [0.8], ['zv55q1', 0.5]].concat(k === 'C' ? [] : [['@hook'], [1.3], ['@catch'], [1.5]], [['zv55q2', 0.4], ['@change'], [0.8]]);
     let list;
-    if (k === 'A') list = [['ch55a1', 0.6], ['ch55a2', 0.4], ['zv55a1', 0.5]].concat(P ? [['ch55a9', 0.4], ['zv55a9', 0.5]] : [])
+    if (k === 'A') list = [['ch55a1', 0.6], ['ch55a2', 0.4], ['zv55a1', 0.5]].concat(P ? [['ch55a9', 0.4], ['zv55a9', 0.3], ['@door'], [1.6]] : [])
       .concat([['zv55a2', 0.8]], link, [['ch55a3', 0.4], ['zv55a3', 0.3], ['ch55a4', 0.4], ['zv55a4', 0.8], ['@lobby'], [0.8], ['ck55a1', 0.4]],
               X ? [['ck55a2', 0.4]] : [], [['ch55a5', 0.8], ['@after'], [1.2], ['ch55a6', 0.6], ['zv55a5', 0.6], ['ch55a7', 0.6], ['zv55a6', 1.6], ['@black']]);
     else if (k === 'B') list = [['ch55b1', 0.5], ['ch55b2', 0.6]].concat(link, [['ch55b4', 0.4], ['zv55b1', 0.4], ['ch55b5', 0.4], ['zv55b2', 0.8], ['@lobby'], [0.8], ['ck55b1', 0.4]],
               X ? [['ck55b2', 0.4]] : [], [['@after'], [1.0], ['zv55b3', 0.8], ['ch55b6', 1.6], ['@black']]);
-    else if (k === 'C') list = [['ch55c1', 0.4], ['zv55c1', 0.6]].concat(link, [['ch55c2', 0.6], ['ch55c3', 0.5], ['zv55c2', 0.8], ['@lobby'], [1.0], ['@after'], [0.8], ['ch55c4', 0.6],
+    else if (k === 'C') list = [['ch55c1', 0.4], ['zv55c1', 0.6]].concat(link, [['ch55c3', 0.5], ['zv55c2', 0.8], ['@lobby'], [1.0], ['@after'], [0.8], ['ch55c4', 0.6],
               ['zv55c3', 1.6], ['@black']]);
     else list = [['ch55d1', 0.4], ['zv55d1', 0.5]].concat(has(L, 'P') ? [['ch55d2', 0.6]] : [['ch55d9', 0.4], ['ch55d8', 0.6]], link,
               [['ch55d3', 0.5], ['ch55d4', 0.6], ['zv55d2', 0.8], ['@lobby'], [0.6], ['ch55d5', 0.3], ['ck55d1', 0.8], ['zv55d3', 0.8], ['@after'], [1.4], ['ch55d6', 1.6], ['@black']]);
-    const T = tl(0.8, list); T.end = T.black + 1.6; return T;
+    const T = tl(0.8, list); T.end = T.black + 1.6;
+    /* (the lines said INSIDE the exchange, at its own moments: B's "Zav. Please." as the second turn begins; C's "Zav! Zav,
+       wake up!" as she shakes him at the fifth) */
+    if (k === 'B') T.ch55b3 = T.a2;
+    if (k === 'C') T.ch55c2 = T.dm + 2.4;
+    return T;
+  }
+  function exchange(k, c, api, T, L) {
+    const { rawK } = api, K = api.kit, S = api.stage, EX = S.films.ex, REC = S.films.rec, D = DATA.words;
+    /* (every moment at a time the clock really has: a time that is not a number is said on the console and left out, never
+       run at the film's first frame, which is what an unnamed moment did on its first build) */
+    const ok = (t, what) => { if (Number.isFinite(t)) return true; console.warn('e5c5: the exchange has no time for ' + what); return false; };
+    const step = (t, fn) => { if (ok(t, 'a step')) api.step(t, fn); };
+    const tr = (t0, t1, fn, e) => { if (ok(t0, 'a track') && ok(t1, 'a track')) api.tr(t0, t1, fn, e); };
+    const waitAt = (t, o, done) => { if (ok(t, 'a moment')) api.eventWait(t, o, done); };
+    const fine = typeof document !== 'undefined' && !!(document.body && document.body.classList.contains('finePtr'));
+    const snd = (n, v = 0.8, pan = 0) => { if (S.sfx) S.sfx(n, v, pan); };
+    const now = () => performance.now() / 1000;
+    const sane = () => { const v = K && K.stat ? K.stat('sanity') : 100; if (v != null && v <= EXCH.floor && !EX.black) { EX.black = true; REC.black = true;
+      if (K && K.edge) K.edge({ color: [255, 255, 255], k: 1, secs: 1.2, cine: true }); } };
+    /* the connection: the white comes in at the edges of his sight; the room's own voice will speak through the glass */
+    step(T.link, () => { EX.knocked = {}; });
+    /* ONE TRACK DRAWS THE EXCHANGE, from the film's own clock and what he has done (a film calls every track it has passed on
+       every frame with the clock's time, so a track of its own for each piece kept writing its last value over everything
+       after it: the shape stayed full on the glass to the end, build 33). While a breath is open the film's clock stands,
+       and the breath's own callbacks move the room's turn (EX.breath) */
+    const ANS = [1, 2, 3, 4, 6, 7].map(i => T['a' + i]).filter(Number.isFinite);
+    const sm = (u) => { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u); };
+    const voiceAt = (t) => { for (const a of ANS) if (t >= a && t < a + EXCH.ans) return Math.sin(Math.PI * (t - a) / EXCH.ans); return 0; };
+    const pressAt = (t) => {
+      const DM = T.dm, DM2 = T.dm2, d1 = EXCH.dm, d2 = EXCH.dm2;
+      if (!(t >= DM)) return 0;
+      if (k === 'C') {
+        if (t < DM + 2.4) return 0.6 * sm((t - DM) / 2.4);
+        if (t < DM2) return 0;
+        if (t < DM2 + d2) { const f = EX.flinch2At; return f != null && t >= f ? Math.max(0.3, 1 - (t - f) * 0.6) : 0.9 * sm((t - DM2) / d2); }
+        return Math.max(0, 0.9 * (1 - (t - DM2 - d2) / 1.2));
+      }
+      const f1 = EX.flinch1At, f2 = EX.flinch2At;
+      if (t < DM + d1) return f1 != null && t >= f1 ? Math.max(0.35, 1 - (t - f1) * 0.6) : 0.92 * sm((t - DM) / d1);
+      if (t < DM2) return f1 != null ? 0.35 : Math.max(0, 0.92 * (1 - (t - DM - d1) / 1.2));
+      if (f1 == null) return 0;
+      if (t < DM2 + d2) return f2 != null && t >= f2 ? Math.max(0.3, 1 - (t - f2) * 0.6) : 0.35 + 0.57 * sm((t - DM2) / d2);
+      return Math.max(0, 0.92 * (1 - (t - DM2 - d2) / 1.2));
+    };
+    tr(T.link, T.end, (kk, t) => {
+      EX.lastT = t;
+      if (t >= T.lobby) { if (EX.on) { EX.on = false; EX.shake = 0; EX.ripple = 0; EX.press = 0; if (K && K.edge) K.edge(null); } return; }
+      EX.on = true;
+      /* the white at the edges of his sight: there through the whole exchange, brighter as the voice in his mouth answers,
+         gone in the quiet; all of it in a black-out */
+      let white = t >= T.quiet ? Math.max(0, 0.3 * (1 - (t - T.quiet) / 1.6)) : 0.3 + 0.45 * voiceAt(t);
+      if (EX.black) white = 1;
+      if (K && K.edge) K.edge({ color: [255, 255, 255], k: white, secs: 0.01, cine: true });
+      if (!EX.breath) { EX.shake = 0; EX.ripple = t < T.quiet ? 0.25 * voiceAt(t) : 0; }
+      EX.press = pressAt(t);
+      /* the mirror on its hooks: C's lurch at the fifth; A, B and D's hook giving in the quiet, then caught or fallen */
+      if (k === 'C') {
+        if (t < T.dm + 2.4) EX.tilt = 0;
+        else if (REC.mirror === true) EX.tilt = 0;
+        else if (REC.mirror === false) { EX.tilt = 0.3; EX.crack = 1; EX.crackS = 0.66; EX.pc = [0.47, 0.55]; }
+        else EX.tilt = 0.24;
+      } else if (Number.isFinite(T.hook)) {
+        if (t < T.hook) EX.tilt = 0;
+        else if (t < T.catch) EX.tilt = 0.22 * sm((t - T.hook) / (T.catch - T.hook));
+        else { const u = t - T.catch;
+          if (REC.mirror === true) { if (u >= 0.25) { EX.pose = 'in'; EX.tilt = 0; } else EX.tilt = 0.22; }
+          else if (REC.mirror === false) {
+            if (u < 0.3) EX.tilt = 0.22 + 0.48 * (u / 0.3);
+            else { if (EX.pose !== 'broken') snd('u55break', 1.0, -0.3); EX.pose = 'broken'; EX.tilt = 0; EX.crack = 1; EX.crackS = 0.66; EX.pc = [0.47, 0.55]; } }
+          else EX.tilt = 0.22; }
+      }
+    }, rawK);
+    /* A, with the pipes: she argues at the door; a QUICK to open it for her before it takes him */
+    if (Number.isFinite(T.door)) {
+      const D0 = S.films.films.doorAt();
+      waitAt(T.door, { kind: 'timed', ring: true, demo: 'quick', at: D0, word: fine ? D.quickDoorKey : D.quickDoor, open: 0, close: EXCH.close, guard: 0.15 },
+        (r) => { REC.door = !!(r && r.ok); if (!REC.door) EX.late = true; });
+    }
+    /* SEVEN ANSWERS (the fifth is DON'T MOVE) */
+    for (const i of [1, 2, 3, 4, 6, 7]) {
+      const at = T['a' + i]; if (!Number.isFinite(at)) continue;
+      const o = { kind: 'breath', breaths: [{ enough: 5, edge: 5.7, lead: 0.25, told: true }], idle: 16, gain: 0, cost: EXCH.held, costStat: 'sanity',
+                  openWord: i === 1 ? D.breathFirst : D.breathHold, closeWord: D.breathGo, restWord: '', at: { sx: 0.5, sy: 0.82 }, low: true };
+      o.onLevel = (lv, held, bi, st) => {
+        const b = o.breaths[0], kE = b.enough / b.edge;
+        if (held && lv < kE) {
+          /* D: her knocks through the wall in the second and third turns, the banging pausing under them */
+          const p0 = kE * 0.46, p1 = p0 + 0.7 / b.edge, pause = k === 'D' && (i === 2 || i === 3) && lv > p0 && lv < p1;
+          if (pause && !EX.knocked[i]) { EX.knocked[i] = true; snd('u55knock', 0.9, 0.7); }
+          EX.shake = pause ? 0 : 0.78; EX.ripple = pause ? 0.15 : 0.95;
+          if (!pause && now() >= (EX.nextBang || 0)) { EX.nextBang = now() + 0.5 + (i % 3) * 0.06; snd('u55bang', 0.9, -0.4); }
+          /* B: she pulls his arm in the second turn */
+          if (k === 'B' && i === 2 && !EX.pulled && lv > kE * 0.35) { EX.pulled = true; EX.jolt = 1; EX.joltAt = now(); }
+        } else { EX.shake = Math.max(0, EX.shake - 0.1); EX.ripple = Math.max(0, EX.ripple - 0.05); }
+      };
+      o.onEnough = () => { EX.shake = 0; snd('u55bangstop', 0.6, -0.4); };
+      o.onBreath = (rep) => {
+        if (rep.again) { REC.early++; return 0.6; }
+        if (rep.result === 'closed') REC.clean++; else if (rep.result === 'held') { REC.held++; snd('u55gasp', 0.9, 0); } else REC.early++;
+        sane(); return undefined;
+      };
+      /* (its numbers set as the breath opens, from what the night has left: "Hello?" shortens the first two windows; A's late
+         first turn; a black-out takes every breath at once) */
+      step(at, () => {
+        const b = o.breaths[0], turn = EXCH.turn[i - 1] + (i === 1 && EX.late ? EXCH.lateFirst : 0);
+        const w = Math.max(0.3, EXCH.win[i - 1] - (has(L, 'H') && i <= 2 ? EXCH.roused : 0));
+        b.enough = turn; b.edge = turn + w;
+        if (EX.black) { o.idle = 0.05; o.cost = 0; }
+        EX.breath = true;
+      });
+      waitAt(at, o, () => { EX.breath = false; EX.shake = 0; EX.ripple = 0; });
+    }
+    /* DON'T MOVE AT THE FIFTH (C: she breaks it, the catch at once, and the second always comes) */
+    const dmOpts = (secs) => ({ kind: 'hold', ring: true, secs, grace: 1.8, drift: fine ? 6 : 8, lookTol: 0.06, prompt: D.stillWord, label: D.stillWord, low: true });
+    step(T.dm, () => { if (K && K.pulse) K.pulse({ bpm: 118, erratic: 0.25, secs: 1.2 }); if (K && K.chill) K.chill(0.4, { secs: 1.5, cine: true }); EX.pc = [0.44, 0.6]; });
+    if (k !== 'C') {
+      step(T.dm, () => { if (c.skipped || EX.black || !K || !K.event) return;
+        K.event(dmOpts(EXCH.dm)).then((r) => { if (r && r.aborted) return; if (r && r.ok) return;
+          EX.flinch = true; EX.flinch1At = EX.lastT; REC.flinch++; EX.crack = 1; EX.crackS = 3.0; snd('u55crack', 1.0, -0.2);
+          if (K.award) K.award('sanity', -EXCH.flinch, { minigame: true }); sane(); }); });
+      /* D: her scream through the wall while he must not move */
+      if (k === 'D') step(T.dm + 4.2, () => snd('u55scream', 1.0, 0.75));
+      /* the second: only after a flinch; else the shape sinks back and the fifth answer is the voice's */
+      step(T.dm2, () => { if (!EX.flinch) return; if (c.skipped || EX.black || !K || !K.event) return;
+        K.event(dmOpts(EXCH.dm2)).then((r) => { if (r && (r.ok || r.aborted)) return; EX.flinch2At = EX.lastT; REC.flinch++; EX.crackS = 2.0; snd('u55crack', 1.0, -0.2);
+          if (K.award) K.award('sanity', -EXCH.flinch, { minigame: true }); sane(); }); });
+    } else {
+      /* C: the shape presses; at 2.4 s she shakes him: it snaps back, the mirror lurches off a hook, QUICK at once */
+      step(T.dm + 2.4, () => { EX.jolt = 1.2; EX.joltAt = now(); snd('u55creak', 0.9, -0.3); });
+      waitAt(T.dm + 2.9, { kind: 'timed', ring: true, demo: 'quick', at: S.films.films.hookAt(), word: fine ? D.quickMirrorKey : D.quickMirror, open: 0, close: EXCH.close, guard: 0.15 },
+        (r) => { REC.mirror = !!(r && r.ok); if (!REC.mirror) snd('u55break', 1.0, -0.3); });
+      step(T.dm2, () => { if (c.skipped || EX.black || !K || !K.event) return;
+        K.event(dmOpts(EXCH.dm2)).then((r) => { if (r && (r.ok || r.aborted)) return; EX.flinch = true; EX.flinch2At = EX.lastT; REC.flinch++; EX.crack = 1; EX.crackS = 3.0; snd('u55crack', 1.0, -0.2);
+          if (K.award) K.award('sanity', -EXCH.flinch, { minigame: true }); sane(); }); });
+    }
+    step(T.a6, () => { if (K && K.pulse) K.pulse(null); if (K && K.chill) K.chill(0, { secs: 1.2, cine: true }); });
+    /* THE HOOK GIVES, QUICK "Catch it" (A, B, D) */
+    if (Number.isFinite(T.hook)) {
+      step(T.hook, () => snd('u55creak', 0.9, -0.3));
+      waitAt(T.catch, { kind: 'timed', ring: true, demo: 'quick', at: S.films.films.hookAt(), word: fine ? D.quickMirrorKey : D.quickMirror, open: 0, close: EXCH.close, guard: 0.15 },
+        (r) => { REC.mirror = !!(r && r.ok); });
+    }
+    /* THE INSTINCT: CHANGE THE ROOM, pressed (never a timer: it waits as long as it must, and gives itself after 45 s
+       so nothing locks) */
+    waitAt(T.change, { kind: 'tap', button: D.changeRoom, prompt: '', secs: 45, low: true }, (r) => { REC.changed = !!(r && r.ok); });
+    step(T.lobby, () => { if (K && K.pulse) K.pulse(null); if (K && K.chill) K.chill(0, { secs: 0.3 }); });
   }
   function endRun(k, c, s, api) {
-    const { tr, step, fade, rawK } = api, T = endClock(k, ledgerOf(api)); let F = null;
+    const { tr, step, fade, rawK } = api, L0 = ledgerOf(api), T = endClock(k, L0); let F = null;
     step(0, () => { F = api.stage.films.end(k, T); F.begin(api, s); });
+    /* (the exchange first: its one track writes what the frame then draws, in the same frame) */
+    exchange(k, c, api, T, L0);
     tr(0, T.end, (kk, t) => { if (F) F.frame(t); }, rawK);
     fade(0, 0.6, 1, 0);
     fade(T.black, T.end - 0.2, 0, 1);

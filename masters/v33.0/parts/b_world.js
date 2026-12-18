@@ -711,6 +711,7 @@
     const linenTex = tex(done(THREE, wLinen(), false)); linenTex.anisotropy = 8;
     const mLampShade = M({ color: 0xf0e2c4, map: linenTex, roughness: 0.92, emissive: 0x806030, emissiveMap: linenTex, side: THREE.DoubleSide });
     const mBulb = B({ color: 0xfff2d0 });
+    const mShard = B({ color: 0xbfc6cc, side: THREE.DoubleSide });
     /* (the air conditioner: a warm white plastic, its front panel a little glossier, its slots dark, its one lamp green) */
     const mACw = M({ color: 0xe9e6de, roughness: 0.42, emissive: 0x0e0e0c }), mACp = M({ color: 0xf1efe9, roughness: 0.28, emissive: 0x101010 });
     const mACslot = M({ color: 0x1b1b1a, roughness: 0.85 }), mACled = B({ color: 0x5cff9a });
@@ -1366,9 +1367,16 @@
         const frame = new THREE.Group(); mg.add(frame);
         for (const [cx, cy, w, h] of [[0, fh / 2 - 0.03, fw, 0.06], [0, -fh / 2 + 0.03, fw, 0.06], [-fw / 2 + 0.03, 0, 0.06, fh], [fw / 2 - 0.03, 0, 0.06, fh]]) {
           const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, ft), mGilt); m.position.set(cx, cy, ft / 2); frame.add(m); owned.push(m.geometry); }
-        const glass = new THREE.Mesh(new THREE.PlaneGeometry(fw - 0.1, fh - 0.1), mMirror); glass.position.set(0, 0, ft * 0.6); frame.add(glass); owned.push(glass.geometry);
-        mirrorLive(glass);                                                                   // (build 7: the room in the glass)
-        R.mirror = { g: mg, frame, glass, w: fw, h: fh, at: [X(te), 1.55, Z(0.02)], face: dir };
+        const glass = new THREE.Mesh(new THREE.PlaneGeometry(fw - 0.1, fh - 0.1, 24, 28), mMirror); glass.position.set(0, 0, ft * 0.6); frame.add(glass); owned.push(glass.geometry);
+        const gm = mirrorLive(glass, fw - 0.1, fh - 0.1);                                    // (build 7: the room in the glass)
+        /* (M6) its shards, for the night it falls: small pieces of the glass on the dressing table before it, hidden until then */
+        const sh = new THREE.Group(); sh.name = name + "'s broken glass"; sh.visible = false; G.add(sh);
+        { const Rr = rng(55370 + bi * 7 + (name === 'r916' ? 3 : 0));
+          for (let i = 0; i < 9; i++) { const a = 0.012 + Rr() * 0.03, g = new THREE.BufferGeometry();
+            g.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0, a, 0, a * (0.3 + Rr() * 0.6), a * (Rr() - 0.4), 0, -a * (0.6 + Rr() * 0.5)], 3));
+            g.computeVertexNormals(); owned.push(g);
+            const m = new THREE.Mesh(g, mShard); m.position.set(X(te + (Rr() - 0.5) * 0.9), 0.763 + Rr() * 0.002, Z(0.16 + Rr() * 0.3)); m.rotation.y = Rr() * 6.28; sh.add(m); } }
+        R.mirror = { g: mg, frame, glass, w: fw, h: fh, at: [X(te), 1.55, Z(0.02)], face: dir, u: gm.uniforms, shards: sh, pose: 'hang' };
       }
       /* THE OTHER WALL: the wardrobe by the entry, the luggage rack (P1: "Put your bag down"), the television on its low
          cabinet facing the bed, the minibar and the kettle's tray */
@@ -1478,7 +1486,66 @@
        for one picture, never four) */
     const MIR = { busy: false, n: 0, list: [], warmed: false, sz: new THREE.Vector2(),
                   rt: tex(new THREE.WebGLRenderTarget(256, 256, { samples: 4, type: THREE.HalfFloatType })) };
-    function mirrorLive(glass) {
+    /* (M6) THE CRACK: lines out from where it touched, each a little crooked, branching now and then, rings of short ones
+       round the middle; drawn once, laid on the glass about the touch at a scale (small for a flinch, the whole glass when
+       it falls) */
+    /* THE CRACK, drawn once as a map of the glass's own pieces (the first was white lines painted over the picture, and read
+       as lines, not glass: build 33's pictures). A spider's web from where it was struck, rays out and rings across them;
+       each piece of glass between the breaks tilts a little, so what it shows is moved and its light differs (R and G, 128 =
+       still), and the breaks are thin bright edges (B). Every ray ends inside the map, so a small crack never shows its
+       square. crackS 3 is a hand's width, 0.66 the whole glass. Read as numbers, so no colour space; its smaller copies
+       average the thin edges far off instead of letting them sparkle */
+    const crackTex = (() => {
+      const R = rng(55361), N = 1024, C = N / 2, TAU = Math.PI * 2;
+      const [ca, xa] = wCanvas(N, N), [cb, xb] = wCanvas(N, N);
+      const nR = 15, rays = [];
+      for (let i = 0; i < nR; i++) {
+        const end = N * (0.4 + R() * 0.08), pts = []; let a = (i / nR) * TAU + (R() - 0.5) * 0.24;
+        for (let r = 0; r < end; r += 10 + R() * 8) { a += (R() - 0.5) * 0.07; pts.push([r, a]); }
+        pts.push([end, a]); rays.push({ pts, end, w: 1.3 + R() * 0.8 });
+      }
+      const angAt = (ray, r, wrap) => { const P = ray.pts; let a = P[P.length - 1][1];
+        for (let j = 1; j < P.length; j++) if (P[j][0] >= r) { const u = (r - P[j - 1][0]) / ((P[j][0] - P[j - 1][0]) || 1); a = P[j - 1][1] + (P[j][1] - P[j - 1][1]) * u; break; }
+        return a + (wrap ? TAU : 0); };
+      const at = (r, a) => [C + Math.cos(a) * r, C + Math.sin(a) * r];
+      xa.fillStyle = 'rgb(128,128,0)'; xa.fillRect(0, 0, N, N);
+      xb.fillStyle = '#000'; xb.fillRect(0, 0, N, N); xb.lineCap = 'round'; xb.lineJoin = 'round';
+      const RINGS = [0.028, 0.06, 0.11, 0.18, 0.27, 0.36];
+      for (let i = 0; i < nR; i++) {
+        const A = rays[i], B = rays[(i + 1) % nR], wrap = i === nR - 1, top = Math.min(A.end, B.end);
+        const radii = [0]; RINGS.forEach((q, j) => { const r = N * q * (0.88 + R() * 0.24); if (r < top - 14 && (j === 0 || R() < 0.72)) radii.push(r); });
+        radii.push(top);
+        for (let j = 0; j + 1 < radii.length; j++) {
+          const r0 = radii[j], r1 = radii[j + 1], P = [];
+          for (let r = r0; r < r1; r += 8) P.push(at(r, angAt(A, r)));
+          const a1 = angAt(A, r1), b1 = angAt(B, r1, wrap);
+          for (let m = 0; m <= 6; m++) P.push(at(r1, a1 + (b1 - a1) * m / 6));
+          for (let r = r1; r > r0; r -= 8) P.push(at(r, angAt(B, r, wrap)));
+          if (r0 > 0) { const a0 = angAt(A, r0), b0 = angAt(B, r0, wrap); for (let m = 6; m >= 0; m--) P.push(at(r0, a0 + (b0 - a0) * m / 6)); }
+          const mg = 1.0 - 0.55 * (r1 / (N * 0.48)), dx = (R() * 2 - 1) * mg, dy = (R() * 2 - 1) * mg;
+          xa.fillStyle = 'rgb(' + Math.round(128 + dx * 110) + ',' + Math.round(128 + dy * 110) + ',0)';
+          xa.beginPath(); P.forEach((p, n) => n ? xa.lineTo(p[0], p[1]) : xa.moveTo(p[0], p[1])); xa.closePath(); xa.fill();
+          /* the ring's break across this piece, where there is one */
+          if (j + 1 < radii.length - 1) { xb.strokeStyle = 'rgba(255,255,255,' + (0.55 + R() * 0.35).toFixed(2) + ')'; xb.lineWidth = 0.8 + R() * 0.5;
+            xb.beginPath(); for (let m = 0; m <= 6; m++) { const q = at(r1 * (0.985 + R() * 0.03), a1 + (b1 - a1) * m / 6); m ? xb.lineTo(q[0], q[1]) : xb.moveTo(q[0], q[1]); } xb.stroke(); }
+        }
+      }
+      /* the rays, thinning as they run out, a few short branches off them */
+      for (const ray of rays) { const P = ray.pts;
+        for (let j = 1; j < P.length; j++) { const u = P[j][0] / ray.end, q0 = at(P[j - 1][0], P[j - 1][1]), q1 = at(P[j][0], P[j][1]);
+          xb.strokeStyle = 'rgba(255,255,255,' + (0.95 - 0.45 * u).toFixed(2) + ')'; xb.lineWidth = ray.w * (1 - 0.55 * u);
+          xb.beginPath(); xb.moveTo(q0[0], q0[1]); xb.lineTo(q1[0], q1[1]); xb.stroke();
+          if (R() < 0.08 && u > 0.2 && u < 0.85) { let a = P[j][1] + (R() < 0.5 ? -1 : 1) * (0.4 + R() * 0.5), q = q1;
+            xb.lineWidth = 0.7; xb.strokeStyle = 'rgba(255,255,255,0.5)'; xb.beginPath(); xb.moveTo(q[0], q[1]);
+            for (let m = 0; m < 4; m++) { a += (R() - 0.5) * 0.4; q = [q[0] + Math.cos(a) * 9, q[1] + Math.sin(a) * 9]; xb.lineTo(q[0], q[1]); } xb.stroke(); } } }
+      /* where it struck, the glass crushed white */
+      { const g = xb.createRadialGradient(C, C, 0, C, C, N * 0.016); g.addColorStop(0, 'rgba(255,255,255,0.95)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+        xb.fillStyle = g; xb.beginPath(); xb.arc(C, C, N * 0.016, 0, TAU); xb.fill(); }
+      const ia = xa.getImageData(0, 0, N, N), ib = xb.getImageData(0, 0, N, N), d = ia.data, e = ib.data;
+      for (let n = 0; n < d.length; n += 4) { d[n + 2] = e[n]; d[n + 3] = 255; }
+      xa.putImageData(ia, 0, 0);
+      const t = tex(new THREE.CanvasTexture(ca)); t.colorSpace = THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.anisotropy = 4; return t; })();
+    function mirrorLive(glass, gw = 0.86, gh = 1.02) {
       const rt = MIR.rt;
       /* (the picture at this share of the screen's own pixels, its edges smoothed by four samples: a phone's was 0.45 with
          none, and its glass showed every edge of the room in steps (CP5.1's pictures, 18 Dec 2026); a phone is held to the
@@ -1487,14 +1554,51 @@
       const tm = new THREE.Matrix4(), cam = new THREE.PerspectiveCamera(), pl = new THREE.Plane(), nrm = new THREE.Vector3(), at = new THREE.Vector3(),
             eye = new THREE.Vector3(), rot = new THREE.Matrix4(), look = new THREE.Vector3(), view = new THREE.Vector3(), tgt = new THREE.Vector3(),
             clip = new THREE.Vector4(), q = new THREE.Vector4();
+      /* (M6, the night's exchange: the plan's 9.5) the glass RIPPLES on the side that is struck as the room speaks (the
+         picture in it moved like water there); A DARK SHAPE PRESSES OUT of it toward him at the fifth answer (the glass
+         bulges about it, the room in it bent round it; at its middle nearly black, smoke at its edge and red there; no
+         figure: the plan's 4.3); where it touched, a CRACK; fallen, cracked all over. Each zero is the glass as it was */
       const mat = new THREE.ShaderMaterial({
-        uniforms: { tDiffuse: { value: rt.texture }, textureMatrix: { value: tm }, tint: { value: new THREE.Color(0x8e959c) }, dim: { value: 0.86 } },
-        vertexShader: 'uniform mat4 textureMatrix; varying vec4 vUv;\nvoid main() { vUv = textureMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-        fragmentShader: ['uniform sampler2D tDiffuse; uniform vec3 tint; uniform float dim; varying vec4 vUv;',
-          'float ov(float b, float c) { return b < 0.5 ? 2.0 * b * c : 1.0 - 2.0 * (1.0 - b) * (1.0 - c); }',
+        uniforms: { tDiffuse: { value: rt.texture }, textureMatrix: { value: tm }, tint: { value: new THREE.Color(0x8e959c) }, dim: { value: 0.86 },
+                    ripple: { value: 0 }, rT: { value: 0 }, side: { value: -1 }, press: { value: 0 }, pc: { value: new THREE.Vector2(0.44, 0.56) },
+                    gs: { value: new THREE.Vector2(gw, gh) }, crack: { value: 0 }, crackS: { value: 2.4 }, crackTex: { value: crackTex } },
+        vertexShader: ['uniform mat4 textureMatrix; uniform float press; uniform vec2 pc; uniform vec2 gs; varying vec4 vUv; varying vec2 vLoc;',
           'void main() {',
-          '  vec3 b = texture2DProj(tDiffuse, vUv).rgb;',
-          '  vec3 c = vec3(ov(b.r, tint.r), ov(b.g, tint.g), ov(b.b, tint.b)) * dim;',
+          '  vec3 p = position; vLoc = p.xy / gs + 0.5;',
+          '  vec2 q = (vLoc - pc) * gs;',
+          '  p.z += press * 0.085 * exp(-dot(q, q) / (0.012 + 0.05 * press));',
+          '  vUv = textureMatrix * vec4(p, 1.0); gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); }'].join('\n'),
+        fragmentShader: ['uniform sampler2D tDiffuse; uniform vec3 tint; uniform float dim; varying vec4 vUv; varying vec2 vLoc;',
+          'uniform float ripple; uniform float rT; uniform float side; uniform float press; uniform vec2 pc; uniform vec2 gs;',
+          'uniform float crack; uniform float crackS; uniform sampler2D crackTex;',
+          'float ov(float b, float c) { return b < 0.5 ? 2.0 * b * c : 1.0 - 2.0 * (1.0 - b) * (1.0 - c); }',
+          'float hs(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+          'float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);',
+          '  return mix(mix(hs(i), hs(i + vec2(1.0, 0.0)), f.x), mix(hs(i + vec2(0.0, 1.0)), hs(i + vec2(1.0, 1.0)), f.x), f.y); }',
+          'void main() {',
+          '  vec4 u = vUv; float ln = 0.0, lit = 1.0;',
+          '  if (ripple > 0.001) {',
+          '    float m = smoothstep(-0.05, 0.3, (vLoc.x - 0.5) * side);',
+          '    float w = sin(vLoc.y * 38.0 + rT * 9.0) * 0.6 + sin(vLoc.y * 21.0 - rT * 6.0 + vLoc.x * 9.0) * 0.4;',
+          '    u.xy += vec2(w, w * 0.5) * ripple * m * 0.012 * u.w; }',
+          '  if (crack > 0.001) { vec2 cu = (vLoc - pc) * gs / gs.y * crackS + 0.5;',
+          '    float inb = step(0.0, cu.x) * step(cu.x, 1.0) * step(0.0, cu.y) * step(cu.y, 1.0) * crack;',
+          '    vec4 ck = texture2D(crackTex, cu);',
+          '    u.xy += (ck.rg - 0.5) * 0.045 * inb * u.w;',
+          '    lit = 1.0 + (ck.r - ck.g) * 0.5 * inb;',
+          '    ln = min(1.0, ck.b * 1.5) * inb; }',
+          '  vec3 b = texture2DProj(tDiffuse, u).rgb;',
+          '  vec3 c = vec3(ov(b.r, tint.r), ov(b.g, tint.g), ov(b.b, tint.b)) * dim * lit;',
+          '  if (press > 0.001) {',
+          '    vec2 q = (vLoc - pc) * gs;',
+          '    float n = vn(q * 9.0 + vec2(rT * 0.5, -rT * 0.35)) * 0.6 + vn(q * 23.0 - vec2(rT * 0.9, rT * 0.2)) * 0.4;',
+          '    float r = 0.05 + press * 0.27, d = length(q) + (n - 0.5) * 0.09;',
+          '    float core = 1.0 - smoothstep(r * 0.45, r, d);',
+          '    float rim = smoothstep(r * 0.62, r, d) * (1.0 - smoothstep(r, r * 1.3, d));',
+          '    c = mix(c, vec3(0.012, 0.008, 0.008), core * min(1.0, press * 1.5));',
+          '    c += vec3(0.5, 0.04, 0.025) * rim * min(1.0, press * 1.3); }',
+          '  if (ln > 0.001) c = mix(c, vec3(0.86, 0.89, 0.92), ln * 0.8);',
+          '  c *= 1.0 - crack * 0.12 * step(crackS, 1.2);',
           '  gl_FragColor = vec4(c, 1.0);',
           '  #include <tonemapping_fragment>',
           '  #include <colorspace_fragment>',
@@ -1542,6 +1646,7 @@
         renderer.getDrawingBufferSize(MIR.sz); wc.aspect = MIR.sz.x / Math.max(1, MIR.sz.y); wc.updateProjectionMatrix();
         wc.position.copy(wv).addScaledVector(wn, 2.2); wc.position.y += 0.07; wc.lookAt(wv); wc.updateMatrixWorld();
         draw(renderer, sc, wc); } });
+      return mat;
     }
     /* the mirrors' warm: a mesh that is never shown, so only the engine's warm passes (which show everything for one drawing,
        under the curtain) ever draw it; the first such pass with the world ready draws each mirror's picture once */
@@ -1555,10 +1660,33 @@
         MIR.warmed = true; for (const M0 of MIR.list) M0.warm(r, sc);
       };
     }
+    /* (M6) THE MIRROR AT THE END OF THE EXCHANGE (the plan's 9.5): `hang` on its hooks; `in`, caught, set down on the
+       dressing table against the wall with its face in (the wall either side of the table leaves no room for it to stand
+       on the carpet: the lamps' table one side, the window's curtain the other, the stool before it); `broken`, missed: it
+       dropped from its hooks onto the dressing table, leaning on the wall a little crooked, its glass shattered, its pieces
+       on the table. Each pose is laid by mirrorAt (a pose that is not `hang` holds still) */
+    function mirrorPose(name, pose = 'hang') {
+      const R = ROOMS[name]; if (!R || !R.mirror) return;
+      R.mirror.pose = pose; R.mirror.shards.visible = pose === 'broken';
+      if (pose === 'broken') mirrorFx(name, { crack: 1, crackS: 0.66, pc: [0.47, 0.55] });
+      else if (pose === 'hang') mirrorFx(name, null);
+    }
+    /* the glass's moments: `ripple` (0..1) on the side struck, `t` its clock, `side`, `press` the shape (0..1) at `pc` (a
+       place on the glass, 0..1 across and up), `crack` (0..1) at `pc` at `crackS` (3 a hand's width, 0.66 the whole glass);
+       null puts the glass back as it was */
+    function mirrorFx(name, o) {
+      const R = ROOMS[name]; if (!R || !R.mirror || !R.mirror.u) return; const U = R.mirror.u;
+      if (!o) { U.ripple.value = 0; U.press.value = 0; U.crack.value = 0; U.crackS.value = 2.4; return; }
+      if (o.ripple != null) U.ripple.value = +o.ripple || 0; if (o.t != null) U.rT.value = +o.t || 0; if (o.side != null) U.side.value = o.side;
+      if (o.press != null) U.press.value = +o.press || 0; if (o.pc) U.pc.value.set(o.pc[0], o.pc[1]);
+      if (o.crack != null) U.crack.value = +o.crack || 0; if (o.crackS != null) U.crackS.value = +o.crackS || 2.4;
+    }
     function mirrorAt(name, shake = 0, t = 0, side = -1, tilt = 0) {
       const R = ROOMS[name]; if (!R || !R.mirror) return;
       const F = R.mirror.frame, a = shake * (Math.sin(t * 61) * 0.6 + Math.sin(t * 37 + 1.3) * 0.4);
       F.rotation.set(0, 0, 0); F.position.set(0, 0, 0);
+      if (R.mirror.pose === 'in') { F.rotation.set(-0.09, Math.PI, 0); F.position.set(0, -0.232, 0.085); return; }
+      if (R.mirror.pose === 'broken') { F.rotation.set(-0.09, 0, 0.05); F.position.set(0.02, -0.207, 0.035); return; }
       /* struck on one side, it rocks about the other hook: a turn about its upright middle and a little lift on that side */
       F.rotation.y = a * 0.035 * side; F.rotation.z = a * 0.02 * -side; F.position.z = Math.abs(a) * 0.012;
       if (tilt > 0) { F.rotation.x = -tilt * 0.9; F.position.z += tilt * 0.12; F.position.y = -tilt * 0.35; }
@@ -2289,7 +2417,7 @@
       liftDoors(9, 1); liftDoors(12, 1); liftDoors('L', 0);
       liftCall(9, false); liftCall(12, false);
       lampsAll(9, 1); lampsAll(12, 1);
-      for (const n of Object.keys(ROOMS)) { curtainsAt(n, 0); mirrorAt(n, 0); }
+      for (const n of Object.keys(ROOMS)) { curtainsAt(n, 0); mirrorPose(n, 'hang'); mirrorAt(n, 0); }
       liftNum('9');
       for (const k of Object.keys(lookOver)) delete lookOver[k];
       worldLook('ROOM');
@@ -2342,7 +2470,7 @@
     /* (build 7) his backpack on 914's rack, from the moment he puts it down (the play derives it from its ledger every frame) */
     function bagOn(on) { const g = ROOMS.r914 && ROOMS.r914.bagG; if (g && g.visible !== !!on) g.visible = !!on; }
     const WORLD = { things, look: worldLook, light: worldLight, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, liftCall, liftNum, lampK, lampsAll,
-                    curtainsAt, mirrorAt, FLOORS, ROOMS, bagOn, taxi: taxiG,
+                    curtainsAt, mirrorAt, mirrorPose, mirrorFx, FLOORS, ROOMS, bagOn, taxi: taxiG,
                     place: { FL9, FL12, LOB, COR, BAYS, CAR, RIN, LB, DESK, BR, ST, B914, B916, ZSHARE, doorZ },
                     state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), pocket: pocketW,
                                     doors: { '914': FLOORS[9].doors['914'].k, '916': FLOORS[9].doors['916'].k },

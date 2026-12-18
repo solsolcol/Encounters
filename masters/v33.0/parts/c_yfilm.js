@@ -41,9 +41,30 @@
           if (post) post(t);
           f1Levels();
         },
-        end() { F1.film = ''; if (kit && kit.press) kit.press(0); for (const n of Object.keys(WORLD.ROOMS)) WORLD.mirrorAt(n, 0); if (onEnd) onEnd(); }
+        end() { F1.film = ''; if (kit && kit.press) kit.press(0); for (const n of Object.keys(WORLD.ROOMS)) { WORLD.mirrorPose(n, 'hang'); WORLD.mirrorAt(n, 0); } exReset(); if (onEnd) onEnd(); }
       };
     }
+    /* (M6) THE EXCHANGE'S LIVE STATE (the plan's 9.5; written by y_endings.js's exchange as he holds his breath, read by
+       the ending's picture every frame): while a breath or DON'T MOVE is open the film's own clock stands still (eventWait),
+       so what moves then (the mirror's shake and its rippling glass, the shape pressing out of it, Cheryl's pull on his arm)
+       moves on the wall clock from here. `on` the exchange under way; `shake` and `ripple` the room speaking; `press` the
+       shape (0..1) at `pc`; `crack` where it touched; `tilt` the mirror off a hook; `pose` its end (hang, in, broken);
+       `jolt` a pull on his arm (its strength, easing off) */
+    const EX0 = () => ({ on: false, shake: 0, ripple: 0, press: 0, pc: [0.44, 0.58], crack: 0, crackS: 2.4, tilt: 0, pose: 'hang', jolt: 0, joltAt: 0,
+                         black: false, late: false, flinch: false, flinch1At: null, flinch2At: null, lastT: 0, breath: false, knocked: {}, pulled: false, nextBang: 0 });
+    const EX = EX0();
+    function exReset() { Object.assign(EX, EX0()); }
+    /* THE NIGHT'S RECORD of the exchange (the card at the end reads it: the plan's 9.6; CP6.3): clean answers of seven, held
+       past the window, early, flinches, the mirror caught (true, false or null where there was no catch), A's door, a
+       black-out, the instinct pressed. Kept past the film's end; put back by the chapter's reset (storyReset) */
+    const REC0 = () => ({ clean: 0, held: 0, early: 0, flinch: 0, mirror: null, door: null, black: false, changed: false });
+    const REC = REC0();
+    function recReset() { Object.assign(REC, REC0()); }
+    /* where the exchange's quick moments are marked: the mirror's hook on its struck side (his left as he faces it), and her
+       door's handle (A, with the pipes) */
+    const _hk = new THREE.Vector3();
+    const hookAt = () => { const M = R6.mirror; M.g.updateMatrixWorld(true); M.g.localToWorld(_hk.set(-0.36, 0.5, 0.06)); return { x: _hk.x, y: _hk.y, z: _hk.z }; };
+    const doorAt = () => ({ x: FL9.x + RIN.x0 + 0.3, y: 1.05, z: FL9.z + doorZ(B916) });
     /* where Cheryl stands in a film: her station's place, else a point given */
     const herAt = (x, z, ry, t) => standF(cast.cheryl, x, z, ry, t);
 
@@ -227,15 +248,28 @@
       ];
       const looks = [[0, 'LAMPS'], [T.lobby, 'LOBBY'], [T.after, k === 'D' ? 'MORNING' : 'HALL12']];
       return stubFilm('end' + k, keys, looks, (t) => {
-        if (t < T.lobby) { herAt(STATION.ask.cheryl.x, STATION.ask.cheryl.z, STATION.ask.cheryl.ry, t); WORLD.mirrorAt('r916', t >= T.link && t < T.quiet ? 0.6 : 0, t, -1, 0); }
+        if (t < T.lobby) {
+          herAt(STATION.ask.cheryl.x, STATION.ask.cheryl.z, STATION.ask.cheryl.ry, t);
+          /* (M6) the exchange drives the mirror from its live state; before it and after it, the film's own clock */
+          if (EX.on) { const now = performance.now() / 1000;
+            WORLD.mirrorPose('r916', EX.pose); WORLD.mirrorAt('r916', EX.shake, now, -1, EX.tilt);
+            WORLD.mirrorFx('r916', { ripple: EX.ripple, t: now, side: -1, press: EX.press, pc: EX.pc, crack: EX.crack, crackS: EX.crackS }); }
+          else { WORLD.mirrorPose('r916', EX.pose); WORLD.mirrorAt('r916', t >= T.link && t < T.quiet ? 0.6 : 0, t, -1, 0); }
+        }
         else hideF(cast.cheryl);
+      }, () => {
+        /* a pull on his arm (B's second answer): the lens knocked aside and easing back on the wall clock */
+        if (!(EX.jolt > 0)) return;
+        const u = performance.now() / 1000 - EX.joltAt, k0 = EX.jolt * Math.exp(-u * 3.2);
+        if (k0 < 0.002) { EX.jolt = 0; return; }
+        camera.rotation.z += Math.sin(u * 23) * 0.03 * k0; camera.rotation.y += Math.sin(u * 17 + 0.7) * 0.05 * k0;
       });
     }
 
     /* ================================================================ WHAT THE OTHER PIECES TAKE FROM HERE */
     const FILMSAPI = {
-      films: { open: picOpen, knock: picKnock, knockB: picKnockB, mirror: picMirror, mirrorB: picMirrorB, glimpse: picGlimpse, tripAt },
-      end: endPic,
+      films: { open: picOpen, knock: picKnock, knockB: picKnockB, mirror: picMirror, mirrorB: picMirrorB, glimpse: picGlimpse, tripAt, hookAt, doorAt },
+      end: endPic, ex: EX, exReset, rec: REC, recReset,
       helpers: { track: f1Track, look: f1Look, lens: f1Lens, aim: f1Aim, levels: f1Levels },
       state: () => ({ film: F1.film, shot: F1.shot, look: F1.lit }),
       people: () => people, shot: () => F1.shot

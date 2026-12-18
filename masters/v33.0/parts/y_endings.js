@@ -22,26 +22,198 @@
   /* WHAT THE NIGHT LEFT (the plan's 9.4), read off the stage as the ending begins */
   const ledgerOf = (api) => new Set((api && api.stage && api.stage.ledger) ? api.stage.ledger() : []);
   const has = (L, c) => L.has(c);
-  /* each ending's clock from its ledger: the connection (@link) and the quiet (@quiet) where the exchange will be played,
-     the lobby (@lobby) and what comes after (@after) */
+  /* THE EXCHANGE, PLAYED (M6, CP6.2; the plan's 9.5, the case's heart, in all four endings). SEVEN ANSWERS: each one HOLD
+     YOUR BREATH (the breath kind: his holding opens the room's turn, the banging and the glass rippling on its struck side
+     for `turn` seconds of his holding; then it stops, and he lets go inside `win`: in it, a clean answer; before it, he
+     interrupts and the turn is taken once more; held past it, he gasps, Sanity -4, and it counts as held), each answered
+     by the voice in his mouth for `ans` seconds of the film (the white at the edges of his sight brightening). AT THE FIFTH,
+     DON'T MOVE (the hold kind's ring, 8 s, the film running on under it while the shape presses out of the glass toward
+     him): held, it sinks back; flinched, the glass cracks where it touched, Sanity -10, and it comes again (a second DON'T
+     MOVE, 6 s). After the seventh, THE QUIET; then (A, B, D) the hook the night loosened gives: QUICK "Catch it" (caught:
+     set down face in; missed: it drops onto the dressing table and the glass breaks); then THE INSTINCT, CHANGE THE ROOM,
+     pressed (never a timer). EACH ENDING'S OWN: B, Cheryl pulls his arm and says his name as the second turn begins (a
+     window harder to judge); C, she shakes him at the fifth as he asked: the shape snaps back, the mirror lurches off a hook
+     (QUICK at once), then it takes him again with a second DON'T MOVE; D, her knocks through the wall in the second and
+     third turns (the banging pausing under them: a let-go there is early), her scream through the wall at the fifth.
+     "Hello?" (the ledger's H) shortens the first two windows; A with the pipes (P) has her argue at the door and a QUICK
+     to open it for her (missed: the first turn starts late). Sanity at 12 or under: he blacks out, and the rest runs
+     without him (the plan's 9.6) */
+  const EXCH = { turn: [5.2, 5.8, 4.8, 6.4, 0, 6.9, 7.6], win: [0.70, 0.66, 0.60, 0.55, 0, 0.50, 0.45], roused: 0.15,
+                 ans: 3.4, dm: 8.0, dm2: 6.0, held: 4, flinch: 10, floor: 12, close: 1.15, lateFirst: 1.2 };
+  /* each ending's clock from its ledger: the connection (@link), the seven answers (@a1 to @a7, the fifth DON'T MOVE at
+     @dm and @dm2), the quiet (@quiet), the hook and its catch (@hook, @catch), the instinct (@change), the lobby (@lobby)
+     and what comes after (@after) */
   function endClock(k, L) {
     const P = has(L, 'P'), X = has(L, 'X');
-    const link = [['@link'], [0.6], ['zv55l1', 0.8], ['zv55l2', 1.2], ['zv55l3', 1.0], ['@quiet'], [1.0], ['zv55q1', 0.8], ['zv55q2', 1.0]];
+    const link = [['@link'], [0.6], ['zv55l1', 0.5],
+      ['@a1'], [EXCH.ans], ['zv55l2', 0.4],
+      ['@a2'], [EXCH.ans], ['@a3'], [EXCH.ans], ['@a4'], [EXCH.ans],
+      ['zv55l3', 0.3], ['@dm'], [EXCH.dm + 0.8], ['@dm2'], [EXCH.dm2 + 0.8],
+      ['@a6'], [EXCH.ans], ['@a7'], [EXCH.ans],
+      ['@quiet'], [0.8], ['zv55q1', 0.5]].concat(k === 'C' ? [] : [['@hook'], [1.3], ['@catch'], [1.5]], [['zv55q2', 0.4], ['@change'], [0.8]]);
     let list;
-    if (k === 'A') list = [['ch55a1', 0.6], ['ch55a2', 0.4], ['zv55a1', 0.5]].concat(P ? [['ch55a9', 0.4], ['zv55a9', 0.5]] : [])
+    if (k === 'A') list = [['ch55a1', 0.6], ['ch55a2', 0.4], ['zv55a1', 0.5]].concat(P ? [['ch55a9', 0.4], ['zv55a9', 0.3], ['@door'], [1.6]] : [])
       .concat([['zv55a2', 0.8]], link, [['ch55a3', 0.4], ['zv55a3', 0.3], ['ch55a4', 0.4], ['zv55a4', 0.8], ['@lobby'], [0.8], ['ck55a1', 0.4]],
               X ? [['ck55a2', 0.4]] : [], [['ch55a5', 0.8], ['@after'], [1.2], ['ch55a6', 0.6], ['zv55a5', 0.6], ['ch55a7', 0.6], ['zv55a6', 1.6], ['@black']]);
     else if (k === 'B') list = [['ch55b1', 0.5], ['ch55b2', 0.6]].concat(link, [['ch55b4', 0.4], ['zv55b1', 0.4], ['ch55b5', 0.4], ['zv55b2', 0.8], ['@lobby'], [0.8], ['ck55b1', 0.4]],
               X ? [['ck55b2', 0.4]] : [], [['@after'], [1.0], ['zv55b3', 0.8], ['ch55b6', 1.6], ['@black']]);
-    else if (k === 'C') list = [['ch55c1', 0.4], ['zv55c1', 0.6]].concat(link, [['ch55c2', 0.6], ['ch55c3', 0.5], ['zv55c2', 0.8], ['@lobby'], [1.0], ['@after'], [0.8], ['ch55c4', 0.6],
+    else if (k === 'C') list = [['ch55c1', 0.4], ['zv55c1', 0.6]].concat(link, [['ch55c3', 0.5], ['zv55c2', 0.8], ['@lobby'], [1.0], ['@after'], [0.8], ['ch55c4', 0.6],
               ['zv55c3', 1.6], ['@black']]);
     else list = [['ch55d1', 0.4], ['zv55d1', 0.5]].concat(has(L, 'P') ? [['ch55d2', 0.6]] : [['ch55d9', 0.4], ['ch55d8', 0.6]], link,
               [['ch55d3', 0.5], ['ch55d4', 0.6], ['zv55d2', 0.8], ['@lobby'], [0.6], ['ch55d5', 0.3], ['ck55d1', 0.8], ['zv55d3', 0.8], ['@after'], [1.4], ['ch55d6', 1.6], ['@black']]);
-    const T = tl(0.8, list); T.end = T.black + 1.6; return T;
+    const T = tl(0.8, list); T.end = T.black + 1.6;
+    /* (the lines said INSIDE the exchange, at its own moments: B's "Zav. Please." as the second turn begins; C's "Zav! Zav,
+       wake up!" as she shakes him at the fifth) */
+    if (k === 'B') T.ch55b3 = T.a2;
+    if (k === 'C') T.ch55c2 = T.dm + 2.4;
+    return T;
+  }
+  function exchange(k, c, api, T, L) {
+    const { rawK } = api, K = api.kit, S = api.stage, EX = S.films.ex, REC = S.films.rec, D = DATA.words;
+    /* (every moment at a time the clock really has: a time that is not a number is said on the console and left out, never
+       run at the film's first frame, which is what an unnamed moment did on its first build) */
+    const ok = (t, what) => { if (Number.isFinite(t)) return true; console.warn('e5c5: the exchange has no time for ' + what); return false; };
+    const step = (t, fn) => { if (ok(t, 'a step')) api.step(t, fn); };
+    const tr = (t0, t1, fn, e) => { if (ok(t0, 'a track') && ok(t1, 'a track')) api.tr(t0, t1, fn, e); };
+    const waitAt = (t, o, done) => { if (ok(t, 'a moment')) api.eventWait(t, o, done); };
+    const fine = typeof document !== 'undefined' && !!(document.body && document.body.classList.contains('finePtr'));
+    const snd = (n, v = 0.8, pan = 0) => { if (S.sfx) S.sfx(n, v, pan); };
+    const now = () => performance.now() / 1000;
+    const sane = () => { const v = K && K.stat ? K.stat('sanity') : 100; if (v != null && v <= EXCH.floor && !EX.black) { EX.black = true; REC.black = true;
+      if (K && K.edge) K.edge({ color: [255, 255, 255], k: 1, secs: 1.2, cine: true }); } };
+    /* the connection: the white comes in at the edges of his sight; the room's own voice will speak through the glass */
+    step(T.link, () => { EX.knocked = {}; });
+    /* ONE TRACK DRAWS THE EXCHANGE, from the film's own clock and what he has done (a film calls every track it has passed on
+       every frame with the clock's time, so a track of its own for each piece kept writing its last value over everything
+       after it: the shape stayed full on the glass to the end, build 33). While a breath is open the film's clock stands,
+       and the breath's own callbacks move the room's turn (EX.breath) */
+    const ANS = [1, 2, 3, 4, 6, 7].map(i => T['a' + i]).filter(Number.isFinite);
+    const sm = (u) => { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u); };
+    const voiceAt = (t) => { for (const a of ANS) if (t >= a && t < a + EXCH.ans) return Math.sin(Math.PI * (t - a) / EXCH.ans); return 0; };
+    const pressAt = (t) => {
+      const DM = T.dm, DM2 = T.dm2, d1 = EXCH.dm, d2 = EXCH.dm2;
+      if (!(t >= DM)) return 0;
+      if (k === 'C') {
+        if (t < DM + 2.4) return 0.6 * sm((t - DM) / 2.4);
+        if (t < DM2) return 0;
+        if (t < DM2 + d2) { const f = EX.flinch2At; return f != null && t >= f ? Math.max(0.3, 1 - (t - f) * 0.6) : 0.9 * sm((t - DM2) / d2); }
+        return Math.max(0, 0.9 * (1 - (t - DM2 - d2) / 1.2));
+      }
+      const f1 = EX.flinch1At, f2 = EX.flinch2At;
+      if (t < DM + d1) return f1 != null && t >= f1 ? Math.max(0.35, 1 - (t - f1) * 0.6) : 0.92 * sm((t - DM) / d1);
+      if (t < DM2) return f1 != null ? 0.35 : Math.max(0, 0.92 * (1 - (t - DM - d1) / 1.2));
+      if (f1 == null) return 0;
+      if (t < DM2 + d2) return f2 != null && t >= f2 ? Math.max(0.3, 1 - (t - f2) * 0.6) : 0.35 + 0.57 * sm((t - DM2) / d2);
+      return Math.max(0, 0.92 * (1 - (t - DM2 - d2) / 1.2));
+    };
+    tr(T.link, T.end, (kk, t) => {
+      EX.lastT = t;
+      if (t >= T.lobby) { if (EX.on) { EX.on = false; EX.shake = 0; EX.ripple = 0; EX.press = 0; if (K && K.edge) K.edge(null); } return; }
+      EX.on = true;
+      /* the white at the edges of his sight: there through the whole exchange, brighter as the voice in his mouth answers,
+         gone in the quiet; all of it in a black-out */
+      let white = t >= T.quiet ? Math.max(0, 0.3 * (1 - (t - T.quiet) / 1.6)) : 0.3 + 0.45 * voiceAt(t);
+      if (EX.black) white = 1;
+      if (K && K.edge) K.edge({ color: [255, 255, 255], k: white, secs: 0.01, cine: true });
+      if (!EX.breath) { EX.shake = 0; EX.ripple = t < T.quiet ? 0.25 * voiceAt(t) : 0; }
+      EX.press = pressAt(t);
+      /* the mirror on its hooks: C's lurch at the fifth; A, B and D's hook giving in the quiet, then caught or fallen */
+      if (k === 'C') {
+        if (t < T.dm + 2.4) EX.tilt = 0;
+        else if (REC.mirror === true) EX.tilt = 0;
+        else if (REC.mirror === false) { EX.tilt = 0.3; EX.crack = 1; EX.crackS = 0.66; EX.pc = [0.47, 0.55]; }
+        else EX.tilt = 0.24;
+      } else if (Number.isFinite(T.hook)) {
+        if (t < T.hook) EX.tilt = 0;
+        else if (t < T.catch) EX.tilt = 0.22 * sm((t - T.hook) / (T.catch - T.hook));
+        else { const u = t - T.catch;
+          if (REC.mirror === true) { if (u >= 0.25) { EX.pose = 'in'; EX.tilt = 0; } else EX.tilt = 0.22; }
+          else if (REC.mirror === false) {
+            if (u < 0.3) EX.tilt = 0.22 + 0.48 * (u / 0.3);
+            else { if (EX.pose !== 'broken') snd('u55break', 1.0, -0.3); EX.pose = 'broken'; EX.tilt = 0; EX.crack = 1; EX.crackS = 0.66; EX.pc = [0.47, 0.55]; } }
+          else EX.tilt = 0.22; }
+      }
+    }, rawK);
+    /* A, with the pipes: she argues at the door; a QUICK to open it for her before it takes him */
+    if (Number.isFinite(T.door)) {
+      const D0 = S.films.films.doorAt();
+      waitAt(T.door, { kind: 'timed', ring: true, demo: 'quick', at: D0, word: fine ? D.quickDoorKey : D.quickDoor, open: 0, close: EXCH.close, guard: 0.15 },
+        (r) => { REC.door = !!(r && r.ok); if (!REC.door) EX.late = true; });
+    }
+    /* SEVEN ANSWERS (the fifth is DON'T MOVE) */
+    for (const i of [1, 2, 3, 4, 6, 7]) {
+      const at = T['a' + i]; if (!Number.isFinite(at)) continue;
+      const o = { kind: 'breath', breaths: [{ enough: 5, edge: 5.7, lead: 0.25, told: true }], idle: 16, gain: 0, cost: EXCH.held, costStat: 'sanity',
+                  openWord: i === 1 ? D.breathFirst : D.breathHold, closeWord: D.breathGo, restWord: '', at: { sx: 0.5, sy: 0.82 }, low: true };
+      o.onLevel = (lv, held, bi, st) => {
+        const b = o.breaths[0], kE = b.enough / b.edge;
+        if (held && lv < kE) {
+          /* D: her knocks through the wall in the second and third turns, the banging pausing under them */
+          const p0 = kE * 0.46, p1 = p0 + 0.7 / b.edge, pause = k === 'D' && (i === 2 || i === 3) && lv > p0 && lv < p1;
+          if (pause && !EX.knocked[i]) { EX.knocked[i] = true; snd('u55knock', 0.9, 0.7); }
+          EX.shake = pause ? 0 : 0.78; EX.ripple = pause ? 0.15 : 0.95;
+          if (!pause && now() >= (EX.nextBang || 0)) { EX.nextBang = now() + 0.5 + (i % 3) * 0.06; snd('u55bang', 0.9, -0.4); }
+          /* B: she pulls his arm in the second turn */
+          if (k === 'B' && i === 2 && !EX.pulled && lv > kE * 0.35) { EX.pulled = true; EX.jolt = 1; EX.joltAt = now(); }
+        } else { EX.shake = Math.max(0, EX.shake - 0.1); EX.ripple = Math.max(0, EX.ripple - 0.05); }
+      };
+      o.onEnough = () => { EX.shake = 0; snd('u55bangstop', 0.6, -0.4); };
+      o.onBreath = (rep) => {
+        if (rep.again) { REC.early++; return 0.6; }
+        if (rep.result === 'closed') REC.clean++; else if (rep.result === 'held') { REC.held++; snd('u55gasp', 0.9, 0); } else REC.early++;
+        sane(); return undefined;
+      };
+      /* (its numbers set as the breath opens, from what the night has left: "Hello?" shortens the first two windows; A's late
+         first turn; a black-out takes every breath at once) */
+      step(at, () => {
+        const b = o.breaths[0], turn = EXCH.turn[i - 1] + (i === 1 && EX.late ? EXCH.lateFirst : 0);
+        const w = Math.max(0.3, EXCH.win[i - 1] - (has(L, 'H') && i <= 2 ? EXCH.roused : 0));
+        b.enough = turn; b.edge = turn + w;
+        if (EX.black) { o.idle = 0.05; o.cost = 0; }
+        EX.breath = true;
+      });
+      waitAt(at, o, () => { EX.breath = false; EX.shake = 0; EX.ripple = 0; });
+    }
+    /* DON'T MOVE AT THE FIFTH (C: she breaks it, the catch at once, and the second always comes) */
+    const dmOpts = (secs) => ({ kind: 'hold', ring: true, secs, grace: 1.8, drift: fine ? 6 : 8, lookTol: 0.06, prompt: D.stillWord, label: D.stillWord, low: true });
+    step(T.dm, () => { if (K && K.pulse) K.pulse({ bpm: 118, erratic: 0.25, secs: 1.2 }); if (K && K.chill) K.chill(0.4, { secs: 1.5, cine: true }); EX.pc = [0.44, 0.6]; });
+    if (k !== 'C') {
+      step(T.dm, () => { if (c.skipped || EX.black || !K || !K.event) return;
+        K.event(dmOpts(EXCH.dm)).then((r) => { if (r && r.aborted) return; if (r && r.ok) return;
+          EX.flinch = true; EX.flinch1At = EX.lastT; REC.flinch++; EX.crack = 1; EX.crackS = 3.0; snd('u55crack', 1.0, -0.2);
+          if (K.award) K.award('sanity', -EXCH.flinch, { minigame: true }); sane(); }); });
+      /* D: her scream through the wall while he must not move */
+      if (k === 'D') step(T.dm + 4.2, () => snd('u55scream', 1.0, 0.75));
+      /* the second: only after a flinch; else the shape sinks back and the fifth answer is the voice's */
+      step(T.dm2, () => { if (!EX.flinch) return; if (c.skipped || EX.black || !K || !K.event) return;
+        K.event(dmOpts(EXCH.dm2)).then((r) => { if (r && (r.ok || r.aborted)) return; EX.flinch2At = EX.lastT; REC.flinch++; EX.crackS = 2.0; snd('u55crack', 1.0, -0.2);
+          if (K.award) K.award('sanity', -EXCH.flinch, { minigame: true }); sane(); }); });
+    } else {
+      /* C: the shape presses; at 2.4 s she shakes him: it snaps back, the mirror lurches off a hook, QUICK at once */
+      step(T.dm + 2.4, () => { EX.jolt = 1.2; EX.joltAt = now(); snd('u55creak', 0.9, -0.3); });
+      waitAt(T.dm + 2.9, { kind: 'timed', ring: true, demo: 'quick', at: S.films.films.hookAt(), word: fine ? D.quickMirrorKey : D.quickMirror, open: 0, close: EXCH.close, guard: 0.15 },
+        (r) => { REC.mirror = !!(r && r.ok); if (!REC.mirror) snd('u55break', 1.0, -0.3); });
+      step(T.dm2, () => { if (c.skipped || EX.black || !K || !K.event) return;
+        K.event(dmOpts(EXCH.dm2)).then((r) => { if (r && (r.ok || r.aborted)) return; EX.flinch = true; EX.flinch2At = EX.lastT; REC.flinch++; EX.crack = 1; EX.crackS = 3.0; snd('u55crack', 1.0, -0.2);
+          if (K.award) K.award('sanity', -EXCH.flinch, { minigame: true }); sane(); }); });
+    }
+    step(T.a6, () => { if (K && K.pulse) K.pulse(null); if (K && K.chill) K.chill(0, { secs: 1.2, cine: true }); });
+    /* THE HOOK GIVES, QUICK "Catch it" (A, B, D) */
+    if (Number.isFinite(T.hook)) {
+      step(T.hook, () => snd('u55creak', 0.9, -0.3));
+      waitAt(T.catch, { kind: 'timed', ring: true, demo: 'quick', at: S.films.films.hookAt(), word: fine ? D.quickMirrorKey : D.quickMirror, open: 0, close: EXCH.close, guard: 0.15 },
+        (r) => { REC.mirror = !!(r && r.ok); });
+    }
+    /* THE INSTINCT: CHANGE THE ROOM, pressed (never a timer: it waits as long as it must, and gives itself after 45 s
+       so nothing locks) */
+    waitAt(T.change, { kind: 'tap', button: D.changeRoom, prompt: '', secs: 45, low: true }, (r) => { REC.changed = !!(r && r.ok); });
+    step(T.lobby, () => { if (K && K.pulse) K.pulse(null); if (K && K.chill) K.chill(0, { secs: 0.3 }); });
   }
   function endRun(k, c, s, api) {
-    const { tr, step, fade, rawK } = api, T = endClock(k, ledgerOf(api)); let F = null;
+    const { tr, step, fade, rawK } = api, L0 = ledgerOf(api), T = endClock(k, L0); let F = null;
     step(0, () => { F = api.stage.films.end(k, T); F.begin(api, s); });
+    /* (the exchange first: its one track writes what the frame then draws, in the same frame) */
+    exchange(k, c, api, T, L0);
     tr(0, T.end, (kk, t) => { if (F) F.frame(t); }, rawK);
     fade(0, 0.6, 1, 0);
     fade(T.black, T.end - 0.2, 0, 1);

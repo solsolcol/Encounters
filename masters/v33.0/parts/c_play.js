@@ -501,6 +501,7 @@
     }
     function storyReset() {
       play.run++; play.busy = false; play.found = new Set(); decOpen = false;
+      recReset(); exReset();
       soundReset();
       if (kit && kit.captions) kit.captions(null);
       playClear();

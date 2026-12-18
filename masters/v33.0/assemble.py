@@ -57,7 +57,10 @@ NUM = '55'                                           # its voice lines: <speaker
 KEY_RE = re.compile(r'^(zv|ch|ck|dr)55[A-Za-z0-9]+$')  # zv55 Master Zavier, ch55 Cheryl, ck55 the night clerk, dr55 the taxi driver
 # (a sound of another chapter this one cues on purpose, declared: none. A sound it needs from another chapter is COPIED under
 #  this chapter's own name, so the other chapter's pack stays its own: v7.1)
-REUSED_SOUNDS = set()   # (none: this chapter cues only its own)
+# (18 Dec 2026, M6: 'breath' is named as the breath KIND of the exchange's answers (kit.event({ kind: 'breath' })), not as a
+#  sound; the shared sound of that name is already asked for by episode 1's five chapters, e4c3 and e4c4, so it stays in the
+#  shared pack and nothing moves by this chapter naming it too)
+REUSED_SOUNDS = {'breath'}
 
 # (v30.0, 7 Dec 2026, R91) copied from a FROZEN copy (pinned/), its bytes exactly the chapter's at the sha1 below, as v29.1
 # did for chapters 1 and 2: the chapter before may change (its lesson card did) without moving a copied line under this one

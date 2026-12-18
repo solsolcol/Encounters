@@ -242,10 +242,14 @@
       quickHer: 'Tap to catch her',
       quickHerKey: 'Press E to catch her',
       quickMirror: 'Catch it',
+      quickMirrorKey: 'Press E to catch it',
       quickDoor: 'Open the door for her',
+      quickDoorKey: 'Press E to open the door for her',
       stillWord: 'Don’t move',
       breathWord: 'Let go when it stops',
       breathFirst: 'Hold while it bangs. Let go when it stops.',
+      breathHold: 'Hold while it bangs.',
+      breathGo: 'Let go.',
       changeRoom: 'CHANGE THE ROOM',
       /* (the decision's thing to press, her mirror, if he steps back from the question: mine) */
       hotAsk: 'Decide'
