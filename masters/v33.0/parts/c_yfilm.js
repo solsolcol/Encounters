@@ -596,8 +596,11 @@
         }
       }
       /* the lobby, then after: 1203 (A, B, C: in C she is asleep in its armchair, every lamp on), D the breakfast room */
-      keys.push(keyAt(T.lobby, 'lobby', FP.desk.eye, FP.desk.at, { cut: true, fp: 60, fd: 50 }),
-                keyAt(T.after - 0.01, 'lobby', [FP.desk.eye[0] - 0.2, EYE, FP.desk.eye[2] - 0.1], FP.desk.at, { fp: 58, fd: 48 }));
+      /* (M7, the endings' pictures on a phone: aimed at the clerk alone, she stood at the frame's edge, a shoulder and an arm:
+         the two of them now, the lens between his face and hers) */
+      const DESK2 = [(FP.desk.at[0] + HER_DESK.x) / 2, FP.desk.at[1], (FP.desk.at[2] + HER_DESK.z) / 2];
+      keys.push(keyAt(T.lobby, 'lobby', FP.desk.eye, DESK2, { cut: true, fp: 60, fd: 50 }),
+                keyAt(T.after - 0.01, 'lobby', [FP.desk.eye[0] - 0.2, EYE, FP.desk.eye[2] - 0.1], DESK2, { fp: 58, fd: 48 }));
       /* D: seated at his table by the coffee shop's window, laid for one (b_world.js's breakfast room). (M7) The shot opens
          on his phone face up beyond his plate, dark; it lights as her message comes (bkScreen, in the frame below) and the
          lens stays on it while her words are read, then lifts to the chair across from him, empty, and the street through
@@ -673,7 +676,11 @@
             } else if (Number.isFinite(T.out) && t >= T.out) {
               /* (A: waiting in the corridor against its far wall, arms in, as she was told: her Stand_Up1 begins lying flat on her
                  back with her arms out, and stood under his eyes in build 38's corridor) */
-              if (k === 'A') standF(cast.cheryl, FL9.x - 0.6, dz6 + 0.15, Math.PI / 2, t, 'Tremble');
+              if (k === 'A') { standF(cast.cheryl, FL9.x - 0.6, dz6 + 0.15, Math.PI / 2, t, 'Tremble');
+                /* (M7, the endings' pictures: her take keeps her head turned away down the corridor, so as he came out to her
+                   she stood in profile, looking past him: she looks to him as he steps out, eased over 0.9 s) */
+                const oA = T.out + 0.6 + walkSecs(HOUT, 1.3), lk = smo(c01((t - oA + 1.4) / 0.9));
+                if (lk > 0) lookNow(cast.cheryl, 'lens', lk, 0.75, 0.03); }
               else { const C4 = [[FL9.x - 0.1, dz4 - 0.6], [FL9.x - 0.1, dz6 + 1.0]], c0 = T.out + 1.0;
                 walkP(cast.cheryl, C4, c0, c0 + walkSecs(C4, 1.4), t, toward({ x: FL9.x - 0.1, z: dz6 + 1.0 }, { x: CORR[0], z: CORR[2] }), Math.PI); }
             } else hideF(cast.cheryl);

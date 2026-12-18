@@ -700,8 +700,12 @@
     const mCorWall12 = M({ map: wPic(wPaper('#c8ccd0', 55033), 1.2, 1.2), roughness: 0.9, emissive: 0x0a0c0e });
     const mCorDado = M({ map: wPic(wBoardsUp(55004, [74, 46, 30], 64), 1.0, 1.0), roughness: 0.6, emissive: 0x070403 });
     const mCorDado12 = M({ map: wPic(wBoardsUp(55034, [126, 104, 82], 64), 1.0, 1.0), roughness: 0.6, emissive: 0x080604 });
-    const mCeil = M({ map: wPic(wPaint('#e8e4da', 55005, 60, 0.008), 1.5, 1.5), roughness: 0.95, emissive: 0x101010 });
-    const mDoorWood = M({ map: wPic(wBoardsUp(55006, [72, 44, 28], 64), 1.0, 1.0), roughness: 0.5, emissive: 0x070403 });
+    /* (M7: under the lamps' warm light the ceiling read as a cold grey slab beside the warm walls in every room picture: its
+       own faint light warm, as the walls' is) */
+    const mCeil = M({ map: wPic(wPaint('#e8e4da', 55005, 60, 0.008), 1.5, 1.5), roughness: 0.95, emissive: 0x15100b });
+    /* (M7, the endings' pictures from inside 916: the leaf's boards read as a wall of small wooden bricks; a hotel's door is one
+       veneered leaf, as the furniture is since build 7) */
+    const mDoorWood = M({ map: wPic(wVeneer(55006, [72, 44, 28]), 1.0, 1.0), roughness: 0.5, emissive: 0x070403 });
     const mFrame = M({ color: 0x3a2416, roughness: 0.55, emissive: 0x050302 });
     const mSkirt = M({ color: 0x2e1c12, roughness: 0.6 });
     const mBrass = M({ color: 0xc8a050, roughness: 0.32, metalness: 0.8, emissive: 0x241a08 });
@@ -734,7 +738,9 @@
     const linenTex = tex(done(THREE, wLinen(), false)); linenTex.anisotropy = 8;
     const mLampShade = M({ color: 0xf0e2c4, map: linenTex, roughness: 0.92, emissive: 0x806030, emissiveMap: linenTex, side: THREE.DoubleSide });
     const mBulb = B({ color: 0xfff2d0 });
-    const mShard = B({ color: 0x7c838b, side: THREE.DoubleSide });
+    /* (M7: the fallen mirror's pieces read as white paper triangles on the dark table: glass lying flat shows the dark room over
+       it, and only a piece here and there the light; three in nine catch it) */
+    const mShard = B({ color: 0x6a7179, side: THREE.DoubleSide }), mShardDark = B({ color: 0x272c32, side: THREE.DoubleSide });
     /* (the air conditioner: a warm white plastic, its front panel a little glossier, its slots dark, its one lamp green) */
     const mACw = M({ color: 0xe9e6de, roughness: 0.42, emissive: 0x0e0e0c }), mACp = M({ color: 0xf1efe9, roughness: 0.28, emissive: 0x101010 });
     const mACslot = M({ color: 0x1b1b1a, roughness: 0.85 }), mACled = B({ color: 0x5cff9a });
@@ -1029,6 +1035,12 @@
         BAYS.forEach((b, i) => {
           const no = F * 100 + 2 * i + (side < 0 ? 1 : 2), zc = Z + doorZ(i, F), key = String(no);
           archZ(face, -side, zc - DOOR_W / 2, zc + DOOR_W / 2, DOOR_H);
+          /* (M7: on the room's face the leaf stood in a bare hole in the plaster, no casing round it (the endings' pictures from
+             inside 916): the corridor's architrave laid on that face too, its hinge side 2 cm wider of the opening so the leaf,
+             opened into the room on its pivot at the opening's edge, clears it) */
+          { const rf = face + side * wd, t = 0.022, xx = rf + side * t / 2, z0 = zc - DOOR_W / 2, z1 = zc + DOOR_W / 2;
+            boxW(mFrame, xx, DOOR_H / 2, z0 - 0.055, t, DOOR_H, 0.07, 63); boxW(mFrame, xx, DOOR_H / 2, z1 + 0.035, t, DOOR_H, 0.07, 63);
+            boxW(mFrame, xx, DOOR_H + 0.035, (z0 - 0.02 + z1) / 2, t, 0.07, z1 - z0 + 0.16, 63); }
           /* (R14, photographed on a phone: the wall's own thickness under every door had no floor, the sky's colour showing in
              a strip at its foot, 12 cm across under an open door (304's, looked down at from inside it) and 7 in front of a
              shut one: a threshold of the frame's wood laid across it, 4 mm proud of both floors (v19.3: never a plane with
@@ -1361,6 +1373,9 @@
         lathe(mBrass, [[0.012, 0], [0.012, 0.006], [0.006, 0.014], [0.0, 0.016]], X(ne), 1.0, Z(0.22), 12);
         pool(X(ne), 0.95, Z(0.004), 1.9, 1.6, 0xffb060, 0.3, { parent: G, rx: 0, ry: dir > 0 ? 0 : Math.PI, look: R.look + 'Lamp' });
         pool(X(ne), 0.006, Z(0.6), 2.4, 1.9, 0xffb060, 0.2, { parent: G, look: R.look + 'Lamp' });
+        /* (M7: with only the lamps on, the ceiling was one flat dark grey slab in every ending's picture: the light out of each
+           shade's open top on the ceiling over it, kept to this room's side of the shared wall) */
+        pool(X(ne), H - 0.006, Z(0.56), 1.9, 1.1, 0xffb060, 0.16, { parent: G, rx: Math.PI / 2, look: R.look + 'Lamp' });
         glow(X(ne), 0.9, Z(0.22), 0.5, 0xffc070, 0.5, R.look + 'Lamp', G);
         R.lamps.push([X(ne), 0.9, Z(0.22)]);
       }
@@ -1399,7 +1414,7 @@
           for (let i = 0; i < 9; i++) { const a = 0.012 + Rr() * 0.03, g = new THREE.BufferGeometry();
             g.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0, a, 0, a * (0.3 + Rr() * 0.6), a * (Rr() - 0.4), 0, -a * (0.6 + Rr() * 0.5)], 3));
             g.computeVertexNormals(); owned.push(g);
-            const m = new THREE.Mesh(g, mShard); m.position.set(X(te + (Rr() - 0.5) * 0.9), 0.763 + Rr() * 0.002, Z(0.16 + Rr() * 0.3)); m.rotation.y = Rr() * 6.28; sh.add(m); } }
+            const m = new THREE.Mesh(g, i % 3 === 0 ? mShard : mShardDark); m.position.set(X(te + (Rr() - 0.5) * 0.9), 0.763 + Rr() * 0.002, Z(0.16 + Rr() * 0.3)); m.rotation.y = Rr() * 6.28; sh.add(m); } }
         R.mirror = { g: mg, frame, glass, w: fw, h: fh, at: [X(te), 1.55, Z(0.02)], face: dir, u: gm.uniforms, shards: sh, pose: 'hang' };
       }
       /* THE OTHER WALL: the wardrobe by the entry, the luggage rack (P1: "Put your bag down"), the television on its low
@@ -1637,23 +1652,28 @@
              round it on the glass, the reflection bent at its edge where the glass bulges) */
           '  if (press > 0.001) {',
           '    vec2 q = (vLoc - pc) * gs; float S = 0.55 + 0.75 * press; vec2 h = q / S;',
-          '    float n1 = vn(h * 9.0 + vec2(rT * 0.35, -rT * 0.5)), n2 = vn(h * 23.0 - vec2(rT * 0.9, rT * 0.3));',
+          '    float n1 = vn(h * 9.0 + vec2(rT * 0.35, -rT * 0.5)), n2 = vn(h * 23.0 - vec2(rT * 0.9, rT * 0.3)), n3 = vn(h * 4.0 + vec2(-rT * 0.2, rT * 0.28));',
           '    float dh = (length((h - vec2(0.0, 0.11)) / vec2(0.115, 0.15)) - 1.0) * 0.12;',
           '    vec2 sp = h - vec2(0.0, -0.21); sp.x /= 1.0 + 0.9 * clamp(-sp.y * 3.0, 0.0, 1.0);',
           '    float ds = length(max(abs(sp) - vec2(0.15, 0.1), 0.0)) - 0.07;',
           '    float kk = 0.07, hb = clamp(0.5 + 0.5 * (ds - dh) / kk, 0.0, 1.0), sd = mix(ds, dh, hb) - kk * hb * (1.0 - hb);',
-          '    sd += (n1 - 0.5) * 0.05 + (n2 - 0.5) * 0.022;',
+          /* (M7, CP3.5, judged in pictures from the exchange's own distance on a phone: its edge read as a neon tube, a red
+             outline drawn round a black sticker; now the edge smoulders, a dim crimson that comes and goes along it, the edge
+             itself ragged, a little smoke leaving it, so the head and shoulders read as something dark pressing in, never as a
+             sign; two looks with the ember in patches lost the figure into blotches, as build 41's did) */
+          '    sd += (n1 - 0.5) * 0.07 + (n2 - 0.5) * 0.025;',
           '    float pk = smoothstep(0.0, 0.3, press);',
-          '    float body = (1.0 - smoothstep(-0.02, 0.02, sd)) * pk;',
-          '    float rim = smoothstep(-0.05, -0.008, sd) * (1.0 - smoothstep(-0.008, 0.026, sd)) * pk;',
-          '    float halo = (1.0 - smoothstep(0.0, 0.17, sd)) * pk;',
+          '    float body = (1.0 - smoothstep(-0.035, 0.03, sd)) * pk;',
+          '    float rim = smoothstep(-0.05, -0.012, sd) * (1.0 - smoothstep(-0.012, 0.026, sd)) * pk;',
+          '    float wisp = (1.0 - smoothstep(0.0, 0.11, sd + (n3 - 0.5) * 0.08)) * pk * smoothstep(0.5, 0.9, n1);',
+          '    float halo = (1.0 - smoothstep(0.0, 0.18, sd)) * pk;',
           '    vec2 qn = q / max(length(q), 0.0001);',
           '    vec3 bb = texture2DProj(tDiffuse, u + vec4(qn * (rim + halo * 0.35) * 0.02 * u.w, 0.0, 0.0)).rgb;',
           '    vec3 cb = vec3(ov(bb.r, tint.r), ov(bb.g, tint.g), ov(bb.b, tint.b)) * dim * lit;',
           '    c = mix(c, cb, clamp(rim + halo * 0.5, 0.0, 1.0));',
-          '    c *= 1.0 - halo * 0.5;',
-          '    c = mix(c, vec3(0.006, 0.005, 0.005) + 0.018 * n1, body * 0.94);',
-          '    c += vec3(0.32, 0.03, 0.015) * rim * (0.6 + 0.4 * n2); }',
+          '    c *= 1.0 - halo * 0.55;',
+          '    c = mix(c, vec3(0.005, 0.0045, 0.0045) + 0.02 * n1, max(body * 0.95, wisp * 0.5));',
+          '    c += vec3(0.085, 0.008, 0.004) * rim * (0.35 + 0.65 * n2); }',
           '  if (cs > 0.001) { c *= 1.0 - cs * 0.5; c = mix(c, vec3(0.86, 0.88, 0.91), ln * 0.4); }',
           '  c *= 1.0 - crack * 0.12 * step(crackS, 1.2);',
           '  gl_FragColor = vec4(c, 1.0);',
