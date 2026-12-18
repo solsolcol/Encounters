@@ -13,3 +13,14 @@ prune: Removed types... Primitive (1), Accessor (7)
 wrote masters/v32.0/src/people/takes-p54benny2-lib.glb 329864 bytes ["Idle (72 ch, 4.00 s)","Idle_3 (72 ch, 9.97 s)","Idle_02 (72 ch, 1.87 s)","Idle_03 (72 ch, 4.27 s)","Talk_with_Hands_Open (72 ch, 3.97 s)"]
 p54benny2 lib strip exit 0
 p54benny2 lib done
+started animation p54benny2 quick 01a27dba-aa70-7210-9803-6fd42b69e1c6
+  anim p54benny2 quick IN_PROGRESS 0%
+  anim p54benny2 quick IN_PROGRESS 47%
+  anim p54benny2 quick IN_PROGRESS 84%
+  anim p54benny2 quick SUCCEEDED 100%
+animation done p54benny2 quick 75829932
+body identical to masters/v32.0/src/people/rigged-p54benny2.glb (5 prints)
+prune: Removed types... Primitive (1), Accessor (8)
+wrote masters/v32.0/src/people/takes-p54benny2-quick.glb 97696 bytes ["Armature|Quick_Walk|baselayer (66 ch, 3.03 s)"]
+p54benny2 quick strip exit 0
+p54benny2 lib done
