@@ -49,4 +49,8 @@ $M anim p55cheryl phone 312               # Phone_Conversation (B, through the w
 #                  each hand tucked under the opposite upper arm, her head fallen to her right and resting against the
 #                  chair's side wing, slow sleeping breaths, otherwise completely still."
 # $M t2m c55sleep 6 "..." ; $M motion p55cheryl sleep c55sleep
+# Cast (people.sh cast, 18 Dec 2026): Sit_Cab and Sleep_Chair beside her others; Asleep_Chair and Doze_Chair bought, measured,
+# photographed and refused (left out of her file: nothing plays them). Sleep_Chair sits by contact only in a LOW chair (the
+# rooms' armchair made 24 % lower and 20 % shallower, b_world.js); seen only from behind her chair (her eyes are painted open,
+# her hands rest on her stomach with the fingers apart).
 
