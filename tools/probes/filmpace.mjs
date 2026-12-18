@@ -62,17 +62,21 @@ const rows = await p.evaluate(async ({ dur, STEP }) => {
 const segCut = (a, c) => a.seg != null && c.seg != null && a.seg !== c.seg;
 const what = OPEN ? 'the opening' : FILM ? 'film ' + FILM : 'ending ' + K;
 console.log(`${CH} ${what}: ${dur.toFixed(2)} s, sampled every ${STEP} s`);
+/* (NOTWALK=<shot>,...: shots whose pace is not a walker's, a taxi's ride or a run, named by the film: printed with their pace,
+   never counted over FAST. The finale's taxi rides at 6.5 m/s and his run in the first glimpse at up to 4.4) */
+const NOTWALK = new Set((process.env.NOTWALK || '').split(',').filter(Boolean)), ridden = [];
 const shots = {}, fast = [];
 for (let i = 1; i < rows.length; i++) {
   const a = rows[i - 1], c = rows[i], d = Math.hypot(c.x - a.x, c.z - a.z), v = d / STEP;
   if (d > CUT || segCut(a, c)) continue;         // (a cut)
   const s = shots[c.shot] || (shots[c.shot] = { d: 0, t: 0, max: 0, at: 0 });
   s.d += d; s.t += STEP; if (v > s.max) { s.max = v; s.at = c.t; }
-  if (v > FAST) fast.push(`${c.t.toFixed(1)} s ${c.shot} ${v.toFixed(2)} m/s`);
+  if (v > FAST) (NOTWALK.has(String(c.shot).split('>')[0]) ? ridden : fast).push(`${c.t.toFixed(1)} s ${c.shot} ${v.toFixed(2)} m/s`);
 }
 for (const [n, s] of Object.entries(shots)) if (s.d > 0.05)
   console.log(`  ${(n || '(unnamed)').padEnd(12)} ${s.d.toFixed(2).padStart(6)} m in ${s.t.toFixed(1).padStart(5)} s: mean ${(s.d / s.t).toFixed(2)} m/s, fastest ${s.max.toFixed(2)} m/s at ${s.at.toFixed(1)} s`);
 console.log(fast.length ? `over ${FAST} m/s: ${fast.length} steps\n  ` + fast.join('\n  ') : `nothing over ${FAST} m/s`);
+if (ridden.length) console.log(`over ${FAST} m/s in shots that are not a walk (NOTWALK): ${ridden.length} steps, fastest ${Math.max(...ridden.map(x => +x.split(' ').slice(-2)[0])).toFixed(2)} m/s`);
 const glides = [];
 if (BOB) {
   /* (R104) the bob: the height less its mean over BOBWIN seconds round each step; walked steps are those over WALK m/s
@@ -81,7 +85,7 @@ if (BOB) {
     let a = 0, c = 0; for (let j = Math.max(0, i - half); j <= Math.min(n - 1, i + half); j++) { if (Math.hypot(rows[j].x - r.x, rows[j].z - r.z) > CUT * (Math.abs(j - i) + 1)) continue; a += rows[j].y; c++; }
     return r.y - a / c; });
   const walked = rows.map((r, i) => { if (i === 0 || i === n - 1) return false; const a = rows[i - 1], c = rows[i + 1], d1 = Math.hypot(r.x - a.x, r.z - a.z), d2 = Math.hypot(c.x - r.x, c.z - r.z);
-    return d1 <= CUT && d2 <= CUT && (d1 + d2) / (2 * STEP) >= WALK && r.y > 1.2 && r.y < 2.0; });
+    return d1 <= CUT && d2 <= CUT && !segCut(a, r) && !segCut(r, c) && (d1 + d2) / (2 * STEP) >= WALK && r.y > 1.2 && r.y < 2.0; });
   let i = 0; const walks = [];
   while (i < n) { if (!walked[i]) { i++; continue; } let j = i; while (j + 1 < n && walked[j + 1]) j++;
     const seg = hp.slice(i, j + 1), ro = rows.slice(i, j + 1).map(r => r.roll), no = rows.slice(i, j + 1).map(r => r.nod);

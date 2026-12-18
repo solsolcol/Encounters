@@ -8755,6 +8755,9 @@
       const HERW = [[FL9.x - 0.35, FL9.z + 1.0], [FL9.x - 0.35, FL9.z - 3.8]], hw0 = T.hall + 0.2, hw1 = hw0 + walkSecs(HERW, 1.3);
       const DOORW = [[FP.doors.eye[0], FP.doors.eye[2]], [FL9.x + 0.2, dz + 0.4]], d0 = T.doors + 0.2, d1 = d0 + walkSecs(DOORW, 1.15);
       const fH = WO(HALLW, h0, h1), aH = aheadWalk(HALLW, h0, h1, 3, 1.35), fD = WO(DOORW, d0, d1), aD = aheadWalk(DOORW, d0, d1, 2, 1.35);
+      /* (his lock's reader on his door's corridor face, as the world drew it; a point a little below its glass, where the
+         card is held) */
+      const RD = WORLD.doorReader(9, 914), LOCKAT = RD ? [RD.x, RD.y - 0.04, RD.z] : [FL9.x + COR.x1, 1.1, dz + 0.35];
       const keys = [
         keyAt(0, 'cab', EYEC, AHEAD, { fp: 62, fd: 54 }),
         keyAt(T.ch55o1 - 0.9, 'cab', EYEC, AHEAD, { fp: 62, fd: 54 }),
@@ -8777,9 +8780,13 @@
         keyAt(T.doors - 0.01, 'hall', fH, aH, { fp: 64, fd: 54 }),
         keyAt(T.doors, 'doors', fD, aD, { cut: true, fp: 62, fd: 52 }),
         /* (filmpace LENS=1: his walk to his door ends 0.09 s before the cut into his room, and his look went from ahead of the
-           walk to his door in that time, 263 degrees a second: it turns to the door over the walk's last 1.4 s) */
-        keyAt(Math.min(d1, T.mine - 0.01) - 1.4, 'doors', fD, aD, { fp: 62, fd: 52 }),
-        keyAt(T.mine - 0.01, 'doors', fD, [FL9.x + COR.x1 + 0.2, 1.3, dz], { fp: 62, fd: 52 }),
+           walk to his door in that time, 263 degrees a second. Turned to the door over the walk's last 1.4 s, both sides of
+           the cut then looked at his door from a step apart: a jump. So his look goes down to HIS LOCK as he reaches it,
+           there before his card is read (T.mine - 0.5), its lamp turning green, a little closer as the lock opens; the cut is
+           then from the lock to his door swinging open on the room, a change of what is looked at) */
+        keyAt(T.mine - 1.8, 'doors', fD, aD, { fp: 62, fd: 52 }),
+        keyAt(T.mine - 0.62, 'doors', fD, LOCKAT, { fp: 58, fd: 48 }),
+        keyAt(T.mine - 0.01, 'doors', fD, LOCKAT, { fp: 55, fd: 45 }),
         keyAt(T.mine, 'mine', [FL9.x + 0.3, EYE, dz], [FL9.x + 4.0, 1.3, dz], { cut: true, fp: 66, fd: 56 }),
         keyAt(T.end, 'mine', [WORLD_AT.spawn.x, EYE, WORLD_AT.spawn.z], [R9.X(RIN.D), 1.2, WORLD_AT.spawn.z], { fp: 72, fd: 72 })
       ];
@@ -8824,6 +8831,9 @@
         WORLD.liftNum(t < T.lift + 0.8 ? '5' : t < T.lift + 1.6 ? '7' : '9', t < T.lift + 2.4 ? 1 : 0);
         WORLD.liftDoors(9, t < T.hall ? 0 : 1);
         WORLD.doorOpen(9, 914, t < T.mine ? 0 : smo(c01((t - T.mine) / 1.4)));
+        /* (each lock's lamp green as its card is read, her card at her door and his at his (z_tail.js's cues), then idle) */
+        WORLD.doorLed(9, 916, t >= T.doors + 0.72 && t < T.doors + 3.2);
+        WORLD.doorLed(9, 914, t >= T.mine - 0.38 && t < T.mine + 2.5);
       }, (t) => walkBob(t, walksO), () => { WORLD.cabAt(null); WORLD.taxiAt(null); WORLD.skyTrain(null); phoneLight(cast.cheryl, 0); hideF(cast.driver); });
     }
 
