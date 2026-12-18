@@ -4109,8 +4109,10 @@
          leaf, so neither was ever drawn from the corridor: no door in the hotel showed its number. A quad here is seen from
          the side its corners run anticlockwise; from the corridor of a door with `side` 1 (its face toward -x) +z is on
          the right, so its first corner is the low one at -z) */
-      if (no) { const pm = plateMat(no); if (side < 0) quadUV(pm, [px, 1.53, pz + 0.08], [px, 1.53, pz - 0.08], [px, 1.61, pz - 0.08], [px, 1.61, pz + 0.08]);
-                 else quadUV(pm, [px, 1.53, pz - 0.08], [px, 1.53, pz + 0.08], [px, 1.61, pz + 0.08], [px, 1.61, pz - 0.08]); }
+      /* (and above the upper panel's line, 1.55 m, whose strip stands 3 mm proud as the plate does: the line ran across the
+         plate's foot, seen once the numbers showed) */
+      if (no) { const pm = plateMat(no); if (side < 0) quadUV(pm, [px, 1.575, pz + 0.08], [px, 1.575, pz - 0.08], [px, 1.655, pz - 0.08], [px, 1.655, pz + 0.08]);
+                 else quadUV(pm, [px, 1.575, pz - 0.08], [px, 1.575, pz + 0.08], [px, 1.655, pz + 0.08], [px, 1.655, pz - 0.08]); }
       /* (R50, Chad, 12 Dec 2026: "Why is the doorhole mounted like that for every room? It does not make sense": it was a brass
          cylinder standing UP out of the face, its round end to the ceiling, a peg. A real door viewer goes THROUGH the door:
          on the corridor face a low brass rim round a small dark lens, flush with the face; on the room face its eyepiece, a
