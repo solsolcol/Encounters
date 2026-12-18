@@ -9983,3 +9983,14 @@ always still end up with these bloody obvious issues". All four were there to be
   after the 900 ms and pressed again: fixturetest's badgeDownOnce caught it on its first run. Now the finger-down
   press ARMS the badge, the next click is swallowed, and every new pointer coming down disarms it first. (The eye
   still has the clock: no phone answers a lift 900 ms late, and it is listed, not changed.)
+- **A measure that reads a fault on a pose known to be clear is the measure's fault, and it is mended by the numbers
+  that tell the two apart.** (v33.0, e5c5, 18 Dec 2026.) The arm measure (tools/probes/armclip.js) called a point
+  INSIDE a body when it lay behind the plane of the nearest skin vertex. Cheryl's bind pose, her arms 10 to 20 cm off
+  her waist in pictures from in front and beside, read 115 points "4 cm inside her waist": every one an upper arm's
+  point 4 to 8 cm from the nearest skin, behind that skin's plane only because the waist curves away (a plane is a fair
+  stand-in for a surface only close to it). The depth over the distance told them apart without a guess: in the clear
+  pose no point reached 0.8; in a pose made to clip (an arm swung into her body) two thirds of the inside points lay at
+  0.9 to 1.0, the deepest all. So a point counts only where it lies nearly straight behind the skin nearest it, and the
+  rule was proved both ways on the same body before any take was judged by it. What it still finds standing is the
+  upper arm under a short sleeve against a loose shirt's side at the armpit, covered by the cloth from every side:
+  marked in red on the picture (the points drawn over the body, depth test off) before anything was called a fault.

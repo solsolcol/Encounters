@@ -13,7 +13,14 @@
      3. each forearm or hand vertex (every second one) looks for the nearest vertex of the REST of the same body (not its
         own arm, so a hand on the other arm counts) and of every other shown body, within 7.5 cm (a hash of 2.5 cm
         cells, rings out to three): where it lies BEHIND that surface, along that vertex's own normal, by more than TOL,
-        it is INSIDE, by that depth;
+        it is INSIDE, by that depth, but only where it lies NEARLY STRAIGHT BEHIND that point (its depth at least 0.8 of
+        its distance from it, within 37 degrees: RATIO). (v33.0, e5c5: a point in the hollow beside a curved body, an
+        elbow's half by the waist, lies behind the plane of a vertex 5 to 8 cm off to one side of it without being in the
+        body: Cheryl's BIND POSE and her standing rest, her arms clear of her body in pictures from in front and beside,
+        read 115 points "4 cm inside her waist", every one an upper arm's point 4 to 8 cm from the nearest skin. Measured
+        (dbgarmratio, 18 Dec 2026): in that clear pose no point's depth reached 0.8 of its distance (the most 0.6 to 0.8,
+        23 of 504 points); with an arm swung into her body, two thirds of the points inside lie at 0.9 to 1.0, the deepest
+        ones all. A point truly inside lies behind the skin nearest it, along that skin's own normal);
      4. where the arm goes IN is what a picture can show (a point inside skin is behind that skin by definition): the
         arm's points just outside, on a triangle of its own skin that has a point inside, are the JUNCTION; each is carried
         through the picture's own lens and counts as SEEN where it stands inside the picture (in front of the lens, |x|
@@ -28,7 +35,7 @@
    evaluating this file's text in the page (tools/probes/e5c3arms.mjs). */
 (() => {
   const E = window.__enc, THREE_V = E.camera.position.constructor;
-  const TOL = window.__armTol || 0.012, YB = window.__armYB || 0.78, CELL = 0.025, RINGS = 3;
+  const TOL = window.__armTol || 0.012, YB = window.__armYB || 0.78, CELL = 0.025, RINGS = 3, RATIO = window.__armRatio != null ? window.__armRatio : 0.8;
   const ARM = { L: /^(mixamorig:?)?Left(ForeArm|Hand)/i, R: /^(mixamorig:?)?Right(ForeArm|Hand)/i };
   const UARM = { L: /^(mixamorig:?)?LeftArm$/i, R: /^(mixamorig:?)?RightArm$/i };
   /* (the shoulder's own skin, carried by the clavicle bone, runs on into the upper arm's: it is the arm's, never a body
@@ -143,6 +150,7 @@
         if (!f) continue;
         const j = f.i, L = f.L, dot = (x - L.P[j * 3]) * L.N[j * 3] + (y - L.P[j * 3 + 1]) * L.N[j * 3 + 1] + (z - L.P[j * 3 + 2]) * L.N[j * 3 + 2];
         if (dot >= -TOL) continue;
+        if (-dot < RATIO * f.d) continue;
         const into = (L.who === A.who ? 'self' : L.who) + ':' + part(L.B[j]), g = groups[into] || (groups[into] = { n: 0, seen: 0, depth: 0, sx: 0, sy: 0, edge: new Set() });
         g.n++; g.depth = Math.max(g.depth, -dot); inside.set(i, g);
       }
