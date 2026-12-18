@@ -29,7 +29,8 @@ await p.waitForTimeout(300);
 const DYNAMIC = ['brief','qtext','say','teach','core','rank','pct','vSan','vAwa','vWis',
                  'chapLabel','chapTitle','ikey','itxt','hintTxt','choices','deltas','ticks','overSay',
                  'chapEp','chEpName','chTabs',    // v6.0: the card's episode line, the selector's heading and tabs — all from T()
-                 'epEp','epTitle','epRank','epScore','epNext','epBtn'];   // v6.3: the episode card's painted lines
+                 'epEp','epTitle','epRank','epScore','epNext','epBtn',    // v6.3: the episode card's painted lines
+                 'ver'];   // v33.0: the title's version line, painted from build.py's VERSION and BUILD ("v33.0 · build 121"; its "build" since R111 of e5c2)
 
 const untagged = await p.evaluate(dynamic => {
   const out = [];
@@ -82,6 +83,9 @@ if (main.includes("T('rarity.' + rar")) rarities.forEach(k => composed.add('rari
 const epCount = +listOf(/const EPISODE_COUNT = (\d+)/) || 0;
 if (main.includes('T(`ep${') && main.includes('.label`')) for (let n = 1; n <= epCount; n++) composed.add(`ep${n}.label`);
 if (main.includes('T(`ep${') && main.includes('.title`')) for (let n = 1; n <= epCount; n++) composed.add(`ep${n}.title`);
+/* v33.0: an episode MAY close a season (`ep<N>.after`, read as TEXT[`ep${n}.after`] on the episode card: episode 5's "End
+   of Season 1."), so like an item's power row it is reachable exactly when its episode is one the engine counts */
+if (main.includes('`ep${n}.after`')) for (let n = 1; n <= epCount; n++) if (keys.includes(`ep${n}.after`)) composed.add(`ep${n}.after`);
 console.log('composed at runtime:', composed.size, '(' + slots.length + ' slots,',
             items.length, 'items,', epCount, 'episodes)');
 
