@@ -218,7 +218,7 @@
          to her, her face lit by her phone, the shophouses streaming past her window; she lifts her eyes to him for her answer
          about the carpet. THEN THE PORCH from across the road, under the viaduct: the taxi turning in off the road (taxiAt),
          a lit, nearly empty train sliding over the top of the picture (skyTrain), "Hotel, khrap." as it stops */
-      const CAB = WORLD.CAB, PL = WORLD.place, CV = 6.5, CX1 = LOB.x - 24;
+      const PL = WORLD.place, CV = 6.5, CX1 = LOB.x - 24;
       const cabX = (t) => CX1 - CV * (T.porch - Math.min(t, T.porch));
       const CW = (p) => () => { const v = WORLD.cabWorld(p); return [v.x, v.y, v.z]; };
       const EYEC = CW(CAB.eye), AHEAD = CW([-0.1, 1.08, -2.9]), AT_READ = CW([-0.33, 1.13, 0.58]), AT_FACE = CW([-0.33, 1.25, 0.6]);
@@ -496,7 +496,7 @@
       const walks = [], keys = [];
       const W = (pts, t0, t1) => { const f = eyeWalk(pts, t0, t1); walks.push(f.walk); return f; };
       /* a walk of his eyes as TWO keys on the same walk (a key eased toward a fixed one would hurry the walk) */
-      const WK = (name, pts, t0, t1, at, o) => { const f = W(pts, t0, t1); return [keyAt(t0, name, f, at, o), keyAt(t1, name, f, at, o)]; };
+      const walkKeys = (name, pts, t0, t1, at, o) => { const f = W(pts, t0, t1); return [keyAt(t0, name, f, at, o), keyAt(t1, name, f, at, o)]; };
       const ryAtDoor = toward({ x: R6.X(0.4), z: dz6 }, { x: R6.X(1.5), z: R6.Z(3.05) });
       /* her walk out (A, D): starts after his answer, through the door, gone; the door opened as she reaches it and shut after */
       let her0 = 0, her1 = 0, door0 = -1, door1 = -1;
@@ -513,10 +513,10 @@
         const HD = [[ASK[0], ASK[2]], [R6.X(4.7), R6.Z(2.6)], [R6.X(1.5), R6.Z(3.05)]], t0 = her0 + 0.6, t1 = t0 + walkSecs(HD, 1.25);
         const back = HD.slice().reverse(), b0 = T.door + 0.9, b1 = b0 + walkSecs(back, 1.3);
         keys.push(keyAt(t0 - 0.01, 'her', ASK, herHead(), { fp: 60, fd: 50 }),
-                  ...WK('follow', HD, t0, t1, herHead(), { fp: 62, fd: 52 }),
+                  ...walkKeys('follow', HD, t0, t1, herHead(), { fp: 62, fd: 52 }),
                   keyAt(T.door - 0.3, 'door', [HD[2][0], EYE, HD[2][1]], DOORPT, { fp: 60, fd: 50 }),
                   keyAt(b0 - 0.01, 'door', [HD[2][0], EYE, HD[2][1]], DOORPT, { fp: 60, fd: 50 }),
-                  ...WK('back', back, b0, b1, aheadWalk(back, b0, b1, 3, 1.4), { fp: 62, fd: 52 }),
+                  ...walkKeys('back', back, b0, b1, aheadWalk(back, b0, b1, 3, 1.4), { fp: 62, fd: 52 }),
                   keyAt(b1 + 0.6, 'back', ASK, MID, { fp: 62, fd: 50 }));
         her1 = T.door + 1.6; door0 = T.door - 0.05; door1 = T.door + 2.4;
       } else if (k === 'A' || k === 'D') {
@@ -529,7 +529,7 @@
         /* they go together: she ahead, he after her; at the door she turns: "Zav? Come on." */
         const HB2 = [[ASK[0], ASK[2]], [R6.X(4.7), R6.Z(2.6)], [R6.X(1.45), R6.Z(3.05)]], t0 = T.ch55b1 + 2.0, t1 = t0 + walkSecs(HB2, 1.2);
         keys.push(keyAt(t0 - 0.01, 'her', ASK, herHead(), { fp: 60, fd: 50 }),
-                  ...WK('go', HB2, t0, t1, aheadWalk(HB2, t0, t1, 3, 1.35), { fp: 62, fd: 52 }),
+                  ...walkKeys('go', HB2, t0, t1, aheadWalk(HB2, t0, t1, 3, 1.35), { fp: 62, fd: 52 }),
                   keyAt(t1 + 0.3, 'door', [HB2[2][0], EYE, HB2[2][1]], herHead(), { fp: 60, fd: 50 }),
                   keyAt(T.link - 0.01, 'door', [HB2[2][0], EYE, HB2[2][1]], herHead(), { fp: 60, fd: 50 }));
       } else {
@@ -543,10 +543,10 @@
         /* (the lens widens for what it must hold only past a pull: a pull of 0 held nothing, and the glass's top was cut, build 38) */
         keys.push(held(T.link + 1.4, 'link', BDOOR, { fp: 26, fd: 20, back: 0.05 }),
                   held(w0 - 0.01, 'held', BDOOR, { fp: 26, fd: 20, back: 0.05 }),
-                  ...WK('cross', IN, w0, w1, MID, { fp: 58, fd: 48 }),
+                  ...walkKeys('cross', IN, w0, w1, MID, { fp: 58, fd: 48 }),
                   held(w1 + 0.5, 'held', NEAR, { back: 0.3 }),
                   held(o0 - 0.01, 'held', NEAR, { back: 0.3 }),
-                  ...WK('toHer', OUTB, o0, o1, herHead(), { fp: 60, fd: 50 }),
+                  ...walkKeys('toHer', OUTB, o0, o1, herHead(), { fp: 60, fd: 50 }),
                   keyAt(o1 + 0.3, 'her', BDOOR, herHead(), { fp: 58, fd: 48 }),
                   keyAt(T.lobby - 0.01, 'her', BDOOR, herHead(), { fp: 58, fd: 48 }));
       } else {
@@ -559,7 +559,7 @@
           const o0 = T.out + 0.6, o1 = o0 + walkSecs(HOUT, 1.3);
           const herC = k === 'A' ? () => f1Head(cast.cheryl, [FL9.x - 0.6, 1.5, dz6 + 0.15], 1.5) : herHead();
           keys.push(keyAt(o0 - 0.01, 'held', ASK, MID, { fp: 62, fd: 50 }),
-                    ...WK('out', HOUT, o0, o1, aheadWalk(HOUT, o0, o1, 3, 1.4), { fp: 62, fd: 52 }),
+                    ...walkKeys('out', HOUT, o0, o1, aheadWalk(HOUT, o0, o1, 3, 1.4), { fp: 62, fd: 52 }),
                     keyAt(o1 + 0.6, 'corridor', CORR, herC, { fp: 58, fd: 48 }),
                     keyAt(T.lobby - 0.01, 'corridor', CORR, herC, { fp: 58, fd: 48 }));
         }

@@ -5272,7 +5272,7 @@
     const SHOPIN = { mart: [0.0, 0.0, 0.5, 0.5], pharm: [0.0, 0.5, 0.5, 0.9915], noodle: [0.5, 0.0, 1.0, 0.28612], lobby: [0.5, 0.28612, 1.0, 1.0] };   // (props/shopfronts.py)
     const SIGNCELL = (i) => [(i % 2) * 0.5, (i >> 1) / 9, (i % 2) * 0.5 + 0.5, ((i >> 1) + 1) / 9], CROSSCELL = [0.0, 8 / 9, 0.125, 1.0];   // (props/shopsigns.py)
     const GRILLE = (i) => [(i % 2) * 0.5, (i >> 1) * 0.25, (i % 2) * 0.5 + 0.5, (i >> 1) * 0.25 + 0.25];
-    const SH = { far: ST.road[1] + 3.5, near: ST.drive[1] - 3.5, gf: 3.8, st: 3.2, detail: 95, end: 200 };
+    const SHOPH = { far: ST.road[1] + 3.5, near: ST.drive[1] - 3.5, gf: 3.8, st: 3.2, detail: 95, end: 200 };
     const flipped = (c) => { const t = tex(done(THREE, c, false)); t.flipY = false; return t; };
     const plasterMap = wPic(wPlaster(55330), 5.0, 5.0);
     /* (each paint glows a little of its own colour: the street lamps' light on it, so the pastels read at night as the picture's do) */
@@ -5321,7 +5321,7 @@
     /* ONE UNIT, u0..u1 along x, its face on z = zf turned to f, standing on `base`; `o` what it is (kind, sign, storeys, paint,
        lit), `full` whether it is drawn whole or plain */
     function shopUnit(R, u0, u1, zf, f, base, o, full) {
-      const w = u1 - u0, cx = (u0 + u1) / 2, Z = (d) => zf + f * d, P = PAINTS[o.paint], gf = SH.gf, st = SH.st;
+      const w = u1 - u0, cx = (u0 + u1) / 2, Z = (d) => zf + f * d, P = PAINTS[o.paint], gf = SHOPH.gf, st = SHOPH.st;
       const top = base + gf + (o.storeys - 1) * st, par = 0.95, a0 = u0 + 0.2, a1 = u1 - 0.2, FB = f > 0 ? 63 & ~2 : 63 & ~1;
       if (!full) {                                                     // the plain unit: its face, its ledges, its windows flat, its shutter, its parapet
         vquadZ(P, Z(0), u0, u1, base, top + par, f);
@@ -5446,7 +5446,7 @@
         o.floors = [null]; for (let s = 1; s < o.storeys; s++) o.floors.push(s < o.storeys - 1 && R() < 0.24 ? 'balc' : R() < 0.35 ? 'twin' : 'win');
         units.push([x, x + w, o]); prev = o; x += w;
       }
-      for (const [u0, u1, o] of units) shopUnit(R, u0, u1, zf, f, base, o, Math.abs((u0 + u1) / 2 - LOB.x) < SH.detail);
+      for (const [u0, u1, o] of units) shopUnit(R, u0, u1, zf, f, base, o, Math.abs((u0 + u1) / 2 - LOB.x) < SHOPH.detail);
       return units;
     }
     /* the far side, opposite the porch, as the picture has it: a motorcycle shop's shutter, the mini mart, the gold shop,
@@ -5454,27 +5454,27 @@
     const FARPLAN = [['shut', 4, false, 0], ['mart', 3, true, null], ['gold', 1, false, null], ['noodle', 2, true, 2], ['pharm', 0, true, null], ['gate', 7, false, null],
                      ['shut', 5, false, 1], ['lobby', 8, true, 3], ['gold', null, false, null], ['gate', 10, false, null], ['shut', 12, false, 0], ['noodle', 13, true, null]];
     { let fi = 0;
-      floor(mPave, LOB.x - SH.end, ST.road[1], LOB.x + SH.end, SH.far, GY_DRIVE);
-      boxW(mKerbRed, LOB.x, (GY_DRIVE + GY_ROAD) / 2, ST.road[1] + 0.1, SH.end * 2, GY_DRIVE - GY_ROAD, 0.2, 2 | 16);
-      shopRow(55340, LOB.x - SH.end, LOB.x + SH.end, SH.far, -1, GY_DRIVE, (a, b) => {
+      floor(mPave, LOB.x - SHOPH.end, ST.road[1], LOB.x + SHOPH.end, SHOPH.far, GY_DRIVE);
+      boxW(mKerbRed, LOB.x, (GY_DRIVE + GY_ROAD) / 2, ST.road[1] + 0.1, SHOPH.end * 2, GY_DRIVE - GY_ROAD, 0.2, 2 | 16);
+      shopRow(55340, LOB.x - SHOPH.end, LOB.x + SHOPH.end, SHOPH.far, -1, GY_DRIVE, (a, b) => {
         if (b < LOB.x - 26 || a > LOB.x + 26 || fi >= FARPLAN.length) return null;
         const [kind, sign, lit, awning] = FARPLAN[fi++]; return { kind, sign, lit, awning }; });
       /* the hotel's neighbours, either side of its forecourt, their faces on the pavement 3.5 m from the kerb; the first
          one's side wall bare to the forecourt (the hotel stands back behind its porch) */
-      const rowE = shopRow(55341, LOB.x + STX.hw, LOB.x + SH.end, SH.near, 1, GY_DRIVE, (a) => Math.abs(a - (LOB.x + 24)) < 2.3 ? { kind: 'mart', sign: 3, lit: true, awning: null } : null);
-      const rowW = shopRow(55342, LOB.x - SH.end, LOB.x - STX.hw, SH.near, 1, GY_DRIVE, (a, b) => Math.abs(b - (LOB.x - 26)) < 2.3 ? { kind: 'noodle', sign: 14, lit: true, awning: 2 } : null);
+      const rowE = shopRow(55341, LOB.x + STX.hw, LOB.x + SHOPH.end, SHOPH.near, 1, GY_DRIVE, (a) => Math.abs(a - (LOB.x + 24)) < 2.3 ? { kind: 'mart', sign: 3, lit: true, awning: null } : null);
+      const rowW = shopRow(55342, LOB.x - SHOPH.end, LOB.x - STX.hw, SHOPH.near, 1, GY_DRIVE, (a, b) => Math.abs(b - (LOB.x - 26)) < 2.3 ? { kind: 'noodle', sign: 14, lit: true, awning: 2 } : null);
       for (const [sx, o] of [[1, rowE[0][2]], [-1, rowW[rowW.length - 1][2]]]) {
-        const X = LOB.x + sx * STX.hw + sx * 0.01, hh = SH.gf + (o.storeys - 1) * SH.st + 1.03, y0 = GY_DRIVE, y1 = GY_DRIVE + hh;
-        vquadX(PAINTS[o.paint], X, ST.porch, SH.near, y0, y1, -sx);
+        const X = LOB.x + sx * STX.hw + sx * 0.01, hh = SHOPH.gf + (o.storeys - 1) * SHOPH.st + 1.03, y0 = GY_DRIVE, y1 = GY_DRIVE + hh;
+        vquadX(PAINTS[o.paint], X, ST.porch, SHOPH.near, y0, y1, -sx);
         const Xo = X - sx * 0.012, pz = ST.porch + 1.0;
         bar(mACBody, [X - sx * 0.08, y0 + 0.1, pz], [X - sx * 0.08, y1 - 0.2, pz], 0.05, 8);
-        for (let s = 1; s < o.storeys; s++) { const wy = GY_DRIVE + SH.gf + (s - 1) * SH.st + 1.2, wz = ST.porch + 3.2 + (s % 2) * 1.2;
+        for (let s = 1; s < o.storeys; s++) { const wy = GY_DRIVE + SHOPH.gf + (s - 1) * SHOPH.st + 1.2, wz = ST.porch + 3.2 + (s % 2) * 1.2;
           const zA = wz - 0.45, zB = wz + 0.45, mt = s % 3 === 1 ? mWinLit : mWinDark, cl = WINCELL(s % 3 === 1 ? 6 : 4);
           if (sx > 0) { quadPart(mt, [Xo, wy, zA], [Xo, wy, zB], [Xo, wy + 0.7, zB], [Xo, wy + 0.7, zA], cl); quadPart(mGrille, [Xo - sx * 0.05, wy - 0.03, zA - 0.03], [Xo - sx * 0.05, wy - 0.03, zB + 0.03], [Xo - sx * 0.05, wy + 0.73, zB + 0.03], [Xo - sx * 0.05, wy + 0.73, zA - 0.03], GRILLE(4)); }
           else { quadPart(mt, [Xo, wy, zB], [Xo, wy, zA], [Xo, wy + 0.7, zA], [Xo, wy + 0.7, zB], cl); quadPart(mGrille, [Xo - sx * 0.05, wy - 0.03, zB + 0.03], [Xo - sx * 0.05, wy - 0.03, zA - 0.03], [Xo - sx * 0.05, wy + 0.73, zA - 0.03], [Xo - sx * 0.05, wy + 0.73, zB + 0.03], GRILLE(4)); }
           boxW(P0side(o), X - sx * 0.05, wy - 0.06, wz, 0.1, 0.08, 1.04, 63); }
-        rbox(mACBody, X - sx * 0.2, GY_DRIVE + SH.gf + 0.6, ST.porch + 5.2, 0.28, 0.52, 0.78, 0.02);
-        { const ay = GY_DRIVE + SH.gf + 0.6, xf = X - sx * 0.341, za = ST.porch + 5.2 - 0.37, zb = ST.porch + 5.2 + 0.37;
+        rbox(mACBody, X - sx * 0.2, GY_DRIVE + SHOPH.gf + 0.6, ST.porch + 5.2, 0.28, 0.52, 0.78, 0.02);
+        { const ay = GY_DRIVE + SHOPH.gf + 0.6, xf = X - sx * 0.341, za = ST.porch + 5.2 - 0.37, zb = ST.porch + 5.2 + 0.37;
           if (sx > 0) quadPart(mACFront, [xf, ay - 0.24, za], [xf, ay - 0.24, zb], [xf, ay + 0.24, zb], [xf, ay + 0.24, za], [0, 0, 1, 1]);
           else quadPart(mACFront, [xf, ay - 0.24, zb], [xf, ay - 0.24, za], [xf, ay + 0.24, za], [xf, ay + 0.24, zb], [0, 0, 1, 1]);
           for (const bz of [za + 0.07, zb - 0.07]) { bar(mBracket, [X, ay - 0.27, bz], [X - sx * 0.36, ay - 0.27, bz], 0.012, 4); bar(mBracket, [X - sx * 0.34, ay - 0.27, bz], [X, ay - 0.6, bz], 0.01, 4); } }
@@ -5485,8 +5485,8 @@
        transformer on every fourth, a coil of spare cable on every other; ten cables sagging pole to pole in a loose bundle,
        and three down from each pole to the houses */
     { const R = rng(55343);
-      for (const [pz, base, fz, side] of [[ST.road[1] + 0.7, GY_DRIVE, SH.far, -1], [ST.drive[1] - 0.6, GY_DRIVE, SH.near, 1]]) {
-        const poles = []; for (let px = -SH.end + 25; px < SH.end; px += 25) { if (side > 0 && Math.abs(px) < 20) continue; poles.push(LOB.x + px); }
+      for (const [pz, base, fz, side] of [[ST.road[1] + 0.7, GY_DRIVE, SHOPH.far, -1], [ST.drive[1] - 0.6, GY_DRIVE, SHOPH.near, 1]]) {
+        const poles = []; for (let px = -SHOPH.end + 25; px < SHOPH.end; px += 25) { if (side > 0 && Math.abs(px) < 20) continue; poles.push(LOB.x + px); }
         poles.forEach((px, i) => {
           boxW(mPole, px, base + 3.0, pz, 0.3, 6.0, 0.3, 63 & ~32); boxW(mPole, px, base + 8.0, pz, 0.24, 4.0, 0.24, 63 & ~32);
           boxW(mPole, px, base + 8.6, pz, 0.12, 0.12, 1.3, 63);
@@ -5504,7 +5504,7 @@
         });
       }
       /* the street lamps' light on the far houses' faces (the picture's orange wash from below) */
-      for (let xx = -187.5; xx <= 187.5; xx += 25) pool(LOB.x + xx, GY_DRIVE + 5.0, SH.far - 0.02, 12, 10, 0xffa860, 0.16, { parent: gL, rx: 0, ry: Math.PI, look: 'street' }); }
+      for (let xx = -187.5; xx <= 187.5; xx += 25) pool(LOB.x + xx, GY_DRIVE + 5.0, SHOPH.far - 0.02, 12, 10, 0xffa860, 0.16, { parent: gL, rx: 0, ry: Math.PI, look: 'street' }); }
     /* the lines: dashes between each side's two lanes, solid lines along both kerbs and the median */
     { const ly = GY_ROAD + 0.003;
       for (const zz of [(ST.road[0] + STX.medZ[0]) / 2, (STX.medZ[1] + ST.road[1]) / 2]) for (let xx = -198; xx < 198; xx += 9) floor(mLine, LOB.x + xx, zz - 0.07, LOB.x + xx + 3.0, zz + 0.07, ly);
@@ -5618,14 +5618,14 @@
     const mCabLiner = cabM({ color: 0x8c877e, roughness: 0.96 }, [0.022, 0.02, 0.019]), mCabDash = cabM({ color: 0x161618, roughness: 0.62 }, [0.006, 0.0055, 0.0055]);
     const mCabMat = cabM({ color: 0x1c1b1c, roughness: 0.98 }, [0.005, 0.005, 0.005]), mCabChrome = M({ color: 0x9aa0a6, roughness: 0.28, metalness: 0.9 });
     const mCabGlass = M({ color: 0x0a1016, roughness: 0.06, metalness: 0.2, transparent: true, opacity: 0.16, depthWrite: false });
-    { const W = CAB.W, FL = CAB.FLOOR, RF = CAB.ROOF;
+    { const W = CAB.W, CFL = CAB.FLOOR, RF = CAB.ROOF;
       const cm = (g, m, x, y, z, p = cabG) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); p.add(o); return o; };
       /* the floor and its mats, the roof's lining */
-      rbox(mCabMat, 0, FL - 0.01, -0.35, 2 * W, 0.02, 3.3, 0.004);
-      for (const sx of [-1, 1]) rbox(mCabMat, sx * 0.37, FL + 0.006, 0.2, 0.52, 0.012, 0.5, 0.01);
+      rbox(mCabMat, 0, CFL - 0.01, -0.35, 2 * W, 0.02, 3.3, 0.004);
+      for (const sx of [-1, 1]) rbox(mCabMat, sx * 0.37, CFL + 0.006, 0.2, 0.52, 0.012, 0.5, 0.01);
       rbox(mCabLiner, 0, RF + 0.012, -0.12, 2 * W + 0.04, 0.03, 2.5, 0.012);
       for (const sx of [-1, 1]) {
-        rbox(mCabPanel, sx * (W + 0.02), FL + 0.34, -0.25, 0.06, 0.68, 2.72, 0.02);            // the doors below the windows
+        rbox(mCabPanel, sx * (W + 0.02), CFL + 0.34, -0.25, 0.06, 0.68, 2.72, 0.02);            // the doors below the windows
         rbox(mCabPanel, sx * W, 0.99, -0.25, 0.09, 0.05, 2.72, 0.016);                          // the belt line's sill
         rbox(mCabPanel, sx * (W + 0.01), 1.27, -0.12, 0.08, 0.56, 0.12, 0.02);                  // the B-pillar
         rbox(mCabPanel, sx * (W + 0.01), 1.27, 0.95, 0.08, 0.56, 0.22, 0.02);                   // the C-pillar
@@ -5674,7 +5674,7 @@
          phone stays under the frame, its light only on her face: c_yfilm.js phoneLight) */
       flush(cabG);
       /* its front seats: episode 4 chapter 1's, the passing light riding them too */
-      for (const sx of [-1, 1]) place('cabSeat' + (sx > 0 ? 'R' : 'L'), 'e4seat', sx * 0.37, FL, -0.52, 0, { parent: cabG, done: (m) => {
+      for (const sx of [-1, 1]) place('cabSeat' + (sx > 0 ? 'R' : 'L'), 'e4seat', sx * 0.37, CFL, -0.52, 0, { parent: cabG, done: (m) => {
         m.traverse(o => { if (o.isMesh && o.material) { o.material.userData.glow = new THREE.Color(0.0075, 0.0065, 0.0065); o.material.onBeforeCompile = cabBand; o.material.needsUpdate = true; CAB.sweep.push(o.material); } }); } });
     }
     /* THE CABIN AT ITS PLACE ON THE ROAD: x along the street, heading th (0: +x, toward the hotel); the lamps' band from the
@@ -8684,7 +8684,7 @@
          to her, her face lit by her phone, the shophouses streaming past her window; she lifts her eyes to him for her answer
          about the carpet. THEN THE PORCH from across the road, under the viaduct: the taxi turning in off the road (taxiAt),
          a lit, nearly empty train sliding over the top of the picture (skyTrain), "Hotel, khrap." as it stops */
-      const CAB = WORLD.CAB, PL = WORLD.place, CV = 6.5, CX1 = LOB.x - 24;
+      const PL = WORLD.place, CV = 6.5, CX1 = LOB.x - 24;
       const cabX = (t) => CX1 - CV * (T.porch - Math.min(t, T.porch));
       const CW = (p) => () => { const v = WORLD.cabWorld(p); return [v.x, v.y, v.z]; };
       const EYEC = CW(CAB.eye), AHEAD = CW([-0.1, 1.08, -2.9]), AT_READ = CW([-0.33, 1.13, 0.58]), AT_FACE = CW([-0.33, 1.25, 0.6]);
@@ -8962,7 +8962,7 @@
       const walks = [], keys = [];
       const W = (pts, t0, t1) => { const f = eyeWalk(pts, t0, t1); walks.push(f.walk); return f; };
       /* a walk of his eyes as TWO keys on the same walk (a key eased toward a fixed one would hurry the walk) */
-      const WK = (name, pts, t0, t1, at, o) => { const f = W(pts, t0, t1); return [keyAt(t0, name, f, at, o), keyAt(t1, name, f, at, o)]; };
+      const walkKeys = (name, pts, t0, t1, at, o) => { const f = W(pts, t0, t1); return [keyAt(t0, name, f, at, o), keyAt(t1, name, f, at, o)]; };
       const ryAtDoor = toward({ x: R6.X(0.4), z: dz6 }, { x: R6.X(1.5), z: R6.Z(3.05) });
       /* her walk out (A, D): starts after his answer, through the door, gone; the door opened as she reaches it and shut after */
       let her0 = 0, her1 = 0, door0 = -1, door1 = -1;
@@ -8979,10 +8979,10 @@
         const HD = [[ASK[0], ASK[2]], [R6.X(4.7), R6.Z(2.6)], [R6.X(1.5), R6.Z(3.05)]], t0 = her0 + 0.6, t1 = t0 + walkSecs(HD, 1.25);
         const back = HD.slice().reverse(), b0 = T.door + 0.9, b1 = b0 + walkSecs(back, 1.3);
         keys.push(keyAt(t0 - 0.01, 'her', ASK, herHead(), { fp: 60, fd: 50 }),
-                  ...WK('follow', HD, t0, t1, herHead(), { fp: 62, fd: 52 }),
+                  ...walkKeys('follow', HD, t0, t1, herHead(), { fp: 62, fd: 52 }),
                   keyAt(T.door - 0.3, 'door', [HD[2][0], EYE, HD[2][1]], DOORPT, { fp: 60, fd: 50 }),
                   keyAt(b0 - 0.01, 'door', [HD[2][0], EYE, HD[2][1]], DOORPT, { fp: 60, fd: 50 }),
-                  ...WK('back', back, b0, b1, aheadWalk(back, b0, b1, 3, 1.4), { fp: 62, fd: 52 }),
+                  ...walkKeys('back', back, b0, b1, aheadWalk(back, b0, b1, 3, 1.4), { fp: 62, fd: 52 }),
                   keyAt(b1 + 0.6, 'back', ASK, MID, { fp: 62, fd: 50 }));
         her1 = T.door + 1.6; door0 = T.door - 0.05; door1 = T.door + 2.4;
       } else if (k === 'A' || k === 'D') {
@@ -8995,7 +8995,7 @@
         /* they go together: she ahead, he after her; at the door she turns: "Zav? Come on." */
         const HB2 = [[ASK[0], ASK[2]], [R6.X(4.7), R6.Z(2.6)], [R6.X(1.45), R6.Z(3.05)]], t0 = T.ch55b1 + 2.0, t1 = t0 + walkSecs(HB2, 1.2);
         keys.push(keyAt(t0 - 0.01, 'her', ASK, herHead(), { fp: 60, fd: 50 }),
-                  ...WK('go', HB2, t0, t1, aheadWalk(HB2, t0, t1, 3, 1.35), { fp: 62, fd: 52 }),
+                  ...walkKeys('go', HB2, t0, t1, aheadWalk(HB2, t0, t1, 3, 1.35), { fp: 62, fd: 52 }),
                   keyAt(t1 + 0.3, 'door', [HB2[2][0], EYE, HB2[2][1]], herHead(), { fp: 60, fd: 50 }),
                   keyAt(T.link - 0.01, 'door', [HB2[2][0], EYE, HB2[2][1]], herHead(), { fp: 60, fd: 50 }));
       } else {
@@ -9009,10 +9009,10 @@
         /* (the lens widens for what it must hold only past a pull: a pull of 0 held nothing, and the glass's top was cut, build 38) */
         keys.push(held(T.link + 1.4, 'link', BDOOR, { fp: 26, fd: 20, back: 0.05 }),
                   held(w0 - 0.01, 'held', BDOOR, { fp: 26, fd: 20, back: 0.05 }),
-                  ...WK('cross', IN, w0, w1, MID, { fp: 58, fd: 48 }),
+                  ...walkKeys('cross', IN, w0, w1, MID, { fp: 58, fd: 48 }),
                   held(w1 + 0.5, 'held', NEAR, { back: 0.3 }),
                   held(o0 - 0.01, 'held', NEAR, { back: 0.3 }),
-                  ...WK('toHer', OUTB, o0, o1, herHead(), { fp: 60, fd: 50 }),
+                  ...walkKeys('toHer', OUTB, o0, o1, herHead(), { fp: 60, fd: 50 }),
                   keyAt(o1 + 0.3, 'her', BDOOR, herHead(), { fp: 58, fd: 48 }),
                   keyAt(T.lobby - 0.01, 'her', BDOOR, herHead(), { fp: 58, fd: 48 }));
       } else {
@@ -9025,7 +9025,7 @@
           const o0 = T.out + 0.6, o1 = o0 + walkSecs(HOUT, 1.3);
           const herC = k === 'A' ? () => f1Head(cast.cheryl, [FL9.x - 0.6, 1.5, dz6 + 0.15], 1.5) : herHead();
           keys.push(keyAt(o0 - 0.01, 'held', ASK, MID, { fp: 62, fd: 50 }),
-                    ...WK('out', HOUT, o0, o1, aheadWalk(HOUT, o0, o1, 3, 1.4), { fp: 62, fd: 52 }),
+                    ...walkKeys('out', HOUT, o0, o1, aheadWalk(HOUT, o0, o1, 3, 1.4), { fp: 62, fd: 52 }),
                     keyAt(o1 + 0.6, 'corridor', CORR, herC, { fp: 58, fd: 48 }),
                     keyAt(T.lobby - 0.01, 'corridor', CORR, herC, { fp: 58, fd: 48 }));
         }
