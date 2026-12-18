@@ -390,16 +390,18 @@
        room, louvred glass, old shutters) in their aluminium frames, the steel grilles in front of them, the air
        conditioners' fronts, the roller shutters' slats, the folding gate's bars, the awnings' canvas */
     function wPlaster(seed) {
-      const R = rng(seed), S = 512, [c, x] = wCanvas(S, S);
+      const R = rng(seed), S = 1024, [c, x] = wCanvas(S, S);
       x.fillStyle = '#ebe7df'; x.fillRect(0, 0, S, S);
       const wrap = (fn) => { for (const ox of [-S, 0, S]) for (const oy of [-S, 0, S]) fn(ox, oy); };
-      for (let i = 0; i < 70; i++) { const cx = R() * S, cy = R() * S, r = 20 + R() * 90, dark = R() < 0.6, a = 0.04 + R() * 0.08;
+      for (let i = 0; i < 110; i++) { const cx = R() * S, cy = R() * S, r = 30 + R() * 160, dark = R() < 0.6, a = 0.03 + R() * 0.07;
         wrap((ox, oy) => { const g = x.createRadialGradient(cx + ox, cy + oy, 0, cx + ox, cy + oy, r);
           g.addColorStop(0, dark ? `rgba(70,62,52,${a})` : `rgba(255,252,244,${a})`); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(cx + ox - r, cy + oy - r, r * 2, r * 2); }); }
-      for (let i = 0; i < 9; i++) { const cx = R() * S, cy = R() * S, n = 7 + (R() * 6 | 0), rr = 10 + R() * 26, pts = [];
-        for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2, q = rr * (0.5 + R() * 0.7); pts.push([Math.cos(a) * q, Math.sin(a) * q]); }
+      for (let i = 0; i < 6; i++) { const cx = R() * S, cy = R() * S, n = 26 + (R() * 12 | 0), rr = 18 + R() * 46, pts = [];
+        for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2, q = rr * (0.55 + R() * 0.5) * (k % 3 ? 1 : 0.7 + R() * 0.25); pts.push([Math.cos(a) * q, Math.sin(a) * q * (0.6 + R() * 0.3)]); }
         wrap((ox, oy) => { x.beginPath(); pts.forEach(([px, py], k) => k ? x.lineTo(cx + ox + px, cy + oy + py) : x.moveTo(cx + ox + px, cy + oy + py)); x.closePath();
-          x.fillStyle = 'rgba(150,142,130,0.55)'; x.fill(); x.strokeStyle = 'rgba(255,250,240,0.35)'; x.lineWidth = 1.2; x.stroke(); }); }
+          x.fillStyle = 'rgba(200,196,188,0.3)'; x.fill(); x.strokeStyle = 'rgba(252,248,240,0.22)'; x.lineWidth = 1; x.stroke(); }); }
+      for (let i = 0; i < 26; i++) { let px = R() * S; const w = 4 + R() * 26, len = S * (0.15 + R() * 0.5), y0 = R() * S, a = 0.03 + R() * 0.06;
+        for (let y = 0; y < len; y += 6) { px += (R() - 0.5) * 2; const k = 1 - y / len; wrap((ox, oy) => { x.fillStyle = `rgba(60,52,44,${(a * k).toFixed(3)})`; x.fillRect(px + ox - w / 2, y0 + y + oy, w, 6); }); } }
       x.lineCap = 'round';
       for (let i = 0; i < 14; i++) { let px = R() * S, py = R() * S; const a0 = R() * Math.PI * 2; x.strokeStyle = `rgba(60,52,44,${0.12 + R() * 0.18})`; x.lineWidth = 0.6 + R() * 0.8;
         x.beginPath(); x.moveTo(px, py); for (let s = 0; s < 14; s++) { const a = a0 + (R() - 0.5) * 1.1; px += Math.cos(a) * 7; py += Math.sin(a) * 7; x.lineTo(px, py); } x.stroke(); }
@@ -408,7 +410,7 @@
     }
     function wStreaks(seed) {
       const R = rng(seed), W = 256, H = 512, [c, x] = wCanvas(W, H);
-      for (let i = 0; i < 34; i++) { let px = R() * W; const w = 2 + R() * 12, len = (0.25 + R() * 0.75) * H, a = 0.18 + R() * 0.5;
+      for (let i = 0; i < 26; i++) { let px = R() * W; const w = 3 + R() * 16, len = (0.2 + R() * 0.8) * H, a = 0.1 + R() * 0.38;
         for (let y = 0; y < len; y += 4) { px += (R() - 0.5) * 1.6; const k = 1 - y / len; x.fillStyle = `rgba(26,22,18,${(a * k * k).toFixed(3)})`; x.fillRect(px - w / 2, y, w, 4); } }
       const g = x.createLinearGradient(0, 0, 0, 40); g.addColorStop(0, 'rgba(26,22,18,0.55)'); g.addColorStop(1, 'rgba(26,22,18,0)'); x.fillStyle = g; x.fillRect(0, 0, W, 40);
       return c;
@@ -486,7 +488,7 @@
     }
     function wGate() {
       const [c, x] = wCanvas(256, 256);
-      x.strokeStyle = '#3c4440'; x.lineWidth = 7; for (let px = 16; px < 256; px += 32) { x.beginPath(); x.moveTo(px, 0); x.lineTo(px, 256); x.stroke(); }
+      x.strokeStyle = '#a8aeaa'; x.lineWidth = 7; for (let px = 16; px < 256; px += 32) { x.beginPath(); x.moveTo(px, 0); x.lineTo(px, 256); x.stroke(); }
       x.lineWidth = 4; for (let px = 16; px < 256; px += 32) for (let py = 0; py < 256; py += 64) { x.beginPath(); x.moveTo(px, py); x.lineTo(px + 32, py + 64); x.stroke(); x.beginPath(); x.moveTo(px + 32, py); x.lineTo(px, py + 64); x.stroke(); }
       return c;
     }
@@ -1863,23 +1865,39 @@
     const GRILLE = (i) => [(i % 2) * 0.5, (i >> 1) * 0.25, (i % 2) * 0.5 + 0.5, (i >> 1) * 0.25 + 0.25];
     const SH = { far: ST.road[1] + 3.5, near: ST.drive[1] - 3.5, gf: 3.8, st: 3.2, detail: 95, end: 200 };
     const flipped = (c) => { const t = tex(done(THREE, c, false)); t.flipY = false; return t; };
-    const plasterMap = wPic(wPlaster(55330), 3.2, 3.2);
-    const PAINTS = [0xd9d2c0, 0xa9cdb9, 0xbfb39e, 0xc99d92, 0xcfcdc4, 0xd6c79f, 0xa9a69c, 0xb9c4c8].map(c => M({ map: plasterMap, color: c, roughness: 0.94, emissive: 0x0b0a08 }));
-    const mStreak = M({ map: flipped(wStreaks(55331)), transparent: true, depthWrite: false, roughness: 1 });
+    const plasterMap = wPic(wPlaster(55330), 5.0, 5.0);
+    /* (each paint glows a little of its own colour: the street lamps' light on it, so the pastels read at night as the picture's do) */
+    const PAINTS = [0xd9d2c0, 0xa9cdb9, 0xbfb39e, 0xc99d92, 0xcfcdc4, 0xd6c79f, 0xa9a69c, 0xb9c4c8].map(c => M({ map: plasterMap, color: c, roughness: 0.94, emissive: new THREE.Color(c).multiplyScalar(0.07) }));
+    const mStreak = M({ map: flipped(wStreaks(55331)), transparent: true, opacity: 0.75, depthWrite: false, roughness: 1 });
     const winMap = flipped(wWindows(55332));
     const mWinDark = M({ map: winMap, roughness: 0.3, metalness: 0.1, emissive: 0x050608 }), mWinLit = B({ map: winMap });
     const mGrille = M({ map: flipped(wGrilles()), alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.6 });
     const mACBody = M({ color: 0xd0cec6, roughness: 0.7, emissive: 0x0a0a0a }), mACFront = M({ map: flipped(wACFront(55333)), roughness: 0.7, emissive: 0x0a0a0a });
     const rollMap = wPic(wRoller(55334), 2.0, 1.2);
     const mRollGrey = M({ map: rollMap, color: 0xb0b2b0, roughness: 0.55, metalness: 0.1, emissive: 0x0a0a0a }), mRollGold = M({ map: rollMap, color: 0xc8a056, roughness: 0.45, metalness: 0.15, emissive: 0x140e04 });
-    const mGate = M({ map: wPic(wGate(), 0.64, 0.64), alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.6 }), mShopDark = B({ color: 0x0c0c0e });
+    const mGate = M({ map: wPic(wGate(), 0.64, 0.64), alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.6, emissive: 0x141414 }), mShopDark = B({ color: 0x1a1816 });
     const AWNS = [['#2a4a8a', '#e6e6e0'], ['#2a6a44', '#e6e6e0'], ['#7c7c78', '#8e8e8a'], ['#8a2a2a', '#e6e6e0']].map(([a, b]) => M({ map: wPic(wAwning(a, b), 1.2, 1.2), roughness: 0.9, side: THREE.DoubleSide }));
     const mTube = B({ color: 0xf4fbff }), mCable = M({ color: 0x141414, roughness: 0.8 }), mPole = M({ color: 0x9a968e, roughness: 0.92, emissive: 0x0c0a08 });
     const mTank = M({ color: 0xb4b8bc, roughness: 0.4, metalness: 0.2, emissive: 0x080808 }), mTankBlue = M({ color: 0x2c5a9c, roughness: 0.6 });
-    const mCloth = [0xc84a3a, 0xe8e4d8, 0x3a5a8a, 0xd8b440, 0x5a8a5a].map(c => M({ color: c, roughness: 0.95, side: THREE.DoubleSide }));
+    /* the laundry: a towel or a shirt hung by its shoulders, each picture its folds (soft dark runs down it), the pegged top
+       and the hem a little darker; the same two pictures in five colours */
+    function wCloth(seed, shirt) {
+      const R = rng(seed), W = 128, H = 160, [c, x] = wCanvas(W, H);
+      x.fillStyle = '#e8e6e2';
+      if (shirt) { x.beginPath(); x.moveTo(34, 0); x.lineTo(50, 0); x.quadraticCurveTo(64, 16, 78, 0); x.lineTo(94, 0); x.lineTo(128, 28); x.lineTo(114, 52); x.lineTo(100, 42);
+        x.lineTo(100, 160); x.lineTo(28, 160); x.lineTo(28, 42); x.lineTo(14, 52); x.lineTo(0, 28); x.closePath(); x.fill(); }
+      else x.fillRect(0, 0, W, H);
+      x.globalCompositeOperation = 'source-atop';
+      for (let i = 0; i < 8; i++) { const px = R() * W, w = 6 + R() * 18, a = 0.08 + R() * 0.16, g = x.createLinearGradient(px - w, 0, px + w, 0);
+        g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.5, `rgba(0,0,0,${a.toFixed(3)})`); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(px - w, 0, w * 2, H); }
+      const v = x.createLinearGradient(0, 0, 0, H); v.addColorStop(0, 'rgba(0,0,0,0.2)'); v.addColorStop(0.14, 'rgba(0,0,0,0)'); v.addColorStop(0.9, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.24)');
+      x.fillStyle = v; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over';
+      return c; }
+    const clothTex = [false, true].map((sh, i) => tex(done(THREE, wCloth(55350 + i, sh), false)));
+    const mCloth = [0xc84a3a, 0xe8e4d8, 0x3a5a8a, 0xd8b440, 0x5a8a5a].flatMap(c => clothTex.map(t => M({ map: t, color: c, roughness: 0.95, alphaTest: 0.5, side: THREE.DoubleSide })));
     const mKerbRed = M({ map: wPic(wKerbRed(), 2.0, 0.3), roughness: 0.8, emissive: 0x080808 });
     const mShopIn = B({ color: 0xececec }), mSignLit = B({ color: 0xf2f2f2 }), mSignDim = M({ roughness: 0.75, emissive: 0x070707 });
-    const mCross = B({ color: 0xffffff, alphaTest: 0.5, side: THREE.DoubleSide });
+    const mCross = B({ color: 0xffffff, alphaTest: 0.5, side: THREE.DoubleSide }), mCrossBox = B({ color: 0x23b35f });
     for (const m of [mShopIn, mSignLit, mSignDim, mCross]) m.visible = false;
     for (const [key, ms] of [['w55shopfronts', [mShopIn]], ['w55shopsigns', [mSignLit, mSignDim, mCross]]])
       if (have(key)) loadImageTexture(key, 'image/webp').then(t => { if (!t || !alive) return; madeTex.push(t); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
@@ -1887,6 +1905,7 @@
       else waiting.add(key);
     /* a flat piece on the row's face, its corners given along the row (xa < xb) and the way it faces (f: +1 to +z, -1 to
        -z), a cell of its picture (v from the top) laid the right way round for whoever looks at it */
+    const P0side = (o) => PAINTS[o.paint];
     const fq = (mat, xa, xb, y0, y1, z, f, r = [0, 0, 1, 1]) => f > 0 ? quadPart(mat, [xa, y0, z], [xb, y0, z], [xb, y1, z], [xa, y1, z], r)
                                                                       : quadPart(mat, [xb, y0, z], [xa, y0, z], [xa, y1, z], [xb, y1, z], r);
     /* ONE UNIT, u0..u1 along x, its face on z = zf turned to f, standing on `base`; `o` what it is (kind, sign, storeys, paint,
@@ -1937,8 +1956,9 @@
         pool(cx, base + 0.006, Z(1.6), w, 3.0, k === 'pharm' ? 0xd8ffe8 : k === 'lobby' ? 0xffd8a0 : 0xf4f8ff, 0.3, { parent: gL, look: 'street' });
         if (k === 'pharm') {                                          // its lit cross, out from the fascia's corner, both faces
           const px = u1 - 0.55, py = sh + 0.95, zA = Math.min(Z(0.15), Z(0.85)), zB = Math.max(Z(0.15), Z(0.85));
-          quadPart(mCross, [px, py - 0.35, zA], [px, py - 0.35, zB], [px, py + 0.35, zB], [px, py + 0.35, zA], CROSSCELL);
-          bar(mSteelDark, [px, py, Z(0)], [px, py, Z(0.16)], 0.02, 6);
+          for (const dx of [-0.032, 0.032]) quadPart(mCross, [px + dx, py - 0.35, zA], [px + dx, py - 0.35, zB], [px + dx, py + 0.35, zB], [px + dx, py + 0.35, zA], CROSSCELL);
+          const zc = (zA + zB) / 2; boxW(mCrossBox, px, py, zc, 0.05, 0.623, 0.24, 63); boxW(mCrossBox, px, py, zc, 0.05, 0.24, 0.623, 63);
+          bar(mSteelDark, [px, py, Z(0)], [px, py, Z(0.22)], 0.02, 6);
           glow(px, py, Z(0.5), 1.8, 0x40ff90, 0.5, 'street', gL); pool(px, base + 0.006, Z(1.2), 3.0, 3.0, 0x60ff98, 0.16, { parent: gL, look: 'street' }); }
       }
       if (o.awning != null) {                                         // a canvas awning over the shopfront, its valance
@@ -1971,8 +1991,8 @@
           fq(mGrille, a0 + 0.02, a1 - 0.02, y0 + 0.12, y0 + 1.1, Z(0.37), f, GRILLE(5));
           boxW(mSteelDark, cx, y0 + 1.12, Z(0.37), a1 - a0, 0.05, 0.05, 63);
           if (R() < 0.5) { const ly = y0 + 2.05, lz = Z(-0.35); bar(mCable, [a0 + 0.1, ly, lz], [a1 - 0.1, ly, lz], 0.006, 4);
-            for (let q = 0, px = a0 + 0.35; px < a1 - 0.5 && q < 5; q++, px += 0.45 + R() * 0.3) { const cw = 0.3 + R() * 0.25, ch = 0.45 + R() * 0.4;
-              quadUV(mCloth[(R() * mCloth.length) | 0], [px, ly - ch, lz], [px + cw, ly - ch, lz], [px + cw, ly, lz], [px, ly, lz]); } }
+            for (let q = 0, px = a0 + 0.35; px < a1 - 0.5 && q < 5; q++, px += 0.45 + R() * 0.3) { const mi = (R() * mCloth.length) | 0, ch = 0.45 + R() * 0.4, cw = mi % 2 ? ch * 0.8 : 0.3 + R() * 0.25;
+              quadUV(mCloth[mi], [px, ly - ch, lz], [px + cw, ly - ch, lz], [px + cw, ly, lz], [px, ly, lz]); } }
         } else if (kind === 'twin') {
           const mid = cx, h = 1.35, sy = y0 + 0.95; windowAt(a0 + 0.35, mid - 0.25, sy, h); windowAt(mid + 0.25, a1 - 0.35, sy, h);
         } else windowAt(a0 + 0.4, a1 - 0.4, y0 + 0.92, 1.4);
@@ -1981,9 +2001,9 @@
         for (let q = 0; q < nAC && kind !== 'balc'; q++) { const ax = q === 0 ? (R() < 0.5 ? a0 + 0.55 : a1 - 0.55) : cx + (R() - 0.5) * 0.6, ay = q === 0 ? y0 + 0.42 : y0 + 2.72;
           rbox(mACBody, ax, ay, Z(0.2), 0.78, 0.52, 0.28, 0.02);
           fq(mACFront, ax - 0.37, ax + 0.37, ay - 0.24, ay + 0.24, Z(0.341), f);
-          for (const bx of [ax - 0.3, ax + 0.3]) { bar(mSteelDark, [bx, ay - 0.27, Z(0.0)], [bx, ay - 0.27, Z(0.36)], 0.012, 4); bar(mSteelDark, [bx, ay - 0.27, Z(0.34)], [bx, ay - 0.6, Z(0.0)], 0.01, 4); }
+          for (const bx of [ax - 0.3, ax + 0.3]) { bar(mSteelDark, [bx, ay - 0.27, Z(0.0)], [bx, ay - 0.27, Z(0.36)], 0.012, 4); if (q > 0) bar(mSteelDark, [bx, ay - 0.27, Z(0.34)], [bx, ay - 0.6, Z(0.0)], 0.01, 4); }
           fq(mStreak, ax - 0.12, ax + 0.12, ay - 1.6, ay - 0.27, Z(0.011), f);
-          bar(mCable, [ax + 0.3, ay + 0.1, Z(0.06)], [ax + 0.3 + (R() - 0.5) * 0.4, ay + 1.1, Z(0.02)], 0.008, 4); }
+          const px = ax + 0.36; bar(mACBody, [px, ay + 0.12, Z(0.2)], [px, ay + 0.12, Z(0.03)], 0.016, 6); bar(mACBody, [px, ay + 0.12, Z(0.03)], [px, ay + 1.0 + R() * 0.8, Z(0.03)], 0.016, 6); }
       }
       // THE TOP: the parapet, its coping, the mould under it; a water tank on its stand, an aerial, now and then a shed
       vquadZ(P, Z(0), a0, a1, top, top + par, f);
@@ -2036,6 +2056,18 @@
       for (const [sx, o] of [[1, rowE[0][2]], [-1, rowW[rowW.length - 1][2]]]) {
         const X = LOB.x + sx * STX.hw + sx * 0.01, hh = SH.gf + (o.storeys - 1) * SH.st + 1.03, y0 = GY_DRIVE, y1 = GY_DRIVE + hh;
         vquadX(PAINTS[o.paint], X, ST.porch, SH.near, y0, y1, -sx);
+        const Xo = X - sx * 0.012, pz = ST.porch + 1.0;
+        bar(mACBody, [X - sx * 0.08, y0 + 0.1, pz], [X - sx * 0.08, y1 - 0.2, pz], 0.05, 8);
+        for (let s = 1; s < o.storeys; s++) { const wy = GY_DRIVE + SH.gf + (s - 1) * SH.st + 1.2, wz = ST.porch + 3.2 + (s % 2) * 1.2;
+          const zA = wz - 0.45, zB = wz + 0.45, mt = s % 3 === 1 ? mWinLit : mWinDark, cl = WINCELL(s % 3 === 1 ? 6 : 4);
+          if (sx > 0) { quadPart(mt, [Xo, wy, zA], [Xo, wy, zB], [Xo, wy + 0.7, zB], [Xo, wy + 0.7, zA], cl); quadPart(mGrille, [Xo - sx * 0.05, wy - 0.03, zA - 0.03], [Xo - sx * 0.05, wy - 0.03, zB + 0.03], [Xo - sx * 0.05, wy + 0.73, zB + 0.03], [Xo - sx * 0.05, wy + 0.73, zA - 0.03], GRILLE(4)); }
+          else { quadPart(mt, [Xo, wy, zB], [Xo, wy, zA], [Xo, wy + 0.7, zA], [Xo, wy + 0.7, zB], cl); quadPart(mGrille, [Xo - sx * 0.05, wy - 0.03, zB + 0.03], [Xo - sx * 0.05, wy - 0.03, zA - 0.03], [Xo - sx * 0.05, wy + 0.73, zA - 0.03], [Xo - sx * 0.05, wy + 0.73, zB + 0.03], GRILLE(4)); }
+          boxW(P0side(o), X - sx * 0.05, wy - 0.06, wz, 0.1, 0.08, 1.04, 63); }
+        rbox(mACBody, X - sx * 0.2, GY_DRIVE + SH.gf + 0.6, ST.porch + 5.2, 0.28, 0.52, 0.78, 0.02);
+        { const ay = GY_DRIVE + SH.gf + 0.6, xf = X - sx * 0.341, za = ST.porch + 5.2 - 0.37, zb = ST.porch + 5.2 + 0.37;
+          if (sx > 0) quadPart(mACFront, [xf, ay - 0.24, za], [xf, ay - 0.24, zb], [xf, ay + 0.24, zb], [xf, ay + 0.24, za], [0, 0, 1, 1]);
+          else quadPart(mACFront, [xf, ay - 0.24, zb], [xf, ay - 0.24, za], [xf, ay + 0.24, za], [xf, ay + 0.24, zb], [0, 0, 1, 1]);
+          for (const bz of [za + 0.07, zb - 0.07]) { bar(mSteelDark, [X, ay - 0.27, bz], [X - sx * 0.36, ay - 0.27, bz], 0.012, 4); bar(mSteelDark, [X - sx * 0.34, ay - 0.27, bz], [X, ay - 0.6, bz], 0.01, 4); } }
         for (let q = 0; q < 3; q++) { const za = ST.porch + 0.6 + q * 2.0, zb = za + 1.4;
           if (sx > 0) quadPart(mStreak, [X, y0 + 2, za], [X, y0 + 2, zb], [X, y1 - 0.1, zb], [X, y1 - 0.1, za], [0, 0, 1, 1]);
           else quadPart(mStreak, [X, y0 + 2, zb], [X, y0 + 2, za], [X, y1 - 0.1, za], [X, y1 - 0.1, zb], [0, 0, 1, 1]); } } }
@@ -2062,7 +2094,7 @@
         });
       }
       /* the street lamps' light on the far houses' faces (the picture's orange wash from below) */
-      for (let xx = -187.5; xx <= 187.5; xx += 25) pool(LOB.x + xx, GY_DRIVE + 5.0, SH.far - 0.02, 11, 9, 0xffa860, 0.1, { parent: gL, rx: 0, ry: Math.PI, look: 'street' }); }
+      for (let xx = -187.5; xx <= 187.5; xx += 25) pool(LOB.x + xx, GY_DRIVE + 5.0, SH.far - 0.02, 12, 10, 0xffa860, 0.16, { parent: gL, rx: 0, ry: Math.PI, look: 'street' }); }
     /* the lines: dashes between each side's two lanes, solid lines along both kerbs and the median */
     { const ly = GY_ROAD + 0.003;
       for (const zz of [(ST.road[0] + STX.medZ[0]) / 2, (STX.medZ[1] + ST.road[1]) / 2]) for (let xx = -198; xx < 198; xx += 9) floor(mLine, LOB.x + xx, zz - 0.07, LOB.x + xx + 3.0, zz + 0.07, ly);
