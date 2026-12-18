@@ -8874,6 +8874,7 @@ function evPickBuild(e) {
   });
   el.style.setProperty('--pk', '1');
   el.classList.remove('hide', 'done', 'timed');
+  $('event')?.classList.toggle('pkBare', !(typeof o.prompt === 'string' && o.prompt.trim()));   // (build 7 of the finale: no words of the chapter's own, no box over the answers: shell.html #event.pick.pkBare)
   e.pk = -1; e.pkAt = -1;
 }
 function evPickAt(e, x, y) {
@@ -11824,7 +11825,7 @@ let mothTimer = 0;
 function kitMoth(o = {}) {
   if (!(state === 'play' || state === 'cine')) return false;
   const el = $('moth'); if (!el) return false;
-  const secs = Number.isFinite(+o.secs) ? Math.max(1.6, Math.min(6, +o.secs)) : 3.2;
+  const secs = Number.isFinite(+o.secs) ? Math.max(1.6, Math.min(6, +o.secs)) : 4;
   const say = o.say === true ? T('moth.said') : (typeof o.say === 'string' ? o.say : '');
   el.querySelector('.msay').textContent = say;
   el.classList.toggle('said', !!say);

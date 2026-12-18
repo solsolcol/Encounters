@@ -2040,23 +2040,44 @@ body.evbrief .soundBtn{visibility:hidden!important}
 @keyframes d5bM{0%{transform:scaleX(0)}50%{transform:scaleX(1);background:#E8F0FF}54%{background:#FFFFFF}58%,100%{transform:scaleX(0)}}
 @keyframes d5bF{0%,4%{transform:scale(1);opacity:1;box-shadow:0 0 0 4px rgba(255,255,255,.22)}8%,50%{transform:scale(.84);box-shadow:0 0 0 7px rgba(255,255,255,.3)}
   54%{transform:scale(1);box-shadow:0 0 0 14px rgba(255,255,255,0)}70%{opacity:.5}92%,100%{transform:scale(1);opacity:1}}
-#evDemo.night .d5nl,#evDemo.night .d5nm,#evDemo.night .d5nq,#evDemo.night .d5nf{display:block}
-#evDemo .d5nl{position:absolute;left:186px;top:4px;width:18px;height:18px;border-radius:50% 50% 40% 40%;background:#3A3226;
-  animation:d5nL 6s linear infinite}
-#evDemo .d5nm{position:absolute;left:20px;top:44px;width:12px;height:8px;border-radius:50%;background:#E9E2D2;
-  box-shadow:5px 0 0 -1px #E9E2D2,-5px 0 0 -1px #E9E2D2;animation:d5nM 6s ease-in-out infinite}
-#evDemo .d5nq{position:absolute;left:88px;top:20px;width:28px;height:28px;border-radius:50%;box-sizing:border-box;border:2.5px solid rgba(255,255,255,.9);
+#evDemo.night .d5nl,#evDemo.night .d5nm,#evDemo.night .d5nq,#evDemo.night .d5nf,#evDemo.night .d5ns{display:block}
+/* (build 7 of the finale: three things in turn on one 6 s loop, each where the eye already is: the moth flies to a pale
+   lamp and lights it (a choice that changes what happens), a ring closes on a mark and a fingertip taps as it meets
+   (a quick moment), the fingertip rests in a ring and stays still (keep still). The first cut drew a lamp the colour
+   of the window's ground and a moth 12 px across: two dots) */
+#evDemo .d5nl{position:absolute;left:180px;top:16px;width:22px;height:26px;border-radius:50% 50% 44% 44% / 56% 56% 44% 44%;box-sizing:border-box;
+  border:1.5px solid rgba(255,238,206,.85);background-color:rgba(214,188,146,.3);
+  background-image:radial-gradient(circle at 42% 34%,rgba(255,252,240,.7),rgba(255,252,240,0) 52%);animation:d5nL 6s linear infinite}
+#evDemo .d5nl::before{content:'';position:absolute;left:50%;top:-7px;width:11px;height:6px;margin-left:-5.5px;border-radius:3px 3px 1px 1px;background:#9A8666}
+#evDemo .d5nm{position:absolute;left:12px;top:36px;width:26px;height:18px;filter:drop-shadow(0 0 3px rgba(255,238,206,.75));
+  transform-origin:13px 50%;animation:d5nM 6s ease-in-out infinite}
+#evDemo .d5nm::before,#evDemo .d5nm::after{content:'';position:absolute;top:0;width:13px;height:18px;
+  background:linear-gradient(170deg,#F8F2E4 0%,#E4D9C1 58%,#C8BB9D 100%)}
+#evDemo .d5nm::before{left:0;clip-path:polygon(100% 30%,62% 2%,8% 0,0 26%,22% 64%,58% 100%,100% 82%)}
+#evDemo .d5nm::after{left:13px;clip-path:polygon(0 30%,38% 2%,92% 0,100% 26%,78% 64%,42% 100%,0 82%)}
+#evDemo .d5nq{position:absolute;left:96px;top:18px;width:28px;height:28px;border-radius:50%;box-sizing:border-box;border:2.5px solid rgba(255,255,255,.92);
   opacity:0;animation:d5nQ 6s linear infinite}
-#evDemo .d5nf{position:absolute;left:93px;top:36px;width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.92);opacity:0;animation:d5nF 6s ease-in-out infinite}
-@keyframes d5nL{0%,30%{background:#3A3226;box-shadow:none}36%,52%{background:#FFE2A8;box-shadow:0 0 16px 6px rgba(255,214,140,.55)}60%,100%{background:#3A3226;box-shadow:none}}
-@keyframes d5nM{0%{transform:translate(0,0) scaleX(1);opacity:1}8%{transform:translate(30px,-8px) scaleX(.4)}16%{transform:translate(60px,-14px) scaleX(1)}
-  24%{transform:translate(110px,-26px) scaleX(.4)}32%{transform:translate(166px,-36px) scaleX(1)}52%{transform:translate(166px,-36px) scaleX(.6);opacity:1}60%,100%{opacity:0;transform:translate(166px,-36px)}}
-@keyframes d5nQ{0%,58%{opacity:0;transform:scale(2.2)}62%{opacity:1;transform:scale(2.2)}82%{opacity:1;transform:scale(1.05)}86%,100%{opacity:0;transform:scale(1.6)}}
-@keyframes d5nF{0%,70%{opacity:0;transform:translate(26px,10px)}78%{opacity:1;transform:translate(0,0)}82%{transform:translate(0,-8px) scale(.84)}90%,100%{opacity:0;transform:translate(10px,8px)}}
+#evDemo .d5nq::after{content:'';position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:rgba(255,255,255,.9)}
+#evDemo .d5ns{position:absolute;left:90px;top:12px;width:40px;height:40px;border-radius:50%;box-sizing:border-box;border:2px solid rgba(255,255,255,.8);
+  box-shadow:inset 0 0 0 9px rgba(255,255,255,.07);opacity:0;animation:d5nS 6s ease-in-out infinite}
+#evDemo .d5nf{position:absolute;left:101px;top:23px;width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.94);
+  box-shadow:0 0 8px rgba(255,255,255,.5);opacity:0;animation:d5nF 6s ease-in-out infinite}
+@keyframes d5nL{0%,30%{background-color:rgba(214,188,146,.3);box-shadow:none;opacity:1}35%,42%{background-color:#FFE4A8;box-shadow:0 0 12px 4px rgba(255,214,140,.7);opacity:1}
+  47%{background-color:#FFE4A8;opacity:0}48%,96%{opacity:0;background-color:rgba(214,188,146,.3);box-shadow:none}100%{opacity:1}}
+@keyframes d5nM{0%{transform:translate(0,0) scaleX(1);opacity:0}3%{opacity:1}7%{transform:translate(30px,-10px) scaleX(.3)}12%{transform:translate(62px,-4px) scaleX(1)}
+  17%{transform:translate(98px,-18px) scaleX(.3)}23%{transform:translate(132px,-12px) scaleX(1)}29%{transform:translate(154px,-18px) scaleX(.3)}
+  33%{transform:translate(160px,-16px) scaleX(1)}36%{transform:translate(160px,-16px) scaleX(.5)}39%{transform:translate(160px,-16px) scaleX(1);opacity:1}
+  45%,100%{transform:translate(160px,-16px) scaleX(1);opacity:0}}
+@keyframes d5nQ{0%,48%{opacity:0;transform:scale(2.2);border-color:rgba(255,255,255,.92)}51%{opacity:1;transform:scale(2.2)}66%{opacity:1;transform:scale(1);border-color:rgba(255,255,255,.92)}
+  68%{opacity:1;transform:scale(1);border-color:#FFE4A8}72%,100%{opacity:0;transform:scale(1.5)}}
+@keyframes d5nS{0%,72%{opacity:0;transform:scale(1.25)}76%{opacity:1;transform:scale(1)}86%{transform:scale(.94)}96%{opacity:1;transform:scale(1)}99%,100%{opacity:0}}
+@keyframes d5nF{0%,56%{opacity:0;transform:translate(26px,14px)}62%{opacity:1;transform:translate(0,0) scale(1)}66%{transform:translate(0,0) scale(.82)}
+  70%{transform:translate(0,0) scale(1)}78%{transform:translate(1px,0)}84%{transform:translate(-1px,1px)}90%{transform:translate(1px,-1px)}96%{opacity:1;transform:translate(0,0)}99%,100%{opacity:0}}
 /* v33.0 · CHOOSE's layer: its two options left and right at the screen's lower third, the ring between them closing over the
    choice's time (main.js evPickFrame: --pk from 1 to 0); the words above them are the panel's own (#evPrompt) */
 #event.pick{align-items:flex-start;padding-top:clamp(56px,12vh,120px);background:rgba(4,5,8,.18)}
 #event.pick .evpanel{background:rgba(7,8,11,.55);gap:6px;padding:12px 18px}
+#event.pick.pkBare:not(.brief) .evpanel{display:none}   /* (build 7 of the finale: a choice the chapter gives no words of its own to is its two answers and their ring, as in the game it follows; the box over them said only "Choose.") */
 #evPick{position:fixed;left:0;right:0;bottom:clamp(64px,15vh,150px);display:flex;justify-content:center;align-items:center;
   gap:clamp(10px,3vw,22px);padding:0 14px;z-index:2;pointer-events:none;--pk:1}
 #evPick .popt{pointer-events:auto;flex:0 1 auto;min-width:min(36vw,220px);max-width:42vw;min-height:56px;padding:12px 16px;
@@ -2106,28 +2127,44 @@ body.finePtr #evPick .pkey{display:inline-block}
    words beside it where asked; the moth flies to the lamp from low on the screen on its own animation (--mT); nothing
    drawn until it is called (.on) */
 #moth{position:fixed;left:50%;top:clamp(92px,22vh,190px);z-index:7;pointer-events:none;display:none;
-  align-items:center;gap:12px;min-height:26px;transform:translateX(-50%);--mT:3.2s}
+  align-items:center;gap:16px;min-height:44px;padding:10px 18px 6px 14px;transform:translateX(-50%);--mT:4s}
 #moth.on{display:flex}
-#moth .mlamp{position:relative;flex:none;width:22px;height:24px;border-radius:50% 50% 38% 38%;background:#2E2820;
-  box-shadow:inset 0 -3px 6px rgba(0,0,0,.5);animation:mLamp var(--mT) ease-out forwards}
-#moth .mglow{position:absolute;left:-30px;top:-28px;width:82px;height:82px;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,220,150,.55),rgba(255,200,120,0) 70%);opacity:0;animation:mGlow var(--mT) ease-out forwards}
-#moth .mbug{position:absolute;left:3px;top:7px;width:16px;height:12px;animation:mFly var(--mT) cubic-bezier(.3,.6,.4,1) forwards}
-#moth .mwl,#moth .mwr{position:absolute;top:0;width:9px;height:11px;border-radius:60% 40% 50% 50%;background:rgba(236,230,214,.95);
-  box-shadow:0 0 6px rgba(255,236,200,.6);animation:mFlap .16s ease-in-out infinite alternate}
-#moth .mwl{right:8px;transform-origin:100% 60%}
-#moth .mwr{left:8px;transform-origin:0 60%}
-#moth .mbody{position:absolute;left:7px;top:2px;width:2px;height:9px;border-radius:1px;background:#8A8070}
-#moth .msay{position:relative;white-space:nowrap;font-family:var(--ui);font-size:.92rem;font-weight:600;color:#F5E7C8;
-  text-shadow:0 1px 3px #000,0 0 10px rgba(0,0,0,.85);opacity:0}
+/* (build 7 of the finale: the first cut was drawn and not seen: a lamp the colour of the dark, a moth 16 px across, and
+   the words up for under a second. Now the lamp is pale glass with its cap from the start, the moth twice the size and
+   lit at its edges, it lands at 44 % of the run, and the words stand from half way to 88 %; a soft dark ground comes up
+   behind the lamp and the words so both read over a lit room. No words of its own in any piece) */
+#moth::before{content:'';position:absolute;inset:-4px -20px -6px -16px;border-radius:30px;z-index:-2;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 55%,rgba(12,9,6,.62) 0,rgba(12,9,6,.42) 52%,rgba(12,9,6,0) 74%);opacity:0;
+  animation:mBand var(--mT) ease-out forwards}
+#moth .mlamp{position:relative;flex:none;width:26px;height:32px;border-radius:50% 50% 44% 44% / 56% 56% 44% 44%;box-sizing:border-box;
+  border:1.5px solid rgba(255,238,206,.82);background-color:rgba(214,188,146,.34);
+  background-image:radial-gradient(circle at 42% 34%,rgba(255,252,240,.7),rgba(255,252,240,0) 52%);
+  box-shadow:0 0 7px rgba(255,222,166,.32);animation:mLamp var(--mT) ease-out forwards}
+#moth .mlamp::before{content:'';position:absolute;left:50%;top:-8px;width:12px;height:7px;margin-left:-6px;border-radius:3px 3px 1px 1px;
+  background:#9A8666;box-shadow:inset 0 1px 0 rgba(255,236,200,.5)}
+#moth .mglow{position:absolute;left:-30px;top:-30px;width:112px;height:112px;border-radius:50%;z-index:-1;
+  background:radial-gradient(circle,rgba(255,222,156,.6),rgba(255,204,124,.22) 42%,rgba(255,200,120,0) 70%);opacity:0;animation:mGlow var(--mT) ease-out forwards}
+#moth .mbug{position:absolute;left:11px;top:12px;width:32px;height:22px;z-index:1;filter:drop-shadow(0 0 4px rgba(255,238,206,.7));
+  animation:mFly var(--mT) cubic-bezier(.3,.6,.4,1) forwards}
+#moth .mwl,#moth .mwr{position:absolute;top:0;width:16px;height:22px;
+  background:radial-gradient(circle at 50% 38%,rgba(120,100,78,.62) 0 1.7px,rgba(0,0,0,0) 2.7px),linear-gradient(170deg,#F8F2E4 0%,#E4D9C1 58%,#C8BB9D 100%);
+  animation:mFlap .15s ease-in-out infinite alternate}
+#moth .mwl{left:0;clip-path:polygon(100% 30%,62% 2%,8% 0,0 26%,22% 64%,58% 100%,100% 82%);transform-origin:100% 50%}
+#moth .mwr{left:16px;clip-path:polygon(0 30%,38% 2%,92% 0,100% 26%,78% 64%,42% 100%,0 82%);transform-origin:0 50%}
+#moth .mbody{position:absolute;left:14.5px;top:4px;width:3px;height:15px;border-radius:2px;background:#6E6252}
+#moth .msay{position:relative;white-space:nowrap;font-family:var(--ui);font-size:1rem;font-weight:700;letter-spacing:.01em;color:#FFF2D8;
+  text-shadow:0 1px 2px #000,0 0 8px rgba(0,0,0,.92),0 0 18px rgba(0,0,0,.6);opacity:0}
 #moth.said .msay{animation:mSay var(--mT) ease-out forwards}
-@keyframes mFly{0%{transform:translate(-14vw,58vh) rotate(-20deg);opacity:0}8%{opacity:1}
-  30%{transform:translate(9vw,36vh) rotate(12deg)}55%{transform:translate(-5vw,12vh) rotate(-8deg)}
-  70%{transform:translate(0,0) rotate(0)}88%{transform:translate(0,0);opacity:1}100%{transform:translate(0,0);opacity:0}}
-@keyframes mFlap{0%{transform:scaleX(1)}100%{transform:scaleX(.25)}}
-@keyframes mLamp{0%,62%{background:#2E2820}72%,86%{background:#FFE2A8;box-shadow:0 0 18px 6px rgba(255,214,140,.55)}100%{background:#2E2820;box-shadow:none;opacity:0}}
-@keyframes mGlow{0%,62%{opacity:0}74%,86%{opacity:1}100%{opacity:0}}
-@keyframes mSay{0%,62%{opacity:0;transform:translateY(4px)}72%,88%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes mFly{0%{transform:translate(-16vw,50vh) rotate(-24deg) scale(.7);opacity:0}6%{opacity:1}
+  18%{transform:translate(9vw,34vh) rotate(16deg) scale(.82)}31%{transform:translate(-6vw,13vh) rotate(-10deg) scale(.94)}
+  44%{transform:translate(0,0) rotate(0) scale(1)}54%{transform:translate(3px,-2px) rotate(7deg) scale(1)}64%{transform:translate(-2px,1px) rotate(-5deg) scale(1)}
+  75%{transform:translate(2px,-1px) rotate(4deg) scale(1)}86%{transform:translate(0,0) rotate(0) scale(1);opacity:1}100%{transform:translate(0,0) scale(1);opacity:0}}
+@keyframes mFlap{0%{transform:scaleX(1)}100%{transform:scaleX(.28)}}
+@keyframes mLamp{0%{opacity:0}10%,40%{opacity:1;background-color:rgba(214,188,146,.34);box-shadow:0 0 7px rgba(255,222,166,.32)}
+  48%,86%{opacity:1;background-color:#FFE4A8;box-shadow:0 0 14px 4px rgba(255,214,140,.72),0 0 30px 10px rgba(255,198,118,.3)}100%{opacity:0;background-color:#FFE4A8}}
+@keyframes mGlow{0%,40%{opacity:0}50%,86%{opacity:1}100%{opacity:0}}
+@keyframes mBand{0%,6%{opacity:0}26%,88%{opacity:1}100%{opacity:0}}
+@keyframes mSay{0%,42%{opacity:0;transform:translateY(5px)}52%,88%{opacity:1;transform:none}100%{opacity:0}}
 #evDemo.tug .dus,#evDemo.tug .dud,#evDemo.tug .dur,#evDemo.tug .duk,#evDemo.tug .duf,#evDemo.tug .dug{display:block}
 #evDemo .dus{position:absolute;left:11px;top:21px;width:22px;height:22px;border-radius:50%;
   background:radial-gradient(circle,rgba(30,8,40,.95) 0 30%,rgba(120,60,170,.55) 58%,transparent 74%);animation:duS 5.2s ease-in-out infinite}
@@ -5499,7 +5536,7 @@ body.finePtr .galPull,body.finePtr .galEndHint{display:block}
     <span class="stencil" id="evLabel"></span>
     <!-- v10.3: the briefing's looping illustration - a tile dragged from the
          left column onto its slot on the right (shown for demo: 'drag') -->
-    <div id="evDemo" class="hide" aria-hidden="true"><i class="dbr"></i><i class="dbb"></i><i class="dbd"></i><span class="dbf"></span><i class="dssp"></i><i class="dssk"></i><span class="dssf"></span><i class="dslot"></i><i class="dslot dst"></i><b class="dtile"></b><span class="dhand"></span><i class="dbar"></i><i class="dfill"></i><i class="dband"></i><span class="dtap"></span><i class="dtgt"></i><i class="dring"></i><i class="dring r2"></i><span class="dhit"></span><i class="dhold"></i><span class="dfinger"></span><span class="dret"></span><i class="dspot"></i><i class="dsring"></i><span class="dstap"></span><i class="dqr"></i><b class="dqm"></b><span class="dqf"></span><i class="dwb"></i><i class="dwr"></i><span class="dwf"></span><i class="dto"></i><i class="dtc"></i><span class="dtf"></span><i class="dpr"></i><i class="dpg"></i><span class="dpf"></span><i class="dsg"></i><b class="dsm"></b><span class="dsf"></span><i class="dcroom"></i><b class="dcthing"></b><b class="dcstill"></b><span class="dcfinger"></span><i class="dcflash"></i><i class="dga"></i><i class="dgl"></i><i class="dgr"></i><b class="dgo"></b><span class="dgf"></span><i class="dlm"></i><i class="dlg"></i><i class="dll"><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="dlf"></span><i class="dhw"></i><i class="dhe"></i><b class="dhp"></b><b class="dhs"></b><i class="dhd"></i><span class="dhf"></span><i class="dka"></i><i class="dkb"></i><i class="dkr"></i><i class="dks"></i><span class="dkf"></span><i class="dbo"></i><i class="dbor"></i><b class="dbol"></b><span class="dbof"></span><i class="dcib"></i><svg class="dcit" viewBox="0 0 56 56" aria-hidden="true"><circle class="g" cx="28" cy="28" r="24" pathLength="100"/><circle class="t" cx="28" cy="28" r="24" pathLength="100"/></svg><b class="dcis"></b><span class="dcif"></span><i class="dus"></i><i class="dud"></i><i class="dur"></i><b class="duk"></b><span class="duf"></span><i class="dug"></i><i class="drl l0"></i><i class="drl l1"></i><i class="drl l2"></i><i class="drp p0"></i><i class="drp p1"></i><i class="drp p2"></i><i class="drb b0"></i><i class="drb b2"></i><span class="drf f0"></span><span class="drf f2"></span><i class="dyc"></i><i class="dyd"></i><i class="dyl"></i><i class="dyv"></i><i class="dym"></i><i class="dyb"></i><i class="dye"></i><i class="dyw"></i><span class="dyf"></span><i class="dzt"></i><i class="dzk"></i><i class="dzg"></i><i class="dzp dzm"></i><i class="dzp dza"></i><i class="dzp dzb"></i><i class="dzp dzc"></i><i class="dzl"></i><span class="dzf"></span><i class="d5pl"></i><i class="d5pr"></i><i class="d5pg"></i><span class="d5pf"></span><i class="d5qm"></i><i class="d5qg"></i><span class="d5qf"></span><i class="d5sr"></i><i class="d5sl"></i><span class="d5sf"></span><i class="d5bb"></i><i class="d5bm"></i><span class="d5bf"></span><i class="d5nl"></i><i class="d5nm"></i><i class="d5nq"></i><span class="d5nf"></span></div>
+    <div id="evDemo" class="hide" aria-hidden="true"><i class="dbr"></i><i class="dbb"></i><i class="dbd"></i><span class="dbf"></span><i class="dssp"></i><i class="dssk"></i><span class="dssf"></span><i class="dslot"></i><i class="dslot dst"></i><b class="dtile"></b><span class="dhand"></span><i class="dbar"></i><i class="dfill"></i><i class="dband"></i><span class="dtap"></span><i class="dtgt"></i><i class="dring"></i><i class="dring r2"></i><span class="dhit"></span><i class="dhold"></i><span class="dfinger"></span><span class="dret"></span><i class="dspot"></i><i class="dsring"></i><span class="dstap"></span><i class="dqr"></i><b class="dqm"></b><span class="dqf"></span><i class="dwb"></i><i class="dwr"></i><span class="dwf"></span><i class="dto"></i><i class="dtc"></i><span class="dtf"></span><i class="dpr"></i><i class="dpg"></i><span class="dpf"></span><i class="dsg"></i><b class="dsm"></b><span class="dsf"></span><i class="dcroom"></i><b class="dcthing"></b><b class="dcstill"></b><span class="dcfinger"></span><i class="dcflash"></i><i class="dga"></i><i class="dgl"></i><i class="dgr"></i><b class="dgo"></b><span class="dgf"></span><i class="dlm"></i><i class="dlg"></i><i class="dll"><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="dlf"></span><i class="dhw"></i><i class="dhe"></i><b class="dhp"></b><b class="dhs"></b><i class="dhd"></i><span class="dhf"></span><i class="dka"></i><i class="dkb"></i><i class="dkr"></i><i class="dks"></i><span class="dkf"></span><i class="dbo"></i><i class="dbor"></i><b class="dbol"></b><span class="dbof"></span><i class="dcib"></i><svg class="dcit" viewBox="0 0 56 56" aria-hidden="true"><circle class="g" cx="28" cy="28" r="24" pathLength="100"/><circle class="t" cx="28" cy="28" r="24" pathLength="100"/></svg><b class="dcis"></b><span class="dcif"></span><i class="dus"></i><i class="dud"></i><i class="dur"></i><b class="duk"></b><span class="duf"></span><i class="dug"></i><i class="drl l0"></i><i class="drl l1"></i><i class="drl l2"></i><i class="drp p0"></i><i class="drp p1"></i><i class="drp p2"></i><i class="drb b0"></i><i class="drb b2"></i><span class="drf f0"></span><span class="drf f2"></span><i class="dyc"></i><i class="dyd"></i><i class="dyl"></i><i class="dyv"></i><i class="dym"></i><i class="dyb"></i><i class="dye"></i><i class="dyw"></i><span class="dyf"></span><i class="dzt"></i><i class="dzk"></i><i class="dzg"></i><i class="dzp dzm"></i><i class="dzp dza"></i><i class="dzp dzb"></i><i class="dzp dzc"></i><i class="dzl"></i><span class="dzf"></span><i class="d5pl"></i><i class="d5pr"></i><i class="d5pg"></i><span class="d5pf"></span><i class="d5qm"></i><i class="d5qg"></i><span class="d5qf"></span><i class="d5sr"></i><i class="d5sl"></i><span class="d5sf"></span><i class="d5bb"></i><i class="d5bm"></i><span class="d5bf"></span><i class="d5nl"></i><i class="d5nm"></i><i class="d5nq"></i><span class="d5nf"></span><i class="d5ns"></i></div>
     <!-- v9.7: THREE rings in flight, not one. A single ring had to both
          approach the next beat and show that you were late for the last one,
          and it could do neither: it froze on the target for the whole late
