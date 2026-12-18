@@ -1,0 +1,42 @@
+/* e5c5open.mjs (v33.0, M7) · EPISODE 5 CHAPTER 5'S OPENING FILM PHOTOGRAPHED AT NAMED MOMENTS: the taxi's back seat, the
+   porch, the desk, the lift, the corridor and their doors. The chapter opened fresh (?ch=e5c5), Start pressed, the film
+   let play; at each moment it is held (cine.seek on its own clock), two frames drawn, photographed, and let go on.
+     ENC_DIST=<snapshot> CHROMIUM_PATH=/opt/pw-browsers/chromium [PHONE=1] [DPR=2] [AT=<list>] OUT=<dir> node tools/probes/e5c5open.mjs
+   AT: moments as a field of the film's clock (stage.films.OP: zv55o1, ch55o1, porch, desk, lift, hall, doors, mine, end ...)
+   and an offset ('ch55o1+0.8', 'porch+3'), or seconds ('2.6'). Every page error counted; the run exits 1 on any. */
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+import { LAUNCH, PAGE } from '../../testlib.mjs';
+const PHONE = !!process.env.PHONE, DPR = +(process.env.DPR || (PHONE ? 2 : 1)), OUT = process.env.OUT || '/tmp/e5c5open';
+fs.mkdirSync(OUT, { recursive: true });
+const AT = (process.env.AT || '2.8,zv55o2,ch55o1+0.8,ch55o2+0.6,porch+0.6,porch+2.4,porch+4.2,desk+1.0,lift+1.0,hall+0.8,doors+0.4,mine+1.0').split(',');
+const T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0) + 's', ...a);
+const b = await chromium.launch(LAUNCH);
+const ctx = await b.newContext(PHONE ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: DPR, isMobile: true, hasTouch: true }
+                                     : { viewport: { width: 1280, height: 800 }, deviceScaleFactor: DPR });
+const p = await ctx.newPage(); let errs = 0;
+p.on('pageerror', e => { errs++; log('PAGEERROR', e.message); });
+p.on('console', m => { if (m.type() === 'error') { errs++; log('CONSOLE', m.text().slice(0, 240)); } });
+await p.goto(PAGE + '?ch=e5c5', { waitUntil: 'load', timeout: 300000 });
+await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000 });
+await p.evaluate(() => { const E = window.__enc; if (E.setMuted) E.setMuted(true); document.getElementById('startBtn').click(); });
+await p.waitForFunction(() => window.__enc.getState() === 'cine' && window.__enc.stage.films.OP, null, { timeout: 900000, polling: 300 });
+const T = await p.evaluate(() => JSON.parse(JSON.stringify(window.__enc.stage.films.OP)));
+const at = [];
+for (const a of AT) { const m = /^([a-zA-Z_][a-zA-Z0-9_]*)?([+-][0-9.]+)?$/.exec(a.trim()); if (!m) continue;
+  if (m[1] && !Number.isFinite(T[m[1]])) { log('no field', a); continue; }
+  at.push([a, (m[1] ? T[m[1]] : 0) + (m[2] ? +m[2] : 0) + (!m[1] && !m[2] ? +a : 0)]); }
+at.sort((x, y) => x[1] - y[1]);
+log('opening end', T.end.toFixed(1), 'moments', at.map(q => q[0] + '@' + q[1].toFixed(1)).join(' '));
+let n = 0;
+for (const [name, t] of at) {
+  const ok = await p.waitForFunction((t) => { const E = window.__enc; return E.getState() !== 'cine' || E.cine.t() >= t; }, t, { polling: 'raf', timeout: 900000 }).then(() => true).catch(() => false);
+  if (!ok) { log('did not reach', name); continue; }
+  const st = await p.evaluate(() => { const E = window.__enc; if (E.getState() !== 'cine') return null; E.cine.seek(E.cine.t()); return { t: E.cine.t() }; });
+  if (!st) { log('the film ended before', name); break; }
+  await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+  const f = `${OUT}/O${PHONE ? 'p' : 'd'}-${String(++n).padStart(2, '0')}-${name.replace(/[^a-z0-9+.-]/gi, '_')}.png`;
+  await p.screenshot({ path: f, timeout: 300000 }); log('shot', name, 'at', st.t.toFixed(2), f.split('/').pop());
+  await p.evaluate(() => window.__enc.cine.resume());
+}
+log('ERRORS', errs); await b.close(); process.exit(errs ? 1 : 0);

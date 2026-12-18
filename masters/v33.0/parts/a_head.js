@@ -89,11 +89,13 @@
     bg: 0x0c0c12, fog: [0x5a4842, 0.0125],
     hemi: [0xb8b0c8, 0x1a1818, 0.3], key: [0xffb87a, 0.22, -1.6, 1.4, 0.4], fill: [0x5a6a98, 0.14],
     vmHemi: [0xb8b0c8, 0x1a1818, 0.3], vmKey: [0xffb87a, 0.2] });
-  /* SEVEN IN THE MORNING (ending D's breakfast room): grey turning to day through tall windows */
+  /* SEVEN IN THE MORNING (ending D's breakfast room): grey turning to day through tall windows. (M7) Its sun from behind the
+     hotel, over its roof, so the far row across the road (its faces toward the hotel) stands in the morning light seen
+     through the coffee shop's window: from the street's side it lit their backs and the street read as dusk (build 41) */
   const MORNING = sky({
     stops: [[0.00, '#e6d6bc'], [0.10, '#dcd2c2'], [0.30, '#b4c4d6'], [0.60, '#88a8cc'], [1.00, '#5e88c0']],
     bg: 0xb4c4d6, fog: [0xc8d0d8, 0.0024],
-    hemi: [0xf4f0ea, 0x7a6e62, 0.92], key: [0xffeed4, 0.8, 1.8, 2.4, 1.6], fill: [0xa8b8d4, 0.3],
+    hemi: [0xf4f0ea, 0x7a6e62, 1.05], key: [0xffe6c4, 1.05, -0.8, 2.2, -2.0], fill: [0xa8b8d4, 0.32],
     sun: 0.4,
     vmHemi: [0xf4f0ea, 0x7a6e62, 0.92], vmKey: [0xffeed4, 0.72] });
   const PRESETS = { ROOM, LAMPS, HALL, HALL12, LOBBY, STREET, TAXI, MORNING };

@@ -89,11 +89,13 @@
     bg: 0x0c0c12, fog: [0x5a4842, 0.0125],
     hemi: [0xb8b0c8, 0x1a1818, 0.3], key: [0xffb87a, 0.22, -1.6, 1.4, 0.4], fill: [0x5a6a98, 0.14],
     vmHemi: [0xb8b0c8, 0x1a1818, 0.3], vmKey: [0xffb87a, 0.2] });
-  /* SEVEN IN THE MORNING (ending D's breakfast room): grey turning to day through tall windows */
+  /* SEVEN IN THE MORNING (ending D's breakfast room): grey turning to day through tall windows. (M7) Its sun from behind the
+     hotel, over its roof, so the far row across the road (its faces toward the hotel) stands in the morning light seen
+     through the coffee shop's window: from the street's side it lit their backs and the street read as dusk (build 41) */
   const MORNING = sky({
     stops: [[0.00, '#e6d6bc'], [0.10, '#dcd2c2'], [0.30, '#b4c4d6'], [0.60, '#88a8cc'], [1.00, '#5e88c0']],
     bg: 0xb4c4d6, fog: [0xc8d0d8, 0.0024],
-    hemi: [0xf4f0ea, 0x7a6e62, 0.92], key: [0xffeed4, 0.8, 1.8, 2.4, 1.6], fill: [0xa8b8d4, 0.3],
+    hemi: [0xf4f0ea, 0x7a6e62, 1.05], key: [0xffe6c4, 1.05, -0.8, 2.2, -2.0], fill: [0xa8b8d4, 0.32],
     sun: 0.4,
     vmHemi: [0xf4f0ea, 0x7a6e62, 0.92], vmKey: [0xffeed4, 0.72] });
   const PRESETS = { ROOM, LAMPS, HALL, HALL12, LOBBY, STREET, TAXI, MORNING };
@@ -494,7 +496,12 @@
     w52saucer: 'e5c2 (v30.0): the cup\'s saucer and spoon',
     w52napkin: 'e5c2 (v30.0): a folded paper napkin by his plate',
     w51plate: 'e5c1 (v29.0): a white porcelain plate, made a breakfast plate\'s size',
-    e4phone: 'e4c2 (v25.5): his own phone, face up on his breakfast table as her message comes'
+    e4phone: 'e4c2 (v25.5): his own phone, face up on his breakfast table as her message comes',
+    /* (M7) the taxi's back seat in the opening: its two front seats, seen from behind (a car's seat, made at Meshy his way) */
+    e4seat: 'e4c1 (v24.21): a car\'s front seat (Meshy his way), the Bangkok taxi\'s two front seats seen from its back seat',
+    /* (M7) the taxi's driver, seen only from the back seat (the back of his head and a shoulder): the old man in glasses in
+       his white shirt from the Wai Kru's crowd (e4c3), met there and as a face at the hawker centre's tables, never spoken to */
+    e4devh: 'e4c3 (v26.0): the old man in glasses from the Wai Kru\'s crowd, the taxi\'s driver seen from its back seat'
   };
   /* (episodes 1 to 3, declared all the same: v17.4) Chad's buffet warmers, on the breakfast room's counter */
   Object.assign(DATA.reuse, { foodwarmer: 'e2c2 (v10.1): Chad\'s own buffet warmers, on the hotel breakfast room\'s counter' });
@@ -4689,18 +4696,29 @@
           '    ln = (1.0 - smoothstep(0.0, 0.9, px)) * (0.25 + 0.75 * vn(cu * 41.0)) * inb; }',
           '  vec3 b = texture2DProj(tDiffuse, u).rgb;',
           '  vec3 c = vec3(ov(b.r, tint.r), ov(b.g, tint.g), ov(b.b, tint.b)) * dim * lit;',
+          /* (M7: build 41's shape read as red specks in a ring, the reflection showing through: the outline that stands too
+             close behind the glass (the plan's 4.3) is A HEAD AND SHOULDERS pressing out of it, growing as it comes closer,
+             its edge ragged smoke, never a clean body (R41); nearly black inside, a thin red line along its edge, its shadow
+             round it on the glass, the reflection bent at its edge where the glass bulges) */
           '  if (press > 0.001) {',
-          '    vec2 q = (vLoc - pc) * gs; float an = atan(q.y, q.x);',
-          '    float n1 = vn(q * 7.0 + vec2(rT * 0.4, -rT * 0.3)), n2 = vn(q * 21.0 - vec2(rT * 0.8, rT * 0.25));',
-          '    float n3 = vn(vec2(an * 2.4 + rT * 0.15, rT * 0.55)) * 0.6 + vn(vec2(an * 5.1 - rT * 0.2, rT * 0.9)) * 0.4;',
-          '    float r = 0.06 + press * 0.26, d = length(q) + (n1 - 0.5) * 0.55 * r + (n3 - 0.5) * 0.7 * r;',
-          '    float core = 1.0 - smoothstep(r * 0.3, r * 1.05, d);',
-          '    float halo = 1.0 - smoothstep(r * 0.85, r * 2.0, d);',
-          '    float ember = smoothstep(r * 0.55, r * 0.95, d) * (1.0 - smoothstep(r * 0.95, r * 1.4, d)) * smoothstep(0.35, 0.8, n2);',
-          '    float pk = min(1.0, press * 1.5);',
-          '    c *= 1.0 - halo * 0.5 * pk;',
-          '    c = mix(c, vec3(0.008, 0.005, 0.005), core * pk * (0.7 + 0.3 * n2));',
-          '    c += vec3(0.24, 0.02, 0.012) * ember * pk; }',
+          '    vec2 q = (vLoc - pc) * gs; float S = 0.55 + 0.75 * press; vec2 h = q / S;',
+          '    float n1 = vn(h * 9.0 + vec2(rT * 0.35, -rT * 0.5)), n2 = vn(h * 23.0 - vec2(rT * 0.9, rT * 0.3));',
+          '    float dh = (length((h - vec2(0.0, 0.11)) / vec2(0.115, 0.15)) - 1.0) * 0.12;',
+          '    vec2 sp = h - vec2(0.0, -0.21); sp.x /= 1.0 + 0.9 * clamp(-sp.y * 3.0, 0.0, 1.0);',
+          '    float ds = length(max(abs(sp) - vec2(0.15, 0.1), 0.0)) - 0.07;',
+          '    float kk = 0.07, hb = clamp(0.5 + 0.5 * (ds - dh) / kk, 0.0, 1.0), sd = mix(ds, dh, hb) - kk * hb * (1.0 - hb);',
+          '    sd += (n1 - 0.5) * 0.05 + (n2 - 0.5) * 0.022;',
+          '    float pk = smoothstep(0.0, 0.3, press);',
+          '    float body = (1.0 - smoothstep(-0.02, 0.02, sd)) * pk;',
+          '    float rim = smoothstep(-0.05, -0.008, sd) * (1.0 - smoothstep(-0.008, 0.026, sd)) * pk;',
+          '    float halo = (1.0 - smoothstep(0.0, 0.17, sd)) * pk;',
+          '    vec2 qn = q / max(length(q), 0.0001);',
+          '    vec3 bb = texture2DProj(tDiffuse, u + vec4(qn * (rim + halo * 0.35) * 0.02 * u.w, 0.0, 0.0)).rgb;',
+          '    vec3 cb = vec3(ov(bb.r, tint.r), ov(bb.g, tint.g), ov(bb.b, tint.b)) * dim * lit;',
+          '    c = mix(c, cb, clamp(rim + halo * 0.5, 0.0, 1.0));',
+          '    c *= 1.0 - halo * 0.5;',
+          '    c = mix(c, vec3(0.006, 0.005, 0.005) + 0.018 * n1, body * 0.94);',
+          '    c += vec3(0.32, 0.03, 0.015) * rim * (0.6 + 0.4 * n2); }',
           '  if (cs > 0.001) { c *= 1.0 - cs * 0.5; c = mix(c, vec3(0.86, 0.88, 0.91), ln * 0.4); }',
           '  c *= 1.0 - crack * 0.12 * step(crackS, 1.2);',
           '  gl_FragColor = vec4(c, 1.0);',
@@ -5078,40 +5096,82 @@
       for (const [g, s] of [[lL, -1], [lR, 1]]) { rbox(mBrass, X + s * 0.225, DOOR_H / 2, zl - 0.06, 0.45, DOOR_H - 0.01, 0.03, 0.004); flush(g); g.userData.s = s; }
       const lsol = solidBox(0.9, 2.2, 0.06, X, 1.1, zl - 0.06);
       FLOORS.L = { F: 'L', P: LOB, G: gL, lamps: [], doors: {}, lift: { lL, lR, sol: lsol, k: -1, btn: lbtn } }; }
-    /* THE BREAKFAST ROOM beside the lobby (ending D's seven in the morning): tables for two by tall windows */
-    const BR = { x0: LB.x1 + 0.12, x1: LB.x1 + 9.0, z0: LOB.z - 10.0, z1: LOB.z - 1.0 };
+    /* THE BREAKFAST ROOM (ending D's seven in the morning). (M7) It stood east of the lobby with tall windows onto nothing: from
+       his table the lens looked out at a bare grey sky and the street's far row hanging in it on the wrong side of the hotel
+       (build 40, the picture Dd-15). It is now THE HOTEL'S COFFEE SHOP, west of the lobby inside the tower's own width, behind
+       the lit window the opening's street already shows in the stone left of the lobby's glass (CAFEWIN, the one table both
+       read): seen from inside in the morning, that window looks out over the forecourt and the porch to the road, the
+       viaduct and the far row, the street the night began on */
+    const CAFEWIN = { x0: LOB.x - 11.2, x1: LOB.x - 7.0, y0: 0.5, y1: 3.2 };
+    const BR = { x0: LOB.x - 12.0, x1: LB.x0 - 0.12, z0: LOB.z - 10.0, z1: LB.z1 - 0.12 };
     floor(mStone, BR.x0, BR.z0, BR.x1, BR.z1, 0);
     ceilQ(mCeil, BR.x0, BR.z0, BR.x1, BR.z1, LB.h);
     wallRun(mLobbyWall, 'x', BR.z0 - 0.06, 0.12, BR.x0, BR.x1, 0, LB.h, [], { sides: 1 });
-    wallRun(mLobbyWall, 'x', BR.z1 + 0.06, 0.12, BR.x0, BR.x1, 0, LB.h, [], { sides: 2 });
-    vquadX(mGlass, BR.x1, BR.z0, BR.z1, 0.3, LB.h - 0.2, -1);
-    solidXZ(BR.x1, BR.z0, BR.x1 + 0.1, BR.z1);
-    const BREAKFAST = [];
-    for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) { const tx = BR.x0 + 2.0 + i * 2.6, tz = BR.z0 + 2.6 + j * 4.0;
+    wallRun(mLobbyWall, 'x', BR.z1 + 0.06, 0.12, BR.x0, BR.x1, 0, LB.h, [{ a0: CAFEWIN.x0, a1: CAFEWIN.x1, y0: CAFEWIN.y0, y1: CAFEWIN.y1 }], { sides: 2 });
+    wallRun(mLobbyWall, 'z', BR.x0 - 0.06, 0.12, BR.z0, BR.z1, 0, LB.h, [], { sides: 1 });
+    /* (its east wall is the lobby's west wall's other face: that box is drawn and made solid by the lobby, so no caps here) */
+    wallRun(mLobbyWall, 'z', LB.x0 - 0.06, 0.12, BR.z0, BR.z1, 0, LB.h, [], { sides: 2, caps: false, solid: false });
+    /* the window from inside: its glass, a dark steel frame in three panes and a transom, a stone sill */
+    { const gz = LB.z1 - 0.05, fz = LB.z1 - 0.06, cw = (CAFEWIN.x0 + CAFEWIN.x1) / 2, ww = CAFEWIN.x1 - CAFEWIN.x0, hh = CAFEWIN.y1 - CAFEWIN.y0;
+      vquadZ(mGlass, gz, CAFEWIN.x0, CAFEWIN.x1, CAFEWIN.y0, CAFEWIN.y1, -1);
+      for (const fx of [CAFEWIN.x0 + 0.03, LOB.x - 9.8, LOB.x - 8.4, CAFEWIN.x1 - 0.03]) boxW(mSteelDark, fx, (CAFEWIN.y0 + CAFEWIN.y1) / 2, fz, 0.06, hh, 0.06, 63);
+      for (const fy of [CAFEWIN.y0 + 0.03, 2.55, CAFEWIN.y1 - 0.03]) boxW(mSteelDark, cw, fy, fz, ww, 0.06, 0.06, 63);
+      rbox(mStonePale, cw, CAFEWIN.y0 - 0.02, BR.z1 - 0.07, ww + 0.16, 0.04, 0.16, 0.006); }
+    /* HIS TABLE by the window's middle pane, and four more in the room, each a table for two (its chairs across it, along the
+       room's length); the buffet along the back wall */
+    const BKT = [LOB.x - 9.1, BR.z1 - 1.06];
+    const BREAKFAST = [BKT, [LOB.x - 10.75, LOB.z - 4.7], [LOB.x - 7.45, LOB.z - 4.7], [LOB.x - 10.75, LOB.z - 1.4], [LOB.x - 7.45, LOB.z - 1.4]];
+    for (const [tx, tz] of BREAKFAST) {
       lathe(mWhite, [[0.0, 0], [0.4, 0], [0.4, 0.03], [0.0, 0.03]], tx, 0.72, tz, 28);
       lathe(mSteelDark, [[0.04, 0], [0.04, 0.72], [0.0, 0.72]], tx, 0, tz, 12);
       lathe(mSteelDark, [[0.0, 0], [0.24, 0], [0.24, 0.015], [0.0, 0.015]], tx, 0, tz, 20);
-      solidXZ(tx - 0.42, tz - 0.42, tx + 0.42, tz + 0.42, 0.8); BREAKFAST.push([tx, tz]); }
+      solidXZ(tx - 0.42, tz - 0.42, tx + 0.42, tz + 0.42, 0.8); }
     flush(gL);
-    /* (M7) THE BREAKFAST ROOM DRESSED: ending D's last picture, "breakfast for one", was six bare tables on a bare floor
-       (build 38). Two of the cafe's bentwood chairs at each table (episode 5 chapter 2's, declared: WORLD_REUSE); the buffet
-       along the back wall, a counter in code with Chad's own chafing dishes on it (episode 2 chapter 2's, declared); and HIS
-       TABLE by the window laid for one: a plate, a cup of coffee on its saucer, a napkin, his phone face up (episode 4
-       chapter 2's, his own); the chair across from him empty, the morning in the window behind it */
-    const BKT = BREAKFAST[4];
-    for (const [tx, tz] of BREAKFAST) for (const sx of [-1, 1]) {
-      const cx = tx + sx * 0.58;
-      place('bkChair' + Math.round(tx * 10) + (sx > 0 ? 'E' : 'W') + Math.round(tz * 10), 'w52chair', cx, 0, tz, sx > 0 ? -Math.PI / 2 : Math.PI / 2, { parent: gL, h: 0.86 }); }
-    { const cx = BR.x0 + 3.4, cz = BR.z0 + 0.42;
+    /* (M7) THE BREAKFAST ROOM DRESSED: two of the cafe's bentwood chairs at each table (episode 5 chapter 2's, declared:
+       WORLD_REUSE), facing across it; the buffet along the back wall, a counter in code with Chad's own chafing dishes on it
+       (episode 2 chapter 2's, declared); and HIS TABLE laid for one: a plate, a cup of coffee on its saucer, a napkin, his
+       phone face up (episode 4 chapter 2's, his own); the chair across from him empty, the morning street behind it */
+    BREAKFAST.forEach(([tx, tz], i) => {
+      place('bkChair' + i + 'S', 'w52chair', tx, 0, tz - 0.58, 0, { parent: gL, h: 0.86 });
+      place('bkChair' + i + 'N', 'w52chair', tx, 0, tz + 0.58, Math.PI, { parent: gL, h: 0.86 }); });
+    { const cx = (BR.x0 + BR.x1) / 2, cz = BR.z0 + 0.42;
       rbox(mWood, cx, 0.44, cz, 4.4, 0.88, 0.62, 0.02); rbox(mStone, cx, 0.895, cz, 4.48, 0.03, 0.68, 0.01);
       solidXZ(cx - 2.24, cz - 0.34, cx + 2.24, cz + 0.34, 0.9);
       for (let i = 0; i < 4; i++) place('bkWarm' + i, 'foodwarmer', cx - 1.6 + i * 1.07, 0.91, cz, 0, { parent: gL, h: 0.3 }); }
+    /* his setting, he sitting on the room's side facing the window (his right toward -x): the plate before him, the cup on
+       its saucer at his right hand, the napkin at his left, his phone face up beyond the plate. HIS PHONE'S SCREEN (the film
+       lights it as her message comes: bkScreen): a picture of the phone's lock screen laid just over the model's own glass,
+       sized to the model as it lands (e5c1's holdPhone measures the same way), its top away from him */
+    const bkScr = { m: null, k: 0 };
+    function bkScreen(k) { bkScr.k = k; if (bkScr.m) { bkScr.m.visible = k > 0.005; bkScr.m.material.color.setScalar(Math.min(1, Math.max(0, k))); } }
     { const [tx, tz] = BKT, top = 0.752;
-      place('bkPlate', 'w51plate', tx - 0.2, top, tz, 0, { parent: gL, h: 0.024 });
-      place('bkSaucer', 'w52saucer', tx - 0.12, top, tz - 0.22, 0, { parent: gL, h: 0.018 });
-      place('bkCup', 'w52kopi', tx - 0.12, top + 0.012, tz - 0.22, Math.PI * 0.8, { parent: gL, h: 0.068 });
-      place('bkNapkin', 'w52napkin', tx - 0.24, top, tz + 0.21, 0.3, { parent: gL, h: 0.004 });
-      place('bkPhone', 'e4phone', tx - 0.06, top, tz + 0.13, -0.2, { parent: gL }); }
+      place('bkPlate', 'w51plate', tx, top, tz - 0.2, 0, { parent: gL, h: 0.024 });
+      place('bkSaucer', 'w52saucer', tx - 0.24, top, tz - 0.12, 0, { parent: gL, h: 0.018 });
+      place('bkCup', 'w52kopi', tx - 0.24, top + 0.012, tz - 0.12, Math.PI * 0.3, { parent: gL, h: 0.068 });
+      place('bkNapkin', 'w52napkin', tx + 0.24, top, tz - 0.2, 0.3 - Math.PI / 2, { parent: gL, h: 0.004 });
+      place('bkPhone', 'e4phone', tx - 0.07, top, tz + 0.08, 0.12, { parent: gL, done: (m, g) => {
+        g.updateWorldMatrix(true, true);
+        const inv = new THREE.Matrix4().copy(g.matrixWorld).invert(), bb = new THREE.Box3(), mm = new THREE.Matrix4();
+        m.traverse(q => { if (q.isMesh && q.geometry) { if (!q.geometry.boundingBox) q.geometry.computeBoundingBox();
+          bb.union(q.geometry.boundingBox.clone().applyMatrix4(mm.multiplyMatrices(inv, q.matrixWorld))); } });
+        if (bb.isEmpty()) return;
+        const lx = bb.max.x - bb.min.x, lz = bb.max.z - bb.min.z, alongZ = lz >= lx, L = alongZ ? lz : lx, W = alongZ ? lx : lz;
+        const cv = document.createElement('canvas'); cv.width = 256; cv.height = 512; const x = cv.getContext('2d');
+        const gr = x.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, '#1c2a3e'); gr.addColorStop(1, '#0a1018'); x.fillStyle = gr; x.fillRect(0, 0, 256, 512);
+        x.textAlign = 'center'; x.fillStyle = '#e8eef6'; x.font = '300 66px sans-serif'; x.fillText('7:12', 128, 112);
+        x.font = '18px sans-serif'; x.fillStyle = '#a8b6c8'; x.fillText('Friday', 128, 144);
+        x.fillStyle = 'rgba(236,240,246,0.9)'; x.beginPath(); x.roundRect(14, 186, 228, 118, 16); x.fill();
+        x.fillStyle = '#2e9e5c'; x.beginPath(); x.roundRect(26, 198, 26, 26, 6); x.fill();
+        x.textAlign = 'left'; x.fillStyle = '#1a1e26'; x.font = 'bold 17px sans-serif'; x.fillText('Cheryl', 60, 218);
+        x.font = '13px sans-serif'; x.fillStyle = '#6a7280'; x.textAlign = 'right'; x.fillText('now', 230, 218);
+        x.textAlign = 'left'; x.fillStyle = '#20242c'; x.font = '15px sans-serif';
+        ['Changed my flight. Going home', 'today. Don\'t come to the', 'airport.'].forEach((ln, j) => x.fillText(ln, 26, 248 + j * 19));
+        const tx2 = new THREE.CanvasTexture(cv); tx2.colorSpace = THREE.SRGBColorSpace; tx2.anisotropy = 8; madeTex.push(tx2);
+        const sm = new THREE.MeshBasicMaterial({ map: tx2, toneMapped: false }); mats.push(sm);
+        const scr = new THREE.Mesh(new THREE.PlaneGeometry(W * 0.86, L * 0.9), sm); scr.name = 'his phone\'s lit screen (M7)';
+        scr.rotation.set(-Math.PI / 2, 0, alongZ ? Math.PI : -Math.PI / 2);
+        scr.position.set((bb.min.x + bb.max.x) / 2, bb.max.y + 0.0012, (bb.min.z + bb.max.z) / 2);
+        g.add(scr); bkScr.m = scr; bkScreen(bkScr.k); } }); }
 
     /* ================================================================ THE STREET AT NIGHT (the opening): the porch over the
        drop-off, its drive, the road under the elevated railway's concrete, its pillars and its deck (M4: the plan's 6.1, its
@@ -5431,8 +5491,8 @@
     for (const sx of [-1, 1]) { const xa = LOB.x + sx * 6.0, xb = LOB.x + sx * STX.hw, zf = ST.porch;
       vquadZ(mStonePale, zf, Math.min(xa, xb), Math.max(xa, xb), GY_DRIVE, 4.4, 1);
       solidXZ(Math.min(xa, xb), zf - 0.1, Math.max(xa, xb), zf, 1.2); }
-    quadUV(mShopGlow, [LOB.x - 11.2, 0.5, ST.porch + 0.01], [LOB.x - 7.0, 0.5, ST.porch + 0.01], [LOB.x - 7.0, 3.2, ST.porch + 0.01], [LOB.x - 11.2, 3.2, ST.porch + 0.01]);
-    pool(LOB.x - 9.1, GY_DRIVE + 0.006, ST.porch + 1.4, 4.6, 2.6, 0xffd8a0, 0.16, { parent: gL, look: 'street' });
+    quadUV(mShopGlow, [CAFEWIN.x0, CAFEWIN.y0, ST.porch + 0.01], [CAFEWIN.x1, CAFEWIN.y0, ST.porch + 0.01], [CAFEWIN.x1, CAFEWIN.y1, ST.porch + 0.01], [CAFEWIN.x0, CAFEWIN.y1, ST.porch + 0.01]);
+    pool((CAFEWIN.x0 + CAFEWIN.x1) / 2, GY_DRIVE + 0.006, ST.porch + 1.4, 4.6, 2.6, 0xffd8a0, 0.16, { parent: gL, look: 'street' });
     /* the porch: its fascia with a brass line, the soffit's lit discs over the pools, the doors' steel frames, the doorman's
        stand, a brass luggage trolley, two palms by the doors */
     { const pz1 = ST.drive[1];
@@ -5464,10 +5524,124 @@
     if (have('w55foodcart')) for (const [px, ry, i] of [[19.6, Math.PI, 0], [-20.4, Math.PI + 0.12, 1]]) place('streetCart' + i, 'w55foodcart', LOB.x + px, GY_DRIVE, ST.drive[1] - 1.05, ry, { parent: gL, h: 1.85 });
     /* (build 21) the taxi under the porch, its nose to +x as it pulls in (the films show it: WORLD.taxi; hidden in play) */
     const taxiG = new THREE.Group(); taxiG.name = 'the taxi at the porch (the films\' own)'; taxiG.visible = false; gL.add(taxiG);
-    if (have('w55taxi')) place('streetTaxi', 'w55taxi', LOB.x + 0.5, GY_DRIVE, LOB.z + 8.2, Math.PI, { parent: taxiG, h: 1.762 });
+    /* (M7) the model at the group's own origin and the group placed, so the opening drives it in off the road (taxiAt) */
+    if (have('w55taxi')) place('streetTaxi', 'w55taxi', 0, 0, 0, Math.PI, { parent: taxiG, h: 1.762 });
+    const TAXI_REST = { x: LOB.x + 0.5, z: LOB.z + 8.2, y: GY_DRIVE };
+    taxiG.position.set(TAXI_REST.x, TAXI_REST.y, TAXI_REST.z);
+    /* where the taxi stands: x, z, its heading th (0 along +x, its nose), y its wheels' ground; null hides it */
+    function taxiAt(x, z, th, y) {
+      if (x == null) { taxiG.visible = false; return; }
+      taxiG.visible = true; taxiG.position.set(x, y != null ? y : GY_ROAD, z); taxiG.rotation.y = -(th || 0);
+    }
     /* motorbikes parked on the near pavement past the porch (e4c1's, declared: WORLD_REUSE) */
     if (have('e4moto')) for (const [px, ry, i] of [[-14.4, 0.42, 0], [-15.6, 0.36, 1], [-16.9, 0.48, 2], [16.2, -0.4, 3]]) place('streetMoto' + i, 'e4moto', LOB.x + px, GY_DRIVE, ST.drive[1] - 1.2, ry, { parent: gL, h: 1.05 });
     flush(gL);
+    /* ================================================================ (M7) THE TAXI'S BACK SEAT (the plan's 8, F0: "The back
+       seat of a taxi at night; the city's lights streaming over the window; Cheryl beside him, her phone's light on her
+       face"). It had never been built: build 40's opening began on the porch. A Bangkok taxi's cabin drawn here, DRIVEN ALONG
+       THE STREET'S NEAR LANE toward the hotel on the film's own clock (cabAt), so what streams past its windows is the street
+       itself: the shophouses beside her window, the lamps and the viaduct's piers ahead. Its frame: the car faces its own -z,
+       its right (+x) the driver's side as Thailand drives; its origin on the road. Its light (never a light: v15.1): a band of
+       the sodium lamps' warm light running back over its surfaces as each lamp passes overhead (its place along the road,
+       episode 4 chapter 1's way written again for a cabin that moves through a real street), and under it the city's glow on
+       what faces up or toward a window. Its front seats are episode 4 chapter 1's (declared: WORLD_REUSE); the rest drawn
+       here: the floor's mats, the roof's pale lining, the doors to the belt line with their armrests and handles, the
+       pillars, the rear bench and its headrests, the dashboard and its console, the wheel, the meter's red figures, the mirror
+       and a jasmine garland hanging from it (a Bangkok taxi's), the glass */
+    const CAB = { W: 0.75, FLOOR: 0.3, ROOF: 1.55, z: ST.road[0] + 2.3, eye: [0.36, 1.31, 0.6], her: [-0.37, 1.19, 0.62], drv: [0.37, 1.24, -0.56],
+                  inv: { value: new THREE.Matrix4() }, band: { value: -9 }, sweep: [], x: 0, th: 0 };
+    const cabG = new THREE.Group(); cabG.name = "the taxi's back seat (F0)"; cabG.visible = false; gL.add(cabG);
+    const cabBand = function (sh) {
+      sh.uniforms.uCabInv = CAB.inv; sh.uniforms.uBand = CAB.band;
+      sh.uniforms.uGlow = { value: (this.userData && this.userData.glow) || new THREE.Color(0, 0, 0) };
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform mat4 uCabInv;\nvarying float vCabZ;')
+        .replace('#include <project_vertex>', '#include <project_vertex>\nvCabZ = (uCabInv * modelMatrix * vec4(transformed, 1.0)).z;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vCabZ;\nuniform float uBand;\nuniform vec3 uGlow;')
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ vec3 nW = inverseTransformDirection(normal, viewMatrix); float sw = (vCabZ - uBand) / 0.55;\n'
+          + '  totalEmissiveRadiance *= exp(-sw * sw) * (0.15 + 0.85 * max(nW.y, 0.0) + 0.35 * abs(nW.z));\n'
+          + '  totalEmissiveRadiance += uGlow * (0.55 + 0.45 * abs(nW.z) + 0.6 * max(nW.y, 0.0)); }');
+    };
+    const cabM = (o, gl) => { const m = M(o); m.userData.glow = new THREE.Color(gl[0], gl[1], gl[2]); m.onBeforeCompile = cabBand; CAB.sweep.push(m); return m; };
+    const mCabSeat = cabM({ color: 0x2c2825, roughness: 0.93 }, [0.009, 0.008, 0.0075]), mCabPanel = cabM({ color: 0x2e2d30, roughness: 0.72 }, [0.009, 0.0085, 0.009]);
+    const mCabLiner = cabM({ color: 0x8c877e, roughness: 0.96 }, [0.022, 0.02, 0.019]), mCabDash = cabM({ color: 0x161618, roughness: 0.62 }, [0.006, 0.0055, 0.0055]);
+    const mCabMat = cabM({ color: 0x1c1b1c, roughness: 0.98 }, [0.005, 0.005, 0.005]), mCabChrome = M({ color: 0x9aa0a6, roughness: 0.28, metalness: 0.9 });
+    const mCabGlass = M({ color: 0x0a1016, roughness: 0.06, metalness: 0.2, transparent: true, opacity: 0.16, depthWrite: false });
+    { const W = CAB.W, FL = CAB.FLOOR, RF = CAB.ROOF;
+      const cm = (g, m, x, y, z, p = cabG) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); p.add(o); return o; };
+      /* the floor and its mats, the roof's lining */
+      rbox(mCabMat, 0, FL - 0.01, -0.35, 2 * W, 0.02, 3.3, 0.004);
+      for (const sx of [-1, 1]) rbox(mCabMat, sx * 0.37, FL + 0.006, 0.2, 0.52, 0.012, 0.5, 0.01);
+      rbox(mCabLiner, 0, RF + 0.012, -0.12, 2 * W + 0.04, 0.03, 2.5, 0.012);
+      for (const sx of [-1, 1]) {
+        rbox(mCabPanel, sx * (W + 0.02), FL + 0.34, -0.25, 0.06, 0.68, 2.72, 0.02);            // the doors below the windows
+        rbox(mCabPanel, sx * W, 0.99, -0.25, 0.09, 0.05, 2.72, 0.016);                          // the belt line's sill
+        rbox(mCabPanel, sx * (W + 0.01), 1.27, -0.12, 0.08, 0.56, 0.12, 0.02);                  // the B-pillar
+        rbox(mCabPanel, sx * (W + 0.01), 1.27, 0.95, 0.08, 0.56, 0.22, 0.02);                   // the C-pillar
+        rbox(mCabPanel, sx * (W - 0.05), 0.86, 0.42, 0.1, 0.05, 0.5, 0.02);                     // the rear arm rest
+        rbox(mCabPanel, sx * (W - 0.05), 0.86, -0.62, 0.1, 0.05, 0.45, 0.02);                   // the front arm rest
+        rbox(mCabChrome, sx * (W - 0.005), 0.97, 0.22, 0.012, 0.03, 0.12, 0.006);               // the rear door's handle
+        rbox(mCabChrome, sx * (W - 0.005), 0.97, -0.82, 0.012, 0.03, 0.12, 0.006);              // the front door's handle
+        rbox(mCabSeat, sx * 0.36, 1.37, 1.0, 0.25, 0.17, 0.1, 0.045);                           // the rear headrests
+        rbox(mCabChrome, sx * 0.36 - 0.06, 1.26, 1.0, 0.014, 0.08, 0.014, 0.004); rbox(mCabChrome, sx * 0.36 + 0.06, 1.26, 1.0, 0.014, 0.08, 0.014, 0.004); }
+      /* the rear bench, its cushion and back; the parcel shelf and the rear glass behind it */
+      rbox(mCabSeat, 0, 0.6, 0.62, 1.44, 0.18, 0.58, 0.05);
+      { const rb = cm(new THREE.BoxGeometry(1.44, 0.64, 0.15), mCabSeat, 0, 0.98, 0.95); rb.rotation.x = -0.18;
+        const roll = cm(new THREE.CylinderGeometry(0.075, 0.075, 1.44, 16), mCabSeat, 0, 1.29, 1.0); roll.rotation.z = Math.PI / 2; }
+      rbox(mCabPanel, 0, 1.2, 1.18, 2 * W, 0.04, 0.32, 0.01);
+      { const rg = cm(new THREE.PlaneGeometry(2 * W - 0.1, 0.42), mCabGlass, 0, 1.4, 1.27); rg.rotation.x = -0.9; }
+      /* the dashboard, its face and the console between the front seats */
+      rbox(mCabDash, 0, 0.98, -1.42, 2 * W, 0.1, 0.5, 0.03); rbox(mCabDash, 0, 0.77, -1.2, 2 * W, 0.36, 0.07, 0.02);
+      rbox(mCabDash, 0, 0.52, -0.74, 0.26, 0.42, 0.72, 0.03);
+      /* the meter on the dash's middle, its red figures toward the back */
+      rbox(mCabDash, -0.06, 1.07, -1.27, 0.2, 0.07, 0.11, 0.012);
+      { const cv = document.createElement('canvas'); cv.width = 128; cv.height = 48; const x = cv.getContext('2d');
+        x.fillStyle = '#0a0202'; x.fillRect(0, 0, 128, 48); x.fillStyle = '#ff3a22'; x.font = 'bold 34px monospace'; x.textAlign = 'right'; x.fillText('62.00', 122, 38);
+        const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; madeTex.push(t);
+        const mt = cm(new THREE.PlaneGeometry(0.17, 0.055), B({ map: t, toneMapped: false }), -0.06, 1.075, -1.213); mt.rotation.x = -0.15; }
+      /* the wheel on the driver's side */
+      { const wg = new THREE.Group(); wg.position.set(0.37, 0.95, -0.98); wg.rotation.x = -0.44; cabG.add(wg);
+        wg.add(new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.018, 8, 36), mCabDash));
+        const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.05, 14), mCabDash); hub.rotation.x = Math.PI / 2; wg.add(hub); }
+      /* the glass: the windscreen, the four side windows (faint: the street seen through them) */
+      { const ws = cm(new THREE.PlaneGeometry(2 * W, 0.7), mCabGlass, 0, 1.26, -1.47); ws.rotation.x = 0.86;
+        for (const sx of [-1, 1]) for (const [zc, wl] of [[0.4, 0.9], [-0.6, 0.86]]) { const g = cm(new THREE.PlaneGeometry(wl, 0.46), mCabGlass, sx * (W + 0.012), 1.24, zc); g.rotation.y = sx * Math.PI / 2; }
+        for (const sx of [-1, 1]) { const ap = cm(new THREE.BoxGeometry(0.07, 0.74, 0.07), mCabPanel, sx * (W - 0.03), 1.24, -1.46); ap.rotation.x = 0.86; } }
+      /* the mirror on its stem and the jasmine garland hanging from it: a loop of white buds, a red rose at its foot, two
+         ribbons (CAB.garland swings with the road) */
+      rbox(mCabDash, 0, 1.37, -1.3, 0.24, 0.07, 0.035, 0.015); rbox(mCabDash, 0, 1.46, -1.33, 0.02, 0.14, 0.02, 0.006);
+      { const gg = new THREE.Group(); gg.position.set(0, 1.335, -1.29); cabG.add(gg); CAB.garland = gg;
+        const bud = new THREE.SphereGeometry(0.0075, 8, 6), mBud = M({ color: 0xf2eee2, roughness: 0.6, emissive: 0x1a1a16 });
+        const N = 34, im = new THREE.InstancedMesh(bud, mBud, N), mm = new THREE.Matrix4();
+        for (let i = 0; i < N; i++) { const a = (i / (N - 1)) * Math.PI * 2, r = 0.032; const bx = Math.sin(a) * r, by = -0.06 + Math.cos(a) * 0.06;
+          mm.makeTranslation(bx, by, 0.004 * Math.sin(a * 3.0)); im.setMatrixAt(i, mm); }
+        im.instanceMatrix.needsUpdate = true; gg.add(im);
+        const rose = new THREE.Mesh(new THREE.SphereGeometry(0.014, 10, 8), M({ color: 0x8e1018, roughness: 0.7, emissive: 0x1a0204 })); rose.position.set(0, -0.128, 0); gg.add(rose);
+        for (const [rx, col] of [[-0.008, 0x2f8a3a], [0.008, 0xd8b24a]]) { const rbn = new THREE.Mesh(new THREE.PlaneGeometry(0.012, 0.09), M({ color: col, roughness: 0.6, side: THREE.DoubleSide }));
+          rbn.position.set(rx, -0.185, 0.002); gg.add(rbn); } }
+      /* her phone's light, spilling up from her lap (seen low in the frame; on her face it is her own lift: c_yfilm.js) */
+      glow(CAB.her[0], 0.93, 0.36, 0.55, 0x9cc4ff, 0.32, null, cabG);
+      flush(cabG);
+      /* its front seats: episode 4 chapter 1's, the passing light riding them too */
+      for (const sx of [-1, 1]) place('cabSeat' + (sx > 0 ? 'R' : 'L'), 'e4seat', sx * 0.37, FL, -0.52, 0, { parent: cabG, done: (m) => {
+        m.traverse(o => { if (o.isMesh && o.material) { o.material.userData.glow = new THREE.Color(0.0075, 0.0065, 0.0065); o.material.onBeforeCompile = cabBand; o.material.needsUpdate = true; CAB.sweep.push(o.material); } }); } });
+    }
+    /* THE CABIN AT ITS PLACE ON THE ROAD: x along the street, heading th (0: +x, toward the hotel); the lamps' band from the
+       nearest lamp on the near kerb (every 25 m from -187.5: the street lamps' own table), its light fading out before a
+       lamp is half the way to the next, so the band never jumps; a road's small bounce. null hides it */
+    const _cabV = new THREE.Vector3();
+    function cabAt(x, th, t) {
+      if (x == null) { cabG.visible = false; return; }
+      CAB.x = x; CAB.th = th || 0; cabG.visible = true;
+      const bob = t != null ? 0.006 * Math.sin(t * 8.6) + 0.004 * Math.sin(t * 13.3 + 1.1) : 0;
+      cabG.position.set(x, GY_ROAD + bob, CAB.z); cabG.rotation.set(t != null ? 0.0025 * Math.sin(t * 5.1) : 0, -Math.PI / 2 - CAB.th, 0);
+      cabG.updateMatrixWorld(true); CAB.inv.value.copy(cabG.matrixWorld).invert();
+      const xl = LOB.x - 187.5 + 25 * Math.round((x - (LOB.x - 187.5)) / 25), d = xl - x;
+      CAB.band.value = -d * 0.12; const k = 0.42 * Math.exp(-(d / 7) * (d / 7));
+      for (const m of CAB.sweep) m.emissive.setRGB(1.0 * k, 0.62 * k, 0.3 * k);
+      if (CAB.garland && t != null) CAB.garland.rotation.set(0.12 * Math.sin(t * 1.7) + 0.05 * Math.sin(t * 3.1), 0, 0.06 * Math.sin(t * 1.3));
+    }
+    /* a point of the cabin's own frame, in the world (the film's eye and look, the places of the people in it) */
+    function cabWorld(p, out) { cabG.updateMatrixWorld(true); return (out || _cabV).set(p[0], p[1], p[2]).applyMatrix4(cabG.matrixWorld); }
     /* THE TRAIN: four cars on the viaduct's near track, built along -x from its head; each a dark grey body, its two sides
        drawn here (wTrainSide: the lit windows and doors, a stripe, nearly empty); moved as one group (skyTrainAt) */
     { const tg = new THREE.Group(); tg.name = 'the train on the street\'s viaduct'; gL.add(tg);
@@ -5541,7 +5715,7 @@
       liftCall(9, false); liftCall(12, false);
       lampsAll(9, 1); lampsAll(12, 1);
       for (const n of Object.keys(ROOMS)) { curtainsAt(n, 0); mirrorPose(n, 'hang'); mirrorAt(n, 0); }
-      liftNum('9');
+      liftNum('9'); bkScreen(0);
       for (const k of Object.keys(lookOver)) delete lookOver[k];
       worldLook('ROOM');
     }
@@ -5596,7 +5770,8 @@
     /* (build 7) his backpack on 914's rack, from the moment he puts it down (the play derives it from its ledger every frame) */
     function bagOn(on) { const g = ROOMS.r914 && ROOMS.r914.bagG; if (g && g.visible !== !!on) g.visible = !!on; }
     const WORLD = { things, look: worldLook, light: worldLight, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, liftCall, liftNum, lampK, lampsAll,
-                    curtainsAt, mirrorAt, mirrorPose, mirrorFx, FLOORS, ROOMS, bagOn, taxi: taxiG,
+                    curtainsAt, mirrorAt, mirrorPose, mirrorFx, FLOORS, ROOMS, bagOn, taxi: taxiG, bkScreen, taxiAt, cabAt, cabWorld, CAB, TAXI_REST,
+                    skyTrain: (x) => { SKYTRAIN.auto = x == null; if (x != null) skyTrainAt(x); },
                     place: { FL9, FL12, LOB, COR, BAYS, CAR, RIN, LB, DESK, BR, ST, B914, B916, ZSHARE, doorZ },
                     state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), pocket: pocketW,
                                     doors: { '914': FLOORS[9].doors['914'].k, '916': FLOORS[9].doors['916'].k },
@@ -7448,7 +7623,10 @@
       /* THE NIGHT CLERK (CP3.4): a body the game has, in the hotel's uniform (people/clerk.sh); his file's own takes (Idle_3,
          seiza, prostrate, offer, sway: Meshy's, on his rig), standing behind the desk in his rest and speaking in it (no
          talking gesture: P.stillTalk); his near body at every distance (`skins` empty: the desk's shot is 1.75 m) */
-      clerk: { rest: 'Idle_3', walk: 'Idle_3', talk: 'Idle_3' }
+      clerk: { rest: 'Idle_3', walk: 'Idle_3', talk: 'Idle_3' },
+      /* THE TAXI'S DRIVER (M7, the opening's back seat): e4devh's near body as it is (WORLD_REUSE), his file's own Idle_3,
+         seated by the cabin's own place (c_yfilm.js seatF); seen only from behind */
+      driver: { rest: 'Idle_3', walk: 'Idle_3', talk: 'Idle_3' }
     };
     function castOne(name, key, st) {
       const S0 = st || { x: 0, z: 0, ry: 0 }, T = TAKES[name];
@@ -7464,6 +7642,7 @@
     }
     cast.cheryl = castOne('cheryl', 'p55cheryl', at0('hers', 'cheryl'));
     cast.clerk = castOne('clerk', 'p55clerk', null);
+    cast.driver = castOne('driver', 'e4devh', null);
 
     /* ================================================================ THE WORLD'S PHASES (the hooks: c_play.js book() and
        applyPhase() call worldPhase, d_play.js's frame calls worldFrame, its reset worldReset). Each person at the station of
@@ -8188,6 +8367,29 @@
       if (P.acts && P.acts[T]) pose(P, T, t, true);
     }
     function hideF(P) { if (P) { P.hidden = true; P.group.visible = false; } }
+    /* (M7) A PERSON SEATED IN THE TAXI'S CABIN (the opening's back seat): their own rest take, stood where the cabin's frame
+       puts them (`pl`, the cabin's own [x, head's height, z]) and lowered until their head bone is at the height the cabin
+       gives: a seated body from a standing take, everything below the seat's back and the door's belt line inside the car's
+       own seat and floor and never in a shot; facing the car's way; `look` a world point their head turns to (lookNow) */
+    const _seV = new THREE.Vector3();
+    function seatF(P, pl, t, look) {
+      if (!P) return;
+      const w = WORLD.cabWorld([pl[0], 0, pl[2]]), wx = w.x, wz = w.z, ry = Math.PI / 2 - WORLD.CAB.th;
+      P.hidden = false; put(P, wx, wz, ry, 0); if (P.ready) P.group.visible = true;
+      const T0 = (P.rest && P.rest.take) || 'Idle_3'; if (P.acts && P.acts[T0]) pose(P, T0, t, true);
+      if (P.ready && P.head) { P.group.updateWorldMatrix(true, true); P.head.getWorldPosition(_seV);
+        const hy = WORLD.cabWorld(pl).y; P.group.position.y += hy - _seV.y; P.group.updateWorldMatrix(true, true); }
+      if (look) lookNow(P, look, 1, 0.75, 0);
+    }
+    /* (M7) a cool light laid on a person's own paint by k (her phone's light on her face in the dark of the cab: painted, never
+       a light, v15.1); 0 gives each material back its own emissive */
+    const _gpc = new THREE.Color();
+    function glowP(P, hex, k) {
+      if (!P || !P.group) return;
+      P.group.traverse(o => { if (!o.isMesh || !o.material) return; for (const m of (Array.isArray(o.material) ? o.material : [o.material])) {
+        if (!m.emissive) continue; if (!m.userData.em0) m.userData.em0 = m.emissive.clone();
+        m.emissive.copy(m.userData.em0); if (k > 0) m.emissive.add(_gpc.setHex(hex).multiplyScalar(k)); } });
+    }
     /* his hands are never drawn in a film (every shot is his eyes, and no hand of his is shown: R17): the hands' own scene
        hidden on every frame of a film (the engine shows it again after one) */
     function noHands() { const A = F1.api; if (A && A.handsRoot) A.handsRoot.visible = false; }
@@ -8314,9 +8516,36 @@
        the carpet; their two doors; his door opening; play begins in his room, on its light */
     function picOpen(T) {
       const dz = FL9.z + doorZ(B914), dz6 = FL9.z + doorZ(B916);
+      /* (M7) THE BACK SEAT (the plan's 8, F0; b_world.js cabAt): the taxi along the street's near lane at 6.5 m/s, reaching the
+         porch's mouth as their talk ends (T.porch); his eyes in the cab's frame (CW: a point of the cab's, where the cab is
+         now). First through the windscreen past the driver's shoulder, the garland swinging and the lamps coming; then turned
+         to her, her face lit by her phone, the shophouses streaming past her window; she lifts her eyes to him for her answer
+         about the carpet. THEN THE PORCH from across the road, under the viaduct: the taxi turning in off the road (taxiAt),
+         a lit, nearly empty train sliding over the top of the picture (skyTrain), "Hotel, khrap." as it stops */
+      const CAB = WORLD.CAB, PL = WORLD.place, CV = 6.5, CX1 = LOB.x - 24;
+      const cabX = (t) => CX1 - CV * (T.porch - Math.min(t, T.porch));
+      const CW = (p) => () => { const v = WORLD.cabWorld(p); return [v.x, v.y, v.z]; };
+      const EYEC = CW(CAB.eye), AHEAD = CW([-0.1, 1.08, -2.9]), AT_HER = CW([-0.38, 1.15, 0.3]);
+      /* the taxi off the road and into the porch: a curve from the lane to its rest, at the cab's speed slowing to a stop */
+      const TR = WORLD.TAXI_REST, P0 = [CX1, CAB.z], P1 = [LOB.x - 12, CAB.z], P2 = [LOB.x - 7.5, TR.z], P3 = [TR.x, TR.z], TD = 5.0;
+      const bz = (u, a, b, c, d) => (1 - u) * (1 - u) * (1 - u) * a + 3 * (1 - u) * (1 - u) * u * b + 3 * (1 - u) * u * u * c + u * u * u * d;
+      const bzd = (u, a, b, c, d) => 3 * (1 - u) * (1 - u) * (b - a) + 6 * (1 - u) * u * (c - b) + 3 * u * u * (d - c);
+      const TL = 27.5, v0n = CV * TD / TL;
+      const taxiU = (t) => { const u = c01((t - T.porch) / TD); return Math.min(1, -2 * u * u * u + 3 * u * u + v0n * (u * u * u - 2 * u * u + u)); };
+      const taxiPos = (t) => { const u = taxiU(t), x = bz(u, P0[0], P1[0], P2[0], P3[0]), z = bz(u, P0[1], P1[1], P2[1], P3[1]);
+        const dx = bzd(Math.min(u, 0.995), P0[0], P1[0], P2[0], P3[0]), dzz = bzd(Math.min(u, 0.995), P0[1], P1[1], P2[1], P3[1]);
+        const y = GY_ROAD + (GY_DRIVE - GY_ROAD) * smo(c01((PL.ST.road[0] + 0.4 - z) / 0.8));
+        return { x, z, y, th: Math.atan2(dzz, dx) }; };
+      const PE = [LOB.x + 10.5, 1.45, PL.ST.road[1] + 2.4], PA = [LOB.x - 0.5, 5.5, PL.ST.porch + 6.0];
+      const AT_TAXI = () => { const q = taxiPos(F1.t != null ? F1.t : T.porch); return [q.x, 5.5, q.z]; };
       const keys = [
-        key0(0, 'porch', FP.porch, { fp: 60, fd: 48 }),
-        keyAt(T.desk - 0.01, 'porch', [FP.porch.eye[0] - 3.0, FP.porch.eye[1], FP.porch.eye[2] - 2.0], FP.porch.at, { fp: 56, fd: 46 }),
+        keyAt(0, 'cab', EYEC, AHEAD, { fp: 62, fd: 54 }),
+        keyAt(T.ch55o1 - 0.9, 'cab', EYEC, AHEAD, { fp: 62, fd: 54 }),
+        keyAt(T.ch55o1 + 0.1, 'cab', EYEC, AT_HER, { fp: 46, fd: 38 }),
+        keyAt(T.porch - 0.01, 'cab', EYEC, AT_HER, { fp: 44, fd: 36 }),
+        keyAt(T.porch, 'porch', PE, AT_TAXI, { cut: true, fp: 66, fd: 58 }),
+        keyAt(T.porch + 3.4, 'porch', [PE[0] - 0.4, PE[1], PE[2] - 0.2], PA, { fp: 64, fd: 56 }),
+        keyAt(T.desk - 0.01, 'porch', [PE[0] - 0.7, PE[1], PE[2] - 0.4], PA, { fp: 62, fd: 54 }),
         key0(T.desk, 'desk', FP.desk, { fp: 58, fd: 48 }),
         keyAt(T.lift - 0.01, 'desk', [FP.desk.eye[0] - 0.4, FP.desk.eye[1], FP.desk.eye[2] - 0.3], FP.desk.at, { fp: 56, fd: 46 }),
         key0(T.lift, 'liftUp', FP.liftUp, { fp: 70, fd: 60 }),
@@ -8328,11 +8557,27 @@
         keyAt(T.mine, 'mine', [FL9.x + 0.3, EYE, dz], [FL9.x + 4.0, 1.3, dz], { cut: true, fp: 66, fd: 56 }),
         keyAt(T.end, 'mine', [WORLD_AT.spawn.x, EYE, WORLD_AT.spawn.z], [R9.X(RIN.D), 1.2, WORLD_AT.spawn.z], { fp: 72, fd: 72 })
       ];
-      return stubFilm('open', keys, [[0, 'STREET'], [T.desk, 'LOBBY'], [T.lift, 'HALL'], [T.mine, 'ROOM']], (t) => {
+      return stubFilm('open', keys, [[0, 'TAXI'], [T.porch, 'STREET'], [T.desk, 'LOBBY'], [T.lift, 'HALL'], [T.mine, 'ROOM']], (t) => {
+        F1.t = t;
+        /* the cab and the two in it, until the porch */
+        if (t < T.porch) {
+          WORLD.cabAt(cabX(t), 0, t); WORLD.taxiAt(null); WORLD.skyTrain(-400);
+          const v = WORLD.cabWorld(CAB.eye), eyeW = [v.x, v.y, v.z], ph = WORLD.cabWorld([CAB.her[0] + 0.02, 0.8, 0.26]), phW = [ph.x, ph.y, ph.z];
+          /* her eyes on her phone; lifted to him for her answer about the carpet, and down again */
+          const up = Number.isFinite(T.ch55o2) ? smo(c01((t - T.ch55o2 + 0.3) / 0.45)) * (1 - smo(c01((t - T.ch55o2 - 1.6) / 0.6))) : 0;
+          seatF(cast.cheryl, CAB.her, t, [phW[0] + (eyeW[0] - phW[0]) * up, phW[1] + (eyeW[1] - phW[1]) * up, phW[2] + (eyeW[2] - phW[2]) * up]);
+          glowP(cast.cheryl, 0x1c3048, 1 - 0.35 * up);
+          const ah = WORLD.cabWorld([CAB.drv[0], 1.2, -6.0]); seatF(cast.driver, CAB.drv, t, [ah.x, ah.y, ah.z]);
+        } else {
+          WORLD.cabAt(null); glowP(cast.cheryl, 0, 0); hideF(cast.driver);
+          if (t < T.desk) { const q = taxiPos(t); WORLD.taxiAt(q.x, q.z, q.th, q.y); WORLD.skyTrain(LOB.x - 40 + 16 * (t - T.porch)); }
+          else { WORLD.taxiAt(null); WORLD.skyTrain(null); }
+        }
         /* the night clerk behind his desk while they are at it */
         if (t >= T.desk && t < T.lift) clerkAt(t); else hideF(cast.clerk);
         /* Cheryl beside him all the way, until her door shuts */
-        if (t < T.desk) hideF(cast.cheryl);
+        if (t < T.porch) { /* (in the cab, above) */ }
+        else if (t < T.desk) hideF(cast.cheryl);
         else if (t < T.lift) herAt(HER_DESK.x, HER_DESK.z, -Math.PI / 2, t);
         else if (t < T.hall) hideF(cast.cheryl);
         else if (t < T.mine - 0.6) herAt(FL9.x - 0.35, Math.max(dz6, FL9.z + 1.0 - (t - T.hall) * 1.3), Math.PI, t);
@@ -8340,7 +8585,7 @@
         WORLD.liftNum(t < T.lift + 0.8 ? '5' : t < T.lift + 1.6 ? '7' : '9', t < T.lift + 2.4 ? 1 : 0);
         WORLD.liftDoors(9, t < T.hall ? 0 : 1);
         WORLD.doorOpen(9, 914, t < T.mine ? 0 : smo(c01((t - T.mine) / 1.4)));
-      });
+      }, null, () => { WORLD.cabAt(null); WORLD.taxiAt(null); WORLD.skyTrain(null); glowP(cast.cheryl, 0, 0); hideF(cast.driver); });
     }
 
     /* ================================================================ F1 · THE KNOCK (the plan's 8; its clock KN55): his door
@@ -8591,11 +8836,17 @@
       /* the lobby, then after: 1203 (A, B, C: in C she is asleep in its armchair, every lamp on), D the breakfast room */
       keys.push(keyAt(T.lobby, 'lobby', FP.desk.eye, FP.desk.at, { cut: true, fp: 60, fd: 50 }),
                 keyAt(T.after - 0.01, 'lobby', [FP.desk.eye[0] - 0.2, EYE, FP.desk.eye[2] - 0.1], FP.desk.at, { fp: 58, fd: 48 }));
-      /* D: seated at his table by the window, laid for one (b_world.js's breakfast room), the chair across from him empty and the
-         morning behind it; his phone face up by his plate as her message comes */
-      if (k === 'D') { const tx = BR.x0 + 7.2, tz = BR.z0 + 2.6;
-        keys.push(keyAt(T.after, 'after', [tx - 0.62, 1.16, tz + 0.05], [tx + 1.6, 0.86, tz - 0.05], { cut: true, fp: 64, fd: 54 }),
-                  keyAt(T.end, 'after', [tx - 0.56, 1.15, tz + 0.04], [tx + 1.6, 0.84, tz - 0.05], { fp: 60, fd: 50 })); }
+      /* D: seated at his table by the coffee shop's window, laid for one (b_world.js's breakfast room). (M7) The shot opens
+         on his phone face up beyond his plate, dark; it lights as her message comes (bkScreen, in the frame below) and the
+         lens stays on it while her words are read, then lifts to the chair across from him, empty, and the street through
+         the window behind it: the street the night began on, in the morning (build 40 looked past an empty chair at a bare
+         grey sky) */
+      if (k === 'D') { const [tx, tz] = BKT, E0 = [tx, 1.16, tz - 0.6], PH = [tx - 0.07, 0.76, tz + 0.06], OUTV = [tx, 1.02, tz + 3.0];
+        const tMsg = Number.isFinite(T.ch55d6) ? T.ch55d6 : T.after + 1.4, tUp = Math.min(T.end - 2.0, tMsg + 1.9);
+        keys.push(keyAt(T.after, 'after', E0, PH, { cut: true, fp: 50, fd: 42 }),
+                  keyAt(tUp, 'after', E0, PH, { fp: 48, fd: 40 }),
+                  keyAt(tUp + 1.6, 'after', [tx, 1.17, tz - 0.64], OUTV, { fp: 62, fd: 52 }),
+                  keyAt(T.end, 'after', [tx, 1.17, tz - 0.58], OUTV, { fp: 58, fd: 48 })); }
       else if (k === 'C') { const C = R12.chairAt;
         keys.push(keyAt(T.after, 'after', [R12.X(3.2), EYE, R12.Z(1.6)], [C[0], 0.8, C[2]], { cut: true, fp: 58, fd: 48 }),
                   keyAt(T.end, 'after', [R12.X(3.35), EYE, R12.Z(1.65)], [C[0], 0.78, C[2]], { fp: 54, fd: 44 })); }
@@ -8604,6 +8855,8 @@
       const looks = [[0, 'LAMPS'], [T.lobby, 'LOBBY'], [T.after, k === 'D' ? 'MORNING' : 'HALL12']];
       return stubFilm('end' + k, keys, looks, (t) => {
         FT55 = t;
+        /* (D: his phone's screen lights a quarter of a second before her words are read) */
+        if (k === 'D') WORLD.bkScreen(t >= T.after && Number.isFinite(T.ch55d6) ? smo(c01((t - T.ch55d6 + 0.25) / 0.2)) : 0);
         if (t < T.lobby) {
           /* her room's door: shut but for her going (A, D) and their leaving (B: open from when they reach it) */
           const dk = door0 >= 0 ? smo(c01((t - door0) / 0.7)) * (1 - smo(c01((t - door1) / 1.0))) : 0;
@@ -9116,7 +9369,9 @@
   /* F0 · ARRIVAL (the plan's 8): the taxi's talk, the porch, the desk, the lift, the corridor and its carpet, their two
      doors; his door opening; play begins in his room, on its light */
   const OP55 = (() => {
-    const T = tl(1.2, [['zv55o1', 0.8], ['ch55o1', 0.4], ['zv55o2', 0.3], ['ch55o2', 0.8], ['dr55o1', 0.8], ['@desk'], [0.6], ['ck55o1', 0.4], ['ch55o3', 0.3],
+    /* (M7) the back seat's talk, then THE PORCH (@porch): the taxi turning in off the road and stopping, "Hotel, khrap." as it
+       stops, then the desk */
+    const T = tl(1.2, [['zv55o1', 0.8], ['ch55o1', 0.4], ['zv55o2', 0.3], ['ch55o2', 0.6], ['@porch'], [3.6], ['dr55o1', 0.9], ['@desk'], [0.6], ['ck55o1', 0.4], ['ch55o3', 0.3],
                        ['zv55o3', 0.3], ['ch55o4', 0.4], ['ck55o2', 0.8], ['@lift'], [3.0], ['@hall'], [1.2], ['ch55o5', 1.0], ['@doors'], [0.6], ['ch55o6', 0.3],
                        ['zv55o4', 1.0], ['@mine'], [0.6], ['zv55o5', 1.0], ['@stop']]);
     T.end = T.stop + 0.6;
@@ -9124,6 +9379,7 @@
   })();
   function intro(c, s, api) {
     const { tr, step, fade, rawK, stage } = api, T = OP55, F = stage.films.films.open(T);
+    stage.films.OP = T;                                                 // (its clock, for the probes that photograph it: e5c5open.mjs)
     step(0, () => F.begin(api, s));
     tr(0, T.end, (k, t) => F.frame(t), rawK);
     fade(0.4, 2.2, 1, 0);                                               // (black, the city under it, then the picture)

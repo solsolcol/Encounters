@@ -7,7 +7,9 @@
   /* F0 · ARRIVAL (the plan's 8): the taxi's talk, the porch, the desk, the lift, the corridor and its carpet, their two
      doors; his door opening; play begins in his room, on its light */
   const OP55 = (() => {
-    const T = tl(1.2, [['zv55o1', 0.8], ['ch55o1', 0.4], ['zv55o2', 0.3], ['ch55o2', 0.8], ['dr55o1', 0.8], ['@desk'], [0.6], ['ck55o1', 0.4], ['ch55o3', 0.3],
+    /* (M7) the back seat's talk, then THE PORCH (@porch): the taxi turning in off the road and stopping, "Hotel, khrap." as it
+       stops, then the desk */
+    const T = tl(1.2, [['zv55o1', 0.8], ['ch55o1', 0.4], ['zv55o2', 0.3], ['ch55o2', 0.6], ['@porch'], [3.6], ['dr55o1', 0.9], ['@desk'], [0.6], ['ck55o1', 0.4], ['ch55o3', 0.3],
                        ['zv55o3', 0.3], ['ch55o4', 0.4], ['ck55o2', 0.8], ['@lift'], [3.0], ['@hall'], [1.2], ['ch55o5', 1.0], ['@doors'], [0.6], ['ch55o6', 0.3],
                        ['zv55o4', 1.0], ['@mine'], [0.6], ['zv55o5', 1.0], ['@stop']]);
     T.end = T.stop + 0.6;
@@ -15,6 +17,7 @@
   })();
   function intro(c, s, api) {
     const { tr, step, fade, rawK, stage } = api, T = OP55, F = stage.films.films.open(T);
+    stage.films.OP = T;                                                 // (its clock, for the probes that photograph it: e5c5open.mjs)
     step(0, () => F.begin(api, s));
     tr(0, T.end, (k, t) => F.frame(t), rawK);
     fade(0.4, 2.2, 1, 0);                                               // (black, the city under it, then the picture)

@@ -28,7 +28,10 @@
       /* THE NIGHT CLERK (CP3.4): a body the game has, in the hotel's uniform (people/clerk.sh); his file's own takes (Idle_3,
          seiza, prostrate, offer, sway: Meshy's, on his rig), standing behind the desk in his rest and speaking in it (no
          talking gesture: P.stillTalk); his near body at every distance (`skins` empty: the desk's shot is 1.75 m) */
-      clerk: { rest: 'Idle_3', walk: 'Idle_3', talk: 'Idle_3' }
+      clerk: { rest: 'Idle_3', walk: 'Idle_3', talk: 'Idle_3' },
+      /* THE TAXI'S DRIVER (M7, the opening's back seat): e4devh's near body as it is (WORLD_REUSE), his file's own Idle_3,
+         seated by the cabin's own place (c_yfilm.js seatF); seen only from behind */
+      driver: { rest: 'Idle_3', walk: 'Idle_3', talk: 'Idle_3' }
     };
     function castOne(name, key, st) {
       const S0 = st || { x: 0, z: 0, ry: 0 }, T = TAKES[name];
@@ -44,6 +47,7 @@
     }
     cast.cheryl = castOne('cheryl', 'p55cheryl', at0('hers', 'cheryl'));
     cast.clerk = castOne('clerk', 'p55clerk', null);
+    cast.driver = castOne('driver', 'e4devh', null);
 
     /* ================================================================ THE WORLD'S PHASES (the hooks: c_play.js book() and
        applyPhase() call worldPhase, d_play.js's frame calls worldFrame, its reset worldReset). Each person at the station of
