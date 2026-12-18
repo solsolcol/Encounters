@@ -1,0 +1,517 @@
+{
+ "_motions": {
+  "c55asleep": {
+   "credits": 10,
+   "duration": 6.0,
+   "expires_at": 1797814202190,
+   "prompt": "A young woman asleep sitting in an armchair: her head resting tilted against the chair's side wing, her body slightly curled toward that side, both hands resting flat on her thighs with the palms down and the fingers straight, slow sleeping breaths, otherwise very still.",
+   "size": 17117580,
+   "task": "01a286a0-0796-70b1-8110-143fc9ff09af"
+  },
+  "c55cry": {
+   "credits": 10,
+   "duration": 6.0,
+   "expires_at": 1797814187257,
+   "prompt": "A young woman sitting on the front edge of an armchair crying quietly: head bowed, shoulders shaking with small sobs, both hands resting flat on her thighs with the palms down and the fingers straight, never touching her face.",
+   "size": 17115724,
+   "task": "01a286a0-0787-7410-a4b5-48cdf749e432"
+  },
+  "c55doze": {
+   "credits": 10,
+   "duration": 6.0,
+   "expires_at": 1797845318001,
+   "prompt": "A young woman asleep sitting deep in an armchair: her back against the chair back, her thighs resting flat on the seat cushion, knees bent, both feet flat on the floor, her head tilted and resting against the chair's side wing, both hands resting flat on her thighs with the palms down and the fingers straight, slow sleeping breaths, otherwise very still.",
+   "size": 17113100,
+   "task": "01a2887a-ff59-72d6-86a2-763ee53d1ce4"
+  },
+  "c55sit": {
+   "credits": 10,
+   "duration": 6.0,
+   "expires_at": 1797845318843,
+   "prompt": "A young woman sitting upright in the back seat of a car: her back against the seat back, her thighs resting on the seat cushion, knees bent at ninety degrees, both feet flat on the floor, both hands resting flat on her thighs with the palms down and the fingers straight, her head a little bowed as if reading, small breathing movements, otherwise still.",
+   "size": 17113004,
+   "task": "01a2887a-ff74-77be-8df2-b231e0fe229c"
+  },
+  "c55sleep": {
+   "credits": 10,
+   "duration": 6.0,
+   "expires_at": 1797848835601,
+   "prompt": "A young woman fast asleep sitting deep in an armchair: back against the chair back, thighs on the seat cushion, knees together and bent, both feet flat on the floor, arms folded loosely across her chest with each hand tucked under the opposite upper arm, her head fallen to her right and resting against the chair's side wing, slow sleeping breaths, otherwise completely still.",
+   "size": 17117900,
+   "task": "01a288b0-5990-745b-8c48-f01663f5e7b9"
+  },
+  "c55tremble": {
+   "credits": 10,
+   "duration": 5.0,
+   "expires_at": 1797814219476,
+   "prompt": "A frightened young woman standing still in a corridor, her arms held close to her sides, trembling, her shoulders raised, glancing quickly behind her once and back, shifting her weight from foot to foot.",
+   "size": 17073324,
+   "task": "01a286a0-0784-75f0-89fe-b738ff173c75"
+  }
+ },
+ "f55bed": {
+  "credits": 40,
+  "expires_at": 1797814737509,
+  "image": "masters/v33.0/src/props/refs/bed-a1.png",
+  "image_to_3d": "01a286a5-b01a-74f7-b374-81c3c273c0e6",
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 60000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 49012164
+  }
+ },
+ "f55cart": {
+  "credits": 40,
+  "expires_at": 1797818966503,
+  "image": "masters/v33.0/src/props/refs/cart-a1.png",
+  "image_to_3d": "01a286e5-2254-70e6-9cc1-093e4b8d7867",
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 40000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 44603732
+  }
+ },
+ "f55case": {
+  "credits": 40,
+  "expires_at": 1797814681152,
+  "image": "masters/v33.0/src/props/refs/case-a1.png",
+  "image_to_3d": "01a286a5-c9cf-7248-b063-99df73d1b4ac",
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 20000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 43424564
+  }
+ },
+ "f55chair": {
+  "credits": 40,
+  "expires_at": 1797814772755,
+  "image": "masters/v33.0/src/props/refs/chair-a1.png",
+  "image_to_3d": "01a286a5-bb03-74a8-a4c4-1c4f2ff39bf6",
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 40000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 82820840
+  }
+ },
+ "f55foodcart": {
+  "credits": 40,
+  "expires_at": 1797820169331,
+  "image": "masters/v33.0/src/props/refs/foodcart-a1.png",
+  "image_to_3d": "01a286f8-def1-72cb-b034-0e1eef0e69c2",
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 40000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 68066536
+  }
+ },
+ "f55kettle": {
+  "credits": 40,
+  "expires_at": 1797814722255,
+  "image": "masters/v33.0/src/props/refs/kettle-a1.png",
+  "image_to_3d": "01a286a5-fb66-71d1-969e-93fb6bf187a7",
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 10000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 21210192
+  }
+ },
+ "f55mbag": {
+  "credits": 40,
+  "expires_at": 1797814691095,
+  "image": "masters/v33.0/src/props/refs/mbag-a1.png",
+  "image_to_3d": "01a286a5-ed44-70ea-9959-a6a7d62c4a7e",
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 10000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 78796312
+  }
+ },
+ "f55pack": {
+  "credits": 40,
+  "expires_at": 1797814709801,
+  "image": "masters/v33.0/src/props/refs/pack-a1.png",
+  "image_to_3d": "01a286a5-d5c8-7254-90f7-f1405a84d6a9",
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 20000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 61576376
+  }
+ },
+ "f55palm": {
+  "credits": 40,
+  "expires_at": 1797818868854,
+  "image": "masters/v33.0/src/props/refs/palm-a1.png",
+  "image_to_3d": "01a286e5-2ed7-7670-bd04-bd846cdffc9d",
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 50000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 59024492
+  }
+ },
+ "f55slip": {
+  "credits": 40,
+  "expires_at": 1797814710040,
+  "image": "masters/v33.0/src/props/refs/slippers-a1.png",
+  "image_to_3d": "01a286a5-e25f-72ec-a374-eebb04e92c55",
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 12000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 44186244
+  }
+ },
+ "f55sofa": {
+  "credits": 40,
+  "expires_at": 1797820115752,
+  "image": "masters/v33.0/src/props/refs/sofa-a1.png",
+  "image_to_3d": "01a286f8-ec63-7584-b729-1672163716a5",
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 40000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 56194488
+  }
+ },
+ "f55taxi": {
+  "credits": 40,
+  "expires_at": 1797820105889,
+  "image": "masters/v33.0/src/props/refs/taxi-a1.png",
+  "image_to_3d": "01a286f8-d3d2-7544-98f0-f31c451c384b",
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 60000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 50915584
+  }
+ },
+ "p55cheryl": {
+  "credits": 40,
+  "expires_at": 1797802479583,
+  "image": "masters/v33.0/src/people/refs/cheryl-a2w.png",
+  "image_to_3d": "01a285ec-20d0-740f-bc91-3dfc4cf4f9b7",
+  "remesh": {
+   "40000": "01a28611-bbc6-76a9-8012-b6220833c85d"
+  },
+  "rig": "01a285ef-4136-768c-95d4-3caebc7164b3",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.62,
+   "include_fingers": false,
+   "input_task_id": "01a285ec-20d0-740f-bc91-3dfc4cf4f9b7",
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 75306628,
+   "walk": 75286824
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": true,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 300000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 68702016,
+   "pre": 30445836
+  },
+  "takes": {
+   "asleep": {
+    "credits": 3,
+    "motion": "01a286a0-0796-70b1-8110-143fc9ff09af",
+    "size": 75498620,
+    "task": "01a286a0-fd9e-72c4-832a-7abbdae1cbd6"
+   },
+   "cry": {
+    "credits": 3,
+    "motion": "01a286a0-0787-7410-a4b5-48cdf749e432",
+    "size": 75498616,
+    "task": "01a286a0-fdac-7262-8a95-016f0eb8015d"
+   },
+   "doze": {
+    "credits": 3,
+    "motion": "01a2887a-ff59-72d6-86a2-763ee53d1ce4",
+    "size": 75498644,
+    "task": "01a2887b-7cee-7136-9ac5-08bc1271d56a"
+   },
+   "phone": {
+    "actions": [
+     312
+    ],
+    "credits": 3,
+    "size": 75387772,
+    "task": "01a2860a-4bdd-731e-aeba-f2e871fa6a5f"
+   },
+   "react": {
+    "actions": [
+     543,
+     562,
+     519,
+     367,
+     344,
+     31
+    ],
+    "credits": 18,
+    "size": 75733020,
+    "task": "01a28600-72b8-7560-a0cd-5f84cca91d36"
+   },
+   "sit": {
+    "actions": [
+     32,
+     363
+    ],
+    "credits": 6,
+    "size": 75270380,
+    "task": "01a28607-7603-722d-94bd-448bade67a1c"
+   },
+   "sitcab": {
+    "credits": 3,
+    "motion": "01a2887a-ff74-77be-8df2-b231e0fe229c",
+    "size": 75498620,
+    "task": "01a2887b-7da6-7617-92ce-9aaa0296d775"
+   },
+   "sleep": {
+    "credits": 3,
+    "motion": "01a288b0-5990-745b-8c48-f01663f5e7b9",
+    "size": 75498620,
+    "task": "01a288b1-4db8-77b0-8efb-cf232677336e"
+   },
+   "stand": {
+    "actions": [
+     0,
+     11,
+     12,
+     243,
+     249
+    ],
+    "task": "01a285f3-405b-741b-8905-700e0d0ac9b3"
+   },
+   "talk": {
+    "actions": [
+     47,
+     313,
+     309
+    ],
+    "credits": 9,
+    "size": 75335956,
+    "task": "01a285fd-27f5-7077-9509-4802d75f5195"
+   },
+   "tremble": {
+    "credits": 3,
+    "motion": "01a286a0-0784-75f0-89fe-b738ff173c75",
+    "size": 75469720,
+    "task": "01a286a0-fc95-754b-8da7-1cfb408209cf"
+   },
+   "walk": {
+    "actions": [
+     1,
+     115,
+     30
+    ],
+    "credits": 9,
+    "size": 75229560,
+    "task": "01a285f0-e292-7751-9f33-ad682b59f5a6"
+   }
+  }
+ }
+}
