@@ -1,0 +1,54 @@
+started animation p55cheryl walk 01a285f0-e292-7751-9f33-ad682b59f5a6
+  anim p55cheryl walk IN_PROGRESS 0%
+  anim p55cheryl walk IN_PROGRESS 1%
+  anim p55cheryl walk IN_PROGRESS 82%
+  anim p55cheryl walk IN_PROGRESS 85%
+  anim p55cheryl walk IN_PROGRESS 89%
+  anim p55cheryl walk IN_PROGRESS 93%
+  anim p55cheryl walk IN_PROGRESS 95%
+  anim p55cheryl walk SUCCEEDED 100%
+animation done p55cheryl walk 75229560
+started animation p55cheryl stand 01a285f3-405b-741b-8905-700e0d0ac9b3
+  anim p55cheryl stand IN_PROGRESS 1%
+  anim p55cheryl stand IN_PROGRESS 66%
+  anim p55cheryl stand IN_PROGRESS 80%
+  anim p55cheryl stand IN_PROGRESS 83%
+  anim p55cheryl stand IN_PROGRESS 87%
+  anim p55cheryl stand IN_PROGRESS 91%
+  anim p55cheryl stand IN_PROGRESS 95%
+== resumed after the restart 21:51
+refetched p55cheryl stand 75404644
+started animation p55cheryl talk 01a285fd-27f5-7077-9509-4802d75f5195
+  anim p55cheryl talk IN_PROGRESS 1%
+  anim p55cheryl talk IN_PROGRESS 81%
+  anim p55cheryl talk IN_PROGRESS 85%
+  anim p55cheryl talk IN_PROGRESS 89%
+  anim p55cheryl talk IN_PROGRESS 93%
+  anim p55cheryl talk IN_PROGRESS 95%
+  anim p55cheryl talk SUCCEEDED 100%
+animation done p55cheryl talk 75335956
+started animation p55cheryl react 01a28600-72b8-7560-a0cd-5f84cca91d36
+  anim p55cheryl react IN_PROGRESS 1%
+  anim p55cheryl react IN_PROGRESS 56%
+  anim p55cheryl react IN_PROGRESS 80%
+  anim p55cheryl react IN_PROGRESS 84%
+  anim p55cheryl react IN_PROGRESS 88%
+  anim p55cheryl react IN_PROGRESS 92%
+  anim p55cheryl react IN_PROGRESS 95%
+  anim p55cheryl react SUCCEEDED 100%
+animation done p55cheryl react 75733020
+started animation p55cheryl sit 01a28607-7603-722d-94bd-448bade67a1c
+  anim p55cheryl sit IN_PROGRESS 1%
+  anim p55cheryl sit IN_PROGRESS 81%
+  anim p55cheryl sit IN_PROGRESS 85%
+  anim p55cheryl sit IN_PROGRESS 89%
+  anim p55cheryl sit IN_PROGRESS 93%
+  anim p55cheryl sit IN_PROGRESS 95%
+  anim p55cheryl sit SUCCEEDED 100%
+animation done p55cheryl sit 75270380
+started animation p55cheryl phone 01a2860a-4bdd-731e-aeba-f2e871fa6a5f
+  anim p55cheryl phone IN_PROGRESS 0%
+  anim p55cheryl phone IN_PROGRESS 42%
+  anim p55cheryl phone SUCCEEDED 100%
+animation done p55cheryl phone 75387772
+TAKES_EXIT 0
