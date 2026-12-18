@@ -5,7 +5,8 @@
    paint picture is then found ON THE SHEET by the same pixels of the u and v pictures (tools/paintmend.py), so a mend
    touches only the texels that picture shows, wherever the sheet's islands lie.
    Usage: node tools/probes/uvpass.mjs <outdir> <name>=<path to .glb under the repo> [...]  [YAW=<deg>] [HEADY=<0..1>]
-   Writes <outdir>/<name>-head-<view>-{paint,u,v}.png for the views front, qleft, qright, left, right, back, up. */
+   Writes <outdir>/<name>-head-<view>-{paint,u,v}.png for the views front, qleft, qright, left, right, back, up.
+   WHAT=body frames the WHOLE model instead (a thing, a car: by its largest side), the files <name>-body-<view>-*.png. */
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,7 +17,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const [out, ...specs] = process.argv.slice(2);
 if (!out || !specs.length) { console.log('usage: node tools/probes/uvpass.mjs <outdir> <name>=<glb> ...'); process.exit(2); }
 fs.mkdirSync(out, { recursive: true });
-const YAW = +(process.env.YAW || 0) * Math.PI / 180;
+const YAW = +(process.env.YAW || 0) * Math.PI / 180, WHAT = process.env.WHAT === 'body' ? 'body' : 'head';
 const PAGE = `<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style>
 <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
 <script type="module">
@@ -50,12 +51,14 @@ window.load = async (file, yaw) => {
   return { sheets, min: bb.min.toArray().map(x => +x.toFixed(3)), max: bb.max.toArray().map(x => +x.toFixed(3)), meshes: mats.size };
 };
 const HEADY = +(new URLSearchParams(location.search).get('heady') || 0.075);
-window.shot = (pass, ang, w, h, up) => {
+window.shot = (pass, ang, w, h, up, what) => {
   const { bb, mats } = window.G; mats.forEach((ms, m) => { m.material = ms[pass]; });
   sc.background = pass === 'paint' ? new THREE.Color(0x5a5d62) : new THREE.Color(0x000000);
   r.setSize(w, h); cam.aspect = w / h;
-  const hgt = bb.max.y - bb.min.y, cx = (bb.min.x + bb.max.x) / 2, cz = (bb.min.z + bb.max.z) / 2, ty = bb.max.y - hgt * HEADY, dist = hgt * 0.62;
-  cam.fov = 16; cam.updateProjectionMatrix();
+  const hgt = bb.max.y - bb.min.y, cx = (bb.min.x + bb.max.x) / 2, cz = (bb.min.z + bb.max.z) / 2;
+  const big = Math.max(hgt, bb.max.x - bb.min.x, bb.max.z - bb.min.z);
+  const ty = what === 'body' ? (bb.min.y + bb.max.y) / 2 : bb.max.y - hgt * HEADY, dist = what === 'body' ? big * 1.75 : hgt * 0.62;
+  cam.fov = what === 'body' ? 30 : 16; cam.updateProjectionMatrix();
   if (up) { cam.position.set(cx, ty + dist * 0.8, cz + dist * 0.55); }                       // from above and in front: the crown, the ears' tops
   else cam.position.set(cx + Math.sin(ang) * dist, ty, cz + Math.cos(ang) * dist);
   cam.lookAt(cx, ty, cz); r.render(sc, cam); return r.domElement.toDataURL('image/png');
@@ -83,9 +86,10 @@ for (const sp of specs) {
   const [name, file] = sp.split('=');
   const info = await page.evaluate(([f, y]) => window.load(f, y), ['/' + file, YAW]);
   console.log(name, JSON.stringify(info));
-  const save = (tag, data) => fs.writeFileSync(path.join(out, `${name}-head-${tag}.png`), Buffer.from(data.split(',')[1], 'base64'));
+  const save = (tag, data) => fs.writeFileSync(path.join(out, `${name}-${WHAT}-${tag}.png`), Buffer.from(data.split(',')[1], 'base64'));
+  const [vw, vh] = WHAT === 'body' ? [1600, 1000] : [1200, 1500];
   for (const [vn, a, up] of VIEWS) for (const pass of ['paint', 'u', 'v'])
-    save(`${vn}-${pass}`, await page.evaluate(([p, a, up]) => window.shot(p, a, 1200, 1500, up), [pass, a, up]));
+    save(`${vn}-${pass}`, await page.evaluate(([p, a, up, wt, w, h]) => window.shot(p, a, w, h, up, wt), [pass, a, up, WHAT, vw, vh]));
   await page.evaluate(() => window.unload());
 }
 await browser.close(); srv.close();

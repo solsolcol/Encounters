@@ -1,0 +1,7 @@
+[
+ {"view": "front", "box": [560, 335, 1120, 455], "kind": "glass", "note": "the left side's two windows"},
+ {"view": "back", "box": [490, 335, 1030, 455], "kind": "glass", "note": "the right side's two windows"},
+ {"view": "left", "box": [610, 340, 970, 445], "kind": "glass", "note": "the windscreen"},
+ {"view": "up", "box": [500, 310, 700, 580], "kind": "glass", "note": "the windscreen from above"},
+ {"view": "up", "box": [600, 530, 1100, 630], "kind": "glass", "note": "the side windows from above"}
+]

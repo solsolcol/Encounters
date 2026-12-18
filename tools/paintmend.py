@@ -19,6 +19,7 @@ from scipy import ndimage
 
 Image.MAX_IMAGE_PIXELS = None
 src, uvdir, name, specf, dst = sys.argv[1:6]
+WHAT = os.environ.get('WHAT', 'head')
 sheet = np.asarray(Image.open(src).convert('RGB')).astype(np.float32)
 H, W, _ = sheet.shape
 spec = json.load(open(specf))
@@ -28,8 +29,8 @@ views = {}
 
 def view(v):
     if v not in views:
-        u = np.asarray(Image.open(os.path.join(uvdir, f'{name}-head-{v}-u.png')).convert('RGB')).astype(np.int64)
-        w = np.asarray(Image.open(os.path.join(uvdir, f'{name}-head-{v}-v.png')).convert('RGB')).astype(np.int64)
+        u = np.asarray(Image.open(os.path.join(uvdir, f'{name}-{WHAT}-{v}-u.png')).convert('RGB')).astype(np.int64)
+        w = np.asarray(Image.open(os.path.join(uvdir, f'{name}-{WHAT}-{v}-v.png')).convert('RGB')).astype(np.int64)
         views[v] = (u, w)
     return views[v]
 
@@ -63,6 +64,23 @@ for e in spec:
       L = lum(crop)
       ref = ndimage.median_filter(L, size=int(e.get('med', 0)) or max(9, int(6 * step) | 1))
       thr = float(e.get('thr', 0.08)) * 255.0
+      if e['kind'] == 'glass':
+          # GLASS PAINTED PALE (a generated car's windows): the pale, colourless texels under the box darkened to a night's
+          # glass, their own light and shade kept (k of the paint and a dark blue-grey under it); nothing else changes
+          mx, mn = crop.max(-1), crop.min(-1); sat = (mx - mn) / np.maximum(mx, 1)
+          gl = reg & (sat < float(e.get('sat', 0.16))) & (L > float(e.get('lmin', 0.42)) * 255)
+          gl = ndimage.binary_opening(gl, iterations=1)
+          n = int(gl.sum())
+          if not n:
+              print('  no pale glass under', e.get('note', e['box'])); continue
+          k, tint = float(e.get('k', 0.2)), np.array(e.get('tint', [22, 26, 32]), np.float32)
+          dark = crop * k + tint
+          soft = ndimage.gaussian_filter(gl.astype(np.float32), 0.7)[..., None]
+          soft = np.maximum(soft, gl[..., None].astype(np.float32))
+          out[by0:by1, bx0:bx1] = crop * (1 - soft) + dark * soft
+          total += n
+          print(f"  {e.get('note', e['box'])}: {n} texels of pale glass darkened (sheet box {bx0},{by0}..{bx1},{by1})")
+          continue
       mark = reg & ((L < ref - thr) if e['kind'] == 'dark' else (L > ref + thr))
       mark = ndimage.binary_dilation(mark, iterations=int(e.get('grow', 0)) or max(1, int(round(step * 0.6))))
       mark &= ndimage.binary_dilation(reg, iterations=1)

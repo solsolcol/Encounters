@@ -31,3 +31,11 @@ node tools/prepmeshy.mjs $SRC/original-f55palm.glb assets/w55plant.glb 1.6 h 1 0
 node tools/prepmeshy.mjs $SRC/original-f55taxi.glb assets/w55taxi.glb 4.6 w 1 0 2048        # 4.60 long, 1.91 wide, 1.76 to the roof box
 node tools/prepmeshy.mjs $SRC/original-f55foodcart.glb assets/w55foodcart.glb 1.85 h 1 0 2048  # 1.85 tall, 1.68 long, 0.84 deep
 node tools/prepmeshy.mjs $SRC/original-f55sofa.glb assets/w55sofa.glb 2.05 w 1 0 2048       # 2.05 long, 1.09 to its crest, 0.78 deep
+# THE TAXI'S GLASS (18 Dec 2026): Meshy painted its side windows and windscreen a pale grey (frosted panels at night, not
+# glass): darkened where the taxi's own pictures show them (tools/probes/uvpass.mjs WHAT=body; tools/paintmend.py's
+# `glass`: only the pale colourless texels under each box, to a night's dark glass with their own light and shade kept;
+# props/taxi-glass.json the boxes), the sheet put back by tools/sheetio.mjs; photographed on its own after (tools/shootmodel.mjs)
+#   WHAT=body node tools/probes/uvpass.mjs <dir> taxi=assets/w55taxi.glb
+#   node tools/sheetio.mjs get assets/w55taxi.glb <dir>/taxi.jpg
+#   WHAT=body python3 -I tools/paintmend.py <dir>/taxi.jpg <dir> taxi masters/v33.0/props/taxi-glass.json <dir>/taxi-m.jpg
+#   node tools/sheetio.mjs put assets/w55taxi.glb <dir>/taxi-m.jpg assets/w55taxi.glb
