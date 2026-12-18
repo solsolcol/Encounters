@@ -50,7 +50,9 @@ const rows = await p.evaluate(async ({ dur, STEP }) => {
   for (let t = 0; t <= dur + 1e-6; t += STEP) {
     E.cine.seek(t);
     const F = E.stage.films && E.stage.films.state ? E.stage.films.state() : {};
-    out.push({ t: +t.toFixed(3), x: E.yaw.position.x, z: E.yaw.position.z, y: E.yaw.position.y, roll: E.camRoll(), nod: E.pitch.rotation.x, shot: F.shot || '' });
+    E.yaw.updateMatrixWorld(true); const m = E.camera.matrixWorld.elements;
+    out.push({ t: +t.toFixed(3), x: E.yaw.position.x, z: E.yaw.position.z, y: E.yaw.position.y, roll: E.camRoll(), nod: E.pitch.rotation.x, shot: F.shot || '',
+               fov: E.camera.fov, dx: -m[8], dy: -m[9], dz: -m[10] });
   }
   return out;
 }, { dur, STEP });
@@ -87,6 +89,24 @@ if (BOB) {
     console.log(`  ${w.t0.toFixed(2)}-${w.t1.toFixed(2)} s ${(w.shot || '(unnamed)').padEnd(10)} ${w.dist.toFixed(2)} m in ${w.secs.toFixed(2)} s (${(w.dist / w.secs).toFixed(2)} m/s): bob ${(w.p2p * 100).toFixed(1)} cm, roll ${(w.roll * 57.3).toFixed(2)} deg, nod ${(w.nod * 57.3).toFixed(2)} deg${g ? '   GLIDE' : ''}`); }
   console.log(glides.length ? `glides (walked with under ${GLIDE * 100} cm of bob): ${glides.length}` : 'no glide: every walk bobs');
 }
+/* (v33.0, LENS=1: a camera move measured as a move, the finale's way: a lens that changes by over LENSJ degrees in one step
+   where neither the eye jumped nor the look turned more than CUTANG degrees (a cut), and a look that turns faster than WHIP
+   degrees a second for LONG seconds or more outside a cut (a whip); both listed, the exit code 1 on either) */
+const lensj = [], whips = [];
+if (process.env.LENS) {
+  const LENSJ = +(process.env.LENSJ || 1.5), CUTANG = +(process.env.CUTANG || 25), WHIP = +(process.env.WHIP || 120), LONG = +(process.env.LONG || 0.15);
+  const ang = (a, c) => Math.acos(Math.max(-1, Math.min(1, a.dx * c.dx + a.dy * c.dy + a.dz * c.dz))) * 57.2958;
+  let run = 0, runAt = 0, runMax = 0;
+  for (let i = 1; i < rows.length; i++) {
+    const a = rows[i - 1], c = rows[i], d = Math.hypot(c.x - a.x, c.z - a.z), g = ang(a, c), cut = d > CUT || g > CUTANG;
+    if (!cut && Math.abs(c.fov - a.fov) > LENSJ) lensj.push(`${c.t.toFixed(2)} s ${c.shot} ${a.fov.toFixed(1)} -> ${c.fov.toFixed(1)} deg`);
+    const w = g / STEP;
+    if (!cut && w > WHIP) { if (!run) runAt = c.t; run += STEP; runMax = Math.max(runMax, w); }
+    else { if (run >= LONG) whips.push(`${runAt.toFixed(2)} s ${a.shot} for ${run.toFixed(2)} s, up to ${runMax.toFixed(0)} deg/s`); run = 0; runMax = 0; }
+  }
+  console.log(lensj.length ? `lens jumps (over ${LENSJ} deg in a step, no cut): ${lensj.length}\n  ` + lensj.join('\n  ') : 'no lens jump');
+  console.log(whips.length ? `look whips (over ${WHIP} deg/s for ${LONG} s, no cut): ${whips.length}\n  ` + whips.join('\n  ') : 'no look whip');
+}
 console.log('errors', errs.length); for (const e of errs.slice(0, 6)) console.log(' ', e);
 await b.close();
-process.exit(fast.length || errs.length || glides.length ? 1 : 0);
+process.exit(fast.length || errs.length || glides.length || lensj.length || whips.length ? 1 : 0);
