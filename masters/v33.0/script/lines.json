@@ -10,17 +10,17 @@
   "ch": {
    "name": "Cheryl",
    "registry": "cheryl55",
-   "voice": "not cast yet: auditioned for his ear (the plan's 7; v5.18)"
+   "voice": "iHoo (eleven_v4, stability 0.8, similarity 0.9): cast by audition of three (voices/audition.json), until Chad's ear"
   },
   "ck": {
    "name": "the night clerk",
    "registry": "clerk55",
-   "voice": "not cast yet: a Thai man's English, auditioned for his ear"
+   "voice": "Pat, a Thai man's English (eleven_v4, stability 0.8, similarity 0.9): cast by audition of two (voices/audition.json), until Chad's ear"
   },
   "dr": {
    "name": "the taxi driver",
    "registry": "driver55",
-   "voice": "not cast yet"
+   "voice": "Ham (eleven_v4, stability 0.8, similarity 0.9): cast by audition of two (voices/audition.json), until Chad's ear"
   }
  },
  "lines": [
@@ -30,91 +30,104 @@
    "at": "open",
    "where": "the opening: over the taxi's back seat at night, his voice (the case file's own)",
    "text": "On one of my trips to Thailand, I travelled with a friend.",
-   "thought": true
+   "thought": true,
+   "secs": 3.69
   },
   {
    "key": "ch55o1",
    "who": "ch",
    "at": "open",
    "where": "the opening: reading her phone in the taxi (the plan's draft)",
-   "text": "Reviews say the view is nice. One star off because of the carpet."
+   "text": "Reviews say the view is nice. One star off because of the carpet.",
+   "secs": 4.97
   },
   {
    "key": "zv55o2",
    "who": "zv",
    "at": "open",
    "where": "the opening: to her (the plan's draft)",
-   "text": "What's wrong with the carpet?"
+   "text": "What's wrong with the carpet?",
+   "secs": 1.37
   },
   {
    "key": "ch55o2",
    "who": "ch",
    "at": "open",
    "where": "the opening: still on her phone (the plan's draft)",
-   "text": "Doesn't say. Just 'the carpet'."
+   "text": "Doesn't say. Just 'the carpet'.",
+   "secs": 3.16
   },
   {
    "key": "dr55o1",
    "who": "dr",
    "at": "open",
    "where": "the opening: the taxi turning in under the porch (the plan's draft)",
-   "text": "Hotel, khrap."
+   "text": "Hotel, khrap.",
+   "secs": 1.41
   },
   {
    "key": "ck55o1",
    "who": "ck",
    "at": "open",
    "where": "the opening: at the front desk, two key cards slid over (the plan's draft)",
-   "text": "Two rooms. Nine-one-four and nine-one-six, side by side, khrap."
+   "text": "Two rooms. Nine-one-four and nine-one-six, side by side, khrap.",
+   "secs": 4.69
   },
   {
    "key": "ch55o3",
    "who": "ch",
    "at": "open",
    "where": "the opening: at the desk, to him (the plan's draft)",
-   "text": "Side by side. If you snore, I'll know."
+   "text": "Side by side. If you snore, I'll know.",
+   "secs": 4.22
   },
   {
    "key": "zv55o3",
    "who": "zv",
    "at": "open",
    "where": "the opening: at the desk (the plan's draft)",
-   "text": "I don't snore."
+   "text": "I don't snore.",
+   "secs": 1.13
   },
   {
    "key": "ch55o4",
    "who": "ch",
    "at": "open",
    "where": "the opening: at the desk (the plan's draft)",
-   "text": "That's what people who snore say."
+   "text": "That's what people who snore say.",
+   "secs": 2.45
   },
   {
    "key": "ck55o2",
    "who": "ck",
    "at": "open",
    "where": "the opening: with a small smile (the plan's draft)",
-   "text": "Breakfast six to ten, khrap."
+   "text": "Breakfast six to ten, khrap.",
+   "secs": 2.1
   },
   {
    "key": "ch55o5",
    "who": "ch",
    "at": "open",
    "where": "the opening: the ninth floor's corridor, looking down (the plan's draft)",
-   "text": "Oh. The carpet."
+   "text": "Oh. The carpet.",
+   "secs": 2.39
   },
   {
    "key": "ch55o6",
    "who": "ch",
    "at": "open",
    "where": "the opening: at their two doors (the plan's draft)",
-   "text": "Breakfast at seven?"
+   "text": "Breakfast at seven?",
+   "secs": 1.48
   },
   {
    "key": "zv55o4",
    "who": "zv",
    "at": "open",
    "where": "the opening: at their two doors (the plan's draft)",
-   "text": "Seven."
+   "text": "Seven.",
+   "secs": 1.05
   },
   {
    "key": "zv55o5",
@@ -122,7 +135,8 @@
    "at": "open",
    "where": "the opening: his door opening, his voice; play begins in his room (the case file's own)",
    "text": "The hotel gave us separate rooms beside each other. After checking in, we each went into our own.",
-   "thought": true
+   "thought": true,
+   "secs": 6.65
   },
   {
    "key": "zv55r1",
@@ -130,7 +144,8 @@
    "at": "room",
    "where": "his room: the main light off, the room down to its lamps (the case file's own)",
    "text": "Everything seemed normal.",
-   "thought": true
+   "thought": true,
+   "secs": 1.69
   },
   {
    "key": "zv55r2",
@@ -138,70 +153,80 @@
    "at": "room",
    "where": "his room: as he reaches the mirror's side and the banging stops (the case file's own)",
    "text": "It seemed to come from one side of my room. Near the mirror.",
-   "thought": true
+   "thought": true,
+   "secs": 5.15
   },
   {
    "key": "zv55r3",
    "who": "zv",
    "at": "room",
    "where": "his room: the night's first choice, said aloud to the wall (the plan's 9.3) (the plan's draft)",
-   "text": "Hello?"
+   "text": "Hello?",
+   "secs": 1.53
   },
   {
    "key": "ch55k1",
    "who": "ch",
    "at": "knock",
    "where": "the knock: in the corridor, half laughing (the case file's own)",
-   "text": "Are you pranking me? Were you knocking on my door?"
+   "text": "Are you pranking me? Were you knocking on my door?",
+   "secs": 3.68
   },
   {
    "key": "ch55k0",
    "who": "ch",
    "at": "knock",
    "where": "the knock: only if he said \"Hello?\" to the wall; first, before her two questions (the plan's 9.4) (the plan's draft)",
-   "text": "It was right behind my bed!"
+   "text": "It was right behind my bed!",
+   "secs": 2.24
   },
   {
    "key": "zv55k1",
    "who": "zv",
    "at": "knock",
    "where": "the knock: his answer (the case file's own)",
-   "text": "No. I haven't touched anything."
+   "text": "No. I haven't touched anything.",
+   "secs": 2.17
   },
   {
    "key": "ch55k2",
    "who": "ch",
    "at": "knock",
    "where": "the knock: the laugh going (the plan's draft)",
-   "text": "Then who's knocking?"
+   "text": "Then who's knocking?",
+   "secs": 2.19
   },
   {
    "key": "zv55k2",
    "who": "zv",
    "at": "knockB",
    "where": "the knock: the night's second choice, the truth (the plan's 9.3) (the plan's draft)",
-   "text": "Something's in that wall."
+   "text": "Something's in that wall.",
+   "secs": 2.41
   },
   {
    "key": "ch55k3",
    "who": "ch",
    "at": "knockB",
    "where": "the knock: after the truth (mine: not written in the plan, made for a beat it describes)",
-   "text": "Don't say that."
+   "text": "Don't say that.",
+   "secs": 1.49
   },
   {
    "key": "zv55k3",
    "who": "zv",
    "at": "knockB",
    "where": "the knock: the night's second choice, the pipes (the plan's 9.3) (the plan's draft)",
-   "text": "Old building. Pipes, maybe."
+   "text": "Old building. Pipes, maybe.",
+   "secs": 2.17
   },
   {
    "key": "ch55k4",
    "who": "ch",
    "at": "knockB",
    "where": "the knock: after the pipes, relaxing a little (mine: not written in the plan, made for a beat it describes)",
-   "text": "Pipes. Okay. Pipes."
+   "text": "Pipes. Okay. Pipes.",
+   "secs": 3.03
   },
   {
    "key": "zv55k4",
@@ -209,49 +234,56 @@
    "at": "knockB",
    "where": "the knock: as he follows her, his voice (the case file's own)",
    "text": "That made both of us uneasy, so I followed her into her room.",
-   "thought": true
+   "thought": true,
+   "secs": 3.93
   },
   {
    "key": "ch55h1",
    "who": "ch",
    "at": "hers",
    "where": "her room: as he looks round (the plan's draft)",
-   "text": "I thought it was you, honestly."
+   "text": "I thought it was you, honestly.",
+   "secs": 2.75
   },
   {
    "key": "ch55h2",
    "who": "ch",
    "at": "hers",
    "where": "her room: at the shared wall (the plan's draft)",
-   "text": "It's coming from this wall."
+   "text": "It's coming from this wall.",
+   "secs": 2.35
   },
   {
    "key": "zv55h1",
    "who": "zv",
    "at": "hers",
    "where": "her room: at the shared wall (the plan's draft)",
-   "text": "My room's on the other side of it."
+   "text": "My room's on the other side of it.",
+   "secs": 1.93
   },
   {
    "key": "ch55h3",
    "who": "ch",
    "at": "hers",
    "where": "her room: trying to joke (the plan's draft)",
-   "text": "So it is you."
+   "text": "So it is you.",
+   "secs": 2.2
   },
   {
    "key": "zv55h2",
    "who": "zv",
    "at": "hers",
    "where": "her room (the plan's draft)",
-   "text": "I'm standing right here."
+   "text": "I'm standing right here.",
+   "secs": 1.93
   },
   {
    "key": "ch55m1",
    "who": "ch",
    "at": "mirror",
    "where": "the mirror: she takes hold of his sleeve (the plan's draft)",
-   "text": "Zav."
+   "text": "Zav.",
+   "secs": 1.16
   },
   {
    "key": "zv55m1",
@@ -259,21 +291,24 @@
    "at": "mirror",
    "where": "the mirror: one side of it shaking, his voice (the case file's own)",
    "text": "One side of the mirror was shaking. Neither of us was anywhere near it.",
-   "thought": true
+   "thought": true,
+   "secs": 4.69
   },
   {
    "key": "ch55m2",
    "who": "ch",
    "at": "mirrorB",
    "where": "the mirror: caught as her heel catches her suitcase (the night's first quick moment, caught) (mine: not written in the plan, made for a beat it describes)",
-   "text": "Sorry. Sorry."
+   "text": "Sorry. Sorry.",
+   "secs": 2.2
   },
   {
    "key": "ch55m3",
    "who": "ch",
    "at": "mirrorB",
    "where": "the mirror: her fall on the carpet (the quick moment missed): her wrist (mine: not written in the plan, made for a beat it describes)",
-   "text": "Ah! My wrist..."
+   "text": "Ah! My wrist...",
+   "secs": 2.03
   },
   {
    "key": "zv55m2",
@@ -281,14 +316,16 @@
    "at": "mirrorB",
    "where": "the mirror: the familiar feeling, his voice (the case file's own)",
    "text": "Standing there, I felt that familiar sensation. By now I recognised it. I knew something was about to happen.",
-   "thought": true
+   "thought": true,
+   "secs": 8.89
   },
   {
    "key": "ch55m4",
    "who": "ch",
    "at": "mirrorB",
    "where": "the mirror: the last line before the question (the plan's draft)",
-   "text": "Zav? You okay? Your face is..."
+   "text": "Zav? You okay? Your face is...",
+   "secs": 3.51
   },
   {
    "key": "zv55l1",
@@ -296,7 +333,8 @@
    "at": "link",
    "where": "the connection, in every ending: his voice (the case file's own)",
    "text": "The connection came through strongly. I could see, I could hear, I knew exactly where I was. But I couldn't control my body, or the words coming out of my mouth.",
-   "thought": true
+   "thought": true,
+   "secs": 12.49
   },
   {
    "key": "zv55l2",
@@ -304,7 +342,8 @@
    "at": "link",
    "where": "the connection, in every ending: after the first answer, his voice (the case file's own)",
    "text": "It wasn't simply chanting. It felt like an exchange.",
-   "thought": true
+   "thought": true,
+   "secs": 4.57
   },
   {
    "key": "zv55l3",
@@ -312,7 +351,8 @@
    "at": "link",
    "where": "the connection, in every ending: before the fifth answer, his voice (the plan's draft)",
    "text": "Don't move. Let it talk.",
-   "thought": true
+   "thought": true,
+   "secs": 2.33
   },
   {
    "key": "zv55q1",
@@ -320,7 +360,8 @@
    "at": "quiet",
    "where": "the quiet, in every ending: his voice (the case file's own)",
    "text": "Eventually it went quiet, and I had control again. I still don't know what was discussed.",
-   "thought": true
+   "thought": true,
+   "secs": 5.85
   },
   {
    "key": "zv55q2",
@@ -328,42 +369,48 @@
    "at": "quiet",
    "where": "the quiet, in every ending: the instinct, his voice (the case file's own)",
    "text": "But I had one extremely strong instinct. Change the room. I didn't argue with it.",
-   "thought": true
+   "thought": true,
+   "secs": 7.53
   },
   {
    "key": "ch55a1",
    "who": "ch",
    "at": "endA",
    "where": "ending A: her answer (the plan's draft)",
-   "text": "Okay."
+   "text": "Okay.",
+   "secs": 1.37
   },
   {
    "key": "ch55a2",
    "who": "ch",
    "at": "endA",
    "where": "ending A: she looks at the mirror, then at him (the plan's draft)",
-   "text": "You're sure?"
+   "text": "You're sure?",
+   "secs": 1.43
   },
   {
    "key": "zv55a1",
    "who": "zv",
    "at": "endA",
    "where": "ending A (the plan's draft)",
-   "text": "Go. I'll come out."
+   "text": "Go. I'll come out.",
+   "secs": 1.85
   },
   {
    "key": "ch55a9",
    "who": "ch",
    "at": "endA",
    "where": "ending A: only if he said it was the pipes: she argues at the door (the plan's 9.4) (the plan's draft)",
-   "text": "If it's pipes, why do I have to go out?"
+   "text": "If it's pipes, why do I have to go out?",
+   "secs": 3.2
   },
   {
    "key": "zv55a9",
    "who": "zv",
    "at": "endA",
    "where": "ending A: only after the pipes: getting her out (mine: not written in the plan, made for a beat it describes)",
-   "text": "Please. Just wait outside."
+   "text": "Please. Just wait outside.",
+   "secs": 1.93
   },
   {
    "key": "zv55a2",
@@ -371,119 +418,136 @@
    "at": "endA",
    "where": "ending A: the door shut behind her, his voice (the case file's own)",
    "text": "She stepped outside, and I stayed alone.",
-   "thought": true
+   "thought": true,
+   "secs": 2.65
   },
   {
    "key": "ch55a3",
    "who": "ch",
    "at": "endA",
    "where": "ending A: on the corridor carpet, getting up (the plan's draft)",
-   "text": "I could hear you. Talking. Who were you talking to?"
+   "text": "I could hear you. Talking. Who were you talking to?",
+   "secs": 4.33
   },
   {
    "key": "zv55a3",
    "who": "zv",
    "at": "endA",
    "where": "ending A (the plan's draft)",
-   "text": "I don't know."
+   "text": "I don't know.",
+   "secs": 1.53
   },
   {
    "key": "ch55a4",
    "who": "ch",
    "at": "endA",
    "where": "ending A (the plan's draft)",
-   "text": "You don't know."
+   "text": "You don't know.",
+   "secs": 1.84
   },
   {
    "key": "zv55a4",
    "who": "zv",
    "at": "endA",
    "where": "ending A (the plan's draft)",
-   "text": "We need to change rooms. Both of them."
+   "text": "We need to change rooms. Both of them.",
+   "secs": 3.45
   },
   {
    "key": "ck55a1",
    "who": "ck",
    "at": "endA",
    "where": "ending A: the lobby at one in the morning, taking the two key cards without a question (the plan's draft)",
-   "text": "Twelfth floor, khrap. Twelve-oh-three, twelve-oh-five."
+   "text": "Twelfth floor, khrap. Twelve-oh-three, twelve-oh-five.",
+   "secs": 3.76
   },
   {
    "key": "ck55a2",
    "who": "ck",
    "at": "endA",
    "where": "ending A: only if her wrist was hurt (mine: not written in the plan, made for a beat it describes)",
-   "text": "Ice for the wrist, khrap?"
+   "text": "Ice for the wrist, khrap?",
+   "secs": 1.78
   },
   {
    "key": "ck55a3",
    "who": "ck",
    "at": "endA",
    "where": "ending A: only if the mirror broke: to himself, in Thai, reading the floor off the card; never captioned (mine: the plan asks for a few Thai words and writes none: \"nine-one-four... again?\")",
-   "text": "ห้องเก้าหนึ่งสี่... อีกแล้วเหรอ"
+   "text": "ห้องเก้าหนึ่งสี่... อีกแล้วเหรอ",
+   "secs": 3.2
   },
   {
    "key": "ch55a5",
    "who": "ch",
    "at": "endA",
    "where": "ending A: quietly, as they walk away from the desk (the plan's draft)",
-   "text": "He didn't even ask why."
+   "text": "He didn't even ask why.",
+   "secs": 2.63
   },
   {
    "key": "ch55a6",
    "who": "ch",
    "at": "endA",
    "where": "ending A: her message from next door, read in her voice (the plan's draft)",
-   "text": "You awake?"
+   "text": "You awake?",
+   "secs": 1.55
   },
   {
    "key": "zv55a5",
    "who": "zv",
    "at": "endA",
    "where": "ending A: his reply, typed (the plan's draft)",
-   "text": "Yes."
+   "text": "Yes.",
+   "secs": 0.64
   },
   {
    "key": "ch55a7",
    "who": "ch",
    "at": "endA",
    "where": "ending A: her message (the plan's draft)",
-   "text": "Me too. Still seven?"
+   "text": "Me too. Still seven?",
+   "secs": 2.68
   },
   {
    "key": "zv55a6",
    "who": "zv",
    "at": "endA",
    "where": "ending A: his reply, typed (the plan's draft)",
-   "text": "Seven."
+   "text": "Seven.",
+   "secs": 0.65
   },
   {
    "key": "ch55b1",
    "who": "ch",
    "at": "endB",
    "where": "ending B: her answer, grabbing her phone (the plan's draft)",
-   "text": "Yes. Okay. Yes."
+   "text": "Yes. Okay. Yes.",
+   "secs": 2.62
   },
   {
    "key": "ch55b2",
    "who": "ch",
    "at": "endB",
    "where": "ending B: in the corridor, pulling at his arm (the plan's draft)",
-   "text": "Zav? Come on. Zav!"
+   "text": "Zav? Come on. Zav!",
+   "secs": 2.22
   },
   {
    "key": "ch55b3",
    "who": "ch",
    "at": "endB",
    "where": "ending B: at the second answer, behind him, pulling his arm once (the plan's 9.5) (mine: not written in the plan, made for a beat it describes)",
-   "text": "Zav. Please."
+   "text": "Zav. Please.",
+   "secs": 2.28
   },
   {
    "key": "ch55b4",
    "who": "ch",
    "at": "endB",
    "where": "ending B: against the corridor's far wall, a hand over her mouth (the plan's draft)",
-   "text": "You were talking. To the mirror. What was that? What language was that?"
+   "text": "You were talking. To the mirror. What was that? What language was that?",
+   "secs": 5.29
   },
   {
    "key": "zv55b1",
@@ -491,21 +555,24 @@
    "at": "endB",
    "where": "ending B (the plan's draft)",
    "text": "I don't know.",
-   "same": "zv55a3"
+   "same": "zv55a3",
+   "secs": 1.37
   },
   {
    "key": "ch55b5",
    "who": "ch",
    "at": "endB",
    "where": "ending B (the plan's draft)",
-   "text": "Does that happen a lot?"
+   "text": "Does that happen a lot?",
+   "secs": 1.73
   },
   {
    "key": "zv55b2",
    "who": "zv",
    "at": "endB",
    "where": "ending B (the plan's draft)",
-   "text": "Not like that."
+   "text": "Not like that.",
+   "secs": 1.05
   },
   {
    "key": "ck55b1",
@@ -513,7 +580,8 @@
    "at": "endB",
    "where": "ending B: the lobby, the two new keys (the plan's draft)",
    "text": "Twelfth floor, khrap. Twelve-oh-three, twelve-oh-five.",
-   "same": "ck55a1"
+   "same": "ck55a1",
+   "secs": 3.76
   },
   {
    "key": "ck55b2",
@@ -521,7 +589,8 @@
    "at": "endB",
    "where": "ending B: only if her wrist was hurt (mine: not written in the plan, made for a beat it describes)",
    "text": "Ice for the wrist, khrap?",
-   "same": "ck55a2"
+   "same": "ck55a2",
+   "secs": 1.78
   },
   {
    "key": "zv55b3",
@@ -529,56 +598,64 @@
    "at": "endB",
    "where": "ending B: the twelfth floor, his voice (the plan's draft)",
    "text": "We tried to leave together. It came through me at the door anyway, with her right behind me.",
-   "thought": true
+   "thought": true,
+   "secs": 6.65
   },
   {
    "key": "ch55b6",
    "who": "ch",
    "at": "endB",
    "where": "ending B: through the wall, on the phone to someone back home, laughing a little too loudly (mine: not written in the plan, made for a beat it describes)",
-   "text": "No, I'm okay. Just a weird hotel. Yeah. I'll tell you when I'm back."
+   "text": "No, I'm okay. Just a weird hotel. Yeah. I'll tell you when I'm back.",
+   "secs": 6.25
   },
   {
    "key": "ch55c1",
    "who": "ch",
    "at": "endC",
    "where": "ending C: her answer (the plan's draft)",
-   "text": "Shake you how? Like, hard?"
+   "text": "Shake you how? Like, hard?",
+   "secs": 3.01
   },
   {
    "key": "zv55c1",
    "who": "zv",
    "at": "endC",
    "where": "ending C (the plan's draft)",
-   "text": "If it goes wrong. You'll know."
+   "text": "If it goes wrong. You'll know.",
+   "secs": 2.81
   },
   {
    "key": "ch55c2",
    "who": "ch",
    "at": "endC",
    "where": "ending C: at the fifth answer, shaking him (the plan's draft)",
-   "text": "Zav! Zav, wake up!"
+   "text": "Zav! Zav, wake up!",
+   "secs": 2.2
   },
   {
    "key": "ch55c3",
    "who": "ch",
    "at": "endC",
    "where": "ending C: crying (the plan's draft)",
-   "text": "You said to shake you. Your eyes were... I'm sorry. Did I do it wrong? I'm sorry."
+   "text": "You said to shake you. Your eyes were... I'm sorry. Did I do it wrong? I'm sorry.",
+   "secs": 7.58
   },
   {
    "key": "zv55c2",
    "who": "zv",
    "at": "endC",
    "where": "ending C (the plan's draft)",
-   "text": "You did what I asked."
+   "text": "You did what I asked.",
+   "secs": 1.45
   },
   {
    "key": "ch55c4",
    "who": "ch",
    "at": "endC",
    "where": "ending C: at her new door on the twelfth floor, not going in (the plan's draft)",
-   "text": "Can I sit in your room for a while?"
+   "text": "Can I sit in your room for a while?",
+   "secs": 2.62
   },
   {
    "key": "zv55c3",
@@ -586,77 +663,88 @@
    "at": "endC",
    "where": "ending C: his new room, every light on, his voice (the plan's draft)",
    "text": "I asked her to shake me, and she did. She broke something that needed to finish, and she thought it was her fault.",
-   "thought": true
+   "thought": true,
+   "secs": 7.53
   },
   {
    "key": "ch55d1",
    "who": "ch",
    "at": "endD",
    "where": "ending D: her answer (the plan's draft)",
-   "text": "Pipes? The mirror was shaking."
+   "text": "Pipes? The mirror was shaking.",
+   "secs": 3.21
   },
   {
    "key": "zv55d1",
    "who": "zv",
    "at": "endD",
    "where": "ending D: his key card held out (it floats to her: no hand) (the plan's draft)",
-   "text": "Old building. Take my room. Here."
+   "text": "Old building. Take my room. Here.",
+   "secs": 2.09
   },
   {
    "key": "ch55d2",
    "who": "ch",
    "at": "endD",
    "where": "ending D: taking the card (the plan's draft)",
-   "text": "Okay. Night."
+   "text": "Okay. Night.",
+   "secs": 2.29
   },
   {
    "key": "ch55d9",
    "who": "ch",
    "at": "endD",
    "where": "ending D: only if he said earlier that something was in the wall (the plan's 9.4) (the plan's draft)",
-   "text": "You just said something's in the wall."
+   "text": "You just said something's in the wall.",
+   "secs": 2.58
   },
   {
    "key": "ch55d8",
    "who": "ch",
    "at": "endD",
    "where": "ending D: only after the truth: taking the card anyway, angry (mine: not written in the plan, made for a beat it describes)",
-   "text": "Fine. Night."
+   "text": "Fine. Night.",
+   "secs": 1.56
   },
   {
    "key": "ch55d3",
    "who": "ch",
    "at": "endD",
    "where": "ending D: at the end of the corridor by the lift, barefoot, shaking (the plan's draft)",
-   "text": "There was someone in the mirror. In your room. Standing behind me in the mirror."
+   "text": "There was someone in the mirror. In your room. Standing behind me in the mirror.",
+   "secs": 5.39
   },
   {
    "key": "ch55d4",
    "who": "ch",
    "at": "endD",
    "where": "ending D (the plan's draft)",
-   "text": "It wasn't the pipes. You knew."
+   "text": "It wasn't the pipes. You knew.",
+   "secs": 2.9
   },
   {
    "key": "zv55d2",
    "who": "zv",
    "at": "endD",
    "where": "ending D: he has nothing true enough to say (the plan's draft)",
-   "text": "I'm sorry."
+   "text": "I'm sorry.",
+   "secs": 0.89
   },
   {
    "key": "ch55d5",
    "who": "ch",
    "at": "endD",
    "where": "ending D: to the clerk (the plan's draft)",
-   "text": "Can I have a room on a different floor?"
+   "text": "Can I have a room on a different floor?",
+   "secs": 2.65
   },
   {
    "key": "ck55d1",
    "who": "ck",
    "at": "endD",
    "where": "ending D (the plan's draft)",
-   "text": "Fifteen, khrap."
+   "text": "Fifteen, khrap.",
+   "secs": 1.53
   },
   {
    "key": "zv55d3",
@@ -664,42 +752,48 @@
    "at": "endD",
    "where": "ending D: his voice (the plan's draft)",
    "text": "I told her it was the pipes, so she'd sleep. She was alone on the other side of the wall with it.",
-   "thought": true
+   "thought": true,
+   "secs": 5.29
   },
   {
    "key": "ch55d6",
    "who": "ch",
    "at": "endD",
    "where": "ending D: her message at breakfast, read in her voice (the plan's draft)",
-   "text": "Changed my flight. Going home today. Don't come to the airport."
+   "text": "Changed my flight. Going home today. Don't come to the airport.",
+   "secs": 4.43
   },
   {
    "key": "zv55A",
    "who": "zv",
    "at": "card",
    "where": "under ending A's card (the plan's draft)",
-   "text": "I sent her out, and let it talk."
+   "text": "I sent her out, and let it talk.",
+   "secs": 2.65
   },
   {
    "key": "zv55B",
    "who": "zv",
    "at": "card",
    "where": "under ending B's card (the plan's draft)",
-   "text": "It caught me at the door."
+   "text": "It caught me at the door.",
+   "secs": 1.69
   },
   {
    "key": "zv55C",
    "who": "zv",
    "at": "card",
    "where": "under ending C's card (the plan's draft)",
-   "text": "She shook me, like I told her to."
+   "text": "She shook me, like I told her to.",
+   "secs": 2.33
   },
   {
    "key": "zv55D",
    "who": "zv",
    "at": "card",
    "where": "under ending D's card (the plan's draft)",
-   "text": "I told her it was the pipes."
+   "text": "I told her it was the pipes.",
+   "secs": 1.69
   }
  ]
 }

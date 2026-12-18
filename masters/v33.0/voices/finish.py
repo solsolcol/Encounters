@@ -12,7 +12,7 @@ import json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 LJ = os.path.join(HERE, '..', 'script', 'lines.json')
 src = open(LJ, encoding='utf-8').read(); S = json.loads(src)
-assert json.dumps(S, indent=2, ensure_ascii=False) + '\n' == src, 'lines.json is not in its own shape'
+assert json.dumps(S, indent=1, ensure_ascii=False) + '\n' == src, 'lines.json is not in its own shape'   # (v33.0: this chapter's script is written one space a level)
 PR = {k: dict(v, key=k) for k, v in json.load(open(os.path.join(HERE, 'prompts.json'), encoding='utf-8')).items()}
 PK = json.load(open(os.path.join(HERE, 'picks.json'), encoding='utf-8'))
 PHONE = set()
@@ -53,6 +53,6 @@ for r in S['lines']:
     if 'secs' in r: by.setdefault(r['who'], []).append(r['secs'])
 for w, v in by.items(): print('%s: %d lines, %.1f s' % (w, len(v), sum(v)))
 if '--write' in sys.argv:
-    out = json.dumps(S, indent=2, ensure_ascii=False) + '\n'
+    out = json.dumps(S, indent=1, ensure_ascii=False) + '\n'
     if out != src: open(LJ, 'w', encoding='utf-8').write(out)
     print('lines.json', 'written' if out != src else 'as it was')

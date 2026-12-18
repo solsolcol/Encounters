@@ -334,7 +334,9 @@
   ],
   "zv55C": [
    "IbZtQxUzRL6ezoem1F3X",
-   "IXWk0VAwV5kDfqI53Cxq"
+   "IXWk0VAwV5kDfqI53Cxq",
+   "pxRmasBZ5X3Jqr4GZKty",
+   "s5k07sTVmeyEhbAErsn0"
   ],
   "ch55d1": [
    "KWJcznALegahgh8bKsYS",
@@ -381,6 +383,7 @@
   "ck55b1": "the same man saying the same words at the same desk in ending B: ending A's pick is used (no second take bought)",
   "ck55b2": "the same man, the same words, the same desk in ending B: ending A's pick is used (no second take bought)",
   "zv55m1": "takes a and b both ended on signal (their last word at the file's end: the fade would take it): said again unchanged, takes c and d",
-  "zv55b3": "takes a and b both still voiced at the file's end (a held sound at -16 to -22 dB, its crossing rate a voice's, cut by the file): said again unchanged, takes c and d"
+  "zv55b3": "takes a and b both still voiced at the file's end (a held sound at -16 to -22 dB, its crossing rate a voice's, cut by the file): said again unchanged, takes c and d",
+  "zv55C": "takes a and b both end inside their last word ('to': its t at 1.81 s, its vowel to the file's end); a trim at 1.80 took the word (heard after it: 'like I told her.'): said again unchanged, takes c and d"
  }
 }

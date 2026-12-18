@@ -115,6 +115,9 @@ CHOSEN = {    # (v33.0: picks made by the voice or the words where the measures 
     # THE CLERK'S THAI LINE: no transcriber here reads Thai; both takes end clean (-64 and -85 dB), no hole; a the tighter
     # read, as the house rule picks, and the closer to his own voice (0.78, b 0.64)
     'ck55a3': ('a', 'the Thai line, read by its measures and his voice: a clean, the tighter read, 0.78 to his own lines'),
+    # (said again: a and b end inside their last word, 'to', its vowel running to the file's end; read by 30 ms steps of
+    #  loudness and crossing rate: c's 't' at 1.96 s, its vowel to 2.26, falling to -38 dB at its end; d's vowel to its end)
+    'zv55C': ('c', "its last word whole: c's 'to' ends at 2.26 s and falls to -38 dB; d's runs to its file's end"),
 }
 
 def score(t, who, nwords, med=None, pali=False):

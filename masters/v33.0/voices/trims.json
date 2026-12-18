@@ -1,5 +1,9 @@
 {
  "about": "v33.0: takes whose words end before their file does, a breath or a held sound laid after them by the generator (eleven_v3, Brian): the chain keeps each to `keep` seconds of the take (the voice's end, read to 10 ms by its loudness and its crossing rate: a breath crosses zero fast, a voice slowly) and fades its last `fade` seconds. The picker's end test reads the transcriber's last word, which runs to the file's end over a breath; these were read by the sound itself.",
- "zv55m1": {"take": "c", "keep": 4.68, "fade": 0.05, "why": "the voice strong to 4.61 s, its 't' to 4.67; then a breath to the end (crossing 755 to 1308 a second): cut at 4.68"},
- "zv55C": {"take": "a", "keep": 1.80, "fade": 0.04, "why": "'to.' ends at 1.78 s (-37 dB, then -55); then a breath and a low sound to the end: cut at 1.80"}
+ "zv55m1": {
+  "take": "c",
+  "keep": 4.68,
+  "fade": 0.05,
+  "why": "the voice strong to 4.61 s, its 't' to 4.67; then a breath to the end (crossing 755 to 1308 a second): cut at 4.68"
+ }
 }

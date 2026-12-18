@@ -107,27 +107,27 @@
      line is voiced (the queue books its window by it and every film's times are built from it, so a measured take moves
      what follows it: v5.15). The names are QUOTED on purpose: build.py gives a sound to a chapter's own pack only when the
      chapter names it in quotes (v21.1). */
-  const SECS = {      // 0 of 94 MEASURED from their takes; the other 94 PROVISIONAL (words / 2.3 s)
+  const SECS = {      // 94 of 94 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
     /* Master Zavier (the player) */
-    'zv55o1': 5.22, 'zv55o2': 2.17, 'zv55o3': 1.3, 'zv55o4': 0.43, 'zv55o5': 7.83, 'zv55r1': 1.3, 'zv55r2': 5.65,
-    'zv55r3': 0.43, 'zv55k1': 2.17, 'zv55k2': 1.74, 'zv55k3': 1.74, 'zv55k4': 5.65, 'zv55h1': 3.48, 'zv55h2': 1.74,
-    'zv55m1': 6.09, 'zv55m2': 8.26, 'zv55l1': 13.48, 'zv55l2': 3.91, 'zv55l3': 2.17, 'zv55q1': 6.96, 'zv55q2': 6.52,
-    'zv55a1': 1.74, 'zv55a9': 1.74, 'zv55a2': 3.04, 'zv55a3': 1.3, 'zv55a4': 3.48, 'zv55a5': 0.43, 'zv55a6': 0.43,
-    'zv55b1': 1.3, 'zv55b2': 1.3, 'zv55b3': 7.83, 'zv55c1': 2.61, 'zv55c2': 2.17, 'zv55c3': 10, 'zv55d1': 2.61,
-    'zv55d2': 0.87, 'zv55d3': 9.57, 'zv55A': 3.48, 'zv55B': 2.61, 'zv55C': 3.48, 'zv55D': 3.04,
+    'zv55o1': 3.69, 'zv55o2': 1.37, 'zv55o3': 1.13, 'zv55o4': 1.05, 'zv55o5': 6.65, 'zv55r1': 1.69, 'zv55r2': 5.15,
+    'zv55r3': 1.53, 'zv55k1': 2.17, 'zv55k2': 2.41, 'zv55k3': 2.17, 'zv55k4': 3.93, 'zv55h1': 1.93, 'zv55h2': 1.93,
+    'zv55m1': 4.69, 'zv55m2': 8.89, 'zv55l1': 12.49, 'zv55l2': 4.57, 'zv55l3': 2.33, 'zv55q1': 5.85, 'zv55q2': 7.53,
+    'zv55a1': 1.85, 'zv55a9': 1.93, 'zv55a2': 2.65, 'zv55a3': 1.53, 'zv55a4': 3.45, 'zv55a5': 0.64, 'zv55a6': 0.65,
+    'zv55b1': 1.37, 'zv55b2': 1.05, 'zv55b3': 6.65, 'zv55c1': 2.81, 'zv55c2': 1.45, 'zv55c3': 7.53, 'zv55d1': 2.09,
+    'zv55d2': 0.89, 'zv55d3': 5.29, 'zv55A': 2.65, 'zv55B': 1.69, 'zv55C': 2.33, 'zv55D': 1.69,
     /* Cheryl */
-    'ch55o1': 5.65, 'ch55o2': 2.17, 'ch55o3': 3.48, 'ch55o4': 2.61, 'ch55o5': 1.3, 'ch55o6': 1.3, 'ch55k1': 4.35,
-    'ch55k0': 2.61, 'ch55k2': 1.3, 'ch55k3': 1.3, 'ch55k4': 1.3, 'ch55h1': 2.61, 'ch55h2': 2.17, 'ch55h3': 1.74,
-    'ch55m1': 0.43, 'ch55m2': 0.87, 'ch55m3': 1.3, 'ch55m4': 2.61, 'ch55a1': 0.43, 'ch55a2': 0.87, 'ch55a9': 4.35,
-    'ch55a3': 4.35, 'ch55a4': 1.3, 'ch55a5': 2.17, 'ch55a6': 0.87, 'ch55a7': 1.74, 'ch55b1': 1.3, 'ch55b2': 1.74,
-    'ch55b3': 0.87, 'ch55b4': 5.65, 'ch55b5': 2.17, 'ch55b6': 6.09, 'ch55c1': 2.17, 'ch55c2': 1.74, 'ch55c3': 7.39,
-    'ch55c4': 3.91, 'ch55d1': 2.17, 'ch55d2': 0.87, 'ch55d9': 3.04, 'ch55d8': 0.87, 'ch55d3': 6.52, 'ch55d4': 2.61,
-    'ch55d5': 3.91, 'ch55d6': 4.78,
+    'ch55o1': 4.97, 'ch55o2': 3.16, 'ch55o3': 4.22, 'ch55o4': 2.45, 'ch55o5': 2.39, 'ch55o6': 1.48, 'ch55k1': 3.68,
+    'ch55k0': 2.24, 'ch55k2': 2.19, 'ch55k3': 1.49, 'ch55k4': 3.03, 'ch55h1': 2.75, 'ch55h2': 2.35, 'ch55h3': 2.2,
+    'ch55m1': 1.16, 'ch55m2': 2.2, 'ch55m3': 2.03, 'ch55m4': 3.51, 'ch55a1': 1.37, 'ch55a2': 1.43, 'ch55a9': 3.2,
+    'ch55a3': 4.33, 'ch55a4': 1.84, 'ch55a5': 2.63, 'ch55a6': 1.55, 'ch55a7': 2.68, 'ch55b1': 2.62, 'ch55b2': 2.22,
+    'ch55b3': 2.28, 'ch55b4': 5.29, 'ch55b5': 1.73, 'ch55b6': 6.25, 'ch55c1': 3.01, 'ch55c2': 2.2, 'ch55c3': 7.58,
+    'ch55c4': 2.62, 'ch55d1': 3.21, 'ch55d2': 2.29, 'ch55d9': 2.58, 'ch55d8': 1.56, 'ch55d3': 5.39, 'ch55d4': 2.9,
+    'ch55d5': 2.65, 'ch55d6': 4.43,
     /* the night clerk */
-    'ck55o1': 3.91, 'ck55o2': 2.17, 'ck55a1': 2.17, 'ck55a2': 2.17, 'ck55a3': 0.87, 'ck55b1': 2.17, 'ck55b2': 2.17,
-    'ck55d1': 0.87,
+    'ck55o1': 4.69, 'ck55o2': 2.1, 'ck55a1': 3.76, 'ck55a2': 1.78, 'ck55a3': 3.2, 'ck55b1': 3.76, 'ck55b2': 1.78,
+    'ck55d1': 1.53,
     /* the taxi driver */
-    'dr55o1': 0.87
+    'dr55o1': 1.41
   };
   /* every line's words: key: [who, where in the chapter, the words exactly as said] */
   const LINES = {
@@ -253,7 +253,7 @@
   };
   /* the lines whose takes have landed and been measured (their rows carry `secs`): a line not in it has no take yet,
      and the play shows its words at once rather than wait for a sound that will not come (c_play.js sayLine) */
-  const VOICED = new Set([]);
+  const VOICED = new Set(['zv55o1', 'ch55o1', 'zv55o2', 'ch55o2', 'dr55o1', 'ck55o1', 'ch55o3', 'zv55o3', 'ch55o4', 'ck55o2', 'ch55o5', 'ch55o6', 'zv55o4', 'zv55o5', 'zv55r1', 'zv55r2', 'zv55r3', 'ch55k1', 'ch55k0', 'zv55k1', 'ch55k2', 'zv55k2', 'ch55k3', 'zv55k3', 'ch55k4', 'zv55k4', 'ch55h1', 'ch55h2', 'zv55h1', 'ch55h3', 'zv55h2', 'ch55m1', 'zv55m1', 'ch55m2', 'ch55m3', 'zv55m2', 'ch55m4', 'zv55l1', 'zv55l2', 'zv55l3', 'zv55q1', 'zv55q2', 'ch55a1', 'ch55a2', 'zv55a1', 'ch55a9', 'zv55a9', 'zv55a2', 'ch55a3', 'zv55a3', 'ch55a4', 'zv55a4', 'ck55a1', 'ck55a2', 'ck55a3', 'ch55a5', 'ch55a6', 'zv55a5', 'ch55a7', 'zv55a6', 'ch55b1', 'ch55b2', 'ch55b3', 'ch55b4', 'zv55b1', 'ch55b5', 'zv55b2', 'ck55b1', 'ck55b2', 'zv55b3', 'ch55b6', 'ch55c1', 'zv55c1', 'ch55c2', 'ch55c3', 'zv55c2', 'ch55c4', 'zv55c3', 'ch55d1', 'zv55d1', 'ch55d2', 'ch55d9', 'ch55d8', 'ch55d3', 'ch55d4', 'zv55d2', 'ch55d5', 'ck55d1', 'zv55d3', 'ch55d6', 'zv55A', 'zv55B', 'zv55C', 'zv55D']);
   /* who speaks, as a caption names them (a line whose take has not landed is shown, not lost) */
   const WHO = { zv: "Master Zavier", ch: "Cheryl", ck: "the night clerk", dr: "the taxi driver" };
   /* LINES END */
@@ -8385,14 +8385,20 @@
     /* (M7) HER PHONE'S LIGHT ON HER FACE (the back seat): a cool light from her lap, laid by her own materials' shader on
        what faces it and by her own paint's colour, so her dark hair stays dark (build 42 added a flat cool emissive to all
        of her and turned her hair blue): painted, never a light (v15.1). Each material's program is built once, the first
-       time it is asked for (the opening's black); `k` 0 lays nothing. `dirW` the way from her face to the light */
-    const PHL = { c: { value: new THREE.Color(0, 0, 0) }, d: { value: new THREE.Vector3(0, -1, 0) } };
+       time it is asked for (the opening's black); `k` 0 lays nothing. `dirW` the way from her face to the light.
+       (build 45, a desktop's close shot: a white line ran along her hairline and pale patches lay under her eyes and on
+       her ears' rims; with the light laid off they went, measured by the same picture: the hair's lower edge faces the
+       phone and its border texels are her skin's. So the light is laid only on her face UNDER her eyes, `yCut` the world
+       height it fades out over, 3 cm: a phone held low lights the chin, the lips and under the nose) */
+    const PHL = { c: { value: new THREE.Color(0, 0, 0) }, d: { value: new THREE.Vector3(0, -1, 0) }, y: { value: -1e4 } };
     const phoneHook = function (sh) {
-      sh.uniforms.uPhC = PHL.c; sh.uniforms.uPhD = PHL.d;
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uPhC;\nuniform vec3 uPhD;')
-        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ vec3 nPh = inverseTransformDirection(normal, viewMatrix); totalEmissiveRadiance += uPhC * diffuseColor.rgb * max(dot(nPh, uPhD), 0.0); }');
+      sh.uniforms.uPhC = PHL.c; sh.uniforms.uPhD = PHL.d; sh.uniforms.uPhY = PHL.y;
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vPhY;')
+        .replace('#include <project_vertex>', '#include <project_vertex>\nvPhY = (modelMatrix * vec4(transformed, 1.0)).y;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uPhC;\nuniform vec3 uPhD;\nuniform float uPhY;\nvarying float vPhY;')
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ vec3 nPh = inverseTransformDirection(normal, viewMatrix); totalEmissiveRadiance += uPhC * diffuseColor.rgb * max(dot(nPh, uPhD), 0.0) * smoothstep(uPhY + 0.03, uPhY, vPhY); }');
     };
-    function phoneLight(P, k, dirW) {
+    function phoneLight(P, k, dirW, yCut) {
       if (!P || !P.group) return;
       P.group.traverse(o => { if (!o.isMesh || !o.material) return; for (const m of (Array.isArray(o.material) ? o.material : [o.material])) {
         if (!m.isMeshStandardMaterial || m.userData.phHook) continue;
@@ -8401,6 +8407,7 @@
         m.customProgramCacheKey = () => 'phoneLight:' + pk;
         m.userData.phHook = true; m.needsUpdate = true; } });
       PHL.c.value.setRGB(0.5 * k, 0.72 * k, 1.05 * k); if (dirW) PHL.d.value.copy(dirW).normalize();
+      PHL.y.value = yCut != null ? yCut : -1e4;
     }
     /* his hands are never drawn in a film (every shot is his eyes, and no hand of his is shown: R17): the hands' own scene
        hidden on every frame of a film (the engine shows it again after one) */
@@ -8585,7 +8592,10 @@
           /* her eyes on her phone; lifted to him for her answer about the carpet, and down again */
           const up = Number.isFinite(T.ch55o2) ? smo(c01((t - T.ch55o2 + 0.3) / 0.45)) * (1 - smo(c01((t - T.ch55o2 - 1.6) / 0.6))) : 0;
           seatF(cast.cheryl, CAB.her, t, [phW[0] + (eyeW[0] - phW[0]) * up, phW[1] + (eyeW[1] - phW[1]) * up, phW[2] + (eyeW[2] - phW[2]) * up], 0.75 + 0.25 * up);
-          { const hw = WORLD.cabWorld(CAB.her); _phd.set(phW[0] - hw.x, phW[1] - hw.y, phW[2] - hw.z); phoneLight(cast.cheryl, 1, _phd); }
+          /* (the cut under her eyes: her head bone's height, its eyes 6 cm over it on her rig, measured in the cab: 1.19) */
+          { const hw = WORLD.cabWorld(CAB.her); _phd.set(phW[0] - hw.x, phW[1] - hw.y, phW[2] - hw.z);
+            let yc = hw.y + 0.045; if (cast.cheryl && cast.cheryl.head) { cast.cheryl.head.getWorldPosition(_seV); yc = _seV.y + 0.045; }
+            phoneLight(cast.cheryl, 0.8 - 0.3 * up, _phd, yc); }
           const ah = WORLD.cabWorld([CAB.drv[0], 1.2, -6.0]); seatF(cast.driver, CAB.drv, t, [ah.x, ah.y, ah.z]);
         } else {
           WORLD.cabAt(null); phoneLight(cast.cheryl, 0); hideF(cast.driver);
@@ -9353,6 +9363,29 @@
     for (const n of SAID.link) capAt(api, T[n], n);
     for (const n of SAID.quiet) capAt(api, T[n], n);
     { const sfx = api.sfx;                                       // (each voiced line's take on its own start)
+        if (T.ch55a1 != null) sfx(T.ch55a1, 'ch55a1', 1);
+        if (T.ch55a2 != null) sfx(T.ch55a2, 'ch55a2', 1);
+        if (T.zv55a1 != null) sfx(T.zv55a1, 'zv55a1', 1);
+        if (T.ch55a9 != null) sfx(T.ch55a9, 'ch55a9', 1);
+        if (T.zv55a9 != null) sfx(T.zv55a9, 'zv55a9', 1);
+        if (T.zv55a2 != null) sfx(T.zv55a2, 'zv55a2', 1);
+        if (T.ch55a3 != null) sfx(T.ch55a3, 'ch55a3', 1);
+        if (T.zv55a3 != null) sfx(T.zv55a3, 'zv55a3', 1);
+        if (T.ch55a4 != null) sfx(T.ch55a4, 'ch55a4', 1);
+        if (T.zv55a4 != null) sfx(T.zv55a4, 'zv55a4', 1);
+        if (T.ck55a1 != null) sfx(T.ck55a1, 'ck55a1', 1);
+        if (T.ck55a2 != null) sfx(T.ck55a2, 'ck55a2', 1);
+        if (T.ck55a3 != null) sfx(T.ck55a3, 'ck55a3', 1);
+        if (T.ch55a5 != null) sfx(T.ch55a5, 'ch55a5', 1);
+        if (T.ch55a6 != null) sfx(T.ch55a6, 'ch55a6', 1);
+        if (T.zv55a5 != null) sfx(T.zv55a5, 'zv55a5', 1);
+        if (T.ch55a7 != null) sfx(T.ch55a7, 'ch55a7', 1);
+        if (T.zv55a6 != null) sfx(T.zv55a6, 'zv55a6', 1);
+        if (T.zv55l1 != null) sfx(T.zv55l1, 'zv55l1', 1);
+        if (T.zv55l2 != null) sfx(T.zv55l2, 'zv55l2', 1);
+        if (T.zv55l3 != null) sfx(T.zv55l3, 'zv55l3', 1);
+        if (T.zv55q1 != null) sfx(T.zv55q1, 'zv55q1', 1);
+        if (T.zv55q2 != null) sfx(T.zv55q2, 'zv55q2', 1);
     }
   }
   function scEndB(c, s, api) {
@@ -9361,6 +9394,22 @@
     for (const n of SAID.link) capAt(api, T[n], n);
     for (const n of SAID.quiet) capAt(api, T[n], n);
     { const sfx = api.sfx;
+        if (T.ch55b1 != null) sfx(T.ch55b1, 'ch55b1', 1);
+        if (T.ch55b2 != null) sfx(T.ch55b2, 'ch55b2', 1);
+        if (T.ch55b3 != null) sfx(T.ch55b3, 'ch55b3', 1);
+        if (T.ch55b4 != null) sfx(T.ch55b4, 'ch55b4', 1);
+        if (T.zv55b1 != null) sfx(T.zv55b1, 'zv55b1', 1);
+        if (T.ch55b5 != null) sfx(T.ch55b5, 'ch55b5', 1);
+        if (T.zv55b2 != null) sfx(T.zv55b2, 'zv55b2', 1);
+        if (T.ck55b1 != null) sfx(T.ck55b1, 'ck55b1', 1);
+        if (T.ck55b2 != null) sfx(T.ck55b2, 'ck55b2', 1);
+        if (T.zv55b3 != null) sfx(T.zv55b3, 'zv55b3', 1);
+        if (T.ch55b6 != null) sfx(T.ch55b6, 'ch55b6', 1);
+        if (T.zv55l1 != null) sfx(T.zv55l1, 'zv55l1', 1);
+        if (T.zv55l2 != null) sfx(T.zv55l2, 'zv55l2', 1);
+        if (T.zv55l3 != null) sfx(T.zv55l3, 'zv55l3', 1);
+        if (T.zv55q1 != null) sfx(T.zv55q1, 'zv55q1', 1);
+        if (T.zv55q2 != null) sfx(T.zv55q2, 'zv55q2', 1);
     }
   }
   function scEndC(c, s, api) {
@@ -9369,6 +9418,18 @@
     for (const n of SAID.link) capAt(api, T[n], n);
     for (const n of SAID.quiet) capAt(api, T[n], n);
     { const sfx = api.sfx;
+        if (T.ch55c1 != null) sfx(T.ch55c1, 'ch55c1', 1);
+        if (T.zv55c1 != null) sfx(T.zv55c1, 'zv55c1', 1);
+        if (T.ch55c2 != null) sfx(T.ch55c2, 'ch55c2', 1);
+        if (T.ch55c3 != null) sfx(T.ch55c3, 'ch55c3', 1);
+        if (T.zv55c2 != null) sfx(T.zv55c2, 'zv55c2', 1);
+        if (T.ch55c4 != null) sfx(T.ch55c4, 'ch55c4', 1);
+        if (T.zv55c3 != null) sfx(T.zv55c3, 'zv55c3', 1);
+        if (T.zv55l1 != null) sfx(T.zv55l1, 'zv55l1', 1);
+        if (T.zv55l2 != null) sfx(T.zv55l2, 'zv55l2', 1);
+        if (T.zv55l3 != null) sfx(T.zv55l3, 'zv55l3', 1);
+        if (T.zv55q1 != null) sfx(T.zv55q1, 'zv55q1', 1);
+        if (T.zv55q2 != null) sfx(T.zv55q2, 'zv55q2', 1);
     }
   }
   function scEndD(c, s, api) {
@@ -9377,6 +9438,23 @@
     for (const n of SAID.link) capAt(api, T[n], n);
     for (const n of SAID.quiet) capAt(api, T[n], n);
     { const sfx = api.sfx;
+        if (T.ch55d1 != null) sfx(T.ch55d1, 'ch55d1', 1);
+        if (T.zv55d1 != null) sfx(T.zv55d1, 'zv55d1', 1);
+        if (T.ch55d2 != null) sfx(T.ch55d2, 'ch55d2', 1);
+        if (T.ch55d9 != null) sfx(T.ch55d9, 'ch55d9', 1);
+        if (T.ch55d8 != null) sfx(T.ch55d8, 'ch55d8', 1);
+        if (T.ch55d3 != null) sfx(T.ch55d3, 'ch55d3', 1);
+        if (T.ch55d4 != null) sfx(T.ch55d4, 'ch55d4', 1);
+        if (T.zv55d2 != null) sfx(T.zv55d2, 'zv55d2', 1);
+        if (T.ch55d5 != null) sfx(T.ch55d5, 'ch55d5', 1);
+        if (T.ck55d1 != null) sfx(T.ck55d1, 'ck55d1', 1);
+        if (T.zv55d3 != null) sfx(T.zv55d3, 'zv55d3', 1);
+        if (T.ch55d6 != null) sfx(T.ch55d6, 'ch55d6', 1);
+        if (T.zv55l1 != null) sfx(T.zv55l1, 'zv55l1', 1);
+        if (T.zv55l2 != null) sfx(T.zv55l2, 'zv55l2', 1);
+        if (T.zv55l3 != null) sfx(T.zv55l3, 'zv55l3', 1);
+        if (T.zv55q1 != null) sfx(T.zv55q1, 'zv55q1', 1);
+        if (T.zv55q2 != null) sfx(T.zv55q2, 'zv55q2', 1);
     }
   }
   /* ================================================================ THE FILMS' CLOCKS AND CUES (masters/v33.0/parts/z_tail.js:
@@ -9404,6 +9482,20 @@
     fade(0.4, 2.2, 1, 0);                                               // (black, the city under it, then the picture)
     for (const n of SAID.open) capAt(api, T[n], n);
     { const sfx = api.sfx;                                       // (each voiced line's take on its own start)
+        if (T.zv55o1 != null) sfx(T.zv55o1, 'zv55o1', 1);
+        if (T.ch55o1 != null) sfx(T.ch55o1, 'ch55o1', 1);
+        if (T.zv55o2 != null) sfx(T.zv55o2, 'zv55o2', 1);
+        if (T.ch55o2 != null) sfx(T.ch55o2, 'ch55o2', 1);
+        if (T.dr55o1 != null) sfx(T.dr55o1, 'dr55o1', 1);
+        if (T.ck55o1 != null) sfx(T.ck55o1, 'ck55o1', 1);
+        if (T.ch55o3 != null) sfx(T.ch55o3, 'ch55o3', 1);
+        if (T.zv55o3 != null) sfx(T.zv55o3, 'zv55o3', 1);
+        if (T.ch55o4 != null) sfx(T.ch55o4, 'ch55o4', 1);
+        if (T.ck55o2 != null) sfx(T.ck55o2, 'ck55o2', 1);
+        if (T.ch55o5 != null) sfx(T.ch55o5, 'ch55o5', 1);
+        if (T.ch55o6 != null) sfx(T.ch55o6, 'ch55o6', 1);
+        if (T.zv55o4 != null) sfx(T.zv55o4, 'zv55o4', 1);
+        if (T.zv55o5 != null) sfx(T.zv55o5, 'zv55o5', 1);
     }
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
@@ -9428,6 +9520,11 @@
     tr(0, T.end, (k, t) => F.frame(t), rawK);
     for (const n of SAID.knockB) capAt(api, T[n], n);
     { const sfx = api.sfx;
+        if (T.zv55k2 != null) sfx(T.zv55k2, 'zv55k2', 1);
+        if (T.ch55k3 != null) sfx(T.ch55k3, 'ch55k3', 1);
+        if (T.zv55k3 != null) sfx(T.zv55k3, 'zv55k3', 1);
+        if (T.ch55k4 != null) sfx(T.ch55k4, 'ch55k4', 1);
+        if (T.zv55k4 != null) sfx(T.zv55k4, 'zv55k4', 1);
     }
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
@@ -9437,6 +9534,10 @@
     tr(0, T.end, (k, t) => F.frame(t), rawK);
     for (const n of SAID.knock) capAt(api, T[n], n);
     { const sfx = api.sfx;
+        if (T.ch55k1 != null) sfx(T.ch55k1, 'ch55k1', 1);
+        if (T.ch55k0 != null) sfx(T.ch55k0, 'ch55k0', 1);
+        if (T.zv55k1 != null) sfx(T.zv55k1, 'zv55k1', 1);
+        if (T.ch55k2 != null) sfx(T.ch55k2, 'ch55k2', 1);
     }
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
@@ -9459,6 +9560,8 @@
     tr(0, T.end, (k, t) => F.frame(t), rawK);
     for (const n of SAID.mirror) capAt(api, T[n], n);
     { const sfx = api.sfx;
+        if (T.ch55m1 != null) sfx(T.ch55m1, 'ch55m1', 1);
+        if (T.zv55m1 != null) sfx(T.zv55m1, 'zv55m1', 1);
     }
     api.eventWait(T.trip, { kind: 'timed', ring: true, demo: 'quick', at: stage.films.films.tripAt(), word: finePtr ? DATA.words.quickHerKey : DATA.words.quickHer,
                             open: 0, close: QUICK55.close, guard: 0.15 }, (r) => { if (!(r && r.ok)) stage.night('X'); });
@@ -9476,6 +9579,10 @@
     tr(0, T.end, (k, t) => F.frame(t), rawK);
     for (const n of SAID.mirrorB) capAt(api, T[n], n);
     { const sfx = api.sfx;
+        if (T.ch55m2 != null) sfx(T.ch55m2, 'ch55m2', 1);
+        if (T.ch55m3 != null) sfx(T.ch55m3, 'ch55m3', 1);
+        if (T.zv55m2 != null) sfx(T.zv55m2, 'zv55m2', 1);
+        if (T.ch55m4 != null) sfx(T.ch55m4, 'ch55m4', 1);
     }
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }

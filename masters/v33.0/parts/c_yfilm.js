@@ -41,14 +41,20 @@
     /* (M7) HER PHONE'S LIGHT ON HER FACE (the back seat): a cool light from her lap, laid by her own materials' shader on
        what faces it and by her own paint's colour, so her dark hair stays dark (build 42 added a flat cool emissive to all
        of her and turned her hair blue): painted, never a light (v15.1). Each material's program is built once, the first
-       time it is asked for (the opening's black); `k` 0 lays nothing. `dirW` the way from her face to the light */
-    const PHL = { c: { value: new THREE.Color(0, 0, 0) }, d: { value: new THREE.Vector3(0, -1, 0) } };
+       time it is asked for (the opening's black); `k` 0 lays nothing. `dirW` the way from her face to the light.
+       (build 45, a desktop's close shot: a white line ran along her hairline and pale patches lay under her eyes and on
+       her ears' rims; with the light laid off they went, measured by the same picture: the hair's lower edge faces the
+       phone and its border texels are her skin's. So the light is laid only on her face UNDER her eyes, `yCut` the world
+       height it fades out over, 3 cm: a phone held low lights the chin, the lips and under the nose) */
+    const PHL = { c: { value: new THREE.Color(0, 0, 0) }, d: { value: new THREE.Vector3(0, -1, 0) }, y: { value: -1e4 } };
     const phoneHook = function (sh) {
-      sh.uniforms.uPhC = PHL.c; sh.uniforms.uPhD = PHL.d;
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uPhC;\nuniform vec3 uPhD;')
-        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ vec3 nPh = inverseTransformDirection(normal, viewMatrix); totalEmissiveRadiance += uPhC * diffuseColor.rgb * max(dot(nPh, uPhD), 0.0); }');
+      sh.uniforms.uPhC = PHL.c; sh.uniforms.uPhD = PHL.d; sh.uniforms.uPhY = PHL.y;
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vPhY;')
+        .replace('#include <project_vertex>', '#include <project_vertex>\nvPhY = (modelMatrix * vec4(transformed, 1.0)).y;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uPhC;\nuniform vec3 uPhD;\nuniform float uPhY;\nvarying float vPhY;')
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ vec3 nPh = inverseTransformDirection(normal, viewMatrix); totalEmissiveRadiance += uPhC * diffuseColor.rgb * max(dot(nPh, uPhD), 0.0) * smoothstep(uPhY + 0.03, uPhY, vPhY); }');
     };
-    function phoneLight(P, k, dirW) {
+    function phoneLight(P, k, dirW, yCut) {
       if (!P || !P.group) return;
       P.group.traverse(o => { if (!o.isMesh || !o.material) return; for (const m of (Array.isArray(o.material) ? o.material : [o.material])) {
         if (!m.isMeshStandardMaterial || m.userData.phHook) continue;
@@ -57,6 +63,7 @@
         m.customProgramCacheKey = () => 'phoneLight:' + pk;
         m.userData.phHook = true; m.needsUpdate = true; } });
       PHL.c.value.setRGB(0.5 * k, 0.72 * k, 1.05 * k); if (dirW) PHL.d.value.copy(dirW).normalize();
+      PHL.y.value = yCut != null ? yCut : -1e4;
     }
     /* his hands are never drawn in a film (every shot is his eyes, and no hand of his is shown: R17): the hands' own scene
        hidden on every frame of a film (the engine shows it again after one) */
@@ -241,7 +248,10 @@
           /* her eyes on her phone; lifted to him for her answer about the carpet, and down again */
           const up = Number.isFinite(T.ch55o2) ? smo(c01((t - T.ch55o2 + 0.3) / 0.45)) * (1 - smo(c01((t - T.ch55o2 - 1.6) / 0.6))) : 0;
           seatF(cast.cheryl, CAB.her, t, [phW[0] + (eyeW[0] - phW[0]) * up, phW[1] + (eyeW[1] - phW[1]) * up, phW[2] + (eyeW[2] - phW[2]) * up], 0.75 + 0.25 * up);
-          { const hw = WORLD.cabWorld(CAB.her); _phd.set(phW[0] - hw.x, phW[1] - hw.y, phW[2] - hw.z); phoneLight(cast.cheryl, 1, _phd); }
+          /* (the cut under her eyes: her head bone's height, its eyes 6 cm over it on her rig, measured in the cab: 1.19) */
+          { const hw = WORLD.cabWorld(CAB.her); _phd.set(phW[0] - hw.x, phW[1] - hw.y, phW[2] - hw.z);
+            let yc = hw.y + 0.045; if (cast.cheryl && cast.cheryl.head) { cast.cheryl.head.getWorldPosition(_seV); yc = _seV.y + 0.045; }
+            phoneLight(cast.cheryl, 0.8 - 0.3 * up, _phd, yc); }
           const ah = WORLD.cabWorld([CAB.drv[0], 1.2, -6.0]); seatF(cast.driver, CAB.drv, t, [ah.x, ah.y, ah.z]);
         } else {
           WORLD.cabAt(null); phoneLight(cast.cheryl, 0); hideF(cast.driver);

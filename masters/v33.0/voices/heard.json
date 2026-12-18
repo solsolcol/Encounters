@@ -1,0 +1,378 @@
+{
+ "zv55o1": {
+  "take": "a",
+  "heard": "On one of my trips to Thailand, I traveled with a friend."
+ },
+ "ch55o1": {
+  "take": "a",
+  "heard": "Reviews say the view is nice. One star off because of the carpet."
+ },
+ "zv55o2": {
+  "take": "a",
+  "heard": "What's wrong with the carpet?"
+ },
+ "ch55o2": {
+  "take": "b",
+  "heard": "Doesn't say, just the carpet."
+ },
+ "dr55o1": {
+  "take": "a",
+  "heard": "Hotel crap."
+ },
+ "ck55o1": {
+  "take": "a",
+  "heard": "Two rooms 914 and 916 side by side cup"
+ },
+ "ch55o3": {
+  "take": "b",
+  "heard": "Side by side, if you snore, I'll know."
+ },
+ "zv55o3": {
+  "take": "b",
+  "heard": "I don't snore."
+ },
+ "ch55o4": {
+  "take": "a",
+  "heard": "That's what people who snore say."
+ },
+ "ck55o2": {
+  "take": "a",
+  "heard": "Breakfast 6-10, cup."
+ },
+ "ch55o5": {
+  "take": "a",
+  "heard": "Oh, the carpet!"
+ },
+ "ch55o6": {
+  "take": "b",
+  "heard": "Breakfast at seven?"
+ },
+ "zv55o4": {
+  "take": "a",
+  "heard": "seven."
+ },
+ "zv55o5": {
+  "take": "b",
+  "heard": "The hotel gave us separate rooms beside each other. After checking in, we each went into our own."
+ },
+ "zv55r1": {
+  "take": "a",
+  "heard": "Everything seemed normal."
+ },
+ "zv55r2": {
+  "take": "a",
+  "heard": "It seemed to come from one side of my room, near the mirror."
+ },
+ "zv55r3": {
+  "take": "a",
+  "heard": "Hello?"
+ },
+ "ch55k1": {
+  "take": "b",
+  "heard": "Are you pranking me? Were you knocking on my door?"
+ },
+ "ch55k0": {
+  "take": "b",
+  "heard": "It was right behind my bed!"
+ },
+ "zv55k1": {
+  "take": "a",
+  "heard": "No, I haven't touched anything."
+ },
+ "ch55k2": {
+  "take": "a",
+  "heard": "Then who's knocking?"
+ },
+ "zv55k2": {
+  "take": "a",
+  "heard": "Something's in that wall."
+ },
+ "ch55k3": {
+  "take": "a",
+  "heard": "Don't say that!"
+ },
+ "zv55k3": {
+  "take": "b",
+  "heard": "Old building. Pipes, maybe."
+ },
+ "ch55k4": {
+  "take": "b",
+  "heard": "PIPES. Okay. PIPES."
+ },
+ "zv55k4": {
+  "take": "a",
+  "heard": "That made both of us uneasy, so I followed her into her room."
+ },
+ "ch55h1": {
+  "take": "a",
+  "heard": "I thought it was you, honestly."
+ },
+ "ch55h2": {
+  "take": "b",
+  "heard": "It's coming from this wall."
+ },
+ "zv55h1": {
+  "take": "b",
+  "heard": "My room's on the other side of it."
+ },
+ "ch55h3": {
+  "take": "a",
+  "heard": "So, it is you."
+ },
+ "zv55h2": {
+  "take": "b",
+  "heard": "I'm standing right here."
+ },
+ "ch55m1": {
+  "take": "a",
+  "heard": "Zav!"
+ },
+ "zv55m1": {
+  "take": "c",
+  "heard": "One side of the mirror was shaking. Neither of us was anywhere near it."
+ },
+ "ch55m2": {
+  "take": "a",
+  "heard": "Sorry, sorry"
+ },
+ "ch55m3": {
+  "take": "a",
+  "heard": "Ah, my wrist!"
+ },
+ "zv55m2": {
+  "take": "b",
+  "heard": "Standing there, I felt that familiar sensation. By now, I recognized it. I knew something was about to happen."
+ },
+ "ch55m4": {
+  "take": "a",
+  "heard": "Zav, you okay? Your face is..."
+ },
+ "zv55l1": {
+  "take": "b",
+  "heard": "The connection came through strongly. I could see, I could hear, I knew exactly where I was. But I couldn't control my body or the words coming out of my mouth."
+ },
+ "zv55l2": {
+  "take": "a",
+  "heard": "It wasn't simply chanting. It felt like an exchange."
+ },
+ "zv55l3": {
+  "take": "a",
+  "heard": "Don't move. Let it talk."
+ },
+ "zv55q1": {
+  "take": "a",
+  "heard": "Eventually, it went quiet, and I had control again. I still don't know what was discussed."
+ },
+ "zv55q2": {
+  "take": "a",
+  "heard": "but I had one extremely strong instinct. Change the room. I didn't argue with it."
+ },
+ "ch55a1": {
+  "take": "b",
+  "heard": "Okay..."
+ },
+ "ch55a2": {
+  "take": "a",
+  "heard": "You're sure?"
+ },
+ "zv55a1": {
+  "take": "a",
+  "heard": "Go. I'll come out."
+ },
+ "ch55a9": {
+  "take": "b",
+  "heard": "If it's pipes, why do I have to go out?"
+ },
+ "zv55a9": {
+  "take": "b",
+  "heard": "Please, just wait outside."
+ },
+ "zv55a2": {
+  "take": "a",
+  "heard": "She stepped outside, and I stayed alone."
+ },
+ "ch55a3": {
+  "take": "b",
+  "heard": "I could hear you talking. Who were you talking to?"
+ },
+ "zv55a3": {
+  "take": "a",
+  "heard": "I don't know."
+ },
+ "ch55a4": {
+  "take": "b",
+  "heard": "You don't know."
+ },
+ "zv55a4": {
+  "take": "a",
+  "heard": "We need to change rooms, both of them."
+ },
+ "ck55a1": {
+  "take": "a",
+  "heard": "12th floor up, 1203, 1205."
+ },
+ "ck55a2": {
+  "take": "a",
+  "heard": "Ice for the wrist, Krab?"
+ },
+ "ck55a3": {
+  "take": "a",
+  "heard": "Homegowning sea, Iglaua"
+ },
+ "ch55a5": {
+  "take": "a",
+  "heard": "He didn't even ask why."
+ },
+ "ch55a6": {
+  "take": "a",
+  "heard": "You awake?"
+ },
+ "zv55a5": {
+  "take": "a",
+  "heard": "Yes."
+ },
+ "ch55a7": {
+  "take": "b",
+  "heard": "Me too. Still seven?"
+ },
+ "zv55a6": {
+  "take": "a",
+  "heard": "Seven."
+ },
+ "ch55b1": {
+  "take": "b",
+  "heard": "Yes! Okay! Yes!"
+ },
+ "ch55b2": {
+  "take": "b",
+  "heard": "Zav? Come on! Zav!"
+ },
+ "ch55b3": {
+  "take": "a",
+  "heard": "Zav, please."
+ },
+ "ch55b4": {
+  "take": "b",
+  "heard": "You were talking to the mirror. What was that? What language was that?"
+ },
+ "zv55b1": {
+  "take": "a",
+  "heard": "I don't know."
+ },
+ "ch55b5": {
+  "take": "a",
+  "heard": "Does that happen a lot?"
+ },
+ "zv55b2": {
+  "take": "a",
+  "heard": "Not like that."
+ },
+ "ck55b1": {
+  "take": "a",
+  "heard": "12th floor up, 1203, 1205."
+ },
+ "ck55b2": {
+  "take": "a",
+  "heard": "Ice for the wrist, Krab?"
+ },
+ "zv55b3": {
+  "take": "d",
+  "heard": "We tried to leave together. It came through me at the door anyway, with her right behind me."
+ },
+ "ch55b6": {
+  "take": "b",
+  "heard": "No, I'm okay. Just a weird hotel. Yeah, I'll tell you when I'm back."
+ },
+ "ch55c1": {
+  "take": "a",
+  "heard": "Shake you how? Like, hard?"
+ },
+ "zv55c1": {
+  "take": "b",
+  "heard": "If it goes wrong, you'll know."
+ },
+ "ch55c2": {
+  "take": "a",
+  "heard": "Zav! Zav, wake up!"
+ },
+ "ch55c3": {
+  "take": "a",
+  "heard": "You said to shake you your eyes were I'm sorry. Did I do it wrong? I'm sorry"
+ },
+ "zv55c2": {
+  "take": "a",
+  "heard": "You did what I asked."
+ },
+ "ch55c4": {
+  "take": "b",
+  "heard": "Can I sit in your room for a while?"
+ },
+ "zv55c3": {
+  "take": "a",
+  "heard": "I asked her to shake me, and she did. She broke something that needed to finish, and she thought it was her fault."
+ },
+ "ch55d1": {
+  "take": "b",
+  "heard": "Pipes? The mirror was shaking."
+ },
+ "zv55d1": {
+  "take": "b",
+  "heard": "Old building, take my room. Here."
+ },
+ "ch55d2": {
+  "take": "b",
+  "heard": "Okay, night."
+ },
+ "ch55d9": {
+  "take": "a",
+  "heard": "You just said something's in the wall."
+ },
+ "ch55d8": {
+  "take": "a",
+  "heard": "Fine. Night."
+ },
+ "ch55d3": {
+  "take": "a",
+  "heard": "There was someone in the mirror, in your room, standing behind me in the mirror!"
+ },
+ "ch55d4": {
+  "take": "a",
+  "heard": "It wasn't the pipes! You knew!"
+ },
+ "zv55d2": {
+  "take": "b",
+  "heard": "I'm sorry."
+ },
+ "ch55d5": {
+  "take": "b",
+  "heard": "Can I have a room on a different floor?"
+ },
+ "ck55d1": {
+  "take": "a",
+  "heard": "15. Crap."
+ },
+ "zv55d3": {
+  "take": "b",
+  "heard": "I told her it was the pipes, so she'd sleep. She was alone on the other side of the wall with it."
+ },
+ "ch55d6": {
+  "take": "b",
+  "heard": "Changed my flight. Going home today. Don't come to the airport."
+ },
+ "zv55A": {
+  "take": "a",
+  "heard": "I sent her out and let it talk."
+ },
+ "zv55B": {
+  "take": "b",
+  "heard": "It caught me at the door."
+ },
+ "zv55C": {
+  "take": "c",
+  "heard": "She shook me like I told her to."
+ },
+ "zv55D": {
+  "take": "b",
+  "heard": "I told her it was the pipes."
+ }
+}

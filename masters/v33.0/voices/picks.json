@@ -3662,9 +3662,9 @@
  "zv55C": {
   "who": "zv",
   "text": "[regretful] She shook me, like I told her to.",
-  "pick": "a",
-  "why": "the easier pace",
-  "med": 1.92,
+  "pick": "c",
+  "why": "its last word whole: c's 'to' ends at 2.26 s and falls to -38 dB; d's runs to its file's end",
+  "med": 1.98,
   "takes": {
    "a": {
     "len": 2.08,
@@ -3694,6 +3694,36 @@
     "tag_said": false,
     "clean_end": false,
     "wps": 4.35,
+    "heard": "She shook me, like I told her to."
+   },
+   "c": {
+    "len": 2.32,
+    "first": 0.0,
+    "last": 2.14,
+    "e_first": 0.0,
+    "e_last": 2.3,
+    "tail_db": -27.0,
+    "tail_rel": -13.9,
+    "hole": 0.24,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.48,
+    "heard": "She shook me, like I told her to."
+   },
+   "d": {
+    "len": 2.0,
+    "first": 0.0,
+    "last": 1.9,
+    "e_first": 0.02,
+    "e_last": 1.98,
+    "tail_db": -25.8,
+    "tail_rel": -8.2,
+    "hole": 0.22,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": false,
+    "wps": 4.08,
     "heard": "She shook me, like I told her to."
    }
   },

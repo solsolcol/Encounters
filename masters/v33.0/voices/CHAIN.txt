@@ -88,7 +88,7 @@ zv55d3    zv take b  the only clean and whole take  voice 0.08-5.26 s of 5.28, 4
 ch55d6    ch take b  the tighter read               voice 0.20-4.32 s of 4.48, 2.67 words a second  (a 4.16 s)  -> 4.43 s  [cast, RMS -16]
 zv55A     zv take a  the easier pace                voice 0.04-2.62 s of 2.64, 3.10 words a second  (b 2.10 s)  -> 2.65 s  [him]
 zv55B     zv take b  the easier pace                voice 0.04-1.62 s of 1.68, 3.80 words a second  (a 1.36 s)  -> 1.69 s  [him]
-zv55C     zv take a  the easier pace                voice 0.06-2.06 s of 2.08, 4.00 words a second  (b 1.84 s (cut on a word)); kept to 1.80 s, where its words end (a breath after them)  -> 1.81 s  [him]
+zv55C     zv take c  its last word whole: c's 'to' ends at 2.26 s and falls to -38 dB; d's runs to its file's end voice 0.00-2.30 s of 2.32, 3.48 words a second  (a 2.00 s (cut on a word), b 1.84 s (cut on a word), d 1.96 s (cut on a word))  -> 2.33 s  [him]
 zv55D     zv take b  not rushed                     voice 0.12-1.66 s of 1.68, 4.55 words a second  (a 1.36 s)  -> 1.69 s  [him]
 ck55b1    ck take a  the tighter read               voice 0.08-3.48 s of 3.76, 2.65 words a second  (b 3.50 s)  -> 3.76 s  [cast, RMS -16]
 ck55b2    ck take a  the easier pace                voice 0.10-1.66 s of 1.84, 3.21 words a second  (b 1.48 s)  -> 1.78 s  [cast, RMS -16]
