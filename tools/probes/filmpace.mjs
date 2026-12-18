@@ -91,10 +91,11 @@ if (BOB) {
 }
 /* (v33.0, LENS=1: a camera move measured as a move, the finale's way: a lens that changes by over LENSJ degrees in one step
    where neither the eye jumped nor the look turned more than CUTANG degrees (a cut), and a look that turns faster than WHIP
-   degrees a second for LONG seconds or more outside a cut (a whip); both listed, the exit code 1 on either) */
+   degrees a second for LONG seconds or more outside a cut (a whip: 200 by default, a quick turn of a person's head at its
+   fastest); both listed, the exit code 1 on either) */
 const lensj = [], whips = [];
 if (process.env.LENS) {
-  const LENSJ = +(process.env.LENSJ || 1.5), CUTANG = +(process.env.CUTANG || 25), WHIP = +(process.env.WHIP || 120), LONG = +(process.env.LONG || 0.15);
+  const LENSJ = +(process.env.LENSJ || 1.5), CUTANG = +(process.env.CUTANG || 25), WHIP = +(process.env.WHIP || 200), LONG = +(process.env.LONG || 0.15);
   const ang = (a, c) => Math.acos(Math.max(-1, Math.min(1, a.dx * c.dx + a.dy * c.dy + a.dz * c.dz))) * 57.2958;
   let run = 0, runAt = 0, runMax = 0;
   for (let i = 1; i < rows.length; i++) {

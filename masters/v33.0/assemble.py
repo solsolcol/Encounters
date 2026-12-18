@@ -71,6 +71,18 @@ COPY_FROM = {
 
 # (old, new): each `old` must occur exactly once in the assembled text
 EDITS = [
+    # (M7, build 63's films measured by tools/probes/filmpace.mjs LENS=1) THE LOOK BETWEEN TWO KEYS TURNED BY ITS ANGLE: the
+    # copied tracker drew a straight line between the two keys' aim points, so a turn from something in front of him to
+    # something beside or behind him swept that line past his own eye and the look whipped round at 375 to 426 degrees a
+    # second for an instant (the opening's doors, ending B's hold); the look now turns from the one direction to the other by
+    # its own angle (a slerp), at the shot's own ease, its distance between the two keys' (chapter 1's own films untouched)
+    ("      else f1Aim(pe, lp3(f1v(A.at), f1v(B.at), u), lp(A.roll || 0, B.roll || 0, u));",
+     "      else { const ea = f1v(A.eye), eb = f1v(B.eye), ta = f1v(A.at), tb = f1v(B.at), da = [ta[0] - ea[0], ta[1] - ea[1], ta[2] - ea[2]], db = [tb[0] - eb[0], tb[1] - eb[1], tb[2] - eb[2]];\n"
+     "        const la = Math.hypot(da[0], da[1], da[2]) || 1, lb = Math.hypot(db[0], db[1], db[2]) || 1, ua = da.map(q => q / la), ub = db.map(q => q / lb);\n"
+     "        const cs = Math.max(-1, Math.min(1, ua[0] * ub[0] + ua[1] * ub[1] + ua[2] * ub[2])), th = Math.acos(cs), L = la + (lb - la) * u;\n"
+     "        let w0 = 1 - u, w1 = u; if (th > 1e-3) { const sn = Math.sin(th) || 1e-6; w0 = Math.sin((1 - u) * th) / sn; w1 = Math.sin(u * th) / sn; }\n"
+     "        const dd = [ua[0] * w0 + ub[0] * w1, ua[1] * w0 + ub[1] * w1, ua[2] * w0 + ub[2] * w1], dl = Math.hypot(dd[0], dd[1], dd[2]) || 1;\n"
+     "        f1Aim(pe, [pe[0] + dd[0] / dl * L, pe[1] + dd[1] / dl * L, pe[2] + dd[2] / dl * L], lp(A.roll || 0, B.roll || 0, u)); }"),
     # (the people machinery copied from chapter 1) a body drawn without mipmaps: this chapter's own (p55...), the stand-ins'
     # and the bodies it casts from other chapters as their own chapters drew them (p54, p53, p51; p5 of episode 4 chapter 5,
     # p4 of chapter 4)

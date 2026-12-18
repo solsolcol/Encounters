@@ -8493,7 +8493,12 @@
       const pe = lp3(f1v(A.eye), f1v(B.eye), u);
       if (A.yaw != null || B.yaw != null || !A.at || !B.at) { const [ya, pa] = f1KeyYP(A), [yb, pb] = f1KeyYP(B);
         yaw.position.set(pe[0], pe[1], pe[2]); yaw.rotation.y = ya + angTo(ya, yb) * u; pitch.rotation.x = lp(pa, pb, u); camera.rotation.z = lp(A.roll || 0, B.roll || 0, u); }
-      else f1Aim(pe, lp3(f1v(A.at), f1v(B.at), u), lp(A.roll || 0, B.roll || 0, u));
+      else { const ea = f1v(A.eye), eb = f1v(B.eye), ta = f1v(A.at), tb = f1v(B.at), da = [ta[0] - ea[0], ta[1] - ea[1], ta[2] - ea[2]], db = [tb[0] - eb[0], tb[1] - eb[1], tb[2] - eb[2]];
+        const la = Math.hypot(da[0], da[1], da[2]) || 1, lb = Math.hypot(db[0], db[1], db[2]) || 1, ua = da.map(q => q / la), ub = db.map(q => q / lb);
+        const cs = Math.max(-1, Math.min(1, ua[0] * ub[0] + ua[1] * ub[1] + ua[2] * ub[2])), th = Math.acos(cs), L = la + (lb - la) * u;
+        let w0 = 1 - u, w1 = u; if (th > 1e-3) { const sn = Math.sin(th) || 1e-6; w0 = Math.sin((1 - u) * th) / sn; w1 = Math.sin(u * th) / sn; }
+        const dd = [ua[0] * w0 + ub[0] * w1, ua[1] * w0 + ub[1] * w1, ua[2] * w0 + ub[2] * w1], dl = Math.hypot(dd[0], dd[1], dd[2]) || 1;
+        f1Aim(pe, [pe[0] + dd[0] / dl * L, pe[1] + dd[1] / dl * L, pe[2] + dd[2] / dl * L], lp(A.roll || 0, B.roll || 0, u)); }
       f1Hold(A, B, u, nar);
       F1.shot = (A.name || '') + '>' + (B.name || '');
     }
@@ -8590,6 +8595,9 @@
       return {
         begin(api, s) { F1.s = s; F1.film = name; F1.lit = ''; F1.api = api; noHands(); },
         frame(t) {
+          /* (an ending's knock aside is laid on the lens's own turn after the shot; taken off before the shot is solved, or the
+             hold measured the knocked view and threw its lens 4.6 degrees as she shook him in C, filmpace LENS=1) */
+          camera.rotation.y = 0;
           noHands();
           let lk = looks[0][1]; for (const [t0, n] of looks) if (t >= t0) lk = n;
           f1Look(typeof lk === 'function' ? lk(t) : lk);
@@ -9042,7 +9050,9 @@
         her1 = T.door + 1.6; door0 = T.door - 0.05; door1 = T.door + 2.4;
       } else if (k === 'A' || k === 'D') {
         /* he stays; his eyes go with her to the door, rest on it as it shuts, and turn back to the glass */
-        keys.push(keyAt(her0, 'her', ASK, herHead(), { fp: 60, fd: 50 }),
+        /* (the lens the follow's own from the key before it: 60 to 62 degrees in a hundredth of a second was a snap with no cut,
+           filmpace LENS=1) */
+        keys.push(keyAt(her0, 'her', ASK, herHead(), { fp: 62, fd: 52 }),
                   keyAt(her0 + 0.01, 'follow', ASK, herHead(), { fp: 62, fd: 52 }),
                   keyAt(her1 - 0.4, 'follow', ASK, DOORPT, { fp: 62, fd: 52 }),
                   keyAt(T.link - 1.5, 'door', ASK, DOORPT, { fp: 62, fd: 52 }));
@@ -9062,13 +9072,18 @@
         const IN = [[BDOOR[0], BDOOR[2]], [R6.X(4.7), R6.Z(2.6)], [NEAR[0], NEAR[2]]], w0 = T.walkin, w1 = T.walkin + walkSecs(IN, 1.25);
         const OUTB = IN.slice().reverse(), o0 = T.change + 0.8, o1 = o0 + walkSecs(OUTB, 1.25);
         /* (the lens widens for what it must hold only past a pull: a pull of 0 held nothing, and the glass's top was cut, build 38) */
-        keys.push(held(T.link + 1.4, 'link', BDOOR, { fp: 26, fd: 20, back: 0.05 }),
-                  held(w0 - 0.01, 'held', BDOOR, { fp: 26, fd: 20, back: 0.05 }),
+        /* (filmpace LENS=1: the long lens came in over 1.4 s, a degree and a half a step; and it let go to the walk's lens in a
+           hundredth of a second, 31 to 58 degrees with his eye still at the door: it comes in over 2.4 s and widens over 1.5 s
+           before he walks) */
+        keys.push(held(T.link + 2.4, 'link', BDOOR, { fp: 26, fd: 20, back: 0.05 }),
+                  held(w0 - 1.5, 'held', BDOOR, { fp: 26, fd: 20, back: 0.05 }),
+                  keyAt(w0 - 0.01, 'widen', BDOOR, MID, { fp: 58, fd: 48 }),
                   ...walkKeys('cross', IN, w0, w1, MID, { fp: 58, fd: 48 }),
                   held(w1 + 0.5, 'held', NEAR, { back: 0.3 }),
                   /* (M7, the pace measure: the hold's 0.3 m pull dropped in a hundredth of a second as his walk back began, and his
-                     look whipped from the glass to her at the door in the same instant: both eased over 0.9 s before he walks) */
-                  held(o0 - 0.9, 'held', NEAR, { back: 0.3 }),
+                     look whipped from the glass to her at the door in the same instant: both eased before he walks, over 1.6 s since
+                     the look's own speed was measured, filmpace LENS=1: 426 degrees a second at 0.9) */
+                  held(o0 - 1.6, 'held', NEAR, { back: 0.3 }),
                   keyAt(o0 - 0.01, 'held', NEAR, herHead(), { fp: 60, fd: 50 }),
                   ...walkKeys('toHer', OUTB, o0, o1, herHead(), { fp: 60, fd: 50 }),
                   keyAt(o1 + 0.3, 'her', BDOOR, herHead(), { fp: 58, fd: 48 }),
@@ -9096,7 +9111,8 @@
           const outLook = aheadWalk(HOUT, o0, o1, 3, 1.4);
           keys.push(keyAt(o0 - 0.01, 'held', ASK, MID, { fp: 62, fd: 50 }),
                     ...walkKeys('out', HOUT, o0, o1, outLook, { fp: 62, fd: 52 }),
-                    keyAt(o1 + 0.6, 'corridor', CORR, herC, { fp: 58, fd: 48 }),
+                    /* (his eyes from ahead of his walk to her face: over 0.6 s it was 221 degrees a second, filmpace LENS=1) */
+                    keyAt(o1 + 1.2, 'corridor', CORR, herC, { fp: 58, fd: 48 }),
                     keyAt(T.lobby - 0.01, 'corridor', CORR, herC, { fp: 58, fd: 48 }));
         }
       }
