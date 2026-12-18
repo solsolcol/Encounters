@@ -584,17 +584,20 @@
         keys.push(held(T.link + (k === 'C' ? 2.4 : 1.4), 'link'), held(T.change + 0.8, 'held'));
         if (k === 'C') {
           /* after: his eyes back to her at his shoulder, shaking */
-          keys.push(keyAt(T.change + 3.2, 'her', ASK, herHead(), { fp: 58, fd: 48 }), keyAt(T.lobby - 0.01, 'her', ASK, herHead(), { fp: 58, fd: 48 }));
+          /* (M7, measured by e5c5shots.mjs HEAD=1: in her talking take her head stands at 1.35 m, a tenth of a metre ahead of her
+             feet, half a metre from his eyes, swaying a tenth either way as she talks; aimed at 1.5 m over her feet from his own
+             place, her face sat at the frame's foot, half out of it: his eyes take half a step back from her and look at her face) */
+          const hv = [ASK[0] - HB.x, ASK[2] - HB.z], hl = Math.hypot(hv[0], hv[1]) || 1, EC = [ASK[0] + hv[0] / hl * 0.35, ASK[1], ASK[2] + hv[1] / hl * 0.35];
+          const herFaceC = () => { const g = f1Head(cast.cheryl, [HB.x, 1.4, HB.z], 1.4); return [g[0] + Math.sin(ryHB) * 0.1, g[1], g[2] + Math.cos(ryHB) * 0.1]; };
+          keys.push(keyAt(T.change + 3.2, 'her', EC, herFaceC, { fp: 60, fd: 50 }), keyAt(T.lobby - 0.01, 'her', EC, herFaceC, { fp: 60, fd: 50 }));
         } else {
           /* A, D: he goes out to the corridor; A: she on its carpet, getting up; D: she comes down it from 914 */
           const o0 = T.out + 0.6, o1 = o0 + walkSecs(HOUT, 1.3);
           const herC = k === 'A' ? () => f1Head(cast.cheryl, [FL9.x - 0.6, 1.5, dz6 + 0.15], 1.5) : herHead();
-          /* (M7, the endings' pictures: in D she says "There was someone in the mirror ..." as he opens his door to the corridor,
-             and his eyes stayed on the far wall's door ahead of his walk the whole line: from the door's opening his look goes
-             to her, coming down the corridor, eased over a second, and stays with her as he steps out) */
-          const aOut = aheadWalk(HOUT, o0, o1, 3, 1.4), tLk = Number.isFinite(T.ch55d3) ? T.ch55d3 + 0.2 : Infinity;
-          const outLook = k !== 'D' ? aOut : () => { const a = aOut(), w = smo(c01((FT55 - tLk) / 1.0)); if (!(w > 0)) return a;
-            const h = herC(); return [a[0] + (h[0] - a[0]) * w, a[1] + (h[1] - a[1]) * w, a[2] + (h[2] - a[2]) * w]; };
+          /* (M7: in D she speaks as he opens his door and walks out; a look turned to her as the door opened went into his room's
+             wall, she being out in the corridor (build 61's picture): his eyes stay ahead through the doorway, and find her as
+             he steps out, as they always did) */
+          const outLook = aheadWalk(HOUT, o0, o1, 3, 1.4);
           keys.push(keyAt(o0 - 0.01, 'held', ASK, MID, { fp: 62, fd: 50 }),
                     ...walkKeys('out', HOUT, o0, o1, outLook, { fp: 62, fd: 52 }),
                     keyAt(o1 + 0.6, 'corridor', CORR, herC, { fp: 58, fd: 48 }),
