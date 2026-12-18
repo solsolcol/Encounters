@@ -1,0 +1,416 @@
+[
+ {
+  "name": "u55bang",
+  "secs": 6.0,
+  "loop": false,
+  "takes": 4,
+  "family": "fx",
+  "where": "the banging inside the wall by the mirror (four takes: never the same twice running)",
+  "prompt": "A single heavy dull blow from deep inside a concrete hotel wall, a low thud felt more than heard, then a large framed mirror on that wall buzzing and rattling against its hook for a moment after, quiet room, no voice"
+ },
+ {
+  "name": "u55bangstop",
+  "secs": 3.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the banging stops: the glass settles",
+  "prompt": "The faint last rattle of a framed wall mirror settling against its hook, a thin glassy hum dying away into a quiet hotel room, no voice"
+ },
+ {
+  "name": "u55knock",
+  "secs": 2.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "her knock on his door",
+  "prompt": "Three quick nervous knocks with the knuckles on a solid wooden hotel room door, heard from inside the room, no voice"
+ },
+ {
+  "name": "u55creak",
+  "secs": 2.5,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the mirror's frame straining on its hook",
+  "prompt": "A heavy wooden mirror frame creaking and straining against a metal wall hook, slow and tense, close, no voice"
+ },
+ {
+  "name": "u55crack",
+  "secs": 1.5,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the glass cracks (a flinch in the night)",
+  "prompt": "A sharp crack of mirror glass splitting, a thin high tick then a spreading crackle, close, no voice"
+ },
+ {
+  "name": "u55break",
+  "secs": 3.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the mirror falls and breaks",
+  "prompt": "A large framed mirror dropping off a wall and smashing on a tiled floor, glass shattering and shards scattering, no voice"
+ },
+ {
+  "name": "u55bulge",
+  "secs": 5.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the glass under pressure (the room's turn)",
+  "prompt": "A low resonant hum from a pane of mirror glass under pressure, a deep throbbing drone with faint glassy overtones, eerie, no voice"
+ },
+ {
+  "name": "u55slide",
+  "secs": 2.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the mirror sliding off its hook",
+  "prompt": "A heavy framed mirror scraping and sliding down off a metal hook on a wall, wood grinding on metal, no voice"
+ },
+ {
+  "name": "u55catch",
+  "secs": 1.5,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the mirror caught in time",
+  "prompt": "Two hands catching a heavy wooden framed mirror with a dull thump, the glass rattling once in its frame, no voice"
+ },
+ {
+  "name": "u55shard",
+  "secs": 2.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a corner of glass falls",
+  "prompt": "A small corner of broken mirror glass falling onto a tiled floor, a light clink and a few tiny tinkles, no voice"
+ },
+ {
+  "name": "u55scream",
+  "secs": 2.5,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "her scream heard through the wall",
+  "prompt": "A young woman's terrified scream heard muffled through a thick hotel room wall, dull and far, no words"
+ },
+ {
+  "name": "u55gasp",
+  "secs": 1.2,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a breath held too long, let go",
+  "prompt": "A man gasping sharply for air after holding his breath too long, close, no words"
+ },
+ {
+  "name": "u55inhale",
+  "secs": 1.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "HOLD YOUR BREATH: the breath taken",
+  "prompt": "A man taking a quick sharp breath in and holding it, close, no words"
+ },
+ {
+  "name": "u55exhale",
+  "secs": 4.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the quiet: a long exhale",
+  "prompt": "A long slow tired exhale from a man, close and soft, the tension leaving, no words"
+ },
+ {
+  "name": "u55heart",
+  "secs": 1.6,
+  "loop": true,
+  "takes": 2,
+  "family": "loop",
+  "where": "DON'T MOVE: his heartbeat",
+  "prompt": "A slow heavy human heartbeat heard from inside the chest, deep low thumps, steady"
+ },
+ {
+  "name": "u55tone",
+  "secs": 8.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the feeling: a thin high tone rising",
+  "prompt": "A thin high ringing tone slowly rising and swelling, like ringing in the ears, eerie and pure, no voice"
+ },
+ {
+  "name": "u55blackout",
+  "secs": 4.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the blackout as the exchange ends",
+  "prompt": "A deep low boom fading into a long dark hum, like the world going black, no voice"
+ },
+ {
+  "name": "u55change",
+  "secs": 5.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "CHANGE THE ROOM: the instinct, released",
+  "prompt": "A soft warm rising swell that opens into air, like a held breath released, gentle shimmer at its end, no voice"
+ },
+ {
+  "name": "u55moth",
+  "secs": 2.5,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a choice that matters later: the moth at the lamp",
+  "prompt": "Soft papery fluttering of a moth's wings beating against a lamp's glass shade, close and delicate, no voice"
+ },
+ {
+  "name": "u55quick",
+  "secs": 1.2,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a quick moment's mark appears",
+  "prompt": "A short sharp tense rising whoosh with a faint metallic edge, a warning, no voice"
+ },
+ {
+  "name": "u55card",
+  "secs": 1.5,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the key card on the lock",
+  "prompt": "A hotel key card tapped on an electronic door lock, a short high beep and the lock clicking open, no voice"
+ },
+ {
+  "name": "u55door",
+  "secs": 2.5,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a hotel room door opening",
+  "prompt": "A heavy hotel room door handle pressed down and the door swinging open, a solid latch click, no voice"
+ },
+ {
+  "name": "u55doorshut",
+  "secs": 2.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a hotel room door shutting",
+  "prompt": "A heavy hotel room door swinging shut with a solid thunk and the latch catching, no voice"
+ },
+ {
+  "name": "u55doorfar",
+  "secs": 2.5,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a door down the corridor (the chapter clock)",
+  "prompt": "A hotel room door closing far down a carpeted corridor, soft and distant, no voice"
+ },
+ {
+  "name": "u55ding",
+  "secs": 2.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the lift's bell",
+  "prompt": "An old hotel elevator's arrival bell, a single soft ding, no voice"
+ },
+ {
+  "name": "u55liftdoor",
+  "secs": 3.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the lift's doors",
+  "prompt": "Old hotel elevator doors sliding open with a low mechanical rumble and a soft bump, no voice"
+ },
+ {
+  "name": "u55rack",
+  "secs": 2.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "his bag set down on the luggage rack",
+  "prompt": "A travel bag set down onto a wooden luggage rack in a hotel room, a soft thump and a creak, no voice"
+ },
+ {
+  "name": "u55curtain",
+  "secs": 2.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the curtains' rings",
+  "prompt": "Curtain rings sliding along a metal rail as a heavy hotel curtain is drawn, no voice"
+ },
+ {
+  "name": "u55switch",
+  "secs": 0.6,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a light switch",
+  "prompt": "A plastic wall light switch clicked, crisp and close, no voice"
+ },
+ {
+  "name": "u55minibar",
+  "secs": 4.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the minibar's compressor (the chapter clock)",
+  "prompt": "A small hotel minibar fridge compressor clicking on and humming low for a moment, no voice"
+ },
+ {
+  "name": "u55ice",
+  "secs": 3.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the ice machine down the corridor (the chapter clock)",
+  "prompt": "A hotel ice machine down a corridor dropping a batch of ice into its bin with a muffled rattle, no voice"
+ },
+ {
+  "name": "u55tray",
+  "secs": 2.5,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a room service tray (the chapter clock)",
+  "prompt": "Dishes and cutlery clinking softly on a room service tray set down in a hotel corridor, distant, no voice"
+ },
+ {
+  "name": "u55phone",
+  "secs": 1.5,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "her message comes (ending D)",
+  "prompt": "A mobile phone vibrating twice on a wooden table, a short buzz buzz, no voice"
+ },
+ {
+  "name": "u55deskbell",
+  "secs": 1.5,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the lobby's desk bell",
+  "prompt": "A small brass service bell on a hotel reception desk tapped once, a clear ring, no voice"
+ },
+ {
+  "name": "u55trainnear",
+  "secs": 9.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the elevated train passing over the street",
+  "prompt": "An elevated metro train passing close overhead on a concrete viaduct, rising electric whine and rhythmic clatter, then fading, night city, no voice"
+ },
+ {
+  "name": "u55trainfar",
+  "secs": 8.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the train seen from his window, far",
+  "prompt": "A distant elevated metro train passing across a city at night, a faint electric whine and clatter, no voice"
+ },
+ {
+  "name": "u55siren",
+  "secs": 6.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a far siren (the chapter clock)",
+  "prompt": "A far ambulance siren wailing across a big city at night, distant and fading, no voice"
+ },
+ {
+  "name": "u55plane",
+  "secs": 8.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a plane high over the city (the chapter clock)",
+  "prompt": "A jet plane passing high over a city at night, a long low distant roar, no voice"
+ },
+ {
+  "name": "u55taxidoor",
+  "secs": 1.5,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the taxi's door",
+  "prompt": "A car door closing with a solid thunk, outside on a street at night, no voice"
+ },
+ {
+  "name": "u55moto",
+  "secs": 4.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a motorbike passing the street (the chapter clock)",
+  "prompt": "A small motorbike passing by on a city street at night, engine buzzing past and fading, no voice"
+ },
+ {
+  "name": "u55bac",
+  "secs": 24,
+  "loop": true,
+  "takes": 2,
+  "family": "bed",
+  "where": "his room and hers: the air conditioner",
+  "prompt": "A hotel room air conditioner humming steadily at night, a soft constant whir, a quiet room"
+ },
+ {
+  "name": "u55bcor",
+  "secs": 24,
+  "loop": true,
+  "takes": 2,
+  "family": "bed",
+  "where": "the corridor's hush",
+  "prompt": "The quiet hush of a carpeted hotel corridor late at night, a faint low ventilation hum, very calm"
+ },
+ {
+  "name": "u55bcity",
+  "secs": 26,
+  "loop": true,
+  "takes": 2,
+  "family": "bed",
+  "where": "the city nine floors down (heard through the window)",
+  "prompt": "A big Asian city at night heard from a hotel window high above, distant traffic, a far horn, motorbikes, a steady low murmur"
+ },
+ {
+  "name": "u55blobby",
+  "secs": 24,
+  "loop": true,
+  "takes": 2,
+  "family": "bed",
+  "where": "the lobby late at night",
+  "prompt": "A small hotel lobby late at night, quiet air conditioning, a far street murmur through the glass doors, calm"
+ },
+ {
+  "name": "u55bstreet",
+  "secs": 26,
+  "loop": true,
+  "takes": 2,
+  "family": "bed",
+  "where": "the street outside at night",
+  "prompt": "A busy city street at night at street level, cars and motorbikes passing, a food cart's sizzle far off, the hum of an elevated railway"
+ },
+ {
+  "name": "u55btaxi",
+  "secs": 20,
+  "loop": true,
+  "takes": 2,
+  "family": "bed",
+  "where": "inside the taxi",
+  "prompt": "Inside a taxi driving through a city at night, a steady engine hum, tyres on the road, the air conditioner blowing, muffled traffic outside"
+ }
+]
