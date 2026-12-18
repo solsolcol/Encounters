@@ -260,7 +260,7 @@ def assets_used(text):
     # `assets` list, or the world's or the roles' reuse tables, which add theirs to it as the chapter is read)
     m = re.search(r"\n    assets: \[(.*?)\n    \],", text, re.S)
     declared = set(re.findall(r"'([a-z][a-z0-9_]*)'", m.group(1))) if m else set()
-    for name in ('WORLD_REUSE', 'WORLD_STANDINS'):
+    for name in ('WORLD_REUSE', 'WORLD_STANDINS', 'WORLD_REUSE_OLD'):
         i = text.find('const %s = {' % name)
         if i < 0: continue
         j = text.find('\n  };', i)

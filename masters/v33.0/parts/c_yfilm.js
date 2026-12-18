@@ -17,9 +17,9 @@
     const key0 = (t, name, P, o = {}) => Object.assign({ t, name, eye: P.eye, at: P.at, fp: 62, fd: 52, cut: true }, o);
     const keyAt = (t, name, eye, at, o = {}) => Object.assign({ t, name, eye, at, fp: 62, fd: 52, cut: false }, o);
     /* the people by a film's clock: each where the shot puts them, in their rest take at the film's moment */
-    function standF(P, x, z, ry, t, take) {
+    function standF(P, x, z, ry, t, take, y = 0) {
       if (!P) return;
-      P.hidden = false; put(P, x, z, ry, 0); if (P.ready) P.group.visible = true;
+      P.hidden = false; put(P, x, z, ry, y); if (P.ready) P.group.visible = true;
       const T = take || (P.rest && P.rest.take) || 'Idle_3';
       if (P.acts && P.acts[T]) pose(P, T, t, true);
     }
@@ -29,14 +29,33 @@
        gives: a seated body from a standing take, everything below the seat's back and the door's belt line inside the car's
        own seat and floor and never in a shot; facing the car's way; `look` a world point their head turns to (lookNow) */
     const _seV = new THREE.Vector3();
-    function seatF(P, pl, t, look, reach = 0.75) {
+    /* (R12: `take` a seated take of the person's own where they have one, laid `fwd` metres along the way they face; a
+       standing take lowered into the seat put her legs through the seat in front: the measure, e5c5clips.mjs) */
+    function seatF(P, pl, t, look, reach = 0.75, take = null, fwd = 0) {
       if (!P) return;
-      const w = WORLD.cabWorld([pl[0], 0, pl[2]]), wx = w.x, wz = w.z, ry = Math.PI / 2 - WORLD.CAB.th;
+      const ry = Math.PI / 2 - WORLD.CAB.th, w = WORLD.cabWorld([pl[0], 0, pl[2]]), wx = w.x + Math.sin(ry) * fwd, wz = w.z + Math.cos(ry) * fwd;
       P.hidden = false; put(P, wx, wz, ry, 0); if (P.ready) P.group.visible = true;
-      const T0 = (P.rest && P.rest.take) || 'Idle_3'; if (P.acts && P.acts[T0]) pose(P, T0, t, true);
+      const T0 = (take && P.acts && P.acts[take]) ? take : ((P.rest && P.rest.take) || 'Idle_3'); if (P.acts && P.acts[T0]) pose(P, T0, t, true);
       if (P.ready && P.head) { P.group.updateWorldMatrix(true, true); P.head.getWorldPosition(_seV);
         const hy = WORLD.cabWorld(pl).y; P.group.position.y += hy - _seV.y; P.group.updateWorldMatrix(true, true); }
       if (look) lookNow(P, look, 1, reach, 0);
+    }
+    /* (R12) THE SEATS' OWN NUMBERS, measured: `cabF` how far along the way she faces her seated take (Sit_Cab) sits in the
+       cab's back seat (tools/probes/e5c5cab.mjs: 0 crossings with the seat at 0.3 m, 300 to 7,400 nearer); `dozeDy` up and
+       `dozeDf` along the way the armchair faces for Doze_Chair (tools/probes/e5c5seat.mjs); `dozeLook` where her sleeping head
+       is laid, from her head: forward, to her left, up (metres), and how far the neck goes (a reach) */
+    const SEAT55 = { cabF: 0.3, dozeDy: 0.08, dozeDf: 0.18, dozeLook: [0.35, 0.55, -0.45, 0.9] };
+    /* (R12) HER ASLEEP IN AN ARMCHAIR (glimpse 2; ending C's after): her own Doze_Chair, seated on the cushion by her posed
+       skin; her head laid toward the chair's side and down, turned from the lens: her eyes are painted open (a generated
+       body has no lids to close), and Meshy's sleeping takes hold her hands up off her lap, so the shots that look at her
+       frame her head and the chair's side, never her hands (R17) */
+    function dozeF(C, ry, t) {
+      const df = SEAT55.dozeDf, P = cast.cheryl;
+      standF(P, C[0] + Math.sin(ry) * df, C[2] + Math.cos(ry) * df, ry, t, TAKES.cheryl.doze, SEAT55.dozeDy);
+      const L = SEAT55.dozeLook;
+      if (L && P && P.ready && P.head) { P.group.updateWorldMatrix(true, true); P.head.getWorldPosition(_seV);
+        const s = Math.sin(ry), c = Math.cos(ry);
+        lookNow(P, [_seV.x + s * L[0] + c * L[1], _seV.y + L[2], _seV.z + c * L[0] - s * L[1]], 1, L[3], 0); }
     }
     /* (M7) HER PHONE'S LIGHT ON HER FACE (the back seat): a cool light from her lap, laid by her own materials' shader on
        what faces it and by her own paint's colour, so her dark hair stays dark (build 42 added a flat cool emissive to all
@@ -255,11 +274,13 @@
           const v = WORLD.cabWorld(CAB.eye), eyeW = [v.x, v.y, v.z], ph = WORLD.cabWorld([CAB.her[0] + 0.02, 0.8, 0.26]), phW = [ph.x, ph.y, ph.z];
           /* her eyes on her phone; lifted to him for her answer about the carpet, and down again */
           const up = Number.isFinite(T.ch55o2) ? smo(c01((t - T.ch55o2 + 0.3) / 0.45)) * (1 - smo(c01((t - T.ch55o2 - 1.6) / 0.6))) : 0;
-          seatF(cast.cheryl, CAB.her, t, [phW[0] + (eyeW[0] - phW[0]) * up, phW[1] + (eyeW[1] - phW[1]) * up, phW[2] + (eyeW[2] - phW[2]) * up], 0.75 + 0.25 * up);
+          seatF(cast.cheryl, CAB.her, t, [phW[0] + (eyeW[0] - phW[0]) * up, phW[1] + (eyeW[1] - phW[1]) * up, phW[2] + (eyeW[2] - phW[2]) * up], 0.75 + 0.15 * up, TAKES.cheryl.seat, SEAT55.cabF);
           /* (the cut under her eyes: her head bone's height, its eyes 6 cm over it on her rig, measured in the cab: 1.19) */
           { const hw = WORLD.cabWorld(CAB.her); _phd.set(phW[0] - hw.x, phW[1] - hw.y, phW[2] - hw.z);
             let yc = hw.y + 0.045; if (cast.cheryl && cast.cheryl.head) { cast.cheryl.head.getWorldPosition(_seV); yc = _seV.y + 0.045; }
-            phoneLight(cast.cheryl, 0.8 - 0.3 * up, _phd, yc); }
+            /* (R12: seated, her chin up to him laid the phone's light on the underside of her chin and neck as a white patch, build
+               50's picture: the phone lowered as she looks up, its light with it) */
+            phoneLight(cast.cheryl, 0.8 - 0.6 * up, _phd, yc); }
           const ah = WORLD.cabWorld([CAB.drv[0], 1.2, -6.0]); seatF(cast.driver, CAB.drv, t, [ah.x, ah.y, ah.z]);
         } else {
           WORLD.cabAt(null); phoneLight(cast.cheryl, 0); hideF(cast.driver);
@@ -345,12 +366,14 @@
         onFrame = (t) => hideF(cast.cheryl);
       } else if (n === 2) {
         const R = ROOMS.r1203, C = R.chairAt;
-        keys.push(keyAt(T.vis, 'asleep', [R.X(1.0), EYE, R.Z(R.W * 0.45)], [C[0], 0.8, C[2]], { cut: true, fp: 48, fd: 40 }),
-                  keyAt(T.out, 'asleep', [R.X(1.25), EYE - 0.05, R.Z(R.W * 0.48)], [C[0], 0.78, C[2]], { fp: 44, fd: 36 }));
+        /* (R12: the lens stood at X 1.0, inside the bathroom's walls (it takes X 0 to 2.1 and Z 0 to 1.95 of the room), and its
+           whole picture was the bathroom's wall: now past the bed's foot, across the room from her chair) */
+        keys.push(keyAt(T.vis, 'asleep', [R.X(2.55), EYE, R.Z(2.75)], [C[0], 0.8, C[2]], { cut: true, fp: 48, fd: 40 }),
+                  keyAt(T.out, 'asleep', [R.X(2.75), EYE - 0.05, R.Z(2.8)], [C[0], 0.78, C[2]], { fp: 44, fd: 36 }));
         look = 'LAMPS';
         /* (M7: her own take, Asleep_Chair, in the armchair the way it faces: the draft asked for a take she does not have and
            stood her through the chair in her rest) */
-        onFrame = (t) => { if (t > T.in && t < T.back) standF(cast.cheryl, C[0], C[2], R.chairRy, t, 'Asleep_Chair'); else hideF(cast.cheryl); };
+        onFrame = (t) => { if (t > T.in && t < T.back) dozeF(C, R.chairRy, t); else hideF(cast.cheryl); };
       } else {
         const R = ROOMS.r916, M = R.mirror.at;
         keys.push(keyAt(T.vis, 'glass', [R.X(4.4), EYE, R.Z(1.6)], [M[0], 1.35, M[2]], { cut: true, fp: 52, fd: 44 }),
@@ -626,7 +649,7 @@
           /* the lobby: the clerk behind his desk; she at the counter beside him, on the guests' side (the draft stood her behind
              it, out of sight, and never showed him at all) */
           herAt(HER_DESK.x, HER_DESK.z, -Math.PI / 2, t); clerkAt(t);
-        } else if (k === 'C') { const C = R12.chairAt; standF(cast.cheryl, C[0], C[2], R12.chairRy, t, 'Asleep_Chair'); }
+        } else if (k === 'C') dozeF(R12.chairAt, R12.chairRy, t);
         else hideF(cast.cheryl);
         if (t < T.lobby || t >= T.after) hideF(cast.clerk);
       }, (t) => {

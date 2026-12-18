@@ -69,9 +69,13 @@
        his white shirt from the Wai Kru's crowd (e4c3), met there and as a face at the hawker centre's tables, never spoken to */
     e4devh: 'e4c3 (v26.0): the old man in glasses from the Wai Kru\'s crowd, the taxi\'s driver seen from its back seat'
   };
-  /* (episodes 1 to 3, declared all the same: v17.4) Chad's buffet warmers, on the breakfast room's counter */
-  Object.assign(DATA.reuse, { foodwarmer: 'e2c2 (v10.1): Chad\'s own buffet warmers, on the hotel breakfast room\'s counter' });
-  if (!DATA.assets.includes('foodwarmer')) DATA.assets.push('foodwarmer');
+  /* (episodes 1 to 3, declared all the same: v17.4) Chad's buffet warmers, on the breakfast room's counter. (R12: a table of
+     its own, read by the assembler as the other two are: placed by a literal name, the warmers were refused as undeclared) */
+  const WORLD_REUSE_OLD = {
+    foodwarmer: 'e2c2 (v10.1): Chad\'s own buffet warmers, on the hotel breakfast room\'s counter'
+  };
+  Object.assign(DATA.reuse, WORLD_REUSE_OLD);
+  for (const k of Object.keys(WORLD_REUSE_OLD)) if (!DATA.assets.includes(k)) DATA.assets.push(k);
   for (const k of Object.keys(WORLD_REUSE)) if (!DATA.assets.includes(k)) DATA.assets.push(k);
   Object.assign(DATA.reuseInEpisode, WORLD_REUSE);
   /* THE HOTEL'S THINGS made at Meshy his way (M4), by the keys THINGS lands them under (masters/v33.0/props/keys.json;
@@ -1216,7 +1220,8 @@
     function doorReader(F, no) { const R = FLOORS[F], D = R && R.doors[String(no)]; return D ? D.reader.clone() : null; }
     function doorOpen(F, no, k) {
       const R = FLOORS[F], D = R && R.doors[String(no)]; if (!D) return;
-      D.k = k; D.piv.rotation.y = D.side * k * 95 * DEG;
+      /* (R12: swung 88 degrees, not 95: wide open its free edge went 3 cm into the entry's wall, tools/probes/e5c5clips.mjs) */
+      D.k = k; D.piv.rotation.y = D.side * k * 88 * DEG;
       D.sol.position.y = k > 0.08 ? -5 : 1.1;
       if (typeof reblock === 'function') reblock(D.sol, k > 0.08);
       if (D.leafSol) { D.leafSol.position.y = k > 0.95 ? 1.1 : -5; if (typeof reblock === 'function') reblock(D.leafSol, !(k > 0.95)); }
@@ -1431,8 +1436,9 @@
           const bb = new THREE.Box3().setFromObject(m), lo = g.worldToLocal(bb.min.clone()), c = g.worldToLocal(bb.getCenter(new THREE.Vector3()));
           m.position.y -= lo.y; m.position.x -= c.x; m.position.z -= c.z; } });
         if (name === 'r914' && have(WK.bag)) R.bagG = place(name + 'Bag', WK.bag, X(re), top, Z(W - 0.25), Math.atan2(-side * 0.3, -dir), { parent: G, h: 0.46 }); }
-      /* the armchair by the window, turned a little into the room */
-      { const ae = D - 0.7, ad = W - 0.9;
+      /* the armchair by the window, turned a little into the room (R12: 8 cm further from the window than it stood: its back's
+         corner went 3 cm into the closed curtain, tools/probes/e5c5clips.mjs, 18 Dec 2026) */
+      { const ae = D - 0.78, ad = W - 0.9;
         flush(G); const cG = new THREE.Group(); cG.name = name + "'s armchair drawn in code (a stand-in)"; G.add(cG);
         rb(mPadded, ae, 0.22, ad, 0.72, 0.44, 0.72, 0.06); rb(mPadded, ae + 0.3, 0.6, ad, 0.12, 0.8, 0.72, 0.04);
         for (const s of [-1, 1]) rb(mPadded, ae, 0.5, ad + s * 0.32, 0.72, 0.16, 0.1, 0.03);
@@ -1734,7 +1740,11 @@
       if (R.mirror.pose === 'broken') { F.rotation.set(-0.09, 0, 0.05); F.position.set(0.02, -0.207, 0.035); return; }
       /* struck on one side, it rocks about the other hook: a turn about its upright middle and a little lift on that side */
       F.rotation.y = a * 0.035 * side; F.rotation.z = a * 0.02 * -side; F.position.z = Math.abs(a) * 0.012;
-      if (tilt > 0) { F.rotation.x = -tilt * 0.9; F.position.z += tilt * 0.12; F.position.y = -tilt * 0.35; }
+      /* off its hooks: it slides down and turns about its TOP edge, the top kept at the wall and the foot swinging out (R12: it
+         turned about its middle, so its top went into the wall, 27 cm deep in glimpse 3, through the wall into 914's mirror
+         behind it: tools/probes/e5c5clips.mjs, 18 Dec 2026) */
+      if (tilt > 0) { const th = tilt * 0.9, hh = R.mirror.h / 2;
+        F.rotation.x = -th; F.position.z += hh * Math.sin(th) + 0.005; F.position.y = -tilt * 0.35 + hh * (1 - Math.cos(th)); }
     }
 
     /* ================================================================ BUILT: the ninth floor with 914 and 916, the twelfth
@@ -2060,7 +2070,10 @@
     { const cx = (BR.x0 + BR.x1) / 2, cz = BR.z0 + 0.42;
       rbox(mWood, cx, 0.44, cz, 4.4, 0.88, 0.62, 0.02); rbox(mStone, cx, 0.895, cz, 4.48, 0.03, 0.68, 0.01);
       solidXZ(cx - 2.24, cz - 0.34, cx + 2.24, cz + 0.34, 0.9);
-      for (let i = 0; i < 4; i++) place('bkWarm' + i, 'foodwarmer', cx - 1.6 + i * 1.07, 0.91, cz, 0, { parent: gL, h: 0.3 }); }
+      /* (R12: his chafing dishes are ONE model of the whole row of them, 2.9 m long at this height: four copies 1.07 m apart
+         stood inside one another and the last ran into the wall past the counter's end, two 2 m apart still overlapped by
+         0.9 m (tools/probes/e5c5clips.mjs, 18 Dec 2026). The one row, in the middle of the counter's 4.4 m) */
+      place('bkWarm0', 'foodwarmer', cx, 0.91, cz, 0, { parent: gL, h: 0.3 }); }
     /* his setting, he sitting on the room's side facing the window (his right toward -x): the plate before him, the cup on
        its saucer at his right hand, the napkin at his left, his phone face up beyond the plate. HIS PHONE'S SCREEN (the film
        lights it as her message comes: bkScreen): a picture of the phone's lock screen laid just over the model's own glass,
@@ -2663,7 +2676,11 @@
       ask:   { at: { x: WORLD_AT.ask.x, z: WORLD_AT.ask.z, ry: Math.atan2(-(R6.mirror.at[0] - WORLD_AT.ask.x), -(R6.mirror.at[2] - WORLD_AT.ask.z)) },
                cheryl: { x: R6.X(5.45), z: R6.Z(1.95), ry: Math.atan2(WORLD_AT.ask.x - R6.X(5.45), WORLD_AT.ask.z - R6.Z(1.95)) }, clerk: null },
       /* (the films' own: the clerk at his desk) */
-      lobby: { clerk: { x: DESK.x0 - 0.45, z: LOB.z - 3.6, ry: Math.PI / 2 } }
+      /* (R12: 15 cm nearer the desk: his back went 5 cm into the key cabinet on the wall behind him, and 16 cm when he was put
+         10 cm further back; his own rest take (Idle_3, the body's only standing take but a sway) holds his right forearm 6 cm
+         into his side, 1 to 3 points of it in sight over the counter in the desk's shots: nearer the counter, its top hides
+         them (tools/probes/e5c5clips.mjs, e5c5take.mjs). His front stands about 10 cm off the desk's back) */
+      lobby: { clerk: { x: DESK.x0 - 0.30, z: LOB.z - 3.6, ry: Math.PI / 2 } }
     };
     /* THE FILMS' PLACES (the plan's 13): an eye and the point it looks at */
     const FILMPLACE = {

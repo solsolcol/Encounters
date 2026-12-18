@@ -16,6 +16,27 @@
    "size": 17115724,
    "task": "01a286a0-0787-7410-a4b5-48cdf749e432"
   },
+  "c55doze": {
+   "credits": 10,
+   "duration": 6.0,
+   "expires_at": 1797845318001,
+   "prompt": "A young woman asleep sitting deep in an armchair: her back against the chair back, her thighs resting flat on the seat cushion, knees bent, both feet flat on the floor, her head tilted and resting against the chair's side wing, both hands resting flat on her thighs with the palms down and the fingers straight, slow sleeping breaths, otherwise very still.",
+   "size": 17113100,
+   "task": "01a2887a-ff59-72d6-86a2-763ee53d1ce4"
+  },
+  "c55sit": {
+   "credits": 10,
+   "duration": 6.0,
+   "expires_at": 1797845318843,
+   "prompt": "A young woman sitting upright in the back seat of a car: her back against the seat back, her thighs resting on the seat cushion, knees bent at ninety degrees, both feet flat on the floor, both hands resting flat on her thighs with the palms down and the fingers straight, her head a little bowed as if reading, small breathing movements, otherwise still.",
+   "size": 17113004,
+   "task": "01a2887a-ff74-77be-8df2-b231e0fe229c"
+  },
+  "c55sleep": {
+   "duration": 6.0,
+   "prompt": "A young woman fast asleep sitting deep in an armchair: back against the chair back, thighs on the seat cushion, knees together and bent, both feet flat on the floor, arms folded loosely across her chest with each hand tucked under the opposite upper arm, her head fallen to her right and resting against the chair's side wing, slow sleeping breaths, otherwise completely still.",
+   "task": "01a288b0-5990-745b-8c48-f01663f5e7b9"
+  },
   "c55tremble": {
    "credits": 10,
    "duration": 5.0,
@@ -404,6 +425,12 @@
     "size": 75498616,
     "task": "01a286a0-fdac-7262-8a95-016f0eb8015d"
    },
+   "doze": {
+    "credits": 3,
+    "motion": "01a2887a-ff59-72d6-86a2-763ee53d1ce4",
+    "size": 75498644,
+    "task": "01a2887b-7cee-7136-9ac5-08bc1271d56a"
+   },
    "phone": {
     "actions": [
      312
@@ -433,6 +460,12 @@
     "credits": 6,
     "size": 75270380,
     "task": "01a28607-7603-722d-94bd-448bade67a1c"
+   },
+   "sitcab": {
+    "credits": 3,
+    "motion": "01a2887a-ff74-77be-8df2-b231e0fe229c",
+    "size": 75498620,
+    "task": "01a2887b-7da6-7617-92ce-9aaa0296d775"
    },
    "stand": {
     "actions": [

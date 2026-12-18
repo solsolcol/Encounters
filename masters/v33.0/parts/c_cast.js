@@ -24,7 +24,10 @@
        palms-up shrug, which read as "who knows?" under her frightened lines; `back` F2's step away from the mirror. Until
        her file lands nothing is drawn and no take is asked for */
     const TAKES = {
-      cheryl: { rest: 'Idle_3', walk: 'Walking', talk: 'Listening_Gesture', back: 'Step_Back', full: 'p55cherylh' },
+      /* (R12: `seat` and `doze` her own seated takes, made at Meshy on her own rig for the cab's back seat and the armchair:
+         a standing take lowered into the cab and Meshy's library Asleep_Chair, its eyes open and its hands held up off the
+         arms, put her legs through both seats, tools/probes/e5c5clips.mjs and e5c5seat.mjs, 18 Dec 2026) */
+      cheryl: { rest: 'Idle_3', walk: 'Walking', talk: 'Listening_Gesture', back: 'Step_Back', seat: 'Sit_Cab', doze: 'Doze_Chair', full: 'p55cherylh' },
       /* THE NIGHT CLERK (CP3.4): a body the game has, in the hotel's uniform (people/clerk.sh); his file's own takes (Idle_3,
          seiza, prostrate, offer, sway: Meshy's, on his rig), standing behind the desk in his rest and speaking in it (no
          talking gesture: P.stillTalk); his near body at every distance (`skins` empty: the desk's shot is 1.75 m) */
