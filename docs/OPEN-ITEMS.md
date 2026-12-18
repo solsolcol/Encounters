@@ -575,6 +575,29 @@ LISTED, NOT TOUCHED:
    of quiet before it), v177 says 0.87; its words are right. The next sheet version carries it. DONE 16 Dec 2026: sheet v178 carries it (1.02 s), with
    build 101's shorter game instructions (`e5c4.words.rgBrief`); 16,416 cells read back, 0 mismatched.
 
+### C22 · Episode 5 chapter 5 (S1·20, the season finale), what stands on a default until his word (18 Dec 2026, build 121)
+
+The chapter is built and live, whole (v33.0 build 121; docs/V33.0-E5C5-BUILD.md, its log and §8, every default taken under
+his R3, "Build all as written"). On a measured default until he hears it (v10.6, v5.18: his ear decides):
+1. THE MUSIC: thirteen pieces, two takes each, each the measured pick (masters/v33.0/sound/picks.json says why), all
+   twenty-six on a page for his ear, loudness-matched: https://claude.ai/artifact/WWLFYbexPVuTs6d9mdSLJp ("Ending C: b"
+   swaps one).
+2. THE VOICES: Cheryl (iHoo), the night clerk (Pat), the taxi driver (Ham), each the pick of an audition
+   (masters/v33.0/voices/audition.json); every line two takes, each pick by measure.
+3. THE WORDS: the finale's lines and its cards are mine, written plain as each would say them; on the sheet (v181).
+LISTED, NOT TOUCHED (outside the finale; never started unasked, v26.12):
+4. THE FILMS' LOOK BETWEEN TWO KEYS in episode 5's earlier chapters: the camera code they share drew a straight line
+   between two aim points, so a turn from something in front of him to something beside or behind him swept past his
+   eye and whipped round for an instant (the finale's measure found it at 375 to 426 degrees a second; mended there by
+   turning the look by its angle, masters/v33.0/assemble.py). Whether any shot of chapters 1 to 4 turns that far has not
+   been measured (tools/probes/filmpace.mjs LENS=1 would say, chapter by chapter).
+5. A NAME GIVEN AGAIN INSIDE ITS OWN SCOPE: tools/shadowscan.mjs finds 47 in the older chapters (none in the finale):
+   harmless as they stand, a trap for whoever edits near them later.
+6. THE FEET SCAN cannot measure people while a question is open (the chapter's clock stands still under the decision, and
+   it waits on that clock): the finale's people were measured in his room and hers, which hold the same people.
+7. The offline backup copies wait for his word before they go to his Drive: part 4 (to the tree chapter, 493 MB) and part
+   5 (the finale, 149 MB, sha256 544b4b55...ce54d5a17), both in /home/user, verified.
+
 ## D. Not built yet
 
 - Episode 4 chapter 5; Episode 5 (S1·16–S1·20); Episodes 6–10 (names still the v6.0 list).
