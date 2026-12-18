@@ -23,7 +23,13 @@ $T piece $R/u55mmirror_a.mp3 "$O/u55mmirror.wav" -17 3
 # 8 s; a 68 %, holes at 5 to 7 s and 22 to 23 s)
 $T piece $R/u55mendA_a.mp3 "$O/u55mendA.wav" -17 4 4.5
 $T piece $R/u55mendB_a.mp3 "$O/u55mendB.wav" -17 4
-$T piece $R/u55mendC_a.mp3 "$O/u55mendC.wav" -17 4
+# (CP8.4, measured as the game plays it: C's take strikes and dies away to a second or two near silence, -26 to -32 dBFS
+# where a phone plays it, and one such hole fell between her last line at the desk and his last thought, -27 under the lobby;
+# a gentle leveller first (ffmpeg's dynaudnorm, 300 ms frames, a 7-frame window, at most 4 times up): its holes come up 3 to
+# 5 dB, its strikes as they were; tried beside 400/9/2.5 and 500/11/3, which left its holes where they were)
+ffmpeg -v error -y -i $R/u55mendC_a.mp3 -af "dynaudnorm=f=300:g=7:m=4:p=0.9" "$O/u55mendC_lev.wav"
+$T piece "$O/u55mendC_lev.wav" "$O/u55mendC.wav" -17 4
+rm -f "$O/u55mendC_lev.wav"
 $T piece $R/u55mendD_b.mp3 "$O/u55mendD.wav" -17 4
 # THE BEDS (loops, levelled so each alone at its bed volume 1 is heard at about -21 dBFS through a phone's band)
 # his room's (and hers, and the question's): take a (57 % where a phone plays, none under 120 Hz; b 83 % under 120 Hz,

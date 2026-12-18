@@ -9098,7 +9098,11 @@
         w.room = 1 - into(T.link, 2.0);
         const qk = into(T.quiet - 0.3, 1.2), exk = into(T.link + 0.4, 2.0) * (1 - qk) * (t < T.lobby ? 1 : 0), pr = Math.min(1, (EX.press || 0) * 1.5);
         const thin = Number.isFinite(T.a7) && t >= T.a7 - 0.5 ? 0.6 : 1;
-        w.xlow = exk * Math.min(1, (0.3 + 0.7 * (EX.turn || 0)) * thin + 0.4 * pr);
+        /* (CP8.4, measured as the game plays it: in C, from her shake to the second DON'T MOVE, six seconds with nobody speaking
+           and no voice in his mouth, the room's layer sat at its floor, -30 dBFS where a phone plays it: there it stands whole,
+           the room thrown by her hands, easing off as the second DON'T MOVE opens) */
+        const lurch = k === 'C' && Number.isFinite(T.dm) && Number.isFinite(T.dm2) ? into(T.dm + 2.4, 0.8) * (1 - into(T.dm2 - 0.4, 1.2)) : 0;
+        w.xlow = exk * Math.min(1, Math.max((0.3 + 0.7 * (EX.turn || 0)) * thin + 0.4 * pr, lurch));
         w.xhigh = EX.black && t < T.lobby ? 1 : exk * Math.min(1, 0.15 + 0.85 * (EX.voice || 0) + 0.3 * pr);
         w.xheld = qk * (1 - into(T.change + 1.0, 3.0));
         w.card = into(T.black - 0.4, 1.6);
@@ -9914,8 +9918,10 @@
        after it begins), the banging's three voices in turn; the mirror's music rising under the familiar feeling into its high
        white tone, the thin high tone at the feeling itself; taken down as the question opens */
     { const sfx = api.sfx;
+      /* (CP8.4: the first of them 6.1 dB under the music at 0.8, past the 6 dB an effect may sit under the music it lands on;
+         the three at the first film's own levels) */
       for (let i = 0, t = T.rhythm + 0.36; t < T.end - 0.4; i++, t += 1.43) {
-        if (i % 3 === 0) sfx(t, 'u55bang', 0.8); else if (i % 3 === 1) sfx(t, 'u55bang2', 0.75); else sfx(t, 'u55bang3', 0.8); }
+        if (i % 3 === 0) sfx(t, 'u55bang', 0.95); else if (i % 3 === 1) sfx(t, 'u55bang2', 0.9); else sfx(t, 'u55bang3', 0.95); }
       sfx(T.rhythm - 0.4, 'u55mmirror', 0.8);
       sfx(T.close, 'u55tone', 0.6);
       api.sfxFade(T.end - 1.6, T.end - 0.05, 'u55mmirror'); }

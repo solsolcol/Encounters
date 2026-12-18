@@ -130,8 +130,10 @@
        after it begins), the banging's three voices in turn; the mirror's music rising under the familiar feeling into its high
        white tone, the thin high tone at the feeling itself; taken down as the question opens */
     { const sfx = api.sfx;
+      /* (CP8.4: the first of them 6.1 dB under the music at 0.8, past the 6 dB an effect may sit under the music it lands on;
+         the three at the first film's own levels) */
       for (let i = 0, t = T.rhythm + 0.36; t < T.end - 0.4; i++, t += 1.43) {
-        if (i % 3 === 0) sfx(t, 'u55bang', 0.8); else if (i % 3 === 1) sfx(t, 'u55bang2', 0.75); else sfx(t, 'u55bang3', 0.8); }
+        if (i % 3 === 0) sfx(t, 'u55bang', 0.95); else if (i % 3 === 1) sfx(t, 'u55bang2', 0.9); else sfx(t, 'u55bang3', 0.95); }
       sfx(T.rhythm - 0.4, 'u55mmirror', 0.8);
       sfx(T.close, 'u55tone', 0.6);
       api.sfxFade(T.end - 1.6, T.end - 0.05, 'u55mmirror'); }

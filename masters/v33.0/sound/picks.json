@@ -488,7 +488,7 @@
   "ch": 2,
   "loop": false,
   "where": "ending C, from the instinct to the black: something broken",
-  "why": "take a: 79 % where a phone plays, one quiet second at 19 s (b sinks under -41 dBFS for its last 18 s); as made a phone plays it at -17.9 dBFS, peak -2.0"
+  "why": "take a: 79 % where a phone plays, one quiet second at 19 s (b sinks under -41 dBFS for its last 18 s); levelled first (dynaudnorm 300 ms, 7 frames, at most 4 times up: its holes 3 to 5 dB up, CP8.4); as made a phone plays it at -17.7 dBFS, peak -2.0"
  },
  "u55mendD": {
   "kind": "stem",

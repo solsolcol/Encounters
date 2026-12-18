@@ -57,14 +57,14 @@
   "cut_head_s": 0.0
  },
  "u55mendC": {
-  "low_harmonics_db": -1.9,
-  "high_gain_db": 10.2,
-  "limiter_db": 8.07,
-  "phone_dbfs": -17.9,
-  "rms_dbfs": -14.9,
+  "low_harmonics_db": -2.0,
+  "high_gain_db": 5.0,
+  "limiter_db": 5.92,
+  "phone_dbfs": -17.7,
+  "rms_dbfs": -14.7,
   "peak_dbfs": -2.0,
-  "came_phone_share": 0.79,
-  "seconds": 69.65,
+  "came_phone_share": 0.78,
+  "seconds": 70.65,
   "cut_head_s": 0.0
  },
  "u55mendD": {

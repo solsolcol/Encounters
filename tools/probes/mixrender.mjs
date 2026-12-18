@@ -226,7 +226,10 @@ for (const [label, f] of Object.entries(films)) {
     /* (v33.0, PROFILE=1) the background, second by second (dBFS through a phone's band, its 100 ms windows averaged): where a
        film's music is quiet, not only how quiet its median is */
     const prof = []; for (let i = 0; i + 10 <= n; i += 10) { let a = 0; for (let j = i; j < i + 10; j++) a += bw[j]; prof.push(+db(a / 10).toFixed(1)); }
-    return { prof, lines, lineMin: ld.length ? Math.min(...ld) : NaN, lineMed: pct(ld, 0.5), quietMed: pct(quiet, 0.5), quietP90: pct(quiet, 0.9), sbMed: pct(sbs, 0.5), sbP10: pct(sbs, 0.1), under10: sb.length ? low.length / sb.length : 0,
+    /* (PROFILE=free) only the 100 ms windows with nobody speaking, second by second ('-' where someone speaks the whole second):
+       the music as the player hears it between the lines, the measure the -19 to -21 band is about */
+    const free = []; for (let i = 0; i + 10 <= n; i += 10) { let a = 0, m = 0; for (let j = i; j < i + 10; j++) if (db(vw[j]) < -60) { a += bw[j]; m++; } free.push(m ? +db(a / m).toFixed(1) : '-'); }
+    return { prof, free, lines, lineMin: ld.length ? Math.min(...ld) : NaN, lineMed: pct(ld, 0.5), quietMed: pct(quiet, 0.5), quietP90: pct(quiet, 0.9), sbMed: pct(sbs, 0.5), sbP10: pct(sbs, 0.1), under10: sb.length ? low.length / sb.length : 0,
              lowAt: low.slice(0, 12), peak: 20 * Math.log10(pk + 1e-12), over, overAt, speaking: sb.length, fxs };
   }, { cues, fades: f.fades || [], dur: f.dur, BG_DUCK: DUCK, BOOST, WG, LIMIT, PRE: LIM.pre, beds: bedsIn });
   const f1 = x => (Number.isFinite(x) ? x.toFixed(1) : ' -- ').padStart(6);
@@ -237,7 +240,8 @@ for (const [label, f] of Object.entries(films)) {
   const buried = r.fxs.filter(x => x.music > -60 && x.d < -6);
   if (process.env.FX) for (const x of r.fxs) console.log(`    ${x.d < -6 && x.music > -60 ? 'BURIED' : '      '} ${x.kind.padEnd(12)} at ${String(x.at).padStart(6)} s: its loudest 50 ms ${String(x.fx).padStart(6)}, the music then ${String(x.music).padStart(6)} (${x.d >= 0 ? '+' : ''}${x.d} dB)`);
   else if (buried.length) console.log(`    buried under the music (over 6 dB under it): ${buried.map(x => `${x.kind} ${x.at} s (${x.d} dB)`).join(', ')}`);
-  if (process.env.PROFILE) console.log('    the background second by second: ' + r.prof.map((v, i) => `${i}:${v}`).join(' '));
+  if (process.env.PROFILE === 'free') console.log('    the music between the lines, second by second: ' + r.free.map((v, i) => `${i}:${v}`).join(' '));
+  else if (process.env.PROFILE) console.log('    the background second by second: ' + r.prof.map((v, i) => `${i}:${v}`).join(' '));
   worst = Math.max(worst, r.peak); clips += r.over;
 }
 await b.close();
