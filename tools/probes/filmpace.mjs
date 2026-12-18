@@ -51,17 +51,21 @@ const rows = await p.evaluate(async ({ dur, STEP }) => {
     E.cine.seek(t);
     const F = E.stage.films && E.stage.films.state ? E.stage.films.state() : {};
     E.yaw.updateMatrixWorld(true); const m = E.camera.matrixWorld.elements;
-    out.push({ t: +t.toFixed(3), x: E.yaw.position.x, z: E.yaw.position.z, y: E.yaw.position.y, roll: E.camRoll(), nod: E.pitch.rotation.x, shot: F.shot || '',
+    out.push({ t: +t.toFixed(3), x: E.yaw.position.x, z: E.yaw.position.z, y: E.yaw.position.y, roll: E.camRoll(), nod: E.pitch.rotation.x, shot: F.shot || '', seg: F.seg == null ? null : F.seg,
                fov: E.camera.fov, dx: -m[8], dy: -m[9], dz: -m[10] });
   }
   return out;
 }, { dur, STEP });
+/* (a film that says which of its shots each moment is in, `seg` in its stage's films.state(): the last key at or before
+   it that is a cut. Two moments in different shots are either side of a cut, however near: a short cut, 0.87 m with the
+   look turned under CUTANG, read as a glide and its lens as a jump. A film that does not say is read by CUT and CUTANG) */
+const segCut = (a, c) => a.seg != null && c.seg != null && a.seg !== c.seg;
 const what = OPEN ? 'the opening' : FILM ? 'film ' + FILM : 'ending ' + K;
 console.log(`${CH} ${what}: ${dur.toFixed(2)} s, sampled every ${STEP} s`);
 const shots = {}, fast = [];
 for (let i = 1; i < rows.length; i++) {
   const a = rows[i - 1], c = rows[i], d = Math.hypot(c.x - a.x, c.z - a.z), v = d / STEP;
-  if (d > CUT) continue;                         // (a cut)
+  if (d > CUT || segCut(a, c)) continue;         // (a cut)
   const s = shots[c.shot] || (shots[c.shot] = { d: 0, t: 0, max: 0, at: 0 });
   s.d += d; s.t += STEP; if (v > s.max) { s.max = v; s.at = c.t; }
   if (v > FAST) fast.push(`${c.t.toFixed(1)} s ${c.shot} ${v.toFixed(2)} m/s`);
@@ -99,7 +103,7 @@ if (process.env.LENS) {
   const ang = (a, c) => Math.acos(Math.max(-1, Math.min(1, a.dx * c.dx + a.dy * c.dy + a.dz * c.dz))) * 57.2958;
   let run = 0, runAt = 0, runMax = 0;
   for (let i = 1; i < rows.length; i++) {
-    const a = rows[i - 1], c = rows[i], d = Math.hypot(c.x - a.x, c.z - a.z), g = ang(a, c), cut = d > CUT || g > CUTANG;
+    const a = rows[i - 1], c = rows[i], d = Math.hypot(c.x - a.x, c.z - a.z), g = ang(a, c), cut = d > CUT || g > CUTANG || segCut(a, c);
     if (!cut && Math.abs(c.fov - a.fov) > LENSJ) lensj.push(`${c.t.toFixed(2)} s ${c.shot} ${a.fov.toFixed(1)} -> ${c.fov.toFixed(1)} deg`);
     const w = g / STEP;
     if (!cut && w > WHIP) { if (!run) runAt = c.t; run += STEP; runMax = Math.max(runMax, w); }

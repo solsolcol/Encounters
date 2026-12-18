@@ -8603,6 +8603,11 @@
           f1Look(typeof lk === 'function' ? lk(t) : lk);
           if (onFrame) onFrame(t);
           f1Track(t, keys);
+          /* (the shot's own segment, for a measure: the last key at or before t that is a cut. Two moments in different
+             segments are either side of a cut, however near their eyes stand: filmpace read the knock's cut of 0.87 m as a
+             glide and its lens change as a jump) */
+          let seg = 0; for (let j = 0; j < keys.length; j++) if (keys[j].t <= t && keys[j].cut) seg = j;
+          F1.seg = seg;
           if (post) post(t);
           f1Levels();
         },
@@ -9248,7 +9253,7 @@
       films: { open: picOpen, knock: picKnock, knockB: picKnockB, mirror: picMirror, mirrorB: picMirrorB, glimpse: picGlimpse, tripAt, hookAt, doorAt },
       end: endPic, ex: EX, exReset, rec: REC, recReset,
       helpers: { track: f1Track, look: f1Look, lens: f1Lens, aim: f1Aim, levels: f1Levels },
-      state: () => ({ film: F1.film, shot: F1.shot, look: F1.lit }),
+      state: () => ({ film: F1.film, shot: F1.shot, look: F1.lit, seg: F1.film ? F1.seg : null }),
       people: () => people, shot: () => F1.shot
     };
     /* ================================================================ THE FRAME, AND THE STAGE HANDED TO THE ENGINE
