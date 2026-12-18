@@ -466,11 +466,13 @@
         keyAt(0, 'after', ASKEYE(), herHead, { cut: true, fp: 60, fd: 50 }),
         keyAt(T.rhythm - 0.01, 'after', ASKEYE(), herFace, { fp: 60, fd: 50 }),
         /* the blows settle into a rhythm: his eyes go back to the glass, and close in */
-        keyAt(T.rhythm + 1.1, 'look', ASKEYE(), [MA[0], 1.48, MA[2]], { fp: 58, fd: 46 }),
+        /* (each turn between her face at his shoulder and the glass given a second and a half or more: at 0.9 to 1.1 s they
+           went at 231 to 294 degrees a second, filmpace LENS=1) */
+        keyAt(T.rhythm + 1.6, 'look', ASKEYE(), [MA[0], 1.48, MA[2]], { fp: 58, fd: 46 }),
         keyAt(T.face - 0.01, 'close', ASKEYE(), [MA[0] - 0.08, 1.52, MA[2]], { fp: 44, fd: 34 }),
         /* her face, then the glass again as the question opens */
-        keyAt(T.face + 0.9, 'face', ASKEYE(), herFace, { fp: 58, fd: 48 }),
-        keyAt(T.end - 1.0, 'face', ASKEYE(), herFace, { fp: 58, fd: 48 }),
+        keyAt(T.face + 1.5, 'face', ASKEYE(), herFace, { fp: 58, fd: 48 }),
+        keyAt(T.end - 1.6, 'face', ASKEYE(), herFace, { fp: 58, fd: 48 }),
         keyAt(T.end, 'ask', ASKEYE(), [MA[0], 1.45, MA[2]], { fp: 62, fd: 52 })
       ];
       return stubFilm('mirrorB', keys, [[0, 'LAMPS']], (t) => {
