@@ -54,7 +54,8 @@
      follows her into her room */
   function knockClockB(L) {
     const list = (L.has('P') ? [['zv55k3', 0.4], ['ch55k4', 0.6]] : [['zv55k2', 0.4], ['ch55k3', 0.6]]).concat([['@turn'], [1.4],
-                  ['@follow'], [0.6], ['zv55k4', 1.0], ['@stop']]);
+                  ['@follow'], [0.6], ['zv55k4', 2.6], ['@stop']]);
+    /* (M7: 2.6 s after his line, not 1.0: his walk after her to her door and in, at a walker's pace, c_yfilm.js picKnockB) */
     const T = tl(0.3, list); T.end = T.stop + 0.4; return T;
   }
   function filmKnockB(c, s, api) {

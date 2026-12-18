@@ -86,6 +86,20 @@ EDITS = [
     # the one under its neck, then neck and Head; a Mixamo rig's Spine2, Neck, Head as before, unchanged for everyone else)
     ("for (const nm of ['Spine2', 'Neck', 'Head']) { const re = new RegExp('^(mixamorig:?)?' + nm + '$');",
      "for (const nm of (P.o.hdBones || ['Spine2', 'Neck', 'Head'])) { const re = new RegExp('^(mixamorig:?)?' + nm + '$');"),
+    # (M7, the pace measure: ending C's eye jumped 0.6 m back and forth all through the exchange, tools/probes/filmpace.mjs)
+    # THE SHOT SOLVER MEASURED FROM THE LAST DRAWN FRAME: it set the rig to a key's pose (yaw, pitch) and asked only the camera to
+    # update, and three's updateMatrixWorld never updates an object's parents, so the hold was solved from the pose the last
+    # frame drew, pull and all; on a shot needing a pull between nothing and its cap, each frame's answer undid the last's.
+    # The whole rig is updated from the yaw down wherever the solver moves it (this chapter's copy only: chapter 1's own
+    # films are as they shipped)
+    ("      else f1Aim(f1v(K.eye), f1v(K.at), K.roll || 0);\n      camera.updateMatrixWorld(true);\n      const d = f1PullOf(K);",
+     "      else f1Aim(f1v(K.eye), f1v(K.at), K.roll || 0);\n      yaw.updateMatrixWorld(true);\n      const d = f1PullOf(K);"),
+    ("yaw.position.addScaledVector(_f1R.direction, dd); camera.updateMatrixWorld(true);",
+     "yaw.position.addScaledVector(_f1R.direction, dd); yaw.updateMatrixWorld(true);"),
+    ("      yaw.position.copy(_f1Sv.p); yaw.rotation.y = _f1Sv.ry; pitch.rotation.x = _f1Sv.rx; camera.rotation.z = _f1Sv.rz; f1Lens(_f1Sv.f);\n      camera.updateMatrixWorld(true);\n      return out;",
+     "      yaw.position.copy(_f1Sv.p); yaw.rotation.y = _f1Sv.ry; pitch.rotation.x = _f1Sv.rx; camera.rotation.z = _f1Sv.rz; f1Lens(_f1Sv.f);\n      yaw.updateMatrixWorld(true);\n      return out;"),
+    ("      const f = lp(sA.f, sB.f, w); if (f > camera.fov + 1e-3) f1Lens(f);\n      camera.updateMatrixWorld(true);\n    }",
+     "      const f = lp(sA.f, sB.f, w); if (f > camera.fov + 1e-3) f1Lens(f);\n      yaw.updateMatrixWorld(true);\n    }"),
 ]
 
 # (15 Dec 2026, CP5.5) A COPIED LINE CALLS A HELPER BY ITS NAME: where both chapters define that name with OTHER INPUTS, the

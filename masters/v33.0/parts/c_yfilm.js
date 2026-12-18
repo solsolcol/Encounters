@@ -235,6 +235,15 @@
         return { x, z, y, th: Math.atan2(dzz, dx) }; };
       const PE = [LOB.x + 10.5, 1.45, PL.ST.road[1] + 2.4], PA = [LOB.x - 0.5, 5.5, PL.ST.porch + 6.0];
       const AT_TAXI = () => { const q = taxiPos(F1.t != null ? F1.t : T.porch); return [q.x, 5.5, q.z]; };
+      /* (M7, the pace measure, tools/probes/filmpace.mjs BOB=1: the corridor flew past at 5.4 m/s with no step in it, through
+         her, and she slid down it in her standing take, 20 m back up the corridor when she asked about breakfast) HIS WALK OUT
+         OF THE LIFT behind her at a walker's pace, its bob laid by walkBob, she ahead in her own walk (walkP); then, between
+         their two doors, his walk back up to his own while she asks about breakfast at hers, behind him */
+      const walksO = [], WO = (pts, t0, t1) => { const f = eyeWalk(pts, t0, t1); walksO.push(f.walk); return f; };
+      const HALLW = [[FL9.x, FL9.z + 2.4], [FL9.x, FL9.z - 2.2]], h0 = T.hall + 0.3, h1 = h0 + walkSecs(HALLW, 1.35);
+      const HERW = [[FL9.x - 0.35, FL9.z + 1.0], [FL9.x - 0.35, FL9.z - 3.8]], hw0 = T.hall + 0.2, hw1 = hw0 + walkSecs(HERW, 1.3);
+      const DOORW = [[FP.doors.eye[0], FP.doors.eye[2]], [FL9.x + 0.2, dz + 0.4]], d0 = T.doors + 0.2, d1 = d0 + walkSecs(DOORW, 1.15);
+      const fH = WO(HALLW, h0, h1), aH = aheadWalk(HALLW, h0, h1, 3, 1.35), fD = WO(DOORW, d0, d1), aD = aheadWalk(DOORW, d0, d1, 2, 1.35);
       const keys = [
         keyAt(0, 'cab', EYEC, AHEAD, { fp: 62, fd: 54 }),
         keyAt(T.ch55o1 - 0.9, 'cab', EYEC, AHEAD, { fp: 62, fd: 54 }),
@@ -253,15 +262,16 @@
         keyAt(T.lift - 0.01, 'desk', [FP.desk.eye[0] - 0.4, FP.desk.eye[1], FP.desk.eye[2] - 0.3], FP.desk.at, { fp: 56, fd: 46 }),
         key0(T.lift, 'liftUp', FP.liftUp, { fp: 70, fd: 60 }),
         keyAt(T.hall - 0.01, 'liftUp', FP.liftUp.eye, FP.liftUp.at, { fp: 70, fd: 60 }),
-        key0(T.hall, 'hall', FP.hall9, { fp: 66, fd: 56 }),
-        keyAt(T.doors - 0.01, 'hall', [FL9.x, EYE, dz + 3.0], [FL9.x + 0.6, 1.0, dz - 2.0], { fp: 64, fd: 54 }),
-        key0(T.doors, 'doors', FP.doors, { fp: 62, fd: 52 }),
-        keyAt(T.mine - 0.01, 'doors', [FL9.x + 0.2, EYE, dz + 0.4], [FL9.x + COR.x1 + 0.2, 1.3, dz], { fp: 62, fd: 52 }),
+        keyAt(T.hall, 'hall', fH, aH, { cut: true, fp: 66, fd: 56 }),
+        keyAt(T.doors - 0.01, 'hall', fH, aH, { fp: 64, fd: 54 }),
+        keyAt(T.doors, 'doors', fD, aD, { cut: true, fp: 62, fd: 52 }),
+        keyAt(d1, 'doors', fD, aD, { fp: 62, fd: 52 }),
+        keyAt(T.mine - 0.01, 'doors', fD, [FL9.x + COR.x1 + 0.2, 1.3, dz], { fp: 62, fd: 52 }),
         keyAt(T.mine, 'mine', [FL9.x + 0.3, EYE, dz], [FL9.x + 4.0, 1.3, dz], { cut: true, fp: 66, fd: 56 }),
         keyAt(T.end, 'mine', [WORLD_AT.spawn.x, EYE, WORLD_AT.spawn.z], [R9.X(RIN.D), 1.2, WORLD_AT.spawn.z], { fp: 72, fd: 72 })
       ];
       return stubFilm('open', keys, [[0, 'TAXI'], [T.porch, 'STREET'], [T.desk, 'LOBBY'], [T.lift, 'HALL'], [T.mine, 'ROOM']], (t) => {
-        F1.t = t;
+        F1.t = t; FT55 = t;
         /* (M8) the places' own sound under the arrival's music (its cue: z_tail.js): the taxi's cab, the street at the porch, the
            lobby at night, the corridor on nine, his room's air and the city through its window; each eased in and out as its
            place comes and goes, a function of the film's clock */
@@ -295,12 +305,13 @@
         else if (t < T.desk) hideF(cast.cheryl);
         else if (t < T.lift) herAt(HER_DESK.x, HER_DESK.z, -Math.PI / 2, t);
         else if (t < T.hall) hideF(cast.cheryl);
-        else if (t < T.mine - 0.6) herAt(FL9.x - 0.35, Math.max(dz6, FL9.z + 1.0 - (t - T.hall) * 1.3), Math.PI, t);
+        else if (t < T.doors) walkP(cast.cheryl, HERW, hw0, hw1, t, Math.PI, Math.PI);
+        else if (t < T.mine - 0.6) herAt(FL9.x + 0.45, dz6 + 0.35, 0, t);
         else hideF(cast.cheryl);
         WORLD.liftNum(t < T.lift + 0.8 ? '5' : t < T.lift + 1.6 ? '7' : '9', t < T.lift + 2.4 ? 1 : 0);
         WORLD.liftDoors(9, t < T.hall ? 0 : 1);
         WORLD.doorOpen(9, 914, t < T.mine ? 0 : smo(c01((t - T.mine) / 1.4)));
-      }, null, () => { WORLD.cabAt(null); WORLD.taxiAt(null); WORLD.skyTrain(null); phoneLight(cast.cheryl, 0); hideF(cast.driver); });
+      }, (t) => walkBob(t, walksO), () => { WORLD.cabAt(null); WORLD.taxiAt(null); WORLD.skyTrain(null); phoneLight(cast.cheryl, 0); hideF(cast.driver); });
     }
 
     /* ================================================================ F1 · THE KNOCK (the plan's 8; its clock KN55): his door
@@ -312,8 +323,9 @@
     function picKnock(T) {
       const dz = FL9.z + doorZ(B914), D = STATION.door;
       const keys = [
-        keyAt(0, 'door', [WORLD_AT.spawn.x + 1.2, EYE, dz], [FL9.x, 1.45, dz], { cut: true, fp: 60, fd: 50 }),
-        keyAt(T.her - 0.01, 'door', [WORLD_AT.spawn.x + 0.4, EYE, dz], [FL9.x - 0.2, 1.45, dz], { fp: 56, fd: 46 }),
+        /* (M7, the pace measure: 0.8 m in his first 0.6 s, gliding: he is at his door as it opens, leaning to it) */
+        keyAt(0, 'door', [WORLD_AT.spawn.x + 0.55, EYE, dz], [FL9.x, 1.45, dz], { cut: true, fp: 60, fd: 50 }),
+        keyAt(T.her - 0.01, 'door', [WORLD_AT.spawn.x + 0.45, EYE, dz], [FL9.x - 0.2, 1.45, dz], { fp: 56, fd: 46 }),
         keyAt(T.her, 'her', [D.at.x, EYE, dz], [FL9.x - 0.3, 1.5, dz - 0.2], { cut: true, fp: 52, fd: 42 }),
         keyAt(T.hold - 0.01, 'her', [D.at.x - 0.1, EYE, dz], [FL9.x - 0.3, 1.5, dz - 0.3], { fp: 52, fd: 42 }),
         /* (onto play's own look from the door station: yaw a quarter turn, the pitch a little down) */
@@ -328,23 +340,34 @@
       });
     }
     function picKnockB(T) {
-      const dz = FL9.z + doorZ(B914), dz6 = FL9.z + doorZ(B916), D = STATION.door;
+      const dz = FL9.z + doorZ(B914), dz6 = FL9.z + doorZ(B916), D = STATION.door, HS = STATION.hers;
+      /* (M7, the pace measure: his eyes jumped 0.6 m in a hundredth of a second at the turn, then glided after her with no
+         step in them, and she slid down the corridor in her standing take) SHE TURNS to the blow through her open door, then
+         walks to it and into her room as far as her dressing table (where play has her), in her own walk; HIS EYES stay at
+         his door as she turns, then follow her at a walker's pace with its bob, ending just inside her door, play's own place */
+      const walksK = [], WK2 = (pts, t0, t1) => { const f = eyeWalk(pts, t0, t1); walksK.push(f.walk); return f; };
+      const HERK = [[D.cheryl.x, D.cheryl.z], [FL9.x + 0.1, dz6 + 1.7], [FL9.x + 0.5, dz6 + 0.2], [R6.X(0.9), dz6], [HS.cheryl.x, HS.cheryl.z]];
+      const k0 = T.follow, k1 = k0 + walkSecs(HERK, 1.3);
+      const EYEK = [[D.at.x - 0.1, dz], [FL9.x + 0.35, dz - 1.0], [FL9.x + 0.3, dz6 + 1.0], [FL9.x + 0.55, dz6 + 0.1], [HS.at.x, HS.at.z]];
+      const e0 = T.follow + 0.5, e1 = Math.min(T.end - 0.15, e0 + walkSecs(EYEK, 1.3)), fK = WK2(EYEK, e0, e1), aK = aheadWalk(EYEK, e0, e1, 2.5, 1.35);
       const keys = [
         keyAt(0, 'her', [D.at.x, EYE, D.at.z], [D.at.x - 4, EYE - 0.2, D.at.z], { fp: 72, fd: 72 }),
         keyAt(T.turn - 0.01, 'her', [D.at.x - 0.1, EYE, dz], [FL9.x - 0.3, 1.5, dz - 0.3], { fp: 56, fd: 46 }),
-        keyAt(T.turn, 'turn', [FL9.x + 0.6, EYE, dz], [FL9.x + 0.4, 1.3, dz6], { fp: 62, fd: 52 }),
-        keyAt(T.follow, 'follow', [FL9.x, EYE, dz - 1.2], [FL9.x + 0.6, 1.3, dz6], { fp: 64, fd: 54 }),
-        keyAt(T.end - 0.8, 'follow', [FL9.x + 0.2, EYE, dz6 + 0.3], [R6.X(2.0), 1.3, dz6], { fp: 66, fd: 56 }),
-        keyAt(T.end, 'in', [STATION.hers.at.x, EYE, STATION.hers.at.z], [R6.X(RIN.D), 1.2, STATION.hers.at.z], { fp: 72, fd: 72 })
+        keyAt(T.turn + 0.9, 'turn', [D.at.x - 0.1, EYE, dz], [FL9.x + 0.4, 1.3, dz6], { fp: 62, fd: 52 }),
+        keyAt(e0, 'follow', fK, aK, { fp: 64, fd: 54 }),
+        keyAt(e1 - 0.5, 'follow', fK, aK, { fp: 66, fd: 56 }),
+        keyAt(T.end, 'in', fK, [R6.X(RIN.D), 1.2, HS.at.z], { fp: 72, fd: 72 })
       ];
       return stubFilm('knockB', keys, [[0, 'HALL'], [T.end - 0.8, 'LAMPS']], (t) => {
+        FT55 = t;
         /* (M8) the corridor, then her room's air as he follows her in; his room's music on under it all */
         { const inn = smo(c01((t - T.follow) / 2.0)); bedsFilm({ cor: 0.45 * (1 - inn), ac: 0.5 * inn, room: 0.9 }); }
         WORLD.doorOpen(9, 914, 1);
         WORLD.doorOpen(9, 916, 1);
-        if (t < T.follow) herAt(D.cheryl.x, D.cheryl.z, D.cheryl.ry, t);
-        else herAt(FL9.x + 0.1, Math.max(dz6 + 0.2, D.cheryl.z - (t - T.follow) * 1.25), Math.PI, t);
-      });
+        /* (she turns to the blow at the turn, toward her door down the corridor, before she walks) */
+        if (t < T.follow) herAt(D.cheryl.x, D.cheryl.z, D.cheryl.ry + angTo(D.cheryl.ry, Math.PI) * smo(c01((t - T.turn) / 0.6)), t);
+        else walkP(cast.cheryl, HERK, k0, k1, t, HS.cheryl.ry, Math.PI);
+      }, (t) => walkBob(t, walksK));
     }
 
     /* ================================================================ THE GLIMPSES (the plan's 9.1 and 9.3: Until Dawn's totems
