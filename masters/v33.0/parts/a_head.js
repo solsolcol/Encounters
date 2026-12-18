@@ -178,7 +178,8 @@
 
     assets: [
       /* >>> this chapter's own keys: written by masters/v33.0/keys.py (edit its table, not this list) >>> */
-      'p55cheryl', 'w55bed', 'w55chair', 'w55case', 'w55bag', 'w55slip', 'w55mbag', 'w55kettle',
+      'p55cheryl', 'w55bed', 'w55chair', 'w55case', 'w55bag', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9',
+      'w55city12', 'w55signs',
       /* <<< this chapter's own keys <<< */
     ],
     /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */

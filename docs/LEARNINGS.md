@@ -5905,6 +5905,13 @@ cut (sharing its vertices and maps) when it is small.
   were untouched). REPLACE A SOURCE ASSET BY A RENAME (`cp new assets/.x.new && mv -f assets/.x.new
   assets/x`), which gives the source a new inode and leaves every other name its bytes; a
   snapshot already spoiled is mended by `ln -f` from a copy of the old bytes (git has them).
+  IT HAPPENED AGAIN THROUGH A SCRIPT (v33.0, 18 Dec 2026): props/city.py's PIL `save` wrote the
+  city's picture back into `assets/w55city9.webp`, and the probe on the snapshot of the build
+  before drew the NEW picture (a sky over it) on the OLD band: the train ran 6 m above the
+  viaduct. It was found by measuring before mending (the strip's points were where the code
+  said; the picture had moved). A script that writes an asset saves to a new name and renames
+  (`os.replace`, `fs.renameSync`: tools/prepmeshy.mjs has always done so); `PIL.save`,
+  `fs.writeFile` and gltf-transform's `io.write` onto an existing path all write in place.
 - **A person who never moves is a still, not a rig** (v21.16, the bus and coach passengers). Chad's rule — no
   block figures, anywhere — put real seated people behind every bus window, up to seven a bus. As rigs that is a
   skeleton, a mixer and a skinned draw each, ticked every frame for a figure that sits still behind glass. Instead

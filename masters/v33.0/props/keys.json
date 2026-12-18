@@ -1,9 +1,62 @@
 [
- {"group": "the rooms' things, made his way (18 Dec 2026)", "key": "w55bed", "file": "w55bed.glb", "note": "the hotel's double bed (both rooms), Meshy 60,000"},
- {"group": "the rooms' things, made his way (18 Dec 2026)", "key": "w55chair", "file": "w55chair.glb", "note": "the armchair by the window (both rooms), Meshy 40,000"},
- {"group": "the rooms' things, made his way (18 Dec 2026)", "key": "w55case", "file": "w55case.glb", "note": "her suitcase on her rack (916), Meshy 20,000"},
- {"group": "the rooms' things, made his way (18 Dec 2026)", "key": "w55bag", "file": "w55bag.glb", "note": "his backpack on his rack once put down (914), Meshy 20,000"},
- {"group": "the rooms' things, made his way (18 Dec 2026)", "key": "w55slip", "file": "w55slip.glb", "note": "the hotel slippers by each bed (glimpse 1), Meshy 12,000"},
- {"group": "the rooms' things, made his way (18 Dec 2026)", "key": "w55mbag", "file": "w55mbag.glb", "note": "her make-up pouch on her dressing table (glimpse 3), Meshy 10,000"},
- {"group": "the rooms' things, made his way (18 Dec 2026)", "key": "w55kettle", "file": "w55kettle.glb", "note": "the kettle on each room's tray, Meshy 10,000"}
+ {
+  "group": "the rooms' things, made his way (18 Dec 2026)",
+  "key": "w55bed",
+  "file": "w55bed.glb",
+  "note": "the hotel's double bed (both rooms), Meshy 60,000"
+ },
+ {
+  "group": "the rooms' things, made his way (18 Dec 2026)",
+  "key": "w55chair",
+  "file": "w55chair.glb",
+  "note": "the armchair by the window (both rooms), Meshy 40,000"
+ },
+ {
+  "group": "the rooms' things, made his way (18 Dec 2026)",
+  "key": "w55case",
+  "file": "w55case.glb",
+  "note": "her suitcase on her rack (916), Meshy 20,000"
+ },
+ {
+  "group": "the rooms' things, made his way (18 Dec 2026)",
+  "key": "w55bag",
+  "file": "w55bag.glb",
+  "note": "his backpack on his rack once put down (914), Meshy 20,000"
+ },
+ {
+  "group": "the rooms' things, made his way (18 Dec 2026)",
+  "key": "w55slip",
+  "file": "w55slip.glb",
+  "note": "the hotel slippers by each bed (glimpse 1), Meshy 12,000"
+ },
+ {
+  "group": "the rooms' things, made his way (18 Dec 2026)",
+  "key": "w55mbag",
+  "file": "w55mbag.glb",
+  "note": "her make-up pouch on her dressing table (glimpse 3), Meshy 10,000"
+ },
+ {
+  "group": "the rooms' things, made his way (18 Dec 2026)",
+  "key": "w55kettle",
+  "file": "w55kettle.glb",
+  "note": "the kettle on each room's tray, Meshy 10,000"
+ },
+ {
+  "group": "the city through the windows (18 Dec 2026)",
+  "key": "w55city9",
+  "file": "w55city9.webp",
+  "note": "the city from the ninth floor's windows, its viaduct (props/city.py)"
+ },
+ {
+  "group": "the city through the windows (18 Dec 2026)",
+  "key": "w55city12",
+  "file": "w55city12.webp",
+  "note": "the city from the twelfth floor's windows, the river (props/city.py)"
+ },
+ {
+  "group": "the hotel's signs (18 Dec 2026)",
+  "key": "w55signs",
+  "file": "w55signs.webp",
+  "note": "the corridors' evacuation plans, the hose reel's front, the extinguisher's and the lift's fire signs, the do-not-disturb card: Thai and English drawn into one picture (props/signs.py)"
+ }
 ]

@@ -473,7 +473,7 @@
     const mSheet = M({ map: wPic(wSheet(55012), 1.2, 1.2), roughness: 0.92, emissive: 0x161614 });
     const mRunner = M({ color: 0x6a2a24, roughness: 0.9, emissive: 0x080302 });
     const mCurtain = M({ map: wPic(wCurtain('#8a7456', 55013), 1.0, 2.0), roughness: 0.95, emissive: 0x080604, side: THREE.DoubleSide });
-    const mSheer = M({ color: 0xece6da, roughness: 0.9, transparent: true, opacity: 0.5, side: THREE.DoubleSide, depthWrite: false });
+    const mSheer = M({ color: 0xece6da, roughness: 0.9, transparent: true, opacity: 0.2, side: THREE.DoubleSide, depthWrite: false });   // (build 7: at 0.5 it washed the city grey)
     const mGlass = M({ color: 0x0c1420, roughness: 0.12, metalness: 0.2, transparent: true, opacity: 0.28, depthWrite: false, envMapIntensity: 0.1 });
     /* THE MIRROR'S GLASS (until M4 lays the room behind it: the plan's 6.2): dark and bright-edged, as a mirror at night is */
     const mMirror = M({ color: 0x2a3038, roughness: 0.06, metalness: 0.9, emissive: 0x06080a });
@@ -485,6 +485,24 @@
     const mScreen = M({ color: 0x05070a, roughness: 0.15, metalness: 0.2 });
     const mLampShade = M({ color: 0xf0e2c4, roughness: 0.9, emissive: 0x806030, side: THREE.DoubleSide });
     const mExit = B({ map: tex(done(THREE, wExit(), false)) });
+    /* THE HOTEL'S SIGNS (build 14; props/signs.py: Thai and English drawn into one picture, never left to a phone's fonts,
+       R49 of e5c2): each sign a part of the one sheet, its box as signs.py prints it (v from the picture's top); the card's
+       hole for a lever cut out (alpha) */
+    const SIGN55 = { plan9: [0.0, 0.0, 0.58594, 0.27865], plan12: [0.0, 0.27995, 0.58594, 0.55859], hose: [0.58789, 0.0, 0.99805, 0.35156],
+                     ext: [0.58789, 0.35286, 0.99805, 0.53516], dnd: [0.0, 0.5599, 0.17578, 0.8724], lift: [0.17969, 0.5599, 0.58984, 0.69661] };
+    const mSigns = M({ color: 0x2a2a2a, roughness: 0.55, alphaTest: 0.5, side: THREE.DoubleSide, emissive: 0x0e0e0e });
+    if (have('w55signs')) loadImageTexture('w55signs', 'image/webp').then(t => { if (!t || !alive) return; madeTex.push(t); t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = 8; mSigns.map = t; mSigns.color.setHex(0xe8e8e8); mSigns.needsUpdate = true; }).catch(() => {});
+    else waiting.add('w55signs');
+    /* the corridor's fittings (build 14): the fire hose reel's cabinet and the extinguisher's red steel, the hose and the
+       valve's black, the smoke detector's lamp, the air's slots */
+    const mFireRed = M({ color: 0xa8161a, roughness: 0.34, metalness: 0.3, emissive: 0x140303 });
+    const mBlackRub = M({ color: 0x121214, roughness: 0.65 });
+    const mLedRed = B({ color: 0xff3424 });
+    const mSlot = M({ color: 0x141414, roughness: 0.9 });
+    /* where the hose reel (the left wall) and the extinguisher (the right) hang on each floor, each in a stretch of wall no
+       door's frame reaches (signs.py draws each floor's evacuation plan with them where they are) */
+    const FIT55 = { 9: { hose: -12.6, ext: -17.6 }, 12: { hose: -8.4, ext: -16.8 } };
     const mLiftNum = B({ map: LIFTNUM.tx });
     const mStone = M({ map: wPic(wStone(55014), 2.4, 2.4), roughness: 0.16, metalness: 0.1, emissive: 0x0c0a08 });
     const mLobbyWall = M({ map: wPic(wPaper('#dcccb0', 55015), 1.2, 1.2), roughness: 0.9, emissive: 0x100e0a });
@@ -527,6 +545,13 @@
     function quadUV(mat, a, b, c, d) {
       const Bt = batchOf(mat); let nx = (b[1] - a[1]) * (d[2] - a[2]) - (b[2] - a[2]) * (d[1] - a[1]), ny = (b[2] - a[2]) * (d[0] - a[0]) - (b[0] - a[0]) * (d[2] - a[2]), nz = (b[0] - a[0]) * (d[1] - a[1]) - (b[1] - a[1]) * (d[0] - a[0]);
       const nl = Math.hypot(nx, ny, nz) || 1, P = [a, b, c, a, c, d], U = [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]];
+      for (let i = 0; i < 6; i++) { Bt.p.push(P[i][0], P[i][1], P[i][2]); Bt.n.push(nx / nl, ny / nl, nz / nl); Bt.u.push(U[i][0], U[i][1]); }
+    }
+    /* a quad showing one PART of a picture (a sign in the signs' sheet, SIGN55): `r` its box [u0, v0, u1, v1], v from the
+       picture's TOP (a picture loaded as an ImageBitmap keeps its top at v 0); a its bottom left as it is read */
+    function quadPart(mat, a, b, c, d, r) {
+      const Bt = batchOf(mat); let nx = (b[1] - a[1]) * (d[2] - a[2]) - (b[2] - a[2]) * (d[1] - a[1]), ny = (b[2] - a[2]) * (d[0] - a[0]) - (b[0] - a[0]) * (d[2] - a[2]), nz = (b[0] - a[0]) * (d[1] - a[1]) - (b[1] - a[1]) * (d[0] - a[0]);
+      const [u0, v0, u1, v1] = r, nl = Math.hypot(nx, ny, nz) || 1, P = [a, b, c, a, c, d], U = [[u0, v1], [u1, v1], [u1, v0], [u0, v1], [u1, v0], [u0, v0]];
       for (let i = 0; i < 6; i++) { Bt.p.push(P[i][0], P[i][1], P[i][2]); Bt.n.push(nx / nl, ny / nl, nz / nl); Bt.u.push(U[i][0], U[i][1]); }
     }
     /* a quad turned to face up (or down): a roof's top or its underside, whichever way its corners were given */
@@ -788,19 +813,90 @@
       for (const [g, s] of [[lL, -1], [lR, 1]]) { rbox(mSteel, X + s * 0.225, DOOR_H / 2, zl + wd / 2, 0.45, DOOR_H - 0.01, 0.03, 0.004); flush(g); g.userData.s = s; }
       const lsol = solidBox(0.9, 2.2, 0.06, X, 1.1, zl + wd / 2);
       R.lift = { lL, lR, sol: lsol, k: -1, btn };
-      /* THE WALL LAMPS: a pair facing each other across the corridor every bay, each a warm shade on a brass back plate, its
+      /* THE WALL LAMPS: a pair facing each other across the corridor on EVERY BAY'S LINE, so between a pair's two doors or in
+         the middle of the long wall between pairs, no door's frame within 18 cm (build 14, the corridor read from the lift and
+         up close against the plan's 6.1: at 1.2 m from the lift's wall and every 4.2 m on, every second door's frame ran over
+         a lamp's back plate, and each shade floated off its plate with nothing holding it). Each a brass back plate, a short
+         brass arm under the shade to a stem and its socket, a fabric drum lit from inside (its inside seen from below), its
          painted pools on the wall round it and on the carpet (lampK: a lamp's light, 0 out to 1) */
-      for (let i = 0; i < 9; i++) {
-        const lz = zl - 1.2 - i * BAY_W;
+      for (let i = 0; i <= NBAY; i++) {
+        const lz = Z + BAYS[0][0] - i * BAY_W;
         for (const s of [-1, 1]) {
-          const fx = s < 0 ? X + COR.x0 : X + COR.x1, mt = B({ color: 0xffe2b0 });
-          rbox(mBrass, fx - s * 0.008, 1.95, lz, 0.016, 0.24, 0.12, 0.004);
-          const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.1, 0.2, 16, 1, true), mt); shade.position.set(fx - s * 0.14, 1.97, lz); G.add(shade); owned.push(shade.geometry);
+          const fx = s < 0 ? X + COR.x0 : X + COR.x1, mt = B({ color: 0xffe2b0, side: THREE.DoubleSide }), sx = fx - s * 0.15;
+          rbox(mBrass, fx - s * 0.008, 1.93, lz, 0.016, 0.22, 0.11, 0.004);
+          bar(mBrass, [fx - s * 0.016, 1.858, lz], [sx, 1.858, lz], 0.0065, 8);
+          bar(mBrass, [sx, 1.852, lz], [sx, 1.935, lz], 0.009, 10);
+          lathe(mBrass, [[0.0, 0], [0.016, 0], [0.016, 0.03], [0.0, 0.03]], sx, 1.935, lz, 12);
+          const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.1, 0.2, 28, 1, true), mt); shade.position.set(sx, 1.97, lz); G.add(shade); owned.push(shade.geometry);
           const pw = pool(fx - s * 0.006, 1.95, lz, 1.2, 1.5, 0xffd49a, 0.22, { parent: G, ry: s < 0 ? Math.PI / 2 : -Math.PI / 2, rx: 0 });
           const pf = pool(fx - s * 0.5, 0.006, lz, 1.4, 1.8, 0xffd49a, 0.14, { parent: G });
           R.lamps.push({ mt, pools: [pw, pf], z: lz, k: 1 });
         }
       }
+      /* THE CEILING (build 14: it was one bare plane): a plaster cornice stepped three times along both walls and both ends
+         (each side's step stopping where the end's same step begins, so no two faces lie in one plane: v19.3); recessed
+         downlights down the middle every 2.1 m, lit a warm amber (the plan's 4.4) in white trims, a faint pool of each on the
+         carpet (all of them one mesh, one draw), the lamps' entry so lampsAll dims them with the rest (off, their dark discs
+         had read as holes in the ceiling); a smoke detector every 6.3 m with its red lamp; two slot diffusers of the air */
+      const CORN = [[0.03, 0.1], [0.055, 0.06], [0.075, 0.025]];
+      for (const s of [-1, 1]) {
+        const fx = s < 0 ? X + COR.x0 : X + COR.x1, fc = s < 0 ? 4 | 32 : 8 | 32;
+        for (const [w, h] of CORN) boxW(mCeil, fx - s * w / 2, H - h / 2, (ze + zl) / 2, w, h, zl - ze - 2 * w, fc);
+      }
+      for (const [zz, f, sg] of [[zl, 2, -1], [ze, 1, 1]]) for (const [w, h] of CORN) boxW(mCeil, X, H - h / 2, zz + sg * w / 2, COR.x1 - COR.x0, h, w, f | 32);
+      { const dl = B({ color: 0xffe2bc }), dp = [], du = [], di = [];
+        for (let zz = zl - 1.05; zz > ze + 0.6; zz -= 2.1) {
+          lathe(mWhite, [[0.058, -0.006], [0.074, -0.006], [0.076, -0.002], [0.076, 0.0]], X, H, zz, 24);
+          lathe(dl, [[0.0, -0.0042], [0.058, -0.0042], [0.058, -0.0062]], X, H, zz, 24);
+          const k = dp.length / 3, hw = 0.6;
+          dp.push(X - hw, 0.0075, zz + hw, X + hw, 0.0075, zz + hw, X + hw, 0.0075, zz - hw, X - hw, 0.0075, zz - hw);
+          du.push(0, 0, 1, 0, 1, 1, 0, 1); di.push(k, k + 1, k + 2, k, k + 2, k + 3); }
+        const g = new THREE.BufferGeometry(); owned.push(g);
+        g.setAttribute('position', new THREE.Float32BufferAttribute(dp, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(du, 2)); g.setIndex(di);
+        const m = new THREE.MeshBasicMaterial({ map: poolTex, color: 0xffd8a8, transparent: true, opacity: 0.075, depthWrite: false, blending: THREE.AdditiveBlending }); mats.push(m);
+        const q = new THREE.Mesh(g, m); q.name = 'the downlights\' pools'; q.renderOrder = 2; G.add(q);
+        const rec = { q, m, o0: 0.075, look: null }; pools.push(rec);
+        R.lamps.push({ mt: dl, pools: [rec], z: null, k: 1 }); }
+      for (let zz = zl - 2.1; zz > ze + 0.6; zz -= 6.3) {
+        lathe(mWhite, [[0.0, -0.034], [0.03, -0.032], [0.05, -0.026], [0.056, -0.016], [0.056, 0.0]], X, H, zz, 24);
+        lathe(mLedRed, [[0.0, -0.0365], [0.0035, -0.036], [0.0045, -0.033]], X + 0.022, H, zz, 8);
+      }
+      for (const zz of [Z - 9.2, Z - 21.8]) {
+        rbox(mWhite, X, H - 0.005, zz, 0.13, 0.01, 1.0, 0.003);
+        for (const o of [-0.032, 0, 0.032]) boxW(mSlot, X + o, H - 0.012, zz, 0.014, 0.0004, 0.94, 32);
+      }
+      /* THE FIRE FITTINGS AND THE SIGNS (build 14; the plan's 6.1: a real floor has them): the hose reel's red cabinet on the
+         left wall, its glass front the signs' sheet's; the extinguisher hung on its bracket on the right wall, its hose and
+         valve, its sign over it; the floor's evacuation plan framed by the lift; "in case of fire do not use the lift" over
+         the call buttons. Each its solid (furniture is a column from the floor: v5.03) */
+      const FT = FIT55[F] || {};
+      if (FT.hose != null) {
+        const hz = Z + FT.hose, hx = X + COR.x0, fxh = hx + 0.2015;
+        rbox(mFireRed, hx + 0.1, 1.2, hz, 0.2, 0.92, 0.72, 0.012);
+        quadPart(mSigns, [fxh, 0.75, hz + 0.35], [fxh, 0.75, hz - 0.35], [fxh, 1.65, hz - 0.35], [fxh, 1.65, hz + 0.35], SIGN55.hose);
+        solidBox(0.2, 1.2, 0.72, hx + 0.1, 0.6, hz);
+      }
+      if (FT.ext != null) {
+        const ez = Z + FT.ext, wx = X + COR.x1, ex = wx - 0.095, sxx = wx - 0.003;
+        rbox(mSteelDark, wx - 0.006, 0.86, ez, 0.012, 0.3, 0.05, 0.003);
+        lathe(mSteelDark, [[0.077, 0.83], [0.082, 0.83], [0.082, 0.86], [0.077, 0.86]], ex, 0, ez, 24);
+        lathe(mFireRed, [[0.0, 0.55], [0.068, 0.55], [0.075, 0.562], [0.075, 0.95], [0.068, 0.99], [0.05, 1.02], [0.024, 1.035], [0.0, 1.038]], ex, 0, ez, 28);
+        lathe(mBlackRub, [[0.0, 1.036], [0.02, 1.036], [0.02, 1.08], [0.0, 1.08]], ex, 0, ez, 14);
+        bar(mSteel, [ex, 1.086, ez], [ex - 0.075, 1.104, ez], 0.006, 6);
+        bar(mSteel, [ex, 1.066, ez], [ex - 0.068, 1.056, ez], 0.006, 6);
+        latheX(mWhite, [[0.016, 0], [0.016, 0.006], [0.0, 0.008]], ex - 0.016, 1.058, ez - 0.012, -1, 16);
+        bar(mBlackRub, [ex + 0.004, 1.05, ez + 0.02], [ex - 0.01, 0.98, ez + 0.084], 0.009, 8);
+        bar(mBlackRub, [ex - 0.01, 0.98, ez + 0.084], [ex - 0.02, 0.73, ez + 0.09], 0.009, 8);
+        bar(mBlackRub, [ex - 0.02, 0.73, ez + 0.09], [ex - 0.02, 0.665, ez + 0.09], 0.013, 8);
+        quadPart(mSigns, [sxx, 1.36, ez - 0.15], [sxx, 1.36, ez + 0.15], [sxx, 1.56, ez + 0.15], [sxx, 1.56, ez - 0.15], SIGN55.ext);
+        solidBox(0.18, 1.2, 0.22, ex, 0.6, ez);
+      }
+      { const pz = Z + 2.4, px = X + COR.x0, qx = px + 0.0115;
+        rbox(mSteel, px + 0.005, 1.54, pz, 0.01, 0.35, 0.48, 0.003);
+        quadPart(mSigns, [qx, 1.38, pz + 0.225], [qx, 1.38, pz - 0.225], [qx, 1.70, pz - 0.225], [qx, 1.70, pz + 0.225], F === 12 ? SIGN55.plan12 : SIGN55.plan9); }
+      { const qz = zl - 0.0045, x0 = X + 0.54, x1 = X + 0.78;
+        rbox(mWhite, (x0 + x1) / 2, 1.48, zl - 0.0015, 0.25, 0.13, 0.003, 0.001);
+        quadPart(mSigns, [x1, 1.42, qz], [x0, 1.42, qz], [x0, 1.54, qz], [x1, 1.54, qz], SIGN55.lift); }
       flush(G);
       FLOORS[F] = R;
       return R;
@@ -1011,6 +1107,14 @@
       /* (build 7) the slippers by the bed's near side, toes out; in hers, her water glass on her near bedside table and her
          make-up bag on her dressing table (the night's glimpses look at these three: c_play.js SPOT) */
       if (have(WK.slip)) place(name + 'Slippers', WK.slip, X(bedE - bedW / 2 - 0.25), 0.004, Z(bedL * 0.62), Math.atan2(-side, 0), { parent: G, h: 0.075 });
+      /* (build 14) the room's "please do not disturb" card lying on the dressing table's left end, as a room's card is left
+         (the plan's 6.1), read the right way by one standing at the table facing the mirror */
+      { const c = [X(te - 0.47), 0.7615, Z(0.36)], th = 0.22, cs = Math.cos(th), sn = Math.sin(th), hw = 0.045, hh = 0.12;
+        /* facing the wall (-dir in z) his right is +dir in x; both turned th about y: right (dir cos, -dir sin), the card's
+           top toward the wall (-dir sin, -dir cos); right x top is +y, so it faces up */
+        const rt = [dir * cs, -dir * sn], up = [-dir * sn, -dir * cs];
+        const P = (a, b) => [c[0] + a * hw * rt[0] + b * hh * up[0], c[1], c[2] + a * hw * rt[1] + b * hh * up[1]];
+        quadPart(mSigns, P(-1, -1), P(1, -1), P(1, 1), P(-1, 1), SIGN55.dnd); }
       if (name === 'r916') {
         lathe(mGlassCup, [[0.0, 0], [0.032, 0], [0.036, 0.11], [0.034, 0.112], [0.029, 0.006], [0.0, 0.006]], X(bedE - bedW / 2 - 0.38), 0.56, Z(0.32), 20);
         lathe(mWaterIn, [[0.0, 0.006], [0.029, 0.006], [0.032, 0.07], [0.0, 0.07]], X(bedE - bedW / 2 - 0.38), 0.56, Z(0.32), 20);
@@ -1158,6 +1262,129 @@
     roomKit('r1203', 12, FL12, -1, 1, g12, { look: 'r1203', walls: mRoomWall12, floor: mRoomFloor12 });
     roomKit('r1205', 12, FL12, -1, 2, g12, { look: 'r1205', walls: mRoomWall12, floor: mRoomFloor12 });
 
+    /* ================================================================ (build 7) THE CITY THROUGH THE WINDOWS (the tracker's
+       CP4.4; the plan's 6.1: "towers and their lit windows, a lit elevated line crossing below, roofs with water tanks and
+       air-conditioner units ... blinking warning lights, the city's haze"; its 6.2: a picture on a curved band). Each
+       floor's own night picture (props/city.py) on a band 62 m out, its middle straight out from that floor's windows,
+       110 degrees of it, its copy mirrored at each end so no window ever sees past it; the picture's horizon (0.45 down
+       it, read off it) at the eye; drawn as it is, unlit and fogless, a little dimmer than the file; its red aircraft
+       lamps blinking where the picture has them (CITY[key].lamps, read off it by city.py); on the ninth floor's, a lit
+       train crossing the viaduct the picture shows, along the deck's own line (read off it), every 44 s */
+    const CITY = {
+      w55city9: { lamps: [[0.5272, 0.1209], [0.545, 0.127], [0.5358, 0.1366], [0.5197, 0.141], [0.2536, 0.1603], [0.8378, 0.1615], [0.5815, 0.1679],
+        [0.2245, 0.1876], [0.0863, 0.2042], [0.4073, 0.2022], [0.0902, 0.2129], [0.1046, 0.2174], [0.6451, 0.218], [0.7963, 0.2529], [0.8288, 0.2558],
+        [0.7058, 0.2536], [0.8231, 0.2542], [0.8681, 0.2569], [0.9136, 0.2581], [0.3435, 0.2763], [0.1883, 0.2858], [0.5176, 0.3025], [0.0366, 0.3079]],
+        deck: [[0.262, 0.626], [0.5, 0.657], [1.0, 0.713]] },
+      w55city12: { lamps: [[0.1913, 0.101], [0.2077, 0.1018], [0.2665, 0.1869], [0.1859, 0.1966], [0.2112, 0.2117], [0.2751, 0.2235],
+        [0.6016, 0.2422], [0.9228, 0.2507], [0.1272, 0.2493], [0.9289, 0.2493], [0.4371, 0.2539], [0.596, 0.2552], [0.6127, 0.2548], [0.2344, 0.2644],
+        [0.7497, 0.2678], [0.7835, 0.2715], [0.8311, 0.3067], [0.4451, 0.3471], [0.5581, 0.3479], [0.8453, 0.3918], [0.8115, 0.3913]] }
+    };
+    const CITYS = { lamps: [], trains: [] };
+    function cityBand(key, parent, cx, cz, dir) {
+      const R = 62, span = 1.92, AR = 3584 / 1536, Wb = R * span, Hb = Wb / AR, y0 = EYE - Hb * (1 - 0.45), seg = 40;
+      const at = (a, y, r = R) => [cx + dir * r * Math.cos(a), y, cz + dir * r * Math.sin(a)];
+      /* four rows of points a column: the foot, a tenth up it, the picture's top, and the top of the night sky made over it
+         in the same file (props/city.py: SKY_K of the file's height, SKY_M metres; build 14, a window looked up through from
+         close showed the picture's top edge and the background behind it); the foot darkened into the streets' own dark so
+         the picture's foot meets the ground below with no line */
+      const pos = [], uv = [], idx = [], col = [], FOOT = 0.1, SKY_K = 512 / 1609, SKY_M = 200, vP = f => SKY_K + (1 - SKY_K) * (1 - f);
+      for (let c = -1; c <= 1; c++) {
+        const base = pos.length / 3, a0 = c * span - span / 2;
+        for (let i = 0; i <= seg; i++) { const a = a0 + span * i / seg, u0 = i / seg, u = c === 0 ? u0 : 1 - u0;
+          pos.push(...at(a, y0), ...at(a, y0 + Hb * FOOT), ...at(a, y0 + Hb), ...at(a, y0 + Hb + SKY_M));
+          uv.push(u, vP(0), u, vP(FOOT), u, vP(1), u, 0);                    // (the loader keeps the file's top at v 0: no flip)
+          col.push(0.12, 0.11, 0.1, 1, 1, 1, 1, 1, 1, 1, 1, 1); }
+        for (let i = 0; i < seg; i++) { const k = base + i * 4;
+          for (let r = 0; r < 3; r++) idx.push(k + r, k + 4 + r, k + r + 1, k + r + 1, k + 4 + r, k + 5 + r); }
+      }
+      const g = new THREE.BufferGeometry(); owned.push(g);
+      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
+      g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+      const mat = B({ color: 0xc8c8c8, fog: false, side: THREE.DoubleSide, vertexColors: true });
+      const band = new THREE.Mesh(g, mat); band.name = 'the city through the windows (' + key + ')'; band.frustumCulled = false; parent.add(band);
+      if (have(key)) loadImageTexture(key, 'image/webp').then(t => { if (!t || !alive) return; madeTex.push(t); t.colorSpace = THREE.SRGBColorSpace;
+        t.anisotropy = 8; mat.map = t; mat.color.setHex(0xd2d2d2); mat.needsUpdate = true; }).catch(() => {});
+      else { waiting.add(key); mat.color.setHex(0x1a1612); }
+      const C = CITY[key] || { lamps: [] };
+      /* the lamps: a red glow each, a little in front of the band, each blinking on its own phase */
+      for (const [u, v] of C.lamps) {
+        const a = -span / 2 + span * u, p = at(a, y0 + Hb * (1 - v), R - 0.3);
+        const r = glow(p[0], p[1], p[2], 0.75, 0xff2a1a, 0.0, null, parent);
+        CITYS.lamps.push({ m: r.m, ph: (u * 7.31 + v * 3.17) % 1, per: 1.6 + ((u * 13.7) % 0.8) });
+      }
+      /* the train: a strip in front of the band along the deck's line (main copy only), lit carriages drawn by a small
+         shader at the head's place, faded in at the band's right end where the mirrored copy begins */
+      if (C.deck) {
+        const D0 = C.deck, vAt = (u) => { for (let i = 0; i < D0.length - 1; i++) if (u <= D0[i + 1][0]) { const k = (u - D0[i][0]) / (D0[i + 1][0] - D0[i][0]); return D0[i][1] + (D0[i + 1][1] - D0[i][1]) * k; } return D0[D0.length - 1][1]; };
+        const tp = [], tu = [], ti = [], n = 32, uA = D0[0][0], h = Hb * 0.042;
+        for (let i = 0; i <= n; i++) { const u = uA + (1 - uA) * i / n, a = -span / 2 + span * u, yb = y0 + Hb * (1 - vAt(u)) - h * 0.15;
+          tp.push(...at(a, yb, R - 0.4), ...at(a, yb + h, R - 0.4)); tu.push(u, 0, u, 1); }
+        for (let i = 0; i < n; i++) { const k = i * 2; ti.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); }
+        const tg = new THREE.BufferGeometry(); owned.push(tg);
+        tg.setAttribute('position', new THREE.Float32BufferAttribute(tp, 3)); tg.setAttribute('uv', new THREE.Float32BufferAttribute(tu, 2)); tg.setIndex(ti);
+        const tm = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: false, toneMapped: false,
+          uniforms: { head: { value: -1 }, len: { value: 0.5 }, uA: { value: uA } },
+          vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+          fragmentShader: ['varying vec2 vUv; uniform float head, len, uA;',
+            'void main() {',
+            /* (build 14: six cars of eleven tall windows each in 24 m read as a barcode; five cars, each its seven windows
+               about a metre wide and three quarters tall, a cool white each a little its own, the body a lit silver grey,
+               its roof darker, a thin stripe under the windows) */
+            '  float x = (head - vUv.x) / len;',
+            '  if (x < 0.0 || x > 1.0 || vUv.x < uA) discard;',
+            '  float cx = x * 5.0, car = fract(cx), gap = step(0.012, car) * step(car, 0.988);',
+            '  float cell = fract(car * 7.0), wi = floor(cx) * 7.0 + floor(car * 7.0);',
+            '  float lit = 0.72 + 0.28 * fract(sin(wi * 12.9898) * 43758.5453);',
+            '  float win = step(0.40, vUv.y) * step(vUv.y, 0.75) * step(0.18, cell) * step(cell, 0.82);',
+            '  vec3 body = vUv.y > 0.82 ? vec3(0.14, 0.15, 0.16) : (vUv.y > 0.30 && vUv.y < 0.34 ? vec3(0.10, 0.20, 0.34) : vec3(0.30, 0.31, 0.33));',
+            '  vec3 col = mix(body, vec3(0.84, 0.90, 0.96) * lit, win);',
+            '  float a = gap * smoothstep(1.0, 0.95, vUv.x) * step(0.12, vUv.y) * step(vUv.y, 0.94);',
+            '  gl_FragColor = vec4(col, a);',
+            '}'].join('\n') });
+        mats.push(tm);
+        const tr = new THREE.Mesh(tg, tm); tr.name = 'the train on the viaduct'; tr.frustumCulled = false; tr.renderOrder = 2; parent.add(tr);
+        CITYS.trains.push({ m: tm, uA });
+      }
+    }
+    /* THE STREETS BELOW (the band's foot stands at their level, 27 m under the floor: nine storeys): the night's ground
+       between the hotel and the band, dark roofs and lanes with their scattered lamps and lit windows, so a look down
+       past the sill sees a city, never the band's edge (a window lets him look 67 degrees down; the picture covers 24) */
+    let groundC = null;
+    function wGround() {
+      if (groundC) return groundC;
+      const [c, x] = wCanvas(1024, 1024), r = rng(55801);
+      x.fillStyle = '#0d0c0b'; x.fillRect(0, 0, 1024, 1024);
+      for (let i = 0; i < 520; i++) { const w = 20 + r() * 90, h = 20 + r() * 90, px = r() * 1024, py = r() * 1024, k = 10 + r() * 22;
+        x.fillStyle = `rgb(${k + 4},${k + 2},${k})`; x.fillRect(px, py, w, h);
+        if (r() < 0.25) { x.fillStyle = 'rgba(150,140,120,0.35)'; x.beginPath(); x.arc(px + w * 0.3, py + h * 0.3, 2 + r() * 3, 0, 6.3); x.fill(); } }
+      for (let i = 0; i < 9; i++) { const vert = r() < 0.5, p0 = r() * 1024; x.fillStyle = 'rgba(40,30,20,0.9)';
+        if (vert) x.fillRect(p0, 0, 10 + r() * 14, 1024); else x.fillRect(0, p0, 1024, 10 + r() * 14);
+        for (let k = 0; k < 40; k++) { const q = r() * 1024; x.fillStyle = `rgba(255,${170 + r() * 50 | 0},${80 + r() * 40 | 0},0.85)`;
+          if (vert) x.fillRect(p0 + 3, q, 4, 4); else x.fillRect(q, p0 + 3, 4, 4); } }
+      for (let i = 0; i < 900; i++) { x.fillStyle = `rgba(255,${200 + r() * 40 | 0},${130 + r() * 60 | 0},${0.25 + r() * 0.5})`; x.fillRect(r() * 1024, r() * 1024, 2, 2); }
+      groundC = c; return c;
+    }
+    function cityGround(parent, cx, cz, dir) {
+      const g = new THREE.PlaneGeometry(62, 130); g.rotateX(-Math.PI / 2); owned.push(g);
+      const t = tex(done(THREE, wGround(), true)); t.anisotropy = 8;
+      const m = B({ map: t, color: 0x9a948c, fog: false });
+      const q = new THREE.Mesh(g, m); q.name = 'the streets below the windows'; q.position.set(cx + dir * 31.5, -26.6, cz); parent.add(q);
+    }
+    { const R9w = ROOMS.r914, R6w = ROOMS.r916;
+      cityGround(g9, R9w.X(RIN.D), (R9w.Z(R9w.W / 2) + R6w.Z(R6w.W / 2)) / 2, 1);
+      cityGround(g12, ROOMS.r1203.X(RIN.D), (ROOMS.r1203.Z(ROOMS.r1203.W / 2) + ROOMS.r1205.Z(ROOMS.r1205.W / 2)) / 2, -1);
+      cityBand('w55city9', g9, R9w.X(RIN.D), (R9w.Z(R9w.W / 2) + R6w.Z(R6w.W / 2)) / 2, 1);
+      const R3w = ROOMS.r1203, R5w = ROOMS.r1205;
+      cityBand('w55city12', g12, R3w.X(RIN.D), (R3w.Z(R3w.W / 2) + R5w.Z(R5w.W / 2)) / 2, -1); }
+    /* every frame (the world's tick): the lamps' blink, the train's run (on the wall clock: the city goes on under a film) */
+    function cityTick() {
+      const t = performance.now() / 1000;
+      for (const L of CITYS.lamps) { const f = ((t / L.per) + L.ph) % 1; L.m.opacity = f < 0.42 ? 0.85 : 0.1; }
+      for (const T of CITYS.trains) { const per = 44, ph = (t % per) / 22, L = T.m.uniforms.len.value;   // (a crossing of 22 s, then 22 s of empty viaduct)
+        const h0 = 1.05 + L, h1 = T.uA - 0.02;                                                    // (from wholly past the band's right end to wholly gone at the deck's left)
+        T.m.uniforms.head.value = ph <= 1 ? h0 - (h0 - h1) * ph : -1; }
+    }
+
     /* ================================================================ THE LOBBY (its own pocket, LOB): x -6..6 of it, z -10..3,
        its ceiling 3.6; polished stone, cream walls. The long wooden front desk along the left with its brass bell and its rack
        of key cards; the lift in the back wall with brass doors and the floor's number over them; sofas on the right; the
@@ -1266,6 +1493,7 @@
     const _camW = new THREE.Vector3();
     let pocketW = '';
     function worldTick(cam) {
+      cityTick();
       cam.getWorldPosition(_camW);
       const at = _camW.z > 40 ? 'L' : _camW.z < -40 ? '12' : '9';
       /* (e5c3's build 15: the engine's warm-up shows every hidden thing for one frame and turns each back after it; the place

@@ -64,3 +64,48 @@ code with real bevels and wear.
    top, a curved handle on the side, a small switch at the handle's foot. Even soft studio lighting, no shadow on the
    floor. Photorealistic, sharp focus. No text, no logos, no brand names, no water level markings, nothing else in the
    picture.
+
+8. THE CITY FROM THE NINTH FLOOR (914 and 916's windows; node vbJCyrrEg13U55Zahfsv, session eFGoZ3AcunJEFBkUpMgf) and
+9. THE CITY FROM THE TWELFTH FLOOR (the endings' rooms, the other side of the hotel; node clLxNWo6WemyRtkQgyRg, session
+   IRlFuZmsxEXfiinLC9tx). 21:9, 4K, quality max, one take each (priced first: 2,722 credits for the two; 1,361 charged a
+   take). Each laid on a curved band outside its floor's windows (the plan's 6.2: "a city panorama made as a picture on
+   a curved band with its own haze and moving lights in front"); no real tower, sign or name in it (no city is named in
+   the prompt: an older central district of "a dense Asian capital", its kind read from the plan's 6.1 and
+   docs/research/V33.0-BANGKOK.md).
+   8: A wide realistic photograph at night of a dense Asian capital city seen straight out from a ninth-floor hotel window
+   in an older central district, the camera level, looking across the city at about midnight. In the foreground and lower
+   half: older six to twelve storey concrete buildings from the 1980s and 1990s, flat roofs crowded with water tanks,
+   air-conditioner units and satellite dishes, a few lit windows with curtains, some dark; an elevated concrete railway
+   viaduct on tall round pillars crossing the whole width of the picture below the camera, empty of trains, lit by warm
+   orange street lamps beneath it, a busy road under it with long streaks of white and red car lights. In the middle
+   distance and behind: many glass office towers and tall apartment blocks with hundreds of lit windows in white and warm
+   yellow, several towers with small red aircraft warning lights on their tops, construction cranes. A humid hazy night
+   sky glowing a faint orange-grey from the city's lights, low cloud, no moon, no stars, the far towers softened by haze.
+   Realistic, natural night colours, sharp across the whole width. No text, no readable signs, no logos, no brand names,
+   no billboards with words, no people, no window frame, no reflections.
+   9: the same, from a twelfth-floor window "looking across the city at about midnight toward a wide river": eight to
+   fifteen storey buildings with rooftop water tanks, air-conditioner units and small rooftop gardens; "a broad dark river
+   curving across the picture with the lights of the far bank reflected in long wavering streaks, a long lit
+   cable-stayed bridge crossing it on the right, a few small boats with lamps"; towers and hotels behind with red aircraft
+   warning lights; the same sky, haze and refusals.
+
+10. THE HOUSEKEEPING CART (the ninth floor's corridor, parked for the night: the plan's 6.1; node rc09UCVcmQWVZFy1W5i3,
+    session hIEeRduoqqLbWfJlm5hU). 1:1, 2K, quality max, opaque, one take (2,613 credits, priced first).
+   A clean product photograph for building a 3D model: one hotel housekeeping cart standing alone on a plain seamless
+   pure white studio background, three-quarter front view from slightly above. A compact trolley about 1.3 metres long
+   and 1.1 metres tall with a dark wood-grain laminate body and dark grey metal corner posts, three open shelves stacked
+   with neatly folded white towels and white bed linen, a small grey plastic caddy of plain unlabelled cleaning bottles
+   and a few rolls of toilet paper on the top, a grey canvas laundry bag hanging at one end and a black rubbish bag
+   hanging at the other end, a push handle at one end, four small dark grey castor wheels. Slightly used. The whole cart
+   fully in frame with clear space around it. Even soft studio lighting, no harsh shadows, no shadow on the white floor.
+   Photorealistic, natural colours, sharp focus. No people, no text, no labels, no logos, no brand names.
+
+11. THE POTTED PALM (the lobby, the porch and the lift's end of the corridors: the plan's 6.1; node QQXmtiTG9dJr1UgEcco1,
+    session OW0wwE6gCjsAwthM6wnS). On light grey. 1:1, 2K, quality max, opaque, one take (2,613 credits).
+   A clean product photograph for building a 3D model: one tall potted indoor palm standing alone on a plain seamless
+   light grey studio background, three-quarter view from slightly above. A lush areca palm, a golden cane palm, about 1.6
+   metres tall, with many slender arching fronds of bright green narrow leaflets on several smooth cane stems, growing in
+   a large round glazed ceramic pot in dark glossy brown with a simple rolled rim, the soil covered with dark bark. The
+   whole plant and its pot fully in frame with clear space around it. Even soft studio lighting, no harsh shadows, no
+   shadow on the floor. Photorealistic, natural colours, sharp focus. No people, no text, no logos, nothing else in the
+   picture.

@@ -1113,6 +1113,11 @@ ASSETS = {
     'w55slip':      ('assets/w55slip.glb', True, False),     # the hotel slippers by each bed (glimpse 1), Meshy 12,000
     'w55mbag':      ('assets/w55mbag.glb', True, False),     # her make-up pouch on her dressing table (glimpse 3), Meshy 10,000
     'w55kettle':    ('assets/w55kettle.glb', True, False),     # the kettle on each room's tray, Meshy 10,000
+    # e5c5 (props): the city through the windows (18 Dec 2026)
+    'w55city9':     ('assets/w55city9.webp', True, False),     # the city from the ninth floor's windows, its viaduct (props/city.py)
+    'w55city12':    ('assets/w55city12.webp', True, False),     # the city from the twelfth floor's windows, the river (props/city.py)
+    # e5c5 (props): the hotel's signs (18 Dec 2026)
+    'w55signs':     ('assets/w55signs.webp', True, False),     # the corridors' evacuation plans, the hose reel's front, the extinguisher's and the lift's fire signs, the do-not-disturb card: Thai and English drawn into one picture (props/signs.py)
     # <<< e5c5 keys: the rows end <<<
     'e4buddha':     ('assets/e4buddha.glb', True, False),     # e4c1 v24.14: Chad's seated Buddha — "Yoga - Buddha" by T.Koeniger (Sketchfab, CC-BY-4.0), 0.32 m, 112k -> 50k triangles, base colour JPEG 2048 (tools/prepstatic.mjs), on the altar's top tier
     # e3c2 v19.6: the evening chant's crowd is Chad's congregation — his four
@@ -1314,7 +1319,8 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            'w54sky', 'w54tree', 'w54treefar', 'w54bush',
            # <<< e5c4 keys <<<
            # >>> e5c5 keys (masters/v33.0/keys.py) >>>
-           'p55cheryl', 'w55bed', 'w55chair', 'w55case', 'w55bag', 'w55slip', 'w55mbag', 'w55kettle',
+           'p55cheryl', 'w55bed', 'w55chair', 'w55case', 'w55bag', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9',
+           'w55city12', 'w55signs',
            # <<< e5c5 keys <<<
            }   # v16.6: episode 3's too — the single-file build carries episode 1 alone (and v24.0: episode 4's)
 HOSTED_ONLY |= E2_ONLY

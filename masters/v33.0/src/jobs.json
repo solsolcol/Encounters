@@ -52,6 +52,28 @@
    "glb": 49012164
   }
  },
+ "f55cart": {
+  "image": "masters/v33.0/src/props/refs/cart-a1.png",
+  "image_to_3d": "01a286e5-2254-70e6-9cc1-093e4b8d7867",
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 40000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  }
+ },
  "f55case": {
   "credits": 40,
   "expires_at": 1797814681152,
@@ -185,6 +207,28 @@
   },
   "sizes": {
    "glb": 61576376
+  }
+ },
+ "f55palm": {
+  "image": "masters/v33.0/src/props/refs/palm-a1.png",
+  "image_to_3d": "01a286e5-2ed7-7670-bd04-bd846cdffc9d",
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 50000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
   }
  },
  "f55slip": {
