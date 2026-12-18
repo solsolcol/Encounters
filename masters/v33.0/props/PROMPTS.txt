@@ -168,3 +168,32 @@ code with real bevels and wear.
    and along the top of its back, short turned dark wooden legs. Slightly worn. The whole sofa fully in frame with clear
    space around it. Even soft studio lighting, no harsh shadows, no shadow on the white floor. Photorealistic, natural
    colours, sharp focus. No people, no cushions or throws on it, no text, no logos.
+
+17. THE FOUR SHOPS' INSIDES REDRAWN SHARP (R11; flow DqyFEph80zyqmPZuiWAN, bytedance-seedream-5.5, 2K, each from its own
+    crop of the old street picture as the reference image; one take each, 212 credits each). Sizes: mart 2320 x 1600
+    (session yElcN3lyQNhQ2RL7vFS2), pharm 2360 x 1600 (6QP1XQ3aUJ82nbf8yEHu), noodle 3040 x 1200 (EX53wY0PPoY0x6U2Vr8B),
+    lobby 2032 x 2000 (qCXlrYEl5FRtuLebPCp0). Kept in masters/v33.0/src/props/shopin/<name>.png; props/shopfronts.py.
+   mart: The same picture as the reference, redrawn sharp and in fine detail, at high resolution, with the same layout,
+   framing, colours and light: the glass front of a small Thai convenience minimart at night seen straight on from the
+   pavement, its aluminium door frames exactly where the reference has them, bright white fluorescent strip lights on the
+   ceiling, aisles of shelves stocked with snacks, instant noodle cups, bottled drinks and household goods, glass-door
+   drinks fridges at the back. Photorealistic night photograph, crisp focus throughout, real product packaging shapes and
+   colours but no readable brand names and no logos, no people, no added signs or text.
+   pharm: The same picture as the reference, redrawn sharp and in fine detail, at high resolution, with the same layout,
+   framing, colours and light: a small Thai pharmacy at night seen straight on through its glass front and glass door,
+   its green-painted metal frames exactly where the reference has them, bright cool white fluorescent strip lights, tall
+   white shelves of medicine boxes, bottles and tubes in neat rows, a glass counter. Photorealistic night photograph,
+   crisp focus throughout, real packaging shapes and colours but no readable brand names and no logos, no people, no
+   added signs or text.
+   noodle: The same picture as the reference, redrawn sharp and in fine detail, at high resolution, with the same layout,
+   framing, colours and light: the inside of a Thai street noodle shop at night, closed, a stainless steel counter on the
+   left with big aluminium soup pots and lids on it, an old white-tiled wall behind with stains, a row of red metal stools
+   under a steel shelf, tall stacks of red and blue plastic stools on the right, warm and dim light. Photorealistic night
+   photograph, crisp focus throughout, no people, no signs or text.
+   lobby: The same picture as the reference, redrawn sharp and in fine detail, at high resolution, with the same layout,
+   framing, colours and light: the small lobby of a Thai guest house at night seen through its open front, two rattan
+   armchairs with cushions and a low rattan table on the left, a woven lamp glowing warm beside them, a framed picture of
+   a white flower on the warm beige wall, a glass door in a dark wooden frame on the right with a brown curtain behind
+   it, a potted plant at the edge. Photorealistic night photograph, crisp focus throughout, no people, no signs or text.
+   Tried first and not used: Topaz Image Upscale v2 (Standard V2 at 4x: smeared, its own letters; Recover 3 at 6x: failed
+   on all four) and Nano Banana 3's upscale (2x only on inputs this small).

@@ -1860,7 +1860,7 @@
        awning, its parapet, water tank and aerial; the concrete poles on the kerb with their cables sagging between them
        and down to the houses. The far side along its own pavement; the hotel's neighbours on theirs, the hotel set back
        behind its porch. Full detail within 95 m of the porch; plainer past it, where the haze takes them. */
-    const SHOPIN = { mart: [0.0, 0.0, 0.5, 0.45964], pharm: [0.0, 0.45964, 0.5, 0.91146], noodle: [0.5, 0.0, 1.0, 0.26302], lobby: [0.5, 0.26302, 1.0, 0.91927] };   // (props/shopfronts.py)
+    const SHOPIN = { mart: [0.0, 0.0, 0.5, 0.5], pharm: [0.0, 0.5, 0.5, 0.9915], noodle: [0.5, 0.0, 1.0, 0.28612], lobby: [0.5, 0.28612, 1.0, 1.0] };   // (props/shopfronts.py)
     const SIGNCELL = (i) => [(i % 2) * 0.5, (i >> 1) / 9, (i % 2) * 0.5 + 0.5, ((i >> 1) + 1) / 9], CROSSCELL = [0.0, 8 / 9, 0.125, 1.0];   // (props/shopsigns.py)
     const GRILLE = (i) => [(i % 2) * 0.5, (i >> 1) * 0.25, (i % 2) * 0.5 + 0.5, (i >> 1) * 0.25 + 0.25];
     const SH = { far: ST.road[1] + 3.5, near: ST.drive[1] - 3.5, gf: 3.8, st: 3.2, detail: 95, end: 200 };
