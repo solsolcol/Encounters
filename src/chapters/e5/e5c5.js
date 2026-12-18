@@ -3559,6 +3559,21 @@
       for (let i = 0; i < 24; i++) { x.fillStyle = `rgba(40,30,20,${0.05 + (i % 5) * 0.02})`; x.fillRect((i * 53) % 256, (i * 29) % 128, 3, 20 + (i % 7) * 8); }
       return c;
     }
+    /* A LAMPSHADE'S LINEN (CP5.1's pictures: the bedside shades were a plain cream cone, closed on top): an off-white weave,
+       its threads each way with their slubs, the binding darker at both rims, one seam; wrapped once round the shade (u round
+       it, v down it). Lit from inside, the same picture is its glow (emissiveMap), so the weave shows as a real shade's does */
+    function wLinen() {
+      const R = rng(55310), W = 1024, H = 256, [c, x] = wCanvas(W, H);
+      x.fillStyle = '#efe3c9'; x.fillRect(0, 0, W, H);
+      for (let i = 0; i < W; i += 2) { const k = 0.05 + R() * 0.07; x.fillStyle = 'rgba(120,100,70,' + k.toFixed(3) + ')'; x.fillRect(i, 0, 1, H); }
+      for (let j = 0; j < H; j += 2) { const k = 0.04 + R() * 0.06; x.fillStyle = 'rgba(255,250,235,' + k.toFixed(3) + ')'; x.fillRect(0, j, W, 1); }
+      for (let i = 0; i < 900; i++) { const sx = R() * W, sy = R() * H, L = 4 + R() * 18;
+        x.fillStyle = R() < 0.5 ? 'rgba(140,118,84,0.16)' : 'rgba(255,252,240,0.18)'; if (R() < 0.5) x.fillRect(sx, sy, L, 1); else x.fillRect(sx, sy, 1, L * 0.5); }
+      const gb = (y0, y1, a) => { const g = x.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, 'rgba(150,120,80,' + a + ')'); g.addColorStop(1, 'rgba(150,120,80,0)'); x.fillStyle = g; x.fillRect(0, Math.min(y0, y1), W, Math.abs(y1 - y0)); };
+      x.fillStyle = 'rgba(170,140,95,0.55)'; x.fillRect(0, 0, W, 7); x.fillRect(0, H - 7, W, 7);
+      gb(7, 20, 0.18); gb(H - 7, H - 20, 0.18);
+      x.fillStyle = 'rgba(150,125,90,0.35)'; x.fillRect(W * 0.62, 0, 2, H); x.fillStyle = 'rgba(255,250,235,0.25)'; x.fillRect(W * 0.62 + 2, 0, 1, H);
+      return c; }
     function wKerbRed() { const [c, x] = wCanvas(256, 32); x.fillStyle = '#d6d2c8'; x.fillRect(0, 0, 128, 32); x.fillStyle = '#9a2a24'; x.fillRect(128, 0, 128, 32);
       x.fillStyle = 'rgba(0,0,0,0.2)'; for (let i = 0; i < 40; i++) x.fillRect((i * 37) % 256, (i * 13) % 32, 6, 2); return c; }
     function wTower(seed, floors, bays, lit = 0.42) {
@@ -3753,7 +3768,12 @@
     const mPlastic = M({ color: 0xd6d4cc, roughness: 0.45 });
     const mTVBlack = M({ color: 0x0c0c0e, roughness: 0.3, metalness: 0.2 });
     const mScreen = M({ color: 0x05070a, roughness: 0.15, metalness: 0.2 });
-    const mLampShade = M({ color: 0xf0e2c4, roughness: 0.9, emissive: 0x806030, side: THREE.DoubleSide });
+    const linenTex = tex(done(THREE, wLinen(), false)); linenTex.anisotropy = 8;
+    const mLampShade = M({ color: 0xf0e2c4, map: linenTex, roughness: 0.92, emissive: 0x806030, emissiveMap: linenTex, side: THREE.DoubleSide });
+    const mBulb = B({ color: 0xfff2d0 });
+    /* (the air conditioner: a warm white plastic, its front panel a little glossier, its slots dark, its one lamp green) */
+    const mACw = M({ color: 0xe9e6de, roughness: 0.42, emissive: 0x0e0e0c }), mACp = M({ color: 0xf1efe9, roughness: 0.28, emissive: 0x101010 });
+    const mACslot = M({ color: 0x1b1b1a, roughness: 0.85 }), mACled = B({ color: 0x5cff9a });
     const mExit = B({ map: tex(done(THREE, wExit(), false)) });
     /* THE HOTEL'S SIGNS (build 14; props/signs.py: Thai and English drawn into one picture, never left to a phone's fonts,
        R49 of e5c2): each sign a part of the one sheet, its box as signs.py prints it (v from the picture's top); the card's
@@ -4326,8 +4346,17 @@
       box(mWhite, D - 0.07, win.y0 - 0.02, (win.d0 + win.d1) / 2, 0.14, 0.04, win.d1 - win.d0 + 0.16);
       sol(D - 0.45, win.d0 - 0.4, D, win.d1 + 0.4, 1.2);                                 // (the curtains: he stops at them, as at a real window)
       bar(mAlu, [X(D - 0.3), 2.46, Z(win.d0 - 0.35)], [X(D - 0.3), 2.46, Z(win.d1 + 0.35)], 0.012, 8);
-      /* THE AIR CONDITIONER high on the other wall by the window */
-      rb(mWhite, D - 1.0, 2.3, W - 0.13, 0.85, 0.3, 0.24, 0.03);
+      /* THE AIR CONDITIONER high on the other wall by the window: a split unit (CP5.1's pictures: a plain grey box behind the
+         decision). Its rounded body, a glossier front panel standing proud with its seam under it, the outlet's dark slot
+         across its foot and the louvre's blade before it, the intake's slots along its top, a small display at its right with
+         one green lamp. `ac` its middle; its front faces the shared wall (toward d = 0) */
+      { const ae = D - 1.0, ad = W - 0.13, ay = 2.3, fr = ad - 0.11;
+        rb(mACw, ae, ay, ad, 0.86, 0.28, 0.22, 0.035);
+        rb(mACp, ae, ay + 0.035, fr - 0.004, 0.82, 0.18, 0.01, 0.004);
+        rb(mACslot, ae, ay - 0.095, fr + 0.004, 0.74, 0.04, 0.012, 0.003);
+        rb(mACw, ae, ay - 0.116, fr - 0.014, 0.72, 0.012, 0.05, 0.004);
+        rb(mACslot, ae + 0.3, ay - 0.045, fr - 0.009, 0.07, 0.018, 0.004, 0.002);
+        rb(mACled, ae + 0.318, ay - 0.045, fr - 0.012, 0.008, 0.008, 0.004, 0.001); }
       /* THE BATHROOM by the entry, against the shared wall (its back is the shared wall's first stretch): its two walls, its
          door ajar onto the entry with its light behind it (a warm slot) */
       const be = 2.0, bd = 1.85;
@@ -4355,15 +4384,29 @@
         rb(mWood, ne, 0.28, 0.24, 0.46, 0.56, 0.42, 0.015); sol(ne - 0.23, 0, ne + 0.23, 0.45, 0.6);
         drawer(ne, 0.465, 0.45, 1, 0.41, 0.13); knob(ne, 0.465, 0.468, 1); shelfIn(ne, 0.22, 0.45, 1, 0.38, 0.28);
         lathe(mBrass, [[0.06, 0], [0.06, 0.02], [0.012, 0.03], [0.012, 0.32], [0.0, 0.32]], X(ne), 0.56, Z(0.22), 14);
-        lathe(mLampShade, [[0.16, 0], [0.11, 0.22], [0.0, 0.22]], X(ne), 0.8, Z(0.22), 40);
-        lathe(mLampShade, [[0.159, 0.002], [0.109, 0.218]], X(ne), 0.8, Z(0.22), 40, true);
+        /* the shade OPEN at the top as a real one (its inside lit, the bulb and its fitting seen from above), its linen
+           wrapped round it, a binding at each rim (CP5.1: it was a closed cream cone) */
+        lathe(mLampShade, [[0.16, 0], [0.11, 0.22]], X(ne), 0.8, Z(0.22), 72);
+        lathe(mLampShade, [[0.159, 0.002], [0.109, 0.218]], X(ne), 0.8, Z(0.22), 72, true);
+        lathe(mLampShade, [[0.157, -0.004], [0.1625, -0.002], [0.1625, 0.006], [0.157, 0.008]], X(ne), 0.8, Z(0.22), 72);
+        lathe(mLampShade, [[0.107, 0.214], [0.1125, 0.216], [0.1125, 0.224], [0.107, 0.226]], X(ne), 0.8, Z(0.22), 72);
+        lathe(mBrass, [[0.016, 0], [0.016, 0.045], [0.0, 0.045]], X(ne), 0.88, Z(0.22), 16);
+        lathe(mBulb, [[0.0, 0.0], [0.014, 0.004], [0.027, 0.028], [0.03, 0.05], [0.022, 0.072], [0.0, 0.08]], X(ne), 0.925, Z(0.22), 20);
+        for (const a of [0, 2.094, 4.189]) bar(mBrass, [X(ne), 1.005, Z(0.22)], [X(ne) + Math.cos(a) * 0.108, 1.02, Z(0.22) + Math.sin(a) * 0.108], 0.0025, 6);
+        lathe(mBrass, [[0.012, 0], [0.012, 0.006], [0.006, 0.014], [0.0, 0.016]], X(ne), 1.0, Z(0.22), 12);
         pool(X(ne), 0.95, Z(0.004), 1.9, 1.6, 0xffb060, 0.3, { parent: G, rx: 0, ry: dir > 0 ? 0 : Math.PI, look: R.look + 'Lamp' });
         pool(X(ne), 0.006, Z(0.6), 2.4, 1.9, 0xffb060, 0.2, { parent: G, look: R.look + 'Lamp' });
         glow(X(ne), 0.9, Z(0.22), 0.5, 0xffc070, 0.5, R.look + 'Lamp', G);
         R.lamps.push([X(ne), 0.9, Z(0.22)]);
       }
       R.switchAt = [X(bedE - bedW / 2 - 0.66), 0.95, Z(0.01)];
-      rb(mWhite, bedE - bedW / 2 - 0.66, 0.95, 0.008, 0.12, 0.12, 0.012, 0.004);
+      /* the switch panel (CP5.1's pictures: a plain grey slab where P1 asks "Turn off the main light"): a cream plate with
+         its two rockers standing proud, each with its small lamp line, two screws */
+      { const se = bedE - bedW / 2 - 0.66;
+        rb(mACp, se, 0.95, 0.008, 0.12, 0.12, 0.012, 0.004);
+        for (const k of [-1, 1]) { rb(mACw, se + k * 0.027, 0.95, 0.017, 0.044, 0.072, 0.008, 0.004);
+          rb(mACslot, se + k * 0.027, 0.975, 0.0215, 0.012, 0.004, 0.002, 0.001); }
+        for (const k of [-1, 1]) rb(mBrass, se, 0.95 + k * 0.05, 0.0148, 0.007, 0.007, 0.002, 0.002); }
       /* THE DRESSING TABLE against the shared wall between the bed and the window, its stool before it, and THE MIRROR over
          it: a big framed glass on two hooks (its own group, so the night can shake it on its hooks and take it off them) */
       const te = 5.85;
@@ -7574,7 +7617,10 @@
     function answerDoor() {
       if (phase !== 'room' || !play.found.has('k') || play.busy) return false;
       play.busy = true; if (kit) { kit.objective(null); kit.waypoint(null); }
-      film('knock', () => { worldPhase('door'); WORLD.doorOpen(9, 914, 1); WORLD.doorOpen(9, 916, 1); doorChoice(); });
+      /* (she waits at his door in her fear, not her rest: Tremble, her arms in and a glance back over her shoulder toward
+         her own room. Her rest take holds her arms out from her sides and read as a mannequin there, on a phone and a
+         desktop alike: CP5.1's pictures, 18 Dec 2026) */
+      film('knock', () => { worldPhase('door'); take(cast.cheryl, 'Tremble', 0.5); WORLD.doorOpen(9, 914, 1); WORLD.doorOpen(9, 916, 1); doorChoice(); });
       return true;
     }
     /* THE NIGHT'S SECOND CHOICE (the plan's 9.3, 9.4), made in play between the knock's two films, she waiting at his open
