@@ -426,6 +426,9 @@
     /* ================================================================ THE PLAY'S SOUND (the plan's 14). Every sound is named
        once in a_sounds.js (U55_SOUNDS); a sound not made yet plays nothing (SND55). The beds eased by place and beat (M8) */
     function sfx55(name, vol, pan = 0, rate = 1) { if (SND55.has(name) && worldSfx && !(soundOff && soundOff())) worldSfx(name, vol, rate, pan); }
+    /* THE THEVADA'S VOICE (M8, CP8.2): a line of words of no language played as his voice (his bus, the music ducked under it:
+       main.js isVoice holds every line of his), never captioned; a line with no take yet passes without a sound */
+    function tv55(name, vol = 1) { if (VOICED.has(name) && worldSfx && !(soundOff && soundOff())) worldSfx(name, vol, 1, 0); }
     function panTo(x, z) { const dx = x - myX(), dz = z - myZ(), a = Math.atan2(dx, -dz) + yaw.rotation.y; return THREE.MathUtils.clamp(Math.sin(a) * 0.75, -0.75, 0.75); }
     /* THE BANGING'S THREE VOICES (the plan's 14: "never the same twice running"): taken in turn, each a little off in pitch */
     const BANG55 = ['u55bang', 'u55bang2', 'u55bang3'], bangAt = { i: 0 };
@@ -485,7 +488,7 @@
       AMB55.next = dayClock.t + 16 + 14 * ambRnd();
     }
     /* the lines and sounds each phase can ask for, warmed as it begins (v10.2) */
-    const LINE_WARM = { room: /^zv55r[1-3]$/, hers: /^(ch55h[1-3]|zv55h[12])$/, ask: /^zv55[A-D]$/ };
+    const LINE_WARM = { room: /^zv55r[1-3]$/, hers: /^(ch55h[1-3]|zv55h[12])$/, ask: /^(zv55[A-D]|zv55v\d+)$/ };
     function warm(p) {
       if (!warmSounds) return;
       const list = Object.keys(LINES).filter(n => LINE_WARM[p] && LINE_WARM[p].test(n) && VOICED.has(n));

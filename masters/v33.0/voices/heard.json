@@ -374,5 +374,49 @@
  "zv55D": {
   "take": "b",
   "heard": "I told her it was the pipes."
+ },
+ "zv55v1": {
+  "take": "a",
+  "heard": "Overo, Esseth, Hymneral"
+ },
+ "zv55v2": {
+  "take": "a",
+  "heard": "Lereth Ovaro, Sovaru Meleth"
+ },
+ "zv55v3": {
+  "take": "a",
+  "heard": "Ev'ryd, Ev'ryd Esseth, Tavril"
+ },
+ "zv55v4": {
+  "take": "b",
+  "heard": "Immeraldovain, ovarus ovaru."
+ },
+ "zv55v5": {
+  "take": "a",
+  "heard": "Meleth Eseth, Lareth Evred"
+ },
+ "zv55v6": {
+  "take": "d",
+  "heard": "Tavrel Lovaro, Imar Al-Ilvayan"
+ },
+ "zv55v7": {
+  "take": "a",
+  "heard": "Sovarum, melith ovaro isth"
+ },
+ "zv55v9": {
+  "take": "a",
+  "heard": "Lareth Ymiral Esseth Overo"
+ },
+ "zv55v10": {
+  "take": "b",
+  "heard": "Meleeth Dovana, Suvaru Tavrel."
+ },
+ "zv55v11": {
+  "take": "a",
+  "heard": "Ovarro, Ovarroeseth, Imarral Dovayan, Larith Sovaru, Melith Taverill"
+ },
+ "zv55v12": {
+  "take": "a",
+  "heard": "eseth, eseth, ev'rit ovaro, tavrel imarol."
  }
 }

@@ -35,7 +35,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(HERE, "raw")
 _P = json.load(open(os.path.join(HERE, 'prompts.json'), encoding='utf-8'))
 _L = {r['key']: r for r in json.load(open(os.path.join(HERE, '..', 'script', 'lines.json'), encoding='utf-8'))['lines']}
-PROMPTS = [dict(key=k, speaker=k[:2], prompt=v['prompt'], pali=bool(_L.get(k, {}).get('chant'))) for k, v in _P.items()]
+# (v33.0, CP8.2: THE THEVADA'S VOICE, words of no language, is picked as a chant is: no words of the script to hear back)
+PROMPTS = [dict(key=k, speaker=k[:2], prompt=v['prompt'], pali=bool(_L.get(k, {}).get('chant') or _L.get(k, {}).get('at') == 'thevada')) for k, v in _P.items()]
 PACE = 2.3                                            # the game's median, words a second (v5.30)
 _rs = os.path.join(HERE, 'sessions-resay.json')       # lines said again: their takes c, d, e were given this prompt (the same words; another tag)
 RESAY = json.load(open(_rs, encoding='utf-8'))['lines'] if os.path.exists(_rs) else {}
@@ -99,7 +100,15 @@ def measure(model, path, text):
                 clean_end=clean, wps=round(len(want) / max(0.25, e1 - e0), 2), heard=heard)
 
 # takes REFUSED BY THEIR WORDS (heard and read here): sim counts the script's words heard, so a word said twice passes it
-REFUSED = {}   # (v33.0: takes refused by their words, each with what was heard, as a line is read)
+REFUSED = {   # (v33.0: takes refused by their words, each with what was heard, as a line is read)
+    # THE LANGUAGE OF NO LANGUAGE (CP8.2; masters/v33.0/voices/tongue.py, both transcribers, no prompt): refused where either
+    # writes English words out of it (v25.4), or reads it strongly as a real language; zv55v8's four takes all refused, the line
+    # left out of the script ('every' twice, 'I will see you in the next video', 'or')
+    'zv55v1': {'b': 'the multilingual transcriber writes "Emerald"'}, 'zv55v2': {'b': 'heard "Lareth of Arro": "of"'},
+    'zv55v3': {'b': 'heard "Everett, Everett"'}, 'zv55v9': {'b': 'heard "Emeril", a name'},
+    'zv55v6': {'a': 'heard "de vain"; read as Hebrew at 0.72', 'b': 'heard "do vain"', 'c': 'read as Arabic, "Imar Al"'},
+    'zv55v10': {'a': 'read as Hebrew at 0.87, written in Hebrew'}, 'zv55v12': {'b': 'heard "immoral"'},
+}
 
 CHOSEN = {    # (v33.0: picks made by the voice or the words where the measures alone would pick otherwise, each with why)
     # PICKS MADE BY THE VOICE (tools/voiceid.py, 18 Dec 2026): each speaker's picked takes against the centre of their own lines
@@ -118,6 +127,9 @@ CHOSEN = {    # (v33.0: picks made by the voice or the words where the measures 
     # (said again: a and b end inside their last word, 'to', its vowel running to the file's end; read by 30 ms steps of
     #  loudness and crossing rate: c's 't' at 1.96 s, its vowel to 2.26, falling to -38 dB at its end; d's vowel to its end)
     'zv55C': ('c', "its last word whole: c's 'to' ends at 2.26 s and falls to -38 dB; d's runs to its file's end"),
+    # THE LANGUAGE OF NO LANGUAGE (CP8.2): the one take of each not refused by its words, its end read by 10 ms steps
+    'zv55v2': ('a', "the one take not refused; its end is the 'th' of its last word, a fricative 17 dB under its speaking level: whole"),
+    'zv55v6': ('d', "the one take not refused; its end is the 'n' of its last word, sounding 10 to 16 dB under its speaking level: whole"),
 }
 
 def score(t, who, nwords, med=None, pali=False):

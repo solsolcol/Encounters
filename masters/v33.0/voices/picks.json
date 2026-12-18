@@ -3848,5 +3848,484 @@
    }
   },
   "pali": false
+ },
+ "zv55v1": {
+  "who": "zv",
+  "text": "[solemn] Ovaro... esseth imaral.",
+  "pick": "a",
+  "why": "the only clean and whole take",
+  "med": 3.77,
+  "takes": {
+   "a": {
+    "len": 4.24,
+    "first": 0.0,
+    "last": 4.14,
+    "e_first": 0.1,
+    "e_last": 4.22,
+    "tail_db": -28.3,
+    "tail_rel": -14.5,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 0.73,
+    "heard": "Ovaro... esseth imaral."
+   },
+   "b": {
+    "len": 3.6,
+    "first": 0.0,
+    "last": 3.54,
+    "e_first": 0.16,
+    "e_last": 3.58,
+    "tail_db": -30.2,
+    "tail_rel": -15.9,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 0.88,
+    "heard": "Ovaro... esseth imaral.",
+    "refused": "the multilingual transcriber writes \"Emerald\""
+   }
+  },
+  "pali": true
+ },
+ "zv55v2": {
+  "who": "zv",
+  "text": "[solemn] Lareth ovaro, sovaru melith.",
+  "pick": "a",
+  "why": "the one take not refused; its end is the 'th' of its last word, a fricative 17 dB under its speaking level: whole",
+  "med": 3.09,
+  "takes": {
+   "a": {
+    "len": 3.44,
+    "first": 0.0,
+    "last": 3.42,
+    "e_first": 0.2,
+    "e_last": 3.42,
+    "tail_db": -32.4,
+    "tail_rel": -19.1,
+    "hole": 0.34,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": false,
+    "wps": 1.24,
+    "heard": "Lareth ovaro, sovaru melith."
+   },
+   "b": {
+    "len": 3.04,
+    "first": 0.0,
+    "last": 2.96,
+    "e_first": 0.06,
+    "e_last": 3.02,
+    "tail_db": -42.6,
+    "tail_rel": -28.8,
+    "hole": 0.28,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.35,
+    "heard": "Lareth ovaro, sovaru melith.",
+    "refused": "heard \"Lareth of Arro\": \"of\""
+   }
+  },
+  "pali": true
+ },
+ "zv55v3": {
+  "who": "zv",
+  "text": "[solemn] Evrid... evrid esseth, tavrel.",
+  "pick": "a",
+  "why": "the only clean and whole take",
+  "med": 4.75,
+  "takes": {
+   "a": {
+    "len": 5.36,
+    "first": 0.0,
+    "last": 5.28,
+    "e_first": 0.12,
+    "e_last": 5.34,
+    "tail_db": -36.7,
+    "tail_rel": -18.0,
+    "hole": 0.74,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 0.77,
+    "heard": "Evrid... evrid esseth, tavrel."
+   },
+   "b": {
+    "len": 4.56,
+    "first": 0.0,
+    "last": 4.38,
+    "e_first": 0.26,
+    "e_last": 4.54,
+    "tail_db": -37.6,
+    "tail_rel": -21.4,
+    "hole": 0.4,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 0.93,
+    "heard": "Evrid... evrid esseth, tavrel.",
+    "refused": "heard \"Everett, Everett\""
+   }
+  },
+  "pali": true
+ },
+ "zv55v4": {
+  "who": "zv",
+  "text": "[solemn] Imaral dovaen. Ovaro sovaru.",
+  "pick": "b",
+  "why": "the tighter read",
+  "med": 2.81,
+  "takes": {
+   "a": {
+    "len": 3.12,
+    "first": 0.0,
+    "last": 3.1,
+    "e_first": 0.08,
+    "e_last": 3.1,
+    "tail_db": -27.6,
+    "tail_rel": -13.6,
+    "hole": 0.68,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.32,
+    "heard": "Imaral dovaen. Ovaro sovaru."
+   },
+   "b": {
+    "len": 2.72,
+    "first": 0.0,
+    "last": 2.7,
+    "e_first": 0.1,
+    "e_last": 2.7,
+    "tail_db": -30.3,
+    "tail_rel": -18.2,
+    "hole": 0.4,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.54,
+    "heard": "Imaral dovaen. Ovaro sovaru."
+   }
+  },
+  "pali": true
+ },
+ "zv55v5": {
+  "who": "zv",
+  "text": "[solemn] Melith esseth... lareth evrid.",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 3.81,
+  "takes": {
+   "a": {
+    "len": 3.76,
+    "first": 0.0,
+    "last": 3.56,
+    "e_first": 0.1,
+    "e_last": 3.74,
+    "tail_db": -38.0,
+    "tail_rel": -25.8,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.1,
+    "heard": "Melith esseth... lareth evrid."
+   },
+   "b": {
+    "len": 4.24,
+    "first": 0.0,
+    "last": 3.86,
+    "e_first": 0.1,
+    "e_last": 4.08,
+    "tail_db": -53.2,
+    "tail_rel": -38.5,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.01,
+    "heard": "Melith esseth... lareth evrid."
+   }
+  },
+  "pali": true
+ },
+ "zv55v6": {
+  "who": "zv",
+  "text": "[solemn] Tavrel ovaro, imaral ilvaen.",
+  "pick": "d",
+  "why": "the one take not refused; its end is the 'n' of its last word, sounding 10 to 16 dB under its speaking level: whole",
+  "med": 2.8899999999999997,
+  "takes": {
+   "a": {
+    "len": 2.72,
+    "first": 0.0,
+    "last": 2.64,
+    "e_first": 0.0,
+    "e_last": 2.7,
+    "tail_db": -26.0,
+    "tail_rel": -11.7,
+    "hole": 0.18,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": false,
+    "wps": 1.48,
+    "heard": "Tavrel ovaro, imaral ilvaen.",
+    "refused": "heard \"de vain\"; read as Hebrew at 0.72"
+   },
+   "b": {
+    "len": 3.04,
+    "first": 0.0,
+    "last": 3.02,
+    "e_first": 0.06,
+    "e_last": 3.02,
+    "tail_db": -26.4,
+    "tail_rel": -12.0,
+    "hole": 0.5,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.35,
+    "heard": "Tavrel ovaro, imaral ilvaen.",
+    "refused": "heard \"do vain\""
+   },
+   "c": {
+    "len": 2.96,
+    "first": 0.0,
+    "last": 2.9,
+    "e_first": 0.1,
+    "e_last": 2.94,
+    "tail_db": -35.1,
+    "tail_rel": -22.3,
+    "hole": 0.2,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.41,
+    "heard": "Tavrel ovaro, imaral ilvaen.",
+    "refused": "read as Arabic, \"Imar Al\""
+   },
+   "d": {
+    "len": 3.04,
+    "first": 0.0,
+    "last": 2.98,
+    "e_first": 0.08,
+    "e_last": 3.02,
+    "tail_db": -25.5,
+    "tail_rel": -11.7,
+    "hole": 0.14,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": false,
+    "wps": 1.36,
+    "heard": "Tavrel ovaro, imaral ilvaen."
+   }
+  },
+  "pali": true
+ },
+ "zv55v7": {
+  "who": "zv",
+  "text": "[solemn] Sovaru... melith ovaro esseth.",
+  "pick": "a",
+  "why": "the only clean and whole take",
+  "med": 3.6199999999999997,
+  "takes": {
+   "a": {
+    "len": 4.16,
+    "first": 0.0,
+    "last": 3.9,
+    "e_first": 0.08,
+    "e_last": 4.1,
+    "tail_db": -58.0,
+    "tail_rel": -44.9,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.0,
+    "heard": "Sovaru... melith ovaro esseth."
+   },
+   "b": {
+    "len": 3.28,
+    "first": 0.0,
+    "last": 3.16,
+    "e_first": 0.04,
+    "e_last": 3.26,
+    "tail_db": -24.9,
+    "tail_rel": -9.9,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": false,
+    "wps": 1.24,
+    "heard": "Sovaru... melith ovaro esseth."
+   }
+  },
+  "pali": true
+ },
+ "zv55v9": {
+  "who": "zv",
+  "text": "[solemn] Lareth... imaral esseth, ovaro.",
+  "pick": "a",
+  "why": "the only clean and whole take",
+  "med": 4.029999999999999,
+  "takes": {
+   "a": {
+    "len": 4.08,
+    "first": 0.0,
+    "last": 3.96,
+    "e_first": 0.02,
+    "e_last": 4.06,
+    "tail_db": -39.0,
+    "tail_rel": -27.1,
+    "hole": 0.22,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 0.99,
+    "heard": "Lareth... imaral esseth, ovaro."
+   },
+   "b": {
+    "len": 4.16,
+    "first": 0.0,
+    "last": 4.0,
+    "e_first": 0.04,
+    "e_last": 4.06,
+    "tail_db": -68.3,
+    "tail_rel": -53.4,
+    "hole": 0.68,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.0,
+    "heard": "Lareth... imaral esseth, ovaro.",
+    "refused": "heard \"Emeril\", a name"
+   }
+  },
+  "pali": true
+ },
+ "zv55v10": {
+  "who": "zv",
+  "text": "[solemn] Melith dovaen, sovaru tavrel.",
+  "pick": "b",
+  "why": "the only clean and whole take",
+  "med": 2.8,
+  "takes": {
+   "a": {
+    "len": 2.8,
+    "first": 0.0,
+    "last": 2.6,
+    "e_first": 0.1,
+    "e_last": 2.76,
+    "tail_db": -46.6,
+    "tail_rel": -33.6,
+    "hole": 0.64,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.5,
+    "heard": "Melith dovaen, sovaru tavrel.",
+    "refused": "read as Hebrew at 0.87, written in Hebrew"
+   },
+   "b": {
+    "len": 3.12,
+    "first": 0.0,
+    "last": 2.84,
+    "e_first": 0.06,
+    "e_last": 3.0,
+    "tail_db": -52.8,
+    "tail_rel": -38.7,
+    "hole": 0.64,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.36,
+    "heard": "Melith dovaen, sovaru tavrel."
+   }
+  },
+  "pali": true
+ },
+ "zv55v11": {
+  "who": "zv",
+  "text": "[calm] Ovaro... ovaro, esseth. Imaral dovaen... lareth sovaru, melith tavrel.",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 8.91,
+  "takes": {
+   "a": {
+    "len": 8.56,
+    "first": 0.0,
+    "last": 8.42,
+    "e_first": 0.08,
+    "e_last": 8.54,
+    "tail_db": -22.9,
+    "tail_rel": -9.1,
+    "hole": 0.82,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.06,
+    "heard": "Ovaro... ovaro, esseth. Imaral dovaen... lareth sovaru, melith tavrel."
+   },
+   "b": {
+    "len": 9.52,
+    "first": 0.0,
+    "last": 9.32,
+    "e_first": 0.14,
+    "e_last": 9.5,
+    "tail_db": -40.7,
+    "tail_rel": -25.9,
+    "hole": 0.78,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 0.96,
+    "heard": "Ovaro... ovaro, esseth. Imaral dovaen... lareth sovaru, melith tavrel."
+   }
+  },
+  "pali": true
+ },
+ "zv55v12": {
+  "who": "zv",
+  "text": "[calm] Esseth, esseth... evrid ovaro. Tavrel imaral.",
+  "pick": "a",
+  "why": "the only clean and whole take",
+  "med": 7.45,
+  "takes": {
+   "a": {
+    "len": 10.56,
+    "first": 0.0,
+    "last": 7.04,
+    "e_first": 0.06,
+    "e_last": 7.56,
+    "tail_db": -84.2,
+    "tail_rel": -67.1,
+    "hole": 0.46,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 0.8,
+    "heard": "esseth, esseth... evrid ovaro. Tavrel imaral."
+   },
+   "b": {
+    "len": 7.52,
+    "first": 0.0,
+    "last": 7.5,
+    "e_first": 0.1,
+    "e_last": 7.5,
+    "tail_db": -22.6,
+    "tail_rel": -7.3,
+    "hole": 0.92,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": false,
+    "wps": 0.81,
+    "heard": "esseth, esseth... evrid ovaro. Tavrel imaral.",
+    "refused": "heard \"immoral\""
+   }
+  },
+  "pali": true
  }
 }

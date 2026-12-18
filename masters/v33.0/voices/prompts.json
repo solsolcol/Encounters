@@ -377,6 +377,83 @@
   "prompt": "[firm] But I had one extremely strong instinct. Change the room. I didn't argue with it.",
   "say": "But I had one extremely strong instinct. Change the room. I didn't argue with it."
  },
+ "zv55v1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[solemn] Ovaro... esseth imaral.",
+  "say": "Ovaro... esseth imaral."
+ },
+ "zv55v2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[solemn] Lareth ovaro, sovaru melith.",
+  "say": "Lareth ovaro, sovaru melith."
+ },
+ "zv55v3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[solemn] Evrid... evrid esseth, tavrel.",
+  "say": "Evrid... evrid esseth, tavrel."
+ },
+ "zv55v4": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[solemn] Imaral dovaen. Ovaro sovaru.",
+  "say": "Imaral dovaen. Ovaro sovaru."
+ },
+ "zv55v5": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[solemn] Melith esseth... lareth evrid.",
+  "say": "Melith esseth... lareth evrid."
+ },
+ "zv55v6": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[solemn] Tavrel ovaro, imaral ilvaen.",
+  "say": "Tavrel ovaro, imaral ilvaen."
+ },
+ "zv55v7": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[solemn] Sovaru... melith ovaro esseth.",
+  "say": "Sovaru... melith ovaro esseth."
+ },
+ "zv55v9": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[solemn] Lareth... imaral esseth, ovaro.",
+  "say": "Lareth... imaral esseth, ovaro."
+ },
+ "zv55v10": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[solemn] Melith dovaen, sovaru tavrel.",
+  "say": "Melith dovaen, sovaru tavrel."
+ },
+ "zv55v11": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] Ovaro... ovaro, esseth. Imaral dovaen... lareth sovaru, melith tavrel.",
+  "say": "Ovaro... ovaro, esseth. Imaral dovaen... lareth sovaru, melith tavrel."
+ },
+ "zv55v12": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] Esseth, esseth... evrid ovaro. Tavrel imaral.",
+  "say": "Esseth, esseth... evrid ovaro. Tavrel imaral."
+ },
  "ch55a1": {
   "who": "ch",
   "voice": "2OnsxUxIkaYycmpSRm1E",

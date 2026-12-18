@@ -15742,9 +15742,10 @@ const ADULT_TAKES = new Set([
   /* E5C5 ADULT BEGIN: v33.0, episode 5 chapter 5 (masters/v33.0/voices/install.py) */
   'zv55o1', 'zv55o2', 'zv55o3', 'zv55o4', 'zv55o5', 'zv55r1', 'zv55r2', 'zv55r3', 'zv55k1', 'zv55k2',
   'zv55k3', 'zv55k4', 'zv55h1', 'zv55h2', 'zv55m1', 'zv55m2', 'zv55l1', 'zv55l2', 'zv55l3', 'zv55q1',
-  'zv55q2', 'zv55a1', 'zv55a9', 'zv55a2', 'zv55a3', 'zv55a4', 'zv55a5', 'zv55a6', 'zv55b1', 'zv55b2',
-  'zv55b3', 'zv55c1', 'zv55c2', 'zv55c3', 'zv55d1', 'zv55d2', 'zv55d3', 'zv55A', 'zv55B', 'zv55C',
-  'zv55D',
+  'zv55q2', 'zv55v1', 'zv55v2', 'zv55v3', 'zv55v4', 'zv55v5', 'zv55v6', 'zv55v7', 'zv55v9', 'zv55v10',
+  'zv55v11', 'zv55v12', 'zv55a1', 'zv55a9', 'zv55a2', 'zv55a3', 'zv55a4', 'zv55a5', 'zv55a6', 'zv55b1',
+  'zv55b2', 'zv55b3', 'zv55c1', 'zv55c2', 'zv55c3', 'zv55d1', 'zv55d2', 'zv55d3', 'zv55A', 'zv55B',
+  'zv55C', 'zv55D',
   /* E5C5 ADULT END */]);
 /* The rest of the cast. They share `voiceOut` and the duck, but not the
    boost — see voiceStage() above. */
@@ -21826,17 +21827,20 @@ const STING_SAMPLE = {
   zv55k4: ['zv55k4', 1], ch55h1: ['ch55h1', 1], ch55h2: ['ch55h2', 1], zv55h1: ['zv55h1', 1], ch55h3: ['ch55h3', 1],
   zv55h2: ['zv55h2', 1], ch55m1: ['ch55m1', 1], zv55m1: ['zv55m1', 1], ch55m2: ['ch55m2', 1], ch55m3: ['ch55m3', 1],
   zv55m2: ['zv55m2', 1], ch55m4: ['ch55m4', 1], zv55l1: ['zv55l1', 1], zv55l2: ['zv55l2', 1], zv55l3: ['zv55l3', 1],
-  zv55q1: ['zv55q1', 1], zv55q2: ['zv55q2', 1], ch55a1: ['ch55a1', 1], ch55a2: ['ch55a2', 1], zv55a1: ['zv55a1', 1],
-  ch55a9: ['ch55a9', 1], zv55a9: ['zv55a9', 1], zv55a2: ['zv55a2', 1], ch55a3: ['ch55a3', 1], zv55a3: ['zv55a3', 1],
-  ch55a4: ['ch55a4', 1], zv55a4: ['zv55a4', 1], ck55a1: ['ck55a1', 1], ck55a2: ['ck55a2', 1], ck55a3: ['ck55a3', 1],
-  ch55a5: ['ch55a5', 1], ch55a6: ['ch55a6', 1], zv55a5: ['zv55a5', 1], ch55a7: ['ch55a7', 1], zv55a6: ['zv55a6', 1],
-  ch55b1: ['ch55b1', 1], ch55b2: ['ch55b2', 1], ch55b3: ['ch55b3', 1], ch55b4: ['ch55b4', 1], zv55b1: ['zv55b1', 1],
-  ch55b5: ['ch55b5', 1], zv55b2: ['zv55b2', 1], ck55b1: ['ck55b1', 1], ck55b2: ['ck55b2', 1], zv55b3: ['zv55b3', 1],
-  ch55b6: ['ch55b6', 1], ch55c1: ['ch55c1', 1], zv55c1: ['zv55c1', 1], ch55c2: ['ch55c2', 1], ch55c3: ['ch55c3', 1],
-  zv55c2: ['zv55c2', 1], ch55c4: ['ch55c4', 1], zv55c3: ['zv55c3', 1], ch55d1: ['ch55d1', 1], zv55d1: ['zv55d1', 1],
-  ch55d2: ['ch55d2', 1], ch55d9: ['ch55d9', 1], ch55d8: ['ch55d8', 1], ch55d3: ['ch55d3', 1], ch55d4: ['ch55d4', 1],
-  zv55d2: ['zv55d2', 1], ch55d5: ['ch55d5', 1], ck55d1: ['ck55d1', 1], zv55d3: ['zv55d3', 1], ch55d6: ['ch55d6', 1],
-  zv55A: ['zv55A', 1], zv55B: ['zv55B', 1], zv55C: ['zv55C', 1], zv55D: ['zv55D', 1],
+  zv55q1: ['zv55q1', 1], zv55q2: ['zv55q2', 1], zv55v1: ['zv55v1', 1], zv55v2: ['zv55v2', 1], zv55v3: ['zv55v3', 1],
+  zv55v4: ['zv55v4', 1], zv55v5: ['zv55v5', 1], zv55v6: ['zv55v6', 1], zv55v7: ['zv55v7', 1], zv55v9: ['zv55v9', 1],
+  zv55v10: ['zv55v10', 1], zv55v11: ['zv55v11', 1], zv55v12: ['zv55v12', 1], ch55a1: ['ch55a1', 1],
+  ch55a2: ['ch55a2', 1], zv55a1: ['zv55a1', 1], ch55a9: ['ch55a9', 1], zv55a9: ['zv55a9', 1], zv55a2: ['zv55a2', 1],
+  ch55a3: ['ch55a3', 1], zv55a3: ['zv55a3', 1], ch55a4: ['ch55a4', 1], zv55a4: ['zv55a4', 1], ck55a1: ['ck55a1', 1],
+  ck55a2: ['ck55a2', 1], ck55a3: ['ck55a3', 1], ch55a5: ['ch55a5', 1], ch55a6: ['ch55a6', 1], zv55a5: ['zv55a5', 1],
+  ch55a7: ['ch55a7', 1], zv55a6: ['zv55a6', 1], ch55b1: ['ch55b1', 1], ch55b2: ['ch55b2', 1], ch55b3: ['ch55b3', 1],
+  ch55b4: ['ch55b4', 1], zv55b1: ['zv55b1', 1], ch55b5: ['ch55b5', 1], zv55b2: ['zv55b2', 1], ck55b1: ['ck55b1', 1],
+  ck55b2: ['ck55b2', 1], zv55b3: ['zv55b3', 1], ch55b6: ['ch55b6', 1], ch55c1: ['ch55c1', 1], zv55c1: ['zv55c1', 1],
+  ch55c2: ['ch55c2', 1], ch55c3: ['ch55c3', 1], zv55c2: ['zv55c2', 1], ch55c4: ['ch55c4', 1], zv55c3: ['zv55c3', 1],
+  ch55d1: ['ch55d1', 1], zv55d1: ['zv55d1', 1], ch55d2: ['ch55d2', 1], ch55d9: ['ch55d9', 1], ch55d8: ['ch55d8', 1],
+  ch55d3: ['ch55d3', 1], ch55d4: ['ch55d4', 1], zv55d2: ['zv55d2', 1], ch55d5: ['ch55d5', 1], ck55d1: ['ck55d1', 1],
+  zv55d3: ['zv55d3', 1], ch55d6: ['ch55d6', 1], zv55A: ['zv55A', 1], zv55B: ['zv55B', 1], zv55C: ['zv55C', 1],
+  zv55D: ['zv55D', 1],
   /* E5C5 VOICES END */
 };
 /* Which kinds the synth below can actually fake. Everything else in

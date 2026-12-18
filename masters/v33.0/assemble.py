@@ -94,7 +94,7 @@ EDITS = [
 # turned round by EDITS (or copied under a name of their own) and it is named here with that reason
 SIGNED = {}
 
-AT = ['open', 'room', 'knock', 'knockB', 'hers', 'mirror', 'mirrorB', 'ask', 'link', 'quiet', 'endA', 'endB', 'endC', 'endD', 'card']   # (the tracker's 3; `link` the connection and `quiet` its end, the same in all four endings: the plan's 11)
+AT = ['open', 'room', 'knock', 'knockB', 'hers', 'mirror', 'mirrorB', 'ask', 'link', 'thevada', 'quiet', 'endA', 'endB', 'endC', 'endD', 'card']   # (the tracker's 3; `link` the connection and `quiet` its end, the same in all four endings: the plan's 11)
 POOL_RE = re.compile(r'^[A-Za-z][A-Za-z0-9_]*$')      # a game line's pool: the state of the game that draws it
 ABBREV = re.compile(r'\bL\.?P\b\.?')                  # chaptertest's own test (v21.8): a title's letters
 SCANS = ['tools/probes/usebefore.mjs', 'tools/probes/undefscan.mjs', 'tools/probes/dupfuncs.mjs']
@@ -133,6 +133,9 @@ def read_script():
         if 'draft' in r: die('lines.json: %s carries a draft mark: this chapter has none' % k)
         if r.get('at') in ('game', 'tree'):
             if not POOL_RE.match(str(r.get('pool', ''))): die('lines.json: %s is a line of the game with no pool (the state that draws it)' % k)
+        # (v33.0, CP8.2: the Thevada's voice draws each answer from its own pool, POOLS.tv: y_endings.js tvTakes)
+        elif r.get('at') == 'thevada':
+            if 'pool' in r and r['pool'] != 'tv': die('lines.json: %s is the Thevada\'s voice in a pool not its own' % k)
         elif 'pool' in r: die('lines.json: %s has a pool but is not a line of the game' % k)
         if r.get('chant'):
             C = r.get('captions')

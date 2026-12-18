@@ -107,14 +107,16 @@
      line is voiced (the queue books its window by it and every film's times are built from it, so a measured take moves
      what follows it: v5.15). The names are QUOTED on purpose: build.py gives a sound to a chapter's own pack only when the
      chapter names it in quotes (v21.1). */
-  const SECS = {      // 94 of 94 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
+  const SECS = {      // 105 of 105 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
     /* Master Zavier (the player) */
     'zv55o1': 3.69, 'zv55o2': 1.37, 'zv55o3': 1.13, 'zv55o4': 1.05, 'zv55o5': 6.65, 'zv55r1': 1.69, 'zv55r2': 5.15,
     'zv55r3': 1.53, 'zv55k1': 2.17, 'zv55k2': 2.41, 'zv55k3': 2.17, 'zv55k4': 3.93, 'zv55h1': 1.93, 'zv55h2': 1.93,
     'zv55m1': 4.69, 'zv55m2': 8.89, 'zv55l1': 12.49, 'zv55l2': 4.57, 'zv55l3': 2.33, 'zv55q1': 5.85, 'zv55q2': 7.53,
-    'zv55a1': 1.85, 'zv55a9': 1.93, 'zv55a2': 2.65, 'zv55a3': 1.53, 'zv55a4': 3.45, 'zv55a5': 0.64, 'zv55a6': 0.65,
-    'zv55b1': 1.37, 'zv55b2': 1.05, 'zv55b3': 6.65, 'zv55c1': 2.81, 'zv55c2': 1.45, 'zv55c3': 7.53, 'zv55d1': 2.09,
-    'zv55d2': 0.89, 'zv55d3': 5.29, 'zv55A': 2.65, 'zv55B': 1.69, 'zv55C': 2.33, 'zv55D': 1.69,
+    'zv55v1': 4.25, 'zv55v2': 3.45, 'zv55v3': 5.37, 'zv55v4': 2.73, 'zv55v5': 3.77, 'zv55v6': 3.05, 'zv55v7': 4.17,
+    'zv55v9': 4.09, 'zv55v10': 3.13, 'zv55v11': 8.57, 'zv55v12': 7.87, 'zv55a1': 1.85, 'zv55a9': 1.93,
+    'zv55a2': 2.65, 'zv55a3': 1.53, 'zv55a4': 3.45, 'zv55a5': 0.64, 'zv55a6': 0.65, 'zv55b1': 1.37, 'zv55b2': 1.05,
+    'zv55b3': 6.65, 'zv55c1': 2.81, 'zv55c2': 1.45, 'zv55c3': 7.53, 'zv55d1': 2.09, 'zv55d2': 0.89, 'zv55d3': 5.29,
+    'zv55A': 2.65, 'zv55B': 1.69, 'zv55C': 2.33, 'zv55D': 1.69,
     /* Cheryl */
     'ch55o1': 4.97, 'ch55o2': 3.16, 'ch55o3': 4.22, 'ch55o4': 2.45, 'ch55o5': 2.39, 'ch55o6': 1.48, 'ch55k1': 3.68,
     'ch55k0': 2.24, 'ch55k2': 2.19, 'ch55k3': 1.49, 'ch55k4': 3.03, 'ch55h1': 2.75, 'ch55h2': 2.35, 'ch55h3': 2.2,
@@ -173,6 +175,17 @@
     'zv55l3': ['zv', 'link', "Don't move. Let it talk."],
     'zv55q1': ['zv', 'quiet', "Eventually it went quiet, and I had control again. I still don't know what was discussed."],
     'zv55q2': ['zv', 'quiet', "But I had one extremely strong instinct. Change the room. I didn't argue with it."],
+    'zv55v1': ['zv', 'thevada', "Ovaro... esseth imaral."],
+    'zv55v2': ['zv', 'thevada', "Lareth ovaro, sovaru melith."],
+    'zv55v3': ['zv', 'thevada', "Evrid... evrid esseth, tavrel."],
+    'zv55v4': ['zv', 'thevada', "Imaral dovaen. Ovaro sovaru."],
+    'zv55v5': ['zv', 'thevada', "Melith esseth... lareth evrid."],
+    'zv55v6': ['zv', 'thevada', "Tavrel ovaro, imaral ilvaen."],
+    'zv55v7': ['zv', 'thevada', "Sovaru... melith ovaro esseth."],
+    'zv55v9': ['zv', 'thevada', "Lareth... imaral esseth, ovaro."],
+    'zv55v10': ['zv', 'thevada', "Melith dovaen, sovaru tavrel."],
+    'zv55v11': ['zv', 'thevada', "Ovaro... ovaro, esseth. Imaral dovaen... lareth sovaru, melith tavrel."],
+    'zv55v12': ['zv', 'thevada', "Esseth, esseth... evrid ovaro. Tavrel imaral."],
     'ch55a1': ['ch', 'endA', "Okay."],
     'ch55a2': ['ch', 'endA', "You're sure?"],
     'zv55a1': ['zv', 'endA', "Go. I'll come out."],
@@ -236,6 +249,7 @@
     mirror: ['ch55m1', 'zv55m1'],
     mirrorB: ['ch55m2', 'ch55m3', 'zv55m2', 'ch55m4'],
     link: ['zv55l1', 'zv55l2', 'zv55l3'],
+    thevada: ['zv55v1', 'zv55v2', 'zv55v3', 'zv55v4', 'zv55v5', 'zv55v6', 'zv55v7', 'zv55v9', 'zv55v10', 'zv55v11', 'zv55v12'],
     quiet: ['zv55q1', 'zv55q2'],
     endA: ['ch55a1', 'ch55a2', 'zv55a1', 'ch55a9', 'zv55a9', 'zv55a2', 'ch55a3', 'zv55a3', 'ch55a4', 'zv55a4', 'ck55a1', 'ck55a2', 'ck55a3', 'ch55a5', 'ch55a6', 'zv55a5', 'ch55a7', 'zv55a6'],
     endB: ['ch55b1', 'ch55b2', 'ch55b3', 'ch55b4', 'zv55b1', 'ch55b5', 'zv55b2', 'ck55b1', 'ck55b2', 'zv55b3', 'ch55b6'],
@@ -246,6 +260,7 @@
   /* THE GAME'S POOLS (the plan's 9.3.8b; his R35): the lines each state of the way back and of the fight draws from, in
      the script's order (c_zvoice.js draws one, never the same twice inside its pool's length) */
   const POOLS = {
+    tv: ['zv55v1', 'zv55v2', 'zv55v3', 'zv55v4', 'zv55v5', 'zv55v6', 'zv55v7', 'zv55v9', 'zv55v10']
   };
   /* THE CHANTS' CAPTIONS (the plan's 11.6; v21.31): each chant's lines as [the Pali as chanted, its meaning], in order.
      Timed on the take's breaths from the line's own start once it is voiced (kit.captions, the thirtieth seam) */
@@ -253,7 +268,7 @@
   };
   /* the lines whose takes have landed and been measured (their rows carry `secs`): a line not in it has no take yet,
      and the play shows its words at once rather than wait for a sound that will not come (c_play.js sayLine) */
-  const VOICED = new Set(['zv55o1', 'ch55o1', 'zv55o2', 'ch55o2', 'dr55o1', 'ck55o1', 'ch55o3', 'zv55o3', 'ch55o4', 'ck55o2', 'ch55o5', 'ch55o6', 'zv55o4', 'zv55o5', 'zv55r1', 'zv55r2', 'zv55r3', 'ch55k1', 'ch55k0', 'zv55k1', 'ch55k2', 'zv55k2', 'ch55k3', 'zv55k3', 'ch55k4', 'zv55k4', 'ch55h1', 'ch55h2', 'zv55h1', 'ch55h3', 'zv55h2', 'ch55m1', 'zv55m1', 'ch55m2', 'ch55m3', 'zv55m2', 'ch55m4', 'zv55l1', 'zv55l2', 'zv55l3', 'zv55q1', 'zv55q2', 'ch55a1', 'ch55a2', 'zv55a1', 'ch55a9', 'zv55a9', 'zv55a2', 'ch55a3', 'zv55a3', 'ch55a4', 'zv55a4', 'ck55a1', 'ck55a2', 'ck55a3', 'ch55a5', 'ch55a6', 'zv55a5', 'ch55a7', 'zv55a6', 'ch55b1', 'ch55b2', 'ch55b3', 'ch55b4', 'zv55b1', 'ch55b5', 'zv55b2', 'ck55b1', 'ck55b2', 'zv55b3', 'ch55b6', 'ch55c1', 'zv55c1', 'ch55c2', 'ch55c3', 'zv55c2', 'ch55c4', 'zv55c3', 'ch55d1', 'zv55d1', 'ch55d2', 'ch55d9', 'ch55d8', 'ch55d3', 'ch55d4', 'zv55d2', 'ch55d5', 'ck55d1', 'zv55d3', 'ch55d6', 'zv55A', 'zv55B', 'zv55C', 'zv55D']);
+  const VOICED = new Set(['zv55o1', 'ch55o1', 'zv55o2', 'ch55o2', 'dr55o1', 'ck55o1', 'ch55o3', 'zv55o3', 'ch55o4', 'ck55o2', 'ch55o5', 'ch55o6', 'zv55o4', 'zv55o5', 'zv55r1', 'zv55r2', 'zv55r3', 'ch55k1', 'ch55k0', 'zv55k1', 'ch55k2', 'zv55k2', 'ch55k3', 'zv55k3', 'ch55k4', 'zv55k4', 'ch55h1', 'ch55h2', 'zv55h1', 'ch55h3', 'zv55h2', 'ch55m1', 'zv55m1', 'ch55m2', 'ch55m3', 'zv55m2', 'ch55m4', 'zv55l1', 'zv55l2', 'zv55l3', 'zv55q1', 'zv55q2', 'zv55v1', 'zv55v2', 'zv55v3', 'zv55v4', 'zv55v5', 'zv55v6', 'zv55v7', 'zv55v9', 'zv55v10', 'zv55v11', 'zv55v12', 'ch55a1', 'ch55a2', 'zv55a1', 'ch55a9', 'zv55a9', 'zv55a2', 'ch55a3', 'zv55a3', 'ch55a4', 'zv55a4', 'ck55a1', 'ck55a2', 'ck55a3', 'ch55a5', 'ch55a6', 'zv55a5', 'ch55a7', 'zv55a6', 'ch55b1', 'ch55b2', 'ch55b3', 'ch55b4', 'zv55b1', 'ch55b5', 'zv55b2', 'ck55b1', 'ck55b2', 'zv55b3', 'ch55b6', 'ch55c1', 'zv55c1', 'ch55c2', 'ch55c3', 'zv55c2', 'ch55c4', 'zv55c3', 'ch55d1', 'zv55d1', 'ch55d2', 'ch55d9', 'ch55d8', 'ch55d3', 'ch55d4', 'zv55d2', 'ch55d5', 'ck55d1', 'zv55d3', 'ch55d6', 'zv55A', 'zv55B', 'zv55C', 'zv55D']);
   /* who speaks, as a caption names them (a line whose take has not landed is shown, not lost) */
   const WHO = { zv: "Master Zavier", ch: "Cheryl", ck: "the night clerk", dr: "the taxi driver" };
   /* LINES END */
@@ -8147,6 +8162,9 @@
     /* ================================================================ THE PLAY'S SOUND (the plan's 14). Every sound is named
        once in a_sounds.js (U55_SOUNDS); a sound not made yet plays nothing (SND55). The beds eased by place and beat (M8) */
     function sfx55(name, vol, pan = 0, rate = 1) { if (SND55.has(name) && worldSfx && !(soundOff && soundOff())) worldSfx(name, vol, rate, pan); }
+    /* THE THEVADA'S VOICE (M8, CP8.2): a line of words of no language played as his voice (his bus, the music ducked under it:
+       main.js isVoice holds every line of his), never captioned; a line with no take yet passes without a sound */
+    function tv55(name, vol = 1) { if (VOICED.has(name) && worldSfx && !(soundOff && soundOff())) worldSfx(name, vol, 1, 0); }
     function panTo(x, z) { const dx = x - myX(), dz = z - myZ(), a = Math.atan2(dx, -dz) + yaw.rotation.y; return THREE.MathUtils.clamp(Math.sin(a) * 0.75, -0.75, 0.75); }
     /* THE BANGING'S THREE VOICES (the plan's 14: "never the same twice running"): taken in turn, each a little off in pitch */
     const BANG55 = ['u55bang', 'u55bang2', 'u55bang3'], bangAt = { i: 0 };
@@ -8206,7 +8224,7 @@
       AMB55.next = dayClock.t + 16 + 14 * ambRnd();
     }
     /* the lines and sounds each phase can ask for, warmed as it begins (v10.2) */
-    const LINE_WARM = { room: /^zv55r[1-3]$/, hers: /^(ch55h[1-3]|zv55h[12])$/, ask: /^zv55[A-D]$/ };
+    const LINE_WARM = { room: /^zv55r[1-3]$/, hers: /^(ch55h[1-3]|zv55h[12])$/, ask: /^(zv55[A-D]|zv55v\d+)$/ };
     function warm(p) {
       if (!warmSounds) return;
       const list = Object.keys(LINES).filter(n => LINE_WARM[p] && LINE_WARM[p].test(n) && VOICED.has(n));
@@ -9253,7 +9271,7 @@
       sayLine, queueLine, queueFn, queueGap, dayClock, after,
       /* (M6: the exchange's live sounds, played inside a breath or DON'T MOVE while the film's clock stands: the play's own
          sound, which plays nothing for a sound not yet made) */
-      sfx: sfx55,
+      sfx: sfx55, tv: tv55,
       /* (whether the chapter was ever finished: the endings carry the night's game, so they cannot be skipped until it has
          been, as episode 3 chapter 5's films (the 41st seam's own rule)) */
       sealed: () => !!(ctx.sealedBefore && ctx.sealedBefore('e5c5')),
@@ -9310,13 +9328,24 @@
   /* each ending's clock from its ledger: the connection (@link), the seven answers (@a1 to @a7, the fifth DON'T MOVE at
      @dm and @dm2), the quiet (@quiet), the hook and its catch (@hook, @catch), the instinct (@change), the lobby (@lobby)
      and what comes after (@after) */
+  /* THE THEVADA'S VOICE (M8, CP8.2; the plan's 4.5 and 14): his own voice in words of no language, never captioned, each
+     answer a different take of the pool (POOLS.tv) and never the same twice running; each ending begins the pool at its own
+     place, so the four hear different words (the same on a replay). An answer lasts its take and a breath after it, never
+     less than EXCH.ans; a take not yet landed passes in EXCH.ans, as before. At DON'T MOVE the voice speaks to the shape,
+     close (zv55v11; not in C, where she shakes him out of it at 2.4 s), and the fifth answer, or the second DON'T MOVE, is
+     zv55v12 */
+  const TV_FROM = { A: 0, B: 2, C: 4, D: 6 };
+  function tvTakes(k) { const P = POOLS.tv || [], o = {}; [1, 2, 3, 4, 6, 7].forEach((i, j) => { o[i] = P.length ? P[((TV_FROM[k] || 0) + j) % P.length] : null; }); return o; }
+  const tvSecs = (n) => (n && VOICED.has(n) && Number.isFinite(SECS[n])) ? SECS[n] : 0;
+  const ansLen = (k, i) => Math.max(EXCH.ans, tvSecs(tvTakes(k)[i]) + 0.3);
+  const dm2Len = () => Math.max(EXCH.dm2, tvSecs('zv55v12') + 0.25);
   function endClock(k, L) {
     const P = has(L, 'P'), X = has(L, 'X');
     const link = [['@link'], [0.6], ['zv55l1', 0.5],
-      ['@a1'], [EXCH.ans], ['zv55l2', 0.4],
-      ['@a2'], [EXCH.ans], ['@a3'], [EXCH.ans], ['@a4'], [EXCH.ans],
-      ['zv55l3', 0.3], ['@dm'], [EXCH.dm + 0.8], ['@dm2'], [EXCH.dm2 + 0.8],
-      ['@a6'], [EXCH.ans], ['@a7'], [EXCH.ans],
+      ['@a1'], [ansLen(k, 1)], ['zv55l2', 0.4],
+      ['@a2'], [ansLen(k, 2)], ['@a3'], [ansLen(k, 3)], ['@a4'], [ansLen(k, 4)],
+      ['zv55l3', 0.3], ['@dm'], [EXCH.dm + 0.8], ['@dm2'], [dm2Len() + 0.8],
+      ['@a6'], [ansLen(k, 6)], ['@a7'], [ansLen(k, 7)],
       ['@quiet'], [0.8], ['zv55q1', 0.5]].concat(k === 'C' ? [] : (k === 'B' ? [['@walkin'], [4.4]] : []).concat([['@hook'], [1.3], ['@catch'], [1.5]]), [['zv55q2', 0.4], ['@change'], [0.8]]);
     let list;
     /* (M7: the gaps the staging needs: A, her walk out of the room after "Go." (with the pipes, he walks her to the door and back);
@@ -9360,9 +9389,15 @@
        every frame with the clock's time, so a track of its own for each piece kept writing its last value over everything
        after it: the shape stayed full on the glass to the end, build 33). While a breath is open the film's clock stands,
        and the breath's own callbacks move the room's turn (EX.breath) */
-    const ANS = [1, 2, 3, 4, 6, 7].map(i => T['a' + i]).filter(Number.isFinite);
+    const TV = tvTakes(k);
+    const ANS = [1, 2, 3, 4, 6, 7].filter(i => Number.isFinite(T['a' + i])).map(i => ({ at: T['a' + i], len: ansLen(k, i) }));
     const sm = (u) => { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u); };
-    const voiceAt = (t) => { for (const a of ANS) if (t >= a && t < a + EXCH.ans) return Math.sin(Math.PI * (t - a) / EXCH.ans); return 0; };
+    const voiceAt = (t) => {
+      for (const a of ANS) if (t >= a.at && t < a.at + a.len) return Math.sin(Math.PI * (t - a.at) / a.len);
+      /* (the fifth answer, where the shape sank back with no flinch: the voice answers it) */
+      if (Number.isFinite(T.dm2) && !EX.flinch && t >= T.dm2 && t < T.dm2 + dm2Len()) return Math.sin(Math.PI * (t - T.dm2) / dm2Len());
+      return 0;
+    };
     /* (the shape sinks back in 0.7 s, inside the 0.8 s before the next moment: a breath stands the film's clock, and a shape
        still half out as it opened stood there all through the answer, build 34) */
     const pressAt = (t) => {
@@ -9455,6 +9490,8 @@
         EX.breath = true;
       });
       waitAt(at, o, () => { EX.breath = false; EX.shake = 0; EX.ripple = 0; EX.turn = 0; });
+      /* (CP8.2) the voice in his mouth answers, once the room has stopped and he has let go */
+      step(at + 0.05, () => { if (!c.skipped && TV[i] && S.tv) S.tv(TV[i], 1.0); });
     }
     /* DON'T MOVE AT THE FIFTH (C: she breaks it, the catch at once, and the second always comes). (2.5 s to put a finger
        down: the second comes with no warning after the first, and 1.8 was a scramble) */
@@ -9462,6 +9499,10 @@
     step(T.dm, () => { if (K && K.pulse) K.pulse({ bpm: 118, erratic: 0.25, secs: 1.2, sound: 'u55heart', vol: 0.6 }); if (K && K.chill) K.chill(0.4, { secs: 1.5, cine: true }); EX.pc = [0.44, 0.6]; });
     /* (M8) the glass under the pressure as the shape presses out of it */
     step(T.dm + 0.6, () => snd('u55bulge', 0.8, -0.2));
+    /* (CP8.2) the voice speaking to the shape as it presses out, close (C: she shakes him out of it at 2.4 s, so it does not
+       begin there); the fifth answer, or the voice through the second DON'T MOVE, at dm2 in all four */
+    if (k !== 'C') step(T.dm + 0.15, () => { if (!c.skipped && S.tv) S.tv('zv55v11', 0.9); });
+    step(T.dm2 + 0.1, () => { if (!c.skipped && S.tv) S.tv('zv55v12', 0.95); });
     if (k !== 'C') {
       step(T.dm, () => { if (c.skipped || EX.black || !K || !K.event) return;
         K.event(dmOpts(EXCH.dm)).then((r) => { if (r && r.aborted) return; if (r && r.ok) return;

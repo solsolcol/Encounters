@@ -30,6 +30,9 @@ TAG = {
  'ch55m1': 'frightened', 'zv55m1': 'uneasy', 'ch55m2': 'flustered', 'ch55m3': 'pained', 'zv55m2': 'solemn', 'ch55m4': 'worried',
  # the exchange's lines and the quiet (every ending)
  'zv55l1': 'awed', 'zv55l2': 'reflective', 'zv55l3': 'calm', 'zv55q1': 'reflective', 'zv55q2': 'firm',
+ # THE THEVADA'S VOICE through his mouth (the plan's 4.5 and 14): steady and measured in every answer; calm, close, to the shape
+ 'zv55v1': 'solemn', 'zv55v2': 'solemn', 'zv55v3': 'solemn', 'zv55v4': 'solemn', 'zv55v5': 'solemn', 'zv55v6': 'solemn',
+ 'zv55v7': 'solemn', 'zv55v9': 'solemn', 'zv55v10': 'solemn', 'zv55v11': 'calm', 'zv55v12': 'calm',
  # A
  'ch55a1': 'uncertain', 'ch55a2': 'worried', 'zv55a1': 'firm', 'ch55a9': 'confused', 'zv55a9': 'urgent', 'zv55a2': 'calm',
  'ch55a3': 'shaken', 'zv55a3': 'tired', 'ch55a4': 'stunned', 'zv55a4': 'firm', 'ck55a1': 'polite', 'ck55a2': 'kind',

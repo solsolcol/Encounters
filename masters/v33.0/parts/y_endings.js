@@ -43,13 +43,24 @@
   /* each ending's clock from its ledger: the connection (@link), the seven answers (@a1 to @a7, the fifth DON'T MOVE at
      @dm and @dm2), the quiet (@quiet), the hook and its catch (@hook, @catch), the instinct (@change), the lobby (@lobby)
      and what comes after (@after) */
+  /* THE THEVADA'S VOICE (M8, CP8.2; the plan's 4.5 and 14): his own voice in words of no language, never captioned, each
+     answer a different take of the pool (POOLS.tv) and never the same twice running; each ending begins the pool at its own
+     place, so the four hear different words (the same on a replay). An answer lasts its take and a breath after it, never
+     less than EXCH.ans; a take not yet landed passes in EXCH.ans, as before. At DON'T MOVE the voice speaks to the shape,
+     close (zv55v11; not in C, where she shakes him out of it at 2.4 s), and the fifth answer, or the second DON'T MOVE, is
+     zv55v12 */
+  const TV_FROM = { A: 0, B: 2, C: 4, D: 6 };
+  function tvTakes(k) { const P = POOLS.tv || [], o = {}; [1, 2, 3, 4, 6, 7].forEach((i, j) => { o[i] = P.length ? P[((TV_FROM[k] || 0) + j) % P.length] : null; }); return o; }
+  const tvSecs = (n) => (n && VOICED.has(n) && Number.isFinite(SECS[n])) ? SECS[n] : 0;
+  const ansLen = (k, i) => Math.max(EXCH.ans, tvSecs(tvTakes(k)[i]) + 0.3);
+  const dm2Len = () => Math.max(EXCH.dm2, tvSecs('zv55v12') + 0.25);
   function endClock(k, L) {
     const P = has(L, 'P'), X = has(L, 'X');
     const link = [['@link'], [0.6], ['zv55l1', 0.5],
-      ['@a1'], [EXCH.ans], ['zv55l2', 0.4],
-      ['@a2'], [EXCH.ans], ['@a3'], [EXCH.ans], ['@a4'], [EXCH.ans],
-      ['zv55l3', 0.3], ['@dm'], [EXCH.dm + 0.8], ['@dm2'], [EXCH.dm2 + 0.8],
-      ['@a6'], [EXCH.ans], ['@a7'], [EXCH.ans],
+      ['@a1'], [ansLen(k, 1)], ['zv55l2', 0.4],
+      ['@a2'], [ansLen(k, 2)], ['@a3'], [ansLen(k, 3)], ['@a4'], [ansLen(k, 4)],
+      ['zv55l3', 0.3], ['@dm'], [EXCH.dm + 0.8], ['@dm2'], [dm2Len() + 0.8],
+      ['@a6'], [ansLen(k, 6)], ['@a7'], [ansLen(k, 7)],
       ['@quiet'], [0.8], ['zv55q1', 0.5]].concat(k === 'C' ? [] : (k === 'B' ? [['@walkin'], [4.4]] : []).concat([['@hook'], [1.3], ['@catch'], [1.5]]), [['zv55q2', 0.4], ['@change'], [0.8]]);
     let list;
     /* (M7: the gaps the staging needs: A, her walk out of the room after "Go." (with the pipes, he walks her to the door and back);
@@ -93,9 +104,15 @@
        every frame with the clock's time, so a track of its own for each piece kept writing its last value over everything
        after it: the shape stayed full on the glass to the end, build 33). While a breath is open the film's clock stands,
        and the breath's own callbacks move the room's turn (EX.breath) */
-    const ANS = [1, 2, 3, 4, 6, 7].map(i => T['a' + i]).filter(Number.isFinite);
+    const TV = tvTakes(k);
+    const ANS = [1, 2, 3, 4, 6, 7].filter(i => Number.isFinite(T['a' + i])).map(i => ({ at: T['a' + i], len: ansLen(k, i) }));
     const sm = (u) => { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u); };
-    const voiceAt = (t) => { for (const a of ANS) if (t >= a && t < a + EXCH.ans) return Math.sin(Math.PI * (t - a) / EXCH.ans); return 0; };
+    const voiceAt = (t) => {
+      for (const a of ANS) if (t >= a.at && t < a.at + a.len) return Math.sin(Math.PI * (t - a.at) / a.len);
+      /* (the fifth answer, where the shape sank back with no flinch: the voice answers it) */
+      if (Number.isFinite(T.dm2) && !EX.flinch && t >= T.dm2 && t < T.dm2 + dm2Len()) return Math.sin(Math.PI * (t - T.dm2) / dm2Len());
+      return 0;
+    };
     /* (the shape sinks back in 0.7 s, inside the 0.8 s before the next moment: a breath stands the film's clock, and a shape
        still half out as it opened stood there all through the answer, build 34) */
     const pressAt = (t) => {
@@ -188,6 +205,8 @@
         EX.breath = true;
       });
       waitAt(at, o, () => { EX.breath = false; EX.shake = 0; EX.ripple = 0; EX.turn = 0; });
+      /* (CP8.2) the voice in his mouth answers, once the room has stopped and he has let go */
+      step(at + 0.05, () => { if (!c.skipped && TV[i] && S.tv) S.tv(TV[i], 1.0); });
     }
     /* DON'T MOVE AT THE FIFTH (C: she breaks it, the catch at once, and the second always comes). (2.5 s to put a finger
        down: the second comes with no warning after the first, and 1.8 was a scramble) */
@@ -195,6 +214,10 @@
     step(T.dm, () => { if (K && K.pulse) K.pulse({ bpm: 118, erratic: 0.25, secs: 1.2, sound: 'u55heart', vol: 0.6 }); if (K && K.chill) K.chill(0.4, { secs: 1.5, cine: true }); EX.pc = [0.44, 0.6]; });
     /* (M8) the glass under the pressure as the shape presses out of it */
     step(T.dm + 0.6, () => snd('u55bulge', 0.8, -0.2));
+    /* (CP8.2) the voice speaking to the shape as it presses out, close (C: she shakes him out of it at 2.4 s, so it does not
+       begin there); the fifth answer, or the voice through the second DON'T MOVE, at dm2 in all four */
+    if (k !== 'C') step(T.dm + 0.15, () => { if (!c.skipped && S.tv) S.tv('zv55v11', 0.9); });
+    step(T.dm2 + 0.1, () => { if (!c.skipped && S.tv) S.tv('zv55v12', 0.95); });
     if (k !== 'C') {
       step(T.dm, () => { if (c.skipped || EX.black || !K || !K.event) return;
         K.event(dmOpts(EXCH.dm)).then((r) => { if (r && r.aborted) return; if (r && r.ok) return;
