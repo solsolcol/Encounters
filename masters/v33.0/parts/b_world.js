@@ -712,6 +712,23 @@
     const mSteel = M({ map: wPic(wBrushed(55007), 0.8, 1.6), roughness: 0.38, metalness: 0.65, emissive: 0x141414 });
     const mSteelDark = M({ color: 0x3a3c40, roughness: 0.45, metalness: 0.6 });
     const mReader = M({ color: 0x08090b, roughness: 0.12, metalness: 0.3, emissive: 0x020203 });
+    /* (M7, the opening's close look at his lock as his card is read: the reader's glass was plain black. A real one has its
+       mark printed on the glass in pale grey: a card, its chip, and the three arcs of a reader that is touched. Drawn here,
+       laid on the glass of every door's lock as a quad of its own) */
+    function wReaderMark() {
+      const [c, x] = wCanvas(96, 160); x.clearRect(0, 0, 96, 160);
+      x.strokeStyle = 'rgba(214,218,224,0.78)'; x.fillStyle = 'rgba(214,218,224,0.78)'; x.lineWidth = 5; x.lineCap = 'round';
+      /* the three arcs, opening upward over the card */
+      for (let i = 0; i < 3; i++) { x.beginPath(); x.arc(48, 74, 16 + i * 11, Math.PI * 1.22, Math.PI * 1.78); x.stroke(); }
+      /* the card, upright, its corners round, its chip */
+      const cx = 24, cy = 82, cw = 48, ch = 64, r = 7;
+      x.beginPath(); x.moveTo(cx + r, cy); x.lineTo(cx + cw - r, cy); x.quadraticCurveTo(cx + cw, cy, cx + cw, cy + r); x.lineTo(cx + cw, cy + ch - r);
+      x.quadraticCurveTo(cx + cw, cy + ch, cx + cw - r, cy + ch); x.lineTo(cx + r, cy + ch); x.quadraticCurveTo(cx, cy + ch, cx, cy + ch - r);
+      x.lineTo(cx, cy + r); x.quadraticCurveTo(cx, cy, cx + r, cy); x.closePath(); x.lineWidth = 4; x.stroke();
+      x.fillRect(cx + 9, cy + 14, 14, 11);
+      return c;
+    }
+    const mReaderMark = M({ map: tex(done(THREE, wReaderMark(), false)), transparent: true, depthWrite: false, roughness: 0.3, metalness: 0, emissive: 0x0c0c0d });
     const LED55 = { idle: [0x1a0504, 0x3a0806], go: [0x0c3a18, 0x3cff78] };
     const mLedIdle = M({ color: LED55.idle[0], roughness: 0.3, emissive: LED55.idle[1] });
     const mFireDoor = M({ map: wPic(wPaint('#6f7d74', 55008, 90, 0.02), 1.0, 1.0), roughness: 0.6, metalness: 0.2, emissive: 0x060807 });
@@ -991,6 +1008,10 @@
       { const L = LOCK55, fz = x - side * (t / 2), cz = z + w - L.back;
         rbox(mSteel, fz - side * L.pt / 2, L.py, cz, L.pt, L.ph, L.pw, 0.003);
         rbox(mReader, fz - side * (L.pt + 0.0006), L.gy, cz, 0.0012, L.gh, L.gw, 0.0005);
+        /* (its mark on the glass, 0.8 mm off it, read the right way round from the corridor) */
+        { const mx = fz - side * (L.pt + 0.0020), hh = L.gh * 0.36, hw = L.gw * 0.33;
+          if (side > 0) quadUV(mReaderMark, [mx, L.gy - hh, cz + hw], [mx, L.gy - hh, cz - hw], [mx, L.gy + hh, cz - hw], [mx, L.gy + hh, cz + hw]);
+          else quadUV(mReaderMark, [mx, L.gy - hh, cz - hw], [mx, L.gy - hh, cz + hw], [mx, L.gy + hh, cz + hw], [mx, L.gy + hh, cz - hw]); }
         rbox(led || mLedIdle, fz - side * (L.pt + 0.0008), L.ly, cz, 0.0016, 0.008, 0.008, 0.0007); }
     }
     /* the architrave round an opening on one face of a wall along z (at x `fx`, `f` the way that face looks: 1 +x, -1 -x) */
