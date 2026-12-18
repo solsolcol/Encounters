@@ -120,4 +120,6 @@ for (const job of JOBS) {
   log(job, ok, errs.length ? errs.join(' | ').slice(0, 300) : '');
   await ctx.close().catch(() => {});
 }
-await b.close();
+/* (the browser's close can hang after the last job: it is given 15 s, and the run ends either way, so a chain of probes goes on) */
+await Promise.race([b.close(), new Promise(r => setTimeout(r, 15000))]);
+process.exit(0);

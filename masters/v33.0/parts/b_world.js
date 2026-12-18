@@ -1445,7 +1445,13 @@
         flush(cG);
         sol(ae - 0.38, ad - 0.38, ae + 0.38, ad + 0.38, 0.9); R.chairAt = [X(ae), 0.45, Z(ad)];
         R.chairRy = Math.atan2(-side * Math.cos(0.42), -dir * Math.sin(0.42));              // (M7: the way a sitter in it faces)
-        if (have(WK.chair)) place(name + 'Chair', WK.chair, X(ae), 0, Z(ad), Math.atan2(-side * Math.cos(0.42), -dir * Math.sin(0.42)), { parent: G, h: 0.84, done: () => { cG.visible = false; } }); }
+        /* (R12: a lower, shallower armchair, a low hotel club chair: at 0.84 m its cushion stood 0.50 m high and 0.55 deep, and
+           every seated take of hers (three made at Meshy on her own rig) left her feet 13 cm off the floor with her back on its
+           back, or floated her in front of it, or sank her shins through its seat; 24 % lower and 20 % shallower, its back's
+           front kept where it was, she sits on its cushion with her back on its back and her feet on the floor
+           (tools/probes/e5c5seat.mjs SOLVE: the cushion and the back read by rays at the chair's own mesh) */
+        if (have(WK.chair)) place(name + 'Chair', WK.chair, X(ae), 0, Z(ad), Math.atan2(-side * Math.cos(0.42), -dir * Math.sin(0.42)), { parent: G, h: 0.84, done: (m) => {
+          cG.visible = false; m.scale.y *= 0.76; m.scale.z *= 0.8; m.position.z += 0.05; } }); }
       /* (build 7) the slippers by the bed's near side, toes out; in hers, her water glass on her near bedside table and her
          make-up bag on her dressing table (the night's glimpses look at these three: c_play.js SPOT) */
       if (have(WK.slip)) place(name + 'Slippers', WK.slip, X(bedE - bedW / 2 - 0.25), 0.004, Z(bedL * 0.62), Math.atan2(-side, 0), { parent: G, h: 0.075 });
@@ -2679,8 +2685,10 @@
       /* (R12: 15 cm nearer the desk: his back went 5 cm into the key cabinet on the wall behind him, and 16 cm when he was put
          10 cm further back; his own rest take (Idle_3, the body's only standing take but a sway) holds his right forearm 6 cm
          into his side, 1 to 3 points of it in sight over the counter in the desk's shots: nearer the counter, its top hides
-         them (tools/probes/e5c5clips.mjs, e5c5take.mjs). His front stands about 10 cm off the desk's back) */
-      lobby: { clerk: { x: DESK.x0 - 0.30, z: LOB.z - 3.6, ry: Math.PI / 2 } }
+         them (tools/probes/e5c5clips.mjs, e5c5take.mjs). His front stands about 10 cm off the desk's back. Still 1 or 2 points
+         of it in sight there: turned 13 degrees to his right, his right side (the one in sight, a little left of the
+         picture's middle) goes back from the lens; he still faces the counter) */
+      lobby: { clerk: { x: DESK.x0 - 0.30, z: LOB.z - 3.6, ry: Math.PI / 2 - 0.22 } }
     };
     /* THE FILMS' PLACES (the plan's 13): an eye and the point it looks at */
     const FILMPLACE = {

@@ -42,13 +42,14 @@
     }
     /* (R12) THE SEATS' OWN NUMBERS, measured: `cabF` how far along the way she faces her seated take (Sit_Cab) sits in the
        cab's back seat (tools/probes/e5c5cab.mjs: 0 crossings with the seat at 0.3 m, 300 to 7,400 nearer); `dozeDy` up and
-       `dozeDf` along the way the armchair faces for Doze_Chair (tools/probes/e5c5seat.mjs); `dozeLook` where her sleeping head
-       is laid, from her head: forward, to her left, up (metres), and how far the neck goes (a reach) */
-    const SEAT55 = { cabF: 0.3, dozeDy: 0.08, dozeDf: 0.18, dozeLook: [0.35, 0.55, -0.45, 0.9] };
-    /* (R12) HER ASLEEP IN AN ARMCHAIR (glimpse 2; ending C's after): her own Doze_Chair, seated on the cushion by her posed
-       skin; her head laid toward the chair's side and down, turned from the lens: her eyes are painted open (a generated
-       body has no lids to close), and Meshy's sleeping takes hold her hands up off her lap, so the shots that look at her
-       frame her head and the chair's side, never her hands (R17) */
+       `dozeDf` along the way the armchair faces for her sleeping take, Sleep_Chair, solved by contact (tools/probes/e5c5seat.mjs
+       SOLVE: her bottom on the low chair's cushion, her back on its back, her feet on the floor); `dozeLook` where her
+       sleeping head would be laid by the neck (forward, to her left, up, a reach): null, the take's own bowed head */
+    const SEAT55 = { cabF: 0.3, dozeDy: 0.01, dozeDf: 0.031, dozeLook: null };
+    /* (R12) HER ASLEEP IN AN ARMCHAIR (glimpse 2; ending C's after): her own sleeping take (TAKES.cheryl.doze), seated by
+       contact; her eyes are painted open (a generated body has no lids to close) and her hands rest on her stomach, fingers
+       apart, so the shots that look at her stand behind her chair: her bowed head and hair, never her face or her hands
+       (R17) */
     function dozeF(C, ry, t) {
       const df = SEAT55.dozeDf, P = cast.cheryl;
       standF(P, C[0] + Math.sin(ry) * df, C[2] + Math.cos(ry) * df, ry, t, TAKES.cheryl.doze, SEAT55.dozeDy);
@@ -366,12 +367,15 @@
         onFrame = (t) => hideF(cast.cheryl);
       } else if (n === 2) {
         const R = ROOMS.r1203, C = R.chairAt;
-        /* (R12: the lens stood at X 1.0, inside the bathroom's walls (it takes X 0 to 2.1 and Z 0 to 1.95 of the room), and its
-           whole picture was the bathroom's wall: now past the bed's foot, across the room from her chair) */
-        keys.push(keyAt(T.vis, 'asleep', [R.X(2.55), EYE, R.Z(2.75)], [C[0], 0.8, C[2]], { cut: true, fp: 48, fd: 40 }),
-                  keyAt(T.out, 'asleep', [R.X(2.75), EYE - 0.05, R.Z(2.8)], [C[0], 0.78, C[2]], { fp: 44, fd: 36 }));
+        /* (R12: the lens stood at X 1.0, inside the bathroom's walls, its whole picture the bathroom's wall. Then from in front
+           she was a woman looking down at her lap: her eyes are painted open, a generated body's are; so the lens stands behind
+           her chair by the window, her head bowed, her hair over her face, her folded arms and her hands hidden by her own body:
+           asleep. From behind her right shoulder her left hand showed on her stomach, its fingers apart (R20): from her back, and
+           narrower on a desktop, whose picture is wider. Tried from 29 places in the room, tools/probes/e5c5seat.mjs LENSES) */
+        keys.push(keyAt(T.vis, 'asleep', [R.X(6.6), 1.7, R.Z(3.3)], [C[0], 0.85, C[2]], { cut: true, fp: 50, fd: 40 }),
+                  keyAt(T.out, 'asleep', [R.X(6.58), 1.68, R.Z(3.3)], [C[0], 0.85, C[2]], { fp: 47, fd: 38 }));
         look = 'LAMPS';
-        /* (M7: her own take, Asleep_Chair, in the armchair the way it faces: the draft asked for a take she does not have and
+        /* (M7: her own sleeping take in the armchair the way it faces, dozeF: the draft asked for a take she does not have and
            stood her through the chair in her rest) */
         onFrame = (t) => { if (t > T.in && t < T.back) dozeF(C, R.chairRy, t); else hideF(cast.cheryl); };
       } else {
@@ -575,8 +579,10 @@
                   keyAt(tUp + 1.6, 'after', [tx, 1.17, tz - 0.64], OUTV, { fp: 62, fd: 52 }),
                   keyAt(T.end, 'after', [tx, 1.17, tz - 0.58], OUTV, { fp: 58, fd: 48 })); }
       else if (k === 'C') { const C = R12.chairAt;
-        keys.push(keyAt(T.after, 'after', [R12.X(3.2), EYE, R12.Z(1.6)], [C[0], 0.8, C[2]], { cut: true, fp: 58, fd: 48 }),
-                  keyAt(T.end, 'after', [R12.X(3.35), EYE, R12.Z(1.65)], [C[0], 0.78, C[2]], { fp: 54, fd: 44 })); }
+        /* (R12: his eyes by the window behind her chair, looking down at her asleep, as glimpse 2 showed it: from the room's middle
+           she was looking down at her lap, her eyes painted open; from behind her shoulder her hand showed on her stomach) */
+        keys.push(keyAt(T.after, 'after', [R12.X(6.6), 1.7, R12.Z(3.3)], [C[0], 0.85, C[2]], { cut: true, fp: 50, fd: 40 }),
+                  keyAt(T.end, 'after', [R12.X(6.58), 1.68, R12.Z(3.3)], [C[0], 0.85, C[2]], { fp: 47, fd: 38 })); }
       else keys.push(keyAt(T.after, 'after', [R12.X(0.8), EYE, R12.Z(3.0)], [R12.X(RIN.D), 1.2, R12.Z(2.0)], { cut: true, fp: 62, fd: 52 }),
                      keyAt(T.end, 'after', [R12.X(1.0), EYE, R12.Z(3.0)], [R12.X(RIN.D), 1.2, R12.Z(2.0)], { fp: 62, fd: 52 }));
       const looks = [[0, 'LAMPS'], [T.lobby, 'LOBBY'], [T.after, k === 'D' ? 'MORNING' : 'HALL12']];

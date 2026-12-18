@@ -33,8 +33,11 @@
    "task": "01a2887a-ff74-77be-8df2-b231e0fe229c"
   },
   "c55sleep": {
+   "credits": 10,
    "duration": 6.0,
+   "expires_at": 1797848835601,
    "prompt": "A young woman fast asleep sitting deep in an armchair: back against the chair back, thighs on the seat cushion, knees together and bent, both feet flat on the floor, arms folded loosely across her chest with each hand tucked under the opposite upper arm, her head fallen to her right and resting against the chair's side wing, slow sleeping breaths, otherwise completely still.",
+   "size": 17117900,
    "task": "01a288b0-5990-745b-8c48-f01663f5e7b9"
   },
   "c55tremble": {
@@ -466,6 +469,12 @@
     "motion": "01a2887a-ff74-77be-8df2-b231e0fe229c",
     "size": 75498620,
     "task": "01a2887b-7da6-7617-92ce-9aaa0296d775"
+   },
+   "sleep": {
+    "credits": 3,
+    "motion": "01a288b0-5990-745b-8c48-f01663f5e7b9",
+    "size": 75498620,
+    "task": "01a288b1-4db8-77b0-8efb-cf232677336e"
    },
    "stand": {
     "actions": [

@@ -1,0 +1,39 @@
+/* e5c5glimpse.mjs (v33.0, R12) · A FILM FROM PLAY PHOTOGRAPHED AT MOMENTS OF ITS OWN CLOCK: episode 5 chapter 5 booted into a
+   phase (the save's phase string), the film started as the play starts it (kit.film, laid at its first instant), and at
+   each moment of TS the film is held on its own clock (cine.seek), two frames drawn, photographed full size and let go on.
+   A phone's 390 x 844 at two pixels a point (PHONE=1), else a desktop's 1,280 x 800. For the glimpses (glimpse1, glimpse2,
+   glimpse3) and any film the play opens.
+     ENC_DIST=<snapshot> CHROMIUM_PATH=... FILM=glimpse2 PHASE='hers:n' [TS=0.8,2,3.2] [PHONE=1] OUT=<dir>
+       node tools/probes/e5c5glimpse.mjs */
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+import { LAUNCH, PAGE, toPlay } from '../../testlib.mjs';
+const FILM = process.env.FILM || 'glimpse2', PHASE = process.env.PHASE || 'hers:n', PHONE = !!process.env.PHONE;
+const TS = (process.env.TS || '0.8,2,3.2').split(',').map(Number), OUT = process.env.OUT || '/tmp/e5c5glimpse'; fs.mkdirSync(OUT, { recursive: true });
+const T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0) + 's', ...a);
+const b = await chromium.launch(LAUNCH);
+const ctx = await b.newContext(PHONE ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true } : { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
+const p = await ctx.newPage(); let errs = 0;
+p.on('pageerror', e => { errs++; log('PAGEERROR', String(e).slice(0, 200)); });
+await p.goto(PAGE + '?ch=e5c5', { waitUntil: 'load', timeout: 300000 });
+await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000 });
+await p.evaluate(() => document.getElementById('startBtn').click());
+await toPlay(p, 1500000);
+await p.waitForFunction(() => window.__enc.stage && window.__enc.stage.phase != null, null, { timeout: 900000, polling: 500 });
+await p.evaluate((ph) => window.__enc.stage.applyPhase(ph), PHASE);
+await p.waitForFunction(() => { const E = window.__enc; if (E.kit.eventActive && E.kit.eventActive()) E.kit.abortEvent(); return E.getState() === 'play'; }, null, { timeout: 600000, polling: 300 });
+await p.waitForTimeout(3000);
+log('film started', await p.evaluate((f) => window.__enc.kit.film(f, { layFirst: true }), FILM));
+await p.waitForFunction(() => window.__enc.getState() === 'cine' && window.__enc.cine.active(), null, { timeout: 120000, polling: 100 });
+for (const [i, t] of TS.entries()) {
+  const ok = await p.waitForFunction((t) => { const E = window.__enc; return E.getState() !== 'cine' || E.cine.t() >= t; }, t, { polling: 'raf', timeout: 300000 }).then(() => true, () => false);
+  const held = await p.evaluate((t) => { const E = window.__enc; if (E.getState() !== 'cine') return null; E.cine.seek(t); return E.cine.t(); }, t);
+  if (held == null || !ok) { log('the film ended before', t); break; }
+  await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+  const f = `${OUT}/${PHONE ? 'p' : 'd'}-${FILM}-${String(i + 1).padStart(2, '0')}-${t}.png`;
+  await p.screenshot({ path: f, timeout: 240000 }); log('shot', t, f.split('/').pop());
+  await p.evaluate(() => window.__enc.cine.resume());
+}
+log('errors', errs);
+await Promise.race([b.close(), new Promise(r => setTimeout(r, 15000))]);
+process.exit(errs ? 1 : 0);

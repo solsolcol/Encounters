@@ -27,6 +27,16 @@ await p.waitForFunction(() => window.__enc.stage && window.__enc.stage.phase != 
 await p.evaluate(() => window.__enc.stage.applyPhase('hers:n'));
 await p.waitForTimeout(5000);
 await p.addStyleTag({ content: '#hud,#caption,#objective,#reticle,#hotMarks,#aimDot,.soundBtn,#menuBtn,#bagBtn,#eyeBtn{visibility:hidden !important}' }).catch(() => {});
+/* (CHAIRW=<k> [CHAIRAX=x|z]: the room's armchair drawn k times as wide on its own axis, to try a wider chair before it is
+   built: her takes' knees spread wider than this chair's arms) */
+/* (CHAIRS='sx,sy,sz,dz': the armchair's model scaled on its own three axes and moved dz on its own depth axis, the way
+   b_world.js lays it: lower, shallower, its back's front kept where it was) */
+if (process.env.CHAIRS) await p.evaluate(({ ROOM, v }) => { const E = window.__enc, o = E.scene.getObjectByName(ROOM + 'Chair');
+  if (!o) return 'no chair'; let m = null; o.traverse(q => { if (!m && q.isMesh) m = q; });
+  const t = o.children[0] || o; t.scale.x *= v[0]; t.scale.y *= v[1]; t.scale.z *= v[2]; t.position.z += v[3]; o.updateMatrixWorld(true); return [t.name || t.type, t.scale.toArray(), t.position.toArray()]; },
+  { ROOM, v: process.env.CHAIRS.split(',').map(Number) }).then(r => console.log('chair reshaped', JSON.stringify(r)));
+if (process.env.CHAIRW) await p.evaluate(({ ROOM, k, ax }) => { const E = window.__enc, o = E.scene.getObjectByName(ROOM + 'Chair');
+  if (!o) return 'no chair'; o.scale[ax] *= k; o.updateMatrixWorld(true); return o.scale.toArray(); }, { ROOM, k: +process.env.CHAIRW, ax: process.env.CHAIRAX || 'x' }).then(r => console.log('chair scaled', JSON.stringify(r)));
 /* her posed at an offset, held there every frame (the play's own frame would put her back) */
 const POSE = async (dy, df) => p.evaluate(({ ROOM, TAKE, TT, dy, df }) => { const S = window.__enc.stage, D = S.dbg, P = D.cast.cheryl, R = D.rooms[ROOM];
   const C = R.chairAt, ry = R.chairRy, x = C[0] + Math.sin(ry) * df, z = C[2] + Math.cos(ry) * df;
@@ -73,6 +83,55 @@ if (process.env.LENSES) {
       E.yaw.position.set(H.e[0], H.e[1], H.e[2]); E.yaw.rotation.y = H.ry; E.pitch.rotation.x = H.px; cam.fov = H.fov; cam.updateProjectionMatrix();
       if (++k >= 8) r(); else requestAnimationFrame(f); }; requestAnimationFrame(f); }));
     await p.screenshot({ path: `${OUT}/lens-${l.n}.png`, timeout: 240000 }); log('shot', l.n);
+  }
+  log('errors', errs.length); await b.close(); process.exit(0);
+}
+/* (SOLVE=1: SEATED BY CONTACT, NOT BY "NO CROSSING": a take placed where nothing crosses can be floating in front of
+   the chair (18 Dec 2026: every zero-crossing place found by the sweeps held her 20 to 30 cm out from its back, leaning on
+   air). So the chair is read where she must touch it, by rays at its own mesh: its cushion's top (down at its middle) and
+   its back's front (backward from there, a quarter metre over the cushion); her body is read where it must touch: her
+   bottom (the lowest point of her skin within 18 cm of her hips, sideways) and her back (her rearmost point between her
+   hips and 45 cm over them). She is lifted until her bottom is on the cushion and moved until her back is on the chair's
+   back; then the crossings, her lowest point against the floor, and pictures from beside and in front) */
+if (process.env.SOLVE) {
+  const sol = await p.evaluate(({ ROOM, TAKE, TT }) => { const S = window.__enc.stage, D = S.dbg, T = D.THREE, P = D.cast.cheryl, R = D.rooms[ROOM], C = R.chairAt, ry = R.chairRy;
+    const fx = Math.sin(ry), fz = Math.cos(ry), ch = window.__enc.scene.getObjectByName(ROOM + 'Chair');
+    if (!ch) return { err: 'no chair' };
+    ch.updateMatrixWorld(true);
+    const rc = new T.Raycaster(); const hit = (o, d) => { rc.set(new T.Vector3(...o), new T.Vector3(...d).normalize()); rc.far = 3; const h = rc.intersectObject(ch, true); return h.length ? h[0].point : null; };
+    const top = hit([C[0], 2.0, C[2]], [0, -1, 0]); if (!top) return { err: 'no cushion under the middle' };
+    const back = hit([C[0], top.y + 0.25, C[2]], [-fx, 0, -fz]);
+    const backF = back ? (back.x - C[0]) * fx + (back.z - C[2]) * fz : null;
+    /* her, at no offset */
+    P.hidden = false; P.group.position.set(C[0], 0, C[2]); P.group.rotation.y = ry; P.group.visible = true; D.fn.pose(P, TAKE, TT, true); P.group.updateMatrixWorld(true);
+    const hips = new T.Vector3(); let hb = null; P.group.traverse(o => { if (!hb && o.isBone && /hips/i.test(o.name)) hb = o; }); if (!hb) return { err: 'no hips bone' };
+    hb.getWorldPosition(hips);
+    let bottom = 9, rear = 9; const v = new T.Vector3(), hipF = (hips.x - C[0]) * fx + (hips.z - C[2]) * fz;
+    P.group.traverse(m => { if (!m.isSkinnedMesh || !m.visible) return; m.skeleton.update(); const n = m.geometry.attributes.position.count;
+      for (let i = 0; i < n; i += 2) { m.getVertexPosition(i, v); m.localToWorld(v);
+        const dx = v.x - hips.x, dz = v.z - hips.z, side = Math.abs(dx * fz - dz * fx), fwd = (v.x - C[0]) * fx + (v.z - C[2]) * fz;
+        /* (her bottom: under her hips, within 18 cm of them sideways AND 15 cm along the way she faces: not her feet) */
+        if (side < 0.18 && Math.abs(fwd - hipF) < 0.15 && v.y < hips.y && v.y > hips.y - 0.3 && v.y < bottom) bottom = v.y;
+        if (v.y > hips.y && v.y < hips.y + 0.45 && side < 0.2 && fwd < rear) rear = fwd; } });
+    const dy = top.y - bottom, df = backF != null ? backF - rear : 0;
+    return { top: +top.y.toFixed(3), backF: backF != null ? +backF.toFixed(3) : null, hipsY: +hips.y.toFixed(3), bottom: +bottom.toFixed(3), rear: +rear.toFixed(3), dy: +dy.toFixed(3), df: +df.toFixed(3) }; },
+    { ROOM, TAKE, TT });
+  log('solved', JSON.stringify(sol));
+  if (sol.err) { await b.close(); process.exit(1); }
+  const at = await POSE(sol.dy, sol.df); await held(4);
+  const X = await p.evaluate(ANALYSE, [0.05, 1.6, 0.05, at.x, at.z]).catch(e => ({ pairs: [], err: String(e) }));
+  const chair = (X.pairs || []).filter(q => /person/.test(q.a.label + ' ' + q.b.label) && new RegExp(ROOM + 'Chair').test(q.a.label + ' ' + q.b.label));
+  const low = await p.evaluate(() => { const P = window.__enc.stage.dbg.cast.cheryl, V = P.group.position.constructor, v = new V(); let lo = 9;
+    P.group.updateMatrixWorld(true); P.group.traverse(m => { if (!m.isSkinnedMesh || !m.visible) return; m.skeleton.update(); const n = m.geometry.attributes.position.count;
+      for (let i = 0; i < n; i += 3) { m.getVertexPosition(i, v); m.localToWorld(v); if (v.y < lo) lo = v.y; } }); return +lo.toFixed(3); });
+  log('seated: chair crossings', chair.reduce((s, q) => s + q.hits, 0), 'deepest', JSON.stringify(chair.map(q => q.at)).slice(0, 200), 'her lowest point (the floor is 0)', low);
+  for (const [n, dx, dz, h] of [['side', 1.5, 0.1, 1.15], ['front', 0.25, 1.7, 1.3], ['above', 0.4, 0.6, 2.2]]) {
+    await p.evaluate(({ at, dx, dz, h }) => { const s = Math.sin(at.ry), c = Math.cos(at.ry);
+      const ex = at.x + s * dz + c * dx, ez = at.z + c * dz - s * dx, tx = at.x, ty = 0.6, tz = at.z;
+      window.__spotHold = { e: [ex, h, ez], ry: Math.atan2(-(tx - ex), -(tz - ez)), px: Math.atan2(ty - h, Math.hypot(tx - ex, tz - ez)) }; const cam = window.__enc.camera; cam.fov = 50; cam.updateProjectionMatrix(); }, { at, dx, dz, h });
+    await p.evaluate(() => new Promise(r => { let k = 0; const f = () => { const E = window.__enc, H = window.__spotHold; window.__seatHold && window.__seatHold(); E.yaw.position.set(H.e[0], H.e[1], H.e[2]); E.yaw.rotation.y = H.ry; E.pitch.rotation.x = H.px;
+      if (++k >= 8) r(); else requestAnimationFrame(f); }; requestAnimationFrame(f); }));
+    await p.screenshot({ path: `${OUT}/solved-${n}.png`, timeout: 240000 }); log('shot', n);
   }
   log('errors', errs.length); await b.close(); process.exit(0);
 }
