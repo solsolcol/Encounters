@@ -186,6 +186,9 @@ const EVS = {
   pick: `{ kind: 'pick', options: ['Answer her', 'Stay quiet'], quiet: 1, secs: 900 }`,
   quick: `{ kind: 'timed', ring: true, demo: 'quick', at: { sx: 0.5, sy: 0.42 }, word: 'Catch her', open: 0, close: 900 }`,
   still: `{ kind: 'hold', demo: 'still', ring: true, drift: 8, secs: 900, grace: 900 }`,
+  /* (v33.0: and DON'T MOVE as the night really opens it, its panel at the foot (`low`): the rule that stands it there is new
+     with episode 5 chapter 5's build 36, so it is in the net the day it is written) */
+  stillLow: `{ kind: 'hold', demo: 'still', ring: true, low: true, drift: 8, secs: 900, grace: 900 }`,
   breathhold: `{ kind: 'breath', demo: 'breathhold', breaths: [{ enough: 600, edge: 900, told: true }] }`,
   night: `{ kind: 'tap', demo: 'night', secs: 900 }`,
   /* (AS THE CHAPTERS REALLY OPEN THEM: the kinds above stand their dial in the middle of the page, this file's own

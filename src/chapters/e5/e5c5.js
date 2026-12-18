@@ -397,11 +397,22 @@
       pickPipes: '“Old building. Pipes, maybe.”',
       quickHer: 'Tap to catch her',
       quickHerKey: 'Press E to catch her',
-      quickMirror: 'Catch it',
+      quickMirror: 'Tap to catch it',
       quickMirrorKey: 'Press E to catch it',
-      quickDoor: 'Open the door for her',
+      quickDoor: 'Tap to open the door for her',
       quickDoorKey: 'Press E to open the door for her',
       stillWord: 'Don’t move',
+      stillTouch: 'Keep your finger on the screen. Don’t move it.', stillKey: 'Hold Space. Don’t move the mouse.',
+      changeWhy: 'Your instinct says get out.',
+      /* THE NIGHT, the card at the end of every ending (the plan's 9.6): what the night was, its rank, the best kept */
+      cardTitle: 'THE NIGHT', cardGo: 'CONTINUE',
+      cardBreath: 'Breaths let go in time: {n} of 6',
+      cardStill: 'DON’T MOVE: you held still', cardFlinch: 'DON’T MOVE: you moved {n} times', cardFlinch1: 'DON’T MOVE: you moved once',
+      cardQuick: 'Quick moments in time: {n} of {m}',
+      cardSeen: 'Seen with Spirit Vision: {n} of 3',
+      cardHer: 'Cheryl at the end: {s}', herStates: ['calm', 'shaken', 'frightened', 'gone home'],
+      cardBlack: 'You blacked out. It went on without you.',
+      cardRank: 'Your night: {r}', cardRankBest: 'Your night: {r}. Your best: {b}',
       breathWord: 'Let go when it stops',
       breathFirst: 'Hold while it bangs. Let go when it stops.',
       breathHold: 'Hold while it bangs.',
@@ -4553,31 +4564,33 @@
     /* (M6) THE CRACK: lines out from where it touched, each a little crooked, branching now and then, rings of short ones
        round the middle; drawn once, laid on the glass about the touch at a scale (small for a flinch, the whole glass when
        it falls) */
-    /* THE CRACK, drawn once as a map of the glass's own pieces (the first was white lines painted over the picture, and read
-       as lines, not glass: build 33's pictures). A spider's web from where it was struck, rays out and rings across them;
-       each piece of glass between the breaks tilts a little, so what it shows is moved and its light differs (R and G, 128 =
-       still), and the breaks are thin bright edges (B). Every ray ends inside the map, so a small crack never shows its
-       square. crackS 3 is a hand's width, 0.66 the whole glass. Read as numbers, so no colour space; its smaller copies
-       average the thin edges far off instead of letting them sparkle */
+    /* THE CRACK, drawn once as a map of the glass's own pieces. Painted lines read as lines, not glass, twice: white strokes
+       over the picture (build 33), then thin strokes in a picture that grew thick with the lens close (build 34: the fallen
+       mirror filled a phone's screen with ropes). So the map holds, for every point of the glass, its piece's tilt (R and G,
+       128 still: what that piece shows is moved, its light a little other) and HOW FAR IT IS FROM A BREAK (B, 16 of the
+       map's 1024 across its range): the glass draws each break a hairline in the SCREEN's own pixels, however near the lens
+       comes, dark with a glint where the light catches it. A spider's web from where it was struck, uneven: rays out, a few
+       rings only near the blow, every ray ending inside the map so a small crack never shows its square. crackS 3 is a
+       hand's width, 0.66 the whole glass. Read as numbers, so no colour space */
     const crackTex = (() => {
       const R = rng(55361), N = 1024, C = N / 2, TAU = Math.PI * 2;
       const [ca, xa] = wCanvas(N, N), [cb, xb] = wCanvas(N, N);
-      const nR = 15, rays = [];
+      const nR = 12, rays = [];
       for (let i = 0; i < nR; i++) {
-        const end = N * (0.4 + R() * 0.08), pts = []; let a = (i / nR) * TAU + (R() - 0.5) * 0.24;
-        for (let r = 0; r < end; r += 10 + R() * 8) { a += (R() - 0.5) * 0.07; pts.push([r, a]); }
-        pts.push([end, a]); rays.push({ pts, end, w: 1.3 + R() * 0.8 });
+        const end = N * (0.36 + R() * 0.12), pts = []; let a = (i / nR) * TAU + (R() - 0.5) * 0.4;
+        for (let r = 0; r < end; r += 9 + R() * 9) { a += (R() - 0.5) * 0.09; pts.push([r, a]); }
+        pts.push([end, a]); rays.push({ pts, end });
       }
       const angAt = (ray, r, wrap) => { const P = ray.pts; let a = P[P.length - 1][1];
         for (let j = 1; j < P.length; j++) if (P[j][0] >= r) { const u = (r - P[j - 1][0]) / ((P[j][0] - P[j - 1][0]) || 1); a = P[j - 1][1] + (P[j][1] - P[j - 1][1]) * u; break; }
         return a + (wrap ? TAU : 0); };
       const at = (r, a) => [C + Math.cos(a) * r, C + Math.sin(a) * r];
       xa.fillStyle = 'rgb(128,128,0)'; xa.fillRect(0, 0, N, N);
-      xb.fillStyle = '#000'; xb.fillRect(0, 0, N, N); xb.lineCap = 'round'; xb.lineJoin = 'round';
-      const RINGS = [0.028, 0.06, 0.11, 0.18, 0.27, 0.36];
+      xb.fillStyle = '#000'; xb.fillRect(0, 0, N, N); xb.lineCap = 'round'; xb.lineJoin = 'round'; xb.strokeStyle = '#fff'; xb.lineWidth = 1.6;
+      const RINGS = [[0.022, 1], [0.05, 0.75], [0.095, 0.5], [0.17, 0.25], [0.27, 0.15]];
       for (let i = 0; i < nR; i++) {
         const A = rays[i], B = rays[(i + 1) % nR], wrap = i === nR - 1, top = Math.min(A.end, B.end);
-        const radii = [0]; RINGS.forEach((q, j) => { const r = N * q * (0.88 + R() * 0.24); if (r < top - 14 && (j === 0 || R() < 0.72)) radii.push(r); });
+        const radii = [0]; for (const [q, pr] of RINGS) { const r = N * q * (0.85 + R() * 0.3); if (r < top - 14 && R() < pr) radii.push(r); }
         radii.push(top);
         for (let j = 0; j + 1 < radii.length; j++) {
           const r0 = radii[j], r1 = radii[j + 1], P = [];
@@ -4586,27 +4599,32 @@
           for (let m = 0; m <= 6; m++) P.push(at(r1, a1 + (b1 - a1) * m / 6));
           for (let r = r1; r > r0; r -= 8) P.push(at(r, angAt(B, r, wrap)));
           if (r0 > 0) { const a0 = angAt(A, r0), b0 = angAt(B, r0, wrap); for (let m = 6; m >= 0; m--) P.push(at(r0, a0 + (b0 - a0) * m / 6)); }
-          const mg = 1.0 - 0.55 * (r1 / (N * 0.48)), dx = (R() * 2 - 1) * mg, dy = (R() * 2 - 1) * mg;
-          xa.fillStyle = 'rgb(' + Math.round(128 + dx * 110) + ',' + Math.round(128 + dy * 110) + ',0)';
+          const mg = 1.0 - 0.5 * (r1 / (N * 0.48)), dx = (R() * 2 - 1) * mg, dy = (R() * 2 - 1) * mg;
+          xa.fillStyle = 'rgb(' + Math.round(128 + dx * 115) + ',' + Math.round(128 + dy * 115) + ',0)';
           xa.beginPath(); P.forEach((p, n) => n ? xa.lineTo(p[0], p[1]) : xa.moveTo(p[0], p[1])); xa.closePath(); xa.fill();
-          /* the ring's break across this piece, where there is one */
-          if (j + 1 < radii.length - 1) { xb.strokeStyle = 'rgba(255,255,255,' + (0.55 + R() * 0.35).toFixed(2) + ')'; xb.lineWidth = 0.8 + R() * 0.5;
-            xb.beginPath(); for (let m = 0; m <= 6; m++) { const q = at(r1 * (0.985 + R() * 0.03), a1 + (b1 - a1) * m / 6); m ? xb.lineTo(q[0], q[1]) : xb.moveTo(q[0], q[1]); } xb.stroke(); }
+          if (j + 1 < radii.length - 1) { xb.beginPath();
+            for (let m = 0; m <= 6; m++) { const q = at(r1 * (0.985 + R() * 0.03), a1 + (b1 - a1) * m / 6); m ? xb.lineTo(q[0], q[1]) : xb.moveTo(q[0], q[1]); } xb.stroke(); }
         }
       }
-      /* the rays, thinning as they run out, a few short branches off them */
-      for (const ray of rays) { const P = ray.pts;
-        for (let j = 1; j < P.length; j++) { const u = P[j][0] / ray.end, q0 = at(P[j - 1][0], P[j - 1][1]), q1 = at(P[j][0], P[j][1]);
-          xb.strokeStyle = 'rgba(255,255,255,' + (0.95 - 0.45 * u).toFixed(2) + ')'; xb.lineWidth = ray.w * (1 - 0.55 * u);
-          xb.beginPath(); xb.moveTo(q0[0], q0[1]); xb.lineTo(q1[0], q1[1]); xb.stroke();
-          if (R() < 0.08 && u > 0.2 && u < 0.85) { let a = P[j][1] + (R() < 0.5 ? -1 : 1) * (0.4 + R() * 0.5), q = q1;
-            xb.lineWidth = 0.7; xb.strokeStyle = 'rgba(255,255,255,0.5)'; xb.beginPath(); xb.moveTo(q[0], q[1]);
-            for (let m = 0; m < 4; m++) { a += (R() - 0.5) * 0.4; q = [q[0] + Math.cos(a) * 9, q[1] + Math.sin(a) * 9]; xb.lineTo(q[0], q[1]); } xb.stroke(); } } }
-      /* where it struck, the glass crushed white */
-      { const g = xb.createRadialGradient(C, C, 0, C, C, N * 0.016); g.addColorStop(0, 'rgba(255,255,255,0.95)'); g.addColorStop(1, 'rgba(255,255,255,0)');
-        xb.fillStyle = g; xb.beginPath(); xb.arc(C, C, N * 0.016, 0, TAU); xb.fill(); }
-      const ia = xa.getImageData(0, 0, N, N), ib = xb.getImageData(0, 0, N, N), d = ia.data, e = ib.data;
-      for (let n = 0; n < d.length; n += 4) { d[n + 2] = e[n]; d[n + 3] = 255; }
+      for (const ray of rays) { const P = ray.pts; xb.beginPath(); P.forEach((q, n) => { const p = at(q[0], q[1]); n ? xb.lineTo(p[0], p[1]) : xb.moveTo(p[0], p[1]); }); xb.stroke();
+        for (let j = 2; j < P.length - 2; j++) if (R() < 0.07) { let a = P[j][1] + (R() < 0.5 ? -1 : 1) * (0.4 + R() * 0.5), q = at(P[j][0], P[j][1]);
+          xb.beginPath(); xb.moveTo(q[0], q[1]); for (let m = 0; m < 4; m++) { a += (R() - 0.5) * 0.4; q = [q[0] + Math.cos(a) * 10, q[1] + Math.sin(a) * 10]; xb.lineTo(q[0], q[1]); } xb.stroke(); } }
+      /* where it struck: short breaks crowded round the blow (the glass crushed there), drawn as breaks, never a glow */
+      for (let i = 0; i < 26; i++) { const a = R() * TAU, r0 = N * 0.004 * R(), r1 = N * (0.01 + R() * 0.016); const p0 = at(r0, a), p1 = at(r1, a + (R() - 0.5) * 0.5);
+        xb.beginPath(); xb.moveTo(p0[0], p0[1]); xb.lineTo(p1[0], p1[1]); xb.stroke(); }
+      /* how far each point is from a break, in the map's own texels (a two-pass chamfer over the drawn breaks) */
+      const ia = xa.getImageData(0, 0, N, N), ib = xb.getImageData(0, 0, N, N), d = ia.data, e = ib.data, L = new Float32Array(N * N);
+      for (let i = 0; i < N * N; i++) L[i] = e[i * 4] > 110 ? 0 : 1e6;
+      const D2 = Math.SQRT2;
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const i = y * N + x; let v = L[i];
+        if (x > 0 && L[i - 1] + 1 < v) v = L[i - 1] + 1;
+        if (y > 0) { if (L[i - N] + 1 < v) v = L[i - N] + 1; if (x > 0 && L[i - N - 1] + D2 < v) v = L[i - N - 1] + D2; if (x < N - 1 && L[i - N + 1] + D2 < v) v = L[i - N + 1] + D2; }
+        L[i] = v; }
+      for (let y = N - 1; y >= 0; y--) for (let x = N - 1; x >= 0; x--) { const i = y * N + x; let v = L[i];
+        if (x < N - 1 && L[i + 1] + 1 < v) v = L[i + 1] + 1;
+        if (y < N - 1) { if (L[i + N] + 1 < v) v = L[i + N] + 1; if (x < N - 1 && L[i + N + 1] + D2 < v) v = L[i + N + 1] + D2; if (x > 0 && L[i + N - 1] + D2 < v) v = L[i + N - 1] + D2; }
+        L[i] = v; }
+      for (let i = 0; i < N * N; i++) { d[i * 4 + 2] = Math.min(255, Math.round(L[i] * 255 / 16)); d[i * 4 + 3] = 255; }
       xa.putImageData(ia, 0, 0);
       const t = tex(new THREE.CanvasTexture(ca)); t.colorSpace = THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.anisotropy = 4; return t; })();
     function mirrorLive(glass, gw = 0.86, gh = 1.02) {
@@ -4640,7 +4658,7 @@
           'float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);',
           '  return mix(mix(hs(i), hs(i + vec2(1.0, 0.0)), f.x), mix(hs(i + vec2(0.0, 1.0)), hs(i + vec2(1.0, 1.0)), f.x), f.y); }',
           'void main() {',
-          '  vec4 u = vUv; float ln = 0.0, lit = 1.0;',
+          '  vec4 u = vUv; float ln = 0.0, cs = 0.0, lit = 1.0;',
           '  if (ripple > 0.001) {',
           '    float m = smoothstep(-0.05, 0.3, (vLoc.x - 0.5) * side);',
           '    float w = sin(vLoc.y * 38.0 + rT * 9.0) * 0.6 + sin(vLoc.y * 21.0 - rT * 6.0 + vLoc.x * 9.0) * 0.4;',
@@ -4648,20 +4666,23 @@
           '  if (crack > 0.001) { vec2 cu = (vLoc - pc) * gs / gs.y * crackS + 0.5;',
           '    float inb = step(0.0, cu.x) * step(cu.x, 1.0) * step(0.0, cu.y) * step(cu.y, 1.0) * crack;',
           '    vec4 ck = texture2D(crackTex, cu);',
-          '    u.xy += (ck.rg - 0.5) * 0.045 * inb * u.w;',
-          '    lit = 1.0 + (ck.r - ck.g) * 0.5 * inb;',
-          '    ln = min(1.0, ck.b * 1.5) * inb; }',
+          '    u.xy += (ck.rg - 0.5) * 0.06 * inb * u.w;',
+          '    lit = 1.0 + (ck.r - ck.g) * 0.45 * inb;',
+          '    vec2 fw = fwidth(cu) * 1024.0;',
+          '    float px = ck.b * 16.0 / max(max(fw.x, fw.y), 0.0001);',
+          '    cs = (1.0 - smoothstep(0.7, 2.0, px)) * inb;',
+          '    ln = (1.0 - smoothstep(0.0, 0.9, px)) * (0.25 + 0.75 * vn(cu * 41.0)) * inb; }',
           '  vec3 b = texture2DProj(tDiffuse, u).rgb;',
           '  vec3 c = vec3(ov(b.r, tint.r), ov(b.g, tint.g), ov(b.b, tint.b)) * dim * lit;',
           '  if (press > 0.001) {',
           '    vec2 q = (vLoc - pc) * gs;',
           '    float n = vn(q * 9.0 + vec2(rT * 0.5, -rT * 0.35)) * 0.6 + vn(q * 23.0 - vec2(rT * 0.9, rT * 0.2)) * 0.4;',
           '    float r = 0.05 + press * 0.27, d = length(q) + (n - 0.5) * 0.09;',
-          '    float core = 1.0 - smoothstep(r * 0.45, r, d);',
+          '    float core = 1.0 - smoothstep(r * 0.6, r, d);',
           '    float rim = smoothstep(r * 0.62, r, d) * (1.0 - smoothstep(r, r * 1.3, d));',
           '    c = mix(c, vec3(0.012, 0.008, 0.008), core * min(1.0, press * 1.5));',
-          '    c += vec3(0.5, 0.04, 0.025) * rim * min(1.0, press * 1.3); }',
-          '  if (ln > 0.001) c = mix(c, vec3(0.86, 0.89, 0.92), ln * 0.8);',
+          '    c += vec3(0.3, 0.025, 0.015) * rim * min(1.0, press * 1.3); }',
+          '  if (cs > 0.001) { c *= 1.0 - cs * 0.5; c = mix(c, vec3(0.88, 0.9, 0.93), ln * 0.6); }',
           '  c *= 1.0 - crack * 0.12 * step(crackS, 1.2);',
           '  gl_FragColor = vec4(c, 1.0);',
           '  #include <tonemapping_fragment>',
@@ -8159,7 +8180,7 @@
     /* THE NIGHT'S RECORD of the exchange (the card at the end reads it: the plan's 9.6; CP6.3): clean answers of seven, held
        past the window, early, flinches, the mirror caught (true, false or null where there was no catch), A's door, a
        black-out, the instinct pressed. Kept past the film's end; put back by the chapter's reset (storyReset) */
-    const REC0 = () => ({ clean: 0, held: 0, early: 0, flinch: 0, mirror: null, door: null, black: false, changed: false });
+    const REC0 = () => ({ clean: 0, held: 0, early: 0, flinch: 0, mirror: null, door: null, black: false, changed: false, rank: null });
     const REC = REC0();
     function recReset() { Object.assign(REC, REC0()); }
     /* where the exchange's quick moments are marked: the mirror's hook on its struck side (his left as he faces it), and her
@@ -8503,6 +8524,9 @@
       /* (M6: the exchange's live sounds, played inside a breath or DON'T MOVE while the film's clock stands: the play's own
          sound, which plays nothing for a sound not yet made) */
       sfx: sfx55,
+      /* (whether the chapter was ever finished: the endings carry the night's game, so they cannot be skipped until it has
+         been, as episode 3 chapter 5's films (the 41st seam's own rule)) */
+      sealed: () => !!(ctx.sealedBefore && ctx.sealedBefore('e5c5')),
       /* (a probe's handle on the script as the chapter holds it) */
       script: { SECS, LINES, SAID, VOICED },
       films: FILMSAPI,
@@ -8583,6 +8607,7 @@
   }
   function exchange(k, c, api, T, L) {
     const { rawK } = api, K = api.kit, S = api.stage, EX = S.films.ex, REC = S.films.rec, D = DATA.words;
+    const first = !(S.sealed && S.sealed());
     /* (every moment at a time the clock really has: a time that is not a number is said on the console and left out, never
        run at the film's first frame, which is what an unnamed moment did on its first build) */
     const ok = (t, what) => { if (Number.isFinite(t)) return true; console.warn('e5c5: the exchange has no time for ' + what); return false; };
@@ -8603,6 +8628,8 @@
     const ANS = [1, 2, 3, 4, 6, 7].map(i => T['a' + i]).filter(Number.isFinite);
     const sm = (u) => { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u); };
     const voiceAt = (t) => { for (const a of ANS) if (t >= a && t < a + EXCH.ans) return Math.sin(Math.PI * (t - a) / EXCH.ans); return 0; };
+    /* (the shape sinks back in 0.7 s, inside the 0.8 s before the next moment: a breath stands the film's clock, and a shape
+       still half out as it opened stood there all through the answer, build 34) */
     const pressAt = (t) => {
       const DM = T.dm, DM2 = T.dm2, d1 = EXCH.dm, d2 = EXCH.dm2;
       if (!(t >= DM)) return 0;
@@ -8610,17 +8637,20 @@
         if (t < DM + 2.4) return 0.6 * sm((t - DM) / 2.4);
         if (t < DM2) return 0;
         if (t < DM2 + d2) { const f = EX.flinch2At; return f != null && t >= f ? Math.max(0.3, 1 - (t - f) * 0.6) : 0.9 * sm((t - DM2) / d2); }
-        return Math.max(0, 0.9 * (1 - (t - DM2 - d2) / 1.2));
+        return Math.max(0, 0.9 * (1 - (t - DM2 - d2) / 0.7));
       }
       const f1 = EX.flinch1At, f2 = EX.flinch2At;
       if (t < DM + d1) return f1 != null && t >= f1 ? Math.max(0.35, 1 - (t - f1) * 0.6) : 0.92 * sm((t - DM) / d1);
-      if (t < DM2) return f1 != null ? 0.35 : Math.max(0, 0.92 * (1 - (t - DM - d1) / 1.2));
+      if (t < DM2) return f1 != null ? 0.35 : Math.max(0, 0.92 * (1 - (t - DM - d1) / 0.7));
       if (f1 == null) return 0;
       if (t < DM2 + d2) return f2 != null && t >= f2 ? Math.max(0.3, 1 - (t - f2) * 0.6) : 0.35 + 0.57 * sm((t - DM2) / d2);
-      return Math.max(0, 0.92 * (1 - (t - DM2 - d2) / 1.2));
+      return Math.max(0, 0.92 * (1 - (t - DM2 - d2) / 0.7));
     };
     tr(T.link, T.end, (kk, t) => {
       EX.lastT = t;
+      /* (no Skip while a moment of it is up: its panel stands at the foot, where the button is, and a skip there would throw
+         the moment away; none at all the first time through) */
+      c.noSkip = first || !!(K && K.eventActive && K.eventActive());
       if (t >= T.lobby) { if (EX.on) { EX.on = false; EX.shake = 0; EX.ripple = 0; EX.press = 0; if (K && K.edge) K.edge(null); } return; }
       EX.on = true;
       /* the white at the edges of his sight: there through the whole exchange, brighter as the voice in his mouth answers,
@@ -8687,8 +8717,9 @@
       });
       waitAt(at, o, () => { EX.breath = false; EX.shake = 0; EX.ripple = 0; });
     }
-    /* DON'T MOVE AT THE FIFTH (C: she breaks it, the catch at once, and the second always comes) */
-    const dmOpts = (secs) => ({ kind: 'hold', ring: true, secs, grace: 1.8, drift: fine ? 6 : 8, lookTol: 0.06, prompt: D.stillWord, label: D.stillWord, low: true });
+    /* DON'T MOVE AT THE FIFTH (C: she breaks it, the catch at once, and the second always comes). (2.5 s to put a finger
+       down: the second comes with no warning after the first, and 1.8 was a scramble) */
+    const dmOpts = (secs) => ({ kind: 'hold', ring: true, secs, grace: 2.5, drift: fine ? 6 : 8, lookTol: 0.06, prompt: fine ? D.stillKey : D.stillTouch, label: D.stillWord, low: true });
     step(T.dm, () => { if (K && K.pulse) K.pulse({ bpm: 118, erratic: 0.25, secs: 1.2 }); if (K && K.chill) K.chill(0.4, { secs: 1.5, cine: true }); EX.pc = [0.44, 0.6]; });
     if (k !== 'C') {
       step(T.dm, () => { if (c.skipped || EX.black || !K || !K.event) return;
@@ -8719,15 +8750,53 @@
     }
     /* THE INSTINCT: CHANGE THE ROOM, pressed (never a timer: it waits as long as it must, and gives itself after 45 s
        so nothing locks) */
-    waitAt(T.change, { kind: 'tap', button: D.changeRoom, prompt: '', secs: 45, low: true }, (r) => { REC.changed = !!(r && r.ok); });
+    waitAt(T.change, { kind: 'tap', button: D.changeRoom, prompt: D.changeWhy, secs: 45, low: true }, (r) => { REC.changed = !!(r && r.ok); });
     step(T.lobby, () => { if (K && K.pulse) K.pulse(null); if (K && K.chill) K.chill(0, { secs: 0.3 }); });
+  }
+  /* CHERYL AT THE END (the plan's 9.6: never a number on the screen; read by the card and the endings): from the answer
+     first (A calm, B shaken, C frightened, D gone home: she leaves in the morning), then a step worse for each thing she
+     went through: he said "Hello?" to the wall in front of her (H), she fell (X), he blacked out in front of her; never
+     "gone home" but in D, whose own story has her go */
+  function herState(k, L, REC) {
+    if (k === 'D') return 3;
+    return Math.min(2, { A: 0, B: 1, C: 2 }[k] + (L.has('H') ? 1 : 0) + (L.has('X') ? 1 : 0) + (REC && REC.black ? 1 : 0));
+  }
+  /* THE NIGHT, THE CARD (the plan's 9.6; CP6.3): opened over the ending's last picture, before its black (the film waits on
+     it): the breaths let go in time, DON'T MOVE, the quick moments (catching her, the mirror, A's door), the glimpses, how
+     Cheryl is, and a rank: S every one right, A one wrong, B finished, C blacked out; the best kept on this device (a browser
+     that keeps nothing shows none). A card, the briefing-only kind (`guard`), its button CONTINUE */
+  const BEST55 = 'mz.e5c5.nightBest';
+  function nightCard(k, api, T, L) {
+    const S = api.stage, REC = S.films.rec, W = DATA.words;
+    const o = { kind: 'guard', label: W.cardTitle, demo: 'night', brief: '', briefButton: W.cardGo };
+    api.step(T.black, () => {
+      const quick = [!L.has('X')].concat(REC.mirror == null ? [] : [REC.mirror], REC.door == null ? [] : [REC.door]);
+      const inTime = quick.filter(Boolean).length, wrong = (6 - REC.clean) + REC.flinch + (quick.length - inTime);   // (six breaths: the fifth answer is DON'T MOVE)
+      const rank = REC.black ? 'C' : wrong === 0 ? 'S' : wrong === 1 ? 'A' : 'B', ord = { S: 0, A: 1, B: 2, C: 3 };
+      let old = null; try { old = localStorage.getItem(BEST55); } catch (e) { old = null; }
+      if (old && !(old in ord)) old = null;
+      if (!old || ord[rank] < ord[old]) { try { localStorage.setItem(BEST55, rank); } catch (e) { /* kept nowhere: shown none */ } }
+      const best = old && ord[old] < ord[rank] ? old : null;
+      const rows = [W.cardBreath.replace('{n}', String(REC.clean)),
+        REC.flinch === 0 ? W.cardStill : REC.flinch === 1 ? W.cardFlinch1 : W.cardFlinch.replace('{n}', String(REC.flinch)),
+        W.cardQuick.replace('{n}', String(inTime)).replace('{m}', String(quick.length)),
+        W.cardSeen.replace('{n}', String(['1', '2', '3'].filter(c => L.has(c)).length)),
+        W.cardHer.replace('{s}', W.herStates[herState(k, L, REC)])];
+      if (REC.black) rows.push(W.cardBlack);
+      rows.push(best ? W.cardRankBest.replace('{r}', rank).replace('{b}', best) : W.cardRank.replace('{r}', rank));
+      o.brief = rows.join('\n'); REC.rank = rank;
+    });
+    api.eventWait(T.black, o, () => {});
   }
   function endRun(k, c, s, api) {
     const { tr, step, fade, rawK } = api, L0 = ledgerOf(api), T = endClock(k, L0); let F = null;
+    /* (the night's game is in every ending: unskippable until the chapter has been finished once) */
+    c.noSkip = !(api.stage.sealed && api.stage.sealed());
     step(0, () => { F = api.stage.films.end(k, T); F.begin(api, s); });
     /* (the exchange first: its one track writes what the frame then draws, in the same frame) */
     exchange(k, c, api, T, L0);
     tr(0, T.end, (kk, t) => { if (F) F.frame(t); }, rawK);
+    nightCard(k, api, T, L0);
     fade(0, 0.6, 1, 0);
     fade(T.black, T.end - 0.2, 0, 1);
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); if (F) F.end(); });

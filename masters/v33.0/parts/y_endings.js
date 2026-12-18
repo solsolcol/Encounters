@@ -70,6 +70,7 @@
   }
   function exchange(k, c, api, T, L) {
     const { rawK } = api, K = api.kit, S = api.stage, EX = S.films.ex, REC = S.films.rec, D = DATA.words;
+    const first = !(S.sealed && S.sealed());
     /* (every moment at a time the clock really has: a time that is not a number is said on the console and left out, never
        run at the film's first frame, which is what an unnamed moment did on its first build) */
     const ok = (t, what) => { if (Number.isFinite(t)) return true; console.warn('e5c5: the exchange has no time for ' + what); return false; };
@@ -90,6 +91,8 @@
     const ANS = [1, 2, 3, 4, 6, 7].map(i => T['a' + i]).filter(Number.isFinite);
     const sm = (u) => { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u); };
     const voiceAt = (t) => { for (const a of ANS) if (t >= a && t < a + EXCH.ans) return Math.sin(Math.PI * (t - a) / EXCH.ans); return 0; };
+    /* (the shape sinks back in 0.7 s, inside the 0.8 s before the next moment: a breath stands the film's clock, and a shape
+       still half out as it opened stood there all through the answer, build 34) */
     const pressAt = (t) => {
       const DM = T.dm, DM2 = T.dm2, d1 = EXCH.dm, d2 = EXCH.dm2;
       if (!(t >= DM)) return 0;
@@ -97,17 +100,20 @@
         if (t < DM + 2.4) return 0.6 * sm((t - DM) / 2.4);
         if (t < DM2) return 0;
         if (t < DM2 + d2) { const f = EX.flinch2At; return f != null && t >= f ? Math.max(0.3, 1 - (t - f) * 0.6) : 0.9 * sm((t - DM2) / d2); }
-        return Math.max(0, 0.9 * (1 - (t - DM2 - d2) / 1.2));
+        return Math.max(0, 0.9 * (1 - (t - DM2 - d2) / 0.7));
       }
       const f1 = EX.flinch1At, f2 = EX.flinch2At;
       if (t < DM + d1) return f1 != null && t >= f1 ? Math.max(0.35, 1 - (t - f1) * 0.6) : 0.92 * sm((t - DM) / d1);
-      if (t < DM2) return f1 != null ? 0.35 : Math.max(0, 0.92 * (1 - (t - DM - d1) / 1.2));
+      if (t < DM2) return f1 != null ? 0.35 : Math.max(0, 0.92 * (1 - (t - DM - d1) / 0.7));
       if (f1 == null) return 0;
       if (t < DM2 + d2) return f2 != null && t >= f2 ? Math.max(0.3, 1 - (t - f2) * 0.6) : 0.35 + 0.57 * sm((t - DM2) / d2);
-      return Math.max(0, 0.92 * (1 - (t - DM2 - d2) / 1.2));
+      return Math.max(0, 0.92 * (1 - (t - DM2 - d2) / 0.7));
     };
     tr(T.link, T.end, (kk, t) => {
       EX.lastT = t;
+      /* (no Skip while a moment of it is up: its panel stands at the foot, where the button is, and a skip there would throw
+         the moment away; none at all the first time through) */
+      c.noSkip = first || !!(K && K.eventActive && K.eventActive());
       if (t >= T.lobby) { if (EX.on) { EX.on = false; EX.shake = 0; EX.ripple = 0; EX.press = 0; if (K && K.edge) K.edge(null); } return; }
       EX.on = true;
       /* the white at the edges of his sight: there through the whole exchange, brighter as the voice in his mouth answers,
@@ -174,8 +180,9 @@
       });
       waitAt(at, o, () => { EX.breath = false; EX.shake = 0; EX.ripple = 0; });
     }
-    /* DON'T MOVE AT THE FIFTH (C: she breaks it, the catch at once, and the second always comes) */
-    const dmOpts = (secs) => ({ kind: 'hold', ring: true, secs, grace: 1.8, drift: fine ? 6 : 8, lookTol: 0.06, prompt: D.stillWord, label: D.stillWord, low: true });
+    /* DON'T MOVE AT THE FIFTH (C: she breaks it, the catch at once, and the second always comes). (2.5 s to put a finger
+       down: the second comes with no warning after the first, and 1.8 was a scramble) */
+    const dmOpts = (secs) => ({ kind: 'hold', ring: true, secs, grace: 2.5, drift: fine ? 6 : 8, lookTol: 0.06, prompt: fine ? D.stillKey : D.stillTouch, label: D.stillWord, low: true });
     step(T.dm, () => { if (K && K.pulse) K.pulse({ bpm: 118, erratic: 0.25, secs: 1.2 }); if (K && K.chill) K.chill(0.4, { secs: 1.5, cine: true }); EX.pc = [0.44, 0.6]; });
     if (k !== 'C') {
       step(T.dm, () => { if (c.skipped || EX.black || !K || !K.event) return;
@@ -206,15 +213,53 @@
     }
     /* THE INSTINCT: CHANGE THE ROOM, pressed (never a timer: it waits as long as it must, and gives itself after 45 s
        so nothing locks) */
-    waitAt(T.change, { kind: 'tap', button: D.changeRoom, prompt: '', secs: 45, low: true }, (r) => { REC.changed = !!(r && r.ok); });
+    waitAt(T.change, { kind: 'tap', button: D.changeRoom, prompt: D.changeWhy, secs: 45, low: true }, (r) => { REC.changed = !!(r && r.ok); });
     step(T.lobby, () => { if (K && K.pulse) K.pulse(null); if (K && K.chill) K.chill(0, { secs: 0.3 }); });
+  }
+  /* CHERYL AT THE END (the plan's 9.6: never a number on the screen; read by the card and the endings): from the answer
+     first (A calm, B shaken, C frightened, D gone home: she leaves in the morning), then a step worse for each thing she
+     went through: he said "Hello?" to the wall in front of her (H), she fell (X), he blacked out in front of her; never
+     "gone home" but in D, whose own story has her go */
+  function herState(k, L, REC) {
+    if (k === 'D') return 3;
+    return Math.min(2, { A: 0, B: 1, C: 2 }[k] + (L.has('H') ? 1 : 0) + (L.has('X') ? 1 : 0) + (REC && REC.black ? 1 : 0));
+  }
+  /* THE NIGHT, THE CARD (the plan's 9.6; CP6.3): opened over the ending's last picture, before its black (the film waits on
+     it): the breaths let go in time, DON'T MOVE, the quick moments (catching her, the mirror, A's door), the glimpses, how
+     Cheryl is, and a rank: S every one right, A one wrong, B finished, C blacked out; the best kept on this device (a browser
+     that keeps nothing shows none). A card, the briefing-only kind (`guard`), its button CONTINUE */
+  const BEST55 = 'mz.e5c5.nightBest';
+  function nightCard(k, api, T, L) {
+    const S = api.stage, REC = S.films.rec, W = DATA.words;
+    const o = { kind: 'guard', label: W.cardTitle, demo: 'night', brief: '', briefButton: W.cardGo };
+    api.step(T.black, () => {
+      const quick = [!L.has('X')].concat(REC.mirror == null ? [] : [REC.mirror], REC.door == null ? [] : [REC.door]);
+      const inTime = quick.filter(Boolean).length, wrong = (6 - REC.clean) + REC.flinch + (quick.length - inTime);   // (six breaths: the fifth answer is DON'T MOVE)
+      const rank = REC.black ? 'C' : wrong === 0 ? 'S' : wrong === 1 ? 'A' : 'B', ord = { S: 0, A: 1, B: 2, C: 3 };
+      let old = null; try { old = localStorage.getItem(BEST55); } catch (e) { old = null; }
+      if (old && !(old in ord)) old = null;
+      if (!old || ord[rank] < ord[old]) { try { localStorage.setItem(BEST55, rank); } catch (e) { /* kept nowhere: shown none */ } }
+      const best = old && ord[old] < ord[rank] ? old : null;
+      const rows = [W.cardBreath.replace('{n}', String(REC.clean)),
+        REC.flinch === 0 ? W.cardStill : REC.flinch === 1 ? W.cardFlinch1 : W.cardFlinch.replace('{n}', String(REC.flinch)),
+        W.cardQuick.replace('{n}', String(inTime)).replace('{m}', String(quick.length)),
+        W.cardSeen.replace('{n}', String(['1', '2', '3'].filter(c => L.has(c)).length)),
+        W.cardHer.replace('{s}', W.herStates[herState(k, L, REC)])];
+      if (REC.black) rows.push(W.cardBlack);
+      rows.push(best ? W.cardRankBest.replace('{r}', rank).replace('{b}', best) : W.cardRank.replace('{r}', rank));
+      o.brief = rows.join('\n'); REC.rank = rank;
+    });
+    api.eventWait(T.black, o, () => {});
   }
   function endRun(k, c, s, api) {
     const { tr, step, fade, rawK } = api, L0 = ledgerOf(api), T = endClock(k, L0); let F = null;
+    /* (the night's game is in every ending: unskippable until the chapter has been finished once) */
+    c.noSkip = !(api.stage.sealed && api.stage.sealed());
     step(0, () => { F = api.stage.films.end(k, T); F.begin(api, s); });
     /* (the exchange first: its one track writes what the frame then draws, in the same frame) */
     exchange(k, c, api, T, L0);
     tr(0, T.end, (kk, t) => { if (F) F.frame(t); }, rawK);
+    nightCard(k, api, T, L0);
     fade(0, 0.6, 1, 0);
     fade(T.black, T.end - 0.2, 0, 1);
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); if (F) F.end(); });

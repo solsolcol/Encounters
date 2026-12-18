@@ -1489,31 +1489,33 @@
     /* (M6) THE CRACK: lines out from where it touched, each a little crooked, branching now and then, rings of short ones
        round the middle; drawn once, laid on the glass about the touch at a scale (small for a flinch, the whole glass when
        it falls) */
-    /* THE CRACK, drawn once as a map of the glass's own pieces (the first was white lines painted over the picture, and read
-       as lines, not glass: build 33's pictures). A spider's web from where it was struck, rays out and rings across them;
-       each piece of glass between the breaks tilts a little, so what it shows is moved and its light differs (R and G, 128 =
-       still), and the breaks are thin bright edges (B). Every ray ends inside the map, so a small crack never shows its
-       square. crackS 3 is a hand's width, 0.66 the whole glass. Read as numbers, so no colour space; its smaller copies
-       average the thin edges far off instead of letting them sparkle */
+    /* THE CRACK, drawn once as a map of the glass's own pieces. Painted lines read as lines, not glass, twice: white strokes
+       over the picture (build 33), then thin strokes in a picture that grew thick with the lens close (build 34: the fallen
+       mirror filled a phone's screen with ropes). So the map holds, for every point of the glass, its piece's tilt (R and G,
+       128 still: what that piece shows is moved, its light a little other) and HOW FAR IT IS FROM A BREAK (B, 16 of the
+       map's 1024 across its range): the glass draws each break a hairline in the SCREEN's own pixels, however near the lens
+       comes, dark with a glint where the light catches it. A spider's web from where it was struck, uneven: rays out, a few
+       rings only near the blow, every ray ending inside the map so a small crack never shows its square. crackS 3 is a
+       hand's width, 0.66 the whole glass. Read as numbers, so no colour space */
     const crackTex = (() => {
       const R = rng(55361), N = 1024, C = N / 2, TAU = Math.PI * 2;
       const [ca, xa] = wCanvas(N, N), [cb, xb] = wCanvas(N, N);
-      const nR = 15, rays = [];
+      const nR = 12, rays = [];
       for (let i = 0; i < nR; i++) {
-        const end = N * (0.4 + R() * 0.08), pts = []; let a = (i / nR) * TAU + (R() - 0.5) * 0.24;
-        for (let r = 0; r < end; r += 10 + R() * 8) { a += (R() - 0.5) * 0.07; pts.push([r, a]); }
-        pts.push([end, a]); rays.push({ pts, end, w: 1.3 + R() * 0.8 });
+        const end = N * (0.36 + R() * 0.12), pts = []; let a = (i / nR) * TAU + (R() - 0.5) * 0.4;
+        for (let r = 0; r < end; r += 9 + R() * 9) { a += (R() - 0.5) * 0.09; pts.push([r, a]); }
+        pts.push([end, a]); rays.push({ pts, end });
       }
       const angAt = (ray, r, wrap) => { const P = ray.pts; let a = P[P.length - 1][1];
         for (let j = 1; j < P.length; j++) if (P[j][0] >= r) { const u = (r - P[j - 1][0]) / ((P[j][0] - P[j - 1][0]) || 1); a = P[j - 1][1] + (P[j][1] - P[j - 1][1]) * u; break; }
         return a + (wrap ? TAU : 0); };
       const at = (r, a) => [C + Math.cos(a) * r, C + Math.sin(a) * r];
       xa.fillStyle = 'rgb(128,128,0)'; xa.fillRect(0, 0, N, N);
-      xb.fillStyle = '#000'; xb.fillRect(0, 0, N, N); xb.lineCap = 'round'; xb.lineJoin = 'round';
-      const RINGS = [0.028, 0.06, 0.11, 0.18, 0.27, 0.36];
+      xb.fillStyle = '#000'; xb.fillRect(0, 0, N, N); xb.lineCap = 'round'; xb.lineJoin = 'round'; xb.strokeStyle = '#fff'; xb.lineWidth = 1.6;
+      const RINGS = [[0.022, 1], [0.05, 0.75], [0.095, 0.5], [0.17, 0.25], [0.27, 0.15]];
       for (let i = 0; i < nR; i++) {
         const A = rays[i], B = rays[(i + 1) % nR], wrap = i === nR - 1, top = Math.min(A.end, B.end);
-        const radii = [0]; RINGS.forEach((q, j) => { const r = N * q * (0.88 + R() * 0.24); if (r < top - 14 && (j === 0 || R() < 0.72)) radii.push(r); });
+        const radii = [0]; for (const [q, pr] of RINGS) { const r = N * q * (0.85 + R() * 0.3); if (r < top - 14 && R() < pr) radii.push(r); }
         radii.push(top);
         for (let j = 0; j + 1 < radii.length; j++) {
           const r0 = radii[j], r1 = radii[j + 1], P = [];
@@ -1522,27 +1524,32 @@
           for (let m = 0; m <= 6; m++) P.push(at(r1, a1 + (b1 - a1) * m / 6));
           for (let r = r1; r > r0; r -= 8) P.push(at(r, angAt(B, r, wrap)));
           if (r0 > 0) { const a0 = angAt(A, r0), b0 = angAt(B, r0, wrap); for (let m = 6; m >= 0; m--) P.push(at(r0, a0 + (b0 - a0) * m / 6)); }
-          const mg = 1.0 - 0.55 * (r1 / (N * 0.48)), dx = (R() * 2 - 1) * mg, dy = (R() * 2 - 1) * mg;
-          xa.fillStyle = 'rgb(' + Math.round(128 + dx * 110) + ',' + Math.round(128 + dy * 110) + ',0)';
+          const mg = 1.0 - 0.5 * (r1 / (N * 0.48)), dx = (R() * 2 - 1) * mg, dy = (R() * 2 - 1) * mg;
+          xa.fillStyle = 'rgb(' + Math.round(128 + dx * 115) + ',' + Math.round(128 + dy * 115) + ',0)';
           xa.beginPath(); P.forEach((p, n) => n ? xa.lineTo(p[0], p[1]) : xa.moveTo(p[0], p[1])); xa.closePath(); xa.fill();
-          /* the ring's break across this piece, where there is one */
-          if (j + 1 < radii.length - 1) { xb.strokeStyle = 'rgba(255,255,255,' + (0.55 + R() * 0.35).toFixed(2) + ')'; xb.lineWidth = 0.8 + R() * 0.5;
-            xb.beginPath(); for (let m = 0; m <= 6; m++) { const q = at(r1 * (0.985 + R() * 0.03), a1 + (b1 - a1) * m / 6); m ? xb.lineTo(q[0], q[1]) : xb.moveTo(q[0], q[1]); } xb.stroke(); }
+          if (j + 1 < radii.length - 1) { xb.beginPath();
+            for (let m = 0; m <= 6; m++) { const q = at(r1 * (0.985 + R() * 0.03), a1 + (b1 - a1) * m / 6); m ? xb.lineTo(q[0], q[1]) : xb.moveTo(q[0], q[1]); } xb.stroke(); }
         }
       }
-      /* the rays, thinning as they run out, a few short branches off them */
-      for (const ray of rays) { const P = ray.pts;
-        for (let j = 1; j < P.length; j++) { const u = P[j][0] / ray.end, q0 = at(P[j - 1][0], P[j - 1][1]), q1 = at(P[j][0], P[j][1]);
-          xb.strokeStyle = 'rgba(255,255,255,' + (0.95 - 0.45 * u).toFixed(2) + ')'; xb.lineWidth = ray.w * (1 - 0.55 * u);
-          xb.beginPath(); xb.moveTo(q0[0], q0[1]); xb.lineTo(q1[0], q1[1]); xb.stroke();
-          if (R() < 0.08 && u > 0.2 && u < 0.85) { let a = P[j][1] + (R() < 0.5 ? -1 : 1) * (0.4 + R() * 0.5), q = q1;
-            xb.lineWidth = 0.7; xb.strokeStyle = 'rgba(255,255,255,0.5)'; xb.beginPath(); xb.moveTo(q[0], q[1]);
-            for (let m = 0; m < 4; m++) { a += (R() - 0.5) * 0.4; q = [q[0] + Math.cos(a) * 9, q[1] + Math.sin(a) * 9]; xb.lineTo(q[0], q[1]); } xb.stroke(); } } }
-      /* where it struck, the glass crushed white */
-      { const g = xb.createRadialGradient(C, C, 0, C, C, N * 0.016); g.addColorStop(0, 'rgba(255,255,255,0.95)'); g.addColorStop(1, 'rgba(255,255,255,0)');
-        xb.fillStyle = g; xb.beginPath(); xb.arc(C, C, N * 0.016, 0, TAU); xb.fill(); }
-      const ia = xa.getImageData(0, 0, N, N), ib = xb.getImageData(0, 0, N, N), d = ia.data, e = ib.data;
-      for (let n = 0; n < d.length; n += 4) { d[n + 2] = e[n]; d[n + 3] = 255; }
+      for (const ray of rays) { const P = ray.pts; xb.beginPath(); P.forEach((q, n) => { const p = at(q[0], q[1]); n ? xb.lineTo(p[0], p[1]) : xb.moveTo(p[0], p[1]); }); xb.stroke();
+        for (let j = 2; j < P.length - 2; j++) if (R() < 0.07) { let a = P[j][1] + (R() < 0.5 ? -1 : 1) * (0.4 + R() * 0.5), q = at(P[j][0], P[j][1]);
+          xb.beginPath(); xb.moveTo(q[0], q[1]); for (let m = 0; m < 4; m++) { a += (R() - 0.5) * 0.4; q = [q[0] + Math.cos(a) * 10, q[1] + Math.sin(a) * 10]; xb.lineTo(q[0], q[1]); } xb.stroke(); } }
+      /* where it struck: short breaks crowded round the blow (the glass crushed there), drawn as breaks, never a glow */
+      for (let i = 0; i < 26; i++) { const a = R() * TAU, r0 = N * 0.004 * R(), r1 = N * (0.01 + R() * 0.016); const p0 = at(r0, a), p1 = at(r1, a + (R() - 0.5) * 0.5);
+        xb.beginPath(); xb.moveTo(p0[0], p0[1]); xb.lineTo(p1[0], p1[1]); xb.stroke(); }
+      /* how far each point is from a break, in the map's own texels (a two-pass chamfer over the drawn breaks) */
+      const ia = xa.getImageData(0, 0, N, N), ib = xb.getImageData(0, 0, N, N), d = ia.data, e = ib.data, L = new Float32Array(N * N);
+      for (let i = 0; i < N * N; i++) L[i] = e[i * 4] > 110 ? 0 : 1e6;
+      const D2 = Math.SQRT2;
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const i = y * N + x; let v = L[i];
+        if (x > 0 && L[i - 1] + 1 < v) v = L[i - 1] + 1;
+        if (y > 0) { if (L[i - N] + 1 < v) v = L[i - N] + 1; if (x > 0 && L[i - N - 1] + D2 < v) v = L[i - N - 1] + D2; if (x < N - 1 && L[i - N + 1] + D2 < v) v = L[i - N + 1] + D2; }
+        L[i] = v; }
+      for (let y = N - 1; y >= 0; y--) for (let x = N - 1; x >= 0; x--) { const i = y * N + x; let v = L[i];
+        if (x < N - 1 && L[i + 1] + 1 < v) v = L[i + 1] + 1;
+        if (y < N - 1) { if (L[i + N] + 1 < v) v = L[i + N] + 1; if (x < N - 1 && L[i + N + 1] + D2 < v) v = L[i + N + 1] + D2; if (x > 0 && L[i + N - 1] + D2 < v) v = L[i + N - 1] + D2; }
+        L[i] = v; }
+      for (let i = 0; i < N * N; i++) { d[i * 4 + 2] = Math.min(255, Math.round(L[i] * 255 / 16)); d[i * 4 + 3] = 255; }
       xa.putImageData(ia, 0, 0);
       const t = tex(new THREE.CanvasTexture(ca)); t.colorSpace = THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.anisotropy = 4; return t; })();
     function mirrorLive(glass, gw = 0.86, gh = 1.02) {
@@ -1576,7 +1583,7 @@
           'float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);',
           '  return mix(mix(hs(i), hs(i + vec2(1.0, 0.0)), f.x), mix(hs(i + vec2(0.0, 1.0)), hs(i + vec2(1.0, 1.0)), f.x), f.y); }',
           'void main() {',
-          '  vec4 u = vUv; float ln = 0.0, lit = 1.0;',
+          '  vec4 u = vUv; float ln = 0.0, cs = 0.0, lit = 1.0;',
           '  if (ripple > 0.001) {',
           '    float m = smoothstep(-0.05, 0.3, (vLoc.x - 0.5) * side);',
           '    float w = sin(vLoc.y * 38.0 + rT * 9.0) * 0.6 + sin(vLoc.y * 21.0 - rT * 6.0 + vLoc.x * 9.0) * 0.4;',
@@ -1584,20 +1591,23 @@
           '  if (crack > 0.001) { vec2 cu = (vLoc - pc) * gs / gs.y * crackS + 0.5;',
           '    float inb = step(0.0, cu.x) * step(cu.x, 1.0) * step(0.0, cu.y) * step(cu.y, 1.0) * crack;',
           '    vec4 ck = texture2D(crackTex, cu);',
-          '    u.xy += (ck.rg - 0.5) * 0.045 * inb * u.w;',
-          '    lit = 1.0 + (ck.r - ck.g) * 0.5 * inb;',
-          '    ln = min(1.0, ck.b * 1.5) * inb; }',
+          '    u.xy += (ck.rg - 0.5) * 0.06 * inb * u.w;',
+          '    lit = 1.0 + (ck.r - ck.g) * 0.45 * inb;',
+          '    vec2 fw = fwidth(cu) * 1024.0;',
+          '    float px = ck.b * 16.0 / max(max(fw.x, fw.y), 0.0001);',
+          '    cs = (1.0 - smoothstep(0.7, 2.0, px)) * inb;',
+          '    ln = (1.0 - smoothstep(0.0, 0.9, px)) * (0.25 + 0.75 * vn(cu * 41.0)) * inb; }',
           '  vec3 b = texture2DProj(tDiffuse, u).rgb;',
           '  vec3 c = vec3(ov(b.r, tint.r), ov(b.g, tint.g), ov(b.b, tint.b)) * dim * lit;',
           '  if (press > 0.001) {',
           '    vec2 q = (vLoc - pc) * gs;',
           '    float n = vn(q * 9.0 + vec2(rT * 0.5, -rT * 0.35)) * 0.6 + vn(q * 23.0 - vec2(rT * 0.9, rT * 0.2)) * 0.4;',
           '    float r = 0.05 + press * 0.27, d = length(q) + (n - 0.5) * 0.09;',
-          '    float core = 1.0 - smoothstep(r * 0.45, r, d);',
+          '    float core = 1.0 - smoothstep(r * 0.6, r, d);',
           '    float rim = smoothstep(r * 0.62, r, d) * (1.0 - smoothstep(r, r * 1.3, d));',
           '    c = mix(c, vec3(0.012, 0.008, 0.008), core * min(1.0, press * 1.5));',
-          '    c += vec3(0.5, 0.04, 0.025) * rim * min(1.0, press * 1.3); }',
-          '  if (ln > 0.001) c = mix(c, vec3(0.86, 0.89, 0.92), ln * 0.8);',
+          '    c += vec3(0.3, 0.025, 0.015) * rim * min(1.0, press * 1.3); }',
+          '  if (cs > 0.001) { c *= 1.0 - cs * 0.5; c = mix(c, vec3(0.88, 0.9, 0.93), ln * 0.6); }',
           '  c *= 1.0 - crack * 0.12 * step(crackS, 1.2);',
           '  gl_FragColor = vec4(c, 1.0);',
           '  #include <tonemapping_fragment>',

@@ -57,7 +57,7 @@
     /* THE NIGHT'S RECORD of the exchange (the card at the end reads it: the plan's 9.6; CP6.3): clean answers of seven, held
        past the window, early, flinches, the mirror caught (true, false or null where there was no catch), A's door, a
        black-out, the instinct pressed. Kept past the film's end; put back by the chapter's reset (storyReset) */
-    const REC0 = () => ({ clean: 0, held: 0, early: 0, flinch: 0, mirror: null, door: null, black: false, changed: false });
+    const REC0 = () => ({ clean: 0, held: 0, early: 0, flinch: 0, mirror: null, door: null, black: false, changed: false, rank: null });
     const REC = REC0();
     function recReset() { Object.assign(REC, REC0()); }
     /* where the exchange's quick moments are marked: the mirror's hook on its struck side (his left as he faces it), and her
