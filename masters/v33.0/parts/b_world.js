@@ -1041,6 +1041,12 @@
           { const rf = face + side * wd, t = 0.022, xx = rf + side * t / 2, z0 = zc - DOOR_W / 2, z1 = zc + DOOR_W / 2;
             boxW(mFrame, xx, DOOR_H / 2, z0 - 0.055, t, DOOR_H, 0.07, 63); boxW(mFrame, xx, DOOR_H / 2, z1 + 0.035, t, DOOR_H, 0.07, 63);
             boxW(mFrame, xx, DOOR_H + 0.035, (z0 - 0.02 + z1) / 2, t, 0.07, z1 - z0 + 0.16, 63); }
+          /* (and its stop: the leaf shuts against a strip round the opening on its corridor side, which closes the 6 mm either
+             side of the leaf that the corridor's carpet and light showed through from the room, build 60's desktop picture; on
+             the corridor side of the shut leaf, so the leaf swings away from it into the room) */
+          { const lxs = face + side * (wd - 0.03), sx = lxs - side * 0.03, z0 = zc - DOOR_W / 2, z1 = zc + DOOR_W / 2;
+            boxW(mFrame, sx, DOOR_H / 2, z0 + 0.012, 0.015, DOOR_H, 0.024, 63); boxW(mFrame, sx, DOOR_H / 2, z1 - 0.012, 0.015, DOOR_H, 0.024, 63);
+            boxW(mFrame, sx, DOOR_H - 0.012, zc, 0.015, 0.024, DOOR_W, 63); }
           /* (R14, photographed on a phone: the wall's own thickness under every door had no floor, the sky's colour showing in
              a strip at its foot, 12 cm across under an open door (304's, looked down at from inside it) and 7 in front of a
              shut one: a threshold of the frame's wood laid across it, 4 mm proud of both floors (v19.3: never a plane with

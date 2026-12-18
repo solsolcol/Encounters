@@ -589,8 +589,14 @@
           /* A, D: he goes out to the corridor; A: she on its carpet, getting up; D: she comes down it from 914 */
           const o0 = T.out + 0.6, o1 = o0 + walkSecs(HOUT, 1.3);
           const herC = k === 'A' ? () => f1Head(cast.cheryl, [FL9.x - 0.6, 1.5, dz6 + 0.15], 1.5) : herHead();
+          /* (M7, the endings' pictures: in D she says "There was someone in the mirror ..." as he opens his door to the corridor,
+             and his eyes stayed on the far wall's door ahead of his walk the whole line: from the door's opening his look goes
+             to her, coming down the corridor, eased over a second, and stays with her as he steps out) */
+          const aOut = aheadWalk(HOUT, o0, o1, 3, 1.4), tLk = Number.isFinite(T.ch55d3) ? T.ch55d3 + 0.2 : Infinity;
+          const outLook = k !== 'D' ? aOut : () => { const a = aOut(), w = smo(c01((FT55 - tLk) / 1.0)); if (!(w > 0)) return a;
+            const h = herC(); return [a[0] + (h[0] - a[0]) * w, a[1] + (h[1] - a[1]) * w, a[2] + (h[2] - a[2]) * w]; };
           keys.push(keyAt(o0 - 0.01, 'held', ASK, MID, { fp: 62, fd: 50 }),
-                    ...walkKeys('out', HOUT, o0, o1, aheadWalk(HOUT, o0, o1, 3, 1.4), { fp: 62, fd: 52 }),
+                    ...walkKeys('out', HOUT, o0, o1, outLook, { fp: 62, fd: 52 }),
                     keyAt(o1 + 0.6, 'corridor', CORR, herC, { fp: 58, fd: 48 }),
                     keyAt(T.lobby - 0.01, 'corridor', CORR, herC, { fp: 58, fd: 48 }));
         }
