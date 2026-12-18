@@ -2872,6 +2872,7 @@ caeac05954adc25d8bbb147eac25485d72a1ac3ac1cd12fc1104d2b299b8016a  masters/v32.0/
 7e1e4baf2de17362e46bd416a274ea2f9309919a59610fd1b0aa2117a853249f  masters/v32.0/src/people/rigged-desmond54.glb
 9080529fc6c5f08c31252b566eac22b4a347a32328e9ec9a0c33e037bd06e0b3  masters/v32.0/src/people/rigged-jason.glb
 8ca558d58667be34cee0275680f65690f4928c59055af2236bd2baa6878298ed  masters/v32.0/src/people/rigged-lily54.glb
+679c2f9f66569069c08340e0d38678745cb71ba0ac8d55cb39929f67784b7837  masters/v32.0/src/people/rigged-mala54.glb
 9aa616c777865cbbd54c0ba94a56b71e6d0ce6ff3e3d53cb14a638ad795468df  masters/v32.0/src/people/rigged-p54benny.glb
 e6aa50b1acd3256c412b8ba91d2151eb9b5027278314140b2adb0d1a67940efe  masters/v32.0/src/people/rigged-p54benny2.glb
 4760895e010b05d4014b77961c5c764189ac753c32e448fa5935f5cc2cf910c7  masters/v32.0/src/people/rigged-p54meiling.glb
@@ -2879,6 +2880,7 @@ a6afafc5b91c123fac65d4fbccdd3b606b19373a48ab4b0d0de2022ef9b8f256  masters/v32.0/
 4c4ed55b35bf23d4f973d655392128ac1000124c658e8c5d5db5bb71cce544aa  masters/v32.0/src/people/rigged-p54rose.glb
 a89320deef09ef4eecf9c2768ed79999c835f1fe9124baa63f3ca12b50d8254b  masters/v32.0/src/people/rigged-p54rose2.glb
 3b27a849ed20a87b7266ae539ccb221a0b396e493f5a5e4d536dc55bfa56453f  masters/v32.0/src/people/rigged-pontianak.glb
+3da0e12d55cf0388a6d404d4bf88bbeed1223fc11ca3ef0733bfbd9293967c1d  masters/v32.0/src/people/rigged-ravi54.glb
 31ab9fe6155b4c0427a882d1a6bf01ee23d6d2d348a7baea52961c187c92b1cf  masters/v32.0/src/people/rigged-redlady.glb
 a5c9742f1683af978fb63cabfa5ec748d6f98df62206be8a91c68401f8dc87d7  masters/v32.0/src/people/rigged-ryan.glb
 199c12e3e5d1890c7638eea4cf62853ee07ca97af58f53c8c66de86b14fbb4fd  masters/v32.0/src/people/rigged-soldier.glb
@@ -2892,7 +2894,7 @@ f135c1a94fcbe18a85758e2e8c194ab0feffb38107a58a83a67be8bbe921c52b  masters/v32.0/
 818ce22a385ad67c1a36eac79c42a1f1ab1e0faae398e6cea37fa804a06878ed  masters/v32.0/src/people/ryan-relax-merge.log
 edd53766e08c63de60c740b71e13ab2578be30d109d0f350a920b9d406b4a700  masters/v32.0/src/people/ryan-relaxopen-merge.log
 669cf1ea37afeb5c87de90a8ec05864083f3b68ceee0241d21fe1989e926179a  masters/v32.0/src/people/ryan-rig.log
-f0ce8640237ac977d83aa9728a777fbb570850e9cf4113f8da7d6b7ddc368b6b  masters/v32.0/src/people/ryan-takes.log
+a1e1840dba410090a4ab1805fd780dbf76290a32b09c572d2d4f2d46e23a505d  masters/v32.0/src/people/ryan-takes.log
 d825e4af5284c59ab348322852dba153c1d57cc718ca2d86bd91644a0be11894  masters/v32.0/src/people/soldier-bodies.log
 73381b011d06274aa735ba9aa726c33ade854b7c760813c1e61dde3518938777  masters/v32.0/src/people/soldier-ghost.log
 599787a42ebfbb20b221fd88f45b1e1e376bad70d242ac39f42e034f98d3a947  masters/v32.0/src/people/soldier-rig.log
@@ -2904,6 +2906,9 @@ f18bb815b1d667b88c636a729b759f478b82d7ce262b15bdcdadbd1ada241daf  masters/v32.0/
 c1176f9c0661241db5ff2378ac4c0b91d5d148e7c1191ad6809d75033311b8c3  masters/v32.0/src/people/take-desmond53-pockets.glb
 4b77b32e4c99e946a85bce61354a38664d614b8143b44f82f0211c27a6a35940  masters/v32.0/src/people/take-desmond53-relax.glb
 6c9027a5b343d00af84e4863465b064656fc90e44f45c448f7a15ff77f91bf2c  masters/v32.0/src/people/take-desmond53-relaxopen.glb
+b7b8375a82277e2909c760e326040b09cbcfe1401b3aa17b19673c2bd5d17a77  masters/v32.0/src/people/take-desmond54-quick.glb
+e1cd1ca91c184dbc09e7ee9974ad82ef313c7e8918c00ed3cfdf52d9689604e7  masters/v32.0/src/people/take-desmond54-walking.glb
+19ec9d6970695fbd1a641165ec841bdc007e4692eca5ec5a639057d28d5fc7e1  masters/v32.0/src/people/take-jason-kneel.glb
 b6353678ddb746ad5983a59f166035d6adc55f6a7d3a9f228450d28058f13db2  masters/v32.0/src/people/take-jason-pockets.glb
 5f619b59d36e7b413e0b9d28d14a77d9a6d93f25ec5069819357cb917fada946  masters/v32.0/src/people/take-jason-relax.glb
 4c33e33a86fc017f4a2f5d81638089dbea366458f623121d746a5531e5876ab6  masters/v32.0/src/people/take-jason-relaxopen.glb
@@ -2911,6 +2916,9 @@ b6353678ddb746ad5983a59f166035d6adc55f6a7d3a9f228450d28058f13db2  masters/v32.0/
 60cdda88eb771801818faaed75d1e587e423dae9ea911c7d5ee17d824c25162a  masters/v32.0/src/people/take-lily53-pockets.glb
 32b04cda85cad7da69a0f86811eeb304ca91180f3b139bb24104aee3d3354e2b  masters/v32.0/src/people/take-lily53-relax.glb
 775686c635279ad2612b4f82c0527654f91d366e9c65c2b20eebe3f3db227fdb  masters/v32.0/src/people/take-lily53-relaxopen.glb
+23e310fd3316fadf429491b559ce2a991f6cb650cd830f06f5b170ded3827070  masters/v32.0/src/people/take-lily54-quick.glb
+d97f18ec1741542865c5c160d4f5096601443c08759ce269a6350963dd3d6441  masters/v32.0/src/people/take-lily54-walking.glb
+b76449918474c73aa1b5d3c0f9c807fd025d17e32c334adbe8d7c9e87d2cbacb  masters/v32.0/src/people/take-mala54-walking.glb
 d231392ab532d5aea1df69cbb6145db63f05c4021e438bf0b26bdaeeb91fb0e3  masters/v32.0/src/people/take-p54benny2-behindback.glb
 d7ca0844d2f9eb7dcbf41eccc7876af096e091922d698e35809531084eb1e4a5  masters/v32.0/src/people/take-p54benny2-pockets.glb
 63c93f00839b5a5a2934e5b3fb155f2e35250e4450da6d213e5e936e638050dd  masters/v32.0/src/people/take-p54benny2-relax.glb

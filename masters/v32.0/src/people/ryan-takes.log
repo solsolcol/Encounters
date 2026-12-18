@@ -23,3 +23,13 @@ prune: Removed types... Primitive (1), Accessor (8)
 wrote masters/v32.0/src/people/takes-ryan-doze.glb 477136 bytes ["Armature|Sit_and_Doze_Off|baselayer (66 ch, 17.33 s)"]
 ryan doze strip exit 0
 ryan lib done
+started animation ryan quick 01a27dba-aa56-715b-b515-cfb21b5a9f2d
+  anim ryan quick IN_PROGRESS 0%
+  anim ryan quick IN_PROGRESS 47%
+  anim ryan quick SUCCEEDED 100%
+animation done ryan quick 53865220
+body identical to masters/v32.0/src/people/rigged-ryan.glb (5 prints)
+prune: Removed types... Primitive (1), Accessor (8)
+wrote masters/v32.0/src/people/takes-ryan-quick.glb 97768 bytes ["Armature|Quick_Walk|baselayer (66 ch, 3.03 s)"]
+ryan quick strip exit 0
+ryan lib done
