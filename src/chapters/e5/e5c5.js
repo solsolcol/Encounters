@@ -336,9 +336,9 @@
 
     assets: [
       /* >>> this chapter's own keys: written by masters/v33.0/keys.py (edit its table, not this list) >>> */
-      'p55cheryl', 'p55cherylh', 'w55bed', 'w55chair', 'w55case', 'w55bag', 'w55slip', 'w55mbag', 'w55kettle',
-      'w55city9', 'w55city12', 'w55signs', 'w55trolley', 'w55plant', 'w55painting', 'w55sofa', 'w55foodcart',
-      'w55taxi', 'w55shopfronts', 'w55shopsigns',
+      'p55cheryl', 'p55cherylh', 'p55clerk', 'w55bed', 'w55chair', 'w55case', 'w55bag', 'w55slip', 'w55mbag',
+      'w55kettle', 'w55city9', 'w55city12', 'w55signs', 'w55trolley', 'w55plant', 'w55painting', 'w55sofa',
+      'w55foodcart', 'w55taxi', 'w55shopfronts', 'w55shopsigns',
       /* <<< this chapter's own keys <<< */
     ],
     /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
@@ -7204,7 +7204,11 @@
        palms-up shrug, which read as "who knows?" under her frightened lines; `back` F2's step away from the mirror. Until
        her file lands nothing is drawn and no take is asked for */
     const TAKES = {
-      cheryl: { rest: 'Idle_3', walk: 'Walking', talk: 'Listening_Gesture', back: 'Step_Back', full: 'p55cherylh' }
+      cheryl: { rest: 'Idle_3', walk: 'Walking', talk: 'Listening_Gesture', back: 'Step_Back', full: 'p55cherylh' },
+      /* THE NIGHT CLERK (CP3.4): a body the game has, in the hotel's uniform (people/clerk.sh); his file's own takes (Idle_3,
+         seiza, prostrate, offer, sway: Meshy's, on his rig), standing behind the desk in his rest and speaking in it (no
+         talking gesture: P.stillTalk); his near body at every distance (`skins` empty: the desk's shot is 1.75 m) */
+      clerk: { rest: 'Idle_3', walk: 'Idle_3', talk: 'Idle_3' }
     };
     function castOne(name, key, st) {
       const S0 = st || { x: 0, z: 0, ry: 0 }, T = TAKES[name];
@@ -7219,6 +7223,7 @@
       return P;
     }
     cast.cheryl = castOne('cheryl', 'p55cheryl', at0('hers', 'cheryl'));
+    cast.clerk = castOne('clerk', 'p55clerk', null);
 
     /* ================================================================ THE WORLD'S PHASES (the hooks: c_play.js book() and
        applyPhase() call worldPhase, d_play.js's frame calls worldFrame, its reset worldReset). Each person at the station of
@@ -7234,6 +7239,7 @@
     function worldPhase(p, place = true) {
       const st = STATION[p] || STATION.room; worldAt = p;
       standAt(cast.cheryl, st.cheryl || null);
+      standAt(cast.clerk, st.clerk || null);
       if (place && st.at) { yaw.position.set(st.at.x, EYE, st.at.z); yaw.rotation.y = st.at.ry; pitch.rotation.x = -0.05; }
     }
     function worldFrame(wdt, st) {

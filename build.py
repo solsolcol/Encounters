@@ -1106,6 +1106,7 @@ ASSETS = {
     # e5c5 (people): people
     'p55cheryl':    ('assets/p55cheryl.glb', True, False),     # Cheryl, his friend on the trip, about 30 (NEW): her NEAR body, Meshy's own remesh at 40,000 laid on her own rig (tools/riglod.mjs; NO finger bones), with Meshy's own takes on her own rig (people.sh: every candidate, to be measured, then the picked ones)
     'p55cherylh':   ('assets/p55cherylh.glb', True, False),     # Cheryl's FULL body: the generator's own model (every triangle, 300,000) on her rig, her paint mended (people/RECORD.md), drawn within 2.2 m and in close shots; bound at run time to the near body's bones by name (people.sh)
+    'p55clerk':     ('assets/p55clerk.glb', True, False),     # the night clerk: e4devg's NEAR body (met twice as a face in a crowd: the Wai Kru, e4c3; the coffee shop's drinks stall, e5c2) in the hotel's uniform, his white polo navy with a gold collar and cuffs, his trousers charcoal, every fold kept (people/clerk.sh); drawn at every distance from this one file
     # e5c5 (props): the rooms' things, made his way (18 Dec 2026)
     'w55bed':       ('assets/w55bed.glb', True, False),     # the hotel's double bed (both rooms), Meshy 60,000
     'w55chair':     ('assets/w55chair.glb', True, False),     # the armchair by the window (both rooms), Meshy 40,000
@@ -1330,9 +1331,9 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            'w54sky', 'w54tree', 'w54treefar', 'w54bush',
            # <<< e5c4 keys <<<
            # >>> e5c5 keys (masters/v33.0/keys.py) >>>
-           'p55cheryl', 'p55cherylh', 'w55bed', 'w55chair', 'w55case', 'w55bag', 'w55slip', 'w55mbag', 'w55kettle',
-           'w55city9', 'w55city12', 'w55signs', 'w55trolley', 'w55plant', 'w55painting', 'w55sofa', 'w55foodcart',
-           'w55taxi', 'w55shopfronts', 'w55shopsigns',
+           'p55cheryl', 'p55cherylh', 'p55clerk', 'w55bed', 'w55chair', 'w55case', 'w55bag', 'w55slip', 'w55mbag',
+           'w55kettle', 'w55city9', 'w55city12', 'w55signs', 'w55trolley', 'w55plant', 'w55painting', 'w55sofa',
+           'w55foodcart', 'w55taxi', 'w55shopfronts', 'w55shopsigns',
            # <<< e5c5 keys <<<
            }   # v16.6: episode 3's too — the single-file build carries episode 1 alone (and v24.0: episode 4's)
 HOSTED_ONLY |= E2_ONLY

@@ -10,5 +10,11 @@
   "key": "p55cherylh",
   "file": "p55cherylh.glb",
   "note": "Cheryl's FULL body: the generator's own model (every triangle, 300,000) on her rig, her paint mended (people/RECORD.md), drawn within 2.2 m and in close shots; bound at run time to the near body's bones by name (people.sh)"
+ },
+ {
+  "group": "people",
+  "key": "p55clerk",
+  "file": "p55clerk.glb",
+  "note": "the night clerk: e4devg's NEAR body (met twice as a face in a crowd: the Wai Kru, e4c3; the coffee shop's drinks stall, e5c2) in the hotel's uniform, his white polo navy with a gold collar and cuffs, his trousers charcoal, every fold kept (people/clerk.sh); drawn at every distance from this one file"
  }
 ]

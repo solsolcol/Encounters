@@ -9994,3 +9994,10 @@ always still end up with these bloody obvious issues". All four were there to be
   rule was proved both ways on the same body before any take was judged by it. What it still finds standing is the
   upper arm under a short sleeve against a loose shirt's side at the armpit, covered by the cloth from every side:
   marked in red on the picture (the points drawn over the body, depth test off) before anything was called a fault.
+- **A photograph from a camera the game does not draw for sees only what the player's own lens left drawn.** (v33.0,
+  e5c5, 18 Dec 2026.) The engine culls a body by its sphere against the PLAYER's lens every frame (main.js cullSpheres:
+  its meshes' layers set to none), so the pose lab's review camera, aimed at the night clerk behind the lobby desk while
+  the player stood upstairs, showed an empty desk three times, and a body standing in the open lobby too: the clerk was
+  there, loaded, visible, at his mark, his layers 0. Read the render state (layers, culling, the drawn level) before
+  calling a body missing; photograph a person through the player's own eyes (the lab's `film` shot with the player's
+  eye moved there), which is the lens every culling answers to.
