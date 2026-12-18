@@ -11,7 +11,8 @@ text comes up at all — the reply carries the full URL, not the version
 number alone. He reads these on his phone; a number he has to go hunting
 for in Drive is not a link.
 
-**THE CURRENT SHEET (16 Dec 2026): Master Z's Encounters — GAME TEXT v180 (edit here)**, id `1BV1CMVM0o6aS39o_z2MVkpeO9CI0t9Ihdmp9YUbMgrA`
+**THE CURRENT SHEET (18 Dec 2026): Master Z's Encounters — GAME TEXT v181 (edit here)**, id `1y3YIisExTKkjVahtVzVnmu1HPA_Jsq8QUNckQfNiL8o`
+(<https://docs.google.com/spreadsheets/d/1y3YIisExTKkjVahtVzVnmu1HPA_Jsq8QUNckQfNiL8o/edit>; v180 with the season finale's words, episode 5 chapter 5 (UI TEXT 3 added, EPISODE 5 78 added, VOICE LINES 105 added; nothing changed or gone), made from the tree of build 121; 17,405 cells read back, 0 mismatched). Before it, v180, id `1BV1CMVM0o6aS39o_z2MVkpeO9CI0t9Ihdmp9YUbMgrA`
 (<https://docs.google.com/spreadsheets/d/1BV1CMVM0o6aS39o_z2MVkpeO9CI0t9Ihdmp9YUbMgrA/edit>; v179 with build 110's words (R98 to R103: EPISODE 5 8 added, 6 gone, 1 changed; VOICE LINES 9 added), made from the tree of build 110; 16,533 cells read back, mismatched 0). The one before it, v179, id `1jpNebD46QJGEgk4pqdzqZmrdSu1oO5GzzS4WvW-RLOQ`
 (<https://docs.google.com/spreadsheets/d/1jpNebD46QJGEgk4pqdzqZmrdSu1oO5GzzS4WvW-RLOQ/edit>; v178 with episode 5 chapter 4's nineteen new EPISODE 5 rows of build 109 (R97, the way back's misses, hold, streak and results card), made from the tree of build 109; 16,473 cells read back, mismatched 0). The one before it, v178, id `1lTkRFzZkftEIvZWrR3vCqQDzL8ksO6fkKgh2sOFMqb8`
 (<https://docs.google.com/spreadsheets/d/1lTkRFzZkftEIvZWrR3vCqQDzL8ksO6fkKgh2sOFMqb8/edit>; v177 with build 101's two rows, the game's shorter instructions and one voice line's length; 16,416 cells read back, mismatched 0). The one before it, v177, id `1gDEO5VTV_hQPkjHCJCmSGhL9vZb_t-cyMEEEeliWZBs`

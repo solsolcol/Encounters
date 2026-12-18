@@ -10733,8 +10733,33 @@ What the baseline contains, by release:
   first cut's own pictures showed them in its middle), and each walks a way of its own at 1.3 to 1.4 m/s, the starts held
   back until everyone keeps 0.8 m apart, simulated first and measured after (tools/probes/e5c4busclip.mjs PACE=1). Tracker
   CP10.18.
+- **v33.0 build 121** (18 Dec 2026, deploy `6b25684aa424aa3494346290`, 849 of 849 files identical). EPISODE 5 CHAPTER 5, THE MIRROR THAT WOULDN'T STOP BANGING
+  (S1·20, case eight, Season 1's finale), live for the first time, whole, at his R3 ("Build all as written": shown once when
+  whole) and his R6 tap ("Until Dawn horror drama"). A trip to Bangkok with a friend, Cheryl; two rooms side by side, 914
+  and 916, their mirrors back to back; banging near the mirror at night, her knock, one side of her mirror shaking, the
+  Thevada speaking through his mouth to whatever is in that room while he holds still, and one instinct: change the room.
+  Played as a horror drama: the night's card (the guard kind's picture `night`), two choices with a moth that marks the
+  ones that change what happens (the engine's 91st and 92nd seams, `pick` and `kit.moth`), quick moments (the timed kind's
+  `ring`), DON'T MOVE (the hold kind's `ring`), HOLD YOUR BREATH (the breath kind, its words the chapter's own), three
+  glimpses in Spirit Vision; no game over. Four endings, each its own story, by the four answers in the lift's lobby;
+  THE NIGHT's card ranks how the exchange went (the record kept). Cheryl made his way (GPT Image on white, Meshy, rigged
+  with no finger bones, her eleven takes Meshy's own, three of them text-to-motion; her paint's marks mended by a new tool,
+  tools/paintmend.py); the clerk and the driver from bodies the game has, counted and declared. Bangkok's street built in
+  code to its picture (R10), the shops' insides redrawn sharp (R11), every clip in the chapter measured and mended (R12).
+  M9 (this build and the ones before it, 64 to 71): every film's lens and look measured (filmpace LENS=1: the opening's
+  last whip to his door mended, the cut into his room now from his lock as his card is read, its lamp green, to the door
+  swinging open; a film now says which shot each moment is in, so a short cut is read as a cut); the way in from the tree
+  chapter's ending by real clicks (tools/probes/e5c5arrive.mjs: nothing of e5c4 left, the night's card up); the music
+  under every stretch voicescan calls bare (tools/probes/nocuebeds.py against bedtrack's record); a desktop play of the
+  exchange to ending C (rank S); the fixture green ALONE; the memory harness green alone (beside another browser it read
+  the old late-download pattern, 23 to 46); episode 1's control and the HUD net green; e5c5's two instructions on seven
+  page sizes fit. FOUND AND MENDED in M9: NO DOOR IN THE HOTEL SHOWED ITS NUMBER (the plates were wound to face into the
+  leaf; seen only when the lock was looked at close): every door's number now faces the corridor, above the panel's
+  line; the reader's glass carries a real one's printed card mark. Sheet v181. Tracker docs/V33.0-E5C5-BUILD.md (M9's log).
 
 ## The sheet, version by version
+
+**v181, PUBLISHED 18 Dec 2026** (`masters/v33.0/masterz-text-v181.xlsx`, sha256 59dabd4e...cbb2b971d; id `1y3YIisExTKkjVahtVzVnmu1HPA_Jsq8QUNckQfNiL8o`): made by `textsync export` from the tree of episode 5 chapter 5's release build 121. Against v180, exactly the rows changed: UI TEXT three rows added (`event.pick`, the choice's own word; `moth.said`, "This will change what happens."; `ep5.after`, "End of Season 1. Thank you for playing."), EPISODE 5 78 rows added (the finale's words), VOICE LINES 105 rows added (its spoken lines); nothing changed or gone. Read back in one call and compared by `tools/sheetgrid.py` and `tools/sheetcmp.py`: 17,405 cells, 0 mismatched.
 
 **v180, PUBLISHED 16 Dec 2026** (`masters/v32.0/masterz-text-v180.xlsx`, sha256 697939fc...71a6e9aa; id `1BV1CMVM0o6aS39o_z2MVkpeO9CI0t9Ihdmp9YUbMgrA`): made by `textsync export` from the tree of episode 5 chapter 4's build 110 (commit 091a620a). Against v179, exactly the rows changed: EPISODE 5 eight added (`e5c4.words.rgChantReady`, `rgSwarm`, `rgSwarmChant`, `rgBackAll`, `rbJob3`, `rbHold`, `rbNoBlow`, `rbFree`: CHANT ALOUD's swarms and the tree's last hold, R100), six gone (`evClearTitle`, `evClearBrief`, `evClearTouch`, `evClearKey`, `blowLabel`, `blowFace`: the walk in's first game, taken out at R98), one changed (`rgBrief`, its fifth point: save CHANT ALOUD for when too many come at once); VOICE LINES nine added (`zv54f5` to `zv54f7` the premonition, R101; `zv54g101` to `zv54g103` the swarms and the last hold, R100; `zv54u9` to `zv54u11` a hit's groans, R103). Read back tab by tab (one `get_spreadsheet` call, `tools/sheetgrid.py`, `tools/sheetcmp.py`): 16,533 cells, 0 mismatched.
 

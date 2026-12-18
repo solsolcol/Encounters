@@ -2110,13 +2110,16 @@ built as written and shown to him ONCE, whole; the four answers kept; the walk b
 card *amanasikāra* (MN 20); two new men, Jason and Ryan; the game the on-rails golden-breath game his R13 to R40 asked
 for (KEEP THEM WALKING replaced). Its code read: docs/V32.0-E5C4-CODEREVIEW.md. **`src/chapters/e5/e5c4.js` is
 GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the parts, never the chapter file.
-**e5c5, The Mirror That Wouldn't Stop Banging** (S1·20, case eight, Season 1's finale: a trip to Thailand with a friend, two hotel rooms side by side, banging near the mirror, her knock, one side of her mirror shaking, the Thevada speaking through his mouth to whatever was in that room, and one instinct: change the room) is BEING BUILT from 17 Dec 2026 from its plan, docs/V33.0-E5C5-PLAN.md (his R3 tap: "Build all as written", shown to him ONCE when whole; R6: the night played as a horror drama in the style of Until Dawn: choices with a moth, quick moments, DON'T MOVE, HOLD YOUR BREATH, glimpses; no game over, no cheap jump scares). Its tracker **docs/V33.0-E5C5-BUILD.md** (read it first). VERSION 33.0. **`src/chapters/e5/e5c5.js` will be GENERATED** by masters/v33.0/assemble.py from masters/v33.0/parts/*.js: edit the parts, never the chapter file.
+**e5c5, The Mirror That Wouldn't Stop Banging** (S1·20, case eight, Season 1's finale: a trip to Thailand with a friend, two hotel rooms side by side, banging near the mirror, her knock, one side of her mirror shaking, the Thevada speaking through his mouth to whatever was in that room, and one instinct: change the room) was built from 17 Dec 2026 from its plan, docs/V33.0-E5C5-PLAN.md (his R3 tap: "Build all as written", shown to him ONCE when whole; R6: the night played as a horror drama in the style of Until Dawn: choices with a moth, quick moments, DON'T MOVE, HOLD YOUR BREATH, glimpses; no game over, no cheap jump scares), and is LIVE since 18 Dec 2026, WHOLE: VERSION 33.0, build 121, deploy `6b25684aa424aa3494346290`, 849 of 849 files identical, after every check of its plan's §17 (the fixture alone, the memory harness alone, episode 1's control and the HUD net green on the release build; every film's lens, look and pace measured; the way in from e5c4's ending by real clicks). Its tracker **docs/V33.0-E5C5-BUILD.md** (read it first: M9's log). Waiting on his ear: the thirteen pieces of music, two takes each, on a page (https://claude.ai/artifact/WWLFYbexPVuTs6d9mdSLJp). **`src/chapters/e5/e5c5.js` is GENERATED** by masters/v33.0/assemble.py from masters/v33.0/parts/*.js: edit the parts, never the chapter file.
 
 ### Docs every session uses
 
-- **THE SHEET IS v180, PUBLISHED 16 Dec 2026** (`masters/v32.0/masterz-text-v180.xlsx`: v179 with build 110's words (R98 to
+- **THE SHEET IS v181, PUBLISHED 18 Dec 2026** (`masters/v33.0/masterz-text-v181.xlsx`: v180 with the finale's words: UI TEXT
+  3 rows added (`event.pick`, `moth.said`, `ep5.after`), EPISODE 5 78 rows and VOICE LINES 105 rows added, nothing changed
+  or gone; 17,405 cells read back, 0 mismatched). The link to give Chad: https://docs.google.com/spreadsheets/d/1y3YIisExTKkjVahtVzVnmu1HPA_Jsq8QUNckQfNiL8o/edit
+  v180 before it (`masters/v32.0/masterz-text-v180.xlsx`: v179 with build 110's words (R98 to
   R103: 8 EPISODE 5 rows added, the walk in's 6 retired, the way back's instructions changed; 9 voice lines added); 16,533
-  cells read back, 0 mismatched). The link to give Chad: https://docs.google.com/spreadsheets/d/1BV1CMVM0o6aS39o_z2MVkpeO9CI0t9Ihdmp9YUbMgrA/edit
+  cells read back, 0 mismatched): https://docs.google.com/spreadsheets/d/1BV1CMVM0o6aS39o_z2MVkpeO9CI0t9Ihdmp9YUbMgrA/edit
   v179 before it (`masters/v32.0/masterz-text-v179.xlsx`: v178 with build 109's nineteen
   EPISODE 5 rows, the way back's new words (R97); 16,473 cells read back, 0 mismatched):
   https://docs.google.com/spreadsheets/d/1jpNebD46QJGEgk4pqdzqZmrdSu1oO5GzzS4WvW-RLOQ/edit
