@@ -101,7 +101,21 @@ def measure(model, path, text):
 # takes REFUSED BY THEIR WORDS (heard and read here): sim counts the script's words heard, so a word said twice passes it
 REFUSED = {}   # (v33.0: takes refused by their words, each with what was heard, as a line is read)
 
-CHOSEN = {}    # (v33.0: picks made by the voice or the words where the measures alone would pick otherwise, each with why)
+CHOSEN = {    # (v33.0: picks made by the voice or the words where the measures alone would pick otherwise, each with why)
+    # PICKS MADE BY THE VOICE (tools/voiceid.py, 18 Dec 2026): each speaker's picked takes against the centre of their own lines
+    # of 2.5 s or more (him: 19, reading 0.60 on average; Cheryl: 25, 0.61). Where the measured pick read far from the voice
+    # and the line's other take, clean and whole, read clearly closer, the closer one is taken (the last chapter's rule)
+    'zv55a3': ('a', 'by the voice: a reads 0.32 to his long lines, b 0.15; both clean, a the slower tired read'),
+    'zv55o2': ('a', 'by the voice: a reads 0.47, b 0.28; both clean and whole, a quick question said quickly'),
+    'zv55a1': ('a', 'by the voice: a reads 0.41, b 0.29; the same length, both clean'),
+    'zv55o3': ('b', 'by the voice: b reads 0.60, a 0.42; the same length, both clean (b a breath after its last word)'),
+    'zv55d2': ('b', 'by the voice: b reads 0.55, a 0.45 (a 1.4 s of silence before its two words); both clean'),
+    'ch55a1': ('b', 'by the voice: b reads 0.52 to her long lines, a 0.39; the same length, both clean'),
+    'ch55o6': ('b', 'equal by every measure; by the voice b reads 0.46, a 0.38'),
+    # THE CLERK'S THAI LINE: no transcriber here reads Thai; both takes end clean (-64 and -85 dB), no hole; a the tighter
+    # read, as the house rule picks, and the closer to his own voice (0.78, b 0.64)
+    'ck55a3': ('a', 'the Thai line, read by its measures and his voice: a clean, the tighter read, 0.78 to his own lines'),
+}
 
 def score(t, who, nwords, med=None, pali=False):
     ok = t['clean_end'] and not t['tag_said'] and (pali or t['sim'] >= 0.8) and not t.get('refused')

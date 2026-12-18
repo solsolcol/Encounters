@@ -193,7 +193,7 @@
       const CAB = WORLD.CAB, PL = WORLD.place, CV = 6.5, CX1 = LOB.x - 24;
       const cabX = (t) => CX1 - CV * (T.porch - Math.min(t, T.porch));
       const CW = (p) => () => { const v = WORLD.cabWorld(p); return [v.x, v.y, v.z]; };
-      const EYEC = CW(CAB.eye), AHEAD = CW([-0.1, 1.08, -2.9]), AT_HER = CW([-0.37, 1.1, 0.56]);
+      const EYEC = CW(CAB.eye), AHEAD = CW([-0.1, 1.08, -2.9]), AT_READ = CW([-0.33, 1.13, 0.58]), AT_FACE = CW([-0.33, 1.25, 0.6]);
       const _phd = new THREE.Vector3();
       /* the taxi off the road and into the porch: a curve from the lane to its rest, at the cab's speed slowing to a stop */
       const TR = WORLD.TAXI_REST, P0 = [CX1, CAB.z], P1 = [LOB.x - 12, CAB.z], P2 = [LOB.x - 7.5, TR.z], P3 = [TR.x, TR.z], TD = 5.0;
@@ -210,9 +210,14 @@
       const keys = [
         keyAt(0, 'cab', EYEC, AHEAD, { fp: 62, fd: 54 }),
         keyAt(T.ch55o1 - 0.9, 'cab', EYEC, AHEAD, { fp: 62, fd: 54 }),
-        /* (build 43 on a phone: her face filled the frame and her head was cut; a phone's frame is narrow, so its lens wider) */
-        keyAt(T.ch55o1 + 0.1, 'cab', EYEC, AT_HER, { fp: 62, fd: 40 }),
-        keyAt(T.porch - 0.01, 'cab', EYEC, AT_HER, { fp: 60, fd: 38 }),
+        /* (builds 43 to 45: her head cut at the top on a phone and a desktop, the look aimed under her chin; then a frame
+           down to her waist, where her phone is not: she is her standing rest lowered to the seat, her hands at her sides.
+           Reading: her bent head and shoulders, the phone's light on her face from under the frame; as she looks up for
+           her answer, her face with room over her head) */
+        keyAt(T.ch55o1 + 0.1, 'cab', EYEC, AT_READ, { fp: 64, fd: 50 }),
+        keyAt(T.ch55o2 - 0.35, 'cab', EYEC, AT_READ, { fp: 63, fd: 49 }),
+        keyAt(T.ch55o2 + 0.45, 'cab', EYEC, AT_FACE, { fp: 66, fd: 47 }),
+        keyAt(T.porch - 0.01, 'cab', EYEC, AT_FACE, { fp: 64, fd: 46 }),
         keyAt(T.porch, 'porch', PE, AT_TAXI, { cut: true, fp: 66, fd: 58 }),
         keyAt(T.porch + 3.4, 'porch', [PE[0] - 0.4, PE[1], PE[2] - 0.2], PA, { fp: 64, fd: 56 }),
         keyAt(T.desk - 0.01, 'porch', [PE[0] - 0.7, PE[1], PE[2] - 0.4], PA, { fp: 62, fd: 54 }),

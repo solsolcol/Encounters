@@ -1,0 +1,3822 @@
+{
+ "zv55o1": {
+  "who": "zv",
+  "text": "[calm] On one of my trips to Thailand, I travelled with a friend.",
+  "pick": "a",
+  "why": "the easier pace",
+  "med": 3.08,
+  "takes": {
+   "a": {
+    "len": 3.68,
+    "first": 0.0,
+    "last": 3.26,
+    "e_first": 0.1,
+    "e_last": 3.48,
+    "tail_db": -57.3,
+    "tail_rel": -45.0,
+    "hole": 0.68,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.55,
+    "heard": "On one of my trips to Thailand, I travelled with a friend."
+   },
+   "b": {
+    "len": 2.88,
+    "first": 0.0,
+    "last": 2.72,
+    "e_first": 0.08,
+    "e_last": 2.86,
+    "tail_db": -26.5,
+    "tail_rel": -14.2,
+    "hole": 0.32,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 4.32,
+    "heard": "On one of my trips to Thailand, I travelled with a friend."
+   }
+  },
+  "pali": false
+ },
+ "ch55o1": {
+  "who": "ch",
+  "text": "[amused] Reviews say the view is nice. One star off because of the carpet.",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 4.79,
+  "takes": {
+   "a": {
+    "len": 4.96,
+    "first": 0.0,
+    "last": 4.56,
+    "e_first": 0.08,
+    "e_last": 4.82,
+    "tail_db": -62.2,
+    "tail_rel": -45.2,
+    "hole": 0.78,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.74,
+    "heard": "Reviews say the view is nice. One star off because of the carpet."
+   },
+   "b": {
+    "len": 5.04,
+    "first": 0.0,
+    "last": 4.64,
+    "e_first": 0.08,
+    "e_last": 4.92,
+    "tail_db": -70.5,
+    "tail_rel": -54.3,
+    "hole": 0.58,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.69,
+    "heard": "Reviews say the view is nice. One star off because of the carpet."
+   }
+  },
+  "pali": false
+ },
+ "zv55o2": {
+  "who": "zv",
+  "text": "[curious] What's wrong with the carpet?",
+  "pick": "a",
+  "why": "by the voice: a reads 0.47, b 0.28; both clean and whole, a quick question said quickly",
+  "med": 1.29,
+  "takes": {
+   "a": {
+    "len": 1.36,
+    "first": 0.0,
+    "last": 1.18,
+    "e_first": 0.18,
+    "e_last": 1.34,
+    "tail_db": -28.2,
+    "tail_rel": -17.2,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 4.31,
+    "heard": "What's wrong with the carpet?"
+   },
+   "b": {
+    "len": 1.44,
+    "first": 0.0,
+    "last": 1.18,
+    "e_first": 0.0,
+    "e_last": 1.42,
+    "tail_db": -30.0,
+    "tail_rel": -16.3,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.52,
+    "heard": "What's wrong with the carpet?"
+   }
+  },
+  "pali": false
+ },
+ "ch55o2": {
+  "who": "ch",
+  "text": "[amused] Doesn't say. Just 'the carpet'.",
+  "pick": "b",
+  "why": "the tighter read",
+  "med": 2.95,
+  "takes": {
+   "a": {
+    "len": 3.28,
+    "first": 0.0,
+    "last": 2.72,
+    "e_first": 0.06,
+    "e_last": 3.02,
+    "tail_db": -84.8,
+    "tail_rel": -67.9,
+    "hole": 0.48,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.69,
+    "heard": "Doesn't say. Just the carpet."
+   },
+   "b": {
+    "len": 3.28,
+    "first": 0.0,
+    "last": 2.72,
+    "e_first": 0.08,
+    "e_last": 3.02,
+    "tail_db": -85.3,
+    "tail_rel": -68.8,
+    "hole": 0.5,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.7,
+    "heard": "Doesn't say. Just the carpet."
+   }
+  },
+  "pali": false
+ },
+ "dr55o1": {
+  "who": "dr",
+  "text": "[tired] Hotel, khrap.",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 1.39,
+  "takes": {
+   "a": {
+    "len": 1.52,
+    "first": 0.0,
+    "last": 1.14,
+    "e_first": 0.08,
+    "e_last": 1.42,
+    "tail_db": -79.3,
+    "tail_rel": -48.0,
+    "hole": 0.18,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.49,
+    "heard": "Hotel, khrap."
+   },
+   "b": {
+    "len": 1.6,
+    "first": 0.0,
+    "last": 1.12,
+    "e_first": 0.08,
+    "e_last": 1.52,
+    "tail_db": -79.1,
+    "tail_rel": -47.9,
+    "hole": 0.18,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.39,
+    "heard": "Hotel, khrap."
+   }
+  },
+  "pali": false
+ },
+ "ck55o1": {
+  "who": "ck",
+  "text": "[polite] Two rooms. Nine-one-four and nine-one-six, side by side, khrap.",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 4.42,
+  "takes": {
+   "a": {
+    "len": 4.8,
+    "first": 0.0,
+    "last": 4.42,
+    "e_first": 0.04,
+    "e_last": 4.42,
+    "tail_db": -84.7,
+    "tail_rel": -66.4,
+    "hole": 0.5,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.97,
+    "heard": "Two rooms. Nine -one -four and nine -one -six, side by side, khrap."
+   },
+   "b": {
+    "len": 4.8,
+    "first": 0.0,
+    "last": 4.48,
+    "e_first": 0.06,
+    "e_last": 4.52,
+    "tail_db": -84.8,
+    "tail_rel": -66.1,
+    "hole": 0.48,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.91,
+    "heard": "Two rooms. Nine -one -four and nine -one -six, side by side, khrap."
+   }
+  },
+  "pali": false
+ },
+ "ch55o3": {
+  "who": "ch",
+  "text": "[teasing] Side by side. If you snore, I'll know.",
+  "pick": "b",
+  "why": "the tighter read",
+  "med": 4.04,
+  "takes": {
+   "a": {
+    "len": 4.48,
+    "first": 0.0,
+    "last": 4.0,
+    "e_first": 0.08,
+    "e_last": 4.16,
+    "tail_db": -87.5,
+    "tail_rel": -69.9,
+    "hole": 0.6,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.96,
+    "heard": "Side by side. If you snore, I'll know."
+   },
+   "b": {
+    "len": 4.4,
+    "first": 0.0,
+    "last": 3.92,
+    "e_first": 0.08,
+    "e_last": 4.08,
+    "tail_db": -85.0,
+    "tail_rel": -66.6,
+    "hole": 0.58,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.0,
+    "heard": "Side by side. If you snore, I'll know."
+   }
+  },
+  "pali": false
+ },
+ "zv55o3": {
+  "who": "zv",
+  "text": "[amused] I don't snore.",
+  "pick": "b",
+  "why": "by the voice: b reads 0.60, a 0.42; the same length, both clean (b a breath after its last word)",
+  "med": 1.04,
+  "takes": {
+   "a": {
+    "len": 1.12,
+    "first": 0.0,
+    "last": 0.92,
+    "e_first": 0.0,
+    "e_last": 1.02,
+    "tail_db": -62.8,
+    "tail_rel": -50.5,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.94,
+    "heard": "I don't snore."
+   },
+   "b": {
+    "len": 1.12,
+    "first": 0.0,
+    "last": 0.98,
+    "e_first": 0.04,
+    "e_last": 1.1,
+    "tail_db": -23.3,
+    "tail_rel": -12.0,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.83,
+    "heard": "I don't snore."
+   }
+  },
+  "pali": false
+ },
+ "ch55o4": {
+  "who": "ch",
+  "text": "[teasing] That's what people who snore say.",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 2.21,
+  "takes": {
+   "a": {
+    "len": 2.56,
+    "first": 0.0,
+    "last": 2.12,
+    "e_first": 0.08,
+    "e_last": 2.28,
+    "tail_db": -85.3,
+    "tail_rel": -68.5,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.73,
+    "heard": "That's what people who snore say."
+   },
+   "b": {
+    "len": 2.4,
+    "first": 0.0,
+    "last": 2.08,
+    "e_first": 0.04,
+    "e_last": 2.26,
+    "tail_db": -81.5,
+    "tail_rel": -63.6,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.7,
+    "heard": "That's what people who snore say."
+   }
+  },
+  "pali": false
+ },
+ "ck55o2": {
+  "who": "ck",
+  "text": "[friendly] Breakfast six to ten, khrap.",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 1.9,
+  "takes": {
+   "a": {
+    "len": 2.16,
+    "first": 0.0,
+    "last": 1.84,
+    "e_first": 0.06,
+    "e_last": 1.94,
+    "tail_db": -84.8,
+    "tail_rel": -65.0,
+    "hole": 0.24,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.66,
+    "heard": "Breakfast six to ten, khrap."
+   },
+   "b": {
+    "len": 2.24,
+    "first": 0.0,
+    "last": 1.84,
+    "e_first": 0.06,
+    "e_last": 1.98,
+    "tail_db": -85.4,
+    "tail_rel": -66.5,
+    "hole": 0.28,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.6,
+    "heard": "Breakfast six to ten, khrap."
+   }
+  },
+  "pali": false
+ },
+ "ch55o5": {
+  "who": "ch",
+  "text": "[amused] Oh. The carpet.",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 2.15,
+  "takes": {
+   "a": {
+    "len": 2.48,
+    "first": 0.0,
+    "last": 1.84,
+    "e_first": 0.1,
+    "e_last": 2.2,
+    "tail_db": -85.1,
+    "tail_rel": -64.9,
+    "hole": 0.5,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.43,
+    "heard": "Oh. The carpet."
+   },
+   "b": {
+    "len": 2.56,
+    "first": 0.0,
+    "last": 1.94,
+    "e_first": 0.1,
+    "e_last": 2.3,
+    "tail_db": -85.6,
+    "tail_rel": -67.2,
+    "hole": 0.52,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.36,
+    "heard": "Oh. The carpet."
+   }
+  },
+  "pali": false
+ },
+ "ch55o6": {
+  "who": "ch",
+  "text": "[cheerful] Breakfast at seven?",
+  "pick": "b",
+  "why": "equal by every measure; by the voice b reads 0.46, a 0.38",
+  "med": 1.18,
+  "takes": {
+   "a": {
+    "len": 1.52,
+    "first": 0.0,
+    "last": 1.12,
+    "e_first": 0.08,
+    "e_last": 1.26,
+    "tail_db": -85.4,
+    "tail_rel": -69.4,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.54,
+    "heard": "Breakfast at seven?"
+   },
+   "b": {
+    "len": 1.52,
+    "first": 0.0,
+    "last": 1.06,
+    "e_first": 0.08,
+    "e_last": 1.26,
+    "tail_db": -80.9,
+    "tail_rel": -64.7,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.54,
+    "heard": "Breakfast at seven?"
+   }
+  },
+  "pali": false
+ },
+ "zv55o4": {
+  "who": "zv",
+  "text": "[warm] Seven.",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 0.59,
+  "takes": {
+   "a": {
+    "len": 1.04,
+    "first": 0.0,
+    "last": 0.44,
+    "e_first": 0.02,
+    "e_last": 0.6,
+    "tail_db": -68.3,
+    "tail_rel": -51.2,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.72,
+    "heard": "Seven."
+   },
+   "b": {
+    "len": 1.6,
+    "first": 0.0,
+    "last": 0.46,
+    "e_first": 0.0,
+    "e_last": 0.6,
+    "tail_db": -70.5,
+    "tail_rel": -52.4,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.67,
+    "heard": "Seven."
+   }
+  },
+  "pali": false
+ },
+ "zv55o5": {
+  "who": "zv",
+  "text": "[calm] The hotel gave us separate rooms beside each other. After checking in, we each went into our own.",
+  "pick": "b",
+  "why": "the only clean and whole take",
+  "med": 6.390000000000001,
+  "takes": {
+   "a": {
+    "len": 6.4,
+    "first": 0.0,
+    "last": 6.3,
+    "e_first": 0.14,
+    "e_last": 6.38,
+    "tail_db": -22.7,
+    "tail_rel": -10.8,
+    "hole": 0.92,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": false,
+    "wps": 2.88,
+    "heard": "The hotel gave us separate rooms beside each other. After checking in, we each went into our own."
+   },
+   "b": {
+    "len": 6.64,
+    "first": 0.0,
+    "last": 6.52,
+    "e_first": 0.08,
+    "e_last": 6.62,
+    "tail_db": -25.6,
+    "tail_rel": -12.6,
+    "hole": 1.02,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.75,
+    "heard": "The hotel gave us separate rooms beside each other. After checking in, we each went into our own."
+   }
+  },
+  "pali": false
+ },
+ "zv55r1": {
+  "who": "zv",
+  "text": "[calm] Everything seemed normal.",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 1.78,
+  "takes": {
+   "a": {
+    "len": 1.68,
+    "first": 0.0,
+    "last": 1.4,
+    "e_first": 0.12,
+    "e_last": 1.66,
+    "tail_db": -35.5,
+    "tail_rel": -19.8,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.95,
+    "heard": "Everything seemed normal."
+   },
+   "b": {
+    "len": 2.08,
+    "first": 0.0,
+    "last": 1.6,
+    "e_first": 0.04,
+    "e_last": 2.06,
+    "tail_db": -51.5,
+    "tail_rel": -35.8,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.49,
+    "heard": "Everything seemed normal."
+   }
+  },
+  "pali": false
+ },
+ "zv55r2": {
+  "who": "zv",
+  "text": "[uneasy] It seemed to come from one side of my room. Near the mirror.",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 4.720000000000001,
+  "takes": {
+   "a": {
+    "len": 6.0,
+    "first": 0.0,
+    "last": 4.62,
+    "e_first": 0.14,
+    "e_last": 4.84,
+    "tail_db": -56.2,
+    "tail_rel": -41.7,
+    "hole": 1.22,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.77,
+    "heard": "It seemed to come from one side of my room. Near the mirror."
+   },
+   "b": {
+    "len": 6.16,
+    "first": 0.0,
+    "last": 4.46,
+    "e_first": 0.04,
+    "e_last": 4.78,
+    "tail_db": -62.2,
+    "tail_rel": -48.3,
+    "hole": 1.28,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.74,
+    "heard": "It seemed to come from one side of my room. Near the mirror."
+   }
+  },
+  "pali": false
+ },
+ "zv55r3": {
+  "who": "zv",
+  "text": "[nervous] Hello?",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 1.15,
+  "takes": {
+   "a": {
+    "len": 1.52,
+    "first": 0.0,
+    "last": 0.58,
+    "e_first": 0.14,
+    "e_last": 1.1,
+    "tail_db": -77.1,
+    "tail_rel": -61.9,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.04,
+    "heard": "Hello?"
+   },
+   "b": {
+    "len": 1.84,
+    "first": 0.0,
+    "last": 0.78,
+    "e_first": 0.04,
+    "e_last": 1.38,
+    "tail_db": -61.3,
+    "tail_rel": -44.4,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 0.75,
+    "heard": "Hello?"
+   }
+  },
+  "pali": false
+ },
+ "ch55k1": {
+  "who": "ch",
+  "text": "[nervous] Are you pranking me? Were you knocking on my door?",
+  "pick": "b",
+  "why": "the tighter read",
+  "med": 3.5999999999999996,
+  "takes": {
+   "a": {
+    "len": 4.16,
+    "first": 0.0,
+    "last": 3.7,
+    "e_first": 0.12,
+    "e_last": 3.86,
+    "tail_db": -85.1,
+    "tail_rel": -69.1,
+    "hole": 0.7,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.67,
+    "heard": "Are you pranking me? Were you knocking on my door?"
+   },
+   "b": {
+    "len": 3.92,
+    "first": 0.0,
+    "last": 3.46,
+    "e_first": 0.2,
+    "e_last": 3.66,
+    "tail_db": -84.8,
+    "tail_rel": -68.5,
+    "hole": 0.64,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.89,
+    "heard": "Are you pranking me? Were you knocking on my door?"
+   }
+  },
+  "pali": false
+ },
+ "ch55k0": {
+  "who": "ch",
+  "text": "[frightened] It was right behind my bed!",
+  "pick": "b",
+  "why": "the easier pace",
+  "med": 1.86,
+  "takes": {
+   "a": {
+    "len": 2.32,
+    "first": 0.0,
+    "last": 1.9,
+    "e_first": 0.22,
+    "e_last": 2.04,
+    "tail_db": -83.5,
+    "tail_rel": -73.1,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.3,
+    "heard": "It was right behind my bed!"
+   },
+   "b": {
+    "len": 2.32,
+    "first": 0.0,
+    "last": 1.88,
+    "e_first": 0.16,
+    "e_last": 2.06,
+    "tail_db": -83.2,
+    "tail_rel": -70.0,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.16,
+    "heard": "It was right behind my bed!"
+   }
+  },
+  "pali": false
+ },
+ "zv55k1": {
+  "who": "zv",
+  "text": "[puzzled] No. I haven't touched anything.",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 2.0500000000000003,
+  "takes": {
+   "a": {
+    "len": 2.16,
+    "first": 0.0,
+    "last": 1.92,
+    "e_first": 0.2,
+    "e_last": 2.14,
+    "tail_db": -28.1,
+    "tail_rel": -14.7,
+    "hole": 0.46,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.58,
+    "heard": "No. I haven't touched anything."
+   },
+   "b": {
+    "len": 2.24,
+    "first": 0.0,
+    "last": 1.98,
+    "e_first": 0.06,
+    "e_last": 2.22,
+    "tail_db": -25.6,
+    "tail_rel": -11.0,
+    "hole": 0.52,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.31,
+    "heard": "No. I haven't touched anything."
+   }
+  },
+  "pali": false
+ },
+ "ch55k2": {
+  "who": "ch",
+  "text": "[uneasy] Then who's knocking?",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 2.01,
+  "takes": {
+   "a": {
+    "len": 2.24,
+    "first": 0.0,
+    "last": 1.6,
+    "e_first": 0.08,
+    "e_last": 2.06,
+    "tail_db": -84.7,
+    "tail_rel": -63.7,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.52,
+    "heard": "Then who's knocking?"
+   },
+   "b": {
+    "len": 2.24,
+    "first": 0.0,
+    "last": 1.62,
+    "e_first": 0.02,
+    "e_last": 2.06,
+    "tail_db": -86.4,
+    "tail_rel": -64.9,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.47,
+    "heard": "Then who's knocking?"
+   }
+  },
+  "pali": false
+ },
+ "zv55k2": {
+  "who": "zv",
+  "text": "[serious] Something's in that wall.",
+  "pick": "a",
+  "why": "the easier pace",
+  "med": 1.77,
+  "takes": {
+   "a": {
+    "len": 2.4,
+    "first": 1.24,
+    "last": 2.2,
+    "e_first": 0.0,
+    "e_last": 2.38,
+    "tail_db": -32.2,
+    "tail_rel": -16.7,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.68,
+    "heard": "Something's in that wall."
+   },
+   "b": {
+    "len": 2.48,
+    "first": 1.54,
+    "last": 2.36,
+    "e_first": 1.3,
+    "e_last": 2.46,
+    "tail_db": -31.5,
+    "tail_rel": -17.9,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.45,
+    "heard": "Something's in that wall."
+   }
+  },
+  "pali": false
+ },
+ "ch55k3": {
+  "who": "ch",
+  "text": "[scared] Don't say that.",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 1.3599999999999999,
+  "takes": {
+   "a": {
+    "len": 1.68,
+    "first": 0.0,
+    "last": 1.18,
+    "e_first": 0.08,
+    "e_last": 1.4,
+    "tail_db": -85.2,
+    "tail_rel": -64.4,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.27,
+    "heard": "Don't say that."
+   },
+   "b": {
+    "len": 1.68,
+    "first": 0.0,
+    "last": 1.2,
+    "e_first": 0.08,
+    "e_last": 1.48,
+    "tail_db": -84.9,
+    "tail_rel": -65.3,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.14,
+    "heard": "Don't say that."
+   }
+  },
+  "pali": false
+ },
+ "zv55k3": {
+  "who": "zv",
+  "text": "[reassuring] Old building. Pipes, maybe.",
+  "pick": "b",
+  "why": "the tighter read",
+  "med": 2.09,
+  "takes": {
+   "a": {
+    "len": 2.24,
+    "first": 0.0,
+    "last": 2.08,
+    "e_first": 0.08,
+    "e_last": 2.22,
+    "tail_db": -26.4,
+    "tail_rel": -13.9,
+    "hole": 0.78,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.87,
+    "heard": "Old building. Pipes, maybe."
+   },
+   "b": {
+    "len": 2.16,
+    "first": 0.0,
+    "last": 1.88,
+    "e_first": 0.04,
+    "e_last": 2.08,
+    "tail_db": -58.2,
+    "tail_rel": -44.5,
+    "hole": 0.54,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.96,
+    "heard": "Old building. Pipes, maybe."
+   }
+  },
+  "pali": false
+ },
+ "ch55k4": {
+  "who": "ch",
+  "text": "[relieved] Pipes. Okay. Pipes.",
+  "pick": "b",
+  "why": "the tighter read",
+  "med": 2.8499999999999996,
+  "takes": {
+   "a": {
+    "len": 3.28,
+    "first": 0.0,
+    "last": 2.7,
+    "e_first": 0.08,
+    "e_last": 3.0,
+    "tail_db": -87.8,
+    "tail_rel": -63.2,
+    "hole": 0.92,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.03,
+    "heard": "Pipes. Okay. Pipes."
+   },
+   "b": {
+    "len": 3.04,
+    "first": 0.0,
+    "last": 2.58,
+    "e_first": 0.1,
+    "e_last": 2.88,
+    "tail_db": -59.3,
+    "tail_rel": -38.1,
+    "hole": 0.88,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.08,
+    "heard": "Pipes. Okay. Pipes."
+   }
+  },
+  "pali": false
+ },
+ "zv55k4": {
+  "who": "zv",
+  "text": "[uneasy] That made both of us uneasy, so I followed her into her room.",
+  "pick": "a",
+  "why": "the easier pace",
+  "med": 3.57,
+  "takes": {
+   "a": {
+    "len": 3.92,
+    "first": 0.0,
+    "last": 3.8,
+    "e_first": 0.08,
+    "e_last": 3.9,
+    "tail_db": -21.3,
+    "tail_rel": -9.0,
+    "hole": 0.68,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.4,
+    "heard": "That made both of us uneasy, so I followed her into her room."
+   },
+   "b": {
+    "len": 3.44,
+    "first": 0.0,
+    "last": 3.28,
+    "e_first": 0.1,
+    "e_last": 3.42,
+    "tail_db": -28.3,
+    "tail_rel": -16.3,
+    "hole": 0.28,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.92,
+    "heard": "That made both of us uneasy, so I followed her into her room."
+   }
+  },
+  "pali": false
+ },
+ "ch55h1": {
+  "who": "ch",
+  "text": "[nervous] I thought it was you, honestly.",
+  "pick": "a",
+  "why": "equal by every measure: the first",
+  "med": 2.5,
+  "takes": {
+   "a": {
+    "len": 2.8,
+    "first": 0.0,
+    "last": 2.3,
+    "e_first": 0.06,
+    "e_last": 2.56,
+    "tail_db": -84.8,
+    "tail_rel": -63.9,
+    "hole": 0.36,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.4,
+    "heard": "I thought it was you, honestly."
+   },
+   "b": {
+    "len": 2.96,
+    "first": 0.0,
+    "last": 2.32,
+    "e_first": 0.08,
+    "e_last": 2.58,
+    "tail_db": -84.9,
+    "tail_rel": -63.2,
+    "hole": 0.26,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.4,
+    "heard": "I thought it was you, honestly."
+   }
+  },
+  "pali": false
+ },
+ "ch55h2": {
+  "who": "ch",
+  "text": "[uneasy] It's coming from this wall.",
+  "pick": "b",
+  "why": "the tighter read",
+  "med": 2.26,
+  "takes": {
+   "a": {
+    "len": 2.48,
+    "first": 0.0,
+    "last": 1.94,
+    "e_first": 0.0,
+    "e_last": 2.28,
+    "tail_db": -85.0,
+    "tail_rel": -61.1,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.19,
+    "heard": "It's coming from this wall."
+   },
+   "b": {
+    "len": 2.4,
+    "first": 0.0,
+    "last": 1.9,
+    "e_first": 0.0,
+    "e_last": 2.24,
+    "tail_db": -85.1,
+    "tail_rel": -59.7,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.23,
+    "heard": "It's coming from this wall."
+   }
+  },
+  "pali": false
+ },
+ "zv55h1": {
+  "who": "zv",
+  "text": "[thoughtful] My room's on the other side of it.",
+  "pick": "b",
+  "why": "the only clean and whole take",
+  "med": 1.7,
+  "takes": {
+   "a": {
+    "len": 1.6,
+    "first": 0.0,
+    "last": 1.5,
+    "e_first": 0.04,
+    "e_last": 1.58,
+    "tail_db": -29.4,
+    "tail_rel": -16.4,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": false,
+    "wps": 5.19,
+    "heard": "My room's on the other side of it."
+   },
+   "b": {
+    "len": 1.92,
+    "first": 0.0,
+    "last": 1.76,
+    "e_first": 0.04,
+    "e_last": 1.9,
+    "tail_db": -32.6,
+    "tail_rel": -18.4,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 4.3,
+    "heard": "My room's on the other side of it."
+   }
+  },
+  "pali": false
+ },
+ "ch55h3": {
+  "who": "ch",
+  "text": "[nervous] So it is you.",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 2.2199999999999998,
+  "takes": {
+   "a": {
+    "len": 2.32,
+    "first": 0.0,
+    "last": 1.76,
+    "e_first": 0.08,
+    "e_last": 2.08,
+    "tail_db": -84.8,
+    "tail_rel": -61.5,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.0,
+    "heard": "So it is you."
+   },
+   "b": {
+    "len": 2.72,
+    "first": 0.0,
+    "last": 2.18,
+    "e_first": 0.04,
+    "e_last": 2.48,
+    "tail_db": -85.1,
+    "tail_rel": -61.1,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.64,
+    "heard": "So it is you."
+   }
+  },
+  "pali": false
+ },
+ "zv55h2": {
+  "who": "zv",
+  "text": "[reassuring] I'm standing right here.",
+  "pick": "b",
+  "why": "the tighter read",
+  "med": 1.6600000000000001,
+  "takes": {
+   "a": {
+    "len": 2.4,
+    "first": 0.0,
+    "last": 1.28,
+    "e_first": 0.04,
+    "e_last": 1.82,
+    "tail_db": -84.7,
+    "tail_rel": -70.7,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.25,
+    "heard": "I'm standing right here."
+   },
+   "b": {
+    "len": 2.72,
+    "first": 0.0,
+    "last": 1.5,
+    "e_first": 0.08,
+    "e_last": 1.62,
+    "tail_db": -84.7,
+    "tail_rel": -69.3,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.6,
+    "heard": "I'm standing right here."
+   }
+  },
+  "pali": false
+ },
+ "ch55m1": {
+  "who": "ch",
+  "text": "[frightened] Zav.",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 1.09,
+  "takes": {
+   "a": {
+    "len": 1.2,
+    "first": 0.0,
+    "last": 0.74,
+    "e_first": 0.08,
+    "e_last": 1.06,
+    "tail_db": -87.5,
+    "tail_rel": -67.1,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.02,
+    "heard": "Zav."
+   },
+   "b": {
+    "len": 1.52,
+    "first": 0.0,
+    "last": 1.12,
+    "e_first": 0.04,
+    "e_last": 1.24,
+    "tail_db": -85.4,
+    "tail_rel": -62.8,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 0.83,
+    "heard": "Zav."
+   }
+  },
+  "pali": false
+ },
+ "zv55m1": {
+  "who": "zv",
+  "text": "[uneasy] One side of the mirror was shaking. Neither of us was anywhere near it.",
+  "pick": "c",
+  "why": "the tighter read",
+  "med": 5.07,
+  "takes": {
+   "a": {
+    "len": 5.76,
+    "first": 0.0,
+    "last": 5.74,
+    "e_first": 0.1,
+    "e_last": 5.74,
+    "tail_db": -25.8,
+    "tail_rel": -12.0,
+    "hole": 1.48,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": false,
+    "wps": 2.48,
+    "heard": "One side of the mirror was shaking. Neither of us was anywhere near it."
+   },
+   "b": {
+    "len": 5.28,
+    "first": 0.0,
+    "last": 5.26,
+    "e_first": 0.14,
+    "e_last": 5.26,
+    "tail_db": -28.8,
+    "tail_rel": -14.1,
+    "hole": 1.56,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": false,
+    "wps": 2.73,
+    "heard": "One side of the mirror was shaking. Neither of us was anywhere near it."
+   },
+   "c": {
+    "len": 4.8,
+    "first": 0.0,
+    "last": 4.78,
+    "e_first": 0.14,
+    "e_last": 4.78,
+    "tail_db": -26.8,
+    "tail_rel": -12.8,
+    "hole": 1.4,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": false,
+    "wps": 3.02,
+    "heard": "One side of the mirror was shaking. Neither of us was anywhere near it."
+   },
+   "d": {
+    "len": 5.12,
+    "first": 0.0,
+    "last": 5.1,
+    "e_first": 0.08,
+    "e_last": 5.1,
+    "tail_db": -27.0,
+    "tail_rel": -13.1,
+    "hole": 1.46,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": false,
+    "wps": 2.79,
+    "heard": "One side of the mirror was shaking. Neither of us was anywhere near it."
+   }
+  },
+  "pali": false
+ },
+ "ch55m2": {
+  "who": "ch",
+  "text": "[flustered] Sorry. Sorry.",
+  "pick": "a",
+  "why": "equal by every measure: the first",
+  "med": 1.7599999999999998,
+  "takes": {
+   "a": {
+    "len": 2.24,
+    "first": 0.0,
+    "last": 1.58,
+    "e_first": 0.12,
+    "e_last": 1.88,
+    "tail_db": -84.8,
+    "tail_rel": -69.5,
+    "hole": 0.82,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.14,
+    "heard": "Sorry. Sorry."
+   },
+   "b": {
+    "len": 2.24,
+    "first": 0.0,
+    "last": 1.6,
+    "e_first": 0.18,
+    "e_last": 1.94,
+    "tail_db": -85.1,
+    "tail_rel": -68.7,
+    "hole": 0.76,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.14,
+    "heard": "Sorry. Sorry."
+   }
+  },
+  "pali": false
+ },
+ "ch55m3": {
+  "who": "ch",
+  "text": "[pained] Ah! My wrist...",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 1.7699999999999998,
+  "takes": {
+   "a": {
+    "len": 2.16,
+    "first": 0.0,
+    "last": 1.5,
+    "e_first": 0.14,
+    "e_last": 1.88,
+    "tail_db": -85.0,
+    "tail_rel": -66.4,
+    "hole": 0.28,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.72,
+    "heard": "Ah! My wrist!"
+   },
+   "b": {
+    "len": 2.24,
+    "first": 0.0,
+    "last": 1.5,
+    "e_first": 0.08,
+    "e_last": 1.88,
+    "tail_db": -84.7,
+    "tail_rel": -68.6,
+    "hole": 0.32,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.67,
+    "heard": "Ah! My wrist!"
+   }
+  },
+  "pali": false
+ },
+ "zv55m2": {
+  "who": "zv",
+  "text": "[solemn] Standing there, I felt that familiar sensation. By now I recognised it. I knew something was about to happen.",
+  "pick": "b",
+  "why": "the tighter read",
+  "med": 9.05,
+  "takes": {
+   "a": {
+    "len": 9.36,
+    "first": 0.0,
+    "last": 9.18,
+    "e_first": 0.02,
+    "e_last": 9.34,
+    "tail_db": -27.4,
+    "tail_rel": -13.7,
+    "hole": 1.56,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.04,
+    "heard": "Standing there, I felt that familiar sensation. By now I recognised it. I knew something was about to happen."
+   },
+   "b": {
+    "len": 8.88,
+    "first": 0.0,
+    "last": 8.66,
+    "e_first": 0.08,
+    "e_last": 8.86,
+    "tail_db": -37.0,
+    "tail_rel": -25.3,
+    "hole": 1.06,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.16,
+    "heard": "Standing there, I felt that familiar sensation. By now I recognised it. I knew something was about to happen."
+   }
+  },
+  "pali": false
+ },
+ "ch55m4": {
+  "who": "ch",
+  "text": "[worried] Zav? You okay? Your face is...",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 3.3,
+  "takes": {
+   "a": {
+    "len": 3.68,
+    "first": 0.0,
+    "last": 3.66,
+    "e_first": 0.16,
+    "e_last": 3.42,
+    "tail_db": -84.8,
+    "tail_rel": -61.7,
+    "hole": 0.68,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.84,
+    "heard": "Zav? You okay? Your face is..."
+   },
+   "b": {
+    "len": 3.52,
+    "first": 0.0,
+    "last": 3.5,
+    "e_first": 0.1,
+    "e_last": 3.44,
+    "tail_db": -74.2,
+    "tail_rel": -52.0,
+    "hole": 0.68,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.8,
+    "heard": "Zav? You okay? Your face is..."
+   }
+  },
+  "pali": false
+ },
+ "ck55a1": {
+  "who": "ck",
+  "text": "[polite] Twelfth floor, khrap. Twelve-oh-three, twelve-oh-five.",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 3.45,
+  "takes": {
+   "a": {
+    "len": 3.76,
+    "first": 0.0,
+    "last": 3.44,
+    "e_first": 0.08,
+    "e_last": 3.48,
+    "tail_db": -80.6,
+    "tail_rel": -63.7,
+    "hole": 0.42,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.65,
+    "heard": "Twelfth floor, khrap. Twelve -oh -three, twelve -oh -five."
+   },
+   "b": {
+    "len": 3.92,
+    "first": 0.0,
+    "last": 3.42,
+    "e_first": 0.08,
+    "e_last": 3.58,
+    "tail_db": -85.2,
+    "tail_rel": -68.7,
+    "hole": 0.38,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.57,
+    "heard": "Twelfth floor, khrap. Twelve -oh -three, twelve -oh -five."
+   }
+  },
+  "pali": false
+ },
+ "ck55a2": {
+  "who": "ck",
+  "text": "[kind] Ice for the wrist, khrap?",
+  "pick": "a",
+  "why": "the easier pace",
+  "med": 1.52,
+  "takes": {
+   "a": {
+    "len": 1.84,
+    "first": 0.0,
+    "last": 1.52,
+    "e_first": 0.1,
+    "e_last": 1.66,
+    "tail_db": -84.8,
+    "tail_rel": -66.6,
+    "hole": 0.3,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.21,
+    "heard": "Ice for the wrist, Khrap?"
+   },
+   "b": {
+    "len": 1.84,
+    "first": 0.0,
+    "last": 1.44,
+    "e_first": 0.1,
+    "e_last": 1.58,
+    "tail_db": -84.7,
+    "tail_rel": -65.5,
+    "hole": 0.26,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.38,
+    "heard": "Ice for the wrist, Khrap?"
+   }
+  },
+  "pali": false
+ },
+ "zv55l1": {
+  "who": "zv",
+  "text": "[awed] The connection came through strongly. I could see, I could hear, I knew exactly where I was. But I couldn't control my body, or the words coming out of my mouth.",
+  "pick": "b",
+  "why": "the tighter read",
+  "med": 12.91,
+  "takes": {
+   "a": {
+    "len": 13.52,
+    "first": 0.0,
+    "last": 13.36,
+    "e_first": 0.06,
+    "e_last": 13.5,
+    "tail_db": -36.9,
+    "tail_rel": -21.9,
+    "hole": 1.44,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.31,
+    "heard": "The connection came through strongly. I could see, I could hear, I knew exactly where I was. But I couldn't control my body, or the words coming out of my mouth."
+   },
+   "b": {
+    "len": 12.48,
+    "first": 0.0,
+    "last": 12.24,
+    "e_first": 0.08,
+    "e_last": 12.46,
+    "tail_db": -32.3,
+    "tail_rel": -18.6,
+    "hole": 1.46,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.5,
+    "heard": "The connection came through strongly. I could see, I could hear, I knew exactly where I was. But I couldn't control my body, or the words coming out of my mouth."
+   }
+  },
+  "pali": false
+ },
+ "zv55l2": {
+  "who": "zv",
+  "text": "[reflective] It wasn't simply chanting. It felt like an exchange.",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 4.43,
+  "takes": {
+   "a": {
+    "len": 4.56,
+    "first": 0.0,
+    "last": 4.28,
+    "e_first": 0.16,
+    "e_last": 4.54,
+    "tail_db": -13.0,
+    "tail_rel": 2.3,
+    "hole": 1.18,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.05,
+    "heard": "It wasn't simply chanting. It felt like an exchange."
+   },
+   "b": {
+    "len": 4.64,
+    "first": 0.0,
+    "last": 4.28,
+    "e_first": 0.14,
+    "e_last": 4.62,
+    "tail_db": -24.0,
+    "tail_rel": -8.4,
+    "hole": 1.56,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.01,
+    "heard": "It wasn't simply chanting. It felt like an exchange."
+   }
+  },
+  "pali": false
+ },
+ "zv55l3": {
+  "who": "zv",
+  "text": "[calm] Don't move. Let it talk.",
+  "pick": "a",
+  "why": "equal by every measure: the first",
+  "med": 2.1999999999999997,
+  "takes": {
+   "a": {
+    "len": 2.32,
+    "first": 0.0,
+    "last": 2.14,
+    "e_first": 0.1,
+    "e_last": 2.3,
+    "tail_db": -38.9,
+    "tail_rel": -26.1,
+    "hole": 0.84,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.27,
+    "heard": "Don't move. Let it talk."
+   },
+   "b": {
+    "len": 2.32,
+    "first": 0.0,
+    "last": 2.14,
+    "e_first": 0.1,
+    "e_last": 2.3,
+    "tail_db": -31.4,
+    "tail_rel": -17.7,
+    "hole": 0.98,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.27,
+    "heard": "Don't move. Let it talk."
+   }
+  },
+  "pali": false
+ },
+ "zv55q1": {
+  "who": "zv",
+  "text": "[reflective] Eventually it went quiet, and I had control again. I still don't know what was discussed.",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 6.2700000000000005,
+  "takes": {
+   "a": {
+    "len": 5.84,
+    "first": 0.0,
+    "last": 5.58,
+    "e_first": 0.1,
+    "e_last": 5.82,
+    "tail_db": -23.0,
+    "tail_rel": -10.3,
+    "hole": 1.14,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.8,
+    "heard": "Eventually it went quiet, and I had control again. I still don't know what was discussed."
+   },
+   "b": {
+    "len": 6.96,
+    "first": 0.0,
+    "last": 6.7,
+    "e_first": 0.12,
+    "e_last": 6.94,
+    "tail_db": -20.2,
+    "tail_rel": -7.0,
+    "hole": 1.5,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.35,
+    "heard": "Eventually it went quiet, and I had control again. I still don't know what was discussed."
+   }
+  },
+  "pali": false
+ },
+ "zv55q2": {
+  "who": "zv",
+  "text": "[firm] But I had one extremely strong instinct. Change the room. I didn't argue with it.",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 7.390000000000001,
+  "takes": {
+   "a": {
+    "len": 7.52,
+    "first": 0.0,
+    "last": 7.46,
+    "e_first": 0.14,
+    "e_last": 7.5,
+    "tail_db": -34.3,
+    "tail_rel": -19.2,
+    "hole": 1.26,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.04,
+    "heard": "But I had one extremely strong instinct. Change the room. I didn't argue with it."
+   },
+   "b": {
+    "len": 7.52,
+    "first": 0.0,
+    "last": 7.44,
+    "e_first": 0.08,
+    "e_last": 7.5,
+    "tail_db": -37.8,
+    "tail_rel": -24.2,
+    "hole": 1.5,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.02,
+    "heard": "But I had one extremely strong instinct. Change the room. I didn't argue with it."
+   }
+  },
+  "pali": false
+ },
+ "ch55a1": {
+  "who": "ch",
+  "text": "[uncertain] Okay.",
+  "pick": "b",
+  "why": "by the voice: b reads 0.52 to her long lines, a 0.39; the same length, both clean",
+  "med": 1.22,
+  "takes": {
+   "a": {
+    "len": 1.44,
+    "first": 0.0,
+    "last": 0.74,
+    "e_first": 0.1,
+    "e_last": 1.3,
+    "tail_db": -81.3,
+    "tail_rel": -59.8,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 0.83,
+    "heard": "Okay."
+   },
+   "b": {
+    "len": 1.44,
+    "first": 0.0,
+    "last": 0.76,
+    "e_first": 0.1,
+    "e_last": 1.34,
+    "tail_db": -72.0,
+    "tail_rel": -49.6,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 0.81,
+    "heard": "Okay."
+   }
+  },
+  "pali": false
+ },
+ "ch55a2": {
+  "who": "ch",
+  "text": "[worried] You're sure?",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 1.39,
+  "takes": {
+   "a": {
+    "len": 1.44,
+    "first": 0.0,
+    "last": 0.92,
+    "e_first": 0.04,
+    "e_last": 1.4,
+    "tail_db": -60.1,
+    "tail_rel": -37.7,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.47,
+    "heard": "You're sure?"
+   },
+   "b": {
+    "len": 1.52,
+    "first": 0.0,
+    "last": 0.88,
+    "e_first": 0.0,
+    "e_last": 1.42,
+    "tail_db": -81.8,
+    "tail_rel": -58.4,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.41,
+    "heard": "You're sure?"
+   }
+  },
+  "pali": false
+ },
+ "zv55a1": {
+  "who": "zv",
+  "text": "[firm] Go. I'll come out.",
+  "pick": "a",
+  "why": "by the voice: a reads 0.41, b 0.29; the same length, both clean",
+  "med": 1.73,
+  "takes": {
+   "a": {
+    "len": 1.84,
+    "first": 0.0,
+    "last": 1.72,
+    "e_first": 0.06,
+    "e_last": 1.8,
+    "tail_db": -42.2,
+    "tail_rel": -29.0,
+    "hole": 0.8,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.3,
+    "heard": "Go. I'll come out."
+   },
+   "b": {
+    "len": 1.84,
+    "first": 0.0,
+    "last": 1.72,
+    "e_first": 0.06,
+    "e_last": 1.78,
+    "tail_db": -48.3,
+    "tail_rel": -35.3,
+    "hole": 0.74,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.33,
+    "heard": "Go. I'll come out."
+   }
+  },
+  "pali": false
+ },
+ "ch55a9": {
+  "who": "ch",
+  "text": "[confused] If it's pipes, why do I have to go out?",
+  "pick": "b",
+  "why": "the easier pace",
+  "med": 2.9,
+  "takes": {
+   "a": {
+    "len": 3.2,
+    "first": 0.0,
+    "last": 2.68,
+    "e_first": 0.12,
+    "e_last": 2.92,
+    "tail_db": -86.6,
+    "tail_rel": -66.4,
+    "hole": 0.6,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.57,
+    "heard": "If it's pipes, why do I have to go out?"
+   },
+   "b": {
+    "len": 3.36,
+    "first": 0.0,
+    "last": 2.86,
+    "e_first": 0.12,
+    "e_last": 3.12,
+    "tail_db": -85.1,
+    "tail_rel": -66.4,
+    "hole": 0.46,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.33,
+    "heard": "If it's pipes, why do I have to go out?"
+   }
+  },
+  "pali": false
+ },
+ "zv55a9": {
+  "who": "zv",
+  "text": "[urgent] Please. Just wait outside.",
+  "pick": "b",
+  "why": "the tighter read",
+  "med": 1.82,
+  "takes": {
+   "a": {
+    "len": 2.16,
+    "first": 0.0,
+    "last": 1.98,
+    "e_first": 0.06,
+    "e_last": 2.14,
+    "tail_db": -30.5,
+    "tail_rel": -16.6,
+    "hole": 0.68,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.92,
+    "heard": "Please. Just wait outside."
+   },
+   "b": {
+    "len": 2.24,
+    "first": 0.0,
+    "last": 1.46,
+    "e_first": 0.06,
+    "e_last": 1.62,
+    "tail_db": -61.8,
+    "tail_rel": -46.9,
+    "hole": 0.32,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.56,
+    "heard": "Please. Just wait outside."
+   }
+  },
+  "pali": false
+ },
+ "zv55a2": {
+  "who": "zv",
+  "text": "[calm] She stepped outside, and I stayed alone.",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 2.8899999999999997,
+  "takes": {
+   "a": {
+    "len": 2.64,
+    "first": 0.0,
+    "last": 2.42,
+    "e_first": 0.06,
+    "e_last": 2.62,
+    "tail_db": -25.5,
+    "tail_rel": -10.7,
+    "hole": 0.46,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.73,
+    "heard": "She stepped outside, and I stayed alone."
+   },
+   "b": {
+    "len": 3.28,
+    "first": 0.0,
+    "last": 3.04,
+    "e_first": 0.04,
+    "e_last": 3.26,
+    "tail_db": -27.8,
+    "tail_rel": -13.3,
+    "hole": 0.9,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.17,
+    "heard": "She stepped outside, and I stayed alone."
+   }
+  },
+  "pali": false
+ },
+ "ch55a3": {
+  "who": "ch",
+  "text": "[shaken] I could hear you. Talking. Who were you talking to?",
+  "pick": "b",
+  "why": "the tighter read",
+  "med": 4.109999999999999,
+  "takes": {
+   "a": {
+    "len": 4.48,
+    "first": 0.0,
+    "last": 4.14,
+    "e_first": 0.12,
+    "e_last": 4.3,
+    "tail_db": -75.5,
+    "tail_rel": -59.9,
+    "hole": 0.82,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.39,
+    "heard": "I could hear you. Talking. Who were you talking to?"
+   },
+   "b": {
+    "len": 4.32,
+    "first": 0.0,
+    "last": 4.06,
+    "e_first": 0.14,
+    "e_last": 4.18,
+    "tail_db": -71.7,
+    "tail_rel": -56.3,
+    "hole": 0.82,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.48,
+    "heard": "I could hear you. Talking. Who were you talking to?"
+   }
+  },
+  "pali": false
+ },
+ "zv55a3": {
+  "who": "zv",
+  "text": "[tired] I don't know.",
+  "pick": "a",
+  "why": "by the voice: a reads 0.32 to his long lines, b 0.15; both clean, a the slower tired read",
+  "med": 0.97,
+  "takes": {
+   "a": {
+    "len": 1.52,
+    "first": 0.0,
+    "last": 0.9,
+    "e_first": 0.16,
+    "e_last": 1.3,
+    "tail_db": -54.5,
+    "tail_rel": -42.0,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.63,
+    "heard": "I don't know."
+   },
+   "b": {
+    "len": 1.52,
+    "first": 0.0,
+    "last": 0.68,
+    "e_first": 0.14,
+    "e_last": 0.94,
+    "tail_db": -68.5,
+    "tail_rel": -54.4,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.75,
+    "heard": "I don't know."
+   }
+  },
+  "pali": false
+ },
+ "ch55a4": {
+  "who": "ch",
+  "text": "[stunned] You don't know.",
+  "pick": "b",
+  "why": "the tighter read",
+  "med": 1.77,
+  "takes": {
+   "a": {
+    "len": 2.08,
+    "first": 0.0,
+    "last": 1.48,
+    "e_first": 0.04,
+    "e_last": 1.9,
+    "tail_db": -84.7,
+    "tail_rel": -63.5,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.61,
+    "heard": "You don't know."
+   },
+   "b": {
+    "len": 1.84,
+    "first": 0.0,
+    "last": 1.3,
+    "e_first": 0.04,
+    "e_last": 1.72,
+    "tail_db": -82.5,
+    "tail_rel": -60.8,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.79,
+    "heard": "You don't know."
+   }
+  },
+  "pali": false
+ },
+ "zv55a4": {
+  "who": "zv",
+  "text": "[firm] We need to change rooms. Both of them.",
+  "pick": "a",
+  "why": "the easier pace",
+  "med": 2.8,
+  "takes": {
+   "a": {
+    "len": 3.44,
+    "first": 0.0,
+    "last": 3.24,
+    "e_first": 0.06,
+    "e_last": 3.38,
+    "tail_db": -48.2,
+    "tail_rel": -34.3,
+    "hole": 1.18,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.41,
+    "heard": "We need to change rooms. Both of them."
+   },
+   "b": {
+    "len": 2.48,
+    "first": 0.0,
+    "last": 2.4,
+    "e_first": 0.18,
+    "e_last": 2.46,
+    "tail_db": -29.3,
+    "tail_rel": -18.3,
+    "hole": 0.76,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.51,
+    "heard": "We need to change rooms. Both of them."
+   }
+  },
+  "pali": false
+ },
+ "ck55a3": {
+  "who": "ck",
+  "text": "[weary] ห้องเก้าหนึ่งสี่... อีกแล้วเหรอ",
+  "pick": "a",
+  "why": "the Thai line, read by its measures and his voice: a clean, the tighter read, 0.78 to his own lines",
+  "med": 3.1,
+  "takes": {
+   "a": {
+    "len": 3.2,
+    "first": 1.78,
+    "last": 3.18,
+    "e_first": 0.06,
+    "e_last": 3.14,
+    "tail_db": -61.0,
+    "tail_rel": -38.1,
+    "hole": 0.0,
+    "sim": 0.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 0.0,
+    "heard": "หก้อหม่สี่สี่หรอรอนึ่หรอนึ่ฑรอน หีก้อนึ่หรอน หีก้ม่่สีก่อนึ่ยอน"
+   },
+   "b": {
+    "len": 3.44,
+    "first": 0.0,
+    "last": 2.88,
+    "e_first": 0.1,
+    "e_last": 3.22,
+    "tail_db": -84.7,
+    "tail_rel": -62.1,
+    "hole": 0.0,
+    "sim": 0.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 0.0,
+    "heard": "ค่ย�rock ฿มงเรอนุฝ� maneuvers"
+   }
+  },
+  "pali": false
+ },
+ "ch55a5": {
+  "who": "ch",
+  "text": "[uneasy] He didn't even ask why.",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 2.4299999999999997,
+  "takes": {
+   "a": {
+    "len": 2.72,
+    "first": 0.0,
+    "last": 2.14,
+    "e_first": 0.06,
+    "e_last": 2.48,
+    "tail_db": -84.7,
+    "tail_rel": -59.7,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.07,
+    "heard": "He didn't even ask why."
+   },
+   "b": {
+    "len": 2.64,
+    "first": 0.0,
+    "last": 2.08,
+    "e_first": 0.0,
+    "e_last": 2.44,
+    "tail_db": -84.7,
+    "tail_rel": -59.9,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.05,
+    "heard": "He didn't even ask why."
+   }
+  },
+  "pali": false
+ },
+ "ch55a6": {
+  "who": "ch",
+  "text": "[tired] You awake?",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 1.51,
+  "takes": {
+   "a": {
+    "len": 1.6,
+    "first": 0.0,
+    "last": 0.92,
+    "e_first": 0.04,
+    "e_last": 1.5,
+    "tail_db": -77.1,
+    "tail_rel": -53.1,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.37,
+    "heard": "You awake?"
+   },
+   "b": {
+    "len": 1.68,
+    "first": 0.0,
+    "last": 1.08,
+    "e_first": 0.04,
+    "e_last": 1.6,
+    "tail_db": -71.9,
+    "tail_rel": -46.7,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.28,
+    "heard": "You awake?"
+   }
+  },
+  "pali": false
+ },
+ "zv55a5": {
+  "who": "zv",
+  "text": "[tired] Yes.",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 0.5399999999999999,
+  "takes": {
+   "a": {
+    "len": 1.68,
+    "first": 0.0,
+    "last": 1.42,
+    "e_first": 1.2,
+    "e_last": 1.66,
+    "tail_db": -16.5,
+    "tail_rel": 1.3,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.17,
+    "heard": "Yes."
+   },
+   "b": {
+    "len": 1.68,
+    "first": 0.0,
+    "last": 1.3,
+    "e_first": 1.04,
+    "e_last": 1.66,
+    "tail_db": -38.0,
+    "tail_rel": -20.4,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.61,
+    "heard": "Yes."
+   }
+  },
+  "pali": false
+ },
+ "ch55a7": {
+  "who": "ch",
+  "text": "[relieved] Me too. Still seven?",
+  "pick": "b",
+  "why": "the tighter read",
+  "med": 2.54,
+  "takes": {
+   "a": {
+    "len": 2.72,
+    "first": 0.0,
+    "last": 2.32,
+    "e_first": 0.04,
+    "e_last": 2.6,
+    "tail_db": -70.2,
+    "tail_rel": -46.9,
+    "hole": 0.66,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.56,
+    "heard": "Me too. Still seven?"
+   },
+   "b": {
+    "len": 2.8,
+    "first": 0.0,
+    "last": 2.24,
+    "e_first": 0.04,
+    "e_last": 2.56,
+    "tail_db": -85.0,
+    "tail_rel": -62.2,
+    "hole": 0.7,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.59,
+    "heard": "Me too. Still seven?"
+   }
+  },
+  "pali": false
+ },
+ "zv55a6": {
+  "who": "zv",
+  "text": "[warm] Seven.",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 0.59,
+  "takes": {
+   "a": {
+    "len": 0.64,
+    "first": 0.0,
+    "last": 0.4,
+    "e_first": 0.04,
+    "e_last": 0.62,
+    "tail_db": -45.0,
+    "tail_rel": -31.9,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.72,
+    "heard": "Seven."
+   },
+   "b": {
+    "len": 0.88,
+    "first": 0.0,
+    "last": 0.42,
+    "e_first": 0.0,
+    "e_last": 0.6,
+    "tail_db": -57.6,
+    "tail_rel": -41.6,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.67,
+    "heard": "Seven."
+   }
+  },
+  "pali": false
+ },
+ "ch55b1": {
+  "who": "ch",
+  "text": "[panicked] Yes. Okay. Yes.",
+  "pick": "b",
+  "why": "the tighter read",
+  "med": 2.3899999999999997,
+  "takes": {
+   "a": {
+    "len": 2.88,
+    "first": 0.0,
+    "last": 2.28,
+    "e_first": 0.12,
+    "e_last": 2.6,
+    "tail_db": -85.2,
+    "tail_rel": -71.9,
+    "hole": 0.76,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.21,
+    "heard": "Yes. Okay. Yes."
+   },
+   "b": {
+    "len": 2.64,
+    "first": 0.0,
+    "last": 2.12,
+    "e_first": 0.12,
+    "e_last": 2.42,
+    "tail_db": -82.1,
+    "tail_rel": -68.7,
+    "hole": 0.62,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.3,
+    "heard": "Yes. Okay. Yes."
+   }
+  },
+  "pali": false
+ },
+ "ch55b2": {
+  "who": "ch",
+  "text": "[frantic] Zav? Come on. Zav!",
+  "pick": "b",
+  "why": "the tighter read",
+  "med": 2.04,
+  "takes": {
+   "a": {
+    "len": 2.48,
+    "first": 0.0,
+    "last": 2.06,
+    "e_first": 0.1,
+    "e_last": 2.18,
+    "tail_db": -84.8,
+    "tail_rel": -73.3,
+    "hole": 0.42,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.92,
+    "heard": "Zav? Come on. Zav!"
+   },
+   "b": {
+    "len": 2.32,
+    "first": 0.0,
+    "last": 1.96,
+    "e_first": 0.02,
+    "e_last": 2.02,
+    "tail_db": -84.8,
+    "tail_rel": -75.9,
+    "hole": 0.34,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.0,
+    "heard": "Zav? Come on. Zav!"
+   }
+  },
+  "pali": false
+ },
+ "ch55b3": {
+  "who": "ch",
+  "text": "[pleading] Zav. Please.",
+  "pick": "a",
+  "why": "equal by every measure: the first",
+  "med": 2.1599999999999997,
+  "takes": {
+   "a": {
+    "len": 2.32,
+    "first": 0.0,
+    "last": 1.72,
+    "e_first": 0.1,
+    "e_last": 2.26,
+    "tail_db": -63.2,
+    "tail_rel": -39.1,
+    "hole": 0.54,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 0.93,
+    "heard": "Zav. Please."
+   },
+   "b": {
+    "len": 2.32,
+    "first": 0.0,
+    "last": 1.68,
+    "e_first": 0.1,
+    "e_last": 2.26,
+    "tail_db": -59.0,
+    "tail_rel": -34.2,
+    "hole": 0.7,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 0.93,
+    "heard": "Zav. Please."
+   }
+  },
+  "pali": false
+ },
+ "ch55b4": {
+  "who": "ch",
+  "text": "[shaken] You were talking. To the mirror. What was that? What language was that?",
+  "pick": "b",
+  "why": "the tighter read",
+  "med": 5.0,
+  "takes": {
+   "a": {
+    "len": 5.36,
+    "first": 0.0,
+    "last": 5.12,
+    "e_first": 0.2,
+    "e_last": 5.22,
+    "tail_db": -69.3,
+    "tail_rel": -51.1,
+    "hole": 0.5,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.59,
+    "heard": "You were talking to the mirror. What was that? What language was that?"
+   },
+   "b": {
+    "len": 5.28,
+    "first": 0.0,
+    "last": 4.98,
+    "e_first": 0.14,
+    "e_last": 5.12,
+    "tail_db": -76.2,
+    "tail_rel": -58.0,
+    "hole": 0.48,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.61,
+    "heard": "You were talking to the mirror. What was that? What language was that?"
+   }
+  },
+  "pali": false
+ },
+ "zv55b1": {
+  "who": "zv",
+  "text": "[tired] I don't know.",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 1.28,
+  "takes": {
+   "a": {
+    "len": 1.36,
+    "first": 0.0,
+    "last": 0.7,
+    "e_first": 0.06,
+    "e_last": 1.02,
+    "tail_db": -65.4,
+    "tail_rel": -50.6,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.12,
+    "heard": "I don't know."
+   },
+   "b": {
+    "len": 2.48,
+    "first": 0.0,
+    "last": 1.56,
+    "e_first": 0.14,
+    "e_last": 1.74,
+    "tail_db": -70.0,
+    "tail_rel": -45.1,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.88,
+    "heard": "I don't know."
+   }
+  },
+  "pali": false
+ },
+ "ch55b5": {
+  "who": "ch",
+  "text": "[worried] Does that happen a lot?",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 1.63,
+  "takes": {
+   "a": {
+    "len": 1.76,
+    "first": 0.0,
+    "last": 1.34,
+    "e_first": 0.08,
+    "e_last": 1.7,
+    "tail_db": -64.2,
+    "tail_rel": -40.0,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.09,
+    "heard": "Does that happen a lot?"
+   },
+   "b": {
+    "len": 1.84,
+    "first": 0.0,
+    "last": 1.4,
+    "e_first": 0.1,
+    "e_last": 1.74,
+    "tail_db": -71.0,
+    "tail_rel": -47.5,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.05,
+    "heard": "Does that happen a lot?"
+   }
+  },
+  "pali": false
+ },
+ "zv55b2": {
+  "who": "zv",
+  "text": "[subdued] Not like that.",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 1.2,
+  "takes": {
+   "a": {
+    "len": 1.04,
+    "first": 0.0,
+    "last": 0.86,
+    "e_first": 0.08,
+    "e_last": 1.02,
+    "tail_db": -26.0,
+    "tail_rel": -8.9,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.19,
+    "heard": "Not like that."
+   },
+   "b": {
+    "len": 2.4,
+    "first": 0.0,
+    "last": 0.96,
+    "e_first": 0.06,
+    "e_last": 1.52,
+    "tail_db": -85.0,
+    "tail_rel": -64.8,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.05,
+    "heard": "Not like that."
+   }
+  },
+  "pali": false
+ },
+ "zv55b3": {
+  "who": "zv",
+  "text": "[regretful] We tried to leave together. It came through me at the door anyway, with her right behind me.",
+  "pick": "d",
+  "why": "the only clean and whole take",
+  "med": 5.94,
+  "takes": {
+   "a": {
+    "len": 5.28,
+    "first": 0.0,
+    "last": 5.26,
+    "e_first": 0.08,
+    "e_last": 5.26,
+    "tail_db": -19.6,
+    "tail_rel": -8.1,
+    "hole": 0.88,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": false,
+    "wps": 3.47,
+    "heard": "We tried to leave together. It came through me at the door anyway, with her right behind me."
+   },
+   "b": {
+    "len": 7.36,
+    "first": 0.0,
+    "last": 7.34,
+    "e_first": 0.14,
+    "e_last": 7.34,
+    "tail_db": -16.7,
+    "tail_rel": -3.9,
+    "hole": 1.34,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": false,
+    "wps": 2.5,
+    "heard": "We tried to leave together. It came through me at the door anyway, with her right behind me."
+   },
+   "c": {
+    "len": 5.6,
+    "first": 0.0,
+    "last": 5.58,
+    "e_first": 0.14,
+    "e_last": 5.58,
+    "tail_db": -17.2,
+    "tail_rel": -6.6,
+    "hole": 0.68,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": false,
+    "wps": 3.31,
+    "heard": "We tried to leave together. It came through me at the door anyway, with her right behind me."
+   },
+   "d": {
+    "len": 6.64,
+    "first": 0.0,
+    "last": 6.62,
+    "e_first": 0.18,
+    "e_last": 6.62,
+    "tail_db": -23.4,
+    "tail_rel": -12.4,
+    "hole": 1.34,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.8,
+    "heard": "We tried to leave together. It came through me at the door anyway, with her right behind me."
+   }
+  },
+  "pali": false
+ },
+ "ch55b6": {
+  "who": "ch",
+  "text": "[strained] No, I'm okay. Just a weird hotel. Yeah. I'll tell you when I'm back.",
+  "pick": "b",
+  "why": "the tighter read",
+  "med": 5.970000000000001,
+  "takes": {
+   "a": {
+    "len": 6.32,
+    "first": 0.0,
+    "last": 6.0,
+    "e_first": 0.12,
+    "e_last": 6.16,
+    "tail_db": -64.4,
+    "tail_rel": -45.6,
+    "hole": 0.76,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.32,
+    "heard": "No, I'm okay. Just a weird hotel. Yeah. I'll tell you when I'm back."
+   },
+   "b": {
+    "len": 6.24,
+    "first": 0.0,
+    "last": 5.94,
+    "e_first": 0.18,
+    "e_last": 6.08,
+    "tail_db": -67.0,
+    "tail_rel": -48.1,
+    "hole": 0.74,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.37,
+    "heard": "No, I'm okay. Just a weird hotel. Yeah. I'll tell you when I'm back."
+   }
+  },
+  "pali": false
+ },
+ "ch55c1": {
+  "who": "ch",
+  "text": "[nervous] Shake you how? Like, hard?",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 2.87,
+  "takes": {
+   "a": {
+    "len": 3.12,
+    "first": 0.0,
+    "last": 2.66,
+    "e_first": 0.08,
+    "e_last": 2.88,
+    "tail_db": -86.1,
+    "tail_rel": -63.8,
+    "hole": 0.58,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.79,
+    "heard": "Shake you how? Like, hard?"
+   },
+   "b": {
+    "len": 3.36,
+    "first": 0.0,
+    "last": 2.8,
+    "e_first": 0.18,
+    "e_last": 3.12,
+    "tail_db": -88.0,
+    "tail_rel": -65.7,
+    "hole": 0.6,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.7,
+    "heard": "Shake you how? Like, hard?"
+   }
+  },
+  "pali": false
+ },
+ "zv55c1": {
+  "who": "zv",
+  "text": "[serious] If it goes wrong. You'll know.",
+  "pick": "b",
+  "why": "the tighter read",
+  "med": 2.6399999999999997,
+  "takes": {
+   "a": {
+    "len": 2.8,
+    "first": 0.0,
+    "last": 2.54,
+    "e_first": 0.08,
+    "e_last": 2.78,
+    "tail_db": -44.2,
+    "tail_rel": -30.1,
+    "hole": 0.94,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.22,
+    "heard": "If it goes wrong. You'll know."
+   },
+   "b": {
+    "len": 2.8,
+    "first": 0.0,
+    "last": 2.48,
+    "e_first": 0.12,
+    "e_last": 2.7,
+    "tail_db": -63.3,
+    "tail_rel": -47.2,
+    "hole": 0.88,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.33,
+    "heard": "If it goes wrong. You'll know."
+   }
+  },
+  "pali": false
+ },
+ "ch55c2": {
+  "who": "ch",
+  "text": "[panicked] Zav! Zav, wake up!",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 2.0700000000000003,
+  "takes": {
+   "a": {
+    "len": 2.24,
+    "first": 0.0,
+    "last": 1.88,
+    "e_first": 0.04,
+    "e_last": 2.04,
+    "tail_db": -84.7,
+    "tail_rel": -74.5,
+    "hole": 0.36,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.0,
+    "heard": "Zav! Zav, wake up!"
+   },
+   "b": {
+    "len": 2.4,
+    "first": 0.0,
+    "last": 1.98,
+    "e_first": 0.02,
+    "e_last": 2.16,
+    "tail_db": -86.9,
+    "tail_rel": -78.1,
+    "hole": 0.4,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.87,
+    "heard": "Zav! Zav, wake up!"
+   }
+  },
+  "pali": false
+ },
+ "ch55c3": {
+  "who": "ch",
+  "text": "[crying] You said to shake you. Your eyes were... I'm sorry. Did I do it wrong? I'm sorry.",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 7.51,
+  "takes": {
+   "a": {
+    "len": 7.76,
+    "first": 0.0,
+    "last": 7.22,
+    "e_first": 0.08,
+    "e_last": 7.4,
+    "tail_db": -84.8,
+    "tail_rel": -65.6,
+    "hole": 0.6,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.32,
+    "heard": "You said to shake you. Your eyes were... I'm sorry. Did I do it wrong? I'm sorry."
+   },
+   "b": {
+    "len": 8.0,
+    "first": 0.0,
+    "last": 7.58,
+    "e_first": 0.08,
+    "e_last": 7.78,
+    "tail_db": -81.0,
+    "tail_rel": -61.7,
+    "hole": 0.76,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.21,
+    "heard": "You said to shake you. Your eyes were... I'm sorry. Did I do it wrong? I'm sorry."
+   }
+  },
+  "pali": false
+ },
+ "zv55c2": {
+  "who": "zv",
+  "text": "[gentle] You did what I asked.",
+  "pick": "a",
+  "why": "the easier pace",
+  "med": 1.2199999999999998,
+  "takes": {
+   "a": {
+    "len": 1.44,
+    "first": 0.0,
+    "last": 1.18,
+    "e_first": 0.1,
+    "e_last": 1.42,
+    "tail_db": -45.9,
+    "tail_rel": -33.3,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.79,
+    "heard": "You did what I asked."
+   },
+   "b": {
+    "len": 1.2,
+    "first": 0.0,
+    "last": 1.04,
+    "e_first": 0.06,
+    "e_last": 1.18,
+    "tail_db": -33.9,
+    "tail_rel": -21.2,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 4.46,
+    "heard": "You did what I asked."
+   }
+  },
+  "pali": false
+ },
+ "ch55c4": {
+  "who": "ch",
+  "text": "[scared] Can I sit in your room for a while?",
+  "pick": "b",
+  "why": "the easier pace",
+  "med": 2.44,
+  "takes": {
+   "a": {
+    "len": 2.64,
+    "first": 0.0,
+    "last": 2.2,
+    "e_first": 0.0,
+    "e_last": 2.4,
+    "tail_db": -87.4,
+    "tail_rel": -65.8,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.75,
+    "heard": "Can I sit in your room for a while?"
+   },
+   "b": {
+    "len": 2.72,
+    "first": 0.0,
+    "last": 2.28,
+    "e_first": 0.02,
+    "e_last": 2.5,
+    "tail_db": -84.8,
+    "tail_rel": -65.5,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.63,
+    "heard": "Can I sit in your room for a while?"
+   }
+  },
+  "pali": false
+ },
+ "zv55c3": {
+  "who": "zv",
+  "text": "[regretful] I asked her to shake me, and she did. She broke something that needed to finish, and she thought it was her fault.",
+  "pick": "a",
+  "why": "equal by every measure: the first",
+  "med": 7.380000000000001,
+  "takes": {
+   "a": {
+    "len": 7.52,
+    "first": 0.0,
+    "last": 7.26,
+    "e_first": 0.1,
+    "e_last": 7.48,
+    "tail_db": -46.0,
+    "tail_rel": -33.1,
+    "hole": 1.14,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.12,
+    "heard": "I asked her to shake me, and she did. She broke something that needed to finish, and she thought it was her fault."
+   },
+   "b": {
+    "len": 7.52,
+    "first": 0.0,
+    "last": 7.36,
+    "e_first": 0.12,
+    "e_last": 7.5,
+    "tail_db": -25.6,
+    "tail_rel": -11.3,
+    "hole": 1.2,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.12,
+    "heard": "I asked her to shake me, and she did. She broke something that needed to finish, and she thought it was her fault."
+   }
+  },
+  "pali": false
+ },
+ "ch55d1": {
+  "who": "ch",
+  "text": "[doubtful] Pipes? The mirror was shaking.",
+  "pick": "b",
+  "why": "the tighter read",
+  "med": 3.1100000000000003,
+  "takes": {
+   "a": {
+    "len": 3.28,
+    "first": 0.0,
+    "last": 2.8,
+    "e_first": 0.1,
+    "e_last": 3.22,
+    "tail_db": -65.1,
+    "tail_rel": -43.1,
+    "hole": 0.62,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.6,
+    "heard": "Pipes? The mirror was shaking."
+   },
+   "b": {
+    "len": 3.28,
+    "first": 0.0,
+    "last": 2.76,
+    "e_first": 0.1,
+    "e_last": 3.2,
+    "tail_db": -66.5,
+    "tail_rel": -45.1,
+    "hole": 0.62,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.61,
+    "heard": "Pipes? The mirror was shaking."
+   }
+  },
+  "pali": false
+ },
+ "zv55d1": {
+  "who": "zv",
+  "text": "[casual] Old building. Take my room. Here.",
+  "pick": "b",
+  "why": "the tighter read",
+  "med": 2.08,
+  "takes": {
+   "a": {
+    "len": 2.32,
+    "first": 0.0,
+    "last": 2.24,
+    "e_first": 0.14,
+    "e_last": 2.3,
+    "tail_db": -26.9,
+    "tail_rel": -15.6,
+    "hole": 0.44,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.78,
+    "heard": "Old building. Take my room. Here."
+   },
+   "b": {
+    "len": 2.08,
+    "first": 0.0,
+    "last": 1.92,
+    "e_first": 0.06,
+    "e_last": 2.06,
+    "tail_db": -44.2,
+    "tail_rel": -32.3,
+    "hole": 0.4,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.0,
+    "heard": "Old building. Take my room. Here."
+   }
+  },
+  "pali": false
+ },
+ "ch55d2": {
+  "who": "ch",
+  "text": "[tired] Okay. Night.",
+  "pick": "b",
+  "why": "the tighter read",
+  "med": 2.19,
+  "takes": {
+   "a": {
+    "len": 2.48,
+    "first": 0.0,
+    "last": 1.84,
+    "e_first": 0.1,
+    "e_last": 2.3,
+    "tail_db": -84.8,
+    "tail_rel": -57.8,
+    "hole": 0.66,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 0.91,
+    "heard": "Okay. Night."
+   },
+   "b": {
+    "len": 2.32,
+    "first": 0.0,
+    "last": 1.68,
+    "e_first": 0.0,
+    "e_last": 2.18,
+    "tail_db": -85.2,
+    "tail_rel": -58.3,
+    "hole": 0.58,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 0.92,
+    "heard": "Okay. Night."
+   }
+  },
+  "pali": false
+ },
+ "ch55d9": {
+  "who": "ch",
+  "text": "[angry] You just said something's in the wall.",
+  "pick": "a",
+  "why": "equal by every measure: the first",
+  "med": 2.32,
+  "takes": {
+   "a": {
+    "len": 2.72,
+    "first": 0.0,
+    "last": 2.2,
+    "e_first": 0.06,
+    "e_last": 2.38,
+    "tail_db": -85.0,
+    "tail_rel": -75.7,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.02,
+    "heard": "You just said something's in the wall."
+   },
+   "b": {
+    "len": 2.72,
+    "first": 0.0,
+    "last": 2.2,
+    "e_first": 0.06,
+    "e_last": 2.38,
+    "tail_db": -85.0,
+    "tail_rel": -75.6,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.02,
+    "heard": "You just said something's in the wall."
+   }
+  },
+  "pali": false
+ },
+ "ch55d8": {
+  "who": "ch",
+  "text": "[angry] Fine. Night.",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 1.24,
+  "takes": {
+   "a": {
+    "len": 1.68,
+    "first": 0.0,
+    "last": 1.2,
+    "e_first": 0.18,
+    "e_last": 1.38,
+    "tail_db": -84.7,
+    "tail_rel": -71.2,
+    "hole": 0.3,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.67,
+    "heard": "Fine. Night."
+   },
+   "b": {
+    "len": 1.84,
+    "first": 0.0,
+    "last": 1.26,
+    "e_first": 0.2,
+    "e_last": 1.48,
+    "tail_db": -87.5,
+    "tail_rel": -74.3,
+    "hole": 0.34,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.56,
+    "heard": "Fine. Night."
+   }
+  },
+  "pali": false
+ },
+ "ch55d3": {
+  "who": "ch",
+  "text": "[terrified] There was someone in the mirror. In your room. Standing behind me in the mirror.",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 5.109999999999999,
+  "takes": {
+   "a": {
+    "len": 5.52,
+    "first": 0.0,
+    "last": 4.9,
+    "e_first": 0.12,
+    "e_last": 5.18,
+    "tail_db": -85.0,
+    "tail_rel": -73.0,
+    "hole": 0.68,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.96,
+    "heard": "There was someone in the mirror. In your room. Standing behind me in the mirror."
+   },
+   "b": {
+    "len": 5.6,
+    "first": 0.0,
+    "last": 4.98,
+    "e_first": 0.12,
+    "e_last": 5.28,
+    "tail_db": -85.4,
+    "tail_rel": -72.9,
+    "hole": 0.6,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.91,
+    "heard": "There was someone in the mirror. In your room. Standing behind me in the mirror."
+   }
+  },
+  "pali": false
+ },
+ "ch55d4": {
+  "who": "ch",
+  "text": "[hurt] It wasn't the pipes. You knew.",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 2.7299999999999995,
+  "takes": {
+   "a": {
+    "len": 3.04,
+    "first": 0.0,
+    "last": 2.54,
+    "e_first": 0.2,
+    "e_last": 2.88,
+    "tail_db": -83.4,
+    "tail_rel": -64.2,
+    "hole": 0.54,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.24,
+    "heard": "It wasn't the pipes. You knew."
+   },
+   "b": {
+    "len": 3.04,
+    "first": 0.0,
+    "last": 2.6,
+    "e_first": 0.18,
+    "e_last": 2.96,
+    "tail_db": -63.7,
+    "tail_rel": -46.1,
+    "hole": 0.54,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.16,
+    "heard": "It wasn't the pipes. You knew."
+   }
+  },
+  "pali": false
+ },
+ "zv55d2": {
+  "who": "zv",
+  "text": "[ashamed] I'm sorry.",
+  "pick": "b",
+  "why": "by the voice: b reads 0.55, a 0.45 (a 1.4 s of silence before its two words); both clean",
+  "med": 0.78,
+  "takes": {
+   "a": {
+    "len": 2.48,
+    "first": 0.0,
+    "last": 1.9,
+    "e_first": 1.42,
+    "e_last": 2.16,
+    "tail_db": -68.1,
+    "tail_rel": -48.6,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.7,
+    "heard": "I'm sorry."
+   },
+   "b": {
+    "len": 0.88,
+    "first": 0.0,
+    "last": 0.6,
+    "e_first": 0.04,
+    "e_last": 0.86,
+    "tail_db": -37.5,
+    "tail_rel": -20.3,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.44,
+    "heard": "I'm sorry."
+   }
+  },
+  "pali": false
+ },
+ "ch55d5": {
+  "who": "ch",
+  "text": "[shaken] Can I have a room on a different floor?",
+  "pick": "b",
+  "why": "the tighter read",
+  "med": 2.37,
+  "takes": {
+   "a": {
+    "len": 2.72,
+    "first": 0.0,
+    "last": 2.2,
+    "e_first": 0.04,
+    "e_last": 2.42,
+    "tail_db": -84.7,
+    "tail_rel": -66.2,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.78,
+    "heard": "Can I have a room on a different floor?"
+   },
+   "b": {
+    "len": 2.8,
+    "first": 0.0,
+    "last": 2.28,
+    "e_first": 0.16,
+    "e_last": 2.52,
+    "tail_db": -85.1,
+    "tail_rel": -69.7,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.81,
+    "heard": "Can I have a room on a different floor?"
+   }
+  },
+  "pali": false
+ },
+ "ck55d1": {
+  "who": "ck",
+  "text": "[polite] Fifteen, khrap.",
+  "pick": "a",
+  "why": "equal by every measure: the first",
+  "med": 1.3199999999999998,
+  "takes": {
+   "a": {
+    "len": 1.52,
+    "first": 0.0,
+    "last": 1.22,
+    "e_first": 0.04,
+    "e_last": 1.36,
+    "tail_db": -77.2,
+    "tail_rel": -57.7,
+    "hole": 0.24,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.52,
+    "heard": "Fifteen, khrap."
+   },
+   "b": {
+    "len": 1.52,
+    "first": 0.0,
+    "last": 1.2,
+    "e_first": 0.08,
+    "e_last": 1.4,
+    "tail_db": -73.9,
+    "tail_rel": -55.0,
+    "hole": 0.24,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.52,
+    "heard": "Fifteen, khrap."
+   }
+  },
+  "pali": false
+ },
+ "zv55d3": {
+  "who": "zv",
+  "text": "[remorseful] I told her it was the pipes, so she'd sleep. She was alone on the other side of the wall with it.",
+  "pick": "b",
+  "why": "the only clean and whole take",
+  "med": 5.52,
+  "takes": {
+   "a": {
+    "len": 6.0,
+    "first": 0.0,
+    "last": 5.94,
+    "e_first": 0.12,
+    "e_last": 5.98,
+    "tail_db": -27.9,
+    "tail_rel": -15.2,
+    "hole": 1.24,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": false,
+    "wps": 3.75,
+    "heard": "I told her it was the pipes, so she'd sleep. She was alone on the other side of the wall with it."
+   },
+   "b": {
+    "len": 5.28,
+    "first": 0.0,
+    "last": 5.22,
+    "e_first": 0.08,
+    "e_last": 5.26,
+    "tail_db": -29.9,
+    "tail_rel": -17.5,
+    "hole": 0.86,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 4.25,
+    "heard": "I told her it was the pipes, so she'd sleep. She was alone on the other side of the wall with it."
+   }
+  },
+  "pali": false
+ },
+ "ch55d6": {
+  "who": "ch",
+  "text": "[cold] Changed my flight. Going home today. Don't come to the airport.",
+  "pick": "b",
+  "why": "the tighter read",
+  "med": 4.140000000000001,
+  "takes": {
+   "a": {
+    "len": 4.4,
+    "first": 0.0,
+    "last": 4.08,
+    "e_first": 0.14,
+    "e_last": 4.3,
+    "tail_db": -70.4,
+    "tail_rel": -50.8,
+    "hole": 0.66,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.64,
+    "heard": "Changed my flight. Going home today. Don't come to the airport."
+   },
+   "b": {
+    "len": 4.48,
+    "first": 0.0,
+    "last": 4.08,
+    "e_first": 0.2,
+    "e_last": 4.32,
+    "tail_db": -72.8,
+    "tail_rel": -54.1,
+    "hole": 0.62,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.67,
+    "heard": "Changed my flight. Going home today. Don't come to the airport."
+   }
+  },
+  "pali": false
+ },
+ "zv55A": {
+  "who": "zv",
+  "text": "[calm] I sent her out, and let it talk.",
+  "pick": "a",
+  "why": "the easier pace",
+  "med": 2.34,
+  "takes": {
+   "a": {
+    "len": 2.64,
+    "first": 0.0,
+    "last": 2.46,
+    "e_first": 0.04,
+    "e_last": 2.62,
+    "tail_db": -25.8,
+    "tail_rel": -8.5,
+    "hole": 0.68,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.1,
+    "heard": "I sent her out, and let it talk."
+   },
+   "b": {
+    "len": 2.16,
+    "first": 0.0,
+    "last": 1.92,
+    "e_first": 0.04,
+    "e_last": 2.14,
+    "tail_db": -45.5,
+    "tail_rel": -31.5,
+    "hole": 0.28,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.81,
+    "heard": "I sent her out, and let it talk."
+   }
+  },
+  "pali": false
+ },
+ "zv55B": {
+  "who": "zv",
+  "text": "[regretful] It caught me at the door.",
+  "pick": "b",
+  "why": "the easier pace",
+  "med": 1.47,
+  "takes": {
+   "a": {
+    "len": 1.52,
+    "first": 0.0,
+    "last": 1.2,
+    "e_first": 0.14,
+    "e_last": 1.5,
+    "tail_db": -45.4,
+    "tail_rel": -27.0,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 4.41,
+    "heard": "It caught me at the door."
+   },
+   "b": {
+    "len": 1.68,
+    "first": 0.0,
+    "last": 1.26,
+    "e_first": 0.04,
+    "e_last": 1.62,
+    "tail_db": -53.5,
+    "tail_rel": -40.0,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.8,
+    "heard": "It caught me at the door."
+   }
+  },
+  "pali": false
+ },
+ "zv55C": {
+  "who": "zv",
+  "text": "[regretful] She shook me, like I told her to.",
+  "pick": "a",
+  "why": "the easier pace",
+  "med": 1.92,
+  "takes": {
+   "a": {
+    "len": 2.08,
+    "first": 0.0,
+    "last": 1.98,
+    "e_first": 0.06,
+    "e_last": 2.06,
+    "tail_db": -25.0,
+    "tail_rel": -11.6,
+    "hole": 0.2,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": false,
+    "wps": 4.0,
+    "heard": "She shook me, like I told her to."
+   },
+   "b": {
+    "len": 1.92,
+    "first": 0.0,
+    "last": 1.82,
+    "e_first": 0.06,
+    "e_last": 1.9,
+    "tail_db": -17.6,
+    "tail_rel": -3.8,
+    "hole": 0.08,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": false,
+    "wps": 4.35,
+    "heard": "She shook me, like I told her to."
+   }
+  },
+  "pali": false
+ },
+ "zv55D": {
+  "who": "zv",
+  "text": "[ashamed] I told her it was the pipes.",
+  "pick": "b",
+  "why": "not rushed",
+  "med": 1.45,
+  "takes": {
+   "a": {
+    "len": 1.52,
+    "first": 0.0,
+    "last": 1.12,
+    "e_first": 0.08,
+    "e_last": 1.44,
+    "tail_db": -64.5,
+    "tail_rel": -48.2,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 5.15,
+    "heard": "I told her it was the pipes."
+   },
+   "b": {
+    "len": 1.68,
+    "first": 0.0,
+    "last": 1.32,
+    "e_first": 0.12,
+    "e_last": 1.66,
+    "tail_db": -32.7,
+    "tail_rel": -18.4,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 4.55,
+    "heard": "I told her it was the pipes."
+   }
+  },
+  "pali": false
+ },
+ "ck55b1": {
+  "who": "ck",
+  "text": "[polite] Twelfth floor, khrap. Twelve-oh-three, twelve-oh-five.",
+  "pick": "a",
+  "why": "the tighter read",
+  "med": 3.45,
+  "takes": {
+   "a": {
+    "len": 3.76,
+    "first": 0.0,
+    "last": 3.44,
+    "e_first": 0.08,
+    "e_last": 3.48,
+    "tail_db": -80.6,
+    "tail_rel": -63.7,
+    "hole": 0.42,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.65,
+    "heard": "Twelfth floor, khrap. Twelve -oh -three, twelve -oh -five."
+   },
+   "b": {
+    "len": 3.92,
+    "first": 0.0,
+    "last": 3.42,
+    "e_first": 0.08,
+    "e_last": 3.58,
+    "tail_db": -85.2,
+    "tail_rel": -68.7,
+    "hole": 0.38,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.57,
+    "heard": "Twelfth floor, khrap. Twelve -oh -three, twelve -oh -five."
+   }
+  },
+  "pali": false
+ },
+ "ck55b2": {
+  "who": "ck",
+  "text": "[kind] Ice for the wrist, khrap?",
+  "pick": "a",
+  "why": "the easier pace",
+  "med": 1.52,
+  "takes": {
+   "a": {
+    "len": 1.84,
+    "first": 0.0,
+    "last": 1.52,
+    "e_first": 0.1,
+    "e_last": 1.66,
+    "tail_db": -84.8,
+    "tail_rel": -66.6,
+    "hole": 0.3,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.21,
+    "heard": "Ice for the wrist, Khrap?"
+   },
+   "b": {
+    "len": 1.84,
+    "first": 0.0,
+    "last": 1.44,
+    "e_first": 0.1,
+    "e_last": 1.58,
+    "tail_db": -84.7,
+    "tail_rel": -65.5,
+    "hole": 0.26,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.38,
+    "heard": "Ice for the wrist, Khrap?"
+   }
+  },
+  "pali": false
+ }
+}

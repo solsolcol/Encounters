@@ -2541,8 +2541,8 @@
         const rose = new THREE.Mesh(new THREE.SphereGeometry(0.014, 10, 8), M({ color: 0x8e1018, roughness: 0.7, emissive: 0x1a0204 })); rose.position.set(0, -0.128, 0); gg.add(rose);
         for (const [rx, col] of [[-0.008, 0x2f8a3a], [0.008, 0xd8b24a]]) { const rbn = new THREE.Mesh(new THREE.PlaneGeometry(0.012, 0.09), M({ color: col, roughness: 0.6, side: THREE.DoubleSide }));
           rbn.position.set(rx, -0.185, 0.002); gg.add(rbn); } }
-      /* her phone's light, spilling up from her lap (seen low in the frame; on her face it is her own lift: c_yfilm.js) */
-      glow(CAB.her[0], 0.93, 0.36, 0.55, 0x9cc4ff, 0.32, null, cabG);
+      /* (build 45: the phone's light was a glow hung in the air in front of her, a ball of light where no phone is; her
+         phone stays under the frame, its light only on her face: c_yfilm.js phoneLight) */
       flush(cabG);
       /* its front seats: episode 4 chapter 1's, the passing light riding them too */
       for (const sx of [-1, 1]) place('cabSeat' + (sx > 0 ? 'R' : 'L'), 'e4seat', sx * 0.37, FL, -0.52, 0, { parent: cabG, done: (m) => {
