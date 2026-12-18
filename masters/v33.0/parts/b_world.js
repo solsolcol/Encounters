@@ -54,7 +54,8 @@
   /* THE HOTEL'S THINGS made at Meshy his way (M4), by the keys THINGS lands them under (masters/v33.0/props/keys.json;
      keys.py adds a landed one to `assets`): each stood at its place with an invisible stand-in for its collision, drawn the
      moment its file is in the build, so nothing moves when it lands (v4.7). A key not made yet is never drawn (v21.16) */
-  const WK = { bed: 'w55bed', chair: 'w55chair', trolley: 'w55trolley', bag: 'w55bag', case: 'w55case', plant: 'w55plant' };
+  const WK = { bed: 'w55bed', chair: 'w55chair', trolley: 'w55trolley', bag: 'w55bag', case: 'w55case', plant: 'w55plant',
+    kettle: 'w55kettle', slip: 'w55slip', mbag: 'w55mbag' };   // (build 7: the kettle, the slippers and her make-up bag, made his way)
 
   function build(ctx) {
     /* ================================================================ THE MACHINERY, COPIED (masters/v33.0/assemble.py
@@ -153,6 +154,27 @@
             x.fillStyle = `rgb(${(R * k) | 0},${(G * k) | 0},${(Bl * k) | 0})`; x.fillRect(qx + 1, j * bw + 1, L - 2, bw - 2);
             for (const [yy, dy, a] of gr) { x.strokeStyle = `rgba(40,24,12,${a})`; x.lineWidth = 1; x.beginPath(); x.moveTo(qx + 2, yy); x.lineTo(qx + L - 2, yy + dy); x.stroke(); } }
           px += L; } }
+      return c;
+    }
+    /* (build 7) A VENEER: furniture's wood, its grain running one way in long fine lines that wander a little, its colour
+       drifting in broad bands, a few figure arcs (a crown cut), open pores; no boards and no joints (the first rooms wore
+       the floor's boards on every cabinet: from his door the wardrobe's side read as a fence). Wraps both ways */
+    function wVeneer(seed, base, wrap = 512) {
+      const [c, x] = wCanvas(wrap, wrap), r = rng(seed), [R, G, Bl] = base;
+      x.fillStyle = `rgb(${R},${G},${Bl})`; x.fillRect(0, 0, wrap, wrap);
+      for (let i = 0; i < 9; i++) { const y0 = r() * wrap, h = 30 + r() * 90, k = 0.86 + r() * 0.22;
+        x.fillStyle = `rgba(${(R * k) | 0},${(G * k) | 0},${(Bl * k) | 0},0.45)`; for (const off of [0, wrap, -wrap]) x.fillRect(0, y0 + off, wrap, h); }
+      for (let j = 0; j < 170; j++) {
+        const y0 = r() * wrap, a = 0.05 + r() * 0.12, amp = 1 + r() * 4, fr = (1 + ((r() * 3) | 0)) * 2 * Math.PI / wrap, ph = r() * 6.3;
+        x.strokeStyle = `rgba(36,20,10,${a})`; x.lineWidth = 0.6 + r() * 1.1;
+        for (const off of [0, wrap, -wrap]) { x.beginPath();
+          for (let px = 0; px <= wrap; px += 8) { const py = y0 + off + amp * Math.sin(px * fr + ph); if (px) x.lineTo(px, py); else x.moveTo(px, py); }
+          x.stroke(); }
+      }
+      for (let f = 0; f < 3; f++) { const cx = r() * wrap, cy = r() * wrap;
+        for (let k = 0; k < 7; k++) { x.strokeStyle = `rgba(40,22,10,${0.06 + r() * 0.06})`; x.lineWidth = 1;
+          for (const ox of [0, wrap, -wrap]) for (const oy of [0, wrap, -wrap]) { x.beginPath(); x.ellipse(cx + ox, cy + oy, 60 + k * 14, 12 + k * 6, 0, Math.PI * 1.05, Math.PI * 1.95); x.stroke(); } } }
+      for (let q = 0; q < 1400; q++) { x.fillStyle = `rgba(20,10,4,${0.08 + r() * 0.1})`; x.fillRect(r() * wrap, r() * wrap, 1 + r() * 2, 1); }
       return c;
     }
     /* the same boards standing upright (a teak wall's) */
@@ -443,7 +465,10 @@
     const mFireDoor = M({ map: wPic(wPaint('#6f7d74', 55008, 90, 0.02), 1.0, 1.0), roughness: 0.6, metalness: 0.2, emissive: 0x060807 });
     const mRoomWall = M({ map: wPic(wPaper('#e0d4bc', 55009), 1.2, 1.2), roughness: 0.9, emissive: 0x0e0a06 });
     const mRoomWall12 = M({ map: wPic(wPaper('#d4d8da', 55039), 1.2, 1.2), roughness: 0.9, emissive: 0x0a0c0e });
-    const mWood = M({ map: wPic(wBoards(55010, [92, 60, 38], 28), 1.0, 1.0), roughness: 0.5, emissive: 0x070403 });
+    const mWood = M({ map: wPic(wVeneer(55010, [96, 62, 38]), 1.0, 1.0), roughness: 0.42, emissive: 0x070403 });   // (build 7: a veneer, not the floor's boards)
+    const mShelfIn = M({ color: 0x1c130c, roughness: 0.85 });                                                       // (an open shelf's shadowed inside)
+    const mGlassCup = M({ color: 0xdfe8ea, roughness: 0.08, metalness: 0.1, transparent: true, opacity: 0.32, depthWrite: false });   // (her water glass)
+    const mWaterIn = M({ color: 0xb8ccd2, roughness: 0.05, transparent: true, opacity: 0.38, depthWrite: false });
     const mPadded = M({ map: wPic(wPadded(55011), 0.6, 0.6), roughness: 0.92, emissive: 0x0a0908 });
     const mSheet = M({ map: wPic(wSheet(55012), 1.2, 1.2), roughness: 0.92, emissive: 0x161614 });
     const mRunner = M({ color: 0x6a2a24, roughness: 0.9, emissive: 0x080302 });
@@ -837,6 +862,23 @@
         boxW(mat, X(e), y, Z(d), we, h, wd, f);
       };
       const rb = (mat, e, y, d, we, h, wd, r = 0.01) => rbox(mat, X(e), y, Z(d), we, h, wd, r);
+      /* (build 7) THE FURNITURE'S FRONTS, laid on a carcass's face at `dF` (in the room's d), standing out toward `out` (+1
+         toward the other wall, -1 toward the shared one): a door as a slab with its frame of rails and stiles standing 8 mm
+         proud (so its middle reads as a sunk panel, by its own edges in the room's light, never painted); a drawer's front;
+         a brass bar pull on two posts; a knob; an open shelf's shadowed inside */
+      const door = (e, y, dF, out, we, h, fw = 0.065) => {
+        rb(mWood, e, y, dF + out * 0.008, we, h, 0.016, 0.003);
+        const dz = dF + out * 0.02;
+        rb(mWood, e, y + h / 2 - fw / 2, dz, we, fw, 0.008, 0.002); rb(mWood, e, y - h / 2 + fw / 2, dz, we, fw, 0.008, 0.002);
+        rb(mWood, e - we / 2 + fw / 2, y, dz, fw, h - 2 * fw, 0.008, 0.002); rb(mWood, e + we / 2 - fw / 2, y, dz, fw, h - 2 * fw, 0.008, 0.002);
+      };
+      const drawer = (e, y, dF, out, we, h) => rb(mWood, e, y, dF + out * 0.009, we, h, 0.018, 0.004);
+      const pull = (e, y, dF, out, len = 0.12, up = false) => {
+        rb(mBrass, e, y, dF + out * 0.042, up ? 0.012 : len, up ? len : 0.012, 0.012, 0.004);
+        for (const k of [-1, 1]) rb(mBrass, e + (up ? 0 : k * len * 0.38), y + (up ? k * len * 0.38 : 0), dF + out * 0.03, 0.009, 0.009, 0.026, 0.002);
+      };
+      const knob = (e, y, dF, out) => rb(mBrass, e, y, dF + out * 0.03, 0.026, 0.026, 0.026, 0.011);
+      const shelfIn = (e, y, dF, out, we, h) => rb(mShelfIn, e, y, dF + out * 0.001, we, h, 0.002, 0.001);
       const sol = (e0, d0, e1, d1, h = 2.2) => solidXZ(lo(X(e0), X(e1)), lo(Z(d0), Z(d1)), hi(X(e0), X(e1)), hi(Z(d0), Z(d1)), h);
       /* a wall at e (along the room's width) facing the room (+e) or out; a wall at d facing the room (+d) */
       const wallE = (mat, e, t, d0, d1, opens, ow = {}) => wallRun(mat, 'z', X(e), t, lo(Z(d0), Z(d1)), hi(Z(d0), Z(d1)), 0, H,
@@ -890,9 +932,10 @@
       R.lamps = [];
       for (const ne of [bedE - bedW / 2 - 0.38, bedE + bedW / 2 + 0.38]) {
         rb(mWood, ne, 0.28, 0.24, 0.46, 0.56, 0.42, 0.015); sol(ne - 0.23, 0, ne + 0.23, 0.45, 0.6);
+        drawer(ne, 0.465, 0.45, 1, 0.41, 0.13); knob(ne, 0.465, 0.468, 1); shelfIn(ne, 0.22, 0.45, 1, 0.38, 0.28);
         lathe(mBrass, [[0.06, 0], [0.06, 0.02], [0.012, 0.03], [0.012, 0.32], [0.0, 0.32]], X(ne), 0.56, Z(0.22), 14);
-        lathe(mLampShade, [[0.16, 0], [0.11, 0.22], [0.0, 0.22]], X(ne), 0.8, Z(0.22), 20);
-        lathe(mLampShade, [[0.159, 0.002], [0.109, 0.218]], X(ne), 0.8, Z(0.22), 20, true);
+        lathe(mLampShade, [[0.16, 0], [0.11, 0.22], [0.0, 0.22]], X(ne), 0.8, Z(0.22), 40);
+        lathe(mLampShade, [[0.159, 0.002], [0.109, 0.218]], X(ne), 0.8, Z(0.22), 40, true);
         pool(X(ne), 0.95, Z(0.004), 1.9, 1.6, 0xffb060, 0.3, { parent: G, rx: 0, ry: dir > 0 ? 0 : Math.PI, look: R.look + 'Lamp' });
         pool(X(ne), 0.006, Z(0.6), 2.4, 1.9, 0xffb060, 0.2, { parent: G, look: R.look + 'Lamp' });
         glow(X(ne), 0.9, Z(0.22), 0.5, 0xffc070, 0.5, R.look + 'Lamp', G);
@@ -906,6 +949,7 @@
       rb(mWood, te, 0.74, 0.25, 1.15, 0.04, 0.5, 0.01);
       for (const s of [-1, 1]) rb(mWood, te + s * 0.52, 0.37, 0.25, 0.05, 0.72, 0.46, 0.008);
       rb(mWood, te + 0.3, 0.6, 0.25, 0.5, 0.2, 0.46, 0.01);
+      drawer(te + 0.3, 0.6, 0.48, 1, 0.46, 0.16); pull(te + 0.3, 0.6, 0.498, 1, 0.14);
       sol(te - 0.58, 0, te + 0.58, 0.52, 0.8);
       lathe(mPadded, [[0.0, 0], [0.19, 0], [0.19, 0.06], [0.0, 0.07]], X(te), 0.4, Z(0.85), 20);
       for (const [a, b] of [[-1, -1], [-1, 1], [1, -1], [1, 1]]) rb(mWood, te + a * 0.13, 0.2, 0.85 + b * 0.13, 0.03, 0.4, 0.03, 0.006);
@@ -919,23 +963,59 @@
         for (const [cx, cy, w, h] of [[0, fh / 2 - 0.03, fw, 0.06], [0, -fh / 2 + 0.03, fw, 0.06], [-fw / 2 + 0.03, 0, 0.06, fh], [fw / 2 - 0.03, 0, 0.06, fh]]) {
           const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, ft), mGilt); m.position.set(cx, cy, ft / 2); frame.add(m); owned.push(m.geometry); }
         const glass = new THREE.Mesh(new THREE.PlaneGeometry(fw - 0.1, fh - 0.1), mMirror); glass.position.set(0, 0, ft * 0.6); frame.add(glass); owned.push(glass.geometry);
+        mirrorLive(glass);                                                                   // (build 7: the room in the glass)
         R.mirror = { g: mg, frame, glass, w: fw, h: fh, at: [X(te), 1.55, Z(0.02)], face: dir };
       }
       /* THE OTHER WALL: the wardrobe by the entry, the luggage rack (P1: "Put your bag down"), the television on its low
          cabinet facing the bed, the minibar and the kettle's tray */
       rb(mWood, 1.45, 1.1, W - 0.31, 1.1, 2.2, 0.6, 0.012); sol(0.9, W - 0.62, 2.0, W);
-      { const re = 2.6; rb(mWood, re, 0.45, W - 0.25, 0.72, 0.04, 0.42, 0.01);
-        for (const s of [-1, 1]) rb(mBrass, re + s * 0.32, 0.22, W - 0.25, 0.025, 0.45, 0.4, 0.005);
+      for (const k of [-1, 1]) { door(1.45 + k * 0.274, 1.14, W - 0.61, -1, 0.535, 1.98); pull(1.45 + k * 0.05, 1.12, W - 0.637, -1, 0.34, true); }
+      rb(mSkirt, 1.45, 0.06, W - 0.612, 1.08, 0.1, 0.006, 0.002);
+      { const re = 2.52;
+        for (let k = 0; k < 5; k++) rb(mWood, re, 0.452, W - 0.43 + k * 0.09, 0.72, 0.026, 0.07, 0.006);
+        for (const a of [-1, 1]) { rb(mWood, re + a * 0.32, 0.43, W - 0.25, 0.04, 0.03, 0.4, 0.005);
+          for (const b of [-1, 1]) { rb(mWood, re + a * 0.32, 0.215, W - 0.25 + b * 0.17, 0.036, 0.43, 0.036, 0.006); rb(mBrass, re + a * 0.32, 0.012, W - 0.25 + b * 0.17, 0.04, 0.024, 0.04, 0.004); }
+          rb(mWood, re, 0.1, W - 0.25 + a * 0.17, 0.6, 0.03, 0.022, 0.004); }
         sol(re - 0.38, W - 0.48, re + 0.38, W, 0.5); R.rackAt = [X(re), 0.47, Z(W - 0.25)]; }
-      { const ce = bedE; rb(mWood, ce, 0.3, W - 0.25, 1.5, 0.6, 0.46, 0.015); sol(ce - 0.75, W - 0.5, ce + 0.75, W, 0.6);
+      { const ce = bedE + 0.12; rb(mWood, ce, 0.3, W - 0.25, 1.5, 0.6, 0.46, 0.015); sol(ce - 0.75, W - 0.5, ce + 0.75, W, 0.6);
+        for (const k of [-1, 1]) { door(ce + k * 0.37, 0.31, W - 0.48, -1, 0.72, 0.5); knob(ce + k * 0.06, 0.4, W - 0.497, -1); }
         rb(mTVBlack, ce, 1.1, W - 0.12, 1.1, 0.64, 0.05, 0.008); box(mScreen, ce, 1.1, W - 0.145, 1.06, 0.6, 0.002, 2);
         R.tvAt = [X(ce), 1.1, Z(W - 0.15)]; }
       { const me = 4.95; rb(mWood, me, 0.42, W - 0.25, 0.8, 0.84, 0.46, 0.015); sol(me - 0.4, W - 0.5, me + 0.4, W, 0.9);
-        rb(mWhite, me - 0.18, 0.91, W - 0.3, 0.2, 0.12, 0.16, 0.02); }
+        door(me, 0.42, W - 0.48, -1, 0.74, 0.76); knob(me + 0.3, 0.62, W - 0.497, -1);
+        /* (build 7) the kettle's tray on top: a dark tray, two white cups on their saucers, and the kettle (its model, made
+           his way; a white stand-in until it lands, hidden then) */
+        rb(mSkirt, me - 0.05, 0.849, W - 0.27, 0.52, 0.018, 0.34, 0.006);
+        for (const k of [0, 1]) { const ce2 = me + 0.07 + k * 0.13;
+          lathe(mWhite, [[0.0, 0], [0.06, 0], [0.065, 0.006], [0.0, 0.008]], X(ce2), 0.858, Z(W - 0.2), 18);
+          lathe(mWhite, [[0.0, 0], [0.03, 0], [0.04, 0.062], [0.036, 0.064], [0.026, 0.006], [0.0, 0.006]], X(ce2), 0.866, Z(W - 0.2), 18); }
+        flush(G); const kG = new THREE.Group(); kG.name = name + "'s kettle drawn in code (a stand-in)"; G.add(kG);
+        rb(mWhite, me - 0.18, 0.95, W - 0.3, 0.16, 0.18, 0.13, 0.03); flush(kG);
+        if (have(WK.kettle)) place(name + 'Kettle', WK.kettle, X(me - 0.18), 0.858, Z(W - 0.3), Math.atan2(-side * 0.5, -dir), { parent: G, h: 0.24, done: () => { kG.visible = false; } }); }
+      /* (build 7) THE LUGGAGE ON ITS RACK: in hers, her suitcase lying on its back; in his, his backpack, shown from the
+         moment he puts it down (P1: bagOn, from the play's own ledger every frame) */
+      { const re = 2.52, top = 0.47;
+        if (name === 'r916' && have(WK.case)) place(name + 'Case', WK.case, X(re), top, Z(W - 0.25), Math.PI / 2, { parent: G, h: 0.58, done: (m, g) => {
+          m.rotation.x = -Math.PI / 2; m.updateWorldMatrix(true, true);
+          const bb = new THREE.Box3().setFromObject(m), lo = g.worldToLocal(bb.min.clone()), c = g.worldToLocal(bb.getCenter(new THREE.Vector3()));
+          m.position.y -= lo.y; m.position.x -= c.x; m.position.z -= c.z; } });
+        if (name === 'r914' && have(WK.bag)) R.bagG = place(name + 'Bag', WK.bag, X(re), top, Z(W - 0.25), Math.atan2(-side * 0.3, -dir), { parent: G, h: 0.46 }); }
       /* the armchair by the window, turned a little into the room */
-      { const ae = D - 0.7, ad = W - 0.9; rb(mPadded, ae, 0.22, ad, 0.72, 0.44, 0.72, 0.06); rb(mPadded, ae + 0.3, 0.6, ad, 0.12, 0.8, 0.72, 0.04);
+      { const ae = D - 0.7, ad = W - 0.9;
+        flush(G); const cG = new THREE.Group(); cG.name = name + "'s armchair drawn in code (a stand-in)"; G.add(cG);
+        rb(mPadded, ae, 0.22, ad, 0.72, 0.44, 0.72, 0.06); rb(mPadded, ae + 0.3, 0.6, ad, 0.12, 0.8, 0.72, 0.04);
         for (const s of [-1, 1]) rb(mPadded, ae, 0.5, ad + s * 0.32, 0.72, 0.16, 0.1, 0.03);
-        sol(ae - 0.38, ad - 0.38, ae + 0.38, ad + 0.38, 0.9); R.chairAt = [X(ae), 0.45, Z(ad)]; }
+        flush(cG);
+        sol(ae - 0.38, ad - 0.38, ae + 0.38, ad + 0.38, 0.9); R.chairAt = [X(ae), 0.45, Z(ad)];
+        if (have(WK.chair)) place(name + 'Chair', WK.chair, X(ae), 0, Z(ad), Math.atan2(-side * Math.cos(0.42), -dir * Math.sin(0.42)), { parent: G, h: 0.84, done: () => { cG.visible = false; } }); }
+      /* (build 7) the slippers by the bed's near side, toes out; in hers, her water glass on her near bedside table and her
+         make-up bag on her dressing table (the night's glimpses look at these three: c_play.js SPOT) */
+      if (have(WK.slip)) place(name + 'Slippers', WK.slip, X(bedE - bedW / 2 - 0.25), 0.004, Z(bedL * 0.62), Math.atan2(-side, 0), { parent: G, h: 0.075 });
+      if (name === 'r916') {
+        lathe(mGlassCup, [[0.0, 0], [0.032, 0], [0.036, 0.11], [0.034, 0.112], [0.029, 0.006], [0.0, 0.006]], X(bedE - bedW / 2 - 0.38), 0.56, Z(0.32), 20);
+        lathe(mWaterIn, [[0.0, 0.006], [0.029, 0.006], [0.032, 0.07], [0.0, 0.07]], X(bedE - bedW / 2 - 0.38), 0.56, Z(0.32), 20);
+        if (have(WK.mbag)) place(name + 'MBag', WK.mbag, X(5.6), 0.76, Z(0.32), Math.atan2(side * 0.3, dir), { parent: G, h: 0.11 });
+      }
       /* the room's main light (painted: its pool on the floor, the ceiling's own glow) */
       pool(X(4.4), 0.006, Z(W / 2), 4.4, 3.6, 0xfff0d8, 0.18, { parent: G, look: R.look + 'Light' });
       pool(X(4.4), H - 0.006, Z(W / 2), 1.6, 1.6, 0xfff6e8, 0.3, { parent: G, rx: Math.PI / 2, look: R.look + 'Light' });
@@ -972,6 +1052,94 @@
     }
     /* THE MIRROR on its hooks: `shake` how hard one side of it is struck (0 still), `t` the clock it shakes on, `side` which
        side as he faces it (-1 his left, 1 his right), `tilt` how far it has come off its hooks (0 hanging, 1 fallen forward) */
+    /* (build 7) THE MIRROR'S GLASS SHOWS THE ROOM (the plan's 6.2: "their two mirrors each with the room ... behind the
+       glass"; the first rooms drew it a black pane). A planar reflection, three's own Reflector worked here as the last
+       chapter worked its live phone screen (an onBeforeRender of the glass's own, a render target, everything it changes
+       put back): the lens reflected through the glass's plane, the picture clipped at that plane (an oblique near plane,
+       so nothing behind the wall, 916's mirror included, is ever drawn into it), the glass sampling the picture where it
+       stands on the screen, tone-mapped as the world is, a little cool and dim as an old hotel mirror is. Drawn only on a
+       frame the glass itself is drawn (in the frustum and visible), one mirror at a time (MIR.busy: never a mirror in a
+       mirror), at a size from the phone's class. He has no body, so he is never in it (the plan's 19: his face never
+       seen). The stand-in's dark material stays as the glass's own until the first reflection is drawn */
+    /* ONE picture for every mirror (the rooms' four): a mirror's picture is drawn into it in the glass's own onBeforeRender
+       and sampled by that glass's draw at once, so a second mirror drawn later in a frame may draw over it (a phone pays
+       for one picture, never four) */
+    const MIR = { busy: false, n: 0, list: [], warmed: false, sz: new THREE.Vector2(),
+                  rt: tex(new THREE.WebGLRenderTarget(256, 256, { samples: LOW ? 0 : 2, type: THREE.HalfFloatType })) };
+    function mirrorLive(glass) {
+      const rt = MIR.rt;
+      const K = LOW ? 0.45 : 0.62;                                    // (the picture at this share of the screen's own pixels)
+      const tm = new THREE.Matrix4(), cam = new THREE.PerspectiveCamera(), pl = new THREE.Plane(), nrm = new THREE.Vector3(), at = new THREE.Vector3(),
+            eye = new THREE.Vector3(), rot = new THREE.Matrix4(), look = new THREE.Vector3(), view = new THREE.Vector3(), tgt = new THREE.Vector3(),
+            clip = new THREE.Vector4(), q = new THREE.Vector4();
+      const mat = new THREE.ShaderMaterial({
+        uniforms: { tDiffuse: { value: rt.texture }, textureMatrix: { value: tm }, tint: { value: new THREE.Color(0x8e959c) }, dim: { value: 0.86 } },
+        vertexShader: 'uniform mat4 textureMatrix; varying vec4 vUv;\nvoid main() { vUv = textureMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+        fragmentShader: ['uniform sampler2D tDiffuse; uniform vec3 tint; uniform float dim; varying vec4 vUv;',
+          'float ov(float b, float c) { return b < 0.5 ? 2.0 * b * c : 1.0 - 2.0 * (1.0 - b) * (1.0 - c); }',
+          'void main() {',
+          '  vec3 b = texture2DProj(tDiffuse, vUv).rgb;',
+          '  vec3 c = vec3(ov(b.r, tint.r), ov(b.g, tint.g), ov(b.b, tint.b)) * dim;',
+          '  gl_FragColor = vec4(c, 1.0);',
+          '  #include <tonemapping_fragment>',
+          '  #include <colorspace_fragment>',
+          '}'].join('\n'),
+        toneMapped: true, fog: false });
+      mats.push(mat);
+      const draw = function (renderer, sc, camera) {
+        if (MIR.busy || !camera.isPerspectiveCamera) return;
+        renderer.getDrawingBufferSize(MIR.sz);
+        const w = Math.max(64, Math.round(MIR.sz.x * K)), h = Math.max(64, Math.round(MIR.sz.y * K));
+        if (rt.width !== w || rt.height !== h) rt.setSize(w, h);
+        at.setFromMatrixPosition(glass.matrixWorld); eye.setFromMatrixPosition(camera.matrixWorld);
+        rot.extractRotation(glass.matrixWorld); nrm.set(0, 0, 1).applyMatrix4(rot);
+        view.subVectors(at, eye); if (view.dot(nrm) > 0) return;                       // (the lens behind the glass)
+        view.reflect(nrm).negate().add(at);
+        rot.extractRotation(camera.matrixWorld); look.set(0, 0, -1).applyMatrix4(rot).add(eye);
+        tgt.subVectors(at, look).reflect(nrm).negate().add(at);
+        cam.position.copy(view); cam.up.set(0, 1, 0).applyMatrix4(rot).reflect(nrm); cam.lookAt(tgt);
+        cam.far = camera.far; cam.near = camera.near; cam.updateMatrixWorld(); cam.projectionMatrix.copy(camera.projectionMatrix);
+        tm.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1); tm.multiply(cam.projectionMatrix); tm.multiply(cam.matrixWorldInverse); tm.multiply(glass.matrixWorld);
+        pl.setFromNormalAndCoplanarPoint(nrm, at); pl.applyMatrix4(cam.matrixWorldInverse);
+        clip.set(pl.normal.x, pl.normal.y, pl.normal.z, pl.constant);
+        const P = cam.projectionMatrix.elements;
+        q.x = (Math.sign(clip.x) + P[8]) / P[0]; q.y = (Math.sign(clip.y) + P[9]) / P[5]; q.z = -1.0; q.w = (1.0 + P[10]) / P[14];
+        clip.multiplyScalar(2.0 / clip.dot(q));
+        P[2] = clip.x; P[6] = clip.y; P[10] = clip.z + 1.0 - 0.003; P[14] = clip.w;
+        MIR.busy = true; glass.visible = false;
+        const prevT = renderer.getRenderTarget(), prevAuto = renderer.shadowMap.autoUpdate, xr = renderer.xr.enabled;
+        renderer.xr.enabled = false; renderer.shadowMap.autoUpdate = false;
+        renderer.setRenderTarget(rt); renderer.state.buffers.depth.setMask(true);
+        if (renderer.autoClear === false) renderer.clear();
+        renderer.render(sc, cam);
+        renderer.xr.enabled = xr; renderer.shadowMap.autoUpdate = prevAuto;
+        renderer.setRenderTarget(prevT);
+        const vp = camera.viewport; if (vp !== undefined) renderer.state.viewport(vp);
+        glass.visible = true; MIR.busy = false; MIR.n++;
+        if (glass.material !== mat) glass.material = mat;
+      };
+      glass.onBeforeRender = draw;
+      /* under the curtain: drawn once from two metres in front of it, so every program its picture needs is built before
+         the black lifts (v14.15), as the last chapter warmed its phone's picture */
+      const wc = new THREE.PerspectiveCamera(72, 1, 0.08, 160), wv = new THREE.Vector3(), wn = new THREE.Vector3(), wr = new THREE.Matrix4();
+      MIR.list.push({ warm(renderer, sc) {
+        glass.updateWorldMatrix(true, false); wv.setFromMatrixPosition(glass.matrixWorld); wr.extractRotation(glass.matrixWorld); wn.set(0, 0, 1).applyMatrix4(wr);
+        renderer.getDrawingBufferSize(MIR.sz); wc.aspect = MIR.sz.x / Math.max(1, MIR.sz.y); wc.updateProjectionMatrix();
+        wc.position.copy(wv).addScaledVector(wn, 2.2); wc.position.y += 0.07; wc.lookAt(wv); wc.updateMatrixWorld();
+        draw(renderer, sc, wc); } });
+    }
+    /* the mirrors' warm: a mesh that is never shown, so only the engine's warm passes (which show everything for one drawing,
+       under the curtain) ever draw it; the first such pass with the world ready draws each mirror's picture once */
+    {
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0, 0, 0, 0, 0, 0, 0], 3)); owned.push(g);
+      const m = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, depthTest: false }); mats.push(m);
+      const q = new THREE.Mesh(g, m); q.name = "the mirrors' warm (drawn only by the engine's warm passes)";
+      q.visible = false; q.frustumCulled = false; world.add(q);
+      q.onBeforeRender = (r, sc) => {
+        if (MIR.warmed || MIR.busy || !worldReady()) return;
+        MIR.warmed = true; for (const M0 of MIR.list) M0.warm(r, sc);
+      };
+    }
     function mirrorAt(name, shake = 0, t = 0, side = -1, tilt = 0) {
       const R = ROOMS[name]; if (!R || !R.mirror) return;
       const F = R.mirror.frame, a = shake * (Math.sin(t * 61) * 0.6 + Math.sin(t * 37 + 1.3) * 0.4);
@@ -1176,8 +1344,10 @@
     function worldSkyAt() { return { x: yaw.position.x, z: yaw.position.z }; }
     /* (the world's hotspots are the play's: c_play.js hotspots) */
     function worldHotspots(list) { return list; }
+    /* (build 7) his backpack on 914's rack, from the moment he puts it down (the play derives it from its ledger every frame) */
+    function bagOn(on) { const g = ROOMS.r914 && ROOMS.r914.bagG; if (g && g.visible !== !!on) g.visible = !!on; }
     const WORLD = { things, look: worldLook, light: worldLight, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, liftCall, liftNum, lampK, lampsAll,
-                    curtainsAt, mirrorAt, FLOORS, ROOMS,
+                    curtainsAt, mirrorAt, FLOORS, ROOMS, bagOn,
                     place: { FL9, FL12, LOB, COR, BAYS, CAR, RIN, LB, DESK, BR, ST, B914, B916, ZSHARE, doorZ },
                     state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), pocket: pocketW,
                                     doors: { '914': FLOORS[9].doors['914'].k, '916': FLOORS[9].doors['916'].k },

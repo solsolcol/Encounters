@@ -466,7 +466,8 @@
     /* ================================================================ THE PLAY'S FRAME (d_play.js calls it every frame of
        play, after the line queue; the effects' every frame whatever the state) */
     function storyTick(wdt) { strainTick(wdt); bangTick(); }
-    function fxTick(wdt, st) { flTick(wdt, st); curtTick(wdt, st); bedsTick(wdt, st); }
+    function fxTick(wdt, st) { flTick(wdt, st); curtTick(wdt, st); bedsTick(wdt, st);
+      WORLD.bagOn(play.found.has('b') || (phase != null && phase !== 'room')); }   // (build 7: his backpack on the rack once he has put it down)
 
     /* ---------------------------------------------------------------- a phase set from outside (a probe; the walk test's
        later grounds) and a phase applied from the save (a Continue, the selector, a replay: every phase is covered, and

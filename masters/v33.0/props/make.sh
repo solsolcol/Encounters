@@ -1,0 +1,18 @@
+#!/bin/sh
+# v33.0 · THE THINGS OF EPISODE 5 CHAPTER 5: every file this chapter's world is drawn from that was MADE here, and how.
+# Run from the repo's root. Each step can be run again: it writes its file whole.
+set -e
+# ---- THE ROOMS' THINGS (18 Dec 2026; the tracker's CP4.2): a reference picture each (props/PROMPTS.txt; src/props/refs on
+# the working machine, never committed), Meshy's image-to-3D at its best settings, each at the triangles it needs
+# (props/jobs-room.json; 40 credits each), sized here to real metres, the lowest point on the floor, nothing simplified.
+#   python3 -I masters/v33.0/people/meshy.py model masters/v33.0/props/jobs-room.json
+SRC=masters/v33.0/src/people
+node tools/prepmeshy.mjs $SRC/original-f55bed.glb assets/w55bed.glb 2.1 l 1 0 2048          # 2.10 long, 1.76 wide, 1.37 to the headboard's top
+node tools/prepmeshy.mjs $SRC/original-f55chair.glb assets/w55chair.glb 0.84 h 1 0 2048     # 0.84 tall, 0.71 wide, 0.76 deep
+node tools/prepmeshy.mjs $SRC/original-f55case.glb assets/w55case.glb 0.58 h 1 0 1024       # 0.58 on its wheels, 0.39 wide, 0.25 deep
+node tools/prepmeshy.mjs $SRC/original-f55pack.glb assets/w55bag.glb 0.46 h 1 0 1024        # 0.46 tall, 0.33 wide, 0.31 deep
+node tools/prepmeshy.mjs $SRC/original-f55slip.glb assets/w55slip.glb 0.30 l 1 0 1024       # the pair 0.30 long
+node tools/prepmeshy.mjs $SRC/original-f55mbag.glb assets/w55mbag.glb 0.22 w 1 0 1024       # 0.22 long, 0.12 tall
+# (the kettle's steel band came back a mirror with nothing to reflect: black in every picture; read as paint, a satin
+#  floor and its base colour brought back toward the grey of its picture: PAINT=metal x0.2, roughness at least 0.35, d 0.25)
+PAINT=0.2,0.35,0.25 node tools/prepmeshy.mjs $SRC/original-f55kettle.glb assets/w55kettle.glb 0.24 h 1 0 1024

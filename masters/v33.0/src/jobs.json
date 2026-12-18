@@ -26,6 +26,8 @@
   }
  },
  "f55bed": {
+  "credits": 40,
+  "expires_at": 1797814737509,
   "image": "masters/v33.0/src/props/refs/bed-a1.png",
   "image_to_3d": "01a286a5-b01a-74f7-b374-81c3c273c0e6",
   "settings": {
@@ -45,9 +47,14 @@
    "texture_model": "meshy-7",
    "texture_resolution": "8k",
    "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 49012164
   }
  },
  "f55case": {
+  "credits": 40,
+  "expires_at": 1797814681152,
   "image": "masters/v33.0/src/props/refs/case-a1.png",
   "image_to_3d": "01a286a5-c9cf-7248-b063-99df73d1b4ac",
   "settings": {
@@ -67,9 +74,14 @@
    "texture_model": "meshy-7",
    "texture_resolution": "8k",
    "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 43424564
   }
  },
  "f55chair": {
+  "credits": 40,
+  "expires_at": 1797814772755,
   "image": "masters/v33.0/src/props/refs/chair-a1.png",
   "image_to_3d": "01a286a5-bb03-74a8-a4c4-1c4f2ff39bf6",
   "settings": {
@@ -89,9 +101,14 @@
    "texture_model": "meshy-7",
    "texture_resolution": "8k",
    "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 82820840
   }
  },
  "f55kettle": {
+  "credits": 40,
+  "expires_at": 1797814722255,
   "image": "masters/v33.0/src/props/refs/kettle-a1.png",
   "image_to_3d": "01a286a5-fb66-71d1-969e-93fb6bf187a7",
   "settings": {
@@ -111,9 +128,14 @@
    "texture_model": "meshy-7",
    "texture_resolution": "8k",
    "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 21210192
   }
  },
  "f55mbag": {
+  "credits": 40,
+  "expires_at": 1797814691095,
   "image": "masters/v33.0/src/props/refs/mbag-a1.png",
   "image_to_3d": "01a286a5-ed44-70ea-9959-a6a7d62c4a7e",
   "settings": {
@@ -133,9 +155,14 @@
    "texture_model": "meshy-7",
    "texture_resolution": "8k",
    "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 78796312
   }
  },
  "f55pack": {
+  "credits": 40,
+  "expires_at": 1797814709801,
   "image": "masters/v33.0/src/props/refs/pack-a1.png",
   "image_to_3d": "01a286a5-d5c8-7254-90f7-f1405a84d6a9",
   "settings": {
@@ -155,9 +182,14 @@
    "texture_model": "meshy-7",
    "texture_resolution": "8k",
    "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 61576376
   }
  },
  "f55slip": {
+  "credits": 40,
+  "expires_at": 1797814710040,
   "image": "masters/v33.0/src/props/refs/slippers-a1.png",
   "image_to_3d": "01a286a5-e25f-72ec-a374-eebb04e92c55",
   "settings": {
@@ -177,6 +209,9 @@
    "texture_model": "meshy-7",
    "texture_resolution": "8k",
    "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 44186244
   }
  },
  "p55cheryl": {

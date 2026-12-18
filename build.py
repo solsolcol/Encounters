@@ -1105,6 +1105,14 @@ ASSETS = {
     # >>> e5c5 keys: written by masters/v33.0/keys.py from its table (edit the table, not these rows) >>>
     # e5c5 (people): people
     'p55cheryl':    ('assets/p55cheryl.glb', True, False),     # Cheryl, his friend on the trip, about 30 (NEW): her NEAR body, Meshy's own remesh at 40,000 laid on her own rig (tools/riglod.mjs; NO finger bones), with Meshy's own takes on her own rig (people.sh: every candidate, to be measured, then the picked ones)
+    # e5c5 (props): the rooms' things, made his way (18 Dec 2026)
+    'w55bed':       ('assets/w55bed.glb', True, False),     # the hotel's double bed (both rooms), Meshy 60,000
+    'w55chair':     ('assets/w55chair.glb', True, False),     # the armchair by the window (both rooms), Meshy 40,000
+    'w55case':      ('assets/w55case.glb', True, False),     # her suitcase on her rack (916), Meshy 20,000
+    'w55bag':       ('assets/w55bag.glb', True, False),     # his backpack on his rack once put down (914), Meshy 20,000
+    'w55slip':      ('assets/w55slip.glb', True, False),     # the hotel slippers by each bed (glimpse 1), Meshy 12,000
+    'w55mbag':      ('assets/w55mbag.glb', True, False),     # her make-up pouch on her dressing table (glimpse 3), Meshy 10,000
+    'w55kettle':    ('assets/w55kettle.glb', True, False),     # the kettle on each room's tray, Meshy 10,000
     # <<< e5c5 keys: the rows end <<<
     'e4buddha':     ('assets/e4buddha.glb', True, False),     # e4c1 v24.14: Chad's seated Buddha — "Yoga - Buddha" by T.Koeniger (Sketchfab, CC-BY-4.0), 0.32 m, 112k -> 50k triangles, base colour JPEG 2048 (tools/prepstatic.mjs), on the altar's top tier
     # e3c2 v19.6: the evening chant's crowd is Chad's congregation — his four
@@ -1306,7 +1314,7 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            'w54sky', 'w54tree', 'w54treefar', 'w54bush',
            # <<< e5c4 keys <<<
            # >>> e5c5 keys (masters/v33.0/keys.py) >>>
-           'p55cheryl',
+           'p55cheryl', 'w55bed', 'w55chair', 'w55case', 'w55bag', 'w55slip', 'w55mbag', 'w55kettle',
            # <<< e5c5 keys <<<
            }   # v16.6: episode 3's too — the single-file build carries episode 1 alone (and v24.0: episode 4's)
 HOSTED_ONLY |= E2_ONLY

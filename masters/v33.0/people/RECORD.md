@@ -79,3 +79,18 @@ at a time; tools/probes/e5c3arms.mjs CH=e5c5 RUN=lab for the arms against her ow
 - **Phone_Conversation**: REFUSED. With no phone in her hand the raised hand reads as a wave, and from the front her raised
   forearm shows a break at the elbow, the sleeve's edge cut across it. A call (if any ending needs one) is framed with
   the phone floating and no hand (R17).
+
+**Her three text-to-motion takes, photographed** (18 Dec 2026; tools/probes/e5c5people.mjs TAKES=Asleep_Chair:3,
+Cry_Seated:2.5,Tremble:2 on her lab near body in 916's room light, front, three-quarter and side at a phone's size, two
+pixels a point, opened full size):
+- **Tremble** (ending D): upright, arms loose at her sides, the hands relaxed and open, a glance back over her shoulder.
+  Reads as fear held still. CAST for D's corridor.
+- **Asleep_Chair** (glimpse 2): her body curled and her head dropped to one side as asked; HER HANDS ARE NOT FLAT, though
+  the prompt asked flat (held loose over her belly, the fingers apart, one pointing). Used only where the shot holds her
+  from behind (glimpse 2 looks at her from behind the armchair, her hands hidden by her own back), or framed off the
+  hands (R17); never a shot of her front at her lap.
+- **Cry_Seated** (ending C): head bowed, shoulders drawn in; HER HANDS GO TO HER MOUTH, though the prompt asked never to
+  her face. It reads as crying. Not passed by eye: in M7 the film-time measure (armclip, its depth pass) and the
+  pictures through C's own lens decide; if her hands show, the shot is framed from behind her or above her bowed head
+  (R17), or another of Meshy's takes is bought (13 credits).
+
