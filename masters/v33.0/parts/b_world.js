@@ -384,6 +384,121 @@
       x.fillStyle = g; x.fillRect(0, 0, W, H);
       return c;
     }
+    /* (build 24, R10 of the plan) THE STREET'S SHOPHOUSES' OWN SURFACES, drawn here to the reference picture's look
+       (props/PROMPTS.txt 12): the old concrete's plaster (one near-white sheet that tiles, each unit's paint its colour), the
+       black streaks the rain leaves under every sill and ledge, the windows (dark glass, curtains lit warm, a strip light's
+       room, louvred glass, old shutters) in their aluminium frames, the steel grilles in front of them, the air
+       conditioners' fronts, the roller shutters' slats, the folding gate's bars, the awnings' canvas */
+    function wPlaster(seed) {
+      const R = rng(seed), S = 512, [c, x] = wCanvas(S, S);
+      x.fillStyle = '#ebe7df'; x.fillRect(0, 0, S, S);
+      const wrap = (fn) => { for (const ox of [-S, 0, S]) for (const oy of [-S, 0, S]) fn(ox, oy); };
+      for (let i = 0; i < 70; i++) { const cx = R() * S, cy = R() * S, r = 20 + R() * 90, dark = R() < 0.6, a = 0.04 + R() * 0.08;
+        wrap((ox, oy) => { const g = x.createRadialGradient(cx + ox, cy + oy, 0, cx + ox, cy + oy, r);
+          g.addColorStop(0, dark ? `rgba(70,62,52,${a})` : `rgba(255,252,244,${a})`); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(cx + ox - r, cy + oy - r, r * 2, r * 2); }); }
+      for (let i = 0; i < 9; i++) { const cx = R() * S, cy = R() * S, n = 7 + (R() * 6 | 0), rr = 10 + R() * 26, pts = [];
+        for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2, q = rr * (0.5 + R() * 0.7); pts.push([Math.cos(a) * q, Math.sin(a) * q]); }
+        wrap((ox, oy) => { x.beginPath(); pts.forEach(([px, py], k) => k ? x.lineTo(cx + ox + px, cy + oy + py) : x.moveTo(cx + ox + px, cy + oy + py)); x.closePath();
+          x.fillStyle = 'rgba(150,142,130,0.55)'; x.fill(); x.strokeStyle = 'rgba(255,250,240,0.35)'; x.lineWidth = 1.2; x.stroke(); }); }
+      x.lineCap = 'round';
+      for (let i = 0; i < 14; i++) { let px = R() * S, py = R() * S; const a0 = R() * Math.PI * 2; x.strokeStyle = `rgba(60,52,44,${0.12 + R() * 0.18})`; x.lineWidth = 0.6 + R() * 0.8;
+        x.beginPath(); x.moveTo(px, py); for (let s = 0; s < 14; s++) { const a = a0 + (R() - 0.5) * 1.1; px += Math.cos(a) * 7; py += Math.sin(a) * 7; x.lineTo(px, py); } x.stroke(); }
+      const d = x.getImageData(0, 0, S, S); for (let i = 0; i < d.data.length; i += 4) { const n = (R() - 0.5) * 16; d.data[i] += n; d.data[i + 1] += n; d.data[i + 2] += n; }
+      x.putImageData(d, 0, 0); return c;
+    }
+    function wStreaks(seed) {
+      const R = rng(seed), W = 256, H = 512, [c, x] = wCanvas(W, H);
+      for (let i = 0; i < 34; i++) { let px = R() * W; const w = 2 + R() * 12, len = (0.25 + R() * 0.75) * H, a = 0.18 + R() * 0.5;
+        for (let y = 0; y < len; y += 4) { px += (R() - 0.5) * 1.6; const k = 1 - y / len; x.fillStyle = `rgba(26,22,18,${(a * k * k).toFixed(3)})`; x.fillRect(px - w / 2, y, w, 4); } }
+      const g = x.createLinearGradient(0, 0, 0, 40); g.addColorStop(0, 'rgba(26,22,18,0.55)'); g.addColorStop(1, 'rgba(26,22,18,0)'); x.fillStyle = g; x.fillRect(0, 0, W, 40);
+      return c;
+    }
+    /* the windows' atlas: 2 across, 4 down, each 512 x 256 (a window band 2:1), its aluminium frame on it:
+       0 dark glass, 1 dark with curtains, 2 curtains lit warm, 3 a strip light's room, 4 louvres dark, 5 louvres lit, 6 a
+       lamp-lit room's wall, 7 old wooden shutters closed */
+    const WINCELL = (i) => [(i % 2) * 0.5, (i >> 1) * 0.25, (i % 2) * 0.5 + 0.5, (i >> 1) * 0.25 + 0.25];
+    function wWindows(seed) {
+      const R = rng(seed), [c, x] = wCanvas(1024, 1024);
+      const frame = (ox, oy, panes) => { x.strokeStyle = '#9a9c9c'; x.lineWidth = 10; x.strokeRect(ox + 5, oy + 5, 502, 246);
+        x.lineWidth = 7; for (let k = 1; k < panes; k++) { const px = ox + k * 512 / panes; x.beginPath(); x.moveTo(px, oy + 6); x.lineTo(px, oy + 250); x.stroke(); }
+        x.beginPath(); x.moveTo(ox + 6, oy + 70); x.lineTo(ox + 506, oy + 70); x.stroke();
+        x.strokeStyle = 'rgba(255,255,255,0.18)'; x.lineWidth = 2; x.strokeRect(ox + 9, oy + 9, 494, 238); };
+      const glass = (ox, oy, top, bot) => { const g = x.createLinearGradient(0, oy, 0, oy + 256); g.addColorStop(0, top); g.addColorStop(1, bot); x.fillStyle = g; x.fillRect(ox, oy, 512, 256); };
+      const reflect = (ox, oy, k) => { for (let i = 0; i < 5; i++) { const px = ox + R() * 512; x.fillStyle = `rgba(190,170,150,${(0.03 + R() * 0.05) * k})`; x.beginPath(); x.moveTo(px, oy); x.lineTo(px + 60, oy); x.lineTo(px - 40, oy + 256); x.lineTo(px - 100, oy + 256); x.fill(); } };
+      const curtains = (ox, oy, col, lit) => { for (let px = 0; px < 512; px += 14) { const k = 0.75 + 0.25 * Math.sin(px * 0.45 + R()); x.fillStyle = `rgba(${col.map(v => Math.round(v * k)).join(',')},1)`; x.fillRect(ox + px, oy, 14, 256); }
+        if (lit) { const g = x.createRadialGradient(ox + 256, oy + 150, 10, ox + 256, oy + 150, 300); g.addColorStop(0, 'rgba(255,230,170,0.5)'); g.addColorStop(1, 'rgba(255,200,120,0)'); x.fillStyle = g; x.fillRect(ox, oy, 512, 256); } };
+      let ox = 0, oy = 0;
+      glass(ox, oy, '#20262e', '#0c0f14'); reflect(ox, oy, 1); frame(ox, oy, 4);
+      ox = 512; glass(ox, oy, '#1a1c20', '#0c0d10'); curtains(ox, oy, [42, 38, 40], false); reflect(ox, oy, 0.7); frame(ox, oy, 2);
+      ox = 0; oy = 256; curtains(ox, oy, [236, 186, 110], true); frame(ox, oy, 2);
+      ox = 512; glass(ox, oy, '#dce8f0', '#9cb0bc'); x.fillStyle = '#f4fbff'; x.fillRect(ox + 120, oy + 26, 280, 10);
+      x.fillStyle = 'rgba(40,52,60,0.75)'; x.fillRect(ox + 40, oy + 120, 150, 136); x.fillRect(ox + 330, oy + 150, 26, 80); x.fillRect(ox + 300, oy + 140, 90, 12); frame(ox, oy, 3);
+      ox = 0; oy = 512; glass(ox, oy, '#1e2228', '#0e1014'); for (let y = 14; y < 256; y += 22) { x.fillStyle = 'rgba(170,176,180,0.22)'; x.fillRect(ox + 8, oy + y, 496, 3); } frame(ox, oy, 2);
+      ox = 512; glass(ox, oy, '#e8b878', '#a8703c'); for (let y = 14; y < 256; y += 22) { x.fillStyle = 'rgba(90,50,20,0.35)'; x.fillRect(ox + 8, oy + y, 496, 4); } frame(ox, oy, 2);
+      ox = 0; oy = 768; glass(ox, oy, '#e6c690', '#b88a52'); x.fillStyle = 'rgba(70,46,26,0.8)'; x.fillRect(ox + 300, oy + 60, 90, 70);
+      x.fillStyle = 'rgba(240,226,196,0.9)'; x.fillRect(ox + 308, oy + 68, 74, 54); x.fillStyle = 'rgba(60,44,30,0.7)'; x.beginPath(); x.arc(ox + 120, oy + 110, 46, 0, Math.PI * 2); x.fill(); frame(ox, oy, 2);
+      ox = 512; x.fillStyle = '#3e5a52'; x.fillRect(ox, oy, 512, 256); for (let px = 0; px < 512; px += 64) { x.fillStyle = 'rgba(0,0,0,0.35)'; x.fillRect(ox + px, oy, 4, 256);
+        for (let y = 10; y < 256; y += 16) { x.fillStyle = 'rgba(0,0,0,0.25)'; x.fillRect(ox + px + 8, oy + y, 48, 5); } }
+      for (let i = 0; i < 40; i++) { x.fillStyle = `rgba(200,190,170,${0.05 + R() * 0.1})`; x.fillRect(ox + R() * 512, oy + R() * 256, 4 + R() * 30, 2 + R() * 6); }
+      x.strokeStyle = '#5a5246'; x.lineWidth = 10; x.strokeRect(ox + 5, oy + 5, 502, 246);
+      return c;
+    }
+    /* the grilles: 2 across, 4 down, 512 x 256 each, the bars with their alpha: 0 squares with a diamond in each (white),
+       1 the same rusted, 2 bars with a sunburst (white), 3 a plain grid (green), 4 a dense diamond lattice (grey), 5 bars
+       with a mid rail (rust), 6 squares (white), 7 diamonds (green) */
+    function wGrilles() {
+      const [c, x] = wCanvas(1024, 1024);
+      const cols = ['#e6e4dc', '#6e4c34', '#e6e4dc', '#2f4a3c', '#8c8c88', '#6e4c34', '#e6e4dc', '#2f4a3c'];
+      x.lineCap = 'square';
+      for (let i = 0; i < 8; i++) { const ox = (i % 2) * 512, oy = (i >> 1) * 256, kind = [0, 0, 1, 2, 3, 4, 2, 3][i];
+        x.save(); x.beginPath(); x.rect(ox, oy, 512, 256); x.clip(); x.strokeStyle = cols[i]; x.lineWidth = 6;
+        x.strokeRect(ox + 4, oy + 4, 504, 248);
+        if (kind === 0 || kind === 2) { const s = kind === 0 ? 64 : 42; x.lineWidth = 5; for (let px = s; px < 512; px += s) { x.beginPath(); x.moveTo(ox + px, oy); x.lineTo(ox + px, oy + 256); x.stroke(); }
+          for (let py = s; py < 256; py += s) { x.beginPath(); x.moveTo(ox, oy + py); x.lineTo(ox + 512, oy + py); x.stroke(); }
+          if (kind === 0) { x.lineWidth = 3.5; for (let px = 0; px < 512; px += s) for (let py = 0; py < 256; py += s) { x.beginPath(); x.moveTo(ox + px + s / 2, oy + py + 8); x.lineTo(ox + px + s - 8, oy + py + s / 2);
+            x.lineTo(ox + px + s / 2, oy + py + s - 8); x.lineTo(ox + px + 8, oy + py + s / 2); x.closePath(); x.stroke(); } } }
+        else if (kind === 1) { x.lineWidth = 5; for (let px = 26; px < 512; px += 26) { x.beginPath(); x.moveTo(ox + px, oy); x.lineTo(ox + px, oy + 256); x.stroke(); }
+          x.lineWidth = 4; for (let k = 0; k < 9; k++) { const a = Math.PI + k / 8 * Math.PI; x.beginPath(); x.moveTo(ox + 256, oy + 250); x.lineTo(ox + 256 + Math.cos(a) * 220, oy + 250 + Math.sin(a) * 220); x.stroke(); }
+          x.beginPath(); x.arc(ox + 256, oy + 250, 90, Math.PI, 0); x.stroke(); }
+        else if (kind === 3) { x.lineWidth = 4; for (let k = -16; k < 32; k++) { x.beginPath(); x.moveTo(ox + k * 32, oy); x.lineTo(ox + k * 32 + 256, oy + 256); x.stroke(); x.beginPath(); x.moveTo(ox + k * 32 + 256, oy); x.lineTo(ox + k * 32, oy + 256); x.stroke(); } }
+        else { x.lineWidth = 6; for (let px = 32; px < 512; px += 32) { x.beginPath(); x.moveTo(ox + px, oy); x.lineTo(ox + px, oy + 256); x.stroke(); }
+          x.lineWidth = 7; x.beginPath(); x.moveTo(ox, oy + 128); x.lineTo(ox + 512, oy + 128); x.stroke(); }
+        x.restore(); }
+      return c;
+    }
+    function wACFront(seed) {
+      const R = rng(seed), [c, x] = wCanvas(256, 176);
+      x.fillStyle = '#d6d4cc'; x.fillRect(0, 0, 256, 176);
+      x.fillStyle = '#26282a'; x.beginPath(); x.arc(96, 88, 70, 0, Math.PI * 2); x.fill();
+      x.strokeStyle = '#b8b6ae'; x.lineWidth = 3; for (let r = 14; r < 72; r += 10) { x.beginPath(); x.arc(96, 88, r, 0, Math.PI * 2); x.stroke(); }
+      x.lineWidth = 2.5; for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2; x.beginPath(); x.moveTo(96, 88); x.lineTo(96 + Math.cos(a) * 70, 88 + Math.sin(a) * 70); x.stroke(); }
+      x.fillStyle = '#9c9a92'; for (let y = 22; y < 160; y += 10) x.fillRect(182, y, 58, 4);
+      for (let i = 0; i < 30; i++) { x.fillStyle = `rgba(60,50,40,${0.05 + R() * 0.12})`; x.fillRect(R() * 256, R() * 176, 2 + R() * 10, 2 + R() * 30); }
+      const g = x.createLinearGradient(0, 120, 0, 176); g.addColorStop(0, 'rgba(70,58,44,0)'); g.addColorStop(1, 'rgba(70,58,44,0.45)'); x.fillStyle = g; x.fillRect(0, 120, 256, 56);
+      return c;
+    }
+    function wRoller(seed) {
+      const R = rng(seed), [c, x] = wCanvas(256, 256);
+      for (let y = 0; y < 256; y += 16) { const g = x.createLinearGradient(0, y, 0, y + 16); g.addColorStop(0, '#d8d8d4'); g.addColorStop(0.45, '#f4f4f0'); g.addColorStop(0.7, '#9a9a96'); g.addColorStop(1, '#6a6a66');
+        x.fillStyle = g; x.fillRect(0, y, 256, 16); }
+      for (let i = 0; i < 60; i++) { x.fillStyle = `rgba(50,40,30,${0.04 + R() * 0.1})`; x.fillRect(R() * 256, R() * 256, 1 + R() * 4, 6 + R() * 60); }
+      return c;
+    }
+    function wGate() {
+      const [c, x] = wCanvas(256, 256);
+      x.strokeStyle = '#3c4440'; x.lineWidth = 7; for (let px = 16; px < 256; px += 32) { x.beginPath(); x.moveTo(px, 0); x.lineTo(px, 256); x.stroke(); }
+      x.lineWidth = 4; for (let px = 16; px < 256; px += 32) for (let py = 0; py < 256; py += 64) { x.beginPath(); x.moveTo(px, py); x.lineTo(px + 32, py + 64); x.stroke(); x.beginPath(); x.moveTo(px + 32, py); x.lineTo(px, py + 64); x.stroke(); }
+      return c;
+    }
+    function wAwning(a, b) {
+      const [c, x] = wCanvas(256, 128);
+      for (let px = 0; px < 256; px += 32) { x.fillStyle = (px / 32) % 2 ? a : b; x.fillRect(px, 0, 32, 128); }
+      const g = x.createLinearGradient(0, 0, 0, 128); g.addColorStop(0, 'rgba(0,0,0,0.25)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 256, 128);
+      for (let i = 0; i < 24; i++) { x.fillStyle = `rgba(40,30,20,${0.05 + (i % 5) * 0.02})`; x.fillRect((i * 53) % 256, (i * 29) % 128, 3, 20 + (i % 7) * 8); }
+      return c;
+    }
+    function wKerbRed() { const [c, x] = wCanvas(256, 32); x.fillStyle = '#d6d2c8'; x.fillRect(0, 0, 128, 32); x.fillStyle = '#9a2a24'; x.fillRect(128, 0, 128, 32);
+      x.fillStyle = 'rgba(0,0,0,0.2)'; for (let i = 0; i < 40; i++) x.fillRect((i * 37) % 256, (i * 13) % 32, 6, 2); return c; }
     function wTower(seed, floors, bays, lit = 0.42) {
       const R = rng(seed), W = 1024, H = 2048, [c, x] = wCanvas(W, H);
       x.fillStyle = '#2a2723'; x.fillRect(0, 0, W, H);
@@ -1724,49 +1839,230 @@
        here) with its sides and its roof's red "HOTEL" sign; the ground floor's stone either side of the lobby's glass with the
        coffee shop's lit window; the porch's fascia and its lit soffit, the glass doors' frames, the doorman's stand, a brass
        luggage trolley, two palms; and THE TRAIN on the near track: four lit cars, nearly empty (the plan's 8) */
-    const STX = { far: ST.road[1] + 4.5, medZ: [ST.rail - 2.0, ST.rail + 2.0], hw: 12.0, top: 46.0, deep: 20.0,
-                  picW: 43.62, picH: 13.2, skyM: 30.0, skyK: 0.256, footV: 0.960303 };   // (props/street.py prints the picture's numbers)
+    const STX = { far: ST.road[1] + 4.5, medZ: [ST.rail - 2.0, ST.rail + 2.0], hw: 12.0, top: 46.0, deep: 20.0 };
     for (const zz of [ST.rail - 4.15, ST.rail + 4.15]) boxW(mConcrete, LOB.x, 12.35, zz, 400, 1.1, 0.2, 1 | 2 | 16);
     /* the median: raised, its kerbs painted in black and white blocks (as Bangkok's are), the piers standing on it */
     { const my = GY_ROAD + 0.18;
       floor(mConcrete, LOB.x - 200, STX.medZ[0], LOB.x + 200, STX.medZ[1], my);
       for (const [zz, f] of [[STX.medZ[0], 2], [STX.medZ[1], 1]]) boxW(mKerbPaint, LOB.x, (my + GY_ROAD) / 2, zz, 400, my - GY_ROAD, 0.02, f);
       solidXZ(LOB.x - 200, STX.medZ[0], LOB.x + 200, STX.medZ[1], 0.5); }
-    /* THE FAR SIDE AND THE HOTEL'S NEIGHBOURS: the night picture of the shophouses (props/PROMPTS.txt 12; props/street.py:
-       cropped at its own red and white kerb, a night sky made over it) stood on the road along the far kerb, five copies
-       across (every other one mirrored, so each meets the next edge to edge); and either side of the hotel's tower on the
-       hotel's own frontage, the same picture from the shops' feet up (its kerb never drawn against the hotel), mirrored */
-    function streetBand(key, zf, face, base, footV, spans) {
-      const W = STX.picW, SK = STX.skyK, Hp = STX.picH * (footV - SK) / (1 - SK), PQ = { pos: [], uv: [], idx: [] }, KQ = { pos: [], uv: [], idx: [] };
-      const quad4 = (Q, xl, xr, y0, y1, ul, ur, v0, v1) => { const k = Q.pos.length / 3;
-        Q.pos.push(xl, y0, zf, xr, y0, zf, xr, y1, zf, xl, y1, zf); Q.uv.push(ul, v0, ur, v0, ur, v1, ul, v1);
-        Q.idx.push(k, k + 1, k + 2, k, k + 2, k + 3); };
-      for (const [cx, mir] of spans) {
-        const xl = face < 0 ? cx + W / 2 : cx - W / 2, xr = face < 0 ? cx - W / 2 : cx + W / 2, ul = mir ? 1 : 0, ur = mir ? 0 : 1;
-        quad4(PQ, xl, xr, base, base + Hp, ul, ur, footV, SK);
-        quad4(KQ, xl, xr, base + Hp, base + Hp + STX.skyM, ul, ur, SK, 0); }
-      /* (build 21) the buildings in the street's haze; their painted sky over them clear of it (fogged, the sky stood as a
-         pale wall against the darker dome behind it) */
-      /* (build 22) and that painted sky fading out as it climbs (alpha by its own rows: whole at the roofs, gone at its top),
-         so the dome's own sky takes over with no edge: held whole, its top stood as a dark slab against the dome */
-      const mats2 = [], skyFade = (() => { const [c, x] = wCanvas(4, 256), d = x.createImageData(4, 256);
-        for (let y = 0; y < 256; y++) { const v = 1 - (y + 0.5) / 256, t = Math.min(1, Math.max(0, v / (SK * 0.92))), a = Math.round(255 * t * t * (3 - 2 * t));
-          for (let i = 0; i < 4; i++) { const o = (y * 4 + i) * 4; d.data[o] = d.data[o + 1] = d.data[o + 2] = a; d.data[o + 3] = 255; } }
-        x.putImageData(d, 0, 0); const t = done(THREE, c, false); t.colorSpace = THREE.NoColorSpace; return tex(t); })();
-      for (const [Q, fog, what] of [[PQ, true, 'its buildings'], [KQ, false, 'its painted sky']]) {
-        const g = new THREE.BufferGeometry(); owned.push(g);
-        g.setAttribute('position', new THREE.Float32BufferAttribute(Q.pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(Q.uv, 2)); g.setIndex(Q.idx);
-        const mat = fog ? B({ color: 0xd6d6d6, fog }) : B({ color: 0xd6d6d6, fog, transparent: true, depthWrite: false, alphaMap: skyFade }); mat.visible = false; mats2.push(mat);
-        const band = new THREE.Mesh(g, mat); band.name = 'the street\'s frontage (' + (face < 0 ? 'the far side' : 'the hotel\'s side') + ', ' + what + ')'; band.frustumCulled = false; gL.add(band); }
-      if (have(key)) loadImageTexture(key, 'image/webp').then(t => { if (!t || !alive) return; madeTex.push(t); t.colorSpace = THREE.SRGBColorSpace;
-        t.anisotropy = 8; for (const mat of mats2) { mat.map = t; mat.visible = true; mat.needsUpdate = true; } }).catch(() => {});
+    /* ================================================================ (build 24) THE STREET'S SHOPHOUSES, BUILT IN CODE
+       (R10 of the plan: "The street looks ridiculous with that single image looking like a flat card throughout. You need
+       to build it in code to look like the image as the area is too big."): the reference picture (props/PROMPTS.txt 12)
+       read for what a Bangkok shophouse row is, and every unit BUILT: its width and storeys, its paint and its weather (the
+       black streaks under every sill and ledge, the mould under its coping), the concrete ledges that draw the picture's
+       deep lines, its windows dark or lit in their frames and surrounds behind their steel grilles, its air conditioners on
+       their brackets, its balcony with a railing and the washing, its shop (a lit mini mart, a pharmacy and its green
+       cross, a noodle shop under its half-raised shutter, a guest house's small lobby: their insides the picture's own,
+       props/shopfronts.py) or its roller shutter or folding gate, its sign in Thai and English (props/shopsigns.py), its
+       awning, its parapet, water tank and aerial; the concrete poles on the kerb with their cables sagging between them
+       and down to the houses. The far side along its own pavement; the hotel's neighbours on theirs, the hotel set back
+       behind its porch. Full detail within 95 m of the porch; plainer past it, where the haze takes them. */
+    const SHOPIN = { mart: [0.0, 0.0, 0.5, 0.45964], pharm: [0.0, 0.45964, 0.5, 0.91146], noodle: [0.5, 0.0, 1.0, 0.26302], lobby: [0.5, 0.26302, 1.0, 0.91927] };   // (props/shopfronts.py)
+    const SIGNCELL = (i) => [(i % 2) * 0.5, (i >> 1) / 9, (i % 2) * 0.5 + 0.5, ((i >> 1) + 1) / 9], CROSSCELL = [0.0, 8 / 9, 0.125, 1.0];   // (props/shopsigns.py)
+    const GRILLE = (i) => [(i % 2) * 0.5, (i >> 1) * 0.25, (i % 2) * 0.5 + 0.5, (i >> 1) * 0.25 + 0.25];
+    const SH = { far: ST.road[1] + 3.5, near: ST.drive[1] - 3.5, gf: 3.8, st: 3.2, detail: 95, end: 200 };
+    const flipped = (c) => { const t = tex(done(THREE, c, false)); t.flipY = false; return t; };
+    const plasterMap = wPic(wPlaster(55330), 3.2, 3.2);
+    const PAINTS = [0xd9d2c0, 0xa9cdb9, 0xbfb39e, 0xc99d92, 0xcfcdc4, 0xd6c79f, 0xa9a69c, 0xb9c4c8].map(c => M({ map: plasterMap, color: c, roughness: 0.94, emissive: 0x0b0a08 }));
+    const mStreak = M({ map: flipped(wStreaks(55331)), transparent: true, depthWrite: false, roughness: 1 });
+    const winMap = flipped(wWindows(55332));
+    const mWinDark = M({ map: winMap, roughness: 0.3, metalness: 0.1, emissive: 0x050608 }), mWinLit = B({ map: winMap });
+    const mGrille = M({ map: flipped(wGrilles()), alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.6 });
+    const mACBody = M({ color: 0xd0cec6, roughness: 0.7, emissive: 0x0a0a0a }), mACFront = M({ map: flipped(wACFront(55333)), roughness: 0.7, emissive: 0x0a0a0a });
+    const rollMap = wPic(wRoller(55334), 2.0, 1.2);
+    const mRollGrey = M({ map: rollMap, color: 0xb0b2b0, roughness: 0.55, metalness: 0.1, emissive: 0x0a0a0a }), mRollGold = M({ map: rollMap, color: 0xc8a056, roughness: 0.45, metalness: 0.15, emissive: 0x140e04 });
+    const mGate = M({ map: wPic(wGate(), 0.64, 0.64), alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.6 }), mShopDark = B({ color: 0x0c0c0e });
+    const AWNS = [['#2a4a8a', '#e6e6e0'], ['#2a6a44', '#e6e6e0'], ['#7c7c78', '#8e8e8a'], ['#8a2a2a', '#e6e6e0']].map(([a, b]) => M({ map: wPic(wAwning(a, b), 1.2, 1.2), roughness: 0.9, side: THREE.DoubleSide }));
+    const mTube = B({ color: 0xf4fbff }), mCable = M({ color: 0x141414, roughness: 0.8 }), mPole = M({ color: 0x9a968e, roughness: 0.92, emissive: 0x0c0a08 });
+    const mTank = M({ color: 0xb4b8bc, roughness: 0.4, metalness: 0.2, emissive: 0x080808 }), mTankBlue = M({ color: 0x2c5a9c, roughness: 0.6 });
+    const mCloth = [0xc84a3a, 0xe8e4d8, 0x3a5a8a, 0xd8b440, 0x5a8a5a].map(c => M({ color: c, roughness: 0.95, side: THREE.DoubleSide }));
+    const mKerbRed = M({ map: wPic(wKerbRed(), 2.0, 0.3), roughness: 0.8, emissive: 0x080808 });
+    const mShopIn = B({ color: 0xececec }), mSignLit = B({ color: 0xf2f2f2 }), mSignDim = M({ roughness: 0.75, emissive: 0x070707 });
+    const mCross = B({ color: 0xffffff, alphaTest: 0.5, side: THREE.DoubleSide });
+    for (const m of [mShopIn, mSignLit, mSignDim, mCross]) m.visible = false;
+    for (const [key, ms] of [['w55shopfronts', [mShopIn]], ['w55shopsigns', [mSignLit, mSignDim, mCross]]])
+      if (have(key)) loadImageTexture(key, 'image/webp').then(t => { if (!t || !alive) return; madeTex.push(t); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+        for (const m of ms) { m.map = t; m.visible = true; m.needsUpdate = true; } }).catch(() => {});
       else waiting.add(key);
+    /* a flat piece on the row's face, its corners given along the row (xa < xb) and the way it faces (f: +1 to +z, -1 to
+       -z), a cell of its picture (v from the top) laid the right way round for whoever looks at it */
+    const fq = (mat, xa, xb, y0, y1, z, f, r = [0, 0, 1, 1]) => f > 0 ? quadPart(mat, [xa, y0, z], [xb, y0, z], [xb, y1, z], [xa, y1, z], r)
+                                                                      : quadPart(mat, [xb, y0, z], [xa, y0, z], [xa, y1, z], [xb, y1, z], r);
+    /* ONE UNIT, u0..u1 along x, its face on z = zf turned to f, standing on `base`; `o` what it is (kind, sign, storeys, paint,
+       lit), `full` whether it is drawn whole or plain */
+    function shopUnit(R, u0, u1, zf, f, base, o, full) {
+      const w = u1 - u0, cx = (u0 + u1) / 2, Z = (d) => zf + f * d, P = PAINTS[o.paint], gf = SH.gf, st = SH.st;
+      const top = base + gf + (o.storeys - 1) * st, par = 0.95, a0 = u0 + 0.2, a1 = u1 - 0.2, FB = f > 0 ? 63 & ~2 : 63 & ~1;
+      if (!full) {                                                     // the plain unit: its face, its ledges, its windows flat, its shutter, its parapet
+        vquadZ(P, Z(0), u0, u1, base, top + par, f);
+        for (let k = 0; k < o.storeys; k++) { const y0 = base + gf + (k - 1) * st;
+          if (k > 0) { boxW(P, cx, y0 + 0.06, Z(0.18), w, 0.12, 0.36, f > 0 ? 1 | 16 | 32 : 2 | 16 | 32);
+            const cell = R() < 0.22 ? [2, 3, 5, 6][(R() * 4) | 0] : [0, 1, 4, 7][(R() * 4) | 0];
+            fq(cell === 2 || cell === 3 || cell === 5 || cell === 6 ? mWinLit : mWinDark, u0 + 0.5, u1 - 0.5, y0 + 0.95, y0 + 2.35, Z(0.01), f, WINCELL(cell)); } }
+        vquadZ(R() < 0.25 ? mRollGold : mRollGrey, Z(0.012), a0, a1, base, base + 2.9, f);
+        boxW(P, cx, top + par + 0.04, Z(0.06), w, 0.08, 0.3, f > 0 ? 1 | 16 : 2 | 16);
+        return;
+      }
+      // the party walls' pilasters, full height, a little proud
+      for (const px of [u0 + 0.1, u1 - 0.1]) boxW(P, px, (base + top + par) / 2, Z(0.04), 0.2, top + par - base, 0.08, FB);
+      // THE GROUND FLOOR: the shopfront 0.25 back in its opening, its returns and soffit, the fascia over it with the sign
+      const sh = base + 3.0, rec = Z(-0.25);
+      vquadX(P, a0, Math.min(rec, Z(0)), Math.max(rec, Z(0)), base, sh, 1); vquadX(P, a1, Math.min(rec, Z(0)), Math.max(rec, Z(0)), base, sh, -1);
+      orientQ(P, [a0, sh, rec], [a1, sh, rec], [a1, sh, Z(0)], [a0, sh, Z(0)], false);
+      vquadZ(P, Z(0), a0, a1, sh, base + gf, f);
+      if (o.sign != null) { fq(o.lit ? mSignLit : mSignDim, u0 + 0.36, u1 - 0.36, sh + 0.08, sh + 0.68, Z(0.035), f, SIGNCELL(o.sign));
+        boxW(mACBody, cx, sh + 0.38, Z(0.016), w - 0.7, 0.64, 0.03, FB); }
+      const k = o.kind;
+      if (k === 'shut' || k === 'gold') {
+        vquadZ(k === 'gold' ? mRollGold : mRollGrey, rec, a0, a1, base, sh - 0.12, f);
+        boxW(mACBody, cx, sh - 0.08, Z(-0.12), a1 - a0, 0.2, 0.22, FB);
+        boxW(mCable, cx, base + 0.04, Z(-0.24), a1 - a0, 0.08, 0.03, f > 0 ? 1 | 16 : 2 | 16);
+      } else if (k === 'gate') {
+        vquadZ(mShopDark, rec, a0, a1, base, sh, f);
+        vquadZ(mGate, Z(-0.08), a0, a1, base, sh - 0.05, f);
+        boxW(mCable, cx, sh - 0.04, Z(-0.08), a1 - a0, 0.08, 0.06, 63);
+      } else if (k === 'noodle') {
+        fq(mShopIn, a0, a1, base, base + 1.55, rec, f, SHOPIN.noodle);
+        vquadZ(mRollGrey, Z(-0.23), a0, a1, base + 1.55, sh - 0.12, f);
+        boxW(mACBody, cx, sh - 0.08, Z(-0.12), a1 - a0, 0.2, 0.22, FB);
+        boxW(mCable, cx, base + 1.57, Z(-0.22), a1 - a0, 0.05, 0.04, 63);
+        boxW(mTube, cx, base + 1.5, Z(-0.24), a1 - a0 - 0.4, 0.03, 0.01, 63);
+        pool(cx, base + 0.006, Z(1.4), w - 0.4, 2.4, 0xffe2b0, 0.24, { parent: gL, look: 'street' });
+      } else {                                                         // a lit shop: the picture's own inside behind its glass
+        fq(mShopIn, a0, a1, base, sh, rec, f, SHOPIN[k]);
+        for (const px of [a0 + 0.03, a1 - 0.03]) boxW(mSteelDark, px, (base + sh) / 2, Z(-0.2), 0.05, sh - base, 0.05, 63);
+        boxW(mSteelDark, cx, sh - 0.03, Z(-0.2), a1 - a0, 0.05, 0.05, 63);
+        boxW(mTube, cx, sh - 0.09, Z(-0.15), a1 - a0 - 0.5, 0.03, 0.04, 63);
+        pool(cx, base + 0.006, Z(1.6), w, 3.0, k === 'pharm' ? 0xd8ffe8 : k === 'lobby' ? 0xffd8a0 : 0xf4f8ff, 0.3, { parent: gL, look: 'street' });
+        if (k === 'pharm') {                                          // its lit cross, out from the fascia's corner, both faces
+          const px = u1 - 0.55, py = sh + 0.95, zA = Math.min(Z(0.15), Z(0.85)), zB = Math.max(Z(0.15), Z(0.85));
+          quadPart(mCross, [px, py - 0.35, zA], [px, py - 0.35, zB], [px, py + 0.35, zB], [px, py + 0.35, zA], CROSSCELL);
+          bar(mSteelDark, [px, py, Z(0)], [px, py, Z(0.16)], 0.02, 6);
+          glow(px, py, Z(0.5), 1.8, 0x40ff90, 0.5, 'street', gL); pool(px, base + 0.006, Z(1.2), 3.0, 3.0, 0x60ff98, 0.16, { parent: gL, look: 'street' }); }
+      }
+      if (o.awning != null) {                                         // a canvas awning over the shopfront, its valance
+        const am = AWNS[o.awning], ay0 = sh - 0.02, ay1 = sh - 0.5, ad = 1.3;
+        quadUV(am, [a0 + 0.05, ay0, Z(0.02)], [a1 - 0.05, ay0, Z(0.02)], [a1 - 0.05, ay1, Z(ad)], [a0 + 0.05, ay1, Z(ad)]);
+        vquadZ(am, Z(ad), a0 + 0.05, a1 - 0.05, ay1 - 0.22, ay1, f);
+        for (const px of [a0 + 0.08, a1 - 0.08]) bar(mSteelDark, [px, ay0 - 0.3, Z(0.02)], [px, ay1, Z(ad - 0.02)], 0.012, 5); }
+      // THE STOREYS: the slab's ledge at each floor, the window band (a window in its surround, or two, or a balcony set back)
+      for (let s = 1; s < o.storeys; s++) {
+        const y0 = base + gf + (s - 1) * st, y1 = y0 + st, kind = o.floors[s];
+        rbox(P, cx, y0 + 0.06, Z(0.2), w - 0.02, 0.12, 0.4, 0.01);
+        fq(mStreak, u0 + 0.25, u0 + 0.25 + 0.5 + R() * 0.6, y0 - 1.2 - R() * 1.2, y0, Z(0.011), f);
+        fq(mStreak, u1 - 0.75 - R() * 0.6, u1 - 0.25, y0 - 1.0 - R() * 1.4, y0, Z(0.011), f);
+        const lit = () => R() < 0.28, cellOf = (on) => on ? [2, 3, 5, 6][(R() * 4) | 0] : [0, 1, 4, 7][(R() * 4) | 0];
+        const windowAt = (xa, xb, sy, h, dz = 0) => { const on = lit(), cell = cellOf(on), Zw = (d) => Z(d + dz);
+          fq(on ? mWinLit : mWinDark, xa, xb, sy, sy + h, Zw(0.012), f, WINCELL(cell));
+          for (const [ux, uy, uw, uh] of [[xa - 0.06, sy + h / 2, 0.12, h + 0.24], [xb + 0.06, sy + h / 2, 0.12, h + 0.24], [(xa + xb) / 2, sy + h + 0.06, xb - xa + 0.24, 0.12]])
+            boxW(P, ux, uy, Zw(0.05), uw, uh, 0.1, FB);
+          boxW(P, (xa + xb) / 2, sy - 0.05, Zw(0.08), xb - xa + 0.3, 0.1, 0.16, FB);
+          fq(mStreak, xa + 0.1, xb - 0.1, sy - 1.0 - R() * 1.4, sy - 0.1, Zw(0.011), f);
+          if (R() < 0.72) fq(mGrille, xa - 0.04, xb + 0.04, sy - 0.02, sy + h + 0.02, Zw(0.106), f, GRILLE(o.grille)); };
+        if (kind !== 'balc') vquadZ(P, Z(0), a0, a1, y0, y1, f);
+        if (kind === 'balc') {                                        // set back 0.9: its back wall, returns, ceiling; a door and a window; its railing on the ledge
+          const back = Z(-0.9), zz = [Math.min(back, Z(0)), Math.max(back, Z(0))];
+          vquadZ(P, back, a0, a1, y0, y1, f); vquadX(P, a0, zz[0], zz[1], y0, y1, 1); vquadX(P, a1, zz[0], zz[1], y0, y1, -1);
+          orientQ(P, [a0, y1 - 0.001, back], [a1, y1 - 0.001, back], [a1, y1 - 0.001, Z(0)], [a0, y1 - 0.001, Z(0)], false);
+          orientQ(P, [a0, y0 + 0.121, back], [a1, y0 + 0.121, back], [a1, y0 + 0.121, Z(0)], [a0, y0 + 0.121, Z(0)], true);
+          const dl = R() < 0.4; fq(dl ? mWinLit : mWinDark, a0 + 0.3, a0 + 1.2, y0 + 0.12, y0 + 2.3, Z(-0.888), f, WINCELL(dl ? 2 : 1));
+          windowAt(a0 + 1.6, a1 - 0.35, y0 + 0.95, 1.3, -0.9);
+          fq(mGrille, a0 + 0.02, a1 - 0.02, y0 + 0.12, y0 + 1.1, Z(0.37), f, GRILLE(5));
+          boxW(mSteelDark, cx, y0 + 1.12, Z(0.37), a1 - a0, 0.05, 0.05, 63);
+          if (R() < 0.5) { const ly = y0 + 2.05, lz = Z(-0.35); bar(mCable, [a0 + 0.1, ly, lz], [a1 - 0.1, ly, lz], 0.006, 4);
+            for (let q = 0, px = a0 + 0.35; px < a1 - 0.5 && q < 5; q++, px += 0.45 + R() * 0.3) { const cw = 0.3 + R() * 0.25, ch = 0.45 + R() * 0.4;
+              quadUV(mCloth[(R() * mCloth.length) | 0], [px, ly - ch, lz], [px + cw, ly - ch, lz], [px + cw, ly, lz], [px, ly, lz]); } }
+        } else if (kind === 'twin') {
+          const mid = cx, h = 1.35, sy = y0 + 0.95; windowAt(a0 + 0.35, mid - 0.25, sy, h); windowAt(mid + 0.25, a1 - 0.35, sy, h);
+        } else windowAt(a0 + 0.4, a1 - 0.4, y0 + 0.92, 1.4);
+        // its air conditioners: on brackets under or beside a window, a stain run down from each
+        const nAC = R() < 0.55 ? 1 : R() < 0.35 ? 2 : 0;
+        for (let q = 0; q < nAC && kind !== 'balc'; q++) { const ax = q === 0 ? (R() < 0.5 ? a0 + 0.55 : a1 - 0.55) : cx + (R() - 0.5) * 0.6, ay = q === 0 ? y0 + 0.42 : y0 + 2.72;
+          rbox(mACBody, ax, ay, Z(0.2), 0.78, 0.52, 0.28, 0.02);
+          fq(mACFront, ax - 0.37, ax + 0.37, ay - 0.24, ay + 0.24, Z(0.341), f);
+          for (const bx of [ax - 0.3, ax + 0.3]) { bar(mSteelDark, [bx, ay - 0.27, Z(0.0)], [bx, ay - 0.27, Z(0.36)], 0.012, 4); bar(mSteelDark, [bx, ay - 0.27, Z(0.34)], [bx, ay - 0.6, Z(0.0)], 0.01, 4); }
+          fq(mStreak, ax - 0.12, ax + 0.12, ay - 1.6, ay - 0.27, Z(0.011), f);
+          bar(mCable, [ax + 0.3, ay + 0.1, Z(0.06)], [ax + 0.3 + (R() - 0.5) * 0.4, ay + 1.1, Z(0.02)], 0.008, 4); }
+      }
+      // THE TOP: the parapet, its coping, the mould under it; a water tank on its stand, an aerial, now and then a shed
+      vquadZ(P, Z(0), a0, a1, top, top + par, f);
+      rbox(P, cx, top + 0.06, Z(0.2), w - 0.02, 0.12, 0.4, 0.01);
+      boxW(P, cx, top + par + 0.04, Z(0.04), w, 0.08, 0.3, FB);
+      fq(mStreak, a0, a1, top + 0.15, top + par - 0.06, Z(0.011), f);
+      if (R() < 0.6) { const tx = u0 + 0.9 + R() * (w - 1.8), tz = Z(-2.2 - R() * 1.5), ty = top + par - 0.2, blue = R() < 0.35;
+        for (const [lx, lz] of [[-0.4, -0.4], [0.4, -0.4], [-0.4, 0.4], [0.4, 0.4]]) bar(mSteelDark, [tx + lx, top, tz + lz], [tx + lx, ty, tz + lz], 0.025, 4);
+        lathe(blue ? mTankBlue : mTank, [[0.0, 0], [0.55, 0], [0.56, 0.05], [0.56, 1.05], [0.5, 1.18], [0.12, 1.25], [0.0, 1.27]], tx, ty, tz, 16); }
+      if (R() < 0.5) { const mx = u0 + 0.6 + R() * (w - 1.2), mz = Z(-1.2 - R() * 2), my = top + par; bar(mSteelDark, [mx, top, mz], [mx, my + 2.4, mz], 0.02, 4);
+        for (let q = 0; q < 3; q++) bar(mSteelDark, [mx - 0.5 + q * 0.08, my + 1.4 + q * 0.35, mz], [mx + 0.5 - q * 0.08, my + 1.4 + q * 0.35, mz], 0.008, 4); }
+      if (R() < 0.18) { const sz = Z(-1.6), sx = u0 + w * 0.5; boxW(P, sx, top + 1.2, sz, w * 0.5, 2.4, 2.0, 63);
+        boxW(mRollGrey, sx, top + 2.45, sz, w * 0.6, 0.06, 2.3, 63); }
     }
-    { const W = STX.picW, far = [], near = [];
-      for (let k = -4; k <= 4; k++) far.push([LOB.x + k * W, (k & 1) !== 0]);
-      for (const sx of [-1, 1]) for (let n = 0; n < 4; n++) near.push([LOB.x + sx * (STX.hw + W / 2 + n * W), (n & 1) === 0]);
-      streetBand('w55street', ST.road[1] + 0.01, -1, GY_ROAD, 1.0, far);
-      streetBand('w55street', ST.porch - 0.1, 1, GY_DRIVE, STX.footV, near); }
+    /* A ROW: units of 3.9 to 4.6 m (one in three keeps its neighbour's paint and height, as the picture's pairs do) from x0
+       to x1; `plan` gives a unit by its start, where the row is designed (opposite the porch), else the seed deals it */
+    function shopRow(seed, x0, x1, zf, f, base, plan) {
+      const R = rng(seed), units = [];
+      let x = x0, prev = null;
+      while (x < x1 - 1.0) {
+        const w = Math.min(x1 - x, 3.9 + R() * 0.7), pair = prev && R() < 0.33;
+        const o = pair ? Object.assign({}, prev) : { paint: (R() * PAINTS.length) | 0, storeys: R() < 0.15 ? 3 : R() < 0.75 ? 4 : 5, grille: (R() * 8) | 0 };
+        const d = plan && plan(x, x + w), r = R();
+        Object.assign(o, d || (r < 0.42 ? { kind: 'shut', sign: R() < 0.55 ? [4, 5, 6, 7, 9, 10, 12, 13, 14, 15][(R() * 10) | 0] : null, lit: false }
+                                : r < 0.56 ? { kind: 'gold', sign: R() < 0.6 ? 1 : null, lit: false }
+                                : r < 0.84 ? { kind: 'gate', sign: R() < 0.4 ? [5, 7, 10, 12, 15][(R() * 5) | 0] : null, lit: false }
+                                : r < 0.9 ? { kind: 'noodle', sign: [2, 13, 14][(R() * 3) | 0], lit: R() < 0.5 }
+                                : { kind: 'mart', sign: 3, lit: true }));
+        if (!(d && 'awning' in d)) o.awning = R() < 0.42 ? (R() * AWNS.length) | 0 : null;
+        o.floors = [null]; for (let s = 1; s < o.storeys; s++) o.floors.push(s < o.storeys - 1 && R() < 0.24 ? 'balc' : R() < 0.35 ? 'twin' : 'win');
+        units.push([x, x + w, o]); prev = o; x += w;
+      }
+      for (const [u0, u1, o] of units) shopUnit(R, u0, u1, zf, f, base, o, Math.abs((u0 + u1) / 2 - LOB.x) < SH.detail);
+      return units;
+    }
+    /* the far side, opposite the porch, as the picture has it: a motorcycle shop's shutter, the mini mart, the gold shop,
+       the noodle shop, the pharmacy, a folding gate, the barber's shutter, the guest house, ... */
+    const FARPLAN = [['shut', 4, false, 0], ['mart', 3, true, null], ['gold', 1, false, null], ['noodle', 2, true, 2], ['pharm', 0, true, null], ['gate', 7, false, null],
+                     ['shut', 5, false, 1], ['lobby', 8, true, 3], ['gold', null, false, null], ['gate', 10, false, null], ['shut', 12, false, 0], ['noodle', 13, true, null]];
+    { let fi = 0;
+      floor(mPave, LOB.x - SH.end, ST.road[1], LOB.x + SH.end, SH.far, GY_DRIVE);
+      boxW(mKerbRed, LOB.x, (GY_DRIVE + GY_ROAD) / 2, ST.road[1] + 0.1, SH.end * 2, GY_DRIVE - GY_ROAD, 0.2, 2 | 16);
+      shopRow(55340, LOB.x - SH.end, LOB.x + SH.end, SH.far, -1, GY_DRIVE, (a, b) => {
+        if (b < LOB.x - 26 || a > LOB.x + 26 || fi >= FARPLAN.length) return null;
+        const [kind, sign, lit, awning] = FARPLAN[fi++]; return { kind, sign, lit, awning }; });
+      /* the hotel's neighbours, either side of its forecourt, their faces on the pavement 3.5 m from the kerb; the first
+         one's side wall bare to the forecourt (the hotel stands back behind its porch) */
+      const rowE = shopRow(55341, LOB.x + STX.hw, LOB.x + SH.end, SH.near, 1, GY_DRIVE, (a) => Math.abs(a - (LOB.x + 24)) < 2.3 ? { kind: 'mart', sign: 3, lit: true, awning: null } : null);
+      const rowW = shopRow(55342, LOB.x - SH.end, LOB.x - STX.hw, SH.near, 1, GY_DRIVE, (a, b) => Math.abs(b - (LOB.x - 26)) < 2.3 ? { kind: 'noodle', sign: 14, lit: true, awning: 2 } : null);
+      for (const [sx, o] of [[1, rowE[0][2]], [-1, rowW[rowW.length - 1][2]]]) {
+        const X = LOB.x + sx * STX.hw + sx * 0.01, hh = SH.gf + (o.storeys - 1) * SH.st + 1.03, y0 = GY_DRIVE, y1 = GY_DRIVE + hh;
+        vquadX(PAINTS[o.paint], X, ST.porch, SH.near, y0, y1, -sx);
+        for (let q = 0; q < 3; q++) { const za = ST.porch + 0.6 + q * 2.0, zb = za + 1.4;
+          if (sx > 0) quadPart(mStreak, [X, y0 + 2, za], [X, y0 + 2, zb], [X, y1 - 0.1, zb], [X, y1 - 0.1, za], [0, 0, 1, 1]);
+          else quadPart(mStreak, [X, y0 + 2, zb], [X, y0 + 2, za], [X, y1 - 0.1, za], [X, y1 - 0.1, zb], [0, 0, 1, 1]); } } }
+    /* THE POLES AND THEIR CABLES: a square concrete pole on each kerb every 25 m between the lamps, a crossarm, a
+       transformer on every fourth, a coil of spare cable on every other; ten cables sagging pole to pole in a loose bundle,
+       and three down from each pole to the houses */
+    { const R = rng(55343);
+      for (const [pz, base, fz, side] of [[ST.road[1] + 0.7, GY_DRIVE, SH.far, -1], [ST.drive[1] - 0.6, GY_DRIVE, SH.near, 1]]) {
+        const poles = []; for (let px = -SH.end + 25; px < SH.end; px += 25) { if (side > 0 && Math.abs(px) < 20) continue; poles.push(LOB.x + px); }
+        poles.forEach((px, i) => {
+          boxW(mPole, px, base + 3.0, pz, 0.3, 6.0, 0.3, 63 & ~32); boxW(mPole, px, base + 8.0, pz, 0.24, 4.0, 0.24, 63 & ~32);
+          boxW(mPole, px, base + 8.6, pz, 0.12, 0.12, 1.3, 63);
+          boxW(mACBody, px, base + 2.6, pz + side * 0.2, 0.3, 0.42, 0.14, 63);
+          if (i % 4 === 1) { lathe(mTank, [[0.0, 0], [0.32, 0], [0.32, 1.0], [0.0, 1.05]], px, base + 6.4, pz - side * 0.42, 12); bar(mSteelDark, [px, base + 6.9, pz], [px, base + 6.9, pz - side * 0.42], 0.03, 4); }
+          if (i % 2 === 0) for (let q = 0; q < 3; q++) { const t = new THREE.TorusGeometry(0.34, 0.016, 4, 18);
+            geo(mCable, t, _gm.makeRotationY(0.3 + q * 0.4).setPosition(px + 0.32, base + 5.4 - q * 0.05, pz)); }
+          for (let q = 0; q < 3; q++) { const tx = px + (R() - 0.5) * 9, ty = base + 4.6 + R() * 1.6, a = [px, base + 7.0 + R() * 0.6, pz], b = [tx, ty, fz + side * 0.05];
+            let prevP = a; for (let s = 1; s <= 6; s++) { const t = s / 6, sag = Math.sin(t * Math.PI) * 0.35; const p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - sag, a[2] + (b[2] - a[2]) * t];
+              bar(mCable, prevP, p, 0.01, 4); prevP = p; } }
+          const nx = poles[i + 1]; if (nx == null || nx - px > 26) return;
+          for (let j = 0; j < 10; j++) { const h0 = base + 6.1 + j * 0.2 + (R() - 0.5) * 0.08, dz = (j % 3 - 1) * 0.07, sag = 0.3 + R() * 0.6, r = 0.01 + R() * 0.01;
+            let prevP = [px, h0, pz + dz]; for (let s = 1; s <= 8; s++) { const t = s / 8, p = [px + (nx - px) * t, h0 - Math.sin(t * Math.PI) * sag, pz + dz + Math.sin(t * Math.PI) * 0.06 * (R() - 0.5)];
+              bar(mCable, prevP, p, r, 4); prevP = p; } }
+        });
+      }
+      /* the street lamps' light on the far houses' faces (the picture's orange wash from below) */
+      for (let xx = -187.5; xx <= 187.5; xx += 25) pool(LOB.x + xx, GY_DRIVE + 5.0, SH.far - 0.02, 11, 9, 0xffa860, 0.1, { parent: gL, rx: 0, ry: Math.PI, look: 'street' }); }
     /* the lines: dashes between each side's two lanes, solid lines along both kerbs and the median */
     { const ly = GY_ROAD + 0.003;
       for (const zz of [(ST.road[0] + STX.medZ[0]) / 2, (STX.medZ[1] + ST.road[1]) / 2]) for (let xx = -198; xx < 198; xx += 9) floor(mLine, LOB.x + xx, zz - 0.07, LOB.x + xx + 3.0, zz + 0.07, ly);
@@ -1774,7 +2070,7 @@
     /* the sodium lamps: a galvanised pole on each kerb every 25 m (between the piers), its arm over the road, the lamp's
        head, its glow; every pool on the road one mesh */
     { const lp = [], lu = [], li = [];
-      for (let xx = -187.5; xx <= 187.5; xx += 25) for (const [pz, dz, baseY] of [[ST.road[0] - 0.6, 1, GY_DRIVE], [ST.road[1] - 0.35, -1, GY_ROAD]]) {
+      for (let xx = -187.5; xx <= 187.5; xx += 25) for (const [pz, dz, baseY] of [[ST.road[0] - 0.6, 1, GY_DRIVE], [ST.road[1] + 0.45, -1, GY_DRIVE]]) {
         const x = LOB.x + xx, hz = pz + dz * 2.7;
         lathe(mGalv, [[0.0, 0], [0.13, 0], [0.12, 0.6], [0.075, 8.7], [0.0, 8.75]], x, baseY, pz, 10);
         bar(mGalv, [x, 8.45, pz], [x, 8.95, pz + dz * 0.9], 0.05, 8);

@@ -72,12 +72,6 @@
   "note": "the potted areca palm in the lobby and by the porch's doors, Meshy 50,000 (props/PROMPTS.txt 11)"
  },
  {
-  "group": "the city through the windows (18 Dec 2026)",
-  "key": "w55street",
-  "file": "w55street.webp",
-  "note": "the shophouses across the road at night and the hotel's neighbours, its sky made over it (props/street.py)"
- },
- {
   "group": "the hotel's things, made his way (18 Dec 2026)",
   "key": "w55painting",
   "file": "w55painting.webp",
@@ -100,5 +94,17 @@
   "key": "w55taxi",
   "file": "w55taxi.glb",
   "note": "the opening's taxi at the porch, a Bangkok metered taxi, Meshy 60,000 (props/PROMPTS.txt 14)"
+ },
+ {
+  "group": "the street's shophouses, built in code (18 Dec 2026, R10)",
+  "key": "w55shopfronts",
+  "file": "w55shopfronts.webp",
+  "note": "the lit shops' insides behind their glass (mini mart, pharmacy, noodle shop, guest house), cut from the street's reference picture (props/shopfronts.py)"
+ },
+ {
+  "group": "the street's shophouses, built in code (18 Dec 2026, R10)",
+  "key": "w55shopsigns",
+  "file": "w55shopsigns.webp",
+  "note": "the shops' fascia signs in Thai and English, generic (no brand), and the pharmacy's lit cross (props/shopsigns.py)"
  }
 ]

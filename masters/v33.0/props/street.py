@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""v33.0 · THE FAR SIDE OF THE ROAD (the tracker's CP4.3, build 17): the night picture of the shophouses across the road
+"""RETIRED at build 24 (R10 of docs/V33.0-E5C5-PLAN.md: "The street looks ridiculous with that single image looking like a
+flat card throughout"): the street is built in code (b_world.js shopRow); this recipe and its picture stay in history.
+v33.0 · THE FAR SIDE OF THE ROAD (the tracker's CP4.3, build 17): the night picture of the shophouses across the road
 (props/PROMPTS.txt 12, read full size; kept on the working machine in src/props/refs) written for the game:
   CROPPED AT THE FAR KERB: the picture's own red and white kerb is its foot (row 1162 of 1280 in the source: under it was
   the road, which the world builds), so the plane stands on the road at the kerb's line;
