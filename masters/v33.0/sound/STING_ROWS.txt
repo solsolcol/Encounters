@@ -1,0 +1,70 @@
+// v33.0 · episode 5 chapter 5 (e5c5): its effects, beds and music (masters/v33.0/sound/picks.json). Every row's gain is 1:
+// a cue's volume is set where it is cued (the suggested volume and what each is for in the comment).
+// masters/v33.0/sound/install.py puts them in STING_SAMPLE between E5C5 FX markers.
+// Copies of other chapters' sounds are under this chapter's own names (v7.1): cue the u55 name, never the source's.
+  u55bac: ['u55bac', 1],            // bed, 22.13 s, cue ~0.55: his room and hers: the air conditioner (a loop)
+  u55bang: ['u55bang', 1],          // fx, 5.79 s, cue ~0.8: the banging inside the wall by the mirror (four takes: never the same twice running); its hit at 0.67 s
+  u55bang2: ['u55bang2', 1],        // fx, 4.99 s, cue ~0.8: the banging, its second voice (the play and the exchange take the three in turn, never one twice running); its hit at 0.07 s
+  u55bang3: ['u55bang3', 1],        // fx, 5.79 s, cue ~0.8: the banging, its third voice; its hit at 0.76 s
+  u55bangstop: ['u55bangstop', 1],  // fx, 3.01 s, cue ~0.8: the banging stops: the glass settles; its hit at 0.0 s
+  u55bcity: ['u55bcity', 1],        // bed, 24.13 s, cue ~0.55: the city nine floors down (heard through the window) (a loop)
+  u55bcor: ['u55bcor', 1],          // bed, 22.13 s, cue ~0.55: the corridor's hush (a loop)
+  u55blackout: ['u55blackout', 1],  // fx, 4.01 s, cue ~0.8: the blackout as the exchange ends; its hit at 0.06 s
+  u55blobby: ['u55blobby', 1],      // bed, 22.13 s, cue ~0.55: the lobby late at night (a loop)
+  u55break: ['u55break', 1],        // fx, 2.54 s, cue ~0.8: the mirror falls and breaks; its hit at 0.08 s
+  u55bstreet: ['u55bstreet', 1],    // bed, 24.13 s, cue ~0.55: the street outside at night (a loop)
+  u55btaxi: ['u55btaxi', 1],        // bed, 18.13 s, cue ~0.55: inside the taxi (a loop)
+  u55bulge: ['u55bulge', 1],        // fx, 4.79 s, cue ~0.8: the glass under pressure (the room's turn); its hit at 1.82 s
+  u55card: ['u55card', 1],          // fx, 0.96 s, cue ~0.8: the key card on the lock; its hit at 0.08 s
+  u55catch: ['u55catch', 1],        // fx, 0.76 s, cue ~0.8: the mirror caught in time; its hit at 0.05 s
+  u55change: ['u55change', 1],      // fx, 4.79 s, cue ~0.8: CHANGE THE ROOM: the instinct, released; its hit at 1.2 s
+  u55crack: ['u55crack', 1],        // fx, 0.92 s, cue ~0.8: the glass cracks (a flinch in the night); its hit at 0.06 s
+  u55creak: ['u55creak', 1],        // fx, 2.53 s, cue ~0.8: the mirror's frame straining on its hook; its hit at 1.91 s
+  u55curtain: ['u55curtain', 1],    // fx, 2.01 s, cue ~0.8: the curtains' rings; its hit at 0.77 s
+  u55deskbell: ['u55deskbell', 1],  // fx, 1.49 s, cue ~0.8: the lobby's desk bell; its hit at 0.02 s
+  u55ding: ['u55ding', 1],          // fx, 2.01 s, cue ~0.8: the lift's bell; its hit at 0.24 s
+  u55door: ['u55door', 1],          // fx, 1.96 s, cue ~0.8: a hotel room door opening; its hit at 0.19 s
+  u55doorfar: ['u55doorfar', 1],    // fx, 2.49 s, cue ~0.8: a door down the corridor (the chapter clock); its hit at 0.17 s
+  u55doorshut: ['u55doorshut', 1],  // fx, 1.84 s, cue ~0.8: a hotel room door shutting; its hit at 0.23 s
+  u55exhale: ['u55exhale', 1],      // fx, 3.89 s, cue ~0.8: the quiet: a long exhale; its hit at 0.54 s
+  u55gasp: ['u55gasp', 1],          // fx, 1.21 s, cue ~0.8: a breath held too long, let go; its hit at 0.24 s
+  u55heart: ['u55heart', 1],        // loop, 1.23 s, cue ~0.7: DON'T MOVE: his heartbeat (a loop)
+  u55ice: ['u55ice', 1],            // fx, 2.89 s, cue ~0.8: the ice machine down the corridor (the chapter clock); its hit at 0.04 s
+  u55inhale: ['u55inhale', 1],      // fx, 1.01 s, cue ~0.8: HOLD YOUR BREATH: the breath taken; its hit at 0.24 s
+  u55knock: ['u55knock', 1],        // fx, 1.74 s, cue ~0.8: her knock on his door; its hit at 0.83 s
+  u55liftdoor: ['u55liftdoor', 1],  // fx, 2.84 s, cue ~0.8: the lift's doors; its hit at 1.91 s
+  u55marrive: ['u55marrive', 1],    // stem, 65.39 s, cue ~1: the arrival film (F0), from its first second: the taxi, the porch, the desk, the lift, the corridor, his door
+  u55mcard: ['u55mcard', 1],        // stem, 24.29 s, cue ~1: under the cards after an ending (the outcome, the rank, the lesson): a bed, as long as he reads (a loop)
+  u55mclose: ['u55mclose', 1],      // stem, 28.47 s, cue ~1: the season's close, under the episode card that follows the last chapter of the season (a loop)
+  u55mendA: ['u55mendA', 1],        // stem, 66.40 s, cue ~1: ending A, from the instinct to the black: release and quiet awe
+  u55mendB: ['u55mendB', 1],        // stem, 70.22 s, cue ~1: ending B, from the instinct to the black: relief that does not settle
+  u55mendC: ['u55mendC', 1],        // stem, 69.66 s, cue ~1: ending C, from the instinct to the black: something broken
+  u55mendD: ['u55mendD', 1],        // stem, 75.30 s, cue ~1: ending D, from the instinct to the black: guilt
+  u55minibar: ['u55minibar', 1],    // fx, 4.11 s, cue ~0.8: the minibar's compressor (the chapter clock); its hit at 1.82 s
+  u55mknock: ['u55mknock', 1],      // stem, 16.18 s, cue ~1: the knock film (F1, the first), from its first second
+  u55mmirror: ['u55mmirror', 1],    // stem, 25.05 s, cue ~1: the mirror's second film (F2b): the rhythm, the familiar feeling, rising into the high white tone, her face
+  u55moth: ['u55moth', 1],          // fx, 2.53 s, cue ~0.8: a choice that matters later: the moth at the lamp; its hit at 1.66 s
+  u55moto: ['u55moto', 1],          // fx, 4.01 s, cue ~0.8: a motorbike passing the street (the chapter clock); its hit at 1.84 s
+  u55mroom: ['u55mroom', 1],        // stem, 39.76 s, cue ~1: the play's music in his room, her room and under the question (c_play.js bedsTick), under the films that keep the room (a loop)
+  u55mxheld: ['u55mxheld', 1],      // stem, 25.59 s, cue ~1: THE EXCHANGE: the quiet after the seventh answer, one held note, under the instinct (a loop)
+  u55mxhigh: ['u55mxhigh', 1],      // stem, 34.42 s, cue ~1: THE EXCHANGE: his answer, the high white pad, up as the voice in his mouth answers (a loop)
+  u55mxlow: ['u55mxlow', 1],        // stem, 34.42 s, cue ~1: THE EXCHANGE: the room's turn, low and struck, up while he holds his breath and the room turns; under the night's mirror shaking (a loop)
+  u55phone: ['u55phone', 1],        // fx, 1.49 s, cue ~0.8: her message comes (ending D); its hit at 0.83 s
+  u55plane: ['u55plane', 1],        // fx, 8.11 s, cue ~0.8: a plane high over the city (the chapter clock); its hit at 2.17 s
+  u55quick: ['u55quick', 1],        // fx, 1.21 s, cue ~0.8: a quick moment's mark appears; its hit at 0.25 s
+  u55rack: ['u55rack', 1],          // fx, 1.69 s, cue ~0.8: his bag set down on the luggage rack; its hit at 0.8 s
+  u55scream: ['u55scream', 1],      // fx, 2.37 s, cue ~0.8: her scream heard through the wall; its hit at 0.91 s
+  u55shard: ['u55shard', 1],        // fx, 1.89 s, cue ~0.8: a corner of glass falls; its hit at 0.06 s
+  u55siren: ['u55siren', 1],        // fx, 6.11 s, cue ~0.8: a far siren (the chapter clock); its hit at 0.11 s
+  u55slide: ['u55slide', 1],        // fx, 1.84 s, cue ~0.8: the mirror sliding off its hook; its hit at 1.22 s
+  u55switch: ['u55switch', 1],      // fx, 0.73 s, cue ~0.8: a light switch; its hit at 0.0 s
+  u55taxidoor: ['u55taxidoor', 1],  // fx, 1.37 s, cue ~0.8: the taxi's door; its hit at 0.07 s
+  u55tone: ['u55tone', 1],          // fx, 7.49 s, cue ~0.8: the feeling: a thin high tone rising; its hit at 2.93 s
+  u55trainfar: ['u55trainfar', 1],  // fx, 8.11 s, cue ~0.8: the train seen from his window, far; its hit at 7.79 s
+  u55trainnear: ['u55trainnear', 1],// fx, 8.29 s, cue ~0.8: the elevated train passing over the street; its hit at 2.85 s
+  u55tray: ['u55tray', 1],          // fx, 2.37 s, cue ~0.8: a room service tray (the chapter clock); its hit at 0.58 s
+  u55visbed: ['u55visbed', 1],      // copy, 30.13 s, cue ~0.8: Spirit Vision's own bed (a loop)
+  u55visheart: ['u55visheart', 1],  // copy, 1.01 s, cue ~0.8: his heart while his sight is open (the engine's pulse)
+  u55vismus: ['u55vismus', 1],      // copy, 20.53 s, cue ~0.8: Spirit Vision's own music (a loop)
+  u55visoff: ['u55visoff', 1],      // copy, 2.01 s, cue ~0.8: Spirit Vision closed
+  u55vison: ['u55vison', 1],        // copy, 2.01 s, cue ~0.8: Spirit Vision opened

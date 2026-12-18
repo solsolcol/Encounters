@@ -92,7 +92,8 @@
        shape (0..1) at `pc`; `crack` where it touched; `tilt` the mirror off a hook; `pose` its end (hang, in, broken);
        `jolt` a pull on his arm (its strength, easing off) */
     const EX0 = () => ({ on: false, shake: 0, ripple: 0, press: 0, pc: [0.44, 0.58], crack: 0, crackS: 2.4, tilt: 0, pose: 'hang', jolt: 0, joltAt: 0,
-                         black: false, late: false, flinch: false, flinch1At: null, flinch2At: null, lastT: 0, breath: false, knocked: {}, pulled: false, nextBang: 0 });
+                         black: false, late: false, flinch: false, flinch1At: null, flinch2At: null, lastT: 0, breath: false, knocked: {}, pulled: false, nextBang: 0,
+                         turn: 0, voice: 0 });
     const EX = EX0();
     function exReset() { Object.assign(EX, EX0()); }
     /* THE NIGHT'S RECORD of the exchange (the card at the end reads it: the plan's 9.6; CP6.3): clean answers of seven, held
@@ -241,6 +242,13 @@
       ];
       return stubFilm('open', keys, [[0, 'TAXI'], [T.porch, 'STREET'], [T.desk, 'LOBBY'], [T.lift, 'HALL'], [T.mine, 'ROOM']], (t) => {
         F1.t = t;
+        /* (M8) the places' own sound under the arrival's music (its cue: z_tail.js): the taxi's cab, the street at the porch, the
+           lobby at night, the corridor on nine, his room's air and the city through its window; each eased in and out as its
+           place comes and goes, a function of the film's clock */
+        { const into = (a, w) => smo(c01((t - a) / w)), outof = (b, w) => 1 - smo(c01((t - b) / w));
+          bedsFilm({ taxi: 0.55 * outof(T.porch - 0.3, 0.6), street: 0.5 * into(T.porch - 0.3, 0.6) * outof(T.desk - 0.3, 0.6),
+                     lobby: 0.45 * into(T.desk - 0.3, 0.6) * outof(T.lift + 0.8, 1.4), cor: 0.45 * into(T.hall - 0.4, 0.6) * outof(T.mine + 0.4, 1.0),
+                     ac: 0.4 * into(T.mine, 1.0), city: 0.25 * into(T.mine, 1.0) }); }
         /* the cab and the two in it, until the porch */
         if (t < T.porch) {
           WORLD.cabAt(cabX(t), 0, t); WORLD.taxiAt(null); WORLD.skyTrain(-400);
@@ -290,6 +298,8 @@
         keyAt(T.end, 'her', [D.at.x, EYE, D.at.z], [D.at.x - 4, EYE - 0.2, D.at.z], { fp: 72, fd: 72 })
       ];
       return stubFilm('knock', keys, [[0, 'LAMPS'], [T.her, 'HALL']], (t) => {
+        /* (M8) his room's air, the corridor coming in as his door opens, his room's music under the knock's own (z_tail.js) */
+        bedsFilm({ ac: 0.3, cor: 0.45 * smo(c01(t / 1.1)), room: 0.55 });
         WORLD.doorOpen(9, 914, t < T.her ? smo(c01(t / 1.1)) : 1);
         WORLD.doorOpen(9, 916, 1);
         herAt(D.cheryl.x, D.cheryl.z, D.cheryl.ry, t);
@@ -306,6 +316,8 @@
         keyAt(T.end, 'in', [STATION.hers.at.x, EYE, STATION.hers.at.z], [R6.X(RIN.D), 1.2, STATION.hers.at.z], { fp: 72, fd: 72 })
       ];
       return stubFilm('knockB', keys, [[0, 'HALL'], [T.end - 0.8, 'LAMPS']], (t) => {
+        /* (M8) the corridor, then her room's air as he follows her in; his room's music on under it all */
+        { const inn = smo(c01((t - T.follow) / 2.0)); bedsFilm({ cor: 0.45 * (1 - inn), ac: 0.5 * inn, room: 0.9 }); }
         WORLD.doorOpen(9, 914, 1);
         WORLD.doorOpen(9, 916, 1);
         if (t < T.follow) herAt(D.cheryl.x, D.cheryl.z, D.cheryl.ry, t);
@@ -378,6 +390,9 @@
       ];
       return stubFilm('mirror', keys, [[0, 'LAMPS']], (t) => {
         FT55 = t;
+        /* (M8) her room's air; his room's music giving way to the room's turn (THE EXCHANGE's low, struck layer) as the blows
+           begin: the night's motif heard first here */
+        { const k = smo(c01((t - T.b1) / 1.4)); bedsFilm({ ac: 0.4, city: 0.1, room: 1 - 0.7 * k, xlow: 0.8 * k }); }
         WORLD.doorOpen(9, 916, 0);
         /* she backs away from the glass (her step-back take, still facing it), and her heel catches as the film stops on it */
         const ryG = toward(HER_GLASS, MC);
@@ -405,6 +420,10 @@
       ];
       return stubFilm('mirrorB', keys, [[0, 'LAMPS']], (t) => {
         FT55 = t;
+        /* (M8) the city's sound thins as the blows settle into their rhythm; the turn's layer under the feeling (the mirror's
+           own music rises over it: z_tail.js), gone by her face; his room's music back under the question as it opens */
+        { const th = smo(c01((t - T.rhythm) / 3.0)), fl = smo(c01((t - T.face) / 2.0)), q = smo(c01((t - T.end + 2.2) / 2.0));
+          bedsFilm({ ac: 0.4 - 0.25 * th, city: 0.1 * (1 - th), room: 0.3 * (1 - th) + q, xlow: 0.8 * (1 - fl) }); }
         WORLD.doorOpen(9, 916, 0);
         /* caught: steadied at his shoulder, turned to him; missed: on the carpet holding her wrist, and up again (her own
            takes) before the feeling */
@@ -538,8 +557,38 @@
       else keys.push(keyAt(T.after, 'after', [R12.X(0.8), EYE, R12.Z(3.0)], [R12.X(RIN.D), 1.2, R12.Z(2.0)], { cut: true, fp: 62, fd: 52 }),
                      keyAt(T.end, 'after', [R12.X(1.0), EYE, R12.Z(3.0)], [R12.X(RIN.D), 1.2, R12.Z(2.0)], { fp: 62, fd: 52 }));
       const looks = [[0, 'LAMPS'], [T.lobby, 'LOBBY'], [T.after, k === 'D' ? 'MORNING' : 'HALL12']];
+      /* (M8) THE ENDING'S BEDS, a function of its clock and the exchange's live state: her room's air, the corridor while he is
+         out in it (A, D), the lobby, 1203's air and the city (D: the street through the breakfast room's window); his room's
+         music to the connection; THE EXCHANGE in its three layers (the plan's 14): the room's turn low and struck, up while he
+         holds his breath and the room turns (EX.turn), thin in the last turn; his answer the high white pad, up as the voice
+         answers (EX.voice); both with the shape pressing out at DON'T MOVE (EX.press); the quiet a single held note, from the
+         quiet to the instinct; then the ending's own music (a cue: y_endings.js); the cards' bed coming in under the black */
+      const endBeds = (t) => {
+        const into = (a, w) => Number.isFinite(a) ? smo(c01((t - a) / w)) : 0, w = {};
+        w.ac = t < T.lobby ? 0.35 : (t >= T.after && k !== 'D' ? 0.4 : 0);
+        if ((k === 'A' || k === 'D') && Number.isFinite(T.out) && t < T.lobby) { const c = into(T.out + 1.5, 1.5); w.cor = 0.45 * c; w.ac = 0.35 * (1 - 0.6 * c); }
+        if (t >= T.lobby && t < T.after) w.lobby = 0.45;
+        if (t >= T.after) { if (k === 'D') w.street = 0.3; else w.city = 0.15; }
+        w.room = 1 - into(T.link, 2.0);
+        const qk = into(T.quiet - 0.3, 1.2), exk = into(T.link + 0.4, 2.0) * (1 - qk) * (t < T.lobby ? 1 : 0), pr = Math.min(1, (EX.press || 0) * 1.5);
+        const thin = Number.isFinite(T.a7) && t >= T.a7 - 0.5 ? 0.6 : 1;
+        w.xlow = exk * Math.min(1, (0.3 + 0.7 * (EX.turn || 0)) * thin + 0.4 * pr);
+        w.xhigh = EX.black && t < T.lobby ? 1 : exk * Math.min(1, 0.15 + 0.85 * (EX.voice || 0) + 0.3 * pr);
+        w.xheld = qk * (1 - into(T.change + 1.0, 3.0));
+        w.card = into(T.black - 0.4, 1.6);
+        return w;
+      };
+      /* (M8) the doors heard as the picture opens and shuts them: hers as she goes out (A, D) and as they leave (B), hers again as
+         he goes out after her (A, D), his own room's as she comes down from it (D). Each once, inside its moment (a seek far past
+         it stays silent) */
+      const heardDoor = {};
+      const doorAt = (key, t, at, name, vol, pan) => { if (!heardDoor[key] && Number.isFinite(at) && t >= at && t < at + 1.2) { heardDoor[key] = true; sfx55(name, vol, pan); } };
       return stubFilm('end' + k, keys, looks, (t) => {
         FT55 = t;
+        bedsFilm(endBeds(t));
+        if (door0 >= 0) { doorAt('o', t, door0, 'u55door', 0.6, 0.2); doorAt('s', t, door1 + 0.5, 'u55doorshut', 0.6, 0.2); }
+        if (k === 'B') doorAt('b', t, T.ch55b2 - 0.6, 'u55door', 0.6, 0);
+        if ((k === 'A' || k === 'D') && Number.isFinite(T.out)) { doorAt('x', t, T.out + 3.4, 'u55door', 0.55, 0); if (k === 'D') doorAt('d', t, T.out + 0.6, 'u55door', 0.45, 0.4); }
         /* (D: his phone's screen lights a quarter of a second before her words are read) */
         if (k === 'D') WORLD.bkScreen(t >= T.after && Number.isFinite(T.ch55d6) ? smo(c01((t - T.ch55d6 + 0.25) / 0.2)) : 0);
         if (t < T.lobby) {

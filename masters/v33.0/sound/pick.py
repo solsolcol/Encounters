@@ -25,7 +25,8 @@ def hit(k, cut):
     x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', raw(k), '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
     w = 800; c = np.cumsum(np.concatenate([[0.0], x.astype(np.float64) ** 2])); e = (c[w:] - c[:-w]) / w
     return round(max(0.0, np.argmax(e) / 16000 - cut), 2)
-LEVEL = {}   # (a sound's own loudest-50-ms level where -14 dBFS is not its place: filled as the mix is measured)
+LEVEL = {'u55curtain': -16}   # (a sound's own loudest-50-ms level where -14 dBFS is not its place: the curtains' rings at -14 came
+# out of the mp3 encoder 0.9 dB OVER full scale, endcheck 18 Dec 2026: 2 dB lower)
 # (v32.0, kept) A VOICED EFFECT (a laugh, a hum, a cry, a groan, a murmur): the transcriber writing the SOUND ITSELF ("Haha.", "Hmm",
 # "Ah") is the take, not a word nobody wrote (v25.4's refusal is for a word: "Tadegauga" still refuses a take)
 import re
@@ -39,7 +40,10 @@ def spoken(n, w):
 TAKE = {}
 # (v32.0, kept) A TAKE THAT ENDS ON ITS OWN SOUND (endcheck.py: its last 10 ms within 35 dB of its loudest 50 ms; v25.5: an effect
 # ends in quiet): its last seconds faded out at encode (encode.py `tail`). Each from endcheck's first reading of the encode
-TAIL = {}
+TAIL = {   # (v33.0, endcheck's first reading of the encode, 18 Dec 2026: each ended within 35 dB of its loudest 50 ms)
+    'u55card': 0.2, 'u55catch': 0.15, 'u55creak': 0.4, 'u55door': 0.35, 'u55moth': 0.4, 'u55switch': [0.2, 'tri', 0.12],
+    'u55minibar': [1.0, 'tri', 0.1], 'u55plane': [2.0, 'tri', 0.1], 'u55siren': [1.5, 'tri', 0.1], 'u55trainfar': [2.0, 'tri', 0.1],
+}
 # (v32.0, kept) A SOUND MADE where no take is the thing (v24.3: "When every generated take fails the measure, make the sound
 # instead"): the take, the graph that makes it, and why
 MADE = {}
@@ -69,9 +73,23 @@ for o in json.load(open(os.path.join(R, 'sfx.json'))):
     if kind == 'fx': d['hit'] = hit(k, cut) if n not in MADE else 0.05
     if n in TAIL: d['tail'] = TAIL[n]; why += f"; its last {TAIL[n][0] if isinstance(TAIL[n], list) else TAIL[n]} s faded out (it ended on its own sound)"
     d['why'] = why; P[n] = d
+# (v33.0) THE SAME SOUND FROM MORE THAN ONE TAKE: the banging comes dozens of times in a night, and one take played every time
+# is a machine; the plan's 14 asks "never the same twice running". Its other takes under names of their own, each by the
+# same rules as the pick (its silent head cut, harmonised under 35 %, its hit): name: (take, where)
+ALSO = {'u55bang2': ('u55bang_d', 'the banging, its second voice (the play and the exchange take the three in turn, never one twice running)'),
+        'u55bang3': ('u55bang_c', 'the banging, its third voice')}
+for n, (k, where) in ALSO.items():
+    if k not in ms: continue
+    m = ms[k]; d = dict(kind='fx', take=k, where=where); cut = 0.0
+    why = f"{k[-1]}: {m['phone'] * 100:.0f} % where a phone plays, loudest 50 ms {m['loud']} dBFS (the pick, u55bang, is {P.get('u55bang', {}).get('take', '?')[-1:]})"
+    if m['first'] > 0.12:
+        cut = round(m['first'] - 0.03, 2); d['af'] = f'atrim=start={cut},asetpts=PTS-STARTPTS,afade=t=in:d=0.01'; d['headcut'] = cut; why += f"; its {m['first']:.2f} s silent head cut"
+    if m['phone'] < 0.35: d['harm'] = True; why += '; HARMONISED (a phone plays under 35 % of it)'
+    d['hit'] = hit(k, cut); d['why'] = why; P[n] = d
 LOOPS = {}   # (a play cue cut to a loop from its body: name: (seconds, start))
 # (the pieces music.sh makes into finished wavs: their rows are WAVS, below, never a raw take's)
-MADE_MUSIC = set()
+MADE_MUSIC = {'u55marrive', 'u55mroom', 'u55mknock', 'u55mmirror', 'u55mxlow', 'u55mxhigh', 'u55mxheld', 'u55mendA', 'u55mendB',
+              'u55mendC', 'u55mendD', 'u55mcard', 'u55mclose'}   # (v33.0: all thirteen made by music.sh, 18 Dec 2026)
 for o in (json.load(open(os.path.join(R, 'music.json'))) if os.path.exists(os.path.join(R, 'music.json')) else []):
     if o['name'] in MADE_MUSIC: continue                       # (made by music.sh: its rows are WAVS, below)
     n = o['name']; takes = [f"{n}_{'abcdefgh'[i]}" for i in range(o['takes']) if f"{n}_{'abcdefgh'[i]}" in ms]
@@ -90,13 +108,46 @@ for o in (json.load(open(os.path.join(R, 'music.json'))) if os.path.exists(os.pa
     else: P[n] = dict(kind='music', take=k, where=o['where'], why=why)
 # (v32.0, kept) THE GAME'S MUSIC AS MADE (music.sh, stems.py: each a finished wav in $MADE, levelled by what a phone plays of it;
 # what was measured as each was made is in music-made.json). name: (wav, channels, a loop?, where it plays, why that take)
-WAVS = {}
+WAVS = {
+    'u55marrive': ('u55marrive.wav', 2, False, 'the arrival film (F0), from its first second: the taxi, the porch, the desk, the lift, the corridor, his door',
+                   'take a: a phone plays 24 % of it as it came, holes only at its ends (b 8 %, 9 dB softer); stems.py piece at -17'),
+    'u55mroom': ('u55mroom.wav', 2, True, 'the play\'s music in his room, her room and under the question (c_play.js bedsTick), under the films that keep the room',
+                 'take a: 57 % where a phone plays, nothing under 120 Hz (b 83 % under 120 Hz, its first 2.4 s silent); a loop of 39.6 s from its body'),
+    'u55mknock': ('u55mknock.wav', 2, False, 'the knock film (F1, the first), from its first second',
+                  'take a: both takes almost all low strings (a phone plays 4 % and 3 %), a 7 dB the louder, holding to 14.5 s; its low end\'s harmonics laid in'),
+    'u55mmirror': ('u55mmirror.wav', 2, False, 'the mirror\'s second film (F2b): the rhythm, the familiar feeling, rising into the high white tone, her face',
+                   'take a: 22 % where a phone plays (b 7 %, 93 % under 120 Hz)'),
+    'u55mxlow': ('u55mxlow.wav', 2, True, 'THE EXCHANGE: the room\'s turn, low and struck, up while he holds his breath and the room turns; under the night\'s mirror shaking',
+                 'take b: a hit every 3 to 4 s, no hole in its body (a strikes every 6 s, holes between); a loop of 34.3 s'),
+    'u55mxhigh': ('u55mxhigh.wav', 2, True, 'THE EXCHANGE: his answer, the high white pad, up as the voice in his mouth answers',
+                  'take b: its seconds within 3.8 dB, no hole (a 49.8 dB of swing); a loop of 34.3 s'),
+    'u55mxheld': ('u55mxheld.wav', 2, True, 'THE EXCHANGE: the quiet after the seventh answer, one held note, under the instinct',
+                  'take a: its seconds within 10 dB all through (b sinks 12 dB at 16 to 19 s, in the middle of any loop of it); a loop of 25.5 s'),
+    'u55mendA': ('u55mendA.wav', 2, False, 'ending A, from the instinct to the black: release and quiet awe',
+                 'take a: 52 % where a phone plays; its first 4.5 s near silent, cut and faded in (b has holes at 9 to 12 and 23 to 25 s)'),
+    'u55mendB': ('u55mendB.wav', 2, False, 'ending B, from the instinct to the black: relief that does not settle',
+                 'take a: 76 % where a phone plays, holes only at its end (b 58 %, holes at both ends)'),
+    'u55mendC': ('u55mendC.wav', 2, False, 'ending C, from the instinct to the black: something broken',
+                 'take a: 79 % where a phone plays, one quiet second at 19 s (b sinks under -41 dBFS for its last 18 s)'),
+    'u55mendD': ('u55mendD.wav', 2, False, 'ending D, from the instinct to the black: guilt',
+                 'take b: 80 % where a phone plays, holes only in its last 8 s (a 68 %, holes at 5 to 7 and 22 to 23 s)'),
+    'u55mcard': ('u55mcard.wav', 2, True, 'under the cards after an ending (the outcome, the rank, the lesson): a bed, as long as he reads',
+                 'take b: 94 % where a phone plays, its body level from 2 to 28 s (a 5 dB softer); a loop of 24.2 s'),
+    'u55mclose': ('u55mclose.wav', 2, True, 'the season\'s close, under the episode card that follows the last chapter of the season',
+                  'take b: 89 % where a phone plays, its body level from 13 to 46 s (a has a hole at 14 to 16 s); a loop of 28.3 s'),
+}
 _made = json.load(open(os.path.join(R, 'music-made.json'))) if os.path.exists(os.path.join(R, 'music-made.json')) else {}
 for n, (w, ch, loop, where, why) in WAVS.items():
     m = _made.get(w[:-4]) or None or {}
     P[n] = dict(kind='stem', wav=w, ch=ch, loop=loop, where=where, why=why + (f"; as made a phone plays it at {m['phone_dbfs']} dBFS, peak {m['peak_dbfs']}" if 'phone_dbfs' in m else ''))
-COPIES = {  # (v7.1) byte for byte under this chapter's names: what the game already has that IS the thing (filled as the
-            #  films and play ask for them)
+COPIES = {  # (v7.1) byte for byte under this chapter's names: what the game already has that IS the thing
+    # (SPIRIT VISION's own sounds, episode 4 chapter 4's by way of episode 5 chapter 4's copies, at their levels: e5c4's R79,
+    #  "Spirit Vision seems broken in this chapter ... its sound effects is missing")
+    'u55vison': ('u54vison', 'Spirit Vision opened'),
+    'u55visoff': ('u54visoff', 'Spirit Vision closed'),
+    'u55visheart': ('u54heart', 'his heart while his sight is open (the engine\'s pulse)'),
+    'u55visbed': ('u54visbed', 'Spirit Vision\'s own bed (a loop)'),
+    'u55vismus': ('u54vismus', 'Spirit Vision\'s own music (a loop)'),
 }
 for n, (src, w) in COPIES.items():
     ok = os.path.exists(os.path.join(ROOT, 'assets', 'audio', src + '.mp3')) and os.path.exists(os.path.join(ROOT, 'assets', 'audio-opus', src + '.ogg'))

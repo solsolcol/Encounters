@@ -332,7 +332,11 @@
        own sounds, this chapter's copies (u55vison, u55visoff, its heart, bed and music: v7.1, as e5c4's R79 learned), made
        with the chapter's sound (M8); until then it opens and closes silently */
     vision: { rmax: 60, sky: 60, outSecs: 2.2, inSecs: 1.6, band: 0.27, line: 0.24,
-              front: 0x3a96ff, glow: 0.32, burn: 3.2, laid: 0.55, linger: 0.7, detail: 1 },
+              front: 0x3a96ff, glow: 0.32, burn: 3.2, laid: 0.55, linger: 0.7, detail: 1,
+              /* (M8, 18 Dec 2026: its sounds made, this chapter's copies of episode 5 chapter 4's at its levels: opened, closed,
+                 his heart while it is open, its bed and its music) */
+              heart: { bpm: 112, rest: 76, sound: 'u55visheart', vol: 0.55, secs: 2.2, restSecs: 4.5 },
+              sound: { on: 'u55vison', off: 'u55visoff', vol: 0.85, bed: ['u55visbed', 0.56], music: ['u55vismus', 0.32], duck: 0.6 } },
     /* (in the run from its first LIVE build, which is its last: Chad's pick of 17 Dec 2026, "Build all as written", shown
        to him once, whole; never a preview chapter, v27.0. Until then nothing of it is deployed: the tracker's rule 1) */
 
@@ -357,9 +361,13 @@
        soft"): the background dips under a line and a limiter holds the sum under full scale; measured film by film as the
        game plays it (tools/probes/mixrender.mjs) before it goes live */
     mix: { duck: 0.2, limit: true },
-    /* THE BEDS (the plan's 14) and the play's loops, each declared at 0 and eased by the play's mixer by place and beat
-       (c_play.js bedsTick). None is made yet (M8): a bed is named here only once its file is in the build (chaptertest) */
-    ambience: { beds: [] },
+    /* THE BEDS (the plan's 14) and the play's loops, each declared at 0 and eased by the chapter's mixer by place and beat
+       (c_play.js bedsTick): in play by the phase, under a film by the film's own wants (c_yfilm.js, set from its clock),
+       under the cards by the card's. The places' own (the rooms' air conditioning, the corridor, the city through the
+       window, the lobby, the street, the taxi) and the music that is always under the picture (R56 of e5c3): his room's,
+       THE EXCHANGE's three layers, the cards', the season's close */
+    ambience: { beds: [['u55bac', 0], ['u55bcor', 0], ['u55bcity', 0], ['u55blobby', 0], ['u55bstreet', 0], ['u55btaxi', 0],
+                       ['u55mroom', 0], ['u55mxlow', 0], ['u55mxhigh', 0], ['u55mxheld', 0], ['u55mcard', 0], ['u55mclose', 0]] },
     voiceLine: null,
 
     words: {
@@ -429,8 +437,18 @@
      Every one of the chapter's effects, beds and music cues (masters/v33.0/sound) named here once, so build.py gives each to
      this chapter's own pack: a sound no chapter names falls into the SHARED pack, every player's boot download. The films and
      the play cue each by its literal name. A sound not made yet is not in this list, and the play's own cue of it plays
-     nothing (c_play.js sfx55: SND55), so a beat never waits on a sound that is not there. (M8 makes them: none yet) */
-  const U55_SOUNDS = [];
+     nothing (c_play.js sfx55: SND55), so a beat never waits on a sound that is not there. (M8, 18 Dec 2026: all 66 made,
+     masters/v33.0/sound/picks.json: 47 effects and beds, the banging's three voices, 13 pieces of music, Spirit Vision's 5) */
+  const U55_SOUNDS = [
+    'u55bac', 'u55bang', 'u55bang2', 'u55bang3', 'u55bangstop', 'u55bcity', 'u55bcor', 'u55blackout', 'u55blobby',
+    'u55break', 'u55bstreet', 'u55btaxi', 'u55bulge', 'u55card', 'u55catch', 'u55change', 'u55crack', 'u55creak',
+    'u55curtain', 'u55deskbell', 'u55ding', 'u55door', 'u55doorfar', 'u55doorshut', 'u55exhale', 'u55gasp', 'u55heart',
+    'u55ice', 'u55inhale', 'u55knock', 'u55liftdoor', 'u55marrive', 'u55mcard', 'u55mclose', 'u55mendA', 'u55mendB',
+    'u55mendC', 'u55mendD', 'u55minibar', 'u55mknock', 'u55mmirror', 'u55moth', 'u55moto', 'u55mroom', 'u55mxheld',
+    'u55mxhigh', 'u55mxlow', 'u55phone', 'u55plane', 'u55quick', 'u55rack', 'u55scream', 'u55shard', 'u55siren',
+    'u55slide', 'u55switch', 'u55taxidoor', 'u55tone', 'u55trainfar', 'u55trainnear', 'u55tray', 'u55visbed',
+    'u55visheart', 'u55vismus', 'u55visoff', 'u55vison'
+  ];
   const SND55 = new Set(U55_SOUNDS);
   /* ================================================================ THE WORLD'S PLAN (the tracker's M4; the plan's 6). Read
      before build(): the numbers the chapter's data and every other part take from the places. Units metres, y up; a
@@ -7916,17 +7934,17 @@
     }
     function putBag() {
       if (phase !== 'room' || play.found.has('b') || play.busy) return false;
-      got('b'); objectiveFor({ complete: true });
+      got('b'); sfx55('u55rack', 0.8, panTo(SPOT.rack.x, SPOT.rack.z)); objectiveFor({ complete: true });
       return true;
     }
     function closeCurtains() {
       if (phase !== 'room' || play.found.has('c') || play.busy) return false;
-      got('c'); curt55.want = 1; curt55.name = 'r914'; objectiveFor({ complete: true });
+      got('c'); curt55.want = 1; curt55.name = 'r914'; sfx55('u55curtain', 0.8, panTo(SPOT.curtains.x, SPOT.curtains.z)); objectiveFor({ complete: true });
       return true;
     }
     function lightOff() {
       if (phase !== 'room' || play.found.has('l') || play.busy) return false;
-      got('l'); WORLD.light('r914Light', 0); lookAt0('LAMPS', 0.4); objectiveFor({ complete: true });
+      got('l'); sfx55('u55switch', 0.8, panTo(SPOT.switch.x, SPOT.switch.z)); WORLD.light('r914Light', 0); lookAt0('LAMPS', 0.4); objectiveFor({ complete: true });
       /* "Everything seemed normal." Two seconds of the room's quiet; then the first blow inside the wall */
       say('zv55r1');
       andThen(() => { room.banging = true; room.blows = 0; room.next = dayClock.t + BANG.first; objectiveFor(); });
@@ -7943,7 +7961,7 @@
       }
       if (dayClock.t >= room.next) {
         room.blows++;
-        sfx55('u55bang', 0.9, panTo(SPOT.bang.x, SPOT.bang.z));
+        bang55(0.9, panTo(SPOT.bang.x, SPOT.bang.z));
         room.next = dayClock.t + BANG.gap[0] + (BANG.gap[1] - BANG.gap[0]) * ((room.blows * 0.37) % 1);
       }
     }
@@ -7959,14 +7977,14 @@
       const answered = (hello) => {
         if (!live(run)) return;
         play.busy = false; got('f');
-        if (kit && kit.moth) kit.moth({ say: true });
+        if (kit && kit.moth) { kit.moth({ say: true }); sfx55('u55moth', 0.7); }
         if (!hello) { knockSoon(HELLO.quiet); return; }
         got('H');
         say('zv55r3');
         andThen(() => {
           const B9 = ROOMS.r914.bed, B6 = ROOMS.r916.bed;
-          after(HELLO.first, () => { if (live(run)) sfx55('u55bang', 1.0, panTo(B9.x, B9.head)); });
-          for (const t of HELLO.hers) after(t, () => { if (live(run)) sfx55('u55bang', 0.55, panTo(B6.x, B6.head)); });
+          after(HELLO.first, () => { if (live(run)) bang55(1.0, panTo(B9.x, B9.head)); });
+          for (const t of HELLO.hers) after(t, () => { if (live(run)) bang55(0.55, panTo(B6.x, B6.head)); });
           knockSoon(HELLO.knock);
         });
       };
@@ -7994,7 +8012,7 @@
       /* (she waits at his door in her fear, not her rest: Tremble, her arms in and a glance back over her shoulder toward
          her own room. Her rest take holds her arms out from her sides and read as a mannequin there, on a phone and a
          desktop alike: CP5.1's pictures, 18 Dec 2026) */
-      film('knock', () => { worldPhase('door'); take(cast.cheryl, 'Tremble', 0.5); WORLD.doorOpen(9, 914, 1); WORLD.doorOpen(9, 916, 1); doorChoice(); });
+      film('knock', () => { worldPhase('door'); BEDS.where = 'door'; take(cast.cheryl, 'Tremble', 0.5); WORLD.doorOpen(9, 914, 1); WORLD.doorOpen(9, 916, 1); doorChoice(); });
       return true;
     }
     /* THE NIGHT'S SECOND CHOICE (the plan's 9.3, 9.4), made in play between the knock's two films, she waiting at his open
@@ -8005,10 +8023,10 @@
       const run = play.run;
       const answered = (pipes) => {
         if (!live(run)) return;
-        if (kit && kit.moth) kit.moth({});
+        if (kit && kit.moth) { kit.moth({}); sfx55('u55moth', 0.6); }
         if (pipes) got('P');
         book('hers');
-        film('knockB', () => { play.busy = false; worldPhase('hers'); hersBegin([]); });
+        film('knockB', () => { play.busy = false; worldPhase('hers'); BEDS.where = 'hers'; hersBegin([]); });
       };
       if (!kit || !kit.event) { answered(true); return; }
       const ev = kit.event({ kind: 'pick', options: [W.pickTruth, W.pickPipes], quiet: 1, secs: 8 });
@@ -8099,8 +8117,63 @@
        once in a_sounds.js (U55_SOUNDS); a sound not made yet plays nothing (SND55). The beds eased by place and beat (M8) */
     function sfx55(name, vol, pan = 0, rate = 1) { if (SND55.has(name) && worldSfx && !(soundOff && soundOff())) worldSfx(name, vol, rate, pan); }
     function panTo(x, z) { const dx = x - myX(), dz = z - myZ(), a = Math.atan2(dx, -dz) + yaw.rotation.y; return THREE.MathUtils.clamp(Math.sin(a) * 0.75, -0.75, 0.75); }
-    function bedsTick(wdt, st) {}
-    function soundReset() { for (const b of DATA.ambience.beds) { b[1] = 0; if (b.length > 3) b[3] = 1; } }
+    /* THE BANGING'S THREE VOICES (the plan's 14: "never the same twice running"): taken in turn, each a little off in pitch */
+    const BANG55 = ['u55bang', 'u55bang2', 'u55bang3'], bangAt = { i: 0 };
+    function bang55(vol, pan = 0) { const i = bangAt.i++ % 3; sfx55(BANG55[i], vol, pan, [1, 0.96, 1.04][(bangAt.i * 2) % 3]); }
+    /* THE BEDS, MIXED BY PLACE AND BEAT (the plan's 14; THERE IS ALWAYS MUSIC, R56 of e5c3, and it is heard, R58). Each bed's
+       want in play by the phase and where he stands; under a film by the film's own wants (bedsFilm: set every frame from
+       its clock by its picture, c_yfilm.js; a film that asks nothing keeps what was playing); under the cards after an
+       ending by the cards' (the lesson card's bed; the season's close once the episode card is up). Eased on wall time.
+       (a bed's short name is never a sound's name: the assembler reads quoted names) */
+    const BED_NAMES = ['ac', 'cor', 'city', 'lobby', 'street', 'taxi', 'room', 'xlow', 'xhigh', 'xheld', 'card', 'close'];
+    const BED_SND = { ac: 'u55bac', cor: 'u55bcor', city: 'u55bcity', lobby: 'u55blobby', street: 'u55bstreet', taxi: 'u55btaxi',
+                      room: 'u55mroom', xlow: 'u55mxlow', xhigh: 'u55mxhigh', xheld: 'u55mxheld', card: 'u55mcard', close: 'u55mclose' };
+    const BED_EASE = { ac: 1.0, cor: 1.0, city: 1.0, lobby: 1.0, street: 1.0, taxi: 1.0, room: 2.0, xlow: 0.6, xhigh: 0.5, xheld: 1.2, card: 2.0, close: 1.6 };
+    const BED_ON = new Set(['play', 'decide', 'menu', 'inventory', 'ledger', 'unlock', 'picture']);
+    const BEDS = { mix: {}, at: {}, film: null, where: 'room' };
+    for (const k of BED_NAMES) BEDS.mix[k] = 0;
+    DATA.ambience.beds.forEach((b, i) => { for (const k in BED_SND) if (BED_SND[k] === b[0]) BEDS.at[k] = i; });
+    /* a film's wants for this frame ({ ac: 0.4, room: 1, ... }: a bed it names; every other at 0), or null to keep what plays */
+    function bedsFilm(w) { BEDS.film = w; }
+    const epCardUp = () => { const e = typeof document !== 'undefined' && document.getElementById('episode'); return !!e && !e.classList.contains('hide'); };
+    function bedsTick(wdt, st) {
+      if (!(wdt > 0)) return;
+      const want = {}; for (const k of BED_NAMES) want[k] = 0;
+      const B0 = DATA.ambience.beds; let hold = false, fast = 1;
+      if (BED_ON.has(st) && phase) {
+        BEDS.film = null;
+        const w = BEDS.where;
+        /* his room: its air conditioning, the city through the window (less once the curtains are drawn), his room's music; at
+           his open door after the knock, the corridor; her room and the question as his */
+        if (w === 'door') { want.cor = 0.45; want.ac = 0.25; want.room = 1; }
+        else { want.ac = 0.5; want.city = phase === 'room' ? 0.32 - 0.22 * curt55.k : 0.1; want.room = 1; }
+      } else if (st === 'cine') {
+        if (BEDS.film) { Object.assign(want, BEDS.film); fast = 0.35; } else hold = true;
+      } else if (st === 'result' || st === 'complete' || st === 'lost') {
+        if (epCardUp()) want.close = 1; else want.card = 1;
+      } else hold = true;
+      for (const n of BED_NAMES) {
+        if (!hold) BEDS.mix[n] += (want[n] - BEDS.mix[n]) * (1 - Math.exp(-wdt / (BED_EASE[n] * fast)));
+        if (B0[BEDS.at[n]]) B0[BEDS.at[n]][1] = SND55.has(BED_SND[n]) ? BEDS.mix[n] : 0;
+      }
+    }
+    function soundReset() { for (const k of BED_NAMES) BEDS.mix[k] = 0; BEDS.film = null; BEDS.where = 'room'; bangAt.i = 0; ambReset();
+      for (const b of DATA.ambience.beds) { b[1] = 0; if (b.length > 3) b[3] = 1; } }
+    /* THE NIGHT'S OWN SOUNDS ON THE CHAPTER CLOCK (v21.13): a door down the corridor, the ice machine, a tray, the minibar, a
+       far siren, a plane, a motorbike, a train far off, one at a time from a seeded stream, panned, never while a line is
+       said, only in the rooms (never while the banging is his to find, never in the question) */
+    const AMB55 = { next: 20, seed: 5 };
+    const AMB_LIST = ['u55doorfar', 'u55ice', 'u55tray', 'u55minibar', 'u55siren', 'u55plane', 'u55moto', 'u55trainfar'];
+    function ambRnd() { AMB55.seed = (AMB55.seed * 16807) % 2147483647; return (AMB55.seed - 1) / 2147483646; }
+    function ambReset() { AMB55.next = dayClock.t + 20; AMB55.seed = 5; }
+    function ambTick() {
+      if (!(phase === 'room' || phase === 'hers') || play.busy || (phase === 'room' && room.banging) || BEDS.where === 'door') return;
+      if (dayClock.t < AMB55.next) return;
+      if (lineBusy()) { AMB55.next = dayClock.t + 2; return; }
+      const n = AMB_LIST[Math.floor(ambRnd() * AMB_LIST.length) % AMB_LIST.length];
+      sfx55(n, 0.3 + 0.14 * ambRnd(), (ambRnd() * 2 - 1) * 0.7);
+      AMB55.next = dayClock.t + 16 + 14 * ambRnd();
+    }
     /* the lines and sounds each phase can ask for, warmed as it begins (v10.2) */
     const LINE_WARM = { room: /^zv55r[1-3]$/, hers: /^(ch55h[1-3]|zv55h[12])$/, ask: /^zv55[A-D]$/ };
     function warm(p) {
@@ -8140,7 +8213,7 @@
 
     /* ================================================================ THE PLAY'S FRAME (d_play.js calls it every frame of
        play, after the line queue; the effects' every frame whatever the state) */
-    function storyTick(wdt) { strainTick(wdt); bangTick(); }
+    function storyTick(wdt) { strainTick(wdt); bangTick(); ambTick(); }
     function fxTick(wdt, st) { flTick(wdt, st); curtTick(wdt, st); bedsTick(wdt, st);
       WORLD.bagOn(play.found.has('b') || (phase != null && phase !== 'room')); }   // (build 7: his backpack on the rack once he has put it down)
 
@@ -8166,7 +8239,7 @@
       playClear();
       WORLD.rest(); curt55.k = 0; curt55.want = 0; curt55.name = 'r914';
       hers.looking = false; hers.said = 0; room.banging = false; room.blows = 0;
-      worldPhase(R.p); warm(R.p);
+      worldPhase(R.p); warm(R.p); BEDS.where = R.p; ambReset();
       if (R.p === 'room') { if (R.found.includes('c')) { curt55.k = 1; curt55.want = 1; } roomBegin(R.found); }
       else if (R.p === 'hers') hersBegin(R.found);
       else askBegin();
@@ -8436,7 +8509,8 @@
        shape (0..1) at `pc`; `crack` where it touched; `tilt` the mirror off a hook; `pose` its end (hang, in, broken);
        `jolt` a pull on his arm (its strength, easing off) */
     const EX0 = () => ({ on: false, shake: 0, ripple: 0, press: 0, pc: [0.44, 0.58], crack: 0, crackS: 2.4, tilt: 0, pose: 'hang', jolt: 0, joltAt: 0,
-                         black: false, late: false, flinch: false, flinch1At: null, flinch2At: null, lastT: 0, breath: false, knocked: {}, pulled: false, nextBang: 0 });
+                         black: false, late: false, flinch: false, flinch1At: null, flinch2At: null, lastT: 0, breath: false, knocked: {}, pulled: false, nextBang: 0,
+                         turn: 0, voice: 0 });
     const EX = EX0();
     function exReset() { Object.assign(EX, EX0()); }
     /* THE NIGHT'S RECORD of the exchange (the card at the end reads it: the plan's 9.6; CP6.3): clean answers of seven, held
@@ -8585,6 +8659,13 @@
       ];
       return stubFilm('open', keys, [[0, 'TAXI'], [T.porch, 'STREET'], [T.desk, 'LOBBY'], [T.lift, 'HALL'], [T.mine, 'ROOM']], (t) => {
         F1.t = t;
+        /* (M8) the places' own sound under the arrival's music (its cue: z_tail.js): the taxi's cab, the street at the porch, the
+           lobby at night, the corridor on nine, his room's air and the city through its window; each eased in and out as its
+           place comes and goes, a function of the film's clock */
+        { const into = (a, w) => smo(c01((t - a) / w)), outof = (b, w) => 1 - smo(c01((t - b) / w));
+          bedsFilm({ taxi: 0.55 * outof(T.porch - 0.3, 0.6), street: 0.5 * into(T.porch - 0.3, 0.6) * outof(T.desk - 0.3, 0.6),
+                     lobby: 0.45 * into(T.desk - 0.3, 0.6) * outof(T.lift + 0.8, 1.4), cor: 0.45 * into(T.hall - 0.4, 0.6) * outof(T.mine + 0.4, 1.0),
+                     ac: 0.4 * into(T.mine, 1.0), city: 0.25 * into(T.mine, 1.0) }); }
         /* the cab and the two in it, until the porch */
         if (t < T.porch) {
           WORLD.cabAt(cabX(t), 0, t); WORLD.taxiAt(null); WORLD.skyTrain(-400);
@@ -8634,6 +8715,8 @@
         keyAt(T.end, 'her', [D.at.x, EYE, D.at.z], [D.at.x - 4, EYE - 0.2, D.at.z], { fp: 72, fd: 72 })
       ];
       return stubFilm('knock', keys, [[0, 'LAMPS'], [T.her, 'HALL']], (t) => {
+        /* (M8) his room's air, the corridor coming in as his door opens, his room's music under the knock's own (z_tail.js) */
+        bedsFilm({ ac: 0.3, cor: 0.45 * smo(c01(t / 1.1)), room: 0.55 });
         WORLD.doorOpen(9, 914, t < T.her ? smo(c01(t / 1.1)) : 1);
         WORLD.doorOpen(9, 916, 1);
         herAt(D.cheryl.x, D.cheryl.z, D.cheryl.ry, t);
@@ -8650,6 +8733,8 @@
         keyAt(T.end, 'in', [STATION.hers.at.x, EYE, STATION.hers.at.z], [R6.X(RIN.D), 1.2, STATION.hers.at.z], { fp: 72, fd: 72 })
       ];
       return stubFilm('knockB', keys, [[0, 'HALL'], [T.end - 0.8, 'LAMPS']], (t) => {
+        /* (M8) the corridor, then her room's air as he follows her in; his room's music on under it all */
+        { const inn = smo(c01((t - T.follow) / 2.0)); bedsFilm({ cor: 0.45 * (1 - inn), ac: 0.5 * inn, room: 0.9 }); }
         WORLD.doorOpen(9, 914, 1);
         WORLD.doorOpen(9, 916, 1);
         if (t < T.follow) herAt(D.cheryl.x, D.cheryl.z, D.cheryl.ry, t);
@@ -8722,6 +8807,9 @@
       ];
       return stubFilm('mirror', keys, [[0, 'LAMPS']], (t) => {
         FT55 = t;
+        /* (M8) her room's air; his room's music giving way to the room's turn (THE EXCHANGE's low, struck layer) as the blows
+           begin: the night's motif heard first here */
+        { const k = smo(c01((t - T.b1) / 1.4)); bedsFilm({ ac: 0.4, city: 0.1, room: 1 - 0.7 * k, xlow: 0.8 * k }); }
         WORLD.doorOpen(9, 916, 0);
         /* she backs away from the glass (her step-back take, still facing it), and her heel catches as the film stops on it */
         const ryG = toward(HER_GLASS, MC);
@@ -8749,6 +8837,10 @@
       ];
       return stubFilm('mirrorB', keys, [[0, 'LAMPS']], (t) => {
         FT55 = t;
+        /* (M8) the city's sound thins as the blows settle into their rhythm; the turn's layer under the feeling (the mirror's
+           own music rises over it: z_tail.js), gone by her face; his room's music back under the question as it opens */
+        { const th = smo(c01((t - T.rhythm) / 3.0)), fl = smo(c01((t - T.face) / 2.0)), q = smo(c01((t - T.end + 2.2) / 2.0));
+          bedsFilm({ ac: 0.4 - 0.25 * th, city: 0.1 * (1 - th), room: 0.3 * (1 - th) + q, xlow: 0.8 * (1 - fl) }); }
         WORLD.doorOpen(9, 916, 0);
         /* caught: steadied at his shoulder, turned to him; missed: on the carpet holding her wrist, and up again (her own
            takes) before the feeling */
@@ -8882,8 +8974,38 @@
       else keys.push(keyAt(T.after, 'after', [R12.X(0.8), EYE, R12.Z(3.0)], [R12.X(RIN.D), 1.2, R12.Z(2.0)], { cut: true, fp: 62, fd: 52 }),
                      keyAt(T.end, 'after', [R12.X(1.0), EYE, R12.Z(3.0)], [R12.X(RIN.D), 1.2, R12.Z(2.0)], { fp: 62, fd: 52 }));
       const looks = [[0, 'LAMPS'], [T.lobby, 'LOBBY'], [T.after, k === 'D' ? 'MORNING' : 'HALL12']];
+      /* (M8) THE ENDING'S BEDS, a function of its clock and the exchange's live state: her room's air, the corridor while he is
+         out in it (A, D), the lobby, 1203's air and the city (D: the street through the breakfast room's window); his room's
+         music to the connection; THE EXCHANGE in its three layers (the plan's 14): the room's turn low and struck, up while he
+         holds his breath and the room turns (EX.turn), thin in the last turn; his answer the high white pad, up as the voice
+         answers (EX.voice); both with the shape pressing out at DON'T MOVE (EX.press); the quiet a single held note, from the
+         quiet to the instinct; then the ending's own music (a cue: y_endings.js); the cards' bed coming in under the black */
+      const endBeds = (t) => {
+        const into = (a, w) => Number.isFinite(a) ? smo(c01((t - a) / w)) : 0, w = {};
+        w.ac = t < T.lobby ? 0.35 : (t >= T.after && k !== 'D' ? 0.4 : 0);
+        if ((k === 'A' || k === 'D') && Number.isFinite(T.out) && t < T.lobby) { const c = into(T.out + 1.5, 1.5); w.cor = 0.45 * c; w.ac = 0.35 * (1 - 0.6 * c); }
+        if (t >= T.lobby && t < T.after) w.lobby = 0.45;
+        if (t >= T.after) { if (k === 'D') w.street = 0.3; else w.city = 0.15; }
+        w.room = 1 - into(T.link, 2.0);
+        const qk = into(T.quiet - 0.3, 1.2), exk = into(T.link + 0.4, 2.0) * (1 - qk) * (t < T.lobby ? 1 : 0), pr = Math.min(1, (EX.press || 0) * 1.5);
+        const thin = Number.isFinite(T.a7) && t >= T.a7 - 0.5 ? 0.6 : 1;
+        w.xlow = exk * Math.min(1, (0.3 + 0.7 * (EX.turn || 0)) * thin + 0.4 * pr);
+        w.xhigh = EX.black && t < T.lobby ? 1 : exk * Math.min(1, 0.15 + 0.85 * (EX.voice || 0) + 0.3 * pr);
+        w.xheld = qk * (1 - into(T.change + 1.0, 3.0));
+        w.card = into(T.black - 0.4, 1.6);
+        return w;
+      };
+      /* (M8) the doors heard as the picture opens and shuts them: hers as she goes out (A, D) and as they leave (B), hers again as
+         he goes out after her (A, D), his own room's as she comes down from it (D). Each once, inside its moment (a seek far past
+         it stays silent) */
+      const heardDoor = {};
+      const doorAt = (key, t, at, name, vol, pan) => { if (!heardDoor[key] && Number.isFinite(at) && t >= at && t < at + 1.2) { heardDoor[key] = true; sfx55(name, vol, pan); } };
       return stubFilm('end' + k, keys, looks, (t) => {
         FT55 = t;
+        bedsFilm(endBeds(t));
+        if (door0 >= 0) { doorAt('o', t, door0, 'u55door', 0.6, 0.2); doorAt('s', t, door1 + 0.5, 'u55doorshut', 0.6, 0.2); }
+        if (k === 'B') doorAt('b', t, T.ch55b2 - 0.6, 'u55door', 0.6, 0);
+        if ((k === 'A' || k === 'D') && Number.isFinite(T.out)) { doorAt('x', t, T.out + 3.4, 'u55door', 0.55, 0); if (k === 'D') doorAt('d', t, T.out + 0.6, 'u55door', 0.45, 0.4); }
         /* (D: his phone's screen lights a quarter of a second before her words are read) */
         if (k === 'D') WORLD.bkScreen(t >= T.after && Number.isFinite(T.ch55d6) ? smo(c01((t - T.ch55d6 + 0.25) / 0.2)) : 0);
         if (t < T.lobby) {
@@ -9171,7 +9293,7 @@
     const snd = (n, v = 0.8, pan = 0) => { if (S.sfx) S.sfx(n, v, pan); };
     const now = () => performance.now() / 1000;
     const sane = () => { const v = K && K.stat ? K.stat('sanity') : 100; if (v != null && v <= EXCH.floor && !EX.black) { EX.black = true; REC.black = true;
-      if (K && K.edge) K.edge({ color: [255, 255, 255], k: 1, secs: 1.2, cine: true }); } };
+      snd('u55blackout', 0.9, 0); if (K && K.edge) K.edge({ color: [255, 255, 255], k: 1, secs: 1.2, cine: true }); } };
     /* the connection: the white comes in at the edges of his sight; the room's own voice will speak through the glass */
     step(T.link, () => { EX.knocked = {}; });
     /* ONE TRACK DRAWS THE EXCHANGE, from the film's own clock and what he has done (a film calls every track it has passed on
@@ -9204,7 +9326,8 @@
       /* (no Skip while a moment of it is up: its panel stands at the foot, where the button is, and a skip there would throw
          the moment away; none at all the first time through) */
       c.noSkip = first || !!(K && K.eventActive && K.eventActive());
-      if (t >= T.lobby) { if (EX.on) { EX.on = false; EX.shake = 0; EX.ripple = 0; EX.press = 0; if (K && K.edge) K.edge(null); } return; }
+      EX.voice = t >= T.link && t < T.quiet ? voiceAt(t) : 0;
+      if (t >= T.lobby) { if (EX.on) { EX.on = false; EX.shake = 0; EX.ripple = 0; EX.press = 0; EX.turn = 0; if (K && K.edge) K.edge(null); } return; }
       EX.on = true;
       /* the white at the edges of his sight: there through the whole exchange, brighter as the voice in his mouth answers,
          gone in the quiet; all of it in a black-out */
@@ -9243,15 +9366,18 @@
                   openWord: i === 1 ? D.breathFirst : D.breathHold, closeWord: D.breathGo, restWord: '', at: { sx: 0.5, sy: 0.82 }, low: true };
       o.onLevel = (lv, held, bi, st) => {
         const b = o.breaths[0], kE = b.enough / b.edge;
+        /* (M8) his breath taken as he first holds it */
+        if (held && !o.inhaled) { o.inhaled = true; snd('u55inhale', 0.7, 0); }
         if (held && lv < kE) {
           /* D: her knocks through the wall in the second and third turns, the banging pausing under them */
           const p0 = kE * 0.46, p1 = p0 + 0.7 / b.edge, pause = k === 'D' && (i === 2 || i === 3) && lv > p0 && lv < p1;
           if (pause && !EX.knocked[i]) { EX.knocked[i] = true; snd('u55knock', 0.9, 0.7); }
-          EX.shake = pause ? 0 : 0.78; EX.ripple = pause ? 0.15 : 0.95;
-          if (!pause && now() >= (EX.nextBang || 0)) { EX.nextBang = now() + 0.5 + (i % 3) * 0.06; snd('u55bang', 0.9, -0.4); }
+          EX.shake = pause ? 0 : 0.78; EX.ripple = pause ? 0.15 : 0.95; EX.turn = pause ? 0.4 : 1;
+          if (!pause && now() >= (EX.nextBang || 0)) { EX.nextBang = now() + 0.5 + (i % 3) * 0.06; const v = (EX.bangI = (EX.bangI || 0) + 1) % 3;
+            if (v === 0) snd('u55bang', 0.9, -0.4); else if (v === 1) snd('u55bang2', 0.85, -0.4); else snd('u55bang3', 0.9, -0.4); }
           /* B: she pulls his arm in the second turn */
           if (k === 'B' && i === 2 && !EX.pulled && lv > kE * 0.35) { EX.pulled = true; EX.jolt = 1; EX.joltAt = now(); }
-        } else { EX.shake = Math.max(0, EX.shake - 0.1); EX.ripple = Math.max(0, EX.ripple - 0.05); }
+        } else { EX.shake = Math.max(0, EX.shake - 0.1); EX.ripple = Math.max(0, EX.ripple - 0.05); EX.turn = 0; }
       };
       o.onEnough = () => { EX.shake = 0; snd('u55bangstop', 0.6, -0.4); };
       o.onBreath = (rep) => {
@@ -9268,28 +9394,31 @@
         if (EX.black) { o.idle = 0.05; o.cost = 0; }
         EX.breath = true;
       });
-      waitAt(at, o, () => { EX.breath = false; EX.shake = 0; EX.ripple = 0; });
+      waitAt(at, o, () => { EX.breath = false; EX.shake = 0; EX.ripple = 0; EX.turn = 0; });
     }
     /* DON'T MOVE AT THE FIFTH (C: she breaks it, the catch at once, and the second always comes). (2.5 s to put a finger
        down: the second comes with no warning after the first, and 1.8 was a scramble) */
     const dmOpts = (secs) => ({ kind: 'hold', ring: true, secs, grace: 2.5, drift: fine ? 6 : 8, lookTol: 0.06, prompt: fine ? D.stillKey : D.stillTouch, label: D.stillWord, low: true });
-    step(T.dm, () => { if (K && K.pulse) K.pulse({ bpm: 118, erratic: 0.25, secs: 1.2 }); if (K && K.chill) K.chill(0.4, { secs: 1.5, cine: true }); EX.pc = [0.44, 0.6]; });
+    step(T.dm, () => { if (K && K.pulse) K.pulse({ bpm: 118, erratic: 0.25, secs: 1.2, sound: 'u55heart', vol: 0.6 }); if (K && K.chill) K.chill(0.4, { secs: 1.5, cine: true }); EX.pc = [0.44, 0.6]; });
+    /* (M8) the glass under the pressure as the shape presses out of it */
+    step(T.dm + 0.6, () => snd('u55bulge', 0.8, -0.2));
     if (k !== 'C') {
       step(T.dm, () => { if (c.skipped || EX.black || !K || !K.event) return;
         K.event(dmOpts(EXCH.dm)).then((r) => { if (r && r.aborted) return; if (r && r.ok) return;
-          EX.flinch = true; EX.flinch1At = EX.lastT; REC.flinch++; EX.crack = 1; EX.crackS = 3.0; snd('u55crack', 1.0, -0.2);
+          EX.flinch = true; EX.flinch1At = EX.lastT; REC.flinch++; EX.crack = 1; EX.crackS = 3.0; snd('u55crack', 1.0, -0.2); snd('u55shard', 0.55, -0.25);
           if (K.award) K.award('sanity', -EXCH.flinch, { minigame: true }); sane(); }); });
       /* D: her scream through the wall while he must not move */
       if (k === 'D') step(T.dm + 4.2, () => snd('u55scream', 1.0, 0.75));
       /* the second: only after a flinch; else the shape sinks back and the fifth answer is the voice's */
       step(T.dm2, () => { if (!EX.flinch) return; if (c.skipped || EX.black || !K || !K.event) return;
-        K.event(dmOpts(EXCH.dm2)).then((r) => { if (r && (r.ok || r.aborted)) return; EX.flinch2At = EX.lastT; REC.flinch++; EX.crackS = 2.0; snd('u55crack', 1.0, -0.2);
+        K.event(dmOpts(EXCH.dm2)).then((r) => { if (r && (r.ok || r.aborted)) return; EX.flinch2At = EX.lastT; REC.flinch++; EX.crackS = 2.0; snd('u55crack', 1.0, -0.2); snd('u55shard', 0.5, -0.25);
           if (K.award) K.award('sanity', -EXCH.flinch, { minigame: true }); sane(); }); });
     } else {
       /* C: the shape presses; at 2.4 s she shakes him: it snaps back, the mirror lurches off a hook, QUICK at once */
       step(T.dm + 2.4, () => { EX.jolt = 1.2; EX.joltAt = now(); snd('u55creak', 0.9, -0.3); });
+      step(T.dm + 2.9, () => snd('u55quick', 0.8, 0));
       waitAt(T.dm + 2.9, { kind: 'timed', ring: true, demo: 'quick', at: S.films.films.hookAt(), word: fine ? D.quickMirrorKey : D.quickMirror, open: 0, close: EXCH.close, guard: 0.15 },
-        (r) => { REC.mirror = !!(r && r.ok); if (!REC.mirror) snd('u55break', 1.0, -0.3); });
+        (r) => { REC.mirror = !!(r && r.ok); if (!REC.mirror) snd('u55break', 1.0, -0.3); else snd('u55catch', 0.9, -0.3); });
       step(T.dm2, () => { if (c.skipped || EX.black || !K || !K.event) return;
         K.event(dmOpts(EXCH.dm2)).then((r) => { if (r && (r.ok || r.aborted)) return; EX.flinch = true; EX.flinch2At = EX.lastT; REC.flinch++; EX.crack = 1; EX.crackS = 3.0; snd('u55crack', 1.0, -0.2);
           if (K.award) K.award('sanity', -EXCH.flinch, { minigame: true }); sane(); }); });
@@ -9298,12 +9427,18 @@
     /* THE HOOK GIVES, QUICK "Catch it" (A, B, D) */
     if (Number.isFinite(T.hook)) {
       step(T.hook, () => snd('u55creak', 0.9, -0.3));
+      step(T.hook + 0.7, () => snd('u55slide', 0.8, -0.3));
+      step(T.catch, () => snd('u55quick', 0.8, 0));
       waitAt(T.catch, { kind: 'timed', ring: true, demo: 'quick', at: S.films.films.hookAt(), word: fine ? D.quickMirrorKey : D.quickMirror, open: 0, close: EXCH.close, guard: 0.15 },
-        (r) => { REC.mirror = !!(r && r.ok); });
+        (r) => { REC.mirror = !!(r && r.ok); if (REC.mirror) snd('u55catch', 0.9, -0.3); });
     }
+    /* (M8) A's door with the pipes: its mark */
+    if (Number.isFinite(T.door)) step(T.door, () => snd('u55quick', 0.8, 0));
+    /* (M8) the quiet: a long breath out */
+    step(T.quiet + 0.2, () => snd('u55exhale', 0.85, 0));
     /* THE INSTINCT: CHANGE THE ROOM, pressed (never a timer: it waits as long as it must, and gives itself after 45 s
        so nothing locks) */
-    waitAt(T.change, { kind: 'tap', button: D.changeRoom, prompt: D.changeWhy, secs: 45, low: true }, (r) => { REC.changed = !!(r && r.ok); });
+    waitAt(T.change, { kind: 'tap', button: D.changeRoom, prompt: D.changeWhy, secs: 45, low: true }, (r) => { REC.changed = !!(r && r.ok); if (REC.changed) snd('u55change', 0.9, 0); });
     step(T.lobby, () => { if (K && K.pulse) K.pulse(null); if (K && K.chill) K.chill(0, { secs: 0.3 }); });
   }
   /* CHERYL AT THE END (the plan's 9.6: never a number on the screen; read by the card and the endings): from the answer
@@ -9387,6 +9522,14 @@
         if (T.zv55q1 != null) sfx(T.zv55q1, 'zv55q1', 1);
         if (T.zv55q2 != null) sfx(T.zv55q2, 'zv55q2', 1);
     }
+    /* (M8) its own music from the instinct to the black, taken down with the picture (the cards' bed comes in under it:
+       c_yfilm.js endBeds); the lift on the way down; the new room's card and door; her message */
+    { const sfx = api.sfx;
+      sfx(T.change - 0.4, 'u55mendA', 0.8);
+      api.sfxFade(T.black - 0.2, T.end - 0.1, 'u55mendA');
+      sfx(T.lobby - 0.6, 'u55ding', 0.5); sfx(T.lobby - 0.1, 'u55liftdoor', 0.5);
+      sfx(T.after + 0.15, 'u55card', 0.5); sfx(T.after + 0.55, 'u55door', 0.55);
+      sfx(T.ch55a6 - 0.7, 'u55phone', 0.6); }
   }
   function scEndB(c, s, api) {
     const T = endRun('B', c, s, api);
@@ -9411,6 +9554,13 @@
         if (T.zv55q1 != null) sfx(T.zv55q1, 'zv55q1', 1);
         if (T.zv55q2 != null) sfx(T.zv55q2, 'zv55q2', 1);
     }
+    /* (M8) its own music from the instinct to the black, taken down with the picture (the cards' bed comes in under it:
+       c_yfilm.js endBeds); the lift on the way down; the new room's card and door */
+    { const sfx = api.sfx;
+      sfx(T.change - 0.4, 'u55mendB', 0.8);
+      api.sfxFade(T.black - 0.2, T.end - 0.1, 'u55mendB');
+      sfx(T.lobby - 0.6, 'u55ding', 0.5); sfx(T.lobby - 0.1, 'u55liftdoor', 0.5);
+      sfx(T.after + 0.15, 'u55card', 0.5); sfx(T.after + 0.55, 'u55door', 0.55); }
   }
   function scEndC(c, s, api) {
     const T = endRun('C', c, s, api);
@@ -9431,6 +9581,13 @@
         if (T.zv55q1 != null) sfx(T.zv55q1, 'zv55q1', 1);
         if (T.zv55q2 != null) sfx(T.zv55q2, 'zv55q2', 1);
     }
+    /* (M8) its own music from the instinct to the black, taken down with the picture (the cards' bed comes in under it:
+       c_yfilm.js endBeds); the lift on the way down; the new room's card and door */
+    { const sfx = api.sfx;
+      sfx(T.change - 0.4, 'u55mendC', 0.8);
+      api.sfxFade(T.black - 0.2, T.end - 0.1, 'u55mendC');
+      sfx(T.lobby - 0.6, 'u55ding', 0.5); sfx(T.lobby - 0.1, 'u55liftdoor', 0.5);
+      sfx(T.after + 0.15, 'u55card', 0.5); sfx(T.after + 0.55, 'u55door', 0.55); }
   }
   function scEndD(c, s, api) {
     const T = endRun('D', c, s, api);
@@ -9456,6 +9613,14 @@
         if (T.zv55q1 != null) sfx(T.zv55q1, 'zv55q1', 1);
         if (T.zv55q2 != null) sfx(T.zv55q2, 'zv55q2', 1);
     }
+    /* (M8) its own music from the instinct to the black, taken down with the picture (the cards' bed comes in under it:
+       c_yfilm.js endBeds); the lift on the way down; the new room's card and door; her message */
+    { const sfx = api.sfx;
+      sfx(T.change - 0.4, 'u55mendD', 0.8);
+      api.sfxFade(T.black - 0.2, T.end - 0.1, 'u55mendD');
+      sfx(T.lobby - 0.6, 'u55ding', 0.5); sfx(T.lobby - 0.1, 'u55liftdoor', 0.5);
+      sfx(T.after + 0.3, 'u55tray', 0.45);
+      sfx(T.ch55d6 - 0.45, 'u55phone', 0.6); }
   }
   /* ================================================================ THE FILMS' CLOCKS AND CUES (masters/v33.0/parts/z_tail.js:
      the plan's 8 and 13): the arrival, the knock and the mirror; their pictures are the stage's (c_yfilm.js, reached as
@@ -9497,6 +9662,21 @@
         if (T.zv55o4 != null) sfx(T.zv55o4, 'zv55o4', 1);
         if (T.zv55o5 != null) sfx(T.zv55o5, 'zv55o5', 1);
     }
+    /* (M8) THE ARRIVAL'S SOUND: its music from the first second (taken down with the picture at its end); the train over the
+       street as the porch comes; the taxi's door once it has stopped; the bell on the desk; the lift's bell and doors on nine;
+       her card and her door, his card and his door (the places' beds: c_yfilm.js picOpen) */
+    { const sfx = api.sfx;
+      sfx(0.0, 'u55marrive', 0.8);
+      sfx(T.porch + 0.4, 'u55trainnear', 0.55);
+      sfx(T.porch + 5.3, 'u55taxidoor', 0.6);
+      sfx(T.desk + 0.5, 'u55deskbell', 0.5);
+      sfx(T.hall - 0.7, 'u55ding', 0.55);
+      sfx(T.hall - 0.1, 'u55liftdoor', 0.6);
+      sfx(T.doors + 0.6, 'u55card', 0.55);
+      sfx(T.mine - 0.9, 'u55doorshut', 0.55);
+      sfx(T.mine - 0.5, 'u55card', 0.6);
+      sfx(T.mine + 0.05, 'u55door', 0.65);
+      api.sfxFade(T.end - 3.0, T.end - 0.1, 'u55marrive'); }
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
 
@@ -9526,6 +9706,8 @@
         if (T.ch55k4 != null) sfx(T.ch55k4, 'ch55k4', 1);
         if (T.zv55k4 != null) sfx(T.zv55k4, 'zv55k4', 1);
     }
+    /* (M8) a blow through her open door as she turns to look; her room's air as he follows her in (c_yfilm.js) */
+    { const sfx = api.sfx; sfx(T.turn - 0.35, 'u55bang2', 0.85); }
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
   function filmKnock(c, s, api) {
@@ -9539,6 +9721,8 @@
         if (T.zv55k1 != null) sfx(T.zv55k1, 'zv55k1', 1);
         if (T.ch55k2 != null) sfx(T.ch55k2, 'ch55k2', 1);
     }
+    /* (M8) his door opening on her; the knock's own music under her questions, taken down as the film hands to the choice */
+    { const sfx = api.sfx; sfx(0.05, 'u55door', 0.65); sfx(0.0, 'u55mknock', 0.75); api.sfxFade(T.end - 1.2, T.end - 0.05, 'u55mknock'); }
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
 
@@ -9563,6 +9747,11 @@
         if (T.ch55m1 != null) sfx(T.ch55m1, 'ch55m1', 1);
         if (T.zv55m1 != null) sfx(T.zv55m1, 'zv55m1', 1);
     }
+    /* (M8) three blows, one side of her mirror shaking in its frame with each, the glass buzzing; the mark as her heel catches */
+    { const sfx = api.sfx;
+      sfx(T.b1, 'u55bang2', 0.95); sfx(T.b1 + 0.05, 'u55bulge', 0.45);
+      sfx(T.b2, 'u55bang', 0.9); sfx(T.b3, 'u55bang3', 0.95); sfx(T.b3 + 0.05, 'u55bulge', 0.5);
+      sfx(T.trip, 'u55quick', 0.8); }
     api.eventWait(T.trip, { kind: 'timed', ring: true, demo: 'quick', at: stage.films.films.tripAt(), word: finePtr ? DATA.words.quickHerKey : DATA.words.quickHer,
                             open: 0, close: QUICK55.close, guard: 0.15 }, (r) => { if (!(r && r.ok)) stage.night('X'); });
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
@@ -9584,6 +9773,15 @@
         if (T.zv55m2 != null) sfx(T.zv55m2, 'zv55m2', 1);
         if (T.ch55m4 != null) sfx(T.ch55m4, 'ch55m4', 1);
     }
+    /* (M8) the blows settled into a rhythm, on the shake's own beats (c_yfilm.js picMirrorB: a beat every 1.43 s from 0.36 s
+       after it begins), the banging's three voices in turn; the mirror's music rising under the familiar feeling into its high
+       white tone, the thin high tone at the feeling itself; taken down as the question opens */
+    { const sfx = api.sfx;
+      for (let i = 0, t = T.rhythm + 0.36; t < T.end - 0.4; i++, t += 1.43) {
+        if (i % 3 === 0) sfx(t, 'u55bang', 0.8); else if (i % 3 === 1) sfx(t, 'u55bang2', 0.75); else sfx(t, 'u55bang3', 0.8); }
+      sfx(T.rhythm - 0.4, 'u55mmirror', 0.8);
+      sfx(T.close, 'u55tone', 0.6);
+      api.sfxFade(T.end - 1.6, T.end - 0.05, 'u55mmirror'); }
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
 
@@ -9603,6 +9801,8 @@
       fade(T.vis, T.vis + 0.35, 1, 0.25, '#fff');
       fade(T.out, T.back, 0.25, 1, '#fff');
       fade(T.back, T.end, 1, 0, '#fff');
+      /* (M8) the thin high tone as his sight goes white */
+      { const sfx = api.sfx; sfx(T.in, 'u55tone', 0.55); }
       step(T.end, () => { if (K && K.chill) K.chill(0, { secs: 0 }); F.end(); });
     };
   }

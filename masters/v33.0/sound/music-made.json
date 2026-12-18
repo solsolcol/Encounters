@@ -1,0 +1,151 @@
+{
+ "u55marrive": {
+  "low_harmonics_db": -0.2,
+  "high_gain_db": 8.0,
+  "limiter_db": 5.43,
+  "phone_dbfs": -17.3,
+  "rms_dbfs": -14.1,
+  "peak_dbfs": -2.0,
+  "came_phone_share": 0.24,
+  "seconds": 65.38,
+  "cut_head_s": 0.33
+ },
+ "u55mcard": {
+  "low_harmonics_db": -8.6,
+  "high_gain_db": -4.5,
+  "limiter_db": 0.0,
+  "phone_dbfs": -22.0,
+  "rms_dbfs": -19.1,
+  "peak_dbfs": -4.97,
+  "came_phone_share": 0.94,
+  "loop_s": 24.16,
+  "seconds_spread_db": 9.0,
+  "musicloop": "u55mcard_b       window   4.0- 28.2 s (24.2 s)  1s rms std 1.61 dB  mean -17.7  min -22.0  head~tail +0.27  joint -38.3 dBFS"
+ },
+ "u55mclose": {
+  "low_harmonics_db": -15.2,
+  "high_gain_db": 1.3,
+  "limiter_db": 2.92,
+  "phone_dbfs": -21.0,
+  "rms_dbfs": -17.7,
+  "peak_dbfs": -2.0,
+  "came_phone_share": 0.91,
+  "loop_s": 28.34,
+  "seconds_spread_db": 9.5,
+  "musicloop": "u55mclose_b      window  14.0- 42.3 s (28.3 s)  1s rms std 2.51 dB  mean -22.6  min -26.2  head~tail +0.32  joint -43.4 dBFS"
+ },
+ "u55mendA": {
+  "low_harmonics_db": -1.4,
+  "high_gain_db": 7.2,
+  "limiter_db": 8.64,
+  "phone_dbfs": -17.9,
+  "rms_dbfs": -14.6,
+  "peak_dbfs": -2.0,
+  "came_phone_share": 0.52,
+  "seconds": 66.39,
+  "cut_head_s": 0.0
+ },
+ "u55mendB": {
+  "low_harmonics_db": -0.8,
+  "high_gain_db": 4.8,
+  "limiter_db": 4.42,
+  "phone_dbfs": -17.0,
+  "rms_dbfs": -14.9,
+  "peak_dbfs": -2.0,
+  "came_phone_share": 0.76,
+  "seconds": 70.21,
+  "cut_head_s": 0.0
+ },
+ "u55mendC": {
+  "low_harmonics_db": -1.9,
+  "high_gain_db": 10.2,
+  "limiter_db": 8.07,
+  "phone_dbfs": -17.9,
+  "rms_dbfs": -14.9,
+  "peak_dbfs": -2.0,
+  "came_phone_share": 0.79,
+  "seconds": 69.65,
+  "cut_head_s": 0.0
+ },
+ "u55mendD": {
+  "low_harmonics_db": -1.3,
+  "high_gain_db": 8.3,
+  "limiter_db": 2.62,
+  "phone_dbfs": -17.0,
+  "rms_dbfs": -14.6,
+  "peak_dbfs": -2.0,
+  "came_phone_share": 0.8,
+  "seconds": 75.29,
+  "cut_head_s": 0.0
+ },
+ "u55mknock": {
+  "low_harmonics_db": -0.6,
+  "high_gain_db": 16.9,
+  "limiter_db": 7.15,
+  "phone_dbfs": -18.3,
+  "rms_dbfs": -15.3,
+  "peak_dbfs": -2.0,
+  "came_phone_share": 0.04,
+  "seconds": 16.17,
+  "cut_head_s": 0.0
+ },
+ "u55mmirror": {
+  "low_harmonics_db": -0.0,
+  "high_gain_db": 10.6,
+  "limiter_db": 7.74,
+  "phone_dbfs": -17.8,
+  "rms_dbfs": -14.2,
+  "peak_dbfs": -2.0,
+  "came_phone_share": 0.22,
+  "seconds": 25.04,
+  "cut_head_s": 0.13
+ },
+ "u55mroom": {
+  "low_harmonics_db": -18.3,
+  "high_gain_db": 19.7,
+  "limiter_db": 0.0,
+  "phone_dbfs": -21.5,
+  "rms_dbfs": -17.3,
+  "peak_dbfs": -2.51,
+  "came_phone_share": 0.56,
+  "loop_s": 39.63,
+  "seconds_spread_db": 11.5,
+  "musicloop": "u55mroom_a       window  12.0- 51.6 s (39.6 s)  1s rms std 2.34 dB  mean -39.6  min -46.1  head~tail +0.22  joint -60.7 dBFS"
+ },
+ "u55mxheld": {
+  "low_harmonics_db": -24.2,
+  "high_gain_db": 27.3,
+  "limiter_db": 0.0,
+  "phone_dbfs": -22.0,
+  "rms_dbfs": -17.2,
+  "peak_dbfs": -3.17,
+  "came_phone_share": 1.0,
+  "loop_s": 25.46,
+  "seconds_spread_db": 9.7,
+  "musicloop": "u55mxheld_a      window   3.0- 28.5 s (25.5 s)  1s rms std 2.33 dB  mean -49.4  min -55.3  head~tail +0.16  joint -76.7 dBFS"
+ },
+ "u55mxhigh": {
+  "low_harmonics_db": -11.0,
+  "high_gain_db": -1.8,
+  "limiter_db": 2.08,
+  "phone_dbfs": -21.0,
+  "rms_dbfs": -16.9,
+  "peak_dbfs": -2.0,
+  "came_phone_share": 1.0,
+  "loop_s": 34.29,
+  "seconds_spread_db": 4.3,
+  "musicloop": "u55mxhigh_b      window   2.0- 36.3 s (34.3 s)  1s rms std 0.84 dB  mean -20.1  min -21.7  head~tail +0.25  joint -28.6 dBFS"
+ },
+ "u55mxlow": {
+  "low_harmonics_db": -4.6,
+  "high_gain_db": 14.7,
+  "limiter_db": 10.93,
+  "phone_dbfs": -22.9,
+  "rms_dbfs": -18.0,
+  "peak_dbfs": -2.0,
+  "came_phone_share": 0.06,
+  "loop_s": 34.29,
+  "seconds_spread_db": 18.7,
+  "musicloop": "u55mxlow_b       window   2.0- 36.3 s (34.3 s)  1s rms std 5.44 dB  mean -21.7  min -32.9  head~tail +0.45  joint -67.0 dBFS"
+ }
+}

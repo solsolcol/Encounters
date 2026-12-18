@@ -1,0 +1,106 @@
+[
+ {
+  "name": "u55marrive",
+  "secs": 66,
+  "takes": 2,
+  "kind": "piece",
+  "where": "the arrival (F0): the taxi through Bangkok at night, the porch, the lobby, the lift, the corridor, his room",
+  "prompt": "Instrumental cinematic underscore for arriving at an old hotel in Bangkok late at night. Warm and quietly uneasy. A Thai khim (hammered dulcimer) plays a few soft, sparse notes over a slow, low string pad and a muted city pulse; gentle, unhurried, about 72 BPM, A minor. It starts softly at once, no silence, and stays even and calm, a little lonely, with a faint unresolved tension that grows very slightly toward the end. No vocals, no drums kit, no big climax, no ending flourish."
+ },
+ {
+  "name": "u55mroom",
+  "secs": 58,
+  "takes": 2,
+  "kind": "play",
+  "where": "his room and hers in play (P1, P2): under the room's air conditioner, a loop",
+  "prompt": "Instrumental ambient music bed for a quiet hotel room at night where something is slightly wrong. A soft, low, sustained string and synth pad in D minor, very slow, with a single soft khim note every few seconds and a faint distant bowed tone. Even loudness from the first second to the last, no build, no drop, no silence, no ending, so it can loop. Calm on the surface, uneasy underneath. No vocals, no drums."
+ },
+ {
+  "name": "u55mknock",
+  "secs": 18,
+  "takes": 2,
+  "kind": "piece",
+  "where": "the knock (F1 and its other telling): her knock, her face in the doorway",
+  "prompt": "Instrumental horror-drama tension cue, 18 seconds. A low sustained cello note with a slow tremolo, a soft rising high string harmonic over it, a single muffled low drum hit near the start, the tension holding and tightening without release. Sparse, restrained, cinematic, D minor. No vocals, no melody, no jump scare."
+ },
+ {
+  "name": "u55mmirror",
+  "secs": 26,
+  "takes": 2,
+  "kind": "piece",
+  "where": "the mirror and the feeling (F2 and its other telling): the glass shaking, the feeling rising into a high white tone",
+  "prompt": "Instrumental cinematic cue, 26 seconds: dread turning into something holy. It begins with low dark strings and a trembling pulse like glass vibrating, slowly rises in pitch and brightness, and ends on a high, pure, shimmering white tone held like light, choir-like but wordless and made by synth and high strings, not a human voice. D minor rising to a bright open fifth. No vocals, no drums, no words."
+ },
+ {
+  "name": "u55mxlow",
+  "secs": 42,
+  "takes": 2,
+  "kind": "play",
+  "where": "THE EXCHANGE, its first layer: the room's turn, low, struck slowly like the banging (always on through the exchange; under the endings' first minutes)",
+  "prompt": "Instrumental dark ambient loop, 42 seconds: a very low, heavy sustained drone in D with a deep muffled low drum or felted bass hit struck slowly every two seconds, like a heavy door being struck far inside a wall. Constant level from the first second to the last, no intro, no ending, no silence, so it loops. Ominous, patient, restrained. No vocals, no melody."
+ },
+ {
+  "name": "u55mxhigh",
+  "secs": 42,
+  "takes": 2,
+  "kind": "play",
+  "where": "THE EXCHANGE, its second layer: his answer, a high white voice-like pad (on each of his answers; with the low at the peak)",
+  "prompt": "Instrumental ambient loop, 42 seconds: a high, bright, pure, slowly breathing pad like a wordless voice made of light, soft sustained high strings and glassy synth in D major, calm and steady and otherworldly, no pulse. Constant level from the first second to the last, no intro, no ending, no silence, so it loops. No vocals, no lyrics, no words, no drums."
+ },
+ {
+  "name": "u55mxheld",
+  "secs": 34,
+  "takes": 2,
+  "kind": "play",
+  "where": "THE EXCHANGE, the quiet: a single held note (after the last turn, until the instinct to change the room)",
+  "prompt": "Instrumental minimal ambient loop, 34 seconds: one single soft sustained note on high strings and a quiet sine-like pad, held still with a gentle slow swell and fall, very calm, exhausted, empty, A natural. Constant level, no intro, no ending, no silence, so it loops. No vocals, no melody, no drums."
+ },
+ {
+  "name": "u55mendA",
+  "secs": 72,
+  "takes": 2,
+  "kind": "piece",
+  "where": "ending A (best) from the instinct on: release and awe; the lobby at one in the morning, the next morning's breakfast",
+  "prompt": "Instrumental cinematic piece, 72 seconds: release and quiet awe after a long frightening night. Warm low strings rise slowly under a gentle, hopeful khim (Thai hammered dulcimer) melody and soft piano, opening into a calm, grateful, slightly bittersweet resolution in D major, like dawn after a storm. Restrained, sincere, never triumphant, no big drums. It starts softly at once, no silence, and ends gently fading. No vocals."
+ },
+ {
+  "name": "u55mendB",
+  "secs": 72,
+  "takes": 2,
+  "kind": "piece",
+  "where": "ending B (good) from the instinct on: unease that does not leave; the lobby, the next morning",
+  "prompt": "Instrumental cinematic piece, 72 seconds: relief that does not settle, a lingering unease. Soft low strings and a muted piano in B minor, a gentle unresolved melody that keeps turning back on itself, a faint high harmonic hanging over it, calm on the surface but never at rest. It starts softly at once, no silence, and ends on an unresolved chord fading out. No vocals, no drums."
+ },
+ {
+  "name": "u55mendC",
+  "secs": 72,
+  "takes": 2,
+  "kind": "piece",
+  "where": "ending C (bad) from the instinct on: broken; she shook him, the night broken off",
+  "prompt": "Instrumental cinematic piece, 72 seconds: something broken that cannot be undone. A sparse, sorrowful solo cello and slow piano in F minor, fragile, with pauses filled by a low soft string pad, the melody faltering and incomplete, aching but quiet, never melodramatic. It starts softly at once, no silence, and ends fading on a single low note. No vocals, no drums."
+ },
+ {
+  "name": "u55mendD",
+  "secs": 76,
+  "takes": 2,
+  "kind": "piece",
+  "where": "ending D (worst) from the instinct on: guilt; he lied to her, she was alone with it, she leaves in the morning",
+  "prompt": "Instrumental cinematic piece, 76 seconds: guilt and regret. A slow, heavy, low string elegy in C minor with a soft piano repeating a simple falling figure, a distant high violin like a reproach, cold and quiet, restrained, never melodramatic, growing a little heavier toward the end. It starts softly at once, no silence, and ends fading out on a low unresolved chord. No vocals, no drums."
+ },
+ {
+  "name": "u55mcard",
+  "secs": 40,
+  "takes": 2,
+  "kind": "piece",
+  "where": "the lesson card: Master Z's words and the Pali term",
+  "prompt": "Instrumental reflective piece, 40 seconds: calm, warm and wise. Soft sustained strings and a gentle khim (Thai hammered dulcimer) with a few low temple-bell-like tones far away, D major, peaceful and contemplative, like quiet understanding after a long night. Starts softly at once, no silence, ends gently. No vocals, no drums, no words."
+ },
+ {
+  "name": "u55mclose",
+  "secs": 52,
+  "takes": 2,
+  "kind": "piece",
+  "where": "the season's close: End of Season 1. Thank you for playing.",
+  "prompt": "Instrumental closing theme, 52 seconds, for the end of a season of a spiritual horror-drama game. It gathers warmth slowly: low strings, soft piano and a gentle khim (Thai hammered dulcimer) melody, rising to a quietly moving, grateful swell in D major, then settling into a calm final chord that fades. Sincere and hopeful, never triumphant. Starts softly at once, no silence. No vocals, no drums."
+ }
+]

@@ -176,7 +176,11 @@
        own sounds, this chapter's copies (u55vison, u55visoff, its heart, bed and music: v7.1, as e5c4's R79 learned), made
        with the chapter's sound (M8); until then it opens and closes silently */
     vision: { rmax: 60, sky: 60, outSecs: 2.2, inSecs: 1.6, band: 0.27, line: 0.24,
-              front: 0x3a96ff, glow: 0.32, burn: 3.2, laid: 0.55, linger: 0.7, detail: 1 },
+              front: 0x3a96ff, glow: 0.32, burn: 3.2, laid: 0.55, linger: 0.7, detail: 1,
+              /* (M8, 18 Dec 2026: its sounds made, this chapter's copies of episode 5 chapter 4's at its levels: opened, closed,
+                 his heart while it is open, its bed and its music) */
+              heart: { bpm: 112, rest: 76, sound: 'u55visheart', vol: 0.55, secs: 2.2, restSecs: 4.5 },
+              sound: { on: 'u55vison', off: 'u55visoff', vol: 0.85, bed: ['u55visbed', 0.56], music: ['u55vismus', 0.32], duck: 0.6 } },
     /* (in the run from its first LIVE build, which is its last: Chad's pick of 17 Dec 2026, "Build all as written", shown
        to him once, whole; never a preview chapter, v27.0. Until then nothing of it is deployed: the tracker's rule 1) */
 
@@ -201,9 +205,13 @@
        soft"): the background dips under a line and a limiter holds the sum under full scale; measured film by film as the
        game plays it (tools/probes/mixrender.mjs) before it goes live */
     mix: { duck: 0.2, limit: true },
-    /* THE BEDS (the plan's 14) and the play's loops, each declared at 0 and eased by the play's mixer by place and beat
-       (c_play.js bedsTick). None is made yet (M8): a bed is named here only once its file is in the build (chaptertest) */
-    ambience: { beds: [] },
+    /* THE BEDS (the plan's 14) and the play's loops, each declared at 0 and eased by the chapter's mixer by place and beat
+       (c_play.js bedsTick): in play by the phase, under a film by the film's own wants (c_yfilm.js, set from its clock),
+       under the cards by the card's. The places' own (the rooms' air conditioning, the corridor, the city through the
+       window, the lobby, the street, the taxi) and the music that is always under the picture (R56 of e5c3): his room's,
+       THE EXCHANGE's three layers, the cards', the season's close */
+    ambience: { beds: [['u55bac', 0], ['u55bcor', 0], ['u55bcity', 0], ['u55blobby', 0], ['u55bstreet', 0], ['u55btaxi', 0],
+                       ['u55mroom', 0], ['u55mxlow', 0], ['u55mxhigh', 0], ['u55mxheld', 0], ['u55mcard', 0], ['u55mclose', 0]] },
     voiceLine: null,
 
     words: {

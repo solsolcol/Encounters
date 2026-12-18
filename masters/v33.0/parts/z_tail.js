@@ -25,6 +25,21 @@
     { const sfx = api.sfx;                                       // (each voiced line's take on its own start)
 //@@CUE open
     }
+    /* (M8) THE ARRIVAL'S SOUND: its music from the first second (taken down with the picture at its end); the train over the
+       street as the porch comes; the taxi's door once it has stopped; the bell on the desk; the lift's bell and doors on nine;
+       her card and her door, his card and his door (the places' beds: c_yfilm.js picOpen) */
+    { const sfx = api.sfx;
+      sfx(0.0, 'u55marrive', 0.8);
+      sfx(T.porch + 0.4, 'u55trainnear', 0.55);
+      sfx(T.porch + 5.3, 'u55taxidoor', 0.6);
+      sfx(T.desk + 0.5, 'u55deskbell', 0.5);
+      sfx(T.hall - 0.7, 'u55ding', 0.55);
+      sfx(T.hall - 0.1, 'u55liftdoor', 0.6);
+      sfx(T.doors + 0.6, 'u55card', 0.55);
+      sfx(T.mine - 0.9, 'u55doorshut', 0.55);
+      sfx(T.mine - 0.5, 'u55card', 0.6);
+      sfx(T.mine + 0.05, 'u55door', 0.65);
+      api.sfxFade(T.end - 3.0, T.end - 0.1, 'u55marrive'); }
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
 
@@ -50,6 +65,8 @@
     { const sfx = api.sfx;
 //@@CUE knockB
     }
+    /* (M8) a blow through her open door as she turns to look; her room's air as he follows her in (c_yfilm.js) */
+    { const sfx = api.sfx; sfx(T.turn - 0.35, 'u55bang2', 0.85); }
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
   function filmKnock(c, s, api) {
@@ -60,6 +77,8 @@
     { const sfx = api.sfx;
 //@@CUE knock
     }
+    /* (M8) his door opening on her; the knock's own music under her questions, taken down as the film hands to the choice */
+    { const sfx = api.sfx; sfx(0.05, 'u55door', 0.65); sfx(0.0, 'u55mknock', 0.75); api.sfxFade(T.end - 1.2, T.end - 0.05, 'u55mknock'); }
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
 
@@ -83,6 +102,11 @@
     { const sfx = api.sfx;
 //@@CUE mirror
     }
+    /* (M8) three blows, one side of her mirror shaking in its frame with each, the glass buzzing; the mark as her heel catches */
+    { const sfx = api.sfx;
+      sfx(T.b1, 'u55bang2', 0.95); sfx(T.b1 + 0.05, 'u55bulge', 0.45);
+      sfx(T.b2, 'u55bang', 0.9); sfx(T.b3, 'u55bang3', 0.95); sfx(T.b3 + 0.05, 'u55bulge', 0.5);
+      sfx(T.trip, 'u55quick', 0.8); }
     api.eventWait(T.trip, { kind: 'timed', ring: true, demo: 'quick', at: stage.films.films.tripAt(), word: finePtr ? DATA.words.quickHerKey : DATA.words.quickHer,
                             open: 0, close: QUICK55.close, guard: 0.15 }, (r) => { if (!(r && r.ok)) stage.night('X'); });
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
@@ -101,6 +125,15 @@
     { const sfx = api.sfx;
 //@@CUE mirrorB
     }
+    /* (M8) the blows settled into a rhythm, on the shake's own beats (c_yfilm.js picMirrorB: a beat every 1.43 s from 0.36 s
+       after it begins), the banging's three voices in turn; the mirror's music rising under the familiar feeling into its high
+       white tone, the thin high tone at the feeling itself; taken down as the question opens */
+    { const sfx = api.sfx;
+      for (let i = 0, t = T.rhythm + 0.36; t < T.end - 0.4; i++, t += 1.43) {
+        if (i % 3 === 0) sfx(t, 'u55bang', 0.8); else if (i % 3 === 1) sfx(t, 'u55bang2', 0.75); else sfx(t, 'u55bang3', 0.8); }
+      sfx(T.rhythm - 0.4, 'u55mmirror', 0.8);
+      sfx(T.close, 'u55tone', 0.6);
+      api.sfxFade(T.end - 1.6, T.end - 0.05, 'u55mmirror'); }
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
 
@@ -120,6 +153,8 @@
       fade(T.vis, T.vis + 0.35, 1, 0.25, '#fff');
       fade(T.out, T.back, 0.25, 1, '#fff');
       fade(T.back, T.end, 1, 0, '#fff');
+      /* (M8) the thin high tone as his sight goes white */
+      { const sfx = api.sfx; sfx(T.in, 'u55tone', 0.55); }
       step(T.end, () => { if (K && K.chill) K.chill(0, { secs: 0 }); F.end(); });
     };
   }

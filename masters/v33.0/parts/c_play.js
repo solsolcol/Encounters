@@ -244,17 +244,17 @@
     }
     function putBag() {
       if (phase !== 'room' || play.found.has('b') || play.busy) return false;
-      got('b'); objectiveFor({ complete: true });
+      got('b'); sfx55('u55rack', 0.8, panTo(SPOT.rack.x, SPOT.rack.z)); objectiveFor({ complete: true });
       return true;
     }
     function closeCurtains() {
       if (phase !== 'room' || play.found.has('c') || play.busy) return false;
-      got('c'); curt55.want = 1; curt55.name = 'r914'; objectiveFor({ complete: true });
+      got('c'); curt55.want = 1; curt55.name = 'r914'; sfx55('u55curtain', 0.8, panTo(SPOT.curtains.x, SPOT.curtains.z)); objectiveFor({ complete: true });
       return true;
     }
     function lightOff() {
       if (phase !== 'room' || play.found.has('l') || play.busy) return false;
-      got('l'); WORLD.light('r914Light', 0); lookAt0('LAMPS', 0.4); objectiveFor({ complete: true });
+      got('l'); sfx55('u55switch', 0.8, panTo(SPOT.switch.x, SPOT.switch.z)); WORLD.light('r914Light', 0); lookAt0('LAMPS', 0.4); objectiveFor({ complete: true });
       /* "Everything seemed normal." Two seconds of the room's quiet; then the first blow inside the wall */
       say('zv55r1');
       andThen(() => { room.banging = true; room.blows = 0; room.next = dayClock.t + BANG.first; objectiveFor(); });
@@ -271,7 +271,7 @@
       }
       if (dayClock.t >= room.next) {
         room.blows++;
-        sfx55('u55bang', 0.9, panTo(SPOT.bang.x, SPOT.bang.z));
+        bang55(0.9, panTo(SPOT.bang.x, SPOT.bang.z));
         room.next = dayClock.t + BANG.gap[0] + (BANG.gap[1] - BANG.gap[0]) * ((room.blows * 0.37) % 1);
       }
     }
@@ -287,14 +287,14 @@
       const answered = (hello) => {
         if (!live(run)) return;
         play.busy = false; got('f');
-        if (kit && kit.moth) kit.moth({ say: true });
+        if (kit && kit.moth) { kit.moth({ say: true }); sfx55('u55moth', 0.7); }
         if (!hello) { knockSoon(HELLO.quiet); return; }
         got('H');
         say('zv55r3');
         andThen(() => {
           const B9 = ROOMS.r914.bed, B6 = ROOMS.r916.bed;
-          after(HELLO.first, () => { if (live(run)) sfx55('u55bang', 1.0, panTo(B9.x, B9.head)); });
-          for (const t of HELLO.hers) after(t, () => { if (live(run)) sfx55('u55bang', 0.55, panTo(B6.x, B6.head)); });
+          after(HELLO.first, () => { if (live(run)) bang55(1.0, panTo(B9.x, B9.head)); });
+          for (const t of HELLO.hers) after(t, () => { if (live(run)) bang55(0.55, panTo(B6.x, B6.head)); });
           knockSoon(HELLO.knock);
         });
       };
@@ -322,7 +322,7 @@
       /* (she waits at his door in her fear, not her rest: Tremble, her arms in and a glance back over her shoulder toward
          her own room. Her rest take holds her arms out from her sides and read as a mannequin there, on a phone and a
          desktop alike: CP5.1's pictures, 18 Dec 2026) */
-      film('knock', () => { worldPhase('door'); take(cast.cheryl, 'Tremble', 0.5); WORLD.doorOpen(9, 914, 1); WORLD.doorOpen(9, 916, 1); doorChoice(); });
+      film('knock', () => { worldPhase('door'); BEDS.where = 'door'; take(cast.cheryl, 'Tremble', 0.5); WORLD.doorOpen(9, 914, 1); WORLD.doorOpen(9, 916, 1); doorChoice(); });
       return true;
     }
     /* THE NIGHT'S SECOND CHOICE (the plan's 9.3, 9.4), made in play between the knock's two films, she waiting at his open
@@ -333,10 +333,10 @@
       const run = play.run;
       const answered = (pipes) => {
         if (!live(run)) return;
-        if (kit && kit.moth) kit.moth({});
+        if (kit && kit.moth) { kit.moth({}); sfx55('u55moth', 0.6); }
         if (pipes) got('P');
         book('hers');
-        film('knockB', () => { play.busy = false; worldPhase('hers'); hersBegin([]); });
+        film('knockB', () => { play.busy = false; worldPhase('hers'); BEDS.where = 'hers'; hersBegin([]); });
       };
       if (!kit || !kit.event) { answered(true); return; }
       const ev = kit.event({ kind: 'pick', options: [W.pickTruth, W.pickPipes], quiet: 1, secs: 8 });
@@ -427,8 +427,63 @@
        once in a_sounds.js (U55_SOUNDS); a sound not made yet plays nothing (SND55). The beds eased by place and beat (M8) */
     function sfx55(name, vol, pan = 0, rate = 1) { if (SND55.has(name) && worldSfx && !(soundOff && soundOff())) worldSfx(name, vol, rate, pan); }
     function panTo(x, z) { const dx = x - myX(), dz = z - myZ(), a = Math.atan2(dx, -dz) + yaw.rotation.y; return THREE.MathUtils.clamp(Math.sin(a) * 0.75, -0.75, 0.75); }
-    function bedsTick(wdt, st) {}
-    function soundReset() { for (const b of DATA.ambience.beds) { b[1] = 0; if (b.length > 3) b[3] = 1; } }
+    /* THE BANGING'S THREE VOICES (the plan's 14: "never the same twice running"): taken in turn, each a little off in pitch */
+    const BANG55 = ['u55bang', 'u55bang2', 'u55bang3'], bangAt = { i: 0 };
+    function bang55(vol, pan = 0) { const i = bangAt.i++ % 3; sfx55(BANG55[i], vol, pan, [1, 0.96, 1.04][(bangAt.i * 2) % 3]); }
+    /* THE BEDS, MIXED BY PLACE AND BEAT (the plan's 14; THERE IS ALWAYS MUSIC, R56 of e5c3, and it is heard, R58). Each bed's
+       want in play by the phase and where he stands; under a film by the film's own wants (bedsFilm: set every frame from
+       its clock by its picture, c_yfilm.js; a film that asks nothing keeps what was playing); under the cards after an
+       ending by the cards' (the lesson card's bed; the season's close once the episode card is up). Eased on wall time.
+       (a bed's short name is never a sound's name: the assembler reads quoted names) */
+    const BED_NAMES = ['ac', 'cor', 'city', 'lobby', 'street', 'taxi', 'room', 'xlow', 'xhigh', 'xheld', 'card', 'close'];
+    const BED_SND = { ac: 'u55bac', cor: 'u55bcor', city: 'u55bcity', lobby: 'u55blobby', street: 'u55bstreet', taxi: 'u55btaxi',
+                      room: 'u55mroom', xlow: 'u55mxlow', xhigh: 'u55mxhigh', xheld: 'u55mxheld', card: 'u55mcard', close: 'u55mclose' };
+    const BED_EASE = { ac: 1.0, cor: 1.0, city: 1.0, lobby: 1.0, street: 1.0, taxi: 1.0, room: 2.0, xlow: 0.6, xhigh: 0.5, xheld: 1.2, card: 2.0, close: 1.6 };
+    const BED_ON = new Set(['play', 'decide', 'menu', 'inventory', 'ledger', 'unlock', 'picture']);
+    const BEDS = { mix: {}, at: {}, film: null, where: 'room' };
+    for (const k of BED_NAMES) BEDS.mix[k] = 0;
+    DATA.ambience.beds.forEach((b, i) => { for (const k in BED_SND) if (BED_SND[k] === b[0]) BEDS.at[k] = i; });
+    /* a film's wants for this frame ({ ac: 0.4, room: 1, ... }: a bed it names; every other at 0), or null to keep what plays */
+    function bedsFilm(w) { BEDS.film = w; }
+    const epCardUp = () => { const e = typeof document !== 'undefined' && document.getElementById('episode'); return !!e && !e.classList.contains('hide'); };
+    function bedsTick(wdt, st) {
+      if (!(wdt > 0)) return;
+      const want = {}; for (const k of BED_NAMES) want[k] = 0;
+      const B0 = DATA.ambience.beds; let hold = false, fast = 1;
+      if (BED_ON.has(st) && phase) {
+        BEDS.film = null;
+        const w = BEDS.where;
+        /* his room: its air conditioning, the city through the window (less once the curtains are drawn), his room's music; at
+           his open door after the knock, the corridor; her room and the question as his */
+        if (w === 'door') { want.cor = 0.45; want.ac = 0.25; want.room = 1; }
+        else { want.ac = 0.5; want.city = phase === 'room' ? 0.32 - 0.22 * curt55.k : 0.1; want.room = 1; }
+      } else if (st === 'cine') {
+        if (BEDS.film) { Object.assign(want, BEDS.film); fast = 0.35; } else hold = true;
+      } else if (st === 'result' || st === 'complete' || st === 'lost') {
+        if (epCardUp()) want.close = 1; else want.card = 1;
+      } else hold = true;
+      for (const n of BED_NAMES) {
+        if (!hold) BEDS.mix[n] += (want[n] - BEDS.mix[n]) * (1 - Math.exp(-wdt / (BED_EASE[n] * fast)));
+        if (B0[BEDS.at[n]]) B0[BEDS.at[n]][1] = SND55.has(BED_SND[n]) ? BEDS.mix[n] : 0;
+      }
+    }
+    function soundReset() { for (const k of BED_NAMES) BEDS.mix[k] = 0; BEDS.film = null; BEDS.where = 'room'; bangAt.i = 0; ambReset();
+      for (const b of DATA.ambience.beds) { b[1] = 0; if (b.length > 3) b[3] = 1; } }
+    /* THE NIGHT'S OWN SOUNDS ON THE CHAPTER CLOCK (v21.13): a door down the corridor, the ice machine, a tray, the minibar, a
+       far siren, a plane, a motorbike, a train far off, one at a time from a seeded stream, panned, never while a line is
+       said, only in the rooms (never while the banging is his to find, never in the question) */
+    const AMB55 = { next: 20, seed: 5 };
+    const AMB_LIST = ['u55doorfar', 'u55ice', 'u55tray', 'u55minibar', 'u55siren', 'u55plane', 'u55moto', 'u55trainfar'];
+    function ambRnd() { AMB55.seed = (AMB55.seed * 16807) % 2147483647; return (AMB55.seed - 1) / 2147483646; }
+    function ambReset() { AMB55.next = dayClock.t + 20; AMB55.seed = 5; }
+    function ambTick() {
+      if (!(phase === 'room' || phase === 'hers') || play.busy || (phase === 'room' && room.banging) || BEDS.where === 'door') return;
+      if (dayClock.t < AMB55.next) return;
+      if (lineBusy()) { AMB55.next = dayClock.t + 2; return; }
+      const n = AMB_LIST[Math.floor(ambRnd() * AMB_LIST.length) % AMB_LIST.length];
+      sfx55(n, 0.3 + 0.14 * ambRnd(), (ambRnd() * 2 - 1) * 0.7);
+      AMB55.next = dayClock.t + 16 + 14 * ambRnd();
+    }
     /* the lines and sounds each phase can ask for, warmed as it begins (v10.2) */
     const LINE_WARM = { room: /^zv55r[1-3]$/, hers: /^(ch55h[1-3]|zv55h[12])$/, ask: /^zv55[A-D]$/ };
     function warm(p) {
@@ -468,7 +523,7 @@
 
     /* ================================================================ THE PLAY'S FRAME (d_play.js calls it every frame of
        play, after the line queue; the effects' every frame whatever the state) */
-    function storyTick(wdt) { strainTick(wdt); bangTick(); }
+    function storyTick(wdt) { strainTick(wdt); bangTick(); ambTick(); }
     function fxTick(wdt, st) { flTick(wdt, st); curtTick(wdt, st); bedsTick(wdt, st);
       WORLD.bagOn(play.found.has('b') || (phase != null && phase !== 'room')); }   // (build 7: his backpack on the rack once he has put it down)
 
@@ -494,7 +549,7 @@
       playClear();
       WORLD.rest(); curt55.k = 0; curt55.want = 0; curt55.name = 'r914';
       hers.looking = false; hers.said = 0; room.banging = false; room.blows = 0;
-      worldPhase(R.p); warm(R.p);
+      worldPhase(R.p); warm(R.p); BEDS.where = R.p; ambReset();
       if (R.p === 'room') { if (R.found.includes('c')) { curt55.k = 1; curt55.want = 1; } roomBegin(R.found); }
       else if (R.p === 'hers') hersBegin(R.found);
       else askBegin();

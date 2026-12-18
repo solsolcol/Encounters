@@ -1,0 +1,547 @@
+{
+ "u55bang": {
+  "kind": "fx",
+  "take": "u55bang_b",
+  "where": "the banging inside the wall by the mirror (four takes: never the same twice running)",
+  "af": "atrim=start=0.22,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "headcut": 0.22,
+  "hit": 0.67,
+  "why": "b: 61 % where a phone plays, loudest 50 ms -33.8 dBFS (others, phone/loudest: a 0.43/-41.4, c 0.35/-28.1, d 0.36/-16.7); its 0.25 s silent head cut"
+ },
+ "u55bangstop": {
+  "kind": "fx",
+  "take": "u55bangstop_b",
+  "where": "the banging stops: the glass settles",
+  "hit": 0.0,
+  "why": "b: 86 % where a phone plays, loudest 50 ms -31.5 dBFS (others, phone/loudest: a 0.35/-40.2)"
+ },
+ "u55knock": {
+  "kind": "fx",
+  "take": "u55knock_a",
+  "where": "her knock on his door",
+  "af": "atrim=start=0.27,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "headcut": 0.27,
+  "hit": 0.83,
+  "why": "a: 95 % where a phone plays, loudest 50 ms -22.8 dBFS (others, phone/loudest: b 0.76/-24.2); its 0.30 s silent head cut"
+ },
+ "u55creak": {
+  "kind": "fx",
+  "take": "u55creak_b",
+  "where": "the mirror's frame straining on its hook",
+  "hit": 1.91,
+  "tail": 0.4,
+  "why": "b: 70 % where a phone plays, loudest 50 ms -18.7 dBFS (others, phone/loudest: a 0.74/-33.4); its last 0.4 s faded out (it ended on its own sound)"
+ },
+ "u55crack": {
+  "kind": "fx",
+  "take": "u55crack_a",
+  "where": "the glass cracks (a flinch in the night)",
+  "af": "atrim=start=0.57,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "headcut": 0.57,
+  "hit": 0.06,
+  "why": "a: 99 % where a phone plays, loudest 50 ms -15.2 dBFS (others, phone/loudest: b 0.96/-17.0); its 0.60 s silent head cut"
+ },
+ "u55break": {
+  "kind": "fx",
+  "take": "u55break_a",
+  "where": "the mirror falls and breaks",
+  "af": "atrim=start=0.47,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "headcut": 0.47,
+  "hit": 0.08,
+  "why": "a: 92 % where a phone plays, loudest 50 ms -9.1 dBFS (others, phone/loudest: b 0.93/-14.1); its 0.50 s silent head cut"
+ },
+ "u55bulge": {
+  "kind": "fx",
+  "take": "u55bulge_a",
+  "where": "the glass under pressure (the room's turn)",
+  "af": "atrim=start=0.22,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "headcut": 0.22,
+  "hit": 1.82,
+  "why": "a: 100 % where a phone plays, loudest 50 ms -20.0 dBFS (others, phone/loudest: b 0.00/-21.3); its 0.25 s silent head cut"
+ },
+ "u55slide": {
+  "kind": "fx",
+  "take": "u55slide_b",
+  "where": "the mirror sliding off its hook",
+  "af": "atrim=start=0.17,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "headcut": 0.17,
+  "hit": 1.22,
+  "why": "b: 90 % where a phone plays, loudest 50 ms -22.2 dBFS (others, phone/loudest: a 0.89/-31.8); its 0.20 s silent head cut"
+ },
+ "u55catch": {
+  "kind": "fx",
+  "take": "u55catch_a",
+  "where": "the mirror caught in time",
+  "af": "atrim=start=0.77,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "headcut": 0.77,
+  "hit": 0.05,
+  "tail": 0.15,
+  "why": "a: 86 % where a phone plays, loudest 50 ms -18.3 dBFS (others, phone/loudest: b 0.64/-20.3); its 0.80 s silent head cut; its last 0.15 s faded out (it ended on its own sound)"
+ },
+ "u55shard": {
+  "kind": "fx",
+  "take": "u55shard_b",
+  "where": "a corner of glass falls",
+  "af": "atrim=start=0.12,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "headcut": 0.12,
+  "hit": 0.06,
+  "why": "b: 100 % where a phone plays, loudest 50 ms -15.0 dBFS (others, phone/loudest: a 1.00/-18.6); its 0.15 s silent head cut"
+ },
+ "u55scream": {
+  "kind": "fx",
+  "take": "u55scream_b",
+  "where": "her scream heard through the wall",
+  "af": "atrim=start=0.12,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "headcut": 0.12,
+  "hit": 0.91,
+  "why": "b: 100 % where a phone plays, loudest 50 ms -22.7 dBFS (others, phone/loudest: a 1.00/-23.1); its 0.15 s silent head cut"
+ },
+ "u55gasp": {
+  "kind": "fx",
+  "take": "u55gasp_b",
+  "where": "a breath held too long, let go",
+  "hit": 0.24,
+  "why": "b: 100 % where a phone plays, loudest 50 ms -14.2 dBFS (others, phone/loudest: a 1.00/-18.2)"
+ },
+ "u55inhale": {
+  "kind": "fx",
+  "take": "u55inhale_b",
+  "where": "HOLD YOUR BREATH: the breath taken",
+  "hit": 0.24,
+  "why": "b: 100 % where a phone plays, loudest 50 ms -11.9 dBFS (others, phone/loudest: a 1.00/-18.7)"
+ },
+ "u55exhale": {
+  "kind": "fx",
+  "take": "u55exhale_b",
+  "where": "the quiet: a long exhale",
+  "af": "atrim=start=0.12,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "headcut": 0.12,
+  "hit": 0.54,
+  "why": "b: 99 % where a phone plays, loudest 50 ms -33.5 dBFS (others, phone/loudest: a 0.99/-34.7); its 0.15 s silent head cut"
+ },
+ "u55heart": {
+  "kind": "loop",
+  "take": "u55heart_a",
+  "where": "DON'T MOVE: his heartbeat",
+  "harm": true,
+  "why": "a: 5 % where a phone plays, loudest 50 ms -10.5 dBFS (others, phone/loudest: b 0.03/-11.8); HARMONISED (a phone plays under 35 % of it)"
+ },
+ "u55tone": {
+  "kind": "fx",
+  "take": "u55tone_b",
+  "where": "the feeling: a thin high tone rising",
+  "af": "atrim=start=0.52,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "headcut": 0.52,
+  "hit": 2.93,
+  "why": "b: 100 % where a phone plays, loudest 50 ms -23.4 dBFS (others, phone/loudest: a 1.00/-27.0); its 0.55 s silent head cut"
+ },
+ "u55blackout": {
+  "kind": "fx",
+  "take": "u55blackout_a",
+  "where": "the blackout as the exchange ends",
+  "harm": true,
+  "hit": 0.06,
+  "why": "a: 2 % where a phone plays, loudest 50 ms -5.1 dBFS (others, phone/loudest: b 0.02/-7.9); HARMONISED (a phone plays under 35 % of it)"
+ },
+ "u55change": {
+  "kind": "fx",
+  "take": "u55change_b",
+  "where": "CHANGE THE ROOM: the instinct, released",
+  "af": "atrim=start=0.22,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "headcut": 0.22,
+  "hit": 1.2,
+  "why": "b: 100 % where a phone plays, loudest 50 ms -25.9 dBFS (others, phone/loudest: a 1.00/-27.4); its 0.25 s silent head cut"
+ },
+ "u55moth": {
+  "kind": "fx",
+  "take": "u55moth_b",
+  "where": "a choice that matters later: the moth at the lamp",
+  "hit": 1.66,
+  "tail": 0.4,
+  "why": "b: 50 % where a phone plays, loudest 50 ms -40.1 dBFS (others, phone/loudest: a 0.50/-44.9); its last 0.4 s faded out (it ended on its own sound)"
+ },
+ "u55quick": {
+  "kind": "fx",
+  "take": "u55quick_b",
+  "where": "a quick moment's mark appears",
+  "hit": 0.25,
+  "why": "b: 67 % where a phone plays, loudest 50 ms -13.8 dBFS (others, phone/loudest: a 0.06/-4.0)"
+ },
+ "u55card": {
+  "kind": "fx",
+  "take": "u55card_b",
+  "where": "the key card on the lock",
+  "af": "atrim=start=0.57,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "headcut": 0.57,
+  "hit": 0.08,
+  "tail": 0.2,
+  "why": "b: 99 % where a phone plays, loudest 50 ms -23.7 dBFS (others, phone/loudest: a 0.99/-24.1); its 0.60 s silent head cut; its last 0.2 s faded out (it ended on its own sound)"
+ },
+ "u55door": {
+  "kind": "fx",
+  "take": "u55door_b",
+  "where": "a hotel room door opening",
+  "af": "atrim=start=0.57,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "headcut": 0.57,
+  "hit": 0.19,
+  "tail": 0.35,
+  "why": "b: 40 % where a phone plays, loudest 50 ms -27.0 dBFS (others, phone/loudest: a 0.19/-20.5); its 0.60 s silent head cut; its last 0.35 s faded out (it ended on its own sound)"
+ },
+ "u55doorshut": {
+  "kind": "fx",
+  "take": "u55doorshut_a",
+  "where": "a hotel room door shutting",
+  "af": "atrim=start=0.17,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "headcut": 0.17,
+  "hit": 0.23,
+  "why": "a: 56 % where a phone plays, loudest 50 ms -16.9 dBFS (others, phone/loudest: b 0.24/-19.1); its 0.20 s silent head cut"
+ },
+ "u55doorfar": {
+  "kind": "fx",
+  "take": "u55doorfar_b",
+  "where": "a door down the corridor (the chapter clock)",
+  "af": "atrim=start=0.37,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "headcut": 0.37,
+  "harm": true,
+  "hit": 0.17,
+  "why": "b: 33 % where a phone plays, loudest 50 ms -22.2 dBFS (others, phone/loudest: a 0.12/-25.2); its 0.40 s silent head cut; HARMONISED (a phone plays under 35 % of it)"
+ },
+ "u55ding": {
+  "kind": "fx",
+  "take": "u55ding_b",
+  "where": "the lift's bell",
+  "hit": 0.24,
+  "why": "b: 97 % where a phone plays, loudest 50 ms -28.8 dBFS (others, phone/loudest: a 0.97/-29.9)"
+ },
+ "u55liftdoor": {
+  "kind": "fx",
+  "take": "u55liftdoor_a",
+  "where": "the lift's doors",
+  "af": "atrim=start=0.17,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "headcut": 0.17,
+  "hit": 1.91,
+  "why": "a: 88 % where a phone plays, loudest 50 ms -26.8 dBFS (others, phone/loudest: b 0.77/-28.1); its 0.20 s silent head cut"
+ },
+ "u55rack": {
+  "kind": "fx",
+  "take": "u55rack_a",
+  "where": "his bag set down on the luggage rack",
+  "af": "atrim=start=0.32,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "headcut": 0.32,
+  "hit": 0.8,
+  "why": "a: 93 % where a phone plays, loudest 50 ms -14.4 dBFS (others, phone/loudest: b 0.95/-17.1); its 0.35 s silent head cut"
+ },
+ "u55curtain": {
+  "kind": "fx",
+  "take": "u55curtain_a",
+  "where": "the curtains' rings",
+  "level": -16,
+  "hit": 0.77,
+  "why": "a: 100 % where a phone plays, loudest 50 ms -29.7 dBFS (others, phone/loudest: b 1.00/-34.5)"
+ },
+ "u55switch": {
+  "kind": "fx",
+  "take": "u55switch_b",
+  "where": "a light switch",
+  "hit": 0.0,
+  "tail": [
+   0.2,
+   "tri",
+   0.12
+  ],
+  "why": "b: 95 % where a phone plays, loudest 50 ms -31.1 dBFS (others, phone/loudest: a 0.01/-49.9); its last 0.2 s faded out (it ended on its own sound)"
+ },
+ "u55minibar": {
+  "kind": "fx",
+  "take": "u55minibar_b",
+  "where": "the minibar's compressor (the chapter clock)",
+  "hit": 1.82,
+  "tail": [
+   1.0,
+   "tri",
+   0.1
+  ],
+  "why": "b: 88 % where a phone plays, loudest 50 ms -36.3 dBFS (others, phone/loudest: a 0.77/-37.4); its last 1.0 s faded out (it ended on its own sound)"
+ },
+ "u55ice": {
+  "kind": "fx",
+  "take": "u55ice_a",
+  "where": "the ice machine down the corridor (the chapter clock)",
+  "af": "atrim=start=0.12,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "headcut": 0.12,
+  "hit": 0.04,
+  "why": "a: 81 % where a phone plays, loudest 50 ms -20.5 dBFS (others, phone/loudest: b 0.89/-28.9); its 0.15 s silent head cut"
+ },
+ "u55tray": {
+  "kind": "fx",
+  "take": "u55tray_a",
+  "where": "a room service tray (the chapter clock)",
+  "af": "atrim=start=0.12,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "headcut": 0.12,
+  "hit": 0.58,
+  "why": "a: 86 % where a phone plays, loudest 50 ms -33.6 dBFS (others, phone/loudest: b 0.81/-34.8); its 0.15 s silent head cut"
+ },
+ "u55phone": {
+  "kind": "fx",
+  "take": "u55phone_b",
+  "where": "her message comes (ending D)",
+  "hit": 0.83,
+  "why": "b: 96 % where a phone plays, loudest 50 ms -4.3 dBFS (others, phone/loudest: a 0.92/-3.4 REFUSED (\"Hmmmm\"))"
+ },
+ "u55deskbell": {
+  "kind": "fx",
+  "take": "u55deskbell_b",
+  "where": "the lobby's desk bell",
+  "hit": 0.02,
+  "why": "b: 100 % where a phone plays, loudest 50 ms -29.3 dBFS (others, phone/loudest: a 1.00/-29.7)"
+ },
+ "u55trainnear": {
+  "kind": "fx",
+  "take": "u55trainnear_a",
+  "where": "the elevated train passing over the street",
+  "af": "atrim=start=0.72,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "headcut": 0.72,
+  "hit": 2.85,
+  "why": "a: 98 % where a phone plays, loudest 50 ms -16.5 dBFS (others, phone/loudest: b 0.95/-17.0); its 0.75 s silent head cut"
+ },
+ "u55trainfar": {
+  "kind": "fx",
+  "take": "u55trainfar_a",
+  "where": "the train seen from his window, far",
+  "hit": 7.79,
+  "tail": [
+   2.0,
+   "tri",
+   0.1
+  ],
+  "why": "a: 55 % where a phone plays, loudest 50 ms -26.8 dBFS (others, phone/loudest: b 0.57/-31.7); its last 2.0 s faded out (it ended on its own sound)"
+ },
+ "u55siren": {
+  "kind": "fx",
+  "take": "u55siren_b",
+  "where": "a far siren (the chapter clock)",
+  "hit": 0.11,
+  "tail": [
+   1.5,
+   "tri",
+   0.1
+  ],
+  "why": "b: 77 % where a phone plays, loudest 50 ms -36.6 dBFS (others, phone/loudest: a 0.69/-36.7); its last 1.5 s faded out (it ended on its own sound)"
+ },
+ "u55plane": {
+  "kind": "fx",
+  "take": "u55plane_b",
+  "where": "a plane high over the city (the chapter clock)",
+  "hit": 2.17,
+  "tail": [
+   2.0,
+   "tri",
+   0.1
+  ],
+  "why": "b: 68 % where a phone plays, loudest 50 ms -23.9 dBFS (others, phone/loudest: a 0.73/-27.5); its last 2.0 s faded out (it ended on its own sound)"
+ },
+ "u55taxidoor": {
+  "kind": "fx",
+  "take": "u55taxidoor_b",
+  "where": "the taxi's door",
+  "af": "atrim=start=0.12,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "headcut": 0.12,
+  "hit": 0.07,
+  "why": "b: 41 % where a phone plays, loudest 50 ms -7.9 dBFS (others, phone/loudest: a 0.19/-12.5); its 0.15 s silent head cut"
+ },
+ "u55moto": {
+  "kind": "fx",
+  "take": "u55moto_b",
+  "where": "a motorbike passing the street (the chapter clock)",
+  "hit": 1.84,
+  "why": "b: 69 % where a phone plays, loudest 50 ms -27.1 dBFS (others, phone/loudest: a 0.42/-22.2)"
+ },
+ "u55bac": {
+  "kind": "bed",
+  "take": "u55bac_b",
+  "where": "his room and hers: the air conditioner",
+  "why": "b: 76 % where a phone plays, loudest 50 ms -35.8 dBFS, swing 1.0 dB (others, phone/loudest: a 0.83/-34.4)"
+ },
+ "u55bcor": {
+  "kind": "bed",
+  "take": "u55bcor_b",
+  "where": "the corridor's hush",
+  "why": "b: 43 % where a phone plays, loudest 50 ms -36.9 dBFS, swing 1.2 dB (others, phone/loudest: a 0.38/-34.6)"
+ },
+ "u55bcity": {
+  "kind": "bed",
+  "take": "u55bcity_b",
+  "where": "the city nine floors down (heard through the window)",
+  "why": "b: 41 % where a phone plays, loudest 50 ms -26.8 dBFS, swing 6.3 dB (others, phone/loudest: a 0.17/-19.1)"
+ },
+ "u55blobby": {
+  "kind": "bed",
+  "take": "u55blobby_b",
+  "where": "the lobby late at night",
+  "why": "b: 82 % where a phone plays, loudest 50 ms -35.0 dBFS, swing 0.8 dB (others, phone/loudest: a 0.79/-33.5)"
+ },
+ "u55bstreet": {
+  "kind": "bed",
+  "take": "u55bstreet_b",
+  "where": "the street outside at night",
+  "why": "b: 63 % where a phone plays, loudest 50 ms -24.4 dBFS, swing 9.9 dB (others, phone/loudest: a 0.52/-25.1)"
+ },
+ "u55btaxi": {
+  "kind": "bed",
+  "take": "u55btaxi_a",
+  "where": "inside the taxi",
+  "why": "a: 40 % where a phone plays, loudest 50 ms -28.0 dBFS, swing 2.7 dB (others, phone/loudest: b 0.35/-22.8)"
+ },
+ "u55bang2": {
+  "kind": "fx",
+  "take": "u55bang_d",
+  "where": "the banging, its second voice (the play and the exchange take the three in turn, never one twice running)",
+  "af": "atrim=start=1.02,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "headcut": 1.02,
+  "hit": 0.07,
+  "why": "d: 36 % where a phone plays, loudest 50 ms -16.7 dBFS (the pick, u55bang, is b); its 1.05 s silent head cut"
+ },
+ "u55bang3": {
+  "kind": "fx",
+  "take": "u55bang_c",
+  "where": "the banging, its third voice",
+  "af": "atrim=start=0.22,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "headcut": 0.22,
+  "hit": 0.76,
+  "why": "c: 35 % where a phone plays, loudest 50 ms -28.1 dBFS (the pick, u55bang, is b); its 0.25 s silent head cut"
+ },
+ "u55marrive": {
+  "kind": "stem",
+  "wav": "u55marrive.wav",
+  "ch": 2,
+  "loop": false,
+  "where": "the arrival film (F0), from its first second: the taxi, the porch, the desk, the lift, the corridor, his door",
+  "why": "take a: a phone plays 24 % of it as it came, holes only at its ends (b 8 %, 9 dB softer); stems.py piece at -17; as made a phone plays it at -17.3 dBFS, peak -2.0"
+ },
+ "u55mroom": {
+  "kind": "stem",
+  "wav": "u55mroom.wav",
+  "ch": 2,
+  "loop": true,
+  "where": "the play's music in his room, her room and under the question (c_play.js bedsTick), under the films that keep the room",
+  "why": "take a: 57 % where a phone plays, nothing under 120 Hz (b 83 % under 120 Hz, its first 2.4 s silent); a loop of 39.6 s from its body; as made a phone plays it at -21.5 dBFS, peak -2.51"
+ },
+ "u55mknock": {
+  "kind": "stem",
+  "wav": "u55mknock.wav",
+  "ch": 2,
+  "loop": false,
+  "where": "the knock film (F1, the first), from its first second",
+  "why": "take a: both takes almost all low strings (a phone plays 4 % and 3 %), a 7 dB the louder, holding to 14.5 s; its low end's harmonics laid in; as made a phone plays it at -18.3 dBFS, peak -2.0"
+ },
+ "u55mmirror": {
+  "kind": "stem",
+  "wav": "u55mmirror.wav",
+  "ch": 2,
+  "loop": false,
+  "where": "the mirror's second film (F2b): the rhythm, the familiar feeling, rising into the high white tone, her face",
+  "why": "take a: 22 % where a phone plays (b 7 %, 93 % under 120 Hz); as made a phone plays it at -17.8 dBFS, peak -2.0"
+ },
+ "u55mxlow": {
+  "kind": "stem",
+  "wav": "u55mxlow.wav",
+  "ch": 2,
+  "loop": true,
+  "where": "THE EXCHANGE: the room's turn, low and struck, up while he holds his breath and the room turns; under the night's mirror shaking",
+  "why": "take b: a hit every 3 to 4 s, no hole in its body (a strikes every 6 s, holes between); a loop of 34.3 s; as made a phone plays it at -22.9 dBFS, peak -2.0"
+ },
+ "u55mxhigh": {
+  "kind": "stem",
+  "wav": "u55mxhigh.wav",
+  "ch": 2,
+  "loop": true,
+  "where": "THE EXCHANGE: his answer, the high white pad, up as the voice in his mouth answers",
+  "why": "take b: its seconds within 3.8 dB, no hole (a 49.8 dB of swing); a loop of 34.3 s; as made a phone plays it at -21.0 dBFS, peak -2.0"
+ },
+ "u55mxheld": {
+  "kind": "stem",
+  "wav": "u55mxheld.wav",
+  "ch": 2,
+  "loop": true,
+  "where": "THE EXCHANGE: the quiet after the seventh answer, one held note, under the instinct",
+  "why": "take a: its seconds within 10 dB all through (b sinks 12 dB at 16 to 19 s, in the middle of any loop of it); a loop of 25.5 s; as made a phone plays it at -22.0 dBFS, peak -3.17"
+ },
+ "u55mendA": {
+  "kind": "stem",
+  "wav": "u55mendA.wav",
+  "ch": 2,
+  "loop": false,
+  "where": "ending A, from the instinct to the black: release and quiet awe",
+  "why": "take a: 52 % where a phone plays; its first 4.5 s near silent, cut and faded in (b has holes at 9 to 12 and 23 to 25 s); as made a phone plays it at -17.9 dBFS, peak -2.0"
+ },
+ "u55mendB": {
+  "kind": "stem",
+  "wav": "u55mendB.wav",
+  "ch": 2,
+  "loop": false,
+  "where": "ending B, from the instinct to the black: relief that does not settle",
+  "why": "take a: 76 % where a phone plays, holes only at its end (b 58 %, holes at both ends); as made a phone plays it at -17.0 dBFS, peak -2.0"
+ },
+ "u55mendC": {
+  "kind": "stem",
+  "wav": "u55mendC.wav",
+  "ch": 2,
+  "loop": false,
+  "where": "ending C, from the instinct to the black: something broken",
+  "why": "take a: 79 % where a phone plays, one quiet second at 19 s (b sinks under -41 dBFS for its last 18 s); as made a phone plays it at -17.9 dBFS, peak -2.0"
+ },
+ "u55mendD": {
+  "kind": "stem",
+  "wav": "u55mendD.wav",
+  "ch": 2,
+  "loop": false,
+  "where": "ending D, from the instinct to the black: guilt",
+  "why": "take b: 80 % where a phone plays, holes only in its last 8 s (a 68 %, holes at 5 to 7 and 22 to 23 s); as made a phone plays it at -17.0 dBFS, peak -2.0"
+ },
+ "u55mcard": {
+  "kind": "stem",
+  "wav": "u55mcard.wav",
+  "ch": 2,
+  "loop": true,
+  "where": "under the cards after an ending (the outcome, the rank, the lesson): a bed, as long as he reads",
+  "why": "take b: 94 % where a phone plays, its body level from 2 to 28 s (a 5 dB softer); a loop of 24.2 s; as made a phone plays it at -22.0 dBFS, peak -4.97"
+ },
+ "u55mclose": {
+  "kind": "stem",
+  "wav": "u55mclose.wav",
+  "ch": 2,
+  "loop": true,
+  "where": "the season's close, under the episode card that follows the last chapter of the season",
+  "why": "take b: 89 % where a phone plays, its body level from 13 to 46 s (a has a hole at 14 to 16 s); a loop of 28.3 s; as made a phone plays it at -21.0 dBFS, peak -2.0"
+ },
+ "u55vison": {
+  "kind": "copy",
+  "from": "u54vison",
+  "where": "Spirit Vision opened",
+  "why": "a copy of u54vison (v7.1)"
+ },
+ "u55visoff": {
+  "kind": "copy",
+  "from": "u54visoff",
+  "where": "Spirit Vision closed",
+  "why": "a copy of u54visoff (v7.1)"
+ },
+ "u55visheart": {
+  "kind": "copy",
+  "from": "u54heart",
+  "where": "his heart while his sight is open (the engine's pulse)",
+  "why": "a copy of u54heart (v7.1)"
+ },
+ "u55visbed": {
+  "kind": "copy",
+  "from": "u54visbed",
+  "where": "Spirit Vision's own bed (a loop)",
+  "why": "a copy of u54visbed (v7.1)"
+ },
+ "u55vismus": {
+  "kind": "copy",
+  "from": "u54vismus",
+  "where": "Spirit Vision's own music (a loop)",
+  "why": "a copy of u54vismus (v7.1)"
+ }
+}

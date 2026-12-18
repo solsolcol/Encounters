@@ -1,6 +1,6 @@
-"""v32.0 (v29.0's endcheck, by way of v31.0) · every file of the chapter's sound measured as the game will play it (both encodings, v9.6): its length, its
+"""v33.0 (v29.0's endcheck, by way of v31.0 and v32.0) · every file of the chapter's sound measured as the game will play it (both encodings, v9.6): its length, its
 peak (both channels), its loudest 50 ms, and its END: the last 10 ms against its loudest 50 ms (an effect must end in
-quiet, never on its own sound: v25.5). Writes measures-out.json.   python3 -I masters/v32.0/sound/endcheck.py <dir with audio/ and audio-opus/>"""
+quiet, never on its own sound: v25.5). Writes measures-out.json.   python3 -I masters/v33.0/sound/endcheck.py <dir with audio/ and audio-opus/>"""
 import json, os, subprocess, sys
 import numpy as np
 D = sys.argv[1]; R = os.path.dirname(os.path.abspath(__file__)); P = json.load(open(os.path.join(R, 'picks.json'))); res = {}; bad = 0

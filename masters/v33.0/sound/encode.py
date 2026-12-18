@@ -1,8 +1,8 @@
-"""v32.0 · episode 5 chapter 4's EFFECTS, BEDS AND MUSIC made into the game's files (the last chapter's encode.py,
-masters/v31.0/sound/encode.py, unchanged but for its paths), from the picks (sound/picks.json, by
+"""v33.0 · episode 5 chapter 5's EFFECTS, BEDS AND MUSIC made into the game's files (the last chapter's encode.py,
+masters/v32.0/sound/encode.py, unchanged but for its paths), from the picks (sound/picks.json, by
 sound/pick.py from sound/measures-*.json; every pick and why is there and in masters/v28.0/sound/make.sh). Chapter 4's
 chain (masters/v27.0/sound.sh), one rule a kind, run from the repo root:
-    python3 -I masters/v32.0/sound/encode.py [name ...]
+    python3 -I masters/v33.0/sound/encode.py [name ...]
   ONE-SHOT   its loudest 50 ms at -14 dBFS (his own steps -16), peaks held at -2 by the numpy limiter
              (../v26.0/sound/level_fx.py); in its own channels; a phone-deaf pick (under 35 % over 150 Hz) gets its own
              low end's harmonics laid in under it (HARM, chapter 4's, the take kept whole); a silent head over 0.12 s cut
@@ -27,7 +27,7 @@ OUT = os.environ.get('OUT'); A = os.path.join(OUT, 'audio') if OUT else SA; O = 
 os.makedirs(A, exist_ok=True); os.makedirs(O, exist_ok=True); M = os.path.join(ROOT, 'masters')
 PICKS = json.load(open(os.path.join(R, 'picks.json'))); only = set(sys.argv[1:])
 HARM = "[0:a]asplit[a][b];[b]lowpass=f=160,volume=26dB,asoftclip=type=tanh,highpass=f=180,lowpass=f=2500,volume=-6dB[h];[a][h]amix=inputs=2:normalize=0"
-TMP = tempfile.mkdtemp(prefix='u54enc_', dir=os.environ.get('TMPDIR', '/tmp'))
+TMP = tempfile.mkdtemp(prefix='u55enc_', dir=os.environ.get('TMPDIR', '/tmp'))
 def run(*a): subprocess.run(list(a), check=True)
 def chans(p): return int(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=channels', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout.split()[0])
 def peak(p):

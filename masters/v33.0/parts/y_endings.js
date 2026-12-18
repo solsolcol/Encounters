@@ -86,7 +86,7 @@
     const snd = (n, v = 0.8, pan = 0) => { if (S.sfx) S.sfx(n, v, pan); };
     const now = () => performance.now() / 1000;
     const sane = () => { const v = K && K.stat ? K.stat('sanity') : 100; if (v != null && v <= EXCH.floor && !EX.black) { EX.black = true; REC.black = true;
-      if (K && K.edge) K.edge({ color: [255, 255, 255], k: 1, secs: 1.2, cine: true }); } };
+      snd('u55blackout', 0.9, 0); if (K && K.edge) K.edge({ color: [255, 255, 255], k: 1, secs: 1.2, cine: true }); } };
     /* the connection: the white comes in at the edges of his sight; the room's own voice will speak through the glass */
     step(T.link, () => { EX.knocked = {}; });
     /* ONE TRACK DRAWS THE EXCHANGE, from the film's own clock and what he has done (a film calls every track it has passed on
@@ -119,7 +119,8 @@
       /* (no Skip while a moment of it is up: its panel stands at the foot, where the button is, and a skip there would throw
          the moment away; none at all the first time through) */
       c.noSkip = first || !!(K && K.eventActive && K.eventActive());
-      if (t >= T.lobby) { if (EX.on) { EX.on = false; EX.shake = 0; EX.ripple = 0; EX.press = 0; if (K && K.edge) K.edge(null); } return; }
+      EX.voice = t >= T.link && t < T.quiet ? voiceAt(t) : 0;
+      if (t >= T.lobby) { if (EX.on) { EX.on = false; EX.shake = 0; EX.ripple = 0; EX.press = 0; EX.turn = 0; if (K && K.edge) K.edge(null); } return; }
       EX.on = true;
       /* the white at the edges of his sight: there through the whole exchange, brighter as the voice in his mouth answers,
          gone in the quiet; all of it in a black-out */
@@ -158,15 +159,18 @@
                   openWord: i === 1 ? D.breathFirst : D.breathHold, closeWord: D.breathGo, restWord: '', at: { sx: 0.5, sy: 0.82 }, low: true };
       o.onLevel = (lv, held, bi, st) => {
         const b = o.breaths[0], kE = b.enough / b.edge;
+        /* (M8) his breath taken as he first holds it */
+        if (held && !o.inhaled) { o.inhaled = true; snd('u55inhale', 0.7, 0); }
         if (held && lv < kE) {
           /* D: her knocks through the wall in the second and third turns, the banging pausing under them */
           const p0 = kE * 0.46, p1 = p0 + 0.7 / b.edge, pause = k === 'D' && (i === 2 || i === 3) && lv > p0 && lv < p1;
           if (pause && !EX.knocked[i]) { EX.knocked[i] = true; snd('u55knock', 0.9, 0.7); }
-          EX.shake = pause ? 0 : 0.78; EX.ripple = pause ? 0.15 : 0.95;
-          if (!pause && now() >= (EX.nextBang || 0)) { EX.nextBang = now() + 0.5 + (i % 3) * 0.06; snd('u55bang', 0.9, -0.4); }
+          EX.shake = pause ? 0 : 0.78; EX.ripple = pause ? 0.15 : 0.95; EX.turn = pause ? 0.4 : 1;
+          if (!pause && now() >= (EX.nextBang || 0)) { EX.nextBang = now() + 0.5 + (i % 3) * 0.06; const v = (EX.bangI = (EX.bangI || 0) + 1) % 3;
+            if (v === 0) snd('u55bang', 0.9, -0.4); else if (v === 1) snd('u55bang2', 0.85, -0.4); else snd('u55bang3', 0.9, -0.4); }
           /* B: she pulls his arm in the second turn */
           if (k === 'B' && i === 2 && !EX.pulled && lv > kE * 0.35) { EX.pulled = true; EX.jolt = 1; EX.joltAt = now(); }
-        } else { EX.shake = Math.max(0, EX.shake - 0.1); EX.ripple = Math.max(0, EX.ripple - 0.05); }
+        } else { EX.shake = Math.max(0, EX.shake - 0.1); EX.ripple = Math.max(0, EX.ripple - 0.05); EX.turn = 0; }
       };
       o.onEnough = () => { EX.shake = 0; snd('u55bangstop', 0.6, -0.4); };
       o.onBreath = (rep) => {
@@ -183,28 +187,31 @@
         if (EX.black) { o.idle = 0.05; o.cost = 0; }
         EX.breath = true;
       });
-      waitAt(at, o, () => { EX.breath = false; EX.shake = 0; EX.ripple = 0; });
+      waitAt(at, o, () => { EX.breath = false; EX.shake = 0; EX.ripple = 0; EX.turn = 0; });
     }
     /* DON'T MOVE AT THE FIFTH (C: she breaks it, the catch at once, and the second always comes). (2.5 s to put a finger
        down: the second comes with no warning after the first, and 1.8 was a scramble) */
     const dmOpts = (secs) => ({ kind: 'hold', ring: true, secs, grace: 2.5, drift: fine ? 6 : 8, lookTol: 0.06, prompt: fine ? D.stillKey : D.stillTouch, label: D.stillWord, low: true });
-    step(T.dm, () => { if (K && K.pulse) K.pulse({ bpm: 118, erratic: 0.25, secs: 1.2 }); if (K && K.chill) K.chill(0.4, { secs: 1.5, cine: true }); EX.pc = [0.44, 0.6]; });
+    step(T.dm, () => { if (K && K.pulse) K.pulse({ bpm: 118, erratic: 0.25, secs: 1.2, sound: 'u55heart', vol: 0.6 }); if (K && K.chill) K.chill(0.4, { secs: 1.5, cine: true }); EX.pc = [0.44, 0.6]; });
+    /* (M8) the glass under the pressure as the shape presses out of it */
+    step(T.dm + 0.6, () => snd('u55bulge', 0.8, -0.2));
     if (k !== 'C') {
       step(T.dm, () => { if (c.skipped || EX.black || !K || !K.event) return;
         K.event(dmOpts(EXCH.dm)).then((r) => { if (r && r.aborted) return; if (r && r.ok) return;
-          EX.flinch = true; EX.flinch1At = EX.lastT; REC.flinch++; EX.crack = 1; EX.crackS = 3.0; snd('u55crack', 1.0, -0.2);
+          EX.flinch = true; EX.flinch1At = EX.lastT; REC.flinch++; EX.crack = 1; EX.crackS = 3.0; snd('u55crack', 1.0, -0.2); snd('u55shard', 0.55, -0.25);
           if (K.award) K.award('sanity', -EXCH.flinch, { minigame: true }); sane(); }); });
       /* D: her scream through the wall while he must not move */
       if (k === 'D') step(T.dm + 4.2, () => snd('u55scream', 1.0, 0.75));
       /* the second: only after a flinch; else the shape sinks back and the fifth answer is the voice's */
       step(T.dm2, () => { if (!EX.flinch) return; if (c.skipped || EX.black || !K || !K.event) return;
-        K.event(dmOpts(EXCH.dm2)).then((r) => { if (r && (r.ok || r.aborted)) return; EX.flinch2At = EX.lastT; REC.flinch++; EX.crackS = 2.0; snd('u55crack', 1.0, -0.2);
+        K.event(dmOpts(EXCH.dm2)).then((r) => { if (r && (r.ok || r.aborted)) return; EX.flinch2At = EX.lastT; REC.flinch++; EX.crackS = 2.0; snd('u55crack', 1.0, -0.2); snd('u55shard', 0.5, -0.25);
           if (K.award) K.award('sanity', -EXCH.flinch, { minigame: true }); sane(); }); });
     } else {
       /* C: the shape presses; at 2.4 s she shakes him: it snaps back, the mirror lurches off a hook, QUICK at once */
       step(T.dm + 2.4, () => { EX.jolt = 1.2; EX.joltAt = now(); snd('u55creak', 0.9, -0.3); });
+      step(T.dm + 2.9, () => snd('u55quick', 0.8, 0));
       waitAt(T.dm + 2.9, { kind: 'timed', ring: true, demo: 'quick', at: S.films.films.hookAt(), word: fine ? D.quickMirrorKey : D.quickMirror, open: 0, close: EXCH.close, guard: 0.15 },
-        (r) => { REC.mirror = !!(r && r.ok); if (!REC.mirror) snd('u55break', 1.0, -0.3); });
+        (r) => { REC.mirror = !!(r && r.ok); if (!REC.mirror) snd('u55break', 1.0, -0.3); else snd('u55catch', 0.9, -0.3); });
       step(T.dm2, () => { if (c.skipped || EX.black || !K || !K.event) return;
         K.event(dmOpts(EXCH.dm2)).then((r) => { if (r && (r.ok || r.aborted)) return; EX.flinch = true; EX.flinch2At = EX.lastT; REC.flinch++; EX.crack = 1; EX.crackS = 3.0; snd('u55crack', 1.0, -0.2);
           if (K.award) K.award('sanity', -EXCH.flinch, { minigame: true }); sane(); }); });
@@ -213,12 +220,18 @@
     /* THE HOOK GIVES, QUICK "Catch it" (A, B, D) */
     if (Number.isFinite(T.hook)) {
       step(T.hook, () => snd('u55creak', 0.9, -0.3));
+      step(T.hook + 0.7, () => snd('u55slide', 0.8, -0.3));
+      step(T.catch, () => snd('u55quick', 0.8, 0));
       waitAt(T.catch, { kind: 'timed', ring: true, demo: 'quick', at: S.films.films.hookAt(), word: fine ? D.quickMirrorKey : D.quickMirror, open: 0, close: EXCH.close, guard: 0.15 },
-        (r) => { REC.mirror = !!(r && r.ok); });
+        (r) => { REC.mirror = !!(r && r.ok); if (REC.mirror) snd('u55catch', 0.9, -0.3); });
     }
+    /* (M8) A's door with the pipes: its mark */
+    if (Number.isFinite(T.door)) step(T.door, () => snd('u55quick', 0.8, 0));
+    /* (M8) the quiet: a long breath out */
+    step(T.quiet + 0.2, () => snd('u55exhale', 0.85, 0));
     /* THE INSTINCT: CHANGE THE ROOM, pressed (never a timer: it waits as long as it must, and gives itself after 45 s
        so nothing locks) */
-    waitAt(T.change, { kind: 'tap', button: D.changeRoom, prompt: D.changeWhy, secs: 45, low: true }, (r) => { REC.changed = !!(r && r.ok); });
+    waitAt(T.change, { kind: 'tap', button: D.changeRoom, prompt: D.changeWhy, secs: 45, low: true }, (r) => { REC.changed = !!(r && r.ok); if (REC.changed) snd('u55change', 0.9, 0); });
     step(T.lobby, () => { if (K && K.pulse) K.pulse(null); if (K && K.chill) K.chill(0, { secs: 0.3 }); });
   }
   /* CHERYL AT THE END (the plan's 9.6: never a number on the screen; read by the card and the endings): from the answer
@@ -282,6 +295,14 @@
 //@@CUE link
 //@@CUE quiet
     }
+    /* (M8) its own music from the instinct to the black, taken down with the picture (the cards' bed comes in under it:
+       c_yfilm.js endBeds); the lift on the way down; the new room's card and door; her message */
+    { const sfx = api.sfx;
+      sfx(T.change - 0.4, 'u55mendA', 0.8);
+      api.sfxFade(T.black - 0.2, T.end - 0.1, 'u55mendA');
+      sfx(T.lobby - 0.6, 'u55ding', 0.5); sfx(T.lobby - 0.1, 'u55liftdoor', 0.5);
+      sfx(T.after + 0.15, 'u55card', 0.5); sfx(T.after + 0.55, 'u55door', 0.55);
+      sfx(T.ch55a6 - 0.7, 'u55phone', 0.6); }
   }
   function scEndB(c, s, api) {
     const T = endRun('B', c, s, api);
@@ -293,6 +314,13 @@
 //@@CUE link
 //@@CUE quiet
     }
+    /* (M8) its own music from the instinct to the black, taken down with the picture (the cards' bed comes in under it:
+       c_yfilm.js endBeds); the lift on the way down; the new room's card and door */
+    { const sfx = api.sfx;
+      sfx(T.change - 0.4, 'u55mendB', 0.8);
+      api.sfxFade(T.black - 0.2, T.end - 0.1, 'u55mendB');
+      sfx(T.lobby - 0.6, 'u55ding', 0.5); sfx(T.lobby - 0.1, 'u55liftdoor', 0.5);
+      sfx(T.after + 0.15, 'u55card', 0.5); sfx(T.after + 0.55, 'u55door', 0.55); }
   }
   function scEndC(c, s, api) {
     const T = endRun('C', c, s, api);
@@ -304,6 +332,13 @@
 //@@CUE link
 //@@CUE quiet
     }
+    /* (M8) its own music from the instinct to the black, taken down with the picture (the cards' bed comes in under it:
+       c_yfilm.js endBeds); the lift on the way down; the new room's card and door */
+    { const sfx = api.sfx;
+      sfx(T.change - 0.4, 'u55mendC', 0.8);
+      api.sfxFade(T.black - 0.2, T.end - 0.1, 'u55mendC');
+      sfx(T.lobby - 0.6, 'u55ding', 0.5); sfx(T.lobby - 0.1, 'u55liftdoor', 0.5);
+      sfx(T.after + 0.15, 'u55card', 0.5); sfx(T.after + 0.55, 'u55door', 0.55); }
   }
   function scEndD(c, s, api) {
     const T = endRun('D', c, s, api);
@@ -315,4 +350,12 @@
 //@@CUE link
 //@@CUE quiet
     }
+    /* (M8) its own music from the instinct to the black, taken down with the picture (the cards' bed comes in under it:
+       c_yfilm.js endBeds); the lift on the way down; the new room's card and door; her message */
+    { const sfx = api.sfx;
+      sfx(T.change - 0.4, 'u55mendD', 0.8);
+      api.sfxFade(T.black - 0.2, T.end - 0.1, 'u55mendD');
+      sfx(T.lobby - 0.6, 'u55ding', 0.5); sfx(T.lobby - 0.1, 'u55liftdoor', 0.5);
+      sfx(T.after + 0.3, 'u55tray', 0.45);
+      sfx(T.ch55d6 - 0.45, 'u55phone', 0.6); }
   }
