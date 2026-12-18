@@ -1,0 +1,103 @@
+{
+ "_about": "v33.0 · THE FINALE'S THREE NEW VOICES' AUDITION (the plan's 7 and 19.7: Cheryl's voice from an audition, the measured pick in the game until his ear says otherwise). Flow bQhuy6tbB37blY2ScSDx on ElevenLabs. Each candidate says the role's own lines (Cheryl: A light, B afraid; the clerk and the driver: their first line), two takes each, on eleven_v4 at stability 0.8, similarity 0.9 (one person across lines: e5c3's R15); measured as one person by tools/voiceid.py, its pitch and the words heard. Voices the player already knows are never candidates: Brian (zv), David, Lily's, Kai, Ann, Anna, Ericio, Adrina, Amir, Ivan, Edison, George, Jacqueline, Lilian, and every Thai voice cast or auditioned in episode 4.",
+ "flow": "bQhuy6tbB37blY2ScSDx",
+ "lines": {
+  "ch": {
+   "A": "[teasing] Side by side. If you snore, I'll know.",
+   "B": "[frightened] There was someone in the mirror. In your room. Standing behind me in the mirror."
+  },
+  "ck": {
+   "A": "[polite] Two rooms. Nine-one-four and nine-one-six, side by side, khrap."
+  },
+  "dr": {
+   "A": "[tired] Hotel, khrap."
+  }
+ },
+ "candidates": {
+  "ch": {
+   "alyssa": "SuG4FbxBzXRts1WBLBrE",
+   "ihoo": "2OnsxUxIkaYycmpSRm1E",
+   "emma": "1FcaCa84nUabCNNwbzBa"
+  },
+  "ck": {
+   "pat": "6x3qYeG3xkaxgXoc66dE",
+   "bump": "Vrq36tpCdncMhfG4OA3m"
+  },
+  "dr": {
+   "ham": "KweYBDvFRBxyw4W6LgGm",
+   "manop": "QSvz8DRSVfTXXotFKzJ9"
+  }
+ },
+ "nodes": {
+  "ch.alyssa.A": "lzn9FXPd2MuPad2PDDUU",
+  "ch.alyssa.B": "KSkZuDBoUPkI2GBsfmrY",
+  "ch.ihoo.A": "XJeYrayAGcfDhdM8Sq0C",
+  "ch.ihoo.B": "M1xOhwzbvERgjrUf0Gck",
+  "ch.emma.A": "I4m7jU5Pt4s5cmeBGPWu",
+  "ch.emma.B": "sBLqwgZ0xQtEPwPqdJbd",
+  "ck.pat.A": "QlgzkFBeUvcMvC04dlUN",
+  "ck.bump.A": "8pLczdUV3ny9sPbODWGB",
+  "dr.ham.A": "7Y0OjH3mY9RBmfuJFpta",
+  "dr.manop.A": "gQ9iefcP9xuHGcwtvcwD"
+ },
+ "sessions": {
+  "ch.alyssa.A": [
+   "7LFhjMPXJanQNf47n1fr",
+   "MigpuxOApCavOm3JHkZp"
+  ],
+  "ch.alyssa.B": [
+   "n7lDoP1eM4c9rI0HKxP3",
+   "pQfWum4iQpP2q3QeWMlo"
+  ],
+  "ch.ihoo.A": [
+   "UjmvqcJHzJsPsaJwjI20",
+   "SYrDuPtBJNLLA9XePQry"
+  ],
+  "ch.ihoo.B": [
+   "SK2J15NsEQy5oiV4AmzW",
+   "QJIZGEXFkvPDrNNt4iVF"
+  ],
+  "ch.emma.A": [
+   "7MhTl9R0uM7DIxb0X7s5",
+   "2csMPYUqX6efo6n6yERs"
+  ],
+  "ch.emma.B": [
+   "8ryDxu0eY0a97xM9EUT6",
+   "zl5I8ZwaPmS0ZS6cb2q6"
+  ],
+  "ck.pat.A": [
+   "Jw3b9DNKQ1lSFbtrN8fa",
+   "bdT0CCqoohsDA6pjswc4"
+  ],
+  "ck.bump.A": [
+   "q6nbmiIMTy0NNU8xIpVF",
+   "BFJiZaCpnAVIXRjlL1co"
+  ],
+  "dr.ham.A": [
+   "2DF8VTvLO3iEiJ8H4OCP",
+   "8MJ1U3fsJpjYdbtQOXXx"
+  ],
+  "dr.manop.A": [
+   "ahwcgClEOwAttCtxlXIb",
+   "NADFBoQxcnhXMcnzfmPT"
+  ]
+ },
+ "credits": 604,
+ "picked": {
+  "ch": {
+   "voice": "ihoo",
+   "id": "2OnsxUxIkaYycmpSRm1E",
+   "why": "one person across her light and frightened lines (0.56); her fright the strongest (the pitch held up 235 -> 314 Hz, the attack 10.1 dB); the words heard whole; distinct from Auntie Lily and Mei Ling (0.04-0.14), 0.29-0.40 from Auntie Rose (another age and part). The measured default until his ear: Alyssa and Emma kept beside her"
+  },
+  "ck": {
+   "voice": "pat",
+   "id": "6x3qYeG3xkaxgXoc66dE",
+   "why": "the only one who says khrap (heard: \"side by side, Cap\"); Bump left it off both takes"
+  },
+  "dr": {
+   "voice": "ham",
+   "id": "KweYBDvFRBxyw4W6LgGm",
+   "why": "the older, rougher voice (bright 14-18 %, a rasp; Manop a clean narrator); khrap said in both"
+  }
+ }
+}

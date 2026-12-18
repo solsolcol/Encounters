@@ -2559,8 +2559,9 @@
       cabG.position.set(x, GY_ROAD + bob, CAB.z); cabG.rotation.set(t != null ? 0.0025 * Math.sin(t * 5.1) : 0, -Math.PI / 2 - CAB.th, 0);
       cabG.updateMatrixWorld(true); CAB.inv.value.copy(cabG.matrixWorld).invert();
       const xl = LOB.x - 187.5 + 25 * Math.round((x - (LOB.x - 187.5)) / 25), d = xl - x;
-      CAB.band.value = -d * 0.12; const k = 0.42 * Math.exp(-(d / 7) * (d / 7));
-      for (const m of CAB.sweep) m.emissive.setRGB(1.0 * k, 0.62 * k, 0.3 * k);
+      /* (build 42 read the cab as a beige box lit by day: the band four times episode 4 chapter 1's; now its numbers) */
+      CAB.band.value = -d * 0.12; const k = Math.exp(-(d / 7) * (d / 7));
+      for (const m of CAB.sweep) m.emissive.setRGB(0.1 * k, 0.068 * k, 0.028 * k);
       if (CAB.garland && t != null) CAB.garland.rotation.set(0.12 * Math.sin(t * 1.7) + 0.05 * Math.sin(t * 3.1), 0, 0.06 * Math.sin(t * 1.3));
     }
     /* a point of the cabin's own frame, in the world (the film's eye and look, the places of the people in it) */

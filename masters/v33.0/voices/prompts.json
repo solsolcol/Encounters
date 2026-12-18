@@ -1,0 +1,872 @@
+{
+ "zv55o1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] On one of my trips to Thailand, I travelled with a friend.",
+  "say": "On one of my trips to Thailand, I travelled with a friend."
+ },
+ "ch55o1": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[amused] Reviews say the view is nice. One star off because of the carpet.",
+  "say": "Reviews say the view is nice. One star off because of the carpet.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv55o2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[curious] What's wrong with the carpet?",
+  "say": "What's wrong with the carpet?"
+ },
+ "ch55o2": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[amused] Doesn't say. Just 'the carpet'.",
+  "say": "Doesn't say. Just 'the carpet'.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "dr55o1": {
+  "who": "dr",
+  "voice": "KweYBDvFRBxyw4W6LgGm",
+  "model": "eleven_v4",
+  "prompt": "[tired] Hotel, khrap.",
+  "say": "Hotel, khrap.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ck55o1": {
+  "who": "ck",
+  "voice": "6x3qYeG3xkaxgXoc66dE",
+  "model": "eleven_v4",
+  "prompt": "[polite] Two rooms. Nine-one-four and nine-one-six, side by side, khrap.",
+  "say": "Two rooms. Nine-one-four and nine-one-six, side by side, khrap.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ch55o3": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[teasing] Side by side. If you snore, I'll know.",
+  "say": "Side by side. If you snore, I'll know.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv55o3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[amused] I don't snore.",
+  "say": "I don't snore."
+ },
+ "ch55o4": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[teasing] That's what people who snore say.",
+  "say": "That's what people who snore say.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ck55o2": {
+  "who": "ck",
+  "voice": "6x3qYeG3xkaxgXoc66dE",
+  "model": "eleven_v4",
+  "prompt": "[friendly] Breakfast six to ten, khrap.",
+  "say": "Breakfast six to ten, khrap.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ch55o5": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[amused] Oh. The carpet.",
+  "say": "Oh. The carpet.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ch55o6": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[cheerful] Breakfast at seven?",
+  "say": "Breakfast at seven?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv55o4": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[warm] Seven.",
+  "say": "Seven."
+ },
+ "zv55o5": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] The hotel gave us separate rooms beside each other. After checking in, we each went into our own.",
+  "say": "The hotel gave us separate rooms beside each other. After checking in, we each went into our own."
+ },
+ "zv55r1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] Everything seemed normal.",
+  "say": "Everything seemed normal."
+ },
+ "zv55r2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[uneasy] It seemed to come from one side of my room. Near the mirror.",
+  "say": "It seemed to come from one side of my room. Near the mirror."
+ },
+ "zv55r3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[nervous] Hello?",
+  "say": "Hello?"
+ },
+ "ch55k1": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[nervous] Are you pranking me? Were you knocking on my door?",
+  "say": "Are you pranking me? Were you knocking on my door?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ch55k0": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[frightened] It was right behind my bed!",
+  "say": "It was right behind my bed!",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv55k1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[puzzled] No. I haven't touched anything.",
+  "say": "No. I haven't touched anything."
+ },
+ "ch55k2": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[uneasy] Then who's knocking?",
+  "say": "Then who's knocking?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv55k2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[serious] Something's in that wall.",
+  "say": "Something's in that wall."
+ },
+ "ch55k3": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[scared] Don't say that.",
+  "say": "Don't say that.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv55k3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[reassuring] Old building. Pipes, maybe.",
+  "say": "Old building. Pipes, maybe."
+ },
+ "ch55k4": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[relieved] Pipes. Okay. Pipes.",
+  "say": "Pipes. Okay. Pipes.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv55k4": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[uneasy] That made both of us uneasy, so I followed her into her room.",
+  "say": "That made both of us uneasy, so I followed her into her room."
+ },
+ "ch55h1": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[nervous] I thought it was you, honestly.",
+  "say": "I thought it was you, honestly.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ch55h2": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[uneasy] It's coming from this wall.",
+  "say": "It's coming from this wall.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv55h1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[thoughtful] My room's on the other side of it.",
+  "say": "My room's on the other side of it."
+ },
+ "ch55h3": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[nervous] So it is you.",
+  "say": "So it is you.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv55h2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[reassuring] I'm standing right here.",
+  "say": "I'm standing right here."
+ },
+ "ch55m1": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[frightened] Zav.",
+  "say": "Zav.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv55m1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[uneasy] One side of the mirror was shaking. Neither of us was anywhere near it.",
+  "say": "One side of the mirror was shaking. Neither of us was anywhere near it."
+ },
+ "ch55m2": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[flustered] Sorry. Sorry.",
+  "say": "Sorry. Sorry.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ch55m3": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[pained] Ah! My wrist...",
+  "say": "Ah! My wrist...",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv55m2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[solemn] Standing there, I felt that familiar sensation. By now I recognised it. I knew something was about to happen.",
+  "say": "Standing there, I felt that familiar sensation. By now I recognised it. I knew something was about to happen."
+ },
+ "ch55m4": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[worried] Zav? You okay? Your face is...",
+  "say": "Zav? You okay? Your face is...",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv55l1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[awed] The connection came through strongly. I could see, I could hear, I knew exactly where I was. But I couldn't control my body, or the words coming out of my mouth.",
+  "say": "The connection came through strongly. I could see, I could hear, I knew exactly where I was. But I couldn't control my body, or the words coming out of my mouth."
+ },
+ "zv55l2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[reflective] It wasn't simply chanting. It felt like an exchange.",
+  "say": "It wasn't simply chanting. It felt like an exchange."
+ },
+ "zv55l3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] Don't move. Let it talk.",
+  "say": "Don't move. Let it talk."
+ },
+ "zv55q1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[reflective] Eventually it went quiet, and I had control again. I still don't know what was discussed.",
+  "say": "Eventually it went quiet, and I had control again. I still don't know what was discussed."
+ },
+ "zv55q2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[firm] But I had one extremely strong instinct. Change the room. I didn't argue with it.",
+  "say": "But I had one extremely strong instinct. Change the room. I didn't argue with it."
+ },
+ "ch55a1": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[uncertain] Okay.",
+  "say": "Okay.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ch55a2": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[worried] You're sure?",
+  "say": "You're sure?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv55a1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[firm] Go. I'll come out.",
+  "say": "Go. I'll come out."
+ },
+ "ch55a9": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[confused] If it's pipes, why do I have to go out?",
+  "say": "If it's pipes, why do I have to go out?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv55a9": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[urgent] Please. Just wait outside.",
+  "say": "Please. Just wait outside."
+ },
+ "zv55a2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] She stepped outside, and I stayed alone.",
+  "say": "She stepped outside, and I stayed alone."
+ },
+ "ch55a3": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[shaken] I could hear you. Talking. Who were you talking to?",
+  "say": "I could hear you. Talking. Who were you talking to?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv55a3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[tired] I don't know.",
+  "say": "I don't know."
+ },
+ "ch55a4": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[stunned] You don't know.",
+  "say": "You don't know.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv55a4": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[firm] We need to change rooms. Both of them.",
+  "say": "We need to change rooms. Both of them."
+ },
+ "ck55a1": {
+  "who": "ck",
+  "voice": "6x3qYeG3xkaxgXoc66dE",
+  "model": "eleven_v4",
+  "prompt": "[polite] Twelfth floor, khrap. Twelve-oh-three, twelve-oh-five.",
+  "say": "Twelfth floor, khrap. Twelve-oh-three, twelve-oh-five.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ck55a2": {
+  "who": "ck",
+  "voice": "6x3qYeG3xkaxgXoc66dE",
+  "model": "eleven_v4",
+  "prompt": "[kind] Ice for the wrist, khrap?",
+  "say": "Ice for the wrist, khrap?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ck55a3": {
+  "who": "ck",
+  "voice": "6x3qYeG3xkaxgXoc66dE",
+  "model": "eleven_v4",
+  "prompt": "[weary] ห้องเก้าหนึ่งสี่... อีกแล้วเหรอ",
+  "say": "ห้องเก้าหนึ่งสี่... อีกแล้วเหรอ",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ch55a5": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[uneasy] He didn't even ask why.",
+  "say": "He didn't even ask why.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ch55a6": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[tired] You awake?",
+  "say": "You awake?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv55a5": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[tired] Yes.",
+  "say": "Yes."
+ },
+ "ch55a7": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[relieved] Me too. Still seven?",
+  "say": "Me too. Still seven?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv55a6": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[warm] Seven.",
+  "say": "Seven."
+ },
+ "ch55b1": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[panicked] Yes. Okay. Yes.",
+  "say": "Yes. Okay. Yes.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ch55b2": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[frantic] Zav? Come on. Zav!",
+  "say": "Zav? Come on. Zav!",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ch55b3": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[pleading] Zav. Please.",
+  "say": "Zav. Please.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ch55b4": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[shaken] You were talking. To the mirror. What was that? What language was that?",
+  "say": "You were talking. To the mirror. What was that? What language was that?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv55b1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[tired] I don't know.",
+  "say": "I don't know."
+ },
+ "ch55b5": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[worried] Does that happen a lot?",
+  "say": "Does that happen a lot?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv55b2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[subdued] Not like that.",
+  "say": "Not like that."
+ },
+ "ck55b1": {
+  "who": "ck",
+  "voice": "6x3qYeG3xkaxgXoc66dE",
+  "model": "eleven_v4",
+  "prompt": "[polite] Twelfth floor, khrap. Twelve-oh-three, twelve-oh-five.",
+  "say": "Twelfth floor, khrap. Twelve-oh-three, twelve-oh-five.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ck55b2": {
+  "who": "ck",
+  "voice": "6x3qYeG3xkaxgXoc66dE",
+  "model": "eleven_v4",
+  "prompt": "[kind] Ice for the wrist, khrap?",
+  "say": "Ice for the wrist, khrap?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv55b3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[regretful] We tried to leave together. It came through me at the door anyway, with her right behind me.",
+  "say": "We tried to leave together. It came through me at the door anyway, with her right behind me."
+ },
+ "ch55b6": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[strained] No, I'm okay. Just a weird hotel. Yeah. I'll tell you when I'm back.",
+  "say": "No, I'm okay. Just a weird hotel. Yeah. I'll tell you when I'm back.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ch55c1": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[nervous] Shake you how? Like, hard?",
+  "say": "Shake you how? Like, hard?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv55c1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[serious] If it goes wrong. You'll know.",
+  "say": "If it goes wrong. You'll know."
+ },
+ "ch55c2": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[panicked] Zav! Zav, wake up!",
+  "say": "Zav! Zav, wake up!",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ch55c3": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[crying] You said to shake you. Your eyes were... I'm sorry. Did I do it wrong? I'm sorry.",
+  "say": "You said to shake you. Your eyes were... I'm sorry. Did I do it wrong? I'm sorry.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv55c2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[gentle] You did what I asked.",
+  "say": "You did what I asked."
+ },
+ "ch55c4": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[scared] Can I sit in your room for a while?",
+  "say": "Can I sit in your room for a while?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv55c3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[regretful] I asked her to shake me, and she did. She broke something that needed to finish, and she thought it was her fault.",
+  "say": "I asked her to shake me, and she did. She broke something that needed to finish, and she thought it was her fault."
+ },
+ "ch55d1": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[doubtful] Pipes? The mirror was shaking.",
+  "say": "Pipes? The mirror was shaking.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv55d1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[casual] Old building. Take my room. Here.",
+  "say": "Old building. Take my room. Here."
+ },
+ "ch55d2": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[tired] Okay. Night.",
+  "say": "Okay. Night.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ch55d9": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[angry] You just said something's in the wall.",
+  "say": "You just said something's in the wall.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ch55d8": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[angry] Fine. Night.",
+  "say": "Fine. Night.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ch55d3": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[terrified] There was someone in the mirror. In your room. Standing behind me in the mirror.",
+  "say": "There was someone in the mirror. In your room. Standing behind me in the mirror.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ch55d4": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[hurt] It wasn't the pipes. You knew.",
+  "say": "It wasn't the pipes. You knew.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv55d2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[ashamed] I'm sorry.",
+  "say": "I'm sorry."
+ },
+ "ch55d5": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[shaken] Can I have a room on a different floor?",
+  "say": "Can I have a room on a different floor?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ck55d1": {
+  "who": "ck",
+  "voice": "6x3qYeG3xkaxgXoc66dE",
+  "model": "eleven_v4",
+  "prompt": "[polite] Fifteen, khrap.",
+  "say": "Fifteen, khrap.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv55d3": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[remorseful] I told her it was the pipes, so she'd sleep. She was alone on the other side of the wall with it.",
+  "say": "I told her it was the pipes, so she'd sleep. She was alone on the other side of the wall with it."
+ },
+ "ch55d6": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[cold] Changed my flight. Going home today. Don't come to the airport.",
+  "say": "Changed my flight. Going home today. Don't come to the airport.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv55A": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[calm] I sent her out, and let it talk.",
+  "say": "I sent her out, and let it talk."
+ },
+ "zv55B": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[regretful] It caught me at the door.",
+  "say": "It caught me at the door."
+ },
+ "zv55C": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[regretful] She shook me, like I told her to.",
+  "say": "She shook me, like I told her to."
+ },
+ "zv55D": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[ashamed] I told her it was the pipes.",
+  "say": "I told her it was the pipes."
+ }
+}

@@ -5636,8 +5636,9 @@
       cabG.position.set(x, GY_ROAD + bob, CAB.z); cabG.rotation.set(t != null ? 0.0025 * Math.sin(t * 5.1) : 0, -Math.PI / 2 - CAB.th, 0);
       cabG.updateMatrixWorld(true); CAB.inv.value.copy(cabG.matrixWorld).invert();
       const xl = LOB.x - 187.5 + 25 * Math.round((x - (LOB.x - 187.5)) / 25), d = xl - x;
-      CAB.band.value = -d * 0.12; const k = 0.42 * Math.exp(-(d / 7) * (d / 7));
-      for (const m of CAB.sweep) m.emissive.setRGB(1.0 * k, 0.62 * k, 0.3 * k);
+      /* (build 42 read the cab as a beige box lit by day: the band four times episode 4 chapter 1's; now its numbers) */
+      CAB.band.value = -d * 0.12; const k = Math.exp(-(d / 7) * (d / 7));
+      for (const m of CAB.sweep) m.emissive.setRGB(0.1 * k, 0.068 * k, 0.028 * k);
       if (CAB.garland && t != null) CAB.garland.rotation.set(0.12 * Math.sin(t * 1.7) + 0.05 * Math.sin(t * 3.1), 0, 0.06 * Math.sin(t * 1.3));
     }
     /* a point of the cabin's own frame, in the world (the film's eye and look, the places of the people in it) */
@@ -8372,23 +8373,34 @@
        gives: a seated body from a standing take, everything below the seat's back and the door's belt line inside the car's
        own seat and floor and never in a shot; facing the car's way; `look` a world point their head turns to (lookNow) */
     const _seV = new THREE.Vector3();
-    function seatF(P, pl, t, look) {
+    function seatF(P, pl, t, look, reach = 0.75) {
       if (!P) return;
       const w = WORLD.cabWorld([pl[0], 0, pl[2]]), wx = w.x, wz = w.z, ry = Math.PI / 2 - WORLD.CAB.th;
       P.hidden = false; put(P, wx, wz, ry, 0); if (P.ready) P.group.visible = true;
       const T0 = (P.rest && P.rest.take) || 'Idle_3'; if (P.acts && P.acts[T0]) pose(P, T0, t, true);
       if (P.ready && P.head) { P.group.updateWorldMatrix(true, true); P.head.getWorldPosition(_seV);
         const hy = WORLD.cabWorld(pl).y; P.group.position.y += hy - _seV.y; P.group.updateWorldMatrix(true, true); }
-      if (look) lookNow(P, look, 1, 0.75, 0);
+      if (look) lookNow(P, look, 1, reach, 0);
     }
-    /* (M7) a cool light laid on a person's own paint by k (her phone's light on her face in the dark of the cab: painted, never
-       a light, v15.1); 0 gives each material back its own emissive */
-    const _gpc = new THREE.Color();
-    function glowP(P, hex, k) {
+    /* (M7) HER PHONE'S LIGHT ON HER FACE (the back seat): a cool light from her lap, laid by her own materials' shader on
+       what faces it and by her own paint's colour, so her dark hair stays dark (build 42 added a flat cool emissive to all
+       of her and turned her hair blue): painted, never a light (v15.1). Each material's program is built once, the first
+       time it is asked for (the opening's black); `k` 0 lays nothing. `dirW` the way from her face to the light */
+    const PHL = { c: { value: new THREE.Color(0, 0, 0) }, d: { value: new THREE.Vector3(0, -1, 0) } };
+    const phoneHook = function (sh) {
+      sh.uniforms.uPhC = PHL.c; sh.uniforms.uPhD = PHL.d;
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uPhC;\nuniform vec3 uPhD;')
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ vec3 nPh = inverseTransformDirection(normal, viewMatrix); totalEmissiveRadiance += uPhC * diffuseColor.rgb * max(dot(nPh, uPhD), 0.0); }');
+    };
+    function phoneLight(P, k, dirW) {
       if (!P || !P.group) return;
       P.group.traverse(o => { if (!o.isMesh || !o.material) return; for (const m of (Array.isArray(o.material) ? o.material : [o.material])) {
-        if (!m.emissive) continue; if (!m.userData.em0) m.userData.em0 = m.emissive.clone();
-        m.emissive.copy(m.userData.em0); if (k > 0) m.emissive.add(_gpc.setHex(hex).multiplyScalar(k)); } });
+        if (!m.isMeshStandardMaterial || m.userData.phHook) continue;
+        const prev = m.onBeforeCompile, pk = prev ? String(prev) : '';
+        m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); phoneHook.call(this, sh); };
+        m.customProgramCacheKey = () => 'phoneLight:' + pk;
+        m.userData.phHook = true; m.needsUpdate = true; } });
+      PHL.c.value.setRGB(0.5 * k, 0.72 * k, 1.05 * k); if (dirW) PHL.d.value.copy(dirW).normalize();
     }
     /* his hands are never drawn in a film (every shot is his eyes, and no hand of his is shown: R17): the hands' own scene
        hidden on every frame of a film (the engine shows it again after one) */
@@ -8525,7 +8537,8 @@
       const CAB = WORLD.CAB, PL = WORLD.place, CV = 6.5, CX1 = LOB.x - 24;
       const cabX = (t) => CX1 - CV * (T.porch - Math.min(t, T.porch));
       const CW = (p) => () => { const v = WORLD.cabWorld(p); return [v.x, v.y, v.z]; };
-      const EYEC = CW(CAB.eye), AHEAD = CW([-0.1, 1.08, -2.9]), AT_HER = CW([-0.38, 1.15, 0.3]);
+      const EYEC = CW(CAB.eye), AHEAD = CW([-0.1, 1.08, -2.9]), AT_HER = CW([-0.37, 1.18, 0.56]);
+      const _phd = new THREE.Vector3();
       /* the taxi off the road and into the porch: a curve from the lane to its rest, at the cab's speed slowing to a stop */
       const TR = WORLD.TAXI_REST, P0 = [CX1, CAB.z], P1 = [LOB.x - 12, CAB.z], P2 = [LOB.x - 7.5, TR.z], P3 = [TR.x, TR.z], TD = 5.0;
       const bz = (u, a, b, c, d) => (1 - u) * (1 - u) * (1 - u) * a + 3 * (1 - u) * (1 - u) * u * b + 3 * (1 - u) * u * u * c + u * u * u * d;
@@ -8565,11 +8578,11 @@
           const v = WORLD.cabWorld(CAB.eye), eyeW = [v.x, v.y, v.z], ph = WORLD.cabWorld([CAB.her[0] + 0.02, 0.8, 0.26]), phW = [ph.x, ph.y, ph.z];
           /* her eyes on her phone; lifted to him for her answer about the carpet, and down again */
           const up = Number.isFinite(T.ch55o2) ? smo(c01((t - T.ch55o2 + 0.3) / 0.45)) * (1 - smo(c01((t - T.ch55o2 - 1.6) / 0.6))) : 0;
-          seatF(cast.cheryl, CAB.her, t, [phW[0] + (eyeW[0] - phW[0]) * up, phW[1] + (eyeW[1] - phW[1]) * up, phW[2] + (eyeW[2] - phW[2]) * up]);
-          glowP(cast.cheryl, 0x1c3048, 1 - 0.35 * up);
+          seatF(cast.cheryl, CAB.her, t, [phW[0] + (eyeW[0] - phW[0]) * up, phW[1] + (eyeW[1] - phW[1]) * up, phW[2] + (eyeW[2] - phW[2]) * up], 0.75 + 0.25 * up);
+          { const hw = WORLD.cabWorld(CAB.her); _phd.set(phW[0] - hw.x, phW[1] - hw.y, phW[2] - hw.z); phoneLight(cast.cheryl, 1, _phd); }
           const ah = WORLD.cabWorld([CAB.drv[0], 1.2, -6.0]); seatF(cast.driver, CAB.drv, t, [ah.x, ah.y, ah.z]);
         } else {
-          WORLD.cabAt(null); glowP(cast.cheryl, 0, 0); hideF(cast.driver);
+          WORLD.cabAt(null); phoneLight(cast.cheryl, 0); hideF(cast.driver);
           if (t < T.desk) { const q = taxiPos(t); WORLD.taxiAt(q.x, q.z, q.th, q.y); WORLD.skyTrain(LOB.x - 40 + 16 * (t - T.porch)); }
           else { WORLD.taxiAt(null); WORLD.skyTrain(null); }
         }
@@ -8585,7 +8598,7 @@
         WORLD.liftNum(t < T.lift + 0.8 ? '5' : t < T.lift + 1.6 ? '7' : '9', t < T.lift + 2.4 ? 1 : 0);
         WORLD.liftDoors(9, t < T.hall ? 0 : 1);
         WORLD.doorOpen(9, 914, t < T.mine ? 0 : smo(c01((t - T.mine) / 1.4)));
-      }, null, () => { WORLD.cabAt(null); WORLD.taxiAt(null); WORLD.skyTrain(null); glowP(cast.cheryl, 0, 0); hideF(cast.driver); });
+      }, null, () => { WORLD.cabAt(null); WORLD.taxiAt(null); WORLD.skyTrain(null); phoneLight(cast.cheryl, 0); hideF(cast.driver); });
     }
 
     /* ================================================================ F1 · THE KNOCK (the plan's 8; its clock KN55): his door
