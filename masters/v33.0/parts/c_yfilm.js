@@ -102,7 +102,9 @@
           if (post) post(t);
           f1Levels();
         },
-        end() { F1.film = ''; if (kit && kit.press) kit.press(0); for (const n of Object.keys(WORLD.ROOMS)) { WORLD.mirrorPose(n, 'hang'); WORLD.mirrorAt(n, 0); } exReset(); if (onEnd) onEnd(); }
+        /* (the lens's own turn, which only an ending's knock aside writes, given back however the film ends: a skip in the
+           middle of a knock leaves no frame after it to take it back) */
+        end() { F1.film = ''; camera.rotation.y = 0; if (kit && kit.press) kit.press(0); for (const n of Object.keys(WORLD.ROOMS)) { WORLD.mirrorPose(n, 'hang'); WORLD.mirrorAt(n, 0); } exReset(); if (onEnd) onEnd(); }
       };
     }
     /* (M6) THE EXCHANGE'S LIVE STATE (the plan's 9.5; written by y_endings.js's exchange as he holds his breath, read by
@@ -576,10 +578,13 @@
                   keyAt(o1 + 0.3, 'her', BDOOR, herHead(), { fp: 58, fd: 48 }),
                   keyAt(T.lobby - 0.01, 'her', BDOOR, herHead(), { fp: 58, fd: 48 }));
       } else {
-        keys.push(held(T.link + 1.4, 'link'), held(T.change + 0.8, 'held'));
+        /* (M7, the pace measure of build 58: in C his look went from her at his shoulder to the glass, and back, with the hold's
+           0.6 m pull made in 1.4 and 1.2 s, a step's speed with no step in it; there each move takes 2.4 s, a lens drifting,
+           and he comes back to himself slowly while she speaks. A and D turn from the door over 2.9 s already) */
+        keys.push(held(T.link + (k === 'C' ? 2.4 : 1.4), 'link'), held(T.change + 0.8, 'held'));
         if (k === 'C') {
           /* after: his eyes back to her at his shoulder, shaking */
-          keys.push(keyAt(T.change + 2.0, 'her', ASK, herHead(), { fp: 58, fd: 48 }), keyAt(T.lobby - 0.01, 'her', ASK, herHead(), { fp: 58, fd: 48 }));
+          keys.push(keyAt(T.change + 3.2, 'her', ASK, herHead(), { fp: 58, fd: 48 }), keyAt(T.lobby - 0.01, 'her', ASK, herHead(), { fp: 58, fd: 48 }));
         } else {
           /* A, D: he goes out to the corridor; A: she on its carpet, getting up; D: she comes down it from 914 */
           const o0 = T.out + 0.6, o1 = o0 + walkSecs(HOUT, 1.3);
@@ -690,10 +695,14 @@
            and easing back on the wall clock */
         walkBob(t, walks);
         if (EX.on && !EX.black) { const w = performance.now() / 1000; yaw.position.y += Math.sin(w * 1.35) * 0.004; pitch.rotation.x += Math.sin(w * 1.35 + 0.6) * 0.0012; }
+        /* (M7, ending C's eye flipping 0.6 m six times through its exchange: the knock aside was ADDED to the lens's own turn
+           every frame and never taken back, so the lens stood turned for the rest of the film and the shot's pull went where
+           it pointed; the turn is laid fresh each frame from nothing, the roll as before onto the track's own) */
+        camera.rotation.y = 0;
         if (!(EX.jolt > 0)) return;
         const u = performance.now() / 1000 - EX.joltAt, k0 = EX.jolt * Math.exp(-u * 3.2);
         if (k0 < 0.002) { EX.jolt = 0; return; }
-        camera.rotation.z += Math.sin(u * 23) * 0.03 * k0; camera.rotation.y += Math.sin(u * 17 + 0.7) * 0.05 * k0;
+        camera.rotation.z += Math.sin(u * 23) * 0.03 * k0; camera.rotation.y = Math.sin(u * 17 + 0.7) * 0.05 * k0;
       });
     }
 
