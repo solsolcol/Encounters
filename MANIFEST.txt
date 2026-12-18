@@ -3078,3 +3078,11 @@ c7aab6d7b0423353ebdd39d525e2e075ea69abfc60ca9d2ea90caf8f80f6d367  masters/v33.0/
 086759d3d925e80e26c3c3f8f542cad5edbf72a325c4143b927f3558419e02d1  masters/v33.0/src/people/p55cheryl-takes.log
 09a16c1f0027efd5b3cbdda20f3a31092a4f599cf91ec85cc8c45cee35922ac2  masters/v33.0/src/people/preremesh-p55cheryl.glb
 84be0e68931e8edcf6495e83e176e1bcdfbf498941ee619e66630a098a5d8ba5  masters/v33.0/src/people/rigged-p55cheryl.glb
+74930c9b2e0f8db5ccc956c96d0cba55887a7b6b9bcfed92c142d2910ad6fcbb  masters/v33.0/src/people/take-p55cheryl-asleep.glb
+9ad0cf76149ba244ea0cdb10bdb75810cf6d57e96b5f8c0c2cf8fdd187b3a5aa  masters/v33.0/src/people/take-p55cheryl-cry.glb
+b3dc44ccdaa57c4637af847b73e8e296945ef9e06b9420417fba5ff2802f506a  masters/v33.0/src/people/take-p55cheryl-doze.glb
+fa9a6c021e3088bc646697a127aa668f940cec9d50a418c8102ee30a55c9dffd  masters/v33.0/src/people/take-p55cheryl-phone.glb
+1eb5111fabde13b3dceb652a47952fd12bbe444c380cd871e0054047bc9ffe0e  masters/v33.0/src/people/take-p55cheryl-react.glb
+9e62720387ab66d5e45c2ec42b4433cdf06da27dca62bb9d028aaab6b5930b45  masters/v33.0/src/people/take-p55cheryl-sit.glb
+da196e9fb940b56545476fc87a8533fa29213ad18fb9baeed411d89638bcddcc  masters/v33.0/src/people/take-p55cheryl-sitcab.glb
+e2f995ff37e9d96ba91c46f78193286d9b06f7964d95c94ebe37b64a7e384cf1  masters/v33.0/src/people/take-p55cheryl-sleep.glb
