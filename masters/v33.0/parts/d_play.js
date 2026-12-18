@@ -115,7 +115,7 @@
       onVision,
       plan: { FL9, FL12, LOB, COR, BAYS, CAR, RIN, LB, DESK, BR, ST, STATION, SPOT, FILMPLACE, WORLD, ZSHARE },
       /* (the body probes' handle: feetscan, jointscan, clipscan, headturn read the cast and every person by it) */
-      dbg: { cast, people, clocks: {}, fn: { rest, take, pose, hold, put, gaze, look: lookAt0, lookNow, doze: dozeF }, THREE, rooms: ROOMS, seat: SEAT55,
+      dbg: { cast, people, clocks: {}, fn: { rest, take, pose, hold, put, gaze, look: lookAt0, lookNow, doze: dozeF }, THREE, rooms: ROOMS, seat: SEAT55, beds: () => (BEDS.film ? Object.assign({}, BEDS.film) : null), bedSnd: BED_SND, hold: () => F1.hold || null,
         /* where the lens is and where it looks (a probe's read: the films' framing measured, never guessed) */
         cam: () => { camera.updateMatrixWorld(true); const e = camera.matrixWorld.elements;
           return [e[12], e[13], e[14], -e[8], -e[9], -e[10], camera.fov, camera.aspect].map(v => +v.toFixed(3)); } },

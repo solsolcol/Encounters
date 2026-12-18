@@ -8421,7 +8421,7 @@
        the two keys' solved lenses eased (u the move's own share) */
     function f1Hold(A, B, u, nar) {
       if (!(A && A.hold) && !(B && B.hold)) return;
-      const sA = f1Solve(A, nar), sB = B ? f1Solve(B, nar) : sA, w = B ? u : 0;
+      const sA = f1Solve(A, nar), sB = B ? f1Solve(B, nar) : sA, w = B ? u : 0; F1.hold = [sA.x, sA.y, sA.z, sB.x, sB.y, sB.z, w];
       yaw.position.x += lp(sA.x, sB.x, w); yaw.position.y += lp(sA.y, sB.y, w); yaw.position.z += lp(sA.z, sB.z, w);
       const f = lp(sA.f, sB.f, w); if (f > camera.fov + 1e-3) f1Lens(f);
       yaw.updateMatrixWorld(true);
@@ -9285,7 +9285,7 @@
       onVision,
       plan: { FL9, FL12, LOB, COR, BAYS, CAR, RIN, LB, DESK, BR, ST, STATION, SPOT, FILMPLACE, WORLD, ZSHARE },
       /* (the body probes' handle: feetscan, jointscan, clipscan, headturn read the cast and every person by it) */
-      dbg: { cast, people, clocks: {}, fn: { rest, take, pose, hold, put, gaze, look: lookAt0, lookNow, doze: dozeF }, THREE, rooms: ROOMS, seat: SEAT55,
+      dbg: { cast, people, clocks: {}, fn: { rest, take, pose, hold, put, gaze, look: lookAt0, lookNow, doze: dozeF }, THREE, rooms: ROOMS, seat: SEAT55, beds: () => (BEDS.film ? Object.assign({}, BEDS.film) : null), bedSnd: BED_SND, hold: () => F1.hold || null,
         /* where the lens is and where it looks (a probe's read: the films' framing measured, never guessed) */
         cam: () => { camera.updateMatrixWorld(true); const e = camera.matrixWorld.elements;
           return [e[12], e[13], e[14], -e[8], -e[9], -e[10], camera.fov, camera.aspect].map(v => +v.toFixed(3)); } },

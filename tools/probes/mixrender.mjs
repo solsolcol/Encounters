@@ -56,6 +56,7 @@ const LIMIT = process.env.LIMIT ? process.env.LIMIT === '1' : !!chMix.limit;
 const LIM = { pre: num(/const MIX_LIM_PRE = ([0-9.]+)/) };
 console.log(`${CH}: the duck under a voice ${DUCK} (${(20 * Math.log10(DUCK)).toFixed(1)} dB), ${LIMIT ? 'a limiter on the master' : 'no limiter'}${Object.keys(GAIN).length ? ', tried: ' + process.env.GAIN : ''}`);
 const pick = process.env.FILM ? new Set(process.env.FILM.split(',')) : null;
+const BEDTRACK = process.env.BEDS ? JSON.parse(readFileSync(process.env.BEDS, 'utf8')) : null;
 const b = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const p = await b.newPage(); await p.setContent('<html><body></body></html>');
 await p.evaluate(() => { window.__bufs = {}; });
@@ -76,7 +77,19 @@ for (const [label, f] of Object.entries(films)) {
       }, { smp, b64 });
     }
   }
-  const r = await p.evaluate(async ({ cues, fades, dur, BG_DUCK, BOOST, WG, LIMIT, PRE }) => {
+  /* (v33.0, CP8.4) BEDS=<file>: what a chapter's own frame sets under a film (e5c5's bedsFilm), as tools/probes/bedtrack.mjs
+     read it from the film's clock: { label: { sample: [[t, gain], ...] } }. Each is looped from the film's start on the
+     background bus (so it takes the duck) with its gain moved from point to point, as the chapter's frame moves it */
+  const bedsIn = BEDTRACK && BEDTRACK[label] ? Object.entries(BEDTRACK[label]).map(([smp, pts]) => ({ smp, pts, rk: rowKind(smp) })) : [];
+  for (const bd of bedsIn) if (!loaded.has(bd.smp)) {
+    loaded.add(bd.smp);
+    let b64 = null; try { b64 = readFileSync(join(DIR, 'assets', 'audio-opus', bd.smp + '.ogg')).toString('base64'); } catch {}
+    if (b64) await p.evaluate(async ({ smp, b64 }) => {
+      const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0)).buffer;
+      window.__bufs[smp] = await new OfflineAudioContext(2, 48000, 48000).decodeAudioData(bytes);
+    }, { smp: bd.smp, b64 });
+  }
+  const r = await p.evaluate(async ({ cues, fades, dur, BG_DUCK, BOOST, WG, LIMIT, PRE, beds }) => {
     const SR = 48000, N = Math.ceil((dur + 1) * SR);
     const lenOf = q => (window.__bufs[q.smp] ? window.__bufs[q.smp].duration : 0);
     /* the duck: the voices' spans, merged; 0.40 within 120 ms of the first, back to 1 over 450 ms after the last */
@@ -130,6 +143,14 @@ for (const [label, f] of Object.entries(films)) {
         const fd = fades.filter(x => x.kind === q.kind && x.t0 >= q.at - 1e-6).sort((x, y) => x.t0 - y.t0)[0];
         if (fd) { g.gain.setValueAtTime(q.vol, fd.t0); g.gain.linearRampToValueAtTime(0.0001, fd.t0 + Math.max(0.05, fd.t1 - fd.t0)); }
         s.connect(g); g.connect(toVoice ? voiceIn(q.bus) : bg); s.start(Math.max(0, q.at));   // (a cue before the film's start sounds at once)
+      }
+      if (which !== 'voice') for (const bd of beds) {
+        const buf = window.__bufs[bd.smp]; if (!buf || !bd.pts.length) continue;
+        if (which === 'music' && !(bd.rk === 'music' || bd.rk === 'mbed' || bd.rk === 'stem')) continue;
+        const s = ctx.createBufferSource(); s.buffer = buf; s.loop = true; const g = ctx.createGain();
+        g.gain.setValueAtTime(bd.pts[0][1], 0);
+        for (const [t, v] of bd.pts) g.gain.linearRampToValueAtTime(Math.max(0, v), Math.max(0, t));
+        s.connect(g); g.connect(bg); s.start(0);
       }
       return ctx.startRendering();
     }
@@ -204,7 +225,7 @@ for (const [label, f] of Object.entries(films)) {
     const ld = lines.map(x => x.d);
     return { lines, lineMin: ld.length ? Math.min(...ld) : NaN, lineMed: pct(ld, 0.5), quietMed: pct(quiet, 0.5), quietP90: pct(quiet, 0.9), sbMed: pct(sbs, 0.5), sbP10: pct(sbs, 0.1), under10: sb.length ? low.length / sb.length : 0,
              lowAt: low.slice(0, 12), peak: 20 * Math.log10(pk + 1e-12), over, overAt, speaking: sb.length, fxs };
-  }, { cues, fades: f.fades || [], dur: f.dur, BG_DUCK: DUCK, BOOST, WG, LIMIT, PRE: LIM.pre });
+  }, { cues, fades: f.fades || [], dur: f.dur, BG_DUCK: DUCK, BOOST, WG, LIMIT, PRE: LIM.pre, beds: bedsIn });
   const f1 = x => (Number.isFinite(x) ? x.toFixed(1) : ' -- ').padStart(6);
   const lowL = r.lines.filter(x => x.d < 10);
   const why = lowL.map(x => `      ${x.kind} at ${x.at} s, ${x.v.toFixed(1)} dBFS over ${x.b.toFixed(1)}: ${x.under.map(u => u.kind + ' ' + u.db).join(', ')}`);

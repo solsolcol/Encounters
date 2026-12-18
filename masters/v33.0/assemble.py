@@ -100,6 +100,9 @@ EDITS = [
      "      yaw.position.copy(_f1Sv.p); yaw.rotation.y = _f1Sv.ry; pitch.rotation.x = _f1Sv.rx; camera.rotation.z = _f1Sv.rz; f1Lens(_f1Sv.f);\n      yaw.updateMatrixWorld(true);\n      return out;"),
     ("      const f = lp(sA.f, sB.f, w); if (f > camera.fov + 1e-3) f1Lens(f);\n      camera.updateMatrixWorld(true);\n    }",
      "      const f = lp(sA.f, sB.f, w); if (f > camera.fov + 1e-3) f1Lens(f);\n      yaw.updateMatrixWorld(true);\n    }"),
+    # (M7) the two keys' solved offsets and the share between them, kept where a probe can read them (stage.dbg.hold)
+    ("      const sA = f1Solve(A, nar), sB = B ? f1Solve(B, nar) : sA, w = B ? u : 0;",
+     "      const sA = f1Solve(A, nar), sB = B ? f1Solve(B, nar) : sA, w = B ? u : 0; F1.hold = [sA.x, sA.y, sA.z, sB.x, sB.y, sB.z, w];"),
 ]
 
 # (15 Dec 2026, CP5.5) A COPIED LINE CALLS A HELPER BY ITS NAME: where both chapters define that name with OTHER INPUTS, the

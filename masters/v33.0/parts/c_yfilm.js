@@ -568,7 +568,10 @@
                   held(w0 - 0.01, 'held', BDOOR, { fp: 26, fd: 20, back: 0.05 }),
                   ...walkKeys('cross', IN, w0, w1, MID, { fp: 58, fd: 48 }),
                   held(w1 + 0.5, 'held', NEAR, { back: 0.3 }),
-                  held(o0 - 0.01, 'held', NEAR, { back: 0.3 }),
+                  /* (M7, the pace measure: the hold's 0.3 m pull dropped in a hundredth of a second as his walk back began, and his
+                     look whipped from the glass to her at the door in the same instant: both eased over 0.9 s before he walks) */
+                  held(o0 - 0.9, 'held', NEAR, { back: 0.3 }),
+                  keyAt(o0 - 0.01, 'held', NEAR, herHead(), { fp: 60, fd: 50 }),
                   ...walkKeys('toHer', OUTB, o0, o1, herHead(), { fp: 60, fd: 50 }),
                   keyAt(o1 + 0.3, 'her', BDOOR, herHead(), { fp: 58, fd: 48 }),
                   keyAt(T.lobby - 0.01, 'her', BDOOR, herHead(), { fp: 58, fd: 48 }));
