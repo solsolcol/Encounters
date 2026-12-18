@@ -34,8 +34,6 @@ await sleep(8000); await shot('open-c');
 await toPlay(p, 900000);
 await p.waitForFunction(() => { try { return window.__enc.stage.ready() && window.__enc.stage.info().applied; } catch { return false; } }, null, { timeout: 600000, polling: 300 });
 log('play', JSON.stringify(await info()));
-await card('night');
-await sleep(1500); await shot('room');
 /* a real press at a point: a tap on a phone, a click on a desktop */
 const at = async (x, y) => { if (PHONE) await p.touchscreen.tap(x, y); else await p.mouse.click(x, y); };
 const box = (sel) => p.evaluate((sel) => { const el = document.querySelector(sel), r = el && el.getBoundingClientRect(); return r && r.width > 0 ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; }, sel);
@@ -70,6 +68,8 @@ const glimpse = async (id, name) => {
 };
 const press = async (id, t = 300000) => { await p.waitForFunction((id) => { const h = window.__enc.stage.hotspots.find(h => h.id === id); return h && h.enabled(); }, id, { timeout: t, polling: 300 });
   const ok = await p.evaluate((id) => window.__enc.stage.hotspots.find(h => h.id === id).onInteract(), id); log('pressed', id, ok, JSON.stringify(await info())); };
+await card('night');
+await sleep(1500); await shot('room');
 await press('rack');
 if (G) await glimpse('g1', 'glimpse1');
 await press('curtains'); await sleep(2500); await shot('curtains');
