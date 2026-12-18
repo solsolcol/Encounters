@@ -94,3 +94,18 @@ pixels a point, opened full size):
   pictures through C's own lens decide; if her hands show, the shot is framed from behind her or above her bowed head
   (R17), or another of Meshy's takes is bought (13 credits).
 
+
+**HER PAINT MENDED** (18 Dec 2026; the face gate's mends 1 and 2, the ears' specks of 3): a new way to mend a person's
+paint where a picture shows the mark, kept for every later person: tools/probes/uvpass.mjs photographs the head as the
+face gate frames it, once painted and twice as the sheet's coordinates (16 bits each); tools/paintmend.py takes a box drawn
+round a mark in a painted picture, finds those very texels on the sheet (each piece of the sheet under a box on its own),
+and mends only the ones darker (or paler) than the paint round them, from that paint, with its grain laid back from just
+beside; tools/sheetio.mjs takes the sheet out and puts it back, every other byte the same. The boxes and their reasons:
+people/mend-cheryl.json (7: the eyelash stroke at the inner corner of her right eye, the smudge at her left eye's inner
+corner, a speck, a streak and specks on her right ear, specks on her left ear's top, and one pale speck the left eye's
+mend left at a seam). Both bodies mended (mended-rigged-p55cheryl.glb, 2,556 texels; mended-body-p55cheryl-40000.glb,
+2,271), and photographed again the same way: both eye corners clean skin with its grain, the ears' specks gone, the hair
+beside them untouched (the pictures, before and after, in the scratchpad's e55/mend-*.png). NOT MENDED, said plainly: the
+thin pale seam in the hair over her left ear and the ragged edge where her hair meets the collar at the back (a fill
+there would smear the hair's strands; both are read in M7's own shots, and framed from where they do not show if they do).
+people.sh lays her takes on the mended bodies.

@@ -15,6 +15,12 @@
 cd "$(dirname "$0")/../../.."
 SRC=masters/v33.0/src/people
 n=p55cheryl; log=$SRC/$n-people.log; : > $log
+# HER PAINT MENDED (the face gate's mends, people/RECORD.md): both bodies' sheets through tools/paintmend.py by the boxes of
+# people/mend-cheryl.json, found on each sheet by tools/probes/uvpass.mjs, put back by tools/sheetio.mjs (mended-*.glb);
+# the bodies below are the mended ones where they are made, else the generator's own
+NEAR=$SRC/body-$n-40000.glb; FULL=$SRC/rigged-$n.glb
+[ -f $SRC/mended-body-$n-40000.glb ] && NEAR=$SRC/mended-body-$n-40000.glb
+[ -f $SRC/mended-rigged-$n.glb ] && FULL=$SRC/mended-rigged-$n.glb
 prep() { # prep <in> <out> <sheet px> <log>
   env NOTHIN=1 TEX=$3 NOMAP=1 CHARTFIX=1 FINS=1 WSMOOTH=0 XSCALE=1000 REPAINT=1 MENDOUT=${MENDOUT:-12} BPY=${BPY:?BPY is Blender\'s Python with xatlas} \
       FACE=${PFACE:-3} HEADK=${PHEADK:-2} HANDK=1.5 PAD=3 node tools/prepmonk.mjs $1 $2 1 >> $4 2>&1
@@ -27,9 +33,9 @@ case ${1:-lab} in
           $SRC/take-$n-asleep.glb:Asleep_Chair $SRC/take-$n-cry.glb:Cry_Seated $SRC/take-$n-tremble.glb:Tremble";;
   cast) T="${CAST:?CAST is the picked takes, as lab's list}";;
 esac
-node tools/mergetakes.mjs merge $SRC/body-$n-40000.glb $SRC/merged-$n.glb $T >> $log 2>&1 || { echo "$n: merge failed (see $log)"; exit 1; }
+node tools/mergetakes.mjs merge $NEAR $SRC/merged-$n.glb $T >> $log 2>&1 || { echo "$n: merge failed (see $log)"; exit 1; }
 if prep $SRC/merged-$n.glb $SRC/out-$n.glb 2048 $log; then rm $SRC/merged-$n.glb; else echo "$n: prep failed (see $log)"; exit 1; fi
-if [ -z "$NEARONLY" ]; then PHEADK=1 prep $SRC/rigged-$n.glb $SRC/out-${n}h.glb 2048 $log || { echo "$n: full prep failed (see $log)"; exit 1; }; fi
+if [ -z "$NEARONLY" ]; then PHEADK=1 prep $FULL $SRC/out-${n}h.glb 2048 $log || { echo "$n: full prep failed (see $log)"; exit 1; }; fi
 mv $SRC/out-$n.glb assets/$n.glb && { [ -n "$NEARONLY" ] || mv $SRC/out-${n}h.glb assets/${n}h.glb; }
 echo "$n -> assets/$n.glb ($(node tools/tricount.mjs --n assets/$n.glb))$( [ -z "$NEARONLY" ] && echo ", assets/${n}h.glb ($(node tools/tricount.mjs --n assets/${n}h.glb))")"
 echo PEOPLE DONE

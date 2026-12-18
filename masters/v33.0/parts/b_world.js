@@ -632,7 +632,7 @@
        their light), its cove's lit face (warm where the hidden strip is, falling off toward the tray), the glow the cove lays
        on the tray (a linear fall-off, bright along its edge), and the seating's rug: a deep red Thai-style weave, its gold
        border, a lozenge medallion and its corners, a little worn where feet go */
-    const mLobCeil = M({ map: wPic(wPaint('#e8e4da', 55026, 60, 0.008), 1.5, 1.5), roughness: 0.95, emissive: 0x1e1b16 });
+    const mLobCeil = M({ map: wPic(wPaint('#e8e4da', 55026, 60, 0.008), 1.5, 1.5), roughness: 0.95, emissive: 0x2a2620 });
     const mCove = B({ map: tex(done(THREE, (() => { const [c, x] = wCanvas(8, 128); const g = x.createLinearGradient(0, 128, 0, 0);
       g.addColorStop(0, '#f6dcb2'); g.addColorStop(0.35, '#c8ae88'); g.addColorStop(1, '#5e5446'); x.fillStyle = g; x.fillRect(0, 0, 8, 128); return c; })(), false)) });
     const coveTex = (() => { const [c, x] = wCanvas(8, 128); const g = x.createLinearGradient(0, 128, 0, 0);
@@ -1604,7 +1604,7 @@
     /* (build 17) a low coffee table before the sofas, dark wood on four short legs, a celadon bowl on it (build 21: between the two
        sofas, which face each other across it) */
     { const tx = LB.x1 - 1.55, tz = LOB.z - 4.15;
-      rbox(mDeskWood, tx, 0.42, tz, 0.7, 0.05, 1.3, 0.012);
+      rbox(mWood, tx, 0.42, tz, 0.7, 0.05, 1.3, 0.012);
       for (const [a, b] of [[-0.3, -0.58], [0.3, -0.58], [-0.3, 0.58], [0.3, 0.58]]) rbox(mDeskWood, tx + a, 0.2, tz + b, 0.05, 0.4, 0.05, 0.008);
       lathe(mCeladon, [[0.0, 0], [0.06, 0], [0.12, 0.05], [0.15, 0.1], [0.14, 0.11], [0.11, 0.06], [0.0, 0.05]], tx, 0.445, tz, 28);
       solidXZ(tx - 0.38, tz - 0.68, tx + 0.38, tz + 0.68, 0.6); }
@@ -1639,9 +1639,9 @@
       vquadX(mCove, LB.x0 + inset, LB.z0 + inset, LB.z1 - 0.01, ys, LB.h, 1, true);
       vquadX(mCove, LB.x1 - inset, LB.z0 + inset, LB.z1 - 0.01, ys, LB.h, -1, true);
       const ty = LB.h - 0.003, tl = LB.z1 - 0.01 - (LB.z0 + inset);
-      pool(LOB.x, ty, LB.z0 + inset + 0.6, LB.x1 - LB.x0 - 2 * inset, 1.2, 0xffd6a8, 0.32, { parent: gL, rx: Math.PI / 2, map: coveTex, look: 'lobby' });
-      pool(LB.x0 + inset + 0.6, ty, (LB.z0 + inset + LB.z1) / 2, tl, 1.2, 0xffd6a8, 0.32, { parent: gL, rx: Math.PI / 2, ry: Math.PI / 2, map: coveTex, look: 'lobby' });
-      pool(LB.x1 - inset - 0.6, ty, (LB.z0 + inset + LB.z1) / 2, tl, 1.2, 0xffd6a8, 0.32, { parent: gL, rx: Math.PI / 2, ry: -Math.PI / 2, map: coveTex, look: 'lobby' });
+      pool(LOB.x, ty, LB.z0 + inset + 1.0, LB.x1 - LB.x0 - 2 * inset, 2.0, 0xffd6a8, 0.46, { parent: gL, rx: Math.PI / 2, map: coveTex, look: 'lobby' });
+      pool(LB.x0 + inset + 1.0, ty, (LB.z0 + inset + LB.z1) / 2, tl, 2.0, 0xffd6a8, 0.46, { parent: gL, rx: Math.PI / 2, ry: Math.PI / 2, map: coveTex, look: 'lobby' });
+      pool(LB.x1 - inset - 1.0, ty, (LB.z0 + inset + LB.z1) / 2, tl, 2.0, 0xffd6a8, 0.46, { parent: gL, rx: Math.PI / 2, ry: -Math.PI / 2, map: coveTex, look: 'lobby' });
       const down = (x, y, z, r, wall) => {
         lathe(mSodiumWarm, [[0.0, -0.002], [r - 0.01, -0.002], [r, 0.0]], x, y - 0.004, z, 20);
         lathe(mBrass, [[r, -0.001], [r + 0.025, -0.001], [r + 0.025, 0.002], [r, 0.002]], x, y - 0.004, z, 20);
@@ -1715,7 +1715,8 @@
     for (const [px, pz] of [[-3, 6], [3, 6], [-3, 10], [3, 10], [0, 8]]) pool(LOB.x + px, GY_DRIVE + 0.006, LOB.z + pz, 3.2, 3.2, 0xffe0b0, 0.2, { parent: gL, look: 'street' });
     /* the railway's deck over the road, on its pillars every 25 m */
     rbox(mConcrete, LOB.x, 11.0, ST.rail, 400, 1.6, 8.5, 0.1);
-    for (let px = -200; px <= 200; px += 25) { rbox(mConcrete, LOB.x + px, 5.2, ST.rail, 1.8, 10.4 - GY_ROAD, 1.8, 0.06); rbox(mConcrete, LOB.x + px, 10.0, ST.rail, 3.0, 0.8, 7.0, 0.05); }
+    const mPier = M({ map: mConcrete.map || null, color: 0x9a948a, roughness: 0.92, emissive: 0x1e1812 });
+    for (let px = -200; px <= 200; px += 25) { rbox(mPier, LOB.x + px, 5.2, ST.rail, 1.8, 10.4 - GY_ROAD, 1.8, 0.06); rbox(mPier, LOB.x + px, 10.0, ST.rail, 3.0, 0.8, 7.0, 0.05); }
     /* (build 17) THE STREET MADE A PLACE, read against the plan's 6.1 from the opening's porch shot (it was a lit box on a dark
        plain with one pillar and the sky): the viaduct's parapets; THE ROAD's median under the piers with its black and white
        kerbs, its lane dashes and edge lines; the far pavement and its kerb; SODIUM LAMPS on both kerbs every 25 m, their arms
@@ -1736,20 +1737,29 @@
        across (every other one mirrored, so each meets the next edge to edge); and either side of the hotel's tower on the
        hotel's own frontage, the same picture from the shops' feet up (its kerb never drawn against the hotel), mirrored */
     function streetBand(key, zf, face, base, footV, spans) {
-      const W = STX.picW, SK = STX.skyK, Hp = STX.picH * (footV - SK) / (1 - SK), pos = [], uv = [], idx = [];
-      const quad4 = (xl, xr, y0, y1, ul, ur, v0, v1) => { const k = pos.length / 3;
-        pos.push(xl, y0, zf, xr, y0, zf, xr, y1, zf, xl, y1, zf); uv.push(ul, v0, ur, v0, ur, v1, ul, v1);
-        idx.push(k, k + 1, k + 2, k, k + 2, k + 3); };
+      const W = STX.picW, SK = STX.skyK, Hp = STX.picH * (footV - SK) / (1 - SK), PQ = { pos: [], uv: [], idx: [] }, KQ = { pos: [], uv: [], idx: [] };
+      const quad4 = (Q, xl, xr, y0, y1, ul, ur, v0, v1) => { const k = Q.pos.length / 3;
+        Q.pos.push(xl, y0, zf, xr, y0, zf, xr, y1, zf, xl, y1, zf); Q.uv.push(ul, v0, ur, v0, ur, v1, ul, v1);
+        Q.idx.push(k, k + 1, k + 2, k, k + 2, k + 3); };
       for (const [cx, mir] of spans) {
         const xl = face < 0 ? cx + W / 2 : cx - W / 2, xr = face < 0 ? cx - W / 2 : cx + W / 2, ul = mir ? 1 : 0, ur = mir ? 0 : 1;
-        quad4(xl, xr, base, base + Hp, ul, ur, footV, SK);
-        quad4(xl, xr, base + Hp, base + Hp + STX.skyM, ul, ur, SK, 0); }
-      const g = new THREE.BufferGeometry(); owned.push(g);
-      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
-      const mat = B({ color: 0xd6d6d6 }); mat.visible = false;
-      const band = new THREE.Mesh(g, mat); band.name = 'the street\'s frontage (' + (face < 0 ? 'the far side' : 'the hotel\'s side') + ')'; band.frustumCulled = false; gL.add(band);
+        quad4(PQ, xl, xr, base, base + Hp, ul, ur, footV, SK);
+        quad4(KQ, xl, xr, base + Hp, base + Hp + STX.skyM, ul, ur, SK, 0); }
+      /* (build 21) the buildings in the street's haze; their painted sky over them clear of it (fogged, the sky stood as a
+         pale wall against the darker dome behind it) */
+      /* (build 22) and that painted sky fading out as it climbs (alpha by its own rows: whole at the roofs, gone at its top),
+         so the dome's own sky takes over with no edge: held whole, its top stood as a dark slab against the dome */
+      const mats2 = [], skyFade = (() => { const [c, x] = wCanvas(4, 256), d = x.createImageData(4, 256);
+        for (let y = 0; y < 256; y++) { const v = 1 - (y + 0.5) / 256, t = Math.min(1, Math.max(0, v / (SK * 0.92))), a = Math.round(255 * t * t * (3 - 2 * t));
+          for (let i = 0; i < 4; i++) { const o = (y * 4 + i) * 4; d.data[o] = d.data[o + 1] = d.data[o + 2] = a; d.data[o + 3] = 255; } }
+        x.putImageData(d, 0, 0); const t = done(THREE, c, false); t.colorSpace = THREE.NoColorSpace; return tex(t); })();
+      for (const [Q, fog, what] of [[PQ, true, 'its buildings'], [KQ, false, 'its painted sky']]) {
+        const g = new THREE.BufferGeometry(); owned.push(g);
+        g.setAttribute('position', new THREE.Float32BufferAttribute(Q.pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(Q.uv, 2)); g.setIndex(Q.idx);
+        const mat = fog ? B({ color: 0xd6d6d6, fog }) : B({ color: 0xd6d6d6, fog, transparent: true, depthWrite: false, alphaMap: skyFade }); mat.visible = false; mats2.push(mat);
+        const band = new THREE.Mesh(g, mat); band.name = 'the street\'s frontage (' + (face < 0 ? 'the far side' : 'the hotel\'s side') + ', ' + what + ')'; band.frustumCulled = false; gL.add(band); }
       if (have(key)) loadImageTexture(key, 'image/webp').then(t => { if (!t || !alive) return; madeTex.push(t); t.colorSpace = THREE.SRGBColorSpace;
-        t.anisotropy = 8; mat.map = t; mat.visible = true; mat.needsUpdate = true; }).catch(() => {});
+        t.anisotropy = 8; for (const mat of mats2) { mat.map = t; mat.visible = true; mat.needsUpdate = true; } }).catch(() => {});
       else waiting.add(key);
     }
     { const W = STX.picW, far = [], near = [];

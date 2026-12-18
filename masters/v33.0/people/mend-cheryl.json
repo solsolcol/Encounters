@@ -1,0 +1,95 @@
+[
+ {
+  "view": "front",
+  "box": [
+   574,
+   778,
+   606,
+   826
+  ],
+  "kind": "dark",
+  "thr": 0.025,
+  "note": "the stroke at the inner corner of her right eye (an eyelash painted onto the skin beside the nose)",
+  "med": 31,
+  "grow": 2,
+  "core": 1.0
+ },
+ {
+  "view": "front",
+  "box": [
+   684,
+   764,
+   726,
+   826
+  ],
+  "kind": "dark",
+  "thr": 0.025,
+  "note": "the smudge at the inner corner of her left eye, beside the nose",
+  "med": 31,
+  "grow": 2,
+  "core": 1.0
+ },
+ {
+  "view": "left",
+  "box": [
+   482,
+   737,
+   494,
+   750
+  ],
+  "kind": "dark",
+  "thr": 0.08,
+  "note": "a dark speck in her right ear's upper bowl"
+ },
+ {
+  "view": "left",
+  "box": [
+   459,
+   769,
+   476,
+   793
+  ],
+  "kind": "dark",
+  "thr": 0.08,
+  "note": "a dark streak in her right ear"
+ },
+ {
+  "view": "left",
+  "box": [
+   428,
+   704,
+   452,
+   726
+  ],
+  "kind": "dark",
+  "thr": 0.08,
+  "note": "dark specks at the top of her right ear"
+ },
+ {
+  "view": "front",
+  "box": [
+   1072,
+   690,
+   1100,
+   714
+  ],
+  "kind": "dark",
+  "thr": 0.08,
+  "note": "dark specks at the top of her left ear"
+ },
+ {
+  "view": "front",
+  "box": [
+   685,
+   766,
+   698,
+   779
+  ],
+  "kind": "pale",
+  "thr": 0.03,
+  "med": 15,
+  "grow": 1,
+  "core": 1.0,
+  "note": "a pale speck the left eye corner's mend left where two pieces of the sheet meet (after the mends above)"
+ }
+]

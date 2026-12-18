@@ -79,14 +79,14 @@
      sky a dark warm brown overhead as the rooms' view of the same city has it (the navy was another city's), and its haze the
      colour of the glow at the horizon, so the long road and the viaduct fade into it, never stopping on an edge */
   const STREET = sky({
-    stops: [[0.00, '#2c2630'], [0.44, '#3c3240'], [0.50, '#584852'], [0.53, '#52434c'], [0.60, '#3e3440'], [0.75, '#2c2530'], [1.00, '#1a161e']],
-    bg: 0x1a161e, fog: [0x544650, 0.0125],
+    stops: [[0.00, '#2c2624'], [0.44, '#3c322e'], [0.50, '#5c4a44'], [0.53, '#54443e'], [0.60, '#3e3430'], [0.75, '#2e2624'], [1.00, '#1a1616']],
+    bg: 0x1a1616, fog: [0x5a4842, 0.0125],
     hemi: [0xe8c8a4, 0x2e2a28, 0.52], key: [0xffb87a, 0.44, 0.6, 2.6, 2.2], fill: [0x6a78a8, 0.24],
     vmHemi: [0xe8c8a4, 0x2e2a28, 0.52], vmKey: [0xffb87a, 0.4] });
   /* THE TAXI'S BACK SEAT (the opening's first shots): dark, the city's lights streaming over the window, her phone's glow */
   const TAXI = sky({
-    stops: [[0.00, '#2c2630'], [0.50, '#3c3240'], [1.00, '#1a161e']],
-    bg: 0x0c0c12, fog: [0x544650, 0.0125],
+    stops: [[0.00, '#2c2624'], [0.50, '#3c322e'], [1.00, '#1a1616']],
+    bg: 0x0c0c12, fog: [0x5a4842, 0.0125],
     hemi: [0xb8b0c8, 0x1a1818, 0.3], key: [0xffb87a, 0.22, -1.6, 1.4, 0.4], fill: [0x5a6a98, 0.14],
     vmHemi: [0xb8b0c8, 0x1a1818, 0.3], vmKey: [0xffb87a, 0.2] });
   /* SEVEN IN THE MORNING (ending D's breakfast room): grey turning to day through tall windows */
