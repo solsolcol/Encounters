@@ -442,6 +442,10 @@
       breathFirst: 'Hold while it bangs. Let go when it stops.',
       breathHold: 'Hold while it bangs.',
       breathGo: 'Let go.',
+      /* (M6, read cold from the exchange's picture: the engine's own line under the breath, "Hold anywhere to open. Lift to
+         close.", names an opening and a closing this night never speaks of: where the hold goes, said plainly) */
+      breathWhere: 'Hold a finger anywhere on the screen.',
+      breathWhereKey: 'Hold the mouse button, E or Space.',
       changeRoom: 'CHANGE THE ROOM',
       /* (the decision's thing to press, her mirror, if he steps back from the question: mine) */
       hotAsk: 'Decide'
@@ -9540,7 +9544,8 @@
     for (const i of [1, 2, 3, 4, 6, 7]) {
       const at = T['a' + i]; if (!Number.isFinite(at)) continue;
       const o = { kind: 'breath', breaths: [{ enough: 5, edge: 5.7, lead: 0.25, told: true }], idle: 16, gain: 0, cost: EXCH.held, costStat: 'sanity',
-                  openWord: i === 1 ? D.breathFirst : D.breathHold, closeWord: D.breathGo, restWord: '', at: { sx: 0.5, sy: 0.82 }, low: true };
+                  openWord: i === 1 ? D.breathFirst : D.breathHold, closeWord: D.breathGo, restWord: '', at: { sx: 0.5, sy: 0.82 }, low: true,
+                  whereWord: fine ? D.breathWhereKey : D.breathWhere };
       o.onLevel = (lv, held, bi, st) => {
         const b = o.breaths[0], kE = b.enough / b.edge;
         /* (M8) his breath taken as he first holds it */
