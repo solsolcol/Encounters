@@ -24,9 +24,14 @@ import { DIR } from '../../testlib.mjs';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const CH = process.env.CH || 'e5c3';
-const tmp = mkdtempSync(join(tmpdir(), 'mixr_')), cuesFile = join(tmp, 'cues.json');
-try { execFileSync('node', [join(DIR, 'tools', 'probes', 'voicescan.mjs')], { env: { ...process.env, CH, OUT: cuesFile }, stdio: 'ignore' }); }
-catch { /* (an overlap exits 1: the list is written all the same) */ }
+/* (v33.0, CP8.4) CUES=<file>: a cue list written by hand in voicescan's shape ({ label: { cues: [{ at, kind, vol }], fades: [], dur } }),
+   for what voicescan cannot list: a chapter's beds that its own frame sets under a film (e5c5's exchange: bedsFilm), and a line
+   a film plays without a caption (e5c5's Thevada, the stage's tv) */
+const tmp = mkdtempSync(join(tmpdir(), 'mixr_')), cuesFile = process.env.CUES || join(tmp, 'cues.json');
+if (!process.env.CUES) {
+  try { execFileSync('node', [join(DIR, 'tools', 'probes', 'voicescan.mjs')], { env: { ...process.env, CH, OUT: cuesFile }, stdio: 'ignore' }); }
+  catch { /* (an overlap exits 1: the list is written all the same) */ }
+}
 const films = JSON.parse(readFileSync(cuesFile, 'utf8'));
 const mainJs = readFileSync(join(DIR, 'src', 'main.js'), 'utf8');
 const rowOf = k => { const m = mainJs.match(new RegExp('\\b' + k + ":\\s*\\['([a-zA-Z0-9_]+)',\\s*([0-9.]+)\\]")); return m ? [m[1], +m[2]] : [k, 1]; };

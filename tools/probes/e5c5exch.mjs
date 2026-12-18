@@ -55,6 +55,10 @@ await p.waitForFunction(() => window.__enc.getState() === 'decide', null, { time
 await sleep(1500); log('at the question, ledger', LEDGER || '(none)');
 const bt = await p.evaluate((i) => { const B = [...document.querySelectorAll('#choices button.choice')], r = B[i] && B[i].getBoundingClientRect(); return r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; }, 'ABCD'.indexOf(K));
 await tapAt(bt.x, bt.y); log('answered', K);
+/* (CP8.2) THE THEVADA'S VOICE: every take the exchange asks the stage to say (S.tv), with the film's clock as it asks, read
+   whether the page is muted or not (a muted page plays nothing, and its voice log would stay empty) */
+await p.evaluate(() => { const S = window.__enc.stage; if (!S || !S.tv || S.__tvWrapped) return; const f = S.tv; window.__tvlog = [];
+  S.tv = (n, v) => { const X = S.films && S.films.ex, t = X && Number.isFinite(X.lastT) ? +X.lastT.toFixed(2) : null; window.__tvlog.push([n, t, v]); return f(n, v); }; S.__tvWrapped = true; });
 await p.waitForFunction(() => window.__enc.getState() === 'cine', null, { timeout: 120000, polling: 200 });
 if (VIRT) { await p.evaluate((STEP) => {
     const realNow = performance.now.bind(performance), realRaf = window.requestAnimationFrame.bind(window);
@@ -146,6 +150,7 @@ await p.waitForFunction(() => window.__enc.getState() !== 'cine', null, { timeou
 await sleep(2000); await shot('card');
 log('end', await p.evaluate(() => window.__enc.getState()));
 console.log('RECORD', JSON.stringify(fin.rec));
+console.log('THEVADA', JSON.stringify(await p.evaluate(() => window.__tvlog || null)));
 console.log('ERRORS', errs.length); for (const e of errs.slice(0, 30)) console.log(' ', e);
 await b.close();
 process.exit(errs.length ? 1 : 0);

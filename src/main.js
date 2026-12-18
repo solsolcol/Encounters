@@ -20365,7 +20365,11 @@ function showEpisodeCard(n) {
   const nextN = n < EPISODE_COUNT ? n + 1 : null;
   const nextBuilt = !!nextN && episodeKeys(nextN).length > 0;
   const epName = nextN ? T(`ep${nextN}.label`, '') + ' · ' + T(`ep${nextN}.title`, '') : '';
-  $('epNext').textContent = !nextN ? T('episode.allDone')
+  /* v33.0 (the finale's plan, §3 and its default 9): AN EPISODE MAY CLOSE A SEASON, its card's foot then the sheet's own words
+     for it (`ep<N>.after`: episode 5's "End of Season 1. Thank you for playing.") in place of what comes next; tested by
+     presence, so an episode with no such row (1 to 4) is drawn exactly as before, and an empty one says nothing */
+  const after = TEXT[`ep${n}.after`];
+  $('epNext').textContent = after !== undefined ? after : !nextN ? T('episode.allDone')
     : (nextBuilt ? T('episode.next') : T('episode.nextUnwritten')).replace('{episode}', epName);
   const btn = $('epBtn');
   btn.textContent = nextBuilt ? T('episode.continue') : T('episode.toTitle');
