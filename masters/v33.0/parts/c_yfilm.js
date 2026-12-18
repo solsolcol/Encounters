@@ -686,7 +686,8 @@
                 /* (M7, the endings' pictures: her take keeps her head turned away down the corridor, so as he came out to her
                    she stood in profile, looking past him: she looks to him as he steps out, eased over 0.9 s) */
                 const oA = T.out + 0.6 + walkSecs(HOUT, 1.3), lk = smo(c01((t - oA + 1.4) / 0.9));
-                if (lk > 0) lookNow(cast.cheryl, 'lens', lk, 0.75, 0.03); }
+                /* (her take turns her head well to her right: a neck's 0.75 left her three-quarters away, build 60) */
+                if (lk > 0) lookNow(cast.cheryl, 'lens', lk, 1.1, 0.03); }
               else { const C4 = [[FL9.x - 0.1, dz4 - 0.6], [FL9.x - 0.1, dz6 + 1.0]], c0 = T.out + 1.0;
                 walkP(cast.cheryl, C4, c0, c0 + walkSecs(C4, 1.4), t, toward({ x: FL9.x - 0.1, z: dz6 + 1.0 }, { x: CORR[0], z: CORR[2] }), Math.PI); }
             } else hideF(cast.cheryl);

@@ -52,6 +52,13 @@ for (const K of ENDS) {
     await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
     const f = `${OUT}/${K}${PHONE ? 'p' : 'd'}-${String(++n).padStart(2, '0')}-${name.replace(/[^a-z0-9+.-]/gi, '_')}.png`;
     await p.screenshot({ path: f, timeout: 300000 }); log('shot', name, 'at', st.t.toFixed(2), st.shot, f.split('/').pop());
+    /* (HEAD=1: where Cheryl's head really is against where she stands, in her own facing's terms, and the lens: a close shot's
+       aim measured, never guessed from a height) */
+    if (process.env.HEAD) log('head', name, JSON.stringify(await p.evaluate(() => { const S = window.__enc.stage, P = S.dbg.cast.cheryl;
+      if (!P || !P.ready || !P.head || !P.group.visible) return null; P.group.updateWorldMatrix(true, true);
+      const v = new S.dbg.THREE.Vector3(); P.head.getWorldPosition(v); const g = P.group.position, ry = P.group.rotation.y, dx = v.x - g.x, dz = v.z - g.z;
+      return { g: [g.x, g.y, g.z].map(q => +q.toFixed(3)), ry: +ry.toFixed(3), head: [v.x, v.y, v.z].map(q => +q.toFixed(3)),
+               fwd: +(dx * Math.sin(ry) + dz * Math.cos(ry)).toFixed(3), side: +(dx * Math.cos(ry) - dz * Math.sin(ry)).toFixed(3), up: +(v.y - g.y).toFixed(3), cam: S.dbg.cam() }; })));
     await p.evaluate(() => window.__enc.cine.resume());
   }
   await ctx.close();
