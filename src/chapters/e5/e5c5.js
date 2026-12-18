@@ -9600,7 +9600,11 @@
     }
     /* DON'T MOVE AT THE FIFTH (C: she breaks it, the catch at once, and the second always comes). (2.5 s to put a finger
        down: the second comes with no warning after the first, and 1.8 was a scramble) */
-    const dmOpts = (secs) => ({ kind: 'hold', ring: true, secs, grace: 2.5, drift: fine ? 6 : 8, lookTol: 0.06, prompt: fine ? D.stillKey : D.stillTouch, label: D.stillWord, low: true });
+    /* (M9, the plan's 17.6: DON'T MOVE read against a real thumb. 8 CSS pixels on a phone is 1.3 mm of glass, and a thumb resting
+       on a screen for eight seconds moves its touch's middle by 1 to 2 mm as its contact flattens and lifts, with no flinch in
+       it: 14 (2.3 mm) lets a still thumb through, and the startle the probe makes, 26 (4.3 mm), still fails; a mouse held
+       still keeps 6) */
+    const dmOpts = (secs) => ({ kind: 'hold', ring: true, secs, grace: 2.5, drift: fine ? 6 : 14, lookTol: 0.06, prompt: fine ? D.stillKey : D.stillTouch, label: D.stillWord, low: true });
     step(T.dm, () => { if (K && K.pulse) K.pulse({ bpm: 118, erratic: 0.25, secs: 1.2, sound: 'u55heart', vol: 0.6 }); if (K && K.chill) K.chill(0.4, { secs: 1.5, cine: true }); EX.pc = [0.44, 0.6]; });
     /* (M8) the glass under the pressure as the shape presses out of it */
     step(T.dm + 0.6, () => snd('u55bulge', 0.8, -0.2));

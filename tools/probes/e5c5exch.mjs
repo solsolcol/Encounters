@@ -49,6 +49,9 @@ await tapEl('startBtn'); await toPlay(p, 1500000); await frames(6);
 await p.evaluate(() => window.__enc.saveCheckpoint && window.__enc.saveCheckpoint());
 const base = (await p.evaluate(() => window.__enc.loadCheckpoint())) || {};
 const save = JSON.parse(JSON.stringify(base)); save.ch = 'e5c5'; save.phase = 'ask:' + LEDGER;
+/* (SANITY=<n>: the save at the question carries that much sanity, so a night already worn down can reach the black-out,
+   the plan's 17.6) */
+if (process.env.SANITY && save.stats) save.stats.sanity = +process.env.SANITY;
 await p.addInitScript((s) => { try { if (!sessionStorage.getItem('exSave')) { sessionStorage.setItem('exSave', '1'); localStorage.setItem('mz.encounters.checkpoint', s); } } catch {} }, JSON.stringify(save));
 await boot(); await tapEl('startBtn');
 await p.waitForFunction(() => window.__enc.getState() === 'decide', null, { timeout: 1500000, polling: 300 });
