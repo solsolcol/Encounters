@@ -991,7 +991,11 @@
       }
       /* the number, the peephole, the lever on the corridor side; the lever inside too */
       const pz = z + w / 2, px = x + fx - side * 0.002;
-      if (no) { const pm = plateMat(no); if (side > 0) quadUV(pm, [px, 1.53, pz + 0.08], [px, 1.53, pz - 0.08], [px, 1.61, pz - 0.08], [px, 1.61, pz + 0.08]);
+      /* (M9, the opening's close look at his lock, 18 Dec 2026: the number and the reader's mark were wound to face INTO the
+         leaf, so neither was ever drawn from the corridor: no door in the hotel showed its number. A quad here is seen from
+         the side its corners run anticlockwise; from the corridor of a door with `side` 1 (its face toward -x) +z is on
+         the right, so its first corner is the low one at -z) */
+      if (no) { const pm = plateMat(no); if (side < 0) quadUV(pm, [px, 1.53, pz + 0.08], [px, 1.53, pz - 0.08], [px, 1.61, pz - 0.08], [px, 1.61, pz + 0.08]);
                  else quadUV(pm, [px, 1.53, pz - 0.08], [px, 1.53, pz + 0.08], [px, 1.61, pz + 0.08], [px, 1.61, pz - 0.08]); }
       /* (R50, Chad, 12 Dec 2026: "Why is the doorhole mounted like that for every room? It does not make sense": it was a brass
          cylinder standing UP out of the face, its round end to the ceiling, a peg. A real door viewer goes THROUGH the door:
@@ -1010,7 +1014,7 @@
         rbox(mReader, fz - side * (L.pt + 0.0006), L.gy, cz, 0.0012, L.gh, L.gw, 0.0005);
         /* (its mark on the glass, 0.8 mm off it, read the right way round from the corridor) */
         { const mx = fz - side * (L.pt + 0.0020), hh = L.gh * 0.36, hw = L.gw * 0.33;
-          if (side > 0) quadUV(mReaderMark, [mx, L.gy - hh, cz + hw], [mx, L.gy - hh, cz - hw], [mx, L.gy + hh, cz - hw], [mx, L.gy + hh, cz + hw]);
+          if (side < 0) quadUV(mReaderMark, [mx, L.gy - hh, cz + hw], [mx, L.gy - hh, cz - hw], [mx, L.gy + hh, cz - hw], [mx, L.gy + hh, cz + hw]);
           else quadUV(mReaderMark, [mx, L.gy - hh, cz - hw], [mx, L.gy - hh, cz + hw], [mx, L.gy + hh, cz + hw], [mx, L.gy + hh, cz - hw]); }
         rbox(led || mLedIdle, fz - side * (L.pt + 0.0008), L.ly, cz, 0.0016, 0.008, 0.008, 0.0007); }
     }
