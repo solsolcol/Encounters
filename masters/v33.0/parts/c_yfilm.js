@@ -270,7 +270,9 @@
         keyAt(T.hall, 'hall', fH, aH, { cut: true, fp: 66, fd: 56 }),
         keyAt(T.doors - 0.01, 'hall', fH, aH, { fp: 64, fd: 54 }),
         keyAt(T.doors, 'doors', fD, aD, { cut: true, fp: 62, fd: 52 }),
-        keyAt(d1, 'doors', fD, aD, { fp: 62, fd: 52 }),
+        /* (filmpace LENS=1: his walk to his door ends 0.09 s before the cut into his room, and his look went from ahead of the
+           walk to his door in that time, 263 degrees a second: it turns to the door over the walk's last 1.4 s) */
+        keyAt(Math.min(d1, T.mine - 0.01) - 1.4, 'doors', fD, aD, { fp: 62, fd: 52 }),
         keyAt(T.mine - 0.01, 'doors', fD, [FL9.x + COR.x1 + 0.2, 1.3, dz], { fp: 62, fd: 52 }),
         keyAt(T.mine, 'mine', [FL9.x + 0.3, EYE, dz], [FL9.x + 4.0, 1.3, dz], { cut: true, fp: 66, fd: 56 }),
         keyAt(T.end, 'mine', [WORLD_AT.spawn.x, EYE, WORLD_AT.spawn.z], [R9.X(RIN.D), 1.2, WORLD_AT.spawn.z], { fp: 72, fd: 72 })
