@@ -1434,10 +1434,13 @@
        and sampled by that glass's draw at once, so a second mirror drawn later in a frame may draw over it (a phone pays
        for one picture, never four) */
     const MIR = { busy: false, n: 0, list: [], warmed: false, sz: new THREE.Vector2(),
-                  rt: tex(new THREE.WebGLRenderTarget(256, 256, { samples: LOW ? 0 : 2, type: THREE.HalfFloatType })) };
+                  rt: tex(new THREE.WebGLRenderTarget(256, 256, { samples: 4, type: THREE.HalfFloatType })) };
     function mirrorLive(glass) {
       const rt = MIR.rt;
-      const K = LOW ? 0.45 : 0.62;                                    // (the picture at this share of the screen's own pixels)
+      /* (the picture at this share of the screen's own pixels, its edges smoothed by four samples: a phone's was 0.45 with
+         none, and its glass showed every edge of the room in steps (CP5.1's pictures, 18 Dec 2026); a phone is held to the
+         desktop's standard, v26.1) */
+      const K = 0.62;
       const tm = new THREE.Matrix4(), cam = new THREE.PerspectiveCamera(), pl = new THREE.Plane(), nrm = new THREE.Vector3(), at = new THREE.Vector3(),
             eye = new THREE.Vector3(), rot = new THREE.Matrix4(), look = new THREE.Vector3(), view = new THREE.Vector3(), tgt = new THREE.Vector3(),
             clip = new THREE.Vector4(), q = new THREE.Vector4();
