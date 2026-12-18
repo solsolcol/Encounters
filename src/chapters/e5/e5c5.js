@@ -4932,6 +4932,7 @@
     const winMap = flipped(wWindows(55332));
     const mWinDark = M({ map: winMap, roughness: 0.3, metalness: 0.1, emissive: 0x050608 }), mWinLit = B({ map: winMap });
     const mGrille = M({ map: flipped(wGrilles()), alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.6 });
+    const mBracket = M({ color: 0x9c9a94, roughness: 0.7, emissive: 0x0c0c0c });
     const mACBody = M({ color: 0xd0cec6, roughness: 0.7, emissive: 0x0a0a0a }), mACFront = M({ map: flipped(wACFront(55333)), roughness: 0.7, emissive: 0x0a0a0a });
     const rollMap = wPic(wRoller(55334), 2.0, 1.2);
     const mRollGrey = M({ map: rollMap, color: 0xb0b2b0, roughness: 0.55, metalness: 0.1, emissive: 0x0a0a0a }), mRollGold = M({ map: rollMap, color: 0xc8a056, roughness: 0.45, metalness: 0.15, emissive: 0x140e04 });
@@ -5061,7 +5062,7 @@
         for (let q = 0; q < nAC && kind !== 'balc'; q++) { const ax = q === 0 ? (R() < 0.5 ? a0 + 0.55 : a1 - 0.55) : cx + (R() - 0.5) * 0.6, ay = q === 0 ? y0 + 0.42 : y0 + 2.72;
           rbox(mACBody, ax, ay, Z(0.2), 0.78, 0.52, 0.28, 0.02);
           fq(mACFront, ax - 0.37, ax + 0.37, ay - 0.24, ay + 0.24, Z(0.341), f);
-          for (const bx of [ax - 0.3, ax + 0.3]) { bar(mSteelDark, [bx, ay - 0.27, Z(0.0)], [bx, ay - 0.27, Z(0.36)], 0.012, 4); if (q > 0) bar(mSteelDark, [bx, ay - 0.27, Z(0.34)], [bx, ay - 0.6, Z(0.0)], 0.01, 4); }
+          for (const bx of [ax - 0.3, ax + 0.3]) { bar(mBracket, [bx, ay - 0.27, Z(0.0)], [bx, ay - 0.27, Z(0.36)], 0.012, 4); if (q > 0) bar(mBracket, [bx, ay - 0.27, Z(0.34)], [bx, ay - 0.6, Z(0.0)], 0.01, 4); }
           fq(mStreak, ax - 0.12, ax + 0.12, ay - 1.6, ay - 0.27, Z(0.011), f);
           const px = ax + 0.36; bar(mACBody, [px, ay + 0.12, Z(0.2)], [px, ay + 0.12, Z(0.03)], 0.016, 6); bar(mACBody, [px, ay + 0.12, Z(0.03)], [px, ay + 1.0 + R() * 0.8, Z(0.03)], 0.016, 6); }
       }
@@ -5127,7 +5128,7 @@
         { const ay = GY_DRIVE + SH.gf + 0.6, xf = X - sx * 0.341, za = ST.porch + 5.2 - 0.37, zb = ST.porch + 5.2 + 0.37;
           if (sx > 0) quadPart(mACFront, [xf, ay - 0.24, za], [xf, ay - 0.24, zb], [xf, ay + 0.24, zb], [xf, ay + 0.24, za], [0, 0, 1, 1]);
           else quadPart(mACFront, [xf, ay - 0.24, zb], [xf, ay - 0.24, za], [xf, ay + 0.24, za], [xf, ay + 0.24, zb], [0, 0, 1, 1]);
-          for (const bz of [za + 0.07, zb - 0.07]) { bar(mSteelDark, [X, ay - 0.27, bz], [X - sx * 0.36, ay - 0.27, bz], 0.012, 4); bar(mSteelDark, [X - sx * 0.34, ay - 0.27, bz], [X, ay - 0.6, bz], 0.01, 4); } }
+          for (const bz of [za + 0.07, zb - 0.07]) { bar(mBracket, [X, ay - 0.27, bz], [X - sx * 0.36, ay - 0.27, bz], 0.012, 4); bar(mBracket, [X - sx * 0.34, ay - 0.27, bz], [X, ay - 0.6, bz], 0.01, 4); } }
         for (let q = 0; q < 3; q++) { const za = ST.porch + 0.6 + q * 2.0, zb = za + 1.4;
           if (sx > 0) quadPart(mStreak, [X, y0 + 2, za], [X, y0 + 2, zb], [X, y1 - 0.1, zb], [X, y1 - 0.1, za], [0, 0, 1, 1]);
           else quadPart(mStreak, [X, y0 + 2, zb], [X, y0 + 2, za], [X, y1 - 0.1, za], [X, y1 - 0.1, zb], [0, 0, 1, 1]); } } }
