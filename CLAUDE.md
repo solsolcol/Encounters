@@ -406,6 +406,18 @@ the list that fits it, with its version.
   toward its own place raised by what the forearm needs) until each hand rests ON the leg, 8 mm clear, read once a person
   on the posed skin (c_yfilm.js seatLift, seatLiftOf, seatLiftOff); the hand, the wrist and the fingers stay exactly as
   Meshy's take made them. Every other chapter as the rule says.
+- AN ANIMATION LIBRARY IS KEPT, AND READ BEFORE ANY MOTION IS MADE ("Why keep wasting credits generating new animations when
+  you could have just reused old ones"; "You were supposed to maintain an internal animations library so you can easily
+  reuse things", 20 Dec 2026, R16 and R17 of docs/V33.0-E5C5-PLAN.md, after the finale's Cheryl was given seated takes
+  written for her by text-to-motion that reclined her like a sit-up, while the game already held proper seated takes):
+  docs/ANIMATION-LIBRARY.md, written from the shipped files by `python3 -I tools/animlib.py` (every take of every rigged
+  body: its rig, length and chapters; `--find <regex>` searches it), with what each was measured and judged to do
+  (docs/animlib-notes.json), is searched FIRST. A take already in the game is reused: laid on the new body in world space
+  (`node tools/retarget.mjs <take file> <target> <out> <take> same --align --hips` between two Meshy rigs), tried in the
+  game without a build (tools/probes/swap.mjs: SWAP=<asset stem>=<file>), measured and photographed ON ITS SEAT OR PLACE
+  like any take, never floating in an empty room (R19). A take is bought or written only where nothing there fits; the
+  library is written again whenever a person or a take is added. His R16/R17 stand over R35 to R37's "never another body's
+  takes" for a take that measures clean on the new body. (v33.0, R16/R17)
 - A BODY'S REFERENCE PICTURE STANDS IN HIS A POSE, PASSED BY NUMBERS, AND MESHY MODELS IT AS IT STANDS ("This is what a
   proper a pose should be"; "Why are the wrists bent? Why do u keep passing things that are obviously wrong"; "why are her
   hands so small"; "You should just generate based on your reference image without the a pose setting on meshy", 1 Dec

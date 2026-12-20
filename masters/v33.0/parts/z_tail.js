@@ -9,8 +9,12 @@
   const OP55 = (() => {
     /* (M7) the back seat's talk, then THE PORCH (@porch): the taxi turning in off the road and stopping, "Hotel, khrap." as it
        stops, then the desk */
-    const T = tl(1.2, [['zv55o1', 0.8], ['ch55o1', 0.4], ['zv55o2', 0.3], ['ch55o2', 0.6], ['@porch'], [3.6], ['dr55o1', 0.9], ['@desk'], [0.6], ['ck55o1', 0.4], ['ch55o3', 0.3],
-                       ['zv55o3', 0.3], ['ch55o4', 0.4], ['ck55o2', 0.8], ['@lift'], [3.0], ['@hall'], [1.2], ['ch55o5', 1.0], ['@doors'], [0.6], ['ch55o6', 0.3],
+    /* (R14, 20 Dec 2026: Chad: "that talk about side by side and snoring is completely unnecessary and disrespectful. Same for
+       the carpet mention, totally pointless": the back seat's talk about the carpet, the desk's about snoring and the
+       corridor's "Oh. The carpet." are out; the clerk says only the rooms (his take, "side by side" cut out). The cab holds
+       on her 2.4 s after his line; the corridor's walk keeps its own length, 4.59 s, now under its music and the corridor) */
+    const T = tl(1.2, [['zv55o1', 2.4], ['@porch'], [3.6], ['dr55o1', 0.9], ['@desk'], [0.6], ['ck55o1', 0.6],
+                       ['ck55o2', 0.8], ['@lift'], [3.0], ['@hall'], [4.59], ['@doors'], [0.6], ['ch55o6', 0.3],
                        ['zv55o4', 1.0], ['@mine'], [0.6], ['zv55o5', 1.0], ['@stop']]);
     T.end = T.stop + 0.6;
     return T;

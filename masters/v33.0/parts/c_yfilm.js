@@ -45,7 +45,11 @@
        `dozeDf` along the way the armchair faces for her sleeping take, Sleep_Chair, solved by contact (tools/probes/e5c5seat.mjs
        SOLVE: her bottom on the low chair's cushion, her back on its back, her feet on the floor); `dozeLook` where her
        sleeping head would be laid by the neck (forward, to her left, up, a reach): null, the take's own bowed head */
-    const SEAT55 = { cabF: 0.3, dozeDy: 0.01, dozeDf: 0.031, dozeLook: null };
+    /* (R14 to R17) `seatWin` [from, span, period]: her seated take (Chair_Sit_Idle_M, borrowed: c_cast.js TAKES) played only
+       in its calm upright stretch, eased there and back like a breath (from 1.5 s to 8.5 s of it her right hand goes to her
+       chin and her head goes down onto it: measured on her rig, scratch takemeas) */
+    const SEAT55 = { cabF: 0.3, dozeDy: 0.01, dozeDf: 0.031, dozeLook: null, seatWin: [9.45, 1.1, 6.0] };
+    const seatT = (t) => { const W = SEAT55.seatWin; return W ? W[0] + W[1] * (0.5 - 0.5 * Math.cos(2 * Math.PI * t / W[2])) : t; };
     /* (R12) HER ASLEEP IN AN ARMCHAIR (glimpse 2; ending C's after): her own sleeping take (TAKES.cheryl.doze), seated by
        contact; her eyes are painted open (a generated body has no lids to close) and her hands rest on her stomach, fingers
        apart, so the shots that look at her stand behind her chair: her bowed head and hair, never her face or her hands
@@ -74,7 +78,7 @@
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uPhC;\nuniform vec3 uPhD;\nuniform float uPhY;\nvarying float vPhY;')
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ vec3 nPh = inverseTransformDirection(normal, viewMatrix); totalEmissiveRadiance += uPhC * diffuseColor.rgb * max(dot(nPh, uPhD), 0.0) * smoothstep(uPhY + 0.03, uPhY, vPhY); }');
     };
-    function phoneLight(P, k, dirW, yCut) {
+    function phoneLight(P, k, dirW, yCut, rgb) {
       if (!P || !P.group) return;
       P.group.traverse(o => { if (!o.isMesh || !o.material) return; for (const m of (Array.isArray(o.material) ? o.material : [o.material])) {
         if (!m.isMeshStandardMaterial || m.userData.phHook) continue;
@@ -82,7 +86,7 @@
         m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); phoneHook.call(this, sh); };
         m.customProgramCacheKey = () => 'phoneLight:' + pk;
         m.userData.phHook = true; m.needsUpdate = true; } });
-      PHL.c.value.setRGB(0.5 * k, 0.72 * k, 1.05 * k); if (dirW) PHL.d.value.copy(dirW).normalize();
+      if (rgb) PHL.c.value.setRGB(rgb[0] * k, rgb[1] * k, rgb[2] * k); else PHL.c.value.setRGB(0.5 * k, 0.72 * k, 1.05 * k); if (dirW) PHL.d.value.copy(dirW).normalize();
       PHL.y.value = yCut != null ? yCut : -1e4;
     }
     /* his hands are never drawn in a film (every shot is his eyes, and no hand of his is shown: R17): the hands' own scene
@@ -219,19 +223,22 @@
     /* ================================================================ F0 · ARRIVAL (the plan's 8; its clock OP55 is z_tail.js's):
        (M4: the taxi's back seat, the city streaming over its window; until then) the porch from across the drive as the taxi
        turns in under it; the lobby, the desk and the two key cards; the lift's numbers climbing; the ninth floor's corridor,
-       the carpet; their two doors; his door opening; play begins in his room, on its light */
+       their two doors; his door opening; play begins in his room, on its light */
     function picOpen(T) {
       const dz = FL9.z + doorZ(B914), dz6 = FL9.z + doorZ(B916);
       /* (M7) THE BACK SEAT (the plan's 8, F0; b_world.js cabAt): the taxi along the street's near lane at 6.5 m/s, reaching the
          porch's mouth as their talk ends (T.porch); his eyes in the cab's frame (CW: a point of the cab's, where the cab is
-         now). First through the windscreen past the driver's shoulder, the garland swinging and the lamps coming; then turned
-         to her, her face lit by her phone, the shophouses streaming past her window; she lifts her eyes to him for her answer
-         about the carpet. THEN THE PORCH from across the road, under the viaduct: the taxi turning in off the road (taxiAt),
+         now). First through the windscreen past the driver's shoulder, the garland swinging and the lamps coming; then, on
+         "I travelled with a friend", turned to her: sitting quietly beside him, the street's lamps sliding over her face, the
+         shophouses streaming past her window (R14/R15, 20 Dec 2026: the talk about the carpet is out, and her head is her
+         take's own, never turned by code). THEN THE PORCH from across the road, under the viaduct: the taxi turning in off the road (taxiAt),
          a lit, nearly empty train sliding over the top of the picture (skyTrain), "Hotel, khrap." as it stops */
       const PL = WORLD.place, CV = 6.5, CX1 = LOB.x - 24;
       const cabX = (t) => CX1 - CV * (T.porch - Math.min(t, T.porch));
       const CW = (p) => () => { const v = WORLD.cabWorld(p); return [v.x, v.y, v.z]; };
-      const EYEC = CW(CAB.eye), AHEAD = CW([-0.1, 1.08, -2.9]), AT_READ = CW([-0.33, 1.13, 0.58]), AT_FACE = CW([-0.33, 1.25, 0.6]);
+      /* (R15) AT_HER: her face and shoulders, the frame's foot above her lap on a phone and a desktop (her forearms meet her
+         thighs in any seated take on her body: never in the shot, R17) */
+      const EYEC = CW(CAB.eye), AHEAD = CW([-0.1, 1.08, -2.9]), AT_HER = CW([-0.33, 1.25, 0.6]);
       const _phd = new THREE.Vector3();
       /* the taxi off the road and into the porch: a curve from the lane to its rest, at the cab's speed slowing to a stop */
       const TR = WORLD.TAXI_REST, P0 = [CX1, CAB.z], P1 = [LOB.x - 12, CAB.z], P2 = [LOB.x - 7.5, TR.z], P3 = [TR.x, TR.z], TD = 5.0;
@@ -259,15 +266,11 @@
       const RD = WORLD.doorReader(9, 914), LOCKAT = RD ? [RD.x, RD.y - 0.04, RD.z] : [FL9.x + COR.x1, 1.1, dz + 0.35];
       const keys = [
         keyAt(0, 'cab', EYEC, AHEAD, { fp: 62, fd: 54 }),
-        keyAt(T.ch55o1 - 0.9, 'cab', EYEC, AHEAD, { fp: 62, fd: 54 }),
-        /* (builds 43 to 45: her head cut at the top on a phone and a desktop, the look aimed under her chin; then a frame
-           down to her waist, where her phone is not: she is her standing rest lowered to the seat, her hands at her sides.
-           Reading: her bent head and shoulders, the phone's light on her face from under the frame; as she looks up for
-           her answer, her face with room over her head) */
-        keyAt(T.ch55o1 + 0.1, 'cab', EYEC, AT_READ, { fp: 64, fd: 50 }),
-        keyAt(T.ch55o2 - 0.35, 'cab', EYEC, AT_READ, { fp: 63, fd: 49 }),
-        keyAt(T.ch55o2 + 0.45, 'cab', EYEC, AT_FACE, { fp: 66, fd: 47 }),
-        keyAt(T.porch - 0.01, 'cab', EYEC, AT_FACE, { fp: 64, fd: 46 }),
+        /* (R15) his look from the windscreen to her as he says "I travelled with a friend": a quarter turn over 1.4 s (its
+           fastest about 100 degrees a second, under the films' whip line), then a slow push on her face to the porch */
+        keyAt(T.zv55o1 + 1.7, 'cab', EYEC, AHEAD, { fp: 62, fd: 54 }),
+        keyAt(T.zv55o1 + 3.1, 'cab', EYEC, AT_HER, { fp: 58, fd: 48 }),
+        keyAt(T.porch - 0.01, 'cab', EYEC, AT_HER, { fp: 55, fd: 45 }),
         keyAt(T.porch, 'porch', PE, AT_TAXI, { cut: true, fp: 66, fd: 58 }),
         keyAt(T.porch + 3.4, 'porch', [PE[0] - 0.4, PE[1], PE[2] - 0.2], PA, { fp: 64, fd: 56 }),
         keyAt(T.desk - 0.01, 'porch', [PE[0] - 0.7, PE[1], PE[2] - 0.4], PA, { fp: 62, fd: 54 }),
@@ -301,16 +304,15 @@
         /* the cab and the two in it, until the porch */
         if (t < T.porch) {
           WORLD.cabAt(cabX(t), 0, t); WORLD.taxiAt(null); WORLD.skyTrain(-400);
-          const v = WORLD.cabWorld(CAB.eye), eyeW = [v.x, v.y, v.z], ph = WORLD.cabWorld([CAB.her[0] + 0.02, 0.8, 0.26]), phW = [ph.x, ph.y, ph.z];
-          /* her eyes on her phone; lifted to him for her answer about the carpet, and down again */
-          const up = Number.isFinite(T.ch55o2) ? smo(c01((t - T.ch55o2 + 0.3) / 0.45)) * (1 - smo(c01((t - T.ch55o2 - 1.6) / 0.6))) : 0;
-          seatF(cast.cheryl, CAB.her, t, [phW[0] + (eyeW[0] - phW[0]) * up, phW[1] + (eyeW[1] - phW[1]) * up, phW[2] + (eyeW[2] - phW[2]) * up], 0.75 + 0.15 * up, TAKES.cheryl.seat, SEAT55.cabF);
-          /* (the cut under her eyes: her head bone's height, its eyes 6 cm over it on her rig, measured in the cab: 1.19) */
-          { const hw = WORLD.cabWorld(CAB.her); _phd.set(phW[0] - hw.x, phW[1] - hw.y, phW[2] - hw.z);
-            let yc = hw.y + 0.045; if (cast.cheryl && cast.cheryl.head) { cast.cheryl.head.getWorldPosition(_seV); yc = _seV.y + 0.045; }
-            /* (R12: seated, her chin up to him laid the phone's light on the underside of her chin and neck as a white patch, build
-               50's picture: the phone lowered as she looks up, its light with it) */
-            phoneLight(cast.cheryl, 0.8 - 0.6 * up, _phd, yc); }
+          /* (R14/R15) she sits in her seated take's calm stretch, her head as the take holds it: no look laid on it */
+          seatF(cast.cheryl, CAB.her, seatT(t), null, 0.75, TAKES.cheryl.seat, SEAT55.cabF);
+          /* (R15) no phone now (she holds none, and nothing of her talk is left): THE STREET'S LAMPS sliding over her from her
+             window as the cab passes them, about one every 1.6 s at its 6.5 m/s, a warm sodium light laid on her own paint
+             (the same path, phoneLight's: no light added), over the whole of her (its cut height above her head) */
+          { const hw = WORLD.cabWorld(CAB.her), wn = WORLD.cabWorld([CAB.her[0] - 1.0, CAB.her[1] + 0.35, CAB.her[2] - 0.2]);
+            _phd.set(wn.x - hw.x, wn.y - hw.y, wn.z - hw.z);
+            const lamp = Math.pow(0.5 + 0.5 * Math.cos(2 * Math.PI * t / 1.6), 3);
+            phoneLight(cast.cheryl, 0.22 + 0.5 * lamp, _phd, 1e4, [1.0, 0.72, 0.42]); }
           const ah = WORLD.cabWorld([CAB.drv[0], 1.2, -6.0]); seatF(cast.driver, CAB.drv, t, [ah.x, ah.y, ah.z]);
         } else {
           WORLD.cabAt(null); phoneLight(cast.cheryl, 0); hideF(cast.driver);

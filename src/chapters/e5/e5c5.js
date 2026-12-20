@@ -107,26 +107,25 @@
      line is voiced (the queue books its window by it and every film's times are built from it, so a measured take moves
      what follows it: v5.15). The names are QUOTED on purpose: build.py gives a sound to a chapter's own pack only when the
      chapter names it in quotes (v21.1). */
-  const SECS = {      // 105 of 105 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
+  const SECS = {      // 98 of 98 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
     /* Master Zavier (the player) */
-    'zv55o1': 3.69, 'zv55o2': 1.37, 'zv55o3': 1.13, 'zv55o4': 1.05, 'zv55o5': 6.65, 'zv55r1': 1.69, 'zv55r2': 5.15,
-    'zv55r3': 1.53, 'zv55k1': 2.17, 'zv55k2': 2.41, 'zv55k3': 2.17, 'zv55k4': 3.93, 'zv55h1': 1.93, 'zv55h2': 1.93,
-    'zv55m1': 4.69, 'zv55m2': 8.89, 'zv55l1': 12.49, 'zv55l2': 4.57, 'zv55l3': 2.33, 'zv55q1': 5.85, 'zv55q2': 7.53,
-    'zv55v1': 4.25, 'zv55v2': 3.45, 'zv55v3': 5.37, 'zv55v4': 2.73, 'zv55v5': 3.77, 'zv55v6': 3.05, 'zv55v7': 4.17,
-    'zv55v9': 4.09, 'zv55v10': 3.13, 'zv55v11': 8.57, 'zv55v12': 7.87, 'zv55a1': 1.85, 'zv55a9': 1.93,
-    'zv55a2': 2.65, 'zv55a3': 1.53, 'zv55a4': 3.45, 'zv55a5': 0.64, 'zv55a6': 0.65, 'zv55b1': 1.37, 'zv55b2': 1.05,
-    'zv55b3': 6.65, 'zv55c1': 2.81, 'zv55c2': 1.45, 'zv55c3': 7.53, 'zv55d1': 2.09, 'zv55d2': 0.89, 'zv55d3': 5.29,
-    'zv55A': 2.65, 'zv55B': 1.69, 'zv55C': 2.33, 'zv55D': 1.69,
+    'zv55o1': 3.69, 'zv55o4': 1.05, 'zv55o5': 6.65, 'zv55r1': 1.69, 'zv55r2': 5.15, 'zv55r3': 1.53, 'zv55k1': 2.17,
+    'zv55k2': 2.41, 'zv55k3': 2.17, 'zv55k4': 3.93, 'zv55h1': 1.93, 'zv55h2': 1.93, 'zv55m1': 4.69, 'zv55m2': 8.89,
+    'zv55l1': 12.49, 'zv55l2': 4.57, 'zv55l3': 2.33, 'zv55q1': 5.85, 'zv55q2': 7.53, 'zv55v1': 4.25, 'zv55v2': 3.45,
+    'zv55v3': 5.37, 'zv55v4': 2.73, 'zv55v5': 3.77, 'zv55v6': 3.05, 'zv55v7': 4.17, 'zv55v9': 4.09, 'zv55v10': 3.13,
+    'zv55v11': 8.57, 'zv55v12': 7.87, 'zv55a1': 1.85, 'zv55a9': 1.93, 'zv55a2': 2.65, 'zv55a3': 1.53,
+    'zv55a4': 3.45, 'zv55a5': 0.64, 'zv55a6': 0.65, 'zv55b1': 1.37, 'zv55b2': 1.05, 'zv55b3': 6.65, 'zv55c1': 2.81,
+    'zv55c2': 1.45, 'zv55c3': 7.53, 'zv55d1': 2.09, 'zv55d2': 0.89, 'zv55d3': 5.29, 'zv55A': 2.65, 'zv55B': 1.69,
+    'zv55C': 2.33, 'zv55D': 1.69,
     /* Cheryl */
-    'ch55o1': 4.97, 'ch55o2': 3.16, 'ch55o3': 4.22, 'ch55o4': 2.45, 'ch55o5': 2.39, 'ch55o6': 1.48, 'ch55k1': 3.68,
-    'ch55k0': 2.24, 'ch55k2': 2.19, 'ch55k3': 1.49, 'ch55k4': 3.03, 'ch55h1': 2.75, 'ch55h2': 2.35, 'ch55h3': 2.2,
-    'ch55m1': 1.16, 'ch55m2': 2.2, 'ch55m3': 2.03, 'ch55m4': 3.51, 'ch55a1': 1.37, 'ch55a2': 1.43, 'ch55a9': 3.2,
-    'ch55a3': 4.33, 'ch55a4': 1.84, 'ch55a5': 2.63, 'ch55a6': 1.55, 'ch55a7': 2.68, 'ch55b1': 2.62, 'ch55b2': 2.22,
-    'ch55b3': 2.28, 'ch55b4': 5.29, 'ch55b5': 1.73, 'ch55b6': 6.25, 'ch55c1': 3.01, 'ch55c2': 2.2, 'ch55c3': 7.58,
-    'ch55c4': 2.62, 'ch55d1': 3.21, 'ch55d2': 2.29, 'ch55d9': 2.58, 'ch55d8': 1.56, 'ch55d3': 5.39, 'ch55d4': 2.9,
-    'ch55d5': 2.65, 'ch55d6': 4.43,
+    'ch55o6': 1.48, 'ch55k1': 3.68, 'ch55k0': 2.24, 'ch55k2': 2.19, 'ch55k3': 1.49, 'ch55k4': 3.03, 'ch55h1': 2.75,
+    'ch55h2': 2.35, 'ch55h3': 2.2, 'ch55m1': 1.16, 'ch55m2': 2.2, 'ch55m3': 2.03, 'ch55m4': 3.51, 'ch55a1': 1.37,
+    'ch55a2': 1.43, 'ch55a9': 3.2, 'ch55a3': 4.33, 'ch55a4': 1.84, 'ch55a5': 2.63, 'ch55a6': 1.55, 'ch55a7': 2.68,
+    'ch55b1': 2.62, 'ch55b2': 2.22, 'ch55b3': 2.28, 'ch55b4': 5.29, 'ch55b5': 1.73, 'ch55b6': 6.25, 'ch55c1': 3.01,
+    'ch55c2': 2.2, 'ch55c3': 7.58, 'ch55c4': 2.62, 'ch55d1': 3.21, 'ch55d2': 2.29, 'ch55d9': 2.58, 'ch55d8': 1.56,
+    'ch55d3': 5.39, 'ch55d4': 2.9, 'ch55d5': 2.65, 'ch55d6': 4.43,
     /* the night clerk */
-    'ck55o1': 4.69, 'ck55o2': 2.1, 'ck55a1': 3.76, 'ck55a2': 1.78, 'ck55a3': 3.2, 'ck55b1': 3.76, 'ck55b2': 1.78,
+    'ck55o1': 3.9, 'ck55o2': 2.1, 'ck55a1': 3.76, 'ck55a2': 1.78, 'ck55a3': 3.2, 'ck55b1': 3.76, 'ck55b2': 1.78,
     'ck55d1': 1.53,
     /* the taxi driver */
     'dr55o1': 1.41
@@ -134,16 +133,9 @@
   /* every line's words: key: [who, where in the chapter, the words exactly as said] */
   const LINES = {
     'zv55o1': ['zv', 'open', "On one of my trips to Thailand, I travelled with a friend."],
-    'ch55o1': ['ch', 'open', "Reviews say the view is nice. One star off because of the carpet."],
-    'zv55o2': ['zv', 'open', "What's wrong with the carpet?"],
-    'ch55o2': ['ch', 'open', "Doesn't say. Just 'the carpet'."],
     'dr55o1': ['dr', 'open', "Hotel, khrap."],
-    'ck55o1': ['ck', 'open', "Two rooms. Nine-one-four and nine-one-six, side by side, khrap."],
-    'ch55o3': ['ch', 'open', "Side by side. If you snore, I'll know."],
-    'zv55o3': ['zv', 'open', "I don't snore."],
-    'ch55o4': ['ch', 'open', "That's what people who snore say."],
+    'ck55o1': ['ck', 'open', "Two rooms. Nine-one-four and nine-one-six, khrap."],
     'ck55o2': ['ck', 'open', "Breakfast six to ten, khrap."],
-    'ch55o5': ['ch', 'open', "Oh. The carpet."],
     'ch55o6': ['ch', 'open', "Breakfast at seven?"],
     'zv55o4': ['zv', 'open', "Seven."],
     'zv55o5': ['zv', 'open', "The hotel gave us separate rooms beside each other. After checking in, we each went into our own."],
@@ -241,7 +233,7 @@
   };
   /* which lines each place says, in the script's order (a film's builder reads its lines from here) */
   const SAID = {
-    open: ['zv55o1', 'ch55o1', 'zv55o2', 'ch55o2', 'dr55o1', 'ck55o1', 'ch55o3', 'zv55o3', 'ch55o4', 'ck55o2', 'ch55o5', 'ch55o6', 'zv55o4', 'zv55o5'],
+    open: ['zv55o1', 'dr55o1', 'ck55o1', 'ck55o2', 'ch55o6', 'zv55o4', 'zv55o5'],
     room: ['zv55r1', 'zv55r2', 'zv55r3'],
     knock: ['ch55k1', 'ch55k0', 'zv55k1', 'ch55k2'],
     knockB: ['zv55k2', 'ch55k3', 'zv55k3', 'ch55k4', 'zv55k4'],
@@ -268,7 +260,7 @@
   };
   /* the lines whose takes have landed and been measured (their rows carry `secs`): a line not in it has no take yet,
      and the play shows its words at once rather than wait for a sound that will not come (c_play.js sayLine) */
-  const VOICED = new Set(['zv55o1', 'ch55o1', 'zv55o2', 'ch55o2', 'dr55o1', 'ck55o1', 'ch55o3', 'zv55o3', 'ch55o4', 'ck55o2', 'ch55o5', 'ch55o6', 'zv55o4', 'zv55o5', 'zv55r1', 'zv55r2', 'zv55r3', 'ch55k1', 'ch55k0', 'zv55k1', 'ch55k2', 'zv55k2', 'ch55k3', 'zv55k3', 'ch55k4', 'zv55k4', 'ch55h1', 'ch55h2', 'zv55h1', 'ch55h3', 'zv55h2', 'ch55m1', 'zv55m1', 'ch55m2', 'ch55m3', 'zv55m2', 'ch55m4', 'zv55l1', 'zv55l2', 'zv55l3', 'zv55q1', 'zv55q2', 'zv55v1', 'zv55v2', 'zv55v3', 'zv55v4', 'zv55v5', 'zv55v6', 'zv55v7', 'zv55v9', 'zv55v10', 'zv55v11', 'zv55v12', 'ch55a1', 'ch55a2', 'zv55a1', 'ch55a9', 'zv55a9', 'zv55a2', 'ch55a3', 'zv55a3', 'ch55a4', 'zv55a4', 'ck55a1', 'ck55a2', 'ck55a3', 'ch55a5', 'ch55a6', 'zv55a5', 'ch55a7', 'zv55a6', 'ch55b1', 'ch55b2', 'ch55b3', 'ch55b4', 'zv55b1', 'ch55b5', 'zv55b2', 'ck55b1', 'ck55b2', 'zv55b3', 'ch55b6', 'ch55c1', 'zv55c1', 'ch55c2', 'ch55c3', 'zv55c2', 'ch55c4', 'zv55c3', 'ch55d1', 'zv55d1', 'ch55d2', 'ch55d9', 'ch55d8', 'ch55d3', 'ch55d4', 'zv55d2', 'ch55d5', 'ck55d1', 'zv55d3', 'ch55d6', 'zv55A', 'zv55B', 'zv55C', 'zv55D']);
+  const VOICED = new Set(['zv55o1', 'dr55o1', 'ck55o1', 'ck55o2', 'ch55o6', 'zv55o4', 'zv55o5', 'zv55r1', 'zv55r2', 'zv55r3', 'ch55k1', 'ch55k0', 'zv55k1', 'ch55k2', 'zv55k2', 'ch55k3', 'zv55k3', 'ch55k4', 'zv55k4', 'ch55h1', 'ch55h2', 'zv55h1', 'ch55h3', 'zv55h2', 'ch55m1', 'zv55m1', 'ch55m2', 'ch55m3', 'zv55m2', 'ch55m4', 'zv55l1', 'zv55l2', 'zv55l3', 'zv55q1', 'zv55q2', 'zv55v1', 'zv55v2', 'zv55v3', 'zv55v4', 'zv55v5', 'zv55v6', 'zv55v7', 'zv55v9', 'zv55v10', 'zv55v11', 'zv55v12', 'ch55a1', 'ch55a2', 'zv55a1', 'ch55a9', 'zv55a9', 'zv55a2', 'ch55a3', 'zv55a3', 'ch55a4', 'zv55a4', 'ck55a1', 'ck55a2', 'ck55a3', 'ch55a5', 'ch55a6', 'zv55a5', 'ch55a7', 'zv55a6', 'ch55b1', 'ch55b2', 'ch55b3', 'ch55b4', 'zv55b1', 'ch55b5', 'zv55b2', 'ck55b1', 'ck55b2', 'zv55b3', 'ch55b6', 'ch55c1', 'zv55c1', 'ch55c2', 'ch55c3', 'zv55c2', 'ch55c4', 'zv55c3', 'ch55d1', 'zv55d1', 'ch55d2', 'ch55d9', 'ch55d8', 'ch55d3', 'ch55d4', 'zv55d2', 'ch55d5', 'ck55d1', 'zv55d3', 'ch55d6', 'zv55A', 'zv55B', 'zv55C', 'zv55D']);
   /* who speaks, as a caption names them (a line whose take has not landed is shown, not lost) */
   const WHO = { zv: "Master Zavier", ch: "Cheryl", ck: "the night clerk", dr: "the taxi driver" };
   /* LINES END */
@@ -7741,7 +7733,16 @@
       /* (`doze` is Sleep_Chair, the third tried: Doze_Chair, like Asleep_Chair before it, read as awake from every lens (her eyes
          are painted open; her hands floated a hand's width over her lap); Sleep_Chair folds her arms and lays her head to
          her right on the chair's wing, people/takes.sh) */
-      cheryl: { rest: 'Idle_3', walk: 'Walking', talk: 'Listening_Gesture', back: 'Step_Back', seat: 'Sit_Cab', doze: 'Sleep_Chair', full: 'p55cherylh' },
+      /* (R14 to R17, 20 Dec 2026: Chad: "Did you even look at the lady's sitting animation and posture? Its ridiculously bad.
+         Seriously why cant you reuse an old proper sitting animation?"; of the taxi, "the way she sits and turns her head";
+         and "Why keep wasting credits generating new animations when you could have just reused old ones". Sit_Cab and
+         Sleep_Chair, both text-to-motion written for her, reclined her like a sit-up (his picture, R19) and are out of her
+         file. Her two seats now wear takes the game already had, laid on her rig in world space (tools/retarget.mjs, `same`,
+         --align --hips; docs/ANIMATION-LIBRARY.md): `seat` the library's Chair_Sit_Idle_M from Lily's file (episode 5 chapter
+         3's lobby), upright, played only in its calm window (SEAT55.seatWin: from 1.5 s to 8.5 s its right hand goes to its
+         chin); `doze` the library's Sit_and_Doze_Off from Darren's file (episode 5 chapter 2; Ryan's sit in chapter 4), the
+         head bowed and nodding, played whole (it loops on itself: its last pose is its first)) */
+      cheryl: { rest: 'Idle_3', walk: 'Walking', talk: 'Listening_Gesture', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', doze: 'Sit_and_Doze_Off', full: 'p55cherylh' },
       /* THE NIGHT CLERK (CP3.4): a body the game has, in the hotel's uniform (people/clerk.sh); his file's own takes (Idle_3,
          seiza, prostrate, offer, sway: Meshy's, on his rig), standing behind the desk in his rest and speaking in it (no
          talking gesture: P.stillTalk); his near body at every distance (`skins` empty: the desk's shot is 1.75 m) */
@@ -8573,7 +8574,11 @@
        `dozeDf` along the way the armchair faces for her sleeping take, Sleep_Chair, solved by contact (tools/probes/e5c5seat.mjs
        SOLVE: her bottom on the low chair's cushion, her back on its back, her feet on the floor); `dozeLook` where her
        sleeping head would be laid by the neck (forward, to her left, up, a reach): null, the take's own bowed head */
-    const SEAT55 = { cabF: 0.3, dozeDy: 0.01, dozeDf: 0.031, dozeLook: null };
+    /* (R14 to R17) `seatWin` [from, span, period]: her seated take (Chair_Sit_Idle_M, borrowed: c_cast.js TAKES) played only
+       in its calm upright stretch, eased there and back like a breath (from 1.5 s to 8.5 s of it her right hand goes to her
+       chin and her head goes down onto it: measured on her rig, scratch takemeas) */
+    const SEAT55 = { cabF: 0.3, dozeDy: 0.01, dozeDf: 0.031, dozeLook: null, seatWin: [9.45, 1.1, 6.0] };
+    const seatT = (t) => { const W = SEAT55.seatWin; return W ? W[0] + W[1] * (0.5 - 0.5 * Math.cos(2 * Math.PI * t / W[2])) : t; };
     /* (R12) HER ASLEEP IN AN ARMCHAIR (glimpse 2; ending C's after): her own sleeping take (TAKES.cheryl.doze), seated by
        contact; her eyes are painted open (a generated body has no lids to close) and her hands rest on her stomach, fingers
        apart, so the shots that look at her stand behind her chair: her bowed head and hair, never her face or her hands
@@ -8602,7 +8607,7 @@
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uPhC;\nuniform vec3 uPhD;\nuniform float uPhY;\nvarying float vPhY;')
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ vec3 nPh = inverseTransformDirection(normal, viewMatrix); totalEmissiveRadiance += uPhC * diffuseColor.rgb * max(dot(nPh, uPhD), 0.0) * smoothstep(uPhY + 0.03, uPhY, vPhY); }');
     };
-    function phoneLight(P, k, dirW, yCut) {
+    function phoneLight(P, k, dirW, yCut, rgb) {
       if (!P || !P.group) return;
       P.group.traverse(o => { if (!o.isMesh || !o.material) return; for (const m of (Array.isArray(o.material) ? o.material : [o.material])) {
         if (!m.isMeshStandardMaterial || m.userData.phHook) continue;
@@ -8610,7 +8615,7 @@
         m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); phoneHook.call(this, sh); };
         m.customProgramCacheKey = () => 'phoneLight:' + pk;
         m.userData.phHook = true; m.needsUpdate = true; } });
-      PHL.c.value.setRGB(0.5 * k, 0.72 * k, 1.05 * k); if (dirW) PHL.d.value.copy(dirW).normalize();
+      if (rgb) PHL.c.value.setRGB(rgb[0] * k, rgb[1] * k, rgb[2] * k); else PHL.c.value.setRGB(0.5 * k, 0.72 * k, 1.05 * k); if (dirW) PHL.d.value.copy(dirW).normalize();
       PHL.y.value = yCut != null ? yCut : -1e4;
     }
     /* his hands are never drawn in a film (every shot is his eyes, and no hand of his is shown: R17): the hands' own scene
@@ -8747,19 +8752,22 @@
     /* ================================================================ F0 · ARRIVAL (the plan's 8; its clock OP55 is z_tail.js's):
        (M4: the taxi's back seat, the city streaming over its window; until then) the porch from across the drive as the taxi
        turns in under it; the lobby, the desk and the two key cards; the lift's numbers climbing; the ninth floor's corridor,
-       the carpet; their two doors; his door opening; play begins in his room, on its light */
+       their two doors; his door opening; play begins in his room, on its light */
     function picOpen(T) {
       const dz = FL9.z + doorZ(B914), dz6 = FL9.z + doorZ(B916);
       /* (M7) THE BACK SEAT (the plan's 8, F0; b_world.js cabAt): the taxi along the street's near lane at 6.5 m/s, reaching the
          porch's mouth as their talk ends (T.porch); his eyes in the cab's frame (CW: a point of the cab's, where the cab is
-         now). First through the windscreen past the driver's shoulder, the garland swinging and the lamps coming; then turned
-         to her, her face lit by her phone, the shophouses streaming past her window; she lifts her eyes to him for her answer
-         about the carpet. THEN THE PORCH from across the road, under the viaduct: the taxi turning in off the road (taxiAt),
+         now). First through the windscreen past the driver's shoulder, the garland swinging and the lamps coming; then, on
+         "I travelled with a friend", turned to her: sitting quietly beside him, the street's lamps sliding over her face, the
+         shophouses streaming past her window (R14/R15, 20 Dec 2026: the talk about the carpet is out, and her head is her
+         take's own, never turned by code). THEN THE PORCH from across the road, under the viaduct: the taxi turning in off the road (taxiAt),
          a lit, nearly empty train sliding over the top of the picture (skyTrain), "Hotel, khrap." as it stops */
       const PL = WORLD.place, CV = 6.5, CX1 = LOB.x - 24;
       const cabX = (t) => CX1 - CV * (T.porch - Math.min(t, T.porch));
       const CW = (p) => () => { const v = WORLD.cabWorld(p); return [v.x, v.y, v.z]; };
-      const EYEC = CW(CAB.eye), AHEAD = CW([-0.1, 1.08, -2.9]), AT_READ = CW([-0.33, 1.13, 0.58]), AT_FACE = CW([-0.33, 1.25, 0.6]);
+      /* (R15) AT_HER: her face and shoulders, the frame's foot above her lap on a phone and a desktop (her forearms meet her
+         thighs in any seated take on her body: never in the shot, R17) */
+      const EYEC = CW(CAB.eye), AHEAD = CW([-0.1, 1.08, -2.9]), AT_HER = CW([-0.33, 1.25, 0.6]);
       const _phd = new THREE.Vector3();
       /* the taxi off the road and into the porch: a curve from the lane to its rest, at the cab's speed slowing to a stop */
       const TR = WORLD.TAXI_REST, P0 = [CX1, CAB.z], P1 = [LOB.x - 12, CAB.z], P2 = [LOB.x - 7.5, TR.z], P3 = [TR.x, TR.z], TD = 5.0;
@@ -8787,15 +8795,11 @@
       const RD = WORLD.doorReader(9, 914), LOCKAT = RD ? [RD.x, RD.y - 0.04, RD.z] : [FL9.x + COR.x1, 1.1, dz + 0.35];
       const keys = [
         keyAt(0, 'cab', EYEC, AHEAD, { fp: 62, fd: 54 }),
-        keyAt(T.ch55o1 - 0.9, 'cab', EYEC, AHEAD, { fp: 62, fd: 54 }),
-        /* (builds 43 to 45: her head cut at the top on a phone and a desktop, the look aimed under her chin; then a frame
-           down to her waist, where her phone is not: she is her standing rest lowered to the seat, her hands at her sides.
-           Reading: her bent head and shoulders, the phone's light on her face from under the frame; as she looks up for
-           her answer, her face with room over her head) */
-        keyAt(T.ch55o1 + 0.1, 'cab', EYEC, AT_READ, { fp: 64, fd: 50 }),
-        keyAt(T.ch55o2 - 0.35, 'cab', EYEC, AT_READ, { fp: 63, fd: 49 }),
-        keyAt(T.ch55o2 + 0.45, 'cab', EYEC, AT_FACE, { fp: 66, fd: 47 }),
-        keyAt(T.porch - 0.01, 'cab', EYEC, AT_FACE, { fp: 64, fd: 46 }),
+        /* (R15) his look from the windscreen to her as he says "I travelled with a friend": a quarter turn over 1.4 s (its
+           fastest about 100 degrees a second, under the films' whip line), then a slow push on her face to the porch */
+        keyAt(T.zv55o1 + 1.7, 'cab', EYEC, AHEAD, { fp: 62, fd: 54 }),
+        keyAt(T.zv55o1 + 3.1, 'cab', EYEC, AT_HER, { fp: 58, fd: 48 }),
+        keyAt(T.porch - 0.01, 'cab', EYEC, AT_HER, { fp: 55, fd: 45 }),
         keyAt(T.porch, 'porch', PE, AT_TAXI, { cut: true, fp: 66, fd: 58 }),
         keyAt(T.porch + 3.4, 'porch', [PE[0] - 0.4, PE[1], PE[2] - 0.2], PA, { fp: 64, fd: 56 }),
         keyAt(T.desk - 0.01, 'porch', [PE[0] - 0.7, PE[1], PE[2] - 0.4], PA, { fp: 62, fd: 54 }),
@@ -8829,16 +8833,15 @@
         /* the cab and the two in it, until the porch */
         if (t < T.porch) {
           WORLD.cabAt(cabX(t), 0, t); WORLD.taxiAt(null); WORLD.skyTrain(-400);
-          const v = WORLD.cabWorld(CAB.eye), eyeW = [v.x, v.y, v.z], ph = WORLD.cabWorld([CAB.her[0] + 0.02, 0.8, 0.26]), phW = [ph.x, ph.y, ph.z];
-          /* her eyes on her phone; lifted to him for her answer about the carpet, and down again */
-          const up = Number.isFinite(T.ch55o2) ? smo(c01((t - T.ch55o2 + 0.3) / 0.45)) * (1 - smo(c01((t - T.ch55o2 - 1.6) / 0.6))) : 0;
-          seatF(cast.cheryl, CAB.her, t, [phW[0] + (eyeW[0] - phW[0]) * up, phW[1] + (eyeW[1] - phW[1]) * up, phW[2] + (eyeW[2] - phW[2]) * up], 0.75 + 0.15 * up, TAKES.cheryl.seat, SEAT55.cabF);
-          /* (the cut under her eyes: her head bone's height, its eyes 6 cm over it on her rig, measured in the cab: 1.19) */
-          { const hw = WORLD.cabWorld(CAB.her); _phd.set(phW[0] - hw.x, phW[1] - hw.y, phW[2] - hw.z);
-            let yc = hw.y + 0.045; if (cast.cheryl && cast.cheryl.head) { cast.cheryl.head.getWorldPosition(_seV); yc = _seV.y + 0.045; }
-            /* (R12: seated, her chin up to him laid the phone's light on the underside of her chin and neck as a white patch, build
-               50's picture: the phone lowered as she looks up, its light with it) */
-            phoneLight(cast.cheryl, 0.8 - 0.6 * up, _phd, yc); }
+          /* (R14/R15) she sits in her seated take's calm stretch, her head as the take holds it: no look laid on it */
+          seatF(cast.cheryl, CAB.her, seatT(t), null, 0.75, TAKES.cheryl.seat, SEAT55.cabF);
+          /* (R15) no phone now (she holds none, and nothing of her talk is left): THE STREET'S LAMPS sliding over her from her
+             window as the cab passes them, about one every 1.6 s at its 6.5 m/s, a warm sodium light laid on her own paint
+             (the same path, phoneLight's: no light added), over the whole of her (its cut height above her head) */
+          { const hw = WORLD.cabWorld(CAB.her), wn = WORLD.cabWorld([CAB.her[0] - 1.0, CAB.her[1] + 0.35, CAB.her[2] - 0.2]);
+            _phd.set(wn.x - hw.x, wn.y - hw.y, wn.z - hw.z);
+            const lamp = Math.pow(0.5 + 0.5 * Math.cos(2 * Math.PI * t / 1.6), 3);
+            phoneLight(cast.cheryl, 0.22 + 0.5 * lamp, _phd, 1e4, [1.0, 0.72, 0.42]); }
           const ah = WORLD.cabWorld([CAB.drv[0], 1.2, -6.0]); seatF(cast.driver, CAB.drv, t, [ah.x, ah.y, ah.z]);
         } else {
           WORLD.cabAt(null); phoneLight(cast.cheryl, 0); hideF(cast.driver);
@@ -9410,7 +9413,7 @@
       onVision,
       plan: { FL9, FL12, LOB, COR, BAYS, CAR, RIN, LB, DESK, BR, ST, STATION, SPOT, FILMPLACE, WORLD, ZSHARE },
       /* (the body probes' handle: feetscan, jointscan, clipscan, headturn read the cast and every person by it) */
-      dbg: { cast, people, clocks: {}, fn: { rest, take, pose, hold, put, gaze, look: lookAt0, lookNow, doze: dozeF }, THREE, rooms: ROOMS, seat: SEAT55, beds: () => (BEDS.film ? Object.assign({}, BEDS.film) : null), bedSnd: BED_SND, hold: () => F1.hold || null,
+      dbg: { cast, people, takes: TAKES, clocks: {}, fn: { rest, take, pose, hold, put, gaze, look: lookAt0, lookNow, doze: dozeF }, THREE, rooms: ROOMS, seat: SEAT55, beds: () => (BEDS.film ? Object.assign({}, BEDS.film) : null), bedSnd: BED_SND, hold: () => F1.hold || null,
         /* where the lens is and where it looks (a probe's read: the films' framing measured, never guessed) */
         cam: () => { camera.updateMatrixWorld(true); const e = camera.matrixWorld.elements;
           return [e[12], e[13], e[14], -e[8], -e[9], -e[10], camera.fov, camera.aspect].map(v => +v.toFixed(3)); } },
@@ -9887,8 +9890,12 @@
   const OP55 = (() => {
     /* (M7) the back seat's talk, then THE PORCH (@porch): the taxi turning in off the road and stopping, "Hotel, khrap." as it
        stops, then the desk */
-    const T = tl(1.2, [['zv55o1', 0.8], ['ch55o1', 0.4], ['zv55o2', 0.3], ['ch55o2', 0.6], ['@porch'], [3.6], ['dr55o1', 0.9], ['@desk'], [0.6], ['ck55o1', 0.4], ['ch55o3', 0.3],
-                       ['zv55o3', 0.3], ['ch55o4', 0.4], ['ck55o2', 0.8], ['@lift'], [3.0], ['@hall'], [1.2], ['ch55o5', 1.0], ['@doors'], [0.6], ['ch55o6', 0.3],
+    /* (R14, 20 Dec 2026: Chad: "that talk about side by side and snoring is completely unnecessary and disrespectful. Same for
+       the carpet mention, totally pointless": the back seat's talk about the carpet, the desk's about snoring and the
+       corridor's "Oh. The carpet." are out; the clerk says only the rooms (his take, "side by side" cut out). The cab holds
+       on her 2.4 s after his line; the corridor's walk keeps its own length, 4.59 s, now under its music and the corridor) */
+    const T = tl(1.2, [['zv55o1', 2.4], ['@porch'], [3.6], ['dr55o1', 0.9], ['@desk'], [0.6], ['ck55o1', 0.6],
+                       ['ck55o2', 0.8], ['@lift'], [3.0], ['@hall'], [4.59], ['@doors'], [0.6], ['ch55o6', 0.3],
                        ['zv55o4', 1.0], ['@mine'], [0.6], ['zv55o5', 1.0], ['@stop']]);
     T.end = T.stop + 0.6;
     return T;
@@ -9902,16 +9909,9 @@
     for (const n of SAID.open) capAt(api, T[n], n);
     { const sfx = api.sfx;                                       // (each voiced line's take on its own start)
         if (T.zv55o1 != null) sfx(T.zv55o1, 'zv55o1', 1);
-        if (T.ch55o1 != null) sfx(T.ch55o1, 'ch55o1', 1);
-        if (T.zv55o2 != null) sfx(T.zv55o2, 'zv55o2', 1);
-        if (T.ch55o2 != null) sfx(T.ch55o2, 'ch55o2', 1);
         if (T.dr55o1 != null) sfx(T.dr55o1, 'dr55o1', 1);
         if (T.ck55o1 != null) sfx(T.ck55o1, 'ck55o1', 1);
-        if (T.ch55o3 != null) sfx(T.ch55o3, 'ch55o3', 1);
-        if (T.zv55o3 != null) sfx(T.zv55o3, 'zv55o3', 1);
-        if (T.ch55o4 != null) sfx(T.ch55o4, 'ch55o4', 1);
         if (T.ck55o2 != null) sfx(T.ck55o2, 'ck55o2', 1);
-        if (T.ch55o5 != null) sfx(T.ch55o5, 'ch55o5', 1);
         if (T.ch55o6 != null) sfx(T.ch55o6, 'ch55o6', 1);
         if (T.zv55o4 != null) sfx(T.zv55o4, 'zv55o4', 1);
         if (T.zv55o5 != null) sfx(T.zv55o5, 'zv55o5', 1);

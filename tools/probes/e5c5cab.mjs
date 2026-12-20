@@ -7,6 +7,7 @@
      ENC_DIST=<snapshot> CHROMIUM_PATH=... [TS=3,7,11] [FWDS=-0.15,-0.1,...] OUT=<dir> node tools/probes/e5c5cab.mjs */
 import { chromium } from 'playwright';
 import fs from 'node:fs';
+import { swapAssets } from './swap.mjs';
 import { LAUNCH, PAGE } from '../../testlib.mjs';
 const TS = (process.env.TS || '3,7,11').split(',').map(Number);
 const FWDS = (process.env.FWDS || '-0.2,-0.15,-0.1,-0.05,0,0.05,0.1,0.15').split(',').map(Number);
@@ -18,6 +19,7 @@ const HELD = (0, eval)('(args) => { window.__cabHold && window.__cabHold(); retu
 const b = await chromium.launch(LAUNCH);
 const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
 const p = await ctx.newPage(); const errs = [];
+await swapAssets(p);
 p.on('pageerror', e => errs.push(String(e).slice(0, 200)));
 const T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0) + 's', ...a);
 await p.goto(PAGE + '?ch=e5c5', { waitUntil: 'load', timeout: 300000 });

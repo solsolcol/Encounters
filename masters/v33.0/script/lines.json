@@ -34,30 +34,6 @@
    "secs": 3.69
   },
   {
-   "key": "ch55o1",
-   "who": "ch",
-   "at": "open",
-   "where": "the opening: reading her phone in the taxi (the plan's draft)",
-   "text": "Reviews say the view is nice. One star off because of the carpet.",
-   "secs": 4.97
-  },
-  {
-   "key": "zv55o2",
-   "who": "zv",
-   "at": "open",
-   "where": "the opening: to her (the plan's draft)",
-   "text": "What's wrong with the carpet?",
-   "secs": 1.37
-  },
-  {
-   "key": "ch55o2",
-   "who": "ch",
-   "at": "open",
-   "where": "the opening: still on her phone (the plan's draft)",
-   "text": "Doesn't say. Just 'the carpet'.",
-   "secs": 3.16
-  },
-  {
    "key": "dr55o1",
    "who": "dr",
    "at": "open",
@@ -69,33 +45,9 @@
    "key": "ck55o1",
    "who": "ck",
    "at": "open",
-   "where": "the opening: at the front desk, two key cards slid over (the plan's draft)",
-   "text": "Two rooms. Nine-one-four and nine-one-six, side by side, khrap.",
-   "secs": 4.69
-  },
-  {
-   "key": "ch55o3",
-   "who": "ch",
-   "at": "open",
-   "where": "the opening: at the desk, to him (the plan's draft)",
-   "text": "Side by side. If you snore, I'll know.",
-   "secs": 4.22
-  },
-  {
-   "key": "zv55o3",
-   "who": "zv",
-   "at": "open",
-   "where": "the opening: at the desk (the plan's draft)",
-   "text": "I don't snore.",
-   "secs": 1.13
-  },
-  {
-   "key": "ch55o4",
-   "who": "ch",
-   "at": "open",
-   "where": "the opening: at the desk (the plan's draft)",
-   "text": "That's what people who snore say.",
-   "secs": 2.45
+   "where": "the opening: at the front desk, two key cards slid over (the plan's draft; 'side by side' cut out at R14)",
+   "text": "Two rooms. Nine-one-four and nine-one-six, khrap.",
+   "secs": 3.9
   },
   {
    "key": "ck55o2",
@@ -104,14 +56,6 @@
    "where": "the opening: with a small smile (the plan's draft)",
    "text": "Breakfast six to ten, khrap.",
    "secs": 2.1
-  },
-  {
-   "key": "ch55o5",
-   "who": "ch",
-   "at": "open",
-   "where": "the opening: the ninth floor's corridor, looking down (the plan's draft)",
-   "text": "Oh. The carpet.",
-   "secs": 2.39
   },
   {
    "key": "ch55o6",

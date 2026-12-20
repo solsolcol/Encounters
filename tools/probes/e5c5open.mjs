@@ -2,14 +2,14 @@
    porch, the desk, the lift, the corridor and their doors. The chapter opened fresh (?ch=e5c5), Start pressed, the film
    let play; at each moment it is held (cine.seek on its own clock), two frames drawn, photographed, and let go on.
      ENC_DIST=<snapshot> CHROMIUM_PATH=/opt/pw-browsers/chromium [PHONE=1] [DPR=2] [AT=<list>] OUT=<dir> node tools/probes/e5c5open.mjs
-   AT: moments as a field of the film's clock (stage.films.OP: zv55o1, ch55o1, porch, desk, lift, hall, doors, mine, end ...)
-   and an offset ('ch55o1+0.8', 'porch+3'), or seconds ('2.6'). Every page error counted; the run exits 1 on any. */
+   AT: moments as a field of the film's clock (stage.films.OP: zv55o1, porch, desk, lift, hall, doors, mine, end ...)
+   and an offset ('zv55o1+3.3', 'porch+3'), or seconds ('2.6'). Every page error counted; the run exits 1 on any. */
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import { LAUNCH, PAGE } from '../../testlib.mjs';
 const PHONE = !!process.env.PHONE, DPR = +(process.env.DPR || (PHONE ? 2 : 1)), OUT = process.env.OUT || '/tmp/e5c5open';
 fs.mkdirSync(OUT, { recursive: true });
-const AT = (process.env.AT || '2.8,zv55o2,ch55o1+0.8,ch55o2+0.6,porch+0.6,porch+2.4,porch+4.2,desk+1.0,lift+1.0,hall+0.8,doors+0.4,mine+1.0').split(',');
+const AT = (process.env.AT || '2.8,zv55o1+3.3,zv55o1+4.6,porch-0.4,porch+0.6,porch+2.4,porch+4.2,desk+1.0,lift+1.0,hall+0.8,doors+0.4,mine+1.0').split(',');
 const T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0) + 's', ...a);
 const b = await chromium.launch(LAUNCH);
 const ctx = await b.newContext(PHONE ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: DPR, isMobile: true, hasTouch: true }

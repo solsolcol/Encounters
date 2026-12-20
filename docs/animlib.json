@@ -1,0 +1,4857 @@
+[
+ {
+  "key": "admintee",
+  "file": "assets/admintee.glb",
+  "bytes": 2506980,
+  "rig": "mixamo",
+  "joints": 27,
+  "fingers": true,
+  "chapters": [
+   "e2c1",
+   "e2c2",
+   "e2c5",
+   "e3c4"
+  ],
+  "takes": [
+   {
+    "take": "Running",
+    "secs": 0.71,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.04,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Chair_Sit_Idle_M",
+    "secs": 10.75,
+    "kind": "sit",
+    "note": "Upright chair sit. From 1.5 s to 8.5 s the right hand goes to the chin and the head drops onto it: use 9.4-10.67 and 0-1.1 only (they join: the take loops). On generated bodies the forearms sink into the thighs in every seated library take: frame above the lap (R17) or e5c3's arm lift (that chapter only). Worn by Lily and Desmond (e5c3), Cheryl in the taxi (e5c5, from p53lily, R14)."
+   },
+   {
+    "take": "Idle_9",
+    "secs": 2.08,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Sit_and_Doze_Off",
+    "secs": 17.38,
+    "kind": "sit",
+    "note": "Seated, head bowed and nodding the whole take (dips 8.5-9.5 s and 13.5-14 s, a jerk up at 10 and 14.5 s); its last pose is its first, so it loops cleanly. Hands sink 11-12 cm into the thighs: shoot from behind or above the lap. Worn by Darren (e5c2), Ryan's stool (e5c4), Cheryl asleep in the armchair (e5c5, from p52darren, R14)."
+   },
+   {
+    "take": "Talk_with_Hands_Open",
+    "secs": 4.04,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "idle_to_push_up",
+    "secs": 2.71,
+    "kind": "react",
+    "note": ""
+   },
+   {
+    "take": "push_up",
+    "secs": 1.62,
+    "kind": "react",
+    "note": ""
+   },
+   {
+    "take": "push_up_to_idle",
+    "secs": 3.21,
+    "kind": "react",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "ajarn",
+  "file": "assets/ajarn.glb",
+  "bytes": 3002988,
+  "rig": "mixamo",
+  "joints": 28,
+  "fingers": true,
+  "chapters": [
+   "e3c1"
+  ],
+  "takes": [
+   {
+    "take": "Running",
+    "secs": 0.67,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.04,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Sit_Thumbs_Up_Right",
+    "secs": 3.83,
+    "kind": "sit",
+    "note": ""
+   },
+   {
+    "take": "Sitting_Answering_Questions",
+    "secs": 9.71,
+    "kind": "sit",
+    "note": "Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only."
+   },
+   {
+    "take": "Chair_Sit_Idle_M",
+    "secs": 10.71,
+    "kind": "sit",
+    "note": "Upright chair sit. From 1.5 s to 8.5 s the right hand goes to the chin and the head drops onto it: use 9.4-10.67 and 0-1.1 only (they join: the take loops). On generated bodies the forearms sink into the thighs in every seated library take: frame above the lap (R17) or e5c3's arm lift (that chapter only). Worn by Lily and Desmond (e5c3), Cheryl in the taxi (e5c5, from p53lily, R14)."
+   }
+  ]
+ },
+ {
+  "key": "botak",
+  "file": "assets/botak.glb",
+  "bytes": 1727960,
+  "rig": "mixamo",
+  "joints": 27,
+  "fingers": true,
+  "chapters": [
+   "e2c1",
+   "e2c5",
+   "e3c3",
+   "e3c4"
+  ],
+  "takes": [
+   {
+    "take": "Running",
+    "secs": 0.71,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.04,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Chair_Sit_Idle_M",
+    "secs": 10.75,
+    "kind": "sit",
+    "note": "Upright chair sit. From 1.5 s to 8.5 s the right hand goes to the chin and the head drops onto it: use 9.4-10.67 and 0-1.1 only (they join: the take loops). On generated bodies the forearms sink into the thighs in every seated library take: frame above the lap (R17) or e5c3's arm lift (that chapter only). Worn by Lily and Desmond (e5c3), Cheryl in the taxi (e5c5, from p53lily, R14)."
+   },
+   {
+    "take": "Sit_and_Doze_Off",
+    "secs": 17.38,
+    "kind": "sit",
+    "note": "Seated, head bowed and nodding the whole take (dips 8.5-9.5 s and 13.5-14 s, a jerk up at 10 and 14.5 s); its last pose is its first, so it loops cleanly. Hands sink 11-12 cm into the thighs: shoot from behind or above the lap. Worn by Darren (e5c2), Ryan's stool (e5c4), Cheryl asleep in the armchair (e5c5, from p52darren, R14)."
+   },
+   {
+    "take": "restpose",
+    "secs": 0.08,
+    "kind": "stand",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "cg_man2",
+  "file": "assets/cg_man2.glb",
+  "bytes": 399100,
+  "rig": "meshy",
+  "joints": 28,
+  "fingers": false,
+  "chapters": [
+   "e3c2"
+  ],
+  "takes": [
+   {
+    "take": "pray",
+    "secs": 2.83,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "kneel",
+    "secs": 4.25,
+    "kind": "sit",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "cg_man2hd",
+  "file": "assets/cg_man2hd.glb",
+  "bytes": 1573408,
+  "rig": "meshy",
+  "joints": 28,
+  "fingers": false,
+  "chapters": [
+   "e3c2",
+   "e3c3"
+  ],
+  "takes": [
+   {
+    "take": "pray",
+    "secs": 2.83,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "kneel",
+    "secs": 4.25,
+    "kind": "sit",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "cg_woman2",
+  "file": "assets/cg_woman2.glb",
+  "bytes": 631980,
+  "rig": "meshy",
+  "joints": 28,
+  "fingers": false,
+  "chapters": [
+   "e3c2"
+  ],
+  "takes": [
+   {
+    "take": "pray",
+    "secs": 2.83,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "kneel",
+    "secs": 4.25,
+    "kind": "sit",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "cg_woman2hd",
+  "file": "assets/cg_woman2hd.glb",
+  "bytes": 1733300,
+  "rig": "meshy",
+  "joints": 28,
+  "fingers": false,
+  "chapters": [
+   "e3c2",
+   "e3c3"
+  ],
+  "takes": [
+   {
+    "take": "pray",
+    "secs": 2.83,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "kneel",
+    "secs": 4.25,
+    "kind": "sit",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "customer",
+  "file": "assets/customer.glb",
+  "bytes": 2777512,
+  "rig": "mixamo",
+  "joints": 28,
+  "fingers": true,
+  "chapters": [
+   "e3c1"
+  ],
+  "takes": [
+   {
+    "take": "Running",
+    "secs": 0.67,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.04,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Sit_Dodge",
+    "secs": 8.88,
+    "kind": "sit",
+    "note": ""
+   },
+   {
+    "take": "Sit_and_Doze_Off",
+    "secs": 17.33,
+    "kind": "sit",
+    "note": "Seated, head bowed and nodding the whole take (dips 8.5-9.5 s and 13.5-14 s, a jerk up at 10 and 14.5 s); its last pose is its first, so it loops cleanly. Hands sink 11-12 cm into the thighs: shoot from behind or above the lap. Worn by Darren (e5c2), Ryan's stool (e5c4), Cheryl asleep in the armchair (e5c5, from p52darren, R14)."
+   },
+   {
+    "take": "Sit_to_standTransition_Female_2",
+    "secs": 2.29,
+    "kind": "sit",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "e4bench",
+  "file": "assets/e4bench.glb",
+  "bytes": 2523960,
+  "rig": "mixamo",
+  "joints": 66,
+  "fingers": true,
+  "chapters": [
+   "e4c3"
+  ],
+  "takes": [
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Stand_and_Chat",
+    "secs": 5.17,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "give",
+    "secs": 5.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "seiza",
+    "secs": 7.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "prostrate",
+    "secs": 6.97,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "e4boy",
+  "file": "assets/e4boy.glb",
+  "bytes": 1116104,
+  "rig": "meshy",
+  "joints": 32,
+  "fingers": false,
+  "chapters": [
+   "e4c3"
+  ],
+  "takes": [
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Run_03",
+    "secs": 0.8,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Happy_jump",
+    "secs": 9.83,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "e4dancera",
+  "file": "assets/e4dancera.glb",
+  "bytes": 2182756,
+  "rig": "mixamo",
+  "joints": 66,
+  "fingers": true,
+  "chapters": [
+   "e4c3"
+  ],
+  "takes": [
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "dance1",
+    "secs": 9.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "walkdance",
+    "secs": 7.97,
+    "kind": "walk",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "e4dancerb",
+  "file": "assets/e4dancerb.glb",
+  "bytes": 2301232,
+  "rig": "mixamo",
+  "joints": 66,
+  "fingers": true,
+  "chapters": [
+   "e4c3"
+  ],
+  "takes": [
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "dance1",
+    "secs": 9.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "walkdance",
+    "secs": 7.97,
+    "kind": "walk",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "e4deva",
+  "file": "assets/e4deva.glb",
+  "bytes": 1301208,
+  "rig": "mixamo",
+  "joints": 66,
+  "fingers": true,
+  "chapters": [
+   "e4c3",
+   "e5c2"
+  ],
+  "takes": [
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "seiza",
+    "secs": 7.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "prostrate",
+    "secs": 6.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "sway",
+    "secs": 9.97,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "e4devb",
+  "file": "assets/e4devb.glb",
+  "bytes": 873456,
+  "rig": "meshy",
+  "joints": 36,
+  "fingers": true,
+  "chapters": [
+   "e4c3",
+   "e5c2"
+  ],
+  "takes": [
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "seiza",
+    "secs": 7.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "prostrate",
+    "secs": 6.97,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "e4devc",
+  "file": "assets/e4devc.glb",
+  "bytes": 1215484,
+  "rig": "mixamo",
+  "joints": 66,
+  "fingers": true,
+  "chapters": [
+   "e4c3",
+   "e5c2"
+  ],
+  "takes": [
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "seiza",
+    "secs": 7.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "prostrate",
+    "secs": 6.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "armsopen",
+    "secs": 8.97,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "e4devd",
+  "file": "assets/e4devd.glb",
+  "bytes": 1077176,
+  "rig": "mixamo",
+  "joints": 66,
+  "fingers": true,
+  "chapters": [
+   "e4c3",
+   "e5c2"
+  ],
+  "takes": [
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "seiza",
+    "secs": 7.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "prostrate",
+    "secs": 6.97,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "e4deve",
+  "file": "assets/e4deve.glb",
+  "bytes": 1286684,
+  "rig": "mixamo",
+  "joints": 66,
+  "fingers": true,
+  "chapters": [
+   "e4c3",
+   "e5c2"
+  ],
+  "takes": [
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "seiza",
+    "secs": 7.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "prostrate",
+    "secs": 6.97,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "e4devf",
+  "file": "assets/e4devf.glb",
+  "bytes": 1419148,
+  "rig": "mixamo",
+  "joints": 66,
+  "fingers": true,
+  "chapters": [
+   "e4c3",
+   "e5c2"
+  ],
+  "takes": [
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "seiza",
+    "secs": 7.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "prostrate",
+    "secs": 6.97,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "e4devg",
+  "file": "assets/e4devg.glb",
+  "bytes": 1184092,
+  "rig": "mixamo",
+  "joints": 66,
+  "fingers": true,
+  "chapters": [
+   "e4c3",
+   "e5c2"
+  ],
+  "takes": [
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "seiza",
+    "secs": 7.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "prostrate",
+    "secs": 6.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "offer",
+    "secs": 6.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "sway",
+    "secs": 9.97,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "e4devh",
+  "file": "assets/e4devh.glb",
+  "bytes": 1009896,
+  "rig": "mixamo",
+  "joints": 64,
+  "fingers": true,
+  "chapters": [
+   "e4c3",
+   "e5c2",
+   "e5c5"
+  ],
+  "takes": [
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "seiza",
+    "secs": 7.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "prostrate",
+    "secs": 6.97,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "e4dog",
+  "file": "assets/e4dog.glb",
+  "bytes": 893388,
+  "rig": "other",
+  "joints": 191,
+  "fingers": true,
+  "chapters": [
+   "e4c1",
+   "e5c3"
+  ],
+  "takes": [
+   {
+    "take": "lie",
+    "secs": 5.6,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "stand",
+    "secs": 12.0,
+    "kind": "stand",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "e4girl",
+  "file": "assets/e4girl.glb",
+  "bytes": 1544984,
+  "rig": "mixamo",
+  "joints": 66,
+  "fingers": true,
+  "chapters": [
+   "e4c3"
+  ],
+  "takes": [
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Run_02",
+    "secs": 0.7,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Happy_jump",
+    "secs": 9.83,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "e4hermita",
+  "file": "assets/e4hermita.glb",
+  "bytes": 2682932,
+  "rig": "mixamo",
+  "joints": 66,
+  "fingers": true,
+  "chapters": [
+   "e4c3"
+  ],
+  "takes": [
+   {
+    "take": "Sitting_Answering_Questions",
+    "secs": 9.67,
+    "kind": "sit",
+    "note": "Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only."
+   },
+   {
+    "take": "Chair_Sit_Idle_M",
+    "secs": 10.67,
+    "kind": "sit",
+    "note": "Upright chair sit. From 1.5 s to 8.5 s the right hand goes to the chin and the head drops onto it: use 9.4-10.67 and 0-1.1 only (they join: the take loops). On generated bodies the forearms sink into the thighs in every seated library take: frame above the lap (R17) or e5c3's arm lift (that chapter only). Worn by Lily and Desmond (e5c3), Cheryl in the taxi (e5c5, from p53lily, R14)."
+   },
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "handson",
+    "secs": 5.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "petals",
+    "secs": 3.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "palmover",
+    "secs": 5.97,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "e4hermitb",
+  "file": "assets/e4hermitb.glb",
+  "bytes": 2438108,
+  "rig": "mixamo",
+  "joints": 66,
+  "fingers": true,
+  "chapters": [
+   "e4c3"
+  ],
+  "takes": [
+   {
+    "take": "Sitting_Answering_Questions",
+    "secs": 9.67,
+    "kind": "sit",
+    "note": "Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only."
+   },
+   {
+    "take": "Chair_Sit_Idle_M",
+    "secs": 10.67,
+    "kind": "sit",
+    "note": "Upright chair sit. From 1.5 s to 8.5 s the right hand goes to the chin and the head drops onto it: use 9.4-10.67 and 0-1.1 only (they join: the take loops). On generated bodies the forearms sink into the thighs in every seated library take: frame above the lap (R17) or e5c3's arm lift (that chapter only). Worn by Lily and Desmond (e5c3), Cheryl in the taxi (e5c5, from p53lily, R14)."
+   },
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "handson",
+    "secs": 5.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "petals",
+    "secs": 3.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "palmover",
+    "secs": 5.97,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "e4monkb",
+  "file": "assets/e4monkb.glb",
+  "bytes": 1261284,
+  "rig": "mixamo",
+  "joints": 66,
+  "fingers": true,
+  "chapters": [
+   "e4c3"
+  ],
+  "takes": [
+   {
+    "take": "Chair_Sit_Idle_M",
+    "secs": 10.67,
+    "kind": "sit",
+    "note": "Upright chair sit. From 1.5 s to 8.5 s the right hand goes to the chin and the head drops onto it: use 9.4-10.67 and 0-1.1 only (they join: the take loops). On generated bodies the forearms sink into the thighs in every seated library take: frame above the lap (R17) or e5c3's arm lift (that chapter only). Worn by Lily and Desmond (e5c3), Cheryl in the taxi (e5c5, from p53lily, R14)."
+   }
+  ]
+ },
+ {
+  "key": "e4monkc",
+  "file": "assets/e4monkc.glb",
+  "bytes": 1153192,
+  "rig": "mixamo",
+  "joints": 66,
+  "fingers": true,
+  "chapters": [
+   "e4c3"
+  ],
+  "takes": [
+   {
+    "take": "Chair_Sit_Idle_M",
+    "secs": 10.67,
+    "kind": "sit",
+    "note": "Upright chair sit. From 1.5 s to 8.5 s the right hand goes to the chin and the head drops onto it: use 9.4-10.67 and 0-1.1 only (they join: the take loops). On generated bodies the forearms sink into the thighs in every seated library take: frame above the lap (R17) or e5c3's arm lift (that chapter only). Worn by Lily and Desmond (e5c3), Cheryl in the taxi (e5c5, from p53lily, R14)."
+   }
+  ]
+ },
+ {
+  "key": "e4noi",
+  "file": "assets/e4noi.glb",
+  "bytes": 3238732,
+  "rig": "mixamo",
+  "joints": 28,
+  "fingers": true,
+  "chapters": [
+   "e4c1"
+  ],
+  "takes": [
+   {
+    "take": "Running",
+    "secs": 0.63,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.03,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Carry_Heavy_Object_Walk_inplace",
+    "secs": 6.5,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Finger_Wag_No",
+    "secs": 5.0,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Idle_4",
+    "secs": 13.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Talk_with_Hands_Open",
+    "secs": 3.97,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Walking_Woman",
+    "secs": 0.97,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Checkout_Gesture",
+    "secs": 6.47,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Wave_One_Hand",
+    "secs": 4.1,
+    "kind": "talk",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "e4pong",
+  "file": "assets/e4pong.glb",
+  "bytes": 2883700,
+  "rig": "mixamo",
+  "joints": 28,
+  "fingers": true,
+  "chapters": [
+   "e4c1",
+   "e4c2"
+  ],
+  "takes": [
+   {
+    "take": "Running",
+    "secs": 0.63,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.03,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Call_Gesture",
+    "secs": 7.5,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Chair_Sit_Idle_M",
+    "secs": 10.67,
+    "kind": "sit",
+    "note": "Upright chair sit. From 1.5 s to 8.5 s the right hand goes to the chin and the head drops onto it: use 9.4-10.67 and 0-1.1 only (they join: the take loops). On generated bodies the forearms sink into the thighs in every seated library take: frame above the lap (R17) or e5c3's arm lift (that chapter only). Worn by Lily and Desmond (e5c3), Cheryl in the taxi (e5c5, from p53lily, R14)."
+   },
+   {
+    "take": "Idle_4",
+    "secs": 13.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Phone_Call_Gesture",
+    "secs": 10.03,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Sit_Cross_Legged_on_Floor",
+    "secs": 2.5,
+    "kind": "sit",
+    "note": "Cross-legged on the floor (2.5 s)."
+   },
+   {
+    "take": "Sit_and_Doze_Off",
+    "secs": 17.3,
+    "kind": "sit",
+    "note": "Seated, head bowed and nodding the whole take (dips 8.5-9.5 s and 13.5-14 s, a jerk up at 10 and 14.5 s); its last pose is its first, so it loops cleanly. Hands sink 11-12 cm into the thighs: shoot from behind or above the lap. Worn by Darren (e5c2), Ryan's stool (e5c4), Cheryl asleep in the armchair (e5c5, from p52darren, R14)."
+   },
+   {
+    "take": "Sitting_Answering_Questions",
+    "secs": 9.67,
+    "kind": "sit",
+    "note": "Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only."
+   },
+   {
+    "take": "Talk_with_Left_Hand_on_Hip",
+    "secs": 5.17,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Talk_with_Right_Hand_Open",
+    "secs": 3.73,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Sit_Upright",
+    "secs": 5.3,
+    "kind": "sit",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "e4red",
+  "file": "assets/e4red.glb",
+  "bytes": 1668044,
+  "rig": "mixamo",
+  "joints": 50,
+  "fingers": true,
+  "chapters": [
+   "e4c3"
+  ],
+  "takes": [
+   {
+    "take": "Sitting_Answering_Questions",
+    "secs": 9.67,
+    "kind": "sit",
+    "note": "Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only."
+   },
+   {
+    "take": "Chair_Sit_Idle_M",
+    "secs": 10.67,
+    "kind": "sit",
+    "note": "Upright chair sit. From 1.5 s to 8.5 s the right hand goes to the chin and the head drops onto it: use 9.4-10.67 and 0-1.1 only (they join: the take loops). On generated bodies the forearms sink into the thighs in every seated library take: frame above the lap (R17) or e5c3's arm lift (that chapter only). Worn by Lily and Desmond (e5c3), Cheryl in the taxi (e5c5, from p53lily, R14)."
+   },
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "handson",
+    "secs": 5.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "petals",
+    "secs": 3.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "palmover",
+    "secs": 5.97,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "e4stall",
+  "file": "assets/e4stall.glb",
+  "bytes": 2329640,
+  "rig": "mixamo",
+  "joints": 28,
+  "fingers": true,
+  "chapters": [
+   "e4c1",
+   "e4c2"
+  ],
+  "takes": [
+   {
+    "take": "Running",
+    "secs": 0.63,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.03,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Alert_Quick_Turn_Right",
+    "secs": 2.8,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Idle_7",
+    "secs": 8.73,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Idle_Turn_Right",
+    "secs": 1.1,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Listening_Gesture",
+    "secs": 9.33,
+    "kind": "talk",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "e4ton",
+  "file": "assets/e4ton.glb",
+  "bytes": 1915300,
+  "rig": "mixamo",
+  "joints": 66,
+  "fingers": true,
+  "chapters": [
+   "e4c3",
+   "e4c5"
+  ],
+  "takes": [
+   {
+    "take": "Stand_and_Chat",
+    "secs": 5.17,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "seiza",
+    "secs": 7.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "prostrate",
+    "secs": 6.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "give",
+    "secs": 5.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.03,
+    "kind": "walk",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "e4white",
+  "file": "assets/e4white.glb",
+  "bytes": 1747820,
+  "rig": "mixamo",
+  "joints": 67,
+  "fingers": true,
+  "chapters": [
+   "e4c3"
+  ],
+  "takes": [
+   {
+    "take": "Sitting_Answering_Questions",
+    "secs": 9.67,
+    "kind": "sit",
+    "note": "Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only."
+   },
+   {
+    "take": "Chair_Sit_Idle_M",
+    "secs": 10.67,
+    "kind": "sit",
+    "note": "Upright chair sit. From 1.5 s to 8.5 s the right hand goes to the chin and the head drops onto it: use 9.4-10.67 and 0-1.1 only (they join: the take loops). On generated bodies the forearms sink into the thighs in every seated library take: frame above the lap (R17) or e5c3's arm lift (that chapter only). Worn by Lily and Desmond (e5c3), Cheryl in the taxi (e5c5, from p53lily, R14)."
+   },
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "handson",
+    "secs": 5.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "petals",
+    "secs": 3.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "palmover",
+    "secs": 5.97,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "encik",
+  "file": "assets/encik.glb",
+  "bytes": 817636,
+  "rig": "mixamo",
+  "joints": 66,
+  "fingers": true,
+  "chapters": [
+   "ch3",
+   "e2c2"
+  ],
+  "takes": [
+   {
+    "take": "mixamo.com",
+    "secs": 4.0,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "encik2",
+  "file": "assets/encik2.glb",
+  "bytes": 3264036,
+  "rig": "mixamo",
+  "joints": 27,
+  "fingers": true,
+  "chapters": [
+   "e2c1",
+   "e2c2",
+   "e2c5"
+  ],
+  "takes": [
+   {
+    "take": "Running",
+    "secs": 0.71,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.04,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Gesture_with_Hand_on_Gun",
+    "secs": 6.25,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Idle_9",
+    "secs": 2.08,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Talk_with_Left_Hand_Raised",
+    "secs": 4.71,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Talk_with_Left_Hand_on_Hip",
+    "secs": 5.25,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "restpose",
+    "secs": 0.08,
+    "kind": "stand",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "fbonosling",
+  "file": "assets/fbonosling.glb",
+  "bytes": 3937740,
+  "rig": "mixamo",
+  "joints": 27,
+  "fingers": true,
+  "chapters": [],
+  "takes": [
+   {
+    "take": "Running",
+    "secs": 0.71,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.04,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Gesture_with_Hand_on_Gun",
+    "secs": 6.25,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Gun_Hold_Left_Turn",
+    "secs": 3.75,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Idle_6",
+    "secs": 7.5,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Rifle_Charge_inplace",
+    "secs": 0.58,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Sit_and_Doze_Off",
+    "secs": 17.38,
+    "kind": "sit",
+    "note": "Seated, head bowed and nodding the whole take (dips 8.5-9.5 s and 13.5-14 s, a jerk up at 10 and 14.5 s); its last pose is its first, so it loops cleanly. Hands sink 11-12 cm into the thighs: shoot from behind or above the lap. Worn by Darren (e5c2), Ryan's stool (e5c4), Cheryl asleep in the armchair (e5c5, from p52darren, R14)."
+   },
+   {
+    "take": "Sleep_Normally",
+    "secs": 1.83,
+    "kind": "sit",
+    "note": ""
+   },
+   {
+    "take": "Talk_with_Left_Hand_Raised",
+    "secs": 4.71,
+    "kind": "talk",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "fbosling",
+  "file": "assets/fbosling.glb",
+  "bytes": 3912156,
+  "rig": "mixamo",
+  "joints": 27,
+  "fingers": true,
+  "chapters": [
+   "e2c1",
+   "e2c2",
+   "e2c3",
+   "e2c4"
+  ],
+  "takes": [
+   {
+    "take": "Running",
+    "secs": 0.71,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.04,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Gesture_with_Hand_on_Gun",
+    "secs": 6.25,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Gun_Hold_Left_Turn",
+    "secs": 3.75,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Idle_3",
+    "secs": 10.04,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Rifle_Charge_inplace",
+    "secs": 0.58,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Sit_and_Doze_Off",
+    "secs": 17.38,
+    "kind": "sit",
+    "note": "Seated, head bowed and nodding the whole take (dips 8.5-9.5 s and 13.5-14 s, a jerk up at 10 and 14.5 s); its last pose is its first, so it loops cleanly. Hands sink 11-12 cm into the thighs: shoot from behind or above the lap. Worn by Darren (e5c2), Ryan's stool (e5c4), Cheryl asleep in the armchair (e5c5, from p52darren, R14)."
+   },
+   {
+    "take": "Sleep_Normally",
+    "secs": 1.83,
+    "kind": "sit",
+    "note": ""
+   },
+   {
+    "take": "Talk_with_Left_Hand_Raised",
+    "secs": 4.71,
+    "kind": "talk",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "firstmaster",
+  "file": "assets/firstmaster.glb",
+  "bytes": 4280932,
+  "rig": "mixamo",
+  "joints": 28,
+  "fingers": true,
+  "chapters": [
+   "e4c1"
+  ],
+  "takes": [
+   {
+    "take": "Running",
+    "secs": 0.67,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.04,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Chair_Sit_Idle_M",
+    "secs": 10.71,
+    "kind": "sit",
+    "note": "Upright chair sit. From 1.5 s to 8.5 s the right hand goes to the chin and the head drops onto it: use 9.4-10.67 and 0-1.1 only (they join: the take loops). On generated bodies the forearms sink into the thighs in every seated library take: frame above the lap (R17) or e5c3's arm lift (that chapter only). Worn by Lily and Desmond (e5c3), Cheryl in the taxi (e5c5, from p53lily, R14)."
+   },
+   {
+    "take": "Sit_Cross_Legged_on_Floor",
+    "secs": 2.5,
+    "kind": "sit",
+    "note": "Cross-legged on the floor (2.5 s)."
+   },
+   {
+    "take": "Sit_Shout_Hands_on_Mouth",
+    "secs": 2.0,
+    "kind": "sit",
+    "note": ""
+   },
+   {
+    "take": "Sit_Thumbs_Up_Right",
+    "secs": 3.83,
+    "kind": "sit",
+    "note": ""
+   },
+   {
+    "take": "Sitting_Answering_Questions",
+    "secs": 9.71,
+    "kind": "sit",
+    "note": "Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only."
+   }
+  ]
+ },
+ {
+  "key": "ghostsoldier",
+  "file": "assets/ghostsoldier.glb",
+  "bytes": 1825448,
+  "rig": "mixamo",
+  "joints": 27,
+  "fingers": true,
+  "chapters": [],
+  "takes": [
+   {
+    "take": "Idle_6",
+    "secs": 7.5,
+    "kind": "stand",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "granny",
+  "file": "assets/granny.glb",
+  "bytes": 1080980,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "ch3",
+   "e3c4"
+  ],
+  "takes": [
+   {
+    "take": "Stand_and_Chat",
+    "secs": 5.2,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Talk_Passionately",
+    "secs": 10.3,
+    "kind": "talk",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "lersichin",
+  "file": "assets/lersichin.glb",
+  "bytes": 7786180,
+  "rig": "mixamo",
+  "joints": 28,
+  "fingers": true,
+  "chapters": [
+   "e4c2"
+  ],
+  "takes": [
+   {
+    "take": "Running",
+    "secs": 0.63,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.03,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Sit_Cross_Legged_on_Floor",
+    "secs": 2.5,
+    "kind": "sit",
+    "note": "Cross-legged on the floor (2.5 s)."
+   },
+   {
+    "take": "Sit_Thumbs_Up_Right",
+    "secs": 3.83,
+    "kind": "sit",
+    "note": ""
+   },
+   {
+    "take": "Sit_to_standTransition_Female_2",
+    "secs": 2.27,
+    "kind": "sit",
+    "note": ""
+   },
+   {
+    "take": "Sitting_Answering_Questions",
+    "secs": 9.67,
+    "kind": "sit",
+    "note": "Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only."
+   },
+   {
+    "take": "Stand_Talking_Angry",
+    "secs": 20.8,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Talk_Passionately",
+    "secs": 10.27,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Talk_with_Hands_Open",
+    "secs": 3.97,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Talk_with_Left_Hand_Raised",
+    "secs": 4.63,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Talk_with_Right_Hand_Open",
+    "secs": 3.73,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "mage_soell_cast_3",
+    "secs": 3.33,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "medium",
+  "file": "assets/medium.glb",
+  "bytes": 4237796,
+  "rig": "mixamo",
+  "joints": 28,
+  "fingers": true,
+  "chapters": [
+   "e3c3"
+  ],
+  "takes": [
+   {
+    "take": "Running",
+    "secs": 0.63,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.03,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Chair_Sit_Idle_M",
+    "secs": 10.67,
+    "kind": "sit",
+    "note": "Upright chair sit. From 1.5 s to 8.5 s the right hand goes to the chin and the head drops onto it: use 9.4-10.67 and 0-1.1 only (they join: the take loops). On generated bodies the forearms sink into the thighs in every seated library take: frame above the lap (R17) or e5c3's arm lift (that chapter only). Worn by Lily and Desmond (e5c3), Cheryl in the taxi (e5c5, from p53lily, R14)."
+   },
+   {
+    "take": "Sit_Finger_Wag_No",
+    "secs": 3.97,
+    "kind": "sit",
+    "note": ""
+   },
+   {
+    "take": "Sitting_Answering_Questions",
+    "secs": 9.67,
+    "kind": "sit",
+    "note": "Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only."
+   },
+   {
+    "take": "Stand_Talking_Angry",
+    "secs": 20.8,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Talk_Passionately",
+    "secs": 10.27,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Talk_with_Left_Hand_Raised",
+    "secs": 4.63,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Talk_with_Left_Hand_on_Hip",
+    "secs": 5.17,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Talk_with_Right_Hand_Open",
+    "secs": 3.73,
+    "kind": "talk",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "monk",
+  "file": "assets/monk.glb",
+  "bytes": 3130664,
+  "rig": "mixamo",
+  "joints": 28,
+  "fingers": true,
+  "chapters": [
+   "e3c1"
+  ],
+  "takes": [
+   {
+    "take": "Running",
+    "secs": 0.67,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.04,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Sit_Cross_Legged_on_Floor",
+    "secs": 2.5,
+    "kind": "sit",
+    "note": "Cross-legged on the floor (2.5 s)."
+   },
+   {
+    "take": "Sit_Thumbs_Up_Right",
+    "secs": 3.83,
+    "kind": "sit",
+    "note": ""
+   },
+   {
+    "take": "Sitting_Answering_Questions",
+    "secs": 9.71,
+    "kind": "sit",
+    "note": "Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only."
+   }
+  ]
+ },
+ {
+  "key": "monkrow",
+  "file": "assets/monkrow.glb",
+  "bytes": 492896,
+  "rig": "mixamo",
+  "joints": 28,
+  "fingers": true,
+  "chapters": [
+   "e3c2",
+   "e4c3"
+  ],
+  "takes": [
+   {
+    "take": "Sit_Cross_Legged_on_Floor",
+    "secs": 2.5,
+    "kind": "sit",
+    "note": "Cross-legged on the floor (2.5 s)."
+   }
+  ]
+ },
+ {
+  "key": "monkshop",
+  "file": "assets/monkshop.glb",
+  "bytes": 1823604,
+  "rig": "mixamo",
+  "joints": 28,
+  "fingers": true,
+  "chapters": [
+   "e3c3",
+   "e3c4",
+   "e3c5",
+   "e4c3"
+  ],
+  "takes": [
+   {
+    "take": "Running",
+    "secs": 0.67,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.04,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Sit_Cross_Legged_on_Floor",
+    "secs": 2.5,
+    "kind": "sit",
+    "note": "Cross-legged on the floor (2.5 s)."
+   },
+   {
+    "take": "Sit_Thumbs_Up_Right",
+    "secs": 3.83,
+    "kind": "sit",
+    "note": ""
+   },
+   {
+    "take": "Sitting_Answering_Questions",
+    "secs": 9.71,
+    "kind": "sit",
+    "note": "Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only."
+   }
+  ]
+ },
+ {
+  "key": "mother",
+  "file": "assets/mother.glb",
+  "bytes": 1442960,
+  "rig": "mixamo",
+  "joints": 66,
+  "fingers": true,
+  "chapters": [
+   "ch2",
+   "ch5"
+  ],
+  "takes": [
+   {
+    "take": "mixamo.com",
+    "secs": 8.33,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "owner",
+  "file": "assets/owner.glb",
+  "bytes": 3093928,
+  "rig": "mixamo",
+  "joints": 28,
+  "fingers": true,
+  "chapters": [
+   "e3c3",
+   "e3c4",
+   "e3c5",
+   "e4c1"
+  ],
+  "takes": [
+   {
+    "take": "Running",
+    "secs": 0.63,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.03,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Chair_Sit_Idle_M",
+    "secs": 10.67,
+    "kind": "sit",
+    "note": "Upright chair sit. From 1.5 s to 8.5 s the right hand goes to the chin and the head drops onto it: use 9.4-10.67 and 0-1.1 only (they join: the take loops). On generated bodies the forearms sink into the thighs in every seated library take: frame above the lap (R17) or e5c3's arm lift (that chapter only). Worn by Lily and Desmond (e5c3), Cheryl in the taxi (e5c5, from p53lily, R14)."
+   },
+   {
+    "take": "Discuss_While_Moving",
+    "secs": 8.0,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Stand_Talking_Angry",
+    "secs": 20.8,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Talk_Passionately",
+    "secs": 10.27,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Talk_with_Hands_Open",
+    "secs": 3.97,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Walk_Fight_Forward",
+    "secs": 1.7,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Walk_to_Sit",
+    "secs": 8.33,
+    "kind": "sit",
+    "note": ""
+   },
+   {
+    "take": "Idle_9",
+    "secs": 2.07,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "mixamo.com",
+    "secs": 5.3,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p4amma",
+  "file": "assets/p4amma.glb",
+  "bytes": 2408400,
+  "rig": "mixamo",
+  "joints": 70,
+  "fingers": true,
+  "chapters": [
+   "e4c4"
+  ],
+  "takes": [
+   {
+    "take": "Sitting_Answering_Questions",
+    "secs": 9.67,
+    "kind": "sit",
+    "note": "Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only."
+   },
+   {
+    "take": "wsit",
+    "secs": 7.97,
+    "kind": "sit",
+    "note": "A wheelchair sit: hands in the lap, the back reclined 27 cm behind the hips (needs a seat back that takes it)."
+   },
+   {
+    "take": "wturn",
+    "secs": 3.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "trance",
+    "secs": 9.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "rise",
+    "secs": 4.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "steps",
+    "secs": 5.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "lamp",
+    "secs": 5.97,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p4appa",
+  "file": "assets/p4appa.glb",
+  "bytes": 1066296,
+  "rig": "mixamo",
+  "joints": 66,
+  "fingers": true,
+  "chapters": [
+   "e4c4"
+  ],
+  "takes": [
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "aturn",
+    "secs": 4.97,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p4large",
+  "file": "assets/p4large.glb",
+  "bytes": 898960,
+  "rig": "mixamo",
+  "joints": 66,
+  "fingers": true,
+  "chapters": [
+   "e4c4"
+  ],
+  "takes": [
+   {
+    "take": "lumber",
+    "secs": 5.97,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p4mala",
+  "file": "assets/p4mala.glb",
+  "bytes": 2446320,
+  "rig": "mixamo",
+  "joints": 66,
+  "fingers": true,
+  "chapters": [
+   "e4c4",
+   "e5c2"
+  ],
+  "takes": [
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Listening_Gesture",
+    "secs": 9.33,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Stand_and_Chat",
+    "secs": 5.17,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Talk_with_Right_Hand_Open",
+    "secs": 3.73,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.03,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "lightlamp",
+    "secs": 5.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "kneelhold",
+    "secs": 5.97,
+    "kind": "sit",
+    "note": ""
+   },
+   {
+    "take": "scream",
+    "secs": 3.97,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p4oppress",
+  "file": "assets/p4oppress.glb",
+  "bytes": 1435780,
+  "rig": "mixamo",
+  "joints": 66,
+  "fingers": true,
+  "chapters": [
+   "e4c4"
+  ],
+  "takes": [
+   {
+    "take": "cling",
+    "secs": 7.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "oturn",
+    "secs": 4.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "claw",
+    "secs": 4.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "cry",
+    "secs": 4.97,
+    "kind": "react",
+    "note": ""
+   },
+   {
+    "take": "torn",
+    "secs": 2.97,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p4ravi",
+  "file": "assets/p4ravi.glb",
+  "bytes": 2368724,
+  "rig": "mixamo",
+  "joints": 66,
+  "fingers": true,
+  "chapters": [
+   "e4c4",
+   "e5c2"
+  ],
+  "takes": [
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Listening_Gesture",
+    "secs": 9.33,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Stand_and_Chat",
+    "secs": 5.17,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Talk_with_Hands_Open",
+    "secs": 3.97,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.03,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "rush",
+    "secs": 2.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "kneelhold",
+    "secs": 5.97,
+    "kind": "sit",
+    "note": ""
+   },
+   {
+    "take": "struggle",
+    "secs": 5.97,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p4wander",
+  "file": "assets/p4wander.glb",
+  "bytes": 1001124,
+  "rig": "mixamo",
+  "joints": 66,
+  "fingers": true,
+  "chapters": [
+   "e4c4"
+  ],
+  "takes": [
+   {
+    "take": "creep",
+    "secs": 5.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "crawl",
+    "secs": 5.97,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p51grace",
+  "file": "assets/p51grace.glb",
+  "bytes": 2129292,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "e5c1"
+  ],
+  "takes": [
+   {
+    "take": "Armature|clip0|baselayer",
+    "secs": 0.03,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "gsofa",
+    "secs": 11.33,
+    "kind": "sit",
+    "note": "Written for Grace (text-to-motion): restless on a sofa, twisting a strap; e5c1 laid her hands by code (refused since R35 to R37)."
+   },
+   {
+    "take": "rise",
+    "secs": 4.7,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Sitting_Answering_Questions",
+    "secs": 9.67,
+    "kind": "sit",
+    "note": "Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only."
+   },
+   {
+    "take": "Walking",
+    "secs": 1.07,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Idle",
+    "secs": 5.97,
+    "kind": "stand",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p51graceh",
+  "file": "assets/p51graceh.glb",
+  "bytes": 7971320,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "e5c1"
+  ],
+  "takes": [
+   {
+    "take": "Armature|clip0|baselayer",
+    "secs": 0.03,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p51marcus",
+  "file": "assets/p51marcus.glb",
+  "bytes": 1611472,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "e5c1",
+   "e5c4"
+  ],
+  "takes": [
+   {
+    "take": "Armature|clip0|baselayer",
+    "secs": 0.03,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Sitting_Answering_Questions",
+    "secs": 9.67,
+    "kind": "sit",
+    "note": "Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only."
+   },
+   {
+    "take": "Stand_and_Chat",
+    "secs": 5.17,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Talk_with_Hands_Open",
+    "secs": 3.97,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.07,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Idle",
+    "secs": 5.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Sit_Rest",
+    "secs": 5.97,
+    "kind": "sit",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p51marcush",
+  "file": "assets/p51marcush.glb",
+  "bytes": 4431308,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "e5c1",
+   "e5c4"
+  ],
+  "takes": [
+   {
+    "take": "Armature|clip0|baselayer",
+    "secs": 0.03,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p52darren",
+  "file": "assets/p52darren.glb",
+  "bytes": 2155220,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "e5c2",
+   "e5c4"
+  ],
+  "takes": [
+   {
+    "take": "Armature|clip0|baselayer",
+    "secs": 0.03,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Idle",
+    "secs": 5.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.07,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Sit_Rest",
+    "secs": 5.97,
+    "kind": "sit",
+    "note": ""
+   },
+   {
+    "take": "Taken",
+    "secs": 9.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Lie_Side",
+    "secs": 7.97,
+    "kind": "sit",
+    "note": ""
+   },
+   {
+    "take": "Sit_Up",
+    "secs": 5.97,
+    "kind": "sit",
+    "note": ""
+   },
+   {
+    "take": "Sitting_Answering_Questions",
+    "secs": 9.67,
+    "kind": "sit",
+    "note": "Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only."
+   },
+   {
+    "take": "Sit_and_Doze_Off",
+    "secs": 17.3,
+    "kind": "sit",
+    "note": "Seated, head bowed and nodding the whole take (dips 8.5-9.5 s and 13.5-14 s, a jerk up at 10 and 14.5 s); its last pose is its first, so it loops cleanly. Hands sink 11-12 cm into the thighs: shoot from behind or above the lap. Worn by Darren (e5c2), Ryan's stool (e5c4), Cheryl asleep in the armchair (e5c5, from p52darren, R14)."
+   },
+   {
+    "take": "Chair_Sit_Idle_M",
+    "secs": 10.67,
+    "kind": "sit",
+    "note": "Upright chair sit. From 1.5 s to 8.5 s the right hand goes to the chin and the head drops onto it: use 9.4-10.67 and 0-1.1 only (they join: the take loops). On generated bodies the forearms sink into the thighs in every seated library take: frame above the lap (R17) or e5c3's arm lift (that chapter only). Worn by Lily and Desmond (e5c3), Cheryl in the taxi (e5c5, from p53lily, R14)."
+   },
+   {
+    "take": "Sleep_Normally",
+    "secs": 1.7,
+    "kind": "sit",
+    "note": ""
+   },
+   {
+    "take": "Wake_Up_and_Look_Up",
+    "secs": 3.5,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "sleep",
+    "secs": 5.7,
+    "kind": "sit",
+    "note": ""
+   },
+   {
+    "take": "Cough_While_Sleeping",
+    "secs": 1.67,
+    "kind": "sit",
+    "note": ""
+   },
+   {
+    "take": "Groan_Holding_Stomach_in_Sleep",
+    "secs": 2.17,
+    "kind": "sit",
+    "note": ""
+   },
+   {
+    "take": "Taken2",
+    "secs": 9.97,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p52darrenh",
+  "file": "assets/p52darrenh.glb",
+  "bytes": 4239024,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "e5c2",
+   "e5c4"
+  ],
+  "takes": [
+   {
+    "take": "Armature|clip0|baselayer",
+    "secs": 0.03,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p53desmond",
+  "file": "assets/p53desmond.glb",
+  "bytes": 1718636,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "e5c3"
+  ],
+  "takes": [
+   {
+    "take": "Armature|clip0|baselayer",
+    "secs": 0.03,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.07,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Listening_Gesture",
+    "secs": 9.33,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Stand_and_Chat",
+    "secs": 5.17,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Talk_with_Hands_Open",
+    "secs": 3.97,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Chair_Sit_Idle_M",
+    "secs": 10.67,
+    "kind": "sit",
+    "note": "Upright chair sit. From 1.5 s to 8.5 s the right hand goes to the chin and the head drops onto it: use 9.4-10.67 and 0-1.1 only (they join: the take loops). On generated bodies the forearms sink into the thighs in every seated library take: frame above the lap (R17) or e5c3's arm lift (that chapter only). Worn by Lily and Desmond (e5c3), Cheryl in the taxi (e5c5, from p53lily, R14)."
+   },
+   {
+    "take": "Run_02",
+    "secs": 0.7,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Run_03",
+    "secs": 0.8,
+    "kind": "walk",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p53desmondh",
+  "file": "assets/p53desmondh.glb",
+  "bytes": 3908644,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "e5c3",
+   "e5c4"
+  ],
+  "takes": [
+   {
+    "take": "Armature|clip0|baselayer",
+    "secs": 0.03,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p53lily",
+  "file": "assets/p53lily.glb",
+  "bytes": 2032588,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "e5c3"
+  ],
+  "takes": [
+   {
+    "take": "Armature|clip0|baselayer",
+    "secs": 0.03,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.07,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Stand_and_Chat",
+    "secs": 5.17,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Talk_with_Right_Hand_Open",
+    "secs": 3.73,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Sitting_Answering_Questions",
+    "secs": 9.67,
+    "kind": "sit",
+    "note": "Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only."
+   },
+   {
+    "take": "Chair_Sit_Idle_M",
+    "secs": 10.67,
+    "kind": "sit",
+    "note": "Upright chair sit. From 1.5 s to 8.5 s the right hand goes to the chin and the head drops onto it: use 9.4-10.67 and 0-1.1 only (they join: the take loops). On generated bodies the forearms sink into the thighs in every seated library take: frame above the lap (R17) or e5c3's arm lift (that chapter only). Worn by Lily and Desmond (e5c3), Cheryl in the taxi (e5c5, from p53lily, R14)."
+   }
+  ]
+ },
+ {
+  "key": "p53lilyh",
+  "file": "assets/p53lilyh.glb",
+  "bytes": 4472664,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "e5c3",
+   "e5c4"
+  ],
+  "takes": [
+   {
+    "take": "Armature|clip0|baselayer",
+    "secs": 0.03,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p53pim",
+  "file": "assets/p53pim.glb",
+  "bytes": 1588324,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "e5c3"
+  ],
+  "takes": [
+   {
+    "take": "Armature|clip0|baselayer",
+    "secs": 0.03,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.07,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Stand_and_Chat",
+    "secs": 5.17,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Talk_with_Right_Hand_Open",
+    "secs": 3.73,
+    "kind": "talk",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p53pimh",
+  "file": "assets/p53pimh.glb",
+  "bytes": 3964104,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "e5c3"
+  ],
+  "takes": [
+   {
+    "take": "Armature|clip0|baselayer",
+    "secs": 0.03,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p54benny",
+  "file": "assets/p54benny.glb",
+  "bytes": 1946316,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "e5c4"
+  ],
+  "takes": [
+   {
+    "take": "Armature|clip0|baselayer",
+    "secs": 0.03,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.07,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Idle",
+    "secs": 4.0,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Idle_02",
+    "secs": 1.87,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Idle_03",
+    "secs": 4.27,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Talk_with_Hands_Open",
+    "secs": 3.97,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Relax_Stand",
+    "secs": 7.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Hands_Pockets",
+    "secs": 7.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Running",
+    "secs": 0.67,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Fall_Down",
+    "secs": 2.3,
+    "kind": "react",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p54bennyh",
+  "file": "assets/p54bennyh.glb",
+  "bytes": 4081992,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "e5c4"
+  ],
+  "takes": [
+   {
+    "take": "Armature|clip0|baselayer",
+    "secs": 0.03,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p54desmond",
+  "file": "assets/p54desmond.glb",
+  "bytes": 2014696,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "e5c4"
+  ],
+  "takes": [
+   {
+    "take": "Armature|clip0|baselayer",
+    "secs": 0.03,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.07,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Listening_Gesture",
+    "secs": 9.33,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Stand_and_Chat",
+    "secs": 5.17,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Talk_with_Hands_Open",
+    "secs": 3.97,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Chair_Sit_Idle_M",
+    "secs": 10.67,
+    "kind": "sit",
+    "note": "Upright chair sit. From 1.5 s to 8.5 s the right hand goes to the chin and the head drops onto it: use 9.4-10.67 and 0-1.1 only (they join: the take loops). On generated bodies the forearms sink into the thighs in every seated library take: frame above the lap (R17) or e5c3's arm lift (that chapter only). Worn by Lily and Desmond (e5c3), Cheryl in the taxi (e5c5, from p53lily, R14)."
+   },
+   {
+    "take": "Run_02",
+    "secs": 0.7,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Run_03",
+    "secs": 0.8,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Relax_Stand",
+    "secs": 7.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Hands_Pockets",
+    "secs": 7.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Running",
+    "secs": 0.67,
+    "kind": "walk",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p54gpontianak",
+  "file": "assets/p54gpontianak.glb",
+  "bytes": 1684296,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "e5c4"
+  ],
+  "takes": [
+   {
+    "take": "Armature|clip0|baselayer",
+    "secs": 0.03,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.07,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Running",
+    "secs": 0.67,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Zombie_Scream",
+    "secs": 2.8,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Charged_Spell_Cast",
+    "secs": 2.67,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Left_Slash",
+    "secs": 3.17,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Hit_Reaction",
+    "secs": 1.63,
+    "kind": "react",
+    "note": ""
+   },
+   {
+    "take": "BeHit_FlyUp",
+    "secs": 1.5,
+    "kind": "react",
+    "note": ""
+   },
+   {
+    "take": "Float",
+    "secs": 3.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Claw",
+    "secs": 2.47,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p54gredlady",
+  "file": "assets/p54gredlady.glb",
+  "bytes": 1150792,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "e5c4"
+  ],
+  "takes": [
+   {
+    "take": "Armature|clip0|baselayer",
+    "secs": 0.03,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.07,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Zombie_Scream",
+    "secs": 2.8,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Hit_Reaction",
+    "secs": 1.63,
+    "kind": "react",
+    "note": ""
+   },
+   {
+    "take": "BeHit_FlyUp",
+    "secs": 1.5,
+    "kind": "react",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p54gsoldier",
+  "file": "assets/p54gsoldier.glb",
+  "bytes": 1525516,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "e5c4"
+  ],
+  "takes": [
+   {
+    "take": "Armature|clip0|baselayer",
+    "secs": 0.03,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.07,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Running",
+    "secs": 0.67,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Shot_and_Fall_Backward",
+    "secs": 3.5,
+    "kind": "react",
+    "note": ""
+   },
+   {
+    "take": "Hit_Reaction",
+    "secs": 1.63,
+    "kind": "react",
+    "note": ""
+   },
+   {
+    "take": "March",
+    "secs": 3.97,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Grab",
+    "secs": 2.97,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p54gsoldierfar",
+  "file": "assets/p54gsoldierfar.glb",
+  "bytes": 1315480,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "e5c4"
+  ],
+  "takes": [
+   {
+    "take": "Armature|clip0|baselayer",
+    "secs": 0.03,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.07,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Running",
+    "secs": 0.67,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Shot_and_Fall_Backward",
+    "secs": 3.5,
+    "kind": "react",
+    "note": ""
+   },
+   {
+    "take": "Hit_Reaction",
+    "secs": 1.63,
+    "kind": "react",
+    "note": ""
+   },
+   {
+    "take": "March",
+    "secs": 3.97,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Grab",
+    "secs": 2.97,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p54jason",
+  "file": "assets/p54jason.glb",
+  "bytes": 2207628,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "e5c4"
+  ],
+  "takes": [
+   {
+    "take": "Armature|clip0|baselayer",
+    "secs": 0.03,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.07,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Long_Breathe_and_Look_Around",
+    "secs": 11.27,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Talk_with_Hands_Open",
+    "secs": 3.97,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Listening_Gesture",
+    "secs": 9.33,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Relax_Stand",
+    "secs": 7.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Hands_Pockets",
+    "secs": 7.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Running",
+    "secs": 0.67,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Kneel_Stand",
+    "secs": 2.57,
+    "kind": "sit",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p54jasonh",
+  "file": "assets/p54jasonh.glb",
+  "bytes": 4339616,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "e5c4"
+  ],
+  "takes": [
+   {
+    "take": "Armature|clip0|baselayer",
+    "secs": 0.03,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p54lily",
+  "file": "assets/p54lily.glb",
+  "bytes": 2328572,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "e5c4"
+  ],
+  "takes": [
+   {
+    "take": "Armature|clip0|baselayer",
+    "secs": 0.03,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.07,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Stand_and_Chat",
+    "secs": 5.17,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Talk_with_Right_Hand_Open",
+    "secs": 3.73,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Sitting_Answering_Questions",
+    "secs": 9.67,
+    "kind": "sit",
+    "note": "Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only."
+   },
+   {
+    "take": "Chair_Sit_Idle_M",
+    "secs": 10.67,
+    "kind": "sit",
+    "note": "Upright chair sit. From 1.5 s to 8.5 s the right hand goes to the chin and the head drops onto it: use 9.4-10.67 and 0-1.1 only (they join: the take loops). On generated bodies the forearms sink into the thighs in every seated library take: frame above the lap (R17) or e5c3's arm lift (that chapter only). Worn by Lily and Desmond (e5c3), Cheryl in the taxi (e5c5, from p53lily, R14)."
+   },
+   {
+    "take": "Relax_Stand",
+    "secs": 7.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Hands_Pockets",
+    "secs": 7.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Running",
+    "secs": 0.67,
+    "kind": "walk",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p54mala",
+  "file": "assets/p54mala.glb",
+  "bytes": 2550056,
+  "rig": "mixamo",
+  "joints": 66,
+  "fingers": true,
+  "chapters": [
+   "e5c4"
+  ],
+  "takes": [
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Listening_Gesture",
+    "secs": 9.33,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Stand_and_Chat",
+    "secs": 5.17,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Talk_with_Right_Hand_Open",
+    "secs": 3.73,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.03,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "lightlamp",
+    "secs": 5.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "kneelhold",
+    "secs": 5.97,
+    "kind": "sit",
+    "note": ""
+   },
+   {
+    "take": "scream",
+    "secs": 3.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Running",
+    "secs": 0.63,
+    "kind": "walk",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p54meiling",
+  "file": "assets/p54meiling.glb",
+  "bytes": 1809788,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "e5c4"
+  ],
+  "takes": [
+   {
+    "take": "Armature|clip0|baselayer",
+    "secs": 0.03,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.07,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Idle",
+    "secs": 4.0,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Idle_02",
+    "secs": 1.87,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Idle_03",
+    "secs": 4.27,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Talk_with_Right_Hand_Open",
+    "secs": 3.73,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Relax_Stand",
+    "secs": 7.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Hands_Pockets",
+    "secs": 7.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Running",
+    "secs": 0.67,
+    "kind": "walk",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p54meilingh",
+  "file": "assets/p54meilingh.glb",
+  "bytes": 3846136,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "e5c4"
+  ],
+  "takes": [
+   {
+    "take": "Armature|clip0|baselayer",
+    "secs": 0.03,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p54ravi",
+  "file": "assets/p54ravi.glb",
+  "bytes": 2473720,
+  "rig": "mixamo",
+  "joints": 66,
+  "fingers": true,
+  "chapters": [
+   "e5c4"
+  ],
+  "takes": [
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Listening_Gesture",
+    "secs": 9.33,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Stand_and_Chat",
+    "secs": 5.17,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Talk_with_Hands_Open",
+    "secs": 3.97,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.03,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "rush",
+    "secs": 2.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "kneelhold",
+    "secs": 5.97,
+    "kind": "sit",
+    "note": ""
+   },
+   {
+    "take": "struggle",
+    "secs": 5.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Running",
+    "secs": 0.63,
+    "kind": "walk",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p54rose",
+  "file": "assets/p54rose.glb",
+  "bytes": 1842788,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "e5c4"
+  ],
+  "takes": [
+   {
+    "take": "Armature|clip0|baselayer",
+    "secs": 0.03,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.07,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Idle",
+    "secs": 4.0,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Idle_02",
+    "secs": 1.87,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Idle_03",
+    "secs": 4.27,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Talk_with_Right_Hand_Open",
+    "secs": 3.73,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Relax_Stand",
+    "secs": 7.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Hands_Pockets",
+    "secs": 7.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Running",
+    "secs": 0.67,
+    "kind": "walk",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p54roseh",
+  "file": "assets/p54roseh.glb",
+  "bytes": 3904424,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "e5c4"
+  ],
+  "takes": [
+   {
+    "take": "Armature|clip0|baselayer",
+    "secs": 0.03,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p54ryan",
+  "file": "assets/p54ryan.glb",
+  "bytes": 1895468,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "e5c4"
+  ],
+  "takes": [
+   {
+    "take": "Armature|clip0|baselayer",
+    "secs": 0.03,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.07,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Idle_4",
+    "secs": 13.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Stand_and_Chat",
+    "secs": 5.17,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Listening_Gesture",
+    "secs": 9.33,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Chair_Sit_Idle_M",
+    "secs": 10.67,
+    "kind": "sit",
+    "note": "Upright chair sit. From 1.5 s to 8.5 s the right hand goes to the chin and the head drops onto it: use 9.4-10.67 and 0-1.1 only (they join: the take loops). On generated bodies the forearms sink into the thighs in every seated library take: frame above the lap (R17) or e5c3's arm lift (that chapter only). Worn by Lily and Desmond (e5c3), Cheryl in the taxi (e5c5, from p53lily, R14)."
+   },
+   {
+    "take": "Sit_and_Doze_Off",
+    "secs": 17.33,
+    "kind": "sit",
+    "note": "Seated, head bowed and nodding the whole take (dips 8.5-9.5 s and 13.5-14 s, a jerk up at 10 and 14.5 s); its last pose is its first, so it loops cleanly. Hands sink 11-12 cm into the thighs: shoot from behind or above the lap. Worn by Darren (e5c2), Ryan's stool (e5c4), Cheryl asleep in the armchair (e5c5, from p52darren, R14)."
+   },
+   {
+    "take": "Relax_Stand",
+    "secs": 7.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Hands_Pockets",
+    "secs": 7.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Running",
+    "secs": 0.67,
+    "kind": "walk",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p54ryanh",
+  "file": "assets/p54ryanh.glb",
+  "bytes": 3768424,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "e5c4"
+  ],
+  "takes": [
+   {
+    "take": "Armature|clip0|baselayer",
+    "secs": 0.03,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p55cheryl",
+  "file": "assets/p55cheryl.glb",
+  "bytes": 2358848,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "e5c5"
+  ],
+  "takes": [
+   {
+    "take": "Armature|clip0|baselayer",
+    "secs": 0.03,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.07,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Listening_Gesture",
+    "secs": 9.33,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Talk_with_Hands_Open",
+    "secs": 3.97,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Step_Back",
+    "secs": 0.87,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "SideLying_Reach_Help",
+    "secs": 14.67,
+    "kind": "sit",
+    "note": ""
+   },
+   {
+    "take": "Stand_Up1",
+    "secs": 8.27,
+    "kind": "react",
+    "note": ""
+   },
+   {
+    "take": "Catching_Breath",
+    "secs": 7.0,
+    "kind": "react",
+    "note": ""
+   },
+   {
+    "take": "Cry_Seated",
+    "secs": 5.97,
+    "kind": "sit",
+    "note": ""
+   },
+   {
+    "take": "Tremble",
+    "secs": 4.97,
+    "kind": "react",
+    "note": ""
+   },
+   {
+    "take": "Sit_and_Doze_Off",
+    "secs": 17.3,
+    "kind": "sit",
+    "note": "Seated, head bowed and nodding the whole take (dips 8.5-9.5 s and 13.5-14 s, a jerk up at 10 and 14.5 s); its last pose is its first, so it loops cleanly. Hands sink 11-12 cm into the thighs: shoot from behind or above the lap. Worn by Darren (e5c2), Ryan's stool (e5c4), Cheryl asleep in the armchair (e5c5, from p52darren, R14)."
+   },
+   {
+    "take": "Chair_Sit_Idle_M",
+    "secs": 10.67,
+    "kind": "sit",
+    "note": "Upright chair sit. From 1.5 s to 8.5 s the right hand goes to the chin and the head drops onto it: use 9.4-10.67 and 0-1.1 only (they join: the take loops). On generated bodies the forearms sink into the thighs in every seated library take: frame above the lap (R17) or e5c3's arm lift (that chapter only). Worn by Lily and Desmond (e5c3), Cheryl in the taxi (e5c5, from p53lily, R14)."
+   }
+  ]
+ },
+ {
+  "key": "p55cherylh",
+  "file": "assets/p55cherylh.glb",
+  "bytes": 4365548,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "e5c5"
+  ],
+  "takes": [
+   {
+    "take": "Armature|clip0|baselayer",
+    "secs": 0.03,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p55clerk",
+  "file": "assets/p55clerk.glb",
+  "bytes": 1260096,
+  "rig": "mixamo",
+  "joints": 66,
+  "fingers": true,
+  "chapters": [
+   "e5c5"
+  ],
+  "takes": [
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "seiza",
+    "secs": 7.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "prostrate",
+    "secs": 6.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "offer",
+    "secs": 6.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "sway",
+    "secs": 9.97,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p5collector",
+  "file": "assets/p5collector.glb",
+  "bytes": 4165084,
+  "rig": "meshy",
+  "joints": 26,
+  "fingers": false,
+  "chapters": [
+   "e4c5"
+  ],
+  "takes": [
+   {
+    "take": "Sitting_Answering_Questions",
+    "secs": 9.67,
+    "kind": "sit",
+    "note": "Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only."
+   },
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Talk_with_Hands_Open",
+    "secs": 3.97,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.03,
+    "kind": "walk",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p5jun",
+  "file": "assets/p5jun.glb",
+  "bytes": 1605020,
+  "rig": "mixamo",
+  "joints": 66,
+  "fingers": true,
+  "chapters": [
+   "e4c5",
+   "e5c2"
+  ],
+  "takes": [
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Listening_Gesture",
+    "secs": 9.33,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Stand_and_Chat",
+    "secs": 5.17,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Talk_with_Right_Hand_Open",
+    "secs": 3.73,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.03,
+    "kind": "walk",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p5koh",
+  "file": "assets/p5koh.glb",
+  "bytes": 1963024,
+  "rig": "mixamo",
+  "joints": 66,
+  "fingers": true,
+  "chapters": [
+   "e4c5",
+   "e5c2"
+  ],
+  "takes": [
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Listening_Gesture",
+    "secs": 9.33,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Stand_and_Chat",
+    "secs": 5.17,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Talk_with_Hands_Open",
+    "secs": 3.97,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.03,
+    "kind": "walk",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p5pho",
+  "file": "assets/p5pho.glb",
+  "bytes": 9102220,
+  "rig": "mixamo",
+  "joints": 251,
+  "fingers": true,
+  "chapters": [
+   "e4c5",
+   "e5c1"
+  ],
+  "takes": [
+   {
+    "take": "Running",
+    "secs": 0.63,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.03,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Charged_Spell_Cast",
+    "secs": 2.67,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Charged_Spell_Cast_1",
+    "secs": 4.3,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Right_Hand_Sword_Slash",
+    "secs": 1.5,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Sit_Cheer_with_Left_Hand",
+    "secs": 2.67,
+    "kind": "sit",
+    "note": ""
+   },
+   {
+    "take": "Sit_Cross_Legged_on_Floor",
+    "secs": 2.5,
+    "kind": "sit",
+    "note": "Cross-legged on the floor (2.5 s)."
+   },
+   {
+    "take": "Sit_Shout_Hands_on_Mouth",
+    "secs": 2.0,
+    "kind": "sit",
+    "note": ""
+   },
+   {
+    "take": "Sit_to_Stand_Transition_M",
+    "secs": 6.17,
+    "kind": "sit",
+    "note": ""
+   },
+   {
+    "take": "Sitting_Answering_Questions",
+    "secs": 9.67,
+    "kind": "sit",
+    "note": "Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only."
+   },
+   {
+    "take": "Talk_with_Hands_Open",
+    "secs": 3.97,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Talk_with_Left_Hand_on_Hip",
+    "secs": 5.17,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "mage_soell_cast",
+    "secs": 2.27,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "mage_soell_cast_3",
+    "secs": 3.33,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "mage_soell_cast_4",
+    "secs": 2.2,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "mage_soell_cast_5",
+    "secs": 11.37,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "mage_soell_cast_6",
+    "secs": 2.3,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "mage_soell_cast_7",
+    "secs": 2.67,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "mage_soell_cast_8",
+    "secs": 1.33,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p5praicome",
+  "file": "assets/p5praicome.glb",
+  "bytes": 634200,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "e4c5"
+  ],
+  "takes": [
+   {
+    "take": "Armature|clip0|baselayer",
+    "secs": 0.03,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Idle_3",
+    "secs": 10.0,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.07,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Hit_Reaction",
+    "secs": 1.63,
+    "kind": "react",
+    "note": ""
+   },
+   {
+    "take": "Hit_Reaction_1",
+    "secs": 1.2,
+    "kind": "react",
+    "note": ""
+   },
+   {
+    "take": "Electrocution_Reaction",
+    "secs": 4.67,
+    "kind": "react",
+    "note": ""
+   },
+   {
+    "take": "Unsteady_Walk",
+    "secs": 2.97,
+    "kind": "walk",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p5praiheavy",
+  "file": "assets/p5praiheavy.glb",
+  "bytes": 590488,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "e4c5"
+  ],
+  "takes": [
+   {
+    "take": "Armature|clip0|baselayer",
+    "secs": 0.03,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Idle_3",
+    "secs": 10.0,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.07,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Hit_Reaction",
+    "secs": 1.63,
+    "kind": "react",
+    "note": ""
+   },
+   {
+    "take": "Hit_Reaction_1",
+    "secs": 1.2,
+    "kind": "react",
+    "note": ""
+   },
+   {
+    "take": "Electrocution_Reaction",
+    "secs": 4.67,
+    "kind": "react",
+    "note": ""
+   },
+   {
+    "take": "Unsteady_Walk",
+    "secs": 2.97,
+    "kind": "walk",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p5praihide",
+  "file": "assets/p5praihide.glb",
+  "bytes": 659828,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "e4c5"
+  ],
+  "takes": [
+   {
+    "take": "Armature|clip0|baselayer",
+    "secs": 0.03,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Idle_3",
+    "secs": 10.0,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.07,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Hit_Reaction",
+    "secs": 1.63,
+    "kind": "react",
+    "note": ""
+   },
+   {
+    "take": "Hit_Reaction_1",
+    "secs": 1.2,
+    "kind": "react",
+    "note": ""
+   },
+   {
+    "take": "Electrocution_Reaction",
+    "secs": 4.67,
+    "kind": "react",
+    "note": ""
+   },
+   {
+    "take": "Unsteady_Walk",
+    "secs": 2.97,
+    "kind": "walk",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p5zavier",
+  "file": "assets/p5zavier.glb",
+  "bytes": 2611112,
+  "rig": "mixamo",
+  "joints": 66,
+  "fingers": true,
+  "chapters": [
+   "e4c5"
+  ],
+  "takes": [
+   {
+    "take": "Walking",
+    "secs": 1.03,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Running",
+    "secs": 0.63,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "mage_soell_cast_3",
+    "secs": 3.33,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "mage_soell_cast_6",
+    "secs": 2.3,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Alert",
+    "secs": 4.0,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "pho",
+  "file": "assets/pho.glb",
+  "bytes": 9096452,
+  "rig": "mixamo",
+  "joints": 231,
+  "fingers": true,
+  "chapters": [
+   "e4c3",
+   "e4c4",
+   "e4c5",
+   "e5c1",
+   "e5c2"
+  ],
+  "takes": [
+   {
+    "take": "Running",
+    "secs": 0.63,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.03,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Charged_Spell_Cast",
+    "secs": 2.67,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Charged_Spell_Cast_1",
+    "secs": 4.3,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Right_Hand_Sword_Slash",
+    "secs": 1.5,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Sit_Cheer_with_Left_Hand",
+    "secs": 2.67,
+    "kind": "sit",
+    "note": ""
+   },
+   {
+    "take": "Sit_Cross_Legged_on_Floor",
+    "secs": 2.5,
+    "kind": "sit",
+    "note": "Cross-legged on the floor (2.5 s)."
+   },
+   {
+    "take": "Sit_Shout_Hands_on_Mouth",
+    "secs": 2.0,
+    "kind": "sit",
+    "note": ""
+   },
+   {
+    "take": "Sit_to_Stand_Transition_M",
+    "secs": 6.17,
+    "kind": "sit",
+    "note": ""
+   },
+   {
+    "take": "Sitting_Answering_Questions",
+    "secs": 9.67,
+    "kind": "sit",
+    "note": "Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only."
+   },
+   {
+    "take": "Talk_with_Hands_Open",
+    "secs": 3.97,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Talk_with_Left_Hand_on_Hip",
+    "secs": 5.17,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "mage_soell_cast",
+    "secs": 2.27,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "mage_soell_cast_3",
+    "secs": 3.33,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "mage_soell_cast_4",
+    "secs": 2.2,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "mage_soell_cast_5",
+    "secs": 11.37,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "mage_soell_cast_6",
+    "secs": 2.3,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "mage_soell_cast_7",
+    "secs": 2.67,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "mage_soell_cast_8",
+    "secs": 1.33,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "rifle",
+  "file": "assets/rifle.glb",
+  "bytes": 996696,
+  "rig": "other",
+  "joints": 53,
+  "fingers": true,
+  "chapters": [
+   "e2c4",
+   "e2c5"
+  ],
+  "takes": [
+   {
+    "take": "Draw",
+    "secs": 4.67,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Shoot",
+    "secs": 3.57,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Reload",
+    "secs": 3.33,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Hide",
+    "secs": 4.13,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "scold",
+  "file": "assets/scold.glb",
+  "bytes": 1902584,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "ch3"
+  ],
+  "takes": [
+   {
+    "take": "Armature|Stand_Talking_Angry|baselayer",
+    "secs": 20.83,
+    "kind": "talk",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "sitangry",
+  "file": "assets/sitangry.glb",
+  "bytes": 1040144,
+  "rig": "mixamo",
+  "joints": 60,
+  "fingers": true,
+  "chapters": [
+   "ch3",
+   "e3c1",
+   "e4c1",
+   "e4c2"
+  ],
+  "takes": [
+   {
+    "take": "mixamo.com",
+    "secs": 3.33,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "sitclap",
+  "file": "assets/sitclap.glb",
+  "bytes": 917356,
+  "rig": "mixamo",
+  "joints": 60,
+  "fingers": true,
+  "chapters": [
+   "ch3",
+   "e3c1",
+   "e3c3",
+   "e4c1"
+  ],
+  "takes": [
+   {
+    "take": "mixamo.com",
+    "secs": 4.5,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "sitman",
+  "file": "assets/sitman.glb",
+  "bytes": 609472,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "ch3",
+   "e3c1",
+   "e3c3",
+   "e3c4",
+   "e3c5",
+   "e4c1"
+  ],
+  "takes": [
+   {
+    "take": "Armature|Sitting_Clap|baselayer",
+    "secs": 3.37,
+    "kind": "sit",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "sitshout",
+  "file": "assets/sitshout.glb",
+  "bytes": 398220,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "ch3",
+   "e3c1",
+   "e3c3",
+   "e4c1"
+  ],
+  "takes": [
+   {
+    "take": "Armature|Sit_Shout_Hands_on_Mouth|baselayer",
+    "secs": 2.03,
+    "kind": "sit",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "sitwoman",
+  "file": "assets/sitwoman.glb",
+  "bytes": 2340448,
+  "rig": "meshy",
+  "joints": 24,
+  "fingers": false,
+  "chapters": [
+   "ch3",
+   "e3c1",
+   "e3c3",
+   "e3c4",
+   "e3c5",
+   "e4c1",
+   "e4c2"
+  ],
+  "takes": [
+   {
+    "take": "Armature|Sit_Cross_Legged|baselayer",
+    "secs": 9.6,
+    "kind": "sit",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "sleepanim",
+  "file": "assets/sleepanim.glb",
+  "bytes": 2253020,
+  "rig": "mixamo",
+  "joints": 22,
+  "fingers": false,
+  "chapters": [
+   "e2c1",
+   "e2c2"
+  ],
+  "takes": [
+   {
+    "take": "Cough_While_Sleeping",
+    "secs": 1.71,
+    "kind": "sit",
+    "note": ""
+   },
+   {
+    "take": "Groan_Holding_Stomach_in_Sleep",
+    "secs": 2.21,
+    "kind": "sit",
+    "note": ""
+   },
+   {
+    "take": "Sleep_Normally",
+    "secs": 1.79,
+    "kind": "sit",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "staffman",
+  "file": "assets/staffman.glb",
+  "bytes": 1051288,
+  "rig": "mixamo",
+  "joints": 66,
+  "fingers": true,
+  "chapters": [
+   "e3c3",
+   "e3c4",
+   "e4c1",
+   "e4c2"
+  ],
+  "takes": [
+   {
+    "take": "mixamo.com",
+    "secs": 3.0,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Idle_9",
+    "secs": 2.07,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Talk_with_Hands_Open",
+    "secs": 4.03,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.03,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Running",
+    "secs": 0.7,
+    "kind": "walk",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "standman",
+  "file": "assets/standman.glb",
+  "bytes": 931548,
+  "rig": "mixamo",
+  "joints": 66,
+  "fingers": true,
+  "chapters": [
+   "ch3",
+   "e3c1"
+  ],
+  "takes": [
+   {
+    "take": "mixamo.com",
+    "secs": 3.0,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "towkay",
+  "file": "assets/towkay.glb",
+  "bytes": 1616796,
+  "rig": "meshy",
+  "joints": 28,
+  "fingers": false,
+  "chapters": [
+   "e3c4"
+  ],
+  "takes": [
+   {
+    "take": "Idle_9",
+    "secs": 2.07,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Talk_with_Hands_Open",
+    "secs": 4.03,
+    "kind": "talk",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "yinkeeper",
+  "file": "assets/yinkeeper.glb",
+  "bytes": 2833744,
+  "rig": "mixamo",
+  "joints": 28,
+  "fingers": true,
+  "chapters": [
+   "e3c4"
+  ],
+  "takes": [
+   {
+    "take": "Running",
+    "secs": 0.63,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.03,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Alert",
+    "secs": 4.0,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Checkout_Gesture",
+    "secs": 6.47,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Talk_with_Left_Hand_on_Hip",
+    "secs": 5.17,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Wave_One_Hand",
+    "secs": 4.1,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Idle_9",
+    "secs": 2.07,
+    "kind": "stand",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "young",
+  "file": "assets/young.glb",
+  "bytes": 2227824,
+  "rig": "mixamo",
+  "joints": 22,
+  "fingers": false,
+  "chapters": [
+   "ch1"
+  ],
+  "takes": [
+   {
+    "take": "Walking",
+    "secs": 1.08,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Alert",
+    "secs": 4.04,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Female_Walk_Pick_Put_In_Pocket",
+    "secs": 9.58,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Look_Around_Dumbfounded",
+    "secs": 6.42,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Male_Bend_Over_Pick_Up",
+    "secs": 7.25,
+    "kind": "other",
+    "note": ""
+   }
+  ]
+ }
+]

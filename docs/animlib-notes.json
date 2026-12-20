@@ -1,0 +1,9 @@
+{
+ "_about": "What a take was MEASURED and JUDGED to do on a body (tools/animlib.py shows it beside the take in docs/ANIMATION-LIBRARY.md). Keyed '<file key>:<take>' or '*:<take>' for a library take on every body. Written as takes are measured; never a guess.",
+ "*:Chair_Sit_Idle_M": "Upright chair sit. From 1.5 s to 8.5 s the right hand goes to the chin and the head drops onto it: use 9.4-10.67 and 0-1.1 only (they join: the take loops). On generated bodies the forearms sink into the thighs in every seated library take: frame above the lap (R17) or e5c3's arm lift (that chapter only). Worn by Lily and Desmond (e5c3), Cheryl in the taxi (e5c5, from p53lily, R14).",
+ "*:Sit_and_Doze_Off": "Seated, head bowed and nodding the whole take (dips 8.5-9.5 s and 13.5-14 s, a jerk up at 10 and 14.5 s); its last pose is its first, so it loops cleanly. Hands sink 11-12 cm into the thighs: shoot from behind or above the lap. Worn by Darren (e5c2), Ryan's stool (e5c4), Cheryl asleep in the armchair (e5c5, from p52darren, R14).",
+ "*:Sitting_Answering_Questions": "Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only.",
+ "*:Sit_Cross_Legged_on_Floor": "Cross-legged on the floor (2.5 s).",
+ "p51grace:gsofa": "Written for Grace (text-to-motion): restless on a sofa, twisting a strap; e5c1 laid her hands by code (refused since R35 to R37).",
+ "p4amma:wsit": "A wheelchair sit: hands in the lap, the back reclined 27 cm behind the hips (needs a seat back that takes it)."
+}

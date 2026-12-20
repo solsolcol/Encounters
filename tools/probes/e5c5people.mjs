@@ -4,17 +4,21 @@
    take at a moment of it (the machinery's own hold), and the player's eye in front of her, at three quarters, beside her
    and behind, 1.4 m off (the whole figure on a phone), and at her face 0.65 m off. A phone's frame, 390 x 844 at two pixels
    a point; DESK=1 a desktop's 1280 x 800. One picture a take, view and distance; every page error counted.
-     ENC_DIST=<snapshot> CHROMIUM_PATH=... [WHO=cheryl] [TAKES=Idle_3:2,Walking:0.3] OUT=<dir> \
+     ENC_DIST=<snapshot> CHROMIUM_PATH=... [WHO=cheryl] [TAKES=Idle_3:2,Walking:0.3] [VIEWS=front,side] [SWAP=p55cheryl=<file>] OUT=<dir> \
        sh tools/bslot.sh node tools/probes/e5c5people.mjs */
 import { chromium } from 'playwright';
 import fs from 'node:fs';
+import { swapAssets } from './swap.mjs';
 import { LAUNCH, PAGE, toPlay } from '../../testlib.mjs';
 const OUT = process.env.OUT || '/tmp/e5c5people'; fs.mkdirSync(OUT, { recursive: true });
 const WHO = (process.env.WHO || 'cheryl').split(','), DESK = !!process.env.DESK, LOOK = 'room';
+/* (R14 of the finale) VIEWS=front,side: only those views (all six when unset) */
+const VIEWS = process.env.VIEWS ? process.env.VIEWS.split(',') : null;
 const TAKES = process.env.TAKES ? process.env.TAKES.split(',').map(s => { const [n, t] = s.split(':'); return [n, +(t || 0)]; }) : null;
 const b = await chromium.launch(LAUNCH);
 const ctx = await b.newContext(DESK ? { viewport: { width: 1280, height: 800 } } : { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
 const p = await ctx.newPage(); const errs = [];
+await swapAssets(p);
 p.on('pageerror', e => errs.push('PAGEERROR ' + e.message));
 p.on('console', m => { if (m.type() === 'error') errs.push('CONSOLE ' + m.text().slice(0, 240)); });
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
@@ -38,7 +42,7 @@ for (const w of WHO) {
   console.log(w, plan.key, JSON.stringify(plan.takes));
   const list = (TAKES || plan.takes.filter(([k]) => !/clip0/.test(k)).map(([k, d]) => [k, d * 0.37]));
   for (const [tk, t] of list) {
-    for (const [vn, ang, dist] of [['front', 0, 1.4], ['q', 0.7, 1.4], ['side', 1.5708, 1.4], ['back', 3.1416, 1.4], ['face', 0, 0.65], ['faceq', 0.7, 0.65]]) {
+    for (const [vn, ang, dist] of [['front', 0, 1.4], ['q', 0.7, 1.4], ['side', 1.5708, 1.4], ['back', 3.1416, 1.4], ['face', 0, 0.65], ['faceq', 0.7, 0.65]].filter(([vn]) => !VIEWS || VIEWS.includes(vn))) {
       if ((vn === 'face' || vn === 'faceq' || vn === 'back') && tk !== list[0][0]) continue;       // the face and the back once, in his first take
       const r = await p.evaluate(({ w, tk, t, ang, dist }) => { const E = window.__enc, S = E.stage, D = S.dbg, P = D.cast[w];
         for (const n in D.cast) { const Q = D.cast[n]; if (Q && Q.group) Q.group.visible = (n === w); }

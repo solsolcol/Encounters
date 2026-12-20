@@ -30,7 +30,16 @@
       /* (`doze` is Sleep_Chair, the third tried: Doze_Chair, like Asleep_Chair before it, read as awake from every lens (her eyes
          are painted open; her hands floated a hand's width over her lap); Sleep_Chair folds her arms and lays her head to
          her right on the chair's wing, people/takes.sh) */
-      cheryl: { rest: 'Idle_3', walk: 'Walking', talk: 'Listening_Gesture', back: 'Step_Back', seat: 'Sit_Cab', doze: 'Sleep_Chair', full: 'p55cherylh' },
+      /* (R14 to R17, 20 Dec 2026: Chad: "Did you even look at the lady's sitting animation and posture? Its ridiculously bad.
+         Seriously why cant you reuse an old proper sitting animation?"; of the taxi, "the way she sits and turns her head";
+         and "Why keep wasting credits generating new animations when you could have just reused old ones". Sit_Cab and
+         Sleep_Chair, both text-to-motion written for her, reclined her like a sit-up (his picture, R19) and are out of her
+         file. Her two seats now wear takes the game already had, laid on her rig in world space (tools/retarget.mjs, `same`,
+         --align --hips; docs/ANIMATION-LIBRARY.md): `seat` the library's Chair_Sit_Idle_M from Lily's file (episode 5 chapter
+         3's lobby), upright, played only in its calm window (SEAT55.seatWin: from 1.5 s to 8.5 s its right hand goes to its
+         chin); `doze` the library's Sit_and_Doze_Off from Darren's file (episode 5 chapter 2; Ryan's sit in chapter 4), the
+         head bowed and nodding, played whole (it loops on itself: its last pose is its first)) */
+      cheryl: { rest: 'Idle_3', walk: 'Walking', talk: 'Listening_Gesture', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', doze: 'Sit_and_Doze_Off', full: 'p55cherylh' },
       /* THE NIGHT CLERK (CP3.4): a body the game has, in the hotel's uniform (people/clerk.sh); his file's own takes (Idle_3,
          seiza, prostrate, offer, sway: Meshy's, on his rig), standing behind the desk in his rest and speaking in it (no
          talking gesture: P.stillTalk); his near body at every distance (`skins` empty: the desk's shot is 1.75 m) */
