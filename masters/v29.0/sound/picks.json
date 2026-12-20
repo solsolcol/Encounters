@@ -895,5 +895,17 @@
   "why": "a: wordless (transcribed), 95 % where a phone plays, steady from 0.5 to 6.6 s within 6 dB, its own clean fade by 7.0 s, the brighter splatter (centroid 5.3 kHz; b 4.6 kHz, 93 %, a bump at its very end); levelled to -18 (its loudest 50 ms)",
   "tail": 0.12,
   "level": -18
+ },
+ "u51visbed": {
+  "kind": "copy",
+  "from": "u4visbed",
+  "where": "Spirit Vision's own bed (a loop), under the eye while it is open",
+  "why": "R31 (20 Dec 2026, Chad: \"do every chapter have the proper and complete spirit vision with all of its effects?\"): Spirit Vision as he named it on 17 Nov (\"its own sounds, ambience and music, the heart rate and its beat rising\"); episode 4 chapter 4's, a COPY under this chapter's name, byte for byte (v7.1), so no other chapter's pack changes"
+ },
+ "u51vismus": {
+  "kind": "copy",
+  "from": "u4vismus",
+  "where": "Spirit Vision's own music (a loop), under the eye while it is open",
+  "why": "R31 (20 Dec 2026, Chad: \"do every chapter have the proper and complete spirit vision with all of its effects?\"): Spirit Vision as he named it on 17 Nov (\"its own sounds, ambience and music, the heart rate and its beat rising\"); episode 4 chapter 4's, a COPY under this chapter's name, byte for byte (v7.1), so no other chapter's pack changes"
  }
 }

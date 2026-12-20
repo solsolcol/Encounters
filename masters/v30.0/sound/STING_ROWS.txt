@@ -103,6 +103,8 @@
   u52throw: ['u52throw', 1],        // fx, 1.27 s, cue ~0.8: R115 (9 Dec 2026): ending C, the amulet in its case thrown into the bin; its hit at 0.04 s
   u52vcall: ['u52vcall', 1],        // copy, 1.01 s, cue ~0.8: the call: a call ringing out
   u52visoff: ['u52visoff', 1],      // copy, 2.01 s, cue ~0.8: Spirit Vision closed
+  u52visbed: ['u52visbed', 1],      // copy of u4visbed, 30.17 s: Spirit Vision's own bed (a loop; R31)
+  u52vismus: ['u52vismus', 1],      // copy of u4vismus, 20.56 s: Spirit Vision's own music (a loop; R31)
   u52vison: ['u52vison', 1],        // copy, 2.01 s, cue ~0.8: Spirit Vision opened (play, the call forced open, the amulet)
   u52vjoin: ['u52vjoin', 1],        // copy, 0.61 s, cue ~0.8: the call: the call connecting
   u52wraith1: ['u52wraith1', 1],    // fx, 2.21 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52wraith_a, loudest 50 ms -16 dBFS)

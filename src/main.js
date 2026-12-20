@@ -5646,7 +5646,11 @@ const VIS_DEFAULTS = { rmax: 70, outSecs: 1.3, inSecs: 1.0, soft: 0.25, band: 0.
                        glow: 0.22, burn: 2.6, laid: 0, linger: 0, detail: 0 };
 const VIS_LAB = /[?&]visionlab\b/.test(location.search);
 const vis = { decl: null, on: false, r: 0, dir: 0, t: 0, k: 0, held: null, fx: null, last: 0, switches: 0, drawn: 0, heartOn: false,
-              wt: 0, r0: 0, ldir: 0, freeze: false };   // (R105) the trail's clock: since this wave began; its first radius; its way
+              wt: 0, r0: 0, ldir: 0, freeze: false, src: null };   // (R105) the trail's clock: since this wave began; its first radius; its way
+/* (v33.0, build 128, R31 of docs/V33.0-E5C5-PLAN.md: `src` is the chapter's own declaration the vision was set up from. A change
+   of chapter kept the LAST chapter's whenever both had Spirit Vision (kitReset below only shut it), so the chapter arrived in
+   opened his sight with the chapter before's sounds, bed, music, heart and look: episode 5 chapter 4 entered from chapter 3
+   had no bed, no music and no heart (chapter 3 declares none) and chapter 3's open and close sounds, let go with its pack) */
 /* the wave's radius as a share of its reach, over its own time u in 0..1: slow through the room it opens in, fast to the
    far windows (out); the same curve run backwards brings it home (in) */
 const visCurve = u => 0.30 * u + 0.70 * u * u * u;
@@ -5654,6 +5658,7 @@ function visCurveInv(f) { let lo = 0, hi = 1; for (let i = 0; i < 24; i++) { con
 function visDeclOf(ch) { return ch && ch.vision ? ch.vision : (VIS_LAB ? {} : null); }
 function visionSetup(decl) {
   vis.decl = { ...VIS_DEFAULTS, ...(decl || {}) };
+  vis.src = decl || null;
   vis.on = false; vis.r = 0; vis.dir = 0; vis.t = 0; vis.k = 0; vis.held = null; vis.heartOn = false;
   vis.wt = 0; vis.r0 = 0; vis.ldir = 0; vis.freeze = false;
   const s = vis.decl.sound;
@@ -5664,7 +5669,7 @@ function visionSetup(decl) {
 }
 function visionTeardown() {
   if (vis.decl && vis.heartOn) kitPulseSet(null);
-  vis.decl = null; vis.on = false; vis.r = 0; vis.dir = 0; vis.k = 0; vis.held = null; vis.heartOn = false;
+  vis.decl = null; vis.src = null; vis.on = false; vis.r = 0; vis.dir = 0; vis.k = 0; vis.held = null; vis.heartOn = false;
   vis.wt = 0; vis.r0 = 0; vis.ldir = 0; vis.freeze = false;
   if (vis.fx) { vis.fx.dispose(); vis.fx = null; }
   document.body.classList.remove('hasVision', 'visionOn');
@@ -11485,7 +11490,10 @@ function kitReset() {
   decClock = null; $('dclock')?.classList.add('hide');
   if (CH.torch) torchSetup(CH.torch); else torchTeardown();
   if (CH.weapon) weaponSetup(CH.weapon); else weaponTeardown();   // v12.0
-  if (visDeclOf(CH)) { if (vis.decl) { vis.held = null; visionSet(false, true); } else visionSetup(visDeclOf(CH)); } else if (vis.decl) visionTeardown();   // v27.0: closed, at once
+  if (visDeclOf(CH)) { if (vis.decl) { vis.held = null; visionSet(false, true); } if (!vis.decl || vis.src !== visDeclOf(CH)) { if (vis.decl && vis.heartOn) kitPulseSet(null); visionSetup(visDeclOf(CH)); } } else if (vis.decl) visionTeardown();   // v27.0: closed, at once
+  /* (v33.0, build 128, R31: and the chapter's OWN declaration, wherever the last chapter's was still set up: shut as before,
+     then set up again from this chapter's; the same chapter begun again keeps its own, as it always did. The compositor and
+     the spirits the new chapter's build() registered in it are kept: visionSetup touches neither) */
   tagReset();                            // v28.0 (seam 60): no tag mode left open, its boom exactly zero, its declaration re-read
   cbtnReset();                           // v28.0 (seam 61): no button of the last chapter's own
   railsOff(null);                        // v32.0 (seam 89): nor its rails
@@ -21494,6 +21502,8 @@ const STING_SAMPLE = {
   u51unlock: ['u51unlock', 1],    // fx, 2.26 s, cue ~0.8: opening 36.5 s; its hit at 1.31 s
   u51vice: ['u51vice', 1],        // fx, 4.00 s, cue ~0.8: barrier 37.0 s: the last surge; its hit at 1.81 s
   u51visoff: ['u51visoff', 1],    // copy, 2.00 s, cue ~0.8: Spirit Vision closed
+  u51visbed: ['u51visbed', 1],      // copy of u4visbed, 30.17 s: Spirit Vision's own bed (a loop; R31)
+  u51vismus: ['u51vismus', 1],      // copy of u4vismus, 20.56 s: Spirit Vision's own music (a loop; R31)
   u51vison: ['u51vison', 1],      // copy, 2.00 s, cue ~0.8: Spirit Vision opened (the room, three o'clock, the barrier)
   u51walk: ['u51walk', 1],        // fx, 4.04 s, cue ~0.8: opening 15.5-24 s: his steps on the five-foot way; its hit at 1.28 s
   u51wave: ['u51wave', 1],        // fx, 3.88 s, cue ~0.8: three o'clock: each pressure wave; its hit at 1.24 s
@@ -21630,6 +21640,8 @@ const STING_SAMPLE = {
   u52throw: ['u52throw', 1],        // fx, 1.27 s, cue ~0.8: R115 (9 Dec 2026): ending C, the amulet in its case thrown into the bin; its hit at 0.04 s
   u52vcall: ['u52vcall', 1],        // copy, 1.01 s, cue ~0.8: the call: a call ringing out
   u52visoff: ['u52visoff', 1],      // copy, 2.01 s, cue ~0.8: Spirit Vision closed
+  u52visbed: ['u52visbed', 1],      // copy of u4visbed, 30.17 s: Spirit Vision's own bed (a loop; R31)
+  u52vismus: ['u52vismus', 1],      // copy of u4vismus, 20.56 s: Spirit Vision's own music (a loop; R31)
   u52vison: ['u52vison', 1],        // copy, 2.01 s, cue ~0.8: Spirit Vision opened (play, the call forced open, the amulet)
   u52vjoin: ['u52vjoin', 1],        // copy, 0.61 s, cue ~0.8: the call: the call connecting
   u52wraith1: ['u52wraith1', 1],    // fx, 2.21 s, cue ~0.8: build 13 (R30 to R46): see masters/v30.0/sound/batch13.py (from u52wraith_a, loudest 50 ms -16 dBFS)
@@ -21716,6 +21728,8 @@ const STING_SAMPLE = {
   u53thud: ['u53thud', 1],          // fx, 2.57 s, cue ~0.8: thrown against the corridor wall (ending D, R36); its hit at 0.27 s
   u53tube: ['u53tube', 1],          // copy, 2.01 s, cue ~0.8: a fluorescent tube's buzz and flicker
   u53visoff: ['u53visoff', 1],      // copy, 2.01 s, cue ~0.8: Spirit Vision closed
+  u53visbed: ['u53visbed', 1],      // copy of u4visbed, 30.17 s: Spirit Vision's own bed (a loop; R31)
+  u53vismus: ['u53vismus', 1],      // copy of u4vismus, 20.56 s: Spirit Vision's own music (a loop; R31)
   u53vison: ['u53vison', 1],        // copy, 2.01 s, cue ~0.8: Spirit Vision opened (play; the door's film forcing it open: R24)
   u53wail: ['u53wail', 1],          // fx, 4.01 s, cue ~0.8: the entity's own wail, a woman's (R24): as it rushes out of 508 in the door film, as it shows itself close in BACK AWAY; its hit at 1.27 s
   u53whisp: ['u53whisp', 1],        // fx, 4.01 s, cue ~0.8: a woman's whisper in 508's dark, no words (endings C and D, R53); its hit at 0.84 s
@@ -25407,6 +25421,7 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
                     over the nearest body in front of the lens (the lab's spirit, ?visionlab) */
                  vision: (v) => (v === undefined
                    ? { decl: !!vis.decl, on: vis.on, r: +vis.r.toFixed(3), k: +vis.k.toFixed(3), dir: vis.dir, drawn: vis.drawn, switches: vis.switches,
+                       own: !!vis.decl && vis.src === visDeclOf(CH), sound: vis.decl && vis.decl.sound ? vis.decl.sound.on || null : null,   // (v33.0, R31)
                        wt: +vis.wt.toFixed(3), r0: +vis.r0.toFixed(3), ldir: vis.ldir,
                        ok: vis.fx ? !!vis.fx.state.ok : null, err: vis.fx && vis.fx.state ? vis.fx.state.err || null : null,
                        float: vis.fx ? !!vis.fx.floatOk : null, samples: vis.fx ? vis.fx.samples : null, mats: vis.fx && vis.fx.state.mats ? vis.fx.state.mats.size : 0,

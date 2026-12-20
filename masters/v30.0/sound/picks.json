@@ -460,5 +460,17 @@
   "where": "R115 (9 Dec 2026): ending C, the bin's closed lid rattling by itself while the amulet is inside",
   "hit": 2.59,
   "why": "a: 71 % where a phone plays, loudest 50 ms -13.2 dBFS (others, phone/loudest: b 0.73/-13.7)"
+ },
+ "u52visbed": {
+  "kind": "copy",
+  "from": "u4visbed",
+  "where": "Spirit Vision's own bed (a loop), under the eye while it is open",
+  "why": "R31 (20 Dec 2026, Chad: \"do every chapter have the proper and complete spirit vision with all of its effects?\"): Spirit Vision as he named it on 17 Nov (\"its own sounds, ambience and music, the heart rate and its beat rising\"); episode 4 chapter 4's, a COPY under this chapter's name, byte for byte (v7.1), so no other chapter's pack changes"
+ },
+ "u52vismus": {
+  "kind": "copy",
+  "from": "u4vismus",
+  "where": "Spirit Vision's own music (a loop), under the eye while it is open",
+  "why": "R31 (20 Dec 2026, Chad: \"do every chapter have the proper and complete spirit vision with all of its effects?\"): Spirit Vision as he named it on 17 Nov (\"its own sounds, ambience and music, the heart rate and its beat rising\"); episode 4 chapter 4's, a COPY under this chapter's name, byte for byte (v7.1), so no other chapter's pack changes"
  }
 }

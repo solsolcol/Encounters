@@ -14,7 +14,19 @@ import { chromium } from 'playwright';
 import fs from 'node:fs';
 import { LAUNCH, PAGE, toPlay } from '../../testlib.mjs';
 const OUT = process.env.OUT || '/tmp/visionall'; fs.mkdirSync(OUT, { recursive: true });
-const CHS = (process.env.CHS || 'e4c4,e4c5,e5c1,e5c2,e5c3,e5c4').split(',').filter(Boolean);
+const CHS = (process.env.CHS || 'e4c4,e4c5,e5c1,e5c2,e5c3,e5c4,e5c5').split(',').filter(Boolean);
+/* (v33.0, R31 of docs/V33.0-E5C5-PLAN.md, 20 Dec 2026: "do every chapter have the proper and complete spirit vision with all of
+   its effects?". Each chapter's own declaration read from its source: the bed, the music and the heart it names are checked
+   as well as the two sounds, and a chapter that names none of the three is said to have none, never passed by silence) */
+const DECL = {};
+for (const ch of CHS) {
+  const f = ['src/chapters/' + ch + '.js', ...['e2', 'e3', 'e4', 'e5'].map(e => `src/chapters/${e}/${ch}.js`)].find(x => fs.existsSync(x));
+  const t = f ? fs.readFileSync(f, 'utf8') : '', m = t.match(/\n\s*vision: \{[\s\S]*?\n\s*sound: \{([^}]*)\}/), h = t.match(/\n\s*vision: \{[\s\S]*?heart: \{([^}]*)\}[\s\S]*?\n\s*sound: \{/);
+  const q = (src, key) => { const r = (src || '').match(new RegExp(key + ": \\[?'(\\w+)'")); return r ? r[1] : null; };
+  DECL[ch] = { on: q(m && m[1], 'on'), off: q(m && m[1], 'off'), bed: q(m && m[1], 'bed'), music: q(m && m[1], 'music'),
+               heart: q(h && h[1], 'sound'), bpm: h ? +((h[1].match(/bpm: (\d+)/) || [])[1] || 0) : 0 };
+}
+console.log('declared:', JSON.stringify(DECL));
 /* the phase each chapter's eye is first his in (a chapter booted fresh lands in its first: where that holds the eye, a later one) */
 const PHASE = { e4c4: 'sight', e4c5: 'hunt', e5c4: 'in' };
 const LIMIT = +(process.env.LIMIT || 1500) * 1000;
@@ -75,7 +87,12 @@ for (const ch of CHS) {
   /* the verdict, from what was measured: an open and a close sound each started (a 2.0 to 2.1 s buffer), the wave out and
      home, frames drawn through the vision */
   const has = (L, lo, hi) => (L || []).some(s => { const d = parseFloat(s); return d >= lo && d <= hi; });
+  const D = DECL[ch] || {}, L = (row.held && row.held.loops) || {};
+  row.decl = D;
   row.verdict = { openSound: has(row.openSrc, 2.0, 2.1), shutSound: has(row.shutSrc, 2.0, 2.1),
+                  bed: D.bed ? (L[D.bed] || 0) > 0.05 : 'NONE DECLARED', music: D.music ? (L[D.music] || 0) > 0.05 : 'NONE DECLARED',
+                  heart: D.heart ? !!(row.held && row.held.bpm >= D.bpm - 15) : 'NONE DECLARED',
+                  bedOffAfter: D.bed ? (((row.shut && row.shut.loops) || {})[D.bed] || 0) < ((L[D.bed] || 0)) : 'NONE DECLARED',
                   opened: !!(row.open && row.open.v && row.open.v.on), wave: !!(row.held && row.held.v && row.open && row.open.v && row.held.v.r > row.open.v.r),
                   drawn: !!(row.held && row.held.v && row.open && row.open.v && row.held.v.drawn > row.open.v.drawn),
                   closed: !!(row.shut && row.shut.v && !row.shut.v.on) };

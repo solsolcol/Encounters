@@ -110,6 +110,8 @@
   u51unlock: ['u51unlock', 1],    // fx, 2.26 s, cue ~0.8: opening 36.5 s; its hit at 1.31 s
   u51vice: ['u51vice', 1],        // fx, 4.00 s, cue ~0.8: barrier 37.0 s: the last surge; its hit at 1.81 s
   u51visoff: ['u51visoff', 1],    // copy, 2.00 s, cue ~0.8: Spirit Vision closed
+  u51visbed: ['u51visbed', 1],      // copy of u4visbed, 30.17 s: Spirit Vision's own bed (a loop; R31)
+  u51vismus: ['u51vismus', 1],      // copy of u4vismus, 20.56 s: Spirit Vision's own music (a loop; R31)
   u51vison: ['u51vison', 1],      // copy, 2.00 s, cue ~0.8: Spirit Vision opened (the room, three o'clock, the barrier)
   u51walk: ['u51walk', 1],        // fx, 4.04 s, cue ~0.8: opening 15.5-24 s: his steps on the five-foot way; its hit at 1.28 s
   u51wave: ['u51wave', 1],        // fx, 3.88 s, cue ~0.8: three o'clock: each pressure wave; its hit at 1.24 s

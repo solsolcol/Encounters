@@ -892,7 +892,11 @@
       else if ((st === 'cine' || st === 'chapter') && HAND52.bed && HAND_LVL[HAND52.bed] != null) {
         hand = HAND52.bed; want[hand] = HAND_LVL[hand] * Math.max(0, Math.min(1, +HAND52.k || 0));
       }
-      for (const n of BED_NAMES) { BEDS.mix[n] += (want[n] - BEDS.mix[n]) * (n === hand ? 1 : (1 - Math.exp(-wdt / BED_EASE[n]))); if (B[BEDS.at[n]]) B[BEDS.at[n]][1] = BEDS.mix[n]; }
+      /* (R31 of docs/V33.0-E5C5-PLAN.md: Spirit Vision now draws the world's beds back as it opens, as it does where it began;
+         the Pee's murmur is what his sight is opened to hear here, so it keeps its own level: the duck divided out of it) */
+      const vk52 = kit && kit.vision ? ((kit.vision() || {}).k || 0) : 0, vdk52 = (DATA.vision && DATA.vision.sound && DATA.vision.sound.duck) || 0;
+      const peeKeep = 1 / Math.max(0.4, 1 - vdk52 * vk52);
+      for (const n of BED_NAMES) { BEDS.mix[n] += (want[n] - BEDS.mix[n]) * (n === hand ? 1 : (1 - Math.exp(-wdt / BED_EASE[n]))); if (B[BEDS.at[n]]) B[BEDS.at[n]][1] = n === 'pee' ? BEDS.mix[n] * peeKeep : BEDS.mix[n]; }
     }
     /* THE PLACE'S OWN SMALL SOUNDS (v21.13): one at a time from a seeded stream on the play's clock, each panned to where it
        comes from, held back while a voice speaks, only in the phases they fit, rewound by reset(): the espresso machine

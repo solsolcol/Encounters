@@ -188,7 +188,12 @@
        episode 5's chapters copy them */
     vision: { rmax: 60, sky: 60, outSecs: 2.2, inSecs: 1.6, band: 0.27, line: 0.24,
               front: 0x3a96ff, glow: 0.32, burn: 3.2, laid: 0.55, linger: 0.7, detail: 1,
-              sound: { on: 'u53vison', off: 'u53visoff', vol: 0.85 } },
+              /* (R31 of docs/V33.0-E5C5-PLAN.md, 20 Dec 2026, "do every chapter have the proper and complete spirit vision with
+                 all of its effects?": what Spirit Vision has where it began, his words of 17 Nov, "its own sounds, ambience and
+                 music, the heart rate and its beat rising": its bed, its music and its heart, episode 4 chapter 4's at its levels
+                 under this chapter's names (the strain ring's steps still set the rate as the eye stays open)) */
+              heart: { bpm: 112, rest: 76, sound: 'u53heart', vol: 0.55, secs: 2.2, restSecs: 4.5 },
+              sound: { on: 'u53vison', off: 'u53visoff', vol: 0.85, bed: ['u53visbed', 0.56], music: ['u53vismus', 0.32], duck: 0.6 } },
     /* (in the run from its first build: Chad's rule of v27.0, every build a full release; never a preview chapter) */
 
     assets: [

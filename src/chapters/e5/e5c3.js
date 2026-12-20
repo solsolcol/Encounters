@@ -331,7 +331,12 @@
        episode 5's chapters copy them */
     vision: { rmax: 60, sky: 60, outSecs: 2.2, inSecs: 1.6, band: 0.27, line: 0.24,
               front: 0x3a96ff, glow: 0.32, burn: 3.2, laid: 0.55, linger: 0.7, detail: 1,
-              sound: { on: 'u53vison', off: 'u53visoff', vol: 0.85 } },
+              /* (R31 of docs/V33.0-E5C5-PLAN.md, 20 Dec 2026, "do every chapter have the proper and complete spirit vision with
+                 all of its effects?": what Spirit Vision has where it began, his words of 17 Nov, "its own sounds, ambience and
+                 music, the heart rate and its beat rising": its bed, its music and its heart, episode 4 chapter 4's at its levels
+                 under this chapter's names (the strain ring's steps still set the rate as the eye stays open)) */
+              heart: { bpm: 112, rest: 76, sound: 'u53heart', vol: 0.55, secs: 2.2, restSecs: 4.5 },
+              sound: { on: 'u53vison', off: 'u53visoff', vol: 0.85, bed: ['u53visbed', 0.56], music: ['u53vismus', 0.32], duck: 0.6 } },
     /* (in the run from its first build: Chad's rule of v27.0, every build a full release; never a preview chapter) */
 
     assets: [
@@ -418,7 +423,7 @@
      this chapter's own pack: a sound no chapter names falls into the SHARED pack, every player's boot download. The films and
      the play cue each by its literal name. A sound not made yet is not in this list, and the play's own cue of it plays
      nothing (c_play.js sfx53: SND53), so a beat never waits on a sound that is not there */
-  const U53_SOUNDS = ['u53amulet', 'u53appear', 'u53bang', 'u53bdawn', 'u53bell', 'u53bhall', 'u53blift', 'u53blobby', 'u53blow', 'u53breath', 'u53broom', 'u53bstreet', 'u53btn', 'u53card', 'u53cardput', 'u53chant', 'u53click', 'u53creak', 'u53ding', 'u53dog', 'u53dread', 'u53flick', 'u53gecko', 'u53heart', 'u53hit', 'u53horn', 'u53latch', 'u53lopen', 'u53lshut', 'u53m1open', 'u53mback', 'u53mdoor', 'u53mendA', 'u53mendB', 'u53mendC', 'u53mendD', 'u53mlift', 'u53moto', 'u53motor', 'u53mroom', 'u53mwalk', 'u53mynah', 'u53ping', 'u53push', 'u53ring', 'u53roar', 'u53rush', 'u53shriek', 'u53sknock', 'u53slam', 'u53slide', 'u53ssee', 'u53static', 'u53step', 'u53tap', 'u53tbell', 'u53thud', 'u53tube', 'u53visoff', 'u53vison', 'u53wail', 'u53whisp'];
+  const U53_SOUNDS = ['u53amulet', 'u53appear', 'u53bang', 'u53bdawn', 'u53bell', 'u53bhall', 'u53blift', 'u53blobby', 'u53blow', 'u53breath', 'u53broom', 'u53bstreet', 'u53btn', 'u53card', 'u53cardput', 'u53chant', 'u53click', 'u53creak', 'u53ding', 'u53dog', 'u53dread', 'u53flick', 'u53gecko', 'u53heart', 'u53hit', 'u53horn', 'u53latch', 'u53lopen', 'u53lshut', 'u53m1open', 'u53mback', 'u53mdoor', 'u53mendA', 'u53mendB', 'u53mendC', 'u53mendD', 'u53mlift', 'u53moto', 'u53motor', 'u53mroom', 'u53mwalk', 'u53mynah', 'u53ping', 'u53push', 'u53ring', 'u53roar', 'u53rush', 'u53shriek', 'u53sknock', 'u53slam', 'u53slide', 'u53ssee', 'u53static', 'u53step', 'u53tap', 'u53tbell', 'u53thud', 'u53tube', 'u53visbed', 'u53vismus', 'u53visoff', 'u53vison', 'u53wail', 'u53whisp'];
   const SND53 = new Set(U53_SOUNDS);
   /* ================================================================ THE WORLD'S PLAN (the tracker's M5; the plan's 3, 5, 8
      and 10). Read before build(): the numbers the chapter's data and every other part take from the places. Units metres,

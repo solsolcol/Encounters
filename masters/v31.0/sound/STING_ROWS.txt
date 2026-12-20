@@ -61,6 +61,8 @@
   u53thud: ['u53thud', 1],          // fx, 2.57 s, cue ~0.8: thrown against the corridor wall (ending D, R36); its hit at 0.27 s
   u53tube: ['u53tube', 1],          // copy, 2.01 s, cue ~0.8: a fluorescent tube's buzz and flicker
   u53visoff: ['u53visoff', 1],      // copy, 2.01 s, cue ~0.8: Spirit Vision closed
+  u53visbed: ['u53visbed', 1],      // copy of u4visbed, 30.17 s: Spirit Vision's own bed (a loop; R31)
+  u53vismus: ['u53vismus', 1],      // copy of u4vismus, 20.56 s: Spirit Vision's own music (a loop; R31)
   u53vison: ['u53vison', 1],        // copy, 2.01 s, cue ~0.8: Spirit Vision opened (play; the door's film forcing it open: R24)
   u53wail: ['u53wail', 1],          // fx, 4.01 s, cue ~0.8: the entity's own wail, a woman's (R24): as it rushes out of 508 in the door film, as it shows itself close in BACK AWAY; its hit at 1.27 s
   u53whisp: ['u53whisp', 1],        // fx, 4.01 s, cue ~0.8: a woman's whisper in 508's dark, no words (endings C and D, R53); its hit at 0.84 s

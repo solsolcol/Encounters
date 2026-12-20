@@ -4534,6 +4534,21 @@ K.visionGoneWithChapter = await p.evaluate(() => {
   C.vision = had; E.kitReset();
   return gone && E.vision().decl === true && document.body.classList.contains('hasVision');
 });
+/* v33.0 (build 128, R31 of docs/V33.0-E5C5-PLAN.md): A CHANGE OF CHAPTER SETS SPIRIT VISION UP FROM THE NEW CHAPTER'S OWN
+   DECLARATION. kitReset only shut it while one was set up, so a chapter entered from another with Spirit Vision opened his
+   sight with the last chapter's sounds, bed, music, heart and look (episode 5 chapter 4 entered from chapter 3: no bed, no
+   music, no heart; chapter 3's sounds, let go with its pack), for every pair of such chapters from 20 Nov to 20 Dec. Here a
+   new declaration object stands in for the next chapter's: it is taken at the reset, kept by a second (the same chapter
+   begun again), and the fixture's own is taken back when it returns */
+K.visionOwnAfterChange = await p.evaluate(() => {
+  const E = window.__enc, C = window.__CHAPTERS__.chtest, had = C.vision, R = {};
+  R.before = E.vision().own === true;
+  C.vision = Object.assign({}, had, { sound: Object.assign({}, had.sound || {}, { on: 'fixtureVisOn' }) }); E.kitReset();
+  let v = E.vision(); R.taken = v.own === true && v.sound === 'fixtureVisOn' && v.on === false && v.r === 0;
+  E.kitReset(); v = E.vision(); R.kept = v.own === true && v.sound === 'fixtureVisOn';
+  C.vision = had; E.kitReset(); v = E.vision(); R.back = v.own === true && v.sound === ((had.sound || {}).on || null);
+  return R.before && R.taken && R.kept && R.back ? true : JSON.stringify(R);
+});
 /* v27.0 (seam 67): with no weapon there is no button to glow: kit.weaponGlow refused, nothing drawn (the fixture's own weapon
    taken away for a moment, as the vision's is above, and put back) */
 K.glowNeedsWeapon = await p.evaluate(() => {

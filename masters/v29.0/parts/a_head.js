@@ -171,9 +171,14 @@
        room as it did, reaches 6 m (fully open, vis.k) in the same 0.6 s, and goes on out over the city) */
     vision: { rmax: 200, sky: 190, outSecs: 6.3, inSecs: 4.6, band: 0.27, line: 0.24,
               front: 0x3a96ff, glow: 0.32, burn: 3.2, laid: 0.55, linger: 0.7, detail: 1,
-              /* (PLAY, M6: its own two sounds, chapter 4's copied under this chapter's names; no bed or music of its own: the
-                 room's and the night's play their own under it. The night's heart is the play's: c_play.js) */
-              sound: { on: 'u51vison', off: 'u51visoff', vol: 0.85 } },
+              /* (PLAY, M6: its own two sounds, chapter 4's copied under this chapter's names. R31 of docs/V33.0-E5C5-PLAN.md,
+                 20 Dec 2026, "do every chapter have the proper and complete spirit vision with all of its effects?": and what
+                 Spirit Vision has where it began (his words of 17 Nov: "its own sounds, ambience and music, the heart rate and its
+                 beat rising"), its bed, its music and its heart, episode 4 chapter 4's at its levels under this chapter's names;
+                 until then it had none, by my choice of 27 Nov (the room's and the night's beds under it). The night's own heart at
+                 three o'clock is still the play's: c_play.js sets it every frame there, over this one) */
+              heart: { bpm: 112, rest: 76, sound: 'u51heart', vol: 0.55, secs: 2.2, restSecs: 4.5 },
+              sound: { on: 'u51vison', off: 'u51visoff', vol: 0.85, bed: ['u51visbed', 0.56], music: ['u51vismus', 0.32], duck: 0.6 } },
     /* (in the run from its first build: Chad's rule of v27.0, every build a full release; never a preview chapter) */
 
     assets: [
