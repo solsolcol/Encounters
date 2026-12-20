@@ -200,7 +200,8 @@
       let taps = 0;
       o.onCall = (b, n) => { snd(RAP[b % 3], 0.95, -0.35); if (b === 0) snd(WALL[(i - 1) % 3], 0.9, -0.3);
         EX.bangAt = now(); EX.epT = Math.min(0.62, 0.18 + 0.44 * (b + 1) / n); };
-      o.onCue = () => { EX.cue = true;
+      /* (his breath drawn as the voice in his mouth is about to answer) */
+      o.onCue = () => { EX.cue = true; snd('u55inhale', 0.6, 0);
         /* D: her knock through the wall just as he must answer; B: she pulls at his arm as the second answer begins */
         if (k === 'D' && (i === 2 || i === 3)) snd('u55knock', 0.9, 0.7);
         if (k === 'B' && i === 2 && !EX.pulled) { EX.pulled = true; EX.jolt = 1; EX.joltAt = now(); } };
@@ -218,8 +219,9 @@
       waitAt(at, o, (r) => {
         EX.echo = false; EX.cue = false;
         if (EX.black || !r || r.aborted || !o.beats.length) { EX.epT = 0; return; }
-        if (r.ok) { REC.clean++; EX.epT = 0; snd('u55wallback', 0.85, -0.3); return; }
-        REC.held++; EX.epT = 0.85; snd('u55wallsnarl', 0.95, -0.3); snd('u55crack', 0.9, -0.2); crackTo(Math.max(1.6, 2.8 - 0.35 * REC.held));
+        /* answered: the wall recoils and the glass settles; lost: it snarls, the glass cracks, he gasps as the shape surges */
+        if (r.ok) { REC.clean++; EX.epT = 0; snd('u55wallback', 0.85, -0.3); snd('u55bangstop', 0.5, -0.3); return; }
+        REC.held++; EX.epT = 0.85; snd('u55wallsnarl', 0.95, -0.3); snd('u55crack', 0.9, -0.2); snd('u55gasp', 0.8, 0); crackTo(Math.max(1.6, 2.8 - 0.35 * REC.held));
         if (K && K.award) K.award('sanity', -EXCH.held, { minigame: true }); sane();
       });
       /* (CP8.2) the voice in his mouth answers on, once the round is over */

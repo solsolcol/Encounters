@@ -2163,6 +2163,8 @@ body.finePtr #evPick .pkey{display:inline-block}
 #evEcho .ew{position:absolute;left:0;right:0;top:0;text-align:center;font-family:var(--ui);font-size:1.05rem;font-weight:700;
   letter-spacing:.18em;text-transform:uppercase;color:var(--bone);text-shadow:0 1px 3px #000,0 0 12px rgba(0,0,0,.85);transition:color .15s}
 #evEcho.call .ew{color:#FF9A86}
+#evEcho.done .ew{opacity:0;transition:opacity .35s}
+#evEcho.soon .ew{transform:scale(1.14);text-shadow:0 1px 3px #000,0 0 16px rgba(255,140,120,.7);transition:transform .08s}   /* (a tap before his turn: LISTEN pulses, so he waits) */   /* (the round over: its word goes, the line's own light says how it went) */
 #evEcho.cue .ew,#evEcho.answer .ew{color:#fff}
 #evEcho .ebar{position:absolute;left:0;right:0;bottom:6px;height:30px}
 #evEcho .eline{position:absolute;left:0;right:0;top:14px;height:2px;border-radius:1px;background:rgba(232,226,212,.34);

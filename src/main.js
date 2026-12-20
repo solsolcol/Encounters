@@ -8944,7 +8944,7 @@ function evEchoBuild(e) {
   e.ecAns0 = e.ecCue + Math.max(0.15, Number.isFinite(+o.gap) ? +o.gap : D.gap);
   e.ecDone = Math.max(e.ecAns0 + e.ecSpan, e.ecAns0 + e.ecPre + last + lim + 0.02);
   e.ecStruck = 0; e.ecCued = false; e.ecG = new Array(e.ecN).fill(null); e.ecErr = new Array(e.ecN).fill(null);
-  e.ecExtra = 0; e.ecEarly = 0; e.ecTaps = 0; e.ecXAt = -9; e.ecEnd = -1; e.ecBuilt = true; e.ecEls = [];
+  e.ecExtra = 0; e.ecEarly = 0; e.ecTaps = 0; e.ecXAt = -9; e.ecEAt = -9; e.ecEnd = -1; e.ecBuilt = true; e.ecEls = [];
   if (!el) return;
   const bar = el.querySelector('.ebar');
   if (bar) { bar.querySelectorAll('.ebead').forEach(b => b.remove());
@@ -8962,7 +8962,8 @@ function echoTap(e, ts) {
 function echoTapT(e, tt) {
   if (!e || !e.ecBuilt || e.ecEnd >= 0) return;
   const o = e.o; e.ecTaps++;
-  if (tt < e.ecAns0) { e.ecEarly++; return; }
+  /* (a tap before his turn is never counted against him: its word pulses, `.soon`, so he waits for it) */
+  if (tt < e.ecAns0) { e.ecEarly++; e.ecEAt = e.t; return; }
   let best = -1, bd = 1e9;
   for (let j = 0; j < e.ecN; j++) { if (e.ecG[j] !== null) continue; const d = Math.abs(tt - (e.ecAns0 + e.ecPre + e.ecB[j])); if (d < bd) { bd = d; best = j; } }
   const tol = e.ecTol;
@@ -9004,7 +9005,7 @@ function evEchoFrame(e, o) {
   let rep = null;
   if (ph === 'done') { rep = evEchoReport(e); if (e.ecEnd < 0) e.ecEnd = t; }
   if (el) { el.style.setProperty('--eh', Math.max(0, Math.min(1, h)).toFixed(4));
-    el.className = ph + (t - e.ecXAt < 0.18 ? ' xtra' : '') + (rep ? (rep.ok ? ' ok' : ' bad') : ''); }
+    el.className = ph + (t - e.ecXAt < 0.18 ? ' xtra' : '') + (t - e.ecEAt < 0.3 ? ' soon' : '') + (rep ? (rep.ok ? ' ok' : ' bad') : ''); }
   if (rep && t - e.ecEnd >= Math.max(0, Number.isFinite(+o.hold) ? +o.hold : 0)) evResolve({ ok: rep.ok, score: rep.score });
 }
 function evEchoReport(e) {
