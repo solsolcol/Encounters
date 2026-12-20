@@ -1031,6 +1031,12 @@ body.unlockopen #popLayer,body.chooseopen #popLayer,body.galleryopen #popLayer,b
 .cBtn{display:none}
 body.inplay .cBtn{display:grid}
 body.cine .cBtn,body.invopen .cBtn,body.menuopen .cBtn,body.cardup .cBtn,body.evopen .cBtn,body.unlockopen .cBtn,
+body.chooseopen .cBtn,body.galleryopen .cBtn,body.pictureopen .cBtn,body.tagOn .cBtn{display:none}
+body.inplay .cBtn.hide{display:none}
+/* (v33.0, build 127, R30 of docs/V33.0-E5C5-PLAN.md: the rails' rules below were laid INSIDE the selector list above, between
+   its two lines, on 14 Dec 2026, and its first six states took the rails' canvas rule instead of display:none: in a film,
+   the menu, the bag, a card, a minigame and the unlock window a chapter's own button was drawn the size of the page, a dark
+   blurred oval under everything. The list is whole again; tools/hud/cssscan.py stops the build on a list cut that way) */
 /* v32.0 (seam 89): THE RAILS (main.js kit.rails). Its hold stands at the foot of the screen under the left thumb, gold
    while it is down; its rings are one canvas over the picture; the walk hint, the bag and the torch's and the eye's buttons
    step aside while the mode is on. Nothing here applies in a chapter that never opens the mode (no element, no class). */
@@ -1058,8 +1064,6 @@ body.railsOn #hint,body.railsOn .invBtn,body.hasTorch.railsOn .torchBtn,body.has
 /* two fingers down at once are the mode's own (one holds, one taps): never the browser's pinch or pan */
 body.railsOn,body.railsOn #scene{touch-action:none}
 @media (prefers-reduced-motion:reduce){.railsHold{transition:none}}
-body.chooseopen .cBtn,body.galleryopen .cBtn,body.pictureopen .cBtn,body.tagOn .cBtn{display:none}
-body.inplay .cBtn.hide{display:none}
 .cBtn .cbIco{display:grid;place-items:center;width:24px;height:24px;pointer-events:none}
 .cBtn .cbIco .cbIcoIn,.cBtn .cbIco img,.cBtn .cbIco canvas{display:block;width:100%;height:100%;object-fit:contain}
 /* (v30.0, build 38, HUD plan row 14: THE WORD IS FITTED TO ITS CIRCLE. A five-letter word (SMELL) stood with its last letter

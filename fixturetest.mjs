@@ -3715,6 +3715,26 @@ K.buttonHiddenUnderMenu = await tagUntil(`return E.getState() === 'menu';`, 2000
   && await tagCheckSrc('buttonMenu', `await frames(2); return { hidden: getComputedStyle(document.querySelector('.cBtn')).display === 'none' };`);
 await p.keyboard.press('KeyM');
 await tagUntil(`return E.getState() === 'play';`, 20000);
+/* (v33.0, build 127, R30 of docs/V33.0-E5C5-PLAN.md: HIDDEN IN A FILM, AND IN EVERY STATE THE RULE NAMES. The case above
+   passed for six days while the rule meant to hide a chapter's button was cut in two by the rails' rules (14 to 20 Dec
+   2026): under the menu the round buttons' own menu rule hid it, but a film from play keeps the page in play, and there it
+   was drawn the size of the page, a dark blurred oval over the picture (episode 4 chapter 5's film at the gate). So: a
+   real film, and each state the rule lists laid on the page in play and read, one at a time) */
+K.buttonHiddenInFilm = await tagEval(`window.__bfDone = null;
+  return kit.film('lay', { onDone: () => { window.__bfDone = true; kit.fade(0, 0.3); } });`)
+  && await tagUntil(`return E.getState() === 'cine';`, 20000)
+  && await tagCheckSrc('buttonFilm', `await frames(2); const b = document.querySelector('.cBtn'), cs = getComputedStyle(b), q = b.getBoundingClientRect();
+    return { hidden: cs.display === 'none', noBox: q.width === 0 && q.height === 0, _w: cs.width, _h: cs.height, _body: document.body.className };`)
+  && await tagUntil(`return window.__bfDone === true && E.getState() === 'play';`, 60000);
+K.buttonHiddenEveryState = await tagCheckSrc('buttonStates', `
+  const R = {}, b = document.querySelector('.cBtn'), B = document.body;
+  R.inPlay = B.classList.contains('inplay') && getComputedStyle(b).display !== 'none';
+  for (const c of ['cine', 'invopen', 'menuopen', 'cardup', 'evopen', 'unlockopen', 'chooseopen', 'galleryopen', 'pictureopen', 'tagOn']) {
+    if (B.classList.contains(c)) { R[c] = 'already on'; continue; }
+    B.classList.add(c); const cs = getComputedStyle(b); R[c] = cs.display === 'none' && cs.position === 'fixed' && cs.zIndex === '9'; B.classList.remove(c);
+  }
+  R.backInPlay = getComputedStyle(b).display !== 'none';
+  return R;`);
 
 /* 89 · THE RAILS (v32.0, the eighty-ninth seam: kit.rails). Absent: nothing made, every verb refused. Opened: his eyes are
    where the chapter says, frame after frame, whatever his keys do; the mode's clock runs; a real click is told as a ray

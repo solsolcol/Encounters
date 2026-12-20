@@ -22,7 +22,7 @@ VERSION = "33.0"
 # shown beside the version on the title screen and on ?diag, so the build on a phone can be told at a glance and held
 # against a report. BUMPED WITH EVERY BUILD THAT GOES LIVE, in the commit that makes it; a new chapter's run starts
 # again at 1 with its own version above.
-BUILD = "126"
+BUILD = "127"
 
 d = pathlib.Path(__file__).resolve().parent
 shell = (d / 'shell.html').read_text()
@@ -35,6 +35,11 @@ shell = (d / 'shell.html').read_text()
 import sys, os, collections
 sys.path.insert(0, str(d / 'tools' / 'hud'))
 import unitize as _unitize
+# v33.0, build 127 (R30 of docs/V33.0-E5C5-PLAN.md): A RULE CUT IN TWO STOPS THE BUILD. The rails' rules were laid inside
+# another rule's selector list on 14 Dec 2026 and a chapter's own button was drawn the size of the page in every film,
+# menu and card for six days, every check green (tools/hud/cssscan.py; --prove plants each kind it refuses)
+import cssscan as _cssscan
+_cssscan.check(shell)
 _udecls = []
 if os.environ.get('ENC_NO_UNITIZE') != '1':
     _ust = collections.Counter()
