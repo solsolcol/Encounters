@@ -10019,3 +10019,21 @@ always still end up with these bloody obvious issues". All four were there to be
   (`body.menuopen .soundBtn{display:none}`), so the rule under test was never what it read. A state is tested where
   nothing else does the work: a film from play keeps the page in play, and only the cut rule hid the button there
   (`buttonHiddenInFilm`), and each state the rule names is laid on the page and read on its own (`buttonHiddenEveryState`).
+
+## A fix proved where the fault never lives: Spirit Vision after a change of chapter (v33.0, build 128, R31, 20 Dec 2026)
+
+- **What a chapter declares must be read again whenever the chapter changes, never kept because "one is set up".** kitReset
+  did `if (vis.decl) shut it; else set it up` (v27.0, when one chapter had Spirit Vision): from v28.0 two chapters running
+  both had it, and every one after the first ran on the chapter before's declaration (sounds, bed, music, heart, reach,
+  colours). The torch and the weapon were always set up again (`if (CH.torch) torchSetup(...)`); the vision alone was guarded
+  by "already set up". A seam that holds a chapter's declaration holds WHICH declaration it is (`vis.src`), and a reset
+  compares it.
+- **A fix proved only on fresh starts is not proved.** R79 (16 Dec) made episode 5 chapter 4's Spirit Vision sounds and
+  proved them with `?ch=e5c4`, which sets the vision up from nothing; Chad, playing in order, came in from chapter 3 and
+  heard nothing, twice. tools/probes/visionadvance.mjs enters each chapter from the one before through the engine's own
+  change of chapter (the selector's startChapter: a page opened as a player who has reached every chapter), and it found
+  the fault on its first run. CLAUDE.md's R50 rule said this of debugs; it holds for every fix of a thing a chapter declares.
+- **ENC_DISTLINK snapshots share the sound packs.** build.py writes `assets/audiopack_*.bin` in place, and every snapshot's
+  hashed copy is a hard link to that one file: a snapshot's packs are always the latest build's (13 links on one pack),
+  whatever their names say. Its engine and chapter files are its own. A "before" run on an old snapshot is faithful for
+  code, not for sound packs.

@@ -493,7 +493,9 @@ the list that fits it, with its version.
   that can go NaN, a guard testing the wrong thing), every lead verified before it is touched and written down with its
   verdict (docs/V30.0-E5C2-CODEREVIEW.md is the shape); and it drives the ADVANCE INTO the chapter from the one before (a
   probe that loads ?ch= fresh cannot see what the last chapter leaves behind: R50's F1, a dead hook of e5c1's unhooking
-  e5c2's world, lived only there). (v30.0, R50)
+  e5c2's world, lived only there). (v30.0, R50) A FIX IS PROVED THE SAME WAY: R79's Spirit Vision fix (16 Dec) was checked on
+  ?ch= starts only, and every player entering from the chapter before still heard nothing (R31, 20 Dec: the engine kept the last
+  chapter's declaration; tools/probes/visionadvance.mjs enters each pair as a player does). (v33.0, R31)
 - A REAL PLACE KEEPS ITS REAL NAMES, AND A STREET HAS ITS PEOPLE ("What the hell is even kemuning? Use a real station name,
   make it look more singapore. And the street outside dont even look like singapore. And why are there totally no people
   outside at all? Dont generate any new person models outside, use existing ones.", 5 Dec 2026, R49): a station, a road, a
@@ -2132,7 +2134,10 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
 **e5c5, The Mirror That Wouldn't Stop Banging** (S1·20, case eight, Season 1's finale: a trip to Thailand with a friend, two hotel rooms side by side, banging near the mirror, her knock, one side of her mirror shaking, the Thevada speaking through his mouth to whatever was in that room, and one instinct: change the room) was built from 17 Dec 2026 from its plan, docs/V33.0-E5C5-PLAN.md (his R3 tap: "Build all as written", shown to him ONCE when whole; R6: the night played as a horror drama in the style of Until Dawn: choices with a moth, quick moments, DON'T MOVE, HOLD YOUR BREATH, glimpses; no game over, no cheap jump scares), and is LIVE since 18 Dec 2026, WHOLE: VERSION 33.0, build 121, deploy `6b25684aa424aa3494346290`, 849 of 849 files identical, after every check of its plan's §17 (the fixture alone, the memory harness alone, episode 1's control and the HUD net green on the release build; every film's lens, look and pace measured; the way in from e5c4's ending by real clicks). Since then his asks R14 to R29, each live as built (the tracker's log): build 125, deploy `6b27c96005f257a44444f09e`, the mirror's held breaths made ANSWER IT (a knock-and-answer, the engine's `echo` kind, the ninety-third seam) at his R28/R29, his whispered chant under the exchange in place of its struck drum; build 126 (deploy
    `6b27da693a6501d582824cc1`) its touches; build 127 (deploy `6b28083bd00d50866cbc7138`), his R30, an engine fix: the
    stylesheet rule hiding a chapter's own button in a film, a menu or a card made whole again (cut in two by the rails' rules
-   on 14 Dec, it drew episode 4 chapter 5's SMELL as a page-sized dark oval over its film at the gate). Its tracker **docs/V33.0-E5C5-BUILD.md** (read it first: M9's log). Waiting on his ear: the thirteen pieces of music, two takes each, on a page (https://claude.ai/artifact/WWLFYbexPVuTs6d9mdSLJp). **`src/chapters/e5/e5c5.js` is GENERATED** by masters/v33.0/assemble.py from masters/v33.0/parts/*.js: edit the parts, never the chapter file.
+   on 14 Dec, it drew episode 4 chapter 5's SMELL as a page-sized dark oval over its film at the gate); build 128 (deploy
+   `6b28121138256180fcd1e44f`), his R31, an engine fix: a change of chapter set Spirit Vision up from the LAST chapter's
+   declaration (since 20 Nov; episode 5 chapter 4 entered from chapter 3 had no sound at all in it), and episode 5 chapters 1 to 3
+   given Spirit Vision's bed, music and heart. Its tracker **docs/V33.0-E5C5-BUILD.md** (read it first: M9's log). Waiting on his ear: the thirteen pieces of music, two takes each, on a page (https://claude.ai/artifact/WWLFYbexPVuTs6d9mdSLJp). **`src/chapters/e5/e5c5.js` is GENERATED** by masters/v33.0/assemble.py from masters/v33.0/parts/*.js: edit the parts, never the chapter file.
 
 ### Docs every session uses
 

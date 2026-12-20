@@ -10796,6 +10796,16 @@ What the baseline contains, by release:
   selector list cut by a comment after its comma, ending in a comma at its braces or running into an at-rule (--prove);
   fixturetest buttonHiddenInFilm and buttonHiddenEveryState; tools/probes/e4c5gate.mjs measured the button through the film
   on a desktop window: 1480 x 772 px on build 126, hidden on 127.
+- **v33.0 build 128** (20 Dec 2026, deploy `6b28121138256180fcd1e44f`). Chad's R31 (R116 of docs/V32.0-E5C4-PLAN.md): "episode 5
+  chapter 4, the spirit vision is missing its music and sound effects again ... why did it break again? does it also break all
+  other chapters that have spirit vision? do every chapter have the proper and complete spirit vision with all of its
+  effects?" An engine fault since v28.0: on a change of chapter kitReset shut Spirit Vision and kept the LAST chapter's
+  declaration, so every chapter with it entered from another with it (the selector, the next chapter, a Continue in the same
+  sitting) opened his sight with the chapter before's sounds, bed, music, heart and look; episode 5 chapter 4 from chapter 3:
+  nothing heard at all. R79's fix (16 Dec) was proved only on ?ch= starts. Mended (vis.src; kitReset sets the chapter's own up
+  again); fixturetest visionOwnAfterChange, proved by a planted copy of the old line; tools/probes/visionadvance.mjs enters each
+  pair as a player does. And episode 5 chapters 1 to 3, which by my choice had only Spirit Vision's two sounds, given its bed,
+  music and heart (his definition of 17 Nov), the café's Pee murmur kept at its own level under it.
 
 ## The sheet, version by version
 
