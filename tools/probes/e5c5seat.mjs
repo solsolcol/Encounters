@@ -159,8 +159,31 @@ for (const df of DFS) for (const dy of DYS) {
   const low = await p.evaluate(() => { const P = window.__enc.stage.dbg.cast.cheryl, V = P.group.position.constructor, v = new V(); let lo = 9, feet = [];
     P.group.updateMatrixWorld(true); P.group.traverse(m => { if (!m.isSkinnedMesh || !m.visible) return; m.skeleton.update(); const n = m.geometry.attributes.position.count;
       for (let i = 0; i < n; i += 3) { m.getVertexPosition(i, v); m.localToWorld(v); if (v.y < lo) lo = v.y; } }); return +lo.toFixed(3); });
-  const row = { df, dy, hits: chair.reduce((s, q) => s + q.hits, 0), pairs: chair.length, ext: chair.map(q => q.at.map(a => a.map(x => +x.toFixed(2)))), other: mine.filter(q => !chair.includes(q)).map(q => [q.a.label.slice(0, 40), q.b.label.slice(0, 40), q.hits]), lowest: low };
-  res.push(row); log('df', df, 'dy', dy, 'chair hits', row.hits, 'lowest point', low, row.other.length ? 'other ' + JSON.stringify(row.other).slice(0, 160) : '');
+  /* (R24 of the finale: "so she doesn't clip nor float". HER BOTTOM ON THE CUSHION, measured: her buttocks are the skin
+     BEHIND her hip joint's line (up to 20 cm behind it, 4 cm before it), within 15 cm of it sideways and under it; the part
+     within 2 cm of its own lowest point is her seat. (The first cut of this measure took the skin up to 15 cm IN FRONT of the
+     joint: in her doze her calves are tucked up under her thighs there, so it read her calves, 11 cm under her buttocks, as
+     her bottom.) From over each point of her seat a ray goes down at the chair alone, and the cushion's top found there is
+     held against the point: `sup` the share of her seat with the chair under it, `gap` the middle of how far her seat stands
+     over it (under 0: sunk into it), `lo` and `hi` the least and the most) */
+  const seatGap = await p.evaluate(({ ROOM }) => { const S = window.__enc.stage, D = S.dbg, T = D.THREE, P = D.cast.cheryl, ch = window.__enc.scene.getObjectByName(ROOM + 'Chair');
+    if (!ch) return null; ch.updateMatrixWorld(true); P.group.updateMatrixWorld(true);
+    const ry = P.group.rotation.y, fx = Math.sin(ry), fz = Math.cos(ry); let hb = null; P.group.traverse(o => { if (!hb && o.isBone && /hips/i.test(o.name)) hb = o; });
+    if (!hb) return null; const hips = new T.Vector3(); hb.getWorldPosition(hips);
+    const v = new T.Vector3(), pts = [];
+    P.group.traverse(m => { if (!m.isSkinnedMesh || !m.visible) return; m.skeleton.update(); const n = m.geometry.attributes.position.count;
+      for (let i = 0; i < n; i += 2) { m.getVertexPosition(i, v); m.localToWorld(v); const dx = v.x - hips.x, dz = v.z - hips.z;
+        const along = dx * fx + dz * fz; if (Math.abs(dx * fz - dz * fx) < 0.15 && along < 0.04 && along > -0.2 && v.y < hips.y && v.y > hips.y - 0.35) pts.push(v.clone()); } });
+    if (!pts.length) return null; const bot = Math.min(...pts.map(q => q.y)), seat = pts.filter(q => q.y < bot + 0.02);
+    const rc = new T.Raycaster(), down = new T.Vector3(0, -1, 0), gaps = []; let under = 0;
+    for (let i = 0; i < seat.length; i += Math.max(1, Math.floor(seat.length / 240))) { const q = seat[i];
+      rc.set(new T.Vector3(q.x, hips.y + 0.05, q.z), down); rc.far = 1.2; const h = rc.intersectObject(ch, true);
+      if (h.length) { under++; gaps.push(q.y - h[0].point.y); } else gaps.push(null); }
+    const g = gaps.filter(x => x != null).sort((a, b) => a - b), n = gaps.length;
+    return { bottom: +bot.toFixed(3), sup: +(under / n).toFixed(2), gap: g.length ? +g[Math.floor(g.length / 2)].toFixed(3) : null,
+      lo: g.length ? +g[0].toFixed(3) : null, hi: g.length ? +g[g.length - 1].toFixed(3) : null, n }; }, { ROOM });
+  const row = { df, dy, seat: seatGap, hits: chair.reduce((s, q) => s + q.hits, 0), pairs: chair.length, ext: chair.map(q => q.at.map(a => a.map(x => +x.toFixed(2)))), other: mine.filter(q => !chair.includes(q)).map(q => [q.a.label.slice(0, 40), q.b.label.slice(0, 40), q.hits]), lowest: low };
+  res.push(row); log('df', df, 'dy', dy, 'chair hits', row.hits, 'lowest point', low, 'her seat', JSON.stringify(seatGap), row.other.length ? 'other ' + JSON.stringify(row.other).slice(0, 160) : '');
 }
 fs.writeFileSync(OUT + '/seat.json', JSON.stringify(res, null, 1));
 /* the best: fewest hits with her lowest point not under the floor; ties to the smallest lift */

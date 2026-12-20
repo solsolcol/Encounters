@@ -3,7 +3,7 @@
    each moment of TS the film is held on its own clock (cine.seek), two frames drawn, photographed full size and let go on.
    A phone's 390 x 844 at two pixels a point (PHONE=1), else a desktop's 1,280 x 800. For the glimpses (glimpse1, glimpse2,
    glimpse3) and any film the play opens.
-     ENC_DIST=<snapshot> CHROMIUM_PATH=... FILM=glimpse2 PHASE='hers:n' [TS=0.8,2,3.2] [PHONE=1] OUT=<dir>
+     ENC_DIST=<snapshot> CHROMIUM_PATH=... FILM=glimpse2 PHASE='hers:n' [TS=0.8,2,3.2] [PHONE=1] [SEAT='{"dozeDy":0}'] OUT=<dir>
        node tools/probes/e5c5glimpse.mjs */
 import { chromium } from 'playwright';
 import fs from 'node:fs';
@@ -21,6 +21,8 @@ await p.evaluate(() => document.getElementById('startBtn').click());
 await toPlay(p, 1500000);
 await p.waitForFunction(() => window.__enc.stage && window.__enc.stage.phase != null, null, { timeout: 900000, polling: 500 });
 await p.evaluate((ph) => window.__enc.stage.applyPhase(ph), PHASE);
+/* (R14 of the finale) SEAT='{"dozeDy":0,"dozeDf":0}': her seats' numbers (c_yfilm.js SEAT55) set before the film, to try a place */
+if (process.env.SEAT) log('seat', await p.evaluate((v) => JSON.stringify(Object.assign(window.__enc.stage.dbg.seat, JSON.parse(v))), process.env.SEAT));
 await p.waitForFunction(() => { const E = window.__enc; if (E.kit.eventActive && E.kit.eventActive()) E.kit.abortEvent(); return E.getState() === 'play'; }, null, { timeout: 600000, polling: 300 });
 await p.waitForTimeout(3000);
 log('film started', await p.evaluate((f) => window.__enc.kit.film(f, { layFirst: true }), FILM));

@@ -21,6 +21,8 @@ await p.goto(PAGE + '?ch=e5c5', { waitUntil: 'load', timeout: 300000 });
 await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000 });
 await p.evaluate(() => { const E = window.__enc; if (E.setMuted) E.setMuted(true); document.getElementById('startBtn').click(); });
 await p.waitForFunction(() => window.__enc.getState() === 'cine' && window.__enc.stage.films.OP, null, { timeout: 900000, polling: 300 });
+/* (R14 of the finale) SEAT='{"cabF":0.1}': her seats' numbers (c_yfilm.js SEAT55) set as the film starts, to try a place */
+if (process.env.SEAT) log('seat', await p.evaluate((v) => JSON.stringify(Object.assign(window.__enc.stage.dbg.seat, JSON.parse(v))), process.env.SEAT));
 const T = await p.evaluate(() => JSON.parse(JSON.stringify(window.__enc.stage.films.OP)));
 const at = [];
 for (const a of AT) { const m = /^([a-zA-Z_][a-zA-Z0-9_]*)?([+-][0-9.]+)?$/.exec(a.trim()); if (!m) continue;

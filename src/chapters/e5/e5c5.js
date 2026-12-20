@@ -8545,14 +8545,220 @@
     const FP = FILMPLACE;
     const key0 = (t, name, P, o = {}) => Object.assign({ t, name, eye: P.eye, at: P.at, fp: 62, fd: 52, cut: true }, o);
     const keyAt = (t, name, eye, at, o = {}) => Object.assign({ t, name, eye, at, fp: 62, fd: 52, cut: false }, o);
+    /* ================================================================ HER HANDS ON HER LEGS (R21 of this chapter, 20 Dec 2026: his
+       three pictures of her borrowed seated takes, the forearms sunk to the wrist in her thighs and her fingers coming out at
+       her knees, ringed). The formula that ended this in episode 5 chapter 3 (his R38 to R40 there, c_yfilm.js of masters/
+       v31.0, copied whole): after the take has posed her seated, each arm is raised from the shoulder and the elbow (a
+       two-bone solve, the elbow kept in its own bend's plane) just enough that no point of the hand or forearm lies inside
+       her legs, 8 mm clear; the hand, the wrist and the fingers as the take made them. Read once a take on her posed skin at
+       the moments it plays (SLIFT.at), laid after every pose and taken off before the next. Her two seated takes only */
+    /* (8 mm clear; read at eight moments of the still stretch: at five, one of Lily's arms still lay 1.4 cm in a thigh at a
+       moment between them, build 27's first measure) */
+    /* (her takes' moments: Chair_Sit_Idle_M only in its calm stretch, SEAT55.seatWin; Sit_and_Doze_Off played whole, so read
+       across all of it, its nods and its jerks awake included) */
+    const SLIFT = { gap: 0.008, max: 0.16, near: 0.06, umax: { Chair_Sit_Idle_M: 0.58, Sit_and_Doze_Off: 0.45 }, at: { Sit_Rest: [0, 0.75, 1.5, 2.25, 3, 3.75, 4.5, 5.25, 5.9], Chair_Sit_Idle_M: [9.45, 9.6, 9.75, 9.9, 10.05, 10.2, 10.35, 10.5, 10.55],
+      Sit_and_Doze_Off: [4.0, 4.4, 4.8, 5.2, 5.6, 6.0, 6.4, 6.8, 7.2] } };
+    const _slf = { a: new THREE.Vector3(), e: new THREE.Vector3(), h: new THREE.Vector3(), t: new THREE.Vector3(), n: new THREE.Vector3(),
+                  u: new THREE.Vector3(), v: new THREE.Vector3(), e2: new THREE.Vector3(), d1: new THREE.Vector3(), d2: new THREE.Vector3(),
+                  q: new THREE.Quaternion(), pq: new THREE.Quaternion(), bq: new THREE.Quaternion(), p: new THREE.Vector3() };
+    function slBone(P, nm) { const re = new RegExp('^(mixamorig:?)?' + nm + '$'); for (const n in P.bone) if (re.test(n)) return P.bone[n]; return null; }
+    /* the lift each arm needs, read once a person on the posed skin (null where the person has no arms or no skin) */
+    function seatLiftOf(P, rest) {
+      if (!SLIFT.at[rest]) return null;
+      P.sliftBy = P.sliftBy || {};
+      const full = !!(P.lv && P.lv[0] && P.lv[0].length), had = P.sliftBy[rest];
+      if (had !== undefined && (had === null || had.full === full)) return had;
+      P.sliftBy[rest] = null;
+      const R0 = {};
+      for (const sd of ['Left', 'Right']) { const up = slBone(P, sd + 'Arm'), fo = slBone(P, sd + 'ForeArm'), hd = slBone(P, sd + 'Hand');
+        if (!up || !fo || !hd || fo.parent !== up) return null;
+        R0[sd] = { up, fo, hd, ul: slBone(P, sd + 'UpLeg'), kn: slBone(P, sd + 'Leg') }; }
+      /* (R21: read on every skin she has, her near body and her full one: drawn close, the full body's trousers stand wider than
+         the near one's, and a lift read on the near alone left her forearms in them, build 123's first pictures) */
+      const meshes = [].concat((P.lv && P.lv[1]) || [], (P.lv && P.lv[0]) || []).filter(q => q && q.isSkinnedMesh && q.skeleton);
+      if (!meshes.length) return null;
+      /* (R21: a lift for EACH skin, laid by the one drawn: read as one, the lift the near body needed held the full body's
+         hands a few centimetres over its legs, and the full body's held the near one's) */
+      const SL = { byLv: {}, full };
+      for (const m of meshes) {
+      const lvl = (P.lv && P.lv[0] && P.lv[0].includes(m)) ? 0 : 1;
+      const R = SL.byLv[lvl] = {};
+      for (const sd in R0) R[sd] = { up: R0[sd].up, fo: R0[sd].fo, hd: R0[sd].hd, ul: R0[sd].ul, kn: R0[sd].kn, qUp: new THREE.Quaternion(), qFo: new THREE.Quaternion(), L: 0, Le: 0, on: false };
+      P.sliftLevel = lvl;
+      const g = m.geometry, pos = g.attributes.position, si = g.attributes.skinIndex, sw = g.attributes.skinWeight, bones = m.skeleton.bones, n = pos.count;
+      /* each vertex by the bone that carries most of it: the arms' (forearm and hand, each side) and the legs' (both thighs) */
+      const ARMV = { Left: [], Right: [] }, HANDV = { Left: [], Right: [] }, UPV = { Left: [], Right: [] }, LEG = [], isLeg = new Uint8Array(n);
+      for (let i = 0; i < n; i++) { let best = -1, bw = -1; for (let k = 0; k < 4; k++) { const w = sw.getComponent(i, k); if (w > bw) { bw = w; best = si.getComponent(i, k); } }
+        const nm = bones[best] ? bones[best].name : '';
+        /* (the thighs, and the knees and shins: build 26's measure found the hands in both) */
+        if (/(Left|Right)(UpLeg|Leg)$/.test(nm)) { LEG.push(i); isLeg[i] = 1; }
+        else if (/LeftForeArm$/.test(nm)) { if (i % 2 === 0) ARMV.Left.push(i); }
+        else if (/RightForeArm$/.test(nm)) { if (i % 2 === 0) ARMV.Right.push(i); }
+        else if (/LeftHand$/.test(nm)) { if (i % 2 === 0) HANDV.Left.push(i); }
+        else if (/RightHand$/.test(nm)) { if (i % 2 === 0) HANDV.Right.push(i); }
+        else if (/LeftArm$/.test(nm)) { if (i % 2 === 0) UPV.Left.push(i); }
+        else if (/RightArm$/.test(nm)) { if (i % 2 === 0) UPV.Right.push(i); } }
+      if (!LEG.length) continue;
+      /* the legs' own triangles, for their posed normals */
+      const ix = g.index ? g.index.array : null, tri = ix ? ix.length / 3 : n / 3, LT = [];
+      for (let t = 0; t < tri; t++) { const a = ix ? ix[t * 3] : t * 3, b = ix ? ix[t * 3 + 1] : t * 3 + 1, c = ix ? ix[t * 3 + 2] : t * 3 + 2; if (isLeg[a] && isLeg[b] && isLeg[c]) LT.push(a, b, c); }
+      const at = new Float32Array(n * 3), nrm = new Float32Array(n * 3), p = _slf.p;
+      /* (R21, build 123's pictures: a point read deep along a sloped normal, at a knee's front, was lifted by twice its depth and
+         her hands hung in the air over her knees. A point inside the leg is lifted to THE TOP OF THE LEG OVER IT: the highest
+         of the leg's own points facing up within 2.5 cm of it across, a little above it at most 20 cm; the normal's depth
+         only where the leg has no top over it) */
+      const slTop = (q, cx, cy, cz, H, ck, fall) => { let top = -1e9;
+        for (let ox = -1; ox <= 1; ox++) for (let oy = -1; oy <= 4; oy++) for (let oz = -1; oz <= 1; oz++) { const cell = H.get(ck(cx + ox, cy + oy, cz + oz)); if (!cell) continue;
+          for (const j of cell) { if (nrm[j * 3 + 1] < 0.3) continue; const dx = at[j * 3] - q.x, dz = at[j * 3 + 2] - q.z, dy = at[j * 3 + 1] - q.y;
+            if (dx * dx + dz * dz < 0.025 * 0.025 && dy > -0.01 && dy < 0.2 && at[j * 3 + 1] > top) top = at[j * 3 + 1]; } }
+        return top > -1e9 ? Math.max(0, top - q.y) : fall; };
+      const put3 = (i) => { m.getVertexPosition(i, p); p.applyMatrix4(m.matrixWorld); at[i * 3] = p.x; at[i * 3 + 1] = p.y; at[i * 3 + 2] = p.z; };
+      for (const ts of SLIFT.at[rest]) {
+        pose(P, rest, ts, true); P.group.updateWorldMatrix(true, true); m.updateWorldMatrix(true, false);
+        for (const i of LEG) put3(i);
+        for (const i of LEG) { nrm[i * 3] = nrm[i * 3 + 1] = nrm[i * 3 + 2] = 0; }
+        for (let k = 0; k < LT.length; k += 3) { const a = LT[k], b = LT[k + 1], c = LT[k + 2];
+          const ux = at[b * 3] - at[a * 3], uy = at[b * 3 + 1] - at[a * 3 + 1], uz = at[b * 3 + 2] - at[a * 3 + 2];
+          const vx = at[c * 3] - at[a * 3], vy = at[c * 3 + 1] - at[a * 3 + 1], vz = at[c * 3 + 2] - at[a * 3 + 2];
+          const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+          for (const j of [a, b, c]) { nrm[j * 3] += nx; nrm[j * 3 + 1] += ny; nrm[j * 3 + 2] += nz; } }
+        for (const i of LEG) { const l = Math.hypot(nrm[i * 3], nrm[i * 3 + 1], nrm[i * 3 + 2]) || 1; nrm[i * 3] /= l; nrm[i * 3 + 1] /= l; nrm[i * 3 + 2] /= l; }
+        /* (the legs' points in cells of SLIFT.near, so each arm point asks only the 27 cells round it) */
+        const C = SLIFT.near, H = new Map(), ck = (x, y, z) => x + ',' + y + ',' + z;
+        for (const j of LEG) { const k = ck(Math.floor(at[j * 3] / C), Math.floor(at[j * 3 + 1] / C), Math.floor(at[j * 3 + 2] / C)); let c = H.get(k); if (!c) H.set(k, c = []); c.push(j); }
+        /* how far a point must rise to leave the legs (0 where it is outside them) */
+        const sinkAt = (q) => {
+          let best = -1, bd = SLIFT.near * SLIFT.near; const p = q;
+          const cx = Math.floor(p.x / C), cy = Math.floor(p.y / C), cz = Math.floor(p.z / C);
+          for (let ox = -1; ox <= 1; ox++) for (let oy = -1; oy <= 1; oy++) for (let oz = -1; oz <= 1; oz++) { const cell = H.get(ck(cx + ox, cy + oy, cz + oz)); if (!cell) continue;
+            for (const j of cell) { const dx = p.x - at[j * 3], dy = p.y - at[j * 3 + 1], dz = p.z - at[j * 3 + 2], d2 = dx * dx + dy * dy + dz * dz; if (d2 < bd) { bd = d2; best = j; } } }
+          if (best < 0) return 0;
+          const depth = -((p.x - at[best * 3]) * nrm[best * 3] + (p.y - at[best * 3 + 1]) * nrm[best * 3 + 1] + (p.z - at[best * 3 + 2]) * nrm[best * 3 + 2]);
+          if (!(depth > 0)) return 0;
+          return slTop(p, cx, cy, cz, H, ck, depth / Math.max(0.5, nrm[best * 3 + 1])); };
+        const vtx = (i) => { m.getVertexPosition(i, p); p.applyMatrix4(m.matrixWorld); return p; };
+        for (const sd of ['Left', 'Right']) { const r = R[sd];
+          /* (R21) where the take lays the hand over the knee, it is first moved BACK ALONG THE THIGH to the middle of it, where a
+             resting hand lies and the leg's top is flat (slShift): over a knee's curve a hand can only sink or hang in the air */
+          const sh = slShift(r, SLIFT.umax[rest] || 0.58);
+          /* the hand: lifted by its own deepest point, so it rests ON the leg (build 27's first cut lifted it by the forearm's,
+             and the hands hovered over the laps) */
+          let Lh = 0; for (const i of HANDV[sd]) { vtx(i); if (sh) p.add(sh); Lh = Math.max(Lh, sinkAt(p)); }
+          Lh = Lh > 0.002 ? Lh + SLIFT.gap : 0;
+          /* the forearm: each point rises by its share of the hand's lift and the elbow's (its place from the elbow, u); the
+             elbow is raised by what the deepest point still lacks */
+          r.fo.getWorldPosition(_slf.e); r.hd.getWorldPosition(_slf.h); _slf.d1.subVectors(_slf.h, _slf.e); const fl2 = _slf.d1.lengthSq() || 1;
+          let Le = 0; for (const i of ARMV[sd]) { vtx(i);
+            const u = Math.max(0, Math.min(1, _slf.d2.subVectors(p, _slf.e).dot(_slf.d1) / fl2));
+            if (sh) p.addScaledVector(sh, u);
+            const dz = sinkAt(p); if (!(dz > 0)) continue;
+            if (u < 0.92) Le = Math.max(Le, (dz + SLIFT.gap - Lh * u) / (1 - u)); }
+          r.L = Math.max(r.L, Math.min(SLIFT.max, Lh)); r.Le = Math.max(r.Le, Math.min(SLIFT.max, Le)); } }
+      P.sliftBy[rest] = SL;
+      /* THE LIFT CHECKED ON ITS OWN RESULT (build 27's first measure: with the hand lifted, one of Lily's elbows came to rest
+         1.3 cm in her thigh, the solve having moved it): at every moment again, the lift laid, every point of the hand, the
+         forearm and the elbow's half of the upper arm read against the legs; what still lies in raises the hand (a hand's
+         point) or the elbow (an arm's point, by the share of the elbow's rise it gets), up to four times */
+      for (let round = 0; round < 4; round++) { let more = false;
+        for (const ts of SLIFT.at[rest]) {
+          pose(P, rest, ts, true); P.group.updateWorldMatrix(true, true); m.updateWorldMatrix(true, false);
+          for (const i of LEG) put3(i);
+          for (const i of LEG) { nrm[i * 3] = nrm[i * 3 + 1] = nrm[i * 3 + 2] = 0; }
+          for (let k = 0; k < LT.length; k += 3) { const a = LT[k], b = LT[k + 1], c = LT[k + 2];
+            const ux = at[b * 3] - at[a * 3], uy = at[b * 3 + 1] - at[a * 3 + 1], uz = at[b * 3 + 2] - at[a * 3 + 2];
+            const vx = at[c * 3] - at[a * 3], vy = at[c * 3 + 1] - at[a * 3 + 1], vz = at[c * 3 + 2] - at[a * 3 + 2];
+            const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+            for (const j of [a, b, c]) { nrm[j * 3] += nx; nrm[j * 3 + 1] += ny; nrm[j * 3 + 2] += nz; } }
+          for (const i of LEG) { const l = Math.hypot(nrm[i * 3], nrm[i * 3 + 1], nrm[i * 3 + 2]) || 1; nrm[i * 3] /= l; nrm[i * 3 + 1] /= l; nrm[i * 3 + 2] /= l; }
+          const C = SLIFT.near, H = new Map(), ck = (x, y, z) => x + ',' + y + ',' + z;
+          for (const j of LEG) { const k = ck(Math.floor(at[j * 3] / C), Math.floor(at[j * 3 + 1] / C), Math.floor(at[j * 3 + 2] / C)); let c = H.get(k); if (!c) H.set(k, c = []); c.push(j); }
+          const sink2 = (i) => { m.getVertexPosition(i, p); p.applyMatrix4(m.matrixWorld);
+            let best = -1, bd = C * C;
+            const cx = Math.floor(p.x / C), cy = Math.floor(p.y / C), cz = Math.floor(p.z / C);
+            for (let ox = -1; ox <= 1; ox++) for (let oy = -1; oy <= 1; oy++) for (let oz = -1; oz <= 1; oz++) { const cell = H.get(ck(cx + ox, cy + oy, cz + oz)); if (!cell) continue;
+              for (const j of cell) { const dx = p.x - at[j * 3], dy = p.y - at[j * 3 + 1], dz = p.z - at[j * 3 + 2], d2 = dx * dx + dy * dy + dz * dz; if (d2 < bd) { bd = d2; best = j; } } }
+            if (best < 0) return 0;
+            const depth = -((p.x - at[best * 3]) * nrm[best * 3] + (p.y - at[best * 3 + 1]) * nrm[best * 3 + 1] + (p.z - at[best * 3 + 2]) * nrm[best * 3 + 2]);
+            if (!(depth > 0)) return 0;
+            return slTop(p, cx, cy, cz, H, ck, depth / Math.max(0.5, nrm[best * 3 + 1])); };
+          seatLift(P, rest); P.group.updateWorldMatrix(true, true); m.updateWorldMatrix(true, false);
+          for (const sd of ['Left', 'Right']) { const r = R[sd];
+            let dh = 0; for (const i of HANDV[sd]) dh = Math.max(dh, sink2(i));
+            r.up.getWorldPosition(_slf.a); r.fo.getWorldPosition(_slf.e); _slf.d1.subVectors(_slf.e, _slf.a); const ul2 = _slf.d1.lengthSq() || 1;
+            let de = 0;
+            for (const i of ARMV[sd]) { const dz = sink2(i); if (dz > 0.002) de = Math.max(de, dz / 0.7); }
+            for (const i of UPV[sd]) { const dz = sink2(i); if (!(dz > 0.002)) continue; const w = _slf.d2.subVectors(p, _slf.a).dot(_slf.d1) / ul2; if (w > 0.45) de = Math.max(de, dz / Math.max(0.45, Math.min(1, w))); }
+            if (dh > 0.002) { r.L = Math.min(SLIFT.max, r.L + dh + 0.002); more = true; }
+            if (de > 0) { r.Le = Math.min(SLIFT.max, r.Le + de + 0.002); more = true; } }
+          seatLiftOff(P); }
+        if (!more) break; }
+      }
+      P.sliftLevel = null;
+      return SL;
+    }
+    /* (R21) how far back along the thigh a hand must go to rest on its middle: the hand's place along the thigh from the hip
+       (0) to the knee (1); past `umax` (the take's own, SLIFT.umax: 0.58 for the chair sit, whose hands rest on the thigh's
+       top there; 0.45 for the doze, bent forward, whose hands at 0.58 still hung over her knees) it is moved back by the difference, along the thigh's own line (null where it
+       lies short of that, or the body has no thigh bones) */
+    const _slsh = new THREE.Vector3(), _slhp = new THREE.Vector3(), _slkn = new THREE.Vector3(), _slhd = new THREE.Vector3();
+    function slShift(r, umax) {
+      if (!r.ul || !r.kn) return null;
+      r.ul.getWorldPosition(_slhp); r.kn.getWorldPosition(_slkn); r.hd.getWorldPosition(_slhd);
+      _slsh.subVectors(_slkn, _slhp); const l2 = _slsh.lengthSq(); if (!(l2 > 1e-6)) return null;
+      const u = _slhd.sub(_slhp).dot(_slsh) / l2; if (!(u > umax)) return null;
+      return _slsh.multiplyScalar(-(u - umax));
+    }
+    /* turn a bone by a rotation given in the world (its parent's frame read from the scene) */
+    function slTurn(b, q) { b.parent.getWorldQuaternion(_slf.pq); b.getWorldQuaternion(_slf.bq); _slf.bq.premultiply(q); b.quaternion.copy(_slf.pq.invert().multiply(_slf.bq)); b.updateWorldMatrix(false, true); }
+    function seatLift(P, rest) {
+      const S = seatLiftOf(P, rest); if (!S) return;
+      /* (the drawn skin's own lift: the full body within its distance, else the near body's) */
+      const R = S.byLv[P.sliftLevel != null ? P.sliftLevel : (P.lvNow === 0 ? 0 : 1)] || S.byLv[1] || S.byLv[0]; if (!R) return;
+      P.sliftOn = R;
+      const um = SLIFT.umax[rest] || 0.58;
+      for (const sd in R) { const r = R[sd]; if (!(r.L > 0) && !(r.Le > 0) && !slShift(r, um)) continue;
+        r.up.updateWorldMatrix(true, true);
+        r.up.getWorldPosition(_slf.a); r.fo.getWorldPosition(_slf.e); r.hd.getWorldPosition(_slf.h);
+        const A = _slf.e.distanceTo(_slf.a), B = _slf.h.distanceTo(_slf.e);
+        _slf.t.copy(_slf.h); { const sh = slShift(r, um); if (sh) _slf.t.add(sh); } _slf.t.y += r.L;
+        _slf.d1.subVectors(_slf.e, _slf.a);
+        let d = _slf.t.distanceTo(_slf.a); d = Math.min(d, (A + B) * 0.999); d = Math.max(d, Math.abs(A - B) * 1.001);
+        _slf.u.subVectors(_slf.t, _slf.a).normalize();
+        const cA = (A * A + d * d - B * B) / (2 * A * d), sA = Math.sqrt(Math.max(0, 1 - cA * cA));
+        /* (the elbow toward where it stood, raised by its own lift: of the circle the two lengths allow, the point nearest it) */
+        _slf.n.copy(_slf.e); _slf.n.y += r.Le; _slf.v.subVectors(_slf.n, _slf.a); _slf.v.addScaledVector(_slf.u, -_slf.v.dot(_slf.u));
+        if (_slf.v.lengthSq() < 1e-10) continue; _slf.v.normalize();
+        _slf.e2.copy(_slf.a).addScaledVector(_slf.u, A * cA).addScaledVector(_slf.v, A * sA);
+        r.qUp.copy(r.up.quaternion); r.qFo.copy(r.fo.quaternion); r.on = true;
+        _slf.q.setFromUnitVectors(_slf.d1.normalize(), _slf.d2.subVectors(_slf.e2, _slf.a).normalize()); slTurn(r.up, _slf.q);
+        r.fo.getWorldPosition(_slf.e); r.hd.getWorldPosition(_slf.h);
+        _slf.q.setFromUnitVectors(_slf.d1.subVectors(_slf.h, _slf.e).normalize(), _slf.d2.subVectors(_slf.t, _slf.e).normalize()); slTurn(r.fo, _slf.q); }
+    }
+    /* (taken off before the next pose, so a take's own values are what the mixer reads, and nothing stacks) */
+    function seatLiftOff(P) {
+      const S = P && P.sliftOn; if (!S) return;
+      P.sliftOn = null;
+      for (const sd in S) { const r = S[sd]; if (!r.on) continue; r.fo.quaternion.copy(r.qFo); r.up.quaternion.copy(r.qUp); r.on = false; }
+      if (P.group) P.group.updateWorldMatrix(true, true);
+    }
+
+    /* (the lift laid on a seated take after its pose; read the first time a take is asked for, then the take posed again at
+       this moment, since the reading poses her at each of its own) */
+    function seatLiftAt(P, T, t) {
+      if (!P || !P.ready || !SLIFT.at[T]) return;
+      const S0 = P.sliftBy && P.sliftBy[T], full = !!(P.lv && P.lv[0] && P.lv[0].length);
+      if (S0 === undefined || (S0 && S0.full !== full)) { seatLiftOf(P, T); seatLiftOff(P); pose(P, T, t, true); }
+      P.group.updateWorldMatrix(true, true); seatLift(P, T);
+    }
     /* the people by a film's clock: each where the shot puts them, in their rest take at the film's moment */
     function standF(P, x, z, ry, t, take, y = 0) {
       if (!P) return;
+      seatLiftOff(P);
       P.hidden = false; put(P, x, z, ry, y); if (P.ready) P.group.visible = true;
       const T = take || (P.rest && P.rest.take) || 'Idle_3';
-      if (P.acts && P.acts[T]) pose(P, T, t, true);
+      if (P.acts && P.acts[T]) { pose(P, T, t, true); seatLiftAt(P, T, t); }
     }
-    function hideF(P) { if (P) { P.hidden = true; P.group.visible = false; } }
+    function hideF(P) { if (P) { seatLiftOff(P); P.hidden = true; P.group.visible = false; } }
     /* (M7) A PERSON SEATED IN THE TAXI'S CABIN (the opening's back seat): their own rest take, stood where the cabin's frame
        puts them (`pl`, the cabin's own [x, head's height, z]) and lowered until their head bone is at the height the cabin
        gives: a seated body from a standing take, everything below the seat's back and the door's belt line inside the car's
@@ -8562,11 +8768,13 @@
        standing take lowered into the seat put her legs through the seat in front: the measure, e5c5clips.mjs) */
     function seatF(P, pl, t, look, reach = 0.75, take = null, fwd = 0) {
       if (!P) return;
+      seatLiftOff(P);
       const ry = Math.PI / 2 - WORLD.CAB.th, w = WORLD.cabWorld([pl[0], 0, pl[2]]), wx = w.x + Math.sin(ry) * fwd, wz = w.z + Math.cos(ry) * fwd;
       P.hidden = false; put(P, wx, wz, ry, 0); if (P.ready) P.group.visible = true;
       const T0 = (take && P.acts && P.acts[take]) ? take : ((P.rest && P.rest.take) || 'Idle_3'); if (P.acts && P.acts[T0]) pose(P, T0, t, true);
       if (P.ready && P.head) { P.group.updateWorldMatrix(true, true); P.head.getWorldPosition(_seV);
         const hy = WORLD.cabWorld(pl).y; P.group.position.y += hy - _seV.y; P.group.updateWorldMatrix(true, true); }
+      seatLiftAt(P, T0, t);
       if (look) lookNow(P, look, 1, reach, 0);
     }
     /* (R12) THE SEATS' OWN NUMBERS, measured: `cabF` how far along the way she faces her seated take (Sit_Cab) sits in the
@@ -8577,15 +8785,33 @@
     /* (R14 to R17) `seatWin` [from, span, period]: her seated take (Chair_Sit_Idle_M, borrowed: c_cast.js TAKES) played only
        in its calm upright stretch, eased there and back like a breath (from 1.5 s to 8.5 s of it her right hand goes to her
        chin and her head goes down onto it: measured on her rig, scratch takemeas) */
-    const SEAT55 = { cabF: 0.3, dozeDy: 0.01, dozeDf: 0.031, dozeLook: null, seatWin: [9.45, 1.1, 6.0] };
+    /* (R14, build 122, tools/probes/e5c5cab.mjs over the cab's three moments 3, 5 and 6.8 s: her borrowed seat take sits clean
+       in the back seat 0.1 m along the way she faces, 0 crossings; 572 at 0, 2,669 at 0.2, 8,131 at the old 0.3) */
+    /* (R14, build 122: her borrowed doze in 1203's low armchair, tools/probes/e5c5seat.mjs over -0.06 to 0.12 m along and -0.04 to
+       0.08 up: at 0 and 0 her bottom on the cushion and her feet on the floor (lowest point 3 mm under it); higher lifts her
+       feet off it. Her shins meet the chair's low front from 0.15 to 0.41 m at every place tried, under the seat and seen
+       from no lens of either film: glimpse 2 and C's after look at her from behind her chair, photographed on a phone and a
+       desktop) */
+    /* (R21) `dozeWin` the doze's steady stretch, its head bowed and its hands still (4.0 to 7.2 s, measured on her rig: the hands
+       within 1 cm through it), eased there and back as the seat's is: its nods and its jerks awake moved her hands up to 3 cm,
+       and a lift read over all of them held her hands in the air at its quiet moments */
+    /* (R22 to R24) her doze tucks her heels back under her thighs, and 1203's low armchair has a closed front: sat at 0 her
+       shins went into that front (his ringed pictures). At 0.3 m her bottom was past the cushion's edge, in the air (R24: "Move
+       her back by just a little bit so she doesn't clip nor float"). `dozeDf` 0.27 m along the way she faces, measured at 4.0,
+       5.6 and 7.2 s of the take (tools/probes/e5c5seat.mjs, her bottom read behind her hip joint): 0 crossings of the chair
+       from 0.27 (66 to 122 at 0.26); her bottom over the cushion's front roll from end to end, its lowest point 2 to 3 mm over
+       it (at 0.3 only 3 to 10 % of it had the cushion under it); her feet on the floor (lowest point 3 mm under it).
+       Photographed from the front, beside and three quarters (tools/probes/e5c5lift.mjs) and through both films' lenses */
+    const SEAT55 = { cabF: 0.1, dozeDy: 0, dozeDf: 0.27, dozeLook: null, seatWin: [9.45, 1.1, 6.0], dozeWin: [4.0, 3.2, 10.0] };
     const seatT = (t) => { const W = SEAT55.seatWin; return W ? W[0] + W[1] * (0.5 - 0.5 * Math.cos(2 * Math.PI * t / W[2])) : t; };
+    const dozeT = (t) => { const W = SEAT55.dozeWin; return W ? W[0] + W[1] * (0.5 - 0.5 * Math.cos(2 * Math.PI * t / W[2])) : t; };
     /* (R12) HER ASLEEP IN AN ARMCHAIR (glimpse 2; ending C's after): her own sleeping take (TAKES.cheryl.doze), seated by
        contact; her eyes are painted open (a generated body has no lids to close) and her hands rest on her stomach, fingers
        apart, so the shots that look at her stand behind her chair: her bowed head and hair, never her face or her hands
        (R17) */
     function dozeF(C, ry, t) {
       const df = SEAT55.dozeDf, P = cast.cheryl;
-      standF(P, C[0] + Math.sin(ry) * df, C[2] + Math.cos(ry) * df, ry, t, TAKES.cheryl.doze, SEAT55.dozeDy);
+      standF(P, C[0] + Math.sin(ry) * df, C[2] + Math.cos(ry) * df, ry, dozeT(t), TAKES.cheryl.doze, SEAT55.dozeDy);
       const L = SEAT55.dozeLook;
       if (L && P && P.ready && P.head) { P.group.updateWorldMatrix(true, true); P.head.getWorldPosition(_seV);
         const s = Math.sin(ry), c = Math.cos(ry);
@@ -8767,7 +8993,10 @@
       const CW = (p) => () => { const v = WORLD.cabWorld(p); return [v.x, v.y, v.z]; };
       /* (R15) AT_HER: her face and shoulders, the frame's foot above her lap on a phone and a desktop (her forearms meet her
          thighs in any seated take on her body: never in the shot, R17) */
-      const EYEC = CW(CAB.eye), AHEAD = CW([-0.1, 1.08, -2.9]), AT_HER = CW([-0.33, 1.25, 0.6]);
+      /* (build 122's pictures: aimed at her seat's head place the phone's narrow picture held the back of her head and her hair,
+         her face out at its right edge: in her seated take her face is ahead of her head bone, and her seat stands 0.1 m
+         forward (SEAT55.cabF). Aimed at her face: a phone shows 0.17 m either side at this distance) */
+      const EYEC = CW(CAB.eye), AHEAD = CW([-0.1, 1.08, -2.9]), AT_HER = CW([-0.37, 1.24, 0.46]);
       const _phd = new THREE.Vector3();
       /* the taxi off the road and into the porch: a curve from the lane to its rest, at the cab's speed slowing to a stop */
       const TR = WORLD.TAXI_REST, P0 = [CX1, CAB.z], P1 = [LOB.x - 12, CAB.z], P2 = [LOB.x - 7.5, TR.z], P3 = [TR.x, TR.z], TD = 5.0;
@@ -9413,7 +9642,7 @@
       onVision,
       plan: { FL9, FL12, LOB, COR, BAYS, CAR, RIN, LB, DESK, BR, ST, STATION, SPOT, FILMPLACE, WORLD, ZSHARE },
       /* (the body probes' handle: feetscan, jointscan, clipscan, headturn read the cast and every person by it) */
-      dbg: { cast, people, takes: TAKES, clocks: {}, fn: { rest, take, pose, hold, put, gaze, look: lookAt0, lookNow, doze: dozeF }, THREE, rooms: ROOMS, seat: SEAT55, beds: () => (BEDS.film ? Object.assign({}, BEDS.film) : null), bedSnd: BED_SND, hold: () => F1.hold || null,
+      dbg: { cast, people, takes: TAKES, clocks: {}, fn: { rest, take, pose, hold, put, gaze, look: lookAt0, lookNow, doze: dozeF, stand: standF }, THREE, rooms: ROOMS, seat: SEAT55, beds: () => (BEDS.film ? Object.assign({}, BEDS.film) : null), bedSnd: BED_SND, hold: () => F1.hold || null,
         /* where the lens is and where it looks (a probe's read: the films' framing measured, never guessed) */
         cam: () => { camera.updateMatrixWorld(true); const e = camera.matrixWorld.elements;
           return [e[12], e[13], e[14], -e[8], -e[9], -e[10], camera.fov, camera.aspect].map(v => +v.toFixed(3)); } },

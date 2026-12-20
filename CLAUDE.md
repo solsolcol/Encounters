@@ -405,7 +405,9 @@ the list that fits it, with its version.
   myself"): there, a SEATED person's arms are raised by code from the shoulder and the elbow (a two-bone solve, the elbow
   toward its own place raised by what the forearm needs) until each hand rests ON the leg, 8 mm clear, read once a person
   on the posed skin (c_yfilm.js seatLift, seatLiftOf, seatLiftOff); the hand, the wrist and the fingers stay exactly as
-  Meshy's take made them. Every other chapter as the rule says.
+  Meshy's take made them. LAID AGAIN IN EPISODE 5 CHAPTER 5 at his R21 there (20 Dec 2026: three pictures of Cheryl's
+  borrowed seated takes, her forearms sunk to the wrist in her thighs, ringed, no words), the same code copied into its films
+  (masters/v33.0/parts/c_yfilm.js, her two seated takes, a lift read a take). Every other chapter as the rule says.
 - AN ANIMATION LIBRARY IS KEPT, AND READ BEFORE ANY MOTION IS MADE ("Why keep wasting credits generating new animations when
   you could have just reused old ones"; "You were supposed to maintain an internal animations library so you can easily
   reuse things", 20 Dec 2026, R16 and R17 of docs/V33.0-E5C5-PLAN.md, after the finale's Cheryl was given seated takes
@@ -2126,9 +2128,12 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
 
 ### Docs every session uses
 
-- **THE SHEET IS v181, PUBLISHED 18 Dec 2026** (`masters/v33.0/masterz-text-v181.xlsx`: v180 with the finale's words: UI TEXT
+- **THE SHEET IS v182, PUBLISHED 20 Dec 2026** (`masters/v33.0/masterz-text-v182.xlsx`: v181 less the finale's seven voice lines
+  his R14 took out (the carpet talk and the snoring banter) and the clerk's line without "side by side"; 17,363 cells read back,
+  0 mismatched). The link to give Chad: https://docs.google.com/spreadsheets/d/1zRCW82cM_Dg8UVvBkxH9qq1ZvFhUxGV1vwXxd-W8Ojg/edit
+  v181 before it (`masters/v33.0/masterz-text-v181.xlsx`: v180 with the finale's words: UI TEXT
   3 rows added (`event.pick`, `moth.said`, `ep5.after`), EPISODE 5 78 rows and VOICE LINES 105 rows added, nothing changed
-  or gone; 17,405 cells read back, 0 mismatched). The link to give Chad: https://docs.google.com/spreadsheets/d/1y3YIisExTKkjVahtVzVnmu1HPA_Jsq8QUNckQfNiL8o/edit
+  or gone; 17,405 cells read back, 0 mismatched): https://docs.google.com/spreadsheets/d/1y3YIisExTKkjVahtVzVnmu1HPA_Jsq8QUNckQfNiL8o/edit
   v180 before it (`masters/v32.0/masterz-text-v180.xlsx`: v179 with build 110's words (R98 to
   R103: 8 EPISODE 5 rows added, the walk in's 6 retired, the way back's instructions changed; 9 voice lines added); 16,533
   cells read back, 0 mismatched): https://docs.google.com/spreadsheets/d/1BV1CMVM0o6aS39o_z2MVkpeO9CI0t9Ihdmp9YUbMgrA/edit

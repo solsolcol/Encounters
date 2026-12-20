@@ -10756,8 +10756,29 @@ What the baseline contains, by release:
   page sizes fit. FOUND AND MENDED in M9: NO DOOR IN THE HOTEL SHOWED ITS NUMBER (the plates were wound to face into the
   leaf; seen only when the lock was looked at close): every door's number now faces the corridor, above the panel's
   line; the reader's glass carries a real one's printed card mark. Sheet v181. Tracker docs/V33.0-E5C5-BUILD.md (M9's log).
+- **v33.0 build 122** (20 Dec 2026, his R14 to R19 of docs/V33.0-E5C5-PLAN.md). CHERYL'S SEATS AND THE OPENING'S WORDS. Her two
+  seated takes, written for her by text-to-motion, reclined her like a sit-up (his picture: "Wtf is she doing some core
+  exercise?") and are out; she wears takes the game already had, laid on her rig in world space: Chair_Sit_Idle_M from Lily's
+  file in the taxi (only its calm upright stretch; her head the take's own, never turned by code), Sit_and_Doze_Off from
+  Darren's in the armchair. No take bought or written ("Why keep wasting credits generating new animations when you could
+  have just reused old ones"). THE ANIMATION LIBRARY ("You were supposed to maintain an internal animations library"):
+  tools/animlib.py writes docs/ANIMATION-LIBRARY.md from the shipped files (108 rigged files, 563 takes), with what each was
+  judged to do (docs/animlib-notes.json); a standing rule in CLAUDE.md; tools/probes/swap.mjs tries a file in the game without
+  a build. THE WORDS: the carpet talk, the snoring banter and "Oh. The carpet." out (seven lines); the clerk's "side by side"
+  cut out of his own take in silence. Seats measured (e5c5cab: 0 crossings at 0.1 m; e5c5seat) and photographed on a phone
+  and a desktop before it went live.
+- **v33.0 build 123** (20 Dec 2026, his R21 to R24 of docs/V33.0-E5C5-PLAN.md). HER HANDS ON HER LEGS AND HER PLACE IN THE
+  ARMCHAIR. Episode 5 chapter 3's arm lift copied into the finale's films for her two borrowed seated takes, read on each skin
+  she has and laid by the one drawn, a hand over a knee moved back along the thigh, the doze played in its steady stretch
+  (his R21's three ringed pictures). Her doze moved 0.27 m forward in 1203's armchair: her tucked shins no longer cut its
+  closed front (R22, R23), her bottom on the cushion's front roll, not past it (R24: "so she doesn't clip nor float"),
+  measured at three moments of the take and photographed from beside, the front, three quarters and both films' lenses. A
+  measure of mine read her calves as her bottom on the way; corrected in tools/probes/e5c5seat.mjs before anything was built
+  from it. Live: deploy `6b279ccbefd961a6ccb5cbd6`, 849 of 849 files identical.
 
 ## The sheet, version by version
+
+**v182, PUBLISHED 20 Dec 2026** (`masters/v33.0/masterz-text-v182.xlsx`, sha256 6c53b5af...0960b278; id `1zRCW82cM_Dg8UVvBkxH9qq1ZvFhUxGV1vwXxd-W8Ojg`): made by `textsync export` from the tree of episode 5 chapter 5's build 122 (his R14): VOICE LINES 7 gone (`voice.ch55o1`, `voice.zv55o2`, `voice.ch55o2`, `voice.ch55o3`, `voice.zv55o3`, `voice.ch55o4`, `voice.ch55o5`: the carpet talk and the snoring banter) and 1 changed (`voice.ck55o1`: "Two rooms. Nine-one-four and nine-one-six, khrap.", its length 3.90 s); nothing else. 17,363 cells read back by `tools/sheetgrid.py` and `tools/sheetcmp.py`, mismatched 0.
 
 **v181, PUBLISHED 18 Dec 2026** (`masters/v33.0/masterz-text-v181.xlsx`, sha256 59dabd4e...cbb2b971d; id `1y3YIisExTKkjVahtVzVnmu1HPA_Jsq8QUNckQfNiL8o`): made by `textsync export` from the tree of episode 5 chapter 5's release build 121. Against v180, exactly the rows changed: UI TEXT three rows added (`event.pick`, the choice's own word; `moth.said`, "This will change what happens."; `ep5.after`, "End of Season 1. Thank you for playing."), EPISODE 5 78 rows added (the finale's words), VOICE LINES 105 rows added (its spoken lines); nothing changed or gone. Read back in one call and compared by `tools/sheetgrid.py` and `tools/sheetcmp.py`: 17,405 cells, 0 mismatched.
 

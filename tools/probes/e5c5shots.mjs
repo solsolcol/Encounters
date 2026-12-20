@@ -33,6 +33,8 @@ for (const K of ENDS) {
   await p.addInitScript((s) => { try { if (!sessionStorage.getItem('shSave')) { sessionStorage.setItem('shSave', '1'); localStorage.setItem('mz.encounters.checkpoint', s); } } catch {} }, JSON.stringify(save));
   await boot(); await tapEl('startBtn');
   await p.waitForFunction(() => window.__enc.getState() === 'decide', null, { timeout: 1500000, polling: 300 });
+  /* (R22 of the finale) SEAT='{"dozeDf":0.3}': her seats' numbers (c_yfilm.js SEAT55) set before the ending, to try a place */
+  if (process.env.SEAT) log('seat', await p.evaluate((v) => JSON.stringify(Object.assign(window.__enc.stage.dbg.seat, JSON.parse(v))), process.env.SEAT));
   await new Promise(r => setTimeout(r, 1200));
   const bt = await p.evaluate((i) => { const B = [...document.querySelectorAll('#choices button.choice')], r = B[i] && B[i].getBoundingClientRect(); return r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; }, 'ABCD'.indexOf(K));
   if (PHONE) await p.touchscreen.tap(bt.x, bt.y); else await p.mouse.click(bt.x, bt.y);
