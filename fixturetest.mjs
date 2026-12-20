@@ -1238,6 +1238,8 @@ await p.evaluate(() => { window.__enc.stats.sanity = 100; });   // (v30.0: pinne
   K.stillDemo = await demo('still', ['.d5sr', '.d5sl', '.d5sf'], '.d5qm');
   K.breathholdDemo = await demo('breathhold', ['.d5bb', '.d5bm', '.d5bf'], '.d5sr');
   K.nightDemo = await demo('night', ['.d5nl', '.d5nm', '.d5nq', '.d5nf'], '.d5bb');
+  /* v33.0 (R29): ANSWER IT's own picture (the ninety-third seam) */
+  K.echoDemo = await demo('echo', ['.d5el', '.d5e1', '.d5e2', '.d5e3', '.d5eh', '.d5ef'], '.d5nl');
   await p.evaluate(() => { const E = window.__enc; E.kit.event(E.stage.eventDemos.rhythm); });
   K.rhythmBriefLow = await until(() => { const d = window.__enc.kitDebug(); return !!(d.event && d.event.briefing); }, 30000)
     .then(() => p.evaluate(() => { const h = document.getElementById('event'); return h.classList.contains('brief') && h.classList.contains('low'); }), () => false);
@@ -1407,6 +1409,17 @@ async function runEvent(opts, drive) {
     if (o.rhythmTag) { const t = o.rhythmTag, G = window[t] = { hits: [], misses: [], rels: [], idle: 0, levels: 0, max: 0, states: [] };
       o.onHit = (r) => { G.hits.push(r); }; o.onMiss = (r) => { G.misses.push(r); }; o.onRelease = (r) => { G.rels.push(r); }; o.onIdle = () => { G.idle++; };
       o.onLevel = (m, st0, held, st, info) => { G.levels++; G.max = Math.max(G.max, m); if (G.states[G.states.length - 1] !== st) G.states.push(st); }; }
+    // v33.0 (R29): ANSWER IT's knocks, its cue, its taps and its misses, the same way; `echoExact` taps every dot at its own
+    // moment (with `echoOff` seconds added to each), from inside the page, once the answer's light has set off on the event's clock
+    if (o.echoTag) { const t = o.echoTag, G = window[t] = { calls: [], cues: 0, taps: [], misses: [] };
+      o.onCall = (i, n) => { G.calls.push([i, n]); }; o.onCue = () => { G.cues++; }; o.onTap = (j, g) => { G.taps.push([j, g]); }; o.onMiss = (j) => { G.misses.push(j); }; }
+    if (o.echoExact) { const off = o.echoOff || [], strays = o.echoStrays || 0; let done = false;
+      const f = () => { if (window.__evR !== null || done) return; const d = window.__enc.kitDebug().event;
+        if (d && d.started && !d.briefing && d.ecAns0 != null && d.t >= d.ecAns0) { done = true;
+          d.ecB.forEach((b, j) => window.__enc.echoTapAt(d.ecAns0 + d.ecPre + b + (off[j] || 0)));
+          for (let k = 0; k < strays; k++) window.__enc.echoTapAt(d.ecAns0 + d.ecPre + d.ecB[d.ecB.length - 1] + 0.6 + 0.05 * k); return; }
+        requestAnimationFrame(f); };
+      requestAnimationFrame(f); }
     // v30.0 (R33): the rhythm game's bars told as each comes into view (its opt-in onSpawn), the same way
     if (o.spawnTag) { const t = o.spawnTag; window[t] = []; o.onSpawn = (r) => { window[t].push(r); }; }
     // v21.2: a steady focus target's ready() reads a flag the check flips
@@ -3294,6 +3307,40 @@ K.rhythmAbsent = await p.evaluate(() => { const el = document.getElementById('ev
     await until(() => window.__enc.kit.getFade() < 0.02, 30000).catch(() => {});
   }
   if (!(K.pickAbsent && K.pickTap && K.pickKey && K.pickTimesOut && K.pickGoneAfter && K.pickInFilm)) console.log('pick runs', JSON.stringify({ pk, pkSpace, r }));
+  /* v33.0 · ANSWER IT (the ninety-third seam, the `echo` kind; episode 5 chapter 5's exchange, R28 and R29): absent, nothing of it
+     drawn; the call knocks every dot in order and the answer is asked for once; every dot tapped at its own moment is PERFECT,
+     and each grade of the ladder is given by how far a tap lands from its dot; a dot let pass is told and costs the round;
+     stray taps cost it too; taps before the answer's light sets off are never counted; a real finger's press and a key's are
+     taps; nothing of it is left when it is over */
+  K.echoAbsent = await p.evaluate(() => { const el = document.getElementById('evEcho'); return !!el && el.className === 'hide' && el.getAttribute('style') === null; });
+  r = await runEvent({ kind: 'echo', beats: [0, 0.5, 1.0], lead: 0.2, hold: 0.2, echoTag: '__ec', echoExact: true }, null);
+  let EC = await p.evaluate(() => window.__ec);
+  K.echoExact = r.kind === 'echo' && r.ok === true && r.score === 1 && r.perfect === 3 && r.misses === 0 && r.extra === 0
+    && JSON.stringify(EC.calls) === '[[0,3],[1,3],[2,3]]' && EC.cues === 1 && JSON.stringify(EC.taps) === '[[0,"perfect"],[1,"perfect"],[2,"perfect"]]' && EC.misses.length === 0;
+  r = await runEvent({ kind: 'echo', beats: [0, 0.5, 1.0, 1.5], lead: 0.2, hold: 0.2, echoExact: true, echoOff: [0.03, -0.09, 0.15, 0.25] }, null);
+  K.echoGrades = r.ok === true && JSON.stringify(r.grades) === '["perfect","great","good","slight"]' && Math.abs(r.score - 0.713) < 0.002;
+  r = await runEvent({ kind: 'echo', beats: [0, 0.5, 1.0], lead: 0.2, hold: 0.2, echoTag: '__ec' }, null);
+  EC = await p.evaluate(() => window.__ec);
+  K.echoMissed = r.ok === false && r.misses === 3 && r.score === 0 && JSON.stringify(EC.misses) === '[0,1,2]' && EC.calls.length === 3;
+  r = await runEvent({ kind: 'echo', beats: [0, 0.5, 1.0], lead: 0.2, hold: 0.2, echoExact: true, echoStrays: 3 }, null);
+  K.echoStrays = r.ok === false && r.perfect === 3 && r.extra === 3 && Math.abs(r.score - 0.55) < 0.002;
+  /* (a real finger: a press on the overlay while the call is knocked is early, never a stray; one in the answer is a tap) */
+  let ecD = null;
+  r = await runEvent({ kind: 'echo', beats: [0, 2.0], lead: 0.2, pre: 0.8, hold: 0.2 }, async () => {
+    await untilEv(() => { const d = window.__enc.kitDebug().event; return !d || (d.started && d.t >= d.ecCall0 + 0.1); });
+    await ptr('pointerdown', 200, 300, { id: 71 }); await ptr('pointerup', 200, 300, { id: 71 });
+    await untilEv(() => { const d = window.__enc.kitDebug().event; return !d || (d.started && d.t >= d.ecAns0 + 0.2); });
+    await ptr('pointerdown', 220, 320, { id: 72 }); await ptr('pointerup', 220, 320, { id: 72 });
+    ecD = await evd();
+  });
+  K.echoRealTap = r.kind === 'echo' && r.early === 1 && r.taps === 2 && (r.extra + r.perfect + r.great + r.good + r.slight) === 1;
+  r = await runEvent({ kind: 'echo', beats: [0, 2.0], lead: 0.2, pre: 0.8, hold: 0.2 }, async () => {
+    await untilEv(() => { const d = window.__enc.kitDebug().event; return !d || (d.started && d.t >= d.ecAns0 + 0.2); });
+    await p.keyboard.down('Space'); await p.keyboard.down('Space'); await p.keyboard.up('Space');
+  });
+  K.echoKey = r.kind === 'echo' && r.taps === 1;
+  K.echoGoneAfter = await p.evaluate(() => document.getElementById('evEcho').classList.contains('hide') && !document.getElementById('event').classList.contains('echo'));
+  if (!(K.echoAbsent && K.echoExact && K.echoGrades && K.echoMissed && K.echoStrays && K.echoRealTap && K.echoKey && K.echoGoneAfter)) console.log('echo runs', JSON.stringify({ r, EC, ecD }));
   /* v33.0 · THE CATCH (the timed kind's opt-in `ring`): absent, the timed kind is drawn as it always was (its button, its
      panel, no ring); asked for, its mark stands at the place (a share of the screen here), its ring closes on it with the
      chapter's word under it, the panel and the button gone, and the timed kind's own rules decide it */

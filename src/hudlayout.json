@@ -149,7 +149,9 @@
   "#railsHold",
   "#evPick .popt",
   "#evPick .pring",
-  "#evStill .stRing"
+  "#evStill .stRing",
+  "#evEcho .ew",
+  "#evEcho .ebar"
  ],
  "fit": [
   {

@@ -1,0 +1,22 @@
+{
+ "flow": "zxTKjIGvA7tr41LMQmz3",
+ "note": "R28 and R29 of the finale (20 Dec 2026): the mirror's call and answer. The wall's language: Grizzy (the voices row: a raspy whispered dark-fantasy voice), eleven_v4, '[menacing whisper]', made-up words of the spirits' language (episode 5 chapter 2's Phi words), each take its sessions in order a, b; his whispered answer: Brian (his voice), eleven_v3, '[solemn whisper]', one syllable a tap",
+ "voices": {"phi": "fhNley3gMN1oXT2fQZjN", "tep": "bP8FJDHmWVEgXJDitdQd"},
+ "sessions": {
+  "u55phi1": ["ESo1iPSmM0k0C2Z9vywE", "agOIJjmTfPf01ZZAwZpm"],
+  "u55phi2": ["2yA70qaYjnjpf4IhBPjD", "qaerjiB9jpkecUtuZ9vD"],
+  "u55phi3": ["GPVNXxeHDK7SZd617S98", "2BgZiIFlhUHnYksUGopO"],
+  "u55phi4": ["vbFAeimXxyBTuiaGQOBE", "9DjUbmcsvaCZKf1YJktU"],
+  "u55phi5": ["9mi7VhVFGLGFnwo4NhzZ", "S0YFnuTWuEuGyIpGmSeZ"],
+  "u55phi6": ["QOYCEPh9zpBPEPUijZFd", "JEYzpA8FMPnUUXiiX9EN"],
+  "u55phiw1": ["zXNUn40DPfFq1Wsu2FRm", "KZWrFe158gpGOvh6vGwX"],
+  "u55phiw2": ["Xtx2dTKJOGCPcazCOTmD", "pHf2v7opjgKAiALEjRLQ"],
+  "u55phiw3": ["sUb5D84YF7IRVYr363zH", "emP95Q9A9CqJPubK7Qw4"],
+  "u55tep1": ["sN12ZsuvT2qHfkVpOErr", "psXLJvaZ4Du8R72UzDpP"],
+  "u55tep2": ["wreSEzVefuU9Pi0UknSK", "jZ2za7Zbdm7NiZCKlARO"],
+  "u55tep3": ["RSRj0WIFqsDr9rP33POv", "fuIZzAZfDvGKF79DEoky"],
+  "u55tep4": ["2iucNC6njj03poHBThyN", "FMokD7w0E8Rzr15f7iZd"],
+  "u55tep5": ["VEQH8h70uhlAsDLNAOdk", "gpjNFmxV1smN9ur9J0Qn"],
+  "u55tep6": ["NalzumX7dDe02Ljezc1k", "VbOnxA0QTMDMcwqdL45s"]
+ }
+}

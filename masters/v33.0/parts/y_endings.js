@@ -22,24 +22,23 @@
   /* WHAT THE NIGHT LEFT (the plan's 9.4), read off the stage as the ending begins */
   const ledgerOf = (api) => new Set((api && api.stage && api.stage.ledger) ? api.stage.ledger() : []);
   const has = (L, c) => L.has(c);
-  /* THE EXCHANGE, PLAYED (M6, CP6.2; the plan's 9.5, the case's heart, in all four endings). SEVEN ANSWERS: each one HOLD
-     YOUR BREATH (the breath kind: his holding opens the room's turn, the banging and the glass rippling on its struck side
-     for `turn` seconds of his holding; then it stops, and he lets go inside `win`: in it, a clean answer; before it, he
-     interrupts and the turn is taken once more; held past it, he gasps, Sanity -4, and it counts as held), each answered
-     by the voice in his mouth for `ans` seconds of the film (the white at the edges of his sight brightening). AT THE FIFTH,
+  /* THE EXCHANGE, PLAYED (M6, CP6.2; the plan's 9.5, the case's heart, in all four endings; R28 and R29, 20 Dec 2026: no more
+     held breaths). SEVEN ANSWERS: six of them ANSWER IT (the echo kind: the wall knocks a rhythm on the glass and speaks its
+     own language; he taps the same rhythm back, a whispered syllable of the voice in his mouth a tap; a round answered
+     pushes the shape back, a dot let pass cracks the glass, Sanity -1, a round lost Sanity -4, every round faster: the loop
+     below), each answered on by the voice in his mouth for `ans` seconds of the film (the white at the edges of his sight
+     brightening). AT THE FIFTH,
      DON'T MOVE (the hold kind's ring, 8 s, the film running on under it while the shape presses out of the glass toward
      him): held, it sinks back; flinched, the glass cracks where it touched, Sanity -10, and it comes again (a second DON'T
      MOVE, 6 s). After the seventh, THE QUIET; then (A, B, D) the hook the night loosened gives: QUICK "Catch it" (caught:
      set down face in; missed: it drops onto the dressing table and the glass breaks); then THE INSTINCT, CHANGE THE ROOM,
-     pressed (never a timer). EACH ENDING'S OWN: B, Cheryl pulls his arm and says his name as the second turn begins (a
-     window harder to judge); C, she shakes him at the fifth as he asked: the shape snaps back, the mirror lurches off a hook
-     (QUICK at once), then it takes him again with a second DON'T MOVE; D, her knocks through the wall in the second and
-     third turns (the banging pausing under them: a let-go there is early), her scream through the wall at the fifth.
-     "Hello?" (the ledger's H) shortens the first two windows; A with the pipes (P) has her argue at the door and a QUICK
-     to open it for her (missed: the first turn starts late). Sanity at 12 or under: he blacks out, and the rest runs
-     without him (the plan's 9.6) */
-  const EXCH = { turn: [5.2, 5.8, 4.8, 6.4, 0, 6.9, 7.6], win: [0.70, 0.66, 0.60, 0.55, 0, 0.50, 0.45], roused: 0.15,
-                 ans: 3.4, dm: 8.0, dm2: 6.0, held: 4, flinch: 10, floor: 12, close: 1.15, lateFirst: 1.2 };
+     pressed (never a timer). EACH ENDING'S OWN: B, Cheryl pulls his arm and says his name as the second answer begins;
+     C, she shakes him at the fifth as he asked: the shape snaps back, the mirror lurches off a hook (QUICK at once), then it
+     takes him again with a second DON'T MOVE; D, her knocks through the wall just as he must answer the second and third,
+     her scream through the wall at the fifth. "Hello?" (the ledger's H) makes the first two rounds faster; A with the pipes
+     (P) has her argue at the door and a QUICK to open it for her (missed: the first round is faster). Sanity at 12 or under:
+     he blacks out, and the rest runs without him (the plan's 9.6) */
+  const EXCH = { fast: 0.88, ans: 3.4, dm: 8.0, dm2: 6.0, held: 4, miss: 1, flinch: 10, floor: 12, close: 1.15 };
   /* each ending's clock from its ledger: the connection (@link), the seven answers (@a1 to @a7, the fifth DON'T MOVE at
      @dm and @dm2), the quiet (@quiet), the hook and its catch (@hook, @catch), the instinct (@change), the lobby (@lobby)
      and what comes after (@after) */
@@ -99,11 +98,12 @@
     const sane = () => { const v = K && K.stat ? K.stat('sanity') : 100; if (v != null && v <= EXCH.floor && !EX.black) { EX.black = true; REC.black = true;
       snd('u55blackout', 0.9, 0); if (K && K.edge) K.edge({ color: [255, 255, 255], k: 1, secs: 1.2, cine: true }); } };
     /* the connection: the white comes in at the edges of his sight; the room's own voice will speak through the glass */
-    step(T.link, () => { EX.knocked = {}; });
+    /* (a crack only ever grows: a smaller crackS is a larger crack, 3 a hand's width, 0.66 the whole glass) */
+    const crackTo = (sz) => { EX.crackS = EX.crack ? Math.min(EX.crackS, sz) : sz; EX.crack = 1; };
     /* ONE TRACK DRAWS THE EXCHANGE, from the film's own clock and what he has done (a film calls every track it has passed on
        every frame with the clock's time, so a track of its own for each piece kept writing its last value over everything
-       after it: the shape stayed full on the glass to the end, build 33). While a breath is open the film's clock stands,
-       and the breath's own callbacks move the room's turn (EX.breath) */
+       after it: the shape stayed full on the glass to the end, build 33). While a round of ANSWER IT is open the film's clock
+       stands, and the round's own knocks and taps move the glass on the wall clock (EX.echo, EX.bangAt, EX.tapAt, EX.epT) */
     const TV = tvTakes(k);
     const ANS = [1, 2, 3, 4, 6, 7].filter(i => Number.isFinite(T['a' + i])).map(i => ({ at: T['a' + i], len: ansLen(k, i) }));
     const sm = (u) => { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u); };
@@ -137,15 +137,25 @@
          the moment away; none at all the first time through) */
       c.noSkip = first || !!(K && K.eventActive && K.eventActive());
       EX.voice = t >= T.link && t < T.quiet ? voiceAt(t) : 0;
-      if (t >= T.lobby) { if (EX.on) { EX.on = false; EX.shake = 0; EX.ripple = 0; EX.press = 0; EX.turn = 0; if (K && K.edge) K.edge(null); } return; }
+      if (t >= T.lobby) { if (EX.on) { EX.on = false; EX.shake = 0; EX.ripple = 0; EX.press = 0; EX.ep = 0; EX.epT = 0; EX.ans = 0; if (K && K.edge) K.edge(null); } return; }
       EX.on = true;
       /* the white at the edges of his sight: there through the whole exchange, brighter as the voice in his mouth answers,
          gone in the quiet; all of it in a black-out */
-      let white = t >= T.quiet ? Math.max(0, 0.3 * (1 - (t - T.quiet) / 1.6)) : 0.3 + 0.45 * voiceAt(t);
+      /* ANSWER IT's own motion, on the wall clock (the film's stands while a round is open): each knock shakes the mirror and
+         ripples its glass, each tap of his answer ripples it and flashes the white at his sight's edges; the shape presses out
+         of the glass as the call goes on (EX.epT) and is pushed back as he answers; after a round it eases back (a round lost:
+         from a surge); his answer's turn (EX.ans) brings his chant up under it (c_yfilm.js endBeds) */
+      const w = now(), wdt = Math.min(0.1, Math.max(0, w - (EX.ewLast || w))); EX.ewLast = w;
+      const kb = Math.exp(-(w - EX.bangAt) * 6), kt = Math.exp(-(w - EX.tapAt) * 8);
+      EX.ep += (EX.epT - EX.ep) * (1 - Math.exp(-wdt / 0.14));
+      if (!EX.echo && EX.epT > 0) EX.epT = Math.max(0, EX.epT - wdt * 0.55);
+      EX.ans = EX.cue ? Math.min(1, EX.ans + wdt * 4) : Math.max(0, EX.ans - wdt * 1.5);
+      let white = t >= T.quiet ? Math.max(0, 0.3 * (1 - (t - T.quiet) / 1.6)) : 0.3 + 0.45 * voiceAt(t) + (EX.echo ? 0.3 * kt : 0);
       if (EX.black) white = 1;
-      if (K && K.edge) K.edge({ color: [255, 255, 255], k: white, secs: 0.01, cine: true });
-      if (!EX.breath) { EX.shake = 0; EX.ripple = t < T.quiet ? 0.25 * voiceAt(t) : 0; }
-      EX.press = pressAt(t);
+      if (K && K.edge) K.edge({ color: [255, 255, 255], k: Math.min(1, white), secs: 0.01, cine: true });
+      if (EX.echo) { EX.shake = 0.85 * kb; EX.ripple = Math.max(0.95 * kb, 0.55 * kt); }
+      else { EX.shake = 0; EX.ripple = t < T.quiet ? 0.25 * voiceAt(t) : 0; }
+      EX.press = Math.max(pressAt(t), EX.ep);
       /* the mirror on its hooks: C's lurch at the fifth; A, B and D's hook giving in the quiet, then caught or fallen */
       if (k === 'C') {
         if (t < T.dm + 2.4) EX.tilt = 0;
@@ -169,44 +179,50 @@
       waitAt(T.door, { kind: 'timed', ring: true, demo: 'quick', at: D0, word: fine ? D.quickDoorKey : D.quickDoor, open: 0, close: EXCH.close, guard: 0.15 },
         (r) => { REC.door = !!(r && r.ok); if (!REC.door) EX.late = true; });
     }
-    /* SEVEN ANSWERS (the fifth is DON'T MOVE) */
+    /* SIX ROUNDS OF ANSWER IT; the fifth answer is DON'T MOVE (R28 and R29, 20 Dec 2026: "the mini game of holding the circle
+       while banging is seriously lame and not fun at all, its extremely draggy and pointless"; his tap, "Answer it beat for
+       beat": "It bangs and speaks a phrase; you tap the same rhythm back as the Thevada answers through your mouth. Faster
+       each round. Good answers push it back into the glass; misses crack the glass and cost sanity"). Each round the wall
+       knocks its rhythm on the glass (a knock a dot, its three knocks in turn) and speaks a phrase of its own language as it
+       begins; then he taps the same rhythm back, each tap a syllable of the voice in his mouth (Na, Mo, Sa, Ra: every answer
+       begins "Na... mo"). A round answered pushes the shape back into the glass and the wall recoils; a dot let pass cracks
+       the glass a little more and costs EXCH.miss; a round lost costs EXCH.held, the shape surging and the wall snarling.
+       Every round more knocks in about the same time (ROUND). He said "Hello?" to the wall (H): its first two rounds come
+       faster (EXCH.fast); in A, the door not opened for her: the first. The engine's kind (`echo`, the ninety-third seam)
+       keeps the round's clock and grades each tap by its own time stamp; the film's clock stands while a round is open */
+    const ROUND = { 1: [0, 0.6, 1.2], 2: [0, 0.5, 0.75, 1.25], 3: [0, 0.4, 0.8, 1.0, 1.4], 4: [0, 0.35, 0.55, 0.9, 1.25, 1.45],
+                    6: [0, 0.3, 0.45, 0.75, 1.05, 1.2, 1.5], 7: [0, 0.25, 0.4, 0.65, 0.8, 1.05, 1.3, 1.45] };
+    const RAP = ['u55rap1', 'u55rap2', 'u55rap3'], WALL = ['u55wall1', 'u55wall2', 'u55wall3'], TEP = ['u55tep1', 'u55tep2', 'u55tep3', 'u55tep4'];
     for (const i of [1, 2, 3, 4, 6, 7]) {
       const at = T['a' + i]; if (!Number.isFinite(at)) continue;
-      const o = { kind: 'breath', breaths: [{ enough: 5, edge: 5.7, lead: 0.25, told: true }], idle: 16, gain: 0, cost: EXCH.held, costStat: 'sanity',
-                  openWord: i === 1 ? D.breathFirst : D.breathHold, closeWord: D.breathGo, restWord: '', at: { sx: 0.5, sy: 0.82 }, low: true,
-                  whereWord: fine ? D.breathWhereKey : D.breathWhere };
-      o.onLevel = (lv, held, bi, st) => {
-        const b = o.breaths[0], kE = b.enough / b.edge;
-        /* (M8) his breath taken as he first holds it */
-        if (held && !o.inhaled) { o.inhaled = true; snd('u55inhale', 0.7, 0); }
-        if (held && lv < kE) {
-          /* D: her knocks through the wall in the second and third turns, the banging pausing under them */
-          const p0 = kE * 0.46, p1 = p0 + 0.7 / b.edge, pause = k === 'D' && (i === 2 || i === 3) && lv > p0 && lv < p1;
-          if (pause && !EX.knocked[i]) { EX.knocked[i] = true; snd('u55knock', 0.9, 0.7); }
-          EX.shake = pause ? 0 : 0.78; EX.ripple = pause ? 0.15 : 0.95; EX.turn = pause ? 0.4 : 1;
-          if (!pause && now() >= (EX.nextBang || 0)) { EX.nextBang = now() + 0.5 + (i % 3) * 0.06; const v = (EX.bangI = (EX.bangI || 0) + 1) % 3;
-            if (v === 0) snd('u55bang', 0.9, -0.4); else if (v === 1) snd('u55bang2', 0.85, -0.4); else snd('u55bang3', 0.9, -0.4); }
-          /* B: she pulls his arm in the second turn */
-          if (k === 'B' && i === 2 && !EX.pulled && lv > kE * 0.35) { EX.pulled = true; EX.jolt = 1; EX.joltAt = now(); }
-        } else { EX.shake = Math.max(0, EX.shake - 0.1); EX.ripple = Math.max(0, EX.ripple - 0.05); EX.turn = 0; }
-      };
-      o.onEnough = () => { EX.shake = 0; snd('u55bangstop', 0.6, -0.4); };
-      o.onBreath = (rep) => {
-        if (rep.again) { REC.early++; return 0.6; }
-        if (rep.result === 'closed') REC.clean++; else if (rep.result === 'held') { REC.held++; snd('u55gasp', 0.9, 0); } else REC.early++;
-        sane(); return undefined;
-      };
-      /* (its numbers set as the breath opens, from what the night has left: "Hello?" shortens the first two windows; A's late
-         first turn; a black-out takes every breath at once) */
+      const o = { kind: 'echo', beats: ROUND[i].slice(), low: true, hold: 0.7 };
+      if (i === 1) Object.assign(o, { label: D.echoTitle, brief: fine ? D.echoBriefKey : D.echoBrief, demo: 'echo' });
+      let taps = 0;
+      o.onCall = (b, n) => { snd(RAP[b % 3], 0.95, -0.35); if (b === 0) snd(WALL[(i - 1) % 3], 0.9, -0.3);
+        EX.bangAt = now(); EX.epT = Math.min(0.62, 0.18 + 0.44 * (b + 1) / n); };
+      o.onCue = () => { EX.cue = true;
+        /* D: her knock through the wall just as he must answer; B: she pulls at his arm as the second answer begins */
+        if (k === 'D' && (i === 2 || i === 3)) snd('u55knock', 0.9, 0.7);
+        if (k === 'B' && i === 2 && !EX.pulled) { EX.pulled = true; EX.jolt = 1; EX.joltAt = now(); } };
+      o.onTap = (b, g) => { EX.tapAt = now(); if (b < 0) return;
+        snd(TEP[taps++ % TEP.length], g === 'perfect' ? 0.95 : 0.8, 0);
+        EX.epT = Math.max(0, EX.epT - 0.55 / o.beats.length); };
+      o.onMiss = () => { REC.missed++; crackTo(Math.max(1.8, 3.4 - 0.2 * REC.missed)); snd('u55shard', 0.5, -0.25);
+        if (K && K.award) K.award('sanity', -EXCH.miss, { minigame: true }); sane(); };
+      /* (its knocks set as the round opens, from what the night has left; a black-out lets every round go at once) */
       step(at, () => {
-        const b = o.breaths[0], turn = EXCH.turn[i - 1] + (i === 1 && EX.late ? EXCH.lateFirst : 0);
-        const w = Math.max(0.3, EXCH.win[i - 1] - (has(L, 'H') && i <= 2 ? EXCH.roused : 0));
-        b.enough = turn; b.edge = turn + w;
-        if (EX.black) { o.idle = 0.05; o.cost = 0; }
-        EX.breath = true;
+        const f = (has(L, 'H') && i <= 2) || (i === 1 && EX.late) ? EXCH.fast : 1;
+        o.beats = EX.black ? [] : ROUND[i].map(b => b * f);
+        EX.echo = true; EX.cue = false; EX.pc = [0.44, 0.6]; taps = 0;
       });
-      waitAt(at, o, () => { EX.breath = false; EX.shake = 0; EX.ripple = 0; EX.turn = 0; });
-      /* (CP8.2) the voice in his mouth answers, once the room has stopped and he has let go */
+      waitAt(at, o, (r) => {
+        EX.echo = false; EX.cue = false;
+        if (EX.black || !r || r.aborted || !o.beats.length) { EX.epT = 0; return; }
+        if (r.ok) { REC.clean++; EX.epT = 0; snd('u55wallback', 0.85, -0.3); return; }
+        REC.held++; EX.epT = 0.85; snd('u55wallsnarl', 0.95, -0.3); snd('u55crack', 0.9, -0.2); crackTo(Math.max(1.6, 2.8 - 0.35 * REC.held));
+        if (K && K.award) K.award('sanity', -EXCH.held, { minigame: true }); sane();
+      });
+      /* (CP8.2) the voice in his mouth answers on, once the round is over */
       step(at + 0.05, () => { if (!c.skipped && TV[i] && S.tv) S.tv(TV[i], 1.0); });
     }
     /* DON'T MOVE AT THE FIFTH (C: she breaks it, the catch at once, and the second always comes). (2.5 s to put a finger
@@ -226,13 +242,13 @@
     if (k !== 'C') {
       step(T.dm, () => { if (c.skipped || EX.black || !K || !K.event) return;
         K.event(dmOpts(EXCH.dm)).then((r) => { if (r && r.aborted) return; if (r && r.ok) return;
-          EX.flinch = true; EX.flinch1At = EX.lastT; REC.flinch++; EX.crack = 1; EX.crackS = 3.0; snd('u55crack', 1.0, -0.2); snd('u55shard', 0.55, -0.25);
+          EX.flinch = true; EX.flinch1At = EX.lastT; REC.flinch++; crackTo(3.0); snd('u55crack', 1.0, -0.2); snd('u55shard', 0.55, -0.25);
           if (K.award) K.award('sanity', -EXCH.flinch, { minigame: true }); sane(); }); });
       /* D: her scream through the wall while he must not move */
       if (k === 'D') step(T.dm + 4.2, () => snd('u55scream', 1.0, 0.75));
       /* the second: only after a flinch; else the shape sinks back and the fifth answer is the voice's */
       step(T.dm2, () => { if (!EX.flinch) return; if (c.skipped || EX.black || !K || !K.event) return;
-        K.event(dmOpts(EXCH.dm2)).then((r) => { if (r && (r.ok || r.aborted)) return; EX.flinch2At = EX.lastT; REC.flinch++; EX.crackS = 2.0; snd('u55crack', 1.0, -0.2); snd('u55shard', 0.5, -0.25);
+        K.event(dmOpts(EXCH.dm2)).then((r) => { if (r && (r.ok || r.aborted)) return; EX.flinch2At = EX.lastT; REC.flinch++; crackTo(2.0); snd('u55crack', 1.0, -0.2); snd('u55shard', 0.5, -0.25);
           if (K.award) K.award('sanity', -EXCH.flinch, { minigame: true }); sane(); }); });
     } else {
       /* C: the shape presses; at 2.4 s she shakes him: it snaps back, the mirror lurches off a hook, QUICK at once */
@@ -241,7 +257,7 @@
       waitAt(T.dm + 2.9, { kind: 'timed', ring: true, demo: 'quick', at: S.films.films.hookAt(), word: fine ? D.quickMirrorKey : D.quickMirror, open: 0, close: EXCH.close, guard: 0.15 },
         (r) => { REC.mirror = !!(r && r.ok); if (!REC.mirror) snd('u55break', 1.0, -0.3); else snd('u55catch', 0.9, -0.3); });
       step(T.dm2, () => { if (c.skipped || EX.black || !K || !K.event) return;
-        K.event(dmOpts(EXCH.dm2)).then((r) => { if (r && (r.ok || r.aborted)) return; EX.flinch = true; EX.flinch2At = EX.lastT; REC.flinch++; EX.crack = 1; EX.crackS = 3.0; snd('u55crack', 1.0, -0.2);
+        K.event(dmOpts(EXCH.dm2)).then((r) => { if (r && (r.ok || r.aborted)) return; EX.flinch = true; EX.flinch2At = EX.lastT; REC.flinch++; crackTo(3.0); snd('u55crack', 1.0, -0.2);
           if (K.award) K.award('sanity', -EXCH.flinch, { minigame: true }); sane(); }); });
     }
     step(T.a6, () => { if (K && K.pulse) K.pulse(null); if (K && K.chill) K.chill(0, { secs: 1.2, cine: true }); });
@@ -280,13 +296,13 @@
     const o = { kind: 'guard', label: W.cardTitle, demo: 'night', brief: '', briefButton: W.cardGo };
     api.step(T.black, () => {
       const quick = [!L.has('X')].concat(REC.mirror == null ? [] : [REC.mirror], REC.door == null ? [] : [REC.door]);
-      const inTime = quick.filter(Boolean).length, wrong = (6 - REC.clean) + REC.flinch + (quick.length - inTime);   // (six breaths: the fifth answer is DON'T MOVE)
+      const inTime = quick.filter(Boolean).length, wrong = (6 - REC.clean) + REC.flinch + (quick.length - inTime);   // (six rounds of ANSWER IT: the fifth answer is DON'T MOVE)
       const rank = REC.black ? 'C' : wrong === 0 ? 'S' : wrong === 1 ? 'A' : 'B', ord = { S: 0, A: 1, B: 2, C: 3 };
       let old = null; try { old = localStorage.getItem(BEST55); } catch (e) { old = null; }
       if (old && !(old in ord)) old = null;
       if (!old || ord[rank] < ord[old]) { try { localStorage.setItem(BEST55, rank); } catch (e) { /* kept nowhere: shown none */ } }
       const best = old && ord[old] < ord[rank] ? old : null;
-      const rows = [W.cardBreath.replace('{n}', String(REC.clean)),
+      const rows = [W.cardEcho.replace('{n}', String(REC.clean)),
         REC.flinch === 0 ? W.cardStill : REC.flinch === 1 ? W.cardFlinch1 : W.cardFlinch.replace('{n}', String(REC.flinch)),
         W.cardQuick.replace('{n}', String(inTime)).replace('{m}', String(quick.length)),
         W.cardSeen.replace('{n}', String(['1', '2', '3'].filter(c => L.has(c)).length)),

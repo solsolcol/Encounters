@@ -320,6 +320,11 @@ Object.assign(window.__TEXT__, {
   // words under the lamp the first time a choice will change what happens (the chapter may give its own)
   'event.pick':          'Choose.',
   'moth.said':           'This will change what happens.',
+  // v33.0 (R29): ANSWER IT, the knock-and-answer (seam 93): its running words (the panel's, hidden while it runs), and the word
+  // over its line while the call is knocked and while he answers
+  'event.echo':          'Tap the rhythm back.',
+  'event.echoListen':    'Listen',
+  'event.echoAnswer':    'Your turn',
   /* v30.0 (S84, R23 and R24): THE RHYTHM GAME — its word while nothing is held, where the fingers or the keys go (said until
      the first press), what each bar did (its grades for a press caught early or late, a bar missed, held past its end, let go
      too soon), and its last word */

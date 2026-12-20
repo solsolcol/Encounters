@@ -709,7 +709,10 @@
         still: { kind: 'hold', demo: 'still', ring: true, drift: 8, label: "DON'T MOVE", secs: 2, grace: 5, brief: 'Keep your finger still on the screen until it passes.' },
         breathhold: { kind: 'breath', demo: 'breathhold', label: 'HOLD YOUR BREATH', breaths: [{ enough: 0.6, edge: 60 }], lead: 0.2,
                       brief: 'Hold to hold your breath. Let go before the bar runs out.' },
-        night: { kind: 'guard', demo: 'night', label: 'THE NIGHT', brief: 'Choices change what happens. Quick moments ask for one tap. Some moments ask you to keep still.' }
+        night: { kind: 'guard', demo: 'night', label: 'THE NIGHT', brief: 'Choices change what happens. Quick moments ask for one tap. Some moments ask you to keep still.' },
+        /* v33.0 (R29): ANSWER IT, the knock-and-answer (the ninety-third seam), its own picture */
+        echo: { kind: 'echo', label: 'ANSWER IT', beats: [0, 0.6, 1.2], lead: 600,
+                brief: 'It knocks a rhythm on the glass. Listen. Then tap the same rhythm back as the light reaches each dot.' }
       }
     });
   }

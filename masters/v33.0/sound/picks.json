@@ -448,7 +448,9 @@
   "ch": 2,
   "loop": true,
   "where": "THE EXCHANGE: the room's turn, low and struck, up while he holds his breath and the room turns; under the night's mirror shaking",
-  "why": "take b: a hit every 3 to 4 s, no hole in its body (a strikes every 6 s, holes between); a loop of 34.3 s; as made a phone plays it at -22.9 dBFS, peak -2.0"
+  "why": "take b: a hit every 3 to 4 s, no hole in its body (a strikes every 6 s, holes between); a loop of 34.3 s; as made a phone plays it at -22.9 dBFS, peak -2.0",
+  "retired": true,
+  "retired_why": "R28 of the finale's plan (20 Dec 2026): \"why is there a marching band sound while playing that?\": its hit every 3 to 4 s was the marching band; the exchange's low layer is now his whispered chant (u55chant). Its files left the build; this recipe and its takes stay"
  },
  "u55mxhigh": {
   "kind": "stem",
@@ -543,5 +545,73 @@
   "from": "u54vismus",
   "where": "Spirit Vision's own music (a loop)",
   "why": "a copy of u54vismus (v7.1)"
+ },
+ "u55chant": {
+  "kind": "loop",
+  "take": "u55chant_a",
+  "where": "THE CHANT THROUGH HIM under the exchange (R28 of the finale's plan, 20 Dec 2026: \"why is there a marching band sound while playing that? Shouldnt there be the whispering chant and thep or phi language exchange like what was done in the chapters before?\"): his own whisper, the hotel chapter's (u53chant, R24 there: \"a soft whispering murmur that cannot make out the words in a thep language\"), as its own copy (v7.1), in place of the exchange's low struck layer (u55mxlow, retired)",
+  "level": -11,
+  "fc": "[0:a]lowpass=f=3800:poles=2,volume=-1dB[a];amovie=/home/user/Encounters/masters/v33.0/sound/raw/u55chant_b.mp3,adelay=450|450,lowpass=f=3200:poles=2,volume=-5dB[b];[a][b]amix=inputs=2:duration=first:normalize=0,aecho=0.6:0.5:70|130:0.22|0.14,highpass=f=110:poles=2,acompressor=threshold=-30dB:ratio=3.5:attack=12:release=220:makeup=5dB",
+  "why": "the tree chapter's two takes copied byte for byte (masters/v32.0/sound/raw/u54chant_a.mp3, _b.mp3, themselves the hotel chapter's u53chant_a and _b) and its graph unchanged (b 0.45 s behind and 5 dB under, their tops softened, a small room, evened by a compressor): one voice murmuring, no word made out; its loudest 50 ms at -11 dBFS as the tree chapter's (its R99 and the hotel's R61: heard, not loud)"
+ },
+ "u55rap1": {
+  "kind": "echo",
+  "where": "ANSWER IT: a knock of the call, a single hit of the wall's banging (one a beat; three in turn)",
+  "made": "masters/v33.0/sound/echo/make.py (every take, its transcript and why it was kept or refused there)"
+ },
+ "u55rap2": {
+  "kind": "echo",
+  "where": "ANSWER IT: a knock of the call, its second voice",
+  "made": "masters/v33.0/sound/echo/make.py (every take, its transcript and why it was kept or refused there)"
+ },
+ "u55rap3": {
+  "kind": "echo",
+  "where": "ANSWER IT: a knock of the call, its third voice (the first taken down)",
+  "made": "masters/v33.0/sound/echo/make.py (every take, its transcript and why it was kept or refused there)"
+ },
+ "u55wall1": {
+  "kind": "echo",
+  "where": "ANSWER IT: the wall's language as a call begins (a made-up word of the spirits' language, through the Phi chain)",
+  "made": "masters/v33.0/sound/echo/make.py (every take, its transcript and why it was kept or refused there)"
+ },
+ "u55wall2": {
+  "kind": "echo",
+  "where": "ANSWER IT: the wall's language, its second phrase",
+  "made": "masters/v33.0/sound/echo/make.py (every take, its transcript and why it was kept or refused there)"
+ },
+ "u55wall3": {
+  "kind": "echo",
+  "where": "ANSWER IT: the wall's language, its third phrase",
+  "made": "masters/v33.0/sound/echo/make.py (every take, its transcript and why it was kept or refused there)"
+ },
+ "u55wallback": {
+  "kind": "echo",
+  "where": "ANSWER IT: the wall recoiling as a round is answered",
+  "made": "masters/v33.0/sound/echo/make.py (every take, its transcript and why it was kept or refused there)"
+ },
+ "u55wallsnarl": {
+  "kind": "echo",
+  "where": "ANSWER IT: the wall snarling as a round is not answered",
+  "made": "masters/v33.0/sound/echo/make.py (every take, its transcript and why it was kept or refused there)"
+ },
+ "u55tep1": {
+  "kind": "echo",
+  "where": "ANSWER IT: his whispered answer, a syllable a tap: Na",
+  "made": "masters/v33.0/sound/echo/make.py (every take, its transcript and why it was kept or refused there)"
+ },
+ "u55tep2": {
+  "kind": "echo",
+  "where": "ANSWER IT: his whispered answer: Mo",
+  "made": "masters/v33.0/sound/echo/make.py (every take, its transcript and why it was kept or refused there)"
+ },
+ "u55tep3": {
+  "kind": "echo",
+  "where": "ANSWER IT: his whispered answer: Sa",
+  "made": "masters/v33.0/sound/echo/make.py (every take, its transcript and why it was kept or refused there)"
+ },
+ "u55tep4": {
+  "kind": "echo",
+  "where": "ANSWER IT: his whispered answer: Ra",
+  "made": "masters/v33.0/sound/echo/make.py (every take, its transcript and why it was kept or refused there)"
  }
 }

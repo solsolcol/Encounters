@@ -345,21 +345,24 @@
         end() { F1.film = ''; camera.rotation.y = 0; if (kit && kit.press) kit.press(0); for (const n of Object.keys(WORLD.ROOMS)) { WORLD.mirrorPose(n, 'hang'); WORLD.mirrorAt(n, 0); } exReset(); if (onEnd) onEnd(); }
       };
     }
-    /* (M6) THE EXCHANGE'S LIVE STATE (the plan's 9.5; written by y_endings.js's exchange as he holds his breath, read by
-       the ending's picture every frame): while a breath or DON'T MOVE is open the film's own clock stands still (eventWait),
+    /* (M6) THE EXCHANGE'S LIVE STATE (the plan's 9.5; written by y_endings.js's exchange as he answers, read by the ending's
+       picture every frame): while a round of ANSWER IT or DON'T MOVE is open the film's own clock stands still (eventWait),
        so what moves then (the mirror's shake and its rippling glass, the shape pressing out of it, Cheryl's pull on his arm)
        moves on the wall clock from here. `on` the exchange under way; `shake` and `ripple` the room speaking; `press` the
        shape (0..1) at `pc`; `crack` where it touched; `tilt` the mirror off a hook; `pose` its end (hang, in, broken);
-       `jolt` a pull on his arm (its strength, easing off) */
+       `jolt` a pull on his arm (its strength, easing off). R28 and R29 (20 Dec 2026), ANSWER IT's: `echo` a round open,
+       `cue` its answer asked for, `bangAt` and `tapAt` the wall clock's last knock and last tap, `ep` the shape pressed by
+       the call (eased toward `epT`), `ans` his answer's turn (0..1, his chant up under it), `ewLast` the wall clock's last
+       frame of the exchange's track */
     const EX0 = () => ({ on: false, shake: 0, ripple: 0, press: 0, pc: [0.44, 0.58], crack: 0, crackS: 2.4, tilt: 0, pose: 'hang', jolt: 0, joltAt: 0,
-                         black: false, late: false, flinch: false, flinch1At: null, flinch2At: null, lastT: 0, breath: false, knocked: {}, pulled: false, nextBang: 0,
-                         turn: 0, voice: 0 });
+                         black: false, late: false, flinch: false, flinch1At: null, flinch2At: null, lastT: 0, pulled: false,
+                         voice: 0, echo: false, cue: false, bangAt: -9, tapAt: -9, ep: 0, epT: 0, ans: 0, ewLast: 0 });
     const EX = EX0();
     function exReset() { Object.assign(EX, EX0()); }
     /* THE NIGHT'S RECORD of the exchange (the card at the end reads it: the plan's 9.6; CP6.3): clean answers of seven, held
        past the window, early, flinches, the mirror caught (true, false or null where there was no catch), A's door, a
        black-out, the instinct pressed. Kept past the film's end; put back by the chapter's reset (storyReset) */
-    const REC0 = () => ({ clean: 0, held: 0, early: 0, flinch: 0, mirror: null, door: null, black: false, changed: false, rank: null });
+    const REC0 = () => ({ clean: 0, held: 0, missed: 0, flinch: 0, mirror: null, door: null, black: false, changed: false, rank: null });
     const REC = REC0();
     function recReset() { Object.assign(REC, REC0()); }
     /* where the exchange's quick moments are marked: the mirror's hook on its struck side (his left as he faces it), and her
@@ -892,8 +895,9 @@
       const looks = [[0, 'LAMPS'], [T.lobby, 'LOBBY'], [T.after, k === 'D' ? 'MORNING' : 'HALL12']];
       /* (M8) THE ENDING'S BEDS, a function of its clock and the exchange's live state: her room's air, the corridor while he is
          out in it (A, D), the lobby, 1203's air and the city (D: the street through the breakfast room's window); his room's
-         music to the connection; THE EXCHANGE in its three layers (the plan's 14): the room's turn low and struck, up while he
-         holds his breath and the room turns (EX.turn), thin in the last turn; his answer the high white pad, up as the voice
+         music to the connection; THE EXCHANGE in its three layers (the plan's 14; R28 and R29: the low struck layer, heard as
+         "a marching band", gone): his whispered chant always under it, up as he answers (EX.ans) or the voice in his mouth
+         speaks (EX.voice), thin in the last round; the high white pad, never under half (the exchange's music), up as the voice
          answers (EX.voice); both with the shape pressing out at DON'T MOVE (EX.press); the quiet a single held note, from the
          quiet to the instinct; then the ending's own music (a cue: y_endings.js); the cards' bed coming in under the black */
       const endBeds = (t) => {
@@ -909,8 +913,8 @@
            and no voice in his mouth, the room's layer sat at its floor, -30 dBFS where a phone plays it: there it stands whole,
            the room thrown by her hands, easing off as the second DON'T MOVE opens) */
         const lurch = k === 'C' && Number.isFinite(T.dm) && Number.isFinite(T.dm2) ? into(T.dm + 2.4, 0.8) * (1 - into(T.dm2 - 0.4, 1.2)) : 0;
-        w.xlow = exk * Math.min(1, Math.max((0.3 + 0.7 * (EX.turn || 0)) * thin + 0.4 * pr, lurch));
-        w.xhigh = EX.black && t < T.lobby ? 1 : exk * Math.min(1, 0.15 + 0.85 * (EX.voice || 0) + 0.3 * pr);
+        w.xlow = exk * Math.min(1, Math.max((0.5 + 0.35 * Math.max(EX.ans || 0, EX.voice || 0)) * thin + 0.3 * pr, lurch));
+        w.xhigh = EX.black && t < T.lobby ? 1 : exk * Math.min(1, 0.5 + 0.5 * (EX.voice || 0) + 0.3 * pr);
         w.xheld = qk * (1 - into(T.change + 1.0, 3.0));
         w.card = into(T.black - 0.4, 1.6);
         return w;
@@ -973,7 +977,7 @@
         if (t < T.lobby || t >= T.after) hideF(cast.clerk);
       }, (t) => {
         /* his walks' bob; his breath while his look is taken (a few millimetres, on the wall clock: the film's own stands
-           while he holds his breath); a pull on his arm (B's second answer) or her shaking (C's fifth): the lens knocked aside
+           while a round is open); a pull on his arm (B's second answer) or her shaking (C's fifth): the lens knocked aside
            and easing back on the wall clock */
         walkBob(t, walks);
         if (EX.on && !EX.black) { const w = performance.now() / 1000; yaw.position.y += Math.sin(w * 1.35) * 0.004; pitch.rotation.x += Math.sin(w * 1.35 + 0.6) * 0.0012; }

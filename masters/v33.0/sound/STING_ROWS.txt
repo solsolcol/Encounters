@@ -18,6 +18,7 @@
   u55card: ['u55card', 1],          // fx, 0.96 s, cue ~0.8: the key card on the lock; its hit at 0.08 s
   u55catch: ['u55catch', 1],        // fx, 0.76 s, cue ~0.8: the mirror caught in time; its hit at 0.05 s
   u55change: ['u55change', 1],      // fx, 4.79 s, cue ~0.8: CHANGE THE ROOM: the instinct, released; its hit at 1.2 s
+  u55chant: ['u55chant', 1],        // loop, 20.40 s, cue ~0.7: THE CHANT THROUGH HIM under the exchange (R28 of the finale's plan, 20 Dec 2026: "why is there a marching band sound while playing that? Shouldnt there be the whispering chant and thep or phi language exchange like what was done in the chapters before?"): his own whisper, the hotel chapter's (u53chant, R24 there: "a soft whispering murmur that cannot make out the words in a thep language"), as its own copy (v7.1), in place of the exchange's low struck layer (u55mxlow, retired) (a loop)
   u55crack: ['u55crack', 1],        // fx, 0.92 s, cue ~0.8: the glass cracks (a flinch in the night); its hit at 0.06 s
   u55creak: ['u55creak', 1],        // fx, 2.53 s, cue ~0.8: the mirror's frame straining on its hook; its hit at 1.91 s
   u55curtain: ['u55curtain', 1],    // fx, 2.01 s, cue ~0.8: the curtains' rings; its hit at 0.77 s
@@ -38,7 +39,7 @@
   u55mclose: ['u55mclose', 1],      // stem, 28.47 s, cue ~1: the season's close, under the episode card that follows the last chapter of the season (a loop)
   u55mendA: ['u55mendA', 1],        // stem, 66.40 s, cue ~1: ending A, from the instinct to the black: release and quiet awe
   u55mendB: ['u55mendB', 1],        // stem, 70.22 s, cue ~1: ending B, from the instinct to the black: relief that does not settle
-  u55mendC: ['u55mendC', 1],        // stem, 69.66 s, cue ~1: ending C, from the instinct to the black: something broken
+  u55mendC: ['u55mendC', 1],        // stem, 70.66 s, cue ~1: ending C, from the instinct to the black: something broken
   u55mendD: ['u55mendD', 1],        // stem, 75.30 s, cue ~1: ending D, from the instinct to the black: guilt
   u55minibar: ['u55minibar', 1],    // fx, 4.11 s, cue ~0.8: the minibar's compressor (the chapter clock); its hit at 1.82 s
   u55mknock: ['u55mknock', 1],      // stem, 16.18 s, cue ~1: the knock film (F1, the first), from its first second
@@ -48,17 +49,23 @@
   u55mroom: ['u55mroom', 1],        // stem, 39.76 s, cue ~1: the play's music in his room, her room and under the question (c_play.js bedsTick), under the films that keep the room (a loop)
   u55mxheld: ['u55mxheld', 1],      // stem, 25.59 s, cue ~1: THE EXCHANGE: the quiet after the seventh answer, one held note, under the instinct (a loop)
   u55mxhigh: ['u55mxhigh', 1],      // stem, 34.42 s, cue ~1: THE EXCHANGE: his answer, the high white pad, up as the voice in his mouth answers (a loop)
-  u55mxlow: ['u55mxlow', 1],        // stem, 34.42 s, cue ~1: THE EXCHANGE: the room's turn, low and struck, up while he holds his breath and the room turns; under the night's mirror shaking (a loop)
   u55phone: ['u55phone', 1],        // fx, 1.49 s, cue ~0.8: her message comes (ending D); its hit at 0.83 s
   u55plane: ['u55plane', 1],        // fx, 8.11 s, cue ~0.8: a plane high over the city (the chapter clock); its hit at 2.17 s
   u55quick: ['u55quick', 1],        // fx, 1.21 s, cue ~0.8: a quick moment's mark appears; its hit at 0.25 s
   u55rack: ['u55rack', 1],          // fx, 1.69 s, cue ~0.8: his bag set down on the luggage rack; its hit at 0.8 s
+  u55rap1: ['u55rap1', 1],          // echo, 0.56 s, cue ~0.8: ANSWER IT: a knock of the call, a single hit of the wall's banging (one a beat; three in turn)
+  u55rap2: ['u55rap2', 1],          // echo, 0.56 s, cue ~0.8: ANSWER IT: a knock of the call, its second voice
+  u55rap3: ['u55rap3', 1],          // echo, 0.62 s, cue ~0.8: ANSWER IT: a knock of the call, its third voice (the first taken down)
   u55scream: ['u55scream', 1],      // fx, 2.37 s, cue ~0.8: her scream heard through the wall; its hit at 0.91 s
   u55shard: ['u55shard', 1],        // fx, 1.89 s, cue ~0.8: a corner of glass falls; its hit at 0.06 s
   u55siren: ['u55siren', 1],        // fx, 6.11 s, cue ~0.8: a far siren (the chapter clock); its hit at 0.11 s
   u55slide: ['u55slide', 1],        // fx, 1.84 s, cue ~0.8: the mirror sliding off its hook; its hit at 1.22 s
   u55switch: ['u55switch', 1],      // fx, 0.73 s, cue ~0.8: a light switch; its hit at 0.0 s
   u55taxidoor: ['u55taxidoor', 1],  // fx, 1.37 s, cue ~0.8: the taxi's door; its hit at 0.07 s
+  u55tep1: ['u55tep1', 1],          // echo, 0.60 s, cue ~0.8: ANSWER IT: his whispered answer, a syllable a tap: Na
+  u55tep2: ['u55tep2', 1],          // echo, 0.60 s, cue ~0.8: ANSWER IT: his whispered answer: Mo
+  u55tep3: ['u55tep3', 1],          // echo, 0.60 s, cue ~0.8: ANSWER IT: his whispered answer: Sa
+  u55tep4: ['u55tep4', 1],          // echo, 0.60 s, cue ~0.8: ANSWER IT: his whispered answer: Ra
   u55tone: ['u55tone', 1],          // fx, 7.49 s, cue ~0.8: the feeling: a thin high tone rising; its hit at 2.93 s
   u55trainfar: ['u55trainfar', 1],  // fx, 8.11 s, cue ~0.8: the train seen from his window, far; its hit at 7.79 s
   u55trainnear: ['u55trainnear', 1],// fx, 8.29 s, cue ~0.8: the elevated train passing over the street; its hit at 2.85 s
@@ -68,3 +75,8 @@
   u55vismus: ['u55vismus', 1],      // copy, 20.53 s, cue ~0.8: Spirit Vision's own music (a loop)
   u55visoff: ['u55visoff', 1],      // copy, 2.01 s, cue ~0.8: Spirit Vision closed
   u55vison: ['u55vison', 1],        // copy, 2.01 s, cue ~0.8: Spirit Vision opened
+  u55wall1: ['u55wall1', 1],        // echo, 2.98 s, cue ~0.8: ANSWER IT: the wall's language as a call begins (a made-up word of the spirits' language, through the Phi chain)
+  u55wall2: ['u55wall2', 1],        // echo, 2.66 s, cue ~0.8: ANSWER IT: the wall's language, its second phrase
+  u55wall3: ['u55wall3', 1],        // echo, 2.50 s, cue ~0.8: ANSWER IT: the wall's language, its third phrase
+  u55wallback: ['u55wallback', 1],  // echo, 1.54 s, cue ~0.8: ANSWER IT: the wall recoiling as a round is answered
+  u55wallsnarl: ['u55wallsnarl', 1],// echo, 1.70 s, cue ~0.8: ANSWER IT: the wall snarling as a round is not answered

@@ -6995,6 +6995,7 @@ const EV_DEMO = {
   tug: 'tug',                            // v30.0: a rope of light between a fingertip and a glowing knot, pulled taut, darkening, the finger letting go, the knot yanked back
   rhythm: 'rhythm',                      // v30.0 (R23): three coloured lanes, long bars coming down them, a fingertip pressed on a pad as a bar's head reaches it, held, lifted at its tail
   pick: 'pick',                          // v33.0: two cards left and right of a ring closing between them, a fingertip tapping one, the other dimming
+  echo: 'echo',                          // v33.0 (R29): three dots on a line, a light running along it lighting each red as it is knocked, then again as a fingertip taps each white
 };
 const EV_DEFAULT = {
   tap:       { secs: 4 },
@@ -7114,7 +7115,17 @@ const EV_DEFAULT = {
      options left and right (`options`, two words), a ring closing between them over `secs`; a tap on one, a click, or
      ← A 1 and → D 2 picks it; the ring closed, the `quiet` one (its index) is taken and said to be (`timed`). Never
      graded, nothing paid; answers { pick, timed }. Usable in play and inside a film (eventWait) */
-  pick:      { secs: 8, quiet: 1, hold: 0.45 }
+  pick:      { secs: 8, quiet: 1, hold: 0.45 },
+  /* v33.0 (the ninety-third seam; episode 5 chapter 5's exchange, R28 and R29 of its plan): ANSWER IT. A call and its answer
+     on one line: the `beats` (seconds from the first) are knocked by the chapter (`onCall(i, n)`) as a light runs along the
+     line over them; the line is laid again (`onCue()`) and after `gap` the light runs it at the same pace while every dot is
+     tapped as the light reaches it, each tap graded by its own time stamp on the engine's ladder (`tol`: PERFECT, GREAT, GOOD,
+     SLIGHT) and told (`onTap(j, grade, err)`; a tap on no dot `onTap(-1, 'extra')`), a dot let pass told once its last grade
+     has gone by (`onMiss(j)`). `lead` the line shown before the call; `pre` the light's run before the first dot and `post`
+     after the last; `pass` the share of `credit` a round keeps, less `extraCost` for each stray tap; `hold` the seconds its
+     last picture stands. Taps before the answer's light sets off are never counted. Nothing paid here: the chapter pays */
+  echo:      { beats: [0, 0.6, 1.2], lead: 0.5, pre: 0.7, post: 0.45, gap: 0.45, tol: [0.045, 0.105, 0.18, 0.30],
+               credit: [1, 0.85, 0.65, 0.35], pass: 0.6, extraCost: 0.15, hold: 0.7 }
 };
 // the literals texttest looks for; the kind picks the row
 const EV_LABEL = { tap: 'event.tap', timed: 'event.timed', mash: 'event.mash', hold: 'event.hold',
@@ -7122,7 +7133,7 @@ const EV_LABEL = { tap: 'event.tap', timed: 'event.timed', mash: 'event.mash', h
                    sequence: 'event.sequence', match: 'event.match', resist: 'event.resist',
                    steady: 'event.steady', craft: 'event.craft', yield: 'event.yield', surface: 'event.surface',
                    change: 'event.change', breath: 'event.breath', gate: 'event.gate', seesaw: 'event.seesaw',
-                   tug: 'event.tug', rhythm: 'event.rhythm', pick: 'event.pick' };
+                   tug: 'event.tug', rhythm: 'event.rhythm', pick: 'event.pick', echo: 'event.echo' };
 /* ------------------------------------------------------ v9.3 · THE LADDER
    Chad, of the minigames: "no stakes, no damage, no repercussions ... they
    were supposed to require precise timing to pass, and every mistimed tap or
@@ -7473,7 +7484,7 @@ function evBrief() {
   $('evMatch').classList.add('hide');
   $('evDot').classList.add('hide');
   $('evSteady')?.classList.add('hide');   // v22.0
-  for (const id of ['evCraft', 'evYield', 'evSurface', 'evBreath', 'evGate', 'evSeesaw', 'evTug', 'evRhythm', 'evPick', 'evQuick', 'evStill']) $(id)?.classList.add('hide');   // v23.0 (v26.0: and the breath's ring; v29.0 the seesaw's plank; v30.0 the tug's line)
+  for (const id of ['evCraft', 'evYield', 'evSurface', 'evBreath', 'evGate', 'evSeesaw', 'evTug', 'evRhythm', 'evPick', 'evQuick', 'evStill', 'evEcho']) $(id)?.classList.add('hide');   // v23.0 (v26.0: and the breath's ring; v29.0 the seesaw's plank; v30.0 the tug's line)
   evWinFit();
   snd('uiclick', 0.3);
 }
@@ -8084,6 +8095,8 @@ function evBegin() {
   else if (e.kind === 'rhythm') evRhythmBuild(e);
   /* v33.0 (seam 91): CHOOSE's two options, drawn and pressed as themselves: a desktop needs its cursor back to click one */
   else if (e.kind === 'pick') { evPickBuild(e); document.exitPointerLock?.(); }
+  /* v33.0 (R29, the ninety-third seam): ANSWER IT is a tap anywhere, every finger its own: it keeps the lock */
+  else if (e.kind === 'echo') evEchoBuild(e);
   /* v24.0: WHAT CHANGED? is a tap ON the thing — a desktop needs its cursor back (as the graded focus) */
   else if (e.kind === 'change') { evChangeBuild(e); document.exitPointerLock?.(); $('evNote').textContent = o.whereWord || T(HAS_TOUCH ? 'event.changeWhere' : 'event.changeWhereKey'); }
   snd('uiclick', 0.3);
@@ -8134,7 +8147,7 @@ function evResolve(extra) {
     $('evDot').classList.add('hide'); $('evDrag').classList.add('hide');
     $('evDot').classList.remove('steady', 'pop');   // v21.2: a steady light's own look goes with its event
     $('evSteady')?.classList.add('hide');            // v22.0: and the steady ring with its
-    for (const id of ['evCraft', 'evYield', 'evSurface', 'evBreath', 'evGate', 'evSeesaw', 'evTug', 'evRhythm', 'evPick', 'evQuick', 'evStill']) $(id)?.classList.add('hide');   // v23.0: the hands-on hints with theirs (v26.0: the breath's; v29.0: the seesaw's; v30.0: the tug's)
+    for (const id of ['evCraft', 'evYield', 'evSurface', 'evBreath', 'evGate', 'evSeesaw', 'evTug', 'evRhythm', 'evPick', 'evQuick', 'evStill', 'evEcho']) $(id)?.classList.add('hide');   // v23.0: the hands-on hints with theirs (v26.0: the breath's; v29.0: the seesaw's; v30.0: the tug's)
     $('evMatch').classList.add('hide');
     $('evIcon').textContent = ''; $('evCombo').textContent = '';
     $('evSrc').textContent = ''; $('evDst').textContent = '';
@@ -8158,6 +8171,8 @@ function evResolve(extra) {
   /* v30.0 (S83): the tug of war — how much of himself he kept (the score), what he did, and how it ended */
   /* v33.0 (seam 91): CHOOSE — which, and whether the ring closed on it */
   if (e.kind === 'pick') { r.pick = Number.isInteger(extra.pick) ? extra.pick : (Number.isInteger(e.o.quiet) ? e.o.quiet : 1); r.timed = !!extra.timed; }
+  /* v33.0 (R29): ANSWER IT — what every dot got, the strays, and the taps made before the answer's light set off */
+  if (e.kind === 'echo' && e.ecBuilt) { const q = evEchoReport(e); for (const k of ['perfect', 'great', 'good', 'slight', 'misses', 'extra', 'early', 'taps', 'grades', 'errs']) r[k] = q[k]; }
   if (e.kind === 'tug' && e.tBuilt) Object.assign(r, evTugReport(e), { ended: extra.ended || (r.aborted ? 'aborted' : r.skipped ? 'skipped' : 'other') });
   /* v30.0 (S84): the rhythm game — the same, and its music let go with it */
   if (e.kind === 'rhythm') { rhythmMusicStop(e, r.aborted ? 0.15 : 0.8);
@@ -8349,6 +8364,8 @@ function evPress(x, y, pid, ts, ptype) {
   if (ev && ev.started && !ev.briefing && ev.kind === 'resist' && ev.down) { resistTap(ev); return; }
   /* v29.0: and on the SEESAW every finger is a tap on the half it lands on, held or not (two thumbs drum) */
   if (ev && ev.started && !ev.briefing && ev.kind === 'seesaw') { seesawTap(ev, x, 0); return; }
+  /* v33.0 (R29): and in ANSWER IT every finger's press is a tap of the answer, by its own time stamp (two thumbs may share it) */
+  if (ev && ev.started && !ev.briefing && ev.kind === 'echo') { echoTap(ev, ts); return; }
   const e = ev; if (!e || !e.started || e.down) return;
   if (e.briefing) {                          // v8.7: START closes the briefing; nothing else counts
     const locked = !!document.pointerLockElement;   // (v22.3, L8-1: read before evBegin hands a STEADY drag the pointer back)
@@ -8900,6 +8917,106 @@ function evPickFrame(e, o) {
     return;
   }
   if (e.t - e.pkAt >= (o.hold ?? 0.45)) evResolve({ ok: true, score: 1, pick: e.pk, timed: e.pkTimed });
+}
+/* v33.0 · ANSWER IT (the ninety-third seam; episode 5 chapter 5's exchange, R28 and R29 of its plan, 20 Dec 2026: "the mini
+   game of holding the circle while banging is seriously lame and not fun at all"; his tap of four, "Answer it beat for beat":
+   "It bangs and speaks a phrase; you tap the same rhythm back as the Thevada answers through your mouth. Faster each round.
+   Good answers push it back into the glass; misses crack the glass and cost sanity"). Its layer #evEcho (shell.html): one line
+   low in the middle, a dot on it for every knock of the call at its share of the line, the word over it. A light runs along
+   the line while the chapter knocks each dot as it reaches it (`onCall`); the line is laid again (`onCue`, the word now the
+   answer's); the light runs it once more at the same pace, and every dot is answered by a tap as the light reaches it: a
+   finger anywhere (every finger its own), a click, Space, E, Enter, F, J or K, each by its own time stamp, on the event's own
+   clock (which a briefing holds and a hidden tab never moves). A tap is given to the nearest dot not yet answered within the
+   ladder's last step; else it is a stray. Taps before the answer's light sets off are never counted against him. A dot let
+   pass is told once its last step has gone by. No chapter before episode 5 chapter 5 opens one */
+const ECHO_GRADES = ['perfect', 'great', 'good', 'slight'];
+function evEchoBuild(e) {
+  const o = e.o, el = $('evEcho'), D = EV_DEFAULT.echo;
+  const raw = (Array.isArray(o.beats) ? o.beats : []).map(Number).filter(Number.isFinite).sort((a, b) => a - b);
+  const tol = (Array.isArray(o.tol) && o.tol.length ? o.tol : D.tol).map(Number), lim = tol[tol.length - 1];
+  e.ecTol = tol; e.ecB = raw.map(b => b - raw[0]); e.ecN = e.ecB.length;
+  /* (the light's run before the first dot is longer than the ladder's last step, so no tap before it sets off can be a dot's) */
+  e.ecPre = Math.max(lim + 0.15, Number.isFinite(+o.pre) ? +o.pre : D.pre);
+  const last = e.ecN ? e.ecB[e.ecN - 1] : 0, post = Math.max(0.1, Number.isFinite(+o.post) ? +o.post : D.post);
+  e.ecSpan = e.ecPre + last + post;
+  e.ecCall0 = Math.max(0, Number.isFinite(+o.lead) ? +o.lead : D.lead);
+  e.ecCue = e.ecCall0 + e.ecSpan;
+  e.ecAns0 = e.ecCue + Math.max(0.15, Number.isFinite(+o.gap) ? +o.gap : D.gap);
+  e.ecDone = Math.max(e.ecAns0 + e.ecSpan, e.ecAns0 + e.ecPre + last + lim + 0.02);
+  e.ecStruck = 0; e.ecCued = false; e.ecG = new Array(e.ecN).fill(null); e.ecErr = new Array(e.ecN).fill(null);
+  e.ecExtra = 0; e.ecEarly = 0; e.ecTaps = 0; e.ecXAt = -9; e.ecEnd = -1; e.ecBuilt = true; e.ecEls = [];
+  if (!el) return;
+  const bar = el.querySelector('.ebar');
+  if (bar) { bar.querySelectorAll('.ebead').forEach(b => b.remove());
+    e.ecEls = e.ecB.map(b => { const d = document.createElement('i'); d.className = 'ebead'; d.style.left = (100 * (e.ecPre + b) / e.ecSpan).toFixed(2) + '%'; bar.appendChild(d); return d; }); }
+  el.style.setProperty('--eh', '0');
+  el.className = 'ready';
+  const w = el.querySelector('.ew'); if (w) w.textContent = o.listenWord || T('event.echoListen');
+}
+/* a tap, on the event's own clock: the stamp read against the last drawn frame's (a tap between frames lands where it was made) */
+function echoTap(e, ts) {
+  if (!e || !e.ecBuilt) return;
+  const at = Number.isFinite(ts) ? ts : performance.now() / 1000;
+  echoTapT(e, e.wallLast ? e.t + (at - e.wallLast) : e.t);
+}
+function echoTapT(e, tt) {
+  if (!e || !e.ecBuilt || e.ecEnd >= 0) return;
+  const o = e.o; e.ecTaps++;
+  if (tt < e.ecAns0) { e.ecEarly++; return; }
+  let best = -1, bd = 1e9;
+  for (let j = 0; j < e.ecN; j++) { if (e.ecG[j] !== null) continue; const d = Math.abs(tt - (e.ecAns0 + e.ecPre + e.ecB[j])); if (d < bd) { bd = d; best = j; } }
+  const tol = e.ecTol;
+  if (best >= 0 && bd <= tol[tol.length - 1]) {
+    const gi = tol.findIndex(v => bd <= v);
+    e.ecG[best] = gi; e.ecErr[best] = +(tt - (e.ecAns0 + e.ecPre + e.ecB[best])).toFixed(3);
+    const b = e.ecEls[best]; if (b) { b.classList.remove('wait'); b.classList.add('hit', 'g' + gi); }
+    if (typeof o.onTap === 'function') { try { o.onTap(best, ECHO_GRADES[gi], e.ecErr[best]); } catch (err) { console.warn('echo onTap failed', err); } }
+  } else {
+    e.ecExtra++; e.ecXAt = e.t;
+    if (typeof o.onTap === 'function') { try { o.onTap(-1, 'extra', 0); } catch (err) { console.warn('echo onTap failed', err); } }
+  }
+}
+function evEchoFrame(e, o) {
+  if (!e.ecBuilt) evEchoBuild(e);
+  if (!e.ecN) { evResolve({ ok: true, score: 1 }); return; }
+  const el = $('evEcho'), t = e.t;
+  /* the call: each dot knocked as the light reaches it (a slow frame knocks every dot it passed, in order) */
+  while (e.ecStruck < e.ecN && t >= e.ecCall0 + e.ecPre + e.ecB[e.ecStruck]) {
+    const i = e.ecStruck++, b = e.ecEls[i];
+    if (b) b.classList.add('struck');
+    if (typeof o.onCall === 'function') { try { o.onCall(i, e.ecN); } catch (err) { console.warn('echo onCall failed', err); } }
+  }
+  if (!e.ecCued && t >= e.ecCue) {
+    e.ecCued = true;
+    for (const b of e.ecEls) { b.classList.remove('struck'); b.classList.add('wait'); }
+    const w = el && el.querySelector('.ew'); if (w) w.textContent = o.answerWord || T('event.echoAnswer');
+    if (typeof o.onCue === 'function') { try { o.onCue(); } catch (err) { console.warn('echo onCue failed', err); } }
+  }
+  /* the answer: a dot let pass is told once its last step has gone by */
+  const lim = e.ecTol[e.ecTol.length - 1];
+  for (let j = 0; j < e.ecN; j++) if (e.ecG[j] === null && t > e.ecAns0 + e.ecPre + e.ecB[j] + lim) {
+    e.ecG[j] = -1;
+    const b = e.ecEls[j]; if (b) { b.classList.remove('wait'); b.classList.add('miss'); }
+    if (typeof o.onMiss === 'function') { try { o.onMiss(j); } catch (err) { console.warn('echo onMiss failed', err); } }
+  }
+  const ph = t < e.ecCall0 ? 'ready' : t < e.ecCue ? 'call' : t < e.ecAns0 ? 'cue' : t < e.ecDone ? 'answer' : 'done';
+  const h = ph === 'call' ? (t - e.ecCall0) / e.ecSpan : ph === 'answer' ? (t - e.ecAns0) / e.ecSpan : 0;
+  let rep = null;
+  if (ph === 'done') { rep = evEchoReport(e); if (e.ecEnd < 0) e.ecEnd = t; }
+  if (el) { el.style.setProperty('--eh', Math.max(0, Math.min(1, h)).toFixed(4));
+    el.className = ph + (t - e.ecXAt < 0.18 ? ' xtra' : '') + (rep ? (rep.ok ? ' ok' : ' bad') : ''); }
+  if (rep && t - e.ecEnd >= Math.max(0, Number.isFinite(+o.hold) ? +o.hold : 0)) evResolve({ ok: rep.ok, score: rep.score });
+}
+function evEchoReport(e) {
+  const o = e.o, D = EV_DEFAULT.echo, C = Array.isArray(o.credit) && o.credit.length >= 4 ? o.credit : D.credit, n = e.ecN || 0;
+  const c = [0, 0, 0, 0]; let sum = 0, miss = 0;
+  const G = e.ecG || [];
+  for (let j = 0; j < n; j++) { const g = G[j]; if (g === null || g === undefined || g < 0) { miss++; continue; } c[g]++; sum += +C[g] || 0; }
+  const xc = Number.isFinite(+o.extraCost) ? +o.extraCost : D.extraCost, pass = Number.isFinite(+o.pass) ? +o.pass : D.pass;
+  const score = n ? Math.max(0, Math.min(1, sum / n - xc * (e.ecExtra || 0))) : 1;
+  return { ok: score >= pass, score: +score.toFixed(3), perfect: c[0], great: c[1], good: c[2], slight: c[3], misses: miss,
+           extra: e.ecExtra || 0, early: e.ecEarly || 0, taps: e.ecTaps || 0,
+           grades: G.map(g => g === null || g === undefined ? 'none' : g < 0 ? 'miss' : ECHO_GRADES[g]), errs: (e.ecErr || []).slice() };
 }
 /* v33.0 · QUICK (the timed kind's opt-in `ring`; the plan's 9.2: "A mark at the thing on screen, its ring closing in 1.2 s
    (0.9 s at the hardest). A tap on it, a click, or E in time succeeds"). Its layer #evQuick: a small mark at the place
@@ -10245,6 +10362,7 @@ function evFrame(dt, dLookX, dLookY) {
     case 'gate': evGateFrame(e, o, wdt); break;            // v26.3: the forty-ninth
     case 'seesaw': evSeesawFrame(e, o, wdt, bar); break;   // v29.0: the eighty-second
     case 'pick': evPickFrame(e, o); break;                // v33.0: the ninety-first
+    case 'echo': evEchoFrame(e, o); break;                // v33.0 (R29): ANSWER IT, the ninety-third
     case 'tug': evTugFrame(e, o, wdt); break;              // v30.0: the eighty-third
     case 'rhythm': evRhythmFrame(e, o, wdt); break;        // v30.0 (R23): the eighty-fourth
     case 'stabilise': {
@@ -10431,6 +10549,10 @@ function evKey(e, isDown) {
   if (ev.kind === 'pick' && !ev.briefing) {
     if (/^(KeyA|ArrowLeft|Digit1|Numpad1|KeyD|ArrowRight|Digit2|Numpad2)$/.test(e.code)) { e.preventDefault(); if (isDown && !e.repeat) evPickChoose(ev, /^(KeyA|ArrowLeft|Digit1|Numpad1)$/.test(e.code) ? 0 : 1, false); return true; }
     if (e.code === 'Space' || e.code === 'KeyE' || e.code === 'Enter') { e.preventDefault(); return true; }
+  }
+  /* v33.0 (R29): ANSWER IT on a keyboard: Space, E, Enter, F, J or K each a tap, by its own stamp (a held key once) */
+  if (ev.kind === 'echo' && !ev.briefing && /^(Space|KeyE|Enter|KeyF|KeyJ|KeyK)$/.test(e.code)) {
+    e.preventDefault(); if (isDown && !e.repeat) echoTap(ev, evStamp(e)); return true;
   }
   /* v30.0 (R24: "On desktop, find 3 different keys for player to press"): the rhythm game's lanes on J K L (and A S D, and
      ← ↓ →), each key its own holder of its lane, timed by its own stamp; a held key's repeats are nothing; no other key plays */
@@ -13495,6 +13617,11 @@ function kitDebug() {
                          rChart: ev.rNotes ? ev.rNotes.map(n => [n.lane, n.t0, n.t1]) : undefined,
                          /* v33.0: the choice — the answer taken (-1 none yet) and whether time took it */
                          pk: ev.pk, pkTimed: ev.pkTimed,
+                         /* v33.0 (R29): ANSWER IT — its dots (seconds from the first), when its call and its answer's light set off on
+                            the event's clock, the light's run before the first dot, what each dot got (null none yet, -1 let pass,
+                            else its grade), the strays, the early taps, the dots knocked */
+                         ecB: ev.ecB, ecCall0: ev.ecCall0, ecCue: ev.ecCue, ecAns0: ev.ecAns0, ecPre: ev.ecPre, ecG: ev.ecG ? ev.ecG.slice() : undefined,
+                         ecExtra: ev.ecExtra, ecEarly: ev.ecEarly, ecStruck: ev.ecStruck, ecEnd: ev.ecEnd,
                          /* v23.0: the hands-on kinds — a craft's step and its progress, a yield's fill, a surface's level */
                          si: ev.si, sk: ev.sk, steps: ev.steps ? ev.steps.length : undefined, care: ev.care, keyHeld: !!ev.keyHeld,
                          yk: ev.yk, lv: ev.lv, slips: ev.slips, goalT: ev.goalT, pulls: ev.pullN,
@@ -21688,6 +21815,7 @@ const STING_SAMPLE = {
   u55card: ['u55card', 1],          // fx, 0.96 s, cue ~0.8: the key card on the lock; its hit at 0.08 s
   u55catch: ['u55catch', 1],        // fx, 0.76 s, cue ~0.8: the mirror caught in time; its hit at 0.05 s
   u55change: ['u55change', 1],      // fx, 4.79 s, cue ~0.8: CHANGE THE ROOM: the instinct, released; its hit at 1.2 s
+  u55chant: ['u55chant', 1],        // loop, 20.40 s, cue ~0.7: THE CHANT THROUGH HIM under the exchange (R28 of the finale's plan, 20 Dec 2026: "why is there a marching band sound while playing that? Shouldnt there be the whispering chant and thep or phi language exchange like what was done in the chapters before?"): his own whisper, the hotel chapter's (u53chant, R24 there: "a soft whispering murmur that cannot make out the words in a thep language"), as its own copy (v7.1), in place of the exchange's low struck layer (u55mxlow, retired) (a loop)
   u55crack: ['u55crack', 1],        // fx, 0.92 s, cue ~0.8: the glass cracks (a flinch in the night); its hit at 0.06 s
   u55creak: ['u55creak', 1],        // fx, 2.53 s, cue ~0.8: the mirror's frame straining on its hook; its hit at 1.91 s
   u55curtain: ['u55curtain', 1],    // fx, 2.01 s, cue ~0.8: the curtains' rings; its hit at 0.77 s
@@ -21708,7 +21836,7 @@ const STING_SAMPLE = {
   u55mclose: ['u55mclose', 1],      // stem, 28.47 s, cue ~1: the season's close, under the episode card that follows the last chapter of the season (a loop)
   u55mendA: ['u55mendA', 1],        // stem, 66.40 s, cue ~1: ending A, from the instinct to the black: release and quiet awe
   u55mendB: ['u55mendB', 1],        // stem, 70.22 s, cue ~1: ending B, from the instinct to the black: relief that does not settle
-  u55mendC: ['u55mendC', 1],        // stem, 69.66 s, cue ~1: ending C, from the instinct to the black: something broken
+  u55mendC: ['u55mendC', 1],        // stem, 70.66 s, cue ~1: ending C, from the instinct to the black: something broken
   u55mendD: ['u55mendD', 1],        // stem, 75.30 s, cue ~1: ending D, from the instinct to the black: guilt
   u55minibar: ['u55minibar', 1],    // fx, 4.11 s, cue ~0.8: the minibar's compressor (the chapter clock); its hit at 1.82 s
   u55mknock: ['u55mknock', 1],      // stem, 16.18 s, cue ~1: the knock film (F1, the first), from its first second
@@ -21718,17 +21846,23 @@ const STING_SAMPLE = {
   u55mroom: ['u55mroom', 1],        // stem, 39.76 s, cue ~1: the play's music in his room, her room and under the question (c_play.js bedsTick), under the films that keep the room (a loop)
   u55mxheld: ['u55mxheld', 1],      // stem, 25.59 s, cue ~1: THE EXCHANGE: the quiet after the seventh answer, one held note, under the instinct (a loop)
   u55mxhigh: ['u55mxhigh', 1],      // stem, 34.42 s, cue ~1: THE EXCHANGE: his answer, the high white pad, up as the voice in his mouth answers (a loop)
-  u55mxlow: ['u55mxlow', 1],        // stem, 34.42 s, cue ~1: THE EXCHANGE: the room's turn, low and struck, up while he holds his breath and the room turns; under the night's mirror shaking (a loop)
   u55phone: ['u55phone', 1],        // fx, 1.49 s, cue ~0.8: her message comes (ending D); its hit at 0.83 s
   u55plane: ['u55plane', 1],        // fx, 8.11 s, cue ~0.8: a plane high over the city (the chapter clock); its hit at 2.17 s
   u55quick: ['u55quick', 1],        // fx, 1.21 s, cue ~0.8: a quick moment's mark appears; its hit at 0.25 s
   u55rack: ['u55rack', 1],          // fx, 1.69 s, cue ~0.8: his bag set down on the luggage rack; its hit at 0.8 s
+  u55rap1: ['u55rap1', 1],          // echo, 0.56 s, cue ~0.8: ANSWER IT: a knock of the call, a single hit of the wall's banging (one a beat; three in turn)
+  u55rap2: ['u55rap2', 1],          // echo, 0.56 s, cue ~0.8: ANSWER IT: a knock of the call, its second voice
+  u55rap3: ['u55rap3', 1],          // echo, 0.62 s, cue ~0.8: ANSWER IT: a knock of the call, its third voice (the first taken down)
   u55scream: ['u55scream', 1],      // fx, 2.37 s, cue ~0.8: her scream heard through the wall; its hit at 0.91 s
   u55shard: ['u55shard', 1],        // fx, 1.89 s, cue ~0.8: a corner of glass falls; its hit at 0.06 s
   u55siren: ['u55siren', 1],        // fx, 6.11 s, cue ~0.8: a far siren (the chapter clock); its hit at 0.11 s
   u55slide: ['u55slide', 1],        // fx, 1.84 s, cue ~0.8: the mirror sliding off its hook; its hit at 1.22 s
   u55switch: ['u55switch', 1],      // fx, 0.73 s, cue ~0.8: a light switch; its hit at 0.0 s
   u55taxidoor: ['u55taxidoor', 1],  // fx, 1.37 s, cue ~0.8: the taxi's door; its hit at 0.07 s
+  u55tep1: ['u55tep1', 1],          // echo, 0.60 s, cue ~0.8: ANSWER IT: his whispered answer, a syllable a tap: Na
+  u55tep2: ['u55tep2', 1],          // echo, 0.60 s, cue ~0.8: ANSWER IT: his whispered answer: Mo
+  u55tep3: ['u55tep3', 1],          // echo, 0.60 s, cue ~0.8: ANSWER IT: his whispered answer: Sa
+  u55tep4: ['u55tep4', 1],          // echo, 0.60 s, cue ~0.8: ANSWER IT: his whispered answer: Ra
   u55tone: ['u55tone', 1],          // fx, 7.49 s, cue ~0.8: the feeling: a thin high tone rising; its hit at 2.93 s
   u55trainfar: ['u55trainfar', 1],  // fx, 8.11 s, cue ~0.8: the train seen from his window, far; its hit at 7.79 s
   u55trainnear: ['u55trainnear', 1],// fx, 8.29 s, cue ~0.8: the elevated train passing over the street; its hit at 2.85 s
@@ -21738,6 +21872,11 @@ const STING_SAMPLE = {
   u55vismus: ['u55vismus', 1],      // copy, 20.53 s, cue ~0.8: Spirit Vision's own music (a loop)
   u55visoff: ['u55visoff', 1],      // copy, 2.01 s, cue ~0.8: Spirit Vision closed
   u55vison: ['u55vison', 1],        // copy, 2.01 s, cue ~0.8: Spirit Vision opened
+  u55wall1: ['u55wall1', 1],        // echo, 2.98 s, cue ~0.8: ANSWER IT: the wall's language as a call begins (a made-up word of the spirits' language, through the Phi chain)
+  u55wall2: ['u55wall2', 1],        // echo, 2.66 s, cue ~0.8: ANSWER IT: the wall's language, its second phrase
+  u55wall3: ['u55wall3', 1],        // echo, 2.50 s, cue ~0.8: ANSWER IT: the wall's language, its third phrase
+  u55wallback: ['u55wallback', 1],  // echo, 1.54 s, cue ~0.8: ANSWER IT: the wall recoiling as a round is answered
+  u55wallsnarl: ['u55wallsnarl', 1],// echo, 1.70 s, cue ~0.8: ANSWER IT: the wall snarling as a round is not answered
   /* E5C5 FX END */
   /* E5C4 VOICES BEGIN: v32.0, episode 5 chapter 4's voices (masters/v32.0/voices/install.py) */
   zv54o1: ['zv54o1', 1], bn54o1: ['bn54o1', 1], rs54o1: ['rs54o1', 1], ly54o1: ['ly54o1', 1], ry54o1: ['ry54o1', 1],
@@ -25224,6 +25363,7 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
                  vmCam, handsRoot, rightHand: () => rightHandModel, prayArm: () => prayerArmL,   // v16.5: probes measure the clasp on screen
                  weaponFire, weaponReload, weaponReloadTap, weaponLog, weaponProp: () => weaponProp, weaponMixer: () => weaponMixer,      // v12.0, probes
                  evPress: (x, y) => evPress(x ?? innerWidth / 2, y ?? innerHeight / 2), evRelease,
+                 echoTapAt: (tt) => { if (ev && ev.kind === 'echo' && ev.started && !ev.briefing) echoTapT(ev, +tt); },   // v33.0 (R29): ANSWER IT's tap at a moment of its own clock (fixturetest)
                  /* v9.4: drive one drag-and-match drop by id, so a harness or a
                     probe can play the standby bed without synthesising pointer
                     events over a layout it cannot see */

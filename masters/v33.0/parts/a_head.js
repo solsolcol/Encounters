@@ -211,7 +211,7 @@
        window, the lobby, the street, the taxi) and the music that is always under the picture (R56 of e5c3): his room's,
        THE EXCHANGE's three layers, the cards', the season's close */
     ambience: { beds: [['u55bac', 0], ['u55bcor', 0], ['u55bcity', 0], ['u55blobby', 0], ['u55bstreet', 0], ['u55btaxi', 0],
-                       ['u55mroom', 0], ['u55mxlow', 0], ['u55mxhigh', 0], ['u55mxheld', 0], ['u55mcard', 0], ['u55mclose', 0]] },
+                       ['u55mroom', 0], ['u55chant', 0], ['u55mxhigh', 0], ['u55mxheld', 0], ['u55mcard', 0], ['u55mclose', 0]] },
     voiceLine: null,
 
     words: {
@@ -242,8 +242,8 @@
          own short words where it first happens. The input named for the device (v18.5) */
       nightTitle: 'THE NIGHT',
       nightBrief: 'Some choices change what happens later. A moth at the lamp means one just did.',
-      nightTouch: 'Quick moments: tap the mark before its ring closes.\nDON’T MOVE: keep your finger perfectly still.\nHOLD YOUR BREATH: hold, and let go the moment the banging stops.',
-      nightKey: 'Quick moments: press E or click the mark before its ring closes.\nDON’T MOVE: hold Space and leave the mouse still.\nHOLD YOUR BREATH: hold Space, and let go the moment the banging stops.',
+      nightTouch: 'Quick moments: tap the mark before its ring closes.\nDON’T MOVE: keep your finger perfectly still.\nANSWER IT: listen to the knocks, then tap them back as the light reaches each dot.',
+      nightKey: 'Quick moments: press E or click the mark before its ring closes.\nDON’T MOVE: hold Space and leave the mouse still.\nANSWER IT: listen to the knocks, then press Space as the light reaches each dot.',
       mothSaid: 'This will change what happens.',
       pickHello: 'Say: “Hello?”',
       pickQuiet: 'Stay quiet.',
@@ -260,21 +260,18 @@
       changeWhy: 'Your instinct says get out.',
       /* THE NIGHT, the card at the end of every ending (the plan's 9.6): what the night was, its rank, the best kept */
       cardTitle: 'THE NIGHT', cardGo: 'CONTINUE',
-      cardBreath: 'Breaths let go in time: {n} of 6',
+      cardEcho: 'Rhythms answered: {n} of 6',
       cardStill: 'DON’T MOVE: you held still', cardFlinch: 'DON’T MOVE: you moved {n} times', cardFlinch1: 'DON’T MOVE: you moved once',
       cardQuick: 'Quick moments in time: {n} of {m}',
       cardSeen: 'Seen with Spirit Vision: {n} of 3',
       cardHer: 'Cheryl at the end: {s}', herStates: ['calm', 'shaken', 'frightened', 'gone home'],
       cardBlack: 'You blacked out. It went on without you.',
       cardRank: 'Your night: {r}', cardRankBest: 'Your night: {r}. Your best: {b}',
-      breathWord: 'Let go when it stops',
-      breathFirst: 'Hold while it bangs. Let go when it stops.',
-      breathHold: 'Hold while it bangs.',
-      breathGo: 'Let go.',
-      /* (M6, read cold from the exchange's picture: the engine's own line under the breath, "Hold anywhere to open. Lift to
-         close.", names an opening and a closing this night never speaks of: where the hold goes, said plainly) */
-      breathWhere: 'Hold a finger anywhere on the screen.',
-      breathWhereKey: 'Hold the mouse button, E or Space.',
+      /* ANSWER IT (R28 and R29, 20 Dec 2026: the exchange's six held breaths made a knock-and-answer): its window's title and its
+         instructions, once, as the first round opens (v8.7: with START); the input named for the device (v18.5) */
+      echoTitle: 'ANSWER IT',
+      echoBrief: 'It knocks a rhythm on the glass. Listen. Then tap the same rhythm back: tap anywhere as the light reaches each dot.',
+      echoBriefKey: 'It knocks a rhythm on the glass. Listen. Then knock it back: press Space or click as the light reaches each dot.',
       changeRoom: 'CHANGE THE ROOM',
       /* (the decision's thing to press, her mirror, if he steps back from the question: mine) */
       hotAsk: 'Decide'

@@ -3,15 +3,19 @@
      this chapter's own pack: a sound no chapter names falls into the SHARED pack, every player's boot download. The films and
      the play cue each by its literal name. A sound not made yet is not in this list, and the play's own cue of it plays
      nothing (c_play.js sfx55: SND55), so a beat never waits on a sound that is not there. (M8, 18 Dec 2026: all 66 made,
-     masters/v33.0/sound/picks.json: 47 effects and beds, the banging's three voices, 13 pieces of music, Spirit Vision's 5) */
+     masters/v33.0/sound/picks.json: 47 effects and beds, the banging's three voices, 13 pieces of music, Spirit Vision's 5.
+     R28 and R29, 20 Dec 2026: the exchange's low struck layer u55mxlow, heard as "a marching band", retired; his whispered
+     chant u55chant in its place; ANSWER IT's twelve: the call's knocks u55rap1 to 3, the wall's language u55wall1 to 3, its
+     recoil and its snarl, his whispered answer a syllable a tap u55tep1 to 4: masters/v33.0/sound/echo/make.py) */
   const U55_SOUNDS = [
     'u55bac', 'u55bang', 'u55bang2', 'u55bang3', 'u55bangstop', 'u55bcity', 'u55bcor', 'u55blackout', 'u55blobby',
-    'u55break', 'u55bstreet', 'u55btaxi', 'u55bulge', 'u55card', 'u55catch', 'u55change', 'u55crack', 'u55creak',
+    'u55break', 'u55bstreet', 'u55btaxi', 'u55bulge', 'u55card', 'u55catch', 'u55change', 'u55chant', 'u55crack', 'u55creak',
     'u55curtain', 'u55deskbell', 'u55ding', 'u55door', 'u55doorfar', 'u55doorshut', 'u55exhale', 'u55gasp', 'u55heart',
     'u55ice', 'u55inhale', 'u55knock', 'u55liftdoor', 'u55marrive', 'u55mcard', 'u55mclose', 'u55mendA', 'u55mendB',
     'u55mendC', 'u55mendD', 'u55minibar', 'u55mknock', 'u55mmirror', 'u55moth', 'u55moto', 'u55mroom', 'u55mxheld',
-    'u55mxhigh', 'u55mxlow', 'u55phone', 'u55plane', 'u55quick', 'u55rack', 'u55scream', 'u55shard', 'u55siren',
-    'u55slide', 'u55switch', 'u55taxidoor', 'u55tone', 'u55trainfar', 'u55trainnear', 'u55tray', 'u55visbed',
-    'u55visheart', 'u55vismus', 'u55visoff', 'u55vison'
+    'u55mxhigh', 'u55phone', 'u55plane', 'u55quick', 'u55rack', 'u55rap1', 'u55rap2', 'u55rap3', 'u55scream', 'u55shard', 'u55siren',
+    'u55slide', 'u55switch', 'u55taxidoor', 'u55tep1', 'u55tep2', 'u55tep3', 'u55tep4', 'u55tone', 'u55trainfar', 'u55trainnear',
+    'u55tray', 'u55visbed', 'u55visheart', 'u55vismus', 'u55visoff', 'u55vison', 'u55wall1', 'u55wall2', 'u55wall3', 'u55wallback',
+    'u55wallsnarl'
   ];
   const SND55 = new Set(U55_SOUNDS);

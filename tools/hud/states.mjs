@@ -17,6 +17,7 @@ export const ALLOW = [
   ['#evPick *', '#evPick *', 'the choice (v33.0): its two answers and the ring of time between them are one picture'],
   ['#evQuick *', '#evQuick *', 'the catch (v33.0): its ring closes on its mark, its word under them'],
   ['#evStill *', '#evStill *', "DON'T MOVE (v33.0): its ring is round the finger and its dot is the finger"],
+  ['#evEcho *', '#evEcho *', 'ANSWER IT (v33.0, R29): its dots and its light lie on its line, its word over them'],
   ['#moth *', '#moth *', 'the moth (v33.0): its lamp, its glow, the moth landing on the lamp and the words beside it are one picture'],
 ];
 
@@ -191,6 +192,9 @@ const EVS = {
   stillLow: `{ kind: 'hold', demo: 'still', ring: true, low: true, drift: 8, secs: 900, grace: 900 }`,
   breathhold: `{ kind: 'breath', demo: 'breathhold', breaths: [{ enough: 600, edge: 900, told: true }] }`,
   night: `{ kind: 'tap', demo: 'night', secs: 900 }`,
+  /* (v33.0, R29: ANSWER IT, the knock-and-answer of episode 5 chapter 5's exchange (the ninety-third seam), in the net the day it
+     is written: its line and its dots, waiting to be knocked (a lead of 600 s)) */
+  echo: `{ kind: 'echo', beats: [0, 0.5, 0.75, 1.25], lead: 600 }`,
   /* (AS THE CHAPTERS REALLY OPEN THEM: the kinds above stand their dial in the middle of the page, this file's own
      choice. A chapter says where its dial stands and how its words rest, and a fault can live only there. These are
      the chapters' own numbers: e5c1's circle (a twist at 0.56 of the page's height), e4c3's breath (the lotus look,

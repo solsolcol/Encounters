@@ -2041,6 +2041,34 @@ body.evbrief .soundBtn{visibility:hidden!important}
 @keyframes d5bF{0%,4%{transform:scale(1);opacity:1;box-shadow:0 0 0 4px rgba(255,255,255,.22)}8%,50%{transform:scale(.84);box-shadow:0 0 0 7px rgba(255,255,255,.3)}
   54%{transform:scale(1);box-shadow:0 0 0 14px rgba(255,255,255,0)}70%{opacity:.5}92%,100%{transform:scale(1);opacity:1}}
 #evDemo.night .d5nl,#evDemo.night .d5nm,#evDemo.night .d5nq,#evDemo.night .d5nf,#evDemo.night .d5ns{display:block}
+/* v33.0 (R29) · ANSWER IT's picture (`echo`): a light runs along a line and each of its three dots lights red as it is knocked;
+   the dots wait white-edged; the light runs again and a fingertip taps each as it gets there, the dot lighting white (6 s) */
+#evDemo.echo .d5el,#evDemo.echo .d5e1,#evDemo.echo .d5e2,#evDemo.echo .d5e3,#evDemo.echo .d5eh,#evDemo.echo .d5ef{display:block}
+#evDemo .d5el{position:absolute;left:20px;top:30px;width:180px;height:2px;border-radius:1px;background:rgba(232,226,212,.34)}
+#evDemo .d5e1,#evDemo .d5e2,#evDemo .d5e3{position:absolute;top:24px;width:14px;height:14px;margin-left:-7px;border-radius:50%;box-sizing:border-box;
+  border:2px solid rgba(232,226,212,.4);background:rgba(7,8,11,.8)}
+#evDemo .d5e1{left:50px;animation:d5E1 6s linear infinite}
+#evDemo .d5e2{left:100px;animation:d5E2 6s linear infinite}
+#evDemo .d5e3{left:150px;animation:d5E3 6s linear infinite}
+#evDemo .d5eh{position:absolute;left:20px;top:20px;width:3px;height:22px;margin-left:-1.5px;border-radius:2px;background:rgba(245,231,200,.95);
+  box-shadow:0 0 8px rgba(255,236,200,.75);opacity:0;animation:d5EH 6s linear infinite}
+#evDemo .d5ef{position:absolute;left:41px;top:40px;width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.92);
+  box-shadow:0 0 0 4px rgba(255,255,255,.22);opacity:0;animation:d5EF 6s linear infinite}
+@keyframes d5EH{0%,5%{opacity:0;transform:translateX(0)}6%{opacity:1;transform:translateX(0)}36%{opacity:1;transform:translateX(180px)}
+  37%,45%{opacity:0;transform:translateX(0)}46%{opacity:1;transform:translateX(0)}76%{opacity:1;transform:translateX(180px)}77%,100%{opacity:0;transform:translateX(180px)}}
+@keyframes d5E1{0%,10.5%{background:rgba(7,8,11,.8);border-color:rgba(232,226,212,.4);box-shadow:none}11%,40%{background:#FF5E48;border-color:#FF8470;box-shadow:0 0 10px rgba(255,80,60,.8)}
+  42%,50.5%{background:rgba(7,8,11,.8);border-color:rgba(255,255,255,.92);box-shadow:none}51%,92%{background:#fff;border-color:#fff;box-shadow:0 0 12px rgba(255,255,255,.85)}
+  97%,100%{background:rgba(7,8,11,.8);border-color:rgba(232,226,212,.4);box-shadow:none}}
+@keyframes d5E2{0%,18.8%{background:rgba(7,8,11,.8);border-color:rgba(232,226,212,.4);box-shadow:none}19.3%,40%{background:#FF5E48;border-color:#FF8470;box-shadow:0 0 10px rgba(255,80,60,.8)}
+  42%,58.8%{background:rgba(7,8,11,.8);border-color:rgba(255,255,255,.92);box-shadow:none}59.3%,92%{background:#fff;border-color:#fff;box-shadow:0 0 12px rgba(255,255,255,.85)}
+  97%,100%{background:rgba(7,8,11,.8);border-color:rgba(232,226,212,.4);box-shadow:none}}
+@keyframes d5E3{0%,27.2%{background:rgba(7,8,11,.8);border-color:rgba(232,226,212,.4);box-shadow:none}27.7%,40%{background:#FF5E48;border-color:#FF8470;box-shadow:0 0 10px rgba(255,80,60,.8)}
+  42%,67.2%{background:rgba(7,8,11,.8);border-color:rgba(255,255,255,.92);box-shadow:none}67.7%,92%{background:#fff;border-color:#fff;box-shadow:0 0 12px rgba(255,255,255,.85)}
+  97%,100%{background:rgba(7,8,11,.8);border-color:rgba(232,226,212,.4);box-shadow:none}}
+@keyframes d5EF{0%,40%{opacity:0;transform:translate(0,12px)}46%{opacity:1;transform:translate(0,2px)}50%{transform:translate(0,-6px) scale(1)}
+  51%{transform:translate(0,-6px) scale(.8)}53%{transform:translate(0,-6px) scale(1)}58%{transform:translate(50px,-6px) scale(1)}59.3%{transform:translate(50px,-6px) scale(.8)}
+  61%{transform:translate(50px,-6px) scale(1)}66.5%{transform:translate(100px,-6px) scale(1)}67.7%{transform:translate(100px,-6px) scale(.8)}
+  69.5%{opacity:1;transform:translate(100px,-6px) scale(1)}80%,100%{opacity:0;transform:translate(110px,10px)}}
 /* (build 7 of the finale: three things in turn on one 6 s loop, each where the eye already is: the moth flies to a pale
    lamp and lights it (a choice that changes what happens), a ring closes on a mark and a fingertip taps as it meets
    (a quick moment), the fingertip rests in a ring and stays still (keep still). The first cut drew a lamp the colour
@@ -2122,6 +2150,36 @@ body.finePtr #evPick .pkey{display:inline-block}
 #evQuick.late .qring{border-color:#FF8A6E;box-shadow:0 0 14px rgba(255,110,90,.55)}
 #evQuick .qword{position:absolute;left:0;top:44px;transform:translateX(-50%);white-space:nowrap;font-family:var(--ui);
   font-size:1rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--bone);text-shadow:0 1px 3px #000,0 0 12px rgba(0,0,0,.8)}
+/* v33.0 · ANSWER IT's layer (the ninety-third seam; R28 and R29 of episode 5 chapter 5's plan): no panel while it runs; one
+   thin line low in the middle (clear of the film's bars), a dot on it for every knock of the call at its share of the line
+   (main.js evEchoBuild), a light running along it (--eh, written every frame by evEchoFrame), the word over it (LISTEN, then
+   the answer's). A dot knocked by the call is red; waiting for its answer, white-edged; answered, white (a PERFECT brighter
+   and larger); let pass, dark red. A stray tap flashes the line red (.xtra); the round's end lights the line white (.ok) or
+   red (.bad) for the moment it is held */
+#event.echo{background:transparent}
+#event.echo .evpanel{display:none}
+#evEcho{position:fixed;left:50%;bottom:clamp(62px,15vh,150px);width:min(560px,84vw);height:70px;transform:translateX(-50%);
+  z-index:2;pointer-events:none;--eh:0}
+#evEcho .ew{position:absolute;left:0;right:0;top:0;text-align:center;font-family:var(--ui);font-size:1.05rem;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--bone);text-shadow:0 1px 3px #000,0 0 12px rgba(0,0,0,.85);transition:color .15s}
+#evEcho.call .ew{color:#FF9A86}
+#evEcho.cue .ew,#evEcho.answer .ew{color:#fff}
+#evEcho .ebar{position:absolute;left:0;right:0;bottom:6px;height:30px}
+#evEcho .eline{position:absolute;left:0;right:0;top:14px;height:2px;border-radius:1px;background:rgba(232,226,212,.34);
+  box-shadow:0 0 6px rgba(0,0,0,.7);transition:background .12s,box-shadow .12s}
+#evEcho.xtra .eline{background:rgba(255,110,90,.85);box-shadow:0 0 10px rgba(255,90,72,.6)}
+#evEcho.ok .eline{background:rgba(255,255,255,.9);box-shadow:0 0 14px rgba(255,255,255,.7)}
+#evEcho.bad .eline{background:rgba(255,90,72,.8);box-shadow:0 0 12px rgba(255,80,60,.55)}
+#evEcho .ebead{position:absolute;top:7px;width:16px;height:16px;margin-left:-8px;border-radius:50%;box-sizing:border-box;
+  border:2px solid rgba(232,226,212,.45);background:rgba(7,8,11,.6);transition:background .08s,border-color .08s,box-shadow .12s,transform .12s}
+#evEcho .ebead.struck{background:#FF5E48;border-color:#FF8470;box-shadow:0 0 14px rgba(255,80,60,.85)}
+#evEcho .ebead.wait{border-color:rgba(255,255,255,.92);box-shadow:0 0 8px rgba(255,255,255,.35)}
+#evEcho .ebead.hit{background:#fff;border-color:#fff;box-shadow:0 0 14px rgba(255,255,255,.85);transform:scale(1.15)}
+#evEcho .ebead.hit.g0{box-shadow:0 0 22px rgba(255,236,200,.95),0 0 5px #fff;transform:scale(1.32)}
+#evEcho .ebead.miss{background:rgba(90,16,12,.9);border-color:rgba(255,90,72,.6);box-shadow:none;transform:scale(.82)}
+#evEcho .ehead{position:absolute;top:0;left:calc(var(--eh) * 100%);width:3px;height:30px;margin-left:-1.5px;border-radius:2px;
+  background:rgba(245,231,200,.95);box-shadow:0 0 10px rgba(255,236,200,.75)}
+#evEcho.ready .ehead,#evEcho.cue .ehead,#evEcho.done .ehead{opacity:0}
 /* v33.0 · THE MOTH (seam 92): a banner of its own, centred where the broken amulet's banner stands (a row of the HUD's
    registry, `moth`, band top: it gives way down to everything placed before it), its lamp at the banner's left and the
    words beside it where asked; the moth flies to the lamp from low on the screen on its own animation (--mT); nothing
@@ -5539,7 +5597,7 @@ body.finePtr .galPull,body.finePtr .galEndHint{display:block}
     <span class="stencil" id="evLabel"></span>
     <!-- v10.3: the briefing's looping illustration - a tile dragged from the
          left column onto its slot on the right (shown for demo: 'drag') -->
-    <div id="evDemo" class="hide" aria-hidden="true"><i class="dbr"></i><i class="dbb"></i><i class="dbd"></i><span class="dbf"></span><i class="dssp"></i><i class="dssk"></i><span class="dssf"></span><i class="dslot"></i><i class="dslot dst"></i><b class="dtile"></b><span class="dhand"></span><i class="dbar"></i><i class="dfill"></i><i class="dband"></i><span class="dtap"></span><i class="dtgt"></i><i class="dring"></i><i class="dring r2"></i><span class="dhit"></span><i class="dhold"></i><span class="dfinger"></span><span class="dret"></span><i class="dspot"></i><i class="dsring"></i><span class="dstap"></span><i class="dqr"></i><b class="dqm"></b><span class="dqf"></span><i class="dwb"></i><i class="dwr"></i><span class="dwf"></span><i class="dto"></i><i class="dtc"></i><span class="dtf"></span><i class="dpr"></i><i class="dpg"></i><span class="dpf"></span><i class="dsg"></i><b class="dsm"></b><span class="dsf"></span><i class="dcroom"></i><b class="dcthing"></b><b class="dcstill"></b><span class="dcfinger"></span><i class="dcflash"></i><i class="dga"></i><i class="dgl"></i><i class="dgr"></i><b class="dgo"></b><span class="dgf"></span><i class="dlm"></i><i class="dlg"></i><i class="dll"><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="dlf"></span><i class="dhw"></i><i class="dhe"></i><b class="dhp"></b><b class="dhs"></b><i class="dhd"></i><span class="dhf"></span><i class="dka"></i><i class="dkb"></i><i class="dkr"></i><i class="dks"></i><span class="dkf"></span><i class="dbo"></i><i class="dbor"></i><b class="dbol"></b><span class="dbof"></span><i class="dcib"></i><svg class="dcit" viewBox="0 0 56 56" aria-hidden="true"><circle class="g" cx="28" cy="28" r="24" pathLength="100"/><circle class="t" cx="28" cy="28" r="24" pathLength="100"/></svg><b class="dcis"></b><span class="dcif"></span><i class="dus"></i><i class="dud"></i><i class="dur"></i><b class="duk"></b><span class="duf"></span><i class="dug"></i><i class="drl l0"></i><i class="drl l1"></i><i class="drl l2"></i><i class="drp p0"></i><i class="drp p1"></i><i class="drp p2"></i><i class="drb b0"></i><i class="drb b2"></i><span class="drf f0"></span><span class="drf f2"></span><i class="dyc"></i><i class="dyd"></i><i class="dyl"></i><i class="dyv"></i><i class="dym"></i><i class="dyb"></i><i class="dye"></i><i class="dyw"></i><span class="dyf"></span><i class="dzt"></i><i class="dzk"></i><i class="dzg"></i><i class="dzp dzm"></i><i class="dzp dza"></i><i class="dzp dzb"></i><i class="dzp dzc"></i><i class="dzl"></i><span class="dzf"></span><i class="d5pl"></i><i class="d5pr"></i><i class="d5pg"></i><span class="d5pf"></span><i class="d5qm"></i><i class="d5qg"></i><span class="d5qf"></span><i class="d5sr"></i><i class="d5sl"></i><span class="d5sf"></span><i class="d5bb"></i><i class="d5bm"></i><span class="d5bf"></span><i class="d5nl"></i><i class="d5nm"></i><i class="d5nq"></i><span class="d5nf"></span><i class="d5ns"></i></div>
+    <div id="evDemo" class="hide" aria-hidden="true"><i class="dbr"></i><i class="dbb"></i><i class="dbd"></i><span class="dbf"></span><i class="dssp"></i><i class="dssk"></i><span class="dssf"></span><i class="dslot"></i><i class="dslot dst"></i><b class="dtile"></b><span class="dhand"></span><i class="dbar"></i><i class="dfill"></i><i class="dband"></i><span class="dtap"></span><i class="dtgt"></i><i class="dring"></i><i class="dring r2"></i><span class="dhit"></span><i class="dhold"></i><span class="dfinger"></span><span class="dret"></span><i class="dspot"></i><i class="dsring"></i><span class="dstap"></span><i class="dqr"></i><b class="dqm"></b><span class="dqf"></span><i class="dwb"></i><i class="dwr"></i><span class="dwf"></span><i class="dto"></i><i class="dtc"></i><span class="dtf"></span><i class="dpr"></i><i class="dpg"></i><span class="dpf"></span><i class="dsg"></i><b class="dsm"></b><span class="dsf"></span><i class="dcroom"></i><b class="dcthing"></b><b class="dcstill"></b><span class="dcfinger"></span><i class="dcflash"></i><i class="dga"></i><i class="dgl"></i><i class="dgr"></i><b class="dgo"></b><span class="dgf"></span><i class="dlm"></i><i class="dlg"></i><i class="dll"><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="dlf"></span><i class="dhw"></i><i class="dhe"></i><b class="dhp"></b><b class="dhs"></b><i class="dhd"></i><span class="dhf"></span><i class="dka"></i><i class="dkb"></i><i class="dkr"></i><i class="dks"></i><span class="dkf"></span><i class="dbo"></i><i class="dbor"></i><b class="dbol"></b><span class="dbof"></span><i class="dcib"></i><svg class="dcit" viewBox="0 0 56 56" aria-hidden="true"><circle class="g" cx="28" cy="28" r="24" pathLength="100"/><circle class="t" cx="28" cy="28" r="24" pathLength="100"/></svg><b class="dcis"></b><span class="dcif"></span><i class="dus"></i><i class="dud"></i><i class="dur"></i><b class="duk"></b><span class="duf"></span><i class="dug"></i><i class="drl l0"></i><i class="drl l1"></i><i class="drl l2"></i><i class="drp p0"></i><i class="drp p1"></i><i class="drp p2"></i><i class="drb b0"></i><i class="drb b2"></i><span class="drf f0"></span><span class="drf f2"></span><i class="dyc"></i><i class="dyd"></i><i class="dyl"></i><i class="dyv"></i><i class="dym"></i><i class="dyb"></i><i class="dye"></i><i class="dyw"></i><span class="dyf"></span><i class="dzt"></i><i class="dzk"></i><i class="dzg"></i><i class="dzp dzm"></i><i class="dzp dza"></i><i class="dzp dzb"></i><i class="dzp dzc"></i><i class="dzl"></i><span class="dzf"></span><i class="d5pl"></i><i class="d5pr"></i><i class="d5pg"></i><span class="d5pf"></span><i class="d5qm"></i><i class="d5qg"></i><span class="d5qf"></span><i class="d5sr"></i><i class="d5sl"></i><span class="d5sf"></span><i class="d5bb"></i><i class="d5bm"></i><span class="d5bf"></span><i class="d5nl"></i><i class="d5nm"></i><i class="d5nq"></i><span class="d5nf"></span><i class="d5ns"></i><i class="d5el"></i><i class="d5e1"></i><i class="d5e2"></i><i class="d5e3"></i><i class="d5eh"></i><span class="d5ef"></span></div>
     <!-- v9.7: THREE rings in flight, not one. A single ring had to both
          approach the next beat and show that you were late for the last one,
          and it could do neither: it froze on the target for the whole late
@@ -5572,6 +5630,7 @@ body.finePtr .galPull,body.finePtr .galEndHint{display:block}
   <div id="evPick" class="hide"><button class="popt pl" type="button" data-i="0"><b class="pkey">A</b><span class="pw"></span></button><i class="pring" aria-hidden="true"></i><button class="popt pr" type="button" data-i="1"><span class="pw"></span><b class="pkey">D</b></button></div>
   <div id="evQuick" class="hide" aria-hidden="true"><i class="qring"></i><i class="qdot"></i><b class="qword"></b></div>
   <div id="evStill" class="hide" aria-hidden="true"><i class="stRing"></i><i class="stDot"></i></div>
+  <div id="evEcho" class="hide" aria-hidden="true"><b class="ew"></b><div class="ebar"><i class="eline"></i><i class="ehead"></i></div></div>
   <div id="evTug" class="hide" aria-hidden="true"><span class="tline"><span class="tin"><i class="tthread"></i><i class="trope"></i><b class="tknot"></b><i class="tsrc"></i></span></span><i class="tgrip"></i><span class="tfoot"><b class="tword"></b><span class="twhere"></span><span class="tstr"><span class="tlab"></span><i class="ttrack"><i class="tfill"></i></i></span></span></div>
   <!-- v23.0: the hands-on kinds' hints, drawn AT the thing they are about: a craft step's fingertip and its progress
        ring at the prop, a yield's ring filling round the figure, the surface's gauge -->

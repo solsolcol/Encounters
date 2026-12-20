@@ -5,7 +5,7 @@ rows between E5C5 FX markers.
 import json, os, subprocess
 R = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(R, '..', '..', '..'))
 P = json.load(open(os.path.join(R, 'picks.json')))
-VOL = {'fx': 0.8, 'loop': 0.7, 'bed': 0.55, 'music': 0.7, 'mbed': 0.7, 'copy': 0.8, 'stem': 1}
+VOL = {'fx': 0.8, 'loop': 0.7, 'bed': 0.55, 'music': 0.7, 'mbed': 0.7, 'copy': 0.8, 'stem': 1, 'echo': 0.8}   # (echo: ANSWER IT's own, made by sound/echo/make.py)
 def dur(n):
     return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0',
                                  os.path.join(ROOT, 'assets', 'audio-opus', n + '.ogg')], capture_output=True, text=True, check=True).stdout)
