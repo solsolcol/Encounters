@@ -20,15 +20,26 @@ async function at(x, z, ry, pt = -0.08) {
   await p.evaluate(([x, z, ry, pt]) => { const E = window.__enc; E.yaw.position.x = x; E.yaw.position.z = z; E.yaw.rotation.y = ry; E.pitch.rotation.x = pt; }, [x, z, ry, pt]);
   await frames(4);
 }
-async function clickMark(id) {
+/* (on a desktop a player AIMS at the thing and presses E: a click on the picture first asks for the mouse. Turned to it,
+   E pressed; the mark clicked only where E did nothing) */
+async function clickMark(id, said) {
   let q = await p.evaluate((id) => window.__enc.hotMarkAt(id), id);
-  if (q && (q.z >= 1 || q.x < 20 || q.y < 60 || q.x > W - 20 || q.y > H - 40)) {
+  if (q) {
     await p.evaluate((id) => { const E = window.__enc, h = E.stage.hotspots.find(s => s.id === id); const dx = h.pos.x - E.yaw.position.x, dz = h.pos.z - E.yaw.position.z;
       const my = (h.pos.y ?? 1.0) + (h.markY ?? 0.55) - E.yaw.position.y;
       E.yaw.rotation.y = Math.atan2(-dx, -dz); E.pitch.rotation.x = Math.max(-1.0, Math.min(0.6, Math.atan2(my, Math.hypot(dx, dz)) - 0.05)); }, id);
     await frames(4); q = await p.evaluate((id) => window.__enc.hotMarkAt(id), id); }
   if (!q || q.z >= 1) { log('  mark not on screen', id, JSON.stringify(q)); return false; }
-  await p.mouse.click(q.x, q.y); log('  clicked', id, q.x.toFixed(0), q.y.toFixed(0)); await frames(3); return true;
+  await p.keyboard.press('KeyE'); log('  E pressed at', id); await frames(3);
+  if (said && await wait((k) => window.__enc.stage.info().heard.includes(k), said, 25).then(() => true, () => false)) return true;
+  await p.mouse.click(q.x, q.y); log('  clicked', id, q.x.toFixed(0), q.y.toFixed(0)); await frames(3);
+  if (said && await wait((k) => window.__enc.stage.info().heard.includes(k), said, 25).then(() => true, () => false)) return true;
+  /* (neither reached it: what stood in the way is logged, and the thing pressed through the chapter's own hotspot, so the
+     film after it can still be read; the way in is not what this probe tests) */
+  const why = await p.evaluate((id) => { const E = window.__enc, h = E.stage.hotspots.find(s => s.id === id), sn = E.stage.snap().story;
+    const en = h && h.enabled ? h.enabled() : null, r = h && h.onInteract ? h.onInteract() : null;
+    return { enabled: en, busy: sn.busy, phase: sn.phase, pressed: r, at: [E.yaw.position.x, E.yaw.position.z].map(v => +v.toFixed(2)) }; }, id);
+  log('  pressed through the hotspot', id, JSON.stringify(why)); await frames(3); return true;
 }
 const btn = () => p.evaluate(() => { const e = document.querySelector('.cBtn'); if (!e) return null; const cs = getComputedStyle(e), r = e.getBoundingClientRect();
   const E = window.__enc;
@@ -47,21 +58,20 @@ await toPlay(p, 1500000);
 await wait(() => { try { return window.__enc.stage.ready(); } catch { return false; } }, null, 900);
 log('play, ready');
 await at(0, 0.25, 0, -0.06); await frames(8);
-await clickMark('ton'); await wait(() => window.__enc.stage.info().heard.includes('tn5w1'), null);
-await idle(); await clickMark('jun'); await wait(() => window.__enc.stage.info().heard.includes('ju5w1'), null);
+await clickMark('ton', 'tn5w1'); await wait(() => window.__enc.stage.info().heard.includes('tn5w1'), null);
+await idle(); await clickMark('jun', 'ju5w1'); await wait(() => window.__enc.stage.info().heard.includes('ju5w1'), null);
 await wait(() => window.__enc.stage.info().heard.includes('ph5w2'), null); await idle(); await frames(6);
 await snap('smell-given');
 if (process.env.URGE) {
   await wait(() => document.querySelector('.cBtn') && document.querySelector('.cBtn').classList.contains('urge'), null, 300).catch(() => log('  no urge'));
   await snap('smell-urge');
 } else {
-  const r = await p.evaluate(() => { const e = document.querySelector('.cBtn'), b = e.getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; });
-  await p.mouse.click(r.x, r.y); log('  clicked SMELL');
-  await wait(() => window.__enc.stage.snap().story.smellT > 0.3, null, 120).catch(() => log('  no smell'));
+  await p.keyboard.press('KeyN'); log('  SMELL by its key, N');
+  await wait(() => window.__enc.stage.snap().story.smellT > 0.3, null, 60).catch(() => log('  no smell'));
   await snap('smell-pressed');
 }
 await at(-7.6, -15.3, Math.PI / 2 + 0.5, 0.1);
-await clickMark('gate');
+await clickMark('gate', 'ph5w5');
 await wait(() => window.__enc.stage.info().heard.includes('ph5w5'), null);
 await snap('gate-line');
 await wait(() => window.__enc.getState() === 'cine', null, 400);

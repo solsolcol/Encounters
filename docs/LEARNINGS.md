@@ -10001,3 +10001,21 @@ always still end up with these bloody obvious issues". All four were there to be
   there, loaded, visible, at his mark, his layers 0. Read the render state (layers, culling, the drawn level) before
   calling a body missing; photograph a person through the player's own eyes (the lab's `film` shot with the player's
   eye moved there), which is the lens every culling answers to.
+
+## A stylesheet rule cut in two, and the test that passed for another rule's reason (v33.0, build 127, R30, 20 Dec 2026)
+
+- **A block laid between the lines of a rule's selector list is valid CSS and silently wrong.** On 14 Dec 2026 the rails'
+  rules (seam 89) were pasted into shell.html under the line `body.cine .cBtn,...,body.unlockopen .cBtn,` and above the
+  line that closed that list with `{display:none}`. CSS has no line ends: the first line's selectors ran on into the first
+  rule of the pasted block (`#railsFx{position:fixed;left:0;top:0;width:100vw;height:100dvh;z-index:3}`), so in a film,
+  the menu, the bag, a card, a minigame and the unlock window a chapter's own button was drawn the size of the page: its
+  dark glass and blur an oval under the film's bars, its ring at its top left, its icon in the middle (Chad's screenshot of
+  episode 4 chapter 5's film at the gate). esbuild's CSS parser warns of nothing; every harness stayed green for six days.
+  A new block goes BETWEEN two rules: read the line above the insertion point; a line ending in a comma is the middle of a
+  rule. tools/hud/cssscan.py (run by build.py) refuses a selector list cut by a comment after its comma, ending in a comma
+  at its braces, or running into an at-rule.
+- **A test that passes may pass for another rule's reason.** fixturetest's `buttonHiddenUnderMenu` read the button hidden
+  under the menu through the whole six days: the menu hides EVERY round button by a rule of its own
+  (`body.menuopen .soundBtn{display:none}`), so the rule under test was never what it read. A state is tested where
+  nothing else does the work: a film from play keeps the page in play, and only the cut rule hid the button there
+  (`buttonHiddenInFilm`), and each state the rule names is laid on the page and read on its own (`buttonHiddenEveryState`).

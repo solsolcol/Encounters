@@ -1381,7 +1381,11 @@ then, and the checks still to run ran on the live build: his word on a deploy st
   an animation in the same block, a registry key, build.py's tables, two chapters under one key, a kit or context word no
   engine gives, followed through its short names); each finding read is kept in its ALLOWED list with its reason;
   `--prove` plants every kind in a throwaway copy and must catch all. Before naming a new engine verb, the name is
-  searched (R24's kit.edge already existed). (v31.0, R25)
+  searched (R24's kit.edge already existed). (v31.0, R25) AND A STYLESHEET RULE CUT IN TWO stops the build (a block laid
+  between the lines of another rule's selector list: the first half takes the next rule's declarations, valid CSS that no
+  parser warns of; on 14 Dec 2026 the rails' rules cut the hide rule of a chapter's own button and it was drawn the size of
+  the page in episode 4 chapter 5's film at the gate for four days): tools/hud/cssscan.py, run by build.py, `--prove` its
+  proof; a new block goes between two rules, never inside one. (v33.0, R30)
 - Never append a comment onto a line of code in a targeted edit; it can swallow the code. (v19.5)
 - Chapter and sheet text goes into the page as text (createElement), never as markup. (v13.2)
 - A refusal must not be able to succeed: a lock is only ever said, never pressed. (v21.28)
@@ -2126,7 +2130,9 @@ card *amanasikāra* (MN 20); two new men, Jason and Ryan; the game the on-rails 
 for (KEEP THEM WALKING replaced). Its code read: docs/V32.0-E5C4-CODEREVIEW.md. **`src/chapters/e5/e5c4.js` is
 GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the parts, never the chapter file.
 **e5c5, The Mirror That Wouldn't Stop Banging** (S1·20, case eight, Season 1's finale: a trip to Thailand with a friend, two hotel rooms side by side, banging near the mirror, her knock, one side of her mirror shaking, the Thevada speaking through his mouth to whatever was in that room, and one instinct: change the room) was built from 17 Dec 2026 from its plan, docs/V33.0-E5C5-PLAN.md (his R3 tap: "Build all as written", shown to him ONCE when whole; R6: the night played as a horror drama in the style of Until Dawn: choices with a moth, quick moments, DON'T MOVE, HOLD YOUR BREATH, glimpses; no game over, no cheap jump scares), and is LIVE since 18 Dec 2026, WHOLE: VERSION 33.0, build 121, deploy `6b25684aa424aa3494346290`, 849 of 849 files identical, after every check of its plan's §17 (the fixture alone, the memory harness alone, episode 1's control and the HUD net green on the release build; every film's lens, look and pace measured; the way in from e5c4's ending by real clicks). Since then his asks R14 to R29, each live as built (the tracker's log): build 125, deploy `6b27c96005f257a44444f09e`, the mirror's held breaths made ANSWER IT (a knock-and-answer, the engine's `echo` kind, the ninety-third seam) at his R28/R29, his whispered chant under the exchange in place of its struck drum; build 126 (deploy
-   `6b27da693a6501d582824cc1`) its touches. Its tracker **docs/V33.0-E5C5-BUILD.md** (read it first: M9's log). Waiting on his ear: the thirteen pieces of music, two takes each, on a page (https://claude.ai/artifact/WWLFYbexPVuTs6d9mdSLJp). **`src/chapters/e5/e5c5.js` is GENERATED** by masters/v33.0/assemble.py from masters/v33.0/parts/*.js: edit the parts, never the chapter file.
+   `6b27da693a6501d582824cc1`) its touches; build 127 (deploy `6b28083bd00d50866cbc7138`), his R30, an engine fix: the
+   stylesheet rule hiding a chapter's own button in a film, a menu or a card made whole again (cut in two by the rails' rules
+   on 14 Dec, it drew episode 4 chapter 5's SMELL as a page-sized dark oval over its film at the gate). Its tracker **docs/V33.0-E5C5-BUILD.md** (read it first: M9's log). Waiting on his ear: the thirteen pieces of music, two takes each, on a page (https://claude.ai/artifact/WWLFYbexPVuTs6d9mdSLJp). **`src/chapters/e5/e5c5.js` is GENERATED** by masters/v33.0/assemble.py from masters/v33.0/parts/*.js: edit the parts, never the chapter file.
 
 ### Docs every session uses
 

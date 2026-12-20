@@ -10784,6 +10784,18 @@ What the baseline contains, by release:
   it ends; a tap before his turn makes LISTEN pulse; his breath as the answer is asked for, the glass settling as a round is
   answered, his gasp as a lost round's shape surges. Build 125 proved on the live build before it: the fixture whole, ending C's
   whole night by real taps (rank B as played, 0 errors).
+- **v33.0 build 127** (20 Dec 2026, deploy `6b28083bd00d50866cbc7138`). Chad's R30 of docs/V33.0-E5C5-PLAN.md (R304 of
+  docs/V28.0-E4C5-PLAN.md): "look at this problem during the cutscene for the episode on 9 prai. After reaching the gate and
+  the cutscene plays. Why does this happen, and does this also affect other chapters?" A dark blurred oval over episode 4
+  chapter 5's film at the gate was SMELL's own button drawn the size of the page: on 14 Dec (commit 8e2b8a6d) the rails' rules
+  were laid in shell.html between the two lines of the rule that hides a chapter's own button in a film, the menu, the bag, a
+  card, a minigame and the unlock window, and those six states took the rails' canvas rule (fixed, the page's whole size,
+  z 3) instead of display:none. Valid CSS: no parser warned, every harness stayed green (the fixture's menu case passed because
+  the menu hides every round button by a rule of its own). Live from build 99 (16 Dec) to 126; seen only in that film, the one
+  that begins with a chapter's button up. The rule made whole; tools/hud/cssscan.py, run by build.py, stops the build on a
+  selector list cut by a comment after its comma, ending in a comma at its braces or running into an at-rule (--prove);
+  fixturetest buttonHiddenInFilm and buttonHiddenEveryState; tools/probes/e4c5gate.mjs measured the button through the film
+  on a desktop window: 1480 x 772 px on build 126, hidden on 127.
 
 ## The sheet, version by version
 
