@@ -8,6 +8,7 @@
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import { LAUNCH, PAGE, toPlay } from '../../testlib.mjs';
+import { swapAssets } from './swap.mjs';
 const PHASE = process.env.PHASE || 'room', OUT = process.env.OUT || '/tmp/e5c5spot', FOV = +(process.env.FOV || 60), DESK = process.env.DESK === '1';
 fs.mkdirSync(OUT, { recursive: true });
 const SPOTS = (process.env.SPOTS || '').split(';').filter(Boolean).map(s => { const [n, r] = s.split('@'); const [e, t] = r.split('>');
@@ -15,6 +16,10 @@ const SPOTS = (process.env.SPOTS || '').split(';').filter(Boolean).map(s => { co
 const b = await chromium.launch(LAUNCH);
 const ctx = await b.newContext(DESK ? { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 } : { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
 const p = await ctx.newPage(); const errs = [];
+/* (R25 of the finale) SWAP='e5c5=<file>': a file tried without a build (swap.mjs); ROOM=r914: every spot given in that room's
+   own terms (e metres in from its corridor wall, y up, d out from the wall it shares: b_world.js roomKit), not the world's */
+await swapAssets(p);
+const ROOM = process.env.ROOM || '';
 p.on('pageerror', e => errs.push(String(e).slice(0, 200)));
 const T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0) + 's', ...a);
 await p.goto(PAGE + '?ch=e5c5', { waitUntil: 'load', timeout: 300000 });
@@ -27,10 +32,11 @@ await p.waitForFunction(() => { const E = window.__enc; if (E.kit.eventActive &&
 await p.waitForTimeout(5000);
 await p.addStyleTag({ content: '#hud,#caption,#objective,#reticle,.hotMark,#hotMarks,#aimDot{visibility:hidden !important}' }).catch(() => {});
 for (const s of SPOTS) {
-  await p.evaluate(({ e, t, fov }) => { const E = window.__enc, Y = E.yaw, P = E.pitch, cam = E.camera;
+  await p.evaluate(({ e, t, fov, ROOM }) => { const E = window.__enc, Y = E.yaw, P = E.pitch, cam = E.camera;
+    if (ROOM) { const R = E.stage.dbg.rooms[ROOM]; e = [R.X(e[0]), e[1], R.Z(e[2])]; t = [R.X(t[0]), t[1], R.Z(t[2])]; }
     Y.position.set(e[0], e[1], e[2]); const dx = t[0] - e[0], dy = t[1] - e[1], dz = t[2] - e[2];
     Y.rotation.y = Math.atan2(-dx, -dz); P.rotation.x = Math.atan2(dy, Math.hypot(dx, dz)); cam.fov = fov; cam.updateProjectionMatrix();
-    window.__spotHold = { e, ry: Y.rotation.y, px: P.rotation.x }; }, { e: s.e, t: s.t, fov: FOV });
+    window.__spotHold = { e, ry: Y.rotation.y, px: P.rotation.x }; }, { e: s.e, t: s.t, fov: FOV, ROOM });
   /* (held for the frames it is drawn in: play's own frame would walk him back to where he stood) */
   await p.evaluate(() => new Promise(r => { let k = 0; const f = () => { const E = window.__enc, H = window.__spotHold; E.yaw.position.set(H.e[0], H.e[1], H.e[2]); E.yaw.rotation.y = H.ry; E.pitch.rotation.x = H.px;
     if (++k >= 8) r(); else requestAnimationFrame(f); }; requestAnimationFrame(f); }));

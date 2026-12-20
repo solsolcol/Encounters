@@ -10775,6 +10775,10 @@ What the baseline contains, by release:
   measured at three moments of the take and photographed from beside, the front, three quarters and both films' lenses. A
   measure of mine read her calves as her bottom on the way; corrected in tools/probes/e5c5seat.mjs before anything was built
   from it. Live: deploy `6b279ccbefd961a6ccb5cbd6`, 849 of 849 files identical.
+- **v33.0 build 124** (20 Dec 2026, his R25 to R27 of docs/V33.0-E5C5-PLAN.md). Every hotel room's bathroom a real shut door
+  (it was an open doorway with nothing behind it); Cheryl standing at rest wherever play places her (a film's walk had kept
+  looping on the spot in her room); her five lines say "Zavier", never "Zav" (said again in her own voice, the one-word line
+  with an urgent read after its frightened takes were heard as "Savior"). Live: deploy `6b27ba9205cdb0826d3ce325`.
 
 ## The sheet, version by version
 

@@ -34,7 +34,7 @@ def main(argv):
     SESS = json.load(open(mp, encoding='utf-8'))[key]
     WHO = {}
     for name, lst in SESS.items():
-        for j, sid in enumerate(lst): WHO[sid] = (name, 'abcdefgh'[j])
+        for j, sid in enumerate(lst): WHO[sid] = (name, 'abcdefghijklmnop'[j])
     os.makedirs(out, exist_ok=True)
     got = skipped = failed = waiting = other = 0
     for f in files:

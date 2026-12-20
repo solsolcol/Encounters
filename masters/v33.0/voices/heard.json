@@ -124,8 +124,8 @@
   "heard": "I'm standing right here."
  },
  "ch55m1": {
-  "take": "a",
-  "heard": "Zav!"
+  "take": "g",
+  "heard": "Xavier!"
  },
  "zv55m1": {
   "take": "c",
@@ -244,12 +244,12 @@
   "heard": "Yes! Okay! Yes!"
  },
  "ch55b2": {
-  "take": "b",
-  "heard": "Zav? Come on! Zav!"
+  "take": "a",
+  "heard": "Xavier? Come on, Xavier!"
  },
  "ch55b3": {
-  "take": "a",
-  "heard": "Zav, please."
+  "take": "b",
+  "heard": "Xavier, please!"
  },
  "ch55b4": {
   "take": "b",
@@ -292,8 +292,8 @@
   "heard": "If it goes wrong, you'll know."
  },
  "ch55c2": {
-  "take": "a",
-  "heard": "Zav! Zav, wake up!"
+  "take": "b",
+  "heard": "Xavier! Xavier, wake up!"
  },
  "ch55c3": {
   "take": "a",

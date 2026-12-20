@@ -6,35 +6,6 @@
   "prompt": "[calm] On one of my trips to Thailand, I travelled with a friend.",
   "say": "On one of my trips to Thailand, I travelled with a friend."
  },
- "ch55o1": {
-  "who": "ch",
-  "voice": "2OnsxUxIkaYycmpSRm1E",
-  "model": "eleven_v4",
-  "prompt": "[amused] Reviews say the view is nice. One star off because of the carpet.",
-  "say": "Reviews say the view is nice. One star off because of the carpet.",
-  "settings": {
-   "stability": 0.8,
-   "similarity": 0.9
-  }
- },
- "zv55o2": {
-  "who": "zv",
-  "voice": "bP8FJDHmWVEgXJDitdQd",
-  "model": "eleven_v3",
-  "prompt": "[curious] What's wrong with the carpet?",
-  "say": "What's wrong with the carpet?"
- },
- "ch55o2": {
-  "who": "ch",
-  "voice": "2OnsxUxIkaYycmpSRm1E",
-  "model": "eleven_v4",
-  "prompt": "[amused] Doesn't say. Just 'the carpet'.",
-  "say": "Doesn't say. Just 'the carpet'.",
-  "settings": {
-   "stability": 0.8,
-   "similarity": 0.9
-  }
- },
  "dr55o1": {
   "who": "dr",
   "voice": "KweYBDvFRBxyw4W6LgGm",
@@ -57,52 +28,12 @@
    "similarity": 0.9
   }
  },
- "ch55o3": {
-  "who": "ch",
-  "voice": "2OnsxUxIkaYycmpSRm1E",
-  "model": "eleven_v4",
-  "prompt": "[teasing] Side by side. If you snore, I'll know.",
-  "say": "Side by side. If you snore, I'll know.",
-  "settings": {
-   "stability": 0.8,
-   "similarity": 0.9
-  }
- },
- "zv55o3": {
-  "who": "zv",
-  "voice": "bP8FJDHmWVEgXJDitdQd",
-  "model": "eleven_v3",
-  "prompt": "[amused] I don't snore.",
-  "say": "I don't snore."
- },
- "ch55o4": {
-  "who": "ch",
-  "voice": "2OnsxUxIkaYycmpSRm1E",
-  "model": "eleven_v4",
-  "prompt": "[teasing] That's what people who snore say.",
-  "say": "That's what people who snore say.",
-  "settings": {
-   "stability": 0.8,
-   "similarity": 0.9
-  }
- },
  "ck55o2": {
   "who": "ck",
   "voice": "6x3qYeG3xkaxgXoc66dE",
   "model": "eleven_v4",
   "prompt": "[friendly] Breakfast six to ten, khrap.",
   "say": "Breakfast six to ten, khrap.",
-  "settings": {
-   "stability": 0.8,
-   "similarity": 0.9
-  }
- },
- "ch55o5": {
-  "who": "ch",
-  "voice": "2OnsxUxIkaYycmpSRm1E",
-  "model": "eleven_v4",
-  "prompt": "[amused] Oh. The carpet.",
-  "say": "Oh. The carpet.",
   "settings": {
    "stability": 0.8,
    "similarity": 0.9
@@ -288,8 +219,8 @@
   "who": "ch",
   "voice": "2OnsxUxIkaYycmpSRm1E",
   "model": "eleven_v4",
-  "prompt": "[frightened] Zav.",
-  "say": "Zav.",
+  "prompt": "[urgent] Zavier.",
+  "say": "Zavier.",
   "settings": {
    "stability": 0.8,
    "similarity": 0.9
@@ -335,8 +266,8 @@
   "who": "ch",
   "voice": "2OnsxUxIkaYycmpSRm1E",
   "model": "eleven_v4",
-  "prompt": "[worried] Zav? You okay? Your face is...",
-  "say": "Zav? You okay? Your face is...",
+  "prompt": "[worried] Zavier? You okay? Your face is...",
+  "say": "Zavier? You okay? Your face is...",
   "settings": {
    "stability": 0.8,
    "similarity": 0.9
@@ -639,8 +570,8 @@
   "who": "ch",
   "voice": "2OnsxUxIkaYycmpSRm1E",
   "model": "eleven_v4",
-  "prompt": "[frantic] Zav? Come on. Zav!",
-  "say": "Zav? Come on. Zav!",
+  "prompt": "[frantic] Zavier? Come on. Zavier!",
+  "say": "Zavier? Come on. Zavier!",
   "settings": {
    "stability": 0.8,
    "similarity": 0.9
@@ -650,8 +581,8 @@
   "who": "ch",
   "voice": "2OnsxUxIkaYycmpSRm1E",
   "model": "eleven_v4",
-  "prompt": "[pleading] Zav. Please.",
-  "say": "Zav. Please.",
+  "prompt": "[pleading] Zavier. Please.",
+  "say": "Zavier. Please.",
   "settings": {
    "stability": 0.8,
    "similarity": 0.9
@@ -755,8 +686,8 @@
   "who": "ch",
   "voice": "2OnsxUxIkaYycmpSRm1E",
   "model": "eleven_v4",
-  "prompt": "[panicked] Zav! Zav, wake up!",
-  "say": "Zav! Zav, wake up!",
+  "prompt": "[panicked] Zavier! Zavier, wake up!",
+  "say": "Zavier! Zavier, wake up!",
   "settings": {
    "stability": 0.8,
    "similarity": 0.9

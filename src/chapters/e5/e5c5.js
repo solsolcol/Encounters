@@ -119,10 +119,10 @@
     'zv55C': 2.33, 'zv55D': 1.69,
     /* Cheryl */
     'ch55o6': 1.48, 'ch55k1': 3.68, 'ch55k0': 2.24, 'ch55k2': 2.19, 'ch55k3': 1.49, 'ch55k4': 3.03, 'ch55h1': 2.75,
-    'ch55h2': 2.35, 'ch55h3': 2.2, 'ch55m1': 1.16, 'ch55m2': 2.2, 'ch55m3': 2.03, 'ch55m4': 3.51, 'ch55a1': 1.37,
+    'ch55h2': 2.35, 'ch55h3': 2.2, 'ch55m1': 0.99, 'ch55m2': 2.2, 'ch55m3': 2.03, 'ch55m4': 3.55, 'ch55a1': 1.37,
     'ch55a2': 1.43, 'ch55a9': 3.2, 'ch55a3': 4.33, 'ch55a4': 1.84, 'ch55a5': 2.63, 'ch55a6': 1.55, 'ch55a7': 2.68,
-    'ch55b1': 2.62, 'ch55b2': 2.22, 'ch55b3': 2.28, 'ch55b4': 5.29, 'ch55b5': 1.73, 'ch55b6': 6.25, 'ch55c1': 3.01,
-    'ch55c2': 2.2, 'ch55c3': 7.58, 'ch55c4': 2.62, 'ch55d1': 3.21, 'ch55d2': 2.29, 'ch55d9': 2.58, 'ch55d8': 1.56,
+    'ch55b1': 2.62, 'ch55b2': 2.46, 'ch55b3': 2.44, 'ch55b4': 5.29, 'ch55b5': 1.73, 'ch55b6': 6.25, 'ch55c1': 3.01,
+    'ch55c2': 2.55, 'ch55c3': 7.58, 'ch55c4': 2.62, 'ch55d1': 3.21, 'ch55d2': 2.29, 'ch55d9': 2.58, 'ch55d8': 1.56,
     'ch55d3': 5.39, 'ch55d4': 2.9, 'ch55d5': 2.65, 'ch55d6': 4.43,
     /* the night clerk */
     'ck55o1': 3.9, 'ck55o2': 2.1, 'ck55a1': 3.76, 'ck55a2': 1.78, 'ck55a3': 3.2, 'ck55b1': 3.76, 'ck55b2': 1.78,
@@ -156,12 +156,12 @@
     'zv55h1': ['zv', 'hers', "My room's on the other side of it."],
     'ch55h3': ['ch', 'hers', "So it is you."],
     'zv55h2': ['zv', 'hers', "I'm standing right here."],
-    'ch55m1': ['ch', 'mirror', "Zav."],
+    'ch55m1': ['ch', 'mirror', "Zavier."],
     'zv55m1': ['zv', 'mirror', "One side of the mirror was shaking. Neither of us was anywhere near it."],
     'ch55m2': ['ch', 'mirrorB', "Sorry. Sorry."],
     'ch55m3': ['ch', 'mirrorB', "Ah! My wrist..."],
     'zv55m2': ['zv', 'mirrorB', "Standing there, I felt that familiar sensation. By now I recognised it. I knew something was about to happen."],
-    'ch55m4': ['ch', 'mirrorB', "Zav? You okay? Your face is..."],
+    'ch55m4': ['ch', 'mirrorB', "Zavier? You okay? Your face is..."],
     'zv55l1': ['zv', 'link', "The connection came through strongly. I could see, I could hear, I knew exactly where I was. But I couldn't control my body, or the words coming out of my mouth."],
     'zv55l2': ['zv', 'link', "It wasn't simply chanting. It felt like an exchange."],
     'zv55l3': ['zv', 'link', "Don't move. Let it talk."],
@@ -197,8 +197,8 @@
     'ch55a7': ['ch', 'endA', "Me too. Still seven?"],
     'zv55a6': ['zv', 'endA', "Seven."],
     'ch55b1': ['ch', 'endB', "Yes. Okay. Yes."],
-    'ch55b2': ['ch', 'endB', "Zav? Come on. Zav!"],
-    'ch55b3': ['ch', 'endB', "Zav. Please."],
+    'ch55b2': ['ch', 'endB', "Zavier? Come on. Zavier!"],
+    'ch55b3': ['ch', 'endB', "Zavier. Please."],
     'ch55b4': ['ch', 'endB', "You were talking. To the mirror. What was that? What language was that?"],
     'zv55b1': ['zv', 'endB', "I don't know."],
     'ch55b5': ['ch', 'endB', "Does that happen a lot?"],
@@ -209,7 +209,7 @@
     'ch55b6': ['ch', 'endB', "No, I'm okay. Just a weird hotel. Yeah. I'll tell you when I'm back."],
     'ch55c1': ['ch', 'endC', "Shake you how? Like, hard?"],
     'zv55c1': ['zv', 'endC', "If it goes wrong. You'll know."],
-    'ch55c2': ['ch', 'endC', "Zav! Zav, wake up!"],
+    'ch55c2': ['ch', 'endC', "Zavier! Zavier, wake up!"],
     'ch55c3': ['ch', 'endC', "You said to shake you. Your eyes were... I'm sorry. Did I do it wrong? I'm sorry."],
     'zv55c2': ['zv', 'endC', "You did what I asked."],
     'ch55c4': ['ch', 'endC', "Can I sit in your room for a while?"],
@@ -4480,7 +4480,26 @@
       wallD(wPaint0, bd + 0.05, 0.1, 0, be + 0.1, [{ e0: 0.55, e1: 1.25, y0: 0, y1: 2.05 }], { sides: 3, ends: 2 });
       sol(0, 0, be + 0.1, bd + 0.1);
       R.bathDoor = [X(0.9), 1.0, Z(bd + 0.1)];
-      pool(X(0.9), 0.006, Z(bd + 0.5), 0.9, 1.2, 0xfff0d8, 0.18, { parent: G, look: R.look + 'Bath' });
+      /* (R25 of the finale: "What is this supposed to be? Why is it empty": the doorway stood open with no door, no frame and
+         nothing behind it, the room's carpet running into an empty box. A hotel bathroom's door, SHUT at night with its light
+         on: the leaf of the room doors' own wood in the opening, its two panels standing proud on the entry face, a frame
+         round it, a brass lever at its latch side, and the light behind it showing in the gap under it and in a thin spill
+         on the floor before it (the room's lights keep their names: `<look>Bath`). The bathroom is never walked into (its
+         solid) and nothing looks into it */
+      { const dF = bd + 0.1, e0 = 0.553, e1 = 1.247, we = e1 - e0, ec = (e0 + e1) / 2, y0 = 0.012, y1 = 2.04, h = y1 - y0, yc = (y0 + y1) / 2, fw = 0.07;
+        rb(mDoorWood, ec, yc, dF - 0.01, we, h, 0.04, 0.004);
+        for (const [pc, ph] of [[1.52, 0.86], [0.56, 0.82]]) {
+          const pz = dF + 0.014, pw = we - 0.18;
+          rb(mDoorWood, ec, pc + ph / 2, pz, pw, 0.03, 0.008, 0.002); rb(mDoorWood, ec, pc - ph / 2, pz, pw, 0.03, 0.008, 0.002);
+          rb(mDoorWood, ec - pw / 2 + 0.015, pc, pz, 0.03, ph, 0.008, 0.002); rb(mDoorWood, ec + pw / 2 - 0.015, pc, pz, 0.03, ph, 0.008, 0.002); }
+        rb(mDoorWood, e0 - fw / 2, (y1 + 0.06) / 2, dF + 0.009, fw, y1 + 0.06, 0.018, 0.003);
+        rb(mDoorWood, e1 + fw / 2, (y1 + 0.06) / 2, dF + 0.009, fw, y1 + 0.06, 0.018, 0.003);
+        rb(mDoorWood, ec, y1 + 0.06 - fw / 2 + 0.01, dF + 0.009, we + 2 * fw, fw, 0.018, 0.003);
+        rb(mBrass, e1 - 0.075, 1.0, dF + 0.016, 0.054, 0.054, 0.012, 0.01);
+        rb(mBrass, e1 - 0.075, 1.0, dF + 0.03, 0.016, 0.016, 0.03, 0.004);
+        rb(mBrass, e1 - 0.13, 1.0, dF + 0.046, 0.13, 0.02, 0.02, 0.008);
+        pool(X(ec), y0 / 2, Z(dF + 0.012), we - 0.02, y0 + 0.004, 0xffd8a0, 0.55, { parent: G, rx: 0, ry: dir > 0 ? 0 : Math.PI, look: R.look + 'Bath' });
+        pool(X(ec), 0.006, Z(dF + 0.2), we + 0.1, 0.34, 0xfff0d8, 0.12, { parent: G, look: R.look + 'Bath' }); }
       /* THE BED: its padded headboard on the shared wall, a double, made up in white, a dark red runner across its foot */
       const bedE = 3.6, bedW = 1.62, bedL = 2.05;
       flush(G); const bedG = new THREE.Group(); bedG.name = name + "'s bed drawn in code (a stand-in)"; G.add(bedG); R.bedG = bedG;
@@ -7777,6 +7796,10 @@
       P.hidden = false;
       put(P, st.x, st.z, st.ry, st.y != null ? st.y : 0);
       if (P.ready) P.group.visible = true;
+      /* (R26 of the finale: "Why is she loop walking on the same spot". A film poses its people (pose() sets P.cur), and the
+         film that walks her into her room left her walking take as hers; play went on playing it where she stood. A person
+         stood at a station of play stands: at rest, eased in; a take the play then gives her (the door's Tremble) wins) */
+      rest(P, 0.4);
     }
     function worldPhase(p, place = true) {
       const st = STATION[p] || STATION.room; worldAt = p;

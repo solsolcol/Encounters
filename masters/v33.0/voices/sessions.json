@@ -135,8 +135,15 @@
    "ICm95Hnv1AXaiVYznUko"
   ],
   "ch55m1": [
-   "gv5pCprYirxuWFVRGePW",
-   "FZcOo6DZaDXa5tvmlNg3"
+   "4amfrmCSKuawwptU5vZe",
+   "doFcjdXXCVBtGe6F0APl",
+   "g9RKyAYMwCLvKJ9uVkuV",
+   "hesgTdWU5glZQgMKeBXi",
+   "lllfrSoTu3Vl7HhJkn9H",
+   "utCXPRHMZV8WjdKMfUG6",
+   "6M37Gcbg8drkLmTMUihU",
+   "wjDt58UivsJxRNMulXzv",
+   "m6rKSM7mcYUkY3fcu4yf"
   ],
   "ch55m2": [
    "BjqZmDNWowxzOFvdZi3l",
@@ -147,8 +154,9 @@
    "pK4pswidTxdtgr9MNY74"
   ],
   "ch55m4": [
-   "0x3xuNi1EQWhqp38Qico",
-   "UYdVmz6BBBuaqErOJZ6r"
+   "rkB8qAeVieZOf42C3ZLs",
+   "OkKii9pHUxBxuOEF71Ov",
+   "6JgwuLQyPgkr5CSksYG0"
   ],
   "ck55a1": [
    "mKIBKfeyRBOOHFtz3aaR",
@@ -265,12 +273,14 @@
    "0Zi6qQtc4pruQwgLozgm"
   ],
   "ch55b2": [
-   "s8dFuxDEQnh3ZznMA4l1",
-   "owzvsGaU3x7JZUDH9o16"
+   "JFJPSaAj05Qiv54Z7oHL",
+   "GxEdAFqfX8FVVVDP0Ahf",
+   "J9h6nmEJDVwvdGdFF9v3"
   ],
   "ch55b3": [
-   "X8UM25D2BRkcyqUbLyLz",
-   "M91o0jZzb7sZSOEk5u6A"
+   "CGRBcuCoFjmozoGKyCRY",
+   "1uKBfqCJULiuScc5qUFb",
+   "lto8sOnRGCiPzPJ2LYy5"
   ],
   "ch55b4": [
    "wdKlxjbtz6YrOlRGqDBz",
@@ -289,8 +299,9 @@
    "99qCK6W9q0XCcGCobxdK"
   ],
   "ch55c2": [
-   "gukjLJwpRsXQOOvpwGtz",
-   "ELdFzHvWR33rqczmBl12"
+   "gInN9GkESxobWkV3Zy48",
+   "8yp5hhf7Wx9as9Mqxyqi",
+   "ax4PawTvDzhN9YH6qHZP"
   ],
   "ch55c3": [
    "JeTvJiYQXj8fi0XmxyXq",
@@ -425,6 +436,26 @@
   "zv55v12": [
    "kAQA3ZBiQQk3OrR1svYV",
    "BTej2hj8rxpLMOi5wrLA"
+  ],
+  "ch55m1.zav": [
+   "gv5pCprYirxuWFVRGePW",
+   "FZcOo6DZaDXa5tvmlNg3"
+  ],
+  "ch55m4.zav": [
+   "0x3xuNi1EQWhqp38Qico",
+   "UYdVmz6BBBuaqErOJZ6r"
+  ],
+  "ch55b2.zav": [
+   "s8dFuxDEQnh3ZznMA4l1",
+   "owzvsGaU3x7JZUDH9o16"
+  ],
+  "ch55b3.zav": [
+   "X8UM25D2BRkcyqUbLyLz",
+   "M91o0jZzb7sZSOEk5u6A"
+  ],
+  "ch55c2.zav": [
+   "gukjLJwpRsXQOOvpwGtz",
+   "ELdFzHvWR33rqczmBl12"
   ]
  },
  "same": {
@@ -436,6 +467,11 @@
   "ck55b2": "the same man, the same words, the same desk in ending B: ending A's pick is used (no second take bought)",
   "zv55m1": "takes a and b both ended on signal (their last word at the file's end: the fade would take it): said again unchanged, takes c and d",
   "zv55b3": "takes a and b both still voiced at the file's end (a held sound at -16 to -22 dB, its crossing rate a voice's, cut by the file): said again unchanged, takes c and d",
-  "zv55C": "takes a and b both end inside their last word ('to': its t at 1.81 s, its vowel to the file's end); a trim at 1.80 took the word (heard after it: 'like I told her.'): said again unchanged, takes c and d"
+  "zv55C": "takes a and b both end inside their last word ('to': its t at 1.81 s, its vowel to the file's end); a trim at 1.80 took the word (heard after it: 'like I told her.'): said again unchanged, takes c and d",
+  "ch55m1": "(R27 of the finale, 20 Dec 2026: \"She should not call zavier as zav, it should be zavier\") said again with \"Zavier\": three takes on her own node, voice and settings; the \"Zav\" takes kept as ch55m1.zav (raw/ch55m1_zav_*.mp3); its three first takes heard unprompted as \"Savior\" (her frightened Z unvoiced): d to f said again \"[scared] Zavier.\", g to i \"[urgent] Zavier.\"",
+  "ch55m4": "(R27 of the finale, 20 Dec 2026: \"She should not call zavier as zav, it should be zavier\") said again with \"Zavier\": three takes on her own node, voice and settings; the \"Zav\" takes kept as ch55m4.zav (raw/ch55m4_zav_*.mp3)",
+  "ch55b2": "(R27 of the finale, 20 Dec 2026: \"She should not call zavier as zav, it should be zavier\") said again with \"Zavier\": three takes on her own node, voice and settings; the \"Zav\" takes kept as ch55b2.zav (raw/ch55b2_zav_*.mp3)",
+  "ch55b3": "(R27 of the finale, 20 Dec 2026: \"She should not call zavier as zav, it should be zavier\") said again with \"Zavier\": three takes on her own node, voice and settings; the \"Zav\" takes kept as ch55b3.zav (raw/ch55b3_zav_*.mp3)",
+  "ch55c2": "(R27 of the finale, 20 Dec 2026: \"She should not call zavier as zav, it should be zavier\") said again with \"Zavier\": three takes on her own node, voice and settings; the \"Zav\" takes kept as ch55c2.zav (raw/ch55c2_zav_*.mp3)"
  }
 }

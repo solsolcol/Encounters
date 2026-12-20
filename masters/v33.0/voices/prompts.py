@@ -19,15 +19,16 @@ CAST = {'zv': ('bP8FJDHmWVEgXJDitdQd', 'eleven_v3', None), 'ch': ('2OnsxUxIkaYyc
         'ck': ('6x3qYeG3xkaxgXoc66dE', 'eleven_v4', (0.8, 0.9)), 'dr': ('KweYBDvFRBxyw4W6LgGm', 'eleven_v4', (0.8, 0.9))}
 TAG = {
  # the opening (the taxi, the desk, the corridor, their doors)
- 'zv55o1': 'calm', 'ch55o1': 'amused', 'zv55o2': 'curious', 'ch55o2': 'amused', 'dr55o1': 'tired', 'ck55o1': 'polite',
- 'ch55o3': 'teasing', 'zv55o3': 'amused', 'ch55o4': 'teasing', 'ck55o2': 'friendly', 'ch55o5': 'amused', 'ch55o6': 'cheerful',
+ # (R14 of the finale took seven lines out: ch55o1 to ch55o5, zv55o2, zv55o3, the carpet talk and the snoring banter)
+ 'zv55o1': 'calm', 'dr55o1': 'tired', 'ck55o1': 'polite',
+ 'ck55o2': 'friendly', 'ch55o6': 'cheerful',
  'zv55o4': 'warm', 'zv55o5': 'calm',
  # his room, the knock, her room, the mirror
  'zv55r1': 'calm', 'zv55r2': 'uneasy', 'zv55r3': 'nervous',
  'ch55k1': 'nervous', 'ch55k0': 'frightened', 'zv55k1': 'puzzled', 'ch55k2': 'uneasy', 'zv55k2': 'serious', 'ch55k3': 'scared',
  'zv55k3': 'reassuring', 'ch55k4': 'relieved', 'zv55k4': 'uneasy',
  'ch55h1': 'nervous', 'ch55h2': 'uneasy', 'zv55h1': 'thoughtful', 'ch55h3': 'nervous', 'zv55h2': 'reassuring',
- 'ch55m1': 'frightened', 'zv55m1': 'uneasy', 'ch55m2': 'flustered', 'ch55m3': 'pained', 'zv55m2': 'solemn', 'ch55m4': 'worried',
+ 'ch55m1': 'urgent', 'zv55m1': 'uneasy', 'ch55m2': 'flustered', 'ch55m3': 'pained', 'zv55m2': 'solemn', 'ch55m4': 'worried',
  # the exchange's lines and the quiet (every ending)
  'zv55l1': 'awed', 'zv55l2': 'reflective', 'zv55l3': 'calm', 'zv55q1': 'reflective', 'zv55q2': 'firm',
  # THE THEVADA'S VOICE through his mouth (the plan's 4.5 and 14): steady and measured in every answer; calm, close, to the shape

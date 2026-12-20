@@ -226,8 +226,8 @@
    "who": "ch",
    "at": "mirror",
    "where": "the mirror: she takes hold of his sleeve (the plan's draft)",
-   "text": "Zav.",
-   "secs": 1.16
+   "text": "Zavier.",
+   "secs": 0.99
   },
   {
    "key": "zv55m1",
@@ -268,8 +268,8 @@
    "who": "ch",
    "at": "mirrorB",
    "where": "the mirror: the last line before the question (the plan's draft)",
-   "text": "Zav? You okay? Your face is...",
-   "secs": 3.51
+   "text": "Zavier? You okay? Your face is...",
+   "secs": 3.55
   },
   {
    "key": "zv55l1",
@@ -571,16 +571,16 @@
    "who": "ch",
    "at": "endB",
    "where": "ending B: in the corridor, pulling at his arm (the plan's draft)",
-   "text": "Zav? Come on. Zav!",
-   "secs": 2.22
+   "text": "Zavier? Come on. Zavier!",
+   "secs": 2.46
   },
   {
    "key": "ch55b3",
    "who": "ch",
    "at": "endB",
    "where": "ending B: at the second answer, behind him, pulling his arm once (the plan's 9.5) (mine: not written in the plan, made for a beat it describes)",
-   "text": "Zav. Please.",
-   "secs": 2.28
+   "text": "Zavier. Please.",
+   "secs": 2.44
   },
   {
    "key": "ch55b4",
@@ -671,8 +671,8 @@
    "who": "ch",
    "at": "endC",
    "where": "ending C: at the fifth answer, shaking him (the plan's draft)",
-   "text": "Zav! Zav, wake up!",
-   "secs": 2.2
+   "text": "Zavier! Zavier, wake up!",
+   "secs": 2.55
   },
   {
    "key": "ch55c3",

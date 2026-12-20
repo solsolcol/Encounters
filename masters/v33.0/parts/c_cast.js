@@ -74,6 +74,10 @@
       P.hidden = false;
       put(P, st.x, st.z, st.ry, st.y != null ? st.y : 0);
       if (P.ready) P.group.visible = true;
+      /* (R26 of the finale: "Why is she loop walking on the same spot". A film poses its people (pose() sets P.cur), and the
+         film that walks her into her room left her walking take as hers; play went on playing it where she stood. A person
+         stood at a station of play stands: at rest, eased in; a take the play then gives her (the door's Tremble) wins) */
+      rest(P, 0.4);
     }
     function worldPhase(p, place = true) {
       const st = STATION[p] || STATION.room; worldAt = p;

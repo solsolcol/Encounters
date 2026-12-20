@@ -1374,7 +1374,26 @@
       wallD(wPaint0, bd + 0.05, 0.1, 0, be + 0.1, [{ e0: 0.55, e1: 1.25, y0: 0, y1: 2.05 }], { sides: 3, ends: 2 });
       sol(0, 0, be + 0.1, bd + 0.1);
       R.bathDoor = [X(0.9), 1.0, Z(bd + 0.1)];
-      pool(X(0.9), 0.006, Z(bd + 0.5), 0.9, 1.2, 0xfff0d8, 0.18, { parent: G, look: R.look + 'Bath' });
+      /* (R25 of the finale: "What is this supposed to be? Why is it empty": the doorway stood open with no door, no frame and
+         nothing behind it, the room's carpet running into an empty box. A hotel bathroom's door, SHUT at night with its light
+         on: the leaf of the room doors' own wood in the opening, its two panels standing proud on the entry face, a frame
+         round it, a brass lever at its latch side, and the light behind it showing in the gap under it and in a thin spill
+         on the floor before it (the room's lights keep their names: `<look>Bath`). The bathroom is never walked into (its
+         solid) and nothing looks into it */
+      { const dF = bd + 0.1, e0 = 0.553, e1 = 1.247, we = e1 - e0, ec = (e0 + e1) / 2, y0 = 0.012, y1 = 2.04, h = y1 - y0, yc = (y0 + y1) / 2, fw = 0.07;
+        rb(mDoorWood, ec, yc, dF - 0.01, we, h, 0.04, 0.004);
+        for (const [pc, ph] of [[1.52, 0.86], [0.56, 0.82]]) {
+          const pz = dF + 0.014, pw = we - 0.18;
+          rb(mDoorWood, ec, pc + ph / 2, pz, pw, 0.03, 0.008, 0.002); rb(mDoorWood, ec, pc - ph / 2, pz, pw, 0.03, 0.008, 0.002);
+          rb(mDoorWood, ec - pw / 2 + 0.015, pc, pz, 0.03, ph, 0.008, 0.002); rb(mDoorWood, ec + pw / 2 - 0.015, pc, pz, 0.03, ph, 0.008, 0.002); }
+        rb(mDoorWood, e0 - fw / 2, (y1 + 0.06) / 2, dF + 0.009, fw, y1 + 0.06, 0.018, 0.003);
+        rb(mDoorWood, e1 + fw / 2, (y1 + 0.06) / 2, dF + 0.009, fw, y1 + 0.06, 0.018, 0.003);
+        rb(mDoorWood, ec, y1 + 0.06 - fw / 2 + 0.01, dF + 0.009, we + 2 * fw, fw, 0.018, 0.003);
+        rb(mBrass, e1 - 0.075, 1.0, dF + 0.016, 0.054, 0.054, 0.012, 0.01);
+        rb(mBrass, e1 - 0.075, 1.0, dF + 0.03, 0.016, 0.016, 0.03, 0.004);
+        rb(mBrass, e1 - 0.13, 1.0, dF + 0.046, 0.13, 0.02, 0.02, 0.008);
+        pool(X(ec), y0 / 2, Z(dF + 0.012), we - 0.02, y0 + 0.004, 0xffd8a0, 0.55, { parent: G, rx: 0, ry: dir > 0 ? 0 : Math.PI, look: R.look + 'Bath' });
+        pool(X(ec), 0.006, Z(dF + 0.2), we + 0.1, 0.34, 0xfff0d8, 0.12, { parent: G, look: R.look + 'Bath' }); }
       /* THE BED: its padded headboard on the shared wall, a double, made up in white, a dark red runner across its foot */
       const bedE = 3.6, bedW = 1.62, bedL = 2.05;
       flush(G); const bedG = new THREE.Group(); bedG.name = name + "'s bed drawn in code (a stand-in)"; G.add(bedG); R.bedG = bedG;
