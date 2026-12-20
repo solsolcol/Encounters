@@ -2129,9 +2129,12 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
 
 ### Docs every session uses
 
-- **THE SHEET IS v182, PUBLISHED 20 Dec 2026** (`masters/v33.0/masterz-text-v182.xlsx`: v181 less the finale's seven voice lines
-  his R14 took out (the carpet talk and the snoring banter) and the clerk's line without "side by side"; 17,363 cells read back,
-  0 mismatched). The link to give Chad: https://docs.google.com/spreadsheets/d/1zRCW82cM_Dg8UVvBkxH9qq1ZvFhUxGV1vwXxd-W8Ojg/edit
+- **THE SHEET IS v183, PUBLISHED 20 Dec 2026** (`masters/v33.0/masterz-text-v183.xlsx`: v182 with build 125's words: her five
+  lines saying "Zavier" (R27), ANSWER IT's (R28, R29: UI TEXT 3 added; EPISODE 5 4 added, 7 gone, 2 changed); 17,363 cells
+  read back, 0 mismatched). The link to give Chad: https://docs.google.com/spreadsheets/d/197tPSyJH-77IJJ2Lr77bjuNlUe7g3CLNH6QH7qx7rVE/edit
+  v182 before it (`masters/v33.0/masterz-text-v182.xlsx`: v181 less the finale's seven voice lines his R14 took out (the carpet
+  talk and the snoring banter) and the clerk's line without "side by side"; 17,363 cells read back, 0 mismatched):
+  https://docs.google.com/spreadsheets/d/1zRCW82cM_Dg8UVvBkxH9qq1ZvFhUxGV1vwXxd-W8Ojg/edit
   v181 before it (`masters/v33.0/masterz-text-v181.xlsx`: v180 with the finale's words: UI TEXT
   3 rows added (`event.pick`, `moth.said`, `ep5.after`), EPISODE 5 78 rows and VOICE LINES 105 rows added, nothing changed
   or gone; 17,405 cells read back, 0 mismatched): https://docs.google.com/spreadsheets/d/1y3YIisExTKkjVahtVzVnmu1HPA_Jsq8QUNckQfNiL8o/edit
