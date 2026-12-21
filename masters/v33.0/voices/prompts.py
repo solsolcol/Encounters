@@ -51,6 +51,14 @@ TAG = {
  'zv55A': 'calm', 'zv55B': 'regretful', 'zv55C': 'regretful', 'zv55D': 'ashamed',
  # (R33, the AAA pass: F2, her first message in his room and his reply; F4, his last thought at the season's dawn)
  'ch55t1': 'cheerful', 'zv55t1': 'warm', 'zv55e1': 'reflective', 'zv55e2': 'reflective',
+ # (R55 to R57, 21 Dec 2026: "There is no need to fabricate those fake background story details." / "Focus on whats really
+ # happening in that chapter" / "And build it all out with maximum effort to reach a truly cinematic quality": the people
+ # talk more, about the night itself)
+ 'ch55o7': 'tired', 'zv55o7': 'calm', 'ch55o8': 'curious', 'zv55o8': 'calm', 'ch55o9': 'relieved', 'ch55o10': 'tired', 'zv55o9': 'warm',
+ 'zv55r4': 'uneasy', 'zv55k5': 'uneasy', 'ch55k6': 'pleading', 'ch55h4': 'embarrassed',
+ 'ch55m7': 'nervous', 'zv55m5': 'serious', 'ch55m5': 'frightened', 'zv55m3': 'urgent', 'ch55m6': 'shaken', 'zv55m4': 'concerned',
+ 'ch55a10': 'shaken', 'zv55a7': 'tired', 'ch55a11': 'surprised', 'zv55a8': 'firm',
+ 'ch55b7': 'unsettled', 'zv55b4': 'tired', 'ch55c5': 'thoughtful', 'zv55c4': 'reflective', 'ch55d10': 'hurt',
 }
 
 

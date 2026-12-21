@@ -34,6 +34,34 @@
    "secs": 3.69
   },
   {
+   "key": "ch55o7",
+   "who": "ch",
+   "at": "open",
+   "where": "the opening: in the taxi, looking out at the traffic (R55 to R57: what happens that night, no history made up)",
+   "text": "Almost midnight, still so many cars."
+  },
+  {
+   "key": "zv55o7",
+   "who": "zv",
+   "at": "open",
+   "where": "the opening: in the taxi, to her (R55 to R57: what happens that night, no history made up)",
+   "text": "Always like this."
+  },
+  {
+   "key": "ch55o8",
+   "who": "ch",
+   "at": "open",
+   "where": "the opening: in the taxi (R55 to R57: what happens that night, no history made up)",
+   "text": "Is the hotel far?"
+  },
+  {
+   "key": "zv55o8",
+   "who": "zv",
+   "at": "open",
+   "where": "the opening: in the taxi, the railway coming up ahead (R55 to R57: what happens that night, no history made up)",
+   "text": "Just by the train line. Nearly there."
+  },
+  {
    "key": "dr55o1",
    "who": "dr",
    "at": "open",
@@ -58,6 +86,13 @@
    "secs": 2.1
   },
   {
+   "key": "ch55o9",
+   "who": "ch",
+   "at": "open",
+   "where": "the opening: out of the lift on the ninth floor, the corridor silent (R55 to R57: what happens that night, no history made up)",
+   "text": "So quiet up here."
+  },
+  {
    "key": "ch55o6",
    "who": "ch",
    "at": "open",
@@ -72,6 +107,20 @@
    "where": "the opening: at their two doors (the plan's draft)",
    "text": "Seven.",
    "secs": 1.05
+  },
+  {
+   "key": "ch55o10",
+   "who": "ch",
+   "at": "open",
+   "where": "the opening: at her door, her card in the lock (R55 to R57: what happens that night, no history made up)",
+   "text": "Okay. Night."
+  },
+  {
+   "key": "zv55o9",
+   "who": "zv",
+   "at": "open",
+   "where": "the opening: at his door (R55 to R57: what happens that night, no history made up)",
+   "text": "Night."
   },
   {
    "key": "zv55o5",
@@ -106,6 +155,14 @@
    "text": "Everything seemed normal.",
    "thought": true,
    "secs": 1.69
+  },
+  {
+   "key": "zv55r4",
+   "who": "zv",
+   "at": "room",
+   "where": "his room: after the first blows in the wall, his voice (R55 to R57: what happens that night, no history made up)",
+   "text": "At first I thought it was Cheryl, next door. Then it came again.",
+   "thought": true
   },
   {
    "key": "zv55r2",
@@ -149,6 +206,13 @@
    "secs": 2.17
   },
   {
+   "key": "zv55k5",
+   "who": "zv",
+   "at": "knock",
+   "where": "the knock: at his door, the blows in his own wall still in his ears (R55 to R57: what happens that night, no history made up)",
+   "text": "I heard it too. On my side."
+  },
+  {
    "key": "ch55k2",
    "who": "ch",
    "at": "knock",
@@ -189,6 +253,13 @@
    "secs": 3.03
   },
   {
+   "key": "ch55k6",
+   "who": "ch",
+   "at": "knockB",
+   "where": "the knock: at her open door, after his answer (R55 to R57: what happens that night, no history made up)",
+   "text": "Come and listen. Please."
+  },
+  {
    "key": "zv55k4",
    "who": "zv",
    "at": "knockB",
@@ -204,6 +275,13 @@
    "where": "her room: as he looks round (the plan's draft)",
    "text": "I thought it was you, honestly.",
    "secs": 2.75
+  },
+  {
+   "key": "ch55h4",
+   "who": "ch",
+   "at": "hers",
+   "where": "her room: after \"I thought it was you, honestly.\" (R55 to R57: what happens that night, no history made up)",
+   "text": "I even knocked back. Like an idiot."
   },
   {
    "key": "ch55h2",
@@ -238,6 +316,20 @@
    "secs": 1.93
   },
   {
+   "key": "ch55m7",
+   "who": "ch",
+   "at": "mirror",
+   "where": "the mirror: as it begins, the two of them standing in her room (R55 to R57: what happens that night, no history made up)",
+   "text": "Okay. So what do we do? Call the front desk?"
+  },
+  {
+   "key": "zv55m5",
+   "who": "zv",
+   "at": "mirror",
+   "where": "the mirror: as it begins, to her, his eyes on the wall (R55 to R57: what happens that night, no history made up)",
+   "text": "Wait. Listen."
+  },
+  {
    "key": "ch55m1",
    "who": "ch",
    "at": "mirror",
@@ -255,6 +347,20 @@
    "secs": 4.69
   },
   {
+   "key": "ch55m5",
+   "who": "ch",
+   "at": "mirror",
+   "where": "the mirror: backing away from it (R55 to R57: what happens that night, no history made up)",
+   "text": "It's moving. Zavier, it's moving."
+  },
+  {
+   "key": "zv55m3",
+   "who": "zv",
+   "at": "mirror",
+   "where": "the mirror: to her as she backs away (R55 to R57: what happens that night, no history made up)",
+   "text": "Stay back from it."
+  },
+  {
    "key": "ch55m2",
    "who": "ch",
    "at": "mirrorB",
@@ -263,12 +369,26 @@
    "secs": 2.2
   },
   {
+   "key": "ch55m6",
+   "who": "ch",
+   "at": "mirrorB",
+   "where": "the mirror: caught, against his shoulder (R55 to R57: what happens that night, no history made up)",
+   "text": "My legs just went."
+  },
+  {
    "key": "ch55m3",
    "who": "ch",
    "at": "mirrorB",
    "where": "the mirror: her fall on the carpet (the quick moment missed): her wrist (mine: not written in the plan, made for a beat it describes)",
    "text": "Ah! My wrist...",
    "secs": 2.03
+  },
+  {
+   "key": "zv55m4",
+   "who": "zv",
+   "at": "mirrorB",
+   "where": "the mirror: not caught, she on the carpet holding her wrist (R55 to R57: what happens that night, no history made up)",
+   "text": "Don't move it."
   },
   {
    "key": "zv55m2",
@@ -503,12 +623,40 @@
    "secs": 1.84
   },
   {
+   "key": "ch55a10",
+   "who": "ch",
+   "at": "endA",
+   "where": "ending A: in the corridor, after \"You don't know.\" (R55 to R57: what happens that night, no history made up)",
+   "text": "It didn't sound like you."
+  },
+  {
+   "key": "zv55a7",
+   "who": "zv",
+   "at": "endA",
+   "where": "ending A: in the corridor (R55 to R57: what happens that night, no history made up)",
+   "text": "I know."
+  },
+  {
    "key": "zv55a4",
    "who": "zv",
    "at": "endA",
    "where": "ending A (the plan's draft)",
    "text": "We need to change rooms. Both of them.",
    "secs": 3.45
+  },
+  {
+   "key": "ch55a11",
+   "who": "ch",
+   "at": "endA",
+   "where": "ending A: in the corridor, after \"We need to change rooms.\" (R55 to R57: what happens that night, no history made up)",
+   "text": "Now? It's one in the morning."
+  },
+  {
+   "key": "zv55a8",
+   "who": "zv",
+   "at": "endA",
+   "where": "ending A: in the corridor (R55 to R57: what happens that night, no history made up)",
+   "text": "Now."
   },
   {
    "key": "ck55a1",
@@ -632,6 +780,20 @@
    "secs": 1.05
   },
   {
+   "key": "ch55b7",
+   "who": "ch",
+   "at": "endB",
+   "where": "ending B: in the lift down, a step behind him (R55 to R57: what happens that night, no history made up)",
+   "text": "Your eyes were open the whole time."
+  },
+  {
+   "key": "zv55b4",
+   "who": "zv",
+   "at": "endB",
+   "where": "ending B: in the lift down (the case file: \"I could see, I could hear\") (R55 to R57: what happens that night, no history made up)",
+   "text": "I could hear you. I just couldn't answer."
+  },
+  {
    "key": "ck55b1",
    "who": "ck",
    "at": "endB",
@@ -715,6 +877,20 @@
    "secs": 3.37
   },
   {
+   "key": "ch55c5",
+   "who": "ch",
+   "at": "endC",
+   "where": "ending C: in the lobby, sitting up (R55 to R57: what happens that night, no history made up)",
+   "text": "It sounded like two people. Taking turns."
+  },
+  {
+   "key": "zv55c4",
+   "who": "zv",
+   "at": "endC",
+   "where": "ending C: in the lobby (the case file: \"It felt like an exchange\") (R55 to R57: what happens that night, no history made up)",
+   "text": "It felt like that to me too."
+  },
+  {
    "key": "zv55c3",
    "who": "zv",
    "at": "endC",
@@ -786,6 +962,13 @@
    "where": "ending D: he has nothing true enough to say (the plan's draft)",
    "text": "I'm sorry.",
    "secs": 0.89
+  },
+  {
+   "key": "ch55d10",
+   "who": "ch",
+   "at": "endD",
+   "where": "ending D: by the lift, after \"I'm sorry.\" (R55 to R57: what happens that night, no history made up)",
+   "text": "You left me alone in there with it."
   },
   {
    "key": "ch55d5",
