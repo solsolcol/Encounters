@@ -5025,7 +5025,9 @@ K.tagGoneWithChapter = await p.evaluate(() => {
       const B = await hold({ kind: 'hold', ring: true, secs: 1.0, grace: 5, drift: 14, motion: { limit: 45 } }, async () => {
         ts = Date.now() / 1000; await touch('touchStart', [[195, 520, 4]], ts); await pp.waitForTimeout(300);
         await touch('touchMove', [[235, 520, 4]], ts + 0.3); await watchPhone(); await pp.waitForTimeout(2500); await watchPhone(); await touch('touchEnd', [], ts + 30); });
-      K.motionStill = B.done && !!B.r && B.r.ok === true && B.m.on === true && B.m.live === true && B.phone === true;
+      /* (21 Dec 2026, build 132's run alone: `live` read AFTER the hold is a race on this box, a drawn frame here can stand
+         longer than the sensor's 0.4 s window; the ring's own phone class, read DURING the hold, says the phone judged it) */
+      K.motionStill = B.done && !!B.r && B.r.ok === true && B.m.on === true && B.phone === true;
       const C = await hold({ kind: 'hold', ring: true, secs: 3.0, grace: 5, drift: 14, motion: { limit: 45 } }, async () => {
         ts = Date.now() / 1000; await touch('touchStart', [[195, 520, 5]], ts); await pp.waitForTimeout(600); await feed(150); await pp.waitForTimeout(2500); await touch('touchEnd', [], ts + 30); });
       K.motionFlinch = C.done && !!C.r && C.r.ok === false;

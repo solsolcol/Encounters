@@ -9344,7 +9344,7 @@
     function herEyes(t, lines, base = 0, baseReach = 0.8) {
       const P = cast.cheryl; if (!P || !P.ready || P.hidden || !P.group.visible || !P.head) return;
       let k = 0, at = 'lens';
-      for (const L of lines) { const st = L[1]; if (!Number.isFinite(st)) continue; const len = SECS[L[0]] || 2.5;
+      for (const L of lines) { const st = L[1]; if (!Number.isFinite(st)) continue; const len = L[3] != null ? L[3] : (SECS[L[0]] || 2.5);
         const w = smo(c01((t - st + 0.35) / 0.45)) * (1 - smo(c01((t - st - len - 0.1) / 0.6)));
         if (w > k) { k = w; at = L[2] ? L[2]() : 'lens'; } }
       const reach = base > 1e-3 ? Math.max(0.8, baseReach) : 0.8;
@@ -9967,6 +9967,8 @@
        THE EXCHANGE'S SHOT: the whole glass in its frame and the dressing table's top under it held on every screen (its
        points named; the lens widens for a narrow one: f1Hold), seen from the side so it never shows where he stands; the
        camera's only motion his breath (the plan's 13). His walks at a walker's pace with a walker's bob (walkProf, walkBob) */
+    /* (R33's F3) her line to him at the desk, by ending */
+    const DESK_LINE = { A: 'ch55a5', C: 'ch55c4' };
     function endPic(k, T, L) {
       const MA = R6.mirror.at, R12 = WORLD.ROOMS.r1203, LX = LOB.x, LZ = LOB.z, P = !!(L && L.has && L.has('P'));
       const dz6 = FL9.z + doorZ(B916), dz4 = FL9.z + doorZ(B914), ASK = ASKEYE(), HB = HER_BACK, ryHB = HER_ASK.ry;
@@ -9979,7 +9981,7 @@
       const OUT = [[HB.x, HB.z], [R6.X(4.75), R6.Z(2.75)], [R6.X(1.4), R6.Z(3.15)], [R6.X(0.4), dz6], [R6.X(-0.75), dz6]];
       const HOUT = [[ASK[0], ASK[2]], [R6.X(4.7), R6.Z(2.6)], [R6.X(1.4), R6.Z(3.15)], [R6.X(0.35), dz6], [FL9.x + 0.35, dz6]];
       const DOORPT = [R6.X(0.0), 1.35, dz6], CORR = [FL9.x + 0.35, EYE, dz6];
-      const walks = [], keys = [];
+      const walks = [], keys = [], B_GO = 1.2;
       const W = (pts, t0, t1) => { const f = eyeWalk(pts, t0, t1); walks.push(f.walk); return f; };
       /* a walk of his eyes as TWO keys on the same walk (a key eased toward a fixed one would hurry the walk) */
       const walkKeys = (name, pts, t0, t1, at, o) => { const f = W(pts, t0, t1); return [keyAt(t0, name, f, at, o), keyAt(t1, name, f, at, o)]; };
@@ -10066,10 +10068,19 @@
              wall, she being out in the corridor (build 61's picture): his eyes stay ahead through the doorway, and find her as
              he steps out, as they always did) */
           const outLook = aheadWalk(HOUT, o0, o1, 3, 1.4);
+          /* (R33's F3: her first line out here, "I could hear you. Talking." (A) and "There was someone in the mirror." (D), was
+             said while his eyes still looked on ahead down the corridor, she at the picture's edge or out of it (measured, build
+             133's first pass: 40 degrees off at its edge; out of the frame in D). His eyes now leave the way ahead as he steps
+             through the doorway (before it they would look into his room's wall, build 61) and find her face over 1.2 s as he
+             walks the last metre, the same walk under them (one walk, four keys: a key eased toward a fixed one hurries it).
+             The turn's 1.2 s as before: over 0.6 s it was 221 degrees a second, filmpace LENS=1) */
+          const fOut = W(HOUT, o0, o1), tDoor = o0 + (o1 - o0) * (lenPts(HOUT.slice(0, 4)) / lenPts(HOUT));
+          const tTurn = Math.max(o0 + 0.4, Math.min(tDoor, o1 - 0.6)), tFace = tTurn + 1.2;
           keys.push(keyAt(o0 - 0.01, 'held', ASK, MID, { fp: 62, fd: 50 }),
-                    ...walkKeys('out', HOUT, o0, o1, outLook, { fp: 62, fd: 52 }),
-                    /* (his eyes from ahead of his walk to her face: over 0.6 s it was 221 degrees a second, filmpace LENS=1) */
-                    keyAt(o1 + 1.2, 'corridor', CORR, herC, { fp: 58, fd: 48 }),
+                    keyAt(o0, 'out', fOut, outLook, { fp: 62, fd: 52 }),
+                    keyAt(tTurn, 'out', fOut, outLook, { fp: 62, fd: 52 }),
+                    keyAt(tFace, 'out', fOut, herC, { fp: 58, fd: 48 }),
+                    keyAt(Math.max(o1, tFace) + 0.01, 'corridor', CORR, herC, { fp: 58, fd: 48 }),
                     keyAt(T.lobby - 0.01, 'corridor', CORR, herC, { fp: 58, fd: 48 }));
         }
       }
@@ -10077,8 +10088,20 @@
       /* (M7, the endings' pictures on a phone: aimed at the clerk alone, she stood at the frame's edge, a shoulder and an arm:
          the two of them now, the lens between his face and hers) */
       const DESK2 = [(FP.desk.at[0] + HER_DESK.x) / 2, FP.desk.at[1], (FP.desk.at[2] + HER_DESK.z) / 2];
-      keys.push(keyAt(T.lobby, 'lobby', FP.desk.eye, DESK2, { cut: true, fp: 60, fd: 50 }),
-                keyAt(T.after - 0.01, 'lobby', [FP.desk.eye[0] - 0.2, EYE, FP.desk.eye[2] - 0.1], DESK2, { fp: 58, fd: 48 }));
+      /* (R33's F3: at the desk her line to him (A, C) was said side-on at the picture's edge, 104 and 110 degrees from his eyes,
+         measured, build 133's first pass: she turns to him as she speaks (herDeskRy) and his eyes go to her face; C's comes 0.8 s
+         after the cut, so the shot opens on her) */
+      const DLINE = DESK_LINE[k], dst = DLINE ? T[DLINE] : NaN, herDesk = () => f1Head(cast.cheryl, [HER_DESK.x, 1.5, HER_DESK.z], 1.5);
+      if (Number.isFinite(dst) && dst - T.lobby < 1.5)
+        keys.push(keyAt(T.lobby, 'lobby', FP.desk.eye, herDesk, { cut: true, fp: 56, fd: 46 }),
+                  keyAt(T.after - 0.01, 'lobby', [FP.desk.eye[0] - 0.2, EYE, FP.desk.eye[2] - 0.1], herDesk, { fp: 54, fd: 44 }));
+      else if (Number.isFinite(dst)) { const m0 = Math.max(T.lobby + 0.3, dst - 0.9), m1 = m0 + 1.0;
+        keys.push(keyAt(T.lobby, 'lobby', FP.desk.eye, DESK2, { cut: true, fp: 60, fd: 50 }),
+                  keyAt(m0, 'lobby', [FP.desk.eye[0] - 0.05, EYE, FP.desk.eye[2] - 0.03], DESK2, { fp: 60, fd: 50 }),
+                  keyAt(m1, 'lobby', [FP.desk.eye[0] - 0.1, EYE, FP.desk.eye[2] - 0.05], herDesk, { fp: 56, fd: 46 }),
+                  keyAt(T.after - 0.01, 'lobby', [FP.desk.eye[0] - 0.2, EYE, FP.desk.eye[2] - 0.1], herDesk, { fp: 54, fd: 44 })); }
+      else keys.push(keyAt(T.lobby, 'lobby', FP.desk.eye, DESK2, { cut: true, fp: 60, fd: 50 }),
+                     keyAt(T.after - 0.01, 'lobby', [FP.desk.eye[0] - 0.2, EYE, FP.desk.eye[2] - 0.1], DESK2, { fp: 58, fd: 48 }));
       /* D: seated at his table by the coffee shop's window, laid for one (b_world.js's breakfast room). (M7) The shot opens
          on his phone face up beyond his plate, dark; it lights as her message comes (bkScreen, in the frame below) and the
          lens stays on it while her words are read, then lifts to the chair across from him, empty, and the street through
@@ -10181,14 +10204,21 @@
       const heardDoor = {};
       const doorAt = (key, t, at, name, vol, pan) => { if (!heardDoor[key] && Number.isFinite(at) && t >= at && t < at + 1.2) { heardDoor[key] = true; sfx55(name, vol, pan); } };
       const clerkHead = () => { const C = STATION.lobby.clerk; return f1Head(cast.clerk, [C.x, 1.6, C.z], 1.6); };
+      /* ("Okay. Night." and "Fine. Night." in D are said as she turns to go: her walk begins 0.3 s into them, and her eyes go with
+         her; measured at 82 degrees off his, build 133's first pass, a look held back over her shoulder as she walked) */
       const EYES = {
         A: [['ch55a1', T.ch55a1], ['ch55a2', T.ch55a2], ['ch55a9', T.ch55a9], ['ch55a3', T.ch55a3], ['ch55a4', T.ch55a4], ['ch55a5', T.ch55a5]],
-        B: [['ch55b1', T.ch55b1], ['ch55b2', T.ch55b2], ['ch55b3', T.ch55b3], ['ch55b4', T.ch55b4], ['ch55b5', T.ch55b5]],
+        B: [['ch55b1', T.ch55b1, null, B_GO - 0.1], ['ch55b2', T.ch55b2], ['ch55b3', T.ch55b3], ['ch55b4', T.ch55b4], ['ch55b5', T.ch55b5]],
         C: [['ch55c1', T.ch55c1], ['ch55c2', T.ch55c2], ['ch55c3', T.ch55c3], ['ch55c4', T.ch55c4]],
-        D: [['ch55d1', T.ch55d1], ['ch55d2', T.ch55d2], ['ch55d9', T.ch55d9], ['ch55d8', T.ch55d8], ['ch55d3', T.ch55d3], ['ch55d4', T.ch55d4],
-            ['ch55d5', T.ch55d5, clerkHead]]
+        D: [['ch55d1', T.ch55d1], ['ch55d9', T.ch55d9], ['ch55d3', T.ch55d3], ['ch55d4', T.ch55d4], ['ch55d5', T.ch55d5, clerkHead]]
       };
+      const ryHim = toward(HER_DESK, { x: FP.desk.eye[0], z: FP.desk.eye[2] });
+      const herDeskRy = (t) => { const n = DESK_LINE[k], st = n ? T[n] : NaN; if (!Number.isFinite(st)) return -Math.PI / 2;
+        return -Math.PI / 2 + angTo(-Math.PI / 2, ryHim) * smo(c01((t - st + 0.7) / 0.7)); };
       const HE = { base: 0 };
+      /* (R33's F3, B: "Yes. Okay." said to him before she turns to go, her walk 1.2 s into the line (it was 0.6: at 0.8 s into it she
+         was already turned 102 degrees from him, measured, build 133's first pass); 4.9 s of walk, so she still reaches the door
+         before it opens at "Zavier? Come on.") */
       return stubFilm('end' + k, keys, looks, (t) => {
         FT55 = t; HE.base = 0;
         bedsFilm(endBeds(t));
@@ -10227,7 +10257,7 @@
                 walkP(cast.cheryl, C4, c0, c0 + walkSecs(C4, 1.4), t, toward({ x: FL9.x - 0.1, z: dz6 + 1.0 }, { x: CORR[0], z: CORR[2] }), Math.PI); }
             } else hideF(cast.cheryl);
           } else if (k === 'B') {
-            const HBW = [[HB.x, HB.z], [R6.X(4.75), R6.Z(2.75)], [R6.X(1.4), R6.Z(3.15)], [R6.X(0.55), dz6]], t0 = T.ch55b1 + 0.6;
+            const HBW = [[HB.x, HB.z], [R6.X(4.75), R6.Z(2.75)], [R6.X(1.4), R6.Z(3.15)], [R6.X(0.55), dz6]], t0 = T.ch55b1 + B_GO;
             walkP(cast.cheryl, HBW, t0, t0 + walkSecs(HBW, 1.25), t, toward({ x: R6.X(0.55), z: dz6 }, { x: BDOOR[0], z: BDOOR[2] }), ryHB);
           } else standF(cast.cheryl, HB.x, HB.z, ryHB, t, t >= T.change ? TAKES.cheryl.talk : null);   // (C after: speaking to him, never the take that glances away)
           /* (M6) the exchange drives the mirror from its live state; before it and after it, the film's own clock */
@@ -10241,7 +10271,7 @@
         } else if (t < T.after) {
           /* the lobby: the clerk behind his desk; she at the counter beside him, on the guests' side (the draft stood her behind
              it, out of sight, and never showed him at all) */
-          herAt(HER_DESK.x, HER_DESK.z, -Math.PI / 2, t); clerkAt(t);
+          herAt(HER_DESK.x, HER_DESK.z, herDeskRy(t), t); clerkAt(t);
         } else if (k === 'C') dozeF(R12.chairAt, R12.chairRy, t);
         else hideF(cast.cheryl);
         if (t < T.lobby || t >= T.after) hideF(cast.clerk);
