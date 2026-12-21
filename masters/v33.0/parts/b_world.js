@@ -2685,12 +2685,19 @@
     let lookNameW = 'ROOM';
     const lookOver = {};
     function lightK(what) { const L = LOOKS_ON[lookNameW] || {}; return lookOver[what] != null ? lookOver[what] : (L[what] != null ? L[what] : 1); }
+    /* (R33, the AAA pass's A1: and the film's look eased to the place's own, a moment's look laid over it by its film: gradeOver) */
+    let gradeOver = null;
+    function worldGrade(secs = 0.9) { if (kit && kit.grade) kit.grade(gradeOver || GRADES[lookNameW] || GRADES.ROOM, { secs }); }
     function worldLook(name) {
       if (!LOOKS_ON[name]) return false;
+      const was = lookNameW;
       lookNameW = name;
       for (const p of pools) if (p.look) { const k = lightK(p.look); p.m.opacity = p.o0 * k; p.q.visible = k > 0.001; }
+      if (was !== name || !worldGrade.laid) { worldGrade.laid = true; worldGrade(was === name ? 0 : 0.9); }
       return true;
     }
+    /* a moment's own look over the place's (a glimpse, the connection's white): null gives the place's back */
+    function worldGradeOver(o, secs = 0.6) { gradeOver = o || null; worldGrade(secs); }
     function worldLight(what, k) { if (k == null) delete lookOver[what]; else lookOver[what] = k; worldLook(lookNameW); }
     const BG_OF = Object.fromEntries(Object.entries(PRESETS).map(([n, P]) => [P.bg, n]));
 
@@ -2732,6 +2739,7 @@
       for (const n of Object.keys(ROOMS)) { curtainsAt(n, 0); mirrorPose(n, 'hang'); mirrorAt(n, 0); }
       liftNum('9'); bkScreen(0);
       for (const k of Object.keys(lookOver)) delete lookOver[k];
+      gradeOver = null; worldGrade.laid = false;
       worldLook('ROOM');
     }
     worldRest();
@@ -2790,7 +2798,7 @@
     function worldHotspots(list) { return list; }
     /* (build 7) his backpack on 914's rack, from the moment he puts it down (the play derives it from its ledger every frame) */
     function bagOn(on) { const g = ROOMS.r914 && ROOMS.r914.bagG; if (g && g.visible !== !!on) g.visible = !!on; }
-    const WORLD = { things, look: worldLook, light: worldLight, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, liftCall, liftNum, lampK, lampsAll,
+    const WORLD = { things, look: worldLook, light: worldLight, gradeOver: worldGradeOver, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, liftCall, liftNum, lampK, lampsAll,
                     curtainsAt, mirrorAt, mirrorPose, mirrorFx, FLOORS, ROOMS, bagOn, taxi: taxiG, bkScreen, taxiAt, cabAt, cabWorld, CAB, TAXI_REST,
                     skyTrain: (x) => { SKYTRAIN.auto = x == null; if (x != null) skyTrainAt(x); },
                     place: { FL9, FL12, LOB, COR, BAYS, CAR, RIN, LB, DESK, BR, ST, B914, B916, ZSHARE, doorZ },

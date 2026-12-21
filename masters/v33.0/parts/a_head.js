@@ -99,6 +99,24 @@
     sun: 0.4,
     vmHemi: [0xf4f0ea, 0x7a6e62, 0.92], vmKey: [0xffeed4, 0.72] });
   const PRESETS = { ROOM, LAMPS, HALL, HALL12, LOBBY, STREET, TAXI, MORNING };
+  /* THE FILM'S LOOK, place by place (R32 and R33, 21 Dec 2026: the AAA pass's A1; the engine's ninety-fourth seam, `render.grade`,
+     `kit.grade`): Until Dawn's chiaroscuro, "fear without just darkening everything down" (docs/research/V33.0-UNTILDAWN.md §1):
+     real blacks (`black`, an S-curve's `contrast`), the shadows a little cool and the highlights warm (`shadow`, `high`), a glow
+     round what shines (`glow` from `knee`: the lamps, the windows, the neon, the Thevada's white), fine grain, a soft dark edge
+     and the colour split at the corners. Each place its own, eased as the place changes (b_world.js worldLook); a moment's own
+     (the connection's white, a glimpse) laid over it by the films. Numbers set from pictures, phone and desktop */
+  const GR = (o) => Object.assign({ black: 0.035, contrast: 0.4, sat: 1.0, glow: 0.4, knee: 0.66, grain: 0.035, vignette: 0.38, split: 0.7,
+                                    shadow: [0.93, 0.97, 1.07], high: [1.06, 1.0, 0.92] }, o);
+  const GRADES = {
+    ROOM: GR({}),
+    LAMPS: GR({ black: 0.05, contrast: 0.5, glow: 0.55, knee: 0.6, vignette: 0.46, shadow: [0.86, 0.95, 1.12], high: [1.1, 1.0, 0.86] }),
+    HALL: GR({ black: 0.045, contrast: 0.46, glow: 0.5, knee: 0.62, vignette: 0.46, shadow: [0.92, 0.96, 1.05], high: [1.08, 1.0, 0.88] }),
+    HALL12: GR({ black: 0.04, contrast: 0.4, glow: 0.42, vignette: 0.42, shadow: [0.92, 0.98, 1.08], high: [1.0, 1.0, 1.0] }),
+    LOBBY: GR({ black: 0.03, contrast: 0.36, glow: 0.48, knee: 0.64, vignette: 0.36 }),
+    STREET: GR({ black: 0.045, contrast: 0.45, sat: 1.1, glow: 0.75, knee: 0.55, vignette: 0.42, shadow: [0.84, 1.0, 1.12], high: [1.12, 1.0, 0.84] }),
+    TAXI: GR({ black: 0.05, contrast: 0.45, glow: 0.7, knee: 0.55, vignette: 0.52, shadow: [0.86, 0.98, 1.12], high: [1.1, 1.0, 0.86] }),
+    MORNING: GR({ black: 0.01, contrast: 0.2, glow: 0.25, knee: 0.8, grain: 0.02, vignette: 0.2, sat: 0.96, shadow: [0.98, 1.0, 1.03], high: [1.04, 1.0, 0.96] })
+  };
 
 //@@LINES
 
@@ -170,7 +188,7 @@
     ghost: null,
     fireLight: null,
     daylight: ROOM,
-    render: { freePictures: true },
+    render: { freePictures: true, grade: GRADES.ROOM },   // (R33: the film's look, the AAA pass's A1; each place's own: GRADES)
     /* SPIRIT VISION (chapter 4's fiftieth seam, as episode 5's chapters tuned it): offered in his room and hers (the plan's
        8): it shows the room in the mirror darker on the banging side, and the night's three glimpses glowing faintly. Its
        own sounds, this chapter's copies (u55vison, u55visoff, its heart, bed and music: v7.1, as e5c4's R79 learned), made

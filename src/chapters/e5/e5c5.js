@@ -99,6 +99,24 @@
     sun: 0.4,
     vmHemi: [0xf4f0ea, 0x7a6e62, 0.92], vmKey: [0xffeed4, 0.72] });
   const PRESETS = { ROOM, LAMPS, HALL, HALL12, LOBBY, STREET, TAXI, MORNING };
+  /* THE FILM'S LOOK, place by place (R32 and R33, 21 Dec 2026: the AAA pass's A1; the engine's ninety-fourth seam, `render.grade`,
+     `kit.grade`): Until Dawn's chiaroscuro, "fear without just darkening everything down" (docs/research/V33.0-UNTILDAWN.md §1):
+     real blacks (`black`, an S-curve's `contrast`), the shadows a little cool and the highlights warm (`shadow`, `high`), a glow
+     round what shines (`glow` from `knee`: the lamps, the windows, the neon, the Thevada's white), fine grain, a soft dark edge
+     and the colour split at the corners. Each place its own, eased as the place changes (b_world.js worldLook); a moment's own
+     (the connection's white, a glimpse) laid over it by the films. Numbers set from pictures, phone and desktop */
+  const GR = (o) => Object.assign({ black: 0.035, contrast: 0.4, sat: 1.0, glow: 0.4, knee: 0.66, grain: 0.035, vignette: 0.38, split: 0.7,
+                                    shadow: [0.93, 0.97, 1.07], high: [1.06, 1.0, 0.92] }, o);
+  const GRADES = {
+    ROOM: GR({}),
+    LAMPS: GR({ black: 0.05, contrast: 0.5, glow: 0.55, knee: 0.6, vignette: 0.46, shadow: [0.86, 0.95, 1.12], high: [1.1, 1.0, 0.86] }),
+    HALL: GR({ black: 0.045, contrast: 0.46, glow: 0.5, knee: 0.62, vignette: 0.46, shadow: [0.92, 0.96, 1.05], high: [1.08, 1.0, 0.88] }),
+    HALL12: GR({ black: 0.04, contrast: 0.4, glow: 0.42, vignette: 0.42, shadow: [0.92, 0.98, 1.08], high: [1.0, 1.0, 1.0] }),
+    LOBBY: GR({ black: 0.03, contrast: 0.36, glow: 0.48, knee: 0.64, vignette: 0.36 }),
+    STREET: GR({ black: 0.045, contrast: 0.45, sat: 1.1, glow: 0.75, knee: 0.55, vignette: 0.42, shadow: [0.84, 1.0, 1.12], high: [1.12, 1.0, 0.84] }),
+    TAXI: GR({ black: 0.05, contrast: 0.45, glow: 0.7, knee: 0.55, vignette: 0.52, shadow: [0.86, 0.98, 1.12], high: [1.1, 1.0, 0.86] }),
+    MORNING: GR({ black: 0.01, contrast: 0.2, glow: 0.25, knee: 0.8, grain: 0.02, vignette: 0.2, sat: 0.96, shadow: [0.98, 1.0, 1.03], high: [1.04, 1.0, 0.96] })
+  };
 
   /* LINES BEGIN: written by masters/v33.0/assemble.py from masters/v33.0/script/lines.json (edit that file and
      assemble again: never this block). EVERY LINE THE CHAPTER SPEAKS: its length, its speaker, its place, its words. */
@@ -333,7 +351,7 @@
     ghost: null,
     fireLight: null,
     daylight: ROOM,
-    render: { freePictures: true },
+    render: { freePictures: true, grade: GRADES.ROOM },   // (R33: the film's look, the AAA pass's A1; each place's own: GRADES)
     /* SPIRIT VISION (chapter 4's fiftieth seam, as episode 5's chapters tuned it): offered in his room and hers (the plan's
        8): it shows the room in the mirror darker on the banging side, and the night's three glimpses glowing faintly. Its
        own sounds, this chapter's copies (u55vison, u55visoff, its heart, bed and music: v7.1, as e5c4's R79 learned), made
@@ -5792,12 +5810,19 @@
     let lookNameW = 'ROOM';
     const lookOver = {};
     function lightK(what) { const L = LOOKS_ON[lookNameW] || {}; return lookOver[what] != null ? lookOver[what] : (L[what] != null ? L[what] : 1); }
+    /* (R33, the AAA pass's A1: and the film's look eased to the place's own, a moment's look laid over it by its film: gradeOver) */
+    let gradeOver = null;
+    function worldGrade(secs = 0.9) { if (kit && kit.grade) kit.grade(gradeOver || GRADES[lookNameW] || GRADES.ROOM, { secs }); }
     function worldLook(name) {
       if (!LOOKS_ON[name]) return false;
+      const was = lookNameW;
       lookNameW = name;
       for (const p of pools) if (p.look) { const k = lightK(p.look); p.m.opacity = p.o0 * k; p.q.visible = k > 0.001; }
+      if (was !== name || !worldGrade.laid) { worldGrade.laid = true; worldGrade(was === name ? 0 : 0.9); }
       return true;
     }
+    /* a moment's own look over the place's (a glimpse, the connection's white): null gives the place's back */
+    function worldGradeOver(o, secs = 0.6) { gradeOver = o || null; worldGrade(secs); }
     function worldLight(what, k) { if (k == null) delete lookOver[what]; else lookOver[what] = k; worldLook(lookNameW); }
     const BG_OF = Object.fromEntries(Object.entries(PRESETS).map(([n, P]) => [P.bg, n]));
 
@@ -5839,6 +5864,7 @@
       for (const n of Object.keys(ROOMS)) { curtainsAt(n, 0); mirrorPose(n, 'hang'); mirrorAt(n, 0); }
       liftNum('9'); bkScreen(0);
       for (const k of Object.keys(lookOver)) delete lookOver[k];
+      gradeOver = null; worldGrade.laid = false;
       worldLook('ROOM');
     }
     worldRest();
@@ -5897,7 +5923,7 @@
     function worldHotspots(list) { return list; }
     /* (build 7) his backpack on 914's rack, from the moment he puts it down (the play derives it from its ledger every frame) */
     function bagOn(on) { const g = ROOMS.r914 && ROOMS.r914.bagG; if (g && g.visible !== !!on) g.visible = !!on; }
-    const WORLD = { things, look: worldLook, light: worldLight, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, liftCall, liftNum, lampK, lampsAll,
+    const WORLD = { things, look: worldLook, light: worldLight, gradeOver: worldGradeOver, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, liftCall, liftNum, lampK, lampsAll,
                     curtainsAt, mirrorAt, mirrorPose, mirrorFx, FLOORS, ROOMS, bagOn, taxi: taxiG, bkScreen, taxiAt, cabAt, cabWorld, CAB, TAXI_REST,
                     skyTrain: (x) => { SKYTRAIN.auto = x == null; if (x != null) skyTrainAt(x); },
                     place: { FL9, FL12, LOB, COR, BAYS, CAR, RIN, LB, DESK, BR, ST, B914, B916, ZSHARE, doorZ },

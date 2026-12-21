@@ -4549,6 +4549,59 @@ K.visionOwnAfterChange = await p.evaluate(() => {
   C.vision = had; E.kitReset(); v = E.vision(); R.back = v.own === true && v.sound === ((had.sound || {}).on || null);
   return R.before && R.taken && R.kept && R.back ? true : JSON.stringify(R);
 });
+/* v33.0 (seam 94, R32 and R33 of docs/V33.0-E5C5-PLAN.md): THE FILM'S LOOK. ABSENT (the fixture declares none): nothing
+   built, copied or drawn, however many frames pass. DECLARED (the fixture's render given a grade for a moment, as the next
+   chapter's would be, kitReset taking it): built, the frame copied with its mip chain and drawn back every frame with no GL
+   error, its grain read off the picture itself (the difference between neighbouring pixels well over the ungraded picture's);
+   kit.grade at once (colour taken out: the picture grey) and eased on wall time (half-way read between its ends, then home);
+   kitReset putting the declaration back at once; taken away, its texture let go, nothing drawn, and the picture as it was */
+K.gradeSeam = await (async () => {
+  const vp = p.viewportSize();
+  const grab = async () => sharp(await p.screenshot({ clip: { x: Math.round(vp.width / 2 - 160), y: Math.round(vp.height / 2 - 100), width: 320, height: 200 } })).removeAlpha().raw().toBuffer();
+  const hf = (b) => { let t = 0, n = 0; for (let i = 3; i < b.length; i++) { if (i % 960 < 3) continue; t += Math.abs(b[i] - b[i - 3]); n++; } return t / n; };
+  const spread = (b) => { let t = 0, n = 0; for (let i = 0; i + 2 < b.length; i += 3) { t += Math.abs(b[i] - b[i + 1]) + Math.abs(b[i + 1] - b[i + 2]); n++; } return t / n; };
+  const fr = (n) => p.evaluate((n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
+  const gs = () => p.evaluate(() => window.__enc.grade());
+  const R = {};
+  R.play = await p.evaluate(() => window.__enc.getState() === 'play');
+  const g0 = await gs();
+  R.absent = g0.decl === false && g0.built === false && g0.drawn === 0 && g0.copied === 0 && g0.tex === false;
+  await fr(4);
+  const g0b = await gs();
+  R.absentNothing = g0b.drawn === 0 && g0b.copied === 0;
+  await p.evaluate(() => { const el = document.createElement('style'); el.id = '__gradeBare';
+    el.textContent = 'body *{visibility:hidden!important}#scene{visibility:visible!important}'; document.head.appendChild(el); });
+  await fr(3);
+  const A = await grab();
+  await p.evaluate(() => { const E = window.__enc, C = window.__CHAPTERS__.chtest; window.__gradeHad = C.render;
+    C.render = Object.assign({}, C.render || {}, { grade: { grain: 0.3, sat: 1 } }); E.kitReset(); });
+  R.drawsWhenDeclared = await p.waitForFunction(() => window.__enc.grade().drawn >= 3, null, { timeout: 120000, polling: 50 }).then(() => true, () => false);
+  await fr(2);
+  const g1 = await gs();
+  R.drawn = g1.decl === true && g1.live === true && g1.ok === true && g1.err === 0 && g1.built === true && g1.tex === true && g1.copied >= 3;
+  const B = await grab();
+  R.grainSeen = hf(B) > 3 * hf(A) + 6;
+  await p.evaluate(() => window.__enc.kit.grade({ grain: 0, sat: 0 }, { secs: 0 })); await fr(3);
+  const C0 = await grab();
+  R.atOnce = hf(C0) < hf(A) + 4 && (spread(A) < 3 || spread(C0) < 0.35 * spread(A) + 1);
+  await p.evaluate(() => window.__enc.kit.grade({ sat: 1 }, { secs: 2 }));
+  await p.waitForFunction(() => { const g = window.__enc.grade(); return g.cur && g.cur.sat > 0; }, null, { timeout: 60000, polling: 20 });
+  const gm = await gs();
+  R.eases = gm.easing === true && gm.cur.sat > 0 && gm.cur.sat < 1;
+  R.arrives = await p.waitForFunction(() => { const g = window.__enc.grade(); return g.easing === false && g.cur.sat === 1; }, null, { timeout: 60000, polling: 50 }).then(() => true, () => false);
+  await p.evaluate(() => window.__enc.kitReset());
+  const gr = await gs();
+  R.reset = gr.decl === true && gr.easing === false && gr.cur.grain === 0.3 && gr.cur.sat === 1;
+  await p.evaluate(() => { const E = window.__enc, C = window.__CHAPTERS__.chtest; if (window.__gradeHad === undefined) delete C.render; else C.render = window.__gradeHad; E.kitReset(); });
+  await fr(3);
+  const g2 = await gs(); await fr(4); const g3 = await gs();
+  R.gone = g2.decl === false && g2.tex === false && g3.drawn === g2.drawn && g3.copied === g2.copied;
+  const D = await grab();
+  R.pictureBack = hf(D) < hf(A) + 4;
+  await p.evaluate(() => { const el = document.getElementById('__gradeBare'); if (el) el.remove(); });
+  console.log('gradeSeam', JSON.stringify({ R, hf: [hf(A), hf(B), hf(C0), hf(D)].map(v => +v.toFixed(2)), spread: [spread(A), spread(C0)].map(v => +v.toFixed(2)) }));
+  return Object.values(R).every(v => v === true);
+})().catch(e => { console.log('gradeSeam threw', e.message); return false; });
 /* v27.0 (seam 67): with no weapon there is no button to glow: kit.weaponGlow refused, nothing drawn (the fixture's own weapon
    taken away for a moment, as the vision's is above, and put back) */
 K.glowNeedsWeapon = await p.evaluate(() => {

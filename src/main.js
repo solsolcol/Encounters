@@ -2807,6 +2807,160 @@ function pressPass(band) {
   } catch (err) { press.ok = false; pressFree(); renderer.autoClear = true; console.warn('press: off for this session', err); }
 }
 function pressOff() { press.k = press.to = 0; press.beat = 0; press.last = 0; press.cine = false; press.tint = null; press.beatK = 0.15; press.flare = 0; pressFree(); }
+/* v33.0 · THE FILM'S LOOK (the ninety-fourth seam; R32 and R33 of episode 5 chapter 5, Chad, 21 Dec 2026: "How to improve the
+   latest chapter further to reach the real AAA quality of until dawn? I'm talking in all aspects ..."; his "do all of it except
+   13 and 20", upgrade 1: "Film look: real blacks, glowing lamps and neon, film grain"). Until Dawn's makers built their look on
+   chiaroscuro, "fear without just darkening everything down", a film's curve made in screen space (docs/research/
+   V33.0-UNTILDAWN.md §1). A chapter declares `render: { grade: { ... } }` and every frame drawn in play and in a film is
+   graded after both passes, the press and the smear: a curve with real blacks (`black`, the level cut to black; `contrast`,
+   an S-curve's share), the colour pulled into its shadows and highlights (`shadow`, `high`: [r, g, b] about 1), `sat`, a soft
+   glow round whatever shines (`glow` its strength, `knee` the brightness it starts from, read from the frame's own mip chain at
+   a size fixed to the screen's height, so a phone and a desktop glow alike), fine moving grain (`grain`), a soft dark edge
+   (`vignette`) and the colour split at the edges (`split`, CSS pixels at the corners). `kit.grade(o, { secs })` eases any of
+   them from play or a film (a moment's own colour: warm rooms, a cold mirror, the white of the connection); `kit.grade(null,
+   { secs })` eases back to the declaration; kitReset puts the declaration back at once. HOW IT IS DRAWN, and what it costs:
+   one copy of the drawn frame into a texture whose smaller levels the chip makes from it (generateMipmap: three of them are the
+   glow), and one full-screen quad of a few samples: the press's and the smear's own path (no render target, no light, no
+   material of the world touched). Its program is built as the chapter is first drawn under its curtain. ABSENT, nothing is
+   copied or drawn: every chapter that does not declare it, bit for bit as before (the fixture: gradeAbsent). In a film's
+   letterbox only the band is graded (the scissor stands); the title screen and the cards cover the world and are never
+   graded. A browser whose drawing buffer cannot be copied turns it off for the session (one getError on the first copy). */
+const GRADE_NUM = ['black', 'contrast', 'sat', 'glow', 'knee', 'grain', 'vignette', 'split'];
+const GRADE_VEC = ['shadow', 'high'];
+const GRADE_NONE = { black: 0, contrast: 0, sat: 1, glow: 0, knee: 0.7, grain: 0, vignette: 0, split: 0, shadow: [1, 1, 1], high: [1, 1, 1] };
+const grade = { src: null, decl: null, cur: null, from: null, to: null, t: 1, secs: 1, last: 0, tex: null, mesh: null, scene: null,
+                cam: null, w: 0, h: 0, ok: true, check: false, err: 0, drawn: 0, copied: 0, calls: 0, seed: 0 };
+const _grv = new THREE.Vector2(), _grs = new THREE.Vector2();
+function gradeOf(o, base) {
+  const g = {};
+  for (const k of GRADE_NUM) g[k] = o && Number.isFinite(+o[k]) ? +o[k] : base[k];
+  for (const k of GRADE_VEC) g[k] = o && Array.isArray(o[k]) && o[k].length === 3 ? o[k].map(v => Math.max(0, Math.min(2, +v || 0))) : base[k].slice();
+  g.black = Math.max(0, Math.min(0.5, g.black)); g.contrast = Math.max(0, Math.min(1, g.contrast)); g.sat = Math.max(0, Math.min(2, g.sat));
+  g.glow = Math.max(0, Math.min(3, g.glow)); g.knee = Math.max(0, Math.min(0.98, g.knee)); g.grain = Math.max(0, Math.min(0.3, g.grain));
+  g.vignette = Math.max(0, Math.min(1, g.vignette)); g.split = Math.max(0, Math.min(12, g.split));
+  return g;
+}
+const GRADE_FRAG = `
+uniform sampler2D map; uniform vec2 res; uniform vec4 box; uniform float black; uniform float contrast; uniform float sat;
+uniform float glow; uniform float knee; uniform float grain; uniform float vig; uniform float split; uniform float lod; uniform float seed;
+uniform vec3 shadowC; uniform vec3 highC;
+varying vec2 vUv;
+float gh(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+void main() {
+  vec2 p = vUv * res;
+  vec2 c = 0.5 * (box.xy + box.zw), hs = max(vec2(1.0), 0.5 * (box.zw - box.xy));
+  vec2 q = (p - c) / hs;
+  float r2 = 0.5 * dot(q, q);
+  vec2 uv = p / res;
+  vec3 col;
+  if (split > 0.0) { vec2 o = q * (split * r2) / res; col = vec3(textureLod(map, uv + o, 0.0).r, textureLod(map, uv, 0.0).g, textureLod(map, uv - o, 0.0).b); }
+  else col = textureLod(map, uv, 0.0).rgb;
+  if (glow > 0.0) {
+    vec3 g = 0.5 * textureLod(map, uv, lod).rgb + 0.3 * textureLod(map, uv, lod + 1.0).rgb + 0.2 * textureLod(map, uv, lod + 2.0).rgb;
+    col += glow * max(g - knee, 0.0) / max(0.02, 1.0 - knee);
+  }
+  col = max(col - black, 0.0) / (1.0 - black);
+  col = clamp(col, 0.0, 1.0);
+  col = mix(col, col * col * (3.0 - 2.0 * col), contrast);
+  float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
+  col *= mix(shadowC, highC, smoothstep(0.0, 0.85, lum));
+  lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
+  col = mix(vec3(lum), col, sat);
+  col *= 1.0 - vig * smoothstep(0.12, 1.0, r2);
+  col += (gh(floor(p) + seed) - 0.5) * grain * (1.0 - 0.6 * lum);
+  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+}`;
+function gradeDeclOf(ch) { return ch && ch.render && ch.render.grade && typeof ch.render.grade === 'object' ? ch.render.grade : null; }
+function gradeBuild() {
+  if (grade.mesh) return;
+  const mat = new THREE.ShaderMaterial({
+    uniforms: { map: { value: null }, res: { value: new THREE.Vector2(1, 1) }, box: { value: new THREE.Vector4(0, 0, 1, 1) },
+                black: { value: 0 }, contrast: { value: 0 }, sat: { value: 1 }, glow: { value: 0 }, knee: { value: 0.7 }, grain: { value: 0 },
+                vig: { value: 0 }, split: { value: 0 }, lod: { value: 3 }, seed: { value: 0 },
+                shadowC: { value: new THREE.Vector3(1, 1, 1) }, highC: { value: new THREE.Vector3(1, 1, 1) } },
+    vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+    fragmentShader: GRADE_FRAG, depthTest: false, depthWrite: false, toneMapped: false
+  });
+  grade.mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat);
+  grade.mesh.frustumCulled = false;
+  grade.scene = new THREE.Scene(); grade.scene.add(grade.mesh);
+  grade.cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  try { renderer.compile(grade.scene, grade.cam); } catch (err) { console.warn('grade: compile', err); }
+}
+function gradeFree() { if (grade.tex) grade.tex.dispose(); grade.tex = null; grade.w = grade.h = 0; }
+/* the chapter's declaration, read whenever the chapter is another (any way into a chapter: a boot, an advance, a Continue);
+   kitReset puts it back at once (gradeReset) */
+function gradeSync() {
+  const d = gradeDeclOf(CH);
+  if (d === grade.src) return;
+  grade.src = d;
+  if (!d) { grade.decl = grade.cur = grade.from = grade.to = null; gradeFree(); return; }
+  grade.decl = gradeOf(d, GRADE_NONE); grade.cur = gradeOf(grade.decl, GRADE_NONE); grade.from = grade.to = null; grade.t = 1;
+  gradeBuild();
+}
+function gradeReset() { grade.src = null; gradeSync(); }
+function kitGrade(o, opts = {}) {
+  gradeSync();
+  if (!grade.decl) return false;
+  const base = grade.decl, target = o ? gradeOf(o, grade.to || grade.cur || base) : gradeOf(base, GRADE_NONE);
+  const secs = opts.secs === undefined ? 1 : Math.max(0, +opts.secs || 0);
+  grade.calls++;
+  if (secs <= 0) { grade.cur = target; grade.from = grade.to = null; grade.t = 1; return true; }
+  grade.from = gradeOf(grade.cur, GRADE_NONE); grade.to = target; grade.t = 0; grade.secs = secs; grade.last = performance.now();
+  return true;
+}
+function gradeTick() {
+  gradeSync();
+  if (!grade.decl || !grade.to) return;
+  const now = performance.now(), dt = grade.last ? Math.min(0.25, (now - grade.last) / 1000) : 0;
+  grade.last = now; grade.t = Math.min(1, grade.t + dt / grade.secs);
+  const u = grade.t * grade.t * (3 - 2 * grade.t), A = grade.from, B = grade.to, g = {};
+  for (const k of GRADE_NUM) g[k] = A[k] + (B[k] - A[k]) * u;
+  for (const k of GRADE_VEC) g[k] = [0, 1, 2].map(i => A[k][i] + (B[k][i] - A[k][i]) * u);
+  grade.cur = g;
+  if (grade.t >= 1) { grade.cur = gradeOf(B, GRADE_NONE); grade.from = grade.to = null; }
+}
+function gradeLive() { return !!grade.decl && grade.ok && state !== 'title'; }
+/* after both passes, the press and the smear: the frame copied with its mip chain, then drawn back graded */
+function gradePass(band) {
+  if (!gradeLive() || !grade.mesh || !grade.cur) return;
+  renderer.getDrawingBufferSize(_grv);
+  const w = _grv.x | 0, h = _grv.y | 0;
+  if (w < 2 || h < 2) return;
+  if (!grade.tex || grade.w !== w || grade.h !== h) {
+    if (grade.tex) grade.tex.dispose();
+    grade.tex = new THREE.FramebufferTexture(w, h);
+    grade.tex.generateMipmaps = true;
+    grade.tex.minFilter = THREE.LinearMipmapLinearFilter; grade.tex.magFilter = THREE.LinearFilter;
+    grade.w = w; grade.h = h; grade.check = true;
+  }
+  try {
+    const gl = renderer.getContext();
+    if (grade.check) gl.getError();
+    renderer.copyFramebufferToTexture(grade.tex);
+    const tp = renderer.properties.get(grade.tex);
+    if (tp && tp.__webglTexture) { renderer.state.bindTexture(gl.TEXTURE_2D, tp.__webglTexture); gl.generateMipmap(gl.TEXTURE_2D); renderer.state.unbindTexture(); }
+    if (grade.check) {
+      grade.check = false;
+      const e = gl.getError();
+      if (e !== gl.NO_ERROR) { grade.ok = false; grade.err = e; gradeFree(); console.warn('grade: this drawing buffer cannot be copied (' + e + '); off for this session'); return; }
+    }
+    grade.copied++;
+    const U = grade.mesh.material.uniforms, G = grade.cur, pr = renderer.getPixelRatio();
+    let y0 = 0, y1 = h;
+    if (band && letterbox) { renderer.getSize(_grs); const sy = h / Math.max(1, _grs.y); y0 = letterbox.y * sy; y1 = Math.min(h, (letterbox.y + letterbox.h) * sy); }
+    U.map.value = grade.tex; U.res.value.set(w, h); U.box.value.set(0, y0, w, y1);
+    U.black.value = G.black; U.contrast.value = G.contrast; U.sat.value = G.sat; U.glow.value = G.glow; U.knee.value = G.knee;
+    U.grain.value = G.grain; U.vig.value = G.vignette; U.split.value = G.split * pr;
+    U.lod.value = Math.max(1, Math.log2(Math.max(2, y1 - y0) / 90));
+    U.seed.value = (grade.seed = (grade.seed + 37.31) % 1000);
+    U.shadowC.value.set(G.shadow[0], G.shadow[1], G.shadow[2]); U.highC.value.set(G.high[0], G.high[1], G.high[2]);
+    renderer.autoClear = false;
+    renderer.render(grade.scene, grade.cam);
+    renderer.autoClear = true;
+    grade.drawn++;
+  } catch (err) { grade.ok = false; gradeFree(); renderer.autoClear = true; console.warn('grade: off for this session', err); }
+}
 /* the heart. Beats are SPIKES on the wall clock — { t, kind } with kind 0 a beat, 1 an early wide one, 2 one that
    never comes — so the monitor can draw the P wave before a beat that has not landed yet and the T wave after one
    that has, and a page that freezes for a second draws the beats it missed without playing them late */
@@ -11510,6 +11664,7 @@ function kitReset() {
   trem.k = trem.to = 0; trem.t = 0; trem.last = 0;   // v22.0: nor shaking
   coldOff();                             // v22.0: nor cold — no chill at the edges, his own heart back, no smear
   pressOff();                            // v29.0 (seam 81): nor the picture still pressed in from its edges
+  gradeReset();                          // v33.0 (seam 94): and the film's look exactly the chapter's own (kit.grade undone)
   kitLensOff();                          // v26.0: nor with a borrowed lens (the forty-seventh seam)
   hushOff();                             // v26.0: nor with the world's sound still closed down (the forty-eighth)
   activeSpot = null;
@@ -13465,6 +13620,7 @@ const KIT = {
   buzz: kitBuzz,                   // v28.0: the phone buzzed by a chapter, in play or a film (the seventy-second seam)
   smear: kitSmear,                 // v22.0: the picture lagging behind his eyes (the thirty-fifth)
   press: kitPress,                 // v29.0: the picture pressed in from every edge (the eighty-first seam)
+  grade: kitGrade,                 // v33.0: the film's look eased to a moment's own (the ninety-fourth seam)
   shove: kitShove,                 // v31.0: a force pushing HIM back, along the walls, his look tipped and given back (the eighty-fifth seam)
   pressState: () => ({ k: +press.k.toFixed(3), to: press.to, cine: press.cine }),
   getPulse: () => (kitPulse ? { bpm: kitPulse.bpm, to: kitPulse.to, erratic: kitPulse.erratic } : null),
@@ -24799,6 +24955,7 @@ function tick(now = 0) {
   chillTick();         // v22.0: the cold at the edges of his sight (kit.chill)
   smearTick();         // v22.0: and the picture lagging behind his eyes (kit.smear)
   pressTick();         // v29.0: and the picture pressed in from every edge (kit.press)
+  gradeTick();         // v33.0 (seam 94): and the film's look, read from the chapter and eased (kit.grade)
   updatePulse(dt);
   /* v8.6: A LIGHT AT ZERO STILL COSTS EVERY PIXEL. three.js compiles the
      shader for the lights it COLLECTS, and it collects a light whether or
@@ -24927,6 +25084,7 @@ function tick(now = 0) {
   if (OPT.lightMem) lightMemTick();      // v15: a compile on screen is remembered for the next curtain
   if (press.k > 0.002) pressPass(band);   // v29.0 (seam 81): kit.press — a no-op unless a chapter asked
   if (smear.k > 0.002 || smear.at >= 0) smearPass();   // v22.0: kit.smear — a no-op unless a chapter asked
+  if (grade.decl) gradePass(band);       // v33.0 (seam 94): the film's look — a no-op unless the chapter declares it
   } finally { if (band) renderer.setScissorTest(false); }   // never left on, whatever a pass did
 }
 /* v15: THE LETTERBOX IS NOT SHADED. Every film and scene draws two opaque
@@ -25371,6 +25529,8 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
                  },
                  /* v29.0 (seam 81): the pressure, for the fixture and the probes — its level, its copies and draws */
                  shove: () => ({ on: shove.on, t: +shove.t.toFixed(3), secs: shove.secs, m: shove.m, done: +shove.done.toFixed(4), laid: shove.laid, n: shove.n }),   // v31.0 (seam 85)
+                 grade: () => ({ decl: !!grade.decl, live: gradeLive(), ok: grade.ok, err: grade.err, drawn: grade.drawn, copied: grade.copied, calls: grade.calls,
+                                 tex: !!grade.tex, built: !!grade.mesh, easing: !!grade.to, cur: grade.cur ? JSON.parse(JSON.stringify(grade.cur)) : null }),   // v33.0 (seam 94)
                  press: () => ({ k: +press.k.toFixed(3), to: press.to, beat: +press.beat.toFixed(3), cine: press.cine, live: pressLive(),
                                  ok: press.ok, err: press.err, drawn: press.drawn, copied: press.copied, calls: press.calls,
                                  tex: !!press.tex, built: !!press.mesh, tint: press.tint ? press.tint.slice() : null, beatK: press.beatK, flare: press.flare }),
