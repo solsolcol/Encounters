@@ -770,6 +770,16 @@
     fade(3.4, 3.8, 0, 0);
   };
 
+  /* v33.0 · the hundred-and-first and hundred-and-second seams: a film with TITLES over it (api.title) and CREDITS rising
+     (api.roll), each a pure function of the film's clock, both gone with the film */
+  const fiTitles = (c, s, api) => {
+    const { fade, step, title, roll } = api;
+    title(0.2, 1.8, { lines: [{ text: 'The fixture', cls: 'main' }, { text: 'A film with titles', cls: 'sub' }], inS: 0.4, outS: 0.4 });
+    roll(1.9, 3.4, [{ title: 'The fixture' }, { gap: true }, { head: 'The people' }, { text: 'Nobody at all' }]);
+    fade(3.4, 3.7, 0, 0);
+    step(3.8, () => {});
+  };
+
   /* v25.5 · the forty-third seam: a film's fade in a COLOUR (a white flash over the whole screen), up and down again,
      and a plain fade after it: the black must be the black again */
   const fiFlash = (c, s, api) => {
@@ -834,7 +844,7 @@
 
   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).chtest = Object.assign(DATA, {
     build,
-    films: { probe: fiProbe, climb: fiClimb, choose: fiChoose, phone: fiPhone, flash: fiFlash, keepView: fiKeepView, lay: fiLay, press: fiPress },
+    films: { probe: fiProbe, climb: fiClimb, choose: fiChoose, phone: fiPhone, titles: fiTitles, flash: fiFlash, keepView: fiKeepView, lay: fiLay, press: fiPress },
     scenes: [scTake, scBreak, scLook, scLeave]
   });
 })();

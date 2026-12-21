@@ -87,14 +87,16 @@
    "who": "ch",
    "at": "text",
    "where": "his room, after he puts his bag down (R33's F2): her first message through the wall, read in her voice as it comes (the plan's 20.2 F2 draft, its words as drafted)",
-   "text": "My window faces the train. Yours?"
+   "text": "My window faces the train. Yours?",
+   "secs": 2.79
   },
   {
    "key": "zv55t1",
    "who": "zv",
    "at": "text",
    "where": "his room (R33's F2): his reply, typed (mine: two words, as he texts her in A)",
-   "text": "Mine too."
+   "text": "Mine too.",
+   "secs": 2.05
   },
   {
    "key": "zv55r1",
@@ -856,7 +858,8 @@
    "at": "close",
    "where": "the season's close at dawn (R33's F4): his last thought, the case file's own lesson, word for word",
    "text": "I could receive the signal. Something could speak through me.",
-   "thought": true
+   "thought": true,
+   "secs": 4.09
   },
   {
    "key": "zv55e2",
@@ -864,7 +867,8 @@
    "at": "close",
    "where": "the season's close at dawn (R33's F4): his last thought, the case file's own lesson, word for word",
    "text": "But actually understanding what was said needs another level of cultivation entirely.",
-   "thought": true
+   "thought": true,
+   "secs": 5.37
   }
  ]
 }

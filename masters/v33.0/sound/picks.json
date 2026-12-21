@@ -407,6 +407,45 @@
   "where": "a glimpse's thing in Spirit Vision: a faint hum, louder nearer, to be found by (R33's C4)",
   "why": "steady: its level swings 4.2 dB with no hole; b, louder, swings 26.8 dB with two holes in its body, no hum (a: 100 % where a phone plays, loudest 50 ms -15.1 dBFS (others, phone/loudest: b 1.00/-13.2))"
  },
+ "u55passby": {
+  "kind": "fx",
+  "take": "u55passby_a",
+  "where": "the hotel at one in the morning (R33's E3): two guests passing outside his door with a suitcase, heard through it (the chapter clock)",
+  "af": "atrim=start=0.12,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "headcut": 0.12,
+  "hit": 3.65,
+  "why": "a: 35 % where a phone plays, loudest 50 ms -24.4 dBFS (others, phone/loudest: b 0.38/-28.9); its 0.15 s silent head cut"
+ },
+ "u55herbreath": {
+  "kind": "loop",
+  "take": "u55herbreath_b",
+  "where": "Cheryl's fear heard (R33's E3): her breathing, close, while she is frightened beside him",
+  "why": "a clean loop: its seam 1 dB (a's 15 dB jump at the seam would knock every 8 s) (b: 100 % where a phone plays, loudest 50 ms -35.6 dBFS (others, phone/loudest: a 1.00/-33.5))"
+ },
+ "u55sob": {
+  "kind": "fx",
+  "take": "u55sob_a",
+  "where": "Cheryl's swallowed sob (R33's E3)",
+  "af": "atrim=start=0.12,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "headcut": 0.12,
+  "hit": 1.8,
+  "why": "a: 95 % where a phone plays, loudest 50 ms -19.2 dBFS (others, phone/loudest: b 0.98/-24.4 REFUSED (\"Pfft!\")); its 0.15 s silent head cut"
+ },
+ "u55zbreath": {
+  "kind": "loop",
+  "take": "u55zbreath_b",
+  "where": "his own breath in the tense moments (R33's E3): DON'T MOVE, the quiet before a quick moment",
+  "why": "b: 84 % where a phone plays, loudest 50 ms -42.7 dBFS (others, phone/loudest: a 0.89/-44.9)"
+ },
+ "u55herwalk": {
+  "kind": "fx",
+  "take": "u55herwalk_b",
+  "where": "Cheryl's footsteps on the carpet as she hurries (R33's E3)",
+  "af": "atrim=start=0.22,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "headcut": 0.22,
+  "hit": 2.19,
+  "why": "b: 97 % where a phone plays, loudest 50 ms -24.1 dBFS (others, phone/loudest: a 0.98/-31.5); its 0.25 s silent head cut"
+ },
  "u55bang2": {
   "kind": "fx",
   "take": "u55bang_d",
@@ -424,6 +463,14 @@
   "headcut": 0.22,
   "hit": 0.76,
   "why": "c: 35 % where a phone plays, loudest 50 ms -28.1 dBFS (the pick, u55bang, is b); its 0.25 s silent head cut"
+ },
+ "u55dingfar": {
+  "kind": "fx",
+  "take": "u55ding_b",
+  "where": "the hotel at one in the morning: the lift's bell far down the corridor, through his door (the chapter clock)",
+  "af": "lowpass=f=1000,lowpass=f=1000,aecho=0.7:0.5:60|130:0.35|0.22,volume=-3dB",
+  "hit": 0.24,
+  "why": "u55ding's pick (b) heard from further off: lowpass=f=1000,lowpass=f=1000,aecho=0.7:0.5:60|130:0.35|0.22,volume=-3dB"
  },
  "u55marrive": {
   "kind": "stem",
@@ -530,6 +577,22 @@
   "loop": true,
   "where": "the season's close, under the episode card that follows the last chapter of the season",
   "why": "take b: 89 % where a phone plays, its body level from 13 to 46 s (a has a hole at 14 to 16 s); a loop of 28.3 s; as made a phone plays it at -21.0 dBFS, peak -2.0"
+ },
+ "u55theme": {
+  "kind": "stem",
+  "wav": "u55theme.wav",
+  "ch": 2,
+  "loop": false,
+  "where": "THE FINALE'S THEME (R33's E1): under the opening's titles over Bangkok at night, and the season's close at dawn with its credits",
+  "why": "candidate A, take a, until his ear: a phone plays 79 % of it (A b 40 %, B a 31 %, B b 67 %); its quiet first 5 s the khim alone, its body whole to 86 s"
+ },
+ "u55mrise": {
+  "kind": "stem",
+  "wav": "u55mrise.wav",
+  "ch": 2,
+  "loop": true,
+  "where": "THE EXCHANGE's rising layer (R33's E2): under ANSWER IT, higher and louder round by round, held down while a round is open",
+  "why": "take d: all of it where a phone plays, nothing under 120 Hz, holes only at its two ends (c holes at 3 and 6 s; a and b, asked for a pulse and a sub drone, 99 % and 86 % under 120 Hz); a loop from its body"
  },
  "u55vison": {
   "kind": "copy",

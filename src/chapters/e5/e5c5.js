@@ -98,7 +98,16 @@
     hemi: [0xf4f0ea, 0x7a6e62, 1.05], key: [0xffe6c4, 1.05, -0.8, 2.2, -2.0], fill: [0xa8b8d4, 0.32],
     sun: 0.4,
     vmHemi: [0xf4f0ea, 0x7a6e62, 0.92], vmKey: [0xffeed4, 0.72] });
-  const PRESETS = { ROOM, LAMPS, HALL, HALL12, LOBBY, STREET, TAXI, MORNING };
+  /* (R33, the AAA pass's F4: "the season's close: dawn over Bangkok") THE STREET AT FIRST LIGHT, after the night: the sky deep
+     blue overhead going to peach and gold at the horizon, the road's haze warm with it, a low sun down the street, the lamps
+     and the shops still lit a little */
+  const DAWN = sky({
+    stops: [[0.00, '#26345e'], [0.22, '#46507e'], [0.38, '#8c7a98'], [0.45, '#d89a84'], [0.50, '#f4bc8a'], [0.53, '#d8a07e'], [0.62, '#7c6670'], [1.00, '#3a3440']],
+    bg: 0x8c7a98, fog: [0xc8987e, 0.0095],
+    hemi: [0xffdcc4, 0x4a3e3c, 0.78], key: [0xffb47c, 0.85, -2.4, 0.9, 0.6], fill: [0x7c8cc0, 0.3],
+    sun: 0.3,
+    vmHemi: [0xffdcc4, 0x4a3e3c, 0.74], vmKey: [0xffc090, 0.55] });
+  const PRESETS = { ROOM, LAMPS, HALL, HALL12, LOBBY, STREET, TAXI, MORNING, DAWN };
   /* THE FILM'S LOOK, place by place (R32 and R33, 21 Dec 2026: the AAA pass's A1; the engine's ninety-fourth seam, `render.grade`,
      `kit.grade`): Until Dawn's chiaroscuro, "fear without just darkening everything down" (docs/research/V33.0-UNTILDAWN.md §1):
      real blacks (`black`, an S-curve's `contrast`), the shadows a little cool and the highlights warm (`shadow`, `high`), a glow
@@ -116,6 +125,8 @@
     STREET: GR({ black: 0.035, contrast: 0.4, sat: 1.1, glow: 0.75, knee: 0.55, vignette: 0.42, shadow: [0.84, 1.0, 1.12], high: [1.12, 1.0, 0.84] }),
     TAXI: GR({ black: 0.02, contrast: 0.36, glow: 0.7, knee: 0.55, vignette: 0.52, shadow: [0.86, 0.98, 1.12], high: [1.1, 1.0, 0.86] }),
     MORNING: GR({ black: 0.01, contrast: 0.2, glow: 0.25, knee: 0.8, grain: 0.02, vignette: 0.2, sat: 0.96, shadow: [0.98, 1.0, 1.03], high: [1.04, 1.0, 0.96] }),
+    /* (R33's F4) the dawn: warm and soft, the light blooming a little, the shadows cool */
+    DAWN: GR({ black: 0.015, contrast: 0.26, glow: 0.55, knee: 0.66, grain: 0.03, vignette: 0.34, sat: 1.05, shadow: [0.9, 0.96, 1.1], high: [1.1, 1.0, 0.88] }),
     /* (R33, the AAA pass's C4: "play as visions") A GLIMPSE'S OWN LOOK, laid over the place's while the vision shows and for a
        moment when what it showed comes true: drained and cold, its blacks crushed, its light blooming, a heavy dark edge and
        coarse grain, so a vision is never read as the room as it is (build 129's glimpses read as "a foggy picture of a
@@ -130,23 +141,23 @@
      line is voiced (the queue books its window by it and every film's times are built from it, so a measured take moves
      what follows it: v5.15). The names are QUOTED on purpose: build.py gives a sound to a chapter's own pack only when the
      chapter names it in quotes (v21.1). */
-  const SECS = {      // 98 of 98 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
+  const SECS = {      // 102 of 102 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
     /* Master Zavier (the player) */
-    'zv55o1': 3.69, 'zv55o4': 1.05, 'zv55o5': 6.65, 'zv55r1': 1.69, 'zv55r2': 5.15, 'zv55r3': 1.53, 'zv55k1': 2.17,
-    'zv55k2': 2.41, 'zv55k3': 2.17, 'zv55k4': 3.93, 'zv55h1': 1.93, 'zv55h2': 1.93, 'zv55m1': 4.69, 'zv55m2': 8.89,
-    'zv55l1': 12.49, 'zv55l2': 4.57, 'zv55l3': 2.33, 'zv55q1': 5.85, 'zv55q2': 7.53, 'zv55v1': 4.25, 'zv55v2': 3.45,
-    'zv55v3': 5.37, 'zv55v4': 2.73, 'zv55v5': 3.77, 'zv55v6': 3.05, 'zv55v7': 4.17, 'zv55v9': 4.09, 'zv55v10': 3.13,
-    'zv55v11': 8.57, 'zv55v12': 7.87, 'zv55a1': 1.85, 'zv55a9': 1.93, 'zv55a2': 2.65, 'zv55a3': 1.53,
-    'zv55a4': 3.45, 'zv55a5': 0.64, 'zv55a6': 0.65, 'zv55b1': 1.37, 'zv55b2': 1.05, 'zv55b3': 6.65, 'zv55c1': 2.81,
-    'zv55c2': 1.45, 'zv55c3': 7.53, 'zv55d1': 2.09, 'zv55d2': 0.89, 'zv55d3': 5.29, 'zv55A': 2.65, 'zv55B': 1.69,
-    'zv55C': 2.33, 'zv55D': 1.69,
+    'zv55o1': 3.69, 'zv55o4': 1.05, 'zv55o5': 6.65, 'zv55t1': 2.05, 'zv55r1': 1.69, 'zv55r2': 5.15, 'zv55r3': 1.53,
+    'zv55k1': 2.17, 'zv55k2': 2.41, 'zv55k3': 2.17, 'zv55k4': 3.93, 'zv55h1': 1.93, 'zv55h2': 1.93, 'zv55m1': 4.69,
+    'zv55m2': 8.89, 'zv55l1': 12.49, 'zv55l2': 4.57, 'zv55l3': 2.33, 'zv55q1': 5.85, 'zv55q2': 7.53, 'zv55v1': 4.25,
+    'zv55v2': 3.45, 'zv55v3': 5.37, 'zv55v4': 2.73, 'zv55v5': 3.77, 'zv55v6': 3.05, 'zv55v7': 4.17, 'zv55v9': 4.09,
+    'zv55v10': 3.13, 'zv55v11': 8.57, 'zv55v12': 7.87, 'zv55a1': 1.85, 'zv55a9': 1.93, 'zv55a2': 2.65,
+    'zv55a3': 1.53, 'zv55a4': 3.45, 'zv55a5': 0.64, 'zv55a6': 0.65, 'zv55b1': 1.37, 'zv55b2': 1.05, 'zv55b3': 6.65,
+    'zv55c1': 2.81, 'zv55c2': 1.45, 'zv55c3': 7.53, 'zv55d1': 2.09, 'zv55d2': 0.89, 'zv55d3': 5.29, 'zv55A': 2.65,
+    'zv55B': 1.69, 'zv55C': 2.33, 'zv55D': 1.69, 'zv55e1': 4.09, 'zv55e2': 5.37,
     /* Cheryl */
-    'ch55o6': 1.48, 'ch55k1': 3.68, 'ch55k0': 2.24, 'ch55k2': 2.19, 'ch55k3': 1.49, 'ch55k4': 3.03, 'ch55h1': 2.75,
-    'ch55h2': 2.35, 'ch55h3': 2.2, 'ch55m1': 0.99, 'ch55m2': 2.2, 'ch55m3': 2.03, 'ch55m4': 3.55, 'ch55a1': 1.37,
-    'ch55a2': 1.43, 'ch55a9': 3.2, 'ch55a3': 4.33, 'ch55a4': 1.84, 'ch55a5': 2.63, 'ch55a6': 1.55, 'ch55a7': 2.68,
-    'ch55b1': 2.62, 'ch55b2': 2.46, 'ch55b3': 2.44, 'ch55b4': 5.29, 'ch55b5': 1.73, 'ch55b6': 6.25, 'ch55c1': 3.01,
-    'ch55c2': 2.55, 'ch55c3': 7.58, 'ch55c4': 2.62, 'ch55d1': 3.21, 'ch55d2': 2.29, 'ch55d9': 2.58, 'ch55d8': 1.56,
-    'ch55d3': 5.39, 'ch55d4': 2.9, 'ch55d5': 2.65, 'ch55d6': 4.43,
+    'ch55o6': 1.48, 'ch55t1': 2.79, 'ch55k1': 3.68, 'ch55k0': 2.24, 'ch55k2': 2.19, 'ch55k3': 1.49, 'ch55k4': 3.03,
+    'ch55h1': 2.75, 'ch55h2': 2.35, 'ch55h3': 2.2, 'ch55m1': 0.99, 'ch55m2': 2.2, 'ch55m3': 2.03, 'ch55m4': 3.55,
+    'ch55a1': 1.37, 'ch55a2': 1.43, 'ch55a9': 3.2, 'ch55a3': 4.33, 'ch55a4': 1.84, 'ch55a5': 2.63, 'ch55a6': 1.55,
+    'ch55a7': 2.68, 'ch55b1': 2.62, 'ch55b2': 2.46, 'ch55b3': 2.44, 'ch55b4': 5.29, 'ch55b5': 1.73, 'ch55b6': 6.25,
+    'ch55c1': 3.01, 'ch55c2': 2.55, 'ch55c3': 7.58, 'ch55c4': 2.62, 'ch55d1': 3.21, 'ch55d2': 2.29, 'ch55d9': 2.58,
+    'ch55d8': 1.56, 'ch55d3': 5.39, 'ch55d4': 2.9, 'ch55d5': 2.65, 'ch55d6': 4.43,
     /* the night clerk */
     'ck55o1': 3.9, 'ck55o2': 2.1, 'ck55a1': 3.76, 'ck55a2': 1.78, 'ck55a3': 3.2, 'ck55b1': 3.76, 'ck55b2': 1.78,
     'ck55d1': 1.53,
@@ -162,6 +173,8 @@
     'ch55o6': ['ch', 'open', "Breakfast at seven?"],
     'zv55o4': ['zv', 'open', "Seven."],
     'zv55o5': ['zv', 'open', "The hotel gave us separate rooms beside each other. After checking in, we each went into our own."],
+    'ch55t1': ['ch', 'text', "My window faces the train. Yours?"],
+    'zv55t1': ['zv', 'text', "Mine too."],
     'zv55r1': ['zv', 'room', "Everything seemed normal."],
     'zv55r2': ['zv', 'room', "It seemed to come from one side of my room. Near the mirror."],
     'zv55r3': ['zv', 'room', "Hello?"],
@@ -252,11 +265,14 @@
     'zv55A': ['zv', 'card', "I sent her out, and let it talk."],
     'zv55B': ['zv', 'card', "It caught me at the door."],
     'zv55C': ['zv', 'card', "She shook me, like I told her to."],
-    'zv55D': ['zv', 'card', "I told her it was the pipes."]
+    'zv55D': ['zv', 'card', "I told her it was the pipes."],
+    'zv55e1': ['zv', 'close', "I could receive the signal. Something could speak through me."],
+    'zv55e2': ['zv', 'close', "But actually understanding what was said needs another level of cultivation entirely."]
   };
   /* which lines each place says, in the script's order (a film's builder reads its lines from here) */
   const SAID = {
     open: ['zv55o1', 'dr55o1', 'ck55o1', 'ck55o2', 'ch55o6', 'zv55o4', 'zv55o5'],
+    text: ['ch55t1', 'zv55t1'],
     room: ['zv55r1', 'zv55r2', 'zv55r3'],
     knock: ['ch55k1', 'ch55k0', 'zv55k1', 'ch55k2'],
     knockB: ['zv55k2', 'ch55k3', 'zv55k3', 'ch55k4', 'zv55k4'],
@@ -270,7 +286,8 @@
     endB: ['ch55b1', 'ch55b2', 'ch55b3', 'ch55b4', 'zv55b1', 'ch55b5', 'zv55b2', 'ck55b1', 'ck55b2', 'zv55b3', 'ch55b6'],
     endC: ['ch55c1', 'zv55c1', 'ch55c2', 'ch55c3', 'zv55c2', 'ch55c4', 'zv55c3'],
     endD: ['ch55d1', 'zv55d1', 'ch55d2', 'ch55d9', 'ch55d8', 'ch55d3', 'ch55d4', 'zv55d2', 'ch55d5', 'ck55d1', 'zv55d3', 'ch55d6'],
-    card: ['zv55A', 'zv55B', 'zv55C', 'zv55D']
+    card: ['zv55A', 'zv55B', 'zv55C', 'zv55D'],
+    close: ['zv55e1', 'zv55e2']
   };
   /* THE GAME'S POOLS (the plan's 9.3.8b; his R35): the lines each state of the way back and of the fight draws from, in
      the script's order (c_zvoice.js draws one, never the same twice inside its pool's length) */
@@ -283,7 +300,7 @@
   };
   /* the lines whose takes have landed and been measured (their rows carry `secs`): a line not in it has no take yet,
      and the play shows its words at once rather than wait for a sound that will not come (c_play.js sayLine) */
-  const VOICED = new Set(['zv55o1', 'dr55o1', 'ck55o1', 'ck55o2', 'ch55o6', 'zv55o4', 'zv55o5', 'zv55r1', 'zv55r2', 'zv55r3', 'ch55k1', 'ch55k0', 'zv55k1', 'ch55k2', 'zv55k2', 'ch55k3', 'zv55k3', 'ch55k4', 'zv55k4', 'ch55h1', 'ch55h2', 'zv55h1', 'ch55h3', 'zv55h2', 'ch55m1', 'zv55m1', 'ch55m2', 'ch55m3', 'zv55m2', 'ch55m4', 'zv55l1', 'zv55l2', 'zv55l3', 'zv55q1', 'zv55q2', 'zv55v1', 'zv55v2', 'zv55v3', 'zv55v4', 'zv55v5', 'zv55v6', 'zv55v7', 'zv55v9', 'zv55v10', 'zv55v11', 'zv55v12', 'ch55a1', 'ch55a2', 'zv55a1', 'ch55a9', 'zv55a9', 'zv55a2', 'ch55a3', 'zv55a3', 'ch55a4', 'zv55a4', 'ck55a1', 'ck55a2', 'ck55a3', 'ch55a5', 'ch55a6', 'zv55a5', 'ch55a7', 'zv55a6', 'ch55b1', 'ch55b2', 'ch55b3', 'ch55b4', 'zv55b1', 'ch55b5', 'zv55b2', 'ck55b1', 'ck55b2', 'zv55b3', 'ch55b6', 'ch55c1', 'zv55c1', 'ch55c2', 'ch55c3', 'zv55c2', 'ch55c4', 'zv55c3', 'ch55d1', 'zv55d1', 'ch55d2', 'ch55d9', 'ch55d8', 'ch55d3', 'ch55d4', 'zv55d2', 'ch55d5', 'ck55d1', 'zv55d3', 'ch55d6', 'zv55A', 'zv55B', 'zv55C', 'zv55D']);
+  const VOICED = new Set(['zv55o1', 'dr55o1', 'ck55o1', 'ck55o2', 'ch55o6', 'zv55o4', 'zv55o5', 'ch55t1', 'zv55t1', 'zv55r1', 'zv55r2', 'zv55r3', 'ch55k1', 'ch55k0', 'zv55k1', 'ch55k2', 'zv55k2', 'ch55k3', 'zv55k3', 'ch55k4', 'zv55k4', 'ch55h1', 'ch55h2', 'zv55h1', 'ch55h3', 'zv55h2', 'ch55m1', 'zv55m1', 'ch55m2', 'ch55m3', 'zv55m2', 'ch55m4', 'zv55l1', 'zv55l2', 'zv55l3', 'zv55q1', 'zv55q2', 'zv55v1', 'zv55v2', 'zv55v3', 'zv55v4', 'zv55v5', 'zv55v6', 'zv55v7', 'zv55v9', 'zv55v10', 'zv55v11', 'zv55v12', 'ch55a1', 'ch55a2', 'zv55a1', 'ch55a9', 'zv55a9', 'zv55a2', 'ch55a3', 'zv55a3', 'ch55a4', 'zv55a4', 'ck55a1', 'ck55a2', 'ck55a3', 'ch55a5', 'ch55a6', 'zv55a5', 'ch55a7', 'zv55a6', 'ch55b1', 'ch55b2', 'ch55b3', 'ch55b4', 'zv55b1', 'ch55b5', 'zv55b2', 'ck55b1', 'ck55b2', 'zv55b3', 'ch55b6', 'ch55c1', 'zv55c1', 'ch55c2', 'ch55c3', 'zv55c2', 'ch55c4', 'zv55c3', 'ch55d1', 'zv55d1', 'ch55d2', 'ch55d9', 'ch55d8', 'ch55d3', 'ch55d4', 'zv55d2', 'ch55d5', 'ck55d1', 'zv55d3', 'ch55d6', 'zv55A', 'zv55B', 'zv55C', 'zv55D', 'zv55e1', 'zv55e2']);
   /* who speaks, as a caption names them (a line whose take has not landed is shown, not lost) */
   const WHO = { zv: "Master Zavier", ch: "Cheryl", ck: "the night clerk", dr: "the taxi driver" };
   /* LINES END */
@@ -399,7 +416,10 @@
        THE EXCHANGE's three layers, the cards', the season's close */
     ambience: { beds: [['u55bac', 0], ['u55bcor', 0], ['u55bcity', 0], ['u55blobby', 0], ['u55bstreet', 0], ['u55btaxi', 0],
                        ['u55mroom', 0], ['u55chant', 0], ['u55mxhigh', 0], ['u55mxheld', 0], ['u55mcard', 0], ['u55mclose', 0],
-                       ['u55glimhum', 0]] },   // (R33's C4: a glimpse's hum in Spirit Vision, louder the nearer he stands: c_play.js glimTick)
+                       ['u55glimhum', 0],      // (R33's C4: a glimpse's hum in Spirit Vision, louder the nearer he stands: c_play.js glimTick)
+                       /* (R33's E2 and E3: THE EXCHANGE's rising layer, higher and louder round by round; Cheryl's frightened breath
+                          close by; his own held breath in DON'T MOVE and the quiet before a catch) */
+                       ['u55mrise', 0], ['u55herbreath', 0], ['u55zbreath', 0]] },
     voiceLine: null,
 
     words: {
@@ -464,6 +484,22 @@
       mapScores: 'Knocks answered {e} of 6. Quick moments {q} of {m}. Visions {v} of 3.', mapHeld: 'You held still.', mapMoved1: 'You moved once.', mapMoved: 'You moved {n} times.',
       mapCaught: 'You caught her.', mapFell: 'She fell and hurt her wrist.',
       mapHelloNote: 'It heard you. The banging came to your wall.',
+      /* (R33, the AAA pass's E1 and F2 to F4: the opening's titles over Bangkok at night; her first message in his room, on his
+         phone's screen; the season's close at dawn, its credits rolling) */
+      titleSeries: 'Master Z\'s Encounters',
+      titleSeason: 'Season 1 Finale',
+      phoneCheryl: 'Cheryl',
+      phoneCherylSub: 'Room 916',
+      phoneTyping: 'typing…',
+      credSeason: 'Season 1',
+      credEpisodes: 'The season',
+      credPeople: 'The people',
+      credNames: 'Master Zavier\nMa\nThe tang-ki\nThe encik\nAjahn Krukai\nPong\nLersi Chin\nGrandmaster Pho\nTon\nRavi, Mala and Amma\nJun\nGrace\nMarcus\nDarren\nDesmond\nPim\nAuntie Lily\nRyan\nJason\nUncle Benny\nAuntie Rose\nMei Ling\nCheryl',
+      credBased: 'Based on the case files of',
+      credSource: 'Master Z\'s Spiritual Encounters',
+      credSourceBy: 'Triple Gem Affiliation Consultancy, Singapore',
+      credThanks: 'With thanks to',
+      credEnd: 'Thank you for playing.',
       cardEcho: 'Rhythms answered: {n} of 6',
       cardStill: 'DON’T MOVE: you held still', cardFlinch: 'DON’T MOVE: you moved {n} times', cardFlinch1: 'DON’T MOVE: you moved once',
       cardQuick: 'Quick moments in time: {n} of {m}',
@@ -500,7 +536,10 @@
     'u55mxhigh', 'u55phone', 'u55plane', 'u55quick', 'u55rack', 'u55rap1', 'u55rap2', 'u55rap3', 'u55scream', 'u55shard', 'u55siren',
     'u55slide', 'u55switch', 'u55taxidoor', 'u55tep1', 'u55tep2', 'u55tep3', 'u55tep4', 'u55tone', 'u55trainfar', 'u55trainnear',
     'u55tray', 'u55visbed', 'u55visheart', 'u55vismus', 'u55visoff', 'u55vison', 'u55wall1', 'u55wall2', 'u55wall3', 'u55wallback',
-    'u55wallsnarl'
+    'u55wallsnarl',
+    /* (R33, 21 Dec 2026: the AAA pass's sound and story: the finale's theme, the exchange's rising layer, the hotel at one in the
+       morning (two guests passing his door, the lift far off), her breath, her steps and a swallowed sob, his held breath) */
+    'u55theme', 'u55mrise', 'u55passby', 'u55dingfar', 'u55herbreath', 'u55herwalk', 'u55sob', 'u55zbreath'
   ];
   const SND55 = new Set(U55_SOUNDS);
   /* ================================================================ THE WORLD'S PLAN (the tracker's M4; the plan's 6). Read
@@ -5075,7 +5114,7 @@
         [0.6016, 0.2422], [0.9228, 0.2507], [0.1272, 0.2493], [0.9289, 0.2493], [0.4371, 0.2539], [0.596, 0.2552], [0.6127, 0.2548], [0.2344, 0.2644],
         [0.7497, 0.2678], [0.7835, 0.2715], [0.8311, 0.3067], [0.4451, 0.3471], [0.5581, 0.3479], [0.8453, 0.3918], [0.8115, 0.3913]] }
     };
-    const CITYS = { lamps: [], trains: [] };
+    const CITYS = { lamps: [], trains: [], hold: null };
     /* (build 17) the street's train on the viaduct (the opening: "a train slides by above, lit and nearly empty"): its group,
        running by itself on the wall clock unless a film holds it (WORLD.skyTrain) */
     const SKYTRAIN = { g: null, auto: true, len: 0 };
@@ -5182,7 +5221,7 @@
       const t = performance.now() / 1000;
       for (const L of CITYS.lamps) { const f = ((t / L.per) + L.ph) % 1; L.m.opacity = f < 0.42 ? 0.85 : 0.1; }
       if (SKYTRAIN.g && SKYTRAIN.auto) skyTrainAt(-240 + 11 * (t % 60));
-      for (const T of CITYS.trains) { const per = 44, ph = (t % per) / 22, L = T.m.uniforms.len.value;   // (a crossing of 22 s, then 22 s of empty viaduct)
+      for (const T of CITYS.trains) { const per = 44, ph = CITYS.hold != null ? CITYS.hold : (t % per) / 22, L = T.m.uniforms.len.value;   // (a crossing of 22 s, then 22 s of empty viaduct; R33's F2: a film may hold where it is)
         const h0 = 1.05 + L, h1 = T.uA - 0.02;                                                    // (from wholly past the band's right end to wholly gone at the deck's left)
         T.m.uniforms.head.value = ph <= 1 ? h0 - (h0 - h1) * ph : -1; }
     }
@@ -6079,7 +6118,9 @@
       LOBBY:   ROOMLIGHTS(1, 1),
       STREET:  ROOMLIGHTS(1, 1),
       TAXI:    ROOMLIGHTS(1, 1),
-      MORNING: Object.assign(ROOMLIGHTS(0, 0), { lobby: 0.5, street: 0.2 })
+      MORNING: Object.assign(ROOMLIGHTS(0, 0), { lobby: 0.5, street: 0.2 }),
+      /* (R33's F4) the season's close at first light: the street's lamps and shops still a little lit */
+      DAWN: Object.assign(ROOMLIGHTS(0, 0), { lobby: 0.6, street: 0.45 })
     };
     let lookNameW = 'ROOM';
     const lookOver = {};
@@ -6144,6 +6185,7 @@
       lampsAll(9, 1); lampsAll(12, 1);
       for (const n of Object.keys(ROOMS)) { curtainsAt(n, 0); mirrorPose(n, 'hang'); mirrorAt(n, 0); mirrorMarks(n, null); tvStatic(n, 0); }
       glimmer(null);
+      CITYS.hold = null; SKYTRAIN.auto = true;          // (R33's F2 and F4: a film's held trains go back to their own clocks)
       liftNum('9'); bkScreen(0);
       for (const k of Object.keys(lookOver)) delete lookOver[k];
       gradeOver = null; worldGrade.laid = false;
@@ -6208,6 +6250,9 @@
     const WORLD = { things, look: worldLook, lookName: () => lookNameW, light: worldLight, gradeOver: worldGradeOver, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, liftCall, liftNum, lampK, lampsAll,
                     curtainsAt, mirrorAt, mirrorPose, mirrorFx, FLOORS, ROOMS, bagOn, taxi: taxiG, bkScreen, taxiAt, cabAt, cabWorld, CAB, TAXI_REST, streetTraffic, mirrorMarks, tvStatic, glimmer,
                     skyTrain: (x) => { SKYTRAIN.auto = x == null; if (x != null) skyTrainAt(x); },
+                    /* (R33's F2) the train in the city through the ninth floor's windows: its crossing held at u (0 its head entering
+                       at the band's right end, 1 gone at the left), null back to its own clock */
+                    cityTrain: (u) => { CITYS.hold = u == null ? null : Math.max(0, Math.min(1.2, u)); },
                     place: { FL9, FL12, LOB, COR, BAYS, CAR, RIN, LB, DESK, BR, ST, B914, B916, ZSHARE, doorZ },
                     state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), pocket: pocketW,
                                     doors: { '914': FLOORS[9].doors['914'].k, '916': FLOORS[9].doors['916'].k },
@@ -8435,7 +8480,16 @@
     }
     function putBag() {
       if (phase !== 'room' || play.found.has('b') || play.busy) return false;
-      got('b'); sfx55('u55rack', 0.8, panTo(SPOT.rack.x, SPOT.rack.z)); objectiveFor({ complete: true });
+      got('b'); sfx55('u55rack', 0.8, panTo(SPOT.rack.x, SPOT.rack.z));
+      if (play.found.has('t') || !kit) { objectiveFor({ complete: true }); return true; }
+      /* (R33, 21 Dec 2026: the AAA pass's F2, "Cheryl, a person before the fear") HER FIRST MESSAGE: the order done and nothing
+         new offered (v21.21) until his phone has buzzed, her message has come through the wall and he has answered it, the
+         train crossing the city below his window as it comes (c_yfilm.js picText, z_tail.js filmText); its receipt ('t')
+         keeps a Continue from showing it again */
+      kit.objective(null, { complete: true }); kit.waypoint(null);
+      play.busy = true;
+      const run = play.run;
+      after(1.1, () => { if (!live(run)) return; film('text', () => { play.busy = false; got('t'); objectiveFor(); }); });
       return true;
     }
     function closeCurtains() {
@@ -8657,10 +8711,12 @@
        its clock by its picture, c_yfilm.js; a film that asks nothing keeps what was playing); under the cards after an
        ending by the cards' (the lesson card's bed; the season's close once the episode card is up). Eased on wall time.
        (a bed's short name is never a sound's name: the assembler reads quoted names) */
-    const BED_NAMES = ['ac', 'cor', 'city', 'lobby', 'street', 'taxi', 'room', 'xlow', 'xhigh', 'xheld', 'card', 'close', 'glim'];
+    const BED_NAMES = ['ac', 'cor', 'city', 'lobby', 'street', 'taxi', 'room', 'xlow', 'xhigh', 'xheld', 'card', 'close', 'glim', 'rise', 'herb', 'zb'];
     const BED_SND = { ac: 'u55bac', cor: 'u55bcor', city: 'u55bcity', lobby: 'u55blobby', street: 'u55bstreet', taxi: 'u55btaxi',
-                      room: 'u55mroom', xlow: 'u55chant', xhigh: 'u55mxhigh', xheld: 'u55mxheld', card: 'u55mcard', close: 'u55mclose', glim: 'u55glimhum' };   // (R28: the exchange's low layer is his whispered chant, never the struck drum heard as "a marching band")
-    const BED_EASE = { ac: 1.0, cor: 1.0, city: 1.0, lobby: 1.0, street: 1.0, taxi: 1.0, room: 2.0, xlow: 0.6, xhigh: 0.5, xheld: 1.2, card: 2.0, close: 1.6, glim: 0.45 };
+                      room: 'u55mroom', xlow: 'u55chant', xhigh: 'u55mxhigh', xheld: 'u55mxheld', card: 'u55mcard', close: 'u55mclose', glim: 'u55glimhum',
+                      rise: 'u55mrise', herb: 'u55herbreath', zb: 'u55zbreath' };   // (R33's E2 and E3: the exchange's rise, her breath, his held breath)   // (R28: the exchange's low layer is his whispered chant, never the struck drum heard as "a marching band")
+    const BED_EASE = { ac: 1.0, cor: 1.0, city: 1.0, lobby: 1.0, street: 1.0, taxi: 1.0, room: 2.0, xlow: 0.6, xhigh: 0.5, xheld: 1.2, card: 2.0, close: 1.6, glim: 0.45,
+                       rise: 0.6, herb: 0.8, zb: 0.7 };
     const BED_ON = new Set(['play', 'decide', 'menu', 'inventory', 'ledger', 'unlock', 'picture']);
     const BEDS = { mix: {}, at: {}, film: null, where: 'room' };
     for (const k of BED_NAMES) BEDS.mix[k] = 0;
@@ -8689,6 +8745,10 @@
         if (!hold) BEDS.mix[n] += (want[n] - BEDS.mix[n]) * (1 - Math.exp(-wdt / (BED_EASE[n] * fast)));
         if (B0[BEDS.at[n]]) B0[BEDS.at[n]][1] = SND55.has(BED_SND[n]) ? BEDS.mix[n] : 0;
       }
+      /* (R33's E2) a film may raise a bed's pitch (its `_rate`: the exchange's pad and its rise, a semitone up every two rounds);
+         every other moment plays each at its own (the bed's fourth value, main.js loopRate) */
+      { const RT = (!hold && st === 'cine' && BEDS.film && BEDS.film._rate) || null;
+        for (const n of ['xhigh', 'rise']) { const b = B0[BEDS.at[n]]; if (b) b[3] = RT && Number.isFinite(RT[n]) ? RT[n] : 1; } }
     }
     function soundReset() { for (const k of BED_NAMES) BEDS.mix[k] = 0; BEDS.film = null; BEDS.where = 'room'; bangAt.i = 0; ambReset();
       for (const b of DATA.ambience.beds) { b[1] = 0; if (b.length > 3) b[3] = 1; } }
@@ -8696,7 +8756,7 @@
        far siren, a plane, a motorbike, a train far off, one at a time from a seeded stream, panned, never while a line is
        said, only in the rooms (never while the banging is his to find, never in the question) */
     const AMB55 = { next: 20, seed: 5 };
-    const AMB_LIST = ['u55doorfar', 'u55ice', 'u55tray', 'u55minibar', 'u55siren', 'u55plane', 'u55moto', 'u55trainfar'];
+    const AMB_LIST = ['u55doorfar', 'u55ice', 'u55tray', 'u55minibar', 'u55siren', 'u55plane', 'u55moto', 'u55trainfar', 'u55passby', 'u55dingfar'];
     function ambRnd() { AMB55.seed = (AMB55.seed * 16807) % 2147483647; return (AMB55.seed - 1) / 2147483646; }
     function ambReset() { AMB55.next = dayClock.t + 20; AMB55.seed = 5; }
     function ambTick() {
@@ -8704,7 +8764,11 @@
       if (dayClock.t < AMB55.next) return;
       if (lineBusy()) { AMB55.next = dayClock.t + 2; return; }
       const n = AMB_LIST[Math.floor(ambRnd() * AMB_LIST.length) % AMB_LIST.length];
-      sfx55(n, 0.3 + 0.14 * ambRnd(), (ambRnd() * 2 - 1) * 0.7);
+      /* (R33's E3) two guests passing outside his door (her door, in her room), the lift's bell far down the corridor: heard
+         from the door's side of the room; everything else from anywhere about it */
+      const door = phase === 'room' ? SPOT.door914 : { x: FL9.x + RIN.x0 + 0.3, z: FL9.z + doorZ(B916) };
+      if (n === 'u55passby' || n === 'u55dingfar') sfx55(n, n === 'u55passby' ? 0.5 : 0.36, panTo(door.x, door.z));
+      else sfx55(n, 0.3 + 0.14 * ambRnd(), (ambRnd() * 2 - 1) * 0.7);
       AMB55.next = dayClock.t + 16 + 14 * ambRnd();
     }
     /* the lines and sounds each phase can ask for, warmed as it begins (v10.2) */
@@ -9370,7 +9434,7 @@
         },
         /* (the lens's own turn, which only an ending's knock aside writes, given back however the film ends: a skip in the
            middle of a knock leaves no frame after it to take it back) */
-        end() { F1.film = ''; camera.rotation.y = 0; if (kit && kit.press) kit.press(0); for (const n of Object.keys(WORLD.ROOMS)) { WORLD.mirrorPose(n, 'hang'); WORLD.mirrorAt(n, 0); if (WORLD.mirrorMarks) WORLD.mirrorMarks(n, null); } exRoomOff(); exReset(); if (onEnd) onEnd(); }
+        end() { F1.film = ''; camera.rotation.y = 0; if (kit && kit.press) kit.press(0); if (kit && kit.hush) kit.hush(0, { secs: 0 }); for (const n of Object.keys(WORLD.ROOMS)) { WORLD.mirrorPose(n, 'hang'); WORLD.mirrorAt(n, 0); if (WORLD.mirrorMarks) WORLD.mirrorMarks(n, null); } exRoomOff(); exReset(); if (onEnd) onEnd(); }
       };
     }
     /* (M6) THE EXCHANGE'S LIVE STATE (the plan's 9.5; written by y_endings.js's exchange as he answers, read by the ending's
@@ -9385,7 +9449,7 @@
     const EX0 = () => ({ on: false, shake: 0, ripple: 0, press: 0, pc: [0.44, 0.58], crack: 0, crackS: 2.4, tilt: 0, pose: 'hang', jolt: 0, joltAt: 0,
                          black: false, late: false, flinch: false, flinch1At: null, flinch2At: null, lastT: 0, pulled: false,
                          voice: 0, echo: false, cue: false, bangAt: -9, tapAt: -9, ep: 0, epT: 0, ans: 0, ewLast: 0,
-                         mk: null, mkEnd: -9, eph: '', eh: 0, esh: null, hurtAt: -9 });
+                         mk: null, mkEnd: -9, eph: '', eh: 0, esh: null, hurtAt: -9, rn: 0, zbT: 0 });
     const EX = EX0();
     function exReset() { Object.assign(EX, EX0()); if (EXGR.on && WORLD.gradeOver) { EXGR.on = false; WORLD.gradeOver(null, 0); } }
     /* (R32 and R33, 21 Dec 2026: the AAA pass's C1, ANSWER IT ON THE GLASS) THE KNOCKS' MARKS, from the round's live state (EX.mk,
@@ -9702,7 +9766,7 @@
       ];
       return stubFilm('knock', keys, [[0, 'LAMPS'], [T.her, 'HALL']], (t) => {
         /* (M8) his room's air, the corridor coming in as his door opens, his room's music under the knock's own (z_tail.js) */
-        bedsFilm({ ac: 0.3, cor: 0.45 * smo(c01(t / 1.1)), room: 0.55 });
+        bedsFilm({ ac: 0.3, cor: 0.45 * smo(c01(t / 1.1)), room: 0.55, herb: 0.4 * smo(c01((t - T.her) / 0.8)) });   // (R33's E3: her breath, frightened, at his door)
         WORLD.doorOpen(9, 914, t < T.her ? smo(c01(t / 1.1)) : 1);
         WORLD.doorOpen(9, 916, 1);
         herAt(D.cheryl.x, D.cheryl.z, D.cheryl.ry, t);
@@ -9730,7 +9794,7 @@
       return stubFilm('knockB', keys, [[0, 'HALL'], [T.end - 0.8, 'LAMPS']], (t) => {
         FT55 = t;
         /* (M8) the corridor, then her room's air as he follows her in; his room's music on under it all */
-        { const inn = smo(c01((t - T.follow) / 2.0)); bedsFilm({ cor: 0.45 * (1 - inn), ac: 0.5 * inn, room: 0.9 }); }
+        { const inn = smo(c01((t - T.follow) / 2.0)); bedsFilm({ cor: 0.45 * (1 - inn), ac: 0.5 * inn, room: 0.9, herb: 0.32 * (1 - inn) }); }
         WORLD.doorOpen(9, 914, 1);
         WORLD.doorOpen(9, 916, 1);
         /* (she turns to the blow at the turn, toward her door down the corridor, before she walks) */
@@ -9819,7 +9883,7 @@
         FT55 = t;
         /* (M8) her room's air; his room's music giving way to the room's turn (THE EXCHANGE's low, struck layer) as the blows
            begin: the night's motif heard first here */
-        { const k = smo(c01((t - T.b1) / 1.4)); bedsFilm({ ac: 0.4, city: 0.1, room: 1 - 0.7 * k, xlow: 0.8 * k }); }
+        { const k = smo(c01((t - T.b1) / 1.4)); bedsFilm({ ac: 0.4, city: 0.1, room: 1 - 0.7 * k, xlow: 0.8 * k, herb: 0.42 * k }); }
         WORLD.doorOpen(9, 916, 0);
         /* she backs away from the glass (her step-back take, still facing it), and her heel catches as the film stops on it */
         const ryG = toward(HER_GLASS, MC);
@@ -9852,7 +9916,7 @@
         /* (M8) the city's sound thins as the blows settle into their rhythm; the turn's layer under the feeling (the mirror's
            own music rises over it: z_tail.js), gone by her face; his room's music back under the question as it opens */
         { const th = smo(c01((t - T.rhythm) / 3.0)), fl = smo(c01((t - T.face) / 2.0)), q = smo(c01((t - T.end + 2.2) / 2.0));
-          bedsFilm({ ac: 0.4 - 0.25 * th, city: 0.1 * (1 - th), room: 0.3 * (1 - th) + q, xlow: 0.8 * (1 - fl) }); }
+          bedsFilm({ ac: 0.4 - 0.25 * th, city: 0.1 * (1 - th), room: 0.3 * (1 - th) + q, xlow: 0.8 * (1 - fl), herb: 0.38 * (1 - th) }); }
         WORLD.doorOpen(9, 916, 0);
         /* caught: steadied at his shoulder, turned to him; missed: on the carpet holding her wrist, and up again (her own
            takes) before the feeling */
@@ -10076,6 +10140,19 @@
         w.xhigh = EX.black && t < T.lobby ? 1 : exk * Math.min(1, 0.5 + 0.5 * (EX.voice || 0) + 0.3 * pr);
         w.xheld = qk * (1 - into(T.change + 1.0, 3.0));
         w.card = into(T.black - 0.4, 1.6);
+        /* (R33, 21 Dec 2026: the AAA pass's E2, "music that follows the danger second by second") THE RISE: a layer of tight
+           tremolo strings over the exchange, a little louder and higher each round of ANSWER IT (EX.rn, 1 to 6: a semitone up
+           every two rounds, its pad with it), held down while a round is open so it never fights the knocks he answers, up with
+           the shape pressing out at DON'T MOVE; gone in the quiet */
+        const rn = Math.max(0, Math.min(6, EX.rn || 0));
+        w.rise = EX.black ? 0 : exk * Math.min(1, (rn ? 0.24 + 0.12 * rn : 0.12) * (EX.echo ? 0.45 : 1) + 0.35 * pr);
+        const up = t < T.lobby ? Math.pow(2, 0.5 * Math.max(0, rn - 1) / 12) : 1;
+        w._rate = { xhigh: up, rise: up };
+        /* (E3: fear heard) her breath close by while she is in the room with it (B at his arm, C beside him), frightened, under
+           everything; his own held breath through DON'T MOVE and the moment before the mirror's hook gives (EX.zbT, laid by
+           y_endings.js's exchange) */
+        if ((k === 'B' || k === 'C') && Number.isFinite(T.link) && Number.isFinite(T.quiet)) w.herb = 0.42 * into(T.link + 0.5, 1.5) * (1 - into(T.quiet + 1.0, 2.0));
+        w.zb = EX.zbT || 0;
         return w;
       };
       /* (M8) the doors heard as the picture opens and shuts them: hers as she goes out (A, D) and as they leave (B), hers again as
@@ -10088,6 +10165,8 @@
         bedsFilm(endBeds(t));
         if (door0 >= 0) { doorAt('o', t, door0, 'u55door', 0.6, 0.2); doorAt('s', t, door1 + 0.5, 'u55doorshut', 0.6, 0.2); }
         if (k === 'B') doorAt('b', t, T.ch55b2 - 0.6, 'u55door', 0.6, 0);
+        /* (R33's E3) her steps on the carpet as she goes out (A, D) */
+        if ((k === 'A' || k === 'D') && her0 > 0) doorAt('hw', t, her0, 'u55herwalk', 0.5, 0.15);
         if ((k === 'A' || k === 'D') && Number.isFinite(T.out)) { doorAt('x', t, T.out + 3.4, 'u55door', 0.55, 0); if (k === 'D') doorAt('d', t, T.out + 0.6, 'u55door', 0.45, 0.4); }
         /* (D: his phone's screen lights a quarter of a second before her words are read) */
         if (k === 'D') WORLD.bkScreen(t >= T.after && Number.isFinite(T.ch55d6) ? smo(c01((t - T.ch55d6 + 0.25) / 0.2)) : 0);
@@ -10156,9 +10235,55 @@
       });
     }
 
+    /* ================================================================ (R33, 21 Dec 2026: the AAA pass's F2) HER FIRST MESSAGE,
+       in his room after he puts his bag down (its clock TX55, z_tail.js): his phone buzzes; his eyes go from where he stands to
+       his window and down to the city, where the lit train crosses the viaduct as her message comes through the wall ("My window
+       faces the train. Yours?"); he answers; his eyes come back to where they were, so play takes up exactly where it left. No
+       hand is drawn: his phone is the film's own screen over the picture (api.phone, the forty-eighth seam). The window's
+       city is the ninth floor's band, 62 m out, its train held by the film (WORLD.cityTrain); his look down to the viaduct and
+       a narrower lens put the train in the upper half of a phone's picture, clear of the phone's screen at its foot */
+    function picText(T) {
+      const ry = yaw.rotation.y, p = pitch.rotation.x, fx = -Math.sin(ry) * Math.cos(p), fz = -Math.cos(ry) * Math.cos(p);
+      const home = [yaw.position.x, yaw.position.y, yaw.position.z], homeAt = [home[0] + fx * 4, home[1] + Math.sin(p) * 4, home[2] + fz * 4];
+      const R = ROOMS.r914, WIN = [R.X(RIN.D - 0.4), 1.45, R.Z(R.W / 2)];
+      const dx = WIN[0] - home[0], dz = WIN[2] - home[2], dl = Math.hypot(dx, dz) || 1;
+      const OUT = [home[0] + dx / dl * 62, home[1] - 20, home[2] + dz / dl * 62];
+      const keys = [keyAt(0, 'home', home, homeAt, { fp: 72, fd: 72 }),
+                    keyAt(T.turn, 'home', home, homeAt, { fp: 72, fd: 72 }),
+                    keyAt(T.turn + 1.6, 'win', home, OUT, { fp: 52, fd: 50 }),
+                    keyAt(T.back, 'win', home, OUT, { fp: 50, fd: 48 }),
+                    keyAt(T.back + 1.5, 'home', home, homeAt, { fp: 72, fd: 72 }),
+                    keyAt(T.end, 'home', home, homeAt, { fp: 72, fd: 72 })];
+      const was = lookName;
+      return stubFilm('text', keys, [[0, was]], (t) => { hideF(cast.cheryl); WORLD.cityTrain(0.42 + 0.55 * c01((t - T.train) / Math.max(0.5, T.back + 0.4 - T.train))); },
+                      null, () => { WORLD.cityTrain(null); });
+    }
+
+    /* ================================================================ (R33, the AAA pass's F4) THE SEASON'S CLOSE: dawn over
+       Bangkok, after the season's last card (the engine's hundredth seam, `closing`; its clock CL55, z_tail.js). The street
+       below the hotel at first light (DAWN: deep blue overhead, peach and gold where the road meets the haze), the night's
+       lamps still a little lit; from the porch's level his eyes rise slowly over the road, down the street toward the haze,
+       as the first train of the morning slides away along the viaduct; his last thought; the credits roll over the picture
+       held dim (never black, v7.7) to the theme's end. Nobody in it: the night is over. The opening's crane came DOWN into
+       this street at night; this one goes UP out of it at dawn */
+    function picClose(T) {
+      const PL = WORLD.place, zc = (PL.ST.road[0] + PL.ST.road[1]) / 2, x0 = LOB.x - 2;
+      const E0 = [x0, 1.7, zc + 0.6], A0 = [x0 - 60, 4.2, zc + 0.2];
+      const E1 = [x0 - 9, 8.2, zc + 0.9], A1 = [x0 - 90, 9.5, zc];
+      const keys = [keyAt(0, 'dawn', E0, A0, { fp: 60, fd: 52, focus: false }),
+                    keyAt(T.roll, 'dawn', E1, A1, { fp: 58, fd: 50, focus: false }),
+                    keyAt(T.end, 'dawn', [E1[0] - 4, E1[1] + 0.6, E1[2]], A1, { fp: 58, fd: 50, focus: false })];
+      return stubFilm('close', keys, [[0, 'DAWN']], (t) => {
+        hideF(cast.cheryl);
+        if (WORLD.lookName() !== 'DAWN') WORLD.look('DAWN');
+        WORLD.skyTrain(x0 - 6 - 7.5 * t);
+        bedsFilm({ street: 0.3 });
+      }, null, () => { WORLD.skyTrain(null); WORLD.look('ROOM'); });
+    }
+
     /* ================================================================ WHAT THE OTHER PIECES TAKE FROM HERE */
     const FILMSAPI = {
-      films: { open: picOpen, knock: picKnock, knockB: picKnockB, mirror: picMirror, mirrorB: picMirrorB, glimpse: picGlimpse, tripAt, hookAt, doorAt },
+      films: { open: picOpen, knock: picKnock, knockB: picKnockB, mirror: picMirror, mirrorB: picMirrorB, glimpse: picGlimpse, text: picText, close: picClose, tripAt, hookAt, doorAt },
       end: endPic, ex: EX, exReset, rec: REC, recReset, quickOpen, quickShut, QUICKSLOW,
       /* (R33's C4) a glimpse coming true: the vision's own look laid over the place's for a moment (y_endings.js glimFlash) */
       visionLook: (on, secs = 0) => { if (WORLD.gradeOver) WORLD.gradeOver(on ? GRADES.VISION : null, secs); },
@@ -10533,6 +10658,7 @@
         const f = (has(L, 'H') && i <= 2) || (i === 1 && EX.late) ? EXCH.fast : 1;
         o.beats = EX.black ? [] : ROUND[i].map(b => b * f);
         EX.echo = true; EX.cue = false; EX.pc = [0.44, 0.6]; taps = 0;
+        EX.rn = [1, 2, 3, 4, 6, 7].indexOf(i) + 1;          // (R33's E2: which round this is, 1 to 6: the music rises with it, c_yfilm.js endBeds)
         /* (the marks in a loose ring round where the shape presses, clockwise from the top, a little off true each, inside the
            glass's edges) */
         { const n = o.beats.length, a0 = 1.6 + 0.37 * i;
@@ -10594,6 +10720,23 @@
           if (K.award) K.award('sanity', -EXCH.flinch, { minigame: true }); sane(); }); });
     }
     step(T.a6, () => { if (K && K.pulse) K.pulse(null); if (K && K.chill) K.chill(0, { secs: 1.2, cine: true }); });
+    /* (R33, 21 Dec 2026: the AAA pass's E2) A HELD HUSH BEFORE EACH BIG MOMENT: the world's sound drawn down and closed (the
+       engine's forty-eighth seam; the voices are off its bus and stay clear) a breath before the shape presses out and before
+       the mirror's hook gives, let go the instant it comes; and (E3) his own held breath under DON'T MOVE and the catch */
+    const hush = (on, secs) => { if (K && K.hush) K.hush(on ? 0.85 : 0, on ? { secs, floor: 0.35 } : { secs }); };
+    step(T.dm - 1.3, () => { if (!c.skipped && !EX.black) hush(true, 0.5); EX.zbT = 0.7; });
+    step(T.dm, () => hush(false, 0.12));
+    step(T.dm + EXCH.dm + 0.5, () => { if (!EX.flinch) EX.zbT = 0; });
+    step(T.dm2, () => { EX.zbT = EX.flinch ? 0.7 : EX.zbT; });
+    step(T.dm2 + dm2Len() + 0.4, () => { EX.zbT = 0; });
+    if (Number.isFinite(T.hook)) {
+      step(T.hook - 1.1, () => { if (!c.skipped && !EX.black) hush(true, 0.4); EX.zbT = 0.55; });
+      step(T.hook, () => hush(false, 0.12));
+      step(T.catch + 0.8, () => { EX.zbT = 0; });
+    }
+    /* (E3) her swallowed sob after what she says through her tears (C) and after "You knew." (D) */
+    if (k === 'C' && Number.isFinite(T.ch55c3)) step(T.ch55c3 + (SECS.ch55c3 || 2.5) + 0.15, () => snd('u55sob', 0.75, 0.1));
+    if (k === 'D' && Number.isFinite(T.ch55d4)) step(T.ch55d4 + (SECS.ch55d4 || 2.5) + 0.2, () => snd('u55sob', 0.7, 0));
     /* THE HOOK GIVES, QUICK "Catch it" (A, B, D) */
     if (Number.isFinite(T.hook)) {
       step(T.hook, () => snd('u55creak', 0.9, -0.3));
@@ -10609,7 +10752,7 @@
     /* THE INSTINCT: CHANGE THE ROOM, pressed (never a timer: it waits as long as it must, and gives itself after 45 s
        so nothing locks) */
     waitAt(T.change, { kind: 'tap', button: D.changeRoom, prompt: D.changeWhy, secs: 45, low: true }, (r) => { REC.changed = !!(r && r.ok); if (REC.changed) snd('u55change', 0.9, 0); });
-    step(T.lobby, () => { if (K && K.pulse) K.pulse(null); if (K && K.chill) K.chill(0, { secs: 0.3 }); });
+    step(T.lobby, () => { if (K && K.pulse) K.pulse(null); if (K && K.chill) K.chill(0, { secs: 0.3 }); if (K && K.hush) K.hush(0, { secs: 0.2 }); EX.zbT = 0; });
   }
   /* CHERYL AT THE END (the plan's 9.6: never a number on the screen; read by the card and the endings): from the answer
      first (A calm, B shaken, C frightened, D gone home: she leaves in the morning), then a step worse for each thing she
@@ -10835,6 +10978,7 @@
 
   /* F0 · ARRIVAL (the plan's 8): the taxi's talk, the porch, the desk, the lift, the corridor and its carpet, their two
      doors; his door opening; play begins in his room, on its light */
+  const TITLES55 = 4.6;
   const OP55 = (() => {
     /* (M7) the back seat's talk, then THE PORCH (@porch): the taxi turning in off the road and stopping, "Hotel, khrap." as it
        stops, then the desk */
@@ -10842,7 +10986,10 @@
        the carpet mention, totally pointless": the back seat's talk about the carpet, the desk's about snoring and the
        corridor's "Oh. The carpet." are out; the clerk says only the rooms (his take, "side by side" cut out). The cab holds
        on her 2.4 s after his line; the corridor's walk keeps its own length, 4.59 s, now under its music and the corridor) */
-    const T = tl(1.2, [['zv55o1', 2.4], ['@porch'], [3.6], ['dr55o1', 0.9], ['@desk'], [0.6], ['ck55o1', 0.6],
+    /* (R33, 21 Dec 2026: the AAA pass's E1) THE TITLES first: the crane down onto the street at night under "Master Z's
+       Encounters · Season 1 Finale" on the finale's theme, TITLES55 seconds before he begins (the crane takes the same way
+       down over the longer time, the taxi coming on from further up the street) */
+    const T = tl(1.2 + TITLES55, [['zv55o1', 2.4], ['@porch'], [3.6], ['dr55o1', 0.9], ['@desk'], [0.6], ['ck55o1', 0.6],
                        ['ck55o2', 0.8], ['@lift'], [3.0], ['@hall'], [4.59], ['@doors'], [0.6], ['ch55o6', 0.3],
                        ['zv55o4', 1.0], ['@mine'], [0.6], ['zv55o5', 1.0], ['@stop']]);
     T.end = T.stop + 0.6;
@@ -10854,6 +11001,8 @@
     step(0, () => F.begin(api, s));
     tr(0, T.end, (k, t) => F.frame(t), rawK);
     fade(0.2, 1.5, 1, 0);                                               // (black, the city under it, then the picture: R33's crane seen from its first second)
+    /* (R33's E1) the titles over the crane, gone before his first line (the engine's hundred-and-second seam) */
+    api.title(0.9, 1.1 + TITLES55, { lines: [{ text: DATA.words.titleSeries, cls: 'main' }, { text: DATA.words.titleSeason, cls: 'sub' }], inS: 1.3, outS: 1.1 });
     for (const n of SAID.open) capAt(api, T[n], n);
     { const sfx = api.sfx;                                       // (each voiced line's take on its own start)
         if (T.zv55o1 != null) sfx(T.zv55o1, 'zv55o1', 1);
@@ -10868,7 +11017,10 @@
        street as the porch comes; the taxi's door once it has stopped; the bell on the desk; the lift's bell and doors on nine;
        her card and her door, his card and his door (the places' beds: c_yfilm.js picOpen) */
     { const sfx = api.sfx;
-      sfx(0.0, 'u55marrive', 0.8);
+      /* (R33's E1) the finale's theme under the titles, giving way to the arrival's own music as he begins */
+      sfx(0.0, 'u55theme', 0.8);
+      api.sfxFade(T.zv55o1 - 0.8, T.zv55o1 + 2.6, 'u55theme');
+      sfx(T.zv55o1 - 1.4, 'u55marrive', 0.8);
       sfx(T.porch + 0.4, 'u55trainnear', 0.55);
       sfx(T.porch + 5.3, 'u55taxidoor', 0.6);
       sfx(T.desk + 0.5, 'u55deskbell', 0.5);
@@ -11034,10 +11186,74 @@
     };
   }
 
+  /* (R33, 21 Dec 2026: the AAA pass's F2) HER FIRST MESSAGE, from play once his bag is on the rack (c_play.js putBag; its picture
+     c_yfilm.js picText): his phone buzzes; his eyes to the window; her message on his phone's screen as the train crosses the
+     city below, in her voice; his reply typed and said; his eyes back. The words are on the phone's screen, so no caption */
+  const TX55 = (() => {
+    const T = tl(0.3, [['@turn'], [0.6], ['@phone'], [0.5], ['@train'], [0.6], ['@msg'], [0.05], ['ch55t1', 0.8], ['@reply'], [0.05], ['zv55t1', 0.6], ['@back'], [1.7], ['@stop']]);
+    T.end = T.stop; return T;
+  })();
+  function filmText(c, s, api) {
+    const { tr, step, rawK, stage } = api, T = TX55, F = stage.films.films.text(T), W = DATA.words;
+    step(0, () => F.begin(api, s));
+    tr(0, T.end, (k, t) => F.frame(t), rawK);
+    { const sfx = api.sfx;
+        if (T.ch55t1 != null) sfx(T.ch55t1, 'ch55t1', 1);
+        if (T.zv55t1 != null) sfx(T.zv55t1, 'zv55t1', 1);
+    }
+    api.phone(T.phone, T.back + 0.5, { name: W.phoneCheryl, sub: W.phoneCherylSub, ava: { text: String(W.phoneCheryl || 'C').charAt(0), color: '#7a4a6a' },
+      typingWord: W.phoneTyping, msgs: [{ at: T.msg - T.phone, who: 'them', text: LINES.ch55t1[2], typing: 1.0 },
+                                        { at: T.reply - T.phone, who: 'me', text: LINES.zv55t1[2], typing: 1.1 }] });
+    { const sfx = api.sfx; sfx(0.05, 'u55phone', 0.6); }
+    step(T.end, () => F.end());
+  }
+
+  /* (R33, the AAA pass's F4) THE SEASON'S CLOSE: the engine's hundredth seam plays this after the season's last card (its
+     picture c_yfilm.js picClose): the street at first light, his last thought (the case file's own lesson, word for word), and
+     the season's credits rolling over the picture to the theme's end: the season's five episodes by the game's own names for
+     them, the people he met, the case files it is drawn from, and everyone else's work in the game as its credits panel
+     names it. Its words are the sheet's (the finale's own and the game's own, read as the page holds them) */
+  const CL55 = (() => {
+    const T = tl(1.6, [['zv55e1', 0.9], ['zv55e2', 1.2], ['@roll'], [74], ['@rollEnd'], [0.2], ['@stop']]);
+    T.end = T.stop + 4.8; return T;
+  })();
+  function creditRows() {
+    const W = DATA.words, TX = (typeof window !== 'undefined' && window.__TEXT__) || {}, rows = [];
+    const plain = (v) => String(v == null ? '' : v).replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&middot;/g, '·').replace(/\s+/g, ' ').trim();
+    rows.push({ title: W.titleSeries }, { head: W.credSeason }, { gap: true }, { head: W.credEpisodes });
+    for (let n = 1; n <= 5; n++) { const lab = plain(TX['ep' + n + '.label']), tit = plain(TX['ep' + n + '.title']); if (tit) rows.push({ text: (lab ? lab + ' · ' : '') + tit }); }
+    rows.push({ gap: true }, { head: W.credPeople });
+    for (const nm of String(W.credNames || '').split('\n')) if (nm.trim()) rows.push({ text: nm.trim() });
+    rows.push({ gap: true }, { head: W.credBased }, { text: W.credSource }, { text: W.credSourceBy });
+    const keys = Object.keys(TX).filter(k => /^credits\.[A-Za-z0-9]+Who$/.test(k));
+    if (keys.length) { rows.push({ gap: true }, { head: W.credThanks });
+      for (const k of keys) { const lab = plain(TX[k.slice(0, -3)]), who = plain(TX[k]); if (who) rows.push({ text: (lab ? lab + ' · ' : '') + who }); } }
+    rows.push({ gap: true }, { gap: true }, { title: W.credEnd });
+    return rows;
+  }
+  function closing(c, s, api) {
+    const { tr, step, fade, rawK, stage } = api, T = CL55, F = stage.films.films.close(T);
+    step(0, () => F.begin(api, s));
+    tr(0, T.end, (k, t) => F.frame(t), rawK);
+    fade(0, 2.4, 1, 0);                                  // (out of the episode card's black onto the street at first light)
+    fade(T.roll - 1.5, T.roll + 2.5, 0, 0.62);           // (the picture held dim under the credits, never black: v7.7)
+    fade(T.rollEnd - 1.0, T.end - 0.4, 0.62, 1);         // (to black with the theme's last notes)
+    for (const n of SAID.close) capAt(api, T[n], n);
+    { const sfx = api.sfx;
+        if (T.zv55e1 != null) sfx(T.zv55e1, 'zv55e1', 1);
+        if (T.zv55e2 != null) sfx(T.zv55e2, 'zv55e2', 1);
+    }
+    api.roll(T.roll, T.rollEnd, creditRows());
+    { const sfx = api.sfx; sfx(0.0, 'u55theme', 0.85); api.sfxFade(T.end - 4.0, T.end - 0.2, 'u55theme'); }
+    step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
+  }
+
   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e5c5 = Object.assign(DATA, {
     build,
     intro,
-    films: { knock: filmKnock, knockB: filmKnockB, mirror: filmMirror, mirrorB: filmMirrorB, glimpse1: filmGlimpse(1), glimpse2: filmGlimpse(2), glimpse3: filmGlimpse(3) },
+    closing,
+    films: { text: filmText, knock: filmKnock, knockB: filmKnockB, mirror: filmMirror, mirrorB: filmMirrorB, glimpse1: filmGlimpse(1), glimpse2: filmGlimpse(2), glimpse3: filmGlimpse(3) },
     scenes: [scEndA, scEndB, scEndC, scEndD]
   });
 })();

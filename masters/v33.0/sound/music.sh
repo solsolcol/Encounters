@@ -51,6 +51,12 @@ $T flatloop $R/u55mcard_b.mp3 24 "$O/u55mcard.wav" -22
 # the season's close under the episode card (take b: 89 %, its body level from 13 to 46 s after a slow rise; a has a hole
 # at 14 to 16 s)
 $T flatloop $R/u55mclose_b.mp3 30 "$O/u55mclose.wav" -21
+# (R33, 21 Dec 2026: the AAA pass's E1) THE FINALE'S THEME, under the opening's titles and the season's close: candidate A, take a,
+# until his ear (sound/previews: all four, set level for his listening): a phone plays 79 % of it (A b 40 %, B a 31 %, B b 67 %)
+$T piece $R/u55themeA_a.mp3 "$O/u55theme.wav" -17 4
+# (E2) THE EXCHANGE'S RISING LAYER, a loop: take d (all of it where a phone plays, nothing under 120 Hz; c has holes in its body;
+# a and b, asked for a pulse and a sub drone, sit 99 % and 86 % under 120 Hz)
+$T flatloop $R/u55mrise_d.mp3 30 "$O/u55mrise.wav" -21
 # what each was measured at as it was made, kept beside the recipe (the wavs themselves are remade by this script)
 python3 -I - "$O" <<'PY'
 import json, os, sys

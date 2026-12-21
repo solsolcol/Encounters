@@ -519,6 +519,10 @@ if (VOICE && Array.isArray(VOICE.LINES)) {
     const filmWarm = new Set([...ownWarm, ...samplesOf(films.flatMap(([, f]) => cuesOfSrc(f)))]);
     const list = [];
     if (typeof ch.intro === 'function') list.push(['intro', ch.intro]);
+    /* v33.0 (seam 100): a season's CLOSING film, played after the season's last card; the engine decodes its own cues before
+       it begins (main.js, the episode card's button), as an opening's are */
+    if (typeof ch.closing === 'function') list.push(['closing', ch.closing]);
+    const closingWarm = new Set(samplesOf(cuesOfSrc(ch.closing)));
     for (const [fk, fn] of films) {
       if (typeof fn === 'function') list.push([`film ${fk}`, fn]);
       else bad(key, `films.${fk} is not a function`);
@@ -534,6 +538,7 @@ if (VOICE && Array.isArray(VOICE.LINES)) {
 
         event: at => T(at, at), eventWait: at => T(at, at),
         phone: T,                                             // v24.0: S48 — a film's phone, a timed track
+        title: T, roll: T,                                    // v33.0: seams 101 and 102 — a film's credits and its titles, timed tracks
         sfx: (at, kind) => cues.push({ at: +at || 0, kind: String(kind) }),
         music: () => {}, duck: () => {},
         rawK, smoothK, mixAngle: (a, b, k) => a + (b - a) * k, faceFrom: () => 0,
@@ -547,7 +552,7 @@ if (VOICE && Array.isArray(VOICE.LINES)) {
       try { fn(anyProxy(), anyProxy(), api); }
       catch (e) { bad(key, `${label} could not be walked for its cue times — ${e.message}`); continue; }
       scanned++;
-      const warm = label === 'intro' ? introWarm : label.startsWith('film ') ? filmWarm : sceneWarm;
+      const warm = label === 'intro' ? introWarm : label === 'closing' ? closingWarm : label.startsWith('film ') ? filmWarm : sceneWarm;
       for (const n of samplesOf(cues.map(q => q.kind))) {
         warmChecked++;
         if (!warm.has(n)) bad(key, `${label} fires '${n}' but nothing warms it before it plays — ` +

@@ -6,6 +6,7 @@
 
   /* F0 · ARRIVAL (the plan's 8): the taxi's talk, the porch, the desk, the lift, the corridor and its carpet, their two
      doors; his door opening; play begins in his room, on its light */
+  const TITLES55 = 4.6;
   const OP55 = (() => {
     /* (M7) the back seat's talk, then THE PORCH (@porch): the taxi turning in off the road and stopping, "Hotel, khrap." as it
        stops, then the desk */
@@ -13,7 +14,10 @@
        the carpet mention, totally pointless": the back seat's talk about the carpet, the desk's about snoring and the
        corridor's "Oh. The carpet." are out; the clerk says only the rooms (his take, "side by side" cut out). The cab holds
        on her 2.4 s after his line; the corridor's walk keeps its own length, 4.59 s, now under its music and the corridor) */
-    const T = tl(1.2, [['zv55o1', 2.4], ['@porch'], [3.6], ['dr55o1', 0.9], ['@desk'], [0.6], ['ck55o1', 0.6],
+    /* (R33, 21 Dec 2026: the AAA pass's E1) THE TITLES first: the crane down onto the street at night under "Master Z's
+       Encounters · Season 1 Finale" on the finale's theme, TITLES55 seconds before he begins (the crane takes the same way
+       down over the longer time, the taxi coming on from further up the street) */
+    const T = tl(1.2 + TITLES55, [['zv55o1', 2.4], ['@porch'], [3.6], ['dr55o1', 0.9], ['@desk'], [0.6], ['ck55o1', 0.6],
                        ['ck55o2', 0.8], ['@lift'], [3.0], ['@hall'], [4.59], ['@doors'], [0.6], ['ch55o6', 0.3],
                        ['zv55o4', 1.0], ['@mine'], [0.6], ['zv55o5', 1.0], ['@stop']]);
     T.end = T.stop + 0.6;
@@ -25,6 +29,8 @@
     step(0, () => F.begin(api, s));
     tr(0, T.end, (k, t) => F.frame(t), rawK);
     fade(0.2, 1.5, 1, 0);                                               // (black, the city under it, then the picture: R33's crane seen from its first second)
+    /* (R33's E1) the titles over the crane, gone before his first line (the engine's hundred-and-second seam) */
+    api.title(0.9, 1.1 + TITLES55, { lines: [{ text: DATA.words.titleSeries, cls: 'main' }, { text: DATA.words.titleSeason, cls: 'sub' }], inS: 1.3, outS: 1.1 });
     for (const n of SAID.open) capAt(api, T[n], n);
     { const sfx = api.sfx;                                       // (each voiced line's take on its own start)
 //@@CUE open
@@ -33,7 +39,10 @@
        street as the porch comes; the taxi's door once it has stopped; the bell on the desk; the lift's bell and doors on nine;
        her card and her door, his card and his door (the places' beds: c_yfilm.js picOpen) */
     { const sfx = api.sfx;
-      sfx(0.0, 'u55marrive', 0.8);
+      /* (R33's E1) the finale's theme under the titles, giving way to the arrival's own music as he begins */
+      sfx(0.0, 'u55theme', 0.8);
+      api.sfxFade(T.zv55o1 - 0.8, T.zv55o1 + 2.6, 'u55theme');
+      sfx(T.zv55o1 - 1.4, 'u55marrive', 0.8);
       sfx(T.porch + 0.4, 'u55trainnear', 0.55);
       sfx(T.porch + 5.3, 'u55taxidoor', 0.6);
       sfx(T.desk + 0.5, 'u55deskbell', 0.5);
@@ -188,10 +197,72 @@
     };
   }
 
+  /* (R33, 21 Dec 2026: the AAA pass's F2) HER FIRST MESSAGE, from play once his bag is on the rack (c_play.js putBag; its picture
+     c_yfilm.js picText): his phone buzzes; his eyes to the window; her message on his phone's screen as the train crosses the
+     city below, in her voice; his reply typed and said; his eyes back. The words are on the phone's screen, so no caption */
+  const TX55 = (() => {
+    const T = tl(0.3, [['@turn'], [0.6], ['@phone'], [0.5], ['@train'], [0.6], ['@msg'], [0.05], ['ch55t1', 0.8], ['@reply'], [0.05], ['zv55t1', 0.6], ['@back'], [1.7], ['@stop']]);
+    T.end = T.stop; return T;
+  })();
+  function filmText(c, s, api) {
+    const { tr, step, rawK, stage } = api, T = TX55, F = stage.films.films.text(T), W = DATA.words;
+    step(0, () => F.begin(api, s));
+    tr(0, T.end, (k, t) => F.frame(t), rawK);
+    { const sfx = api.sfx;
+//@@CUE text
+    }
+    api.phone(T.phone, T.back + 0.5, { name: W.phoneCheryl, sub: W.phoneCherylSub, ava: { text: String(W.phoneCheryl || 'C').charAt(0), color: '#7a4a6a' },
+      typingWord: W.phoneTyping, msgs: [{ at: T.msg - T.phone, who: 'them', text: LINES.ch55t1[2], typing: 1.0 },
+                                        { at: T.reply - T.phone, who: 'me', text: LINES.zv55t1[2], typing: 1.1 }] });
+    { const sfx = api.sfx; sfx(0.05, 'u55phone', 0.6); }
+    step(T.end, () => F.end());
+  }
+
+  /* (R33, the AAA pass's F4) THE SEASON'S CLOSE: the engine's hundredth seam plays this after the season's last card (its
+     picture c_yfilm.js picClose): the street at first light, his last thought (the case file's own lesson, word for word), and
+     the season's credits rolling over the picture to the theme's end: the season's five episodes by the game's own names for
+     them, the people he met, the case files it is drawn from, and everyone else's work in the game as its credits panel
+     names it. Its words are the sheet's (the finale's own and the game's own, read as the page holds them) */
+  const CL55 = (() => {
+    const T = tl(1.6, [['zv55e1', 0.9], ['zv55e2', 1.2], ['@roll'], [74], ['@rollEnd'], [0.2], ['@stop']]);
+    T.end = T.stop + 4.8; return T;
+  })();
+  function creditRows() {
+    const W = DATA.words, TX = (typeof window !== 'undefined' && window.__TEXT__) || {}, rows = [];
+    const plain = (v) => String(v == null ? '' : v).replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&middot;/g, '·').replace(/\s+/g, ' ').trim();
+    rows.push({ title: W.titleSeries }, { head: W.credSeason }, { gap: true }, { head: W.credEpisodes });
+    for (let n = 1; n <= 5; n++) { const lab = plain(TX['ep' + n + '.label']), tit = plain(TX['ep' + n + '.title']); if (tit) rows.push({ text: (lab ? lab + ' · ' : '') + tit }); }
+    rows.push({ gap: true }, { head: W.credPeople });
+    for (const nm of String(W.credNames || '').split('\n')) if (nm.trim()) rows.push({ text: nm.trim() });
+    rows.push({ gap: true }, { head: W.credBased }, { text: W.credSource }, { text: W.credSourceBy });
+    const keys = Object.keys(TX).filter(k => /^credits\.[A-Za-z0-9]+Who$/.test(k));
+    if (keys.length) { rows.push({ gap: true }, { head: W.credThanks });
+      for (const k of keys) { const lab = plain(TX[k.slice(0, -3)]), who = plain(TX[k]); if (who) rows.push({ text: (lab ? lab + ' · ' : '') + who }); } }
+    rows.push({ gap: true }, { gap: true }, { title: W.credEnd });
+    return rows;
+  }
+  function closing(c, s, api) {
+    const { tr, step, fade, rawK, stage } = api, T = CL55, F = stage.films.films.close(T);
+    step(0, () => F.begin(api, s));
+    tr(0, T.end, (k, t) => F.frame(t), rawK);
+    fade(0, 2.4, 1, 0);                                  // (out of the episode card's black onto the street at first light)
+    fade(T.roll - 1.5, T.roll + 2.5, 0, 0.62);           // (the picture held dim under the credits, never black: v7.7)
+    fade(T.rollEnd - 1.0, T.end - 0.4, 0.62, 1);         // (to black with the theme's last notes)
+    for (const n of SAID.close) capAt(api, T[n], n);
+    { const sfx = api.sfx;
+//@@CUE close
+    }
+    api.roll(T.roll, T.rollEnd, creditRows());
+    { const sfx = api.sfx; sfx(0.0, 'u55theme', 0.85); api.sfxFade(T.end - 4.0, T.end - 0.2, 'u55theme'); }
+    step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
+  }
+
   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e5c5 = Object.assign(DATA, {
     build,
     intro,
-    films: { knock: filmKnock, knockB: filmKnockB, mirror: filmMirror, mirrorB: filmMirrorB, glimpse1: filmGlimpse(1), glimpse2: filmGlimpse(2), glimpse3: filmGlimpse(3) },
+    closing,
+    films: { text: filmText, knock: filmKnock, knockB: filmKnockB, mirror: filmMirror, mirrorB: filmMirrorB, glimpse1: filmGlimpse(1), glimpse2: filmGlimpse(2), glimpse3: filmGlimpse(3) },
     scenes: [scEndA, scEndB, scEndC, scEndD]
   });
 })();

@@ -39,6 +39,8 @@ def spoken(n, w):
 # (v32.0, kept) A TAKE NAMED BY ITS OWN MEASURE where the general rule cannot hear what was asked (each line says the measure):
 TAKE = {   # (a take named over the measure's pick: name: (its letter, why))
     'u55glimhum': ('a', "steady: its level swings 4.2 dB with no hole; b, louder, swings 26.8 dB with two holes in its body, no hum"),
+    # (R33, 21 Dec 2026: the AAA pass's E3) a loop's seam first: a's 15 dB jump where its end meets its start would knock every 8 s
+    'u55herbreath': ('b', "a clean loop: its seam 1 dB (a's 15 dB jump at the seam would knock every 8 s)"),
 }
 # (v32.0, kept) A TAKE THAT ENDS ON ITS OWN SOUND (endcheck.py: its last 10 ms within 35 dB of its loudest 50 ms; v25.5: an effect
 # ends in quiet): its last seconds faded out at encode (encode.py `tail`). Each from endcheck's first reading of the encode
@@ -88,10 +90,24 @@ for n, (k, where) in ALSO.items():
         cut = round(m['first'] - 0.03, 2); d['af'] = f'atrim=start={cut},asetpts=PTS-STARTPTS,afade=t=in:d=0.01'; d['headcut'] = cut; why += f"; its {m['first']:.2f} s silent head cut"
     if m['phone'] < 0.35: d['harm'] = True; why += '; HARMONISED (a phone plays under 35 % of it)'
     d['hit'] = hit(k, cut); d['why'] = why; P[n] = d
+# (R33, 21 Dec 2026: the AAA pass's E3) A SOUND HEARD FROM FURTHER OFF, made from one the game already has: the take the pick took,
+# through a graph that puts it behind a door and down a corridor (its highs gone, a short room's echo). name: (the sound, where, graph)
+FAR = {'u55dingfar': ('u55ding', "the hotel at one in the morning: the lift's bell far down the corridor, through his door (the chapter clock)",
+                      'lowpass=f=1000,lowpass=f=1000,aecho=0.7:0.5:60|130:0.35|0.22,volume=-3dB')}
+for n, (src, where, af) in FAR.items():
+    b = P.get(src)
+    if not b or not b.get('take'): continue
+    d = dict(kind='fx', take=b['take'], where=where, af=(b['af'] + ',' + af) if b.get('af') else af)
+    for k in ('hit', 'headcut', 'tail', 'level'):
+        if k in b: d[k] = b[k]
+    d['why'] = f"{src}'s pick ({b['take'][-1]}) heard from further off: {af}"; P[n] = d
 LOOPS = {}   # (a play cue cut to a loop from its body: name: (seconds, start))
 # (the pieces music.sh makes into finished wavs: their rows are WAVS, below, never a raw take's)
 MADE_MUSIC = {'u55marrive', 'u55mroom', 'u55mknock', 'u55mmirror', 'u55mxlow', 'u55mxhigh', 'u55mxheld', 'u55mendA', 'u55mendB',
               'u55mendC', 'u55mendD', 'u55mcard', 'u55mclose'}   # (v33.0: all thirteen made by music.sh, 18 Dec 2026)
+# (R33, 21 Dec 2026: the AAA pass's E1 and E2) the theme's four candidates are for his ear (sound/previews), the game's own made by
+# music.sh from the pick, as the rising layer is; neither is a raw take's row
+MADE_MUSIC |= {'u55themeA', 'u55themeB', 'u55mrise'}
 for o in (json.load(open(os.path.join(R, 'music.json'))) if os.path.exists(os.path.join(R, 'music.json')) else []):
     if o['name'] in MADE_MUSIC: continue                       # (made by music.sh: its rows are WAVS, below)
     n = o['name']; takes = [f"{n}_{'abcdefgh'[i]}" for i in range(o['takes']) if f"{n}_{'abcdefgh'[i]}" in ms]
@@ -137,6 +153,10 @@ WAVS = {
                  'take b: 94 % where a phone plays, its body level from 2 to 28 s (a 5 dB softer); a loop of 24.2 s'),
     'u55mclose': ('u55mclose.wav', 2, True, 'the season\'s close, under the episode card that follows the last chapter of the season',
                   'take b: 89 % where a phone plays, its body level from 13 to 46 s (a has a hole at 14 to 16 s); a loop of 28.3 s'),
+    'u55theme': ('u55theme.wav', 2, False, 'THE FINALE\'S THEME (R33\'s E1): under the opening\'s titles over Bangkok at night, and the season\'s close at dawn with its credits',
+                 'candidate A, take a, until his ear: a phone plays 79 % of it (A b 40 %, B a 31 %, B b 67 %); its quiet first 5 s the khim alone, its body whole to 86 s'),
+    'u55mrise': ('u55mrise.wav', 2, True, 'THE EXCHANGE\'s rising layer (R33\'s E2): under ANSWER IT, higher and louder round by round, held down while a round is open',
+                 'take d: all of it where a phone plays, nothing under 120 Hz, holes only at its two ends (c holes at 3 and 6 s; a and b, asked for a pulse and a sub drone, 99 % and 86 % under 120 Hz); a loop from its body'),
 }
 _made = json.load(open(os.path.join(R, 'music-made.json'))) if os.path.exists(os.path.join(R, 'music-made.json')) else {}
 for n, (w, ch, loop, where, why) in WAVS.items():
@@ -171,4 +191,4 @@ if os.path.exists(pp):
         if d.get('kind') in ('retired', 'echo') or any(f in d for f in HAND) or (d.get('kind') == 'copy' and n not in COPIES and n not in P):
             P[n] = d
 json.dump(P, open(pp, 'w'), indent=1)
-for n, d in P.items(): print(f"{n:12s} {d['kind']:6s} {d.get('take', d.get('from', ''))}  {d['why'][:150]}")
+for n, d in P.items(): print(f"{n:12s} {d['kind']:6s} {d.get('take', d.get('from', ''))}  {d.get('why', '(made by echo/make.py)')[:150]}")

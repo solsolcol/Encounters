@@ -391,7 +391,7 @@
         },
         /* (the lens's own turn, which only an ending's knock aside writes, given back however the film ends: a skip in the
            middle of a knock leaves no frame after it to take it back) */
-        end() { F1.film = ''; camera.rotation.y = 0; if (kit && kit.press) kit.press(0); for (const n of Object.keys(WORLD.ROOMS)) { WORLD.mirrorPose(n, 'hang'); WORLD.mirrorAt(n, 0); if (WORLD.mirrorMarks) WORLD.mirrorMarks(n, null); } exRoomOff(); exReset(); if (onEnd) onEnd(); }
+        end() { F1.film = ''; camera.rotation.y = 0; if (kit && kit.press) kit.press(0); if (kit && kit.hush) kit.hush(0, { secs: 0 }); for (const n of Object.keys(WORLD.ROOMS)) { WORLD.mirrorPose(n, 'hang'); WORLD.mirrorAt(n, 0); if (WORLD.mirrorMarks) WORLD.mirrorMarks(n, null); } exRoomOff(); exReset(); if (onEnd) onEnd(); }
       };
     }
     /* (M6) THE EXCHANGE'S LIVE STATE (the plan's 9.5; written by y_endings.js's exchange as he answers, read by the ending's
@@ -406,7 +406,7 @@
     const EX0 = () => ({ on: false, shake: 0, ripple: 0, press: 0, pc: [0.44, 0.58], crack: 0, crackS: 2.4, tilt: 0, pose: 'hang', jolt: 0, joltAt: 0,
                          black: false, late: false, flinch: false, flinch1At: null, flinch2At: null, lastT: 0, pulled: false,
                          voice: 0, echo: false, cue: false, bangAt: -9, tapAt: -9, ep: 0, epT: 0, ans: 0, ewLast: 0,
-                         mk: null, mkEnd: -9, eph: '', eh: 0, esh: null, hurtAt: -9 });
+                         mk: null, mkEnd: -9, eph: '', eh: 0, esh: null, hurtAt: -9, rn: 0, zbT: 0 });
     const EX = EX0();
     function exReset() { Object.assign(EX, EX0()); if (EXGR.on && WORLD.gradeOver) { EXGR.on = false; WORLD.gradeOver(null, 0); } }
     /* (R32 and R33, 21 Dec 2026: the AAA pass's C1, ANSWER IT ON THE GLASS) THE KNOCKS' MARKS, from the round's live state (EX.mk,
@@ -723,7 +723,7 @@
       ];
       return stubFilm('knock', keys, [[0, 'LAMPS'], [T.her, 'HALL']], (t) => {
         /* (M8) his room's air, the corridor coming in as his door opens, his room's music under the knock's own (z_tail.js) */
-        bedsFilm({ ac: 0.3, cor: 0.45 * smo(c01(t / 1.1)), room: 0.55 });
+        bedsFilm({ ac: 0.3, cor: 0.45 * smo(c01(t / 1.1)), room: 0.55, herb: 0.4 * smo(c01((t - T.her) / 0.8)) });   // (R33's E3: her breath, frightened, at his door)
         WORLD.doorOpen(9, 914, t < T.her ? smo(c01(t / 1.1)) : 1);
         WORLD.doorOpen(9, 916, 1);
         herAt(D.cheryl.x, D.cheryl.z, D.cheryl.ry, t);
@@ -751,7 +751,7 @@
       return stubFilm('knockB', keys, [[0, 'HALL'], [T.end - 0.8, 'LAMPS']], (t) => {
         FT55 = t;
         /* (M8) the corridor, then her room's air as he follows her in; his room's music on under it all */
-        { const inn = smo(c01((t - T.follow) / 2.0)); bedsFilm({ cor: 0.45 * (1 - inn), ac: 0.5 * inn, room: 0.9 }); }
+        { const inn = smo(c01((t - T.follow) / 2.0)); bedsFilm({ cor: 0.45 * (1 - inn), ac: 0.5 * inn, room: 0.9, herb: 0.32 * (1 - inn) }); }
         WORLD.doorOpen(9, 914, 1);
         WORLD.doorOpen(9, 916, 1);
         /* (she turns to the blow at the turn, toward her door down the corridor, before she walks) */
@@ -840,7 +840,7 @@
         FT55 = t;
         /* (M8) her room's air; his room's music giving way to the room's turn (THE EXCHANGE's low, struck layer) as the blows
            begin: the night's motif heard first here */
-        { const k = smo(c01((t - T.b1) / 1.4)); bedsFilm({ ac: 0.4, city: 0.1, room: 1 - 0.7 * k, xlow: 0.8 * k }); }
+        { const k = smo(c01((t - T.b1) / 1.4)); bedsFilm({ ac: 0.4, city: 0.1, room: 1 - 0.7 * k, xlow: 0.8 * k, herb: 0.42 * k }); }
         WORLD.doorOpen(9, 916, 0);
         /* she backs away from the glass (her step-back take, still facing it), and her heel catches as the film stops on it */
         const ryG = toward(HER_GLASS, MC);
@@ -873,7 +873,7 @@
         /* (M8) the city's sound thins as the blows settle into their rhythm; the turn's layer under the feeling (the mirror's
            own music rises over it: z_tail.js), gone by her face; his room's music back under the question as it opens */
         { const th = smo(c01((t - T.rhythm) / 3.0)), fl = smo(c01((t - T.face) / 2.0)), q = smo(c01((t - T.end + 2.2) / 2.0));
-          bedsFilm({ ac: 0.4 - 0.25 * th, city: 0.1 * (1 - th), room: 0.3 * (1 - th) + q, xlow: 0.8 * (1 - fl) }); }
+          bedsFilm({ ac: 0.4 - 0.25 * th, city: 0.1 * (1 - th), room: 0.3 * (1 - th) + q, xlow: 0.8 * (1 - fl), herb: 0.38 * (1 - th) }); }
         WORLD.doorOpen(9, 916, 0);
         /* caught: steadied at his shoulder, turned to him; missed: on the carpet holding her wrist, and up again (her own
            takes) before the feeling */
@@ -1097,6 +1097,19 @@
         w.xhigh = EX.black && t < T.lobby ? 1 : exk * Math.min(1, 0.5 + 0.5 * (EX.voice || 0) + 0.3 * pr);
         w.xheld = qk * (1 - into(T.change + 1.0, 3.0));
         w.card = into(T.black - 0.4, 1.6);
+        /* (R33, 21 Dec 2026: the AAA pass's E2, "music that follows the danger second by second") THE RISE: a layer of tight
+           tremolo strings over the exchange, a little louder and higher each round of ANSWER IT (EX.rn, 1 to 6: a semitone up
+           every two rounds, its pad with it), held down while a round is open so it never fights the knocks he answers, up with
+           the shape pressing out at DON'T MOVE; gone in the quiet */
+        const rn = Math.max(0, Math.min(6, EX.rn || 0));
+        w.rise = EX.black ? 0 : exk * Math.min(1, (rn ? 0.24 + 0.12 * rn : 0.12) * (EX.echo ? 0.45 : 1) + 0.35 * pr);
+        const up = t < T.lobby ? Math.pow(2, 0.5 * Math.max(0, rn - 1) / 12) : 1;
+        w._rate = { xhigh: up, rise: up };
+        /* (E3: fear heard) her breath close by while she is in the room with it (B at his arm, C beside him), frightened, under
+           everything; his own held breath through DON'T MOVE and the moment before the mirror's hook gives (EX.zbT, laid by
+           y_endings.js's exchange) */
+        if ((k === 'B' || k === 'C') && Number.isFinite(T.link) && Number.isFinite(T.quiet)) w.herb = 0.42 * into(T.link + 0.5, 1.5) * (1 - into(T.quiet + 1.0, 2.0));
+        w.zb = EX.zbT || 0;
         return w;
       };
       /* (M8) the doors heard as the picture opens and shuts them: hers as she goes out (A, D) and as they leave (B), hers again as
@@ -1109,6 +1122,8 @@
         bedsFilm(endBeds(t));
         if (door0 >= 0) { doorAt('o', t, door0, 'u55door', 0.6, 0.2); doorAt('s', t, door1 + 0.5, 'u55doorshut', 0.6, 0.2); }
         if (k === 'B') doorAt('b', t, T.ch55b2 - 0.6, 'u55door', 0.6, 0);
+        /* (R33's E3) her steps on the carpet as she goes out (A, D) */
+        if ((k === 'A' || k === 'D') && her0 > 0) doorAt('hw', t, her0, 'u55herwalk', 0.5, 0.15);
         if ((k === 'A' || k === 'D') && Number.isFinite(T.out)) { doorAt('x', t, T.out + 3.4, 'u55door', 0.55, 0); if (k === 'D') doorAt('d', t, T.out + 0.6, 'u55door', 0.45, 0.4); }
         /* (D: his phone's screen lights a quarter of a second before her words are read) */
         if (k === 'D') WORLD.bkScreen(t >= T.after && Number.isFinite(T.ch55d6) ? smo(c01((t - T.ch55d6 + 0.25) / 0.2)) : 0);
@@ -1177,9 +1192,55 @@
       });
     }
 
+    /* ================================================================ (R33, 21 Dec 2026: the AAA pass's F2) HER FIRST MESSAGE,
+       in his room after he puts his bag down (its clock TX55, z_tail.js): his phone buzzes; his eyes go from where he stands to
+       his window and down to the city, where the lit train crosses the viaduct as her message comes through the wall ("My window
+       faces the train. Yours?"); he answers; his eyes come back to where they were, so play takes up exactly where it left. No
+       hand is drawn: his phone is the film's own screen over the picture (api.phone, the forty-eighth seam). The window's
+       city is the ninth floor's band, 62 m out, its train held by the film (WORLD.cityTrain); his look down to the viaduct and
+       a narrower lens put the train in the upper half of a phone's picture, clear of the phone's screen at its foot */
+    function picText(T) {
+      const ry = yaw.rotation.y, p = pitch.rotation.x, fx = -Math.sin(ry) * Math.cos(p), fz = -Math.cos(ry) * Math.cos(p);
+      const home = [yaw.position.x, yaw.position.y, yaw.position.z], homeAt = [home[0] + fx * 4, home[1] + Math.sin(p) * 4, home[2] + fz * 4];
+      const R = ROOMS.r914, WIN = [R.X(RIN.D - 0.4), 1.45, R.Z(R.W / 2)];
+      const dx = WIN[0] - home[0], dz = WIN[2] - home[2], dl = Math.hypot(dx, dz) || 1;
+      const OUT = [home[0] + dx / dl * 62, home[1] - 20, home[2] + dz / dl * 62];
+      const keys = [keyAt(0, 'home', home, homeAt, { fp: 72, fd: 72 }),
+                    keyAt(T.turn, 'home', home, homeAt, { fp: 72, fd: 72 }),
+                    keyAt(T.turn + 1.6, 'win', home, OUT, { fp: 52, fd: 50 }),
+                    keyAt(T.back, 'win', home, OUT, { fp: 50, fd: 48 }),
+                    keyAt(T.back + 1.5, 'home', home, homeAt, { fp: 72, fd: 72 }),
+                    keyAt(T.end, 'home', home, homeAt, { fp: 72, fd: 72 })];
+      const was = lookName;
+      return stubFilm('text', keys, [[0, was]], (t) => { hideF(cast.cheryl); WORLD.cityTrain(0.42 + 0.55 * c01((t - T.train) / Math.max(0.5, T.back + 0.4 - T.train))); },
+                      null, () => { WORLD.cityTrain(null); });
+    }
+
+    /* ================================================================ (R33, the AAA pass's F4) THE SEASON'S CLOSE: dawn over
+       Bangkok, after the season's last card (the engine's hundredth seam, `closing`; its clock CL55, z_tail.js). The street
+       below the hotel at first light (DAWN: deep blue overhead, peach and gold where the road meets the haze), the night's
+       lamps still a little lit; from the porch's level his eyes rise slowly over the road, down the street toward the haze,
+       as the first train of the morning slides away along the viaduct; his last thought; the credits roll over the picture
+       held dim (never black, v7.7) to the theme's end. Nobody in it: the night is over. The opening's crane came DOWN into
+       this street at night; this one goes UP out of it at dawn */
+    function picClose(T) {
+      const PL = WORLD.place, zc = (PL.ST.road[0] + PL.ST.road[1]) / 2, x0 = LOB.x - 2;
+      const E0 = [x0, 1.7, zc + 0.6], A0 = [x0 - 60, 4.2, zc + 0.2];
+      const E1 = [x0 - 9, 8.2, zc + 0.9], A1 = [x0 - 90, 9.5, zc];
+      const keys = [keyAt(0, 'dawn', E0, A0, { fp: 60, fd: 52, focus: false }),
+                    keyAt(T.roll, 'dawn', E1, A1, { fp: 58, fd: 50, focus: false }),
+                    keyAt(T.end, 'dawn', [E1[0] - 4, E1[1] + 0.6, E1[2]], A1, { fp: 58, fd: 50, focus: false })];
+      return stubFilm('close', keys, [[0, 'DAWN']], (t) => {
+        hideF(cast.cheryl);
+        if (WORLD.lookName() !== 'DAWN') WORLD.look('DAWN');
+        WORLD.skyTrain(x0 - 6 - 7.5 * t);
+        bedsFilm({ street: 0.3 });
+      }, null, () => { WORLD.skyTrain(null); WORLD.look('ROOM'); });
+    }
+
     /* ================================================================ WHAT THE OTHER PIECES TAKE FROM HERE */
     const FILMSAPI = {
-      films: { open: picOpen, knock: picKnock, knockB: picKnockB, mirror: picMirror, mirrorB: picMirrorB, glimpse: picGlimpse, tripAt, hookAt, doorAt },
+      films: { open: picOpen, knock: picKnock, knockB: picKnockB, mirror: picMirror, mirrorB: picMirrorB, glimpse: picGlimpse, text: picText, close: picClose, tripAt, hookAt, doorAt },
       end: endPic, ex: EX, exReset, rec: REC, recReset, quickOpen, quickShut, QUICKSLOW,
       /* (R33's C4) a glimpse coming true: the vision's own look laid over the place's for a moment (y_endings.js glimFlash) */
       visionLook: (on, secs = 0) => { if (WORLD.gradeOver) WORLD.gradeOver(on ? GRADES.VISION : null, secs); },

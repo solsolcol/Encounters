@@ -2,6 +2,7 @@
 """v33.0 · fetch.py (the last chapter's, unchanged but for its path): the generator's finished takes onto this machine.
 
     python3 -I masters/v33.0/sound/fetch.py <status-result.json> [more ...]
+    python3 -I masters/v33.0/sound/fetch.py --transcript <session.jsonl> [more files ...]   (results returned inline)
 
 Each argument is a run-status result as the connector returned it (the harness keeps a large one
 in its own tool-results folder). A take's file is named by sessions.json: the sound's name and
@@ -27,17 +28,43 @@ def secs(path):
     except Exception:
         return 0.0
 
+def fromTranscript(path):
+    """(21 Dec 2026) the run-status results the connector returned INLINE, read back out of the session's own record (the
+    harness's transcript, one JSON object a line): a small result is never saved to a file, and its links are written nowhere
+    by this script either; each result that carries generation_links is yielded as the connector gave it"""
+    def walk(o):
+        if isinstance(o, dict):
+            for v in o.values(): yield from walk(v)
+        elif isinstance(o, list):
+            for v in o: yield from walk(v)
+        elif isinstance(o, str) and '"generation_links"' in o:
+            try:
+                d = json.loads(o)
+                if isinstance(d, dict) and 'generation_links' in d: yield d
+            except ValueError:
+                pass
+    with open(path, encoding='utf-8') as fh:
+        for line in fh:
+            if '"generation_links' not in line and 'generation_links' not in line: continue
+            try: yield from walk(json.loads(line))
+            except ValueError: continue
+
 def main(files):
     os.makedirs(RAW, exist_ok=True)
     got = skipped = failed = waiting = 0
-    for f in files:
-        d = json.load(open(f))
+    if files[:1] == ['--transcript']:
+        results = list(fromTranscript(files[1])); files = files[2:]
+    else:
+        results = []
+    for f in list(files) + results:
+        d = f if isinstance(f, dict) else json.load(open(f))
         state = {g['id']: g.get('status') for g in d.get('generations', [])}
         for L in d.get('generation_links', []):
             url = L.get('download_url') or ''
             parts = urllib.parse.urlsplit(url).path.split('/')
             sid = parts[-3] if len(parts) >= 3 else ''
             if sid not in WHO:
+                if isinstance(f, dict): continue          # (a transcript holds every chapter's runs: only this record's are wanted)
                 print('  not in sessions.json:', sid); failed += 1; continue
             name, letter = WHO[sid]
             out = os.path.join(RAW, '%s_%s.mp3' % (name, letter))
@@ -53,6 +80,7 @@ def main(files):
             got += 1
         done = set(urllib.parse.urlsplit(L.get('download_url') or '').path.split('/')[-2] for L in d.get('generation_links', []))
         for gid, st in state.items():
+            if isinstance(f, dict): break                 # (an older run in the transcript may have been fetched by another record)
             if st != 'completed' or gid not in done:
                 waiting += 1; print('  not finished:', gid, st)
     print('fetched %d, already here %d, failed %d, not finished %d' % (got, skipped, failed, waiting))

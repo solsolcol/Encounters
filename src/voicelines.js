@@ -4044,6 +4044,10 @@
       text: "[warm] Seven.", secs: 1.05 },
     { id: "zv55o5", who: "jamesAdult", ch: "e5c5", where: "the opening: his door opening, his voice; play begins in his room (the case file's own)",
       text: "[calm] The hotel gave us separate rooms beside each other. After checking in, we each went into our own.", secs: 6.65 },
+    { id: "ch55t1", who: "cheryl55", ch: "e5c5", where: "his room, after he puts his bag down (R33's F2): her first message through the wall, read in her voice as it comes (the plan's 20.2 F2 draft, its words as drafted)",
+      text: "[cheerful] My window faces the train. Yours?", secs: 2.79 },
+    { id: "zv55t1", who: "jamesAdult", ch: "e5c5", where: "his room (R33's F2): his reply, typed (mine: two words, as he texts her in A)",
+      text: "[warm] Mine too.", secs: 2.05 },
     { id: "zv55r1", who: "jamesAdult", ch: "e5c5", where: "his room: the main light off, the room down to its lamps (the case file's own)",
       text: "[calm] Everything seemed normal.", secs: 1.69 },
     { id: "zv55r2", who: "jamesAdult", ch: "e5c5", where: "his room: as he reaches the mirror's side and the banging stops (the case file's own)",
@@ -4226,6 +4230,10 @@
       text: "[regretful] She shook me, like I told her to.", secs: 2.33 },
     { id: "zv55D", who: "jamesAdult", ch: "e5c5", where: "under ending D's card (the plan's draft)",
       text: "[ashamed] I told her it was the pipes.", secs: 1.69 },
+    { id: "zv55e1", who: "jamesAdult", ch: "e5c5", where: "the season's close at dawn (R33's F4): his last thought, the case file's own lesson, word for word",
+      text: "[reflective] I could receive the signal. Something could speak through me.", secs: 4.09 },
+    { id: "zv55e2", who: "jamesAdult", ch: "e5c5", where: "the season's close at dawn (R33's F4): his last thought, the case file's own lesson, word for word",
+      text: "[reflective] But actually understanding what was said needs another level of cultivation entirely.", secs: 5.37 },
         /* E5C5 LINES END */
   ];
 

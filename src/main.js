@@ -11221,6 +11221,68 @@ function filmPhoneHide() {
   if (el) el.classList.add('hide');
   fphone.sig = ''; fphone.msgSig = '';
 }
+/* ── v33.0 · THE HUNDRED-AND-SECOND SEAM, `api.title(t0, t1, spec)`: A FILM'S TITLES (R33 of episode 5 chapter 5, the AAA
+   pass's E1: "Opening titles over Bangkok at night") ──────────────────────────────────────────────────────────────────────
+   Lines of words in the middle of the picture, over it and over the film's own black (#cineTitle: above the fade, under the
+   phone and the Skip button), eased in over their first `inS` seconds (1.2) and out over their last `outS` (1.2), the first
+   line coming 0.35 s before the rest, each a little larger as it comes and settling: a pure function of the film's clock
+   (a seek, a skip and a slow phone land on the same picture, v6.4). `spec`: { lines: [{ text, cls: 'main' | 'sub' }],
+   inS, outS }. Gone at t1 and with the film (cineEnd). Built as text (createElement), never as markup (v13.2). No chapter
+   before the finale calls it. */
+const ftitle = { el: null, sig: '' };
+function filmTitleDraw(spec, lt, len) {
+  const el = ftitle.el || (ftitle.el = $('cineTitle'));
+  if (!el || !spec) return;
+  const lines = Array.isArray(spec.lines) ? spec.lines : [], sig = lines.map(l => (l.cls || '') + '|' + l.text).join('\n');
+  if (sig !== ftitle.sig) {
+    ftitle.sig = sig; el.textContent = '';
+    for (const l of lines) { const d = document.createElement('div'); d.className = l.cls === 'sub' ? 'ctSub' : 'ctMain'; d.textContent = l.text == null ? '' : String(l.text); el.appendChild(d); }
+  }
+  el.classList.remove('hide');
+  const inS = Number.isFinite(spec.inS) ? spec.inS : 1.2, outS = Number.isFinite(spec.outS) ? spec.outS : 1.2;
+  const ease = u => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
+  [...el.children].forEach((d, i) => {
+    const t = lt - (i ? 0.35 : 0), a = ease(t / inS) * (1 - ease((lt - (len - outS)) / outS));
+    d.style.opacity = a.toFixed(3);
+    d.style.transform = 'scale(' + (1.04 - 0.04 * ease(t / (inS * 2.5))).toFixed(4) + ')';
+  });
+}
+function filmTitleHide() {
+  const el = ftitle.el || (ftitle.el = $('cineTitle'));
+  if (el) el.classList.add('hide');
+}
+/* ── v33.0 · THE HUNDRED-AND-FIRST SEAM, `api.roll(t0, t1, rows)`: CREDITS ROLLING IN A FILM (R33, the AAA pass's F4: "the
+   season's credits rolling with the cast and the theme") ─────────────────────────────────────────────────────────────────
+   Rows of words rising up the screen (#credRoll: over the picture and the film's black, under the Skip button), from just
+   below its foot at t0 until the last has left its top at t1: where they stand is a pure function of the film's clock.
+   Rows: { title } (large), { head } (a heading), { text } (a line), { gap } (a space). Built as text, once per list. Gone at
+   t1 and with the film (cineEnd). No chapter before the finale calls it. */
+const froll = { el: null, rows: null, h: 0 };
+function filmRollDraw(rows, k) {
+  const el = froll.el || (froll.el = $('credRoll'));
+  if (!el || !Array.isArray(rows)) return;
+  const inner = el.firstElementChild || el.appendChild(Object.assign(document.createElement('div'), { className: 'crIn' }));
+  if (froll.rows !== rows) {
+    froll.rows = rows; inner.textContent = '';
+    for (const r of rows) {
+      const d = document.createElement('div');
+      if (r.gap) d.className = 'crGap';
+      else if (r.title != null) { d.className = 'crTitle'; d.textContent = String(r.title); }
+      else if (r.head != null) { d.className = 'crHead'; d.textContent = String(r.head); }
+      else { d.className = 'crText'; d.textContent = r.text == null ? '' : String(r.text); }
+      inner.appendChild(d);
+    }
+    froll.h = 0;
+  }
+  el.classList.remove('hide');
+  const V = el.clientHeight || innerHeight, H = froll.h || (froll.h = inner.scrollHeight || inner.offsetHeight || 1);
+  inner.style.transform = 'translateY(' + (V - Math.max(0, Math.min(1, k)) * (V + H)).toFixed(1) + 'px)';
+}
+function filmRollHide() {
+  const el = froll.el || (froll.el = $('credRoll'));
+  if (el) el.classList.add('hide');
+  froll.rows = null; froll.h = 0;
+}
 /* ── v24.0 · S43 · THE LEDGER — the FORTY-THIRD SEAM, `kit.ledger` ───────────────────────────────────────────────
    Episode 4 chapter 1 teaches one thing — LOOK — and the ledger is where it is done: his own shop's stock book, whose
    back pages become what he saw. Each entry is offered as two sentences in pencil on the page, one a FACT (what was
@@ -16220,11 +16282,12 @@ const ADULT_TAKES = new Set([
   'zv54u5', 'zv54u6', 'zv54u7', 'zv54u8', 'zv54u9', 'zv54u10', 'zv54u11',
   /* E5C4 ADULT END */
   /* E5C5 ADULT BEGIN: v33.0, episode 5 chapter 5 (masters/v33.0/voices/install.py) */
-  'zv55o1', 'zv55o4', 'zv55o5', 'zv55r1', 'zv55r2', 'zv55r3', 'zv55k1', 'zv55k2', 'zv55k3', 'zv55k4',
-  'zv55h1', 'zv55h2', 'zv55m1', 'zv55m2', 'zv55l1', 'zv55l2', 'zv55l3', 'zv55q1', 'zv55q2', 'zv55v1',
-  'zv55v2', 'zv55v3', 'zv55v4', 'zv55v5', 'zv55v6', 'zv55v7', 'zv55v9', 'zv55v10', 'zv55v11', 'zv55v12',
-  'zv55a1', 'zv55a9', 'zv55a2', 'zv55a3', 'zv55a4', 'zv55a5', 'zv55a6', 'zv55b1', 'zv55b2', 'zv55b3',
-  'zv55c1', 'zv55c2', 'zv55c3', 'zv55d1', 'zv55d2', 'zv55d3', 'zv55A', 'zv55B', 'zv55C', 'zv55D',
+  'zv55o1', 'zv55o4', 'zv55o5', 'zv55t1', 'zv55r1', 'zv55r2', 'zv55r3', 'zv55k1', 'zv55k2', 'zv55k3',
+  'zv55k4', 'zv55h1', 'zv55h2', 'zv55m1', 'zv55m2', 'zv55l1', 'zv55l2', 'zv55l3', 'zv55q1', 'zv55q2',
+  'zv55v1', 'zv55v2', 'zv55v3', 'zv55v4', 'zv55v5', 'zv55v6', 'zv55v7', 'zv55v9', 'zv55v10', 'zv55v11',
+  'zv55v12', 'zv55a1', 'zv55a9', 'zv55a2', 'zv55a3', 'zv55a4', 'zv55a5', 'zv55a6', 'zv55b1', 'zv55b2',
+  'zv55b3', 'zv55c1', 'zv55c2', 'zv55c3', 'zv55d1', 'zv55d2', 'zv55d3', 'zv55A', 'zv55B', 'zv55C',
+  'zv55D', 'zv55e1', 'zv55e2',
   /* E5C5 ADULT END */]);
 /* The rest of the cast. They share `voiceOut` and the duck, but not the
    boost — see voiceStage() above. */
@@ -16388,11 +16451,11 @@ const CAST_TAKES = new Set(['v2ma', 'v4ma1', 'v4ma2', 'v4ma3', 'v5ma1', 'v5ma2',
   'js54c2', 'ly54c1', 'ds54c1',
   /* E5C4 CAST END */
   /* E5C5 CAST BEGIN: v33.0, episode 5 chapter 5: Cheryl, the night clerk, the driver (masters/v33.0/voices/install.py) */
-  'dr55o1', 'ck55o1', 'ck55o2', 'ch55o6', 'ch55k1', 'ch55k0', 'ch55k2', 'ch55k3', 'ch55k4', 'ch55h1',
-  'ch55h2', 'ch55h3', 'ch55m1', 'ch55m2', 'ch55m3', 'ch55m4', 'ch55a1', 'ch55a2', 'ch55a9', 'ch55a3',
-  'ch55a4', 'ck55a1', 'ck55a2', 'ck55a3', 'ch55a5', 'ch55a6', 'ch55a7', 'ch55b1', 'ch55b2', 'ch55b3',
-  'ch55b4', 'ch55b5', 'ck55b1', 'ck55b2', 'ch55b6', 'ch55c1', 'ch55c2', 'ch55c3', 'ch55c4', 'ch55d1',
-  'ch55d2', 'ch55d9', 'ch55d8', 'ch55d3', 'ch55d4', 'ch55d5', 'ck55d1', 'ch55d6',
+  'dr55o1', 'ck55o1', 'ck55o2', 'ch55o6', 'ch55t1', 'ch55k1', 'ch55k0', 'ch55k2', 'ch55k3', 'ch55k4',
+  'ch55h1', 'ch55h2', 'ch55h3', 'ch55m1', 'ch55m2', 'ch55m3', 'ch55m4', 'ch55a1', 'ch55a2', 'ch55a9',
+  'ch55a3', 'ch55a4', 'ck55a1', 'ck55a2', 'ck55a3', 'ch55a5', 'ch55a6', 'ch55a7', 'ch55b1', 'ch55b2',
+  'ch55b3', 'ch55b4', 'ch55b5', 'ck55b1', 'ck55b2', 'ch55b6', 'ch55c1', 'ch55c2', 'ch55c3', 'ch55c4',
+  'ch55d1', 'ch55d2', 'ch55d9', 'ch55d8', 'ch55d3', 'ch55d4', 'ch55d5', 'ck55d1', 'ch55d6',
   /* E5C5 CAST END */]);
 const isVoice = name => JAMES_TAKES.has(name) || TEEN_TAKES.has(name) || ADULT_TAKES.has(name) || CAST_TAKES.has(name);
 /* v6.9: his WHISPERS go round the bus. Chad wanted the three pick-up
@@ -22180,6 +22243,7 @@ const STING_SAMPLE = {
   u55curtain: ['u55curtain', 1],    // fx, 2.01 s, cue ~0.8: the curtains' rings; its hit at 0.77 s
   u55deskbell: ['u55deskbell', 1],  // fx, 1.49 s, cue ~0.8: the lobby's desk bell; its hit at 0.02 s
   u55ding: ['u55ding', 1],          // fx, 2.01 s, cue ~0.8: the lift's bell; its hit at 0.24 s
+  u55dingfar: ['u55dingfar', 1],    // fx, 2.14 s, cue ~0.8: the hotel at one in the morning: the lift's bell far down the corridor, through his door (the chapter clock); its hit at 0.24 s
   u55door: ['u55door', 1],          // fx, 1.96 s, cue ~0.8: a hotel room door opening; its hit at 0.19 s
   u55doorfar: ['u55doorfar', 1],    // fx, 2.49 s, cue ~0.8: a door down the corridor (the chapter clock); its hit at 0.17 s
   u55doorshut: ['u55doorshut', 1],  // fx, 1.84 s, cue ~0.8: a hotel room door shutting; its hit at 0.23 s
@@ -22188,6 +22252,8 @@ const STING_SAMPLE = {
   u55glim: ['u55glim', 1],          // fx, 2.25 s, cue ~0.8: a glimpse: the vision's own sound as it flashes in, and again when what it showed comes true (R33's C4); its hit at 0.71 s
   u55glimhum: ['u55glimhum', 1],    // loop, 7.63 s, cue ~0.7: a glimpse's thing in Spirit Vision: a faint hum, louder nearer, to be found by (R33's C4) (a loop)
   u55heart: ['u55heart', 1],        // loop, 1.23 s, cue ~0.7: DON'T MOVE: his heartbeat (a loop)
+  u55herbreath: ['u55herbreath', 1],// loop, 7.63 s, cue ~0.7: Cheryl's fear heard (R33's E3): her breathing, close, while she is frightened beside him (a loop)
+  u55herwalk: ['u55herwalk', 1],    // fx, 3.27 s, cue ~0.8: Cheryl's footsteps on the carpet as she hurries (R33's E3); its hit at 2.19 s
   u55ice: ['u55ice', 1],            // fx, 2.89 s, cue ~0.8: the ice machine down the corridor (the chapter clock); its hit at 0.04 s
   u55inhale: ['u55inhale', 1],      // fx, 1.01 s, cue ~0.8: HOLD YOUR BREATH: the breath taken; its hit at 0.24 s
   u55knock: ['u55knock', 1],        // fx, 1.74 s, cue ~0.8: her knock on his door; its hit at 0.83 s
@@ -22204,9 +22270,11 @@ const STING_SAMPLE = {
   u55mmirror: ['u55mmirror', 1],    // stem, 25.05 s, cue ~1: the mirror's second film (F2b): the rhythm, the familiar feeling, rising into the high white tone, her face
   u55moth: ['u55moth', 1],          // fx, 2.53 s, cue ~0.8: a choice that matters later: the moth at the lamp; its hit at 1.66 s
   u55moto: ['u55moto', 1],          // fx, 4.01 s, cue ~0.8: a motorbike passing the street (the chapter clock); its hit at 1.84 s
+  u55mrise: ['u55mrise', 1],        // stem, 30.36 s, cue ~1: THE EXCHANGE's rising layer (R33's E2): under ANSWER IT, higher and louder round by round, held down while a round is open (a loop)
   u55mroom: ['u55mroom', 1],        // stem, 39.76 s, cue ~1: the play's music in his room, her room and under the question (c_play.js bedsTick), under the films that keep the room (a loop)
   u55mxheld: ['u55mxheld', 1],      // stem, 25.59 s, cue ~1: THE EXCHANGE: the quiet after the seventh answer, one held note, under the instinct (a loop)
   u55mxhigh: ['u55mxhigh', 1],      // stem, 34.42 s, cue ~1: THE EXCHANGE: his answer, the high white pad, up as the voice in his mouth answers (a loop)
+  u55passby: ['u55passby', 1],      // fx, 5.89 s, cue ~0.8: the hotel at one in the morning (R33's E3): two guests passing outside his door with a suitcase, heard through it (the chapter clock); its hit at 3.65 s
   u55phone: ['u55phone', 1],        // fx, 1.49 s, cue ~0.8: her message comes (ending D); its hit at 0.83 s
   u55plane: ['u55plane', 1],        // fx, 8.11 s, cue ~0.8: a plane high over the city (the chapter clock); its hit at 2.17 s
   u55quick: ['u55quick', 1],        // fx, 1.21 s, cue ~0.8: a quick moment's mark appears; its hit at 0.25 s
@@ -22218,12 +22286,14 @@ const STING_SAMPLE = {
   u55shard: ['u55shard', 1],        // fx, 1.89 s, cue ~0.8: a corner of glass falls; its hit at 0.06 s
   u55siren: ['u55siren', 1],        // fx, 6.11 s, cue ~0.8: a far siren (the chapter clock); its hit at 0.11 s
   u55slide: ['u55slide', 1],        // fx, 1.84 s, cue ~0.8: the mirror sliding off its hook; its hit at 1.22 s
+  u55sob: ['u55sob', 1],            // fx, 2.37 s, cue ~0.8: Cheryl's swallowed sob (R33's E3); its hit at 1.8 s
   u55switch: ['u55switch', 1],      // fx, 0.73 s, cue ~0.8: a light switch; its hit at 0.0 s
   u55taxidoor: ['u55taxidoor', 1],  // fx, 1.37 s, cue ~0.8: the taxi's door; its hit at 0.07 s
   u55tep1: ['u55tep1', 1],          // echo, 0.60 s, cue ~0.8: ANSWER IT: his whispered answer, a syllable a tap: Na
   u55tep2: ['u55tep2', 1],          // echo, 0.60 s, cue ~0.8: ANSWER IT: his whispered answer: Mo
   u55tep3: ['u55tep3', 1],          // echo, 0.60 s, cue ~0.8: ANSWER IT: his whispered answer: Sa
   u55tep4: ['u55tep4', 1],          // echo, 0.60 s, cue ~0.8: ANSWER IT: his whispered answer: Ra
+  u55theme: ['u55theme', 1],        // stem, 96.49 s, cue ~1: THE FINALE'S THEME (R33's E1): under the opening's titles over Bangkok at night, and the season's close at dawn with its credits
   u55tone: ['u55tone', 1],          // fx, 7.49 s, cue ~0.8: the feeling: a thin high tone rising; its hit at 2.93 s
   u55trainfar: ['u55trainfar', 1],  // fx, 8.11 s, cue ~0.8: the train seen from his window, far; its hit at 7.79 s
   u55trainnear: ['u55trainnear', 1],// fx, 8.29 s, cue ~0.8: the elevated train passing over the street; its hit at 2.85 s
@@ -22238,6 +22308,7 @@ const STING_SAMPLE = {
   u55wall3: ['u55wall3', 1],        // echo, 2.50 s, cue ~0.8: ANSWER IT: the wall's language, its third phrase
   u55wallback: ['u55wallback', 1],  // echo, 1.54 s, cue ~0.8: ANSWER IT: the wall recoiling as a round is answered
   u55wallsnarl: ['u55wallsnarl', 1],// echo, 1.70 s, cue ~0.8: ANSWER IT: the wall snarling as a round is not answered
+  u55zbreath: ['u55zbreath', 1],    // loop, 7.63 s, cue ~0.7: his own breath in the tense moments (R33's E3): DON'T MOVE, the quiet before a quick moment (a loop)
   /* E5C5 FX END */
   /* E5C4 VOICES BEGIN: v32.0, episode 5 chapter 4's voices (masters/v32.0/voices/install.py) */
   zv54o1: ['zv54o1', 1], bn54o1: ['bn54o1', 1], rs54o1: ['rs54o1', 1], ly54o1: ['ly54o1', 1], ry54o1: ['ry54o1', 1],
@@ -22322,25 +22393,26 @@ const STING_SAMPLE = {
   /* E5C4 VOICES END */
   /* E5C5 VOICES BEGIN: v33.0, episode 5 chapter 5's voices (masters/v33.0/voices/install.py) */
   zv55o1: ['zv55o1', 1], dr55o1: ['dr55o1', 1], ck55o1: ['ck55o1', 1], ck55o2: ['ck55o2', 1], ch55o6: ['ch55o6', 1],
-  zv55o4: ['zv55o4', 1], zv55o5: ['zv55o5', 1], zv55r1: ['zv55r1', 1], zv55r2: ['zv55r2', 1], zv55r3: ['zv55r3', 1],
-  ch55k1: ['ch55k1', 1], ch55k0: ['ch55k0', 1], zv55k1: ['zv55k1', 1], ch55k2: ['ch55k2', 1], zv55k2: ['zv55k2', 1],
-  ch55k3: ['ch55k3', 1], zv55k3: ['zv55k3', 1], ch55k4: ['ch55k4', 1], zv55k4: ['zv55k4', 1], ch55h1: ['ch55h1', 1],
-  ch55h2: ['ch55h2', 1], zv55h1: ['zv55h1', 1], ch55h3: ['ch55h3', 1], zv55h2: ['zv55h2', 1], ch55m1: ['ch55m1', 1],
-  zv55m1: ['zv55m1', 1], ch55m2: ['ch55m2', 1], ch55m3: ['ch55m3', 1], zv55m2: ['zv55m2', 1], ch55m4: ['ch55m4', 1],
-  zv55l1: ['zv55l1', 1], zv55l2: ['zv55l2', 1], zv55l3: ['zv55l3', 1], zv55q1: ['zv55q1', 1], zv55q2: ['zv55q2', 1],
-  zv55v1: ['zv55v1', 1], zv55v2: ['zv55v2', 1], zv55v3: ['zv55v3', 1], zv55v4: ['zv55v4', 1], zv55v5: ['zv55v5', 1],
-  zv55v6: ['zv55v6', 1], zv55v7: ['zv55v7', 1], zv55v9: ['zv55v9', 1], zv55v10: ['zv55v10', 1],
-  zv55v11: ['zv55v11', 1], zv55v12: ['zv55v12', 1], ch55a1: ['ch55a1', 1], ch55a2: ['ch55a2', 1],
-  zv55a1: ['zv55a1', 1], ch55a9: ['ch55a9', 1], zv55a9: ['zv55a9', 1], zv55a2: ['zv55a2', 1], ch55a3: ['ch55a3', 1],
-  zv55a3: ['zv55a3', 1], ch55a4: ['ch55a4', 1], zv55a4: ['zv55a4', 1], ck55a1: ['ck55a1', 1], ck55a2: ['ck55a2', 1],
-  ck55a3: ['ck55a3', 1], ch55a5: ['ch55a5', 1], ch55a6: ['ch55a6', 1], zv55a5: ['zv55a5', 1], ch55a7: ['ch55a7', 1],
-  zv55a6: ['zv55a6', 1], ch55b1: ['ch55b1', 1], ch55b2: ['ch55b2', 1], ch55b3: ['ch55b3', 1], ch55b4: ['ch55b4', 1],
-  zv55b1: ['zv55b1', 1], ch55b5: ['ch55b5', 1], zv55b2: ['zv55b2', 1], ck55b1: ['ck55b1', 1], ck55b2: ['ck55b2', 1],
-  zv55b3: ['zv55b3', 1], ch55b6: ['ch55b6', 1], ch55c1: ['ch55c1', 1], zv55c1: ['zv55c1', 1], ch55c2: ['ch55c2', 1],
-  ch55c3: ['ch55c3', 1], zv55c2: ['zv55c2', 1], ch55c4: ['ch55c4', 1], zv55c3: ['zv55c3', 1], ch55d1: ['ch55d1', 1],
-  zv55d1: ['zv55d1', 1], ch55d2: ['ch55d2', 1], ch55d9: ['ch55d9', 1], ch55d8: ['ch55d8', 1], ch55d3: ['ch55d3', 1],
-  ch55d4: ['ch55d4', 1], zv55d2: ['zv55d2', 1], ch55d5: ['ch55d5', 1], ck55d1: ['ck55d1', 1], zv55d3: ['zv55d3', 1],
-  ch55d6: ['ch55d6', 1], zv55A: ['zv55A', 1], zv55B: ['zv55B', 1], zv55C: ['zv55C', 1], zv55D: ['zv55D', 1],
+  zv55o4: ['zv55o4', 1], zv55o5: ['zv55o5', 1], ch55t1: ['ch55t1', 1], zv55t1: ['zv55t1', 1], zv55r1: ['zv55r1', 1],
+  zv55r2: ['zv55r2', 1], zv55r3: ['zv55r3', 1], ch55k1: ['ch55k1', 1], ch55k0: ['ch55k0', 1], zv55k1: ['zv55k1', 1],
+  ch55k2: ['ch55k2', 1], zv55k2: ['zv55k2', 1], ch55k3: ['ch55k3', 1], zv55k3: ['zv55k3', 1], ch55k4: ['ch55k4', 1],
+  zv55k4: ['zv55k4', 1], ch55h1: ['ch55h1', 1], ch55h2: ['ch55h2', 1], zv55h1: ['zv55h1', 1], ch55h3: ['ch55h3', 1],
+  zv55h2: ['zv55h2', 1], ch55m1: ['ch55m1', 1], zv55m1: ['zv55m1', 1], ch55m2: ['ch55m2', 1], ch55m3: ['ch55m3', 1],
+  zv55m2: ['zv55m2', 1], ch55m4: ['ch55m4', 1], zv55l1: ['zv55l1', 1], zv55l2: ['zv55l2', 1], zv55l3: ['zv55l3', 1],
+  zv55q1: ['zv55q1', 1], zv55q2: ['zv55q2', 1], zv55v1: ['zv55v1', 1], zv55v2: ['zv55v2', 1], zv55v3: ['zv55v3', 1],
+  zv55v4: ['zv55v4', 1], zv55v5: ['zv55v5', 1], zv55v6: ['zv55v6', 1], zv55v7: ['zv55v7', 1], zv55v9: ['zv55v9', 1],
+  zv55v10: ['zv55v10', 1], zv55v11: ['zv55v11', 1], zv55v12: ['zv55v12', 1], ch55a1: ['ch55a1', 1],
+  ch55a2: ['ch55a2', 1], zv55a1: ['zv55a1', 1], ch55a9: ['ch55a9', 1], zv55a9: ['zv55a9', 1], zv55a2: ['zv55a2', 1],
+  ch55a3: ['ch55a3', 1], zv55a3: ['zv55a3', 1], ch55a4: ['ch55a4', 1], zv55a4: ['zv55a4', 1], ck55a1: ['ck55a1', 1],
+  ck55a2: ['ck55a2', 1], ck55a3: ['ck55a3', 1], ch55a5: ['ch55a5', 1], ch55a6: ['ch55a6', 1], zv55a5: ['zv55a5', 1],
+  ch55a7: ['ch55a7', 1], zv55a6: ['zv55a6', 1], ch55b1: ['ch55b1', 1], ch55b2: ['ch55b2', 1], ch55b3: ['ch55b3', 1],
+  ch55b4: ['ch55b4', 1], zv55b1: ['zv55b1', 1], ch55b5: ['ch55b5', 1], zv55b2: ['zv55b2', 1], ck55b1: ['ck55b1', 1],
+  ck55b2: ['ck55b2', 1], zv55b3: ['zv55b3', 1], ch55b6: ['ch55b6', 1], ch55c1: ['ch55c1', 1], zv55c1: ['zv55c1', 1],
+  ch55c2: ['ch55c2', 1], ch55c3: ['ch55c3', 1], zv55c2: ['zv55c2', 1], ch55c4: ['ch55c4', 1], zv55c3: ['zv55c3', 1],
+  ch55d1: ['ch55d1', 1], zv55d1: ['zv55d1', 1], ch55d2: ['ch55d2', 1], ch55d9: ['ch55d9', 1], ch55d8: ['ch55d8', 1],
+  ch55d3: ['ch55d3', 1], ch55d4: ['ch55d4', 1], zv55d2: ['zv55d2', 1], ch55d5: ['ch55d5', 1], ck55d1: ['ck55d1', 1],
+  zv55d3: ['zv55d3', 1], ch55d6: ['ch55d6', 1], zv55A: ['zv55A', 1], zv55B: ['zv55B', 1], zv55C: ['zv55C', 1],
+  zv55D: ['zv55D', 1], zv55e1: ['zv55e1', 1], zv55e2: ['zv55e2', 1],
   /* E5C5 VOICES END */
 };
 /* Which kinds the synth below can actually fake. Everything else in
@@ -22847,6 +22919,7 @@ function cineEnd() {
      left at 1, a later kit.fade(0) would first snap the screen back to black */
   if (!c.keepFade) { clearCineFade(); kitFade = null; kitFadeNow = 0; }
   filmPhoneHide();                         // v24.0: a film's phone goes with the film (S48)
+  filmTitleHide(); filmRollHide();         // v33.0 (seams 101, 102): and its titles and its credits
   barsReset();                             // v28.0 (seam 79): bars a film drew in are given back with it
   focusOff();                              // v33.0 (seam 95): and so is a film's focus
   letterboxOff();                          // v15: the whole frame again, before the bars start to move
@@ -23013,6 +23086,11 @@ function sceneApi(c) {
     music: cineMusic,                // v6.6: hold the explore music down (a film with its own theme)
     /* v24.0: S48 — a phone's screen over the picture, its chat typed on the film's clock (filmPhoneDraw) */
     phone: (t0, t1, spec) => c.tracks.push({ t0, t1, fn: (k, t) => { if (k >= 1) filmPhoneHide(); else filmPhoneDraw(spec, t - t0); } }),
+    /* v33.0: the hundred-and-second seam, a film's titles (filmTitleDraw), and the hundred-and-first, credits rolling
+       (filmRollDraw); each on the film's clock, gone at its end time and with the film. Linear: where a roll stands is
+       its share of the time */
+    title: (t0, t1, spec) => c.tracks.push({ t0, t1, ease: k => k, fn: (k, t) => { if (k >= 1) filmTitleHide(); else filmTitleDraw(spec, t - t0, t1 - t0); } }),
+    roll: (t0, t1, rows) => c.tracks.push({ t0, t1, ease: k => k, fn: (k) => { if (k >= 1) filmRollHide(); else filmRollDraw(rows, k); } }),
     handsRoot, armR, noteProp,
     buildPrayerArm, prayerArm: () => prayerArmL,
     /* v18.0: the hands taken, from a scene — the same pose kit.hands draws in
@@ -24036,6 +24114,7 @@ $('againBtn').onclick = () => {
   if (!nxt) return restart();
   advanceTo(nxt);
 };
+let closingOn = false;                   // v33.0 (seam 100): the season's closing film is playing
 $('epBtn')?.addEventListener('click', () => {
   if ($('epBtn').disabled) return;
   for (const t of epTimers) clearTimeout(t);
@@ -24045,10 +24124,37 @@ $('epBtn')?.addEventListener('click', () => {
   /* nothing follows yet: the run is over. A fresh last chapter stands ready
      under the title — Continue plays it again, as it always did after the
      final chapter — and the save says the run is done, as finish() said. */
-  ui.episode.classList.add('hide');
-  restart();
-  returnToTitle();
-  saveCheckpoint({ at: null, done: true });
+  const end = () => {
+    ui.episode.classList.add('hide');
+    restart();
+    returnToTitle();
+    saveCheckpoint({ at: null, done: true });
+  };
+  /* v33.0 (the hundredth seam; R33 of episode 5 chapter 5, the AAA pass's F4: "The season's close"): A FILM AFTER THE
+     SEASON'S LAST CARD. A chapter whose episode card ends the run may declare `closing`, a film in the cutscene language;
+     the card's button plays it over the chapter's own world (its black first, so the card never reveals the world as it
+     goes), and the run ends at the film's end exactly as before. The save is marked done before the film, so a tab closed
+     under it loses nothing. Skippable from 3.0 s like any film. A chapter declaring none ends as it always did */
+  if (typeof CH.closing === 'function' && !closingOn) {
+    closingOn = true;
+    saveCheckpoint({ at: null, done: true });
+    cineFadeEl.classList.remove('clearing');
+    cineFadeEl.style.opacity = '1';
+    ui.episode.classList.add('hide');
+    ui.hud.classList.add('hide');
+    /* its sounds decoded before it begins, as an opening's are (v5.13): a cue on a sample not yet decoded is silent; the wait
+       is capped (whenDecoded), so nothing holds the black for ever */
+    const want = new Set();
+    for (const k of cuesOf(CH.closing)) { const smp = STING_SAMPLE[k]; if (smp) want.add(smp[0]); }
+    packWarm([...want]);
+    whenDecoded([...want], () => {
+      if (!closingOn) return;
+      playCineFn(CH.closing, () => { closingOn = false; end(); }, 1);
+      cine.film = true;                  // (a skip by gesture may re-lock the mouse, as an opening's)
+    });
+    return;
+  }
+  end();
 });
 
 /* The title screen speaks for the whole series, not for whichever chapter is

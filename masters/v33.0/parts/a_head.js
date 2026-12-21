@@ -98,7 +98,16 @@
     hemi: [0xf4f0ea, 0x7a6e62, 1.05], key: [0xffe6c4, 1.05, -0.8, 2.2, -2.0], fill: [0xa8b8d4, 0.32],
     sun: 0.4,
     vmHemi: [0xf4f0ea, 0x7a6e62, 0.92], vmKey: [0xffeed4, 0.72] });
-  const PRESETS = { ROOM, LAMPS, HALL, HALL12, LOBBY, STREET, TAXI, MORNING };
+  /* (R33, the AAA pass's F4: "the season's close: dawn over Bangkok") THE STREET AT FIRST LIGHT, after the night: the sky deep
+     blue overhead going to peach and gold at the horizon, the road's haze warm with it, a low sun down the street, the lamps
+     and the shops still lit a little */
+  const DAWN = sky({
+    stops: [[0.00, '#26345e'], [0.22, '#46507e'], [0.38, '#8c7a98'], [0.45, '#d89a84'], [0.50, '#f4bc8a'], [0.53, '#d8a07e'], [0.62, '#7c6670'], [1.00, '#3a3440']],
+    bg: 0x8c7a98, fog: [0xc8987e, 0.0095],
+    hemi: [0xffdcc4, 0x4a3e3c, 0.78], key: [0xffb47c, 0.85, -2.4, 0.9, 0.6], fill: [0x7c8cc0, 0.3],
+    sun: 0.3,
+    vmHemi: [0xffdcc4, 0x4a3e3c, 0.74], vmKey: [0xffc090, 0.55] });
+  const PRESETS = { ROOM, LAMPS, HALL, HALL12, LOBBY, STREET, TAXI, MORNING, DAWN };
   /* THE FILM'S LOOK, place by place (R32 and R33, 21 Dec 2026: the AAA pass's A1; the engine's ninety-fourth seam, `render.grade`,
      `kit.grade`): Until Dawn's chiaroscuro, "fear without just darkening everything down" (docs/research/V33.0-UNTILDAWN.md §1):
      real blacks (`black`, an S-curve's `contrast`), the shadows a little cool and the highlights warm (`shadow`, `high`), a glow
@@ -116,6 +125,8 @@
     STREET: GR({ black: 0.035, contrast: 0.4, sat: 1.1, glow: 0.75, knee: 0.55, vignette: 0.42, shadow: [0.84, 1.0, 1.12], high: [1.12, 1.0, 0.84] }),
     TAXI: GR({ black: 0.02, contrast: 0.36, glow: 0.7, knee: 0.55, vignette: 0.52, shadow: [0.86, 0.98, 1.12], high: [1.1, 1.0, 0.86] }),
     MORNING: GR({ black: 0.01, contrast: 0.2, glow: 0.25, knee: 0.8, grain: 0.02, vignette: 0.2, sat: 0.96, shadow: [0.98, 1.0, 1.03], high: [1.04, 1.0, 0.96] }),
+    /* (R33's F4) the dawn: warm and soft, the light blooming a little, the shadows cool */
+    DAWN: GR({ black: 0.015, contrast: 0.26, glow: 0.55, knee: 0.66, grain: 0.03, vignette: 0.34, sat: 1.05, shadow: [0.9, 0.96, 1.1], high: [1.1, 1.0, 0.88] }),
     /* (R33, the AAA pass's C4: "play as visions") A GLIMPSE'S OWN LOOK, laid over the place's while the vision shows and for a
        moment when what it showed comes true: drained and cold, its blacks crushed, its light blooming, a heavy dark edge and
        coarse grain, so a vision is never read as the room as it is (build 129's glimpses read as "a foggy picture of a
@@ -236,7 +247,10 @@
        THE EXCHANGE's three layers, the cards', the season's close */
     ambience: { beds: [['u55bac', 0], ['u55bcor', 0], ['u55bcity', 0], ['u55blobby', 0], ['u55bstreet', 0], ['u55btaxi', 0],
                        ['u55mroom', 0], ['u55chant', 0], ['u55mxhigh', 0], ['u55mxheld', 0], ['u55mcard', 0], ['u55mclose', 0],
-                       ['u55glimhum', 0]] },   // (R33's C4: a glimpse's hum in Spirit Vision, louder the nearer he stands: c_play.js glimTick)
+                       ['u55glimhum', 0],      // (R33's C4: a glimpse's hum in Spirit Vision, louder the nearer he stands: c_play.js glimTick)
+                       /* (R33's E2 and E3: THE EXCHANGE's rising layer, higher and louder round by round; Cheryl's frightened breath
+                          close by; his own held breath in DON'T MOVE and the quiet before a catch) */
+                       ['u55mrise', 0], ['u55herbreath', 0], ['u55zbreath', 0]] },
     voiceLine: null,
 
     words: {
@@ -301,6 +315,22 @@
       mapScores: 'Knocks answered {e} of 6. Quick moments {q} of {m}. Visions {v} of 3.', mapHeld: 'You held still.', mapMoved1: 'You moved once.', mapMoved: 'You moved {n} times.',
       mapCaught: 'You caught her.', mapFell: 'She fell and hurt her wrist.',
       mapHelloNote: 'It heard you. The banging came to your wall.',
+      /* (R33, the AAA pass's E1 and F2 to F4: the opening's titles over Bangkok at night; her first message in his room, on his
+         phone's screen; the season's close at dawn, its credits rolling) */
+      titleSeries: 'Master Z\'s Encounters',
+      titleSeason: 'Season 1 Finale',
+      phoneCheryl: 'Cheryl',
+      phoneCherylSub: 'Room 916',
+      phoneTyping: 'typing…',
+      credSeason: 'Season 1',
+      credEpisodes: 'The season',
+      credPeople: 'The people',
+      credNames: 'Master Zavier\nMa\nThe tang-ki\nThe encik\nAjahn Krukai\nPong\nLersi Chin\nGrandmaster Pho\nTon\nRavi, Mala and Amma\nJun\nGrace\nMarcus\nDarren\nDesmond\nPim\nAuntie Lily\nRyan\nJason\nUncle Benny\nAuntie Rose\nMei Ling\nCheryl',
+      credBased: 'Based on the case files of',
+      credSource: 'Master Z\'s Spiritual Encounters',
+      credSourceBy: 'Triple Gem Affiliation Consultancy, Singapore',
+      credThanks: 'With thanks to',
+      credEnd: 'Thank you for playing.',
       cardEcho: 'Rhythms answered: {n} of 6',
       cardStill: 'DON’T MOVE: you held still', cardFlinch: 'DON’T MOVE: you moved {n} times', cardFlinch1: 'DON’T MOVE: you moved once',
       cardQuick: 'Quick moments in time: {n} of {m}',

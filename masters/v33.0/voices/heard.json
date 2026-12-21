@@ -418,5 +418,21 @@
  "zv55v12": {
   "take": "a",
   "heard": "eseth, eseth, ev'rit ovaro, tavrel imarol."
+ },
+ "ch55t1": {
+  "take": "a",
+  "heard": "My window faces the train. Yours?"
+ },
+ "zv55t1": {
+  "take": "b",
+  "heard": "Mine too."
+ },
+ "zv55e1": {
+  "take": "f",
+  "heard": "I could receive the signal. Something could speak through me."
+ },
+ "zv55e2": {
+  "take": "c",
+  "heard": "But actually understanding what was said needs another level of cultivation entirely."
  }
 }

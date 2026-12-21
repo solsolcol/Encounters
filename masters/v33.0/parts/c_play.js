@@ -244,7 +244,16 @@
     }
     function putBag() {
       if (phase !== 'room' || play.found.has('b') || play.busy) return false;
-      got('b'); sfx55('u55rack', 0.8, panTo(SPOT.rack.x, SPOT.rack.z)); objectiveFor({ complete: true });
+      got('b'); sfx55('u55rack', 0.8, panTo(SPOT.rack.x, SPOT.rack.z));
+      if (play.found.has('t') || !kit) { objectiveFor({ complete: true }); return true; }
+      /* (R33, 21 Dec 2026: the AAA pass's F2, "Cheryl, a person before the fear") HER FIRST MESSAGE: the order done and nothing
+         new offered (v21.21) until his phone has buzzed, her message has come through the wall and he has answered it, the
+         train crossing the city below his window as it comes (c_yfilm.js picText, z_tail.js filmText); its receipt ('t')
+         keeps a Continue from showing it again */
+      kit.objective(null, { complete: true }); kit.waypoint(null);
+      play.busy = true;
+      const run = play.run;
+      after(1.1, () => { if (!live(run)) return; film('text', () => { play.busy = false; got('t'); objectiveFor(); }); });
       return true;
     }
     function closeCurtains() {
@@ -466,10 +475,12 @@
        its clock by its picture, c_yfilm.js; a film that asks nothing keeps what was playing); under the cards after an
        ending by the cards' (the lesson card's bed; the season's close once the episode card is up). Eased on wall time.
        (a bed's short name is never a sound's name: the assembler reads quoted names) */
-    const BED_NAMES = ['ac', 'cor', 'city', 'lobby', 'street', 'taxi', 'room', 'xlow', 'xhigh', 'xheld', 'card', 'close', 'glim'];
+    const BED_NAMES = ['ac', 'cor', 'city', 'lobby', 'street', 'taxi', 'room', 'xlow', 'xhigh', 'xheld', 'card', 'close', 'glim', 'rise', 'herb', 'zb'];
     const BED_SND = { ac: 'u55bac', cor: 'u55bcor', city: 'u55bcity', lobby: 'u55blobby', street: 'u55bstreet', taxi: 'u55btaxi',
-                      room: 'u55mroom', xlow: 'u55chant', xhigh: 'u55mxhigh', xheld: 'u55mxheld', card: 'u55mcard', close: 'u55mclose', glim: 'u55glimhum' };   // (R28: the exchange's low layer is his whispered chant, never the struck drum heard as "a marching band")
-    const BED_EASE = { ac: 1.0, cor: 1.0, city: 1.0, lobby: 1.0, street: 1.0, taxi: 1.0, room: 2.0, xlow: 0.6, xhigh: 0.5, xheld: 1.2, card: 2.0, close: 1.6, glim: 0.45 };
+                      room: 'u55mroom', xlow: 'u55chant', xhigh: 'u55mxhigh', xheld: 'u55mxheld', card: 'u55mcard', close: 'u55mclose', glim: 'u55glimhum',
+                      rise: 'u55mrise', herb: 'u55herbreath', zb: 'u55zbreath' };   // (R33's E2 and E3: the exchange's rise, her breath, his held breath)   // (R28: the exchange's low layer is his whispered chant, never the struck drum heard as "a marching band")
+    const BED_EASE = { ac: 1.0, cor: 1.0, city: 1.0, lobby: 1.0, street: 1.0, taxi: 1.0, room: 2.0, xlow: 0.6, xhigh: 0.5, xheld: 1.2, card: 2.0, close: 1.6, glim: 0.45,
+                       rise: 0.6, herb: 0.8, zb: 0.7 };
     const BED_ON = new Set(['play', 'decide', 'menu', 'inventory', 'ledger', 'unlock', 'picture']);
     const BEDS = { mix: {}, at: {}, film: null, where: 'room' };
     for (const k of BED_NAMES) BEDS.mix[k] = 0;
@@ -498,6 +509,10 @@
         if (!hold) BEDS.mix[n] += (want[n] - BEDS.mix[n]) * (1 - Math.exp(-wdt / (BED_EASE[n] * fast)));
         if (B0[BEDS.at[n]]) B0[BEDS.at[n]][1] = SND55.has(BED_SND[n]) ? BEDS.mix[n] : 0;
       }
+      /* (R33's E2) a film may raise a bed's pitch (its `_rate`: the exchange's pad and its rise, a semitone up every two rounds);
+         every other moment plays each at its own (the bed's fourth value, main.js loopRate) */
+      { const RT = (!hold && st === 'cine' && BEDS.film && BEDS.film._rate) || null;
+        for (const n of ['xhigh', 'rise']) { const b = B0[BEDS.at[n]]; if (b) b[3] = RT && Number.isFinite(RT[n]) ? RT[n] : 1; } }
     }
     function soundReset() { for (const k of BED_NAMES) BEDS.mix[k] = 0; BEDS.film = null; BEDS.where = 'room'; bangAt.i = 0; ambReset();
       for (const b of DATA.ambience.beds) { b[1] = 0; if (b.length > 3) b[3] = 1; } }
@@ -505,7 +520,7 @@
        far siren, a plane, a motorbike, a train far off, one at a time from a seeded stream, panned, never while a line is
        said, only in the rooms (never while the banging is his to find, never in the question) */
     const AMB55 = { next: 20, seed: 5 };
-    const AMB_LIST = ['u55doorfar', 'u55ice', 'u55tray', 'u55minibar', 'u55siren', 'u55plane', 'u55moto', 'u55trainfar'];
+    const AMB_LIST = ['u55doorfar', 'u55ice', 'u55tray', 'u55minibar', 'u55siren', 'u55plane', 'u55moto', 'u55trainfar', 'u55passby', 'u55dingfar'];
     function ambRnd() { AMB55.seed = (AMB55.seed * 16807) % 2147483647; return (AMB55.seed - 1) / 2147483646; }
     function ambReset() { AMB55.next = dayClock.t + 20; AMB55.seed = 5; }
     function ambTick() {
@@ -513,7 +528,11 @@
       if (dayClock.t < AMB55.next) return;
       if (lineBusy()) { AMB55.next = dayClock.t + 2; return; }
       const n = AMB_LIST[Math.floor(ambRnd() * AMB_LIST.length) % AMB_LIST.length];
-      sfx55(n, 0.3 + 0.14 * ambRnd(), (ambRnd() * 2 - 1) * 0.7);
+      /* (R33's E3) two guests passing outside his door (her door, in her room), the lift's bell far down the corridor: heard
+         from the door's side of the room; everything else from anywhere about it */
+      const door = phase === 'room' ? SPOT.door914 : { x: FL9.x + RIN.x0 + 0.3, z: FL9.z + doorZ(B916) };
+      if (n === 'u55passby' || n === 'u55dingfar') sfx55(n, n === 'u55passby' ? 0.5 : 0.36, panTo(door.x, door.z));
+      else sfx55(n, 0.3 + 0.14 * ambRnd(), (ambRnd() * 2 - 1) * 0.7);
       AMB55.next = dayClock.t + 16 + 14 * ambRnd();
     }
     /* the lines and sounds each phase can ask for, warmed as it begins (v10.2) */

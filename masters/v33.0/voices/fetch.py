@@ -22,6 +22,27 @@ def secs(path):
         return 0.0
 
 
+def fromTranscript(path):
+    """(21 Dec 2026) the run-status results the connector returned INLINE, read back out of the session's own record (one JSON
+    object a line): a small result is never saved to a file, and this script writes no link anywhere"""
+    def walk(o):
+        if isinstance(o, dict):
+            for v in o.values(): yield from walk(v)
+        elif isinstance(o, list):
+            for v in o: yield from walk(v)
+        elif isinstance(o, str) and '"generation_links"' in o:
+            try:
+                d = json.loads(o)
+                if isinstance(d, dict) and 'generation_links' in d: yield d
+            except ValueError:
+                pass
+    with open(path, encoding='utf-8') as fh:
+        for line in fh:
+            if 'generation_links' not in line: continue
+            try: yield from walk(json.loads(line))
+            except ValueError: continue
+
+
 def main(argv):
     mp = key = out = None; files = []; key = 'sessions'; i = 0
     while i < len(argv):
@@ -29,6 +50,7 @@ def main(argv):
         if a == '--map': mp = argv[i + 1]; i += 2
         elif a == '--key': key = argv[i + 1]; i += 2
         elif a == '--out': out = argv[i + 1]; i += 2
+        elif a == '--transcript': files.extend(fromTranscript(argv[i + 1])); i += 2
         else: files.append(a); i += 1
     if not mp or not out or not files: sys.exit(__doc__)
     SESS = json.load(open(mp, encoding='utf-8'))[key]
@@ -38,7 +60,7 @@ def main(argv):
     os.makedirs(out, exist_ok=True)
     got = skipped = failed = waiting = other = 0
     for f in files:
-        d = json.load(open(f, encoding='utf-8'))
+        d = f if isinstance(f, dict) else json.load(open(f, encoding='utf-8'))
         state = {g['id']: g.get('status') for g in d.get('generations', [])}
         for L in d.get('generation_links', []):
             url = L.get('download_url') or ''
@@ -57,6 +79,7 @@ def main(argv):
             got += 1
         done = set(urllib.parse.urlsplit(L.get('download_url') or '').path.split('/')[-2] for L in d.get('generation_links', []))
         for gid, st in state.items():
+            if isinstance(f, dict): break      # (an older run in the session's record may belong to another map)
             if st != 'completed' or gid not in done: waiting += 1; print('  not finished:', gid, st)
     print('fetched %d, already here %d, failed %d, not finished %d, not of this map %d' % (got, skipped, failed, waiting, other))
     return 1 if failed else 0

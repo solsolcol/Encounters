@@ -111,6 +111,9 @@ REFUSED = {   # (v33.0: takes refused by their words, each with what was heard, 
 }
 
 CHOSEN = {    # (v33.0: picks made by the voice or the words where the measures alone would pick otherwise, each with why)
+    # (R33, 21 Dec 2026: his last thought at the season's dawn) the clean end first (v18.6): a's last word ends 0.02 s before
+    # its file does, 23 dB under its loudest; c ends in silence, 47 dB under it, 0.08 s after the word
+    'zv55e2': ('c', 'a clean end: its last word into silence (a ends 0.02 s before its file, 9 dB under its loudest)'),
     # PICKS MADE BY THE VOICE (tools/voiceid.py, 18 Dec 2026): each speaker's picked takes against the centre of their own lines
     # of 2.5 s or more (him: 19, reading 0.60 on average; Cheryl: 25, 0.61). Where the measured pick read far from the voice
     # and the line's other take, clean and whole, read clearly closer, the closer one is taken (the last chapter's rule)

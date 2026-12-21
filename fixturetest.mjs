@@ -2249,6 +2249,35 @@ K.phoneInFilm = await p.evaluate(() => { const e = window.__enc; window.__phDone
   return ok; })
   && await until(() => window.__phDone === true && window.__enc.getState() === 'play', 60000).then(() => true, () => false)
   && await p.evaluate(() => window.__phSeen >= 1 && window.__enc.filmPhoneState().shown === false);
+/* v33.0 · THE HUNDRED-AND-FIRST AND HUNDRED-AND-SECOND SEAMS — a film's TITLES (api.title) and CREDITS (api.roll). Before
+   the fixture's `titles` film both layers are hidden (absent: nothing drawn, as before); in it the title's words are its
+   own, made as text, shown and faded in (at full strength at least once), then gone at their end; the roll's rows are
+   its own and RISE (the inner block's place moves up as the film's clock runs); after the film both are hidden again */
+K.titlesAbsent = await p.evaluate(() => { const T = document.getElementById('cineTitle'), R = document.getElementById('credRoll');
+  return !!T && !!R && T.classList.contains('hide') && R.classList.contains('hide'); });
+K.titlesInFilm = await p.evaluate(() => { const e = window.__enc, T = document.getElementById('cineTitle'), R = document.getElementById('credRoll');
+  window.__tiDone = null; window.__ti = { tShown: 0, tFull: 0, tWords: '', tMarkup: 0, tGoneAtEnd: 0, rShown: 0, rWords: '', rYs: [], rBefore: 0 };
+  const ok = e.kit.film('titles', { onDone: () => { window.__tiDone = true; } });
+  const f = () => { const t = e.cine.active() ? e.cine.t() : -1, F = window.__ti;
+    if (t >= 0) {
+      if (!T.classList.contains('hide')) { F.tShown++; F.tWords = [...T.children].map(d => d.className + ':' + d.textContent).join('|');
+        if (T.querySelector('b, i, script, span')) F.tMarkup++;
+        if ([...T.children].some(d => +d.style.opacity > 0.97)) F.tFull++; }
+      if (t > 1.85 && t < 1.95 && !T.classList.contains('hide')) F.tGoneAtEnd = -99;
+      if (!R.classList.contains('hide')) { F.rShown++; const inn = R.firstElementChild; F.rWords = inn ? [...inn.children].map(d => d.className + ':' + d.textContent).join('|') : '';
+        const m = inn && /translateY\(([-0-9.]+)px\)/.exec(inn.style.transform || ''); if (m) F.rYs.push([t, +m[1]]); }
+      if (t < 1.85 && !R.classList.contains('hide')) F.rBefore++; }
+    if (!window.__tiDone) requestAnimationFrame(f); };
+  requestAnimationFrame(f);
+  return ok; })
+  && await until(() => window.__tiDone === true && window.__enc.getState() === 'play', 60000).then(() => true, () => false)
+  && await p.evaluate(() => { const F = window.__ti, T = document.getElementById('cineTitle'), R = document.getElementById('credRoll');
+    const ys = F.rYs, rises = ys.length >= 2 && ys.every((y, i) => i === 0 || y[1] <= ys[i - 1][1] + 0.01) && ys[ys.length - 1][1] < ys[0][1] - 20;
+    console.log('titles', JSON.stringify({ tShown: F.tShown, tFull: F.tFull, tWords: F.tWords, tGoneAtEnd: F.tGoneAtEnd, rShown: F.rShown, rWords: F.rWords, n: ys.length, y0: ys[0], y1: ys[ys.length - 1], rBefore: F.rBefore }));
+    return F.tShown >= 2 && F.tFull >= 1 && F.tMarkup === 0 && F.tWords === 'ctMain:The fixture|ctSub:A film with titles'
+      && F.tGoneAtEnd >= 0 && F.rShown >= 2 && F.rBefore === 0 && rises
+      && F.rWords === 'crTitle:The fixture|crGap:|crHead:The people|crText:Nobody at all'
+      && T.classList.contains('hide') && R.classList.contains('hide'); });
 /* v25.5: THE FORTY-THIRD SEAM — a film's fade in a colour. The fixture's `flash` film lays a white over the screen, takes
    it off, then fades to half black: the fade's element is white while the white stands (at full strength at least
    once), and the black's own colour whenever a plain fade stands and after the film; and a film with no coloured fade
@@ -4981,6 +5010,17 @@ K.tagGoneWithChapter = await p.evaluate(() => {
       const A = await hold({ kind: 'hold', ring: true, secs: 1.0, grace: 5, drift: 14 }, async () => {
         ts = Date.now() / 1000; await touch('touchStart', [[195, 520, 3]], ts); await pp.waitForTimeout(2500); await touch('touchEnd', [], ts + 30); });
       K.motionAbsent = A.done && !!A.r && A.r.ok === true && A.m.on === false && A.m.asked === false;
+      /* (21 Dec 2026, build 131's first run: Chromium 158 asks for the sensor, DeviceMotionEvent.requestPermission, as an iPhone's
+         Safari does: it is asked for from a gesture, the finger's press on START of a briefing that names `motion`, as the game's
+         first DON'T MOVE is taught (e5c5's guard card): a real tap on START here, its click asking, before the holds that read it) */
+      await pEval(`window.__gres = undefined; const pr = E.kit.event({ kind: 'guard', label: 'HOLD STILL', demo: 'still', brief: 'Hold the phone still.', motion: true });
+        if (pr && pr.then) pr.then(r => { window.__gres = r || null; }, () => { window.__gres = null; }); return true;`);
+      await pUntil(`const b = document.getElementById('evBtn'); return !!b && b.offsetWidth > 0 && document.getElementById('event').classList.contains('brief');`, 20000);
+      const gat = await pEval(`const r = document.getElementById('evBtn').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2];`);
+      ts = Date.now() / 1000; await touch('touchStart', [[gat[0], gat[1], 8]], ts); await touch('touchEnd', [], ts + 0.08);
+      const asked = await pUntil(`return window.__gres !== undefined;`, 20000);
+      const askedM = await pEval(`return E.kit.motionState();`);
+      if (!(asked && askedM.asked && askedM.on)) console.log('motion ask parts:', JSON.stringify({ asked, askedM }));
       await feed(3);
       const B = await hold({ kind: 'hold', ring: true, secs: 1.0, grace: 5, drift: 14, motion: { limit: 45 } }, async () => {
         ts = Date.now() / 1000; await touch('touchStart', [[195, 520, 4]], ts); await pp.waitForTimeout(300);

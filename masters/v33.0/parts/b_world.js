@@ -1927,7 +1927,7 @@
         [0.6016, 0.2422], [0.9228, 0.2507], [0.1272, 0.2493], [0.9289, 0.2493], [0.4371, 0.2539], [0.596, 0.2552], [0.6127, 0.2548], [0.2344, 0.2644],
         [0.7497, 0.2678], [0.7835, 0.2715], [0.8311, 0.3067], [0.4451, 0.3471], [0.5581, 0.3479], [0.8453, 0.3918], [0.8115, 0.3913]] }
     };
-    const CITYS = { lamps: [], trains: [] };
+    const CITYS = { lamps: [], trains: [], hold: null };
     /* (build 17) the street's train on the viaduct (the opening: "a train slides by above, lit and nearly empty"): its group,
        running by itself on the wall clock unless a film holds it (WORLD.skyTrain) */
     const SKYTRAIN = { g: null, auto: true, len: 0 };
@@ -2034,7 +2034,7 @@
       const t = performance.now() / 1000;
       for (const L of CITYS.lamps) { const f = ((t / L.per) + L.ph) % 1; L.m.opacity = f < 0.42 ? 0.85 : 0.1; }
       if (SKYTRAIN.g && SKYTRAIN.auto) skyTrainAt(-240 + 11 * (t % 60));
-      for (const T of CITYS.trains) { const per = 44, ph = (t % per) / 22, L = T.m.uniforms.len.value;   // (a crossing of 22 s, then 22 s of empty viaduct)
+      for (const T of CITYS.trains) { const per = 44, ph = CITYS.hold != null ? CITYS.hold : (t % per) / 22, L = T.m.uniforms.len.value;   // (a crossing of 22 s, then 22 s of empty viaduct; R33's F2: a film may hold where it is)
         const h0 = 1.05 + L, h1 = T.uA - 0.02;                                                    // (from wholly past the band's right end to wholly gone at the deck's left)
         T.m.uniforms.head.value = ph <= 1 ? h0 - (h0 - h1) * ph : -1; }
     }
@@ -2931,7 +2931,9 @@
       LOBBY:   ROOMLIGHTS(1, 1),
       STREET:  ROOMLIGHTS(1, 1),
       TAXI:    ROOMLIGHTS(1, 1),
-      MORNING: Object.assign(ROOMLIGHTS(0, 0), { lobby: 0.5, street: 0.2 })
+      MORNING: Object.assign(ROOMLIGHTS(0, 0), { lobby: 0.5, street: 0.2 }),
+      /* (R33's F4) the season's close at first light: the street's lamps and shops still a little lit */
+      DAWN: Object.assign(ROOMLIGHTS(0, 0), { lobby: 0.6, street: 0.45 })
     };
     let lookNameW = 'ROOM';
     const lookOver = {};
@@ -2996,6 +2998,7 @@
       lampsAll(9, 1); lampsAll(12, 1);
       for (const n of Object.keys(ROOMS)) { curtainsAt(n, 0); mirrorPose(n, 'hang'); mirrorAt(n, 0); mirrorMarks(n, null); tvStatic(n, 0); }
       glimmer(null);
+      CITYS.hold = null; SKYTRAIN.auto = true;          // (R33's F2 and F4: a film's held trains go back to their own clocks)
       liftNum('9'); bkScreen(0);
       for (const k of Object.keys(lookOver)) delete lookOver[k];
       gradeOver = null; worldGrade.laid = false;
@@ -3060,6 +3063,9 @@
     const WORLD = { things, look: worldLook, lookName: () => lookNameW, light: worldLight, gradeOver: worldGradeOver, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, liftCall, liftNum, lampK, lampsAll,
                     curtainsAt, mirrorAt, mirrorPose, mirrorFx, FLOORS, ROOMS, bagOn, taxi: taxiG, bkScreen, taxiAt, cabAt, cabWorld, CAB, TAXI_REST, streetTraffic, mirrorMarks, tvStatic, glimmer,
                     skyTrain: (x) => { SKYTRAIN.auto = x == null; if (x != null) skyTrainAt(x); },
+                    /* (R33's F2) the train in the city through the ninth floor's windows: its crossing held at u (0 its head entering
+                       at the band's right end, 1 gone at the left), null back to its own clock */
+                    cityTrain: (u) => { CITYS.hold = u == null ? null : Math.max(0, Math.min(1.2, u)); },
                     place: { FL9, FL12, LOB, COR, BAYS, CAR, RIN, LB, DESK, BR, ST, B914, B916, ZSHARE, doorZ },
                     state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), pocket: pocketW,
                                     doors: { '914': FLOORS[9].doors['914'].k, '916': FLOORS[9].doors['916'].k },

@@ -227,6 +227,7 @@
         const f = (has(L, 'H') && i <= 2) || (i === 1 && EX.late) ? EXCH.fast : 1;
         o.beats = EX.black ? [] : ROUND[i].map(b => b * f);
         EX.echo = true; EX.cue = false; EX.pc = [0.44, 0.6]; taps = 0;
+        EX.rn = [1, 2, 3, 4, 6, 7].indexOf(i) + 1;          // (R33's E2: which round this is, 1 to 6: the music rises with it, c_yfilm.js endBeds)
         /* (the marks in a loose ring round where the shape presses, clockwise from the top, a little off true each, inside the
            glass's edges) */
         { const n = o.beats.length, a0 = 1.6 + 0.37 * i;
@@ -288,6 +289,23 @@
           if (K.award) K.award('sanity', -EXCH.flinch, { minigame: true }); sane(); }); });
     }
     step(T.a6, () => { if (K && K.pulse) K.pulse(null); if (K && K.chill) K.chill(0, { secs: 1.2, cine: true }); });
+    /* (R33, 21 Dec 2026: the AAA pass's E2) A HELD HUSH BEFORE EACH BIG MOMENT: the world's sound drawn down and closed (the
+       engine's forty-eighth seam; the voices are off its bus and stay clear) a breath before the shape presses out and before
+       the mirror's hook gives, let go the instant it comes; and (E3) his own held breath under DON'T MOVE and the catch */
+    const hush = (on, secs) => { if (K && K.hush) K.hush(on ? 0.85 : 0, on ? { secs, floor: 0.35 } : { secs }); };
+    step(T.dm - 1.3, () => { if (!c.skipped && !EX.black) hush(true, 0.5); EX.zbT = 0.7; });
+    step(T.dm, () => hush(false, 0.12));
+    step(T.dm + EXCH.dm + 0.5, () => { if (!EX.flinch) EX.zbT = 0; });
+    step(T.dm2, () => { EX.zbT = EX.flinch ? 0.7 : EX.zbT; });
+    step(T.dm2 + dm2Len() + 0.4, () => { EX.zbT = 0; });
+    if (Number.isFinite(T.hook)) {
+      step(T.hook - 1.1, () => { if (!c.skipped && !EX.black) hush(true, 0.4); EX.zbT = 0.55; });
+      step(T.hook, () => hush(false, 0.12));
+      step(T.catch + 0.8, () => { EX.zbT = 0; });
+    }
+    /* (E3) her swallowed sob after what she says through her tears (C) and after "You knew." (D) */
+    if (k === 'C' && Number.isFinite(T.ch55c3)) step(T.ch55c3 + (SECS.ch55c3 || 2.5) + 0.15, () => snd('u55sob', 0.75, 0.1));
+    if (k === 'D' && Number.isFinite(T.ch55d4)) step(T.ch55d4 + (SECS.ch55d4 || 2.5) + 0.2, () => snd('u55sob', 0.7, 0));
     /* THE HOOK GIVES, QUICK "Catch it" (A, B, D) */
     if (Number.isFinite(T.hook)) {
       step(T.hook, () => snd('u55creak', 0.9, -0.3));
@@ -303,7 +321,7 @@
     /* THE INSTINCT: CHANGE THE ROOM, pressed (never a timer: it waits as long as it must, and gives itself after 45 s
        so nothing locks) */
     waitAt(T.change, { kind: 'tap', button: D.changeRoom, prompt: D.changeWhy, secs: 45, low: true }, (r) => { REC.changed = !!(r && r.ok); if (REC.changed) snd('u55change', 0.9, 0); });
-    step(T.lobby, () => { if (K && K.pulse) K.pulse(null); if (K && K.chill) K.chill(0, { secs: 0.3 }); });
+    step(T.lobby, () => { if (K && K.pulse) K.pulse(null); if (K && K.chill) K.chill(0, { secs: 0.3 }); if (K && K.hush) K.hush(0, { secs: 0.2 }); EX.zbT = 0; });
   }
   /* CHERYL AT THE END (the plan's 9.6: never a number on the screen; read by the card and the endings): from the answer
      first (A calm, B shaken, C frightened, D gone home: she leaves in the morning), then a step worse for each thing she

@@ -16,6 +16,9 @@
     'u55mxhigh', 'u55phone', 'u55plane', 'u55quick', 'u55rack', 'u55rap1', 'u55rap2', 'u55rap3', 'u55scream', 'u55shard', 'u55siren',
     'u55slide', 'u55switch', 'u55taxidoor', 'u55tep1', 'u55tep2', 'u55tep3', 'u55tep4', 'u55tone', 'u55trainfar', 'u55trainnear',
     'u55tray', 'u55visbed', 'u55visheart', 'u55vismus', 'u55visoff', 'u55vison', 'u55wall1', 'u55wall2', 'u55wall3', 'u55wallback',
-    'u55wallsnarl'
+    'u55wallsnarl',
+    /* (R33, 21 Dec 2026: the AAA pass's sound and story: the finale's theme, the exchange's rising layer, the hotel at one in the
+       morning (two guests passing his door, the lift far off), her breath, her steps and a swallowed sob, his held breath) */
+    'u55theme', 'u55mrise', 'u55passby', 'u55dingfar', 'u55herbreath', 'u55herwalk', 'u55sob', 'u55zbreath'
   ];
   const SND55 = new Set(U55_SOUNDS);

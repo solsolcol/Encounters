@@ -122,9 +122,10 @@
  {
   "name": "u55mrise",
   "secs": 42,
-  "takes": 2,
+  "takes": 4,
   "kind": "exchange",
-  "where": "THE EXCHANGE'S RISING LAYER (R33's E2): under ANSWER IT, louder round by round, a loop",
-  "prompt": "Instrumental tension music bed for a supernatural standoff in a dark hotel room. A low pulsing string ostinato at 100 BPM, nervous tremolo violins, a deep sub drone and a soft low hit every two bars; dark, relentless and pressing, the same loudness from the first second to the last, no build, no drop, no silence and no ending, so it can loop. No vocals, no drum kit."
+  "where": "THE EXCHANGE'S RISING LAYER (R33's E2): under ANSWER IT, louder round by round, a loop (takes a and b from prompt0 came back 99 % and 86 % under 120 Hz, a phone plays 1 % and 8 % of them: c and d asked again with no bass and no pulse, as the rounds are a rhythm he answers)",
+  "prompt": "Instrumental tension music bed for a supernatural standoff in a dark hotel room. Sustained tremolo violins and violas in a tight, nervous cluster, high airy string harmonics shimmering above, a soft eerie glass-like tone; tense and pressing, with no beat, no pulse, no percussion and no deep bass. The same loudness from the first second to the last, no build, no drop, no silence and no ending, so it can loop. No vocals.",
+  "prompt0": "Instrumental tension music bed for a supernatural standoff in a dark hotel room. A low pulsing string ostinato at 100 BPM, nervous tremolo violins, a deep sub drone and a soft low hit every two bars; dark, relentless and pressing, the same loudness from the first second to the last, no build, no drop, no silence and no ending, so it can loop. No vocals, no drum kit."
  }
 ]
