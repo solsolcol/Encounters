@@ -8975,6 +8975,49 @@
     function noHands() { const A = F1.api; if (A && A.handsRoot) A.handsRoot.visible = false; }
     /* `post`, laid on the lens AFTER the track has written it (a shake, a function of the clock like everything else);
        `onEnd`, what the film gives back as it ends */
+    /* ================================================================ THE CAMERA'S LIFE (R32 and R33, 21 Dec 2026: the AAA pass's B1
+       and B2; docs/research/V33.0-UNTILDAWN.md §2: every scene composed, a lens that is never a dead hold). Laid on every film
+       after its shot is solved, a pure function of the film's clock (v6.4: a seek, a skip and a slow phone land on the same
+       picture): a held shot (its two keys' eye and aim the same) pushes in a little over its length (HOLDPUSH of the way to
+       what it looks at); the lens breathes, a slow drift of its turn, tilt and roll far smaller than a hand would make,
+       stronger where the film is frightening (LIFE, by film); and the lens is focused on what the shot looks at, the room
+       behind softened by how near that is (the engine's ninety-fifth seam, kit.focus; a key's `focus: false` keeps a shot
+       sharp throughout), never on a wide shot. Taken back by the next frame's shot, which writes the lens whole */
+    const HOLDPUSH = 0.04;
+    const LIFE = { open: 0.45, knock: 0.85, knockB: 0.85, mirror: 1.0, mirrorB: 1.0, glimpse1: 0.7, glimpse2: 0.7, glimpse3: 0.7,
+                   endA: 0.8, endB: 0.8, endC: 0.9, endD: 0.9 };
+    const _flE = new THREE.Vector3(), _flA = new THREE.Vector3();
+    const lifeN = (t, a, b, c) => 0.5 * Math.sin(t * a + 1.3) + 0.3 * Math.sin(t * b + 4.1) + 0.2 * Math.sin(t * c + 2.2);
+    function filmLife(name, t, keys) {
+      let i = 0; while (i < keys.length - 1 && t >= keys[i + 1].t) i++;
+      const A = keys[i], B = keys[i + 1];
+      let at = null;
+      if (A && A.at) { at = f1v(A.at); if (B && !B.cut && B.at) { const bt = f1v(B.at), u = c01((t - A.t) / Math.max(1e-3, B.t - A.t)); at = lp3(at, bt, smo(u)); } }
+      /* the hold's push */
+      if (A && B && !B.cut && A.at && B.at && A.eye && B.eye && A.yaw == null && B.yaw == null) {
+        const ea = f1v(A.eye), eb = f1v(B.eye), ta = f1v(A.at), tb = f1v(B.at);
+        if (Math.hypot(ea[0] - eb[0], ea[1] - eb[1], ea[2] - eb[2]) < 0.01 && Math.hypot(ta[0] - tb[0], ta[1] - tb[1], ta[2] - tb[2]) < 0.01) {
+          const u = smo(c01((t - A.t) / Math.max(1e-3, B.t - A.t))), k = HOLDPUSH * u * (A.push != null ? A.push : 1);
+          yaw.position.set(yaw.position.x + (ta[0] - yaw.position.x) * k, yaw.position.y + (ta[1] - yaw.position.y) * k, yaw.position.z + (ta[2] - yaw.position.z) * k);
+        }
+      }
+      /* the lens breathing */
+      const L = LIFE[name] != null ? LIFE[name] : 0.6;
+      yaw.rotation.y += 0.0032 * L * lifeN(t, 0.41, 0.93, 1.71);
+      pitch.rotation.x += 0.0026 * L * lifeN(t + 7.3, 0.37, 0.81, 1.53);
+      camera.rotation.z += 0.0016 * L * lifeN(t + 3.1, 0.29, 0.67, 1.27);
+      /* the focus, on what the shot looks at */
+      if (kit && kit.focus) {
+        const f = A ? A.focus : undefined;
+        if (f === false || !at) kit.focus(null, { secs: 0 });
+        else {
+          camera.getWorldPosition(_flE); _flA.set(at[0], at[1], at[2]);
+          const d = _flE.distanceTo(_flA), blur = f && f.blur != null ? f.blur : Math.max(0, Math.min(3.0, 3.5 - 0.5 * d));
+          if (blur < 0.35) kit.focus(null, { secs: 0 });
+          else kit.focus({ at, range: f && f.range != null ? f.range : 0.18 + 0.12 * d, blur }, { secs: 0 });
+        }
+      }
+    }
     function stubFilm(name, keys, looks, onFrame, post, onEnd) {
       return {
         begin(api, s) { F1.s = s; F1.film = name; F1.lit = ''; F1.api = api; noHands(); },
@@ -8992,6 +9035,7 @@
              glide and its lens change as a jump) */
           let seg = 0; for (let j = 0; j < keys.length; j++) if (keys[j].t <= t && keys[j].cut) seg = j;
           F1.seg = seg;
+          filmLife(name, t, keys);
           if (post) post(t);
           f1Levels();
         },
@@ -9548,6 +9592,34 @@
       else keys.push(keyAt(T.after, 'after', [R12.X(0.8), EYE, R12.Z(3.0)], [R12.X(RIN.D), 1.2, R12.Z(2.0)], { cut: true, fp: 62, fd: 52 }),
                      keyAt(T.end, 'after', [R12.X(1.0), EYE, R12.Z(3.0)], [R12.X(RIN.D), 1.2, R12.Z(2.0)], { fp: 62, fd: 52 }));
       const looks = [[0, 'LAMPS'], [T.lobby, 'LOBBY'], [T.after, k === 'D' ? 'MORNING' : 'HALL12']];
+      /* (R32 and R33, 21 Dec 2026: the AAA pass's B3, THE CLIMAX'S CAMERA BUILDS. The exchange was one held shot of the glass for its
+         whole length. Now, laid on the hold: AS THE CONNECTION TAKES HIM, a dolly-zoom, the room stretching away round the glass
+         while the glass keeps its size (the lens from wide and near to its own over 3 s: "I could see, I could hear ... but I
+         couldn't control my body"); ROUND BY ROUND his eyes drawn nearer the glass and the frame tilting a little further off true;
+         EACH KNOCK a small push toward the glass and each of his answers a small give back (the wall clock: a round stands the
+         film's own); AS THE SHAPE PRESSES OUT at DON'T MOVE, his eyes drawn in after it. A phone's narrow picture is drawn in less
+         (the glass's edges stay in it). All of it gone in the quiet, eased, as his look is his again) */
+      const ANS = [1, 2, 3, 4, 6, 7].map(i => T['a' + i]).filter(Number.isFinite);
+      const linkHeld = Number.isFinite(T.link) ? T.link + (k === 'C' ? 2.4 : 1.4) : null;
+      const _xe = new THREE.Vector3(), _xd = new THREE.Vector3();
+      function exCam(t) {
+        if (!Number.isFinite(T.link) || !Number.isFinite(T.quiet) || t < T.link || t >= T.quiet + 2.0 || EX.black) return;
+        if (k === 'B' && Number.isFinite(T.walkin) && t >= T.walkin - 1.5) return;
+        const nar = isNarrow(), w = performance.now() / 1000;
+        const out = 1 - smo(c01((t - T.quiet) / 2.0));
+        let rk = 0; for (const a of ANS) rk += smo(c01((t - a + 0.6) / 1.2)); rk = ANS.length ? rk / ANS.length : 0;
+        const kb = Math.exp(-Math.max(0, w - (EX.bangAt || -9)) * 6), kt = Math.exp(-Math.max(0, w - (EX.tapAt || -9)) * 9);
+        camera.getWorldPosition(_xe); _xd.set(MID[0] - _xe.x, MID[1] - _xe.y, MID[2] - _xe.z); const D = _xd.length(); if (D < 0.3) return; _xd.multiplyScalar(1 / D);
+        /* the dolly-zoom as the connection takes him */
+        if (linkHeld != null && t >= linkHeld && t < linkHeld + 3.0) {
+          const u = smo(c01((t - linkHeld) / 3.0)), z = 1 + 0.45 * (1 - u), F = camera.fov * Math.PI / 180;
+          f1Lens(2 * Math.atan(Math.tan(F / 2) * z) * 180 / Math.PI);
+          const pull = D - D / z; yaw.position.addScaledVector(_xd, pull);
+        }
+        const near = (nar ? 0.2 : 0.32) * rk + (nar ? 0.1 : 0.18) * Math.min(1, EX.press || 0) + 0.035 * kb - 0.015 * kt;
+        yaw.position.addScaledVector(_xd, Math.min(D - 0.6, near) * out);
+        camera.rotation.z += (0.01 + 0.07 * rk) * out;
+      }
       /* (M8) THE ENDING'S BEDS, a function of its clock and the exchange's live state: her room's air, the corridor while he is
          out in it (A, D), the lobby, 1203's air and the city (D: the street through the breakfast room's window); his room's
          music to the connection; THE EXCHANGE in its three layers (the plan's 14; R28 and R29: the low struck layer, heard as
@@ -9636,6 +9708,7 @@
            and easing back on the wall clock */
         walkBob(t, walks);
         if (EX.on && !EX.black) { const w = performance.now() / 1000; yaw.position.y += Math.sin(w * 1.35) * 0.004; pitch.rotation.x += Math.sin(w * 1.35 + 0.6) * 0.0012; }
+        exCam(t);
         /* (M7, ending C's eye flipping 0.6 m six times through its exchange: the knock aside was ADDED to the lens's own turn
            every frame and never taken back, so the lens stood turned for the rest of the film and the shot's pull went where
            it pointed; the turn is laid fresh each frame from nothing, the roll as before onto the track's own) */
