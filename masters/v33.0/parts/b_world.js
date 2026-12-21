@@ -76,15 +76,15 @@
        opening, each 12 m and more from any lens (made barefoot for the temple's ground): six more of the Wai Kru's crowd
        (episode 4 chapter 3; on episode 5 chapter 2's Singapore street too), nobody the player knows by name. Only the near
        file's takes are read; the lighter body is what is drawn */
-    e4devb: 'e4c3 (v26.0): the woman in the white polo with orange trim, only her takes read: walking the near pavement far down the street as the opening\'s crane comes down',
+    e4devb: 'e4c3 (v26.0): the woman in the white polo with orange trim, only her takes read: at a shop\'s front on the near pavement far down the street as the opening\'s crane comes down',
     e4devbm: 'e4c3 (v26.0): her lighter body, drawn there',
-    e4devc: 'e4c3 (v26.0): the young man with the sling bag, only his takes read: walking the far pavement toward the city',
+    e4devc: 'e4c3 (v26.0): the young man with the sling bag, only his takes read: under an awning across the road as the opening\'s crane comes down',
     e4devcm: 'e4c3 (v26.0): his lighter body, drawn there',
     e4devd: 'e4c3 (v26.0): the old man in the pale lilac shirt, only his takes read: at the far kerb looking up the road for a taxi',
     e4devdm: 'e4c3 (v26.0): his lighter body, drawn there',
     e4deve: 'e4c3 (v26.0): the auntie with grey curls, only her takes read: at a shop\'s front across the road',
     e4devem: 'e4c3 (v26.0): her lighter body, drawn there',
-    e4devf: 'e4c3 (v26.0): the young woman in the white blouse, only her takes read: walking the far pavement toward the porch',
+    e4devf: 'e4c3 (v26.0): the young woman in the white blouse, only her takes read: at a shop\'s front across the road beyond the porch',
     e4devfm: 'e4c3 (v26.0): her lighter body, drawn there',
     e4devg: 'e4c3 (v26.0): the young man in the white polo with orange trim, only his takes read: past the porch by the noodle cart',
     e4devgm: 'e4c3 (v26.0): his lighter body, drawn there'
@@ -1890,13 +1890,39 @@
       const m = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, depthTest: false }); mats.push(m);
       const q = new THREE.Mesh(g, m); q.name = "the mirrors' warm (drawn only by the engine's warm passes)";
       q.visible = false; q.frustumCulled = false; world.add(q);
-      const mwSeen = new Set();
-      q.onBeforeRender = (r, sc) => {
+      const mwSeen = new Set(), mwT = new THREE.WebGLRenderTarget(2, 2);
+      /* (build 144) EVERYTHING DRAWN ONCE INTO A TARGET OF TWO PIXELS, nothing culled (a target no glass samples, so no glass
+         reads what it is drawn into), and with `bare` every light hidden and then once more onto the screen through a pixel
+         of it: three makes a program for each material, each set of lights and each kind of target, and a mirror draws the
+         room into a target from wherever the player stands (build 143's warm drew each mirror from two metres in front of it:
+         what its picture shows from elsewhere, the street through the window, was made on screen). PLAY'S OWN SET is no light
+         at all: its look leaves every one hidden, the sky's light too, which the engine's warm passes never hide (main.js
+         warmLightStates keeps it), so no pass reached it: build 143's play began with twelve programs made on screen
+         (e5c5stall.mjs, 1.2 s on the lab's software renderer; dbgmir: the mirrors' and the room's, on the screen and in a
+         mirror's picture, with no light) */
+      const mwAll = (r, sc, cam, bare) => {
+        const hid = [], cull = [], prevT = r.getRenderTarget(), sci = r.getScissorTest(), sv = new THREE.Vector4(); r.getScissor(sv);
+        sc.traverse(o => { if (bare && o.isLight && !o.isAmbientLight && o.visible) { hid.push(o); o.visible = false; }
+          else if ((o.isMesh || o.isPoints || o.isLine || o.isSprite) && o.frustumCulled) { cull.push(o); o.frustumCulled = false; } });
+        const prevAuto = r.shadowMap.autoUpdate; r.shadowMap.autoUpdate = false;   // (as a mirror's own drawing: no shadow pass inside it)
+        MIR.busy = true;
+        try {
+          r.setRenderTarget(mwT); r.render(sc, cam);
+          if (bare) { r.setRenderTarget(null); r.setScissorTest(true); r.setScissor(0, 0, 1, 1); r.render(sc, cam); }
+        } finally {
+          r.setScissor(sv); r.setScissorTest(sci); r.setRenderTarget(prevT); MIR.busy = false; r.shadowMap.autoUpdate = prevAuto;
+          for (const o of hid) o.visible = true; for (const o of cull) o.frustumCulled = true;
+          const vp = cam && cam.viewport; if (vp !== undefined) r.state.viewport(vp);
+        }
+      };
+      q.onBeforeRender = (r, sc, cam) => {
         if (MIR.busy || !worldReady()) return;
         const n = [0, 0, 0, 0]; sc.traverseVisible(o => { if (o.isLight && !o.isAmbientLight) n[o.isDirectionalLight ? 0 : o.isPointLight ? 1 : o.isSpotLight ? 2 : 3]++; });
         const sig = n.join(',') + (sc.fog ? (sc.fog.isFogExp2 ? 'e' : 'f') : 'n');
         if (mwSeen.has(sig)) return; mwSeen.add(sig);
         MIR.warmed = true; for (const M0 of MIR.list) M0.warm(r, sc);
+        mwAll(r, sc, cam, false);
+        if (!mwSeen.has('bare')) { mwSeen.add('bare'); mwAll(r, sc, cam, true); }
       };
     }
     /* (build 143) the pressure's one small program made now, under the curtain (main.js kitPress builds it at its first call,
@@ -2863,25 +2889,29 @@
        near midnight, a function of the film's clock like its traffic (streetPeople, from c_yfilm.js picOpen): six of episode 4
        chapter 3's Wai Kru crowd, Thai devotees nobody in the story is (never anyone the player knows by name), each drawn from
        its lighter body, its takes read from its near file (episode 5 chapter 2's way: masters/v30.0/parts/b_world.js mkExtra;
-       declared in WORLD_REUSE). Each was made barefoot for the temple's ground, so every one stands or walks 12 m and more from
-       any lens that sees it: the far pavement across the road and the viaduct (19 m and more from the cab, 25 m from the
-       drive); one far down the near pavement while the crane comes down (the cab passes her at the film's start, the crane
-       10 m over the road); one past the porch by the noodle cart (20 m from the drive). The closing at dawn keeps nobody, as its
+       declared in WORLD_REUSE). Each was made barefoot for the temple's ground, so every one stands 12 m and more from any lens
+       that sees it: the far pavement across the road and the viaduct (19 m and more from the cab, 25 m from the drive); one far
+       down the near pavement while the crane comes down (the cab passes her at the film's start, the crane 10 m over the road
+       and 20 m back); one past the porch by the noodle cart (20 m from the drive). The closing at dawn keeps nobody, as its
        film says: the night is over */
     const PPL55 = { list: [], clipOf: {}, t: null };
     const PPLBODY55 = { devb: ['e4devb', 'e4devbm'], devc: ['e4devc', 'e4devcm'], devd: ['e4devd', 'e4devdm'],
                         deve: ['e4deve', 'e4devem'], devf: ['e4devf', 'e4devfm'], devg: ['e4devg', 'e4devgm'] };
     const PFAR = ST.road[1] + 1.6, PFAR2 = ST.road[1] + 2.4, PNEAR = ST.drive[1] - 1.9;
     const PPLROLES55 = [
-      /* the far pavement both ways: a young man with his sling bag toward the city (far ahead of the crane as it comes down),
-         a young woman in her white blouse the other way (ahead through the windscreen as the cab nears the porch) */
-      { who: 'devc', kind: 'walk', path: [[LOB.x + 60, PFAR2], [LOB.x - 190, PFAR2]], phase: 140, gap: 30, y: GY_DRIVE },
-      { who: 'devf', kind: 'walk', path: [[LOB.x - 190, PFAR], [LOB.x + 60, PFAR]], phase: 126, gap: 30, y: GY_DRIVE },
-      /* an auntie at a shop's front; an uncle at the far kerb looking up the road for a taxi */
+      /* (build 144: the Wai Kru's crowd carries no walking take (docs/ANIMATION-LIBRARY.md: Idle_3, armsopen, offer, prostrate,
+         seiza, sway), so build 143's three walkers never stood up (the probe: hidden, a take missing); every one stands now,
+         where the films look: down the street ahead of the crane as it comes down, and ahead of the cab's windscreen as it
+         nears the porch. A walker would need a walk laid on these bodies (tools/retarget.mjs), not done) */
+      /* as the crane comes down: a woman at a shop's front on the near pavement, a young man under an awning across the road,
+         an auntie at a shop's front further down it */
+      { who: 'devb', kind: 'stand', x: LOB.x - 140, y: GY_DRIVE, z: SHOPH.near + 1.1, ry: 0.35, phase: 3.1 },
+      { who: 'devc', kind: 'stand', x: LOB.x - 120, y: GY_DRIVE, z: SHOPH.far - 0.9, ry: Math.PI - 0.3, phase: 0.6 },
       { who: 'deve', kind: 'stand', x: LOB.x - 92, y: GY_DRIVE, z: SHOPH.far - 0.7, ry: Math.PI, phase: 1.1 },
-      { who: 'devd', kind: 'stand', x: LOB.x - 38, y: GY_DRIVE, z: ST.road[1] + 0.6, ry: Math.PI - 0.8, phase: 2.3 },
-      /* far down the near pavement as the crane comes down; past the porch by the noodle cart, facing the road */
-      { who: 'devb', kind: 'walk', path: [[LOB.x - 176, PNEAR], [LOB.x - 120, PNEAR]], phase: 20, gap: 1000, y: GY_DRIVE },
+      /* ahead of the windscreen as the cab nears the porch: an uncle at the far kerb looking up the road for a taxi, a young
+         woman at a shop's front beyond the porch's line across the road, a young man by the noodle cart past the porch */
+      { who: 'devd', kind: 'stand', x: LOB.x - 5, y: GY_DRIVE, z: ST.road[1] + 0.6, ry: Math.PI - 0.8, phase: 2.3 },
+      { who: 'devf', kind: 'stand', x: LOB.x + 18, y: GY_DRIVE, z: SHOPH.far - 0.8, ry: Math.PI + 0.25, phase: 4.2 },
       { who: 'devg', kind: 'stand', x: LOB.x + 21.2, y: GY_DRIVE, z: ST.drive[1] - 1.6, ry: -0.4, phase: 0.4 }
     ];
     /* a body's takes, from its near file (its body never stood in the scene, its sheets let go at once) */
