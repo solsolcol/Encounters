@@ -39,6 +39,16 @@ for (const [name, t] of at) {
   await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
   const f = `${OUT}/O${PHONE ? 'p' : 'd'}-${String(++n).padStart(2, '0')}-${name.replace(/[^a-z0-9+.-]/gi, '_')}.png`;
   await p.screenshot({ path: f, timeout: 300000 }); log('shot', name, 'at', st.t.toFixed(2), f.split('/').pop());
+  /* HEADS=1: where each shown person's head (and each named point) falls in the picture, as the lens's own -1..1 across and
+     up (the film's bars cover the top and bottom 11 %: a head past 0.78 up or down is under them) */
+  if (process.env.HEADS) log('  heads', await p.evaluate(() => { const E = window.__enc, D = E.stage.dbg, V = new D.THREE.Vector3(), out = {};
+    for (const k of Object.keys(D.cast)) { const P = D.cast[k]; if (!P || !P.group || !P.group.visible) continue;
+      let hb = null; P.group.traverse(o => { if (!hb && o.isBone && /head$/i.test(o.name)) hb = o; });
+      if (!hb) continue; hb.getWorldPosition(V); const w = V.clone(); V.project(E.camera);
+      out[k] = { x: +V.x.toFixed(2), y: +V.y.toFixed(2), z: +V.z.toFixed(3), at: [+w.x.toFixed(2), +w.y.toFixed(2), +w.z.toFixed(2)] }; }
+    const c = E.camera.getWorldPosition(new D.THREE.Vector3()), d = E.camera.getWorldDirection(new D.THREE.Vector3());
+    out.cam = { at: [+c.x.toFixed(2), +c.y.toFixed(2), +c.z.toFixed(2)], dir: [+d.x.toFixed(2), +d.y.toFixed(2), +d.z.toFixed(2)], fov: +E.camera.fov.toFixed(1), aspect: +E.camera.aspect.toFixed(3) };
+    return JSON.stringify(out); }));
   await p.evaluate(() => window.__enc.cine.resume());
 }
 log('ERRORS', errs); await b.close(); process.exit(errs ? 1 : 0);

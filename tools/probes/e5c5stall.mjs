@@ -69,7 +69,13 @@ await p.evaluate(() => {
   const f = () => {
     const now = performance.now(), c = W.cur;
     if (W.frames.length % 5 === 0) wrapAll();
-    const progs = E.renderer.info.programs || []; for (const q of progs) { const k = q.name + '#' + q.id; if (!seen.has(k)) { seen.add(k); c.names.push(W.on && W.keyOn ? (q.name || '?') + ' {' + String(q.cacheKey || '').replace(/,+/g, ',').slice(0, 260) + '}' : q.name); } }
+    /* WHICH SHADER: a new program named by its material's type and the uniforms its own source declares (three's built-in
+       names left out), so a program no material in the scene asked for (a pass's own quad) is still named */
+    const BUILTIN = /^(modelMatrix|modelViewMatrix|projectionMatrix|viewMatrix|normalMatrix|cameraPosition|isOrthographic|toneMappingExposure|fog[A-Z]\w*|logDepthBufFC|bindMatrix\w*|boneTexture|morph\w*|clippingPlanes|opacity|diffuse|emissive|roughness|metalness|ambientLightColor|lightProbe|directionalLights|hemisphereLights|pointLights|spotLights|rectAreaLights|ltc_\w+|envMap\w*|flipEnvMap|map|mapTransform|alphaTest|receiveShadow|uvTransform)$/;
+    const srcOf = (q) => { try { const gl = E.renderer.getContext(), sh = q.fragmentShader, src = sh ? gl.getShaderSource(sh) || '' : '';
+        const nm = []; for (const m of src.matchAll(/uniform\s+\w+\s+(\w+)/g)) if (!BUILTIN.test(m[1]) && !nm.includes(m[1])) nm.push(m[1]);
+        return (q.type || '') + '[' + nm.slice(0, 10).join(' ') + ']'; } catch (e) { return '(no source)'; } };
+    const progs = E.renderer.info.programs || []; for (const q of progs) { const k = q.name + '#' + q.id; if (!seen.has(k)) { seen.add(k); c.names.push(W.on && W.keyOn ? (q.name || '?') + ' ' + srcOf(q) + ' {' + String(q.cacheKey || '').slice(0, 300) + '}' : q.name); } }
     let ct = null; try { ct = E.getState() === 'cine' && E.cine && E.cine.t ? +E.cine.t().toFixed(2) : null; } catch (e) {}
     W.frames.push(Object.assign({ at: +(now - W.t0).toFixed(1), ms: +(now - last).toFixed(1), st: E.getState(), ct }, c, { linkMs: +c.linkMs.toFixed(1), compileMs: +c.compileMs.toFixed(1), texMs: +c.texMs.toFixed(1), bufMs: +c.bufMs.toFixed(1) }));
     W.cur = W.fresh(); last = now;

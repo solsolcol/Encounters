@@ -9793,8 +9793,8 @@
          ONE WALK through the glass doors, sliding apart for them, across the lobby to the desk beside her; the clerk, the cards;
          the lift's bell across the lobby and his eyes go to it as its doors open: cut on the bell to the ninth floor's car going
          up, its number climbing; its doors open on the corridor and he walks out behind her; the corridor is long (34 m to her
-         door): his eyes ride up to her back as she slows, and the walk goes on four bays further on (the corridor's bays repeat
-         every 4.2 m, her back filling the picture as it does); her door, their goodnights, his walk back to his own, his card,
+         door): after "So quiet up here." his eyes go down to the carpet a moment, and the walk goes on five bays further on (the
+         corridor's bays repeat every 4.2 m and its carpet every metre: the same carpet under his eyes); her door, their goodnights, his walk back to his own, his card,
          one take through his door into his room, ending on the very view play begins in, where the chapter's title comes up over
          the picture (the engine's hundred-and-third seam, a_head.js cardOver) */
       const PL = WORLD.place, CV = 6.5, CX1 = LOB.x - 24;
@@ -9805,9 +9805,9 @@
       const EYEC = CW(CAB.eye), AHEAD = CW([-0.1, 1.08, -2.9]), AT_HER = CW([-0.37, 1.24, 0.46]);
       /* (R55 to R57) past her, out of her window: the street beside the cab (the way her lamps' light comes from) */
       const AT_WIN = CW([CAB.her[0] - 1.6, 1.15, CAB.her[2] - 0.5]);
-      /* (R68) as the cab turns in: ahead and a little to her side, where the porch's lit soffit and the lobby's glass come; the
-         driver as he says the hotel; her door as she opens it */
-      const AT_TURN = CW([-0.75, 1.2, -3.4]), AT_DRV = CW([0.28, 1.2, -0.95]), AT_HERDOOR = CW([-0.85, 1.05, 0.25]);
+      /* (R68) as the cab turns in: ahead and a little to her side, where the porch's lit soffit and the lobby's glass come; her
+         door as she opens it */
+      const AT_TURN = CW([-0.75, 1.2, -3.4]), AT_HERDOOR = CW([-0.85, 1.05, 0.25]);
       const _phd = new THREE.Vector3();
       /* the taxi off the road and into the porch: a curve from the lane to its rest, at the cab's speed slowing to a stop */
       const TR = WORLD.TAXI_REST, P0 = [CX1, CAB.z], P1 = [LOB.x - 12, CAB.z], P2 = [LOB.x - 7.5, TR.z], P3 = [TR.x, TR.z], TD = 5.0;
@@ -9838,28 +9838,29 @@
          goes toward it; then the car going up on nine */
       const AT_LIFTL = [LOB.x, 1.35, PL.LB.z0], HERL = [[HER_DESK.x, HER_DESK.z], [HER_DESK.x + 1.2, HER_DESK.z - 1.6]];
       const CARE = [FL9.x + 0.2, EYE, FL9.z + CAR.z0 + 0.75], CARDOORS = [FL9.x, 1.3, FL9.z + COR.zl], CARNUM = [FL9.x, 2.2, FL9.z + COR.zl];
-      /* (R68) OUT OF THE LIFT behind her, down the corridor; her back fills the picture as she slows to read the numbers
-         (WIPE), and the walk goes on FOUR BAYS further on (16.8 m; the bays repeat, her back held the same), to her door */
-      /* (each walk is ONE walk on a corridor six bays shorter than the real one: from the wipe on, both are drawn SKIP further
-         down it, where the bays repeat as they were; so neither speeds nor jumps against the other at the join) */
-      const SKIP = 6 * BAY_W, DSTART = [FL9.x - 0.3, dz6 + 1.45];
+      /* (R68) OUT OF THE LIFT behind her, down the corridor; his eyes down on the carpet a moment (WIPE), and the walk goes on
+         FIVE BAYS further on (21 m; the bays and the carpet repeat), to her door */
+      /* (each walk is ONE walk on a corridor five bays shorter than the real one: from the wipe on, both are drawn SKIP further
+         down it, where the bays repeat as they were; so neither speeds nor jumps against the other at the join. FIVE bays, 21 m:
+         the bays repeat every 4.2 m and the carpet's and the wallpaper's pictures every metre, so at a whole number of metres
+         the carpet under his eyes at the join is the same carpet (at six bays, 25.2 m, its pattern stepped 0.2 m)) */
+      const SKIP = 5 * BAY_W, DSTART = [FL9.x - 0.3, dz6 + 1.45];
       const HV = [[CARE[0], CARE[2]], [FL9.x + 0.15, FL9.z + COR.zl - 0.6], [FL9.x, FL9.z + 0.5], [DSTART[0], DSTART[1] + SKIP]];
       const HERV = [[FL9.x - 0.35, FL9.z + CAR.z0 + 0.62], [FL9.x - 0.3, FL9.z + COR.zl - 1.0], [FL9.x - 0.2, FL9.z - 0.2], [FL9.x - 0.12, FL9.z - 3.12], [FL9.x + 0.45, dz6 + 0.35 + SKIP]];
-      const ha0 = T.hall + 0.35, hb1 = T.doors - 0.1, he0 = T.hall + 0.25, hs1 = T.doors - 0.7;
+      const ha0 = T.hall + 0.9, hb1 = T.doors - 0.1, he0 = T.hall + 0.25, hs1 = T.doors - 0.7;
       const fV = WO(HV, ha0, hb1), aV = aheadWalk(HV, ha0, hb1, 3, 1.45);
       const skipZ = () => (FT55 >= T.wipe ? SKIP : 0);
-      /* (the wipe) his eyes come up behind her as she slows to read the doors' numbers, her back filling the picture, and fall
-         back again as she walks on */
-      const wBack = () => f1Env(FT55, T.wipe - 1.3, T.wipe + 1.4, 0.9, 1.2);
-      const EYEH = () => { const e = fV(), w = wBack(), P = cast.cheryl; let x = e[0], z = e[2] - skipZ();
-        if (w > 0 && P && P.ready && P.group.visible) { const g = P.group.position; x = lp(x, g.x, w); z = lp(z, g.z + 0.4, w); }
-        return [x, e[1], z]; };
+      /* (the wipe, build 142: build 141 hid the join behind her back, his eyes brought up to 0.4 m behind her and aimed down at
+         her shoulders: on a phone the whole picture was her shirt from above, a shot that reads wrong of a man walking behind a
+         friend (R37: strictly platonic). Now, after "So quiet up here.", his eyes go down to the carpet a moment as he walks, as
+         a tired man's do, the join made while they are down (the far end and the doors' numbers above the picture's top), and
+         come up again to her at her door) */
+      const EYEH = () => { const e = fV(); return [e[0], e[1], e[2] - skipZ()]; };
+      /* the carpet a metre ahead of his feet and a little to his right, away from her path; and down the corridor as he steps
+         out of the lift behind her */
+      const DOWNC = () => { const e = EYEH(); return [e[0] + 0.3, 0.02, e[2] - 1.0]; };
+      const OUT9 = [FL9.x - 0.15, 1.45, FL9.z + COR.zl - 3.0];
       const AIMH = () => { const a = aV(); return [a[0], a[1], a[2] - skipZ()]; };
-      /* her back as he comes up to it: a point between her shoulder blades, where she is walked */
-      /* (build 140's pictures: aimed past her, the corridor's far end showed over her head on both sides of the join, 30 m away
-         before it and 4 m after. Aimed down at her shoulders from 0.4 m behind, the end is above the picture's top and her back
-         fills its middle on every screen) */
-      const HERBACK = () => { const P = cast.cheryl; if (P && P.ready && P.group.visible) { const g = P.group.position; return [g.x, 1.18, g.z + 0.02]; } return [FL9.x - 0.12, 1.18, FL9.z - 3.1]; };
       const DOORW = [DSTART, [FL9.x - 0.1, ZSHARE + 0.4], [FL9.x + 0.2, dz + 0.4]], d0 = T.zv55o9 + 1.0, d1 = d0 + walkSecs(DOORW, 1.25);
       const INW = [[FL9.x + 0.2, dz + 0.4], [FL9.x + 0.75, dz + 0.05], [WORLD_AT.spawn.x, WORLD_AT.spawn.z]], i0 = T.mine + 0.55, i1 = i0 + walkSecs(INW, 1.1);
       const fD = WO(DOORW, d0, d1), aD = aheadWalk(DOORW, d0, d1, 2, 1.35);
@@ -9891,15 +9892,18 @@
         keyAt(T.zv55o7 + 0.3, 'cab', EYEC, AT_HER, { fp: 57, fd: 47 }),
         keyAt(T.ch55o8 + 0.6, 'cab', EYEC, AT_HER, { fp: 55, fd: 45 }),
         keyAt(T.zv55o8 + 0.5, 'cab', EYEC, AHEAD, { fp: 62, fd: 54, focus: false }),
-        /* (R68) the cab's own turn in under the porch, his eyes leading it; the driver as he says the hotel; her door */
+        /* (R68) the cab's own turn in under the porch, his eyes leading it; the driver heard as he says the hotel; her door */
         /* (build 140's pictures: through the windscreen as it turned, the driver's headrest filled the middle of the picture.
            His eyes go instead past her and out of her window, where the porch's lights slide in and the lobby's lit glass
            comes to a stop beside her) */
         keyAt(T.porch + 0.6, 'cab', EYEC, AHEAD, { fp: 62, fd: 54, focus: false }),
         keyAt(T.porch + 2.4, 'turn', EYEC, AT_WIN, { fp: 60, fd: 52, focus: false }),
         keyAt(T.dr55o1 - 0.2, 'turn', EYEC, AT_WIN, { fp: 58, fd: 50, focus: false }),
-        keyAt(T.dr55o1 + 0.5, 'driver', EYEC, AT_DRV, { fp: 60, fd: 50 }),
-        keyAt(T.out - 0.9, 'herdoor', EYEC, AT_HERDOOR, { fp: 60, fd: 50 }),
+        /* (build 141's phone pictures: from his seat behind the driver, the driver's own headrest hides him: the pan to him
+           showed a dark headrest and the porch's roof, and on a phone the driver himself was off the picture's edge. His line is
+           heard over her window's view of the lobby's lit glass, the hotel he names) */
+        keyAt(T.dr55o1 + 1.2, 'turn', EYEC, AT_WIN, { fp: 57, fd: 49, focus: false }),
+        keyAt(T.out - 0.7, 'herdoor', EYEC, AT_HERDOOR, { fp: 60, fd: 50 }),
         keyAt(T.out - 0.01, 'herdoor', EYEC, AT_HERDOOR, { fp: 60, fd: 50 }),
         /* (R68) cut on her door's sound: out on the drive, his eyes on the glass doors as she walks to them; then one walk in */
         keyAt(T.out, 'out', fO, AT_DOORS, { cut: true, fp: 62, fd: 54, focus: false }),
@@ -9908,7 +9912,11 @@
         keyAt(o1 - 1.1, 'lobby', fO, AT_CLERK, { fp: 60, fd: 52 }),
         keyAt(T.desk, 'desk', fO, AT_CLERK, { fp: 58, fd: 48 }),
         keyAt(T.ck55o1 + 2.2, 'desk', fO, AT_CARDS, { fp: 56, fd: 46 }),
-        keyAt(T.ck55o2 - 0.1, 'desk', fO, HERDESK, { fp: 56, fd: 46 }),
+        /* (build 141's phone pictures: the turn to her began while he was still saying the rooms, the pigeonholes filling a
+           phone's picture and his face gone off its edge mid-sentence. Held on him to his line's end; the turn to her on his
+           next) */
+        keyAt(T.ck55o1 + 3.6, 'desk', fO, AT_CARDS, { fp: 56, fd: 46 }),
+        keyAt(T.ck55o2 + 0.6, 'desk', fO, HERDESK, { fp: 56, fd: 46 }),
         keyAt(T.lift - 0.05, 'desk', fO, HERDESK, { fp: 58, fd: 48 }),
         keyAt(T.lift + 1.1, 'liftL', fO, AT_LIFTL, { fp: 60, fd: 52, focus: false }),
         keyAt(T.ride - 0.01, 'liftL', fO, AT_LIFTL, { fp: 58, fd: 50, focus: false }),
@@ -9918,11 +9926,14 @@
         keyAt(T.ride + 1.0, 'car', CARE, CARNUM, { fp: 60, fd: 52, focus: false }),
         keyAt(T.hall - 0.3, 'car', CARE, CARNUM, { fp: 60, fd: 52, focus: false }),
         keyAt(T.hall + 0.5, 'out9', EYEH, CARDOORS, { fp: 62, fd: 54, focus: false }),
+        keyAt(T.hall + 1.2, 'out9', EYEH, OUT9, { fp: 62, fd: 54, focus: false }),
         keyAt(ha0 + 1.6, 'hall', EYEH, AIMH, { fp: 62, fd: 54, focus: false }),
-        keyAt(T.wipe - 1.1, 'hall', EYEH, HERBACK, { fp: 60, fd: 52, focus: false }),
-        keyAt(T.wipe - 0.01, 'hall', EYEH, HERBACK, { fp: 58, fd: 50, focus: false }),
-        keyAt(T.wipe, 'hallB', EYEH, HERBACK, { cut: true, fp: 58, fd: 50, focus: false }),
-        keyAt(T.wipe + 1.1, 'hallB', EYEH, HERD, { fp: 62, fd: 52 }),
+        keyAt(T.wipe - 1.0, 'hall', EYEH, AIMH, { fp: 62, fd: 54, focus: false }),
+        keyAt(T.wipe - 0.25, 'hall', EYEH, DOWNC, { fp: 60, fd: 52, focus: false }),
+        keyAt(T.wipe - 0.01, 'hall', EYEH, DOWNC, { fp: 60, fd: 52, focus: false }),
+        keyAt(T.wipe, 'hallB', EYEH, DOWNC, { cut: true, fp: 60, fd: 52, focus: false }),
+        keyAt(T.wipe + 0.7, 'hallB', EYEH, DOWNC, { fp: 60, fd: 52, focus: false }),
+        keyAt(T.wipe + 1.9, 'hallB', EYEH, HERD, { fp: 62, fd: 52 }),
         keyAt(T.doors, 'doors', [DSTART[0], EYE, DSTART[1]], HERD, { fp: 62, fd: 52 }),
         keyAt(T.zv55o9 + 0.5, 'doors', [DSTART[0], EYE, DSTART[1]], HERD, { fp: 57, fd: 47 }),
         keyAt(d0 + 0.7, 'back', fD, aD, { fp: 62, fd: 52 }),
@@ -11553,11 +11564,11 @@
        the cab's own turn in under the porch (@porch, 5 s) and its stop; @out, out on the drive, cut on her door: one walk in
        through the glass doors to the desk (OUTWALK55, his walk's own time at a walker's pace); the clerk and the cards; @lift,
        the lift's bell across the lobby and his eyes to it; @ride, cut on the bell to the car going up on nine; @hall, its doors
-       open and he walks out behind her; @wipe, her back filling the picture, the walk going on six bays further down; @doors,
+       open and he walks out behind her; @wipe, his eyes down on the carpet a moment, the walk going on five bays further down; @doors,
        their goodnights (as before), his walk back, his door (@mine) and into his room, the title over it (cardOver) */
     const T = tl(1.2 + TITLES55, [['zv55o1', 0.5], ['ch55o7', 0.35], ['zv55o7', 0.7], ['ch55o8', 0.3], ['zv55o8', 0.9], ['@porch'], [3.6], ['dr55o1', 0.9],
                        ['@out'], [OUTWALK55], ['@desk'], [0.4], ['ck55o1', 0.6], ['ck55o2', 0.5], ['@lift'], [2.0], ['@ride'], [3.2],
-                       ['@hall'], [1.1], ['ch55o9', 3.0], ['@wipe'], [2.8], ['@doors'], [0.6], ['ch55o6', 0.3],
+                       ['@hall'], [1.1], ['ch55o9', 1.8], ['@wipe'], [4.0], ['@doors'], [0.6], ['ch55o6', 0.3],
                        ['zv55o4', 0.5], ['ch55o10', 0.3], ['zv55o9', 1.6], ['zv55o5', 0.5], ['@mine'], [3.4], ['@stop']]);
     T.end = T.stop + 0.6;
     return T;
