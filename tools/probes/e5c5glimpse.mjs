@@ -37,8 +37,13 @@ if (process.env.QUICK) {
      and the ring waited for */
   const st = await p.evaluate(() => { const b = document.getElementById('evBtn'), r = b && b.getBoundingClientRect(); return r && r.width > 0 && b.classList.contains('go') && getComputedStyle(b).visibility !== 'hidden' ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; });
   if (st) { await p.screenshot({ path: `${OUT}/${PHONE ? 'p' : 'd'}-${FILM}-brief.png`, timeout: 240000 });
-    if (PHONE) await p.touchscreen.tap(st.x, st.y); else await p.mouse.click(st.x, st.y);
-    await p.waitForFunction(() => { const q = document.getElementById('evQuick'); return !!q && q.getBoundingClientRect().width > 0 && getComputedStyle(q).display !== 'none'; }, null, { polling: 'raf', timeout: 600000 }).catch(() => {});
+    /* (a briefing takes no press in its first moments: pressed after 1.2 s, as e5c5exch.mjs does after 0.6, and again if the
+       ring has not come in two minutes) */
+    const shown = () => p.waitForFunction(() => { const q = document.getElementById('evQuick'); return !!q && q.getBoundingClientRect().width > 0 && getComputedStyle(q).display !== 'none'; }, null, { polling: 300, timeout: 120000 }).then(() => true, () => false);
+    for (let k = 0; k < 3; k++) { await p.waitForTimeout(1200);
+      const b2 = await p.evaluate(() => { const b = document.getElementById('evBtn'), r = b && b.getBoundingClientRect(); return r && r.width > 0 ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; });
+      if (b2) { if (PHONE) await p.touchscreen.tap(b2.x, b2.y); else await p.mouse.click(b2.x, b2.y); }
+      log('START pressed', k + 1); if (await shown()) break; }
     await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))); }
   const f = `${OUT}/${PHONE ? 'p' : 'd'}-${FILM}-quick.png`;
   await p.screenshot({ path: f, timeout: 240000 });

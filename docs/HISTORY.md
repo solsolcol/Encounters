@@ -10833,8 +10833,30 @@ What the baseline contains, by release:
   close after its last card, dawn over Bangkok, his last thought and the season's credits (the hundredth seam, a chapter's
   `closing` film; the hundred-and-first, `api.roll`); fixture films proving the titles and the credits. Four lines and eight
   sounds new (about 5,600 ElevenLabs credits). Sheet v185. Her eyes on his (the wave's F3) go with build 133.
+- **v33.0 build 133** (21 Dec 2026, deploy `6b290d1365bb8e73670212b3`, 849 of 849 files identical). His R34 ("Why is the
+  decision window transparent in background?": it was the upgrade's decision as a scene, and it read badly) and his tap R35
+  ("Solid dark behind words"): the window solid dark behind every word, her face kept above it. R33's F3: her eyes on his on
+  every line she says to him (c_yfilm.js herEyes, measured on a phone 1.7 to 8.6 degrees off his eyes; the three that missed
+  turned to him before it went live).
+- **v33.0 build 134** (21 Dec 2026, deploy `6b29125b3b6e8d4a0725e718`, 849 of 849 files identical). His R36 ("The depth of
+  field blur effect is abit too unnatural, it should be more natural and distance based like a real AAA game"): a lens's own
+  soft focus, the blur growing with each point's distance from the focus in front and behind (main.js fCoc), gathered as a
+  disc from the frame's mip chain, nothing sharp in front smeared into the blur behind; one lens for every shot. A pale band
+  of rim light under her jaw taken off (the rim no longer lights a surface turned down).
+- **v33.0 build 135** (21 Dec 2026, deploy `6b291cd6ea9561e57ae463a9`, 849 of 849 files identical). His R37 ("Make sure it
+  is kept strictly platonic with no room for other interpretation"): the chapter read for it, line by line and shot by shot.
+  Changed: her late text "You awake?" in A gone ("Is your new room okay?" / "Same. Still seven?"); in C she no longer asks
+  to sit in his room: "Can we stay down here? Just until it's light.", and the morning finds her asleep in an armchair in
+  the lobby with the night clerk at his desk (a new armchair, 1203's own model set in its own frame; her sleeping take's fit
+  of R24 kept to the centimetre; the second glimpse there too; no card or door after it, a far train); "Tap to catch her"
+  became "Tap to grab her arm". Kept, each said to him: the two rooms side by side (the case's own), her window text, D's
+  change of rooms, the pull on his arm and her shaking him (urgent, never close), the decision's push on her face. Three
+  lines voiced again (about 170 ElevenLabs credits). Sheet v186. The probe's tap on a phone had landed on the card below
+  the one asked for while the cards were still sliding in: it waits for them to stand still now.
 
 ## The sheet, version by version
+
+**v186, PUBLISHED 21 Dec 2026** (`masters/v33.0/masterz-text-v186.xlsx`, sha256 5131fe09...f50ae10; id `1RmxzHBdbkMrQGrp-OfIe8loF7UwNvrQ562s2MUq2L98`): made by `textsync export` from the tree of episode 5 chapter 5's build 135 (his R37, the finale kept strictly platonic). Against v185: EPISODE 5 3 changed (`e5c5.words.quickHer` "Tap to grab her arm", `quickHerKey` "Press E to grab her arm", `mapCaught` "You grabbed her arm."); VOICE LINES 3 changed (`voice.ch55a6` "Is your new room okay?", `voice.ch55a7` "Same. Still seven?", `voice.ch55c4` "Can we stay down here? Just until it's light."); nothing added or gone. Read back tab by tab: 17,489 cells, 0 mismatched.
 
 **v185, PUBLISHED 21 Dec 2026** (`masters/v33.0/masterz-text-v185.xlsx`, sha256 de38af48...abd291b26; id `1mNUzAPZ70onxjNH1OXFeCPBKF-cHho8LN3D5q2wnvkE`): made by `textsync export` from the tree of episode 5 chapter 5's build 132 (his R33, the finale's upgrade, its third wave: sound, music and story). Against v184: EPISODE 5 14 added (`e5c5.words.titleSeries`, `titleSeason`, `phoneCheryl`, `phoneCherylSub`, `phoneTyping`, `credSeason`, `credEpisodes`, `credPeople`, `credNames`, `credBased`, `credSource`, `credSourceBy`, `credThanks`, `credEnd`), VOICE LINES 4 added (`voice.ch55t1`, `voice.zv55t1`, `voice.zv55e1`, `voice.zv55e2`); nothing changed or gone. 17,489 cells read back by the Sheets connector and `tools/sheetcmp.py`, mismatched 0.
 

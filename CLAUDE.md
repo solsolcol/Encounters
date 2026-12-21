@@ -2141,10 +2141,14 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
 
 ### Docs every session uses
 
-- **THE SHEET IS v185, PUBLISHED 21 Dec 2026** (`masters/v33.0/masterz-text-v185.xlsx`: v184 with build 132's words, the
+- **THE SHEET IS v186, PUBLISHED 21 Dec 2026** (`masters/v33.0/masterz-text-v186.xlsx`: v185 with build 135's words, the
+  finale kept strictly platonic (R37): "grab her arm" for "catch her" (EPISODE 5 3 changed) and her three lines said again
+  (`voice.ch55a6`, `ch55a7`, `ch55c4`); 17,489 cells read back, 0 mismatched). The link to give Chad:
+  https://docs.google.com/spreadsheets/d/1RmxzHBdbkMrQGrp-OfIe8loF7UwNvrQ562s2MUq2L98/edit
+  v185 before it (`masters/v33.0/masterz-text-v185.xlsx`: v184 with build 132's words, the
   finale's sound and story wave (R33): the opening titles, her first text, the season's credits (EPISODE 5 14 added) and four
-  new voice lines (`voice.ch55t1`, `zv55t1`, `zv55e1`, `zv55e2`); 17,489 cells read back, 0 mismatched). The link to give
-  Chad: https://docs.google.com/spreadsheets/d/1mNUzAPZ70onxjNH1OXFeCPBKF-cHho8LN3D5q2wnvkE/edit
+  new voice lines (`voice.ch55t1`, `zv55t1`, `zv55e1`, `zv55e2`); 17,489 cells read back, 0 mismatched):
+  https://docs.google.com/spreadsheets/d/1mNUzAPZ70onxjNH1OXFeCPBKF-cHho8LN3D5q2wnvkE/edit
   v184 before it (`masters/v33.0/masterz-text-v184.xlsx`: v183 with builds 129 to 131's words,
   the finale's upgrade (R33): the night's map, the glimpse's flash back, DON'T MOVE by the phone's stillness (EPISODE 5 22 added,
   3 changed, 2 gone); 17,423 cells read back, 0 mismatched): https://docs.google.com/spreadsheets/d/1xiyKBXIP_9owjlh_QlzZGL7LYqtFGsAvdYoD-orxZPM/edit
