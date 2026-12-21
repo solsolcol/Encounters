@@ -4564,23 +4564,39 @@
        bright core that flickers, on the world's own soft dot; drawn over what stands at its depth (a card of light low by a
        bed is cut by the floor as a hard line otherwise: the v25.5 rule). `glimmer(list, t)` lays them ([{ x, y, z, k }], k
        0..1); null hides every one */
+    /* (21 Dec 2026, R65: photographed in her room with his sight fully open, the shimmer was a DARK SMUDGE. Spirit Vision draws
+       the world as a negative in black and white (Chad's own rule for it, v27.0), and the shimmer's two cards of additive light
+       were drawn INTO the world, so the negative turned them dark: a shadow where a soft cold light was meant. Each glimpse's
+       light is now drawn by the vision itself, as its spirits are (ctx.spirit: the vision's own layer, laid on over the
+       negative in its own colour, with its glow; never drawn outside it): an orb of cold light round the thing and a small
+       bright core that flickers. Made with the world, so the engine makes their programs ready under the curtain (main.js
+       warmWorld draws every spirit through the vision's layer); on a device the vision cannot draw on, nothing is made and
+       nothing shows) */
     const GLIM = [];
+    const glimOrb = (r, o) => {
+      const bm = new THREE.MeshBasicMaterial(), m = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 12), bm);
+      m.visible = false; m.renderOrder = 6; world.add(m);
+      const sp = ctx.spirit ? ctx.spirit(m, o) : null;
+      bm.dispose();
+      if (!sp) { world.remove(m); m.geometry.dispose(); return null; }
+      return { m, sp };
+    };
+    for (let i = 0; i < 3; i++) GLIM.push({
+      /* (bright at its middle and thinning to nothing at its edge, the rim term taken away from the fill: a flat disc read as
+         a sticker, build 150's first picture; never below zero at the very edge, 0.9 - 0.8) */
+      halo: glimOrb(0.22, { color: 0xbcd8ff, fill: 0.9, rim: -0.8, power: 0.9, flicker: 0.1, xray: 0.55 }),
+      core: glimOrb(0.055, { color: 0xf4f9ff, fill: 1.8, rim: -1.4, power: 0.8, flicker: 0.45, xray: 0.55 }) });
     function glimmer(list, t = 0) {
       const L = list || [];
-      while (GLIM.length < L.length) {
-        const mk = (color) => { const m = new THREE.SpriteMaterial({ map: glowTex, color, transparent: true, opacity: 0, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending });
-          mats.push(m); const sp = new THREE.Sprite(m); sp.visible = false; sp.renderOrder = 6; world.add(sp); return sp; };
-        GLIM.push({ halo: mk(0xbcd8ff), core: mk(0xf4f9ff) });
-      }
       for (let i = 0; i < GLIM.length; i++) {
         const g = GLIM[i], q = L[i], k = q ? Math.max(0, Math.min(1, +q.k || 0)) : 0, on = k > 0.002;
-        g.halo.visible = g.core.visible = on;
+        if (g.halo) g.halo.m.visible = on;
+        if (g.core) g.core.m.visible = on;
         if (!on) continue;
-        g.halo.position.set(q.x, q.y, q.z); g.core.position.set(q.x, q.y + 0.015, q.z);
         /* (a slow breath under a quick uneven flicker: never a steady lamp) */
         const b = 0.72 + 0.28 * Math.sin(t * 2.3 + i * 1.7), f = 0.7 + 0.3 * Math.abs(Math.sin(t * 11.3 + i * 2.1) * Math.sin(t * 6.7 + i));
-        g.halo.material.opacity = 0.5 * k * b; const hs = 0.5 + 0.1 * b; g.halo.scale.set(hs, hs, 1);
-        g.core.material.opacity = 0.85 * k * f; const cs = 0.13 + 0.05 * f; g.core.scale.set(cs, cs, 1);
+        if (g.halo) { g.halo.m.position.set(q.x, q.y, q.z); g.halo.m.scale.setScalar(0.85 + 0.15 * b); g.halo.sp.set('uAlpha', 0.75 * k * b); }
+        if (g.core) { g.core.m.position.set(q.x, q.y + 0.015, q.z); g.core.m.scale.setScalar(0.8 + 0.3 * f); g.core.sp.set('uAlpha', k * f); }
       }
     }
     function roomKit(name, F, P, side, bi, G, o = {}) {

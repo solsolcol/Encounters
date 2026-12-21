@@ -32,7 +32,12 @@ await p.waitForFunction(() => { const E = window.__enc; if (E.kit.eventActive &&
 await p.waitForTimeout(5000);
 /* (VISION=1, R65 of the finale: Spirit Vision opened as the player opens it (the eye's own toggle), for the glimpses' shimmer
    over their things, c_play.js glimTick; held open while each spot is drawn) */
-if (process.env.VISION === '1') { await p.evaluate(() => window.__enc.visionToggle()); await p.waitForTimeout(4000); log('vision', JSON.stringify(await p.evaluate(() => { const v = window.__enc.kit.vision(); return v ? { on: v.on, r: v.r } : null; }))); }
+/* (its opening wave runs on the game's clock, a frame's step at most 0.05 s: on a box drawing in software four seconds of the
+   wall are a few tenths of its 2.2 s, and the first pictures showed the burn front crossing the room, everything white: wait
+   for it to stand fully open, by its own reading) */
+if (process.env.VISION === '1') { await p.evaluate(() => window.__enc.visionToggle());
+  await p.waitForFunction(() => { const v = window.__enc.kit.vision(); return !!v && v.on && v.r >= 59; }, null, { timeout: 600000, polling: 500 }).catch(() => log('vision did not open fully'));
+  await p.waitForTimeout(1500); log('vision', JSON.stringify(await p.evaluate(() => { const v = window.__enc.kit.vision(); return v ? { on: v.on, r: v.r } : null; }))); }
 await p.addStyleTag({ content: '#hud,#caption,#objective,#reticle,.hotMark,#hotMarks,#aimDot{visibility:hidden !important}' }).catch(() => {});
 for (const s of SPOTS) {
   await p.evaluate(({ e, t, fov, ROOM }) => { const E = window.__enc, Y = E.yaw, P = E.pitch, cam = E.camera;

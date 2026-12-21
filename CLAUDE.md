@@ -2150,7 +2150,7 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
    lobby's chair (R38). Build 138 (21 Dec 2026, R52, R55 to R63; live, deploy 6b297bbbc25b8d83e556b2b6): 26 new lines of the night itself (no history made up),
    the knock, the mirror and the opening each one take, her fall made again from Meshy's Shot_and_Slow_Fall_Backward,
    chosen by her joints and her skin (tools/probes/skinfold.mjs, new: a fall with the arms out wide folded her armpits
-   into flaps, R59 to R61). Builds 139 to 148 (21 Dec 2026, R64 to R68; build 148 live, deploy 6b29a7334354cce54c42599b):
+   into flaps, R59 to R61). Builds 139 to 149 (21 Dec 2026, R64 to R68; build 149 live, deploy 6b29b549104e528013a3e9a3):
    the opening's long stutter gone (every body's paint made ready under the curtain; the finale's light states shipped in
    src/lightseeds.json; the mirrors' warm drawing shows every hidden thing itself, so no picture program is made on screen
    as play begins: tools/probes/e5c5stall.mjs), the opening one film ending on play's own view with the chapter's title over the live picture (the
