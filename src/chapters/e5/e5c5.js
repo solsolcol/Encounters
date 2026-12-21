@@ -541,7 +541,9 @@
        morning (two guests passing his door, the lift far off), her breath, her steps and a swallowed sob, his held breath) */
     'u55theme', 'u55mrise', 'u55passby', 'u55dingfar', 'u55herbreath', 'u55herwalk', 'u55sob', 'u55zbreath',
     /* (R48, R50, 21 Dec 2026) his mirror's glass and frame rattling on its hooks at each blow */
-    'u55rattle'
+    'u55rattle',
+    /* (R52, 21 Dec 2026) her landing on the carpet when her fall is not caught */
+    'u55thud'
   ];
   const SND55 = new Set(U55_SOUNDS);
   /* ================================================================ THE WORLD'S PLAN (the tracker's M4; the plan's 6). Read
@@ -9990,14 +9992,63 @@
     const toward = (a, b) => Math.atan2(b.x - a.x, b.z - a.z);
     /* where she is as she trips: the ring's mark is at her head */
     const tripAt = () => ({ x: HER_BACK.x, y: 1.45, z: HER_BACK.z });
+    /* (R52) THE FALL'S STATE: `res` the ring's answer (null while open; true held, false not), `at` the film's time of the first
+       frame after it (the fall's own time there is `at` - the trip), `off` where her hips lie at the fall's end, from where
+       mirrorB's floor takes go on (measured on her own posed bones, once) */
+    const FALL55 = { res: null, at: null, off: null, thud: false };
+    const angDiff = (a, b) => { let d = (b - a) % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; return d; };
+    /* where a take's hips stand against another's at their own times, on her posed bones (world x and z): laid at that
+       difference, the second take goes on with her hips exactly where the first left them */
+    function hipsOff(P, a, ta, b, tb) {
+      const H = slBone(P, 'Hips'); if (!H) return [0, 0];
+      pose(P, a, ta, false); H.updateWorldMatrix(true, false); const A = H.getWorldPosition(new THREE.Vector3());
+      pose(P, b, tb, false); H.updateWorldMatrix(true, false); const B = H.getWorldPosition(new THREE.Vector3());
+      return [A.x - B.x, A.z - B.z];
+    }
+    const _hlV = new THREE.Vector3();
+    function headLive(P, fb) {
+      if (!P || !P.ready || !P.group.visible) return fb;
+      const b = slBone(P, 'Head'); if (!b) return fb;
+      b.updateWorldMatrix(true, false); b.getWorldPosition(_hlV); return [_hlV.x, _hlV.y, _hlV.z];
+    }
+    /* her fall from the heel's catch (u, the film's seconds since it): Benny's fall laid on her own rig (Fall_Down,
+       tools/retarget.mjs, people/RECORD.md); held, it runs back over 0.8 s from where the answer came (she is pulled up),
+       her breath's own take taking her over as she stands; not held, it runs on at the film's pace to the floor */
+    function fallAt(u, ry, t) {
+      const P = cast.cheryl; if (!P) return;
+      if (FALL55.res !== null && FALL55.at === null) FALL55.at = t;
+      seatLiftOff(P); P.hidden = false; put(P, HER_BACK.x, HER_BACK.z, ry); if (P.ready) P.group.visible = true;
+      if (!P.acts || !P.acts.Fall_Down) { standF(P, HER_BACK.x, HER_BACK.z, ry, u, TAKES.cheryl.back); return; }
+      if (FALL55.res === true && FALL55.at !== null) {
+        const ua = Math.max(0, FALL55.at - (t - u)), k = smo(c01((t - FALL55.at) / 0.8)), kb = smo(c01((t - FALL55.at - 0.45) / 0.5));
+        /* (and turned from the glass to him as she comes up: mirrorB's first frame has her facing him, HER_ASK.ry) */
+        P.group.rotation.y = ry + angDiff(ry, HER_ASK.ry) * k;
+        pose(P, 'Fall_Down', ua * (1 - k), false, TAKES.cheryl.rest, kb, t - FALL55.at);
+      } else {
+        pose(P, 'Fall_Down', u, false);
+        /* (not held: the sound of her landing, on the take's own moment of it) */
+        if (FALL55.res === false && !FALL55.thud && u >= 0.84) { FALL55.thud = true; sfx55('u55thud', 0.9, 0); }
+      }
+    }
     function picMirror(T) {
       const MA = R6.mirror.at, MC = { x: MA[0], z: MA[2] }, herHead = () => f1Head(cast.cheryl, [HER_BACK.x, 1.5, HER_BACK.z], 1.48);
+      /* (R52, 21 Dec 2026: "the moment she falls the camera should track her in slow motion as she falls slowly, and let the
+         player do the action. Right now everything cuts so plainly with no connected flow") ONE TAKE FROM THE BLOWS TO THE
+         FLOOR OR HIS HOLD: his eyes on her real head as she goes (headLive, never the group's place), a push as she tips (the
+         film's clock running at 0.3 of the wall's while the ring is open: z_tail.js FALLSLOW), the lens opening again as she
+         is held or as she lands; mirrorB carries on from this frame with no cut */
+      FALL55.res = null; FALL55.at = null; FALL55.off = null; FALL55.thud = false;
+      const herLive = () => headLive(cast.cheryl, herHead());
       const keys = [
         keyAt(0, 'look', ASKEYE(), [MA[0], 1.48, MA[2]], { cut: true, fp: 62, fd: 50 }),
         keyAt(T.back - 0.01, 'look', ASKEYE(), [MA[0] - 0.05, 1.5, MA[2]], { fp: 58, fd: 46 }),
         /* her step back: his eyes go with her, round to his left shoulder */
-        keyAt(T.back + 0.6, 'back', ASKEYE(), herHead, { fp: 60, fd: 50 }),
-        keyAt(T.end, 'back', ASKEYE(), herHead, { fp: 60, fd: 50 })
+        keyAt(T.back + 0.6, 'back', ASKEYE(), herLive, { fp: 60, fd: 50 }),
+        keyAt(T.trip, 'back', ASKEYE(), herLive, { fp: 60, fd: 50 }),
+        /* the heel catches: the push while she tips (0.45 s of the film at a third of the wall's pace: a second and a half) */
+        keyAt(T.trip + 0.45, 'fall', ASKEYE(), herLive, { fp: 47, fd: 39 }),
+        keyAt(T.trip + 1.3, 'fall', ASKEYE(), herLive, { fp: 54, fd: 45 }),
+        keyAt(T.end, 'fall', ASKEYE(), herLive, { fp: 56, fd: 47 })
       ];
       return stubFilm('mirror', keys, [[0, 'LAMPS']], (t) => {
         FT55 = t;
@@ -10008,8 +10059,9 @@
         /* she backs away from the glass (her step-back take, still facing it), and her heel catches as the film stops on it */
         const ryG = toward(HER_GLASS, MC);
         if (t < T.back) herAt(HER_GLASS.x, HER_GLASS.z, ryG, t);
-        else { const k = smo(c01((t - T.back) / (T.trip - T.back)));
+        else if (t < T.trip) { const k = smo(c01((t - T.back) / (T.trip - T.back)));
           standF(cast.cheryl, lp(HER_GLASS.x, HER_BACK.x, k), lp(HER_GLASS.z, HER_BACK.z, k), ryG, t - T.back, TAKES.cheryl.back); }
+        else fallAt(t - T.trip, ryG, t);
         const b = [T.b1, T.b2, T.b3]; let k = 0;
         for (const tb of b) if (t >= tb) k = Math.max(k, Math.exp(-(t - tb) * 3.2));
         WORLD.mirrorAt('r916', Math.max(k, t >= T.b3 ? 0.4 : 0), t, -1, 0);
@@ -10018,9 +10070,13 @@
     function picMirrorB(T, missed) {
       const MA = R6.mirror.at, herHead = () => f1Head(cast.cheryl, [HER_BACK.x, 1.5, HER_BACK.z], missed ? 0.5 : 1.48);
       const herFace = () => f1Head(cast.cheryl, [HER_BACK.x, 1.5, HER_BACK.z], 1.5);
+      /* (R52) no cut from the mirror's last frame: the same eye, the same lens, his eyes on her real head (headLive) */
+      const herLive = () => headLive(cast.cheryl, herHead());
+      const ryF = toward(HER_GLASS, { x: MA[0], z: MA[2] });
       const keys = [
-        keyAt(0, 'after', ASKEYE(), herHead, { cut: true, fp: 60, fd: 50 }),
-        keyAt(T.rhythm - 0.01, 'after', ASKEYE(), herFace, { fp: 60, fd: 50 }),
+        keyAt(0, 'after', ASKEYE(), herLive, { fp: 56, fd: 47 }),
+        /* (R52: on the floor, his eyes stay on her) */
+        keyAt(T.rhythm - 0.01, 'after', ASKEYE(), missed ? herLive : herFace, { fp: 60, fd: 50 }),
         /* the blows settle into a rhythm: his eyes go back to the glass, and close in */
         /* (each turn between her face at his shoulder and the glass given a second and a half or more: at 0.9 to 1.1 s they
            went at 231 to 294 degrees a second, filmpace LENS=1) */
@@ -10041,7 +10097,17 @@
         /* caught: steadied at his shoulder, turned to him; missed: on the carpet holding her wrist, and up again (her own
            takes) before the feeling */
         const ry = HER_ASK.ry;
-        if (missed && t < T.rhythm) standF(cast.cheryl, HER_BACK.x, HER_BACK.z, ry, t, t < T.rhythm - 1.6 ? 'SideLying_Reach_Help' : 'Stand_Up1');
+        /* (R52) not held: from the fall's last frame into her lying holding her wrist, her hips kept where she fell and her
+           body turned as it fell (ryF), until his eyes have gone to the glass; up and standing at his shoulder when they come
+           back to her (a change made where no shot sees it: v24.12). Held: standing at his shoulder, turned to him */
+        const P = cast.cheryl;
+        if (missed && t < T.rhythm + 1.6 && P && P.ready && P.acts && P.acts.Fall_Down && P.acts.SideLying_Reach_Help) {
+          if (!FALL55.off) FALL55.off = hipsOff(P, 'Fall_Down', 2.29, 'SideLying_Reach_Help', 0);
+          const k = smo(c01(t / 0.8));
+          seatLiftOff(P); P.hidden = false; P.group.visible = true;
+          put(P, HER_BACK.x + FALL55.off[0] * k, HER_BACK.z + FALL55.off[1] * k, ryF);
+          pose(P, 'SideLying_Reach_Help', t, false, 'Fall_Down', 1 - k, 2.29);
+        } else if (missed && t < T.rhythm) standF(cast.cheryl, HER_BACK.x, HER_BACK.z, ry, t, t < T.rhythm - 1.6 ? 'SideLying_Reach_Help' : 'Stand_Up1');
         else herAt(HER_BACK.x, HER_BACK.z, ry, t);
         /* the rhythm: one side of the mirror shaking (as he faces it, its left) */
         let k = 0.4;
@@ -10446,6 +10512,7 @@
     /* ================================================================ WHAT THE OTHER PIECES TAKE FROM HERE */
     const FILMSAPI = {
       films: { open: picOpen, knock: picKnock, knockB: picKnockB, mirror: picMirror, mirrorB: picMirrorB, glimpse: picGlimpse, text: picText, close: picClose, tripAt, hookAt, doorAt },
+      FALL55, FALLSLOW: { k: 0.3, w: 0.6 },
       end: endPic, ex: EX, exReset, rec: REC, recReset, quickOpen, quickShut, QUICKSLOW,
       /* (R33's C4) a glimpse coming true: the vision's own look laid over the place's for a moment (y_endings.js glimFlash) */
       visionLook: (on, secs = 0) => { if (WORLD.gradeOver) WORLD.gradeOver(on ? GRADES.VISION : null, secs); },
@@ -11250,13 +11317,15 @@
      side of her mirror shaking, neither of them near it; her hand on his sleeve; the familiar feeling; her face; the
      question opens (c_play.js askBegin). (M6: QUICK, "Catch her", as her heel catches her suitcase) */
   const MR55 = (() => {
-    const T = tl(0.6, [['@b1'], [1.3], ['@b2'], [1.1], ['@b3'], [0.4], ['ch55m1', 0.6], ['zv55m1', 0.4], ['@back'], [1.1], ['@trip'], [0.5], ['@stop']]);
+    /* (R52) the trip's tail long enough for the whole fall in the same take: held, pulled up and turned to him; not held, to
+       the floor (c_yfilm.js fallAt) */
+    const T = tl(0.6, [['@b1'], [1.3], ['@b2'], [1.1], ['@b3'], [0.4], ['ch55m1', 0.6], ['zv55m1', 0.4], ['@back'], [1.1], ['@trip'], [2.6], ['@stop']]);
     T.end = T.stop;
     return T;
   })();
   /* THE NIGHT'S FIRST QUICK MOMENT (the plan's 9.2, 9.3): "Catch her", the timed kind's ring closing on her head in 1.2 s
      as her heel catches her suitcase; the film's clock waits on it (eventWait); missed books the ledger's X (her wrist) */
-  const QUICK55 = { close: 1.2 };
+  const QUICK55 = { close: 1.2, fall: 1.5 };
   function filmMirror(c, s, api) {
     const { tr, step, rawK, stage } = api, T = MR55, F = stage.films.films.mirror(T);
     const finePtr = typeof document !== 'undefined' && !!(document.body && document.body.classList.contains('finePtr'));   // (a film walked outside a page, by chaptertest, has no document)
@@ -11274,9 +11343,11 @@
       sfx(T.trip, 'u55quick', 0.8); }
     /* (R32 and R33, 21 Dec 2026: the AAA pass's C4) her trip, the night's first quick moment, made big and taught where it comes */
     { const oq = { kind: 'timed', ring: true, demo: 'quick', at: stage.films.films.tripAt(), word: finePtr ? DATA.words.quickHerKey : DATA.words.quickHer,
-                   open: 0, close: QUICK55.close, guard: 0.15, slow: stage.films.QUICKSLOW };
+                   open: 0, close: QUICK55.fall, guard: 0.15, slow: stage.films.FALLSLOW || stage.films.QUICKSLOW };
       step(T.trip, () => { if (!c.skipped) stage.films.quickOpen(api.kit, oq); });
-      api.eventWait(T.trip, oq, (r) => { stage.films.quickShut(api.kit); if (!(r && r.ok)) stage.night('X'); }); }
+      api.eventWait(T.trip, oq, (r) => { stage.films.quickShut(api.kit); if (!(r && r.ok)) stage.night('X');
+        /* (R52) the answer to the fall: held, it unwinds; not held, it goes on to the floor (c_yfilm.js fallAt) */
+        if (stage.films.FALL55) stage.films.FALL55.res = !!(r && r.ok); }); }
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
   /* THE SECOND: what followed the catch (caught: "Sorry. Sorry."; missed: "Ah! My wrist..."), the blows settling into a

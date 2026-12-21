@@ -22361,6 +22361,7 @@ const STING_SAMPLE = {
   u55tep3: ['u55tep3', 1],          // echo, 0.60 s, cue ~0.8: ANSWER IT: his whispered answer: Sa
   u55tep4: ['u55tep4', 1],          // echo, 0.60 s, cue ~0.8: ANSWER IT: his whispered answer: Ra
   u55theme: ['u55theme', 1],        // stem, 96.49 s, cue ~1: THE FINALE'S THEME (R33's E1): under the opening's titles over Bangkok at night, and the season's close at dawn with its credits
+  u55thud: ['u55thud', 1],          // fx, 1.61 s, cue ~0.8: her landing on the carpet when her fall is not caught, in the mirror's one take (R52); its hit at 0.12 s
   u55tone: ['u55tone', 1],          // fx, 7.49 s, cue ~0.8: the feeling: a thin high tone rising; its hit at 2.93 s
   u55trainfar: ['u55trainfar', 1],  // fx, 8.11 s, cue ~0.8: the train seen from his window, far; its hit at 7.79 s
   u55trainnear: ['u55trainnear', 1],// fx, 8.29 s, cue ~0.8: the elevated train passing over the street; its hit at 2.85 s

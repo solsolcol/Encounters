@@ -698,5 +698,12 @@
   "where": "his mirror shaking on its hooks at each blow while he looks for the banging (R48, R50)",
   "hit": 0.1,
   "why": "d: 89 % where a phone plays, loudest 50 ms -22.5 dBFS (others, phone/loudest: a 0.65/-32.2, b 0.74/-35.3, c 0.86/-23.8); no word heard"
+ },
+ "u55thud": {
+  "kind": "fx",
+  "take": "u55thud_c",
+  "where": "her landing on the carpet when her fall is not caught, in the mirror's one take (R52)",
+  "hit": 0.12,
+  "why": "c: 44 % where a phone plays (the best; a 0.40, b 0.38, d 0.31), loudest 50 ms -12.7 dBFS (the fullest); no word heard"
  }
 }

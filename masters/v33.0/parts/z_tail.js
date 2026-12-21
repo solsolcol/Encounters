@@ -100,13 +100,15 @@
      side of her mirror shaking, neither of them near it; her hand on his sleeve; the familiar feeling; her face; the
      question opens (c_play.js askBegin). (M6: QUICK, "Catch her", as her heel catches her suitcase) */
   const MR55 = (() => {
-    const T = tl(0.6, [['@b1'], [1.3], ['@b2'], [1.1], ['@b3'], [0.4], ['ch55m1', 0.6], ['zv55m1', 0.4], ['@back'], [1.1], ['@trip'], [0.5], ['@stop']]);
+    /* (R52) the trip's tail long enough for the whole fall in the same take: held, pulled up and turned to him; not held, to
+       the floor (c_yfilm.js fallAt) */
+    const T = tl(0.6, [['@b1'], [1.3], ['@b2'], [1.1], ['@b3'], [0.4], ['ch55m1', 0.6], ['zv55m1', 0.4], ['@back'], [1.1], ['@trip'], [2.6], ['@stop']]);
     T.end = T.stop;
     return T;
   })();
   /* THE NIGHT'S FIRST QUICK MOMENT (the plan's 9.2, 9.3): "Catch her", the timed kind's ring closing on her head in 1.2 s
      as her heel catches her suitcase; the film's clock waits on it (eventWait); missed books the ledger's X (her wrist) */
-  const QUICK55 = { close: 1.2 };
+  const QUICK55 = { close: 1.2, fall: 1.5 };
   function filmMirror(c, s, api) {
     const { tr, step, rawK, stage } = api, T = MR55, F = stage.films.films.mirror(T);
     const finePtr = typeof document !== 'undefined' && !!(document.body && document.body.classList.contains('finePtr'));   // (a film walked outside a page, by chaptertest, has no document)
@@ -123,9 +125,11 @@
       sfx(T.trip, 'u55quick', 0.8); }
     /* (R32 and R33, 21 Dec 2026: the AAA pass's C4) her trip, the night's first quick moment, made big and taught where it comes */
     { const oq = { kind: 'timed', ring: true, demo: 'quick', at: stage.films.films.tripAt(), word: finePtr ? DATA.words.quickHerKey : DATA.words.quickHer,
-                   open: 0, close: QUICK55.close, guard: 0.15, slow: stage.films.QUICKSLOW };
+                   open: 0, close: QUICK55.fall, guard: 0.15, slow: stage.films.FALLSLOW || stage.films.QUICKSLOW };
       step(T.trip, () => { if (!c.skipped) stage.films.quickOpen(api.kit, oq); });
-      api.eventWait(T.trip, oq, (r) => { stage.films.quickShut(api.kit); if (!(r && r.ok)) stage.night('X'); }); }
+      api.eventWait(T.trip, oq, (r) => { stage.films.quickShut(api.kit); if (!(r && r.ok)) stage.night('X');
+        /* (R52) the answer to the fall: held, it unwinds; not held, it goes on to the floor (c_yfilm.js fallAt) */
+        if (stage.films.FALL55) stage.films.FALL55.res = !!(r && r.ok); }); }
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
   /* THE SECOND: what followed the catch (caught: "Sorry. Sorry."; missed: "Ah! My wrist..."), the blows settling into a
