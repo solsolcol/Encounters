@@ -3363,6 +3363,24 @@ K.rhythmAbsent = await p.evaluate(() => { const el = document.getElementById('ev
     if (!ok) console.log('slow in film', JSON.stringify(R));
     return ok;
   })();
+  /* (v33.0, R52 and R57 of episode 5 chapter 5) a slowed moment taught first, with instructions and START, stands the film
+     STILL while they are read (its clock held at the moment) and slows it only from START, to w past where START found it */
+  K.slowBrief = await (async () => {
+    await p.evaluate(() => { window.__chooseR = null; window.__chooseSlow = { k: 0.25, w: 0.2 }; window.__chooseBrief = true; const e = window.__enc; e.kit.film('choose', { onDone: () => e.kit.fade(0, 0.3) }); });
+    const up = await until(() => { const d = window.__enc.kitDebug().event; return !!d && d.briefing; }, 60000).then(() => true, () => false);
+    const a = await p.evaluate(() => window.__enc.cine.t());
+    await new Promise(r => setTimeout(r, 1500));
+    const b = await p.evaluate(() => window.__enc.cine.t());
+    await p.evaluate(() => { const B = document.getElementById('evBtn'); if (B) B.click(); });
+    const ts = await p.evaluate(() => new Promise(res => { const seen = [], t0 = performance.now(); const f = () => { const E = window.__enc;
+      if (E.kitDebug().event && E.getState() === 'cine') seen.push(E.cine.t());
+      if (window.__chooseR !== null || performance.now() - t0 > 60000) { res(seen); return; } requestAnimationFrame(f); }; requestAnimationFrame(f); }));
+    await until(() => window.__enc.getState() === 'play', 90000).catch(() => {});
+    await p.evaluate(() => { window.__chooseSlow = null; window.__chooseBrief = null; });
+    const hi = ts.length ? Math.max(...ts) : b, ok = up && Math.abs(b - a) < 0.005 && hi - b > 0.05 && hi <= b + 0.2 + 0.02;
+    if (!ok) console.log('slow under instructions', JSON.stringify({ up, a, b, hi, n: ts.length }));
+    return ok;
+  })();
   /* v33.0 · ANSWER IT (the ninety-third seam, the `echo` kind; episode 5 chapter 5's exchange, R28 and R29): absent, nothing of it
      drawn; the call knocks every dot in order and the answer is asked for once; every dot tapped at its own moment is PERFECT,
      and each grade of the ladder is given by how far a tap lands from its dot; a dot let pass is told and costs the round;

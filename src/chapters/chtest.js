@@ -825,7 +825,8 @@
   const fiChoose = (c, s, api) => {
     const { fade, eventWait } = api;
     /* (v33.0, the ninety-sixth seam: the check may ask its moment to let the film run on slowly, `slow`) */
-    eventWait(0.3, Object.assign({ kind: 'pick', options: ['Open it', 'Leave it'], secs: 1.2, quiet: 1 }, window.__chooseSlow ? { slow: window.__chooseSlow } : {}), r => { window.__chooseR = r; });
+    eventWait(0.3, Object.assign({ kind: 'pick', options: ['Open it', 'Leave it'], secs: 1.2, quiet: 1 }, window.__chooseSlow ? { slow: window.__chooseSlow } : {},
+                                 window.__chooseBrief ? { brief: 'Pick one before the time runs out.', label: 'CHOOSE' } : {}), r => { window.__chooseR = r; });
     fade(0.8, 1.4, 0, 1);
     c.keepFade = true;
     c.endFade = 1;

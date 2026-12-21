@@ -292,6 +292,8 @@
         room.blowAt = dayClock.t; room.shakeAt = dayClock.t + hit;
         after(Math.max(0, hit - 0.1), () => { if (phase === 'room') sfx55('u55rattle', 0.8, pan); });   // (its own hit 0.1 s in)
         if (room.blows === 1) objectiveFor();
+        /* (R55 to R57: after the second blow, his thought: he took it for her, next door, until it came again) */
+        if (room.blows === 2) after(1.6, () => { if (phase === 'room' && room.banging && !play.busy) say('zv55r4'); });
         room.next = dayClock.t + BANG.gap[0] + (BANG.gap[1] - BANG.gap[0]) * ((room.blows * 0.37) % 1);
       }
     }
@@ -367,7 +369,7 @@
        turned round, her things in it; "Look around her room." (three marks), her lines and his as he looks; then THE
        MIRROR's film, not skippable the first time (kit.film noSkip), and the question */
     const hers = { looking: false, said: 0 };
-    const HER_LINES = [['ch55h1'], ['ch55h2', 'zv55h1'], ['ch55h3', 'zv55h2']];
+    const HER_LINES = [['ch55h1', 'ch55h4'], ['ch55h2', 'zv55h1'], ['ch55h3', 'zv55h2']];
     function hersBegin(found) {
       lookAt0('LAMPS');
       hers.looking = true; hers.said = ['s', 't', 'w'].filter(c => found.includes(c)).length;

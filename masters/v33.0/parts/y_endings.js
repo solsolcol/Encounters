@@ -67,17 +67,19 @@
        B, the two of them to the door; D, her walk out; A and D, his walk out to the corridor after the instinct (@out); B, his
        walk across the room to the glass in the quiet (@walkin). Each a walk at a walker's pace: c_yfilm.js endPic) */
     if (k === 'A') list = [['ch55a1', 0.6], ['ch55a2', 0.4], ['zv55a1', P ? 4.6 : 4.0]].concat(P ? [['ch55a9', 0.4], ['zv55a9', 0.3], ['@door'], [2.0]] : [])
-      .concat([['zv55a2', 0.8]], link, [['@out'], [5.2], ['ch55a3', 0.4], ['zv55a3', 0.3], ['ch55a4', 0.4], ['zv55a4', 0.8], ['@lobby'], [0.8], ['ck55a1', 0.4]],
+      .concat([['zv55a2', 0.8]], link, [['@out'], [5.2], ['ch55a3', 0.4], ['zv55a3', 0.3], ['ch55a4', 0.4], ['ch55a10', 0.3], ['zv55a7', 0.5], ['zv55a4', 0.4],
+                                          ['ch55a11', 0.2], ['zv55a8', 0.8], ['@lobby'], [0.8], ['ck55a1', 0.4]],
               X ? [['ck55a2', 0.4]] : [], [['ch55a5', 0.8], ['@after'], [1.2], ['ch55a6', 0.6], ['zv55a5', 0.6], ['ch55a7', 0.6], ['zv55a6', 1.6], ['@black']]);
-    else if (k === 'B') list = [['ch55b1', 4.2], ['ch55b2', 0.6]].concat(link, [['ch55b4', 0.4], ['zv55b1', 0.4], ['ch55b5', 0.4], ['zv55b2', 0.8], ['@lobby'], [0.8], ['ck55b1', 0.4]],
+    else if (k === 'B') list = [['ch55b1', 4.2], ['ch55b2', 0.6]].concat(link, [['ch55b4', 0.4], ['zv55b1', 0.4], ['ch55b5', 0.4], ['zv55b2', 0.6], ['ch55b7', 0.3], ['zv55b4', 0.8],
+                                          ['@lobby'], [0.8], ['ck55b1', 0.4]],
               X ? [['ck55b2', 0.4]] : [], [['@after'], [1.0], ['zv55b3', 0.8], ['ch55b6', 1.6], ['@black']]);
     /* (C: her question asked at the desk, then her asleep in the lobby's armchair: build 38 had her ask it over the picture of her
        already asleep. R37, 21 Dec 2026: "Can we stay down here? Just until it's light.", the two of them in the lobby with the
        night clerk till the morning, never in his room) */
-    else if (k === 'C') list = [['ch55c1', 0.4], ['zv55c1', 0.6]].concat(link, [['ch55c3', 0.5], ['zv55c2', 0.8], ['@lobby'], [0.8], ['ch55c4', 1.4], ['@after'], [0.8],
+    else if (k === 'C') list = [['ch55c1', 0.4], ['zv55c1', 0.6]].concat(link, [['ch55c3', 0.5], ['zv55c2', 0.8], ['@lobby'], [0.8], ['ch55c4', 0.8], ['ch55c5', 0.4], ['zv55c4', 1.2], ['@after'], [0.8],
               ['zv55c3', 1.6], ['@black']]);
     else list = [['ch55d1', 0.4], ['zv55d1', 0.5]].concat(has(L, 'P') ? [['ch55d2', 7.2]] : [['ch55d9', 0.4], ['ch55d8', 7.2]], link,
-              [['@out'], [3.4], ['ch55d3', 0.5], ['ch55d4', 0.6], ['zv55d2', 0.8], ['@lobby'], [0.6], ['ch55d5', 0.3], ['ck55d1', 0.8], ['zv55d3', 0.8], ['@after'], [1.4], ['ch55d6', 1.6], ['@black']]);
+              [['@out'], [3.4], ['ch55d3', 0.5], ['ch55d4', 0.6], ['zv55d2', 0.5], ['ch55d10', 0.9], ['@lobby'], [0.6], ['ch55d5', 0.3], ['ck55d1', 0.8], ['zv55d3', 0.8], ['@after'], [1.4], ['ch55d6', 1.6], ['@black']]);
     const T = tl(0.8, list); T.end = T.black + 1.6;
     /* (the lines said INSIDE the exchange, at its own moments: B's "Zav. Please." as the second turn begins; C's "Zav! Zav,
        wake up!" as she shakes him at the fifth) */
@@ -405,6 +407,9 @@
     tr(0, T.end, (kk, t) => { if (F) F.frame(t); }, rawK);
     nightCard(k, api, T, L0);
     fade(0, 0.6, 1, 0);
+    /* (R54 and R57: "black only for time passing": the night moves on to the new room, the lobby at first light or the morning,
+       through a moment of black, never a bare cut) */
+    fade(T.after - 0.5, T.after, 0, 1); fade(T.after, T.after + 0.7, 1, 0);
     glimFlash(k, api, T, L0);
     fade(T.black, T.end - 0.2, 0, 1);
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); if (F) F.end(); });

@@ -17,9 +17,12 @@
     /* (R33, 21 Dec 2026: the AAA pass's E1) THE TITLES first: the crane down onto the street at night under "Master Z's
        Encounters · Season 1 Finale" on the finale's theme, TITLES55 seconds before he begins (the crane takes the same way
        down over the longer time, the taxi coming on from further up the street) */
-    const T = tl(1.2 + TITLES55, [['zv55o1', 2.4], ['@porch'], [3.6], ['dr55o1', 0.9], ['@desk'], [0.6], ['ck55o1', 0.6],
-                       ['ck55o2', 0.8], ['@lift'], [3.0], ['@hall'], [4.59], ['@doors'], [0.6], ['ch55o6', 0.3],
-                       ['zv55o4', 1.0], ['@mine'], [0.6], ['zv55o5', 1.0], ['@stop']]);
+    /* (R55 to R57, 21 Dec 2026: "There is no need to fabricate those fake background story details." / "Focus on whats really
+       happening in that chapter": the two of them talk about the night itself: the traffic at midnight and where the hotel
+       is, in the cab; the ninth floor's quiet, out of the lift; good night at their doors) */
+    const T = tl(1.2 + TITLES55, [['zv55o1', 0.5], ['ch55o7', 0.35], ['zv55o7', 0.7], ['ch55o8', 0.3], ['zv55o8', 0.9], ['@porch'], [3.6], ['dr55o1', 0.9], ['@desk'], [0.6], ['ck55o1', 0.6],
+                       ['ck55o2', 0.8], ['@lift'], [3.0], ['@hall'], [1.1], ['ch55o9', 2.0], ['@doors'], [0.6], ['ch55o6', 0.3],
+                       ['zv55o4', 0.5], ['ch55o10', 0.3], ['zv55o9', 1.6], ['zv55o5', 0.5], ['@mine'], [2.6], ['@stop']]);
     T.end = T.stop + 0.6;
     return T;
   })();
@@ -49,7 +52,7 @@
       sfx(T.hall - 0.7, 'u55ding', 0.55);
       sfx(T.hall - 0.1, 'u55liftdoor', 0.6);
       sfx(T.doors + 0.6, 'u55card', 0.55);
-      sfx(T.mine - 0.9, 'u55doorshut', 0.55);
+      sfx(T.zv55o9 + 2.5, 'u55doorshut', 0.45);                   // (her door shutting behind him as he walks back to his: c_yfilm.js picOpen)
       sfx(T.mine - 0.5, 'u55card', 0.6);
       sfx(T.mine + 0.05, 'u55door', 0.65);
       api.sfxFade(T.end - 3.0, T.end - 0.1, 'u55marrive'); }
@@ -59,15 +62,18 @@
   /* F1 · THE KNOCK (the plan's 8, 9.3), in two films with the night's second CHOOSE between them, made in play as she
      waits at his door (c_play.js doorChoice). THE FIRST: from play, as he answers his door: her two questions (and first,
      if he called out to the wall, "It was right behind my bed!"), his answer, "Then who's knocking?", and she waits */
-  function knockClock(L) {
-    const list = (L.has('H') ? [['ch55k0', 0.4]] : []).concat([['@her'], [0.2], ['ch55k1', 0.5], ['zv55k1', 0.4], ['ch55k2', 0.5], ['@hold'], [0.9], ['@stop']]);
-    const T = tl(0.6, list); T.end = T.stop + 0.2; return T;
+  /* (R54 and R57: the film is one take from where the knock found him; `lead` the time his walk to the door and its opening
+     take before her first line, c_yfilm.js knockLead) */
+  function knockClock(L, lead = 0.6) {
+    const list = (L.has('H') ? [['ch55k0', 0.4]] : []).concat([['@her'], [0.2], ['ch55k1', 0.5], ['zv55k1', 0.3], ['zv55k5', 0.4], ['ch55k2', 0.5], ['@hold'], [0.9], ['@stop']]);
+    const T = tl(lead, list); T.end = T.stop + 0.2; return T;
   }
   /* THE SECOND: his answer (the truth, or the pipes: the ledger's P) and hers to it, a blow through her open door, and he
      follows her into her room */
   function knockClockB(L) {
-    const list = (L.has('P') ? [['zv55k3', 0.4], ['ch55k4', 0.6]] : [['zv55k2', 0.4], ['ch55k3', 0.6]]).concat([['@turn'], [1.4],
-                  ['@follow'], [0.6], ['zv55k4', 2.6], ['@stop']]);
+    /* (R55 to R57: after the blow through her door she turns back to him, "Come and listen. Please.", and goes) */
+    const list = (L.has('P') ? [['zv55k3', 0.4], ['ch55k4', 0.6]] : [['zv55k2', 0.4], ['ch55k3', 0.6]]).concat([['@turn'], [1.0],
+                  ['ch55k6', 0.3], ['@follow'], [0.6], ['zv55k4', 2.6], ['@stop']]);
     /* (M7: 2.6 s after his line, not 1.0: his walk after her to her door and in, at a walker's pace, c_yfilm.js picKnockB) */
     const T = tl(0.3, list); T.end = T.stop + 0.4; return T;
   }
@@ -84,7 +90,7 @@
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
   function filmKnock(c, s, api) {
-    const { tr, step, rawK, stage } = api, T = knockClock(ledgerOf(api)), F = stage.films.films.knock(T);
+    const { tr, step, rawK, stage } = api, T = knockClock(ledgerOf(api), stage.films.films.knockLead ? stage.films.films.knockLead() : 0.6), F = stage.films.films.knock(T);
     step(0, () => F.begin(api, s));
     tr(0, T.end, (k, t) => F.frame(t), rawK);
     for (const n of SAID.knock) capAt(api, T[n], n);
@@ -92,7 +98,7 @@
 //@@CUE knock
     }
     /* (M8) his door opening on her; the knock's own music under her questions, taken down as the film hands to the choice */
-    { const sfx = api.sfx; sfx(0.05, 'u55door', 0.65); sfx(0.0, 'u55mknock', 0.75); api.sfxFade(T.end - 1.2, T.end - 0.05, 'u55mknock'); }
+    { const sfx = api.sfx, op = Math.max(0.05, (T.ch55k0 != null ? T.ch55k0 : T.her) - 1.25); sfx(op, 'u55door', 0.65); sfx(0.0, 'u55mknock', 0.75); api.sfxFade(T.end - 1.2, T.end - 0.05, 'u55mknock'); }
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
 
@@ -102,7 +108,10 @@
   const MR55 = (() => {
     /* (R52) the trip's tail long enough for the whole fall in the same take: held, pulled up and turned to him; not held, to
        the floor (c_yfilm.js fallAt) */
-    const T = tl(0.6, [['@b1'], [1.3], ['@b2'], [1.1], ['@b3'], [0.4], ['ch55m1', 0.6], ['zv55m1', 0.4], ['@back'], [1.1], ['@trip'], [2.6], ['@stop']]);
+    /* (R55 to R57: it begins on their talk, "Okay. So what do we do? Call the front desk?" / "Wait. Listen.", and the wall
+       answers; as it shakes she says what she sees, he tells her to stay back, and she steps back into the fall) */
+    const T = tl(0.4, [['ch55m7', 0.3], ['zv55m5', 1.0], ['@b1'], [1.3], ['@b2'], [1.1], ['@b3'], [0.4], ['ch55m1', 0.6], ['zv55m1', 0.3],
+                       ['ch55m5', 0.15], ['zv55m3', 0.1], ['@back'], [1.1], ['@trip'], [2.6], ['@stop']]);
     T.end = T.stop;
     return T;
   })();
@@ -111,6 +120,7 @@
   const QUICK55 = { close: 1.2, fall: 1.5 };
   function filmMirror(c, s, api) {
     const { tr, step, rawK, stage } = api, T = MR55, F = stage.films.films.mirror(T);
+    stage.films.MR = T;                                                 // (its clock, for the probe that photographs her fall: e5c5fall.mjs)
     const finePtr = typeof document !== 'undefined' && !!(document.body && document.body.classList.contains('finePtr'));   // (a film walked outside a page, by chaptertest, has no document)
     step(0, () => F.begin(api, s));
     tr(0, T.end, (k, t) => F.frame(t), rawK);
@@ -135,11 +145,12 @@
   /* THE SECOND: what followed the catch (caught: "Sorry. Sorry."; missed: "Ah! My wrist..."), the blows settling into a
      rhythm, the familiar feeling, her face; the question opens */
   function mirrorClockB(L) {
-    const list = (L.has('X') ? [['ch55m3', 0.6]] : [['ch55m2', 0.6]]).concat([['@rhythm'], [0.6], ['@close'], [0.4], ['zv55m2', 0.8], ['@face'], [0.4], ['ch55m4', 1.2], ['@stop']]);
+    const list = (L.has('X') ? [['ch55m3', 0.3], ['zv55m4', 0.6]] : [['ch55m2', 0.3], ['ch55m6', 0.6]]).concat([['@rhythm'], [0.6], ['@close'], [0.4], ['zv55m2', 0.8], ['@face'], [0.4], ['ch55m4', 1.2], ['@stop']]);
     const T = tl(0.3, list); T.end = T.stop + 0.3; return T;
   }
   function filmMirrorB(c, s, api) {
     const { tr, step, rawK, stage } = api, L = ledgerOf(api), T = mirrorClockB(L), F = stage.films.films.mirrorB(T, L.has('X'));
+    stage.films.MB = T;
     step(0, () => F.begin(api, s));
     tr(0, T.end, (k, t) => F.frame(t), rawK);
     for (const n of SAID.mirrorB) capAt(api, T[n], n);

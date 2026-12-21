@@ -141,23 +141,27 @@
      line is voiced (the queue books its window by it and every film's times are built from it, so a measured take moves
      what follows it: v5.15). The names are QUOTED on purpose: build.py gives a sound to a chapter's own pack only when the
      chapter names it in quotes (v21.1). */
-  const SECS = {      // 102 of 102 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
+  const SECS = {      // 128 of 128 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
     /* Master Zavier (the player) */
-    'zv55o1': 3.69, 'zv55o4': 1.05, 'zv55o5': 6.65, 'zv55t1': 1.85, 'zv55r1': 1.69, 'zv55r2': 5.15, 'zv55r3': 1.53,
-    'zv55k1': 2.17, 'zv55k2': 2.41, 'zv55k3': 2.17, 'zv55k4': 3.93, 'zv55h1': 1.93, 'zv55h2': 1.93, 'zv55m1': 4.69,
-    'zv55m2': 8.89, 'zv55l1': 12.49, 'zv55l2': 4.57, 'zv55l3': 2.33, 'zv55q1': 5.85, 'zv55q2': 7.53, 'zv55v1': 4.25,
-    'zv55v2': 3.45, 'zv55v3': 5.37, 'zv55v4': 2.73, 'zv55v5': 3.77, 'zv55v6': 3.05, 'zv55v7': 4.17, 'zv55v9': 4.09,
-    'zv55v10': 3.13, 'zv55v11': 8.57, 'zv55v12': 7.87, 'zv55a1': 1.85, 'zv55a9': 1.93, 'zv55a2': 2.65,
-    'zv55a3': 1.53, 'zv55a4': 3.45, 'zv55a5': 0.64, 'zv55a6': 0.65, 'zv55b1': 1.37, 'zv55b2': 1.05, 'zv55b3': 6.65,
-    'zv55c1': 2.81, 'zv55c2': 1.45, 'zv55c3': 7.53, 'zv55d1': 2.09, 'zv55d2': 0.89, 'zv55d3': 5.29, 'zv55A': 2.65,
-    'zv55B': 1.69, 'zv55C': 2.33, 'zv55D': 1.69, 'zv55e1': 4.09, 'zv55e2': 5.37,
+    'zv55o1': 3.69, 'zv55o7': 1.47, 'zv55o8': 2.33, 'zv55o4': 1.05, 'zv55o9': 1.03, 'zv55o5': 6.65, 'zv55t1': 1.85,
+    'zv55r1': 1.69, 'zv55r4': 4.33, 'zv55r2': 5.15, 'zv55r3': 1.53, 'zv55k1': 2.17, 'zv55k5': 2.49, 'zv55k2': 2.41,
+    'zv55k3': 2.17, 'zv55k4': 3.93, 'zv55h1': 1.93, 'zv55h2': 1.93, 'zv55m5': 1.53, 'zv55m1': 4.69, 'zv55m3': 1.45,
+    'zv55m4': 1.13, 'zv55m2': 8.89, 'zv55l1': 12.49, 'zv55l2': 4.57, 'zv55l3': 2.33, 'zv55q1': 5.85, 'zv55q2': 7.53,
+    'zv55v1': 4.25, 'zv55v2': 3.45, 'zv55v3': 5.37, 'zv55v4': 2.73, 'zv55v5': 3.77, 'zv55v6': 3.05, 'zv55v7': 4.17,
+    'zv55v9': 4.09, 'zv55v10': 3.13, 'zv55v11': 8.57, 'zv55v12': 7.87, 'zv55a1': 1.85, 'zv55a9': 1.93,
+    'zv55a2': 2.65, 'zv55a3': 1.53, 'zv55a7': 1.05, 'zv55a4': 3.45, 'zv55a8': 0.89, 'zv55a5': 0.64, 'zv55a6': 0.65,
+    'zv55b1': 1.37, 'zv55b2': 1.05, 'zv55b4': 2.73, 'zv55b3': 6.65, 'zv55c1': 2.81, 'zv55c2': 1.45, 'zv55c4': 1.85,
+    'zv55c3': 7.53, 'zv55d1': 2.09, 'zv55d2': 0.89, 'zv55d3': 5.29, 'zv55A': 2.65, 'zv55B': 1.69, 'zv55C': 2.33,
+    'zv55D': 1.69, 'zv55e1': 4.09, 'zv55e2': 5.37,
     /* Cheryl */
-    'ch55o6': 1.48, 'ch55t1': 3.21, 'ch55k1': 3.68, 'ch55k0': 2.24, 'ch55k2': 2.19, 'ch55k3': 1.49, 'ch55k4': 3.03,
-    'ch55h1': 2.75, 'ch55h2': 2.35, 'ch55h3': 2.2, 'ch55m1': 0.99, 'ch55m2': 2.2, 'ch55m3': 2.03, 'ch55m4': 3.55,
-    'ch55a1': 1.37, 'ch55a2': 1.43, 'ch55a9': 3.2, 'ch55a3': 4.33, 'ch55a4': 1.84, 'ch55a5': 2.63, 'ch55a6': 2.28,
-    'ch55a7': 2.38, 'ch55b1': 2.62, 'ch55b2': 2.46, 'ch55b3': 2.44, 'ch55b4': 5.29, 'ch55b5': 1.73, 'ch55b6': 6.25,
-    'ch55c1': 3.01, 'ch55c2': 2.55, 'ch55c3': 7.58, 'ch55c4': 3.37, 'ch55d1': 3.21, 'ch55d2': 2.29, 'ch55d9': 2.58,
-    'ch55d8': 1.56, 'ch55d3': 5.39, 'ch55d4': 2.9, 'ch55d5': 2.65, 'ch55d6': 4.43,
+    'ch55o7': 3.87, 'ch55o8': 1.55, 'ch55o9': 2.18, 'ch55o6': 1.48, 'ch55o10': 2.36, 'ch55t1': 3.21, 'ch55k1': 3.68,
+    'ch55k0': 2.24, 'ch55k2': 2.19, 'ch55k3': 1.49, 'ch55k4': 3.03, 'ch55k6': 2.54, 'ch55h1': 2.75, 'ch55h4': 3.53,
+    'ch55h2': 2.35, 'ch55h3': 2.2, 'ch55m7': 4.4, 'ch55m1': 0.99, 'ch55m5': 3.32, 'ch55m2': 2.2, 'ch55m6': 1.87,
+    'ch55m3': 2.03, 'ch55m4': 3.55, 'ch55a1': 1.37, 'ch55a2': 1.43, 'ch55a9': 3.2, 'ch55a3': 4.33, 'ch55a4': 1.84,
+    'ch55a10': 2.01, 'ch55a11': 2.6, 'ch55a5': 2.63, 'ch55a6': 2.28, 'ch55a7': 2.38, 'ch55b1': 2.62, 'ch55b2': 2.46,
+    'ch55b3': 2.44, 'ch55b4': 5.29, 'ch55b5': 1.73, 'ch55b7': 2.93, 'ch55b6': 6.25, 'ch55c1': 3.01, 'ch55c2': 2.55,
+    'ch55c3': 7.58, 'ch55c4': 3.37, 'ch55c5': 3.5, 'ch55d1': 3.21, 'ch55d2': 2.29, 'ch55d9': 2.58, 'ch55d8': 1.56,
+    'ch55d3': 5.39, 'ch55d4': 2.9, 'ch55d10': 2.43, 'ch55d5': 2.65, 'ch55d6': 4.43,
     /* the night clerk */
     'ck55o1': 3.9, 'ck55o2': 2.1, 'ck55a1': 3.76, 'ck55a2': 1.78, 'ck55a3': 3.2, 'ck55b1': 3.76, 'ck55b2': 1.78,
     'ck55d1': 1.53,
@@ -167,35 +171,52 @@
   /* every line's words: key: [who, where in the chapter, the words exactly as said] */
   const LINES = {
     'zv55o1': ['zv', 'open', "On one of my trips to Thailand, I travelled with a friend."],
+    'ch55o7': ['ch', 'open', "Almost midnight, still so many cars."],
+    'zv55o7': ['zv', 'open', "Always like this."],
+    'ch55o8': ['ch', 'open', "Is the hotel far?"],
+    'zv55o8': ['zv', 'open', "Just by the train line. Nearly there."],
     'dr55o1': ['dr', 'open', "Hotel, khrap."],
     'ck55o1': ['ck', 'open', "Two rooms. Nine-one-four and nine-one-six, khrap."],
     'ck55o2': ['ck', 'open', "Breakfast six to ten, khrap."],
+    'ch55o9': ['ch', 'open', "So quiet up here."],
     'ch55o6': ['ch', 'open', "Breakfast at seven?"],
     'zv55o4': ['zv', 'open', "Seven."],
+    'ch55o10': ['ch', 'open', "Okay. Night."],
+    'zv55o9': ['zv', 'open', "Night."],
     'zv55o5': ['zv', 'open', "The hotel gave us separate rooms beside each other. After checking in, we each went into our own."],
     'ch55t1': ['ch', 'text', "Checked in safely. See you at breakfast tomorrow."],
     'zv55t1': ['zv', 'text', "Noted. Breakfast at seven."],
     'zv55r1': ['zv', 'room', "Everything seemed normal."],
+    'zv55r4': ['zv', 'room', "At first I thought it was Cheryl, next door. Then it came again."],
     'zv55r2': ['zv', 'room', "It seemed to come from one side of my room. Near the mirror."],
     'zv55r3': ['zv', 'room', "Hello?"],
     'ch55k1': ['ch', 'knock', "Are you pranking me? Were you knocking on my door?"],
     'ch55k0': ['ch', 'knock', "It was right behind my bed!"],
     'zv55k1': ['zv', 'knock', "No. I haven't touched anything."],
+    'zv55k5': ['zv', 'knock', "I heard it too. On my side."],
     'ch55k2': ['ch', 'knock', "Then who's knocking?"],
     'zv55k2': ['zv', 'knockB', "Something's in that wall."],
     'ch55k3': ['ch', 'knockB', "Don't say that."],
     'zv55k3': ['zv', 'knockB', "Old building. Pipes, maybe."],
     'ch55k4': ['ch', 'knockB', "Pipes. Okay. Pipes."],
+    'ch55k6': ['ch', 'knockB', "Come and listen. Please."],
     'zv55k4': ['zv', 'knockB', "That made both of us uneasy, so I followed her into her room."],
     'ch55h1': ['ch', 'hers', "I thought it was you, honestly."],
+    'ch55h4': ['ch', 'hers', "I even knocked back. Like an idiot."],
     'ch55h2': ['ch', 'hers', "It's coming from this wall."],
     'zv55h1': ['zv', 'hers', "My room's on the other side of it."],
     'ch55h3': ['ch', 'hers', "So it is you."],
     'zv55h2': ['zv', 'hers', "I'm standing right here."],
+    'ch55m7': ['ch', 'mirror', "Okay. So what do we do? Call the front desk?"],
+    'zv55m5': ['zv', 'mirror', "Wait. Listen."],
     'ch55m1': ['ch', 'mirror', "Zavier."],
     'zv55m1': ['zv', 'mirror', "One side of the mirror was shaking. Neither of us was anywhere near it."],
+    'ch55m5': ['ch', 'mirror', "It's moving. Zavier, it's moving."],
+    'zv55m3': ['zv', 'mirror', "Stay back from it."],
     'ch55m2': ['ch', 'mirrorB', "Sorry. Sorry."],
+    'ch55m6': ['ch', 'mirrorB', "My legs just went."],
     'ch55m3': ['ch', 'mirrorB', "Ah! My wrist..."],
+    'zv55m4': ['zv', 'mirrorB', "Don't move it."],
     'zv55m2': ['zv', 'mirrorB', "Standing there, I felt that familiar sensation. By now I recognised it. I knew something was about to happen."],
     'ch55m4': ['ch', 'mirrorB', "Zavier? You okay? Your face is..."],
     'zv55l1': ['zv', 'link', "The connection came through strongly. I could see, I could hear, I knew exactly where I was. But I couldn't control my body, or the words coming out of my mouth."],
@@ -223,7 +244,11 @@
     'ch55a3': ['ch', 'endA', "I could hear you. Talking. Who were you talking to?"],
     'zv55a3': ['zv', 'endA', "I don't know."],
     'ch55a4': ['ch', 'endA', "You don't know."],
+    'ch55a10': ['ch', 'endA', "It didn't sound like you."],
+    'zv55a7': ['zv', 'endA', "I know."],
     'zv55a4': ['zv', 'endA', "We need to change rooms. Both of them."],
+    'ch55a11': ['ch', 'endA', "Now? It's one in the morning."],
+    'zv55a8': ['zv', 'endA', "Now."],
     'ck55a1': ['ck', 'endA', "Twelfth floor, khrap. Twelve-oh-three, twelve-oh-five."],
     'ck55a2': ['ck', 'endA', "Ice for the wrist, khrap?"],
     'ck55a3': ['ck', 'endA', "ห้องเก้าหนึ่งสี่... อีกแล้วเหรอ"],
@@ -239,6 +264,8 @@
     'zv55b1': ['zv', 'endB', "I don't know."],
     'ch55b5': ['ch', 'endB', "Does that happen a lot?"],
     'zv55b2': ['zv', 'endB', "Not like that."],
+    'ch55b7': ['ch', 'endB', "Your eyes were open the whole time."],
+    'zv55b4': ['zv', 'endB', "I could hear you. I just couldn't answer."],
     'ck55b1': ['ck', 'endB', "Twelfth floor, khrap. Twelve-oh-three, twelve-oh-five."],
     'ck55b2': ['ck', 'endB', "Ice for the wrist, khrap?"],
     'zv55b3': ['zv', 'endB', "We tried to leave together. It came through me at the door anyway, with her right behind me."],
@@ -249,6 +276,8 @@
     'ch55c3': ['ch', 'endC', "You said to shake you. Your eyes were... I'm sorry. Did I do it wrong? I'm sorry."],
     'zv55c2': ['zv', 'endC', "You did what I asked."],
     'ch55c4': ['ch', 'endC', "Can we stay down here? Just until it's light."],
+    'ch55c5': ['ch', 'endC', "It sounded like two people. Taking turns."],
+    'zv55c4': ['zv', 'endC', "It felt like that to me too."],
     'zv55c3': ['zv', 'endC', "I asked her to shake me, and she did. She broke something that needed to finish, and she thought it was her fault."],
     'ch55d1': ['ch', 'endD', "Pipes? The mirror was shaking."],
     'zv55d1': ['zv', 'endD', "Old building. Take my room. Here."],
@@ -258,6 +287,7 @@
     'ch55d3': ['ch', 'endD', "There was someone in the mirror. In your room. Standing behind me in the mirror."],
     'ch55d4': ['ch', 'endD', "It wasn't the pipes. You knew."],
     'zv55d2': ['zv', 'endD', "I'm sorry."],
+    'ch55d10': ['ch', 'endD', "You left me alone in there with it."],
     'ch55d5': ['ch', 'endD', "Can I have a room on a different floor?"],
     'ck55d1': ['ck', 'endD', "Fifteen, khrap."],
     'zv55d3': ['zv', 'endD', "I told her it was the pipes, so she'd sleep. She was alone on the other side of the wall with it."],
@@ -271,21 +301,21 @@
   };
   /* which lines each place says, in the script's order (a film's builder reads its lines from here) */
   const SAID = {
-    open: ['zv55o1', 'dr55o1', 'ck55o1', 'ck55o2', 'ch55o6', 'zv55o4', 'zv55o5'],
+    open: ['zv55o1', 'ch55o7', 'zv55o7', 'ch55o8', 'zv55o8', 'dr55o1', 'ck55o1', 'ck55o2', 'ch55o9', 'ch55o6', 'zv55o4', 'ch55o10', 'zv55o9', 'zv55o5'],
     text: ['ch55t1', 'zv55t1'],
-    room: ['zv55r1', 'zv55r2', 'zv55r3'],
-    knock: ['ch55k1', 'ch55k0', 'zv55k1', 'ch55k2'],
-    knockB: ['zv55k2', 'ch55k3', 'zv55k3', 'ch55k4', 'zv55k4'],
-    hers: ['ch55h1', 'ch55h2', 'zv55h1', 'ch55h3', 'zv55h2'],
-    mirror: ['ch55m1', 'zv55m1'],
-    mirrorB: ['ch55m2', 'ch55m3', 'zv55m2', 'ch55m4'],
+    room: ['zv55r1', 'zv55r4', 'zv55r2', 'zv55r3'],
+    knock: ['ch55k1', 'ch55k0', 'zv55k1', 'zv55k5', 'ch55k2'],
+    knockB: ['zv55k2', 'ch55k3', 'zv55k3', 'ch55k4', 'ch55k6', 'zv55k4'],
+    hers: ['ch55h1', 'ch55h4', 'ch55h2', 'zv55h1', 'ch55h3', 'zv55h2'],
+    mirror: ['ch55m7', 'zv55m5', 'ch55m1', 'zv55m1', 'ch55m5', 'zv55m3'],
+    mirrorB: ['ch55m2', 'ch55m6', 'ch55m3', 'zv55m4', 'zv55m2', 'ch55m4'],
     link: ['zv55l1', 'zv55l2', 'zv55l3'],
     thevada: ['zv55v1', 'zv55v2', 'zv55v3', 'zv55v4', 'zv55v5', 'zv55v6', 'zv55v7', 'zv55v9', 'zv55v10', 'zv55v11', 'zv55v12'],
     quiet: ['zv55q1', 'zv55q2'],
-    endA: ['ch55a1', 'ch55a2', 'zv55a1', 'ch55a9', 'zv55a9', 'zv55a2', 'ch55a3', 'zv55a3', 'ch55a4', 'zv55a4', 'ck55a1', 'ck55a2', 'ck55a3', 'ch55a5', 'ch55a6', 'zv55a5', 'ch55a7', 'zv55a6'],
-    endB: ['ch55b1', 'ch55b2', 'ch55b3', 'ch55b4', 'zv55b1', 'ch55b5', 'zv55b2', 'ck55b1', 'ck55b2', 'zv55b3', 'ch55b6'],
-    endC: ['ch55c1', 'zv55c1', 'ch55c2', 'ch55c3', 'zv55c2', 'ch55c4', 'zv55c3'],
-    endD: ['ch55d1', 'zv55d1', 'ch55d2', 'ch55d9', 'ch55d8', 'ch55d3', 'ch55d4', 'zv55d2', 'ch55d5', 'ck55d1', 'zv55d3', 'ch55d6'],
+    endA: ['ch55a1', 'ch55a2', 'zv55a1', 'ch55a9', 'zv55a9', 'zv55a2', 'ch55a3', 'zv55a3', 'ch55a4', 'ch55a10', 'zv55a7', 'zv55a4', 'ch55a11', 'zv55a8', 'ck55a1', 'ck55a2', 'ck55a3', 'ch55a5', 'ch55a6', 'zv55a5', 'ch55a7', 'zv55a6'],
+    endB: ['ch55b1', 'ch55b2', 'ch55b3', 'ch55b4', 'zv55b1', 'ch55b5', 'zv55b2', 'ch55b7', 'zv55b4', 'ck55b1', 'ck55b2', 'zv55b3', 'ch55b6'],
+    endC: ['ch55c1', 'zv55c1', 'ch55c2', 'ch55c3', 'zv55c2', 'ch55c4', 'ch55c5', 'zv55c4', 'zv55c3'],
+    endD: ['ch55d1', 'zv55d1', 'ch55d2', 'ch55d9', 'ch55d8', 'ch55d3', 'ch55d4', 'zv55d2', 'ch55d10', 'ch55d5', 'ck55d1', 'zv55d3', 'ch55d6'],
     card: ['zv55A', 'zv55B', 'zv55C', 'zv55D'],
     close: ['zv55e1', 'zv55e2']
   };
@@ -300,7 +330,7 @@
   };
   /* the lines whose takes have landed and been measured (their rows carry `secs`): a line not in it has no take yet,
      and the play shows its words at once rather than wait for a sound that will not come (c_play.js sayLine) */
-  const VOICED = new Set(['zv55o1', 'dr55o1', 'ck55o1', 'ck55o2', 'ch55o6', 'zv55o4', 'zv55o5', 'ch55t1', 'zv55t1', 'zv55r1', 'zv55r2', 'zv55r3', 'ch55k1', 'ch55k0', 'zv55k1', 'ch55k2', 'zv55k2', 'ch55k3', 'zv55k3', 'ch55k4', 'zv55k4', 'ch55h1', 'ch55h2', 'zv55h1', 'ch55h3', 'zv55h2', 'ch55m1', 'zv55m1', 'ch55m2', 'ch55m3', 'zv55m2', 'ch55m4', 'zv55l1', 'zv55l2', 'zv55l3', 'zv55q1', 'zv55q2', 'zv55v1', 'zv55v2', 'zv55v3', 'zv55v4', 'zv55v5', 'zv55v6', 'zv55v7', 'zv55v9', 'zv55v10', 'zv55v11', 'zv55v12', 'ch55a1', 'ch55a2', 'zv55a1', 'ch55a9', 'zv55a9', 'zv55a2', 'ch55a3', 'zv55a3', 'ch55a4', 'zv55a4', 'ck55a1', 'ck55a2', 'ck55a3', 'ch55a5', 'ch55a6', 'zv55a5', 'ch55a7', 'zv55a6', 'ch55b1', 'ch55b2', 'ch55b3', 'ch55b4', 'zv55b1', 'ch55b5', 'zv55b2', 'ck55b1', 'ck55b2', 'zv55b3', 'ch55b6', 'ch55c1', 'zv55c1', 'ch55c2', 'ch55c3', 'zv55c2', 'ch55c4', 'zv55c3', 'ch55d1', 'zv55d1', 'ch55d2', 'ch55d9', 'ch55d8', 'ch55d3', 'ch55d4', 'zv55d2', 'ch55d5', 'ck55d1', 'zv55d3', 'ch55d6', 'zv55A', 'zv55B', 'zv55C', 'zv55D', 'zv55e1', 'zv55e2']);
+  const VOICED = new Set(['zv55o1', 'ch55o7', 'zv55o7', 'ch55o8', 'zv55o8', 'dr55o1', 'ck55o1', 'ck55o2', 'ch55o9', 'ch55o6', 'zv55o4', 'ch55o10', 'zv55o9', 'zv55o5', 'ch55t1', 'zv55t1', 'zv55r1', 'zv55r4', 'zv55r2', 'zv55r3', 'ch55k1', 'ch55k0', 'zv55k1', 'zv55k5', 'ch55k2', 'zv55k2', 'ch55k3', 'zv55k3', 'ch55k4', 'ch55k6', 'zv55k4', 'ch55h1', 'ch55h4', 'ch55h2', 'zv55h1', 'ch55h3', 'zv55h2', 'ch55m7', 'zv55m5', 'ch55m1', 'zv55m1', 'ch55m5', 'zv55m3', 'ch55m2', 'ch55m6', 'ch55m3', 'zv55m4', 'zv55m2', 'ch55m4', 'zv55l1', 'zv55l2', 'zv55l3', 'zv55q1', 'zv55q2', 'zv55v1', 'zv55v2', 'zv55v3', 'zv55v4', 'zv55v5', 'zv55v6', 'zv55v7', 'zv55v9', 'zv55v10', 'zv55v11', 'zv55v12', 'ch55a1', 'ch55a2', 'zv55a1', 'ch55a9', 'zv55a9', 'zv55a2', 'ch55a3', 'zv55a3', 'ch55a4', 'ch55a10', 'zv55a7', 'zv55a4', 'ch55a11', 'zv55a8', 'ck55a1', 'ck55a2', 'ck55a3', 'ch55a5', 'ch55a6', 'zv55a5', 'ch55a7', 'zv55a6', 'ch55b1', 'ch55b2', 'ch55b3', 'ch55b4', 'zv55b1', 'ch55b5', 'zv55b2', 'ch55b7', 'zv55b4', 'ck55b1', 'ck55b2', 'zv55b3', 'ch55b6', 'ch55c1', 'zv55c1', 'ch55c2', 'ch55c3', 'zv55c2', 'ch55c4', 'ch55c5', 'zv55c4', 'zv55c3', 'ch55d1', 'zv55d1', 'ch55d2', 'ch55d9', 'ch55d8', 'ch55d3', 'ch55d4', 'zv55d2', 'ch55d10', 'ch55d5', 'ck55d1', 'zv55d3', 'ch55d6', 'zv55A', 'zv55B', 'zv55C', 'zv55D', 'zv55e1', 'zv55e2']);
   /* who speaks, as a caption names them (a line whose take has not landed is shown, not lost) */
   const WHO = { zv: "Master Zavier", ch: "Cheryl", ck: "the night clerk", dr: "the taxi driver" };
   /* LINES END */
@@ -8571,6 +8601,8 @@
         room.blowAt = dayClock.t; room.shakeAt = dayClock.t + hit;
         after(Math.max(0, hit - 0.1), () => { if (phase === 'room') sfx55('u55rattle', 0.8, pan); });   // (its own hit 0.1 s in)
         if (room.blows === 1) objectiveFor();
+        /* (R55 to R57: after the second blow, his thought: he took it for her, next door, until it came again) */
+        if (room.blows === 2) after(1.6, () => { if (phase === 'room' && room.banging && !play.busy) say('zv55r4'); });
         room.next = dayClock.t + BANG.gap[0] + (BANG.gap[1] - BANG.gap[0]) * ((room.blows * 0.37) % 1);
       }
     }
@@ -8646,7 +8678,7 @@
        turned round, her things in it; "Look around her room." (three marks), her lines and his as he looks; then THE
        MIRROR's film, not skippable the first time (kit.film noSkip), and the question */
     const hers = { looking: false, said: 0 };
-    const HER_LINES = [['ch55h1'], ['ch55h2', 'zv55h1'], ['ch55h3', 'zv55h2']];
+    const HER_LINES = [['ch55h1', 'ch55h4'], ['ch55h2', 'zv55h1'], ['ch55h3', 'zv55h2']];
     function hersBegin(found) {
       lookAt0('LAMPS');
       hers.looking = true; hers.said = ['s', 't', 'w'].filter(c => found.includes(c)).length;
@@ -9748,6 +9780,8 @@
          her face out at its right edge: in her seated take her face is ahead of her head bone, and her seat stands 0.1 m
          forward (SEAT55.cabF). Aimed at her face: a phone shows 0.17 m either side at this distance) */
       const EYEC = CW(CAB.eye), AHEAD = CW([-0.1, 1.08, -2.9]), AT_HER = CW([-0.37, 1.24, 0.46]);
+      /* (R55 to R57) past her, out of her window: the street beside the cab (the way her lamps' light comes from) */
+      const AT_WIN = CW([CAB.her[0] - 1.6, 1.15, CAB.her[2] - 0.5]);
       const _phd = new THREE.Vector3();
       /* the taxi off the road and into the porch: a curve from the lane to its rest, at the cab's speed slowing to a stop */
       const TR = WORLD.TAXI_REST, P0 = [CX1, CAB.z], P1 = [LOB.x - 12, CAB.z], P2 = [LOB.x - 7.5, TR.z], P3 = [TR.x, TR.z], TD = 5.0;
@@ -9768,10 +9802,19 @@
          OF THE LIFT behind her at a walker's pace, its bob laid by walkBob, she ahead in her own walk (walkP); then, between
          their two doors, his walk back up to his own while she asks about breakfast at hers, behind him */
       const walksO = [], WO = (pts, t0, t1) => { const f = eyeWalk(pts, t0, t1); walksO.push(f.walk); return f; };
-      const HALLW = [[FL9.x, FL9.z + 2.4], [FL9.x, FL9.z - 2.2]], h0 = T.hall + 0.3, h1 = h0 + walkSecs(HALLW, 1.35);
+      /* (R54 and R57, 21 Dec 2026: "a seamless connected movie") THE CORRIDOR: out of the lift behind her, still walking as the
+         picture cuts on the same way down the corridor (the corridor is 27 m long: the cut is the walk's ellipsis, matched on
+         movement and on the way he looks) to her at her own door; their goodnights there, his eyes on her; then he turns and walks
+         back up to his own door over his thought, his card, and one take through his door into his room as it opens */
+      const HALLW = [[FL9.x, FL9.z + 2.4], [FL9.x, FL9.z - 4.6]], h0 = T.hall + 0.3, h1 = h0 + walkSecs(HALLW, 1.35);
       const HERW = [[FL9.x - 0.35, FL9.z + 1.0], [FL9.x - 0.35, FL9.z - 3.8]], hw0 = T.hall + 0.2, hw1 = hw0 + walkSecs(HERW, 1.3);
-      const DOORW = [[FP.doors.eye[0], FP.doors.eye[2]], [FL9.x + 0.2, dz + 0.4]], d0 = T.doors + 0.2, d1 = d0 + walkSecs(DOORW, 1.15);
+      const DSTART = [FL9.x - 0.3, dz6 + 1.45];
+      const DOORW = [DSTART, [FL9.x - 0.1, ZSHARE + 0.4], [FL9.x + 0.2, dz + 0.4]], d0 = T.zv55o9 + 1.0, d1 = d0 + walkSecs(DOORW, 1.25);
+      const INW = [[FL9.x + 0.2, dz + 0.4], [FL9.x + 0.75, dz + 0.05], [WORLD_AT.spawn.x, WORLD_AT.spawn.z]], i0 = T.mine + 0.55, i1 = i0 + walkSecs(INW, 1.1);
       const fH = WO(HALLW, h0, h1), aH = aheadWalk(HALLW, h0, h1, 3, 1.35), fD = WO(DOORW, d0, d1), aD = aheadWalk(DOORW, d0, d1, 2, 1.35);
+      const fI = WO(INW, i0, i1), aI = aheadWalk(INW, i0, i1, 2.5, 1.35);
+      /* her head at her door (where she stands for the goodnights) and the moment she has gone in: his back to her by then */
+      const HERD = () => f1Head(cast.cheryl, [FL9.x + 0.45, 1.5, dz6 + 0.35], 1.5), herIn = d0 + 1.6;
       /* (his lock's reader on his door's corridor face, as the world drew it; a point a little below its glass, where the
          card is held) */
       const RD = WORLD.doorReader(9, 914), LOCKAT = RD ? [RD.x, RD.y - 0.04, RD.z] : [FL9.x + COR.x1, 1.1, dz + 0.35];
@@ -9793,7 +9836,14 @@
         keyAt(T_IN, 'cab', EYEC, AHEAD, { cut: true, fp: 62, fd: 54, focus: false }),
         keyAt(T_IN + 0.55, 'cab', EYEC, AHEAD, { fp: 62, fd: 54, focus: false }),
         keyAt(T_IN + 1.95, 'cab', EYEC, AT_HER, { fp: 58, fd: 48 }),
-        keyAt(T.porch - 0.01, 'cab', EYEC, AT_HER, { fp: 55, fd: 45 }),
+        /* (R55 to R57: the talk in the cab: "Almost midnight, still so many cars." his eyes drift past her to her window, the
+           street's traffic sliding by; back to her for "Always like this." and "Is the hotel far?"; ahead through the
+           windscreen for "Just by the train line. Nearly there.", the railway coming up over the road) */
+        keyAt(T.ch55o7 + 0.7, 'cab', EYEC, AT_WIN, { fp: 60, fd: 50 }),
+        keyAt(T.zv55o7 + 0.3, 'cab', EYEC, AT_HER, { fp: 57, fd: 47 }),
+        keyAt(T.ch55o8 + 0.6, 'cab', EYEC, AT_HER, { fp: 55, fd: 45 }),
+        keyAt(T.zv55o8 + 0.5, 'cab', EYEC, AHEAD, { fp: 62, fd: 54 }),
+        keyAt(T.porch - 0.01, 'cab', EYEC, AHEAD, { fp: 60, fd: 52 }),
         keyAt(T.porch, 'porch', PE, AT_TAXI, { cut: true, fp: 66, fd: 58 }),
         keyAt(T.porch + 3.4, 'porch', [PE[0] - 0.4, PE[1], PE[2] - 0.2], PA, { fp: 64, fd: 56 }),
         keyAt(T.desk - 0.01, 'porch', [PE[0] - 0.7, PE[1], PE[2] - 0.4], PA, { fp: 62, fd: 54 }),
@@ -9803,16 +9853,23 @@
         keyAt(T.hall - 0.01, 'liftUp', FP.liftUp.eye, FP.liftUp.at, { fp: 70, fd: 60 }),
         keyAt(T.hall, 'hall', fH, aH, { cut: true, fp: 66, fd: 56 }),
         keyAt(T.doors - 0.01, 'hall', fH, aH, { fp: 64, fd: 54 }),
-        keyAt(T.doors, 'doors', fD, aD, { cut: true, fp: 62, fd: 52 }),
+        keyAt(T.doors, 'doors', [DSTART[0], EYE, DSTART[1]], HERD, { cut: true, fp: 62, fd: 52 }),
+        keyAt(T.zv55o9 + 0.5, 'doors', [DSTART[0], EYE, DSTART[1]], HERD, { fp: 57, fd: 47 }),
+        keyAt(d0 + 0.7, 'back', fD, aD, { fp: 62, fd: 52 }),
         /* (filmpace LENS=1: his walk to his door ends 0.09 s before the cut into his room, and his look went from ahead of the
            walk to his door in that time, 263 degrees a second. Turned to the door over the walk's last 1.4 s, both sides of
            the cut then looked at his door from a step apart: a jump. So his look goes down to HIS LOCK as he reaches it,
            there before his card is read (T.mine - 0.5), its lamp turning green, a little closer as the lock opens; the cut is
            then from the lock to his door swinging open on the room, a change of what is looked at) */
-        keyAt(T.mine - 1.8, 'doors', fD, aD, { fp: 62, fd: 52 }),
+        /* (his eyes come round to his own door as he reaches it, and rest there under the end of his thought) */
+        keyAt(d1 - 0.3, 'back', fD, aD, { fp: 62, fd: 52 }),
+        keyAt(d1 + 0.6, 'door', fD, [FL9.x + COR.x1, 1.4, dz], { fp: 60, fd: 50 }),
+        keyAt(Math.max(d1 + 0.8, T.mine - 1.0), 'door', fD, [FL9.x + COR.x1, 1.35, dz], { fp: 58, fd: 48 }),
         keyAt(T.mine - 0.62, 'doors', fD, LOCKAT, { fp: 58, fd: 48 }),
-        keyAt(T.mine - 0.01, 'doors', fD, LOCKAT, { fp: 55, fd: 45 }),
-        keyAt(T.mine, 'mine', [FL9.x + 0.3, EYE, dz], [FL9.x + 4.0, 1.3, dz], { cut: true, fp: 66, fd: 56 }),
+        keyAt(T.mine - 0.01, 'doors', fD, LOCKAT, { fp: 56, fd: 46 }),
+        /* (one take in: his eyes up from the lock to the door as it swings in, and through it into his room) */
+        keyAt(i0, 'in', fI, [FL9.x + 4.0, 1.35, dz], { fp: 62, fd: 54 }),
+        keyAt(i1, 'in', fI, aI, { fp: 66, fd: 60 }),
         keyAt(T.end, 'mine', [WORLD_AT.spawn.x, EYE, WORLD_AT.spawn.z], [R9.X(RIN.D), 1.2, WORLD_AT.spawn.z], { fp: 72, fd: 72 })
       ];
       return stubFilm('open', keys, [[0, 'TAXI'], [T.porch, 'STREET'], [T.desk, 'LOBBY'], [T.lift, 'HALL'], [T.mine, 'ROOM']], (t) => {
@@ -9857,7 +9914,7 @@
         else if (t < T.lift) herAt(HER_DESK.x, HER_DESK.z, -Math.PI / 2, t);
         else if (t < T.hall) hideF(cast.cheryl);
         else if (t < T.doors) walkP(cast.cheryl, HERW, hw0, hw1, t, Math.PI, Math.PI);
-        else if (t < T.mine - 0.6) herAt(FL9.x + 0.45, dz6 + 0.35, 0, t);
+        else if (t < herIn) herAt(FL9.x + 0.45, dz6 + 0.35, 0, t);
         else hideF(cast.cheryl);
         WORLD.liftNum(t < T.lift + 0.8 ? '5' : t < T.lift + 1.6 ? '7' : '9', t < T.lift + 2.4 ? 1 : 0);
         WORLD.liftDoors(9, t < T.hall ? 0 : 1);
@@ -9865,7 +9922,7 @@
         /* (each lock's lamp green as its card is read, her card at her door and his at his (z_tail.js's cues), then idle) */
         WORLD.doorLed(9, 916, t >= T.doors + 0.72 && t < T.doors + 3.2);
         WORLD.doorLed(9, 914, t >= T.mine - 0.38 && t < T.mine + 2.5);
-      }, (t) => { walkBob(t, walksO); herEyes(t, [['ch55o6', T.ch55o6]]); }, () => { WORLD.cabAt(null); WORLD.taxiAt(null); WORLD.skyTrain(null); if (WORLD.streetTraffic) WORLD.streetTraffic(null); phoneLight(cast.cheryl, 0); hideF(cast.driver); });
+      }, (t) => { walkBob(t, walksO); herEyes(t, [['ch55o6', T.ch55o6], ['ch55o10', T.ch55o10]]); }, () => { WORLD.cabAt(null); WORLD.taxiAt(null); WORLD.skyTrain(null); if (WORLD.streetTraffic) WORLD.streetTraffic(null); phoneLight(cast.cheryl, 0); hideF(cast.driver); });
     }
 
     /* ================================================================ F1 · THE KNOCK (the plan's 8; its clock KN55): his door
@@ -9874,24 +9931,45 @@
        inside her door */
     /* (the knock is TWO films, its choice made in play between them, she waiting at his door: the night's second CHOOSE,
        the plan's 9.3. The first ends on play's own view from the door station, STATION.door; the second begins on it) */
+    /* (R54 and R57, 21 Dec 2026: "not with so many jerky cuts, static camera looking at faces, loss of context by jumping around
+       frames and scenes instead of a seamless connected movie") ONE TAKE FROM WHERE THE KNOCK FOUND HIM: his eyes begin on
+       play's own picture; he turns to his door and goes to it at a walker's pace (round the bed's foot where it stands
+       between); the door swings open on her in the corridor and his eyes rise through the opening to her face; he steps
+       into the doorway as she talks; no cut. knockWay is read once as the film is made: knockLead (z_tail.js knockClock) is
+       how long all that takes before her first line */
+    function knockWay() {
+      const dz = FL9.z + doorZ(B914), H = homeAt('home'), IN = [WORLD_AT.spawn.x + 0.5, dz];
+      const way = wayTo([H.eye[0], H.eye[2]], IN, [[R9.X(4.85), R9.Z(2.6)], [R9.X(2.3), R9.Z(2.6)]]) || [[H.eye[0], H.eye[2]], IN];
+      const L = lenPts(way), walk = L > 0.3 ? walkSecs(way, 1.3) : 0;
+      return { H, IN, way, walk, open: 0.25 + Math.max(0.3, walk - 0.3) };
+    }
+    const knockLead = () => knockWay().open + 1.25;
     function picKnock(T) {
-      const dz = FL9.z + doorZ(B914), D = STATION.door;
-      const keys = [
-        /* (M7, the pace measure: 0.8 m in his first 0.6 s, gliding: he is at his door as it opens, leaning to it) */
-        keyAt(0, 'door', [WORLD_AT.spawn.x + 0.55, EYE, dz], [FL9.x, 1.45, dz], { cut: true, fp: 60, fd: 50 }),
-        keyAt(T.her - 0.01, 'door', [WORLD_AT.spawn.x + 0.45, EYE, dz], [FL9.x - 0.2, 1.45, dz], { fp: 56, fd: 46 }),
-        keyAt(T.her, 'her', [D.at.x, EYE, dz], [FL9.x - 0.3, 1.5, dz - 0.2], { cut: true, fp: 52, fd: 42 }),
-        keyAt(T.hold - 0.01, 'her', [D.at.x - 0.1, EYE, dz], [FL9.x - 0.3, 1.5, dz - 0.3], { fp: 52, fd: 42 }),
-        /* (onto play's own look from the door station: yaw a quarter turn, the pitch a little down) */
-        keyAt(T.end, 'her', [D.at.x, EYE, D.at.z], [D.at.x - 4, EYE - 0.2, D.at.z], { fp: 72, fd: 72 })
-      ];
+      const dz = FL9.z + doorZ(B914), D = STATION.door, W = knockWay();
+      const walks = [], w0 = 0.25, w1 = w0 + W.walk;
+      const fW = W.walk > 0 ? (() => { const f = eyeWalk(W.way, w0, w1); walks.push(f.walk); return f; })() : null;
+      /* the door's face from inside, at a handle's height; her real head in the corridor */
+      const DOORF = [FL9.x + RIN.x0 + 0.05, 1.35, dz], herLive = () => headLive(cast.cheryl, [D.cheryl.x, 1.5, D.cheryl.z]);
+      const keys = [];
+      const k = (t, name, eye, at, fp, fd) => { const last = keys.length ? keys[keys.length - 1].t : -1;
+        keys.push(keyAt(Math.max(t, last + 0.15), name, eye, at, { fp, fd, flow: true })); };
+      k(0, 'home', W.H.eye, W.H.at, 72, 72);
+      if (fW) { k(w0 + 0.4, 'go', fW, DOORF, 66, 58); k(w1, 'go', fW, DOORF, 62, 52); }
+      else k(0.5, 'door', [W.IN[0], EYE, W.IN[1]], DOORF, 62, 52);
+      /* the door opens on her: his eyes up through the opening to her face, and into the doorway */
+      k(W.open + 0.9, 'open', [W.IN[0] - 0.15, EYE, W.IN[1]], herLive, 56, 46);
+      k(T.her, 'her', [D.at.x + 0.1, EYE, dz], herLive, 52, 42);
+      k(T.hold - 0.01, 'her', [D.at.x - 0.1, EYE, dz], herLive, 52, 42);
+      /* (onto play's own look from the door station: yaw a quarter turn, the pitch a little down) */
+      k(T.end, 'her', [D.at.x, EYE, D.at.z], [D.at.x - 4, EYE - 0.2, D.at.z], 72, 72);
       return stubFilm('knock', keys, [[0, 'LAMPS'], [T.her, 'HALL']], (t) => {
+        FT55 = t;
         /* (M8) his room's air, the corridor coming in as his door opens, his room's music under the knock's own (z_tail.js) */
-        bedsFilm({ ac: 0.3, cor: 0.45 * smo(c01(t / 1.1)), room: 0.55, herb: 0.4 * smo(c01((t - T.her) / 0.8)) });   // (R33's E3: her breath, frightened, at his door)
-        WORLD.doorOpen(9, 914, t < T.her ? smo(c01(t / 1.1)) : 1);
+        bedsFilm({ ac: 0.3, cor: 0.45 * smo(c01((t - W.open) / 1.1)), room: 0.55, herb: 0.4 * smo(c01((t - W.open - 0.6) / 0.8)) });   // (R33's E3: her breath, frightened, at his door)
+        WORLD.doorOpen(9, 914, smo(c01((t - W.open) / 1.1)));
         WORLD.doorOpen(9, 916, 1);
         herAt(D.cheryl.x, D.cheryl.z, D.cheryl.ry, t);
-      }, (t) => herEyes(t, [['ch55k0', T.ch55k0], ['ch55k1', T.ch55k1], ['ch55k2', T.ch55k2]]));
+      }, (t) => { walkBob(t, walks); herEyes(t, [['ch55k0', T.ch55k0], ['ch55k1', T.ch55k1], ['ch55k2', T.ch55k2]]); });
     }
     function picKnockB(T) {
       const dz = FL9.z + doorZ(B914), dz6 = FL9.z + doorZ(B916), D = STATION.door, HS = STATION.hers;
@@ -9904,8 +9982,10 @@
       const k0 = T.follow, k1 = k0 + walkSecs(HERK, 1.3);
       const EYEK = [[D.at.x - 0.1, dz], [FL9.x + 0.35, dz - 1.0], [FL9.x + 0.3, dz6 + 1.0], [FL9.x + 0.55, dz6 + 0.1], [HS.at.x, HS.at.z]];
       const e0 = T.follow + 0.5, e1 = Math.min(T.end - 0.15, e0 + walkSecs(EYEK, 1.3)), fK = WK2(EYEK, e0, e1), aK = aheadWalk(EYEK, e0, e1, 2.5, 1.35);
+      /* (R54 and R57: from play's own picture at the door, wherever his eyes were left while he answered) */
+      const H = homeAt('home');
       const keys = [
-        keyAt(0, 'her', [D.at.x, EYE, D.at.z], [D.at.x - 4, EYE - 0.2, D.at.z], { fp: 72, fd: 72 }),
+        keyAt(0, 'her', H.eye, H.at, { fp: 72, fd: 72 }),
         keyAt(T.turn - 0.01, 'her', [D.at.x - 0.1, EYE, dz], [FL9.x - 0.3, 1.5, dz - 0.3], { fp: 56, fd: 46 }),
         keyAt(T.turn + 0.9, 'turn', [D.at.x - 0.1, EYE, dz], [FL9.x + 0.4, 1.3, dz6], { fp: 62, fd: 52 }),
         keyAt(e0, 'follow', fK, aK, { fp: 64, fd: 54 }),
@@ -9921,7 +10001,7 @@
         /* (she turns to the blow at the turn, toward her door down the corridor, before she walks) */
         if (t < T.follow) herAt(D.cheryl.x, D.cheryl.z, D.cheryl.ry + angTo(D.cheryl.ry, Math.PI) * smo(c01((t - T.turn) / 0.6)), t);
         else walkP(cast.cheryl, HERK, k0, k1, t, HS.cheryl.ry, Math.PI);
-      }, (t) => { walkBob(t, walksK); herEyes(t, [['ch55k3', T.ch55k3], ['ch55k4', T.ch55k4]]); });
+      }, (t) => { walkBob(t, walksK); herEyes(t, [['ch55k3', T.ch55k3], ['ch55k4', T.ch55k4], ['ch55k6', T.ch55k6]]); });
     }
 
     /* ================================================================ THE GLIMPSES (the plan's 9.1 and 9.3: Until Dawn's totems
@@ -9989,9 +10069,52 @@
        (no hands drawn: R17); missed: down on the carpet beside him, her wrist hurt, and up again */
     const HER_ASK = STATION.ask.cheryl, HER_BACK = { x: HER_ASK.x, z: HER_ASK.z };
     const HER_GLASS = { x: R6.X(5.6), z: R6.Z(1.05) }, ASKEYE = () => [WORLD_AT.ask.x, EYE, WORLD_AT.ask.z];
+    /* (R52 and R57, build 138's pictures: backing to HER_BACK she came within half a metre of his eyes, the picture the top of
+       her head; and falling from there she went down behind him. WHERE HER HEEL CATCHES is 0.8 m to his right, a step back
+       from the glass toward the window: she backs past him at arm's length, falls across his sight toward the bed's foot (0.6 m
+       clear of where he stands, the bed's foot and the armchair), and he can reach her arm from where he is. Where she stands
+       for the question after (HER_BACK) she is put while his eyes are on the glass, never in a shot) */
+    const HER_TRIP = { x: R6.X(5.78), z: R6.Z(1.74) };
+    /* (R52 and R57) as she backs toward him he takes half a step back and aside, out of her way (a quarter of a metre toward
+       the bed's side): she passes a metre from his eyes, never half a metre; held, his eyes go a third of the way to her as he
+       catches her arm (FT55, the film's clock; the answer's moment FALL55.at), and stay there */
+    const ASK2 = () => [WORLD_AT.ask.x - 0.25, EYE, WORLD_AT.ask.z - 0.15];
+    const lungeEye = () => { const A = ASK2(), a = FALL55.res === true && FALL55.at !== null ? smo(c01((FT55 - FALL55.at) / 0.35)) : 0;
+      return [A[0] + (HER_TRIP.x - A[0]) * 0.3 * a, EYE - 0.05 * a, A[2] + (HER_TRIP.z - A[2]) * 0.3 * a]; };
     const toward = (a, b) => Math.atan2(b.x - a.x, b.z - a.z);
     /* where she is as she trips: the ring's mark is at her head */
-    const tripAt = () => ({ x: HER_BACK.x, y: 1.45, z: HER_BACK.z });
+    const tripAt = () => ({ x: HER_TRIP.x, y: 1.45, z: HER_TRIP.z });
+    /* (R54 and R57) A WAY FOR HIS EYES ACROSS A ROOM IN ONE TAKE: straight where nothing solid stands between, else round the
+       bed's foot; never through a solid (d_play.js BX55: every solid's column as the engine collides with it) */
+    const _segV = new THREE.Vector3();
+    function segClear(a, b) {
+      if (typeof BX55 === 'undefined' || !BX55) return true;
+      const L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(2, Math.ceil(L / 0.08));
+      for (let i = 1; i < n; i++) { const u = i / n; _segV.set(a[0] + (b[0] - a[0]) * u, 1.0, a[1] + (b[1] - a[1]) * u);
+        for (const bb of BX55.values()) if (!bb.isEmpty() && bb.containsPoint(_segV)) return false; }
+      return true;
+    }
+    function wayTo(from, to, vias) {
+      if (Math.hypot(to[0] - from[0], to[1] - from[1]) < 0.3 || segClear(from, to)) return [from, to];
+      for (const v of vias) if (segClear(from, v) && segClear(v, to)) return [from, v, to];
+      for (const v of vias) for (const w of vias) if (v !== w && segClear(from, v) && segClear(v, w) && segClear(w, to)) return [from, v, w, to];
+      return null;
+    }
+    /* (R54 and R57) WHERE PLAY LEAVES HIS EYES, as a film's first key: a film from play begins on exactly the picture play was
+       drawing (its place, its look, its lens), never a cut to a place of the film's own */
+    function homeAt(name = 'home') {
+      const ry = yaw.rotation.y, p = pitch.rotation.x, e = [yaw.position.x, yaw.position.y, yaw.position.z];
+      return { eye: e, at: [e[0] - Math.sin(ry) * Math.cos(p) * 4, e[1] + Math.sin(p) * 4, e[2] - Math.cos(ry) * Math.cos(p) * 4], name };
+    }
+    /* (R54 and R57: "the camera should track her ... a seamless connected movie") A FLINCH AT A BLOW, laid on the shot after it
+       is solved (a film's `post`): his head jerks a little back and away from the wall as it is struck and comes back over
+       half a second, a damped kick, nothing the shot itself owns */
+    function flinch(t, times, k = 1) {
+      let e = 0; for (const tb of times) { const d = t - tb; if (d >= 0 && d < 0.8) e += Math.exp(-d * 7) * Math.sin(d * 24); }
+      if (!e) return;
+      pitch.rotation.x += 0.012 * k * e; yaw.rotation.y -= 0.007 * k * e; camera.rotation.z += 0.004 * k * e;
+      camera.updateMatrixWorld(true);
+    }
     /* (R52) THE FALL'S STATE: `res` the ring's answer (null while open; true held, false not), `at` the film's time of the first
        frame after it (the fall's own time there is `at` - the trip), `off` where her hips lie at the fall's end, from where
        mirrorB's floor takes go on (measured on her own posed bones, once) */
@@ -10017,12 +10140,12 @@
     function fallAt(u, ry, t) {
       const P = cast.cheryl; if (!P) return;
       if (FALL55.res !== null && FALL55.at === null) FALL55.at = t;
-      seatLiftOff(P); P.hidden = false; put(P, HER_BACK.x, HER_BACK.z, ry); if (P.ready) P.group.visible = true;
-      if (!P.acts || !P.acts.Fall_Down) { standF(P, HER_BACK.x, HER_BACK.z, ry, u, TAKES.cheryl.back); return; }
+      seatLiftOff(P); P.hidden = false; put(P, HER_TRIP.x, HER_TRIP.z, ry); if (P.ready) P.group.visible = true;
+      if (!P.acts || !P.acts.Fall_Down) { standF(P, HER_TRIP.x, HER_TRIP.z, ry, u, TAKES.cheryl.back); return; }
       if (FALL55.res === true && FALL55.at !== null) {
         const ua = Math.max(0, FALL55.at - (t - u)), k = smo(c01((t - FALL55.at) / 0.8)), kb = smo(c01((t - FALL55.at - 0.45) / 0.5));
-        /* (and turned from the glass to him as she comes up: mirrorB's first frame has her facing him, HER_ASK.ry) */
-        P.group.rotation.y = ry + angDiff(ry, HER_ASK.ry) * k;
+        /* (and turned from the glass to him as she comes up: mirrorB's first frame has her facing him from where she tripped) */
+        P.group.rotation.y = ry + angDiff(ry, toward(HER_TRIP, { x: WORLD_AT.ask.x, z: WORLD_AT.ask.z })) * k;
         pose(P, 'Fall_Down', ua * (1 - k), false, TAKES.cheryl.rest, kb, t - FALL55.at);
       } else {
         pose(P, 'Fall_Down', u, false);
@@ -10031,62 +10154,95 @@
       }
     }
     function picMirror(T) {
-      const MA = R6.mirror.at, MC = { x: MA[0], z: MA[2] }, herHead = () => f1Head(cast.cheryl, [HER_BACK.x, 1.5, HER_BACK.z], 1.48);
-      /* (R52, 21 Dec 2026: "the moment she falls the camera should track her in slow motion as she falls slowly, and let the
-         player do the action. Right now everything cuts so plainly with no connected flow") ONE TAKE FROM THE BLOWS TO THE
-         FLOOR OR HIS HOLD: his eyes on her real head as she goes (headLive, never the group's place), a push as she tips (the
-         film's clock running at 0.3 of the wall's while the ring is open: z_tail.js FALLSLOW), the lens opening again as she
-         is held or as she lands; mirrorB carries on from this frame with no cut */
+      const MA = R6.mirror.at, MC = { x: MA[0], z: MA[2] }, ASK = ASKEYE(), GLASS = [MA[0] - 0.05, 1.5, MA[2]];
+      /* (R52, R54 and R57, 21 Dec 2026: "the moment she falls the camera should track her in slow motion as she falls slowly, and
+         let the player do the action"; "not with so many jerky cuts, static camera looking at faces, loss of context by jumping
+         around frames and scenes instead of a seamless connected movie"; "build it all out with maximum effort to reach a truly
+         cinematic quality") ONE TAKE FROM WHERE PLAY LEFT HIM TO THE FLOOR OR HIS HOLD: his eyes begin on play's own picture;
+         she steps to the glass as she asks what they should do, and he crosses to the glass's side (round the bed's foot where it
+         stands between) with his eyes on her; "Wait. Listen." and his eyes go to the wall, the lens closing slowly in the quiet
+         before the blows; each blow a flinch; "Zavier." his eyes to her and back to the glass, closing in again under his
+         thought; "It's moving." on the glass; "Stay back from it." to her; she backs past him at arm's length and her heel
+         catches: his eyes ride her real head as she goes over (slowed while the ring closes), pushing in; held, she comes up
+         facing him; not held, she lands across his sight. Every key flows into the next (no stop at a key); no cut anywhere */
       FALL55.res = null; FALL55.at = null; FALL55.off = null; FALL55.thud = false;
+      const H = homeAt('home'), HS = STATION.hers.cheryl;
+      const herHead = () => f1Head(cast.cheryl, [HER_GLASS.x, 1.45, HER_GLASS.z], 1.45);
       const herLive = () => headLive(cast.cheryl, herHead());
-      const keys = [
-        keyAt(0, 'look', ASKEYE(), [MA[0], 1.48, MA[2]], { cut: true, fp: 62, fd: 50 }),
-        keyAt(T.back - 0.01, 'look', ASKEYE(), [MA[0] - 0.05, 1.5, MA[2]], { fp: 58, fd: 46 }),
-        /* her step back: his eyes go with her, round to his left shoulder */
-        keyAt(T.back + 0.6, 'back', ASKEYE(), herLive, { fp: 60, fd: 50 }),
-        keyAt(T.trip, 'back', ASKEYE(), herLive, { fp: 60, fd: 50 }),
-        /* the heel catches: the push while she tips (0.45 s of the film at a third of the wall's pace: a second and a half) */
-        keyAt(T.trip + 0.45, 'fall', ASKEYE(), herLive, { fp: 47, fd: 39 }),
-        keyAt(T.trip + 1.3, 'fall', ASKEYE(), herLive, { fp: 54, fd: 45 }),
-        keyAt(T.end, 'fall', ASKEYE(), herLive, { fp: 56, fd: 47 })
-      ];
+      /* his way to the glass's side, round the bed's foot where it stands between */
+      const VIAS = [[R6.X(4.85), R6.Z(2.6)], [R6.X(2.3), R6.Z(2.6)]];
+      const way = wayTo([H.eye[0], H.eye[2]], [ASK[0], ASK[2]], VIAS);
+      const walks = [], w0 = 0.5, w1 = way && lenPts(way) > 0.3 ? w0 + walkSecs(way, 1.25) : w0;
+      const fW = way && w1 > w0 ? (() => { const f = eyeWalk(way, w0, w1); walks.push(f.walk); return f; })() : null;
+      /* her two steps to the glass as she asks (from where play stood her) */
+      const HERW = [[HS.x, HS.z], [HER_GLASS.x, HER_GLASS.z]], hg0 = 0.2, hg1 = hg0 + walkSecs(HERW, 1.1), ryG = toward(HER_GLASS, MC);
+      const keys = [];
+      const k = (t, name, eye, at, fp, fd) => { const last = keys.length ? keys[keys.length - 1].t : -1;
+        keys.push(keyAt(Math.max(t, last + 0.15), name, eye, at, { fp, fd, flow: true })); };
+      k(0, 'home', H.eye, H.at, 72, 72);
+      if (fW) { k(w0 + 0.35, 'cross', fW, herLive, 64, 56); k(w1, 'cross', fW, herLive, 60, 50); }
+      else k(0.9, 'her', ASK, herLive, 60, 50);
+      k(T.zv55m5 - 0.2, 'her', ASK, herLive, 60, 50);
+      /* "Wait. Listen." his eyes to the wall, and the slow close in the quiet before the blows */
+      k(T.zv55m5 + 1.0, 'wall', ASK, GLASS, 58, 48);
+      k(T.b1 - 0.05, 'wall', ASK, GLASS, 54, 44);
+      /* "Zavier." her hand on his sleeve: his eyes to her and back to the glass under his thought, closing in */
+      k(T.ch55m1 + 0.5, 'her', ASK, herLive, 56, 46);
+      k(T.zv55m1 + 1.0, 'glass', ASK, GLASS, 52, 42);
+      k(T.ch55m5 + 0.4, 'glass', ASK, [GLASS[0] - 0.03, 1.5, GLASS[2]], 48, 38);
+      /* "Stay back from it." to her: she backs past him, his eyes going with her */
+      k(T.zv55m3 + 0.2, 'her', ASK, herLive, 56, 46);
+      k(T.back + 0.7, 'back', ASK2(), herLive, 64, 56);
+      k(T.trip, 'back', ASK2(), herLive, 60, 52);
+      /* the heel catches: the push while she tips (slowed under the ring), opening again as she is held or lands */
+      k(T.trip + 0.45, 'fall', lungeEye, herLive, 52, 44);
+      k(T.trip + 1.3, 'fall', lungeEye, herLive, 56, 48);
+      k(T.end, 'fall', lungeEye, herLive, 58, 50);
       return stubFilm('mirror', keys, [[0, 'LAMPS']], (t) => {
         FT55 = t;
         /* (M8) her room's air; his room's music giving way to the room's turn (THE EXCHANGE's low, struck layer) as the blows
            begin: the night's motif heard first here */
-        { const k = smo(c01((t - T.b1) / 1.4)); bedsFilm({ ac: 0.4, city: 0.1, room: 1 - 0.7 * k, xlow: 0.8 * k, herb: 0.42 * k }); }
+        { const kk = smo(c01((t - T.b1) / 1.4)); bedsFilm({ ac: 0.4, city: 0.1, room: 1 - 0.7 * kk, xlow: 0.8 * kk, herb: 0.42 * kk }); }
         WORLD.doorOpen(9, 916, 0);
-        /* she backs away from the glass (her step-back take, still facing it), and her heel catches as the film stops on it */
-        const ryG = toward(HER_GLASS, MC);
-        if (t < T.back) herAt(HER_GLASS.x, HER_GLASS.z, ryG, t);
-        else if (t < T.trip) { const k = smo(c01((t - T.back) / (T.trip - T.back)));
-          standF(cast.cheryl, lp(HER_GLASS.x, HER_BACK.x, k), lp(HER_GLASS.z, HER_BACK.z, k), ryG, t - T.back, TAKES.cheryl.back); }
+        /* she steps to the glass as she asks; backs away from it (her step-back take, still facing it); her heel catches */
+        if (t < hg1) walkP(cast.cheryl, HERW, hg0, hg1, t, ryG, HS.ry);
+        else if (t < T.back) herAt(HER_GLASS.x, HER_GLASS.z, ryG, t);
+        else if (t < T.trip) { const kk = smo(c01((t - T.back) / (T.trip - T.back)));
+          standF(cast.cheryl, lp(HER_GLASS.x, HER_TRIP.x, kk), lp(HER_GLASS.z, HER_TRIP.z, kk), ryG, t - T.back, TAKES.cheryl.back); }
         else fallAt(t - T.trip, ryG, t);
-        const b = [T.b1, T.b2, T.b3]; let k = 0;
-        for (const tb of b) if (t >= tb) k = Math.max(k, Math.exp(-(t - tb) * 3.2));
-        WORLD.mirrorAt('r916', Math.max(k, t >= T.b3 ? 0.4 : 0), t, -1, 0);
-      });
+        const b = [T.b1, T.b2, T.b3]; let kk = 0;
+        for (const tb of b) if (t >= tb) kk = Math.max(kk, Math.exp(-(t - tb) * 3.2));
+        WORLD.mirrorAt('r916', Math.max(kk, t >= T.b3 ? 0.4 : 0), t, -1, 0);
+      }, (t) => { walkBob(t, walks); flinch(t, [T.b1, T.b2, T.b3]); herEyes(t, [['ch55m7', T.ch55m7], ['ch55m1', T.ch55m1]]); });
     }
     function picMirrorB(T, missed) {
-      const MA = R6.mirror.at, herHead = () => f1Head(cast.cheryl, [HER_BACK.x, 1.5, HER_BACK.z], missed ? 0.5 : 1.48);
+      const MA = R6.mirror.at, ASK = ASKEYE();
+      const herHead = () => f1Head(cast.cheryl, [HER_TRIP.x, 1.5, HER_TRIP.z], missed ? 0.5 : 1.48);
       const herFace = () => f1Head(cast.cheryl, [HER_BACK.x, 1.5, HER_BACK.z], 1.5);
       /* (R52) no cut from the mirror's last frame: the same eye, the same lens, his eyes on her real head (headLive) */
       const herLive = () => headLive(cast.cheryl, herHead());
-      const ryF = toward(HER_GLASS, { x: MA[0], z: MA[2] });
-      const keys = [
-        keyAt(0, 'after', ASKEYE(), herLive, { fp: 56, fd: 47 }),
-        /* (R52: on the floor, his eyes stay on her) */
-        keyAt(T.rhythm - 0.01, 'after', ASKEYE(), missed ? herLive : herFace, { fp: 60, fd: 50 }),
-        /* the blows settle into a rhythm: his eyes go back to the glass, and close in */
-        /* (each turn between her face at his shoulder and the glass given a second and a half or more: at 0.9 to 1.1 s they
-           went at 231 to 294 degrees a second, filmpace LENS=1) */
-        keyAt(T.rhythm + 1.6, 'look', ASKEYE(), [MA[0], 1.48, MA[2]], { fp: 58, fd: 46 }),
-        keyAt(T.face - 0.01, 'close', ASKEYE(), [MA[0] - 0.08, 1.52, MA[2]], { fp: 44, fd: 34 }),
-        /* her face, then the glass again as the question opens */
-        keyAt(T.face + 1.5, 'face', ASKEYE(), herFace, { fp: 58, fd: 48 }),
-        keyAt(T.end - 1.6, 'face', ASKEYE(), herFace, { fp: 58, fd: 48 }),
-        keyAt(T.end, 'ask', ASKEYE(), [MA[0], 1.45, MA[2]], { fp: 62, fd: 52 })
-      ];
+      const ryF = toward(HER_GLASS, { x: MA[0], z: MA[2] }), ryHim = toward(HER_TRIP, { x: ASK[0], z: ASK[2] });
+      /* (R54 and R57) not held: he goes down on one knee beside her, half a metre toward her head and never nearer it than 0.6 m,
+         his eyes at a kneeling height, and up again as the blows come back */
+      const crouchEye = () => { const A = ASK2(), h = herLive(), dx = h[0] - A[0], dz = h[2] - A[2], L = Math.hypot(dx, dz) || 1, m = Math.max(0, Math.min(0.5, L - 0.6));
+        return [A[0] + dx / L * m, 1.05, A[2] + dz / L * m]; };
+      const keys = [];
+      const k = (t, name, eye, at, fp, fd) => { const last = keys.length ? keys[keys.length - 1].t : -1;
+        keys.push(keyAt(Math.max(t, last + 0.15), name, eye, at, { fp, fd, flow: true })); };
+      /* (from where the first film left his eyes: half a step aside, or a third of the way to her if he caught her) */
+      const E0 = missed ? ASK2() : lungeEye();
+      k(0, 'after', E0, herLive, 58, 50);
+      if (missed) { k(0.9, 'kneel', crouchEye, herLive, 54, 44); k(T.rhythm - 0.4, 'kneel', crouchEye, herLive, 54, 44); k(T.rhythm + 0.5, 'rise', ASK, herLive, 58, 48); }
+      else k(T.rhythm - 0.01, 'after', E0, herLive, 58, 48);
+      /* the blows settle into a rhythm: his eyes go back to the glass, and close in */
+      /* (each turn between her face and the glass given a second and a half or more: at 0.9 to 1.1 s they went at 231 to 294
+         degrees a second, filmpace LENS=1) */
+      k(T.rhythm + 1.6, 'look', ASK, [MA[0], 1.48, MA[2]], 58, 46);
+      k(T.face - 0.01, 'close', ASK, [MA[0] - 0.08, 1.52, MA[2]], 44, 34);
+      /* her face, then the glass again as the question opens */
+      k(T.face + 1.5, 'face', ASK, herFace, 58, 48);
+      k(T.end - 1.6, 'face', ASK, herFace, 58, 48);
+      k(T.end, 'ask', ASK, [MA[0], 1.45, MA[2]], 62, 52);
       return stubFilm('mirrorB', keys, [[0, 'LAMPS']], (t) => {
         FT55 = t;
         /* (M8) the city's sound thins as the blows settle into their rhythm; the turn's layer under the feeling (the mirror's
@@ -10094,26 +10250,24 @@
         { const th = smo(c01((t - T.rhythm) / 3.0)), fl = smo(c01((t - T.face) / 2.0)), q = smo(c01((t - T.end + 2.2) / 2.0));
           bedsFilm({ ac: 0.4 - 0.25 * th, city: 0.1 * (1 - th), room: 0.3 * (1 - th) + q, xlow: 0.8 * (1 - fl), herb: 0.38 * (1 - th) }); }
         WORLD.doorOpen(9, 916, 0);
-        /* caught: steadied at his shoulder, turned to him; missed: on the carpet holding her wrist, and up again (her own
-           takes) before the feeling */
-        const ry = HER_ASK.ry;
-        /* (R52) not held: from the fall's last frame into her lying holding her wrist, her hips kept where she fell and her
-           body turned as it fell (ryF), until his eyes have gone to the glass; up and standing at his shoulder when they come
-           back to her (a change made where no shot sees it: v24.12). Held: standing at his shoulder, turned to him */
-        const P = cast.cheryl;
-        if (missed && t < T.rhythm + 1.6 && P && P.ready && P.acts && P.acts.Fall_Down && P.acts.SideLying_Reach_Help) {
+        /* (R52 and R57) where her heel caught: not held, from the fall's last frame into her lying holding her wrist, her hips
+           kept where she fell, until his eyes are on the glass; held, standing there turned to him. When his eyes come back to
+           her she stands at his shoulder for the question (HER_BACK): moved while his eyes are on the glass, never in a shot */
+        const P = cast.cheryl, there = t < T.rhythm + 1.9;
+        if (missed && there && P && P.ready && P.acts && P.acts.Fall_Down && P.acts.SideLying_Reach_Help) {
           if (!FALL55.off) FALL55.off = hipsOff(P, 'Fall_Down', 2.29, 'SideLying_Reach_Help', 0);
-          const k = smo(c01(t / 0.8));
+          const kk = smo(c01(t / 0.8));
           seatLiftOff(P); P.hidden = false; P.group.visible = true;
-          put(P, HER_BACK.x + FALL55.off[0] * k, HER_BACK.z + FALL55.off[1] * k, ryF);
-          pose(P, 'SideLying_Reach_Help', t, false, 'Fall_Down', 1 - k, 2.29);
-        } else if (missed && t < T.rhythm) standF(cast.cheryl, HER_BACK.x, HER_BACK.z, ry, t, t < T.rhythm - 1.6 ? 'SideLying_Reach_Help' : 'Stand_Up1');
-        else herAt(HER_BACK.x, HER_BACK.z, ry, t);
+          put(P, HER_TRIP.x + FALL55.off[0] * kk, HER_TRIP.z + FALL55.off[1] * kk, ryF);
+          pose(P, 'SideLying_Reach_Help', t, false, 'Fall_Down', 1 - kk, 2.29);
+        } else if (missed && there) standF(cast.cheryl, HER_TRIP.x, HER_TRIP.z, ryHim, t, 'SideLying_Reach_Help');
+        else if (there) herAt(HER_TRIP.x, HER_TRIP.z, ryHim, t);
+        else herAt(HER_BACK.x, HER_BACK.z, HER_ASK.ry, t);
         /* the rhythm: one side of the mirror shaking (as he faces it, its left) */
-        let k = 0.4;
-        if (t >= T.rhythm) k = Math.max(k, 0.55 + 0.35 * Math.max(0, Math.sin((t - T.rhythm) * Math.PI * 1.4)));
-        WORLD.mirrorAt('r916', k, t, -1, 0);
-      }, (t) => herEyes(t, [['ch55m2', T.ch55m2], ['ch55m4', T.ch55m4]]));
+        let kk = 0.4;
+        if (t >= T.rhythm) kk = Math.max(kk, 0.55 + 0.35 * Math.max(0, Math.sin((t - T.rhythm) * Math.PI * 1.4)));
+        WORLD.mirrorAt('r916', kk, t, -1, 0);
+      }, (t) => herEyes(t, [['ch55m2', T.ch55m2], ['ch55m6', T.ch55m6], ['ch55m4', T.ch55m4]]));
     }
 
     /* ================================================================ THE FOUR ENDINGS' PICTURES (the plan's 11; their clocks
@@ -10374,10 +10528,10 @@
       /* ("Okay. Night." and "Fine. Night." in D are said as she turns to go: her walk begins 0.3 s into them, and her eyes go with
          her; measured at 82 degrees off his, build 133's first pass, a look held back over her shoulder as she walked) */
       const EYES = {
-        A: [['ch55a1', T.ch55a1], ['ch55a2', T.ch55a2], ['ch55a9', T.ch55a9], ['ch55a3', T.ch55a3], ['ch55a4', T.ch55a4], ['ch55a5', T.ch55a5]],
-        B: [['ch55b1', T.ch55b1, null, B_GO - 0.1], ['ch55b2', T.ch55b2], ['ch55b3', T.ch55b3], ['ch55b4', T.ch55b4], ['ch55b5', T.ch55b5]],
-        C: [['ch55c1', T.ch55c1], ['ch55c2', T.ch55c2], ['ch55c3', T.ch55c3], ['ch55c4', T.ch55c4]],
-        D: [['ch55d1', T.ch55d1], ['ch55d9', T.ch55d9], ['ch55d3', T.ch55d3], ['ch55d4', T.ch55d4], ['ch55d5', T.ch55d5, clerkHead]]
+        A: [['ch55a1', T.ch55a1], ['ch55a2', T.ch55a2], ['ch55a9', T.ch55a9], ['ch55a3', T.ch55a3], ['ch55a4', T.ch55a4], ['ch55a10', T.ch55a10], ['ch55a11', T.ch55a11], ['ch55a5', T.ch55a5]],
+        B: [['ch55b1', T.ch55b1, null, B_GO - 0.1], ['ch55b2', T.ch55b2], ['ch55b3', T.ch55b3], ['ch55b4', T.ch55b4], ['ch55b5', T.ch55b5], ['ch55b7', T.ch55b7]],
+        C: [['ch55c1', T.ch55c1], ['ch55c2', T.ch55c2], ['ch55c3', T.ch55c3], ['ch55c4', T.ch55c4], ['ch55c5', T.ch55c5]],
+        D: [['ch55d1', T.ch55d1], ['ch55d9', T.ch55d9], ['ch55d3', T.ch55d3], ['ch55d4', T.ch55d4], ['ch55d10', T.ch55d10], ['ch55d5', T.ch55d5, clerkHead]]
       };
       const ryHim = toward(HER_DESK, { x: FP.desk.eye[0], z: FP.desk.eye[2] });
       const herDeskRy = (t) => { const n = DESK_LINE[k], st = n ? T[n] : NaN; if (!Number.isFinite(st)) return -Math.PI / 2;
@@ -10511,7 +10665,7 @@
 
     /* ================================================================ WHAT THE OTHER PIECES TAKE FROM HERE */
     const FILMSAPI = {
-      films: { open: picOpen, knock: picKnock, knockB: picKnockB, mirror: picMirror, mirrorB: picMirrorB, glimpse: picGlimpse, text: picText, close: picClose, tripAt, hookAt, doorAt },
+      films: { open: picOpen, knock: picKnock, knockB: picKnockB, mirror: picMirror, mirrorB: picMirrorB, glimpse: picGlimpse, text: picText, close: picClose, tripAt, hookAt, doorAt, knockLead },
       FALL55, FALLSLOW: { k: 0.3, w: 0.6 },
       end: endPic, ex: EX, exReset, rec: REC, recReset, quickOpen, quickShut, QUICKSLOW,
       /* (R33's C4) a glimpse coming true: the vision's own look laid over the place's for a moment (y_endings.js glimFlash) */
@@ -10727,17 +10881,19 @@
        B, the two of them to the door; D, her walk out; A and D, his walk out to the corridor after the instinct (@out); B, his
        walk across the room to the glass in the quiet (@walkin). Each a walk at a walker's pace: c_yfilm.js endPic) */
     if (k === 'A') list = [['ch55a1', 0.6], ['ch55a2', 0.4], ['zv55a1', P ? 4.6 : 4.0]].concat(P ? [['ch55a9', 0.4], ['zv55a9', 0.3], ['@door'], [2.0]] : [])
-      .concat([['zv55a2', 0.8]], link, [['@out'], [5.2], ['ch55a3', 0.4], ['zv55a3', 0.3], ['ch55a4', 0.4], ['zv55a4', 0.8], ['@lobby'], [0.8], ['ck55a1', 0.4]],
+      .concat([['zv55a2', 0.8]], link, [['@out'], [5.2], ['ch55a3', 0.4], ['zv55a3', 0.3], ['ch55a4', 0.4], ['ch55a10', 0.3], ['zv55a7', 0.5], ['zv55a4', 0.4],
+                                          ['ch55a11', 0.2], ['zv55a8', 0.8], ['@lobby'], [0.8], ['ck55a1', 0.4]],
               X ? [['ck55a2', 0.4]] : [], [['ch55a5', 0.8], ['@after'], [1.2], ['ch55a6', 0.6], ['zv55a5', 0.6], ['ch55a7', 0.6], ['zv55a6', 1.6], ['@black']]);
-    else if (k === 'B') list = [['ch55b1', 4.2], ['ch55b2', 0.6]].concat(link, [['ch55b4', 0.4], ['zv55b1', 0.4], ['ch55b5', 0.4], ['zv55b2', 0.8], ['@lobby'], [0.8], ['ck55b1', 0.4]],
+    else if (k === 'B') list = [['ch55b1', 4.2], ['ch55b2', 0.6]].concat(link, [['ch55b4', 0.4], ['zv55b1', 0.4], ['ch55b5', 0.4], ['zv55b2', 0.6], ['ch55b7', 0.3], ['zv55b4', 0.8],
+                                          ['@lobby'], [0.8], ['ck55b1', 0.4]],
               X ? [['ck55b2', 0.4]] : [], [['@after'], [1.0], ['zv55b3', 0.8], ['ch55b6', 1.6], ['@black']]);
     /* (C: her question asked at the desk, then her asleep in the lobby's armchair: build 38 had her ask it over the picture of her
        already asleep. R37, 21 Dec 2026: "Can we stay down here? Just until it's light.", the two of them in the lobby with the
        night clerk till the morning, never in his room) */
-    else if (k === 'C') list = [['ch55c1', 0.4], ['zv55c1', 0.6]].concat(link, [['ch55c3', 0.5], ['zv55c2', 0.8], ['@lobby'], [0.8], ['ch55c4', 1.4], ['@after'], [0.8],
+    else if (k === 'C') list = [['ch55c1', 0.4], ['zv55c1', 0.6]].concat(link, [['ch55c3', 0.5], ['zv55c2', 0.8], ['@lobby'], [0.8], ['ch55c4', 0.8], ['ch55c5', 0.4], ['zv55c4', 1.2], ['@after'], [0.8],
               ['zv55c3', 1.6], ['@black']]);
     else list = [['ch55d1', 0.4], ['zv55d1', 0.5]].concat(has(L, 'P') ? [['ch55d2', 7.2]] : [['ch55d9', 0.4], ['ch55d8', 7.2]], link,
-              [['@out'], [3.4], ['ch55d3', 0.5], ['ch55d4', 0.6], ['zv55d2', 0.8], ['@lobby'], [0.6], ['ch55d5', 0.3], ['ck55d1', 0.8], ['zv55d3', 0.8], ['@after'], [1.4], ['ch55d6', 1.6], ['@black']]);
+              [['@out'], [3.4], ['ch55d3', 0.5], ['ch55d4', 0.6], ['zv55d2', 0.5], ['ch55d10', 0.9], ['@lobby'], [0.6], ['ch55d5', 0.3], ['ck55d1', 0.8], ['zv55d3', 0.8], ['@after'], [1.4], ['ch55d6', 1.6], ['@black']]);
     const T = tl(0.8, list); T.end = T.black + 1.6;
     /* (the lines said INSIDE the exchange, at its own moments: B's "Zav. Please." as the second turn begins; C's "Zav! Zav,
        wake up!" as she shakes him at the fifth) */
@@ -11065,6 +11221,9 @@
     tr(0, T.end, (kk, t) => { if (F) F.frame(t); }, rawK);
     nightCard(k, api, T, L0);
     fade(0, 0.6, 1, 0);
+    /* (R54 and R57: "black only for time passing": the night moves on to the new room, the lobby at first light or the morning,
+       through a moment of black, never a bare cut) */
+    fade(T.after - 0.5, T.after, 0, 1); fade(T.after, T.after + 0.7, 1, 0);
     glimFlash(k, api, T, L0);
     fade(T.black, T.end - 0.2, 0, 1);
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); if (F) F.end(); });
@@ -11086,7 +11245,11 @@
         if (T.ch55a3 != null) sfx(T.ch55a3, 'ch55a3', 1);
         if (T.zv55a3 != null) sfx(T.zv55a3, 'zv55a3', 1);
         if (T.ch55a4 != null) sfx(T.ch55a4, 'ch55a4', 1);
+        if (T.ch55a10 != null) sfx(T.ch55a10, 'ch55a10', 1);
+        if (T.zv55a7 != null) sfx(T.zv55a7, 'zv55a7', 1);
         if (T.zv55a4 != null) sfx(T.zv55a4, 'zv55a4', 1);
+        if (T.ch55a11 != null) sfx(T.ch55a11, 'ch55a11', 1);
+        if (T.zv55a8 != null) sfx(T.zv55a8, 'zv55a8', 1);
         if (T.ck55a1 != null) sfx(T.ck55a1, 'ck55a1', 1);
         if (T.ck55a2 != null) sfx(T.ck55a2, 'ck55a2', 1);
         if (T.ck55a3 != null) sfx(T.ck55a3, 'ck55a3', 1);
@@ -11123,6 +11286,8 @@
         if (T.zv55b1 != null) sfx(T.zv55b1, 'zv55b1', 1);
         if (T.ch55b5 != null) sfx(T.ch55b5, 'ch55b5', 1);
         if (T.zv55b2 != null) sfx(T.zv55b2, 'zv55b2', 1);
+        if (T.ch55b7 != null) sfx(T.ch55b7, 'ch55b7', 1);
+        if (T.zv55b4 != null) sfx(T.zv55b4, 'zv55b4', 1);
         if (T.ck55b1 != null) sfx(T.ck55b1, 'ck55b1', 1);
         if (T.ck55b2 != null) sfx(T.ck55b2, 'ck55b2', 1);
         if (T.zv55b3 != null) sfx(T.zv55b3, 'zv55b3', 1);
@@ -11153,6 +11318,8 @@
         if (T.ch55c3 != null) sfx(T.ch55c3, 'ch55c3', 1);
         if (T.zv55c2 != null) sfx(T.zv55c2, 'zv55c2', 1);
         if (T.ch55c4 != null) sfx(T.ch55c4, 'ch55c4', 1);
+        if (T.ch55c5 != null) sfx(T.ch55c5, 'ch55c5', 1);
+        if (T.zv55c4 != null) sfx(T.zv55c4, 'zv55c4', 1);
         if (T.zv55c3 != null) sfx(T.zv55c3, 'zv55c3', 1);
         if (T.zv55l1 != null) sfx(T.zv55l1, 'zv55l1', 1);
         if (T.zv55l2 != null) sfx(T.zv55l2, 'zv55l2', 1);
@@ -11183,6 +11350,7 @@
         if (T.ch55d3 != null) sfx(T.ch55d3, 'ch55d3', 1);
         if (T.ch55d4 != null) sfx(T.ch55d4, 'ch55d4', 1);
         if (T.zv55d2 != null) sfx(T.zv55d2, 'zv55d2', 1);
+        if (T.ch55d10 != null) sfx(T.ch55d10, 'ch55d10', 1);
         if (T.ch55d5 != null) sfx(T.ch55d5, 'ch55d5', 1);
         if (T.ck55d1 != null) sfx(T.ck55d1, 'ck55d1', 1);
         if (T.zv55d3 != null) sfx(T.zv55d3, 'zv55d3', 1);
@@ -11221,9 +11389,12 @@
     /* (R33, 21 Dec 2026: the AAA pass's E1) THE TITLES first: the crane down onto the street at night under "Master Z's
        Encounters · Season 1 Finale" on the finale's theme, TITLES55 seconds before he begins (the crane takes the same way
        down over the longer time, the taxi coming on from further up the street) */
-    const T = tl(1.2 + TITLES55, [['zv55o1', 2.4], ['@porch'], [3.6], ['dr55o1', 0.9], ['@desk'], [0.6], ['ck55o1', 0.6],
-                       ['ck55o2', 0.8], ['@lift'], [3.0], ['@hall'], [4.59], ['@doors'], [0.6], ['ch55o6', 0.3],
-                       ['zv55o4', 1.0], ['@mine'], [0.6], ['zv55o5', 1.0], ['@stop']]);
+    /* (R55 to R57, 21 Dec 2026: "There is no need to fabricate those fake background story details." / "Focus on whats really
+       happening in that chapter": the two of them talk about the night itself: the traffic at midnight and where the hotel
+       is, in the cab; the ninth floor's quiet, out of the lift; good night at their doors) */
+    const T = tl(1.2 + TITLES55, [['zv55o1', 0.5], ['ch55o7', 0.35], ['zv55o7', 0.7], ['ch55o8', 0.3], ['zv55o8', 0.9], ['@porch'], [3.6], ['dr55o1', 0.9], ['@desk'], [0.6], ['ck55o1', 0.6],
+                       ['ck55o2', 0.8], ['@lift'], [3.0], ['@hall'], [1.1], ['ch55o9', 2.0], ['@doors'], [0.6], ['ch55o6', 0.3],
+                       ['zv55o4', 0.5], ['ch55o10', 0.3], ['zv55o9', 1.6], ['zv55o5', 0.5], ['@mine'], [2.6], ['@stop']]);
     T.end = T.stop + 0.6;
     return T;
   })();
@@ -11238,11 +11409,18 @@
     for (const n of SAID.open) capAt(api, T[n], n);
     { const sfx = api.sfx;                                       // (each voiced line's take on its own start)
         if (T.zv55o1 != null) sfx(T.zv55o1, 'zv55o1', 1);
+        if (T.ch55o7 != null) sfx(T.ch55o7, 'ch55o7', 1);
+        if (T.zv55o7 != null) sfx(T.zv55o7, 'zv55o7', 1);
+        if (T.ch55o8 != null) sfx(T.ch55o8, 'ch55o8', 1);
+        if (T.zv55o8 != null) sfx(T.zv55o8, 'zv55o8', 1);
         if (T.dr55o1 != null) sfx(T.dr55o1, 'dr55o1', 1);
         if (T.ck55o1 != null) sfx(T.ck55o1, 'ck55o1', 1);
         if (T.ck55o2 != null) sfx(T.ck55o2, 'ck55o2', 1);
+        if (T.ch55o9 != null) sfx(T.ch55o9, 'ch55o9', 1);
         if (T.ch55o6 != null) sfx(T.ch55o6, 'ch55o6', 1);
         if (T.zv55o4 != null) sfx(T.zv55o4, 'zv55o4', 1);
+        if (T.ch55o10 != null) sfx(T.ch55o10, 'ch55o10', 1);
+        if (T.zv55o9 != null) sfx(T.zv55o9, 'zv55o9', 1);
         if (T.zv55o5 != null) sfx(T.zv55o5, 'zv55o5', 1);
     }
     /* (M8) THE ARRIVAL'S SOUND: its music from the first second (taken down with the picture at its end); the train over the
@@ -11259,7 +11437,7 @@
       sfx(T.hall - 0.7, 'u55ding', 0.55);
       sfx(T.hall - 0.1, 'u55liftdoor', 0.6);
       sfx(T.doors + 0.6, 'u55card', 0.55);
-      sfx(T.mine - 0.9, 'u55doorshut', 0.55);
+      sfx(T.zv55o9 + 2.5, 'u55doorshut', 0.45);                   // (her door shutting behind him as he walks back to his: c_yfilm.js picOpen)
       sfx(T.mine - 0.5, 'u55card', 0.6);
       sfx(T.mine + 0.05, 'u55door', 0.65);
       api.sfxFade(T.end - 3.0, T.end - 0.1, 'u55marrive'); }
@@ -11269,15 +11447,18 @@
   /* F1 · THE KNOCK (the plan's 8, 9.3), in two films with the night's second CHOOSE between them, made in play as she
      waits at his door (c_play.js doorChoice). THE FIRST: from play, as he answers his door: her two questions (and first,
      if he called out to the wall, "It was right behind my bed!"), his answer, "Then who's knocking?", and she waits */
-  function knockClock(L) {
-    const list = (L.has('H') ? [['ch55k0', 0.4]] : []).concat([['@her'], [0.2], ['ch55k1', 0.5], ['zv55k1', 0.4], ['ch55k2', 0.5], ['@hold'], [0.9], ['@stop']]);
-    const T = tl(0.6, list); T.end = T.stop + 0.2; return T;
+  /* (R54 and R57: the film is one take from where the knock found him; `lead` the time his walk to the door and its opening
+     take before her first line, c_yfilm.js knockLead) */
+  function knockClock(L, lead = 0.6) {
+    const list = (L.has('H') ? [['ch55k0', 0.4]] : []).concat([['@her'], [0.2], ['ch55k1', 0.5], ['zv55k1', 0.3], ['zv55k5', 0.4], ['ch55k2', 0.5], ['@hold'], [0.9], ['@stop']]);
+    const T = tl(lead, list); T.end = T.stop + 0.2; return T;
   }
   /* THE SECOND: his answer (the truth, or the pipes: the ledger's P) and hers to it, a blow through her open door, and he
      follows her into her room */
   function knockClockB(L) {
-    const list = (L.has('P') ? [['zv55k3', 0.4], ['ch55k4', 0.6]] : [['zv55k2', 0.4], ['ch55k3', 0.6]]).concat([['@turn'], [1.4],
-                  ['@follow'], [0.6], ['zv55k4', 2.6], ['@stop']]);
+    /* (R55 to R57: after the blow through her door she turns back to him, "Come and listen. Please.", and goes) */
+    const list = (L.has('P') ? [['zv55k3', 0.4], ['ch55k4', 0.6]] : [['zv55k2', 0.4], ['ch55k3', 0.6]]).concat([['@turn'], [1.0],
+                  ['ch55k6', 0.3], ['@follow'], [0.6], ['zv55k4', 2.6], ['@stop']]);
     /* (M7: 2.6 s after his line, not 1.0: his walk after her to her door and in, at a walker's pace, c_yfilm.js picKnockB) */
     const T = tl(0.3, list); T.end = T.stop + 0.4; return T;
   }
@@ -11291,6 +11472,7 @@
         if (T.ch55k3 != null) sfx(T.ch55k3, 'ch55k3', 1);
         if (T.zv55k3 != null) sfx(T.zv55k3, 'zv55k3', 1);
         if (T.ch55k4 != null) sfx(T.ch55k4, 'ch55k4', 1);
+        if (T.ch55k6 != null) sfx(T.ch55k6, 'ch55k6', 1);
         if (T.zv55k4 != null) sfx(T.zv55k4, 'zv55k4', 1);
     }
     /* (M8) a blow through her open door as she turns to look; her room's air as he follows her in (c_yfilm.js) */
@@ -11298,7 +11480,7 @@
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
   function filmKnock(c, s, api) {
-    const { tr, step, rawK, stage } = api, T = knockClock(ledgerOf(api)), F = stage.films.films.knock(T);
+    const { tr, step, rawK, stage } = api, T = knockClock(ledgerOf(api), stage.films.films.knockLead ? stage.films.films.knockLead() : 0.6), F = stage.films.films.knock(T);
     step(0, () => F.begin(api, s));
     tr(0, T.end, (k, t) => F.frame(t), rawK);
     for (const n of SAID.knock) capAt(api, T[n], n);
@@ -11306,10 +11488,11 @@
         if (T.ch55k1 != null) sfx(T.ch55k1, 'ch55k1', 1);
         if (T.ch55k0 != null) sfx(T.ch55k0, 'ch55k0', 1);
         if (T.zv55k1 != null) sfx(T.zv55k1, 'zv55k1', 1);
+        if (T.zv55k5 != null) sfx(T.zv55k5, 'zv55k5', 1);
         if (T.ch55k2 != null) sfx(T.ch55k2, 'ch55k2', 1);
     }
     /* (M8) his door opening on her; the knock's own music under her questions, taken down as the film hands to the choice */
-    { const sfx = api.sfx; sfx(0.05, 'u55door', 0.65); sfx(0.0, 'u55mknock', 0.75); api.sfxFade(T.end - 1.2, T.end - 0.05, 'u55mknock'); }
+    { const sfx = api.sfx, op = Math.max(0.05, (T.ch55k0 != null ? T.ch55k0 : T.her) - 1.25); sfx(op, 'u55door', 0.65); sfx(0.0, 'u55mknock', 0.75); api.sfxFade(T.end - 1.2, T.end - 0.05, 'u55mknock'); }
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
 
@@ -11319,7 +11502,10 @@
   const MR55 = (() => {
     /* (R52) the trip's tail long enough for the whole fall in the same take: held, pulled up and turned to him; not held, to
        the floor (c_yfilm.js fallAt) */
-    const T = tl(0.6, [['@b1'], [1.3], ['@b2'], [1.1], ['@b3'], [0.4], ['ch55m1', 0.6], ['zv55m1', 0.4], ['@back'], [1.1], ['@trip'], [2.6], ['@stop']]);
+    /* (R55 to R57: it begins on their talk, "Okay. So what do we do? Call the front desk?" / "Wait. Listen.", and the wall
+       answers; as it shakes she says what she sees, he tells her to stay back, and she steps back into the fall) */
+    const T = tl(0.4, [['ch55m7', 0.3], ['zv55m5', 1.0], ['@b1'], [1.3], ['@b2'], [1.1], ['@b3'], [0.4], ['ch55m1', 0.6], ['zv55m1', 0.3],
+                       ['ch55m5', 0.15], ['zv55m3', 0.1], ['@back'], [1.1], ['@trip'], [2.6], ['@stop']]);
     T.end = T.stop;
     return T;
   })();
@@ -11328,13 +11514,18 @@
   const QUICK55 = { close: 1.2, fall: 1.5 };
   function filmMirror(c, s, api) {
     const { tr, step, rawK, stage } = api, T = MR55, F = stage.films.films.mirror(T);
+    stage.films.MR = T;                                                 // (its clock, for the probe that photographs her fall: e5c5fall.mjs)
     const finePtr = typeof document !== 'undefined' && !!(document.body && document.body.classList.contains('finePtr'));   // (a film walked outside a page, by chaptertest, has no document)
     step(0, () => F.begin(api, s));
     tr(0, T.end, (k, t) => F.frame(t), rawK);
     for (const n of SAID.mirror) capAt(api, T[n], n);
     { const sfx = api.sfx;
+        if (T.ch55m7 != null) sfx(T.ch55m7, 'ch55m7', 1);
+        if (T.zv55m5 != null) sfx(T.zv55m5, 'zv55m5', 1);
         if (T.ch55m1 != null) sfx(T.ch55m1, 'ch55m1', 1);
         if (T.zv55m1 != null) sfx(T.zv55m1, 'zv55m1', 1);
+        if (T.ch55m5 != null) sfx(T.ch55m5, 'ch55m5', 1);
+        if (T.zv55m3 != null) sfx(T.zv55m3, 'zv55m3', 1);
     }
     /* (M8) three blows, one side of her mirror shaking in its frame with each, the glass buzzing; the mark as her heel catches */
     { const sfx = api.sfx;
@@ -11353,17 +11544,20 @@
   /* THE SECOND: what followed the catch (caught: "Sorry. Sorry."; missed: "Ah! My wrist..."), the blows settling into a
      rhythm, the familiar feeling, her face; the question opens */
   function mirrorClockB(L) {
-    const list = (L.has('X') ? [['ch55m3', 0.6]] : [['ch55m2', 0.6]]).concat([['@rhythm'], [0.6], ['@close'], [0.4], ['zv55m2', 0.8], ['@face'], [0.4], ['ch55m4', 1.2], ['@stop']]);
+    const list = (L.has('X') ? [['ch55m3', 0.3], ['zv55m4', 0.6]] : [['ch55m2', 0.3], ['ch55m6', 0.6]]).concat([['@rhythm'], [0.6], ['@close'], [0.4], ['zv55m2', 0.8], ['@face'], [0.4], ['ch55m4', 1.2], ['@stop']]);
     const T = tl(0.3, list); T.end = T.stop + 0.3; return T;
   }
   function filmMirrorB(c, s, api) {
     const { tr, step, rawK, stage } = api, L = ledgerOf(api), T = mirrorClockB(L), F = stage.films.films.mirrorB(T, L.has('X'));
+    stage.films.MB = T;
     step(0, () => F.begin(api, s));
     tr(0, T.end, (k, t) => F.frame(t), rawK);
     for (const n of SAID.mirrorB) capAt(api, T[n], n);
     { const sfx = api.sfx;
         if (T.ch55m2 != null) sfx(T.ch55m2, 'ch55m2', 1);
+        if (T.ch55m6 != null) sfx(T.ch55m6, 'ch55m6', 1);
         if (T.ch55m3 != null) sfx(T.ch55m3, 'ch55m3', 1);
+        if (T.zv55m4 != null) sfx(T.zv55m4, 'zv55m4', 1);
         if (T.zv55m2 != null) sfx(T.zv55m2, 'zv55m2', 1);
         if (T.ch55m4 != null) sfx(T.ch55m4, 'ch55m4', 1);
     }
