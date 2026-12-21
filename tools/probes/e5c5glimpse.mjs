@@ -39,11 +39,18 @@ if (process.env.QUICK) {
   if (st) { await p.screenshot({ path: `${OUT}/${PHONE ? 'p' : 'd'}-${FILM}-brief.png`, timeout: 240000 });
     /* (a briefing takes no press in its first moments: pressed after 1.2 s, as e5c5exch.mjs does after 0.6, and again if the
        ring has not come in two minutes) */
-    const shown = () => p.waitForFunction(() => { const q = document.getElementById('evQuick'); return !!q && q.getBoundingClientRect().width > 0 && getComputedStyle(q).display !== 'none'; }, null, { polling: 300, timeout: 120000 }).then(() => true, () => false);
+    const shown = () => p.waitForFunction(() => { const E = window.__enc, d = E.kitDebug ? E.kitDebug() : null, ev = d && d.event;
+      return !!ev && ev.started && !ev.briefing && (ev.t || 0) > 0.15; }, null, { polling: 300, timeout: 120000 }).then(() => true, () => false);
     for (let k = 0; k < 3; k++) { await p.waitForTimeout(1200);
       const b2 = await p.evaluate(() => { const b = document.getElementById('evBtn'), r = b && b.getBoundingClientRect(); return r && r.width > 0 ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; });
       if (b2) { if (PHONE) await p.touchscreen.tap(b2.x, b2.y); else await p.mouse.click(b2.x, b2.y); }
-      log('START pressed', k + 1); if (await shown()) break; }
+      log('START pressed', k + 1, JSON.stringify(await p.evaluate(() => { const E = window.__enc, d = E.kitDebug ? E.kitDebug() : null, ev = d && d.event, q = document.getElementById('evQuick');
+        return { st: E.getState(), kind: ev ? ev.kind : null, started: ev ? ev.started : null, briefing: ev ? ev.briefing : null, t: ev ? +(+ev.t || 0).toFixed(2) : null,
+                 q: q ? { cls: q.className, disp: getComputedStyle(q).display, vis: getComputedStyle(q).visibility, op: getComputedStyle(q).opacity, w: Math.round(q.getBoundingClientRect().width) } : null }; })));
+      if (await shown()) { log('ring', JSON.stringify(await p.evaluate(() => { const q = document.getElementById('evQuick'), w = q && q.querySelector('.qword'), r = w && w.getBoundingClientRect(), m = q && q.querySelector('.qring'), rm = m && m.getBoundingClientRect();
+          return { word: w ? w.textContent : null, wordBox: r ? [r.left, r.top, r.right, r.bottom].map(Math.round) : null, ringBox: rm ? [rm.left, rm.top, rm.right, rm.bottom].map(Math.round) : null,
+                   page: [innerWidth, innerHeight], inside: !!r && r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight, qx: q.style.getPropertyValue('--qx'), qy: q.style.getPropertyValue('--qy') }; })));
+        break; } }
     await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))); }
   const f = `${OUT}/${PHONE ? 'p' : 'd'}-${FILM}-quick.png`;
   await p.screenshot({ path: f, timeout: 240000 });
