@@ -95,7 +95,13 @@
       world, noteTex, blockers: blockers(),
       /* true only once every model is unpacked and every body that has landed is set up, so all of it is done under the
          curtain and warmed before the black lifts (episode 4 chapter 4's R51; v14.15) */
-      ready: () => worldReady(),
+      /* (R40 and R66 of the finale, 21 Dec 2026: "The long stutter is still happening in the intro cutscene". Measured,
+         tools/probes/e5c5stall.mjs on build 138: the opening's one long frame was a program made the instant it cut into the
+         cab, 7.7 s in, and another as she first came close at their doors: the street's lamps laid on her paint (c_yfilm.js
+         phoneLight) hooked her every material at the film's first frame, so three made each a new program the first time it
+         drew her after that, on screen. Hooked here, as she lands and before the curtain lifts, the warm under the curtain
+         makes them; with the lamp at nothing it draws her exactly as before) */
+      ready: () => { const r = worldReady(); if (r && FILMSAPI && FILMSAPI.lampWarm) FILMSAPI.lampWarm(); return r; },
       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
               dist: pileDist, screen: pileScreen, inView: pileInView,
               hits: pointerHitsPile, interact: interactPile,

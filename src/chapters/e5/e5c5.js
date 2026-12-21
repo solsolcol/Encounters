@@ -10727,6 +10727,11 @@
     const FILMSAPI = {
       films: { open: picOpen, knock: picKnock, knockB: picKnockB, mirror: picMirror, mirrorB: picMirrorB, glimpse: picGlimpse, text: picText, close: picClose, tripAt, hookAt, doorAt, knockLead },
       FALL55, FALLSLOW: { k: 0.3, w: 0.6 },
+      /* (R66) every body's paint made ready under the curtain (d_play.js ready), in the order the opening lays it on: the
+         street's lamps on hers (phoneLight, the lamp at nothing), then the films' own key and rim on everyone's (c_cast.js
+         filmLightHook, which the films' tick otherwise lays the first frame a body is drawn: in the opening, on screen) */
+      lampWarm: () => { if (cast.cheryl && cast.cheryl.ready) phoneLight(cast.cheryl, 0);
+        for (const P of people) if (P.ready && P.group) filmLightHook(P); },
       end: endPic, ex: EX, exReset, rec: REC, recReset, quickOpen, quickShut, QUICKSLOW,
       /* (R33's C4) a glimpse coming true: the vision's own look laid over the place's for a moment (y_endings.js glimFlash) */
       visionLook: (on, secs = 0) => { if (WORLD.gradeOver) WORLD.gradeOver(on ? GRADES.VISION : null, secs); },
@@ -10831,7 +10836,13 @@
       world, noteTex, blockers: blockers(),
       /* true only once every model is unpacked and every body that has landed is set up, so all of it is done under the
          curtain and warmed before the black lifts (episode 4 chapter 4's R51; v14.15) */
-      ready: () => worldReady(),
+      /* (R40 and R66 of the finale, 21 Dec 2026: "The long stutter is still happening in the intro cutscene". Measured,
+         tools/probes/e5c5stall.mjs on build 138: the opening's one long frame was a program made the instant it cut into the
+         cab, 7.7 s in, and another as she first came close at their doors: the street's lamps laid on her paint (c_yfilm.js
+         phoneLight) hooked her every material at the film's first frame, so three made each a new program the first time it
+         drew her after that, on screen. Hooked here, as she lands and before the curtain lifts, the warm under the curtain
+         makes them; with the lamp at nothing it draws her exactly as before) */
+      ready: () => { const r = worldReady(); if (r && FILMSAPI && FILMSAPI.lampWarm) FILMSAPI.lampWarm(); return r; },
       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
               dist: pileDist, screen: pileScreen, inView: pileInView,
               hits: pointerHitsPile, interact: interactPile,

@@ -1578,6 +1578,11 @@
     const FILMSAPI = {
       films: { open: picOpen, knock: picKnock, knockB: picKnockB, mirror: picMirror, mirrorB: picMirrorB, glimpse: picGlimpse, text: picText, close: picClose, tripAt, hookAt, doorAt, knockLead },
       FALL55, FALLSLOW: { k: 0.3, w: 0.6 },
+      /* (R66) every body's paint made ready under the curtain (d_play.js ready), in the order the opening lays it on: the
+         street's lamps on hers (phoneLight, the lamp at nothing), then the films' own key and rim on everyone's (c_cast.js
+         filmLightHook, which the films' tick otherwise lays the first frame a body is drawn: in the opening, on screen) */
+      lampWarm: () => { if (cast.cheryl && cast.cheryl.ready) phoneLight(cast.cheryl, 0);
+        for (const P of people) if (P.ready && P.group) filmLightHook(P); },
       end: endPic, ex: EX, exReset, rec: REC, recReset, quickOpen, quickShut, QUICKSLOW,
       /* (R33's C4) a glimpse coming true: the vision's own look laid over the place's for a moment (y_endings.js glimFlash) */
       visionLook: (on, secs = 0) => { if (WORLD.gradeOver) WORLD.gradeOver(on ? GRADES.VISION : null, secs); },
