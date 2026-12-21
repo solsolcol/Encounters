@@ -10853,8 +10853,23 @@ What the baseline contains, by release:
   change of rooms, the pull on his arm and her shaking him (urgent, never close), the decision's push on her face. Three
   lines voiced again (about 170 ElevenLabs credits). Sheet v186. The probe's tap on a phone had landed on the card below
   the one asked for while the cards were still sliding in: it waits for them to stand still now.
+- **v33.0 build 136** (21 Dec 2026, his R39, R40, R48, R50; deploy 6b294754923ad2628774a08a). R48 "The objective find where
+  the banging is from, i cant even hear any banging, and i dont know where to go, the objective cant be cleared?": the blows
+  played and the spot was in reach (0.70 m, flooded), but on a phone's speaker the low thud is barely there under the room's
+  music and the order had no mark. Each blow now dips the music and air 6 dB, shakes his mirror on its hooks from the blow's
+  own hit (R50 "When it is banging, the mirror should shake, with a mirror shaking sound": WORLD.mirrorAt, and u55rattle, new,
+  89 % of it where a phone plays), and the mark stands on the mirror from the first blow. R39: her text "Checked in safely. See
+  you at breakfast tomorrow." and his "Noted. Breakfast at seven.". R40: the soft focus's programs made under the cover in
+  every light state (main.js focusWarm), the focus gentler and on close shots only. Sheet v187.
+- **v33.0 build 137** (21 Dec 2026, his R38, R49). R49 "Also the windows, and around the windows, there are empty spaces that
+  can see directly into the street below. Build it properly?": the window wall's room side round the opening never drew
+  (rays from inside met nothing beside, above or below it); built as whole boxes in every hotel room. R38: the lobby's chair a
+  third shallower, her 17 cm further into it, nothing of her through it. His R41 to R47 and R51 to R54 (the films as one
+  connected movie shot with an auteur's eye; the people talking far more): docs/V33.0-E5C5-DIRECTION.md.
 
 ## The sheet, version by version
+
+**v187, PUBLISHED 21 Dec 2026** (`masters/v33.0/masterz-text-v187.xlsx`, sha256 c4ec513f...0c9bf81562; id `1QXGHMPAXLcFfBBkXfSx1wmdRZWbGAcpQd9OYAro6zT4`): made by `textsync export` from the tree of episode 5 chapter 5's build 136: v186 with her window text formal (R39): VOICE LINES `voice.ch55t1` and `voice.zv55t1` changed; 17,489 cells read back, 0 mismatched.
 
 **v186, PUBLISHED 21 Dec 2026** (`masters/v33.0/masterz-text-v186.xlsx`, sha256 5131fe09...f50ae10; id `1RmxzHBdbkMrQGrp-OfIe8loF7UwNvrQ562s2MUq2L98`): made by `textsync export` from the tree of episode 5 chapter 5's build 135 (his R37, the finale kept strictly platonic). Against v185: EPISODE 5 3 changed (`e5c5.words.quickHer` "Tap to grab her arm", `quickHerKey` "Press E to grab her arm", `mapCaught` "You grabbed her arm."); VOICE LINES 3 changed (`voice.ch55a6` "Is your new room okay?", `voice.ch55a7` "Same. Still seven?", `voice.ch55c4` "Can we stay down here? Just until it's light."); nothing added or gone. Read back tab by tab: 17,489 cells, 0 mismatched.
 

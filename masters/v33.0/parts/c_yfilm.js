@@ -273,7 +273,9 @@
        from 0.27 (66 to 122 at 0.26); her bottom over the cushion's front roll from end to end, its lowest point 2 to 3 mm over
        it (at 0.3 only 3 to 10 % of it had the cushion under it); her feet on the floor (lowest point 3 mm under it).
        Photographed from the front, beside and three quarters (tools/probes/e5c5lift.mjs) and through both films' lenses */
-    const SEAT55 = { cabF: 0.1, dozeDy: 0, dozeDf: 0.27, dozeLook: null, seatWin: [9.45, 1.1, 6.0], dozeWin: [4.0, 3.2, 10.0] };
+    /* (R38, 21 Dec 2026) her sleep in the lobby's chair, made a third shallower (b_world.js): 17 cm further into it than build
+       136 sat her, 1.2 cm into its cushion */
+    const SEAT55 = { cabF: 0.1, dozeDy: -0.012, dozeDf: 0.10, dozeLook: null, seatWin: [9.45, 1.1, 6.0], dozeWin: [4.0, 3.2, 10.0] };
     const seatT = (t) => { const W = SEAT55.seatWin; return W ? W[0] + W[1] * (0.5 - 0.5 * Math.cos(2 * Math.PI * t / W[2])) : t; };
     const dozeT = (t) => { const W = SEAT55.dozeWin; return W ? W[0] + W[1] * (0.5 - 0.5 * Math.cos(2 * Math.PI * t / W[2])) : t; };
     /* (R12) HER ASLEEP IN AN ARMCHAIR (glimpse 2; ending C's after): her own sleeping take (TAKES.cheryl.doze), seated by

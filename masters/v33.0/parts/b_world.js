@@ -1393,6 +1393,18 @@
       for (const q of [win.d0 + 0.02, (win.d0 + win.d1) / 2, win.d1 - 0.02]) box(mAlu, D - 0.02, (win.y0 + win.y1) / 2, q, 0.05, win.y1 - win.y0, 0.04);
       for (const yy of [win.y0 + 0.02, win.y1 - 0.02]) box(mAlu, D - 0.02, yy, (win.d0 + win.d1) / 2, 0.05, 0.04, win.d1 - win.d0);
       box(mWhite, D - 0.07, win.y0 - 0.02, (win.d0 + win.d1) / 2, 0.14, 0.04, win.d1 - win.d0 + 0.16);
+      /* (R49, 21 Dec 2026: "Also the windows, and around the windows, there are empty spaces that can see directly into the
+         street below. Build it properly?") THE WINDOW WALL'S ROOM FACE ROUND THE OPENING. Rays cast from inside every room
+         found no face where the window wall stands beside, above and below the opening (its run's room side did not draw),
+         so past the curtains and the frame the city showed straight through the wall. Laid here as whole boxes in the
+         room's own paint: beside the opening each side to the corner, under it to the floor, over it to the ceiling, their
+         room face 3 mm proud of the wall's line and their edges 3 mm back from the opening's own reveals (v19.3: no two
+         surfaces in one plane) */
+      { const e0 = D - 0.003, e1 = D + 0.1, ec = (e0 + e1) / 2, we = e1 - e0, g = 0.003, mid = (win.d0 + win.d1) / 2;
+        box(wPaint0, ec, H / 2, (g + win.d0 - g) / 2, we, H - 2 * g, win.d0 - 2 * g);                 // beside, toward the shared wall
+        box(wPaint0, ec, H / 2, (win.d1 + g + W - g) / 2, we, H - 2 * g, W - win.d1 - 2 * g);          // beside, toward the other wall
+        box(wPaint0, ec, (g + win.y0 - g) / 2, mid, we, win.y0 - 2 * g, win.d1 - win.d0);              // under it, to the floor
+        box(wPaint0, ec, (win.y1 + g + H - g) / 2, mid, we, H - win.y1 - 2 * g, win.d1 - win.d0); }   // over it, to the ceiling
       sol(D - 0.45, win.d0 - 0.4, D, win.d1 + 0.4, 1.2);                                 // (the curtains: he stops at them, as at a real window)
       bar(mAlu, [X(D - 0.3), 2.46, Z(win.d0 - 0.35)], [X(D - 0.3), 2.46, Z(win.d1 + 0.35)], 0.012, 8);
       /* THE AIR CONDITIONER high on the other wall by the window: a split unit (CP5.1's pictures: a plain grey box behind the
@@ -2135,8 +2147,14 @@
       rbox(mPadded, cx, 0.22, cz, 0.72, 0.44, 0.72, 0.06); rbox(mPadded, cx - 0.3 * sr, 0.6, cz - 0.3 * cr, 0.72, 0.8, 0.12, 0.04);
       flush(sG);
       solidXZ(cx - 0.38, cz - 0.38, cx + 0.38, cz + 0.38, 0.9);
+      /* (R38, 21 Dec 2026: "She is still floating off the sofa or chair. Cant you move her into the chair more without her legs
+         clipping into it?") her sleeping take slumps forward with her feet drawn back under her, so on this deep seat her
+         calves met its front unless she sat on its edge (27 cm out from where 1203's fit stands her). This one chair, the
+         lobby's, is made a third shallower (its depth 0.66 of 1203's, its back's front kept where it was: tools/probes/
+         e5c5seat.mjs CHAIRS='1,1,0.66,-0.085'), so she sits 17 cm further into it with nothing of her through it (0 chair hits
+         at her rest, her seat carried: c_yfilm.js SEAT55.dozeDf, dozeDy) */
       if (have(WK.chair)) place('lobbyChair', WK.chair, cx, 0, cz, ry, { parent: gL, h: 0.84, done: (m) => {
-        sG.visible = false; m.scale.y *= 0.76; m.scale.z *= 0.8; m.position.z += 0.05; } }); }
+        sG.visible = false; m.scale.y *= 0.76; m.scale.z *= 0.8 * 0.66; m.position.z += 0.05 - 0.085; } }); }
     /* (build 17) THE LOBBY'S PALMS (Meshy, his way: props/PROMPTS.txt 11): a pair inside the glass doors, a pair by the lift */
     if (have(WK.plant)) for (const [px, pz, ry, i] of [[-1.75, LB.z1 - 0.7, 0.4, 0], [1.75, LB.z1 - 0.7, 2.1, 1], [-1.45, LB.z0 + 0.7, 3.3, 2], [1.45, LB.z0 + 0.7, 4.6, 3]])
       place('lobbyPalm' + i, WK.plant, LOB.x + px, 0, pz, ry, { parent: gL, h: 1.6, solid: [0.5, 0.5, 1.2] });

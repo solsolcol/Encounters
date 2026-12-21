@@ -2137,13 +2137,20 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
    on 14 Dec, it drew episode 4 chapter 5's SMELL as a page-sized dark oval over its film at the gate); build 128 (deploy
    `6b28121138256180fcd1e44f`), his R31, an engine fix: a change of chapter set Spirit Vision up from the LAST chapter's
    declaration (since 20 Nov; episode 5 chapter 4 entered from chapter 3 had no sound at all in it), and episode 5 chapters 1 to 3
-   given Spirit Vision's bed, music and heart. Its tracker **docs/V33.0-E5C5-BUILD.md** (read it first: M9's log). Waiting on his ear: the thirteen pieces of music, two takes each, on a page (https://claude.ai/artifact/WWLFYbexPVuTs6d9mdSLJp). **`src/chapters/e5/e5c5.js` is GENERATED** by masters/v33.0/assemble.py from masters/v33.0/parts/*.js: edit the parts, never the chapter file.
+   given Spirit Vision's bed, music and heart. Builds 129 to 137 (21 Dec 2026, R33 to R50): the AAA pass's waves, kept platonic
+   (R37), the banging heard and marked with the mirror shaking (R48, R50), the windows' walls whole (R49), her deeper in the
+   lobby's chair (R38). HIS R41 TO R47 AND R51 TO R54 (the films shot as one connected movie, an auteur's framing; the
+   people talking far more): docs/V33.0-E5C5-DIRECTION.md, read first. Its tracker **docs/V33.0-E5C5-BUILD.md** (read it first: M9's log). Waiting on his ear: the thirteen pieces of music, two takes each, on a page (https://claude.ai/artifact/WWLFYbexPVuTs6d9mdSLJp). **`src/chapters/e5/e5c5.js` is GENERATED** by masters/v33.0/assemble.py from masters/v33.0/parts/*.js: edit the parts, never the chapter file.
 
 ### Docs every session uses
 
-- **THE SHEET IS v186, PUBLISHED 21 Dec 2026** (`masters/v33.0/masterz-text-v186.xlsx`: v185 with build 135's words, the
+- **THE SHEET IS v187, PUBLISHED 21 Dec 2026** (`masters/v33.0/masterz-text-v187.xlsx`: v186 with build 136's words, her
+  window text formal (R39: `voice.ch55t1` "Checked in safely. See you at breakfast tomorrow.", `voice.zv55t1` "Noted. Breakfast
+  at seven."); 17,489 cells read back, 0 mismatched). The link to give Chad:
+  https://docs.google.com/spreadsheets/d/1QXGHMPAXLcFfBBkXfSx1wmdRZWbGAcpQd9OYAro6zT4/edit
+  v186 before it (`masters/v33.0/masterz-text-v186.xlsx`: v185 with build 135's words, the
   finale kept strictly platonic (R37): "grab her arm" for "catch her" (EPISODE 5 3 changed) and her three lines said again
-  (`voice.ch55a6`, `ch55a7`, `ch55c4`); 17,489 cells read back, 0 mismatched). The link to give Chad:
+  (`voice.ch55a6`, `ch55a7`, `ch55c4`); 17,489 cells read back, 0 mismatched):
   https://docs.google.com/spreadsheets/d/1RmxzHBdbkMrQGrp-OfIe8loF7UwNvrQ562s2MUq2L98/edit
   v185 before it (`masters/v33.0/masterz-text-v185.xlsx`: v184 with build 132's words, the
   finale's sound and story wave (R33): the opening titles, her first text, the season's credits (EPISODE 5 14 added) and four
