@@ -814,7 +814,8 @@
      chapter 5's knock asks it from inside its film; the answer is kept for the check */
   const fiChoose = (c, s, api) => {
     const { fade, eventWait } = api;
-    eventWait(0.3, { kind: 'pick', options: ['Open it', 'Leave it'], secs: 1.2, quiet: 1 }, r => { window.__chooseR = r; });
+    /* (v33.0, the ninety-sixth seam: the check may ask its moment to let the film run on slowly, `slow`) */
+    eventWait(0.3, Object.assign({ kind: 'pick', options: ['Open it', 'Leave it'], secs: 1.2, quiet: 1 }, window.__chooseSlow ? { slow: window.__chooseSlow } : {}), r => { window.__chooseR = r; });
     fade(0.8, 1.4, 0, 1);
     c.keepFade = true;
     c.endFade = 1;

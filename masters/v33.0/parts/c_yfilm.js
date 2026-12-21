@@ -391,7 +391,7 @@
         },
         /* (the lens's own turn, which only an ending's knock aside writes, given back however the film ends: a skip in the
            middle of a knock leaves no frame after it to take it back) */
-        end() { F1.film = ''; camera.rotation.y = 0; if (kit && kit.press) kit.press(0); for (const n of Object.keys(WORLD.ROOMS)) { WORLD.mirrorPose(n, 'hang'); WORLD.mirrorAt(n, 0); } exReset(); if (onEnd) onEnd(); }
+        end() { F1.film = ''; camera.rotation.y = 0; if (kit && kit.press) kit.press(0); for (const n of Object.keys(WORLD.ROOMS)) { WORLD.mirrorPose(n, 'hang'); WORLD.mirrorAt(n, 0); if (WORLD.mirrorMarks) WORLD.mirrorMarks(n, null); } exRoomOff(); exReset(); if (onEnd) onEnd(); }
       };
     }
     /* (M6) THE EXCHANGE'S LIVE STATE (the plan's 9.5; written by y_endings.js's exchange as he answers, read by the ending's
@@ -405,14 +405,72 @@
        frame of the exchange's track */
     const EX0 = () => ({ on: false, shake: 0, ripple: 0, press: 0, pc: [0.44, 0.58], crack: 0, crackS: 2.4, tilt: 0, pose: 'hang', jolt: 0, joltAt: 0,
                          black: false, late: false, flinch: false, flinch1At: null, flinch2At: null, lastT: 0, pulled: false,
-                         voice: 0, echo: false, cue: false, bangAt: -9, tapAt: -9, ep: 0, epT: 0, ans: 0, ewLast: 0 });
+                         voice: 0, echo: false, cue: false, bangAt: -9, tapAt: -9, ep: 0, epT: 0, ans: 0, ewLast: 0,
+                         mk: null, mkEnd: -9, eph: '', eh: 0, esh: null, hurtAt: -9 });
     const EX = EX0();
     function exReset() { Object.assign(EX, EX0()); if (EXGR.on && WORLD.gradeOver) { EXGR.on = false; WORLD.gradeOver(null, 0); } }
+    /* (R32 and R33, 21 Dec 2026: the AAA pass's C1, ANSWER IT ON THE GLASS) THE KNOCKS' MARKS, from the round's live state (EX.mk,
+       laid by y_endings.js; the engine's echo kind `bare`, its `onFrame` giving the round's phase and its light's place): each
+       mark blooms where its knock lands and waits dimmed once his turn comes; a ring closes on it as his answer to it comes
+       due; it burns white as he answers it, splits red where he let it pass; the last two rounds' knocks come from the room
+       (the headboard, the ceiling, the door), and their marks only rise on the glass as his turn comes. Gone over half a
+       second after the round */
+    /* (R32 and R33, 21 Dec 2026: the AAA pass's C3, THE ROOM ANSWERS HOW HE PLAYS) each knock let pass and each round lost is
+       felt in her room (EX.hurtAt, the night's record REC): her lamps dip and stutter and come back; the television comes on to
+       static (seen in the glass, behind him) and stays on once a round is lost; her curtain stirs as if a window had opened;
+       clean rounds let them settle; and after the exchange the room keeps what the night did (her lamps low after many
+       misses, out after five; the set left hissing after a lost round). A function of the wall clock while the exchange runs,
+       of the record after it; given back at the film's end */
+    const ROOMFX = { lamp: 1, c0: null };
+    function exRoom(now, t, during, after) {
+      const R = WORLD.ROOMS && WORLD.ROOMS.r916; if (!R || !WORLD.tvStatic) return;
+      let lamp = 1, snow = 0, sway = 0;
+      if (during) { const dt = Math.max(0, now - EX.hurtAt), hit = Math.exp(-dt * 1.8);
+        lamp = (1 - 0.75 * hit * (0.55 + 0.45 * Math.sin(now * 41) * Math.sin(now * 17.3))) * (1 - 0.06 * Math.min(6, REC.missed));
+        snow = REC.held > 0 ? 0.5 + 0.3 * Math.exp(-dt * 1.2) : (REC.missed > 0 ? 0.65 * Math.exp(-dt * 2.4) : 0);
+        sway = 0.07 * Math.exp(-dt * 0.9) * Math.sin(now * 3.1) * (REC.missed > 0 ? 1 : 0); }
+      else if (after) { lamp = REC.missed >= 5 ? 0.04 : 1 - 0.07 * Math.min(4, REC.missed); snow = REC.held > 0 ? 0.32 : 0; }
+      if (Math.abs(lamp - ROOMFX.lamp) > 0.01) { ROOMFX.lamp = lamp; WORLD.light('r916Lamp', lamp >= 0.995 ? null : lamp); }
+      WORLD.tvStatic('r916', snow, now);
+      if (ROOMFX.c0 == null && Math.abs(sway) > 0.001) ROOMFX.c0 = R.drawn || 0;
+      if (ROOMFX.c0 != null) { WORLD.curtainsAt('r916', ROOMFX.c0 + sway); if (Math.abs(sway) < 0.001) ROOMFX.c0 = null; }
+    }
+    function exRoomOff() { if (ROOMFX.lamp !== 1) { ROOMFX.lamp = 1; WORLD.light('r916Lamp', null); } if (WORLD.tvStatic) WORLD.tvStatic('r916', 0); if (ROOMFX.c0 != null) { WORLD.curtainsAt('r916', ROOMFX.c0); ROOMFX.c0 = null; } }
+    function exMarks(now) {
+      const M = EX.mk; if (!M) return null;
+      const fade = EX.mkEnd > 0 ? 1 - c01((now - EX.mkEnd) / 0.6) : 1;
+      if (fade <= 0) { EX.mk = null; return null; }
+      const ans = EX.eph === 'answer' || EX.eph === 'done';
+      return M.map((m, j) => {
+        const callK = m.callAt != null ? c01((now - m.callAt) / 0.12) : 0;
+        const frost = m.byEar ? (EX.eph === 'cue' || ans ? 0.55 : 0) : callK * (EX.eph === 'call' ? 1 : 0.55);
+        let ring = 0;
+        if (EX.eph === 'answer' && m.hitAt == null && m.missAt == null && EX.esh && Number.isFinite(EX.esh[j])) { const d = EX.esh[j] - EX.eh; ring = d >= -0.03 ? 1 - c01(d / 0.2) : 0; }
+        const hit = m.hitAt != null ? (m.g === 'perfect' || m.g === 'great' ? 1 : 0.7) * (0.45 + 0.55 * Math.exp(-(now - m.hitAt) * 2.2)) : 0;
+        const miss = m.missAt != null ? c01((now - m.missAt) / 0.15) : 0;
+        return { x: m.x, y: m.y, frost: frost * fade, ring: ring * fade, hit: hit * fade, miss: miss * fade, seed: m.seed };
+      });
+    }
     /* (R32 and R33, 21 Dec 2026: the AAA pass's A1, each moment its own colour) THE EXCHANGE'S OWN LOOK: the room goes cold as
        the glass takes him (its shadows blue, its colour drained a little, the edges closing), whitens as the connection comes
        (the glow up, the highlights softer: "I could see, I could hear ... but I couldn't control my body"), and is given back
        in the quiet. A function of the film's clock laid over the room's own look each frame (WORLD.gradeOver; endPic's exGrade),
        taken off whenever the exchange's state is put back */
+    /* (R32 and R33, 21 Dec 2026: the AAA pass's C4) THE MOMENTS TAUGHT WHERE THEY FIRST COME: the kinds taught this sitting
+       (a quick moment's brief, with START, at the first quick moment of the sitting; after a reload, at the first again) */
+    const TAUGHT55 = new Set();
+    /* A QUICK MOMENT MADE BIG: while its ring closes the film runs on at a fifth of its pace (the engine's ninety-sixth seam,
+       `slow`), the colour drains from the edges in and his heart is heard; all of it given back as it resolves (`back` the
+       cold to return to: DON'T MOVE's own where a quick moment comes inside it, whose heart then beats on) */
+    const QUICKSLOW = { k: 0.2, w: 0.35 };
+    function quickOpen(K, o, back = 0) {
+      if (!TAUGHT55.has('quick')) { TAUGHT55.add('quick'); const fine = !!(document.body && document.body.classList.contains('finePtr'));
+        Object.assign(o, { label: DATA.words.quickTitle, brief: fine ? DATA.words.quickBriefKey : DATA.words.quickBrief }); }
+      if (!K) return;
+      if (K.chill) K.chill(0.55, { secs: 0.15, cine: true });
+      if (K.pulse && !back) K.pulse({ bpm: 140, erratic: 0.1, secs: 0.4, sound: 'u55heart', vol: 0.6 });
+    }
+    function quickShut(K, back = 0) { if (!K) return; if (K.chill) K.chill(back, { secs: 0.5, cine: true }); if (K.pulse && !back) K.pulse(null); }
     const EXGR = { on: false, cold: { contrast: 0.38, sat: 0.82, glow: 0.6, vignette: 0.52, shadow: [0.8, 0.93, 1.18], high: [0.94, 1.0, 1.1] } };
     /* THE NIGHT'S RECORD of the exchange (the card at the end reads it: the plan's 9.6; CP6.3): clean answers of seven, held
        past the window, early, flinches, the mirror caught (true, false or null where there was no catch), A's door, a
@@ -741,7 +799,15 @@
         onFrame = (t) => { hideF(cast.cheryl); const k = c01((t - T.vis - 0.6) / (T.out - T.vis - 0.6)); WORLD.mirrorAt('r916', t < T.out ? 0.8 * (1 - k) : 0, t, -1, smo(k)); };
       }
       keys = keys.concat(ends);
-      return stubFilm('glimpse' + n, keys, [[0, was], [T.vis, look], [T.back, was]], onFrame, post, () => { WORLD.mirrorAt('r916', 0); hideF(cast.cheryl); });
+      /* (R33, the AAA pass's C4: "play as visions") THE VISION'S OWN LOOK over the place's while it shows (GRADES.VISION: drained,
+         cold, its light blooming, a heavy dark edge, coarse grain), laid on its cut and given back on the cut home; its flicker,
+         its shutter and its sound are the film's (z_tail.js filmGlimpse) */
+      const post0 = post, visGr = { on: false };
+      post = (t) => { if (post0) post0(t);
+        const v = t >= T.vis && t < T.back;
+        if (v !== visGr.on && WORLD.gradeOver) { visGr.on = v; WORLD.gradeOver(v ? GRADES.VISION : null, 0); } };
+      return stubFilm('glimpse' + n, keys, [[0, was], [T.vis, look], [T.back, was]], onFrame, post, () => { WORLD.mirrorAt('r916', 0); hideF(cast.cheryl);
+        if (visGr.on && WORLD.gradeOver) { visGr.on = false; WORLD.gradeOver(null, 0); } });
     }
 
     /* ================================================================ F2 · THE MIRROR (the plan's 8; its clock MR55): his look
@@ -1080,8 +1146,11 @@
           /* (M6) the exchange drives the mirror from its live state; before it and after it, the film's own clock */
           if (EX.on) { const now = performance.now() / 1000;
             WORLD.mirrorPose('r916', EX.pose); WORLD.mirrorAt('r916', EX.shake, now, -1, EX.tilt);
-            WORLD.mirrorFx('r916', { ripple: EX.ripple, t: now, side: -1, press: EX.press, pc: EX.pc, crack: EX.crack, crackS: EX.crackS }); }
-          else { WORLD.mirrorPose('r916', EX.pose); WORLD.mirrorAt('r916', t >= T.link && t < T.quiet ? 0.6 : 0, t, -1, 0); }
+            WORLD.mirrorFx('r916', { ripple: EX.ripple, t: now, side: -1, press: EX.press, pc: EX.pc, crack: EX.crack, crackS: EX.crackS });
+            if (WORLD.mirrorMarks) WORLD.mirrorMarks('r916', exMarks(now));
+            exRoom(now, t, true, false); }
+          else { WORLD.mirrorPose('r916', EX.pose); WORLD.mirrorAt('r916', t >= T.link && t < T.quiet ? 0.6 : 0, t, -1, 0); if (WORLD.mirrorMarks) WORLD.mirrorMarks('r916', null);
+            exRoom(performance.now() / 1000, t, false, Number.isFinite(T.quiet) && t >= T.quiet); }
         } else if (t < T.after) {
           /* the lobby: the clerk behind his desk; she at the counter beside him, on the guests' side (the draft stood her behind
              it, out of sight, and never showed him at all) */
@@ -1111,7 +1180,9 @@
     /* ================================================================ WHAT THE OTHER PIECES TAKE FROM HERE */
     const FILMSAPI = {
       films: { open: picOpen, knock: picKnock, knockB: picKnockB, mirror: picMirror, mirrorB: picMirrorB, glimpse: picGlimpse, tripAt, hookAt, doorAt },
-      end: endPic, ex: EX, exReset, rec: REC, recReset,
+      end: endPic, ex: EX, exReset, rec: REC, recReset, quickOpen, quickShut, QUICKSLOW,
+      /* (R33's C4) a glimpse coming true: the vision's own look laid over the place's for a moment (y_endings.js glimFlash) */
+      visionLook: (on, secs = 0) => { if (WORLD.gradeOver) WORLD.gradeOver(on ? GRADES.VISION : null, secs); },
       helpers: { track: f1Track, look: f1Look, lens: f1Lens, aim: f1Aim, levels: f1Levels },
       state: () => ({ film: F1.film, shot: F1.shot, look: F1.lit, seg: F1.film ? F1.seg : null }),
       people: () => people, shot: () => F1.shot

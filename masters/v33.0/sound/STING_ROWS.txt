@@ -29,6 +29,8 @@
   u55doorshut: ['u55doorshut', 1],  // fx, 1.84 s, cue ~0.8: a hotel room door shutting; its hit at 0.23 s
   u55exhale: ['u55exhale', 1],      // fx, 3.89 s, cue ~0.8: the quiet: a long exhale; its hit at 0.54 s
   u55gasp: ['u55gasp', 1],          // fx, 1.21 s, cue ~0.8: a breath held too long, let go; its hit at 0.24 s
+  u55glim: ['u55glim', 1],          // fx, 2.25 s, cue ~0.8: a glimpse: the vision's own sound as it flashes in, and again when what it showed comes true (R33's C4); its hit at 0.71 s
+  u55glimhum: ['u55glimhum', 1],    // loop, 7.63 s, cue ~0.7: a glimpse's thing in Spirit Vision: a faint hum, louder nearer, to be found by (R33's C4) (a loop)
   u55heart: ['u55heart', 1],        // loop, 1.23 s, cue ~0.7: DON'T MOVE: his heartbeat (a loop)
   u55ice: ['u55ice', 1],            // fx, 2.89 s, cue ~0.8: the ice machine down the corridor (the chapter clock); its hit at 0.04 s
   u55inhale: ['u55inhale', 1],      // fx, 1.01 s, cue ~0.8: HOLD YOUR BREATH: the breath taken; its hit at 0.24 s

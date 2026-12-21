@@ -9175,7 +9175,11 @@ function evPickFrame(e, o) {
    finger anywhere (every finger its own), a click, Space, E, Enter, F, J or K, each by its own time stamp, on the event's own
    clock (which a briefing holds and a hidden tab never moves). A tap is given to the nearest dot not yet answered within the
    ladder's last step; else it is a stray. Taps before the answer's light sets off are never counted against him. A dot let
-   pass is told once its last step has gone by. No chapter before episode 5 chapter 5 opens one */
+   pass is told once its last step has gone by. No chapter before episode 5 chapter 5 opens one.
+   v33.0 (R33 of that chapter, the AAA pass's C1: "ANSWER IT on the mirror itself"): `bare: true` takes the line, its dots and
+   its light off the screen (the word stays), the chapter drawing the round where it happens; `onFrame(ph, h, shares)` told
+   every frame of the round its phase ('ready', 'call', 'cue', 'answer', 'done'), the light's place along the line (0..1) and
+   each dot's own place on it, so what the chapter draws keeps the line's time. Both absent: exactly as before */
 const ECHO_GRADES = ['perfect', 'great', 'good', 'slight'];
 function evEchoBuild(e) {
   const o = e.o, el = $('evEcho'), D = EV_DEFAULT.echo;
@@ -9192,12 +9196,13 @@ function evEchoBuild(e) {
   e.ecDone = Math.max(e.ecAns0 + e.ecSpan, e.ecAns0 + e.ecPre + last + lim + 0.02);
   e.ecStruck = 0; e.ecCued = false; e.ecG = new Array(e.ecN).fill(null); e.ecErr = new Array(e.ecN).fill(null);
   e.ecExtra = 0; e.ecEarly = 0; e.ecTaps = 0; e.ecXAt = -9; e.ecEAt = -9; e.ecEnd = -1; e.ecBuilt = true; e.ecEls = [];
+  e.ecShares = e.ecB.map(b => (e.ecPre + b) / e.ecSpan); e.ecBare = !!o.bare;
   if (!el) return;
   const bar = el.querySelector('.ebar');
   if (bar) { bar.querySelectorAll('.ebead').forEach(b => b.remove());
     e.ecEls = e.ecB.map(b => { const d = document.createElement('i'); d.className = 'ebead'; d.style.left = (100 * (e.ecPre + b) / e.ecSpan).toFixed(2) + '%'; bar.appendChild(d); return d; }); }
   el.style.setProperty('--eh', '0');
-  el.className = 'ready';
+  el.className = (e.ecBare ? 'bare ' : '') + 'ready';
   const w = el.querySelector('.ew'); if (w) w.textContent = o.listenWord || T('event.echoListen');
 }
 /* a tap, on the event's own clock: the stamp read against the last drawn frame's (a tap between frames lands where it was made) */
@@ -9252,7 +9257,8 @@ function evEchoFrame(e, o) {
   let rep = null;
   if (ph === 'done') { rep = evEchoReport(e); if (e.ecEnd < 0) e.ecEnd = t; }
   if (el) { el.style.setProperty('--eh', Math.max(0, Math.min(1, h)).toFixed(4));
-    el.className = ph + (t - e.ecXAt < 0.18 ? ' xtra' : '') + (t - e.ecEAt < 0.3 ? ' soon' : '') + (rep ? (rep.ok ? ' ok' : ' bad') : ''); }
+    el.className = (e.ecBare ? 'bare ' : '') + ph + (t - e.ecXAt < 0.18 ? ' xtra' : '') + (t - e.ecEAt < 0.3 ? ' soon' : '') + (rep ? (rep.ok ? ' ok' : ' bad') : ''); }
+  if (typeof o.onFrame === 'function') { try { o.onFrame(ph, Math.max(0, Math.min(1, h)), e.ecShares); } catch (err) { console.warn('echo onFrame failed', err); } }
   if (rep && t - e.ecEnd >= Math.max(0, Number.isFinite(+o.hold) ? +o.hold : 0)) evResolve({ ok: rep.ok, score: rep.score });
 }
 function evEchoReport(e) {
@@ -22087,6 +22093,8 @@ const STING_SAMPLE = {
   u55doorshut: ['u55doorshut', 1],  // fx, 1.84 s, cue ~0.8: a hotel room door shutting; its hit at 0.23 s
   u55exhale: ['u55exhale', 1],      // fx, 3.89 s, cue ~0.8: the quiet: a long exhale; its hit at 0.54 s
   u55gasp: ['u55gasp', 1],          // fx, 1.21 s, cue ~0.8: a breath held too long, let go; its hit at 0.24 s
+  u55glim: ['u55glim', 1],          // fx, 2.25 s, cue ~0.8: a glimpse: the vision's own sound as it flashes in, and again when what it showed comes true (R33's C4); its hit at 0.71 s
+  u55glimhum: ['u55glimhum', 1],    // loop, 7.63 s, cue ~0.7: a glimpse's thing in Spirit Vision: a faint hum, louder nearer, to be found by (R33's C4) (a loop)
   u55heart: ['u55heart', 1],        // loop, 1.23 s, cue ~0.7: DON'T MOVE: his heartbeat (a loop)
   u55ice: ['u55ice', 1],            // fx, 2.89 s, cue ~0.8: the ice machine down the corridor (the chapter clock); its hit at 0.04 s
   u55inhale: ['u55inhale', 1],      // fx, 1.01 s, cue ~0.8: HOLD YOUR BREATH: the breath taken; its hit at 0.24 s
@@ -22666,10 +22674,14 @@ function cineUpdate() {
   const now = performance.now();
   let rdt = (now - c.last) / 1000;
   c.last = now;
-  if (c.paused) rdt = 0;
+  /* v33.0 (the ninety-sixth seam; R33 of episode 5 chapter 5, the AAA pass's C4: "a quick moment slows the world"): an
+     eventWait asking `slow: { k, w }` lets its film run on at k of the wall's pace while the moment is open, to w seconds
+     past the moment and no further; a moment that asks nothing stands the film still, exactly as before */
+  if (c.paused) rdt = c.slowK > 0 ? rdt * c.slowK : 0;
   rdt = Math.min(rdt, 0.5);          // a stalled frame advances, never leaps
   const before = c.t;
   c.t = Math.min(c.t + rdt, c.dur);
+  if (c.paused && c.slowK > 0) c.t = Math.max(before, Math.min(c.t, c.slowTo));
   /* v23.0: a step that PAUSES the film (eventWait) is a wall in its clock. A slow frame advances up to half a second,
      and the pass that ran the pausing step went on to run every step, track and sting after it up to the new time — on
      a phone at a few frames a second, episode 3 chapter 5's surfacing (its light, its camera, its gasp) ran before
@@ -22896,9 +22908,11 @@ function sceneApi(c) {
     eventWait: (at, opts, onDone) => {
       step(at, () => {
         if (c.skipped) { if (typeof onDone === 'function') onDone({ kind: opts && opts.kind, ok: false, skipped: true }); return; }
-        const mine = cine; if (mine) mine.paused = true;
+        const mine = cine; if (mine) { mine.paused = true;
+          const sl = opts && opts.slow, k = sl ? +sl.k : 0;
+          if (Number.isFinite(k) && k > 0) { mine.slowK = Math.min(1, k); mine.slowTo = Math.min(mine.dur, mine.t + Math.max(0, +sl.w || 0)); } else mine.slowK = 0; }
         kitEvent(opts).then(r => {
-          if (cine === mine && mine) { mine.paused = false; mine.last = performance.now(); }
+          if (cine === mine && mine) { mine.paused = false; mine.slowK = 0; mine.last = performance.now(); }
           if (typeof onDone === 'function') onDone(r);
         });
       });
@@ -25951,7 +25965,7 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
                    active: () => !!cine,
                    t: () => (cine ? cine.t : -1),
                    dur: () => (cine ? cine.dur : 0),
-                   seek: (t) => { if (cine) { cine.paused = true; cine.t = t; cineSeek(t); } },
+                   seek: (t) => { if (cine) { cine.paused = true; cine.slowK = 0; cine.t = t; cineSeek(t); } },
                    resume: () => { if (cine) { cine.paused = false; cine.last = performance.now(); } },
                    skip: skipCine,
                    noSkip: () => !!(cine && cine.noSkip),   // v23.0 (S41)

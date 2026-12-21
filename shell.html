@@ -2073,6 +2073,33 @@ body.evbrief .soundBtn{visibility:hidden!important}
   51%{transform:translate(0,-6px) scale(.8)}53%{transform:translate(0,-6px) scale(1)}58%{transform:translate(50px,-6px) scale(1)}59.3%{transform:translate(50px,-6px) scale(.8)}
   61%{transform:translate(50px,-6px) scale(1)}66.5%{transform:translate(100px,-6px) scale(1)}67.7%{transform:translate(100px,-6px) scale(.8)}
   69.5%{opacity:1;transform:translate(100px,-6px) scale(1)}80%,100%{opacity:0;transform:translate(110px,10px)}}
+/* v33.0 (R33 of episode 5 chapter 5, the AAA pass's C1) · ANSWER IT ON THE GLASS's picture (`echoglass`): a small mirror; three
+   marks bloom on it one by one as it knocks and wait dimmed; then a ring closes on each in turn and a fingertip taps below as it
+   closes, the mark burning white (6 s, the echo picture's own beats) */
+#evDemo.echoglass .d5el,#evDemo.echoglass .d5e1,#evDemo.echoglass .d5e2,#evDemo.echoglass .d5e3,#evDemo.echoglass .d5ef{display:block}
+#evDemo.echoglass .d5el{left:72px;top:4px;width:76px;height:50px;border-radius:2px;background:linear-gradient(160deg,#2a3038,#12161c);
+  box-shadow:0 0 0 3px #3a2a1e,inset 0 0 12px rgba(0,0,0,.6)}
+#evDemo.echoglass .d5e1,#evDemo.echoglass .d5e2,#evDemo.echoglass .d5e3{width:12px;height:12px;margin-left:-6px;border:0;background:transparent;box-shadow:none}
+#evDemo.echoglass .d5e1{left:92px;top:12px;animation:d5G1 6s linear infinite}
+#evDemo.echoglass .d5e2{left:128px;top:18px;animation:d5G2 6s linear infinite}
+#evDemo.echoglass .d5e3{left:106px;top:34px;animation:d5G3 6s linear infinite}
+#evDemo.echoglass .d5e1::after,#evDemo.echoglass .d5e2::after,#evDemo.echoglass .d5e3::after{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;
+  margin:-15px 0 0 -15px;border-radius:50%;box-sizing:border-box;border:1.5px solid rgba(220,235,255,.95);opacity:0}
+#evDemo.echoglass .d5e1::after{animation:d5GR1 6s linear infinite}
+#evDemo.echoglass .d5e2::after{animation:d5GR2 6s linear infinite}
+#evDemo.echoglass .d5e3::after{animation:d5GR3 6s linear infinite}
+#evDemo.echoglass .d5ef{left:101px;top:56px;animation:d5GF 6s linear infinite}
+@keyframes d5G1{0%,10.5%{background:transparent;box-shadow:none}11%,40%{background:rgba(196,214,242,.9);box-shadow:0 0 9px rgba(170,200,240,.8)}
+  42%,50.5%{background:rgba(196,214,242,.4);box-shadow:none}51%,92%{background:#fff;box-shadow:0 0 12px rgba(255,248,230,.95)}97%,100%{background:transparent;box-shadow:none}}
+@keyframes d5G2{0%,18.8%{background:transparent;box-shadow:none}19.3%,40%{background:rgba(196,214,242,.9);box-shadow:0 0 9px rgba(170,200,240,.8)}
+  42%,58.8%{background:rgba(196,214,242,.4);box-shadow:none}59.3%,92%{background:#fff;box-shadow:0 0 12px rgba(255,248,230,.95)}97%,100%{background:transparent;box-shadow:none}}
+@keyframes d5G3{0%,27.2%{background:transparent;box-shadow:none}27.7%,40%{background:rgba(196,214,242,.9);box-shadow:0 0 9px rgba(170,200,240,.8)}
+  42%,67.2%{background:rgba(196,214,242,.4);box-shadow:none}67.7%,92%{background:#fff;box-shadow:0 0 12px rgba(255,248,230,.95)}97%,100%{background:transparent;box-shadow:none}}
+@keyframes d5GR1{0%,44%{opacity:0;transform:scale(1)}45%{opacity:.95;transform:scale(1)}51%{opacity:.95;transform:scale(.4)}52%,100%{opacity:0;transform:scale(.4)}}
+@keyframes d5GR2{0%,52.3%{opacity:0;transform:scale(1)}53.3%{opacity:.95;transform:scale(1)}59.3%{opacity:.95;transform:scale(.4)}60.3%,100%{opacity:0;transform:scale(.4)}}
+@keyframes d5GR3{0%,60.7%{opacity:0;transform:scale(1)}61.7%{opacity:.95;transform:scale(1)}67.7%{opacity:.95;transform:scale(.4)}68.7%,100%{opacity:0;transform:scale(.4)}}
+@keyframes d5GF{0%,42%{opacity:0;transform:translate(0,8px) scale(1)}46%{opacity:1;transform:translate(0,0) scale(1)}50%{transform:scale(1)}51%{transform:scale(.8)}53%{transform:scale(1)}
+  58%{transform:scale(1)}59.3%{transform:scale(.8)}61%{transform:scale(1)}66.5%{transform:scale(1)}67.7%{transform:scale(.8)}69.5%{opacity:1;transform:scale(1)}80%,100%{opacity:0;transform:translate(0,8px) scale(1)}}
 /* (build 7 of the finale: three things in turn on one 6 s loop, each where the eye already is: the moth flies to a pale
    lamp and lights it (a choice that changes what happens), a ring closes on a mark and a fingertip taps as it meets
    (a quick moment), the fingertip rests in a ring and stays still (keep still). The first cut drew a lamp the colour
@@ -2171,6 +2198,7 @@ body.finePtr #evPick .pkey{display:inline-block}
 #evEcho.soon .ew{transform:scale(1.14);text-shadow:0 1px 3px #000,0 0 16px rgba(255,140,120,.7);transition:transform .08s}   /* (a tap before his turn: LISTEN pulses, so he waits) */   /* (the round over: its word goes, the line's own light says how it went) */
 #evEcho.cue .ew,#evEcho.answer .ew{color:#fff}
 #evEcho .ebar{position:absolute;left:0;right:0;bottom:6px;height:30px}
+#evEcho.bare .ebar{display:none}   /* (v33.0, the AAA pass's C1: the round drawn where it happens, by the chapter; the word stays) */
 #evEcho .eline{position:absolute;left:0;right:0;top:14px;height:2px;border-radius:1px;background:rgba(232,226,212,.34);
   box-shadow:0 0 6px rgba(0,0,0,.7);transition:background .12s,box-shadow .12s}
 #evEcho.xtra .eline{background:rgba(255,110,90,.85);box-shadow:0 0 10px rgba(255,90,72,.6)}
@@ -2210,6 +2238,13 @@ body.finePtr #evPick .pkey{display:inline-block}
   background:radial-gradient(circle,rgba(255,222,156,.6),rgba(255,204,124,.22) 42%,rgba(255,200,120,0) 70%);opacity:0;animation:mGlow var(--mT) ease-out forwards}
 #moth .mbug{position:absolute;left:11px;top:12px;width:32px;height:22px;z-index:1;filter:drop-shadow(0 0 4px rgba(255,238,206,.7));
   animation:mFly var(--mT) cubic-bezier(.3,.6,.4,1) forwards}
+/* (R33 of the finale, the AAA pass's D2) the moth's soft trail of light: three motes flying its own path a moment behind it,
+   each fainter, held at its start until it sets off (fill both) */
+#moth .mtr{position:absolute;left:21px;top:17px;width:12px;height:12px;border-radius:50%;z-index:0;
+  animation:mFly var(--mT) cubic-bezier(.3,.6,.4,1) both}
+#moth .mtr1{background:radial-gradient(circle,rgba(255,240,206,.62),rgba(255,226,170,0) 70%);animation-delay:.07s}
+#moth .mtr2{background:radial-gradient(circle,rgba(255,236,200,.4),rgba(255,226,170,0) 70%);animation-delay:.14s}
+#moth .mtr3{background:radial-gradient(circle,rgba(255,232,194,.24),rgba(255,226,170,0) 70%);animation-delay:.21s}
 #moth .mwl,#moth .mwr{position:absolute;top:0;width:16px;height:22px;
   background:radial-gradient(circle at 50% 38%,rgba(120,100,78,.62) 0 1.7px,rgba(0,0,0,0) 2.7px),linear-gradient(170deg,#F8F2E4 0%,#E4D9C1 58%,#C8BB9D 100%);
   animation:mFlap .15s ease-in-out infinite alternate}
@@ -5597,7 +5632,7 @@ body.finePtr .galPull,body.finePtr .galEndHint{display:block}
 
 <!-- v7.0: a reaction event — tap, hold, mash, timed, heartbeat, focus, sequence -->
 <!-- v33.0: THE MOTH (seam 92): a pale moth flying up to a lamp at the top right; under it, once, the words -->
-<div id="moth" aria-hidden="true"><i class="mlamp"></i><i class="mglow"></i><span class="mbug"><i class="mwl"></i><i class="mwr"></i><i class="mbody"></i></span><span class="msay"></span></div>
+<div id="moth" aria-hidden="true"><i class="mlamp"></i><i class="mglow"></i><i class="mtr mtr1"></i><i class="mtr mtr2"></i><i class="mtr mtr3"></i><span class="mbug"><i class="mwl"></i><i class="mwr"></i><i class="mbody"></i></span><span class="msay"></span></div>
 <div id="event" class="layer hide">
   <div class="evpanel">
     <span class="stencil" id="evLabel"></span>

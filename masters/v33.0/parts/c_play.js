@@ -236,10 +236,10 @@
        words name the input for the device (v18.5) */
     function nightCard(then) {
       if (play.found.has('n') || !kit || !kit.event) { then(); return; }
-      const run = play.run, finger = TOUCHY || !(document.body && document.body.classList.contains('finePtr'));
+      const run = play.run;
       play.busy = true;
       const go = () => { if (!live(run)) return; play.busy = false; got('n'); then(); };
-      const ev = kit.event({ kind: 'guard', label: W.nightTitle, demo: 'night', brief: W.nightBrief + '\n' + (finger ? W.nightTouch : W.nightKey) });
+      const ev = kit.event({ kind: 'guard', label: W.nightTitle, demo: 'night', brief: W.nightBrief });
       if (ev && ev.then) ev.then(go, go); else go();
     }
     function putBag() {
@@ -333,7 +333,7 @@
       const run = play.run;
       const answered = (pipes) => {
         if (!live(run)) return;
-        if (kit && kit.moth) { kit.moth({}); sfx55('u55moth', 0.6); }
+        if (kit && kit.moth) { kit.moth({ say: pipes ? W.mothPipes : W.mothTruth }); sfx55('u55moth', 0.6); }
         if (pipes) got('P');
         book('hers');
         film('knockB', () => { play.busy = false; worldPhase('hers'); BEDS.where = 'hers'; hersBegin([]); });
@@ -438,10 +438,10 @@
        its clock by its picture, c_yfilm.js; a film that asks nothing keeps what was playing); under the cards after an
        ending by the cards' (the lesson card's bed; the season's close once the episode card is up). Eased on wall time.
        (a bed's short name is never a sound's name: the assembler reads quoted names) */
-    const BED_NAMES = ['ac', 'cor', 'city', 'lobby', 'street', 'taxi', 'room', 'xlow', 'xhigh', 'xheld', 'card', 'close'];
+    const BED_NAMES = ['ac', 'cor', 'city', 'lobby', 'street', 'taxi', 'room', 'xlow', 'xhigh', 'xheld', 'card', 'close', 'glim'];
     const BED_SND = { ac: 'u55bac', cor: 'u55bcor', city: 'u55bcity', lobby: 'u55blobby', street: 'u55bstreet', taxi: 'u55btaxi',
-                      room: 'u55mroom', xlow: 'u55chant', xhigh: 'u55mxhigh', xheld: 'u55mxheld', card: 'u55mcard', close: 'u55mclose' };   // (R28: the exchange's low layer is his whispered chant, never the struck drum heard as "a marching band")
-    const BED_EASE = { ac: 1.0, cor: 1.0, city: 1.0, lobby: 1.0, street: 1.0, taxi: 1.0, room: 2.0, xlow: 0.6, xhigh: 0.5, xheld: 1.2, card: 2.0, close: 1.6 };
+                      room: 'u55mroom', xlow: 'u55chant', xhigh: 'u55mxhigh', xheld: 'u55mxheld', card: 'u55mcard', close: 'u55mclose', glim: 'u55glimhum' };   // (R28: the exchange's low layer is his whispered chant, never the struck drum heard as "a marching band")
+    const BED_EASE = { ac: 1.0, cor: 1.0, city: 1.0, lobby: 1.0, street: 1.0, taxi: 1.0, room: 2.0, xlow: 0.6, xhigh: 0.5, xheld: 1.2, card: 2.0, close: 1.6, glim: 0.45 };
     const BED_ON = new Set(['play', 'decide', 'menu', 'inventory', 'ledger', 'unlock', 'picture']);
     const BEDS = { mix: {}, at: {}, film: null, where: 'room' };
     for (const k of BED_NAMES) BEDS.mix[k] = 0;
@@ -460,6 +460,7 @@
            his open door after the knock, the corridor; her room and the question as his */
         if (w === 'door') { want.cor = 0.45; want.ac = 0.25; want.room = 1; }
         else { want.ac = 0.5; want.city = phase === 'room' ? 0.32 - 0.22 * curt55.k : 0.1; want.room = 1; }
+        want.glim = glimK.hum;
       } else if (st === 'cine') {
         if (BEDS.film) { Object.assign(want, BEDS.film); fast = 0.35; } else hold = true;
       } else if (st === 'result' || st === 'complete' || st === 'lost') {
@@ -524,10 +525,34 @@
     /* the later ground the walk test enters (v26.18): her room, as the knock's film puts him there */
     GROUNDS.push({ what: 'her room (the knock done)', enter() { setPhase('hers'); }, ready() { return phase === 'hers'; } });
 
+    /* ================================================================ (R33, the AAA pass's C4: "the glimpses shimmer and hum to
+       be found") THE GLIMPSES TO BE FOUND: while Spirit Vision is open, each glimpse there to be pressed (its place's phase,
+       not yet seen, the first once his bag is down: the hotspots' own tests) shimmers over its thing (WORLD.glimmer) and hums,
+       faint anywhere in its room and louder the nearer he stands (the hum is a bed, eased: BEDS' glim). The light eases in
+       as his sight opens and out as it shuts or a film or a window takes the screen */
+    const GLIMS = [{ c: '1', ph: 'room', need: 'b', at: () => SPOT.slippers, y: 0.12 },
+                   { c: '2', ph: 'hers', need: null, at: () => SPOT.glass, y: 0.66 },
+                   { c: '3', ph: 'hers', need: null, at: () => SPOT.mbag, y: 0.86 }];
+    const glimK = { v: 0, hum: 0, t: 0 };
+    function glimTick(wdt, st) {
+      const live = st === 'play' && !play.busy && visOpen();
+      glimK.v += ((live ? 1 : 0) - glimK.v) * (1 - Math.exp(-Math.max(0, wdt) / 0.35));
+      glimK.t += Math.max(0, wdt);
+      const list = []; let hum = 0;
+      for (const g of GLIMS) {
+        const there = phase === g.ph && !play.found.has(g.c) && (!g.need || play.found.has(g.need));
+        const p = g.at(), k = there ? glimK.v : 0;
+        list.push({ x: p.x, y: g.y, z: p.z, k });
+        if (k > 0) { const d = Math.hypot(p.x - myX(), p.z - myZ()); hum = Math.max(hum, k * (0.14 + 0.5 * Math.pow(Math.max(0, Math.min(1, (4.5 - d) / 3.7)), 1.4))); }
+      }
+      glimK.hum = hum;
+      if (WORLD.glimmer) WORLD.glimmer(glimK.v > 0.002 ? list : null, glimK.t);
+    }
+
     /* ================================================================ THE PLAY'S FRAME (d_play.js calls it every frame of
        play, after the line queue; the effects' every frame whatever the state) */
     function storyTick(wdt) { strainTick(wdt); bangTick(); ambTick(); }
-    function fxTick(wdt, st) { flTick(wdt, st); curtTick(wdt, st); bedsTick(wdt, st);
+    function fxTick(wdt, st) { flTick(wdt, st); curtTick(wdt, st); glimTick(wdt, st); bedsTick(wdt, st);
       WORLD.bagOn(play.found.has('b') || (phase != null && phase !== 'room')); }   // (build 7: his backpack on the rack once he has put it down)
 
     /* ---------------------------------------------------------------- a phase set from outside (a probe; the walk test's

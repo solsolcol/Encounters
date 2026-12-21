@@ -392,6 +392,21 @@
   "where": "inside the taxi",
   "why": "a: 40 % where a phone plays, loudest 50 ms -28.0 dBFS, swing 2.7 dB (others, phone/loudest: b 0.35/-22.8)"
  },
+ "u55glim": {
+  "kind": "fx",
+  "take": "u55glim_a",
+  "where": "a glimpse: the vision's own sound as it flashes in, and again when what it showed comes true (R33's C4)",
+  "af": "atrim=start=0.32,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
+  "headcut": 0.32,
+  "hit": 0.71,
+  "why": "a: 100 % where a phone plays, loudest 50 ms -26.8 dBFS (others, phone/loudest: b 1.00/-30.2); its 0.35 s silent head cut"
+ },
+ "u55glimhum": {
+  "kind": "loop",
+  "take": "u55glimhum_a",
+  "where": "a glimpse's thing in Spirit Vision: a faint hum, louder nearer, to be found by (R33's C4)",
+  "why": "steady: its level swings 4.2 dB with no hole; b, louder, swings 26.8 dB with two holes in its body, no hum (a: 100 % where a phone plays, loudest 50 ms -15.1 dBFS (others, phone/loudest: b 1.00/-13.2))"
+ },
  "u55bang2": {
   "kind": "fx",
   "take": "u55bang_d",

@@ -115,7 +115,12 @@
     LOBBY: GR({ black: 0.02, contrast: 0.3, glow: 0.48, knee: 0.64, vignette: 0.36 }),
     STREET: GR({ black: 0.035, contrast: 0.4, sat: 1.1, glow: 0.75, knee: 0.55, vignette: 0.42, shadow: [0.84, 1.0, 1.12], high: [1.12, 1.0, 0.84] }),
     TAXI: GR({ black: 0.02, contrast: 0.36, glow: 0.7, knee: 0.55, vignette: 0.52, shadow: [0.86, 0.98, 1.12], high: [1.1, 1.0, 0.86] }),
-    MORNING: GR({ black: 0.01, contrast: 0.2, glow: 0.25, knee: 0.8, grain: 0.02, vignette: 0.2, sat: 0.96, shadow: [0.98, 1.0, 1.03], high: [1.04, 1.0, 0.96] })
+    MORNING: GR({ black: 0.01, contrast: 0.2, glow: 0.25, knee: 0.8, grain: 0.02, vignette: 0.2, sat: 0.96, shadow: [0.98, 1.0, 1.03], high: [1.04, 1.0, 0.96] }),
+    /* (R33, the AAA pass's C4: "play as visions") A GLIMPSE'S OWN LOOK, laid over the place's while the vision shows and for a
+       moment when what it showed comes true: drained and cold, its blacks crushed, its light blooming, a heavy dark edge and
+       coarse grain, so a vision is never read as the room as it is (build 129's glimpses read as "a foggy picture of a
+       corridor", the plan's 20.1) */
+    VISION: GR({ black: 0.06, contrast: 0.52, sat: 0.32, glow: 0.95, knee: 0.48, grain: 0.1, vignette: 0.78, split: 1.4, shadow: [0.78, 0.92, 1.22], high: [0.94, 1.0, 1.1] })
   };
 
 //@@LINES
@@ -229,7 +234,8 @@
        window, the lobby, the street, the taxi) and the music that is always under the picture (R56 of e5c3): his room's,
        THE EXCHANGE's three layers, the cards', the season's close */
     ambience: { beds: [['u55bac', 0], ['u55bcor', 0], ['u55bcity', 0], ['u55blobby', 0], ['u55bstreet', 0], ['u55btaxi', 0],
-                       ['u55mroom', 0], ['u55chant', 0], ['u55mxhigh', 0], ['u55mxheld', 0], ['u55mcard', 0], ['u55mclose', 0]] },
+                       ['u55mroom', 0], ['u55chant', 0], ['u55mxhigh', 0], ['u55mxheld', 0], ['u55mcard', 0], ['u55mclose', 0],
+                       ['u55glimhum', 0]] },   // (R33's C4: a glimpse's hum in Spirit Vision, louder the nearer he stands: c_play.js glimTick)
     voiceLine: null,
 
     words: {
@@ -256,17 +262,27 @@
       hotTable: 'The dressing table',
       hotWindow: 'The window',
       hotGlimpse: 'Look closer',
-      /* THE NIGHT'S CARD (the plan's 9.2): the five things the player does, taught once, with START (v8.7); each also says its
-         own short words where it first happens. The input named for the device (v18.5) */
+      /* (R33's C4) what a glimpse showed, coming true: said as it flashes back (y_endings.js glimFlash) */
+      glimSaw: 'You saw this.',
+      /* THE NIGHT'S CARD (the plan's 9.2): what the moth means, with START (v8.7). (R32 and R33, 21 Dec 2026: the AAA pass's C4:
+         it taught every moment at once, a wall of words before the night; each moment is taught now where it first comes,
+         with START: the quick moments at the first, DON'T MOVE at its own, ANSWER IT at its first round. The input named for
+         the device, v18.5) */
       nightTitle: 'THE NIGHT',
       nightBrief: 'Some choices change what happens later. A moth at the lamp means one just did.',
-      nightTouch: 'Quick moments: tap the mark before its ring closes.\nDON’T MOVE: keep your finger perfectly still.\nANSWER IT: listen to the knocks, then tap them back as the light reaches each dot.',
-      nightKey: 'Quick moments: press E or click the mark before its ring closes.\nDON’T MOVE: hold Space and leave the mouse still.\nANSWER IT: listen to the knocks, then press Space as the light reaches each dot.',
       mothSaid: 'This will change what happens.',
       pickHello: 'Say: “Hello?”',
       pickQuiet: 'Stay quiet.',
       pickTruth: '“Something’s in that wall.”',
       pickPipes: '“Old building. Pipes, maybe.”',
+      /* (R33, the AAA pass's D2: the moth says what the choice changed) */
+      mothPipes: 'She thinks it’s the pipes.',
+      mothTruth: 'She knows it’s real.',
+      quickTitle: 'QUICK',
+      quickBrief: 'A ring will close on something. Tap anywhere before it closes.',
+      quickBriefKey: 'A ring will close on something. Press E or click before it closes.',
+      stillBrief: 'Something will press out of the glass. Put a finger on the screen and keep it perfectly still until it passes.',
+      stillBriefKey: 'Something will press out of the glass. Hold Space and keep the mouse perfectly still until it passes.',
       quickHer: 'Tap to catch her',
       quickHerKey: 'Press E to catch her',
       quickMirror: 'Tap to catch it',
@@ -288,8 +304,8 @@
       /* ANSWER IT (R28 and R29, 20 Dec 2026: the exchange's six held breaths made a knock-and-answer): its window's title and its
          instructions, once, as the first round opens (v8.7: with START); the input named for the device (v18.5) */
       echoTitle: 'ANSWER IT',
-      echoBrief: 'It knocks a rhythm on the glass. Listen. Then tap the same rhythm back: tap anywhere as the light reaches each dot.',
-      echoBriefKey: 'It knocks a rhythm on the glass. Listen. Then knock it back: press Space or click as the light reaches each dot.',
+      echoBrief: 'It knocks a rhythm on the glass, and each knock leaves a mark. Listen. Then tap the same rhythm back: tap anywhere as the ring closes on each mark.',
+      echoBriefKey: 'It knocks a rhythm on the glass, and each knock leaves a mark. Listen. Then knock it back: press Space or click as the ring closes on each mark.',
       changeRoom: 'CHANGE THE ROOM',
       /* (the decision's thing to press, her mirror, if he steps back from the question: mine) */
       hotAsk: 'Decide'

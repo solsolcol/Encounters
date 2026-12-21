@@ -412,5 +412,23 @@
   "family": "bed",
   "where": "inside the taxi",
   "prompt": "Inside a taxi driving through a city at night, a steady engine hum, tyres on the road, the air conditioner blowing, muffled traffic outside"
+ },
+ {
+  "name": "u55glim",
+  "secs": 2.6,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "a glimpse: the vision's own sound as it flashes in, and again when what it showed comes true (R33's C4)",
+  "prompt": "A vision flashing in: a soft reversed whoosh rushing up into a cold shimmering ring of glass, a faint ghostly breath inside it, then fading away, eerie and dreamlike, no voice"
+ },
+ {
+  "name": "u55glimhum",
+  "secs": 8,
+  "loop": true,
+  "takes": 2,
+  "family": "loop",
+  "where": "a glimpse's thing in Spirit Vision: a faint hum, louder nearer, to be found by (R33's C4)",
+  "prompt": "A faint shimmering crystalline hum, like a wet finger slowly circling the rim of a wine glass, soft, steady and eerie, no voice"
  }
 ]

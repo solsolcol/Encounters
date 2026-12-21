@@ -174,9 +174,13 @@
       }
     }, rawK);
     /* A, with the pipes: she argues at the door; a QUICK to open it for her before it takes him */
+    /* (R32 and R33, 21 Dec 2026: the AAA pass's C4) every quick moment made big as it opens (the film slowed, the colour
+       draining, his heart: c_yfilm.js quickOpen) and taught, with START, at the first of the sitting */
+    const quickAt = (at, o, done, back = 0) => { o.slow = S.films.QUICKSLOW; step(at, () => { if (!c.skipped) S.films.quickOpen(K, o, back); });
+      waitAt(at, o, (r) => { S.films.quickShut(K, back); done(r); }); };
     if (Number.isFinite(T.door)) {
       const D0 = S.films.films.doorAt();
-      waitAt(T.door, { kind: 'timed', ring: true, demo: 'quick', at: D0, word: fine ? D.quickDoorKey : D.quickDoor, open: 0, close: EXCH.close, guard: 0.15 },
+      quickAt(T.door, { kind: 'timed', ring: true, demo: 'quick', at: D0, word: fine ? D.quickDoorKey : D.quickDoor, open: 0, close: EXCH.close, guard: 0.15 },
         (r) => { REC.door = !!(r && r.ok); if (!REC.door) EX.late = true; });
     }
     /* SIX ROUNDS OF ANSWER IT; the fifth answer is DON'T MOVE (R28 and R29, 20 Dec 2026: "the mini game of holding the circle
@@ -195,10 +199,17 @@
     const RAP = ['u55rap1', 'u55rap2', 'u55rap3'], WALL = ['u55wall1', 'u55wall2', 'u55wall3'], TEP = ['u55tep1', 'u55tep2', 'u55tep3', 'u55tep4'];
     for (const i of [1, 2, 3, 4, 6, 7]) {
       const at = T['a' + i]; if (!Number.isFinite(at)) continue;
-      const o = { kind: 'echo', beats: ROUND[i].slice(), low: true, hold: 0.7 };
-      if (i === 1) Object.assign(o, { label: D.echoTitle, brief: fine ? D.echoBriefKey : D.echoBrief, demo: 'echo' });
+      /* (R32 and R33, 21 Dec 2026: the AAA pass's C1) THE ROUND ON THE GLASS: the line at the foot of the screen off (the echo
+         kind's `bare`), each knock a mark on the glass where it lands (c_yfilm.js exMarks), a ring closing on each as his
+         answer to it comes due; in the last two rounds the knocks move into the room, the headboard, the ceiling, the door,
+         and he answers by ear, the marks rising on the glass only as his turn comes */
+      const o = { kind: 'echo', beats: ROUND[i].slice(), low: true, hold: 0.7, bare: true };
+      if (i === 1) Object.assign(o, { label: D.echoTitle, brief: fine ? D.echoBriefKey : D.echoBrief, demo: 'echoglass' });
       let taps = 0;
-      o.onCall = (b, n) => { snd(RAP[b % 3], 0.95, -0.35); if (b === 0) snd(WALL[(i - 1) % 3], 0.9, -0.3);
+      const EAR = i >= 6, EPAN = [0.75, -0.05, -0.8];
+      o.onFrame = (ph, h, sh) => { EX.eph = ph; EX.eh = h; EX.esh = sh; };
+      o.onCall = (b, n) => { snd(RAP[b % 3], 0.95, EAR ? EPAN[b % 3] : -0.35); if (b === 0) snd(WALL[(i - 1) % 3], 0.9, -0.3);
+        if (!EAR && EX.mk && EX.mk[b]) EX.mk[b].callAt = now();
         EX.bangAt = now(); EX.epT = Math.min(0.62, 0.18 + 0.44 * (b + 1) / n); };
       /* (his breath drawn as the voice in his mouth is about to answer) */
       o.onCue = () => { EX.cue = true; snd('u55inhale', 0.6, 0);
@@ -206,22 +217,30 @@
         if (k === 'D' && (i === 2 || i === 3)) snd('u55knock', 0.9, 0.7);
         if (k === 'B' && i === 2 && !EX.pulled) { EX.pulled = true; EX.jolt = 1; EX.joltAt = now(); } };
       o.onTap = (b, g) => { EX.tapAt = now(); if (b < 0) return;
+        if (EX.mk && EX.mk[b]) { EX.mk[b].hitAt = now(); EX.mk[b].g = g; }
         snd(TEP[taps++ % TEP.length], g === 'perfect' ? 0.95 : 0.8, 0);
         EX.epT = Math.max(0, EX.epT - 0.55 / o.beats.length); };
-      o.onMiss = () => { REC.missed++; crackTo(Math.max(1.8, 3.4 - 0.2 * REC.missed)); snd('u55shard', 0.5, -0.25);
+      o.onMiss = (j) => { REC.missed++; EX.hurtAt = now(); if (EX.mk && EX.mk[j]) EX.mk[j].missAt = now(); crackTo(Math.max(1.8, 3.4 - 0.2 * REC.missed)); snd('u55shard', 0.5, -0.25);
         if (K && K.award) K.award('sanity', -EXCH.miss, { minigame: true }); sane(); };
       /* (its knocks set as the round opens, from what the night has left; a black-out lets every round go at once) */
       step(at, () => {
         const f = (has(L, 'H') && i <= 2) || (i === 1 && EX.late) ? EXCH.fast : 1;
         o.beats = EX.black ? [] : ROUND[i].map(b => b * f);
         EX.echo = true; EX.cue = false; EX.pc = [0.44, 0.6]; taps = 0;
+        /* (the marks in a loose ring round where the shape presses, clockwise from the top, a little off true each, inside the
+           glass's edges) */
+        { const n = o.beats.length, a0 = 1.6 + 0.37 * i;
+          EX.mk = o.beats.map((b, j) => { const hj = Math.sin(i * 12.9898 + j * 78.233) * 43758.5453, rj = hj - Math.floor(hj), a = a0 - j * (2 * Math.PI * 0.82 / Math.max(1, n)) + (rj - 0.5) * 0.3;
+            return { x: Math.max(0.14, Math.min(0.86, 0.44 + Math.cos(a) * (0.22 + 0.06 * rj))), y: Math.max(0.16, Math.min(0.86, 0.6 + Math.sin(a) * (0.26 + 0.05 * rj))),
+                     seed: rj, byEar: EAR, callAt: null, hitAt: null, missAt: null, g: null }; });
+          EX.mkEnd = -9; EX.eph = ''; EX.eh = 0; EX.esh = null; }
       });
       waitAt(at, o, (r) => {
-        EX.echo = false; EX.cue = false;
+        EX.echo = false; EX.cue = false; EX.mkEnd = now();
         if (EX.black || !r || r.aborted || !o.beats.length) { EX.epT = 0; return; }
         /* answered: the wall recoils and the glass settles; lost: it snarls, the glass cracks, he gasps as the shape surges */
         if (r.ok) { REC.clean++; EX.epT = 0; snd('u55wallback', 0.85, -0.3); snd('u55bangstop', 0.5, -0.3); return; }
-        REC.held++; EX.epT = 0.85; snd('u55wallsnarl', 0.95, -0.3); snd('u55crack', 0.9, -0.2); snd('u55gasp', 0.8, 0); crackTo(Math.max(1.6, 2.8 - 0.35 * REC.held));
+        REC.held++; EX.hurtAt = now(); EX.epT = 0.85; snd('u55wallsnarl', 0.95, -0.3); snd('u55crack', 0.9, -0.2); snd('u55gasp', 0.8, 0); crackTo(Math.max(1.6, 2.8 - 0.35 * REC.held));
         if (K && K.award) K.award('sanity', -EXCH.held, { minigame: true }); sane();
       });
       /* (CP8.2) the voice in his mouth answers on, once the round is over */
@@ -234,6 +253,9 @@
        it: 14 (2.3 mm) lets a still thumb through, and the startle the probe makes, 26 (4.3 mm), still fails; a mouse held
        still keeps 6) */
     const dmOpts = (secs) => ({ kind: 'hold', ring: true, secs, grace: 2.5, drift: fine ? 6 : 14, lookTol: 0.06, prompt: fine ? D.stillKey : D.stillTouch, label: D.stillWord, low: true });
+    /* (R32 and R33, 21 Dec 2026: the AAA pass's C4) DON'T MOVE taught where it first comes, with START: the film held on the
+       moment the shape is about to press out (a brief of its own: the night's card no longer teaches it) */
+    waitAt(T.dm - 0.05, { kind: 'guard', label: D.stillWord, demo: 'still', brief: fine ? D.stillBriefKey : D.stillBrief }, () => {});
     step(T.dm, () => { if (K && K.pulse) K.pulse({ bpm: 118, erratic: 0.25, secs: 1.2, sound: 'u55heart', vol: 0.6 }); if (K && K.chill) K.chill(0.4, { secs: 1.5, cine: true }); EX.pc = [0.44, 0.6]; });
     /* (M8) the glass under the pressure as the shape presses out of it */
     step(T.dm + 0.6, () => snd('u55bulge', 0.8, -0.2));
@@ -256,8 +278,8 @@
       /* C: the shape presses; at 2.4 s she shakes him: it snaps back, the mirror lurches off a hook, QUICK at once */
       step(T.dm + 2.4, () => { EX.jolt = 1.2; EX.joltAt = now(); snd('u55creak', 0.9, -0.3); });
       step(T.dm + 2.9, () => snd('u55quick', 0.8, 0));
-      waitAt(T.dm + 2.9, { kind: 'timed', ring: true, demo: 'quick', at: S.films.films.hookAt(), word: fine ? D.quickMirrorKey : D.quickMirror, open: 0, close: EXCH.close, guard: 0.15 },
-        (r) => { REC.mirror = !!(r && r.ok); if (!REC.mirror) snd('u55break', 1.0, -0.3); else snd('u55catch', 0.9, -0.3); });
+      quickAt(T.dm + 2.9, { kind: 'timed', ring: true, demo: 'quick', at: S.films.films.hookAt(), word: fine ? D.quickMirrorKey : D.quickMirror, open: 0, close: EXCH.close, guard: 0.15 },
+        (r) => { REC.mirror = !!(r && r.ok); if (!REC.mirror) snd('u55break', 1.0, -0.3); else snd('u55catch', 0.9, -0.3); }, 0.4);
       step(T.dm2, () => { if (c.skipped || EX.black || !K || !K.event) return;
         K.event(dmOpts(EXCH.dm2)).then((r) => { if (r && (r.ok || r.aborted)) return; EX.flinch = true; EX.flinch2At = EX.lastT; REC.flinch++; crackTo(3.0); snd('u55crack', 1.0, -0.2);
           if (K.award) K.award('sanity', -EXCH.flinch, { minigame: true }); sane(); }); });
@@ -268,7 +290,7 @@
       step(T.hook, () => snd('u55creak', 0.9, -0.3));
       step(T.hook + 0.7, () => snd('u55slide', 0.8, -0.3));
       step(T.catch, () => snd('u55quick', 0.8, 0));
-      waitAt(T.catch, { kind: 'timed', ring: true, demo: 'quick', at: S.films.films.hookAt(), word: fine ? D.quickMirrorKey : D.quickMirror, open: 0, close: EXCH.close, guard: 0.15 },
+      quickAt(T.catch, { kind: 'timed', ring: true, demo: 'quick', at: S.films.films.hookAt(), word: fine ? D.quickMirrorKey : D.quickMirror, open: 0, close: EXCH.close, guard: 0.15 },
         (r) => { REC.mirror = !!(r && r.ok); if (REC.mirror) snd('u55catch', 0.9, -0.3); });
     }
     /* (M8) A's door with the pipes: its mark */
@@ -315,6 +337,30 @@
     });
     api.eventWait(T.black, o, () => {});
   }
+  /* (R33, the AAA pass's C4: the glimpses "flash back when their moment comes ('You saw this.')") A GLIMPSE COMING TRUE, only
+     where it was seen (the night's ledger: 1, 2, 3): the mirror off its hook (3) as it begins to slide, before the catch's ring
+     (A, B, D: C has no hook); her asleep in the armchair at dawn (2) as C's last place opens; the corridor toward the lift (1)
+     as she goes down it in D. As it lands: the vision's own sound, a white flash and a shutter's black blink, the vision's
+     look over the picture for a moment and his sight cold at its edges, and the words over it. Given between the ending's
+     opening fade and its closing one, so the closing black still stands over everything (a film applies every passed track
+     every frame in the order given: endRun) */
+  function glimFlash(k, api, T, L) {
+    const W = DATA.words, F = api.stage.films, K = api.kit, { fade, step } = api;
+    const at = [];
+    if (has(L, '3') && k !== 'C' && Number.isFinite(T.hook)) at.push(T.hook + 0.1);
+    if (has(L, '2') && k === 'C' && Number.isFinite(T.after)) at.push(T.after + 0.05);
+    if (has(L, '1') && k === 'D' && Number.isFinite(T.out)) at.push(T.out + 1.0);
+    for (const t of at) {
+      api.sfx(t, 'u55glim', 0.7);
+      fade(t, t + 0.04, 0, 0.85, '#fff');
+      fade(t + 0.04, t + 0.12, 0.85, 0, '#fff');
+      fade(t + 0.16, t + 0.19, 0, 0.9);
+      fade(t + 0.19, t + 0.27, 0.9, 0);
+      step(t, () => { if (F.visionLook) F.visionLook(true, 0.06); if (K && K.chill) K.chill(0.5, { secs: 0.08, cine: true });
+        if (K && K.captions) K.captions([{ at: 0, end: 1.15, text: W.glimSaw, sub: '' }]); });
+      step(t + 0.75, () => { if (F.visionLook) F.visionLook(false, 0.6); if (K && K.chill) K.chill(0, { secs: 0.6, cine: true }); });
+    }
+  }
   function endRun(k, c, s, api) {
     const { tr, step, fade, rawK } = api, L0 = ledgerOf(api), T = endClock(k, L0); let F = null;
     /* (the night's game is in every ending: unskippable until the chapter has been finished once) */
@@ -326,6 +372,7 @@
     tr(0, T.end, (kk, t) => { if (F) F.frame(t); }, rawK);
     nightCard(k, api, T, L0);
     fade(0, 0.6, 1, 0);
+    glimFlash(k, api, T, L0);
     fade(T.black, T.end - 0.2, 0, 1);
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); if (F) F.end(); });
     c.keepFade = true; c.endFade = 1;

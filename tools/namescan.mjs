@@ -45,7 +45,15 @@ const ALLOWED = new Map([
      both pictures: the filling bar is the bar picture's and the rapid-tap picture's; the target is the beat picture's and
      the look picture's) */
   ['shell.html|pic|dbar', 'the bar picture and the rapid picture share the bar: one rule names both'],
-  ['shell.html|pic|dtgt', 'the beat picture and the look picture share the target: one rule names both']
+  ['shell.html|pic|dtgt', 'the beat picture and the look picture share the target: one rule names both'],
+  /* (read 21 Dec 2026, v33.0 build 130: the picture of ANSWER IT ON THE GLASS (echoglass, R33's C1) is the picture of ANSWER
+     IT (echo) drawn again on its own pieces, each restyled under its own picture's name (#evDemo.echoglass .d5e1 ...): the
+     line a small mirror, its dots the frost marks, the fingertip the same; no rule of either reaches the other) */
+  ['shell.html|pic|d5el', 'the answer picture and the answer-on-the-glass picture share the line, the glass in the second'],
+  ['shell.html|pic|d5e1', 'the answer picture and the answer-on-the-glass picture share the first dot, a mark in the second'],
+  ['shell.html|pic|d5e2', 'the answer picture and the answer-on-the-glass picture share the second dot, a mark in the second'],
+  ['shell.html|pic|d5e3', 'the answer picture and the answer-on-the-glass picture share the third dot, a mark in the second'],
+  ['shell.html|pic|d5ef', 'the answer picture and the answer-on-the-glass picture share the fingertip']
 ]);
 
 /* (files named on the command line, absolute, are read INSTEAD of the game's: the scan's own proof plants clashes in a

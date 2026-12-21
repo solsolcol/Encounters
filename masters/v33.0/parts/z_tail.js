@@ -112,8 +112,11 @@
       sfx(T.b1, 'u55bang2', 0.95); sfx(T.b1 + 0.05, 'u55bulge', 0.45);
       sfx(T.b2, 'u55bang', 0.9); sfx(T.b3, 'u55bang3', 0.95); sfx(T.b3 + 0.05, 'u55bulge', 0.5);
       sfx(T.trip, 'u55quick', 0.8); }
-    api.eventWait(T.trip, { kind: 'timed', ring: true, demo: 'quick', at: stage.films.films.tripAt(), word: finePtr ? DATA.words.quickHerKey : DATA.words.quickHer,
-                            open: 0, close: QUICK55.close, guard: 0.15 }, (r) => { if (!(r && r.ok)) stage.night('X'); });
+    /* (R32 and R33, 21 Dec 2026: the AAA pass's C4) her trip, the night's first quick moment, made big and taught where it comes */
+    { const oq = { kind: 'timed', ring: true, demo: 'quick', at: stage.films.films.tripAt(), word: finePtr ? DATA.words.quickHerKey : DATA.words.quickHer,
+                   open: 0, close: QUICK55.close, guard: 0.15, slow: stage.films.QUICKSLOW };
+      step(T.trip, () => { if (!c.skipped) stage.films.quickOpen(api.kit, oq); });
+      api.eventWait(T.trip, oq, (r) => { stage.films.quickShut(api.kit); if (!(r && r.ok)) stage.night('X'); }); }
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
   /* THE SECOND: what followed the catch (caught: "Sorry. Sorry."; missed: "Ah! My wrist..."), the blows settling into a
@@ -153,15 +156,34 @@
       step(0, () => F.begin(api, s));
       tr(0, T.end, (k, t) => {
         F.frame(t);
-        const v = t < T.vis ? 0 : t < T.out ? 0.85 : t < T.back ? 0.85 * (1 - (t - T.out) / (T.back - T.out)) : 0;
+        /* (R33's C4: the vision's own look is laid by its picture, GRADES.VISION; the cold at the edges lighter than build
+           129's 0.85, which with a white veil left over it read as "a foggy picture of a corridor") */
+        const v = t < T.vis ? 0 : t < T.out ? 0.5 : t < T.back ? 0.5 * (1 - (t - T.out) / (T.back - T.out)) : 0;
         if (K && K.chill) K.chill(v, { secs: 0, cine: true });
       }, rawK);
-      fade(T.in, T.vis, 0, 1, '#fff');
-      fade(T.vis, T.vis + 0.35, 1, 0.25, '#fff');
-      fade(T.out, T.back, 0.25, 1, '#fff');
+      /* (R33, the AAA pass's C4: "play as visions (a flicker, a shutter, a sound of their own)"): his sight goes white; the
+         vision snaps in CLEAR (no veil left over it), a shutter's black blink and a white flicker as it settles, another
+         shutter and flicker as it runs, a flash as it is torn away, and the white back to his room. Each blink lasts three
+         drawn frames on a phone (v13.1: what must be seen lasts frames as well as time). In time order: a film applies every
+         passed track every frame in the order given, so the latest given is the one standing */
+      const V = T.vis, M1 = V + 1.45, M2 = V + 2.5;
+      fade(T.in, V, 0, 1, '#fff');
+      fade(V, V + 0.07, 1, 0, '#fff');
+      fade(V + 0.1, V + 0.13, 0, 0.92);
+      fade(V + 0.13, V + 0.21, 0.92, 0);
+      fade(V + 0.3, V + 0.33, 0, 0.6, '#fff');
+      fade(V + 0.33, V + 0.46, 0.6, 0, '#fff');
+      fade(M1, M1 + 0.03, 0, 0.85);
+      fade(M1 + 0.03, M1 + 0.11, 0.85, 0);
+      fade(M2, M2 + 0.03, 0, 0.45, '#fff');
+      fade(M2 + 0.03, M2 + 0.14, 0.45, 0, '#fff');
+      fade(T.out, T.out + 0.05, 0, 0.9, '#fff');
+      fade(T.out + 0.05, T.out + 0.11, 0.9, 0.2, '#fff');
+      fade(T.out + 0.11, T.back, 0.2, 1, '#fff');
       fade(T.back, T.end, 1, 0, '#fff');
-      /* (M8) the thin high tone as his sight goes white */
-      { const sfx = api.sfx; sfx(T.in, 'u55tone', 0.55); }
+      /* (R33's C4) the vision's own sound as his sight goes white, and the same, quieter, as it is torn away (in place of
+         M8's thin high tone, which is the connection's own: a glimpse is not the Thevada) */
+      { const sfx = api.sfx; sfx(T.in, 'u55glim', 0.85); sfx(T.out - 0.05, 'u55glim', 0.4); }
       step(T.end, () => { if (K && K.chill) K.chill(0, { secs: 0 }); F.end(); });
     };
   }

@@ -37,7 +37,9 @@ def spoken(n, w):
     if n in VOCAL and all(NOISE.match(t) for t in re.findall(r"[a-z]+", w.lower())): return ''
     return w
 # (v32.0, kept) A TAKE NAMED BY ITS OWN MEASURE where the general rule cannot hear what was asked (each line says the measure):
-TAKE = {}
+TAKE = {   # (a take named over the measure's pick: name: (its letter, why))
+    'u55glimhum': ('a', "steady: its level swings 4.2 dB with no hole; b, louder, swings 26.8 dB with two holes in its body, no hum"),
+}
 # (v32.0, kept) A TAKE THAT ENDS ON ITS OWN SOUND (endcheck.py: its last 10 ms within 35 dB of its loudest 50 ms; v25.5: an effect
 # ends in quiet): its last seconds faded out at encode (encode.py `tail`). Each from endcheck's first reading of the encode
 TAIL = {   # (v33.0, endcheck's first reading of the encode, 18 Dec 2026: each ended within 35 dB of its loudest 50 ms)
@@ -164,7 +166,9 @@ if os.path.exists(pp):
         # (v32.0: a head cut this script made itself, `headcut`, is not a hand's work: such a row is picked again, or a
         #  later rule of this script, a TAIL, would never reach it: the creak and the snap kept their abrupt ends that way)
         if d.get('headcut') is not None and not any(f in d for f in HAND if f != 'af'): continue
-        if d.get('kind') == 'retired' or any(f in d for f in HAND) or (d.get('kind') == 'copy' and n not in COPIES and n not in P):
+        # (21 Dec 2026: and a row another recipe made, ANSWER IT's twelve (kind 'echo', sound/echo/make.py): a run of this script
+        #  for the glimpses' two sounds dropped all twelve from the record, and rows.py would have taken their rows out of the game)
+        if d.get('kind') in ('retired', 'echo') or any(f in d for f in HAND) or (d.get('kind') == 'copy' and n not in COPIES and n not in P):
             P[n] = d
 json.dump(P, open(pp, 'w'), indent=1)
 for n, d in P.items(): print(f"{n:12s} {d['kind']:6s} {d.get('take', d.get('from', ''))}  {d['why'][:150]}")

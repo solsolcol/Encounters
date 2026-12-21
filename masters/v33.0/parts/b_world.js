@@ -1305,6 +1305,40 @@
        far end, an armchair by it; the air conditioner high on the other wall. `o.look` the name its painted light answers
        to (its lamps `<look>Lamp`, its main light `<look>Light`); `o.walls`/`o.floor` its paint (the twelfth floor's own) */
     const ROOMS = {};
+    /* (R33, C3) a television's static: grey snow with a faint roll, its offset jumped every frame it shows (tvStatic) */
+    const snowTex = (() => { const [c, x] = wCanvas(160, 96), img = x.createImageData(160, 96), r = rng(55420);
+      for (let j = 0; j < 96; j++) { const roll = 0.85 + 0.15 * Math.sin(j / 96 * Math.PI * 2); for (let i = 0; i < 160; i++) { const v = Math.round(255 * Math.pow(r(), 1.6) * roll), q = (j * 160 + i) * 4;
+        img.data[q] = v; img.data[q + 1] = v; img.data[q + 2] = Math.min(255, v + 8); img.data[q + 3] = 255; } }
+      x.putImageData(img, 0, 0); const t = tex(done(THREE, c, true)); t.minFilter = THREE.NearestFilter; t.magFilter = THREE.NearestFilter; t.generateMipmaps = false; return t; })();
+    function tvStatic(name, k, t = 0) {
+      const R = ROOMS[name]; if (!R || !R.snow) return;
+      R.snow.opacity = Math.max(0, Math.min(1, k)); R.snow.visible = k > 0.01;
+      if (k > 0.01) { const f = Math.floor(t * 30); snowTex.offset.set((f * 0.37) % 1, (f * 0.61) % 1); }
+    }
+    /* (R33, the AAA pass's C4: "the glimpses shimmer and hum to be found") THE GLIMPSES' SHIMMER: a soft cold light breathing over
+       each glimpse's thing while Spirit Vision is open and it is there to be found (c_play.js glimTick), a wide halo and a small
+       bright core that flickers, on the world's own soft dot; drawn over what stands at its depth (a card of light low by a
+       bed is cut by the floor as a hard line otherwise: the v25.5 rule). `glimmer(list, t)` lays them ([{ x, y, z, k }], k
+       0..1); null hides every one */
+    const GLIM = [];
+    function glimmer(list, t = 0) {
+      const L = list || [];
+      while (GLIM.length < L.length) {
+        const mk = (color) => { const m = new THREE.SpriteMaterial({ map: glowTex, color, transparent: true, opacity: 0, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending });
+          mats.push(m); const sp = new THREE.Sprite(m); sp.visible = false; sp.renderOrder = 6; world.add(sp); return sp; };
+        GLIM.push({ halo: mk(0xbcd8ff), core: mk(0xf4f9ff) });
+      }
+      for (let i = 0; i < GLIM.length; i++) {
+        const g = GLIM[i], q = L[i], k = q ? Math.max(0, Math.min(1, +q.k || 0)) : 0, on = k > 0.002;
+        g.halo.visible = g.core.visible = on;
+        if (!on) continue;
+        g.halo.position.set(q.x, q.y, q.z); g.core.position.set(q.x, q.y + 0.015, q.z);
+        /* (a slow breath under a quick uneven flicker: never a steady lamp) */
+        const b = 0.72 + 0.28 * Math.sin(t * 2.3 + i * 1.7), f = 0.7 + 0.3 * Math.abs(Math.sin(t * 11.3 + i * 2.1) * Math.sin(t * 6.7 + i));
+        g.halo.material.opacity = 0.5 * k * b; const hs = 0.5 + 0.1 * b; g.halo.scale.set(hs, hs, 1);
+        g.core.material.opacity = 0.85 * k * f; const cs = 0.13 + 0.05 * f; g.core.scale.set(cs, cs, 1);
+      }
+    }
     function roomKit(name, F, P, side, bi, G, o = {}) {
       const low = sharedLow(F, bi), dir = low ? 1 : -1, H = RIN.h;
       const zs = P.z + (low ? BAYS[bi][1] + COR.wall / 2 : BAYS[bi][0] - COR.wall / 2);   // the shared wall's room face
@@ -1488,6 +1522,10 @@
       { const ce = bedE + 0.12; rb(mWood, ce, 0.3, W - 0.25, 1.5, 0.6, 0.46, 0.015); sol(ce - 0.75, W - 0.5, ce + 0.75, W, 0.6);
         for (const k of [-1, 1]) { door(ce + k * 0.37, 0.31, W - 0.48, -1, 0.72, 0.5); knob(ce + k * 0.06, 0.4, W - 0.497, -1); }
         rb(mTVBlack, ce, 1.1, W - 0.12, 1.1, 0.64, 0.05, 0.008); box(mScreen, ce, 1.1, W - 0.145, 1.06, 0.6, 0.002, 2);
+        /* (R32 and R33, 21 Dec 2026: the AAA pass's C3) the set's static, laid 4 mm over its glass, its own material so it is
+           this room's alone: off until the night turns it on (tvStatic) */
+        { const mSnow = B({ map: snowTex, transparent: true, opacity: 0, depthWrite: false }); mSnow.visible = false;
+          box(mSnow, ce, 1.1, W - 0.149, 1.06, 0.6, 0.002, 2); R.snow = mSnow; }
         R.tvAt = [X(ce), 1.1, Z(W - 0.15)]; }
       { const me = 4.95; rb(mWood, me, 0.42, W - 0.25, 0.8, 0.84, 0.46, 0.015); sol(me - 0.4, W - 0.5, me + 0.4, W, 0.9);
         door(me, 0.42, W - 0.48, -1, 0.74, 0.76); knob(me + 0.3, 0.62, W - 0.497, -1);
@@ -1672,7 +1710,8 @@
       const mat = new THREE.ShaderMaterial({
         uniforms: { tDiffuse: { value: rt.texture }, textureMatrix: { value: tm }, tint: { value: new THREE.Color(0x8e959c) }, dim: { value: 0.86 },
                     ripple: { value: 0 }, rT: { value: 0 }, side: { value: -1 }, press: { value: 0 }, pc: { value: new THREE.Vector2(0.44, 0.56) },
-                    gs: { value: new THREE.Vector2(gw, gh) }, crack: { value: 0 }, crackS: { value: 2.4 }, crackTex: { value: crackTex } },
+                    gs: { value: new THREE.Vector2(gw, gh) }, crack: { value: 0 }, crackS: { value: 2.4 }, crackTex: { value: crackTex },
+                    mkA: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) }, mkB: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) } },
         vertexShader: ['uniform mat4 textureMatrix; uniform float press; uniform vec2 pc; uniform vec2 gs; varying vec4 vUv; varying vec2 vLoc;',
           'void main() {',
           '  vec3 p = position; vLoc = p.xy / gs + 0.5;',
@@ -1681,7 +1720,7 @@
           '  vUv = textureMatrix * vec4(p, 1.0); gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); }'].join('\n'),
         fragmentShader: ['uniform sampler2D tDiffuse; uniform vec3 tint; uniform float dim; varying vec4 vUv; varying vec2 vLoc;',
           'uniform float ripple; uniform float rT; uniform float side; uniform float press; uniform vec2 pc; uniform vec2 gs;',
-          'uniform float crack; uniform float crackS; uniform sampler2D crackTex;',
+          'uniform float crack; uniform float crackS; uniform sampler2D crackTex; uniform vec4 mkA[8]; uniform vec4 mkB[8];',
           'float ov(float b, float c) { return b < 0.5 ? 2.0 * b * c : 1.0 - 2.0 * (1.0 - b) * (1.0 - c); }',
           'float hs(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
           'float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);',
@@ -1742,6 +1781,20 @@
           '    c = mix(c, fogc, fog * 0.6 * (1.0 - wipe * 0.85));',
           '    c = mix(c, vec3(0.004, 0.004, 0.006) + 0.016 * n1, clamp(ink * 0.97, 0.0, 1.0));',
           '    c += vec3(0.17, 0.022, 0.009) * ember; }',
+          /* (R32 and R33, 21 Dec 2026: the AAA pass's C1, ANSWER IT ON THE GLASS) each knock a mark where it lands: a bloom of rime
+             from the other side (mkA.z), a ring closing on it as his answer to it comes due (mkA.w), burning white as he answers
+             it (mkB.x), split and reddened where he let it pass (mkB.y); mkA.xy its place on the glass (0..1), mkB.z its own seed */
+          '  for (int i = 0; i < 8; i++) { vec4 MA = mkA[i]; vec4 MB = mkB[i];',
+          '    if (MA.z + MA.w + MB.x + MB.y < 0.001) continue;',
+          '    vec2 md = (vLoc - MA.xy) * gs; float mr = length(md), ma = atan(md.y, md.x);',
+          '    float msp = 0.5 + 0.5 * vn(vec2(ma * 2.6 + MB.z * 40.0, MB.z * 9.0)), mrr = 0.026 + 0.034 * msp;',
+          '    float mfr = (1.0 - smoothstep(0.0, mrr, mr)) * (0.5 + 0.5 * vn(md * 170.0 + MB.z * 23.0));',
+          '    c = mix(c, vec3(0.66, 0.76, 0.9) * dim * 1.25, clamp(mfr * MA.z * 0.85, 0.0, 1.0));',
+          '    float mR = 0.03 + 0.085 * (1.0 - MA.w);',
+          '    c += vec3(0.78, 0.88, 1.0) * MA.w * exp(-((mr - mR) / 0.004) * ((mr - mR) / 0.004)) * 0.85;',
+          '    c += vec3(1.0, 0.95, 0.85) * MB.x * (1.0 - smoothstep(0.0, mrr * 1.25, mr)) * 1.15;',
+          '    float msplit = (1.0 - smoothstep(0.0, mrr * 1.5, mr)) * smoothstep(0.55, 0.85, vn(vec2(ma * 5.0 + MB.z * 13.0, mr * 95.0)));',
+          '    c = mix(c, vec3(0.4, 0.03, 0.02), clamp(MB.y * msplit, 0.0, 1.0)); }',
           '  if (cs > 0.001) { c *= 1.0 - cs * 0.5; c = mix(c, vec3(0.86, 0.88, 0.91), ln * 0.4); }',
           '  c *= 1.0 - crack * 0.12 * step(crackS, 1.2);',
           '  gl_FragColor = vec4(c, 1.0);',
@@ -1825,6 +1878,13 @@
       if (o.ripple != null) U.ripple.value = +o.ripple || 0; if (o.t != null) U.rT.value = +o.t || 0; if (o.side != null) U.side.value = o.side;
       if (o.press != null) U.press.value = +o.press || 0; if (o.pc) U.pc.value.set(o.pc[0], o.pc[1]);
       if (o.crack != null) U.crack.value = +o.crack || 0; if (o.crackS != null) U.crackS.value = +o.crackS || 2.4;
+    }
+    /* (R33, C1) the knocks' marks on a glass: up to eight { x, y, frost, ring, hit, miss, seed }; null clears them */
+    function mirrorMarks(name, list) {
+      const R = ROOMS[name]; if (!R || !R.mirror || !R.mirror.u || !R.mirror.u.mkA) return; const A = R.mirror.u.mkA.value, B = R.mirror.u.mkB.value;
+      for (let i = 0; i < 8; i++) { const m = list && list[i];
+        if (!m) { A[i].set(0, 0, 0, 0); B[i].set(0, 0, 0, 0); continue; }
+        A[i].set(m.x, m.y, m.frost || 0, m.ring || 0); B[i].set(m.hit || 0, m.miss || 0, m.seed || 0, 0); }
     }
     function mirrorAt(name, shake = 0, t = 0, side = -1, tilt = 0) {
       const R = ROOMS[name]; if (!R || !R.mirror) return;
@@ -2934,7 +2994,8 @@
       liftDoors(9, 1); liftDoors(12, 1); liftDoors('L', 0);
       liftCall(9, false); liftCall(12, false);
       lampsAll(9, 1); lampsAll(12, 1);
-      for (const n of Object.keys(ROOMS)) { curtainsAt(n, 0); mirrorPose(n, 'hang'); mirrorAt(n, 0); }
+      for (const n of Object.keys(ROOMS)) { curtainsAt(n, 0); mirrorPose(n, 'hang'); mirrorAt(n, 0); mirrorMarks(n, null); tvStatic(n, 0); }
+      glimmer(null);
       liftNum('9'); bkScreen(0);
       for (const k of Object.keys(lookOver)) delete lookOver[k];
       gradeOver = null; worldGrade.laid = false;
@@ -2997,7 +3058,7 @@
     /* (build 7) his backpack on 914's rack, from the moment he puts it down (the play derives it from its ledger every frame) */
     function bagOn(on) { const g = ROOMS.r914 && ROOMS.r914.bagG; if (g && g.visible !== !!on) g.visible = !!on; }
     const WORLD = { things, look: worldLook, lookName: () => lookNameW, light: worldLight, gradeOver: worldGradeOver, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, liftCall, liftNum, lampK, lampsAll,
-                    curtainsAt, mirrorAt, mirrorPose, mirrorFx, FLOORS, ROOMS, bagOn, taxi: taxiG, bkScreen, taxiAt, cabAt, cabWorld, CAB, TAXI_REST, streetTraffic,
+                    curtainsAt, mirrorAt, mirrorPose, mirrorFx, FLOORS, ROOMS, bagOn, taxi: taxiG, bkScreen, taxiAt, cabAt, cabWorld, CAB, TAXI_REST, streetTraffic, mirrorMarks, tvStatic, glimmer,
                     skyTrain: (x) => { SKYTRAIN.auto = x == null; if (x != null) skyTrainAt(x); },
                     place: { FL9, FL12, LOB, COR, BAYS, CAR, RIN, LB, DESK, BR, ST, B914, B916, ZSHARE, doorZ },
                     state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), pocket: pocketW,
