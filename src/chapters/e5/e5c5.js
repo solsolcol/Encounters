@@ -5139,14 +5139,19 @@
           const vp = cam && cam.viewport; if (vp !== undefined) r.state.viewport(vp);
         }
       };
+      /* (build 145) not held for the world's readiness: the engine warms after six quiet seconds whether or not the chapter
+         says it is ready (main.js gate: `world || now - quietSince > 6000`), and on the lab's slow renderer it did so with
+         bodies still being read, so build 144's warm returned at once in every pass and play's set was never made (dbgwet:
+         the wet road's and a body's programs only ever with the film's two lights and the sky's). What is in the scene is
+         compiled in every pass; the mirrors' own pictures as before, once the world is ready */
       q.onBeforeRender = (r, sc, cam) => {
-        if (MIR.busy || !worldReady()) return;
+        if (MIR.busy) return;
         const n = [0, 0, 0, 0]; sc.traverseVisible(o => { if (o.isLight && !o.isAmbientLight) n[o.isDirectionalLight ? 0 : o.isPointLight ? 1 : o.isSpotLight ? 2 : 3]++; });
-        const sig = n.join(',') + (sc.fog ? (sc.fog.isFogExp2 ? 'e' : 'f') : 'n');
-        if (mwSeen.has(sig)) return; mwSeen.add(sig);
-        MIR.warmed = true; for (const M0 of MIR.list) M0.warm(r, sc);
-        mwAll(r, sc, cam, false);
-        if (!mwSeen.has('bare')) { mwSeen.add('bare'); mwAll(r, sc, cam, true); }
+        const sig = n.join(',') + (sc.fog ? (sc.fog.isFogExp2 ? 'e' : 'f') : 'n'), rdy = worldReady() ? 'r' : 'w';
+        if (!mwSeen.has(sig + rdy)) { mwSeen.add(sig + rdy); mwAll(r, sc, cam, false); }
+        if (!mwSeen.has('bare' + rdy)) { mwSeen.add('bare' + rdy); mwAll(r, sc, cam, true); }
+        if (rdy === 'r' && !mwSeen.has('M' + sig)) { mwSeen.add('M' + sig); MIR.warmed = true; for (const M0 of MIR.list) M0.warm(r, sc); }
+        q.userData.warmed = [...mwSeen].join(' ');            // (a probe's read: which sets were warmed, the world ready or not)
       };
     }
     /* (build 143) the pressure's one small program made now, under the curtain (main.js kitPress builds it at its first call,
