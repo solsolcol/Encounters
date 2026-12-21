@@ -90,6 +90,65 @@
       if (st !== 'cine') { peopleLevels(); lodTick(); }
     }
     function worldReset() { worldAt = null; worldRest(); worldPhase('room', false); }
+    /* ================================================================ THE PEOPLE LIT LIKE FILM (R32 and R33, 21 Dec 2026: the
+       AAA pass's A3; docs/research/V33.0-UNTILDAWN.md §1: Until Dawn's "lighting rigs that only affected specific characters"
+       and its per-shot lighting, faces modelled by light). Every person's own materials carry two painted lights of their own,
+       never a light added on screen (v15.1): a RIM, the edges of a body lit from behind (the light standing opposite the lens,
+       as a film's back light stands), strongest on the side that faces it, laid partly by the paint's own colour so dark hair
+       keeps a sheen and skin a warm edge; and a KEY, a soft three-quarter light from beside the lens and above it, on what
+       faces it, by the paint's own colour. Each place its own pair of colours (FILMLIGHT, by the look's name), eased as the
+       place changes; a film may set a shot's own (filmLightSet). Each material's program is built once, as the person is
+       first drawn (under the curtain); chained onto any hook already there (her phone's light) */
+    const FLU = { rc: { value: new THREE.Color(0, 0, 0) }, rd: { value: new THREE.Vector3(0, 0, 1) }, rp: { value: 2.4 },
+                  kc: { value: new THREE.Color(0, 0, 0) }, kd: { value: new THREE.Vector3(0, 1, 0) } };
+    const filmHook = function (sh) {
+      sh.uniforms.uFlRC = FLU.rc; sh.uniforms.uFlRD = FLU.rd; sh.uniforms.uFlRP = FLU.rp; sh.uniforms.uFlKC = FLU.kc; sh.uniforms.uFlKD = FLU.kd;
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uFlRC;\nuniform vec3 uFlRD;\nuniform float uFlRP;\nuniform vec3 uFlKC;\nuniform vec3 uFlKD;')
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ vec3 nFl = inverseTransformDirection(normal, viewMatrix); float fFl = pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), uFlRP); totalEmissiveRadiance += uFlRC * fFl * (0.4 + 0.6 * max(dot(nFl, uFlRD), 0.0)) * (0.3 + 0.7 * diffuseColor.rgb); totalEmissiveRadiance += uFlKC * diffuseColor.rgb * max(dot(nFl, uFlKD), 0.0); }');
+    };
+    /* each place's rim (its colour from behind) and key (the lamp's warmth), as the plan's 4.4 colours them: warm rooms and
+       corridors, the city's blue through the glass, the street's teal and sodium, the morning's daylight */
+    const FILMLIGHT = {
+      ROOM:    { rim: [0.26, 0.32, 0.46], key: [0.16, 0.12, 0.08], side: 1 },
+      LAMPS:   { rim: [0.30, 0.40, 0.60], key: [0.36, 0.25, 0.13], side: 1 },
+      HALL:    { rim: [0.44, 0.31, 0.18], key: [0.22, 0.16, 0.10], side: -1 },
+      HALL12:  { rim: [0.34, 0.37, 0.44], key: [0.18, 0.18, 0.2], side: -1 },
+      LOBBY:   { rim: [0.38, 0.29, 0.18], key: [0.2, 0.15, 0.1], side: 1 },
+      STREET:  { rim: [0.2, 0.36, 0.46], key: [0.34, 0.21, 0.1], side: 1 },
+      TAXI:    { rim: [0.16, 0.22, 0.34], key: [0.08, 0.07, 0.06], side: -1 },
+      MORNING: { rim: [0.3, 0.28, 0.24], key: [0.16, 0.15, 0.14], side: 1 }
+    };
+    let flShot = null;
+    const flRim = new THREE.Color(), flKey = new THREE.Color(), _flP = new THREE.Vector3(), _flC = new THREE.Vector3(), _flV = new THREE.Vector3();
+    let flSide = 1, flLast = 0;
+    /* a shot's own light (null gives the place's back): { rim: [r, g, b], key: [r, g, b], side: 1 or -1 } */
+    function filmLightSet(o) { flShot = o || null; }
+    function filmLightHook(P) {
+      P.group.traverse(o => { if (!o.isMesh || !o.material) return; for (const m of (Array.isArray(o.material) ? o.material : [o.material])) {
+        if (!m.isMeshStandardMaterial || m.userData.flHook) continue;
+        const prev = m.onBeforeCompile, pk = prev ? String(prev) : '', pkey = m.customProgramCacheKey ? m.customProgramCacheKey() : '';
+        m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); filmHook.call(this, sh); };
+        m.customProgramCacheKey = () => 'filmLight:' + pkey + '|' + pk;
+        m.userData.flHook = true; m.needsUpdate = true; } });
+    }
+    /* each drawing of the scene (b_world.js worldTick): the light eased to the place's (or the shot's), its rim set opposite
+       the lens from the main person in sight, its key from beside the lens and above */
+    function filmLightTick(cam) {
+      for (const P of people) if (P.ready && P.group && P.group.visible) filmLightHook(P);   // (a body landing later, her full one within 2.2 m, is hooked the frame it is first drawn)
+      const now = performance.now() / 1000, dt = flLast ? Math.min(0.25, now - flLast) : 1; flLast = now;
+      const L = flShot || FILMLIGHT[WORLD.lookName ? WORLD.lookName() : 'ROOM'] || FILMLIGHT.ROOM, e = 1 - Math.exp(-dt / 0.6);
+      flRim.setRGB(flRim.r + (L.rim[0] - flRim.r) * e, flRim.g + (L.rim[1] - flRim.g) * e, flRim.b + (L.rim[2] - flRim.b) * e);
+      flKey.setRGB(flKey.r + (L.key[0] - flKey.r) * e, flKey.g + (L.key[1] - flKey.g) * e, flKey.b + (L.key[2] - flKey.b) * e);
+      FLU.rc.value.copy(flRim); FLU.kc.value.copy(flKey); flSide = L.side || 1;
+      cam.getWorldPosition(_flC);
+      const C = cast.cheryl, P = C && C.ready && C.group.visible ? C : people.find(q => q.ready && q.group.visible);
+      if (P) { P.group.getWorldPosition(_flP); _flP.y += 1.5; } else { cam.getWorldDirection(_flV); _flP.copy(_flC).add(_flV); }
+      _flV.subVectors(_flP, _flC); _flV.y = 0; if (_flV.lengthSq() < 1e-6) _flV.set(0, 0, -1); _flV.normalize();
+      FLU.rd.value.set(_flV.x, 0.15, _flV.z).normalize();
+      /* the key: from the lens's side of the face, turned a quarter toward `side` and raised */
+      FLU.kd.value.set(-_flV.x - flSide * 0.75 * _flV.z, 0.55, -_flV.z + flSide * 0.75 * _flV.x).normalize();
+    }
+
     /* ready only once every model is unpacked and every body that has landed is set up: all of it under the curtain
        (episode 4 chapter 4's R51; v14.15) */
     function worldReady() { return parsePend === 0 && people.every(P => P.ready || !have(P.key)); }

@@ -55,13 +55,13 @@
   const LAMPS = sky({
     stops: [[0.00, '#1a1e2c'], [0.46, '#20222f'], [0.50, '#30293a'], [0.53, '#2a2536'], [0.60, '#1c1f30'], [0.80, '#121626'], [1.00, '#0c0f1e']],
     bg: 0x0c0e16, fog: [0x101016, 0.008],
-    hemi: [0xffc890, 0x221a16, 0.36], key: [0xffb878, 0.3, 2.4, 1.4, -1.4], fill: [0x5a6688, 0.12],
+    hemi: [0xffc890, 0x221a16, 0.25], key: [0xffb878, 0.22, 2.4, 1.4, -1.4], fill: [0x5a6688, 0.11],
     vmHemi: [0xffc890, 0x221a16, 0.36], vmKey: [0xffb878, 0.28] });
   /* THE NINTH FLOOR'S CORRIDOR: wall lamps in a row, warm on dark wood and the red-and-gold carpet */
   const HALL = sky({
     stops: [[0.00, '#1e2230'], [0.50, '#262a38'], [1.00, '#0e1224']],
     bg: 0x100e0e, fog: [0x161210, 0.007],
-    hemi: [0xffdcb0, 0x3a2a20, 0.6], key: [0xffd09a, 0.46, 0.2, 3.0, 0.1], fill: [0x8a7a78, 0.2],
+    hemi: [0xffdcb0, 0x3a2a20, 0.44], key: [0xffd09a, 0.36, 0.2, 3.0, 0.1], fill: [0x8a7a78, 0.16],
     vmHemi: [0xffdcb0, 0x3a2a20, 0.6], vmKey: [0xffd09a, 0.42] });
   /* THE TWELFTH FLOOR (the endings' new rooms): a cooler corridor, its carpet blue-grey, so the move is felt */
   const HALL12 = sky({
@@ -105,16 +105,16 @@
      round what shines (`glow` from `knee`: the lamps, the windows, the neon, the Thevada's white), fine grain, a soft dark edge
      and the colour split at the corners. Each place its own, eased as the place changes (b_world.js worldLook); a moment's own
      (the connection's white, a glimpse) laid over it by the films. Numbers set from pictures, phone and desktop */
-  const GR = (o) => Object.assign({ black: 0.035, contrast: 0.4, sat: 1.0, glow: 0.4, knee: 0.66, grain: 0.035, vignette: 0.38, split: 0.7,
+  const GR = (o) => Object.assign({ black: 0.02, contrast: 0.32, sat: 1.0, glow: 0.4, knee: 0.66, grain: 0.035, vignette: 0.38, split: 0.7,
                                     shadow: [0.93, 0.97, 1.07], high: [1.06, 1.0, 0.92] }, o);
   const GRADES = {
     ROOM: GR({}),
-    LAMPS: GR({ black: 0.05, contrast: 0.5, glow: 0.55, knee: 0.6, vignette: 0.46, shadow: [0.86, 0.95, 1.12], high: [1.1, 1.0, 0.86] }),
-    HALL: GR({ black: 0.045, contrast: 0.46, glow: 0.5, knee: 0.62, vignette: 0.46, shadow: [0.92, 0.96, 1.05], high: [1.08, 1.0, 0.88] }),
-    HALL12: GR({ black: 0.04, contrast: 0.4, glow: 0.42, vignette: 0.42, shadow: [0.92, 0.98, 1.08], high: [1.0, 1.0, 1.0] }),
-    LOBBY: GR({ black: 0.03, contrast: 0.36, glow: 0.48, knee: 0.64, vignette: 0.36 }),
-    STREET: GR({ black: 0.045, contrast: 0.45, sat: 1.1, glow: 0.75, knee: 0.55, vignette: 0.42, shadow: [0.84, 1.0, 1.12], high: [1.12, 1.0, 0.84] }),
-    TAXI: GR({ black: 0.05, contrast: 0.45, glow: 0.7, knee: 0.55, vignette: 0.52, shadow: [0.86, 0.98, 1.12], high: [1.1, 1.0, 0.86] }),
+    LAMPS: GR({ black: 0.02, contrast: 0.34, glow: 0.55, knee: 0.6, vignette: 0.46, shadow: [0.86, 0.95, 1.12], high: [1.1, 1.0, 0.86] }),
+    HALL: GR({ black: 0.025, contrast: 0.36, glow: 0.5, knee: 0.62, vignette: 0.46, shadow: [0.92, 0.96, 1.05], high: [1.08, 1.0, 0.88] }),
+    HALL12: GR({ black: 0.02, contrast: 0.32, glow: 0.42, vignette: 0.42, shadow: [0.92, 0.98, 1.08], high: [1.0, 1.0, 1.0] }),
+    LOBBY: GR({ black: 0.02, contrast: 0.3, glow: 0.48, knee: 0.64, vignette: 0.36 }),
+    STREET: GR({ black: 0.035, contrast: 0.4, sat: 1.1, glow: 0.75, knee: 0.55, vignette: 0.42, shadow: [0.84, 1.0, 1.12], high: [1.12, 1.0, 0.84] }),
+    TAXI: GR({ black: 0.02, contrast: 0.36, glow: 0.7, knee: 0.55, vignette: 0.52, shadow: [0.86, 0.98, 1.12], high: [1.1, 1.0, 0.86] }),
     MORNING: GR({ black: 0.01, contrast: 0.2, glow: 0.25, knee: 0.8, grain: 0.02, vignette: 0.2, sat: 0.96, shadow: [0.98, 1.0, 1.03], high: [1.04, 1.0, 0.96] })
   };
 

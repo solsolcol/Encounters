@@ -2844,7 +2844,9 @@ const GRADE_FRAG = `
 uniform sampler2D map; uniform vec2 res; uniform vec4 box; uniform float black; uniform float contrast; uniform float sat;
 uniform float glow; uniform float knee; uniform float grain; uniform float vig; uniform float split; uniform float lod; uniform float seed;
 uniform vec3 shadowC; uniform vec3 highC;
+uniform sampler2D depthTex; uniform float focusOn; uniform float fDist; uniform float fRange; uniform float fBlur; uniform float cNear; uniform float cFar;
 varying vec2 vUv;
+#include <packing>
 float gh(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 void main() {
   vec2 p = vUv * res;
@@ -2855,6 +2857,16 @@ void main() {
   vec3 col;
   if (split > 0.0) { vec2 o = q * (split * r2) / res; col = vec3(textureLod(map, uv + o, 0.0).r, textureLod(map, uv, 0.0).g, textureLod(map, uv - o, 0.0).b); }
   else col = textureLod(map, uv, 0.0).rgb;
+  if (focusOn > 0.5) {
+    float vz = -perspectiveDepthToViewZ(unpackRGBAToDepth(texture2D(depthTex, uv)), cNear, cFar);
+    float coc = clamp((abs(vz - fDist) - fRange) / max(0.05, fDist * 0.55), 0.0, 1.0);
+    if (coc > 0.002) {
+      float L = coc * fBlur; vec2 tx = exp2(L) / res;
+      vec3 bl = 0.36 * textureLod(map, uv, L).rgb + 0.16 * (textureLod(map, uv + vec2(tx.x, tx.y * 0.5), L).rgb + textureLod(map, uv - vec2(tx.x, tx.y * 0.5), L).rgb
+              + textureLod(map, uv + vec2(-tx.x * 0.5, tx.y), L).rgb + textureLod(map, uv - vec2(-tx.x * 0.5, tx.y), L).rgb);
+      col = mix(col, bl, smoothstep(0.0, 0.3, coc));
+    }
+  }
   if (glow > 0.0) {
     vec3 g = 0.5 * textureLod(map, uv, lod).rgb + 0.3 * textureLod(map, uv, lod + 1.0).rgb + 0.2 * textureLod(map, uv, lod + 2.0).rgb;
     col += glow * max(g - knee, 0.0) / max(0.02, 1.0 - knee);
@@ -2877,7 +2889,9 @@ function gradeBuild() {
     uniforms: { map: { value: null }, res: { value: new THREE.Vector2(1, 1) }, box: { value: new THREE.Vector4(0, 0, 1, 1) },
                 black: { value: 0 }, contrast: { value: 0 }, sat: { value: 1 }, glow: { value: 0 }, knee: { value: 0.7 }, grain: { value: 0 },
                 vig: { value: 0 }, split: { value: 0 }, lod: { value: 3 }, seed: { value: 0 },
-                shadowC: { value: new THREE.Vector3(1, 1, 1) }, highC: { value: new THREE.Vector3(1, 1, 1) } },
+                shadowC: { value: new THREE.Vector3(1, 1, 1) }, highC: { value: new THREE.Vector3(1, 1, 1) },
+                depthTex: { value: null }, focusOn: { value: 0 }, fDist: { value: 2 }, fRange: { value: 0.4 }, fBlur: { value: 3 },
+                cNear: { value: 0.08 }, cFar: { value: 160 } },
     vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
     fragmentShader: GRADE_FRAG, depthTest: false, depthWrite: false, toneMapped: false
   });
@@ -2921,6 +2935,71 @@ function gradeTick() {
   if (grade.t >= 1) { grade.cur = gradeOf(B, GRADE_NONE); grade.from = grade.to = null; }
 }
 function gradeLive() { return !!grade.decl && grade.ok && state !== 'title'; }
+/* v33.0 · THE FILM'S FOCUS (the ninety-fifth seam, riding the ninety-fourth; R33 of episode 5 chapter 5, upgrade 7: "Soft focus in
+   cutscenes: her face sharp, the room behind blurred"). In a film, a chapter whose look is declared may ask for a lens's depth
+   of field: `kit.focus({ at: [x, y, z] | dist, range, blur }, { secs })`: what stands `range` metres either side of the focus
+   (the distance to `at` from the lens, followed every frame, or `dist`) is sharp, and what stands further off is softened by up
+   to `blur` (levels of the frame's own mip chain, at a 800-pixel-tall screen's scale, so a phone and a desktop soften alike);
+   `kit.focus(null, { secs })` lets it go, and the film's end and kitReset let it go at once. HOW IT IS DRAWN, and what it
+   costs: while it is asked for in a film, the world drawn once more, its depth only (one plain material, at half the screen's
+   size, packed into a small picture), every see-through thing (a pool of light, a haze, a glow, a sprite) and every thing that
+   draws something of its own before it is drawn (a mirror's picture) left out of it; the look's own pass then softens each
+   pixel by its distance from the focus. Never in play (the depth pass is a film's cost), never under Spirit Vision's own
+   drawing. ABSENT (never asked), nothing is drawn: the look's pass as before, bit for bit */
+const focus = { on: false, at: null, dist: 2, range: 0.4, blur: 3, k: 0, to: 0, secs: 0.6, last: 0, rt: null, mat: null, w: 0, h: 0,
+                hide: null, hideN: -1, drawn: 0, calls: 0, cur: 2 };
+const _fov = new THREE.Vector3(), _fdw = new THREE.Vector2();
+function kitFocus(o, opts = {}) {
+  gradeSync();
+  if (!grade.decl) return false;
+  focus.calls++;
+  const secs = opts.secs === undefined ? 0.6 : Math.max(0, +opts.secs || 0);
+  if (!o) { focus.to = 0; focus.secs = secs; if (secs <= 0) { focus.k = 0; } focus.last = performance.now(); return true; }
+  focus.at = Array.isArray(o.at) && o.at.length === 3 ? o.at.map(v => +v || 0) : null;
+  if (Number.isFinite(+o.dist)) focus.dist = Math.max(0.1, +o.dist);
+  if (Number.isFinite(+o.range)) focus.range = Math.max(0, +o.range);
+  if (Number.isFinite(+o.blur)) focus.blur = Math.max(0, Math.min(6, +o.blur));
+  focus.on = true; focus.to = 1; focus.secs = secs; if (secs <= 0) focus.k = 1; focus.last = performance.now();
+  return true;
+}
+function focusOff() { focus.on = false; focus.at = null; focus.k = focus.to = 0; focus.hide = null; focus.hideN = -1;
+  if (focus.rt) { focus.rt.dispose(); focus.rt = null; } focus.w = focus.h = 0; }
+function focusTick() {
+  if (!focus.on) return;
+  const now = performance.now(), dt = focus.last ? Math.min(0.25, (now - focus.last) / 1000) : 0; focus.last = now;
+  if (focus.k !== focus.to) focus.k = focus.to > focus.k ? Math.min(focus.to, focus.k + dt / Math.max(0.01, focus.secs)) : Math.max(focus.to, focus.k - dt / Math.max(0.01, focus.secs));
+  if (focus.k === 0 && focus.to === 0) focusOff();
+}
+function focusLive() { return focus.on && focus.k > 0.002 && state === 'cine' && gradeLive(); }
+/* the depth of the world as this frame's lens sees it, at half size: what is see-through, a sprite, or draws its own picture
+   before it is drawn, left out (gathered again whenever the scene's count of things changes) */
+function focusDepthPass() {
+  renderer.getDrawingBufferSize(_fdw);
+  const w = Math.max(2, (_fdw.x / 2) | 0), h = Math.max(2, (_fdw.y / 2) | 0);
+  if (!focus.rt || focus.w !== w || focus.h !== h) { if (focus.rt) focus.rt.dispose(); focus.rt = new THREE.WebGLRenderTarget(w, h); focus.w = w; focus.h = h; }
+  if (!focus.mat) focus.mat = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
+  let n = 0; scene.traverse(() => { n++; });
+  if (!focus.hide || focus.hideN !== n) {
+    focus.hide = []; focus.hideN = n;
+    scene.traverse(o => { if (!(o.isMesh || o.isSprite || o.isPoints || o.isLine)) return;
+      const ms = Array.isArray(o.material) ? o.material : [o.material];
+      if (o.isSprite || o.isPoints || o.isLine || Object.prototype.hasOwnProperty.call(o, 'onBeforeRender') || ms.some(m => m && (m.transparent || m.depthWrite === false || m.blending !== THREE.NormalBlending))) focus.hide.push(o); });
+  }
+  const was = [];
+  for (const o of focus.hide) { was.push(o.visible); o.visible = false; }
+  const sBR = scene.onBeforeRender, sOv = scene.overrideMaterial, sBg = scene.background, sc = renderer.getScissorTest(), prevT = renderer.getRenderTarget();
+  scene.onBeforeRender = () => {}; scene.overrideMaterial = focus.mat; scene.background = null;
+  try {
+    renderer.setScissorTest(false);
+    renderer.setRenderTarget(focus.rt); renderer.setClearColor(0xffffff, 1); renderer.clear(true, true, false);
+    renderer.render(scene, camera);
+  } finally {
+    renderer.setRenderTarget(prevT); renderer.setScissorTest(sc);
+    scene.onBeforeRender = sBR; scene.overrideMaterial = sOv; scene.background = sBg;
+    for (let i = 0; i < focus.hide.length; i++) focus.hide[i].visible = was[i];
+  }
+  focus.drawn++;
+}
 /* after both passes, the press and the smear: the frame copied with its mip chain, then drawn back graded */
 function gradePass(band) {
   if (!gradeLive() || !grade.mesh || !grade.cur) return;
@@ -2947,6 +3026,15 @@ function gradePass(band) {
     }
     grade.copied++;
     const U = grade.mesh.material.uniforms, G = grade.cur, pr = renderer.getPixelRatio();
+    const fl = focusLive();
+    if (fl) {
+      const cc = renderer.getClearColor(new THREE.Color()), ca = renderer.getClearAlpha();
+      focusDepthPass(); renderer.setClearColor(cc, ca);
+      if (focus.at) { camera.getWorldPosition(_fov); focus.cur = Math.max(0.1, Math.hypot(focus.at[0] - _fov.x, focus.at[1] - _fov.y, focus.at[2] - _fov.z)); } else focus.cur = focus.dist;
+      U.depthTex.value = focus.rt.texture; U.fDist.value = focus.cur; U.fRange.value = focus.range;
+      U.fBlur.value = focus.k * focus.blur + Math.max(0, Math.log2(Math.max(2, h) / 800)); U.cNear.value = camera.near; U.cFar.value = camera.far;
+    }
+    U.focusOn.value = fl ? 1 : 0;
     let y0 = 0, y1 = h;
     if (band && letterbox) { renderer.getSize(_grs); const sy = h / Math.max(1, _grs.y); y0 = letterbox.y * sy; y1 = Math.min(h, (letterbox.y + letterbox.h) * sy); }
     U.map.value = grade.tex; U.res.value.set(w, h); U.box.value.set(0, y0, w, y1);
@@ -11665,6 +11753,7 @@ function kitReset() {
   coldOff();                             // v22.0: nor cold — no chill at the edges, his own heart back, no smear
   pressOff();                            // v29.0 (seam 81): nor the picture still pressed in from its edges
   gradeReset();                          // v33.0 (seam 94): and the film's look exactly the chapter's own (kit.grade undone)
+  focusOff();                            // v33.0 (seam 95): nor a film's focus
   kitLensOff();                          // v26.0: nor with a borrowed lens (the forty-seventh seam)
   hushOff();                             // v26.0: nor with the world's sound still closed down (the forty-eighth)
   activeSpot = null;
@@ -13621,6 +13710,7 @@ const KIT = {
   smear: kitSmear,                 // v22.0: the picture lagging behind his eyes (the thirty-fifth)
   press: kitPress,                 // v29.0: the picture pressed in from every edge (the eighty-first seam)
   grade: kitGrade,                 // v33.0: the film's look eased to a moment's own (the ninety-fourth seam)
+  focus: kitFocus,                 // v33.0: a film's lens focused, what is far from it softened (the ninety-fifth seam)
   shove: kitShove,                 // v31.0: a force pushing HIM back, along the walls, his look tipped and given back (the eighty-fifth seam)
   pressState: () => ({ k: +press.k.toFixed(3), to: press.to, cine: press.cine }),
   getPulse: () => (kitPulse ? { bpm: kitPulse.bpm, to: kitPulse.to, erratic: kitPulse.erratic } : null),
@@ -22654,6 +22744,7 @@ function cineEnd() {
   if (!c.keepFade) { clearCineFade(); kitFade = null; kitFadeNow = 0; }
   filmPhoneHide();                         // v24.0: a film's phone goes with the film (S48)
   barsReset();                             // v28.0 (seam 79): bars a film drew in are given back with it
+  focusOff();                              // v33.0 (seam 95): and so is a film's focus
   letterboxOff();                          // v15: the whole frame again, before the bars start to move
   document.body.classList.remove('cine');
   skipBtn.classList.add('hide');
@@ -24956,6 +25047,7 @@ function tick(now = 0) {
   smearTick();         // v22.0: and the picture lagging behind his eyes (kit.smear)
   pressTick();         // v29.0: and the picture pressed in from every edge (kit.press)
   gradeTick();         // v33.0 (seam 94): and the film's look, read from the chapter and eased (kit.grade)
+  focusTick();         // v33.0 (seam 95): and the film's focus (kit.focus), eased; let go once out
   updatePulse(dt);
   /* v8.6: A LIGHT AT ZERO STILL COSTS EVERY PIXEL. three.js compiles the
      shader for the lights it COLLECTS, and it collects a light whether or
@@ -25529,6 +25621,7 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
                  },
                  /* v29.0 (seam 81): the pressure, for the fixture and the probes — its level, its copies and draws */
                  shove: () => ({ on: shove.on, t: +shove.t.toFixed(3), secs: shove.secs, m: shove.m, done: +shove.done.toFixed(4), laid: shove.laid, n: shove.n }),   // v31.0 (seam 85)
+                 focus: () => ({ on: focus.on, k: +focus.k.toFixed(3), to: focus.to, live: focusLive(), drawn: focus.drawn, calls: focus.calls, rt: !!focus.rt, dist: +focus.cur.toFixed(3), range: focus.range, blur: focus.blur }),   // v33.0 (seam 95)
                  grade: () => ({ decl: !!grade.decl, live: gradeLive(), ok: grade.ok, err: grade.err, drawn: grade.drawn, copied: grade.copied, calls: grade.calls,
                                  tex: !!grade.tex, built: !!grade.mesh, easing: !!grade.to, cur: grade.cur ? JSON.parse(JSON.stringify(grade.cur)) : null }),   // v33.0 (seam 94)
                  press: () => ({ k: +press.k.toFixed(3), to: press.to, beat: +press.beat.toFixed(3), cine: press.cine, live: pressLive(),

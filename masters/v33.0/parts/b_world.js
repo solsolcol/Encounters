@@ -1286,7 +1286,7 @@
       const R = FLOORS[F], T = R && R.lamps[i]; if (!T) return;
       k = Math.max(0, Math.min(1.4, k)); if (Math.abs(k - T.k) < 1e-3) return; T.k = k;
       const v = 0.12 + 0.88 * Math.min(1, k); T.mt.color.setRGB(1.0 * v, 0.89 * v, 0.69 * v);
-      for (const p of T.pools) { p.m.opacity = p.o0 * k; p.q.visible = k > 0.01; }
+      for (const p of T.pools) { p.m.opacity = p.o0 * k * (POOLGAIN[lookNameW] || 1); p.q.visible = k > 0.01; }   // (R33: the look's pool gain kept)
     }
     function lampsAll(F, k) { const R = FLOORS[F]; if (R) for (let i = 0; i < R.lamps.length; i++) lampK(F, i, k); }
 
@@ -1713,19 +1713,30 @@
              outline drawn round a black sticker; now the edge smoulders, a dim crimson that comes and goes along it, the edge
              itself ragged, a little smoke leaving it, so the head and shoulders read as something dark pressing in, never as a
              sign; two looks with the ember in patches lost the figure into blotches, as build 41's did) */
-          '    sd += (n1 - 0.5) * 0.07 + (n2 - 0.5) * 0.025;',
+          /* (R32 and R33, 21 Dec 2026: the AAA pass's A5. Its pictures read as a dark sticker with a red outline drawn round it,
+             ON the glass. Now it is IN the glass: no line along its edge; its body ink, thick at its middle and thinning out
+             ragged at its edge, moving on itself; the red deep inside it, embers that come and go, never on its edge; the glass
+             round it misting from the inside (the reflection paler and softened there), with a few wipes through the mist where
+             something drew across it from the other side; the room in the glass bent round it. Still no face and no clean
+             body (the plan's 4.7; the gate's row 1)) */
+          '    sd += (n1 - 0.5) * 0.09 + (n2 - 0.5) * 0.035;',
           '    float pk = smoothstep(0.0, 0.3, press);',
-          '    float body = (1.0 - smoothstep(-0.035, 0.03, sd)) * pk;',
-          '    float rim = smoothstep(-0.05, -0.012, sd) * (1.0 - smoothstep(-0.012, 0.026, sd)) * pk;',
-          '    float wisp = (1.0 - smoothstep(0.0, 0.11, sd + (n3 - 0.5) * 0.08)) * pk * smoothstep(0.5, 0.9, n1);',
-          '    float halo = (1.0 - smoothstep(0.0, 0.18, sd)) * pk;',
+          '    float body = (1.0 - smoothstep(-0.07, 0.05, sd)) * pk;',
+          '    float ink = body * (0.72 + 0.28 * vn(h * 13.0 + vec2(rT * 0.55, -rT * 0.38)));',
+          '    float core = (1.0 - smoothstep(-0.14, -0.03, sd)) * pk;',
+          '    float ember = core * smoothstep(0.58, 0.86, vn(h * 6.5 + vec2(-rT * 0.22, rT * 0.37))) * (0.55 + 0.45 * sin(rT * 2.1 + n3 * 6.2));',
+          '    float fog = (1.0 - smoothstep(0.0, 0.34, sd)) * pk * (0.62 + 0.38 * vn(q * 31.0 + vec2(rT * 0.08, 0.0)));',
+          '    float wipe = smoothstep(0.64, 0.9, vn(vec2(q.x * 24.0, q.y * 2.6 - rT * 0.04))) * fog;',
           '    vec2 qn = q / max(length(q), 0.0001);',
-          '    vec3 bb = texture2DProj(tDiffuse, u + vec4(qn * (rim + halo * 0.35) * 0.02 * u.w, 0.0, 0.0)).rgb;',
+          '    vec3 bb = texture2DProj(tDiffuse, u + vec4(qn * (fog * 0.6 + body * 0.4) * 0.024 * u.w, 0.0, 0.0)).rgb;',
           '    vec3 cb = vec3(ov(bb.r, tint.r), ov(bb.g, tint.g), ov(bb.b, tint.b)) * dim * lit;',
-          '    c = mix(c, cb, clamp(rim + halo * 0.5, 0.0, 1.0));',
-          '    c *= 1.0 - halo * 0.55;',
-          '    c = mix(c, vec3(0.005, 0.0045, 0.0045) + 0.02 * n1, max(body * 0.95, wisp * 0.5));',
-          '    c += vec3(0.085, 0.008, 0.004) * rim * (0.35 + 0.65 * n2); }',
+          '    c = mix(c, cb, clamp(fog, 0.0, 1.0));',
+          '    vec3 fb = (texture2DProj(tDiffuse, u + vec4(0.006, 0.004, 0.0, 0.0) * u.w).rgb + texture2DProj(tDiffuse, u + vec4(-0.005, 0.006, 0.0, 0.0) * u.w).rgb',
+          '             + texture2DProj(tDiffuse, u + vec4(0.004, -0.006, 0.0, 0.0) * u.w).rgb) / 3.0;',
+          '    vec3 fogc = mix(vec3(dot(fb, vec3(0.3333))), fb, 0.45) * dim * 1.12 + 0.025;',
+          '    c = mix(c, fogc, fog * 0.6 * (1.0 - wipe * 0.85));',
+          '    c = mix(c, vec3(0.004, 0.004, 0.006) + 0.016 * n1, clamp(ink * 0.97, 0.0, 1.0));',
+          '    c += vec3(0.17, 0.022, 0.009) * ember; }',
           '  if (cs > 0.001) { c *= 1.0 - cs * 0.5; c = mix(c, vec3(0.86, 0.88, 0.91), ln * 0.4); }',
           '  c *= 1.0 - crack * 0.12 * step(crackS, 1.2);',
           '  gl_FragColor = vec4(c, 1.0);',
@@ -2684,6 +2695,10 @@
     };
     let lookNameW = 'ROOM';
     const lookOver = {};
+    /* (R33, the AAA pass's A2: with less of the flat light where only lamps light the room (LAMPS) and in the corridor (HALL),
+       each lamp's own painted pools carry more, so the light comes from the lamps and the corners fall dark: the head's
+       LAMPS and HALL) */
+    const POOLGAIN = { LAMPS: 1.35, HALL: 1.3, HALL12: 1.15 };
     function lightK(what) { const L = LOOKS_ON[lookNameW] || {}; return lookOver[what] != null ? lookOver[what] : (L[what] != null ? L[what] : 1); }
     /* (R33, the AAA pass's A1: and the film's look eased to the place's own, a moment's look laid over it by its film: gradeOver) */
     let gradeOver = null;
@@ -2692,7 +2707,8 @@
       if (!LOOKS_ON[name]) return false;
       const was = lookNameW;
       lookNameW = name;
-      for (const p of pools) if (p.look) { const k = lightK(p.look); p.m.opacity = p.o0 * k; p.q.visible = k > 0.001; }
+      const pg = POOLGAIN[name] || 1;
+      for (const p of pools) { const k = p.look ? lightK(p.look) : 1; p.m.opacity = p.o0 * k * pg; p.q.visible = k > 0.001; }
       if (was !== name || !worldGrade.laid) { worldGrade.laid = true; worldGrade(was === name ? 0 : 0.9); }
       return true;
     }
@@ -2716,6 +2732,7 @@
       if (at !== pocketW || !own.visible) { pocketW = at; gL.visible = at === 'L'; g12.visible = at === '12'; g9.visible = at === '9'; }
       const bg = scene.background && scene.background.isColor ? scene.background.getHex() : null;
       if (bg != null && BG_OF[bg] && BG_OF[bg] !== lookNameW) worldLook(BG_OF[bg]);
+      filmLightTick(cam);                                                  // (R33, the AAA pass's A3: c_cast.js)
     }
     /* (R50's code review, F1 of episode 5 chapter 2: a hook let go only while it is the HEAD of the chain; dispose gives it
        back while it is the head: d_play.js) */
@@ -2798,7 +2815,7 @@
     function worldHotspots(list) { return list; }
     /* (build 7) his backpack on 914's rack, from the moment he puts it down (the play derives it from its ledger every frame) */
     function bagOn(on) { const g = ROOMS.r914 && ROOMS.r914.bagG; if (g && g.visible !== !!on) g.visible = !!on; }
-    const WORLD = { things, look: worldLook, light: worldLight, gradeOver: worldGradeOver, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, liftCall, liftNum, lampK, lampsAll,
+    const WORLD = { things, look: worldLook, lookName: () => lookNameW, light: worldLight, gradeOver: worldGradeOver, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, liftCall, liftNum, lampK, lampsAll,
                     curtainsAt, mirrorAt, mirrorPose, mirrorFx, FLOORS, ROOMS, bagOn, taxi: taxiG, bkScreen, taxiAt, cabAt, cabWorld, CAB, TAXI_REST,
                     skyTrain: (x) => { SKYTRAIN.auto = x == null; if (x != null) skyTrainAt(x); },
                     place: { FL9, FL12, LOB, COR, BAYS, CAR, RIN, LB, DESK, BR, ST, B914, B916, ZSHARE, doorZ },

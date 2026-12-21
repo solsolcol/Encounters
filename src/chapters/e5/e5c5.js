@@ -55,13 +55,13 @@
   const LAMPS = sky({
     stops: [[0.00, '#1a1e2c'], [0.46, '#20222f'], [0.50, '#30293a'], [0.53, '#2a2536'], [0.60, '#1c1f30'], [0.80, '#121626'], [1.00, '#0c0f1e']],
     bg: 0x0c0e16, fog: [0x101016, 0.008],
-    hemi: [0xffc890, 0x221a16, 0.36], key: [0xffb878, 0.3, 2.4, 1.4, -1.4], fill: [0x5a6688, 0.12],
+    hemi: [0xffc890, 0x221a16, 0.25], key: [0xffb878, 0.22, 2.4, 1.4, -1.4], fill: [0x5a6688, 0.11],
     vmHemi: [0xffc890, 0x221a16, 0.36], vmKey: [0xffb878, 0.28] });
   /* THE NINTH FLOOR'S CORRIDOR: wall lamps in a row, warm on dark wood and the red-and-gold carpet */
   const HALL = sky({
     stops: [[0.00, '#1e2230'], [0.50, '#262a38'], [1.00, '#0e1224']],
     bg: 0x100e0e, fog: [0x161210, 0.007],
-    hemi: [0xffdcb0, 0x3a2a20, 0.6], key: [0xffd09a, 0.46, 0.2, 3.0, 0.1], fill: [0x8a7a78, 0.2],
+    hemi: [0xffdcb0, 0x3a2a20, 0.44], key: [0xffd09a, 0.36, 0.2, 3.0, 0.1], fill: [0x8a7a78, 0.16],
     vmHemi: [0xffdcb0, 0x3a2a20, 0.6], vmKey: [0xffd09a, 0.42] });
   /* THE TWELFTH FLOOR (the endings' new rooms): a cooler corridor, its carpet blue-grey, so the move is felt */
   const HALL12 = sky({
@@ -105,16 +105,16 @@
      round what shines (`glow` from `knee`: the lamps, the windows, the neon, the Thevada's white), fine grain, a soft dark edge
      and the colour split at the corners. Each place its own, eased as the place changes (b_world.js worldLook); a moment's own
      (the connection's white, a glimpse) laid over it by the films. Numbers set from pictures, phone and desktop */
-  const GR = (o) => Object.assign({ black: 0.035, contrast: 0.4, sat: 1.0, glow: 0.4, knee: 0.66, grain: 0.035, vignette: 0.38, split: 0.7,
+  const GR = (o) => Object.assign({ black: 0.02, contrast: 0.32, sat: 1.0, glow: 0.4, knee: 0.66, grain: 0.035, vignette: 0.38, split: 0.7,
                                     shadow: [0.93, 0.97, 1.07], high: [1.06, 1.0, 0.92] }, o);
   const GRADES = {
     ROOM: GR({}),
-    LAMPS: GR({ black: 0.05, contrast: 0.5, glow: 0.55, knee: 0.6, vignette: 0.46, shadow: [0.86, 0.95, 1.12], high: [1.1, 1.0, 0.86] }),
-    HALL: GR({ black: 0.045, contrast: 0.46, glow: 0.5, knee: 0.62, vignette: 0.46, shadow: [0.92, 0.96, 1.05], high: [1.08, 1.0, 0.88] }),
-    HALL12: GR({ black: 0.04, contrast: 0.4, glow: 0.42, vignette: 0.42, shadow: [0.92, 0.98, 1.08], high: [1.0, 1.0, 1.0] }),
-    LOBBY: GR({ black: 0.03, contrast: 0.36, glow: 0.48, knee: 0.64, vignette: 0.36 }),
-    STREET: GR({ black: 0.045, contrast: 0.45, sat: 1.1, glow: 0.75, knee: 0.55, vignette: 0.42, shadow: [0.84, 1.0, 1.12], high: [1.12, 1.0, 0.84] }),
-    TAXI: GR({ black: 0.05, contrast: 0.45, glow: 0.7, knee: 0.55, vignette: 0.52, shadow: [0.86, 0.98, 1.12], high: [1.1, 1.0, 0.86] }),
+    LAMPS: GR({ black: 0.02, contrast: 0.34, glow: 0.55, knee: 0.6, vignette: 0.46, shadow: [0.86, 0.95, 1.12], high: [1.1, 1.0, 0.86] }),
+    HALL: GR({ black: 0.025, contrast: 0.36, glow: 0.5, knee: 0.62, vignette: 0.46, shadow: [0.92, 0.96, 1.05], high: [1.08, 1.0, 0.88] }),
+    HALL12: GR({ black: 0.02, contrast: 0.32, glow: 0.42, vignette: 0.42, shadow: [0.92, 0.98, 1.08], high: [1.0, 1.0, 1.0] }),
+    LOBBY: GR({ black: 0.02, contrast: 0.3, glow: 0.48, knee: 0.64, vignette: 0.36 }),
+    STREET: GR({ black: 0.035, contrast: 0.4, sat: 1.1, glow: 0.75, knee: 0.55, vignette: 0.42, shadow: [0.84, 1.0, 1.12], high: [1.12, 1.0, 0.84] }),
+    TAXI: GR({ black: 0.02, contrast: 0.36, glow: 0.7, knee: 0.55, vignette: 0.52, shadow: [0.86, 0.98, 1.12], high: [1.1, 1.0, 0.86] }),
     MORNING: GR({ black: 0.01, contrast: 0.2, glow: 0.25, knee: 0.8, grain: 0.02, vignette: 0.2, sat: 0.96, shadow: [0.98, 1.0, 1.03], high: [1.04, 1.0, 0.96] })
   };
 
@@ -4411,7 +4411,7 @@
       const R = FLOORS[F], T = R && R.lamps[i]; if (!T) return;
       k = Math.max(0, Math.min(1.4, k)); if (Math.abs(k - T.k) < 1e-3) return; T.k = k;
       const v = 0.12 + 0.88 * Math.min(1, k); T.mt.color.setRGB(1.0 * v, 0.89 * v, 0.69 * v);
-      for (const p of T.pools) { p.m.opacity = p.o0 * k; p.q.visible = k > 0.01; }
+      for (const p of T.pools) { p.m.opacity = p.o0 * k * (POOLGAIN[lookNameW] || 1); p.q.visible = k > 0.01; }   // (R33: the look's pool gain kept)
     }
     function lampsAll(F, k) { const R = FLOORS[F]; if (R) for (let i = 0; i < R.lamps.length; i++) lampK(F, i, k); }
 
@@ -4838,19 +4838,30 @@
              outline drawn round a black sticker; now the edge smoulders, a dim crimson that comes and goes along it, the edge
              itself ragged, a little smoke leaving it, so the head and shoulders read as something dark pressing in, never as a
              sign; two looks with the ember in patches lost the figure into blotches, as build 41's did) */
-          '    sd += (n1 - 0.5) * 0.07 + (n2 - 0.5) * 0.025;',
+          /* (R32 and R33, 21 Dec 2026: the AAA pass's A5. Its pictures read as a dark sticker with a red outline drawn round it,
+             ON the glass. Now it is IN the glass: no line along its edge; its body ink, thick at its middle and thinning out
+             ragged at its edge, moving on itself; the red deep inside it, embers that come and go, never on its edge; the glass
+             round it misting from the inside (the reflection paler and softened there), with a few wipes through the mist where
+             something drew across it from the other side; the room in the glass bent round it. Still no face and no clean
+             body (the plan's 4.7; the gate's row 1)) */
+          '    sd += (n1 - 0.5) * 0.09 + (n2 - 0.5) * 0.035;',
           '    float pk = smoothstep(0.0, 0.3, press);',
-          '    float body = (1.0 - smoothstep(-0.035, 0.03, sd)) * pk;',
-          '    float rim = smoothstep(-0.05, -0.012, sd) * (1.0 - smoothstep(-0.012, 0.026, sd)) * pk;',
-          '    float wisp = (1.0 - smoothstep(0.0, 0.11, sd + (n3 - 0.5) * 0.08)) * pk * smoothstep(0.5, 0.9, n1);',
-          '    float halo = (1.0 - smoothstep(0.0, 0.18, sd)) * pk;',
+          '    float body = (1.0 - smoothstep(-0.07, 0.05, sd)) * pk;',
+          '    float ink = body * (0.72 + 0.28 * vn(h * 13.0 + vec2(rT * 0.55, -rT * 0.38)));',
+          '    float core = (1.0 - smoothstep(-0.14, -0.03, sd)) * pk;',
+          '    float ember = core * smoothstep(0.58, 0.86, vn(h * 6.5 + vec2(-rT * 0.22, rT * 0.37))) * (0.55 + 0.45 * sin(rT * 2.1 + n3 * 6.2));',
+          '    float fog = (1.0 - smoothstep(0.0, 0.34, sd)) * pk * (0.62 + 0.38 * vn(q * 31.0 + vec2(rT * 0.08, 0.0)));',
+          '    float wipe = smoothstep(0.64, 0.9, vn(vec2(q.x * 24.0, q.y * 2.6 - rT * 0.04))) * fog;',
           '    vec2 qn = q / max(length(q), 0.0001);',
-          '    vec3 bb = texture2DProj(tDiffuse, u + vec4(qn * (rim + halo * 0.35) * 0.02 * u.w, 0.0, 0.0)).rgb;',
+          '    vec3 bb = texture2DProj(tDiffuse, u + vec4(qn * (fog * 0.6 + body * 0.4) * 0.024 * u.w, 0.0, 0.0)).rgb;',
           '    vec3 cb = vec3(ov(bb.r, tint.r), ov(bb.g, tint.g), ov(bb.b, tint.b)) * dim * lit;',
-          '    c = mix(c, cb, clamp(rim + halo * 0.5, 0.0, 1.0));',
-          '    c *= 1.0 - halo * 0.55;',
-          '    c = mix(c, vec3(0.005, 0.0045, 0.0045) + 0.02 * n1, max(body * 0.95, wisp * 0.5));',
-          '    c += vec3(0.085, 0.008, 0.004) * rim * (0.35 + 0.65 * n2); }',
+          '    c = mix(c, cb, clamp(fog, 0.0, 1.0));',
+          '    vec3 fb = (texture2DProj(tDiffuse, u + vec4(0.006, 0.004, 0.0, 0.0) * u.w).rgb + texture2DProj(tDiffuse, u + vec4(-0.005, 0.006, 0.0, 0.0) * u.w).rgb',
+          '             + texture2DProj(tDiffuse, u + vec4(0.004, -0.006, 0.0, 0.0) * u.w).rgb) / 3.0;',
+          '    vec3 fogc = mix(vec3(dot(fb, vec3(0.3333))), fb, 0.45) * dim * 1.12 + 0.025;',
+          '    c = mix(c, fogc, fog * 0.6 * (1.0 - wipe * 0.85));',
+          '    c = mix(c, vec3(0.004, 0.004, 0.006) + 0.016 * n1, clamp(ink * 0.97, 0.0, 1.0));',
+          '    c += vec3(0.17, 0.022, 0.009) * ember; }',
           '  if (cs > 0.001) { c *= 1.0 - cs * 0.5; c = mix(c, vec3(0.86, 0.88, 0.91), ln * 0.4); }',
           '  c *= 1.0 - crack * 0.12 * step(crackS, 1.2);',
           '  gl_FragColor = vec4(c, 1.0);',
@@ -5809,6 +5820,10 @@
     };
     let lookNameW = 'ROOM';
     const lookOver = {};
+    /* (R33, the AAA pass's A2: with less of the flat light where only lamps light the room (LAMPS) and in the corridor (HALL),
+       each lamp's own painted pools carry more, so the light comes from the lamps and the corners fall dark: the head's
+       LAMPS and HALL) */
+    const POOLGAIN = { LAMPS: 1.35, HALL: 1.3, HALL12: 1.15 };
     function lightK(what) { const L = LOOKS_ON[lookNameW] || {}; return lookOver[what] != null ? lookOver[what] : (L[what] != null ? L[what] : 1); }
     /* (R33, the AAA pass's A1: and the film's look eased to the place's own, a moment's look laid over it by its film: gradeOver) */
     let gradeOver = null;
@@ -5817,7 +5832,8 @@
       if (!LOOKS_ON[name]) return false;
       const was = lookNameW;
       lookNameW = name;
-      for (const p of pools) if (p.look) { const k = lightK(p.look); p.m.opacity = p.o0 * k; p.q.visible = k > 0.001; }
+      const pg = POOLGAIN[name] || 1;
+      for (const p of pools) { const k = p.look ? lightK(p.look) : 1; p.m.opacity = p.o0 * k * pg; p.q.visible = k > 0.001; }
       if (was !== name || !worldGrade.laid) { worldGrade.laid = true; worldGrade(was === name ? 0 : 0.9); }
       return true;
     }
@@ -5841,6 +5857,7 @@
       if (at !== pocketW || !own.visible) { pocketW = at; gL.visible = at === 'L'; g12.visible = at === '12'; g9.visible = at === '9'; }
       const bg = scene.background && scene.background.isColor ? scene.background.getHex() : null;
       if (bg != null && BG_OF[bg] && BG_OF[bg] !== lookNameW) worldLook(BG_OF[bg]);
+      filmLightTick(cam);                                                  // (R33, the AAA pass's A3: c_cast.js)
     }
     /* (R50's code review, F1 of episode 5 chapter 2: a hook let go only while it is the HEAD of the chain; dispose gives it
        back while it is the head: d_play.js) */
@@ -5923,7 +5940,7 @@
     function worldHotspots(list) { return list; }
     /* (build 7) his backpack on 914's rack, from the moment he puts it down (the play derives it from its ledger every frame) */
     function bagOn(on) { const g = ROOMS.r914 && ROOMS.r914.bagG; if (g && g.visible !== !!on) g.visible = !!on; }
-    const WORLD = { things, look: worldLook, light: worldLight, gradeOver: worldGradeOver, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, liftCall, liftNum, lampK, lampsAll,
+    const WORLD = { things, look: worldLook, lookName: () => lookNameW, light: worldLight, gradeOver: worldGradeOver, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, liftCall, liftNum, lampK, lampsAll,
                     curtainsAt, mirrorAt, mirrorPose, mirrorFx, FLOORS, ROOMS, bagOn, taxi: taxiG, bkScreen, taxiAt, cabAt, cabWorld, CAB, TAXI_REST,
                     skyTrain: (x) => { SKYTRAIN.auto = x == null; if (x != null) skyTrainAt(x); },
                     place: { FL9, FL12, LOB, COR, BAYS, CAR, RIN, LB, DESK, BR, ST, B914, B916, ZSHARE, doorZ },
@@ -7839,6 +7856,65 @@
       if (st !== 'cine') { peopleLevels(); lodTick(); }
     }
     function worldReset() { worldAt = null; worldRest(); worldPhase('room', false); }
+    /* ================================================================ THE PEOPLE LIT LIKE FILM (R32 and R33, 21 Dec 2026: the
+       AAA pass's A3; docs/research/V33.0-UNTILDAWN.md §1: Until Dawn's "lighting rigs that only affected specific characters"
+       and its per-shot lighting, faces modelled by light). Every person's own materials carry two painted lights of their own,
+       never a light added on screen (v15.1): a RIM, the edges of a body lit from behind (the light standing opposite the lens,
+       as a film's back light stands), strongest on the side that faces it, laid partly by the paint's own colour so dark hair
+       keeps a sheen and skin a warm edge; and a KEY, a soft three-quarter light from beside the lens and above it, on what
+       faces it, by the paint's own colour. Each place its own pair of colours (FILMLIGHT, by the look's name), eased as the
+       place changes; a film may set a shot's own (filmLightSet). Each material's program is built once, as the person is
+       first drawn (under the curtain); chained onto any hook already there (her phone's light) */
+    const FLU = { rc: { value: new THREE.Color(0, 0, 0) }, rd: { value: new THREE.Vector3(0, 0, 1) }, rp: { value: 2.4 },
+                  kc: { value: new THREE.Color(0, 0, 0) }, kd: { value: new THREE.Vector3(0, 1, 0) } };
+    const filmHook = function (sh) {
+      sh.uniforms.uFlRC = FLU.rc; sh.uniforms.uFlRD = FLU.rd; sh.uniforms.uFlRP = FLU.rp; sh.uniforms.uFlKC = FLU.kc; sh.uniforms.uFlKD = FLU.kd;
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uFlRC;\nuniform vec3 uFlRD;\nuniform float uFlRP;\nuniform vec3 uFlKC;\nuniform vec3 uFlKD;')
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ vec3 nFl = inverseTransformDirection(normal, viewMatrix); float fFl = pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), uFlRP); totalEmissiveRadiance += uFlRC * fFl * (0.4 + 0.6 * max(dot(nFl, uFlRD), 0.0)) * (0.3 + 0.7 * diffuseColor.rgb); totalEmissiveRadiance += uFlKC * diffuseColor.rgb * max(dot(nFl, uFlKD), 0.0); }');
+    };
+    /* each place's rim (its colour from behind) and key (the lamp's warmth), as the plan's 4.4 colours them: warm rooms and
+       corridors, the city's blue through the glass, the street's teal and sodium, the morning's daylight */
+    const FILMLIGHT = {
+      ROOM:    { rim: [0.26, 0.32, 0.46], key: [0.16, 0.12, 0.08], side: 1 },
+      LAMPS:   { rim: [0.30, 0.40, 0.60], key: [0.36, 0.25, 0.13], side: 1 },
+      HALL:    { rim: [0.44, 0.31, 0.18], key: [0.22, 0.16, 0.10], side: -1 },
+      HALL12:  { rim: [0.34, 0.37, 0.44], key: [0.18, 0.18, 0.2], side: -1 },
+      LOBBY:   { rim: [0.38, 0.29, 0.18], key: [0.2, 0.15, 0.1], side: 1 },
+      STREET:  { rim: [0.2, 0.36, 0.46], key: [0.34, 0.21, 0.1], side: 1 },
+      TAXI:    { rim: [0.16, 0.22, 0.34], key: [0.08, 0.07, 0.06], side: -1 },
+      MORNING: { rim: [0.3, 0.28, 0.24], key: [0.16, 0.15, 0.14], side: 1 }
+    };
+    let flShot = null;
+    const flRim = new THREE.Color(), flKey = new THREE.Color(), _flP = new THREE.Vector3(), _flC = new THREE.Vector3(), _flV = new THREE.Vector3();
+    let flSide = 1, flLast = 0;
+    /* a shot's own light (null gives the place's back): { rim: [r, g, b], key: [r, g, b], side: 1 or -1 } */
+    function filmLightSet(o) { flShot = o || null; }
+    function filmLightHook(P) {
+      P.group.traverse(o => { if (!o.isMesh || !o.material) return; for (const m of (Array.isArray(o.material) ? o.material : [o.material])) {
+        if (!m.isMeshStandardMaterial || m.userData.flHook) continue;
+        const prev = m.onBeforeCompile, pk = prev ? String(prev) : '', pkey = m.customProgramCacheKey ? m.customProgramCacheKey() : '';
+        m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); filmHook.call(this, sh); };
+        m.customProgramCacheKey = () => 'filmLight:' + pkey + '|' + pk;
+        m.userData.flHook = true; m.needsUpdate = true; } });
+    }
+    /* each drawing of the scene (b_world.js worldTick): the light eased to the place's (or the shot's), its rim set opposite
+       the lens from the main person in sight, its key from beside the lens and above */
+    function filmLightTick(cam) {
+      for (const P of people) if (P.ready && P.group && P.group.visible) filmLightHook(P);   // (a body landing later, her full one within 2.2 m, is hooked the frame it is first drawn)
+      const now = performance.now() / 1000, dt = flLast ? Math.min(0.25, now - flLast) : 1; flLast = now;
+      const L = flShot || FILMLIGHT[WORLD.lookName ? WORLD.lookName() : 'ROOM'] || FILMLIGHT.ROOM, e = 1 - Math.exp(-dt / 0.6);
+      flRim.setRGB(flRim.r + (L.rim[0] - flRim.r) * e, flRim.g + (L.rim[1] - flRim.g) * e, flRim.b + (L.rim[2] - flRim.b) * e);
+      flKey.setRGB(flKey.r + (L.key[0] - flKey.r) * e, flKey.g + (L.key[1] - flKey.g) * e, flKey.b + (L.key[2] - flKey.b) * e);
+      FLU.rc.value.copy(flRim); FLU.kc.value.copy(flKey); flSide = L.side || 1;
+      cam.getWorldPosition(_flC);
+      const C = cast.cheryl, P = C && C.ready && C.group.visible ? C : people.find(q => q.ready && q.group.visible);
+      if (P) { P.group.getWorldPosition(_flP); _flP.y += 1.5; } else { cam.getWorldDirection(_flV); _flP.copy(_flC).add(_flV); }
+      _flV.subVectors(_flP, _flC); _flV.y = 0; if (_flV.lengthSq() < 1e-6) _flV.set(0, 0, -1); _flV.normalize();
+      FLU.rd.value.set(_flV.x, 0.15, _flV.z).normalize();
+      /* the key: from the lens's side of the face, turned a quarter toward `side` and raised */
+      FLU.kd.value.set(-_flV.x - flSide * 0.75 * _flV.z, 0.55, -_flV.z + flSide * 0.75 * _flV.x).normalize();
+    }
+
     /* ready only once every model is unpacked and every body that has landed is set up: all of it under the curtain
        (episode 4 chapter 4's R51; v14.15) */
     function worldReady() { return parsePend === 0 && people.every(P => P.ready || !have(P.key)); }

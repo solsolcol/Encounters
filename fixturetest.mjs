@@ -4592,6 +4592,32 @@ K.gradeSeam = await (async () => {
   await p.evaluate(() => window.__enc.kitReset());
   const gr = await gs();
   R.reset = gr.decl === true && gr.easing === false && gr.cur.grain === 0.3 && gr.cur.sat === 1;
+  /* (seam 95) THE FILM'S FOCUS, riding the look: refused nothing in play (asked there, nothing drawn); in a film, its depth
+     drawn every frame and the picture softened (its neighbouring pixels' difference well under the same film's unfocused);
+     let go with the film's end */
+  await p.evaluate(() => window.__enc.kit.grade({ grain: 0 }, { secs: 0 })); await fr(2);
+  const f0 = await p.evaluate(() => { const E = window.__enc; const ok = E.kit.focus({ dist: 0.3, range: 0.05, blur: 5 }, { secs: 0 }); return { ok, f: E.focus() }; });
+  await fr(4);
+  const f1 = await p.evaluate(() => window.__enc.focus());
+  R.focusNotInPlay = f0.ok === true && f1.live === false && f1.drawn === f0.f.drawn;
+  await p.evaluate(() => window.__enc.kit.focus(null, { secs: 0 })); await fr(2);
+  const fr0 = await p.evaluate(() => window.__enc.focus().drawn);
+  const filmOn = await p.evaluate(() => window.__enc.kit.film('phone', {}) === true);
+  await p.waitForFunction(() => window.__enc.getState() === 'cine', null, { timeout: 60000, polling: 50 });
+  await fr(3);
+  const S0 = await grab();
+  await p.evaluate(() => window.__enc.kit.focus({ dist: 0.3, range: 0.05, blur: 5 }, { secs: 0 }));
+  await p.waitForFunction((d) => window.__enc.focus().drawn >= d + 2, fr0, { timeout: 60000, polling: 30 }).catch(() => {});
+  await fr(2);
+  const S1 = await grab();
+  const f2 = await p.evaluate(() => window.__enc.focus());
+  R.focusInFilm = filmOn && f2.live === true && f2.rt === true && f2.drawn >= fr0 + 2 && hf(S1) < 0.7 * hf(S0);
+  await p.evaluate(() => { const E = window.__enc; if (E.cine && E.cine.skip) E.cine.skip(); });
+  await p.waitForFunction(() => window.__enc.getState() !== 'cine', null, { timeout: 120000, polling: 50 }).catch(() => {});
+  await fr(3);
+  const f3 = await p.evaluate(() => window.__enc.focus());
+  R.focusGoneWithFilm = f3.on === false && f3.rt === false && f3.live === false;
+  console.log('focusSeam', JSON.stringify({ hf: [hf(S0), hf(S1)].map(v => +v.toFixed(2)), f2, f3 }));
   await p.evaluate(() => { const E = window.__enc, C = window.__CHAPTERS__.chtest; if (window.__gradeHad === undefined) delete C.render; else C.render = window.__gradeHad; E.kitReset(); });
   await fr(3);
   const g2 = await gs(); await fr(4); const g3 = await gs();
