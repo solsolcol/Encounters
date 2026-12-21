@@ -78,14 +78,12 @@
        file's takes are read; the lighter body is what is drawn */
     e4devb: 'e4c3 (v26.0): the woman in the white polo with orange trim, only her takes read: at a shop\'s front on the near pavement far down the street as the opening\'s crane comes down',
     e4devbm: 'e4c3 (v26.0): her lighter body, drawn there',
-    e4devc: 'e4c3 (v26.0): the young man with the sling bag, only his takes read: under an awning across the road as the opening\'s crane comes down',
-    e4devcm: 'e4c3 (v26.0): his lighter body, drawn there',
+    e4devcm: 'e4c3 (v26.0): the young man with the sling bag\'s lighter body, drawn walking along the far pavement as the opening\'s crane comes down (his takes and his walk from p55walkc, people/keys.json)',
     e4devd: 'e4c3 (v26.0): the old man in the pale lilac shirt, only his takes read: at the far kerb looking up the road for a taxi',
     e4devdm: 'e4c3 (v26.0): his lighter body, drawn there',
     e4deve: 'e4c3 (v26.0): the auntie with grey curls, only her takes read: at a shop\'s front across the road',
     e4devem: 'e4c3 (v26.0): her lighter body, drawn there',
-    e4devf: 'e4c3 (v26.0): the young woman in the white blouse, only her takes read: at a shop\'s front across the road beyond the porch',
-    e4devfm: 'e4c3 (v26.0): her lighter body, drawn there',
+    e4devfm: 'e4c3 (v26.0): the young woman in the white blouse\'s lighter body, drawn walking along the far pavement beyond the porch as the cab nears it (her takes and her walk from p55walkf, people/keys.json)',
     e4devg: 'e4c3 (v26.0): the young man in the white polo with orange trim, only his takes read: past the porch by the noodle cart',
     e4devgm: 'e4c3 (v26.0): his lighter body, drawn there'
   };
@@ -2912,8 +2910,13 @@
        and 20 m back); one past the porch by the noodle cart (20 m from the drive). The closing at dawn keeps nobody, as its
        film says: the night is over */
     const PPL55 = { list: [], clipOf: {}, t: null };
-    const PPLBODY55 = { devb: ['e4devb', 'e4devbm'], devc: ['e4devc', 'e4devcm'], devd: ['e4devd', 'e4devdm'],
-                        deve: ['e4deve', 'e4devem'], devf: ['e4devf', 'e4devfm'], devg: ['e4devg', 'e4devgm'] };
+    /* (R65, 21 Dec 2026: two of them WALK. The crowd has no walking take, so a walk the game already had is laid on each near
+       body in world space, bone by bone of the same rig (tools/retarget.mjs `same --align --hips`, docs/ANIMATION-LIBRARY.md;
+       the recipe masters/v33.0/people/walkers.sh): Ton's Walking (e4c3) on the young man with the sling bag, Pim's (e5c3,
+       Meshy's own woman's walk) on the young woman in the white blouse; their near files are this chapter's own (p55walkc,
+       p55walkf: e4c3's files untouched), their lighter bodies e4c3's) */
+    const PPLBODY55 = { devb: ['e4devb', 'e4devbm'], devc: ['p55walkc', 'e4devcm'], devd: ['e4devd', 'e4devdm'],
+                        deve: ['e4deve', 'e4devem'], devf: ['p55walkf', 'e4devfm'], devg: ['e4devg', 'e4devgm'] };
     const PFAR = ST.road[1] + 1.6, PFAR2 = ST.road[1] + 2.4, PNEAR = ST.drive[1] - 1.9;
     const PPLROLES55 = [
       /* (build 144: the Wai Kru's crowd carries no walking take (docs/ANIMATION-LIBRARY.md: Idle_3, armsopen, offer, prostrate,
@@ -2923,12 +2926,16 @@
       /* as the crane comes down: a woman at a shop's front on the near pavement, a young man under an awning across the road,
          an auntie at a shop's front further down it */
       { who: 'devb', kind: 'stand', x: LOB.x - 140, y: GY_DRIVE, z: SHOPH.near + 1.1, ry: 0.35, phase: 3.1 },
-      { who: 'devc', kind: 'stand', x: LOB.x - 120, y: GY_DRIVE, z: SHOPH.far - 0.9, ry: Math.PI - 0.3, phase: 0.6 },
+      /* (R65: he walks the far pavement toward the hotel, as the cab does, 1.6 m in from its kerb, and the crane passes him: at
+         the film's start 15 m along his way) */
+      { who: 'devc', kind: 'walk', y: GY_DRIVE, path: [[LOB.x - 150, PFAR + 0.2], [LOB.x - 70, PFAR + 0.2]], phase: 11.5, gap: 30 },
       { who: 'deve', kind: 'stand', x: LOB.x - 92, y: GY_DRIVE, z: SHOPH.far - 0.7, ry: Math.PI, phase: 1.1 },
       /* ahead of the windscreen as the cab nears the porch: an uncle at the far kerb looking up the road for a taxi, a young
          woman at a shop's front beyond the porch's line across the road, a young man by the noodle cart past the porch */
       { who: 'devd', kind: 'stand', x: LOB.x - 5, y: GY_DRIVE, z: ST.road[1] + 0.6, ry: Math.PI - 0.8, phase: 2.3 },
-      { who: 'devf', kind: 'stand', x: LOB.x + 18, y: GY_DRIVE, z: SHOPH.far - 0.8, ry: Math.PI + 0.25, phase: 4.2 },
+      /* (R65: she walks the far pavement away from the hotel's end toward the oncoming cab, seen ahead through its windscreen as
+         it nears the porch) */
+      { who: 'devf', kind: 'walk', y: GY_DRIVE, path: [[LOB.x + 45, PFAR2], [LOB.x - 15, PFAR2]], phase: 2.2, gap: 30 },
       { who: 'devg', kind: 'stand', x: LOB.x + 21.2, y: GY_DRIVE, z: ST.drive[1] - 1.6, ry: -0.4, phase: 0.4 }
     ];
     /* a body's takes, from its near file (its body never stood in the scene, its sheets let go at once) */

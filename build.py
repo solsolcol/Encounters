@@ -22,7 +22,7 @@ VERSION = "33.0"
 # shown beside the version on the title screen and on ?diag, so the build on a phone can be told at a glance and held
 # against a report. BUMPED WITH EVERY BUILD THAT GOES LIVE, in the commit that makes it; a new chapter's run starts
 # again at 1 with its own version above.
-BUILD = "147"
+BUILD = "148"
 
 d = pathlib.Path(__file__).resolve().parent
 shell = (d / 'shell.html').read_text()
@@ -1112,6 +1112,8 @@ ASSETS = {
     'p55cheryl':    ('assets/p55cheryl.glb', True, False),     # Cheryl, his friend on the trip, about 30 (NEW): her NEAR body, Meshy's own remesh at 40,000 laid on her own rig (tools/riglod.mjs; NO finger bones), with Meshy's own takes on her own rig (people.sh: every candidate, to be measured, then the picked ones)
     'p55cherylh':   ('assets/p55cherylh.glb', True, False),     # Cheryl's FULL body: the generator's own model (every triangle, 300,000) on her rig, her paint mended (people/RECORD.md), drawn within 2.2 m and in close shots; bound at run time to the near body's bones by name (people.sh)
     'p55clerk':     ('assets/p55clerk.glb', True, False),     # the night clerk: e4devg's NEAR body (met twice as a face in a crowd: the Wai Kru, e4c3; the coffee shop's drinks stall, e5c2) in the hotel's uniform, his white polo navy with a gold collar and cuffs, his trousers charcoal, every fold kept (people/clerk.sh); drawn at every distance from this one file
+    'p55walkc':     ('assets/p55walkc.glb', True, False),     # the young man with the sling bag (e4devc's NEAR body, e4c3, its takes only read) with Ton's Walking (e4c3) laid on it in world space, bone by bone (people/walkers.sh): he walks the Bangkok street's far pavement in the opening, 15 m and more from every lens; his lighter body e4devcm is what is drawn
+    'p55walkf':     ('assets/p55walkf.glb', True, False),     # the young woman in the white blouse (e4devf's NEAR body, e4c3, its takes only read) with Pim's Walking (e5c3, Meshy's own woman's walk) laid on it (people/walkers.sh): she walks the far pavement beyond the porch in the opening; her lighter body e4devfm is what is drawn
     # e5c5 (props): the rooms' things, made his way (18 Dec 2026)
     'w55bed':       ('assets/w55bed.glb', True, False),     # the hotel's double bed (both rooms), Meshy 60,000
     'w55chair':     ('assets/w55chair.glb', True, False),     # the armchair by the window (both rooms), Meshy 40,000
@@ -1336,9 +1338,9 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            'w54sky', 'w54tree', 'w54treefar', 'w54bush',
            # <<< e5c4 keys <<<
            # >>> e5c5 keys (masters/v33.0/keys.py) >>>
-           'p55cheryl', 'p55cherylh', 'p55clerk', 'w55bed', 'w55chair', 'w55case', 'w55bag', 'w55slip', 'w55mbag',
-           'w55kettle', 'w55city9', 'w55city12', 'w55signs', 'w55trolley', 'w55plant', 'w55painting', 'w55sofa',
-           'w55foodcart', 'w55taxi', 'w55shopfronts', 'w55shopsigns',
+           'p55cheryl', 'p55cherylh', 'p55clerk', 'p55walkc', 'p55walkf', 'w55bed', 'w55chair', 'w55case', 'w55bag',
+           'w55slip', 'w55mbag', 'w55kettle', 'w55city9', 'w55city12', 'w55signs', 'w55trolley', 'w55plant',
+           'w55painting', 'w55sofa', 'w55foodcart', 'w55taxi', 'w55shopfronts', 'w55shopsigns',
            # <<< e5c5 keys <<<
            }   # v16.6: episode 3's too — the single-file build carries episode 1 alone (and v24.0: episode 4's)
 HOSTED_ONLY |= E2_ONLY

@@ -1425,9 +1425,48 @@
            her lap, her eyes painted open; from behind her shoulder her hand showed on her stomach. R37, 21 Dec 2026: "Make sure it is
            kept strictly platonic with no room for other interpretation": they wait for the light in the LOBBY, the night clerk at
            his desk, she asleep in its armchair; never his room) */
-        keys.push(...chairShot('after', T.after, T.end)); }
-      else keys.push(keyAt(T.after, 'after', [R12.X(0.8), EYE, R12.Z(3.0)], [R12.X(RIN.D), 1.2, R12.Z(2.0)], { cut: true, fp: 62, fd: 52 }),
-                     keyAt(T.end, 'after', [R12.X(1.0), EYE, R12.Z(3.0)], [R12.X(RIN.D), 1.2, R12.Z(2.0)], { fp: 62, fd: 52 }));
+        /* (R65 and R44 to R54, 21 Dec 2026: no longer one still view from behind her chair for ten seconds. It opens there, on her
+           bowed head and hair, and holds while he begins ("I asked her to shake me, and she did."); then, on the rest of his
+           thought, his eyes lift slowly off her, over her head, to the glass doors and the street beyond them, where the morning
+           has come and the first train is heard far off: the night over, the lens never leaving its place behind her chair) */
+        const LC = WORLD.LOBCHAIR, CC = LC.at, fC = [Math.sin(LC.ry), Math.cos(LC.ry)], xC = [Math.cos(LC.ry), -Math.sin(LC.ry)];
+        const eyeC = (b, sd, y) => [CC[0] + fC[0] * b + xC[0] * sd, y, CC[2] + fC[1] * b + xC[1] * sd];
+        const SEATC = [CC[0], 0.85, CC[2]], DAWNC = [LOB.x + 0.3, 1.95, WORLD.place.ST.porch + 7.0];
+        const tu0 = Number.isFinite(T.zv55c3) ? Math.min(T.black - 4.0, T.zv55c3 + 3.4) : T.after + 4.2, tu1 = tu0 + 3.0;
+        keys.push(keyAt(T.after, 'after', eyeC(-0.578, 0.127, 1.7), SEATC, { cut: true, fp: 50, fd: 40 }),
+                  keyAt(tu0, 'after', eyeC(-0.566, 0.122, 1.69), SEATC, { fp: 49, fd: 39 }),
+                  keyAt(tu1, 'dawn', eyeC(-0.6, 0.06, 1.74), DAWNC, { fp: 56, fd: 46 }),
+                  keyAt(Math.max(T.end, tu1 + 0.1), 'dawn', eyeC(-0.62, 0.04, 1.75), DAWNC, { fp: 54, fd: 44 })); }
+      else {
+        /* (R65 and R44 to R54, 21 Dec 2026: A and B's last place as ONE TAKE. It was a still view of 1203 drifting 0.2 m for ten
+           seconds while its card and its door were only heard. Now the black lifts on his eyes at 1203's door in the twelfth
+           floor's corridor; its card's lamp goes green as the card is heard (y_endings.js, after + 0.15), the door swings in
+           (after + 0.55, over a second), and he walks in down the entry between the bathroom and the wardrobe, past the bed's
+           foot, to the window and the city below it (6.6 m at 1.3 m/s, a walker's bob: measured from 1203's own solids, each
+           leg at least 0.24 m clear of every padded one). A: his eyes come to rest where the window meets the wall her new room
+           is behind, as her messages come, and drift a little nearer. B: as her voice comes through that wall (on the phone
+           home, laughing a little) his eyes leave the window and turn to it, over the bed's head, and stay, nearing it: the
+           wall that knocked all night, carrying a friend's ordinary voice */
+        const zD = R12.P.z + doorZ(R12.bi, 12);
+        const IN12 = [[R12.X(-1.45), zD], [R12.X(-0.05), zD], [R12.X(1.15), R12.Z(2.89)], [R12.X(2.55), R12.Z(2.79)], [R12.X(3.95), R12.Z(2.79)], [R12.X(4.98), R12.Z(2.34)]];
+        const S12 = [IN12[0][0], EYE, IN12[0][1]], DOOR12 = [R12.X(-0.06), 1.25, zD], END12 = IN12[IN12.length - 1], E12 = [END12[0], EYE, END12[1]];
+        const w0 = T.after + 1.15, w1 = w0 + walkSecs(IN12, 1.3);
+        keys.push(keyAt(T.after, 'after', S12, DOOR12, { cut: true, fp: 60, fd: 50 }),
+                  keyAt(w0 - 0.01, 'after', S12, DOOR12, { fp: 60, fd: 50 }),
+                  ...walkKeys('in12', IN12, w0, w1, aheadWalk(IN12, w0, w1, 3, 1.4), { fp: 62, fd: 52 }));
+        if (k === 'A') {
+          const SEAM = [R12.X(RIN.D), 1.3, R12.Z(0.9)];
+          keys.push(keyAt(w1 + 1.4, 'win12', E12, SEAM, { fp: 58, fd: 48 }),
+                    keyAt(Math.max(T.end, w1 + 1.5), 'win12', [R12.X(5.3), EYE, R12.Z(2.25)], SEAM, { fp: 56, fd: 46 }));
+        } else {
+          const WIN12 = [R12.X(RIN.D), 1.25, R12.Z(2.0)], WALL12 = [R12.X(3.6), 1.5, R12.Z(0.0)];
+          const tb = Number.isFinite(T.ch55b6) ? Math.max(T.ch55b6, w1 + 1.4) : w1 + 2.0;
+          keys.push(keyAt(w1 + 1.2, 'win12', E12, WIN12, { fp: 58, fd: 48 }),
+                    keyAt(tb + 0.2, 'win12', E12, WIN12, { fp: 58, fd: 48 }),
+                    keyAt(tb + 2.6, 'wall12', E12, WALL12, { fp: 54, fd: 46 }),
+                    keyAt(Math.max(T.end, tb + 2.7), 'wall12', [R12.X(4.85), EYE, R12.Z(2.05)], WALL12, { fp: 52, fd: 44 }));
+        }
+      }
       const looks = [[0, 'LAMPS'], [T.lobby, 'LOBBY'], [T.after, k === 'D' || k === 'C' ? 'MORNING' : 'HALL12']];
       /* (R32 and R33, 21 Dec 2026: the AAA pass's B3, THE CLIMAX'S CAMERA BUILDS. The exchange was one held shot of the glass for its
          whole length. Now, laid on the hold: AS THE CONNECTION TAKES HIM, a dolly-zoom, the room stretching away round the glass
@@ -1523,7 +1562,7 @@
       const ryHim = toward(HER_DESK, { x: FP.desk.eye[0], z: FP.desk.eye[2] });
       const herDeskRy = (t) => { const n = DESK_LINE[k], st = n ? T[n] : NaN; if (!Number.isFinite(st)) return -Math.PI / 2;
         return -Math.PI / 2 + angTo(-Math.PI / 2, ryHim) * smo(c01((t - st + 0.7) / 0.7)); };
-      const HE = { base: 0 };
+      const HE = { base: 0 }, DOOR12K = { k: -1 };
       /* (R33's F3, B: "Yes. Okay." said to him before she turns to go, her walk 1.2 s into the line (it was 0.6: at 0.8 s into it she
          was already turned 102 degrees from him, measured, build 133's first pass); 4.9 s of walk, so she still reaches the door
          before it opens at "Zavier? Come on.") */
@@ -1583,6 +1622,13 @@
         } else if (k === 'C') { dozeF(WORLD.LOBCHAIR.at, WORLD.LOBCHAIR.ry, t); clerkAt(t); }
         else hideF(cast.cheryl);
         if (t < T.lobby || (t >= T.after && k !== 'C')) hideF(cast.clerk);
+        /* (A and B's last take) 1203's card lamp and door, from the film's clock: green as the card is heard, the door in over a
+           second from when it is heard; shut and dim before (a seek back puts them back) */
+        if (k === 'A' || k === 'B') {
+          const on12 = t >= T.after + 0.15, d12 = t >= T.after ? smo(c01((t - T.after - 0.55) / 1.0)) : 0;
+          if (WORLD.doorLed) WORLD.doorLed(12, 1203, on12);
+          if (Math.abs(d12 - DOOR12K.k) > 1e-4) { DOOR12K.k = d12; WORLD.doorOpen(12, 1203, d12); }
+        }
       }, (t) => {
         /* his walks' bob; his breath while his look is taken (a few millimetres, on the wall clock: the film's own stands
            while a round is open); a pull on his arm (B's second answer) or her shaking (C's fifth): the lens knocked aside

@@ -18,6 +18,10 @@ let errs = 0;
 for (const K of ENDS) {
   const ctx = await b.newContext(PHONE ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: DPR, hasTouch: true, isMobile: true } : { viewport: { width: 1280, height: 800 }, deviceScaleFactor: DPR });
   const p = await ctx.newPage();
+  /* (CHFILE=<file.js>: the chapter served from that file instead of the build's, src/chapters/e5/e5c5.js just assembled: a film's
+     change tried in the game in a minute, not after a ten-minute build; e4c5films.mjs's way) */
+  if (process.env.CHFILE) { const src = fs.readFileSync(process.env.CHFILE, 'utf8');
+    await p.route(new RegExp('/assets/e5c5\\.[0-9a-f]+\\.js$'), (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: src })); }
   p.on('pageerror', (e) => { errs++; log('PAGE ERROR', String(e).slice(0, 300)); });
   p.on('console', (m) => { if (m.type() === 'error' || /e5c5/.test(m.text())) log('console', m.type(), m.text().slice(0, 240)); });
   const boot = async () => { await p.goto(PAGE, { waitUntil: 'load', timeout: 300000 }); await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000 }); };
