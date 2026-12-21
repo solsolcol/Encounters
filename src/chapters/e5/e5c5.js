@@ -5129,12 +5129,19 @@
         sc.traverse(o => { if (bare && o.isLight && !o.isAmbientLight && o.visible) { hid.push(o); o.visible = false; }
           else if ((o.isMesh || o.isPoints || o.isLine || o.isSprite) && o.frustumCulled) { cull.push(o); o.frustumCulled = false; } });
         const prevAuto = r.shadowMap.autoUpdate; r.shadowMap.autoUpdate = false;   // (as a mirror's own drawing: no shadow pass inside it)
+        /* (build 146) and with the world's own tick held off (worldBR, below: before every drawing of the scene it shows only
+           the place the lens stands in): run inside the warm's drawing, from a lens in his room, it hid the street and the
+           lobby, so nothing there was ever drawn here (dbgwarm: the hook ran, in no light, yet the wet road's and the street's
+           programs never gained a no-light version), and the warm's own flip back then left a place shown the lens was not in
+           (this tick only puts places right when the lens changes place or its own is hidden: the warm shows them all on
+           purpose, so it must not be made stricter) */
+        const sBR = sc.onBeforeRender; sc.onBeforeRender = () => {};
         MIR.busy = true;
         try {
           r.setRenderTarget(mwT); r.render(sc, cam);
           if (bare) { r.setRenderTarget(null); r.setScissorTest(true); r.setScissor(0, 0, 1, 1); r.render(sc, cam); }
         } finally {
-          r.setScissor(sv); r.setScissorTest(sci); r.setRenderTarget(prevT); MIR.busy = false; r.shadowMap.autoUpdate = prevAuto;
+          r.setScissor(sv); r.setScissorTest(sci); r.setRenderTarget(prevT); MIR.busy = false; r.shadowMap.autoUpdate = prevAuto; sc.onBeforeRender = sBR;
           for (const o of hid) o.visible = true; for (const o of cull) o.frustumCulled = true;
           const vp = cam && cam.viewport; if (vp !== undefined) r.state.viewport(vp);
         }
@@ -5150,7 +5157,8 @@
         const sig = n.join(',') + (sc.fog ? (sc.fog.isFogExp2 ? 'e' : 'f') : 'n'), rdy = worldReady() ? 'r' : 'w';
         if (!mwSeen.has(sig + rdy)) { mwSeen.add(sig + rdy); mwAll(r, sc, cam, false); }
         if (!mwSeen.has('bare' + rdy)) { mwSeen.add('bare' + rdy); mwAll(r, sc, cam, true); }
-        if (rdy === 'r' && !mwSeen.has('M' + sig)) { mwSeen.add('M' + sig); MIR.warmed = true; for (const M0 of MIR.list) M0.warm(r, sc); }
+        if (rdy === 'r' && !mwSeen.has('M' + sig)) { mwSeen.add('M' + sig); MIR.warmed = true; const sBR = sc.onBeforeRender; sc.onBeforeRender = () => {};
+          try { for (const M0 of MIR.list) M0.warm(r, sc); } finally { sc.onBeforeRender = sBR; } }
         q.userData.warmed = [...mwSeen].join(' ');            // (a probe's read: which sets were warmed, the world ready or not)
       };
     }
