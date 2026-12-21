@@ -547,8 +547,8 @@
    "who": "ch",
    "at": "endA",
    "where": "ending A: her message from next door, read in her voice (the plan's draft)",
-   "text": "You awake?",
-   "secs": 1.55
+   "text": "Is your new room okay?",
+   "secs": 2.28
   },
   {
    "key": "zv55a5",
@@ -563,8 +563,8 @@
    "who": "ch",
    "at": "endA",
    "where": "ending A: her message (the plan's draft)",
-   "text": "Me too. Still seven?",
-   "secs": 2.68
+   "text": "Same. Still seven?",
+   "secs": 2.38
   },
   {
    "key": "zv55a6",
@@ -711,8 +711,8 @@
    "who": "ch",
    "at": "endC",
    "where": "ending C: at her new door on the twelfth floor, not going in (the plan's draft)",
-   "text": "Can I sit in your room for a while?",
-   "secs": 2.62
+   "text": "Can we stay down here? Just until it's light.",
+   "secs": 3.37
   },
   {
    "key": "zv55c3",

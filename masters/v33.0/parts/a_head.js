@@ -298,8 +298,8 @@
       quickBriefKey: 'A ring will close on something. Press E or click before it closes.',
       stillBrief: 'Something will press out of the glass. Put a finger on the screen and hold the phone perfectly still until it passes.',
       stillBriefKey: 'Something will press out of the glass. Hold Space and keep the mouse perfectly still until it passes.',
-      quickHer: 'Tap to catch her',
-      quickHerKey: 'Press E to catch her',
+      quickHer: 'Tap to grab her arm',
+      quickHerKey: 'Press E to grab her arm',
       quickMirror: 'Tap to catch it',
       quickMirrorKey: 'Press E to catch it',
       quickDoor: 'Tap to open the door for her',
@@ -313,7 +313,7 @@
       mapRoom: 'In your room', mapDoor: 'At her door', mapFall: 'When she fell', mapAnswer: 'Your answer', mapHer: 'Cheryl',
       mapPlayed: 'How you played', mapBlack: 'At the end',
       mapScores: 'Knocks answered {e} of 6. Quick moments {q} of {m}. Visions {v} of 3.', mapHeld: 'You held still.', mapMoved1: 'You moved once.', mapMoved: 'You moved {n} times.',
-      mapCaught: 'You caught her.', mapFell: 'She fell and hurt her wrist.',
+      mapCaught: 'You grabbed her arm.', mapFell: 'She fell and hurt her wrist.',
       mapHelloNote: 'It heard you. The banging came to your wall.',
       /* (R33, the AAA pass's E1 and F2 to F4: the opening's titles over Bangkok at night; her first message in his room, on his
          phone's screen; the season's close at dawn, its credits rolling) */

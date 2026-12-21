@@ -223,12 +223,14 @@
    "lj9zsgcf1RBlZ7G2FdHl"
   ],
   "ch55a6": [
-   "ViCt3AoGg70hWEOnf4Ww",
-   "DXcQX4cjYpC167isJQoy"
+   "6es8ZgDAMg6uwYhE9i7G",
+   "uQO6F89mLi151Uh5s2C6",
+   "cS7tZEDHRacVSX8u5xy3"
   ],
   "ch55a7": [
-   "Pre0ymNu7NorMDxiBSfQ",
-   "R0YCUfaWscLPzUo1pPMN"
+   "1c8VqjkhE2uhyIxbQ8nb",
+   "wirzZ0UXa0FICx1RQThh",
+   "7AmK4HVanmPzPsgNhkxe"
   ],
   "ch55b1": [
    "hyXw3jrIuLJsT3rf46sT",
@@ -308,8 +310,9 @@
    "KdKfLqbN51hvMMzKAcbD"
   ],
   "ch55c4": [
-   "wCkqgA6Hwpk119P3npFG",
-   "7boPbYa65IIVv4cPftTu"
+   "EfA8zit8RLFEFwE3V0l6",
+   "tFErjOyTOfZgqhMTaBgC",
+   "S8jcVSRum4GZl3pk4BzP"
   ],
   "ck55d1": [
    "3epB53l6ElIrXaUTWWfp",
@@ -479,6 +482,18 @@
    "cOIzMfoYZ5kPIxL2THWh",
    "7eIXUhIMkuiQRaTDsr7W",
    "cbPO3b65TJUIe9B0oZ8j"
+  ],
+  "ch55a6.v1": [
+   "ViCt3AoGg70hWEOnf4Ww",
+   "DXcQX4cjYpC167isJQoy"
+  ],
+  "ch55a7.v1": [
+   "Pre0ymNu7NorMDxiBSfQ",
+   "R0YCUfaWscLPzUo1pPMN"
+  ],
+  "ch55c4.v1": [
+   "wCkqgA6Hwpk119P3npFG",
+   "7boPbYa65IIVv4cPftTu"
   ]
  },
  "same": {
@@ -495,6 +510,9 @@
   "ch55m4": "(R27 of the finale, 20 Dec 2026: \"She should not call zavier as zav, it should be zavier\") said again with \"Zavier\": three takes on her own node, voice and settings; the \"Zav\" takes kept as ch55m4.zav (raw/ch55m4_zav_*.mp3)",
   "ch55b2": "(R27 of the finale, 20 Dec 2026: \"She should not call zavier as zav, it should be zavier\") said again with \"Zavier\": three takes on her own node, voice and settings; the \"Zav\" takes kept as ch55b2.zav (raw/ch55b2_zav_*.mp3)",
   "ch55b3": "(R27 of the finale, 20 Dec 2026: \"She should not call zavier as zav, it should be zavier\") said again with \"Zavier\": three takes on her own node, voice and settings; the \"Zav\" takes kept as ch55b3.zav (raw/ch55b3_zav_*.mp3)",
-  "ch55c2": "(R27 of the finale, 20 Dec 2026: \"She should not call zavier as zav, it should be zavier\") said again with \"Zavier\": three takes on her own node, voice and settings; the \"Zav\" takes kept as ch55c2.zav (raw/ch55c2_zav_*.mp3)"
+  "ch55c2": "(R27 of the finale, 20 Dec 2026: \"She should not call zavier as zav, it should be zavier\") said again with \"Zavier\": three takes on her own node, voice and settings; the \"Zav\" takes kept as ch55c2.zav (raw/ch55c2_zav_*.mp3)",
+  "ch55a6": "(R37 of the finale, 21 Dec 2026: \"Make sure it is kept strictly platonic with no room for other interpretation\") \"You awake?\" (a late-night text read as more than friends) said again as \"Is your new room okay?\": three takes on her own node; the old takes kept as ch55a6.v1",
+  "ch55a7": "(R37) \"Me too. Still seven?\" said again as \"Same. Still seven?\" (after her new question): three takes; the old kept as ch55a7.v1",
+  "ch55c4": "(R37) \"Can I sit in your room for a while?\" (her night in his room) said again as \"Can we stay down here? Just until it's light.\" (the lobby, with the clerk at his desk): three takes; the old kept as ch55c4.v1"
  }
 }

@@ -288,6 +288,16 @@
         const s = Math.sin(ry), c = Math.cos(ry);
         lookNow(P, [_seV.x + s * L[0] + c * L[1], _seV.y + L[2], _seV.z + c * L[0] - s * L[1]], 1, L[3], 0); }
     }
+    /* (R37, 21 Dec 2026: strictly platonic) HER ASLEEP IN THE LOBBY'S ARMCHAIR, SEEN FROM BEHIND IT: the lens where 1203's shot of
+       her asleep stood in its chair's own frame (found from 29 places, R12, so her bowed head and hair show and her painted-open
+       eyes and her hands do not): 0.58 m behind the chair's middle and 0.13 m to its own right, at 1.7 m, looking down at its
+       seat; easing to 0.56 and 0.12 at 1.68 over the shot. The lobby's chair (b_world.js LOBCHAIR) */
+    function chairShot(name, t0, t1, o = {}) {
+      const L = WORLD.LOBCHAIR, C = L.at, f = [Math.sin(L.ry), Math.cos(L.ry)], xl = [Math.cos(L.ry), -Math.sin(L.ry)];
+      const eye = (b, s, y) => [C[0] + f[0] * b + xl[0] * s, y, C[2] + f[1] * b + xl[1] * s];
+      return [keyAt(t0, name, eye(-0.578, 0.127, 1.7), [C[0], 0.85, C[2]], Object.assign({ cut: true, fp: 50, fd: 40 }, o)),
+              keyAt(t1, name, eye(-0.56, 0.119, 1.68), [C[0], 0.85, C[2]], { fp: 47, fd: 38 })];
+    }
     /* (R33, 21 Dec 2026: the AAA pass's F3, "She looks him in the eye on every line she says to him") HER EYES ON HIS: through
        each line she says to him in a film (`lines`: [name, start, target] with the start on the film's clock and the line's
        length its SECS), her head eased onto his eyes from 0.35 s before she speaks to 0.6 s after it, and back to her take's
@@ -348,7 +358,7 @@
        stronger where the film is frightening (LIFE, by film); and the lens is focused on what the shot looks at, the room
        behind softened by how near that is (the engine's ninety-fifth seam, kit.focus; a key's `focus: false` keeps a shot
        sharp throughout), never on a wide shot. Taken back by the next frame's shot, which writes the lens whole */
-    const HOLDPUSH = 0.04;
+    const HOLDPUSH = 0.04, FOCUSLENS = 3.0;
     const LIFE = { open: 0.45, knock: 0.85, knockB: 0.85, mirror: 1.0, mirrorB: 1.0, glimpse1: 0.7, glimpse2: 0.7, glimpse3: 0.7,
                    endA: 0.8, endB: 0.8, endC: 0.9, endD: 0.9 };
     const _flE = new THREE.Vector3(), _flA = new THREE.Vector3();
@@ -382,9 +392,16 @@
           const P0 = i > 0 ? keys[i - 1] : null;
           let pull = P0 && P0.focus === false && !A.cut ? smo(c01((t - A.t) / 0.6)) : 1;
           if (B && B.focus === false && !B.cut) pull *= 1 - smo(c01((t - (B.t - 0.6)) / 0.6));
-          const d = _flE.distanceTo(_flA), blur = pull * (f && f.blur != null ? f.blur : Math.max(0, Math.min(3.0, 3.5 - 0.5 * d)));
-          if (blur < 0.35) kit.focus(null, { secs: 0 });
-          else kit.focus({ at, range: f && f.range != null ? f.range : 0.18 + 0.12 * d, blur }, { secs: 0 });
+          /* (R36, 21 Dec 2026: "The depth of field blur effect is abit too unnatural, it should be more natural and distance based
+             like a real AAA game". It was a step: sharp to half a metre behind the focus, then the whole room at the same blur,
+             which the focus's distance then cut down by hand. Now ONE LENS for every shot: a point a whole 1/metre off the focus
+             softens to 2^FOCUSLENS pixels at an 800-pixel-tall screen, and the engine's thin-lens circle does the rest by
+             distance (the room behind her a little soft at a step, more at ten; what is nearer than the focus soft too; a far
+             focus softens the far room less, as a real lens does); the sharp band a face and its shoulders deep; the pull eases
+             the blur's size in pixels, never in its log) */
+          const d = _flE.distanceTo(_flA), px = pull * Math.pow(2, f && f.blur != null ? f.blur : FOCUSLENS);
+          if (px < 0.75) kit.focus(null, { secs: 0 });
+          else kit.focus({ at, range: f && f.range != null ? f.range : 0.1 + 0.05 * d, blur: Math.log2(px) }, { secs: 0 });
         }
       }
     }
@@ -799,18 +816,19 @@
         post = (t) => { if (t > T.vis && t < T.out) { const ph = (t - T.vis) * 15; camera.position.y += Math.abs(Math.sin(ph)) * 0.05 - 0.025; camera.position.x += Math.sin(ph * 0.5) * 0.02; } };
         onFrame = (t) => hideF(cast.cheryl);
       } else if (n === 2) {
-        const R = ROOMS.r1203, C = R.chairAt;
+        /* (R37, 21 Dec 2026: what it foretells is ending C's last place, now the lobby at first light, the night clerk at his
+           desk, not his room) */
+        const L = WORLD.LOBCHAIR;
         /* (R12: the lens stood at X 1.0, inside the bathroom's walls, its whole picture the bathroom's wall. Then from in front
            she was a woman looking down at her lap: her eyes are painted open, a generated body's are; so the lens stands behind
            her chair by the window, her head bowed, her hair over her face, her folded arms and her hands hidden by her own body:
            asleep. From behind her right shoulder her left hand showed on her stomach, its fingers apart (R20): from her back, and
            narrower on a desktop, whose picture is wider. Tried from 29 places in the room, tools/probes/e5c5seat.mjs LENSES) */
-        keys.push(keyAt(T.vis, 'asleep', [R.X(6.6), 1.7, R.Z(3.3)], [C[0], 0.85, C[2]], { cut: true, fp: 50, fd: 40 }),
-                  keyAt(T.out, 'asleep', [R.X(6.58), 1.68, R.Z(3.3)], [C[0], 0.85, C[2]], { fp: 47, fd: 38 }));
-        look = 'LAMPS';
+        keys.push(...chairShot('asleep', T.vis, T.out));
+        look = 'MORNING';
         /* (M7: her own sleeping take in the armchair the way it faces, dozeF: the draft asked for a take she does not have and
            stood her through the chair in her rest) */
-        onFrame = (t) => { if (t > T.in && t < T.back) dozeF(C, R.chairRy, t); else hideF(cast.cheryl); };
+        onFrame = (t) => { if (t > T.in && t < T.back) { dozeF(L.at, L.ry, t); clerkAt(t); } else { hideF(cast.cheryl); hideF(cast.clerk); } };
       } else {
         const R = ROOMS.r916, M = R.mirror.at;
         keys.push(keyAt(T.vis, 'glass', [R.X(4.4), EYE, R.Z(1.6)], [M[0], 1.35, M[2]], { cut: true, fp: 52, fd: 44 }),
@@ -1070,14 +1088,15 @@
                   keyAt(tUp, 'after', E0, PH, { fp: 48, fd: 40 }),
                   keyAt(tUp + 1.6, 'after', [tx, 1.17, tz - 0.64], OUTV, { fp: 62, fd: 52 }),
                   keyAt(T.end, 'after', [tx, 1.17, tz - 0.58], OUTV, { fp: 58, fd: 48 })); }
-      else if (k === 'C') { const C = R12.chairAt;
-        /* (R12: his eyes by the window behind her chair, looking down at her asleep, as glimpse 2 showed it: from the room's middle
-           she was looking down at her lap, her eyes painted open; from behind her shoulder her hand showed on her stomach) */
-        keys.push(keyAt(T.after, 'after', [R12.X(6.6), 1.7, R12.Z(3.3)], [C[0], 0.85, C[2]], { cut: true, fp: 50, fd: 40 }),
-                  keyAt(T.end, 'after', [R12.X(6.58), 1.68, R12.Z(3.3)], [C[0], 0.85, C[2]], { fp: 47, fd: 38 })); }
+      else if (k === 'C') {
+        /* (R12: his eyes behind her chair, looking down at her asleep, as glimpse 2 showed it: from in front she was looking down at
+           her lap, her eyes painted open; from behind her shoulder her hand showed on her stomach. R37, 21 Dec 2026: "Make sure it is
+           kept strictly platonic with no room for other interpretation": they wait for the light in the LOBBY, the night clerk at
+           his desk, she asleep in its armchair; never his room) */
+        keys.push(...chairShot('after', T.after, T.end)); }
       else keys.push(keyAt(T.after, 'after', [R12.X(0.8), EYE, R12.Z(3.0)], [R12.X(RIN.D), 1.2, R12.Z(2.0)], { cut: true, fp: 62, fd: 52 }),
                      keyAt(T.end, 'after', [R12.X(1.0), EYE, R12.Z(3.0)], [R12.X(RIN.D), 1.2, R12.Z(2.0)], { fp: 62, fd: 52 }));
-      const looks = [[0, 'LAMPS'], [T.lobby, 'LOBBY'], [T.after, k === 'D' ? 'MORNING' : 'HALL12']];
+      const looks = [[0, 'LAMPS'], [T.lobby, 'LOBBY'], [T.after, k === 'D' || k === 'C' ? 'MORNING' : 'HALL12']];
       /* (R32 and R33, 21 Dec 2026: the AAA pass's B3, THE CLIMAX'S CAMERA BUILDS. The exchange was one held shot of the glass for its
          whole length. Now, laid on the hold: AS THE CONNECTION TAKES HIM, a dolly-zoom, the room stretching away round the glass
          while the glass keeps its size (the lens from wide and near to its own over 3 s: "I could see, I could hear ... but I
@@ -1125,10 +1144,10 @@
          quiet to the instinct; then the ending's own music (a cue: y_endings.js); the cards' bed coming in under the black */
       const endBeds = (t) => {
         const into = (a, w) => Number.isFinite(a) ? smo(c01((t - a) / w)) : 0, w = {};
-        w.ac = t < T.lobby ? 0.35 : (t >= T.after && k !== 'D' ? 0.4 : 0);
+        w.ac = t < T.lobby ? 0.35 : (t >= T.after && k !== 'D' && k !== 'C' ? 0.4 : 0);
         if ((k === 'A' || k === 'D') && Number.isFinite(T.out) && t < T.lobby) { const c = into(T.out + 1.5, 1.5); w.cor = 0.45 * c; w.ac = 0.35 * (1 - 0.6 * c); }
-        if (t >= T.lobby && t < T.after) w.lobby = 0.45;
-        if (t >= T.after) { if (k === 'D') w.street = 0.3; else w.city = 0.15; }
+        if (t >= T.lobby && (t < T.after || k === 'C')) w.lobby = 0.45;
+        if (t >= T.after) { if (k === 'D') w.street = 0.3; else if (k === 'C') w.street = 0.12; else w.city = 0.15; }
         w.room = 1 - into(T.link, 2.0);
         const qk = into(T.quiet - 0.3, 1.2), exk = into(T.link + 0.4, 2.0) * (1 - qk) * (t < T.lobby ? 1 : 0), pr = Math.min(1, (EX.press || 0) * 1.5);
         const thin = Number.isFinite(T.a7) && t >= T.a7 - 0.5 ? 0.6 : 1;
@@ -1229,9 +1248,9 @@
           /* the lobby: the clerk behind his desk; she at the counter beside him, on the guests' side (the draft stood her behind
              it, out of sight, and never showed him at all) */
           herAt(HER_DESK.x, HER_DESK.z, herDeskRy(t), t); clerkAt(t);
-        } else if (k === 'C') dozeF(R12.chairAt, R12.chairRy, t);
+        } else if (k === 'C') { dozeF(WORLD.LOBCHAIR.at, WORLD.LOBCHAIR.ry, t); clerkAt(t); }
         else hideF(cast.cheryl);
-        if (t < T.lobby || t >= T.after) hideF(cast.clerk);
+        if (t < T.lobby || (t >= T.after && k !== 'C')) hideF(cast.clerk);
       }, (t) => {
         /* his walks' bob; his breath while his look is taken (a few millimetres, on the wall clock: the film's own stands
            while a round is open); a pull on his arm (B's second answer) or her shaking (C's fifth): the lens knocked aside

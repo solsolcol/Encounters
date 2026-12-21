@@ -541,12 +541,14 @@
   "who": "ch",
   "voice": "2OnsxUxIkaYycmpSRm1E",
   "model": "eleven_v4",
-  "prompt": "[tired] You awake?",
-  "say": "You awake?",
+  "prompt": "[tired] Is your new room okay?",
+  "say": "Is your new room okay?",
   "settings": {
    "stability": 0.8,
    "similarity": 0.9
-  }
+  },
+  "prompt0": "[tired] You awake?",
+  "say0": "You awake?"
  },
  "zv55a5": {
   "who": "zv",
@@ -559,12 +561,14 @@
   "who": "ch",
   "voice": "2OnsxUxIkaYycmpSRm1E",
   "model": "eleven_v4",
-  "prompt": "[relieved] Me too. Still seven?",
-  "say": "Me too. Still seven?",
+  "prompt": "[relieved] Same. Still seven?",
+  "say": "Same. Still seven?",
   "settings": {
    "stability": 0.8,
    "similarity": 0.9
-  }
+  },
+  "prompt0": "[relieved] Me too. Still seven?",
+  "say0": "Me too. Still seven?"
  },
  "zv55a6": {
   "who": "zv",
@@ -733,12 +737,14 @@
   "who": "ch",
   "voice": "2OnsxUxIkaYycmpSRm1E",
   "model": "eleven_v4",
-  "prompt": "[scared] Can I sit in your room for a while?",
-  "say": "Can I sit in your room for a while?",
+  "prompt": "[scared] Can we stay down here? Just until it's light.",
+  "say": "Can we stay down here? Just until it's light.",
   "settings": {
    "stability": 0.8,
    "similarity": 0.9
-  }
+  },
+  "prompt0": "[scared] Can I sit in your room for a while?",
+  "say0": "Can I sit in your room for a while?"
  },
  "zv55c3": {
   "who": "zv",

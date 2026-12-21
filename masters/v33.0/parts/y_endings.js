@@ -6,7 +6,8 @@
        B  "Come on. We're leaving. Now."  it takes him at the door, she pulling at his arm; the exchange from the doorway;
           "What language was that?"; the twelfth floor; her laugh through the wall, too loud
        C  "Stay next to me. If anything goes wrong, shake me."  she shakes him at the fifth answer, as he asked; it breaks the
-          exchange halfway; she cries; she sits in his new room until dawn
+          exchange halfway; she cries; they wait in the lobby for the light, the night clerk at his desk, she asleep in its
+          armchair (R37: strictly platonic; it was his new room)
        D  "It's just the pipes. Swap rooms with me and go to sleep."  she in his room, alone with it on the other side of the
           wall; her knocks, her scream; "It wasn't the pipes. You knew."; a room on another floor; breakfast for one
      Then the engine's line under the card (zv55A to zv55D: the plan's 10) and the lesson card (DATA.core: the plan's 12).

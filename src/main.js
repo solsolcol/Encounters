@@ -2848,6 +2848,12 @@ uniform sampler2D depthTex; uniform float focusOn; uniform float fDist; uniform 
 varying vec2 vUv;
 #include <packing>
 float gh(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+/* (R36 of episode 5 chapter 5: "more natural and distance based like a real AAA game") a lens's own blur: the depth at a point, and
+   the circle a point at that depth makes on the picture, as a thin lens makes it, by how far its distance is from the focus in
+   1/metres (so the room behind softens a little at a step and more at ten, and what is nearer than the focus softens too), less
+   the sharp band fRange metres either side of the focus; fBlur its largest radius, in pixels of the drawing buffer */
+float fViewZ(vec2 u) { return -perspectiveDepthToViewZ(unpackRGBAToDepth(texture2D(depthTex, u)), cNear, cFar); }
+float fCoc(float z) { float d = abs(1.0 / max(z, 0.05) - 1.0 / fDist) - fRange / (fDist * fDist); return clamp(d, 0.0, 1.0) * fBlur; }
 void main() {
   vec2 p = vUv * res;
   vec2 c = 0.5 * (box.xy + box.zw), hs = max(vec2(1.0), 0.5 * (box.zw - box.xy));
@@ -2858,13 +2864,23 @@ void main() {
   if (split > 0.0) { vec2 o = q * (split * r2) / res; col = vec3(textureLod(map, uv + o, 0.0).r, textureLod(map, uv, 0.0).g, textureLod(map, uv - o, 0.0).b); }
   else col = textureLod(map, uv, 0.0).rgb;
   if (focusOn > 0.5) {
-    float vz = -perspectiveDepthToViewZ(unpackRGBAToDepth(texture2D(depthTex, uv)), cNear, cFar);
-    float coc = clamp((abs(vz - fDist) - fRange) / max(0.05, fDist * 0.55), 0.0, 1.0);
-    if (coc > 0.002) {
-      float L = coc * fBlur; vec2 tx = exp2(L) / res;
-      vec3 bl = 0.36 * textureLod(map, uv, L).rgb + 0.16 * (textureLod(map, uv + vec2(tx.x, tx.y * 0.5), L).rgb + textureLod(map, uv - vec2(tx.x, tx.y * 0.5), L).rgb
-              + textureLod(map, uv + vec2(-tx.x * 0.5, tx.y), L).rgb + textureLod(map, uv - vec2(-tx.x * 0.5, tx.y), L).rgb);
-      col = mix(col, bl, smoothstep(0.0, 0.3, coc));
+    /* (R36) the circle gathered as a lens's is: twelve points on a golden-angle spiral filling this pixel's own circle, each read
+       from the level of the frame's mip chain whose texel is about its share of the disc (so twelve make a smooth disc), turned
+       a little per pixel so no pattern shows. A point NEARER the lens than this pixel and itself sharp is something standing in
+       front of the blur (her edge against the room behind her): it is not gathered in, so no halo of her bleeds into the room;
+       a point behind is, so a blurred thing in front lets what is behind it show through its soft edge, as a lens does */
+    float zc = fViewZ(uv), rc = fCoc(zc);
+    if (rc > 0.5) {
+      float L = max(0.0, log2(rc / 2.5)), sp = gh(floor(p) * 0.37 + 11.0) * 6.2831853;
+      vec3 acc = textureLod(map, uv, L).rgb; float wsum = 1.0;
+      for (int i = 0; i < 12; i++) {
+        float fi = float(i), rr = rc * sqrt((fi + 0.5) / 12.0), aa = fi * 2.39996323 + sp;
+        vec2 su = uv + vec2(cos(aa), sin(aa)) * rr / res;
+        float zs = fViewZ(su);
+        float w = zs >= zc - 0.03 ? 1.0 : smoothstep(rr - 1.0, rr + 1.0, fCoc(zs));
+        acc += textureLod(map, su, L).rgb * w; wsum += w;
+      }
+      col = mix(col, acc / wsum, smoothstep(0.5, 2.0, rc));
     }
   }
   if (glow > 0.0) {
@@ -2941,8 +2957,10 @@ function gradeLive() { return !!grade.decl && grade.ok && state !== 'title'; }
 /* v33.0 · THE FILM'S FOCUS (the ninety-fifth seam, riding the ninety-fourth; R33 of episode 5 chapter 5, upgrade 7: "Soft focus in
    cutscenes: her face sharp, the room behind blurred"). In a film, a chapter whose look is declared may ask for a lens's depth
    of field: `kit.focus({ at: [x, y, z] | dist, range, blur }, { secs })`: what stands `range` metres either side of the focus
-   (the distance to `at` from the lens, followed every frame, or `dist`) is sharp, and what stands further off is softened by up
-   to `blur` (levels of the frame's own mip chain, at a 800-pixel-tall screen's scale, so a phone and a desktop soften alike);
+   (the distance to `at` from the lens, followed every frame, or `dist`) is sharp, and what stands further off, behind or in
+   front, is softened as a thin lens softens it, by its distance from the focus in 1/metres, up to a circle 2^`blur` pixels
+   across at an 800-pixel-tall screen's scale (so a phone and a desktop soften alike) for a point a whole 1/metre off the focus
+   (R36, build 134: a disc gathered from twelve points, what stands sharp in front never bled into the blur behind it);
    `kit.focus(null, { secs })` lets it go, and the film's end and kitReset let it go at once. HOW IT IS DRAWN, and what it
    costs: while it is asked for in a film, the world drawn once more, its depth only (one plain material, at half the screen's
    size, packed into a small picture), every see-through thing (a pool of light, a haze, a glow, a sprite) and every thing that
@@ -2979,7 +2997,9 @@ function focusLive() { return focus.on && focus.k > 0.002 && state === 'cine' &&
 function focusDepthPass() {
   renderer.getDrawingBufferSize(_fdw);
   const w = Math.max(2, (_fdw.x / 2) | 0), h = Math.max(2, (_fdw.y / 2) | 0);
-  if (!focus.rt || focus.w !== w || focus.h !== h) { if (focus.rt) focus.rt.dispose(); focus.rt = new THREE.WebGLRenderTarget(w, h); focus.w = w; focus.h = h; }
+  /* (R36: read point by point, never blended: a packed depth blended between two texels is neither of them, and at an edge it
+     read as a depth that stands nowhere) */
+  if (!focus.rt || focus.w !== w || focus.h !== h) { if (focus.rt) focus.rt.dispose(); focus.rt = new THREE.WebGLRenderTarget(w, h, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }); focus.w = w; focus.h = h; }
   if (!focus.mat) focus.mat = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
   let n = 0; scene.traverse(() => { n++; });
   if (!focus.hide || focus.hideN !== n) {
@@ -3035,7 +3055,9 @@ function gradePass(band) {
       focusDepthPass(); renderer.setClearColor(cc, ca);
       if (focus.at) { camera.getWorldPosition(_fov); focus.cur = Math.max(0.1, Math.hypot(focus.at[0] - _fov.x, focus.at[1] - _fov.y, focus.at[2] - _fov.z)); } else focus.cur = focus.dist;
       U.depthTex.value = focus.rt.texture; U.fDist.value = focus.cur; U.fRange.value = focus.range;
-      U.fBlur.value = focus.k * focus.blur + Math.max(0, Math.log2(Math.max(2, h) / 800)); U.cNear.value = camera.near; U.cFar.value = camera.far;
+      /* (R36) the largest blur's radius in this drawing buffer's pixels: 2^blur at an 800-pixel-tall screen, so a phone and a
+         desktop soften alike, eased in and out by the pull */
+      U.fBlur.value = focus.k * Math.pow(2, focus.blur) * Math.max(2, h) / 800; U.cNear.value = camera.near; U.cFar.value = camera.far;
     }
     U.focusOn.value = fl ? 1 : 0;
     let y0 = 0, y1 = h;
