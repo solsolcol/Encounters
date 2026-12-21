@@ -818,6 +818,8 @@
         }
         /* (R33, the AAA pass's A4) the street's traffic, both ways, while the street is in sight (b_world.js streetTraffic) */
         if (WORLD.streetTraffic) WORLD.streetTraffic(t < T.ride ? t : null);
+        /* (R65: a street is never left empty) its people near midnight on the same clock, while the street is in sight */
+        if (WORLD.streetPeople) WORLD.streetPeople(t < T.ride ? t : null);
         /* (R68) the lobby's glass doors sliding apart for them and closing behind; the lift's doors in the lobby opening at its
            bell; the car's doors on nine shut as it goes up and opening on the corridor */
         if (WORLD.lobbyDoors) WORLD.lobbyDoors(t < T.ride ? DOORK(t) : 0);
@@ -840,7 +842,7 @@
         /* (each lock's lamp green as its card is read, her card at her door and his at his (z_tail.js's cues), then idle) */
         WORLD.doorLed(9, 916, t >= T.doors + 0.72 && t < T.doors + 3.2);
         WORLD.doorLed(9, 914, t >= T.mine - 0.38 && t < T.mine + 2.5);
-      }, (t) => { walkBob(t, walksO); herEyes(t, [['ch55o6', T.ch55o6], ['ch55o10', T.ch55o10]]); }, () => { WORLD.cabAt(null); WORLD.taxiAt(null); WORLD.skyTrain(null); if (WORLD.streetTraffic) WORLD.streetTraffic(null); if (WORLD.lobbyDoors) WORLD.lobbyDoors(0); WORLD.liftDoors('L', 0); WORLD.liftDoors(9, 1); phoneLight(cast.cheryl, 0); hideF(cast.driver); });
+      }, (t) => { walkBob(t, walksO); herEyes(t, [['ch55o6', T.ch55o6], ['ch55o10', T.ch55o10]]); }, () => { WORLD.cabAt(null); WORLD.taxiAt(null); WORLD.skyTrain(null); if (WORLD.streetTraffic) WORLD.streetTraffic(null); if (WORLD.streetPeople) WORLD.streetPeople(null); if (WORLD.lobbyDoors) WORLD.lobbyDoors(0); WORLD.liftDoors('L', 0); WORLD.liftDoors(9, 1); phoneLight(cast.cheryl, 0); hideF(cast.driver); });
     }
 
     /* ================================================================ F1 · THE KNOCK (the plan's 8; its clock KN55): his door

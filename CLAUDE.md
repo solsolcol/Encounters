@@ -2150,7 +2150,11 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
    lobby's chair (R38). Build 138 (21 Dec 2026, R52, R55 to R63; live, deploy 6b297bbbc25b8d83e556b2b6): 26 new lines of the night itself (no history made up),
    the knock, the mirror and the opening each one take, her fall made again from Meshy's Shot_and_Slow_Fall_Backward,
    chosen by her joints and her skin (tools/probes/skinfold.mjs, new: a fall with the arms out wide folded her armpits
-   into flaps, R59 to R61). HIS R41 TO R47 AND R51 TO R54 (the films shot as one connected movie, an auteur's framing; the
+   into flaps, R59 to R61). Builds 139 to 142 (21 Dec 2026, R64 to R68; build 142 live, deploy 6b298fcf29994fe728101df3):
+   the opening's long stutter gone (every body's paint made ready under the curtain; the finale's light states shipped in
+   src/lightseeds.json), the opening one film ending on play's own view with the chapter's title over the live picture (the
+   engine's hundred-and-third seam, `cardOver`), its phone shots mended by measure (where each head falls: e5c5open.mjs
+   HEADS=1), the corridor's join hidden by a glance at the carpet, never by her back (R37). HIS R41 TO R47 AND R51 TO R54 (the films shot as one connected movie, an auteur's framing; the
    people talking far more): docs/V33.0-E5C5-DIRECTION.md, read first. Its tracker **docs/V33.0-E5C5-BUILD.md** (read it first: M9's log). Waiting on his ear: the thirteen pieces of music, two takes each, on a page (https://claude.ai/artifact/WWLFYbexPVuTs6d9mdSLJp). **`src/chapters/e5/e5c5.js` is GENERATED** by masters/v33.0/assemble.py from masters/v33.0/parts/*.js: edit the parts, never the chapter file.
 
 ### Docs every session uses

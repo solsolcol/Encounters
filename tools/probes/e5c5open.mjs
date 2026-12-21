@@ -41,6 +41,15 @@ for (const [name, t] of at) {
   await p.screenshot({ path: f, timeout: 300000 }); log('shot', name, 'at', st.t.toFixed(2), f.split('/').pop());
   /* HEADS=1: where each shown person's head (and each named point) falls in the picture, as the lens's own -1..1 across and
      up (the film's bars cover the top and bottom 11 %: a head past 0.78 up or down is under them) */
+  /* PEOPLE=1: the street's people (b_world.js PPL55: groups named 'the street: ...'), shown or not, where they stand, how
+     far from the lens and where they fall in the picture */
+  if (process.env.PEOPLE) log('  people', await p.evaluate(() => { const E = window.__enc, D = E.stage.dbg, V = new D.THREE.Vector3(), out = [];
+    const c = E.camera.getWorldPosition(new D.THREE.Vector3());
+    E.scene.traverse(o => { if (!o.isGroup || !/^the street: /.test(o.name || '')) return;
+      if (!o.visible) { out.push(o.name.slice(12) + ' hidden'); return; }
+      o.getWorldPosition(V); const d = V.distanceTo(c); V.y += 1.6; V.project(E.camera);
+      out.push(o.name.slice(12) + ' at ' + o.position.x.toFixed(1) + ',' + o.position.z.toFixed(1) + ' ' + d.toFixed(1) + ' m, picture ' + V.x.toFixed(2) + ',' + V.y.toFixed(2) + (Math.abs(V.x) < 1 && Math.abs(V.y) < 1 && V.z < 1 ? ' IN' : '')); });
+    return out.join(' | '); }));
   if (process.env.HEADS) log('  heads', await p.evaluate(() => { const E = window.__enc, D = E.stage.dbg, V = new D.THREE.Vector3(), out = {};
     for (const k of Object.keys(D.cast)) { const P = D.cast[k]; if (!P || !P.group || !P.group.visible) continue;
       let hb = null; P.group.traverse(o => { if (!hb && o.isBone && /head$/i.test(o.name)) hb = o; });

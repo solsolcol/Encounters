@@ -652,7 +652,23 @@
     e4seat: 'e4c1 (v24.21): a car\'s front seat (Meshy his way), the Bangkok taxi\'s two front seats seen from its back seat',
     /* (M7) the taxi's driver, seen only from the back seat (the back of his head and a shoulder): the old man in glasses in
        his white shirt from the Wai Kru's crowd (e4c3), met there and as a face at the hawker centre's tables, never spoken to */
-    e4devh: 'e4c3 (v26.0): the old man in glasses from the Wai Kru\'s crowd, the taxi\'s driver seen from its back seat'
+    e4devh: 'e4c3 (v26.0): the old man in glasses from the Wai Kru\'s crowd, the taxi\'s driver seen from its back seat',
+    /* (R65 of the finale: "a street is never left empty", R49 of episode 5 chapter 2) the street's people near midnight in the
+       opening, each 12 m and more from any lens (made barefoot for the temple's ground): six more of the Wai Kru's crowd
+       (episode 4 chapter 3; on episode 5 chapter 2's Singapore street too), nobody the player knows by name. Only the near
+       file's takes are read; the lighter body is what is drawn */
+    e4devb: 'e4c3 (v26.0): the woman in the white polo with orange trim, only her takes read: walking the near pavement far down the street as the opening\'s crane comes down',
+    e4devbm: 'e4c3 (v26.0): her lighter body, drawn there',
+    e4devc: 'e4c3 (v26.0): the young man with the sling bag, only his takes read: walking the far pavement toward the city',
+    e4devcm: 'e4c3 (v26.0): his lighter body, drawn there',
+    e4devd: 'e4c3 (v26.0): the old man in the pale lilac shirt, only his takes read: at the far kerb looking up the road for a taxi',
+    e4devdm: 'e4c3 (v26.0): his lighter body, drawn there',
+    e4deve: 'e4c3 (v26.0): the auntie with grey curls, only her takes read: at a shop\'s front across the road',
+    e4devem: 'e4c3 (v26.0): her lighter body, drawn there',
+    e4devf: 'e4c3 (v26.0): the young woman in the white blouse, only her takes read: walking the far pavement toward the porch',
+    e4devfm: 'e4c3 (v26.0): her lighter body, drawn there',
+    e4devg: 'e4c3 (v26.0): the young man in the white polo with orange trim, only his takes read: past the porch by the noodle cart',
+    e4devgm: 'e4c3 (v26.0): his lighter body, drawn there'
   };
   /* (episodes 1 to 3, declared all the same: v17.4) Chad's buffet warmers, on the breakfast room's counter. (R12: a table of
      its own, read by the assembler as the other two are: placed by a literal name, the warmers were refused as undeclared) */
@@ -5089,17 +5105,28 @@
       return mat;
     }
     /* the mirrors' warm: a mesh that is never shown, so only the engine's warm passes (which show everything for one drawing,
-       under the curtain) ever draw it; the first such pass with the world ready draws each mirror's picture once */
+       under the curtain) ever draw it; each such pass with the world ready draws each mirror's picture once FOR EVERY SET OF
+       LIGHTS it is drawn in (build 143: a mirror's picture is the room drawn again into its own target, and three makes that
+       drawing's programs for each set of lights and fog; warmed only in the first pass's set, build 142's opening made eleven
+       of them on screen as play began, in play's own set: no light at all, the street's fog; e5c5stall.mjs) */
     {
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0, 0, 0, 0, 0, 0, 0], 3)); owned.push(g);
       const m = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, depthTest: false }); mats.push(m);
       const q = new THREE.Mesh(g, m); q.name = "the mirrors' warm (drawn only by the engine's warm passes)";
       q.visible = false; q.frustumCulled = false; world.add(q);
+      const mwSeen = new Set();
       q.onBeforeRender = (r, sc) => {
-        if (MIR.warmed || MIR.busy || !worldReady()) return;
+        if (MIR.busy || !worldReady()) return;
+        const n = [0, 0, 0, 0]; sc.traverseVisible(o => { if (o.isLight && !o.isAmbientLight) n[o.isDirectionalLight ? 0 : o.isPointLight ? 1 : o.isSpotLight ? 2 : 3]++; });
+        const sig = n.join(',') + (sc.fog ? (sc.fog.isFogExp2 ? 'e' : 'f') : 'n');
+        if (mwSeen.has(sig)) return; mwSeen.add(sig);
         MIR.warmed = true; for (const M0 of MIR.list) M0.warm(r, sc);
       };
     }
+    /* (build 143) the pressure's one small program made now, under the curtain (main.js kitPress builds it at its first call,
+       any k): the films' first call was at the opening's end, so it was built on screen there (e5c5stall.mjs: build 142's one
+       program as the opening handed over, 494 ms on the lab's software renderer) */
+    if (kit && kit.press) kit.press(0, { secs: 0 });
     /* (M6) THE MIRROR AT THE END OF THE EXCHANGE (the plan's 9.5): `hang` on its hooks; `in`, caught, set down on the
        dressing table against the wall with its face in (the wall either side of the table leaves no room for it to stand
        on the carpet: the lamps' table one side, the window's curtain the other, the stool before it); `broken`, missed: it
@@ -6056,6 +6083,99 @@
           WET.cars.push({ x: tx, y: GY_ROAD + R.lamp + 0.1, z: zl + sd, w: 0.36, c: 0xff3020, k: 0.5, f: [-R.dir, 0], own: true }); }
       }
     }
+    /* (R65 of the finale; the AAA pass's A4: "a street is never left empty", R49 of episode 5 chapter 2) THE STREET'S PEOPLE
+       near midnight, a function of the film's clock like its traffic (streetPeople, from c_yfilm.js picOpen): six of episode 4
+       chapter 3's Wai Kru crowd, Thai devotees nobody in the story is (never anyone the player knows by name), each drawn from
+       its lighter body, its takes read from its near file (episode 5 chapter 2's way: masters/v30.0/parts/b_world.js mkExtra;
+       declared in WORLD_REUSE). Each was made barefoot for the temple's ground, so every one stands or walks 12 m and more from
+       any lens that sees it: the far pavement across the road and the viaduct (19 m and more from the cab, 25 m from the
+       drive); one far down the near pavement while the crane comes down (the cab passes her at the film's start, the crane
+       10 m over the road); one past the porch by the noodle cart (20 m from the drive). The closing at dawn keeps nobody, as its
+       film says: the night is over */
+    const PPL55 = { list: [], clipOf: {}, t: null };
+    const PPLBODY55 = { devb: ['e4devb', 'e4devbm'], devc: ['e4devc', 'e4devcm'], devd: ['e4devd', 'e4devdm'],
+                        deve: ['e4deve', 'e4devem'], devf: ['e4devf', 'e4devfm'], devg: ['e4devg', 'e4devgm'] };
+    const PFAR = ST.road[1] + 1.6, PFAR2 = ST.road[1] + 2.4, PNEAR = ST.drive[1] - 1.9;
+    const PPLROLES55 = [
+      /* the far pavement both ways: a young man with his sling bag toward the city (far ahead of the crane as it comes down),
+         a young woman in her white blouse the other way (ahead through the windscreen as the cab nears the porch) */
+      { who: 'devc', kind: 'walk', path: [[LOB.x + 60, PFAR2], [LOB.x - 190, PFAR2]], phase: 140, gap: 30, y: GY_DRIVE },
+      { who: 'devf', kind: 'walk', path: [[LOB.x - 190, PFAR], [LOB.x + 60, PFAR]], phase: 126, gap: 30, y: GY_DRIVE },
+      /* an auntie at a shop's front; an uncle at the far kerb looking up the road for a taxi */
+      { who: 'deve', kind: 'stand', x: LOB.x - 92, y: GY_DRIVE, z: SHOPH.far - 0.7, ry: Math.PI, phase: 1.1 },
+      { who: 'devd', kind: 'stand', x: LOB.x - 38, y: GY_DRIVE, z: ST.road[1] + 0.6, ry: Math.PI - 0.8, phase: 2.3 },
+      /* far down the near pavement as the crane comes down; past the porch by the noodle cart, facing the road */
+      { who: 'devb', kind: 'walk', path: [[LOB.x - 176, PNEAR], [LOB.x - 120, PNEAR]], phase: 20, gap: 1000, y: GY_DRIVE },
+      { who: 'devg', kind: 'stand', x: LOB.x + 21.2, y: GY_DRIVE, z: ST.drive[1] - 1.6, ry: -0.4, phase: 0.4 }
+    ];
+    /* a body's takes, from its near file (its body never stood in the scene, its sheets let go at once) */
+    function pplClips55(who) {
+      if (!PPL55.clipOf[who]) PPL55.clipOf[who] = parseOnce(PPLBODY55[who][0]).then(({ scene: src, animations }) => {
+        src.traverse(q => { if (!q.isMesh) return; for (const m of [].concat(q.material)) if (m) for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap']) {
+          const tx = m[k]; if (!tx) continue; if (tx.image && typeof tx.image.close === 'function') tx.image.close(); tx.dispose(); m[k] = null; } });
+        return animations || []; });
+      return PPL55.clipOf[who];
+    }
+    const pplLen55 = (P) => { let L = 0; for (let i = 0; i < P.length - 1; i++) L += Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]); return L; };
+    function pplAlong55(P, d) {
+      let acc = 0;
+      for (let i = 0; i < P.length - 1; i++) { const A = P[i], B2 = P[i + 1], L = Math.hypot(B2[0] - A[0], B2[1] - A[1]);
+        if (d <= acc + L || i === P.length - 2) { const u = Math.max(0, Math.min(1, (d - acc) / Math.max(1e-6, L))); return [A[0] + (B2[0] - A[0]) * u, A[1] + (B2[1] - A[1]) * u, Math.atan2(B2[0] - A[0], B2[1] - A[1])]; }
+        acc += L; }
+      return [P[0][0], P[0][1], 0];
+    }
+    function mkPpl55(R) {
+      const g = new THREE.Group(); g.name = 'the street: ' + R.who + ' (' + R.kind + ')'; g.visible = false; gL.add(g);
+      const X = Object.assign({ g, ready: false, mixer: null, act: null, len: 1, speed: 1.25, L: R.path ? pplLen55(R.path) : 0 }, R); PPL55.list.push(X);
+      const [near, mid] = PPLBODY55[R.who];
+      if (!have(near) || !have(mid)) { waiting.add(have(near) ? mid : near); return X; }
+      Promise.all([parseOnce(mid), pplClips55(R.who)]).then(([body, clips]) => {
+        if (!alive) return;
+        const m = cloneSkinned(body.scene);
+        m.traverse(q => { if (q.isSkinnedMesh) { q.castShadow = false; q.receiveShadow = false; q.frustumCulled = false; for (const mm of [].concat(q.material)) if (mm && mm.map) sheetOf(mid, mm.map); } });
+        g.add(m); X.model = m; X.mixer = new THREE.AnimationMixer(m);
+        const want = R.kind === 'stand' ? 'Idle_3' : 'Walking', clip = clips.find(c => c.name === want);
+        if (!clip) { console.warn('e5c5 street: ' + near + ' has no take ' + want + ' (it has: ' + clips.map(c => c.name).join(', ') + ')'); return; }
+        const a = X.mixer.clipAction(clip); a.play(); X.act = a; X.len = clip.duration;
+        /* (the library's Walking is walked on the spot: the pace read from the PLANTED FOOT, v26.0, as episode 5 chapter 2 reads
+           it: the lower foot's speed backward under the body through one length of the take, its median the walking speed) */
+        if (R.kind !== 'stand') {
+          const feet = []; m.traverse(q => { if (q.isBone && /^(mixamorig:?)?(Left|Right)Foot$/.test(q.name)) feet.push(q); });
+          if (feet.length === 2) { const N = 48, v3 = new THREE.Vector3(), rows = [];
+            for (let i = 0; i <= N; i++) { a.time = clip.duration * i / N; X.mixer.update(0); m.updateMatrixWorld(true);
+              const ps = feet.map(f => { f.getWorldPosition(v3); g.worldToLocal(v3); return [v3.y, v3.z]; }); rows.push(ps[0][0] < ps[1][0] ? [0, ps[0][1]] : [1, ps[1][1]]); }
+            const vs = []; for (let i = 1; i < rows.length; i++) if (rows[i][0] === rows[i - 1][0]) vs.push(-(rows[i][1] - rows[i - 1][1]) / (clip.duration / N));
+            vs.sort((p, q) => p - q); const sp = vs.length ? vs[vs.length >> 1] : 0;
+            if (sp > 0.6 && sp < 2.2) { X.speed = sp; X.paceRead = +sp.toFixed(3); } else X.paceRead = -(+sp.toFixed(3) || 0.001); }
+        }
+        X.ready = true;
+        if (PPL55.t != null) streetPeople(PPL55.t);
+      }).catch(err => { console.warn('e5c5 street: ' + near + ' / ' + mid + ' failed to load', err); if (ctx.loadFail) ctx.loadFail(mid, err); });
+      return X;
+    }
+    for (const R of PPLROLES55) mkPpl55(R);
+    /* THE STREET'S PEOPLE AT TIME t (null: nobody): each placed and posed from t alone, so a seek, a skip and a slow phone land
+       on one picture (v6.4) */
+    function streetPeople(t) {
+      PPL55.t = Number.isFinite(t) ? t : null;
+      for (const X of PPL55.list) {
+        if (!X.ready) continue;
+        if (PPL55.t == null) { X.g.visible = false; continue; }
+        const T = PPL55.t + (X.phase || 0);
+        if (X.kind === 'stand') { X.g.position.set(X.x, X.y, X.z); X.g.rotation.y = X.ry; X.act.time = ((T % X.len) + X.len) % X.len; }
+        else {
+          const P = X.L / X.speed + (X.gap || 0), u = ((T % P) + P) % P, d = u * X.speed;
+          if (d > X.L) { X.g.visible = false; continue; }
+          const [x, z] = pplAlong55(X.path, d), [, , ra] = pplAlong55(X.path, Math.max(0, d - 0.6)), [, , rb] = pplAlong55(X.path, Math.min(X.L, d + 0.6));
+          X.g.position.set(x, X.y, z); X.g.rotation.y = ra + angTo(ra, rb) * 0.5;
+          X.act.time = ((u % X.len) + X.len) % X.len;
+        }
+        X.mixer.update(0); X.g.visible = true;
+      }
+    }
+    /* (a probe's read: who is on the street, where, and whether each has landed) */
+    function streetPeopleRead() { return PPL55.list.map(X => ({ who: X.who, kind: X.kind, ready: X.ready, shown: X.g.visible, speed: X.paceRead || null,
+      at: X.g.visible ? [+X.g.position.x.toFixed(2), +X.g.position.y.toFixed(2), +X.g.position.z.toFixed(2)] : null })); }
     /* ================================================================ (M7) THE TAXI'S BACK SEAT (the plan's 8, F0: "The back
        seat of a taxi at night; the city's lights streaming over the window; Cheryl beside him, her phone's light on her
        face"). It had never been built: build 40's opening began on the porch. A Bangkok taxi's cabin drawn here, DRIVEN ALONG
@@ -6338,7 +6458,7 @@
     /* (build 7) his backpack on 914's rack, from the moment he puts it down (the play derives it from its ledger every frame) */
     function bagOn(on) { const g = ROOMS.r914 && ROOMS.r914.bagG; if (g && g.visible !== !!on) g.visible = !!on; }
     const WORLD = { things, look: worldLook, lookName: () => lookNameW, light: worldLight, gradeOver: worldGradeOver, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, lobbyDoors, liftCall, liftNum, lampK, lampsAll,
-                    curtainsAt, mirrorAt, mirrorPose, mirrorFx, FLOORS, ROOMS, LOBCHAIR, bagOn, taxi: taxiG, bkScreen, taxiAt, cabAt, cabWorld, CAB, TAXI_REST, streetTraffic, mirrorMarks, tvStatic, glimmer,
+                    curtainsAt, mirrorAt, mirrorPose, mirrorFx, FLOORS, ROOMS, LOBCHAIR, bagOn, taxi: taxiG, bkScreen, taxiAt, cabAt, cabWorld, CAB, TAXI_REST, streetTraffic, streetPeople, streetPeopleRead, mirrorMarks, tvStatic, glimmer,
                     skyTrain: (x) => { SKYTRAIN.auto = x == null; if (x != null) skyTrainAt(x); },
                     /* (R33's F2) the train in the city through the ninth floor's windows: its crossing held at u (0 its head entering
                        at the band's right end, 1 gone at the left), null back to its own clock */
@@ -9988,6 +10108,8 @@
         }
         /* (R33, the AAA pass's A4) the street's traffic, both ways, while the street is in sight (b_world.js streetTraffic) */
         if (WORLD.streetTraffic) WORLD.streetTraffic(t < T.ride ? t : null);
+        /* (R65: a street is never left empty) its people near midnight on the same clock, while the street is in sight */
+        if (WORLD.streetPeople) WORLD.streetPeople(t < T.ride ? t : null);
         /* (R68) the lobby's glass doors sliding apart for them and closing behind; the lift's doors in the lobby opening at its
            bell; the car's doors on nine shut as it goes up and opening on the corridor */
         if (WORLD.lobbyDoors) WORLD.lobbyDoors(t < T.ride ? DOORK(t) : 0);
@@ -10010,7 +10132,7 @@
         /* (each lock's lamp green as its card is read, her card at her door and his at his (z_tail.js's cues), then idle) */
         WORLD.doorLed(9, 916, t >= T.doors + 0.72 && t < T.doors + 3.2);
         WORLD.doorLed(9, 914, t >= T.mine - 0.38 && t < T.mine + 2.5);
-      }, (t) => { walkBob(t, walksO); herEyes(t, [['ch55o6', T.ch55o6], ['ch55o10', T.ch55o10]]); }, () => { WORLD.cabAt(null); WORLD.taxiAt(null); WORLD.skyTrain(null); if (WORLD.streetTraffic) WORLD.streetTraffic(null); if (WORLD.lobbyDoors) WORLD.lobbyDoors(0); WORLD.liftDoors('L', 0); WORLD.liftDoors(9, 1); phoneLight(cast.cheryl, 0); hideF(cast.driver); });
+      }, (t) => { walkBob(t, walksO); herEyes(t, [['ch55o6', T.ch55o6], ['ch55o10', T.ch55o10]]); }, () => { WORLD.cabAt(null); WORLD.taxiAt(null); WORLD.skyTrain(null); if (WORLD.streetTraffic) WORLD.streetTraffic(null); if (WORLD.streetPeople) WORLD.streetPeople(null); if (WORLD.lobbyDoors) WORLD.lobbyDoors(0); WORLD.liftDoors('L', 0); WORLD.liftDoors(9, 1); phoneLight(cast.cheryl, 0); hideF(cast.driver); });
     }
 
     /* ================================================================ F1 · THE KNOCK (the plan's 8; its clock KN55): his door
