@@ -143,7 +143,7 @@
      chapter names it in quotes (v21.1). */
   const SECS = {      // 102 of 102 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
     /* Master Zavier (the player) */
-    'zv55o1': 3.69, 'zv55o4': 1.05, 'zv55o5': 6.65, 'zv55t1': 2.05, 'zv55r1': 1.69, 'zv55r2': 5.15, 'zv55r3': 1.53,
+    'zv55o1': 3.69, 'zv55o4': 1.05, 'zv55o5': 6.65, 'zv55t1': 1.85, 'zv55r1': 1.69, 'zv55r2': 5.15, 'zv55r3': 1.53,
     'zv55k1': 2.17, 'zv55k2': 2.41, 'zv55k3': 2.17, 'zv55k4': 3.93, 'zv55h1': 1.93, 'zv55h2': 1.93, 'zv55m1': 4.69,
     'zv55m2': 8.89, 'zv55l1': 12.49, 'zv55l2': 4.57, 'zv55l3': 2.33, 'zv55q1': 5.85, 'zv55q2': 7.53, 'zv55v1': 4.25,
     'zv55v2': 3.45, 'zv55v3': 5.37, 'zv55v4': 2.73, 'zv55v5': 3.77, 'zv55v6': 3.05, 'zv55v7': 4.17, 'zv55v9': 4.09,
@@ -152,7 +152,7 @@
     'zv55c1': 2.81, 'zv55c2': 1.45, 'zv55c3': 7.53, 'zv55d1': 2.09, 'zv55d2': 0.89, 'zv55d3': 5.29, 'zv55A': 2.65,
     'zv55B': 1.69, 'zv55C': 2.33, 'zv55D': 1.69, 'zv55e1': 4.09, 'zv55e2': 5.37,
     /* Cheryl */
-    'ch55o6': 1.48, 'ch55t1': 2.79, 'ch55k1': 3.68, 'ch55k0': 2.24, 'ch55k2': 2.19, 'ch55k3': 1.49, 'ch55k4': 3.03,
+    'ch55o6': 1.48, 'ch55t1': 3.21, 'ch55k1': 3.68, 'ch55k0': 2.24, 'ch55k2': 2.19, 'ch55k3': 1.49, 'ch55k4': 3.03,
     'ch55h1': 2.75, 'ch55h2': 2.35, 'ch55h3': 2.2, 'ch55m1': 0.99, 'ch55m2': 2.2, 'ch55m3': 2.03, 'ch55m4': 3.55,
     'ch55a1': 1.37, 'ch55a2': 1.43, 'ch55a9': 3.2, 'ch55a3': 4.33, 'ch55a4': 1.84, 'ch55a5': 2.63, 'ch55a6': 2.28,
     'ch55a7': 2.38, 'ch55b1': 2.62, 'ch55b2': 2.46, 'ch55b3': 2.44, 'ch55b4': 5.29, 'ch55b5': 1.73, 'ch55b6': 6.25,
@@ -173,8 +173,8 @@
     'ch55o6': ['ch', 'open', "Breakfast at seven?"],
     'zv55o4': ['zv', 'open', "Seven."],
     'zv55o5': ['zv', 'open', "The hotel gave us separate rooms beside each other. After checking in, we each went into our own."],
-    'ch55t1': ['ch', 'text', "My window faces the train. Yours?"],
-    'zv55t1': ['zv', 'text', "Mine too."],
+    'ch55t1': ['ch', 'text', "Checked in safely. See you at breakfast tomorrow."],
+    'zv55t1': ['zv', 'text', "Noted. Breakfast at seven."],
     'zv55r1': ['zv', 'room', "Everything seemed normal."],
     'zv55r2': ['zv', 'room', "It seemed to come from one side of my room. Near the mirror."],
     'zv55r3': ['zv', 'room', "Hello?"],
@@ -539,7 +539,9 @@
     'u55wallsnarl',
     /* (R33, 21 Dec 2026: the AAA pass's sound and story: the finale's theme, the exchange's rising layer, the hotel at one in the
        morning (two guests passing his door, the lift far off), her breath, her steps and a swallowed sob, his held breath) */
-    'u55theme', 'u55mrise', 'u55passby', 'u55dingfar', 'u55herbreath', 'u55herwalk', 'u55sob', 'u55zbreath'
+    'u55theme', 'u55mrise', 'u55passby', 'u55dingfar', 'u55herbreath', 'u55herwalk', 'u55sob', 'u55zbreath',
+    /* (R48, R50, 21 Dec 2026) his mirror's glass and frame rattling on its hooks at each blow */
+    'u55rattle'
   ];
   const SND55 = new Set(U55_SOUNDS);
   /* ================================================================ THE WORLD'S PLAN (the tracker's M4; the plan's 6). Read
@@ -8383,7 +8385,10 @@
         if (!play.found.has('b')) { o = W.objBag; wp = SPOT.rack; }
         else if (!play.found.has('c')) { o = W.objCurtains; wp = SPOT.curtains; }
         else if (!play.found.has('l')) { o = W.objLight; wp = SPOT.switch; }
-        else if (room.banging && !play.found.has('f')) { o = W.objFind; wp = null; }
+        /* (R48, 21 Dec 2026: "i cant even hear any banging, and i dont know where to go, the objective cant be cleared?":
+           on a phone's speaker the blow's low thud is barely there, and the order had no mark. The mark comes with the first
+           blow, on the side of the mirror it is loudest at: v14.8, the next place is always marked once it is the goal) */
+        else if (room.banging && !play.found.has('f')) { o = W.objFind; wp = room.blows > 0 ? SPOT.bang : null; }
         else if (play.found.has('k')) { o = W.objDoor; wp = SPOT.door914; }
       } else if (phase === 'hers' && hers.looking) { o = W.objLook; wp = null; }
       kit.objective(o, opts);
@@ -8477,14 +8482,14 @@
        Three small things that settle a man into a hotel room for the night, each a press; the room down to its lamps; the
        quiet, and then the first blow inside the wall. The banging comes again as he walks, panned truly, loudest at the
        mirror's left side; within a metre of it it stops. Three knocks at his door, small and human */
-    const room = { banging: false, next: 0, blows: 0, knockAt: 0 };
+    const room = { banging: false, next: 0, blows: 0, knockAt: 0, blowAt: 0, shakeAt: 0 };
     const BANG = { first: 2.2, gap: [2.6, 4.2], near: 1.1 };
     function roomBegin(found) {
       lookAt0(found.includes('l') ? 'LAMPS' : 'ROOM');
       WORLD.curtainsAt('r914', found.includes('c') ? 1 : 0);
       if (found.includes('l')) WORLD.light('r914Light', 0);
       room.banging = found.includes('l') && !found.includes('f');
-      room.blows = 0; room.next = dayClock.t + BANG.first;
+      room.blows = 0; room.next = dayClock.t + BANG.first; room.blowAt = 0; room.shakeAt = 0;
       if (found.includes('f') && !found.includes('k')) { knockSoon(0.6); return; }
       nightCard(() => objectiveFor());
     }
@@ -8537,7 +8542,15 @@
       }
       if (dayClock.t >= room.next) {
         room.blows++;
-        bang55(0.9, panTo(SPOT.bang.x, SPOT.bang.z));
+        /* (R48, R50: "When it is banging, the mirror should shake, with a mirror shaking sound") the blow a little louder; at
+           its own hit (each take's, sound/picks.json) his mirror shakes on its hooks, struck on its left as he faces it, with
+           its glass and frame rattling (u55rattle: in the band a phone plays, where the thud is not), and the room's music
+           and air dip under it for a moment (bangDuck) */
+        const pan = panTo(SPOT.bang.x, SPOT.bang.z), hit = BANG_HIT[bangAt.i % 3];
+        bang55(1.0, pan);
+        room.blowAt = dayClock.t; room.shakeAt = dayClock.t + hit;
+        after(Math.max(0, hit - 0.1), () => { if (phase === 'room') sfx55('u55rattle', 0.8, pan); });   // (its own hit 0.1 s in)
+        if (room.blows === 1) objectiveFor();
         room.next = dayClock.t + BANG.gap[0] + (BANG.gap[1] - BANG.gap[0]) * ((room.blows * 0.37) % 1);
       }
     }
@@ -8726,6 +8739,24 @@
     function panTo(x, z) { const dx = x - myX(), dz = z - myZ(), a = Math.atan2(dx, -dz) + yaw.rotation.y; return THREE.MathUtils.clamp(Math.sin(a) * 0.75, -0.75, 0.75); }
     /* THE BANGING'S THREE VOICES (the plan's 14: "never the same twice running"): taken in turn, each a little off in pitch */
     const BANG55 = ['u55bang', 'u55bang2', 'u55bang3'], bangAt = { i: 0 };
+    /* (R48) each take's hit, in seconds from its start as encoded (sound/picks.json `hit`) */
+    const BANG_HIT = [0.67, 0.07, 0.76];
+    /* (R50) THE MIRROR SHAKING at a blow: hard at the hit, dying in 0.9 s; given back still once it has */
+    function shakeTick() {
+      if (!room.shakeAt) return;
+      const s = dayClock.t - room.shakeAt;
+      if (s < 0) return;
+      if (s >= 0.9 || phase !== 'room') { room.shakeAt = 0; WORLD.mirrorAt('r914', 0); return; }
+      const k = 1 - s / 0.9; WORLD.mirrorAt('r914', k * k, dayClock.t, -1);
+    }
+    /* (R48) how far the room's music and air are dipped under a blow: down over 0.3 s from its start, held to just past
+       its hit, back over 1.2 s */
+    function bangDuck() {
+      if (!room.blowAt || phase !== 'room') return 0;
+      const s = dayClock.t - room.blowAt, h = room.shakeAt ? room.shakeAt - room.blowAt : 0.7;
+      const dn = Math.min(1, Math.max(0, s / 0.3)), up = Math.min(1, Math.max(0, (s - h - 0.45) / 1.2));
+      return dn * (1 - up);
+    }
     function bang55(vol, pan = 0) { const i = bangAt.i++ % 3; sfx55(BANG55[i], vol, pan, [1, 0.96, 1.04][(bangAt.i * 2) % 3]); }
     /* THE BEDS, MIXED BY PLACE AND BEAT (the plan's 14; THERE IS ALWAYS MUSIC, R56 of e5c3, and it is heard, R58). Each bed's
        want in play by the phase and where he stands; under a film by the film's own wants (bedsFilm: set every frame from
@@ -8762,9 +8793,11 @@
       } else if (st === 'result' || st === 'complete' || st === 'lost') {
         if (epCardUp()) want.close = 1; else want.card = 1;
       } else hold = true;
+      const dk = st === 'play' ? bangDuck() : 0;          // (R48) the music and the air dipped under a blow, 6 dB at most
       for (const n of BED_NAMES) {
         if (!hold) BEDS.mix[n] += (want[n] - BEDS.mix[n]) * (1 - Math.exp(-wdt / (BED_EASE[n] * fast)));
-        if (B0[BEDS.at[n]]) B0[BEDS.at[n]][1] = SND55.has(BED_SND[n]) ? BEDS.mix[n] : 0;
+        const dip = dk && (n === 'room' || n === 'ac' || n === 'city') ? 1 - 0.5 * dk : 1;
+        if (B0[BEDS.at[n]]) B0[BEDS.at[n]][1] = SND55.has(BED_SND[n]) ? BEDS.mix[n] * dip : 0;
       }
       /* (R33's E2) a film may raise a bed's pitch (its `_rate`: the exchange's pad and its rise, a semitone up every two rounds);
          every other moment plays each at its own (the bed's fourth value, main.js loopRate) */
@@ -8855,7 +8888,7 @@
 
     /* ================================================================ THE PLAY'S FRAME (d_play.js calls it every frame of
        play, after the line queue; the effects' every frame whatever the state) */
-    function storyTick(wdt) { strainTick(wdt); bangTick(); ambTick(); }
+    function storyTick(wdt) { strainTick(wdt); bangTick(); shakeTick(); ambTick(); }
     function fxTick(wdt, st) { flTick(wdt, st); curtTick(wdt, st); glimTick(wdt, st); decTick(wdt, st); bedsTick(wdt, st);
       WORLD.bagOn(play.found.has('b') || (phase != null && phase !== 'room')); }   // (build 7: his backpack on the rack once he has put it down)
 
@@ -9422,7 +9455,14 @@
        stronger where the film is frightening (LIFE, by film); and the lens is focused on what the shot looks at, the room
        behind softened by how near that is (the engine's ninety-fifth seam, kit.focus; a key's `focus: false` keeps a shot
        sharp throughout), never on a wide shot. Taken back by the next frame's shot, which writes the lens whole */
-    const HOLDPUSH = 0.04, FOCUSLENS = 3.0;
+    /* (R40, 21 Dec 2026: "some scenes have way overdone blur and depth of field, like the hotel room corridor, and the lift
+       inside the lift, etc, it should be tastefully done, not blanket blurring like this". The lens was the same on every
+       shot, a point a whole 1/metre off the focus softened to 8 pixels at an 800-pixel-tall screen: in a corridor or a lift,
+       where every wall is a step or two from the lens, everything but the one point looked at went soft. Now the focus is a
+       close shot's: its whole strength only where the shot looks at something within FOCUSNEAR metres, none past FOCUSFAR
+       (a wide shot, a corridor looked down, the street, all sharp), a gentler lens (2^FOCUSLENS, 3.5 pixels at the most),
+       and a deeper sharp band (FOCUSBAND: a face, its shoulders and what stands just round it)) */
+    const HOLDPUSH = 0.04, FOCUSLENS = 1.8, FOCUSNEAR = 1.5, FOCUSFAR = 3.0, FOCUSBAND = [0.15, 0.1];
     const LIFE = { open: 0.45, knock: 0.85, knockB: 0.85, mirror: 1.0, mirrorB: 1.0, glimpse1: 0.7, glimpse2: 0.7, glimpse3: 0.7,
                    endA: 0.8, endB: 0.8, endC: 0.9, endD: 0.9 };
     const _flE = new THREE.Vector3(), _flA = new THREE.Vector3();
@@ -9463,9 +9503,10 @@
              distance (the room behind her a little soft at a step, more at ten; what is nearer than the focus soft too; a far
              focus softens the far room less, as a real lens does); the sharp band a face and its shoulders deep; the pull eases
              the blur's size in pixels, never in its log) */
-          const d = _flE.distanceTo(_flA), px = pull * Math.pow(2, f && f.blur != null ? f.blur : FOCUSLENS);
+          const d = _flE.distanceTo(_flA), near = 1 - smo(c01((d - FOCUSNEAR) / Math.max(0.01, FOCUSFAR - FOCUSNEAR)));
+          const px = pull * near * Math.pow(2, f && f.blur != null ? f.blur : FOCUSLENS);
           if (px < 0.75) kit.focus(null, { secs: 0 });
-          else kit.focus({ at, range: f && f.range != null ? f.range : 0.1 + 0.05 * d, blur: Math.log2(px) }, { secs: 0 });
+          else kit.focus({ at, range: f && f.range != null ? f.range : FOCUSBAND[0] + FOCUSBAND[1] * d, blur: Math.log2(px) }, { secs: 0 });
         }
       }
     }

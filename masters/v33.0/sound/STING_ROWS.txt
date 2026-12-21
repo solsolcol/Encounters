@@ -63,6 +63,7 @@
   u55rap1: ['u55rap1', 1],          // echo, 0.56 s, cue ~0.8: ANSWER IT: a knock of the call, a single hit of the wall's banging (one a beat; three in turn)
   u55rap2: ['u55rap2', 1],          // echo, 0.56 s, cue ~0.8: ANSWER IT: a knock of the call, its second voice
   u55rap3: ['u55rap3', 1],          // echo, 0.62 s, cue ~0.8: ANSWER IT: a knock of the call, its third voice (the first taken down)
+  u55rattle: ['u55rattle', 1],      // fx, 2.21 s, cue ~0.8: his mirror shaking on its hooks at each blow while he looks for the banging (R48, R50); its hit at 0.1 s
   u55scream: ['u55scream', 1],      // fx, 2.37 s, cue ~0.8: her scream heard through the wall; its hit at 0.91 s
   u55shard: ['u55shard', 1],        // fx, 1.89 s, cue ~0.8: a corner of glass falls; its hit at 0.06 s
   u55siren: ['u55siren', 1],        // fx, 6.11 s, cue ~0.8: a far siren (the chapter clock); its hit at 0.11 s

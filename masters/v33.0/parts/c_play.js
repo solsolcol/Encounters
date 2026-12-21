@@ -126,7 +126,10 @@
         if (!play.found.has('b')) { o = W.objBag; wp = SPOT.rack; }
         else if (!play.found.has('c')) { o = W.objCurtains; wp = SPOT.curtains; }
         else if (!play.found.has('l')) { o = W.objLight; wp = SPOT.switch; }
-        else if (room.banging && !play.found.has('f')) { o = W.objFind; wp = null; }
+        /* (R48, 21 Dec 2026: "i cant even hear any banging, and i dont know where to go, the objective cant be cleared?":
+           on a phone's speaker the blow's low thud is barely there, and the order had no mark. The mark comes with the first
+           blow, on the side of the mirror it is loudest at: v14.8, the next place is always marked once it is the goal) */
+        else if (room.banging && !play.found.has('f')) { o = W.objFind; wp = room.blows > 0 ? SPOT.bang : null; }
         else if (play.found.has('k')) { o = W.objDoor; wp = SPOT.door914; }
       } else if (phase === 'hers' && hers.looking) { o = W.objLook; wp = null; }
       kit.objective(o, opts);
@@ -220,14 +223,14 @@
        Three small things that settle a man into a hotel room for the night, each a press; the room down to its lamps; the
        quiet, and then the first blow inside the wall. The banging comes again as he walks, panned truly, loudest at the
        mirror's left side; within a metre of it it stops. Three knocks at his door, small and human */
-    const room = { banging: false, next: 0, blows: 0, knockAt: 0 };
+    const room = { banging: false, next: 0, blows: 0, knockAt: 0, blowAt: 0, shakeAt: 0 };
     const BANG = { first: 2.2, gap: [2.6, 4.2], near: 1.1 };
     function roomBegin(found) {
       lookAt0(found.includes('l') ? 'LAMPS' : 'ROOM');
       WORLD.curtainsAt('r914', found.includes('c') ? 1 : 0);
       if (found.includes('l')) WORLD.light('r914Light', 0);
       room.banging = found.includes('l') && !found.includes('f');
-      room.blows = 0; room.next = dayClock.t + BANG.first;
+      room.blows = 0; room.next = dayClock.t + BANG.first; room.blowAt = 0; room.shakeAt = 0;
       if (found.includes('f') && !found.includes('k')) { knockSoon(0.6); return; }
       nightCard(() => objectiveFor());
     }
@@ -280,7 +283,15 @@
       }
       if (dayClock.t >= room.next) {
         room.blows++;
-        bang55(0.9, panTo(SPOT.bang.x, SPOT.bang.z));
+        /* (R48, R50: "When it is banging, the mirror should shake, with a mirror shaking sound") the blow a little louder; at
+           its own hit (each take's, sound/picks.json) his mirror shakes on its hooks, struck on its left as he faces it, with
+           its glass and frame rattling (u55rattle: in the band a phone plays, where the thud is not), and the room's music
+           and air dip under it for a moment (bangDuck) */
+        const pan = panTo(SPOT.bang.x, SPOT.bang.z), hit = BANG_HIT[bangAt.i % 3];
+        bang55(1.0, pan);
+        room.blowAt = dayClock.t; room.shakeAt = dayClock.t + hit;
+        after(Math.max(0, hit - 0.1), () => { if (phase === 'room') sfx55('u55rattle', 0.8, pan); });   // (its own hit 0.1 s in)
+        if (room.blows === 1) objectiveFor();
         room.next = dayClock.t + BANG.gap[0] + (BANG.gap[1] - BANG.gap[0]) * ((room.blows * 0.37) % 1);
       }
     }
@@ -469,6 +480,24 @@
     function panTo(x, z) { const dx = x - myX(), dz = z - myZ(), a = Math.atan2(dx, -dz) + yaw.rotation.y; return THREE.MathUtils.clamp(Math.sin(a) * 0.75, -0.75, 0.75); }
     /* THE BANGING'S THREE VOICES (the plan's 14: "never the same twice running"): taken in turn, each a little off in pitch */
     const BANG55 = ['u55bang', 'u55bang2', 'u55bang3'], bangAt = { i: 0 };
+    /* (R48) each take's hit, in seconds from its start as encoded (sound/picks.json `hit`) */
+    const BANG_HIT = [0.67, 0.07, 0.76];
+    /* (R50) THE MIRROR SHAKING at a blow: hard at the hit, dying in 0.9 s; given back still once it has */
+    function shakeTick() {
+      if (!room.shakeAt) return;
+      const s = dayClock.t - room.shakeAt;
+      if (s < 0) return;
+      if (s >= 0.9 || phase !== 'room') { room.shakeAt = 0; WORLD.mirrorAt('r914', 0); return; }
+      const k = 1 - s / 0.9; WORLD.mirrorAt('r914', k * k, dayClock.t, -1);
+    }
+    /* (R48) how far the room's music and air are dipped under a blow: down over 0.3 s from its start, held to just past
+       its hit, back over 1.2 s */
+    function bangDuck() {
+      if (!room.blowAt || phase !== 'room') return 0;
+      const s = dayClock.t - room.blowAt, h = room.shakeAt ? room.shakeAt - room.blowAt : 0.7;
+      const dn = Math.min(1, Math.max(0, s / 0.3)), up = Math.min(1, Math.max(0, (s - h - 0.45) / 1.2));
+      return dn * (1 - up);
+    }
     function bang55(vol, pan = 0) { const i = bangAt.i++ % 3; sfx55(BANG55[i], vol, pan, [1, 0.96, 1.04][(bangAt.i * 2) % 3]); }
     /* THE BEDS, MIXED BY PLACE AND BEAT (the plan's 14; THERE IS ALWAYS MUSIC, R56 of e5c3, and it is heard, R58). Each bed's
        want in play by the phase and where he stands; under a film by the film's own wants (bedsFilm: set every frame from
@@ -505,9 +534,11 @@
       } else if (st === 'result' || st === 'complete' || st === 'lost') {
         if (epCardUp()) want.close = 1; else want.card = 1;
       } else hold = true;
+      const dk = st === 'play' ? bangDuck() : 0;          // (R48) the music and the air dipped under a blow, 6 dB at most
       for (const n of BED_NAMES) {
         if (!hold) BEDS.mix[n] += (want[n] - BEDS.mix[n]) * (1 - Math.exp(-wdt / (BED_EASE[n] * fast)));
-        if (B0[BEDS.at[n]]) B0[BEDS.at[n]][1] = SND55.has(BED_SND[n]) ? BEDS.mix[n] : 0;
+        const dip = dk && (n === 'room' || n === 'ac' || n === 'city') ? 1 - 0.5 * dk : 1;
+        if (B0[BEDS.at[n]]) B0[BEDS.at[n]][1] = SND55.has(BED_SND[n]) ? BEDS.mix[n] * dip : 0;
       }
       /* (R33's E2) a film may raise a bed's pitch (its `_rate`: the exchange's pad and its rise, a semitone up every two rounds);
          every other moment plays each at its own (the bed's fourth value, main.js loopRate) */
@@ -598,7 +629,7 @@
 
     /* ================================================================ THE PLAY'S FRAME (d_play.js calls it every frame of
        play, after the line queue; the effects' every frame whatever the state) */
-    function storyTick(wdt) { strainTick(wdt); bangTick(); ambTick(); }
+    function storyTick(wdt) { strainTick(wdt); bangTick(); shakeTick(); ambTick(); }
     function fxTick(wdt, st) { flTick(wdt, st); curtTick(wdt, st); glimTick(wdt, st); decTick(wdt, st); bedsTick(wdt, st);
       WORLD.bagOn(play.found.has('b') || (phase != null && phase !== 'room')); }   // (build 7: his backpack on the rack once he has put it down)
 

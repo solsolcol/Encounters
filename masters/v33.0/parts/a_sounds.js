@@ -19,6 +19,8 @@
     'u55wallsnarl',
     /* (R33, 21 Dec 2026: the AAA pass's sound and story: the finale's theme, the exchange's rising layer, the hotel at one in the
        morning (two guests passing his door, the lift far off), her breath, her steps and a swallowed sob, his held breath) */
-    'u55theme', 'u55mrise', 'u55passby', 'u55dingfar', 'u55herbreath', 'u55herwalk', 'u55sob', 'u55zbreath'
+    'u55theme', 'u55mrise', 'u55passby', 'u55dingfar', 'u55herbreath', 'u55herwalk', 'u55sob', 'u55zbreath',
+    /* (R48, R50, 21 Dec 2026) his mirror's glass and frame rattling on its hooks at each blow */
+    'u55rattle'
   ];
   const SND55 = new Set(U55_SOUNDS);

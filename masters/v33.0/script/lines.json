@@ -86,17 +86,17 @@
    "key": "ch55t1",
    "who": "ch",
    "at": "text",
-   "where": "his room, after he puts his bag down (R33's F2): her first message through the wall, read in her voice as it comes (the plan's 20.2 F2 draft, its words as drafted)",
-   "text": "My window faces the train. Yours?",
-   "secs": 2.79
+   "where": "his room, after he puts his bag down (R33's F2): her first message through the wall, read in her voice as it comes (R39, 21 Dec 2026: \"They need to sound more formal, less close\"; it was \"My window faces the train. Yours?\")",
+   "text": "Checked in safely. See you at breakfast tomorrow.",
+   "secs": 3.21
   },
   {
    "key": "zv55t1",
    "who": "zv",
    "at": "text",
-   "where": "his room (R33's F2): his reply, typed (mine: two words, as he texts her in A)",
-   "text": "Mine too.",
-   "secs": 2.05
+   "where": "his room (R33's F2): his reply, typed (R39: formal; it was \"Mine too.\"; its seven is the breakfast her \"Still seven?\" in A asks after)",
+   "text": "Noted. Breakfast at seven.",
+   "secs": 1.85
   },
   {
    "key": "zv55r1",

@@ -475,5 +475,14 @@
   "family": "fx",
   "where": "Cheryl's footsteps on the carpet as she hurries (R33's E3)",
   "prompt": "Soft hurried footsteps of a woman in hotel slippers on a carpeted floor, six steps, close, no voice"
+ },
+ {
+  "name": "u55rattle",
+  "secs": 2.2,
+  "loop": false,
+  "takes": 4,
+  "family": "fx",
+  "where": "his mirror shaking on its hooks at each blow while he looks for the banging (R48, R50: heard on a phone's speaker, where the blow's low thud is not)",
+  "prompt": "A large framed glass wall mirror shaking hard on its hooks right after a heavy blow from behind the wall: the glass and its wooden frame rattling and chattering against the wall for a second, a sharp clatter that trembles and dies away, close and dry in a quiet hotel room, no voice"
  }
 ]

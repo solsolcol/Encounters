@@ -691,5 +691,12 @@
   "kind": "echo",
   "where": "ANSWER IT: his whispered answer: Ra",
   "made": "masters/v33.0/sound/echo/make.py (every take, its transcript and why it was kept or refused there)"
+ },
+ "u55rattle": {
+  "kind": "fx",
+  "take": "u55rattle_d",
+  "where": "his mirror shaking on its hooks at each blow while he looks for the banging (R48, R50)",
+  "hit": 0.1,
+  "why": "d: 89 % where a phone plays, loudest 50 ms -22.5 dBFS (others, phone/loudest: a 0.65/-32.2, b 0.74/-35.3, c 0.86/-23.8); no word heard"
  }
 }

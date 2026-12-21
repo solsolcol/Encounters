@@ -68,19 +68,23 @@
   "who": "ch",
   "voice": "2OnsxUxIkaYycmpSRm1E",
   "model": "eleven_v4",
-  "prompt": "[cheerful] My window faces the train. Yours?",
-  "say": "My window faces the train. Yours?",
+  "prompt": "[calm] Checked in safely. See you at breakfast tomorrow.",
+  "say": "Checked in safely. See you at breakfast tomorrow.",
   "settings": {
    "stability": 0.8,
    "similarity": 0.9
-  }
+  },
+  "prompt0": "[cheerful] My window faces the train. Yours?",
+  "say0": "My window faces the train. Yours?"
  },
  "zv55t1": {
   "who": "zv",
   "voice": "bP8FJDHmWVEgXJDitdQd",
   "model": "eleven_v3",
-  "prompt": "[warm] Mine too.",
-  "say": "Mine too."
+  "prompt": "[calm] Noted. Breakfast at seven.",
+  "say": "Noted. Breakfast at seven.",
+  "prompt0": "[warm] Mine too.",
+  "say0": "Mine too."
  },
  "zv55r1": {
   "who": "zv",

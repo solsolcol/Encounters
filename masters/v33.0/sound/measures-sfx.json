@@ -1727,5 +1727,61 @@
   "swing": 12.7,
   "holes": [],
   "words": ""
+ },
+ "u55rattle_a": {
+  "len": 2.2,
+  "asked": 2.2,
+  "peak": -21.2,
+  "level": -39.6,
+  "loud": -32.2,
+  "silent": 0.07,
+  "first": 0.1,
+  "last": 2.1,
+  "phone": 0.65,
+  "voice": 0.53,
+  "sub120": 0.24,
+  "words": ""
+ },
+ "u55rattle_b": {
+  "len": 2.2,
+  "asked": 2.2,
+  "peak": -21.2,
+  "level": -41.7,
+  "loud": -35.3,
+  "silent": 0.09,
+  "first": 0.1,
+  "last": 2.15,
+  "phone": 0.74,
+  "voice": 0.56,
+  "sub120": 0.18,
+  "words": ""
+ },
+ "u55rattle_c": {
+  "len": 2.2,
+  "asked": 2.2,
+  "peak": -13.2,
+  "level": -32.6,
+  "loud": -23.8,
+  "silent": 0.07,
+  "first": 0.1,
+  "last": 1.9,
+  "phone": 0.86,
+  "voice": 0.68,
+  "sub120": 0.09,
+  "words": ""
+ },
+ "u55rattle_d": {
+  "len": 2.2,
+  "asked": 2.2,
+  "peak": -10.3,
+  "level": -32.5,
+  "loud": -22.5,
+  "silent": 0.05,
+  "first": 0.1,
+  "last": 2.05,
+  "phone": 0.89,
+  "voice": 0.71,
+  "sub120": 0.07,
+  "words": ""
  }
 }

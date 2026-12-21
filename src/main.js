@@ -3023,6 +3023,50 @@ function focusDepthPass() {
   }
   focus.drawn++;
 }
+/* v33.0 (R40): THE SOFT FOCUS'S PROGRAMS, MADE UNDER THE COVER. The pass above draws the world once more with one
+   material laid over all of it, and three makes a program of that material for every kind of thing it lands on (with bones,
+   drawn many times over, plain) and for every set of light counts. Drawn here exactly as the pass draws (the same things
+   left out: a sprite, points, a line, a thing that draws itself, anything see-through), with everything else that is hidden
+   shown and every light kept as it stands, into a target of its own: the shot that first asks for the focus has nothing
+   left to make. Only for a chapter with a film look (the focus rides it); every other chapter never comes here. */
+function focusWarm() {
+  if (!gradeDeclOf(CH)) return;
+  if (!focus.mat) focus.mat = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
+  const left = o => { const ms = Array.isArray(o.material) ? o.material : [o.material];
+    return o.isSprite || o.isPoints || o.isLine || Object.prototype.hasOwnProperty.call(o, 'onBeforeRender') ||
+      ms.some(m => m && (m.transparent || m.depthWrite === false || m.blending !== THREE.NormalBlending)); };
+  const flips = [], culled = [], lods = [];
+  const walk = (o, hiddenAbove) => {
+    const hidden = hiddenAbove || !o.visible;
+    if (o.isLight) { if (hidden && o.visible) { flips.push(o); o.visible = false; } }
+    else if (o.isMesh || o.isSprite || o.isPoints || o.isLine) {
+      const want = !left(o);
+      if (o.visible !== want) { flips.push(o); o.visible = want; }
+      if (want && o.frustumCulled) { culled.push(o); o.frustumCulled = false; }
+    } else if (!o.visible) { flips.push(o); o.visible = true; }
+    if (o.isLOD) { lods.push([o, o.autoUpdate]); o.autoUpdate = false; }
+    for (const c of o.children) walk(c, hidden);
+  };
+  const tgt = new THREE.WebGLRenderTarget(2, 2), prevT = renderer.getRenderTarget(), sc = renderer.getScissorTest();
+  const sBR = scene.onBeforeRender, sOv = scene.overrideMaterial, sBg = scene.background;
+  const cc = renderer.getClearColor(new THREE.Color()), ca = renderer.getClearAlpha();
+  sphereCullAll(true);
+  try {
+    walk(scene, false);
+    scene.onBeforeRender = () => {}; scene.overrideMaterial = focus.mat; scene.background = null;
+    renderer.setScissorTest(false); renderer.setRenderTarget(tgt);
+    renderer.render(scene, camera);
+    focus.warmed = (focus.warmed || 0) + 1;
+  } catch { /* a warm that fails costs a hitch later, never the chapter */ }
+  finally {
+    renderer.setRenderTarget(prevT); renderer.setScissorTest(sc); renderer.setClearColor(cc, ca);
+    scene.onBeforeRender = sBR; scene.overrideMaterial = sOv; scene.background = sBg;
+    for (const o of flips) o.visible = !o.visible;
+    for (const o of culled) o.frustumCulled = true;
+    for (const [o, a] of lods) o.autoUpdate = a;
+    tgt.dispose();
+  }
+}
 /* after both passes, the press and the smear: the frame copied with its mip chain, then drawn back graded */
 function gradePass(band) {
   if (!gradeLive() || !grade.mesh || !grade.cur) return;
@@ -22304,6 +22348,7 @@ const STING_SAMPLE = {
   u55rap1: ['u55rap1', 1],          // echo, 0.56 s, cue ~0.8: ANSWER IT: a knock of the call, a single hit of the wall's banging (one a beat; three in turn)
   u55rap2: ['u55rap2', 1],          // echo, 0.56 s, cue ~0.8: ANSWER IT: a knock of the call, its second voice
   u55rap3: ['u55rap3', 1],          // echo, 0.62 s, cue ~0.8: ANSWER IT: a knock of the call, its third voice (the first taken down)
+  u55rattle: ['u55rattle', 1],      // fx, 2.21 s, cue ~0.8: his mirror shaking on its hooks at each blow while he looks for the banging (R48, R50); its hit at 0.1 s
   u55scream: ['u55scream', 1],      // fx, 2.37 s, cue ~0.8: her scream heard through the wall; its hit at 0.91 s
   u55shard: ['u55shard', 1],        // fx, 1.89 s, cue ~0.8: a corner of glass falls; its hit at 0.06 s
   u55siren: ['u55siren', 1],        // fx, 6.11 s, cue ~0.8: a far siren (the chapter clock); its hit at 0.11 s
@@ -23506,6 +23551,7 @@ function warmLightStates() {
          program's pipeline at its first draw rather than at link (ANGLE on
          Metal does), so a compile alone can leave part of the stall in play */
       warmGeometry(renderer, scene, camera, true, true);   // with shadows: a light turned on may have no map yet
+      focusWarm();                            // v33.0 (R40): the soft focus's programs in this light state too
     } finally {
       for (let i = undo.length - 1; i >= 0; i--) { const [o, k, v] = undo[i]; o[k] = v; }
       for (const L of added) { scene.remove(L); L.dispose?.(); }
@@ -23578,6 +23624,16 @@ async function warmWorld(items) {
       try { warmGeometry(renderer, scene, vc, true); } finally { scene.background = bg; renderer.setRenderTarget(prev); }
     }
   } catch {}
+  /* v33.0 (R40 of episode 5 chapter 5, 21 Dec 2026: "There is an extremely long pause and stutter at the opening intro
+     cutscene probably due to the depth of field effect"). THE FILMS' SOFT FOCUS (the ninety-fifth seam) draws the world a
+     second time into its own depth target with one material laid over everything (focusDepthPass), and three makes a
+     program of that material for each kind of thing it is laid on (a body with bones, a thing drawn many times over, a plain
+     one): none had been made before the first shot that asked for the focus, so that shot made them all on screen. They are
+     made here, under the cover (focusWarm, beside the pass it warms), and again in every light state warmLightStates
+     visits: the light counts are part of every program's name, the unlit one's too. A chapter with no film look
+     (`render.grade`, which the focus rides) never comes here: every chapter but episode 5 chapter 5 is unchanged by
+     construction */
+  try { focusWarm(); } catch {}
   try { warmLightStates(); } catch {}           // v15: the light counts play will reach, compiled now
   /* v14.16: the geometry of what is hidden, too — v15: into ONE pixel. The
      warm draw exists to upload buffers and build pipelines, which a draw does

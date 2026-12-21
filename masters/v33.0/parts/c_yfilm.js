@@ -358,7 +358,14 @@
        stronger where the film is frightening (LIFE, by film); and the lens is focused on what the shot looks at, the room
        behind softened by how near that is (the engine's ninety-fifth seam, kit.focus; a key's `focus: false` keeps a shot
        sharp throughout), never on a wide shot. Taken back by the next frame's shot, which writes the lens whole */
-    const HOLDPUSH = 0.04, FOCUSLENS = 3.0;
+    /* (R40, 21 Dec 2026: "some scenes have way overdone blur and depth of field, like the hotel room corridor, and the lift
+       inside the lift, etc, it should be tastefully done, not blanket blurring like this". The lens was the same on every
+       shot, a point a whole 1/metre off the focus softened to 8 pixels at an 800-pixel-tall screen: in a corridor or a lift,
+       where every wall is a step or two from the lens, everything but the one point looked at went soft. Now the focus is a
+       close shot's: its whole strength only where the shot looks at something within FOCUSNEAR metres, none past FOCUSFAR
+       (a wide shot, a corridor looked down, the street, all sharp), a gentler lens (2^FOCUSLENS, 3.5 pixels at the most),
+       and a deeper sharp band (FOCUSBAND: a face, its shoulders and what stands just round it)) */
+    const HOLDPUSH = 0.04, FOCUSLENS = 1.8, FOCUSNEAR = 1.5, FOCUSFAR = 3.0, FOCUSBAND = [0.15, 0.1];
     const LIFE = { open: 0.45, knock: 0.85, knockB: 0.85, mirror: 1.0, mirrorB: 1.0, glimpse1: 0.7, glimpse2: 0.7, glimpse3: 0.7,
                    endA: 0.8, endB: 0.8, endC: 0.9, endD: 0.9 };
     const _flE = new THREE.Vector3(), _flA = new THREE.Vector3();
@@ -399,9 +406,10 @@
              distance (the room behind her a little soft at a step, more at ten; what is nearer than the focus soft too; a far
              focus softens the far room less, as a real lens does); the sharp band a face and its shoulders deep; the pull eases
              the blur's size in pixels, never in its log) */
-          const d = _flE.distanceTo(_flA), px = pull * Math.pow(2, f && f.blur != null ? f.blur : FOCUSLENS);
+          const d = _flE.distanceTo(_flA), near = 1 - smo(c01((d - FOCUSNEAR) / Math.max(0.01, FOCUSFAR - FOCUSNEAR)));
+          const px = pull * near * Math.pow(2, f && f.blur != null ? f.blur : FOCUSLENS);
           if (px < 0.75) kit.focus(null, { secs: 0 });
-          else kit.focus({ at, range: f && f.range != null ? f.range : 0.1 + 0.05 * d, blur: Math.log2(px) }, { secs: 0 });
+          else kit.focus({ at, range: f && f.range != null ? f.range : FOCUSBAND[0] + FOCUSBAND[1] * d, blur: Math.log2(px) }, { secs: 0 });
         }
       }
     }

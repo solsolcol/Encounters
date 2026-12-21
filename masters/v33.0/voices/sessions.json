@@ -461,9 +461,9 @@
    "ELdFzHvWR33rqczmBl12"
   ],
   "zv55t1": [
-   "9oTgthr1U3aHkNSn5Gre",
-   "j1uk3jFCAEZJuEvQXIXv",
-   "CVP2PpZwE6dVDzIKk2Ut"
+   "kwD4oBfaJaN86EuJYgET",
+   "ClirUWrseMktEbJIeUhy",
+   "6msGJX5WBmQ1q6MxDFmI"
   ],
   "zv55e1": [
    "cdqr3QIoDQQv12CJv9NM",
@@ -479,9 +479,9 @@
    "sdrzyNzQUeP4Fr7U9IlD"
   ],
   "ch55t1": [
-   "cOIzMfoYZ5kPIxL2THWh",
-   "7eIXUhIMkuiQRaTDsr7W",
-   "cbPO3b65TJUIe9B0oZ8j"
+   "vQCax6WV5iMvk9WvyshV",
+   "kqM7czE2mgsy9IFj3uRG",
+   "sRYRD4b5zWJVJsM6U19F"
   ],
   "ch55a6.v1": [
    "ViCt3AoGg70hWEOnf4Ww",
@@ -494,6 +494,16 @@
   "ch55c4.v1": [
    "wCkqgA6Hwpk119P3npFG",
    "7boPbYa65IIVv4cPftTu"
+  ],
+  "ch55t1.v1": [
+   "cOIzMfoYZ5kPIxL2THWh",
+   "7eIXUhIMkuiQRaTDsr7W",
+   "cbPO3b65TJUIe9B0oZ8j"
+  ],
+  "zv55t1.v1": [
+   "9oTgthr1U3aHkNSn5Gre",
+   "j1uk3jFCAEZJuEvQXIXv",
+   "CVP2PpZwE6dVDzIKk2Ut"
   ]
  },
  "same": {
@@ -513,6 +523,7 @@
   "ch55c2": "(R27 of the finale, 20 Dec 2026: \"She should not call zavier as zav, it should be zavier\") said again with \"Zavier\": three takes on her own node, voice and settings; the \"Zav\" takes kept as ch55c2.zav (raw/ch55c2_zav_*.mp3)",
   "ch55a6": "(R37 of the finale, 21 Dec 2026: \"Make sure it is kept strictly platonic with no room for other interpretation\") \"You awake?\" (a late-night text read as more than friends) said again as \"Is your new room okay?\": three takes on her own node; the old takes kept as ch55a6.v1",
   "ch55a7": "(R37) \"Me too. Still seven?\" said again as \"Same. Still seven?\" (after her new question): three takes; the old kept as ch55a7.v1",
-  "ch55c4": "(R37) \"Can I sit in your room for a while?\" (her night in his room) said again as \"Can we stay down here? Just until it's light.\" (the lobby, with the clerk at his desk): three takes; the old kept as ch55c4.v1"
+  "ch55c4": "(R37) \"Can I sit in your room for a while?\" (her night in his room) said again as \"Can we stay down here? Just until it's light.\" (the lobby, with the clerk at his desk): three takes; the old kept as ch55c4.v1",
+  "R39": "21 Dec 2026: ch55t1 and zv55t1 said again with new words (his R39: \"Change the window text too. They need to sound more formal, less close\"); the first takes kept as <key>.v1"
  }
 }
