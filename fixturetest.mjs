@@ -3371,7 +3371,11 @@ K.rhythmAbsent = await p.evaluate(() => { const el = document.getElementById('ev
     const a = await p.evaluate(() => window.__enc.cine.t());
     await new Promise(r => setTimeout(r, 1500));
     const b = await p.evaluate(() => window.__enc.cine.t());
-    await p.evaluate(() => { const B = document.getElementById('evBtn'); if (B) B.click(); });
+    /* (START by a REAL press on the button, as a player presses it: the engine takes START on pointerdown, and a synthetic
+       click() dispatches none, so this check's first cut never pressed it at all and read the film held under the briefing
+       for a minute as a fault: build 145's run, 21 Dec 2026; a real mouse click and a real touch both resume it, dbgslow) */
+    const sb = await p.evaluate(() => { const B = document.getElementById('evBtn'), r = B && B.getBoundingClientRect(); return r ? [r.x + r.width / 2, r.y + r.height / 2] : null; });
+    if (sb) await p.mouse.click(sb[0], sb[1]);
     const ts = await p.evaluate(() => new Promise(res => { const seen = [], t0 = performance.now(); const f = () => { const E = window.__enc;
       if (E.kitDebug().event && E.getState() === 'cine') seen.push(E.cine.t());
       if (window.__chooseR !== null || performance.now() - t0 > 60000) { res(seen); return; } requestAnimationFrame(f); }; requestAnimationFrame(f); }));
