@@ -402,7 +402,13 @@
                          black: false, late: false, flinch: false, flinch1At: null, flinch2At: null, lastT: 0, pulled: false,
                          voice: 0, echo: false, cue: false, bangAt: -9, tapAt: -9, ep: 0, epT: 0, ans: 0, ewLast: 0 });
     const EX = EX0();
-    function exReset() { Object.assign(EX, EX0()); }
+    function exReset() { Object.assign(EX, EX0()); if (EXGR.on && WORLD.gradeOver) { EXGR.on = false; WORLD.gradeOver(null, 0); } }
+    /* (R32 and R33, 21 Dec 2026: the AAA pass's A1, each moment its own colour) THE EXCHANGE'S OWN LOOK: the room goes cold as
+       the glass takes him (its shadows blue, its colour drained a little, the edges closing), whitens as the connection comes
+       (the glow up, the highlights softer: "I could see, I could hear ... but I couldn't control my body"), and is given back
+       in the quiet. A function of the film's clock laid over the room's own look each frame (WORLD.gradeOver; endPic's exGrade),
+       taken off whenever the exchange's state is put back */
+    const EXGR = { on: false, cold: { contrast: 0.38, sat: 0.82, glow: 0.6, vignette: 0.52, shadow: [0.8, 0.93, 1.18], high: [0.94, 1.0, 1.1] } };
     /* THE NIGHT'S RECORD of the exchange (the card at the end reads it: the plan's 9.6; CP6.3): clean answers of seven, held
        past the window, early, flinches, the mirror caught (true, false or null where there was no catch), A's door, a
        black-out, the instinct pressed. Kept past the film's end; put back by the chapter's reset (storyReset) */
@@ -540,12 +546,21 @@
       /* (his lock's reader on his door's corridor face, as the world drew it; a point a little below its glass, where the
          card is held) */
       const RD = WORLD.doorReader(9, 914), LOCKAT = RD ? [RD.x, RD.y - 0.04, RD.z] : [FL9.x + COR.x1, 1.1, dz + 0.35];
+      /* (R32 and R33, 21 Dec 2026: the AAA pass's B1) THE CITY FIRST. The film opened in the cab's back seat. Now, as he begins
+         ("On one of my trips to Thailand,"), a crane down over the wet street ahead of the taxi: the lamps' light lying in the
+         road, the traffic both ways, the taxi passing under the lens and on toward the hotel's red sign; then the cut into its
+         back seat as he says "I travelled with a friend", the windscreen and the garland, and his look to her (R15: a
+         quarter turn over 1.4 s), and the slow push on her face to the porch. The film no longer: the crane is the cab's first
+         three seconds */
+      const T_IN = T.zv55o1 + 1.85;
+      const CR0 = [LOB.x - 66, 12.5, PL.ST.road[0] + 0.6], CR1 = [LOB.x - 63.5, 6.9, PL.ST.road[0] + 0.8];
+      const CA0 = [LOB.x - 30, 2.6, PL.ST.road[0] + 4.0], CA1 = [LOB.x - 18, 4.2, PL.ST.road[0] + 3.0];
       const keys = [
-        keyAt(0, 'cab', EYEC, AHEAD, { fp: 62, fd: 54 }),
-        /* (R15) his look from the windscreen to her as he says "I travelled with a friend": a quarter turn over 1.4 s (its
-           fastest about 100 degrees a second, under the films' whip line), then a slow push on her face to the porch */
-        keyAt(T.zv55o1 + 1.7, 'cab', EYEC, AHEAD, { fp: 62, fd: 54 }),
-        keyAt(T.zv55o1 + 3.1, 'cab', EYEC, AT_HER, { fp: 58, fd: 48 }),
+        keyAt(0, 'crane', CR0, CA0, { fp: 64, fd: 52, focus: false }),
+        keyAt(T_IN - 0.01, 'crane', CR1, CA1, { fp: 62, fd: 50, focus: false }),
+        keyAt(T_IN, 'cab', EYEC, AHEAD, { cut: true, fp: 62, fd: 54 }),
+        keyAt(T_IN + 0.55, 'cab', EYEC, AHEAD, { fp: 62, fd: 54 }),
+        keyAt(T_IN + 1.95, 'cab', EYEC, AT_HER, { fp: 58, fd: 48 }),
         keyAt(T.porch - 0.01, 'cab', EYEC, AT_HER, { fp: 55, fd: 45 }),
         keyAt(T.porch, 'porch', PE, AT_TAXI, { cut: true, fp: 66, fd: 58 }),
         keyAt(T.porch + 3.4, 'porch', [PE[0] - 0.4, PE[1], PE[2] - 0.2], PA, { fp: 64, fd: 56 }),
@@ -574,9 +589,14 @@
            lobby at night, the corridor on nine, his room's air and the city through its window; each eased in and out as its
            place comes and goes, a function of the film's clock */
         { const into = (a, w) => smo(c01((t - a) / w)), outof = (b, w) => 1 - smo(c01((t - b) / w));
-          bedsFilm({ taxi: 0.55 * outof(T.porch - 0.3, 0.6), street: 0.5 * into(T.porch - 0.3, 0.6) * outof(T.desk - 0.3, 0.6),
+          bedsFilm({ taxi: 0.55 * into(T_IN - 0.15, 0.3) * outof(T.porch - 0.3, 0.6), street: 0.5 * outof(T_IN - 0.15, 0.3) + 0.5 * into(T.porch - 0.3, 0.6) * outof(T.desk - 0.3, 0.6),
                      lobby: 0.45 * into(T.desk - 0.3, 0.6) * outof(T.lift + 0.8, 1.4), cor: 0.45 * into(T.hall - 0.4, 0.6) * outof(T.mine + 0.4, 1.0),
                      ac: 0.4 * into(T.mine, 1.0), city: 0.25 * into(T.mine, 1.0) }); }
+        /* (R33, B1) the crane: the taxi seen from outside on its way, its back seat not drawn, nobody in it seen */
+        if (t < T_IN) {
+          WORLD.cabAt(null); WORLD.taxiAt(cabX(t), CAB.z, 0, GY_ROAD, 0); WORLD.skyTrain(-400);
+          phoneLight(cast.cheryl, 0); hideF(cast.cheryl); hideF(cast.driver);
+        } else
         /* the cab and the two in it, until the porch */
         if (t < T.porch) {
           WORLD.cabAt(cabX(t), 0, t); WORLD.taxiAt(null); WORLD.skyTrain(-400);
@@ -592,9 +612,11 @@
           const ah = WORLD.cabWorld([CAB.drv[0], 1.2, -6.0]); seatF(cast.driver, CAB.drv, t, [ah.x, ah.y, ah.z]);
         } else {
           WORLD.cabAt(null); phoneLight(cast.cheryl, 0); hideF(cast.driver);
-          if (t < T.desk) { const q = taxiPos(t); WORLD.taxiAt(q.x, q.z, q.th, q.y); WORLD.skyTrain(LOB.x - 40 + 16 * (t - T.porch)); }
+          if (t < T.desk) { const q = taxiPos(t); WORLD.taxiAt(q.x, q.z, q.th, q.y, smo(c01((t - T.porch - TD + 2.0) / 1.5))); WORLD.skyTrain(LOB.x - 40 + 16 * (t - T.porch)); }
           else { WORLD.taxiAt(null); WORLD.skyTrain(null); }
         }
+        /* (R33, the AAA pass's A4) the street's traffic, both ways, while the film is on the street (b_world.js streetTraffic) */
+        if (WORLD.streetTraffic) WORLD.streetTraffic(t < T.desk ? t : null);
         /* the night clerk behind his desk while they are at it */
         if (t >= T.desk && t < T.lift) clerkAt(t); else hideF(cast.clerk);
         /* Cheryl beside him all the way, until her door shuts */
@@ -611,7 +633,7 @@
         /* (each lock's lamp green as its card is read, her card at her door and his at his (z_tail.js's cues), then idle) */
         WORLD.doorLed(9, 916, t >= T.doors + 0.72 && t < T.doors + 3.2);
         WORLD.doorLed(9, 914, t >= T.mine - 0.38 && t < T.mine + 2.5);
-      }, (t) => walkBob(t, walksO), () => { WORLD.cabAt(null); WORLD.taxiAt(null); WORLD.skyTrain(null); phoneLight(cast.cheryl, 0); hideF(cast.driver); });
+      }, (t) => walkBob(t, walksO), () => { WORLD.cabAt(null); WORLD.taxiAt(null); WORLD.skyTrain(null); if (WORLD.streetTraffic) WORLD.streetTraffic(null); phoneLight(cast.cheryl, 0); hideF(cast.driver); });
     }
 
     /* ================================================================ F1 · THE KNOCK (the plan's 8; its clock KN55): his door
@@ -946,6 +968,16 @@
          (the glass's edges stay in it). All of it gone in the quiet, eased, as his look is his again) */
       const ANS = [1, 2, 3, 4, 6, 7].map(i => T['a' + i]).filter(Number.isFinite);
       const linkHeld = Number.isFinite(T.link) ? T.link + (k === 'C' ? 2.4 : 1.4) : null;
+      function exGrade(t) {
+        if (!WORLD.gradeOver) return;
+        if (!Number.isFinite(T.link) || !Number.isFinite(T.quiet) || t < T.link - 0.2 || t > T.quiet + 2.2) { if (EXGR.on) { EXGR.on = false; WORLD.gradeOver(null, 0); } return; }
+        const B0 = GRADES.LAMPS, C = EXGR.cold, c = smo(c01((t - T.link + 0.2) / 1.6)) * (1 - smo(c01((t - T.quiet) / 2.2)));
+        const wl = linkHeld != null ? Math.exp(-Math.pow((t - linkHeld + 0.4) / 0.8, 2)) : 0, g = {};
+        for (const q of ['black', 'contrast', 'sat', 'glow', 'knee', 'grain', 'vignette', 'split']) g[q] = B0[q] + ((C[q] != null ? C[q] : B0[q]) - B0[q]) * c;
+        for (const q of ['shadow', 'high']) g[q] = [0, 1, 2].map(i => B0[q][i] + ((C[q] || B0[q])[i] - B0[q][i]) * c);
+        g.glow += 1.1 * wl; g.knee = Math.max(0.3, g.knee - 0.3 * wl); g.black = Math.max(0, g.black - 0.02 * wl);
+        EXGR.on = true; WORLD.gradeOver(g, 0);
+      }
       const _xe = new THREE.Vector3(), _xd = new THREE.Vector3();
       function exCam(t) {
         if (!Number.isFinite(T.link) || !Number.isFinite(T.quiet) || t < T.link || t >= T.quiet + 2.0 || EX.black) return;
@@ -1054,6 +1086,7 @@
         walkBob(t, walks);
         if (EX.on && !EX.black) { const w = performance.now() / 1000; yaw.position.y += Math.sin(w * 1.35) * 0.004; pitch.rotation.x += Math.sin(w * 1.35 + 0.6) * 0.0012; }
         exCam(t);
+        exGrade(t);
         /* (M7, ending C's eye flipping 0.6 m six times through its exchange: the knock aside was ADDED to the lens's own turn
            every frame and never taken back, so the lens stood turned for the rest of the film and the shot's pull went where
            it pointed; the turn is laid fresh each frame from nothing, the roll as before onto the track's own) */
