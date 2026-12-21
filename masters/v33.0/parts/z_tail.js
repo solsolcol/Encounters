@@ -91,6 +91,7 @@
   }
   function filmKnock(c, s, api) {
     const { tr, step, rawK, stage } = api, T = knockClock(ledgerOf(api), stage.films.films.knockLead ? stage.films.films.knockLead() : 0.6), F = stage.films.films.knock(T);
+    stage.films.KN = T;                                                 // (its clock, for the probe that photographs it: e5c5knock.mjs)
     step(0, () => F.begin(api, s));
     tr(0, T.end, (k, t) => F.frame(t), rawK);
     for (const n of SAID.knock) capAt(api, T[n], n);
@@ -173,7 +174,8 @@
 
   /* THE GLIMPSES (the plan's 9.1, 9.3): pressed in Spirit Vision, his sight goes white, a few seconds of what may come
      play through it bleached and cold (the chill, asked of the film), and the white clears on his own view */
-  const GL55 = (() => { const T = tl(0, [['@in'], [0.35], ['@vis'], [3.4], ['@out'], [0.45], ['@back'], [0.55], ['@stop']]); T.end = T.stop; return T; })();
+  /* (R54 and R57: 1.25 s of his eyes drawn to the thing before the white, 0.35 s before) */
+  const GL55 = (() => { const T = tl(0, [['@in'], [1.25], ['@vis'], [3.4], ['@out'], [0.45], ['@back'], [0.55], ['@stop']]); T.end = T.stop; return T; })();
   function filmGlimpse(n) {
     return function (c, s, api) {
       const { tr, step, fade, rawK, stage } = api, T = GL55, F = stage.films.films.glimpse(n, T), K = api.kit;
@@ -191,7 +193,7 @@
          drawn frames on a phone (v13.1: what must be seen lasts frames as well as time). In time order: a film applies every
          passed track every frame in the order given, so the latest given is the one standing */
       const V = T.vis, M1 = V + 1.45, M2 = V + 2.5;
-      fade(T.in, V, 0, 1, '#fff');
+      fade(V - 0.5, V, 0, 1, '#fff');
       fade(V, V + 0.07, 1, 0, '#fff');
       fade(V + 0.1, V + 0.13, 0, 0.92);
       fade(V + 0.13, V + 0.21, 0.92, 0);

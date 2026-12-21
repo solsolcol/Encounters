@@ -54,3 +54,25 @@ $M anim p55cheryl phone 312               # Phone_Conversation (B, through the w
 # rooms' armchair made 24 % lower and 20 % shallower, b_world.js); seen only from behind her chair (her eyes are painted open,
 # her hands rest on her stomach with the fingers apart).
 
+#
+# HER FALL (R52, then R58, 21 Dec 2026: "You think these arms like that is acceptable?", of build 138's picture of her lying
+# with her right arm folded up behind her head). Benny's Fall_Down (Meshy's 490, a fall from a LEDGE) laid on her bent both
+# elbows past a real arm's fold as she lands (filejoints: 150 to 159 degrees from 1.32 s). Her old rig's task had gone (Meshy
+# keeps one three days), so she was rigged again from our own copy of her body, without finger bones, as before:
+#   MODEL_FILE=$SRC/body-p55cheryl-40000.glb FINGERS=0 $M rig p55cheryl2 1.62       # rig 01a299be-ac19-7040-a252-7b8070d1acf2
+# and every backward fall and get-up of Meshy's library bought on it (3 credits a take) and measured whole, 46 moments each
+# (node tools/probes/filejoints.mjs <take file> 46):
+#   $M anim p55cheryl2 fall   366,370,187,345            # falling_down: elbows folded past range from 1.36 s; Knock_Down flies up
+#   $M anim p55cheryl2 falls2 189,190,185,183            # dying_backwards: NO FLAG AT ANY MOMENT (the only one); the rest flag
+#   $M anim p55cheryl2 ups    344,346,347,348,349,350,351,352,353   # every get-up flags somewhere (her own Stand_Up1 is clean to 1.80 s)
+# dying_backwards was the only one with no joint flag; built 138 on it, and he ringed (R59, R60) a lump of skin hanging under
+# each upper arm as she lay: a fall that throws the arms out wide stretches and folds the skin of her armpits (her FULL body,
+# the one the game draws within 2.2 m: tools/probes/skinfold.mjs, TAKESFROM=<her file> on assets/p55cherylh.glb, lying 350
+# cm2 of folded or stretched skin on the arms). Five more bought (3 credits each) and every one measured by joints AND skin:
+#   $M anim p55cheryl2 lie 188,265,266,8,182          # the stomach fall falls forward; the lying groan curls; the rest fling the arms
+# Shot_and_Slow_Fall_Backward is the one: she sways back and goes down onto her back, her left hand coming to rest on her chest,
+# her right arm out on the floor; her full body's arms 0 to 10 cm2 through the sway, 90 lying (none a flap: photographed full
+# size, tools/probes/poselab.mjs SWAP and a forced full level). One joint flag: her left shoulder lying, 19 to 23 degrees over
+# its neutral where the edge for an arm that low is 14 to 18 (said to him). It went into her file:
+#   node tools/borrowclips.mjs <her file before the fall: git show f3eaac3e^:assets/p55cheryl.glb> $SRC/take-p55cheryl2-falls2.glb \
+#        assets/p55cheryl.glb "Shot_and_Slow_Fall_Backward" auto     # hips x1 (one unit); 25 channels, no bone absent

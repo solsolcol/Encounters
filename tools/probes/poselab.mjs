@@ -24,6 +24,7 @@
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import { LAUNCH, PAGE, toPlay } from '../../testlib.mjs';
+import { swapAssets } from './swap.mjs';
 if (!process.env.LABDIR) { console.error('LABDIR is not set'); process.exit(2); }
 const DIR = process.env.LABDIR + '/', JOBS = DIR + 'jobs/', OUT = DIR + 'out/';
 const CH = process.env.CH || 'e4c2', PHASE = process.env.PHASE || 'clearing:k,b', WHO = process.env.WHO || 'lersi';
@@ -31,6 +32,7 @@ fs.mkdirSync(JOBS, { recursive: true }); fs.mkdirSync(OUT, { recursive: true });
 const b = await chromium.launch(LAUNCH);
 const ctx = await b.newContext({ viewport: { width: 900, height: 1100 }, deviceScaleFactor: 1 });
 const p = await ctx.newPage(); const errs = [];
+await swapAssets(p);                                        // (v33.0: SWAP=<stem>=<file>, a model tried without a build; unset, nothing)
 p.on('pageerror', e => errs.push('PAGEERROR ' + e.message));
 p.on('console', m => { if (m.type() === 'error' || /failed|threw/i.test(m.text())) errs.push('CONSOLE ' + m.text().slice(0, 240)); });
 const T0 = Date.now(), el = () => ((Date.now() - T0) / 1000).toFixed(0) + 's';
@@ -48,7 +50,8 @@ if (PHASE === '@intro') {
   await frames(6);
   await p.evaluate((ph) => window.__enc.stage.applyPhase(ph), PHASE);
 }
-await p.waitForFunction((who) => { const c = window.__enc.stage.cast; return !c || !c[who] || c[who].ready; }, WHO, { timeout: 240000 });
+/* (v33.0: a chapter that hands its cast only to probes, as episode 5 chapter 5 does, has it at stage.dbg.cast) */
+await p.waitForFunction((who) => { const S = window.__enc.stage, c = S.cast || (S.dbg && S.dbg.cast); return !c || !c[who] || c[who].ready; }, WHO, { timeout: 240000 });
 await frames(6);
 await p.evaluate((who) => {
   const E = window.__enc, R = E.renderer, orig = R.render.bind(R);
@@ -63,7 +66,7 @@ await p.evaluate((who) => {
       cam.lookAt(rv.at[0], rv.at[1], rv.at[2]); cam.updateMatrixWorld(true);
       return orig(sc, cam);
     }
-    const P = E.stage.cast && E.stage.cast[who]; if (!P || !P.ready) return orig(sc, cm);
+    const CS = E.stage.cast || (E.stage.dbg && E.stage.dbg.cast), P = CS && CS[who]; if (!P || !P.ready) return orig(sc, cm);
     P.group.updateWorldMatrix(true, true);
     (P.spine || P.hips).getWorldPosition(c); P.group.getWorldQuaternion(q);
     if (P.head) P.head.getWorldPosition(hd); else hd.copy(c);

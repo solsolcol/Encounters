@@ -513,5 +513,71 @@
     "task": "01a285f0-e292-7751-9f33-ad682b59f5a6"
    }
   }
+ },
+ "p55cheryl2": {
+  "model_file": "masters/v33.0/src/people/body-p55cheryl-40000.glb",
+  "rig": "01a299be-ac19-7040-a252-7b8070d1acf2",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.62,
+   "include_fingers": false,
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 40802008,
+   "walk": 40782184
+  },
+  "takes": {
+   "fall": {
+    "actions": [
+     366,
+     370,
+     187,
+     345
+    ],
+    "credits": 12,
+    "size": 40525804,
+    "task": "01a299bf-b216-70ff-8877-35e4687c5389"
+   },
+   "falls2": {
+    "actions": [
+     189,
+     190,
+     185,
+     183
+    ],
+    "credits": 12,
+    "size": 40478256,
+    "task": "01a299ca-61ce-76f6-9199-02eaf0139b30"
+   },
+   "lie": {
+    "actions": [
+     188,
+     265,
+     266,
+     8,
+     182
+    ],
+    "credits": 15,
+    "size": 40531884,
+    "task": "01a299ec-9b5b-7054-be9a-320f348f669e"
+   },
+   "ups": {
+    "actions": [
+     344,
+     346,
+     347,
+     348,
+     349,
+     350,
+     351,
+     352,
+     353
+    ],
+    "credits": 27,
+    "size": 40947392,
+    "task": "01a299ca-6974-72dd-8b25-ba3174bbb3a4"
+   }
+  }
  }
 }

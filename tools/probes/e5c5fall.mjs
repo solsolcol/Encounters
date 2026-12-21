@@ -71,6 +71,9 @@ if (briefUp) { await shoot('brief');
   await p.waitForFunction(() => { const d = window.__enc.kitDebug().event; return !d || !d.briefing; }, null, { polling: 50, timeout: 60000 }).catch(() => {}); }
 const r0 = Date.now();
 let pressed = false;
+/* (CAUGHT: the press first, 0.45 s into the ring, before any picture: a picture takes seconds here and the ring closes in 1.5) */
+if (CAUGHT) { while ((Date.now() - r0) / 1000 < 0.45) await new Promise(r => setTimeout(r, 20));
+  if (PHONE) await p.touchscreen.tap(195, 600); else await p.mouse.click(640, 640); pressed = true; log('pressed', ((Date.now() - r0) / 1000).toFixed(2)); }
 /* (DIAG=1: the film's clock and the moment's state every tenth of a second for six seconds, no pictures taken, so nothing the
    probe does slows the page) */
 if (process.env.DIAG) { for (let i = 0; i < 60; i++) { log('diag', JSON.stringify(await p.evaluate(() => { const E = window.__enc, c = E.cine;
