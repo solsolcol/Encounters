@@ -288,6 +288,26 @@
         const s = Math.sin(ry), c = Math.cos(ry);
         lookNow(P, [_seV.x + s * L[0] + c * L[1], _seV.y + L[2], _seV.z + c * L[0] - s * L[1]], 1, L[3], 0); }
     }
+    /* (R33, 21 Dec 2026: the AAA pass's F3, "She looks him in the eye on every line she says to him") HER EYES ON HIS: through
+       each line she says to him in a film (`lines`: [name, start, target] with the start on the film's clock and the line's
+       length its SECS), her head eased onto his eyes from 0.35 s before she speaks to 0.6 s after it, and back to her take's
+       own; every shot of this chapter is his eyes (v24.56), so his eyes are the lens. A line to someone else names its own
+       `target` (a function giving a world point: the lobby's clerk). The look is a neck's (lookNow, natLook: the turn shared
+       with the neck, never past a neck's range: 0.8 rad, 46 degrees, to either side). A pure function of the film's clock,
+       laid AFTER the shot is solved (a film's `post`), so the lens it looks at is this frame's, never the frame before a cut.
+       Never in the taxi (R15: her head there is her take's own; she says nothing in it now). `base` a look the picture lays
+       there already (A's corridor, where her take turns her head well away: `baseReach` 1.1), kept where it is the stronger,
+       one reach throughout so nothing jumps as a line comes and goes. Undone by her next pose (armsBack, lookBack) */
+    function herEyes(t, lines, base = 0, baseReach = 0.8) {
+      const P = cast.cheryl; if (!P || !P.ready || P.hidden || !P.group.visible || !P.head) return;
+      let k = 0, at = 'lens';
+      for (const L of lines) { const st = L[1]; if (!Number.isFinite(st)) continue; const len = SECS[L[0]] || 2.5;
+        const w = smo(c01((t - st + 0.35) / 0.45)) * (1 - smo(c01((t - st - len - 0.1) / 0.6)));
+        if (w > k) { k = w; at = L[2] ? L[2]() : 'lens'; } }
+      const reach = base > 1e-3 ? Math.max(0.8, baseReach) : 0.8;
+      if (base >= k && base > 1e-3) lookNow(P, 'lens', base, reach, 0.03);
+      else if (k > 1e-3 && at) lookNow(P, at, k, reach, 0.03);
+    }
     /* (M7) HER PHONE'S LIGHT ON HER FACE (the back seat): a cool light from her lap, laid by her own materials' shader on
        what faces it and by her own paint's colour, so her dark hair stays dark (build 42 added a flat cool emissive to all
        of her and turned her hair blue): painted, never a light (v15.1). Each material's program is built once, the first
@@ -701,7 +721,7 @@
         /* (each lock's lamp green as its card is read, her card at her door and his at his (z_tail.js's cues), then idle) */
         WORLD.doorLed(9, 916, t >= T.doors + 0.72 && t < T.doors + 3.2);
         WORLD.doorLed(9, 914, t >= T.mine - 0.38 && t < T.mine + 2.5);
-      }, (t) => walkBob(t, walksO), () => { WORLD.cabAt(null); WORLD.taxiAt(null); WORLD.skyTrain(null); if (WORLD.streetTraffic) WORLD.streetTraffic(null); phoneLight(cast.cheryl, 0); hideF(cast.driver); });
+      }, (t) => { walkBob(t, walksO); herEyes(t, [['ch55o6', T.ch55o6]]); }, () => { WORLD.cabAt(null); WORLD.taxiAt(null); WORLD.skyTrain(null); if (WORLD.streetTraffic) WORLD.streetTraffic(null); phoneLight(cast.cheryl, 0); hideF(cast.driver); });
     }
 
     /* ================================================================ F1 · THE KNOCK (the plan's 8; its clock KN55): his door
@@ -727,7 +747,7 @@
         WORLD.doorOpen(9, 914, t < T.her ? smo(c01(t / 1.1)) : 1);
         WORLD.doorOpen(9, 916, 1);
         herAt(D.cheryl.x, D.cheryl.z, D.cheryl.ry, t);
-      });
+      }, (t) => herEyes(t, [['ch55k0', T.ch55k0], ['ch55k1', T.ch55k1], ['ch55k2', T.ch55k2]]));
     }
     function picKnockB(T) {
       const dz = FL9.z + doorZ(B914), dz6 = FL9.z + doorZ(B916), D = STATION.door, HS = STATION.hers;
@@ -757,7 +777,7 @@
         /* (she turns to the blow at the turn, toward her door down the corridor, before she walks) */
         if (t < T.follow) herAt(D.cheryl.x, D.cheryl.z, D.cheryl.ry + angTo(D.cheryl.ry, Math.PI) * smo(c01((t - T.turn) / 0.6)), t);
         else walkP(cast.cheryl, HERK, k0, k1, t, HS.cheryl.ry, Math.PI);
-      }, (t) => walkBob(t, walksK));
+      }, (t) => { walkBob(t, walksK); herEyes(t, [['ch55k3', T.ch55k3], ['ch55k4', T.ch55k4]]); });
     }
 
     /* ================================================================ THE GLIMPSES (the plan's 9.1 and 9.3: Until Dawn's totems
@@ -884,7 +904,7 @@
         let k = 0.4;
         if (t >= T.rhythm) k = Math.max(k, 0.55 + 0.35 * Math.max(0, Math.sin((t - T.rhythm) * Math.PI * 1.4)));
         WORLD.mirrorAt('r916', k, t, -1, 0);
-      });
+      }, (t) => herEyes(t, [['ch55m2', T.ch55m2], ['ch55m4', T.ch55m4]]));
     }
 
     /* ================================================================ THE FOUR ENDINGS' PICTURES (the plan's 11; their clocks
@@ -1117,8 +1137,17 @@
          it stays silent) */
       const heardDoor = {};
       const doorAt = (key, t, at, name, vol, pan) => { if (!heardDoor[key] && Number.isFinite(at) && t >= at && t < at + 1.2) { heardDoor[key] = true; sfx55(name, vol, pan); } };
+      const clerkHead = () => { const C = STATION.lobby.clerk; return f1Head(cast.clerk, [C.x, 1.6, C.z], 1.6); };
+      const EYES = {
+        A: [['ch55a1', T.ch55a1], ['ch55a2', T.ch55a2], ['ch55a9', T.ch55a9], ['ch55a3', T.ch55a3], ['ch55a4', T.ch55a4], ['ch55a5', T.ch55a5]],
+        B: [['ch55b1', T.ch55b1], ['ch55b2', T.ch55b2], ['ch55b3', T.ch55b3], ['ch55b4', T.ch55b4], ['ch55b5', T.ch55b5]],
+        C: [['ch55c1', T.ch55c1], ['ch55c2', T.ch55c2], ['ch55c3', T.ch55c3], ['ch55c4', T.ch55c4]],
+        D: [['ch55d1', T.ch55d1], ['ch55d2', T.ch55d2], ['ch55d9', T.ch55d9], ['ch55d8', T.ch55d8], ['ch55d3', T.ch55d3], ['ch55d4', T.ch55d4],
+            ['ch55d5', T.ch55d5, clerkHead]]
+      };
+      const HE = { base: 0 };
       return stubFilm('end' + k, keys, looks, (t) => {
-        FT55 = t;
+        FT55 = t; HE.base = 0;
         bedsFilm(endBeds(t));
         if (door0 >= 0) { doorAt('o', t, door0, 'u55door', 0.6, 0.2); doorAt('s', t, door1 + 0.5, 'u55doorshut', 0.6, 0.2); }
         if (k === 'B') doorAt('b', t, T.ch55b2 - 0.6, 'u55door', 0.6, 0);
@@ -1150,7 +1179,7 @@
                    she stood in profile, looking past him: she looks to him as he steps out, eased over 0.9 s) */
                 const oA = T.out + 0.6 + walkSecs(HOUT, 1.3), lk = smo(c01((t - oA + 1.4) / 0.9));
                 /* (her take turns her head well to her right: a neck's 0.75 left her three-quarters away, build 60) */
-                if (lk > 0) lookNow(cast.cheryl, 'lens', lk, 1.1, 0.03); }
+                HE.base = lk; }   // (laid after the shot, with her lines: herEyes in the post below)
               else { const C4 = [[FL9.x - 0.1, dz4 - 0.6], [FL9.x - 0.1, dz6 + 1.0]], c0 = T.out + 1.0;
                 walkP(cast.cheryl, C4, c0, c0 + walkSecs(C4, 1.4), t, toward({ x: FL9.x - 0.1, z: dz6 + 1.0 }, { x: CORR[0], z: CORR[2] }), Math.PI); }
             } else hideF(cast.cheryl);
@@ -1181,6 +1210,8 @@
         if (EX.on && !EX.black) { const w = performance.now() / 1000; yaw.position.y += Math.sin(w * 1.35) * 0.004; pitch.rotation.x += Math.sin(w * 1.35 + 0.6) * 0.0012; }
         exCam(t);
         exGrade(t);
+        /* (R33's F3) her eyes on his through every line she says to him; at the desk her room on another floor asked of the clerk */
+        herEyes(t, EYES[k] || [], HE.base, 1.1);
         /* (M7, ending C's eye flipping 0.6 m six times through its exchange: the knock aside was ADDED to the lens's own turn
            every frame and never taken back, so the lens stood turned for the rest of the film and the shot's pull went where
            it pointed; the turn is laid fresh each frame from nothing, the roll as before onto the track's own) */

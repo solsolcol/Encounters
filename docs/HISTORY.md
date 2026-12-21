@@ -10806,6 +10806,33 @@ What the baseline contains, by release:
   again); fixturetest visionOwnAfterChange, proved by a planted copy of the old line; tools/probes/visionadvance.mjs enters each
   pair as a player does. And episode 5 chapters 1 to 3, which by my choice had only Spirit Vision's two sounds, given its bed,
   music and heart (his definition of 17 Nov), the café's Pee murmur kept at its own level under it.
+- **v33.0 build 129** (21 Dec 2026, deploy `6b28e260898711c973c1e898`, 849 of 849 files identical). Chad's R32 and R33 of
+  docs/V33.0-E5C5-PLAN.md ("How to improve the latest chapter further to reach the real AAA quality of until dawn?"; "do all
+  of it except 13 and 20"): THE AAA PASS'S FIRST WAVE, the look and the camera. The engine's ninety-fourth seam, the film's
+  look (`render.grade`, `kit.grade`: real blacks, a glow from the frame's own mip chain, grain, split colour, a soft edge),
+  the finale's look per place; the rooms and corridors in pools of lamp light; the people lit like film (a rim from their own
+  surfaces, a key from the nearest lamp); the thing in the glass as ink and fog inside it; the street wet after rain with its
+  traffic and lamps, rain on the cab's glass; the ninety-fifth seam, soft focus in a film; every film's lens alive (a held
+  shot pushing in, the lens breathing), a crane over the street, the climax's camera building round by round. The tracker's
+  AAA.1 to AAA.9.
+- **v33.0 build 130** (21 Dec 2026, deploy `6b28eca7fb8e9a91cf04ccb3`, 849 of 849 files identical). R33's second wave, part
+  one: ANSWER IT on the mirror itself (frost marks where each knock lands, lit white as he answers); the room answering his
+  misses (lamps dipping, the TV to static, the curtain swinging); the moth's trail and the words of what changed; quick
+  moments slowed with the colour drained and his heart heard (the ninety-sixth seam), taught where each first comes; the
+  glimpses as visions that flash back as they come true ("You saw this.").
+- **v33.0 build 131** (21 Dec 2026, deploy `6b28f56f9d6a20dc38ac62c4`, 849 of 849 files identical). R33's second wave, part
+  two: DON'T MOVE by the phone's own stillness (the ninety-seventh seam, the hold kind's `motion`); the decision as a scene
+  (the ninety-eighth, `decideScene`: her face held, the lens closing slowly, the answers over the picture); the night's map
+  (the ninety-ninth, a briefing's `map`); an engine fix, a chapter with no film look no longer keeps the last chapter's
+  (gradeReset). Sheet v184 with its words.
+- **v33.0 build 132** (21 Dec 2026, deploy `6b28fff967335c525d411304`, 849 of 849 files identical). R33's third wave, sound,
+  music and story: the finale's own theme under opening titles over Bangkok at night (the hundred-and-second seam,
+  `api.title`), its four candidates and the rising layer's two on his music page; the exchange's music rising round by round
+  with a hush before each big moment; the hotel at one in the morning heard from the door's side, her breath, steps and a
+  swallowed sob, his held breath; her first text through the wall as the train crosses below his window; the season's
+  close after its last card, dawn over Bangkok, his last thought and the season's credits (the hundredth seam, a chapter's
+  `closing` film; the hundred-and-first, `api.roll`); fixture films proving the titles and the credits. Four lines and eight
+  sounds new (about 5,600 ElevenLabs credits). Sheet v185. Her eyes on his (the wave's F3) go with build 133.
 
 ## The sheet, version by version
 

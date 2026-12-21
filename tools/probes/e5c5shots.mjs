@@ -61,6 +61,21 @@ for (const K of ENDS) {
       const v = new S.dbg.THREE.Vector3(); P.head.getWorldPosition(v); const g = P.group.position, ry = P.group.rotation.y, dx = v.x - g.x, dz = v.z - g.z;
       return { g: [g.x, g.y, g.z].map(q => +q.toFixed(3)), ry: +ry.toFixed(3), head: [v.x, v.y, v.z].map(q => +q.toFixed(3)),
                fwd: +(dx * Math.sin(ry) + dz * Math.cos(ry)).toFixed(3), side: +(dx * Math.cos(ry) - dz * Math.sin(ry)).toFixed(3), up: +(v.y - g.y).toFixed(3), cam: S.dbg.cam() }; })));
+    /* (EYES=1, R33's F3 "she looks him in the eye on every line she says to him": where her face points against the lens, his
+       eyes: the whole angle between them, its turn and its nod, and where her head stands in the picture, NDC) */
+    if (process.env.EYES) log('eyes', name, JSON.stringify(await p.evaluate(() => { const S = window.__enc.stage, P = S.dbg.cast.cheryl, TH = S.dbg.THREE;
+      if (!P || !P.ready || !P.head || !P.group.visible || !P.headRest) return null; P.group.updateWorldMatrix(true, true);
+      const h = new TH.Vector3(), q = new TH.Quaternion(); P.head.getWorldPosition(h); P.head.getWorldQuaternion(q);
+      const f = new TH.Vector3(0, 0, 1).applyQuaternion(P.headRest).applyQuaternion(q).normalize();
+      const c = S.dbg.cam(), to = new TH.Vector3(c[0] - h.x, c[1] - h.y, c[2] - h.z), dist = to.length(); to.normalize();
+      const ang = Math.acos(Math.max(-1, Math.min(1, f.dot(to)))) * 180 / Math.PI;
+      const turn = (Math.atan2(to.x, to.z) - Math.atan2(f.x, f.z)) * 180 / Math.PI, tw = ((turn + 540) % 360) - 180;
+      const nod = (Math.asin(to.y) - Math.asin(f.y)) * 180 / Math.PI;
+      /* her head in the picture: projected by the lens's own look (c[3..5]), its vertical fov and aspect */
+      const fw = new TH.Vector3(c[3], c[4], c[5]).normalize(), up0 = new TH.Vector3(0, 1, 0), rt = new TH.Vector3().crossVectors(fw, up0).normalize(), up = new TH.Vector3().crossVectors(rt, fw);
+      const v = new TH.Vector3(h.x - c[0], h.y - c[1], h.z - c[2]), zf = v.dot(fw), th = Math.tan(c[6] * Math.PI / 360);
+      const ndc = zf > 0 ? [v.dot(rt) / (zf * th * c[7]), v.dot(up) / (zf * th)] : null;
+      return { ang: +ang.toFixed(1), turn: +tw.toFixed(1), nod: +nod.toFixed(1), dist: +dist.toFixed(2), ndc: ndc ? ndc.map(x => +x.toFixed(2)) : null }; })));
     await p.evaluate(() => window.__enc.cine.resume());
   }
   await ctx.close();
