@@ -5717,7 +5717,8 @@
       if (x == null) { taxiG.visible = false; return; }
       taxiG.visible = true; taxiG.position.set(x, y != null ? y : GY_ROAD, z); taxiG.rotation.y = -(th || 0);
       const b = Math.max(0, Math.min(1, brake || 0)), c = Math.cos(th || 0), sn = Math.sin(th || 0), y0 = y != null ? y : GY_ROAD;
-      mTaxiTail.opacity = 0.7 + 0.3 * b; mTaxiTail.size = 0.8 + 0.45 * b;
+      TAXILAMP.b = b; TAXILAMP.f = [c, sn]; TAXILAMP.at = [x, z];
+      mTaxiTail.size = 0.8 + 0.45 * b;
       for (const sd of [-TAXILAMP.side, TAXILAMP.side]) {
         const at = (lx) => [x + lx * c - sd * sn, z + lx * sn + sd * c];
         const [hx, hz] = at(TAXILAMP.head), [tx, tz] = at(TAXILAMP.tail);
@@ -5727,17 +5728,23 @@
     /* motorbikes parked on the near pavement past the porch (e4c1's, declared: WORLD_REUSE) */
     if (have('e4moto')) for (const [px, ry, i] of [[-14.4, 0.42, 0], [-15.6, 0.36, 1], [-16.9, 0.48, 2], [16.2, -0.4, 3]]) place('streetMoto' + i, 'e4moto', LOB.x + px, GY_DRIVE, ST.drive[1] - 1.2, ry, { parent: gL, h: 1.05 });
     flush(gL);
-    /* (R33, the AAA pass's A4) THE WET ROAD'S STREAKS: one card a light, its long side on the line from under the light to the
-       lens, brightest just out from under the light and fading toward the lens, broken across by the road's ripples (the
-       picture drawn here), brighter in the road's shallow puddles (a second picture, laid by the world's own x and z), and
-       never off the asphalt (a card's every point tested against the road's two carriageways). Each frame from where the
-       lens stands, only while the street is drawn (wetTick) */
+    /* (R33, the AAA pass's A4) THE WET ROAD'S STREAKS: one card a light, on the line from the lens to under the light, as a
+       wet road at night shows a light: brightest where the road would mirror it (e/(e+h) of the way out, e the lens's height
+       over the road and h the light's, so a street lamp's lies near the lens and a car's lamp near the car), and running on
+       from there to under the light, a little back toward the lens too; broken across by the road's ripples (the picture
+       drawn here), brighter in its shallow puddles (a second picture, laid by the world's own x and z), never off the
+       asphalt (a card's every point tested against the road's two carriageways). Each frame from where the lens stands,
+       only while the street is drawn (wetTick). (Build 129's first cut ran each streak only from under the light a fixed
+       length toward the lens: from a lens 1.75 m over the road the lamps' lay as short dim smudges by their poles) */
     { const [c, x] = wCanvas(64, 256), img = x.createImageData(64, 256), r = rng(55400);
       const band = new Float32Array(256); for (let j = 0; j < 256; j++) band[j] = 0.45 + 0.55 * r();
       const sm = new Float32Array(256); for (let j = 0; j < 256; j++) sm[j] = (band[Math.max(0, j - 1)] + 2 * band[j] + band[Math.min(255, j + 1)]) / 4;
-      for (let j = 0; j < 256; j++) { const sAlong = (255 - j) / 255;                    // 0 under the light (the picture's foot), 1 at the lens's end
-        const b = Math.min(1, sAlong / 0.05) * Math.exp(-Math.max(0, sAlong - 0.08) * 3.4);
-        for (let i = 0; i < 64; i++) { const u = (i + 0.5) / 64 - 0.5, a = Math.exp(-(u / 0.2) * (u / 0.2)), q = (j * 64 + i) * 4;
+      for (let j = 0; j < 256; j++) { const sAlong = j / 255;                            // 0 at the lens's end (the picture's top), 1 under the light
+        /* (build 129's measure: a tall lamp's mirror point lies 3 to 6 m from a lens 1.75 m over the road, under the foot of the
+           picture, and a profile falling fast after it left only its dim tail in sight. Wet asphalt shows a light as a pillar:
+           even from near the mirror point to near the light's foot, then fading) */
+        const b = Math.min(1, sAlong / 0.06) * (sAlong < 0.45 ? 1 : 1 - 0.65 * Math.pow((sAlong - 0.45) / 0.55, 1.2));
+        for (let i = 0; i < 64; i++) { const u = (i + 0.5) / 64 - 0.5, a = Math.exp(-(u / 0.24) * (u / 0.24)), q = (j * 64 + i) * 4;
           const v = Math.max(0, Math.min(1, a * b * sm[j] * (0.85 + 0.15 * r())));
           img.data[q] = 255; img.data[q + 1] = 255; img.data[q + 2] = 255; img.data[q + 3] = Math.round(v * 255); } }
       x.putImageData(img, 0, 0);
@@ -5776,9 +5783,9 @@
         if (s.f) { const dot = -(s.f[0] * dx + s.f[1] * dz) / D; k *= 0.12 + 0.88 * Math.pow(Math.max(0, dot), 0.6); }
         if (!s.own) k *= lk;
         if (k < 0.01) return;
-        const ux = dx / D, uz = dz / D, L = Math.min(0.92 * D, 1.6 + 0.95 * h + 0.05 * D);
-        _wp.set(s.x - ux * L * 0.5, GY_ROAD + 0.012, s.z - uz * L * 0.5);
-        _wq.setFromAxisAngle(_wy, Math.atan2(ux, uz)); _ws.set(s.w * (1 + 0.012 * D), 1, L);
+        const ux = dx / D, uz = dz / D, dm = D * e / (e + h), dn = Math.max(0.5, (dm - 0.12 * D) / 0.88), L = Math.max(0.5, D - dn), dc = (D + dn) / 2;
+        _wp.set(E.x + ux * dc, GY_ROAD + 0.012, E.z + uz * dc);
+        _wq.setFromAxisAngle(_wy, Math.atan2(ux, uz)); _ws.set(s.w * (1 + 0.01 * D), 1, L);
         im.setMatrixAt(n, _wm.compose(_wp, _wq, _ws)); im.setColorAt(n, _wc.setHex(s.c).multiplyScalar(k)); n++;
       };
       if (e > 0.05) { for (const s of WET.src) lay(s); for (const s of WET.cars) lay(s); for (const s of WET.taxi) lay(s); }
@@ -5789,13 +5796,14 @@
        in episode 5 chapter 2's: WORLD_REUSE), tinted, their lamps lit and their beams on the road, their lamps laid in the
        wet road (WET.cars). The near carriageway runs +x (the hotel's side: the left, as Thailand drives), the far one -x.
        The silver sedan overtakes the cab as he talks and is the car crossing the porch's shot as it opens; the dark red one
-       and the white one pass the cab the other way; the black SUV crosses the porch's shot before the taxi turns in. Their
-       glass is painted dark, as the taxi's: nobody is seen inside them */
+       and the white one pass the cab the other way; the black SUV comes up the far side as the taxi turns in and crosses
+       in front of the lens, over the stopped taxi, as the shot cuts to the desk (build 129's first cut had it cross at the
+       shot's start, over the taxi turning in). Their glass is painted dark, as the taxi's: nobody is seen inside them */
     const LANE55 = { A: ST.road[0] + 2.3, B: ST.road[0] + 6.0, C: STX.medZ[1] + 2.2, D: STX.medZ[1] + 6.2 };
     const TRAF55 = [
       { key: 'e4sedanfar', tint: [0.78, 0.78, 0.8], lane: 'B', dir: 1, v: 9.5, x0: -76.4, half: 2.2, lamp: 0.72 },
       { key: 'e4sedanfar', tint: [0.42, 0.08, 0.07], lane: 'C', dir: -1, v: 11.0, x0: -27.6, half: 2.2, lamp: 0.72 },
-      { key: 'e4suvfar', tint: [0.1, 0.1, 0.11], lane: 'C', dir: -1, v: 11.0, x0: 91.0, half: 2.4, lamp: 0.86 },
+      { key: 'e4suvfar', tint: [0.1, 0.1, 0.11], lane: 'C', dir: -1, v: 11.0, x0: 140.0, half: 2.4, lamp: 0.86 },
       { key: 'e4sedanfar', tint: [0.85, 0.85, 0.87], lane: 'D', dir: -1, v: 10.0, x0: -60.0, half: 2.2, lamp: 0.72 }
     ];
     { const mH = new THREE.PointsMaterial({ map: glowTex, color: 0xfff4e4, size: 1.5, sizeAttenuation: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
@@ -5804,14 +5812,26 @@
       mats.push(mH, mT, mB);
       for (const R of TRAF55) {
         const g = new THREE.Group(); g.name = "the street's traffic: " + R.key; g.visible = false; gL.add(g); R.g = g;
+        R.mh = mH.clone(); R.mt = mT.clone(); mats.push(R.mh, R.mt);
         const pts = (z, y, mat) => { const gl = new THREE.BufferGeometry(); owned.push(gl);
           gl.setAttribute('position', new THREE.Float32BufferAttribute([-0.62, y, z, 0.62, y, z], 3));
           const q = new THREE.Points(gl, mat); q.frustumCulled = false; g.add(q); };
-        pts(-R.half + 0.06, R.lamp, mH); pts(R.half - 0.05, R.lamp + 0.1, mT);
+        pts(-R.half + 0.06, R.lamp, R.mh); pts(R.half - 0.05, R.lamp + 0.1, R.mt);
         const beam = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 7.5), mB); owned.push(beam.geometry);
         beam.rotation.x = -Math.PI / 2; beam.position.set(0, 0.03, -R.half - 3.6); beam.renderOrder = 2; g.add(beam);
         stand(R.key, 0, 0, 0, 0, { parent: g, done: (m) => m.traverse(q => { if (!q.isMesh) return; for (const mt of [].concat(q.material)) if (mt && mt.color) mt.color.setRGB(R.tint[0], R.tint[1], R.tint[2]); }) });
       } }
+    /* (build 129's pictures: a car's head lamps, drawn as glows, shone white off its nose seen from behind) EACH LAMP SEEN FROM
+       WHERE IT POINTS: its glow full facing the lens, a faint ember from the side, nothing from behind; each drawing of the
+       street, from where the lens stands (worldTick) */
+    function trafficFacing(E) {
+      const face = (fx, fz, x, z) => { const dx = E.x - x, dz = E.z - z, d = Math.hypot(dx, dz) || 1; return (fx * dx + fz * dz) / d; };
+      for (const R of TRAF55) { if (!R.g.visible) continue;
+        const k = face(R.dir, 0, R.g.position.x, R.g.position.z);
+        R.mh.opacity = 0.06 + 0.94 * Math.pow(Math.max(0, k), 0.7); R.mt.opacity = 0.75 * (0.2 + 0.8 * Math.pow(Math.max(0, -k), 0.5)); }
+      if (taxiG.visible && TAXILAMP.f) { const k = face(TAXILAMP.f[0], TAXILAMP.f[1], TAXILAMP.at[0], TAXILAMP.at[1]);
+        mTaxiHead.opacity = 0.06 + 0.94 * Math.pow(Math.max(0, k), 0.7); mTaxiTail.opacity = (0.7 + 0.3 * (TAXILAMP.b || 0)) * (0.2 + 0.8 * Math.pow(Math.max(0, -k), 0.5)); }
+    }
     function streetTraffic(t) {
       WET.cars.length = 0;
       for (const R of TRAF55) {
@@ -6018,7 +6038,7 @@
       const bg = scene.background && scene.background.isColor ? scene.background.getHex() : null;
       if (bg != null && BG_OF[bg] && BG_OF[bg] !== lookNameW) worldLook(BG_OF[bg]);
       filmLightTick(cam);                                                  // (R33, the AAA pass's A3: c_cast.js)
-      if (at === 'L') wetTick(_camW);
+      if (at === 'L') { wetTick(_camW); trafficFacing(_camW); }
     }
     /* (R50's code review, F1 of episode 5 chapter 2: a hook let go only while it is the HEAD of the chain; dispose gives it
        back while it is the head: d_play.js) */
@@ -8031,8 +8051,10 @@
     const filmHook = function (sh) {
       sh.uniforms.uFlRC = FLU.rc; sh.uniforms.uFlRD = FLU.rd; sh.uniforms.uFlRP = FLU.rp; sh.uniforms.uFlKC = FLU.kc; sh.uniforms.uFlKD = FLU.kd;
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uFlRC;\nuniform vec3 uFlRD;\nuniform float uFlRP;\nuniform vec3 uFlKC;\nuniform vec3 uFlKD;')
-        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ vec3 nFl = inverseTransformDirection(normal, viewMatrix); float fFl = pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), uFlRP); totalEmissiveRadiance += uFlRC * fFl * (0.4 + 0.6 * max(dot(nFl, uFlRD), 0.0)) * (0.3 + 0.7 * diffuseColor.rgb); totalEmissiveRadiance += uFlKC * diffuseColor.rgb * max(dot(nFl, uFlKD), 0.0); }');
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ vec3 nFl = inverseTransformDirection(normal, viewMatrix); float fFl = pow(1.0 - clamp(dot(nonPerturbedNormal, normalize(vViewPosition)), 0.0, 1.0), uFlRP); totalEmissiveRadiance += uFlRC * fFl * (0.4 + 0.6 * max(dot(nFl, uFlRD), 0.0)) * (0.3 + 0.7 * diffuseColor.rgb); totalEmissiveRadiance += uFlKC * diffuseColor.rgb * max(dot(nFl, uFlKD), 0.0); }');
     };
+    /* (21 Dec 2026, build 129's pictures: the rim read off the normal as its map bends it drew a thin broken white line along
+       her jaw in the taxi, the line where the map's two sides meet: the rim reads the surface's own normal, before its map) */
     /* each place's rim (its colour from behind) and key (the lamp's warmth), as the plan's 4.4 colours them: warm rooms and
        corridors, the city's blue through the glass, the street's teal and sodium, the morning's daylight */
     const FILMLIGHT = {
@@ -8056,6 +8078,10 @@
         const prev = m.onBeforeCompile, pk = prev ? String(prev) : '', pkey = m.customProgramCacheKey ? m.customProgramCacheKey() : '';
         m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); filmHook.call(this, sh); };
         m.customProgramCacheKey = () => 'filmLight:' + pkey + '|' + pk;
+        /* (build 129's pictures: a hairline gap along her jaw, where two pieces of the generated skin meet, let the lit shop
+           behind her through as a broken white line once the street was lit behind her. Both faces of every surface drawn:
+           the gap shows the inside of her own head, dark) */
+        m.side = THREE.DoubleSide;
         m.userData.flHook = true; m.needsUpdate = true; } });
     }
     /* each drawing of the scene (b_world.js worldTick): the light eased to the place's (or the shot's), its rim set opposite
@@ -9173,7 +9199,12 @@
         if (f === false || !at) kit.focus(null, { secs: 0 });
         else {
           camera.getWorldPosition(_flE); _flA.set(at[0], at[1], at[2]);
-          const d = _flE.distanceTo(_flA), blur = f && f.blur != null ? f.blur : Math.max(0, Math.min(3.0, 3.5 - 0.5 * d));
+          /* (a focus pulled, never snapped: coming from a key held sharp it comes in over 0.6 s; going to one, it goes over the
+             last 0.6 s before it, unless a cut stands between) */
+          const P0 = i > 0 ? keys[i - 1] : null;
+          let pull = P0 && P0.focus === false && !A.cut ? smo(c01((t - A.t) / 0.6)) : 1;
+          if (B && B.focus === false && !B.cut) pull *= 1 - smo(c01((t - (B.t - 0.6)) / 0.6));
+          const d = _flE.distanceTo(_flA), blur = pull * (f && f.blur != null ? f.blur : Math.max(0, Math.min(3.0, 3.5 - 0.5 * d)));
           if (blur < 0.35) kit.focus(null, { secs: 0 });
           else kit.focus({ at, range: f && f.range != null ? f.range : 0.18 + 0.12 * d, blur }, { secs: 0 });
         }
@@ -9348,7 +9379,9 @@
         const dx = bzd(Math.min(u, 0.995), P0[0], P1[0], P2[0], P3[0]), dzz = bzd(Math.min(u, 0.995), P0[1], P1[1], P2[1], P3[1]);
         const y = GY_ROAD + (GY_DRIVE - GY_ROAD) * smo(c01((PL.ST.road[0] + 0.4 - z) / 0.8));
         return { x, z, y, th: Math.atan2(dzz, dx) }; };
-      const PE = [LOB.x + 10.5, 1.45, PL.ST.road[1] + 2.4], PA = [LOB.x - 0.5, 5.5, PL.ST.porch + 6.0];
+      /* (R33, B1: build 129's pictures: from x + 10.5 the viaduct's pier at the porch's own x stood between the lens and the taxi
+         for two seconds of its turn. From x - 6 the line to every point of its way passes clear of the piers) */
+      const PE = [LOB.x - 6.0, 1.45, PL.ST.road[1] + 2.4], PA = [LOB.x - 0.5, 5.5, PL.ST.porch + 6.0];
       const AT_TAXI = () => { const q = taxiPos(F1.t != null ? F1.t : T.porch); return [q.x, 5.5, q.z]; };
       /* (M7, the pace measure, tools/probes/filmpace.mjs BOB=1: the corridor flew past at 5.4 m/s with no step in it, through
          her, and she slid down it in her standing take, 20 m back up the corridor when she asked about breakfast) HIS WALK OUT
@@ -9369,13 +9402,16 @@
          quarter turn over 1.4 s), and the slow push on her face to the porch. The film no longer: the crane is the cab's first
          three seconds */
       const T_IN = T.zv55o1 + 1.85;
-      const CR0 = [LOB.x - 66, 12.5, PL.ST.road[0] + 0.6], CR1 = [LOB.x - 63.5, 6.9, PL.ST.road[0] + 0.8];
-      const CA0 = [LOB.x - 30, 2.6, PL.ST.road[0] + 4.0], CA1 = [LOB.x - 18, 4.2, PL.ST.road[0] + 3.0];
+      /* (build 129's pictures: a crane standing still ahead of the taxi let it pass under the lens and never into the picture,
+         on either crop. It trails the taxi from behind and above, coming down from 11.5 m to 6.5 m, its look on the road
+         5 m ahead of the taxi, so the taxi rides a little under the middle of the picture, clear of the caption) */
+      const CRE = () => { const t = F1.t != null ? F1.t : 0, u = c01(t / T_IN); return [cabX(t) - 16 + 3.5 * u, 11.5 - 5.0 * smo(u), PL.ST.road[0] + 0.4 - 0.8 * u]; };
+      const CRA = () => { const t = F1.t != null ? F1.t : 0; return [cabX(t) + 5, 0.5, CAB.z + 0.6]; };
       const keys = [
-        keyAt(0, 'crane', CR0, CA0, { fp: 64, fd: 52, focus: false }),
-        keyAt(T_IN - 0.01, 'crane', CR1, CA1, { fp: 62, fd: 50, focus: false }),
-        keyAt(T_IN, 'cab', EYEC, AHEAD, { cut: true, fp: 62, fd: 54 }),
-        keyAt(T_IN + 0.55, 'cab', EYEC, AHEAD, { fp: 62, fd: 54 }),
+        keyAt(0, 'crane', CRE, CRA, { fp: 64, fd: 52, focus: false }),
+        keyAt(T_IN - 0.01, 'crane', CRE, CRA, { fp: 62, fd: 50, focus: false }),
+        keyAt(T_IN, 'cab', EYEC, AHEAD, { cut: true, fp: 62, fd: 54, focus: false }),
+        keyAt(T_IN + 0.55, 'cab', EYEC, AHEAD, { fp: 62, fd: 54, focus: false }),
         keyAt(T_IN + 1.95, 'cab', EYEC, AT_HER, { fp: 58, fd: 48 }),
         keyAt(T.porch - 0.01, 'cab', EYEC, AT_HER, { fp: 55, fd: 45 }),
         keyAt(T.porch, 'porch', PE, AT_TAXI, { cut: true, fp: 66, fd: 58 }),
@@ -10549,7 +10585,7 @@
     stage.films.OP = T;                                                 // (its clock, for the probes that photograph it: e5c5open.mjs)
     step(0, () => F.begin(api, s));
     tr(0, T.end, (k, t) => F.frame(t), rawK);
-    fade(0.4, 2.2, 1, 0);                                               // (black, the city under it, then the picture)
+    fade(0.2, 1.5, 1, 0);                                               // (black, the city under it, then the picture: R33's crane seen from its first second)
     for (const n of SAID.open) capAt(api, T[n], n);
     { const sfx = api.sfx;                                       // (each voiced line's take on its own start)
         if (T.zv55o1 != null) sfx(T.zv55o1, 'zv55o1', 1);

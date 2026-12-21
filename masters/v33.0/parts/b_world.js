@@ -2592,7 +2592,8 @@
       if (x == null) { taxiG.visible = false; return; }
       taxiG.visible = true; taxiG.position.set(x, y != null ? y : GY_ROAD, z); taxiG.rotation.y = -(th || 0);
       const b = Math.max(0, Math.min(1, brake || 0)), c = Math.cos(th || 0), sn = Math.sin(th || 0), y0 = y != null ? y : GY_ROAD;
-      mTaxiTail.opacity = 0.7 + 0.3 * b; mTaxiTail.size = 0.8 + 0.45 * b;
+      TAXILAMP.b = b; TAXILAMP.f = [c, sn]; TAXILAMP.at = [x, z];
+      mTaxiTail.size = 0.8 + 0.45 * b;
       for (const sd of [-TAXILAMP.side, TAXILAMP.side]) {
         const at = (lx) => [x + lx * c - sd * sn, z + lx * sn + sd * c];
         const [hx, hz] = at(TAXILAMP.head), [tx, tz] = at(TAXILAMP.tail);
@@ -2602,17 +2603,23 @@
     /* motorbikes parked on the near pavement past the porch (e4c1's, declared: WORLD_REUSE) */
     if (have('e4moto')) for (const [px, ry, i] of [[-14.4, 0.42, 0], [-15.6, 0.36, 1], [-16.9, 0.48, 2], [16.2, -0.4, 3]]) place('streetMoto' + i, 'e4moto', LOB.x + px, GY_DRIVE, ST.drive[1] - 1.2, ry, { parent: gL, h: 1.05 });
     flush(gL);
-    /* (R33, the AAA pass's A4) THE WET ROAD'S STREAKS: one card a light, its long side on the line from under the light to the
-       lens, brightest just out from under the light and fading toward the lens, broken across by the road's ripples (the
-       picture drawn here), brighter in the road's shallow puddles (a second picture, laid by the world's own x and z), and
-       never off the asphalt (a card's every point tested against the road's two carriageways). Each frame from where the
-       lens stands, only while the street is drawn (wetTick) */
+    /* (R33, the AAA pass's A4) THE WET ROAD'S STREAKS: one card a light, on the line from the lens to under the light, as a
+       wet road at night shows a light: brightest where the road would mirror it (e/(e+h) of the way out, e the lens's height
+       over the road and h the light's, so a street lamp's lies near the lens and a car's lamp near the car), and running on
+       from there to under the light, a little back toward the lens too; broken across by the road's ripples (the picture
+       drawn here), brighter in its shallow puddles (a second picture, laid by the world's own x and z), never off the
+       asphalt (a card's every point tested against the road's two carriageways). Each frame from where the lens stands,
+       only while the street is drawn (wetTick). (Build 129's first cut ran each streak only from under the light a fixed
+       length toward the lens: from a lens 1.75 m over the road the lamps' lay as short dim smudges by their poles) */
     { const [c, x] = wCanvas(64, 256), img = x.createImageData(64, 256), r = rng(55400);
       const band = new Float32Array(256); for (let j = 0; j < 256; j++) band[j] = 0.45 + 0.55 * r();
       const sm = new Float32Array(256); for (let j = 0; j < 256; j++) sm[j] = (band[Math.max(0, j - 1)] + 2 * band[j] + band[Math.min(255, j + 1)]) / 4;
-      for (let j = 0; j < 256; j++) { const sAlong = (255 - j) / 255;                    // 0 under the light (the picture's foot), 1 at the lens's end
-        const b = Math.min(1, sAlong / 0.05) * Math.exp(-Math.max(0, sAlong - 0.08) * 3.4);
-        for (let i = 0; i < 64; i++) { const u = (i + 0.5) / 64 - 0.5, a = Math.exp(-(u / 0.2) * (u / 0.2)), q = (j * 64 + i) * 4;
+      for (let j = 0; j < 256; j++) { const sAlong = j / 255;                            // 0 at the lens's end (the picture's top), 1 under the light
+        /* (build 129's measure: a tall lamp's mirror point lies 3 to 6 m from a lens 1.75 m over the road, under the foot of the
+           picture, and a profile falling fast after it left only its dim tail in sight. Wet asphalt shows a light as a pillar:
+           even from near the mirror point to near the light's foot, then fading) */
+        const b = Math.min(1, sAlong / 0.06) * (sAlong < 0.45 ? 1 : 1 - 0.65 * Math.pow((sAlong - 0.45) / 0.55, 1.2));
+        for (let i = 0; i < 64; i++) { const u = (i + 0.5) / 64 - 0.5, a = Math.exp(-(u / 0.24) * (u / 0.24)), q = (j * 64 + i) * 4;
           const v = Math.max(0, Math.min(1, a * b * sm[j] * (0.85 + 0.15 * r())));
           img.data[q] = 255; img.data[q + 1] = 255; img.data[q + 2] = 255; img.data[q + 3] = Math.round(v * 255); } }
       x.putImageData(img, 0, 0);
@@ -2651,9 +2658,9 @@
         if (s.f) { const dot = -(s.f[0] * dx + s.f[1] * dz) / D; k *= 0.12 + 0.88 * Math.pow(Math.max(0, dot), 0.6); }
         if (!s.own) k *= lk;
         if (k < 0.01) return;
-        const ux = dx / D, uz = dz / D, L = Math.min(0.92 * D, 1.6 + 0.95 * h + 0.05 * D);
-        _wp.set(s.x - ux * L * 0.5, GY_ROAD + 0.012, s.z - uz * L * 0.5);
-        _wq.setFromAxisAngle(_wy, Math.atan2(ux, uz)); _ws.set(s.w * (1 + 0.012 * D), 1, L);
+        const ux = dx / D, uz = dz / D, dm = D * e / (e + h), dn = Math.max(0.5, (dm - 0.12 * D) / 0.88), L = Math.max(0.5, D - dn), dc = (D + dn) / 2;
+        _wp.set(E.x + ux * dc, GY_ROAD + 0.012, E.z + uz * dc);
+        _wq.setFromAxisAngle(_wy, Math.atan2(ux, uz)); _ws.set(s.w * (1 + 0.01 * D), 1, L);
         im.setMatrixAt(n, _wm.compose(_wp, _wq, _ws)); im.setColorAt(n, _wc.setHex(s.c).multiplyScalar(k)); n++;
       };
       if (e > 0.05) { for (const s of WET.src) lay(s); for (const s of WET.cars) lay(s); for (const s of WET.taxi) lay(s); }
@@ -2664,13 +2671,14 @@
        in episode 5 chapter 2's: WORLD_REUSE), tinted, their lamps lit and their beams on the road, their lamps laid in the
        wet road (WET.cars). The near carriageway runs +x (the hotel's side: the left, as Thailand drives), the far one -x.
        The silver sedan overtakes the cab as he talks and is the car crossing the porch's shot as it opens; the dark red one
-       and the white one pass the cab the other way; the black SUV crosses the porch's shot before the taxi turns in. Their
-       glass is painted dark, as the taxi's: nobody is seen inside them */
+       and the white one pass the cab the other way; the black SUV comes up the far side as the taxi turns in and crosses
+       in front of the lens, over the stopped taxi, as the shot cuts to the desk (build 129's first cut had it cross at the
+       shot's start, over the taxi turning in). Their glass is painted dark, as the taxi's: nobody is seen inside them */
     const LANE55 = { A: ST.road[0] + 2.3, B: ST.road[0] + 6.0, C: STX.medZ[1] + 2.2, D: STX.medZ[1] + 6.2 };
     const TRAF55 = [
       { key: 'e4sedanfar', tint: [0.78, 0.78, 0.8], lane: 'B', dir: 1, v: 9.5, x0: -76.4, half: 2.2, lamp: 0.72 },
       { key: 'e4sedanfar', tint: [0.42, 0.08, 0.07], lane: 'C', dir: -1, v: 11.0, x0: -27.6, half: 2.2, lamp: 0.72 },
-      { key: 'e4suvfar', tint: [0.1, 0.1, 0.11], lane: 'C', dir: -1, v: 11.0, x0: 91.0, half: 2.4, lamp: 0.86 },
+      { key: 'e4suvfar', tint: [0.1, 0.1, 0.11], lane: 'C', dir: -1, v: 11.0, x0: 140.0, half: 2.4, lamp: 0.86 },
       { key: 'e4sedanfar', tint: [0.85, 0.85, 0.87], lane: 'D', dir: -1, v: 10.0, x0: -60.0, half: 2.2, lamp: 0.72 }
     ];
     { const mH = new THREE.PointsMaterial({ map: glowTex, color: 0xfff4e4, size: 1.5, sizeAttenuation: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
@@ -2679,14 +2687,26 @@
       mats.push(mH, mT, mB);
       for (const R of TRAF55) {
         const g = new THREE.Group(); g.name = "the street's traffic: " + R.key; g.visible = false; gL.add(g); R.g = g;
+        R.mh = mH.clone(); R.mt = mT.clone(); mats.push(R.mh, R.mt);
         const pts = (z, y, mat) => { const gl = new THREE.BufferGeometry(); owned.push(gl);
           gl.setAttribute('position', new THREE.Float32BufferAttribute([-0.62, y, z, 0.62, y, z], 3));
           const q = new THREE.Points(gl, mat); q.frustumCulled = false; g.add(q); };
-        pts(-R.half + 0.06, R.lamp, mH); pts(R.half - 0.05, R.lamp + 0.1, mT);
+        pts(-R.half + 0.06, R.lamp, R.mh); pts(R.half - 0.05, R.lamp + 0.1, R.mt);
         const beam = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 7.5), mB); owned.push(beam.geometry);
         beam.rotation.x = -Math.PI / 2; beam.position.set(0, 0.03, -R.half - 3.6); beam.renderOrder = 2; g.add(beam);
         stand(R.key, 0, 0, 0, 0, { parent: g, done: (m) => m.traverse(q => { if (!q.isMesh) return; for (const mt of [].concat(q.material)) if (mt && mt.color) mt.color.setRGB(R.tint[0], R.tint[1], R.tint[2]); }) });
       } }
+    /* (build 129's pictures: a car's head lamps, drawn as glows, shone white off its nose seen from behind) EACH LAMP SEEN FROM
+       WHERE IT POINTS: its glow full facing the lens, a faint ember from the side, nothing from behind; each drawing of the
+       street, from where the lens stands (worldTick) */
+    function trafficFacing(E) {
+      const face = (fx, fz, x, z) => { const dx = E.x - x, dz = E.z - z, d = Math.hypot(dx, dz) || 1; return (fx * dx + fz * dz) / d; };
+      for (const R of TRAF55) { if (!R.g.visible) continue;
+        const k = face(R.dir, 0, R.g.position.x, R.g.position.z);
+        R.mh.opacity = 0.06 + 0.94 * Math.pow(Math.max(0, k), 0.7); R.mt.opacity = 0.75 * (0.2 + 0.8 * Math.pow(Math.max(0, -k), 0.5)); }
+      if (taxiG.visible && TAXILAMP.f) { const k = face(TAXILAMP.f[0], TAXILAMP.f[1], TAXILAMP.at[0], TAXILAMP.at[1]);
+        mTaxiHead.opacity = 0.06 + 0.94 * Math.pow(Math.max(0, k), 0.7); mTaxiTail.opacity = (0.7 + 0.3 * (TAXILAMP.b || 0)) * (0.2 + 0.8 * Math.pow(Math.max(0, -k), 0.5)); }
+    }
     function streetTraffic(t) {
       WET.cars.length = 0;
       for (const R of TRAF55) {
@@ -2893,7 +2913,7 @@
       const bg = scene.background && scene.background.isColor ? scene.background.getHex() : null;
       if (bg != null && BG_OF[bg] && BG_OF[bg] !== lookNameW) worldLook(BG_OF[bg]);
       filmLightTick(cam);                                                  // (R33, the AAA pass's A3: c_cast.js)
-      if (at === 'L') wetTick(_camW);
+      if (at === 'L') { wetTick(_camW); trafficFacing(_camW); }
     }
     /* (R50's code review, F1 of episode 5 chapter 2: a hook let go only while it is the HEAD of the chain; dispose gives it
        back while it is the head: d_play.js) */

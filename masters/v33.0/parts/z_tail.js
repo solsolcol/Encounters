@@ -24,7 +24,7 @@
     stage.films.OP = T;                                                 // (its clock, for the probes that photograph it: e5c5open.mjs)
     step(0, () => F.begin(api, s));
     tr(0, T.end, (k, t) => F.frame(t), rawK);
-    fade(0.4, 2.2, 1, 0);                                               // (black, the city under it, then the picture)
+    fade(0.2, 1.5, 1, 0);                                               // (black, the city under it, then the picture: R33's crane seen from its first second)
     for (const n of SAID.open) capAt(api, T[n], n);
     { const sfx = api.sfx;                                       // (each voiced line's take on its own start)
 //@@CUE open

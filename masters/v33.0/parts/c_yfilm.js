@@ -357,7 +357,12 @@
         if (f === false || !at) kit.focus(null, { secs: 0 });
         else {
           camera.getWorldPosition(_flE); _flA.set(at[0], at[1], at[2]);
-          const d = _flE.distanceTo(_flA), blur = f && f.blur != null ? f.blur : Math.max(0, Math.min(3.0, 3.5 - 0.5 * d));
+          /* (a focus pulled, never snapped: coming from a key held sharp it comes in over 0.6 s; going to one, it goes over the
+             last 0.6 s before it, unless a cut stands between) */
+          const P0 = i > 0 ? keys[i - 1] : null;
+          let pull = P0 && P0.focus === false && !A.cut ? smo(c01((t - A.t) / 0.6)) : 1;
+          if (B && B.focus === false && !B.cut) pull *= 1 - smo(c01((t - (B.t - 0.6)) / 0.6));
+          const d = _flE.distanceTo(_flA), blur = pull * (f && f.blur != null ? f.blur : Math.max(0, Math.min(3.0, 3.5 - 0.5 * d)));
           if (blur < 0.35) kit.focus(null, { secs: 0 });
           else kit.focus({ at, range: f && f.range != null ? f.range : 0.18 + 0.12 * d, blur }, { secs: 0 });
         }
@@ -532,7 +537,9 @@
         const dx = bzd(Math.min(u, 0.995), P0[0], P1[0], P2[0], P3[0]), dzz = bzd(Math.min(u, 0.995), P0[1], P1[1], P2[1], P3[1]);
         const y = GY_ROAD + (GY_DRIVE - GY_ROAD) * smo(c01((PL.ST.road[0] + 0.4 - z) / 0.8));
         return { x, z, y, th: Math.atan2(dzz, dx) }; };
-      const PE = [LOB.x + 10.5, 1.45, PL.ST.road[1] + 2.4], PA = [LOB.x - 0.5, 5.5, PL.ST.porch + 6.0];
+      /* (R33, B1: build 129's pictures: from x + 10.5 the viaduct's pier at the porch's own x stood between the lens and the taxi
+         for two seconds of its turn. From x - 6 the line to every point of its way passes clear of the piers) */
+      const PE = [LOB.x - 6.0, 1.45, PL.ST.road[1] + 2.4], PA = [LOB.x - 0.5, 5.5, PL.ST.porch + 6.0];
       const AT_TAXI = () => { const q = taxiPos(F1.t != null ? F1.t : T.porch); return [q.x, 5.5, q.z]; };
       /* (M7, the pace measure, tools/probes/filmpace.mjs BOB=1: the corridor flew past at 5.4 m/s with no step in it, through
          her, and she slid down it in her standing take, 20 m back up the corridor when she asked about breakfast) HIS WALK OUT
@@ -553,13 +560,16 @@
          quarter turn over 1.4 s), and the slow push on her face to the porch. The film no longer: the crane is the cab's first
          three seconds */
       const T_IN = T.zv55o1 + 1.85;
-      const CR0 = [LOB.x - 66, 12.5, PL.ST.road[0] + 0.6], CR1 = [LOB.x - 63.5, 6.9, PL.ST.road[0] + 0.8];
-      const CA0 = [LOB.x - 30, 2.6, PL.ST.road[0] + 4.0], CA1 = [LOB.x - 18, 4.2, PL.ST.road[0] + 3.0];
+      /* (build 129's pictures: a crane standing still ahead of the taxi let it pass under the lens and never into the picture,
+         on either crop. It trails the taxi from behind and above, coming down from 11.5 m to 6.5 m, its look on the road
+         5 m ahead of the taxi, so the taxi rides a little under the middle of the picture, clear of the caption) */
+      const CRE = () => { const t = F1.t != null ? F1.t : 0, u = c01(t / T_IN); return [cabX(t) - 16 + 3.5 * u, 11.5 - 5.0 * smo(u), PL.ST.road[0] + 0.4 - 0.8 * u]; };
+      const CRA = () => { const t = F1.t != null ? F1.t : 0; return [cabX(t) + 5, 0.5, CAB.z + 0.6]; };
       const keys = [
-        keyAt(0, 'crane', CR0, CA0, { fp: 64, fd: 52, focus: false }),
-        keyAt(T_IN - 0.01, 'crane', CR1, CA1, { fp: 62, fd: 50, focus: false }),
-        keyAt(T_IN, 'cab', EYEC, AHEAD, { cut: true, fp: 62, fd: 54 }),
-        keyAt(T_IN + 0.55, 'cab', EYEC, AHEAD, { fp: 62, fd: 54 }),
+        keyAt(0, 'crane', CRE, CRA, { fp: 64, fd: 52, focus: false }),
+        keyAt(T_IN - 0.01, 'crane', CRE, CRA, { fp: 62, fd: 50, focus: false }),
+        keyAt(T_IN, 'cab', EYEC, AHEAD, { cut: true, fp: 62, fd: 54, focus: false }),
+        keyAt(T_IN + 0.55, 'cab', EYEC, AHEAD, { fp: 62, fd: 54, focus: false }),
         keyAt(T_IN + 1.95, 'cab', EYEC, AT_HER, { fp: 58, fd: 48 }),
         keyAt(T.porch - 0.01, 'cab', EYEC, AT_HER, { fp: 55, fd: 45 }),
         keyAt(T.porch, 'porch', PE, AT_TAXI, { cut: true, fp: 66, fd: 58 }),
