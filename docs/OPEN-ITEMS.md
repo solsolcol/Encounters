@@ -597,6 +597,10 @@ LISTED, NOT TOUCHED (outside the finale; never started unasked, v26.12):
    it waits on that clock): the finale's people were measured in his room and hers, which hold the same people.
 7. The offline backup copies wait for his word before they go to his Drive: part 4 (to the tree chapter, 493 MB) and part
    5 (the finale, 149 MB, sha256 544b4b55...ce54d5a17), both in /home/user, verified.
+SINCE BUILD 148 (21 Dec 2026, his R65: "what else is not done yet?"), what only he can give, or no lab here can run:
+8. DON'T MOVE by the phone's own stillness (the hold kind's `motion`, the engine's ninety-seventh seam) has never run on a
+   real phone: no lab here has a phone's motion sensor. Asked of him once, beside the report.
+9. His ear on the music (item 1) and the voices (item 2) stands as it was.
 
 ## D. Not built yet
 

@@ -9421,6 +9421,13 @@ function evQuickFrame(e, o) {
    refusal, no sensor, a desktop or a sensor gone quiet: the finger's drift, as
    before. Absent `motion`, nothing is listened to, asked or read, and the hold kind is exactly as it was */
 const motion = { asked: false, perm: '', on: false, rr: 0, last: 0, seen: false };
+/* (21 Dec 2026, build 149: the engine test's still phone failed alone on build 148 and passed on build 145, the same engine:
+   a frame longer than the sensor's 0.4 s window (this box draws in software; a slow phone hitches at a shader or a collection)
+   holds every sensor event back until it ends, and the frame after it found the sensor "quiet" and handed DON'T MOVE back to
+   the finger, which had wandered: a player who kept still would have failed. The window is the longer of 0.4 s and the gap
+   since the frame before plus 0.15 s (tick keeps it), so a long frame never silences a sensor that is talking, and one that
+   has gone quiet is still found so a frame or two later) */
+let tickGapMs = 0;
 function motionNeedsAsk() {
   try { return !motion.asked && typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function'; }
   catch (err) { return false; }
@@ -9443,7 +9450,7 @@ function motionAsk(then) {
 }
 /* a browser that asks nothing: listened to from the first hold that names `motion` */
 function motionArm() { if (motionNeedsAsk()) return; if (!motion.asked) { motion.asked = true; motion.perm = 'granted'; } if (motion.perm === 'granted') motionListen(); }
-function motionLive() { return motion.seen && performance.now() - motion.last < 400 && touchFirst(); }
+function motionLive() { return motion.seen && performance.now() - motion.last < Math.max(400, tickGapMs + 150) && touchFirst(); }
 /* the hold's verdict from the phone: null where the sensor is not judging (the finger's drift judges), else whether it flinched */
 function motionJudge(e, o) {
   if (!motionLive()) { e.phone = false; e.mOver = 0; return null; }
@@ -25139,6 +25146,8 @@ function tick(now = 0) {
   if (document.hidden) return;
   const gap = state === 'title' ? IDLE_MIN_MS : FRAME_MIN_MS;
   if (gap && now - lastFrame < gap) return;
+  /* (build 149: the gap since the frame before, for motionLive) */
+  tickGapMs = Math.min(2000, Math.max(0, now - lastFrame));
   lastFrame = now;
   if (state !== 'title') stageDirty = true;   // v22.3: a run has been entered on this world (freshStage reads it)
 
