@@ -65,11 +65,11 @@ await p.evaluate(() => {
         Object.defineProperty(m, 'customProgramCacheKey', { configurable: true, get() { return wrapF(cur); }, set(v) { cur = v; } }); } });
     visit(E.scene); visit(E.vmScene); };
   wrapAll(); W.wrapAll = wrapAll;
-  W.on = true; W.t0 = last;
+  W.on = true; W.t0 = last; W.keyOn = true;
   const f = () => {
     const now = performance.now(), c = W.cur;
     if (W.frames.length % 5 === 0) wrapAll();
-    const progs = E.renderer.info.programs || []; for (const q of progs) { const k = q.name + '#' + q.id; if (!seen.has(k)) { seen.add(k); c.names.push(q.name); } }
+    const progs = E.renderer.info.programs || []; for (const q of progs) { const k = q.name + '#' + q.id; if (!seen.has(k)) { seen.add(k); c.names.push(W.on && W.keyOn ? (q.name || '?') + ' {' + String(q.cacheKey || '').replace(/,+/g, ',').slice(0, 260) + '}' : q.name); } }
     let ct = null; try { ct = E.getState() === 'cine' && E.cine && E.cine.t ? +E.cine.t().toFixed(2) : null; } catch (e) {}
     W.frames.push(Object.assign({ at: +(now - W.t0).toFixed(1), ms: +(now - last).toFixed(1), st: E.getState(), ct }, c, { linkMs: +c.linkMs.toFixed(1), compileMs: +c.compileMs.toFixed(1), texMs: +c.texMs.toFixed(1), bufMs: +c.bufMs.toFixed(1) }));
     W.cur = W.fresh(); last = now;
@@ -93,7 +93,7 @@ const heavy = F.filter(q => q.progs || q.link || q.compile || q.texBytes > 4e6 |
 const lines = [`frames ${F.length} from Start to ${done ? 'play' : 'the cap'}; page errors ${errs}`,
   `in the film (cine): ${F.filter(q => q.st === 'cine').length} frames; with a program made ${F.filter(q => q.st === 'cine' && (q.progs || q.link)).length}; with an upload over 4 MB ${F.filter(q => q.st === 'cine' && (q.texBytes > 4e6 || q.bufBytes > 4e6)).length}`,
   'THE HEAVIEST FRAMES (state, film second, frame ms, programs made/linked and ms, textures and MB, buffers and MB, the programs\' kinds):'];
-for (const q of heavy.slice(0, 40)) lines.push(`  ${q.st} t=${q.ct} at ${(q.at / 1000).toFixed(1)}s ms=${q.ms} progs ${q.progs}/${q.link} ${(q.linkMs + q.compileMs).toFixed(0)}ms tex ${q.tex} ${(q.texBytes / 1e6).toFixed(1)}MB ${q.texMs.toFixed(0)}ms buf ${q.buf} ${(q.bufBytes / 1e6).toFixed(1)}MB ${q.bufMs.toFixed(0)}ms ${q.names.join(',').slice(0, 120)}` + (q.st === 'cine' && q.asked.length ? `\n      asked: ${[...new Set(q.asked)].join(' ').slice(0, 400)}` : ''));
+for (const q of heavy.slice(0, 40)) lines.push(`  ${q.st} t=${q.ct} at ${(q.at / 1000).toFixed(1)}s ms=${q.ms} progs ${q.progs}/${q.link} ${(q.linkMs + q.compileMs).toFixed(0)}ms tex ${q.tex} ${(q.texBytes / 1e6).toFixed(1)}MB ${q.texMs.toFixed(0)}ms buf ${q.buf} ${(q.bufBytes / 1e6).toFixed(1)}MB ${q.bufMs.toFixed(0)}ms ${q.names.join(' | ').slice(0, 700)}` + (q.st === 'cine' && q.asked.length ? `\n      asked: ${[...new Set(q.asked)].join(' ').slice(0, 400)}` : ''));
 const OP = await p.evaluate(() => { try { return JSON.parse(JSON.stringify(window.__enc.stage.films.OP || null)); } catch (e) { return null; } });
 if (OP) lines.push('THE OPENING\'S CLOCK: ' + Object.entries(OP).filter(([, v]) => Number.isFinite(v)).sort((x, y) => x[1] - y[1]).map(([k, v]) => k + ' ' + v.toFixed(2)).join(' · '));
 const late = fetches.filter(q => q.at > 0).sort((x, y) => x.at - y.at);

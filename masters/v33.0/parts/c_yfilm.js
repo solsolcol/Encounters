@@ -660,7 +660,9 @@
                      [LOB.x - 2.3, LOB.z - 0.9], [HER_DESK.x, HER_DESK.z]], hi0 = T.out - 0.6, hi1 = hi0 + walkSecs(HERIN, 1.38);
       const fO = WO(OUTW, o0, o1), aO = aheadWalk(OUTW, o0, o1, 2.8, 1.45);
       const AT_DOORS = [LOB.x, 1.45, PL.ST.porch], AT_HALLWAY = [LOB.x - 1.6, 1.4, LOB.z - 3.0];
-      const AT_CLERK = [DESK.x0 - 0.3, 1.55, LOB.z - 3.6], AT_CARDS = [DESK.x1 - 0.25, DESK.top + 0.02, LOB.z - 3.55];
+      /* (build 140's pictures: aimed at the cards on the desk's front edge, his face went out of the top of the picture and the bell
+         filled its middle. The cards are slid across under his hands: the look drops only to his chest, his face kept in) */
+      const AT_CLERK = [DESK.x0 - 0.3, 1.55, LOB.z - 3.6], AT_CARDS = [DESK.x0 - 0.05, 1.36, LOB.z - 3.62];
       const HERDESK = () => f1Head(cast.cheryl, [HER_DESK.x, 1.5, HER_DESK.z], 1.5);
       /* (R68) the lift's bell across the lobby: his eyes go to its doors as they open (b_world.js liftDoors 'L'); she turns and
          goes toward it; then the car going up on nine */
@@ -684,7 +686,10 @@
         return [x, e[1], z]; };
       const AIMH = () => { const a = aV(); return [a[0], a[1], a[2] - skipZ()]; };
       /* her back as he comes up to it: a point between her shoulder blades, where she is walked */
-      const HERBACK = () => { const P = cast.cheryl; if (P && P.ready && P.group.visible) { const g = P.group.position; return [g.x, 1.32, g.z - 0.6]; } return [FL9.x - 0.12, 1.32, FL9.z - 3.7]; };
+      /* (build 140's pictures: aimed past her, the corridor's far end showed over her head on both sides of the join, 30 m away
+         before it and 4 m after. Aimed down at her shoulders from 0.4 m behind, the end is above the picture's top and her back
+         fills its middle on every screen) */
+      const HERBACK = () => { const P = cast.cheryl; if (P && P.ready && P.group.visible) { const g = P.group.position; return [g.x, 1.18, g.z + 0.02]; } return [FL9.x - 0.12, 1.18, FL9.z - 3.1]; };
       const DOORW = [DSTART, [FL9.x - 0.1, ZSHARE + 0.4], [FL9.x + 0.2, dz + 0.4]], d0 = T.zv55o9 + 1.0, d1 = d0 + walkSecs(DOORW, 1.25);
       const INW = [[FL9.x + 0.2, dz + 0.4], [FL9.x + 0.75, dz + 0.05], [WORLD_AT.spawn.x, WORLD_AT.spawn.z]], i0 = T.mine + 0.55, i1 = i0 + walkSecs(INW, 1.1);
       const fD = WO(DOORW, d0, d1), aD = aheadWalk(DOORW, d0, d1, 2, 1.35);
@@ -717,9 +722,12 @@
         keyAt(T.ch55o8 + 0.6, 'cab', EYEC, AT_HER, { fp: 55, fd: 45 }),
         keyAt(T.zv55o8 + 0.5, 'cab', EYEC, AHEAD, { fp: 62, fd: 54, focus: false }),
         /* (R68) the cab's own turn in under the porch, his eyes leading it; the driver as he says the hotel; her door */
+        /* (build 140's pictures: through the windscreen as it turned, the driver's headrest filled the middle of the picture.
+           His eyes go instead past her and out of her window, where the porch's lights slide in and the lobby's lit glass
+           comes to a stop beside her) */
         keyAt(T.porch + 0.6, 'cab', EYEC, AHEAD, { fp: 62, fd: 54, focus: false }),
-        keyAt(T.porch + 2.6, 'turn', EYEC, AT_TURN, { fp: 60, fd: 52, focus: false }),
-        keyAt(T.dr55o1 - 0.2, 'turn', EYEC, AT_TURN, { fp: 60, fd: 52, focus: false }),
+        keyAt(T.porch + 2.4, 'turn', EYEC, AT_WIN, { fp: 60, fd: 52, focus: false }),
+        keyAt(T.dr55o1 - 0.2, 'turn', EYEC, AT_WIN, { fp: 58, fd: 50, focus: false }),
         keyAt(T.dr55o1 + 0.5, 'driver', EYEC, AT_DRV, { fp: 60, fd: 50 }),
         keyAt(T.out - 0.9, 'herdoor', EYEC, AT_HERDOOR, { fp: 60, fd: 50 }),
         keyAt(T.out - 0.01, 'herdoor', EYEC, AT_HERDOOR, { fp: 60, fd: 50 }),
@@ -1371,16 +1379,23 @@
          measured, build 133's first pass: she turns to him as she speaks (herDeskRy) and his eyes go to her face; C's comes 0.8 s
          after the cut, so the shot opens on her) */
       const DLINE = DESK_LINE[k], dst = DLINE ? T[DLINE] : NaN, herDesk = () => f1Head(cast.cheryl, [HER_DESK.x, 1.5, HER_DESK.z], 1.5);
+      /* (R54, R57 and R65, 21 Dec 2026: "a seamless connected movie") the cut to the lobby comes on the lift's bell, heard over
+         the last of the floor above (z_tail.js's cues), and the lobby opens MOVING: his last steps from the lift to the desk
+         (1.5 m, a walker's pace and bob), arriving as the first words there are said; never a still view of the desk cut to */
+      const ARRW = [[FP.desk.eye[0] + 0.5, FP.desk.eye[2] - 1.4], [FP.desk.eye[0], FP.desk.eye[2]]], ar1 = T.lobby + 1.8, ARR = W(ARRW, T.lobby, ar1);
       if (Number.isFinite(dst) && dst - T.lobby < 1.5)
-        keys.push(keyAt(T.lobby, 'lobby', FP.desk.eye, herDesk, { cut: true, fp: 56, fd: 46 }),
-                  keyAt(T.after - 0.01, 'lobby', [FP.desk.eye[0] - 0.2, EYE, FP.desk.eye[2] - 0.1], herDesk, { fp: 54, fd: 44 }));
-      else if (Number.isFinite(dst)) { const m0 = Math.max(T.lobby + 0.3, dst - 0.9), m1 = m0 + 1.0;
-        keys.push(keyAt(T.lobby, 'lobby', FP.desk.eye, DESK2, { cut: true, fp: 60, fd: 50 }),
+        keys.push(keyAt(T.lobby, 'lobby', ARR, herDesk, { cut: true, fp: 56, fd: 46 }),
+                  keyAt(ar1, 'lobby', ARR, herDesk, { fp: 56, fd: 46 }),
+                  keyAt(Math.max(T.after - 0.01, ar1 + 0.2), 'lobby', [FP.desk.eye[0] - 0.2, EYE, FP.desk.eye[2] - 0.1], herDesk, { fp: 54, fd: 44 }));
+      else if (Number.isFinite(dst)) { const m0 = Math.max(ar1 + 0.1, dst - 0.9), m1 = m0 + 1.0;
+        keys.push(keyAt(T.lobby, 'lobby', ARR, DESK2, { cut: true, fp: 60, fd: 50 }),
+                  keyAt(ar1, 'lobby', ARR, DESK2, { fp: 60, fd: 50 }),
                   keyAt(m0, 'lobby', [FP.desk.eye[0] - 0.05, EYE, FP.desk.eye[2] - 0.03], DESK2, { fp: 60, fd: 50 }),
                   keyAt(m1, 'lobby', [FP.desk.eye[0] - 0.1, EYE, FP.desk.eye[2] - 0.05], herDesk, { fp: 56, fd: 46 }),
-                  keyAt(T.after - 0.01, 'lobby', [FP.desk.eye[0] - 0.2, EYE, FP.desk.eye[2] - 0.1], herDesk, { fp: 54, fd: 44 })); }
-      else keys.push(keyAt(T.lobby, 'lobby', FP.desk.eye, DESK2, { cut: true, fp: 60, fd: 50 }),
-                     keyAt(T.after - 0.01, 'lobby', [FP.desk.eye[0] - 0.2, EYE, FP.desk.eye[2] - 0.1], DESK2, { fp: 58, fd: 48 }));
+                  keyAt(Math.max(T.after - 0.01, m1 + 0.2), 'lobby', [FP.desk.eye[0] - 0.2, EYE, FP.desk.eye[2] - 0.1], herDesk, { fp: 54, fd: 44 })); }
+      else keys.push(keyAt(T.lobby, 'lobby', ARR, DESK2, { cut: true, fp: 60, fd: 50 }),
+                     keyAt(ar1, 'lobby', ARR, DESK2, { fp: 60, fd: 50 }),
+                     keyAt(Math.max(T.after - 0.01, ar1 + 0.2), 'lobby', [FP.desk.eye[0] - 0.2, EYE, FP.desk.eye[2] - 0.1], DESK2, { fp: 58, fd: 48 }));
       /* D: seated at his table by the coffee shop's window, laid for one (b_world.js's breakfast room). (M7) The shot opens
          on his phone face up beyond his plate, dark; it lights as her message comes (bkScreen, in the frame below) and the
          lens stays on it while her words are read, then lifts to the chair across from him, empty, and the street through
