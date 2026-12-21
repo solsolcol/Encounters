@@ -4847,9 +4847,9 @@ K.gradeSeam = await (async () => {
   return Object.values(R).every(v => v === true);
 })().catch(e => { console.log('gradeSeam threw', e.message); return false; });
 /* v33.0 (the ninety-eighth seam, R33 of episode 5 chapter 5, the AAA pass's D3): THE DECISION AS A SCENE. The fixture given
-   `decideScene` for a moment: its decision opens drawn over the picture (the class, the sheet's own background a fall of
-   dark from the foot, no line across its top), stepped back from, and the declaration taken away: the next decision as
-   it was */
+   `decideScene` for a moment: its decision opens drawn over the picture (the class; the sheet solid dark behind its words
+   since R35, a soft shadow above it, no line across its top), stepped back from, and the declaration taken away: the next
+   decision as it was */
 K.decideSceneOn = await p.evaluate(async () => {
   const E = window.__enc, C = window.__CHAPTERS__.chtest, R = {};
   const fr = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
@@ -4857,7 +4857,11 @@ K.decideSceneOn = await p.evaluate(async () => {
   C.decideScene = true; E.decide(); await fr(3);
   const d = document.getElementById('decide'), pn = d.querySelector('.panel'), cs = getComputedStyle(pn);
   R.open = E.getState() === 'decide'; R.cls = d.classList.contains('scene');
-  R.fall = /gradient/.test(cs.backgroundImage) && cs.borderTopWidth === '0px';
+  /* (R34 and R35 of episode 5 chapter 5, build 133: "Solid dark behind words", his tap: the sheet behind the question and the
+     answers solid dark, nothing of the picture through the words; a soft shadow above its edge, no line across its top. Build
+     131 drew a fall of dark from the foot, a gradient, which this read until build 133 made it solid) */
+  { const m = /rgba?\(([^)]+)\)/.exec(cs.backgroundColor), v = m ? m[1].split(',').map(Number) : [], a = v.length > 3 ? v[3] : (v.length ? 1 : 0);
+    R.solid = a >= 0.9 && Math.max(v[0] || 0, v[1] || 0, v[2] || 0) < 40 && cs.borderTopWidth === '0px' && /-44px/.test(cs.boxShadow); }
   E.dismissDecision(); await fr(3); R.back = E.getState() === 'play';
   delete C.decideScene; E.decide(); await fr(2); R.plainAgain = !document.getElementById('decide').classList.contains('scene');
   E.dismissDecision(); await fr(2); R.backAgain = E.getState() === 'play';
