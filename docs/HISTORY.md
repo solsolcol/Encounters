@@ -10869,6 +10869,8 @@ What the baseline contains, by release:
 
 ## The sheet, version by version
 
+**v188, PUBLISHED 21 Dec 2026** (`masters/v33.0/masterz-text-v188.xlsx`, sha256 0314bec4...543e224d; id `1he8aGJWL_1nr7kB1hhVbQo0bcuWSNwdW6Ozz6G33aPk`): made by `textsync export` from the tree of episode 5 chapter 5's build 138 (his R55 to R57: the night's own words, no history made up): VOICE LINES 26 added (the opening's talk in the taxi and at the doors, his thought at the second blow, the knock's two, her room's one, the mirror's seven, the four endings' nine) and 3 changed; the other tabs as v187. Uploaded by file reference, read back in one call (tools/sheetgrid.py), 17,645 cells compared, 0 mismatched (tools/sheetcmp.py).
+
 **v187, PUBLISHED 21 Dec 2026** (`masters/v33.0/masterz-text-v187.xlsx`, sha256 c4ec513f...0c9bf81562; id `1QXGHMPAXLcFfBBkXfSx1wmdRZWbGAcpQd9OYAro6zT4`): made by `textsync export` from the tree of episode 5 chapter 5's build 136: v186 with her window text formal (R39): VOICE LINES `voice.ch55t1` and `voice.zv55t1` changed; 17,489 cells read back, 0 mismatched.
 
 **v186, PUBLISHED 21 Dec 2026** (`masters/v33.0/masterz-text-v186.xlsx`, sha256 5131fe09...f50ae10; id `1RmxzHBdbkMrQGrp-OfIe8loF7UwNvrQ562s2MUq2L98`): made by `textsync export` from the tree of episode 5 chapter 5's build 135 (his R37, the finale kept strictly platonic). Against v185: EPISODE 5 3 changed (`e5c5.words.quickHer` "Tap to grab her arm", `quickHerKey` "Press E to grab her arm", `mapCaught` "You grabbed her arm."); VOICE LINES 3 changed (`voice.ch55a6` "Is your new room okay?", `voice.ch55a7` "Same. Still seven?", `voice.ch55c4` "Can we stay down here? Just until it's light."); nothing added or gone. Read back tab by tab: 17,489 cells, 0 mismatched.

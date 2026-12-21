@@ -92,7 +92,7 @@ await p.waitForFunction(() => { const E = window.__enc; return !(E.kit.eventActi
 log('answer', JSON.stringify(await p.evaluate(() => { const F = window.__enc.stage.films.FALL55; return F ? { res: F.res, at: F.at, thud: F.thud } : null; })));
 for (const a of AFTER) { const t = momentOf(a, T); if (t != null) await holdAt(t, a); }
 /* the second film */
-const okB = await p.waitForFunction(() => { const E = window.__enc; return E.getState() === 'cine' && E.stage.films.state().film === 'mirrorB' && E.stage.films.MB; }, null, { polling: 'raf', timeout: 600000 }).then(() => true).catch(() => false);
+const okB = await p.waitForFunction(() => { const E = window.__enc; return E.getState() === 'cine' && E.stage.films.state().film === 'mirrorB' && E.stage.films.MB; }, null, { polling: 100, timeout: 120000 }).then(() => true).catch(() => false);
 if (okB) { const TB = await p.evaluate(() => JSON.parse(JSON.stringify(window.__enc.stage.films.MB)));
   log('mirrorB clock', JSON.stringify(Object.fromEntries(Object.entries(TB).map(([k, v]) => [k, +(+v).toFixed(2)]))));
   for (const a of AT2) { const t = momentOf(a, TB); if (t != null) await holdAt(t, 'B:' + a); } }
