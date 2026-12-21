@@ -1360,6 +1360,25 @@ body.evbrief .soundBtn{visibility:hidden!important}
 #event.low:not(.brief){padding-bottom:max(14px,env(safe-area-inset-bottom))}
 #event.low:not(.brief) .evpanel{background:rgba(7,8,11,.62)}
 #evPrompt{margin:0;font-size:1.12rem;line-height:1.35;min-height:1.4em}
+/* v33.0 · THE NIGHT'S MAP (seam 99, main.js evMapLay): a road down the window, a node a moment: gold where it went well or
+   was his road, a dim red ring where it did not, bone where neither; what happened bright; each road not taken dim behind a
+   small lock (drawn, no word); what it changed in amber */
+#evMap{position:relative;margin:2px 0 10px;padding:0 0 0 28px;text-align:left}
+#evMap::before{content:'';position:absolute;left:9px;top:12px;bottom:12px;width:2px;background:linear-gradient(#6A5630,#2A2F38)}
+#evMap .mrow{position:relative;padding:5px 0 7px}
+#evMap .mnode{position:absolute;left:-25px;top:9px;width:12px;height:12px;border-radius:50%;border:2px solid #A8A08E;background:#0C0E12;box-sizing:border-box}
+#evMap .mrow.good .mnode{background:#E2B85C;border-color:#F4D58E;box-shadow:0 0 10px rgba(226,184,92,.7)}
+#evMap .mrow.bad .mnode{border-color:#B44A3A;background:#1A0C0A}
+#evMap .mwhat{display:block;font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#9AA1B0}
+#evMap .mtook{display:block;font-size:1.02rem;line-height:1.3;color:var(--bone)}
+#evMap .mnot{display:block;position:relative;padding-left:16px;font-size:.92rem;line-height:1.3;color:#727884}
+#evMap .mnot::before{content:'';position:absolute;left:1px;top:.5em;width:8px;height:6px;border-radius:1px;background:#727884}
+#evMap .mnot::after{content:'';position:absolute;left:2.5px;top:.2em;width:5px;height:5px;border:1.5px solid #727884;border-bottom:0;border-radius:4px 4px 0 0;box-sizing:border-box}
+#evMap .mnote{display:block;font-style:italic;font-size:.92rem;line-height:1.3;color:#D9A75A}
+/* (a window drawing a map keeps its picture, smaller, and its rows close: the road is what is read, and a 320 x 568 page
+   held it only by scrolling to CONTINUE, build 131's first pictures) */
+#event.map #evDemo{height:44px;transform:scale(.7);transform-origin:50% 0}
+#event.map #evMap .mrow{padding:3px 0 4px}
 /* v10.3: the briefing's illustration - a tile drawn from the left slot to
    the right one by a fingertip, on a loop, so the drag is SHOWN under the
    title before it is asked for */
@@ -3525,6 +3544,19 @@ body.visionOn #stats{background:rgba(8,10,14,.58);border-radius:12px;padding:10p
 .choice .key{font-family:var(--mono);font-size:1.18rem;font-weight:700;
   color:#9AA1B0;padding-top:1px;min-width:20px}
 .choice:hover .key,.choice:focus-visible .key{color:var(--sodium)}
+/* v33.0 · THE DECISION AS A SCENE (the ninety-eighth seam; R33 of episode 5 chapter 5, the AAA pass's D3: "her face held and
+   slowly pushed in on, the four answers laid over the picture in the film's own style, no window over half the screen"): a
+   chapter declaring `decideScene` has its decision drawn over the picture: no sheet, only a dark fall from the foot up behind
+   the words for their reading, the question in the captions' serif, the answers in light type with a thin gold mark on the
+   one under the finger or the mouse; every size, place and fit the window's own (main.js winFitOne reads the same boxes).
+   Absent, the window exactly as it was */
+#decide.scene .panel{background:linear-gradient(to top,rgba(4,5,8,.9) 0%,rgba(4,5,8,.78) 46%,rgba(4,5,8,.4) 80%,rgba(4,5,8,0) 100%);
+  border-top:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+#decide.scene #qtext{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:1.62rem;line-height:1.26;
+  text-shadow:0 2px 14px rgba(0,0,0,.92),0 0 2px rgba(0,0,0,.9)}
+#decide.scene .choice{color:#E8E4DA;text-shadow:0 1px 8px rgba(0,0,0,.95)}
+#decide.scene .choice:hover,#decide.scene .choice:focus-visible{background:rgba(255,255,255,.06);border-left-color:#D8B56A;color:#FFFFFF}
+#decide.scene .choice:hover .key,#decide.scene .choice:focus-visible .key{color:#D8B56A}
 /* leaving without deciding — the burner is still there when you come back */
 .dclose{background:var(--seal);border:1px solid var(--seal);color:#FFFFFF;
   font-family:var(--ui);font-size:1rem;letter-spacing:.06em;
@@ -5650,6 +5682,8 @@ body.finePtr .galPull,body.finePtr .galEndHint{display:block}
     <span id="evCombo"></span>
     <!-- v9.4: drag and match - items on the left, slots on the right -->
     <div id="evMatch" class="hide"><div class="mcol" id="evSrc"></div><div class="mcol" id="evDst"></div></div>
+    <!-- v33.0 (seam 99): a briefing's map of the night, a road of its moments (main.js evMapLay) -->
+    <div id="evMap" class="hide"></div>
     <p id="evPrompt"></p>
     <span class="track evtrack" id="evTrack"><i id="evBar"></i></span>
     <button id="evBtn" type="button"></button>

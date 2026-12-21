@@ -252,10 +252,13 @@
        on a screen for eight seconds moves its touch's middle by 1 to 2 mm as its contact flattens and lifts, with no flinch in
        it: 14 (2.3 mm) lets a still thumb through, and the startle the probe makes, 26 (4.3 mm), still fails; a mouse held
        still keeps 6) */
-    const dmOpts = (secs) => ({ kind: 'hold', ring: true, secs, grace: 2.5, drift: fine ? 6 : 14, lookTol: 0.06, prompt: fine ? D.stillKey : D.stillTouch, label: D.stillWord, low: true });
+    /* (R33, the AAA pass's C2: "DON'T MOVE by the phone itself") on a phone whose motion sensor is sending, the phone's own
+       turning judges it (the engine's ninety-seventh seam, `motion`): past 45 degrees a second for an eighth of a second is a
+       flinch; anywhere else the finger, as before */
+    const dmOpts = (secs) => ({ kind: 'hold', ring: true, secs, grace: 2.5, drift: fine ? 6 : 14, lookTol: 0.06, prompt: fine ? D.stillKey : D.stillTouch, label: D.stillWord, low: true, motion: { limit: 45 } });
     /* (R32 and R33, 21 Dec 2026: the AAA pass's C4) DON'T MOVE taught where it first comes, with START: the film held on the
        moment the shape is about to press out (a brief of its own: the night's card no longer teaches it) */
-    waitAt(T.dm - 0.05, { kind: 'guard', label: D.stillWord, demo: 'still', brief: fine ? D.stillBriefKey : D.stillBrief }, () => {});
+    waitAt(T.dm - 0.05, { kind: 'guard', label: D.stillWord, demo: 'still', brief: fine ? D.stillBriefKey : D.stillBrief, motion: true }, () => {});
     step(T.dm, () => { if (K && K.pulse) K.pulse({ bpm: 118, erratic: 0.25, secs: 1.2, sound: 'u55heart', vol: 0.6 }); if (K && K.chill) K.chill(0.4, { secs: 1.5, cine: true }); EX.pc = [0.44, 0.6]; });
     /* (M8) the glass under the pressure as the shape presses out of it */
     step(T.dm + 0.6, () => snd('u55bulge', 0.8, -0.2));
@@ -326,14 +329,24 @@
       if (old && !(old in ord)) old = null;
       if (!old || ord[rank] < ord[old]) { try { localStorage.setItem(BEST55, rank); } catch (e) { /* kept nowhere: shown none */ } }
       const best = old && ord[old] < ord[rank] ? old : null;
-      const rows = [W.cardEcho.replace('{n}', String(REC.clean)),
-        REC.flinch === 0 ? W.cardStill : REC.flinch === 1 ? W.cardFlinch1 : W.cardFlinch.replace('{n}', String(REC.flinch)),
-        W.cardQuick.replace('{n}', String(inTime)).replace('{m}', String(quick.length)),
-        W.cardSeen.replace('{n}', String(['1', '2', '3'].filter(c => L.has(c)).length)),
-        W.cardHer.replace('{s}', W.herStates[herState(k, L, REC)])];
-      if (REC.black) rows.push(W.cardBlack);
-      rows.push(best ? W.cardRankBest.replace('{r}', rank).replace('{b}', best) : W.cardRank.replace('{r}', rank));
-      o.brief = rows.join('\n'); REC.rank = rank;
+      /* (R33, the AAA pass's D4: "the night's map at its end: every choice and moment drawn as a road (his own lit, the roads
+         not taken shown locked), each moth and what it changed, then the rank") THE NIGHT AS A ROAD (the engine's ninety-ninth
+         seam, `map`): his two choices, each with the road he did not take locked under it and what it changed; catching her;
+         his answer, the three he did not give locked under it; how Cheryl is; how he played, on one line (the knocking,
+         holding still, the quick moments, the visions: six rows, so a small phone's window holds the road); then the rank,
+         the card's own words */
+      const H = L.has('H'), P = L.has('P'), X = L.has('X'), seen = ['1', '2', '3'].filter(c => L.has(c)).length;
+      const ans = (DATA.choices || []).find(c => c.k === k), others = (DATA.choices || []).filter(c => c.k !== k).map(c => c.text);
+      o.map = [
+        { what: W.mapRoom, took: H ? W.pickHello : W.pickQuiet, not: H ? W.pickQuiet : W.pickHello, note: H ? W.mapHelloNote : null, good: true },
+        { what: W.mapDoor, took: P ? W.pickPipes : W.pickTruth, not: P ? W.pickTruth : W.pickPipes, note: P ? W.mothPipes : W.mothTruth, good: true },
+        { what: W.mapFall, took: X ? W.mapFell : W.mapCaught, good: !X },
+        { what: W.mapAnswer, took: ans ? ans.text : '', not: others, good: true },
+        { what: W.mapHer, took: (s => s.charAt(0).toUpperCase() + s.slice(1) + '.')(W.herStates[herState(k, L, REC)]) },
+        { what: W.mapPlayed, took: W.mapScores.replace('{e}', String(REC.clean)).replace('{q}', String(inTime)).replace('{m}', String(quick.length)).replace('{v}', String(seen))
+            + ' ' + (REC.flinch === 0 ? W.mapHeld : REC.flinch === 1 ? W.mapMoved1 : W.mapMoved.replace('{n}', String(REC.flinch))), good: wrong === 0 }
+      ].concat(REC.black ? [{ what: W.mapBlack, took: W.cardBlack, good: false }] : []);
+      o.brief = best ? W.cardRankBest.replace('{r}', rank).replace('{b}', best) : W.cardRank.replace('{r}', rank); REC.rank = rank;
     });
     api.eventWait(T.black, o, () => {});
   }

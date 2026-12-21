@@ -194,6 +194,7 @@
     fireLight: null,
     daylight: ROOM,
     render: { freePictures: true, grade: GRADES.ROOM },   // (R33: the film's look, the AAA pass's A1; each place's own: GRADES)
+    decideScene: true,   // (R33, the AAA pass's D3: the decision drawn over the picture, the engine's ninety-eighth seam; c_play.js decTick)
     /* SPIRIT VISION (chapter 4's fiftieth seam, as episode 5's chapters tuned it): offered in his room and hers (the plan's
        8): it shows the room in the mirror darker on the banging side, and the night's three glimpses glowing faintly. Its
        own sounds, this chapter's copies (u55vison, u55visoff, its heart, bed and music: v7.1, as e5c4's R79 learned), made
@@ -281,7 +282,7 @@
       quickTitle: 'QUICK',
       quickBrief: 'A ring will close on something. Tap anywhere before it closes.',
       quickBriefKey: 'A ring will close on something. Press E or click before it closes.',
-      stillBrief: 'Something will press out of the glass. Put a finger on the screen and keep it perfectly still until it passes.',
+      stillBrief: 'Something will press out of the glass. Put a finger on the screen and hold the phone perfectly still until it passes.',
       stillBriefKey: 'Something will press out of the glass. Hold Space and keep the mouse perfectly still until it passes.',
       quickHer: 'Tap to catch her',
       quickHerKey: 'Press E to catch her',
@@ -290,10 +291,16 @@
       quickDoor: 'Tap to open the door for her',
       quickDoorKey: 'Press E to open the door for her',
       stillWord: 'Don’t move',
-      stillTouch: 'Keep your finger on the screen. Don’t move it.', stillKey: 'Hold Space. Don’t move the mouse.',
+      stillTouch: 'Keep your finger on the screen. Hold the phone still.', stillKey: 'Hold Space. Don’t move the mouse.',
       changeWhy: 'Your instinct says get out.',
       /* THE NIGHT, the card at the end of every ending (the plan's 9.6): what the night was, its rank, the best kept */
       cardTitle: 'THE NIGHT', cardGo: 'CONTINUE',
+      /* (R33, the AAA pass's D4) THE NIGHT'S MAP: each moment's name over what happened (y_endings.js nightCard) */
+      mapRoom: 'In your room', mapDoor: 'At her door', mapFall: 'When she fell', mapAnswer: 'Your answer', mapHer: 'Cheryl',
+      mapPlayed: 'How you played', mapBlack: 'At the end',
+      mapScores: 'Knocks answered {e} of 6. Quick moments {q} of {m}. Visions {v} of 3.', mapHeld: 'You held still.', mapMoved1: 'You moved once.', mapMoved: 'You moved {n} times.',
+      mapCaught: 'You caught her.', mapFell: 'She fell and hurt her wrist.',
+      mapHelloNote: 'It heard you. The banging came to your wall.',
       cardEcho: 'Rhythms answered: {n} of 6',
       cardStill: 'DON’T MOVE: you held still', cardFlinch: 'DON’T MOVE: you moved {n} times', cardFlinch1: 'DON’T MOVE: you moved once',
       cardQuick: 'Quick moments in time: {n} of {m}',

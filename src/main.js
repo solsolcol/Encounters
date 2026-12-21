@@ -2912,7 +2912,10 @@ function gradeSync() {
   grade.decl = gradeOf(d, GRADE_NONE); grade.cur = gradeOf(grade.decl, GRADE_NONE); grade.from = grade.to = null; grade.t = 1;
   gradeBuild();
 }
-function gradeReset() { grade.src = null; gradeSync(); }
+/* (21 Dec 2026, build 131: it set the source to null, so where the chapter now declares no look (null too) gradeSync saw no
+   change and kept the last chapter's look, drawn over the next chapter after a kitReset; the engine test's gradeSeam `gone`
+   read it, on build 130's run. A source nothing can equal: the declaration is always read again) */
+function gradeReset() { grade.src = undefined; gradeSync(); }
 function kitGrade(o, opts = {}) {
   gradeSync();
   if (!grade.decl) return false;
@@ -7695,6 +7698,32 @@ function evEl() { return $('event'); }
    on the press. Absent by default, so every event already shipped is
    untouched; `layout` is forced to 'button' while briefing so a stray tap
    on the overlay cannot skip what the player is meant to read. */
+/* v33.0 · THE NIGHT'S MAP (the ninety-ninth seam; R33 of episode 5 chapter 5, the AAA pass's D4: "every choice and moment
+   drawn as a road (his own lit, the roads not taken shown locked), each moth and what it changed, then the rank"). A
+   briefing's `map`, rows of { what, took, not, note, good }, drawn under its picture as a road down the window: a line, a
+   node a moment (gold where `good` is true, a dim red ring where it is false, bone where it says neither), what happened
+   bright, each road not taken under it (`not`, a string or a list) dim behind a small lock, what it changed (`note`) in
+   amber; then the briefing's own words. Every word laid as text, never markup (v13.2). Taken away as the briefing ends and
+   as the event closes. The window fits it by measure as it fits any briefing (evWinFit). Absent, nothing drawn */
+function evMapLay(list) {
+  const el = $('evMap'); if (!el) return;
+  const host = evEl();
+  if (!Array.isArray(list) || !list.length) { if (el.firstChild) el.textContent = ''; el.classList.add('hide'); if (host) host.classList.remove('map'); return; }
+  el.textContent = '';
+  const span = (cls, txt) => { const s = document.createElement('span'); s.className = cls; s.textContent = String(txt); return s; };
+  for (const r of list) {
+    if (!r || r.took == null) continue;
+    const row = document.createElement('div'); row.className = 'mrow' + (r.good === true ? ' good' : r.good === false ? ' bad' : '');
+    const node = document.createElement('i'); node.className = 'mnode'; row.appendChild(node);
+    if (r.what) row.appendChild(span('mwhat', r.what));
+    row.appendChild(span('mtook', r.took));
+    for (const n of (Array.isArray(r.not) ? r.not : r.not ? [r.not] : [])) row.appendChild(span('mnot', n));
+    if (r.note) row.appendChild(span('mnote', r.note));
+    el.appendChild(row);
+  }
+  el.classList.toggle('hide', !el.firstChild);
+  if (host) host.classList.toggle('map', !!el.firstChild);   // (the window's own class while a map is drawn: its picture smaller)
+}
 function evBrief() {
   const e = ev, o = e.o, host = evEl();
   e.briefing = true;
@@ -7706,6 +7735,7 @@ function evBrief() {
   document.body.classList.add('evbrief');   // (a window is up: the stylesheet hides the round buttons under it)
   $('evLabel').textContent = o.label || T('event.ready');
   $('evPrompt').textContent = o.brief;
+  evMapLay(o.map);   // v33.0 (seam 99): a road of the moments, where the briefing names one
   $('evNote').textContent = '';
   /* v10.3: a looping ILLUSTRATION under the title — `demo: 'drag'` plays a
      tile being dragged from the left column to the right, over and over,
@@ -8249,6 +8279,7 @@ function evStart() {
 function evBegin() {
   const e = ev, o = e.o, host = evEl();
   if (e.briefing) { e.briefing = false; e.layout = e.layoutReal; e.t = 0; evWinFit(); }   // (the window's own fit is let go: what runs now is not a window)
+  evMapLay(null);   // v33.0 (seam 99): the map is the briefing's
   document.body.classList.remove('evbrief');
   /* v17.6b: `onBegin` — the chapter is told the moment the event really
      starts (START pressed on a briefing, or at once without one), so what
@@ -8258,6 +8289,7 @@ function evBegin() {
     e.begun = true;
     try { o.onBegin(); } catch (err) { console.warn('event onBegin failed', err); }
   }
+  if (o.motion) motionArm();   // (v33.0, seam 97: a browser that asks nothing is listened to from here)
   /* v27.0: HOLD THE ROOM is its briefing: START hands the screen back to play at once (the fifty-second seam) */
   if (e.kind === 'guard') { evResolve({ ok: true, score: 1 }); return; }
   if (!host) return;
@@ -8396,6 +8428,7 @@ function evResolve(extra) {
     $('evSteady')?.classList.add('hide');            // v22.0: and the steady ring with its
     for (const id of ['evCraft', 'evYield', 'evSurface', 'evBreath', 'evGate', 'evSeesaw', 'evTug', 'evRhythm', 'evPick', 'evQuick', 'evStill', 'evEcho']) $(id)?.classList.add('hide');   // v23.0: the hands-on hints with theirs (v26.0: the breath's; v29.0: the seesaw's; v30.0: the tug's)
     $('evMatch').classList.add('hide');
+    evMapLay(null);   // v33.0 (seam 99)
     $('evIcon').textContent = ''; $('evCombo').textContent = '';
     $('evSrc').textContent = ''; $('evDst').textContent = '';
   }
@@ -8615,6 +8648,13 @@ function evPress(x, y, pid, ts, ptype) {
   if (ev && ev.started && !ev.briefing && ev.kind === 'echo') { echoTap(ev, ts); return; }
   const e = ev; if (!e || !e.started || e.down) return;
   if (e.briefing) {                          // v8.7: START closes the briefing; nothing else counts
+    /* (v33.0, seam 97: a finger's START on a briefing that names `motion` (the hold that reads the phone, or the card that
+       teaches it), where the browser asks first, waits for its click, the gesture that may ask; a key or a mouse begins at
+       once, the phone not asked) */
+    if (e.o.motion && (ptype === 'touch' || ptype === 'pen') && motionNeedsAsk()) {
+      if (!e.motionWait) { e.motionWait = true; setTimeout(() => { if (ev === e && e.briefing && e.motionWait) { e.motionWait = false; evBegin(); } }, 1500); }
+      return;
+    }
     const locked = !!document.pointerLockElement;   // (v22.3, L8-1: read before evBegin hands a STEADY drag the pointer back)
     /* (v24.5, R3-1: and the click on START is not the hold — the button still down from it was seeded as the hold on the
        next frame, and spent the red one's riser as a blip; a briefed hold's opening click was let go before START) */
@@ -9302,6 +9342,55 @@ function evQuickFrame(e, o) {
   el.classList.toggle('late', k > 0.7);
 }
 
+/* v33.0 · THE PHONE HELD STILL (the ninety-seventh seam; R33 of episode 5 chapter 5, the AAA pass's C2: "DON'T MOVE by the
+   phone itself. Hold the phone perfectly still (its motion sensor), as Until Dawn used the controller; the finger still the
+   way where a phone has no sensor or says no, the mouse on a desktop"). The hold kind's opt-in `motion: { limit }`: on a
+   device the game treats as a phone or a tablet (touchFirst) whose motion sensor is sending (a devicemotion with a rotation
+   rate within the last 0.4 s), the phone's own turning judges the hold: its rate (degrees a second, the three axes summed,
+   eased over 0.08 s) past `limit` (45 if none is named) for 0.12 s of wall time is a flinch, and the ring tightens and
+   reddens by its share of the limit; the finger must still be down, as the hold kind asks, but its drift is not read. A
+   browser that asks the player's leave (an iPhone's DeviceMotionEvent.requestPermission) is asked by the START of a
+   briefing that names `motion` (the hold's own, or a card before it that teaches it): the press on START waits for its
+   click, the gesture the browser needs, and the briefing ends when the answer comes (or after 1.5 s without a click). A
+   refusal, no sensor, a desktop or a sensor gone quiet: the finger's drift, as
+   before. Absent `motion`, nothing is listened to, asked or read, and the hold kind is exactly as it was */
+const motion = { asked: false, perm: '', on: false, rr: 0, last: 0, seen: false };
+function motionNeedsAsk() {
+  try { return !motion.asked && typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function'; }
+  catch (err) { return false; }
+}
+function motionListen() {
+  if (motion.on) return; motion.on = true;
+  addEventListener('devicemotion', (ev0) => {
+    const r = ev0 && ev0.rotationRate; if (!r) return;
+    const a = Math.abs(+r.alpha || 0) + Math.abs(+r.beta || 0) + Math.abs(+r.gamma || 0); if (!Number.isFinite(a)) return;
+    const now = performance.now(), dt = motion.last ? Math.min(0.2, Math.max(0, (now - motion.last) / 1000)) : 0.016;
+    motion.rr += (a - motion.rr) * (1 - Math.exp(-dt / 0.08)); motion.last = now; motion.seen = true;
+  }, { passive: true });
+}
+/* asked from a gesture's own handler (the click after the press on START); `then` told once, whatever the answer */
+function motionAsk(then) {
+  motion.asked = true;
+  const done = (s) => { motion.perm = s; if (s === 'granted') motionListen(); if (then) { const f = then; then = null; f(); } };
+  try { DeviceMotionEvent.requestPermission().then(s => done(s === 'granted' ? 'granted' : 'denied'), () => done('denied')); }
+  catch (err) { done('denied'); }
+}
+/* a browser that asks nothing: listened to from the first hold that names `motion` */
+function motionArm() { if (motionNeedsAsk()) return; if (!motion.asked) { motion.asked = true; motion.perm = 'granted'; } if (motion.perm === 'granted') motionListen(); }
+function motionLive() { return motion.seen && performance.now() - motion.last < 400 && touchFirst(); }
+/* the hold's verdict from the phone: null where the sensor is not judging (the finger's drift judges), else whether it flinched */
+function motionJudge(e, o) {
+  if (!motionLive()) { e.phone = false; e.mOver = 0; return null; }
+  const lim = Math.max(5, +(o.motion && o.motion.limit) || 45), now = performance.now();
+  e.phone = true; e.mk = Math.min(1, motion.rr / lim);
+  if (motion.rr > lim) { if (!e.mOver) e.mOver = now; return now - e.mOver >= 120; }
+  e.mOver = 0; return false;
+}
+addEventListener('click', () => {
+  const e = ev; if (!e || !e.briefing || !e.motionWait) return;
+  e.motionWait = false; motionAsk(() => { if (ev === e && e.briefing) evBegin(); });
+}, true);
+
 /* v33.0 · DON'T MOVE (the hold kind's opt-in `ring`; the plan's 9.2: "A finger down anywhere and held still ... A move
    past 8 px is a flinch"). Its layer #evStill: a ring centred where the finger came down (the screen's middle before it
    does, and for a key), 44 px inside at rest, tightening to 24 px and warming from bone to amber to red as the finger
@@ -9312,7 +9401,8 @@ function evStillFrame(e, o) {
   const el = $('evStill'); if (!el) return;
   const down = !!e.down && e.downAt >= 0;
   const x = down && Number.isFinite(e.downX) ? e.downX : innerWidth / 2, y = down && Number.isFinite(e.downY) ? e.downY : innerHeight / 2;
-  const k = down ? Math.max(0, Math.min(1, Math.max((e.drift || 0) / Math.max(1, +o.drift || 28), (e.look || 0) / Math.max(1e-3, +o.lookTol || 0.9)))) : 0;
+  const k = down ? (e.phone ? Math.max(0, Math.min(1, e.mk || 0)) : Math.max(0, Math.min(1, Math.max((e.drift || 0) / Math.max(1, +o.drift || 28), (e.look || 0) / Math.max(1e-3, +o.lookTol || 0.9))))) : 0;
+  el.classList.toggle('phone', !!e.phone);   // (v33.0, seam 97: the phone judging)
   el.style.setProperty('--sx', x.toFixed(1) + 'px');
   el.style.setProperty('--sy', y.toFixed(1) + 'px');
   el.style.setProperty('--sk', k.toFixed(3));
@@ -10546,8 +10636,9 @@ function evFrame(dt, dLookX, dLookY) {
       if (o.ring) evStillFrame(e, o);                    // v33.0: DON'T MOVE's ring round the finger
       if (!e.down) { if (e.t > o.grace && e.downAt < 0) evResolve({ ok: false, score: 0 }); break; }
       if (bar) bar.style.width = (100 * Math.min(1, (e.t - e.downAt) / o.secs)).toFixed(1) + '%';
-      if (e.drift > o.drift || e.look > o.lookTol) evResolve({ ok: false, score: 0 });
-      else if (e.t - e.downAt >= o.secs) evResolve({ ok: true, score: 1 });
+      { const mo = o.motion ? motionJudge(e, o) : null;   // (v33.0, seam 97: null, the finger's drift judges as always)
+        if (mo === true || (mo === null && (e.drift > o.drift || e.look > o.lookTol))) evResolve({ ok: false, score: 0 });
+        else if (e.t - e.downAt >= o.secs) evResolve({ ok: true, score: 1 }); }
       break;
     case 'resist': {
       /* v19.4 · A DRAINING BAR (Chad: "The bar should start depleting quickly
@@ -13719,6 +13810,7 @@ const KIT = {
   focus: kitFocus,                 // v33.0: a film's lens focused, what is far from it softened (the ninety-fifth seam)
   shove: kitShove,                 // v31.0: a force pushing HIM back, along the walls, his look tipped and given back (the eighty-fifth seam)
   pressState: () => ({ k: +press.k.toFixed(3), to: press.to, cine: press.cine }),
+  motionState: () => ({ asked: motion.asked, perm: motion.perm, on: motion.on, rr: +motion.rr.toFixed(2), seen: motion.seen, live: motionLive() }),   // v33.0 (seam 97)
   getPulse: () => (kitPulse ? { bpm: kitPulse.bpm, to: kitPulse.to, erratic: kitPulse.erratic } : null),
   hurt: kitHurtSet,                // v11.1: the red frame held, and a bleed per second, until cleared
   /* v11.6: THE BAG, from a chapter. `give` puts an item in the bag and
@@ -24075,6 +24167,7 @@ function startDecision() {
   hint.classList.add('hide');
   edgeTurn = 0;
   ui.decide.classList.remove('hide');
+  ui.decide.classList.toggle('scene', !!CH.decideScene);   // v33.0 (seam 98): the decision drawn over the picture, where declared
   decideOpenedAt = performance.now();
   decisionClockStart();                  // v7.0: a bar, only when the chapter armed one
   document.exitPointerLock?.();

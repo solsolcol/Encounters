@@ -3454,6 +3454,37 @@ K.rhythmAbsent = await p.evaluate(() => { const el = document.getElementById('ev
   K.mothOwnWords = mo2.w === 'Own words' && mo2.on === true;
   await until(() => !document.getElementById('moth').classList.contains('on'), 20000).catch(() => {});
   if (!(K.mothAbsent && K.mothShown && K.mothGone && K.mothOwnWords)) console.log('moth', JSON.stringify({ mo, mo2 }));
+  /* v33.0 · THE NIGHT'S MAP (the ninety-ninth seam, R33 of episode 5 chapter 5, the AAA pass's D4): a briefing that names
+     no `map` draws none; one that names three rows draws them as a road (a gold node where good, a dim red ring where not,
+     bone where neither; the road not taken under its row behind a lock, a list as several; the note), every word as given,
+     the briefing's own words after it; START takes it away with the briefing */
+  {
+    const look = () => p.evaluate(() => { const m = document.getElementById('evMap');
+      return { shown: !!m && !m.classList.contains('hide') && getComputedStyle(m).display !== 'none', rows: m ? [...m.querySelectorAll('.mrow')].map(r => ({
+        cls: r.className, what: (r.querySelector('.mwhat') || {}).textContent || '', took: (r.querySelector('.mtook') || {}).textContent || '',
+        not: [...r.querySelectorAll('.mnot')].map(x => x.textContent), note: (r.querySelector('.mnote') || {}).textContent || '' })) : [],
+        prompt: document.getElementById('evPrompt').textContent }; });
+    await p.evaluate(() => { window.__mapR = undefined; const pr = window.__enc.kit.event({ kind: 'guard', label: 'PLAIN', brief: 'A plain briefing with no map at all.' });
+      if (pr && pr.then) pr.then(r => { window.__mapR = r; }); });
+    await p.waitForFunction(() => document.body.classList.contains('evbrief'), null, { timeout: 30000, polling: 50 }).catch(() => {});
+    const m0 = await look();
+    K.mapAbsent = m0.shown === false && m0.rows.length === 0;
+    await p.evaluate(() => window.__enc.evPress()); await p.waitForFunction(() => window.__mapR !== undefined, null, { timeout: 30000, polling: 50 }).catch(() => {});
+    await p.evaluate(() => { window.__mapR = undefined; const pr = window.__enc.kit.event({ kind: 'guard', label: 'THE NIGHT', brief: 'Your night: S',
+        map: [{ what: 'In your room', took: 'Stay quiet.', not: 'Say: Hello?', note: 'It never heard you.', good: true },
+              { what: 'When she fell', took: 'She fell and hurt her wrist.', good: false },
+              { what: 'Your answer', took: 'Wait outside.', not: ['Leave now.', 'Talk to it.'] }] });
+      if (pr && pr.then) pr.then(r => { window.__mapR = r; }); });
+    await p.waitForFunction(() => document.body.classList.contains('evbrief'), null, { timeout: 30000, polling: 50 }).catch(() => {});
+    const m1 = await look(), R = m1.rows;
+    K.mapShown = m1.shown && R.length === 3 && /good/.test(R[0].cls) && /bad/.test(R[1].cls) && !/good|bad/.test(R[2].cls)
+      && R[0].what === 'In your room' && R[0].took === 'Stay quiet.' && R[0].not.length === 1 && R[0].not[0] === 'Say: Hello?' && R[0].note === 'It never heard you.'
+      && R[1].not.length === 0 && R[1].note === '' && R[2].not.join('|') === 'Leave now.|Talk to it.' && m1.prompt === 'Your night: S';
+    await p.evaluate(() => window.__enc.evPress()); await p.waitForFunction(() => window.__mapR !== undefined, null, { timeout: 30000, polling: 50 }).catch(() => {});
+    const m2 = await look();
+    K.mapGoneAfter = m2.shown === false && m2.rows.length === 0;
+    if (!(K.mapAbsent && K.mapShown && K.mapGoneAfter)) console.log('map', JSON.stringify({ m0, m1, m2 }));
+  }
   /* v30.0 (R33, opt-in): EACH BAR TOLD ONCE, IN ORDER, AS ITS HEAD COMES INTO VIEW: never before a whole crossing (1.5 s here)
      ahead of its head, and before its head reaches its circle; a chord's two told in lane order; no run above ever asked for it
      (each of their checks unchanged) */
@@ -4510,6 +4541,8 @@ out.decisionOpens = await p.evaluate(() => {
   window.__enc.interactPile();
   return window.__enc.getState() === 'decide';
 });
+/* v33.0 (seam 98): a chapter that declares no `decideScene` has its decision as it always was */
+K.decideSceneAbsent = await p.evaluate(() => !document.getElementById('decide').classList.contains('scene'));
 out.fixtureWords = await p.evaluate(() =>
   (document.getElementById('qtext')?.textContent || '').includes('marker on the floor'));
 
@@ -4784,6 +4817,24 @@ K.gradeSeam = await (async () => {
   console.log('gradeSeam', JSON.stringify({ R, hf: [hf(A), hf(B), hf(C0), hf(D)].map(v => +v.toFixed(2)), spread: [spread(A), spread(C0)].map(v => +v.toFixed(2)) }));
   return Object.values(R).every(v => v === true);
 })().catch(e => { console.log('gradeSeam threw', e.message); return false; });
+/* v33.0 (the ninety-eighth seam, R33 of episode 5 chapter 5, the AAA pass's D3): THE DECISION AS A SCENE. The fixture given
+   `decideScene` for a moment: its decision opens drawn over the picture (the class, the sheet's own background a fall of
+   dark from the foot, no line across its top), stepped back from, and the declaration taken away: the next decision as
+   it was */
+K.decideSceneOn = await p.evaluate(async () => {
+  const E = window.__enc, C = window.__CHAPTERS__.chtest, R = {};
+  const fr = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+  if (E.getState() !== 'play') return false;
+  C.decideScene = true; E.decide(); await fr(3);
+  const d = document.getElementById('decide'), pn = d.querySelector('.panel'), cs = getComputedStyle(pn);
+  R.open = E.getState() === 'decide'; R.cls = d.classList.contains('scene');
+  R.fall = /gradient/.test(cs.backgroundImage) && cs.borderTopWidth === '0px';
+  E.dismissDecision(); await fr(3); R.back = E.getState() === 'play';
+  delete C.decideScene; E.decide(); await fr(2); R.plainAgain = !document.getElementById('decide').classList.contains('scene');
+  E.dismissDecision(); await fr(2); R.backAgain = E.getState() === 'play';
+  if (!Object.values(R).every(v => v === true)) console.log('decideScene parts', JSON.stringify(R));
+  return Object.values(R).every(v => v === true);
+}).catch(() => false);
 /* v31.0 (seam 85): kitReset ends a shove still pushing, its delta on his look taken off (here, among the resets in play:
    in the shove's own block it cleared what later checks read) */
 {
@@ -4847,7 +4898,7 @@ K.tagGoneWithChapter = await p.evaluate(() => {
     if (!ok) console.log('tag phone ' + name + ' parts:', JSON.stringify(r));
     return ok;
   };
-  for (const k of ['badgeDownAbsent', 'badgeDownOn', 'badgeDownOnce', 'badgeDownUnderStick', 'tagPhoneOpen', 'tagPhoneStaleFinger', 'tagPhoneStick', 'tagPhoneNoLook', 'tagPhonePickInStickHalf', 'tagPhoneButton', 'tagHudPhone', 'tagHudLowPhone',
+  for (const k of ['badgeDownAbsent', 'badgeDownOn', 'badgeDownOnce', 'badgeDownUnderStick', 'motionAbsent', 'motionStill', 'motionFlinch', 'motionQuiet', 'tagPhoneOpen', 'tagPhoneStaleFinger', 'tagPhoneStick', 'tagPhoneNoLook', 'tagPhonePickInStickHalf', 'tagPhoneButton', 'tagHudPhone', 'tagHudLowPhone',
                    'tagPartyShown', 'tagCallSeam', 'tagArtSeam', 'tagWideSeam', 'tagPartyFilm', 'tagPartyTap', 'tagPartyHere', 'tagPartyLock', 'tagPartyAsk', 'tagPartyTab', 'tagPartyHudPhone', 'tagPartyHudLowPhone', 'tagPartyHudWide', 'tagArrowClear', 'tagArrowBy',
                    'tagSlowSeam', 'popSeam', 'cutInWide', 'cutInSeam', 'barsSeam']) K[k] = false;
   try {
@@ -4906,6 +4957,46 @@ K.tagGoneWithChapter = await p.evaluate(() => {
       if (!K.badgeDownUnderStick) console.log('badgeDownUnderStick parts:', JSON.stringify({ held, b2, c1, c2 }));
       await pEval(`st.switchBadgeDown(false); const y = E.yaw; y.position.x = arg.x; y.position.z = arg.z; y.rotation.y = arg.r; await frames(3); return true;`, home);
       await pp.waitForTimeout(400); }
+    /* ---- v33.0 (the ninety-seventh seam): THE PHONE HELD STILL (the hold kind's `motion`, R33 of episode 5 chapter 5, the AAA
+       pass's C2). On this phone page (touchFirst) a sensor is played as a phone's sends (a devicemotion with a rotation rate
+       every 50 ms, from the page) and the finger held by a real touch (CDP). ABSENT: nothing listened to, and a phone turning
+       fast passes a finger held still. DECLARED: the phone's own turning judges: a phone held still passes a finger that
+       wanders past the drift, the ring saying the phone judges; a sharp turn (150 degrees a second) is a flinch; a sensor gone
+       quiet hands the judgement back to the finger, whose wander then fails. Each hold run alone, its answer read */
+    {
+      const feed = (rate) => pEval(`if (window.__mfeed) clearInterval(window.__mfeed); window.__mfeed = null; window.__mrate = arg;
+        if (arg != null) window.__mfeed = setInterval(() => window.dispatchEvent(new DeviceMotionEvent('devicemotion', { rotationRate: { alpha: window.__mrate, beta: 0, gamma: 0 }, interval: 50 })), 50);
+        return true;`, rate);
+      const hold = async (o, script) => {
+        await pEval(`window.__mres = undefined; window.__mphone = false; const pr = E.kit.event(arg); if (pr && pr.then) pr.then(r => { window.__mres = r || null; }, () => { window.__mres = null; });
+          return E.kit.eventActive();`, o);
+        await script();
+        const done = await pUntil(`return window.__mres !== undefined;`, 120000);
+        const r = await pEval(`return { r: window.__mres, m: E.kit.motionState(), phone: window.__mphone };`);
+        return Object.assign({ done }, r);
+      };
+      const watchPhone = () => pEval(`const el = document.getElementById('evStill'); if (el && el.classList.contains('phone')) window.__mphone = true; return true;`);
+      let ts = Date.now() / 1000;
+      await feed(200);
+      const A = await hold({ kind: 'hold', ring: true, secs: 1.0, grace: 5, drift: 14 }, async () => {
+        ts = Date.now() / 1000; await touch('touchStart', [[195, 520, 3]], ts); await pp.waitForTimeout(2500); await touch('touchEnd', [], ts + 30); });
+      K.motionAbsent = A.done && !!A.r && A.r.ok === true && A.m.on === false && A.m.asked === false;
+      await feed(3);
+      const B = await hold({ kind: 'hold', ring: true, secs: 1.0, grace: 5, drift: 14, motion: { limit: 45 } }, async () => {
+        ts = Date.now() / 1000; await touch('touchStart', [[195, 520, 4]], ts); await pp.waitForTimeout(300);
+        await touch('touchMove', [[235, 520, 4]], ts + 0.3); await watchPhone(); await pp.waitForTimeout(2500); await watchPhone(); await touch('touchEnd', [], ts + 30); });
+      K.motionStill = B.done && !!B.r && B.r.ok === true && B.m.on === true && B.m.live === true && B.phone === true;
+      const C = await hold({ kind: 'hold', ring: true, secs: 3.0, grace: 5, drift: 14, motion: { limit: 45 } }, async () => {
+        ts = Date.now() / 1000; await touch('touchStart', [[195, 520, 5]], ts); await pp.waitForTimeout(600); await feed(150); await pp.waitForTimeout(2500); await touch('touchEnd', [], ts + 30); });
+      K.motionFlinch = C.done && !!C.r && C.r.ok === false;
+      await feed(null); await pp.waitForTimeout(800);
+      const D = await hold({ kind: 'hold', ring: true, secs: 1.5, grace: 5, drift: 14, motion: { limit: 45 } }, async () => {
+        ts = Date.now() / 1000; await touch('touchStart', [[195, 520, 6]], ts); await pp.waitForTimeout(300);
+        await touch('touchMove', [[245, 520, 6]], ts + 0.3); await pp.waitForTimeout(2500); await touch('touchEnd', [], ts + 30); });
+      K.motionQuiet = D.done && !!D.r && D.r.ok === false && D.m.live === false;
+      if (!(K.motionAbsent && K.motionStill && K.motionFlinch && K.motionQuiet)) console.log('motion parts:', JSON.stringify({ A, B, C, D }));
+      await pp.waitForTimeout(400);
+    }
     /* a finger down on the stick's half BEFORE the mode opens */
     await touch('touchStart', [[80, 700, 1]]);
     await touch('touchMove', [[80, 694, 1]]);

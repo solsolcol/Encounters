@@ -388,6 +388,34 @@
       if (getState() === 'play') startDecision();
     }
 
+    /* ================================================================ (R33, the AAA pass's D3: "the decision as a scene: her face
+       held and slowly pushed in on") THE QUESTION AS A SHOT: as the decision opens his eyes go to her face (eased over 1.4 s
+       from wherever they were; he cannot look round while it is open) and the lens closes on it slowly over the question
+       (from the world's 72 degrees to 50, over 24 s), the window drawn over the picture (a_head.js decideScene). Stepping back
+       gives the lens back over 0.6 s and leaves his eyes where they are; a pick hands the lens to its film */
+    const DEC55 = { on: false, t: 0, y0: 0, p0: 0, hb: undefined };
+    const wrapPI = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+    function decTick(wdt, st) {
+      const P = cast.cheryl;
+      if (st === 'decide' && decOpen) {
+        if (!DEC55.on) { DEC55.on = true; DEC55.t = 0; DEC55.y0 = yaw.rotation.y; DEC55.p0 = pitch.rotation.x; if (kit && kit.lens) kit.lens(50, { secs: 24 }); }
+        DEC55.t += Math.max(0, Math.min(0.1, wdt || 0));
+        if (P && P.ready && P.group.visible) {
+          /* (her head itself, read from its bone each frame: where she stands left her face at the frame's left edge, her take
+             holding her head off her feet, build 131's pictures) */
+          if (DEC55.hb === undefined) { DEC55.hb = null; if (P.bone) for (const n in P.bone) if (/^(mixamorig:?)?Head$/.test(n)) { DEC55.hb = P.bone[n]; break; } }
+          const g = P.group.position, hp = DEC55.hb ? DEC55.hb.getWorldPosition(_hv) : _hv.set(g.x, g.y + 1.47, g.z);
+          const dx = hp.x - yaw.position.x, dz = hp.z - yaw.position.z, dy = hp.y + 0.05 - yaw.position.y;
+          /* (her face held in the picture's upper part, above the window: the look aimed below it by the angle that puts it
+             0.42 of the half-height above the middle at the lens of this moment, so it stays there as the lens closes;
+             aimed at her face, it stood behind the question on a phone, build 131's first pictures) */
+          const up = Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * 0.42);
+          const ty = Math.atan2(-dx, -dz), tp = Math.atan2(dy, Math.hypot(dx, dz)) - up, u = smo(c01(DEC55.t / 1.4));
+          yaw.rotation.y = DEC55.y0 + wrapPI(ty - DEC55.y0) * u; pitch.rotation.x = DEC55.p0 + (tp - DEC55.p0) * u;
+        }
+      } else if (DEC55.on) { DEC55.on = false; if (st === 'play' && kit && kit.lens) kit.lens(null, { secs: 0.6 }); }
+    }
+
     /* ================================================================ THE PLAY'S DRAWN THINGS (each frame, whatever the state):
        his curtains drawn as he asked, eased on wall time */
     const curt55 = { name: 'r914', k: 0, want: 0, secs: 1.6 };
@@ -552,7 +580,7 @@
     /* ================================================================ THE PLAY'S FRAME (d_play.js calls it every frame of
        play, after the line queue; the effects' every frame whatever the state) */
     function storyTick(wdt) { strainTick(wdt); bangTick(); ambTick(); }
-    function fxTick(wdt, st) { flTick(wdt, st); curtTick(wdt, st); glimTick(wdt, st); bedsTick(wdt, st);
+    function fxTick(wdt, st) { flTick(wdt, st); curtTick(wdt, st); glimTick(wdt, st); decTick(wdt, st); bedsTick(wdt, st);
       WORLD.bagOn(play.found.has('b') || (phase != null && phase !== 'room')); }   // (build 7: his backpack on the rack once he has put it down)
 
     /* ---------------------------------------------------------------- a phase set from outside (a probe; the walk test's
@@ -570,7 +598,7 @@
     }
     function applyPhase(saved) {
       const R = readMark(saved);
-      phase = R.p; play.run++; play.busy = false; play.found = new Set(R.found); decOpen = false;
+      phase = R.p; play.run++; play.busy = false; play.found = new Set(R.found); decOpen = false; DEC55.on = false; DEC55.hb = undefined;
       lineQ.length = 0; speakReset(); dropTodo();
       if (kit && kit.captions) kit.captions(null);
       if (kit && kit.eventActive && kit.eventActive() && kit.abortEvent) kit.abortEvent();
@@ -583,7 +611,7 @@
       else askBegin();
     }
     function storyReset() {
-      play.run++; play.busy = false; play.found = new Set(); decOpen = false;
+      play.run++; play.busy = false; play.found = new Set(); decOpen = false; DEC55.on = false; DEC55.hb = undefined;
       recReset(); exReset();
       soundReset();
       if (kit && kit.captions) kit.captions(null);

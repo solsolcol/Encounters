@@ -38,6 +38,30 @@ for (const f of files) {
     TEXTS.push({ ch, key: m[1], text: s });
   }
 }
+/* (v33.0, build 131: the night's map, the engine's ninety-ninth seam: a briefing that is a road of rows (main.js evMapLay),
+   episode 5 chapter 5's card at the night's end. Its words from the chapter file as every briefing's are: its six rows laid
+   at their longest (his Hello and its note, the pipes and their note, the fall, the longest answer with the other three
+   locked under it, Cheryl gone home, how he played with a flinch counted), the rank with a best after it) */
+{
+  const src = fs.readFileSync(path.join(chapDir, 'e5', 'e5c5.js'), 'utf8');
+  const w = (k) => { const m = new RegExp('\\b' + k + "\\s*:\\s*('(?:[^'\\\\\\n]|\\\\.)*')").exec(src); return m ? (new Function('return ' + m[1]))() : null; };
+  const herStates = (() => { const m = /herStates\s*:\s*(\[[^\]]*\])/.exec(src); return m ? (new Function('return ' + m[1]))() : []; })();
+  const answers = [...src.matchAll(/\{ k: '([A-D])', text: ('(?:[^'\\\n]|\\.)*')/g)].map(m => (new Function('return ' + m[2]))());
+  const need = ['mapRoom', 'mapDoor', 'mapFall', 'mapAnswer', 'mapHer', 'mapPlayed', 'mapScores', 'mapMoved', 'mapHelloNote', 'pickHello', 'pickQuiet',
+                'pickTruth', 'pickPipes', 'mothPipes', 'mapFell', 'cardHer', 'cardRankBest', 'cardGo'];
+  const W = Object.fromEntries(need.map(k => [k, w(k)]));
+  if (need.every(k => typeof W[k] === 'string') && answers.length === 4 && herStates.length) {
+    const longest = answers.reduce((x, y) => (y.length > x.length ? y : x));
+    const rows = [
+      { what: W.mapRoom, took: W.pickHello, not: W.pickQuiet, note: W.mapHelloNote, good: true },
+      { what: W.mapDoor, took: W.pickPipes, not: W.pickTruth, note: W.mothPipes, good: true },
+      { what: W.mapFall, took: W.mapFell, good: false },
+      { what: W.mapAnswer, took: longest, not: answers.filter(x => x !== longest), good: true },
+      { what: W.mapHer, took: (s => s.charAt(0).toUpperCase() + s.slice(1) + '.')(herStates.reduce((x, y) => (y.length > x.length ? y : x))) },
+      { what: W.mapPlayed, took: W.mapScores.replace('{e}', '5').replace('{q}', '2').replace('{m}', '3').replace('{v}', '2') + ' ' + W.mapMoved.replace('{n}', '2'), good: false }];
+    TEXTS.push({ ch: 'e5c5', key: 'nightMap', text: W.cardRankBest.replace('{r}', 'B').replace('{b}', 'A'), map: rows, go: W.cardGo });
+  } else console.log('the night map: its words were not all found in the chapter file', JSON.stringify(Object.keys(W).filter(k => typeof W[k] !== 'string')), answers.length);
+}
 const file = path.join(OUT, (touch ? 'phone' : 'desk') + '.jsonl');
 const done = new Set();
 if (fs.existsSync(file)) for (const l of fs.readFileSync(file, 'utf8').split('\n')) { if (!l.trim()) continue; try { const r = JSON.parse(l); done.add(r.ch + '|' + r.key + '|' + r.n); } catch { } }
@@ -64,7 +88,8 @@ for (const t of todo) {
   const one = (async () => {
     await run(`K.abortEvent();`);
     await p.waitForFunction(() => !window.__enc.kit.eventActive(), null, { timeout: 15000, polling: 100 }).catch(() => { });
-    await run(`window.__briefEv = K.event({ kind: 'timed', open: 600, close: 900, label: 'HOW IT IS PLAYED', brief: arg });`, t.text);
+    if (t.map) await run(`window.__briefEv = K.event({ kind: 'guard', label: 'THE NIGHT', demo: 'night', brief: arg.text, briefButton: arg.go, map: arg.map });`, t);
+    else await run(`window.__briefEv = K.event({ kind: 'timed', open: 600, close: 900, label: 'HOW IT IS PLAYED', brief: arg });`, t.text);
     await p.waitForFunction(() => { const e = window.__enc.kitDebug().event || {}; return e.started && e.briefing; }, null, { timeout: 20000, polling: 100 });
     const rec = { ch: t.ch, key: t.key, n: t.n, len: t.text.length, lines: t.text.split('\n').length, sizes: [] };
     for (const [w, h] of SIZES) {
