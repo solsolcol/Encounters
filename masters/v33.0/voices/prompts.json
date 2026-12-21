@@ -64,6 +64,24 @@
   "prompt": "[calm] The hotel gave us separate rooms beside each other. After checking in, we each went into our own.",
   "say": "The hotel gave us separate rooms beside each other. After checking in, we each went into our own."
  },
+ "ch55t1": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[cheerful] My window faces the train. Yours?",
+  "say": "My window faces the train. Yours?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "zv55t1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[warm] Mine too.",
+  "say": "Mine too."
+ },
  "zv55r1": {
   "who": "zv",
   "voice": "bP8FJDHmWVEgXJDitdQd",
@@ -876,5 +894,19 @@
   "model": "eleven_v3",
   "prompt": "[ashamed] I told her it was the pipes.",
   "say": "I told her it was the pipes."
+ },
+ "zv55e1": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[reflective] I could receive the signal. Something could speak through me.",
+  "say": "I could receive the signal. Something could speak through me."
+ },
+ "zv55e2": {
+  "who": "zv",
+  "voice": "bP8FJDHmWVEgXJDitdQd",
+  "model": "eleven_v3",
+  "prompt": "[reflective] But actually understanding what was said needs another level of cultivation entirely.",
+  "say": "But actually understanding what was said needs another level of cultivation entirely."
  }
 }

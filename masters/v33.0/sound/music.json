@@ -102,5 +102,29 @@
   "kind": "piece",
   "where": "the season's close: End of Season 1. Thank you for playing.",
   "prompt": "Instrumental closing theme, 52 seconds, for the end of a season of a spiritual horror-drama game. It gathers warmth slowly: low strings, soft piano and a gentle khim (Thai hammered dulcimer) melody, rising to a quietly moving, grateful swell in D major, then settling into a calm final chord that fades. Sincere and hopeful, never triumphant. Starts softly at once, no silence. No vocals, no drums."
+ },
+ {
+  "name": "u55themeA",
+  "secs": 100,
+  "takes": 2,
+  "kind": "piece",
+  "where": "THE FINALE'S THEME (R33's E1), candidate A for his ear: the opening titles over Bangkok at night and the season's credits",
+  "prompt": "Instrumental main theme, 100 seconds, for the season finale of a spiritual horror-drama set in Southeast Asia. A haunting, memorable eight-bar melody on a Thai khim (hammered dulcimer), first alone and soft, then answered by a solo cello, over low sustained strings and a slow pulse like a heartbeat. It grows into a full, sorrowful and beautiful swell with strings and piano, then thins back to the khim alone and ends on a quiet unresolved note. A minor, about 70 BPM. Starts at once, no silence. No vocals, no drum kit."
+ },
+ {
+  "name": "u55themeB",
+  "secs": 100,
+  "takes": 2,
+  "kind": "piece",
+  "where": "THE FINALE'S THEME (R33's E1), candidate B for his ear",
+  "prompt": "Instrumental main theme, 100 seconds, for a supernatural drama set in Bangkok at night. Slow, melancholy and mysterious: a solo piano plays a simple, memorable melody, joined by a Thai saw u fiddle and soft strings, with distant temple bell strikes and a deep low pulse underneath. It rises to an emotional, cinematic swell, then falls back to the piano alone and ends softly. D minor, about 66 BPM. Starts at once, no silence. No vocals, no drum kit."
+ },
+ {
+  "name": "u55mrise",
+  "secs": 42,
+  "takes": 2,
+  "kind": "exchange",
+  "where": "THE EXCHANGE'S RISING LAYER (R33's E2): under ANSWER IT, louder round by round, a loop",
+  "prompt": "Instrumental tension music bed for a supernatural standoff in a dark hotel room. A low pulsing string ostinato at 100 BPM, nervous tremolo violins, a deep sub drone and a soft low hit every two bars; dark, relentless and pressing, the same loudness from the first second to the last, no build, no drop, no silence and no ending, so it can loop. No vocals, no drum kit."
  }
 ]

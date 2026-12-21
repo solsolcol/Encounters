@@ -430,5 +430,50 @@
   "family": "loop",
   "where": "a glimpse's thing in Spirit Vision: a faint hum, louder nearer, to be found by (R33's C4)",
   "prompt": "A faint shimmering crystalline hum, like a wet finger slowly circling the rim of a wine glass, soft, steady and eerie, no voice"
+ },
+ {
+  "name": "u55passby",
+  "secs": 6.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the hotel at one in the morning (R33's E3): two guests passing outside his door with a suitcase, heard through it (the chapter clock)",
+  "prompt": "Muffled footsteps of two hotel guests walking past outside a closed room door on a carpeted corridor late at night, a wheeled suitcase rolling with them, heard from inside the room through the door, passing from one side to the other and fading, quiet, no voices"
+ },
+ {
+  "name": "u55herbreath",
+  "secs": 8,
+  "loop": true,
+  "takes": 2,
+  "family": "loop",
+  "where": "Cheryl's fear heard (R33's E3): her breathing, close, while she is frightened beside him",
+  "prompt": "A young woman's frightened, shaky breathing, close, quick shallow breaths through the mouth, trying to stay quiet, steady and even from start to end, no words"
+ },
+ {
+  "name": "u55sob",
+  "secs": 2.5,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "Cheryl's swallowed sob (R33's E3)",
+  "prompt": "A young woman stifling a sob: a short caught breath and a swallowed cry, close and quiet, no words"
+ },
+ {
+  "name": "u55zbreath",
+  "secs": 8,
+  "loop": true,
+  "takes": 2,
+  "family": "loop",
+  "where": "his own breath in the tense moments (R33's E3): DON'T MOVE, the quiet before a quick moment",
+  "prompt": "A man's slow, controlled breathing through the nose, tense and steady, close, deep breaths in and out, even from start to end, no words"
+ },
+ {
+  "name": "u55herwalk",
+  "secs": 3.5,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "Cheryl's footsteps on the carpet as she hurries (R33's E3)",
+  "prompt": "Soft hurried footsteps of a woman in hotel slippers on a carpeted floor, six steps, close, no voice"
  }
 ]

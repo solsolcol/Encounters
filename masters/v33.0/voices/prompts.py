@@ -49,6 +49,8 @@ TAG = {
  'ch55d4': 'hurt', 'zv55d2': 'ashamed', 'ch55d5': 'shaken', 'ck55d1': 'polite', 'zv55d3': 'remorseful', 'ch55d6': 'cold',
  # under the four cards
  'zv55A': 'calm', 'zv55B': 'regretful', 'zv55C': 'regretful', 'zv55D': 'ashamed',
+ # (R33, the AAA pass: F2, her first message in his room and his reply; F4, his last thought at the season's dawn)
+ 'ch55t1': 'cheerful', 'zv55t1': 'warm', 'zv55e1': 'reflective', 'zv55e2': 'reflective',
 }
 
 
