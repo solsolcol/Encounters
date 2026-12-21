@@ -5125,9 +5125,13 @@
          (e5c5stall.mjs, 1.2 s on the lab's software renderer; dbgmir: the mirrors' and the room's, on the screen and in a
          mirror's picture, with no light) */
       const mwAll = (r, sc, cam, bare) => {
-        const hid = [], cull = [], prevT = r.getRenderTarget(), sci = r.getScissorTest(), sv = new THREE.Vector4(); r.getScissor(sv);
-        sc.traverse(o => { if (bare && o.isLight && !o.isAmbientLight && o.visible) { hid.push(o); o.visible = false; }
-          else if ((o.isMesh || o.isPoints || o.isLine || o.isSprite) && o.frustumCulled) { cull.push(o); o.frustumCulled = false; } });
+        const hid = [], cull = [], shown = [], prevT = r.getRenderTarget(), sci = r.getScissorTest(), sv = new THREE.Vector4(); r.getScissor(sv);
+        /* (build 147) every hidden thing shown HERE for this drawing, not left to the engine's warm: what that pass shows, the
+           world's own tick may have hidden again before this hook ran (a place the lens is not in); drawn by hand in the
+           live page this way (dbgbare), the wet road gained the very no-light picture program play went on to make */
+        sc.traverse(o => { if (o.isLight) { if (bare && !o.isAmbientLight && o.visible) { hid.push(o); o.visible = false; } }
+          else { if (!o.visible) { shown.push(o); o.visible = true; }
+            if ((o.isMesh || o.isPoints || o.isLine || o.isSprite) && o.frustumCulled) { cull.push(o); o.frustumCulled = false; } } });
         const prevAuto = r.shadowMap.autoUpdate; r.shadowMap.autoUpdate = false;   // (as a mirror's own drawing: no shadow pass inside it)
         /* (build 146) and with the world's own tick held off (worldBR, below: before every drawing of the scene it shows only
            the place the lens stands in): run inside the warm's drawing, from a lens in his room, it hid the street and the
@@ -5142,7 +5146,7 @@
           if (bare) { r.setRenderTarget(null); r.setScissorTest(true); r.setScissor(0, 0, 1, 1); r.render(sc, cam); }
         } finally {
           r.setScissor(sv); r.setScissorTest(sci); r.setRenderTarget(prevT); MIR.busy = false; r.shadowMap.autoUpdate = prevAuto; sc.onBeforeRender = sBR;
-          for (const o of hid) o.visible = true; for (const o of cull) o.frustumCulled = true;
+          for (const o of hid) o.visible = true; for (const o of cull) o.frustumCulled = true; for (const o of shown) o.visible = false;
           const vp = cam && cam.viewport; if (vp !== undefined) r.state.viewport(vp);
         }
       };
