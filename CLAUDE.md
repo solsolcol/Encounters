@@ -2147,7 +2147,7 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
    declaration (since 20 Nov; episode 5 chapter 4 entered from chapter 3 had no sound at all in it), and episode 5 chapters 1 to 3
    given Spirit Vision's bed, music and heart. Builds 129 to 137 (21 Dec 2026, R33 to R50): the AAA pass's waves, kept platonic
    (R37), the banging heard and marked with the mirror shaking (R48, R50), the windows' walls whole (R49), her deeper in the
-   lobby's chair (R38). Build 138 (21 Dec 2026, R52, R55 to R63): 26 new lines of the night itself (no history made up),
+   lobby's chair (R38). Build 138 (21 Dec 2026, R52, R55 to R63; live, deploy 6b297bbbc25b8d83e556b2b6): 26 new lines of the night itself (no history made up),
    the knock, the mirror and the opening each one take, her fall made again from Meshy's Shot_and_Slow_Fall_Backward,
    chosen by her joints and her skin (tools/probes/skinfold.mjs, new: a fall with the arms out wide folded her armpits
    into flaps, R59 to R61). HIS R41 TO R47 AND R51 TO R54 (the films shot as one connected movie, an auteur's framing; the
