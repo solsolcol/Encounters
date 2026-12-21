@@ -135,6 +135,85 @@ if (process.env.SOLVE) {
   }
   log('errors', errs.length); await b.close(); process.exit(0);
 }
+/* (FIT=1, R38 of the finale, 21 Dec 2026: "She is still floating off the sofa or chair. Cant you move her into the chair more
+   without her legs clipping into it?". THE CHAIR FITTED TO HER: her body is read at each moment of FITTS (the sleeping take's
+   window: her bottom's rearmost point, and the rearmost point of her legs under the cushion's top, in front of her hips), the
+   chair by rays (its cushion's top at its middle, its back's front a quarter metre over the cushion, its seat's front just
+   under the cushion's top); she is moved back until her bottom is CLEAR_B behind... on the back's front, and where her legs
+   would then go into the seat's front the chair is made shallower (its depth scaled about its back's front, so its back
+   stays where it was) until its front stands CLEAR_L in front of... behind her legs; then the crossings, her seat on the
+   cushion, and pictures from beside, in front and above. Prints `fit` {k, shift, df, dy} for the chapter) */
+if (process.env.FIT) {
+  const FITTS = (process.env.FITTS || '4.0,5.6,7.2').split(',').map(Number), CB = +(process.env.CLEAR_B || 0.01), CL = +(process.env.CLEAR_L || 0.015);
+  const rd = await p.evaluate(({ ROOM, TAKE, FITTS }) => { const S = window.__enc.stage, D = S.dbg, T = D.THREE, P = D.cast.cheryl, R = D.rooms[ROOM], C = R.chairAt, ry = R.chairRy;
+    const fx = Math.sin(ry), fz = Math.cos(ry), ch = window.__enc.scene.getObjectByName(ROOM + 'Chair');
+    if (!ch) return { err: 'no chair' };
+    ch.updateMatrixWorld(true);
+    const rc = new T.Raycaster(); const hit = (o, d) => { rc.set(new T.Vector3(...o), new T.Vector3(...d).normalize()); rc.far = 3; const h = rc.intersectObject(ch, true); return h.length ? h[0].point : null; };
+    const al = (v) => (v.x - C[0]) * fx + (v.z - C[2]) * fz;
+    const top = hit([C[0], 2.0, C[2]], [0, -1, 0]); if (!top) return { err: 'no cushion under the middle' };
+    const back = hit([C[0], top.y + 0.25, C[2]], [-fx, 0, -fz]);
+    const seatF = hit([C[0] + fx * 1.2, top.y - 0.03, C[2] + fz * 1.2], [-fx, 0, -fz]);
+    const baseF = hit([C[0] + fx * 1.2, 0.2, C[2] + fz * 1.2], [-fx, 0, -fz]);
+    const m = ch.children[0];
+    const out = { top: +top.y.toFixed(3), backF: back ? +al(back).toFixed(3) : null, seatF: seatF ? +al(seatF).toFixed(3) : null, baseF: baseF ? +al(baseF).toFixed(3) : null,
+                  mz: m ? +m.position.z.toFixed(4) : null, msz: m ? +m.scale.z.toFixed(4) : null, body: [] };
+    for (const tt of FITTS) {
+      P.hidden = false; P.group.position.set(C[0], 0, C[2]); P.group.rotation.y = ry; P.group.visible = true; D.fn.pose(P, TAKE, tt, true); P.group.updateMatrixWorld(true);
+      let hb = null; P.group.traverse(o => { if (!hb && o.isBone && /hips/i.test(o.name)) hb = o; }); if (!hb) return { err: 'no hips bone' };
+      const hips = new T.Vector3(); hb.getWorldPosition(hips); const hA = al(hips);
+      const v = new T.Vector3(); let bottom = 9, rearB = 9, calf = 9, calfY = null;
+      const pts = [];
+      P.group.traverse(o => { if (!o.isSkinnedMesh || !o.visible) return; o.skeleton.update(); const n = o.geometry.attributes.position.count;
+        for (let i = 0; i < n; i += 2) { o.getVertexPosition(i, v); o.localToWorld(v); pts.push([v.x, v.y, v.z]); } });
+      for (const q of pts) { const side = Math.abs((q[0] - hips.x) * fz - (q[2] - hips.z) * fx), a = (q[0] - C[0]) * fx + (q[2] - C[2]) * fz;
+        if (side < 0.15 && a < hA + 0.04 && a > hA - 0.25 && q[1] < hips.y && q[1] > hips.y - 0.35 && q[1] < bottom) bottom = q[1]; }
+      for (const q of pts) { const side = Math.abs((q[0] - hips.x) * fz - (q[2] - hips.z) * fx), a = (q[0] - C[0]) * fx + (q[2] - C[2]) * fz;
+        if (side < 0.2 && q[1] < hips.y && q[1] > bottom - 0.005 && q[1] < bottom + 0.15 && a < hA + 0.04 && a < rearB) rearB = a;
+        /* (her legs under the cushion's top, in front of her hips: what would go into the seat's front) */
+        if (q[1] > 0.1 && q[1] < top.y - 0.01 && a > hA + 0.05 && a < calf) { calf = a; calfY = q[1]; } }
+      out.body.push({ tt, hipsA: +hA.toFixed(3), hipsY: +hips.y.toFixed(3), bottom: +bottom.toFixed(3), rearB: +rearB.toFixed(3), calf: +calf.toFixed(3), calfY: calfY != null ? +calfY.toFixed(3) : null });
+    }
+    return out; }, { ROOM, TAKE, FITTS });
+  log('read', JSON.stringify(rd));
+  if (rd.err) { await b.close(); process.exit(1); }
+  /* her move: her bottom's rearmost CB in front of the back's front, the same for every moment (the worst moment rules) */
+  const shift = Math.min(...rd.body.map(q => rd.backF + CB - q.rearB));
+  const dy = +(rd.top - Math.min(...rd.body.map(q => q.bottom))).toFixed(3);
+  /* her legs then stand at calf + shift; the seat's front must be CL behind the nearest of them */
+  const legs = Math.min(...rd.body.map(q => q.calf)) + shift, want = legs - CL;
+  const front = Math.max(rd.seatF != null ? rd.seatF : -9, rd.baseF != null ? rd.baseF : -9);
+  let k = 1; if (front > want) k = (want - rd.backF) / (front - rd.backF);
+  /* the depth scaled about the back's front: in the model's own frame its depth runs along the chair's facing (its front at +z) */
+  const mzNew = rd.mz + (1 - k) * (rd.backF - rd.mz);
+  const fit = { k: +k.toFixed(4), msz: +(rd.msz * k).toFixed(4), mz: +mzNew.toFixed(4), df: +shift.toFixed(3), dy, legs: +legs.toFixed(3), front: +front.toFixed(3), want: +want.toFixed(3) };
+  log('fit', JSON.stringify(fit));
+  await p.evaluate(({ ROOM, k, mz }) => { const o = window.__enc.scene.getObjectByName(ROOM + 'Chair'), m = o && o.children[0]; if (!m) return; m.scale.z *= k; m.position.z = mz; o.updateMatrixWorld(true); }, { ROOM, k, mz: mzNew });
+  const res = [];
+  for (const tt of FITTS) {
+    await p.evaluate((tt) => { window.__fitT = tt; }, tt);
+    const at = await p.evaluate(({ ROOM, TAKE, dy, df }) => { const S = window.__enc.stage, D = S.dbg, P = D.cast.cheryl, R = D.rooms[ROOM];
+      const C = R.chairAt, ry = R.chairRy, x = C[0] + Math.sin(ry) * df, z = C[2] + Math.cos(ry) * df;
+      window.__seatHold = () => { P.hidden = false; P.group.position.set(x, dy, z); P.group.rotation.y = ry; P.group.visible = true; if (P.acts && P.acts[TAKE]) D.fn.pose(P, TAKE, window.__fitT, true); };
+      window.__seatHold(); P.group.updateMatrixWorld(true);
+      if (!window.__spotHold) { const ex = x + Math.sin(ry) * 1.6, ez = z + Math.cos(ry) * 1.6; window.__spotHold = { e: [ex, 1.25, ez], ry: Math.atan2(-(x - ex), -(z - ez)), px: -0.25 }; }
+      return { x, z, ry }; }, { ROOM, TAKE, dy, df: shift });
+    await held(4);
+    const X = await p.evaluate(ANALYSE, [0.05, 1.6, 0.05, at.x, at.z]).catch(e => ({ pairs: [], err: String(e) }));
+    const chair = (X.pairs || []).filter(q => /person/.test(q.a.label + ' ' + q.b.label) && new RegExp(ROOM + 'Chair').test(q.a.label + ' ' + q.b.label));
+    res.push({ tt, hits: chair.reduce((s2, q) => s2 + q.hits, 0), ext: chair.map(q => q.at.map(a2 => a2.map(x => +x.toFixed(2)))) });
+    log('fitted at', tt, 'chair hits', res[res.length - 1].hits, JSON.stringify(res[res.length - 1].ext).slice(0, 200));
+    if (tt === FITTS[Math.floor(FITTS.length / 2)]) for (const [n, dx, dz, h] of [['side', 1.5, 0.1, 1.0], ['front', 0.25, 1.7, 1.3], ['behind', 0.15, -0.6, 1.7]]) {
+      await p.evaluate(({ at, dx, dz, h }) => { const s3 = Math.sin(at.ry), c3 = Math.cos(at.ry);
+        const ex = at.x + s3 * dz + c3 * dx, ez = at.z + c3 * dz - s3 * dx, tx = at.x, ty = 0.6, tz = at.z;
+        window.__spotHold = { e: [ex, h, ez], ry: Math.atan2(-(tx - ex), -(tz - ez)), px: Math.atan2(ty - h, Math.hypot(tx - ex, tz - ez)) }; const cam = window.__enc.camera; cam.fov = 50; cam.updateProjectionMatrix(); }, { at, dx, dz, h });
+      await held(8);
+      await p.screenshot({ path: `${OUT}/fit-${n}.png`, timeout: 240000 }); log('shot', n);
+    }
+  }
+  fs.writeFileSync(OUT + '/fit.json', JSON.stringify({ read: rd, fit, res }, null, 1));
+  log('errors', errs.length); await b.close(); process.exit(0);
+}
 /* (TS=<times>: only pictures from in front at each moment of the take, at DYS[0] and DFS[0]: what the take does over its length) */
 if (process.env.TS) {
   for (const tt of process.env.TS.split(',').map(Number)) {
