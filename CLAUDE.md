@@ -2141,7 +2141,10 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
 
 ### Docs every session uses
 
-- **THE SHEET IS v183, PUBLISHED 20 Dec 2026** (`masters/v33.0/masterz-text-v183.xlsx`: v182 with build 125's words: her five
+- **THE SHEET IS v184, PUBLISHED 21 Dec 2026** (`masters/v33.0/masterz-text-v184.xlsx`: v183 with builds 129 to 131's words,
+  the finale's upgrade (R33): the night's map, the glimpse's flash back, DON'T MOVE by the phone's stillness (EPISODE 5 22 added,
+  3 changed, 2 gone); 17,423 cells read back, 0 mismatched). The link to give Chad: https://docs.google.com/spreadsheets/d/1xiyKBXIP_9owjlh_QlzZGL7LYqtFGsAvdYoD-orxZPM/edit
+  v183 before it (`masters/v33.0/masterz-text-v183.xlsx`: v182 with build 125's words: her five
   lines saying "Zavier" (R27), ANSWER IT's (R28, R29: UI TEXT 3 added; EPISODE 5 4 added, 7 gone, 2 changed); 17,363 cells
   read back, 0 mismatched). The link to give Chad: https://docs.google.com/spreadsheets/d/197tPSyJH-77IJJ2Lr77bjuNlUe7g3CLNH6QH7qx7rVE/edit
   v182 before it (`masters/v33.0/masterz-text-v182.xlsx`: v181 less the finale's seven voice lines his R14 took out (the carpet
