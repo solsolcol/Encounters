@@ -27,6 +27,24 @@ await p.waitForFunction(() => { const E = window.__enc; if (E.kit.eventActive &&
 await p.waitForTimeout(3000);
 log('film started', await p.evaluate((f) => window.__enc.kit.film(f, { layFirst: true }), FILM));
 await p.waitForFunction(() => window.__enc.getState() === 'cine' && window.__enc.cine.active(), null, { timeout: 120000, polling: 100 });
+/* (QUICK=1, R37 of the finale: a quick moment's words read where a player meets them) the film let run until a minigame opens
+   in it (its quick ring, at the moment's own clock), photographed as it shows after a few drawn frames, then let go */
+if (process.env.QUICK) {
+  const ok = await p.waitForFunction(() => { const E = window.__enc; return E.getState() !== 'cine' || (E.kit.eventActive && E.kit.eventActive()); }, null, { polling: 'raf', timeout: 600000 }).then(() => true, () => false);
+  await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r)))));
+  await p.waitForTimeout(400);
+  /* the moment's own briefing first (taught where it first comes): photographed, then its START pressed as a player presses it,
+     and the ring waited for */
+  const st = await p.evaluate(() => { const b = document.getElementById('evBtn'), r = b && b.getBoundingClientRect(); return r && r.width > 0 && b.classList.contains('go') && getComputedStyle(b).visibility !== 'hidden' ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; });
+  if (st) { await p.screenshot({ path: `${OUT}/${PHONE ? 'p' : 'd'}-${FILM}-brief.png`, timeout: 240000 });
+    if (PHONE) await p.touchscreen.tap(st.x, st.y); else await p.mouse.click(st.x, st.y);
+    await p.waitForFunction(() => { const q = document.getElementById('evQuick'); return !!q && q.getBoundingClientRect().width > 0 && getComputedStyle(q).display !== 'none'; }, null, { polling: 'raf', timeout: 600000 }).catch(() => {});
+    await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))); }
+  const f = `${OUT}/${PHONE ? 'p' : 'd'}-${FILM}-quick.png`;
+  await p.screenshot({ path: f, timeout: 240000 });
+  log('quick', ok, JSON.stringify(await p.evaluate(() => { const q = document.getElementById('evQuick'), r = q && q.getBoundingClientRect(), w = q && q.querySelector('.word, .qWord, span');
+    return q ? { shown: getComputedStyle(q).display !== 'none' && r.width > 0, text: q.innerText.replace(/\s+/g, ' ').trim(), box: [r.left, r.top, r.width, r.height].map(Math.round) } : null; })), f.split('/').pop());
+}
 for (const [i, t] of TS.entries()) {
   const ok = await p.waitForFunction((t) => { const E = window.__enc; return E.getState() !== 'cine' || E.cine.t() >= t; }, t, { polling: 'raf', timeout: 300000 }).then(() => true, () => false);
   const held = await p.evaluate((t) => { const E = window.__enc; if (E.getState() !== 'cine') return null; E.cine.seek(t); return E.cine.t(); }, t);

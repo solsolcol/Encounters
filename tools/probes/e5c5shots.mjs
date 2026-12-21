@@ -24,6 +24,16 @@ for (const K of ENDS) {
   const tapEl = async (id) => { await p.waitForFunction((id) => { const e = document.getElementById(id), r = e && e.getBoundingClientRect(); return !!r && r.width > 0; }, id, { timeout: 300000, polling: 300 });
     const r = await p.evaluate((id) => { const q = document.getElementById(id).getBoundingClientRect(); return { x: q.x + q.width / 2, y: q.y + q.height / 2 }; }, id);
     if (PHONE) await p.touchscreen.tap(r.x, r.y); else await p.mouse.click(r.x, r.y); };
+  /* (CAMTRY='[[ex,ey,ez,tx,ty,tz,fov],...]', R37 of the finale: a lens for a shot TRIED in the game as it stands at each moment,
+     before anything is built: the main pass drawn from that place looking at that point (world metres; every other pass as
+     the game draws it), one picture each beside the film's own) */
+  const CAMTRY = process.env.CAMTRY ? JSON.parse(process.env.CAMTRY) : null;
+  const camTry = async () => { if (!CAMTRY) return; await p.evaluate(() => { if (window.__tryOn) return; window.__tryOn = true;
+    const E = window.__enc, R = E.renderer, orig = R.render.bind(R), cam = new E.camera.constructor(40, innerWidth / innerHeight, 0.05, 400);
+    window.__tryCam = null;
+    R.render = (sc, cm) => { const v = window.__tryCam; if (!v || sc !== E.scene || cm !== E.camera) return orig(sc, cm);
+      cam.near = E.camera.near; cam.far = E.camera.far; cam.fov = v[6] || 40; cam.aspect = E.camera.aspect; cam.updateProjectionMatrix();
+      cam.position.set(v[0], v[1], v[2]); cam.lookAt(v[3], v[4], v[5]); cam.updateMatrixWorld(true); return orig(sc, cam); }; }); };
   /* a save of the game's own making at the question with the ledger given, Continue tapped (e5c5save.mjs's way) */
   await boot(); await p.evaluate(() => window.__enc.clearCheckpoint()); await boot();
   await tapEl('startBtn'); await toPlay(p, 1500000);
@@ -36,6 +46,10 @@ for (const K of ENDS) {
   /* (R22 of the finale) SEAT='{"dozeDf":0.3}': her seats' numbers (c_yfilm.js SEAT55) set before the ending, to try a place */
   if (process.env.SEAT) log('seat', await p.evaluate((v) => JSON.stringify(Object.assign(window.__enc.stage.dbg.seat, JSON.parse(v))), process.env.SEAT));
   await new Promise(r => setTimeout(r, 1200));
+  /* (R37 of the finale: on a phone the tap for C landed on D: the cards were still sliding up into place when their middle was
+     read. Read again until the card has stood still for three reads in a row) */
+  { let last = '', same = 0; for (let i = 0; i < 80 && same < 3; i++) { const r = await p.evaluate((i) => { const B = [...document.querySelectorAll('#choices button.choice')], q = B[i] && B[i].getBoundingClientRect(); return q ? [q.left, q.top, q.width, q.height].map(v => Math.round(v)).join(',') : ''; }, 'ABCD'.indexOf(K));
+      same = r && r === last ? same + 1 : 0; last = r; await new Promise(z => setTimeout(z, 250)); } }
   const bt = await p.evaluate((i) => { const B = [...document.querySelectorAll('#choices button.choice')], r = B[i] && B[i].getBoundingClientRect(); return r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; }, 'ABCD'.indexOf(K));
   if (PHONE) await p.touchscreen.tap(bt.x, bt.y); else await p.mouse.click(bt.x, bt.y);
   await p.waitForFunction(() => window.__enc.getState() === 'cine' && window.__enc.stage.films.T, null, { timeout: 120000, polling: 200 });
@@ -76,6 +90,24 @@ for (const K of ENDS) {
       const v = new TH.Vector3(h.x - c[0], h.y - c[1], h.z - c[2]), zf = v.dot(fw), th = Math.tan(c[6] * Math.PI / 360);
       const ndc = zf > 0 ? [v.dot(rt) / (zf * th * c[7]), v.dot(up) / (zf * th)] : null;
       return { ang: +ang.toFixed(1), turn: +tw.toFixed(1), nod: +nod.toFixed(1), dist: +dist.toFixed(2), ndc: ndc ? ndc.map(x => +x.toFixed(2)) : null }; })));
+    /* (DIAG=1, R37 of the finale: her pose against the lobby's armchair: the take she is in, whether her body has the sleeping
+       take, where she stands and faces, where her hips are; the chair's place, turn and its model's box in the world) */
+    if (CAMTRY) { await camTry(); let j = 0;
+      for (const v of CAMTRY) { await p.evaluate((v) => { window.__tryCam = v; }, v);
+        await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r)))));
+        const g = `${OUT}/${K}${PHONE ? 'p' : 'd'}-${String(n).padStart(2, '0')}-${name.replace(/[^a-z0-9+.-]/gi, '_')}-cam${++j}.png`;
+        await p.screenshot({ path: g, timeout: 300000 }); log('tried', name, j, JSON.stringify(v), g.split('/').pop()); }
+      await p.evaluate(() => { window.__tryCam = null; }); }
+    if (process.env.DIAG) log('diag', name, JSON.stringify(await p.evaluate(() => { const S = window.__enc.stage, D = S.dbg, P = D.cast.cheryl, TH = D.THREE;
+      const r3 = (v) => v ? [v.x, v.y, v.z].map(q => +q.toFixed(3)) : null, out = {};
+      if (P) { P.group.updateWorldMatrix(true, true); out.cur = P.cur || null; out.hasDoze = !!(P.acts && P.acts[D.takes.cheryl.doze]); out.acts = P.acts ? Object.keys(P.acts).length : 0;
+        out.g = r3(P.group.position); out.ry = +P.group.rotation.y.toFixed(3); out.vis = P.group.visible; out.full = !!P.full;
+        let hips = null; P.group.traverse(q => { if (!hips && q.isBone && /hips/i.test(q.name)) hips = q; }); if (hips) { const v = new TH.Vector3(); hips.getWorldPosition(v); out.hips = r3(v); } }
+      const o = window.__enc.scene.getObjectByName('lobbyChair');
+      if (o) { o.updateWorldMatrix(true, true); const v = new TH.Vector3(); o.getWorldPosition(v); out.chair = r3(v);
+        const q = new TH.Quaternion(); o.getWorldQuaternion(q); out.chairRy = +new TH.Euler().setFromQuaternion(q, 'YXZ').y.toFixed(3);
+        const bb = new TH.Box3().setFromObject(o); out.chairBox = [r3(bb.min), r3(bb.max)]; }
+      out.at = S.dbg.world && S.dbg.world.LOBCHAIR ? S.dbg.world.LOBCHAIR : null; out.cam = D.cam ? D.cam() : null; return out; })));
     await p.evaluate(() => window.__enc.cine.resume());
   }
   await ctx.close();

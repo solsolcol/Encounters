@@ -2124,9 +2124,11 @@
        no room for other interpretation") AN ARMCHAIR IN THE LOBBY, the rooms' own low club chair, before the coffee table and
        facing the glass doors: in ending C the two of them wait down here for the light, in the lobby with the night clerk at his
        desk, not in his room, and she falls asleep in it; the second glimpse shows it. Her sleeping take was fitted to this chair
-       in 1203 (R14 to R24, tools/probes/e5c5seat.mjs): here the same model, scaled the same, and set in its own frame where 1203's
-       stands in its own (1203's chair shifted 5 cm along the world's z: in that chair's frame 4.57 cm along its x and 2.04 cm
-       back), so the fit holds. Its code stand-in drawn only until the model lands */
+       in 1203 (R14 to R24, tools/probes/e5c5seat.mjs): here the same model, scaled the same and moved the same 5 cm along its own
+       depth (a placed model's `done` is handed the model INSIDE its turned group, so 1203's `position.z += 0.05` is already in the
+       chair's own frame: build 135 turned it as if it were the world's and stood the chair 7 cm back and 5 cm aside of her, her
+       hips 1.3 cm out over the front of its seat, measured by e5c5shots.mjs DIAG), so the fit holds. Its code stand-in drawn
+       only until the model lands */
     { const cx = LB.x1 - 1.55, cz = LOB.z - 2.3, ry = 0, cr = Math.cos(ry), sr = Math.sin(ry);
       LOBCHAIR.at = [cx, 0.45, cz]; LOBCHAIR.ry = ry;
       const sG = new THREE.Group(); sG.name = "the lobby's armchair drawn in code (a stand-in)"; gL.add(sG);
@@ -2134,8 +2136,7 @@
       flush(sG);
       solidXZ(cx - 0.38, cz - 0.38, cx + 0.38, cz + 0.38, 0.9);
       if (have(WK.chair)) place('lobbyChair', WK.chair, cx, 0, cz, ry, { parent: gL, h: 0.84, done: (m) => {
-        sG.visible = false; m.scale.y *= 0.76; m.scale.z *= 0.8;
-        m.position.x += -0.0457 * cr - 0.0204 * sr; m.position.z += 0.0457 * sr - 0.0204 * cr; } }); }
+        sG.visible = false; m.scale.y *= 0.76; m.scale.z *= 0.8; m.position.z += 0.05; } }); }
     /* (build 17) THE LOBBY'S PALMS (Meshy, his way: props/PROMPTS.txt 11): a pair inside the glass doors, a pair by the lift */
     if (have(WK.plant)) for (const [px, pz, ry, i] of [[-1.75, LB.z1 - 0.7, 0.4, 0], [1.75, LB.z1 - 0.7, 2.1, 1], [-1.45, LB.z0 + 0.7, 3.3, 2], [1.45, LB.z0 + 0.7, 4.6, 3]])
       place('lobbyPalm' + i, WK.plant, LOB.x + px, 0, pz, ry, { parent: gL, h: 1.6, solid: [0.5, 0.5, 1.2] });

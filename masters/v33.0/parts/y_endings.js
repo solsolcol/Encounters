@@ -71,8 +71,9 @@
               X ? [['ck55a2', 0.4]] : [], [['ch55a5', 0.8], ['@after'], [1.2], ['ch55a6', 0.6], ['zv55a5', 0.6], ['ch55a7', 0.6], ['zv55a6', 1.6], ['@black']]);
     else if (k === 'B') list = [['ch55b1', 4.2], ['ch55b2', 0.6]].concat(link, [['ch55b4', 0.4], ['zv55b1', 0.4], ['ch55b5', 0.4], ['zv55b2', 0.8], ['@lobby'], [0.8], ['ck55b1', 0.4]],
               X ? [['ck55b2', 0.4]] : [], [['@after'], [1.0], ['zv55b3', 0.8], ['ch55b6', 1.6], ['@black']]);
-    /* (C: her "Can I sit in your room for a while?" asked at the desk, before 1203, where she is asleep in its armchair: build 38
-       had her ask it over the picture of her already asleep) */
+    /* (C: her question asked at the desk, then her asleep in the lobby's armchair: build 38 had her ask it over the picture of her
+       already asleep. R37, 21 Dec 2026: "Can we stay down here? Just until it's light.", the two of them in the lobby with the
+       night clerk till the morning, never in his room) */
     else if (k === 'C') list = [['ch55c1', 0.4], ['zv55c1', 0.6]].concat(link, [['ch55c3', 0.5], ['zv55c2', 0.8], ['@lobby'], [0.8], ['ch55c4', 1.4], ['@after'], [0.8],
               ['zv55c3', 1.6], ['@black']]);
     else list = [['ch55d1', 0.4], ['zv55d1', 0.5]].concat(has(L, 'P') ? [['ch55d2', 7.2]] : [['ch55d9', 0.4], ['ch55d8', 7.2]], link,
@@ -458,12 +459,13 @@
 //@@CUE quiet
     }
     /* (M8) its own music from the instinct to the black, taken down with the picture (the cards' bed comes in under it:
-       c_yfilm.js endBeds); the lift on the way down; the new room's card and door */
+       c_yfilm.js endBeds); the lift on the way down; (R37) no card and no door after it: the two of them stay in the lobby
+       till it is light, so the morning comes in from the street, the first train far off over the road */
     { const sfx = api.sfx;
       sfx(T.change - 0.4, 'u55mendC', 0.8);
       api.sfxFade(T.black - 0.2, T.end - 0.1, 'u55mendC');
       sfx(T.lobby - 0.6, 'u55ding', 0.5); sfx(T.lobby - 0.1, 'u55liftdoor', 0.5);
-      sfx(T.after + 0.15, 'u55card', 0.5); sfx(T.after + 0.55, 'u55door', 0.55); }
+      sfx(T.after + 0.6, 'u55trainfar', 0.4); }
   }
   function scEndD(c, s, api) {
     const T = endRun('D', c, s, api);

@@ -5311,9 +5311,11 @@
        no room for other interpretation") AN ARMCHAIR IN THE LOBBY, the rooms' own low club chair, before the coffee table and
        facing the glass doors: in ending C the two of them wait down here for the light, in the lobby with the night clerk at his
        desk, not in his room, and she falls asleep in it; the second glimpse shows it. Her sleeping take was fitted to this chair
-       in 1203 (R14 to R24, tools/probes/e5c5seat.mjs): here the same model, scaled the same, and set in its own frame where 1203's
-       stands in its own (1203's chair shifted 5 cm along the world's z: in that chair's frame 4.57 cm along its x and 2.04 cm
-       back), so the fit holds. Its code stand-in drawn only until the model lands */
+       in 1203 (R14 to R24, tools/probes/e5c5seat.mjs): here the same model, scaled the same and moved the same 5 cm along its own
+       depth (a placed model's `done` is handed the model INSIDE its turned group, so 1203's `position.z += 0.05` is already in the
+       chair's own frame: build 135 turned it as if it were the world's and stood the chair 7 cm back and 5 cm aside of her, her
+       hips 1.3 cm out over the front of its seat, measured by e5c5shots.mjs DIAG), so the fit holds. Its code stand-in drawn
+       only until the model lands */
     { const cx = LB.x1 - 1.55, cz = LOB.z - 2.3, ry = 0, cr = Math.cos(ry), sr = Math.sin(ry);
       LOBCHAIR.at = [cx, 0.45, cz]; LOBCHAIR.ry = ry;
       const sG = new THREE.Group(); sG.name = "the lobby's armchair drawn in code (a stand-in)"; gL.add(sG);
@@ -5321,8 +5323,7 @@
       flush(sG);
       solidXZ(cx - 0.38, cz - 0.38, cx + 0.38, cz + 0.38, 0.9);
       if (have(WK.chair)) place('lobbyChair', WK.chair, cx, 0, cz, ry, { parent: gL, h: 0.84, done: (m) => {
-        sG.visible = false; m.scale.y *= 0.76; m.scale.z *= 0.8;
-        m.position.x += -0.0457 * cr - 0.0204 * sr; m.position.z += 0.0457 * sr - 0.0204 * cr; } }); }
+        sG.visible = false; m.scale.y *= 0.76; m.scale.z *= 0.8; m.position.z += 0.05; } }); }
     /* (build 17) THE LOBBY'S PALMS (Meshy, his way: props/PROMPTS.txt 11): a pair inside the glass doors, a pair by the lift */
     if (have(WK.plant)) for (const [px, pz, ry, i] of [[-1.75, LB.z1 - 0.7, 0.4, 0], [1.75, LB.z1 - 0.7, 2.1, 1], [-1.45, LB.z0 + 0.7, 3.3, 2], [1.45, LB.z0 + 0.7, 4.6, 3]])
       place('lobbyPalm' + i, WK.plant, LOB.x + px, 0, pz, ry, { parent: gL, h: 1.6, solid: [0.5, 0.5, 1.2] });
@@ -10602,8 +10603,9 @@
               X ? [['ck55a2', 0.4]] : [], [['ch55a5', 0.8], ['@after'], [1.2], ['ch55a6', 0.6], ['zv55a5', 0.6], ['ch55a7', 0.6], ['zv55a6', 1.6], ['@black']]);
     else if (k === 'B') list = [['ch55b1', 4.2], ['ch55b2', 0.6]].concat(link, [['ch55b4', 0.4], ['zv55b1', 0.4], ['ch55b5', 0.4], ['zv55b2', 0.8], ['@lobby'], [0.8], ['ck55b1', 0.4]],
               X ? [['ck55b2', 0.4]] : [], [['@after'], [1.0], ['zv55b3', 0.8], ['ch55b6', 1.6], ['@black']]);
-    /* (C: her "Can I sit in your room for a while?" asked at the desk, before 1203, where she is asleep in its armchair: build 38
-       had her ask it over the picture of her already asleep) */
+    /* (C: her question asked at the desk, then her asleep in the lobby's armchair: build 38 had her ask it over the picture of her
+       already asleep. R37, 21 Dec 2026: "Can we stay down here? Just until it's light.", the two of them in the lobby with the
+       night clerk till the morning, never in his room) */
     else if (k === 'C') list = [['ch55c1', 0.4], ['zv55c1', 0.6]].concat(link, [['ch55c3', 0.5], ['zv55c2', 0.8], ['@lobby'], [0.8], ['ch55c4', 1.4], ['@after'], [0.8],
               ['zv55c3', 1.6], ['@black']]);
     else list = [['ch55d1', 0.4], ['zv55d1', 0.5]].concat(has(L, 'P') ? [['ch55d2', 7.2]] : [['ch55d9', 0.4], ['ch55d8', 7.2]], link,
@@ -11031,12 +11033,13 @@
         if (T.zv55q2 != null) sfx(T.zv55q2, 'zv55q2', 1);
     }
     /* (M8) its own music from the instinct to the black, taken down with the picture (the cards' bed comes in under it:
-       c_yfilm.js endBeds); the lift on the way down; the new room's card and door */
+       c_yfilm.js endBeds); the lift on the way down; (R37) no card and no door after it: the two of them stay in the lobby
+       till it is light, so the morning comes in from the street, the first train far off over the road */
     { const sfx = api.sfx;
       sfx(T.change - 0.4, 'u55mendC', 0.8);
       api.sfxFade(T.black - 0.2, T.end - 0.1, 'u55mendC');
       sfx(T.lobby - 0.6, 'u55ding', 0.5); sfx(T.lobby - 0.1, 'u55liftdoor', 0.5);
-      sfx(T.after + 0.15, 'u55card', 0.5); sfx(T.after + 0.55, 'u55door', 0.55); }
+      sfx(T.after + 0.6, 'u55trainfar', 0.4); }
   }
   function scEndD(c, s, api) {
     const T = endRun('D', c, s, api);
