@@ -3501,6 +3501,21 @@ K.rhythmAbsent = await p.evaluate(() => { const el = document.getElementById('ev
   K.mothOwnWords = mo2.w === 'Own words' && mo2.on === true;
   await until(() => !document.getElementById('moth').classList.contains('on'), 20000).catch(() => {});
   if (!(K.mothAbsent && K.mothShown && K.mothGone && K.mothOwnWords)) console.log('moth', JSON.stringify({ mo, mo2 }));
+  /* v33.0 · THE CARD OVER THE PICTURE (the hundred-and-third seam, a chapter's `cardOver`): asked as every chapter asks it,
+     the card is black and covers the world once it is in, exactly as before; asked over the picture, it carries `over`,
+     the world is drawn on under it and the HUD is kept back; both go, and hand on, as the card always did */
+  {
+    const card = (over) => p.evaluate((over) => new Promise(res => { const E = window.__enc, el = document.getElementById('chapter'); let done = false, seen = null;
+      E.chapterCard(() => { done = true; }, true, over);
+      const look = () => { if (el.style.opacity === '1' && !seen) seen = { over: el.classList.contains('over'), covered: E.worldCovered(), bg: getComputedStyle(el).backgroundImage,
+          hud: document.getElementById('hud').classList.contains('hide') }; if (done) res({ seen, after: { hidden: el.classList.contains('hide'), over: el.classList.contains('over') } }); else setTimeout(look, 50); };
+      look(); }), over);
+    const c0 = await card(false), c1 = await card(true);
+    K.cardOverAbsent = !!c0.seen && c0.seen.over === false && c0.seen.covered === true && c0.seen.bg === 'none' && c0.after.hidden === true;
+    K.cardOverOn = !!c1.seen && c1.seen.over === true && c1.seen.covered === false && /gradient/.test(c1.seen.bg) && c1.seen.hud === true && c1.after.hidden === true && c1.after.over === false;
+    if (!(K.cardOverAbsent && K.cardOverOn)) console.log('cardOver', JSON.stringify({ c0, c1 }));
+    await p.evaluate(() => { document.getElementById('hud').classList.remove('hide'); });
+  }
   /* v33.0 · THE NIGHT'S MAP (the ninety-ninth seam, R33 of episode 5 chapter 5, the AAA pass's D4): a briefing that names
      no `map` draws none; one that names three rows draws them as a road (a gold node where good, a dim red ring where not,
      bone where neither; the road not taken under its row behind a lock, a list as several; the note), every word as given,

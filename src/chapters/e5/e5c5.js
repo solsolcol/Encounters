@@ -439,6 +439,9 @@
        soft"): the background dips under a line and a limiter holds the sum under full scale; measured film by film as the
        game plays it (tools/probes/mixrender.mjs) before it goes live */
     mix: { duck: 0.2, limit: true },
+    /* (R67, 21 Dec 2026: "The camera does not flow seamless into the title chapter") the card comes up over the live picture
+       the opening ends on, never black: the engine's hundred-and-third seam */
+    cardOver: true,
     /* THE BEDS (the plan's 14) and the play's loops, each declared at 0 and eased by the chapter's mixer by place and beat
        (c_play.js bedsTick): in play by the phase, under a film by the film's own wants (c_yfilm.js, set from its clock),
        under the cards by the card's. The places' own (the rooms' air conditioning, the corridor, the city through the
@@ -4505,6 +4508,12 @@
       L.sol.position.y = k > 0.6 ? -5 : 1.1;
       if (typeof reblock === 'function') reblock(L.sol, k > 0.6);
     }
+    /* (R68) THE LOBBY'S GLASS DOORS, their two leaves sliding apart (k 0 shut, as they always stood, 1 open): the opening walks
+       him in through them (c_yfilm.js picOpen). The leaves are built with the porch */
+    const LOBDOORS = { l: new THREE.Group(), r: new THREE.Group(), k: -1 };
+    LOBDOORS.l.name = 'the lobby\'s glass door, left'; LOBDOORS.r.name = 'the lobby\'s glass door, right';
+    function lobbyDoors(k) { k = c01(k); if (Math.abs(k - LOBDOORS.k) < 1e-4) return; LOBDOORS.k = k; const e = smo(k);
+      LOBDOORS.l.position.x = -0.95 * e; LOBDOORS.r.position.x = 0.95 * e; }
     /* the call button lit (pressed) on a floor */
     function liftCall(F, on) { const R = FLOORS[F]; if (R && R.lift) R.lift.btn.color.setHex(on ? 0xffc860 : 0x504a40); }
     /* a wall lamp's light (0 out, 1 on), its pools with it */
@@ -5287,8 +5296,11 @@
       archX(LB.z0, 1, LOB.x - 0.45, LOB.x + 0.45, DOOR_H, mBrass);
       rbox(mSteelDark, LOB.x, 2.4, LB.z0 + 0.02, 0.34, 0.18, 0.02, 0.004);
       quadUV(mLiftNum, [LOB.x - 0.13, 2.33, LB.z0 + 0.033], [LOB.x + 0.13, 2.33, LB.z0 + 0.033], [LOB.x + 0.13, 2.47, LB.z0 + 0.033], [LOB.x - 0.13, 2.47, LB.z0 + 0.033]); }
-    /* the glass front onto the porch, its doors in the middle */
-    vquadZ(mGlass, LB.z1, LB.x0, LB.x1, 0, LB.h, -1);
+    /* the glass front onto the porch, its doors in the middle (R68: the doors' two leaves are the porch's, sliding: lobbyDoors;
+       the glass either side of them and over them fixed) */
+    vquadZ(mGlass, LB.z1, LB.x0, LOB.x - 1.0, 0, LB.h, -1);
+    vquadZ(mGlass, LB.z1, LOB.x + 1.0, LB.x1, 0, LB.h, -1);
+    vquadZ(mGlass, LB.z1, LOB.x - 1.0, LOB.x + 1.0, 2.42, LB.h, -1);
     for (const xx of [LB.x0 + 0.05, LOB.x - 1.0, LOB.x + 1.0, LB.x1 - 0.05]) boxW(mSteelDark, xx, LB.h / 2, LB.z1, 0.08, LB.h, 0.08);
     solidXZ(LB.x0, LB.z1 - 0.05, LOB.x - 1.0, LB.z1 + 0.05); solidXZ(LOB.x + 1.0, LB.z1 - 0.05, LB.x1, LB.z1 + 0.05);
     /* the desk: its wooden front toward the lobby, its dark top, the bell, the rack of key cards behind */
@@ -5866,9 +5878,17 @@
          between them the night sky had shown, a band of navy over the doors) */
       boxW(mSoffit, LOB.x, 3.995, (ST.drive[0] + ST.drive[1]) / 2, 14.0, 0.002, ST.drive[1] - ST.drive[0] - 0.02, 32);
       vquadZ(mStonePale, ST.porch + 0.004, LOB.x - STX.hw, LOB.x + STX.hw, 3.6, 4.4, 1);
-      for (const xx of [-1.0, 0.0, 1.0]) boxW(mSteelDark, LOB.x + xx, 1.2, ST.porch + 0.02, 0.05, 2.4, 0.05, 63);
+      for (const xx of [-1.0, 1.0]) boxW(mSteelDark, LOB.x + xx, 1.2, ST.porch + 0.02, 0.05, 2.4, 0.05, 63);
       boxW(mSteelDark, LOB.x, 2.42, ST.porch + 0.02, 2.05, 0.05, 0.05, 63);
-      for (const xx of [-0.12, 0.12]) bar(mBrass, [LOB.x + xx, 0.8, ST.porch + 0.06], [LOB.x + xx, 1.5, ST.porch + 0.06], 0.014, 8);
+      /* (R68) THE DOORS' TWO LEAVES, each its glass, its meeting stile and its brass pull, in a group of its own so they slide
+         apart as the opening walks him in (lobbyDoors; shut at rest, as they always stood: the stiles and pulls where the
+         fixed frame and pulls stood) */
+      flush(gL);
+      for (const [g, sd] of [[LOBDOORS.l, -1], [LOBDOORS.r, 1]]) { gL.add(g);
+        vquadZ(mGlass, ST.porch + 0.03, LOB.x + Math.min(0, sd * 0.98), LOB.x + Math.max(0, sd * 0.98), 0, 2.4, -1);
+        boxW(mSteelDark, LOB.x + sd * 0.025, 1.2, ST.porch + 0.02, 0.05, 2.4, 0.05, 63);
+        bar(mBrass, [LOB.x + sd * 0.12, 0.8, ST.porch + 0.06], [LOB.x + sd * 0.12, 1.5, ST.porch + 0.06], 0.014, 8);
+        flush(g); }
       rbox(mDeskWood, LOB.x + 2.7, GY_DRIVE + 0.55, ST.porch + 1.2, 0.55, 1.1, 0.42, 0.02);
       rbox(mDeskTop, LOB.x + 2.7, GY_DRIVE + 1.12, ST.porch + 1.17, 0.62, 0.04, 0.5, 0.01);
       solidBox(0.6, 1.2, 0.5, LOB.x + 2.7, 0.6, ST.porch + 1.2);
@@ -6149,11 +6169,12 @@
        nearest lamp on the near kerb (every 25 m from -187.5: the street lamps' own table), its light fading out before a
        lamp is half the way to the next, so the band never jumps; a road's small bounce. null hides it */
     const _cabV = new THREE.Vector3();
-    function cabAt(x, th, t) {
+    /* (R68) and, given `z` and `y`, anywhere off the lane: the opening's cab turning in under the porch on the taxi's own curve */
+    function cabAt(x, th, t, z, y) {
       if (x == null) { cabG.visible = false; return; }
       CAB.x = x; CAB.th = th || 0; cabG.visible = true;
       const bob = t != null ? 0.006 * Math.sin(t * 8.6) + 0.004 * Math.sin(t * 13.3 + 1.1) : 0;
-      cabG.position.set(x, GY_ROAD + bob, CAB.z); cabG.rotation.set(t != null ? 0.0025 * Math.sin(t * 5.1) : 0, -Math.PI / 2 - CAB.th, 0);
+      cabG.position.set(x, (y != null ? y : GY_ROAD) + bob, z != null ? z : CAB.z); cabG.rotation.set(t != null ? 0.0025 * Math.sin(t * 5.1) : 0, -Math.PI / 2 - CAB.th, 0);
       cabG.updateMatrixWorld(true); CAB.inv.value.copy(cabG.matrixWorld).invert();
       const xl = LOB.x - 187.5 + 25 * Math.round((x - (LOB.x - 187.5)) / 25), d = xl - x;
       /* (build 42 read the cab as a beige box lit by day: the band four times episode 4 chapter 1's; now its numbers) */
@@ -6249,7 +6270,7 @@
     function worldRest() {
       doorOpen(9, 914, 0); doorOpen(9, 916, 0); doorOpen(12, 1203, 0); doorOpen(12, 1205, 0);
       for (const n of [914, 916]) doorLed(9, n, false);
-      liftDoors(9, 1); liftDoors(12, 1); liftDoors('L', 0);
+      liftDoors(9, 1); liftDoors(12, 1); liftDoors('L', 0); lobbyDoors(0);
       liftCall(9, false); liftCall(12, false);
       lampsAll(9, 1); lampsAll(12, 1);
       for (const n of Object.keys(ROOMS)) { curtainsAt(n, 0); mirrorPose(n, 'hang'); mirrorAt(n, 0); mirrorMarks(n, null); tvStatic(n, 0); }
@@ -6316,7 +6337,7 @@
     function worldHotspots(list) { return list; }
     /* (build 7) his backpack on 914's rack, from the moment he puts it down (the play derives it from its ledger every frame) */
     function bagOn(on) { const g = ROOMS.r914 && ROOMS.r914.bagG; if (g && g.visible !== !!on) g.visible = !!on; }
-    const WORLD = { things, look: worldLook, lookName: () => lookNameW, light: worldLight, gradeOver: worldGradeOver, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, liftCall, liftNum, lampK, lampsAll,
+    const WORLD = { things, look: worldLook, lookName: () => lookNameW, light: worldLight, gradeOver: worldGradeOver, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, lobbyDoors, liftCall, liftNum, lampK, lampsAll,
                     curtainsAt, mirrorAt, mirrorPose, mirrorFx, FLOORS, ROOMS, LOBCHAIR, bagOn, taxi: taxiG, bkScreen, taxiAt, cabAt, cabWorld, CAB, TAXI_REST, streetTraffic, mirrorMarks, tvStatic, glimmer,
                     skyTrain: (x) => { SKYTRAIN.auto = x == null; if (x != null) skyTrainAt(x); },
                     /* (R33's F2) the train in the city through the ninth floor's windows: its crossing held at u (0 its head entering
@@ -9764,24 +9785,29 @@
        their two doors; his door opening; play begins in his room, on its light */
     function picOpen(T) {
       const dz = FL9.z + doorZ(B914), dz6 = FL9.z + doorZ(B916);
-      /* (M7) THE BACK SEAT (the plan's 8, F0; b_world.js cabAt): the taxi along the street's near lane at 6.5 m/s, reaching the
-         porch's mouth as their talk ends (T.porch); his eyes in the cab's frame (CW: a point of the cab's, where the cab is
-         now). First through the windscreen past the driver's shoulder, the garland swinging and the lamps coming; then, on
-         "I travelled with a friend", turned to her: sitting quietly beside him, the street's lamps sliding over her face, the
-         shophouses streaming past her window (R14/R15, 20 Dec 2026: the talk about the carpet is out, and her head is her
-         take's own, never turned by code). THEN THE PORCH from across the road, under the viaduct: the taxi turning in off the road (taxiAt),
-         a lit, nearly empty train sliding over the top of the picture (skyTrain), "Hotel, khrap." as it stops */
+      /* (R44 to R54, R57 and R68, 21 Dec 2026: "You barely improved anything in the intro cutscene"; "a seamless connected
+         movie"; "The camera does not flow seamless into the title chapter") ONE FILM, JOINED ONLY WHERE THE NIGHT MOVES ON, every
+         join given a reason: the crane down the street onto the taxi, cut into its back seat on the same way of travel; the talk
+         in the cab and THE CAB'S OWN TURN in under the porch, the lobby's lit glass swinging into its windscreen (no cut to a
+         wide of the porch); "Hotel, khrap." and her door: cut on its sound to him already out on the drive beside the taxi;
+         ONE WALK through the glass doors, sliding apart for them, across the lobby to the desk beside her; the clerk, the cards;
+         the lift's bell across the lobby and his eyes go to it as its doors open: cut on the bell to the ninth floor's car going
+         up, its number climbing; its doors open on the corridor and he walks out behind her; the corridor is long (34 m to her
+         door): his eyes ride up to her back as she slows, and the walk goes on four bays further on (the corridor's bays repeat
+         every 4.2 m, her back filling the picture as it does); her door, their goodnights, his walk back to his own, his card,
+         one take through his door into his room, ending on the very view play begins in, where the chapter's title comes up over
+         the picture (the engine's hundred-and-third seam, a_head.js cardOver) */
       const PL = WORLD.place, CV = 6.5, CX1 = LOB.x - 24;
       const cabX = (t) => CX1 - CV * (T.porch - Math.min(t, T.porch));
       const CW = (p) => () => { const v = WORLD.cabWorld(p); return [v.x, v.y, v.z]; };
       /* (R15) AT_HER: her face and shoulders, the frame's foot above her lap on a phone and a desktop (her forearms meet her
          thighs in any seated take on her body: never in the shot, R17) */
-      /* (build 122's pictures: aimed at her seat's head place the phone's narrow picture held the back of her head and her hair,
-         her face out at its right edge: in her seated take her face is ahead of her head bone, and her seat stands 0.1 m
-         forward (SEAT55.cabF). Aimed at her face: a phone shows 0.17 m either side at this distance) */
       const EYEC = CW(CAB.eye), AHEAD = CW([-0.1, 1.08, -2.9]), AT_HER = CW([-0.37, 1.24, 0.46]);
       /* (R55 to R57) past her, out of her window: the street beside the cab (the way her lamps' light comes from) */
       const AT_WIN = CW([CAB.her[0] - 1.6, 1.15, CAB.her[2] - 0.5]);
+      /* (R68) as the cab turns in: ahead and a little to her side, where the porch's lit soffit and the lobby's glass come; the
+         driver as he says the hotel; her door as she opens it */
+      const AT_TURN = CW([-0.75, 1.2, -3.4]), AT_DRV = CW([0.28, 1.2, -0.95]), AT_HERDOOR = CW([-0.85, 1.05, 0.25]);
       const _phd = new THREE.Vector3();
       /* the taxi off the road and into the porch: a curve from the lane to its rest, at the cab's speed slowing to a stop */
       const TR = WORLD.TAXI_REST, P0 = [CX1, CAB.z], P1 = [LOB.x - 12, CAB.z], P2 = [LOB.x - 7.5, TR.z], P3 = [TR.x, TR.z], TD = 5.0;
@@ -9793,43 +9819,60 @@
         const dx = bzd(Math.min(u, 0.995), P0[0], P1[0], P2[0], P3[0]), dzz = bzd(Math.min(u, 0.995), P0[1], P1[1], P2[1], P3[1]);
         const y = GY_ROAD + (GY_DRIVE - GY_ROAD) * smo(c01((PL.ST.road[0] + 0.4 - z) / 0.8));
         return { x, z, y, th: Math.atan2(dzz, dx) }; };
-      /* (R33, B1: build 129's pictures: from x + 10.5 the viaduct's pier at the porch's own x stood between the lens and the taxi
-         for two seconds of its turn. From x - 6 the line to every point of its way passes clear of the piers) */
-      const PE = [LOB.x - 6.0, 1.45, PL.ST.road[1] + 2.4], PA = [LOB.x - 0.5, 5.5, PL.ST.porch + 6.0];
-      const AT_TAXI = () => { const q = taxiPos(F1.t != null ? F1.t : T.porch); return [q.x, 5.5, q.z]; };
-      /* (M7, the pace measure, tools/probes/filmpace.mjs BOB=1: the corridor flew past at 5.4 m/s with no step in it, through
-         her, and she slid down it in her standing take, 20 m back up the corridor when she asked about breakfast) HIS WALK OUT
-         OF THE LIFT behind her at a walker's pace, its bob laid by walkBob, she ahead in her own walk (walkP); then, between
-         their two doors, his walk back up to his own while she asks about breakfast at hers, behind him */
       const walksO = [], WO = (pts, t0, t1) => { const f = eyeWalk(pts, t0, t1); walksO.push(f.walk); return f; };
-      /* (R54 and R57, 21 Dec 2026: "a seamless connected movie") THE CORRIDOR: out of the lift behind her, still walking as the
-         picture cuts on the same way down the corridor (the corridor is 27 m long: the cut is the walk's ellipsis, matched on
-         movement and on the way he looks) to her at her own door; their goodnights there, his eyes on her; then he turns and walks
-         back up to his own door over his thought, his card, and one take through his door into his room as it opens */
-      const HALLW = [[FL9.x, FL9.z + 2.4], [FL9.x, FL9.z - 4.6]], h0 = T.hall + 0.3, h1 = h0 + walkSecs(HALLW, 1.35);
-      const HERW = [[FL9.x - 0.35, FL9.z + 1.0], [FL9.x - 0.35, FL9.z - 3.8]], hw0 = T.hall + 0.2, hw1 = hw0 + walkSecs(HERW, 1.3);
-      const DSTART = [FL9.x - 0.3, dz6 + 1.45];
+      /* (R68) OUT ON THE DRIVE: he gets out after her on her side, the kerb's, and walks in behind her through the glass doors
+         (sliding apart as she comes to them: b_world.js lobbyDoors), across the lobby to the desk, where he stops beside her;
+         his walk fitted to the clock's own (z_tail.js OUTWALK55) at a walker's pace */
+      const OUTW = [[TR.x - 0.6, TR.z - 1.35], [TR.x - 0.6, PL.ST.porch + 1.4], [LOB.x - 0.05, PL.ST.porch + 0.3], [LOB.x - 0.5, PL.ST.porch - 1.0],
+                    [LOB.x - 2.6, LOB.z - 1.1], [HER_DESK.x + 0.05, HER_DESK.z + 0.95]];
+      const o0 = T.out + 0.35, o1 = T.desk - 0.25;
+      const HERIN = [[TR.x - 0.35, TR.z - 2.15], [TR.x - 0.45, PL.ST.porch + 0.9], [LOB.x + 0.1, PL.ST.porch - 0.3], [LOB.x - 0.2, PL.ST.porch - 1.0],
+                     [LOB.x - 2.3, LOB.z - 0.9], [HER_DESK.x, HER_DESK.z]], hi0 = T.out - 0.6, hi1 = hi0 + walkSecs(HERIN, 1.38);
+      const fO = WO(OUTW, o0, o1), aO = aheadWalk(OUTW, o0, o1, 2.8, 1.45);
+      const AT_DOORS = [LOB.x, 1.45, PL.ST.porch], AT_HALLWAY = [LOB.x - 1.6, 1.4, LOB.z - 3.0];
+      const AT_CLERK = [DESK.x0 - 0.3, 1.55, LOB.z - 3.6], AT_CARDS = [DESK.x1 - 0.25, DESK.top + 0.02, LOB.z - 3.55];
+      const HERDESK = () => f1Head(cast.cheryl, [HER_DESK.x, 1.5, HER_DESK.z], 1.5);
+      /* (R68) the lift's bell across the lobby: his eyes go to its doors as they open (b_world.js liftDoors 'L'); she turns and
+         goes toward it; then the car going up on nine */
+      const AT_LIFTL = [LOB.x, 1.35, PL.LB.z0], HERL = [[HER_DESK.x, HER_DESK.z], [HER_DESK.x + 1.2, HER_DESK.z - 1.6]];
+      const CARE = [FL9.x + 0.2, EYE, FL9.z + CAR.z0 + 0.75], CARDOORS = [FL9.x, 1.3, FL9.z + COR.zl], CARNUM = [FL9.x, 2.2, FL9.z + COR.zl];
+      /* (R68) OUT OF THE LIFT behind her, down the corridor; her back fills the picture as she slows to read the numbers
+         (WIPE), and the walk goes on FOUR BAYS further on (16.8 m; the bays repeat, her back held the same), to her door */
+      /* (each walk is ONE walk on a corridor six bays shorter than the real one: from the wipe on, both are drawn SKIP further
+         down it, where the bays repeat as they were; so neither speeds nor jumps against the other at the join) */
+      const SKIP = 6 * BAY_W, DSTART = [FL9.x - 0.3, dz6 + 1.45];
+      const HV = [[CARE[0], CARE[2]], [FL9.x + 0.15, FL9.z + COR.zl - 0.6], [FL9.x, FL9.z + 0.5], [DSTART[0], DSTART[1] + SKIP]];
+      const HERV = [[FL9.x - 0.35, FL9.z + CAR.z0 + 0.62], [FL9.x - 0.3, FL9.z + COR.zl - 1.0], [FL9.x - 0.2, FL9.z - 0.2], [FL9.x - 0.12, FL9.z - 3.12], [FL9.x + 0.45, dz6 + 0.35 + SKIP]];
+      const ha0 = T.hall + 0.35, hb1 = T.doors - 0.1, he0 = T.hall + 0.25, hs1 = T.doors - 0.7;
+      const fV = WO(HV, ha0, hb1), aV = aheadWalk(HV, ha0, hb1, 3, 1.45);
+      const skipZ = () => (FT55 >= T.wipe ? SKIP : 0);
+      /* (the wipe) his eyes come up behind her as she slows to read the doors' numbers, her back filling the picture, and fall
+         back again as she walks on */
+      const wBack = () => f1Env(FT55, T.wipe - 1.3, T.wipe + 1.4, 0.9, 1.2);
+      const EYEH = () => { const e = fV(), w = wBack(), P = cast.cheryl; let x = e[0], z = e[2] - skipZ();
+        if (w > 0 && P && P.ready && P.group.visible) { const g = P.group.position; x = lp(x, g.x, w); z = lp(z, g.z + 0.4, w); }
+        return [x, e[1], z]; };
+      const AIMH = () => { const a = aV(); return [a[0], a[1], a[2] - skipZ()]; };
+      /* her back as he comes up to it: a point between her shoulder blades, where she is walked */
+      const HERBACK = () => { const P = cast.cheryl; if (P && P.ready && P.group.visible) { const g = P.group.position; return [g.x, 1.32, g.z - 0.6]; } return [FL9.x - 0.12, 1.32, FL9.z - 3.7]; };
       const DOORW = [DSTART, [FL9.x - 0.1, ZSHARE + 0.4], [FL9.x + 0.2, dz + 0.4]], d0 = T.zv55o9 + 1.0, d1 = d0 + walkSecs(DOORW, 1.25);
       const INW = [[FL9.x + 0.2, dz + 0.4], [FL9.x + 0.75, dz + 0.05], [WORLD_AT.spawn.x, WORLD_AT.spawn.z]], i0 = T.mine + 0.55, i1 = i0 + walkSecs(INW, 1.1);
-      const fH = WO(HALLW, h0, h1), aH = aheadWalk(HALLW, h0, h1, 3, 1.35), fD = WO(DOORW, d0, d1), aD = aheadWalk(DOORW, d0, d1, 2, 1.35);
+      const fD = WO(DOORW, d0, d1), aD = aheadWalk(DOORW, d0, d1, 2, 1.35);
       const fI = WO(INW, i0, i1), aI = aheadWalk(INW, i0, i1, 2.5, 1.35);
       /* her head at her door (where she stands for the goodnights) and the moment she has gone in: his back to her by then */
       const HERD = () => f1Head(cast.cheryl, [FL9.x + 0.45, 1.5, dz6 + 0.35], 1.5), herIn = d0 + 1.6;
       /* (his lock's reader on his door's corridor face, as the world drew it; a point a little below its glass, where the
          card is held) */
       const RD = WORLD.doorReader(9, 914), LOCKAT = RD ? [RD.x, RD.y - 0.04, RD.z] : [FL9.x + COR.x1, 1.1, dz + 0.35];
-      /* (R32 and R33, 21 Dec 2026: the AAA pass's B1) THE CITY FIRST. The film opened in the cab's back seat. Now, as he begins
-         ("On one of my trips to Thailand,"), a crane down over the wet street ahead of the taxi: the lamps' light lying in the
-         road, the traffic both ways, the taxi passing under the lens and on toward the hotel's red sign; then the cut into its
-         back seat as he says "I travelled with a friend", the windscreen and the garland, and his look to her (R15: a
-         quarter turn over 1.4 s), and the slow push on her face to the porch. The film no longer: the crane is the cab's first
-         three seconds */
+      /* (R32 and R33, 21 Dec 2026: the AAA pass's B1) THE CITY FIRST: a crane down over the wet street ahead of the taxi as he
+         begins ("On one of my trips to Thailand,"); it trails the taxi from behind and above, coming down from 11.5 m to 6.5 m,
+         its look on the road 5 m ahead of the taxi; then the cut into its back seat as he says "I travelled with a friend" */
       const T_IN = T.zv55o1 + 1.85;
-      /* (build 129's pictures: a crane standing still ahead of the taxi let it pass under the lens and never into the picture,
-         on either crop. It trails the taxi from behind and above, coming down from 11.5 m to 6.5 m, its look on the road
-         5 m ahead of the taxi, so the taxi rides a little under the middle of the picture, clear of the caption) */
       const CRE = () => { const t = F1.t != null ? F1.t : 0, u = c01(t / T_IN); return [cabX(t) - 16 + 3.5 * u, 11.5 - 5.0 * smo(u), PL.ST.road[0] + 0.4 - 0.8 * u]; };
       const CRA = () => { const t = F1.t != null ? F1.t : 0; return [cabX(t) + 5, 0.5, CAB.z + 0.6]; };
+      /* (R67) the view play begins in, exactly (the spawn, its turn, level, play's own lens): the film ends on it, so the engine
+         putting play's view back at the film's end moves nothing, and the title comes up over this very picture */
+      const PLAYK = { t: T.end, name: 'mine', eye: [WORLD_AT.spawn.x, EYE, WORLD_AT.spawn.z], yaw: WORLD_AT.spawn.ry, pitch: 0, fp: PLAYFOV1, fd: PLAYFOV1, focus: false };
       const keys = [
         keyAt(0, 'crane', CRE, CRA, { fp: 64, fd: 52, focus: false }),
         keyAt(T_IN - 0.01, 'crane', CRE, CRA, { fp: 62, fd: 50, focus: false }),
@@ -9842,87 +9885,113 @@
         keyAt(T.ch55o7 + 0.7, 'cab', EYEC, AT_WIN, { fp: 60, fd: 50 }),
         keyAt(T.zv55o7 + 0.3, 'cab', EYEC, AT_HER, { fp: 57, fd: 47 }),
         keyAt(T.ch55o8 + 0.6, 'cab', EYEC, AT_HER, { fp: 55, fd: 45 }),
-        keyAt(T.zv55o8 + 0.5, 'cab', EYEC, AHEAD, { fp: 62, fd: 54 }),
-        keyAt(T.porch - 0.01, 'cab', EYEC, AHEAD, { fp: 60, fd: 52 }),
-        keyAt(T.porch, 'porch', PE, AT_TAXI, { cut: true, fp: 66, fd: 58 }),
-        keyAt(T.porch + 3.4, 'porch', [PE[0] - 0.4, PE[1], PE[2] - 0.2], PA, { fp: 64, fd: 56 }),
-        keyAt(T.desk - 0.01, 'porch', [PE[0] - 0.7, PE[1], PE[2] - 0.4], PA, { fp: 62, fd: 54 }),
-        key0(T.desk, 'desk', FP.desk, { fp: 58, fd: 48 }),
-        keyAt(T.lift - 0.01, 'desk', [FP.desk.eye[0] - 0.4, FP.desk.eye[1], FP.desk.eye[2] - 0.3], FP.desk.at, { fp: 56, fd: 46 }),
-        key0(T.lift, 'liftUp', FP.liftUp, { fp: 70, fd: 60 }),
-        keyAt(T.hall - 0.01, 'liftUp', FP.liftUp.eye, FP.liftUp.at, { fp: 70, fd: 60 }),
-        keyAt(T.hall, 'hall', fH, aH, { cut: true, fp: 66, fd: 56 }),
-        keyAt(T.doors - 0.01, 'hall', fH, aH, { fp: 64, fd: 54 }),
-        keyAt(T.doors, 'doors', [DSTART[0], EYE, DSTART[1]], HERD, { cut: true, fp: 62, fd: 52 }),
+        keyAt(T.zv55o8 + 0.5, 'cab', EYEC, AHEAD, { fp: 62, fd: 54, focus: false }),
+        /* (R68) the cab's own turn in under the porch, his eyes leading it; the driver as he says the hotel; her door */
+        keyAt(T.porch + 0.6, 'cab', EYEC, AHEAD, { fp: 62, fd: 54, focus: false }),
+        keyAt(T.porch + 2.6, 'turn', EYEC, AT_TURN, { fp: 60, fd: 52, focus: false }),
+        keyAt(T.dr55o1 - 0.2, 'turn', EYEC, AT_TURN, { fp: 60, fd: 52, focus: false }),
+        keyAt(T.dr55o1 + 0.5, 'driver', EYEC, AT_DRV, { fp: 60, fd: 50 }),
+        keyAt(T.out - 0.9, 'herdoor', EYEC, AT_HERDOOR, { fp: 60, fd: 50 }),
+        keyAt(T.out - 0.01, 'herdoor', EYEC, AT_HERDOOR, { fp: 60, fd: 50 }),
+        /* (R68) cut on her door's sound: out on the drive, his eyes on the glass doors as she walks to them; then one walk in */
+        keyAt(T.out, 'out', fO, AT_DOORS, { cut: true, fp: 62, fd: 54, focus: false }),
+        keyAt(o0 + 1.6, 'out', fO, aO, { fp: 62, fd: 54, focus: false }),
+        keyAt(o0 + 4.2, 'lobby', fO, AT_HALLWAY, { fp: 62, fd: 54, focus: false }),
+        keyAt(o1 - 1.1, 'lobby', fO, AT_CLERK, { fp: 60, fd: 52 }),
+        keyAt(T.desk, 'desk', fO, AT_CLERK, { fp: 58, fd: 48 }),
+        keyAt(T.ck55o1 + 2.2, 'desk', fO, AT_CARDS, { fp: 56, fd: 46 }),
+        keyAt(T.ck55o2 - 0.1, 'desk', fO, HERDESK, { fp: 56, fd: 46 }),
+        keyAt(T.lift - 0.05, 'desk', fO, HERDESK, { fp: 58, fd: 48 }),
+        keyAt(T.lift + 1.1, 'liftL', fO, AT_LIFTL, { fp: 60, fd: 52, focus: false }),
+        keyAt(T.ride - 0.01, 'liftL', fO, AT_LIFTL, { fp: 58, fd: 50, focus: false }),
+        /* (R68) cut on the bell: in the car going up, his eyes on its doors, then up to the number climbing; down to the doors
+           as they open on the ninth floor */
+        keyAt(T.ride, 'car', CARE, CARDOORS, { cut: true, fp: 62, fd: 54, focus: false }),
+        keyAt(T.ride + 1.0, 'car', CARE, CARNUM, { fp: 60, fd: 52, focus: false }),
+        keyAt(T.hall - 0.3, 'car', CARE, CARNUM, { fp: 60, fd: 52, focus: false }),
+        keyAt(T.hall + 0.5, 'out9', EYEH, CARDOORS, { fp: 62, fd: 54, focus: false }),
+        keyAt(ha0 + 1.6, 'hall', EYEH, AIMH, { fp: 62, fd: 54, focus: false }),
+        keyAt(T.wipe - 1.1, 'hall', EYEH, HERBACK, { fp: 60, fd: 52, focus: false }),
+        keyAt(T.wipe - 0.01, 'hall', EYEH, HERBACK, { fp: 58, fd: 50, focus: false }),
+        keyAt(T.wipe, 'hallB', EYEH, HERBACK, { cut: true, fp: 58, fd: 50, focus: false }),
+        keyAt(T.wipe + 1.1, 'hallB', EYEH, HERD, { fp: 62, fd: 52 }),
+        keyAt(T.doors, 'doors', [DSTART[0], EYE, DSTART[1]], HERD, { fp: 62, fd: 52 }),
         keyAt(T.zv55o9 + 0.5, 'doors', [DSTART[0], EYE, DSTART[1]], HERD, { fp: 57, fd: 47 }),
         keyAt(d0 + 0.7, 'back', fD, aD, { fp: 62, fd: 52 }),
-        /* (filmpace LENS=1: his walk to his door ends 0.09 s before the cut into his room, and his look went from ahead of the
-           walk to his door in that time, 263 degrees a second. Turned to the door over the walk's last 1.4 s, both sides of
-           the cut then looked at his door from a step apart: a jump. So his look goes down to HIS LOCK as he reaches it,
-           there before his card is read (T.mine - 0.5), its lamp turning green, a little closer as the lock opens; the cut is
-           then from the lock to his door swinging open on the room, a change of what is looked at) */
-        /* (his eyes come round to his own door as he reaches it, and rest there under the end of his thought) */
+        /* (filmpace LENS=1: his look goes down to HIS LOCK as he reaches it, there before his card is read (T.mine - 0.5), its
+           lamp turning green, then up as the door swings in, and through it into his room) */
         keyAt(d1 - 0.3, 'back', fD, aD, { fp: 62, fd: 52 }),
         keyAt(d1 + 0.6, 'door', fD, [FL9.x + COR.x1, 1.4, dz], { fp: 60, fd: 50 }),
         keyAt(Math.max(d1 + 0.8, T.mine - 1.0), 'door', fD, [FL9.x + COR.x1, 1.35, dz], { fp: 58, fd: 48 }),
         keyAt(T.mine - 0.62, 'doors', fD, LOCKAT, { fp: 58, fd: 48 }),
         keyAt(T.mine - 0.01, 'doors', fD, LOCKAT, { fp: 56, fd: 46 }),
-        /* (one take in: his eyes up from the lock to the door as it swings in, and through it into his room) */
-        keyAt(i0, 'in', fI, [FL9.x + 4.0, 1.35, dz], { fp: 62, fd: 54 }),
-        keyAt(i1, 'in', fI, aI, { fp: 66, fd: 60 }),
-        keyAt(T.end, 'mine', [WORLD_AT.spawn.x, EYE, WORLD_AT.spawn.z], [R9.X(RIN.D), 1.2, WORLD_AT.spawn.z], { fp: 72, fd: 72 })
+        keyAt(i0, 'in', fI, [FL9.x + 4.0, 1.35, dz], { fp: 62, fd: 54, focus: false }),
+        keyAt(i1, 'in', fI, aI, { fp: 66, fd: 60, focus: false }),
+        PLAYK
       ];
-      return stubFilm('open', keys, [[0, 'TAXI'], [T.porch, 'STREET'], [T.desk, 'LOBBY'], [T.lift, 'HALL'], [T.mine, 'ROOM']], (t) => {
+      /* (R68) when the glass doors open and close, and when they are in: her walk reaching them, both through */
+      const DOORK = (t) => smo(c01((t - (T.out - 0.35)) / 0.8)) * (1 - smo(c01((t - (o0 + 5.0)) / 1.0)));
+      return stubFilm('open', keys, [[0, 'TAXI'], [T.out, 'STREET'], [o0 + 2.7, 'LOBBY'], [T.ride, 'HALL'], [T.mine, 'ROOM']], (t) => {
         F1.t = t; FT55 = t;
         /* (M8) the places' own sound under the arrival's music (its cue: z_tail.js): the taxi's cab, the street at the porch, the
            lobby at night, the corridor on nine, his room's air and the city through its window; each eased in and out as its
            place comes and goes, a function of the film's clock */
         { const into = (a, w) => smo(c01((t - a) / w)), outof = (b, w) => 1 - smo(c01((t - b) / w));
-          bedsFilm({ taxi: 0.55 * into(T_IN - 0.15, 0.3) * outof(T.porch - 0.3, 0.6), street: 0.5 * outof(T_IN - 0.15, 0.3) + 0.5 * into(T.porch - 0.3, 0.6) * outof(T.desk - 0.3, 0.6),
-                     lobby: 0.45 * into(T.desk - 0.3, 0.6) * outof(T.lift + 0.8, 1.4), cor: 0.45 * into(T.hall - 0.4, 0.6) * outof(T.mine + 0.4, 1.0),
+          bedsFilm({ taxi: 0.55 * into(T_IN - 0.15, 0.3) * outof(T.out - 0.1, 0.3), street: 0.5 * outof(T_IN - 0.15, 0.3) + 0.55 * into(T.out - 0.1, 0.3) * outof(o0 + 2.6, 1.2),
+                     lobby: 0.45 * into(o0 + 2.2, 1.2) * outof(T.ride - 0.1, 0.3), cor: 0.45 * into(T.ride - 0.1, 0.3) * outof(T.mine + 0.4, 1.0),
                      ac: 0.4 * into(T.mine, 1.0), city: 0.25 * into(T.mine, 1.0) }); }
         /* (R33, B1) the crane: the taxi seen from outside on its way, its back seat not drawn, nobody in it seen */
         if (t < T_IN) {
           WORLD.cabAt(null); WORLD.taxiAt(cabX(t), CAB.z, 0, GY_ROAD, 0); WORLD.skyTrain(-400);
           phoneLight(cast.cheryl, 0); hideF(cast.cheryl); hideF(cast.driver);
         } else
-        /* the cab and the two in it, until the porch */
-        if (t < T.porch) {
-          WORLD.cabAt(cabX(t), 0, t); WORLD.taxiAt(null); WORLD.skyTrain(-400);
+        /* the cab and the two in it, along the street and (R68) in under the porch to its stop, until her door opens */
+        if (t < T.out) {
+          if (t < T.porch) WORLD.cabAt(cabX(t), 0, t);
+          else { const q = taxiPos(t); WORLD.cabAt(q.x, q.th, t, q.z, q.y); }
+          WORLD.taxiAt(null); WORLD.skyTrain(t < T.porch ? -400 : LOB.x - 40 + 16 * (t - T.porch));
           /* (R14/R15) she sits in her seated take's calm stretch, her head as the take holds it: no look laid on it */
           seatF(cast.cheryl, CAB.her, seatT(t), null, 0.75, TAKES.cheryl.seat, SEAT55.cabF);
-          /* (R15) no phone now (she holds none, and nothing of her talk is left): THE STREET'S LAMPS sliding over her from her
-             window as the cab passes them, about one every 1.6 s at its 6.5 m/s, a warm sodium light laid on her own paint
-             (the same path, phoneLight's: no light added), over the whole of her (its cut height above her head) */
+          /* (R15) THE STREET'S LAMPS sliding over her from her window as the cab passes them, about one every 1.6 s at its
+             6.5 m/s, a warm sodium light laid on her own paint (the same path, phoneLight's: no light added); (R68) under the
+             porch its own warm light, steady, once the cab is in */
           { const hw = WORLD.cabWorld(CAB.her), wn = WORLD.cabWorld([CAB.her[0] - 1.0, CAB.her[1] + 0.35, CAB.her[2] - 0.2]);
             _phd.set(wn.x - hw.x, wn.y - hw.y, wn.z - hw.z);
-            const lamp = Math.pow(0.5 + 0.5 * Math.cos(2 * Math.PI * t / 1.6), 3);
-            phoneLight(cast.cheryl, 0.22 + 0.5 * lamp, _phd, 1e4, [1.0, 0.72, 0.42]); }
+            const under = smo(c01((t - T.porch - 2.6) / 1.4)), lamp = Math.pow(0.5 + 0.5 * Math.cos(2 * Math.PI * t / 1.6), 3);
+            phoneLight(cast.cheryl, (0.22 + 0.5 * lamp) * (1 - under) + 0.42 * under, _phd, 1e4, [1.0, 0.72, 0.42]); }
           const ah = WORLD.cabWorld([CAB.drv[0], 1.2, -6.0]); seatF(cast.driver, CAB.drv, t, [ah.x, ah.y, ah.z]);
         } else {
+          /* (R68) out on the drive: the taxi standing where it stopped, its driver inside it (its back seat not drawn), the
+             train going on over the viaduct; inside, the street still through the glass behind them */
           WORLD.cabAt(null); phoneLight(cast.cheryl, 0); hideF(cast.driver);
-          if (t < T.desk) { const q = taxiPos(t); WORLD.taxiAt(q.x, q.z, q.th, q.y, smo(c01((t - T.porch - TD + 2.0) / 1.5))); WORLD.skyTrain(LOB.x - 40 + 16 * (t - T.porch)); }
+          if (t < T.ride) { WORLD.taxiAt(TR.x, TR.z, 0, TR.y, 1); WORLD.skyTrain(LOB.x - 40 + 16 * (t - T.porch)); }
           else { WORLD.taxiAt(null); WORLD.skyTrain(null); }
         }
-        /* (R33, the AAA pass's A4) the street's traffic, both ways, while the film is on the street (b_world.js streetTraffic) */
-        if (WORLD.streetTraffic) WORLD.streetTraffic(t < T.desk ? t : null);
-        /* the night clerk behind his desk while they are at it */
-        if (t >= T.desk && t < T.lift) clerkAt(t); else hideF(cast.clerk);
+        /* (R33, the AAA pass's A4) the street's traffic, both ways, while the street is in sight (b_world.js streetTraffic) */
+        if (WORLD.streetTraffic) WORLD.streetTraffic(t < T.ride ? t : null);
+        /* (R68) the lobby's glass doors sliding apart for them and closing behind; the lift's doors in the lobby opening at its
+           bell; the car's doors on nine shut as it goes up and opening on the corridor */
+        if (WORLD.lobbyDoors) WORLD.lobbyDoors(t < T.ride ? DOORK(t) : 0);
+        WORLD.liftDoors('L', t < T.ride ? smo(c01((t - T.lift - 0.35) / 1.0)) : 0);
+        /* the night clerk behind his desk while they are in the lobby */
+        if (t >= T.out && t < T.ride) clerkAt(t); else hideF(cast.clerk);
         /* Cheryl beside him all the way, until her door shuts */
-        if (t < T.porch) { /* (in the cab, above) */ }
-        else if (t < T.desk) hideF(cast.cheryl);
-        else if (t < T.lift) herAt(HER_DESK.x, HER_DESK.z, -Math.PI / 2, t);
-        else if (t < T.hall) hideF(cast.cheryl);
-        else if (t < T.doors) walkP(cast.cheryl, HERW, hw0, hw1, t, Math.PI, Math.PI);
+        if (t < T.out) { /* (in the cab, above, or not yet seen) */ }
+        else if (t < T.desk - 0.3) walkP(cast.cheryl, HERIN, hi0, hi1, t, -Math.PI / 2);
+        else if (t < T.lift + 0.3) herAt(HER_DESK.x, HER_DESK.z, -Math.PI / 2 + 0.25 * smo(c01((t - T.ck55o2) / 1.2)), t);
+        else if (t < T.ride) walkP(cast.cheryl, HERL, T.lift + 0.3, T.lift + 0.3 + walkSecs(HERL, 1.2), t, null, Math.atan2(HERL[1][0] - HERL[0][0], HERL[1][1] - HERL[0][1]));
+        else if (t < T.hall + 0.25) herAt(HERV[0][0], HERV[0][1], Math.PI, t);
+        else if (t < T.doors) { walkP(cast.cheryl, HERV, he0, hs1, t, 0, Math.PI); if (t >= T.wipe && cast.cheryl && cast.cheryl.group) { cast.cheryl.group.position.z -= SKIP; cast.cheryl.group.updateMatrixWorld(true); } }
         else if (t < herIn) herAt(FL9.x + 0.45, dz6 + 0.35, 0, t);
         else hideF(cast.cheryl);
-        WORLD.liftNum(t < T.lift + 0.8 ? '5' : t < T.lift + 1.6 ? '7' : '9', t < T.lift + 2.4 ? 1 : 0);
-        WORLD.liftDoors(9, t < T.hall ? 0 : 1);
+        /* (R68) the car's number climbing as it goes up, the arrow lit until it arrives */
+        WORLD.liftNum(t < T.ride ? 'G' : t < T.ride + 0.9 ? '5' : t < T.ride + 1.8 ? '7' : '9', t >= T.ride && t < T.hall - 0.4 ? 1 : 0);
+        WORLD.liftDoors(9, t < T.ride ? 1 : smo(c01((t - T.hall) / 1.0)));
         WORLD.doorOpen(9, 914, t < T.mine ? 0 : smo(c01((t - T.mine) / 1.4)));
         /* (each lock's lamp green as its card is read, her card at her door and his at his (z_tail.js's cues), then idle) */
         WORLD.doorLed(9, 916, t >= T.doors + 0.72 && t < T.doors + 3.2);
         WORLD.doorLed(9, 914, t >= T.mine - 0.38 && t < T.mine + 2.5);
-      }, (t) => { walkBob(t, walksO); herEyes(t, [['ch55o6', T.ch55o6], ['ch55o10', T.ch55o10]]); }, () => { WORLD.cabAt(null); WORLD.taxiAt(null); WORLD.skyTrain(null); if (WORLD.streetTraffic) WORLD.streetTraffic(null); phoneLight(cast.cheryl, 0); hideF(cast.driver); });
+      }, (t) => { walkBob(t, walksO); herEyes(t, [['ch55o6', T.ch55o6], ['ch55o10', T.ch55o10]]); }, () => { WORLD.cabAt(null); WORLD.taxiAt(null); WORLD.skyTrain(null); if (WORLD.streetTraffic) WORLD.streetTraffic(null); if (WORLD.lobbyDoors) WORLD.lobbyDoors(0); WORLD.liftDoors('L', 0); WORLD.liftDoors(9, 1); phoneLight(cast.cheryl, 0); hideF(cast.driver); });
     }
 
     /* ================================================================ F1 · THE KNOCK (the plan's 8; its clock KN55): his door
@@ -11450,6 +11519,8 @@
   /* F0 · ARRIVAL (the plan's 8): the taxi's talk, the porch, the desk, the lift, the corridor and its carpet, their two
      doors; his door opening; play begins in his room, on its light */
   const TITLES55 = 4.6;
+  /* (R68) his walk from the taxi through the glass doors to the desk beside her, 11 m at a walker's pace (c_yfilm.js OUTW) */
+  const OUTWALK55 = 9.4;
   const OP55 = (() => {
     /* (M7) the back seat's talk, then THE PORCH (@porch): the taxi turning in off the road and stopping, "Hotel, khrap." as it
        stops, then the desk */
@@ -11463,9 +11534,16 @@
     /* (R55 to R57, 21 Dec 2026: "There is no need to fabricate those fake background story details." / "Focus on whats really
        happening in that chapter": the two of them talk about the night itself: the traffic at midnight and where the hotel
        is, in the cab; the ninth floor's quiet, out of the lift; good night at their doors) */
-    const T = tl(1.2 + TITLES55, [['zv55o1', 0.5], ['ch55o7', 0.35], ['zv55o7', 0.7], ['ch55o8', 0.3], ['zv55o8', 0.9], ['@porch'], [3.6], ['dr55o1', 0.9], ['@desk'], [0.6], ['ck55o1', 0.6],
-                       ['ck55o2', 0.8], ['@lift'], [3.0], ['@hall'], [1.1], ['ch55o9', 2.0], ['@doors'], [0.6], ['ch55o6', 0.3],
-                       ['zv55o4', 0.5], ['ch55o10', 0.3], ['zv55o9', 1.6], ['zv55o5', 0.5], ['@mine'], [2.6], ['@stop']]);
+    /* (R68, 21 Dec 2026: "You barely improved anything in the intro cutscene") THE ARRIVAL AS ONE FILM (c_yfilm.js picOpen):
+       the cab's own turn in under the porch (@porch, 5 s) and its stop; @out, out on the drive, cut on her door: one walk in
+       through the glass doors to the desk (OUTWALK55, his walk's own time at a walker's pace); the clerk and the cards; @lift,
+       the lift's bell across the lobby and his eyes to it; @ride, cut on the bell to the car going up on nine; @hall, its doors
+       open and he walks out behind her; @wipe, her back filling the picture, the walk going on six bays further down; @doors,
+       their goodnights (as before), his walk back, his door (@mine) and into his room, the title over it (cardOver) */
+    const T = tl(1.2 + TITLES55, [['zv55o1', 0.5], ['ch55o7', 0.35], ['zv55o7', 0.7], ['ch55o8', 0.3], ['zv55o8', 0.9], ['@porch'], [3.6], ['dr55o1', 0.9],
+                       ['@out'], [OUTWALK55], ['@desk'], [0.4], ['ck55o1', 0.6], ['ck55o2', 0.5], ['@lift'], [2.0], ['@ride'], [3.2],
+                       ['@hall'], [1.1], ['ch55o9', 3.0], ['@wipe'], [2.8], ['@doors'], [0.6], ['ch55o6', 0.3],
+                       ['zv55o4', 0.5], ['ch55o10', 0.3], ['zv55o9', 1.6], ['zv55o5', 0.5], ['@mine'], [3.4], ['@stop']]);
     T.end = T.stop + 0.6;
     return T;
   })();
@@ -11503,10 +11581,17 @@
       api.sfxFade(T.zv55o1 - 0.8, T.zv55o1 + 2.6, 'u55theme');
       sfx(T.zv55o1 - 1.4, 'u55marrive', 0.8);
       sfx(T.porch + 0.4, 'u55trainnear', 0.55);
-      sfx(T.porch + 5.3, 'u55taxidoor', 0.6);
+      /* (R68) her door as she opens it (the cut is on it), then his behind him on the drive; the glass doors sliding apart
+         and shut; the bell on the desk; the lift's bell across the lobby and its doors; on nine the bell and its doors */
+      sfx(T.out - 0.3, 'u55taxidoor', 0.6);
+      sfx(T.out + 0.55, 'u55taxidoor', 0.35);
+      sfx(T.out - 0.3, 'u55liftdoor', 0.22);
+      sfx(T.out + 6.9, 'u55liftdoor', 0.18);
       sfx(T.desk + 0.5, 'u55deskbell', 0.5);
-      sfx(T.hall - 0.7, 'u55ding', 0.55);
-      sfx(T.hall - 0.1, 'u55liftdoor', 0.6);
+      sfx(T.lift + 0.15, 'u55ding', 0.5);
+      sfx(T.lift + 0.4, 'u55liftdoor', 0.45);
+      sfx(T.hall - 0.35, 'u55ding', 0.55);
+      sfx(T.hall + 0.0, 'u55liftdoor', 0.6);
       sfx(T.doors + 0.6, 'u55card', 0.55);
       sfx(T.zv55o9 + 2.5, 'u55doorshut', 0.45);                   // (her door shutting behind him as he walks back to his: c_yfilm.js picOpen)
       sfx(T.mine - 0.5, 'u55card', 0.6);

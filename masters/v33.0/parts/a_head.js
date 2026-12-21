@@ -240,6 +240,9 @@
        soft"): the background dips under a line and a limiter holds the sum under full scale; measured film by film as the
        game plays it (tools/probes/mixrender.mjs) before it goes live */
     mix: { duck: 0.2, limit: true },
+    /* (R67, 21 Dec 2026: "The camera does not flow seamless into the title chapter") the card comes up over the live picture
+       the opening ends on, never black: the engine's hundred-and-third seam */
+    cardOver: true,
     /* THE BEDS (the plan's 14) and the play's loops, each declared at 0 and eased by the chapter's mixer by place and beat
        (c_play.js bedsTick): in play by the phase, under a film by the film's own wants (c_yfilm.js, set from its clock),
        under the cards by the card's. The places' own (the rooms' air conditioning, the corridor, the city through the

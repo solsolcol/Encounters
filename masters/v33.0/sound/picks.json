@@ -478,7 +478,15 @@
   "ch": 2,
   "loop": false,
   "where": "the arrival film (F0), from its first second: the taxi, the porch, the desk, the lift, the corridor, his door",
-  "why": "take a: a phone plays 24 % of it as it came, holes only at its ends (b 8 %, 9 dB softer); stems.py piece at -17; as made a phone plays it at -17.3 dBFS, peak -2.0"
+  "why": "take a: a phone plays 24 % of it as it came, holes only at its ends (b 8 %, 9 dB softer); stems.py piece at -17; as made a phone plays it at -17.3 dBFS, peak -2.0",
+  "splice": [
+   [
+    44.5,
+    58.0,
+    1.5
+   ]
+  ],
+  "why_splice": "R68, 21 Dec 2026: the arrival made one film (the cab into the porch, the walk to the desk, the lift, the corridor) and 15.7 s longer; its music lengthened from its own body: 44.5 to 58.0 s heard twice, the join an equal-power crossfade of 1.5 s where the two moments measure most alike (spectra 0.95, level 0.04 dB apart): 78.9 s"
  },
  "u55mroom": {
   "kind": "stem",

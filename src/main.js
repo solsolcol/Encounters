@@ -23747,9 +23747,19 @@ function whenWorldReady(then, capMs = WORLD_CAP, keepWord = false, silent = fals
   gate();
 }
 
-function playChapterCard(then, afterFilm = false) {
+/* v33.0 · THE HUNDRED-AND-THIRD SEAM, a chapter's `cardOver: true`: THE CARD OVER THE PICTURE (R67 of episode 5 chapter 5,
+   21 Dec 2026: "The camera does not flow seamless into the title chapter"). After a chapter's opening film the card came up
+   as black over everything: the film stopped, the screen went to black, the title, then the night. A chapter declaring
+   `cardOver` has its card come up OVER THE LIVE PICTURE instead: the same words in the same place, a soft dark falling off
+   from behind them (#chapter.over), the world drawn on under it on the view the film ended on (which is play's own: the
+   film's last key is the view play begins in), the HUD kept back until the card has gone; then play, with no cut and no
+   black anywhere. Only after an opening film (a Continue still gets the black card: the world is being placed behind
+   it). Absent, nothing about the card changes: the class is never set and worldCovered asks what it always asked. Proven
+   by fixturetest (cardOverAbsent, cardOverOn) */
+function playChapterCard(then, afterFilm = false, over = false) {
   const el = ui.chapter;
   el.classList.remove('hide');
+  if (over) { el.classList.add('over'); ui.hud.classList.add('hide'); }
 
   // Two frames: one for `display` to take, one to give the transition a value
   // to move away from. A timer backs it up, because the next frame can be a
@@ -23794,7 +23804,7 @@ function playChapterCard(then, afterFilm = false) {
         void el.offsetWidth;
         el.style.opacity = '';
         el.classList.remove('in');
-        setTimeout(() => { el.classList.add('hide'); then(); }, CARD_FADE);
+        setTimeout(() => { el.classList.add('hide'); el.classList.remove('over'); then(); }, CARD_FADE);
       }, WORLD_CAP, false, afterFilm);
     }, CARD_HOLD);
   };
@@ -23852,7 +23862,7 @@ function enterWorld(place, opts = {}) {
     queueVoice();                  // his own voice, two seconds in
     autosave(true);                // the run is recorded from its first moment
     markReached(CH_KEY);           // and the chapter is open in the selector from now on (v5.12)
-  }, !!intro);                     // v19.0: after a film, the card says no "Loading…"
+  }, !!intro, !!(intro && CH.cardOver));   // v19.0: after a film, the card says no "Loading…"; v33.0 (seam 103): over the picture
 
   /* v8.2: BEFORE the branch, not inside the film's arm. This used to sit
      below, on the film path only — so a chapter entered with no film (the
@@ -25522,7 +25532,7 @@ function worldCovered() {
   if (!OPT.coverSkip || forceDraw > 0) return false;
   if (!ui.title.classList.contains('hide')) return true;
   if (ui.episode && !ui.episode.classList.contains('hide')) return true;
-  if (!ui.chapter.classList.contains('hide') && ui.chapter.style.opacity === '1') return true;
+  if (!ui.chapter.classList.contains('hide') && ui.chapter.style.opacity === '1' && !ui.chapter.classList.contains('over')) return true;
   if (cineFadeEl.style.opacity === '1' && !cineFadeEl.classList.contains('clearing')) return true;
   /* v21.10: the gallery's window and its backdrop cover the world (a frozen frame shows dimmed round the window's
      edges, which is all a reader sees of it) */
@@ -25864,6 +25874,9 @@ async function skelLab(key, o = {}) {
   return out;
 }
 window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
+                 /* v33.0 (seam 103): the chapter card as an opening film hands it on, over the picture or not, for the fixture's
+                    proof (cardOverAbsent, cardOverOn); nothing in the game calls it */
+                 chapterCard: (then, afterFilm, over) => playChapterCard(then || (() => {}), !!afterFilm, !!over),
                  /* v30.0 (the HUD's net, docs/HUD-LAYOUT-PLAN.md): a probe's handle to stand the ghost down on the fixture,
                     so a sweep's states are the same every time and her banner is a state of its own (kit.presence).
                     Nothing in the game calls it; a chapter's own `ghost` is laid again by applyGhostTerritory */

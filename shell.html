@@ -3402,6 +3402,10 @@ body.cine #barTop,body.cine #barBot{transform:translateY(0)}
 #chapter{align-items:center;justify-content:center;background:#000;
   pointer-events:auto;opacity:0;transition:opacity .9s linear;z-index:6}
 #chapter.in{opacity:1}
+/* v33.0 (seam 103, a chapter's cardOver): the card over the live picture after its opening film: no black, a soft dark
+   behind the words so they read over a lit room */
+#chapter.over{background:radial-gradient(ellipse 70% 55% at 50% 50%,rgba(0,0,0,.62) 0%,rgba(0,0,0,.34) 55%,rgba(0,0,0,.1) 100%)}
+#chapter.over .chapCard{text-shadow:0 2px 18px rgba(0,0,0,.85),0 0 4px rgba(0,0,0,.7)}
 .chapCard{text-align:center;padding:24px;max-width:min(760px,92vw)}
 .chapCard .stencil{color:var(--seal);letter-spacing:.24em;margin-bottom:20px}
 .chapCard .stencil.ep{color:#8A91A0;font-size:.86rem;margin-bottom:8px}   /* v6.0: the case above the chapter, one step dimmer */

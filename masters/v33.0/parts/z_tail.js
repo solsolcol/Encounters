@@ -7,6 +7,8 @@
   /* F0 · ARRIVAL (the plan's 8): the taxi's talk, the porch, the desk, the lift, the corridor and its carpet, their two
      doors; his door opening; play begins in his room, on its light */
   const TITLES55 = 4.6;
+  /* (R68) his walk from the taxi through the glass doors to the desk beside her, 11 m at a walker's pace (c_yfilm.js OUTW) */
+  const OUTWALK55 = 9.4;
   const OP55 = (() => {
     /* (M7) the back seat's talk, then THE PORCH (@porch): the taxi turning in off the road and stopping, "Hotel, khrap." as it
        stops, then the desk */
@@ -20,9 +22,16 @@
     /* (R55 to R57, 21 Dec 2026: "There is no need to fabricate those fake background story details." / "Focus on whats really
        happening in that chapter": the two of them talk about the night itself: the traffic at midnight and where the hotel
        is, in the cab; the ninth floor's quiet, out of the lift; good night at their doors) */
-    const T = tl(1.2 + TITLES55, [['zv55o1', 0.5], ['ch55o7', 0.35], ['zv55o7', 0.7], ['ch55o8', 0.3], ['zv55o8', 0.9], ['@porch'], [3.6], ['dr55o1', 0.9], ['@desk'], [0.6], ['ck55o1', 0.6],
-                       ['ck55o2', 0.8], ['@lift'], [3.0], ['@hall'], [1.1], ['ch55o9', 2.0], ['@doors'], [0.6], ['ch55o6', 0.3],
-                       ['zv55o4', 0.5], ['ch55o10', 0.3], ['zv55o9', 1.6], ['zv55o5', 0.5], ['@mine'], [2.6], ['@stop']]);
+    /* (R68, 21 Dec 2026: "You barely improved anything in the intro cutscene") THE ARRIVAL AS ONE FILM (c_yfilm.js picOpen):
+       the cab's own turn in under the porch (@porch, 5 s) and its stop; @out, out on the drive, cut on her door: one walk in
+       through the glass doors to the desk (OUTWALK55, his walk's own time at a walker's pace); the clerk and the cards; @lift,
+       the lift's bell across the lobby and his eyes to it; @ride, cut on the bell to the car going up on nine; @hall, its doors
+       open and he walks out behind her; @wipe, her back filling the picture, the walk going on six bays further down; @doors,
+       their goodnights (as before), his walk back, his door (@mine) and into his room, the title over it (cardOver) */
+    const T = tl(1.2 + TITLES55, [['zv55o1', 0.5], ['ch55o7', 0.35], ['zv55o7', 0.7], ['ch55o8', 0.3], ['zv55o8', 0.9], ['@porch'], [3.6], ['dr55o1', 0.9],
+                       ['@out'], [OUTWALK55], ['@desk'], [0.4], ['ck55o1', 0.6], ['ck55o2', 0.5], ['@lift'], [2.0], ['@ride'], [3.2],
+                       ['@hall'], [1.1], ['ch55o9', 3.0], ['@wipe'], [2.8], ['@doors'], [0.6], ['ch55o6', 0.3],
+                       ['zv55o4', 0.5], ['ch55o10', 0.3], ['zv55o9', 1.6], ['zv55o5', 0.5], ['@mine'], [3.4], ['@stop']]);
     T.end = T.stop + 0.6;
     return T;
   })();
@@ -47,10 +56,17 @@
       api.sfxFade(T.zv55o1 - 0.8, T.zv55o1 + 2.6, 'u55theme');
       sfx(T.zv55o1 - 1.4, 'u55marrive', 0.8);
       sfx(T.porch + 0.4, 'u55trainnear', 0.55);
-      sfx(T.porch + 5.3, 'u55taxidoor', 0.6);
+      /* (R68) her door as she opens it (the cut is on it), then his behind him on the drive; the glass doors sliding apart
+         and shut; the bell on the desk; the lift's bell across the lobby and its doors; on nine the bell and its doors */
+      sfx(T.out - 0.3, 'u55taxidoor', 0.6);
+      sfx(T.out + 0.55, 'u55taxidoor', 0.35);
+      sfx(T.out - 0.3, 'u55liftdoor', 0.22);
+      sfx(T.out + 6.9, 'u55liftdoor', 0.18);
       sfx(T.desk + 0.5, 'u55deskbell', 0.5);
-      sfx(T.hall - 0.7, 'u55ding', 0.55);
-      sfx(T.hall - 0.1, 'u55liftdoor', 0.6);
+      sfx(T.lift + 0.15, 'u55ding', 0.5);
+      sfx(T.lift + 0.4, 'u55liftdoor', 0.45);
+      sfx(T.hall - 0.35, 'u55ding', 0.55);
+      sfx(T.hall + 0.0, 'u55liftdoor', 0.6);
       sfx(T.doors + 0.6, 'u55card', 0.55);
       sfx(T.zv55o9 + 2.5, 'u55doorshut', 0.45);                   // (her door shutting behind him as he walks back to his: c_yfilm.js picOpen)
       sfx(T.mine - 0.5, 'u55card', 0.6);

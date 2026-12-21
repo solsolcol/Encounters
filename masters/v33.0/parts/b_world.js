@@ -1284,6 +1284,12 @@
       L.sol.position.y = k > 0.6 ? -5 : 1.1;
       if (typeof reblock === 'function') reblock(L.sol, k > 0.6);
     }
+    /* (R68) THE LOBBY'S GLASS DOORS, their two leaves sliding apart (k 0 shut, as they always stood, 1 open): the opening walks
+       him in through them (c_yfilm.js picOpen). The leaves are built with the porch */
+    const LOBDOORS = { l: new THREE.Group(), r: new THREE.Group(), k: -1 };
+    LOBDOORS.l.name = 'the lobby\'s glass door, left'; LOBDOORS.r.name = 'the lobby\'s glass door, right';
+    function lobbyDoors(k) { k = c01(k); if (Math.abs(k - LOBDOORS.k) < 1e-4) return; LOBDOORS.k = k; const e = smo(k);
+      LOBDOORS.l.position.x = -0.95 * e; LOBDOORS.r.position.x = 0.95 * e; }
     /* the call button lit (pressed) on a floor */
     function liftCall(F, on) { const R = FLOORS[F]; if (R && R.lift) R.lift.btn.color.setHex(on ? 0xffc860 : 0x504a40); }
     /* a wall lamp's light (0 out, 1 on), its pools with it */
@@ -2066,8 +2072,11 @@
       archX(LB.z0, 1, LOB.x - 0.45, LOB.x + 0.45, DOOR_H, mBrass);
       rbox(mSteelDark, LOB.x, 2.4, LB.z0 + 0.02, 0.34, 0.18, 0.02, 0.004);
       quadUV(mLiftNum, [LOB.x - 0.13, 2.33, LB.z0 + 0.033], [LOB.x + 0.13, 2.33, LB.z0 + 0.033], [LOB.x + 0.13, 2.47, LB.z0 + 0.033], [LOB.x - 0.13, 2.47, LB.z0 + 0.033]); }
-    /* the glass front onto the porch, its doors in the middle */
-    vquadZ(mGlass, LB.z1, LB.x0, LB.x1, 0, LB.h, -1);
+    /* the glass front onto the porch, its doors in the middle (R68: the doors' two leaves are the porch's, sliding: lobbyDoors;
+       the glass either side of them and over them fixed) */
+    vquadZ(mGlass, LB.z1, LB.x0, LOB.x - 1.0, 0, LB.h, -1);
+    vquadZ(mGlass, LB.z1, LOB.x + 1.0, LB.x1, 0, LB.h, -1);
+    vquadZ(mGlass, LB.z1, LOB.x - 1.0, LOB.x + 1.0, 2.42, LB.h, -1);
     for (const xx of [LB.x0 + 0.05, LOB.x - 1.0, LOB.x + 1.0, LB.x1 - 0.05]) boxW(mSteelDark, xx, LB.h / 2, LB.z1, 0.08, LB.h, 0.08);
     solidXZ(LB.x0, LB.z1 - 0.05, LOB.x - 1.0, LB.z1 + 0.05); solidXZ(LOB.x + 1.0, LB.z1 - 0.05, LB.x1, LB.z1 + 0.05);
     /* the desk: its wooden front toward the lobby, its dark top, the bell, the rack of key cards behind */
@@ -2645,9 +2654,17 @@
          between them the night sky had shown, a band of navy over the doors) */
       boxW(mSoffit, LOB.x, 3.995, (ST.drive[0] + ST.drive[1]) / 2, 14.0, 0.002, ST.drive[1] - ST.drive[0] - 0.02, 32);
       vquadZ(mStonePale, ST.porch + 0.004, LOB.x - STX.hw, LOB.x + STX.hw, 3.6, 4.4, 1);
-      for (const xx of [-1.0, 0.0, 1.0]) boxW(mSteelDark, LOB.x + xx, 1.2, ST.porch + 0.02, 0.05, 2.4, 0.05, 63);
+      for (const xx of [-1.0, 1.0]) boxW(mSteelDark, LOB.x + xx, 1.2, ST.porch + 0.02, 0.05, 2.4, 0.05, 63);
       boxW(mSteelDark, LOB.x, 2.42, ST.porch + 0.02, 2.05, 0.05, 0.05, 63);
-      for (const xx of [-0.12, 0.12]) bar(mBrass, [LOB.x + xx, 0.8, ST.porch + 0.06], [LOB.x + xx, 1.5, ST.porch + 0.06], 0.014, 8);
+      /* (R68) THE DOORS' TWO LEAVES, each its glass, its meeting stile and its brass pull, in a group of its own so they slide
+         apart as the opening walks him in (lobbyDoors; shut at rest, as they always stood: the stiles and pulls where the
+         fixed frame and pulls stood) */
+      flush(gL);
+      for (const [g, sd] of [[LOBDOORS.l, -1], [LOBDOORS.r, 1]]) { gL.add(g);
+        vquadZ(mGlass, ST.porch + 0.03, LOB.x + Math.min(0, sd * 0.98), LOB.x + Math.max(0, sd * 0.98), 0, 2.4, -1);
+        boxW(mSteelDark, LOB.x + sd * 0.025, 1.2, ST.porch + 0.02, 0.05, 2.4, 0.05, 63);
+        bar(mBrass, [LOB.x + sd * 0.12, 0.8, ST.porch + 0.06], [LOB.x + sd * 0.12, 1.5, ST.porch + 0.06], 0.014, 8);
+        flush(g); }
       rbox(mDeskWood, LOB.x + 2.7, GY_DRIVE + 0.55, ST.porch + 1.2, 0.55, 1.1, 0.42, 0.02);
       rbox(mDeskTop, LOB.x + 2.7, GY_DRIVE + 1.12, ST.porch + 1.17, 0.62, 0.04, 0.5, 0.01);
       solidBox(0.6, 1.2, 0.5, LOB.x + 2.7, 0.6, ST.porch + 1.2);
@@ -2928,11 +2945,12 @@
        nearest lamp on the near kerb (every 25 m from -187.5: the street lamps' own table), its light fading out before a
        lamp is half the way to the next, so the band never jumps; a road's small bounce. null hides it */
     const _cabV = new THREE.Vector3();
-    function cabAt(x, th, t) {
+    /* (R68) and, given `z` and `y`, anywhere off the lane: the opening's cab turning in under the porch on the taxi's own curve */
+    function cabAt(x, th, t, z, y) {
       if (x == null) { cabG.visible = false; return; }
       CAB.x = x; CAB.th = th || 0; cabG.visible = true;
       const bob = t != null ? 0.006 * Math.sin(t * 8.6) + 0.004 * Math.sin(t * 13.3 + 1.1) : 0;
-      cabG.position.set(x, GY_ROAD + bob, CAB.z); cabG.rotation.set(t != null ? 0.0025 * Math.sin(t * 5.1) : 0, -Math.PI / 2 - CAB.th, 0);
+      cabG.position.set(x, (y != null ? y : GY_ROAD) + bob, z != null ? z : CAB.z); cabG.rotation.set(t != null ? 0.0025 * Math.sin(t * 5.1) : 0, -Math.PI / 2 - CAB.th, 0);
       cabG.updateMatrixWorld(true); CAB.inv.value.copy(cabG.matrixWorld).invert();
       const xl = LOB.x - 187.5 + 25 * Math.round((x - (LOB.x - 187.5)) / 25), d = xl - x;
       /* (build 42 read the cab as a beige box lit by day: the band four times episode 4 chapter 1's; now its numbers) */
@@ -3028,7 +3046,7 @@
     function worldRest() {
       doorOpen(9, 914, 0); doorOpen(9, 916, 0); doorOpen(12, 1203, 0); doorOpen(12, 1205, 0);
       for (const n of [914, 916]) doorLed(9, n, false);
-      liftDoors(9, 1); liftDoors(12, 1); liftDoors('L', 0);
+      liftDoors(9, 1); liftDoors(12, 1); liftDoors('L', 0); lobbyDoors(0);
       liftCall(9, false); liftCall(12, false);
       lampsAll(9, 1); lampsAll(12, 1);
       for (const n of Object.keys(ROOMS)) { curtainsAt(n, 0); mirrorPose(n, 'hang'); mirrorAt(n, 0); mirrorMarks(n, null); tvStatic(n, 0); }
@@ -3095,7 +3113,7 @@
     function worldHotspots(list) { return list; }
     /* (build 7) his backpack on 914's rack, from the moment he puts it down (the play derives it from its ledger every frame) */
     function bagOn(on) { const g = ROOMS.r914 && ROOMS.r914.bagG; if (g && g.visible !== !!on) g.visible = !!on; }
-    const WORLD = { things, look: worldLook, lookName: () => lookNameW, light: worldLight, gradeOver: worldGradeOver, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, liftCall, liftNum, lampK, lampsAll,
+    const WORLD = { things, look: worldLook, lookName: () => lookNameW, light: worldLight, gradeOver: worldGradeOver, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, lobbyDoors, liftCall, liftNum, lampK, lampsAll,
                     curtainsAt, mirrorAt, mirrorPose, mirrorFx, FLOORS, ROOMS, LOBCHAIR, bagOn, taxi: taxiG, bkScreen, taxiAt, cabAt, cabWorld, CAB, TAXI_REST, streetTraffic, mirrorMarks, tvStatic, glimmer,
                     skyTrain: (x) => { SKYTRAIN.auto = x == null; if (x != null) skyTrainAt(x); },
                     /* (R33's F2) the train in the city through the ninth floor's windows: its crossing held at u (0 its head entering
