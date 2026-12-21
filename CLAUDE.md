@@ -27,6 +27,14 @@ remember how to be efficient"*. A promise does not survive a session; this parag
 4. At most two browsers at once on this box (five made spurious failures, 18 Nov).
 5. A question from him is answered at once, on one phone screen, while the work goes on.
 
+**NO PICTURE EVER HOLDS A DEPLOY** (Chad, 21 Dec 2026, R62 of the finale: *"Why are you letting the photographing bottleneck
+your work? Learn how to be more efficient PERMANENTLY. THIS IS NOT THE FUCKING FIRST TIME I SAID IT"*; build 138 sat
+built and booted for twenty minutes while I waited on a photograph run that stalled twice). The moment a build has booted
+the chapter it changes (any probe that plays it counts), it DEPLOYS; every photograph, measure and probe runs AFTER, on
+the live build. The body rules' "before it goes to him" means before I REPORT a pose as right, never before it deploys.
+While a probe runs I do the next piece of work (records, the next fix), never sit on it; a probe silent past its usual
+time is stopped and started again alone, once, then left for later.
+
 **BUT NOT ONE DEPLOY PER SMALL FIX** (Chad, 24 Nov 2026: *"I think you deploy way too excessively now, even 1 small
 change gets deployed and wasting time"*). My own small fixes (a debug round's findings, a tweak) are BATCHED: made and
 checked on a local build, live ONCE when the batch is in. One of HIS asks still goes live as soon as it is built and
