@@ -3461,7 +3461,8 @@
       /* the question: before her mirror, she at his shoulder */
       /* (M7: he to the mirror's side, looking at it; she at his left shoulder, a little behind, where she steadied herself
          after the stumble (c_yfilm.js HER_BACK), turned to him) */
-      ask:   { at: { x: WORLD_AT.ask.x, z: WORLD_AT.ask.z, ry: Math.atan2(-(R6.mirror.at[0] - WORLD_AT.ask.x), -(R6.mirror.at[2] - WORLD_AT.ask.z)) },
+      ask:   { at: { x: WORLD_AT.ask.x, z: WORLD_AT.ask.z, ry: Math.atan2(-(R6.X(5.62) - WORLD_AT.ask.x), -(R6.Z(2.22) - WORLD_AT.ask.z)) },      // (22 Dec 2026: facing her, as the film before it now leaves him; it was the glass)
+              
                /* (R37 and R76: a metre from him, not two thirds of one) */
                cheryl: { x: R6.X(5.62), z: R6.Z(2.22), ry: Math.atan2(WORLD_AT.ask.x - R6.X(5.62), WORLD_AT.ask.z - R6.Z(2.22)) }, clerk: null },
       /* (the films' own: the clerk at his desk) */

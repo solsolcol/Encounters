@@ -1,8 +1,13 @@
 # places.py (v33.0) · what shines in each place of the hotel, for bake.cpp: writes <out>/<place>.txt. Each lamp's own colour is its real one; how strong each
 # group is drawn is the game's to say (b_world.js RL). python3 -I places.py <out dir>
-import sys, os
+import sys, os, json
 OUT = sys.argv[1]
 WARM = (1.0, 0.60, 0.28); BULB = (1.0, 0.70, 0.40)
+# a paint by what it is, never by its number (the export numbers them as it meets them: 22 Dec 2026, a second export had the shades at 23, 19 and 22): the lamps' shades by their own glow
+def paints(n):
+    try: N = json.load(open(os.path.join(OUT, n + '.names')))
+    except Exception: return []
+    return ['drop %d' % i for i, q in enumerate(N) if q[4].startswith('806030')]
 def w(n, L): open(os.path.join(OUT, n + '.txt'), 'w').write('\n'.join(L) + '\n')
 def s(*a): return ' '.join('%.5g' % v if not isinstance(v, str) else v for v in a)
 # a room, in roomKit's own terms: X(e) metres in from the corridor's wall, Z(d) metres out from the wall the pair share
@@ -10,7 +15,7 @@ def room(n, px, side, zs, dirz, doorz, W=4.08, D=6.8, H=2.6):
     X = lambda e: px + side * (1.07 + e); Z = lambda d: zs + dirz * d; L = []
     x0, x1 = sorted((X(0.06), X(D - 0.06))); z0, z1 = sorted((Z(0.06), Z(W - 0.06)))
     L.append(s('grid', x0, 0.05, z0, x1, H - 0.05, z1, 34, 14, 21))
-    L += ['drop 22', 'mul 19 1.15 0.9 0.8', 'mul 28 0.12 0.5 0.55']                       # (the drawn shades give way to the baker's; the bed's white and its red runner; the teal chair)
+    L += paints(n)                                                                         # (the drawn shades give way to the baker's)
     for g, ne in (('lampA', 2.41), ('lampB', 4.79)):
         L += ['group ' + g, s('cone', X(ne), 0.8, Z(0.22), 0.16, 0.11, 0.22, *[v * 7 for v in WARM]), s('ball', X(ne), 0.955, Z(0.22), 0.03, *[v * 260 for v in BULB])]
     L += ['group main', s('disc', X(4.4), H - 0.085, Z(W / 2), 0, -1, 0, 0.21, 42, 35, 27)]
@@ -32,7 +37,7 @@ room('r1203', 0, -1, -86.74, 1, -83.4); room('r1205', 0, -1, -86.86, -1, -90.2)
 # a corridor: a pair of drums on every bay's line, the downlights down its middle, what falls out of the open doors and the lift
 def corridor(n, pz, doors, side):
     L = [s('grid', -0.89, 0.05, pz - 32.94, 0.89, 2.5, pz + 3.14, 10, 13, 145)]
-    L += ['mul 5 1.2 1.2 1.2'] if n == 'c9' else []
+    L += paints(n)
     for i in range(9):
         z = pz + 1.6 - 4.2 * i; L.append('group l%d' % i)
         for sd in (-1, 1):

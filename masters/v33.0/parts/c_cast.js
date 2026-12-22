@@ -152,7 +152,7 @@
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vFcW;').replace('#include <project_vertex>', '#include <project_vertex>\nvFcW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uFcP;\nuniform vec3 uFcC;\nuniform vec3 uFcE[2];\nuniform float uFcK;\nuniform vec3 uFcD;\nvarying vec3 vFcW;')
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ float dFc = distance(vFcW, uFcP); if (dFc < 0.26) { float wFc = clamp((dot(inverseTransformDirection(normal, viewMatrix), uFcD) + 0.42) / 1.42, 0.0, 1.0); totalEmissiveRadiance += uFcC * diffuseColor.rgb * wFc * (0.4 + 0.6 * wFc) * (1.0 - smoothstep(0.105, 0.25, dFc));\n'
-          + ' if (uFcK > 0.01) totalEmissiveRadiance += vec3(1.0, 0.94, 0.86) * uFcK * (1.0 - smoothstep(0.0006, 0.0014, min(distance(vFcW, uFcE[0]), distance(vFcW, uFcE[1])))); } }');
+          + ' if (uFcK > 0.01) { float sFc = 1.0 - smoothstep(0.0002, 0.0020, min(distance(vFcW, uFcE[0]), distance(vFcW, uFcE[1]))); totalEmissiveRadiance += vec3(1.0, 0.94, 0.86) * uFcK * sFc * sFc; } } }');      // (soft-edged: a hard white disc as close as the exchange's last picture of him was a lamp in his eye, and only in the one of them that lay square to it)
     };
     /* (21 Dec 2026, build 129's pictures: the rim read off the normal as its map bends it drew a thin broken white line along
        her jaw in the taxi, the line where the map's two sides meet: the rim reads the surface's own normal, before its map) */
