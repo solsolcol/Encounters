@@ -142,9 +142,11 @@ the list that fits it, with its version.
   block). (v27.0) My own small fixes batched into one deploy ("I think you deploy way too excessively now"). (v28.0, R77)
 - His sessions keep the FULL 1M CONTEXT ("Why is my context limited at 400k? Set it back to 1m", 3 Dec 2026): the 400k was
   Claude Code's auto-compact window, whose default on 1M models became 400k; the repo's `.claude/settings.json` holds
-  `modelSettings` `autoCompactWindow` 1,000,000 for Opus 5.5 and Fable 5.2 (code.claude.com/docs/en/model-config, "Use the
+  `modelSettings` `autoCompactWindow` 1,000,000 for Opus 5.5, Opus 5.6 and Fable 5.2 (code.claude.com/docs/en/model-config, "Use the
   full 1M in cloud sessions"), never taken out; a session already running takes it only from his own `/autocompact 1M`
-  (a session cannot run it for itself), and a new model he moves to gets its own entry. (v29.1, R114)
+  (a session cannot run it for itself), and a new model he moves to gets its own entry. (v29.1, R114) SINCE 22 Dec 2026 ("Set
+  the auto compact and context window back to 1m", minutes after he moved to Opus 5.6) the same file also holds the
+  top-level `autoCompactWindow` 1,000,000, which covers EVERY model, so the next one starts at 1M with no entry written. (v33.0, R70)
 - A restart loses nothing of his ("how can you lose my transcript due to a restart? you are supposed to build resilience
   for such scenarios"; "make sure there is zero possbility that somehow some of my messages got skipped"): each message
   goes word for word into the chapter plan's §0 AND is committed and pushed on arrival, before any work on it (a restart
