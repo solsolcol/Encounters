@@ -2150,13 +2150,13 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
    lobby's chair (R38). Build 138 (21 Dec 2026, R52, R55 to R63; live, deploy 6b297bbbc25b8d83e556b2b6): 26 new lines of the night itself (no history made up),
    the knock, the mirror and the opening each one take, her fall made again from Meshy's Shot_and_Slow_Fall_Backward,
    chosen by her joints and her skin (tools/probes/skinfold.mjs, new: a fall with the arms out wide folded her armpits
-   into flaps, R59 to R61). Builds 139 to 149 (21 Dec 2026, R64 to R68; build 149 live, deploy 6b29b549104e528013a3e9a3):
+   into flaps, R59 to R61). Builds 139 to 150 (21 Dec 2026, R64 to R68; build 150 live, deploy 6b29b9ee1d5e2b1ec7e77310):
    the opening's long stutter gone (every body's paint made ready under the curtain; the finale's light states shipped in
    src/lightseeds.json; the mirrors' warm drawing shows every hidden thing itself, so no picture program is made on screen
    as play begins: tools/probes/e5c5stall.mjs), the opening one film ending on play's own view with the chapter's title over the live picture (the
    engine's hundred-and-third seam, `cardOver`), its phone shots mended by measure (where each head falls: e5c5open.mjs
    HEADS=1), the corridor's join hidden by a glance at the carpet, never by her back (R37), the Bangkok street given six
-   standing passers-by from the Wai Kru's crowd, two of them walking (R65: a walk the game had laid on each, people/walkers.sh); the endings' last places one take each (A and B into 1203 through its door, B turning to the wall her voice comes through; C lifting from her asleep to the morning at the doors). HIS R41 TO R47 AND R51 TO R54 (the films shot as one connected movie, an auteur's framing; the
+   standing passers-by from the Wai Kru's crowd, two of them walking (R65: a walk the game had laid on each, people/walkers.sh); the endings' last places one take each (A and B into 1203 through its door, B turning to the wall her voice comes through; C lifting from her asleep to the morning at the doors); the glimpses' light in Spirit Vision drawn by the vision itself (it had come out a dark smudge in the negative); DON'T MOVE's phone sensor no longer counted quiet after one long frame (main.js motionLive). HIS R41 TO R47 AND R51 TO R54 (the films shot as one connected movie, an auteur's framing; the
    people talking far more): docs/V33.0-E5C5-DIRECTION.md, read first. Its tracker **docs/V33.0-E5C5-BUILD.md** (read it first: M9's log). Waiting on his ear: the thirteen pieces of music, two takes each, on a page (https://claude.ai/artifact/WWLFYbexPVuTs6d9mdSLJp). **`src/chapters/e5/e5c5.js` is GENERATED** by masters/v33.0/assemble.py from masters/v33.0/parts/*.js: edit the parts, never the chapter file.
 
 ### Docs every session uses

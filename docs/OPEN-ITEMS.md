@@ -601,6 +601,10 @@ SINCE BUILD 148 (21 Dec 2026, his R65: "what else is not done yet?"), what only 
 8. DON'T MOVE by the phone's own stillness (the hold kind's `motion`, the engine's ninety-seventh seam) has never run on a
    real phone: no lab here has a phone's motion sensor. Asked of him once, beside the report.
 9. His ear on the music (item 1) and the voices (item 2) stands as it was.
+10. THE ENGINE TEST'S visionHandsHidden judges two pictures of the hands against their own noise, which on this box ranges
+   from 1.5 to 18.6 between runs: it failed all three tries on build 150 and passed on build 148 with the same code. To
+   hold it: the picture held still while it measures (the hands' breath and the fixture's spirit's flicker stopped for the
+   check), so the noise it judges against is the renderer's alone. Not started: the test, not the game.
 
 ## D. Not built yet
 
