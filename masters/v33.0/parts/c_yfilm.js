@@ -933,9 +933,9 @@
         /* the two of them along the counter, a good way apart, past the clerk */
         SH(T.ch55o11 - 0.15, T.lift, 'atBoth', [DESK.x0 - 0.62, 1.64, LOB.z - 1.86], [HER_DESK.x + 0.10, 1.40, LOB.z - 3.34], [44, 37], [DESK.x0 - 0.66, 1.64, LOB.z - 1.82], [HER_DESK.x + 0.10, 1.39, LOB.z - 3.32], [45, 38], { p: [null, headAt('cheryl', -0.08)] }),
         /* across the lobby after them to the brass doors */
-        SH(T.lift, T.ride, 'liftL', [LOB.x + 2.7, 1.05, LOB.z + 1.6], [LOB.x - 1.5, 1.2, PL.LB.z0 + 1.6], [50, 40], [LOB.x + 2.3, 1.1, LOB.z + 0.6], [LOB.x - 0.4, 1.22, PL.LB.z0 + 0.6], [47, 38], { focus: false }),
+        SH(T.lift, T.ride, 'liftL', [LOB.x + 2.7, 1.05, LOB.z + 1.6], [LOB.x - 1.5, 1.2, PL.LB.z0 + 1.6], [50, 40], [LOB.x + 2.3, 1.1, LOB.z + 0.6], [LOB.x - 0.4, 1.22, PL.LB.z0 + 0.6], [47, 38], { focus: false, p: [null, () => { const a = cast.zavier.group.position, b = cast.cheryl.group.position; return [(a.x + b.x) / 2, 1.2, (a.z + b.z) / 2]; }] }),
         /* THE LIFT, from its top corner, nobody speaking */
-        SH(T.ride, T.hall - 0.35, 'car', [FL9.x + 0.68, 2.22, FL9.z + 3.46], [FL9.x - 0.1, 1.12, FL9.z + 4.42], [78, 64], [FL9.x + 0.66, 2.16, FL9.z + 3.48], [FL9.x - 0.1, 1.16, FL9.z + 4.42], [76, 62], { focus: false }),
+        SH(T.ride, T.hall - 0.35, 'car', [FL9.x + 0.68, 2.22, FL9.z + 3.46], [FL9.x - 0.1, 1.12, FL9.z + 4.42], [64, 64], [FL9.x + 0.66, 2.16, FL9.z + 3.48], [FL9.x - 0.1, 1.16, FL9.z + 4.42], [62, 62], { focus: false, p: [[FL9.x + 0.62, 1.56, FL9.z + 3.44], [FL9.x + 0.20, 1.42, FL9.z + 4.40]] }),
         /* past their two backs, the doors opening on the length of the corridor */
         SH(T.hall - 0.35, T.hall + 1.9, 'out9', [FL9.x - 0.10, 1.38, FL9.z + 4.86], [FL9.x - 0.02, 1.28, FL9.z - 6], [72, 60], [FL9.x - 0.08, 1.36, FL9.z + 4.74], [FL9.x - 0.02, 1.26, FL9.z - 6], [70, 58], { focus: false }),
         /* the whole of it from the far end, the two of them tiny in it */

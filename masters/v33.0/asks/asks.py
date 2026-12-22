@@ -107,6 +107,7 @@ A = {
  114: [('"It\'s so quiet up here" out', 'now', ''), ('Every line read again: would a sensible person say it', 'now', '')],
  115: [('More distance between the two of them, everywhere', 'now', '')],
  116: [('Work side by side, never waiting on one thing', 'now', '')],
+ 117: [('Routine work to sub agents; hard work in parallel', 'now', '')],
 }
 LEFT = [('The hotel lit with its real light', 'the lobby, lift, corridor and rooms', 'now'), ('Food stalls and motorbikes near the taxi', '', 'open'), ('The visions filmed like the rest', 'the three glimpses', 'open'),
         ('A 4 second hitch as you get control in his room', '', 'open'), ('The full set of checks on the live build', '', 'open'), ('The animation library brought up to date', '', 'open'),

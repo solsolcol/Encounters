@@ -10738,17 +10738,17 @@
         /* THE DESK. the whole lobby, empty but for the three of them: he at the counter, she waiting behind with her case, and the lens coming in */
         SH(dT, T.zv55o12 + 1.7, 'lobby', [LOB.x + 2.4, 0.8, LOB.z - 9.1], [LOB.x - 3.2, 1.28, LOB.z - 3.0], [62, 46], [LOB.x + 1.9, 0.9, LOB.z - 8.5], [LOB.x - 3.3, 1.3, LOB.z - 3.05], [58, 43], { focus: false }),
         /* past the clerk at him, she small behind him in the lobby */
-        SH(T.zv55o12 + 1.7, T.ck55o1 - 0.12, 'atThem', [DESK.x0 - 0.70, 1.62, LOB.z - 3.98], [LOB.x - 3.3, 1.42, LOB.z - 2.98], [42, 35], [DESK.x0 - 0.62, 1.62, LOB.z - 3.95], [LOB.x - 3.3, 1.43, LOB.z - 2.96], [40, 33.5], { p: [null, headAt('zavier', -0.1)] }),
+        SH(T.zv55o12 + 1.7, T.ck55o1 - 0.12, 'atThem', [DESK.x0 - 0.52, 1.60, LOB.z - 4.22], [LOB.x - 3.05, 1.42, LOB.z - 3.10], [42, 35], [DESK.x0 - 0.44, 1.60, LOB.z - 4.18], [LOB.x - 3.05, 1.43, LOB.z - 3.08], [40, 33.5], { p: [null, headAt('zavier', -0.1)] }),
         /* past his shoulder at the clerk; and his key card laid before him */
         SH(T.ck55o1 - 0.12, T.ck55o1 + 1.45, 'atHim', [LOB.x - 3.32, 1.62, LOB.z - 1.62], [DESK.x0 - 0.34, 1.47, LOB.z - 3.42], [42, 33], [LOB.x - 3.36, 1.62, LOB.z - 1.66], [DESK.x0 - 0.34, 1.47, LOB.z - 3.42], [41, 32], {}),
         SH(T.ck55o1 + 1.45, T.ch55o14 - 0.15, 'cards', [DESK.x1 + 0.27, DESK.top + 0.27, LOB.z - 3.02], [DESK.x1 - 0.045, DESK.top + 0.045, LOB.z - 3.10], [70, 33], [DESK.x1 + 0.24, DESK.top + 0.24, LOB.z - 3.04], [DESK.x1 - 0.045, DESK.top + 0.045, LOB.z - 3.10], [66, 31], { focus: false }),
         /* she, who has stepped up to the counter for her own; the clerk over her shoulder; and she again */
-        SH(T.ch55o14 - 0.15, T.ck55o3 - 0.1, 'her', [DESK.x0 - 0.22, 1.57, LOB.z - 4.98], headAt('cheryl', -0.05), [39, 31], [DESK.x0 - 0.16, 1.56, LOB.z - 4.94], headAt('cheryl', -0.05), [38, 30], {}),
+        SH(T.ch55o14 - 0.15, T.ck55o3 - 0.1, 'her', [DESK.x0 - 0.02, 1.56, LOB.z - 3.60], headAt('cheryl', -0.05), [39, 31], [DESK.x0 + 0.04, 1.56, LOB.z - 3.63], headAt('cheryl', -0.05), [38, 30], {}),
         SH(T.ck55o3 - 0.1, T.ch55o12 - 0.15, 'atHim2', [LOB.x - 3.22, 1.60, LOB.z - 5.32], [DESK.x0 - 0.34, 1.47, LOB.z - 3.42], [42, 33], [LOB.x - 3.26, 1.60, LOB.z - 5.28], [DESK.x0 - 0.34, 1.47, LOB.z - 3.42], [41, 32], {}),
-        SH(T.ch55o12 - 0.15, T.ck55o2 - 0.12, 'her', [DESK.x0 - 0.14, 1.56, LOB.z - 4.92], headAt('cheryl', -0.05), [37, 29], [DESK.x0 - 0.06, 1.55, LOB.z - 4.87], headAt('cheryl', -0.05), [35.5, 28], {}),
+        SH(T.ch55o12 - 0.15, T.ck55o2 - 0.12, 'her', [DESK.x0 + 0.04, 1.56, LOB.z - 3.63], headAt('cheryl', -0.05), [37, 29], [DESK.x0 + 0.11, 1.55, LOB.z - 3.67], headAt('cheryl', -0.05), [35.5, 28], {}),
         SH(T.ck55o2 - 0.12, T.ch55o11 - 0.15, 'atHim2', [LOB.x - 3.26, 1.60, LOB.z - 5.28], [DESK.x0 - 0.34, 1.47, LOB.z - 3.42], [41, 32], [LOB.x - 3.32, 1.60, LOB.z - 5.22], [DESK.x0 - 0.34, 1.47, LOB.z - 3.42], [40, 31], {}),
         /* the two of them along the counter, a good way apart, past the clerk */
-        SH(T.ch55o11 - 0.15, T.lift, 'atBoth', [DESK.x0 - 0.66, 1.66, LOB.z - 4.86], [HER_DESK.x + 0.15, 1.40, LOB.z - 3.62], [44, 37], [DESK.x0 - 0.70, 1.66, LOB.z - 4.90], [HER_DESK.x + 0.15, 1.39, LOB.z - 3.64], [45, 38], { p: [null, headAt('cheryl', -0.08)] }),
+        SH(T.ch55o11 - 0.15, T.lift, 'atBoth', [DESK.x0 - 0.62, 1.64, LOB.z - 1.86], [HER_DESK.x + 0.10, 1.40, LOB.z - 3.34], [44, 37], [DESK.x0 - 0.66, 1.64, LOB.z - 1.82], [HER_DESK.x + 0.10, 1.39, LOB.z - 3.32], [45, 38], { p: [null, headAt('cheryl', -0.08)] }),
         /* across the lobby after them to the brass doors */
         SH(T.lift, T.ride, 'liftL', [LOB.x + 2.7, 1.05, LOB.z + 1.6], [LOB.x - 1.5, 1.2, PL.LB.z0 + 1.6], [50, 40], [LOB.x + 2.3, 1.1, LOB.z + 0.6], [LOB.x - 0.4, 1.22, PL.LB.z0 + 0.6], [47, 38], { focus: false }),
         /* THE LIFT, from its top corner, nobody speaking */

@@ -1,0 +1,76 @@
+/* tools/filmcheck/page.js · THE STANDING MOTION CHECK, its measuring half (R112 of docs/V33.0-E5C5-PLAN.md, Chad, 22 Dec 2026: "why cant you fucking make it a sop to check for these
+   sort of jerking problems?"). Evaluated inside the chapter's own closure (filmcheck.mjs, or an open lab): one film stepped as it plays, thirty times a second, nothing drawn; at every
+   step the lens, every person's head, hips, hands and feet, the taxi, the doors. Answers with what a viewer would see as a fault:
+     lens    the camera's speed or its turn changing in one step more than a hand can change it (cuts apart)
+     snap    a head or hips thrown out of their way in one frame; a hand or a foot thrown further than a step throws it
+     buzz    a head, hips or hand trembling: back and forth, frame after frame
+     glide   someone going over the ground with their feet not going
+     spin    a body turning faster than a body turns
+     wall    someone's middle inside a wall, a desk, a plant
+     door    someone's skin inside a door's leaf as it swings
+     car     anything drawn on the street inside the taxi
+     apart   the two of them nearer each other than friends stand (R115)
+   What is meant is named in allow.json, one moment at a time with its reason; never a whole kind. */
+(NAME, OPT) => {
+  const V = (x, y, z) => new THREE.Vector3(x, y, z), FM = FILMSAPI.films, S0 = new Set(), LX = new Set(['X']), LP = new Set(['P']), FPS = OPT.fps || 30, dt = 1 / FPS;
+  const at = (x, z, ry) => { yaw.position.set(x, EYE, z); yaw.rotation.y = ry; pitch.rotation.x = 0; yaw.updateMatrixWorld(true); };
+  const FILMS = {
+    open: () => [FM.open(OP55), OP55],
+    knock: () => { at(2.3, -24.4, 3.1); const T = knockClock(S0, FM.knockLead()); return [FM.knock(T), T]; },
+    knockH: () => { at(5.2, -26.2, 1.5); const T = knockClock(new Set(['H']), FM.knockLead()); return [FM.knock(T), T]; },
+    knockB: () => { const T = knockClockB(S0); return [FM.knockB(T), T]; }, knockBP: () => { const T = knockClockB(LP); return [FM.knockB(T), T]; },
+    glimpse1: () => { at(5.4, -29.4, 0); return [FM.glimpse(1, GL55), GL55]; }, glimpse2: () => { at(5.4, -29.4, 1.5); return [FM.glimpse(2, GL55), GL55]; }, glimpse3: () => { at(5.4, -29.4, 3.1); return [FM.glimpse(3, GL55), GL55]; },
+    mirror: () => { at(5.4, -29.4, 1.5); return [FM.mirror(MR55), MR55]; },
+    mirrorB: () => { const T = mirrorClockB(S0); return [FM.mirrorB(T, false), T]; }, mirrorBx: () => { const T = mirrorClockB(LX); return [FM.mirrorB(T, true), T]; },
+    close: () => [FM.close(CL55), CL55] };
+  for (const k of ['A', 'B', 'C', 'D']) { FILMS['end' + k] = () => { const T = endClock(k, S0); return [FILMSAPI.end(k, T, S0), T]; }; FILMS['end' + k + 'x'] = () => { const T = endClock(k, LX); return [FILMSAPI.end(k, T, LX), T]; }; }
+  if (!NAME) return JSON.stringify(Object.keys(FILMS));
+  const bone = (P, re) => { for (const n in P.bone) if (re.test(n)) return P.bone[n]; return null; }, who = Object.keys(cast).filter(n => cast[n] && cast[n].ready);
+  const B = {}; for (const w of who) { const P = cast[w]; B[w] = { head: P.head || bone(P, /head$/i), hips: bone(P, /hips$/i), handL: bone(P, /lefthand$/i), handR: bone(P, /righthand$/i), footL: bone(P, /leftfoot$/i), footR: bone(P, /rightfoot$/i) }; }
+  const PARTS = ['head', 'hips', 'handL', 'handR', 'footL', 'footR'], SNAP = { head: 16, hips: 14, handL: 46, handR: 46, footL: 75, footR: 75 }, F = [], q = V(), inv = new THREE.Matrix4();
+  const fault = (kind, w, t, amt, note = '') => { const L = F[F.length - 1], same = F.filter(f => f.kind === kind && f.who === w && f.note === note).pop(); if (same && t - same.t1 < 0.45) { same.t1 = +t.toFixed(2); same.n++; if (kind === 'apart' ? amt < same.worst : amt > same.worst) same.worst = +amt.toFixed(2); } else F.push({ kind, who: w, t0: +t.toFixed(2), t1: +t.toFixed(2), n: 1, worst: +amt.toFixed(2), note }); };
+  const t00 = performance.now(); let X, T; [X, T] = FILMS[NAME](); X.begin(F1.api, F1.s); const END = T.end != null ? T.end : T.stop, R = [];
+  /* ---- the street's own triangles by the metre, for the taxi: everything that stands still, once; what moves, as it is at each moment */
+  let CARS = null; const CARBOX = { L: 2.25, W: 0.93, y0: 0.25, y1: 1.5 };
+  const part = (m, g) => { for (let o = m; o; o = o.parent) if (o === g) return true; return false; }, shown = (m) => { for (let o = m; o; o = o.parent) if (!o.visible) return false; return true; };
+  const thin = (m) => { const M = Array.isArray(m.material) ? m.material[0] : m.material; return !M || (M.transparent && M.depthWrite === false) || M.isShaderMaterial && M.transparent; };
+  function carsAt(t) {
+    const cab = typeof cabG !== 'undefined' && cabG.visible, g = cab ? cabG : WORLD.taxi; if (!g || !g.visible) return; const th = cab ? (CAB.th || 0) : -g.rotation.y, cx = g.position.x, cy = g.position.y, cz = g.position.z, co = Math.cos(th), sn = Math.sin(th);
+    if (!CARS) { let r = WORLD.taxi; while (r.parent) r = r.parent; CARS = { root: r, still: new Map() }; }
+    const near = new THREE.Box3(V(cx - 2.8, cy + 0.2, cz - 2.8), V(cx + 2.8, cy + 1.6, cz + 2.8)), bb = new THREE.Box3(), M = new THREE.Matrix4(), test = (ax, ay, az, bx, by, bz, dx, dy, dz) => {
+      const P = [[ax, ay, az], [bx, by, bz], [dx, dy, dz]].map(([x, y, z]) => [(x - cx) * co + (z - cz) * sn, y - cy, -(x - cx) * sn + (z - cz) * co]); const lo = [0, 1, 2].map(j => Math.min(P[0][j], P[1][j], P[2][j])), hi = [0, 1, 2].map(j => Math.max(P[0][j], P[1][j], P[2][j]));
+      return hi[0] > -CARBOX.L && lo[0] < CARBOX.L && hi[2] > -CARBOX.W && lo[2] < CARBOX.W && hi[1] > CARBOX.y0 && lo[1] < CARBOX.y1 && hi[0] - lo[0] < 3 && hi[2] - lo[2] < 3; };
+    CARS.root.traverse(m => { if ((!m.isMesh && !m.isInstancedMesh) || m.isSkinnedMesh || !m.geometry || !m.geometry.attributes.position || thin(m) || part(m, cabG) || part(m, WORLD.taxi)) return; if (!shown(m)) return; for (const w in cast) if (cast[w] && cast[w].group && part(m, cast[w].group)) return;
+      const geo = m.geometry; if (!geo.boundingBox) geo.computeBoundingBox(); const n = m.isInstancedMesh ? m.count : 1, p = geo.attributes.position, idx = geo.index, N = idx ? idx.count : p.count; m.updateWorldMatrix(true, false);
+      for (let k = 0; k < n; k++) { if (m.isInstancedMesh) { m.getMatrixAt(k, M); M.premultiply(m.matrixWorld); } else M.copy(m.matrixWorld); bb.copy(geo.boundingBox).applyMatrix4(M); if (!bb.intersectsBox(near)) continue;
+        const big = bb.max.x - bb.min.x > 12 || bb.max.z - bb.min.z > 12; let hits = 0, ex = null;
+        if (big) { let S = CARS.still.get(m); if (!S) { S = new Map(); const c = [V(), V(), V()]; for (let i = 0; i < N; i += 3) { for (let j = 0; j < 3; j++) c[j].fromBufferAttribute(p, idx ? idx.getX(i + j) : i + j).applyMatrix4(M); const y0 = Math.min(c[0].y, c[1].y, c[2].y), y1 = Math.max(c[0].y, c[1].y, c[2].y); if (y1 < 0.05 || y0 > 1.7) continue; const x0 = Math.min(c[0].x, c[1].x, c[2].x), x1 = Math.max(c[0].x, c[1].x, c[2].x); if (x1 - x0 > 6) continue; const tr = [c[0].x, c[0].y, c[0].z, c[1].x, c[1].y, c[1].z, c[2].x, c[2].y, c[2].z]; for (let u = Math.floor(x0); u <= Math.floor(x1); u++) { let a = S.get(u); if (!a) S.set(u, a = []); a.push(tr); } } CARS.still.set(m, S); }
+          for (let u = Math.floor(cx - 2.6); u <= Math.floor(cx + 2.6); u++) for (const tr of S.get(u) || []) if (test(...tr)) { hits++; ex = ex || [tr[0], tr[2]]; } }
+        else { const c = [V(), V(), V()]; for (let i = 0; i < N; i += 3) { for (let j = 0; j < 3; j++) c[j].fromBufferAttribute(p, idx ? idx.getX(i + j) : i + j).applyMatrix4(M); if (test(c[0].x, c[0].y, c[0].z, c[1].x, c[1].y, c[1].z, c[2].x, c[2].y, c[2].z)) { hits++; ex = ex || [c[0].x, c[0].z]; } } }
+        if (hits > 1) { let nm = ''; for (let o = m; o && !nm; o = o.parent) if (o.name && !/^(Mesh|Scene|Group|Object|output)/.test(o.name)) nm = o.name; fault('car', cab ? 'cab' : 'taxi', t, hits, (nm || '?') + ' at x ' + Math.round(ex[0]) + ', z ' + Math.round(ex[1])); } } });
+  }
+  /* ---- a person's own skin against a swinging door's leaf */
+  const DV = V(); function doorsAt(t) {
+    for (const [Fl, R_] of Object.entries(FLOORS)) for (const [no, D] of Object.entries((R_ && R_.doors) || {})) { if (!D || !D.piv || !(D.k > 0.01)) continue; D.piv.updateWorldMatrix(true, true); inv.copy(D.piv.matrixWorld).invert(); const hx = D.piv.matrixWorld.elements[12], hz = D.piv.matrixWorld.elements[14];
+      for (const w of who) { const P = cast[w]; if (P.hidden || !P.group.visible) continue; const g = P.group.position; if (Math.hypot(g.x - hx, g.z - hz) > 1.6) continue; let n = 0; P.group.updateWorldMatrix(true, true);
+        P.group.traverse(o => { if (!o.isSkinnedMesh || !o.visible || !o.geometry.attributes.position) return; const N = o.geometry.attributes.position.count, s = Math.max(1, Math.floor(N / 700)); for (let i = 0; i < N; i += s) { o.getVertexPosition(i, DV); DV.applyMatrix4(o.matrixWorld).applyMatrix4(inv); if (DV.z > 0 && DV.z < 0.93 && DV.y > 0.02 && DV.y < 2.05 && Math.abs(DV.x) < 0.02) n++; } });
+        if (n > 1) fault('door', w, t, n, 'door ' + no); } } }
+  /* ---- a person's middle inside something solid */
+  const SOL = OPT.solids ? OPT.solids() : null;
+  function wallsAt(t) { if (!SOL) return; for (const w of who) { const P = cast[w]; if (P.hidden || !P.group.visible || (typeof cabG !== 'undefined' && cabG.visible)) continue; const g = P.group.position; for (const b of SOL) if (g.x > b[0] + 0.02 && g.x < b[1] - 0.02 && g.z > b[2] + 0.02 && g.z < b[3] - 0.02) fault('wall', w, t, Math.min(g.x - b[0], b[1] - g.x, g.z - b[2], b[3] - g.z) * 100, 'solid at x ' + ((b[0] + b[1]) / 2).toFixed(1) + ', z ' + ((b[2] + b[3]) / 2).toFixed(1)); } }
+  /* ---- the film, step by step */
+  let seg = null, i = 0; const LK = [];
+  for (let t = 0; t < END - 0.02; t += dt, i++) {
+    X.frame(t); const cut = seg != null && F1.seg !== seg; seg = F1.seg; const cab = typeof cabG !== 'undefined' && cabG.visible; if (cab) { cabG.updateMatrixWorld(true); inv.copy(cabG.matrixWorld).invert(); }
+    const r = { t, cut, cab, P: {} }; const cp = Math.cos(pitch.rotation.x); LK.push([yaw.position.x, yaw.position.y, yaw.position.z, -Math.sin(yaw.rotation.y) * cp, Math.sin(pitch.rotation.x), -Math.cos(yaw.rotation.y) * cp, camera.fov]);
+    for (const w of who) { const P = cast[w]; if (P.hidden || !P.group.visible) continue; P.group.updateMatrixWorld(true); const o = { g: [P.group.position.x, P.group.position.z, P.group.rotation.y] }; for (const k of PARTS) { const b = B[w][k]; if (!b) continue; b.getWorldPosition(q); if (cab) q.applyMatrix4(inv); o[k] = [q.x, q.y, q.z]; } r.P[w] = o; }
+    R.push(r); if (i % 3 === 0) { doorsAt(t); wallsAt(t); if (OPT.cars !== false) carsAt(t); }
+    const a = r.P.zavier, b = r.P.cheryl; if (a && b && !cab) { const d = Math.hypot(a.g[0] - b.g[0], a.g[1] - b.g[1]); if (d < (OPT.apart || 1.2)) fault('apart', 'the two of them', t, d); } }
+  const d2 = (a, b, c) => [c[0] - 2 * b[0] + a[0], c[1] - 2 * b[1] + a[1], c[2] - 2 * b[2] + a[2]], len = (v) => Math.hypot(v[0], v[1], v[2]);
+  for (let k = 2; k < R.length; k++) { if (R[k].cut || R[k - 1].cut) continue; const a = LK[k - 2], b = LK[k - 1], c = LK[k], e = len(d2(a, b, c)) * FPS, w = Math.hypot(c[3] - 2 * b[3] + a[3], c[4] - 2 * b[4] + a[4], c[5] - 2 * b[5] + a[5]) * FPS * 57.3, f = Math.abs(c[6] - 2 * b[6] + a[6]) * FPS; if (e > 0.25) fault('lens', 'the camera', R[k].t, e, 'its way, m/s changed in a frame'); if (w > 9) fault('lens', 'the camera', R[k].t, w, 'its look, degrees/s changed in a frame'); if (f > 9) fault('lens', 'the camera', R[k].t, f, 'its zoom'); }
+  for (const w of who) for (const pt of PARTS) { const J = []; for (let k = 2; k < R.length; k++) { const a = R[k - 2].P[w], b = R[k - 1].P[w], c = R[k].P[w]; if (!a || !b || !c || !a[pt] || !b[pt] || !c[pt] || R[k].cut || R[k - 1].cut || R[k].cab !== R[k - 2].cab) { J.push(null); continue; } const v = d2(a[pt], b[pt], c[pt]), m = len(v) * 1000; J.push(v); if (m > SNAP[pt]) fault('snap', w, R[k].t, m, pt); }
+    if (/foot/.test(pt)) continue; for (let k = 15; k < J.length; k++) { let fl = 0, s = 0, n = 0; for (let j = k - 14; j <= k; j++) { const u = J[j - 1], v = J[j]; if (!u || !v) continue; n++; s += len(v); if (u[0] * v[0] + u[1] * v[1] + u[2] * v[2] < -1e-6) fl++; } if (n > 9 && fl >= 7 && s / n > (/hand/.test(pt) ? 0.0045 : 0.0025)) fault('buzz', w, R[k + 2] ? R[k + 2].t : R[k].t, s / n * 1000, pt); } }
+  for (const w of who) { for (let k = 1; k < R.length; k++) { const a = R[k - 1].P[w], b = R[k].P[w]; if (!a || !b || R[k].cut || R[k].cab) continue; let d = b.g[2] - a.g[2]; d = Math.atan2(Math.sin(d), Math.cos(d)); const s = Math.abs(d) * FPS * 57.3; if (s > 230) fault('spin', w, R[k].t, s); }
+    for (let k = FPS; k < R.length; k += Math.round(FPS / 5)) { const a = R[k - FPS].P[w], c = R[k].P[w]; if (!a || !c || R[k].cab || R[k - FPS].cab) continue; let cutIn = false, lo = 9, hi = -9; const mx = c.g[0] - a.g[0], mz = c.g[1] - a.g[1], m = Math.hypot(mx, mz); if (m < 0.35) continue; for (let j = k - FPS; j <= k; j++) { const o = R[j].P[w]; if (R[j].cut || !o || !o.footL || !o.footR) { cutIn = true; break; } const s = ((o.footL[0] - o.footR[0]) * mx + (o.footL[2] - o.footR[2]) * mz) / m; lo = Math.min(lo, s); hi = Math.max(hi, s); } if (!cutIn && hi - lo < 0.26) fault('glide', w, R[k].t, m, 'metres gone in a second, the feet ' + (hi - lo).toFixed(2) + ' m apart at most'); } }
+  if (X.end) X.end(); return JSON.stringify({ film: NAME, secs: +END.toFixed(1), frames: R.length, ms: Math.round((performance.now() - t00) / R.length * 10) / 10, faults: F });
+}

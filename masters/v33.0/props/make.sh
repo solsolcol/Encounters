@@ -39,3 +39,10 @@ node tools/prepmeshy.mjs $SRC/original-f55sofa.glb assets/w55sofa.glb 2.05 w 1 0
 #   node tools/sheetio.mjs get assets/w55taxi.glb <dir>/taxi.jpg
 #   WHAT=body python3 -I tools/paintmend.py <dir>/taxi.jpg <dir> taxi masters/v33.0/props/taxi-glass.json <dir>/taxi-m.jpg
 #   node tools/sheetio.mjs put assets/w55taxi.glb <dir>/taxi-m.jpg assets/w55taxi.glb
+
+# (R109, 22 Dec 2026: "the pause and stutter is still there") THE UNSEEN SHEETS SLIMMED: the props' bumps and roughness came at 2048 like their paint and cost a phone's graphics
+# memory 43 MB a prop (the chapter 830 MB in all: pictures thrown out and sent again in the middle of the opening). The paint kept where it is seen close; the shapes untouched, byte for byte.
+slim() { k=$1; shift; python3 -I tools/texslim.py assets/$k.glb /tmp/$k.slim.glb "$@" && mv /tmp/$k.slim.glb assets/$k.glb; }
+for k in w55trolley w55taxi w55sofa w55chair w55bed; do slim $k base=2048 normal=1024 mr=512; done
+slim w55plant base=1024 normal=512 mr=256; slim w55foodcart base=1024 normal=1024 mr=512
+for k in w55slip w55mbag w55kettle w55case w55bag; do slim $k base=1024 normal=512 mr=256; done
