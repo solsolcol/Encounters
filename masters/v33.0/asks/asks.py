@@ -123,6 +123,7 @@ A = {
        ('The street built out much further, its horizon full', 'open', ''),
        ('The street from the room windows made real: layers, mist, depth, a sharper picture', 'open', '')],
  126: [('The mirrors show the new street view exactly, as it is changed', 'open', 'every new layer drawn in the mirrors\' own pass too, and looked at in the glass')],
+ 127: [('Every cutscene that shows the street shows the updated one', 'open', 'each such shot listed and photographed after the change')],
 }
 LEFT = [('His face against a phone\'s edge in one shot of ending B', 'back where it was before 156 (live in 157); the shot itself to be reframed for a phone', 'now'), ('Her stiff arms while she waits at her door', 'endings A and D', 'now'), ('He hides her for three seconds in one shot', 'ending A after the first choice', 'now'), ('The two stand closer than 1.2 m when they talk', 'every film; to widen', 'now'), ('Small camera steps in the endings', 'the largest, in every ending, is mended (live in 157); 77 small ones left to look at', 'now'), ('The hotel lit with its real light', 'the lobby, lift, corridor and rooms; made, not yet judged', 'open'), ('Food stalls and motorbikes near the taxi', '', 'open'), ('The visions filmed like the rest', 'the three glimpses', 'open'),
         ('A 4 second hitch as you get control in his room', '', 'open'), ('The full set of checks on the live build', '', 'open'), ('The animation library brought up to date', '', 'open'),
