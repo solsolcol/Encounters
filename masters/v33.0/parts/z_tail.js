@@ -125,14 +125,15 @@
        the floor (c_yfilm.js fallAt) */
     /* (R55 to R57: it begins on their talk, "Okay. So what do we do? Call the front desk?" / "Wait. Listen.", and the wall
        answers; as it shakes she says what she sees, he tells her to stay back, and she steps back into the fall) */
-    const T = tl(0.4, [['ch55m7', 0.3], ['zv55m5', 1.0], ['@b1'], [1.3], ['@b2'], [1.1], ['@b3'], [0.4], ['ch55m1', 0.6], ['zv55m1', 0.3],
-                       ['ch55m5', 0.15], ['zv55m3', 0.1], ['@back'], [1.1], ['@trip'], [2.6], ['@stop']]);
-    T.end = T.stop;
+    /* (R87: her shriek as her heel catches; the fall itself runs on into the second film, all at one slow pace: c_yfilm.js FALL55) */
+    const T = tl(0.4, [['ch55m7', 0.35], ['zv55m5', 1.0], ['@b1'], [1.35], ['@b2'], [1.25], ['@b3'], [1.0], ['ch55m1', 0.4], ['zv55m1', 0.3],
+                       ['ch55m5', 0.25], ['zv55m3', 0.1], ['@back'], [1.05], ['@trip'], [1.5], ['@stop']]);
+    T.end = T.stop; T.ch55m8 = T.trip;
     return T;
   })();
   /* THE NIGHT'S FIRST QUICK MOMENT (the plan's 9.2, 9.3): "Catch her", the timed kind's ring closing on her head in 1.2 s
      as her heel catches her suitcase; the film's clock waits on it (eventWait); missed books the ledger's X (her wrist) */
-  const QUICK55 = { close: 1.2, fall: 1.5 };
+  const QUICK55 = { close: 1.2, fall: 2.4 };
   function filmMirror(c, s, api) {
     const { tr, step, rawK, stage } = api, T = MR55, F = stage.films.films.mirror(T);
     stage.films.MR = T;                                                 // (its clock, for the probe that photographs her fall: e5c5fall.mjs)
@@ -160,8 +161,9 @@
   /* THE SECOND: what followed the catch (caught: "Sorry. Sorry."; missed: "Ah! My wrist..."), the blows settling into a
      rhythm, the familiar feeling, her face; the question opens */
   function mirrorClockB(L) {
-    const list = (L.has('X') ? [['ch55m3', 0.3], ['zv55m4', 0.6]] : [['ch55m2', 0.3], ['ch55m6', 0.6]]).concat([['@rhythm'], [0.6], ['@close'], [0.4], ['zv55m2', 0.8], ['@face'], [0.4], ['ch55m4', 1.2], ['@stop']]);
-    const T = tl(0.3, list); T.end = T.stop + 0.3; return T;
+    /* (not held: what is left of the fall first, and a breath on the floor after the thud) */
+    const list = (L.has('X') ? [['ch55m3', 0.35], ['zv55m4', 0.9]] : [['ch55m2', 0.25], ['zv55m6', 0.25], ['ch55m6', 0.6]]).concat([['@rhythm'], [3.0], ['@close'], [0.5], ['zv55m2', 0.7], ['@face'], [0.3], ['ch55m4', 1.3], ['@stop']]);
+    const T = tl(L.has('X') ? 1.9 : 0.35, list); T.end = T.stop + 0.3; return T;
   }
   function filmMirrorB(c, s, api) {
     const { tr, step, rawK, stage } = api, L = ledgerOf(api), T = mirrorClockB(L), F = stage.films.films.mirrorB(T, L.has('X'));

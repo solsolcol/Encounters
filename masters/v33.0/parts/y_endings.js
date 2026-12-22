@@ -63,24 +63,23 @@
       ['@a6'], [ansLen(k, 6)], ['@a7'], [ansLen(k, 7)],
       ['@quiet'], [0.8], ['zv55q1', 0.5]].concat(k === 'C' ? [] : (k === 'B' ? [['@walkin'], [4.4]] : []).concat([['@hook'], [1.3], ['@catch'], [1.5]]), [['zv55q2', 0.4], ['@change'], [0.8]]);
     let list;
-    /* (M7: the gaps the staging needs: A, her walk out of the room after "Go." (with the pipes, he walks her to the door and back);
-       B, the two of them to the door; D, her walk out; A and D, his walk out to the corridor after the instinct (@out); B, his
-       walk across the room to the glass in the quiet (@walkin). Each a walk at a walker's pace: c_yfilm.js endPic) */
-    if (k === 'A') list = [['ch55a1', 0.6], ['ch55a2', 0.4], ['zv55a1', P ? 4.6 : 4.0]].concat(P ? [['ch55a9', 0.4], ['zv55a9', 0.3], ['@door'], [2.0]] : [])
-      .concat([['zv55a2', 0.8]], link, [['@out'], [5.2], ['ch55a3', 0.4], ['zv55a3', 0.3], ['ch55a4', 0.4], ['ch55a10', 0.3], ['zv55a7', 0.5], ['zv55a4', 0.4],
-                                          ['ch55a11', 0.2], ['zv55a8', 0.8], ['@lobby'], [0.8], ['ck55a1', 0.4]],
-              X ? [['ck55a2', 0.4]] : [], [['ch55a5', 0.8], ['@after'], [1.2], ['ch55a6', 0.6], ['zv55a5', 0.6], ['ch55a7', 0.6], ['zv55a6', 1.6], ['@black']]);
-    else if (k === 'B') list = [['ch55b1', 4.2], ['ch55b2', 0.6]].concat(link, [['ch55b4', 0.4], ['zv55b1', 0.4], ['ch55b5', 0.4], ['zv55b2', 0.6], ['ch55b7', 0.3], ['zv55b4', 0.8],
-                                          ['@lobby'], [0.8], ['ck55b1', 0.4]],
-              X ? [['ck55b2', 0.4]] : [], [['@after'], [1.0], ['zv55b3', 0.8], ['ch55b6', 1.6], ['@black']]);
-    /* (C: her question asked at the desk, then her asleep in the lobby's armchair: build 38 had her ask it over the picture of her
-       already asleep. R37, 21 Dec 2026: "Can we stay down here? Just until it's light.", the two of them in the lobby with the
-       night clerk till the morning, never in his room) */
-    else if (k === 'C') list = [['ch55c1', 0.4], ['zv55c1', 0.6]].concat(link, [['ch55c3', 0.5], ['zv55c2', 0.8], ['@lobby'], [0.8], ['ch55c4', 0.8], ['ch55c5', 0.4], ['zv55c4', 1.2], ['@after'], [0.8],
+    /* (R96 and R97, 22 Dec 2026: "Overall the dialogues seem too cut and short ... it seems to jump through alot of missing context") each conversation whole, in the order it would be had.
+       (M7: the gaps are the staging's: her walk out of the room, his to the door and back with the pipes, his across the room to the glass in B, his out to her: c_yfilm.js endPic) */
+    if (k === 'A') list = [['zv55a0', 0.3]].concat(P ? [['ch55a9', 0.3], ['zv55a9', 0.35], ['ch55a2', 4.4], ['@door'], [2.2]] : [['ch55a1', 0.3], ['zv55a1', 0.35], ['ch55a2', 4.0]])
+      .concat([['zv55a2', 0.9]], P ? [[0.9]] : [], link, [['@out'], [5.0], ['ch55a3', 0.35], ['zv55a3', 0.35], ['ch55a4', 0.25], ['ch55a10', 0.4], ['zv55a7', 0.45], ['zv55a4', 0.35],
+                                          ['ch55a11', 0.3], ['zv55a8', 0.9], ['@lobby'], [1.0], ['ck55a1', 0.35]],
+              X ? [['ck55a2', 0.3]] : [], [['ch55a5', 1.0], ['@after'], [7.2], ['ch55a6', 0.5], ['zv55a5', 0.6], ['ch55a7', 0.5], ['zv55a6', 2.2], ['@black']]);
+    else if (k === 'B') list = [['zv55b0', 0.25], ['ch55b1', 4.6], ['ch55b2', 0.7]].concat(link, [['@out'], [3.6], ['ch55b4', 0.35], ['zv55b1', 0.35], ['ch55b5', 0.4], ['zv55b2', 0.5], ['ch55b7', 0.35], ['zv55b4', 1.0],
+                                          ['@lobby'], [1.0], ['ck55b1', 0.35]],
+              X ? [['ck55b2', 0.3]] : [], [[4.6], ['@after'], [6.2], ['zv55b3', 1.2], ['ch55b6', 2.0], ['@black']]);
+    /* (C: R37, 21 Dec 2026: the two of them in the lobby with the night clerk till the morning, never in his room) */
+    else if (k === 'C') list = [['zv55c0', 0.3], ['ch55c1', 0.35], ['zv55c1', 0.9]].concat(link, [[0.6], ['ch55c3', 0.45], ['zv55c2', 1.0], ['@lobby'], [1.0], ['ch55c4', 0.45], ['zv55c5', 0.8], ['ch55c5', 0.5], ['zv55c4', 1.6], ['@after'], [0.8],
               ['zv55c3', 1.6], ['@black']]);
-    else list = [['ch55d1', 0.4], ['zv55d1', 0.5]].concat(has(L, 'P') ? [['ch55d2', 7.2]] : [['ch55d9', 0.4], ['ch55d8', 7.2]], link,
-              [['@out'], [3.4], ['ch55d3', 0.5], ['ch55d4', 0.6], ['zv55d2', 0.5], ['ch55d10', 0.9], ['@lobby'], [0.6], ['ch55d5', 0.3], ['ck55d1', 0.8], ['zv55d3', 0.8], ['@after'], [1.4], ['ch55d6', 1.6], ['@black']]);
-    const T = tl(0.8, list); T.end = T.black + 1.6;
+    else list = [['zv55d0', 0.3], ['ch55d1', 0.35], ['zv55d1', 0.4]].concat(has(L, 'P') ? [['ch55d2', 6.4]] : [['ch55d9', 0.4], ['ch55d8', 6.4]], link,
+              [['@out'], [6.4], ['ch55d3', 0.45], ['ch55d4', 0.5], ['zv55d2', 0.5], ['ch55d10', 1.6], ['@lobby'], [0.9], ['ch55d5', 0.35], ['ck55d1', 1.2], ['zv55d3', 1.0], ['@after'], [1.6], ['ch55d6', 1.8], ['@black']]);
+    const T = tl(0.7, list); T.end = T.black + 1.6;
+    /* (the voice in his mouth, by its takes' own moments, so his lips say it: c_zface.js) */
+    { const TV = tvTakes(k); for (const i of [1, 2, 3, 4, 6, 7]) if (TV[i]) T[TV[i]] = T['a' + i] + 0.05; if (k !== 'C') T.zv55v11 = T.dm + 0.15; T.zv55v12 = T.dm2 + 0.1; }
     /* (the lines said INSIDE the exchange, at its own moments: B's "Zav. Please." as the second turn begins; C's "Zav! Zav,
        wake up!" as she shakes him at the fifth) */
     if (k === 'B') T.ch55b3 = T.a2;
@@ -97,7 +96,7 @@
     const tr = (t0, t1, fn, e) => { if (ok(t0, 'a track') && ok(t1, 'a track')) api.tr(t0, t1, fn, e); };
     const waitAt = (t, o, done) => { if (ok(t, 'a moment')) api.eventWait(t, o, done); };
     const fine = typeof document !== 'undefined' && !!(document.body && document.body.classList.contains('finePtr'));
-    const snd = (n, v = 0.8, pan = 0) => { if (S.sfx) S.sfx(n, v, pan); };
+    const snd = (n, v = 0.8, pan = 0, rate = 1) => { if (S.sfx) S.sfx(n, v, pan, rate); };
     const now = () => performance.now() / 1000;
     const sane = () => { const v = K && K.stat ? K.stat('sanity') : 100; if (v != null && v <= EXCH.floor && !EX.black) { EX.black = true; REC.black = true;
       snd('u55blackout', 0.9, 0); if (K && K.edge) K.edge({ color: [255, 255, 255], k: 1, secs: 1.2, cine: true }); } };
@@ -156,7 +155,9 @@
       EX.ans = EX.cue ? Math.min(1, EX.ans + wdt * 4) : Math.max(0, EX.ans - wdt * 1.5);
       let white = t >= T.quiet ? Math.max(0, 0.3 * (1 - (t - T.quiet) / 1.6)) : 0.3 + 0.45 * voiceAt(t) + (EX.echo ? 0.3 * kt : 0);
       if (EX.black) white = 1;
-      if (K && K.edge) K.edge({ color: [255, 255, 255], k: Math.min(1, white), secs: 0.01, cine: true });
+      /* (R90: a miss reds the edges of his sight for half a second) */
+      const hr = EX.hurtAt > 0 ? Math.exp(-(w - EX.hurtAt) * 3.0) : 0;
+      if (K && K.edge) K.edge(hr > 0.1 && !EX.black ? { color: [255, 48, 30], k: Math.min(1, 0.95 * hr), secs: 0.01, cine: true } : { color: [255, 255, 255], k: Math.min(1, white), secs: 0.01, cine: true });
       if (EX.echo) { EX.shake = 0.85 * kb; EX.ripple = Math.max(0.95 * kb, 0.55 * kt); }
       else { EX.shake = 0; EX.ripple = t < T.quiet ? 0.25 * voiceAt(t) : 0; }
       EX.press = Math.max(pressAt(t), EX.ep);
@@ -167,14 +168,18 @@
         else if (REC.mirror === false) { EX.tilt = 0.3; EX.crack = 1; EX.crackS = 0.66; EX.pc = [0.47, 0.55]; }
         else EX.tilt = 0.24;
       } else if (Number.isFinite(T.hook)) {
+        /* (R88: off one hook at once, and swinging on the other: b_world.js mirrorAt) */
+        EX.swing = t >= T.hook ? -Math.exp(-(t - T.hook) * 2.6) * Math.cos((t - T.hook) * 7.5) : 0;
         if (t < T.hook) EX.tilt = 0;
-        else if (t < T.catch) EX.tilt = 0.22 * sm((t - T.hook) / (T.catch - T.hook));
+        else if (t < T.catch) EX.tilt = 0.22;
         else { const u = t - T.catch;
-          if (REC.mirror === true) { if (u >= 0.25) { EX.pose = 'in'; EX.tilt = 0; } else EX.tilt = 0.22; }
+          /* (sliding while the ring closes, at the film's slowed pace; caught, let down onto the table; missed, it goes) */
+          const sl = Math.min(0.42, 0.22 + 1.6 * Math.max(0, u));
+          if (REC.mirror === true) { if (u >= 0.62) { EX.pose = 'in'; EX.tilt = 0; } else EX.tilt = sl + (0.7 - sl) * sm((u - 0.24) / 0.38); }
           else if (REC.mirror === false) {
-            if (u < 0.3) EX.tilt = 0.22 + 0.48 * (u / 0.3);
+            if (u < 0.36) EX.tilt = Math.min(0.7, sl + 0.4 * Math.max(0, (u - 0.2) / 0.16));
             else { if (EX.pose !== 'broken') snd('u55break', 1.0, -0.3); EX.pose = 'broken'; EX.tilt = 0; EX.crack = 1; EX.crackS = 0.66; EX.pc = [0.47, 0.55]; } }
-          else EX.tilt = 0.22; }
+          else EX.tilt = sl; }
       }
     }, rawK);
     /* A, with the pipes: she argues at the door; a QUICK to open it for her before it takes him */
@@ -198,8 +203,14 @@
        Every round more knocks in about the same time (ROUND). He said "Hello?" to the wall (H): its first two rounds come
        faster (EXCH.fast); in A, the door not opened for her: the first. The engine's kind (`echo`, the ninety-third seam)
        keeps the round's clock and grades each tap by its own time stamp; the film's clock stands while a round is open */
-    const ROUND = { 1: [0, 0.6, 1.2], 2: [0, 0.5, 0.75, 1.25], 3: [0, 0.4, 0.8, 1.0, 1.4], 4: [0, 0.35, 0.55, 0.9, 1.25, 1.45],
-                    6: [0, 0.3, 0.45, 0.75, 1.05, 1.2, 1.5], 7: [0, 0.25, 0.4, 0.65, 0.8, 1.05, 1.3, 1.45] };
+    /* (R90, 22 Dec 2026: "The whole point is to get the rhythm right, and not allow such spamming. There must be hits and misses, timing accuracy, visual cues and feedback for hits or
+       misses, screen shake effects, sound effects, etc to make it more engaging") A TAP OFF THE BEAT IS A MISS (the engine's hundred-and-fourth seam, `strict`): it breaks the streak,
+       cracks the glass, costs him, and the knock it came before is gone. Each answer is named on its mark as it lands (PERFECT, GREAT, GOOD, TOO EARLY, MISSED) with its streak; a hit
+       is a knuckle on the glass, a note higher for each in the streak, and the picture jumps toward it; a miss jolts the whole picture, reds its edges and lets the shape lunge.
+       (The rounds' knocks never nearer than 0.23 s: two fingers' time, so each has a window of its own) */
+    const ROUND = { 1: [0, 0.6, 1.2], 2: [0, 0.5, 0.75, 1.25], 3: [0, 0.45, 0.7, 1.15, 1.6], 4: [0, 0.36, 0.6, 0.96, 1.32, 1.56],
+                    6: [0, 0.32, 0.56, 0.88, 1.12, 1.44, 1.68], 7: [0, 0.3, 0.53, 0.83, 1.06, 1.36, 1.59, 1.89] };
+    const WORDS5 = { perfect: D.echoPerfect, great: D.echoGreat, good: D.echoGood }, sayAt = (j, text, tone, big) => { const p = S.films.markAt && S.films.markAt(j); if (p && K && K.pop) K.pop(text, { at: p, tone, big, secs: 0.85, rise: 26, key: 'mk' + j, cine: true }); };
     const RAP = ['u55rap1', 'u55rap2', 'u55rap3'], WALL = ['u55wall1', 'u55wall2', 'u55wall3'], TEP = ['u55tep1', 'u55tep2', 'u55tep3', 'u55tep4'];
     for (const i of [1, 2, 3, 4, 6, 7]) {
       const at = T['a' + i]; if (!Number.isFinite(at)) continue;
@@ -207,7 +218,7 @@
          kind's `bare`), each knock a mark on the glass where it lands (c_yfilm.js exMarks), a ring closing on each as his
          answer to it comes due; in the last two rounds the knocks move into the room, the headboard, the ceiling, the door,
          and he answers by ear, the marks rising on the glass only as his turn comes */
-      const o = { kind: 'echo', beats: ROUND[i].slice(), low: true, hold: 0.7, bare: true };
+      const o = { kind: 'echo', beats: ROUND[i].slice(), low: true, hold: 0.9, bare: true, strict: true, tol: [0.055, 0.105, 0.17], pass: 0.6 };
       if (i === 1) Object.assign(o, { label: D.echoTitle, brief: fine ? D.echoBriefKey : D.echoBrief, demo: 'echoglass' });
       let taps = 0;
       const EAR = i >= 6, EPAN = [0.75, -0.05, -0.8];
@@ -220,11 +231,16 @@
         /* D: her knock through the wall just as he must answer; B: she pulls at his arm as the second answer begins */
         if (k === 'D' && (i === 2 || i === 3)) snd('u55knock', 0.9, 0.7);
         if (k === 'B' && i === 2 && !EX.pulled) { EX.pulled = true; EX.jolt = 1; EX.joltAt = now(); } };
-      o.onTap = (b, g) => { EX.tapAt = now(); if (b < 0) return;
+      o.onTap = (b, g, err, run) => { REC.taps = (REC.taps || 0) + 1;
+        if (b < 0) { EX.strayAt = now(); return; }
+        EX.tapAt = now(); EX.tapK = g === 'perfect' ? 1 : g === 'great' ? 0.75 : 0.5; REC.hits = (REC.hits || 0) + 1; REC.best = Math.max(REC.best || 0, run || 0);
         if (EX.mk && EX.mk[b]) { EX.mk[b].hitAt = now(); EX.mk[b].g = g; }
-        snd(TEP[taps++ % TEP.length], g === 'perfect' ? 0.95 : 0.8, 0);
+        snd(TEP[taps++ % TEP.length], g === 'perfect' ? 0.95 : 0.8, 0); snd(RAP[b % 3], g === 'perfect' ? 0.8 : 0.6, 0.15, 1.12 + 0.06 * Math.min(8, run || 1));
+        sayAt(b, WORDS5[g] + (run >= 3 ? '  ' + D.echoRun.replace('{n}', String(run)) : ''), g === 'perfect' ? 'gold' : 'white', g === 'perfect');
+        if (K && K.buzz) K.buzz(g === 'perfect' ? 22 : 12);
         EX.epT = Math.max(0, EX.epT - 0.55 / o.beats.length); };
-      o.onMiss = (j) => { REC.missed++; EX.hurtAt = now(); if (EX.mk && EX.mk[j]) EX.mk[j].missAt = now(); crackTo(Math.max(1.8, 3.4 - 0.2 * REC.missed)); snd('u55shard', 0.5, -0.25);
+      o.onMiss = (j, why) => { REC.missed++; EX.hurtAt = now(); EX.jolt = Math.max(EX.jolt || 0, 0.55); EX.joltAt = now(); EX.epT = Math.min(0.7, EX.epT + 0.12); if (EX.mk && EX.mk[j]) EX.mk[j].missAt = now(); crackTo(Math.max(1.8, 3.4 - 0.2 * REC.missed));
+        snd('u55shard', 0.75, -0.25); snd('u55bang', 0.5, -0.3, 0.8); sayAt(j, why === 'early' ? D.echoEarly : D.echoLate, 'red', false); if (K && K.buzz) K.buzz([50, 30, 70]);
         if (K && K.award) K.award('sanity', -EXCH.miss, { minigame: true }); sane(); };
       /* (its knocks set as the round opens, from what the night has left; a black-out lets every round go at once) */
       step(at, () => {
@@ -243,6 +259,8 @@
       waitAt(at, o, (r) => {
         EX.echo = false; EX.cue = false; EX.mkEnd = now();
         if (EX.black || !r || r.aborted || !o.beats.length) { EX.epT = 0; return; }
+        REC.beats = (REC.beats || 0) + o.beats.length + (r.extra || 0);
+        if (K && K.pop) K.pop(D.echoRound.replace('{h}', String(o.beats.length - (r.misses || 0))).replace('{n}', String(o.beats.length)), { screen: { sx: 0.5, sy: 0.3 }, tone: r.ok ? 'gold' : 'red', big: true, secs: 1.3, rise: 14, key: 'round', cine: true });
         /* answered: the wall recoils and the glass settles; lost: it snarls, the glass cracks, he gasps as the shape surges */
         if (r.ok) { REC.clean++; EX.epT = 0; snd('u55wallback', 0.85, -0.3); snd('u55bangstop', 0.5, -0.3); return; }
         REC.held++; EX.hurtAt = now(); EX.epT = 0.85; snd('u55wallsnarl', 0.95, -0.3); snd('u55crack', 0.9, -0.2); snd('u55gasp', 0.8, 0); crackTo(Math.max(1.6, 2.8 - 0.35 * REC.held));
@@ -365,7 +383,7 @@
         { what: W.mapFall, took: X ? W.mapFell : W.mapCaught, good: !X },
         { what: W.mapAnswer, took: ans ? ans.text : '', not: others, good: true },
         { what: W.mapHer, took: (s => s.charAt(0).toUpperCase() + s.slice(1) + '.')(W.herStates[herState(k, L, REC)]) },
-        { what: W.mapPlayed, took: W.mapScores.replace('{e}', String(REC.clean)).replace('{q}', String(inTime)).replace('{m}', String(quick.length)).replace('{v}', String(seen))
+        { what: W.mapPlayed, took: W.mapScores.replace('{e}', String(REC.clean)).replace('{a}', String(REC.beats ? Math.round(100 * REC.hits / REC.beats) : 0)).replace('{q}', String(inTime)).replace('{m}', String(quick.length)).replace('{v}', String(seen))
             + ' ' + (REC.flinch === 0 ? W.mapHeld : REC.flinch === 1 ? W.mapMoved1 : W.mapMoved.replace('{n}', String(REC.flinch))), good: wrong === 0 }
       ].concat(REC.black ? [{ what: W.mapBlack, took: W.cardBlack, good: false }] : []);
       o.brief = best ? W.cardRankBest.replace('{r}', rank).replace('{b}', best) : W.cardRank.replace('{r}', rank); REC.rank = rank;

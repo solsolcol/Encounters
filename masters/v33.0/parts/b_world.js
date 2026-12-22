@@ -1669,10 +1669,16 @@
       /* (build 7) THE LUGGAGE ON ITS RACK: in hers, her suitcase lying on its back; in his, his backpack, shown from the
          moment he puts it down (P1: bagOn, from the play's own ledger every frame) */
       { const re = 2.52, top = 0.47;
-        if (name === 'r916' && have(WK.case)) place(name + 'Case', WK.case, X(re), top, Z(W - 0.25), Math.PI / 2, { parent: G, h: 0.58, done: (m, g) => {
-          m.rotation.x = -Math.PI / 2; m.updateWorldMatrix(true, true);
-          const bb = new THREE.Box3().setFromObject(m), lo = g.worldToLocal(bb.min.clone()), c = g.worldToLocal(bb.getCenter(new THREE.Vector3()));
-          m.position.y -= lo.y; m.position.x -= c.x; m.position.z -= c.z; } });
+        /* (R87 and R96, 22 Dec 2026: she trips over "my own suitcase" at her mirror, and it lay on this rack by the door, three metres from her heel) HER SUITCASE ON THE
+           FLOOR WHERE SHE WAS UNPACKING IT, flat on its back between the dressing table and the armchair (ROOMS.r916.caseAt: its corner 3 cm behind where her left heel comes
+           down), clear of where she falls; what she had taken out of it folded on the rack */
+        if (name === 'r916') { const cE = 6.09, cD = 2.22; R.caseAt = [X(cE), 0.13, Z(cD)]; sol(cE - 0.2, cD - 0.3, cE + 0.2, cD + 0.3, 0.27);
+          if (have(WK.case)) place(name + 'Case', WK.case, X(cE), 0, Z(cD), dir > 0 ? 0 : Math.PI, { parent: G, h: 0.58, done: (m, g) => {
+            m.rotation.order = 'YXZ'; m.rotation.x = -Math.PI / 2; m.updateWorldMatrix(true, true);
+            const bb = new THREE.Box3().setFromObject(m), lo = g.worldToLocal(bb.min.clone()), c = g.worldToLocal(bb.getCenter(new THREE.Vector3()));
+            m.position.y -= lo.y; m.position.x -= c.x; m.position.z -= c.z; } });
+          const fold = [[0x8c9aa8, 0.33, 0.045, 0.25, 0.00, 0.00, 0.03], [0xd9cfc0, 0.31, 0.04, 0.24, 0.01, 0.005, -0.05], [0x5a4650, 0.29, 0.05, 0.22, -0.01, 0.0, 0.06]]; let fy = top;
+          for (const [c, w, h, d, ox, oz, a] of fold) { const mC = M({ color: c, roughness: 0.96, emissive: 0x060606 }), q = new THREE.Group(); q.position.set(X(re) + ox, fy + h / 2, Z(W - 0.27) + oz); q.rotation.y = a; G.add(q); rbox(mC, 0, 0, 0, w, h, d, Math.min(0.02, h * 0.45)); flush(q); fy += h; } }
         if (name === 'r914' && have(WK.bag)) R.bagG = place(name + 'Bag', WK.bag, X(re), top, Z(W - 0.25), Math.atan2(-side * 0.3, -dir), { parent: G, h: 0.46 }); }
       /* the armchair by the window, turned a little into the room (R12: 8 cm further from the window than it stood: its back's
          corner went 3 cm into the closed curtain, tools/probes/e5c5clips.mjs, 18 Dec 2026) */
@@ -2068,19 +2074,21 @@
         if (!m) { A[i].set(0, 0, 0, 0); B[i].set(0, 0, 0, 0); continue; }
         A[i].set(m.x, m.y, m.frost || 0, m.ring || 0); B[i].set(m.hit || 0, m.miss || 0, m.seed || 0, 0); }
     }
-    function mirrorAt(name, shake = 0, t = 0, side = -1, tilt = 0) {
+    function mirrorAt(name, shake = 0, t = 0, side = -1, tilt = 0, swing = 0) {
       const R = ROOMS[name]; if (!R || !R.mirror) return;
       const F = R.mirror.frame, a = shake * (Math.sin(t * 61) * 0.6 + Math.sin(t * 37 + 1.3) * 0.4);
       F.rotation.set(0, 0, 0); F.position.set(0, 0, 0);
-      if (R.mirror.pose === 'in') { F.rotation.set(-0.09, Math.PI, 0); F.position.set(0, -0.232, 0.085); return; }
+      /* (R88, 22 Dec 2026: "When the mirror drops, the reflection goes missing": caught, it was stood with its FACE to the wall, and as it came off its hooks it tipped until its glass
+         showed the ceiling. Caught, it is let down onto the dressing table and leans there, whole, its glass to the room) */
+      if (R.mirror.pose === 'in') { F.rotation.set(-0.07, 0, 0.022); F.position.set(0, -0.212, 0.075); return; }
       if (R.mirror.pose === 'broken') { F.rotation.set(-0.09, 0, 0.05); F.position.set(0.02, -0.207, 0.035); return; }
       /* struck on one side, it rocks about the other hook: a turn about its upright middle and a little lift on that side */
       F.rotation.y = a * 0.035 * side; F.rotation.z = a * 0.02 * -side; F.position.z = Math.abs(a) * 0.012;
-      /* off its hooks: it slides down and turns about its TOP edge, the top kept at the wall and the foot swinging out (R12: it
-         turned about its middle, so its top went into the wall, 27 cm deep in glimpse 3, through the wall into 914's mirror
-         behind it: tools/probes/e5c5clips.mjs, 18 Dec 2026) */
-      if (tilt > 0) { const th = tilt * 0.9, hh = R.mirror.h / 2;
-        F.rotation.x = -th; F.position.z += hh * Math.sin(th) + 0.005; F.position.y = -tilt * 0.35 + hh * (1 - Math.cos(th)); }
+      /* (R88 and R89, 22 Dec 2026) OFF ONE HOOK: the struck side's hook gives and the mirror swings down on the other, in its own plane, flat on the wall (`tilt` 0 to 0.22, `swing` its
+         swinging, -1 to 0.3 of where it comes to hang): the room in the glass stays, rolling with it. Then the other gives (`tilt` past 0.22): it slides down the wall, still on its
+         edge, its foot coming out a few degrees, until it meets the table top (0.7) */
+      if (tilt > 0) { const h = Math.min(1, tilt / 0.22), sl = Math.max(0, Math.min(1, (tilt - 0.22) / 0.48)), ph = 0.235 * h * (1 + swing) * (1 - 0.8 * sl), px = side * (R.mirror.w / 2 - 0.05), py = R.mirror.h / 2 - 0.02;
+        const g = ph * side, c = Math.cos(g), n = Math.sin(g); F.rotation.z += g; F.position.x += px - (px * c - py * n); F.position.y += py - (px * n + py * c) - 0.212 * sl; F.rotation.x = -0.10 * sl; F.position.z += 0.05 * sl + 0.004; }
     }
 
     /* ================================================================ BUILT: the ninth floor with 914 and 916, the twelfth
@@ -3303,6 +3311,8 @@
       const tn = CAB.train * (0.55 + 0.45 * Math.sin(t * 2 * Math.PI * 2.4)); W[1].x += 0.40 * tn; W[1].y += 0.47 * tn; W[1].z += 0.54 * tn; set(1, W[1].x, W[1].y, W[1].z);
       set(4, 0.030 + 0.10 * under + 0.10 * tn, 0.036 + 0.085 * under + 0.125 * tn, 0.055 + 0.06 * under + 0.155 * tn); set(5, 0.16, 0.24, 0.34); set(6, 0.42, 0.045, 0.03); const ph = CAB.phone; set(7, 0.55 * ph, 0.68 * ph, 0.9 * ph); W[4].set(0.95, 1.5, 0);
       /* the two street lamps nearest on her kerb: 7.6 m up, on their arms over the lane */
+      /* (R85: the cab crawling, a bright shop's light stands on her face for ten seconds: held to what a face can take) */
+      { const lim = 0.30, v = W[0], q = Math.max(v.x, v.y, v.z); if (q > lim) { const k = (lim + (q - lim) * 0.18) / q; v.multiplyScalar(k); set(0, v.x, v.y, v.z); } }
       const f0 = (x - LAMPX(0)) / 25, i0 = Math.floor(f0); for (let j = 0; j < 2; j++) { const lx = LAMPX(i0 + j), d = Math.abs(lx - x), k = (1 - smo(c01((d - 14) / 9))) * o; CAB.LP.value[j].set(lx, GY_DRIVE + 7.6, ST.road[0] + 0.7).applyMatrix4(CAB.inv.value); CAB.LC.value[j].set(1.15 * k * G.lamp * CAB.lampK, 0.72 * k * G.lamp * CAB.lampK, 0.36 * k * G.lamp * CAB.lampK); }
       CAB.tm.value = t;
     }
@@ -3450,7 +3460,8 @@
       /* (M7: he to the mirror's side, looking at it; she at his left shoulder, a little behind, where she steadied herself
          after the stumble (c_yfilm.js HER_BACK), turned to him) */
       ask:   { at: { x: WORLD_AT.ask.x, z: WORLD_AT.ask.z, ry: Math.atan2(-(R6.mirror.at[0] - WORLD_AT.ask.x), -(R6.mirror.at[2] - WORLD_AT.ask.z)) },
-               cheryl: { x: R6.X(5.45), z: R6.Z(1.95), ry: Math.atan2(WORLD_AT.ask.x - R6.X(5.45), WORLD_AT.ask.z - R6.Z(1.95)) }, clerk: null },
+               /* (R37 and R76: a metre from him, not two thirds of one) */
+               cheryl: { x: R6.X(5.62), z: R6.Z(2.22), ry: Math.atan2(WORLD_AT.ask.x - R6.X(5.62), WORLD_AT.ask.z - R6.Z(2.22)) }, clerk: null },
       /* (the films' own: the clerk at his desk) */
       /* (R12: 15 cm nearer the desk: his back went 5 cm into the key cabinet on the wall behind him, and 16 cm when he was put
          10 cm further back; his own rest take (Idle_3, the body's only standing take but a sway) holds his right forearm 6 cm

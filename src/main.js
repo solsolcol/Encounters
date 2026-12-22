@@ -7439,7 +7439,14 @@ const EV_DEFAULT = {
      SLIGHT) and told (`onTap(j, grade, err)`; a tap on no dot `onTap(-1, 'extra')`), a dot let pass told once its last grade
      has gone by (`onMiss(j)`). `lead` the line shown before the call; `pre` the light's run before the first dot and `post`
      after the last; `pass` the share of `credit` a round keeps, less `extraCost` for each stray tap; `hold` the seconds its
-     last picture stands. Taps before the answer's light sets off are never counted. Nothing paid here: the chapter pays */
+     last picture stands. Taps before the answer's light sets off are never counted. Nothing paid here: the chapter pays.
+     v33.0 (the hundred-and-fourth seam; R90 of that chapter's plan: "Also the rhythm minigame lets a player to spam taps to
+     clear it, it is too easy. The whole point is to get the rhythm right, and not allow such spamming"): `strict: true`, where
+     A TAP OFF THE BEAT IS A MISS. Each dot has its own window, never past 0.45 of the way to its neighbour, so no two windows
+     meet; a tap in no window breaks the streak, is told as a stray, and SPOILS the dot it came before (`onMiss(j, 'early')`:
+     gone, no second try); a finger's own bounce, a tap within 90 ms of the last, is no tap; the round's score is what his hits
+     are worth over every dot AND every stray, so tapping all the way through can never pass. Told with each hit, its streak
+     (`onTap(j, grade, err, run)`). Absent: exactly as before */
   echo:      { beats: [0, 0.6, 1.2], lead: 0.5, pre: 0.7, post: 0.45, gap: 0.45, tol: [0.045, 0.105, 0.18, 0.30],
                credit: [1, 0.85, 0.65, 0.35], pass: 0.6, extraCost: 0.15, hold: 0.7 }
 };
@@ -9306,6 +9313,8 @@ function evEchoBuild(e) {
   e.ecStruck = 0; e.ecCued = false; e.ecG = new Array(e.ecN).fill(null); e.ecErr = new Array(e.ecN).fill(null);
   e.ecExtra = 0; e.ecEarly = 0; e.ecTaps = 0; e.ecXAt = -9; e.ecEAt = -9; e.ecEnd = -1; e.ecBuilt = true; e.ecEls = [];
   e.ecShares = e.ecB.map(b => (e.ecPre + b) / e.ecSpan); e.ecBare = !!o.bare;
+  e.ecStrict = !!o.strict; e.ecRun = 0; e.ecBest = 0; e.ecLastTap = -9;
+  e.ecWin = e.ecB.map((b, j) => e.ecStrict ? [j > 0 ? Math.min(lim, 0.45 * (b - e.ecB[j - 1])) : lim, j < e.ecN - 1 ? Math.min(lim, 0.45 * (e.ecB[j + 1] - b)) : lim] : [lim, lim]);
   if (!el) return;
   const bar = el.querySelector('.ebar');
   if (bar) { bar.querySelectorAll('.ebead').forEach(b => b.remove());
@@ -9322,20 +9331,30 @@ function echoTap(e, ts) {
 }
 function echoTapT(e, tt) {
   if (!e || !e.ecBuilt || e.ecEnd >= 0) return;
-  const o = e.o; e.ecTaps++;
+  const o = e.o;
+  if (e.ecStrict) { if (tt - e.ecLastTap < 0.09) return; e.ecLastTap = tt; }        // (a finger's own bounce)
+  e.ecTaps++;
   /* (a tap before his turn is never counted against him: its word pulses, `.soon`, so he waits for it) */
   if (tt < e.ecAns0) { e.ecEarly++; e.ecEAt = e.t; return; }
   let best = -1, bd = 1e9;
-  for (let j = 0; j < e.ecN; j++) { if (e.ecG[j] !== null) continue; const d = Math.abs(tt - (e.ecAns0 + e.ecPre + e.ecB[j])); if (d < bd) { bd = d; best = j; } }
+  for (let j = 0; j < e.ecN; j++) { if (e.ecG[j] !== null) continue; const q = tt - (e.ecAns0 + e.ecPre + e.ecB[j]), d = Math.abs(q);
+    if (e.ecStrict && (q < 0 ? -q > e.ecWin[j][0] : q > e.ecWin[j][1])) continue;
+    if (d < bd) { bd = d; best = j; } }
   const tol = e.ecTol;
   if (best >= 0 && bd <= tol[tol.length - 1]) {
     const gi = tol.findIndex(v => bd <= v);
     e.ecG[best] = gi; e.ecErr[best] = +(tt - (e.ecAns0 + e.ecPre + e.ecB[best])).toFixed(3);
     const b = e.ecEls[best]; if (b) { b.classList.remove('wait'); b.classList.add('hit', 'g' + gi); }
-    if (typeof o.onTap === 'function') { try { o.onTap(best, ECHO_GRADES[gi], e.ecErr[best]); } catch (err) { console.warn('echo onTap failed', err); } }
+    e.ecRun++; e.ecBest = Math.max(e.ecBest || 0, e.ecRun);
+    if (typeof o.onTap === 'function') { try { o.onTap(best, ECHO_GRADES[gi], e.ecErr[best], e.ecRun); } catch (err) { console.warn('echo onTap failed', err); } }
   } else {
-    e.ecExtra++; e.ecXAt = e.t;
-    if (typeof o.onTap === 'function') { try { o.onTap(-1, 'extra', 0); } catch (err) { console.warn('echo onTap failed', err); } }
+    e.ecExtra++; e.ecXAt = e.t; e.ecRun = 0;
+    if (typeof o.onTap === 'function') { try { o.onTap(-1, 'extra', 0, 0); } catch (err) { console.warn('echo onTap failed', err); } }
+    /* (strict: the dot it came before is spoiled, if it is the next one due and near) */
+    if (e.ecStrict) for (let j = 0; j < e.ecN; j++) { if (e.ecG[j] !== null) continue; const q = e.ecAns0 + e.ecPre + e.ecB[j] - tt;
+      if (q > 0 && q < 0.45) { e.ecG[j] = -1; const b = e.ecEls[j]; if (b) { b.classList.remove('wait'); b.classList.add('miss'); }
+        if (typeof o.onMiss === 'function') { try { o.onMiss(j, 'early'); } catch (err) { console.warn('echo onMiss failed', err); } } }
+      break; }
   }
 }
 function evEchoFrame(e, o) {
@@ -9356,10 +9375,10 @@ function evEchoFrame(e, o) {
   }
   /* the answer: a dot let pass is told once its last step has gone by */
   const lim = e.ecTol[e.ecTol.length - 1];
-  for (let j = 0; j < e.ecN; j++) if (e.ecG[j] === null && t > e.ecAns0 + e.ecPre + e.ecB[j] + lim) {
-    e.ecG[j] = -1;
+  for (let j = 0; j < e.ecN; j++) if (e.ecG[j] === null && t > e.ecAns0 + e.ecPre + e.ecB[j] + (e.ecStrict ? e.ecWin[j][1] : lim)) {
+    e.ecG[j] = -1; e.ecRun = 0;
     const b = e.ecEls[j]; if (b) { b.classList.remove('wait'); b.classList.add('miss'); }
-    if (typeof o.onMiss === 'function') { try { o.onMiss(j); } catch (err) { console.warn('echo onMiss failed', err); } }
+    if (typeof o.onMiss === 'function') { try { o.onMiss(j, 'late'); } catch (err) { console.warn('echo onMiss failed', err); } }
   }
   const ph = t < e.ecCall0 ? 'ready' : t < e.ecCue ? 'call' : t < e.ecAns0 ? 'cue' : t < e.ecDone ? 'answer' : 'done';
   const h = ph === 'call' ? (t - e.ecCall0) / e.ecSpan : ph === 'answer' ? (t - e.ecAns0) / e.ecSpan : 0;
@@ -9376,9 +9395,9 @@ function evEchoReport(e) {
   const G = e.ecG || [];
   for (let j = 0; j < n; j++) { const g = G[j]; if (g === null || g === undefined || g < 0) { miss++; continue; } c[g]++; sum += +C[g] || 0; }
   const xc = Number.isFinite(+o.extraCost) ? +o.extraCost : D.extraCost, pass = Number.isFinite(+o.pass) ? +o.pass : D.pass;
-  const score = n ? Math.max(0, Math.min(1, sum / n - xc * (e.ecExtra || 0))) : 1;
+  const score = !n ? 1 : e.ecStrict ? Math.max(0, Math.min(1, sum / (n + (e.ecExtra || 0)))) : Math.max(0, Math.min(1, sum / n - xc * (e.ecExtra || 0)));
   return { ok: score >= pass, score: +score.toFixed(3), perfect: c[0], great: c[1], good: c[2], slight: c[3], misses: miss,
-           extra: e.ecExtra || 0, early: e.ecEarly || 0, taps: e.ecTaps || 0,
+           extra: e.ecExtra || 0, early: e.ecEarly || 0, taps: e.ecTaps || 0, best: e.ecBest || 0,
            grades: G.map(g => g === null || g === undefined ? 'none' : g < 0 ? 'miss' : ECHO_GRADES[g]), errs: (e.ecErr || []).slice() };
 }
 /* v33.0 · QUICK (the timed kind's opt-in `ring`; the plan's 9.2: "A mark at the thing on screen, its ring closing in 1.2 s
@@ -12262,10 +12281,13 @@ function kitTagSlow(k, opts = {}) {
    `key` names a slot, so a word asked with a key takes the place of the one before it at once (a count: build 91's 9 OF 9
    was drawn on 8 OF 9).
    The words are the chapter's (its sheet). Play only: a panel, a film or the title takes every word away at once (a
-   transient effect ends on the frame anything opens over play, v11.4); kitReset clears them. Answers its id, or false */
+   transient effect ends on the frame anything opens over play, v11.4); kitReset clears them. Answers its id, or false.
+   v33.0 (the hundred-and-fifth seam; R90 of episode 5 chapter 5: "There must be hits and misses, timing accuracy, visual cues
+   and feedback for hits or misses"): `cine: true` shows a word in a FILM too (its game is played inside one), over its bars'
+   picture, gone with the film; and a fourth tone, 'red'. A word that does not ask is play's alone, exactly as before */
 const pops = { list: [], n: 0, layer: null };
 function kitPop(text, o = {}) {
-  if (state !== 'play' || typeof text !== 'string' || !text.trim()) return false;
+  if ((state !== 'play' && !(o.cine && state === 'cine')) || typeof text !== 'string' || !text.trim()) return false;
   const L = pops.layer || (pops.layer = $('popLayer'));
   if (!L) return false;
   const at = o.at && Number.isFinite(+o.at.x) && Number.isFinite(+o.at.z) ? new THREE.Vector3(+o.at.x, Number.isFinite(+o.at.y) ? +o.at.y : 1.5, +o.at.z) : null;
@@ -12276,18 +12298,19 @@ function kitPop(text, o = {}) {
   const el = document.createElement('div');
   /* (v31.0, R51: a word over a place in the WORLD is marked `at`: the HUD's checks read it as the world's (src/hudlayout.json
      `world`); a word at a point of the SCREEN is the HUD's own, checked like any HUD thing) */
-  el.className = 'popW ' + (o.tone === 'violet' || o.tone === 'gold' ? o.tone : 'white') + (o.big ? ' big' : '') + (at ? ' at' : '');
+  el.className = 'popW ' + (o.tone === 'violet' || o.tone === 'gold' || o.tone === 'red' ? o.tone : 'white') + (o.big ? ' big' : '') + (at ? ' at' : '');
   el.textContent = text.trim();
   el.style.opacity = '0';
   L.appendChild(el);
   const id = ++pops.n;
-  pops.list.push({ id, el, at, sc, key, dy: 0, t0: performance.now(), secs: Number.isFinite(+o.secs) ? Math.max(0.3, +o.secs) : 1.1,
+  if (state === 'cine') L.classList.add('cineOn');
+  pops.list.push({ id, el, at, sc, key, cine: !!o.cine, dy: 0, t0: performance.now(), secs: Number.isFinite(+o.secs) ? Math.max(0.3, +o.secs) : 1.1,
                    rise: Number.isFinite(+o.rise) ? +o.rise : 40 });
   if (pops.list.length > 12) popGone(pops.list[0]);
   return id;
 }
 function popGone(p) { const i = pops.list.indexOf(p); if (i >= 0) pops.list.splice(i, 1); if (p.el && p.el.parentNode) p.el.parentNode.removeChild(p.el); }
-function popClear() { while (pops.list.length) popGone(pops.list[0]); }
+function popClear() { while (pops.list.length) popGone(pops.list[0]); if (pops.layer) pops.layer.classList.remove('cineOn'); }
 /* (v28.0, build 91: A WORD KEEPS CLEAR OF THE HUD. A Prai at the court's far end stands just under the objective's box and
    the count's dots, and build 90's BOUND, drawn there, was cut by the box and sat on the dots. So a word is never higher than
    just under the HUD's top stack (the objective's box and the count's dots, where they are shown), its rise included, and
@@ -12357,7 +12380,9 @@ function popClearY(p, x, y, hw, hh, H, top) {
 }
 function popFrame() {
   if (!pops.list.length) return;
-  if (state !== 'play') { popClear(); return; }
+  if (state === 'cine') { for (const p of pops.list.slice()) if (!p.cine) popGone(p); if (!pops.list.length) return; }
+  else if (pops.layer && pops.layer.classList.contains('cineOn')) { popClear(); return; }
+  else if (state !== 'play') { popClear(); return; }
   const now = performance.now(), W = innerWidth, H = innerHeight, hud = popHud(), laid = [];
   /* (build 93: NO WORD OVER ANOTHER, NONE OFF THE SCREEN. Build 91's CAUGHT lay on its gold count and ran off the screen's
      left edge, both brought down to the same line under the HUD. So the words on a place of the SCREEN are laid first and keep

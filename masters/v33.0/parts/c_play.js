@@ -153,7 +153,7 @@
       /* the banging: loudest at the mirror's left side as he faces it (the plan's 8, P1) */
       bang:     { x: ROOMS.r914.mirror.at[0] + 0.55, y: 1.5, z: ROOMS.r914.mirror.at[2] },
       door914:  { x: FL9.x + RIN.x0 + 0.3, y: 1.3, z: FL9.z + doorZ(B914) },
-      hCase:    { x: ROOMS.r916.X(2.7), y: 0.9, z: ROOMS.r916.Z(ROOMS.r916.W - 0.3) },
+      hCase:    { x: ROOMS.r916.caseAt[0], y: 0.34, z: ROOMS.r916.caseAt[2] },          // (R96: on the floor by the dressing table, where she was unpacking it)
       hTable:   { x: ROOMS.r916.X(5.85), y: 1.1, z: ROOMS.r916.Z(0.3) },
       hWindow:  { x: ROOMS.r916.X(RIN.D - 0.4), y: 1.5, z: ROOMS.r916.Z(ROOMS.r916.W / 2) },
       mirror:   { x: ROOMS.r916.mirror.at[0], y: 1.5, z: ROOMS.r916.mirror.at[2] },

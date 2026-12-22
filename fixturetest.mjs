@@ -3402,6 +3402,17 @@ K.rhythmAbsent = await p.evaluate(() => { const el = document.getElementById('ev
   K.echoMissed = r.ok === false && r.misses === 3 && r.score === 0 && JSON.stringify(EC.misses) === '[0,1,2]' && EC.calls.length === 3;
   r = await runEvent({ kind: 'echo', beats: [0, 0.5, 1.0], lead: 0.2, hold: 0.2, echoExact: true, echoStrays: 3 }, null);
   K.echoStrays = r.ok === false && r.perfect === 3 && r.extra === 3 && Math.abs(r.score - 0.55) < 0.002;
+  /* v33.0 · THE HUNDRED-AND-FOURTH SEAM (R90 of episode 5 chapter 5: "Also the rhythm minigame lets a player to spam taps to clear it"): `strict`, a tap off the
+     beat is a miss. Every dot tapped at its own moment still passes whole; tapping all the way through, a tap every 0.11 s, never does, at any phase, and spoils the
+     dots it comes before; without it the same tapping passes as it always did (the control) */
+  { const spam = async (strict, ph) => { let got = null; r = await runEvent({ kind: 'echo', beats: [0, 0.5, 0.9, 1.4], lead: 0.2, hold: 0.2, strict, tol: [0.055, 0.105, 0.17], credit: [1, 0.85, 0.65, 0.35] }, async () => {
+      got = await p.evaluate(async ({ ph }) => { const E = window.__enc; for (;;) { const d = E.kitDebug().event; if (!d) return 'gone'; if (d.started && d.t >= d.ecAns0 - 0.02) break; await new Promise(q => requestAnimationFrame(q)); }
+        const d = E.kitDebug().event, a = d.ecAns0 + ph; let n = 0; for (let i = 0; i < 30; i++) { const e = E.kitDebug().event; if (!e || e.ecEnd >= 0) break; E.echoTapAt(a + i * 0.11); n++; } return n; }, { ph }); }, null); return { ok: r.ok, extra: r.extra, misses: r.misses, score: r.score, n: got }; };
+    const S0 = [await spam(true, 0.0), await spam(true, 0.04), await spam(true, 0.08)], S1 = await spam(false, 0.03);
+    r = await runEvent({ kind: 'echo', beats: [0, 0.5, 0.9, 1.4], lead: 0.2, hold: 0.2, strict: true, tol: [0.055, 0.105, 0.17], echoExact: true }, null);
+    K.echoStrictExact = r.ok === true && r.score === 1 && r.perfect === 4 && r.extra === 0 && r.best === 4;
+    K.echoStrictSpam = S0.every(q => q.ok === false && q.score < 0.4);
+    if (!K.echoStrictExact || !K.echoStrictSpam) console.log('strict', JSON.stringify({ S0, S1, exact: r })); }
   /* (a real finger: a press on the overlay while the call is knocked is early, never a stray; one in the answer is a tap) */
   let ecD = null;
   r = await runEvent({ kind: 'echo', beats: [0, 2.0], lead: 0.2, pre: 0.8, hold: 0.2 }, async () => {

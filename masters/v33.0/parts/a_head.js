@@ -316,7 +316,7 @@
       /* (R33, the AAA pass's D4) THE NIGHT'S MAP: each moment's name over what happened (y_endings.js nightCard) */
       mapRoom: 'In your room', mapDoor: 'At her door', mapFall: 'When she fell', mapAnswer: 'Your answer', mapHer: 'Cheryl',
       mapPlayed: 'How you played', mapBlack: 'At the end',
-      mapScores: 'Knocks answered {e} of 6. Quick moments {q} of {m}. Visions {v} of 3.', mapHeld: 'You held still.', mapMoved1: 'You moved once.', mapMoved: 'You moved {n} times.',
+      mapScores: 'Knocking answered {e} of 6 times, {a}% on the beat. Quick moments {q} of {m}. Visions {v} of 3.', mapHeld: 'You held still.', mapMoved1: 'You moved once.', mapMoved: 'You moved {n} times.',
       mapCaught: 'You grabbed her arm.', mapFell: 'She fell and hurt her wrist.',
       mapHelloNote: 'It heard you. The banging came to your wall.',
       /* (R33, the AAA pass's E1, F3 and F4: the opening's titles over Bangkok at night; the season's close at dawn, its credits rolling) */
@@ -341,8 +341,9 @@
       /* ANSWER IT (R28 and R29, 20 Dec 2026: the exchange's six held breaths made a knock-and-answer): its window's title and its
          instructions, once, as the first round opens (v8.7: with START); the input named for the device (v18.5) */
       echoTitle: 'ANSWER IT',
-      echoBrief: 'It knocks a rhythm on the glass, and each knock leaves a mark. Listen. Then tap the same rhythm back: tap anywhere as the ring closes on each mark.',
-      echoBriefKey: 'It knocks a rhythm on the glass, and each knock leaves a mark. Listen. Then knock it back: press Space or click as the ring closes on each mark.',
+      echoBrief: 'It knocks a rhythm on the glass, and each knock leaves a mark. Listen first. Then tap the same rhythm back, one tap for each mark, just as its ring closes. A tap at the wrong time is a miss, so tapping fast will not work.',
+      echoBriefKey: 'It knocks a rhythm on the glass, and each knock leaves a mark. Listen first. Then knock it back, one press of Space or one click for each mark, just as its ring closes. A press at the wrong time is a miss, so pressing fast will not work.',
+      echoPerfect: 'PERFECT', echoGreat: 'GREAT', echoGood: 'GOOD', echoEarly: 'TOO EARLY', echoLate: 'MISSED', echoRun: 'x{n}', echoRound: '{h} of {n} on the beat',
       changeRoom: 'CHANGE THE ROOM',
       /* (the decision's thing to press, her mirror, if he steps back from the question: mine) */
       hotAsk: 'Decide'

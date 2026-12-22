@@ -173,8 +173,8 @@
        corridors, the city's blue through the glass, the street's teal and sodium, the morning's daylight */
     const FILMLIGHT = {
       ROOM:    { rim: [0.26, 0.32, 0.46], key: [0.16, 0.12, 0.08], side: 1 },
-      LAMPS:   { rim: [0.30, 0.40, 0.60], key: [0.36, 0.25, 0.13], side: 1 },
-      HALL:    { rim: [0.44, 0.31, 0.18], key: [0.22, 0.16, 0.10], side: -1 },
+      LAMPS:   { rim: [0.30, 0.40, 0.60], key: [0.52, 0.38, 0.24], side: 1 },            // (R85: seen from outside now, their eyes were two dark holes at the key a glance in play had)
+      HALL:    { rim: [0.44, 0.31, 0.18], key: [0.40, 0.30, 0.20], side: -1 },
       HALL12:  { rim: [0.34, 0.37, 0.44], key: [0.18, 0.18, 0.2], side: -1 },
       LOBBY:   { rim: [0.38, 0.29, 0.18], key: [0.2, 0.15, 0.1], side: 1 },
       STREET:  { rim: [0.2, 0.36, 0.46], key: [0.34, 0.21, 0.1], side: 1 },
