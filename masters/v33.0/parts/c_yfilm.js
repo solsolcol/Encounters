@@ -276,7 +276,7 @@
       chest.getWorldQuaternion(_huQ); neck.quaternion.copy(_huQ.invert().multiply(_huN)); head.quaternion.copy(_huN.invert().multiply(_huH));
     }
     function cabSeat(P, nm, t, look, reach, take, up) {
-      if (!P) return; const K = WORLD.CAB, q = K.seats[nm]; seatLiftOff(P); const w = WORLD.cabWorld(q), ry = Math.PI / 2 - K.th;
+      if (!P) return; const K = WORLD.CAB, q = K.seats[nm]; P.carried = true; seatLiftOff(P); const w = WORLD.cabWorld(q), ry = Math.PI / 2 - K.th;
       P.hidden = false; put(P, w.x, w.z, ry, w.y); if (P.ready) P.group.visible = true; if (P.acts && P.acts[take]) pose(P, take, t, true);
       P.group.updateWorldMatrix(true, true); seatLiftAt(P, take, t); if (look) lookNow(P, look, 1, reach, 0); headUp(P, up || 0, up ? [0.012 * Math.sin(t * 0.83 + q[0] * 9), 0.008 * Math.sin(t * 0.97 + q[0] * 5), 0.012 * Math.sin(t * 1.13 + q[0] * 7)] : null);      // (R79: "cheryl head was vibrating in the car": a nod at 1.4 a second stood here for the road's shake)
     }
@@ -513,17 +513,23 @@
         else {
           let sum = 0, mx = 0, n = 0;
           for (let i = 0; i < E.B.length; i++) if (E.main[i]) { const a = 2 * Math.acos(Math.min(1, Math.abs(E.S[i].dot(E.B[i].quaternion)))); sum += a; n++; if (a > mx) mx = a; }
-          const hj = E.hips ? E.hS.distanceTo(E.hips.position) : 0;
+          /* (R108, 22 Dec 2026: "cheryl is gliding with her suitcase and nit actually walking") THE HIPS IN METRES: her rig's own unit is the centimetre, and read as metres every frame of her walk was a leap of the hips,
+             the pose held where it was drawn last, for the whole of every walk of hers: her legs still, her body sliding */
+          if (E.hk == null) E.hk = E.hips && E.hips.parent ? E.hips.parent.getWorldScale(EB.v).x : 1;
+          const hj = E.hips ? E.hS.distanceTo(E.hips.position) * E.hk : 0;
           if (n && (sum / n > (3 + 110 * d) * RADS || mx > (14 + 520 * d) * RADS || hj > 0.03 + 1.2 * d)) {
             let m2 = 0; for (let i = 0; i < E.B.length; i++) { E.O[i].copy(E.B[i].quaternion).invert().premultiply(E.D[i]); if (E.O[i].w < 0) E.O[i].set(-E.O[i].x, -E.O[i].y, -E.O[i].z, -E.O[i].w); if (E.main[i]) m2 = Math.max(m2, 2 * Math.acos(Math.min(1, E.O[i].w))); }
             if (E.hips) E.hO.copy(E.hD).sub(E.hips.position); E.u = 0; E.T = Math.max(0.5, Math.min(0.95, 0.4 + m2 / (200 * RADS)));
             if (EB.log) EB.log.push([P.key, 'pose', film ? +t.toFixed(2) : 'play', +(sum / n / RADS).toFixed(1), +(mx / RADS).toFixed(0)]);
           }
+          /* (R107, 22 Dec 2026: "Zavier , and the driver are both vibrating like crazy inside the taxi when they are about to reach the hotel") SOMEONE CARRIED moves as what carries them moves: the taxi past a man's own
+             pace read as a body leaping, held back a frame at a time and let go, a metre to and fro. Their pose is eased, their place and turn are the seat's */
+          if (P.carried) { E.yu = E.pu = 1; } else {
           const dy = angDiff(E.yS, y);
           if (Math.abs(dy) > (4 + 250 * d) * RADS) { E.yO = angDiff(y, E.yD); E.yu = 0; E.yT = Math.max(0.5, Math.abs(E.yO) / (115 * RADS)); if (EB.log) EB.log.push([P.key, 'turn', film ? +t.toFixed(2) : 'play', Math.round(dy / RADS)]); }
           const gp = E.gS.distanceTo(G.position);
           if (gp > 0.05 + 2.6 * d) { EB.v.copy(E.gD).sub(G.position); if (EB.v.length() < 0.8) { E.gO.copy(EB.v); E.pu = 0; E.pT = Math.max(0.6, EB.v.length() / 0.7); } else { E.u = E.yu = E.pu = 1; }
-            if (EB.log) EB.log.push([P.key, 'place', film ? +t.toFixed(2) : 'play', +gp.toFixed(2)]); }
+            if (EB.log) EB.log.push([P.key, 'place', film ? +t.toFixed(2) : 'play', +gp.toFixed(2)]); } }
         }
         /* what the pose is, kept; then what is left of the differences laid on it */
         for (let i = 0; i < E.B.length; i++) E.S[i].copy(E.B[i].quaternion);
@@ -550,7 +556,7 @@
           noHands();
           let lk = looks[0][1]; for (const [t0, n] of looks) if (t >= t0) lk = n;
           f1Look(typeof lk === 'function' ? lk(t) : lk);
-          for (const P of people) blendBack(P);
+          for (const P of people) { blendBack(P); P.carried = false; }
           pullOff(); jerkOff(); for (const n in HEADH) headRead(n);
           if (onFrame) onFrame(t);
           { let cut = false; if (lastT != null) for (const K of keys) if (K.cut && K.t > lastT && K.t <= t) cut = true; lastT = t; easePeople(0, true, t, cut); }
