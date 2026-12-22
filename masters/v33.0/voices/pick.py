@@ -111,6 +111,10 @@ REFUSED = {   # (v33.0: takes refused by their words, each with what was heard, 
 }
 
 CHOSEN = {    # (v33.0: picks made by the voice or the words where the measures alone would pick otherwise, each with why)
+    'ch55m8': ('a', 'one shriek (b is two)'),
+    # (R79 and R80, 22 Dec 2026) the breakfast line said tired, not cheerful: d the flattest of the three new reads (its pitch 190 to 286 Hz,
+    # the old cheerful one's 205 to 364); his good night made "See you tomorrow."; her thanks at the desk, the read that falls at its end
+    'ch55o6': ('d', 'the flattest of the tired reads (190 to 286 Hz)'), 'zv55o9': ('e', 'his calm read, whole'), 'ch55o11': ('c', 'falls at its end, polite, not bright'),
     # (R33, 21 Dec 2026: his last thought at the season's dawn) the clean end first (v18.6): a's last word ends 0.02 s before
     # its file does, 23 dB under its loudest; c ends in silence, 47 dB under it, 0.08 s after the word
     'zv55e2': ('c', 'a clean end: its last word into silence (a ends 0.02 s before its file, 9 dB under its loudest)'),
@@ -123,7 +127,6 @@ CHOSEN = {    # (v33.0: picks made by the voice or the words where the measures 
     'zv55o3': ('b', 'by the voice: b reads 0.60, a 0.42; the same length, both clean (b a breath after its last word)'),
     'zv55d2': ('b', 'by the voice: b reads 0.55, a 0.45 (a 1.4 s of silence before its two words); both clean'),
     'ch55a1': ('b', 'by the voice: b reads 0.52 to her long lines, a 0.39; the same length, both clean'),
-    'ch55o6': ('b', 'equal by every measure; by the voice b reads 0.46, a 0.38'),
     # THE CLERK'S THAI LINE: no transcriber here reads Thai; both takes end clean (-64 and -85 dB), no hole; a the tighter
     # read, as the house rule picks, and the closer to his own voice (0.78, b 0.64)
     'ck55a3': ('a', 'the Thai line, read by its measures and his voice: a clean, the tighter read, 0.78 to his own lines'),

@@ -9,7 +9,7 @@
     const FM = { blink: 0, jaw: 1, wide: 2, round: 3, press: 4, smile: 5, browUp: 6, worry: 7, lookX: 8, lookY: 9, lidUp: 10 };
     /* s a smile, w worry, b the brows up, l the lids up (fear), e the eyes narrowed */
     const FEEL55 = {
-      ch55o7: { w: 0.12, e: 0.08 }, ch55o8: { b: 0.10, w: 0.12 }, ch55o9: { b: 0.25, w: 0.12 }, ch55o6: { s: 0.20, b: 0.22 }, ch55o10: { s: 0.26 },
+      ch55o7: { w: 0.12, e: 0.08 }, ch55o8: { b: 0.10, w: 0.12 }, ch55o9: { b: 0.25, w: 0.12 }, ch55o6: { w: 0.08, e: 0.12, b: 0.10 }, ch55o10: { s: 0.12, e: 0.10 }, ch55o11: { s: 0.16, b: 0.08 },
       ch55k0: { l: 0.7, b: 0.55, w: 0.35 }, ch55k1: { s: 0.45, b: 0.45 }, ch55k2: { w: 0.6, l: 0.45, b: 0.2 }, ch55k3: { w: 0.7, l: 0.35 }, ch55k4: { w: 0.3, s: 0.15 }, ch55k6: { w: 0.7, b: 0.25, l: 0.2 },
       ch55h1: { s: 0.22, w: 0.25 }, ch55h4: { s: 0.35, w: 0.2 }, ch55h2: { w: 0.5, l: 0.3 }, ch55h3: { s: 0.45, b: 0.35 },
       ch55m7: { w: 0.5, b: 0.3, l: 0.2 }, ch55m1: { w: 0.7, l: 0.6 }, ch55m5: { w: 0.8, l: 0.9, b: 0.35 }, ch55m2: { w: 0.55 }, ch55m6: { w: 0.6 }, ch55m3: { w: 1.0, e: 0.45 }, ch55m4: { w: 0.8, l: 0.5, b: 0.2 },

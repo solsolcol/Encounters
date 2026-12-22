@@ -29,7 +29,7 @@
        open and he walks out behind her; @wipe, his eyes down on the carpet a moment, the walk going on five bays further down; @doors,
        their goodnights (as before), his walk back, his door (@mine) and into his room, the title over it (cardOver) */
     const T = tl(1.2 + TITLES55, [['zv55o1', 0.5], ['ch55o7', 0.35], ['zv55o7', 0.7], ['ch55o8', 0.3], ['zv55o8', 0.9], ['@porch'], [3.6], ['dr55o1', 0.9],
-                       ['@out'], [OUTWALK55], ['@desk'], [0.4], ['ck55o1', 0.6], ['ck55o2', 0.5], ['@lift'], [2.0], ['@ride'], [3.2],
+                       ['@out'], [OUTWALK55], ['@desk'], [0.4], ['ck55o1', 0.6], ['ck55o2', 0.35], ['ch55o11', 0.45], ['@lift'], [2.0], ['@ride'], [3.2],
                        ['@hall'], [1.1], ['ch55o9', 1.8], ['@wipe'], [4.0], ['@doors'], [0.6], ['ch55o6', 0.3],
                        ['zv55o4', 0.5], ['ch55o10', 0.3], ['zv55o9', 1.6], ['zv55o5', 0.5], ['@mine'], [3.4], ['@stop']]);
     T.end = T.stop + 0.6;
@@ -73,7 +73,10 @@
       sfx(T.mine - 0.5, 'u55card', 0.6);
       sfx(T.mine + 0.05, 'u55door', 0.65);
       api.sfxFade(T.end - 3.0, T.end - 0.1, 'u55marrive'); }
+    /* (R92) down to black with the last of the music as he comes into his room, and held there for the title, as every chapter's */
+    fade(T.end - 1.5, T.end - 0.15, 0, 1);
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
+    c.keepFade = true; c.endFade = 1;
   }
 
   /* F1 · THE KNOCK (the plan's 8, 9.3), in two films with the night's second CHOOSE between them, made in play as she
@@ -82,7 +85,8 @@
   /* (R54 and R57: the film is one take from where the knock found him; `lead` the time his walk to the door and its opening
      take before her first line, c_yfilm.js knockLead) */
   function knockClock(L, lead = 0.6) {
-    const list = (L.has('H') ? [['ch55k0', 0.4]] : []).concat([['@her'], [0.2], ['ch55k1', 0.5], ['zv55k1', 0.3], ['zv55k5', 0.4], ['ch55k2', 0.5], ['@hold'], [0.9], ['@stop']]);
+    /* (R83's rereading, 22 Dec 2026: she said "It was right behind my bed!" and then asked if he had knocked on her door; now it answers his "No.") */
+    const list = [['@her'], [0.2], ['ch55k1', 0.5], ['zv55k1', 0.3]].concat(L.has('H') ? [['ch55k0', 0.4]] : [], [['zv55k5', 0.4], ['ch55k2', 0.5], ['@hold'], [0.9], ['@stop']]);
     const T = tl(lead, list); T.end = T.stop + 0.2; return T;
   }
   /* THE SECOND: his answer (the truth, or the pipes: the ledger's P) and hers to it, a blow through her open door, and he
@@ -231,27 +235,6 @@
     };
   }
 
-  /* (R33, 21 Dec 2026: the AAA pass's F2) HER FIRST MESSAGE, from play once his bag is on the rack (c_play.js putBag; its picture
-     c_yfilm.js picText): his phone buzzes; his eyes to the window; her message on his phone's screen as the train crosses the
-     city below, in her voice; his reply typed and said; his eyes back. The words are on the phone's screen, so no caption */
-  const TX55 = (() => {
-    const T = tl(0.3, [['@turn'], [0.6], ['@phone'], [0.5], ['@train'], [0.6], ['@msg'], [0.05], ['ch55t1', 0.8], ['@reply'], [0.05], ['zv55t1', 0.6], ['@back'], [1.7], ['@stop']]);
-    T.end = T.stop; return T;
-  })();
-  function filmText(c, s, api) {
-    const { tr, step, rawK, stage } = api, T = TX55, F = stage.films.films.text(T), W = DATA.words;
-    step(0, () => F.begin(api, s));
-    tr(0, T.end, (k, t) => F.frame(t), rawK);
-    { const sfx = api.sfx;
-//@@CUE text
-    }
-    api.phone(T.phone, T.back + 0.5, { name: W.phoneCheryl, sub: W.phoneCherylSub, ava: { text: String(W.phoneCheryl || 'C').charAt(0), color: '#7a4a6a' },
-      typingWord: W.phoneTyping, msgs: [{ at: T.msg - T.phone, who: 'them', text: LINES.ch55t1[2], typing: 1.0 },
-                                        { at: T.reply - T.phone, who: 'me', text: LINES.zv55t1[2], typing: 1.1 }] });
-    { const sfx = api.sfx; sfx(0.05, 'u55phone', 0.6); }
-    step(T.end, () => F.end());
-  }
-
   /* (R33, the AAA pass's F4) THE SEASON'S CLOSE: the engine's hundredth seam plays this after the season's last card (its
      picture c_yfilm.js picClose): the street at first light, his last thought (the case file's own lesson, word for word), and
      the season's credits rolling over the picture to the theme's end: the season's five episodes by the game's own names for
@@ -296,7 +279,7 @@
     build,
     intro,
     closing,
-    films: { text: filmText, knock: filmKnock, knockB: filmKnockB, mirror: filmMirror, mirrorB: filmMirrorB, glimpse1: filmGlimpse(1), glimpse2: filmGlimpse(2), glimpse3: filmGlimpse(3) },
+    films: { knock: filmKnock, knockB: filmKnockB, mirror: filmMirror, mirrorB: filmMirrorB, glimpse1: filmGlimpse(1), glimpse2: filmGlimpse(2), glimpse3: filmGlimpse(3) },
     scenes: [scEndA, scEndB, scEndC, scEndD]
   });
 })();

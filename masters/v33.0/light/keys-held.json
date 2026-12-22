@@ -1,0 +1,47 @@
+{
+ "about": "the hotel's real light (R69, R72), held back from the build until it is turned on (b_world.js RLP.on): put these rows back in ../props/keys.json and run keys.py --write",
+ "rows": [
+  {
+   "group": "the hotel's real light, traced (22 Dec 2026, R69)",
+   "key": "w55ltr914",
+   "file": "w55ltr914.glb",
+   "note": "his room: every lamp's light at every point of a 20 cm grid, each lamp apart (masters/v33.0/light)"
+  },
+  {
+   "group": "the hotel's real light, traced (22 Dec 2026, R69)",
+   "key": "w55ltr916",
+   "file": "w55ltr916.glb",
+   "note": "her room: every lamp's light at every point of a 20 cm grid, each lamp apart (masters/v33.0/light)"
+  },
+  {
+   "group": "the hotel's real light, traced (22 Dec 2026, R69)",
+   "key": "w55ltr1203",
+   "file": "w55ltr1203.glb",
+   "note": "room 1203: every lamp's light at every point of a 20 cm grid, each lamp apart (masters/v33.0/light)"
+  },
+  {
+   "group": "the hotel's real light, traced (22 Dec 2026, R69)",
+   "key": "w55ltr1205",
+   "file": "w55ltr1205.glb",
+   "note": "room 1205: every lamp's light at every point of a 20 cm grid, each lamp apart (masters/v33.0/light)"
+  },
+  {
+   "group": "the hotel's real light, traced (22 Dec 2026, R69)",
+   "key": "w55ltc9",
+   "file": "w55ltc9.glb",
+   "note": "the ninth floor's corridor: every lamp's light at every point of a 20 cm grid, each lamp apart (masters/v33.0/light)"
+  },
+  {
+   "group": "the hotel's real light, traced (22 Dec 2026, R69)",
+   "key": "w55ltc12",
+   "file": "w55ltc12.glb",
+   "note": "the twelfth floor's corridor: every lamp's light at every point of a 20 cm grid, each lamp apart (masters/v33.0/light)"
+  },
+  {
+   "group": "the hotel's real light, traced (22 Dec 2026, R69)",
+   "key": "w55ltlobby",
+   "file": "w55ltlobby.glb",
+   "note": "the lobby: every lamp's light at every point of a 20 cm grid, each lamp apart (masters/v33.0/light)"
+  }
+ ]
+}

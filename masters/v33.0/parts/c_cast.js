@@ -39,7 +39,8 @@
          3's lobby), upright, played only in its calm window (SEAT55.seatWin: from 1.5 s to 8.5 s its right hand goes to its
          chin); `doze` the library's Sit_and_Doze_Off from Darren's file (episode 5 chapter 2; Ryan's sit in chapter 4), the
          head bowed and nodding, played whole (it loops on itself: its last pose is its first)) */
-      cheryl: { rest: 'Idle_3', walk: 'Walking', talk: 'Listening_Gesture', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', doze: 'Sit_and_Doze_Off', full: 'p55cherylh' },
+      /* (R93, 22 Dec 2026: "cheryl's walking animations is very robotic and fast") her walk is Meshy's Casual_Walk, bought on her own rig on 18 Dec and never cast: three strides of 1.4 s, no two alike, where Walking was one 1.07 s step pair over and over, run at up to 1.4 m/s */
+      cheryl: { rest: 'Idle_3', walk: 'Casual_Walk', talk: 'Listening_Gesture', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', doze: 'Sit_and_Doze_Off', full: 'p55cherylh' },
       /* THE NIGHT CLERK (CP3.4): a body the game has, in the hotel's uniform (people/clerk.sh); his file's own takes (Idle_3,
          seiza, prostrate, offer, sway: Meshy's, on his rig), standing behind the desk in his rest and speaking in it (no
          talking gesture: P.stillTalk); his near body at every distance (`skins` empty: the desk's shot is 1.75 m) */
@@ -48,7 +49,8 @@
          seated by the cabin's own place (c_yfilm.js seatF); seen only from behind */
       /* (R69, 22 Dec 2026: he was a standing man drawn down to the seat's height, his shirt through his own seat) sat: the library's seated take on his rig, its stretch
          with both hands low in front of him, as on a wheel's lower half */
-      driver: { rest: 'Sitting_Answering_Questions', walk: 'Sitting_Answering_Questions', talk: 'Sitting_Answering_Questions' },
+      /* (R94, 22 Dec 2026: "Taxi driver's shoulders are too tensed up": that take lifts both elbows and leans him out of his seat) now the library's upright sit, its calm stretch: his shoulders down, his arms at rest */
+      driver: { rest: 'Chair_Sit_Idle_M', walk: 'Chair_Sit_Idle_M', talk: 'Chair_Sit_Idle_M' },
       /* ZAVIER HIMSELF (R73, 22 Dec 2026: "Ok show zavier, using the same model as the one in the nine prai fight"): episode 4 chapter
          5's own body (p5zavier's near skin, its full one with a face that moves, tools/face), his takes that fight's Idle_3 and
          Walking and the library's laid on his rig (tools/retarget.mjs same --align --hips). Seen in the films only; play is his eyes */
@@ -92,8 +94,32 @@
       standAt(cast.clerk, st.clerk || null);
       if (place && st.at) { yaw.position.set(st.at.x, EYE, st.at.z); yaw.rotation.y = st.at.ry; pitch.rotation.x = -0.05; }
     }
+    /* (R101, 22 Dec 2026: "As player clicks on different things in the room, cheryl should move her body angle to look at the direction of the
+       interaction but ease the speed and movements to avoid abrupt changes") SHE TURNS TO WHAT HE PRESSES, in play: her head first (gaze), then her
+       body after it, as a person turns: a third of a second behind, no faster than about 95 degrees a second at its middle, eased in and out, a few small
+       steps under it (her walk's take at a third of its weight while she turns). `faceAt(P, x, z)`; `back` true comes back to him after `hold` seconds */
+    const _fcE = new THREE.Vector3();
+    function faceAt(P, x, z, y = 1.3, o = {}) {
+      if (!P || !P.ready || !P.group.visible) return;
+      const g = P.group, y0 = g.rotation.y, a = Math.atan2(x - g.position.x, z - g.position.z); let d = Math.atan2(Math.sin(a - y0), Math.cos(a - y0));
+      if (o.short) d = Math.sign(d) * Math.max(0, Math.abs(d) - o.short);          // (a glance: she turns only so far that her neck does the rest)
+      P.turnTo = { y0, d, t: -(o.lead != null ? o.lead : 0.3), T: Math.max(0.9, Math.abs(d) / 1.1), back: o.back || 0 };
+      gaze(P, o.lens ? 'lens' : [x, y, z], { reach: 0.7, secs: 0.7 });
+    }
+    function turnTick(P, wdt) {
+      const Q = P && P.turnTo; if (!Q) return;
+      Q.t += wdt; const u = c01(Q.t / Q.T), k = u * u * u * (u * (u * 6 - 15) + 10); P.group.rotation.y = Q.y0 + Q.d * k;
+      /* (her weight goes from foot to foot as she comes round) */
+      const w = TAKES.cheryl.walk, A = P.acts && P.acts[w]; if (A && Math.abs(Q.d) > 0.35 && P.cur !== w) { const s = Math.sin(Math.PI * u); P.w[w] = 0.34 * s; A.setEffectiveWeight(P.w[w]); if (P.acts[P.cur]) P.acts[P.cur].setEffectiveWeight(1 - P.w[w]); }
+      if (u >= 1) { P.turnTo = null; if (A && P.cur !== w) { P.w[w] = 0; A.setEffectiveWeight(0); }
+        if (Q.back > 0) { const n = play.run; after(Q.back, () => { if (play.run === n && !P.turnTo && P.group.visible && getState() === 'play') { camera.getWorldPosition(_fcE); faceAt(P, _fcE.x, _fcE.z, 1.5, { lens: true, short: 0.25, lead: 0.1 }); } }); } }
+    }
     function worldFrame(wdt, st) {
+      placesRight();                                            // (R82: b_world.js)
+      if (st !== 'cine') for (const P of people) blendBack(P);  // (R87, R91: c_yfilm.js easePeople; a film does its own)
       peopleTick(wdt, st !== 'cine');
+      if (st === 'play') turnTick(cast.cheryl, wdt); else if (st === 'cine' && cast.cheryl) cast.cheryl.turnTo = null;
+      if (st !== 'cine') easePeople(wdt, false, null);
       if (st !== 'cine') { facePlay(wdt); peopleLevels(); lodTick(); }
     }
     function worldReset() { worldAt = null; worldRest(); worldPhase('room', false); }
@@ -171,7 +197,7 @@
            behind her through as a broken white line once the street was lit behind her. Both faces of every surface drawn:
            the gap shows the inside of her own head, dark) */
         m.side = THREE.DoubleSide;
-        m.userData.flHook = true; m.needsUpdate = true; } });
+        m.userData.flHook = true; m.needsUpdate = true; rlPatch(m); } });      // (R69: and the hotel's real light, b_world.js)
     }
     /* each drawing of the scene (b_world.js worldTick): the light eased to the place's (or the shot's), its rim set opposite
        the lens from the main person in sight, its key from beside the lens and above */

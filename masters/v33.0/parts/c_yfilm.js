@@ -33,6 +33,14 @@
                   u: new THREE.Vector3(), v: new THREE.Vector3(), e2: new THREE.Vector3(), d1: new THREE.Vector3(), d2: new THREE.Vector3(),
                   q: new THREE.Quaternion(), pq: new THREE.Quaternion(), bq: new THREE.Quaternion(), p: new THREE.Vector3() };
     function slBone(P, nm) { const re = new RegExp('^(mixamorig:?)?' + nm + '$'); for (const n in P.bone) if (re.test(n)) return P.bone[n]; return null; }
+    /* (R77, 22 Dec 2026: "There is now an even longer pause and stutter when the intro reach 'i traveled with a friend'") THE LIFTS
+       READ HERE, ONCE, AND SHIPPED: seatLiftOf reads every point of a body's skin at nine moments, up to four times over; done in
+       the game, at the first frame a person sits, it held the picture for seconds (the cut into the car: 10.9 s of a slow
+       machine where its neighbours took 1; since build 151 two bodies, before it one). A take's lifts never change, so they are
+       numbers: a take each person has, for the near skin (1) and the full one (0): the left hand's lift and elbow's, the right's */
+    const SLIFTN = {
+      p55cheryl: { Chair_Sit_Idle_M: { 0: [0.1202, 0.0103, 0.1402, 0], 1: [0.1163, 0, 0.135, 0] }, Sit_and_Doze_Off: { 0: [0.1271, 0, 0.1327, 0], 1: [0.1241, 0, 0.1291, 0] } },
+      p55zav: { Chair_Sit_Idle_M: { 0: [0.0851, 0.16, 0.0575, 0.16], 1: [0.083, 0.16, 0.0548, 0.16] } } };
     /* the lift each arm needs, read once a person on the posed skin (null where the person has no arms or no skin) */
     function seatLiftOf(P, rest) {
       if (!SLIFT.at[rest]) return null;
@@ -40,10 +48,11 @@
       const full = !!(P.lv && P.lv[0] && P.lv[0].length), had = P.sliftBy[rest];
       if (had !== undefined && (had === null || had.full === full)) return had;
       P.sliftBy[rest] = null;
-      const R0 = {};
+      const R0 = {}, NN = SLIFTN[P.key] && SLIFTN[P.key][rest];
       for (const sd of ['Left', 'Right']) { const up = slBone(P, sd + 'Arm'), fo = slBone(P, sd + 'ForeArm'), hd = slBone(P, sd + 'Hand');
         if (!up || !fo || !hd || fo.parent !== up) return null;
         R0[sd] = { up, fo, hd, ul: slBone(P, sd + 'UpLeg'), kn: slBone(P, sd + 'Leg') }; }
+      if (NN) { const SN = { byLv: {}, full }; for (const lv in NN) { const q = NN[lv], R = SN.byLv[lv] = {}; let i = 0; for (const sd of ['Left', 'Right']) { R[sd] = { up: R0[sd].up, fo: R0[sd].fo, hd: R0[sd].hd, ul: R0[sd].ul, kn: R0[sd].kn, qUp: new THREE.Quaternion(), qFo: new THREE.Quaternion(), L: q[i++], Le: q[i++], on: false }; } } P.sliftBy[rest] = SN; return SN; }
       /* (R21: read on every skin she has, her near body and her full one: drawn close, the full body's trousers stand wider than
          the near one's, and a lift read on the near alone left her forearms in them, build 123's first pictures) */
       const meshes = [].concat((P.lv && P.lv[1]) || [], (P.lv && P.lv[0]) || []).filter(q => q && q.isSkinnedMesh && q.skeleton);
@@ -53,7 +62,7 @@
       const SL = { byLv: {}, full };
       for (const m of meshes) {
       const lvl = (P.lv && P.lv[0] && P.lv[0].includes(m)) ? 0 : 1;
-      const R = SL.byLv[lvl] = {};
+      const R = {};
       for (const sd in R0) R[sd] = { up: R0[sd].up, fo: R0[sd].fo, hd: R0[sd].hd, ul: R0[sd].ul, kn: R0[sd].kn, qUp: new THREE.Quaternion(), qFo: new THREE.Quaternion(), L: 0, Le: 0, on: false };
       P.sliftLevel = lvl;
       const g = m.geometry, pos = g.attributes.position, si = g.attributes.skinIndex, sw = g.attributes.skinWeight, bones = m.skeleton.bones, n = pos.count;
@@ -69,7 +78,8 @@
         else if (/RightHand$/.test(nm)) { if (i % 2 === 0) HANDV.Right.push(i); }
         else if (/LeftArm$/.test(nm)) { if (i % 2 === 0) UPV.Left.push(i); }
         else if (/RightArm$/.test(nm)) { if (i % 2 === 0) UPV.Right.push(i); } }
-      if (!LEG.length) continue;
+      if (!LEG.length) continue;                          // (22 Dec 2026: a full body's face and mouth are meshes of their own, with no legs: read last, their nothing stood for the body's lift)
+      SL.byLv[lvl] = R;
       /* the legs' own triangles, for their posed normals */
       const ix = g.index ? g.index.array : null, tri = ix ? ix.length / 3 : n / 3, LT = [];
       for (let t = 0; t < tri; t++) { const a = ix ? ix[t * 3] : t * 3, b = ix ? ix[t * 3 + 1] : t * 3 + 1, c = ix ? ix[t * 3 + 2] : t * 3 + 2; if (isLeg[a] && isLeg[b] && isLeg[c]) LT.push(a, b, c); }
@@ -268,7 +278,7 @@
     function cabSeat(P, nm, t, look, reach, take, up) {
       if (!P) return; const K = WORLD.CAB, q = K.seats[nm]; seatLiftOff(P); const w = WORLD.cabWorld(q), ry = Math.PI / 2 - K.th;
       P.hidden = false; put(P, w.x, w.z, ry, w.y); if (P.ready) P.group.visible = true; if (P.acts && P.acts[take]) pose(P, take, t, true);
-      P.group.updateWorldMatrix(true, true); seatLiftAt(P, take, t); if (look) lookNow(P, look, 1, reach, 0); headUp(P, up || 0, up ? [0.012 * Math.sin(t * 0.83 + q[0] * 9), 0.010 * Math.sin(t * 1.61 + q[0] * 5) + 0.006 * Math.sin(t * 8.6), 0.012 * Math.sin(t * 1.13 + q[0] * 7)] : null);
+      P.group.updateWorldMatrix(true, true); seatLiftAt(P, take, t); if (look) lookNow(P, look, 1, reach, 0); headUp(P, up || 0, up ? [0.012 * Math.sin(t * 0.83 + q[0] * 9), 0.008 * Math.sin(t * 0.97 + q[0] * 5), 0.012 * Math.sin(t * 1.13 + q[0] * 7)] : null);      // (R79: "cheryl head was vibrating in the car": a nod at 1.4 a second stood here for the road's shake)
     }
     /* (R12) THE SEATS' OWN NUMBERS, measured: `cabF` how far along the way she faces her seated take (Sit_Cab) sits in the
        cab's back seat (tools/probes/e5c5cab.mjs: 0 crossings with the seat at 0.3 m, 300 to 7,400 nearer); `dozeDy` up and
@@ -347,8 +357,11 @@
        faces, `ry` (a glance at someone beside one is mostly the eyes'); up and down by less than half; each turn a second and a half and more, by how far it goes; the
        way between two places through the front, never the long way round. With no `lim`, the place itself: the eyes', a moment ahead of the head */
     const CABDARK = { rim: [0.05, 0.06, 0.08], key: [0.05, 0.045, 0.04], side: 1 }, _hsP = new THREE.Vector3();
-    function headTo(P, seq, places, t, s, lim, ry = 0) {
-      if (!P || !P.ready || !P.head) return null; P.head.getWorldPosition(_hsP); const H = [_hsP.x, _hsP.y + 0.08, _hsP.z];
+    /* (R79 and R100, 22 Dec 2026: "cheryl head was vibrating in the car"; "Why is his neck so bent") `at0` where the head IS this moment (the cabin's own
+       place for it), never read from the body as the last frame left it: the cab goes 6.5 m a second, so a head read a frame late stood 10 to 20 cm behind,
+       by a different amount each frame, and the look shook by as much; and a film sought to a moment had the head of another street */
+    function headTo(P, seq, places, t, s, lim, ry = 0, at0 = null) {
+      if (!P || !P.ready || !P.head) return null; let H; if (at0) { const w = at0(); H = [w.x, w.y, w.z]; } else { P.head.getWorldPosition(_hsP); H = [_hsP.x, _hsP.y + 0.08, _hsP.z]; }
       const ang = (n) => { const q = places[n](), d = [q[0] - H[0], q[1] - H[1], q[2] - H[2]], l = Math.hypot(d[0], d[1], d[2]) || 1; let y = Math.atan2(d[0], d[2]) - ry; y = Math.atan2(Math.sin(y), Math.cos(y)); let p = Math.asin(d[1] / l); if (lim) { y = lim * Math.tanh(y / lim); p = Math.max(-0.32, Math.min(0.10, p * 0.45)); } return [y, p]; };
       let i = 0; while (i < seq.length - 1 && t >= seq[i + 1][0]) i++; let a = ang(seq[i][1]);
       if (i > 0) { const b = ang(seq[i - 1][1]), w = lim ? Math.max(s, Math.abs(a[0] - b[0]) / 0.42) : s, k = smo(c01((t - seq[i][0]) / w)); a = [b[0] + (a[0] - b[0]) * k, b[1] + (a[1] - b[1]) * k]; }
@@ -449,7 +462,83 @@
         }
       }
     }
+    /* (R78, 22 Dec 2026: "The way the camera moves and siwtches direction is not eased in, it still moves in very abrupt manner")
+       EVERY MOVE EASED, BY ONE RULE FOR EVERY FILM. The track above goes from key to key: at a key its speed is one thing before and
+       another after (a walk's corner, a look that leaves one thing for the next, a move that starts or stops at full speed), and
+       that is what is felt as a jerk. The lens is now drawn at the mean of where the track has it from EASEW before this moment
+       to EASEW after it (a bell, nine readings), so it leaves before the turn and arrives after it, as a hand on a camera does:
+       no start, stop or change of direction is ever sudden. Never across a cut (the bell narrows to nothing toward it), and
+       exactly the track's own at a film's first and last instants, where play has the same picture. A key marked `snap` (a
+       flinch) keeps a third of the bell. A pure function of the clock, as every picture here is */
+    const EASEW = 0.6, EASEN = 4, _ez = { p: new THREE.Vector3(), d: new THREE.Vector3(), k: [] };
+    for (let i = -EASEN; i <= EASEN; i++) _ez.k.push(0.5 + 0.5 * Math.cos(Math.PI * i / (EASEN + 0.8)));
+    function f1Eased(t, keys) {
+      let a = 0, b = keys[keys.length - 1].t, sn = 1; for (let j = 0; j < keys.length; j++) { const K = keys[j]; if (K.t <= t) { if (K.cut) a = K.t; sn = K.snap || (keys[j + 1] && keys[j + 1].snap) ? 0.33 : 1; } else if (K.cut) { b = K.t; break; } }
+      const h = Math.min(EASEW * sn, t - a, b - t), t0 = FT55; if (!(h > 0.03)) { f1Track(t, keys); return; }
+      let W = 0, px = 0, py = 0, pz = 0, dx = 0, dy = 0, dz = 0, ro = 0, fo = 0, shot = '';
+      for (let i = -EASEN; i <= EASEN; i++) { const w = _ez.k[i + EASEN], q = t + h * i / EASEN; FT55 = q; f1Track(q, keys); if (i === 0) shot = F1.shot; const ry = yaw.rotation.y, rx = pitch.rotation.x, c = Math.cos(rx);
+        W += w; px += w * yaw.position.x; py += w * yaw.position.y; pz += w * yaw.position.z; dx -= w * Math.sin(ry) * c; dy += w * Math.sin(rx); dz -= w * Math.cos(ry) * c; ro += w * camera.rotation.z; fo += w * camera.fov; }
+      FT55 = t0; F1.shot = shot; yaw.position.set(px / W, py / W, pz / W); yaw.rotation.y = Math.atan2(-dx, -dz); pitch.rotation.x = Math.atan2(dy, Math.hypot(dx, dz)); camera.rotation.z = ro / W; f1Lens(fo / W); yaw.updateMatrixWorld(true);
+    }
+    /* (R87 and R91, 22 Dec 2026: "There are some parts when cheryl's body instantly siwtch direction or position abruptly
+       instead of easing in"; "her body animations needs to be eased into each other rather than abruptly moving or switching
+       poses") NOBODY SNAPS, BY ONE RULE FOR EVERY PERSON: in films, in play, and across the joins between them. Once a frame's
+       pose is laid, each body is read against the frame before: where its pose, its turn or its place has jumped further than a
+       body moves in that time (another take, a film begun or ended, a corner in a path), what was drawn last is kept as a
+       difference from the new pose, bone by bone, and let go over about half a second (a turn of the body at no more than 150
+       degrees a second or so): the body goes on from exactly where it was into what it does next. Laid last and taken off first (blendBack, before anything
+       writes a pose), so no other layer ever reads it. Never across a cut, a seek, or on a body just come into the picture */
+    const EB = { q: new THREE.Quaternion(), q2: new THREE.Quaternion(), v: new THREE.Vector3(), off: false, log: null };
+    const EB_MAIN = /(hips|spine|neck|head|shoulder|arm|hand|leg|foot)/i, RADS = Math.PI / 180;
+    function blendOf(P) {
+      if (P.eb) return P.eb;
+      const B = Object.values(P.bone || {}).filter(b => b && b.isBone), Q = () => B.map(() => new THREE.Quaternion());
+      return P.eb = { B, main: B.map(b => EB_MAIN.test(b.name)), hips: B.find(b => /hips$/i.test(b.name)) || null, S: Q(), D: Q(), O: Q(), hS: new THREE.Vector3(), hD: new THREE.Vector3(), hO: new THREE.Vector3(),
+        gS: new THREE.Vector3(), gD: new THREE.Vector3(), gO: new THREE.Vector3(), yS: 0, yD: 0, yO: 0, u: 1, T: 0.5, yu: 1, yT: 0.6, pu: 1, pT: 0.6, seen: false, on: false, t: null, film: null };
+    }
+    function blendBack(P) {
+      const E = P && P.eb; if (!E || !E.on) return; lookBack(P);
+      for (let i = 0; i < E.B.length; i++) E.B[i].quaternion.copy(E.S[i]);
+      if (E.hips) E.hips.position.copy(E.hS); P.group.position.copy(E.gS); P.group.rotation.y = E.yS; E.on = false;
+    }
+    function easePeople(dt, film, t, cut = false) {
+      for (const P of people) {
+        if (!P.ready || !P.group) continue; const E = blendOf(P); if (!E.B.length) continue;
+        if (!P.group.visible || EB.off) { E.seen = false; continue; }
+        const G = P.group, step = film ? (E.film && E.t != null ? t - E.t : 1 / 60) : dt, seek = film && E.film && (step < -1e-3 || step > 0.35), d = Math.max(0, Math.min(0.35, step));
+        E.t = film ? t : null; E.film = film;
+        const y = G.rotation.y;
+        if (!E.seen || seek || cut) { E.seen = true; E.u = E.yu = E.pu = 1; }
+        else {
+          let sum = 0, mx = 0, n = 0;
+          for (let i = 0; i < E.B.length; i++) if (E.main[i]) { const a = 2 * Math.acos(Math.min(1, Math.abs(E.S[i].dot(E.B[i].quaternion)))); sum += a; n++; if (a > mx) mx = a; }
+          const hj = E.hips ? E.hS.distanceTo(E.hips.position) : 0;
+          if (n && (sum / n > (3 + 110 * d) * RADS || mx > (14 + 520 * d) * RADS || hj > 0.03 + 1.2 * d)) {
+            let m2 = 0; for (let i = 0; i < E.B.length; i++) { E.O[i].copy(E.B[i].quaternion).invert().premultiply(E.D[i]); if (E.O[i].w < 0) E.O[i].set(-E.O[i].x, -E.O[i].y, -E.O[i].z, -E.O[i].w); if (E.main[i]) m2 = Math.max(m2, 2 * Math.acos(Math.min(1, E.O[i].w))); }
+            if (E.hips) E.hO.copy(E.hD).sub(E.hips.position); E.u = 0; E.T = Math.max(0.5, Math.min(0.95, 0.4 + m2 / (200 * RADS)));
+            if (EB.log) EB.log.push([P.key, 'pose', film ? +t.toFixed(2) : 'play', +(sum / n / RADS).toFixed(1), +(mx / RADS).toFixed(0)]);
+          }
+          const dy = angDiff(E.yS, y);
+          if (Math.abs(dy) > (4 + 250 * d) * RADS) { E.yO = angDiff(y, E.yD); E.yu = 0; E.yT = Math.max(0.5, Math.abs(E.yO) / (115 * RADS)); if (EB.log) EB.log.push([P.key, 'turn', film ? +t.toFixed(2) : 'play', Math.round(dy / RADS)]); }
+          const gp = E.gS.distanceTo(G.position);
+          if (gp > 0.05 + 2.6 * d) { EB.v.copy(E.gD).sub(G.position); if (EB.v.length() < 0.8) { E.gO.copy(EB.v); E.pu = 0; E.pT = Math.max(0.6, EB.v.length() / 0.7); } else { E.u = E.yu = E.pu = 1; }
+            if (EB.log) EB.log.push([P.key, 'place', film ? +t.toFixed(2) : 'play', +gp.toFixed(2)]); }
+        }
+        /* what the pose is, kept; then what is left of the differences laid on it */
+        for (let i = 0; i < E.B.length; i++) E.S[i].copy(E.B[i].quaternion);
+        if (E.hips) E.hS.copy(E.hips.position); E.gS.copy(G.position); E.yS = y;
+        E.u = Math.min(1, E.u + d / E.T); E.yu = Math.min(1, E.yu + d / E.yT); E.pu = Math.min(1, E.pu + d / E.pT);
+        const k = 1 - smo(E.u), ky = 1 - smo(E.yu), kp = 1 - smo(E.pu);
+        if (k > 1e-4) { for (let i = 0; i < E.B.length; i++) { EB.q.identity().slerp(E.O[i], k); E.B[i].quaternion.premultiply(EB.q); } if (E.hips) E.hips.position.addScaledVector(E.hO, k); E.on = true; }
+        if (ky > 1e-4) { G.rotation.y = y + E.yO * ky; E.on = true; }
+        if (kp > 1e-4) { G.position.addScaledVector(E.gO, kp); E.on = true; }
+        for (let i = 0; i < E.B.length; i++) E.D[i].copy(E.B[i].quaternion);
+        if (E.hips) E.hD.copy(E.hips.position); E.gD.copy(G.position); E.yD = G.rotation.y;
+        if (E.on) G.updateMatrixWorld(true);
+      }
+    }
     function stubFilm(name, keys, looks, onFrame, post, onEnd) {
+      let lastT = null;
       (F1.keysOf = F1.keysOf || {})[name] = keys;     // (a film's shots, for the lab: tools/probes/lab.mjs)
       return {
         begin(api, s) { F1.s = s; F1.film = name; F1.lit = ''; F1.api = api; noHands(); },
@@ -460,8 +549,10 @@
           noHands();
           let lk = looks[0][1]; for (const [t0, n] of looks) if (t >= t0) lk = n;
           f1Look(typeof lk === 'function' ? lk(t) : lk);
+          for (const P of people) blendBack(P);
           if (onFrame) onFrame(t);
-          f1Track(t, keys);
+          { let cut = false; if (lastT != null) for (const K of keys) if (K.cut && K.t > lastT && K.t <= t) cut = true; lastT = t; easePeople(0, true, t, cut); }
+          f1Eased(t, keys);
           /* (the shot's own segment, for a measure: the last key at or before t that is a cut. Two moments in different
              segments are either side of a cut, however near their eyes stand: filmpace read the knock's cut of 0.87 m as a
              glide and its lens change as a jump) */
@@ -595,6 +686,14 @@
         s -= d; }
       const e = pts[pts.length - 1]; return [e[0], e[1], 0];
     }
+    /* (R87 and R93, 22 Dec 2026) the same way with its corners rounded, as a person walks them: the place the mean of the way
+       from WAYR metres before to WAYR after, the heading the way that mean goes; nothing at the two ends, which stay the ends */
+    const WAYR = 0.5;
+    function alongSoft(pts, u) {
+      const L = lenPts(pts), s = c01(u) * L, r = Math.min(WAYR, s, L - s); if (!(r > 0.02) || pts.length < 3) return alongPts(pts, u);
+      let x = 0, z = 0, W = 0; for (let i = -3; i <= 3; i++) { const w = 4 - Math.abs(i), a = alongPts(pts, (s + r * i / 3) / L); x += a[0] * w; z += a[1] * w; W += w; }
+      const a = alongPts(pts, (s - r) / L), b = alongPts(pts, (s + r) / L); return [x / W, z / W, Math.atan2(b[0] - a[0], b[1] - a[1])];
+    }
     /* the seconds a walk of these points takes at a pace (metres a second at the cruise), with its easing in and out */
     const walkSecs = (pts, mps = 1.2) => lenPts(pts) / mps + 0.65;
     /* A PERSON WALKED along `pts` from t0 to t1: her walk take's time from the ground covered (P.pace, its own metres a second),
@@ -602,11 +701,13 @@
        to `ryEnd` over 0.6 s */
     function walkP(P, pts, t0, t1, t, ryEnd, ry0, take = TAKES.cheryl.walk, rest = TAKES.cheryl.rest) {
       if (!P) return;
-      const pr = walkProf(t, t0, t1), [x, z, hd] = alongPts(pts, pr.u), L = lenPts(pts);
+      const pr = walkProf(t, t0, t1), [x, z, hd] = alongSoft(pts, pr.u), L = lenPts(pts);
       let ry = hd;
+      /* (a turn takes what a body takes to turn that far, about 130 degrees a second, never a fixed half second: at her door she
+         spun round at 440) */
       if (t <= t0) ry = ry0 != null ? ry0 : hd;
-      else if (t >= t1) ry = ryEnd != null ? hd + angTo(hd, ryEnd) * smo(c01((t - t1) / 0.6)) : hd;
-      else if (ry0 != null && t < t0 + 0.45) ry = ry0 + angTo(ry0, hd) * smo(c01((t - t0) / 0.45));
+      else if (t >= t1) { const a = ryEnd != null ? angTo(hd, ryEnd) : 0; ry = hd + a * smo(c01((t - t1) / Math.max(0.6, Math.abs(a) / 2.3))); }
+      else if (ry0 != null) { const a = angTo(ry0, hd), Ts = Math.max(0.5, Math.abs(a) / 2.3); if (t < t0 + Ts) ry = ry0 + a * smo(c01((t - t0) / Ts)); }
       P.hidden = false; put(P, x, z, ry, 0); if (P.ready) P.group.visible = true;
       const pace = (P.pace && P.pace[take]) || 1.1;
       if (P.acts && P.acts[take] && P.acts[rest] && pr.v > 0.001) pose(P, take, (L * pr.u) / pace, true, rest, 1 - pr.v, t);
@@ -679,11 +780,11 @@
       /* WHERE EACH OF THEM LOOKS in the cab, from when: a turn of the head eased over most of a second, its eyes there first */
       /* (R76, 22 Dec 2026: "They dont really have to look directly at each other, just make it more pensive") each keeps to their own window, tired, thinking; they talk
          without turning to one another: her eyes from her phone to the shops going by, ahead for the hotel; his out at the road, up to the viaduct as he names the train */
-      const CL = { phone: CW([-0.40, 0.90, 0.44]), win: CW([-2.6, 1.02, -1.3]), far: CW([-0.30, 1.10, -6.0]), glass: CW([-2.0, 1.12, -3.2]), hisWin: CW([2.8, 1.05, -1.5]), low: CW([0.44, 0.84, -1.6]), up: CW([2.6, 1.95, -2.6]), road: CW([0.34, 1.12, -6.0]) };
+      const CL = { phone: CW([-0.40, 0.90, 0.44]), win: CW([-2.6, 1.02, -1.3]), far: CW([-0.30, 1.10, -6.0]), glass: CW([-2.0, 1.12, -3.2]), hisWin: CW([2.8, 1.05, -1.5]), low: CW([0.44, 0.84, -1.6]), up: CW([2.6, 1.42, -2.6]), road: CW([0.34, 1.12, -6.0]) };
       const HERL55 = [[-9, 'phone'], [T.ch55o7 - 1.3, 'win'], [T.ch55o8 - 0.9, 'far'], [T.zv55o8 + 1.6, 'win'], [T.porch + 1.4, 'glass']];
       const HISL55 = [[-9, 'hisWin'], [T.zv55o7 - 0.5, 'low'], [T.zv55o7 + 2.0, 'hisWin'], [T.zv55o8 - 0.3, 'up'], [T.porch + 0.4, 'road']];
       /* the taxi off the road and into the porch: a curve from the lane to its rest, at the cab's speed slowing to a stop */
-      const TR = WORLD.TAXI_REST, P0 = [CX1, CAB.z], P1 = [LOB.x - 12, CAB.z], P2 = [LOB.x - 7.5, TR.z], P3 = [TR.x, TR.z], TD = 5.0;
+      const TR = WORLD.TAXI_REST, P0 = [CX1, CAB.z], P1 = [LOB.x - 13, CAB.z], P2 = [LOB.x - 10, TR.z], P3 = [TR.x, TR.z], TD = 5.0;   // (R87: "a pillar clips through the taxi": turned in earlier and flatter, its sides 0.84 m clear of the porch's front column, a turn of 19 m; it had cut 0.33 m from it on paper and its corner crossed it)
       const bz = (u, a, b, c, d) => (1 - u) * (1 - u) * (1 - u) * a + 3 * (1 - u) * (1 - u) * u * b + 3 * (1 - u) * u * u * c + u * u * u * d;
       const bzd = (u, a, b, c, d) => 3 * (1 - u) * (1 - u) * (b - a) + 6 * (1 - u) * u * (c - b) + 3 * u * u * (d - c);
       const TL = 27.5, v0n = CV * TD / TL;
@@ -700,7 +801,7 @@
                     [LOB.x - 2.6, LOB.z - 1.1], [HER_DESK.x + 0.05, HER_DESK.z + 0.95]];
       const o0 = T.out + 0.35, o1 = T.desk - 0.25;
       const HERIN = [[TR.x - 0.35, TR.z - 2.15], [TR.x - 0.45, PL.ST.porch + 0.9], [LOB.x + 0.1, PL.ST.porch - 0.3], [LOB.x - 0.2, PL.ST.porch - 1.0],
-                     [LOB.x - 2.3, LOB.z - 0.9], [HER_DESK.x, HER_DESK.z]], hi0 = T.out - 0.6, hi1 = hi0 + walkSecs(HERIN, 1.38);
+                     [LOB.x - 2.3, LOB.z - 0.9], [HER_DESK.x, HER_DESK.z]], hi0 = T.out - 0.9, hi1 = hi0 + walkSecs(HERIN, 1.12);
       const fO = WO(OUTW, o0, o1), aO = aheadWalk(OUTW, o0, o1, 2.8, 1.45);
       const AT_DOORS = [LOB.x, 1.45, PL.ST.porch], AT_HALLWAY = [LOB.x - 1.6, 1.4, LOB.z - 3.0];
       /* (build 140's pictures: aimed at the cards on the desk's front edge, his face went out of the top of the picture and the bell
@@ -848,9 +949,10 @@
           /* (R14/R15) she sits in her seated take's calm stretch, her head as the take holds it: no look laid on it */
           CAB.brake = smo(c01((t - T.porch - 3.4) / 0.6)) * (1 - smo(c01((t - T.porch - 5.2) / 0.5))) * 0; CAB.phone = smo(c01((t - T_IN + 1.0) / 0.4)) * (1 - smo(c01((t - T.ch55o7 - 0.2) / 0.7)));
           CAB.train = smo(c01((t - T.zv55o8 - 0.35) / 0.5)) * (1 - smo(c01((t - T.zv55o8 - 2.9) / 0.8)));
-          cabSeat(cast.cheryl, 'cheryl', seatT(t), headTo(cast.cheryl, HERL55, CL, t, 1.8, 0.50, Math.PI / 2 - CAB.th), 0.95, TAKES.cheryl.seat, 0.92);
-          cabSeat(cast.zavier, 'zavier', seatT(t + 3.1), headTo(cast.zavier, HISL55, CL, t, 1.8, 0.50, Math.PI / 2 - CAB.th), 0.95, TAKES.zavier.seat, 0.95);
-          for (const [P, q] of [[cast.cheryl, HERL55], [cast.zavier, HISL55]]) if (P) { P.force = 0; P.faceGaze = 0.92; F1.eyesOn = F1.eyesOn || {}; F1.eyesOn[P === cast.cheryl ? 'cheryl' : 'zavier'] = () => headTo(P, q, CL, t + 0.18, 0.34); }
+          const HH = () => WORLD.cabWorld(CAB.her), HZ = () => WORLD.cabWorld(CAB.him);
+          cabSeat(cast.cheryl, 'cheryl', seatT(t), headTo(cast.cheryl, HERL55, CL, t, 1.8, 0.50, Math.PI / 2 - CAB.th, HH), 0.95, TAKES.cheryl.seat, 0.92);
+          cabSeat(cast.zavier, 'zavier', seatT(t + 3.1), headTo(cast.zavier, HISL55, CL, t, 1.8, 0.50, Math.PI / 2 - CAB.th, HZ), 0.95, TAKES.zavier.seat, 0.95);
+          for (const [P, q] of [[cast.cheryl, HERL55], [cast.zavier, HISL55]]) if (P) { P.force = 0; P.faceGaze = 0.92; F1.eyesOn = F1.eyesOn || {}; F1.eyesOn[P === cast.cheryl ? 'cheryl' : 'zavier'] = () => headTo(P, q, CL, t + 0.18, 0.34, null, 0, P === cast.cheryl ? HH : HZ); }
           /* (R15) THE STREET'S LAMPS sliding over her from her window as the cab passes them, about one every 1.6 s at its
              6.5 m/s, a warm sodium light laid on her own paint (the same path, phoneLight's: no light added); (R68) under the
              porch its own warm light, steady, once the cab is in */
@@ -858,7 +960,7 @@
             _phd.set(wn.x - hw.x, wn.y - hw.y, wn.z - hw.z);
             const under = smo(c01((t - T.porch - 2.6) / 1.4)), lamp = Math.pow(0.5 + 0.5 * Math.cos(2 * Math.PI * t / 1.6), 3);
             phoneLight(cast.cheryl, 0 * (under + lamp), _phd, 1e4, [1.0, 0.72, 0.42]); }              // (since R69 the cabin's own lamps light her: cabPeople)
-          { const ah = WORLD.cabWorld([CAB.drv[0], 1.2, -6.0]); cabSeat(cast.driver, 'driver', 3.75 + 0.6 * Math.sin(t * 0.55), [ah.x, ah.y, ah.z], 0.8, TAKES.driver.rest, 0.7); }
+          { const ah = WORLD.cabWorld([CAB.drv[0], 1.2, -6.0]); cabSeat(cast.driver, 'driver', 0.75 + 0.5 * Math.sin(t * 0.55), [ah.x, ah.y, ah.z], 0.8, TAKES.driver.rest, 0.7); }
           filmLightSet(CABDARK); cabPeople({ cheryl: 'her', zavier: 'him', driver: 'drv' });
         } else {
           /* (R68) out on the drive: the taxi standing where it stopped, its driver inside it (its back seat not drawn), the
@@ -882,7 +984,7 @@
         if (t < T.out) { /* (in the cab, above, or not yet seen) */ }
         else if (t < T.desk - 0.3) walkP(cast.cheryl, HERIN, hi0, hi1, t, -Math.PI / 2);
         else if (t < T.lift + 0.3) herAt(HER_DESK.x, HER_DESK.z, -Math.PI / 2 + 0.25 * smo(c01((t - T.ck55o2) / 1.2)), t);
-        else if (t < T.ride) walkP(cast.cheryl, HERL, T.lift + 0.3, T.lift + 0.3 + walkSecs(HERL, 1.2), t, null, Math.atan2(HERL[1][0] - HERL[0][0], HERL[1][1] - HERL[0][1]));
+        else if (t < T.ride) walkP(cast.cheryl, HERL, T.lift + 0.3, T.lift + 0.3 + walkSecs(HERL, 1.05), t, null, Math.atan2(HERL[1][0] - HERL[0][0], HERL[1][1] - HERL[0][1]));
         else if (t < T.hall + 0.25) herAt(HERV[0][0], HERV[0][1], Math.PI, t);
         else if (t < T.doors) { walkP(cast.cheryl, HERV, he0, hs1, t, 0, Math.PI); if (t >= T.wipe && cast.cheryl && cast.cheryl.group) { cast.cheryl.group.position.z -= SKIP; cast.cheryl.group.updateMatrixWorld(true); } }
         else if (t < herIn) herAt(FL9.x + 0.45, dz6 + 0.35, 0, t);
@@ -951,7 +1053,7 @@
          his door as she turns, then follow her at a walker's pace with its bob, ending just inside her door, play's own place */
       const walksK = [], WK2 = (pts, t0, t1) => { const f = eyeWalk(pts, t0, t1); walksK.push(f.walk); return f; };
       const HERK = [[D.cheryl.x, D.cheryl.z], [FL9.x + 0.1, dz6 + 1.7], [FL9.x + 0.5, dz6 + 0.2], [R6.X(0.9), dz6], [HS.cheryl.x, HS.cheryl.z]];
-      const k0 = T.follow, k1 = k0 + walkSecs(HERK, 1.3);
+      const k0 = T.follow, k1 = k0 + walkSecs(HERK, 1.12);
       const EYEK = [[D.at.x - 0.1, dz], [FL9.x + 0.35, dz - 1.0], [FL9.x + 0.3, dz6 + 1.0], [FL9.x + 0.55, dz6 + 0.1], [HS.at.x, HS.at.z]];
       const e0 = T.follow + 0.5, e1 = Math.min(T.end - 0.15, e0 + walkSecs(EYEK, 1.3)), fK = WK2(EYEK, e0, e1), aK = aheadWalk(EYEK, e0, e1, 2.5, 1.35);
       /* (R54 and R57: from play's own picture at the door, wherever his eyes were left while he answered) */
@@ -1206,7 +1308,7 @@
       const walks = [], w0 = 0.5, w1 = way && lenPts(way) > 0.3 ? w0 + walkSecs(way, 1.25) : w0;
       const fW = way && w1 > w0 ? (() => { const f = eyeWalk(way, w0, w1); walks.push(f.walk); return f; })() : null;
       /* her two steps to the glass as she asks (from where play stood her) */
-      const HERW = [[HS.x, HS.z], [HER_GLASS.x, HER_GLASS.z]], hg0 = 0.2, hg1 = hg0 + walkSecs(HERW, 1.1), ryG = toward(HER_GLASS, MC);
+      const HERW = [[HS.x, HS.z], [HER_GLASS.x, HER_GLASS.z]], hg0 = 0.2, hg1 = hg0 + walkSecs(HERW, 0.95), ryG = toward(HER_GLASS, MC);
       const keys = [];
       const k = (t, name, eye, at, fp, fd) => { const last = keys.length ? keys[keys.length - 1].t : -1;
         keys.push(keyAt(Math.max(t, last + 0.15), name, eye, at, { fp, fd, flow: true })); };
@@ -1342,7 +1444,7 @@
       let her0 = 0, her1 = 0, door0 = -1, door1 = -1;
       if (k === 'A' || k === 'D') {
         her0 = k === 'A' ? T.zv55a1 + 0.9 : (P ? T.ch55d2 : T.ch55d8) + 0.3;
-        her1 = her0 + walkSecs(OUT, 1.2);
+        her1 = her0 + walkSecs(OUT, 1.05);
         const toDoor = lenPts(OUT.slice(0, 4)) / lenPts(OUT);
         door0 = her0 + (her1 - her0) * toDoor - 1.0; door1 = her1 + 0.6;
       }
@@ -1640,7 +1742,7 @@
           if (k === 'A' || k === 'D') {
             if (t < her1 + 0.05 || (k === 'A' && P && t < T.door)) {
               if (k === 'A' && P) { const IN = OUT.slice(0, 4);
-                if (t < T.door + 0.4) walkP(cast.cheryl, IN, her0, her0 + walkSecs(IN, 1.2), t, ryAtDoor, ryHB);
+                if (t < T.door + 0.4) walkP(cast.cheryl, IN, her0, her0 + walkSecs(IN, 1.05), t, ryAtDoor, ryHB);
                 else walkP(cast.cheryl, OUT.slice(3), T.door + 0.4, her1, t, null, ryAtDoor); }
               else walkP(cast.cheryl, OUT, her0, her1, t, null, ryHB);
             } else if (Number.isFinite(T.out) && t >= T.out) {
@@ -1653,11 +1755,11 @@
                 /* (her take turns her head well to her right: a neck's 0.75 left her three-quarters away, build 60) */
                 HE.base = lk; }   // (laid after the shot, with her lines: herEyes in the post below)
               else { const C4 = [[FL9.x - 0.1, dz4 - 0.6], [FL9.x - 0.1, dz6 + 1.0]], c0 = T.out + 1.0;
-                walkP(cast.cheryl, C4, c0, c0 + walkSecs(C4, 1.4), t, toward({ x: FL9.x - 0.1, z: dz6 + 1.0 }, { x: CORR[0], z: CORR[2] }), Math.PI); }
+                walkP(cast.cheryl, C4, c0, c0 + walkSecs(C4, 1.15), t, toward({ x: FL9.x - 0.1, z: dz6 + 1.0 }, { x: CORR[0], z: CORR[2] }), Math.PI); }
             } else hideF(cast.cheryl);
           } else if (k === 'B') {
             const HBW = [[HB.x, HB.z], [R6.X(4.75), R6.Z(2.75)], [R6.X(1.4), R6.Z(3.15)], [R6.X(0.55), dz6]], t0 = T.ch55b1 + B_GO;
-            walkP(cast.cheryl, HBW, t0, t0 + walkSecs(HBW, 1.25), t, toward({ x: R6.X(0.55), z: dz6 }, { x: BDOOR[0], z: BDOOR[2] }), ryHB);
+            walkP(cast.cheryl, HBW, t0, t0 + walkSecs(HBW, 1.08), t, toward({ x: R6.X(0.55), z: dz6 }, { x: BDOOR[0], z: BDOOR[2] }), ryHB);
           } else standF(cast.cheryl, HB.x, HB.z, ryHB, t, t >= T.change ? TAKES.cheryl.talk : null);   // (C after: speaking to him, never the take that glances away)
           /* (M6) the exchange drives the mirror from its live state; before it and after it, the film's own clock */
           if (EX.on) { const now = performance.now() / 1000;
@@ -1702,30 +1804,6 @@
       });
     }
 
-    /* ================================================================ (R33, 21 Dec 2026: the AAA pass's F2) HER FIRST MESSAGE,
-       in his room after he puts his bag down (its clock TX55, z_tail.js): his phone buzzes; his eyes go from where he stands to
-       his window and down to the city, where the lit train crosses the viaduct as her message comes through the wall ("My window
-       faces the train. Yours?"); he answers; his eyes come back to where they were, so play takes up exactly where it left. No
-       hand is drawn: his phone is the film's own screen over the picture (api.phone, the forty-eighth seam). The window's
-       city is the ninth floor's band, 62 m out, its train held by the film (WORLD.cityTrain); his look down to the viaduct and
-       a narrower lens put the train in the upper half of a phone's picture, clear of the phone's screen at its foot */
-    function picText(T) {
-      const ry = yaw.rotation.y, p = pitch.rotation.x, fx = -Math.sin(ry) * Math.cos(p), fz = -Math.cos(ry) * Math.cos(p);
-      const home = [yaw.position.x, yaw.position.y, yaw.position.z], homeAt = [home[0] + fx * 4, home[1] + Math.sin(p) * 4, home[2] + fz * 4];
-      const R = ROOMS.r914, WIN = [R.X(RIN.D - 0.4), 1.45, R.Z(R.W / 2)];
-      const dx = WIN[0] - home[0], dz = WIN[2] - home[2], dl = Math.hypot(dx, dz) || 1;
-      const OUT = [home[0] + dx / dl * 62, home[1] - 20, home[2] + dz / dl * 62];
-      const keys = [keyAt(0, 'home', home, homeAt, { fp: 72, fd: 72 }),
-                    keyAt(T.turn, 'home', home, homeAt, { fp: 72, fd: 72 }),
-                    keyAt(T.turn + 1.6, 'win', home, OUT, { fp: 52, fd: 50 }),
-                    keyAt(T.back, 'win', home, OUT, { fp: 50, fd: 48 }),
-                    keyAt(T.back + 1.5, 'home', home, homeAt, { fp: 72, fd: 72 }),
-                    keyAt(T.end, 'home', home, homeAt, { fp: 72, fd: 72 })];
-      const was = lookName;
-      return stubFilm('text', keys, [[0, was]], (t) => { hideF(cast.cheryl); WORLD.cityTrain(0.42 + 0.55 * c01((t - T.train) / Math.max(0.5, T.back + 0.4 - T.train))); },
-                      null, () => { WORLD.cityTrain(null); });
-    }
-
     /* ================================================================ (R33, the AAA pass's F4) THE SEASON'S CLOSE: dawn over
        Bangkok, after the season's last card (the engine's hundredth seam, `closing`; its clock CL55, z_tail.js). The street
        below the hotel at first light (DAWN: deep blue overhead, peach and gold where the road meets the haze), the night's
@@ -1750,7 +1828,7 @@
 
     /* ================================================================ WHAT THE OTHER PIECES TAKE FROM HERE */
     const FILMSAPI = {
-      films: { open: picOpen, knock: picKnock, knockB: picKnockB, mirror: picMirror, mirrorB: picMirrorB, glimpse: picGlimpse, text: picText, close: picClose, tripAt, hookAt, doorAt, knockLead },
+      films: { open: picOpen, knock: picKnock, knockB: picKnockB, mirror: picMirror, mirrorB: picMirrorB, glimpse: picGlimpse, close: picClose, tripAt, hookAt, doorAt, knockLead },
       FALL55, FALLSLOW: { k: 0.3, w: 0.6 },
       /* (R66) every body's paint made ready under the curtain (d_play.js ready), in the order the opening lays it on: the
          street's lamps on hers (phoneLight, the lamp at nothing), then the films' own key and rim on everyone's (c_cast.js

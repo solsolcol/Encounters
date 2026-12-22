@@ -8551,7 +8551,10 @@ function evResolve(extra) {
     r.delta = evCut(r.delta);
     kitAward(aw.stat, r.delta, EV_PRICE);
   }
-  if (!r.aborted && !r.skipped) snd(r.ok ? 'uiconfirm' : 'uiclick', r.ok ? 0.5 : 0.25);
+  /* v33.0 (R99 of episode 5 chapter 5: "There should be visual and audio feedback when tapping the quick actions successfully or failing to click on it,
+     right now there is zero feedback"): a quick moment (the timed kind's `ring`) answers for itself (evQuickEcho, below) */
+  if (e.kind === 'timed' && e.o.ring) { if (!r.aborted && !r.skipped) evQuickEcho(r.ok, r.early, e.o); }
+  else if (!r.aborted && !r.skipped) snd(r.ok ? 'uiconfirm' : 'uiclick', r.ok ? 0.5 : 0.25);
   /* v24.5 (L2-2/L4-1): the chapter's answer — its bookmark, its note — comes in this promise's callback, a microtask after
      the frame, and the frame's autosave runs before it with the event already cleared: a save there held the minigame's
      payments under the old bookmark, and a Continue paid them again (the storm). The ledger's and the chooser's guard */
@@ -9390,6 +9393,23 @@ function evQuickBuild(e) {
   el.querySelector('.qword').textContent = String(o.word ?? '');
   el.classList.remove('hide');
   evQuickFrame(e, o);
+}
+/* v33.0 · A QUICK MOMENT ANSWERED (R99, above). The mark goes with its event the instant it is pressed or missed, so the answer is a layer of its own
+   (#evQuickFx, left where the mark stood) that outlives it by under a second. IN TIME: the ring snaps shut on the mark and bursts, two rings of light run
+   out from it, the word turns to a tick; a clean struck note (`hitSnd`, else the engine's own), a short buzz. TOO LATE, OR TOO EARLY: the ring splits in
+   two and falls, red, the mark goes out, the whole picture jolts once; a low crack (`missSnd`), a longer buzz. Its words are the sheet's (event.quickHit,
+   event.quickMiss, event.quickEarly) unless the chapter names its own (`hitWord`, `missWord`) */
+let _qfxT = 0;
+function evQuickEcho(ok, early, o) {
+  const q = $('evQuick'), fx = $('evQuickFx');
+  if (fx) {
+    fx.style.setProperty('--qx', (q && q.style.getPropertyValue('--qx')) || '50vw'); fx.style.setProperty('--qy', (q && q.style.getPropertyValue('--qy')) || '45vh');
+    const w = fx.querySelector('.qword'); if (w) w.textContent = ok ? (o.hitWord ?? T('event.quickHit')) : early ? T('event.quickEarly') : (o.missWord ?? T('event.quickMiss'));
+    fx.className = ''; void fx.offsetWidth; fx.className = ok ? 'hit' : 'miss';
+    clearTimeout(_qfxT); _qfxT = setTimeout(() => { fx.className = 'hide'; }, 950);
+  }
+  if (ok) { snd(o.hitSnd || 'uiconfirm', 0.9); haptic(28); }
+  else { snd(o.missSnd || 'hudfail', 0.95); haptic([60, 40, 90]); const cv = renderer.domElement; cv.classList.remove('qjolt'); void cv.offsetWidth; cv.classList.add('qjolt'); setTimeout(() => cv.classList.remove('qjolt'), 420); }
 }
 function evQuickFrame(e, o) {
   const el = $('evQuick'); if (!el) return;
@@ -16355,13 +16375,13 @@ const ADULT_TAKES = new Set([
   'zv54u5', 'zv54u6', 'zv54u7', 'zv54u8', 'zv54u9', 'zv54u10', 'zv54u11',
   /* E5C4 ADULT END */
   /* E5C5 ADULT BEGIN: v33.0, episode 5 chapter 5 (masters/v33.0/voices/install.py) */
-  'zv55o1', 'zv55o7', 'zv55o8', 'zv55o4', 'zv55o9', 'zv55o5', 'zv55t1', 'zv55r1', 'zv55r4', 'zv55r2',
-  'zv55r3', 'zv55k1', 'zv55k5', 'zv55k2', 'zv55k3', 'zv55k4', 'zv55h1', 'zv55h2', 'zv55m5', 'zv55m1',
-  'zv55m3', 'zv55m4', 'zv55m2', 'zv55l1', 'zv55l2', 'zv55l3', 'zv55q1', 'zv55q2', 'zv55v1', 'zv55v2',
-  'zv55v3', 'zv55v4', 'zv55v5', 'zv55v6', 'zv55v7', 'zv55v9', 'zv55v10', 'zv55v11', 'zv55v12', 'zv55a1',
-  'zv55a9', 'zv55a2', 'zv55a3', 'zv55a7', 'zv55a4', 'zv55a8', 'zv55a5', 'zv55a6', 'zv55b1', 'zv55b2',
-  'zv55b4', 'zv55b3', 'zv55c1', 'zv55c2', 'zv55c4', 'zv55c3', 'zv55d1', 'zv55d2', 'zv55d3', 'zv55A',
-  'zv55B', 'zv55C', 'zv55D', 'zv55e1', 'zv55e2',
+  'zv55o1', 'zv55o7', 'zv55o8', 'zv55o4', 'zv55o9', 'zv55o5', 'zv55r1', 'zv55r4', 'zv55r2', 'zv55r3',
+  'zv55k1', 'zv55k5', 'zv55k2', 'zv55k3', 'zv55k4', 'zv55h1', 'zv55h2', 'zv55m5', 'zv55m1', 'zv55m3',
+  'zv55m4', 'zv55m2', 'zv55l1', 'zv55l2', 'zv55l3', 'zv55q1', 'zv55q2', 'zv55v1', 'zv55v2', 'zv55v3',
+  'zv55v4', 'zv55v5', 'zv55v6', 'zv55v7', 'zv55v9', 'zv55v10', 'zv55v11', 'zv55v12', 'zv55a1', 'zv55a9',
+  'zv55a2', 'zv55a3', 'zv55a7', 'zv55a4', 'zv55a8', 'zv55a5', 'zv55a6', 'zv55b1', 'zv55b2', 'zv55b4',
+  'zv55b3', 'zv55c1', 'zv55c2', 'zv55c4', 'zv55c3', 'zv55d1', 'zv55d2', 'zv55d3', 'zv55A', 'zv55B',
+  'zv55C', 'zv55D', 'zv55e1', 'zv55e2',
   /* E5C5 ADULT END */]);
 /* The rest of the cast. They share `voiceOut` and the duck, but not the
    boost — see voiceStage() above. */
@@ -16525,13 +16545,13 @@ const CAST_TAKES = new Set(['v2ma', 'v4ma1', 'v4ma2', 'v4ma3', 'v5ma1', 'v5ma2',
   'js54c2', 'ly54c1', 'ds54c1',
   /* E5C4 CAST END */
   /* E5C5 CAST BEGIN: v33.0, episode 5 chapter 5: Cheryl, the night clerk, the driver (masters/v33.0/voices/install.py) */
-  'ch55o7', 'ch55o8', 'dr55o1', 'ck55o1', 'ck55o2', 'ch55o9', 'ch55o6', 'ch55o10', 'ch55t1', 'ch55k1',
+  'ch55o7', 'ch55o8', 'dr55o1', 'ck55o1', 'ck55o2', 'ch55o11', 'ch55o9', 'ch55o6', 'ch55o10', 'ch55k1',
   'ch55k0', 'ch55k2', 'ch55k3', 'ch55k4', 'ch55k6', 'ch55h1', 'ch55h4', 'ch55h2', 'ch55h3', 'ch55m7',
-  'ch55m1', 'ch55m5', 'ch55m2', 'ch55m6', 'ch55m3', 'ch55m4', 'ch55a1', 'ch55a2', 'ch55a9', 'ch55a3',
-  'ch55a4', 'ch55a10', 'ch55a11', 'ck55a1', 'ck55a2', 'ck55a3', 'ch55a5', 'ch55a6', 'ch55a7', 'ch55b1',
-  'ch55b2', 'ch55b3', 'ch55b4', 'ch55b5', 'ch55b7', 'ck55b1', 'ck55b2', 'ch55b6', 'ch55c1', 'ch55c2',
-  'ch55c3', 'ch55c4', 'ch55c5', 'ch55d1', 'ch55d2', 'ch55d9', 'ch55d8', 'ch55d3', 'ch55d4', 'ch55d10',
-  'ch55d5', 'ck55d1', 'ch55d6',
+  'ch55m1', 'ch55m5', 'ch55m8', 'ch55m2', 'ch55m6', 'ch55m3', 'ch55m4', 'ch55a1', 'ch55a2', 'ch55a9',
+  'ch55a3', 'ch55a4', 'ch55a10', 'ch55a11', 'ck55a1', 'ck55a2', 'ck55a3', 'ch55a5', 'ch55a6', 'ch55a7',
+  'ch55b1', 'ch55b2', 'ch55b3', 'ch55b4', 'ch55b5', 'ch55b7', 'ck55b1', 'ck55b2', 'ch55b6', 'ch55c1',
+  'ch55c2', 'ch55c3', 'ch55c4', 'ch55c5', 'ch55d1', 'ch55d2', 'ch55d9', 'ch55d8', 'ch55d3', 'ch55d4',
+  'ch55d10', 'ch55d5', 'ck55d1', 'ch55d6',
   /* E5C5 CAST END */]);
 const isVoice = name => JAMES_TAKES.has(name) || TEEN_TAKES.has(name) || ADULT_TAKES.has(name) || CAST_TAKES.has(name);
 /* v6.9: his WHISPERS go round the bus. Chad wanted the three pick-up
@@ -22472,14 +22492,14 @@ const STING_SAMPLE = {
   /* E5C4 VOICES END */
   /* E5C5 VOICES BEGIN: v33.0, episode 5 chapter 5's voices (masters/v33.0/voices/install.py) */
   zv55o1: ['zv55o1', 1], ch55o7: ['ch55o7', 1], zv55o7: ['zv55o7', 1], ch55o8: ['ch55o8', 1], zv55o8: ['zv55o8', 1],
-  dr55o1: ['dr55o1', 1], ck55o1: ['ck55o1', 1], ck55o2: ['ck55o2', 1], ch55o9: ['ch55o9', 1], ch55o6: ['ch55o6', 1],
-  zv55o4: ['zv55o4', 1], ch55o10: ['ch55o10', 1], zv55o9: ['zv55o9', 1], zv55o5: ['zv55o5', 1], ch55t1: ['ch55t1', 1],
-  zv55t1: ['zv55t1', 1], zv55r1: ['zv55r1', 1], zv55r4: ['zv55r4', 1], zv55r2: ['zv55r2', 1], zv55r3: ['zv55r3', 1],
-  ch55k1: ['ch55k1', 1], ch55k0: ['ch55k0', 1], zv55k1: ['zv55k1', 1], zv55k5: ['zv55k5', 1], ch55k2: ['ch55k2', 1],
-  zv55k2: ['zv55k2', 1], ch55k3: ['ch55k3', 1], zv55k3: ['zv55k3', 1], ch55k4: ['ch55k4', 1], ch55k6: ['ch55k6', 1],
-  zv55k4: ['zv55k4', 1], ch55h1: ['ch55h1', 1], ch55h4: ['ch55h4', 1], ch55h2: ['ch55h2', 1], zv55h1: ['zv55h1', 1],
-  ch55h3: ['ch55h3', 1], zv55h2: ['zv55h2', 1], ch55m7: ['ch55m7', 1], zv55m5: ['zv55m5', 1], ch55m1: ['ch55m1', 1],
-  zv55m1: ['zv55m1', 1], ch55m5: ['ch55m5', 1], zv55m3: ['zv55m3', 1], ch55m2: ['ch55m2', 1], ch55m6: ['ch55m6', 1],
+  dr55o1: ['dr55o1', 1], ck55o1: ['ck55o1', 1], ck55o2: ['ck55o2', 1], ch55o11: ['ch55o11', 1], ch55o9: ['ch55o9', 1],
+  ch55o6: ['ch55o6', 1], zv55o4: ['zv55o4', 1], ch55o10: ['ch55o10', 1], zv55o9: ['zv55o9', 1], zv55o5: ['zv55o5', 1],
+  zv55r1: ['zv55r1', 1], zv55r4: ['zv55r4', 1], zv55r2: ['zv55r2', 1], zv55r3: ['zv55r3', 1], ch55k1: ['ch55k1', 1],
+  ch55k0: ['ch55k0', 1], zv55k1: ['zv55k1', 1], zv55k5: ['zv55k5', 1], ch55k2: ['ch55k2', 1], zv55k2: ['zv55k2', 1],
+  ch55k3: ['ch55k3', 1], zv55k3: ['zv55k3', 1], ch55k4: ['ch55k4', 1], ch55k6: ['ch55k6', 1], zv55k4: ['zv55k4', 1],
+  ch55h1: ['ch55h1', 1], ch55h4: ['ch55h4', 1], ch55h2: ['ch55h2', 1], zv55h1: ['zv55h1', 1], ch55h3: ['ch55h3', 1],
+  zv55h2: ['zv55h2', 1], ch55m7: ['ch55m7', 1], zv55m5: ['zv55m5', 1], ch55m1: ['ch55m1', 1], zv55m1: ['zv55m1', 1],
+  ch55m5: ['ch55m5', 1], ch55m8: ['ch55m8', 1], zv55m3: ['zv55m3', 1], ch55m2: ['ch55m2', 1], ch55m6: ['ch55m6', 1],
   ch55m3: ['ch55m3', 1], zv55m4: ['zv55m4', 1], zv55m2: ['zv55m2', 1], ch55m4: ['ch55m4', 1], zv55l1: ['zv55l1', 1],
   zv55l2: ['zv55l2', 1], zv55l3: ['zv55l3', 1], zv55q1: ['zv55q1', 1], zv55q2: ['zv55q2', 1], zv55v1: ['zv55v1', 1],
   zv55v2: ['zv55v2', 1], zv55v3: ['zv55v3', 1], zv55v4: ['zv55v4', 1], zv55v5: ['zv55v5', 1], zv55v6: ['zv55v6', 1],

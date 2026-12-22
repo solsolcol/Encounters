@@ -1,0 +1,81 @@
+// bake.cpp (v33.0, 22 Dec 2026) · THE HOTEL'S LIGHT, TRACED: a small path tracer that measures, at every point of a grid over one place, how much light
+// falls there from each of six sides, for each group of lamps apart (so play can still turn a lamp off, make one flicker, open a door on a dark room).
+//   g++ -O3 -march=native -fopenmp bake.cpp -o bake;  ./bake <scene.bin> <config.txt> <out.bin> [paths per point] [bounces]
+// scene.bin: export.js's.  config.txt: lines
+//   grid x0 y0 z0 x1 y1 z1 nx ny nz
+//   group <name>                                   (opens a group; the emitters after it belong to it)
+//   disc  x y z  nx ny nz  r  R G B                (shines from its front)
+//   ball  x y z  r  R G B
+//   cone  x y z  r0 r1 h  R G B                    (a lampshade: an open drum standing on y, shining both ways)
+//   quad  x y z  ux uy uz  vx vy vz  R G B [r g b] (shines along u x v; a second colour: what goes UPWARD from it, as a window over a lit street)
+//   block same shapes, no light: `box x0 y0 z0 x1 y1 z1 a` an albedo-a box that stops light
+//   mul <mat index> r g b                          (a paint's colour multiplied)
+// out.bin: u32 nx ny nz nGroups, then for each group 6 x nz x ny x nx x 3 f32 (+x -x +y -y +z -z), then nx*ny*nz u8 (1 = the point lies in a thing)
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <cmath>
+#include <vector>
+#include <string>
+#include <algorithm>
+#include <random>
+#include <omp.h>
+using namespace std;
+struct V { float x, y, z; V(float a = 0, float b = 0, float c = 0) : x(a), y(b), z(c) {} };
+static inline V operator+(V a, V b) { return V(a.x + b.x, a.y + b.y, a.z + b.z); } static inline V operator-(V a, V b) { return V(a.x - b.x, a.y - b.y, a.z - b.z); }
+static inline V operator*(V a, float k) { return V(a.x * k, a.y * k, a.z * k); } static inline V mulv(V a, V b) { return V(a.x * b.x, a.y * b.y, a.z * b.z); }
+static inline float dot(V a, V b) { return a.x * b.x + a.y * b.y + a.z * b.z; } static inline V cross(V a, V b) { return V(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x); }
+static inline float len(V a) { return sqrtf(dot(a, a)); } static inline V norm(V a) { float l = len(a); return l > 0 ? a * (1 / l) : a; }
+struct Tri { V a, e1, e2, n; int mat; }; struct Mat { V c, e; float op; int side; int group; V up; bool hasUp; bool one; };
+struct Node { float lo[3], hi[3]; int l, r, first, count; };
+vector<Tri> T; vector<Mat> M; vector<Node> N; vector<int> idx;
+static int build(int s, int e) { Node n; for (int k = 0; k < 3; k++) { n.lo[k] = 1e30f; n.hi[k] = -1e30f; } float cl[3] = {1e30f, 1e30f, 1e30f}, ch[3] = {-1e30f, -1e30f, -1e30f};
+  for (int i = s; i < e; i++) { const Tri &t = T[idx[i]]; V p[3] = {t.a, t.a + t.e1, t.a + t.e2}; float c[3] = {0, 0, 0}; for (int j = 0; j < 3; j++) { float q[3] = {p[j].x, p[j].y, p[j].z}; for (int k = 0; k < 3; k++) { n.lo[k] = min(n.lo[k], q[k]); n.hi[k] = max(n.hi[k], q[k]); c[k] += q[k] / 3; } } for (int k = 0; k < 3; k++) { cl[k] = min(cl[k], c[k]); ch[k] = max(ch[k], c[k]); } }
+  n.l = n.r = -1; n.first = s; n.count = e - s; int me = N.size(); N.push_back(n); if (e - s <= 4) return me; int ax = 0; float ext = ch[0] - cl[0]; for (int k = 1; k < 3; k++) if (ch[k] - cl[k] > ext) { ext = ch[k] - cl[k]; ax = k; } if (ext < 1e-7f) return me;
+  const int B = 16; int cnt[B] = {0}; float blo[B][3], bhi[B][3]; for (int b = 0; b < B; b++) for (int k = 0; k < 3; k++) { blo[b][k] = 1e30f; bhi[b][k] = -1e30f; } auto bin = [&](int i) { const Tri &t = T[idx[i]]; V c = t.a + (t.e1 + t.e2) * (1 / 3.f); float q = ax == 0 ? c.x : ax == 1 ? c.y : c.z; int b = int((q - cl[ax]) / ext * B); return min(B - 1, max(0, b)); };
+  for (int i = s; i < e; i++) { int b = bin(i); cnt[b]++; const Tri &t = T[idx[i]]; V p[3] = {t.a, t.a + t.e1, t.a + t.e2}; for (int j = 0; j < 3; j++) { float q[3] = {p[j].x, p[j].y, p[j].z}; for (int k = 0; k < 3; k++) { blo[b][k] = min(blo[b][k], q[k]); bhi[b][k] = max(bhi[b][k], q[k]); } } }
+  auto area = [](float *l, float *h) { float a = max(0.f, h[0] - l[0]), b = max(0.f, h[1] - l[1]), c = max(0.f, h[2] - l[2]); return a * b + b * c + c * a; }; float best = 1e30f; int cut = -1;
+  for (int c = 1; c < B; c++) { float l0[3] = {1e30f, 1e30f, 1e30f}, h0[3] = {-1e30f, -1e30f, -1e30f}, l1[3] = {1e30f, 1e30f, 1e30f}, h1[3] = {-1e30f, -1e30f, -1e30f}; int n0 = 0, n1 = 0; for (int b = 0; b < B; b++) if (cnt[b]) for (int k = 0; k < 3; k++) { if (b < c) { l0[k] = min(l0[k], blo[b][k]); h0[k] = max(h0[k], bhi[b][k]); } else { l1[k] = min(l1[k], blo[b][k]); h1[k] = max(h1[k], bhi[b][k]); } } for (int b = 0; b < B; b++) (b < c ? n0 : n1) += cnt[b]; if (!n0 || !n1) continue; float q = area(l0, h0) * n0 + area(l1, h1) * n1; if (q < best) { best = q; cut = c; } }
+  if (cut < 0) return me; int m = partition(idx.begin() + s, idx.begin() + e, [&](int i) { const Tri &t = T[i]; V c = t.a + (t.e1 + t.e2) * (1 / 3.f); float q = ax == 0 ? c.x : ax == 1 ? c.y : c.z; int b = min(B - 1, max(0, int((q - cl[ax]) / ext * B))); return b < cut; }) - idx.begin(); if (m == s || m == e) return me;
+  int l = build(s, m), r = build(m, e); N[me].l = l; N[me].r = r; N[me].count = 0; return me; }
+static bool hit(V o, V d, float tmax, float &th, int &ti, bool any) { float inv[3] = {1 / (fabsf(d.x) < 1e-12f ? 1e-12f : d.x), 1 / (fabsf(d.y) < 1e-12f ? 1e-12f : d.y), 1 / (fabsf(d.z) < 1e-12f ? 1e-12f : d.z)}, oo[3] = {o.x, o.y, o.z}; int st[96], sp = 0; st[sp++] = 0; th = tmax; ti = -1;
+  while (sp) { const Node &n = N[st[--sp]]; float t0 = 0, t1 = th; for (int k = 0; k < 3; k++) { float a = (n.lo[k] - oo[k]) * inv[k], b = (n.hi[k] - oo[k]) * inv[k]; if (a > b) swap(a, b); t0 = max(t0, a); t1 = min(t1, b); } if (t0 > t1) continue;
+    if (n.count) { for (int i = n.first; i < n.first + n.count; i++) { const Tri &t = T[idx[i]]; V p = cross(d, t.e2); float det = dot(t.e1, p); if (fabsf(det) < 1e-12f) continue; float iv = 1 / det; V s = o - t.a; float u = dot(s, p) * iv; if (u < 0 || u > 1) continue; V q = cross(s, t.e1); float v = dot(d, q) * iv; if (v < 0 || u + v > 1) continue; float w = dot(t.e2, q) * iv; if (w > 1e-4f && w < th) { th = w; ti = idx[i]; if (any) return true; } } }
+    else { st[sp++] = n.l; st[sp++] = n.r; } } return ti >= 0; }
+struct Light { vector<int> t; vector<float> cdf; float area = 0; }; vector<string> gn; vector<Light> L;
+int addMat(V c, V e, int g, bool one, V up, bool hu) { Mat m; m.c = c; m.e = e; m.op = 1; m.side = one ? 0 : 2; m.group = g; m.one = one; m.up = up; m.hasUp = hu; M.push_back(m); return M.size() - 1; }
+void addTri(V a, V b, V c, int m) { Tri t; t.a = a; t.e1 = b - a; t.e2 = c - a; t.n = norm(cross(t.e1, t.e2)); t.mat = m; if (len(cross(t.e1, t.e2)) < 1e-12f) return; T.push_back(t); }
+static inline V emit(const Mat &m, V n, V d /* the way the light goes */) { if (m.one && dot(n, d) <= 0) return V(); if (m.hasUp) { float k = min(1.f, max(0.f, (d.y + 0.22f) / 0.44f)); k = k * k * (3 - 2 * k); return m.e * (1 - k) + m.up * k; } return m.e; }
+int main(int argc, char **argv) { FILE *f = fopen(argv[1], "rb"); unsigned nm, nt; if (!f || fread(&nm, 4, 1, f) != 1 || fread(&nt, 4, 1, f) != 1) return 1; for (unsigned i = 0; i < nm; i++) { float q[8]; if (fread(q, 4, 8, f) != 8) return 1; Mat m; m.c = V(min(.92f, q[0]), min(.92f, q[1]), min(.92f, q[2])); m.e = V(); m.op = q[3]; m.side = int(q[7]); m.group = -1; m.one = false; m.hasUp = false; M.push_back(m); }
+  for (unsigned i = 0; i < nt; i++) { float q[9]; unsigned k; if (fread(q, 4, 9, f) != 9 || fread(&k, 4, 1, f) != 1) return 1; addTri(V(q[0], q[1], q[2]), V(q[3], q[4], q[5]), V(q[6], q[7], q[8]), k); } fclose(f);
+  float g0[3], g1[3]; int nx = 1, ny = 1, nz = 1; int NP = argc > 4 ? atoi(argv[4]) : 384, NB = argc > 5 ? atoi(argv[5]) : 4; f = fopen(argv[2], "r"); char line[1024]; int cg = -1;
+  while (fgets(line, sizeof line, f)) { char w[64]; int off = 0; if (sscanf(line, "%63s%n", w, &off) != 1 || w[0] == '#') continue; vector<float> a; { char *p = line + off; for (;;) { char *e; float v = strtof(p, &e); if (e == p) break; a.push_back(v); p = e; } } string s = w;
+    if (s == "grid") { for (int k = 0; k < 3; k++) { g0[k] = a[k]; g1[k] = a[3 + k]; } nx = a[6]; ny = a[7]; nz = a[8]; } else if (s == "group") { char n[64]; sscanf(line + off, "%63s", n); gn.push_back(n); cg = gn.size() - 1; L.push_back(Light()); }
+    else if (s == "mul") { Mat &m = M[int(a[0])]; m.c = V(m.c.x * a[1], m.c.y * a[2], m.c.z * a[3]); }
+    else if (s == "drop") { int k = int(a[0]); T.erase(remove_if(T.begin(), T.end(), [&](const Tri &t) { return t.mat == k; }), T.end()); }
+    else if (s == "box") { V lo(a[0], a[1], a[2]), hi(a[3], a[4], a[5]); int m = addMat(V(a[6], a[6], a[6]), V(), -1, false, V(), false); V c[8]; for (int i = 0; i < 8; i++) c[i] = V(i & 1 ? hi.x : lo.x, i & 2 ? hi.y : lo.y, i & 4 ? hi.z : lo.z); int F[6][4] = {{0, 2, 3, 1}, {4, 5, 7, 6}, {0, 1, 5, 4}, {2, 6, 7, 3}, {0, 4, 6, 2}, {1, 3, 7, 5}}; for (auto &q : F) { addTri(c[q[0]], c[q[1]], c[q[2]], m); addTri(c[q[0]], c[q[2]], c[q[3]], m); } }
+    else if (s == "disc") { V c(a[0], a[1], a[2]), n = norm(V(a[3], a[4], a[5])); float r = a[6]; int m = addMat(V(.8, .8, .8), V(a[7], a[8], a[9]), cg, true, V(), false); V u = norm(fabsf(n.y) < .9f ? cross(n, V(0, 1, 0)) : cross(n, V(1, 0, 0))), v = cross(n, u); const int S = 16; for (int i = 0; i < S; i++) { float p = 6.2831853f * i / S, q = 6.2831853f * (i + 1) / S; addTri(c, c + u * (cosf(p) * r) + v * (sinf(p) * r), c + u * (cosf(q) * r) + v * (sinf(q) * r), m); } }
+    else if (s == "ball") { V c(a[0], a[1], a[2]); float r = a[3]; int m = addMat(V(.8, .8, .8), V(a[4], a[5], a[6]), cg, true, V(), false); const int A = 10, B = 6; auto P = [&](int i, int j) { float p = 6.2831853f * i / A, t = 3.14159265f * j / B; return c + V(sinf(t) * cosf(p), cosf(t), sinf(t) * sinf(p)) * r; }; for (int i = 0; i < A; i++) for (int j = 0; j < B; j++) { addTri(P(i, j), P(i + 1, j), P(i + 1, j + 1), m); addTri(P(i, j), P(i + 1, j + 1), P(i, j + 1), m); } }
+    else if (s == "cone") { V c(a[0], a[1], a[2]); float r0 = a[3], r1 = a[4], h = a[5]; int m = addMat(V(.75, .7, .62), V(a[6], a[7], a[8]), cg, false, V(), false); const int A = 20; for (int i = 0; i < A; i++) { float p = 6.2831853f * i / A, q = 6.2831853f * (i + 1) / A; V a0 = c + V(cosf(p) * r0, 0, sinf(p) * r0), a1 = c + V(cosf(q) * r0, 0, sinf(q) * r0), b0 = c + V(cosf(p) * r1, h, sinf(p) * r1), b1 = c + V(cosf(q) * r1, h, sinf(q) * r1); addTri(a0, b0, b1, m); addTri(a0, b1, a1, m); } }
+    else if (s == "quad") { V p(a[0], a[1], a[2]), u(a[3], a[4], a[5]), v(a[6], a[7], a[8]); bool hu = a.size() >= 15; int m = addMat(V(.1, .1, .1), V(a[9], a[10], a[11]), cg, true, hu ? V(a[12], a[13], a[14]) : V(), hu); addTri(p, p + u, p + u + v, m); addTri(p, p + u + v, p + v, m); } } fclose(f);
+  int G = gn.size(); for (size_t i = 0; i < T.size(); i++) { int g = M[T[i].mat].group; if (g < 0) continue; float A = len(cross(T[i].e1, T[i].e2)) * .5f; /* chosen by area times brightness */ V e = M[T[i].mat].e; float w = A * (e.x + e.y + e.z + 1e-6f); L[g].t.push_back(i); L[g].area += w; L[g].cdf.push_back(L[g].area); }
+  idx.resize(T.size()); for (size_t i = 0; i < T.size(); i++) idx[i] = i; N.reserve(T.size() * 2); build(0, T.size()); fprintf(stderr, "%zu triangles, %d groups, grid %d x %d x %d\n", T.size(), G, nx, ny, nz);
+  size_t NC = size_t(nx) * ny * nz; vector<float> out(size_t(G) * 6 * NC * 3, 0.f); vector<unsigned char> bad(NC, 0); const float PI = 3.14159265f;
+  #pragma omp parallel for schedule(dynamic, 16)
+  for (long c = 0; c < (long)NC; c++) { int ix = c % nx, iy = (c / nx) % ny, iz = c / (nx * ny); mt19937 rg(1234567u + 7919u * (unsigned)c); uniform_real_distribution<float> U(0.f, 0.999999f);
+    V p(g0[0] + (g1[0] - g0[0]) * (nx > 1 ? ix / float(nx - 1) : .5f), g0[1] + (g1[1] - g0[1]) * (ny > 1 ? iy / float(ny - 1) : .5f), g0[2] + (g1[2] - g0[2]) * (nz > 1 ? iz / float(nz - 1) : .5f)); vector<V> E(G * 6); int back = 0, near = 0;
+    auto face = [&](int g, V d, V r) { V *e = &E[g * 6]; if (d.x > 0) e[0] = e[0] + r * d.x; else e[1] = e[1] - r * d.x; if (d.y > 0) e[2] = e[2] + r * d.y; else e[3] = e[3] - r * d.y; if (d.z > 0) e[4] = e[4] + r * d.z; else e[5] = e[5] - r * d.z; };
+    auto pick = [&](int g, V &lp, int &ti, float &pdf) { float r = U(rg) * L[g].area; int k = lower_bound(L[g].cdf.begin(), L[g].cdf.end(), r) - L[g].cdf.begin(); k = min(k, (int)L[g].t.size() - 1); ti = L[g].t[k]; const Tri &t = T[ti]; float A = len(cross(t.e1, t.e2)) * .5f, w = L[g].cdf[k] - (k ? L[g].cdf[k - 1] : 0); float s = sqrtf(U(rg)), v = U(rg); lp = t.a + t.e1 * (s * (1 - v)) + t.e2 * (s * v); pdf = w / L[g].area / A; };
+    /* the lamps themselves, seen from the point */
+    const int S = 64; for (int g = 0; g < G; g++) if (L[g].t.size()) for (int s = 0; s < S; s++) { V lp; int ti; float pdf; pick(g, lp, ti, pdf); V d = lp - p; float r = max(.04f, len(d)); d = d * (1 / max(1e-5f, len(d))); const Tri &t = T[ti]; V le = emit(M[t.mat], t.n, d * -1.f); float cl = fabsf(dot(t.n, d)); if (le.x + le.y + le.z <= 0) continue; float th; int hi; if (hit(p, d, len(lp - p) - 1e-3f, th, hi, true)) continue; face(g, d, le * (cl / (r * r) / pdf / S)); }
+    /* and what every surface gives back */
+    for (int s = 0; s < NP; s++) { float u = (s + U(rg)) / NP, v = U(rg); float z = 1 - 2 * u, r = sqrtf(max(0.f, 1 - z * z)), ph = 2 * PI * v; V d0(r * cosf(ph), z, r * sinf(ph)), o = p, d = d0; V th(1, 1, 1);
+      for (int b = 0; b < NB; b++) { float t; int ti; if (!hit(o, d, 60.f, t, ti, false)) break; const Tri &q = T[ti]; const Mat &m = M[q.mat]; V n = q.n; bool bk = dot(n, d) > 0; if (bk) { if (b == 0 && m.side == 0 && m.group < 0) { back++; } n = n * -1.f; } if (b == 0 && t < .02f) near++; V h = o + d * t + n * 1e-3f; th = mulv(th, m.c);
+        for (int g = 0; g < G; g++) if (L[g].t.size()) { V lp; int li; float pdf; pick(g, lp, li, pdf); V l = lp - h; float R = len(l); if (R < 1e-3f) continue; l = l * (1 / R); float cs = dot(n, l); if (cs <= 0) continue; const Tri &e = T[li]; V le = emit(M[e.mat], e.n, l * -1.f); if (le.x + le.y + le.z <= 0) continue; float cl = fabsf(dot(e.n, l)); float tt; int hh; if (hit(h, l, R - 2e-3f, tt, hh, true)) continue; float k = min(cs * cl / max(R * R, .0025f) / pdf / PI, 60.f); face(g, d0, mulv(th, le) * (k * 4 * PI / NP)); }
+        float a = U(rg), e = 2 * PI * U(rg), sr = sqrtf(a); V tu = norm(fabsf(n.y) < .9f ? cross(n, V(0, 1, 0)) : cross(n, V(1, 0, 0))), tv = cross(n, tu); d = norm(tu * (sr * cosf(e)) + tv * (sr * sinf(e)) + n * sqrtf(1 - a)); o = h; if (max(th.x, max(th.y, th.z)) < .01f) break; } }
+    if (back > NP * .28f) bad[c] = 1; for (int g = 0; g < G; g++) for (int k = 0; k < 6; k++) { size_t i = (size_t(g) * 6 + k) * NC + c; out[i * 3] = E[g * 6 + k].x; out[i * 3 + 1] = E[g * 6 + k].y; out[i * 3 + 2] = E[g * 6 + k].z; } }
+  /* a point inside a thing takes its neighbours' light, ring by ring, so nothing drawn near it goes black */
+  vector<unsigned char> b2 = bad; for (int it = 0; it < 6; it++) { vector<unsigned char> b3 = b2; for (long c = 0; c < (long)NC; c++) if (b2[c]) { int ix = c % nx, iy = (c / nx) % ny, iz = c / (nx * ny); int nb[6], k = 0; if (ix > 0 && !b2[c - 1]) nb[k++] = c - 1; if (ix < nx - 1 && !b2[c + 1]) nb[k++] = c + 1; if (iy > 0 && !b2[c - nx]) nb[k++] = c - nx; if (iy < ny - 1 && !b2[c + nx]) nb[k++] = c + nx; if (iz > 0 && !b2[c - nx * ny]) nb[k++] = c - nx * ny; if (iz < nz - 1 && !b2[c + nx * ny]) nb[k++] = c + nx * ny; if (!k) continue;
+        for (int q = 0; q < G * 6; q++) for (int w = 0; w < 3; w++) { float a = 0; for (int j = 0; j < k; j++) a += out[(q * NC + nb[j]) * 3 + w]; out[(q * NC + c) * 3 + w] = a / k; } b3[c] = 0; } b2 = b3; }
+  f = fopen(argv[3], "wb"); unsigned hd[4] = {(unsigned)nx, (unsigned)ny, (unsigned)nz, (unsigned)G}; fwrite(hd, 4, 4, f); fwrite(out.data(), 4, out.size(), f); fwrite(bad.data(), 1, NC, f); fclose(f); long nb = 0; for (auto q : bad) nb += q; fprintf(stderr, "%ld of %zu points lie in things\n", nb, NC);
+  for (int g = 0; g < G; g++) { double m = 0, mx = 0; for (size_t i = 0; i < 6 * NC * 3; i++) { float v = out[size_t(g) * 6 * NC * 3 + i]; m += v; mx = max(mx, (double)v); } fprintf(stderr, "  %-10s mean %.4f max %.2f\n", gn[g].c_str(), m / (6 * NC * 3), mx); } return 0; }

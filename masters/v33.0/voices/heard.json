@@ -44,7 +44,7 @@
   "heard": "Oh, the carpet!"
  },
  "ch55o6": {
-  "take": "b",
+  "take": "d",
   "heard": "Breakfast at seven?"
  },
  "zv55o4": {
@@ -419,14 +419,6 @@
   "take": "a",
   "heard": "eseth, eseth, ev'rit ovaro, tavrel imarol."
  },
- "ch55t1": {
-  "take": "a",
-  "heard": "My window faces the train. Yours?"
- },
- "zv55t1": {
-  "take": "b",
-  "heard": "Mine too."
- },
  "zv55e1": {
   "take": "f",
   "heard": "I could receive the signal. Something could speak through me."
@@ -460,8 +452,8 @@
   "heard": "Okay, night."
  },
  "zv55o9": {
-  "take": "b",
-  "heard": "Night"
+  "take": "e",
+  "heard": "See you tomorrow."
  },
  "zv55r4": {
   "take": "c",
@@ -472,8 +464,8 @@
   "heard": "I heard it too, on my side."
  },
  "ch55k6": {
-  "take": "b",
-  "heard": "Come and listen, please."
+  "take": "e",
+  "heard": "It's strange. Come and listen for yourself."
  },
  "ch55h4": {
   "take": "a",
@@ -538,5 +530,13 @@
  "ch55d10": {
   "take": "b",
   "heard": "You left me alone in there with it!"
+ },
+ "ch55o11": {
+  "take": "c",
+  "heard": "Thank you."
+ },
+ "ch55m8": {
+  "take": "a",
+  "heard": "AHHH! AHHH!"
  }
 }

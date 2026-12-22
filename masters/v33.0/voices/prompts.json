@@ -75,6 +75,17 @@
    "similarity": 0.9
   }
  },
+ "ch55o11": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[polite] Thank you.",
+  "say": "Thank you.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
  "ch55o9": {
   "who": "ch",
   "voice": "2OnsxUxIkaYycmpSRm1E",
@@ -90,7 +101,7 @@
   "who": "ch",
   "voice": "2OnsxUxIkaYycmpSRm1E",
   "model": "eleven_v4",
-  "prompt": "[cheerful] Breakfast at seven?",
+  "prompt": "[tired] Breakfast at seven?",
   "say": "Breakfast at seven?",
   "settings": {
    "stability": 0.8,
@@ -119,8 +130,8 @@
   "who": "zv",
   "voice": "bP8FJDHmWVEgXJDitdQd",
   "model": "eleven_v3",
-  "prompt": "[warm] Night.",
-  "say": "Night."
+  "prompt": "[calm] See you tomorrow.",
+  "say": "See you tomorrow."
  },
  "zv55o5": {
   "who": "zv",
@@ -128,24 +139,6 @@
   "model": "eleven_v3",
   "prompt": "[calm] The hotel gave us separate rooms beside each other. After checking in, we each went into our own.",
   "say": "The hotel gave us separate rooms beside each other. After checking in, we each went into our own."
- },
- "ch55t1": {
-  "who": "ch",
-  "voice": "2OnsxUxIkaYycmpSRm1E",
-  "model": "eleven_v4",
-  "prompt": "[cheerful] Checked in safely. See you at breakfast tomorrow.",
-  "say": "Checked in safely. See you at breakfast tomorrow.",
-  "settings": {
-   "stability": 0.8,
-   "similarity": 0.9
-  }
- },
- "zv55t1": {
-  "who": "zv",
-  "voice": "bP8FJDHmWVEgXJDitdQd",
-  "model": "eleven_v3",
-  "prompt": "[warm] Noted. Breakfast at seven.",
-  "say": "Noted. Breakfast at seven."
  },
  "zv55r1": {
   "who": "zv",
@@ -262,8 +255,8 @@
   "who": "ch",
   "voice": "2OnsxUxIkaYycmpSRm1E",
   "model": "eleven_v4",
-  "prompt": "[pleading] Come and listen. Please.",
-  "say": "Come and listen. Please.",
+  "prompt": "[uneasy] It's strange... come and listen for yourself.",
+  "say": "It's strange.. come and listen for yourself.",
   "settings": {
    "stability": 0.8,
    "similarity": 0.9
@@ -1146,5 +1139,16 @@
   "model": "eleven_v3",
   "prompt": "[reflective] But actually understanding what was said needs another level of cultivation entirely.",
   "say": "But actually understanding what was said needs another level of cultivation entirely."
+ },
+ "ch55m8": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[startled shriek] Aaah!",
+  "say": "Aah!",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
  }
 }

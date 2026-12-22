@@ -90,6 +90,14 @@
    "secs": 2.1
   },
   {
+   "key": "ch55o11",
+   "who": "ch",
+   "at": "open",
+   "where": "the opening: at the front desk, to the clerk, before they turn for the lift (R80, his ask: \"cheryl should say thank you\")",
+   "text": "Thank you.",
+   "secs": 1.0
+  },
+  {
    "key": "ch55o9",
    "who": "ch",
    "at": "open",
@@ -103,7 +111,7 @@
    "at": "open",
    "where": "the opening: at their two doors (the plan's draft)",
    "text": "Breakfast at seven?",
-   "secs": 1.48
+   "secs": 2.16
   },
   {
    "key": "zv55o4",
@@ -125,9 +133,9 @@
    "key": "zv55o9",
    "who": "zv",
    "at": "open",
-   "where": "the opening: at his door (R55 to R57: what happens that night, no history made up)",
-   "text": "Night.",
-   "secs": 1.03
+   "where": "the opening: at his door (R79, his words; it was \"Night.\")",
+   "text": "See you tomorrow.",
+   "secs": 1.61
   },
   {
    "key": "zv55o5",
@@ -137,22 +145,6 @@
    "text": "The hotel gave us separate rooms beside each other. After checking in, we each went into our own.",
    "thought": true,
    "secs": 6.65
-  },
-  {
-   "key": "ch55t1",
-   "who": "ch",
-   "at": "text",
-   "where": "his room, after he puts his bag down (R33's F2): her first message through the wall, read in her voice as it comes (R39, 21 Dec 2026: \"They need to sound more formal, less close\"; it was \"My window faces the train. Yours?\")",
-   "text": "Checked in safely. See you at breakfast tomorrow.",
-   "secs": 3.21
-  },
-  {
-   "key": "zv55t1",
-   "who": "zv",
-   "at": "text",
-   "where": "his room (R33's F2): his reply, typed (R39: formal; it was \"Mine too.\"; its seven is the breakfast her \"Still seven?\" in A asks after)",
-   "text": "Noted. Breakfast at seven.",
-   "secs": 1.85
   },
   {
    "key": "zv55r1",
@@ -265,9 +257,9 @@
    "key": "ch55k6",
    "who": "ch",
    "at": "knockB",
-   "where": "the knock: at her open door, after his answer (R55 to R57: what happens that night, no history made up)",
-   "text": "Come and listen. Please.",
-   "secs": 2.54
+   "where": "the knock: at her open door, after his answer (R95, 22 Dec 2026: his words)",
+   "text": "It's strange.. come and listen for yourself.",
+   "secs": 3.61
   },
   {
    "key": "zv55k4",
@@ -366,6 +358,14 @@
    "where": "the mirror: backing away from it (R55 to R57: what happens that night, no history made up)",
    "text": "It's moving. Zavier, it's moving.",
    "secs": 3.32
+  },
+  {
+   "key": "ch55m8",
+   "who": "ch",
+   "at": "mirror",
+   "where": "the mirror: a small shriek as her heel catches and she goes over (R87, 22 Dec 2026)",
+   "text": "Aah!",
+   "secs": 1.64
   },
   {
    "key": "zv55m3",

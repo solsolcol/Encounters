@@ -249,16 +249,9 @@
     function putBag() {
       if (phase !== 'room' || play.found.has('b') || play.busy) return false;
       got('b'); sfx55('u55rack', 0.8, panTo(SPOT.rack.x, SPOT.rack.z));
-      if (play.found.has('t') || !kit) { objectiveFor({ complete: true }); return true; }
-      /* (R33, 21 Dec 2026: the AAA pass's F2, "Cheryl, a person before the fear") HER FIRST MESSAGE: the order done and nothing
-         new offered (v21.21) until his phone has buzzed, her message has come through the wall and he has answered it, the
-         train crossing the city below his window as it comes (c_yfilm.js picText, z_tail.js filmText); its receipt ('t')
-         keeps a Continue from showing it again */
-      kit.objective(null, { complete: true }); kit.waypoint(null);
-      play.busy = true;
-      const run = play.run;
-      after(1.1, () => { if (!live(run)) return; film('text', () => { play.busy = false; got('t'); objectiveFor(); }); });
-      return true;
+      /* (R83, 22 Dec 2026: "There is no need for cheryl to say checked in safely when they literally walked up the room together") the message
+         that came here, a minute after their goodnights at the doors, is gone: the next order follows, as every other does */
+      objectiveFor({ complete: true }); return true;
     }
     function closeCurtains() {
       if (phase !== 'room' || play.found.has('c') || play.busy) return false;
@@ -380,6 +373,8 @@
     function lookAt(c) {
       if (phase !== 'hers' || play.found.has(c) || play.busy) return false;
       got(c);
+      /* (R101) she turns to the thing he has pressed, then back to him */
+      { const Q = c === 's' ? SPOT.hCase : c === 't' ? SPOT.hTable : SPOT.hWindow; faceAt(cast.cheryl, Q.x, Q.z, Q.y, { back: 1.6 }); }
       for (const n of HER_LINES[Math.min(hers.said, 2)]) say(n);
       hers.said++;
       if (hers.said >= 3) { hers.looking = false; objectiveFor({ complete: true }); andThen(() => mirrorSoon()); }

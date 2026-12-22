@@ -2200,6 +2200,33 @@ body.finePtr #evPick .pkey{display:inline-block}
 #evQuick.late .qring{border-color:#FF8A6E;box-shadow:0 0 14px rgba(255,110,90,.55)}
 #evQuick .qword{position:absolute;left:0;top:44px;transform:translateX(-50%);white-space:nowrap;font-family:var(--ui);
   font-size:1rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--bone);text-shadow:0 1px 3px #000,0 0 12px rgba(0,0,0,.8)}
+/* v33.0 (R99 of episode 5 chapter 5) · A QUICK MOMENT'S ANSWER (main.js evQuickEcho), left where the mark stood for under a second. Caught: the mark flares,
+   two rings of light run out from it, the word rises. Missed: the ring is two halves that part and drop, red, the mark goes dark, the picture jolts once */
+#evQuickFx{position:fixed;left:var(--qx,50vw);top:var(--qy,45vh);width:0;height:0;z-index:6;pointer-events:none}
+#evQuickFx i,#evQuickFx b{position:absolute;opacity:0}
+#evQuickFx .qdot{left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:#fff}
+#evQuickFx .qf{left:-34px;top:-34px;width:68px;height:68px;border-radius:50%;box-sizing:border-box;border:4px solid #FFF3D6;box-shadow:0 0 22px rgba(255,232,180,.9),inset 0 0 14px rgba(255,232,180,.6)}
+#evQuickFx .qh{top:-30px;width:30px;height:60px;box-sizing:border-box;border:4px solid #FF5A46;box-shadow:0 0 14px rgba(255,80,60,.7)}
+#evQuickFx .qhl{left:-30px;border-right:0;border-radius:30px 0 0 30px}
+#evQuickFx .qhr{left:0;border-left:0;border-radius:0 30px 30px 0}
+#evQuickFx .qword{left:0;top:44px;transform:translateX(-50%);white-space:nowrap;font-family:var(--ui);font-size:1.12rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 1px 3px #000,0 0 14px rgba(0,0,0,.85)}
+#evQuickFx.hit .qdot{animation:qfDot .5s ease-out both}
+#evQuickFx.hit .qf1{animation:qfRing .62s cubic-bezier(.15,.7,.3,1) both}
+#evQuickFx.hit .qf2{animation:qfRing .8s cubic-bezier(.15,.7,.3,1) .09s both}
+#evQuickFx.hit .qword{color:#FFF3D6;animation:qfWord .9s ease-out both}
+#evQuickFx.miss .qdot{background:#5a1410;animation:qfDim .55s ease-in both}
+#evQuickFx.miss .qhl{animation:qfFallL .7s cubic-bezier(.4,0,.9,.6) both}
+#evQuickFx.miss .qhr{animation:qfFallR .7s cubic-bezier(.4,0,.9,.6) both}
+#evQuickFx.miss .qword{color:#FF7A66;animation:qfShake .9s ease-out both}
+@keyframes qfDot{0%{opacity:1;transform:scale(1);box-shadow:0 0 20px #fff}35%{opacity:1;transform:scale(2.6);box-shadow:0 0 60px 18px rgba(255,238,200,.95)}100%{opacity:0;transform:scale(.6)}}
+@keyframes qfRing{0%{opacity:1;transform:scale(.45)}100%{opacity:0;transform:scale(2.5);border-width:1px}}
+@keyframes qfWord{0%{opacity:0;transform:translate(-50%,8px)}18%{opacity:1;transform:translate(-50%,0)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-14px)}}
+@keyframes qfDim{0%{opacity:1}100%{opacity:0;transform:scale(.5)}}
+@keyframes qfFallL{0%{opacity:1;transform:none}22%{opacity:1;transform:translate(-7px,0) rotate(-6deg)}100%{opacity:0;transform:translate(-26px,74px) rotate(-38deg)}}
+@keyframes qfFallR{0%{opacity:1;transform:none}22%{opacity:1;transform:translate(7px,0) rotate(6deg)}100%{opacity:0;transform:translate(26px,86px) rotate(44deg)}}
+@keyframes qfShake{0%{opacity:1;transform:translate(-50%,0)}8%{transform:translate(calc(-50% - 7px),0)}16%{transform:translate(calc(-50% + 7px),0)}24%{transform:translate(calc(-50% - 5px),0)}32%{transform:translate(-50%,0)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,8px)}}
+canvas.qjolt{animation:qjolt .4s ease-out}
+@keyframes qjolt{0%{transform:none}12%{transform:translate(-11px,6px) scale(1.03)}28%{transform:translate(10px,-6px) scale(1.03)}46%{transform:translate(-6px,3px) scale(1.02)}66%{transform:translate(4px,-2px) scale(1.01)}100%{transform:none}}
 /* v33.0 · ANSWER IT's layer (the ninety-third seam; R28 and R29 of episode 5 chapter 5's plan): no panel while it runs; one
    thin line low in the middle (clear of the film's bars), a dot on it for every knock of the call at its share of the line
    (main.js evEchoBuild), a light running along it (--eh, written every frame by evEchoFrame), the word over it (LISTEN, then
@@ -5743,6 +5770,7 @@ body.finePtr .galPull,body.finePtr .galEndHint{display:block}
        mark at its place, the ring closing on it and the chapter's word under it -->
   <div id="evPick" class="hide"><button class="popt pl" type="button" data-i="0"><b class="pkey">A</b><span class="pw"></span></button><i class="pring" aria-hidden="true"></i><button class="popt pr" type="button" data-i="1"><span class="pw"></span><b class="pkey">D</b></button></div>
   <div id="evQuick" class="hide" aria-hidden="true"><i class="qring"></i><i class="qdot"></i><b class="qword"></b></div>
+  <div id="evQuickFx" class="hide" aria-hidden="true"><i class="qf qf1"></i><i class="qf qf2"></i><i class="qh qhl"></i><i class="qh qhr"></i><i class="qdot"></i><b class="qword"></b></div>
   <div id="evStill" class="hide" aria-hidden="true"><i class="stRing"></i><i class="stDot"></i></div>
   <div id="evEcho" class="hide" aria-hidden="true"><b class="ew"></b><div class="ebar"><i class="eline"></i><i class="ehead"></i></div></div>
   <div id="evTug" class="hide" aria-hidden="true"><span class="tline"><span class="tin"><i class="tthread"></i><i class="trope"></i><b class="tknot"></b><i class="tsrc"></i></span></span><i class="tgrip"></i><span class="tfoot"><b class="tword"></b><span class="twhere"></span><span class="tstr"><span class="tlab"></span><i class="ttrack"><i class="tfill"></i></i></span></span></div>

@@ -176,10 +176,10 @@
  },
  "ch55o6": {
   "who": "ch",
-  "text": "[cheerful] Breakfast at seven?",
-  "pick": "b",
-  "why": "equal by every measure; by the voice b reads 0.46, a 0.38",
-  "med": 1.18,
+  "text": "[tired] Breakfast at seven?",
+  "pick": "d",
+  "why": "the flattest of the tired reads (190 to 286 Hz)",
+  "med": 2.0,
   "takes": {
    "a": {
     "len": 1.52,
@@ -209,6 +209,51 @@
     "tag_said": false,
     "clean_end": true,
     "wps": 2.54,
+    "heard": "Breakfast at seven?"
+   },
+   "c": {
+    "len": 2.16,
+    "first": 0.0,
+    "last": 1.52,
+    "e_first": 0.02,
+    "e_last": 2.04,
+    "tail_db": -84.0,
+    "tail_rel": -58.2,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.49,
+    "heard": "Breakfast at seven?"
+   },
+   "d": {
+    "len": 2.16,
+    "first": 0.0,
+    "last": 1.54,
+    "e_first": 0.06,
+    "e_last": 2.06,
+    "tail_db": -68.2,
+    "tail_rel": -43.0,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.5,
+    "heard": "Breakfast at seven?"
+   },
+   "e": {
+    "len": 2.24,
+    "first": 0.0,
+    "last": 1.62,
+    "e_first": 0.02,
+    "e_last": 2.12,
+    "tail_db": -79.9,
+    "tail_rel": -54.2,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.43,
     "heard": "Breakfast at seven?"
    }
   },
@@ -4273,116 +4318,6 @@
   },
   "pali": true
  },
- "ch55t1": {
-  "who": "ch",
-  "text": "[calm] Checked in safely. See you at breakfast tomorrow.",
-  "pick": "a",
-  "why": "the tighter read",
-  "med": 3.02,
-  "takes": {
-   "a": {
-    "len": 3.36,
-    "first": 0.0,
-    "last": 2.84,
-    "e_first": 0.06,
-    "e_last": 3.04,
-    "tail_db": -84.7,
-    "tail_rel": -64.1,
-    "hole": 0.6,
-    "sim": 1.0,
-    "tag_said": false,
-    "clean_end": true,
-    "wps": 2.68,
-    "heard": "Checked in safely. See you at breakfast tomorrow."
-   },
-   "b": {
-    "len": 3.44,
-    "first": 0.0,
-    "last": 2.98,
-    "e_first": 0.14,
-    "e_last": 3.16,
-    "tail_db": -87.3,
-    "tail_rel": -66.9,
-    "hole": 0.72,
-    "sim": 1.0,
-    "tag_said": false,
-    "clean_end": true,
-    "wps": 2.65,
-    "heard": "Checked in safely. See you at breakfast tomorrow."
-   },
-   "c": {
-    "len": 3.28,
-    "first": 0.0,
-    "last": 2.9,
-    "e_first": 0.14,
-    "e_last": 3.16,
-    "tail_db": -62.0,
-    "tail_rel": -43.5,
-    "hole": 0.66,
-    "sim": 1.0,
-    "tag_said": false,
-    "clean_end": true,
-    "wps": 2.65,
-    "heard": "Checked in safely. See you at breakfast tomorrow."
-   }
-  },
-  "pali": false
- },
- "zv55t1": {
-  "who": "zv",
-  "text": "[calm] Noted. Breakfast at seven.",
-  "pick": "b",
-  "why": "the tighter read",
-  "med": 2.1,
-  "takes": {
-   "a": {
-    "len": 2.24,
-    "first": 0.0,
-    "last": 2.08,
-    "e_first": 0.1,
-    "e_last": 2.22,
-    "tail_db": -29.4,
-    "tail_rel": -14.5,
-    "hole": 0.4,
-    "sim": 1.0,
-    "tag_said": false,
-    "clean_end": true,
-    "wps": 1.89,
-    "heard": "Noted. Breakfast at seven."
-   },
-   "b": {
-    "len": 1.84,
-    "first": 0.0,
-    "last": 1.62,
-    "e_first": 0.0,
-    "e_last": 1.82,
-    "tail_db": -32.5,
-    "tail_rel": -18.6,
-    "hole": 0.36,
-    "sim": 1.0,
-    "tag_said": false,
-    "clean_end": true,
-    "wps": 2.2,
-    "heard": "Noted. Breakfast at seven."
-   },
-   "c": {
-    "len": 2.24,
-    "first": 0.0,
-    "last": 2.08,
-    "e_first": 0.12,
-    "e_last": 2.22,
-    "tail_db": -26.8,
-    "tail_rel": -10.7,
-    "hole": 0.58,
-    "sim": 1.0,
-    "tag_said": false,
-    "clean_end": true,
-    "wps": 1.9,
-    "heard": "Noted. Breakfast at seven."
-   }
-  },
-  "pali": false
- },
  "zv55e1": {
   "who": "zv",
   "text": "[reflective] I could receive the signal. Something could speak through me.",
@@ -4870,10 +4805,10 @@
  },
  "zv55o9": {
   "who": "zv",
-  "text": "[warm] Night.",
-  "pick": "b",
-  "why": "equal by every measure: the first",
-  "med": 0.56,
+  "text": "[calm] See you tomorrow.",
+  "pick": "e",
+  "why": "his calm read, whole",
+  "med": 0.8699999999999999,
   "takes": {
    "a": {
     "len": 2.0,
@@ -4884,10 +4819,10 @@
     "tail_db": -86.4,
     "tail_rel": -66.6,
     "hole": 0.0,
-    "sim": 1.0,
+    "sim": 0.0,
     "tag_said": false,
     "clean_end": true,
-    "wps": 0.88,
+    "wps": 2.63,
     "heard": "Night."
    },
    "b": {
@@ -4899,10 +4834,10 @@
     "tail_db": -84.7,
     "tail_rel": -68.1,
     "hole": 0.0,
-    "sim": 1.0,
+    "sim": 0.0,
     "tag_said": false,
     "clean_end": true,
-    "wps": 1.79,
+    "wps": 5.36,
     "heard": "Night."
    },
    "c": {
@@ -4914,11 +4849,56 @@
     "tail_db": -81.2,
     "tail_rel": -62.3,
     "hole": 0.0,
+    "sim": 0.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 5.36,
+    "heard": "Night."
+   },
+   "d": {
+    "len": 1.04,
+    "first": 0.0,
+    "last": 0.68,
+    "e_first": 0.06,
+    "e_last": 0.96,
+    "tail_db": -54.3,
+    "tail_rel": -39.5,
+    "hole": 0.0,
     "sim": 1.0,
     "tag_said": false,
     "clean_end": true,
-    "wps": 1.79,
-    "heard": "Night."
+    "wps": 3.33,
+    "heard": "See you tomorrow."
+   },
+   "e": {
+    "len": 2.08,
+    "first": 0.0,
+    "last": 0.8,
+    "e_first": 0.04,
+    "e_last": 1.3,
+    "tail_db": -85.8,
+    "tail_rel": -68.9,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.38,
+    "heard": "See you tomorrow."
+   },
+   "f": {
+    "len": 2.4,
+    "first": 0.0,
+    "last": 0.7,
+    "e_first": 0.1,
+    "e_last": 0.94,
+    "tail_db": -84.8,
+    "tail_rel": -68.9,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.57,
+    "heard": "See you tomorrow."
    }
   },
   "pali": false
@@ -5035,25 +5015,25 @@
  },
  "ch55k6": {
   "who": "ch",
-  "text": "[pleading] Come and listen. Please.",
-  "pick": "b",
+  "text": "[uneasy] It's strange... come and listen for yourself.",
+  "pick": "e",
   "why": "the tighter read",
-  "med": 2.36,
+  "med": 2.94,
   "takes": {
    "a": {
     "len": 2.56,
     "first": 0.0,
-    "last": 2.0,
+    "last": 1.96,
     "e_first": 0.08,
     "e_last": 2.48,
     "tail_db": -63.3,
     "tail_rel": -40.9,
     "hole": 0.6,
-    "sim": 1.0,
+    "sim": 0.429,
     "tag_said": false,
     "clean_end": true,
-    "wps": 1.67,
-    "heard": "Come and listen. Please."
+    "wps": 2.92,
+    "heard": "Come and listen, please."
    },
    "b": {
     "len": 2.64,
@@ -5063,27 +5043,72 @@
     "e_last": 2.36,
     "tail_db": -86.2,
     "tail_rel": -64.9,
-    "hole": 0.56,
-    "sim": 1.0,
+    "hole": 0.46,
+    "sim": 0.429,
     "tag_said": false,
     "clean_end": true,
-    "wps": 1.72,
-    "heard": "Come and listen. Please."
+    "wps": 3.02,
+    "heard": "Come and listen, please."
    },
    "c": {
     "len": 2.48,
     "first": 0.0,
-    "last": 1.96,
+    "last": 1.9,
     "e_first": 0.04,
     "e_last": 2.4,
     "tail_db": -67.3,
     "tail_rel": -47.1,
-    "hole": 0.56,
+    "hole": 0.52,
+    "sim": 0.429,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.97,
+    "heard": "Come and listen, please."
+   },
+   "d": {
+    "len": 3.68,
+    "first": 0.0,
+    "last": 3.22,
+    "e_first": 0.04,
+    "e_last": 3.62,
+    "tail_db": -63.7,
+    "tail_rel": -38.2,
+    "hole": 0.0,
     "sim": 1.0,
     "tag_said": false,
     "clean_end": true,
-    "wps": 1.69,
-    "heard": "Come and listen. Please."
+    "wps": 1.96,
+    "heard": "It's strange... come and listen for yourself."
+   },
+   "e": {
+    "len": 3.6,
+    "first": 0.0,
+    "last": 3.14,
+    "e_first": 0.02,
+    "e_last": 3.5,
+    "tail_db": -79.0,
+    "tail_rel": -53.6,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.01,
+    "heard": "It's strange... come and listen for yourself."
+   },
+   "f": {
+    "len": 3.76,
+    "first": 0.0,
+    "last": 3.28,
+    "e_first": 0.02,
+    "e_last": 3.68,
+    "tail_db": -66.0,
+    "tail_rel": -40.3,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.91,
+    "heard": "It's strange... come and listen for yourself."
    }
   },
   "pali": false
@@ -5964,6 +5989,101 @@
     "clean_end": true,
     "wps": 3.88,
     "heard": "You left me alone in there with it."
+   }
+  },
+  "pali": false
+ },
+ "ch55o11": {
+  "who": "ch",
+  "text": "[polite] Thank you.",
+  "pick": "c",
+  "why": "falls at its end, polite, not bright",
+  "med": 0.68,
+  "takes": {
+   "a": {
+    "len": 1.04,
+    "first": 0.0,
+    "last": 0.62,
+    "e_first": 0.1,
+    "e_last": 0.76,
+    "tail_db": -87.2,
+    "tail_rel": -66.0,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.03,
+    "heard": "Thank you."
+   },
+   "b": {
+    "len": 1.04,
+    "first": 0.0,
+    "last": 0.7,
+    "e_first": 0.1,
+    "e_last": 0.78,
+    "tail_db": -87.9,
+    "tail_rel": -66.1,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.94,
+    "heard": "Thank you."
+   },
+   "c": {
+    "len": 1.12,
+    "first": 0.0,
+    "last": 0.68,
+    "e_first": 0.1,
+    "e_last": 0.88,
+    "tail_db": -86.0,
+    "tail_rel": -64.8,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.56,
+    "heard": "Thank you."
+   }
+  },
+  "pali": false
+ },
+ "ch55m8": {
+  "who": "ch",
+  "text": "[startled shriek] Aaah!",
+  "pick": "a",
+  "why": "one shriek (b is two)",
+  "med": 1.27,
+  "takes": {
+   "a": {
+    "len": 1.68,
+    "first": 0.0,
+    "last": 1.2,
+    "e_first": 0.06,
+    "e_last": 1.42,
+    "tail_db": -85.1,
+    "tail_rel": -76.1,
+    "hole": 0.34,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 0.74,
+    "heard": "Aaah! Aaah!"
+   },
+   "b": {
+    "len": 1.6,
+    "first": 0.0,
+    "last": 1.08,
+    "e_first": 0.1,
+    "e_last": 1.28,
+    "tail_db": -85.4,
+    "tail_rel": -76.2,
+    "hole": 0.22,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 0.85,
+    "heard": "Aaah! Aaah!"
    }
   },
   "pali": false

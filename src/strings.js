@@ -323,6 +323,9 @@ Object.assign(window.__TEXT__, {
   // v33.0 · CHOOSE (seam 91): the words over its two options where the chapter names none; and THE MOTH (seam 92): its
   // words under the lamp the first time a choice will change what happens (the chapter may give its own)
   'event.pick':          'Choose.',
+  'event.quickHit':      'Got it',
+  'event.quickMiss':     'Too late',
+  'event.quickEarly':    'Too soon',
   'moth.said':           'This will change what happens.',
   // v33.0 (R29): ANSWER IT, the knock-and-answer (seam 93): its running words (the panel's, hidden while it runs), and the word
   // over its line while the call is knocked and while he answers

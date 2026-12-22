@@ -241,9 +241,9 @@
        soft"): the background dips under a line and a limiter holds the sum under full scale; measured film by film as the
        game plays it (tools/probes/mixrender.mjs) before it goes live */
     mix: { duck: 0.2, limit: true },
-    /* (R67, 21 Dec 2026: "The camera does not flow seamless into the title chapter") the card comes up over the live picture
-       the opening ends on, never black: the engine's hundred-and-third seam */
-    cardOver: true,
+    /* (R92, 22 Dec 2026: "Why does the title card not have a black background like previous chapters? It should be the same as
+       previous chapters") the card on black, as every chapter's: the opening eases to black into it (z_tail.js); the engine's
+       hundred-and-third seam (`cardOver`), laid here for R67, is no longer asked for */
     /* THE BEDS (the plan's 14) and the play's loops, each declared at 0 and eased by the chapter's mixer by place and beat
        (c_play.js bedsTick): in play by the phase, under a film by the film's own wants (c_yfilm.js, set from its clock),
        under the cards by the card's. The places' own (the rooms' air conditioning, the corridor, the city through the
@@ -319,13 +319,9 @@
       mapScores: 'Knocks answered {e} of 6. Quick moments {q} of {m}. Visions {v} of 3.', mapHeld: 'You held still.', mapMoved1: 'You moved once.', mapMoved: 'You moved {n} times.',
       mapCaught: 'You grabbed her arm.', mapFell: 'She fell and hurt her wrist.',
       mapHelloNote: 'It heard you. The banging came to your wall.',
-      /* (R33, the AAA pass's E1 and F2 to F4: the opening's titles over Bangkok at night; her first message in his room, on his
-         phone's screen; the season's close at dawn, its credits rolling) */
+      /* (R33, the AAA pass's E1, F3 and F4: the opening's titles over Bangkok at night; the season's close at dawn, its credits rolling) */
       titleSeries: 'Master Z\'s Encounters',
       titleSeason: 'Season 1 Finale',
-      phoneCheryl: 'Cheryl',
-      phoneCherylSub: 'Room 916',
-      phoneTyping: 'typing…',
       credSeason: 'Season 1',
       credEpisodes: 'The season',
       credPeople: 'The people',
