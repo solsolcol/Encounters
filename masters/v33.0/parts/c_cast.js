@@ -157,12 +157,12 @@
        key's own side but near his eyes' own height (from as high as the key it left the brows' underside black, one dark bar from temple to temple), wrapping past its edge as a soft lamp does; and the lamp's own reflection in the eyes, without which eyes are painted ones. Painted light, no light added (v15.1).
        Each person's own: `p` the middle of the face, `c` its colour, `e` the two irises' places (toward the key a millimetre and a half), `k` how much of them the lids leave */
     const faceU = () => ({ p: { value: new THREE.Vector3(0, -999, 0) }, c: { value: new THREE.Color(0, 0, 0) }, e: { value: [new THREE.Vector3(0, -999, 0), new THREE.Vector3(0, -999, 0)] }, k: { value: 0 }, d: { value: new THREE.Vector3(0, 0, 1) } });
-    const faceHook = function (sh, U) {
+    const faceHook = function (sh, U, noSpark) {                 // (`noSpark`: the lids that close, tools/face/facerig.py lidShell: skin like the face's, lit like it, but the lamp's point of light is the eye's, never the lid's: it stood on the closed lid, R128)
       sh.uniforms.uFcP = U.p; sh.uniforms.uFcC = U.c; sh.uniforms.uFcE = U.e; sh.uniforms.uFcK = U.k; sh.uniforms.uFcD = U.d; sh.uniforms.uFcS = FLU.sp;      // (`d`: where this face's own light comes from: filmLightAim. `uFcS`: the spark's softness and strength, FLU.sp)
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vFcW;').replace('#include <project_vertex>', '#include <project_vertex>\nvFcW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uFcP;\nuniform vec3 uFcC;\nuniform vec3 uFcE[2];\nuniform float uFcK;\nuniform vec3 uFcD;\nuniform vec2 uFcS;\nvarying vec3 vFcW;')
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ float dFc = distance(vFcW, uFcP); if (dFc < 0.26) { float wFc = clamp((dot(inverseTransformDirection(normal, viewMatrix), uFcD) + 0.42) / 1.42, 0.0, 1.0); totalEmissiveRadiance += uFcC * diffuseColor.rgb * wFc * (0.4 + 0.6 * wFc) * (1.0 - smoothstep(0.105, 0.25, dFc));\n'
-          + ' if (uFcK > 0.01) { float eFc = min(distance(vFcW, uFcE[0]), distance(vFcW, uFcE[1])) / uFcS.x; if (eFc < 3.2) { totalEmissiveRadiance += vec3(1.0, 0.94, 0.86) * uFcK * uFcS.y * exp(-eFc * eFc) * smoothstep(0.05, 0.45, wFc); } } } }');      // (soft-edged: a hard white disc as close as the exchange's last picture of him was a lamp in his eye, and only in the one of them that lay square to it. And only in an eye the face's light reaches, R120: exactly 1 wherever that light falls at 0.45 of itself or more, so every lit eye is as it was)
+          + (noSpark ? ' } }' : ' if (uFcK > 0.01) { float eFc = min(distance(vFcW, uFcE[0]), distance(vFcW, uFcE[1])) / uFcS.x; if (eFc < 3.2) { totalEmissiveRadiance += vec3(1.0, 0.94, 0.86) * uFcK * uFcS.y * exp(-eFc * eFc) * smoothstep(0.05, 0.45, wFc); } } } }'));      // (soft-edged: a hard white disc as close as the exchange's last picture of him was a lamp in his eye, and only in the one of them that lay square to it. And only in an eye the face's light reaches, R120: exactly 1 wherever that light falls at 0.45 of itself or more, so every lit eye is as it was)
     };
     /* (21 Dec 2026, build 129's pictures: the rim read off the normal as its map bends it drew a thin broken white line along
        her jaw in the taxi, the line where the map's two sides meet: the rim reads the surface's own normal, before its map) */
@@ -215,11 +215,11 @@
       P.group.traverse(o => { if (!o.isMesh || !o.material) return; for (const m of (Array.isArray(o.material) ? o.material : [o.material])) {
         if (!m.isMeshStandardMaterial || m.userData.flHook) continue;
         const prev = m.onBeforeCompile, pk = prev ? String(prev) : '', pkey = m.customProgramCacheKey ? m.customProgramCacheKey() : '';
-        const cu = P.cabU || (P.cabU = cabU()), fu = P.faceU || (P.faceU = faceU()), mouth = m.name === 'mouth';
+        const cu = P.cabU || (P.cabU = cabU()), fu = P.faceU || (P.faceU = faceU()), mouth = m.name === 'mouth', lid = m.name === 'lid';
         /* (the teeth stand in the lips' shade: lit as the face is, with nothing here to shade them, parted lips showed a white line. Neither key nor face light on them, their paint at half) */
         if (mouth) m.color.setScalar(0.46);
-        m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); if (!mouth) { filmHook.call(this, sh); faceHook.call(this, sh, fu); } cabSkin.call(this, sh, cu); };
-        m.customProgramCacheKey = () => (mouth ? 'filmMouth:' : 'filmLight:') + pkey + '|' + pk;
+        m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); if (!mouth) { filmHook.call(this, sh); faceHook.call(this, sh, fu, lid); } cabSkin.call(this, sh, cu); };
+        m.customProgramCacheKey = () => (mouth ? 'filmMouth:' : lid ? 'filmLid:' : 'filmLight:') + pkey + '|' + pk;
         /* (build 129's pictures: a hairline gap along her jaw, where two pieces of the generated skin meet, let the lit shop
            behind her through as a broken white line once the street was lit behind her. Both faces of every surface drawn:
            the gap shows the inside of her own head, dark) */

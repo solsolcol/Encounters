@@ -325,9 +325,9 @@
       step(T.hook, () => hush(false, 0.12));
       step(T.catch + 0.8, () => { EX.zbT = 0; });
     }
-    /* (E3) her swallowed sob after what she says through her tears (C) and after "You knew." (D) */
+    /* (E3) her swallowed sob after what she says through her tears (C). (D had one after "You knew.": R122, 22 Dec 2026, "why are they fighting? They are friends not a couple":
+       she asks him plainly now, shaken, and answers him as a friend; nobody cries) */
     if (k === 'C' && Number.isFinite(T.ch55c3)) step(T.ch55c3 + (SECS.ch55c3 || 2.5) + 0.15, () => snd('u55sob', 0.75, 0.1));
-    if (k === 'D' && Number.isFinite(T.ch55d4)) step(T.ch55d4 + (SECS.ch55d4 || 2.5) + 0.2, () => snd('u55sob', 0.7, 0));
     /* THE HOOK GIVES, QUICK "Catch it" (A, B, D) */
     if (Number.isFinite(T.hook)) {
       step(T.hook, () => snd('u55creak', 0.9, -0.3));

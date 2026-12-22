@@ -1737,7 +1737,7 @@
         shot(T.zv55c2 - 0.15, T.lobby, 'two', E6(3.80, 1.18, 3.45), E6(5.28, 1.16, 1.84), [65, 46], E6(3.72, 1.18, 3.54), E6(5.28, 1.16, 1.84), [67, 47], { focus: false, p: [E6(2.70, 1.20, 3.67), E6(4.94, 1.20, 2.00), E6(2.62, 1.20, 3.74), E6(4.94, 1.21, 2.00)] });
       } else {
         shot(tA + 0.5, T.ch55d3 - 0.15, 'comes', [FL9.x - 0.62, 1.22, dz6 - 1.25], [FL9.x + 0.02, 1.18, dz4 - 1.0], [46, 35], [FL9.x - 0.58, 1.24, dz6 - 1.20], [FL9.x + 0.10, 1.26, dz6 + 1.4], [50, 38], { focus: false });
-        cHer(T.ch55d3 - 0.15, T.ch55d4 - 0.15); cHer(T.ch55d4 - 0.15, T.zv55d2 - 0.15, 1.6); cHim(T.zv55d2 - 0.15, T.ch55d10 - 0.15, 1); cFar(T.ch55d10 - 0.15, T.lobby, 8.5);
+        cHer(T.ch55d3 - 0.15, T.ch55d4 - 0.15); cHer(T.ch55d4 - 0.15, T.zv55d2 - 0.15, 1.6); cHim(T.zv55d2 - 0.15, T.ch55d10 - 0.15, 1); cHer(T.ch55d10 - 0.15, T.ch55d10 + 3.75, 0.8); cFar(T.ch55d10 + 3.75, T.lobby, 8.5);       // (R122: her answer is a friend's now, and long: her face for its first half, the two of them from far off for "But next time, just tell me, okay?")
       }
       /* ---------------------------------------------------------------- THE LOBBY: the desk again, the same pictures as when they came, later and emptier */
       const DH = [HER_DESK.x, HER_DESK.z - 0.18], DZ = [HER_DESK.x + 0.04, HER_DESK.z + 1.12], CK = T['ck55' + k.toLowerCase() + '1'], CKE = Number.isFinite(CK) ? CK + (SECS['ck55' + k.toLowerCase() + '1'] || 4) : 0;

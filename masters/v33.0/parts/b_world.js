@@ -2488,12 +2488,12 @@
         const gr = x.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, '#1c2a3e'); gr.addColorStop(1, '#0a1018'); x.fillStyle = gr; x.fillRect(0, 0, 256, 512);
         x.textAlign = 'center'; x.fillStyle = '#e8eef6'; x.font = '300 66px sans-serif'; x.fillText('7:12', 128, 112);
         x.font = '18px sans-serif'; x.fillStyle = '#a8b6c8'; x.fillText('Friday', 128, 144);
-        x.fillStyle = 'rgba(236,240,246,0.9)'; x.beginPath(); x.roundRect(14, 186, 228, 118, 16); x.fill();
+        x.fillStyle = 'rgba(236,240,246,0.9)'; x.beginPath(); x.roundRect(14, 186, 228, 137, 16); x.fill();          // (R122: her message is four lines now)
         x.fillStyle = '#2e9e5c'; x.beginPath(); x.roundRect(26, 198, 26, 26, 6); x.fill();
         x.textAlign = 'left'; x.fillStyle = '#1a1e26'; x.font = 'bold 17px sans-serif'; x.fillText('Cheryl', 60, 218);
         x.font = '13px sans-serif'; x.fillStyle = '#6a7280'; x.textAlign = 'right'; x.fillText('now', 230, 218);
         x.textAlign = 'left'; x.fillStyle = '#20242c'; x.font = '15px sans-serif';
-        ['Changed my flight. Going home', 'today. Don\'t come to the', 'airport.'].forEach((ln, j) => x.fillText(ln, 26, 248 + j * 19));
+        ['Good morning, Zavier. I hardly', 'slept. I\'ll skip breakfast.', 'See you in the lobby at', 'nine.'].forEach((ln, j) => x.fillText(ln, 26, 248 + j * 19));      // (R122: she no longer flies home; the words of ch55d6)
         const tx2 = new THREE.CanvasTexture(cv); tx2.colorSpace = THREE.SRGBColorSpace; tx2.anisotropy = 8; madeTex.push(tx2);
         const sm = new THREE.MeshBasicMaterial({ map: tx2, toneMapped: false }); mats.push(sm);
         const scr = new THREE.Mesh(new THREE.PlaneGeometry(W * 0.86, L * 0.9), sm); scr.name = 'his phone\'s lit screen (M7)';
