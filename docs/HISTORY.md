@@ -11020,9 +11020,47 @@ What the baseline contains, by release:
   ships; a pose laid on after the mixer is undone before it is laid again; and a picture tool carries its last light into
   the next room. STILL OPEN at build 154 (docs/V33.0-E5C5-ASKS.md): food stalls and motorbikes near the taxi, the three
   glimpses filmed like the rest, a 4 second hitch as he gets control in his room, the full set of checks on the live build.
-  Build 155 (the hotel lit with its real light, and his R107 to R117: the bodies shaking in the taxi, her gliding walk, the
-  pillar through the taxi, her suitcase's handle, more distance between the two, a standing motion check before every
-  deploy) is being made and is NOT LIVE yet.
+  Build 155 (his R107 to R117: the bodies shaking in the taxi, her gliding walk, the pillar through the taxi, her
+  suitcase's handle, more distance between the two, a standing motion check before every deploy) followed the same day:
+  its entry is the next one. The hotel's real light is not in it.
+- **v33.0 build 155** (22 Dec 2026, deploy `6b2a74f0d57d15e8090c14cf`, 857 of 857 files identical; his R107 to R117,
+  commit f5566037). THE OPENING, HIS ASKS. R107 ("Zavier , and the driver are both vibrating like crazy inside the taxi
+  when they are about to reach the hotel") and R111 ("The moment both cheryl and zavier is first shown in the taxi, they
+  also move back and forth like crazy"), and R108's second half ("And cheryl is gliding with her suitcase and nit actually
+  walking"): all three were MINE, the "nobody snaps" rule of build 152, which read being driven as a body leaping and her
+  hips' centimetres as metres; mended. Her walk is a stroll at the pace her feet really go (0.69 m/s, measured from the
+  planted toe: tools/lab/stance.py), its loop cut where it meets itself. R112 ("And the pillar still clips through the
+  entire taxi that is still unfixed"): his "pillar" was the kerb's street lamp post; I had measured only the porch's
+  columns. The taxi drives in and out as a driver would, clear of the post and of the parked motorbikes. R108 ("Zavier
+  should not say goodnight, only just 'sure, see you tomorrow'"): "Sure, see you tomorrow." R110 ("Do not say we should be
+  asleep, it sounds non platonic"; "And not both rooms under zavier. Each should have booked their own rooms. And cheryl
+  should be behind or walk slightly behind him."): each books their own room (two new lines, `ch55o14`, `ck55o3`). R114
+  ("Cheryl saying its so quiet up here makes absolutely no fucking sense. Its a hotel corridor"): that line gone, "How much
+  further is the hotel?" in its place. R115 ("Increase the distance between zavier and cheryl, dont make them walk so
+  close together"): he ahead, she about two metres behind and aside, in every walk. R113 ("Also the luggage is not even
+  built properly, the handle does not even connect to it"): the suitcase built again with a real telescopic handle joined
+  to it, and heard on its wheels (`u55case`). A phone's lens wider on her at the desk (her head sways 23 cm).
+  THE STANDING MOTION CHECK (R112: "Im tired of repeating the same shit again and again, why cant you fucking make it a sop
+  to check for these sort of jerking problems?"), tools/filmcheck: every film stepped 30 times a second on the built game,
+  21 films in 132 s; tools/netlifydeploy.py refuses a build without its pass. On build 155: the opening 0 faults; 153
+  known in the other films (lens 70, apart 55, snap 12, wall 6, spin 8, glide 2), 4 meant. On the old live build 154, as
+  its proof: NOT PASSED, 588 new (the cab through the lamp post at 33.0 to 33.6 s and the taxi through a parked motorbike
+  at 44.8; snaps of up to a metre in the cab; 401 glides; 26 trembles; 8 doors). FOUND BY IT AND MENDED: the first
+  glimpse's running camera added to the lens's own offset every frame and nothing took it off (0.67 m high at 30 frames a
+  second, 1.34 m at 60, for the rest of the sitting; live from build 121): every film's frame now begins with the lens on
+  its mount; a twitch as the fall's ring closed; his body through room 1203's open door (endings A and B); the two bodies
+  in one another for the mirror film's first half second; twenty small pops in the opening wherever a person went from
+  resting to talking; the startle at each blow eased over a fifth of a second. Three rules of mine written that day put
+  new hitches in and were caught by the next run of the check. THE STUTTER (R109: "There are still so many problems with
+  the opening cutscene, and the pause and stutter is still there") is NOT proved gone: twelve props' unseen sheets made
+  smaller (tools/texslim.py: the finale's pictures 1,046 MB to 712 by tools/texcost.py), and the engine keeps every long
+  frame of a film on the device and lists them on ?diag (main.js stallMark); no lab here shows the pause, so his ?diag
+  screenshot is asked for. HOW THE WORK GOES (R116: "Parallelize your work, this is the fucking 99999th time im saying
+  it"; R117: "Split the easy and routine work to sub agents. Do the hard ones in parallel, dont get bottlenecked by
+  waiting for photos and probes."): his word over "no helpers", now a standing rule in CLAUDE.md. NOT DONE at build 155:
+  the 153 known (the two stand about 1 m apart in the endings and at the mirror, R115; 0.26 m for a moment in ending B at
+  12 s; the endings' 70 small lens steps); the hotel's baked light (all bakes done, not yet judged); the harnesses on the
+  live build. Sheet v191.
 
 ## The sheet, version by version
 
@@ -11032,6 +11070,10 @@ What the baseline contains, by release:
 out): against v190 only VOICE LINES changed: 2 added (`voice.ch55o14`, `voice.ck55o3`), 3 gone (`voice.ch55o9`,
 `voice.zv55o11`, `voice.ch55o13`), 5 changed (`voice.ch55o8`, `voice.zv55o12`, `voice.ck55o1`, `voice.zv55o9`,
 `voice.zv55c0`); the other tabs as v190. Published as a native Google Sheet, 17,759 cells read back, 0 mismatched.
+
+**v190, PUBLISHED 22 Dec 2026** (`masters/v33.0/masterz-text-v190.xlsx`, sha256 b76ee560...8d274c83; id `1KjVrSNILte28Cjhoe35uz3fK1WBXcqW6aa68f9DXxus`): the finale's words written again as talk (his R95 to R98) and the quick moments' and the rhythm game's new words; 17,765 cells read back, 0 mismatched. Its workbook came into the repo with build 153's work (commit 36da6525). Its row-by-row counts against v189 are not on record in any doc (row written 22 Dec 2026 from CLAUDE.md and docs/EDITING-TEXT.md).
+
+**v189** (`masters/v33.0/masterz-text-v189.xlsx`, sha256 b40c876f...ee2897b2b; 22 Dec 2026, made after build 151): the taxi's credit. Its commit (8efc7103) says "published and read back whole", but NO LINK OR SHEET ID is on record anywhere (docs/EDITING-TEXT.md: "v189 has a workbook ... but no record here of a published link"), and its diff against v188 was not written down; v190 took its place the same day.
 
 **v188, PUBLISHED 21 Dec 2026** (`masters/v33.0/masterz-text-v188.xlsx`, sha256 0314bec4...543e224d; id `1he8aGJWL_1nr7kB1hhVbQo0bcuWSNwdW6Ozz6G33aPk`): made by `textsync export` from the tree of episode 5 chapter 5's build 138 (his R55 to R57: the night's own words, no history made up): VOICE LINES 26 added (the opening's talk in the taxi and at the doors, his thought at the second blow, the knock's two, her room's one, the mirror's seven, the four endings' nine) and 3 changed; the other tabs as v187. Uploaded by file reference, read back in one call (tools/sheetgrid.py), 17,645 cells compared, 0 mismatched (tools/sheetcmp.py).
 
