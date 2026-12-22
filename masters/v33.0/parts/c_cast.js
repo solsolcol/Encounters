@@ -87,7 +87,7 @@
     }
     function worldFrame(wdt, st) {
       peopleTick(wdt, st !== 'cine');
-      if (st !== 'cine') { peopleLevels(); lodTick(); }
+      if (st !== 'cine') { facePlay(); peopleLevels(); lodTick(); }
     }
     function worldReset() { worldAt = null; worldRest(); worldPhase('room', false); }
     /* ================================================================ THE PEOPLE LIT LIKE FILM (R32 and R33, 21 Dec 2026: the

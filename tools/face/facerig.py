@@ -146,6 +146,7 @@ if TEX:
     im = np.asarray(Image.open(TEX).convert('RGB'), float) / 255; q = A['uv'][uix]; h_, w_ = im.shape[:2]
     c = im[np.clip((q[:, 1] % 1) * h_, 0, h_ - 1).astype(int), np.clip((q[:, 0] % 1) * w_, 0, w_ - 1).astype(int)]; skin = (c.max(1) > 0.42) & (c[:, 0] > c[:, 2] * 1.12)
     skin |= (np.hypot((U[:, 0] - XM) / 1.3, U[:, 1] - LM[13, 1]) < 0.022) & fru
+    skin |= (np.abs(U[:, 0] - XM) < 0.052) & (U[:, 1] < LM[17, 1]) & (U[:, 1] > LM[152, 1] - 0.062) & (U[:, 2] > LM[152, 2] - 0.075)
 else: skin = np.ones(nu, bool)
 nk = (A['we'] * np.isin(A['jo'], [H, names.index('neck')])).sum(1)[uix]
 zt = min(LM[234, 2], LM[454, 2])
@@ -161,6 +162,11 @@ def lap(sel):
     for k in range(3): np.add.at(ar, f[:, k], aa)
     return L, np.maximum(ar, 1e-9)
 used = np.zeros(nu, bool); used[ti.ravel()] = True
+# (a hole in the jaw's skin, points the tests above left out with the jaw's all round them, held still and tore a nick under the chin as the
+#  mouth opened: any patch of points shut in by the jaw's own is the jaw's)
+from scipy.sparse.csgraph import connected_components as _cc
+_e = np.vstack([ti[:, [0, 1]], ti[:, [1, 2]], ti[:, [2, 0]]]); _k = ~jfree[_e[:, 0]] & ~jfree[_e[:, 1]]; _g = sp.csr_matrix((np.ones(_k.sum()), (_e[_k, 0], _e[_k, 1])), shape=(nu, nu)); _n, _lb = _cc(_g, directed=False)
+_sz = np.bincount(_lb[~jfree], minlength=_n); _hole = ~jfree & (_sz[_lb] < 700) & (U[:, 1] < LM[2, 1]) & (U[:, 1] > LM[152, 1] - 0.05) & (U[:, 2] > LM[152, 2] - 0.05) & (np.abs(U[:, 0] - XM) < 0.05); print('the jaw: holes filled', int(_hole.sum()), 'points'); jfree = jfree | _hole
 free = free | jfree
 L0, AR = lap(free & used)
 def solve(fix, val, order=2, sel=None):                # fix: mask of held points; val: (nu, k) their values; the rest of the free skin as smooth as can be
@@ -239,6 +245,14 @@ brows('browUp', lambda u: [0.0, 5.0 - 0.8 * abs(u - 0.6), 0.4])
 brows('worry', lambda u: [-1.6 * (1 - u) ** 2, 4.4 * (1 - u) ** 1.6 - 1.0 * u, 0.5 * (1 - u)])
 # ------------------------------------------------------------------ 6 · the eyes: the skin of the front as a height map, so a lid slides over the ball
 from scipy.interpolate import griddata
+# (the painted lashes were ridges in the skin too: round each eye, over the lid's edge, the skin is smoothed first, its border held)
+_I = np.concatenate([ti[:, 0], ti[:, 1], ti[:, 2], ti[:, 1], ti[:, 2], ti[:, 0]]); _J = np.concatenate([ti[:, 1], ti[:, 2], ti[:, 0], ti[:, 0], ti[:, 1], ti[:, 2]]); _A = sp.csr_matrix((np.ones(len(_I)), (_I, _J)), shape=(nu, nu)); _A.data[:] = 1; _d = np.maximum(np.asarray(_A.sum(1)).ravel(), 1)
+_w = np.zeros(nu)
+for E in EYES:
+    u_ = (U[:, 0] - E['x0']) / E['w']; h_ = U[:, 1] - np.interp(U[:, 0], *E['U']); _w = np.maximum(_w, smo((h_ - 0.0002) / 0.0006) * smo((0.0088 - h_) / 0.0022) * smo((u_ + 0.24) / 0.08) * smo((1.24 - u_) / 0.08))
+_w *= fru; U0_ = U.copy()
+for _ in range(60): U[:, 2] += _w * 0.6 * ((_A @ U[:, 2]) / _d - U[:, 2])
+print('lids smoothed: most', round(float(np.abs(U[:, 2] - U0_[:, 2]).max()) * 1000, 2), 'mm')
 for E in EYES:
     x0, x1 = E['x0'] - 0.010, E['x1'] + 0.010; y0, y1 = E['cy'] - 0.016, E['cy'] + 0.022
     m = fru & (U[:, 0] > x0) & (U[:, 0] < x1) & (U[:, 1] > y0) & (U[:, 1] < y1); ids = np.where(m)[0]; Q = U[ids]
@@ -251,10 +265,14 @@ for E in EYES:
     # (her lashes are paint on the lid's own skin, up to 4 mm over its edge: stretched with it they smeared over the whole closed lid.
     #  They keep their own height at the edge that comes down, and only the clean skin above them stretches)
     bl_ = np.minimum(0.0043 * np.clip(np.minimum(u, 1 - u) / 0.16, 0.15, 1), 0.62 * (Cy - Uy)); hb_ = np.clip(y - Uy, 0, None)
-    lidy = np.where(hb_ < bl_, My + 0.80 * hb_, My + 0.80 * bl_ + (hb_ - bl_) / np.maximum(Cy - Uy - bl_, 1e-5) * (Cy - My - 0.80 * bl_))
+    lidy = My + hb_ / np.maximum(Cy - Uy, 1e-5) * (Cy - My)            # (since lidpaint.py cleaned the whole lid, it stretches evenly)
     ny = np.where(lid, lidy, np.where(ball, My - 0.0001, np.where(lo, y + (My - Ly) * smo(1 - (Ly - y) / 0.006), y))); ny = y + (ny - y) * win
-    nz = zs(x, ny); nz = np.where(np.isnan(nz), z, nz); bul = 0.0011 * np.sin(np.pi * np.clip(u, 0, 1)) ** 0.7
-    nz = np.where(lid, nz + bul * a, np.where(ball, nz - 0.0016 * win, np.where(lo, nz + 0.2 * mm * win, z))); nz = z + (nz - z) * win
+    nz = zs(x, ny); nz = np.where(np.isnan(nz), z, nz)
+    # the closed lid lies over the ball: the ball's own surface (a quadratic through its painted skin), 0.8 mm of lid on it, running into the skin at the fold
+    B_ = np.where(ball & (u > 0.12) & (u < 0.88))[0]; qx_, qy_ = x - (E['x0'] + E['x1']) / 2, y - E['cy']; M_ = lambda i, yy: np.stack([np.ones(len(yy)), qx_[i], yy, qx_[i] ** 2, yy ** 2, qx_[i] * yy], 1)
+    co_, *_ = np.linalg.lstsq(M_(B_, qy_[B_]), z[B_], rcond=None); al_ = np.arange(len(x)); zb_ = M_(al_, ny - E['cy']) @ co_ + 0.0008 * np.sin(np.pi * np.clip(u, 0.02, 0.98)) ** 0.5; t_ = np.clip((ny - My) / np.maximum(Cy - My, 1e-5), 0, 1)
+    k_ = smo((t_ - 0.45) / 0.55); sd_ = smo((0.5 - np.abs(np.clip(u, 0, 1) - 0.5)) / 0.12); lz_ = np.maximum(zb_, zs(x, np.clip(ny, None, None))) if False else zb_ * (1 - k_) + np.where(np.isnan(zs(x, ny)), z, zs(x, ny)) * k_; lz_ = nz * (1 - sd_) + lz_ * sd_
+    nz = np.where(lid, lz_, np.where(ball, nz - 0.0016 * win, np.where(lo, nz + 0.2 * mm * win, z))); nz = z + (nz - z) * win
     d = np.zeros((len(ids), 3)); d[:, 1] = ny - y; d[:, 2] = nz - z; MD[ids, mi['blink']] = d
     # the upper lid raised (fear): the lid's edge up, its fold folding over it
     dy = 1.5 * mm * a ** 0.8 * lid * win + 0.0 * y; MD[ids, mi['lidUp'], 1] = dy; bl = ball & (y > Uy - 0.0022); MD[ids[bl], mi['lidUp'], 1] = (1.5 * mm * smo(1 - (Uy - y) / 0.0022) * win)[bl]
@@ -267,6 +285,16 @@ for E in EYES:
         qx, qy = x + dx * gw, y + dyy * gw; qz = zs(qx, qy); qz = np.where(np.isnan(qz), z, qz); d = np.stack([qx - x, qy - y, (qz - z) * (gw > 0)], 1); MD[ids, mi[nm]] = d
     # (looking up or down takes the lids a little with it: laid by the player of the face, never here)
     print('eye', 'iris radius mm', round(ir * 1000, 2), 'opening', round((np.interp(ic[0], *E['U']) - np.interp(ic[0], *E['L'])) * 1000, 2), 'lid skin', int(lid.sum()), 'ball', int(ball.sum()))
+# (the light on the lids: the painted lashes were bumps in the skin's own normals too, and stayed on the closed lid as streaks: round each
+#  eye the normals are the smoothed skin's own)
+fn = np.cross(U[ti[:, 1]] - U[ti[:, 0]], U[ti[:, 2]] - U[ti[:, 0]]); vn = np.zeros((nu, 3))
+for k in range(3): np.add.at(vn, ti[:, k], fn)
+I_ = np.concatenate([ti[:, 0], ti[:, 1], ti[:, 2], ti[:, 1], ti[:, 2], ti[:, 0]]); J_ = np.concatenate([ti[:, 1], ti[:, 2], ti[:, 0], ti[:, 0], ti[:, 1], ti[:, 2]]); AD = sp.csr_matrix((np.ones(len(I_)), (I_, J_)), shape=(nu, nu)); AD.data[:] = 1; dg = np.maximum(np.asarray(AD.sum(1)).ravel(), 1)
+vn /= np.maximum(np.linalg.norm(vn, axis=1, keepdims=True), 1e-12)
+for _ in range(26): vn = 0.35 * vn + 0.65 * (AD @ vn) / dg[:, None]; vn /= np.maximum(np.linalg.norm(vn, axis=1, keepdims=True), 1e-12)
+kn_ = np.zeros(nu)
+for E in EYES: cx = (E['x0'] + E['x1']) / 2; kn_ = np.maximum(kn_, 1 - smo((np.hypot((U[:, 0] - cx) / 1.35, U[:, 1] - E['cy'] - 0.002) - 0.0125) / 0.006))
+kn_ *= fru; NN = A['nor'] * (1 - kn_[inv])[:, None] + vn[inv] * kn_[inv][:, None]; A['nor'] = NN / np.maximum(np.linalg.norm(NN, axis=1, keepdims=True), 1e-9)
 # ------------------------------------------------------------------ 7 · THE MOUTH BEHIND THE LIPS (one small mesh, its colours in its vertices)
 o = np.argsort(U[inv[up_ids], 0]); ring = inv[up_ids][o]; _, k = np.unique(np.round(U[ring, 0] / 0.0006).astype(int), return_index=True); ring = ring[k]
 ringL = inv[lo_ids][np.argsort(U[inv[lo_ids], 0])]; tl = cKDTree(U[ringL]); ringL = ringL[tl.query(U[ring])[1]]
@@ -303,6 +331,24 @@ def tongue():
         X = a * w_; rows.append((np.stack([XM + X, np.full(15, float(lipY(XM)) + dy) - 0.0032 * a ** 2 - 0.0008 * np.exp(-(a / 0.12) ** 2), np.full(15, ZLIP + dz) - 0.003 * a ** 2], 1), np.array([0.42, 0.16, 0.15]) * k, 0.92))
     return strip(rows)
 add(tongue())
+nMouth = sum(len(v) for v in MV); LASH = []
+rs = np.random.RandomState(7)
+def lashes(E):                                         # each a blade of two triangles: root on the lid's edge, up and out, longer to the outer corner
+    ids = np.where(fru & (np.abs(U[:, 0] - (E['x0'] + E['x1']) / 2) < E['w'] * 0.75) & (np.abs(U[:, 1] - E['cy']) < 0.02))[0]; Q = U[ids]; V, C, T, R = [], [], [], []
+    n = 58; outer = E['s']
+    for i in range(n):
+        u = (i + 0.5 + rs.uniform(-0.35, 0.35)) / n; u = 0.05 + 0.95 * u; x = E['x0'] + E['w'] * u; o_ = u if outer > 0 else 1 - u      # 0 at the nose's side, 1 at the ear's
+        y = np.interp(x, *E['U']); z = griddata(Q[:, :2], Q[:, 2], [[x, y]], method='nearest')[0]
+        L = (4.0 + 3.6 * o_ ** 0.8 - 1.2 * np.clip((o_ - 0.92) / 0.08, 0, 1)) * mm * rs.uniform(0.82, 1.1) * (0.6 + 0.4 * np.clip(o_ / 0.12, 0, 1)); fan = outer * (o_ - 0.42) * 0.95 + rs.uniform(-0.10, 0.10)
+        root = np.array([x, y + 0.0001, z + 0.0003]); d0 = np.array([fan * 0.8, 0.10, 1.0]); d1 = np.array([fan, 0.95, 0.55]); d0 /= np.linalg.norm(d0); d1 /= np.linalg.norm(d1); w_ = 0.00017
+        mid = root + d0 * L * 0.42; tip = mid + d1 * L * 0.60; sx = np.array([w_, 0, 0]); k = len(V); V += [root - sx, root + sx, mid - sx * 0.7, mid + sx * 0.7, tip]; C += [[0.012, 0.009, 0.008]] * 5; T += [[k, k + 1, k + 2], [k + 1, k + 3, k + 2], [k + 2, k + 3, k + 4]]; R += [(x, y)] * 5
+    # the lid's own dark line, the lashes' roots: a band 0.5 mm deep along the edge
+    xs = np.linspace(E['x0'] + 0.02 * E['w'], E['x1'] - 0.02 * E['w'], 34); ys = np.interp(xs, *E['U']); zz = griddata(Q[:, :2], Q[:, 2], np.stack([xs, ys], 1), method='nearest'); k = len(V)
+    for x, y, z in zip(xs, ys, zz): V += [np.array([x, y - 0.00022, z + 0.00012]), np.array([x, y + 0.00030, z + 0.00042])]; C += [[0.016, 0.011, 0.010]] * 2; R += [(x, y)] * 2
+    for i in range(len(xs) - 1): a, b, c_, d_ = k + 2 * i, k + 2 * i + 1, k + 2 * i + 2, k + 2 * i + 3; T += [[a, c_, b], [b, c_, d_]]
+    return np.array(V), np.array(C), np.array(T), np.array(R)
+for E in EYES:
+    v_, c_, t_, r_ = lashes(E); n_ = sum(len(q) for q in MV); MV.append(v_); MC.append(c_); MW.append(np.zeros(len(v_))); MT.append(t_ + n_); LASH.append((n_, len(v_), r_, E))
 MV, MC, MW, MT = np.vstack(MV), np.vstack(MC), np.concatenate(MW), np.vstack(MT)
 def turnP(Pp, w):
     a = TH * w; c, s_ = np.cos(a), np.sin(a); y, z = Pp[:, 1] - TMJ[1], Pp[:, 2] - TMJ[2]; return np.stack([np.zeros(len(Pp)), c * y - s_ * z - y, s_ * y + c * z - z], 1)
@@ -312,12 +358,20 @@ tr = cKDTree(np.vstack([pu, pl])); allr = np.concatenate([ring, ringL]); d, i = 
 nl = len(ring)
 for nm in ('wide', 'round', 'press', 'smile'): MM[:, mi[nm]] = MD[allr[i], mi[nm]] * f[:, None]
 for r0, src_ in ((0, ring), (nl * 6 + nl * 5, ringL)): MM[r0:r0 + nl] = MD[src_]              # the very edge: the lips' own, exactly
+MM[nMouth:] = 0
+KU = {}
+for n_, k_, r_, E in LASH:                             # a lash goes where its root's lid goes, and turns down as the lid closes
+    m = fru & (np.abs(U[:, 0] - (E['x0'] + E['x1']) / 2) < E['w'] * 0.7) & (U[:, 1] >= np.interp(U[:, 0], *E['U']) - 2e-5) & (U[:, 1] < np.interp(U[:, 0], *E['U']) + 0.0011); ids = np.where(m)[0]
+    d_, j_ = cKDTree(U[ids][:, :2]).query(r_, k=3); w_ = 1 / (d_ + 1e-5); w_ /= w_.sum(1, keepdims=True); sl = slice(n_, n_ + k_)
+    for nm in ('blink', 'lidUp', 'browUp', 'worry'): MM[sl, mi[nm]] = (MD[ids[j_], mi[nm]] * w_[..., None]).sum(1)
+    q = MV[sl]; zr = np.interp(q[:, 0], np.linspace(E['x0'], E['x1'], 9), [q[np.abs(q[:, 0] - x).argsort()[:6], 2].min() for x in np.linspace(E['x0'], E['x1'], 9)]); rx, ry = r_[:, 0], r_[:, 1]
+    up = q[:, 1] - ry; MM[sl, mi['blink'], 1] -= 1.55 * np.clip(up, 0, None)                 # (closed, they lie down over the lower lid)
 # ------------------------------------------------------------------ 8 · out: the pieces that move, the rest, the mouth
 F = MD[inv]; mv = (np.abs(F).max(2) > 2e-6).any(1); tm = mv[ix].any(1)
 def piece(sel):
     f = ix[sel]; v = np.unique(f); r = np.full(N, -1, np.int64); r[v] = np.arange(len(v)); return v, r[f]
 vf, tf = piece(tm); vb, tb = piece(~tm); un_ = lambda p: p / SC - np.array([0, 1, 0])
-print('face', len(vf), 'verts', len(tf), 'tris; the rest', len(vb), 'verts', len(tb), 'tris; mouth', len(MV), 'verts')
+print('face', len(vf), 'verts', len(tf), 'tris; the rest', len(vb), 'verts', len(tb), 'tris; mouth and lashes', len(MV), 'verts', len(MT), 'tris')
 for k, m in enumerate(MORPHS): print('  ', m, 'moves', int((np.abs(F[:, k]).max(1) > 2e-6).sum()), 'points, at most', round(float(np.linalg.norm(F[:, k], axis=1).max()) * 1000, 2), 'mm')
 np.savez_compressed(out, morphs=np.array(MORPHS), names=D['names'], ibm=D['ibm'], sc=SC,
     f_pos=un_(A['pos'][vf]), f_nor=A['nor'][vf], f_uv=A['uv'][vf], f_jo=A['jo'][vf], f_we=A['we'][vf], f_ix=tf, f_m=F[vf] / SC,

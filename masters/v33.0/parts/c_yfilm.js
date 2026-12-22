@@ -283,7 +283,7 @@
        apart, so the shots that look at her stand behind her chair: her bowed head and hair, never her face or her hands
        (R17) */
     function dozeF(C, ry, t) {
-      const df = SEAT55.dozeDf, P = cast.cheryl;
+      const df = SEAT55.dozeDf, P = cast.cheryl; if (P) P.faceDoze = true;            // (R69: her eyes shut, c_zface.js)
       standF(P, C[0] + Math.sin(ry) * df, C[2] + Math.cos(ry) * df, ry, dozeT(t), TAKES.cheryl.doze, SEAT55.dozeDy);
       const L = SEAT55.dozeLook;
       if (L && P && P.ready && P.head) { P.group.updateWorldMatrix(true, true); P.head.getWorldPosition(_seV);
