@@ -35,6 +35,7 @@
   u55heart: ['u55heart', 1],        // loop, 1.23 s, cue ~0.7: DON'T MOVE: his heartbeat (a loop)
   u55herbreath: ['u55herbreath', 1],// loop, 7.63 s, cue ~0.7: Cheryl's fear heard (R33's E3): her breathing, close, while she is frightened beside him (a loop)
   u55herwalk: ['u55herwalk', 1],    // fx, 3.27 s, cue ~0.8: Cheryl's footsteps on the carpet as she hurries (R33's E3); its hit at 2.19 s
+  u55case: ['u55case', 1],          // fx, 3.48 s, cue ~0.3: her suitcase rolling behind her on its wheels (R108, R113), a steady low rumble with a click at each tile joint; cued once a walk of hers, under her steps
   u55ice: ['u55ice', 1],            // fx, 2.89 s, cue ~0.8: the ice machine down the corridor (the chapter clock); its hit at 0.04 s
   u55inhale: ['u55inhale', 1],      // fx, 1.01 s, cue ~0.8: HOLD YOUR BREATH: the breath taken; its hit at 0.24 s
   u55knock: ['u55knock', 1],        // fx, 1.74 s, cue ~0.8: her knock on his door; its hit at 0.83 s

@@ -10,17 +10,21 @@
      door    someone's skin inside a door's leaf as it swings
      car     anything drawn on the street inside the taxi
      apart   the two of them nearer each other than friends stand (R115)
+     left    the lens left off its mount when the film ends (the first glimpse's bob left it up to 1.3 m high for the rest of the sitting, live from build 121 to 154)
    What is meant is named in allow.json, one moment at a time with its reason; never a whole kind. */
 (NAME, OPT) => {
   const V = (x, y, z) => new THREE.Vector3(x, y, z), FM = FILMSAPI.films, S0 = new Set(), LX = new Set(['X']), LP = new Set(['P']), FPS = OPT.fps || 30, dt = 1 / FPS;
   const at = (x, z, ry) => { yaw.position.set(x, EYE, z); yaw.rotation.y = ry; pitch.rotation.x = 0; yaw.updateMatrixWorld(true); };
+  const fallClock = (T, held) => { const FS = FILMSAPI.FALLSLOW || { k: 0.24, w: 0.62 }, win = typeof QUICK55 !== 'undefined' ? QUICK55.fall : 2.4, t1 = T.trip + Math.min(FS.w, FS.k * win); return (t) => { if (t >= t1 && FILMSAPI.FALL55 && FILMSAPI.FALL55.res === null) FILMSAPI.FALL55.res = held; return t >= T.trip && t < t1 ? FS.k : 1; }; };
   const FILMS = {
     open: () => [FM.open(OP55), OP55],
     knock: () => { at(2.3, -24.4, 3.1); const T = knockClock(S0, FM.knockLead()); return [FM.knock(T), T]; },
     knockH: () => { at(5.2, -26.2, 1.5); const T = knockClock(new Set(['H']), FM.knockLead()); return [FM.knock(T), T]; },
     knockB: () => { const T = knockClockB(S0); return [FM.knockB(T), T]; }, knockBP: () => { const T = knockClockB(LP); return [FM.knockB(T), T]; },
     glimpse1: () => { at(5.4, -29.4, 0); return [FM.glimpse(1, GL55), GL55]; }, glimpse2: () => { at(5.4, -29.4, 1.5); return [FM.glimpse(2, GL55), GL55]; }, glimpse3: () => { at(5.4, -29.4, 3.1); return [FM.glimpse(3, GL55), GL55]; },
-    mirror: () => { at(5.4, -29.4, 1.5); return [FM.mirror(MR55), MR55]; },
+/* (her fall: the quick moment slows the film's own clock to FALLSLOW.k for as long as its ring is open (main.js: an eventWait's `slow`), and the answer then picks how it goes on: stepped
+       at full pace the fall read four times as fast as anyone sees it. Missed, and held) */
+    mirror: () => { at(5.4, -29.4, 1.5); return [FM.mirror(MR55), MR55, fallClock(MR55, false)]; }, mirrorHeld: () => { at(5.4, -29.4, 1.5); return [FM.mirror(MR55), MR55, fallClock(MR55, true)]; },
     mirrorB: () => { const T = mirrorClockB(S0); return [FM.mirrorB(T, false), T]; }, mirrorBx: () => { const T = mirrorClockB(LX); return [FM.mirrorB(T, true), T]; },
     close: () => [FM.close(CL55), CL55] };
   for (const k of ['A', 'B', 'C', 'D']) { FILMS['end' + k] = () => { const T = endClock(k, S0); return [FILMSAPI.end(k, T, S0), T]; }; FILMS['end' + k + 'x'] = () => { const T = endClock(k, LX); return [FILMSAPI.end(k, T, LX), T]; }; }
@@ -29,11 +33,11 @@
   const B = {}; for (const w of who) { const P = cast[w]; B[w] = { head: P.head || bone(P, /head$/i), hips: bone(P, /hips$/i), handL: bone(P, /lefthand$/i), handR: bone(P, /righthand$/i), footL: bone(P, /leftfoot$/i), footR: bone(P, /rightfoot$/i) }; }
   const PARTS = ['head', 'hips', 'handL', 'handR', 'footL', 'footR'], SNAP = { head: 16, hips: 14, handL: 46, handR: 46, footL: 75, footR: 75 }, F = [], q = V(), inv = new THREE.Matrix4();
   const fault = (kind, w, t, amt, note = '') => { const L = F[F.length - 1], same = F.filter(f => f.kind === kind && f.who === w && f.note === note).pop(); if (same && t - same.t1 < 0.45) { same.t1 = +t.toFixed(2); same.n++; if (kind === 'apart' ? amt < same.worst : amt > same.worst) same.worst = +amt.toFixed(2); } else F.push({ kind, who: w, t0: +t.toFixed(2), t1: +t.toFixed(2), n: 1, worst: +amt.toFixed(2), note }); };
-  const t00 = performance.now(); let X, T; [X, T] = FILMS[NAME](); X.begin(F1.api, F1.s); const END = T.end != null ? T.end : T.stop, R = [];
+  const t00 = performance.now(); let X, T, CL; camera.position.set(0, 0, 0); if (NAME !== 'open' && typeof WORLD !== 'undefined') { try { if (WORLD.cabAt) WORLD.cabAt(null); if (WORLD.taxiAt) WORLD.taxiAt(null); } catch (e) { /* a chapter without a taxi */ } } [X, T, CL] = FILMS[NAME](); X.begin(F1.api, F1.s); const END = T.end != null ? T.end : T.stop, R = [];
   /* ---- the street's own triangles by the metre, for the taxi: everything that stands still, once; what moves, as it is at each moment */
   let CARS = null; const CARBOX = { L: 2.25, W: 0.93, y0: 0.25, y1: 1.5 };
   const part = (m, g) => { for (let o = m; o; o = o.parent) if (o === g) return true; return false; }, shown = (m) => { for (let o = m; o; o = o.parent) if (!o.visible) return false; return true; };
-  const thin = (m) => { const M = Array.isArray(m.material) ? m.material[0] : m.material; return !M || (M.transparent && M.depthWrite === false) || M.isShaderMaterial && M.transparent; };
+  const thin = (m) => { const M = Array.isArray(m.material) ? m.material[0] : m.material; if (!M || M.blending === THREE.AdditiveBlending || (M.transparent && M.opacity < 0.4)) return true; const g = m.geometry; if (!g.boundingBox) g.computeBoundingBox(); const b = g.boundingBox; return Math.min(b.max.x - b.min.x, b.max.y - b.min.y, b.max.z - b.min.z) < 0.004; };   // (light, glass haze and flat cards are no body)
   function carsAt(t) {
     const cab = typeof cabG !== 'undefined' && cabG.visible, g = cab ? cabG : WORLD.taxi; if (!g || !g.visible) return; const th = cab ? (CAB.th || 0) : -g.rotation.y, cx = g.position.x, cy = g.position.y, cz = g.position.z, co = Math.cos(th), sn = Math.sin(th);
     if (!CARS) { let r = WORLD.taxi; while (r.parent) r = r.parent; CARS = { root: r, still: new Map() }; }
@@ -55,22 +59,30 @@
       for (const w of who) { const P = cast[w]; if (P.hidden || !P.group.visible) continue; const g = P.group.position; if (Math.hypot(g.x - hx, g.z - hz) > 1.6) continue; let n = 0; P.group.updateWorldMatrix(true, true);
         P.group.traverse(o => { if (!o.isSkinnedMesh || !o.visible || !o.geometry.attributes.position) return; const N = o.geometry.attributes.position.count, s = Math.max(1, Math.floor(N / 700)); for (let i = 0; i < N; i += s) { o.getVertexPosition(i, DV); DV.applyMatrix4(o.matrixWorld).applyMatrix4(inv); if (DV.z > 0 && DV.z < 0.93 && DV.y > 0.02 && DV.y < 2.05 && Math.abs(DV.x) < 0.02) n++; } });
         if (n > 1) fault('door', w, t, n, 'door ' + no); } } }
+  /* (someone is RIDING in the taxi's cabin this frame: the film's own word for it, each frame. The cabin merely being drawn is not that: an open lab's paused opening shows it
+     between two films, and every check that steps aside for the cabin stepped aside for whole films: five runs on 22 Dec read 'no fault' where there were thirty) */
+  const RIDING = () => typeof cabG !== 'undefined' && cabG.visible && who.some(w => cast[w].carried);
   /* ---- a person's middle inside something solid */
-  const SOL = OPT.solids ? OPT.solids() : null;
-  function wallsAt(t) { if (!SOL) return; for (const w of who) { const P = cast[w]; if (P.hidden || !P.group.visible || (typeof cabG !== 'undefined' && cabG.visible)) continue; const g = P.group.position; for (const b of SOL) if (g.x > b[0] + 0.02 && g.x < b[1] - 0.02 && g.z > b[2] + 0.02 && g.z < b[3] - 0.02) fault('wall', w, t, Math.min(g.x - b[0], b[1] - g.x, g.z - b[2], b[3] - g.z) * 100, 'solid at x ' + ((b[0] + b[1]) / 2).toFixed(1) + ', z ' + ((b[2] + b[3]) / 2).toFixed(1)); } }
+  /* (the chapter's own solids, as they stand at that moment: a door's goes under the floor while it is open. A body is a disc 0.17 m across its middle; seated or lying, it is in its seat) */
+  const SB = new THREE.Box3(), SOLS = typeof solids !== 'undefined' ? solids : [];
+  function wallsAt(t) { if (RIDING()) return; const L = who.map(w => cast[w]).filter(P => !P.hidden && P.group.visible && !/Sit|Doze|Cry_Seated|Chair|Lying|Fall|Stand_Up/i.test(P.cur || '')); if (!L.length) return;
+    for (const s of SOLS) { if (s.position.y < -1) continue; s.updateWorldMatrix(true, false); SB.setFromObject(s); if (SB.max.y < 0.3 || SB.min.y > 1.3) continue;
+      for (const P of L) { const g = P.group.position, dx = Math.max(SB.min.x - g.x, 0, g.x - SB.max.x), dz = Math.max(SB.min.z - g.z, 0, g.z - SB.max.z), d = Math.hypot(dx, dz); if (d < 0.17) fault('wall', P === cast.cheryl ? 'cheryl' : P === cast.zavier ? 'zavier' : 'someone', t, (0.17 - d) * 100, 'cm into the solid at x ' + ((SB.min.x + SB.max.x) / 2).toFixed(1) + ', z ' + ((SB.min.z + SB.max.z) / 2).toFixed(1)); } } }
   /* ---- the film, step by step */
   let seg = null, i = 0; const LK = [];
-  for (let t = 0; t < END - 0.02; t += dt, i++) {
-    X.frame(t); const cut = seg != null && F1.seg !== seg; seg = F1.seg; const cab = typeof cabG !== 'undefined' && cabG.visible; if (cab) { cabG.updateMatrixWorld(true); inv.copy(cabG.matrixWorld).invert(); }
+  for (let t = 0; t < END - 0.02; t += dt * (CL ? CL(t) : 1), i++) {
+    X.frame(t); const cut = seg != null && F1.seg !== seg; seg = F1.seg; const cab = RIDING(); if (cab) { cabG.updateMatrixWorld(true); inv.copy(cabG.matrixWorld).invert(); }
     const r = { t, cut, cab, P: {} }; const cp = Math.cos(pitch.rotation.x); LK.push([yaw.position.x, yaw.position.y, yaw.position.z, -Math.sin(yaw.rotation.y) * cp, Math.sin(pitch.rotation.x), -Math.cos(yaw.rotation.y) * cp, camera.fov]);
     for (const w of who) { const P = cast[w]; if (P.hidden || !P.group.visible) continue; P.group.updateMatrixWorld(true); const o = { g: [P.group.position.x, P.group.position.z, P.group.rotation.y] }; for (const k of PARTS) { const b = B[w][k]; if (!b) continue; b.getWorldPosition(q); if (cab) q.applyMatrix4(inv); o[k] = [q.x, q.y, q.z]; } r.P[w] = o; }
     R.push(r); if (i % 3 === 0) { doorsAt(t); wallsAt(t); if (OPT.cars !== false) carsAt(t); }
     const a = r.P.zavier, b = r.P.cheryl; if (a && b && !cab) { const d = Math.hypot(a.g[0] - b.g[0], a.g[1] - b.g[1]); if (d < (OPT.apart || 1.2)) fault('apart', 'the two of them', t, d); } }
   const d2 = (a, b, c) => [c[0] - 2 * b[0] + a[0], c[1] - 2 * b[1] + a[1], c[2] - 2 * b[2] + a[2]], len = (v) => Math.hypot(v[0], v[1], v[2]);
   for (let k = 2; k < R.length; k++) { if (R[k].cut || R[k - 1].cut) continue; const a = LK[k - 2], b = LK[k - 1], c = LK[k], e = len(d2(a, b, c)) * FPS, w = Math.hypot(c[3] - 2 * b[3] + a[3], c[4] - 2 * b[4] + a[4], c[5] - 2 * b[5] + a[5]) * FPS * 57.3, f = Math.abs(c[6] - 2 * b[6] + a[6]) * FPS; if (e > 0.25) fault('lens', 'the camera', R[k].t, e, 'its way, m/s changed in a frame'); if (w > 9) fault('lens', 'the camera', R[k].t, w, 'its look, degrees/s changed in a frame'); if (f > 9) fault('lens', 'the camera', R[k].t, f, 'its zoom'); }
-  for (const w of who) for (const pt of PARTS) { const J = []; for (let k = 2; k < R.length; k++) { const a = R[k - 2].P[w], b = R[k - 1].P[w], c = R[k].P[w]; if (!a || !b || !c || !a[pt] || !b[pt] || !c[pt] || R[k].cut || R[k - 1].cut || R[k].cab !== R[k - 2].cab) { J.push(null); continue; } const v = d2(a[pt], b[pt], c[pt]), m = len(v) * 1000; J.push(v); if (m > SNAP[pt]) fault('snap', w, R[k].t, m, pt); }
+  for (const w of who) for (const pt of PARTS) { const J = []; for (let k = 2; k < R.length; k++) { const a = R[k - 2].P[w], b = R[k - 1].P[w], c = R[k].P[w]; if (!a || !b || !c || !a[pt] || !b[pt] || !c[pt] || R[k].cut || R[k - 1].cut || R[k].cab !== R[k - 2].cab) { J.push(null); continue; } const v = d2(a[pt], b[pt], c[pt]), m = len(v) * 1000; J.push(v); const gv = /hand|foot/.test(pt) ? Math.hypot(c.g[0] - b.g[0], c.g[1] - b.g[1]) * FPS : 0; if (m > SNAP[pt] * (1 + 0.9 * gv)) fault('snap', w, R[k].t, m, pt); }   // (a hand or a foot is thrown further the faster the body goes: a heel coming down from a brisk stride stops from 4 m/s)
     if (/foot/.test(pt)) continue; for (let k = 15; k < J.length; k++) { let fl = 0, s = 0, n = 0; for (let j = k - 14; j <= k; j++) { const u = J[j - 1], v = J[j]; if (!u || !v) continue; n++; s += len(v); if (u[0] * v[0] + u[1] * v[1] + u[2] * v[2] < -1e-6) fl++; } if (n > 9 && fl >= 7 && s / n > (/hand/.test(pt) ? 0.0045 : 0.0025)) fault('buzz', w, R[k + 2] ? R[k + 2].t : R[k].t, s / n * 1000, pt); } }
   for (const w of who) { for (let k = 1; k < R.length; k++) { const a = R[k - 1].P[w], b = R[k].P[w]; if (!a || !b || R[k].cut || R[k].cab) continue; let d = b.g[2] - a.g[2]; d = Math.atan2(Math.sin(d), Math.cos(d)); const s = Math.abs(d) * FPS * 57.3; if (s > 230) fault('spin', w, R[k].t, s); }
-    for (let k = FPS; k < R.length; k += Math.round(FPS / 5)) { const a = R[k - FPS].P[w], c = R[k].P[w]; if (!a || !c || R[k].cab || R[k - FPS].cab) continue; let cutIn = false, lo = 9, hi = -9; const mx = c.g[0] - a.g[0], mz = c.g[1] - a.g[1], m = Math.hypot(mx, mz); if (m < 0.35) continue; for (let j = k - FPS; j <= k; j++) { const o = R[j].P[w]; if (R[j].cut || !o || !o.footL || !o.footR) { cutIn = true; break; } const s = ((o.footL[0] - o.footR[0]) * mx + (o.footL[2] - o.footR[2]) * mz) / m; lo = Math.min(lo, s); hi = Math.max(hi, s); } if (!cutIn && hi - lo < 0.26) fault('glide', w, R[k].t, m, 'metres gone in a second, the feet ' + (hi - lo).toFixed(2) + ' m apart at most'); } }
-  if (X.end) X.end(); return JSON.stringify({ film: NAME, secs: +END.toFixed(1), frames: R.length, ms: Math.round((performance.now() - t00) / R.length * 10) / 10, faults: F });
+    for (let k = FPS; k < R.length; k += Math.round(FPS / 5)) { const a = R[k - FPS].P[w], c = R[k].P[w]; if (!a || !c || R[k].cab || R[k - FPS].cab) continue; let cutIn = false, lo = 9, hi = -9; const mx = c.g[0] - a.g[0], mz = c.g[1] - a.g[1], m = Math.hypot(mx, mz); if (m < 0.35) continue; for (let j = k - FPS; j <= k; j++) { const o = R[j].P[w]; if (R[j].cut || !o || !o.footL || !o.footR) { cutIn = true; break; } const s = ((o.footL[0] - o.footR[0]) * mx + (o.footL[2] - o.footR[2]) * mz) / m; lo = Math.min(lo, s); hi = Math.max(hi, s); } if (!cutIn && hi - lo < Math.min(0.26, 0.38 * m)) fault('glide', w, R[k].t, m, 'metres gone in a second, the feet ' + (hi - lo).toFixed(2) + ' m apart at most'); } }
+  if (X.end) X.end();
+  { const cp = camera.position, cr = camera.rotation, off = cp.length() + Math.abs(cr.x) + Math.abs(cr.y); if (off > 1e-4) fault('left', 'the camera', END, off, 'off its mount as the film ended: ' + [cp.x, cp.y, cp.z, cr.x, cr.y].map(q => +q.toFixed(3)).join(', ')); camera.position.set(0, 0, 0); }
+  return JSON.stringify({ film: NAME, secs: +END.toFixed(1), frames: R.length, ms: Math.round((performance.now() - t00) / R.length * 10) / 10, faults: F });
 }

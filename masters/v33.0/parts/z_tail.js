@@ -52,6 +52,12 @@
       sfx(T.out - 0.25, 'u55taxidoor', 0.6);
       sfx(T.out + 0.2, 'u55taxidoor', 0.38);
       sfx(T.out + 0.35, 'u55carby', 0.34);
+      /* (R108, R113, 22 Dec 2026) HER SUITCASE HEARD wherever she pulls it: its wheels on the porch's stone, across the lobby to the desk, to the lift, and softer on the ninth floor's carpet
+         (u55case, 3.5 s of a steady roll: one a walk, two where the walk is longer) */
+      sfx(T.out + 2.1, 'u55case', 0.26);
+      sfx(T.in - 0.35, 'u55case', 0.28); sfx(T.in + 2.4, 'u55case', 0.22);
+      sfx(T.lift - 0.9, 'u55case', 0.26);
+      sfx(T.hall + 2.5, 'u55case', 0.15); sfx(T.hall + 4.0, 'u55case', 0.15);
       sfx(T.in - 0.35, 'u55liftdoor', 0.24);
       sfx(T.in + 3.7, 'u55liftdoor', 0.18);
       sfx(T.desk + 0.1, 'u55deskbell', 0.42);

@@ -486,7 +486,8 @@
   "fingers": true,
   "chapters": [
    "e4c3",
-   "e5c2"
+   "e5c2",
+   "e5c5"
   ],
   "takes": [
    {
@@ -556,7 +557,8 @@
   "fingers": true,
   "chapters": [
    "e4c3",
-   "e5c2"
+   "e5c2",
+   "e5c5"
   ],
   "takes": [
    {
@@ -588,7 +590,8 @@
   "fingers": true,
   "chapters": [
    "e4c3",
-   "e5c2"
+   "e5c2",
+   "e5c5"
   ],
   "takes": [
    {
@@ -652,7 +655,8 @@
   "fingers": true,
   "chapters": [
    "e4c3",
-   "e5c2"
+   "e5c2",
+   "e5c5"
   ],
   "takes": [
    {
@@ -696,8 +700,7 @@
   "fingers": true,
   "chapters": [
    "e4c3",
-   "e5c2",
-   "e5c5"
+   "e5c2"
   ],
   "takes": [
    {
@@ -3713,7 +3716,7 @@
  {
   "key": "p55cheryl",
   "file": "assets/p55cheryl.glb",
-  "bytes": 2358848,
+  "bytes": 2475384,
   "rig": "meshy",
   "joints": 24,
   "fingers": false,
@@ -3798,13 +3801,31 @@
     "secs": 10.67,
     "kind": "sit",
     "note": "Upright chair sit. From 1.5 s to 8.5 s the right hand goes to the chin and the head drops onto it: use 9.4-10.67 and 0-1.1 only (they join: the take loops). On generated bodies the forearms sink into the thighs in every seated library take: frame above the lap (R17) or e5c3's arm lift (that chapter only). Worn by Lily and Desmond (e5c3), Cheryl in the taxi (e5c5, from p53lily, R14)."
+   },
+   {
+    "take": "Shot_and_Slow_Fall_Backward",
+    "secs": 4.4,
+    "kind": "react",
+    "note": ""
+   },
+   {
+    "take": "Casual_Walk",
+    "secs": 4.17,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Idle",
+    "secs": 5.97,
+    "kind": "stand",
+    "note": ""
    }
   ]
  },
  {
   "key": "p55cherylh",
   "file": "assets/p55cherylh.glb",
-  "bytes": 4365548,
+  "bytes": 4749224,
   "rig": "meshy",
   "joints": 24,
   "fingers": false,
@@ -3823,7 +3844,7 @@
  {
   "key": "p55clerk",
   "file": "assets/p55clerk.glb",
-  "bytes": 1260096,
+  "bytes": 1665924,
   "rig": "mixamo",
   "joints": 66,
   "fingers": true,
@@ -3859,6 +3880,178 @@
     "take": "sway",
     "secs": 9.97,
     "kind": "other",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p55drv",
+  "file": "assets/p55drv.glb",
+  "bytes": 803476,
+  "rig": "mixamo",
+  "joints": 64,
+  "fingers": true,
+  "chapters": [
+   "e5c5"
+  ],
+  "takes": [
+   {
+    "take": "Sitting_Answering_Questions",
+    "secs": 9.67,
+    "kind": "sit",
+    "note": "Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only."
+   },
+   {
+    "take": "Chair_Sit_Idle_M",
+    "secs": 10.67,
+    "kind": "sit",
+    "note": "Upright chair sit. From 1.5 s to 8.5 s the right hand goes to the chin and the head drops onto it: use 9.4-10.67 and 0-1.1 only (they join: the take loops). On generated bodies the forearms sink into the thighs in every seated library take: frame above the lap (R17) or e5c3's arm lift (that chapter only). Worn by Lily and Desmond (e5c3), Cheryl in the taxi (e5c5, from p53lily, R14)."
+   }
+  ]
+ },
+ {
+  "key": "p55walkc",
+  "file": "assets/p55walkc.glb",
+  "bytes": 1247328,
+  "rig": "mixamo",
+  "joints": 66,
+  "fingers": true,
+  "chapters": [
+   "e5c5"
+  ],
+  "takes": [
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "seiza",
+    "secs": 7.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "prostrate",
+    "secs": 6.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "armsopen",
+    "secs": 8.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.03,
+    "kind": "walk",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p55walkf",
+  "file": "assets/p55walkf.glb",
+  "bytes": 1433716,
+  "rig": "mixamo",
+  "joints": 66,
+  "fingers": true,
+  "chapters": [
+   "e5c5"
+  ],
+  "takes": [
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "seiza",
+    "secs": 7.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "prostrate",
+    "secs": 6.97,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.07,
+    "kind": "walk",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "key": "p55zav",
+  "file": "assets/p55zav.glb",
+  "bytes": 2598384,
+  "rig": "mixamo",
+  "joints": 66,
+  "fingers": true,
+  "chapters": [
+   "e5c5"
+  ],
+  "takes": [
+   {
+    "take": "Walking",
+    "secs": 1.03,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Chair_Sit_Idle_M",
+    "secs": 10.67,
+    "kind": "sit",
+    "note": "Upright chair sit. From 1.5 s to 8.5 s the right hand goes to the chin and the head drops onto it: use 9.4-10.67 and 0-1.1 only (they join: the take loops). On generated bodies the forearms sink into the thighs in every seated library take: frame above the lap (R17) or e5c3's arm lift (that chapter only). Worn by Lily and Desmond (e5c3), Cheryl in the taxi (e5c5, from p53lily, R14)."
+   },
+   {
+    "take": "Listening_Gesture",
+    "secs": 9.33,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Step_Back",
+    "secs": 0.87,
+    "kind": "other",
+    "note": ""
+   },
+   {
+    "take": "Catching_Breath",
+    "secs": 7.0,
+    "kind": "react",
+    "note": ""
+   },
+   {
+    "take": "Long_Breathe_and_Look_Around",
+    "secs": 11.27,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Tremble",
+    "secs": 4.97,
+    "kind": "react",
+    "note": ""
+   },
+   {
+    "take": "Idle",
+    "secs": 5.97,
+    "kind": "stand",
     "note": ""
    }
   ]

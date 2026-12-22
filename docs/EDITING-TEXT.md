@@ -11,7 +11,24 @@ text comes up at all — the reply carries the full URL, not the version
 number alone. He reads these on his phone; a number he has to go hunting
 for in Drive is not a link.
 
-**THE CURRENT SHEET (21 Dec 2026): Master Z's Encounters — GAME TEXT v187 (edit here)**, id `1QXGHMPAXLcFfBBkXfSx1wmdRZWbGAcpQd9OYAro6zT4`
+**THE CURRENT SHEET (22 Dec 2026): Master Z's Encounters — GAME TEXT v191 (edit here)**, id
+`1cXurUJJI181-Ll4QVNxQhOXh7oLMziCTf4vNSNyNgAU`
+(<https://docs.google.com/spreadsheets/d/1cXurUJJI181-Ll4QVNxQhOXh7oLMziCTf4vNSNyNgAU/edit>; v190 with build 155's
+words, the opening's talk (R108, R110, R114): "Sure, see you tomorrow" with no goodnight, each of the two with their
+own booking, "it's so quiet up here" taken out (VOICE LINES 2 added: `voice.ch55o14`, `voice.ck55o3`; 3 gone:
+`voice.ch55o9`, `voice.zv55o11`, `voice.ch55o13`; 5 changed: `voice.ch55o8`, `voice.zv55o12`, `voice.ck55o1`,
+`voice.zv55o9`, `voice.zv55c0`; nothing else); 17,759 cells read back by `tools/sheetgrid.py` and
+`tools/sheetcmp.py`, mismatched 0). The one before it, v190, id `1KjVrSNILte28Cjhoe35uz3fK1WBXcqW6aa68f9DXxus`
+(<https://docs.google.com/spreadsheets/d/1KjVrSNILte28Cjhoe35uz3fK1WBXcqW6aa68f9DXxus/edit>; the finale's words
+written again as talk (R95 to R98) and the quick moments' and the rhythm game's new words; 17,765 cells read back,
+mismatched 0). v189 has a workbook (`masters/v33.0/masterz-text-v189.xlsx`) but no record here of a published link.
+Before it, v188, id `1he8aGJWL_1nr7kB1hhVbQo0bcuWSNwdW6Ozz6G33aPk`
+(<https://docs.google.com/spreadsheets/d/1he8aGJWL_1nr7kB1hhVbQo0bcuWSNwdW6Ozz6G33aPk/edit>; v187 with build 138's
+words, the 26 new lines of the night itself (R55 to R57: VOICE LINES 26 added, 3 changed); 17,645 cells read back,
+mismatched 0). The one before it, v187, id `1QXGHMPAXLcFfBBkXfSx1wmdRZWbGAcpQd9OYAro6zT4`
+(<https://docs.google.com/spreadsheets/d/1QXGHMPAXLcFfBBkXfSx1wmdRZWbGAcpQd9OYAro6zT4/edit>; v186 with build 136's
+words, her window text formal (R39): `voice.ch55t1` and `voice.zv55t1` changed; 17,489 cells read back,
+mismatched 0). The one before it, v186, id `1RmxzHBdbkMrQGrp-OfIe8loF7UwNvrQ562s2MUq2L98`
 (<https://docs.google.com/spreadsheets/d/1RmxzHBdbkMrQGrp-OfIe8loF7UwNvrQ562s2MUq2L98/edit>; v185 with build 135's words, the finale kept strictly platonic (R37): "grab her arm" for "catch her" (EPISODE 5 3 changed) and her three lines said again (VOICE LINES 3 changed); nothing added or gone; 17,489 cells read back by `tools/sheetgrid.py` and `tools/sheetcmp.py`, mismatched 0). The one before it, v185, id `1mNUzAPZ70onxjNH1OXFeCPBKF-cHho8LN3D5q2wnvkE`
 (<https://docs.google.com/spreadsheets/d/1mNUzAPZ70onxjNH1OXFeCPBKF-cHho8LN3D5q2wnvkE/edit>; v184 with build 132's words, the finale's sound and story wave (R33): the opening titles, her first text and the season's credits (EPISODE 5 14 added), four new voice lines (VOICE LINES 4 added); nothing changed or gone; 17,489 cells read back by `tools/sheetgrid.py` and `tools/sheetcmp.py`, mismatched 0). The one before it, v184, id `1xiyKBXIP_9owjlh_QlzZGL7LYqtFGsAvdYoD-orxZPM`
 (<https://docs.google.com/spreadsheets/d/1xiyKBXIP_9owjlh_QlzZGL7LYqtFGsAvdYoD-orxZPM/edit>; v183 with builds 129 to 131's words, the finale's upgrade (R33): the night's map, the glimpse's flash back, DON'T MOVE by the phone's stillness, the quick moments' words (EPISODE 5 22 added, 3 changed, 2 gone; nothing else); 17,423 cells read back, mismatched 0). The one before it, v183, id `197tPSyJH-77IJJ2Lr77bjuNlUe7g3CLNH6QH7qx7rVE`

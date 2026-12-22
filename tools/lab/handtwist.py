@@ -1,0 +1,7 @@
+import sys,json,re; from hot import *
+src=r"""(()=>{ const P=cast.cheryl, X=F1.curFilm; X.frame(OP55.in+1.6); const B=PULL.B; const N=new THREE.Vector3(0.7111,-0.0901,0.6973), F=new THREE.Vector3(0.1859,0.9806,-0.0629), W=new THREE.Vector3(0.6781,-0.1743,-0.714); const out=[]; const S0=B.map(b=>b.quaternion.clone()); const Y=new THREE.Vector3(0,1,0); const inv=new THREE.Quaternion();
+ for(const [a,f] of [[0,0],[20,30],[35,45],[45,55],[-20,-30],[-35,-45],[-45,-55]]){ B.forEach((b,i)=>b.quaternion.copy(S0[i])); B[1].quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(Y,a*Math.PI/180)); B[2].quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(Y,f*Math.PI/180)); P.group.updateWorldMatrix(true,true); P.group.getWorldQuaternion(inv).invert(); const q=B[3].getWorldQuaternion(new THREE.Quaternion()); const w=(v)=>v.clone().applyQuaternion(q).applyQuaternion(inv).toArray().map(z=>+z.toFixed(2)); const hp=B[3].getWorldPosition(new THREE.Vector3()), gp=P.group.position; const el=B[2].getWorldPosition(new THREE.Vector3()), sh=B[1].getWorldPosition(new THREE.Vector3()); const loc=(v)=>v.clone().sub(gp).applyQuaternion(inv).toArray().map(z=>+z.toFixed(3)); out.push([a,f,'palm',w(N),'fingers',w(F),'width',w(W),'wrist',loc(hp),'elbow',loc(el),'shoulder',loc(sh)]); }
+ B.forEach((b,i)=>b.quaternion.copy(S0[i])); return JSON.stringify(out); })()"""
+r=put('n',src,120); m=re.search(r'"(.*)"\s*$',r,re.S)
+if not m: print(r[:900]); sys.exit()
+for q in json.loads(json.loads('"'+m.group(1)+'"')): print(q)

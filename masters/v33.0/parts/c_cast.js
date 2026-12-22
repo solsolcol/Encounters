@@ -40,10 +40,14 @@
          chin); `doze` the library's Sit_and_Doze_Off from Darren's file (episode 5 chapter 2; Ryan's sit in chapter 4), the
          head bowed and nodding, played whole (it loops on itself: its last pose is its first)) */
       /* (R93, 22 Dec 2026: "cheryl's walking animations is very robotic and fast") her walk is Meshy's Casual_Walk, bought on her own rig on 18 Dec and never cast: three strides of 1.4 s, no two alike, where Walking was one 1.07 s step pair over and over, run at up to 1.4 m/s */
+      /* (R108, 22 Dec 2026: "cheryl is gliding with her suitcase and nit actually walking") HER WALK'S OWN LOOP AND HER TWO WALKS. Casual_Walk is no loop: wrapped at its end her feet
+         jumped 5 cm and her hips 1 cm every 4.2 s (measured, tools/lab/loopread.py): two of its strides are kept, from 1.067 to 3.833 s, where its pose meets itself best
+         (tools/lab/loopfind.py), the last 0.3 s eased onto the first (mkPerson's `loops`). It is a stroll: its planted toe goes back 0.69 m a second; `run`, her brisker Walking
+         (1.35), is played where she hurries (c_yfilm.js walkP, PACE55) */
       /* THEIR REST, `Rest` (22 Dec 2026, every shot of the endings looked at full length: both stood with their knees bent, half crouched. Measured, tools/probes/kneebend.mjs: Meshy's Idle_3
          bends them 16 to 35 degrees; a person at ease stands at 2 to 8): Idle_3 above the waist, its arms already clear of their clothes, on the hips and legs of the library's calm Idle (Marcus's
          and Grace's, laid on their own rigs), held: knees 2 and 6, the head over the feet, 2 degrees off the hips. Made as their file lands (mkPerson's `mix`) */
-      cheryl: { rest: 'Rest', mix: [['Rest', 'Idle_3', 'Idle', 0]], walk: 'Casual_Walk', talk: 'Listening_Gesture', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', doze: 'Sit_and_Doze_Off', full: 'p55cherylh' },
+      cheryl: { rest: 'Rest', mix: [['Rest', 'Idle_3', 'Idle', 0]], walk: 'Casual_Walk', run: 'Walking', loops: { Casual_Walk: [1.067, 3.833, 0.3] }, talk: 'Listening_Gesture', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', doze: 'Sit_and_Doze_Off', full: 'p55cherylh' },
       /* THE NIGHT CLERK (CP3.4): a body the game has, in the hotel's uniform (people/clerk.sh); his file's own takes (Idle_3,
          seiza, prostrate, offer, sway: Meshy's, on his rig), standing behind the desk in his rest and speaking in it (no
          talking gesture: P.stillTalk); his near body at every distance (`skins` empty: the desk's shot is 1.75 m) */
@@ -64,7 +68,7 @@
       /* (build 24) her FULL body (every triangle the generator made, on her own rig's bones by name) within 2.2 m and in
          every close shot: a person the story turns on is never drawn up close from her lighter body (v26.5) */
       const P = mkPerson(key, S0.x, S0.z, S0.ry, { y: 0, take: T.rest, talk: T.talk, blobW: 0.7, blobD: 0.5,
-        headDamp: { [T.talk]: [0.5] }, hdBones: ['Spine', 'neck', 'Head'], pace: true, mix: T.mix || null, skins: T.full ? { 0: T.full } : {} });
+        headDamp: { [T.talk]: [0.5] }, hdBones: ['Spine', 'neck', 'Head'], pace: true, mix: T.mix || null, loops: T.loops || null, skins: T.full ? { 0: T.full } : {} });
       P.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 };
       P.ht = null;                                                 // (R45 to R55 of e5c1: no code pass on a hand made here)
       P.stillTalk = true;

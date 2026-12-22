@@ -724,6 +724,12 @@ the list that fits it, with its version.
   the work, v28.0; the end check's independent reviewer, v24.35; a blind reader's leads, R28/R30; the independent
   reader of a fact, v21.22), that checking is done by me and by the measures, never by a helper. A long job runs in the
   background as a command (a build, a probe, a deploy), never as an agent. (v29.0, R32; v30.0, R14)
+  HIS LATER WORD, OVER THIS RULE (22 Dec 2026, R117 of docs/V33.0-E5C5-PLAN.md: "You need to hurry the fuck up and parallelize your work. Split the easy and routine work to sub
+  agents. Do the hard ones in parallel, dont get bottlenecked by waiting for photos and probes."; R106 and R116 before it): THE EASY AND ROUTINE WORK GOES TO SUB AGENTS (records, the
+  history, the text sheet, a list, a recipe run again, a harness run once the labs are shut), each briefed with exactly what to read and what to hand back, at low or medium effort,
+  told to commit nothing; what they hand back is read before it is used. THE HARD WORK STAYS MINE (design, direction, a body, a fault's cause) and goes several pieces at once: a
+  probe, a build or a picture run goes in the background and the next piece is begun in the same step; nothing is waited on that something else could be done beside. Never more
+  than two browsers at once on this box, so a helper is given no browser work while the labs are open. (v33.0, R117)
 - e5c4 (14 Dec 2026: S1·19, the tree near Old Changi Hospital) IS PLANNED WITH ITS DIRECTION FIRST AND GOES LIVE ONCE, WHOLE
   ("Write the full build plan for the next chapter including the overall creative direction and storytelling direction
   as you recent chapter has been mostly substandard crap"; then his tap "Build it, show me when whole", of four choices,
@@ -825,6 +831,20 @@ then, and the checks still to run ran on the live build: his word on a deploy st
   timing, never won by tapping fast (R90: the echo kind's `strict`). A TITLE CARD stands on black, as every chapter's (R92).
   AND THE WORK GOES SIDE BY SIDE (R63, R106: "Can you try to parallelize your work when you are waiting on something?"): what can run
   without me runs in the background with the next piece going on beside it. (v33.0, R51 to R106)
+- EVERY BUILD'S FILMS ARE STEPPED FRAME BY FRAME BEFORE IT IS SENT, AND THE DEPLOY REFUSES A BUILD THAT WAS NOT ("Im tired of repeating the same shit again and again, why cant
+  you fucking make it a sop to check for these sort of jerking problems? And the pillar still clips through the entire taxi that is still unfixed", 22 Dec 2026, R112 of
+  docs/V33.0-E5C5-PLAN.md; R107 and R111 before it, of bodies shaking in the taxi, which were my own "nobody snaps" rule of build 152). THE STANDING MOTION CHECK,
+  tools/filmcheck (its README says how): `ENC_DIST=<the build> sh tools/bslot.sh node tools/filmcheck/filmcheck.mjs` opens the built chapter and steps every film thirty times a
+  second with nothing drawn, as the game plays it (a quick moment's slowed clock included), about three minutes; it reads the lens, every head, hips, hand and foot, the taxi,
+  the doors, and lists what a viewer would see: a lens that jumps, a body that snaps, trembles, glides or spins, someone in a wall, a door or the car, the two of them nearer
+  than 1.2 m, the lens left off its mount as a film ends. MEANT moments are named one by one with their reason (allow.json), KNOWN ones may only shrink (baseline.json), anything
+  else is NEW: no pass is written and `tools/netlifydeploy.py` does not send the build (`--no-filmcheck` only at his own "deploy now"). A new chapter with films gets its own
+  FILMS table in page.js the day its first film exists. WHAT THE FIRST DAY TAUGHT: (1) the thing he names is looked for among EVERYTHING on the way, never among the things I
+  thought of (the "pillar" was a street lamp post on the kerb: I had measured the porch's four columns three times); (2) a fix of mine is run through the check before it is
+  believed: three of that day's own rules (a hips-speed rule, a root rule, a place rule) each put a new hitch into a film and each was caught on the next run; (3) a check
+  that can be silently skipped is no check: five runs read "no fault" for whole films because the taxi's cabin was merely drawn, so every gate inside the check is on what
+  the film says that frame, never on leftover state; (4) what a film adds to the camera it sets, never adds (`camera.position.y +=` in the first glimpse left the lens up to
+  1.3 m high for the rest of the sitting, live from build 121 to 154): a film's frame begins with the lens on its mount, and the check reads that it ends there. (v33.0, R112)
 
 ### How the work is done and checked
 
@@ -2189,15 +2209,23 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
    masters/v33.0/people/faces.sh); ZAVIER SEEN in the films (R73: `p55zav`, the nine Prai fight's body, its own copy); every line written again as real
    talk and recorded (R95 to R98, docs/V33.0-E5C5-LOGIC.md); every film shot again, wide, close and from far off (R81 to R89, docs/V33.0-E5C5-SHOTS.md),
    every lens and every body eased (R78, R87, R91); her fall slow, blurred, with her shriek and the ring at her arm (R87, R105); ANSWER IT by the rhythm
-   alone (R90), every quick moment answered (R99); each face its own light. HIS ASKS OF THREE DAYS, EACH WITH ITS STATE: docs/V33.0-E5C5-ASKS.md and his
+   alone (R90), every quick moment answered (R99); each face its own light.
+   Build 155 (22 Dec 2026, R107 to R117; live, deploy 6b2a74f0d57d15e8090c14cf): the opening staged again (the taxi's shaking and her gliding walk were build 152's own easing rule; the
+   taxi clear of the kerb's lamp post; each books their own room; she walks two metres behind him with a suitcase rebuilt and heard), and THE STANDING MOTION CHECK (tools/filmcheck,
+   the rule of R112 above: its baseline holds 153 known faults of the other films, to shrink), which found and mended a camera left up to 1.3 m off its mount after the first
+   glimpse (live since build 121). The stutter (R109) is NOT proved gone: ?diag now lists a film's long frames on the device (main.js stallMark); his screenshot is asked for.
+  HIS ASKS OF THREE DAYS, EACH WITH ITS STATE: docs/V33.0-E5C5-ASKS.md and his
    page https://claude.ai/artifact/GvGJDFm1WfqdpoXTfJuq9e, both written by masters/v33.0/asks/asks.py (a new message is a row there too).
    HIS R41 TO R47 AND R51 TO R54 (the films shot as one connected movie, an auteur's framing; the
    people talking far more): docs/V33.0-E5C5-DIRECTION.md, read first. Its tracker **docs/V33.0-E5C5-BUILD.md** (read it first: M9's log). Waiting on his ear: the thirteen pieces of music, two takes each, on a page (https://claude.ai/artifact/WWLFYbexPVuTs6d9mdSLJp). **`src/chapters/e5/e5c5.js` is GENERATED** by masters/v33.0/assemble.py from masters/v33.0/parts/*.js: edit the parts, never the chapter file.
 
 ### Docs every session uses
 
-- **THE SHEET IS v190, PUBLISHED 22 Dec 2026** (`masters/v33.0/masterz-text-v190.xlsx`: the finale's words written again as talk (R95 to R98) and
-  the quick moments' and the rhythm game's new words; 17,765 cells read back, 0 mismatched). The link to give Chad:
+- **THE SHEET IS v191, PUBLISHED 22 Dec 2026** (`masters/v33.0/masterz-text-v191.xlsx`: build 155's lines, R108, R110 and R114: VOICE LINES 2 added, 3 gone, 5 changed,
+  nothing else; published and read back by a helper, 17,759 cells, 0 mismatched). The link to give Chad:
+  https://docs.google.com/spreadsheets/d/1cXurUJJI181-Ll4QVNxQhOXh7oLMziCTf4vNSNyNgAU/edit
+  v190 before it (`masters/v33.0/masterz-text-v190.xlsx`: the finale's words written again as talk (R95 to R98) and
+  the quick moments' and the rhythm game's new words; 17,765 cells read back, 0 mismatched):
   https://docs.google.com/spreadsheets/d/1KjVrSNILte28Cjhoe35uz3fK1WBXcqW6aa68f9DXxus/edit
   v188 before it (`masters/v33.0/masterz-text-v188.xlsx`: v187 with build 138's words, the
   26 new lines of the night itself (R55 to R57: VOICE LINES 26 added, 3 changed); 17,645 cells read back, 0 mismatched).

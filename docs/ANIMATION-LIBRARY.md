@@ -9,9 +9,9 @@ another body by `node tools/retarget.mjs <take file> <target file> <out> <take> 
 the hips scaled by the two rigs' measured hip heights), measured and photographed like any take; a new one is
 generated only where nothing here fits. Run the tool again whenever a person or a take is added.
 
-108 rigged files, 563 takes. Rig families: meshy 46, mixamo 60, other 2.
+112 rigged files, 586 takes. Rig families: meshy 46, mixamo 64, other 2.
 
-## Seated, kneeling, lying (104)
+## Seated, kneeling, lying (107)
 
 | take | body (file) | rig | secs | chapters | judged |
 |---|---|---|---|---|---|
@@ -38,6 +38,8 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 | Chair_Sit_Idle_M | p54lily | meshy, no fingers | 10.67 | e5c4 | Upright chair sit. From 1.5 s to 8.5 s the right hand goes to the chin and the head drops onto it: use 9.4-10.67 and 0-1.1 only (they join: the take loops). On generated bodies the forearms sink into the thighs in every seated library take: frame above the lap (R17) or e5c3's arm lift (that chapter only). Worn by Lily and Desmond (e5c3), Cheryl in the taxi (e5c5, from p53lily, R14). |
 | Chair_Sit_Idle_M | p54ryan | meshy, no fingers | 10.67 | e5c4 | Upright chair sit. From 1.5 s to 8.5 s the right hand goes to the chin and the head drops onto it: use 9.4-10.67 and 0-1.1 only (they join: the take loops). On generated bodies the forearms sink into the thighs in every seated library take: frame above the lap (R17) or e5c3's arm lift (that chapter only). Worn by Lily and Desmond (e5c3), Cheryl in the taxi (e5c5, from p53lily, R14). |
 | Chair_Sit_Idle_M | p55cheryl | meshy, no fingers | 10.67 | e5c5 | Upright chair sit. From 1.5 s to 8.5 s the right hand goes to the chin and the head drops onto it: use 9.4-10.67 and 0-1.1 only (they join: the take loops). On generated bodies the forearms sink into the thighs in every seated library take: frame above the lap (R17) or e5c3's arm lift (that chapter only). Worn by Lily and Desmond (e5c3), Cheryl in the taxi (e5c5, from p53lily, R14). |
+| Chair_Sit_Idle_M | p55drv | mixamo | 10.67 | e5c5 | Upright chair sit. From 1.5 s to 8.5 s the right hand goes to the chin and the head drops onto it: use 9.4-10.67 and 0-1.1 only (they join: the take loops). On generated bodies the forearms sink into the thighs in every seated library take: frame above the lap (R17) or e5c3's arm lift (that chapter only). Worn by Lily and Desmond (e5c3), Cheryl in the taxi (e5c5, from p53lily, R14). |
+| Chair_Sit_Idle_M | p55zav | mixamo | 10.67 | e5c5 | Upright chair sit. From 1.5 s to 8.5 s the right hand goes to the chin and the head drops onto it: use 9.4-10.67 and 0-1.1 only (they join: the take loops). On generated bodies the forearms sink into the thighs in every seated library take: frame above the lap (R17) or e5c3's arm lift (that chapter only). Worn by Lily and Desmond (e5c3), Cheryl in the taxi (e5c5, from p53lily, R14). |
 | Cough_While_Sleeping | p52darren | meshy, no fingers | 1.67 | e5c2 e5c4 |  |
 | Cough_While_Sleeping | sleepanim | mixamo, no fingers | 1.71 | e2c1 e2c2 |  |
 | Cry_Seated | p55cheryl | meshy, no fingers | 5.97 | e5c5 |  |
@@ -109,6 +111,7 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 | Sitting_Answering_Questions | p52darren | meshy, no fingers | 9.67 | e5c2 e5c4 | Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only. |
 | Sitting_Answering_Questions | p53lily | meshy, no fingers | 9.67 | e5c3 | Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only. |
 | Sitting_Answering_Questions | p54lily | meshy, no fingers | 9.67 | e5c4 | Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only. |
+| Sitting_Answering_Questions | p55drv | mixamo | 9.67 | e5c5 | Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only. |
 | Sitting_Answering_Questions | p5collector | meshy, no fingers | 9.67 | e4c5 | Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only. |
 | Sitting_Answering_Questions | p5pho | mixamo | 9.67 | e4c5 e5c1 | Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only. |
 | Sitting_Answering_Questions | pho | mixamo | 9.67 | e4c3 e4c4 e4c5 e5c1 e5c2 | Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only. |
@@ -120,7 +123,7 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 | Walk_to_Sit | owner | mixamo | 8.33 | e3c3 e3c4 e3c5 e4c1 |  |
 | wsit | p4amma | mixamo | 7.97 | e4c4 | A wheelchair sit: hands in the lap, the back reclined 27 cm behind the hips (needs a seat back that takes it). |
 
-## Standing and resting (77)
+## Standing and resting (83)
 
 | take | body (file) | rig | secs | chapters | judged |
 |---|---|---|---|---|---|
@@ -130,6 +133,8 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 | Idle | p54benny | meshy, no fingers | 4.00 | e5c4 |  |
 | Idle | p54meiling | meshy, no fingers | 4.00 | e5c4 |  |
 | Idle | p54rose | meshy, no fingers | 4.00 | e5c4 |  |
+| Idle | p55cheryl | meshy, no fingers | 5.97 | e5c5 |  |
+| Idle | p55zav | mixamo | 5.97 | e5c5 |  |
 | Idle_02 | p54benny | meshy, no fingers | 1.87 | e5c4 |  |
 | Idle_02 | p54meiling | meshy, no fingers | 1.87 | e5c4 |  |
 | Idle_02 | p54rose | meshy, no fingers | 1.87 | e5c4 |  |
@@ -141,13 +146,13 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 | Idle_3 | e4dancera | mixamo | 9.97 | e4c3 |  |
 | Idle_3 | e4dancerb | mixamo | 9.97 | e4c3 |  |
 | Idle_3 | e4deva | mixamo | 9.97 | e4c3 e5c2 |  |
-| Idle_3 | e4devb | meshy | 9.97 | e4c3 e5c2 |  |
+| Idle_3 | e4devb | meshy | 9.97 | e4c3 e5c2 e5c5 |  |
 | Idle_3 | e4devc | mixamo | 9.97 | e4c3 e5c2 |  |
-| Idle_3 | e4devd | mixamo | 9.97 | e4c3 e5c2 |  |
-| Idle_3 | e4deve | mixamo | 9.97 | e4c3 e5c2 |  |
+| Idle_3 | e4devd | mixamo | 9.97 | e4c3 e5c2 e5c5 |  |
+| Idle_3 | e4deve | mixamo | 9.97 | e4c3 e5c2 e5c5 |  |
 | Idle_3 | e4devf | mixamo | 9.97 | e4c3 e5c2 |  |
-| Idle_3 | e4devg | mixamo | 9.97 | e4c3 e5c2 |  |
-| Idle_3 | e4devh | mixamo | 9.97 | e4c3 e5c2 e5c5 |  |
+| Idle_3 | e4devg | mixamo | 9.97 | e4c3 e5c2 e5c5 |  |
+| Idle_3 | e4devh | mixamo | 9.97 | e4c3 e5c2 |  |
 | Idle_3 | e4girl | mixamo | 9.97 | e4c3 |  |
 | Idle_3 | e4hermita | mixamo | 9.97 | e4c3 |  |
 | Idle_3 | e4hermitb | mixamo | 9.97 | e4c3 |  |
@@ -170,6 +175,9 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 | Idle_3 | p54rose | meshy, no fingers | 9.97 | e5c4 |  |
 | Idle_3 | p55cheryl | meshy, no fingers | 9.97 | e5c5 |  |
 | Idle_3 | p55clerk | mixamo | 9.97 | e5c5 |  |
+| Idle_3 | p55walkc | mixamo | 9.97 | e5c5 |  |
+| Idle_3 | p55walkf | mixamo | 9.97 | e5c5 |  |
+| Idle_3 | p55zav | mixamo | 9.97 | e5c5 |  |
 | Idle_3 | p5collector | meshy, no fingers | 9.97 | e4c5 |  |
 | Idle_3 | p5jun | mixamo | 9.97 | e4c5 e5c2 |  |
 | Idle_3 | p5koh | mixamo | 9.97 | e4c5 e5c2 |  |
@@ -191,6 +199,7 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 | Idle_9 | yinkeeper | mixamo | 2.07 | e3c4 |  |
 | Idle_Turn_Right | e4stall | mixamo | 1.10 | e4c1 e4c2 |  |
 | Long_Breathe_and_Look_Around | p54jason | meshy, no fingers | 11.27 | e5c4 |  |
+| Long_Breathe_and_Look_Around | p55zav | mixamo | 11.27 | e5c5 |  |
 | Relax_Stand | p54benny | meshy, no fingers | 7.97 | e5c4 |  |
 | Relax_Stand | p54desmond | meshy, no fingers | 7.97 | e5c4 |  |
 | Relax_Stand | p54jason | meshy, no fingers | 7.97 | e5c4 |  |
@@ -202,11 +211,12 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 | restpose | encik2 | mixamo | 0.08 | e2c1 e2c2 e2c5 |  |
 | stand | e4dog | other | 12.00 | e4c1 e5c3 |  |
 
-## Walking and running (101)
+## Walking and running (105)
 
 | take | body (file) | rig | secs | chapters | judged |
 |---|---|---|---|---|---|
 | Carry_Heavy_Object_Walk_inplace | e4noi | mixamo | 6.50 | e4c1 |  |
+| Casual_Walk | p55cheryl | meshy, no fingers | 4.17 | e5c5 |  |
 | Female_Walk_Pick_Put_In_Pocket | young | mixamo, no fingers | 9.58 | ch1 |  |
 | March | p54gsoldier | meshy, no fingers | 3.97 | e5c4 |  |
 | March | p54gsoldierfar | meshy, no fingers | 3.97 | e5c4 |  |
@@ -294,6 +304,9 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 | Walking | p54rose | meshy, no fingers | 1.07 | e5c4 |  |
 | Walking | p54ryan | meshy, no fingers | 1.07 | e5c4 |  |
 | Walking | p55cheryl | meshy, no fingers | 1.07 | e5c5 |  |
+| Walking | p55walkc | mixamo | 1.03 | e5c5 |  |
+| Walking | p55walkf | mixamo | 1.07 | e5c5 |  |
+| Walking | p55zav | mixamo | 1.03 | e5c5 |  |
 | Walking | p5collector | meshy, no fingers | 1.03 | e4c5 |  |
 | Walking | p5jun | mixamo | 1.03 | e4c5 e5c2 |  |
 | Walking | p5koh | mixamo | 1.03 | e4c5 e5c2 |  |
@@ -308,7 +321,7 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 | Walking | young | mixamo, no fingers | 1.08 | ch1 |  |
 | Walking_Woman | e4noi | mixamo | 0.97 | e4c1 |  |
 
-## Talking, listening, gestures (85)
+## Talking, listening, gestures (86)
 
 | take | body (file) | rig | secs | chapters | judged |
 |---|---|---|---|---|---|
@@ -329,6 +342,7 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 | Listening_Gesture | p54ravi | mixamo | 9.33 | e5c4 |  |
 | Listening_Gesture | p54ryan | meshy, no fingers | 9.33 | e5c4 |  |
 | Listening_Gesture | p55cheryl | meshy, no fingers | 9.33 | e5c5 |  |
+| Listening_Gesture | p55zav | mixamo | 9.33 | e5c5 |  |
 | Listening_Gesture | p5jun | mixamo | 9.33 | e4c5 e5c2 |  |
 | Listening_Gesture | p5koh | mixamo | 9.33 | e4c5 e5c2 |  |
 | Phone_Call_Gesture | e4pong | mixamo | 10.03 | e4c1 e4c2 |  |
@@ -398,13 +412,14 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 | Wave_One_Hand | e4noi | mixamo | 4.10 | e4c1 |  |
 | Wave_One_Hand | yinkeeper | mixamo | 4.10 | e3c4 |  |
 
-## Reactions (25)
+## Reactions (28)
 
 | take | body (file) | rig | secs | chapters | judged |
 |---|---|---|---|---|---|
 | BeHit_FlyUp | p54gpontianak | meshy, no fingers | 1.50 | e5c4 |  |
 | BeHit_FlyUp | p54gredlady | meshy, no fingers | 1.50 | e5c4 |  |
 | Catching_Breath | p55cheryl | meshy, no fingers | 7.00 | e5c5 |  |
+| Catching_Breath | p55zav | mixamo | 7.00 | e5c5 |  |
 | cry | p4oppress | mixamo | 4.97 | e4c4 |  |
 | Electrocution_Reaction | p5praicome | meshy, no fingers | 4.67 | e4c5 |  |
 | Electrocution_Reaction | p5praiheavy | meshy, no fingers | 4.67 | e4c5 |  |
@@ -425,10 +440,12 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 | push_up_to_idle | admintee | mixamo | 3.21 | e2c1 e2c2 e2c5 e3c4 |  |
 | Shot_and_Fall_Backward | p54gsoldier | meshy, no fingers | 3.50 | e5c4 |  |
 | Shot_and_Fall_Backward | p54gsoldierfar | meshy, no fingers | 3.50 | e5c4 |  |
+| Shot_and_Slow_Fall_Backward | p55cheryl | meshy, no fingers | 4.40 | e5c5 |  |
 | Stand_Up1 | p55cheryl | meshy, no fingers | 8.27 | e5c5 |  |
 | Tremble | p55cheryl | meshy, no fingers | 4.97 | e5c5 |  |
+| Tremble | p55zav | mixamo | 4.97 | e5c5 |  |
 
-## Everything else (171)
+## Everything else (177)
 
 | take | body (file) | rig | secs | chapters | judged |
 |---|---|---|---|---|---|
@@ -470,6 +487,7 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 | Armature|clip0|baselayer | p5praiheavy | meshy, no fingers | 0.03 | e4c5 |  |
 | Armature|clip0|baselayer | p5praihide | meshy, no fingers | 0.03 | e4c5 |  |
 | armsopen | e4devc | mixamo | 8.97 | e4c3 e5c2 |  |
+| armsopen | p55walkc | mixamo | 8.97 | e5c5 |  |
 | aturn | p4appa | mixamo | 4.97 | e4c4 |  |
 | Charged_Spell_Cast | p54gpontianak | meshy, no fingers | 2.67 | e5c4 |  |
 | Charged_Spell_Cast | p5pho | mixamo | 2.67 | e4c5 e5c1 |  |
@@ -539,7 +557,7 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 | mixamo.com | sitclap | mixamo | 4.50 | ch3 e3c1 e3c3 e4c1 |  |
 | mixamo.com | staffman | mixamo | 3.00 | e3c3 e3c4 e4c1 e4c2 |  |
 | mixamo.com | standman | mixamo | 3.00 | ch3 e3c1 |  |
-| offer | e4devg | mixamo | 6.97 | e4c3 e5c2 |  |
+| offer | e4devg | mixamo | 6.97 | e4c3 e5c2 e5c5 |  |
 | offer | p55clerk | mixamo | 6.97 | e5c5 |  |
 | oturn | p4oppress | mixamo | 4.97 | e4c4 |  |
 | palmover | e4hermita | mixamo | 5.97 | e4c3 |  |
@@ -556,15 +574,17 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 | pray | cg_woman2hd | meshy, no fingers | 2.83 | e3c2 e3c3 |  |
 | prostrate | e4bench | mixamo | 6.97 | e4c3 |  |
 | prostrate | e4deva | mixamo | 6.97 | e4c3 e5c2 |  |
-| prostrate | e4devb | meshy | 6.97 | e4c3 e5c2 |  |
+| prostrate | e4devb | meshy | 6.97 | e4c3 e5c2 e5c5 |  |
 | prostrate | e4devc | mixamo | 6.97 | e4c3 e5c2 |  |
-| prostrate | e4devd | mixamo | 6.97 | e4c3 e5c2 |  |
-| prostrate | e4deve | mixamo | 6.97 | e4c3 e5c2 |  |
+| prostrate | e4devd | mixamo | 6.97 | e4c3 e5c2 e5c5 |  |
+| prostrate | e4deve | mixamo | 6.97 | e4c3 e5c2 e5c5 |  |
 | prostrate | e4devf | mixamo | 6.97 | e4c3 e5c2 |  |
-| prostrate | e4devg | mixamo | 6.97 | e4c3 e5c2 |  |
-| prostrate | e4devh | mixamo | 6.97 | e4c3 e5c2 e5c5 |  |
+| prostrate | e4devg | mixamo | 6.97 | e4c3 e5c2 e5c5 |  |
+| prostrate | e4devh | mixamo | 6.97 | e4c3 e5c2 |  |
 | prostrate | e4ton | mixamo | 6.97 | e4c3 e4c5 |  |
 | prostrate | p55clerk | mixamo | 6.97 | e5c5 |  |
+| prostrate | p55walkc | mixamo | 6.97 | e5c5 |  |
+| prostrate | p55walkf | mixamo | 6.97 | e5c5 |  |
 | Reload | rifle | other | 3.33 | e2c4 e2c5 |  |
 | Rifle_Charge_inplace | fbonosling | mixamo | 0.58 | - |  |
 | Rifle_Charge_inplace | fbosling | mixamo | 0.58 | e2c1 e2c2 e2c3 e2c4 |  |
@@ -578,22 +598,25 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 | scream | p54mala | mixamo | 3.97 | e5c4 |  |
 | seiza | e4bench | mixamo | 7.97 | e4c3 |  |
 | seiza | e4deva | mixamo | 7.97 | e4c3 e5c2 |  |
-| seiza | e4devb | meshy | 7.97 | e4c3 e5c2 |  |
+| seiza | e4devb | meshy | 7.97 | e4c3 e5c2 e5c5 |  |
 | seiza | e4devc | mixamo | 7.97 | e4c3 e5c2 |  |
-| seiza | e4devd | mixamo | 7.97 | e4c3 e5c2 |  |
-| seiza | e4deve | mixamo | 7.97 | e4c3 e5c2 |  |
+| seiza | e4devd | mixamo | 7.97 | e4c3 e5c2 e5c5 |  |
+| seiza | e4deve | mixamo | 7.97 | e4c3 e5c2 e5c5 |  |
 | seiza | e4devf | mixamo | 7.97 | e4c3 e5c2 |  |
-| seiza | e4devg | mixamo | 7.97 | e4c3 e5c2 |  |
-| seiza | e4devh | mixamo | 7.97 | e4c3 e5c2 e5c5 |  |
+| seiza | e4devg | mixamo | 7.97 | e4c3 e5c2 e5c5 |  |
+| seiza | e4devh | mixamo | 7.97 | e4c3 e5c2 |  |
 | seiza | e4ton | mixamo | 7.97 | e4c3 e4c5 |  |
 | seiza | p55clerk | mixamo | 7.97 | e5c5 |  |
+| seiza | p55walkc | mixamo | 7.97 | e5c5 |  |
+| seiza | p55walkf | mixamo | 7.97 | e5c5 |  |
 | Shoot | rifle | other | 3.57 | e2c4 e2c5 |  |
 | Step_Back | p55cheryl | meshy, no fingers | 0.87 | e5c5 |  |
+| Step_Back | p55zav | mixamo | 0.87 | e5c5 |  |
 | steps | p4amma | mixamo | 5.97 | e4c4 |  |
 | struggle | p4ravi | mixamo | 5.97 | e4c4 e5c2 |  |
 | struggle | p54ravi | mixamo | 5.97 | e5c4 |  |
 | sway | e4deva | mixamo | 9.97 | e4c3 e5c2 |  |
-| sway | e4devg | mixamo | 9.97 | e4c3 e5c2 |  |
+| sway | e4devg | mixamo | 9.97 | e4c3 e5c2 e5c5 |  |
 | sway | p55clerk | mixamo | 9.97 | e5c5 |  |
 | Taken | p52darren | meshy, no fingers | 9.97 | e5c2 e5c4 |  |
 | Taken2 | p52darren | meshy, no fingers | 9.97 | e5c2 e5c4 |  |

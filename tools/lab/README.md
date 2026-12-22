@@ -11,3 +11,17 @@ these ask it for pictures and measures. `export LABHOME=<a scratch folder>` firs
 - `python3 tools/lab/doorclip.py n knock "<js>"` their posed skin against every door's leaf as it swings (R87).
 - `python3 tools/lab/headoff.py n A zavier "T.zv55a3+2"` how far a drawn head is from where the close shots aim.
 - `W=880 python3 tools/lab/sheet.py out.jpg 2 <pictures>` pictures laid side by side.
+
+Added 22 Dec 2026 from the session's scratch folder; each line is the file's own first comment line:
+
+- `python3 tools/lab/bodyjerk.py <lab> <film expr giving a film X or "cur"> <t0> <t1> [fps]` every person of a film stepped as it plays, frame by frame (no drawing): each head, hip and foot read against what carries them
+- `python3 tools/lab/carsweep.py <lab>` the taxi's body swept along its whole way in the opening against EVERY triangle drawn near it (not a list of things I thought of)
+- `python3 tools/lab/pillar.py <lab>` the taxi's real mesh (and the cabin's, where it stands in for it) against every solid of the porch and the street, through the opening
+- `python3 tools/lab/view.py <lab> <film second> <ex,ey,ez> <lx,ly,lz> <vertical fov> <out.jpg> [who]` the film's moment seen from ANYWHERE. With `who` the eye and the look are offsets from that person's place, turned with them (x their left, z before them)
+- `python3 tools/lab/handframe.py <lab>` her right hand's own frame, from its skin: the palm's normal, the fingers' way, its size, in the hand bone's frame; and what the pulling pose makes of it
+- `python3 tools/lab/handtwist.py` (no comment line in the file; from its code) her pulling arm's bones turned by a few test angles in the opening, each read back
+- `python3 tools/lab/loopread.py` (no comment line in the file; from its code) Cheryl's and Zavier's walking takes read for their length, pace and the worst moment inside the loop
+- `python3 tools/lab/loopfind.py <lab> <who> <take> [tmin] [tmax]` the two moments of a take that meet best: every joint's turn, the hips' height, and how fast each is moving there
+- `python3 tools/lab/stance.py <lab> <who> <take>` how fast a walk really goes: each foot's own speed back over the ground while it is planted
+- `python3 tools/lab/texmem.py <lab>` every picture the chapter holds on the graphics chip: its size there with its smaller copies, and what draws it
+- `python3 tools/lab/fcheck.py <lab> [film ...]` the standing check's measuring half run in an open lab

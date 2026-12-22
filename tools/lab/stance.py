@@ -1,0 +1,6 @@
+# stance.py <lab> <who> <take>: how fast a walk really goes: each foot's own speed back over the ground while it is planted
+import sys,json,re; from hot import *
+lab,w,tk=sys.argv[1:4]
+src=r"""(()=>{ const P=cast['%s'], tk='%s', D=P.acts[tk].getClip().duration, g=(re)=>{ for(const n in P.bone) if(re.test(n)) return P.bone[n]; }; const T=[g(/lefttoe|lefttoebase$/i)||g(/leftfoot$/i),g(/righttoe|righttoebase$/i)||g(/rightfoot$/i)], v=new THREE.Vector3(), inv=new THREE.Matrix4(), R=[]; for(let t=0;t<D;t+=1/60){ pose(P,tk,t,true); P.group.updateWorldMatrix(true,true); inv.copy(P.group.matrixWorld).invert(); R.push(T.map(b=>{ b.getWorldPosition(v).applyMatrix4(inv); return [v.x,v.y,v.z]; })); }
+ const o=[]; for(let k=0;k<2;k++){ const lo=Math.min(...R.map(r=>r[k][1])); const s=[]; for(let i=1;i<R.length;i++) if(R[i][k][1]<lo+0.02&&R[i-1][k][1]<lo+0.02) s.push((R[i-1][k][2]-R[i][k][2])*60); s.sort((a,b)=>a-b); o.push({n:s.length,med:+s[Math.floor(s.length/2)].toFixed(3),q1:+s[Math.floor(s.length*.2)].toFixed(3),q3:+s[Math.floor(s.length*.8)].toFixed(3),lo:+lo.toFixed(3),bone:T[k].name}); } return JSON.stringify(o); })()"""%(w,tk)
+r=put(lab,src,60); m=re.search(r's "(.*)"\s*$',r,re.S); print(w,tk,json.loads(json.loads('"'+m.group(1)+'"')) if m else r[:300])

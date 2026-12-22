@@ -37,6 +37,24 @@ def sha1(p):
         for b in iter(lambda: f.read(1 << 20), b''): h.update(b)
     return h.hexdigest()
 
+# (R112 of docs/V33.0-E5C5-PLAN.md, 22 Dec 2026: "why cant you fucking make it a sop to check for these sort of jerking problems?") THE STANDING MOTION CHECK COMES FIRST: a build
+# whose films have not been stepped frame by frame and passed (tools/filmcheck/filmcheck.mjs: its pass.json carries the built chapter's own sha1) is not sent. `--no-filmcheck`
+# sends it anyway and says so: for his own "deploy now", never for my hurry.
+def _filmcheck():
+    import glob
+    here = os.path.dirname(os.path.abspath(__file__)); pj = os.path.join(here, 'filmcheck', 'pass.json')
+    try: P = json.load(open(pj))
+    except Exception: P = None
+    ch = (P or {}).get('chapter', 'e5c5'); got = glob.glob(os.path.join(DIST, 'assets', ch + '.*.js'))
+    got = [g for g in got if len(os.path.basename(g).split('.')) == 3]
+    if not got: return 'no ' + ch + ' chapter in ' + DIST
+    h = hashlib.sha1(open(got[0], 'rb').read()).hexdigest()
+    if not P or P.get('sha1') != h: return 'the films of this build (%s, %s) have not passed the motion check: run  ENC_DIST=%s sh tools/bslot.sh node tools/filmcheck/filmcheck.mjs' % (os.path.basename(got[0]), h[:12], DIST)
+    print('motion check: passed for %s at %s (%s films, %s known, %s meant)' % (h[:12], P.get('at'), P.get('films'), P.get('known'), P.get('meant')), flush=True); return None
+_fc = _filmcheck()
+if _fc and '--no-filmcheck' in sys.argv: print('MOTION CHECK SKIPPED BY --no-filmcheck: ' + _fc, flush=True)
+elif _fc: print('NOT SENT: ' + _fc, flush=True); sys.exit(3)
+
 files = {}
 for root, _, names in os.walk(DIST):
     for n in names:

@@ -9471,6 +9471,24 @@ const motion = { asked: false, perm: '', on: false, rr: 0, last: 0, seen: false 
    since the frame before plus 0.15 s (tick keeps it), so a long frame never silences a sensor that is talking, and one that
    has gone quiet is still found so a frame or two later) */
 let tickGapMs = 0;
+/* v33.0 (R109 of docs/V33.0-E5C5-PLAN.md, Chad, 22 Dec 2026: "the pause and stutter is still there", of the finale's opening on his phone; R40, R66 and R77 before it, each mended
+   from a lab that never showed the pause: every probe here finds no program built and no picture sent while that film plays) A FILM'S LONG FRAMES, WRITTEN DOWN ON THE DEVICE THAT
+   HAS THEM. While a film plays, a frame that begins more than a quarter of a second after the one before is kept: the chapter, the film's own second, how long the wait was,
+   where the frame before spent it (the film's own step, the drawing, the frame's whole work: what is left over was not this page's code at all, but the browser's, its memory
+   being collected or its graphics process) and what the renderer grew by in it (programs, pictures, shapes). Kept for the sitting and, the last 24, in storage; ?diag shows them
+   (v15.2: a device's own fault is read from its ?diag). It reads the clock four times a frame and the renderer's counts once; it draws and changes nothing, in any chapter. */
+const STALL_KEY = 'mz.encounters.stalls';
+const stallLog = { list: [], was: false, cineMs: 0, drawMs: 0, ownMs: 0, t0: 0, pr: 0, tx: 0, ge: 0 };
+function stallMark() {
+  const L = stallLog, inFilm = state === 'cine' && !!cine && !cine.paused;
+  let pr = 0, tx = 0, ge = 0;
+  try { const I = renderer.info; pr = I.programs ? I.programs.length : 0; tx = I.memory.textures; ge = I.memory.geometries; } catch (err) { /* before the renderer is made */ }
+  if (inFilm && L.was && tickGapMs > 250 && L.list.length < 400) {
+    L.list.push({ ch: CH_KEY, t: +cine.t.toFixed(2), gap: Math.round(tickGapMs), film: Math.round(L.cineMs), draw: Math.round(L.drawMs), own: Math.round(L.ownMs), pr: pr - L.pr, tx: tx - L.tx, ge: ge - L.ge, at: Date.now() });
+    try { localStorage.setItem(STALL_KEY, JSON.stringify(L.list.slice(-24))); } catch (err) { /* storage is a convenience */ }
+  }
+  L.pr = pr; L.tx = tx; L.ge = ge; L.was = inFilm; L.t0 = performance.now(); L.cineMs = 0; L.drawMs = 0; L.ownMs = 0;
+}
 function motionNeedsAsk() {
   try { return !motion.asked && typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function'; }
   catch (err) { return false; }
@@ -22380,6 +22398,7 @@ const STING_SAMPLE = {
   u55heart: ['u55heart', 1],        // loop, 1.23 s, cue ~0.7: DON'T MOVE: his heartbeat (a loop)
   u55herbreath: ['u55herbreath', 1],// loop, 7.63 s, cue ~0.7: Cheryl's fear heard (R33's E3): her breathing, close, while she is frightened beside him (a loop)
   u55herwalk: ['u55herwalk', 1],    // fx, 3.27 s, cue ~0.8: Cheryl's footsteps on the carpet as she hurries (R33's E3); its hit at 2.19 s
+  u55case: ['u55case', 1],          // fx, 3.48 s, cue ~0.3: her suitcase rolling behind her on its wheels (R108, R113), a steady low rumble with a click at each tile joint; cued once a walk of hers, under her steps
   u55ice: ['u55ice', 1],            // fx, 2.89 s, cue ~0.8: the ice machine down the corridor (the chapter clock); its hit at 0.04 s
   u55inhale: ['u55inhale', 1],      // fx, 1.01 s, cue ~0.8: HOLD YOUR BREATH: the breath taken; its hit at 0.24 s
   u55knock: ['u55knock', 1],        // fx, 1.74 s, cue ~0.8: her knock on his door; its hit at 0.83 s
@@ -25198,12 +25217,13 @@ let lastFrame = -1e9, slowFrame = 0, slowDt = 0;
 
 function tick(now = 0) {
   requestAnimationFrame(tick);
-  if (document.hidden) return;
+  if (document.hidden) { stallLog.was = false; return; }   // (v33.0: a frame after the page was away is no long frame of a film)
   const gap = state === 'title' ? IDLE_MIN_MS : FRAME_MIN_MS;
   if (gap && now - lastFrame < gap) return;
   /* (build 149: the gap since the frame before, for motionLive) */
   tickGapMs = Math.min(2000, Math.max(0, now - lastFrame));
   lastFrame = now;
+  stallMark();                             // v33.0 (R109): a film's long frames, kept for ?diag
   if (state !== 'title') stageDirty = true;   // v22.3: a run has been entered on this world (freshStage reads it)
 
   clock.update();
@@ -25267,7 +25287,7 @@ function tick(now = 0) {
   }
   lookX = lookY = 0;
 
-  if (state === 'cine') cineUpdate(t);
+  if (state === 'cine') { const sC = performance.now(); cineUpdate(t); stallLog.cineMs = performance.now() - sC; }
 
   // move
   let strafeInput = 0, playerSpeed = 0;
@@ -25499,8 +25519,10 @@ function tick(now = 0) {
     scene.updateMatrixWorld();
     vmScene.updateMatrixWorld();
     smear.at = -1;                         // v22.0: a smear never lays a frame from before a cover over one after it
+    stallLog.ownMs = performance.now() - stallLog.t0;
     return;
   }
+  const sD = performance.now();            // v33.0 (R109): the drawing's own time
   if (forceDraw > 0) forceDraw--;
   if (shadowDirty > 0) { renderer.shadowMap.needsUpdate = true; shadowDirty--; }
   cullInstances(camera, renderer.shadowMap.needsUpdate || renderer.shadowMap.autoUpdate);   // v15: INSTANCE CULLING
@@ -25559,7 +25581,7 @@ function tick(now = 0) {
   if (press.k > 0.002) pressPass(band);   // v29.0 (seam 81): kit.press — a no-op unless a chapter asked
   if (smear.k > 0.002 || smear.at >= 0) smearPass();   // v22.0: kit.smear — a no-op unless a chapter asked
   if (grade.decl) gradePass(band);       // v33.0 (seam 94): the film's look — a no-op unless the chapter declares it
-  } finally { if (band) renderer.setScissorTest(false); }   // never left on, whatever a pass did
+  } finally { if (band) renderer.setScissorTest(false); stallLog.drawMs = performance.now() - sD; stallLog.ownMs = performance.now() - stallLog.t0; }   // never left on, whatever a pass did
 }
 /* v15: THE LETTERBOX IS NOT SHADED. Every film and scene draws two opaque
    black bars (11vh each, over the canvas) — 22 % of the frame nobody can
@@ -25649,6 +25671,9 @@ function showDiag() {
       `; says: coarse ${mq('(pointer:coarse)')}, fine ${mq('(pointer:fine)')}, hover ${mq('(hover:hover)')}, any coarse ${mq('(any-pointer:coarse)')}, any fine ${mq('(any-pointer:fine)')}, any hover ${mq('(any-hover:hover)')}` +
       `; touch points ${navigator.maxTouchPoints}, touch events ${'ontouchstart' in window ? 'yes' : 'no'}, calls itself mobile ${UA_MOBILE ? 'yes' : 'no'} (client hints ${UA_HINT === null ? 'none' : UA_HINT ? 'mobile' : 'not mobile'}; in its name: Mobile ${/\bMobile\b/.test(navigator.userAgent || '') ? 'yes' : 'no'}, Android ${/Android/.test(navigator.userAgent || '') ? 'yes' : 'no'}, SamsungBrowser ${/SamsungBrowser[/]/.test(navigator.userAgent || '') ? 'yes' : 'no'}), a finger has touched it ${touchNet.seen ? 'yes' : 'not yet'}, its screen ${window.screen ? window.screen.width + ' x ' + window.screen.height : '?'}; stat rows on this page: ${sf && sf.phone > 0 && hudPhone(sf.phone) ? 'compact (a phone: its shorter side is under ' + sf.phone + ' px)' : 'by measure (compact only where the full rows would reach too far down)'}`); }
   add('Text zoom', textZoom === 1 ? 'none' : `${textZoom}, divided out (v26.1)`);
+  /* (v33.0, R109: the long frames of the last films played on this device) */
+  { let SL = stallLog.list; if (!SL.length) { try { SL = JSON.parse(localStorage.getItem(STALL_KEY) || '[]') || []; } catch (e) { SL = []; } }
+    add('Long frames in films', SL.length ? SL.slice(-12).map((q) => `${q.ch} at ${q.t} s: ${q.gap} ms (the film ${q.film}, drawing ${q.draw}, the frame ${q.own}; +${q.pr} programs, +${q.tx} pictures, +${q.ge} shapes)`).join(' | ') : 'none kept (a frame that comes over a quarter of a second late while a film plays is listed here)'); }
   add('HUD scale', `${hudScale.k === 1 ? 'full size' : hudScale.k} (${hudScale.mode} page, ${hudScale.w} x ${hudScale.h}${hudScale.forced !== null ? ', held by ?hudk' : ''})`);
   add('HUD placing', `${Object.keys(hudFit.gave).length ? 'gave way: ' + Object.keys(hudFit.gave).join(', ') : 'everything at rest'}; still meeting: ${hudFit.breach}; ${hudFit.reads} readings, ${hudFit.reads ? (hudFit.ms / hudFit.reads).toFixed(2) : 0} ms each, the slowest ${hudFit.worst.toFixed(1)} ms; ${hudFit.solves} placings`);
   /* (v30.0, R66: what the game does on Samsung Internet alone, and whether the phone let it) */

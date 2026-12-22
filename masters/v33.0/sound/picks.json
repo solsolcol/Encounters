@@ -756,5 +756,12 @@
   "headcut": 1.1,
   "hit": 1.25,
   "why": "d: the widest swell of the four (its loudest half second at 2.25 to 2.5 s, 24 dB over its ends), 88 % where a phone plays, the only one with a splash (peak 0.24); all four came in one channel's picture: laid from the left to near the middle as the taxi goes, its first 1.1 s cut so it passes as the picture shows it (1.25 s)"
+ },
+ "u55case": {
+  "kind": "fx",
+  "take": "u55case_a",
+  "where": "her suitcase rolling behind her (R108 and R113 of the finale: she walks with it, its wheels heard on the porch's stone, the lobby's floor and the corridor); three takes, prompt_influence 0.35",
+  "hit": 1.01,
+  "why": "a: 91 % where a phone plays, loudest 50 ms -35.6 dBFS (others, phone/loudest: b 0.87/-36.0, c 0.89/-37.8)"
  }
 }

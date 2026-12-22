@@ -1,0 +1,37 @@
+# tools/filmcheck · the standing motion check
+
+Chad, 22 Dec 2026 (R112 of docs/V33.0-E5C5-PLAN.md): "Im tired of repeating the same shit again and again, why cant you fucking make it a sop to check for these sort of jerking
+problems?" This is that check. It runs on EVERY build before the build is sent, and the deploy tool refuses a build it has not passed.
+
+    ENC_DIST=<the build> CHROMIUM_PATH=/opt/pw-browsers/chromium sh tools/bslot.sh node tools/filmcheck/filmcheck.mjs            every film, about three minutes
+    ENC_DIST=<the build> ... node tools/filmcheck/filmcheck.mjs open mirror                                                      some films (never passes a build)
+    ENC_DIST=<the build> ... node tools/filmcheck/filmcheck.mjs --rebase                                                         write the known list again, and say so
+
+What it does: opens the built chapter once, and steps every film of it thirty times a second with nothing drawn, as the game plays it (a quick moment's slowed clock included).
+At every step it reads the lens, every person's head, hips, hands and feet, the taxi and the doors, and answers with what a viewer would see as a fault:
+
+| kind | what it is |
+|---|---|
+| lens | the camera's speed or turn changing in one frame more than a hand can change it (cuts apart) |
+| snap | a head or hips thrown out of their way in one frame; a hand or a foot thrown further than a step throws it (more is allowed the faster the body goes) |
+| buzz | a head, hips or hand trembling back and forth, frame after frame |
+| glide | someone going over the ground with their feet not going |
+| spin | a body turning faster than a body turns |
+| wall | someone's middle inside a wall, a desk, a wardrobe, a plant |
+| door | someone's skin inside a door's leaf as it swings |
+| car | anything on the street inside the taxi |
+| apart | the two of them nearer each other than 1.2 m (R115, R37, R110) |
+| left | the lens left off its mount when a film ends |
+
+Three lists decide what a finding is:
+- `allow.json`: MEANT. One moment of one film, each with its reason. Never a whole kind, never a whole film.
+- `baseline.json`: KNOWN when the check was first laid on the chapter, each still to be mended. It may only shrink. `--rebase` writes it again and prints that it did.
+- anything else is NEW: the run fails, no `pass.json` is written, and `tools/netlifydeploy.py` will not send the build (`--no-filmcheck` sends it anyway and says so: for his own
+  "deploy now", never for hurry).
+
+`page.js` is the measuring half (evaluated inside the chapter's own closure); `tools/lab/fcheck.py <lab>` runs the same code in an open lab while a film is being worked on.
+
+What it found the first day (22 Dec 2026, build 154 live): the first glimpse's running camera left the lens up to 1.3 m above its mount for the rest of the sitting (live since
+build 121); a twitch as the fall's ring closed; his body through room 1203's open door; the two bodies in one another for the mirror film's first half second; twenty small pops
+in the opening wherever a person changed from resting to talking. And three faults of the checker's own author the same day, each caught by the check on the next run: a rule
+that froze her for a frame in mid step, a rule that read a travelling take as a jump, and five runs that skipped whole films because the taxi's cabin was merely drawn.

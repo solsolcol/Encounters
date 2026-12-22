@@ -1,0 +1,6 @@
+import sys,json,re; from hot import *
+src=r"""(()=>{ const out={}; for(const [w,tk] of [['cheryl',TAKES.cheryl.walk],['zavier',TAKES.zavier.walk]]){ const P=cast[w], A=P.acts[tk], D=A.getClip().duration; const g=(re)=>{ for(const n in P.bone) if(re.test(n)) return P.bone[n]; }; const L=g(/leftfoot$/i),R=g(/rightfoot$/i),H=g(/hips$/i),v=new THREE.Vector3(),inv=new THREE.Matrix4(); const at=(t)=>{ pose(P,tk,t,true); P.group.updateWorldMatrix(true,true); inv.copy(P.group.matrixWorld).invert(); return [H,L,R].map(b=>{ b.getWorldPosition(v).applyMatrix4(inv); return [v.x,v.y,v.z].map(q=>+q.toFixed(3)); }); }; const rows=[]; for(let t=D-0.12;t<D+0.14;t+=0.02) rows.push([+(t-D).toFixed(2),...at(t)]); let worst=[]; let a=at(0),b=at(1/60); for(let t=2/60;t<D;t+=1/60){ const c=at(t); for(let k=0;k<3;k++){ const m=Math.hypot(...[0,1,2].map(j=>c[k][j]-2*b[k][j]+a[k][j]))*1000; worst.push([+m.toFixed(1),'HLR'[k],+t.toFixed(3)]); } a=b;b=c; } worst.sort((x,y)=>y[0]-x[0]); out[w]={tk,D:+D.toFixed(3),pace:(P.pace||{})[tk]||0,rows,worst:worst.slice(0,8)}; } return JSON.stringify(out); })()"""
+r=put('n',src,60); m=re.search(r's "(.*)"\s*$',r,re.S)
+if not m: print(r[:600]); sys.exit()
+d=json.loads(json.loads('"'+m.group(1)+'"'))
+for w,q in d.items(): print(w,q['tk'],'D',q['D'],'pace',q['pace'],'worst inside',q['worst']); [print('  ',z) for z in q['rows']]

@@ -10866,8 +10866,172 @@ What the baseline contains, by release:
   (rays from inside met nothing beside, above or below it); built as whole boxes in every hotel room. R38: the lobby's chair a
   third shallower, her 17 cm further into it, nothing of her through it. His R41 to R47 and R51 to R54 (the films as one
   connected movie shot with an auteur's eye; the people talking far more): docs/V33.0-E5C5-DIRECTION.md.
+- **v33.0 build 138** (21 Dec 2026, his R52 and R55 to R63 of docs/V33.0-E5C5-PLAN.md; deploy `6b297bbbc25b8d83e556b2b6`,
+  849 of 849 files identical; deployed at his R62: "Why are you letting the photographing bottleneck your work?"). THE
+  NIGHT'S OWN WORDS AND HER FALL. R55 ("There is no need to fabricate those fake background story details.") and R56
+  ("Focus on whats really happening in that chapter"): 26 new lines of what happens that night, no history made up, voiced
+  and laid into the films (sheet v188). The films as takes (R44 to R54, R57): the knock, the mirror and the opening each
+  one take from where play leaves his eyes (c_yfilm.js playView, wayTo, walkBob, a flinch at the blows); the glimpses push
+  toward the thing before the white; the endings dip to black at the card. Her fall (R52: "the moment she falls the camera
+  should track her in slow motion as she falls slowly, and let the player do the action"; R58: "You think these arms like
+  that is acceptable?"; R59 to R61, the lumps on her arms ringed three times): Benny's Fall_Down, borrowed first, bent both
+  her elbows past a real arm; dying_backwards folded her armpits into flaps. The fall is now Meshy's
+  Shot_and_Slow_Fall_Backward on her new rig, chosen of twenty falls and get-ups by her joints and by her skin on the full
+  body the game draws within 2.2 m (tools/probes/skinfold.mjs, new: lying, 90 cm2 of stretched skin on her arms against
+  350, none a flap): she sways back in slow motion under the ring (the mark follows her head), drops onto her back, her
+  left hand flat on her chest. One joint flag left and said to him: her left shoulder lying, 19 to 23 degrees over its
+  neutral where the edge for an arm that low is 14 to 18. Her step back plays once at its own pace (it looped and doubled
+  her travel); she stands 12 cm behind the dressing table's stool (her shins were in it). Meshy: 17 takes bought on
+  p55cheryl2, 51 credits.
+- **v33.0 build 139** (21 Dec 2026, his R66: "The long stutter is still happening in the intro cutscene"; 849 of 849 files
+  identical). MEASURED, not guessed (tools/probes/e5c5stall.mjs, new: the opening played from Start as a player plays it,
+  every frame logged with the programs made and the thing each was asked for): the long frame was a program made the
+  instant the film cut into the cab (7.7 s in, 4.8 s long on the lab's software GPU) and another as she first came close at
+  their doors (38.7 s): the street lamps laid on her paint (c_yfilm.js phoneLight) and the films' key and rim (c_cast.js
+  filmLightHook) hooked her materials only as she was first drawn. Both now laid under the curtain (d_play.js ready,
+  FILMSAPI.lampWarm). Her arms (R64: "Don't wait for the test, fix her arms now"), checked before anything was changed: the
+  "5 cm into her side" lying is her arm under her own sleeve (tools/probes/lieclear.mjs, new); Meshy's
+  Groan_Holding_Stomach_in_Sleep was tried and refused (it floats her 0.3 m off the floor and stretches her thighs' skin,
+  skinfold 200 cm2).
+- **v33.0 build 140** (21 Dec 2026, his R67: "The camera does not flow seamless into the title chapter"; R68: "You barely
+  improved anything in the intro cutscene, wtf have you been doing"). THE ARRIVAL AS ONE FILM (c_yfilm.js picOpen,
+  z_tail.js OP55): the crane down the street onto the taxi, the talk, the cab's own turn in under the porch, one walk in
+  through the glass doors (their leaves now sliding apart, b_world.js lobbyDoors) to the desk, the lift's bell, the car
+  going up on nine, the corridor, her door, his card, ending on play's own view (nothing moves when the engine gives play
+  its view back). The title over the live picture: the engine's hundred-and-third seam, a chapter's `cardOver` (main.js
+  playChapterCard; absent, exactly as before; fixturetest cardOverAbsent, cardOverOn). The arrival's music lengthened from
+  its own body to 78.9 s (44.5 to 58.0 s heard twice, where the two moments measure most alike); the film 78.9 s (was
+  63.2). Photographed whole on a desktop: three shots to mend.
+- **v33.0 build 141** (21 Dec 2026, deploy `6b298b6ca17a3dcd9f28d877`, 849 of 849 files identical). Build 140's three
+  desktop faults mended (the turn's look into the driver's headrest, the clerk's face out of the top at the desk, the
+  corridor's far end seen over her head at the join); the endings' lobby opened on his arrival walk (c_yfilm.js endPic
+  ARRW).
+- **v33.0 build 142** (21 Dec 2026, deploy `6b298fcf29994fe728101df3`, 849 of 849 files identical). Build 141's PHONE
+  pictures and a measure of where each head falls (e5c5open.mjs HEADS=1, new) found four shots wrong on a phone, all mended
+  in picOpen: "Hotel, khrap." panned to a driver hidden by his headrest (now heard over her window's view of the lobby);
+  the turn to her while the clerk was still speaking (held on him to his line's end); out of the lift 0.67 m behind her
+  with the picture on the carpet (she steps out 0.65 s ahead, 1.4 m); and THE JOIN down the corridor, hidden by his eyes
+  pressed 0.4 m behind her: on a phone the whole picture was her shirt from above, a shot that reads wrong of a man behind
+  a friend (R37). Now his eyes go down to the carpet a moment as he walks and the join is made there; five bays (21 m, was
+  six, 25.2). Measured on a phone: her head inside the picture in every corridor shot, 1.4 to 1.7 m ahead of him. And a
+  shader still made on screen at 66.2 s (787 ms on the lab's software renderer): a mirror's, in a light state no shipped
+  seed carried; the finale's two states now ship in src/lightseeds.json (e5c5 and e5c5:low).
+- **v33.0 build 143** (21 Dec 2026, deploy `6b29930c6c0aa606a2c89446`, 849 of 849 files identical; his R65, and R49 of
+  episode 5 chapter 2: a street is never left empty). THE STREET'S PEOPLE near midnight (b_world.js PPL55, streetPeople):
+  six of episode 4 chapter 3's Wai Kru crowd, nobody the story knows, their lighter bodies (declared in WORLD_REUSE), every
+  one 12 m and more from any lens that sees it; the closing at dawn keeps nobody. Two more shader builds taken off the
+  screen: the mirrors' pictures warmed once for every set of lights and fog the warm passes draw in (b_world.js mwSeen;
+  eleven programs, 913 ms on the lab's renderer, had been made as play began), and the pressure's program asked for once in
+  build().
+- **v33.0 build 144** (21 Dec 2026, deploy `6b29958b28539ea58028d6d5`, 849 of 849 files identical). Build 143's own
+  measures: its three walkers never appeared (e5c5open.mjs PEOPLE=1, new: "hidden" at every moment): the Wai Kru's crowd
+  has no walking take (docs/ANIMATION-LIBRARY.md), so the body never stood up; all six now stand where the films look. The
+  twelve programs as play began were still made on screen (1.2 s on the lab's renderer): play's look leaves every light
+  hidden, the sky's too, and the engine's warm never hides the sky's light, so play's own set of lights (none) was never
+  warmed; everything is now drawn once in each set of lights and once with every light hidden, into a target of two pixels
+  (b_world.js mwAll). The engine unchanged.
+- **v33.0 builds 145 to 147** (21 Dec 2026, deploys `6b2997b8c8d3804839ca6135`, `6b299cb6b69bfa0bdb35afa8`,
+  `6b299e94d56b9572206f05e9`, each 849 of 849 files identical). THE SAME ELEVEN PROGRAMS, CHASED BY MEASURE. Build 145: the
+  warm of build 144 had returned at once in every pass, waiting for the world to say it was ready, while the engine warms
+  after six quiet seconds whether or not it is; now compiled in every pass, ready or not. Its measure: the curtain makes
+  206 programs and the same eleven are still made on screen as the title comes up (1.3 s on the lab's renderer). Build 146,
+  a cause read in the code and proved wrong by its own measure (no change): the chapter's tick, called again inside the
+  warm's nested drawing, hid the street and the lobby; the tick is now held off there. Build 147: the drawing done by hand
+  in the live page gave the wet road the very program play went on to make; the warm had relied on the engine's pass to
+  have shown everything, and what that pass shows the world's tick can hide again first. The warm's drawing now shows every
+  hidden thing itself and puts each back (mwAll). MEASURED: no picture program made in the opening film nor as play begins
+  (the curtain makes 217, eleven more than 206). The freeze as play begins (R66), present since build 138, is gone. The
+  engine test's one red check, slowBrief, was the check's own fault (it pressed START with a synthetic click(), which
+  dispatches no pointerdown): it presses with a real click now.
+- **v33.0 build 148** (21 Dec 2026, deploy `6b29a7334354cce54c42599b`, 851 of 851 files identical; R65 and R44 to R54). THE
+  ENDINGS' LAST PLACES AS TAKES, AND THE STREET'S TWO WALKERS. A and B: where a still view of 1203 drifted 0.2 m for ten
+  seconds, the black now lifts on his eyes at 1203's door; the card's lamp goes green, the door swings in, and he walks in
+  (6.6 m at 1.3 m/s, a walker's bob) to the window and the night city; A rests where the window meets the wall her new room
+  is behind; B turns over 2.4 s to the wall above the bed's head as her voice comes through it. C: from behind her chair in
+  the lobby, then his eyes lift over her head to the glass doors and the morning. The walkers: Ton's Walking (e4c3) laid on
+  the young man, Pim's (e5c3) on the young woman, in world space bone by bone (tools/retarget.mjs same --align --hips: 58
+  and 24 bones; recipe masters/v33.0/people/walkers.sh; their near files the chapter's own, p55walkc and p55walkf).
+  Measured (e5c5open.mjs PEOPLE=1): both walk at the pace read off the planted foot (1.36 and 1.30 m/s), each 19 m and more
+  from any lens. A new way to photograph from the source with no build (e5c5shots.mjs CHFILE).
+- **v33.0 build 149** (21 Dec 2026, deploy `6b29b549104e528013a3e9a3`, 851 of 851 files identical). THE STILL PHONE'S RACE,
+  an engine fix found by the engine test run alone (motionStill red). DON'T MOVE's phone sensor counted as live only if its
+  last reading was under 0.4 s old; a frame longer than that holds every reading back, so the frame after it found the
+  sensor quiet and gave the hold back to the finger: a player who kept still could have failed. The window is now the
+  longer of 0.4 s and the gap since the frame before plus 0.15 s (main.js motionLive, tickGapMs). Only a hold that names
+  `motion` reads it: every chapter but the finale unchanged by construction. Photographed on it: the glimpses' shimmer in
+  Spirit Vision came out a DARK SMUDGE (two cards of additive light, turned dark by the very negative they were meant to
+  glow in).
+- **v33.0 build 150** (21 Dec 2026, deploy `6b29b9ee1d5e2b1ec7e77310`, 851 of 851 files identical). Each glimpse's light
+  drawn by the vision itself, as its spirits are (ctx.spirit; b_world.js glimmer): an orb of cold light bright at its
+  middle and thinning to nothing at its edge, its programs made under the curtain (main.js warmWorld). A first cut was a
+  flat disc and read as a sticker. The engine test on it, alone, about an hour: every check green but visionHandsHidden,
+  which judges two pictures against their own noise (18.6, 2.8 and 4.9 where it reads 1.5 to 2.6 in the runs it passes);
+  nothing it covers had changed: the check's flakiness on this box, written in docs/OPEN-ITEMS.md.
+- **v33.0 build 151** (22 Dec 2026, live since 06:45 UTC; his R69 to R74). R69 ("The car interior is also no fully
+  built."): the taxi's inside built whole. R73 ("Ok show zavier, using the same model as the one in the nine prai fight"):
+  Master Zavier seen in the taxi, both of them in the back seat. R71 ("Are you sure you are capable of even doing facial
+  animations properly and correctly?") and R74 ("Make sure the facial animations speed is natural, with eased speed etc"):
+  faces that move for Cheryl and Zavier. The opening made again (R68). Its own fault, his R77 ("There is now an even longer
+  pause and stutter when the intro reach 'i traveled with a friend'. Why?"): the cut into the car (7.65 s), both of them
+  seated in it for the first time; mended in 152.
+- **v33.0 build 152** (22 Dec 2026, his R75 to R101, what could be mended at once). The cab: necks still (R75: "The necks
+  move and bend too much in the car"; R100: "Why is his neck so bent": I had given the whole of a look up to his neck),
+  nobody gazing at the other (R76: "They dont really have to look directly at each other, just make it more pensive. The
+  current look can be mistaken for non platonic"), her head no longer vibrating, the driver's shoulders let down (R94).
+  Every film's lens eased by one rule (R78: "The way the camera moves and siwtches direction is not eased in, it still
+  moves in very abrupt manner"); her poses eased into one another (R87, R91); a natural, slower walk (R93); she turns,
+  eased, to what he presses in her room (R101). THE LOGIC (R83: "There is no need for cheryl to say checked in safely when
+  they literally walked up the room together, how did this pass your logic?"; R84, the "room 916" label on her message):
+  both gone; "see you tomorrow" for "night" (R79); her "Thank you." to the clerk (R80); "it's strange..come and listen for
+  yourself" (R95). The title card on black again (R92: "Why does the title card not have a black background like previous
+  chapters?": the answer to R67 undone at his word; `cardOver` stays in the engine, unused). The street's picture out of
+  his room (R82). Every quick moment answered, hit or miss (R99: "right now there is zero feedback").
+- **v33.0 build 153** (22 Dec 2026, his R81 to R105). EVERY FILM SHOT AGAIN AND EVERY LINE WRITTEN AGAIN. The talk (R96:
+  "Overall the dialogues seem too cut and short. In real life people dont speak like that"; R97: "The dialogues are very
+  mechanical and robotic , im not talking about the tone, but the verbal content"): 144 lines written again as real talk
+  and recorded; her window line (R98). The lens (R85: "You can vary between wide shots, close ups, all kinds of framing,
+  zoomed out shots, showing both characters from a distance etc."; R89, a slow push in as the mirror drops): every film
+  directed again, shot by shot; Zavier seen in every film; a full metre between the two, no long looks (R37). Her fall
+  (R87, R105: "Why not have some motion blur when she falls"): slower, at one constant speed, her shriek, the circle on her
+  arm and not her face, zoomed out a little, her heel and the suitcase, the thud, motion blur. The door no longer through
+  her body as she leaves her room (R87); the reflection stays when the mirror drops (R88: "When the mirror drops, the
+  reflection goes missing"). ANSWER IT by the rhythm alone (R90: "Also the rhythm minigame lets a player to spam taps to
+  clear it, it is too easy."): hits and misses by timing, PERFECT, GREAT, GOOD, TOO EARLY, MISSED on screen, a shake and a
+  sound for each. One more fault of logic found by reading every line (R83): her suitcase was by the door when she tripped
+  on it. A fault of the making, never live (R104: "What the hell is this", two of my own test pictures ringed, her body
+  bent far back): the flinch laid on her back at each bang (c_yfilm.js `jerk`) was not taken off before the next frame laid
+  it again; each frame's bend is now undone first, and her back's lean is measured frame by frame (tools/lab/lean.py). His
+  asks of three days, each with its state: docs/V33.0-E5C5-ASKS.md (R102, R103), written by masters/v33.0/asks/asks.py.
+- **v33.0 build 154** (22 Dec 2026, deploy `6b2a53ce5ddb2a2fd34165f1`, 857 of 857 files identical). The night clerk's face
+  moves (tools/face on p55clerk: his lips from his own voice, blinks, his eyes up from the desk). Every face has its own
+  soft light and a spark in the eyes, each place's lights set again: build 153's warm orange faces and cream shirt were
+  MINE (my picture tool still held the taxi's night light over every room, so the rooms' lamps were set too warm to answer
+  it; tools/lab/xfilm.py and allshots.py now put it back first). THE HIDDEN JUMP: the one rule that eases every film's lens
+  (R78, since build 152) read the next shot's lens as one of its nine readings in the last 0.6 s before a cut, so every
+  shot of every film gave a small jump then, up to 11 cm. Found by stepping his last close shot in ending D;
+  tools/lab/jerkall.py now steps every film's lens 30 times a second and lists every jump: 0 left in the opening, the
+  mirror, both answers and all four endings. Called to his door with his back to it he spun 180 degrees in two thirds of a
+  second: he turns at a man's pace now (knockWay). The question opens on her face. Both people's knees straight at rest
+  (`Rest`: Idle_3's upper body on Idle's legs, tools/probes/kneebend.mjs). Phone framings mended; she is already walking as
+  ending D cuts to her leaving. THE TRAPS OF 138 TO 154, for the next film: a program is made on screen by whatever is
+  first DRAWN there, so the measure is every frame of the film as a player plays it, never a still; a warm that leans on
+  another pass to have shown things warms nothing; a cause read in the code is a lead until its own measure moves (build
+  146's did not); one easing rule over every film can add a fault to every film, so it is stepped frame by frame before it
+  ships; a pose laid on after the mixer is undone before it is laid again; and a picture tool carries its last light into
+  the next room. STILL OPEN at build 154 (docs/V33.0-E5C5-ASKS.md): food stalls and motorbikes near the taxi, the three
+  glimpses filmed like the rest, a 4 second hitch as he gets control in his room, the full set of checks on the live build.
+  Build 155 (the hotel lit with its real light, and his R107 to R117: the bodies shaking in the taxi, her gliding walk, the
+  pillar through the taxi, her suitcase's handle, more distance between the two, a standing motion check before every
+  deploy) is being made and is NOT LIVE yet.
 
 ## The sheet, version by version
+
+**v191, PUBLISHED 22 Dec 2026** (`masters/v33.0/masterz-text-v191.xlsx`, sha256 22a2d3cb...42e5709a; id
+`1cXurUJJI181-Ll4QVNxQhOXh7oLMziCTf4vNSNyNgAU`): made for episode 5 chapter 5's build 155 (his R108, R110 and R114:
+"Sure, see you tomorrow" with no goodnight; each of the two booked their own room; "it's so quiet up here" taken
+out): against v190 only VOICE LINES changed: 2 added (`voice.ch55o14`, `voice.ck55o3`), 3 gone (`voice.ch55o9`,
+`voice.zv55o11`, `voice.ch55o13`), 5 changed (`voice.ch55o8`, `voice.zv55o12`, `voice.ck55o1`, `voice.zv55o9`,
+`voice.zv55c0`); the other tabs as v190. Published as a native Google Sheet, 17,759 cells read back, 0 mismatched.
 
 **v188, PUBLISHED 21 Dec 2026** (`masters/v33.0/masterz-text-v188.xlsx`, sha256 0314bec4...543e224d; id `1he8aGJWL_1nr7kB1hhVbQo0bcuWSNwdW6Ozz6G33aPk`): made by `textsync export` from the tree of episode 5 chapter 5's build 138 (his R55 to R57: the night's own words, no history made up): VOICE LINES 26 added (the opening's talk in the taxi and at the doors, his thought at the second blow, the knock's two, her room's one, the mirror's seven, the four endings' nine) and 3 changed; the other tabs as v187. Uploaded by file reference, read back in one call (tools/sheetgrid.py), 17,645 cells compared, 0 mismatched (tools/sheetcmp.py).
 

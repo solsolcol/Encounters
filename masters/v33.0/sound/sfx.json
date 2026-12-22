@@ -502,5 +502,14 @@
   "family": "fx",
   "where": "the opening's first picture (22 Dec 2026, R72): the pink taxi goes by the lens on the wet road, a metre off",
   "prompt": "One small car drives past the microphone very close on a wet city road at night: its engine and the hiss of its tyres through shallow water swell from behind on the left, a quick splash of spray as it goes by, then it draws away ahead, the wet hiss trailing off down the street. Real field recording, stereo pass-by from left to centre. No horn, no voices, no music."
+ },
+ {
+  "name": "u55case",
+  "secs": 3.5,
+  "loop": false,
+  "takes": 3,
+  "family": "fx",
+  "where": "her suitcase rolling behind her (R108 and R113 of the finale: she walks with it, its wheels heard on the porch's stone, the lobby's floor and the corridor); three takes, prompt_influence 0.35",
+  "prompt": "A small hard-shell cabin suitcase pulled along on two plastic wheels at a slow walking pace over a polished stone hotel lobby floor, one steady soft low rolling hum with a light click at each tile joint, close, quiet lobby at night, no voices, no music"
  }
 ]
