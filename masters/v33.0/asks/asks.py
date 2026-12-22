@@ -100,6 +100,7 @@ A = {
  107: [('Zavier and the driver shaking in the taxi near the hotel', 'now', '')],
  108: [('"Sure, see you tomorrow", no goodnight', 'now', ''), ('She really walks with her suitcase', 'now', '')],
  109: [('The opening gone through frame by frame, its problems fixed', 'now', ''), ('The pause and stutter in it', 'now', '')],
+ 110: [('"We should be asleep" out; every line more formal', 'now', ''), ('Each booked their own room', 'now', ''), ('She walks a little behind him', 'now', '')],
 }
 LEFT = [('The hotel lit with its real light', 'the lobby, lift, corridor and rooms', 'now'), ('Food stalls and motorbikes near the taxi', '', 'open'), ('The visions filmed like the rest', 'the three glimpses', 'open'),
         ('A 4 second hitch as you get control in his room', '', 'open'), ('The full set of checks on the live build', '', 'open'), ('The animation library brought up to date', '', 'open'),
