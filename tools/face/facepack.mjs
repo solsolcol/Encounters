@@ -1,11 +1,12 @@
 /* tools/face/facepack.mjs · A BODY'S FILE WITH A FACE THAT MOVES (facerig.py's three pieces: the face with its shapes, the rest,
-   the mouth and lashes), on the body's own bones: <plain body .glb (glbplain.mjs)> <dir of facepack.py> <skin sheet .png> <out .glb>
+   the mouth and lashes), on the body's own bones: <plain body .glb (glbplain.mjs)> <dir of facepack.py> <skin sheet .png> <out .glb> [<the lids' own sheet .png>]
+   (R128: the lids that close are a fourth piece, `lid`: the skin's own material copied, its paint the small sheet facerig.py wrote for them, kept as a png)
    All three on one grid (quantizationVolume scene), so no crack opens where the face meets the rest. */
 import fs from 'node:fs'; import path from 'node:path'; import sharp from 'sharp';
 import { NodeIO } from '@gltf-transform/core'; import { ALL_EXTENSIONS, EXTMeshoptCompression } from '@gltf-transform/extensions';
 import { prune, quantize, reorder } from '@gltf-transform/functions'; import { MeshoptEncoder, MeshoptDecoder } from 'meshoptimizer';
 await MeshoptEncoder.ready; await MeshoptDecoder.ready;
-const [,, body, dir, sheet, out] = process.argv, man = JSON.parse(fs.readFileSync(path.join(dir, 'face.json'), 'utf8'));
+const [,, body, dir, sheet, out, lidSheet] = process.argv, man = JSON.parse(fs.readFileSync(path.join(dir, 'face.json'), 'utf8'));
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder, 'meshopt.decoder': MeshoptDecoder });
 const doc = await io.read(body), root = doc.getRoot(), buf = root.listBuffers()[0];
 const node = root.listNodes().find(n => n.getMesh() && n.getSkin()), skin = node.getSkin(), old = node.getMesh(), mat = old.listPrimitives()[0].getMaterial(), joints = skin.listJoints().map(j => j.getName());
@@ -13,9 +14,12 @@ if (joints.join() !== man.names.join()) { console.error('the bones are not in th
 const T = { float32: Float32Array, uint32: Uint32Array, uint16: Uint16Array }, rd = (q) => { const b = fs.readFileSync(path.join(dir, q.file)); return new T[q.type](b.buffer.slice(b.byteOffset, b.byteOffset + b.length)); };
 const acc = (name, arr, type) => doc.createAccessor(name).setArray(arr).setType(type).setBuffer(buf);
 const mm = doc.createMaterial('mouth').setBaseColorFactor([1, 1, 1, 1]).setRoughnessFactor(0.34).setMetallicFactor(0);
-const NAMES = { b: old.getName() || 'body', f: 'face', m: 'mouth' }, made = {};
-for (const p of ['b', 'f', 'm']) {
-  const q = man.pieces[p], prim = doc.createPrimitive().setMaterial(p === 'm' ? mm : mat).setIndices(acc(p + 'ix', rd(q.ix), 'SCALAR')).setAttribute('POSITION', acc(p + 'pos', rd(q.pos), 'VEC3')).setAttribute('NORMAL', acc(p + 'nor', rd(q.nor), 'VEC3'))
+const NAMES = { b: old.getName() || 'body', f: 'face', m: 'mouth', l: 'lid' }, made = {}, PIECES = man.pieces.l ? ['b', 'f', 'm', 'l'] : ['b', 'f', 'm'];
+let lidMat = null;
+if (man.pieces.l) { if (!lidSheet) { console.error('the rig has lids of its own: their sheet is the fifth argument'); process.exit(1); }
+  lidMat = mat.clone().setName('lid').setBaseColorTexture(doc.createTexture('lid').setImage(fs.readFileSync(lidSheet)).setMimeType('image/png')); }
+for (const p of PIECES) {
+  const q = man.pieces[p], prim = doc.createPrimitive().setMaterial(p === 'm' ? mm : p === 'l' ? lidMat : mat).setIndices(acc(p + 'ix', rd(q.ix), 'SCALAR')).setAttribute('POSITION', acc(p + 'pos', rd(q.pos), 'VEC3')).setAttribute('NORMAL', acc(p + 'nor', rd(q.nor), 'VEC3'))
     .setAttribute('JOINTS_0', acc(p + 'jo', rd(q.jo), 'VEC4')).setAttribute('WEIGHTS_0', acc(p + 'we', rd(q.we), 'VEC4'));
   if (q.uv) prim.setAttribute('TEXCOORD_0', acc(p + 'uv', rd(q.uv), 'VEC2')); if (q.col) prim.setAttribute('COLOR_0', acc(p + 'col', rd(q.col), 'VEC3'));
   const mesh = doc.createMesh(NAMES[p]).addPrimitive(prim);

@@ -1064,17 +1064,17 @@
    "key": "ch55d9",
    "who": "ch",
    "at": "endD",
-   "where": "ending D: only if he said earlier that something was in the wall (the plan's 9.4) (the plan's draft)",
-   "text": "Ten minutes ago you told me there was something in the wall, and now it's the pipes?",
-   "secs": 4.73
+   "where": "ending D: only if he said earlier that something was in the wall: she is puzzled, not angry (R122, 22 Dec 2026: no fight between two friends)",
+   "text": "A while ago you said there was something in the wall.",
+   "secs": 3.35
   },
   {
    "key": "ch55d8",
    "who": "ch",
    "at": "endD",
-   "where": "ending D: only after the truth: taking the card anyway, angry (mine: not written in the plan, made for a beat it describes)",
-   "text": "Fine. I'm too tired to argue with you. Good night.",
-   "secs": 3.93
+   "where": "ending D: only after the truth: taking the card, tired (R122: no anger)",
+   "text": "All right. Maybe I'm just tired. Good night, Zavier.",
+   "secs": 4.57
   },
   {
    "key": "ch55d3",
@@ -1088,9 +1088,9 @@
    "key": "ch55d4",
    "who": "ch",
    "at": "endD",
-   "where": "ending D (the plan's draft)",
-   "text": "It was never the pipes. You knew that, right?",
-   "secs": 3.5
+   "where": "ending D: by the lift: she asks, shaken, with no blame in it (R122)",
+   "text": "Did you know it wasn't the pipes?",
+   "secs": 2.39
   },
   {
    "key": "zv55d2",
@@ -1104,25 +1104,25 @@
    "key": "ch55d10",
    "who": "ch",
    "at": "endD",
-   "where": "ending D: by the lift, after \"I'm sorry.\" (R55 to R57: what happens that night, no history made up)",
-   "text": "You knew, and you still let me go in there alone.",
-   "secs": 3.87
+   "where": "ending D: by the lift, after \"I'm sorry.\": a friend's answer, no resentment (R122)",
+   "text": "It's okay. I know you only wanted me to rest. But next time, just tell me, okay?",
+   "secs": 6.8
   },
   {
    "key": "ch55d5",
    "who": "ch",
    "at": "endD",
-   "where": "ending D: to the clerk (the plan's draft)",
-   "text": "Can I have another room, please? On a different floor. Just for me.",
-   "secs": 4.13
+   "where": "ending D: to the clerk: for both of them (R122: she no longer asks for a room \"just for me\")",
+   "text": "Could we have two other rooms, please? On a different floor.",
+   "secs": 3.61
   },
   {
    "key": "ck55d1",
    "who": "ck",
    "at": "endD",
-   "where": "ending D (the plan's draft)",
-   "text": "Yes, miss. Fifteenth floor, khrap. Fifteen-oh-two.",
-   "secs": 3.69
+   "where": "ending D: two rooms (R122)",
+   "text": "Yes, miss. Fifteenth floor, khrap. Fifteen-oh-two and fifteen-oh-four.",
+   "secs": 4.94
   },
   {
    "key": "zv55d3",
@@ -1137,9 +1137,9 @@
    "key": "ch55d6",
    "who": "ch",
    "at": "endD",
-   "where": "ending D: her message at breakfast, read in her voice (the plan's draft)",
-   "text": "I changed my flight. I'm going home today. Please don't come to the airport.",
-   "secs": 5.05
+   "where": "ending D: her message in the morning, read in her voice: she is tired, and still travelling with him (R122: she no longer flies home)",
+   "text": "Good morning, Zavier. I hardly slept. I'll skip breakfast. See you in the lobby at nine.",
+   "secs": 6.48
   },
   {
    "key": "zv55A",

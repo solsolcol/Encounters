@@ -2,7 +2,7 @@
 import sys, os, json, numpy as np
 D = np.load(sys.argv[1], allow_pickle=True); o = sys.argv[2]; os.makedirs(o, exist_ok=True); man = {'morphs': [str(m) for m in D['morphs']], 'names': [str(n) for n in D['names']], 'head': int(D['head']), 'pieces': {}}
 def w(name, a, t): a = np.ascontiguousarray(a, dtype=t); a.tofile(f'{o}/{name}.bin'); return {'file': name + '.bin', 'type': np.dtype(t).name, 'n': int(a.size)}
-for p in 'fbm':
+for p in ('fbml' if 'l_pos' in D else 'fbm'):             # (l: the lids' shells, R128)
     q = {'pos': w(p + '_pos', D[p + '_pos'], np.float32), 'ix': w(p + '_ix', D[p + '_ix'].ravel(), np.uint32)}; n = len(D[p + '_pos'])
     if p == 'm':
         f = D['m_ix']; v = D['m_pos']; nn = np.zeros((n, 3)); fn = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]])

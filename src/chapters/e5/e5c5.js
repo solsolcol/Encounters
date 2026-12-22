@@ -8866,7 +8866,7 @@
                   /* THE SPARK IN AN EYE IS SOFT (22 Dec 2026, R124: "The glitter in the eyes in cheryl and zavier need to be softened instead of having such distinct edges"). It was
                      a disc full to 0.2 mm and gone at 2: at the size an eye has in most shots, one or two white pixels with nothing round them. Now a soft fall-off with no edge at
                      all: `x` how wide (metres, where it has fallen to about a third), `y` how strong at its middle; set from pictures at a few of each (tools/lab: FLU.sp.value) */
-                  sp: { value: new THREE.Vector2(0.0016, 0.5) }, so: [0.0013, 0.0016] };
+                  sp: { value: new THREE.Vector2(0.00105, 0.37) }, so: [0.0019, 0.0013] };      // (picked from ten close pictures of his eyes and four of hers, 22 Dec 2026: wider than 1.3 mm it lay over the pupil like a cataract; higher than 1.3 mm it went under his narrower lid; stronger than 0.45 it was a point again)
     const filmHook = function (sh) {
       sh.uniforms.uFlRC = FLU.rc; sh.uniforms.uFlRD = FLU.rd; sh.uniforms.uFlRP = FLU.rp; sh.uniforms.uFlKC = FLU.kc; sh.uniforms.uFlKD = FLU.kd;
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uFlRC;\nuniform vec3 uFlRD;\nuniform float uFlRP;\nuniform vec3 uFlKC;\nuniform vec3 uFlKD;')

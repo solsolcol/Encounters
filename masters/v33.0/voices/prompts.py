@@ -45,8 +45,8 @@ TAG = {
  'ch55c1': 'nervous', 'zv55c1': 'serious', 'ch55c2': 'panicked', 'ch55c3': 'crying', 'zv55c2': 'gentle', 'ch55c4': 'scared',
  'zv55c3': 'regretful',
  # D
- 'ch55d1': 'doubtful', 'zv55d1': 'casual', 'ch55d2': 'tired', 'ch55d9': 'angry', 'ch55d8': 'angry', 'ch55d3': 'terrified',
- 'ch55d4': 'hurt', 'zv55d2': 'ashamed', 'ch55d5': 'shaken', 'ck55d1': 'polite', 'zv55d3': 'remorseful', 'ch55d6': 'cold',
+ 'ch55d1': 'doubtful', 'zv55d1': 'casual', 'ch55d2': 'tired', 'ch55d9': 'puzzled', 'ch55d8': 'tired', 'ch55d3': 'terrified',
+ 'ch55d4': 'shaken', 'zv55d2': 'ashamed', 'ch55d5': 'polite', 'ck55d1': 'polite', 'zv55d3': 'remorseful', 'ch55d6': 'tired',
  # under the four cards
  'zv55A': 'calm', 'zv55B': 'regretful', 'zv55C': 'regretful', 'zv55D': 'ashamed',
  # (R33, the AAA pass: F2, her first message in his room and his reply; F4, his last thought at the season's dawn)
@@ -58,7 +58,7 @@ TAG = {
  'zv55r4': 'uneasy', 'zv55k5': 'uneasy', 'ch55k6': 'pleading', 'ch55h4': 'embarrassed',
  'ch55m7': 'nervous', 'zv55m5': 'serious', 'ch55m5': 'frightened', 'zv55m3': 'urgent', 'ch55m6': 'shaken', 'zv55m4': 'concerned',
  'ch55a10': 'shaken', 'zv55a7': 'tired', 'ch55a11': 'surprised', 'zv55a8': 'firm',
- 'ch55b7': 'unsettled', 'zv55b4': 'tired', 'ch55c5': 'thoughtful', 'zv55c4': 'reflective', 'ch55d10': 'hurt',
+ 'ch55b7': 'unsettled', 'zv55b4': 'tired', 'ch55c5': 'thoughtful', 'zv55c4': 'reflective', 'ch55d10': 'gentle',
 }
 
 

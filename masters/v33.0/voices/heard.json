@@ -324,40 +324,40 @@
   "heard": "Okay, if you say so, good night."
  },
  "ch55d9": {
-  "take": "c",
-  "heard": "Ten minutes ago, you told me there was something in the wall, and now it's the pipes?"
+  "take": "e",
+  "heard": "A while ago, you said there was something in the wall."
  },
  "ch55d8": {
-  "take": "d",
-  "heard": "Fine. I'm too tired to argue with you. Good night."
+  "take": "e",
+  "heard": "Alright, maybe I'm just tired. Goodnight Xavier."
  },
  "ch55d3": {
   "take": "c",
   "heard": "There was somebody in your room! I looked in the mirror and it was standing right behind me!"
  },
  "ch55d4": {
-  "take": "c",
-  "heard": "It was never the pipes. You knew that, right?"
+  "take": "g",
+  "heard": "Did you know it wasn't the pipes?"
  },
  "zv55d2": {
   "take": "d",
   "heard": "Yes, I knew. I'm sorry."
  },
  "ch55d5": {
-  "take": "d",
-  "heard": "Can I have another room please? On a different floor. Just for me."
+  "take": "e",
+  "heard": "Could we have two other rooms, please? On a different floor."
  },
  "ck55d1": {
-  "take": "d",
-  "heard": "Yes miss, 15th floor cap, 1502."
+  "take": "f",
+  "heard": "Yes, Miss. 15th floor, Hap. 1502 and 1504."
  },
  "zv55d3": {
   "take": "d",
   "heard": "I told her it was the pipes so that she could sleep. She was alone on the other side of the wall, with it."
  },
  "ch55d6": {
-  "take": "d",
-  "heard": "I changed my flight. I'm going home today. Please don't come to the airport."
+  "take": "g",
+  "heard": "Good morning Xavier. I hardly slept. I'll skip breakfast. See you in the lobby at nine"
  },
  "zv55A": {
   "take": "c",
@@ -528,8 +528,8 @@
   "heard": "That's how it felt to me, too."
  },
  "ch55d10": {
-  "take": "e",
-  "heard": "You knew! And you still let me go in there alone!"
+  "take": "g",
+  "heard": "It's okay. I know you only wanted me to rest, but next time, just tell me, okay?"
  },
  "ch55o11": {
   "take": "d",

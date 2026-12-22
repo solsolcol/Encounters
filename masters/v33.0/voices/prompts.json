@@ -989,8 +989,8 @@
   "who": "ch",
   "voice": "2OnsxUxIkaYycmpSRm1E",
   "model": "eleven_v4",
-  "prompt": "[annoyed] Ten minutes ago you told me there was something in the wall, and now it's the pipes?",
-  "say": "Ten minutes ago you told me there was something in the wall, and now it's the pipes?",
+  "prompt": "[puzzled] A while ago you said there was something in the wall.",
+  "say": "A while ago you said there was something in the wall.",
   "settings": {
    "stability": 0.8,
    "similarity": 0.9
@@ -1000,8 +1000,8 @@
   "who": "ch",
   "voice": "2OnsxUxIkaYycmpSRm1E",
   "model": "eleven_v4",
-  "prompt": "[annoyed] Fine. I'm too tired to argue with you. Good night.",
-  "say": "Fine. I'm too tired to argue with you. Good night.",
+  "prompt": "[tired] All right. Maybe I'm just tired. Good night, Zavier.",
+  "say": "All right. Maybe I'm just tired. Good night, Zavier.",
   "settings": {
    "stability": 0.8,
    "similarity": 0.9
@@ -1022,8 +1022,8 @@
   "who": "ch",
   "voice": "2OnsxUxIkaYycmpSRm1E",
   "model": "eleven_v4",
-  "prompt": "[hurt] It was never the pipes. You knew that, right?",
-  "say": "It was never the pipes. You knew that, right?",
+  "prompt": "[shaken] Did you know it wasn't the pipes?",
+  "say": "Did you know it wasn't the pipes?",
   "settings": {
    "stability": 0.8,
    "similarity": 0.9
@@ -1040,8 +1040,8 @@
   "who": "ch",
   "voice": "2OnsxUxIkaYycmpSRm1E",
   "model": "eleven_v4",
-  "prompt": "[hurt] You knew, and you still let me go in there alone.",
-  "say": "You knew, and you still let me go in there alone.",
+  "prompt": "[gentle] It's okay. I know you only wanted me to rest. But next time, just tell me, okay?",
+  "say": "It's okay. I know you only wanted me to rest. But next time, just tell me, okay?",
   "settings": {
    "stability": 0.8,
    "similarity": 0.9
@@ -1051,8 +1051,8 @@
   "who": "ch",
   "voice": "2OnsxUxIkaYycmpSRm1E",
   "model": "eleven_v4",
-  "prompt": "[cold] Can I have another room, please? On a different floor. Just for me.",
-  "say": "Can I have another room, please? On a different floor. Just for me.",
+  "prompt": "[polite] Could we have two other rooms, please? On a different floor.",
+  "say": "Could we have two other rooms, please? On a different floor.",
   "settings": {
    "stability": 0.8,
    "similarity": 0.9
@@ -1062,8 +1062,8 @@
   "who": "ck",
   "voice": "6x3qYeG3xkaxgXoc66dE",
   "model": "eleven_v4",
-  "prompt": "[polite] Yes, miss. Fifteenth floor, khrap. Fifteen-oh-two.",
-  "say": "Yes, miss. Fifteenth floor, khrap. Fifteen-oh-two.",
+  "prompt": "[polite] Yes, miss. Fifteenth floor, khrap. Fifteen-oh-two and fifteen-oh-four.",
+  "say": "Yes, miss. Fifteenth floor, khrap. Fifteen-oh-two and fifteen-oh-four.",
   "settings": {
    "stability": 0.8,
    "similarity": 0.9
@@ -1080,8 +1080,8 @@
   "who": "ch",
   "voice": "2OnsxUxIkaYycmpSRm1E",
   "model": "eleven_v4",
-  "prompt": "[cold] I changed my flight. I'm going home today. Please don't come to the airport.",
-  "say": "I changed my flight. I'm going home today. Please don't come to the airport.",
+  "prompt": "[tired] Good morning, Zavier. I hardly slept. I'll skip breakfast. See you in the lobby at nine.",
+  "say": "Good morning, Zavier. I hardly slept. I'll skip breakfast. See you in the lobby at nine.",
   "settings": {
    "stability": 0.8,
    "similarity": 0.9

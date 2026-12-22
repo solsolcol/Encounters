@@ -1,4 +1,4 @@
-# tools/face/rrig.py · the face made by facerig.py, drawn in Blender with a shape laid: <rig.npz> <tex.png> <out prefix> <shots.json> [px] [samples]
+# tools/face/rrig.py · the face made by facerig.py, drawn in Blender with a shape laid: <rig.npz> <tex.png> <out prefix> <shots.json> [px] [samples] [the lids' own sheet .png]
 #   shots: [{"name":"jaw","view":"front|q1|q2|side","m":{"jaw":0.5},"scale":0.2,"at":[dx,dy]}]
 import bpy, sys, json, math, numpy as np, mathutils
 rig, tex, out, shots = sys.argv[1:5]; px = int(sys.argv[5]) if len(sys.argv) > 5 else 800; spp = int(sys.argv[6]) if len(sys.argv) > 6 else 24
@@ -22,6 +22,8 @@ def mat(name, img=None, vc=False, rough=0.55):
     if vc: q = n.nodes.new('ShaderNodeVertexColor'); q.layer_name = 'col'; n.links.new(q.outputs[0], b.inputs['Base Color'])
     return m
 sk = mat('skin', tex); body.data.materials.append(sk); face.data.materials.append(sk); mouth.data.materials.append(mat('mouth', vc=True, rough=0.35))
+lid = None                                             # (R128: the lids that close, a piece of their own with their own small sheet)
+if 'l_pos' in D: lid = mk('lid', D['l_pos'], D['l_ix'], D['l_uv'], D['l_nor']); lid.data.materials.append(mat('lid', sys.argv[7]))
 sc.render.engine = 'CYCLES'; sc.cycles.samples = spp; sc.cycles.use_denoising = True; sc.render.resolution_x = px; sc.render.resolution_y = px; sc.view_settings.view_transform = 'Standard'; sc.cycles.max_bounces = 3
 w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (0.42, 0.45, 0.5, 1); w.node_tree.nodes['Background'].inputs[1].default_value = 0.55
 C = mathutils.Vector((float(D['f_pos'][:, 0].mean()) * SC, 0.0, (0.80 + 1) * SC))
@@ -35,6 +37,7 @@ for s in json.load(open(shots)):
     k = np.array([s.get('m', {}).get(n, 0.0) for n in names])
     face.data.vertices.foreach_set('co', W(f0 + np.tensordot(D['f_m'], k, axes=([1], [0]))).ravel()); face.data.update()
     mouth.data.vertices.foreach_set('co', W(m0 + np.tensordot(D['m_m'], k, axes=([1], [0]))).ravel()); mouth.data.update()
+    if lid: lid.data.vertices.foreach_set('co', W(D['l_pos'] + np.tensordot(D['l_m'], k, axes=([1], [0]))).ravel()); lid.data.update()
     d = mathutils.Vector(V[s.get('view', 'front')]).normalized(); dist = s.get('dist', 0.62); at = C + mathutils.Vector((0, -0.07, 0)) + mathutils.Vector((s.get('at', [0, 0])[0], 0, s.get('at', [0, 0])[1]))
     cam.location = at + d * dist; cam.rotation_euler = (-d).to_track_quat('-Z', 'Y').to_euler(); cam.data.sensor_width = 36; cam.data.lens = 36 * dist / s.get('scale', 0.24)
     sc.render.filepath = out + s['name'] + '.png'; bpy.ops.render.render(write_still=True)
