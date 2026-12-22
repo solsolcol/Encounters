@@ -77,7 +77,7 @@ A = {
  84: [('The "room 916" label gone', 'live', '152')],
  85: [('Wide shots, close-ups, both of them from a distance', 'live', 'every film (153)')],
  86: [('Real cinematography learned', 'live', 'studied, and used shot by shot (153)')],
- 87: [('The pillar through the taxi', 'live', '152'), ('The door through her body', 'live', '153'), ('Her body no longer snaps between poses', 'live', '152'), ('The fall slower, at one constant speed', 'live', '153'), ('Her shriek as she falls', 'live', '153'), ('The circle on her arm, not her face', 'live', '153'), ('Zoomed out a little', 'live', '153'), ('The moment refined further', 'live', 'her heel and the suitcase, the floor\'s view, the thud (153)')],
+ 87: [('The pillar through the taxi', 'now', 'said fixed in 152, still seen: again'), ('The door through her body', 'live', '153'), ('Her body no longer snaps between poses', 'live', '152'), ('The fall slower, at one constant speed', 'live', '153'), ('Her shriek as she falls', 'live', '153'), ('The circle on her arm, not her face', 'live', '153'), ('Zoomed out a little', 'live', '153'), ('The moment refined further', 'live', 'her heel and the suitcase, the floor\'s view, the thud (153)')],
  88: [('The reflection stays when the mirror drops', 'live', '153')],
  89: [('Slow zooms, like on the mirror as it drops', 'live', '153'), ('Everything reviewed again by me', 'live', '153')],
  90: [('Spam tapping cannot win', 'live', '153'), ('Hits and misses, with timing accuracy', 'live', '153'), ('Seen on screen: PERFECT, GREAT, GOOD, TOO EARLY, MISSED', 'live', '153'), ('Screen shake', 'live', '153'), ('A sound for each hit and miss', 'live', '153')],
@@ -102,6 +102,8 @@ A = {
  109: [('The opening gone through frame by frame, its problems fixed', 'now', ''), ('The pause and stutter in it', 'now', '')],
  110: [('"We should be asleep" out; every line more formal', 'now', ''), ('Each booked their own room', 'now', ''), ('She walks a little behind him', 'now', '')],
  111: [('Both of them shaking as the taxi scene begins', 'now', '')],
+ 112: [('A fixed check for jerking on every build before it goes live', 'now', ''), ('The pillar through the taxi', 'now', '')],
+ 113: [('Her suitcase built properly, its handle joined to it', 'now', '')],
 }
 LEFT = [('The hotel lit with its real light', 'the lobby, lift, corridor and rooms', 'now'), ('Food stalls and motorbikes near the taxi', '', 'open'), ('The visions filmed like the rest', 'the three glimpses', 'open'),
         ('A 4 second hitch as you get control in his room', '', 'open'), ('The full set of checks on the live build', '', 'open'), ('The animation library brought up to date', '', 'open'),
