@@ -56,7 +56,10 @@
       const q = ms[0], g = q.geometry, pos = g.attributes.position, mx = g.morphAttributes.position[FM.lookX]; let top = 0; const c = [0, 0, 0]; let n = 0;
       for (let i = 0; i < mx.count; i++) top = Math.max(top, Math.abs(mx.getX(i)));
       for (let i = 0; i < mx.count; i++) if (Math.abs(mx.getX(i)) > top * 0.92) { c[0] += pos.getX(i); c[1] += pos.getY(i); c[2] += pos.getZ(i); n++; }
-      const hi = q.skeleton.bones.indexOf(P.head); P.face = { of: LV, ms, q, hi, eye: new THREE.Vector3(c[0] / n, c[1] / n, c[2] / n), last: 0 }; return P.face;
+      const hi = q.skeleton.bones.indexOf(P.head); /* (the middle of each iris, the point of the skin nearest it: where the lamp's spark stands in his eye, c_cast.js facePlace) */
+      const ir = [-1, 1].map((sd) => { const m = [0, 0, 0]; let k = 0; for (let i = 0; i < mx.count; i++) if (Math.abs(mx.getX(i)) > top * 0.92 && (pos.getX(i) - c[0] / n) * sd > 0) { m[0] += pos.getX(i); m[1] += pos.getY(i); m[2] += pos.getZ(i); k++; }
+        let b = -1, bd = 1e9; if (k) for (let i = 0; i < mx.count; i++) if (Math.abs(mx.getX(i)) > top * 0.92) { const d = (pos.getX(i) - m[0] / k) ** 2 + (pos.getY(i) - m[1] / k) ** 2 + (pos.getZ(i) - m[2] / k) ** 2; if (d < bd) { bd = d; b = i; } } return b; });
+      P.face = { of: LV, ms, q, hi, eye: new THREE.Vector3(c[0] / n, c[1] / n, c[2] / n), ir: ir[0] >= 0 && ir[1] >= 0 ? ir : null, last: 0 }; return P.face;
     }
     const _fcQ = new THREE.Quaternion(), _fcS = new THREE.Vector3(), _fcP = new THREE.Vector3(), _fcG = [0, 0];
     /* lay a face: `t` the clock its lids and darts run on; `L` {key, u} the line being said; `mood` what it feels; `at` the world point it looks at

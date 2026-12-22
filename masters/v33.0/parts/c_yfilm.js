@@ -1505,10 +1505,13 @@
       /* ---------------------------------------------------------------- BEFORE IT COMES: the two of them at her mirror */
       let her0 = 0, her1 = 0, door0 = -1, door1 = -1, zw = null;
       /* (R87, measured 22 Dec 2026, tools/lab/doorclip.py: in A and D she walked into the leaf as it swung, a quarter open) SHE GOES TO THE DOOR, stands 1.3 m in while it opens past her, and
-         then goes through it: `tIn` she is there, `tGo` it is open */
-      const INW = [OUT[0], OUT[1], OUT[2], [R6.X(1.36), R6.Z(3.30)]], EXW = [[R6.X(1.36), R6.Z(3.30)], [R6.X(0.4), dz6], OUT[4]]; let tIn = 0, tGo = 0;
-      const herOut = (t0) => { her0 = t0; tIn = her0 + walkSecs(INW, 1.18); door0 = tIn - 0.3; tGo = tIn + 0.62; her1 = tGo + walkSecs(EXW, 1.12); door1 = her1 + 0.2; };
-      const two6 = (t0, t1) => shot(t0, t1, 'two', E6(3.74, 1.20, 3.52), E6(5.18, 1.20, 1.86), [57, 48], E6(3.84, 1.21, 3.42), E6(5.18, 1.21, 1.86), [55, 46], { focus: false, p: [E6(2.90, 1.22, 3.30), E6(5.10, 1.20, 1.88), E6(3.00, 1.23, 3.22), E6(5.10, 1.21, 1.88)] });
+         then goes through it: `tIn` she is there, `tGo` it is open. (22 Dec 2026, every shot looked at: the corridor stood empty for a second and a half before she came into it, and on a phone she
+         came in at the picture's very edge.) `t0` is the CUT to her leaving, and it finds her already on her way, as a film's cut does; the corridor is cut to as she reaches the door's sill
+         (`shut0`) and held until it has shut behind her (`shut1`) */
+      const INW = [OUT[1], OUT[2], [R6.X(1.36), R6.Z(3.30)]], EXW = [[R6.X(1.36), R6.Z(3.30)], [R6.X(0.4), dz6], OUT[4]]; let tIn = 0, tGo = 0, cutGo = 0, shut0 = 0, shut1 = 0;
+      const herOut = (t0) => { cutGo = t0; her0 = t0 - 0.5; tIn = her0 + walkSecs(INW, 1.28); door0 = tIn - 0.3; tGo = tIn + 0.62; her1 = tGo + walkSecs(EXW, 1.28); door1 = her1 + 0.1; shut0 = tGo + 0.8; shut1 = her1 + 1.1; };
+      const shuts = (t0, t1) => shot(t0, t1, 'shut', [FL9.x - 0.66, 1.42, dz6 + 2.7], [FL9.x + 0.12, 1.24, dz6 + 0.05], [52, 40], [FL9.x - 0.64, 1.42, dz6 + 2.45], [FL9.x + 0.10, 1.25, dz6 + 0.05], [50, 38], { focus: false, p: [null, [FL9.x + 0.46, 1.22, dz6 + 0.05], null, [FL9.x - 0.12, 1.24, dz6 + 0.05]] });
+      const two6 = (t0, t1) => shot(t0, t1, 'two', E6(3.74, 1.20, 3.52), E6(5.18, 1.20, 1.86), [67, 48], E6(3.84, 1.21, 3.42), E6(5.18, 1.21, 1.86), [65, 46], { focus: false, p: [E6(2.62, 1.22, 3.74), E6(4.94, 1.20, 2.00), E6(2.70, 1.23, 3.67), E6(4.94, 1.21, 2.00)] });      // (a phone: from the room's far corner, where a narrow picture holds the two of them whole)
       const toHim = (t0, t1, c = 0) => shot(t0, t1, 'toHim', E6(6.18 - 0.08 * c, 1.56, 2.30 - 0.04 * c), hisF, [42 - 4 * c, 32 - 3 * c], E6(6.13 - 0.08 * c, 1.56, 2.28 - 0.04 * c), hisF, [40 - 4 * c, 30 - 3 * c], {});
       const toHer = (t0, t1, c = 0) => shot(t0, t1, 'toHer', E6(4.22 + 0.07 * c, 1.63, 1.42 + 0.03 * c), herF, [42 - 3 * c, 32 - 2.5 * c], E6(4.28 + 0.07 * c, 1.62, 1.45 + 0.03 * c), herF, [40 - 3 * c, 30 - 2.5 * c], {});
       /* down the length of the room at whoever is leaving it */
@@ -1522,10 +1525,8 @@
           leaves(T.ch55a2 + 1.5, T.door - 1.0); POVS.push([T.door - 1.0, T.door + 1.3]);
           keys.push(keyAt(T.door - 1.0, 'door', [HD[2][0], EYE, HD[2][1]], DOORPT, { cut: true, fp: 60, fd: 50 }), keyAt(T.door + 1.29, 'door', [HD[2][0] - 0.12, EYE, HD[2][1] + 0.02], DOORPT, { fp: 54, fd: 45 }));
           alone(T.door + 1.3, T.link - 0.05); }
-        else { herOut(her0);
-          leaves(T.ch55a2 + 1.5, door0 + 0.5);
-          shot(door0 + 0.5, T.zv55a2 + 0.2, 'shut', [FL9.x - 0.66, 1.42, dz6 + 2.7], [FL9.x + 0.12, 1.24, dz6 + 0.05], [52, 40], [FL9.x - 0.64, 1.42, dz6 + 2.45], [FL9.x + 0.10, 1.25, dz6 + 0.05], [50, 38], { focus: false });
-          alone(T.zv55a2 + 0.2, T.link - 0.05); }
+        else { herOut(T.ch55a2 + 1.5);
+          leaves(T.ch55a2 + 1.5, shut0); shuts(shut0, shut1); alone(shut1, T.link - 0.05); }
       } else if (isB) {
         two6(0, T.zv55b0 + 1.9); toHim(T.zv55b0 + 1.9, T.ch55b1 - 0.15, 1); toHer(T.ch55b1 - 0.15, T.ch55b1 + 1.75);
         her0 = T.ch55b1 + 1.5; leaves(T.ch55b1 + 1.75, T.ch55b2 - 0.35);
@@ -1537,10 +1538,8 @@
       } else {
         const a2 = P ? T.ch55d2 : T.ch55d9, last = P ? T.ch55d2 : T.ch55d8, go = last + (P ? 1.2 : 1.4);
         two6(0, T.zv55d0 + 2.0); toHim(T.zv55d0 + 2.0, T.ch55d1 - 0.15); toHer(T.ch55d1 - 0.15, T.zv55d1 - 0.15); toHim(T.zv55d1 - 0.15, a2 - 0.15, 1); toHer(a2 - 0.15, go + 0.3, 1);
-        herOut(go);
-        leaves(go + 0.3, door0 + 0.5);
-        shot(door0 + 0.5, T.link - 1.6, 'shut', [FL9.x - 0.66, 1.42, dz6 + 2.7], [FL9.x + 0.12, 1.24, dz6 + 0.05], [52, 40], [FL9.x - 0.64, 1.42, dz6 + 2.45], [FL9.x + 0.10, 1.25, dz6 + 0.05], [50, 38], { focus: false });
-        alone(T.link - 1.6, T.link - 0.05);
+        herOut(go + 0.3);
+        leaves(go + 0.3, shut0); shuts(shut0, shut1); alone(shut1, T.link - 0.05);
       }
       /* ---------------------------------------------------------------- THE EXCHANGE. (a picture of him: `g` from inside the glass, by how near; the rest by name) */
       const G = isB ? [[20, 15], [17.5, 13], [15.5, 11.5], [13.5, 10], [12, 9]] : [[60, 44], [50, 37], [42, 31], [36, 27], [30, 22.5]];
@@ -1602,7 +1601,7 @@
         shot(tA, T.ch55c3 + 5.2, 'toHer', E6(4.36, 1.62, 1.14), herF, [42, 32], E6(4.62, 1.59, 1.32), herF, [34, 26], {});
         shot(T.ch55c3 + 5.2, T.ch55c3 + 7.6, 'toHim', E6(6.12, 1.55, 2.42), hisF, [38, 29], E6(6.09, 1.55, 2.40), hisF, [37, 28], {});
         shot(T.ch55c3 + 7.6, T.zv55c2 - 0.15, 'clo', E6(4.98, 1.50, 1.86), herF, [40, 30], E6(5.03, 1.50, 1.89), herF, [36, 27], {});
-        shot(T.zv55c2 - 0.15, T.lobby, 'two', E6(3.80, 1.18, 3.45), E6(5.28, 1.16, 1.84), [55, 46], E6(3.72, 1.18, 3.54), E6(5.28, 1.16, 1.84), [56, 47], { focus: false, p: [E6(3.00, 1.20, 3.22), E6(5.10, 1.20, 1.88), E6(2.92, 1.20, 3.30), E6(5.10, 1.21, 1.88)] });
+        shot(T.zv55c2 - 0.15, T.lobby, 'two', E6(3.80, 1.18, 3.45), E6(5.28, 1.16, 1.84), [65, 46], E6(3.72, 1.18, 3.54), E6(5.28, 1.16, 1.84), [67, 47], { focus: false, p: [E6(2.70, 1.20, 3.67), E6(4.94, 1.20, 2.00), E6(2.62, 1.20, 3.74), E6(4.94, 1.21, 2.00)] });
       } else {
         shot(tA + 0.5, T.ch55d3 - 0.15, 'comes', [FL9.x - 0.62, 1.22, dz6 - 1.25], [FL9.x + 0.02, 1.18, dz4 - 1.0], [46, 35], [FL9.x - 0.58, 1.24, dz6 - 1.20], [FL9.x + 0.10, 1.26, dz6 + 1.4], [50, 38], { focus: false });
         cHer(T.ch55d3 - 0.15, T.ch55d4 - 0.15); cHer(T.ch55d4 - 0.15, T.zv55d2 - 0.15, 1.6); cHim(T.zv55d2 - 0.15, T.ch55d10 - 0.15, 1); cFar(T.ch55d10 - 0.15, T.lobby, 8.5);
@@ -1666,7 +1665,8 @@
         }
       }
       keys.sort((a, b) => a.t - b.t || (a.cut ? 1 : 0) - (b.cut ? 1 : 0));
-      const looks = [[0, 'LAMPS']].concat((k === 'A' || k === 'D') && door0 >= 0 && !(k === 'A' && P) ? [[door0 + 0.5, 'HALL'], [k === 'A' ? T.zv55a2 + 0.2 : T.link - 1.6, 'LAMPS']] : [], (k === 'A' || k === 'D') ? [[tA + 0.5, 'HALL']] : [], [[T.lobby, 'LOBBY'], [T.after, k === 'D' || k === 'C' ? 'MORNING' : 'HALL12']]);
+      F1.leaveAt = { k, P, cutGo, tIn, tGo, her1, shut0, shut1, link: T.link, z: T.zv55a2, last: T.ch55d8 };       // (for the lab)
+      const looks = [[0, 'LAMPS']].concat((k === 'A' || k === 'D') && door0 >= 0 && !(k === 'A' && P) ? [[shut0, 'HALL'], [shut1, 'LAMPS']] : [], (k === 'A' || k === 'D') ? [[tA + 0.5, 'HALL']] : [], [[T.lobby, 'LOBBY'], [T.after, k === 'D' || k === 'C' ? 'MORNING' : 'HALL12']]);
       const ANS = [1, 2, 3, 4, 6, 7].map(i => T['a' + i]).filter(Number.isFinite);
       const linkHeld = Number.isFinite(T.link) ? T.link + 0.25 : null;
       function exGrade(t) {
@@ -1777,7 +1777,7 @@
           /* her. (R87: "When cheryl leaves her room, the door clips through her body": nobody stands in the leaf's way as it swings: she waits 1.3 m in until it has opened past her) */
           if (k === 'A' && P && t < T.door + 0.75) { const IN = [OUT[0], OUT[1], OUT[2], [R6.X(1.32), R6.Z(3.28)]]; walkP(C, IN, her0, her0 + walkSecs(IN, 1.05), t, -Math.PI / 2, ryHB); }
           else if (k === 'A' && P && t < T.out) walkP(C, [[R6.X(1.32), R6.Z(3.28)], [R6.X(0.4), dz6], [FL9.x - 0.42, dz6 + 0.06]], T.door + 0.75, T.door + 3.1, t, Math.PI / 2, -Math.PI / 2);
-          else if ((k === 'A' || k === 'D') && t < T.link) { if (t < tGo) walkP(C, INW, her0, tIn, t, -Math.PI / 2, ryHB); else walkP(C, EXW, tGo, her1, t, Math.PI / 2, -Math.PI / 2); if (k === 'D' && t > T.link - 1.6) hideF(C); }
+          else if ((k === 'A' || k === 'D') && t < T.link) { if (t < cutGo) standF(C, HB.x, HB.z, ryHB, t); else if (t < tGo) walkP(C, INW, her0, tIn, t, -Math.PI / 2, null); else walkP(C, EXW, tGo, her1, t, Math.PI / 2, -Math.PI / 2); if (k === 'D' && t > shut1) hideF(C); }
           else if (k === 'A') standF(C, SC.x, SC.z, SCr, t, t < T.ch55a3 - 0.3 ? 'Tremble' : null);
           else if (k === 'D') { if (t < T.out + 0.5) hideF(C); else { const C4 = [[FL9.x + 0.55, dz4], [FL9.x - 0.12, dz4 - 0.7], [FL9.x - 0.24, dz6 + 2.6], [SC.x, SC.z]], c0 = T.out + 0.9; walkP(C, C4, c0, c0 + walkSecs(C4, 1.35), t, SCr, -Math.PI / 2); } }
           else if (isB) { const HBW = [[HB.x, HB.z], [R6.X(4.75), R6.Z(2.75)], [R6.X(1.5), R6.Z(3.12)], [R6.X(1.32), R6.Z(3.28)]], HBX = [[R6.X(1.32), R6.Z(3.28)], [R6.X(0.42), dz6]];
@@ -1790,7 +1790,7 @@
           else if (t < T.link - 0.06 && zw) { const [pts, z0, z1] = zw, e = z0 + walkSecs(pts, isB ? 1.3 : 1.15);
             if (z1 != null && t >= z1) walkP(Z, pts.slice().reverse(), z1, z1 + walkSecs(pts, 1.25), t, ryZG, null, TAKES.zavier.walk, TAKES.zavier.rest);
             else walkP(Z, pts, z0, e, t, isB ? (t < T.ch55b2 - 0.2 ? null : ryZG) : -Math.PI / 2, ryZH, TAKES.zavier.walk, TAKES.zavier.rest); }
-          else if (t < T.link - 0.06) standF(Z, HIM6.x, HIM6.z, t < T.link - 1.7 && !(k === 'A' && t > T.zv55a2 + 0.2) ? ryZH : ryZG, t + 1.7, null);
+          else if (t < T.link - 0.06) standF(Z, HIM6.x, HIM6.z, (shut1 > 0 ? t < shut1 - 0.2 : t < T.link - 1.7) ? ryZH : ryZG, t + 1.7, null);
           else if (isB && t >= T.walkin) { const IN = [[BDOOR[0], BDOOR[2]], [R6.X(4.7), R6.Z(2.6)], [NEAR[0], NEAR[2]]];
             if (t < T.change + 0.3) walkP(Z, IN, T.walkin, T.walkin + walkSecs(IN, 1.2), t, ryZG, ryZG, TAKES.zavier.walk, TAKES.zavier.rest);
             else walkP(Z, [[NEAR[0], NEAR[2]], [R6.X(4.7), R6.Z(2.6)], [ZB.x, ZB.z]], T.change + 0.6, T.change + 0.6 + walkSecs([[NEAR[0], NEAR[2]], [R6.X(4.7), R6.Z(2.6)], [ZB.x, ZB.z]], 1.25), t, toward(ZB, SB), ryZG, TAKES.zavier.walk, TAKES.zavier.rest); }

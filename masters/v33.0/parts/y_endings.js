@@ -75,7 +75,7 @@
     /* (C: R37, 21 Dec 2026: the two of them in the lobby with the night clerk till the morning, never in his room) */
     else if (k === 'C') list = [['zv55c0', 0.3], ['ch55c1', 0.35], ['zv55c1', 0.9]].concat(link, [[0.6], ['ch55c3', 0.45], ['zv55c2', 1.0], ['@lobby'], [1.0], ['ch55c4', 0.45], ['zv55c5', 0.8], ['ch55c5', 0.5], ['zv55c4', 1.6], ['@after'], [0.8],
               ['zv55c3', 1.6], ['@black']]);
-    else list = [['zv55d0', 0.3], ['ch55d1', 0.35], ['zv55d1', 0.4]].concat(has(L, 'P') ? [['ch55d2', 6.4]] : [['ch55d9', 0.4], ['ch55d8', 6.4]], link,
+    else list = [['zv55d0', 0.3], ['ch55d1', 0.35], ['zv55d1', 0.4]].concat(has(L, 'P') ? [['ch55d2', 7.0]] : [['ch55d9', 0.4], ['ch55d8', 7.0]], link,
               [['@out'], [6.4], ['ch55d3', 0.45], ['ch55d4', 0.5], ['zv55d2', 0.5], ['ch55d10', 1.6], ['@lobby'], [0.9], ['ch55d5', 0.35], ['ck55d1', 1.2], ['zv55d3', 1.0], ['@after'], [1.6], ['ch55d6', 1.8], ['@black']]);
     const T = tl(0.7, list); T.end = T.black + 1.6;
     /* (the voice in his mouth, by its takes' own moments, so his lips say it: c_zface.js) */

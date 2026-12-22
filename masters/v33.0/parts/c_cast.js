@@ -40,7 +40,10 @@
          chin); `doze` the library's Sit_and_Doze_Off from Darren's file (episode 5 chapter 2; Ryan's sit in chapter 4), the
          head bowed and nodding, played whole (it loops on itself: its last pose is its first)) */
       /* (R93, 22 Dec 2026: "cheryl's walking animations is very robotic and fast") her walk is Meshy's Casual_Walk, bought on her own rig on 18 Dec and never cast: three strides of 1.4 s, no two alike, where Walking was one 1.07 s step pair over and over, run at up to 1.4 m/s */
-      cheryl: { rest: 'Idle_3', walk: 'Casual_Walk', talk: 'Listening_Gesture', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', doze: 'Sit_and_Doze_Off', full: 'p55cherylh' },
+      /* THEIR REST, `Rest` (22 Dec 2026, every shot of the endings looked at full length: both stood with their knees bent, half crouched. Measured, tools/probes/kneebend.mjs: Meshy's Idle_3
+         bends them 16 to 35 degrees; a person at ease stands at 2 to 8): Idle_3 above the waist, its arms already clear of their clothes, on the hips and legs of the library's calm Idle (Marcus's
+         and Grace's, laid on their own rigs), held: knees 2 and 6, the head over the feet, 2 degrees off the hips. Made as their file lands (mkPerson's `mix`) */
+      cheryl: { rest: 'Rest', mix: [['Rest', 'Idle_3', 'Idle', 0]], walk: 'Casual_Walk', talk: 'Listening_Gesture', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', doze: 'Sit_and_Doze_Off', full: 'p55cherylh' },
       /* THE NIGHT CLERK (CP3.4): a body the game has, in the hotel's uniform (people/clerk.sh); his file's own takes (Idle_3,
          seiza, prostrate, offer, sway: Meshy's, on his rig), standing behind the desk in his rest and speaking in it (no
          talking gesture: P.stillTalk); his near body at every distance (`skins` empty: the desk's shot is 1.75 m) */
@@ -54,14 +57,14 @@
       /* ZAVIER HIMSELF (R73, 22 Dec 2026: "Ok show zavier, using the same model as the one in the nine prai fight"): episode 4 chapter
          5's own body (p5zavier's near skin, its full one with a face that moves, tools/face), his takes that fight's Idle_3 and
          Walking and the library's laid on his rig (tools/retarget.mjs same --align --hips). Seen in the films only; play is his eyes */
-      zavier: { rest: 'Idle_3', walk: 'Walking', talk: 'Idle_3', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', look: 'Long_Breathe_and_Look_Around', full: 'p55zavh' }
+      zavier: { rest: 'Rest', mix: [['Rest', 'Idle_3', 'Idle', 0]], walk: 'Walking', talk: 'Rest', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', look: 'Long_Breathe_and_Look_Around', full: 'p55zavh' }
     };
     function castOne(name, key, st) {
       const S0 = st || { x: 0, z: 0, ry: 0 }, T = TAKES[name];
       /* (build 24) her FULL body (every triangle the generator made, on her own rig's bones by name) within 2.2 m and in
          every close shot: a person the story turns on is never drawn up close from her lighter body (v26.5) */
       const P = mkPerson(key, S0.x, S0.z, S0.ry, { y: 0, take: T.rest, talk: T.talk, blobW: 0.7, blobD: 0.5,
-        headDamp: { [T.talk]: [0.5] }, hdBones: ['Spine', 'neck', 'Head'], pace: true, skins: T.full ? { 0: T.full } : {} });
+        headDamp: { [T.talk]: [0.5] }, hdBones: ['Spine', 'neck', 'Head'], pace: true, mix: T.mix || null, skins: T.full ? { 0: T.full } : {} });
       P.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 };
       P.ht = null;                                                 // (R45 to R55 of e5c1: no code pass on a hand made here)
       P.stillTalk = true;
@@ -133,11 +136,23 @@
        place changes; a film may set a shot's own (filmLightSet). Each material's program is built once, as the person is
        first drawn (under the curtain); chained onto any hook already there (her phone's light) */
     const FLU = { rc: { value: new THREE.Color(0, 0, 0) }, rd: { value: new THREE.Vector3(0, 0, 1) }, rp: { value: 2.4 },
-                  kc: { value: new THREE.Color(0, 0, 0) }, kd: { value: new THREE.Vector3(0, 1, 0) } };
+                  kc: { value: new THREE.Color(0, 0, 0) }, kd: { value: new THREE.Vector3(0, 1, 0) }, fd: { value: new THREE.Vector3(0, 0, 1) } };
     const filmHook = function (sh) {
       sh.uniforms.uFlRC = FLU.rc; sh.uniforms.uFlRD = FLU.rd; sh.uniforms.uFlRP = FLU.rp; sh.uniforms.uFlKC = FLU.kc; sh.uniforms.uFlKD = FLU.kd;
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uFlRC;\nuniform vec3 uFlRD;\nuniform float uFlRP;\nuniform vec3 uFlKC;\nuniform vec3 uFlKD;')
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ vec3 nFl = inverseTransformDirection(normal, viewMatrix); float fFl = pow(1.0 - clamp(dot(nonPerturbedNormal, normalize(vViewPosition)), 0.0, 1.0), uFlRP); totalEmissiveRadiance += uFlRC * fFl * max(dot(nFl, uFlRD), 0.0) * smoothstep(-0.45, 0.05, nFl.y) * (0.3 + 0.7 * diffuseColor.rgb); totalEmissiveRadiance += uFlKC * diffuseColor.rgb * max(dot(nFl, uFlKD), 0.0); }');
+    };
+    /* A LIGHT ON EACH FACE, AND A SPARK IN EACH EYE (22 Dec 2026: every shot of the endings laid side by side: in the lamps' low light her shirt was the brightest thing in the picture and
+       both faces the darkest, his a silhouette in the room's entry and in the glass). What a film crew does: a small soft light that goes with a face and falls off at the throat (reaching the collar it lay on her shirt as a warm stain), from the
+       key's own side but near his eyes' own height (from as high as the key it left the brows' underside black, one dark bar from temple to temple), wrapping past its edge as a soft lamp does; and the lamp's own reflection in the eyes, without which eyes are painted ones. Painted light, no light added (v15.1).
+       Each person's own: `p` the middle of the face, `c` its colour, `e` the two irises' places (toward the key a millimetre and a half), `k` how much of them the lids leave */
+    const faceU = () => ({ p: { value: new THREE.Vector3(0, -999, 0) }, c: { value: new THREE.Color(0, 0, 0) }, e: { value: [new THREE.Vector3(0, -999, 0), new THREE.Vector3(0, -999, 0)] }, k: { value: 0 } });
+    const faceHook = function (sh, U) {
+      sh.uniforms.uFcP = U.p; sh.uniforms.uFcC = U.c; sh.uniforms.uFcE = U.e; sh.uniforms.uFcK = U.k; sh.uniforms.uFcD = FLU.fd;
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vFcW;').replace('#include <project_vertex>', '#include <project_vertex>\nvFcW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uFcP;\nuniform vec3 uFcC;\nuniform vec3 uFcE[2];\nuniform float uFcK;\nuniform vec3 uFcD;\nvarying vec3 vFcW;')
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ float dFc = distance(vFcW, uFcP); if (dFc < 0.26) { float wFc = clamp((dot(inverseTransformDirection(normal, viewMatrix), uFcD) + 0.42) / 1.42, 0.0, 1.0); totalEmissiveRadiance += uFcC * diffuseColor.rgb * wFc * (0.4 + 0.6 * wFc) * (1.0 - smoothstep(0.105, 0.25, dFc));\n'
+          + ' if (uFcK > 0.01) totalEmissiveRadiance += vec3(1.0, 0.94, 0.86) * uFcK * (1.0 - smoothstep(0.0006, 0.0014, min(distance(vFcW, uFcE[0]), distance(vFcW, uFcE[1])))); } }');
     };
     /* (21 Dec 2026, build 129's pictures: the rim read off the normal as its map bends it drew a thin broken white line along
        her jaw in the taxi, the line where the map's two sides meet: the rim reads the surface's own normal, before its map) */
@@ -172,14 +187,14 @@
     /* each place's rim (its colour from behind) and key (the lamp's warmth), as the plan's 4.4 colours them: warm rooms and
        corridors, the city's blue through the glass, the street's teal and sodium, the morning's daylight */
     const FILMLIGHT = {
-      ROOM:    { rim: [0.26, 0.32, 0.46], key: [0.16, 0.12, 0.08], side: 1 },
-      LAMPS:   { rim: [0.30, 0.40, 0.60], key: [0.52, 0.38, 0.24], side: 1 },            // (R85: seen from outside now, their eyes were two dark holes at the key a glance in play had)
-      HALL:    { rim: [0.44, 0.31, 0.18], key: [0.40, 0.30, 0.20], side: -1 },
-      HALL12:  { rim: [0.34, 0.37, 0.44], key: [0.18, 0.18, 0.2], side: -1 },
-      LOBBY:   { rim: [0.38, 0.29, 0.18], key: [0.2, 0.15, 0.1], side: 1 },
-      STREET:  { rim: [0.2, 0.36, 0.46], key: [0.34, 0.21, 0.1], side: 1 },
-      TAXI:    { rim: [0.16, 0.22, 0.34], key: [0.08, 0.07, 0.06], side: -1 },
-      MORNING: { rim: [0.3, 0.28, 0.24], key: [0.16, 0.15, 0.14], side: 1 }
+      ROOM:    { rim: [0.26, 0.32, 0.46], key: [0.16, 0.12, 0.08], face: [0.15, 0.13, 0.11], side: 1 },
+      LAMPS:   { rim: [0.30, 0.40, 0.60], key: [0.13, 0.11, 0.095], face: [0.32, 0.28, 0.24], side: 1 },            // (raised to 0.52 at R85 and back again: the lab still held the taxi's own light over every room, so in the game his face came out orange and her white shirt cream)
+      HALL:    { rim: [0.44, 0.31, 0.18], key: [0.15, 0.125, 0.095], face: [0.30, 0.26, 0.215], side: -1 },
+      HALL12:  { rim: [0.34, 0.37, 0.44], key: [0.14, 0.14, 0.15], face: [0.23, 0.22, 0.21], side: -1 },
+      LOBBY:   { rim: [0.38, 0.29, 0.18], key: [0.15, 0.125, 0.095], face: [0.25, 0.215, 0.18], side: 1 },
+      STREET:  { rim: [0.2, 0.36, 0.46], key: [0.24, 0.16, 0.09], face: [0.20, 0.175, 0.15], side: 1 },
+      TAXI:    { rim: [0.16, 0.22, 0.34], key: [0.08, 0.07, 0.06], face: [0, 0, 0], side: -1 },
+      MORNING: { rim: [0.3, 0.28, 0.24], key: [0.16, 0.15, 0.14], face: [0.12, 0.115, 0.11], side: 1 }
     };
     let flShot = null;
     const flRim = new THREE.Color(), flKey = new THREE.Color(), _flP = new THREE.Vector3(), _flC = new THREE.Vector3(), _flV = new THREE.Vector3();
@@ -190,9 +205,11 @@
       P.group.traverse(o => { if (!o.isMesh || !o.material) return; for (const m of (Array.isArray(o.material) ? o.material : [o.material])) {
         if (!m.isMeshStandardMaterial || m.userData.flHook) continue;
         const prev = m.onBeforeCompile, pk = prev ? String(prev) : '', pkey = m.customProgramCacheKey ? m.customProgramCacheKey() : '';
-        const cu = P.cabU || (P.cabU = cabU());
-        m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); filmHook.call(this, sh); cabSkin.call(this, sh, cu); };
-        m.customProgramCacheKey = () => 'filmLight:' + pkey + '|' + pk;
+        const cu = P.cabU || (P.cabU = cabU()), fu = P.faceU || (P.faceU = faceU()), mouth = m.name === 'mouth';
+        /* (the teeth stand in the lips' shade: lit as the face is, with nothing here to shade them, parted lips showed a white line. Neither key nor face light on them, their paint at half) */
+        if (mouth) m.color.setScalar(0.46);
+        m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); if (!mouth) { filmHook.call(this, sh); faceHook.call(this, sh, fu); } cabSkin.call(this, sh, cu); };
+        m.customProgramCacheKey = () => (mouth ? 'filmMouth:' : 'filmLight:') + pkey + '|' + pk;
         /* (build 129's pictures: a hairline gap along her jaw, where two pieces of the generated skin meet, let the lit shop
            behind her through as a broken white line once the street was lit behind her. Both faces of every surface drawn:
            the gap shows the inside of her own head, dark) */
@@ -207,12 +224,24 @@
       const L = flShot || FILMLIGHT[WORLD.lookName ? WORLD.lookName() : 'ROOM'] || FILMLIGHT.ROOM, e = 1 - Math.exp(-dt / 0.6);
       flRim.setRGB(flRim.r + (L.rim[0] - flRim.r) * e, flRim.g + (L.rim[1] - flRim.g) * e, flRim.b + (L.rim[2] - flRim.b) * e);
       flKey.setRGB(flKey.r + (L.key[0] - flKey.r) * e, flKey.g + (L.key[1] - flKey.g) * e, flKey.b + (L.key[2] - flKey.b) * e);
-      FLU.rc.value.copy(flRim); flSide = L.side || 1; filmLightAim(cam);
+      const fc = L.face || [0, 0, 0]; flFace.setRGB(flFace.r + (fc[0] - flFace.r) * e, flFace.g + (fc[1] - flFace.g) * e, flFace.b + (fc[2] - flFace.b) * e);
+      FLU.rc.value.copy(flRim); flSide = L.side || 1; for (const P of people) if (P.faceU && P.ready && P.group && P.group.visible) facePlace(P); filmLightAim(cam);
+    }
+    /* where a face and its two irises are at this drawing: by the face's own points, through its head's bone (P.face: c_zface.js faceOf); a body with no moving face, by its head's bone alone.
+       `FACEK` a person's own share of it, colour by colour: his paint runs orange, so his light is a little cooler than the lamp */
+    const FACEK = { p55zav: [0.88, 1.12, 1.30] }, FACE1 = [1, 1, 1], _fpM = new THREE.Matrix4(), _fpV = new THREE.Vector3(), flFace = new THREE.Color();
+    function facePlace(P) {
+      const U = P.faceU, F = P.face && P.face.ms ? P.face : null; if (!P.head) return; P.head.updateWorldMatrix(true, false);
+      if (F) { _fpM.multiplyMatrices(P.head.matrixWorld, F.q.skeleton.boneInverses[F.hi]).multiply(F.q.bindMatrix); U.p.value.copy(F.eye).applyMatrix4(_fpM); }
+      else { P.head.getWorldPosition(U.p.value); U.p.value.y += 0.085; }
+      P.faceK = FACEK[P.key] || FACE1; U.c.value.setRGB(flFace.r * P.faceK[0], flFace.g * P.faceK[1], flFace.b * P.faceK[2]); U.k.value = 0;
+      if (F && F.ir) { const v = F.v, open = v ? Math.max(0, 1 - 1.7 * (v[0] || 0)) : 1; F.q.updateWorldMatrix(false, false);
+        for (let i = 0; i < 2; i++) { F.q.getVertexPosition(F.ir[i], _fpV); P.irisW = P.irisW || [new THREE.Vector3(), new THREE.Vector3()]; P.irisW[i].copy(_fpV).applyMatrix4(F.q.matrixWorld); } U.k.value = 0.85 * open * Math.min(1, 2.2 * (flFace.r + flKey.r)); }
     }
     /* the two lights turned for one lens: the picture's own, and each mirror's (b_world.js: its room is drawn from behind the glass, so a face looking into it was lit from
        behind by the picture's key, and his reflection spoke out of the dark). `k`: the key's strength in it (a mirror's glass takes some of the light away) */
     function filmLightAim(cam, k = 1) {
-      FLU.kc.value.copy(flKey).multiplyScalar(k);
+      FLU.kc.value.copy(flKey).multiplyScalar(k); { const g = k > 1 ? 1 + (k - 1) * 0.5 : k; for (const P of people) if (P.faceU) { const f = P.faceK || FACE1; P.faceU.c.value.setRGB(flFace.r * f[0] * g, flFace.g * f[1] * g, flFace.b * f[2] * g); } }
       cam.getWorldPosition(_flC);
       const C = cast.cheryl, P = C && C.ready && C.group.visible ? C : people.find(q => q.ready && q.group.visible);
       if (P) { P.group.getWorldPosition(_flP); _flP.y += 1.5; } else { cam.getWorldDirection(_flV); _flP.copy(_flC).add(_flV); }
@@ -220,6 +249,8 @@
       FLU.rd.value.set(_flV.x, 0.15, _flV.z).normalize();
       /* the key: from the lens's side of the face, turned a quarter toward `side` and raised */
       FLU.kd.value.set(-_flV.x - flSide * 0.75 * _flV.z, 0.55, -_flV.z + flSide * 0.75 * _flV.x).normalize();
+      FLU.fd.value.set(-_flV.x - flSide * 0.55 * _flV.z, 0.12, -_flV.z + flSide * 0.55 * _flV.x).normalize();
+      for (const P of people) if (P.faceU && P.irisW) for (let i = 0; i < 2; i++) { const q = P.irisW[i]; P.faceU.e.value[i].set(q.x - flSide * _flV.z * 0.0013, q.y + 0.0016, q.z + flSide * _flV.x * 0.0013); }      // (the lamp's spark on the key's side of the iris, high)
     }
 
     /* ready only once every model is unpacked and every body that has landed is set up: all of it under the curtain
