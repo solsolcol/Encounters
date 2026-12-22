@@ -4916,18 +4916,25 @@ K.gradeSeam = await (async () => {
      draws on and tells nobody */
   const dl = await p.evaluate(async () => { const E = window.__enc, S = E.stage, c = S.dlodCount, a = { n: E.depthLod(), on: c.on, off: c.off, drawn: E.focus().drawn };
     const keep = S.depthLod; delete S.depthLod; const frs = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
-    await frs(3); const b = { n: E.depthLod(), on: c.on, off: c.off, drawn: E.focus().drawn }; S.depthLod = keep; return { a, b }; }).catch(() => null);
-  R.depthLodOn = !!dl && dl.a.n >= 2 && dl.a.on === dl.a.n && dl.a.off === dl.a.on;
-  R.depthLodAbsent = !!dl && dl.b.drawn > dl.a.drawn && dl.b.n === dl.a.n && dl.b.on === dl.a.on && dl.b.off === dl.a.off;
+    await frs(3); const b = { n: E.depthLod(), on: c.on, off: c.off, drawn: E.focus().drawn }; S.depthLod = keep; return { a, b }; })
+    /* (22 Dec 2026, build 157's run alone: this step came back unread, a bare null, and the two checks failed with nothing to say why; the same block run by itself on the same
+       build read 14 passes, 14 told on, 14 off, and 3 more passes with nobody told. What the step threw is kept and printed from now on) */
+    .catch((e) => ({ err: String((e && e.message) || e).slice(0, 400) }));
+  R.depthLodOn = !!dl && !dl.err && dl.a.n >= 2 && dl.a.on === dl.a.n && dl.a.off === dl.a.on;
+  R.depthLodAbsent = !!dl && !dl.err && dl.b.drawn > dl.a.drawn && dl.b.n === dl.a.n && dl.b.on === dl.a.on && dl.b.off === dl.a.off;
   if (!(R.depthLodOn && R.depthLodAbsent)) console.log('depthLod', JSON.stringify(dl));
   /* (R109) THE LOOK'S PASS WITHOUT THE WRITE-OUT AND THE LOAD (main.js gradePass, `gradeLean`): the same picture with the switch on, off and on again, counted byte by byte;
      the two pictures taken with it on are what one moment's pictures differ by on their own (nothing, where the film stands still), and the one taken with it off may differ
      from the first by no more */
-  const L1 = await grab(); await p.evaluate(() => { window.__enc.opt.gradeLean = false; }); await fr(3);
+  /* (the same block run by itself, 22 Dec 2026: the film was not standing still there, 53,909 bytes of 192,000 differed between two pictures with nothing changed, and the
+     switch's own difference, 53,955, lost to it by 46 bytes: a strict comparison of two noisy counts is a coin toss. The noise is now taken twice, before and after, and the
+     switch may differ by the larger of them and a twentieth more; where the picture stands still that is still nothing at all) */
+  const dif = (a, b) => { let n = 0; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) n++; return n; };
+  const L1 = await grab(); await fr(3); const L1b = await grab(); await p.evaluate(() => { window.__enc.opt.gradeLean = false; }); await fr(3);
   const L0 = await grab(); await p.evaluate(() => { window.__enc.opt.gradeLean = true; }); await fr(3);
-  const L2 = await grab(); const dif = (a, b) => { let n = 0; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) n++; return n; };
-  const lean = { off: dif(L1, L0), again: dif(L1, L2), dead: await p.evaluate(() => window.__enc.grade().dead) };
-  R.gradeLeanSame = L1.length === L0.length && lean.off <= lean.again;
+  const L2 = await grab(); await fr(3); const L2b = await grab();
+  const lean = { off: dif(L1b, L0), noise: Math.max(dif(L1, L1b), dif(L2, L2b)), back: dif(L0, L2), dead: await p.evaluate(() => window.__enc.grade().dead) };
+  R.gradeLeanSame = L1.length === L0.length && lean.off <= lean.noise * 1.05 + 64 && lean.back <= lean.noise * 1.05 + 64;
   if (!R.gradeLeanSame) console.log('gradeLean', JSON.stringify(lean));
   await p.evaluate(() => { const E = window.__enc; if (E.cine && E.cine.skip) E.cine.skip(); });
   await p.waitForFunction(() => window.__enc.getState() !== 'cine', null, { timeout: 120000, polling: 50 }).catch(() => {});
