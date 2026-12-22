@@ -94,6 +94,9 @@ A = {
  101: [('She turns to what you press, eased', 'live', '152')],
  102: [('Nothing dropped or left half done', 'now', 'this list')],
  103: [('This checklist', 'live', 'done')],
+ 104: [('Her body bent backwards in two test pictures', 'now', 'fixed, her back measured in every scene')],
+ 105: [('Motion blur when she falls', 'now', '')],
+ 106: [('Work done side by side, never waiting', 'rule', '')],
 }
 LEFT = [('The hotel lit with its real light', 'the lobby, lift, corridor and rooms', 'open'), ('The clerk\'s face moving', '', 'open'), ('Food stalls and motorbikes near the taxi', '', 'open'), ('The visions filmed like the rest', 'the three glimpses', 'open'),
         ('A 4 second hitch as you get control in his room', '', 'open'), ('The full set of checks on the live build', '', 'open'), ('The animation library brought up to date', '', 'open'),

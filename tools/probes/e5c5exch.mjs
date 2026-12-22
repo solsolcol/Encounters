@@ -9,7 +9,7 @@
    miss A's door.
    Pictures at the moments that show the exchange (OUT), the record the card reads (stage.films.rec) after, every page
    error counted.
-     ENC_DIST=<snapshot> CHROMIUM_PATH=... END=A [LEDGER=H,P] [PHONE=1] [MISS=e2,h3,dm,catch] OUT=<dir> node tools/probes/e5c5exch.mjs */
+     ENC_DIST=<snapshot> CHROMIUM_PATH=... END=A [LEDGER=H,P] [PHONE=1] [MISS=r2,late3,spam4,dm,dm2,catch,door] OUT=<dir> node tools/probes/e5c5exch.mjs */
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import { LAUNCH, PAGE, toPlay } from '../../testlib.mjs';
@@ -105,8 +105,14 @@ while (Date.now() - t0 < 1000 * 60 * (VIRT ? 90 : 20)) {   // (VIRT: a page cloc
       await p.waitForFunction(() => { const d = window.__enc.kitDebug().event; return !d || d.kind !== 'echo' || (d.ecCall0 != null && d.ecB && d.t >= d.ecCall0 + d.ecPre + d.ecB[d.ecB.length - 1] * 0.5); }, null, { polling: 'raf', timeout: 600000 }).catch(() => {});
       if (n <= 2) await shot('round' + n + '-call');
       const B = await p.evaluate(() => { const d = window.__enc.kitDebug().event; return d && d.kind === 'echo' ? { b: d.ecB, a0: d.ecAns0, pre: d.ecPre } : null; });
-      const skip = MISS.has('r' + n), late = MISS.has('late' + n) ? 0.2 : 0;
-      if (B && !skip) for (let j = 0; j < B.b.length; j++) {
+      const skip = MISS.has('r' + n), late = MISS.has('late' + n) ? 0.2 : 0, spam = MISS.has('spam' + n);
+      /* (R90, 22 Dec 2026: "the rhythm minigame lets a player to spam taps to clear it") `spam<n>`: round n answered by tapping every 0.11 s from its answer's first light to its last */
+      if (B && spam) { for (let i = 0, x = B.a0 + B.pre - 0.02; x < B.a0 + B.pre + B.b[B.b.length - 1] + 0.1; i++, x += 0.11) {
+          const got = await p.waitForFunction((q) => { const d = window.__enc.kitDebug().event; if (!d || d.kind !== 'echo' || d.ecEnd >= 0) return 'gone'; return d.t >= q - 0.012 ? 'now' : false; }, x, { polling: 'raf', timeout: 600000 }).then(h => h.jsonValue()).catch(() => 'timeout');
+          if (got !== 'now') break;
+          if (PHONE) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: FX, y: FY, id: 60 + i }] }); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); } else await p.keyboard.press('Space');
+          if (i === 3) await shot('round' + n + '-spam'); } }
+      if (B && !skip && !spam) for (let j = 0; j < B.b.length; j++) {
         const target = B.a0 + B.pre + B.b[j] + late;
         const got = await p.waitForFunction((x) => { const d = window.__enc.kitDebug().event; if (!d || d.kind !== 'echo') return 'gone'; return d.t >= x - 0.012 ? 'now' : false; },
           target, { polling: 'raf', timeout: 600000 }).then(h => h.jsonValue()).catch(() => 'timeout');
@@ -114,10 +120,11 @@ while (Date.now() - t0 < 1000 * 60 * (VIRT ? 90 : 20)) {   // (VIRT: a page cloc
         if (PHONE) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: FX, y: FY, id: 20 + j }] }); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); }
         else await p.keyboard.press('Space');
         if (n === 1 && j === 1) await shot('round1-answer');
+        if (late && j === 0) { await sleep(60); await shot('round' + n + '-late'); }
       }
       const res = await p.waitForFunction(() => { const d = window.__enc.kitDebug().event; return !d || d.kind !== 'echo' || d.ecEnd >= 0 ? (d && d.kind === 'echo' ? d.ecG : 'gone') : false; }, null, { polling: 'raf', timeout: 600000 }).then(h => h.jsonValue()).catch(() => 'timeout');
       if (n === 1 || n === 7) await shot('round' + n + '-end');
-      log('round', n, skip ? 'let pass' : 'tapped', 'grades', JSON.stringify(res));
+      log('round', n, skip ? 'let pass' : spam ? 'SPAMMED' : 'tapped', 'grades', JSON.stringify(res), JSON.stringify(await p.evaluate(() => { const d = window.__enc.kitDebug().event; return d && d.kind === 'echo' ? { ok: d.ok, score: d.score, extra: d.ecX, st: d.ecStrict } : null; })));
     }
   } else if (r.kind === 'hold') {
     const D = took['dm' + dms];

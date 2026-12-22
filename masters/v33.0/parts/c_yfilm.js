@@ -1504,6 +1504,10 @@
       const povGlass = (t0, t1, eye) => { POVS.push([t0, t1]); keys.push(held(t0, eye, { cut: true }), held(t1 - 0.01, eye)); };
       /* ---------------------------------------------------------------- BEFORE IT COMES: the two of them at her mirror */
       let her0 = 0, her1 = 0, door0 = -1, door1 = -1, zw = null;
+      /* (R87, measured 22 Dec 2026, tools/lab/doorclip.py: in A and D she walked into the leaf as it swung, a quarter open) SHE GOES TO THE DOOR, stands 1.3 m in while it opens past her, and
+         then goes through it: `tIn` she is there, `tGo` it is open */
+      const INW = [OUT[0], OUT[1], OUT[2], [R6.X(1.36), R6.Z(3.30)]], EXW = [[R6.X(1.36), R6.Z(3.30)], [R6.X(0.4), dz6], OUT[4]]; let tIn = 0, tGo = 0;
+      const herOut = (t0) => { her0 = t0; tIn = her0 + walkSecs(INW, 1.18); door0 = tIn - 0.3; tGo = tIn + 0.62; her1 = tGo + walkSecs(EXW, 1.12); door1 = her1 + 0.2; };
       const two6 = (t0, t1) => shot(t0, t1, 'two', E6(3.74, 1.20, 3.52), E6(5.18, 1.20, 1.86), [57, 48], E6(3.84, 1.21, 3.42), E6(5.18, 1.21, 1.86), [55, 46], { focus: false, p: [E6(2.90, 1.22, 3.30), E6(5.10, 1.20, 1.88), E6(3.00, 1.23, 3.22), E6(5.10, 1.21, 1.88)] });
       const toHim = (t0, t1, c = 0) => shot(t0, t1, 'toHim', E6(6.18 - 0.08 * c, 1.56, 2.30 - 0.04 * c), hisF, [42 - 4 * c, 32 - 3 * c], E6(6.13 - 0.08 * c, 1.56, 2.28 - 0.04 * c), hisF, [40 - 4 * c, 30 - 3 * c], {});
       const toHer = (t0, t1, c = 0) => shot(t0, t1, 'toHer', E6(4.22 + 0.07 * c, 1.63, 1.42 + 0.03 * c), herF, [42 - 3 * c, 32 - 2.5 * c], E6(4.28 + 0.07 * c, 1.62, 1.45 + 0.03 * c), herF, [40 - 3 * c, 30 - 2.5 * c], {});
@@ -1512,14 +1516,14 @@
       const alone = (t0, t1) => shot(t0, t1, 'alone', E6(2.7, 2.42, 3.75), E6(5.1, 1.0, 1.2), [58, 43], E6(2.85, 2.40, 3.65), E6(5.1, 1.0, 1.2), [56, 41.5], { focus: false });
       if (k === 'A') {
         const h1 = P ? T.ch55a9 : T.ch55a1, z2 = P ? T.zv55a9 : T.zv55a1;
-        two6(0, T.zv55a0 + 2.7); toHim(T.zv55a0 + 2.7, h1 - 0.15); toHer(h1 - 0.15, z2 - 0.15); toHim(z2 - 0.15, T.ch55a2 - 0.15, 1); toHer(T.ch55a2 - 0.15, T.ch55a2 + 2.3, 1);
-        her0 = T.ch55a2 + 2.0;
+        two6(0, T.zv55a0 + 2.7); toHim(T.zv55a0 + 2.7, h1 - 0.15); toHer(h1 - 0.15, z2 - 0.15); toHim(z2 - 0.15, T.ch55a2 - 0.15, 1); toHer(T.ch55a2 - 0.15, T.ch55a2 + 1.5, 1);
+        her0 = T.ch55a2 + 1.2;
         if (P) { const HD = [[HIM6.x, HIM6.z], [R6.X(4.7), R6.Z(2.6)], [R6.X(1.5), R6.Z(3.05)]]; zw = [HD, her0 + 0.6, T.door + 1.0]; her1 = T.door + 1.7; door0 = T.door - 0.05; door1 = T.door + 2.4;
-          leaves(T.ch55a2 + 2.3, T.door - 1.0); POVS.push([T.door - 1.0, T.door + 1.3]);
+          leaves(T.ch55a2 + 1.5, T.door - 1.0); POVS.push([T.door - 1.0, T.door + 1.3]);
           keys.push(keyAt(T.door - 1.0, 'door', [HD[2][0], EYE, HD[2][1]], DOORPT, { cut: true, fp: 60, fd: 50 }), keyAt(T.door + 1.29, 'door', [HD[2][0] - 0.12, EYE, HD[2][1] + 0.02], DOORPT, { fp: 54, fd: 45 }));
           alone(T.door + 1.3, T.link - 0.05); }
-        else { her1 = her0 + walkSecs(OUT, 1.12); door0 = her0 + (her1 - her0) * 0.80 - 0.9; door1 = her1 + 0.2;
-          leaves(T.ch55a2 + 2.3, door0 + 0.5);
+        else { herOut(her0);
+          leaves(T.ch55a2 + 1.5, door0 + 0.5);
           shot(door0 + 0.5, T.zv55a2 + 0.2, 'shut', [FL9.x - 0.66, 1.42, dz6 + 2.7], [FL9.x + 0.12, 1.24, dz6 + 0.05], [52, 40], [FL9.x - 0.64, 1.42, dz6 + 2.45], [FL9.x + 0.10, 1.25, dz6 + 0.05], [50, 38], { focus: false });
           alone(T.zv55a2 + 0.2, T.link - 0.05); }
       } else if (isB) {
@@ -1531,9 +1535,9 @@
       } else if (k === 'C') {
         two6(0, T.zv55c0 + 2.2); toHim(T.zv55c0 + 2.2, T.ch55c1 - 0.15); toHer(T.ch55c1 - 0.15, T.zv55c1 - 0.15); toHim(T.zv55c1 - 0.15, T.zv55c1 + 2.0, 1); toHer(T.zv55c1 + 2.0, T.link - 0.05, 1);
       } else {
-        const a2 = P ? T.ch55d2 : T.ch55d9, last = P ? T.ch55d2 : T.ch55d8, go = last + (P ? 2.0 : 2.4);
+        const a2 = P ? T.ch55d2 : T.ch55d9, last = P ? T.ch55d2 : T.ch55d8, go = last + (P ? 1.2 : 1.4);
         two6(0, T.zv55d0 + 2.0); toHim(T.zv55d0 + 2.0, T.ch55d1 - 0.15); toHer(T.ch55d1 - 0.15, T.zv55d1 - 0.15); toHim(T.zv55d1 - 0.15, a2 - 0.15, 1); toHer(a2 - 0.15, go + 0.3, 1);
-        her0 = go; her1 = her0 + walkSecs(OUT, 1.12); door0 = her0 + (her1 - her0) * 0.80 - 0.9; door1 = her1 + 0.2;
+        herOut(go);
         leaves(go + 0.3, door0 + 0.5);
         shot(door0 + 0.5, T.link - 1.6, 'shut', [FL9.x - 0.66, 1.42, dz6 + 2.7], [FL9.x + 0.12, 1.24, dz6 + 0.05], [52, 40], [FL9.x - 0.64, 1.42, dz6 + 2.45], [FL9.x + 0.10, 1.25, dz6 + 0.05], [50, 38], { focus: false });
         alone(T.link - 1.6, T.link - 0.05);
@@ -1773,7 +1777,7 @@
           /* her. (R87: "When cheryl leaves her room, the door clips through her body": nobody stands in the leaf's way as it swings: she waits 1.3 m in until it has opened past her) */
           if (k === 'A' && P && t < T.door + 0.75) { const IN = [OUT[0], OUT[1], OUT[2], [R6.X(1.32), R6.Z(3.28)]]; walkP(C, IN, her0, her0 + walkSecs(IN, 1.05), t, -Math.PI / 2, ryHB); }
           else if (k === 'A' && P && t < T.out) walkP(C, [[R6.X(1.32), R6.Z(3.28)], [R6.X(0.4), dz6], [FL9.x - 0.42, dz6 + 0.06]], T.door + 0.75, T.door + 3.1, t, Math.PI / 2, -Math.PI / 2);
-          else if ((k === 'A' || k === 'D') && t < T.link) { walkP(C, OUT, her0, her1, t, Math.PI / 2, ryHB); if (k === 'D' && t > T.link - 1.6) hideF(C); }
+          else if ((k === 'A' || k === 'D') && t < T.link) { if (t < tGo) walkP(C, INW, her0, tIn, t, -Math.PI / 2, ryHB); else walkP(C, EXW, tGo, her1, t, Math.PI / 2, -Math.PI / 2); if (k === 'D' && t > T.link - 1.6) hideF(C); }
           else if (k === 'A') standF(C, SC.x, SC.z, SCr, t, t < T.ch55a3 - 0.3 ? 'Tremble' : null);
           else if (k === 'D') { if (t < T.out + 0.5) hideF(C); else { const C4 = [[FL9.x + 0.55, dz4], [FL9.x - 0.12, dz4 - 0.7], [FL9.x - 0.24, dz6 + 2.6], [SC.x, SC.z]], c0 = T.out + 0.9; walkP(C, C4, c0, c0 + walkSecs(C4, 1.35), t, SCr, -Math.PI / 2); } }
           else if (isB) { const HBW = [[HB.x, HB.z], [R6.X(4.75), R6.Z(2.75)], [R6.X(1.5), R6.Z(3.12)], [R6.X(1.32), R6.Z(3.28)]], HBX = [[R6.X(1.32), R6.Z(3.28)], [R6.X(0.42), dz6]];
