@@ -9,7 +9,8 @@
      wall    someone's middle inside a wall, a desk, a plant
      door    someone's skin inside a door's leaf as it swings
      car     anything drawn on the street inside the taxi
-     apart   the two of them nearer each other than friends stand (R115)
+     skin    a person's own skin inside a wall or a piece of furniture (R118)
+     apart   the two of them nearer each other than friends keep: 1.5 m walking together (R115), a metre standing (R37, R76)
      left    the lens left off its mount when the film ends (the first glimpse's bob left it up to 1.3 m high for the rest of the sitting, live from build 121 to 154)
    What is meant is named in allow.json, one moment at a time with its reason; never a whole kind. */
 (NAME, OPT) => {
@@ -27,7 +28,10 @@
     mirror: () => { at(5.4, -29.4, 1.5); return [FM.mirror(MR55), MR55, fallClock(MR55, false)]; }, mirrorHeld: () => { at(5.4, -29.4, 1.5); return [FM.mirror(MR55), MR55, fallClock(MR55, true)]; },
     mirrorB: () => { const T = mirrorClockB(S0); return [FM.mirrorB(T, false), T]; }, mirrorBx: () => { const T = mirrorClockB(LX); return [FM.mirrorB(T, true), T]; },
     close: () => [FM.close(CL55), CL55] };
-  for (const k of ['A', 'B', 'C', 'D']) { FILMS['end' + k] = () => { const T = endClock(k, S0); return [FILMSAPI.end(k, T, S0), T]; }; FILMS['end' + k + 'x'] = () => { const T = endClock(k, LX); return [FILMSAPI.end(k, T, LX), T]; }; }
+  for (const k of ['A', 'B', 'C', 'D']) { FILMS['end' + k] = () => { const T = endClock(k, S0); return [FILMSAPI.end(k, T, S0), T]; }; FILMS['end' + k + 'x'] = () => { const T = endClock(k, LX); return [FILMSAPI.end(k, T, LX), T]; };
+    /* (22 Dec 2026, R118: the endings with the ledger's P, his answer at the knock, stage the two differently at her door in A and D, and no run of this check had ever played one:
+       in A he stood 0.29 m from her there) */
+    FILMS['end' + k + 'p'] = () => { const T = endClock(k, LP); return [FILMSAPI.end(k, T, LP), T]; }; }
   if (!NAME) return JSON.stringify(Object.keys(FILMS));
   const bone = (P, re) => { for (const n in P.bone) if (re.test(n)) return P.bone[n]; return null; }, who = Object.keys(cast).filter(n => cast[n] && cast[n].ready);
   const B = {}; for (const w of who) { const P = cast[w]; B[w] = { head: P.head || bone(P, /head$/i), hips: bone(P, /hips$/i), handL: bone(P, /lefthand$/i), handR: bone(P, /righthand$/i), footL: bone(P, /leftfoot$/i), footR: bone(P, /rightfoot$/i) }; }
@@ -65,9 +69,17 @@
   /* ---- a person's middle inside something solid */
   /* (the chapter's own solids, as they stand at that moment: a door's goes under the floor while it is open. A body is a disc 0.17 m across its middle; seated or lying, it is in its seat) */
   const SB = new THREE.Box3(), SOLS = typeof solids !== 'undefined' ? solids : [];
-  function wallsAt(t) { if (RIDING()) return; const L = who.map(w => cast[w]).filter(P => !P.hidden && P.group.visible && !/Sit|Doze|Cry_Seated|Chair|Lying|Fall|Stand_Up/i.test(P.cur || '')); if (!L.length) return;
+  function wallsAt(t) { if (RIDING()) return; const L = who.map(w => cast[w]).filter(P => !P.hidden && P.group.visible && !/Sit|Doze|Cry_Seated|Chair|Lying|Fall|Stand_Up/i.test(P.cur || '')); if (!L.length) return; const SKIN = new Map();
     for (const s of SOLS) { if (s.position.y < -1) continue; s.updateWorldMatrix(true, false); SB.setFromObject(s); if (SB.max.y < 0.3 || SB.min.y > 1.3) continue;
-      for (const P of L) { const g = P.group.position, dx = Math.max(SB.min.x - g.x, 0, g.x - SB.max.x), dz = Math.max(SB.min.z - g.z, 0, g.z - SB.max.z), d = Math.hypot(dx, dz); if (d < 0.17) fault('wall', P === cast.cheryl ? 'cheryl' : P === cast.zavier ? 'zavier' : 'someone', t, (0.17 - d) * 100, 'cm into the solid at x ' + ((SB.min.x + SB.max.x) / 2).toFixed(1) + ', z ' + ((SB.min.z + SB.max.z) / 2).toFixed(1)); } } }
+      for (const P of L) { const g = P.group.position, dx = Math.max(SB.min.x - g.x, 0, g.x - SB.max.x), dz = Math.max(SB.min.z - g.z, 0, g.z - SB.max.z), d = Math.hypot(dx, dz), nm = P === cast.cheryl ? 'cheryl' : P === cast.zavier ? 'zavier' : 'someone', at = 'the solid at x ' + ((SB.min.x + SB.max.x) / 2).toFixed(1) + ', z ' + ((SB.min.z + SB.max.z) / 2).toFixed(1);
+        if (d < 0.17) fault('wall', nm, t, (0.17 - d) * 100, 'cm into ' + at);
+        /* (22 Dec 2026, R118: "When cheryl exits the room, she clips into her room's cupboard": the disc at her feet read 2.6 cm into the wardrobe where her shoulder and her swinging
+           arm were through its doors) HER OWN SKIN against the solid, as a door's leaf is read: a body within 0.75 m of it has its posed skin sampled once this frame (900 points a
+           mesh) and the points more than a centimetre INSIDE the solid counted; three or more is a fault */
+        else if (d < 0.75) { let pts = SKIN.get(P); if (!pts) { pts = []; P.group.updateWorldMatrix(true, true);
+            P.group.traverse(o => { if (!o.isSkinnedMesh || !o.visible || !o.geometry.attributes.position) return; const N = o.geometry.attributes.position.count, st = Math.max(1, Math.floor(N / 900)); for (let i = 0; i < N; i += st) { o.getVertexPosition(i, DV); DV.applyMatrix4(o.matrixWorld); pts.push(DV.x, DV.y, DV.z); } }); SKIN.set(P, pts); }
+          let n = 0; for (let i = 0; i < pts.length; i += 3) if (pts[i] > SB.min.x + 0.01 && pts[i] < SB.max.x - 0.01 && pts[i + 2] > SB.min.z + 0.01 && pts[i + 2] < SB.max.z - 0.01 && pts[i + 1] > SB.min.y + 0.01 && pts[i + 1] < SB.max.y - 0.01) n++;
+          if (n >= 3) fault('skin', nm, t, n, 'points of the body inside ' + at); } } } }
   /* ---- the film, step by step */
   let seg = null, i = 0; const LK = [];
   for (let t = 0; t < END - 0.02; t += dt * (CL ? CL(t) : 1), i++) {
@@ -75,7 +87,18 @@
     const r = { t, cut, cab, P: {} }; const cp = Math.cos(pitch.rotation.x); LK.push([yaw.position.x, yaw.position.y, yaw.position.z, -Math.sin(yaw.rotation.y) * cp, Math.sin(pitch.rotation.x), -Math.cos(yaw.rotation.y) * cp, camera.fov]);
     for (const w of who) { const P = cast[w]; if (P.hidden || !P.group.visible) continue; P.group.updateMatrixWorld(true); const o = { g: [P.group.position.x, P.group.position.z, P.group.rotation.y] }; for (const k of PARTS) { const b = B[w][k]; if (!b) continue; b.getWorldPosition(q); if (cab) q.applyMatrix4(inv); o[k] = [q.x, q.y, q.z]; } r.P[w] = o; }
     R.push(r); if (i % 3 === 0) { doorsAt(t); wallsAt(t); if (OPT.cars !== false) carsAt(t); }
-    const a = r.P.zavier, b = r.P.cheryl; if (a && b && !cab) { const d = Math.hypot(a.g[0] - b.g[0], a.g[1] - b.g[1]); if (d < (OPT.apart || 1.2)) fault('apart', 'the two of them', t, d); } }
+  }
+  /* (22 Dec 2026, build 156) HOW NEAR IS TOO NEAR, by his own words and not one number of mine for both: WALKING TOGETHER, 1.5 m
+     ("Increase the distance between zavier and cheryl, dont make them walk so close together", R115: said of the opening, held in
+     every film); STANDING, a metre (R37 and R76, where the two were first put "a metre from him, not two thirds of one", and he has
+     watched them stand so since: 0.95 here, the stations being set by hand). Walking is both of them having gone 0.15 m or more in
+     the half second before, with no cut in it (a cut sets a body down elsewhere: that is no walk) */
+  { const NW = OPT.apartWalk || 1.5, NS = OPT.apart || 0.95, HALF = Math.round(FPS / 2);
+    for (let k = 0; k < R.length; k++) { const r = R[k], a = r.P.zavier, b = r.P.cheryl; if (!a || !b || r.cab) continue;
+      const d = Math.hypot(a.g[0] - b.g[0], a.g[1] - b.g[1]), j = Math.max(0, k - HALF), pa = R[j].P.zavier, pb = R[j].P.cheryl;
+      let cutIn = !pa || !pb || R[j].cab; for (let q = j + 1; q <= k && !cutIn; q++) if (R[q].cut) cutIn = true;
+      const both = !cutIn && k > j && Math.hypot(a.g[0] - pa.g[0], a.g[1] - pa.g[1]) > 0.15 && Math.hypot(b.g[0] - pb.g[0], b.g[1] - pb.g[1]) > 0.15;
+      if (d < (both ? NW : NS)) fault('apart', 'the two of them', r.t, d, both ? 'both walking' : ''); } }
   const d2 = (a, b, c) => [c[0] - 2 * b[0] + a[0], c[1] - 2 * b[1] + a[1], c[2] - 2 * b[2] + a[2]], len = (v) => Math.hypot(v[0], v[1], v[2]);
   for (let k = 2; k < R.length; k++) { if (R[k].cut || R[k - 1].cut) continue; const a = LK[k - 2], b = LK[k - 1], c = LK[k], e = len(d2(a, b, c)) * FPS, w = Math.hypot(c[3] - 2 * b[3] + a[3], c[4] - 2 * b[4] + a[4], c[5] - 2 * b[5] + a[5]) * FPS * 57.3, f = Math.abs(c[6] - 2 * b[6] + a[6]) * FPS; if (e > 0.25) fault('lens', 'the camera', R[k].t, e, 'its way, m/s changed in a frame'); if (w > 9) fault('lens', 'the camera', R[k].t, w, 'its look, degrees/s changed in a frame'); if (f > 9) fault('lens', 'the camera', R[k].t, f, 'its zoom'); }
   for (const w of who) for (const pt of PARTS) { const J = []; for (let k = 2; k < R.length; k++) { const a = R[k - 2].P[w], b = R[k - 1].P[w], c = R[k].P[w]; if (!a || !b || !c || !a[pt] || !b[pt] || !c[pt] || R[k].cut || R[k - 1].cut || R[k].cab !== R[k - 2].cab) { J.push(null); continue; } const v = d2(a[pt], b[pt], c[pt]), m = len(v) * 1000; J.push(v); const gv = /hand|foot/.test(pt) ? Math.hypot(c.g[0] - b.g[0], c.g[1] - b.g[1]) * FPS : 0; if (m > SNAP[pt] * (1 + 0.9 * gv)) fault('snap', w, R[k].t, m, pt); }   // (a hand or a foot is thrown further the faster the body goes: a heel coming down from a brisk stride stops from 4 m/s)

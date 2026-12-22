@@ -6,11 +6,17 @@
    (their bytes), assets fetched, the engine's state and the film's clock. A stall on a phone is a frame that compiles or
    uploads: a slow box draws every frame slowly, so the frame's TIME here says little and WHAT IT DID says what a phone
    pays. Written to OUT/frames.jsonl as it comes; OUT/summary.txt the heaviest frames, the film's moment of each.
-     ENC_DIST=<snapshot> CHROMIUM_PATH=/opt/pw-browsers/chromium [PHONE=1] [CH=e5c5] [CAP=900] OUT=<dir> node tools/probes/e5c5stall.mjs */
+     ENC_DIST=<snapshot> CHROMIUM_PATH=/opt/pw-browsers/chromium [PHONE=1] [CH=e5c5] [CAP=900] OUT=<dir> node tools/probes/e5c5stall.mjs
+   (22 Dec 2026, R109: "the pause and stutter is still there", on his phone, where no run here showed one) AS A PHONE MEETS IT:
+   SLOW=<n> runs the page's own code n times slower (the browser's own processor throttle: a phone's is 3 to 6 times slower than
+   this box), NET=<kbit/s down>,<ms> gives it a phone's network. A slower page changes WHEN things land against when the
+   curtain lifts, which is what a fast box cannot show: the summary then says whether the world was ready as the film began and
+   lists every frame of the film that sent a picture or a shape to the graphics card (over 0.25 MB), whatever its size */
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import { LAUNCH, PAGE } from '../../testlib.mjs';
 const PHONE = !!process.env.PHONE, OUT = process.env.OUT || '/tmp/e5c5stall', CH = process.env.CH || 'e5c5', CAP = +(process.env.CAP || 900);
+const SLOW = +(process.env.SLOW || 0), NET = (process.env.NET || '').split(',').map(Number).filter(Number.isFinite);
 fs.mkdirSync(OUT, { recursive: true });
 const T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0) + 's', ...a);
 const b = await chromium.launch(LAUNCH);
@@ -46,8 +52,12 @@ await p.addInitScript(() => {
   const of = window.fetch; window.fetch = function (u, ...a) { const t = performance.now(), s = String(u && u.url || u);
     const r = of.call(this, u, ...a); r.then(() => { W.fetches.push({ at: t, ms: performance.now() - t, url: s.slice(-60) }); }, () => {}); return r; };
 });
-await p.goto(PAGE + '?ch=' + CH, { waitUntil: 'load', timeout: 300000 });
-await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000 });
+if (SLOW > 1 || NET.length) { const cdp = await ctx.newCDPSession(p);
+  if (SLOW > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: SLOW });
+  if (NET.length) { await cdp.send('Network.enable'); await cdp.send('Network.emulateNetworkConditions', { offline: false, downloadThroughput: NET[0] * 125, uploadThroughput: NET[0] * 125 / 4, latency: NET[1] || 80 }); }
+  log('as a phone: the page ' + (SLOW > 1 ? SLOW + ' times slower' : 'at full speed') + (NET.length ? ', ' + NET[0] + ' kbit/s down, ' + (NET[1] || 80) + ' ms' : '')); }
+await p.goto(PAGE + '?ch=' + CH, { waitUntil: 'load', timeout: 900000 });
+await p.waitForFunction(() => !!window.__enc, null, { timeout: 900000 });
 /* the program cache's names, read each frame: a new name is a program made that frame (three's own key: the material's kind) */
 await p.evaluate(() => {
   const E = window.__enc, W = window.__stall;
@@ -66,8 +76,12 @@ await p.evaluate(() => {
     visit(E.scene); visit(E.vmScene); };
   wrapAll(); W.wrapAll = wrapAll;
   W.on = true; W.t0 = last; W.keyOn = true;
+  /* (22 Dec 2026) THE PAGE'S OWN WORK IN EACH FRAME, apart from the drawing the graphics process does after it: a message posted as the frame's callbacks begin comes back when
+     they, the styles, the layout and the paint are done, so the time to it is this page's own (its script above all); what is left of the frame is the graphics process's. On this
+     box every frame is slow in the graphics process (it draws in software), so the frame's whole time says little: a phone's pause is a frame whose OWN work is long */
+  const ch = new MessageChannel(); let jsT0 = 0; W.js = 0; ch.port1.onmessage = () => { W.js = performance.now() - jsT0; };
   const f = () => {
-    const now = performance.now(), c = W.cur;
+    const now = performance.now(), c = W.cur; const jsLast = W.js; jsT0 = now; ch.port2.postMessage(0);
     if (W.frames.length % 5 === 0) wrapAll();
     /* WHICH SHADER: a new program named by its material's type and the uniforms its own source declares (three's built-in
        names left out), so a program no material in the scene asked for (a pass's own quad) is still named */
@@ -77,7 +91,9 @@ await p.evaluate(() => {
         return (q.type || '') + '[' + nm.slice(0, 10).join(' ') + ']'; } catch (e) { return '(no source)'; } };
     const progs = E.renderer.info.programs || []; for (const q of progs) { const k = q.name + '#' + q.id; if (!seen.has(k)) { seen.add(k); c.names.push(W.on && W.keyOn ? (q.name || '?') + ' ' + srcOf(q) + ' {' + String(q.cacheKey || '').slice(0, 300) + '}' : q.name); } }
     let ct = null; try { ct = E.getState() === 'cine' && E.cine && E.cine.t ? +E.cine.t().toFixed(2) : null; } catch (e) {}
-    W.frames.push(Object.assign({ at: +(now - W.t0).toFixed(1), ms: +(now - last).toFixed(1), st: E.getState(), ct }, c, { linkMs: +c.linkMs.toFixed(1), compileMs: +c.compileMs.toFixed(1), texMs: +c.texMs.toFixed(1), bufMs: +c.bufMs.toFixed(1) }));
+    /* (as the film begins: was the world ready, by the chapter's own word and the engine's?) */
+    if (ct !== null && !W.atFilm) { try { W.atFilm = { at: +(now - W.t0).toFixed(0), ready: E.ready ? E.ready() : null, mem: Object.assign({}, E.renderer.info.memory), progs: (E.renderer.info.programs || []).length }; } catch (e) { W.atFilm = { err: String(e) }; } }
+    W.frames.push(Object.assign({ at: +(now - W.t0).toFixed(1), ms: +(now - last).toFixed(1), js: +jsLast.toFixed(1), st: E.getState(), ct }, c, { linkMs: +c.linkMs.toFixed(1), compileMs: +c.compileMs.toFixed(1), texMs: +c.texMs.toFixed(1), bufMs: +c.bufMs.toFixed(1) }));
     W.cur = W.fresh(); last = now;
     if (W.on) requestAnimationFrame(f); };
   requestAnimationFrame(f);
@@ -100,6 +116,19 @@ const lines = [`frames ${F.length} from Start to ${done ? 'play' : 'the cap'}; p
   `in the film (cine): ${F.filter(q => q.st === 'cine').length} frames; with a program made ${F.filter(q => q.st === 'cine' && (q.progs || q.link)).length}; with an upload over 4 MB ${F.filter(q => q.st === 'cine' && (q.texBytes > 4e6 || q.bufBytes > 4e6)).length}`,
   'THE HEAVIEST FRAMES (state, film second, frame ms, programs made/linked and ms, textures and MB, buffers and MB, the programs\' kinds):'];
 for (const q of heavy.slice(0, 40)) lines.push(`  ${q.st} t=${q.ct} at ${(q.at / 1000).toFixed(1)}s ms=${q.ms} progs ${q.progs}/${q.link} ${(q.linkMs + q.compileMs).toFixed(0)}ms tex ${q.tex} ${(q.texBytes / 1e6).toFixed(1)}MB ${q.texMs.toFixed(0)}ms buf ${q.buf} ${(q.bufBytes / 1e6).toFixed(1)}MB ${q.bufMs.toFixed(0)}ms ${q.names.join(' | ').slice(0, 700)}` + (q.st === 'cine' && q.asked.length ? `\n      asked: ${[...new Set(q.asked)].join(' ').slice(0, 400)}` : ''));
+const AF = await p.evaluate(() => { const E = window.__enc; let end = null; try { end = { ready: E.ready ? E.ready() : null, mem: Object.assign({}, E.renderer.info.memory), progs: (E.renderer.info.programs || []).length }; } catch (e) {} return { film: window.__stall.atFilm || null, end }; });
+lines.push('AS THE FILM BEGAN: ' + JSON.stringify(AF.film)); lines.push('AT THE END: ' + JSON.stringify(AF.end));
+{ const up = F.filter(q => q.st === 'cine' && (q.texBytes > 2.5e5 || q.bufBytes > 2.5e5 || q.progs || q.link));
+  lines.push(`EVERY FRAME OF THE FILM THAT SENT SOMETHING TO THE GRAPHICS CARD (${up.length}):`);
+  for (const q of up.slice(0, 120)) lines.push(`  t=${q.ct} ms=${q.ms} tex ${q.tex} ${(q.texBytes / 1e6).toFixed(2)}MB buf ${q.buf} ${(q.bufBytes / 1e6).toFixed(2)}MB progs ${q.progs}/${q.link} ${(q.names || []).slice(0, 2).join(' | ').slice(0, 160)}`); }
+{ const C = F.filter(q => q.st === 'cine' && Number.isFinite(q.js)), js = C.map(q => q.js).sort((a, b) => a - b), med = js[js.length >> 1] || 0;
+  lines.push(`THE PAGE'S OWN WORK A FRAME IN THE FILM${SLOW > 1 ? ' (slowed ' + SLOW + ' times: divide by it for this box, about as it stands for a mid phone)' : ''}: median ${med.toFixed(0)} ms, 90th in a hundred ${(js[Math.floor(js.length * 0.9)] || 0).toFixed(0)}, longest ${(js[js.length - 1] || 0).toFixed(0)}`);
+  lines.push('THE FRAMES WHOSE OWN WORK WAS LONGEST (film second, own ms, whole frame ms):');
+  for (const q of C.slice().sort((a, b) => b.js - a.js).slice(0, 40)) lines.push(`  t=${q.ct} own ${q.js} of ${q.ms} tex ${(q.texBytes / 1e6).toFixed(2)}MB`);
+  /* by second of the film: the mean and the worst own work */
+  const by = {}; for (const q of C) { const k = Math.floor(q.ct); (by[k] = by[k] || []).push(q.js); }
+  lines.push('BY SECOND OF THE FILM (second: frames, mean own ms, worst): ' + Object.keys(by).map(Number).sort((a, b) => a - b).map(k => `${k}: ${by[k].length} ${(by[k].reduce((a, b) => a + b, 0) / by[k].length).toFixed(0)} ${Math.max(...by[k]).toFixed(0)}`).join(' | ')); }
+try { const ST = await p.evaluate(() => localStorage.getItem('mz.encounters.stalls')); if (ST) lines.push("THE GAME'S OWN LIST OF LONG FRAMES (what ?diag shows): " + ST.slice(0, 6000)); } catch (e) {}
 const OP = await p.evaluate(() => { try { return JSON.parse(JSON.stringify(window.__enc.stage.films.OP || null)); } catch (e) { return null; } });
 if (OP) lines.push('THE OPENING\'S CLOCK: ' + Object.entries(OP).filter(([, v]) => Number.isFinite(v)).sort((x, y) => x[1] - y[1]).map(([k, v]) => k + ' ' + v.toFixed(2)).join(' · '));
 const late = fetches.filter(q => q.at > 0).sort((x, y) => x.at - y.at);
@@ -107,5 +136,6 @@ lines.push('FETCHES AFTER START (ms from Start, took, file):');
 for (const q of late.slice(0, 80)) lines.push(`  ${(q.at / 1000).toFixed(1)}s +${q.ms.toFixed(0)}ms ${q.url}`);
 fs.writeFileSync(OUT + '/summary.txt', lines.join('\n') + '\n');
 console.log(lines.slice(0, 50).join('\n'));
+console.log(lines.filter(l => /^AS THE FILM|^AT THE END|^EVERY FRAME|^THE PAGE'S OWN|^BY SECOND/.test(l)).join('\n'));
 await b.close();
 process.exit(errs ? 1 : 0);

@@ -8529,7 +8529,7 @@ function evResolve(extra) {
   /* v33.0 (seam 91): CHOOSE — which, and whether the ring closed on it */
   if (e.kind === 'pick') { r.pick = Number.isInteger(extra.pick) ? extra.pick : (Number.isInteger(e.o.quiet) ? e.o.quiet : 1); r.timed = !!extra.timed; }
   /* v33.0 (R29): ANSWER IT — what every dot got, the strays, and the taps made before the answer's light set off */
-  if (e.kind === 'echo' && e.ecBuilt) { const q = evEchoReport(e); for (const k of ['perfect', 'great', 'good', 'slight', 'misses', 'extra', 'early', 'taps', 'grades', 'errs']) r[k] = q[k]; }
+  if (e.kind === 'echo' && e.ecBuilt) { const q = evEchoReport(e); for (const k of ['perfect', 'great', 'good', 'slight', 'misses', 'extra', 'early', 'taps', 'best', 'grades', 'errs']) r[k] = q[k]; }   // (22 Dec 2026: `best`, the longest streak, was worked out and never handed over: fixturetest echoStrictExact asked for it and was false from the day it was written, build 153)
   if (e.kind === 'tug' && e.tBuilt) Object.assign(r, evTugReport(e), { ended: extra.ended || (r.aborted ? 'aborted' : r.skipped ? 'skipped' : 'other') });
   /* v30.0 (S84): the rhythm game — the same, and its music let go with it */
   if (e.kind === 'rhythm') { rhythmMusicStop(e, r.aborted ? 0.15 : 0.8);

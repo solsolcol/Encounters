@@ -20,7 +20,8 @@ At every step it reads the lens, every person's head, hips, hands and feet, the 
 | wall | someone's middle inside a wall, a desk, a wardrobe, a plant |
 | door | someone's skin inside a door's leaf as it swings |
 | car | anything on the street inside the taxi |
-| apart | the two of them nearer each other than 1.2 m (R115, R37, R110) |
+| skin | three or more points of a person's posed skin inside a wall or a piece of furniture (R118: her arm through her wardrobe's doors, where the disc at her feet read 2.6 cm) |
+| apart | the two of them nearer each other than 1.5 m while both walk (R115: "dont make them walk so close together"), or than a metre (0.95) standing (R37, R76); it was one number of mine, 1.2, until build 156 |
 | left | the lens left off its mount when a film ends |
 
 Three lists decide what a finding is:

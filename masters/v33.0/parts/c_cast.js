@@ -43,11 +43,13 @@
       /* (R108, 22 Dec 2026: "cheryl is gliding with her suitcase and nit actually walking") HER WALK'S OWN LOOP AND HER TWO WALKS. Casual_Walk is no loop: wrapped at its end her feet
          jumped 5 cm and her hips 1 cm every 4.2 s (measured, tools/lab/loopread.py): two of its strides are kept, from 1.067 to 3.833 s, where its pose meets itself best
          (tools/lab/loopfind.py), the last 0.3 s eased onto the first (mkPerson's `loops`). It is a stroll: its planted toe goes back 0.69 m a second; `run`, her brisker Walking
-         (1.35), is played where she hurries (c_yfilm.js walkP, PACE55) */
+         (1.35), is played where she hurries (c_yfilm.js walkP, PACE55). HER BRISK WALK'S OWN SEAM (22 Dec 2026, tools/filmcheck: her hips stopped for one frame in every stride of it): Meshy's
+         Walking on her rig has its first key a thirtieth of a second in and its last the same pose, so played round it held that pose for a frame each time it came round: the loop is
+         the keys themselves, 0.0333 to 1.0667, nothing eased */
       /* THEIR REST, `Rest` (22 Dec 2026, every shot of the endings looked at full length: both stood with their knees bent, half crouched. Measured, tools/probes/kneebend.mjs: Meshy's Idle_3
          bends them 16 to 35 degrees; a person at ease stands at 2 to 8): Idle_3 above the waist, its arms already clear of their clothes, on the hips and legs of the library's calm Idle (Marcus's
          and Grace's, laid on their own rigs), held: knees 2 and 6, the head over the feet, 2 degrees off the hips. Made as their file lands (mkPerson's `mix`) */
-      cheryl: { rest: 'Rest', mix: [['Rest', 'Idle_3', 'Idle', 0]], walk: 'Casual_Walk', run: 'Walking', loops: { Casual_Walk: [1.067, 3.833, 0.3] }, talk: 'Listening_Gesture', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', doze: 'Sit_and_Doze_Off', full: 'p55cherylh' },
+      cheryl: { rest: 'Rest', mix: [['Rest', 'Idle_3', 'Idle', 0]], walk: 'Casual_Walk', run: 'Walking', loops: { Casual_Walk: [1.067, 3.833, 0.3], Walking: [0.0333, 1.0667, 0] }, talk: 'Listening_Gesture', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', doze: 'Sit_and_Doze_Off', full: 'p55cherylh' },
       /* THE NIGHT CLERK (CP3.4): a body the game has, in the hotel's uniform (people/clerk.sh); his file's own takes (Idle_3,
          seiza, prostrate, offer, sway: Meshy's, on his rig), standing behind the desk in his rest and speaking in it (no
          talking gesture: P.stillTalk); his near body at every distance (`skins` empty: the desk's shot is 1.75 m) */

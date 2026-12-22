@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""tools/texcost.py · WHAT A CHAPTER'S PICTURES COST A PHONE'S GRAPHICS MEMORY (R109 of docs/V33.0-E5C5-PLAN.md: the finale held 830 MB, far past
-what a phone keeps, so it threw pictures out and sent them again in the middle of the opening film: the long pause). Every asset the chapter
-names, read from its own file: each picture's size, four bytes a pixel and a third more for its smaller copies.
+"""tools/texcost.py · WHAT A CHAPTER'S PICTURES COST A PHONE'S GRAPHICS MEMORY. Every asset the chapter names, read from its own file: each
+picture's size, four bytes a pixel and a third more for its smaller copies. Written for R109 of docs/V33.0-E5C5-PLAN.md (the pause in the
+finale's opening on his phone), on the GUESS that the finale held too much; the same count over other chapters (22 Dec 2026) says it does
+not explain the pause: e5c5 712 MB, e5c3 811, e5c4 1,892, e4c5 2,135, e4c3 2,386, and none of those was reported to pause. A count of the
+files' own pictures, not of what a phone is sent (a lighter body, a sheet drawn smaller); good for comparing chapters, not as a budget.
     python3 -I tools/texcost.py <chapter key> [--top 40]        (from the repo root)"""
 import sys, re, os, json, struct, io
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); sys.path.insert(0, os.path.join(ROOT))

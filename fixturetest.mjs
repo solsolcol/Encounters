@@ -2322,7 +2322,9 @@ for (const [name, cineOn] of [['smearCineOff', false], ['smearCineOn', true]]) {
     requestAnimationFrame(f); return ok; }, cineOn)
     && await until(() => window.__smDone === true && window.__enc.getState() === 'play', 60000).then(() => true, () => false)
     && await p.evaluate((cineOn) => { const C = window.__sm; console.log('smearCine', JSON.stringify({ cineOn, C }));
-      return C.cine >= 3 && (cineOn ? C.d1 - C.d0 >= 2 && C.pop === true && C.red >= 1 : C.d1 === C.d0 && C.pop === false && C.red === 0); }, cineOn);
+      /* (22 Dec 2026: a word that is taken answers with its NUMBER, as kit.pop always has, never `true`: this asked for `true` and was false from the day it was written,
+         build 153, while the word stood in its red on every frame; tools/probes/fxsmear.mjs prints the counts) */
+      return C.cine >= 3 && (cineOn ? C.d1 - C.d0 >= 2 && typeof C.pop === 'number' && C.pop > 0 && C.red >= 1 : C.d1 === C.d0 && C.pop === false && C.red === 0); }, cineOn);
   await until(() => !window.__enc.cold().smear.tex, 20000).catch(() => {});
 }
 /* v28.0 · THE SEVENTY-THIRD SEAM — a film laid at its first instant (`layFirst`). Asked for with it, the fixture's `lay`
@@ -3497,6 +3499,10 @@ K.rhythmAbsent = await p.evaluate(() => { const el = document.getElementById('ev
   r = await runEvent({ kind: 'hold', ring: true, secs: 1.2, grace: 5, drift: 8 }, async () => {
     await ptr('pointerdown', 300, 300, { id: 72 });
     await untilT(0.2);
+    /* (22 Dec 2026: on a box drawing a frame in half a second the event's clock was past 0.2 s before the press was sent, so the ring was read before the frame that draws it at
+       the finger: still in the screen's middle, still `up`. Observed, never sampled: wait for the frame that takes `up` off, five seconds at most; a ring that never follows the
+       finger is still a failure) */
+    await untilEv(() => !document.getElementById('evStill').classList.contains('up'), null, 5000);
     st1 = await p.evaluate(() => { const el = document.getElementById('evStill'), q = el.querySelector('.stRing').getBoundingClientRect();
       return { shown: !el.classList.contains('hide'), cx: (q.left + q.right) / 2, cy: (q.top + q.bottom) / 2, w: q.width,
                cls: document.getElementById('event').classList.contains('still'), up: el.classList.contains('up') }; });
