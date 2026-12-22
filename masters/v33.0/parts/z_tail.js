@@ -65,7 +65,7 @@
       sfx(T.shut + 1.35, 'u55doorshut', 0.42);
       sfx(T.shut + 3.2, 'u55doorshut', 0.6);
       sfx(T.end - 3.0, 'u55creak', 0.3);
-      api.sfxFade(T.end - 2.2, T.end - 0.1, 'u55marrive'); }
+      api.sfxFade(T.ride - 1.2, T.ride + 3.6, 'u55marrive'); }
     /* (R92) down to black with the last of the music on the wall between their two doors, and held there for the title, as every chapter's */
     fade(T.end - 1.5, T.end - 0.15, 0, 1);
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });

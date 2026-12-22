@@ -207,7 +207,12 @@
       const L = flShot || FILMLIGHT[WORLD.lookName ? WORLD.lookName() : 'ROOM'] || FILMLIGHT.ROOM, e = 1 - Math.exp(-dt / 0.6);
       flRim.setRGB(flRim.r + (L.rim[0] - flRim.r) * e, flRim.g + (L.rim[1] - flRim.g) * e, flRim.b + (L.rim[2] - flRim.b) * e);
       flKey.setRGB(flKey.r + (L.key[0] - flKey.r) * e, flKey.g + (L.key[1] - flKey.g) * e, flKey.b + (L.key[2] - flKey.b) * e);
-      FLU.rc.value.copy(flRim); FLU.kc.value.copy(flKey); flSide = L.side || 1;
+      FLU.rc.value.copy(flRim); flSide = L.side || 1; filmLightAim(cam);
+    }
+    /* the two lights turned for one lens: the picture's own, and each mirror's (b_world.js: its room is drawn from behind the glass, so a face looking into it was lit from
+       behind by the picture's key, and his reflection spoke out of the dark). `k`: the key's strength in it (a mirror's glass takes some of the light away) */
+    function filmLightAim(cam, k = 1) {
+      FLU.kc.value.copy(flKey).multiplyScalar(k);
       cam.getWorldPosition(_flC);
       const C = cast.cheryl, P = C && C.ready && C.group.visible ? C : people.find(q => q.ready && q.group.visible);
       if (P) { P.group.getWorldPosition(_flP); _flP.y += 1.5; } else { cam.getWorldDirection(_flV); _flP.copy(_flC).add(_flV); }

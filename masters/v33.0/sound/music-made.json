@@ -100,6 +100,18 @@
   "seconds": 25.04,
   "cut_head_s": 0.13
  },
+ "u55mrise": {
+  "low_harmonics_db": -9.7,
+  "high_gain_db": -1.7,
+  "limiter_db": 1.82,
+  "phone_dbfs": -21.0,
+  "rms_dbfs": -17.0,
+  "peak_dbfs": -2.0,
+  "came_phone_share": 1.0,
+  "loop_s": 30.23,
+  "seconds_spread_db": 10.8,
+  "musicloop": "u55mrise_d       window   7.0- 37.2 s (30.2 s)  1s rms std 3.65 dB  mean -21.4  min -28.2  head~tail +0.14  joint -24.3 dBFS"
+ },
  "u55mroom": {
   "low_harmonics_db": -18.3,
   "high_gain_db": 19.7,
@@ -147,5 +159,16 @@
   "loop_s": 34.29,
   "seconds_spread_db": 18.7,
   "musicloop": "u55mxlow_b       window   2.0- 36.3 s (34.3 s)  1s rms std 5.44 dB  mean -21.7  min -32.9  head~tail +0.45  joint -67.0 dBFS"
+ },
+ "u55theme": {
+  "low_harmonics_db": -1.6,
+  "high_gain_db": 3.8,
+  "limiter_db": 3.88,
+  "phone_dbfs": -17.1,
+  "rms_dbfs": -14.9,
+  "peak_dbfs": -2.0,
+  "came_phone_share": 0.79,
+  "seconds": 96.48,
+  "cut_head_s": 0.15
  }
 }

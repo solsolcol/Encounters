@@ -4216,8 +4216,6 @@
       text: "[polite] No problem, khrap. I can move you to the twelfth floor. Twelve-oh-three, and twelve-oh-five.", secs: 5.76 },
     { id: "ck55a2", who: "clerk55", ch: "e5c5", where: "ending A: only if her wrist was hurt (mine: not written in the plan, made for a beat it describes)",
       text: "[concerned] Miss, your hand. I will bring you some ice, khrap.", secs: 3.45 },
-    { id: "ck55a3", who: "clerk55", ch: "e5c5", where: "ending A: only if the mirror broke: to himself, in Thai, reading the floor off the card; never captioned (mine: the plan asks for a few Thai words and writes none: \"nine-one-four... again?\")",
-      text: "[weary] ห้องเก้าหนึ่งสี่... อีกแล้วเหรอ", secs: 3.2 },
     { id: "ch55a5", who: "cheryl55", ch: "e5c5", where: "ending A: quietly, as they walk away from the desk (the plan's draft)",
       text: "[puzzled] That's strange. We ask to change rooms at one in the morning, and he doesn't even ask us why.", secs: 6.31 },
     { id: "ch55a6", who: "cheryl55", ch: "e5c5", where: "ending A: her message from next door, read in her voice (the plan's draft)",

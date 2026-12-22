@@ -2613,7 +2613,7 @@ function shoveTick() {
                              (`sound`, a pack sound) and felt (a buzz on a phone) the moment its spike is drawn, so
                              what is heard is what is shown; `kick` makes the next beat an early one, now (a
                              scare). Only the fields given change. null hands the monitor back to the night.
-     kit.smear(k, { secs })  the picture lags behind his eyes: the frame drawn before laid over this one, weighted by
+     kit.smear(k, { secs, cine, trail })  the picture lags behind his eyes: the frame drawn before laid over this one, weighted by
                              a DECAY TIME so a trail is as long at 20 frames a second as at 60 — one copy of the
                              drawn frame into a texture and one quad; no render target, no light, no new program on
                              any material the world draws.
@@ -3211,6 +3211,10 @@ let framesDrawn = 0;    // v22.0: frames that reached the GPU — a smear draws 
 let vmPassN = 0;        // v28.0: the hands' own passes drawn (the plain path), so the fixture can see the tag mode skip them
 function kitSmear(k, opts = {}) {
   smear.to = Math.max(0, Math.min(1, +k || 0));
+  /* v33.0 · IN A FILM, AND HOW LONG THE TRAIL IS (the hundred-and-sixth seam; episode 5 chapter 5's fall, Chad's R105: "Why not have some motion blur when she falls"):
+     `cine: true` draws it under a cutscene too (said again by every call: a call without it is play's alone, as every one before this was); `trail` how long, in
+     seconds, what moves is seen behind itself, a long exposure: what stands still in the picture stays sharp. Neither given, bit for bit as before */
+  smear.cine = !!opts.cine; smear.trail = opts.trail > 0 ? Math.min(0.8, +opts.trail) : 0;
   if (opts.secs !== undefined) smear.secs = Math.max(0.01, +opts.secs);
   if (opts.secs === 0) smear.k = smear.to;
   if (!smear.last) smear.last = performance.now();
@@ -3233,7 +3237,7 @@ const _smv = new THREE.Vector2();
    The first copy into a new texture is checked once with getError: a browser that cannot copy this drawing buffer
    turns the smear off for the session rather than laying a black frame over the world. */
 function smearPass() {
-  if (!smear.ok || smear.k <= 0.002 || !PULSE_LIVE(state)) { smear.at = -1; return; }
+  if (!smear.ok || smear.k <= 0.002 || !(PULSE_LIVE(state) || (smear.cine && state === 'cine'))) { smear.at = -1; return; }
   renderer.getDrawingBufferSize(_smv);
   const w = _smv.x | 0, h = _smv.y | 0;
   if (w < 2 || h < 2) return;
@@ -3259,8 +3263,8 @@ function smearPass() {
   const dt = smear.lastDraw ? Math.min(0.25, (now - smear.lastDraw) / 1000) : 1 / 60;
   smear.lastDraw = now;
   if (smear.at === framesDrawn - 1) {
-    const tau = 0.025 + 0.15 * smear.k;                       // how long a trail lasts, in seconds
-    smear.mesh.material.uniforms.a.value = Math.min(0.85, Math.exp(-dt / tau)) * Math.min(1, smear.k * 3);
+    const tau = smear.trail ? Math.max(0.01, smear.trail * smear.k) : 0.025 + 0.15 * smear.k;   // how long a trail lasts, in seconds
+    smear.mesh.material.uniforms.a.value = Math.min(smear.trail ? 0.91 : 0.85, Math.exp(-dt / tau)) * Math.min(1, smear.k * 3);
     renderer.autoClear = false;
     renderer.render(smear.scene, smear.cam);
     renderer.autoClear = true;
@@ -3281,7 +3285,7 @@ function smearPass() {
 function coldOff() {
   chill.k = chill.to = 0; chill.beat = 0; chill.last = 0; chill.cine = false; chill.tint = null; chillPaint(false);
   kitPulse = null;
-  smear.k = smear.to = 0; smear.last = 0; smearFree();
+  smear.k = smear.to = 0; smear.last = 0; smear.cine = false; smear.trail = 0; smearFree();
 }
 function handsOff() {
   const was = hands.was > 0 || hands.k > 0;
@@ -16575,7 +16579,7 @@ const CAST_TAKES = new Set(['v2ma', 'v4ma1', 'v4ma2', 'v4ma3', 'v5ma1', 'v5ma2',
   'ch55o10', 'ch55k1', 'ch55k0', 'ch55k7', 'ch55k2', 'ch55k3', 'ch55k4', 'ch55k6', 'ch55h1', 'ch55h4',
   'ch55h2', 'ch55h3', 'ch55h5', 'ch55h6', 'ch55m7', 'ch55m1', 'ch55m5', 'ch55m8', 'ch55m2', 'ch55m6',
   'ch55m3', 'ch55m4', 'ch55a1', 'ch55a2', 'ch55a9', 'ch55a3', 'ch55a4', 'ch55a10', 'ch55a11', 'ck55a1',
-  'ck55a2', 'ck55a3', 'ch55a5', 'ch55a6', 'ch55a7', 'ch55b1', 'ch55b2', 'ch55b3', 'ch55b4', 'ch55b5',
+  'ck55a2', 'ch55a5', 'ch55a6', 'ch55a7', 'ch55b1', 'ch55b2', 'ch55b3', 'ch55b4', 'ch55b5',
   'ch55b7', 'ck55b1', 'ck55b2', 'ch55b6', 'ch55c1', 'ch55c2', 'ch55c3', 'ch55c4', 'ch55c5', 'ch55d1',
   'ch55d2', 'ch55d9', 'ch55d8', 'ch55d3', 'ch55d4', 'ch55d10', 'ch55d5', 'ck55d1', 'ch55d6',
   /* E5C5 CAST END */]);
@@ -22536,7 +22540,7 @@ const STING_SAMPLE = {
   zv55a0: ['zv55a0', 1], ch55a1: ['ch55a1', 1], ch55a2: ['ch55a2', 1], zv55a1: ['zv55a1', 1], ch55a9: ['ch55a9', 1],
   zv55a9: ['zv55a9', 1], zv55a2: ['zv55a2', 1], ch55a3: ['ch55a3', 1], zv55a3: ['zv55a3', 1], ch55a4: ['ch55a4', 1],
   ch55a10: ['ch55a10', 1], zv55a7: ['zv55a7', 1], zv55a4: ['zv55a4', 1], ch55a11: ['ch55a11', 1],
-  zv55a8: ['zv55a8', 1], ck55a1: ['ck55a1', 1], ck55a2: ['ck55a2', 1], ck55a3: ['ck55a3', 1], ch55a5: ['ch55a5', 1],
+  zv55a8: ['zv55a8', 1], ck55a1: ['ck55a1', 1], ck55a2: ['ck55a2', 1], ch55a5: ['ch55a5', 1],
   ch55a6: ['ch55a6', 1], zv55a5: ['zv55a5', 1], ch55a7: ['ch55a7', 1], zv55a6: ['zv55a6', 1], zv55b0: ['zv55b0', 1],
   ch55b1: ['ch55b1', 1], ch55b2: ['ch55b2', 1], ch55b3: ['ch55b3', 1], ch55b4: ['ch55b4', 1], zv55b1: ['zv55b1', 1],
   ch55b5: ['ch55b5', 1], zv55b2: ['zv55b2', 1], ch55b7: ['ch55b7', 1], zv55b4: ['zv55b4', 1], ck55b1: ['ck55b1', 1],

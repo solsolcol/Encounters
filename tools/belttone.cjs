@@ -1,0 +1,34 @@
+#!/usr/bin/env node
+/* v33.0 · belttone.cjs <in.glb> <out.glb> [y0=0.850] [y1=0.912] [gain=0.24]: a generated body's WHITE BELT toned down to dark leather in its own sheet, nothing else touched.
+   Master Zavier's body has a belt painted pure white, broken by the black loops of his jeans: in a dim room it read as a row of white dashes across him in every shot from the chest down
+   (build 153's first pictures). The front of the body between two heights is found on the mesh in its bind pose, its triangles drawn into the sheet as a mask (two texels wider), and in it
+   only the bright texels are taken down (X0 and X1: how far to either side; past them, where the cardigan's open edges lie over it, only what is nearly white), by `gain`, a little warm; the buckle's own shading is kept in proportion. The file is rebuilt with ONLY the picture's bytes changed: every other
+   byte of its buffer is copied as it was (geometry, takes, faces bit for bit).   NODE_PATH=/home/user/deps/node_modules node tools/belttone.cjs assets/p55zavh.glb out.glb */
+const fs = require('fs'), sharp = require('sharp'), core = require('@gltf-transform/core'), ext = require('@gltf-transform/extensions'), fn = require('@gltf-transform/functions'), { MeshoptDecoder } = require('meshoptimizer');
+(async () => {
+  const [src, out, y0 = 0.850, y1 = 0.912, gain = 0.24] = process.argv.slice(2).map((a, i) => i > 1 ? +a : a); await MeshoptDecoder.ready;
+  const io = new core.NodeIO().registerExtensions(ext.ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder }), d = await io.read(src); await d.transform(fn.dequantize());
+  const node = d.getRoot().listNodes().filter(n => n.getMesh() && n.getSkin()).sort((a, b) => b.getMesh().listPrimitives()[0].getAttribute('POSITION').getCount() - a.getMesh().listPrimitives()[0].getAttribute('POSITION').getCount())[0];
+  const pr = node.getMesh().listPrimitives()[0], P = pr.getAttribute('POSITION'), U = pr.getAttribute('TEXCOORD_0'), I = pr.getIndices(), tex = pr.getMaterial().getBaseColorTexture();
+  let lo = Infinity, hi = -Infinity; const p = [], u = []; for (let i = 0; i < P.getCount(); i++) { P.getElement(i, p); lo = Math.min(lo, p[1]); hi = Math.max(hi, p[1]); }
+  const K = (hi - lo) / 1.74, A = lo + y0 * K, B = lo + y1 * K, img = sharp(Buffer.from(tex.getImage())), meta = await img.metadata(), { data, info } = await img.ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const W = info.width, H = info.height, mask = new Uint8Array(W * H); let tris = 0;
+  for (let t = 0; t < I.getCount(); t += 3) { const v = [0, 1, 2].map(k => { const i = I.getScalar(t + k); return [P.getElement(i, []).slice(), U.getElement(i, []).slice()]; });
+    if (!v.every(q => q[0][1] > A && q[0][1] < B && q[0][2] > 0.02 * K && Math.abs(q[0][0]) < 0.128 * K)) continue; tris++; const inn = v.every(q => q[0][0] > -(+(process.env.X0 || 0.093)) * K && q[0][0] < (+(process.env.X1 || 0.102)) * K);
+    const a = v.map(q => [q[1][0] * W - 0.5, q[1][1] * H - 0.5]), x0 = Math.max(0, Math.floor(Math.min(...a.map(q => q[0]))) - 2), x1 = Math.min(W - 1, Math.ceil(Math.max(...a.map(q => q[0]))) + 2), yA = Math.max(0, Math.floor(Math.min(...a.map(q => q[1]))) - 2), yB = Math.min(H - 1, Math.ceil(Math.max(...a.map(q => q[1]))) + 2);
+    const area = (a[1][0] - a[0][0]) * (a[2][1] - a[0][1]) - (a[2][0] - a[0][0]) * (a[1][1] - a[0][1]); if (!area) continue; const L = [0, 1, 2].map(k => Math.hypot(a[(k + 2) % 3][0] - a[(k + 1) % 3][0], a[(k + 2) % 3][1] - a[(k + 1) % 3][1]) || 1);
+    for (let y = yA; y <= yB; y++) for (let x = x0; x <= x1; x++) { const w = [0, 1, 2].map(k => { const b = a[(k + 1) % 3], c = a[(k + 2) % 3]; return ((c[0] - b[0]) * (y - b[1]) - (x - b[0]) * (c[1] - b[1])) * Math.sign(area) / L[k]; }); if (w.every(q => q > -2.2)) { const o = y * W + x; mask[o] = inn ? 1 : mask[o] || 2; } } }
+  let n = 0; for (let i = 0; i < W * H; i++) { if (!mask[i]) continue; const o = i * 4, l = (0.299 * data[o] + 0.587 * data[o + 1] + 0.114 * data[o + 2]) / 255; const a0 = mask[i] === 1 ? 0.34 : 0.84; if (l < a0) continue; const k = Math.min(1, (l - a0) / (mask[i] === 1 ? 0.10 : 0.04)), g = 1 + (gain - 1) * k; n++;
+    data[o] = Math.round(data[o] * g * 1.04); data[o + 1] = Math.round(data[o + 1] * g * 0.97); data[o + 2] = Math.round(data[o + 2] * g * 0.92); }
+  const q = +(process.env.Q || 90), bytes = await sharp(data, { raw: { width: W, height: H, channels: 4 } }).removeAlpha()[meta.format === 'webp' ? 'webp' : meta.format === 'png' ? 'png' : 'jpeg'](meta.format === 'png' ? {} : { quality: q }).toBuffer();
+  if (process.env.SHOW) await sharp(data, { raw: { width: W, height: H, channels: 4 } }).removeAlpha().png().toFile(process.env.SHOW);
+  /* the file rebuilt: every region of the buffer as it was, but the picture's */
+  const f = fs.readFileSync(src), jl = f.readUInt32LE(12), J = JSON.parse(f.slice(20, 20 + jl).toString('utf8')), bin = f.slice(20 + jl + 8), old = Buffer.from(tex.getImage());
+  const iv = J.images.findIndex(im => { const b = J.bufferViews[im.bufferView]; return b.byteLength === old.length && bin.slice(b.byteOffset || 0, (b.byteOffset || 0) + b.byteLength).equals(old); }); if (iv < 0) throw new Error('the picture is not in the buffer as read');
+  const bvI = J.images[iv].bufferView, regs = new Map(), ref = (o) => { const k = (o.byteOffset || 0) + ':' + o.byteLength; if (!regs.has(k)) regs.set(k, []); regs.get(k).push(o); };
+  J.bufferViews.forEach(b => { const e = b.extensions && b.extensions.EXT_meshopt_compression; if (e) ref(e); else if (b.buffer === 0) ref(b); });
+  const parts = []; let at = 0; for (const [k, os] of [...regs].sort((a, b) => +a[0].split(':')[0] - +b[0].split(':')[0])) { const [o, l] = k.split(':').map(Number), body = os.includes(J.bufferViews[bvI]) ? bytes : bin.slice(o, o + l); const pad = (4 - (at % 4)) % 4; if (pad) { parts.push(Buffer.alloc(pad)); at += pad; } for (const r of os) { r.byteOffset = at; r.byteLength = body.length; } parts.push(body); at += body.length; }
+  const tail = (4 - (at % 4)) % 4; if (tail) { parts.push(Buffer.alloc(tail)); at += tail; } J.buffers[0].byteLength = at; let js = Buffer.from(JSON.stringify(J)); js = Buffer.concat([js, Buffer.alloc((4 - (js.length % 4)) % 4, 32)]);
+  const hd = Buffer.alloc(20); hd.write('glTF', 0); hd.writeUInt32LE(2, 4); hd.writeUInt32LE(12 + 8 + js.length + 8 + at, 8); hd.writeUInt32LE(js.length, 12); hd.writeUInt32LE(0x4E4F534A, 16); const bh = Buffer.alloc(8); bh.writeUInt32LE(at, 0); bh.writeUInt32LE(0x004E4942, 4);
+  fs.writeFileSync(out, Buffer.concat([hd, js, bh, ...parts])); console.log(`${src}: ${tris} triangles, ${n} texels toned; picture ${old.length} -> ${bytes.length} bytes (${meta.format} ${W}); file ${f.length} -> ${fs.statSync(out).size}`);
+})().catch(e => { console.error(e); process.exit(1); });

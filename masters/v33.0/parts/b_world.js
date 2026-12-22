@@ -1962,7 +1962,9 @@
         renderer.xr.enabled = false; renderer.shadowMap.autoUpdate = false;
         renderer.setRenderTarget(rt); renderer.state.buffers.depth.setMask(true);
         if (renderer.autoClear === false) renderer.clear();
+        filmLightAim(cam, 1.9);                                                       // (the people in the glass lit for the glass's own eye: c_cast.js)
         renderer.render(sc, cam);
+        filmLightAim(camera);
         renderer.xr.enabled = xr; renderer.shadowMap.autoUpdate = prevAuto;
         renderer.setRenderTarget(prevT);
         const vp = camera.viewport; if (vp !== undefined) renderer.state.viewport(vp);

@@ -502,7 +502,20 @@
   "ch": 2,
   "loop": false,
   "where": "the knock film (F1, the first), from its first second",
-  "why": "take a: both takes almost all low strings (a phone plays 4 % and 3 %), a 7 dB the louder, holding to 14.5 s; its low end's harmonics laid in; as made a phone plays it at -18.3 dBFS, peak -2.0"
+  "why": "take a: both takes almost all low strings (a phone plays 4 % and 3 %), a 7 dB the louder, holding to 14.5 s; its low end's harmonics laid in; as made a phone plays it at -18.3 dBFS, peak -2.0",
+  "splice": [
+   [
+    4.75,
+    10.75,
+    1.0
+   ],
+   [
+    2.75,
+    18.6,
+    1.0
+   ]
+  ],
+  "why_splice": "R96: her questions whole, up to 40 s with his walk to the door; two passages heard twice (alike 0.986 and 0.987, level 0.07 and 0.34 dB, beats 0.89 and 0.80): 38.0 s"
  },
  "u55mmirror": {
   "kind": "stem",
@@ -544,7 +557,20 @@
   "ch": 2,
   "loop": false,
   "where": "ending A, from the instinct to the black: release and quiet awe",
-  "why": "take a: 52 % where a phone plays; its first 4.5 s near silent, cut and faded in (b has holes at 9 to 12 and 23 to 25 s); as made a phone plays it at -17.9 dBFS, peak -2.0"
+  "why": "take a: 52 % where a phone plays; its first 4.5 s near silent, cut and faded in (b has holes at 9 to 12 and 23 to 25 s); as made a phone plays it at -17.9 dBFS, peak -2.0",
+  "splice": [
+   [
+    36.5,
+    50.2,
+    1.5
+   ],
+   [
+    5.0,
+    18.7,
+    1.5
+   ]
+  ],
+  "why_splice": "R96 (22 Dec 2026): the ending's talk whole, 91.9 s from the instinct to the black; the piece lengthened from its own body, two passages heard twice, each join where the two moments measure most alike (splicefind.py: alike 0.995 and 0.997, level 0.00 and 0.33 dB apart, beats 0.81 and 0.87): 93.8 s"
  },
  "u55mendB": {
   "kind": "stem",
@@ -552,7 +578,15 @@
   "ch": 2,
   "loop": false,
   "where": "ending B, from the instinct to the black: relief that does not settle",
-  "why": "take a: 76 % where a phone plays, holes only at its end (b 58 %, holes at both ends); as made a phone plays it at -17.0 dBFS, peak -2.0"
+  "why": "take a: 76 % where a phone plays, holes only at its end (b 58 %, holes at both ends); as made a phone plays it at -17.0 dBFS, peak -2.0",
+  "splice": [
+   [
+    4.75,
+    17.25,
+    1.5
+   ]
+  ],
+  "why_splice": "R96: 78.6 s from the instinct to the black; 4.75 to 17.25 s heard twice (alike 0.999, level 0.00 dB, beats 0.99): 82.7 s"
  },
  "u55mendC": {
   "kind": "stem",
