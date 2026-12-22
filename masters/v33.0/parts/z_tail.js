@@ -282,7 +282,11 @@
   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e5c5 = Object.assign(DATA, {
     build,
     intro,
-    closing,
+    /* (22 Dec 2026, R121: "The ending credits scene, i think take that out and keep it safe somewhere first. I want the player to go straight into season 2.") THE SEASON'S CLOSE IS
+       OUT OF THE GAME AND KEPT: the line `closing,` stood here until build 157 and is all it takes to put the film back. Everything of it stays where it was, whole and still
+       checked (CL55, creditRows and closing above; its picture, c_yfilm.js picClose; its two lines, zv55e1 and zv55e2; its words, a_head.js cred*; its theme is the opening's), and a
+       copy of it as it last played is in masters/v33.0/kept/closing with how to put it back. Without it the season's last card ends the run as a last chapter always did, until
+       the bridge into season 2 is built */
     films: { knock: filmKnock, knockB: filmKnockB, mirror: filmMirror, mirrorB: filmMirrorB, glimpse1: filmGlimpse(1), glimpse2: filmGlimpse(2), glimpse3: filmGlimpse(3) },
     scenes: [scEndA, scEndB, scEndC, scEndD]
   });

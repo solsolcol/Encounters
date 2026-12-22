@@ -152,13 +152,13 @@
        both faces the darkest, his a silhouette in the room's entry and in the glass). What a film crew does: a small soft light that goes with a face and falls off at the throat (reaching the collar it lay on her shirt as a warm stain), from the
        key's own side but near his eyes' own height (from as high as the key it left the brows' underside black, one dark bar from temple to temple), wrapping past its edge as a soft lamp does; and the lamp's own reflection in the eyes, without which eyes are painted ones. Painted light, no light added (v15.1).
        Each person's own: `p` the middle of the face, `c` its colour, `e` the two irises' places (toward the key a millimetre and a half), `k` how much of them the lids leave */
-    const faceU = () => ({ p: { value: new THREE.Vector3(0, -999, 0) }, c: { value: new THREE.Color(0, 0, 0) }, e: { value: [new THREE.Vector3(0, -999, 0), new THREE.Vector3(0, -999, 0)] }, k: { value: 0 } });
+    const faceU = () => ({ p: { value: new THREE.Vector3(0, -999, 0) }, c: { value: new THREE.Color(0, 0, 0) }, e: { value: [new THREE.Vector3(0, -999, 0), new THREE.Vector3(0, -999, 0)] }, k: { value: 0 }, d: { value: new THREE.Vector3(0, 0, 1) } });
     const faceHook = function (sh, U) {
-      sh.uniforms.uFcP = U.p; sh.uniforms.uFcC = U.c; sh.uniforms.uFcE = U.e; sh.uniforms.uFcK = U.k; sh.uniforms.uFcD = FLU.fd;
+      sh.uniforms.uFcP = U.p; sh.uniforms.uFcC = U.c; sh.uniforms.uFcE = U.e; sh.uniforms.uFcK = U.k; sh.uniforms.uFcD = U.d;      // (`d`: where this face's own light comes from: filmLightAim)
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vFcW;').replace('#include <project_vertex>', '#include <project_vertex>\nvFcW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uFcP;\nuniform vec3 uFcC;\nuniform vec3 uFcE[2];\nuniform float uFcK;\nuniform vec3 uFcD;\nvarying vec3 vFcW;')
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ float dFc = distance(vFcW, uFcP); if (dFc < 0.26) { float wFc = clamp((dot(inverseTransformDirection(normal, viewMatrix), uFcD) + 0.42) / 1.42, 0.0, 1.0); totalEmissiveRadiance += uFcC * diffuseColor.rgb * wFc * (0.4 + 0.6 * wFc) * (1.0 - smoothstep(0.105, 0.25, dFc));\n'
-          + ' if (uFcK > 0.01) { float sFc = 1.0 - smoothstep(0.0002, 0.0020, min(distance(vFcW, uFcE[0]), distance(vFcW, uFcE[1]))); totalEmissiveRadiance += vec3(1.0, 0.94, 0.86) * uFcK * sFc * sFc; } } }');      // (soft-edged: a hard white disc as close as the exchange's last picture of him was a lamp in his eye, and only in the one of them that lay square to it)
+          + ' if (uFcK > 0.01) { float sFc = 1.0 - smoothstep(0.0002, 0.0020, min(distance(vFcW, uFcE[0]), distance(vFcW, uFcE[1]))); totalEmissiveRadiance += vec3(1.0, 0.94, 0.86) * uFcK * sFc * sFc * smoothstep(0.05, 0.45, wFc); } } }');      // (soft-edged: a hard white disc as close as the exchange's last picture of him was a lamp in his eye, and only in the one of them that lay square to it. And only in an eye the face's light reaches, R120: exactly 1 wherever that light falls at 0.45 of itself or more, so every lit eye is as it was)
     };
     /* (21 Dec 2026, build 129's pictures: the rim read off the normal as its map bends it drew a thin broken white line along
        her jaw in the taxi, the line where the map's two sides meet: the rim reads the surface's own normal, before its map) */
@@ -235,7 +235,7 @@
     }
     /* where a face and its two irises are at this drawing: by the face's own points, through its head's bone (P.face: c_zface.js faceOf); a body with no moving face, by its head's bone alone.
        `FACEK` a person's own share of it, colour by colour: his paint runs orange, so his light is a little cooler than the lamp */
-    const FACEK = { p55zav: [0.88, 1.12, 1.30] }, FACE1 = [1, 1, 1], _fpM = new THREE.Matrix4(), _fpV = new THREE.Vector3(), flFace = new THREE.Color();
+    const FACEK = { p55zav: [0.88, 1.12, 1.30] }, FACE1 = [1, 1, 1], _fpM = new THREE.Matrix4(), _fpV = new THREE.Vector3(), flFace = new THREE.Color(), _flH = new THREE.Vector3(), _flO = new THREE.Vector3();
     function facePlace(P) {
       const U = P.faceU, F = P.face && P.face.ms ? P.face : null; if (!P.head) return; P.head.updateWorldMatrix(true, false);
       if (F) { _fpM.multiplyMatrices(P.head.matrixWorld, F.q.skeleton.boneInverses[F.hi]).multiply(F.q.bindMatrix); U.p.value.copy(F.eye).applyMatrix4(_fpM); }
@@ -256,7 +256,21 @@
       /* the key: from the lens's side of the face, turned a quarter toward `side` and raised */
       FLU.kd.value.set(-_flV.x - flSide * 0.75 * _flV.z, 0.55, -_flV.z + flSide * 0.75 * _flV.x).normalize();
       FLU.fd.value.set(-_flV.x - flSide * 0.55 * _flV.z, 0.12, -_flV.z + flSide * 0.55 * _flV.x).normalize();
-      for (const P of people) if (P.faceU && P.irisW) for (let i = 0; i < 2; i++) { const q = P.irisW[i]; P.faceU.e.value[i].set(q.x - flSide * _flV.z * 0.0013, q.y + 0.0016, q.z + flSide * _flV.x * 0.0013); }      // (the lamp's spark on the key's side of the iris, high)
+      /* EACH FACE'S OWN LIGHT REACHES IT (22 Dec 2026, R120: "When , zavier says sure see you tomorrow, there is a white glitter in his eye pupils, it looks strange. Either improve the
+         surrounding lighting ..."). The lights above are turned by where SHE stands from the lens, in the picture or not. In his shot at their doors she stands behind the lens, so
+         his face's light came from behind his own head: measured, none of it on his face (tools/lab/flaim.py: 0.00 of it, against 0.99 turned by him), his eye sockets black and
+         the lamp's spark alone in each, at 230 of 255 on a face at 40. The same in the clerk's shot at the desk and in two shots of the last ending. So: a face keeps the shared
+         light wherever that reaches its front; where it does not, and the face is turned to the lens, its light comes from the lens's own side of IT, as the small light a crew
+         carries beside the camera does. `m` by how much of the shared light the front of the face gets (all of its own from 0.2 down, none from 0.45 up) and by how much more its
+         own would give (none under 0.1 more): 0 in every shot that was lit, where the direction stays the shared one bit for bit; smooth in between, so nothing steps in a shot */
+      for (const P of people) { const U = P.faceU; if (!U) continue; U.d.value.copy(FLU.fd.value); P.faceOwn = 0;
+        if (!P.ready || !P.group.visible || !P.head || !(P.face && P.face.ms) || U.p.value.y < -900) continue;
+        P.head.getWorldPosition(_flH); let fx = U.p.value.x - _flH.x, fz = U.p.value.z - _flH.z; const fl = Math.hypot(fx, fz); if (fl < 0.02) continue; fx /= fl; fz /= fl;      // (the way the face looks, level: from its head's bone to its middle. Proved against the line across its two irises, 2 degrees apart)
+        let vx = U.p.value.x - _flC.x, vz = U.p.value.z - _flC.z; const vl = Math.hypot(vx, vz); if (vl < 0.05) continue; vx /= vl; vz /= vl;
+        _flO.set(-vx - flSide * 0.55 * vz, 0.12, -vz + flSide * 0.55 * vx).normalize();
+        const wo = c01((fx * FLU.fd.value.x + fz * FLU.fd.value.z + 0.42) / 1.42), wn = c01((fx * _flO.x + fz * _flO.z + 0.42) / 1.42), m = (1 - smo(c01((wo - 0.2) / 0.25))) * smo(c01((wn - wo - 0.1) / 0.25));
+        if (m > 0) { U.d.value.lerp(_flO, m).normalize(); P.faceOwn = m; P.faceV = P.faceV || [0, 0]; P.faceV[0] = _flV.x + (vx - _flV.x) * m; P.faceV[1] = _flV.z + (vz - _flV.z) * m; } }
+      for (const P of people) if (P.faceU && P.irisW) { const sx = P.faceOwn ? P.faceV[0] : _flV.x, sz = P.faceOwn ? P.faceV[1] : _flV.z; for (let i = 0; i < 2; i++) { const q = P.irisW[i]; P.faceU.e.value[i].set(q.x - flSide * sz * 0.0013, q.y + 0.0016, q.z + flSide * sx * 0.0013); } }      // (the lamp's spark on the key's side of the iris, high)
     }
 
     /* ready only once every model is unpacked and every body that has landed is set up: all of it under the curtain

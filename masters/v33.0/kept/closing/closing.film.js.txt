@@ -1,0 +1,79 @@
+// THE SEASON'S CLOSE as it last played (build 157). A copy for safekeeping, not built: the working code is still in the parts.
+// From masters/v33.0/parts/z_tail.js:
+
+  /* (R33, the AAA pass's F4) THE SEASON'S CLOSE: the engine's hundredth seam plays this after the season's last card (its
+     picture c_yfilm.js picClose): the street at first light, his last thought (the case file's own lesson, word for word), and
+     the season's credits rolling over the picture to the theme's end: the season's five episodes by the game's own names for
+     them, the people he met, the case files it is drawn from, and everyone else's work in the game as its credits panel
+     names it. Its words are the sheet's (the finale's own and the game's own, read as the page holds them) */
+  const CL55 = (() => {
+    const T = tl(1.6, [['zv55e1', 0.9], ['zv55e2', 1.2], ['@roll'], [74], ['@rollEnd'], [0.2], ['@stop']]);
+    T.end = T.stop + 4.8; return T;
+  })();
+  function creditRows() {
+    const W = DATA.words, TX = (typeof window !== 'undefined' && window.__TEXT__) || {}, rows = [];
+    const plain = (v) => String(v == null ? '' : v).replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&middot;/g, '·').replace(/\s+/g, ' ').trim();
+    rows.push({ title: W.titleSeries }, { head: W.credSeason }, { gap: true }, { head: W.credEpisodes });
+    for (let n = 1; n <= 5; n++) { const lab = plain(TX['ep' + n + '.label']), tit = plain(TX['ep' + n + '.title']); if (tit) rows.push({ text: (lab ? lab + ' · ' : '') + tit }); }
+    rows.push({ gap: true }, { head: W.credPeople });
+    for (const nm of String(W.credNames || '').split('\n')) if (nm.trim()) rows.push({ text: nm.trim() });
+    rows.push({ gap: true }, { head: W.credBased }, { text: W.credSource }, { text: W.credSourceBy });
+    const keys = Object.keys(TX).filter(k => /^credits\.[A-Za-z0-9]+Who$/.test(k));
+    if (keys.length) { rows.push({ gap: true }, { head: W.credThanks });
+      for (const k of keys) { const lab = plain(TX[k.slice(0, -3)]), who = plain(TX[k]); if (who) rows.push({ text: (lab ? lab + ' · ' : '') + who }); } }
+    rows.push({ gap: true }, { gap: true }, { title: W.credEnd });
+    return rows;
+  }
+  function closing(c, s, api) {
+    const { tr, step, fade, rawK, stage } = api, T = CL55, F = stage.films.films.close(T);
+    step(0, () => F.begin(api, s));
+    tr(0, T.end, (k, t) => F.frame(t), rawK);
+    fade(0, 2.4, 1, 0);                                  // (out of the episode card's black onto the street at first light)
+    fade(T.roll - 1.5, T.roll + 2.5, 0, 0.62);           // (the picture held dim under the credits, never black: v7.7)
+    fade(T.rollEnd - 1.0, T.end - 0.4, 0.62, 1);         // (to black with the theme's last notes)
+    for (const n of SAID.close) capAt(api, T[n], n);
+    { const sfx = api.sfx;
+//@@CUE close
+    }
+    api.roll(T.roll, T.rollEnd, creditRows());
+    { const sfx = api.sfx; sfx(0.0, 'u55theme', 0.85); api.sfxFade(T.end - 4.0, T.end - 0.2, 'u55theme'); }
+    step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
+  }
+
+
+// From masters/v33.0/parts/c_yfilm.js (its picture):
+
+    function picClose(T) {
+      const PL = WORLD.place, zc = (PL.ST.road[0] + PL.ST.road[1]) / 2, x0 = LOB.x - 2;
+      const E0 = [x0, 1.7, zc + 0.6], A0 = [x0 - 60, 4.2, zc + 0.2];
+      const E1 = [x0 - 9, 8.2, zc + 0.9], A1 = [x0 - 90, 9.5, zc];
+      const keys = [keyAt(0, 'dawn', E0, A0, { fp: 60, fd: 52, focus: false }),
+                    keyAt(T.roll, 'dawn', E1, A1, { fp: 58, fd: 50, focus: false }),
+                    keyAt(T.end, 'dawn', [E1[0] - 4, E1[1] + 0.6, E1[2]], A1, { fp: 58, fd: 50, focus: false })];
+      return stubFilm('close', keys, [[0, 'DAWN']], (t) => {
+        hideF(cast.cheryl);
+        if (WORLD.lookName() !== 'DAWN') WORLD.look('DAWN');
+        WORLD.skyTrain(x0 - 6 - 7.5 * t);
+        bedsFilm({ street: 0.3 });
+      }, null, () => { WORLD.skyTrain(null); WORLD.look('ROOM'); });
+    }
+
+
+// From masters/v33.0/parts/a_head.js (its words, the sheet's rows):
+
+      titleSeries: 'Master Z\'s Encounters',
+      titleSeason: 'Season 1 Finale',
+      credSeason: 'Season 1',
+      credEpisodes: 'The season',
+      credPeople: 'The people',
+      credNames: 'Master Zavier\nMa\nThe tang-ki\nThe encik\nAjahn Krukai\nPong\nLersi Chin\nGrandmaster Pho\nTon\nRavi, Mala and Amma\nJun\nGrace\nMarcus\nDarren\nDesmond\nPim\nAuntie Lily\nRyan\nJason\nUncle Benny\nAuntie Rose\nMei Ling\nCheryl',
+      credBased: 'Based on the case files of',
+      credSource: 'Master Z\'s Spiritual Encounters',
+      credSourceBy: 'Triple Gem Affiliation Consultancy, Singapore',
+      credThanks: 'With thanks to',
+      credEnd: 'Thank you for playing.',
+
+// Its two spoken lines (masters/v33.0/script/lines.json):
+// {"key": "zv55e1", "who": "zv", "at": "close", "where": "the season's close at dawn (R33's F4): his last thought, the case file's own lesson, word for word", "text": "I could receive the signal. Something could speak through me.", "thought": true, "secs": 4.09}
+// {"key": "zv55e2", "who": "zv", "at": "close", "where": "the season's close at dawn (R33's F4): his last thought, the case file's own lesson, word for word", "text": "But actually understanding what was said needs another level of cultivation entirely.", "thought": true, "secs": 5.37}
