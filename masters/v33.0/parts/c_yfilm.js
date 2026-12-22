@@ -793,6 +793,12 @@
       const D = A.getClip().duration, inv = new THREE.Matrix4(); let best = 1e9;
       for (let i = 0; i < 48; i++) { pose(P, W, D * i / 48, true); P.group.updateWorldMatrix(true, true); inv.copy(P.group.matrixWorld).invert(); PULL.B[3].getWorldPosition(PULL.v).applyMatrix4(inv); PULL.B[1].getWorldPosition(PULL.w).applyMatrix4(inv);
         const z = PULL.v.z - PULL.w.z; if (z < best) { best = z; PULL.Q = PULL.B.map(b => b.quaternion.clone()); } }
+      /* (R113) and that arm made one that pulls a case: her walk swings her hand no further back than her hip, its palm to her thigh. The forearm rolled in until the palm looks back at
+         the case (90 degrees, shared by the upper arm and the forearm: measured, the palm then within 11 degrees of straight back), then the whole arm out from her side and behind her */
+      const S0 = PULL.B.map(b => b.quaternion.clone()), qa = new THREE.Quaternion(), qp = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0), a = new THREE.Vector3(), b = new THREE.Vector3(); PULL.B.forEach((q, i) => q.quaternion.copy(PULL.Q[i]));
+      PULL.B[1].quaternion.multiply(qa.setFromAxisAngle(Y, -0.72)); PULL.B[2].quaternion.multiply(qa.setFromAxisAngle(Y, -0.86)); P.group.updateWorldMatrix(true, true);
+      PULL.B[1].getWorldPosition(a); PULL.B[3].getWorldPosition(b).sub(a).normalize(); a.set(-0.15, -0.42, -0.22).applyQuaternion(P.group.getWorldQuaternion(qp)).normalize(); qa.setFromUnitVectors(b, a);
+      PULL.B[1].parent.getWorldQuaternion(qp); PULL.B[1].quaternion.premultiply(qp).premultiply(qa).premultiply(qp.invert()); PULL.Q = PULL.B.map(q => q.quaternion.clone()); PULL.B.forEach((q, i) => q.quaternion.copy(S0[i]));
       return true;
     }
     function pullOff() { if (PULL.on && PULL.S) { PULL.B.forEach((b, i) => b.quaternion.copy(PULL.S[i])); PULL.on = false; } }
@@ -800,7 +806,8 @@
     function pullCase(P, k, y0 = 0) {
       if (!P || !P.ready || !PULL.Q || !(k > 0)) { if (WORLD.caseRoll) WORLD.caseRoll(null); return; }
       PULL.S = PULL.B.map(b => b.quaternion.clone()); PULL.B.forEach((b, i) => b.quaternion.slerp(PULL.Q[i], k)); PULL.on = true;
-      P.group.updateWorldMatrix(true, true); PULL.B[3].getWorldPosition(PULL.v); PULL.B[2].getWorldPosition(PULL.w); PULL.g.subVectors(PULL.v, PULL.w).normalize().multiplyScalar(0.075).add(PULL.v);
+      /* (the grip where her fingers begin, against her palm: her hand's own frame, read from its skin: the fingers' way and the back of the hand, in the hand bone's axes) */
+      P.group.updateWorldMatrix(true, true); PULL.B[3].getWorldPosition(PULL.v); PULL.B[3].getWorldQuaternion(PKQ); PULL.g.set(0.186, 0.981, -0.063).multiplyScalar(0.085).add(PULL.w.set(0.711, -0.090, 0.697).multiplyScalar(-0.026)).applyQuaternion(PKQ).add(PULL.v);
       WORLD.caseRoll(PULL.g, P.group.rotation.y, y0);
     }
     /* his backpack where his back is: his upper spine's own place and turn since its bind */
@@ -846,28 +853,36 @@
       const CL = { phone: CW([-0.40, 0.90, 0.44]), win: CW([-2.6, 1.02, -1.3]), far: CW([-0.30, 1.10, -6.0]), glass: CW([-2.0, 1.12, -3.2]), hisWin: CW([2.8, 1.05, -1.5]), low: CW([0.44, 0.84, -1.6]), up: CW([2.6, 1.42, -2.6]), road: CW([0.34, 1.12, -6.0]), drv: CW([0.3, 1.2, -0.5]) };
       const HERL55 = [[-9, 'phone'], [T.ch55o7 - 1.3, 'win'], [T.ch55o8 - 0.9, 'far'], [T.zv55o8 + 1.9, 'win'], [T.porch + 1.4, 'glass']];
       const HISL55 = [[-9, 'hisWin'], [T.zv55o7 - 0.5, 'low'], [T.zv55o7 + 1.9, 'hisWin'], [T.zv55o8 - 0.3, 'up'], [T.porch + 0.4, 'road'], [T.zv55o10 - 0.4, 'drv']];
-      /* the taxi off the road and into the porch: a curve from the lane to its rest, at the cab's speed slowing to a stop (R87: its sides 0.84 m clear of the porch's
-         front column); and away again once they are out of it, through the porch and back to the road */
-      const P0 = [CX1, CAB.z], P1 = [LOB.x - 13, CAB.z], P2 = [LOB.x - 10, TR.z], P3a = [TR.x, TR.z], TD = 5.0;
-      const bz = (u, a, b, c, d) => (1 - u) * (1 - u) * (1 - u) * a + 3 * (1 - u) * (1 - u) * u * b + 3 * (1 - u) * u * u * c + u * u * u * d;
-      const bzd = (u, a, b, c, d) => 3 * (1 - u) * (1 - u) * (b - a) + 6 * (1 - u) * u * (c - b) + 3 * u * u * (d - c);
-      const onBz = (u, A, B, E, F) => { const x = bz(u, A[0], B[0], E[0], F[0]), z = bz(u, A[1], B[1], E[1], F[1]), q = Math.max(0.005, Math.min(u, 0.995)), dx = bzd(q, A[0], B[0], E[0], F[0]), dzz = bzd(q, A[1], B[1], E[1], F[1]);
-        return { x, z, y: GY_ROAD + (GY_DRIVE - GY_ROAD) * smo(c01((PL.ST.road[0] + 0.4 - z) / 0.8)), th: Math.atan2(dzz, dx) }; };
-      const TL = 27.5, v0n = CV * TD / TL, taxiU = (t) => { const u = c01((t - T.porch) / TD); return Math.min(1, -2 * u * u * u + 3 * u * u + v0n * (u * u * u - 2 * u * u + u)); };
-      const taxiPos = (t) => onBz(taxiU(t), P0, P1, P2, P3a), tl0 = T.out + 0.45, taxiOff = (t) => { const w = Math.max(0, t - tl0), u = 0.85 * w * w / 27; return u >= 1 ? null : onBz(u, P3a, [TR.x + 9.5, TR.z], [TR.x + 13, CAB.z], [TR.x + 26, CAB.z]); };
-      /* THE TWO OF THEM ON FOOT, she on the wall's side of the corridor their doors are on, he a shoulder from her: out of the taxi and in; in from the doors; to the lift; along the
-         ninth floor. `HD` the lens's point on a standing body */
-      const HER = 'Listening_Gesture', walkZ = TAKES.zavier.walk, restZ = TAKES.zavier.rest, HD = (w, h) => () => { const g = cast[w].group.position; return [g.x, g.y + h, g.z]; };
-      const walk2 = (hp, zp, t0, v, t, ry0, ryE) => { walkP(cast.cheryl, hp, t0, t0 + walkSecs(hp, v), t, ryE, ry0); walkP(cast.zavier, zp, t0 + 0.35, t0 + 0.35 + walkSecs(zp, v), t, ryE, ry0, walkZ, restZ); };
-      const HO = [[LOB.x - 0.62, TR.z - 1.75], [LOB.x - 0.5, PO + 1.4], [LOB.x - 0.45, PO - 1.6]], ZO = [[LOB.x + 0.62, TR.z - 1.65], [LOB.x + 0.5, PO + 1.5], [LOB.x + 0.42, PO - 1.6]];
-      const HI = [[LOB.x - 0.42, PO + 1.3], [LOB.x - 0.45, PO - 1.6], [LOB.x - 2.5, LOB.z - 1.4], [HER_DESK.x, HER_DESK.z]], ZI = [[LOB.x + 0.42, PO + 1.7], [LOB.x + 0.38, PO - 1.4], [LOB.x - 1.6, LOB.z - 0.8], [HER_DESK.x, HER_DESK.z + 1.12]];
-      /* (R37, strictly platonic: their first picture at the desk had their two hands meeting between them: 1.3 m apart there, 0.8 in the corridor and the lift) */
-      const DSK = { h: [HER_DESK.x, HER_DESK.z - 0.18], z: [HER_DESK.x + 0.04, HER_DESK.z + 1.12] };
-      const HL = [DSK.h, [LOB.x - 1.6, LOB.z - 5.9], [LOB.x + 0.2, PL.LB.z0 + 1.0]], ZL = [DSK.z, [LOB.x - 2.1, LOB.z - 5.0], [LOB.x - 0.42, PL.LB.z0 + 1.25]];
-      const CARH = [FL9.x + 0.40, FL9.z + 4.12], CARZ = [FL9.x - 0.42, FL9.z + 4.30], hw0 = T.hall + 0.7, VW = 1.12;
-      const H9 = [CARH, [FL9.x + 0.38, FL9.z + 2.4], [FL9.x + 0.38, FL9.z - 12]], Z9 = [CARZ, [FL9.x - 0.40, FL9.z + 2.2], [FL9.x - 0.40, FL9.z - 12]];
-      /* (before them down the corridor: the two at their cruise from before the cut to after it, the lens as far ahead of them all the way) */
-      const tk0 = T.zv55o11 - 0.25, tz0 = FL9.z - 9, HTK = [[FL9.x + 0.39, tz0 + VW * 1.5], [FL9.x + 0.39, tz0 - 14]], ZTK = [[FL9.x - 0.40, tz0 + 0.12 + VW * 1.5], [FL9.x - 0.40, tz0 - 14]], trackZ = () => tz0 - VW * (FT55 - tk0);
+      /* the taxi off the road and into the porch, and away again. (R112, 22 Dec 2026: "the pillar still clips through the entire taxi": it was never one of the porch's columns, the only
+         things I had measured it against: the street lamp's post on the kerb, 12.5 m before the doors, stood in its way and passed through the whole cab from the windscreen to the rear
+         glass; and going, it drove through the parked motorbikes.) Its way is a driver's now: along the lane, the wheel turned over a car's own turning circle (5.2 m) to 55 degrees,
+         through the real gap between the lamp's post and the porch's column with 0.97 m to spare on either side, straightened, and stopped before the doors; away by the same way
+         mirrored, through the other gap, clear of the bikes. Swept against every triangle on the street before every build (tools/filmcheck). `TURNIN`: s along it, x and z, its heading */
+      const TA = 55 * Math.PI / 180, TLA = 7.5, TX0 = LOB.x - 15.6, TURNIN = (() => { const S = (u) => { u = c01(u); return u * u * (3 - 2 * u); }, ds = 0.05, q = []; let lat = 0; for (let i = 0; i < 400; i++) lat += Math.sin(TA * S((i + 0.5) / 400)) * TLA / 400;
+        const Lm = (CAB.z - TR.z - 2 * lat) / Math.sin(TA), L = 2 * TLA + Lm; let x = TX0, z = CAB.z, d = 0; for (; d < L; d += ds) { const th = -TA * (d < TLA ? S(d / TLA) : d < TLA + Lm ? 1 : 1 - S((d - TLA - Lm) / TLA)); q.push([x, z, th]); x += Math.cos(th) * ds; z += Math.sin(th) * ds; } q.push([x, TR.z, 0]); q.L = d; q.ds = ds; q.x1 = x; return q; })();
+      const turnAt = (d) => { const k = Math.max(0, Math.min(TURNIN.length - 1.0001, d / TURNIN.ds)), i = Math.floor(k), f = k - i, a = TURNIN[i], b = TURNIN[Math.min(TURNIN.length - 1, i + 1)]; return [lp(a[0], b[0], f), lp(a[1], b[1], f), lp(a[2], b[2], f)]; };
+      const onWay = (x, z, th) => ({ x, z, th, y: GY_ROAD + (GY_DRIVE - GY_ROAD) * smo(c01((PL.ST.road[0] + 0.9 - z) / 1.8)) });
+      const WAYIN = (TX0 - CX1) + TURNIN.L + (TR.x - TURNIN.x1), SIN = 3.8, t1In = 1.7, t3In = 2.8, holdIn = (WAYIN - t1In * (CV + SIN) / 2 - t3In * SIN / 2) / SIN;
+      const ramp = (w, W, a, b) => { const u = c01(w / W); return a * w + (b - a) * W * (u * u * u - u * u * u * u / 2); };
+      const taxiPos = (t) => { const w = Math.max(0, t - T.porch), d = w < t1In ? ramp(w, t1In, CV, SIN) : w < t1In + holdIn ? ramp(t1In, t1In, CV, SIN) + SIN * (w - t1In) : ramp(t1In, t1In, CV, SIN) + SIN * holdIn + ramp(Math.min(w - t1In - holdIn, t3In), t3In, SIN, 0), a = TX0 - CX1;
+        if (d < a) return onWay(CX1 + d, CAB.z, 0); if (d < a + TURNIN.L) { const q = turnAt(d - a); return onWay(q[0], q[1], q[2]); } return onWay(Math.min(TR.x, TURNIN.x1 + d - a - TURNIN.L), TR.z, 0); };
+      const tl0 = T.out + 0.1, taxiOff = (t) => { const w = Math.max(0, t - tl0), VX = 7.5, AX = 1.7, d = w < VX / AX ? 0.5 * AX * w * w : 0.5 * VX * VX / AX + VX * (w - VX / AX), a = 2 * LOB.x - TURNIN.x1 - TR.x;
+        if (d < a) return onWay(TR.x + d, TR.z, 0); if (d < a + TURNIN.L) { const q = turnAt(TURNIN.L - (d - a)); return onWay(2 * LOB.x - q[0], q[1], -q[2]); } const x = 2 * LOB.x - TX0 + d - a - TURNIN.L; return x > LOB.x + 75 ? null : onWay(x, CAB.z, 0); };
+      /* THE TWO OF THEM ON FOOT (R110 and R115, 22 Dec 2026: "cheryl should be behind or walk slightly behind him"; "Increase the distance between zavier and cheryl, dont make them
+         walk so close together"): he goes ahead, she comes about two metres after him and to the side, her case behind her: out of the taxi and in; in from the doors; to the lift; along
+         the ninth floor. At the desk he checks in while she waits behind; then she steps up to the counter, 1.7 m along from him, for her own room; in the lift he stands at the doors,
+         she at the back. `walkA`: each on their own way, from their own moment */
+      const HER = 'Listening_Gesture', walkZ = TAKES.zavier.walk, restZ = TAKES.zavier.rest;
+      const walkA = (P, way, t0, v, t, ry0, ryE) => { if (P === cast.zavier) walkP(P, way, t0, t0 + walkSecs(way, v), t, ryE, ry0, walkZ, restZ); else walkP(P, way, t0, t0 + walkSecs(way, v), t, ryE, ry0); };
+      const ZO = [[LOB.x + 0.40, PO + 3.1], [LOB.x + 0.30, PO + 1.0], [LOB.x + 0.28, PO - 1.8]], HO = [[LOB.x - 1.15, PO + 3.75], [LOB.x - 0.35, PO + 1.4], [LOB.x - 0.25, PO - 1.8]], zo0 = T.out + 0.7, ho0 = T.out + 1.9;
+      const DSK = { z: [HER_DESK.x + 0.02, LOB.z - 2.62], w: [LOB.x - 2.05, LOB.z - 3.75], h: [HER_DESK.x, LOB.z - 4.32] }, CASEW = [DSK.w[0] + 0.46, DSK.w[1] - 0.34];
+      const ZI = [[LOB.x + 0.28, PO + 0.9], [LOB.x + 0.20, PO - 1.6], [LOB.x - 1.9, LOB.z - 0.9], DSK.z], HI = [[LOB.x - 0.25, PO + 2.9], [LOB.x - 0.2, PO - 1.4], [LOB.x - 1.2, LOB.z - 1.4], DSK.w], zi0a = T.in - 0.6, hi0a = T.in - 0.5;
+      const HSTEP = [DSK.w, [LOB.x - 3.25, LOB.z - 4.45], DSK.h], hs0 = T.ck55o1 + 0.75;
+      const ZL = [[LOB.x - 2.5, LOB.z - 4.4], [LOB.x - 1.0, LOB.z - 6.4], [LOB.x - 0.25, PL.LB.z0 + 1.15]], HL = [[LOB.x - 3.6, LOB.z - 4.35], [LOB.x - 2.2, LOB.z - 5.0], [LOB.x - 0.5, LOB.z - 7.0], [LOB.x + 0.35, PL.LB.z0 + 1.2]], zl0a = T.lift - 1.1, hl0a = T.lift - 0.7;
+      const CARZ = [FL9.x - 0.42, FL9.z + 3.80], CARH = [FL9.x + 0.44, FL9.z + 4.40], CASEC = [FL9.x + 0.40, FL9.z + 4.77], VW = 1.12, zw0 = T.hall + 0.5, hw0 = T.hall + 1.75;
+      const Z9 = [CARZ, [FL9.x - 0.34, FL9.z + 2.2], [FL9.x - 0.34, FL9.z - 12]], H9 = [CARH, [FL9.x + 0.36, FL9.z + 2.4], [FL9.x + 0.36, FL9.z - 12]];
+      /* (before them down the corridor: the two at their cruise from before the cut to after it, the lens as far ahead of him all the way, she past his shoulder behind) */
+      const tk0 = T.hall + 4.3, tz0 = FL9.z - 9, ZTK = [[FL9.x - 0.36, tz0 + VW * 1.5], [FL9.x - 0.36, tz0 - 14]], HTK = [[FL9.x + 0.42, tz0 + 2.05 + VW * 1.5], [FL9.x + 0.42, tz0 - 14]], trackZ = () => tz0 - VW * (FT55 - tk0);
       const D4 = [FL9.x + 0.12, dz + 0.12], D6 = [FL9.x + 0.22, dz6 + 0.05], HIN = [D6, [FL9.x + 0.75, dz6], [FL9.x + 2.3, dz6 + 0.12]], ZIN = [D4, [FL9.x + 0.7, dz], [FL9.x + 2.3, dz + 0.12]];
       const hi0 = T.zv55o9 + 1.1, zi0 = T.shut - 0.1;
       /* the first of the season's pictures (R72): the lens a hand's length off the wet asphalt; the pink taxi goes by close enough to touch; and it rises after it */
@@ -878,7 +893,7 @@
       /* (the train's picture stands on the kerb just short of a street lamp's post, the nearest to where the cab comes in it: b_world.js LAMPX) */
       const LX0 = (() => { const x = cabX(T.zv55o8 + 1.62) + 9.5; let b = 1e9; for (let i = 0; i < 16; i++) { const q = LAMPX(i) - 1.7; if (q >= x && q < b) b = q; } return b < x + 22 ? b : x + 4; })();
       const c1 = T.ch55o7 + 3.72, tr0 = T.zv55o8 + 1.62, tr1 = T.zv55o8 + 3.62, EXT = (t) => t < T_IN || (t >= tr0 && t < tr1);
-      const SH = shotF, xT = (d) => () => cabX(FT55) + d, dT = T.desk, o2 = T.ck55o1 + 3.28;
+      const SH = shotF, dT = T.desk;
       const keys = [].concat(
         SH(0, T_IN, 'crane', CRE, CRA0(1.6), [62, 46], CRE, CRA0(1.6), [60, 48], { atP: CRA0(3.2), focus: false, ease: null }),
         /* THE CAB. 1 · from the road beside her window, through the rain on it: her face lit by her phone, him a shape beyond her */
@@ -896,31 +911,36 @@
         /* and past her, dark against it: the lobby's lit glass drawing up at her window: "This is your hotel." */
         SH(T.dr55o1 - 0.2, T.zv55o10 - 0.12, 'arrive', CW([0.50, 1.27, 0.62]), CW([-1.2, 1.17, 0.86]), [50, 40], CW([0.46, 1.27, 0.64]), CW([-1.2, 1.17, 0.86]), [48, 38.5], { focus: false }),
         SH(T.zv55o10 - 0.12, T.out, 'thanks', CW([-0.20, 1.26, 0.20]), CW([0.44, 1.255, 0.78]), [41, 32], CW([-0.17, 1.26, 0.23]), CW([0.445, 1.257, 0.78]), [40, 31], { p: [null, CW([0.39, 1.256, 0.82])] }),
-        /* THE HOTEL: low on the wet road; the taxi pulls away and there they are, small before the lit doors; the lens climbs the tower over them */
-        [keyAt(T.out, 'hotel', [LOB.x + 7.6, GY_ROAD + 0.62, LOB.z + 17.4], [LOB.x + 0.1, 1.5, PO + 1], { cut: true, fp: 50, fd: 40, focus: false }),
-         keyAt(T.out + 2.5, 'hotel', [LOB.x + 7.3, GY_ROAD + 0.75, LOB.z + 17.6], [LOB.x - 0.1, 1.9, PO + 0.6], { fp: 52, fd: 42, focus: false }),
-         keyAt(T.in - 0.01, 'hotel', [LOB.x + 7.0, 1.0, LOB.z + 18.4], [LOB.x - 1.4, 18.0, PO - 0.5], { fp: 66, fd: 55, focus: false })],
+        /* THE HOTEL: low on the wet road, square before the doors, no column between the lens and anyone; the taxi pulls away and there they are, small before the lit doors, he ahead, she
+           some way after him with her case; the lens climbs the tower over them */
+        [keyAt(T.out, 'hotel', [LOB.x - 1.2, GY_ROAD + 0.62, LOB.z + 18.6], [LOB.x + 0.05, 1.42, PO + 1], { cut: true, fp: 50, fd: 40, focus: false }),
+         keyAt(T.out + 2.7, 'hotel', [LOB.x - 1.25, GY_ROAD + 0.72, LOB.z + 18.8], [LOB.x - 0.05, 1.65, PO + 0.6], { fp: 52, fd: 42, focus: false }),
+         keyAt(T.in - 0.01, 'hotel', [LOB.x - 1.45, 1.0, LOB.z + 19.6], [LOB.x - 1.6, 18.0, PO - 0.5], { fp: 66, fd: 55, focus: false })],
         /* INSIDE: the doors slide apart and they come in out of the night, toward the lens */
         SH(T.in, T.desk, 'in', [LOB.x + 1.0, 1.22, LOB.z - 3.7], [LOB.x + 0.02, 1.3, PO], [46, 36], [LOB.x + 0.85, 1.24, LOB.z - 3.8], [LOB.x - 1.0, 1.3, PO - 2.4], [48, 38], { focus: false }),
-        /* THE DESK. the whole lobby, empty but for the three of them, and the lens coming in */
-        SH(dT, T.zv55o12 + 2.18, 'lobby', [LOB.x + 2.4, 0.8, LOB.z - 9.1], [LOB.x - 3.6, 1.32, LOB.z - 2.7], [62, 46], [LOB.x + 1.9, 0.9, LOB.z - 8.5], [LOB.x - 3.7, 1.34, LOB.z - 2.8], [58, 43], { focus: false }),
-        /* over the clerk's shoulder at the two of them */
-        SH(T.zv55o12 + 2.18, T.ck55o1 - 0.12, 'atThem', [DESK.x0 - 0.62, 1.66, LOB.z - 4.42], [HER_DESK.x, 1.43, HER_DESK.z + 0.52], [44, 36], [DESK.x0 - 0.56, 1.66, LOB.z - 4.40], [HER_DESK.x, 1.44, HER_DESK.z + 0.53], [42, 34.5], { p: [null, headAt('zavier', -0.12)] }),
-        /* over theirs at him, until the numbers: the two key cards */
-        SH(T.ck55o1 - 0.12, T.ck55o1 + 1.52, 'atHim', [LOB.x - 2.95, 1.62, LOB.z - 4.78], [DESK.x0 - 0.34, 1.47, LOB.z - 3.42], [44, 34], [LOB.x - 3.0, 1.62, LOB.z - 4.74], [DESK.x0 - 0.34, 1.47, LOB.z - 3.42], [43, 33], {}),
-        SH(T.ck55o1 + 1.52, T.ch55o12 - 0.2, 'cards', [DESK.x1 + 0.27, DESK.top + 0.27, LOB.z - 3.62], [DESK.x1 - 0.045, DESK.top + 0.045, LOB.z - 3.67], [70, 33], [DESK.x1 + 0.24, DESK.top + 0.24, LOB.z - 3.79], [DESK.x1 - 0.045, DESK.top + 0.045, LOB.z - 3.755], [66, 31], { focus: false }),
-        /* her, and she turns to him on the last of it */
-        SH(T.ch55o12 - 0.2, T.ch55o11 - 0.15, 'her', [DESK.x0 - 0.18, 1.56, LOB.z - 4.30], headAt('cheryl', -0.05), [38, 30], [DESK.x0 - 0.08, 1.55, LOB.z - 4.27], headAt('cheryl', -0.05), [36, 28], {}),
-        SH(T.ch55o11 - 0.15, T.lift, 'atThem', [DESK.x0 - 0.62, 1.66, LOB.z - 4.42], [HER_DESK.x, 1.43, HER_DESK.z + 0.48], [44, 36], [DESK.x0 - 0.68, 1.66, LOB.z - 4.44], [HER_DESK.x, 1.42, HER_DESK.z + 0.44], [46, 37.5], { p: [null, headAt('cheryl', -0.08)] }),
+        /* THE DESK. the whole lobby, empty but for the three of them: he at the counter, she waiting behind with her case, and the lens coming in */
+        SH(dT, T.zv55o12 + 1.7, 'lobby', [LOB.x + 2.4, 0.8, LOB.z - 9.1], [LOB.x - 3.2, 1.28, LOB.z - 3.0], [62, 46], [LOB.x + 1.9, 0.9, LOB.z - 8.5], [LOB.x - 3.3, 1.3, LOB.z - 3.05], [58, 43], { focus: false }),
+        /* past the clerk at him, she small behind him in the lobby */
+        SH(T.zv55o12 + 1.7, T.ck55o1 - 0.12, 'atThem', [DESK.x0 - 0.52, 1.60, LOB.z - 4.22], [LOB.x - 3.05, 1.42, LOB.z - 3.10], [42, 35], [DESK.x0 - 0.44, 1.60, LOB.z - 4.18], [LOB.x - 3.05, 1.43, LOB.z - 3.08], [40, 33.5], { p: [null, headAt('zavier', -0.1)] }),
+        /* past his shoulder at the clerk; and his key card laid before him */
+        SH(T.ck55o1 - 0.12, T.ck55o1 + 1.45, 'atHim', [LOB.x - 3.32, 1.62, LOB.z - 1.62], [DESK.x0 - 0.34, 1.47, LOB.z - 3.42], [42, 33], [LOB.x - 3.36, 1.62, LOB.z - 1.66], [DESK.x0 - 0.34, 1.47, LOB.z - 3.42], [41, 32], {}),
+        SH(T.ck55o1 + 1.45, T.ch55o14 - 0.15, 'cards', [DESK.x1 + 0.27, DESK.top + 0.27, LOB.z - 3.02], [DESK.x1 - 0.045, DESK.top + 0.045, LOB.z - 3.10], [70, 33], [DESK.x1 + 0.24, DESK.top + 0.24, LOB.z - 3.04], [DESK.x1 - 0.045, DESK.top + 0.045, LOB.z - 3.10], [66, 31], { focus: false }),
+        /* she, who has stepped up to the counter for her own; the clerk over her shoulder; and she again */
+        SH(T.ch55o14 - 0.15, T.ck55o3 - 0.1, 'her', [DESK.x0 - 0.02, 1.56, LOB.z - 3.60], headAt('cheryl', -0.05), [39, 31], [DESK.x0 + 0.04, 1.56, LOB.z - 3.63], headAt('cheryl', -0.05), [38, 30], {}),
+        SH(T.ck55o3 - 0.1, T.ch55o12 - 0.15, 'atHim2', [LOB.x - 3.22, 1.60, LOB.z - 5.32], [DESK.x0 - 0.34, 1.47, LOB.z - 3.42], [42, 33], [LOB.x - 3.26, 1.60, LOB.z - 5.28], [DESK.x0 - 0.34, 1.47, LOB.z - 3.42], [41, 32], {}),
+        SH(T.ch55o12 - 0.15, T.ck55o2 - 0.12, 'her', [DESK.x0 + 0.04, 1.56, LOB.z - 3.63], headAt('cheryl', -0.05), [37, 29], [DESK.x0 + 0.11, 1.55, LOB.z - 3.67], headAt('cheryl', -0.05), [35.5, 28], {}),
+        SH(T.ck55o2 - 0.12, T.ch55o11 - 0.15, 'atHim2', [LOB.x - 3.26, 1.60, LOB.z - 5.28], [DESK.x0 - 0.34, 1.47, LOB.z - 3.42], [41, 32], [LOB.x - 3.32, 1.60, LOB.z - 5.22], [DESK.x0 - 0.34, 1.47, LOB.z - 3.42], [40, 31], {}),
+        /* the two of them along the counter, a good way apart, past the clerk */
+        SH(T.ch55o11 - 0.15, T.lift, 'atBoth', [DESK.x0 - 0.62, 1.64, LOB.z - 1.86], [HER_DESK.x + 0.10, 1.40, LOB.z - 3.34], [44, 37], [DESK.x0 - 0.66, 1.64, LOB.z - 1.82], [HER_DESK.x + 0.10, 1.39, LOB.z - 3.32], [45, 38], { p: [null, headAt('cheryl', -0.08)] }),
         /* across the lobby after them to the brass doors */
-        SH(T.lift, T.ride, 'liftL', [LOB.x + 2.7, 1.05, LOB.z + 1.6], [LOB.x - 1.7, 1.25, PL.LB.z0 + 1], [50, 40], [LOB.x + 2.3, 1.1, LOB.z + 0.6], [LOB.x - 0.1, 1.25, PL.LB.z0], [46, 37], { focus: false }),
+        SH(T.lift, T.ride, 'liftL', [LOB.x + 2.7, 1.05, LOB.z + 1.6], [LOB.x - 1.5, 1.2, PL.LB.z0 + 1.6], [50, 40], [LOB.x + 2.3, 1.1, LOB.z + 0.6], [LOB.x - 0.4, 1.22, PL.LB.z0 + 0.6], [47, 38], { focus: false }),
         /* THE LIFT, from its top corner, nobody speaking */
         SH(T.ride, T.hall - 0.35, 'car', [FL9.x + 0.68, 2.22, FL9.z + 3.46], [FL9.x - 0.1, 1.12, FL9.z + 4.42], [78, 64], [FL9.x + 0.66, 2.16, FL9.z + 3.48], [FL9.x - 0.1, 1.16, FL9.z + 4.42], [76, 62], { focus: false }),
         /* past their two backs, the doors opening on the length of the corridor */
-        SH(T.hall - 0.35, T.hall + 1.7, 'out9', [FL9.x + 0.02, 1.36, FL9.z + 4.84], [FL9.x, 1.28, FL9.z - 6], [72, 60], [FL9.x + 0.02, 1.34, FL9.z + 4.70], [FL9.x, 1.26, FL9.z - 6], [70, 58], { focus: false }),
+        SH(T.hall - 0.35, T.hall + 1.9, 'out9', [FL9.x - 0.10, 1.38, FL9.z + 4.86], [FL9.x - 0.02, 1.28, FL9.z - 6], [72, 60], [FL9.x - 0.08, 1.36, FL9.z + 4.74], [FL9.x - 0.02, 1.26, FL9.z - 6], [70, 58], { focus: false }),
         /* the whole of it from the far end, the two of them tiny in it */
-        SH(T.hall + 1.7, tk0, 'far', [FL9.x, 0.95, FL9.z - 32.4], [FL9.x, 1.12, FL9.z + 3.2], [20, 17], [FL9.x, 0.97, FL9.z - 32.0], [FL9.x, 1.12, FL9.z + 3.2], [19, 16], { focus: false }),
-        SH(tk0, T.doors, 'before', () => [FL9.x - 0.10, 1.36, trackZ() - 2.35], () => [FL9.x + 0.02, 1.38, trackZ()], [46, 38], () => [FL9.x - 0.10, 1.37, trackZ() - 2.05], () => [FL9.x + 0.02, 1.39, trackZ()], [45, 36.5], {}),
+        SH(T.hall + 1.9, tk0, 'far', [FL9.x, 0.95, FL9.z - 32.4], [FL9.x, 1.12, FL9.z + 3.2], [20, 17], [FL9.x, 0.97, FL9.z - 32.0], [FL9.x, 1.12, FL9.z + 3.2], [19, 16], { focus: false }),
+        SH(tk0, T.doors, 'before', () => [FL9.x + 0.02, 1.36, trackZ() - 2.65], () => [FL9.x - 0.12, 1.38, trackZ()], [48, 38], () => [FL9.x + 0.02, 1.37, trackZ() - 2.40], () => [FL9.x - 0.12, 1.39, trackZ()], [47, 37], { focus: false }),
         /* AT THEIR DOORS, seven metres apart: over his shoulder at her; over hers at him; her; him, and the corridor he looks down */
         SH(T.doors, T.zv55o4 - 0.18, 'toHer', [FL9.x - 0.56, 1.52, dz + 1.75], [FL9.x + 0.10, 1.40, dz6], [38, 30], [FL9.x - 0.56, 1.52, dz + 1.60], [FL9.x + 0.10, 1.41, dz6], [37, 29], { focus: false, p: [null, [FL9.x + 0.2, 1.40, dz6]] }),
         SH(T.zv55o4 - 0.18, T.ch55o10 - 0.18, 'toHim', [FL9.x - 0.56, 1.50, dz6 - 1.35], [FL9.x + 0.14, 1.42, dz], [38, 30], [FL9.x - 0.56, 1.50, dz6 - 1.22], [FL9.x + 0.14, 1.43, dz], [37, 29], { focus: false, p: [null, [FL9.x + 0.12, 1.45, dz]] }),
@@ -932,15 +952,15 @@
          keyAt(T.end, 'wall', [FL9.x - 0.62, 1.42, dz - 1.0], [FL9.x + COR.x1, 1.30, FL9.z + ZSHARE0], { fp: 52, fd: 40, focus: false })]
       );
       /* WHOM EACH LOOKS AT once they are on their feet */
-      const PT = { ck: headAt('clerk'), ch: headAt('cheryl'), zv: headAt('zavier'), cards: P3(() => [DESK.x1 - 0.1, DESK.top, LOB.z - 3.5]), doorsIn: () => [LOB.x, 1.5, PO], tower: () => [LOB.x - 0.5, 9, PO], room: () => [LOB.x + 2.5, 1.6, LOB.z - 6], lift: () => [LOB.x, 1.5, PL.LB.z0],
+      const PT = { ck: headAt('clerk'), ch: headAt('cheryl'), zv: headAt('zavier'), cardZ: P3(() => [DESK.x1 - 0.1, DESK.top, LOB.z - 3.10]), cardH: P3(() => [DESK.x1 - 0.1, DESK.top, LOB.z - 4.02]), side: () => [LOB.x + 3, 1.5, LOB.z - 1.5], doorsIn: () => [LOB.x, 1.5, PO], tower: () => [LOB.x - 0.5, 9, PO], room: () => [LOB.x + 2.5, 1.6, LOB.z - 6], lift: () => [LOB.x, 1.5, PL.LB.z0],
         num: () => [FL9.x, 2.2, FL9.z + COR.zl], floor: () => [FL9.x + 0.1, 0.2, FL9.z + 2.4], ahead: () => [FL9.x, 1.45, FL9.z + COR.ze], aheadL: () => [FL9.x - 0.5, 1.45, trackZ() - 7], floorA: () => [FL9.x + 0.3, 0.35, trackZ() - 4], doorsL: () => [FL9.x + 1.0, 1.5, trackZ() - 3.4], handle6: () => [FL9.x + 1.0, 1.05, dz6 + 0.3], handle4: () => [FL9.x + 1.0, 1.05, dz + 0.3], end: () => [FL9.x + 0.1, 1.5, FL9.z + COR.ze + 1] };
-      const LKH = [[-9, 'doorsIn'], [T.in + 1.2, 'room'], [T.desk - 0.4, 'ck'], [T.zv55o12 + 0.6, 'zv'], [T.ck55o1 - 0.1, 'ck'], [T.ck55o1 + 3.3, 'cards'], [T.ch55o12 - 0.25, 'ck'], [T.ch55o11 + 2.55, 'lift'], [T.ride, 'num'], [T.hall + 0.2, 'ahead'],
-        [T.zv55o11 + 1.0, 'floorA'], [T.zv55o11 + 3.1, 'aheadL'], [T.doors, 'zv'], [T.ch55o10 + 3.0, 'handle6'], [T.ch55o10 + 3.7, 'zv']];
-      const LKZ = [[-9, 'doorsIn'], [T.in + 2.0, 'ck'], [T.ck55o1 + 1.5, 'cards'], [T.ck55o1 + 3.5, 'ck'], [T.ch55o12 + 0.3, 'ch'], [T.ck55o2, 'ck'], [T.ch55o11 + 2.8, 'lift'], [T.ride, 'num'], [T.hall + 0.2, 'ahead'], [T.zv55o11 + 0.3, 'doorsL'], [T.zv55o11 + 2.6, 'ahead'], [T.ch55o13 + 0.8, 'ch'], [T.ch55o13 + 2.2, 'ahead'], [T.doors, 'ch'], [T.zv55o9 + 2.55, 'end'], [T.shut - 0.35, 'handle4']];
+      const LKH = [[-9, 'doorsIn'], [T.in + 1.6, 'room'], [T.desk - 0.4, 'side'], [T.ck55o1 + 0.4, 'ck'], [T.ck55o3 + 0.8, 'cardH'], [T.ch55o12 - 0.25, 'ck'], [T.ch55o11 + 2.55, 'lift'], [T.ride, 'num'], [T.hall + 0.2, 'ahead'],
+        [T.hall + 4.9, 'floorA'], [T.hall + 6.4, 'aheadL'], [T.doors, 'zv'], [T.ch55o10 + 3.0, 'handle6'], [T.ch55o10 + 3.7, 'zv']];
+      const LKZ = [[-9, 'doorsIn'], [T.in + 1.4, 'ck'], [T.ck55o1 + 1.5, 'cardZ'], [T.ck55o1 + 3.1, 'side'], [T.ck55o2, 'ck'], [T.ch55o11 + 2.2, 'lift'], [T.ride, 'num'], [T.hall + 0.2, 'ahead'], [T.hall + 4.6, 'doorsL'], [T.hall + 6.2, 'ahead'], [T.doors, 'ch'], [T.zv55o9 + 1.9, 'end'], [T.shut - 0.35, 'handle4']];
       const LKC = [[-9, 'doorsIn'], [T.desk, 'zv'], [T.ck55o1 + 3.0, 'ch'], [T.ch55o11 + 2.9, 'zv']];
       /* (their faces full where the lens is near enough to see them: the full body asked for by the shot, never by the lens's distance alone: a long lens is near) */
-      const NEARF = new Set(['atThem', 'her', 'him', 'car', 'before', 'toHer', 'toHim']);
-      const DOORK = (t) => smo(c01((t - (T.out + 2.3)) / 0.9)) * (1 - smo(c01((t - (T.in + 2.6)) / 1.0)));
+      const NEARF = new Set(['atThem', 'atBoth', 'her', 'him', 'car', 'before', 'toHer', 'toHim']);
+      const DOORK = (t) => smo(c01((t - (T.out + 1.9)) / 0.9)) * (1 - smo(c01((t - (T.in + 3.6)) / 1.0)));
       return stubFilm('open', keys, [[0, 'TAXI'], [T.out, 'STREET'], [T.in, 'LOBBY'], [T.ride, 'HALL']], (t) => {
         F1.t = t; FT55 = t; const C = cast.cheryl, Z = cast.zavier; if (!PULL.Q && C && C.ready) pullRead(C);
         /* (M8) the places' own sound under the arrival's music (its cue: z_tail.js), each eased in and out as its place comes and goes, a function of the film's clock */
@@ -958,7 +978,7 @@
           WORLD.roadMirror(false);
           CAB.lampK = 1 - 0.72 * jamK(t);                                                    // (crawling under them, a lamp's patch stands on a face for seconds: a quarter of its light)
           if (t < T.porch) WORLD.cabAt(cabX(t), 0, t);
-          else { const q = taxiPos(t); WORLD.cabAt(q.x, q.th, t, q.z, q.y, smo(c01((t - T.porch - 2.2) / 1.6))); }
+          else { const q = taxiPos(t); WORLD.cabAt(q.x, q.th, t, q.z, q.y, smo(c01((t - T.porch - 3.1) / 1.5))); }
           WORLD.taxiAt(null); WORLD.skyTrain(t < T.zv55o8 ? -400 : t < T.porch ? cabX(t) + 96 - 34 * (t - T.zv55o8) : LOB.x - 40 + 16 * (t - T.porch));     // (R69: a train over the road the other way, as he says it)
           CAB.brake = 0; CAB.phone = smo(c01((t - T_IN + 1.0) / 0.4)) * (1 - smo(c01((t - T.ch55o7 - 0.2) / 0.7)));
           CAB.train = smo(c01((t - T.zv55o8 - 0.35) / 0.5)) * (1 - smo(c01((t - T.zv55o8 - 2.9) / 0.8)));
@@ -975,13 +995,15 @@
           if (t < T.ride) { const q = taxiOff(t); if (q) WORLD.taxiAt(q.x, q.z, q.th, q.y, t < tl0 ? 1 : 0); else WORLD.taxiAt(null); WORLD.skyTrain(LOB.x - 40 + 16 * (t - T.porch)); }
           else { WORLD.taxiAt(null); WORLD.skyTrain(null); }
           /* THE TWO OF THEM */
-          if (t < T.in) walk2(HO, ZO, T.out + 1.5, 1.12, t, Math.PI, null);
-          else if (t < T.desk) walk2(HI, ZI, T.in - 0.6, 1.16, t, Math.PI, -Math.PI / 2);
-          else if (t < T.lift) { standF(C, DSK.h[0], DSK.h[1], -Math.PI / 2 + 0.16 + 0.5 * smo(c01((t - T.ch55o11 - 2.5) / 0.9)) * 0, t, t >= T.ch55o12 - 0.3 && t < T.ch55o11 + 3.0 ? HER : null); standF(Z, DSK.z[0], DSK.z[1], -Math.PI / 2 - 0.12, t, t >= T.zv55o12 - 0.3 && t < T.zv55o12 + 4.2 ? HER : null); }
-          else if (t < T.ride) walk2(HL, ZL, T.lift - 0.25, 1.15, t, -Math.PI / 2, Math.PI);
-          else if (t < T.hall + 0.3) { standF(C, CARH[0], CARH[1], Math.PI, t); standF(Z, CARZ[0], CARZ[1], Math.PI, t + 2.4); }
-          else if (t < tk0) walk2(H9, Z9, hw0, VW, t, Math.PI, null);
-          else if (t < T.doors) walk2(HTK, ZTK, tk0 - 1.5, VW, t, Math.PI, null);
+          if (t < T.in) { walkA(Z, ZO, zo0, 1.12, t, Math.PI, null); walkA(C, HO, ho0, 1.12, t, Math.PI + 0.35, null); }
+          else if (t < T.desk) { walkA(Z, ZI, zi0a, 1.16, t, Math.PI, -Math.PI / 2); walkA(C, HI, hi0a, 1.16, t, Math.PI, -Math.PI / 2); }
+          else if (t < T.lift) {
+            standF(Z, DSK.z[0], DSK.z[1], -Math.PI / 2 - 0.16, t, t >= T.zv55o12 - 0.3 && t < T.zv55o12 + 3.2 ? HER : null);
+            if (t < hs0) standF(C, DSK.w[0], DSK.w[1], -Math.PI / 2 + 0.05, t); else if (t < T.ch55o14 - 0.05) walkA(C, HSTEP, hs0, 1.0, t, -Math.PI / 2 + 0.05, -Math.PI / 2 + 0.2);
+            else standF(C, DSK.h[0], DSK.h[1], -Math.PI / 2 + 0.2, t, t < T.ch55o11 + 3.0 ? HER : null); }
+          else if (t < T.ride) { walkA(Z, ZL, zl0a, 1.15, t, null, Math.PI); walkA(C, HL, hl0a, 1.15, t, null, Math.PI); }
+          else if (t < tk0) { if (t < zw0) standF(Z, CARZ[0], CARZ[1], Math.PI, t + 2.4); else walkA(Z, Z9, zw0, VW, t, Math.PI, null); if (t < hw0) standF(C, CARH[0], CARH[1], Math.PI, t); else walkA(C, H9, hw0, VW, t, Math.PI, null); }
+          else if (t < T.doors) { walkA(Z, ZTK, tk0 - 1.5, VW, t, Math.PI, null); walkA(C, HTK, tk0 - 1.5, VW, t, Math.PI, null); }
           else {
             const hw1 = hi0 + walkSecs(HIN, 0.95), zw1 = zi0 + walkSecs(ZIN, 0.95);
             if (t < hi0) standF(C, D6[0], D6[1], 0.30, t, (t >= T.ch55o6 - 0.2 && t < T.ch55o6 + 4.6) || (t >= T.ch55o10 - 0.2 && t < T.ch55o10 + 3.4) ? HER : null); else if (t < hw1 + 0.1) walkP(C, HIN, hi0, hw1, t, null, 0.30); else hideF(C);
@@ -991,9 +1013,9 @@
           /* (the drive lies 15 cm under the lobby's floor) */
           for (const P of [C, Z]) if (P && P.group.visible && t < T.desk) P.group.position.y = GY_DRIVE * smo(c01((P.group.position.z - PO - 0.05) / 0.5));
           /* HER CASE AND HIS BAG: pulled as she walks, stood by her where she stands; his bag on his back until his door has shut on him */
-          const wk = t < T.in ? smo(c01((t - T.out - 1.3) / 0.5)) : t < T.desk ? 1 : t < T.lift ? 0 : t < T.ride ? smo(c01((t - T.lift + 0.1) / 0.5)) : t < hw0 ? 0 : t < T.doors ? smo(c01((t - hw0) / 0.5)) : t < hi0 ? 0 : 1;
+          const wk = t < T.in ? smo(c01((t - ho0) / 0.6)) : t < T.desk ? 1 : t < T.lift ? 0 : t < T.ride ? 1 : t < hw0 ? 0 : t < T.doors ? smo(c01((t - hw0) / 0.6)) : t < hi0 ? 0 : 1;
           if (C && C.group.visible && wk > 0.02) pullCase(C, wk, C.group.position.y);
-          else if (C && C.group.visible) { const q = t < T.in ? [LOB.x - 1.05, TR.z - 1.95, Math.PI, GY_DRIVE] : t < T.lift ? [HER_DESK.x + 0.12, HER_DESK.z - 0.66, -Math.PI / 2, 0] : t < T.doors ? [CARH[0] + 0.02, CARH[1] + 0.42, Math.PI, 0] : [D6[0] - 0.42, D6[1] + 0.02, 0.1, 0]; WORLD.caseStand(q[0], q[1], q[2], q[3]); }
+          else if (C && C.group.visible) { const q = t < T.in ? [HO[0][0] - 0.22, HO[0][1] + 0.44, Math.PI + 0.35, GY_DRIVE] : t < T.lift ? [CASEW[0], CASEW[1], -Math.PI / 2, 0] : t < T.doors ? [CASEC[0], CASEC[1], Math.PI, 0] : [D6[0] - 0.42, D6[1] + 0.02, 0.1, 0]; WORLD.caseStand(q[0], q[1], q[2], q[3]); }
           else WORLD.caseRoll(null);
           packOn(Z, Z && Z.group.visible);
         }
@@ -1001,7 +1023,7 @@
         /* (R33, the AAA pass's A4) the street's traffic, both ways, while the street is in sight; (R65) and its people near midnight */
         if (WORLD.streetTraffic) WORLD.streetTraffic(t < T.ride ? t : null, JAM(t));
         if (WORLD.streetPeople) WORLD.streetPeople(t < T.ride ? t : null);
-        if (WORLD.keyCardsOn) WORLD.keyCardsOn(t >= T.ck55o1 + 0.9 && t < T.ch55o11 + 1.2);
+        if (WORLD.keyCardsOn) WORLD.keyCardsOn(t >= T.ck55o1 + 0.9 && t < T.ck55o3 + 1.6, t >= T.ck55o3 + 0.5 && t < T.ch55o11 + 1.2);
         /* the glass doors for the two of them, the lift's in the lobby at its bell, the car's shut as it goes up and opening on the corridor; its number climbing */
         if (WORLD.lobbyDoors) WORLD.lobbyDoors(t < T.ride ? DOORK(t) : 0);
         WORLD.liftDoors('L', t < T.ride ? smo(c01((t - T.lift - 0.7) / 1.0)) : 0);

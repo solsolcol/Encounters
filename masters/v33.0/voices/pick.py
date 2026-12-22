@@ -112,6 +112,9 @@ REFUSED = {   # (v33.0: takes refused by their words, each with what was heard, 
 
 CHOSEN = {    # (v33.0: picks made by the voice or the words where the measures alone would pick otherwise, each with why)
     'ch55m8': ('a', 'one shriek (b is two)'),
+    # (R108 and R110, 22 Dec 2026) his words at the door, the read that lets its last word go; the desk's two bookings, the clerk's one take cut in its own
+    # silence between "sir." and "And" (ck55o1 f, ck55o3 a), her question in the taxi without the bed before it (ch55o8 f, cut in the breath)
+    'zv55o9': ('i', 'the easier pace, its end let go into silence'), 'zv55o12': ('d', 'the easier pace'), 'ck55o1': ('f', "take d's first half, cut in its own silence"), 'ch55o8': ('f', "take d's question, cut in the breath before it"),
     # (R95 to R98, 22 Dec 2026: the new script) the two readings that stopped inside their last vowel, the vowel let go (tail.py)
     'zv55c2': ('e', 'c, its last word let go'), 'zv55h3': ('c', 'b, its last word let go'),
     # (R79 and R80, 22 Dec 2026) the breakfast line said tired, not cheerful: d the flattest of the three new reads (its pitch 190 to 286 Hz,

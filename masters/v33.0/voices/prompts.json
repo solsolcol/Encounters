@@ -28,7 +28,7 @@
   "who": "ch",
   "voice": "2OnsxUxIkaYycmpSRm1E",
   "model": "eleven_v4",
-  "prompt": "[tired] I just want to lie down. How much further is the hotel?",
+  "prompt": "[tired] How much further is the hotel?",
   "say": "I just want to lie down. How much further is the hotel?",
   "settings": {
    "stability": 0.8,
@@ -57,7 +57,7 @@
   "who": "ck",
   "voice": "6x3qYeG3xkaxgXoc66dE",
   "model": "eleven_v4",
-  "prompt": "[welcoming] Yes, khrap. Welcome. Nine-one-four for you, sir. And nine-one-six for you, miss.",
+  "prompt": "[welcoming] Yes, khrap. Welcome. Nine-one-four for you, sir.",
   "say": "Yes, khrap. Welcome. Nine-one-four for you, sir. And nine-one-six for you, miss.",
   "settings": {
    "stability": 0.8,
@@ -81,17 +81,6 @@
   "model": "eleven_v4",
   "prompt": "[grateful] Okay. Thank you so much. Good night.",
   "say": "Okay. Thank you so much. Good night.",
-  "settings": {
-   "stability": 0.8,
-   "similarity": 0.9
-  }
- },
- "ch55o9": {
-  "who": "ch",
-  "voice": "2OnsxUxIkaYycmpSRm1E",
-  "model": "eleven_v4",
-  "prompt": "[surprised] Wow, it's so quiet up here. Are we the only ones on this floor?",
-  "say": "Wow, it's so quiet up here. Are we the only ones on this floor?",
   "settings": {
    "stability": 0.8,
    "similarity": 0.9
@@ -130,7 +119,7 @@
   "who": "zv",
   "voice": "bP8FJDHmWVEgXJDitdQd",
   "model": "eleven_v3",
-  "prompt": "[warm] Good night. See you tomorrow.",
+  "prompt": "[calm] Sure, see you tomorrow.",
   "say": "Good night. See you tomorrow."
  },
  "zv55o5": {
@@ -1162,7 +1151,7 @@
   "who": "zv",
   "voice": "bP8FJDHmWVEgXJDitdQd",
   "model": "eleven_v3",
-  "prompt": "[polite] Good evening. We have a booking for two rooms, under Zavier.",
+  "prompt": "[polite] Good evening. I have a booking, under Zavier.",
   "say": "Good evening. We have a booking for two rooms, under Zavier."
  },
  "ch55o12": {
@@ -1171,24 +1160,6 @@
   "model": "eleven_v4",
   "prompt": "[tired] Thank you. And what time is breakfast?",
   "say": "Thank you. And what time is breakfast?",
-  "settings": {
-   "stability": 0.8,
-   "similarity": 0.9
-  }
- },
- "zv55o11": {
-  "who": "zv",
-  "voice": "bP8FJDHmWVEgXJDitdQd",
-  "model": "eleven_v3",
-  "prompt": "[amused] Everybody else is probably asleep by now. We should be too.",
-  "say": "Everybody else is probably asleep by now. We should be too."
- },
- "ch55o13": {
-  "who": "ch",
-  "voice": "2OnsxUxIkaYycmpSRm1E",
-  "model": "eleven_v4",
-  "prompt": "[tired] Give me five minutes and I will be.",
-  "say": "Give me five minutes and I will be.",
   "settings": {
    "stability": 0.8,
    "similarity": 0.9
@@ -1266,7 +1237,7 @@
   "who": "zv",
   "voice": "bP8FJDHmWVEgXJDitdQd",
   "model": "eleven_v3",
-  "prompt": "[serious] Stay next to me. If I start talking and something goes wrong, shake me.",
+  "prompt": "[calm] Stay where you are. If I start talking and something goes wrong, shake me.",
   "say": "Stay next to me. If I start talking and something goes wrong, shake me."
  },
  "zv55c5": {
@@ -1282,5 +1253,27 @@
   "model": "eleven_v3",
   "prompt": "[reassuring] Listen, it's just the pipes. Why don't we swap rooms? You take mine, and go to sleep.",
   "say": "Listen, it's just the pipes. Why don't we swap rooms? You take mine, and go to sleep."
+ },
+ "ck55o3": {
+  "who": "ck",
+  "voice": "6x3qYeG3xkaxgXoc66dE",
+  "model": "eleven_v4",
+  "prompt": "[welcoming] And nine-one-six for you, miss.",
+  "say": "Yes, khrap. Welcome. Nine-one-four for you, sir. And nine-one-six for you, miss.",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
+ },
+ "ch55o14": {
+  "who": "ch",
+  "voice": "2OnsxUxIkaYycmpSRm1E",
+  "model": "eleven_v4",
+  "prompt": "[polite] And I have a separate booking, under Cheryl.",
+  "say": "Thank you. And what time is breakfast?",
+  "settings": {
+   "stability": 0.8,
+   "similarity": 0.9
+  }
  }
 }

@@ -1245,10 +1245,10 @@
  },
  "ch55o8": {
   "who": "ch",
-  "text": "[tired] I just want to lie down. How much further is the hotel?",
-  "pick": "d",
-  "why": "the tighter read",
-  "med": 4.21,
+  "text": "[tired] How much further is the hotel?",
+  "pick": "f",
+  "why": "take d's question, cut in the breath before it",
+  "med": 4.2,
   "takes": {
    "d": {
     "len": 4.4,
@@ -1262,7 +1262,7 @@
     "sim": 1.0,
     "tag_said": false,
     "clean_end": true,
-    "wps": 2.86,
+    "wps": 1.43,
     "heard": "I just want to lie down. How much further is the hotel?"
    },
    "e": {
@@ -1277,8 +1277,23 @@
     "sim": 1.0,
     "tag_said": false,
     "clean_end": true,
-    "wps": 2.84,
+    "wps": 1.42,
     "heard": "I just want to lie down. How much further is the hotel?"
+   },
+   "f": {
+    "len": 2.16,
+    "first": 0.0,
+    "last": 1.76,
+    "e_first": 0.08,
+    "e_last": 2.04,
+    "tail_db": -69.3,
+    "tail_rel": -47.2,
+    "hole": 0.0,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.06,
+    "heard": "How much further is the hotel?"
    }
   },
   "pali": false
@@ -1365,10 +1380,10 @@
  },
  "ck55o1": {
   "who": "ck",
-  "text": "[welcoming] Yes, khrap. Welcome. Nine-one-four for you, sir. And nine-one-six for you, miss.",
-  "pick": "d",
-  "why": "the tighter read",
-  "med": 5.12,
+  "text": "[welcoming] Yes, khrap. Welcome. Nine-one-four for you, sir.",
+  "pick": "f",
+  "why": "take d's first half, cut in its own silence",
+  "med": 5.08,
   "takes": {
    "d": {
     "len": 5.28,
@@ -1382,7 +1397,7 @@
     "sim": 1.0,
     "tag_said": false,
     "clean_end": true,
-    "wps": 3.15,
+    "wps": 1.77,
     "heard": "Yes, khrap. Welcome. Nine -one -four for you, sir. And nine -one -six for you, miss."
    },
    "e": {
@@ -1397,8 +1412,23 @@
     "sim": 1.0,
     "tag_said": false,
     "clean_end": true,
-    "wps": 3.1,
+    "wps": 1.74,
     "heard": "Yes, Khrap. Welcome. Nine -one -four for you, sir. And nine -one -six for you, miss."
+   },
+   "f": {
+    "len": 3.2,
+    "first": 0.0,
+    "last": 2.92,
+    "e_first": 0.06,
+    "e_last": 3.0,
+    "tail_db": -65.2,
+    "tail_rel": -49.2,
+    "hole": 0.64,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.06,
+    "heard": "Yes, Khrap. Welcome. Nine -one -four for you, sir."
    }
   },
   "pali": false
@@ -1645,10 +1675,10 @@
  },
  "zv55o9": {
   "who": "zv",
-  "text": "[warm] Good night. See you tomorrow.",
-  "pick": "h",
-  "why": "the tighter read",
-  "med": 2.3899999999999997,
+  "text": "[calm] Sure, see you tomorrow.",
+  "pick": "i",
+  "why": "the easier pace, its end let go into silence",
+  "med": 2.0,
   "takes": {
    "g": {
     "len": 2.48,
@@ -1659,10 +1689,10 @@
     "tail_db": -43.6,
     "tail_rel": -28.5,
     "hole": 1.06,
-    "sim": 1.0,
+    "sim": 0.75,
     "tag_said": false,
     "clean_end": true,
-    "wps": 2.08,
+    "wps": 1.67,
     "heard": "Good night. See you tomorrow."
    },
    "h": {
@@ -1674,11 +1704,41 @@
     "tail_db": -21.1,
     "tail_rel": -5.6,
     "hole": 0.94,
+    "sim": 0.75,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 1.68,
+    "heard": "Good night. See you tomorrow."
+   },
+   "i": {
+    "len": 1.76,
+    "first": 0.0,
+    "last": 1.44,
+    "e_first": 0.02,
+    "e_last": 1.64,
+    "tail_db": -74.4,
+    "tail_rel": -59.8,
+    "hole": 0.78,
     "sim": 1.0,
     "tag_said": false,
     "clean_end": true,
-    "wps": 2.1,
-    "heard": "Good night. See you tomorrow."
+    "wps": 2.47,
+    "heard": "Sure, see you tomorrow."
+   },
+   "j": {
+    "len": 1.52,
+    "first": 0.0,
+    "last": 1.26,
+    "e_first": 0.04,
+    "e_last": 1.46,
+    "tail_db": -49.8,
+    "tail_rel": -37.4,
+    "hole": 0.64,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.82,
+    "heard": "Sure, see you tomorrow."
    }
   },
   "pali": false
@@ -5340,10 +5400,10 @@
  },
  "zv55o12": {
   "who": "zv",
-  "text": "[polite] Good evening. We have a booking for two rooms, under Zavier.",
-  "pick": "b",
+  "text": "[polite] Good evening. I have a booking, under Zavier.",
+  "pick": "d",
   "why": "the easier pace",
-  "med": 3.66,
+  "med": 3.15,
   "takes": {
    "a": {
     "len": 3.44,
@@ -5354,10 +5414,10 @@
     "tail_db": -16.4,
     "tail_rel": -4.1,
     "hole": 0.58,
-    "sim": 1.0,
+    "sim": 0.875,
     "tag_said": false,
     "clean_end": true,
-    "wps": 3.29,
+    "wps": 2.4,
     "heard": "Good evening. We have a booking for two rooms, under Zavier."
    },
    "b": {
@@ -5369,11 +5429,41 @@
     "tail_db": -68.3,
     "tail_rel": -56.7,
     "hole": 0.54,
+    "sim": 0.875,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.01,
+    "heard": "Good evening. We have a booking for two rooms, under Zavier."
+   },
+   "c": {
+    "len": 2.8,
+    "first": 0.0,
+    "last": 2.64,
+    "e_first": 0.06,
+    "e_last": 2.78,
+    "tail_db": -19.3,
+    "tail_rel": -5.3,
+    "hole": 0.46,
     "sim": 1.0,
     "tag_said": false,
     "clean_end": true,
-    "wps": 2.76,
-    "heard": "Good evening. We have a booking for two rooms, under Zavier."
+    "wps": 2.94,
+    "heard": "Good evening. I have a booking, under Zavier."
+   },
+   "d": {
+    "len": 3.04,
+    "first": 0.0,
+    "last": 2.9,
+    "e_first": 0.06,
+    "e_last": 3.02,
+    "tail_db": -22.1,
+    "tail_rel": -8.7,
+    "hole": 0.7,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.7,
+    "heard": "Good evening. I have a booking, under Zavier."
    }
   },
   "pali": false
@@ -5835,10 +5925,10 @@
  },
  "zv55c0": {
   "who": "zv",
-  "text": "[serious] Stay next to me. If I start talking and something goes wrong, shake me.",
-  "pick": "a",
-  "why": "the only clean and whole take",
-  "med": 5.1,
+  "text": "[calm] Stay where you are. If I start talking and something goes wrong, shake me.",
+  "pick": "f",
+  "why": "the tighter read",
+  "med": 5.22,
   "takes": {
    "a": {
     "len": 5.52,
@@ -5849,7 +5939,7 @@
     "tail_db": -61.4,
     "tail_rel": -46.0,
     "hole": 0.76,
-    "sim": 1.0,
+    "sim": 0.786,
     "tag_said": false,
     "clean_end": true,
     "wps": 2.81,
@@ -5864,11 +5954,86 @@
     "tail_db": -21.1,
     "tail_rel": -7.3,
     "hole": 0.98,
-    "sim": 1.0,
+    "sim": 0.786,
     "tag_said": false,
     "clean_end": false,
     "wps": 2.68,
     "heard": "Stay next to me. If I start talking and something goes wrong, shake me."
+   },
+   "c": {
+    "len": 5.44,
+    "first": 0.0,
+    "last": 5.42,
+    "e_first": 0.06,
+    "e_last": 5.42,
+    "tail_db": -23.6,
+    "tail_rel": -10.2,
+    "hole": 0.94,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": false,
+    "wps": 2.61,
+    "heard": "Stay where you are. If I start talking and something goes wrong, shake me."
+   },
+   "d": {
+    "len": 5.04,
+    "first": 0.0,
+    "last": 5.02,
+    "e_first": 0.06,
+    "e_last": 5.02,
+    "tail_db": -21.4,
+    "tail_rel": -7.1,
+    "hole": 0.74,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": false,
+    "wps": 2.82,
+    "heard": "Stay where you are. If I start talking and something goes wrong, shake me."
+   },
+   "e": {
+    "len": 5.28,
+    "first": 0.0,
+    "last": 5.26,
+    "e_first": 0.04,
+    "e_last": 5.26,
+    "tail_db": -28.8,
+    "tail_rel": -13.9,
+    "hole": 0.88,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": false,
+    "wps": 2.68,
+    "heard": "Stay where you are. If I start talking and something goes wrong, shake me."
+   },
+   "f": {
+    "len": 5.68,
+    "first": 0.0,
+    "last": 5.46,
+    "e_first": 0.06,
+    "e_last": 5.66,
+    "tail_db": -47.7,
+    "tail_rel": -35.4,
+    "hole": 0.92,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.5,
+    "heard": "Stay where you are. If I start talking and something goes wrong, shake me."
+   },
+   "g": {
+    "len": 6.72,
+    "first": 0.0,
+    "last": 5.8,
+    "e_first": 0.14,
+    "e_last": 5.92,
+    "tail_db": -62.1,
+    "tail_rel": -47.5,
+    "hole": 0.84,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 2.42,
+    "heard": "Stay where you are. If I start talking and something goes wrong, shake me."
    }
   },
   "pali": false
@@ -5989,6 +6154,71 @@
     "clean_end": true,
     "wps": 3.47,
     "heard": "Can we just sit down here for a while? I don't want to go back up to any room until it's bright."
+   }
+  },
+  "pali": false
+ },
+ "ck55o3": {
+  "who": "ck",
+  "text": "[welcoming] And nine-one-six for you, miss.",
+  "pick": "a",
+  "why": "",
+  "med": null,
+  "takes": {
+   "a": {
+    "len": 2.08,
+    "first": 0.0,
+    "last": 1.7,
+    "e_first": 0.06,
+    "e_last": 1.96,
+    "tail_db": -77.9,
+    "tail_rel": -56.3,
+    "hole": 0.14,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.68,
+    "heard": "And nine -one -six for you, miss."
+   }
+  },
+  "pali": false
+ },
+ "ch55o14": {
+  "who": "ch",
+  "text": "[polite] And I have a separate booking, under Cheryl.",
+  "pick": "a",
+  "why": "equal by every measure: the first",
+  "med": 2.6,
+  "takes": {
+   "a": {
+    "len": 2.96,
+    "first": 0.0,
+    "last": 2.48,
+    "e_first": 0.04,
+    "e_last": 2.64,
+    "tail_db": -84.9,
+    "tail_rel": -67.3,
+    "hole": 0.3,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.08,
+    "heard": "And I have a separate booking, under Cheryl."
+   },
+   "b": {
+    "len": 2.96,
+    "first": 0.0,
+    "last": 2.46,
+    "e_first": 0.04,
+    "e_last": 2.64,
+    "tail_db": -85.0,
+    "tail_rel": -66.4,
+    "hole": 0.38,
+    "sim": 1.0,
+    "tag_said": false,
+    "clean_end": true,
+    "wps": 3.08,
+    "heard": "And I have a separate booking, under Cheryl."
    }
   },
   "pali": false

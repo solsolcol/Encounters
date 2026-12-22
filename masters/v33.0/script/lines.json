@@ -53,9 +53,9 @@
    "key": "ch55o8",
    "who": "ch",
    "at": "open",
-   "where": "the opening: in the taxi (R55 to R57: what happens that night, no history made up)",
-   "text": "I just want to lie down. How much further is the hotel?",
-   "secs": 4.38
+   "where": "the opening: in the taxi (R110: \"I just want to lie down\" out)",
+   "text": "How much further is the hotel?",
+   "secs": 2.16
   },
   {
    "key": "zv55o8",
@@ -85,17 +85,33 @@
    "key": "zv55o12",
    "who": "zv",
    "at": "open",
-   "where": "the opening: at the desk",
-   "text": "Good evening. We have a booking for two rooms, under Zavier.",
-   "secs": 4.35
+   "where": "the opening: at the desk, for his own room (R110, 22 Dec 2026: each booked their own)",
+   "text": "Good evening. I have a booking, under Zavier.",
+   "secs": 3.05
   },
   {
    "key": "ck55o1",
    "who": "ck",
    "at": "open",
-   "where": "the opening: at the front desk, two key cards slid over (the plan's draft; 'side by side' cut out at R14)",
-   "text": "Yes, khrap. Welcome. Nine-one-four for you, sir. And nine-one-six for you, miss.",
-   "secs": 5.29
+   "where": "the opening: at the front desk, his key card slid over",
+   "text": "Yes, khrap. Welcome. Nine-one-four for you, sir.",
+   "secs": 3.21
+  },
+  {
+   "key": "ch55o14",
+   "who": "ch",
+   "at": "open",
+   "where": "the opening: at the desk, once he has his key (R110: each booked their own room)",
+   "text": "And I have a separate booking, under Cheryl.",
+   "secs": 2.82
+  },
+  {
+   "key": "ck55o3",
+   "who": "ck",
+   "at": "open",
+   "where": "the opening: at the front desk, her own key card slid over",
+   "text": "And nine-one-six for you, miss.",
+   "secs": 2.09
   },
   {
    "key": "ch55o12",
@@ -120,30 +136,6 @@
    "where": "the opening: to the clerk, before they leave the desk (R80, 22 Dec 2026)",
    "text": "Okay. Thank you so much. Good night.",
    "secs": 3.37
-  },
-  {
-   "key": "ch55o9",
-   "who": "ch",
-   "at": "open",
-   "where": "the opening: out of the lift on the ninth floor, the corridor silent (R55 to R57: what happens that night, no history made up)",
-   "text": "Wow, it's so quiet up here. Are we the only ones on this floor?",
-   "secs": 4.93
-  },
-  {
-   "key": "zv55o11",
-   "who": "zv",
-   "at": "open",
-   "where": "the opening: down the ninth floor's corridor",
-   "text": "Everybody else is probably asleep by now. We should be too.",
-   "secs": 4.09
-  },
-  {
-   "key": "ch55o13",
-   "who": "ch",
-   "at": "open",
-   "where": "the opening: down the ninth floor's corridor",
-   "text": "Give me five minutes and I will be.",
-   "secs": 2.84
   },
   {
    "key": "ch55o6",
@@ -173,9 +165,9 @@
    "key": "zv55o9",
    "who": "zv",
    "at": "open",
-   "where": "the opening: at his door (R79, his words; it was \"Night.\")",
-   "text": "Good night. See you tomorrow.",
-   "secs": 2.49
+   "where": "the opening: at his door (R108, his words)",
+   "text": "Sure, see you tomorrow.",
+   "secs": 1.77
   },
   {
    "key": "zv55o5",
@@ -951,9 +943,9 @@
    "key": "zv55c0",
    "who": "zv",
    "at": "endC",
-   "where": "C: his answer, said to her",
-   "text": "Stay next to me. If I start talking and something goes wrong, shake me.",
-   "secs": 5.37
+   "where": "C: his answer, said to her (R110: it was \"Stay next to me\")",
+   "text": "Stay where you are. If I start talking and something goes wrong, shake me.",
+   "secs": 5.69
   },
   {
    "key": "ch55c1",

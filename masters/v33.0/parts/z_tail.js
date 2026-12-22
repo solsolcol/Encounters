@@ -15,9 +15,12 @@
        the cab in the jam, the talk of two tired people; @porch, the cab's own turn in; he thanks the driver; @out, the hotel over them as the taxi goes; @in, in through the
        doors; @desk, two rooms asked for, two keys, breakfast; @lift; @ride; @hall, out on nine and down the long corridor; @doors, their goodnights, each at their own door;
        @shut, both doors shut and the wall between them */
-    const T = tl(1.2 + TITLES55, [['zv55o1', 0.5], ['ch55o7', 0.35], ['zv55o7', 0.55], ['ch55o8', 0.35], ['zv55o8', 0.75], ['@porch'], [3.3], ['dr55o1', 0.3], ['zv55o10', 0.5],
-                       ['@out'], [5.4], ['@in'], [4.2], ['@desk'], [0.35], ['zv55o12', 0.4], ['ck55o1', 0.35], ['ch55o12', 0.25], ['ck55o2', 0.3], ['ch55o11', 0.3], ['@lift'], [3.2],
-                       ['@ride'], [2.9], ['@hall'], [1.35], ['ch55o9', 0.3], ['zv55o11', 0.2], ['ch55o13', 1.0], ['@doors'], [0.35], ['ch55o6', 0.3], ['zv55o4', 0.25], ['ch55o10', 0.35], ['zv55o9', 1.5],
+    /* (R108, R110, R114 and R115, 22 Dec 2026: "Do not say we should be asleep ... keep some formality and distance between the two"; "not both rooms under zavier. Each
+       should have booked their own rooms"; "its so quiet up here makes absolutely no fucking sense. Its a hotel corridor"; "Increase the distance between zavier and
+       cheryl") two bookings, his and then hers; the ninth floor's corridor walked without a word; he ahead, she well behind him everywhere */
+    const T = tl(1.2 + TITLES55, [['zv55o1', 0.5], ['ch55o7', 0.35], ['zv55o7', 0.6], ['ch55o8', 0.35], ['zv55o8', 0.75], ['@porch'], [3.9], ['dr55o1', 0.3], ['zv55o10', 0.6],
+                       ['@out'], [5.0], ['@in'], [4.4], ['@desk'], [0.35], ['zv55o12', 0.4], ['ck55o1', 0.5], ['ch55o14', 0.35], ['ck55o3', 0.35], ['ch55o12', 0.25], ['ck55o2', 0.3], ['ch55o11', 0.3],
+                       ['@lift'], [3.2], ['@ride'], [2.9], ['@hall'], [7.2], ['@doors'], [0.35], ['ch55o6', 0.3], ['zv55o4', 0.25], ['ch55o10', 0.35], ['zv55o9', 1.5],
                        ['@shut'], [2.7], ['zv55o5', 0.9], ['@stop']]);
     T.end = T.stop + 0.6;
     return T;
@@ -48,16 +51,16 @@
          the lobby and its doors; on nine the bell and its doors; her card, her door, and it shutting; his card, his door, and it shutting */
       sfx(T.out - 0.25, 'u55taxidoor', 0.6);
       sfx(T.out + 0.2, 'u55taxidoor', 0.38);
-      sfx(T.out + 0.75, 'u55carby', 0.34);
+      sfx(T.out + 0.35, 'u55carby', 0.34);
       sfx(T.in - 0.35, 'u55liftdoor', 0.24);
-      sfx(T.in + 2.7, 'u55liftdoor', 0.18);
+      sfx(T.in + 3.7, 'u55liftdoor', 0.18);
       sfx(T.desk + 0.1, 'u55deskbell', 0.42);
       sfx(T.lift + 0.45, 'u55ding', 0.5);
       sfx(T.lift + 0.75, 'u55liftdoor', 0.45);
       sfx(T.hall - 0.35, 'u55ding', 0.55);
       sfx(T.hall + 0.0, 'u55liftdoor', 0.6);
       sfx(T.hall + 0.95, 'u55herwalk', 0.34);
-      sfx(T.zv55o11 - 0.2, 'u55herwalk', 0.42);
+      sfx(T.hall + 4.2, 'u55herwalk', 0.42);
       sfx(T.ch55o10 + 3.25, 'u55card', 0.5);
       sfx(T.zv55o9 - 0.65, 'u55door', 0.42);
       sfx(T.shut - 1.4, 'u55card', 0.55);

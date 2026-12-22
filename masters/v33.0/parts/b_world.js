@@ -2291,16 +2291,18 @@
       { const [pc, px] = wCanvas(512, 340), r = rng(55620), g = px.createRadialGradient(256, 150, 20, 256, 170, 330); g.addColorStop(0, '#6a4326'); g.addColorStop(0.6, '#472b18'); g.addColorStop(1, '#2b1a0f'); px.fillStyle = g; px.fillRect(0, 0, 512, 340);
         for (let i = 0; i < 5200; i++) { px.fillStyle = `rgba(${r() < 0.5 ? '255,220,180' : '0,0,0'},${0.03 + r() * 0.05})`; px.beginPath(); px.arc(r() * 512, r() * 340, 0.6 + r() * 1.5, 0, 7); px.fill(); }
         px.strokeStyle = 'rgba(214,170,110,0.75)'; px.lineWidth = 2; px.setLineDash([9, 6]); px.strokeRect(16, 16, 480, 308); px.setLineDash([]);
-        const mPad = M({ map: tex(done(THREE, pc, false)), roughness: 0.62, metalness: 0, emissive: 0x140b05 }), G0 = new THREE.Group(); G0.position.set(DESK.x1 - 0.075, DESK.top + 0.0402, LOB.z - 3.71); gL.add(G0);
-        rbox(mDeskTop, 0, 0.0012, 0, 0.236, 0.0024, 0.356, 0.001); quadUV(mPad, [0.117, 0.0027, 0.177], [0.117, 0.0027, -0.177], [-0.117, 0.0027, -0.177], [-0.117, 0.0027, 0.177]); flush(G0); }
-      for (const [no, z, a] of [[914, LOB.z - 3.64, 0.06], [916, LOB.z - 3.775, -0.08]]) { const g = new THREE.Group(); g.position.set(DESK.x1 - 0.03, y + 0.0028, z); g.rotation.y = a; keyCards.add(g);
+        const mPad = M({ map: tex(done(THREE, pc, false)), roughness: 0.62, metalness: 0, emissive: 0x140b05 });
+        for (const zz of [3.10, 4.02]) { const G0 = new THREE.Group(); G0.position.set(DESK.x1 - 0.075, DESK.top + 0.0402, LOB.z - zz); gL.add(G0);
+        rbox(mDeskTop, 0, 0.0012, 0, 0.236, 0.0024, 0.356, 0.001); quadUV(mPad, [0.117, 0.0027, 0.177], [0.117, 0.0027, -0.177], [-0.117, 0.0027, -0.177], [-0.117, 0.0027, 0.177]); flush(G0); } }
+      for (const [no, z, a] of [[914, LOB.z - 3.10, 0.06], [916, LOB.z - 4.02, -0.08]]) { const g = new THREE.Group(); g.position.set(DESK.x1 - 0.03, y + 0.0028, z); g.rotation.y = a; keyCards.add(g);
         const mF = M({ map: tex(done(THREE, wKeyFolder(no, 55600 + no), false)), roughness: 0.55, metalness: 0, emissive: 0x060a08 });
         quadUV(mShade, [0.082, 0.0006, 0.062], [0.082, 0.0006, -0.062], [-0.082, 0.0006, -0.062], [-0.082, 0.0006, 0.062]);
         rbox(mCardW, -0.052, 0.0022, -0.004, 0.03, 0.0012, 0.054, 0.0005);
         rbox(mCardW, 0, 0.0014, 0, 0.0996, 0.0022, 0.0656, 0.0006);
         quadUV(mF, [0.05, 0.0034, 0.0333], [0.05, 0.0034, -0.0333], [-0.05, 0.0034, -0.0333], [-0.05, 0.0034, 0.0333]); flush(g); }
       gL.add(keyCards); }
-    const keyCardsOn = (on) => { keyCards.visible = !!on; };
+    /* (R110: each has their own booking, so each card is laid down when it is given: his, then hers) */
+    const keyCardsOn = (his, hers = his) => { keyCards.visible = !!(his || hers); keyCards.children[0].visible = !!his; keyCards.children[1].visible = !!hers; };
     /* (build 17) THE PAINTING over the sofas on the right wall (props/PROMPTS.txt 13: a canal at dawn in old Siam), whole in a
        deep gilt frame, its picture light above it (a brass shade on an arm, its glow on the painting) */
     { const pw = 2.41, ph = 1.6, cz = LOB.z - 4.15, cy = 2.25, fx = LB.x1 - 0.01;
@@ -2916,15 +2918,25 @@
     /* (R89, 22 Dec 2026: "see where can be creatively improved") WHAT THEY CAME WITH: her pink suitcase, the one on her rack later and the one her heel finds, its handle
        drawn up; his backpack. `caseRoll(grip, ry, y0)`: pulled by its handle's grip, leaning into the way she goes, on its two wheels; `caseStand(x, z, ry, y0)`: stood on
        its four; `packAt(p, q)`: his bag where his back is; null hides either. The models are the rooms' own (WK) */
-    const CASE55 = { g: new THREE.Group(), t: new THREE.Group(), L: 0.985 }, PACK55 = new THREE.Group();
-    CASE55.g.name = 'her suitcase on the way in'; PACK55.name = 'his backpack on his back'; CASE55.g.visible = PACK55.visible = false; CASE55.g.add(CASE55.t); world.add(CASE55.g, PACK55);
-    if (have(WK.case)) { place('caseOnTheWay', WK.case, 0, 0, 0, 0, { parent: CASE55.t, h: 0.58 });
-      for (const x of [-0.066, 0.066]) bar(mSteel, [x, 0.53, 0.082], [x, 0.985, 0.082], 0.0065, 8);
-      rbox(mSteelDark, 0, 0.99, 0.082, 0.17, 0.026, 0.030, 0.011); flush(CASE55.t); }
+    /* (R113, 22 Dec 2026: "the luggage is not even built properly, the handle does not even connect to it") Two faults, both mine: everything still waiting to be drawn when it
+       was built (the porter's trolley, the doorman's stand, the noodle stalls' stools and tables) was drawn INTO her case, and hid and swung with it: flushed to the street first now;
+       and the case was moved to turn on its wheels while its handle, a frozen mesh, never moved with it. Now one frame (`m`) holds the model and the handle as they stand, and the frame
+       is moved. The handle a real cabin case's: a housing let into the shell's top, two tubes each of two lengths drawn out of it through their collars, a moulded grip with its button.
+       WY, WZ the axle of the two wheels it rolls on; GY, GZ the grip's middle; all in the model's own metres */
+    flush(gL);
+    const CASE55 = { g: new THREE.Group(), t: new THREE.Group(), m: new THREE.Group(), WY: 0.025, WZ: 0.096, GY: 0.984, GZ: 0.080 }, PACK55 = new THREE.Group();
+    CASE55.g.name = 'her suitcase on the way in'; PACK55.name = 'his backpack on his back'; CASE55.g.visible = PACK55.visible = false; CASE55.g.add(CASE55.t); CASE55.t.add(CASE55.m); CASE55.m.position.set(0, -CASE55.WY, -CASE55.WZ); world.add(CASE55.g, PACK55);
+    if (have(WK.case)) { place('caseOnTheWay', WK.case, 0, 0, 0, 0, { parent: CASE55.m, h: 0.58 });
+      const z = CASE55.GZ, blk = M({ color: 0x17181b, roughness: 0.5, emissive: 0x030304 }), alu = M({ color: 0xaeb2b7, roughness: 0.38, metalness: 0.35, emissive: 0x0c0d0e }), btn = M({ color: 0x5a5d62, roughness: 0.45 });
+      rbox(blk, 0, 0.5385, z, 0.196, 0.022, 0.038, 0.006);
+      for (const x of [-0.066, 0.066]) { rbox(blk, x, 0.553, z, 0.030, 0.014, 0.024, 0.004); rbox(alu, x, 0.640, z, 0.0170, 0.180, 0.0110, 0.0025); rbox(blk, x, 0.734, z, 0.0205, 0.018, 0.0145, 0.003);
+        rbox(alu, x, 0.850, z, 0.0125, 0.230, 0.0080, 0.002); rbox(blk, x, 0.962, z, 0.022, 0.030, 0.020, 0.005); }
+      rbox(blk, 0, CASE55.GY, z, 0.170, 0.030, 0.027, 0.011); rbox(btn, 0, CASE55.GY + 0.0165, z, 0.034, 0.005, 0.014, 0.002); flush(CASE55.m); }
     if (have(WK.bag)) place('packOnHisBack', WK.bag, 0, 0, 0, Math.PI, { parent: PACK55, h: 0.46 });
-    function caseRoll(grip, ry, y0 = 0) { const C = CASE55; if (!grip) { C.g.visible = false; return; } const A = Math.asin(Math.max(0.2, Math.min(0.999, (grip.y - y0 - 0.02) / C.L))), d = C.L * Math.cos(A);
-      C.g.visible = true; C.g.position.set(grip.x - Math.sin(ry) * d, y0 + 0.02, grip.z - Math.cos(ry) * d); C.g.rotation.y = ry; C.t.rotation.x = Math.PI / 2 - A; for (const q of C.t.children) if (q.userData.y0 == null) { q.userData.y0 = q.position.y; q.userData.z0 = q.position.z; q.position.y -= 0.02; q.position.z -= 0.09; } }
-    function caseStand(x, z, ry, y0 = 0) { const C = CASE55; caseRoll({ x, y: y0 + 0.02 + C.L * 0.9999, z }, ry, y0); C.g.position.set(x, y0 + 0.02, z); C.t.rotation.x = 0; }
+    function caseRoll(grip, ry, y0 = 0) { const C = CASE55; if (!grip) { C.g.visible = false; return; }
+      const gy = C.GY - C.WY, gz = C.GZ - C.WZ, L = Math.hypot(gy, gz), h = Math.max(0.35, Math.min(L * 0.9995, grip.y - y0 - C.WY)), d = Math.sqrt(Math.max(0, L * L - h * h));
+      C.g.visible = true; C.g.position.set(grip.x - Math.sin(ry) * d, y0 + C.WY, grip.z - Math.cos(ry) * d); C.g.rotation.y = ry; C.t.rotation.x = Math.acos(h / L) - Math.atan2(gz, gy); }
+    function caseStand(x, z, ry, y0 = 0) { const C = CASE55; C.g.visible = true; C.g.position.set(x + Math.sin(ry) * C.WZ, y0 + C.WY, z + Math.cos(ry) * C.WZ); C.g.rotation.y = ry; C.t.rotation.x = 0; }
     function packAt(p, q) { PACK55.visible = !!p; if (p) { PACK55.position.copy(p); PACK55.quaternion.copy(q); } }
     /* where the taxi stands: x, z, its heading th (0 along +x, its nose), y its wheels' ground; null hides it */
     /* (R33, the AAA pass's A4) its lamps lit as it comes in off the wet road: the heads at its nose (+x of its group), the

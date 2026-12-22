@@ -9,7 +9,7 @@
     const FM = { blink: 0, jaw: 1, wide: 2, round: 3, press: 4, smile: 5, browUp: 6, worry: 7, lookX: 8, lookY: 9, lidUp: 10 };
     /* s a smile, w worry, b the brows up, l the lids up (fear), e the eyes narrowed */
     const FEEL55 = {
-      ch55o7: { w: 0.12, e: 0.08 }, ch55o8: { b: 0.10, w: 0.12 }, ch55o9: { b: 0.25, w: 0.12 }, ch55o6: { w: 0.08, e: 0.12, b: 0.10 }, ch55o10: { s: 0.12, e: 0.10 }, ch55o11: { s: 0.16, b: 0.08 },
+      ch55o7: { w: 0.12, e: 0.08 }, ch55o8: { b: 0.10, w: 0.12 }, ch55o6: { w: 0.08, e: 0.12, b: 0.10 }, ch55o10: { s: 0.12, e: 0.10 }, ch55o11: { s: 0.16, b: 0.08 },
       ch55k0: { l: 0.7, b: 0.55, w: 0.35 }, ch55k1: { s: 0.45, b: 0.45 }, ch55k2: { w: 0.6, l: 0.45, b: 0.2 }, ch55k3: { w: 0.7, l: 0.35 }, ch55k4: { w: 0.3, s: 0.15 }, ch55k6: { w: 0.7, b: 0.25, l: 0.2 },
       ch55h1: { s: 0.22, w: 0.25 }, ch55h4: { s: 0.35, w: 0.2 }, ch55h2: { w: 0.5, l: 0.3 }, ch55h3: { s: 0.45, b: 0.35 },
       ch55m7: { w: 0.5, b: 0.3, l: 0.2 }, ch55m1: { w: 0.7, l: 0.6 }, ch55m5: { w: 0.8, l: 0.9, b: 0.35 }, ch55m2: { w: 0.55 }, ch55m6: { w: 0.6 }, ch55m3: { w: 1.0, e: 0.45 }, ch55m4: { w: 0.8, l: 0.5, b: 0.2 },
@@ -17,13 +17,13 @@
       ch55b1: { w: 0.7, l: 0.5 }, ch55b2: { w: 0.9, l: 0.7 }, ch55b3: { w: 0.9, l: 0.6 }, ch55b4: { w: 0.8, l: 0.6 }, ch55b5: { w: 0.45 }, ch55b7: { w: 0.45, l: 0.25 },
       ch55c1: { w: 0.5, b: 0.4 }, ch55c2: { w: 1.0, l: 0.9 }, ch55c3: { w: 1.0, e: 0.3 }, ch55c4: { w: 0.7 }, ch55c5: { w: 0.5, l: 0.15 },
       ch55d1: { b: 0.6, w: 0.3 }, ch55d2: { s: 0.08 }, ch55d9: { b: 0.4, w: 0.5 }, ch55d8: { w: 0.15, e: 0.15 }, ch55d3: { w: 0.9, l: 0.8 }, ch55d4: { w: 0.6, e: 0.12 }, ch55d10: { w: 0.8 }, ch55d5: { w: 0.45 },
-      ch55o12: { b: 0.10 }, ch55o13: { s: 0.12, e: 0.16 }, ch55k7: { w: 0.55, l: 0.5, b: 0.2 }, ch55h5: { w: 0.35, b: 0.35 }, ch55h6: { w: 0.45 }, ch55m8: { w: 1.0, l: 1.0, b: 0.9 },
+      ch55o12: { b: 0.10 }, ch55o14: { b: 0.08, s: 0.05 }, ch55k7: { w: 0.55, l: 0.5, b: 0.2 }, ch55h5: { w: 0.35, b: 0.35 }, ch55h6: { w: 0.45 }, ch55m8: { w: 1.0, l: 1.0, b: 0.9 },
       /* (R73, 22 Dec 2026: "Ok show zavier") his own: a calm man, listening; what frightens him is in his lids, not his brows */
-      zv55o10: { s: 0.10 }, zv55o12: { s: 0.05 }, zv55o11: { e: 0.12 }, zv55h3: { w: 0.2, b: 0.15 }, zv55h4: { w: 0.15 }, zv55m6: { w: 0.4, b: 0.2 }, zv55a0: { w: 0.5, l: 0.3 }, zv55b0: { w: 0.5, l: 0.45 }, zv55c0: { w: 0.45, l: 0.3 }, zv55c5: { w: 0.35 }, zv55d0: { b: 0.15 },
+      zv55o10: { s: 0.10 }, zv55o12: { s: 0.05 }, zv55h3: { w: 0.2, b: 0.15 }, zv55h4: { w: 0.15 }, zv55m6: { w: 0.4, b: 0.2 }, zv55a0: { w: 0.5, l: 0.3 }, zv55b0: { w: 0.5, l: 0.45 }, zv55c0: { w: 0.45, l: 0.3 }, zv55c5: { w: 0.35 }, zv55d0: { b: 0.15 },
       zv55o7: { w: 0.10, e: 0.08 }, zv55o8: { b: 0.08 }, zv55o4: { s: 0.10 }, zv55o9: { s: 0.16 }, zv55r3: { b: 0.4, l: 0.3 }, zv55k1: { b: 0.35, w: 0.15 }, zv55k5: { w: 0.3, l: 0.2 }, zv55k2: { w: 0.4, l: 0.35 }, zv55k3: { b: 0.15 },
       zv55h1: { w: 0.3 }, zv55h2: { w: 0.35, l: 0.25 }, zv55m5: { w: 0.35, l: 0.4 }, zv55m3: { w: 0.45, l: 0.4 }, zv55m4: { w: 0.45 }, zv55a1: { w: 0.4 }, zv55a9: { w: 0.55 }, zv55a3: { w: 0.35 }, zv55a7: { w: 0.35 }, zv55a4: { w: 0.35 }, zv55a8: { w: 0.4 },
       /* the night clerk (R103's checklist: his face still did not move): a polite man near the end of a long shift; the last time he looks up from the desk a moment longer */
-      ck55o1: { s: 0.10, e: 0.10 }, ck55o2: { s: 0.14, e: 0.06 }, ck55a1: { b: 0.14, s: 0.05 }, ck55a2: { b: 0.28, w: 0.22 }, ck55b1: { b: 0.14, s: 0.05 }, ck55b2: { b: 0.28, w: 0.22 }, ck55d1: { b: 0.18, w: 0.08 },
+      ck55o1: { s: 0.10, e: 0.10 }, ck55o3: { s: 0.12, e: 0.08 }, ck55o2: { s: 0.14, e: 0.06 }, ck55a1: { b: 0.14, s: 0.05 }, ck55a2: { b: 0.28, w: 0.22 }, ck55b1: { b: 0.14, s: 0.05 }, ck55b2: { b: 0.28, w: 0.22 }, ck55d1: { b: 0.18, w: 0.08 },
       zv55a5: { s: 0.12 }, zv55a6: { s: 0.22 }, zv55b1: { w: 0.35 }, zv55b2: { w: 0.4 }, zv55b4: { w: 0.45 }, zv55c1: { w: 0.45 }, zv55c2: { w: 0.4 }, zv55c4: { w: 0.35 }, zv55d1: { b: 0.1 }, zv55d2: { w: 0.65 }
     };
     /* what a scene has her feel between her lines */

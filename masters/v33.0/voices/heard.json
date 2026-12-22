@@ -20,8 +20,8 @@
   "heard": "Okay, Crap. This is your hotel."
  },
  "ck55o1": {
-  "take": "d",
-  "heard": "Yes, Crap! Welcome! 9-1-4 for you, sir! And 9-1-6 for you, miss!"
+  "take": "f",
+  "heard": "Yes, Crap. Welcome. 9-1-4 for you, sir."
  },
  "ch55o3": {
   "take": "b",
@@ -436,8 +436,8 @@
   "heard": "This is Bangkok. It's like this every night."
  },
  "ch55o8": {
-  "take": "d",
-  "heard": "I just want to lie down. How much further is the hotel?"
+  "take": "f",
+  "heard": "How much further is the hotel?"
  },
  "zv55o8": {
   "take": "d",
@@ -452,8 +452,8 @@
   "heard": "If I'm not there by ten past, just start without me. Good night."
  },
  "zv55o9": {
-  "take": "h",
-  "heard": "Good night. See you tomorrow."
+  "take": "i",
+  "heard": "Sure. See you tomorrow."
  },
  "zv55r4": {
   "take": "e",
@@ -544,8 +544,8 @@
   "heard": "Thank you. Have a good night."
  },
  "zv55o12": {
-  "take": "b",
-  "heard": "Good evening. We have a booking for two rooms under Xavier."
+  "take": "d",
+  "heard": "Good evening. I have a booking under Xavier."
  },
  "ch55o12": {
   "take": "b",
@@ -592,8 +592,8 @@
   "heard": "Come on, we're leaving now. Take your phone and your card. Leave everything else."
  },
  "zv55c0": {
-  "take": "a",
-  "heard": "Stay next to me. If I start talking and something goes wrong, shake me."
+  "take": "f",
+  "heard": "stay where you are. If I start talking and something goes wrong, shake me."
  },
  "zv55c5": {
   "take": "a",
@@ -602,5 +602,13 @@
  "zv55d0": {
   "take": "a",
   "heard": "Listen, it's just the pipes. Why don't we swap rooms? You take mine and go to sleep."
+ },
+ "ch55o14": {
+  "take": "a",
+  "heard": "And I have a separate booking under Cheryl."
+ },
+ "ck55o3": {
+  "take": "a",
+  "heard": "And 9-1-6 for you, miss."
  }
 }
