@@ -41,6 +41,9 @@ for a in sys.argv[3:]:
         s = shape(p); prv = P[i - 1][1] if i else tp - 0.18; nxt = P[i + 1][1] if i + 1 < len(P) else tp + 0.20; a0 = min(max(tp - prv, 0.05), 0.16); b0 = min(max(nxt - tp, 0.05), 0.20); c = tp - 0.022
         k = np.where(fine < c, np.exp(-((fine - c) / (a0 * 0.55)) ** 2), np.exp(-((fine - c) / (b0 * 0.60)) ** 2)) * (2.4 if s[3] > 0.9 else 1.3 if s[3] > 0.5 else 1.0); G += k[:, None] * np.array(s); W += k
     G /= np.maximum(W, 0.30)[:, None]; lo = np.clip(el * 1.15, 0.18, 1); G[:, 0] *= lo; G[:, 1:3] *= (0.45 + 0.55 * lo)[:, None]
-    g = np.exp(-((np.arange(-12, 13) * 0.005) / 0.022) ** 2); g /= g.sum(); G = np.stack([np.convolve(G[:, c], g, 'same') for c in range(4)], 1); T = np.stack([np.interp(t, fine, G[:, c]) for c in range(4)], 1); T[0] = 0; T[-1] = 0
+    # (R74: "Make sure the facial animations speed is natural, with eased speed": a mouth's own band is about 5 Hz; the lips meeting for m, b and p a
+    #  little quicker than the jaw, so they still meet. The take's edges begin and end shut, eased)
+    def ease(x, sg): r = np.arange(-40, 41) * 0.005; g = np.exp(-0.5 * (r / sg) ** 2); return np.convolve(x, g / g.sum(), 'same')
+    G = np.stack([ease(G[:, 0], 0.036), ease(G[:, 1], 0.045), ease(G[:, 2], 0.042), ease(np.clip(G[:, 3] * 1.12, 0, 1), 0.026)], 1); ed = np.clip(fine / 0.10, 0, 1) * np.clip((fine[-1] - fine) / 0.14, 0, 1); G *= (ed * ed * (3 - 2 * ed))[:, None]; T = np.stack([np.interp(t, fine, G[:, c]) for c in range(4)], 1); T[0] = 0; T[-1] = 0
     D[key] = ''.join('%x' % int(round(np.clip(v, 0, 1) * 15)) for r in T for v in r); print(key, f'{dur:.2f}s', ' '.join(f'{p}@{tt:.2f}' for p, tt in P)[:230])
 json.dump(D, open(out, 'w'), separators=(',', ':')); print(len(D), 'takes', os.path.getsize(out), 'bytes')

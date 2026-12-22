@@ -1114,6 +1114,8 @@ ASSETS = {
     'p55clerk':     ('assets/p55clerk.glb', True, False),     # the night clerk: e4devg's NEAR body (met twice as a face in a crowd: the Wai Kru, e4c3; the coffee shop's drinks stall, e5c2) in the hotel's uniform, his white polo navy with a gold collar and cuffs, his trousers charcoal, every fold kept (people/clerk.sh); drawn at every distance from this one file
     'p55walkc':     ('assets/p55walkc.glb', True, False),     # the young man with the sling bag (e4devc's NEAR body, e4c3, its takes only read) with Ton's Walking (e4c3) laid on it in world space, bone by bone (people/walkers.sh): he walks the Bangkok street's far pavement in the opening, 15 m and more from every lens; his lighter body e4devcm is what is drawn
     'p55walkf':     ('assets/p55walkf.glb', True, False),     # the young woman in the white blouse (e4devf's NEAR body, e4c3, its takes only read) with Pim's Walking (e5c3, Meshy's own woman's walk) laid on it (people/walkers.sh): she walks the far pavement beyond the porch in the opening; her lighter body e4devfm is what is drawn
+    'p55zav':       ('assets/p55zav.glb', True, False),     # Zavier's NEAR body for the finale's films (R73): episode 4 chapter 5's own (p5zavier) with the takes the films use, the library's laid on his rig
+    'p55zavh':      ('assets/p55zavh.glb', True, False),     # Zavier's FULL body (p5zavierh) in three pieces: the rest, his face with eleven shapes, his mouth and lashes (tools/face); bound to the near body's bones by name
     # e5c5 (props): the rooms' things, made his way (18 Dec 2026)
     'w55bed':       ('assets/w55bed.glb', True, False),     # the hotel's double bed (both rooms), Meshy 60,000
     'w55chair':     ('assets/w55chair.glb', True, False),     # the armchair by the window (both rooms), Meshy 40,000
@@ -1137,6 +1139,8 @@ ASSETS = {
     # e5c5 (props): the street's shophouses, built in code (18 Dec 2026, R10)
     'w55shopfronts':('assets/w55shopfronts.webp', True, False),     # the lit shops' insides behind their glass (mini mart, pharmacy, noodle shop, guest house), cut from the street's reference picture (props/shopfronts.py)
     'w55shopsigns': ('assets/w55shopsigns.webp', True, False),     # the shops' fascia signs in Thai and English, generic (no brand), and the pharmacy's lit cross (props/shopsigns.py)
+    # e5c5 (props): the taxi's cabin (22 Dec 2026, R69)
+    'w55cab':       ('assets/w55cab.glb', True, False),     # the taxi's cabin (R69): a real car's inside ("Volvo S90 Recharge (Free)" by lazercar, CC BY 4.0), right-hand drive, a taxi's things added, eight lamps' light baked at every point (masters/v33.0/cab)
     # <<< e5c5 keys: the rows end <<<
     'e4buddha':     ('assets/e4buddha.glb', True, False),     # e4c1 v24.14: Chad's seated Buddha — "Yoga - Buddha" by T.Koeniger (Sketchfab, CC-BY-4.0), 0.32 m, 112k -> 50k triangles, base colour JPEG 2048 (tools/prepstatic.mjs), on the altar's top tier
     # e3c2 v19.6: the evening chant's crowd is Chad's congregation — his four
@@ -1338,9 +1342,9 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            'w54sky', 'w54tree', 'w54treefar', 'w54bush',
            # <<< e5c4 keys <<<
            # >>> e5c5 keys (masters/v33.0/keys.py) >>>
-           'p55cheryl', 'p55cherylh', 'p55clerk', 'p55walkc', 'p55walkf', 'w55bed', 'w55chair', 'w55case', 'w55bag',
-           'w55slip', 'w55mbag', 'w55kettle', 'w55city9', 'w55city12', 'w55signs', 'w55trolley', 'w55plant',
-           'w55painting', 'w55sofa', 'w55foodcart', 'w55taxi', 'w55shopfronts', 'w55shopsigns',
+           'p55cheryl', 'p55cherylh', 'p55clerk', 'p55walkc', 'p55walkf', 'p55zav', 'p55zavh', 'w55bed', 'w55chair',
+           'w55case', 'w55bag', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9', 'w55city12', 'w55signs', 'w55trolley',
+           'w55plant', 'w55painting', 'w55sofa', 'w55foodcart', 'w55taxi', 'w55shopfronts', 'w55shopsigns', 'w55cab',
            # <<< e5c5 keys <<<
            }   # v16.6: episode 3's too — the single-file build carries episode 1 alone (and v24.0: episode 4's)
 HOSTED_ONLY |= E2_ONLY

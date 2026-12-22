@@ -46,7 +46,11 @@
       clerk: { rest: 'Idle_3', walk: 'Idle_3', talk: 'Idle_3' },
       /* THE TAXI'S DRIVER (M7, the opening's back seat): e4devh's near body as it is (WORLD_REUSE), his file's own Idle_3,
          seated by the cabin's own place (c_yfilm.js seatF); seen only from behind */
-      driver: { rest: 'Idle_3', walk: 'Idle_3', talk: 'Idle_3' }
+      driver: { rest: 'Idle_3', walk: 'Idle_3', talk: 'Idle_3' },
+      /* ZAVIER HIMSELF (R73, 22 Dec 2026: "Ok show zavier, using the same model as the one in the nine prai fight"): episode 4 chapter
+         5's own body (p5zavier's near skin, its full one with a face that moves, tools/face), his takes that fight's Idle_3 and
+         Walking and the library's laid on his rig (tools/retarget.mjs same --align --hips). Seen in the films only; play is his eyes */
+      zavier: { rest: 'Idle_3', walk: 'Walking', talk: 'Idle_3', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', look: 'Long_Breathe_and_Look_Around', full: 'p55zavh' }
     };
     function castOne(name, key, st) {
       const S0 = st || { x: 0, z: 0, ry: 0 }, T = TAKES[name];
@@ -63,6 +67,7 @@
     cast.cheryl = castOne('cheryl', 'p55cheryl', at0('hers', 'cheryl'));
     cast.clerk = castOne('clerk', 'p55clerk', null);
     cast.driver = castOne('driver', 'e4devh', null);
+    cast.zavier = castOne('zavier', 'p55zav', null);
 
     /* ================================================================ THE WORLD'S PHASES (the hooks: c_play.js book() and
        applyPhase() call worldPhase, d_play.js's frame calls worldFrame, its reset worldReset). Each person at the station of
@@ -87,7 +92,7 @@
     }
     function worldFrame(wdt, st) {
       peopleTick(wdt, st !== 'cine');
-      if (st !== 'cine') { facePlay(); peopleLevels(); lodTick(); }
+      if (st !== 'cine') { facePlay(wdt); peopleLevels(); lodTick(); }
     }
     function worldReset() { worldAt = null; worldRest(); worldPhase('room', false); }
     /* ================================================================ THE PEOPLE LIT LIKE FILM (R32 and R33, 21 Dec 2026: the
@@ -112,6 +117,25 @@
        The rim gave 0.4 of itself to any surface seen edge-on, whichever way it faced, and the underside of a jaw is seen
        edge-on from eye level. A back light lights only what faces it, and nothing facing the floor: the rim now by how much the
        surface faces the light behind her, and none on what faces down) */
+    /* THE PEOPLE IN THE CABIN LIT BY THE CABIN (R69, 22 Dec 2026): each of its lamps' light as it falls where they sit, six ways, a head's and
+       a lap's (baked with the cabin: b_world.js CAB.cube), and the street lamps' moving patches through the windows' own shapes; the world's own
+       lights off them there (`uCabOn` 0..1). Skin turns the light a little past its edge, warmer there, as skin does */
+    const cabU = () => ({ on: { value: 0 }, a0: { value: [0, 1, 2, 3, 4, 5].map(() => new THREE.Vector3()) }, a1: { value: [0, 1, 2, 3, 4, 5].map(() => new THREE.Vector3()) } });
+    const cabSkin = function (sh, U) {
+      const K = WORLD.CAB; sh.uniforms.uCabOn = U.on; sh.uniforms.uA0 = U.a0; sh.uniforms.uA1 = U.a1; sh.uniforms.uCabInv = K.inv; sh.uniforms.uWin = K.win; sh.uniforms.uLP = K.LP; sh.uniforms.uLC = K.LC;
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform mat4 uCabInv;\nvarying vec3 vCabP;').replace('#include <project_vertex>', '#include <project_vertex>\nvCabP = (uCabInv * modelMatrix * vec4(transformed, 1.0)).xyz;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uCabOn;\nuniform vec3 uA0[6];\nuniform vec3 uA1[6];\nuniform mat4 uCabInv;\nvarying vec3 vCabP;\n' + WORLD.CABGLSL)
+        .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\nreflectedLight.directDiffuse *= 1.0 - uCabOn; reflectedLight.indirectDiffuse *= 1.0 - uCabOn; reflectedLight.directSpecular *= 1.0 - uCabOn; reflectedLight.indirectSpecular *= 1.0 - uCabOn;\n'
+          + 'if (uCabOn > 0.001) { vec3 n = normalize((uCabInv * vec4(inverseTransformDirection(normal, viewMatrix), 0.0)).xyz), v = normalize((uCabInv * vec4(inverseTransformDirection(normalize(vViewPosition), viewMatrix), 0.0)).xyz), q = n * n; float h = smoothstep(0.86, 1.16, vCabP.y);\n'
+          + '  vec3 e0 = q.x * (n.x < 0.0 ? uA0[0] : uA0[1]) + q.y * (n.y < 0.0 ? uA0[2] : uA0[3]) + q.z * (n.z < 0.0 ? uA0[4] : uA0[5]), e1 = q.x * (n.x < 0.0 ? uA1[0] : uA1[1]) + q.y * (n.y < 0.0 ? uA1[2] : uA1[3]) + q.z * (n.z < 0.0 ? uA1[4] : uA1[5]), E = mix(e1, e0, h), S = vec3(0.0);\n'
+          + '  float rim = pow(1.0 - max(dot(n, v), 0.0), 4.0); S += E * rim * 0.35;\n'
+          + '  for (int i = 0; i < 2; i++) { vec3 l = uLP[i] - vCabP; float d2 = dot(l, l); l *= inversesqrt(d2); float nl = dot(n, l); vec3 w = clamp((vec3(nl) + vec3(0.34, 0.20, 0.14)) / vec3(1.34, 1.20, 1.14), 0.0, 1.0); float o = cabOpen(vCabP, l) * 60.0 / d2; E += uLC[i] * w * o; S += uLC[i] * o * (0.05 * pow(max(dot(n, normalize(l + v)), 0.0), 26.0) + rim * max(nl + 0.25, 0.0) * 0.22); }\n'
+          + '  reflectedLight.indirectDiffuse += diffuseColor.rgb * E * uCabOn; reflectedLight.indirectSpecular += S * uCabOn; }'); };
+    /* who sits in it this frame: `list` { cheryl: 'her', driver: 'drv', zavier: 'him' }; null for nobody */
+    function cabPeople(list) {
+      const K = WORLD.CAB; for (const n in cast) { const P = cast[n]; if (!P || !P.cabU) continue; const w = list && list[n], cu = w && K.cube && K.cube[w]; P.cabU.on.value = cu ? 1 : 0; if (!cu) continue;
+        for (const [a, q] of [[P.cabU.a0.value, cu[0]], [P.cabU.a1.value, cu[1]]]) for (let i = 0; i < 6; i++) { a[i].set(0, 0, 0); for (let l = 0; l < 8; l++) { const c = K.C.value[l], s = K.scale[l] || 1, k = q[l][i] / s; a[i].x += c.x * k; a[i].y += c.y * k; a[i].z += c.z * k; } } }
+    }
     /* each place's rim (its colour from behind) and key (the lamp's warmth), as the plan's 4.4 colours them: warm rooms and
        corridors, the city's blue through the glass, the street's teal and sodium, the morning's daylight */
     const FILMLIGHT = {
@@ -133,7 +157,8 @@
       P.group.traverse(o => { if (!o.isMesh || !o.material) return; for (const m of (Array.isArray(o.material) ? o.material : [o.material])) {
         if (!m.isMeshStandardMaterial || m.userData.flHook) continue;
         const prev = m.onBeforeCompile, pk = prev ? String(prev) : '', pkey = m.customProgramCacheKey ? m.customProgramCacheKey() : '';
-        m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); filmHook.call(this, sh); };
+        const cu = P.cabU || (P.cabU = cabU());
+        m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); filmHook.call(this, sh); cabSkin.call(this, sh, cu); };
         m.customProgramCacheKey = () => 'filmLight:' + pkey + '|' + pk;
         /* (build 129's pictures: a hairline gap along her jaw, where two pieces of the generated skin meet, let the lit shop
            behind her through as a broken white line once the street was lit behind her. Both faces of every surface drawn:

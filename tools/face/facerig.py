@@ -273,7 +273,11 @@ for E in EYES:
     co_, *_ = np.linalg.lstsq(M_(B_, qy_[B_]), z[B_], rcond=None); al_ = np.arange(len(x)); zb_ = M_(al_, ny - E['cy']) @ co_ + 0.0008 * np.sin(np.pi * np.clip(u, 0.02, 0.98)) ** 0.5; t_ = np.clip((ny - My) / np.maximum(Cy - My, 1e-5), 0, 1)
     k_ = smo((t_ - 0.45) / 0.55); sd_ = smo((0.5 - np.abs(np.clip(u, 0, 1) - 0.5)) / 0.12); lz_ = np.maximum(zb_, zs(x, np.clip(ny, None, None))) if False else zb_ * (1 - k_) + np.where(np.isnan(zs(x, ny)), z, zs(x, ny)) * k_; lz_ = nz * (1 - sd_) + lz_ * sd_
     nz = np.where(lid, lz_, np.where(ball, nz - 0.0016 * win, np.where(lo, nz + 0.2 * mm * win, z))); nz = z + (nz - z) * win
-    d = np.zeros((len(ids), 3)); d[:, 1] = ny - y; d[:, 2] = nz - z; MD[ids, mi['blink']] = d
+    d = np.zeros((len(ids), 3)); d[:, 1] = ny - y; d[:, 2] = nz - z
+    # (the lid's own move made even over it: at a narrow corner the stretch and the ball's surface met in a fold, his right eye's)
+    r_ = np.full(nu, -1); r_[ids] = np.arange(len(ids)); sk_ = ~(ball | lo); As = _A[ids][:, ids]; Ws = sp.diags(sk_.astype(float)); As = Ws @ As @ Ws; ds = np.maximum(np.asarray(As.sum(1)).ravel(), 1); edge_ = lid & (y < Uy + 0.0006)
+    for _ in range(14): q_ = (As @ d) / ds[:, None]; m_ = lid & ~edge_; d[m_] = 0.45 * d[m_] + 0.55 * q_[m_]
+    MD[ids, mi['blink']] = d
     # the upper lid raised (fear): the lid's edge up, its fold folding over it
     dy = 1.5 * mm * a ** 0.8 * lid * win + 0.0 * y; MD[ids, mi['lidUp'], 1] = dy; bl = ball & (y > Uy - 0.0022); MD[ids[bl], mi['lidUp'], 1] = (1.5 * mm * smo(1 - (Uy - y) / 0.0022) * win)[bl]
     # his gaze: the painted eye slides under the lids over its own ball
@@ -331,15 +335,16 @@ def tongue():
         X = a * w_; rows.append((np.stack([XM + X, np.full(15, float(lipY(XM)) + dy) - 0.0032 * a ** 2 - 0.0008 * np.exp(-(a / 0.12) ** 2), np.full(15, ZLIP + dz) - 0.003 * a ** 2], 1), np.array([0.42, 0.16, 0.15]) * k, 0.92))
     return strip(rows)
 add(tongue())
-nMouth = sum(len(v) for v in MV); LASH = []
+import os
+LASHK = float(os.environ.get('LASH', '1')); nMouth = sum(len(v) for v in MV); LASH = []                # (LASH=0.5: a man's, short)
 rs = np.random.RandomState(7)
 def lashes(E):                                         # each a blade of two triangles: root on the lid's edge, up and out, longer to the outer corner
     ids = np.where(fru & (np.abs(U[:, 0] - (E['x0'] + E['x1']) / 2) < E['w'] * 0.75) & (np.abs(U[:, 1] - E['cy']) < 0.02))[0]; Q = U[ids]; V, C, T, R = [], [], [], []
-    n = 58; outer = E['s']
+    n = int(58 * min(1.0, 0.45 + 0.55 * LASHK)); outer = E['s']
     for i in range(n):
         u = (i + 0.5 + rs.uniform(-0.35, 0.35)) / n; u = 0.05 + 0.95 * u; x = E['x0'] + E['w'] * u; o_ = u if outer > 0 else 1 - u      # 0 at the nose's side, 1 at the ear's
         y = np.interp(x, *E['U']); z = griddata(Q[:, :2], Q[:, 2], [[x, y]], method='nearest')[0]
-        L = (4.0 + 3.6 * o_ ** 0.8 - 1.2 * np.clip((o_ - 0.92) / 0.08, 0, 1)) * mm * rs.uniform(0.82, 1.1) * (0.6 + 0.4 * np.clip(o_ / 0.12, 0, 1)); fan = outer * (o_ - 0.42) * 0.95 + rs.uniform(-0.10, 0.10)
+        L = LASHK * (4.0 + 3.6 * o_ ** 0.8 - 1.2 * np.clip((o_ - 0.92) / 0.08, 0, 1)) * mm * rs.uniform(0.82, 1.1) * (0.6 + 0.4 * np.clip(o_ / 0.12, 0, 1)); fan = outer * (o_ - 0.42) * 0.95 + rs.uniform(-0.10, 0.10)
         root = np.array([x, y + 0.0001, z + 0.0003]); d0 = np.array([fan * 0.8, 0.10, 1.0]); d1 = np.array([fan, 0.95, 0.55]); d0 /= np.linalg.norm(d0); d1 /= np.linalg.norm(d1); w_ = 0.00017
         mid = root + d0 * L * 0.42; tip = mid + d1 * L * 0.60; sx = np.array([w_, 0, 0]); k = len(V); V += [root - sx, root + sx, mid - sx * 0.7, mid + sx * 0.7, tip]; C += [[0.012, 0.009, 0.008]] * 5; T += [[k, k + 1, k + 2], [k + 1, k + 3, k + 2], [k + 2, k + 3, k + 4]]; R += [(x, y)] * 5
     # the lid's own dark line, the lashes' roots: a band 0.5 mm deep along the edge
@@ -367,7 +372,11 @@ for n_, k_, r_, E in LASH:                             # a lash goes where its r
     q = MV[sl]; zr = np.interp(q[:, 0], np.linspace(E['x0'], E['x1'], 9), [q[np.abs(q[:, 0] - x).argsort()[:6], 2].min() for x in np.linspace(E['x0'], E['x1'], 9)]); rx, ry = r_[:, 0], r_[:, 1]
     up = q[:, 1] - ry; MM[sl, mi['blink'], 1] -= 1.55 * np.clip(up, 0, None)                 # (closed, they lie down over the lower lid)
 # ------------------------------------------------------------------ 8 · out: the pieces that move, the rest, the mouth
-F = MD[inv]; mv = (np.abs(F).max(2) > 2e-6).any(1); tm = mv[ix].any(1)
+F = MD[inv]
+# (a strand left between the parted lips, a sliver the cut went round: any triangle in the mouth whose corners the jaw takes more than 2.5 mm apart is a bridge, and goes)
+jd = F[:, mi['jaw']][ix]; far = np.max([np.linalg.norm(jd[:, a] - jd[:, b], axis=1) for a, b in ((0, 1), (1, 2), (2, 0))], axis=0); cp = A['pos'][ix].mean(1)
+br_ = (far > 0.0025) & (np.abs(cp[:, 0] - XM) < HW * 1.05) & (np.abs(cp[:, 1] - lipY(np.clip(cp[:, 0], XL, XR))) < 0.007) & (cp[:, 2] > ZLIP - 0.02); print('bridges between the lips taken away:', int(br_.sum())); ix = ix[~br_]
+mv = (np.abs(F).max(2) > 2e-6).any(1); tm = mv[ix].any(1)
 def piece(sel):
     f = ix[sel]; v = np.unique(f); r = np.full(N, -1, np.int64); r[v] = np.arange(len(v)); return v, r[f]
 vf, tf = piece(tm); vb, tb = piece(~tm); un_ = lambda p: p / SC - np.array([0, 1, 0])

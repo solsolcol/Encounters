@@ -106,5 +106,11 @@
   "key": "w55shopsigns",
   "file": "w55shopsigns.webp",
   "note": "the shops' fascia signs in Thai and English, generic (no brand), and the pharmacy's lit cross (props/shopsigns.py)"
+ },
+ {
+  "group": "the taxi's cabin (22 Dec 2026, R69)",
+  "key": "w55cab",
+  "file": "w55cab.glb",
+  "note": "the taxi's cabin (R69): a real car's inside (\"Volvo S90 Recharge (Free)\" by lazercar, CC BY 4.0), right-hand drive, a taxi's things added, eight lamps' light baked at every point (masters/v33.0/cab)"
  }
 ]

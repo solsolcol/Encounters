@@ -3022,133 +3022,119 @@
     /* (a probe's read: who is on the street, where, and whether each has landed) */
     function streetPeopleRead() { return PPL55.list.map(X => ({ who: X.who, kind: X.kind, ready: X.ready, shown: X.g.visible, speed: X.paceRead || null,
       at: X.g.visible ? [+X.g.position.x.toFixed(2), +X.g.position.y.toFixed(2), +X.g.position.z.toFixed(2)] : null })); }
-    /* ================================================================ (M7) THE TAXI'S BACK SEAT (the plan's 8, F0: "The back
-       seat of a taxi at night; the city's lights streaming over the window; Cheryl beside him, her phone's light on her
-       face"). It had never been built: build 40's opening began on the porch. A Bangkok taxi's cabin drawn here, DRIVEN ALONG
-       THE STREET'S NEAR LANE toward the hotel on the film's own clock (cabAt), so what streams past its windows is the street
-       itself: the shophouses beside her window, the lamps and the viaduct's piers ahead. Its frame: the car faces its own -z,
-       its right (+x) the driver's side as Thailand drives; its origin on the road. Its light (never a light: v15.1): a band of
-       the sodium lamps' warm light running back over its surfaces as each lamp passes overhead (its place along the road,
-       episode 4 chapter 1's way written again for a cabin that moves through a real street), and under it the city's glow on
-       what faces up or toward a window. Its front seats are episode 4 chapter 1's (declared: WORLD_REUSE); the rest drawn
-       here: the floor's mats, the roof's pale lining, the doors to the belt line with their armrests and handles, the
-       pillars, the rear bench and its headrests, the dashboard and its console, the wheel, the meter's red figures, the mirror
-       and a jasmine garland hanging from it (a Bangkok taxi's), the glass */
-    const CAB = { W: 0.75, FLOOR: 0.3, ROOF: 1.55, z: ST.road[0] + 2.3, eye: [0.36, 1.31, 0.6], her: [-0.37, 1.19, 0.62], drv: [0.37, 1.24, -0.56],
-                  inv: { value: new THREE.Matrix4() }, band: { value: -9 }, sweep: [], x: 0, th: 0 };
-    const cabG = new THREE.Group(); cabG.name = "the taxi's back seat (F0)"; cabG.visible = false; gL.add(cabG);
-    const cabBand = function (sh) {
-      sh.uniforms.uCabInv = CAB.inv; sh.uniforms.uBand = CAB.band;
-      sh.uniforms.uGlow = { value: (this.userData && this.userData.glow) || new THREE.Color(0, 0, 0) };
-      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform mat4 uCabInv;\nvarying float vCabZ;')
-        .replace('#include <project_vertex>', '#include <project_vertex>\nvCabZ = (uCabInv * modelMatrix * vec4(transformed, 1.0)).z;');
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vCabZ;\nuniform float uBand;\nuniform vec3 uGlow;')
-        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ vec3 nW = inverseTransformDirection(normal, viewMatrix); float sw = (vCabZ - uBand) / 0.55;\n'
-          + '  totalEmissiveRadiance *= exp(-sw * sw) * (0.15 + 0.85 * max(nW.y, 0.0) + 0.35 * abs(nW.z));\n'
-          + '  totalEmissiveRadiance += uGlow * (0.55 + 0.45 * abs(nW.z) + 0.6 * max(nW.y, 0.0)); }');
-    };
-    const cabM = (o, gl) => { const m = M(o); m.userData.glow = new THREE.Color(gl[0], gl[1], gl[2]); m.onBeforeCompile = cabBand; CAB.sweep.push(m); return m; };
-    const mCabSeat = cabM({ color: 0x2c2825, roughness: 0.93 }, [0.009, 0.008, 0.0075]), mCabPanel = cabM({ color: 0x2e2d30, roughness: 0.72 }, [0.009, 0.0085, 0.009]);
-    const mCabLiner = cabM({ color: 0x8c877e, roughness: 0.96 }, [0.022, 0.02, 0.019]), mCabDash = cabM({ color: 0x161618, roughness: 0.62 }, [0.006, 0.0055, 0.0055]);
-    const mCabMat = cabM({ color: 0x1c1b1c, roughness: 0.98 }, [0.005, 0.005, 0.005]), mCabChrome = M({ color: 0x9aa0a6, roughness: 0.28, metalness: 0.9 });
-    const mCabGlass = M({ color: 0x0a1016, roughness: 0.06, metalness: 0.2, transparent: true, opacity: 0.16, depthWrite: false });
-    { const W = CAB.W, CFL = CAB.FLOOR, RF = CAB.ROOF;
-      const cm = (g, m, x, y, z, p = cabG) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); p.add(o); return o; };
-      /* the floor and its mats, the roof's lining */
-      rbox(mCabMat, 0, CFL - 0.01, -0.35, 2 * W, 0.02, 3.3, 0.004);
-      for (const sx of [-1, 1]) rbox(mCabMat, sx * 0.37, CFL + 0.006, 0.2, 0.52, 0.012, 0.5, 0.01);
-      rbox(mCabLiner, 0, RF + 0.012, -0.12, 2 * W + 0.04, 0.03, 2.5, 0.012);
-      for (const sx of [-1, 1]) {
-        rbox(mCabPanel, sx * (W + 0.02), CFL + 0.34, -0.25, 0.06, 0.68, 2.72, 0.02);            // the doors below the windows
-        rbox(mCabPanel, sx * W, 0.99, -0.25, 0.09, 0.05, 2.72, 0.016);                          // the belt line's sill
-        rbox(mCabPanel, sx * (W + 0.01), 1.27, -0.12, 0.08, 0.56, 0.12, 0.02);                  // the B-pillar
-        rbox(mCabPanel, sx * (W + 0.01), 1.27, 0.95, 0.08, 0.56, 0.22, 0.02);                   // the C-pillar
-        rbox(mCabPanel, sx * (W - 0.05), 0.86, 0.42, 0.1, 0.05, 0.5, 0.02);                     // the rear arm rest
-        rbox(mCabPanel, sx * (W - 0.05), 0.86, -0.62, 0.1, 0.05, 0.45, 0.02);                   // the front arm rest
-        rbox(mCabChrome, sx * (W - 0.005), 0.97, 0.22, 0.012, 0.03, 0.12, 0.006);               // the rear door's handle
-        rbox(mCabChrome, sx * (W - 0.005), 0.97, -0.82, 0.012, 0.03, 0.12, 0.006);              // the front door's handle
-        rbox(mCabSeat, sx * 0.36, 1.37, 1.0, 0.25, 0.17, 0.1, 0.045);                           // the rear headrests
-        rbox(mCabChrome, sx * 0.36 - 0.06, 1.26, 1.0, 0.014, 0.08, 0.014, 0.004); rbox(mCabChrome, sx * 0.36 + 0.06, 1.26, 1.0, 0.014, 0.08, 0.014, 0.004); }
-      /* the rear bench, its cushion and back; the parcel shelf and the rear glass behind it */
-      rbox(mCabSeat, 0, 0.6, 0.62, 1.44, 0.18, 0.58, 0.05);
-      { const rb = cm(new THREE.BoxGeometry(1.44, 0.64, 0.15), mCabSeat, 0, 0.98, 0.95); rb.rotation.x = -0.18;
-        const roll = cm(new THREE.CylinderGeometry(0.075, 0.075, 1.44, 16), mCabSeat, 0, 1.29, 1.0); roll.rotation.z = Math.PI / 2; }
-      rbox(mCabPanel, 0, 1.2, 1.18, 2 * W, 0.04, 0.32, 0.01);
-      { const rg = cm(new THREE.PlaneGeometry(2 * W - 0.1, 0.42), mCabGlass, 0, 1.4, 1.27); rg.rotation.x = -0.9; }
-      /* the dashboard, its face and the console between the front seats */
-      rbox(mCabDash, 0, 0.98, -1.42, 2 * W, 0.1, 0.5, 0.03); rbox(mCabDash, 0, 0.77, -1.2, 2 * W, 0.36, 0.07, 0.02);
-      rbox(mCabDash, 0, 0.52, -0.74, 0.26, 0.42, 0.72, 0.03);
-      /* the meter on the dash's middle, its red figures toward the back */
-      rbox(mCabDash, -0.06, 1.07, -1.27, 0.2, 0.07, 0.11, 0.012);
-      { const cv = document.createElement('canvas'); cv.width = 128; cv.height = 48; const x = cv.getContext('2d');
-        x.fillStyle = '#0a0202'; x.fillRect(0, 0, 128, 48); x.fillStyle = '#ff3a22'; x.font = 'bold 34px monospace'; x.textAlign = 'right'; x.fillText('62.00', 122, 38);
-        const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; madeTex.push(t);
-        const mt = cm(new THREE.PlaneGeometry(0.17, 0.055), B({ map: t, toneMapped: false }), -0.06, 1.075, -1.213); mt.rotation.x = -0.15; }
-      /* the wheel on the driver's side */
-      { const wg = new THREE.Group(); wg.position.set(0.37, 0.95, -0.98); wg.rotation.x = -0.44; cabG.add(wg);
-        wg.add(new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.018, 8, 36), mCabDash));
-        const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.05, 14), mCabDash); hub.rotation.x = Math.PI / 2; wg.add(hub); }
-      /* the glass: the windscreen, the four side windows (faint: the street seen through them) */
-      /* (R33, the AAA pass's A4) THE RAIN ON ITS GLASS: the drops the rain has just left on the side windows, and a few the
-         wipers missed on the windscreen, each lit as a street lamp passes over the cab (cabAt: its band's own k) and creeping
-         back along the glass with the cab's going, a function of the film's clock; a card 1 cm inside each pane */
-      const [dc, dx2] = wCanvas(512, 256), dr = rng(55410); dx2.clearRect(0, 0, 512, 256);
-      for (let i = 0; i < 300; i++) { const px = dr() * 512, py = dr() * 256, rr = 1.2 + Math.pow(dr(), 2.2) * 5.5;
-        dx2.strokeStyle = `rgba(255,255,255,${(0.16 + dr() * 0.2).toFixed(3)})`; dx2.lineWidth = 0.8; dx2.beginPath(); dx2.arc(px, py, rr, 0, Math.PI * 2); dx2.stroke();
-        const gd = dx2.createRadialGradient(px, py + rr * 0.35, 0, px, py + rr * 0.35, rr * 0.55); gd.addColorStop(0, `rgba(255,255,255,${(0.55 + dr() * 0.45).toFixed(3)})`); gd.addColorStop(1, 'rgba(255,255,255,0)');
-        dx2.fillStyle = gd; dx2.fillRect(px - rr, py - rr, rr * 2, rr * 2); }
-      for (let i = 0; i < 26; i++) { const px = dr() * 512, py = dr() * 200, len = 14 + dr() * 50;
-        const gd = dx2.createLinearGradient(px, py, px + len * 0.9, py + len * 0.3); gd.addColorStop(0, 'rgba(255,255,255,0)'); gd.addColorStop(1, `rgba(255,255,255,${(0.22 + dr() * 0.2).toFixed(3)})`);
-        dx2.strokeStyle = gd; dx2.lineWidth = 1.1; dx2.beginPath(); dx2.moveTo(px, py); dx2.lineTo(px + len * 0.9, py + len * 0.3); dx2.stroke(); }
-      const dropT = tex(done(THREE, dc, true));
-      const mDrops = B({ map: dropT, color: 0xffd8a8, transparent: true, opacity: 0.3, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
-      const mDropsW = B({ map: dropT, color: 0xffd8a8, transparent: true, opacity: 0.12, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
-      CAB.drops = { t: dropT, m: mDrops, w: mDropsW };
-      const dropCard = (wd, ht, m, parent, z) => { const g = new THREE.PlaneGeometry(wd, ht); owned.push(g);
-        const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * wd, uv.getY(i) * ht * 2);
-        const q = new THREE.Mesh(g, m); q.position.z = z; q.renderOrder = 3; parent.add(q); };
-      { const ws = cm(new THREE.PlaneGeometry(2 * W, 0.7), mCabGlass, 0, 1.26, -1.47); ws.rotation.x = 0.86;
-        dropCard(2 * W, 0.7, mDropsW, ws, 0.012);
-        for (const sx of [-1, 1]) for (const [zc, wl] of [[0.4, 0.9], [-0.6, 0.86]]) { const g = cm(new THREE.PlaneGeometry(wl, 0.46), mCabGlass, sx * (W + 0.012), 1.24, zc); g.rotation.y = sx * Math.PI / 2;
-          dropCard(wl, 0.46, mDrops, g, -0.01); }
-        for (const sx of [-1, 1]) { const ap = cm(new THREE.BoxGeometry(0.07, 0.74, 0.07), mCabPanel, sx * (W - 0.03), 1.24, -1.46); ap.rotation.x = 0.86; } }
-      /* the mirror on its stem and the jasmine garland hanging from it: a loop of white buds, a red rose at its foot, two
-         ribbons (CAB.garland swings with the road) */
-      rbox(mCabDash, 0, 1.37, -1.3, 0.24, 0.07, 0.035, 0.015); rbox(mCabDash, 0, 1.46, -1.33, 0.02, 0.14, 0.02, 0.006);
-      { const gg = new THREE.Group(); gg.position.set(0, 1.335, -1.29); cabG.add(gg); CAB.garland = gg;
-        const bud = new THREE.SphereGeometry(0.0075, 8, 6), mBud = M({ color: 0xf2eee2, roughness: 0.6, emissive: 0x1a1a16 });
-        const N = 34, im = new THREE.InstancedMesh(bud, mBud, N), mm = new THREE.Matrix4();
-        for (let i = 0; i < N; i++) { const a = (i / (N - 1)) * Math.PI * 2, r = 0.032; const bx = Math.sin(a) * r, by = -0.06 + Math.cos(a) * 0.06;
-          mm.makeTranslation(bx, by, 0.004 * Math.sin(a * 3.0)); im.setMatrixAt(i, mm); }
-        im.instanceMatrix.needsUpdate = true; gg.add(im);
-        const rose = new THREE.Mesh(new THREE.SphereGeometry(0.014, 10, 8), M({ color: 0x8e1018, roughness: 0.7, emissive: 0x1a0204 })); rose.position.set(0, -0.128, 0); gg.add(rose);
-        for (const [rx, col] of [[-0.008, 0x2f8a3a], [0.008, 0xd8b24a]]) { const rbn = new THREE.Mesh(new THREE.PlaneGeometry(0.012, 0.09), M({ color: col, roughness: 0.6, side: THREE.DoubleSide }));
-          rbn.position.set(rx, -0.185, 0.002); gg.add(rbn); } }
-      /* (build 45: the phone's light was a glow hung in the air in front of her, a ball of light where no phone is; her
-         phone stays under the frame, its light only on her face: c_yfilm.js phoneLight) */
-      flush(cabG);
-      /* its front seats: episode 4 chapter 1's, the passing light riding them too */
-      for (const sx of [-1, 1]) place('cabSeat' + (sx > 0 ? 'R' : 'L'), 'e4seat', sx * 0.37, CFL, -0.52, 0, { parent: cabG, done: (m) => {
-        m.traverse(o => { if (o.isMesh && o.material) { o.material.userData.glow = new THREE.Color(0.0075, 0.0065, 0.0065); o.material.onBeforeCompile = cabBand; o.material.needsUpdate = true; CAB.sweep.push(o.material); } }); } });
+    /* ================================================================ THE TAXI'S CABIN (R69, 22 Dec 2026: "The car interior is
+       also no fully built": it had been boxes drawn here). A REAL CAR'S INSIDE now (assets/w55cab.glb, masters/v33.0/cab: "Volvo S90
+       Recharge (Free)" by lazercar, CC BY, credited: its outside, badges and glass roof gone, turned to right-hand drive, a taxi's meter, its map, the
+       jasmine garland and the plates on its back doors added), DRIVEN ALONG THE STREET'S NEAR LANE toward the hotel on the film's own
+       clock (cabAt), so what streams past its windows is the street itself. Its frame: the car faces its own -z, its right (+x) the driver's side
+       as Thailand drives; its origin on the road.
+       ITS LIGHT: never a light added on screen (v15.1). Eight lamps were baked one at a time in Blender with all their bounces off its
+       own leather (what shines in from the left, the right, ahead, behind, above; its dash, its meter, her phone), each point carrying its share of
+       each: here every lamp has its own colour from moment to moment, so a shop's pink sign going by lights the whole cabin pink from
+       its side. On top of them the street's own lamps, going over one after another: their light comes in through the shapes of
+       the windows themselves (`win`, the panes' own outlines), so its patches slide back over the seats, the roof and the faces.
+       The people in it are lit by the very same (CABGLSL, c_cast.js cabSkin): each lamp's light six ways where they sit, and the same moving patches */
+    const CAB = { z: ST.road[0] + 2.3, eye: [0.38, 1.25, 0.86], her: [-0.39, 1.2, 0.9], him: [0.39, 1.24, 0.9], drv: [0.4, 1.23, -0.04],
+                  inv: { value: new THREE.Matrix4() }, C: { value: [] }, W: { value: [] }, LP: { value: [new THREE.Vector3(0, 6, -9), new THREE.Vector3(0, 6, 9)] }, LC: { value: [new THREE.Vector3(), new THREE.Vector3()] },
+                  win: { value: null }, eyeV: { value: new THREE.Vector3() }, tm: { value: 0 }, scale: [1, 1, 1, 1, 1, 1, 1, 1], cube: null, x: 0, th: 0, ready: false, phone: 0, brake: 0, train: 0 };
+    for (let i = 0; i < 8; i++) CAB.C.value.push(new THREE.Vector3()); for (let i = 0; i < 5; i++) CAB.W.value.push(new THREE.Vector3());
+    const cabG = new THREE.Group(); cabG.name = "the taxi's cabin (F0)"; cabG.visible = false; gL.add(cabG);
+    /* how far a way from a point of the cabin is open to the night (0..1): through the side windows, the windscreen, the rear glass */
+    const CABGLSL = 'uniform sampler2D uWin;\nuniform vec3 uLP[2];\nuniform vec3 uLC[2];\n'
+      + 'float cabSide(vec3 P, vec3 l) { float s = l.x < 0.0 ? -1.0 : 1.0, t = (s * 0.80 - P.x) / (abs(l.x) < 1e-4 ? s * 1e-4 : l.x); if (t < 0.0) return 0.0; vec3 h = P + l * t; vec2 u = vec2((h.z + 0.80) / 2.30, (h.y - 1.05) / 0.45); return any(lessThan(u, vec2(0.0))) || any(greaterThan(u, vec2(1.0))) ? 0.0 : texture2D(uWin, vec2(u.x, u.y)).r; }\n'
+      + 'float cabPane(vec3 P, vec3 l, vec2 A, vec2 D, float len, float hw, int c) { vec3 n = normalize(vec3(0.0, abs(D.y), -D.x * sign(D.y))); float d = dot(n, l); if (abs(d) < 1e-4) return 0.0; float t = dot(n, vec3(0.0, A) - P) / d; if (t < 0.0) return 0.0; vec3 h = P + l * t;\n'
+      + '  vec2 u = vec2(h.x / hw * 0.5 + 0.5, dot(h.yz - A, D) / len); if (any(lessThan(u, vec2(0.0))) || any(greaterThan(u, vec2(1.0)))) return 0.0; vec3 m = texture2D(uWin, u).rgb; return c == 1 ? m.g : m.b; }\n'
+      + 'float cabFront(vec3 P, vec3 l) { return cabPane(P, l, vec2(1.068, -1.244), vec2(0.4022, 0.9156), 0.9797, 0.76, 1); }\n'
+      + 'float cabBack(vec3 P, vec3 l) { return cabPane(P, l, vec2(1.168, 2.064), vec2(0.3255, -0.9455), 0.8694, 0.68, 2); }\n'
+      + 'float cabOpen(vec3 P, vec3 l) { float a = cabSide(P, l); return max(a, l.z < 0.0 ? cabFront(P, l) : cabBack(P, l)); }\n';
+    const cabMat = (extra) => new THREE.ShaderMaterial(Object.assign({
+      uniforms: { uMap: { value: null }, uNr: { value: null }, uCabInv: CAB.inv, uC: CAB.C, uW: CAB.W, uWin: CAB.win, uLP: CAB.LP, uLC: CAB.LC, uEye: CAB.eyeV },
+      vertexShader: 'attribute vec4 _l0;\nattribute vec4 _l1;\nuniform mat4 uCabInv;\nvarying vec2 vU;\nvarying vec3 vP;\nvarying vec3 vN;\nvarying vec4 vA;\nvarying vec4 vB;\n'
+        + 'void main() { vU = uv; vec4 w = modelMatrix * vec4(position, 1.0); vP = (uCabInv * w).xyz; vN = mat3(uCabInv) * (mat3(modelMatrix) * normal); vA = _l0 * _l0; vB = _l1 * _l1; gl_Position = projectionMatrix * viewMatrix * w; }',
+      fragmentShader: '#include <common>\nuniform sampler2D uMap;\nuniform sampler2D uNr;\nuniform vec3 uC[8];\nuniform vec3 uW[5];\nuniform vec3 uEye;\nvarying vec2 vU;\nvarying vec3 vP;\nvarying vec3 vN;\nvarying vec4 vA;\nvarying vec4 vB;\n' + CABGLSL
+        + 'float bn(vec3 N, vec3 G, vec3 d) { return (0.40 + max(dot(N, d), 0.0)) / (0.40 + max(dot(G, d), 0.0)); }\n'
+        + 'void main() {\n  vec4 T = texture2D(uMap, vU); vec3 q = texture2D(uNr, vU).rgb; vec3 V = normalize(uEye - vP), G = normalize(vN); if (dot(G, V) < 0.0) G = -G;\n'
+        + '  vec3 p0 = dFdx(vP), p1 = dFdy(vP); vec2 s0 = dFdx(vU), s1 = dFdy(vU); vec3 b1 = cross(p1, G), b0 = cross(G, p0), Tx = b1 * s0.x + b0 * s1.x, Ty = b1 * s0.y + b0 * s1.y; float dm = max(dot(Tx, Tx), dot(Ty, Ty)), sc = dm == 0.0 ? 0.0 : inversesqrt(dm) * (dot(cross(p0, p1), G) < 0.0 ? -1.0 : 1.0);\n'
+        + '  vec2 m = q.xy * 2.0 - 1.0; vec3 N = normalize(Tx * (m.x * sc) + Ty * (m.y * sc) + G * sqrt(max(0.05, 1.0 - dot(m, m))));\n'
+        + '  vec3 E = uC[0] * vA.x * bn(N, G, vec3(-1.0, 0.0, 0.0)) + uC[1] * vA.y * bn(N, G, vec3(1.0, 0.0, 0.0)) + uC[2] * vA.z * bn(N, G, vec3(0.0, 0.2, -0.98)) + uC[3] * vA.w * bn(N, G, vec3(0.0, 0.2, 0.98)) + uC[4] * vB.x * bn(N, G, vec3(0.0, 1.0, 0.0)) + uC[5] * vB.y + uC[6] * vB.z + uC[7] * vB.w;\n'
+        + '  float ro = clamp(q.b, 0.06, 1.0), al = ro * ro, sm = 1.0 - ro, nv = max(dot(N, V), 1e-3); vec3 F0 = mix(vec3(0.04), T.rgb, T.a), F = F0 + (max(vec3(sm), F0) - F0) * pow(1.0 - nv, 5.0), S = vec3(0.0);\n'
+        + '  for (int i = 0; i < 2; i++) { vec3 l = uLP[i] - vP; float d2 = dot(l, l); l *= inversesqrt(d2); float nl = dot(N, l); if (nl > 0.0) { vec3 I = uLC[i] * (nl * 60.0 / d2 * cabOpen(vP, l)); E += I; vec3 h = normalize(l + V); float nh = max(dot(N, h), 0.0), D = al / max(1e-4, (nh * nh * (al * al - 1.0) + 1.0)); S += I * F * min(D * D * 0.25, 30.0); } }\n'
+        + '  vec3 R = reflect(-V, N); float ws = cabSide(vP, R), wf = R.z < 0.0 ? cabFront(vP, R) : 0.0, wb = R.z >= 0.0 ? cabBack(vP, R) : 0.0, up = smoothstep(-0.1, 0.35, R.y);\n'
+        + '  vec3 sees = (R.x < 0.0 ? uW[0] : uW[1]) * (ws * (1.0 - 0.55 * up)) + uW[2] * wf + uW[3] * wb; S += F * mix(E * 0.55, sees + E * 0.18, sm * sm);\n'
+        + '  vec3 c = T.rgb * (1.0 - T.a) * E + S; vec2 px = vec2(vU.x * 4096.0, vU.y * 2048.0);\n'
+        + '  if (px.x > 3072.0 && px.y > 1024.0) { if (px.x < 3584.0 && px.y < 1664.0) c += T.rgb * uW[4].x; else if (px.y > 1700.0 && px.x < 3840.0) c += T.rgb * T.rgb * uW[4].y; }\n'
+        + '  gl_FragColor = vec4(c, 1.0);\n  #include <tonemapping_fragment>\n  #include <colorspace_fragment>\n}' }, extra || {}));
+    /* THE GLASS, wet: beads the rain has just left and runs of it creeping back with the car's going, each a small lens: it shows the lights
+       outside upside down, bright at its foot, dark at its rim, and glints as a street lamp goes over. One drawn sheet: a bead's slope in red
+       and green, its body in blue, the runs in alpha */
+    const wetT = (() => { const N = 512, H = new Float32Array(N * N), B0 = new Float32Array(N * N), r = rng(55410), px = new Uint8Array(N * N * 4);
+      const bead = (cx, cy, R, el) => { const Y = R * el; for (let y = Math.floor(cy - Y - 1); y <= cy + Y + 1; y++) for (let x = Math.floor(cx - R - 1); x <= cx + R + 1; x++) { const u = (x - cx) / R, v = (y - cy) / Y, d = u * u + v * v; if (d >= 1) continue; const i = ((y + N) % N) * N + ((x + N) % N), h = Math.sqrt(1 - d) * R; if (h > H[i]) { H[i] = h; B0[i] = Math.min(1, (1 - d) * 3); } } };
+      for (let i = 0; i < 1500; i++) bead(r() * N, r() * N, 0.8 + Math.pow(r(), 3) * 3.2, 1); for (let i = 0; i < 150; i++) bead(r() * N, r() * N, 2.4 + Math.pow(r(), 2) * 5.2, 1 + r() * 0.35);
+      for (let i = 0; i < 9; i++) { let x = r() * N, y = r() * N; const n = 26 + r() * 60; for (let k = 0; k < n; k++) { bead(x, y, 1.3 + r() * 1.1, 1.2); y += 2.4; x += (r() - 0.5) * 1.5; } bead(x, y, 3.6 + r() * 2.4, 1.25); }
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const i = y * N + x, dx = H[y * N + (x + 1) % N] - H[y * N + (x + N - 1) % N], dy = H[((y + 1) % N) * N + x] - H[((y + N - 1) % N) * N + x], k = 1 / Math.sqrt(dx * dx + dy * dy + 4);
+        px[i * 4] = 127.5 + 127.5 * Math.max(-1, Math.min(1, -dx * k * 1.2)); px[i * 4 + 1] = 127.5 + 127.5 * Math.max(-1, Math.min(1, -dy * k * 1.2)); px[i * 4 + 2] = 255 * B0[i]; px[i * 4 + 3] = 255; }
+      const t = new THREE.DataTexture(px, N, N, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.needsUpdate = true; madeTex.push(t); return t; })();
+    const mWet = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
+      uniforms: { uWet: { value: wetT }, uCabInv: CAB.inv, uW: CAB.W, uLP: CAB.LP, uLC: CAB.LC, uEye: CAB.eyeV, uT: CAB.tm },
+      vertexShader: 'uniform mat4 uCabInv;\nvarying vec2 vU;\nvarying vec3 vP;\nvarying vec3 vN;\nvoid main() { vU = uv; vec4 w = modelMatrix * vec4(position, 1.0); vP = (uCabInv * w).xyz; vN = mat3(uCabInv) * (mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }',
+      fragmentShader: '#include <common>\nuniform sampler2D uWet;\nuniform vec3 uW[5];\nuniform vec3 uLP[2];\nuniform vec3 uLC[2];\nuniform vec3 uEye;\nuniform float uT;\nvarying vec2 vU;\nvarying vec3 vP;\nvarying vec3 vN;\n'
+        + 'void main() { vec3 V = normalize(uEye - vP), G = normalize(vN); if (dot(G, V) < 0.0) G = -G; bool sd = abs(G.x) > 0.6; float s = sd ? sign(vP.x) : 0.0;\n'
+        + '  vec2 u1 = vU * 3.4, u2 = vU * 2.3 + vec2(0.37, 0.61); u2 += sd ? vec2(-uT * 0.030, uT * 0.010) : vec2(0.0, -uT * 0.022); vec4 a = texture2D(uWet, u1), b = texture2D(uWet, u2); float k = max(a.b, b.b); vec2 n = (b.b > a.b ? b.xy : a.xy) * 2.0 - 1.0;\n'
+        + '  vec3 near = sd ? (s < 0.0 ? uW[0] : uW[1]) : (vP.z < 0.0 ? uW[2] : uW[3]); vec3 c = near * (0.10 + 1.15 * smoothstep(-0.15, 0.95, -n.y)) * k;\n'
+        + '  for (int i = 0; i < 2; i++) { vec3 l = normalize(uLP[i] - vP); vec2 q = sd ? vec2(l.z, l.y) : vec2(l.x, l.y); float g = max(dot(normalize(vec3(n * 0.9, 0.5)), normalize(vec3(q, 0.35))), 0.0), d2 = dot(uLP[i] - vP, uLP[i] - vP); c += uLC[i] * (60.0 / d2) * (pow(g, 26.0) * 2.4 * k + 0.012); }\n'
+        + '  float fr = pow(1.0 - max(dot(G, V), 0.0), 4.0); float al = clamp(k * (0.16 + 0.55 * dot(n, n)) + 0.05 + 0.25 * fr, 0.0, 0.8); gl_FragColor = vec4(c, al);\n  #include <tonemapping_fragment>\n  #include <colorspace_fragment>\n}' });
+    /* ITS PINK SIDE (a Bangkok taxi's paint), drawn only while the lens is out beside it, looking in at her window */
+    const mCabSkin = new THREE.ShaderMaterial({ uniforms: { uCabInv: CAB.inv, uW: CAB.W, uLP: CAB.LP, uLC: CAB.LC, uEye: CAB.eyeV },
+      vertexShader: 'uniform mat4 uCabInv;\nvarying float vD;\nvarying vec3 vP;\nvarying vec3 vN;\nvoid main() { vD = uv.x; vec4 w = modelMatrix * vec4(position, 1.0); vP = (uCabInv * w).xyz; vN = mat3(uCabInv) * (mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }',
+      fragmentShader: '#include <common>\nuniform vec3 uW[5];\nuniform vec3 uLP[2];\nuniform vec3 uLC[2];\nuniform vec3 uEye;\nvarying float vD;\nvarying vec3 vP;\nvarying vec3 vN;\n'
+        + 'void main() { vec3 V = normalize(uEye - vP), N = normalize(vN); if (dot(N, V) < 0.0) N = -N; vec3 b = vD > 0.5 ? vec3(0.018) : vec3(0.72, 0.055, 0.20), R = reflect(-V, N); float f = 0.045 + 0.955 * pow(1.0 - max(dot(N, V), 0.0), 5.0);\n'
+        + '  vec3 E = uW[0] * (0.30 + 0.70 * max(-N.x, 0.0)) + vec3(0.012, 0.014, 0.022) * (0.5 + 0.5 * N.y); vec3 env = uW[0] * 1.5 * smoothstep(-0.25, 0.05, R.y) * (1.0 - smoothstep(0.35, 0.9, R.y)) + vec3(0.02, 0.024, 0.04); vec3 S = env * f;\n'
+        + '  for (int i = 0; i < 2; i++) { vec3 l = uLP[i] - vP; float d2 = dot(l, l); l *= inversesqrt(d2); float k = 60.0 / d2, nl = max(dot(N, l), 0.0), nh = max(dot(N, normalize(l + V)), 0.0); E += uLC[i] * nl * k; S += uLC[i] * k * nl * (pow(nh, 420.0) * 9.0 + pow(nh, 40.0) * 0.25); }\n'
+        + '  gl_FragColor = vec4(b * E + S, 1.0);\n  #include <tonemapping_fragment>\n  #include <colorspace_fragment>\n}' });
+    { const g = place('cab', 'w55cab', 0, 0, 0, 0, { parent: cabG, done: (m) => { const mc = cabMat(), ud = m.userData && m.userData.lamps ? m.userData : (m.children[0] && m.children[0].userData.lamps ? m.children[0].userData : null); let d = ud;
+        m.traverse(o => { if (!d && o.userData && o.userData.lamps) d = o.userData; });
+        m.traverse(o => { if (!o.isMesh) return; const s = o.material, nm = (s && s.name) || o.name; o.castShadow = o.receiveShadow = false; o.frustumCulled = false;
+          if (nm === 'win') { CAB.win.value = s.map; s.map.colorSpace = THREE.NoColorSpace; s.map.generateMipmaps = false; s.map.minFilter = THREE.LinearFilter; s.map.wrapS = s.map.wrapT = THREE.ClampToEdgeWrapping; s.map.needsUpdate = true; o.visible = false; return; }
+          if (nm === 'glass') { o.material = mWet; o.renderOrder = 3; return; }
+          if (nm === 'skin') { o.material = mCabSkin; CAB.skin = o; o.visible = false; return; }
+          if (s.map) { mc.uniforms.uMap.value = s.map; s.map.anisotropy = 4; } if (s.normalMap) { mc.uniforms.uNr.value = s.normalMap; s.normalMap.anisotropy = 4; } o.material = mc; if (/garland/.test(o.name)) CAB.garland = o; });
+        if (d) { CAB.scale = d.scale; CAB.cube = d.cube; if (CAB.garland && d.garland) { const h = new THREE.Group(); h.position.fromArray(d.garland); const p = CAB.garland.parent; p.add(h); h.add(CAB.garland); CAB.garland.position.set(0, 0, 0); CAB.garland = h; } }
+        CAB.ready = true; } }); void g; }
+    /* WHAT THE CABIN'S LAMPS ARE, a moment at a time. The shops on her side, each front its own colour as wide as a shophouse (5.5 m), the
+       next one's taking over as it goes by; the far side of the road with a car's headlamps coming the other way; the road ahead, red
+       when the driver brakes; the headlamps behind; the sky; the dash and the meter; her phone. `under` 0..1 the porch's lit soffit over it */
+    const SHOPGLOW = [[0.95, 0.80, 0.55], [0.30, 0.75, 1.0], [1.0, 0.30, 0.45], [0.20, 0.24, 0.32], [1.0, 0.62, 0.22], [0.35, 1.0, 0.55], [0.24, 0.24, 0.30], [0.95, 0.88, 0.76], [1.0, 0.25, 0.75], [0.26, 0.30, 0.42]];
+    const LAMPX = (i) => LOB.x - 187.5 + 25 * i, _cbA = [0, 0, 0];
+    const h1c = (n) => { const x = Math.sin(n * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };
+    function shopGlow(x, out) { const f = (x - LOB.x) / 5.5, i = Math.floor(f), k = smo(c01((f - i - 0.38) / 0.24)), a = SHOPGLOW[Math.floor(h1c(i) * SHOPGLOW.length)], b = SHOPGLOW[Math.floor(h1c(i + 1) * SHOPGLOW.length)]; for (let c = 0; c < 3; c++) out[c] = a[c] + (b[c] - a[c]) * k; return out; }
+    function cabLight(x, t, under = 0) {
+      const C = CAB.C.value, S = CAB.scale, W = CAB.W.value, o = 1 - under, set = (i, r, g, b) => C[i].set(r * S[i], g * S[i], b * S[i]);
+      shopGlow(x + 0.4, _cbA); const br = 0.26 * o; W[0].set(_cbA[0] * br + 0.55 * under, _cbA[1] * br + 0.44 * under, _cbA[2] * br + 0.30 * under); set(0, W[0].x, W[0].y, W[0].z);
+      const n = Math.floor(t / 3.7), pass = Math.exp(-Math.pow((t - n * 3.7 - 0.8 - h1c(n) * 2.0) / 0.42, 2)) * o; W[1].set(0.055 + 0.34 * pass, 0.068 + 0.33 * pass, 0.095 + 0.30 * pass); set(1, W[1].x, W[1].y, W[1].z);
+      const bk = CAB.brake; W[2].set(0.13 * o + 0.42 * bk + 0.5 * under, 0.12 * o + 0.02 * bk + 0.42 * under, 0.15 * o + 0.02 * bk + 0.30 * under); set(2, W[2].x, W[2].y, W[2].z);
+      const hb = 0.8 + 0.2 * Math.sin(t * 0.9) * Math.sin(t * 2.3 + 1.0); W[3].set(0.21 * hb * o + 0.1 * under, 0.19 * hb * o + 0.09 * under, 0.165 * hb * o + 0.07 * under); set(3, W[3].x, W[3].y, W[3].z);
+      /* (a train going over: its lit windows one after another, slowly enough to be easy on the eyes, from above and the road's side) */
+      const tn = CAB.train * (0.55 + 0.45 * Math.sin(t * 2 * Math.PI * 2.4)); W[1].x += 0.20 * tn; W[1].y += 0.25 * tn; W[1].z += 0.30 * tn; set(1, W[1].x, W[1].y, W[1].z);
+      set(4, 0.030 + 0.10 * under + 0.10 * tn, 0.036 + 0.085 * under + 0.125 * tn, 0.055 + 0.06 * under + 0.155 * tn); set(5, 0.16, 0.24, 0.34); set(6, 0.42, 0.045, 0.03); const ph = CAB.phone; set(7, 0.55 * ph, 0.68 * ph, 0.9 * ph); W[4].set(0.95, 1.5, 0);
+      /* the two street lamps nearest on her kerb: 7.6 m up, on their arms over the lane */
+      const f0 = (x - LAMPX(0)) / 25, i0 = Math.floor(f0); for (let j = 0; j < 2; j++) { const lx = LAMPX(i0 + j), d = Math.abs(lx - x), k = (1 - smo(c01((d - 14) / 9))) * o; CAB.LP.value[j].set(lx, GY_DRIVE + 7.6, ST.road[0] + 0.7).applyMatrix4(CAB.inv.value); CAB.LC.value[j].set(1.15 * k, 0.70 * k, 0.32 * k); }
+      CAB.tm.value = t;
     }
-    /* THE CABIN AT ITS PLACE ON THE ROAD: x along the street, heading th (0: +x, toward the hotel); the lamps' band from the
-       nearest lamp on the near kerb (every 25 m from -187.5: the street lamps' own table), its light fading out before a
-       lamp is half the way to the next, so the band never jumps; a road's small bounce. null hides it */
+    /* THE CABIN AT ITS PLACE ON THE ROAD: x along the street, heading th (0: +x, toward the hotel). null hides it */
     const _cabV = new THREE.Vector3();
     /* (R68) and, given `z` and `y`, anywhere off the lane: the opening's cab turning in under the porch on the taxi's own curve */
-    function cabAt(x, th, t, z, y) {
+    function cabAt(x, th, t, z, y, under) {
       if (x == null) { cabG.visible = false; return; }
       CAB.x = x; CAB.th = th || 0; cabG.visible = true;
       const bob = t != null ? 0.006 * Math.sin(t * 8.6) + 0.004 * Math.sin(t * 13.3 + 1.1) : 0;
       cabG.position.set(x, (y != null ? y : GY_ROAD) + bob, z != null ? z : CAB.z); cabG.rotation.set(t != null ? 0.0025 * Math.sin(t * 5.1) : 0, -Math.PI / 2 - CAB.th, 0);
       cabG.updateMatrixWorld(true); CAB.inv.value.copy(cabG.matrixWorld).invert();
-      const xl = LOB.x - 187.5 + 25 * Math.round((x - (LOB.x - 187.5)) / 25), d = xl - x;
-      /* (build 42 read the cab as a beige box lit by day: the band four times episode 4 chapter 1's; now its numbers) */
-      CAB.band.value = -d * 0.12; const k = Math.exp(-(d / 7) * (d / 7));
-      for (const m of CAB.sweep) m.emissive.setRGB(0.1 * k, 0.068 * k, 0.028 * k);
-      if (CAB.drops) { CAB.drops.m.opacity = 0.14 + 0.6 * k; CAB.drops.w.opacity = 0.06 + 0.24 * k; if (t != null) CAB.drops.t.offset.set(0.012 * t, 0.004 * t); }
-      if (CAB.garland && t != null) CAB.garland.rotation.set(0.12 * Math.sin(t * 1.7) + 0.05 * Math.sin(t * 3.1), 0, 0.06 * Math.sin(t * 1.3));
+      if (t != null) cabLight(x, t, under || 0);
+      CAB.eyeV.value.setFromMatrixPosition(camera.matrixWorld).applyMatrix4(CAB.inv.value);
+      if (CAB.garland && t != null) CAB.garland.rotation.set(0.11 * Math.sin(t * 1.7) + 0.05 * Math.sin(t * 3.1), 0, 0.06 * Math.sin(t * 1.3));
     }
+    /* the lens in the cabin's own frame, once the shot is solved (its gloss is seen from there) */
+    function cabEye() { if (!cabG.visible) return; const e = CAB.eyeV.value.setFromMatrixPosition(camera.matrixWorld).applyMatrix4(CAB.inv.value); if (CAB.skin) CAB.skin.visible = Math.abs(e.x) > 0.84; }
     /* a point of the cabin's own frame, in the world (the film's eye and look, the places of the people in it) */
     function cabWorld(p, out) { cabG.updateMatrixWorld(true); return (out || _cabV).set(p[0], p[1], p[2]).applyMatrix4(cabG.matrixWorld); }
     /* THE TRAIN: four cars on the viaduct's near track, built along -x from its head; each a dark grey body, its two sides
@@ -3304,7 +3290,7 @@
     /* (build 7) his backpack on 914's rack, from the moment he puts it down (the play derives it from its ledger every frame) */
     function bagOn(on) { const g = ROOMS.r914 && ROOMS.r914.bagG; if (g && g.visible !== !!on) g.visible = !!on; }
     const WORLD = { things, look: worldLook, lookName: () => lookNameW, light: worldLight, gradeOver: worldGradeOver, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, lobbyDoors, liftCall, liftNum, lampK, lampsAll,
-                    curtainsAt, mirrorAt, mirrorPose, mirrorFx, FLOORS, ROOMS, LOBCHAIR, bagOn, taxi: taxiG, bkScreen, taxiAt, cabAt, cabWorld, CAB, TAXI_REST, streetTraffic, streetPeople, streetPeopleRead, mirrorMarks, tvStatic, glimmer,
+                    curtainsAt, mirrorAt, mirrorPose, mirrorFx, FLOORS, ROOMS, LOBCHAIR, bagOn, taxi: taxiG, bkScreen, taxiAt, cabAt, cabWorld, cabEye, CAB, CABGLSL, TAXI_REST, streetTraffic, streetPeople, streetPeopleRead, mirrorMarks, tvStatic, glimmer,
                     skyTrain: (x) => { SKYTRAIN.auto = x == null; if (x != null) skyTrainAt(x); },
                     /* (R33's F2) the train in the city through the ninth floor's windows: its crossing held at u (0 its head entering
                        at the band's right end, 1 gone at the left), null back to its own clock */

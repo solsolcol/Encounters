@@ -1,0 +1,7 @@
+/* v33.0 · a body's file with only the takes named: droptakes.mjs <in.glb> <out.glb> <Take,Take,...>. Mesh, bones and sheets as they are;
+   compressed as the game's files are. */
+import { NodeIO } from '@gltf-transform/core'; import { ALL_EXTENSIONS, EXTMeshoptCompression } from '@gltf-transform/extensions'; import { prune } from '@gltf-transform/functions'; import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
+await MeshoptDecoder.ready; await MeshoptEncoder.ready; const [,, i, o, k] = process.argv, keep = new Set(k.split(',')), io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder, 'meshopt.encoder': MeshoptEncoder });
+const d = await io.read(i), had = []; for (const a of d.getRoot().listAnimations()) { had.push(a.getName()); if (!keep.has(a.getName())) { for (const c of a.listChannels()) c.dispose(); for (const s of a.listSamplers()) s.dispose(); a.dispose(); } else keep.delete(a.getName()); }
+if (keep.size) { console.error('no take named', [...keep].join(', '), 'in', had.join(', ')); process.exit(1); }
+await d.transform(prune({ keepAttributes: true, keepLeaves: true, keepExtras: true })); d.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.QUANTIZE }); await io.write(o, d); console.log('had', had.join(', '), '-> kept', d.getRoot().listAnimations().map(a => a.getName()).join(', '));

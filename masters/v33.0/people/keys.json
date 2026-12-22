@@ -28,5 +28,17 @@
   "key": "p55walkf",
   "file": "p55walkf.glb",
   "note": "the young woman in the white blouse (e4devf's NEAR body, e4c3, its takes only read) with Pim's Walking (e5c3, Meshy's own woman's walk) laid on it (people/walkers.sh): she walks the far pavement beyond the porch in the opening; her lighter body e4devfm is what is drawn"
+ },
+ {
+  "group": "people",
+  "key": "p55zav",
+  "file": "p55zav.glb",
+  "note": "Zavier's NEAR body for the finale's films (R73): episode 4 chapter 5's own (p5zavier) with the takes the films use, the library's laid on his rig"
+ },
+ {
+  "group": "people",
+  "key": "p55zavh",
+  "file": "p55zavh.glb",
+  "note": "Zavier's FULL body (p5zavierh) in three pieces: the rest, his face with eleven shapes, his mouth and lashes (tools/face); bound to the near body's bones by name"
  }
 ]
