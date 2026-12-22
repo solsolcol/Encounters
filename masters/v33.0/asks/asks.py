@@ -108,6 +108,7 @@ A = {
  115: [('More distance between the two of them, everywhere', 'open', 'the opening is done (155); in the endings and at the mirror they still stand about a metre apart')],
  116: [('Work side by side, never waiting on one thing', 'rule', '')],
  117: [('Routine work to sub agents; hard work in parallel', 'rule', 'three helpers used for the records and the text sheet')],
+ 118: [('She clips into her room\'s cupboard as she leaves the room', 'now', 'the new check had it on its list of known faults and I let 155 go live with it; mended in 156')],
 }
 LEFT = [('The two of them further apart in the endings and at the mirror', 'about a metre now; the new check lists 55 moments', 'now'), ('Small camera steps in the endings', 'the new check lists 70, each to be looked at', 'now'), ('The hotel lit with its real light', 'the lobby, lift, corridor and rooms; made, not yet judged', 'open'), ('Food stalls and motorbikes near the taxi', '', 'open'), ('The visions filmed like the rest', 'the three glimpses', 'open'),
         ('A 4 second hitch as you get control in his room', '', 'open'), ('The full set of checks on the live build', '', 'open'), ('The animation library brought up to date', '', 'open'),
