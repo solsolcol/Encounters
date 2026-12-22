@@ -11453,7 +11453,10 @@
            never ran an ending with the ledger's P. He sets off 1.6 s after her and stops 1.3 m short of her) */
         if (P) { const HD = [[HIM6.x, HIM6.z], ...ZARC6, [R6.X(2.45), R6.Z(2.70)]]; zw = [HD, her0 + 2.2, T.door + 1.0]; her1 = T.door + 1.7; door0 = T.door - 0.05; door1 = T.door + 2.4;
           leaves(T.ch55a2 + 1.5, T.door - 1.0); POVS.push([T.door - 1.0, T.door + 1.3]);
-          keys.push(keyAt(T.door - 1.0, 'door', [HD[2][0], EYE, HD[2][1]], DOORPT, { cut: true, fp: 60, fd: 50 }), keyAt(T.door + 1.29, 'door', [HD[2][0] - 0.12, EYE, HD[2][1] + 0.02], DOORPT, { fp: 54, fd: 45 }));
+          /* (build 158: his eyes' shot stands WHERE HE STOPS, the last point of his way. It read `HD[2]`, which was that point until build 156 gave his way two more to go round the
+             bed's corner by: the shot was then taken from two metres behind him, a slip seen in build 156's own phone pictures) */
+          { const hz = HD[HD.length - 1];
+            keys.push(keyAt(T.door - 1.0, 'door', [hz[0], EYE, hz[1]], DOORPT, { cut: true, fp: 60, fd: 50 }), keyAt(T.door + 1.29, 'door', [hz[0] - 0.12, EYE, hz[1] + 0.02], DOORPT, { fp: 54, fd: 45 })); }
           alone(T.door + 1.3, T.link - 0.05); }
         else { herOut(T.ch55a2 + 1.5);
           leaves(T.ch55a2 + 1.5, shut0); shuts(shut0, shut1); alone(shut1, T.link - 0.05); }

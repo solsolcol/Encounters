@@ -11160,7 +11160,7 @@ What the baseline contains, by release:
   probe: build 156, 11 combinations first drawn in the film; this build's first cut, with three shots drawn before this
   box's time ran out, 1; its second, with two, 2 (the one at 2.7 s above). ON THIS BOX THE PRE-ROLL REACHES ONE OR TWO
   DRAWS (no graphics chip: a shot takes 8 to 27 s to draw), so no run at a player's limit shows the whole of it here;
-  the probe's own long limit (PRECAP) gives it the time: that run was still under way when this was written, and its result is in the tracker's log (docs/V33.0-E5C5-BUILD.md, the line after this build's). Deployed `6b2aa1f9bf4bcc53a3606006`, 857 of 857
+  the probe's own long limit (PRECAP) gives it the time: with it the pre-roll drew all 123 (the 31 cuts whole, and 92 times everything staged into one pixel) in 195 s on this box, the film then played to its end with no page error, and of 129,609 draw calls and 423 combinations NOT ONE was first drawn in the film (11 on build 156). Deployed `6b2aa1f9bf4bcc53a3606006`, 857 of 857
   served files identical. The engine test has not yet run on this build (it runs alone on the box, with no other
   browser).
   NOT PROVED: that the pause on his phone is gone. No run here has ever made it happen; his word, or his ?diag

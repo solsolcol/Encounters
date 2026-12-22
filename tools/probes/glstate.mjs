@@ -74,11 +74,11 @@ await p.evaluate(() => { const E = window.__enc, G = window.__gls; if (E.setMute
   G.now = () => { let ct = null, st = '?'; try { st = E.getState(); ct = st === 'cine' && E.cine && E.cine.t ? +E.cine.t().toFixed(2) : null; } catch (e) {} return { st, ct }; };
   document.getElementById('startBtn').click(); });
 log('start pressed');
-let sawCine = false, done = false, preSaid = false; const until = Date.now() + CAP * 1000;
+let sawCine = false, done = false, preSaid = false, preAtFilm = null; const until = Date.now() + CAP * 1000;
 while (Date.now() < until) {
   await new Promise(r => setTimeout(r, 4000));
   const st = await p.evaluate(() => window.__enc.getState());
-  if (st === 'cine') { sawCine = true; if (!preSaid) { preSaid = true; log('the film is playing; the pre-roll under the curtain:', JSON.stringify(await p.evaluate(() => window.__enc.preroll ? window.__enc.preroll() : null))); } }
+  if (st === 'cine') { sawCine = true; if (!preSaid) { preSaid = true; preAtFilm = await p.evaluate(() => window.__enc.preroll ? window.__enc.preroll() : null); log('the film is playing; the pre-roll under the curtain:', JSON.stringify(preAtFilm)); } }
   if (sawCine && st === 'play') { done = true; break; }
 }
 /* (a film from play, where asked: the chapter's own kit film by its key) */
@@ -97,6 +97,8 @@ const before = R.list.length - inFilm.length, by = {}, sec = {};
 for (const q of inFilm) { by[q.what] = (by[q.what] || 0) + 1; const s = Math.floor(q.w.ct); sec[s] = (sec[s] || 0) + 1; }
 const lines = [];
 lines.push(`${CH}${FILM ? ' + film ' + FILM : ''}, ${PHONE ? 'a phone' : 'a desktop'}: ${R.draws} draw calls read, ${R.list.length} combinations of program, vertex layout, state and target in all, ${R.progs} programs${done ? '' : ' (THE FILM DID NOT REACH PLAY IN THE TIME GIVEN)'}${R.err ? '  [probe error: ' + R.err + ']' : ''}`);
+/* (the pre-roll's own count as the film began: a later curtain runs the engine's pre-roll again, with nothing to draw, and the count read at the end is that one's) */
+if (preAtFilm) R.pre = preAtFilm;
 lines.push(`first drawn before the film or under its black: ${before}` + (R.pre ? `; the pre-roll under the curtain drew ${R.pre.n} (${R.pre.all || 0} of them everything staged, into one pixel) in ${(R.pre.ms / 1000).toFixed(1)} s${R.pre.capped ? ', STOPPED AT ITS TIME LIMIT' : ''}` : ''));
 lines.push(`FIRST DRAWN IN THE FILM: ${inFilm.length}` + (inFilm.length ? '  (' + Object.entries(by).map(([k, v]) => v + ' ' + ({ program: 'a program never drawn before', target: 'a program on a target it was never drawn to', layout: 'a program with a vertex layout it was never drawn with', state: 'a new blend, depth or cull state only' }[k])).join('; ') + ')' : ''));
 if (inFilm.length) { lines.push('by second of the film: ' + Object.keys(sec).map(Number).sort((a, c) => a - c).map(s => s + ':' + sec[s]).join(' '));
