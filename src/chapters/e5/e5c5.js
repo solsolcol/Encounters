@@ -10987,9 +10987,10 @@
     /* (R118) her room's entry, in the room's own measures. `wait`: the corner a walker turns at, half a metre off the wardrobe's own, and where someone waits for the door to open,
        outside its swing (its hinge is on the wardrobe's side: the leaf opens against the wardrobe's end); from there the way into the room runs straight, down the middle between the
        bathroom's wall and the wardrobe's front. `nook`: beside the door on the bathroom's side, where she waits in B with him stopped a metre off in the entry */
-    /* (R115, 22 Dec 2026) where he stops by her door in ending B: a quarter of a metre short of where his eyes' shots stand (BDOOR), so he is never within a metre and a half of her
-       while she is still walking to the door */
-    const BSTOP6 = [R6.X(1.70), R6.Z(3.00)];
+    /* (R115, 22 Dec 2026) where he stops by her door in ending B: where his eyes' shots stand (BDOOR) and the close shot of the two at the door was framed for. (Build 156 stopped him
+       a quarter of a metre short, and that shot cut his face at a phone's right edge: seen in its own picture, put back. She is at the door before he is within a metre and a half:
+       her walk there is the brisker) */
+    const BSTOP6 = [R6.X(1.45), R6.Z(3.05)];
     const ENTRY6 = { wait: [R6.X(1.12), R6.Z(2.90)], nook: [R6.X(0.55), R6.Z(2.55)] };
     /* (tools/filmcheck's skin test, 22 Dec 2026: on his way from the glass to the door he turned at 4.7 m in, a quarter of a metre from the bed's corner, and 30 points of his leg and
        hand read inside the bed. And its turn: one corner of 95 degrees a metre into the walk, taken in 0.4 s on top of the about-face he began it with, 240 degrees in a second and a
@@ -11629,8 +11630,11 @@
         const kb = Math.exp(-Math.max(0, w - (EX.bangAt || -9)) * 6), kt = Math.exp(-Math.max(0, w - (EX.tapAt || -9)) * 9) * (EX.tapK || 0.5);
         camera.getWorldPosition(_xe); _xd.set(MID[0] - _xe.x, MID[1] - _xe.y, MID[2] - _xe.z); const D = _xd.length(); if (D < 0.3) return; _xd.multiplyScalar(1 / D);
         /* the dolly-zoom as the connection takes him */
-        if (linkHeld != null && t >= linkHeld && t < linkHeld + 3.0) {
-          const u = smo(c01((t - linkHeld) / 3.0)), z = 1 + 0.45 * (1 - u), F = camera.fov * Math.PI / 180;
+        /* (22 Dec 2026, tools/filmcheck, every ending: it began at its full strength in one frame, the lens 45 % wider and half a metre nearer between two pictures: a jolt (v25.5: a lens
+           changing in one frame while the eye and its subject stay put). It comes on over a second and lets go over the three after (over 0.4 s the check still read its start
+           as a step of the lens) */
+        if (linkHeld != null && t >= linkHeld && t < linkHeld + 4.0) {
+          const u = smo(c01((t - linkHeld - 1.0) / 3.0)), z = 1 + 0.45 * smo(c01((t - linkHeld) / 1.0)) * (1 - u), F = camera.fov * Math.PI / 180;
           f1Lens(2 * Math.atan(Math.tan(F / 2) * z) * 180 / Math.PI);
           const pull = D - D / z; yaw.position.addScaledVector(_xd, pull);
         }
@@ -11976,6 +11980,14 @@
     function updateFire() {}
     function updateSlow() {}
 
+    /* (the engine's seams 107 and 108: the opening's shots drawn once under the curtain, and whose lighter body stands in for the soft focus's depth; the stage's preroll and depthLod) */
+    const PRE55 = { done: false, n: 0 }, DLOD55 = [];
+    /* (22 Dec 2026, build 157) THE LIGHTER BODIES IN THE SOFT FOCUS'S DEPTH PASS ARE BUILT AND LEFT OFF. Measured before it went anywhere (tools/probes/gradelean.mjs, a phone's
+       780 x 1,688 picture at 22.9 s of the opening, the switch off against on): 524 pixels differ by more than 10 levels where two pictures of one moment differ by 5 at most, all of
+       them along his hair's tips and the edge of his face, and softer there (the picture's own contrast at those pixels 24.4 against 30.5): a lighter body's outline is not the full
+       body's, so a hair's tip is taken for the street behind it and blurred with it. That is a cost to how the two of them look, small as it is, and an optimisation here has none
+       (CLAUDE.md, v15.0). It saves about half a million triangles a frame in the taxi's shots; it goes on only at his word */
+    const DEPTHLOD55 = false;
     function snap() { return { phase, story: storySnap() }; }
     function restore() {}
     /* A SAME-CHAPTER REPLAY never runs build() again: everything a run changes is put back here (v8.1) */
@@ -12039,6 +12051,45 @@
          drew her after that, on screen. Hooked here, as she lands and before the curtain lifts, the warm under the curtain
          makes them; with the lamp at nothing it draws her exactly as before) */
       ready: () => { const r = worldReady(); if (r && FILMSAPI && FILMSAPI.lampWarm) FILMSAPI.lampWarm(); return r; },
+      /* (R109, 22 Dec 2026: "the pause and stutter is still there"; the engine's hundred-and-seventh seam) THE OPENING'S SHOTS, EACH DRAWN ONCE UNDER THE CURTAIN. Everything the
+         curtain warms it warms as it stands under the curtain, drawn into one pixel from where play begins; the opening then cuts into a taxi whose cabin, two full bodies and two
+         faces the phone has never really drawn, through a soft focus that draws the scene twice. His pause is at that cut, 7.65 s in ("when the intro reach 'i traveled with a
+         friend'", R77), where no measure here finds anything new being made (tools/probes/glstate.mjs: every combination of program, layout, state and target the film draws after
+         its fifth second was drawn before it began). What is left is what only a real drawing of the shot does on a phone. So each shot of the opening is staged here exactly
+         as the film stages it (its own frame function, at the shot's first moment, and every second and a half of it into one pixel) and the engine draws it once, whole,
+         through the film's own passes, while the loading word is up. Only before the opening film, once, and only when every body has landed; the film's own end puts the
+         world back, and the film then stages everything from its first frame as it always did */
+      preroll: function* (info) {
+        if (!info || !info.intro || PRE55.done || !worldReady() || !FILMSAPI || !FILMSAPI.films) return;
+        PRE55.done = true;
+        const X = FILMSAPI.films.open(OP55), cuts = ((F1.keysOf || {}).open || []).filter(k => k.cut).map(k => k.t).sort((a, b) => a - b);
+        const lens = [yaw.position.clone(), yaw.rotation.y, pitch.rotation.x, camera.fov, camera.rotation.z];
+        try {
+          X.begin(null, null);
+          /* FIRST EVERY CUT'S FIRST PICTURE, whole, and everything that shot has staged into one pixel (the engine's `'all'`): a cut is where a pause shows, so these come before
+             anything else and are the ones a slow phone's time limit keeps. THEN each shot on its way, every second and a half, into one pixel: what a moving shot meets later (a
+             car into the wet road's reflection 2.7 s into the first shot; a light switched on 4.7 s in) has then been drawn once in its own staging */
+          const span = (i) => [cuts[i], i + 1 < cuts.length ? cuts[i + 1] : OP55.end];
+          for (let i = 0; i < cuts.length; i++) { X.frame(span(i)[0] + 0.04); PRE55.n++; yield; yield 'all'; }
+          for (let i = 0; i < cuts.length; i++) { const [t0, t1] = span(i);
+            for (let t = t0 + 1.5; t < t1 - 0.05; t += 1.5) { X.frame(t); PRE55.n++; yield 'all'; } }
+        } finally {
+          try { X.end(); } catch (err) { console.warn('preroll: the opening could not be put back', err); }
+          if (kit && kit.focus) kit.focus(null, { secs: 0 }); if (kit && kit.grade) kit.grade(null, { secs: 0 }); if (kit && kit.bars) kit.bars(0);
+          yaw.position.copy(lens[0]); yaw.rotation.y = lens[1]; pitch.rotation.x = lens[2]; camera.rotation.z = lens[4];
+          if (camera.fov !== lens[3]) { camera.fov = lens[3]; camera.updateProjectionMatrix(); }
+        }
+      },
+      /* (R109; the engine's hundred-and-eighth seam) THE SOFT FOCUS'S DEPTH FROM THE LIGHTER BODIES. Its pass draws the whole scene a second time; two people close to the lens
+         are 587,000 triangles in it, for a depth read at half size. Whoever is shown at full detail is shown, for that pass alone, by their own lighter body on the same bones
+         (40,000 triangles), and put back exactly as they were */
+      depthLod: DEPTHLOD55 && ((on) => {
+        if (on) { DLOD55.length = 0;
+          for (const P of people) { if (!P.ready || !P.group || !P.group.visible || P.lvShown !== 0 || !P.lv[0] || !P.lv[1]) continue;
+            for (const m of P.lv[0]) { DLOD55.push(m, m.visible); m.visible = false; }
+            for (const m of P.lv[1]) { DLOD55.push(m, m.visible); m.visible = true; } } }
+        else { for (let i = 0; i < DLOD55.length; i += 2) DLOD55[i].visible = DLOD55[i + 1]; DLOD55.length = 0; }
+      }),
       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
               dist: pileDist, screen: pileScreen, inView: pileInView,
               hits: pointerHitsPile, interact: interactPile,

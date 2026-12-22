@@ -1164,9 +1164,10 @@
     /* (R118) her room's entry, in the room's own measures. `wait`: the corner a walker turns at, half a metre off the wardrobe's own, and where someone waits for the door to open,
        outside its swing (its hinge is on the wardrobe's side: the leaf opens against the wardrobe's end); from there the way into the room runs straight, down the middle between the
        bathroom's wall and the wardrobe's front. `nook`: beside the door on the bathroom's side, where she waits in B with him stopped a metre off in the entry */
-    /* (R115, 22 Dec 2026) where he stops by her door in ending B: a quarter of a metre short of where his eyes' shots stand (BDOOR), so he is never within a metre and a half of her
-       while she is still walking to the door */
-    const BSTOP6 = [R6.X(1.70), R6.Z(3.00)];
+    /* (R115, 22 Dec 2026) where he stops by her door in ending B: where his eyes' shots stand (BDOOR) and the close shot of the two at the door was framed for. (Build 156 stopped him
+       a quarter of a metre short, and that shot cut his face at a phone's right edge: seen in its own picture, put back. She is at the door before he is within a metre and a half:
+       her walk there is the brisker) */
+    const BSTOP6 = [R6.X(1.45), R6.Z(3.05)];
     const ENTRY6 = { wait: [R6.X(1.12), R6.Z(2.90)], nook: [R6.X(0.55), R6.Z(2.55)] };
     /* (tools/filmcheck's skin test, 22 Dec 2026: on his way from the glass to the door he turned at 4.7 m in, a quarter of a metre from the bed's corner, and 30 points of his leg and
        hand read inside the bed. And its turn: one corner of 95 degrees a metre into the walk, taken in 0.4 s on top of the about-face he began it with, 240 degrees in a second and a
@@ -1806,8 +1807,11 @@
         const kb = Math.exp(-Math.max(0, w - (EX.bangAt || -9)) * 6), kt = Math.exp(-Math.max(0, w - (EX.tapAt || -9)) * 9) * (EX.tapK || 0.5);
         camera.getWorldPosition(_xe); _xd.set(MID[0] - _xe.x, MID[1] - _xe.y, MID[2] - _xe.z); const D = _xd.length(); if (D < 0.3) return; _xd.multiplyScalar(1 / D);
         /* the dolly-zoom as the connection takes him */
-        if (linkHeld != null && t >= linkHeld && t < linkHeld + 3.0) {
-          const u = smo(c01((t - linkHeld) / 3.0)), z = 1 + 0.45 * (1 - u), F = camera.fov * Math.PI / 180;
+        /* (22 Dec 2026, tools/filmcheck, every ending: it began at its full strength in one frame, the lens 45 % wider and half a metre nearer between two pictures: a jolt (v25.5: a lens
+           changing in one frame while the eye and its subject stay put). It comes on over a second and lets go over the three after (over 0.4 s the check still read its start
+           as a step of the lens) */
+        if (linkHeld != null && t >= linkHeld && t < linkHeld + 4.0) {
+          const u = smo(c01((t - linkHeld - 1.0) / 3.0)), z = 1 + 0.45 * smo(c01((t - linkHeld) / 1.0)) * (1 - u), F = camera.fov * Math.PI / 180;
           f1Lens(2 * Math.atan(Math.tan(F / 2) * z) * 180 / Math.PI);
           const pull = D - D / z; yaw.position.addScaledVector(_xd, pull);
         }

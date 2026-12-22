@@ -334,6 +334,9 @@
       _ray.setFromCamera(_ptr, camera);
       return _ray.intersectObject(relicProxy, false).length > 0;
     }
+    /* v33.0 (the engine's seams 107 and 108), for fixturetest. THE PRE-ROLL: two moments staged, the drum a metre up and then two, each drawn once by the engine under the
+       curtain, and the drum put back by the iterator's own finally. THE SOFT FOCUS'S DEPTH PASS: told on before it draws and off after it, counted */
+    const PREC = { runs: 0, n: 0, back: 0 }, DLC = { on: 0, off: 0 };
     const hotspots = [
       { id: 'switch', pos: { x: -6, y: 1.2, z: -6 }, radius: 2.4, prompt: 'Flip the switch',
         onInteract() {
@@ -675,6 +678,15 @@
       switchFlips: () => switchFlips,
       switchBadgeDown: (on) => { const h = hotspots.find(q => q.id === 'switch'); if (on) h.badgeDown = true; else delete h.badgeDown; return !!h.badgeDown; },
       shootables, onShot, shots,                 // v12.0: rifle mode
+      preCount: PREC, dlodCount: DLC, drumRestY: DRUM_REST.pos.y,
+      preroll: function* () { const y0 = drum.position.y; PREC.runs++;
+        /* (two moments drawn whole, and the second again as `'all'`: everything staged, into one pixel, whatever the lens sees; what the engine left of three's own test for
+           what is in the picture is counted after each step, to see it put back: PREC.cull, the things still tested, one count a step) */
+        const tested = () => { let k = 0; ctx.scene.traverse(o => { if (o.frustumCulled && (o.isMesh || o.isPoints || o.isLine || o.isSprite)) k++; }); return k; };
+        PREC.cull = [tested()];
+        try { drum.position.y = y0 + 1; PREC.n++; yield; PREC.cull.push(tested()); drum.position.y = y0 + 2; PREC.n++; yield; PREC.cull.push(tested()); yield 'all'; PREC.cull.push(tested()); }
+        finally { drum.position.y = y0; PREC.back++; } },
+      depthLod: (on) => { if (on) DLC.on++; else DLC.off++; },
       /* v28.0: the fixture's fight (seams 60 to 65), for fixturetest */
       fight: F, fightOpen, fightEnd, fightBrief, fightLose, fightBodies: { a: bodyA, b: bodyB }, fightTargets: fTargets,
       fightHome: F_HOME, pillar,

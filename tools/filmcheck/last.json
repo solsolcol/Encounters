@@ -1,8 +1,8 @@
 {
  "chapter": "e5c5",
- "asset": "e5c5.e6a8c614e9.js",
- "sha1": "c371cfa23e759ab4a285af861b9efba2130138eb",
- "at": "2026-12-22T15:11:09.933Z",
+ "asset": "e5c5.deebf7e7de.js",
+ "sha1": "57b751d39356be0786dfe3eeb3045aeefd69d553",
+ "at": "2026-12-22T16:07:16.133Z",
  "films": {
   "open": {
    "secs": 112.6,
@@ -376,26 +376,6 @@
      "state": "known",
      "kind": "lens",
      "who": "the camera",
-     "t0": 30.53,
-     "t1": 30.57,
-     "n": 2,
-     "worst": 20.29,
-     "note": "its way, m/s changed in a frame"
-    },
-    {
-     "state": "known",
-     "kind": "lens",
-     "who": "the camera",
-     "t0": 30.53,
-     "t1": 30.57,
-     "n": 2,
-     "worst": 595.12,
-     "note": "its zoom"
-    },
-    {
-     "state": "known",
-     "kind": "lens",
-     "who": "the camera",
      "t0": 47.2,
      "t1": 47.2,
      "n": 1,
@@ -448,26 +428,6 @@
    "secs": 218,
    "frames": 6541,
    "faults": [
-    {
-     "state": "known",
-     "kind": "lens",
-     "who": "the camera",
-     "t0": 30.53,
-     "t1": 30.57,
-     "n": 2,
-     "worst": 20.29,
-     "note": "its way, m/s changed in a frame"
-    },
-    {
-     "state": "known",
-     "kind": "lens",
-     "who": "the camera",
-     "t0": 30.53,
-     "t1": 30.57,
-     "n": 2,
-     "worst": 595.12,
-     "note": "its zoom"
-    },
     {
      "state": "known",
      "kind": "lens",
@@ -525,37 +485,17 @@
    "frames": 6570,
    "faults": [
     {
-     "state": "NEW",
-     "kind": "lens",
-     "who": "the camera",
-     "t0": 35.27,
-     "t1": 35.3,
-     "n": 2,
-     "worst": 20.29,
-     "note": "its way, m/s changed in a frame"
-    },
-    {
-     "state": "NEW",
-     "kind": "lens",
-     "who": "the camera",
-     "t0": 35.27,
-     "t1": 35.3,
-     "n": 2,
-     "worst": 595.15,
-     "note": "its zoom"
-    },
-    {
-     "state": "NEW",
+     "state": "known",
      "kind": "lens",
      "who": "the camera",
      "t0": 39.3,
      "t1": 39.3,
      "n": 1,
-     "worst": 2.62,
+     "worst": 2.61,
      "note": "its way, m/s changed in a frame"
     },
     {
-     "state": "NEW",
+     "state": "known",
      "kind": "lens",
      "who": "the camera",
      "t0": 90.63,
@@ -565,7 +505,7 @@
      "note": "its way, m/s changed in a frame"
     },
     {
-     "state": "NEW",
+     "state": "known",
      "kind": "lens",
      "who": "the camera",
      "t0": 115.93,
@@ -584,21 +524,11 @@
      "state": "known",
      "kind": "lens",
      "who": "the camera",
-     "t0": 18.83,
-     "t1": 18.87,
-     "n": 2,
-     "worst": 49.63,
+     "t0": 18.87,
+     "t1": 19,
+     "n": 5,
+     "worst": 0.43,
      "note": "its way, m/s changed in a frame"
-    },
-    {
-     "state": "known",
-     "kind": "lens",
-     "who": "the camera",
-     "t0": 18.83,
-     "t1": 18.87,
-     "n": 2,
-     "worst": 284.65,
-     "note": "its zoom"
     },
     {
      "state": "known",
@@ -650,21 +580,11 @@
      "state": "known",
      "kind": "lens",
      "who": "the camera",
-     "t0": 18.83,
-     "t1": 18.87,
-     "n": 2,
-     "worst": 49.63,
+     "t0": 18.87,
+     "t1": 19,
+     "n": 5,
+     "worst": 0.43,
      "note": "its way, m/s changed in a frame"
-    },
-    {
-     "state": "known",
-     "kind": "lens",
-     "who": "the camera",
-     "t0": 18.83,
-     "t1": 18.87,
-     "n": 2,
-     "worst": 284.65,
-     "note": "its zoom"
     },
     {
      "state": "known",
@@ -713,27 +633,17 @@
    "frames": 5827,
    "faults": [
     {
-     "state": "NEW",
+     "state": "known",
      "kind": "lens",
      "who": "the camera",
-     "t0": 18.83,
-     "t1": 18.87,
-     "n": 2,
-     "worst": 49.63,
+     "t0": 18.87,
+     "t1": 19,
+     "n": 5,
+     "worst": 0.43,
      "note": "its way, m/s changed in a frame"
     },
     {
-     "state": "NEW",
-     "kind": "lens",
-     "who": "the camera",
-     "t0": 18.83,
-     "t1": 18.87,
-     "n": 2,
-     "worst": 284.65,
-     "note": "its zoom"
-    },
-    {
-     "state": "NEW",
+     "state": "known",
      "kind": "lens",
      "who": "the camera",
      "t0": 73.33,
@@ -743,7 +653,7 @@
      "note": "its way, m/s changed in a frame"
     },
     {
-     "state": "NEW",
+     "state": "known",
      "kind": "lens",
      "who": "the camera",
      "t0": 82.7,
@@ -753,7 +663,7 @@
      "note": "its way, m/s changed in a frame"
     },
     {
-     "state": "NEW",
+     "state": "known",
      "kind": "lens",
      "who": "the camera",
      "t0": 87.17,
@@ -763,7 +673,7 @@
      "note": "its way, m/s changed in a frame"
     },
     {
-     "state": "NEW",
+     "state": "known",
      "kind": "lens",
      "who": "the camera",
      "t0": 104.43,
@@ -778,26 +688,6 @@
    "secs": 156.3,
    "frames": 4688,
    "faults": [
-    {
-     "state": "known",
-     "kind": "lens",
-     "who": "the camera",
-     "t0": 16.83,
-     "t1": 16.87,
-     "n": 2,
-     "worst": 20.29,
-     "note": "its way, m/s changed in a frame"
-    },
-    {
-     "state": "known",
-     "kind": "lens",
-     "who": "the camera",
-     "t0": 16.83,
-     "t1": 16.87,
-     "n": 2,
-     "worst": 595.12,
-     "note": "its zoom"
-    },
     {
      "state": "known",
      "kind": "lens",
@@ -848,26 +738,6 @@
      "state": "known",
      "kind": "lens",
      "who": "the camera",
-     "t0": 16.83,
-     "t1": 16.87,
-     "n": 2,
-     "worst": 20.29,
-     "note": "its way, m/s changed in a frame"
-    },
-    {
-     "state": "known",
-     "kind": "lens",
-     "who": "the camera",
-     "t0": 16.83,
-     "t1": 16.87,
-     "n": 2,
-     "worst": 595.12,
-     "note": "its zoom"
-    },
-    {
-     "state": "known",
-     "kind": "lens",
-     "who": "the camera",
      "t0": 47.9,
      "t1": 47.9,
      "n": 1,
@@ -911,27 +781,7 @@
    "frames": 4688,
    "faults": [
     {
-     "state": "NEW",
-     "kind": "lens",
-     "who": "the camera",
-     "t0": 16.83,
-     "t1": 16.87,
-     "n": 2,
-     "worst": 20.29,
-     "note": "its way, m/s changed in a frame"
-    },
-    {
-     "state": "NEW",
-     "kind": "lens",
-     "who": "the camera",
-     "t0": 16.83,
-     "t1": 16.87,
-     "n": 2,
-     "worst": 595.12,
-     "note": "its zoom"
-    },
-    {
-     "state": "NEW",
+     "state": "known",
      "kind": "lens",
      "who": "the camera",
      "t0": 47.9,
@@ -941,7 +791,7 @@
      "note": "its way, m/s changed in a frame"
     },
     {
-     "state": "NEW",
+     "state": "known",
      "kind": "lens",
      "who": "the camera",
      "t0": 51.3,
@@ -951,7 +801,7 @@
      "note": "its way, m/s changed in a frame"
     },
     {
-     "state": "NEW",
+     "state": "known",
      "kind": "lens",
      "who": "the camera",
      "t0": 55.77,
@@ -961,7 +811,7 @@
      "note": "its way, m/s changed in a frame"
     },
     {
-     "state": "NEW",
+     "state": "known",
      "kind": "lens",
      "who": "the camera",
      "t0": 83.93,
@@ -980,30 +830,10 @@
      "state": "known",
      "kind": "lens",
      "who": "the camera",
-     "t0": 35.3,
-     "t1": 35.33,
-     "n": 2,
-     "worst": 20.29,
-     "note": "its way, m/s changed in a frame"
-    },
-    {
-     "state": "known",
-     "kind": "lens",
-     "who": "the camera",
-     "t0": 35.3,
-     "t1": 35.33,
-     "n": 2,
-     "worst": 595.18,
-     "note": "its zoom"
-    },
-    {
-     "state": "known",
-     "kind": "lens",
-     "who": "the camera",
      "t0": 39.33,
      "t1": 39.33,
      "n": 1,
-     "worst": 2.62,
+     "worst": 2.61,
      "note": "its way, m/s changed in a frame"
     },
     {
@@ -1046,30 +876,10 @@
      "state": "known",
      "kind": "lens",
      "who": "the camera",
-     "t0": 35.3,
-     "t1": 35.33,
-     "n": 2,
-     "worst": 20.29,
-     "note": "its way, m/s changed in a frame"
-    },
-    {
-     "state": "known",
-     "kind": "lens",
-     "who": "the camera",
-     "t0": 35.3,
-     "t1": 35.33,
-     "n": 2,
-     "worst": 595.18,
-     "note": "its zoom"
-    },
-    {
-     "state": "known",
-     "kind": "lens",
-     "who": "the camera",
      "t0": 39.33,
      "t1": 39.33,
      "n": 1,
-     "worst": 2.62,
+     "worst": 2.61,
      "note": "its way, m/s changed in a frame"
     },
     {
@@ -1109,27 +919,7 @@
    "frames": 5357,
    "faults": [
     {
-     "state": "NEW",
-     "kind": "lens",
-     "who": "the camera",
-     "t0": 29.77,
-     "t1": 29.8,
-     "n": 2,
-     "worst": 20.29,
-     "note": "its way, m/s changed in a frame"
-    },
-    {
-     "state": "NEW",
-     "kind": "lens",
-     "who": "the camera",
-     "t0": 29.77,
-     "t1": 29.8,
-     "n": 2,
-     "worst": 595.26,
-     "note": "its zoom"
-    },
-    {
-     "state": "NEW",
+     "state": "known",
      "kind": "lens",
      "who": "the camera",
      "t0": 65.6,
@@ -1139,7 +929,7 @@
      "note": "its way, m/s changed in a frame"
     },
     {
-     "state": "NEW",
+     "state": "known",
      "kind": "lens",
      "who": "the camera",
      "t0": 84.57,
@@ -1149,7 +939,7 @@
      "note": "its way, m/s changed in a frame"
     },
     {
-     "state": "NEW",
+     "state": "known",
      "kind": "lens",
      "who": "the camera",
      "t0": 111.83,
@@ -1159,7 +949,7 @@
      "note": "its way, m/s changed in a frame"
     },
     {
-     "state": "NEW",
+     "state": "known",
      "kind": "lens",
      "who": "the camera",
      "t0": 172.03,
@@ -1172,7 +962,7 @@
   }
  },
  "new": 0,
- "known": 98,
+ "known": 77,
  "meant": 4,
  "dnf": 0,
  "errors": 0

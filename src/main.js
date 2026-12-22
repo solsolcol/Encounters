@@ -1339,7 +1339,7 @@ function treeKit() {
 /* v15: every engine optimization has a switch, ON by default, so a probe can
    draw the SAME frozen frame with it off and on and compare every pixel —
    the proof that an optimization changed nothing on screen. */
-const OPT = { instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true };
+const OPT = { instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true };
 /* a probe may switch any of them off from the address (`?opt=boneSkip:0,warmTiny:0`),
    so a switch that acts at LOAD time can be compared build against itself */
 { const m = /[?&]opt=([^&]*)/.exec(location.search);
@@ -2828,6 +2828,89 @@ function pressOff() { press.k = press.to = 0; press.beat = 0; press.last = 0; pr
 const GRADE_NUM = ['black', 'contrast', 'sat', 'glow', 'knee', 'grain', 'vignette', 'split'];
 const GRADE_VEC = ['shadow', 'high'];
 const GRADE_NONE = { black: 0, contrast: 0, sat: 1, glow: 0, knee: 0.7, grain: 0, vignette: 0, split: 0, shadow: [1, 1, 1], high: [1, 1, 1] };
+/* v33.0 · THE HUNDRED-AND-SEVENTH SEAM, a stage's `preroll()`: A FILM'S SHOTS DRAWN ONCE UNDER THE CURTAIN (R109 of episode 5 chapter 5, 22 Dec 2026: "There are still so many
+   problems with the opening cutscene, and the pause and stutter is still there", on his Samsung phone, at one moment of the opening, the fourth time he had said it; before it R40,
+   R66 and R77, each answered by something measured here and mended: programs made on screen, a body's skin read by the processor in the middle of a shot). What was left no count
+   made here could see. Everything the curtain warms it warms AS IT STANDS under the curtain: each program is made, and each thing is drawn once, in the state it has then. A film
+   then draws the same things in states of its own: another body's level of detail close to the lens, a lamp on, a pane see-through, the soft focus's second drawing of the world,
+   the look's own pass. A phone whose browser draws through Vulkan (Samsung ships its own such layer on its own chips) builds what it needs for each new combination of program,
+   vertex layout, blend and depth state and target on the frame that first draws it (tools/probes/glstate.mjs lists them: none of them is a new program). So a stage may hand the
+   engine its coming shots: `preroll({ intro })` (intro: the curtain is the one before the chapter's opening film) answers an iterator (a generator is one) or nothing; each
+   step of it stages one moment exactly as its film will (people, lens, light, focus), and
+   after each step the engine draws one frame of it through the film's own passes (the world, the soft focus's depth where the shot asked for it, the look), under the curtain,
+   where nobody sees it and the loading word is up. The iterator's own `finally` puts the world back; the engine closes it whatever happens, waits after each shot until the
+   graphics process has really drawn it (prerollSettle), and stops at PREROLL_CAP (the shots not reached are drawn when the film reaches them, as before). Absent, or with `?opt=preroll:0`, nothing: the curtain warms as it always
+   did. Proven by fixturetest (prerollAbsent, prerollOn, prerollPutBack) */
+const pre = { on: false, n: 0, all: 0, ms: 0, capped: false, runs: 0, intro: false };
+/* (a probe on a box with no graphics chip, where one shot takes eight seconds, may lengthen the limit from the address, `?prerollCap=900000`, to draw every shot and read what is
+   then left to be drawn for the first time in the film: tools/probes/glstate.mjs) */
+const PREROLL_CAP = (m => (m ? Math.max(1000, +m[1]) : 12000))(/[?&]prerollCap=(\d+)/.exec(location.search));
+/* (measured on build 157's first cut, tools/probes/glstate.mjs and the lab: a drawing call comes back to the page long before the graphics process has drawn it, so the page's own
+   clock said three shots had cost nothing while the graphics process spent 24 s on them, and the time limit never saw it) AFTER EACH SHOT THE ENGINE WAITS UNTIL THE GRAPHICS
+   PROCESS HAS REALLY DRAWN IT: a fence laid behind the frame's last call and asked, every few milliseconds, whether it has been passed (four seconds at most a shot). So the limit
+   is a limit of real time, and a slow phone draws fewer shots under the curtain, never more than it has time for */
+function prerollSettle() {
+  const gl = renderer.getContext(); let sync = null;
+  try { sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); } catch (err) { sync = null; }
+  if (!sync) return new Promise(res => setTimeout(res, 0));
+  const t0 = performance.now();
+  return new Promise(res => { const poll = () => { let st = gl.WAIT_FAILED; try { st = gl.clientWaitSync(sync, 0, 0); } catch (err) { st = gl.WAIT_FAILED; }
+    if (st === gl.ALREADY_SIGNALED || st === gl.CONDITION_SATISFIED || st === gl.WAIT_FAILED || performance.now() - t0 > 4000) { try { gl.deleteSync(sync); } catch (err) { /* a lost context has no fence to give back */ } res(); }
+    else setTimeout(poll, 4); }; setTimeout(poll, 0); });
+}
+/* TWO KINDS OF DRAWING, by what the stage's step answers. Nothing (a plain `yield`): THE SHOT'S OWN PICTURE, whole, through a film's passes: what its lens sees is really drawn
+   and really read from its textures. `'all'`: EVERYTHING THE SHOT HAS STAGED, WHEREVER ITS LENS LOOKS, INTO ONE PIXEL: nothing is left out for being outside the picture (three's
+   own test off for the draw, the engine's own culling of repeated props and far things off for it), so whatever comes into a moving shot's picture later, or into a mirror's, has
+   already been drawn once in this staging, into every target the shot draws to (measured on build 157's first cut, tools/probes/glstate.mjs: a program first drawn into the wet
+   road's reflection 2.7 s into a shot whose start and middle had both been drawn whole; something had come into the mirror between them). The soft focus's depth pass is drawn
+   with it where the shot has its focus on. One pixel: the vertex work of the whole staging and none of its fill */
+const _prScis = new THREE.Vector4();
+function prerollDraw(all) {
+  scene.updateMatrixWorld();
+  if (focus.on) focus.k = focus.to;            // (the pull's ease is the frame loop's; under the curtain a shot's focus is simply on)
+  const sc = renderer.getScissorTest(), un = [], oi = OPT.instCull, os = OPT.sphereCull;
+  renderer.getScissor(_prScis);
+  try {
+    if (all) {
+      OPT.instCull = false; OPT.sphereCull = false;
+      scene.traverseVisible(o => { if (o.frustumCulled && (o.isMesh || o.isPoints || o.isLine || o.isSprite)) { o.frustumCulled = false; un.push(o); } });
+      cullInstances(camera, false);
+      renderer.setScissor(0, 0, 1, 1); renderer.setScissorTest(true);
+      renderer.render(scene, camera);
+      if (grade.decl && focusLive()) { const cc = renderer.getClearColor(_grc), ca = renderer.getClearAlpha(); focusDepthPass(); renderer.setClearColor(cc, ca); }
+    } else {
+      renderer.setScissorTest(false);
+      cullInstances(camera, false);
+      renderer.render(scene, camera);
+      if (grade.decl) gradePass(null);
+    }
+  } finally {
+    for (const o of un) o.frustumCulled = true;
+    OPT.instCull = oi; OPT.sphereCull = os;
+    renderer.setScissor(_prScis); renderer.setScissorTest(sc);
+  }
+}
+async function prerollRun() {
+  pre.n = 0; pre.all = 0; pre.ms = 0; pre.capped = false;
+  if (!OPT.preroll || !stage || typeof stage.preroll !== 'function') return;
+  let it = null; try { it = stage.preroll({ intro: pre.intro }); } catch (err) { console.warn('preroll', err); return; }
+  if (!it || typeof it.next !== 'function') return;
+  const t0 = performance.now();
+  pre.on = true; pre.runs++;
+  try {
+    for (;;) {
+      let r = null; try { r = it.next(); } catch (err) { console.warn('preroll', err); break; }
+      if (!r || r.done) break;
+      try { prerollDraw(r.value === 'all'); } catch (err) { console.warn('preroll: a shot could not be drawn', err); }
+      pre.n++; if (r.value === 'all') pre.all++;
+      await prerollSettle();
+      if (performance.now() - t0 > PREROLL_CAP) { pre.capped = true; break; }
+    }
+  } finally {
+    try { if (typeof it.return === 'function') it.return(); } catch (err) { console.warn('preroll', err); }
+    pre.on = false; pre.ms = performance.now() - t0;
+  }
+}
 const grade = { src: null, decl: null, cur: null, from: null, to: null, t: 1, secs: 1, last: 0, tex: null, mesh: null, scene: null,
                 cam: null, w: 0, h: 0, ok: true, check: false, err: 0, drawn: 0, copied: 0, calls: 0, seed: 0 };
 const _grv = new THREE.Vector2(), _grs = new THREE.Vector2();
@@ -2898,6 +2981,7 @@ void main() {
   col += (gh(floor(p) + seed) - 0.5) * grain * (1.0 - 0.6 * lum);
   gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
 }`;
+const GRADE_DEAD = [0x1801, 0x1802], _grc = new THREE.Color();   // the default framebuffer's DEPTH and STENCIL (gradePass)
 function gradeDeclOf(ch) { return ch && ch.render && ch.render.grade && typeof ch.render.grade === 'object' ? ch.render.grade : null; }
 function gradeBuild() {
   if (grade.mesh) return;
@@ -2953,7 +3037,7 @@ function gradeTick() {
   grade.cur = g;
   if (grade.t >= 1) { grade.cur = gradeOf(B, GRADE_NONE); grade.from = grade.to = null; }
 }
-function gradeLive() { return !!grade.decl && grade.ok && state !== 'title'; }
+function gradeLive() { return !!grade.decl && grade.ok && (state !== 'title' || pre.on); }
 /* v33.0 · THE FILM'S FOCUS (the ninety-fifth seam, riding the ninety-fourth; R33 of episode 5 chapter 5, upgrade 7: "Soft focus in
    cutscenes: her face sharp, the room behind blurred"). In a film, a chapter whose look is declared may ask for a lens's depth
    of field: `kit.focus({ at: [x, y, z] | dist, range, blur }, { secs })`: what stands `range` metres either side of the focus
@@ -2968,7 +3052,7 @@ function gradeLive() { return !!grade.decl && grade.ok && state !== 'title'; }
    pixel by its distance from the focus. Never in play (the depth pass is a film's cost), never under Spirit Vision's own
    drawing. ABSENT (never asked), nothing is drawn: the look's pass as before, bit for bit */
 const focus = { on: false, at: null, dist: 2, range: 0.4, blur: 3, k: 0, to: 0, secs: 0.6, last: 0, rt: null, mat: null, w: 0, h: 0,
-                hide: null, hideN: -1, drawn: 0, calls: 0, cur: 2 };
+                hide: null, hideN: -1, drawn: 0, calls: 0, cur: 2, lod: 0 };
 const _fov = new THREE.Vector3(), _fdw = new THREE.Vector2();
 function kitFocus(o, opts = {}) {
   gradeSync();
@@ -2991,7 +3075,7 @@ function focusTick() {
   if (focus.k !== focus.to) focus.k = focus.to > focus.k ? Math.min(focus.to, focus.k + dt / Math.max(0.01, focus.secs)) : Math.max(focus.to, focus.k - dt / Math.max(0.01, focus.secs));
   if (focus.k === 0 && focus.to === 0) focusOff();
 }
-function focusLive() { return focus.on && focus.k > 0.002 && state === 'cine' && gradeLive(); }
+function focusLive() { return focus.on && focus.k > 0.002 && (state === 'cine' || pre.on) && gradeLive(); }
 /* the depth of the world as this frame's lens sees it, at half size: what is see-through, a sprite, or draws its own picture
    before it is drawn, left out (gathered again whenever the scene's count of things changes) */
 function focusDepthPass() {
@@ -3008,6 +3092,13 @@ function focusDepthPass() {
       const ms = Array.isArray(o.material) ? o.material : [o.material];
       if (o.isSprite || o.isPoints || o.isLine || Object.prototype.hasOwnProperty.call(o, 'onBeforeRender') || ms.some(m => m && (m.transparent || m.depthWrite === false || m.blending !== THREE.NormalBlending))) focus.hide.push(o); });
   }
+  /* v33.0 · THE HUNDRED-AND-EIGHTH SEAM, a stage's `depthLod(on)` (R109, 22 Dec 2026). This pass draws the whole world a second time, and with it every body at the detail the
+     picture draws it: two people close to the lens are 587,000 triangles drawn twice a frame, for a depth read at half size and used only to say how soft a pixel is. A stage
+     that has lighter bodies on the same bones may show them for this pass alone: it is told `true` before the pass draws and `false` after it, and puts back exactly what it
+     changed. The picture itself is drawn from the full bodies as ever; only the depth's outline of a body moves, by less than one of its own half-size pixels. Absent, or with
+     `?opt=depthLod:0`, the pass draws what the picture drew. Proven by fixturetest (depthLodAbsent, depthLodOn) */
+  const lod = OPT.depthLod && stage && typeof stage.depthLod === 'function';
+  if (lod) { try { stage.depthLod(true); focus.lod++; } catch (err) { console.warn('depthLod', err); } }
   const was = [];
   for (const o of focus.hide) { was.push(o.visible); o.visible = false; }
   const sBR = scene.onBeforeRender, sOv = scene.overrideMaterial, sBg = scene.background, sc = renderer.getScissorTest(), prevT = renderer.getRenderTarget();
@@ -3020,6 +3111,7 @@ function focusDepthPass() {
     renderer.setRenderTarget(prevT); renderer.setScissorTest(sc);
     scene.onBeforeRender = sBR; scene.overrideMaterial = sOv; scene.background = sBg;
     for (let i = 0; i < focus.hide.length; i++) focus.hide[i].visible = was[i];
+    if (lod) { try { stage.depthLod(false); } catch (err) { console.warn('depthLod', err); } }
   }
   focus.drawn++;
 }
@@ -3083,6 +3175,18 @@ function gradePass(band) {
   try {
     const gl = renderer.getContext();
     if (grade.check) gl.getError();
+    /* v33.0 (R109 of episode 5 chapter 5, 22 Dec 2026: "the pause and stutter is still there"). A PHONE'S GRAPHICS CHIP DRAWS A FRAME IN TILES, and every time the picture is read
+       back in the middle of a frame (the copy below) it must first write out everything drawn so far, and then, to go on drawing into the same picture, load it all back in: its
+       colour and its depth, four samples a pixel (Arm's own guide to its Mali chips puts a target written out and loaded back at four times the memory traffic of one that is
+       not). Two things here were asked of it for nothing, every frame of the chapter. THE DEPTH is finished with once the world and the hands are drawn (nothing after this pass
+       reads it): it is declared dead before the copy, so it is never written out. And THE OLD PICTURE is not wanted back: the quad below writes every pixel of it (its shader has
+       no way to leave one unwritten), so the whole picture is cleared first, which tells the chip there is nothing to load. What is drawn is the same picture, pixel for pixel
+       (proved with the switch off and on: tools/probes/gradelean.mjs); outside a film's band, under its bars, the clear's black instead of last frame's black.
+       `?opt=gradeLean:0` draws as before */
+    if (OPT.gradeLean && !grade.check && grade.dead !== false) {
+      try { gl.invalidateFramebuffer(gl.FRAMEBUFFER, GRADE_DEAD); if (grade.dead === undefined) grade.dead = gl.getError() === gl.NO_ERROR; }
+      catch (err) { grade.dead = false; }
+    }
     renderer.copyFramebufferToTexture(grade.tex);
     const tp = renderer.properties.get(grade.tex);
     if (tp && tp.__webglTexture) { renderer.state.bindTexture(gl.TEXTURE_2D, tp.__webglTexture); gl.generateMipmap(gl.TEXTURE_2D); renderer.state.unbindTexture(); }
@@ -3112,6 +3216,12 @@ function gradePass(band) {
     U.lod.value = Math.max(1, Math.log2(Math.max(2, y1 - y0) / 90));
     U.seed.value = (grade.seed = (grade.seed + 37.31) % 1000);
     U.shadowC.value.set(G.shadow[0], G.shadow[1], G.shadow[2]); U.highC.value.set(G.high[0], G.high[1], G.high[2]);
+    if (OPT.gradeLean) {
+      const sc0 = renderer.getScissorTest(), cc0 = renderer.getClearColor(_grc), ca0 = renderer.getClearAlpha();
+      if (sc0) renderer.setScissorTest(false);
+      renderer.setClearColor(0x000000, 1); renderer.clear(true, true, true); renderer.setClearColor(cc0, ca0);
+      if (sc0) renderer.setScissorTest(true);
+    }
     renderer.autoClear = false;
     renderer.render(grade.scene, grade.cam);
     renderer.autoClear = true;
@@ -23746,6 +23856,8 @@ async function warmWorld(items) {
     if (iv.state[id] !== 'ready') continue;
     try { up(iv.r, iv.models[id]); ivRender(id, 64, 64, 0.6, 0.3, 1); } catch {}
   }
+  /* v33.0 (seam 107): a stage's coming shots, each drawn once as its film will draw it — a no-op unless the stage has a preroll() */
+  try { await prerollRun(); } catch (err) { console.warn('preroll', err); }
   // two frames drawn under the cover: the first draw of everything (shadow
   // maps, the render lists) happens here and not in the first visible frame
   forceDraw = 3;                             // v15: drawn although covered — that is what they are for
@@ -23988,7 +24100,9 @@ function enterWorld(place, opts = {}) {
   const packWait = Promise.race([packLoad(CH_KEY), new Promise(r => setTimeout(r, 12000))]);
   packWait.then(() => {
     warmIntroSet();
+    pre.intro = true;              // v33.0 (seam 107): this curtain is the one before the opening film
     whenDecoded(introSamples(), () => whenWorldReady(() => {
+      pre.intro = false;
       /* v14.16: and again once the world is ready. The pack wait above gives
          up at 12 s, and a chapter's LINES live in its own pack now (the bus
          tables no longer pin them to the shared one) — so on a slow
@@ -26200,6 +26314,7 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
                  canvState: () => ({ all: CANV.all.size, kept: CANV.kept, bytes: CANV.bytes, put: CANV.put, keep: !!CANV.keep, lost: CANV.lost }),   // (R119: the painted canvases' copies)
                  picsReset: () => { const x = renderer.getContext().getExtension('WEBGL_lose_context'); if (!x) return false; x.loseContext(); setTimeout(() => x.restoreContext(), 400); return true; },
                  worldCovered: () => worldCovered(), forceDraw: (n) => { forceDraw = n | 0; },
+                 preroll: () => ({ n: pre.n, all: pre.all, ms: Math.round(pre.ms), capped: pre.capped, runs: pre.runs, on: pre.on }), prerollRun: () => prerollRun(), depthLod: () => focus.lod,
                  decide: () => { if (state === 'play') startDecision(); },   // v15: probes open any chapter's decision
                  lightMem: () => lightMemRead(),
                  get shadowDirty() { return shadowDirty; },

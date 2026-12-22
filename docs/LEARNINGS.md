@@ -10037,3 +10037,34 @@ always still end up with these bloody obvious issues". All four were there to be
   hashed copy is a hard link to that one file: a snapshot's packs are always the latest build's (13 links on one pack),
   whatever their names say. Its engine and chapter files are its own. A "before" run on an old snapshot is faithful for
   code, not for sound packs.
+
+## What the curtain's warm-up never does, and a clock that cannot time drawing (v33.0, builds 156 and 157, R109 and R118, 22 Dec 2026)
+
+- **The warm-up draws into one pixel, from where play begins.** Since v15 the curtain's warm frame is scissored to one
+  pixel (`warmTiny`): every program is made and every shape sent, but nothing is drawn whole and almost no fragment is
+  shaded, and the things a film shows from elsewhere (a taxi's cabin, a lobby) are not even in the warm camera's view.
+  A film's first real drawing of each shot therefore happens on screen. Measured on build 156
+  (tools/probes/glstate.mjs, every draw call's program, vertex layout, blend and depth state and target from the
+  page's first line): of 422 such combinations the film drew 11 for the first time; with the opening's shots drawn
+  once under the curtain (the engine's seam 107, a stage's `preroll()`), 1, and that one came into a long shot's
+  picture between two of its sampled moments (a long shot is sampled at its start, middle and end since).
+- **A count of programs cannot see a first drawing.** "No program, texture or shape was made during the film" was true
+  four times while he still saw a pause at one cut. What a driver finishes on the first real draw (Vulkan pipelines
+  keyed on state and target; ANGLE's own notes say its link-time warm-up uses arbitrary settings) shows in no count of
+  three's. A probe that claims a film is warm reads the draw calls themselves.
+- **A drawing call returns long before the picture is drawn.** The first cut of the pre-roll timed itself with the
+  page's clock: three shots "cost nothing" while the graphics process spent 24 s on them, and its 9 s limit never
+  fired. Anything that must wait for drawing, or limit it, lays a fence behind the frame (`gl.fenceSync`) and asks,
+  between tasks, whether it has been passed (main.js prerollSettle). `gl.getError()` also waits for everything queued:
+  one call of it in a loop looks like an eight-second frame.
+- **A known fault on a list is one he finds.** The motion check's first baseline held "cheryl 2.6 cm into the solid at
+  x 2.5, z -31.6"; build 155 went live with it and R118 named it the same day. A list of known faults is sorted by
+  kind before a build goes: what he has named as a kind (a body in a thing, the two too near, a snap) is mended, never
+  carried.
+- **A mend is looked at in every shot that sees it, including the ones framed for the old place.** Stopping him a
+  quarter of a metre short of her door (build 156, for the distance rule) put his face half out of a phone's right
+  edge in the close shot of the two at that door, which was framed for where he used to stop. The check that reads
+  bodies cannot see a frame's edge; the picture did, after the deploy.
+- **A lens effect that begins at full strength is a jump.** The endings' dolly-zoom as the connection takes him was
+  written `z = 1 + 0.45 * (1 - ease)`: 45 % wider and half a metre nearer between two frames, the check's largest
+  lens finding in all twelve ending films. Eased in over 0.4 s it was still read as a step; over a second it is not.

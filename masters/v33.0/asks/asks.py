@@ -4,7 +4,7 @@
 # Writes docs/V33.0-E5C5-ASKS.md, and the page he opens on his phone.
 import re, sys, json, html
 R = '/home/user/Encounters/'
-NOW = '157'
+NOW = '158'
 A = {
  13: [('What is not done yet', 'said', '')],
  14: [('Her sitting pose replaced by a proper one we already had', 'live', '122'), ('The "side by side" and snoring talk out', 'live', '122'), ('The carpet line out', 'live', '122')],
@@ -99,7 +99,7 @@ A = {
  106: [('Work done side by side, never waiting', 'rule', '')],
  107: [('Zavier and the driver shaking in the taxi near the hotel', 'live', '155; it was my own smoothing rule from build 152')],
  108: [('"Sure, see you tomorrow", no goodnight', 'live', '155'), ('She really walks with her suitcase', 'live', '155; the same rule had frozen her legs')],
- 109: [('The opening gone through frame by frame, its problems fixed', 'live', '155; the new check finds nothing left in it'), ('The pause and stutter in it', 'now', 'I still cannot make it happen here; 157 draws every shot of the opening once under the loading screen and takes work off the phone every frame')],
+ 109: [('The opening gone through frame by frame, its problems fixed', 'live', '155; the new check finds nothing left in it'), ('The pause and stutter in it', 'you', '157 is live: every shot of the opening is drawn once under the loading screen first. I cannot make the pause happen here, so only your phone can say if it is gone')],
  110: [('"We should be asleep" out; every line more formal', 'live', '155'), ('Each booked their own room', 'live', '155'), ('She walks a little behind him', 'live', '155; about two metres')],
  111: [('Both of them shaking as the taxi scene begins', 'live', '155')],
  112: [('A fixed check for jerking on every build before it goes live', 'live', '155; a build that has not passed it cannot be sent'), ('The pillar through the taxi', 'live', '155; it was a street lamp post on the kerb')],
@@ -111,10 +111,10 @@ A = {
  118: [('She clips into her room\'s cupboard as she leaves the room', 'live', '156; the check had it on its list of known faults and I let 155 go live with it')],
  119: [('What else can be done while the checks run', 'said', 'answered at once, and done: the build, the phone pictures, the records and the stutter work all went on beside the check')],
 }
-LEFT = [('The opening\'s pause and stutter', 'every shot drawn once under the loading screen; less work for the phone each frame', 'now'), ('His face cut at a phone\'s edge in one shot of ending B', 'my own slip in 156, seen in its picture', 'now'), ('Small camera steps in the endings', 'the largest, in every ending, is mended in 157; 98 small ones left to look at', 'now'), ('The hotel lit with its real light', 'the lobby, lift, corridor and rooms; made, not yet judged', 'open'), ('Food stalls and motorbikes near the taxi', '', 'open'), ('The visions filmed like the rest', 'the three glimpses', 'open'),
+LEFT = [('His face against a phone\'s edge in one shot of ending B', 'back where it was before 156 (live in 157); the shot itself to be reframed for a phone', 'now'), ('Her stiff arms while she waits at her door', 'endings A and D', 'now'), ('He hides her for three seconds in one shot', 'ending A after the first choice', 'now'), ('The two stand closer than 1.2 m when they talk', 'every film; to widen', 'now'), ('Small camera steps in the endings', 'the largest, in every ending, is mended (live in 157); 77 small ones left to look at', 'now'), ('The hotel lit with its real light', 'the lobby, lift, corridor and rooms; made, not yet judged', 'open'), ('Food stalls and motorbikes near the taxi', '', 'open'), ('The visions filmed like the rest', 'the three glimpses', 'open'),
         ('A 4 second hitch as you get control in his room', '', 'open'), ('The full set of checks on the live build', '', 'open'), ('The animation library brought up to date', '', 'open'),
         ('The HUD\'s own checks finished', 'from the café chapter', 'open'), ('Darren\'s hands checked while he is taken', 'from the café chapter', 'open'), ('The last look along the hospital road', 'from the tree chapter', 'open'),
-        ('One screenshot of the ?diag page after the opening stutters', 'it now lists every long frame on your phone', 'you'), ('DON\'T MOVE tried on your own phone', '', 'you'), ('Your ear on the music and voices', '', 'you')]
+        ('Whether the opening still pauses on your phone', 'build 157 is live; if it does, one screenshot of the ?diag page right after: it lists every long frame', 'you'), ('DON\'T MOVE tried on your own phone', '', 'you'), ('Your ear on the music and voices', '', 'you')]
 WHEN = {13: '20 Dec', 32: '21 Dec', 69: '22 Dec'}
 plan = open(R + 'docs/V33.0-E5C5-PLAN.md', encoding='utf-8').read(); W = {}
 for l in plan.split('\n'):

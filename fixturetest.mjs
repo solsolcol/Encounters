@@ -627,6 +627,19 @@ K.farSeam = await p.evaluate(() => {
   return typeof f === 'function' && !!(fx && fx.render && fx.render.far == null) && f(fx) === 160 && f(null) === 160 && f({}) === 160
       && f({ render: {} }) === 160 && f({ render: { far: 0 } }) === 160 && f({ render: { far: 400 } }) === 400 && E.camera.far === 160;
 }).catch(() => false);
+/* v33.0 (R109 of episode 5 chapter 5) · A STAGE'S COMING SHOTS, DRAWN UNDER THE CURTAIN (the hundred-and-seventh seam) — a stage with a `preroll()` has each step of its
+   iterator drawn once by the engine before the curtain lifts, and the iterator closed (its own finally puts the world back); a stage without one is not touched. The
+   fixture's stages two moments of its drum, a metre and two up: both were drawn, the second once more as `'all'` (everything staged, into one pixel), the drum is back where it
+   rests, and with the preroll taken away the engine runs nothing */
+K.prerollOn = await p.evaluate(() => { const E = window.__enc, S = E.stage, q = E.preroll(), c = S && S.preCount;
+  return !!c && q.runs >= 1 && q.n === 3 && q.all === 1 && q.capped === false && q.on === false && c.runs === q.runs && c.n === 2 * c.runs && c.back === c.runs; }).catch(() => false);
+/* (the step that answers 'all' is drawn with nothing left out for being outside the picture; after it, as after every step, exactly as many things are tested again as before) */
+K.prerollAllPutBack = await p.evaluate(() => { const c = window.__enc.stage.preCount.cull; return Array.isArray(c) && c.length === 4 && c[0] > 0 && c.every(v => v === c[0]); }).catch(() => false);
+K.prerollPutBack = await p.evaluate(() => { const S = window.__enc.stage; return Math.abs(S.drum.position.y - S.drumRestY) < 1e-9; }).catch(() => false);
+K.prerollAbsent = await p.evaluate(async () => { const E = window.__enc, S = E.stage, keep = S.preroll, q0 = E.preroll(), c0 = Object.assign({}, S.preCount);
+  delete S.preroll; let q1; try { await E.prerollRun(); q1 = E.preroll(); } finally { S.preroll = keep; }
+  return q1.runs === q0.runs && q1.n === 0 && S.preCount.runs === c0.runs && S.preCount.n === c0.n; }).catch(() => false);
+if (!(K.prerollOn && K.prerollPutBack && K.prerollAbsent && K.prerollAllPutBack)) console.log('preroll', JSON.stringify(await p.evaluate(() => ({ q: window.__enc.preroll(), c: window.__enc.stage.preCount, y: window.__enc.stage.drum.position.y, y0: window.__enc.stage.drumRestY })).catch(() => null)));
 /* v31.0 (R58) · A CHAPTER'S OWN MIX (the eighty-seventh seam) — a chapter that declares no `mix` has the game's duck under a
    voice (0.40) and no limiter laid between the master and the speakers; one that declares `mix: { duck, limit }` has its
    own duck and the limiter (the compressor at -2 dBFS after MIX_LIM_PRE, 0.877); taken away again, both are as they were.
@@ -4899,6 +4912,23 @@ K.gradeSeam = await (async () => {
   const S1 = await grab();
   const f2 = await p.evaluate(() => window.__enc.focus());
   R.focusInFilm = filmOn && f2.live === true && f2.rt === true && f2.drawn >= fr0 + 2 && hf(S1) < 0.7 * hf(S0);
+  /* (seam 108, R109) THE DEPTH PASS'S LIGHTER BODIES: a stage with a depthLod(on) is told on before every depth pass draws and off after it; with it taken away the pass
+     draws on and tells nobody */
+  const dl = await p.evaluate(async () => { const E = window.__enc, S = E.stage, c = S.dlodCount, a = { n: E.depthLod(), on: c.on, off: c.off, drawn: E.focus().drawn };
+    const keep = S.depthLod; delete S.depthLod; const frs = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+    await frs(3); const b = { n: E.depthLod(), on: c.on, off: c.off, drawn: E.focus().drawn }; S.depthLod = keep; return { a, b }; }).catch(() => null);
+  R.depthLodOn = !!dl && dl.a.n >= 2 && dl.a.on === dl.a.n && dl.a.off === dl.a.on;
+  R.depthLodAbsent = !!dl && dl.b.drawn > dl.a.drawn && dl.b.n === dl.a.n && dl.b.on === dl.a.on && dl.b.off === dl.a.off;
+  if (!(R.depthLodOn && R.depthLodAbsent)) console.log('depthLod', JSON.stringify(dl));
+  /* (R109) THE LOOK'S PASS WITHOUT THE WRITE-OUT AND THE LOAD (main.js gradePass, `gradeLean`): the same picture with the switch on, off and on again, counted byte by byte;
+     the two pictures taken with it on are what one moment's pictures differ by on their own (nothing, where the film stands still), and the one taken with it off may differ
+     from the first by no more */
+  const L1 = await grab(); await p.evaluate(() => { window.__enc.opt.gradeLean = false; }); await fr(3);
+  const L0 = await grab(); await p.evaluate(() => { window.__enc.opt.gradeLean = true; }); await fr(3);
+  const L2 = await grab(); const dif = (a, b) => { let n = 0; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) n++; return n; };
+  const lean = { off: dif(L1, L0), again: dif(L1, L2), dead: await p.evaluate(() => window.__enc.grade().dead) };
+  R.gradeLeanSame = L1.length === L0.length && lean.off <= lean.again;
+  if (!R.gradeLeanSame) console.log('gradeLean', JSON.stringify(lean));
   await p.evaluate(() => { const E = window.__enc; if (E.cine && E.cine.skip) E.cine.skip(); });
   await p.waitForFunction(() => window.__enc.getState() !== 'cine', null, { timeout: 120000, polling: 50 }).catch(() => {});
   await fr(3);
