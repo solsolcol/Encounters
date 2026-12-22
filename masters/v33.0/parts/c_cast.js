@@ -142,7 +142,11 @@
        place changes; a film may set a shot's own (filmLightSet). Each material's program is built once, as the person is
        first drawn (under the curtain); chained onto any hook already there (her phone's light) */
     const FLU = { rc: { value: new THREE.Color(0, 0, 0) }, rd: { value: new THREE.Vector3(0, 0, 1) }, rp: { value: 2.4 },
-                  kc: { value: new THREE.Color(0, 0, 0) }, kd: { value: new THREE.Vector3(0, 1, 0) }, fd: { value: new THREE.Vector3(0, 0, 1) } };
+                  kc: { value: new THREE.Color(0, 0, 0) }, kd: { value: new THREE.Vector3(0, 1, 0) }, fd: { value: new THREE.Vector3(0, 0, 1) },
+                  /* THE SPARK IN AN EYE IS SOFT (22 Dec 2026, R124: "The glitter in the eyes in cheryl and zavier need to be softened instead of having such distinct edges"). It was
+                     a disc full to 0.2 mm and gone at 2: at the size an eye has in most shots, one or two white pixels with nothing round them. Now a soft fall-off with no edge at
+                     all: `x` how wide (metres, where it has fallen to about a third), `y` how strong at its middle; set from pictures at a few of each (tools/lab: FLU.sp.value) */
+                  sp: { value: new THREE.Vector2(0.0016, 0.5) } };
     const filmHook = function (sh) {
       sh.uniforms.uFlRC = FLU.rc; sh.uniforms.uFlRD = FLU.rd; sh.uniforms.uFlRP = FLU.rp; sh.uniforms.uFlKC = FLU.kc; sh.uniforms.uFlKD = FLU.kd;
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uFlRC;\nuniform vec3 uFlRD;\nuniform float uFlRP;\nuniform vec3 uFlKC;\nuniform vec3 uFlKD;')
@@ -154,11 +158,11 @@
        Each person's own: `p` the middle of the face, `c` its colour, `e` the two irises' places (toward the key a millimetre and a half), `k` how much of them the lids leave */
     const faceU = () => ({ p: { value: new THREE.Vector3(0, -999, 0) }, c: { value: new THREE.Color(0, 0, 0) }, e: { value: [new THREE.Vector3(0, -999, 0), new THREE.Vector3(0, -999, 0)] }, k: { value: 0 }, d: { value: new THREE.Vector3(0, 0, 1) } });
     const faceHook = function (sh, U) {
-      sh.uniforms.uFcP = U.p; sh.uniforms.uFcC = U.c; sh.uniforms.uFcE = U.e; sh.uniforms.uFcK = U.k; sh.uniforms.uFcD = U.d;      // (`d`: where this face's own light comes from: filmLightAim)
+      sh.uniforms.uFcP = U.p; sh.uniforms.uFcC = U.c; sh.uniforms.uFcE = U.e; sh.uniforms.uFcK = U.k; sh.uniforms.uFcD = U.d; sh.uniforms.uFcS = FLU.sp;      // (`d`: where this face's own light comes from: filmLightAim. `uFcS`: the spark's softness and strength, FLU.sp)
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vFcW;').replace('#include <project_vertex>', '#include <project_vertex>\nvFcW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uFcP;\nuniform vec3 uFcC;\nuniform vec3 uFcE[2];\nuniform float uFcK;\nuniform vec3 uFcD;\nvarying vec3 vFcW;')
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uFcP;\nuniform vec3 uFcC;\nuniform vec3 uFcE[2];\nuniform float uFcK;\nuniform vec3 uFcD;\nuniform vec2 uFcS;\nvarying vec3 vFcW;')
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ float dFc = distance(vFcW, uFcP); if (dFc < 0.26) { float wFc = clamp((dot(inverseTransformDirection(normal, viewMatrix), uFcD) + 0.42) / 1.42, 0.0, 1.0); totalEmissiveRadiance += uFcC * diffuseColor.rgb * wFc * (0.4 + 0.6 * wFc) * (1.0 - smoothstep(0.105, 0.25, dFc));\n'
-          + ' if (uFcK > 0.01) { float sFc = 1.0 - smoothstep(0.0002, 0.0020, min(distance(vFcW, uFcE[0]), distance(vFcW, uFcE[1]))); totalEmissiveRadiance += vec3(1.0, 0.94, 0.86) * uFcK * sFc * sFc * smoothstep(0.05, 0.45, wFc); } } }');      // (soft-edged: a hard white disc as close as the exchange's last picture of him was a lamp in his eye, and only in the one of them that lay square to it. And only in an eye the face's light reaches, R120: exactly 1 wherever that light falls at 0.45 of itself or more, so every lit eye is as it was)
+          + ' if (uFcK > 0.01) { float eFc = min(distance(vFcW, uFcE[0]), distance(vFcW, uFcE[1])) / uFcS.x; if (eFc < 3.2) { totalEmissiveRadiance += vec3(1.0, 0.94, 0.86) * uFcK * uFcS.y * exp(-eFc * eFc) * smoothstep(0.05, 0.45, wFc); } } } }');      // (soft-edged: a hard white disc as close as the exchange's last picture of him was a lamp in his eye, and only in the one of them that lay square to it. And only in an eye the face's light reaches, R120: exactly 1 wherever that light falls at 0.45 of itself or more, so every lit eye is as it was)
     };
     /* (21 Dec 2026, build 129's pictures: the rim read off the normal as its map bends it drew a thin broken white line along
        her jaw in the taxi, the line where the map's two sides meet: the rim reads the surface's own normal, before its map) */
