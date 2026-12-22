@@ -1295,7 +1295,9 @@ then, and the checks still to run ran on the live build: his word on a deploy st
 - The grown Master Zavier is never seen: no mirror, reflection or third-person shot shows him, as there is no model of
   him in the world (Chad: "it will then require a new master zavier model"; `zav` is the equipment panel's figure); every
   shot is his eyes. (v24.56, e4c2 plan) Lifted by him for e4c5's tag-team climax (20 Nov 2026, docs/V28.0-E4C5-PLAN.md R3
-  and R5): there Master Zavier is played in third person, his body made from his photograph.
+  and R5): there Master Zavier is played in third person, his body made from his photograph. Lifted by him again for
+  episode 5 chapter 5's films (22 Dec 2026, R73 of docs/V33.0-E5C5-PLAN.md: "Ok show zavier, using the same model as the one in
+  the nine prai fight"): that fight's own body, `p5zavier` and `p5zavierh`, never another; play stays his eyes.
 - A cramped interior gets a wider lens on a phone. (v24.21)
 - Frame and fade a rig by where its body actually is, not its group's spot. (v24.4)
 - Lay a long thin strip near the lens in short lengths; it clips badly. (v22.3)
