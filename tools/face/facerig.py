@@ -144,10 +144,10 @@ free = inov | under | (hw > 0.2) & (U[:, 1] < LM[152, 1] + 0.004) & (U[:, 1] > L
 if TEX:
     from PIL import Image
     im = np.asarray(Image.open(TEX).convert('RGB'), float) / 255; q = A['uv'][uix]; h_, w_ = im.shape[:2]
-    c = im[np.clip((q[:, 1] % 1) * h_, 0, h_ - 1).astype(int), np.clip((q[:, 0] % 1) * w_, 0, w_ - 1).astype(int)]; skin = (c.max(1) > 0.42) & (c[:, 0] > c[:, 2] * 1.12)
+    c = im[np.clip((q[:, 1] % 1) * h_, 0, h_ - 1).astype(int), np.clip((q[:, 0] % 1) * w_, 0, w_ - 1).astype(int)]; skin = (c.max(1) > 0.42) & (c[:, 0] > c[:, 2] * 1.12); TEXIM, UVU = im, q
     skin |= (np.hypot((U[:, 0] - XM) / 1.3, U[:, 1] - LM[13, 1]) < 0.022) & fru
     skin |= (np.abs(U[:, 0] - XM) < 0.052) & (U[:, 1] < LM[17, 1]) & (U[:, 1] > LM[152, 1] - 0.062) & (U[:, 2] > LM[152, 2] - 0.075)
-else: skin = np.ones(nu, bool)
+else: skin = np.ones(nu, bool); TEXIM = UVU = None
 nk = (A['we'] * np.isin(A['jo'], [H, names.index('neck')])).sum(1)[uix]
 zt = min(LM[234, 2], LM[454, 2])
 jfree = skin & (nk > 0.4) & (U[:, 1] < LM[2, 1] + 0.004) & (U[:, 1] > LM[152, 1] - 0.062) & (U[:, 2] > zt - 0.012 - 0.05 * np.clip((LM[152, 1] - U[:, 1]) / 0.03, 0, 1))
@@ -338,22 +338,54 @@ add(tongue())
 import os
 LASHK = float(os.environ.get('LASH', '1')); nMouth = sum(len(v) for v in MV); LASH = []                # (LASH=0.5: a man's, short)
 rs = np.random.RandomState(7)
-def lashes(E):                                         # each a blade of two triangles: root on the lid's edge, up and out, longer to the outer corner
-    ids = np.where(fru & (np.abs(U[:, 0] - (E['x0'] + E['x1']) / 2) < E['w'] * 0.75) & (np.abs(U[:, 1] - E['cy']) < 0.02))[0]; Q = U[ids]; V, C, T, R = [], [], [], []
-    n = int(58 * min(1.0, 0.45 + 0.55 * LASHK)); outer = E['s']
+# THE LASHES SIT ON THE PAINTED EDGE OF THE EYE, AND ARE SOFT (22 Dec 2026, Chad, R123 of docs/V33.0-E5C5-PLAN.md: "his eyelashes is not mounted at the right spot, its too high and
+# too low, and you need to soften the look of the lashes"). They were rooted on the line the face tool finds for the upper lid (E['U']). On a generated face that line is not where the
+# eye is PAINTED: lidpaint.py cleans the lid's skin down to 1.1 mm under it, so a strip of bare skin showed between the lashes and the eye over its middle ("too high"), and the line
+# runs on past the painted eye's outer corner and down ("too low"). And they were drawn hard: a black band half a millimetre deep with black spikes on it, a comb.
+#   eyeEdge(E): where the eye's own paint begins under the lid, by the paint itself: every triangle of the eye's window sampled on a grid, each sample skin or not (the rule above),
+#     and for each 0.3 mm across the eye the highest of them with eye under it. Smoothed, never above the tool's line, and only from the painted eye's one corner to the other.
+#   soft: the root line a third of a millimetre deep, dark brown, thinning to nothing at both corners; the lashes thinner, fewer and shorter, each going paler to its tip.
+def eyeEdge(E):
+    xs = np.linspace(E['x0'], E['x1'], 41); Uy = np.interp(xs, *E['U']); Ly = np.interp(xs, *E['L'])
+    if TEXIM is None: return xs, Uy, xs[0], xs[-1]
+    TL = TEXIM
+    if os.environ.get('LASHTEX'):                        # (the sheet as it ships, its lids cleaned by lidpaint.py: the edge is read on the paint the game draws)
+        from PIL import Image as _I2; TL = np.asarray(_I2.open(os.environ['LASHTEX']).convert('RGB'), float) / 255
+    m = fru[ti].all(1) & (np.abs(U[ti][:, :, 0].mean(1) - (E['x0'] + E['x1']) / 2) < E['w'] * 0.62) & (np.abs(U[ti][:, :, 1].mean(1) - E['cy']) < 0.012); T3 = ti[m]
+    b = np.array([[a_, b_, 1 - a_ - b_] for a_ in np.linspace(0.04, 0.92, 7) for b_ in np.linspace(0.04, 0.92, 7) if a_ + b_ < 0.97]); P3 = np.einsum('kj,tjc->tkc', b, U[T3]).reshape(-1, 3); Q3 = np.einsum('kj,tjc->tkc', b, UVU[T3]).reshape(-1, 2)
+    h_, w_ = TL.shape[:2]; col = TL[np.clip((Q3[:, 1] % 1) * h_, 0, h_ - 1).astype(int), np.clip((Q3[:, 0] % 1) * w_, 0, w_ - 1).astype(int)]
+    mx_ = col.max(1); eye = ~((mx_ > 0.42) & (col[:, 0] > col[:, 2] * 1.12)) | ((mx_ - col.min(1)) / np.maximum(mx_, 1e-6) < 0.34); x, y = P3[:, 0], P3[:, 1]; R = np.full(len(xs), np.nan)      # (not skin by the rule above, or pale: the white of an eye toward its outer corner is pink, and passed for skin)
+    for i, x0 in enumerate(xs):
+        k = np.abs(x - x0) < 0.00035; lo, hi = Ly[i] + 0.0012, Uy[i] + 0.0004; ys_ = np.arange(hi, lo, -0.00012); top = np.nan
+        for yy in ys_:                                   # coming down from the tool's line: the first place where what lies in the next 0.7 mm under it is eye, most of it
+            w = k & (y < yy) & (y > yy - 0.0007)
+            if w.sum() >= 6 and eye[w].mean() > 0.7: top = yy; break
+        R[i] = top
+    ok = ~np.isnan(R)
+    if ok.sum() < 12: print('eye edge: not found by the paint, the tool\'s line kept'); return xs, Uy, xs[0], xs[-1]
+    xa, xb = xs[ok][0], xs[ok][-1]; R = np.interp(xs, xs[ok], R[ok]); R = np.convolve(np.pad(R, 3, mode='edge'), np.ones(7) / 7, mode='valid'); R = np.minimum(R, Uy + 0.0002)
+    print('eye edge by the paint: under the tool\'s line by', round(float((Uy - R)[ok].mean()) * 1000, 2), 'mm (most', round(float((Uy - R)[ok].max()) * 1000, 2), '); the painted eye', round((xb - xa) * 1000, 1), 'mm of', round(E['w'] * 1000, 1))
+    return xs, R, xa, xb
+def lashes(E):                                         # each a blade of two triangles: root on the eye's painted edge, up and out, longer to the outer corner
+    ids = np.where(fru & (np.abs(U[:, 0] - (E['x0'] + E['x1']) / 2) < E['w'] * 0.75) & (np.abs(U[:, 1] - E['cy']) < 0.02))[0]; Q = U[ids]; V, C, T, R, RU = [], [], [], [], []
+    ex, ey, xa, xb = eyeEdge(E); wE = xb - xa; E['R'] = (ex, ey)
+    n = int(40 * min(1.0, 0.45 + 0.55 * LASHK)); outer = E['s']
     for i in range(n):
-        u = (i + 0.5 + rs.uniform(-0.35, 0.35)) / n; u = 0.05 + 0.95 * u; x = E['x0'] + E['w'] * u; o_ = u if outer > 0 else 1 - u      # 0 at the nose's side, 1 at the ear's
-        y = np.interp(x, *E['U']); z = griddata(Q[:, :2], Q[:, 2], [[x, y]], method='nearest')[0]
-        L = LASHK * (4.0 + 3.6 * o_ ** 0.8 - 1.2 * np.clip((o_ - 0.92) / 0.08, 0, 1)) * mm * rs.uniform(0.82, 1.1) * (0.6 + 0.4 * np.clip(o_ / 0.12, 0, 1)); fan = outer * (o_ - 0.42) * 0.95 + rs.uniform(-0.10, 0.10)
-        root = np.array([x, y + 0.0001, z + 0.0003]); d0 = np.array([fan * 0.8, 0.10, 1.0]); d1 = np.array([fan, 0.95, 0.55]); d0 /= np.linalg.norm(d0); d1 /= np.linalg.norm(d1); w_ = 0.00017
-        mid = root + d0 * L * 0.42; tip = mid + d1 * L * 0.60; sx = np.array([w_, 0, 0]); k = len(V); V += [root - sx, root + sx, mid - sx * 0.7, mid + sx * 0.7, tip]; C += [[0.012, 0.009, 0.008]] * 5; T += [[k, k + 1, k + 2], [k + 1, k + 3, k + 2], [k + 2, k + 3, k + 4]]; R += [(x, y)] * 5
-    # the lid's own dark line, the lashes' roots: a band 0.5 mm deep along the edge
-    xs = np.linspace(E['x0'] + 0.02 * E['w'], E['x1'] - 0.02 * E['w'], 34); ys = np.interp(xs, *E['U']); zz = griddata(Q[:, :2], Q[:, 2], np.stack([xs, ys], 1), method='nearest'); k = len(V)
-    for x, y, z in zip(xs, ys, zz): V += [np.array([x, y - 0.00022, z + 0.00012]), np.array([x, y + 0.00030, z + 0.00042])]; C += [[0.016, 0.011, 0.010]] * 2; R += [(x, y)] * 2
+        u = (i + 0.5 + rs.uniform(-0.35, 0.35)) / n; u = 0.08 + 0.86 * u; x = xa + wE * u; o_ = u if outer > 0 else 1 - u      # 0 at the nose's side, 1 at the ear's
+        y = np.interp(x, ex, ey); z = griddata(Q[:, :2], Q[:, 2], [[x, y]], method='nearest')[0]
+        L = LASHK * (3.2 + 2.9 * o_ ** 0.8 - 1.0 * np.clip((o_ - 0.92) / 0.08, 0, 1)) * mm * rs.uniform(0.78, 1.08) * (0.6 + 0.4 * np.clip(o_ / 0.12, 0, 1)) * (0.55 + 0.45 * np.clip(min(u, 1 - u) / 0.14, 0, 1)); fan = outer * (o_ - 0.42) * 0.95 + rs.uniform(-0.12, 0.12)
+        root = np.array([x, y + 0.00005, z + 0.0003]); d0 = np.array([fan * 0.8, 0.10, 1.0]); d1 = np.array([fan, 0.95, 0.55]); d0 /= np.linalg.norm(d0); d1 /= np.linalg.norm(d1); w_ = 0.00010
+        mid = root + d0 * L * 0.42; tip = mid + d1 * L * 0.60; sx = np.array([w_, 0, 0]); k = len(V); V += [root - sx, root + sx, mid - sx * 0.6, mid + sx * 0.6, tip]
+        C += [[0.050, 0.032, 0.026]] * 2 + [[0.085, 0.056, 0.045]] * 2 + [[0.20, 0.135, 0.105]]; T += [[k, k + 1, k + 2], [k + 1, k + 3, k + 2], [k + 2, k + 3, k + 4]]; R += [(x, y)] * 5; RU += [(x, float(np.interp(x, *E['U'])))] * 5
+    # the lid's own dark line, the lashes' roots: a third of a millimetre deep along the eye's edge, thinning to nothing at both corners
+    xs = np.linspace(xa + 0.03 * wE, xb - 0.03 * wE, 34); ys = np.interp(xs, ex, ey); zz = griddata(Q[:, :2], Q[:, 2], np.stack([xs, ys], 1), method='nearest'); k = len(V)
+    for x, y, z in zip(xs, ys, zz):
+        tk = 0.5 * 0.00032 * float(np.clip(min(x - xa, xb - x) / (0.16 * wE), 0, 1)) ** 0.7
+        V += [np.array([x, y - tk, z + 0.00012]), np.array([x, y + tk, z + 0.00042])]; C += [[0.070, 0.045, 0.036]] * 2; R += [(x, y)] * 2; RU += [(x, float(np.interp(x, *E['U'])))] * 2
     for i in range(len(xs) - 1): a, b, c_, d_ = k + 2 * i, k + 2 * i + 1, k + 2 * i + 2, k + 2 * i + 3; T += [[a, c_, b], [b, c_, d_]]
-    return np.array(V), np.array(C), np.array(T), np.array(R)
+    return np.array(V), np.array(C), np.array(T), np.array(R), np.array(RU)
 for E in EYES:
-    v_, c_, t_, r_ = lashes(E); n_ = sum(len(q) for q in MV); MV.append(v_); MC.append(c_); MW.append(np.zeros(len(v_))); MT.append(t_ + n_); LASH.append((n_, len(v_), r_, E))
+    v_, c_, t_, r_, ru_ = lashes(E); n_ = sum(len(q) for q in MV); MV.append(v_); MC.append(c_); MW.append(np.zeros(len(v_))); MT.append(t_ + n_); LASH.append((n_, len(v_), r_, E, ru_))
 MV, MC, MW, MT = np.vstack(MV), np.vstack(MC), np.concatenate(MW), np.vstack(MT)
 def turnP(Pp, w):
     a = TH * w; c, s_ = np.cos(a), np.sin(a); y, z = Pp[:, 1] - TMJ[1], Pp[:, 2] - TMJ[2]; return np.stack([np.zeros(len(Pp)), c * y - s_ * z - y, s_ * y + c * z - z], 1)
@@ -365,10 +397,11 @@ for nm in ('wide', 'round', 'press', 'smile'): MM[:, mi[nm]] = MD[allr[i], mi[nm
 for r0, src_ in ((0, ring), (nl * 6 + nl * 5, ringL)): MM[r0:r0 + nl] = MD[src_]              # the very edge: the lips' own, exactly
 MM[nMouth:] = 0
 KU = {}
-for n_, k_, r_, E in LASH:                             # a lash goes where its root's lid goes, and turns down as the lid closes
+for n_, k_, r_, E, ru_ in LASH:                        # a lash goes where its root's lid goes, and turns down as the lid closes
     m = fru & (np.abs(U[:, 0] - (E['x0'] + E['x1']) / 2) < E['w'] * 0.7) & (U[:, 1] >= np.interp(U[:, 0], *E['U']) - 2e-5) & (U[:, 1] < np.interp(U[:, 0], *E['U']) + 0.0011); ids = np.where(m)[0]
-    d_, j_ = cKDTree(U[ids][:, :2]).query(r_, k=3); w_ = 1 / (d_ + 1e-5); w_ /= w_.sum(1, keepdims=True); sl = slice(n_, n_ + k_)
+    d_, j_ = cKDTree(U[ids][:, :2]).query(ru_, k=3); w_ = 1 / (d_ + 1e-5); w_ /= w_.sum(1, keepdims=True); sl = slice(n_, n_ + k_)      # (the lid's edge over each root: the tool's line, which is what the lid's shapes move)
     for nm in ('blink', 'lidUp', 'browUp', 'worry'): MM[sl, mi[nm]] = (MD[ids[j_], mi[nm]] * w_[..., None]).sum(1)
+    MM[sl, mi['blink'], 1] += np.clip(ru_[:, 1] - r_[:, 1], 0, None)                                  # (a root under the tool's line has that much less far to come down to where the lids meet)
     q = MV[sl]; zr = np.interp(q[:, 0], np.linspace(E['x0'], E['x1'], 9), [q[np.abs(q[:, 0] - x).argsort()[:6], 2].min() for x in np.linspace(E['x0'], E['x1'], 9)]); rx, ry = r_[:, 0], r_[:, 1]
     up = q[:, 1] - ry; MM[sl, mi['blink'], 1] -= 1.55 * np.clip(up, 0, None)                 # (closed, they lie down over the lower lid)
 # ------------------------------------------------------------------ 8 · out: the pieces that move, the rest, the mouth

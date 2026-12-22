@@ -8866,7 +8866,7 @@
                   /* THE SPARK IN AN EYE IS SOFT (22 Dec 2026, R124: "The glitter in the eyes in cheryl and zavier need to be softened instead of having such distinct edges"). It was
                      a disc full to 0.2 mm and gone at 2: at the size an eye has in most shots, one or two white pixels with nothing round them. Now a soft fall-off with no edge at
                      all: `x` how wide (metres, where it has fallen to about a third), `y` how strong at its middle; set from pictures at a few of each (tools/lab: FLU.sp.value) */
-                  sp: { value: new THREE.Vector2(0.0016, 0.5) } };
+                  sp: { value: new THREE.Vector2(0.0016, 0.5) }, so: [0.0013, 0.0016] };
     const filmHook = function (sh) {
       sh.uniforms.uFlRC = FLU.rc; sh.uniforms.uFlRD = FLU.rd; sh.uniforms.uFlRP = FLU.rp; sh.uniforms.uFlKC = FLU.kc; sh.uniforms.uFlKD = FLU.kd;
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uFlRC;\nuniform vec3 uFlRD;\nuniform float uFlRP;\nuniform vec3 uFlKC;\nuniform vec3 uFlKD;')
@@ -8994,7 +8994,7 @@
         _flO.set(-vx - flSide * 0.55 * vz, 0.12, -vz + flSide * 0.55 * vx).normalize();
         const wo = c01((fx * FLU.fd.value.x + fz * FLU.fd.value.z + 0.42) / 1.42), wn = c01((fx * _flO.x + fz * _flO.z + 0.42) / 1.42), m = (1 - smo(c01((wo - 0.2) / 0.25))) * smo(c01((wn - wo - 0.1) / 0.25));
         if (m > 0) { U.d.value.lerp(_flO, m).normalize(); P.faceOwn = m; P.faceV = P.faceV || [0, 0]; P.faceV[0] = _flV.x + (vx - _flV.x) * m; P.faceV[1] = _flV.z + (vz - _flV.z) * m; } }
-      for (const P of people) if (P.faceU && P.irisW) { const sx = P.faceOwn ? P.faceV[0] : _flV.x, sz = P.faceOwn ? P.faceV[1] : _flV.z; for (let i = 0; i < 2; i++) { const q = P.irisW[i]; P.faceU.e.value[i].set(q.x - flSide * sz * 0.0013, q.y + 0.0016, q.z + flSide * sx * 0.0013); } }      // (the lamp's spark on the key's side of the iris, high)
+      for (const P of people) if (P.faceU && P.irisW) { const sx = P.faceOwn ? P.faceV[0] : _flV.x, sz = P.faceOwn ? P.faceV[1] : _flV.z; for (let i = 0; i < 2; i++) { const q = P.irisW[i]; P.faceU.e.value[i].set(q.x - flSide * sz * FLU.so[0], q.y + FLU.so[1], q.z + flSide * sx * FLU.so[0]); } }      // (the lamp's spark on the key's side of the iris, high: FLU.so, metres aside and up from the iris's middle)
     }
 
     /* ready only once every model is unpacked and every body that has landed is set up: all of it under the curtain
