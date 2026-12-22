@@ -1,0 +1,325 @@
+# tools/face/facerig.py (v33.0, R69) · A FACE THAT MOVES, MADE ON THE BODY'S OWN MESH
+#   A generated body has one skin: its lips are one surface with a painted line, its eyes are paint on a bulge. This makes, from
+#   the 478 points a face tool finds on a straight picture of it (tools/face/lm.py), the pieces a talking face needs, on the
+#   mesh as it is (nothing remodelled, no paint touched):
+#     the skin of the mouth and the eyes made finer (edges split in place), the lips parted along their own line, a mouth behind
+#     them (gums, two rows of teeth, a tongue, the dark), and the morphs (each a displacement of the skin, metres):
+#       0 blink  1 jaw  2 wide  3 round  4 press  5 smile  6 browUp  7 worry  8 lookX  9 lookY  10 lidUp
+#   IN: <mesh.npz> (readhead.py: pos nor uv jo we ix names ibm), <lm3d.npy> (landmarks on the skin, metres), SCALE and LIFT
+#   (mesh units to metres). OUT: <out.npz>: face_* (the pieces that move), body_* (the rest), mouth_*, morphs.
+import sys, json, numpy as np
+import scipy.sparse as sp, scipy.sparse.linalg as spl
+from scipy.spatial import cKDTree
+src, lmf, out = sys.argv[1], sys.argv[2], sys.argv[3]
+SC = float(sys.argv[4]) if len(sys.argv) > 4 else 0.81
+TEX = sys.argv[5] if len(sys.argv) > 5 else None       # her sheet (png): what is skin and what is hair, by its paint
+D = np.load(src, allow_pickle=True); LM = np.load(lmf)
+names = list(D['names']); H = names.index('Head')
+pos = SC * (D['pos'].astype(float) + np.array([0, 1, 0])); nor = D['nor'].astype(float); uv = D['uv'].astype(float); jo = D['jo'].astype(int); we = D['we'].astype(float); ix = D['ix'].copy()
+MORPHS = ['blink', 'jaw', 'wide', 'round', 'press', 'smile', 'browUp', 'worry', 'lookX', 'lookY', 'lidUp']
+mm = 0.001
+smo = lambda u: (lambda c: c * c * (3 - 2 * c))(np.clip(u, 0, 1))
+def poly(ids, k=1):                                   # a line of landmarks as y(x)
+    a = LM[ids]; o = np.argsort(a[:, 0]); return a[o]
+LIPL = poly([78, 191, 80, 81, 82, 13, 312, 311, 310, 415, 308]); XL, XR = LM[61, 0], LM[291, 0]
+CR, CL = LM[61], LM[291]                               # the mouth's corners (her right, her left)
+lx = np.concatenate([[XL], LIPL[:, 0], [XR]]); ly = np.concatenate([[LM[61, 1]], LIPL[:, 1], [LM[291, 1]]]); o = np.argsort(lx); lx, ly = lx[o], ly[o]
+lipY = lambda x: np.interp(x, lx, ly)
+XM = (XL + XR) / 2; HW = (XR - XL) / 2; ZLIP = LM[13, 2]
+EYES = [dict(up=[246, 161, 160, 159, 158, 157, 173], lo=[7, 163, 144, 145, 153, 154, 155], c0=33, c1=133, cr=[247, 30, 29, 27, 28, 56, 190], iris=468, irisR=[469, 470, 471, 472], br=[70, 63, 105, 66, 107], s=-1),
+        dict(up=[466, 388, 387, 386, 385, 384, 398], lo=[249, 390, 373, 374, 380, 381, 382], c0=263, c1=362, cr=[467, 260, 259, 257, 258, 286, 414], iris=473, irisR=[474, 475, 476, 477], br=[300, 293, 334, 296, 336], s=1)]
+for E in EYES:
+    a, b = LM[E['c0']], LM[E['c1']]
+    def line(ids, a=a, b=b):
+        q = np.vstack([a, LM[ids], b]); o = np.argsort(q[:, 0]); return q[o, 0], q[o, 1]
+    E['U'], E['L'], E['C'] = line(E['up']), line(E['lo']), line(E['cr'])
+    E['x0'], E['x1'] = sorted((a[0], b[0])); E['cy'] = (a[1] + b[1]) / 2; E['w'] = E['x1'] - E['x0']
+# ------------------------------------------------------------------ 1 · which skin is the face's front (never the back of the head)
+headw = (we * np.isin(jo, [H])).sum(1)
+def front(P):                                          # the skin near the front surface: over the landmarks' own z, within 22 mm
+    t = cKDTree(LM[:468, :2]); d, i = t.query(P[:, :2], k=4); w = 1 / (d + 1e-4); z = (LM[i, 2] * w).sum(1) / w.sum(1)
+    return (P[:, 2] > z - 0.022)
+# ------------------------------------------------------------------ 2 · the skin made finer where it must bend (conforming: by welded edges)
+def weld(P):
+    k = np.round(P / 2e-6).astype(np.int64); _, i, inv = np.unique(k, axis=0, return_index=True, return_inverse=True); return i, inv.reshape(-1)
+def want(m):                                           # the longest edge allowed at a point (metres)
+    r = np.full(len(m), 1.0)
+    dm = np.hypot((m[:, 0] - XM) / 1.45, (m[:, 1] - lipY(np.clip(m[:, 0], XL, XR))))
+    r = np.where(dm < 0.010, 0.0011, np.where(dm < 0.020, 0.0021, r))
+    for E in EYES:
+        cx = (E['x0'] + E['x1']) / 2; de = np.hypot((m[:, 0] - cx) / 1.35, m[:, 1] - E['cy'])
+        r = np.where(de < 0.0115, np.minimum(r, 0.0008), np.where(de < 0.018, np.minimum(r, 0.0018), r))
+    fo = (np.abs(m[:, 0] - XM) < 0.062) & (m[:, 1] > LM[152, 1] - 0.012) & (m[:, 1] < LM[10, 1] + 0.004)
+    return np.where(fo, np.minimum(r, 0.0060), r)
+A = dict(pos=pos, nor=nor, uv=uv, jo=jo, we=we)
+def refine(A, ix):
+    P = A['pos']; _, inv = weld(P); fr = front(P) & (headw_of(A) > 0.35)
+    tri = ix; e = np.stack([tri[:, [0, 1]], tri[:, [1, 2]], tri[:, [2, 0]]], 1)      # (T,3,2)
+    pe = P[e]; L = np.linalg.norm(pe[:, :, 0] - pe[:, :, 1], axis=2); M = (pe[:, :, 0] + pe[:, :, 1]) / 2
+    ok = fr[e].all(2); lim = want(M.reshape(-1, 3)).reshape(M.shape[:2]); mk = ok & (L > lim)
+    we_ = np.sort(inv[e], axis=2); key = we_[:, :, 0].astype(np.int64) * (inv.max() + 1) + we_[:, :, 1]
+    marked = np.unique(key[mk]); mk = np.isin(key, marked)
+    if not mk.any(): return A, ix, 0
+    # new vertices per vertex-index edge (a paint seam keeps its two)
+    ev = np.sort(e, axis=2); vk = ev[:, :, 0].astype(np.int64) * len(P) + ev[:, :, 1]; uk, ui = np.unique(vk[mk], return_inverse=True); a, b = uk // len(P), uk % len(P); n0 = len(P)
+    B = {}
+    for k in ('pos', 'nor', 'uv'): B[k] = np.vstack([A[k], (A[k][a] + A[k][b]) / 2])
+    j2, w2 = blend(A['jo'][a], A['we'][a], A['jo'][b], A['we'][b], np.full(len(a), 0.5)); B['jo'] = np.vstack([A['jo'], j2]); B['we'] = np.vstack([A['we'], w2])
+    mid = np.full(mk.shape, -1, np.int64); mid[mk] = n0 + ui
+    out = [tri[~mk.any(1)]]; c = mk.sum(1)
+    for r in range(3):                                 # one marked edge
+        s = (c == 1) & mk[:, r]; t, m = tri[s], mid[s, r]; p, q, o = t[:, r], t[:, (r + 1) % 3], t[:, (r + 2) % 3]; out += [np.stack([p, m, o], 1), np.stack([m, q, o], 1)]
+    for r in range(3):                                 # two marked: r and r+1
+        s = (c == 2) & mk[:, r] & mk[:, (r + 1) % 3]; t = tri[s]; m, n = mid[s, r], mid[s, (r + 1) % 3]; p, q, o = t[:, r], t[:, (r + 1) % 3], t[:, (r + 2) % 3]
+        out += [np.stack([m, q, n], 1), np.stack([p, m, n], 1), np.stack([p, n, o], 1)]
+    s = c == 3; t = tri[s]; m0, m1, m2 = mid[s, 0], mid[s, 1], mid[s, 2]; out += [np.stack([t[:, 0], m0, m2], 1), np.stack([m0, t[:, 1], m1], 1), np.stack([m2, m1, t[:, 2]], 1), np.stack([m0, m1, m2], 1)]
+    return B, np.vstack(out), int(mk.any(1).sum())
+def blend(ja, wa, jb, wb, t):                          # two vertices' bones and weights, the four heaviest kept
+    n = len(ja); J = np.concatenate([ja, jb], 1); W = np.concatenate([wa * (1 - t)[:, None], wb * t[:, None]], 1)
+    for i in range(1, 8):
+        for k in range(i): s = (J[:, i] == J[:, k]) & (W[:, i] > 0); W[s, k] += W[s, i]; W[s, i] = 0
+    o = np.argsort(-W, 1)[:, :4]; r = np.arange(n)[:, None]; J, W = J[r, o], W[r, o]; W /= np.maximum(W.sum(1, keepdims=True), 1e-9); J[W <= 0] = 0; return J, W
+headw_of = lambda A: (A['we'] * (A['jo'] == H)).sum(1)
+for i in range(5):
+    A, ix, n = refine(A, ix); print('finer pass', i, 'triangles split', n, 'now', len(ix), 'verts', len(A['pos']))
+    if n == 0: break
+# ------------------------------------------------------------------ 3 · THE LIPS PARTED along their own line (each triangle it crosses cut; two copies of the cut)
+P = A['pos']; fr = front(P) & (headw_of(A) > 0.35)
+s = P[:, 1] - lipY(np.clip(P[:, 0], XL, XR)); xin = (P[:, 0] > XL) & (P[:, 0] < XR)
+tz = np.abs(P[:, 2] - np.interp(np.abs(P[:, 0] - XM), [0, HW], [ZLIP, (CR[2] + CL[2]) / 2])) < 0.014
+near = fr & tz & (np.abs(s) < 0.006) & (P[:, 0] > XL - 0.004) & (P[:, 0] < XR + 0.004)
+snap = near & xin & (np.abs(s) < 0.00012); A['pos'][snap, 1] -= s[snap]; s[snap] = 0
+t = ix; S = s[t]; cut = near[t].all(1) & (S.min(1) < 0) & (S.max(1) > 0)
+new = {k: [] for k in ('pos', 'nor', 'uv', 'jo', 'we')}; cache = {}; base = len(P); up_ids = []; lo_ids = []; tris = [t[~cut]]
+def onEdge(a, b):                                      # the point where the lips' line crosses this edge: its upper and lower copies (one and the same past the corners)
+    k = (min(a, b), max(a, b))
+    if k in cache: return cache[k]
+    a, b = k; f = s[a] / (s[a] - s[b]); r = {q: A[q][a] * (1 - f) + A[q][b] * f for q in ('pos', 'nor', 'uv')}; j, w = blend(A['jo'][[a]], A['we'][[a]], A['jo'][[b]], A['we'][[b]], np.array([f]))
+    x = r['pos'][0]; twin = XL < x < XR; ids = []
+    for c in range(2 if twin else 1):
+        ids.append(base + len(new['pos'])); [new[q].append(r[q]) for q in ('pos', 'nor', 'uv')]; new['jo'].append(j[0]); new['we'].append(w[0])
+    if not twin: ids = ids * 2
+    else: up_ids.append(ids[0]); lo_ids.append(ids[1])
+    cache[k] = ids; return ids
+onl = {}                                               # a vertex lying on the line: its lower copy
+def low(v):
+    if s[v] != 0 or not (XL < P[v, 0] < XR) or not near[v]: return v
+    if v not in onl:
+        onl[v] = base + len(new['pos']); [new[q].append(A[q][v]) for q in ('pos', 'nor', 'uv')]; new['jo'].append(A['jo'][v]); new['we'].append(A['we'][v]); up_ids.append(v); lo_ids.append(onl[v])
+    return onl[v]
+T2 = []
+for q in t[cut]:
+    sg = np.sign(s[q]).astype(int)
+    if (sg == 0).sum() == 1:                           # through a vertex: two pieces
+        r = int(np.where(sg == 0)[0][0]); v, a, b = q[r], q[(r + 1) % 3], q[(r + 2) % 3]; e = onEdge(a, b)
+        if s[a] > 0: T2 += [[v, a, e[0]], [low(v), e[1], b]]
+        else: T2 += [[low(v), a, e[1]], [v, e[0], b]]
+        continue
+    r = int(np.where(sg == (1 if (sg > 0).sum() == 1 else -1))[0][0]); v, a, b = q[r], q[(r + 1) % 3], q[(r + 2) % 3]; e1, e2 = onEdge(v, a), onEdge(v, b); k = 0 if s[v] > 0 else 1
+    T2 += [[v, e1[k], e2[k]], [e1[1 - k], a, b], [e1[1 - k], b, e2[1 - k]]]
+# the triangles lying wholly under the line with a corner on it take the lower copy
+rest = tris[0]; touch = near[rest].all(1) & (s[rest] == 0).any(1) & (s[rest].max(1) <= 0)
+R2 = rest[touch].copy()
+for i in range(len(R2)): R2[i] = [low(v) for v in R2[i]]
+ix = np.vstack([rest[~touch], R2.reshape(-1, 3), np.array(T2, np.int64).reshape(-1, 3)])
+for k in ('pos', 'nor', 'uv', 'we'): A[k] = np.vstack([A[k], np.array(new[k]).reshape(-1, A[k].shape[1])])
+A['jo'] = np.vstack([A['jo'], np.array(new['jo'], int).reshape(-1, 4)])
+print('lips: triangles cut', int(cut.sum()), 'twins', len(up_ids))
+P = A['pos']; N = len(P); up_ids = np.array(up_ids); lo_ids = np.array(lo_ids)
+side = np.zeros(N, int); side[up_ids] = 1; side[lo_ids] = -1
+# ------------------------------------------------------------------ 4 · one point a place, but the two lips kept apart
+key = np.round(P / 2e-6).astype(np.int64); key = np.column_stack([key, side]); _, uix, inv = np.unique(key, axis=0, return_index=True, return_inverse=True); inv = inv.reshape(-1); U = P[uix]; nu = len(U); uside = side[uix]
+hw = headw_of(A)[uix]; fru = front(U) & (hw > 0.35)
+ti = inv[ix]; keep = (ti[:, 0] != ti[:, 1]) & (ti[:, 1] != ti[:, 2]) & (ti[:, 0] != ti[:, 2]); ti = ti[keep]
+# which lip a point near the mouth belongs to: spread from the cut over the mesh, else by the line
+above = U[:, 1] > lipY(np.clip(U[:, 0], XL, XR)); above = np.where(uside == 1, True, np.where(uside == -1, False, above))
+# the face's free skin: inside the oval of its landmarks, grown a little; everything else is held still
+OV = [10, 338, 297, 332, 284, 251, 389, 356, 454, 323, 361, 288, 397, 365, 379, 378, 400, 377, 152, 148, 176, 149, 150, 136, 172, 58, 132, 93, 234, 127, 162, 21, 54, 103, 67, 109]
+from matplotlib.path import Path
+ov = LM[OV][:, :2]; cen = ov.mean(0); inov = Path(cen + (ov - cen) * 0.985).contains_points(U[:, :2]) & fru
+under = fru & (U[:, 1] < LM[152, 1] + 0.004) & (U[:, 1] > LM[152, 1] - 0.040) & (np.abs(U[:, 0] - XM) < 0.045)
+free = inov | under | (hw > 0.2) & (U[:, 1] < LM[152, 1] + 0.004) & (U[:, 1] > LM[152, 1] - 0.045) & (U[:, 2] > LM[152, 2] - 0.075) & (np.abs(U[:, 0] - XM) < 0.050)
+# (the jaw's free skin is not the face's front alone: under the chin and round the jaw's edge the skin runs back past any front,
+#  and held still there it tore; it is what is painted as skin, from the nose's foot down to the throat, forward of the ears)
+if TEX:
+    from PIL import Image
+    im = np.asarray(Image.open(TEX).convert('RGB'), float) / 255; q = A['uv'][uix]; h_, w_ = im.shape[:2]
+    c = im[np.clip((q[:, 1] % 1) * h_, 0, h_ - 1).astype(int), np.clip((q[:, 0] % 1) * w_, 0, w_ - 1).astype(int)]; skin = (c.max(1) > 0.42) & (c[:, 0] > c[:, 2] * 1.12)
+    skin |= (np.hypot((U[:, 0] - XM) / 1.3, U[:, 1] - LM[13, 1]) < 0.022) & fru
+else: skin = np.ones(nu, bool)
+nk = (A['we'] * np.isin(A['jo'], [H, names.index('neck')])).sum(1)[uix]
+zt = min(LM[234, 2], LM[454, 2])
+jfree = skin & (nk > 0.4) & (U[:, 1] < LM[2, 1] + 0.004) & (U[:, 1] > LM[152, 1] - 0.062) & (U[:, 2] > zt - 0.012 - 0.05 * np.clip((LM[152, 1] - U[:, 1]) / 0.03, 0, 1))
+# ------------------------------------------------------------------ 5 · smooth fields over the skin (a bilaplacian on the cut mesh: no kinks at what holds it)
+def lap(sel):
+    f = ti[sel[ti].any(1)]; I, J, W = [], [], []
+    for a, b, c in ((0, 1, 2), (1, 2, 0), (2, 0, 1)):
+        u = U[f[:, a]] - U[f[:, c]]; v = U[f[:, b]] - U[f[:, c]]; cot = (u * v).sum(1) / np.maximum(np.linalg.norm(np.cross(u, v), axis=1), 1e-12); cot = np.clip(cot, 0.05, 5.0) / 2
+        I += [f[:, a], f[:, b]]; J += [f[:, b], f[:, a]]; W += [cot, cot]
+    W = sp.csr_matrix((np.concatenate(W), (np.concatenate(I), np.concatenate(J))), shape=(nu, nu)); L = sp.diags(np.asarray(W.sum(1)).ravel()) - W
+    ar = np.zeros(nu); aa = np.linalg.norm(np.cross(U[f[:, 1]] - U[f[:, 0]], U[f[:, 2]] - U[f[:, 0]]), axis=1) / 6
+    for k in range(3): np.add.at(ar, f[:, k], aa)
+    return L, np.maximum(ar, 1e-9)
+used = np.zeros(nu, bool); used[ti.ravel()] = True
+free = free | jfree
+L0, AR = lap(free & used)
+def solve(fix, val, order=2, sel=None):                # fix: mask of held points; val: (nu, k) their values; the rest of the free skin as smooth as can be
+    fr_ = (free if sel is None else sel) & used; un = fr_ & ~fix; idx = np.where(un)[0]; val = val.reshape(nu, -1)
+    M = L0 if order == 1 else L0 @ sp.diags(1 / AR) @ L0
+    Auu = M[idx][:, idx] + sp.identity(len(idx)) * 1e-9 * M.diagonal().mean(); kn = np.where(~un)[0]; rhs = -(M[idx][:, kn] @ np.where(fix[kn][:, None], val[kn], 0.0)); lu = spl.splu(sp.csc_matrix(Auu)); x = lu.solve(np.asarray(rhs)); r = np.where(fix[:, None], val, 0.0); r[idx] = x.reshape(len(idx), -1); return r
+near_lm = lambda i, r: np.linalg.norm(U - LM[i], axis=1) < r
+KT = cKDTree(U[fru]); fidx = np.where(fru)[0]
+def at_lm(i, sideWant=0):                              # the point of the skin nearest a landmark (on the lip asked for)
+    d, k = KT.query(LM[i], k=24); c = fidx[k]
+    if sideWant: c = [q for q in c if (above[q] if sideWant > 0 else not above[q])] or list(c)
+    return c[0]
+MD = np.zeros((nu, len(MORPHS), 3)); mi = {m: i for i, m in enumerate(MORPHS)}
+# ---- the jaw: a turn about the hinge in front of the ears, by how much each point belongs to the jaw
+TMJ = np.array([XM, (LM[234, 1] + LM[454, 1]) / 2 - 0.004, min(LM[234, 2], LM[454, 2]) - 0.004]); print('hinge', TMJ.round(3), 'corners', CR.round(3), CL.round(3))
+xr = np.abs(U[:, 0] - XM) / HW; ylp = lipY(np.clip(U[:, 0], XL, XR))
+fix = ~jfree; val = np.zeros((nu, 1))
+def hold(m, v):
+    global fix; m = m & jfree & used; fix = fix | m; val[m, 0] = v if np.isscalar(v) else v[m]
+nose = U[:, 1] > LM[2, 1] - 0.002
+hold(nose & fru & (np.abs(U[:, 0] - XM) < 0.030), 0.0); hold(U[:, 1] > LM[4, 1] + 0.004, 0.0)
+hold(above & (U[:, 1] < LM[2, 1]) & (xr < 0.42) & fru, 0.0)
+chin = ~above & (U[:, 1] < LM[17, 1]) & (U[:, 1] > LM[152, 1] - 0.002) & (np.abs(U[:, 0] - XM) < 0.022) & (U[:, 2] > LM[152, 2] - 0.012); hold(chin, 1.0)
+hold(fru & ~above & (xr < 0.45) & (U[:, 1] <= ylp) & (U[:, 1] > LM[17, 1] - 0.001), 1.0)
+# (the jaw's bone along its edge from the chin to under the ear: it all turns with the hinge; near the hinge a turn moves little)
+JE = LM[[152, 377, 400, 378, 379, 365, 397, 288]], LM[[152, 148, 176, 149, 150, 136, 172, 58]]; jv = [1, 1, 1, 1, 0.98, 0.9, 0.72, 0.4]
+for J_ in JE:
+    for a_ in range(len(J_) - 1):
+        for f_ in np.linspace(0, 1, 5): hold(np.linalg.norm(U[:, :2] - (J_[a_, :2] * (1 - f_) + J_[a_ + 1, :2] * f_), axis=1) + 0.25 * np.abs(U[:, 2] - (J_[a_, 2] * (1 - f_) + J_[a_ + 1, 2] * f_)) < 0.0028, jv[a_] * (1 - f_) + jv[a_ + 1] * f_)
+for i in (61, 291): hold(near_lm(i, 0.0022), 0.46)
+hold((U[:, 1] < LM[152, 1] - 0.050), 0.0)
+wj = np.clip(solve(fix, val, sel=jfree)[:, 0], 0, 1.05)
+TH = np.radians(9.5)                                   # (jaw 1 = a wide open mouth, 9.5 degrees; speech asks 0.1 to 0.55 of it)
+def turn(w):
+    a = TH * w; c, s_ = np.cos(a), np.sin(a); y, z = U[:, 1] - TMJ[1], U[:, 2] - TMJ[2]; y2 = c * y - s_ * z; z2 = s_ * y + c * z; return np.stack([np.zeros(nu), y2 - y, z2 - z], 1)
+MD[:, mi['jaw']] = turn(wj) * (wj > 1e-4)[:, None]
+# (as the jaw drops the upper lip lifts a little and shows the edge of the teeth, and the mouth narrows a little: a mouth opened in speech)
+ul = above & fru & (U[:, 1] < LM[2, 1]) & (U[:, 1] > ylp - 0.001); k_ = np.clip(1 - (U[:, 1] - ylp) / np.maximum(LM[2, 1] - ylp, 1e-4), 0, 1) * np.clip(1 - (xr / 0.95) ** 2, 0, 1) * ul
+MD[:, mi['jaw'], 1] += 1.5 * mm * smo(k_)
+# (the corners come in a little as the mouth opens: the cheeks' pull)
+fix = ~free; val3 = np.zeros((nu, 3))
+def hold3(i, d, sd=0, r=0.0014):
+    global fix; m = near_lm(i, r) & free & used & fru
+    if sd: m &= above if sd > 0 else ~above
+    k = at_lm(i, sd); m[k] = True; fix = fix | m; val3[m] = d
+def still(ids, r=0.0014):
+    for i in ids: hold3(i, [0, 0, 0], 0, r)
+RING = [1, 2, 98, 327, 97, 326, 129, 358, 36, 266, 50, 280, 123, 352, 147, 376, 213, 433, 192, 416, 138, 367, 169, 394, 140, 369, 171, 396, 175, 152, 148, 377, 176, 400]
+def lips(name, f, extra=()):                          # f(u, up) -> displacement in mm: u -1..1 along the mouth, for the upper and the lower lip
+    global fix, val3
+    fix = ~free; val3 = np.zeros((nu, 3)); still(RING)
+    OUT_UP = [185, 40, 39, 37, 0, 267, 269, 270, 409]; OUT_LO = [146, 91, 181, 84, 17, 314, 405, 321, 375]; IN = [191, 80, 81, 82, 13, 312, 311, 310, 415]; INL = [95, 88, 178, 87, 14, 317, 402, 318, 324]
+    for i in OUT_UP: hold3(i, np.array(f((LM[i, 0] - XM) / HW, 1, 0)) * mm, 1)
+    for i in IN: hold3(i, np.array(f((LM[i, 0] - XM) / HW, 1, 1)) * mm, 1, 0.0009)
+    for i in OUT_LO: hold3(i, np.array(f((LM[i, 0] - XM) / HW, -1, 0)) * mm, -1)
+    for i in INL: hold3(i, np.array(f((LM[i, 0] - XM) / HW, -1, 1)) * mm, -1, 0.0009)
+    for i, sg in ((61, -1), (291, 1)): hold3(i, np.array(f(sg, 0, 0)) * mm, 0, 0.002)
+    for i, d in extra: hold3(i, np.array(d) * mm, 0, 0.003)
+    MD[:, mi[name]] += solve(fix, val3)
+g = lambda u, p=1.0: np.sign(u) * abs(u) ** p
+lips('wide', lambda u, sd, inn: [4.6 * g(u, 1.3), 0.7 * abs(u) + (-0.5 if sd > 0 else 0.5) * (1 - abs(u)), -2.6 * u * u - 0.6])
+lips('round', lambda u, sd, inn: [-6.6 * g(u, 1.1), (0.9 if sd > 0 else -0.7) * (1 - u * u), 3.6 * (1 - 0.35 * u * u)])
+lips('press', lambda u, sd, inn: [0.6 * g(u), (-1.1 if sd > 0 else 1.0) * (1 - 0.6 * u * u) * (0.6 if inn else 1.0), -1.3 * (1 - 0.5 * u * u)])
+lips('smile', lambda u, sd, inn: [4.0 * g(u, 1.6), 4.2 * abs(u) ** 2.2 - 0.3, -2.4 * u * u], [(50, [-0.4, 1.9, 1.0]), (280, [0.4, 1.9, 1.0]), (205, [-1.4, 1.8, 0.8]), (425, [1.4, 1.8, 0.8])])
+# ---- the brows (held by the lids' fold, the nose's bridge, the hairline and the temples)
+BR = [70, 63, 105, 66, 107, 55, 65, 52, 53, 46]; BL = [300, 293, 334, 296, 336, 285, 295, 282, 283, 276]
+HOLDB = [247, 30, 29, 27, 28, 56, 190, 467, 260, 259, 257, 258, 286, 414, 6, 197, 10, 109, 338, 67, 297, 103, 332, 54, 284, 21, 251, 162, 389, 127, 356]
+def brows(name, f):
+    global fix, val3
+    fix = ~free; val3 = np.zeros((nu, 3)); still(HOLDB)
+    for ids, sg in ((BR, -1), (BL, 1)):
+        xi, xo = LM[107 if sg < 0 else 336, 0], LM[70 if sg < 0 else 300, 0]
+        for i in ids: u = np.clip((LM[i, 0] - xi) / (xo - xi), -0.1, 1.1); d = f(u); hold3(i, np.array([d[0] * sg, d[1], d[2]]) * mm, 0, 0.002)
+    MD[:, mi[name]] += solve(fix, val3)
+brows('browUp', lambda u: [0.0, 5.0 - 0.8 * abs(u - 0.6), 0.4])
+brows('worry', lambda u: [-1.6 * (1 - u) ** 2, 4.4 * (1 - u) ** 1.6 - 1.0 * u, 0.5 * (1 - u)])
+# ------------------------------------------------------------------ 6 · the eyes: the skin of the front as a height map, so a lid slides over the ball
+from scipy.interpolate import griddata
+for E in EYES:
+    x0, x1 = E['x0'] - 0.010, E['x1'] + 0.010; y0, y1 = E['cy'] - 0.016, E['cy'] + 0.022
+    m = fru & (U[:, 0] > x0) & (U[:, 0] < x1) & (U[:, 1] > y0) & (U[:, 1] < y1); ids = np.where(m)[0]; Q = U[ids]
+    zs = lambda x, y, Q=Q: griddata(Q[:, :2], Q[:, 2], np.stack([x, y], 1), method='linear', fill_value=np.nan)
+    x, y, z = Q[:, 0], Q[:, 1], Q[:, 2]; Uy, Ly, Cy = (np.interp(x, *E[k]) for k in ('U', 'L', 'C')); u = (x - E['x0']) / E['w']
+    win = smo(np.minimum(u, 1 - u) / 0.055 + 0.15) * (u > -0.02) * (u < 1.02); win = np.where((u <= 0) | (u >= 1), 0, win)
+    Cy = np.maximum(np.maximum(Cy, Uy + 0.0016), Uy + 0.0076 * np.clip(np.minimum(u, 1 - u) / 0.22, 0, 1)); My = Ly + 0.10 * (Uy - Ly)                       # where the lids meet
+    lid = (y >= Uy) & (y < Cy); ball = (y < Uy) & (y > Ly); lo = (y <= Ly) & (y > Ly - 0.006)
+    a = np.clip((Cy - y) / (Cy - Uy), 0, 1)
+    # (her lashes are paint on the lid's own skin, up to 4 mm over its edge: stretched with it they smeared over the whole closed lid.
+    #  They keep their own height at the edge that comes down, and only the clean skin above them stretches)
+    bl_ = np.minimum(0.0043 * np.clip(np.minimum(u, 1 - u) / 0.16, 0.15, 1), 0.62 * (Cy - Uy)); hb_ = np.clip(y - Uy, 0, None)
+    lidy = np.where(hb_ < bl_, My + 0.80 * hb_, My + 0.80 * bl_ + (hb_ - bl_) / np.maximum(Cy - Uy - bl_, 1e-5) * (Cy - My - 0.80 * bl_))
+    ny = np.where(lid, lidy, np.where(ball, My - 0.0001, np.where(lo, y + (My - Ly) * smo(1 - (Ly - y) / 0.006), y))); ny = y + (ny - y) * win
+    nz = zs(x, ny); nz = np.where(np.isnan(nz), z, nz); bul = 0.0011 * np.sin(np.pi * np.clip(u, 0, 1)) ** 0.7
+    nz = np.where(lid, nz + bul * a, np.where(ball, nz - 0.0016 * win, np.where(lo, nz + 0.2 * mm * win, z))); nz = z + (nz - z) * win
+    d = np.zeros((len(ids), 3)); d[:, 1] = ny - y; d[:, 2] = nz - z; MD[ids, mi['blink']] = d
+    # the upper lid raised (fear): the lid's edge up, its fold folding over it
+    dy = 1.5 * mm * a ** 0.8 * lid * win + 0.0 * y; MD[ids, mi['lidUp'], 1] = dy; bl = ball & (y > Uy - 0.0022); MD[ids[bl], mi['lidUp'], 1] = (1.5 * mm * smo(1 - (Uy - y) / 0.0022) * win)[bl]
+    # his gaze: the painted eye slides under the lids over its own ball
+    ic = LM[E['iris'], :2]; ir = np.mean([np.hypot(*(LM[k, :2] - ic)) for k in E['irisR']]); r = np.hypot(x - ic[0], y - ic[1])
+    edge = np.minimum(Uy - y, y - Ly); ge = smo((edge + 0.0003) / 0.0010)
+    gx = np.where(x > ic[0], np.clip((E['x1'] - x) / max(E['x1'] - ic[0] - ir, 1e-4), 0, 1), np.clip((x - E['x0']) / max(ic[0] - ir - E['x0'], 1e-4), 0, 1)); gx = np.where(r < ir, 1, gx) ** 0.9
+    gw = ball * ge * gx
+    for nm, dx, dyy in (('lookX', 3.6 * mm, 0), ('lookY', 0, 2.4 * mm)):
+        qx, qy = x + dx * gw, y + dyy * gw; qz = zs(qx, qy); qz = np.where(np.isnan(qz), z, qz); d = np.stack([qx - x, qy - y, (qz - z) * (gw > 0)], 1); MD[ids, mi[nm]] = d
+    # (looking up or down takes the lids a little with it: laid by the player of the face, never here)
+    print('eye', 'iris radius mm', round(ir * 1000, 2), 'opening', round((np.interp(ic[0], *E['U']) - np.interp(ic[0], *E['L'])) * 1000, 2), 'lid skin', int(lid.sum()), 'ball', int(ball.sum()))
+# ------------------------------------------------------------------ 7 · THE MOUTH BEHIND THE LIPS (one small mesh, its colours in its vertices)
+o = np.argsort(U[inv[up_ids], 0]); ring = inv[up_ids][o]; _, k = np.unique(np.round(U[ring, 0] / 0.0006).astype(int), return_index=True); ring = ring[k]
+ringL = inv[lo_ids][np.argsort(U[inv[lo_ids], 0])]; tl = cKDTree(U[ringL]); ringL = ringL[tl.query(U[ring])[1]]
+arch = lambda x, back: np.interp(np.abs(x - XM) / HW, [0, 0.5, 1.0], [0, 0.0030, 0.0125]) * 0 + 0
+def strip(rows):                                       # rows of points -> a grid of triangles
+    n = len(rows[0][0]); V, C, W = [], [], []
+    for p, c, w in rows: V.append(p); C.append(np.broadcast_to(np.asarray(c, float), (n, 3)).copy()); W.append(np.broadcast_to(np.asarray(w, float), (n,)).copy())
+    T = []; r = len(rows)
+    for i in range(r - 1):
+        for j in range(n - 1): a, b, c_, d_ = i * n + j, i * n + j + 1, (i + 1) * n + j, (i + 1) * n + j + 1; T += [[a, c_, b], [b, c_, d_]]
+    return np.vstack(V), np.vstack(C), np.concatenate(W), np.array(T)
+MV, MC, MW, MT = [], [], [], []
+def add(q): n = sum(len(v) for v in MV); MV.append(q[0]); MC.append(q[1]); MW.append(q[2]); MT.append(q[3] + n)
+pu, pl = U[ring], U[ringL]; wu, wl = wj[ring], wj[ringL]; un = (pu[:, 0] - XM) / HW; edge = np.clip(1 - np.abs(un) ** 4, 0, 1)
+off = lambda p, dy, dz: p + np.stack([np.zeros(len(p)), dy * edge, dz * (0.25 + 0.75 * edge)], 1)
+LIPIN, GUM, DARK = [0.36, 0.10, 0.09], [0.30, 0.09, 0.09], [0.012, 0.004, 0.004]
+add(strip([(pu, LIPIN, wu), (off(pu, 0.0006, -0.0028), LIPIN, wu), (off(pu, 0.0042, -0.0062), GUM, wu * 0.5), (off(pu, 0.0105, -0.0085), GUM, 0), (off(pu, 0.0125, -0.0200), DARK, 0), (off(pu, 0.0050, -0.0400), DARK, 0.2)]))
+add(strip([(off(pl, -0.0050, -0.0400), DARK, 0.4), (off(pl, -0.0130, -0.0200), DARK, 0.9), (off(pl, -0.0105, -0.0090), GUM, 1), (off(pl, -0.0046, -0.0066), GUM, np.maximum(wl, 0.8 * edge)), (off(pl, -0.0006, -0.0028), LIPIN, wl), (pl, LIPIN, wl)]))
+def teeth(up):                                         # a row along the arch: each tooth its own width, a darker line between
+    wd = [8.4, 6.6, 7.6, 6.8, 6.6] if up else [5.3, 5.8, 6.7, 6.9, 7.0]; xs, col = [], []; x = 0.0
+    for w_ in wd:
+        for f, c in ((0.0, 0.35), (0.10, 0.86), (0.5, 1.0), (0.90, 0.86), (1.0, 0.35)): xs.append(x + w_ * f); col.append(c)
+        x += w_
+    xs = np.array(xs) * mm; col = np.array(col); X = np.concatenate([-xs[::-1], xs[1:]]); K = np.concatenate([col[::-1], col[1:]])
+    R = 0.0235; z = -np.abs(X) ** 2 / (2 * R) * 1.02; keep = np.abs(X) < HW * 0.98; X, K, z = X[keep], K[keep], z[keep]; dim = 1 - 0.62 * (np.abs(X) / HW) ** 1.4
+    y0 = float(lipY(XM)); zf = ZLIP - (0.0052 if up else 0.0070); n = len(X); base_ = np.stack([XM + X, np.full(n, y0), zf + z], 1); c = lambda k: np.stack([0.66 * K * dim * k, 0.61 * K * dim * k, 0.52 * K * dim * k], 1)
+    r = lambda dy, dz: base_ + np.array([0, dy, dz])
+    if up: return strip([(r(0.0100, -0.0010), GUM, 0), (r(0.0074, 0.0), c(0.55), 0), (r(0.0030, 0.0004), c(0.95), 0), (r(-0.0012, 0.0), c(1.0), 0), (r(-0.0016, -0.0012), c(0.7), 0), (r(0.0060, -0.0040), DARK, 0)])
+    return strip([(r(-0.0010, -0.0040), DARK, 1), (r(-0.0012, -0.0012), c(0.6), 1), (r(-0.0014, 0.0), c(0.82), 1), (r(-0.0050, 0.0003), c(0.80), 1), (r(-0.0085, 0.0), c(0.5), 1), (r(-0.0110, -0.0008), GUM, 1)])
+add(teeth(True)); add(teeth(False))
+def tongue():
+    a = np.linspace(-1, 1, 15); rows = []
+    for v, (dy, dz, w_, k) in enumerate([(-0.0068, -0.0100, 0.0095, 0.8), (-0.0050, -0.0125, 0.0125, 1.0), (-0.0036, -0.0190, 0.0150, 0.85), (-0.0040, -0.0280, 0.0155, 0.45), (-0.0060, -0.0380, 0.0150, 0.12)]):
+        X = a * w_; rows.append((np.stack([XM + X, np.full(15, float(lipY(XM)) + dy) - 0.0032 * a ** 2 - 0.0008 * np.exp(-(a / 0.12) ** 2), np.full(15, ZLIP + dz) - 0.003 * a ** 2], 1), np.array([0.42, 0.16, 0.15]) * k, 0.92))
+    return strip(rows)
+add(tongue())
+MV, MC, MW, MT = np.vstack(MV), np.vstack(MC), np.concatenate(MW), np.vstack(MT)
+def turnP(Pp, w):
+    a = TH * w; c, s_ = np.cos(a), np.sin(a); y, z = Pp[:, 1] - TMJ[1], Pp[:, 2] - TMJ[2]; return np.stack([np.zeros(len(Pp)), c * y - s_ * z - y, s_ * y + c * z - z], 1)
+MM = np.zeros((len(MV), len(MORPHS), 3)); MM[:, mi['jaw']] = turnP(MV, MW)
+# (what is sewn to the lips goes with the lips in every shape; what stands behind them by how near them it is)
+tr = cKDTree(np.vstack([pu, pl])); allr = np.concatenate([ring, ringL]); d, i = tr.query(MV); f = np.exp(-(d / 0.0035) ** 2)
+nl = len(ring)
+for nm in ('wide', 'round', 'press', 'smile'): MM[:, mi[nm]] = MD[allr[i], mi[nm]] * f[:, None]
+for r0, src_ in ((0, ring), (nl * 6 + nl * 5, ringL)): MM[r0:r0 + nl] = MD[src_]              # the very edge: the lips' own, exactly
+# ------------------------------------------------------------------ 8 · out: the pieces that move, the rest, the mouth
+F = MD[inv]; mv = (np.abs(F).max(2) > 2e-6).any(1); tm = mv[ix].any(1)
+def piece(sel):
+    f = ix[sel]; v = np.unique(f); r = np.full(N, -1, np.int64); r[v] = np.arange(len(v)); return v, r[f]
+vf, tf = piece(tm); vb, tb = piece(~tm); un_ = lambda p: p / SC - np.array([0, 1, 0])
+print('face', len(vf), 'verts', len(tf), 'tris; the rest', len(vb), 'verts', len(tb), 'tris; mouth', len(MV), 'verts')
+for k, m in enumerate(MORPHS): print('  ', m, 'moves', int((np.abs(F[:, k]).max(1) > 2e-6).sum()), 'points, at most', round(float(np.linalg.norm(F[:, k], axis=1).max()) * 1000, 2), 'mm')
+np.savez_compressed(out, morphs=np.array(MORPHS), names=D['names'], ibm=D['ibm'], sc=SC,
+    f_pos=un_(A['pos'][vf]), f_nor=A['nor'][vf], f_uv=A['uv'][vf], f_jo=A['jo'][vf], f_we=A['we'][vf], f_ix=tf, f_m=F[vf] / SC,
+    b_pos=un_(A['pos'][vb]), b_nor=A['nor'][vb], b_uv=A['uv'][vb], b_jo=A['jo'][vb], b_we=A['we'][vb], b_ix=tb,
+    m_pos=un_(MV), m_col=MC, m_ix=MT, m_m=MM / SC, head=H)
