@@ -22,6 +22,8 @@
       zv55o10: { s: 0.10 }, zv55o12: { s: 0.05 }, zv55o11: { e: 0.12 }, zv55h3: { w: 0.2, b: 0.15 }, zv55h4: { w: 0.15 }, zv55m6: { w: 0.4, b: 0.2 }, zv55a0: { w: 0.5, l: 0.3 }, zv55b0: { w: 0.5, l: 0.45 }, zv55c0: { w: 0.45, l: 0.3 }, zv55c5: { w: 0.35 }, zv55d0: { b: 0.15 },
       zv55o7: { w: 0.10, e: 0.08 }, zv55o8: { b: 0.08 }, zv55o4: { s: 0.10 }, zv55o9: { s: 0.16 }, zv55r3: { b: 0.4, l: 0.3 }, zv55k1: { b: 0.35, w: 0.15 }, zv55k5: { w: 0.3, l: 0.2 }, zv55k2: { w: 0.4, l: 0.35 }, zv55k3: { b: 0.15 },
       zv55h1: { w: 0.3 }, zv55h2: { w: 0.35, l: 0.25 }, zv55m5: { w: 0.35, l: 0.4 }, zv55m3: { w: 0.45, l: 0.4 }, zv55m4: { w: 0.45 }, zv55a1: { w: 0.4 }, zv55a9: { w: 0.55 }, zv55a3: { w: 0.35 }, zv55a7: { w: 0.35 }, zv55a4: { w: 0.35 }, zv55a8: { w: 0.4 },
+      /* the night clerk (R103's checklist: his face still did not move): a polite man near the end of a long shift; the last time he looks up from the desk a moment longer */
+      ck55o1: { s: 0.10, e: 0.10 }, ck55o2: { s: 0.14, e: 0.06 }, ck55a1: { b: 0.14, s: 0.05 }, ck55a2: { b: 0.28, w: 0.22 }, ck55b1: { b: 0.14, s: 0.05 }, ck55b2: { b: 0.28, w: 0.22 }, ck55d1: { b: 0.18, w: 0.08 },
       zv55a5: { s: 0.12 }, zv55a6: { s: 0.22 }, zv55b1: { w: 0.35 }, zv55b2: { w: 0.4 }, zv55b4: { w: 0.45 }, zv55c1: { w: 0.45 }, zv55c2: { w: 0.4 }, zv55c4: { w: 0.35 }, zv55d1: { b: 0.1 }, zv55d2: { w: 0.65 }
     };
     /* what a scene has her feel between her lines */
@@ -49,12 +51,12 @@
     function dartAt(t, seed, out) { const n = Math.floor(t / 0.55), g = (i) => { let j = i; while (hash1(j * 1.7 + seed) < 0.55 && i - j < 4) j--; return j; }; const a = g(n), b = g(n - 1), k = smo(c01((t - n * 0.55) / 0.045)); const X = (j) => (hash1(j + seed + 0.3) - 0.5) * 0.30, Y = (j) => (hash1(j + seed + 7.3) - 0.5) * 0.16; out[0] = X(b) + (X(a) - X(b)) * k; out[1] = Y(b) + (Y(a) - Y(b)) * k; return out; }
     /* the pieces of a body's full skin that carry the shapes, and the middle of its eyes (the irises' own points: what the gaze moves most), once */
     function faceOf(P) {
-      if (!P || !P.lv || !P.lv[0]) return null; if (P.face && P.face.of === P.lv[0]) return P.face;
-      const ms = P.lv[0].filter(q => q.morphTargetInfluences && q.morphTargetInfluences.length >= 11); if (!ms.length) return (P.face = { of: P.lv[0], ms: null });
+      const LV = P && P.lv && (P.lv[0] || P.lv[1]); if (!LV) return null; if (P.face && P.face.of === LV) return P.face;      // (the clerk's one file carries its face: he has no fuller body)
+      const ms = LV.filter(q => q.morphTargetInfluences && q.morphTargetInfluences.length >= 11); if (!ms.length) return (P.face = { of: LV, ms: null });
       const q = ms[0], g = q.geometry, pos = g.attributes.position, mx = g.morphAttributes.position[FM.lookX]; let top = 0; const c = [0, 0, 0]; let n = 0;
       for (let i = 0; i < mx.count; i++) top = Math.max(top, Math.abs(mx.getX(i)));
       for (let i = 0; i < mx.count; i++) if (Math.abs(mx.getX(i)) > top * 0.92) { c[0] += pos.getX(i); c[1] += pos.getY(i); c[2] += pos.getZ(i); n++; }
-      const hi = q.skeleton.bones.indexOf(P.head); P.face = { of: P.lv[0], ms, q, hi, eye: new THREE.Vector3(c[0] / n, c[1] / n, c[2] / n), last: 0 }; return P.face;
+      const hi = q.skeleton.bones.indexOf(P.head); P.face = { of: LV, ms, q, hi, eye: new THREE.Vector3(c[0] / n, c[1] / n, c[2] / n), last: 0 }; return P.face;
     }
     const _fcQ = new THREE.Quaternion(), _fcS = new THREE.Vector3(), _fcP = new THREE.Vector3(), _fcG = [0, 0];
     /* lay a face: `t` the clock its lids and darts run on; `L` {key, u} the line being said; `mood` what it feels; `at` the world point it looks at
@@ -86,7 +88,7 @@
        own weight, over the film's mood), whom they look at. `at` a world point, or null for the lens */
     /* (his thoughts, said over the picture, never move his lips: he is in it now, R73) */
     const MUTE55 = /^ch55(t1|a6|a7|b6|d6)$/;                                              // (her messages and her call through the wall: never her lips)
-    const WHO55 = { cheryl: { re: /^ch55/, c: 99, mute: MUTE55, mood: MOOD55 }, zavier: { re: /^zv55/, c: 122, mute: /^zv55(t1|A|B|C|D|o1|o5|r1|r2|r4|k4|m1|m2|l1|l2|l3|q1|q2|a2|b3|c3|d3|e1|e2)$/, mood: MOODZ55 } };
+    const WHO55 = { cheryl: { re: /^ch55/, c: 99, mute: MUTE55, mood: MOOD55 }, zavier: { re: /^zv55/, c: 122, mute: /^zv55(t1|A|B|C|D|o1|o5|r1|r2|r4|k4|m1|m2|l1|l2|l3|q1|q2|a2|b3|c3|d3|e1|e2)$/, mood: MOODZ55 }, clerk: { re: /^ck55/, c: 99, mute: /^$/, mood: { open: { e: 0.14 }, A: { w: 0.08, e: 0.12 }, B: { w: 0.10, e: 0.10 }, C: { e: 0.2 }, D: { e: 0.14 } } } };
     function faceFilm(who, T, t, name, at) {
       const P = cast[who], W = WHO55[who]; if (!P || !P.ready || P.hidden || !P.group.visible) return; let L = null, k = 0, sum = 0, taken = 0; const S0 = { s: 0, w: 0, b: 0, l: 0, e: 0 };
       for (const n in T) { if (n.charCodeAt(0) !== W.c || !W.re.test(n) || W.mute.test(n) || !LIP55[n] || !Number.isFinite(T[n])) continue; const st = T[n], len = SECS[n] || 2.5;
@@ -98,7 +100,7 @@
       const E = camera.matrixWorld.elements; faceLay(P, t, L, F, at || [E[12], E[13], E[14]], P.faceGaze != null ? P.faceGaze : name === 'open' && t < (T.porch || 0) ? 0 : 0.35 + 0.65 * k, sleep, taken);
     }
     { const FMS = FILMSAPI.films, wrap = (fn, nm) => (...a) => { const T = a.find(q => q && typeof q === 'object' && !(q instanceof Set) && !Array.isArray(q)) || {}, X = fn(...a); if (!X || !X.frame) return X;
-        const f0 = X.frame, who = nm === 'end' ? a[0] : nm; X.frame = (t) => { const r = f0.call(X, t); for (const w of ['cheryl', 'zavier']) faceFilm(w, T, t, who, F1.eyesOn && F1.eyesOn[w] ? F1.eyesOn[w]() : null); return r; }; return X; };
+        const f0 = X.frame, who = nm === 'end' ? a[0] : nm; X.frame = (t) => { const r = f0.call(X, t); for (const w of ['cheryl', 'zavier', 'clerk']) faceFilm(w, T, t, who, F1.eyesOn && F1.eyesOn[w] ? F1.eyesOn[w]() : null); return r; }; return X; };
       for (const n of ['open', 'knock', 'knockB', 'mirror', 'mirrorB', 'glimpse']) FMS[n] = wrap(FMS[n], n);
       FILMSAPI.end = wrap(FILMSAPI.end, 'end'); }
     /* in play: the line she is saying, on the chapter's clock (c_play.js speakerStarts), and her full body wherever her lips could be seen */

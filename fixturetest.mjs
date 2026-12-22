@@ -2309,6 +2309,22 @@ for (const [name, cineOn] of [['edgeCineOff', false], ['edgeCineOn', true]]) {
       return C.cine >= 3 && (cineOn ? C.shown >= C.cine - 2 : C.shown === 0); }, cineOn);
   await until(() => document.getElementById('edgeGlow').classList.contains('hide') && window.__enc.stakes().edge.k === 0, 20000).catch(() => {});
 }
+/* v33.0 · THE HUNDRED-AND-SIXTH SEAM · the after-image in a film (Chad's R105 of the finale: "Why not have some motion blur when she falls"): asked for WITHOUT `cine`
+   it is never drawn in a film, as it never was; WITH it (and a trail) it is drawn on the film's frames; let go, nothing of it is left. And THE HUNDRED-AND-FIFTH: a thrown word in a film,
+   refused without `cine`, thrown with it, in its red */
+for (const [name, cineOn] of [['smearCineOff', false], ['smearCineOn', true]]) {
+  K[name] = await p.evaluate((cineOn) => { const e = window.__enc; window.__smDone = null; window.__sm = { cine: 0, d0: e.cold().smear.drawn, d1: 0, pop: null, red: 0 };
+    e.kit.smear(0.8, cineOn ? { secs: 0, cine: true, trail: 0.3 } : { secs: 0 });
+    const ok = e.kit.film('lay', { onDone: () => { window.__sm.d1 = e.cold().smear.drawn; window.__smDone = true; e.kit.smear(0, { secs: 0 }); e.kit.fade(0, 0.3); } });
+    window.__sm.d0 = e.cold().smear.drawn;
+    const f = () => { if (e.getState() === 'cine') { window.__sm.cine++; if (window.__sm.cine === 1) window.__sm.pop = e.kit.pop('test', { screen: { sx: 0.5, sy: 0.4 }, secs: 2, tone: 'red', cine: cineOn });
+        if (document.querySelector('#popLayer .popW.red')) window.__sm.red++; } if (!window.__smDone) requestAnimationFrame(f); };
+    requestAnimationFrame(f); return ok; }, cineOn)
+    && await until(() => window.__smDone === true && window.__enc.getState() === 'play', 60000).then(() => true, () => false)
+    && await p.evaluate((cineOn) => { const C = window.__sm; console.log('smearCine', JSON.stringify({ cineOn, C }));
+      return C.cine >= 3 && (cineOn ? C.d1 - C.d0 >= 2 && C.pop === true && C.red >= 1 : C.d1 === C.d0 && C.pop === false && C.red === 0); }, cineOn);
+  await until(() => !window.__enc.cold().smear.tex, 20000).catch(() => {});
+}
 /* v28.0 · THE SEVENTY-THIRD SEAM — a film laid at its first instant (`layFirst`). Asked for with it, the fixture's `lay`
    film's first track (the drum turned to 0.9) stands the moment kit.film returns; asked for without it, the drum stands
    as play left it until the film's first frame is drawn (absent = unchanged: the check that it discriminates); each

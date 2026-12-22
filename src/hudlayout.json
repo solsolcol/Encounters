@@ -251,6 +251,6 @@
   "#lifeBar",
   "#evDot",
   "#railsFx",
-  "#evQuick .qring"
+  "#evQuick .qring", "#evQuickFx"
  ]
 }

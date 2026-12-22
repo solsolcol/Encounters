@@ -60,6 +60,7 @@ for (const [label, fn] of list) {
     tr: T, step: t0 => T(t0, t0), fade: T, camTo: T, yawTo: T, pitchTo: T, bob: T, ghostGlide: T, ghostFacePlayer: T, lens: T,
     sfxFade: (t0, t1, kind) => { T(t0, t1); fades.push({ t0: +t0 || 0, t1: +t1 || 0, kind: String(kind) }); },
     event: at => T(at, at), eventWait: at => T(at, at), phone: T,
+    title: T, roll: T,                       // (v33.0: the finale's words over the picture and its credits: without them its opening could not be walked at all)
     sfx: (at, kind, vol) => cues.push({ at: +at || 0, kind: String(kind), vol: vol == null ? 1 : +vol }),
     music: () => {}, duck: () => {}, captions: () => {},
     rawK: k => k, smoothK: k => k * k * (3 - 2 * k), mixAngle: (a, b, k) => a + (b - a) * k, faceFrom: () => 0,

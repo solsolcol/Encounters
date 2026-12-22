@@ -375,7 +375,9 @@ for n_, k_, r_, E in LASH:                             # a lash goes where its r
 F = MD[inv]
 # (a strand left between the parted lips, a sliver the cut went round: any triangle in the mouth whose corners the jaw takes more than 2.5 mm apart is a bridge, and goes)
 jd = F[:, mi['jaw']][ix]; far = np.max([np.linalg.norm(jd[:, a] - jd[:, b], axis=1) for a, b in ((0, 1), (1, 2), (2, 0))], axis=0); cp = A['pos'][ix].mean(1)
-br_ = (far > 0.0025) & (np.abs(cp[:, 0] - XM) < HW * 1.05) & (np.abs(cp[:, 1] - lipY(np.clip(cp[:, 0], XL, XR))) < 0.007) & (cp[:, 2] > ZLIP - 0.02); print('bridges between the lips taken away:', int(br_.sum())); ix = ix[~br_]
+# (and it lies ACROSS the lips' line: a plain triangle of the cheek under the corner, large on a lighter body, is no bridge; taken away it was a black speck by the night clerk's mouth)
+ty_ = A['pos'][ix][:, :, 1] - lipY(np.clip(A['pos'][ix][:, :, 0], XL, XR)); across = (ty_.min(1) < 0.0006) & (ty_.max(1) > -0.0006)
+br_ = across & (far > 0.0025) & (np.abs(cp[:, 0] - XM) < HW * 1.05) & (np.abs(cp[:, 1] - lipY(np.clip(cp[:, 0], XL, XR))) < 0.007) & (cp[:, 2] > ZLIP - 0.02); print('bridges between the lips taken away:', int(br_.sum())); ix = ix[~br_]
 mv = (np.abs(F).max(2) > 2e-6).any(1); tm = mv[ix].any(1)
 def piece(sel):
     f = ix[sel]; v = np.unique(f); r = np.full(N, -1, np.int64); r[v] = np.arange(len(v)); return v, r[f]

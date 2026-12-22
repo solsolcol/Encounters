@@ -1609,7 +1609,7 @@
       }
       /* ---------------------------------------------------------------- THE LOBBY: the desk again, the same pictures as when they came, later and emptier */
       const DH = [HER_DESK.x, HER_DESK.z - 0.18], DZ = [HER_DESK.x + 0.04, HER_DESK.z + 1.12], CK = T['ck55' + k.toLowerCase() + '1'], CKE = Number.isFinite(CK) ? CK + (SECS['ck55' + k.toLowerCase() + '1'] || 4) : 0;
-      const lobW = (t0, t1) => shot(t0, t1, 'lobby', [LX + 2.4, 0.8, LZ - 9.1], [LX - 3.4, 1.28, LZ - 2.8], [62, 46], [LX + 2.0, 0.88, LZ - 8.6], [LX - 3.5, 1.30, LZ - 2.8], [59, 44], { focus: false });
+      const lobW = (t0, t1) => shot(t0, t1, 'lobby', [LX + 2.4, 0.8, LZ - 9.1], [LX - 3.4, 1.28, LZ - 2.8], [62, 46], [LX + 2.0, 0.88, LZ - 8.6], [LX - 3.5, 1.30, LZ - 2.8], [59, 44], { focus: false, p: [null, [LX - 4.3, 1.24, LZ - 4.0], null, [LX - 4.4, 1.26, LZ - 4.0]] });       // (a phone's aim is on the desk's front, between her and the clerk: with a desktop's they stood at its right edge)
       const atClerk = (t0, t1) => shot(t0, t1, 'atHim', [LX - 2.95, 1.62, LZ - 4.78], [DESK.x0 - 0.34, 1.47, LZ - 3.42], [44, 34], [LX - 3.0, 1.62, LZ - 4.74], [DESK.x0 - 0.34, 1.47, LZ - 3.42], [43, 33], {});
       const atBoth = (t0, t1, who) => shot(t0, t1, 'atThem', [DESK.x0 - 0.62, 1.66, LZ - 4.42], [HER_DESK.x, 1.43, HER_DESK.z + 0.5], [44, 36], [DESK.x0 - 0.57, 1.66, LZ - 4.40], [HER_DESK.x, 1.44, HER_DESK.z + 0.5], [42, 34.5], { p: [null, headAt(who, -0.08)] });
       let WL = null;
