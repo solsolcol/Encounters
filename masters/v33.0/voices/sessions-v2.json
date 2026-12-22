@@ -1,0 +1,744 @@
+{
+ "about": "the whole script written again: script/v2.py",
+ "sessions": {
+  "zv55o7": [
+   "-",
+   "-",
+   "-",
+   "yaJwjw4hRUvrpZJ2OtLh",
+   "tNk5jSCbkZghbv2AXZsf"
+  ],
+  "zv55o8": [
+   "-",
+   "-",
+   "-",
+   "5zImf6i4uiVAnaCoBkev",
+   "3GHX4KQ1SNelb7qy67M6"
+  ],
+  "zv55o10": [
+   "egeF5LFvufmwH5WXyUw4",
+   "WJaZLAkXGLYeTWT2bICf"
+  ],
+  "zv55o12": [
+   "ndBr6kaHmSpQA4lo0IUo",
+   "9mY8jgUTo20N7OWLzotX"
+  ],
+  "zv55o11": [
+   "LwTTqVrlzhNhVCWEbdUE",
+   "FB9YLuba0QdUmVDKNZc2"
+  ],
+  "zv55o4": [
+   "-",
+   "-",
+   "cy4Li5aHIvfpVPsjZsEx",
+   "0zVuAD3MSA5s5RS0exyc"
+  ],
+  "zv55o9": [
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "ou4G18Vw4prdkGXiS0Qy",
+   "i1T0268LIqOAO202rlxE"
+  ],
+  "zv55r1": [
+   "-",
+   "-",
+   "Vbon79fHt3dHhMF3zlKp",
+   "Bijr9UoHE293GLg2u0Zg"
+  ],
+  "ch55o7": [
+   "-",
+   "-",
+   "-",
+   "YIAe5Uy9PPIc5dthHunR",
+   "FOE0JicNiPH2BWEiQDw2"
+  ],
+  "ch55o8": [
+   "-",
+   "-",
+   "-",
+   "Fh1iAkA003UbKB6uiqxZ",
+   "MCA2Kwf213gJk0tztvis"
+  ],
+  "ch55o12": [
+   "PxXQICBEaKf29j8bGIkV",
+   "DctttlWER6eUMeqQupId"
+  ],
+  "ch55o11": [
+   "-",
+   "-",
+   "-",
+   "iWRDG05OY7OpeBtz3OYE",
+   "RNE9R1gQ8Nxn5CxvIyhC"
+  ],
+  "ch55o9": [
+   "-",
+   "-",
+   "-",
+   "C9bciWJY1eLSlWhkfBg4",
+   "uHeOETGGDNU8OT278PVE"
+  ],
+  "ch55o13": [
+   "Xyf492e0F2YL0rbZw7JG",
+   "BaMUO5ktcyJs8JXakYw2"
+  ],
+  "ch55o6": [
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "UkQxgrrtWV6ZcQCv45Ky",
+   "9p2ZDQDbHJ3tU7yPilko"
+  ],
+  "ch55o10": [
+   "-",
+   "-",
+   "-",
+   "mveUHhURMNaSq1VOzwJH",
+   "UWBVUYWYn6SrvMxCm2Jn"
+  ],
+  "ch55k0": [
+   "-",
+   "-",
+   "ojZBgfw295WySqewbZ28",
+   "2R766yscglNQz7auL6Wk"
+  ],
+  "ck55o1": [
+   "-",
+   "-",
+   "-",
+   "6QedO5yjShhelL2BoNlg",
+   "EO7d2PskC2ipwBCzUbzX"
+  ],
+  "ck55o2": [
+   "-",
+   "-",
+   "OUkDC7xgQlNo3blzZD92",
+   "YJ90RqigrYmTZbky5Mid"
+  ],
+  "dr55o1": [
+   "-",
+   "-",
+   "OKHI3PZpSVupEY87F4XO",
+   "qmlr82vf4SDmS8g9nFAv"
+  ],
+  "zv55r4": [
+   "-",
+   "-",
+   "-",
+   "f8dWqGNjAXYxfdaTXBO3",
+   "1122Ggs4koZK5xhvyYGG"
+  ],
+  "zv55r2": [
+   "-",
+   "-",
+   "V2SCCW2nEv0ub4KKBzMe",
+   "kwyHJtHJ3nHvUnZGWkKp"
+  ],
+  "zv55r3": [
+   "-",
+   "-",
+   "OJORuMCzGTgQ3nOvOdKp",
+   "4VPDDcMOJqPp6dUB8knK"
+  ],
+  "zv55k1": [
+   "-",
+   "-",
+   "vRyh8YW7htHN7EB2C4Ot",
+   "r2AJrXRyRAdP5L5Zkt3K"
+  ],
+  "zv55k5": [
+   "-",
+   "-",
+   "-",
+   "QDUvTaNwhIy7uzgOQxtk",
+   "D7qSoNbY8pKspc5DcI6c"
+  ],
+  "zv55k2": [
+   "-",
+   "-",
+   "jJhCiJ6EXaT7hJHv9azG",
+   "mnk54a7RhVbFdoUmMeht"
+  ],
+  "zv55k3": [
+   "-",
+   "-",
+   "H501h7Vg6AaiYNvGOtAW",
+   "sBJuLMaIZoFadqPM1mSs"
+  ],
+  "zv55h3": [
+   "qfDcuI4hB5LeK4WLR39r",
+   "yk4ZF7QzY6iqg9CDuBmt"
+  ],
+  "ch55k7": [
+   "8PlHzwi3nAVmGClDphjx",
+   "pQDLWoNhftDGJiUFS51i"
+  ],
+  "ch55k2": [
+   "-",
+   "-",
+   "YMp1f1G4yNqMzQxAYMnQ",
+   "kwsfHEHM1MQf9tgoffgM"
+  ],
+  "ch55k3": [
+   "-",
+   "-",
+   "chHivQeh6SRyWeyOsWsb",
+   "1PRbZexuM3lBi5kgUFFs"
+  ],
+  "ch55k4": [
+   "-",
+   "-",
+   "ANgxzulmSER8AEGLYe33",
+   "a9Y2V50Fj3CiMTrii6Ez"
+  ],
+  "ch55h1": [
+   "-",
+   "-",
+   "3w9uTIIQsq5omWa1fw3X",
+   "SjgvJgmijEjp5XJu5DCs"
+  ],
+  "ch55h4": [
+   "-",
+   "-",
+   "-",
+   "5lrBHtEXnz7QsUu300Jk",
+   "XfZHtoYqiQBMH03Ppztg"
+  ],
+  "ch55h2": [
+   "-",
+   "-",
+   "6aRkVHgSlbu3TwLj6uzo",
+   "K68S3r0hDmk2bUB0SWZK"
+  ],
+  "ch55h3": [
+   "-",
+   "-",
+   "lWrPjabLNT86jxK7r9AP",
+   "XDI8ecwKdVrbTUnfW9pW"
+  ],
+  "ch55h5": [
+   "8n9pjX2T7xU0cCsVLrYc",
+   "ctwT0qCXvlXWNHSMpjHd"
+  ],
+  "ck55a1": [
+   "-",
+   "-",
+   "xVhX5aLAKiOzIslTQF9U",
+   "MfnaFQDzfgSCWNj4EMcu"
+  ],
+  "ck55a2": [
+   "-",
+   "-",
+   "myK4HN0MnXNcmYF0fQl1",
+   "EBtrNhxM5JMJauHT3g0F"
+  ],
+  "zv55h1": [
+   "-",
+   "-",
+   "5wMQ0NpBZKsu4GccgFzW",
+   "BMlJkAW5aPWHYLFR6aGu"
+  ],
+  "zv55h2": [
+   "-",
+   "-",
+   "uEgGltzRUpOPZxLhFmnA",
+   "OS7dggs8UuXGsIWVn3w6"
+  ],
+  "zv55h4": [
+   "ZADf1hTah7vz5Xa4z8RQ",
+   "Bq6h7YpudHy2744mR1yt"
+  ],
+  "zv55m5": [
+   "-",
+   "-",
+   "-",
+   "07Nppa5YMMhxc5B4os5y",
+   "VCw55i10dBKj2Lpfg8e3"
+  ],
+  "zv55m1": [
+   "-",
+   "-",
+   "-",
+   "-",
+   "BKxYosMR14Qp5tSgOyg7",
+   "ulJDNoSZLQ1cuRH0bEfZ"
+  ],
+  "zv55m3": [
+   "-",
+   "-",
+   "-",
+   "VtS8Oh7xterr4T7EfJO8",
+   "0Ka5HiDZPrx5tsf8y7QJ"
+  ],
+  "zv55m6": [
+   "JMKFolHPUThcyhUvd49d",
+   "S6XyD0CIQn3sj37bDZtT"
+  ],
+  "zv55m4": [
+   "-",
+   "-",
+   "-",
+   "F633pdoiEVCLBIY8QniW",
+   "KbqQmp64Q3GejOsPdMsq"
+  ],
+  "ch55h6": [
+   "f5bkexMkMgapOIPGWvUL",
+   "fXFKBslBHvSdBoA1JVhG"
+  ],
+  "ch55m7": [
+   "-",
+   "-",
+   "-",
+   "Ldiktkkl4sQVQiH2Xopk",
+   "dOdCMJuNPRI76VeaKBDo"
+  ],
+  "ch55m1": [
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "xhLezSh4nq30UzEYHmtB",
+   "feiZJMHEStMsS8oXdhwX"
+  ],
+  "ch55m5": [
+   "-",
+   "-",
+   "-",
+   "DbAFXc7SX99YHEWFvJgm",
+   "x5tJcQ8EyoXfh07eZXdZ"
+  ],
+  "ch55m2": [
+   "-",
+   "-",
+   "37ATnwDSTlXQptyEMzdL",
+   "gO7YXkaMDneyU535IXXT"
+  ],
+  "ch55m6": [
+   "-",
+   "-",
+   "-",
+   "oFWM6H3Elz1d1nkweySl",
+   "DTLfJGIgvcFVWv9BjpG5"
+  ],
+  "ch55m3": [
+   "-",
+   "-",
+   "xOHEgwLbZol9RVyAbH60",
+   "kSfjDpwy6Gt6zsoxZFwo"
+  ],
+  "ch55m4": [
+   "-",
+   "-",
+   "-",
+   "d5G9TJcfKEX8trJ9ocQq",
+   "tDkoZ4m5FgY8KHFMisT8"
+  ],
+  "ch55a1": [
+   "-",
+   "-",
+   "xUyZeNMc7EXOefs8EbtU",
+   "XOzsGRvyD61Rjz6zf1Zd"
+  ],
+  "ck55b1": [
+   "-",
+   "-",
+   "gGZyrOuMzOQw3UN5OH20",
+   "uKnUBY3ruNcbGnqsNNlo"
+  ],
+  "ck55b2": [
+   "-",
+   "-",
+   "UVdgr06KURiabQoSTYUF",
+   "Mq7PCaKp3i60nihbsMMn"
+  ],
+  "zv55m2": [
+   "-",
+   "-",
+   "gZjs0cDaMce5cLTgXrrh",
+   "AVmt5lzdeuIoGz99kqur"
+  ],
+  "zv55l1": [
+   "-",
+   "-",
+   "TbRcjvIxzZm6cWJlxbLw",
+   "MCvWLbCAYj9RCiDze6t1"
+  ],
+  "zv55l2": [
+   "-",
+   "-",
+   "FHl0iMxgHeZtV8cnAQso",
+   "VFa8uxbNcssJQKwrdFsf"
+  ],
+  "zv55q1": [
+   "-",
+   "-",
+   "VNjBjxpVnEYS24FzLxzR",
+   "KeDouomhnDAYcx0ufTtq"
+  ],
+  "zv55q2": [
+   "-",
+   "-",
+   "UA5cV238rRx25dTQbVL8",
+   "eavPyUD6U4Dhv3lmoGr6"
+  ],
+  "zv55a0": [
+   "GmxHz6vL0JAL4NDkeCCF",
+   "a11xtySIroPpwlbVg1Z3"
+  ],
+  "zv55a1": [
+   "-",
+   "-",
+   "rb5s8PehgwgVV7swawLY",
+   "GsrjCkH3ryhpmF8OFubR"
+  ],
+  "zv55a9": [
+   "-",
+   "-",
+   "Q58JmtVAnHVGcJygKgk1",
+   "bVjt7cRQAwYGs7x1iLyz"
+  ],
+  "ch55a2": [
+   "-",
+   "-",
+   "77JbE3SwslbZbF1LjHhQ",
+   "dnFT2NSXyAP21iOU7IN5"
+  ],
+  "ch55a9": [
+   "-",
+   "-",
+   "QWCS48nOJOlCEqV6rXx7",
+   "A2C6y0AcVuHBgJkbBsSE"
+  ],
+  "ch55a3": [
+   "-",
+   "-",
+   "FTXKfcPCmueMUrsSwdmk",
+   "RQGFx4bHTlFcfsKwI4us"
+  ],
+  "ch55a4": [
+   "-",
+   "-",
+   "WGgKawMzOwX6183gzw56",
+   "dcX0Bl94muhsZdrVRls4"
+  ],
+  "ch55a10": [
+   "-",
+   "-",
+   "-",
+   "3qT2whjXofsr2kv70agH",
+   "reV39JfyzYqDMrzOrJBg"
+  ],
+  "ch55a11": [
+   "-",
+   "-",
+   "-",
+   "VeNfV3RhkI7bLbR95hTC",
+   "xKureL4s6EsL6Q98ppqx"
+  ],
+  "ch55a5": [
+   "-",
+   "-",
+   "6Ula3ljIfc12VIRh6TWy",
+   "mP1w77HuN4RnDxo68Fzy"
+  ],
+  "ch55a6": [
+   "-",
+   "-",
+   "-",
+   "0dxniNcaimu0O2eeAMY8",
+   "wwNTIhH6FRS3eiCczhur"
+  ],
+  "ch55a7": [
+   "-",
+   "-",
+   "-",
+   "IjlAt3ag2i5O11gcO1tG",
+   "2e4mdLvQS5mh0bwLRR4M"
+  ],
+  "ck55d1": [
+   "-",
+   "-",
+   "BvFbLglJWtfVXdrBvPFw",
+   "GWMj19LOt6cNi4xGb22z"
+  ],
+  "zv55a3": [
+   "-",
+   "-",
+   "mslY4VKpMRBxlNmDimvS",
+   "rz3FWTHev7V6HGUHlJV6"
+  ],
+  "zv55a7": [
+   "-",
+   "-",
+   "-",
+   "ErTp8rnTeiR0VTgIdwAr",
+   "Mal4p6P4rUxkrVWmwOTe"
+  ],
+  "zv55a4": [
+   "-",
+   "-",
+   "mU1VZAcwEQUEOUsBdYi3",
+   "zudb7MMEkuShNRBrS0Ia"
+  ],
+  "zv55a8": [
+   "-",
+   "-",
+   "-",
+   "aXG08l6gsGDKSjANEDnz",
+   "72s8nvG8bcTx2YXT5MgH"
+  ],
+  "zv55a5": [
+   "-",
+   "-",
+   "706FD1GlCHe3SroY1eXN",
+   "RbbriEh4MmiVocDNGjZX"
+  ],
+  "zv55a6": [
+   "-",
+   "-",
+   "IhdmaEnIMfz28SRAkcj0",
+   "4YeFjlQTNHgwrm2XfjnP"
+  ],
+  "zv55b0": [
+   "BFTzDGCSoeDwTEV2jqxT",
+   "1TqHM1GepFvPbSf6v3Hj"
+  ],
+  "zv55b1": [
+   "-",
+   "-",
+   "qQ4NsFTX2kmbjVy5wtAc",
+   "0NTb3MEwmkP4GNYdbqt9"
+  ],
+  "ch55b1": [
+   "-",
+   "-",
+   "oOsyvd9IVJ0nhDoCICa4",
+   "ue4k4HoZq3pbAfbFoz2j"
+  ],
+  "ch55b2": [
+   "-",
+   "-",
+   "-",
+   "4NGWsiJNdEeyQ5tutfvh",
+   "LYJXrvyBDDfnWA1NYhqh"
+  ],
+  "ch55b3": [
+   "-",
+   "-",
+   "-",
+   "gLzcbDzrNNx5NPAxMlKj",
+   "IBrBzRkVPQLNGH4EwXTw"
+  ],
+  "ch55b4": [
+   "-",
+   "-",
+   "gqOWHRfTtnzg4uvG6QUk",
+   "0LWZIJyK37wxHgzOfQ9N"
+  ],
+  "ch55b5": [
+   "-",
+   "-",
+   "X92neB5iHIEmihr8byTI",
+   "1srAfR3408kjFM76LJSz"
+  ],
+  "ch55b7": [
+   "-",
+   "-",
+   "-",
+   "ESIVM0DBzj8CKy8pvrsp",
+   "Zz8slpsHbxGu5Rhpaz9v"
+  ],
+  "ch55b6": [
+   "-",
+   "-",
+   "hC7hNbsLPK1jfe1fZFGR",
+   "NgiQ3UkitdqHWaBZZe04"
+  ],
+  "ch55c1": [
+   "-",
+   "-",
+   "Shw6x6T0epxX5ofUzuYx",
+   "j9HjkTS65XyKMIKngS8Q"
+  ],
+  "ch55c2": [
+   "-",
+   "-",
+   "-",
+   "SOJxsAxHOJooDeFWwDXP",
+   "uz1PXoUj9VcQtFyUy0YR"
+  ],
+  "zv55b2": [
+   "-",
+   "-",
+   "d7vZGXidmdmfcK8I2M3W",
+   "WajiYzfXn2kjL18yKUim"
+  ],
+  "zv55b4": [
+   "-",
+   "-",
+   "-",
+   "aUY5IKu0GXZ2qO4vbqnj",
+   "KzEy5QJVgIluifBibt9F"
+  ],
+  "zv55c0": [
+   "6oroPn2ajPrZuTY3okjE",
+   "zNyaIIKbPfonOIDBDXI6"
+  ],
+  "zv55c1": [
+   "-",
+   "-",
+   "zsf7mocF08f5lMvQMQWW",
+   "rFakqr1EaLtwQYlTyVwP"
+  ],
+  "zv55c2": [
+   "-",
+   "-",
+   "aA8syQIhz8Uvje3o8hoK",
+   "BoAOnmiOo72GNw8Fd6tX"
+  ],
+  "zv55c5": [
+   "884gJ8oU2PqSRnJiffyl",
+   "xHeijlTq3gbnbWSEM3O4"
+  ],
+  "zv55c4": [
+   "-",
+   "-",
+   "-",
+   "QpLEx2j1R8iNrYMVz5DZ",
+   "qmK2nWk0PQFs4RKYUNQ0"
+  ],
+  "zv55d0": [
+   "XSUS7UVx2fK8hMTMhZk3",
+   "66EcaVydv1H4dWC7wFj8"
+  ],
+  "ch55c3": [
+   "-",
+   "-",
+   "ePF6QAvtBtKGLCADH4lL",
+   "wDzU36S2Kp1OuobDZ4HB"
+  ],
+  "ch55c4": [
+   "-",
+   "-",
+   "-",
+   "ZZcT1eKLWNa9ew6uqMfJ",
+   "Yty6GD0o4l7UsWq8HKNM"
+  ],
+  "ch55c5": [
+   "-",
+   "-",
+   "-",
+   "zAggMgpuGiKTuSG7ZUN1",
+   "ogNZAKmMWpYFDFVXT854"
+  ],
+  "ch55d1": [
+   "-",
+   "-",
+   "GFqPrvG2cDQvaIfgSpVh",
+   "TvOInncUQQxe1fozjzal"
+  ],
+  "ch55d2": [
+   "-",
+   "-",
+   "nWaDtZQsK76mZUDfFDLr",
+   "4rPGSmqs2IFQgaBG7FJI"
+  ],
+  "ch55d9": [
+   "-",
+   "-",
+   "okfaNgM1HhbYNy1sOJ49",
+   "oiaqiWMRZOFTPGpZkqOL"
+  ],
+  "ch55d8": [
+   "-",
+   "-",
+   "OVAuzscFrqRsgSmeLRfZ",
+   "P4OGWpEslbjw5NDhauMP"
+  ],
+  "ch55d3": [
+   "-",
+   "-",
+   "UmsZ1absBrFAZE6hlbMY",
+   "r5RxoNka3y52R2KJzW9X"
+  ],
+  "ch55d4": [
+   "-",
+   "-",
+   "V6cK1hYnvRwOXpnAoDVw",
+   "oGC2LWmZT10C4jjrZNbm"
+  ],
+  "zv55d1": [
+   "-",
+   "-",
+   "nZAIQa2NyrxSIJIWe1Bx",
+   "DFQqWIIUl3vEGzM6Bubn"
+  ],
+  "zv55d2": [
+   "-",
+   "-",
+   "0qaj7VFKa6SL5E2LTrz1",
+   "xf1kBMqaslaInsSibicl"
+  ],
+  "zv55d3": [
+   "-",
+   "-",
+   "ERlcAf8BR2NlZ71as6Oc",
+   "LgTMbUe90hECXTbaSa1u"
+  ],
+  "zv55A": [
+   "-",
+   "-",
+   "SFcGBpHop9uQqYOp3GqL",
+   "7aWI9tG4W53ioEcGrS82"
+  ],
+  "zv55B": [
+   "-",
+   "-",
+   "SvvL7xCfZ4wBBN5xO2gJ",
+   "Qpa0n3WX6nqP74kCvPta"
+  ],
+  "zv55C": [
+   "-",
+   "-",
+   "-",
+   "-",
+   "9d1pbuIT7u8th0EAfE1R",
+   "9IeiMVj4HTbjkTCK1RRc"
+  ],
+  "zv55D": [
+   "-",
+   "-",
+   "IsmiFTLh98pjtCxqF7zN",
+   "v7OAYIPoaALD27Sofuy0"
+  ],
+  "ch55d10": [
+   "-",
+   "-",
+   "-",
+   "xsZSgaVKCpZ5GtxyGL9U",
+   "4H9k1Gg5p1Lg45oWJlMO"
+  ],
+  "ch55d5": [
+   "-",
+   "-",
+   "9HnkAuWYC1OFFdGhwqcH",
+   "F1IEKbZUGrAHHHlOqZFD"
+  ],
+  "ch55d6": [
+   "-",
+   "-",
+   "x8CNSHCY3YrslKUEzYrh",
+   "ILLjxMImBWrt0fK8I20o"
+  ]
+ }
+}

@@ -159,7 +159,7 @@
     cardLabel: 'Chapter 5',
     cardTitle: 'The Mirror That Wouldn’t Stop Banging',
     /* (mine: the plan writes none; plain words, the opening's own situation) */
-    brief: 'You are on a trip to Thailand with your friend Cheryl. The hotel has given you two rooms side by side.',
+    brief: 'You are on a trip to Thailand with your friend Cheryl. You each have your own room, next door to each other.',
     /* THE DECISION (the plan's 10; Chad's R3: "Build all as written"), at the case's own turning point: the end of THE MIRROR,
        one side of her mirror shaking and her beside him. Its question and its four answers word for word; ranks A best,
        B good, C bad, D worst; not timed (the one choice of the night with no ring). Four KINDS of answer: send her out and
@@ -172,19 +172,19 @@
     choices: [
       { k: 'A', text: 'Wait outside. Don’t come in until I come out.',
         d: { sanity: 12, awareness: 24, wisdom: 30 }, verdict: 'best',
-        say: 'I sent her out, and let it talk.',
+        say: 'I sent her out first, and I let it talk.',
         teach: 'Some things aren’t for anyone else to see. I sent her out, let it talk, and did what I was told after.' },
       { k: 'B', text: 'Come on. We’re leaving. Now.',
         d: { sanity: 6, awareness: 12, wisdom: 15 }, verdict: 'good',
-        say: 'It caught me at the door.',
+        say: 'We tried to leave, and it caught me at the door.',
         teach: 'It was already coming through me. It caught me at the door, with her right behind me. I should have sent her on first.' },
       { k: 'C', text: 'Stay next to me. If anything goes wrong, shake me.',
         d: { sanity: -9, awareness: 6, wisdom: -12 }, verdict: 'bad',
-        say: 'She shook me, like I told her to.',
+        say: 'She shook me, because I asked her to.',
         teach: 'I gave her a job in something she couldn’t understand. She did it because I asked, and it broke the conversation halfway.' },
       { k: 'D', text: 'It’s just the pipes. Swap rooms with me and go to sleep.',
         d: { sanity: -18, awareness: -9, wisdom: -27 }, verdict: 'worst', critical: true,
-        say: 'I told her it was the pipes.',
+        say: 'I told her it was the pipes. It was not.',
         teach: 'I told her it was the pipes so she would sleep. She was alone on the other side of the wall with it.' }
     ],
     /* THE LESSON CARD (the plan's 12; Chad's R3 took its default: Subhāsitajaya, SN 11.5): the case file's own words first,
@@ -292,8 +292,8 @@
       mothSaid: 'This will change what happens.',
       pickHello: 'Say: “Hello?”',
       pickQuiet: 'Stay quiet.',
-      pickTruth: '“Something’s in that wall.”',
-      pickPipes: '“Old building. Pipes, maybe.”',
+      pickTruth: '“There’s something in that wall.”',
+      pickPipes: '“It could just be the pipes.”',
       /* (R33, the AAA pass's D2: the moth says what the choice changed) */
       mothPipes: 'She thinks it’s the pipes.',
       mothTruth: 'She knows it’s real.',

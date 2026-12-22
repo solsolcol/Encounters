@@ -112,27 +112,23 @@ REFUSED = {   # (v33.0: takes refused by their words, each with what was heard, 
 
 CHOSEN = {    # (v33.0: picks made by the voice or the words where the measures alone would pick otherwise, each with why)
     'ch55m8': ('a', 'one shriek (b is two)'),
+    # (R95 to R98, 22 Dec 2026: the new script) the two readings that stopped inside their last vowel, the vowel let go (tail.py)
+    'zv55c2': ('e', 'c, its last word let go'), 'zv55h3': ('c', 'b, its last word let go'),
     # (R79 and R80, 22 Dec 2026) the breakfast line said tired, not cheerful: d the flattest of the three new reads (its pitch 190 to 286 Hz,
     # the old cheerful one's 205 to 364); his good night made "See you tomorrow."; her thanks at the desk, the read that falls at its end
-    'ch55o6': ('d', 'the flattest of the tired reads (190 to 286 Hz)'), 'zv55o9': ('e', 'his calm read, whole'), 'ch55o11': ('c', 'falls at its end, polite, not bright'),
     # (R33, 21 Dec 2026: his last thought at the season's dawn) the clean end first (v18.6): a's last word ends 0.02 s before
     # its file does, 23 dB under its loudest; c ends in silence, 47 dB under it, 0.08 s after the word
     'zv55e2': ('c', 'a clean end: its last word into silence (a ends 0.02 s before its file, 9 dB under its loudest)'),
     # PICKS MADE BY THE VOICE (tools/voiceid.py, 18 Dec 2026): each speaker's picked takes against the centre of their own lines
     # of 2.5 s or more (him: 19, reading 0.60 on average; Cheryl: 25, 0.61). Where the measured pick read far from the voice
     # and the line's other take, clean and whole, read clearly closer, the closer one is taken (the last chapter's rule)
-    'zv55a3': ('a', 'by the voice: a reads 0.32 to his long lines, b 0.15; both clean, a the slower tired read'),
     'zv55o2': ('a', 'by the voice: a reads 0.47, b 0.28; both clean and whole, a quick question said quickly'),
-    'zv55a1': ('a', 'by the voice: a reads 0.41, b 0.29; the same length, both clean'),
     'zv55o3': ('b', 'by the voice: b reads 0.60, a 0.42; the same length, both clean (b a breath after its last word)'),
-    'zv55d2': ('b', 'by the voice: b reads 0.55, a 0.45 (a 1.4 s of silence before its two words); both clean'),
-    'ch55a1': ('b', 'by the voice: b reads 0.52 to her long lines, a 0.39; the same length, both clean'),
     # THE CLERK'S THAI LINE: no transcriber here reads Thai; both takes end clean (-64 and -85 dB), no hole; a the tighter
     # read, as the house rule picks, and the closer to his own voice (0.78, b 0.64)
     'ck55a3': ('a', 'the Thai line, read by its measures and his voice: a clean, the tighter read, 0.78 to his own lines'),
     # (said again: a and b end inside their last word, 'to', its vowel running to the file's end; read by 30 ms steps of
     #  loudness and crossing rate: c's 't' at 1.96 s, its vowel to 2.26, falling to -38 dB at its end; d's vowel to its end)
-    'zv55C': ('c', "its last word whole: c's 'to' ends at 2.26 s and falls to -38 dB; d's runs to its file's end"),
     # THE LANGUAGE OF NO LANGUAGE (CP8.2): the one take of each not refused by its words, its end read by 10 ms steps
     'zv55v2': ('a', "the one take not refused; its end is the 'th' of its last word, a fricative 17 dB under its speaking level: whole"),
     'zv55v6': ('d', "the one take not refused; its end is the 'n' of its last word, sounding 10 to 16 dB under its speaking level: whole"),

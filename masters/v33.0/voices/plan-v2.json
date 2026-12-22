@@ -1,0 +1,499 @@
+{
+ "about": "the whole script written again (R95 to R98, 22 Dec 2026: script/v2.py): which node says which line, in which pass",
+ "passes": [
+  [
+   {
+    "node": "fWShq6G2P8D63R4BJuK8",
+    "key": "zv55o7"
+   },
+   {
+    "node": "ozwYn8rzuvrLoc5q2u9d",
+    "key": "zv55o8"
+   },
+   {
+    "node": "8wnUPGz9y1JNiyjFlXzH",
+    "key": "zv55o10"
+   },
+   {
+    "node": "BAnfHqDPUGWUghI4SId3",
+    "key": "zv55o12"
+   },
+   {
+    "node": "GebXWeVUbhiR5829XCYr",
+    "key": "zv55o11"
+   },
+   {
+    "node": "nGYtQmczeUSmg0SxidtX",
+    "key": "zv55o4"
+   },
+   {
+    "node": "M4Pz9hjnH13cMZ4QtW2i",
+    "key": "zv55o9"
+   },
+   {
+    "node": "munlrX0cxZv4itDVASeT",
+    "key": "zv55r1"
+   },
+   {
+    "node": "2whd6W0PNVIGO7dCZ0JG",
+    "key": "ch55o7"
+   },
+   {
+    "node": "xxDZtNkiskiWxTkjjZhn",
+    "key": "ch55o8"
+   },
+   {
+    "node": "aX4My9a6g9SyxW10YKgx",
+    "key": "ch55o12"
+   },
+   {
+    "node": "8I2UzQpZPmIjjiJI1LAZ",
+    "key": "ch55o11"
+   },
+   {
+    "node": "3efeUSPuZx49FMWtj3nI",
+    "key": "ch55o9"
+   },
+   {
+    "node": "8fZUxXm3NhVcxu68cRAq",
+    "key": "ch55o13"
+   },
+   {
+    "node": "N22Gh4YIhFfStYrFMwAK",
+    "key": "ch55o6"
+   },
+   {
+    "node": "8btTt6AtEve9nxTSr1QC",
+    "key": "ch55o10"
+   },
+   {
+    "node": "GFk0tM9tbWpBYMxAjaBC",
+    "key": "ch55k0"
+   },
+   {
+    "node": "P1bHi0DmQDNhRA0j8nMV",
+    "key": "ck55o1"
+   },
+   {
+    "node": "EXpO1VP2VUOjCW14tGnO",
+    "key": "ck55o2"
+   },
+   {
+    "node": "syqewLb0hN8wXkaNJamz",
+    "key": "dr55o1"
+   }
+  ],
+  [
+   {
+    "node": "fWShq6G2P8D63R4BJuK8",
+    "key": "zv55r4"
+   },
+   {
+    "node": "ozwYn8rzuvrLoc5q2u9d",
+    "key": "zv55r2"
+   },
+   {
+    "node": "8wnUPGz9y1JNiyjFlXzH",
+    "key": "zv55r3"
+   },
+   {
+    "node": "BAnfHqDPUGWUghI4SId3",
+    "key": "zv55k1"
+   },
+   {
+    "node": "GebXWeVUbhiR5829XCYr",
+    "key": "zv55k5"
+   },
+   {
+    "node": "nGYtQmczeUSmg0SxidtX",
+    "key": "zv55k2"
+   },
+   {
+    "node": "M4Pz9hjnH13cMZ4QtW2i",
+    "key": "zv55k3"
+   },
+   {
+    "node": "munlrX0cxZv4itDVASeT",
+    "key": "zv55h3"
+   },
+   {
+    "node": "2whd6W0PNVIGO7dCZ0JG",
+    "key": "ch55k7"
+   },
+   {
+    "node": "xxDZtNkiskiWxTkjjZhn",
+    "key": "ch55k2"
+   },
+   {
+    "node": "aX4My9a6g9SyxW10YKgx",
+    "key": "ch55k3"
+   },
+   {
+    "node": "8I2UzQpZPmIjjiJI1LAZ",
+    "key": "ch55k4"
+   },
+   {
+    "node": "3efeUSPuZx49FMWtj3nI",
+    "key": "ch55h1"
+   },
+   {
+    "node": "8fZUxXm3NhVcxu68cRAq",
+    "key": "ch55h4"
+   },
+   {
+    "node": "N22Gh4YIhFfStYrFMwAK",
+    "key": "ch55h2"
+   },
+   {
+    "node": "8btTt6AtEve9nxTSr1QC",
+    "key": "ch55h3"
+   },
+   {
+    "node": "GFk0tM9tbWpBYMxAjaBC",
+    "key": "ch55h5"
+   },
+   {
+    "node": "P1bHi0DmQDNhRA0j8nMV",
+    "key": "ck55a1"
+   },
+   {
+    "node": "EXpO1VP2VUOjCW14tGnO",
+    "key": "ck55a2"
+   }
+  ],
+  [
+   {
+    "node": "fWShq6G2P8D63R4BJuK8",
+    "key": "zv55h1"
+   },
+   {
+    "node": "ozwYn8rzuvrLoc5q2u9d",
+    "key": "zv55h2"
+   },
+   {
+    "node": "8wnUPGz9y1JNiyjFlXzH",
+    "key": "zv55h4"
+   },
+   {
+    "node": "BAnfHqDPUGWUghI4SId3",
+    "key": "zv55m5"
+   },
+   {
+    "node": "GebXWeVUbhiR5829XCYr",
+    "key": "zv55m1"
+   },
+   {
+    "node": "nGYtQmczeUSmg0SxidtX",
+    "key": "zv55m3"
+   },
+   {
+    "node": "M4Pz9hjnH13cMZ4QtW2i",
+    "key": "zv55m6"
+   },
+   {
+    "node": "munlrX0cxZv4itDVASeT",
+    "key": "zv55m4"
+   },
+   {
+    "node": "2whd6W0PNVIGO7dCZ0JG",
+    "key": "ch55h6"
+   },
+   {
+    "node": "xxDZtNkiskiWxTkjjZhn",
+    "key": "ch55m7"
+   },
+   {
+    "node": "aX4My9a6g9SyxW10YKgx",
+    "key": "ch55m1"
+   },
+   {
+    "node": "8I2UzQpZPmIjjiJI1LAZ",
+    "key": "ch55m5"
+   },
+   {
+    "node": "3efeUSPuZx49FMWtj3nI",
+    "key": "ch55m2"
+   },
+   {
+    "node": "8fZUxXm3NhVcxu68cRAq",
+    "key": "ch55m6"
+   },
+   {
+    "node": "N22Gh4YIhFfStYrFMwAK",
+    "key": "ch55m3"
+   },
+   {
+    "node": "8btTt6AtEve9nxTSr1QC",
+    "key": "ch55m4"
+   },
+   {
+    "node": "GFk0tM9tbWpBYMxAjaBC",
+    "key": "ch55a1"
+   },
+   {
+    "node": "P1bHi0DmQDNhRA0j8nMV",
+    "key": "ck55b1"
+   },
+   {
+    "node": "EXpO1VP2VUOjCW14tGnO",
+    "key": "ck55b2"
+   }
+  ],
+  [
+   {
+    "node": "fWShq6G2P8D63R4BJuK8",
+    "key": "zv55m2"
+   },
+   {
+    "node": "ozwYn8rzuvrLoc5q2u9d",
+    "key": "zv55l1"
+   },
+   {
+    "node": "8wnUPGz9y1JNiyjFlXzH",
+    "key": "zv55l2"
+   },
+   {
+    "node": "BAnfHqDPUGWUghI4SId3",
+    "key": "zv55q1"
+   },
+   {
+    "node": "GebXWeVUbhiR5829XCYr",
+    "key": "zv55q2"
+   },
+   {
+    "node": "nGYtQmczeUSmg0SxidtX",
+    "key": "zv55a0"
+   },
+   {
+    "node": "M4Pz9hjnH13cMZ4QtW2i",
+    "key": "zv55a1"
+   },
+   {
+    "node": "munlrX0cxZv4itDVASeT",
+    "key": "zv55a9"
+   },
+   {
+    "node": "2whd6W0PNVIGO7dCZ0JG",
+    "key": "ch55a2"
+   },
+   {
+    "node": "xxDZtNkiskiWxTkjjZhn",
+    "key": "ch55a9"
+   },
+   {
+    "node": "aX4My9a6g9SyxW10YKgx",
+    "key": "ch55a3"
+   },
+   {
+    "node": "8I2UzQpZPmIjjiJI1LAZ",
+    "key": "ch55a4"
+   },
+   {
+    "node": "3efeUSPuZx49FMWtj3nI",
+    "key": "ch55a10"
+   },
+   {
+    "node": "8fZUxXm3NhVcxu68cRAq",
+    "key": "ch55a11"
+   },
+   {
+    "node": "N22Gh4YIhFfStYrFMwAK",
+    "key": "ch55a5"
+   },
+   {
+    "node": "8btTt6AtEve9nxTSr1QC",
+    "key": "ch55a6"
+   },
+   {
+    "node": "GFk0tM9tbWpBYMxAjaBC",
+    "key": "ch55a7"
+   },
+   {
+    "node": "P1bHi0DmQDNhRA0j8nMV",
+    "key": "ck55d1"
+   }
+  ],
+  [
+   {
+    "node": "fWShq6G2P8D63R4BJuK8",
+    "key": "zv55a3"
+   },
+   {
+    "node": "ozwYn8rzuvrLoc5q2u9d",
+    "key": "zv55a7"
+   },
+   {
+    "node": "8wnUPGz9y1JNiyjFlXzH",
+    "key": "zv55a4"
+   },
+   {
+    "node": "BAnfHqDPUGWUghI4SId3",
+    "key": "zv55a8"
+   },
+   {
+    "node": "GebXWeVUbhiR5829XCYr",
+    "key": "zv55a5"
+   },
+   {
+    "node": "nGYtQmczeUSmg0SxidtX",
+    "key": "zv55a6"
+   },
+   {
+    "node": "M4Pz9hjnH13cMZ4QtW2i",
+    "key": "zv55b0"
+   },
+   {
+    "node": "munlrX0cxZv4itDVASeT",
+    "key": "zv55b1"
+   },
+   {
+    "node": "2whd6W0PNVIGO7dCZ0JG",
+    "key": "ch55b1"
+   },
+   {
+    "node": "xxDZtNkiskiWxTkjjZhn",
+    "key": "ch55b2"
+   },
+   {
+    "node": "aX4My9a6g9SyxW10YKgx",
+    "key": "ch55b3"
+   },
+   {
+    "node": "8I2UzQpZPmIjjiJI1LAZ",
+    "key": "ch55b4"
+   },
+   {
+    "node": "3efeUSPuZx49FMWtj3nI",
+    "key": "ch55b5"
+   },
+   {
+    "node": "8fZUxXm3NhVcxu68cRAq",
+    "key": "ch55b7"
+   },
+   {
+    "node": "N22Gh4YIhFfStYrFMwAK",
+    "key": "ch55b6"
+   },
+   {
+    "node": "8btTt6AtEve9nxTSr1QC",
+    "key": "ch55c1"
+   },
+   {
+    "node": "GFk0tM9tbWpBYMxAjaBC",
+    "key": "ch55c2"
+   }
+  ],
+  [
+   {
+    "node": "fWShq6G2P8D63R4BJuK8",
+    "key": "zv55b2"
+   },
+   {
+    "node": "ozwYn8rzuvrLoc5q2u9d",
+    "key": "zv55b4"
+   },
+   {
+    "node": "8wnUPGz9y1JNiyjFlXzH",
+    "key": "zv55c0"
+   },
+   {
+    "node": "BAnfHqDPUGWUghI4SId3",
+    "key": "zv55c1"
+   },
+   {
+    "node": "GebXWeVUbhiR5829XCYr",
+    "key": "zv55c2"
+   },
+   {
+    "node": "nGYtQmczeUSmg0SxidtX",
+    "key": "zv55c5"
+   },
+   {
+    "node": "M4Pz9hjnH13cMZ4QtW2i",
+    "key": "zv55c4"
+   },
+   {
+    "node": "munlrX0cxZv4itDVASeT",
+    "key": "zv55d0"
+   },
+   {
+    "node": "2whd6W0PNVIGO7dCZ0JG",
+    "key": "ch55c3"
+   },
+   {
+    "node": "xxDZtNkiskiWxTkjjZhn",
+    "key": "ch55c4"
+   },
+   {
+    "node": "aX4My9a6g9SyxW10YKgx",
+    "key": "ch55c5"
+   },
+   {
+    "node": "8I2UzQpZPmIjjiJI1LAZ",
+    "key": "ch55d1"
+   },
+   {
+    "node": "3efeUSPuZx49FMWtj3nI",
+    "key": "ch55d2"
+   },
+   {
+    "node": "8fZUxXm3NhVcxu68cRAq",
+    "key": "ch55d9"
+   },
+   {
+    "node": "N22Gh4YIhFfStYrFMwAK",
+    "key": "ch55d8"
+   },
+   {
+    "node": "8btTt6AtEve9nxTSr1QC",
+    "key": "ch55d3"
+   },
+   {
+    "node": "GFk0tM9tbWpBYMxAjaBC",
+    "key": "ch55d4"
+   }
+  ],
+  [
+   {
+    "node": "fWShq6G2P8D63R4BJuK8",
+    "key": "zv55d1"
+   },
+   {
+    "node": "ozwYn8rzuvrLoc5q2u9d",
+    "key": "zv55d2"
+   },
+   {
+    "node": "8wnUPGz9y1JNiyjFlXzH",
+    "key": "zv55d3"
+   },
+   {
+    "node": "BAnfHqDPUGWUghI4SId3",
+    "key": "zv55A"
+   },
+   {
+    "node": "GebXWeVUbhiR5829XCYr",
+    "key": "zv55B"
+   },
+   {
+    "node": "nGYtQmczeUSmg0SxidtX",
+    "key": "zv55C"
+   },
+   {
+    "node": "M4Pz9hjnH13cMZ4QtW2i",
+    "key": "zv55D"
+   },
+   {
+    "node": "2whd6W0PNVIGO7dCZ0JG",
+    "key": "ch55d10"
+   },
+   {
+    "node": "xxDZtNkiskiWxTkjjZhn",
+    "key": "ch55d5"
+   },
+   {
+    "node": "aX4My9a6g9SyxW10YKgx",
+    "key": "ch55d6"
+   }
+  ]
+ ]
+}

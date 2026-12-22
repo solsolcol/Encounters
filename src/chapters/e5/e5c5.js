@@ -141,89 +141,103 @@
      line is voiced (the queue books its window by it and every film's times are built from it, so a measured take moves
      what follows it: v5.15). The names are QUOTED on purpose: build.py gives a sound to a chapter's own pack only when the
      chapter names it in quotes (v21.1). */
-  const SECS = {      // 128 of 128 MEASURED from their takes; the other 0 PROVISIONAL (words / 2.3 s)
+  const SECS = {      // 24 of 144 MEASURED from their takes; the other 120 PROVISIONAL (words / 2.3 s)
     /* Master Zavier (the player) */
-    'zv55o1': 3.69, 'zv55o7': 1.47, 'zv55o8': 2.33, 'zv55o4': 1.05, 'zv55o9': 1.61, 'zv55o5': 6.65, 'zv55r1': 1.69,
-    'zv55r4': 4.33, 'zv55r2': 5.15, 'zv55r3': 1.53, 'zv55k1': 2.17, 'zv55k5': 2.49, 'zv55k2': 2.41, 'zv55k3': 2.17,
-    'zv55k4': 3.93, 'zv55h1': 1.93, 'zv55h2': 1.93, 'zv55m5': 1.53, 'zv55m1': 4.69, 'zv55m3': 1.45, 'zv55m4': 1.13,
-    'zv55m2': 8.89, 'zv55l1': 12.49, 'zv55l2': 4.57, 'zv55l3': 2.33, 'zv55q1': 5.85, 'zv55q2': 7.53, 'zv55v1': 4.25,
-    'zv55v2': 3.45, 'zv55v3': 5.37, 'zv55v4': 2.73, 'zv55v5': 3.77, 'zv55v6': 3.05, 'zv55v7': 4.17, 'zv55v9': 4.09,
-    'zv55v10': 3.13, 'zv55v11': 8.57, 'zv55v12': 7.87, 'zv55a1': 1.85, 'zv55a9': 1.93, 'zv55a2': 2.65,
-    'zv55a3': 1.53, 'zv55a7': 1.05, 'zv55a4': 3.45, 'zv55a8': 0.89, 'zv55a5': 0.64, 'zv55a6': 0.65, 'zv55b1': 1.37,
-    'zv55b2': 1.05, 'zv55b4': 2.73, 'zv55b3': 6.65, 'zv55c1': 2.81, 'zv55c2': 1.45, 'zv55c4': 1.85, 'zv55c3': 7.53,
-    'zv55d1': 2.09, 'zv55d2': 0.89, 'zv55d3': 5.29, 'zv55A': 2.65, 'zv55B': 1.69, 'zv55C': 2.33, 'zv55D': 1.69,
-    'zv55e1': 4.09, 'zv55e2': 5.37,
+    'zv55o1': 3.69, 'zv55o7': 3.48, 'zv55o8': 7.39, 'zv55o10': 2.61, 'zv55o12': 4.78, 'zv55o11': 4.78,
+    'zv55o4': 3.04, 'zv55o9': 2.17, 'zv55o5': 6.65, 'zv55r1': 5.65, 'zv55r4': 7.39, 'zv55r2': 5.65, 'zv55r3': 2.17,
+    'zv55k1': 5.22, 'zv55k5': 5.65, 'zv55k2': 6.96, 'zv55k3': 6.96, 'zv55k4': 3.93, 'zv55h3': 3.48, 'zv55h1': 7.39,
+    'zv55h2': 3.91, 'zv55h4': 4.35, 'zv55m5': 3.48, 'zv55m1': 7.83, 'zv55m3': 3.04, 'zv55m6': 2.17, 'zv55m4': 4.35,
+    'zv55m2': 10.43, 'zv55l1': 16.96, 'zv55l2': 10.87, 'zv55l3': 2.33, 'zv55q1': 7.83, 'zv55q2': 7.83,
+    'zv55v1': 4.25, 'zv55v2': 3.45, 'zv55v3': 5.37, 'zv55v4': 2.73, 'zv55v5': 3.77, 'zv55v6': 3.05, 'zv55v7': 4.17,
+    'zv55v9': 4.09, 'zv55v10': 3.13, 'zv55v11': 8.57, 'zv55v12': 7.87, 'zv55a0': 8.26, 'zv55a1': 5.22,
+    'zv55a9': 6.52, 'zv55a2': 2.65, 'zv55a3': 9.13, 'zv55a7': 5.22, 'zv55a4': 6.52, 'zv55a8': 3.04, 'zv55a5': 4.35,
+    'zv55a6': 2.17, 'zv55b0': 6.09, 'zv55b1': 8.26, 'zv55b2': 3.04, 'zv55b4': 5.22, 'zv55b3': 6.65, 'zv55c0': 6.09,
+    'zv55c1': 3.48, 'zv55c2': 4.35, 'zv55c5': 3.48, 'zv55c4': 3.04, 'zv55c3': 7.53, 'zv55d0': 7.39, 'zv55d1': 7.39,
+    'zv55d2': 2.17, 'zv55d3': 10.43, 'zv55A': 4.35, 'zv55B': 4.78, 'zv55C': 3.48, 'zv55D': 4.35, 'zv55e1': 4.09,
+    'zv55e2': 5.37,
     /* Cheryl */
-    'ch55o7': 3.87, 'ch55o8': 1.55, 'ch55o11': 1, 'ch55o9': 2.18, 'ch55o6': 2.16, 'ch55o10': 2.36, 'ch55k1': 3.68,
-    'ch55k0': 2.24, 'ch55k2': 2.19, 'ch55k3': 1.49, 'ch55k4': 3.03, 'ch55k6': 3.61, 'ch55h1': 2.75, 'ch55h4': 3.53,
-    'ch55h2': 2.35, 'ch55h3': 2.2, 'ch55m7': 4.4, 'ch55m1': 0.99, 'ch55m5': 3.32, 'ch55m8': 1.64, 'ch55m2': 2.2,
-    'ch55m6': 1.87, 'ch55m3': 2.03, 'ch55m4': 3.55, 'ch55a1': 1.37, 'ch55a2': 1.43, 'ch55a9': 3.2, 'ch55a3': 4.33,
-    'ch55a4': 1.84, 'ch55a10': 2.01, 'ch55a11': 2.6, 'ch55a5': 2.63, 'ch55a6': 2.28, 'ch55a7': 2.38, 'ch55b1': 2.62,
-    'ch55b2': 2.46, 'ch55b3': 2.44, 'ch55b4': 5.29, 'ch55b5': 1.73, 'ch55b7': 2.93, 'ch55b6': 6.25, 'ch55c1': 3.01,
-    'ch55c2': 2.55, 'ch55c3': 7.58, 'ch55c4': 3.37, 'ch55c5': 3.5, 'ch55d1': 3.21, 'ch55d2': 2.29, 'ch55d9': 2.58,
-    'ch55d8': 1.56, 'ch55d3': 5.39, 'ch55d4': 2.9, 'ch55d10': 2.43, 'ch55d5': 2.65, 'ch55d6': 4.43,
+    'ch55o7': 6.96, 'ch55o8': 5.22, 'ch55o12': 3.04, 'ch55o11': 3.04, 'ch55o9': 6.09, 'ch55o13': 3.48,
+    'ch55o6': 6.52, 'ch55o10': 5.65, 'ch55k1': 3.68, 'ch55k0': 7.39, 'ch55k7': 7.39, 'ch55k2': 7.83, 'ch55k3': 6.96,
+    'ch55k4': 4.78, 'ch55k6': 3.61, 'ch55h1': 10.43, 'ch55h4': 10, 'ch55h2': 7.39, 'ch55h3': 6.52, 'ch55h5': 4.78,
+    'ch55h6': 3.04, 'ch55m7': 8.26, 'ch55m1': 2.17, 'ch55m5': 4.35, 'ch55m8': 1.64, 'ch55m2': 3.48, 'ch55m6': 3.48,
+    'ch55m3': 3.48, 'ch55m4': 4.35, 'ch55a1': 5.22, 'ch55a2': 5.22, 'ch55a9': 6.96, 'ch55a3': 7.83, 'ch55a4': 3.91,
+    'ch55a10': 4.78, 'ch55a11': 6.09, 'ch55a5': 8.26, 'ch55a6': 4.35, 'ch55a7': 3.48, 'ch55b1': 2.17,
+    'ch55b2': 4.78, 'ch55b3': 3.04, 'ch55b4': 9.57, 'ch55b5': 3.04, 'ch55b7': 9.13, 'ch55b6': 10, 'ch55c1': 5.65,
+    'ch55c2': 2.61, 'ch55c3': 12.61, 'ch55c4': 9.57, 'ch55c5': 8.26, 'ch55d1': 4.35, 'ch55d2': 3.04, 'ch55d9': 7.39,
+    'ch55d8': 4.35, 'ch55d3': 7.83, 'ch55d4': 3.91, 'ch55d10': 4.78, 'ch55d5': 5.65, 'ch55d6': 6.09,
     /* the night clerk */
-    'ck55o1': 3.9, 'ck55o2': 2.1, 'ck55a1': 3.76, 'ck55a2': 1.78, 'ck55a3': 3.2, 'ck55b1': 3.76, 'ck55b2': 1.78,
-    'ck55d1': 1.53,
+    'ck55o1': 5.22, 'ck55o2': 3.04, 'ck55a1': 6.09, 'ck55a2': 4.35, 'ck55a3': 3.2, 'ck55b1': 6.09, 'ck55b2': 4.35,
+    'ck55d1': 2.61,
     /* the taxi driver */
-    'dr55o1': 1.41
+    'dr55o1': 2.61
   };
   /* every line's words: key: [who, where in the chapter, the words exactly as said] */
   const LINES = {
     'zv55o1': ['zv', 'open', "On one of my trips to Thailand, I travelled with a friend."],
-    'ch55o7': ['ch', 'open', "Almost midnight, still so many cars."],
-    'zv55o7': ['zv', 'open', "Always like this."],
-    'ch55o8': ['ch', 'open', "Is the hotel far?"],
-    'zv55o8': ['zv', 'open', "Just by the train line. Nearly there."],
-    'dr55o1': ['dr', 'open', "Hotel, khrap."],
-    'ck55o1': ['ck', 'open', "Two rooms. Nine-one-four and nine-one-six, khrap."],
-    'ck55o2': ['ck', 'open', "Breakfast six to ten, khrap."],
-    'ch55o11': ['ch', 'open', "Thank you."],
-    'ch55o9': ['ch', 'open', "So quiet up here."],
-    'ch55o6': ['ch', 'open', "Breakfast at seven?"],
-    'zv55o4': ['zv', 'open', "Seven."],
-    'ch55o10': ['ch', 'open', "Okay. Night."],
-    'zv55o9': ['zv', 'open', "See you tomorrow."],
+    'ch55o7': ['ch', 'open', "It's almost midnight, and we're still stuck in traffic. How can there be this many cars?"],
+    'zv55o7': ['zv', 'open', "This is Bangkok. It's like this every night."],
+    'ch55o8': ['ch', 'open', "I just want to lie down. How much further is the hotel?"],
+    'zv55o8': ['zv', 'open', "Not far now. You see the train line up there? The hotel is right next to it."],
+    'dr55o1': ['dr', 'open', "Okay, khrap. This is your hotel."],
+    'zv55o10': ['zv', 'open', "Thank you. Have a good night."],
+    'zv55o12': ['zv', 'open', "Good evening. We have a booking for two rooms, under Zavier."],
+    'ck55o1': ['ck', 'open', "Yes, khrap. Welcome. Nine-one-four for you, sir. And nine-one-six for you, miss."],
+    'ch55o12': ['ch', 'open', "Thank you. And what time is breakfast?"],
+    'ck55o2': ['ck', 'open', "Breakfast is from six until ten, khrap."],
+    'ch55o11': ['ch', 'open', "Okay. Thank you so much. Good night."],
+    'ch55o9': ['ch', 'open', "Wow, it's so quiet up here. Are we the only ones on this floor?"],
+    'zv55o11': ['zv', 'open', "Everybody else is probably asleep by now. We should be too."],
+    'ch55o13': ['ch', 'open', "Give me five minutes and I will be."],
+    'ch55o6': ['ch', 'open', "Okay, this one's mine. So what time do you want to go for breakfast? Seven?"],
+    'zv55o4': ['zv', 'open', "Seven is good. I'll meet you downstairs."],
+    'ch55o10': ['ch', 'open', "If I'm not there by ten past, just start without me. Good night."],
+    'zv55o9': ['zv', 'open', "Good night. See you tomorrow."],
     'zv55o5': ['zv', 'open', "The hotel gave us separate rooms beside each other. After checking in, we each went into our own."],
-    'zv55r1': ['zv', 'room', "Everything seemed normal."],
-    'zv55r4': ['zv', 'room', "At first I thought it was Cheryl, next door. Then it came again."],
-    'zv55r2': ['zv', 'room', "It seemed to come from one side of my room. Near the mirror."],
-    'zv55r3': ['zv', 'room', "Hello?"],
+    'zv55r1': ['zv', 'room', "I put my things down and got ready to sleep. Everything seemed normal."],
+    'zv55r4': ['zv', 'room', "At first I thought it was Cheryl next door, moving her things around. Then it came again."],
+    'zv55r2': ['zv', 'room', "It seemed to come from one side of my room, near the mirror."],
+    'zv55r3': ['zv', 'room', "Hello? Cheryl, is that you?"],
     'ch55k1': ['ch', 'knock', "Are you pranking me? Were you knocking on my door?"],
-    'ch55k0': ['ch', 'knock', "It was right behind my bed!"],
-    'zv55k1': ['zv', 'knock', "No. I haven't touched anything."],
-    'zv55k5': ['zv', 'knock', "I heard it too. On my side."],
-    'ch55k2': ['ch', 'knock', "Then who's knocking?"],
-    'zv55k2': ['zv', 'knockB', "Something's in that wall."],
-    'ch55k3': ['ch', 'knockB', "Don't say that."],
-    'zv55k3': ['zv', 'knockB', "Old building. Pipes, maybe."],
-    'ch55k4': ['ch', 'knockB', "Pipes. Okay. Pipes."],
+    'ch55k0': ['ch', 'knock', "And I heard you calling my name through the wall. I thought something had happened to you."],
+    'zv55k1': ['zv', 'knock', "No, I didn't touch anything. I've been in here the whole time."],
+    'ch55k7': ['ch', 'knock', "Then who was it? I heard banging, so I opened my door, and there was nobody outside."],
+    'zv55k5': ['zv', 'knock', "I heard it too. I thought it was you, moving your things around."],
+    'ch55k2': ['ch', 'knock', "It wasn't me, I was unpacking. So if it wasn't you and it wasn't me, who was knocking?"],
+    'zv55k2': ['zv', 'knockB', "I don't think it was somebody at the door. I think there's something in that wall."],
+    'ch55k3': ['ch', 'knockB', "Don't say that. It's the middle of the night, please don't tell me things like that."],
+    'zv55k3': ['zv', 'knockB', "This is an old building. It could just be the water pipes, knocking inside the wall."],
+    'ch55k4': ['ch', 'knockB', "Pipes? Okay. If it's only the pipes, then I can sleep."],
     'ch55k6': ['ch', 'knockB', "It's strange.. come and listen for yourself."],
     'zv55k4': ['zv', 'knockB', "That made both of us uneasy, so I followed her into her room."],
-    'ch55h1': ['ch', 'hers', "I thought it was you, honestly."],
-    'ch55h4': ['ch', 'hers', "I even knocked back. Like an idiot."],
-    'ch55h2': ['ch', 'hers', "It's coming from this wall."],
-    'zv55h1': ['zv', 'hers', "My room's on the other side of it."],
-    'ch55h3': ['ch', 'hers', "So it is you."],
-    'zv55h2': ['zv', 'hers', "I'm standing right here."],
-    'ch55m7': ['ch', 'mirror', "Okay. So what do we do? Call the front desk?"],
-    'zv55m5': ['zv', 'mirror', "Wait. Listen."],
-    'ch55m1': ['ch', 'mirror', "Zavier."],
-    'zv55m1': ['zv', 'mirror', "One side of the mirror was shaking. Neither of us was anywhere near it."],
-    'ch55m5': ['ch', 'mirror', "It's moving. Zavier, it's moving."],
+    'ch55h1': ['ch', 'hers', "That's just my suitcase. I was taking my things out when it started, and I got such a shock I left it like that."],
+    'zv55h3': ['zv', 'hers', "What did it sound like from in here?"],
+    'ch55h4': ['ch', 'hers', "Like somebody hitting the wall with their fist. I even knocked back, because I thought it was you playing a joke on me."],
+    'ch55h2': ['ch', 'hers', "It came from here, behind the mirror. If you stand here you can feel the wall shaking."],
+    'zv55h1': ['zv', 'hers', "My room is on the other side of this wall. I heard it from the same place."],
+    'ch55h3': ['ch', 'hers', "So it's not in your room, and it's not in mine? It's inside the wall?"],
+    'zv55h2': ['zv', 'hers', "I don't know yet. Let me look around first."],
+    'ch55h5': ['ch', 'hers', "No, not this window, the sound is coming from the wall.."],
+    'zv55h4': ['zv', 'hers', "I just wanted to make sure it wasn't the wind."],
+    'ch55h6': ['ch', 'hers', "It's locked. I already checked it twice."],
+    'ch55m7': ['ch', 'mirror', "So what do we do now? Should I call the front desk and tell them my wall is knocking?"],
+    'zv55m5': ['zv', 'mirror', "Wait. Don't say anything for a moment. Listen."],
+    'ch55m1': ['ch', 'mirror', "Zavier... look at the mirror."],
+    'zv55m1': ['zv', 'mirror', "One side of the mirror was shaking, along with the banging. Neither of us was anywhere near it."],
+    'ch55m5': ['ch', 'mirror', "It's moving by itself. Nobody's touching it, and it's moving!"],
     'ch55m8': ['ch', 'mirror', "Aah!"],
-    'zv55m3': ['zv', 'mirror', "Stay back from it."],
-    'ch55m2': ['ch', 'mirrorB', "Sorry. Sorry."],
-    'ch55m6': ['ch', 'mirrorB', "My legs just went."],
-    'ch55m3': ['ch', 'mirrorB', "Ah! My wrist..."],
-    'zv55m4': ['zv', 'mirrorB', "Don't move it."],
-    'zv55m2': ['zv', 'mirrorB', "Standing there, I felt that familiar sensation. By now I recognised it. I knew something was about to happen."],
-    'ch55m4': ['ch', 'mirrorB', "Zavier? You okay? Your face is..."],
-    'zv55l1': ['zv', 'link', "The connection came through strongly. I could see, I could hear, I knew exactly where I was. But I couldn't control my body, or the words coming out of my mouth."],
-    'zv55l2': ['zv', 'link', "It wasn't simply chanting. It felt like an exchange."],
+    'zv55m3': ['zv', 'mirror', "Come away from it. Step back, slowly."],
+    'ch55m2': ['ch', 'mirrorB', "Sorry, sorry. I didn't see my own suitcase."],
+    'zv55m6': ['zv', 'mirrorB', "It's okay. Are you hurt?"],
+    'ch55m6': ['ch', 'mirrorB', "No, I'm fine. My legs just went weak."],
+    'ch55m3': ['ch', 'mirrorB', "Ah! My wrist. I landed on my wrist."],
+    'zv55m4': ['zv', 'mirrorB', "Don't move it. Can you get up? Take your time."],
+    'zv55m2': ['zv', 'mirrorB', "Standing there, I felt that familiar sensation. By this stage of my cultivation I recognised it, and I knew something was about to happen."],
+    'ch55m4': ['ch', 'mirrorB', "Zavier? Are you okay? You've gone completely white. Say something."],
+    'zv55l1': ['zv', 'link', "The connection came through strongly. I stayed conscious the whole time. I could see, I could hear, I knew exactly where I was. But I could no longer control my body, or the words coming out of my mouth."],
+    'zv55l2': ['zv', 'link', "It was not simply chanting. It felt like an exchange. My mouth would speak, then there would be a pause, then I would answer again."],
     'zv55l3': ['zv', 'link', "Don't move. Let it talk."],
-    'zv55q1': ['zv', 'quiet', "Eventually it went quiet, and I had control again. I still don't know what was discussed."],
-    'zv55q2': ['zv', 'quiet', "But I had one extremely strong instinct. Change the room. I didn't argue with it."],
+    'zv55q1': ['zv', 'quiet', "Eventually it went quiet, and I had normal control again. I still do not know what was discussed."],
+    'zv55q2': ['zv', 'quiet', "But immediately afterwards I had one extremely strong instinct. Change the room. I did not argue with it."],
     'zv55v1': ['zv', 'thevada', "Ovaro... esseth imaral."],
     'zv55v2': ['zv', 'thevada', "Lareth ovaro, sovaru melith."],
     'zv55v3': ['zv', 'thevada', "Evrid... evrid esseth, tavrel."],
@@ -235,86 +249,91 @@
     'zv55v10': ['zv', 'thevada', "Melith dovaen, sovaru tavrel."],
     'zv55v11': ['zv', 'thevada', "Ovaro... ovaro, esseth. Imaral dovaen... lareth sovaru, melith tavrel."],
     'zv55v12': ['zv', 'thevada', "Esseth, esseth... evrid ovaro. Tavrel imaral."],
-    'ch55a1': ['ch', 'endA', "Okay."],
-    'ch55a2': ['ch', 'endA', "You're sure?"],
-    'zv55a1': ['zv', 'endA', "Go. I'll come out."],
-    'ch55a9': ['ch', 'endA', "If it's pipes, why do I have to go out?"],
-    'zv55a9': ['zv', 'endA', "Please. Just wait outside."],
+    'zv55a0': ['zv', 'endA', "Cheryl, I need you to leave the room first. Wait outside, and don't come in until I come out."],
+    'ch55a1': ['ch', 'endA', "What about you? You want to stay in here alone with that?"],
+    'ch55a2': ['ch', 'endA', "Okay. I'll be right outside. If anything happens, you shout for me."],
+    'zv55a1': ['zv', 'endA', "I'll be fine. I've felt this before. Just stay near the door."],
+    'ch55a9': ['ch', 'endA', "But you told me it was only the pipes. Why must I go out for pipes?"],
+    'zv55a9': ['zv', 'endA', "I said that so you wouldn't be scared. It's not the pipes. Please, go now."],
     'zv55a2': ['zv', 'endA', "She stepped outside, and I stayed alone."],
-    'ch55a3': ['ch', 'endA', "I could hear you. Talking. Who were you talking to?"],
-    'zv55a3': ['zv', 'endA', "I don't know."],
-    'ch55a4': ['ch', 'endA', "You don't know."],
-    'ch55a10': ['ch', 'endA', "It didn't sound like you."],
-    'zv55a7': ['zv', 'endA', "I know."],
-    'zv55a4': ['zv', 'endA', "We need to change rooms. Both of them."],
-    'ch55a11': ['ch', 'endA', "Now? It's one in the morning."],
-    'zv55a8': ['zv', 'endA', "Now."],
-    'ck55a1': ['ck', 'endA', "Twelfth floor, khrap. Twelve-oh-three, twelve-oh-five."],
-    'ck55a2': ['ck', 'endA', "Ice for the wrist, khrap?"],
+    'ch55a3': ['ch', 'endA', "I could hear you through the door. You were talking to somebody the whole time. Who was inside?"],
+    'zv55a3': ['zv', 'endA', "There was nobody else inside. It was coming out of my own mouth, but I don't know what I was saying."],
+    'ch55a4': ['ch', 'endA', "How can you not know what you were saying?"],
+    'ch55a10': ['ch', 'endA', "It didn't even sound like you. It was a different voice."],
+    'zv55a7': ['zv', 'endA', "I know. I could hear it too. I just couldn't stop it."],
+    'zv55a4': ['zv', 'endA', "I'll try to explain later. We need to change our rooms now. Both of us."],
+    'ch55a11': ['ch', 'endA', "Now? It's already one in the morning. What are we going to tell them?"],
+    'zv55a8': ['zv', 'endA', "Nothing. We just ask for another room."],
+    'ck55a1': ['ck', 'endA', "No problem, khrap. I can move you to the twelfth floor. Twelve-oh-three, and twelve-oh-five."],
+    'ck55a2': ['ck', 'endA', "Miss, your hand. I will bring you some ice, khrap."],
     'ck55a3': ['ck', 'endA', "ห้องเก้าหนึ่งสี่... อีกแล้วเหรอ"],
-    'ch55a5': ['ch', 'endA', "He didn't even ask why."],
-    'ch55a6': ['ch', 'endA', "Is your new room okay?"],
-    'zv55a5': ['zv', 'endA', "Yes."],
-    'ch55a7': ['ch', 'endA', "Same. Still seven?"],
-    'zv55a6': ['zv', 'endA', "Seven."],
-    'ch55b1': ['ch', 'endB', "Yes. Okay. Yes."],
-    'ch55b2': ['ch', 'endB', "Zavier? Come on. Zavier!"],
-    'ch55b3': ['ch', 'endB', "Zavier. Please."],
-    'ch55b4': ['ch', 'endB', "You were talking. To the mirror. What was that? What language was that?"],
-    'zv55b1': ['zv', 'endB', "I don't know."],
-    'ch55b5': ['ch', 'endB', "Does that happen a lot?"],
-    'zv55b2': ['zv', 'endB', "Not like that."],
-    'ch55b7': ['ch', 'endB', "Your eyes were open the whole time."],
-    'zv55b4': ['zv', 'endB', "I could hear you. I just couldn't answer."],
-    'ck55b1': ['ck', 'endB', "Twelfth floor, khrap. Twelve-oh-three, twelve-oh-five."],
-    'ck55b2': ['ck', 'endB', "Ice for the wrist, khrap?"],
+    'ch55a5': ['ch', 'endA', "That's strange. We ask to change rooms at one in the morning, and he doesn't even ask us why."],
+    'ch55a6': ['ch', 'endA', "No more knocking on my side. Is your room okay?"],
+    'zv55a5': ['zv', 'endA', "Yes, it's quiet here too. Try to get some sleep."],
+    'ch55a7': ['ch', 'endA', "I'll try. So breakfast is still at seven?"],
+    'zv55a6': ['zv', 'endA', "Still seven. See you downstairs."],
+    'zv55b0': ['zv', 'endB', "Come on, we're leaving now. Take your phone and your card. Leave everything else."],
+    'ch55b1': ['ch', 'endB', "Okay. Okay, let's go, quickly."],
+    'ch55b2': ['ch', 'endB', "Zavier? Why did you stop? Come on, the door's open. Zavier!"],
+    'ch55b3': ['ch', 'endB', "Zavier, please. You're scaring me. Let's go."],
+    'ch55b4': ['ch', 'endB', "You were almost out of the door, and then you turned round and started talking to the mirror. What language was that?"],
+    'zv55b1': ['zv', 'endB', "I don't know. I've never learned it. I could hear every word, and I didn't understand any of it."],
+    'ch55b5': ['ch', 'endB', "Has this ever happened to you before?"],
+    'zv55b2': ['zv', 'endB', "Something like it. But never like that."],
+    'ch55b7': ['ch', 'endB', "Your eyes were open the whole time. I was pulling your arm and calling your name, and you didn't even blink."],
+    'zv55b4': ['zv', 'endB', "I could hear you. I wanted to answer you. I just couldn't."],
+    'ck55b1': ['ck', 'endB', "No problem, khrap. I can move you to the twelfth floor. Twelve-oh-three, and twelve-oh-five."],
+    'ck55b2': ['ck', 'endB', "Miss, your hand. I will bring you some ice, khrap."],
     'zv55b3': ['zv', 'endB', "We tried to leave together. It came through me at the door anyway, with her right behind me."],
-    'ch55b6': ['ch', 'endB', "No, I'm okay. Just a weird hotel. Yeah. I'll tell you when I'm back."],
-    'ch55c1': ['ch', 'endC', "Shake you how? Like, hard?"],
-    'zv55c1': ['zv', 'endC', "If it goes wrong. You'll know."],
-    'ch55c2': ['ch', 'endC', "Zavier! Zavier, wake up!"],
-    'ch55c3': ['ch', 'endC', "You said to shake you. Your eyes were... I'm sorry. Did I do it wrong? I'm sorry."],
-    'zv55c2': ['zv', 'endC', "You did what I asked."],
-    'ch55c4': ['ch', 'endC', "Can we stay down here? Just until it's light."],
-    'ch55c5': ['ch', 'endC', "It sounded like two people. Taking turns."],
-    'zv55c4': ['zv', 'endC', "It felt like that to me too."],
+    'ch55b6': ['ch', 'endB', "No, I'm okay, really. The hotel's just a bit strange, so we changed our rooms. Yeah. I'll tell you everything when I'm back."],
+    'zv55c0': ['zv', 'endC', "Stay next to me. If I start talking and something goes wrong, shake me."],
+    'ch55c1': ['ch', 'endC', "Shake you? Like, how hard? And how will I know if something's wrong?"],
+    'zv55c1': ['zv', 'endC', "As hard as you have to. You'll know."],
+    'ch55c2': ['ch', 'endC', "Zavier! Zavier, wake up! Wake up!"],
+    'ch55c3': ['ch', 'endC', "You told me to shake you. You were talking and talking, and your eyes were open, but you weren't looking at anything. I'm sorry. Did I do it wrong?"],
+    'zv55c2': ['zv', 'endC', "No, you did exactly what I asked you to do."],
+    'ch55c4': ['ch', 'endC', "Can we just sit down here for a while? I don't want to go back up to any room until it's bright."],
+    'zv55c5': ['zv', 'endC', "Of course. We'll stay down here until morning."],
+    'ch55c5': ['ch', 'endC', "You know, it sounded like two people in there. One would talk, and then the other one would answer."],
+    'zv55c4': ['zv', 'endC', "That's how it felt to me too."],
     'zv55c3': ['zv', 'endC', "I asked her to shake me, and she did. She broke something that needed to finish, and she thought it was her fault."],
-    'ch55d1': ['ch', 'endD', "Pipes? The mirror was shaking."],
-    'zv55d1': ['zv', 'endD', "Old building. Take my room. Here."],
-    'ch55d2': ['ch', 'endD', "Okay. Night."],
-    'ch55d9': ['ch', 'endD', "You just said something's in the wall."],
-    'ch55d8': ['ch', 'endD', "Fine. Night."],
-    'ch55d3': ['ch', 'endD', "There was someone in the mirror. In your room. Standing behind me in the mirror."],
-    'ch55d4': ['ch', 'endD', "It wasn't the pipes. You knew."],
-    'zv55d2': ['zv', 'endD', "I'm sorry."],
-    'ch55d10': ['ch', 'endD', "You left me alone in there with it."],
-    'ch55d5': ['ch', 'endD', "Can I have a room on a different floor?"],
-    'ck55d1': ['ck', 'endD', "Fifteen, khrap."],
-    'zv55d3': ['zv', 'endD', "I told her it was the pipes, so she'd sleep. She was alone on the other side of the wall with it."],
-    'ch55d6': ['ch', 'endD', "Changed my flight. Going home today. Don't come to the airport."],
-    'zv55A': ['zv', 'card', "I sent her out, and let it talk."],
-    'zv55B': ['zv', 'card', "It caught me at the door."],
-    'zv55C': ['zv', 'card', "She shook me, like I told her to."],
-    'zv55D': ['zv', 'card', "I told her it was the pipes."],
+    'zv55d0': ['zv', 'endD', "Listen, it's just the pipes. Why don't we swap rooms? You take mine, and go to sleep."],
+    'ch55d1': ['ch', 'endD', "Pipes? The mirror was shaking, Zavier. You saw it too."],
+    'zv55d1': ['zv', 'endD', "Old pipes can shake the whole wall. Here, take my key card. You're tired, go and sleep."],
+    'ch55d2': ['ch', 'endD', "Okay, if you say so. Good night."],
+    'ch55d9': ['ch', 'endD', "Ten minutes ago you told me there was something in the wall, and now it's the pipes?"],
+    'ch55d8': ['ch', 'endD', "Fine. I'm too tired to argue with you. Good night."],
+    'ch55d3': ['ch', 'endD', "There was somebody in your room. I looked in the mirror, and it was standing right behind me."],
+    'ch55d4': ['ch', 'endD', "It was never the pipes. You knew that, right?"],
+    'zv55d2': ['zv', 'endD', "Yes. I knew. I'm sorry."],
+    'ch55d10': ['ch', 'endD', "You knew, and you still let me go in there alone."],
+    'ch55d5': ['ch', 'endD', "Can I have another room, please? On a different floor. Just for me."],
+    'ck55d1': ['ck', 'endD', "Yes, miss. Fifteenth floor, khrap. Fifteen-oh-two."],
+    'zv55d3': ['zv', 'endD', "I told her it was the pipes so that she could sleep. She was alone on the other side of the wall, with it."],
+    'ch55d6': ['ch', 'endD', "I changed my flight. I'm going home today. Please don't come to the airport."],
+    'zv55A': ['zv', 'card', "I sent her out first, and I let it talk."],
+    'zv55B': ['zv', 'card', "We tried to leave, and it caught me at the door."],
+    'zv55C': ['zv', 'card', "She shook me, because I asked her to."],
+    'zv55D': ['zv', 'card', "I told her it was the pipes. It was not."],
     'zv55e1': ['zv', 'close', "I could receive the signal. Something could speak through me."],
     'zv55e2': ['zv', 'close', "But actually understanding what was said needs another level of cultivation entirely."]
   };
   /* which lines each place says, in the script's order (a film's builder reads its lines from here) */
   const SAID = {
-    open: ['zv55o1', 'ch55o7', 'zv55o7', 'ch55o8', 'zv55o8', 'dr55o1', 'ck55o1', 'ck55o2', 'ch55o11', 'ch55o9', 'ch55o6', 'zv55o4', 'ch55o10', 'zv55o9', 'zv55o5'],
+    open: ['zv55o1', 'ch55o7', 'zv55o7', 'ch55o8', 'zv55o8', 'dr55o1', 'zv55o10', 'zv55o12', 'ck55o1', 'ch55o12', 'ck55o2', 'ch55o11', 'ch55o9', 'zv55o11', 'ch55o13', 'ch55o6', 'zv55o4', 'ch55o10', 'zv55o9', 'zv55o5'],
     room: ['zv55r1', 'zv55r4', 'zv55r2', 'zv55r3'],
-    knock: ['ch55k1', 'ch55k0', 'zv55k1', 'zv55k5', 'ch55k2'],
+    knock: ['ch55k1', 'ch55k0', 'zv55k1', 'ch55k7', 'zv55k5', 'ch55k2'],
     knockB: ['zv55k2', 'ch55k3', 'zv55k3', 'ch55k4', 'ch55k6', 'zv55k4'],
-    hers: ['ch55h1', 'ch55h4', 'ch55h2', 'zv55h1', 'ch55h3', 'zv55h2'],
+    hers: ['ch55h1', 'zv55h3', 'ch55h4', 'ch55h2', 'zv55h1', 'ch55h3', 'zv55h2', 'ch55h5', 'zv55h4', 'ch55h6'],
     mirror: ['ch55m7', 'zv55m5', 'ch55m1', 'zv55m1', 'ch55m5', 'ch55m8', 'zv55m3'],
-    mirrorB: ['ch55m2', 'ch55m6', 'ch55m3', 'zv55m4', 'zv55m2', 'ch55m4'],
+    mirrorB: ['ch55m2', 'zv55m6', 'ch55m6', 'ch55m3', 'zv55m4', 'zv55m2', 'ch55m4'],
     link: ['zv55l1', 'zv55l2', 'zv55l3'],
     thevada: ['zv55v1', 'zv55v2', 'zv55v3', 'zv55v4', 'zv55v5', 'zv55v6', 'zv55v7', 'zv55v9', 'zv55v10', 'zv55v11', 'zv55v12'],
     quiet: ['zv55q1', 'zv55q2'],
-    endA: ['ch55a1', 'ch55a2', 'zv55a1', 'ch55a9', 'zv55a9', 'zv55a2', 'ch55a3', 'zv55a3', 'ch55a4', 'ch55a10', 'zv55a7', 'zv55a4', 'ch55a11', 'zv55a8', 'ck55a1', 'ck55a2', 'ck55a3', 'ch55a5', 'ch55a6', 'zv55a5', 'ch55a7', 'zv55a6'],
-    endB: ['ch55b1', 'ch55b2', 'ch55b3', 'ch55b4', 'zv55b1', 'ch55b5', 'zv55b2', 'ch55b7', 'zv55b4', 'ck55b1', 'ck55b2', 'zv55b3', 'ch55b6'],
-    endC: ['ch55c1', 'zv55c1', 'ch55c2', 'ch55c3', 'zv55c2', 'ch55c4', 'ch55c5', 'zv55c4', 'zv55c3'],
-    endD: ['ch55d1', 'zv55d1', 'ch55d2', 'ch55d9', 'ch55d8', 'ch55d3', 'ch55d4', 'zv55d2', 'ch55d10', 'ch55d5', 'ck55d1', 'zv55d3', 'ch55d6'],
+    endA: ['zv55a0', 'ch55a1', 'ch55a2', 'zv55a1', 'ch55a9', 'zv55a9', 'zv55a2', 'ch55a3', 'zv55a3', 'ch55a4', 'ch55a10', 'zv55a7', 'zv55a4', 'ch55a11', 'zv55a8', 'ck55a1', 'ck55a2', 'ck55a3', 'ch55a5', 'ch55a6', 'zv55a5', 'ch55a7', 'zv55a6'],
+    endB: ['zv55b0', 'ch55b1', 'ch55b2', 'ch55b3', 'ch55b4', 'zv55b1', 'ch55b5', 'zv55b2', 'ch55b7', 'zv55b4', 'ck55b1', 'ck55b2', 'zv55b3', 'ch55b6'],
+    endC: ['zv55c0', 'ch55c1', 'zv55c1', 'ch55c2', 'ch55c3', 'zv55c2', 'ch55c4', 'zv55c5', 'ch55c5', 'zv55c4', 'zv55c3'],
+    endD: ['zv55d0', 'ch55d1', 'zv55d1', 'ch55d2', 'ch55d9', 'ch55d8', 'ch55d3', 'ch55d4', 'zv55d2', 'ch55d10', 'ch55d5', 'ck55d1', 'zv55d3', 'ch55d6'],
     card: ['zv55A', 'zv55B', 'zv55C', 'zv55D'],
     close: ['zv55e1', 'zv55e2']
   };
@@ -329,7 +348,7 @@
   };
   /* the lines whose takes have landed and been measured (their rows carry `secs`): a line not in it has no take yet,
      and the play shows its words at once rather than wait for a sound that will not come (c_play.js sayLine) */
-  const VOICED = new Set(['zv55o1', 'ch55o7', 'zv55o7', 'ch55o8', 'zv55o8', 'dr55o1', 'ck55o1', 'ck55o2', 'ch55o11', 'ch55o9', 'ch55o6', 'zv55o4', 'ch55o10', 'zv55o9', 'zv55o5', 'zv55r1', 'zv55r4', 'zv55r2', 'zv55r3', 'ch55k1', 'ch55k0', 'zv55k1', 'zv55k5', 'ch55k2', 'zv55k2', 'ch55k3', 'zv55k3', 'ch55k4', 'ch55k6', 'zv55k4', 'ch55h1', 'ch55h4', 'ch55h2', 'zv55h1', 'ch55h3', 'zv55h2', 'ch55m7', 'zv55m5', 'ch55m1', 'zv55m1', 'ch55m5', 'ch55m8', 'zv55m3', 'ch55m2', 'ch55m6', 'ch55m3', 'zv55m4', 'zv55m2', 'ch55m4', 'zv55l1', 'zv55l2', 'zv55l3', 'zv55q1', 'zv55q2', 'zv55v1', 'zv55v2', 'zv55v3', 'zv55v4', 'zv55v5', 'zv55v6', 'zv55v7', 'zv55v9', 'zv55v10', 'zv55v11', 'zv55v12', 'ch55a1', 'ch55a2', 'zv55a1', 'ch55a9', 'zv55a9', 'zv55a2', 'ch55a3', 'zv55a3', 'ch55a4', 'ch55a10', 'zv55a7', 'zv55a4', 'ch55a11', 'zv55a8', 'ck55a1', 'ck55a2', 'ck55a3', 'ch55a5', 'ch55a6', 'zv55a5', 'ch55a7', 'zv55a6', 'ch55b1', 'ch55b2', 'ch55b3', 'ch55b4', 'zv55b1', 'ch55b5', 'zv55b2', 'ch55b7', 'zv55b4', 'ck55b1', 'ck55b2', 'zv55b3', 'ch55b6', 'ch55c1', 'zv55c1', 'ch55c2', 'ch55c3', 'zv55c2', 'ch55c4', 'ch55c5', 'zv55c4', 'zv55c3', 'ch55d1', 'zv55d1', 'ch55d2', 'ch55d9', 'ch55d8', 'ch55d3', 'ch55d4', 'zv55d2', 'ch55d10', 'ch55d5', 'ck55d1', 'zv55d3', 'ch55d6', 'zv55A', 'zv55B', 'zv55C', 'zv55D', 'zv55e1', 'zv55e2']);
+  const VOICED = new Set(['zv55o1', 'zv55o5', 'ch55k1', 'ch55k6', 'zv55k4', 'ch55m8', 'zv55l3', 'zv55v1', 'zv55v2', 'zv55v3', 'zv55v4', 'zv55v5', 'zv55v6', 'zv55v7', 'zv55v9', 'zv55v10', 'zv55v11', 'zv55v12', 'zv55a2', 'ck55a3', 'zv55b3', 'zv55c3', 'zv55e1', 'zv55e2']);
   /* who speaks, as a caption names them (a line whose take has not landed is shown, not lost) */
   const WHO = { zv: "Master Zavier", ch: "Cheryl", ck: "the night clerk", dr: "the taxi driver" };
   /* LINES END */
@@ -357,7 +376,7 @@
     cardLabel: 'Chapter 5',
     cardTitle: 'The Mirror That Wouldn’t Stop Banging',
     /* (mine: the plan writes none; plain words, the opening's own situation) */
-    brief: 'You are on a trip to Thailand with your friend Cheryl. The hotel has given you two rooms side by side.',
+    brief: 'You are on a trip to Thailand with your friend Cheryl. You each have your own room, next door to each other.',
     /* THE DECISION (the plan's 10; Chad's R3: "Build all as written"), at the case's own turning point: the end of THE MIRROR,
        one side of her mirror shaking and her beside him. Its question and its four answers word for word; ranks A best,
        B good, C bad, D worst; not timed (the one choice of the night with no ring). Four KINDS of answer: send her out and
@@ -370,19 +389,19 @@
     choices: [
       { k: 'A', text: 'Wait outside. Don’t come in until I come out.',
         d: { sanity: 12, awareness: 24, wisdom: 30 }, verdict: 'best',
-        say: 'I sent her out, and let it talk.',
+        say: 'I sent her out first, and I let it talk.',
         teach: 'Some things aren’t for anyone else to see. I sent her out, let it talk, and did what I was told after.' },
       { k: 'B', text: 'Come on. We’re leaving. Now.',
         d: { sanity: 6, awareness: 12, wisdom: 15 }, verdict: 'good',
-        say: 'It caught me at the door.',
+        say: 'We tried to leave, and it caught me at the door.',
         teach: 'It was already coming through me. It caught me at the door, with her right behind me. I should have sent her on first.' },
       { k: 'C', text: 'Stay next to me. If anything goes wrong, shake me.',
         d: { sanity: -9, awareness: 6, wisdom: -12 }, verdict: 'bad',
-        say: 'She shook me, like I told her to.',
+        say: 'She shook me, because I asked her to.',
         teach: 'I gave her a job in something she couldn’t understand. She did it because I asked, and it broke the conversation halfway.' },
       { k: 'D', text: 'It’s just the pipes. Swap rooms with me and go to sleep.',
         d: { sanity: -18, awareness: -9, wisdom: -27 }, verdict: 'worst', critical: true,
-        say: 'I told her it was the pipes.',
+        say: 'I told her it was the pipes. It was not.',
         teach: 'I told her it was the pipes so she would sleep. She was alone on the other side of the wall with it.' }
     ],
     /* THE LESSON CARD (the plan's 12; Chad's R3 took its default: Subhāsitajaya, SN 11.5): the case file's own words first,
@@ -490,8 +509,8 @@
       mothSaid: 'This will change what happens.',
       pickHello: 'Say: “Hello?”',
       pickQuiet: 'Stay quiet.',
-      pickTruth: '“Something’s in that wall.”',
-      pickPipes: '“Old building. Pipes, maybe.”',
+      pickTruth: '“There’s something in that wall.”',
+      pickPipes: '“It could just be the pipes.”',
       /* (R33, the AAA pass's D2: the moth says what the choice changed) */
       mothPipes: 'She thinks it’s the pipes.',
       mothTruth: 'She knows it’s real.',
@@ -12169,33 +12188,9 @@
     for (const n of SAID.link) capAt(api, T[n], n);
     for (const n of SAID.quiet) capAt(api, T[n], n);
     { const sfx = api.sfx;                                       // (each voiced line's take on its own start)
-        if (T.ch55a1 != null) sfx(T.ch55a1, 'ch55a1', 1);
-        if (T.ch55a2 != null) sfx(T.ch55a2, 'ch55a2', 1);
-        if (T.zv55a1 != null) sfx(T.zv55a1, 'zv55a1', 1);
-        if (T.ch55a9 != null) sfx(T.ch55a9, 'ch55a9', 1);
-        if (T.zv55a9 != null) sfx(T.zv55a9, 'zv55a9', 1);
         if (T.zv55a2 != null) sfx(T.zv55a2, 'zv55a2', 1);
-        if (T.ch55a3 != null) sfx(T.ch55a3, 'ch55a3', 1);
-        if (T.zv55a3 != null) sfx(T.zv55a3, 'zv55a3', 1);
-        if (T.ch55a4 != null) sfx(T.ch55a4, 'ch55a4', 1);
-        if (T.ch55a10 != null) sfx(T.ch55a10, 'ch55a10', 1);
-        if (T.zv55a7 != null) sfx(T.zv55a7, 'zv55a7', 1);
-        if (T.zv55a4 != null) sfx(T.zv55a4, 'zv55a4', 1);
-        if (T.ch55a11 != null) sfx(T.ch55a11, 'ch55a11', 1);
-        if (T.zv55a8 != null) sfx(T.zv55a8, 'zv55a8', 1);
-        if (T.ck55a1 != null) sfx(T.ck55a1, 'ck55a1', 1);
-        if (T.ck55a2 != null) sfx(T.ck55a2, 'ck55a2', 1);
         if (T.ck55a3 != null) sfx(T.ck55a3, 'ck55a3', 1);
-        if (T.ch55a5 != null) sfx(T.ch55a5, 'ch55a5', 1);
-        if (T.ch55a6 != null) sfx(T.ch55a6, 'ch55a6', 1);
-        if (T.zv55a5 != null) sfx(T.zv55a5, 'zv55a5', 1);
-        if (T.ch55a7 != null) sfx(T.ch55a7, 'ch55a7', 1);
-        if (T.zv55a6 != null) sfx(T.zv55a6, 'zv55a6', 1);
-        if (T.zv55l1 != null) sfx(T.zv55l1, 'zv55l1', 1);
-        if (T.zv55l2 != null) sfx(T.zv55l2, 'zv55l2', 1);
         if (T.zv55l3 != null) sfx(T.zv55l3, 'zv55l3', 1);
-        if (T.zv55q1 != null) sfx(T.zv55q1, 'zv55q1', 1);
-        if (T.zv55q2 != null) sfx(T.zv55q2, 'zv55q2', 1);
     }
     /* (M8) its own music from the instinct to the black, taken down with the picture (the cards' bed comes in under it:
        c_yfilm.js endBeds); the lift on the way down; the new room's card and door; her message */
@@ -12212,24 +12207,8 @@
     for (const n of SAID.link) capAt(api, T[n], n);
     for (const n of SAID.quiet) capAt(api, T[n], n);
     { const sfx = api.sfx;
-        if (T.ch55b1 != null) sfx(T.ch55b1, 'ch55b1', 1);
-        if (T.ch55b2 != null) sfx(T.ch55b2, 'ch55b2', 1);
-        if (T.ch55b3 != null) sfx(T.ch55b3, 'ch55b3', 1);
-        if (T.ch55b4 != null) sfx(T.ch55b4, 'ch55b4', 1);
-        if (T.zv55b1 != null) sfx(T.zv55b1, 'zv55b1', 1);
-        if (T.ch55b5 != null) sfx(T.ch55b5, 'ch55b5', 1);
-        if (T.zv55b2 != null) sfx(T.zv55b2, 'zv55b2', 1);
-        if (T.ch55b7 != null) sfx(T.ch55b7, 'ch55b7', 1);
-        if (T.zv55b4 != null) sfx(T.zv55b4, 'zv55b4', 1);
-        if (T.ck55b1 != null) sfx(T.ck55b1, 'ck55b1', 1);
-        if (T.ck55b2 != null) sfx(T.ck55b2, 'ck55b2', 1);
         if (T.zv55b3 != null) sfx(T.zv55b3, 'zv55b3', 1);
-        if (T.ch55b6 != null) sfx(T.ch55b6, 'ch55b6', 1);
-        if (T.zv55l1 != null) sfx(T.zv55l1, 'zv55l1', 1);
-        if (T.zv55l2 != null) sfx(T.zv55l2, 'zv55l2', 1);
         if (T.zv55l3 != null) sfx(T.zv55l3, 'zv55l3', 1);
-        if (T.zv55q1 != null) sfx(T.zv55q1, 'zv55q1', 1);
-        if (T.zv55q2 != null) sfx(T.zv55q2, 'zv55q2', 1);
     }
     /* (M8) its own music from the instinct to the black, taken down with the picture (the cards' bed comes in under it:
        c_yfilm.js endBeds); the lift on the way down; the new room's card and door */
@@ -12245,20 +12224,8 @@
     for (const n of SAID.link) capAt(api, T[n], n);
     for (const n of SAID.quiet) capAt(api, T[n], n);
     { const sfx = api.sfx;
-        if (T.ch55c1 != null) sfx(T.ch55c1, 'ch55c1', 1);
-        if (T.zv55c1 != null) sfx(T.zv55c1, 'zv55c1', 1);
-        if (T.ch55c2 != null) sfx(T.ch55c2, 'ch55c2', 1);
-        if (T.ch55c3 != null) sfx(T.ch55c3, 'ch55c3', 1);
-        if (T.zv55c2 != null) sfx(T.zv55c2, 'zv55c2', 1);
-        if (T.ch55c4 != null) sfx(T.ch55c4, 'ch55c4', 1);
-        if (T.ch55c5 != null) sfx(T.ch55c5, 'ch55c5', 1);
-        if (T.zv55c4 != null) sfx(T.zv55c4, 'zv55c4', 1);
         if (T.zv55c3 != null) sfx(T.zv55c3, 'zv55c3', 1);
-        if (T.zv55l1 != null) sfx(T.zv55l1, 'zv55l1', 1);
-        if (T.zv55l2 != null) sfx(T.zv55l2, 'zv55l2', 1);
         if (T.zv55l3 != null) sfx(T.zv55l3, 'zv55l3', 1);
-        if (T.zv55q1 != null) sfx(T.zv55q1, 'zv55q1', 1);
-        if (T.zv55q2 != null) sfx(T.zv55q2, 'zv55q2', 1);
     }
     /* (M8) its own music from the instinct to the black, taken down with the picture (the cards' bed comes in under it:
        c_yfilm.js endBeds); the lift on the way down; (R37) no card and no door after it: the two of them stay in the lobby
@@ -12275,24 +12242,7 @@
     for (const n of SAID.link) capAt(api, T[n], n);
     for (const n of SAID.quiet) capAt(api, T[n], n);
     { const sfx = api.sfx;
-        if (T.ch55d1 != null) sfx(T.ch55d1, 'ch55d1', 1);
-        if (T.zv55d1 != null) sfx(T.zv55d1, 'zv55d1', 1);
-        if (T.ch55d2 != null) sfx(T.ch55d2, 'ch55d2', 1);
-        if (T.ch55d9 != null) sfx(T.ch55d9, 'ch55d9', 1);
-        if (T.ch55d8 != null) sfx(T.ch55d8, 'ch55d8', 1);
-        if (T.ch55d3 != null) sfx(T.ch55d3, 'ch55d3', 1);
-        if (T.ch55d4 != null) sfx(T.ch55d4, 'ch55d4', 1);
-        if (T.zv55d2 != null) sfx(T.zv55d2, 'zv55d2', 1);
-        if (T.ch55d10 != null) sfx(T.ch55d10, 'ch55d10', 1);
-        if (T.ch55d5 != null) sfx(T.ch55d5, 'ch55d5', 1);
-        if (T.ck55d1 != null) sfx(T.ck55d1, 'ck55d1', 1);
-        if (T.zv55d3 != null) sfx(T.zv55d3, 'zv55d3', 1);
-        if (T.ch55d6 != null) sfx(T.ch55d6, 'ch55d6', 1);
-        if (T.zv55l1 != null) sfx(T.zv55l1, 'zv55l1', 1);
-        if (T.zv55l2 != null) sfx(T.zv55l2, 'zv55l2', 1);
         if (T.zv55l3 != null) sfx(T.zv55l3, 'zv55l3', 1);
-        if (T.zv55q1 != null) sfx(T.zv55q1, 'zv55q1', 1);
-        if (T.zv55q2 != null) sfx(T.zv55q2, 'zv55q2', 1);
     }
     /* (M8) its own music from the instinct to the black, taken down with the picture (the cards' bed comes in under it:
        c_yfilm.js endBeds); the lift on the way down; the new room's card and door; her message */
@@ -12351,19 +12301,6 @@
     for (const n of SAID.open) capAt(api, T[n], n);
     { const sfx = api.sfx;                                       // (each voiced line's take on its own start)
         if (T.zv55o1 != null) sfx(T.zv55o1, 'zv55o1', 1);
-        if (T.ch55o7 != null) sfx(T.ch55o7, 'ch55o7', 1);
-        if (T.zv55o7 != null) sfx(T.zv55o7, 'zv55o7', 1);
-        if (T.ch55o8 != null) sfx(T.ch55o8, 'ch55o8', 1);
-        if (T.zv55o8 != null) sfx(T.zv55o8, 'zv55o8', 1);
-        if (T.dr55o1 != null) sfx(T.dr55o1, 'dr55o1', 1);
-        if (T.ck55o1 != null) sfx(T.ck55o1, 'ck55o1', 1);
-        if (T.ck55o2 != null) sfx(T.ck55o2, 'ck55o2', 1);
-        if (T.ch55o11 != null) sfx(T.ch55o11, 'ch55o11', 1);
-        if (T.ch55o9 != null) sfx(T.ch55o9, 'ch55o9', 1);
-        if (T.ch55o6 != null) sfx(T.ch55o6, 'ch55o6', 1);
-        if (T.zv55o4 != null) sfx(T.zv55o4, 'zv55o4', 1);
-        if (T.ch55o10 != null) sfx(T.ch55o10, 'ch55o10', 1);
-        if (T.zv55o9 != null) sfx(T.zv55o9, 'zv55o9', 1);
         if (T.zv55o5 != null) sfx(T.zv55o5, 'zv55o5', 1);
     }
     /* (M8) THE ARRIVAL'S SOUND: its music from the first second (taken down with the picture at its end); the train over the
@@ -12423,10 +12360,6 @@
     tr(0, T.end, (k, t) => F.frame(t), rawK);
     for (const n of SAID.knockB) capAt(api, T[n], n);
     { const sfx = api.sfx;
-        if (T.zv55k2 != null) sfx(T.zv55k2, 'zv55k2', 1);
-        if (T.ch55k3 != null) sfx(T.ch55k3, 'ch55k3', 1);
-        if (T.zv55k3 != null) sfx(T.zv55k3, 'zv55k3', 1);
-        if (T.ch55k4 != null) sfx(T.ch55k4, 'ch55k4', 1);
         if (T.ch55k6 != null) sfx(T.ch55k6, 'ch55k6', 1);
         if (T.zv55k4 != null) sfx(T.zv55k4, 'zv55k4', 1);
     }
@@ -12442,10 +12375,6 @@
     for (const n of SAID.knock) capAt(api, T[n], n);
     { const sfx = api.sfx;
         if (T.ch55k1 != null) sfx(T.ch55k1, 'ch55k1', 1);
-        if (T.ch55k0 != null) sfx(T.ch55k0, 'ch55k0', 1);
-        if (T.zv55k1 != null) sfx(T.zv55k1, 'zv55k1', 1);
-        if (T.zv55k5 != null) sfx(T.zv55k5, 'zv55k5', 1);
-        if (T.ch55k2 != null) sfx(T.ch55k2, 'ch55k2', 1);
     }
     /* (M8) his door opening on her; the knock's own music under her questions, taken down as the film hands to the choice */
     { const sfx = api.sfx, op = Math.max(0.05, (T.ch55k0 != null ? T.ch55k0 : T.her) - 1.25); sfx(op, 'u55door', 0.65); sfx(0.0, 'u55mknock', 0.75); api.sfxFade(T.end - 1.2, T.end - 0.05, 'u55mknock'); }
@@ -12476,13 +12405,7 @@
     tr(0, T.end, (k, t) => F.frame(t), rawK);
     for (const n of SAID.mirror) capAt(api, T[n], n);
     { const sfx = api.sfx;
-        if (T.ch55m7 != null) sfx(T.ch55m7, 'ch55m7', 1);
-        if (T.zv55m5 != null) sfx(T.zv55m5, 'zv55m5', 1);
-        if (T.ch55m1 != null) sfx(T.ch55m1, 'ch55m1', 1);
-        if (T.zv55m1 != null) sfx(T.zv55m1, 'zv55m1', 1);
-        if (T.ch55m5 != null) sfx(T.ch55m5, 'ch55m5', 1);
         if (T.ch55m8 != null) sfx(T.ch55m8, 'ch55m8', 1);
-        if (T.zv55m3 != null) sfx(T.zv55m3, 'zv55m3', 1);
     }
     /* (M8) three blows, one side of her mirror shaking in its frame with each, the glass buzzing; the mark as her heel catches */
     { const sfx = api.sfx;
@@ -12511,12 +12434,6 @@
     tr(0, T.end, (k, t) => F.frame(t), rawK);
     for (const n of SAID.mirrorB) capAt(api, T[n], n);
     { const sfx = api.sfx;
-        if (T.ch55m2 != null) sfx(T.ch55m2, 'ch55m2', 1);
-        if (T.ch55m6 != null) sfx(T.ch55m6, 'ch55m6', 1);
-        if (T.ch55m3 != null) sfx(T.ch55m3, 'ch55m3', 1);
-        if (T.zv55m4 != null) sfx(T.zv55m4, 'zv55m4', 1);
-        if (T.zv55m2 != null) sfx(T.zv55m2, 'zv55m2', 1);
-        if (T.ch55m4 != null) sfx(T.ch55m4, 'ch55m4', 1);
     }
     /* (M8) the blows settled into a rhythm, on the shake's own beats (c_yfilm.js picMirrorB: a beat every 1.43 s from 0.36 s
        after it begins), the banging's three voices in turn; the mirror's music rising under the familiar feeling into its high
