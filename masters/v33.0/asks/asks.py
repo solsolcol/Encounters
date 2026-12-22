@@ -4,7 +4,7 @@
 # Writes docs/V33.0-E5C5-ASKS.md, and the page he opens on his phone.
 import re, sys, json, html
 R = '/home/user/Encounters/'
-NOW = '156'
+NOW = '157'
 A = {
  13: [('What is not done yet', 'said', '')],
  14: [('Her sitting pose replaced by a proper one we already had', 'live', '122'), ('The "side by side" and snoring talk out', 'live', '122'), ('The carpet line out', 'live', '122')],
@@ -99,19 +99,19 @@ A = {
  106: [('Work done side by side, never waiting', 'rule', '')],
  107: [('Zavier and the driver shaking in the taxi near the hotel', 'live', '155; it was my own smoothing rule from build 152')],
  108: [('"Sure, see you tomorrow", no goodnight', 'live', '155'), ('She really walks with her suitcase', 'live', '155; the same rule had frozen her legs')],
- 109: [('The opening gone through frame by frame, its problems fixed', 'live', '155; the new check finds nothing left in it'), ('The pause and stutter in it', 'open', '155 uses a third less picture memory; not proved gone, I cannot make it happen here')],
+ 109: [('The opening gone through frame by frame, its problems fixed', 'live', '155; the new check finds nothing left in it'), ('The pause and stutter in it', 'now', 'I still cannot make it happen here; 157 draws every shot of the opening once under the loading screen and takes work off the phone every frame')],
  110: [('"We should be asleep" out; every line more formal', 'live', '155'), ('Each booked their own room', 'live', '155'), ('She walks a little behind him', 'live', '155; about two metres')],
  111: [('Both of them shaking as the taxi scene begins', 'live', '155')],
  112: [('A fixed check for jerking on every build before it goes live', 'live', '155; a build that has not passed it cannot be sent'), ('The pillar through the taxi', 'live', '155; it was a street lamp post on the kerb')],
  113: [('Her suitcase built properly, its handle joined to it', 'live', '155')],
  114: [('"It\'s so quiet up here" out', 'live', '155'), ('Every line read again: would a sensible person say it', 'live', '155; one more changed: "Stay where you are"')],
- 115: [('More distance between the two of them, everywhere', 'open', 'the opening is done (155); in the endings and at the mirror they still stand about a metre apart')],
+ 115: [('More distance between the two of them, everywhere', 'live', '156: a metre and a half apart wherever both walk, in every film; standing and talking, about a metre')],
  116: [('Work side by side, never waiting on one thing', 'rule', '')],
  117: [('Routine work to sub agents; hard work in parallel', 'rule', 'three helpers used for the records and the text sheet')],
- 118: [('She clips into her room\'s cupboard as she leaves the room', 'now', 'the new check had it on its list of known faults and I let 155 go live with it; mended in 156')],
- 119: [('What else can be done while the checks run', 'done', 'answered at once: the build, the phone pictures, the records and the stutter work all go on beside the check')],
+ 118: [('She clips into her room\'s cupboard as she leaves the room', 'live', '156; the check had it on its list of known faults and I let 155 go live with it')],
+ 119: [('What else can be done while the checks run', 'said', 'answered at once, and done: the build, the phone pictures, the records and the stutter work all went on beside the check')],
 }
-LEFT = [('The two of them further apart in the endings and at the mirror', 'about a metre now; the new check lists 55 moments', 'now'), ('Small camera steps in the endings', 'the new check lists 70, each to be looked at', 'now'), ('The hotel lit with its real light', 'the lobby, lift, corridor and rooms; made, not yet judged', 'open'), ('Food stalls and motorbikes near the taxi', '', 'open'), ('The visions filmed like the rest', 'the three glimpses', 'open'),
+LEFT = [('The opening\'s pause and stutter', 'every shot drawn once under the loading screen; less work for the phone each frame', 'now'), ('His face cut at a phone\'s edge in one shot of ending B', 'my own slip in 156, seen in its picture', 'now'), ('Small camera steps in the endings', 'the largest, in every ending, is mended in 157; 98 small ones left to look at', 'now'), ('The hotel lit with its real light', 'the lobby, lift, corridor and rooms; made, not yet judged', 'open'), ('Food stalls and motorbikes near the taxi', '', 'open'), ('The visions filmed like the rest', 'the three glimpses', 'open'),
         ('A 4 second hitch as you get control in his room', '', 'open'), ('The full set of checks on the live build', '', 'open'), ('The animation library brought up to date', '', 'open'),
         ('The HUD\'s own checks finished', 'from the café chapter', 'open'), ('Darren\'s hands checked while he is taken', 'from the café chapter', 'open'), ('The last look along the hospital road', 'from the tree chapter', 'open'),
         ('One screenshot of the ?diag page after the opening stutters', 'it now lists every long frame on your phone', 'you'), ('DON\'T MOVE tried on your own phone', '', 'you'), ('Your ear on the music and voices', '', 'you')]

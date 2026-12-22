@@ -844,7 +844,9 @@ then, and the checks still to run ran on the live build: his word on a deploy st
   believed: three of that day's own rules (a hips-speed rule, a root rule, a place rule) each put a new hitch into a film and each was caught on the next run; (3) a check
   that can be silently skipped is no check: five runs read "no fault" for whole films because the taxi's cabin was merely drawn, so every gate inside the check is on what
   the film says that frame, never on leftover state; (4) what a film adds to the camera it sets, never adds (`camera.position.y +=` in the first glimpse left the lens up to
-  1.3 m high for the rest of the sitting, live from build 121 to 154): a film's frame begins with the lens on its mount, and the check reads that it ends there. (v33.0, R112)
+  1.3 m high for the rest of the sitting, live from build 121 to 154): a film's frame begins with the lens on its mount, and the check reads that it ends there; (5) A FAULT OF A KIND HE HAS NAMED IS NEVER LEFT ON THE KNOWN LIST (a body in a thing, the two too near, a snap): her 2.6 cm in the wardrobe was on it, build 155 went
+  live, and he found it the same day (R118: "When cheryl exits the room, she clips into her room's cupboard"). The check reads the posed SKIN against every solid since (three points a centimetre inside), the distance by his own words (a metre and a half
+  where both walk), and each ending as it plays with the first choice's mark as well. (v33.0, R112, R118)
 
 ### How the work is done and checked
 
@@ -2214,6 +2216,9 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
    taxi clear of the kerb's lamp post; each books their own room; she walks two metres behind him with a suitcase rebuilt and heard), and THE STANDING MOTION CHECK (tools/filmcheck,
    the rule of R112 above: its baseline holds 153 known faults of the other films, to shrink), which found and mended a camera left up to 1.3 m off its mount after the first
    glimpse (live since build 121). The stutter (R109) is NOT proved gone: ?diag now lists a film's long frames on the device (main.js stallMark); his screenshot is asked for.
+   Build 156 (22 Dec 2026, R118, R119; live, deploy 6b2a951af7bb47bb3d298423): her way out of her room clear of the wardrobe and of her door in every ending (it was on the motion
+   check's KNOWN list and went live in 155); the two a metre and a half apart wherever both walk, in every film (R115); the check reads each body's posed skin against every solid
+   and the endings as they play with the first choice's mark (98 known faults left of 153); her brisk walk's held frame and his walks' start and stop mended.
   HIS ASKS OF THREE DAYS, EACH WITH ITS STATE: docs/V33.0-E5C5-ASKS.md and his
    page https://claude.ai/artifact/GvGJDFm1WfqdpoXTfJuq9e, both written by masters/v33.0/asks/asks.py (a new message is a row there too).
    HIS R41 TO R47 AND R51 TO R54 (the films shot as one connected movie, an auteur's framing; the

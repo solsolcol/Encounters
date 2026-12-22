@@ -1,7 +1,7 @@
 {
  "about": "faults known when the check was laid on this build, each to be mended: this list may only shrink",
- "at": "2026-12-22T12:56:43.035Z",
- "sha1": "06013a2e4dbd417ebf8d3edffcad39a9e701a480",
+ "at": "2026-12-22T15:11:09.933Z",
+ "sha1": "c371cfa23e759ab4a285af861b9efba2130138eb",
  "faults": [
   {
    "film": "knock",
@@ -35,26 +35,6 @@
   },
   {
    "film": "knockB",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 11.87,
-   "t1": 16.83,
-   "n": 150,
-   "worst": 1.19,
-   "note": ""
-  },
-  {
-   "film": "knockB",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 17.57,
-   "t1": 19.5,
-   "n": 59,
-   "worst": 0.84,
-   "note": ""
-  },
-  {
-   "film": "knockB",
    "kind": "lens",
    "who": "the camera",
    "t0": 11.17,
@@ -62,36 +42,6 @@
    "n": 2,
    "worst": 14.59,
    "note": "its look, degrees/s changed in a frame"
-  },
-  {
-   "film": "knockB",
-   "kind": "snap",
-   "who": "zavier",
-   "t0": 16.97,
-   "t1": 17,
-   "n": 2,
-   "worst": 55.85,
-   "note": "handR"
-  },
-  {
-   "film": "knockBP",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 11.6,
-   "t1": 16.57,
-   "n": 150,
-   "worst": 1.19,
-   "note": ""
-  },
-  {
-   "film": "knockBP",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 17.3,
-   "t1": 19.2,
-   "n": 58,
-   "worst": 0.84,
-   "note": ""
   },
   {
    "film": "knockBP",
@@ -104,26 +54,6 @@
    "note": "its look, degrees/s changed in a frame"
   },
   {
-   "film": "knockBP",
-   "kind": "snap",
-   "who": "zavier",
-   "t0": 16.7,
-   "t1": 16.73,
-   "n": 2,
-   "worst": 21.35,
-   "note": "head"
-  },
-  {
-   "film": "knockBP",
-   "kind": "snap",
-   "who": "zavier",
-   "t0": 16.7,
-   "t1": 16.73,
-   "n": 2,
-   "worst": 57.26,
-   "note": "handR"
-  },
-  {
    "film": "glimpse1",
    "kind": "lens",
    "who": "the camera",
@@ -132,16 +62,6 @@
    "n": 32,
    "worst": 22.52,
    "note": "its look, degrees/s changed in a frame"
-  },
-  {
-   "film": "mirror",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 0,
-   "t1": 33.4,
-   "n": 1003,
-   "worst": 0.98,
-   "note": ""
   },
   {
    "film": "mirror",
@@ -192,16 +112,6 @@
    "n": 2,
    "worst": 1.02,
    "note": "its way, m/s changed in a frame"
-  },
-  {
-   "film": "mirrorHeld",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 0,
-   "t1": 33.4,
-   "n": 1003,
-   "worst": 0.98,
-   "note": ""
   },
   {
    "film": "mirrorHeld",
@@ -285,16 +195,6 @@
   },
   {
    "film": "mirrorB",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 1.5,
-   "t1": 28.63,
-   "n": 815,
-   "worst": 1.06,
-   "note": ""
-  },
-  {
-   "film": "mirrorB",
    "kind": "lens",
    "who": "the camera",
    "t0": 29.43,
@@ -312,26 +212,6 @@
    "n": 1,
    "worst": 0.46,
    "note": "metres gone in a second, the feet 0.16 m apart at most"
-  },
-  {
-   "film": "mirrorBx",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 0,
-   "t1": 1.63,
-   "n": 50,
-   "worst": 1.07,
-   "note": ""
-  },
-  {
-   "film": "mirrorBx",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 6,
-   "t1": 28.87,
-   "n": 687,
-   "worst": 1.06,
-   "note": ""
   },
   {
    "film": "mirrorBx",
@@ -375,56 +255,6 @@
   },
   {
    "film": "endA",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 0,
-   "t1": 18.57,
-   "n": 558,
-   "worst": 1.14,
-   "note": ""
-  },
-  {
-   "film": "endA",
-   "kind": "wall",
-   "who": "cheryl",
-   "t0": 21.4,
-   "t1": 22.8,
-   "n": 15,
-   "worst": 2.64,
-   "note": "cm into the solid at x 2.5, z -31.6"
-  },
-  {
-   "film": "endA",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 128.43,
-   "t1": 173.33,
-   "n": 1348,
-   "worst": 1.05,
-   "note": ""
-  },
-  {
-   "film": "endA",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 179.83,
-   "t1": 183.27,
-   "n": 104,
-   "worst": 0.86,
-   "note": ""
-  },
-  {
-   "film": "endA",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 187.2,
-   "t1": 187.73,
-   "n": 17,
-   "worst": 0.82,
-   "note": ""
-  },
-  {
-   "film": "endA",
    "kind": "lens",
    "who": "the camera",
    "t0": 30.53,
@@ -492,96 +322,6 @@
    "n": 2,
    "worst": 2.43,
    "note": "its way, m/s changed in a frame"
-  },
-  {
-   "film": "endA",
-   "kind": "snap",
-   "who": "zavier",
-   "t0": 123.3,
-   "t1": 123.33,
-   "n": 2,
-   "worst": 21.48,
-   "note": "head"
-  },
-  {
-   "film": "endA",
-   "kind": "snap",
-   "who": "zavier",
-   "t0": 123.3,
-   "t1": 123.33,
-   "n": 2,
-   "worst": 60.37,
-   "note": "handL"
-  },
-  {
-   "film": "endA",
-   "kind": "spin",
-   "who": "cheryl",
-   "t0": 21.13,
-   "t1": 21.2,
-   "n": 3,
-   "worst": 301.48,
-   "note": ""
-  },
-  {
-   "film": "endA",
-   "kind": "spin",
-   "who": "zavier",
-   "t0": 124.5,
-   "t1": 124.73,
-   "n": 8,
-   "worst": 268.33,
-   "note": ""
-  },
-  {
-   "film": "endAx",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 0,
-   "t1": 18.57,
-   "n": 558,
-   "worst": 1.14,
-   "note": ""
-  },
-  {
-   "film": "endAx",
-   "kind": "wall",
-   "who": "cheryl",
-   "t0": 21.4,
-   "t1": 22.8,
-   "n": 15,
-   "worst": 2.64,
-   "note": "cm into the solid at x 2.5, z -31.6"
-  },
-  {
-   "film": "endAx",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 128.43,
-   "t1": 173.33,
-   "n": 1348,
-   "worst": 1.05,
-   "note": ""
-  },
-  {
-   "film": "endAx",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 183.6,
-   "t1": 187.03,
-   "n": 104,
-   "worst": 0.86,
-   "note": ""
-  },
-  {
-   "film": "endAx",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 190.93,
-   "t1": 191.5,
-   "n": 18,
-   "worst": 0.81,
-   "note": ""
   },
   {
    "film": "endAx",
@@ -654,154 +394,54 @@
    "note": "its way, m/s changed in a frame"
   },
   {
-   "film": "endAx",
-   "kind": "snap",
-   "who": "zavier",
-   "t0": 123.3,
-   "t1": 123.33,
+   "film": "endAp",
+   "kind": "lens",
+   "who": "the camera",
+   "t0": 35.27,
+   "t1": 35.3,
    "n": 2,
-   "worst": 21.48,
-   "note": "head"
+   "worst": 20.29,
+   "note": "its way, m/s changed in a frame"
   },
   {
-   "film": "endAx",
-   "kind": "snap",
-   "who": "zavier",
-   "t0": 123.3,
-   "t1": 123.33,
+   "film": "endAp",
+   "kind": "lens",
+   "who": "the camera",
+   "t0": 35.27,
+   "t1": 35.3,
    "n": 2,
-   "worst": 60.37,
-   "note": "handL"
+   "worst": 595.15,
+   "note": "its zoom"
   },
   {
-   "film": "endAx",
-   "kind": "spin",
-   "who": "cheryl",
-   "t0": 21.13,
-   "t1": 21.2,
-   "n": 3,
-   "worst": 301.48,
-   "note": ""
+   "film": "endAp",
+   "kind": "lens",
+   "who": "the camera",
+   "t0": 39.3,
+   "t1": 39.3,
+   "n": 1,
+   "worst": 2.62,
+   "note": "its way, m/s changed in a frame"
   },
   {
-   "film": "endAx",
-   "kind": "spin",
-   "who": "zavier",
-   "t0": 124.5,
-   "t1": 124.73,
-   "n": 8,
-   "worst": 268.33,
-   "note": ""
+   "film": "endAp",
+   "kind": "lens",
+   "who": "the camera",
+   "t0": 90.63,
+   "t1": 90.67,
+   "n": 2,
+   "worst": 1.68,
+   "note": "its way, m/s changed in a frame"
   },
   {
-   "film": "endB",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 0,
-   "t1": 18.5,
-   "n": 556,
-   "worst": 0.26,
-   "note": ""
-  },
-  {
-   "film": "endB",
-   "kind": "wall",
-   "who": "cheryl",
-   "t0": 13.2,
-   "t1": 13.4,
-   "n": 3,
-   "worst": 1.6,
-   "note": "cm into the solid at x 2.5, z -31.6"
-  },
-  {
-   "film": "endB",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 22.87,
-   "t1": 34.1,
-   "n": 338,
-   "worst": 1.07,
-   "note": ""
-  },
-  {
-   "film": "endB",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 35.5,
-   "t1": 50.1,
-   "n": 439,
-   "worst": 1.07,
-   "note": ""
-  },
-  {
-   "film": "endB",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 51.5,
-   "t1": 53.5,
-   "n": 61,
-   "worst": 1.07,
-   "note": ""
-  },
-  {
-   "film": "endB",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 54.9,
-   "t1": 57.6,
-   "n": 82,
-   "worst": 1.07,
-   "note": ""
-  },
-  {
-   "film": "endB",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 58.97,
-   "t1": 61.6,
-   "n": 80,
-   "worst": 1.07,
-   "note": ""
-  },
-  {
-   "film": "endB",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 73.63,
-   "t1": 77.7,
-   "n": 123,
-   "worst": 1.07,
-   "note": ""
-  },
-  {
-   "film": "endB",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 82.73,
-   "t1": 85.8,
-   "n": 93,
-   "worst": 1.07,
-   "note": ""
-  },
-  {
-   "film": "endB",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 87.2,
-   "t1": 100.33,
-   "n": 395,
-   "worst": 1.07,
-   "note": ""
-  },
-  {
-   "film": "endB",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 162.6,
-   "t1": 166.03,
-   "n": 104,
-   "worst": 0.86,
-   "note": ""
+   "film": "endAp",
+   "kind": "lens",
+   "who": "the camera",
+   "t0": 115.93,
+   "t1": 115.97,
+   "n": 2,
+   "worst": 2.43,
+   "note": "its way, m/s changed in a frame"
   },
   {
    "film": "endB",
@@ -865,116 +505,6 @@
   },
   {
    "film": "endBx",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 0,
-   "t1": 18.5,
-   "n": 556,
-   "worst": 0.26,
-   "note": ""
-  },
-  {
-   "film": "endBx",
-   "kind": "wall",
-   "who": "cheryl",
-   "t0": 13.2,
-   "t1": 13.4,
-   "n": 3,
-   "worst": 1.6,
-   "note": "cm into the solid at x 2.5, z -31.6"
-  },
-  {
-   "film": "endBx",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 22.87,
-   "t1": 34.1,
-   "n": 338,
-   "worst": 1.07,
-   "note": ""
-  },
-  {
-   "film": "endBx",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 35.5,
-   "t1": 50.1,
-   "n": 439,
-   "worst": 1.07,
-   "note": ""
-  },
-  {
-   "film": "endBx",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 51.5,
-   "t1": 53.5,
-   "n": 61,
-   "worst": 1.07,
-   "note": ""
-  },
-  {
-   "film": "endBx",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 54.9,
-   "t1": 57.6,
-   "n": 82,
-   "worst": 1.07,
-   "note": ""
-  },
-  {
-   "film": "endBx",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 58.97,
-   "t1": 61.6,
-   "n": 80,
-   "worst": 1.07,
-   "note": ""
-  },
-  {
-   "film": "endBx",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 73.63,
-   "t1": 77.7,
-   "n": 123,
-   "worst": 1.07,
-   "note": ""
-  },
-  {
-   "film": "endBx",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 82.73,
-   "t1": 85.8,
-   "n": 93,
-   "worst": 1.07,
-   "note": ""
-  },
-  {
-   "film": "endBx",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 87.2,
-   "t1": 100.33,
-   "n": 395,
-   "worst": 1.07,
-   "note": ""
-  },
-  {
-   "film": "endBx",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 166.23,
-   "t1": 169.67,
-   "n": 104,
-   "worst": 0.86,
-   "note": ""
-  },
-  {
-   "film": "endBx",
    "kind": "lens",
    "who": "the camera",
    "t0": 18.83,
@@ -1034,84 +564,64 @@
    "note": "its way, m/s changed in a frame"
   },
   {
-   "film": "endC",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 0,
-   "t1": 16.5,
-   "n": 496,
-   "worst": 1.14,
-   "note": ""
+   "film": "endBp",
+   "kind": "lens",
+   "who": "the camera",
+   "t0": 18.83,
+   "t1": 18.87,
+   "n": 2,
+   "worst": 49.63,
+   "note": "its way, m/s changed in a frame"
   },
   {
-   "film": "endC",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 20.9,
-   "t1": 32.13,
-   "n": 338,
-   "worst": 0.99,
-   "note": ""
+   "film": "endBp",
+   "kind": "lens",
+   "who": "the camera",
+   "t0": 18.83,
+   "t1": 18.87,
+   "n": 2,
+   "worst": 284.65,
+   "note": "its zoom"
   },
   {
-   "film": "endC",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 33.5,
-   "t1": 46.53,
-   "n": 392,
-   "worst": 0.99,
-   "note": ""
+   "film": "endBp",
+   "kind": "lens",
+   "who": "the camera",
+   "t0": 73.33,
+   "t1": 73.37,
+   "n": 2,
+   "worst": 4.09,
+   "note": "its way, m/s changed in a frame"
   },
   {
-   "film": "endC",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 47.93,
-   "t1": 49.93,
-   "n": 61,
-   "worst": 0.99,
-   "note": ""
+   "film": "endBp",
+   "kind": "lens",
+   "who": "the camera",
+   "t0": 82.7,
+   "t1": 82.7,
+   "n": 1,
+   "worst": 6.42,
+   "note": "its way, m/s changed in a frame"
   },
   {
-   "film": "endC",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 51.33,
-   "t1": 54.4,
-   "n": 93,
-   "worst": 0.99,
-   "note": ""
+   "film": "endBp",
+   "kind": "lens",
+   "who": "the camera",
+   "t0": 87.17,
+   "t1": 87.17,
+   "n": 1,
+   "worst": 6.42,
+   "note": "its way, m/s changed in a frame"
   },
   {
-   "film": "endC",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 55.8,
-   "t1": 59.4,
-   "n": 109,
-   "worst": 0.99,
-   "note": ""
-  },
-  {
-   "film": "endC",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 80.53,
-   "t1": 82.57,
-   "n": 62,
-   "worst": 0.99,
-   "note": ""
-  },
-  {
-   "film": "endC",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 83.97,
-   "t1": 144.73,
-   "n": 1824,
-   "worst": 0.99,
-   "note": ""
+   "film": "endBp",
+   "kind": "lens",
+   "who": "the camera",
+   "t0": 104.43,
+   "t1": 104.47,
+   "n": 2,
+   "worst": 2.27,
+   "note": "its way, m/s changed in a frame"
   },
   {
    "film": "endC",
@@ -1175,86 +685,6 @@
   },
   {
    "film": "endCx",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 0,
-   "t1": 16.5,
-   "n": 496,
-   "worst": 1.14,
-   "note": ""
-  },
-  {
-   "film": "endCx",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 20.9,
-   "t1": 32.13,
-   "n": 338,
-   "worst": 0.99,
-   "note": ""
-  },
-  {
-   "film": "endCx",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 33.5,
-   "t1": 46.53,
-   "n": 392,
-   "worst": 0.99,
-   "note": ""
-  },
-  {
-   "film": "endCx",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 47.93,
-   "t1": 49.93,
-   "n": 61,
-   "worst": 0.99,
-   "note": ""
-  },
-  {
-   "film": "endCx",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 51.33,
-   "t1": 54.4,
-   "n": 93,
-   "worst": 0.99,
-   "note": ""
-  },
-  {
-   "film": "endCx",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 55.8,
-   "t1": 59.4,
-   "n": 109,
-   "worst": 0.99,
-   "note": ""
-  },
-  {
-   "film": "endCx",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 80.53,
-   "t1": 82.57,
-   "n": 62,
-   "worst": 0.99,
-   "note": ""
-  },
-  {
-   "film": "endCx",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 83.97,
-   "t1": 144.73,
-   "n": 1824,
-   "worst": 0.99,
-   "note": ""
-  },
-  {
-   "film": "endCx",
    "kind": "lens",
    "who": "the camera",
    "t0": 16.83,
@@ -1314,24 +744,64 @@
    "note": "its way, m/s changed in a frame"
   },
   {
-   "film": "endD",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 0,
-   "t1": 25.8,
-   "n": 775,
-   "worst": 1.14,
-   "note": ""
+   "film": "endCp",
+   "kind": "lens",
+   "who": "the camera",
+   "t0": 16.83,
+   "t1": 16.87,
+   "n": 2,
+   "worst": 20.29,
+   "note": "its way, m/s changed in a frame"
   },
   {
-   "film": "endD",
-   "kind": "wall",
-   "who": "cheryl",
-   "t0": 28.7,
-   "t1": 30,
-   "n": 14,
-   "worst": 2.59,
-   "note": "cm into the solid at x 2.5, z -31.6"
+   "film": "endCp",
+   "kind": "lens",
+   "who": "the camera",
+   "t0": 16.83,
+   "t1": 16.87,
+   "n": 2,
+   "worst": 595.12,
+   "note": "its zoom"
+  },
+  {
+   "film": "endCp",
+   "kind": "lens",
+   "who": "the camera",
+   "t0": 47.9,
+   "t1": 47.9,
+   "n": 1,
+   "worst": 2.63,
+   "note": "its way, m/s changed in a frame"
+  },
+  {
+   "film": "endCp",
+   "kind": "lens",
+   "who": "the camera",
+   "t0": 51.3,
+   "t1": 51.3,
+   "n": 1,
+   "worst": 2.63,
+   "note": "its way, m/s changed in a frame"
+  },
+  {
+   "film": "endCp",
+   "kind": "lens",
+   "who": "the camera",
+   "t0": 55.77,
+   "t1": 55.77,
+   "n": 1,
+   "worst": 2.63,
+   "note": "its way, m/s changed in a frame"
+  },
+  {
+   "film": "endCp",
+   "kind": "lens",
+   "who": "the camera",
+   "t0": 83.93,
+   "t1": 83.93,
+   "n": 1,
+   "worst": 2.63,
+   "note": "its way, m/s changed in a frame"
   },
   {
    "film": "endD",
@@ -1394,56 +864,6 @@
    "note": "its way, m/s changed in a frame"
   },
   {
-   "film": "endD",
-   "kind": "snap",
-   "who": "zavier",
-   "t0": 130.67,
-   "t1": 130.67,
-   "n": 1,
-   "worst": 15.23,
-   "note": "hips"
-  },
-  {
-   "film": "endD",
-   "kind": "spin",
-   "who": "cheryl",
-   "t0": 28.37,
-   "t1": 28.4,
-   "n": 2,
-   "worst": 320.27,
-   "note": ""
-  },
-  {
-   "film": "endD",
-   "kind": "spin",
-   "who": "zavier",
-   "t0": 130.67,
-   "t1": 130.9,
-   "n": 8,
-   "worst": 267.84,
-   "note": ""
-  },
-  {
-   "film": "endDx",
-   "kind": "apart",
-   "who": "the two of them",
-   "t0": 0,
-   "t1": 25.8,
-   "n": 775,
-   "worst": 1.14,
-   "note": ""
-  },
-  {
-   "film": "endDx",
-   "kind": "wall",
-   "who": "cheryl",
-   "t0": 28.7,
-   "t1": 30,
-   "n": 14,
-   "worst": 2.59,
-   "note": "cm into the solid at x 2.5, z -31.6"
-  },
-  {
    "film": "endDx",
    "kind": "lens",
    "who": "the camera",
@@ -1504,34 +924,64 @@
    "note": "its way, m/s changed in a frame"
   },
   {
-   "film": "endDx",
-   "kind": "snap",
-   "who": "zavier",
-   "t0": 130.67,
-   "t1": 130.67,
-   "n": 1,
-   "worst": 15.23,
-   "note": "hips"
-  },
-  {
-   "film": "endDx",
-   "kind": "spin",
-   "who": "cheryl",
-   "t0": 28.37,
-   "t1": 28.4,
+   "film": "endDp",
+   "kind": "lens",
+   "who": "the camera",
+   "t0": 29.77,
+   "t1": 29.8,
    "n": 2,
-   "worst": 320.27,
-   "note": ""
+   "worst": 20.29,
+   "note": "its way, m/s changed in a frame"
   },
   {
-   "film": "endDx",
-   "kind": "spin",
-   "who": "zavier",
-   "t0": 130.67,
-   "t1": 130.9,
-   "n": 8,
-   "worst": 267.84,
-   "note": ""
+   "film": "endDp",
+   "kind": "lens",
+   "who": "the camera",
+   "t0": 29.77,
+   "t1": 29.8,
+   "n": 2,
+   "worst": 595.26,
+   "note": "its zoom"
+  },
+  {
+   "film": "endDp",
+   "kind": "lens",
+   "who": "the camera",
+   "t0": 65.6,
+   "t1": 65.6,
+   "n": 1,
+   "worst": 2.63,
+   "note": "its way, m/s changed in a frame"
+  },
+  {
+   "film": "endDp",
+   "kind": "lens",
+   "who": "the camera",
+   "t0": 84.57,
+   "t1": 84.6,
+   "n": 2,
+   "worst": 1.67,
+   "note": "its way, m/s changed in a frame"
+  },
+  {
+   "film": "endDp",
+   "kind": "lens",
+   "who": "the camera",
+   "t0": 111.83,
+   "t1": 111.87,
+   "n": 2,
+   "worst": 2.43,
+   "note": "its way, m/s changed in a frame"
+  },
+  {
+   "film": "endDp",
+   "kind": "lens",
+   "who": "the camera",
+   "t0": 172.03,
+   "t1": 172.07,
+   "n": 2,
+   "worst": 0.93,
+   "note": "its way, m/s changed in a frame"
   }
  ]
 }
