@@ -363,7 +363,10 @@
        turned round, her things in it; "Look around her room." (three marks), her lines and his as he looks; then THE
        MIRROR's film, not skippable the first time (kit.film noSkip), and the question */
     const hers = { looking: false, said: 0 };
-    const HER_LINES = [['ch55h1', 'ch55h4'], ['ch55h2', 'zv55h1'], ['ch55h3', 'zv55h2']];
+    /* (R96 to R98, 22 Dec 2026: "it seems to jump through alot of missing context"; "When player taps on window in cheryl's room, she should say, no, not this window, the
+       sound is coming from the wall..") WHAT IS SAID IS ABOUT WHAT HE PRESSED: her suitcase, the mirror on the shared wall, the window. (They were three pairs of lines said in
+       one order whatever he looked at.) His "Let me look around first." only where there is something left to look at */
+    const HER_LINES = { s: ['ch55h1', 'zv55h3', 'ch55h4'], t: ['ch55h2', 'zv55h1', 'ch55h3', 'zv55h2'], w: ['ch55h5', 'zv55h4', 'ch55h6'] };
     function hersBegin(found) {
       lookAt0('LAMPS');
       hers.looking = true; hers.said = ['s', 't', 'w'].filter(c => found.includes(c)).length;
@@ -375,7 +378,7 @@
       got(c);
       /* (R101) she turns to the thing he has pressed, then back to him */
       { const Q = c === 's' ? SPOT.hCase : c === 't' ? SPOT.hTable : SPOT.hWindow; faceAt(cast.cheryl, Q.x, Q.z, Q.y, { back: 1.6 }); }
-      for (const n of HER_LINES[Math.min(hers.said, 2)]) say(n);
+      for (const n of HER_LINES[c]) if (!(n === 'zv55h2' && hers.said >= 2)) say(n);
       hers.said++;
       if (hers.said >= 3) { hers.looking = false; objectiveFor({ complete: true }); andThen(() => mirrorSoon()); }
       return true;

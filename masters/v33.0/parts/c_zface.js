@@ -82,8 +82,9 @@
     const feelW = (t, st, len, lead) => smo(c01((t - st + 0.5 + lead) / 0.65)) * (1 - smo(c01((t - st - len - 0.1) / 1.3)));
     /* a film's own, for the one or the other: which line is being said, what it has them feel (each line's feeling in and out by its
        own weight, over the film's mood), whom they look at. `at` a world point, or null for the lens */
+    /* (his thoughts, said over the picture, never move his lips: he is in it now, R73) */
     const MUTE55 = /^ch55(t1|a6|a7|b6|d6)$/;                                              // (her messages and her call through the wall: never her lips)
-    const WHO55 = { cheryl: { re: /^ch55/, c: 99, mute: MUTE55, mood: MOOD55 }, zavier: { re: /^zv55/, c: 122, mute: /^zv55(t1|A|B|C|D)$/, mood: MOODZ55 } };
+    const WHO55 = { cheryl: { re: /^ch55/, c: 99, mute: MUTE55, mood: MOOD55 }, zavier: { re: /^zv55/, c: 122, mute: /^zv55(t1|A|B|C|D|o1|o5|r1|r2|r4|k4|m1|m2|l1|l2|l3|q1|q2|a2|b3|c3|d3|e1|e2)$/, mood: MOODZ55 } };
     function faceFilm(who, T, t, name, at) {
       const P = cast[who], W = WHO55[who]; if (!P || !P.ready || P.hidden || !P.group.visible) return; let L = null, k = 0, sum = 0, taken = 0; const S0 = { s: 0, w: 0, b: 0, l: 0, e: 0 };
       for (const n in T) { if (n.charCodeAt(0) !== W.c || !W.re.test(n) || W.mute.test(n) || !LIP55[n] || !Number.isFinite(T[n])) continue; const st = T[n], len = SECS[n] || 2.5;

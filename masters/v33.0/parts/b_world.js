@@ -453,6 +453,22 @@
       x.fillStyle = 'rgba(255,240,200,0.25)'; x.fillText(text, 63, 33);
       return c;
     }
+    /* (R85 and R89, 22 Dec 2026) a key card's paper folder: the hotel's dark green with a gilt line, WELCOME, and the room's number written in by hand in its white box */
+    function wKeyFolder(no, seed) {
+      const [c, x] = wCanvas(512, 768), r = rng(seed), g = x.createLinearGradient(0, 0, 512, 768); g.addColorStop(0, '#1d4436'); g.addColorStop(0.55, '#173a2d'); g.addColorStop(1, '#102b21'); x.fillStyle = g; x.fillRect(0, 0, 512, 768);
+      for (let i = 0; i < 1600; i++) { x.fillStyle = `rgba(${r() < 0.5 ? '255,255,255' : '0,0,0'},${0.02 + r() * 0.03})`; x.fillRect(r() * 512, r() * 768, 1 + r() * 3, 1); }
+      x.strokeStyle = '#c9a24c'; x.lineWidth = 5; x.strokeRect(26, 26, 460, 716); x.lineWidth = 1.5; x.strokeRect(37, 37, 438, 694);
+      x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#dcb766'; x.font = '600 50px Georgia, "Times New Roman", serif'; x.fillText('WELCOME', 256, 196);
+      x.fillRect(150, 238, 212, 3); x.font = '26px Georgia, "Times New Roman", serif'; x.fillText('YOUR KEY CARD', 256, 274);
+      x.beginPath(); for (let k = 0; k < 5; k++) { const a = (k - 2) * 0.42; x.moveTo(256, 140); x.quadraticCurveTo(256 + Math.sin(a - 0.24) * 40, 140 - Math.cos(a - 0.24) * 40, 256 + Math.sin(a) * 62, 140 - Math.cos(a) * 62); x.quadraticCurveTo(256 + Math.sin(a + 0.24) * 40, 140 - Math.cos(a + 0.24) * 40, 256, 140); } x.fill();
+      x.fillStyle = '#f3efe4'; x.fillRect(84, 392, 344, 236); x.fillStyle = '#6b6350'; x.font = '24px Georgia, "Times New Roman", serif'; x.textAlign = 'left'; x.fillText('ROOM', 104, 420);
+      x.strokeStyle = '#1b2a63'; x.lineWidth = 13; x.lineCap = 'round'; x.lineJoin = 'round';
+      const D = { 9: [['M', 0.8, 0.28], ['C', 0.75, 0.02, 0.18, 0.02, 0.2, 0.33], ['C', 0.22, 0.58, 0.7, 0.56, 0.8, 0.28], ['L', 0.7, 1.0]], 1: [['M', 0.34, 0.2], ['L', 0.56, 0.02], ['L', 0.5, 1.0]],
+        4: [['M', 0.62, 0.0], ['L', 0.14, 0.64], ['L', 0.92, 0.6], ['M', 0.7, 0.34], ['L', 0.62, 1.0]], 6: [['M', 0.76, 0.02], ['C', 0.3, 0.2, 0.13, 0.6, 0.2, 0.8], ['C', 0.27, 1.05, 0.82, 1.0, 0.8, 0.74], ['C', 0.78, 0.48, 0.3, 0.5, 0.2, 0.76]] };
+      String(no).split('').forEach((ch, i) => { const w = 84, h = 142, ox = 118 + i * 98 + (r() - 0.5) * 8, oy = 454 + (r() - 0.5) * 10; x.beginPath(); for (const q of D[ch]) { const v = q.slice(1).map((u, j) => (j % 2 ? oy + u * h : ox + u * w - (q[j + 2] || 0) * 0)); if (q[0] === 'M') x.moveTo(v[0], v[1]); else if (q[0] === 'L') x.lineTo(v[0], v[1]); else x.bezierCurveTo(v[0], v[1], v[2], v[3], v[4], v[5]); } x.stroke(); });
+      return c;
+    }
+    function wSoftShade() { const [c, x] = wCanvas(128, 128); x.shadowColor = 'rgba(0,0,0,1)'; x.shadowBlur = 20; x.shadowOffsetX = 400; x.fillStyle = '#000'; x.fillRect(26 - 400, 26, 76, 76); return c; }
     /* the fire stairs' sign: a green panel, a white running figure and its door, the words generic */
     /* (build 17) THE HOTEL'S TOWER FACE at night: `floors` of `bays` over the porch, drawn here (simple enough: R13 of e5c1):
        weathered dark concrete with its streaks, each bay a window in its dark frame and mullion, lit warm behind curtains
@@ -2257,6 +2273,24 @@
       boxW(mMonitor, DESK.x0 + 0.218, DESK.top + 0.27, LOB.z - 4.6, 0.002, 0.28, 0.46, 8);
       rbox(mDeskTop, DESK.x0 + 0.25, DESK.top + 0.08, LOB.z - 4.6, 0.12, 0.12, 0.06, 0.01);
       rbox(mSteelDark, DESK.x0 + 0.3, DESK.top + 0.07, LOB.z - 3.6, 0.16, 0.06, 0.1, 0.01); }
+    /* (R85 and R89, 22 Dec 2026) THE TWO KEY CARDS as the clerk lays them down in the opening (c_yfilm.js picOpen; `keyCardsOn`): each in its paper folder, a corner of the
+       card out of it, 914 before him and 916 before her: the two rooms next to each other, seen on the desk before they are seen in the corridor */
+    const keyCards = new THREE.Group(); keyCards.name = 'the two key cards on the desk'; keyCards.visible = false;
+    { flush(gL); const mShade = B({ map: tex(done(THREE, wSoftShade(), false)), transparent: true, opacity: 0.62, depthWrite: false }), mCardW = M({ color: 0xe9e6df, roughness: 0.42, metalness: 0 }), y = DESK.top + 0.0405;
+      /* (a leather pad on the desk, always there, its stitched edge and a lamp's warm light on it: black cards on a black top were two things in the dark) */
+      { const [pc, px] = wCanvas(512, 340), r = rng(55620), g = px.createRadialGradient(256, 150, 20, 256, 170, 330); g.addColorStop(0, '#6a4326'); g.addColorStop(0.6, '#472b18'); g.addColorStop(1, '#2b1a0f'); px.fillStyle = g; px.fillRect(0, 0, 512, 340);
+        for (let i = 0; i < 5200; i++) { px.fillStyle = `rgba(${r() < 0.5 ? '255,220,180' : '0,0,0'},${0.03 + r() * 0.05})`; px.beginPath(); px.arc(r() * 512, r() * 340, 0.6 + r() * 1.5, 0, 7); px.fill(); }
+        px.strokeStyle = 'rgba(214,170,110,0.75)'; px.lineWidth = 2; px.setLineDash([9, 6]); px.strokeRect(16, 16, 480, 308); px.setLineDash([]);
+        const mPad = M({ map: tex(done(THREE, pc, false)), roughness: 0.62, metalness: 0, emissive: 0x140b05 }), G0 = new THREE.Group(); G0.position.set(DESK.x1 - 0.075, DESK.top + 0.0402, LOB.z - 3.71); gL.add(G0);
+        rbox(mDeskTop, 0, 0.0012, 0, 0.236, 0.0024, 0.356, 0.001); quadUV(mPad, [0.117, 0.0027, 0.177], [0.117, 0.0027, -0.177], [-0.117, 0.0027, -0.177], [-0.117, 0.0027, 0.177]); flush(G0); }
+      for (const [no, z, a] of [[914, LOB.z - 3.64, 0.06], [916, LOB.z - 3.775, -0.08]]) { const g = new THREE.Group(); g.position.set(DESK.x1 - 0.03, y + 0.0028, z); g.rotation.y = a; keyCards.add(g);
+        const mF = M({ map: tex(done(THREE, wKeyFolder(no, 55600 + no), false)), roughness: 0.55, metalness: 0, emissive: 0x060a08 });
+        quadUV(mShade, [0.082, 0.0006, 0.062], [0.082, 0.0006, -0.062], [-0.082, 0.0006, -0.062], [-0.082, 0.0006, 0.062]);
+        rbox(mCardW, -0.052, 0.0022, -0.004, 0.03, 0.0012, 0.054, 0.0005);
+        rbox(mCardW, 0, 0.0014, 0, 0.0996, 0.0022, 0.0656, 0.0006);
+        quadUV(mF, [0.05, 0.0034, 0.0333], [0.05, 0.0034, -0.0333], [-0.05, 0.0034, -0.0333], [-0.05, 0.0034, 0.0333]); flush(g); }
+      gL.add(keyCards); }
+    const keyCardsOn = (on) => { keyCards.visible = !!on; };
     /* (build 17) THE PAINTING over the sofas on the right wall (props/PROMPTS.txt 13: a canal at dawn in old Siam), whole in a
        deep gilt frame, its picture light above it (a brass shade on an arm, its glow on the painting) */
     { const pw = 2.41, ph = 1.6, cz = LOB.z - 4.15, cy = 2.25, fx = LB.x1 - 0.01;
@@ -2861,11 +2895,27 @@
     const taxiG = new THREE.Group(); taxiG.name = 'the taxi at the porch (the films\' own)'; taxiG.visible = false; gL.add(taxiG);
     /* (M7) the model at the group's own origin and the group placed, so the opening drives it in off the road (taxiAt) */
     if (have('w55taxi')) place('streetTaxi', 'w55taxi', 0, 0, 0, Math.PI, { parent: taxiG, h: 1.762 });
+    /* (R85, 22 Dec 2026, its first wide pictures: under the porch's lamps it stood on nothing) the dark under it, deepest between its wheels */
+    { const [sc, sx] = wCanvas(256, 128); sx.shadowColor = 'rgba(0,0,0,1)'; sx.shadowOffsetX = 600; for (const [bl, x0, y0, w, h, a] of [[26, 30, 26, 196, 76, 0.75], [12, 38, 30, 180, 68, 0.7]]) { sx.shadowBlur = bl; sx.globalAlpha = a; sx.fillStyle = '#000'; sx.fillRect(x0 - 600, y0, w, h); }
+      const g = new THREE.PlaneGeometry(5.4, 2.5); owned.push(g); const q = new THREE.Mesh(g, B({ map: tex(done(THREE, sc, false)), transparent: true, opacity: 0.86, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); q.rotation.x = -Math.PI / 2; q.position.y = 0.012; q.renderOrder = 1; q.name = 'the dark under the taxi'; taxiG.add(q); }
     /* (R72, 22 Dec 2026) its number plate over the model's own, which came out of the generator as marks that are no letters: the film's first shot is a metre from it */
     { const g = new THREE.PlaneGeometry(0.345, 0.152); owned.push(g); const m = M({ roughness: 0.45, emissive: 0x3a3a3a }); m.visible = false; const q = new THREE.Mesh(g, m); q.position.set(-2.279, 0.80, 0); q.rotation.y = -Math.PI / 2; q.name = 'the taxi\'s number plate'; taxiG.add(q);
       if (have('w55plate')) loadImageTexture('w55plate', 'image/webp').then(t => { if (!t || !alive) return; madeTex.push(t); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; m.map = t; m.emissiveMap = t; m.visible = true; m.needsUpdate = true; }).catch(() => {}); else waiting.add('w55plate'); }
     const TAXI_REST = { x: LOB.x + 0.5, z: LOB.z + 8.2, y: GY_DRIVE };
     taxiG.position.set(TAXI_REST.x, TAXI_REST.y, TAXI_REST.z);
+    /* (R89, 22 Dec 2026: "see where can be creatively improved") WHAT THEY CAME WITH: her pink suitcase, the one on her rack later and the one her heel finds, its handle
+       drawn up; his backpack. `caseRoll(grip, ry, y0)`: pulled by its handle's grip, leaning into the way she goes, on its two wheels; `caseStand(x, z, ry, y0)`: stood on
+       its four; `packAt(p, q)`: his bag where his back is; null hides either. The models are the rooms' own (WK) */
+    const CASE55 = { g: new THREE.Group(), t: new THREE.Group(), L: 0.985 }, PACK55 = new THREE.Group();
+    CASE55.g.name = 'her suitcase on the way in'; PACK55.name = 'his backpack on his back'; CASE55.g.visible = PACK55.visible = false; CASE55.g.add(CASE55.t); world.add(CASE55.g, PACK55);
+    if (have(WK.case)) { place('caseOnTheWay', WK.case, 0, 0, 0, 0, { parent: CASE55.t, h: 0.58 });
+      for (const x of [-0.066, 0.066]) bar(mSteel, [x, 0.53, 0.082], [x, 0.985, 0.082], 0.0065, 8);
+      rbox(mSteelDark, 0, 0.99, 0.082, 0.17, 0.026, 0.030, 0.011); flush(CASE55.t); }
+    if (have(WK.bag)) place('packOnHisBack', WK.bag, 0, 0, 0, Math.PI, { parent: PACK55, h: 0.46 });
+    function caseRoll(grip, ry, y0 = 0) { const C = CASE55; if (!grip) { C.g.visible = false; return; } const A = Math.asin(Math.max(0.2, Math.min(0.999, (grip.y - y0 - 0.02) / C.L))), d = C.L * Math.cos(A);
+      C.g.visible = true; C.g.position.set(grip.x - Math.sin(ry) * d, y0 + 0.02, grip.z - Math.cos(ry) * d); C.g.rotation.y = ry; C.t.rotation.x = Math.PI / 2 - A; for (const q of C.t.children) if (q.userData.y0 == null) { q.userData.y0 = q.position.y; q.userData.z0 = q.position.z; q.position.y -= 0.02; q.position.z -= 0.09; } }
+    function caseStand(x, z, ry, y0 = 0) { const C = CASE55; caseRoll({ x, y: y0 + 0.02 + C.L * 0.9999, z }, ry, y0); C.g.position.set(x, y0 + 0.02, z); C.t.rotation.x = 0; }
+    function packAt(p, q) { PACK55.visible = !!p; if (p) { PACK55.position.copy(p); PACK55.quaternion.copy(q); } }
     /* where the taxi stands: x, z, its heading th (0 along +x, its nose), y its wheels' ground; null hides it */
     /* (R33, the AAA pass's A4) its lamps lit as it comes in off the wet road: the heads at its nose (+x of its group), the
        tails at its back, brighter as it brakes to its stop (taxiAt's `brake`), its beam on the road ahead of it; the four laid
@@ -2994,10 +3044,17 @@
        shot's start, over the taxi turning in). Their glass is painted dark, as the taxi's: nobody is seen inside them */
     const LANE55 = { A: ST.road[0] + 2.3, B: ST.road[0] + 6.0, C: STX.medZ[1] + 2.2, D: STX.medZ[1] + 6.2 };
     const TRAF55 = [
-      { key: 'e4sedanfar', tint: [0.78, 0.78, 0.8], lane: 'B', dir: 1, v: 9.5, x0: -76.4, half: 2.2, lamp: 0.72 },
-      { key: 'e4sedanfar', tint: [0.42, 0.08, 0.07], lane: 'C', dir: -1, v: 11.0, x0: -27.6, half: 2.2, lamp: 0.72 },
-      { key: 'e4suvfar', tint: [0.1, 0.1, 0.11], lane: 'C', dir: -1, v: 11.0, x0: 140.0, half: 2.4, lamp: 0.86 },
-      { key: 'e4sedanfar', tint: [0.85, 0.85, 0.87], lane: 'D', dir: -1, v: 10.0, x0: -60.0, half: 2.2, lamp: 0.72 }
+      /* (R96, 22 Dec 2026: "we're still stuck in traffic", said in a cab with the road to itself) THE JAM: cars that go with the cab, each `far` metres from it while
+         the road runs and drawn up to `off` as it fills (streetTraffic's second word: c_yfilm.js picOpen): one ahead, its tail lamps red in the windscreen; one behind,
+         its head lamps in the rear glass behind the two of them; three in the lane beside his window */
+      { key: 'e4sedanfar', tint: [0.78, 0.78, 0.8], lane: 'B', dir: 1, jam: [3.4, 9.5], half: 2.2, lamp: 0.72 },
+      { key: 'e4sedanfar', tint: [0.42, 0.08, 0.07], lane: 'C', dir: -1, v: 11.0, x0: 68.0, half: 2.2, lamp: 0.72, name: 'red' },
+      { key: 'e4suvfar', tint: [0.1, 0.1, 0.11], lane: 'C', dir: -1, v: 11.0, x0: 470.0, half: 2.4, lamp: 0.86, name: 'suv' },
+      { key: 'e4sedanfar', tint: [0.85, 0.85, 0.87], lane: 'D', dir: -1, v: 10.0, x0: 150.0, half: 2.2, lamp: 0.72, name: 'white' },
+      { key: 'e4sedanfar', tint: [0.09, 0.12, 0.19], lane: 'A', dir: 1, jam: [8.1, 15.0], half: 2.2, lamp: 0.72 },
+      { key: 'e4suvfar', tint: [0.42, 0.42, 0.44], lane: 'A', dir: 1, jam: [-7.6, -16.0], half: 2.4, lamp: 0.86 },
+      { key: 'e4suvfar', tint: [0.07, 0.075, 0.08], lane: 'B', dir: 1, jam: [11.2, 21.0], half: 2.4, lamp: 0.86 },
+      { key: 'e4sedanfar', tint: [0.55, 0.42, 0.16], lane: 'B', dir: 1, jam: [-4.6, -13.0], half: 2.2, lamp: 0.72 }
     ];
     { const mH = new THREE.PointsMaterial({ map: glowTex, color: 0xfff4e4, size: 1.5, sizeAttenuation: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
       const mT = new THREE.PointsMaterial({ map: glowTex, color: 0xff3424, size: 0.85, sizeAttenuation: true, transparent: true, opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending });
@@ -3025,11 +3082,13 @@
       if (taxiG.visible && TAXILAMP.f) { const k = face(TAXILAMP.f[0], TAXILAMP.f[1], TAXILAMP.at[0], TAXILAMP.at[1]);
         mTaxiHead.opacity = 0.06 + 0.94 * Math.pow(Math.max(0, k), 0.7); mTaxiTail.opacity = (0.7 + 0.3 * (TAXILAMP.b || 0)) * (0.2 + 0.8 * Math.pow(Math.max(0, -k), 0.5)); }
     }
-    function streetTraffic(t) {
-      WET.cars.length = 0;
+    function streetTraffic(t, J) {
+      WET.cars.length = 0; let n = 0;
       for (const R of TRAF55) {
-        const x = Number.isFinite(t) ? LOB.x + R.x0 + R.dir * R.v * t : null;
+        n++;
+        const x = !Number.isFinite(t) ? null : R.jam ? (J ? J.x + R.jam[1] + (R.jam[0] - R.jam[1]) * J.k + 0.45 * J.k * Math.sin(t * 0.37 + n * 2.1) : null) : LOB.x + R.x0 + R.dir * R.v * t;
         if (x == null || Math.abs(x - LOB.x) > 195) { R.g.visible = false; continue; }
+        if (R.jam) R.mt.size = 0.85 * (1 + 0.5 * J.brake);                    // (their brake lamps, as the road fills)
         const zl = LANE55[R.lane];
         R.g.visible = true; R.g.position.set(x, GY_ROAD, zl); R.g.rotation.y = R.dir > 0 ? -Math.PI / 2 : Math.PI / 2;
         const hx = x + R.dir * (R.half - 0.06), tx = x - R.dir * (R.half - 0.05);
@@ -3158,7 +3217,7 @@
        The people in it are lit by the very same (CABGLSL, c_cast.js cabSkin): each lamp's light six ways where they sit, and the same moving patches */
     const CAB = { z: ST.road[0] + 2.3, eye: [0.38, 1.25, 0.86], her: [-0.39, 1.2, 0.9], him: [0.39, 1.24, 0.9], drv: [0.4, 1.23, -0.04],
                   inv: { value: new THREE.Matrix4() }, C: { value: [] }, W: { value: [] }, LP: { value: [new THREE.Vector3(0, 6, -9), new THREE.Vector3(0, 6, 9)] }, LC: { value: [new THREE.Vector3(), new THREE.Vector3()] },
-                  win: { value: null }, eyeV: { value: new THREE.Vector3() }, tm: { value: 0 }, scale: [1, 1, 1, 1, 1, 1, 1, 1], cube: null, x: 0, th: 0, ready: false, phone: 0, brake: 0, train: 0,
+                  win: { value: null }, eyeV: { value: new THREE.Vector3() }, tm: { value: 0 }, scale: [1, 1, 1, 1, 1, 1, 1, 1], cube: null, x: 0, th: 0, ready: false, phone: 0, brake: 0, train: 0, lampK: 1,
       /* (each one's own place in it, his feet's point in the cabin's frame: solved by contact on their posed skin, tools/probes/e5c5cabseat.mjs) and the
          light's balance: the windows' (`amb`), the street lamps' patches (`lamp`), the instruments' and the meter's */
       seats: { cheryl: [-0.39, 0.129, 0.978], zavier: [0.39, 0.010, 0.907], driver: [0.39, -0.016, -0.011] }, g: { amb: 2.0, side: 1.15, lamp: 0.28, dash: 1.0, meter: 0.45, phone: 0.72 } };
@@ -3244,7 +3303,7 @@
       const tn = CAB.train * (0.55 + 0.45 * Math.sin(t * 2 * Math.PI * 2.4)); W[1].x += 0.40 * tn; W[1].y += 0.47 * tn; W[1].z += 0.54 * tn; set(1, W[1].x, W[1].y, W[1].z);
       set(4, 0.030 + 0.10 * under + 0.10 * tn, 0.036 + 0.085 * under + 0.125 * tn, 0.055 + 0.06 * under + 0.155 * tn); set(5, 0.16, 0.24, 0.34); set(6, 0.42, 0.045, 0.03); const ph = CAB.phone; set(7, 0.55 * ph, 0.68 * ph, 0.9 * ph); W[4].set(0.95, 1.5, 0);
       /* the two street lamps nearest on her kerb: 7.6 m up, on their arms over the lane */
-      const f0 = (x - LAMPX(0)) / 25, i0 = Math.floor(f0); for (let j = 0; j < 2; j++) { const lx = LAMPX(i0 + j), d = Math.abs(lx - x), k = (1 - smo(c01((d - 14) / 9))) * o; CAB.LP.value[j].set(lx, GY_DRIVE + 7.6, ST.road[0] + 0.7).applyMatrix4(CAB.inv.value); CAB.LC.value[j].set(1.15 * k * G.lamp, 0.72 * k * G.lamp, 0.36 * k * G.lamp); }
+      const f0 = (x - LAMPX(0)) / 25, i0 = Math.floor(f0); for (let j = 0; j < 2; j++) { const lx = LAMPX(i0 + j), d = Math.abs(lx - x), k = (1 - smo(c01((d - 14) / 9))) * o; CAB.LP.value[j].set(lx, GY_DRIVE + 7.6, ST.road[0] + 0.7).applyMatrix4(CAB.inv.value); CAB.LC.value[j].set(1.15 * k * G.lamp * CAB.lampK, 0.72 * k * G.lamp * CAB.lampK, 0.36 * k * G.lamp * CAB.lampK); }
       CAB.tm.value = t;
     }
     /* THE CABIN AT ITS PLACE ON THE ROAD: x along the street, heading th (0: +x, toward the hotel). null hides it */
@@ -3430,7 +3489,7 @@
     /* (build 7) his backpack on 914's rack, from the moment he puts it down (the play derives it from its ledger every frame) */
     function bagOn(on) { const g = ROOMS.r914 && ROOMS.r914.bagG; if (g && g.visible !== !!on) g.visible = !!on; }
     const WORLD = { things, look: worldLook, lookName: () => lookNameW, light: worldLight, gradeOver: worldGradeOver, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, lobbyDoors, liftCall, liftNum, lampK, lampsAll,
-                    curtainsAt, mirrorAt, mirrorPose, mirrorFx, FLOORS, ROOMS, LOBCHAIR, bagOn, taxi: taxiG, bkScreen, taxiAt, cabAt, cabWorld, cabEye, CAB, CABGLSL, roadMirror, TAXI_REST, streetTraffic, streetPeople, streetPeopleRead, mirrorMarks, tvStatic, glimmer, RL: { P: RLP, U: RLU, G: RLG, V: RLVOL, tag: () => rlAt },
+                    curtainsAt, mirrorAt, mirrorPose, mirrorFx, FLOORS, ROOMS, LOBCHAIR, bagOn, taxi: taxiG, bkScreen, taxiAt, cabAt, cabWorld, cabEye, CAB, CABGLSL, roadMirror, TAXI_REST, streetTraffic, TRAF55, streetPeople, streetPeopleRead, mirrorMarks, keyCardsOn, caseRoll, caseStand, packAt, tvStatic, glimmer, RL: { P: RLP, U: RLU, G: RLG, V: RLVOL, tag: () => rlAt },
                     skyTrain: (x) => { SKYTRAIN.auto = x == null; if (x != null) skyTrainAt(x); },
                     /* (R33's F2) the train in the city through the ninth floor's windows: its crossing held at u (0 its head entering
                        at the band's right end, 1 gone at the left), null back to its own clock */

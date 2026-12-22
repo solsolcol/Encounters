@@ -87,6 +87,9 @@ EDITS = [
     # and the bodies it casts from other chapters as their own chapters drew them (p54, p53, p51; p5 of episode 4 chapter 5,
     # p4 of chapter 4)
     ("const NOMIP = /^p(51|5|4)/;", "const NOMIP = /^p(55|54|53|51|5|4)/;"),
+    # (R85, 22 Dec 2026: a scene shot over a shoulder needs another place to stand on a phone's narrow picture, not another aim alone) a key's own eye for a phone, `eyeP`
+    ("const f1Shape = (K, nar) => (K && nar && (K.atP || K.holdP) ? Object.assign({}, K, { at: K.atP || K.at, hold: K.holdP || K.hold }) : K);",
+     "const f1Shape = (K, nar) => (K && nar && (K.atP || K.holdP || K.eyeP) ? Object.assign({}, K, { eye: K.eyeP || K.eye, at: K.atP || K.at, hold: K.holdP || K.hold }) : K);"),
     # (the films' machinery copied from chapter 1) its console's name, and this chapter's own looks (no Grandmaster Pho in
     # this chapter: his level table names its looks only so the copied code reads a number for each)
     ("console.warn('e5c1 film: the hold of shot", "console.warn('e5c5 film: the hold of shot"),

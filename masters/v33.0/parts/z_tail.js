@@ -7,31 +7,18 @@
   /* F0 · ARRIVAL (the plan's 8): the taxi's talk, the porch, the desk, the lift, the corridor and its carpet, their two
      doors; his door opening; play begins in his room, on its light */
   const TITLES55 = 4.6;
-  /* (R68) his walk from the taxi through the glass doors to the desk beside her, 11 m at a walker's pace (c_yfilm.js OUTW) */
-  const OUTWALK55 = 9.4;
   const OP55 = (() => {
-    /* (M7) the back seat's talk, then THE PORCH (@porch): the taxi turning in off the road and stopping, "Hotel, khrap." as it
-       stops, then the desk */
-    /* (R14, 20 Dec 2026: Chad: "that talk about side by side and snoring is completely unnecessary and disrespectful. Same for
-       the carpet mention, totally pointless": the back seat's talk about the carpet, the desk's about snoring and the
-       corridor's "Oh. The carpet." are out; the clerk says only the rooms (his take, "side by side" cut out). The cab holds
-       on her 2.4 s after his line; the corridor's walk keeps its own length, 4.59 s, now under its music and the corridor) */
-    /* (R33, 21 Dec 2026: the AAA pass's E1) THE TITLES first: the crane down onto the street at night under "Master Z's
-       Encounters · Season 1 Finale" on the finale's theme, TITLES55 seconds before he begins (the crane takes the same way
-       down over the longer time, the taxi coming on from further up the street) */
-    /* (R55 to R57, 21 Dec 2026: "There is no need to fabricate those fake background story details." / "Focus on whats really
-       happening in that chapter": the two of them talk about the night itself: the traffic at midnight and where the hotel
-       is, in the cab; the ninth floor's quiet, out of the lift; good night at their doors) */
-    /* (R68, 21 Dec 2026: "You barely improved anything in the intro cutscene") THE ARRIVAL AS ONE FILM (c_yfilm.js picOpen):
-       the cab's own turn in under the porch (@porch, 5 s) and its stop; @out, out on the drive, cut on her door: one walk in
-       through the glass doors to the desk (OUTWALK55, his walk's own time at a walker's pace); the clerk and the cards; @lift,
-       the lift's bell across the lobby and his eyes to it; @ride, cut on the bell to the car going up on nine; @hall, its doors
-       open and he walks out behind her; @wipe, his eyes down on the carpet a moment, the walk going on five bays further down; @doors,
-       their goodnights (as before), his walk back, his door (@mine) and into his room, the title over it (cardOver) */
-    const T = tl(1.2 + TITLES55, [['zv55o1', 0.5], ['ch55o7', 0.35], ['zv55o7', 0.7], ['ch55o8', 0.3], ['zv55o8', 0.9], ['@porch'], [3.6], ['dr55o1', 0.9],
-                       ['@out'], [OUTWALK55], ['@desk'], [0.4], ['ck55o1', 0.6], ['ck55o2', 0.35], ['ch55o11', 0.45], ['@lift'], [2.0], ['@ride'], [3.2],
-                       ['@hall'], [1.1], ['ch55o9', 1.8], ['@wipe'], [4.0], ['@doors'], [0.6], ['ch55o6', 0.3],
-                       ['zv55o4', 0.5], ['ch55o10', 0.3], ['zv55o9', 1.6], ['zv55o5', 0.5], ['@mine'], [3.4], ['@stop']]);
+    /* (R33's E1) THE TITLES first: the street at night under "Master Z's Encounters · Season 1 Finale" on the finale's theme, TITLES55 seconds before he begins.
+       (R14: the talk of sleeping, snoring and the carpet is out; R55 to R57: nothing made up of who they were before tonight.)
+       (R68 to R97, 21 and 22 Dec 2026: "Overall the dialogues seem too cut and short. In real life people dont speak like that, and it seems to jump through alot of missing
+       context"; "You can vary between wide shots, close ups ... showing both characters from a distance") THE ARRIVAL, said whole and shot as a film (c_yfilm.js picOpen):
+       the cab in the jam, the talk of two tired people; @porch, the cab's own turn in; he thanks the driver; @out, the hotel over them as the taxi goes; @in, in through the
+       doors; @desk, two rooms asked for, two keys, breakfast; @lift; @ride; @hall, out on nine and down the long corridor; @doors, their goodnights, each at their own door;
+       @shut, both doors shut and the wall between them */
+    const T = tl(1.2 + TITLES55, [['zv55o1', 0.5], ['ch55o7', 0.35], ['zv55o7', 0.55], ['ch55o8', 0.35], ['zv55o8', 0.75], ['@porch'], [3.3], ['dr55o1', 0.3], ['zv55o10', 0.5],
+                       ['@out'], [5.4], ['@in'], [4.2], ['@desk'], [0.35], ['zv55o12', 0.4], ['ck55o1', 0.35], ['ch55o12', 0.25], ['ck55o2', 0.3], ['ch55o11', 0.3], ['@lift'], [3.2],
+                       ['@ride'], [2.9], ['@hall'], [1.35], ['ch55o9', 0.3], ['zv55o11', 0.2], ['ch55o13', 1.0], ['@doors'], [0.35], ['ch55o6', 0.3], ['zv55o4', 0.25], ['ch55o10', 0.35], ['zv55o9', 1.5],
+                       ['@shut'], [2.7], ['zv55o5', 0.9], ['@stop']]);
     T.end = T.stop + 0.6;
     return T;
   })();
@@ -56,24 +43,30 @@
       sfx(0.02, 'u55carby', 0.95);                                      // (R72: it passes at 1.27 s, as the picture shows it)
       api.sfxFade(T.zv55o1 - 0.8, T.zv55o1 + 2.6, 'u55theme');
       sfx(T.zv55o1 - 1.4, 'u55marrive', 0.8);
-      sfx(T.porch + 0.4, 'u55trainnear', 0.55);
-      /* (R68) her door as she opens it (the cut is on it), then his behind him on the drive; the glass doors sliding apart
-         and shut; the bell on the desk; the lift's bell across the lobby and its doors; on nine the bell and its doors */
-      sfx(T.out - 0.3, 'u55taxidoor', 0.6);
-      sfx(T.out + 0.55, 'u55taxidoor', 0.35);
-      sfx(T.out - 0.3, 'u55liftdoor', 0.22);
-      sfx(T.out + 6.9, 'u55liftdoor', 0.18);
-      sfx(T.desk + 0.5, 'u55deskbell', 0.5);
-      sfx(T.lift + 0.15, 'u55ding', 0.5);
-      sfx(T.lift + 0.4, 'u55liftdoor', 0.45);
+      sfx(T.zv55o8 + 0.9, 'u55trainnear', 0.6);                          // (over them as he names it, the picture gone out to the road under it)
+      /* (R68, R85) the two doors of the taxi as the picture goes out to the drive, and the taxi away; the glass doors sliding apart; the bell on the desk; the lift's bell across
+         the lobby and its doors; on nine the bell and its doors; her card, her door, and it shutting; his card, his door, and it shutting */
+      sfx(T.out - 0.25, 'u55taxidoor', 0.6);
+      sfx(T.out + 0.2, 'u55taxidoor', 0.38);
+      sfx(T.out + 0.75, 'u55carby', 0.34);
+      sfx(T.in - 0.35, 'u55liftdoor', 0.24);
+      sfx(T.in + 2.7, 'u55liftdoor', 0.18);
+      sfx(T.desk + 0.1, 'u55deskbell', 0.42);
+      sfx(T.lift + 0.45, 'u55ding', 0.5);
+      sfx(T.lift + 0.75, 'u55liftdoor', 0.45);
       sfx(T.hall - 0.35, 'u55ding', 0.55);
       sfx(T.hall + 0.0, 'u55liftdoor', 0.6);
-      sfx(T.doors + 0.6, 'u55card', 0.55);
-      sfx(T.zv55o9 + 2.5, 'u55doorshut', 0.45);                   // (her door shutting behind him as he walks back to his: c_yfilm.js picOpen)
-      sfx(T.mine - 0.5, 'u55card', 0.6);
-      sfx(T.mine + 0.05, 'u55door', 0.65);
-      api.sfxFade(T.end - 3.0, T.end - 0.1, 'u55marrive'); }
-    /* (R92) down to black with the last of the music as he comes into his room, and held there for the title, as every chapter's */
+      sfx(T.hall + 0.95, 'u55herwalk', 0.34);
+      sfx(T.zv55o11 - 0.2, 'u55herwalk', 0.42);
+      sfx(T.ch55o10 + 3.25, 'u55card', 0.5);
+      sfx(T.zv55o9 - 0.65, 'u55door', 0.42);
+      sfx(T.shut - 1.4, 'u55card', 0.55);
+      sfx(T.shut - 1.1, 'u55door', 0.55);
+      sfx(T.shut + 1.35, 'u55doorshut', 0.42);
+      sfx(T.shut + 3.2, 'u55doorshut', 0.6);
+      sfx(T.end - 3.0, 'u55creak', 0.3);
+      api.sfxFade(T.end - 2.2, T.end - 0.1, 'u55marrive'); }
+    /* (R92) down to black with the last of the music on the wall between their two doors, and held there for the title, as every chapter's */
     fade(T.end - 1.5, T.end - 0.15, 0, 1);
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
     c.keepFade = true; c.endFade = 1;
@@ -85,17 +78,17 @@
   /* (R54 and R57: the film is one take from where the knock found him; `lead` the time his walk to the door and its opening
      take before her first line, c_yfilm.js knockLead) */
   function knockClock(L, lead = 0.6) {
-    /* (R83's rereading, 22 Dec 2026: she said "It was right behind my bed!" and then asked if he had knocked on her door; now it answers his "No.") */
-    const list = [['@her'], [0.2], ['ch55k1', 0.5], ['zv55k1', 0.3]].concat(L.has('H') ? [['ch55k0', 0.4]] : [], [['zv55k5', 0.4], ['ch55k2', 0.5], ['@hold'], [0.9], ['@stop']]);
+    /* (R83, R96 and R97, 22 Dec 2026: the talk itself, in the order it would be had: is it you? (and you called my name, if he had: H); no, I never left my room; then who, there was
+       nobody outside; I heard it too, I thought it was you; it was not me. So who was it?) */
+    const list = [['@her'], [0.15], ['ch55k1', 0.3]].concat(L.has('H') ? [['ch55k0', 0.35]] : [], [['zv55k1', 0.3], ['ch55k7', 0.4], ['zv55k5', 0.3], ['ch55k2', 0.4], ['@hold'], [1.9], ['@stop']]);
     const T = tl(lead, list); T.end = T.stop + 0.2; return T;
   }
   /* THE SECOND: his answer (the truth, or the pipes: the ledger's P) and hers to it, a blow through her open door, and he
      follows her into her room */
   function knockClockB(L) {
-    /* (R55 to R57: after the blow through her door she turns back to him, "Come and listen. Please.", and goes) */
-    const list = (L.has('P') ? [['zv55k3', 0.4], ['ch55k4', 0.6]] : [['zv55k2', 0.4], ['ch55k3', 0.6]]).concat([['@turn'], [1.0],
-                  ['ch55k6', 0.3], ['@follow'], [0.6], ['zv55k4', 2.6], ['@stop']]);
-    /* (M7: 2.6 s after his line, not 1.0: his walk after her to her door and in, at a walker's pace, c_yfilm.js picKnockB) */
+    /* (R95: after the blow through her door, "It's strange.. come and listen for yourself.", and she goes; he follows, his thought over it, into her room: c_yfilm.js picKnockB) */
+    const list = (L.has('P') ? [['zv55k3', 0.35], ['ch55k4', 0.7]] : [['zv55k2', 0.35], ['ch55k3', 0.7]]).concat([['@turn'], [1.25],
+                  ['ch55k6', 0.3], ['@follow'], [0.7], ['zv55k4', 2.4], ['@stop']]);
     const T = tl(0.3, list); T.end = T.stop + 0.4; return T;
   }
   function filmKnockB(c, s, api) {
@@ -107,7 +100,7 @@
 //@@CUE knockB
     }
     /* (M8) a blow through her open door as she turns to look; her room's air as he follows her in (c_yfilm.js) */
-    { const sfx = api.sfx; sfx(T.turn - 0.35, 'u55bang2', 0.85); }
+    { const sfx = api.sfx; sfx(T.turn - 0.35, 'u55bang2', 0.95); sfx(T.follow + 0.1, 'u55herwalk', 0.42); }
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
   function filmKnock(c, s, api) {
@@ -120,7 +113,7 @@
 //@@CUE knock
     }
     /* (M8) his door opening on her; the knock's own music under her questions, taken down as the film hands to the choice */
-    { const sfx = api.sfx, op = Math.max(0.05, (T.ch55k0 != null ? T.ch55k0 : T.her) - 1.25); sfx(op, 'u55door', 0.65); sfx(0.0, 'u55mknock', 0.75); api.sfxFade(T.end - 1.2, T.end - 0.05, 'u55mknock'); }
+    { const sfx = api.sfx, op = Math.max(0.05, T.her - 1.25); sfx(op, 'u55door', 0.65); sfx(0.0, 'u55mknock', 0.75); api.sfxFade(T.end - 1.2, T.end - 0.05, 'u55mknock'); }
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
 

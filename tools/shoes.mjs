@@ -3,7 +3,7 @@
    under `TOP` metres over its sole) is turned, sized and stood where the wearer's own foot is, bone by bone, `GROW` metres longer than that foot; its paint
    read off the donor's sheet into its vertices (a shoe is nearly one colour); the wearer's own foot under it becomes a piece of its own, `zsock`, so the
    game can show the one or the other: two materials, `zshoe` and `zsock`, on the same bones.
-     node tools/shoes.mjs <wearer.glb> <donor.glb> <out.glb>        TOP=0.115 GROW=0.026 TINT=r,g,b TRIS=9000 */
+     node tools/shoes.mjs <wearer.glb> <donor.glb> <out.glb>        TOP=0.115 GROW=0.026 TINT=r,g,b TRIS=9000; SOCK=0 leaves the foot under it out of the file (it is never shown) */
 import fs from 'node:fs'; import sharp from 'sharp'; import * as THREE from 'three';
 import { NodeIO } from '@gltf-transform/core'; import { ALL_EXTENSIONS, EXTMeshoptCompression } from '@gltf-transform/extensions'; import { prune, quantize, reorder } from '@gltf-transform/functions'; import { MeshoptEncoder, MeshoptDecoder, MeshoptSimplifier } from 'meshoptimizer';
 await MeshoptEncoder.ready; await MeshoptDecoder.ready; await MeshoptSimplifier.ready;
@@ -50,7 +50,7 @@ prim0.setIndices(acc('restix', Uint32Array.from(rest), 'SCALAR'));
 const sk = mat0.clone().setName('zsock'), sp = doc.createPrimitive().setMaterial(sk).setIndices(acc('sockix', Uint32Array.from(sock), 'SCALAR')); for (const s of prim0.listSemantics()) sp.setAttribute(s, prim0.getAttribute(s));
 const sm = doc.createMaterial('zshoe').setBaseColorFactor([1, 1, 1, 1]).setRoughnessFactor(0.82).setMetallicFactor(0).setDoubleSided(true);
 const hp = doc.createPrimitive().setMaterial(sm).setIndices(acc('shoeix', six, 'SCALAR')).setAttribute('POSITION', acc('shoepos', fp, 'VEC3')).setAttribute('NORMAL', acc('shoenor', Float32Array.from(shoes.nor.flat()), 'VEC3')).setAttribute('COLOR_0', acc('shoecol', Float32Array.from(shoes.col.flat()), 'VEC3')).setAttribute('JOINTS_0', acc('shoejo', Uint8Array.from(shoes.jo.flat()), 'VEC4')).setAttribute('WEIGHTS_0', acc('shoewe', Float32Array.from(shoes.we.flat()), 'VEC4'));
-const par = W.node.getParentNode ? W.node.getParentNode() : null; for (const [nm, p] of [['zsock', sp], ['zshoe', hp]]) { const nn = doc.createNode(nm).setMesh(doc.createMesh(nm).addPrimitive(p)).setSkin(W.skin).setTranslation(W.node.getTranslation()).setRotation(W.node.getRotation()).setScale(W.node.getScale()); if (par) par.addChild(nn); else W.r.listScenes()[0].addChild(nn); }
+const par = W.node.getParentNode ? W.node.getParentNode() : null; for (const [nm, p] of (process.env.SOCK === '0' ? [['zshoe', hp]] : [['zsock', sp], ['zshoe', hp]])) { const nn = doc.createNode(nm).setMesh(doc.createMesh(nm).addPrimitive(p)).setSkin(W.skin).setTranslation(W.node.getTranslation()).setRotation(W.node.getRotation()).setScale(W.node.getScale()); if (par) par.addChild(nn); else W.r.listScenes()[0].addChild(nn); }
 await doc.transform(prune({ keepAttributes: true }), reorder({ encoder: MeshoptEncoder, target: 'size' }), quantize({ quantizePosition: 16, quantizeNormal: 10, quantizeTexcoord: 14, quantizeColor: 8, quantizeWeight: 8, quantizationVolume: 'scene' }));
 if (!W.r.listExtensionsUsed().some(e => e.extensionName === 'EXT_meshopt_compression')) doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.QUANTIZE });
 await io.write(OUT, doc); console.log('wrote', OUT, (fs.statSync(OUT).size / 1e6).toFixed(2), 'MB; the shoes', six.length / 3, 'triangles, his own feet', sock.length / 3);
