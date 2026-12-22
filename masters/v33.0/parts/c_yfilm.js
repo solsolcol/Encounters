@@ -1618,9 +1618,19 @@
          walk (OUTW), the door swings in the 0.9 s before she reaches the place 1.3 m in (`tIn`, by the walk's own profile: its cruise begins 0.275 s into the way's length over its
          pace), so its leaf has gone past before she is in its way (tools/filmcheck's door and skin tests hold that); and the picture goes out to the corridor a fifth of a second
          before the door moves (`shut0`), where a door opening inward is simply someone coming out) */
-      const INW = [OUT[1], ENTRY6.wait], OUTW = [OUT[1], ENTRY6.wait, OUTS, OUTC]; let tIn = 0, tGo = 0, cutGo = 0, shut0 = 0, shut1 = 0;
+      /* (and where she waits in the corridor, SC: across it from her own door in A, where the film finds her afterwards; in D further along, where she comes to later. In A HER WAY OUT
+         ENDS THERE, turned to her door (it ended a hand's width short of it, facing along the corridor), and SHE STOPS FRIGHTENED, in her own Tremble take, as she stands there for
+         the rest of the ending: build 158's phone pictures of the corridor found her standing square to the lens for a second with her arms held out from her sides, her rest pose) */
+      const SC = k === 'D' ? { x: FL9.x - 0.35, z: dz6 + 1.45 } : { x: FL9.x - 0.62, z: dz6 + 0.12 };
+      const INW = [OUT[1], ENTRY6.wait], OUTW = [OUT[1], ENTRY6.wait, OUTS, k === 'A' ? [SC.x, SC.z] : OUTC]; let tIn = 0, tGo = 0, cutGo = 0, shut0 = 0, shut1 = 0;
       const herOut = (t0) => { cutGo = t0; her0 = t0 - 0.5; tIn = her0 + lenPts(INW) / 1.28 + 0.275; tGo = tIn; her1 = her0 + walkSecs(OUTW, 1.28); door0 = tIn - 0.9; door1 = her1 + 0.1; shut0 = door0 - 0.2; shut1 = her1 + 1.1; };
-      const shuts = (t0, t1) => shot(t0, t1, 'shut', [FL9.x - 0.66, 1.42, dz6 + 2.7], [FL9.x + 0.12, 1.24, dz6 + 0.05], [52, 40], [FL9.x - 0.64, 1.42, dz6 + 2.45], [FL9.x + 0.10, 1.25, dz6 + 0.05], [50, 38], { focus: false, p: [null, [FL9.x + 0.34, 1.22, dz6 + 0.05], null, [FL9.x - 0.40, 1.24, dz6 + 0.05]] });
+      /* (build 158: the picture comes out here BEFORE her door opens, so a phone's narrow picture begins on the door itself, which stood at its very right edge, and goes with
+         her as she comes out and crosses to the far wall) */
+      /* (a phone's aim, a function of the film's clock: ON HER DOOR until she is nearly through it, then WITH HER, a little ahead of her while she walks, to where she stops. Two
+         fixed aims eased from one to the other left the door before she was out of it, and she came into the picture at its edge and stopped at its other edge: build 158's first
+         phone pictures) */
+      const SHUTP = () => { const t = FT55, w = walkProf(t, her0, her1), h = alongPts(OUTW, w.u), kk = smo(c01((t - tIn - 0.35) / 0.8)); return [lp(FL9.x + 0.80, h[0] - 0.12 * w.v, kk), lp(1.22, 1.24, kk), lp(dz6 + 0.05, h[1], kk)]; };
+      const shuts = (t0, t1) => shot(t0, t1, 'shut', [FL9.x - 0.66, 1.42, dz6 + 2.7], [FL9.x + 0.12, 1.24, dz6 + 0.05], [52, 40], [FL9.x - 0.64, 1.42, dz6 + 2.45], [FL9.x + 0.10, 1.25, dz6 + 0.05], [50, 38], { focus: false, p: [null, SHUTP, null, SHUTP] });
       const two6 = (t0, t1) => shot(t0, t1, 'two', E6(3.74, 1.20, 3.52), E6(5.18, 1.20, 1.86), [67, 48], E6(3.84, 1.21, 3.42), E6(5.18, 1.21, 1.86), [65, 46], { focus: false, p: [E6(2.62, 1.22, 3.74), E6(4.94, 1.20, 2.00), E6(2.70, 1.23, 3.67), E6(4.94, 1.21, 2.00)] });      // (a phone: from the room's far corner, where a narrow picture holds the two of them whole)
       const toHim = (t0, t1, c = 0) => shot(t0, t1, 'toHim', E6(6.18 - 0.08 * c, 1.56, 2.30 - 0.04 * c), hisF, [42 - 4 * c, 32 - 3 * c], E6(6.13 - 0.08 * c, 1.56, 2.28 - 0.04 * c), hisF, [40 - 4 * c, 30 - 3 * c], {});
       const toHer = (t0, t1, c = 0) => shot(t0, t1, 'toHer', E6(4.22 + 0.07 * c, 1.63, 1.42 + 0.03 * c), herF, [42 - 3 * c, 32 - 2.5 * c], E6(4.28 + 0.07 * c, 1.62, 1.45 + 0.03 * c), herF, [40 - 3 * c, 30 - 2.5 * c], {});
@@ -1646,7 +1656,11 @@
         two6(0, T.zv55b0 + 1.9); toHim(T.zv55b0 + 1.9, T.ch55b1 - 0.15, 1); toHer(T.ch55b1 - 0.15, T.ch55b1 + 1.75);
         her0 = T.ch55b1 + 1.5; leaves(T.ch55b1 + 1.75, T.ch55b2 - 0.35);
         /* at the door: he has stopped. His face, and her behind him, calling */
-        shot(T.ch55b2 - 0.35, T.link - 0.05, 'stops', E6(2.52, 1.55, 1.96), E6(1.12, 1.49, 3.10), [46, 34], E6(2.42, 1.56, 2.03), E6(1.16, 1.51, 3.09), [43, 31], { focus: false, p: [null, E6(1.20, 1.48, 2.98)] });
+        /* (build 158, measured in the lab: from this lens his head, 1.41 m off, stands 8.5 degrees to one side of a phone's aim and hers, 2.37 m off at the door's sill, 5.2 to the
+           other; with each head's own half-width they span 20 degrees, and a phone's picture at 43 was 20.6 wide in all, its aim off their middle: his face stood against its right
+           edge and a fifth of it was out by the shot's end (seen in build 156's and 157's phone pictures; so it was before build 156 too). A phone's lens holds both heads whole
+           with two degrees to spare each side: its aim on the middle of the two, its angle 51 to 50) */
+        shot(T.ch55b2 - 0.35, T.link - 0.05, 'stops', E6(2.52, 1.55, 1.96), E6(1.12, 1.49, 3.10), [51, 34], E6(2.42, 1.56, 2.03), E6(1.16, 1.51, 3.09), [50, 31], { focus: false, p: [null, E6(1.14, 1.47, 3.12), null, E6(1.05, 1.47, 3.20)] });
         /* (R115 and tools/filmcheck: he walked 0.55 s behind her and stopped 0.26 m from where she stood by the wardrobe, 18 cm from its doors. She goes on to the door's sill and
            turns there (from the nook beside the door, once it has opened: tools/filmcheck's door test caught her in the leaf's swing when she went straight to the sill); he sets off 2 s
            after her and stops where he did, a metre from the sill and from the nook) */
@@ -1694,7 +1708,7 @@
       /* THE INSTINCT: his face against the city, closing, until he does as it says */
       { const X0 = OWN2[0], Z0 = OWN2[2]; shot(T.zv55q2 - 0.15, T.change + 0.3, 'instinct', [X0 - 0.95, 1.55, Z0 + 0.82], hisF, [44, 33], [X0 - 0.72, 1.56, Z0 + 0.68], hisC, [33, 24.5], {}); }
       /* ---------------------------------------------------------------- AFTER IT */
-      const HC = { x: FL9.x + 0.42, z: dz6 }, SC = k === 'D' ? { x: FL9.x - 0.35, z: dz6 + 1.45 } : { x: FL9.x - 0.62, z: dz6 + 0.12 }, tA = T.change + 0.3;
+      const HC = { x: FL9.x + 0.42, z: dz6 }, tA = T.change + 0.3;
       const cHer = (t0, t1, c = 0) => k === 'D' ? shot(t0, t1, 'cHer', [FL9.x + 0.62 - 0.05 * c, 1.60, dz6 - 0.92], herF, [40 - 4 * c, 30 - 3 * c], [FL9.x + 0.60 - 0.05 * c, 1.60, dz6 - 0.86], herF, [38 - 4 * c, 28.5 - 3 * c], {})
         : shot(t0, t1, 'cHer', [FL9.x + 1.13 - 0.10 * c, 1.59, dz6 - 0.40], herF, [43 - 4 * c, 32 - 3 * c], [FL9.x + 1.07 - 0.10 * c, 1.59, dz6 - 0.38], herF, [41 - 4 * c, 30.5 - 3 * c], {});
       const hisL = (a, b) => () => { const q = headAt('zavier')(); return [q[0] - a, q[1] - 0.04, q[2] - b]; };      // (his head is turned to her here, across the way he stands: the room in the picture is left on that side, not on the side his body faces, where his face stood half out of a phone's)
@@ -1906,7 +1920,7 @@
           /* her. (R87: "When cheryl leaves her room, the door clips through her body": nobody stands in the leaf's way as it swings: she waits 1.3 m in until it has opened past her) */
           if (k === 'A' && P && t < T.door + 0.75) { const IN = [OUT[0], OUT[1], ENTRY6.wait]; walkP(C, IN, her0, her0 + walkSecs(IN, 1.05), t, -Math.PI / 2, ryHB); }
           else if (k === 'A' && P && t < T.out) walkP(C, [ENTRY6.wait, OUTS, OUTC], T.door + 0.75, T.door + 3.1, t, Math.PI / 2, -Math.PI / 2);
-          else if ((k === 'A' || k === 'D') && t < T.link) { if (t < cutGo) standF(C, HB.x, HB.z, ryHB, t); else walkP(C, OUTW, her0, her1, t, Math.PI / 2, null); if (k === 'D' && t > shut1) hideF(C); }
+          else if ((k === 'A' || k === 'D') && t < T.link) { if (t < cutGo) standF(C, HB.x, HB.z, ryHB, t); else walkP(C, OUTW, her0, her1, t, k === 'A' ? SCr : Math.PI / 2, null, undefined, 'Tremble'); if (k === 'D' && t > shut1) hideF(C); }
           else if (k === 'A') standF(C, SC.x, SC.z, SCr, t, t < T.ch55a3 - 0.3 ? 'Tremble' : null);
           else if (k === 'D') { if (t < T.out + 0.5) hideF(C); else { const C4 = [[FL9.x + 0.55, dz4], [FL9.x - 0.12, dz4 - 0.7], [FL9.x - 0.24, dz6 + 2.6], [SC.x, SC.z]], c0 = T.out + 0.9; walkP(C, C4, c0, c0 + walkSecs(C4, 1.35), t, SCr, -Math.PI / 2); } }
           /* (she waits in the nook beside the door, on the bathroom's side, clear of the leaf as it opens and a metre from where he stops; then to the sill, calling) */
