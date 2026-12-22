@@ -9,7 +9,7 @@
     const FM = { blink: 0, jaw: 1, wide: 2, round: 3, press: 4, smile: 5, browUp: 6, worry: 7, lookX: 8, lookY: 9, lidUp: 10 };
     /* s a smile, w worry, b the brows up, l the lids up (fear), e the eyes narrowed */
     const FEEL55 = {
-      ch55o7: { s: 0.10, b: 0.10 }, ch55o8: { b: 0.40, s: 0.10 }, ch55o9: { b: 0.25, w: 0.12 }, ch55o6: { s: 0.40, b: 0.35 }, ch55o10: { s: 0.55 },
+      ch55o7: { w: 0.12, e: 0.08 }, ch55o8: { b: 0.10, w: 0.12 }, ch55o9: { b: 0.25, w: 0.12 }, ch55o6: { s: 0.20, b: 0.22 }, ch55o10: { s: 0.26 },
       ch55k0: { l: 0.7, b: 0.55, w: 0.35 }, ch55k1: { s: 0.45, b: 0.45 }, ch55k2: { w: 0.6, l: 0.45, b: 0.2 }, ch55k3: { w: 0.7, l: 0.35 }, ch55k4: { w: 0.3, s: 0.15 }, ch55k6: { w: 0.7, b: 0.25, l: 0.2 },
       ch55h1: { s: 0.22, w: 0.25 }, ch55h4: { s: 0.35, w: 0.2 }, ch55h2: { w: 0.5, l: 0.3 }, ch55h3: { s: 0.45, b: 0.35 },
       ch55m7: { w: 0.5, b: 0.3, l: 0.2 }, ch55m1: { w: 0.7, l: 0.6 }, ch55m5: { w: 0.8, l: 0.9, b: 0.35 }, ch55m2: { w: 0.55 }, ch55m6: { w: 0.6 }, ch55m3: { w: 1.0, e: 0.45 }, ch55m4: { w: 0.8, l: 0.5, b: 0.2 },
@@ -18,13 +18,13 @@
       ch55c1: { w: 0.5, b: 0.4 }, ch55c2: { w: 1.0, l: 0.9 }, ch55c3: { w: 1.0, e: 0.3 }, ch55c4: { w: 0.7 }, ch55c5: { w: 0.5, l: 0.15 },
       ch55d1: { b: 0.6, w: 0.3 }, ch55d2: { s: 0.08 }, ch55d9: { b: 0.4, w: 0.5 }, ch55d8: { w: 0.15, e: 0.15 }, ch55d3: { w: 0.9, l: 0.8 }, ch55d4: { w: 0.6, e: 0.12 }, ch55d10: { w: 0.8 }, ch55d5: { w: 0.45 },
       /* (R73, 22 Dec 2026: "Ok show zavier") his own: a calm man, listening; what frightens him is in his lids, not his brows */
-      zv55o7: { s: 0.18 }, zv55o8: { s: 0.10, b: 0.15 }, zv55o4: { s: 0.25 }, zv55o9: { s: 0.35 }, zv55r3: { b: 0.4, l: 0.3 }, zv55k1: { b: 0.35, w: 0.15 }, zv55k5: { w: 0.3, l: 0.2 }, zv55k2: { w: 0.4, l: 0.35 }, zv55k3: { b: 0.15 },
+      zv55o7: { w: 0.10, e: 0.08 }, zv55o8: { b: 0.08 }, zv55o4: { s: 0.10 }, zv55o9: { s: 0.16 }, zv55r3: { b: 0.4, l: 0.3 }, zv55k1: { b: 0.35, w: 0.15 }, zv55k5: { w: 0.3, l: 0.2 }, zv55k2: { w: 0.4, l: 0.35 }, zv55k3: { b: 0.15 },
       zv55h1: { w: 0.3 }, zv55h2: { w: 0.35, l: 0.25 }, zv55m5: { w: 0.35, l: 0.4 }, zv55m3: { w: 0.45, l: 0.4 }, zv55m4: { w: 0.45 }, zv55a1: { w: 0.4 }, zv55a9: { w: 0.55 }, zv55a3: { w: 0.35 }, zv55a7: { w: 0.35 }, zv55a4: { w: 0.35 }, zv55a8: { w: 0.4 },
       zv55a5: { s: 0.12 }, zv55a6: { s: 0.22 }, zv55b1: { w: 0.35 }, zv55b2: { w: 0.4 }, zv55b4: { w: 0.45 }, zv55c1: { w: 0.45 }, zv55c2: { w: 0.4 }, zv55c4: { w: 0.35 }, zv55d1: { b: 0.1 }, zv55d2: { w: 0.65 }
     };
     /* what a scene has her feel between her lines */
-    const MOOD55 = { open: { s: 0.08 }, knock: { w: 0.4, l: 0.2 }, knockB: { w: 0.45, l: 0.2 }, mirror: { w: 0.55, l: 0.4 }, mirrorB: { w: 0.65, l: 0.4 }, A: { w: 0.35 }, B: { w: 0.6, l: 0.3 }, C: { w: 0.65, l: 0.2 }, D: { w: 0.45 }, play: { w: 0.3, l: 0.12 } };
-    const MOODZ55 = { open: { s: 0.05 }, knock: { w: 0.18, l: 0.1 }, knockB: { w: 0.25, l: 0.12 }, mirror: { w: 0.35, l: 0.3 }, mirrorB: { w: 0.4, l: 0.3 }, A: { w: 0.25 }, B: { w: 0.35, l: 0.15 }, C: { w: 0.3 }, D: { w: 0.3 } };
+    const MOOD55 = { open: { w: 0.14, e: 0.34 }, knock: { w: 0.4, l: 0.2 }, knockB: { w: 0.45, l: 0.2 }, mirror: { w: 0.55, l: 0.4 }, mirrorB: { w: 0.65, l: 0.4 }, A: { w: 0.35 }, B: { w: 0.6, l: 0.3 }, C: { w: 0.65, l: 0.2 }, D: { w: 0.45 }, play: { w: 0.3, l: 0.12 } };
+    const MOODZ55 = { open: { w: 0.10, e: 0.16 }, knock: { w: 0.18, l: 0.1 }, knockB: { w: 0.25, l: 0.12 }, mirror: { w: 0.35, l: 0.3 }, mirrorB: { w: 0.4, l: 0.3 }, A: { w: 0.25 }, B: { w: 0.35, l: 0.15 }, C: { w: 0.3 }, D: { w: 0.3 } };
     /* the voice that is not his, in his mouth (the exchange): his lips say it, his face does nothing with it: eyes wide and fixed, no blink */
     const TAKEN55 = { l: 0.62, w: 0.42 };
     const _fcV = new THREE.Vector3(), _fcD = new THREE.Vector3(), _fcM = new THREE.Matrix4(), _fcL = [0, 0, 0, 0];
@@ -94,9 +94,9 @@
       const sleep = P.faceDoze === true; P.faceDoze = false; P.group.updateWorldMatrix(true, true);
       const E = camera.matrixWorld.elements; faceLay(P, t, L, F, at || [E[12], E[13], E[14]], P.faceGaze != null ? P.faceGaze : name === 'open' && t < (T.porch || 0) ? 0 : 0.35 + 0.65 * k, sleep, taken);
     }
-    { const FL = FILMSAPI.films, wrap = (fn, nm) => (...a) => { const T = a.find(q => q && typeof q === 'object' && !(q instanceof Set) && !Array.isArray(q)) || {}, X = fn(...a); if (!X || !X.frame) return X;
+    { const FMS = FILMSAPI.films, wrap = (fn, nm) => (...a) => { const T = a.find(q => q && typeof q === 'object' && !(q instanceof Set) && !Array.isArray(q)) || {}, X = fn(...a); if (!X || !X.frame) return X;
         const f0 = X.frame, who = nm === 'end' ? a[0] : nm; X.frame = (t) => { const r = f0.call(X, t); for (const w of ['cheryl', 'zavier']) faceFilm(w, T, t, who, F1.eyesOn && F1.eyesOn[w] ? F1.eyesOn[w]() : null); return r; }; return X; };
-      for (const n of ['open', 'knock', 'knockB', 'mirror', 'mirrorB', 'glimpse']) FL[n] = wrap(FL[n], n);
+      for (const n of ['open', 'knock', 'knockB', 'mirror', 'mirrorB', 'glimpse']) FMS[n] = wrap(FMS[n], n);
       FILMSAPI.end = wrap(FILMSAPI.end, 'end'); }
     /* in play: the line she is saying, on the chapter's clock (c_play.js speakerStarts), and her full body wherever her lips could be seen */
     const FACEPLAY = { key: null, t0: 0, feel: null };

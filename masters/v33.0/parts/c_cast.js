@@ -46,7 +46,9 @@
       clerk: { rest: 'Idle_3', walk: 'Idle_3', talk: 'Idle_3' },
       /* THE TAXI'S DRIVER (M7, the opening's back seat): e4devh's near body as it is (WORLD_REUSE), his file's own Idle_3,
          seated by the cabin's own place (c_yfilm.js seatF); seen only from behind */
-      driver: { rest: 'Idle_3', walk: 'Idle_3', talk: 'Idle_3' },
+      /* (R69, 22 Dec 2026: he was a standing man drawn down to the seat's height, his shirt through his own seat) sat: the library's seated take on his rig, its stretch
+         with both hands low in front of him, as on a wheel's lower half */
+      driver: { rest: 'Sitting_Answering_Questions', walk: 'Sitting_Answering_Questions', talk: 'Sitting_Answering_Questions' },
       /* ZAVIER HIMSELF (R73, 22 Dec 2026: "Ok show zavier, using the same model as the one in the nine prai fight"): episode 4 chapter
          5's own body (p5zavier's near skin, its full one with a face that moves, tools/face), his takes that fight's Idle_3 and
          Walking and the library's laid on his rig (tools/retarget.mjs same --align --hips). Seen in the films only; play is his eyes */
@@ -66,7 +68,7 @@
     }
     cast.cheryl = castOne('cheryl', 'p55cheryl', at0('hers', 'cheryl'));
     cast.clerk = castOne('clerk', 'p55clerk', null);
-    cast.driver = castOne('driver', 'e4devh', null);
+    cast.driver = castOne('driver', 'p55drv', null);
     cast.zavier = castOne('zavier', 'p55zav', null);
 
     /* ================================================================ THE WORLD'S PHASES (the hooks: c_play.js book() and
@@ -131,10 +133,15 @@
           + '  float rim = pow(1.0 - max(dot(n, v), 0.0), 4.0); S += E * rim * 0.35;\n'
           + '  for (int i = 0; i < 2; i++) { vec3 l = uLP[i] - vCabP; float d2 = dot(l, l); l *= inversesqrt(d2); float nl = dot(n, l); vec3 w = clamp((vec3(nl) + vec3(0.34, 0.20, 0.14)) / vec3(1.34, 1.20, 1.14), 0.0, 1.0); float o = cabOpen(vCabP, l) * 60.0 / d2; E += uLC[i] * w * o; S += uLC[i] * o * (0.05 * pow(max(dot(n, normalize(l + v)), 0.0), 26.0) + rim * max(nl + 0.25, 0.0) * 0.22); }\n'
           + '  reflectedLight.indirectDiffuse += diffuseColor.rgb * E * uCabOn; reflectedLight.indirectSpecular += S * uCabOn; }'); };
+    /* a thing lying in the cabin (her bag on the seat between them), lit there as the people are: by the lap's light of the seat named */
+    const cabProps = [];
+    function cabProp(g, w) { const U = cabU(); g.traverse(o => { if (!o.isMesh) return; for (const m of [].concat(o.material)) { const prev = m.onBeforeCompile; m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); cabSkin.call(this, sh, U); }; m.customProgramCacheKey = () => 'cabProp'; m.needsUpdate = true; } }); cabProps.push({ U, w }); }
+    WORLD.CAB.onBag = (m) => cabProp(m, 'her'); if (WORLD.CAB.bag) WORLD.CAB.onBag(WORLD.CAB.bag);
     /* who sits in it this frame: `list` { cheryl: 'her', driver: 'drv', zavier: 'him' }; null for nobody */
     function cabPeople(list) {
-      const K = WORLD.CAB; for (const n in cast) { const P = cast[n]; if (!P || !P.cabU) continue; const w = list && list[n], cu = w && K.cube && K.cube[w]; P.cabU.on.value = cu ? 1 : 0; if (!cu) continue;
-        for (const [a, q] of [[P.cabU.a0.value, cu[0]], [P.cabU.a1.value, cu[1]]]) for (let i = 0; i < 6; i++) { a[i].set(0, 0, 0); for (let l = 0; l < 8; l++) { const c = K.C.value[l], s = K.scale[l] || 1, k = q[l][i] / s; a[i].x += c.x * k; a[i].y += c.y * k; a[i].z += c.z * k; } } }
+      const K = WORLD.CAB, L = []; for (const n in cast) { const P = cast[n]; if (P && P.cabU) L.push([P.cabU, list && list[n]]); } for (const q of cabProps) L.push([q.U, list && q.w]);
+      for (const [U, w] of L) { const cu = w && K.cube && K.cube[w]; U.on.value = cu ? 1 : 0; if (!cu) continue;
+        for (const [a, q] of [[U.a0.value, cu[0]], [U.a1.value, cu[1]]]) for (let i = 0; i < 6; i++) { a[i].set(0, 0, 0); for (let l = 0; l < 8; l++) { const c = K.C.value[l], s = K.scale[l] || 1, k = q[l][i] / s; a[i].x += c.x * k; a[i].y += c.y * k; a[i].z += c.z * k; } } }
     }
     /* each place's rim (its colour from behind) and key (the lamp's warmth), as the plan's 4.4 colours them: warm rooms and
        corridors, the city's blue through the glass, the street's teal and sodium, the morning's daylight */

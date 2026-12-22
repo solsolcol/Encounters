@@ -112,5 +112,17 @@
   "key": "w55cab",
   "file": "w55cab.glb",
   "note": "the taxi's cabin (R69): a real car's inside (\"Volvo S90 Recharge (Free)\" by lazercar, CC BY 4.0), right-hand drive, a taxi's things added, eight lamps' light baked at every point (masters/v33.0/cab)"
+ },
+ {
+  "group": "the street's shophouses, built in code (18 Dec 2026, R10)",
+  "key": "w55neon",
+  "file": "w55neon.webp",
+  "note": "sixteen hanging signs, light boxes and neon, Thai over English (props/neon.py)"
+ },
+ {
+  "group": "the street's shophouses, built in code (18 Dec 2026, R10)",
+  "key": "w55plate",
+  "file": "w55plate.webp",
+  "note": "the taxi's number plate, black on yellow, an invented number (props/neon.py)"
  }
 ]

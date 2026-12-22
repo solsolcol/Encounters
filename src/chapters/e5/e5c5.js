@@ -420,9 +420,10 @@
 
     assets: [
       /* >>> this chapter's own keys: written by masters/v33.0/keys.py (edit its table, not this list) >>> */
-      'p55cheryl', 'p55cherylh', 'p55clerk', 'p55walkc', 'p55walkf', 'p55zav', 'p55zavh', 'w55bed', 'w55chair',
-      'w55case', 'w55bag', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9', 'w55city12', 'w55signs', 'w55trolley',
-      'w55plant', 'w55painting', 'w55sofa', 'w55foodcart', 'w55taxi', 'w55shopfronts', 'w55shopsigns', 'w55cab',
+      'p55cheryl', 'p55cherylh', 'p55clerk', 'p55walkc', 'p55walkf', 'p55zav', 'p55zavh', 'p55drv', 'w55bed',
+      'w55chair', 'w55case', 'w55bag', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9', 'w55city12', 'w55signs',
+      'w55trolley', 'w55plant', 'w55painting', 'w55sofa', 'w55foodcart', 'w55taxi', 'w55shopfronts', 'w55shopsigns',
+      'w55neon', 'w55plate', 'w55cab',
       /* <<< this chapter's own keys <<< */
     ],
     /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
@@ -576,7 +577,9 @@
     /* (R48, R50, 21 Dec 2026) his mirror's glass and frame rattling on its hooks at each blow */
     'u55rattle',
     /* (R52, 21 Dec 2026) her landing on the carpet when her fall is not caught */
-    'u55thud'
+    'u55thud',
+    /* (R72, 22 Dec 2026) the pink taxi going by the lens on the wet road, the film's first picture */
+    'u55carby'
   ];
   const SND55 = new Set(U55_SOUNDS);
   /* ================================================================ WHAT EACH SPEAKER'S LIPS DO IN EACH LINE (tools/face/liptrack.py, read off the
@@ -5939,6 +5942,19 @@
       if (R() < 0.18) { const sz = Z(-1.6), sx = u0 + w * 0.5; boxW(P, sx, top + 1.2, sz, w * 0.5, 2.4, 2.0, 63);
         boxW(mRollGrey, sx, top + 2.45, sz, w * 0.6, 0.06, 2.3, 63); }
     }
+    const LAMPX = (i) => LOB.x - 187.5 + 25 * i, _cbA = [0, 0, 0];
+    const h1c = (n) => { const x = Math.sin(n * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };
+    /* THE HANGING SIGNS (R72, 22 Dec 2026): sixteen of them on one sheet (props/neon.py: light boxes and neon, Thai over English), each hung out over the
+       pavement on its brackets so it reads along the street, both its faces drawn, its light in the wet road and on whoever rides past under it */
+    const STREETGLOW = [], SIGNLIGHT = [[0.69, 0.42, 0.05], [0.55, 0.16, 0.14], [0.54, 0.75, 0.60], [0.60, 0.12, 0.62], [0.14, 0.26, 0.75], [0.62, 0.36, 0.12], [0.42, 0.12, 0.42], [0.10, 0.50, 0.62], [0.50, 0.56, 0.75], [0.16, 0.60, 0.32], [0.70, 0.10, 0.03], [0.65, 0.28, 0.08], [0.70, 0.55, 0.52], [0.30, 0.26, 0.75], [0.85, 0.30, 0.05], [0.65, 0.22, 0.42]];
+    const mNeon = B({ color: 0xffffff }); mNeon.visible = false;
+    if (have('w55neon')) loadImageTexture('w55neon', 'image/webp').then(t => { if (!t || !alive) return; madeTex.push(t); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; mNeon.map = t; mNeon.visible = true; mNeon.needsUpdate = true; }).catch(() => {}); else waiting.add('w55neon');
+    function hangSign(x, zf, f, y0, i, k) { const w = 0.95 * k, h = 3.8 * k, za = zf + f * 0.14, zb = za + f * w, y1 = y0 + h, cell = [(i % 8) / 8, (i >> 3) / 2, (i % 8 + 1) / 8, (i >> 3) / 2 + 0.5], t = 0.07, c = SIGNLIGHT[i];
+      const zl = Math.min(za, zb), zr = Math.max(za, zb), r = cell;
+      quadPart(mNeon, [x + t, y0, zr], [x + t, y0, zl], [x + t, y1, zl], [x + t, y1, zr], r); quadPart(mNeon, [x - t, y0, zl], [x - t, y0, zr], [x - t, y1, zr], [x - t, y1, zl], r);
+      boxW(mSteelDark, x, (y0 + y1) / 2, (za + zb) / 2, t * 1.9, h + 0.05, w + 0.05, 63); for (const yb of [y0 + 0.35, y1 - 0.35]) bar(mSteelDark, [x, yb, zf], [x, yb, za], 0.022, 5);
+      STREETGLOW.push({ f, x, w: 0.6, c: c.map(v => v * 1.5) }); const hex = new THREE.Color(Math.min(1, c[0] * 1.35), Math.min(1, c[1] * 1.35), Math.min(1, c[2] * 1.35)).getHex(THREE.LinearSRGBColorSpace);
+      wetSrc(x, (y0 + y1) / 2, (za + zb) / 2, 0.9, hex, 0.42); if (Math.abs(x - LOB.x) < 62 && i % 2) glow(x, (y0 + y1) / 2, (za + zb) / 2, 4.6 * k, hex, 0.20, 'street', gL); }
     /* A ROW: units of 3.9 to 4.6 m (one in three keeps its neighbour's paint and height, as the picture's pairs do) from x0
        to x1; `plan` gives a unit by its start, where the row is designed (opposite the porch), else the seed deals it */
     function shopRow(seed, x0, x1, zf, f, base, plan) {
@@ -5948,16 +5964,23 @@
         const w = Math.min(x1 - x, 3.9 + R() * 0.7), pair = prev && R() < 0.33;
         const o = pair ? Object.assign({}, prev) : { paint: (R() * PAINTS.length) | 0, storeys: R() < 0.15 ? 3 : R() < 0.75 ? 4 : 5, grille: (R() * 8) | 0 };
         const d = plan && plan(x, x + w), r = R();
-        Object.assign(o, d || (r < 0.42 ? { kind: 'shut', sign: R() < 0.55 ? [4, 5, 6, 7, 9, 10, 12, 13, 14, 15][(R() * 10) | 0] : null, lit: false }
-                                : r < 0.56 ? { kind: 'gold', sign: R() < 0.6 ? 1 : null, lit: false }
-                                : r < 0.84 ? { kind: 'gate', sign: R() < 0.4 ? [5, 7, 10, 12, 15][(R() * 5) | 0] : null, lit: false }
-                                : r < 0.9 ? { kind: 'noodle', sign: [2, 13, 14][(R() * 3) | 0], lit: R() < 0.5 }
-                                : { kind: 'mart', sign: 3, lit: true }));
+        /* (R72, 22 Dec 2026: the street outside the taxi alive: "still not at a cinematic level") more of the row open late: noodle shops, mini marts, a
+           pharmacy, a guest house, where before five in six stood shuttered */
+        Object.assign(o, d || (r < 0.28 ? { kind: 'shut', sign: R() < 0.55 ? [4, 5, 6, 7, 9, 10, 12, 13, 14, 15][(R() * 10) | 0] : null, lit: false }
+                                : r < 0.36 ? { kind: 'gold', sign: R() < 0.6 ? 1 : null, lit: false }
+                                : r < 0.55 ? { kind: 'gate', sign: R() < 0.4 ? [5, 7, 10, 12, 15][(R() * 5) | 0] : null, lit: false }
+                                : r < 0.74 ? { kind: 'noodle', sign: [2, 13, 14][(R() * 3) | 0], lit: R() < 0.7 }
+                                : r < 0.90 ? { kind: 'mart', sign: 3, lit: true }
+                                : r < 0.95 ? { kind: 'pharm', sign: 0, lit: true } : { kind: 'lobby', sign: 8, lit: true }));
         if (!(d && 'awning' in d)) o.awning = R() < 0.42 ? (R() * AWNS.length) | 0 : null;
         o.floors = [null]; for (let s = 1; s < o.storeys; s++) o.floors.push(s < o.storeys - 1 && R() < 0.24 ? 'balc' : R() < 0.35 ? 'twin' : 'win');
         units.push([x, x + w, o]); prev = o; x += w;
       }
-      for (const [u0, u1, o] of units) shopUnit(R, u0, u1, zf, f, base, o, Math.abs((u0 + u1) / 2 - LOB.x) < SHOPH.detail);
+      let last = -9, hung = (seed * 7) % 16;
+      units.forEach(([u0, u1, o], i) => { const cx = (u0 + u1) / 2, full = cx - LOB.x > -182 && cx - LOB.x < SHOPH.detail; shopUnit(R, u0, u1, zf, f, base, o, full); if (!full) return;
+        const c = { mart: [0.92, 0.97, 1.0], pharm: [0.62, 1.0, 0.80], lobby: [0.75, 0.52, 0.28], noodle: [0.80, 0.62, 0.40] }[o.kind]; if (c) STREETGLOW.push({ f, x: cx, w: (u1 - u0) / 2 - 0.2, c });
+        /* a hanging sign on two units in three, never two of a kind near each other */
+        const h = h1c(i * 3.7 + seed); if (h < 0.66 || i - last > 2) { last = i; hung = (hung + 1 + ((h * 97) | 0) % 4) % 16; hangSign(u0 + (h < 0.33 ? 0.35 : u1 - u0 - 0.35), zf, f, base + SHOPH.gf + 0.15 + (h1c(i * 1.3 + seed) > 0.5 ? 0.9 : 0), hung, h1c(i * 9.1 + seed) < 0.3 ? 0.78 : 1); } });
       return units;
     }
     /* the far side, opposite the porch, as the picture has it: a motorcycle shop's shutter, the mini mart, the gold shop,
@@ -6094,10 +6117,24 @@
       if (have(WK.plant)) for (const [px, ry, i] of [[-1.75, 1.1, 0], [1.75, 3.9, 1]]) place('porchPalm' + i, WK.plant, LOB.x + px, GY_DRIVE, ST.porch + 0.75, ry, { parent: gL, h: 1.6, solid: [0.5, 0.5, 1.2] }); }
     /* (build 21) two noodle carts closed up on the pavement past the motorbikes, their serving sides to the pavement */
     if (have('w55foodcart')) for (const [px, ry, i] of [[19.6, Math.PI, 0], [-20.4, Math.PI + 0.12, 1]]) place('streetCart' + i, 'w55foodcart', LOB.x + px, GY_DRIVE, ST.drive[1] - 1.05, ry, { parent: gL, h: 1.85 });
+    /* (R72, 22 Dec 2026: the street outside the taxi alive) ALONG THE TAXI'S WAY: noodle carts still open under a bulb, a tin table and plastic stools by each, motorbikes
+       nosed in to the kerb between them. A cart's bulb lights the pavement, the wet road and whoever rides past (STREETGLOW) */
+    { const mStoolR = M({ color: 0xb4261c, roughness: 0.42, emissive: 0x120302 }), mStoolB = M({ color: 0x1f4f9a, roughness: 0.42, emissive: 0x02060f }), mTin = M({ color: 0xa8acb0, roughness: 0.32, metalness: 0.75, emissive: 0x0a0a0a }), mBulb = B({ color: 0xfff0d0 });
+      const stool = (m, x, z, r) => { const y = GY_DRIVE; boxW(m, x, y + 0.445, z, 0.27, 0.02, 0.27, 63); boxW(m, x, y + 0.415, z, 0.245, 0.05, 0.245, 15); for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) bar(m, [x + a * 0.11, y + 0.42, z + b * 0.11], [x + a * 0.155, y, z + b * 0.155], 0.017, 4); };
+      const z0 = ST.drive[1] - 1.05, stop = (px, i, dir) => { const x = LOB.x + px; if (have('w55foodcart')) place('nightCart' + i, 'w55foodcart', x, GY_DRIVE, z0, Math.PI + (i % 2 ? 0.1 : -0.07), { parent: gL, h: 1.85 });
+        lathe(mBulb, [[0, 0], [0.026, 0.012], [0.034, 0.045], [0.022, 0.08], [0, 0.09]], x - 0.1, GY_DRIVE + 1.60, z0 + 0.12, 8); glow(x - 0.1, GY_DRIVE + 1.62, z0 + 0.1, 1.5, 0xffdca0, 0.85, 'street', gL); glow(x - 0.1, GY_DRIVE + 1.62, z0 + 0.1, 5.0, 0xffb060, 0.16, 'street', gL);
+        pool(x, GY_DRIVE + 0.008, z0, 4.4, 3.4, 0xffc070, 0.55, { parent: gL, look: 'street' }); wetSrc(x, GY_DRIVE + 1.6, z0 + 0.6, 1.0, 0xffce8a, 0.6); STREETGLOW.push({ f: 1, x, w: 0.9, c: [1.0, 0.66, 0.34] });
+        const tx = x + dir * 1.95, tz = z0 - 0.45; boxW(mTin, tx, GY_DRIVE + 0.72, tz, 0.86, 0.025, 0.58, 63); for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) bar(mTin, [tx + a * 0.38, GY_DRIVE + 0.71, tz + b * 0.24], [tx - a * 0.36, GY_DRIVE, tz + b * 0.24], 0.012, 5);
+        [[-0.2, -0.62, 0], [0.32, -0.66, 1], [0.62, 0.16, 0], [-0.18, 0.62, 0]].forEach(([a, b, c], k) => stool((k + i) % 3 === 1 ? mStoolB : mStoolR, tx + a, tz + b, 0)); boxW(mTin, tx - 0.2, GY_DRIVE + 0.775, tz + 0.05, 0.10, 0.09, 0.10, 63); boxW(mStoolR, tx + 0.02, GY_DRIVE + 0.785, tz + 0.1, 0.045, 0.11, 0.045, 63); };
+      stop(-144.2, 0, 1); stop(-109.5, 1, -1); stop(-71.0, 2, 1); stop(-47.5, 3, -1);
+      if (have('e4moto')) [[-152.6, 0.35], [-151.7, 0.28], [-150.6, 0.42], [-127.0, 0.3], [-126.0, 0.38], [-93.0, 0.33], [-92.1, 0.24], [-60.0, 0.4], [-59.0, 0.31]].forEach(([px, a], i) => place('kerbMoto' + i, 'e4moto', LOB.x + px, GY_DRIVE, ST.drive[1] - 1.35, a, { parent: gL, h: 1.17 })); }
     /* (build 21) the taxi under the porch, its nose to +x as it pulls in (the films show it: WORLD.taxi; hidden in play) */
     const taxiG = new THREE.Group(); taxiG.name = 'the taxi at the porch (the films\' own)'; taxiG.visible = false; gL.add(taxiG);
     /* (M7) the model at the group's own origin and the group placed, so the opening drives it in off the road (taxiAt) */
     if (have('w55taxi')) place('streetTaxi', 'w55taxi', 0, 0, 0, Math.PI, { parent: taxiG, h: 1.762 });
+    /* (R72, 22 Dec 2026) its number plate over the model's own, which came out of the generator as marks that are no letters: the film's first shot is a metre from it */
+    { const g = new THREE.PlaneGeometry(0.345, 0.152); owned.push(g); const m = M({ roughness: 0.45, emissive: 0x3a3a3a }); m.visible = false; const q = new THREE.Mesh(g, m); q.position.set(-2.279, 0.80, 0); q.rotation.y = -Math.PI / 2; q.name = 'the taxi\'s number plate'; taxiG.add(q);
+      if (have('w55plate')) loadImageTexture('w55plate', 'image/webp').then(t => { if (!t || !alive) return; madeTex.push(t); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; m.map = t; m.emissiveMap = t; m.visible = true; m.needsUpdate = true; }).catch(() => {}); else waiting.add('w55plate'); }
     const TAXI_REST = { x: LOB.x + 0.5, z: LOB.z + 8.2, y: GY_DRIVE };
     taxiG.position.set(TAXI_REST.x, TAXI_REST.y, TAXI_REST.z);
     /* where the taxi stands: x, z, its heading th (0 along +x, its nose), y its wheels' ground; null hides it */
@@ -6174,9 +6211,33 @@
       const blk = new THREE.Color(0, 0, 0); for (let i = 0; i < WET.max; i++) im.setColorAt(i, blk);
       im.count = 0; gL.add(im); WET.mesh = im; }
     const _wm = new THREE.Matrix4(), _wp = new THREE.Vector3(), _wq = new THREE.Quaternion(), _ws = new THREE.Vector3(), _wy = new THREE.Vector3(0, 1, 0), _wc = new THREE.Color();
+    /* THE WET ROAD'S TRUE MIRROR (R72, 22 Dec 2026: the film's first picture, the lens a hand off the asphalt, where the streaks above, made for a lens
+       metres up, piled into one white sheet). The street drawn again from under the road (the hotel mirrors' way: the lens reflected in the road's plane, the picture
+       clipped there) and laid on it as water lies on asphalt: clear in the puddles, drawn out upright and broken by the stones between them, stronger the flatter it is
+       looked along. Only while a film asks (`roadMirror`), at half the picture's size; the streaks come in as the lens rises past a man's height */
+    const RMIR = { on: false, k: 0, mesh: null, sz: new THREE.Vector2(), rt: tex(new THREE.WebGLRenderTarget(256, 256, { type: THREE.HalfFloatType })) };
+    { const g = new THREE.PlaneGeometry(400, ST.road[1] - ST.road[0]); g.rotateX(-Math.PI / 2); owned.push(g); const tm = new THREE.Matrix4(), cam = new THREE.PerspectiveCamera(), eye = new THREE.Vector3(), lookP = new THREE.Vector3(), rot = new THREE.Matrix4(), up = new THREE.Vector3(), pl = new THREE.Plane(), clip = new THREE.Vector4(), q = new THREE.Vector4(), N = new THREE.Vector3(0, 1, 0), at = new THREE.Vector3();
+      const mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { tD: { value: RMIR.rt.texture }, uTM: { value: tm }, uK: { value: 1 }, uE: { value: eye } },
+        vertexShader: 'uniform mat4 uTM;\nvarying vec4 vU;\nvarying vec3 vW;\nvoid main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vU = uTM * w; gl_Position = projectionMatrix * viewMatrix * w; }',
+        fragmentShader: '#include <common>\nuniform sampler2D tD;\nuniform float uK;\nuniform vec3 uE;\nvarying vec4 vU;\nvarying vec3 vW;\nfloat h2(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }\nfloat vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h2(i), h2(i + vec2(1.0, 0.0)), f.x), mix(h2(i + vec2(0.0, 1.0)), h2(i + vec2(1.0, 1.0)), f.x), f.y); }\n'
+          + 'void main() { vec3 V = uE - vW; float D = length(V); V /= D; float gz = 1.0 - clamp(V.y, 0.0, 1.0), F = 0.045 + 0.955 * pow(gz, 3.6); vec2 p = vW.xz;\n'
+          + '  float pud = smoothstep(0.50, 0.66, vn(p * vec2(0.34, 0.62) + 7.3) * 0.62 + vn(p * vec2(1.1, 1.7)) * 0.27 + vn(p * 5.3) * 0.11), nr = 1.0 / (1.0 + D * 0.35);\n'
+          + '  vec2 gr = vec2(vn(p * 46.0) + vn(p * 97.0 + 3.1) - 1.0, vn(p * 51.0 + 9.7) + vn(p * 113.0) - 1.0) * nr + (vec2(vn(p * 7.0), vn(p * 7.0 + 4.0)) - 0.5) * 0.35; vec2 uv = vU.xy / vU.w; float rough = mix(1.0, 0.05, pud);\n'
+          + '  vec3 c = vec3(0.0); float w = 0.0; float jt = h2(gl_FragCoord.xy * 0.731) - 0.5; for (int i = 0; i < 9; i++) { float s = (float(i) - 4.0 + jt * rough) / 4.0, k = exp(-s * s * 1.6); vec2 o = vec2(gr.x * 0.010 * rough + s * 0.0022 * rough, s * mix(0.012, 0.085, rough) * rough + gr.y * mix(0.0008, 0.022, rough)); c += min(texture2D(tD, clamp(uv + o, 0.002, 0.998)).rgb, vec3(3.0)) * k; w += k; } c /= w;\n'
+          + '  float al = mix(0.52, 1.0, pud) * F * 1.25; gl_FragColor = vec4(c * al * uK, 1.0);\n  #include <tonemapping_fragment>\n  #include <colorspace_fragment>\n}' });
+      mats.push(mat); const m = new THREE.Mesh(g, mat); m.name = "the wet road's mirror"; m.position.set(LOB.x, GY_ROAD + 0.009, (ST.road[0] + ST.road[1]) / 2); m.renderOrder = 2; m.visible = false; m.frustumCulled = false; gL.add(m); RMIR.mesh = m;
+      const draw = (renderer, sc, camera) => { if (MIR.busy || !camera.isPerspectiveCamera) return; renderer.getDrawingBufferSize(RMIR.sz); const w = Math.max(64, Math.round(RMIR.sz.x * 0.5)), h = Math.max(64, Math.round(RMIR.sz.y * 0.5)); if (RMIR.rt.width !== w || RMIR.rt.height !== h) RMIR.rt.setSize(w, h);
+        at.set(0, GY_ROAD, 0); eye.setFromMatrixPosition(camera.matrixWorld); if (eye.y <= GY_ROAD + 0.02) return; rot.extractRotation(camera.matrixWorld); lookP.set(0, 0, -1).applyMatrix4(rot).add(eye); up.set(0, 1, 0).applyMatrix4(rot).reflect(N);
+        cam.position.set(eye.x, 2 * GY_ROAD - eye.y, eye.z); cam.up.copy(up); lookP.y = 2 * GY_ROAD - lookP.y; cam.lookAt(lookP); cam.near = camera.near; cam.far = camera.far; cam.updateMatrixWorld(); cam.projectionMatrix.copy(camera.projectionMatrix); cam.projectionMatrixInverse.copy(camera.projectionMatrixInverse);
+        tm.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1).multiply(cam.projectionMatrix).multiply(cam.matrixWorldInverse);
+        pl.setFromNormalAndCoplanarPoint(N, at); pl.applyMatrix4(cam.matrixWorldInverse); clip.set(pl.normal.x, pl.normal.y, pl.normal.z, pl.constant); const P = cam.projectionMatrix.elements; q.x = (Math.sign(clip.x) + P[8]) / P[0]; q.y = (Math.sign(clip.y) + P[9]) / P[5]; q.z = -1.0; q.w = (1.0 + P[10]) / P[14]; clip.multiplyScalar(2.0 / clip.dot(q)); P[2] = clip.x; P[6] = clip.y; P[10] = clip.z + 1.0 - 0.003; P[14] = clip.w;
+        MIR.busy = true; m.visible = false; const wv = WET.mesh && WET.mesh.visible; if (WET.mesh) WET.mesh.visible = false; const prevT = renderer.getRenderTarget(), au = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false;
+        try { renderer.setRenderTarget(RMIR.rt); renderer.state.buffers.depth.setMask(true); if (renderer.autoClear === false) renderer.clear(); renderer.render(sc, cam); } finally { renderer.setRenderTarget(prevT); renderer.shadowMap.autoUpdate = au; m.visible = true; if (WET.mesh) WET.mesh.visible = wv; MIR.busy = false; const vp = camera.viewport; if (vp !== undefined) renderer.state.viewport(vp); } };
+      m.onBeforeRender = draw; }
+    function roadMirror(on) { RMIR.on = !!on; if (RMIR.mesh) RMIR.mesh.visible = RMIR.on; }
     function wetTick(E) {
       const im = WET.mesh; if (!im) return;
-      const e = E.y - GY_ROAD, lk = lightK('street');
+      const e = E.y - GY_ROAD, lk = lightK('street') * (RMIR.on ? smo(c01((e - 1.1) / 2.6)) : 1);
       let n = 0;
       const lay = (s) => {
         if (n >= WET.max) return;
@@ -6184,7 +6245,7 @@
         const h = s.y - GY_ROAD; if (h <= 0.05) return;
         let k = s.k * (1 - Math.max(0, Math.min(1, (D - 50) / 45)));
         if (s.f) { const dot = -(s.f[0] * dx + s.f[1] * dz) / D; k *= 0.12 + 0.88 * Math.pow(Math.max(0, dot), 0.6); }
-        if (!s.own) k *= lk;
+        k *= s.own ? (RMIR.on ? smo(c01((e - 1.1) / 2.6)) : 1) : lk;
         if (k < 0.01) return;
         const ux = dx / D, uz = dz / D, dm = D * e / (e + h), dn = Math.max(0.5, (dm - 0.12 * D) / 0.88), L = Math.max(0.5, D - dn), dc = (D + dn) / 2;
         _wp.set(E.x + ux * dc, GY_ROAD + 0.012, E.z + uz * dc);
@@ -6273,7 +6334,7 @@
          nears the porch. A walker would need a walk laid on these bodies (tools/retarget.mjs), not done) */
       /* as the crane comes down: a woman at a shop's front on the near pavement, a young man under an awning across the road,
          an auntie at a shop's front further down it */
-      { who: 'devb', kind: 'stand', x: LOB.x - 140, y: GY_DRIVE, z: SHOPH.near + 1.1, ry: 0.35, phase: 3.1 },
+      { who: 'devb', kind: 'stand', x: LOB.x - 143.6, y: GY_DRIVE, z: ST.drive[1] - 2.25, ry: 0.15, phase: 3.1 },     // (22 Dec 2026: at the first noodle cart, waiting for her bowl)
       /* (R65: he walks the far pavement toward the hotel, as the cab does, 1.6 m in from its kerb, and the crane passes him: at
          the film's start 15 m along his way) */
       { who: 'devc', kind: 'walk', y: GY_DRIVE, path: [[LOB.x - 150, PFAR + 0.2], [LOB.x - 70, PFAR + 0.2]], phase: 11.5, gap: 30 },
@@ -6368,7 +6429,10 @@
        The people in it are lit by the very same (CABGLSL, c_cast.js cabSkin): each lamp's light six ways where they sit, and the same moving patches */
     const CAB = { z: ST.road[0] + 2.3, eye: [0.38, 1.25, 0.86], her: [-0.39, 1.2, 0.9], him: [0.39, 1.24, 0.9], drv: [0.4, 1.23, -0.04],
                   inv: { value: new THREE.Matrix4() }, C: { value: [] }, W: { value: [] }, LP: { value: [new THREE.Vector3(0, 6, -9), new THREE.Vector3(0, 6, 9)] }, LC: { value: [new THREE.Vector3(), new THREE.Vector3()] },
-                  win: { value: null }, eyeV: { value: new THREE.Vector3() }, tm: { value: 0 }, scale: [1, 1, 1, 1, 1, 1, 1, 1], cube: null, x: 0, th: 0, ready: false, phone: 0, brake: 0, train: 0 };
+                  win: { value: null }, eyeV: { value: new THREE.Vector3() }, tm: { value: 0 }, scale: [1, 1, 1, 1, 1, 1, 1, 1], cube: null, x: 0, th: 0, ready: false, phone: 0, brake: 0, train: 0,
+      /* (each one's own place in it, his feet's point in the cabin's frame: solved by contact on their posed skin, tools/probes/e5c5cabseat.mjs) and the
+         light's balance: the windows' (`amb`), the street lamps' patches (`lamp`), the instruments' and the meter's */
+      seats: { cheryl: [-0.39, 0.129, 0.978], zavier: [0.39, 0.010, 0.907], driver: [0.39, -0.016, -0.011] }, g: { amb: 2.0, side: 1.15, lamp: 0.28, dash: 1.0, meter: 0.45, phone: 0.72 } };
     for (let i = 0; i < 8; i++) CAB.C.value.push(new THREE.Vector3()); for (let i = 0; i < 5; i++) CAB.W.value.push(new THREE.Vector3());
     const cabG = new THREE.Group(); cabG.name = "the taxi's cabin (F0)"; cabG.visible = false; gL.add(cabG);
     /* how far a way from a point of the cabin is open to the night (0..1): through the side windows, the windscreen, the rear glass */
@@ -6385,12 +6449,13 @@
         + 'void main() { vU = uv; vec4 w = modelMatrix * vec4(position, 1.0); vP = (uCabInv * w).xyz; vN = mat3(uCabInv) * (mat3(modelMatrix) * normal); vA = _l0 * _l0; vB = _l1 * _l1; gl_Position = projectionMatrix * viewMatrix * w; }',
       fragmentShader: '#include <common>\nuniform sampler2D uMap;\nuniform sampler2D uNr;\nuniform vec3 uC[8];\nuniform vec3 uW[5];\nuniform vec3 uEye;\nvarying vec2 vU;\nvarying vec3 vP;\nvarying vec3 vN;\nvarying vec4 vA;\nvarying vec4 vB;\n' + CABGLSL
         + 'float bn(vec3 N, vec3 G, vec3 d) { return (0.40 + max(dot(N, d), 0.0)) / (0.40 + max(dot(G, d), 0.0)); }\n'
-        + 'void main() {\n  vec4 T = texture2D(uMap, vU); vec3 q = texture2D(uNr, vU).rgb; vec3 V = normalize(uEye - vP), G = normalize(vN); if (dot(G, V) < 0.0) G = -G;\n'
+        + 'void main() {\n  vec4 T = texture2D(uMap, vU); T.a = clamp((1.0 - T.a) / 0.9, 0.0, 1.0); vec3 q = texture2D(uNr, vU).rgb; vec3 V = normalize(uEye - vP), G = normalize(vN); if (dot(G, V) < 0.0) G = -G;\n'
         + '  vec3 p0 = dFdx(vP), p1 = dFdy(vP); vec2 s0 = dFdx(vU), s1 = dFdy(vU); vec3 b1 = cross(p1, G), b0 = cross(G, p0), Tx = b1 * s0.x + b0 * s1.x, Ty = b1 * s0.y + b0 * s1.y; float dm = max(dot(Tx, Tx), dot(Ty, Ty)), sc = dm == 0.0 ? 0.0 : inversesqrt(dm) * (dot(cross(p0, p1), G) < 0.0 ? -1.0 : 1.0);\n'
         + '  vec2 m = q.xy * 2.0 - 1.0; vec3 N = normalize(Tx * (m.x * sc) + Ty * (m.y * sc) + G * sqrt(max(0.05, 1.0 - dot(m, m))));\n'
         + '  vec3 E = uC[0] * vA.x * bn(N, G, vec3(-1.0, 0.0, 0.0)) + uC[1] * vA.y * bn(N, G, vec3(1.0, 0.0, 0.0)) + uC[2] * vA.z * bn(N, G, vec3(0.0, 0.2, -0.98)) + uC[3] * vA.w * bn(N, G, vec3(0.0, 0.2, 0.98)) + uC[4] * vB.x * bn(N, G, vec3(0.0, 1.0, 0.0)) + uC[5] * vB.y + uC[6] * vB.z + uC[7] * vB.w;\n'
         + '  float ro = clamp(q.b, 0.06, 1.0), al = ro * ro, sm = 1.0 - ro, nv = max(dot(N, V), 1e-3); vec3 F0 = mix(vec3(0.04), T.rgb, T.a), F = F0 + (max(vec3(sm), F0) - F0) * pow(1.0 - nv, 5.0), S = vec3(0.0);\n'
         + '  for (int i = 0; i < 2; i++) { vec3 l = uLP[i] - vP; float d2 = dot(l, l); l *= inversesqrt(d2); float nl = dot(N, l); if (nl > 0.0) { vec3 I = uLC[i] * (nl * 60.0 / d2 * cabOpen(vP, l)); E += I; vec3 h = normalize(l + V); float nh = max(dot(N, h), 0.0), D = al / max(1e-4, (nh * nh * (al * al - 1.0) + 1.0)); S += I * F * min(D * D * 0.25, 30.0); } }\n'
+        + '  E /= 1.0 + 2.6 * max(0.0, dot(E, vec3(0.30, 0.55, 0.15)) - 0.12);\n'     // (a film's shoulder: a shelf under the rear glass never burns out white behind them)
         + '  vec3 R = reflect(-V, N); float ws = cabSide(vP, R), wf = R.z < 0.0 ? cabFront(vP, R) : 0.0, wb = R.z >= 0.0 ? cabBack(vP, R) : 0.0, up = smoothstep(-0.1, 0.35, R.y);\n'
         + '  vec3 sees = (R.x < 0.0 ? uW[0] : uW[1]) * (ws * (1.0 - 0.55 * up)) + uW[2] * wf + uW[3] * wb; S += F * mix(E * 0.55, sees + E * 0.18, sm * sm);\n'
         + '  vec3 c = T.rgb * (1.0 - T.a) * E + S; vec2 px = vec2(vU.x * 4096.0, vU.y * 2048.0);\n'
@@ -6423,6 +6488,8 @@
         + '  vec3 E = uW[0] * (0.30 + 0.70 * max(-N.x, 0.0)) + vec3(0.012, 0.014, 0.022) * (0.5 + 0.5 * N.y); vec3 env = uW[0] * 1.5 * smoothstep(-0.25, 0.05, R.y) * (1.0 - smoothstep(0.35, 0.9, R.y)) + vec3(0.02, 0.024, 0.04); vec3 S = env * f;\n'
         + '  for (int i = 0; i < 2; i++) { vec3 l = uLP[i] - vP; float d2 = dot(l, l); l *= inversesqrt(d2); float k = 60.0 / d2, nl = max(dot(N, l), 0.0), nh = max(dot(N, normalize(l + V)), 0.0); E += uLC[i] * nl * k; S += uLC[i] * k * nl * (pow(nh, 420.0) * 9.0 + pow(nh, 40.0) * 0.25); }\n'
         + '  gl_FragColor = vec4(b * E + S, 1.0);\n  #include <tonemapping_fragment>\n  #include <colorspace_fragment>\n}' });
+    /* (R76, 22 Dec 2026) his backpack (the one he puts on his rack upstairs) stood on the seat between them: two friends travelling, each at their own window */
+    if (have(WK.bag)) place('cabBag', WK.bag, 0.02, 0.53, 0.90, 0.12, { parent: cabG, h: 0.56, done: (m) => { CAB.bag = m; if (CAB.onBag) CAB.onBag(m); } });
     { const g = place('cab', 'w55cab', 0, 0, 0, 0, { parent: cabG, done: (m) => { const mc = cabMat(), ud = m.userData && m.userData.lamps ? m.userData : (m.children[0] && m.children[0].userData.lamps ? m.children[0].userData : null); let d = ud;
         m.traverse(o => { if (!d && o.userData && o.userData.lamps) d = o.userData; });
         m.traverse(o => { if (!o.isMesh) return; const s = o.material, nm = (s && s.name) || o.name; o.castShadow = o.receiveShadow = false; o.frustumCulled = false;
@@ -6435,21 +6502,20 @@
     /* WHAT THE CABIN'S LAMPS ARE, a moment at a time. The shops on her side, each front its own colour as wide as a shophouse (5.5 m), the
        next one's taking over as it goes by; the far side of the road with a car's headlamps coming the other way; the road ahead, red
        when the driver brakes; the headlamps behind; the sky; the dash and the meter; her phone. `under` 0..1 the porch's lit soffit over it */
-    const SHOPGLOW = [[0.95, 0.80, 0.55], [0.30, 0.75, 1.0], [1.0, 0.30, 0.45], [0.20, 0.24, 0.32], [1.0, 0.62, 0.22], [0.35, 1.0, 0.55], [0.24, 0.24, 0.30], [0.95, 0.88, 0.76], [1.0, 0.25, 0.75], [0.26, 0.30, 0.42]];
-    const LAMPX = (i) => LOB.x - 187.5 + 25 * i, _cbA = [0, 0, 0];
-    const h1c = (n) => { const x = Math.sin(n * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };
-    function shopGlow(x, out) { const f = (x - LOB.x) / 5.5, i = Math.floor(f), k = smo(c01((f - i - 0.38) / 0.24)), a = SHOPGLOW[Math.floor(h1c(i) * SHOPGLOW.length)], b = SHOPGLOW[Math.floor(h1c(i + 1) * SHOPGLOW.length)]; for (let c = 0; c < 3; c++) out[c] = a[c] + (b[c] - a[c]) * k; return out; }
+    /* what the row on the taxi's side gives a face at its window, x along the street: every lit shopfront and hanging sign there, by the share of the
+       window's view it fills (a front `w` to each side, 5.4 m away), so the light on her is the shop going by */
+    function shopGlow(x, out) { out[0] = out[1] = out[2] = 0; for (const q of STREETGLOW) { if (q.f < 0) continue; const d = q.x - x; if (d > 16 || d < -16) continue; const a = (d - q.w) / 5.4, b = (d + q.w) / 5.4, k = (b / Math.sqrt(1 + b * b) - a / Math.sqrt(1 + a * a)) * 1.35 / (1 + (d / 9) * (d / 9)); out[0] += q.c[0] * k; out[1] += q.c[1] * k; out[2] += q.c[2] * k; } return out; }
     function cabLight(x, t, under = 0) {
-      const C = CAB.C.value, S = CAB.scale, W = CAB.W.value, o = 1 - under, set = (i, r, g, b) => C[i].set(r * S[i], g * S[i], b * S[i]);
-      shopGlow(x + 0.4, _cbA); const br = 0.26 * o; W[0].set(_cbA[0] * br + 0.55 * under, _cbA[1] * br + 0.44 * under, _cbA[2] * br + 0.30 * under); set(0, W[0].x, W[0].y, W[0].z);
-      const n = Math.floor(t / 3.7), pass = Math.exp(-Math.pow((t - n * 3.7 - 0.8 - h1c(n) * 2.0) / 0.42, 2)) * o; W[1].set(0.055 + 0.34 * pass, 0.068 + 0.33 * pass, 0.095 + 0.30 * pass); set(1, W[1].x, W[1].y, W[1].z);
-      const bk = CAB.brake; W[2].set(0.13 * o + 0.42 * bk + 0.5 * under, 0.12 * o + 0.02 * bk + 0.42 * under, 0.15 * o + 0.02 * bk + 0.30 * under); set(2, W[2].x, W[2].y, W[2].z);
-      const hb = 0.8 + 0.2 * Math.sin(t * 0.9) * Math.sin(t * 2.3 + 1.0); W[3].set(0.21 * hb * o + 0.1 * under, 0.19 * hb * o + 0.09 * under, 0.165 * hb * o + 0.07 * under); set(3, W[3].x, W[3].y, W[3].z);
+      const C = CAB.C.value, S = CAB.scale, W = CAB.W.value, o = 1 - under, G = CAB.g, GN = [G.amb * (1 + (G.side - 1) * o), G.amb, G.amb, G.amb, G.amb, G.dash, G.meter, G.phone], set = (i, r, g, b) => C[i].set(r * S[i] * GN[i], g * S[i] * GN[i], b * S[i] * GN[i]);
+      shopGlow(x + 0.4, _cbA); const br = 0.40 * o; W[0].set(0.030 * o + _cbA[0] * br + 0.55 * under, 0.026 * o + _cbA[1] * br + 0.44 * under, 0.030 * o + _cbA[2] * br + 0.30 * under); set(0, W[0].x, W[0].y, W[0].z);
+      const n = Math.floor(t / 3.7), pass = Math.exp(-Math.pow((t - n * 3.7 - 0.8 - h1c(n) * 2.0) / 0.42, 2)) * o; W[1].set(0.085 + 0.40 * pass, 0.105 + 0.38 * pass, 0.150 + 0.34 * pass); set(1, W[1].x, W[1].y, W[1].z);
+      const bk = CAB.brake; W[2].set(0.095 * o + 0.42 * bk + 0.5 * under, 0.060 * o + 0.02 * bk + 0.42 * under, 0.070 * o + 0.02 * bk + 0.30 * under); set(2, W[2].x, W[2].y, W[2].z);
+      const hb = 0.8 + 0.2 * Math.sin(t * 0.9) * Math.sin(t * 2.3 + 1.0); W[3].set(0.135 * hb * o + 0.1 * under, 0.118 * hb * o + 0.09 * under, 0.092 * hb * o + 0.07 * under); set(3, W[3].x, W[3].y, W[3].z);
       /* (a train going over: its lit windows one after another, slowly enough to be easy on the eyes, from above and the road's side) */
-      const tn = CAB.train * (0.55 + 0.45 * Math.sin(t * 2 * Math.PI * 2.4)); W[1].x += 0.20 * tn; W[1].y += 0.25 * tn; W[1].z += 0.30 * tn; set(1, W[1].x, W[1].y, W[1].z);
+      const tn = CAB.train * (0.55 + 0.45 * Math.sin(t * 2 * Math.PI * 2.4)); W[1].x += 0.40 * tn; W[1].y += 0.47 * tn; W[1].z += 0.54 * tn; set(1, W[1].x, W[1].y, W[1].z);
       set(4, 0.030 + 0.10 * under + 0.10 * tn, 0.036 + 0.085 * under + 0.125 * tn, 0.055 + 0.06 * under + 0.155 * tn); set(5, 0.16, 0.24, 0.34); set(6, 0.42, 0.045, 0.03); const ph = CAB.phone; set(7, 0.55 * ph, 0.68 * ph, 0.9 * ph); W[4].set(0.95, 1.5, 0);
       /* the two street lamps nearest on her kerb: 7.6 m up, on their arms over the lane */
-      const f0 = (x - LAMPX(0)) / 25, i0 = Math.floor(f0); for (let j = 0; j < 2; j++) { const lx = LAMPX(i0 + j), d = Math.abs(lx - x), k = (1 - smo(c01((d - 14) / 9))) * o; CAB.LP.value[j].set(lx, GY_DRIVE + 7.6, ST.road[0] + 0.7).applyMatrix4(CAB.inv.value); CAB.LC.value[j].set(1.15 * k, 0.70 * k, 0.32 * k); }
+      const f0 = (x - LAMPX(0)) / 25, i0 = Math.floor(f0); for (let j = 0; j < 2; j++) { const lx = LAMPX(i0 + j), d = Math.abs(lx - x), k = (1 - smo(c01((d - 14) / 9))) * o; CAB.LP.value[j].set(lx, GY_DRIVE + 7.6, ST.road[0] + 0.7).applyMatrix4(CAB.inv.value); CAB.LC.value[j].set(1.15 * k * G.lamp, 0.72 * k * G.lamp, 0.36 * k * G.lamp); }
       CAB.tm.value = t;
     }
     /* THE CABIN AT ITS PLACE ON THE ROAD: x along the street, heading th (0: +x, toward the hotel). null hides it */
@@ -6622,7 +6688,7 @@
     /* (build 7) his backpack on 914's rack, from the moment he puts it down (the play derives it from its ledger every frame) */
     function bagOn(on) { const g = ROOMS.r914 && ROOMS.r914.bagG; if (g && g.visible !== !!on) g.visible = !!on; }
     const WORLD = { things, look: worldLook, lookName: () => lookNameW, light: worldLight, gradeOver: worldGradeOver, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, lobbyDoors, liftCall, liftNum, lampK, lampsAll,
-                    curtainsAt, mirrorAt, mirrorPose, mirrorFx, FLOORS, ROOMS, LOBCHAIR, bagOn, taxi: taxiG, bkScreen, taxiAt, cabAt, cabWorld, cabEye, CAB, CABGLSL, TAXI_REST, streetTraffic, streetPeople, streetPeopleRead, mirrorMarks, tvStatic, glimmer,
+                    curtainsAt, mirrorAt, mirrorPose, mirrorFx, FLOORS, ROOMS, LOBCHAIR, bagOn, taxi: taxiG, bkScreen, taxiAt, cabAt, cabWorld, cabEye, CAB, CABGLSL, roadMirror, TAXI_REST, streetTraffic, streetPeople, streetPeopleRead, mirrorMarks, tvStatic, glimmer,
                     skyTrain: (x) => { SKYTRAIN.auto = x == null; if (x != null) skyTrainAt(x); },
                     /* (R33's F2) the train in the city through the ninth floor's windows: its crossing held at u (0 its head entering
                        at the band's right end, 1 gone at the left), null back to its own clock */
@@ -8496,7 +8562,9 @@
       clerk: { rest: 'Idle_3', walk: 'Idle_3', talk: 'Idle_3' },
       /* THE TAXI'S DRIVER (M7, the opening's back seat): e4devh's near body as it is (WORLD_REUSE), his file's own Idle_3,
          seated by the cabin's own place (c_yfilm.js seatF); seen only from behind */
-      driver: { rest: 'Idle_3', walk: 'Idle_3', talk: 'Idle_3' },
+      /* (R69, 22 Dec 2026: he was a standing man drawn down to the seat's height, his shirt through his own seat) sat: the library's seated take on his rig, its stretch
+         with both hands low in front of him, as on a wheel's lower half */
+      driver: { rest: 'Sitting_Answering_Questions', walk: 'Sitting_Answering_Questions', talk: 'Sitting_Answering_Questions' },
       /* ZAVIER HIMSELF (R73, 22 Dec 2026: "Ok show zavier, using the same model as the one in the nine prai fight"): episode 4 chapter
          5's own body (p5zavier's near skin, its full one with a face that moves, tools/face), his takes that fight's Idle_3 and
          Walking and the library's laid on his rig (tools/retarget.mjs same --align --hips). Seen in the films only; play is his eyes */
@@ -8516,7 +8584,7 @@
     }
     cast.cheryl = castOne('cheryl', 'p55cheryl', at0('hers', 'cheryl'));
     cast.clerk = castOne('clerk', 'p55clerk', null);
-    cast.driver = castOne('driver', 'e4devh', null);
+    cast.driver = castOne('driver', 'p55drv', null);
     cast.zavier = castOne('zavier', 'p55zav', null);
 
     /* ================================================================ THE WORLD'S PHASES (the hooks: c_play.js book() and
@@ -8581,10 +8649,15 @@
           + '  float rim = pow(1.0 - max(dot(n, v), 0.0), 4.0); S += E * rim * 0.35;\n'
           + '  for (int i = 0; i < 2; i++) { vec3 l = uLP[i] - vCabP; float d2 = dot(l, l); l *= inversesqrt(d2); float nl = dot(n, l); vec3 w = clamp((vec3(nl) + vec3(0.34, 0.20, 0.14)) / vec3(1.34, 1.20, 1.14), 0.0, 1.0); float o = cabOpen(vCabP, l) * 60.0 / d2; E += uLC[i] * w * o; S += uLC[i] * o * (0.05 * pow(max(dot(n, normalize(l + v)), 0.0), 26.0) + rim * max(nl + 0.25, 0.0) * 0.22); }\n'
           + '  reflectedLight.indirectDiffuse += diffuseColor.rgb * E * uCabOn; reflectedLight.indirectSpecular += S * uCabOn; }'); };
+    /* a thing lying in the cabin (her bag on the seat between them), lit there as the people are: by the lap's light of the seat named */
+    const cabProps = [];
+    function cabProp(g, w) { const U = cabU(); g.traverse(o => { if (!o.isMesh) return; for (const m of [].concat(o.material)) { const prev = m.onBeforeCompile; m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); cabSkin.call(this, sh, U); }; m.customProgramCacheKey = () => 'cabProp'; m.needsUpdate = true; } }); cabProps.push({ U, w }); }
+    WORLD.CAB.onBag = (m) => cabProp(m, 'her'); if (WORLD.CAB.bag) WORLD.CAB.onBag(WORLD.CAB.bag);
     /* who sits in it this frame: `list` { cheryl: 'her', driver: 'drv', zavier: 'him' }; null for nobody */
     function cabPeople(list) {
-      const K = WORLD.CAB; for (const n in cast) { const P = cast[n]; if (!P || !P.cabU) continue; const w = list && list[n], cu = w && K.cube && K.cube[w]; P.cabU.on.value = cu ? 1 : 0; if (!cu) continue;
-        for (const [a, q] of [[P.cabU.a0.value, cu[0]], [P.cabU.a1.value, cu[1]]]) for (let i = 0; i < 6; i++) { a[i].set(0, 0, 0); for (let l = 0; l < 8; l++) { const c = K.C.value[l], s = K.scale[l] || 1, k = q[l][i] / s; a[i].x += c.x * k; a[i].y += c.y * k; a[i].z += c.z * k; } } }
+      const K = WORLD.CAB, L = []; for (const n in cast) { const P = cast[n]; if (P && P.cabU) L.push([P.cabU, list && list[n]]); } for (const q of cabProps) L.push([q.U, list && q.w]);
+      for (const [U, w] of L) { const cu = w && K.cube && K.cube[w]; U.on.value = cu ? 1 : 0; if (!cu) continue;
+        for (const [a, q] of [[U.a0.value, cu[0]], [U.a1.value, cu[1]]]) for (let i = 0; i < 6; i++) { a[i].set(0, 0, 0); for (let l = 0; l < 8; l++) { const c = K.C.value[l], s = K.scale[l] || 1, k = q[l][i] / s; a[i].x += c.x * k; a[i].y += c.y * k; a[i].z += c.z * k; } } }
     }
     /* each place's rim (its colour from behind) and key (the lamp's warmth), as the plan's 4.4 colours them: warm rooms and
        corridors, the city's blue through the glass, the street's teal and sodium, the morning's daylight */
@@ -9728,6 +9801,28 @@
       seatLiftAt(P, T0, t);
       if (look) lookNow(P, look, 1, reach, 0);
     }
+    /* (R69, R73) SEATED IN THE NEW CABIN: each at his own place in it (b_world.js CAB.seats), the same all through, so the take's own small moves are
+       seen (seatF pins the head's height every frame, which made the body move under a still head) */
+    /* (R75) THE NECK UPRIGHT UNDER THE HEAD: the borrowed seated take leans it to one side and rocks it. After the look, the head's roll is brought upright by
+       `up` about the way it faces, and the neck laid again from the body's own bind over the chest, turned a third of the head's own turn, as a neck goes: the take's
+       lean and rocking are out of it. `sway` a small living movement (radians: turn, nod, tip) */
+    const _huF = new THREE.Vector3(), _huU = new THREE.Vector3(), _huD = new THREE.Vector3(), _huX = new THREE.Vector3(), _huQ = new THREE.Quaternion(), _huH = new THREE.Quaternion(), _huN = new THREE.Quaternion(), _huC = new THREE.Quaternion(), _huI = new THREE.Quaternion(), _huE = new THREE.Euler();
+    function headUp(P, up, sway) {
+      if (!P || !P.ready || !P.head || !P.headRest) return; const head = P.head, neck = neckOf(P), chest = neck && neck.parent; if (!P.lkSave || !P.lkSave.on) lookSave(P);     // (laid over a look: saved once, or the look would be put back)
+      P.group.updateWorldMatrix(true, true); head.getWorldQuaternion(_huH); _huF.set(0, 0, 1).applyQuaternion(P.headRest).applyQuaternion(_huH).normalize(); _huU.set(0, 1, 0).applyQuaternion(P.headRest).applyQuaternion(_huH).normalize();
+      _huD.set(0, 1, 0).addScaledVector(_huF, -_huF.y); if (_huD.lengthSq() > 0.05) { _huD.normalize(); _huH.premultiply(_huQ.setFromAxisAngle(_huF, Math.atan2(_huF.dot(_huX.crossVectors(_huU, _huD)), _huU.dot(_huD)) * (up || 0))); }
+      const cr = chest && boneRest(P, chest), nr = neck && boneRest(P, neck), hr = boneRest(P, head); if (!cr || !nr || !hr) { head.parent.getWorldQuaternion(_huN); head.quaternion.copy(_huN.invert().multiply(_huH)); return; }
+      if (sway) _huH.multiply(_huQ.copy(hr)).multiply(_huC.setFromEuler(_huE.set(sway[1], sway[0], sway[2]))).multiply(_huQ.invert());
+      chest.getWorldQuaternion(_huC); _huC.multiply(cr);                                     // (the chest's turn since its bind: what the neck and the head would each have with nothing done)
+      _huN.copy(_huH).multiply(hr).multiply(_huQ.copy(_huC).invert()); if (_huN.w < 0) _huN.set(-_huN.x, -_huN.y, -_huN.z, -_huN.w);     // (how far the head has gone from there, in the world)
+      _huI.identity().slerp(_huN, 0.36); _huN.copy(_huI).multiply(_huC).multiply(_huQ.copy(nr).invert());
+      chest.getWorldQuaternion(_huQ); neck.quaternion.copy(_huQ.invert().multiply(_huN)); head.quaternion.copy(_huN.invert().multiply(_huH));
+    }
+    function cabSeat(P, nm, t, look, reach, take, up) {
+      if (!P) return; const K = WORLD.CAB, q = K.seats[nm]; seatLiftOff(P); const w = WORLD.cabWorld(q), ry = Math.PI / 2 - K.th;
+      P.hidden = false; put(P, w.x, w.z, ry, w.y); if (P.ready) P.group.visible = true; if (P.acts && P.acts[take]) pose(P, take, t, true);
+      P.group.updateWorldMatrix(true, true); seatLiftAt(P, take, t); if (look) lookNow(P, look, 1, reach, 0); headUp(P, up || 0, up ? [0.012 * Math.sin(t * 0.83 + q[0] * 9), 0.010 * Math.sin(t * 1.61 + q[0] * 5) + 0.006 * Math.sin(t * 8.6), 0.012 * Math.sin(t * 1.13 + q[0] * 7)] : null);
+    }
     /* (R12) THE SEATS' OWN NUMBERS, measured: `cabF` how far along the way she faces her seated take (Sit_Cab) sits in the
        cab's back seat (tools/probes/e5c5cab.mjs: 0 crossings with the seat at 0.3 m, 300 to 7,400 nearer); `dozeDy` up and
        `dozeDf` along the way the armchair faces for her sleeping take, Sleep_Chair, solved by contact (tools/probes/e5c5seat.mjs
@@ -9800,14 +9895,17 @@
       if (base >= k && base > 1e-3) lookNow(P, 'lens', base, reach, 0.03);
       else if (k > 1e-3 && at) lookNow(P, at, k, reach, 0.03);
     }
-    /* (R69, R74) A HEAD'S WAY THROUGH A SCENE: `seq` [[from, name], ...] the places it looks at (`places` name -> a point), each turn eased
-       over `s` seconds, the way between two taken round the head as a neck turns; a world point, a function of the clock */
-    const CABDARK = { rim: [0, 0, 0], key: [0, 0, 0], side: 1 }, _hsP = new THREE.Vector3();
-    function headTo(P, seq, places, t, s) {
-      if (!P || !P.ready || !P.head) return null; let i = 0; while (i < seq.length - 1 && t >= seq[i + 1][0]) i++;
-      P.head.getWorldPosition(_hsP); const H = [_hsP.x, _hsP.y + 0.08, _hsP.z], dir = (n) => { const q = places[n](), d = [q[0] - H[0], q[1] - H[1], q[2] - H[2]], l = Math.hypot(d[0], d[1], d[2]) || 1; return [d[0] / l, d[1] / l, d[2] / l]; };
-      let d = dir(seq[i][1]); if (i > 0) { const k = smo(c01((t - seq[i][0]) / s)); if (k < 1) { const a = dir(seq[i - 1][1]); d = [a[0] + (d[0] - a[0]) * k, a[1] + (d[1] - a[1]) * k, a[2] + (d[2] - a[2]) * k]; const l = Math.hypot(d[0], d[1], d[2]) || 1; d = [d[0] / l, d[1] / l, d[2] / l]; } }
-      return [H[0] + d[0] * 4, H[1] + d[1] * 4, H[2] + d[2] * 4];
+    /* (R69, R74, R75) A HEAD'S WAY THROUGH A SCENE: `seq` [[from, name], ...] the places it looks at (`places` name -> a point). R75 (22 Dec 2026: "The necks move
+       and bend too much in the car"): as a tired passenger turns, a little and slowly. `lim` is how far the head itself goes to either side of the way its body
+       faces, `ry` (a glance at someone beside one is mostly the eyes'); up and down by less than half; each turn a second and a half and more, by how far it goes; the
+       way between two places through the front, never the long way round. With no `lim`, the place itself: the eyes', a moment ahead of the head */
+    const CABDARK = { rim: [0.05, 0.06, 0.08], key: [0.05, 0.045, 0.04], side: 1 }, _hsP = new THREE.Vector3();
+    function headTo(P, seq, places, t, s, lim, ry = 0) {
+      if (!P || !P.ready || !P.head) return null; P.head.getWorldPosition(_hsP); const H = [_hsP.x, _hsP.y + 0.08, _hsP.z];
+      const ang = (n) => { const q = places[n](), d = [q[0] - H[0], q[1] - H[1], q[2] - H[2]], l = Math.hypot(d[0], d[1], d[2]) || 1; let y = Math.atan2(d[0], d[2]) - ry; y = Math.atan2(Math.sin(y), Math.cos(y)); let p = Math.asin(d[1] / l); if (lim) { y = lim * Math.tanh(y / lim); p = Math.max(-0.32, Math.min(0.10, p * 0.45)); } return [y, p]; };
+      let i = 0; while (i < seq.length - 1 && t >= seq[i + 1][0]) i++; let a = ang(seq[i][1]);
+      if (i > 0) { const b = ang(seq[i - 1][1]), w = lim ? Math.max(s, Math.abs(a[0] - b[0]) / 0.42) : s, k = smo(c01((t - seq[i][0]) / w)); a = [b[0] + (a[0] - b[0]) * k, b[1] + (a[1] - b[1]) * k]; }
+      const y = a[0] + ry, c = Math.cos(a[1]); return [H[0] + Math.sin(y) * c * 4, H[1] + Math.sin(a[1]) * 4, H[2] + Math.cos(y) * c * 4];
     }
     /* (M7) HER PHONE'S LIGHT ON HER FACE (the back seat): a cool light from her lap, laid by her own materials' shader on
        what faces it and by her own paint's colour, so her dark hair stays dark (build 42 added a flat cool emissive to all
@@ -9905,6 +10003,7 @@
       }
     }
     function stubFilm(name, keys, looks, onFrame, post, onEnd) {
+      (F1.keysOf = F1.keysOf || {})[name] = keys;     // (a film's shots, for the lab: tools/probes/lab.mjs)
       return {
         begin(api, s) { F1.s = s; F1.film = name; F1.lit = ''; F1.api = api; noHands(); },
         frame(t) {
@@ -10128,12 +10227,14 @@
          door as she opens it */
       const AT_TURN = CW([-0.75, 1.2, -3.4]), AT_HERDOOR = CW([-0.85, 1.05, 0.25]);
       const _phd = new THREE.Vector3();
-      /* (R73) the two-shot's place between the front seats: a phone's narrow picture stands nearer his side, looking across at her, both in it */
-      const TWOE = () => CW(isNarrow() ? [0.10, 1.24, -0.16] : [0.05, 1.22, -0.10])(), TWOE2 = () => CW(isNarrow() ? [0.08, 1.24, -0.06] : [0.03, 1.22, -0.01])(), TWOA = CW([-0.01, 1.20, 0.92]);
+      /* (a phone's two-shot turns from her to him as he answers her) */
+      const PANP = () => { const u = smo(c01(((F1.t != null ? F1.t : 0) - T.zv55o7 + 0.45) / 0.95)); return CW([lp(-0.37, 0.37, u), lp(1.235, 1.245, u), 0.87])(); };
       /* WHERE EACH OF THEM LOOKS in the cab, from when: a turn of the head eased over most of a second, its eyes there first */
-      const CL = { phone: CW([-0.37, 0.92, 0.42]), win: CW([-2.6, 1.05, -0.5]), him: CW([0.39, 1.31, 0.86]), her: CW([-0.39, 1.27, 0.86]), road: CW([0.12, 1.16, -6.0]), up: CW([-0.9, 3.0, -2.6]), glass: CW([-2.2, 1.15, -2.4]) };
-      const HERL55 = [[-9, 'phone'], [T.ch55o7 - 0.25, 'win'], [T.ch55o7 + 2.5, 'him'], [T.zv55o7 + 1.5, 'win'], [T.ch55o8 - 0.5, 'him'], [T.zv55o8 + 2.0, 'road'], [T.porch + 1.7, 'glass']];
-      const HISL55 = [[-9, 'road'], [T.ch55o7 + 1.0, 'her'], [T.zv55o7 + 1.6, 'road'], [T.ch55o8 + 0.35, 'her'], [T.zv55o8 + 0.7, 'up'], [T.zv55o8 + 2.4, 'her'], [T.porch + 0.8, 'road']];
+      /* (R76, 22 Dec 2026: "They dont really have to look directly at each other, just make it more pensive") each keeps to their own window, tired, thinking; they talk
+         without turning to one another: her eyes from her phone to the shops going by, ahead for the hotel; his out at the road, up to the viaduct as he names the train */
+      const CL = { phone: CW([-0.40, 0.90, 0.44]), win: CW([-2.6, 1.02, -1.3]), far: CW([-0.30, 1.10, -6.0]), glass: CW([-2.0, 1.12, -3.2]), hisWin: CW([2.8, 1.05, -1.5]), low: CW([0.44, 0.84, -1.6]), up: CW([2.6, 1.95, -2.6]), road: CW([0.34, 1.12, -6.0]) };
+      const HERL55 = [[-9, 'phone'], [T.ch55o7 - 1.3, 'win'], [T.ch55o8 - 0.9, 'far'], [T.zv55o8 + 1.6, 'win'], [T.porch + 1.4, 'glass']];
+      const HISL55 = [[-9, 'hisWin'], [T.zv55o7 - 0.5, 'low'], [T.zv55o7 + 2.0, 'hisWin'], [T.zv55o8 - 0.3, 'up'], [T.porch + 0.4, 'road']];
       /* the taxi off the road and into the porch: a curve from the lane to its rest, at the cab's speed slowing to a stop */
       const TR = WORLD.TAXI_REST, P0 = [CX1, CAB.z], P1 = [LOB.x - 12, CAB.z], P2 = [LOB.x - 7.5, TR.z], P3 = [TR.x, TR.z], TD = 5.0;
       const bz = (u, a, b, c, d) => (1 - u) * (1 - u) * (1 - u) * a + 3 * (1 - u) * (1 - u) * u * b + 3 * (1 - u) * u * u * c + u * u * u * d;
@@ -10199,34 +10300,39 @@
          begins ("On one of my trips to Thailand,"); it trails the taxi from behind and above, coming down from 11.5 m to 6.5 m,
          its look on the road 5 m ahead of the taxi; then the cut into its back seat as he says "I travelled with a friend" */
       const T_IN = T.zv55o1 + 1.85;
-      const CRE = () => { const t = F1.t != null ? F1.t : 0, u = c01(t / T_IN); return [cabX(t) - 16 + 3.5 * u, 11.5 - 5.0 * smo(u), PL.ST.road[0] + 0.4 - 0.8 * u]; };
-      const CRA = () => { const t = F1.t != null ? F1.t : 0; return [cabX(t) + 5, 0.5, CAB.z + 0.6]; };
+      /* (R72, 22 Dec 2026: "still not at a cinematic level"; the film's first picture had been a grey street seen from eleven metres up) THE SEASON'S FINALE OPENS
+         ON THE WET ROAD ITSELF: the lens a hand's length off the asphalt between the lanes, the signs of the street hanging in it upside down; the pink taxi goes by close
+         enough to touch, its tail lamps drawn out red in the wet; and the lens rises after it, down the street, until the whole road is under it: one move, no cut */
+      const X0 = cabX(1.15) + 0.9, X1 = cabX(T_IN) - 10.5, RW = (t) => { const w = c01((t - 1.25) / (T_IN - 1.25)); return w * w * (1.45 - 0.45 * w); };
+      const CRE = () => { const t = F1.t != null ? F1.t : 0, u = RW(t); return [lp(X0 + 0.25 * t, X1, u), GY_ROAD + lp(0.30, 5.4, u * (0.55 + 0.45 * u)), lp(CAB.z + 1.74, CAB.z + 0.5, u)]; };
+      const CRA0 = (dz) => () => { const t = F1.t != null ? F1.t : 0, k = smo(c01((t - 1.1) / 2.2)); return [lp(X0 + 17, cabX(t) + 3.2, k), GY_ROAD + lp(1.75, 1.0, k), lp(CAB.z - dz, CAB.z - 0.2, k)]; };
+      const CRA = CRA0(1.6), CRAP = CRA0(3.2);
       /* (R67) the view play begins in, exactly (the spawn, its turn, level, play's own lens): the film ends on it, so the engine
          putting play's view back at the film's end moves nothing, and the title comes up over this very picture */
       const PLAYK = { t: T.end, name: 'mine', eye: [WORLD_AT.spawn.x, EYE, WORLD_AT.spawn.z], yaw: WORLD_AT.spawn.ry, pitch: 0, fp: PLAYFOV1, fd: PLAYFOV1, focus: false };
       const keys = [
-        keyAt(0, 'crane', CRE, CRA, { fp: 64, fd: 52, focus: false }),
-        keyAt(T_IN - 0.01, 'crane', CRE, CRA, { fp: 62, fd: 50, focus: false }),
+        keyAt(0, 'crane', CRE, CRA, { atP: CRAP, fp: 62, fd: 46, focus: false }),
+        keyAt(T_IN - 0.01, 'crane', CRE, CRA, { atP: CRAP, fp: 60, fd: 48, focus: false }),
         /* (R69 to R73, 22 Dec 2026: "The car interior is also no fully built"; "still not at a cinematic level"; "Ok show zavier") THE TAXI
            FILMED AS A SCENE, both of them in it, the cabin real and lit by the street going by (b_world.js CAB): each shot has a reason
            to be where it is, something dark near the lens, and one light that shapes it (docs/V33.0-E5C5-REMAKE.md 2c).
            1 · from the road beside her window, through the rain on it: her face lit by her phone, him a shape beyond her */
-        keyAt(T_IN, 'window', CW([-1.62, 1.24, 0.34]), CW([-0.34, 1.23, 0.92]), { cut: true, fp: 40, fd: 31, focus: false }),
-        keyAt(T.ch55o7 - 0.42, 'window', CW([-1.30, 1.24, 0.52]), CW([-0.34, 1.24, 0.92]), { fp: 38, fd: 29, focus: false }),
-        /* 2 · between the front seats, looking back at the two of them: "Almost midnight, still so many cars." "Always like this." */
-        keyAt(T.ch55o7 - 0.41, 'two', TWOE, TWOA, { cut: true, fp: 60, fd: 47, focus: false }),
-        keyAt(T.ch55o8 - 0.40, 'two', TWOE2, TWOA, { fp: 57, fd: 44, focus: false }),
-        /* 3 · hers alone, past the headrest in front of her: "Is the hotel far?" */
-        keyAt(T.ch55o8 - 0.39, 'hers', CW([0.16, 1.27, 0.20]), CW([-0.36, 1.235, 0.92]), { cut: true, fp: 38, fd: 29 }),
-        keyAt(T.zv55o8 - 0.21, 'hers', CW([0.10, 1.27, 0.26]), CW([-0.36, 1.24, 0.92]), { fp: 36, fd: 27 }),
-        /* 4 · his: "Just by the train line. Nearly there.", the train going over the road, its windows' light across him */
-        keyAt(T.zv55o8 - 0.20, 'his', CW([-0.20, 1.25, 0.24]), CW([0.37, 1.275, 0.92]), { cut: true, fp: 40, fd: 31 }),
-        keyAt(T.porch - 0.02, 'his', CW([-0.13, 1.25, 0.31]), CW([0.37, 1.28, 0.92]), { fp: 37, fd: 28 }),
-        /* 5 · from behind them both, over the back seat: their heads dark at the picture's sides, the garland swinging, the meter; the
-           porch's lights and the lobby's lit glass swing into the windscreen as the cab turns in; "Hotel, khrap." */
-        keyAt(T.porch - 0.01, 'behind', CW([0.0, 1.29, 1.10]), CW([-0.03, 1.13, -2.4]), { cut: true, fp: 60, fd: 47, focus: false }),
-        keyAt(T.dr55o1 + 0.2, 'behind', CW([0.02, 1.27, 0.92]), CW([-0.03, 1.13, -2.4]), { fp: 58, fd: 45, focus: false }),
-        keyAt(T.out - 0.01, 'behind', CW([0.02, 1.26, 0.80]), CW([-0.05, 1.12, -2.4]), { fp: 57, fd: 44, focus: false }),
+        keyAt(T_IN, 'window', CW([-1.66, 1.25, 0.40]), CW([0.02, 1.235, 0.83]), { cut: true, atP: CW([-0.36, 1.235, 0.80]), fp: 38, fd: 28, focus: false }),
+        keyAt(T.ch55o7 - 0.42, 'window', CW([-1.36, 1.25, 0.52]), CW([0.0, 1.235, 0.85]), { ease: 'lin', atP: CW([-0.36, 1.24, 0.81]), fp: 36, fd: 26.5, focus: false }),
+        /* 2 · between the front seats, looking back at the two of them: "Almost midnight, still so many cars." "Always like this." (a phone's narrow
+           picture holds one of them: hers first, turning to him as he answers) */
+        keyAt(T.ch55o7 - 0.41, 'two', CW([0.0, 1.25, -0.34]), CW([0.0, 1.215, 0.9]), { cut: true, atP: PANP, fp: 42, fd: 34, focus: false }),
+        keyAt(T.ch55o8 - 0.40, 'two', CW([0.0, 1.25, -0.27]), CW([0.0, 1.215, 0.9]), { ease: 'lin', atP: PANP, fp: 40, fd: 33, focus: false }),
+        /* 3 · hers alone, turned to her window and the wet lights in it, room in the picture where she looks: "Is the hotel far?", said to the glass */
+        keyAt(T.ch55o8 - 0.39, 'hers', CW([0.17, 1.275, 0.22]), CW([-0.45, 1.235, 0.80]), { cut: true, atP: CW([-0.40, 1.24, 0.85]), fp: 40, fd: 31 }),
+        keyAt(T.zv55o8 - 0.21, 'hers', CW([0.12, 1.275, 0.27]), CW([-0.455, 1.24, 0.80]), { ease: 'lin', atP: CW([-0.40, 1.245, 0.85]), fp: 38.5, fd: 30 }),
+        /* 4 · his, at his own: "Just by the train line. Nearly there.", his eyes going up to the viaduct, its train's lit windows across his face */
+        keyAt(T.zv55o8 - 0.20, 'his', CW([-0.22, 1.255, 0.24]), CW([0.45, 1.255, 0.76]), { cut: true, atP: CW([0.40, 1.255, 0.81]), fp: 41, fd: 32 }),
+        keyAt(T.porch - 0.02, 'his', CW([-0.16, 1.255, 0.29]), CW([0.455, 1.26, 0.77]), { ease: 'lin', atP: CW([0.40, 1.26, 0.81]), fp: 39, fd: 30.5 }),
+        /* 5 · from behind them both, on the shelf under the rear glass: their heads dark at the picture's sides, the garland swinging, the meter; a slow
+           move forward between them as the cab turns in, the porch's lights and the lobby's lit glass swinging into the windscreen; "Hotel, khrap." */
+        keyAt(T.porch - 0.01, 'behind', CW([0.0, 1.25, 1.46]), CW([-0.02, 1.13, -2.4]), { cut: true, fp: 66, fd: 50, focus: false }),
+        keyAt(T.out - 0.01, 'behind', CW([0.0, 1.27, 0.82]), CW([-0.04, 1.13, -2.4]), { ease: 'lin', fp: 60, fd: 45, focus: false }),
         /* (R68) cut on her door's sound: out on the drive, his eyes on the glass doors as she walks to them; then one walk in */
         keyAt(T.out, 'out', fO, AT_DOORS, { cut: true, fp: 62, fd: 54, focus: false }),
         keyAt(o0 + 1.6, 'out', fO, aO, { fp: 62, fd: 54, focus: false }),
@@ -10283,20 +10389,21 @@
                      ac: 0.4 * into(T.mine, 1.0), city: 0.25 * into(T.mine, 1.0) }); }
         /* (R33, B1) the crane: the taxi seen from outside on its way, its back seat not drawn, nobody in it seen */
         if (t < T_IN) {
-          WORLD.cabAt(null); WORLD.taxiAt(cabX(t), CAB.z, 0, GY_ROAD, 0); WORLD.skyTrain(-400);
+          WORLD.roadMirror(true); WORLD.cabAt(null); WORLD.taxiAt(cabX(t), CAB.z, 0, GY_ROAD, 0); WORLD.skyTrain(-400);
           phoneLight(cast.cheryl, 0); hideF(cast.cheryl); hideF(cast.driver); hideF(cast.zavier); cabPeople(null);
         } else
         /* the cab and the two in it, along the street and (R68) in under the porch to its stop, until her door opens */
         if (t < T.out) {
+          WORLD.roadMirror(false);
           if (t < T.porch) WORLD.cabAt(cabX(t), 0, t);
           else { const q = taxiPos(t); WORLD.cabAt(q.x, q.th, t, q.z, q.y, smo(c01((t - T.porch - 2.2) / 1.6))); }
           WORLD.taxiAt(null); WORLD.skyTrain(t < T.zv55o8 ? -400 : t < T.porch ? cabX(t) + 96 - 34 * (t - T.zv55o8) : LOB.x - 40 + 16 * (t - T.porch));     // (R69: a train over the road the other way, as he says it)
           /* (R14/R15) she sits in her seated take's calm stretch, her head as the take holds it: no look laid on it */
           CAB.brake = smo(c01((t - T.porch - 3.4) / 0.6)) * (1 - smo(c01((t - T.porch - 5.2) / 0.5))) * 0; CAB.phone = smo(c01((t - T_IN + 1.0) / 0.4)) * (1 - smo(c01((t - T.ch55o7 - 0.2) / 0.7)));
           CAB.train = smo(c01((t - T.zv55o8 - 0.35) / 0.5)) * (1 - smo(c01((t - T.zv55o8 - 2.9) / 0.8)));
-          seatF(cast.cheryl, CAB.her, seatT(t), headTo(cast.cheryl, HERL55, CL, t, 0.85), 0.95, TAKES.cheryl.seat, SEAT55.cabF);
-          seatF(cast.zavier, CAB.him, seatT(t + 3.1), headTo(cast.zavier, HISL55, CL, t, 0.8), 0.95, TAKES.zavier.seat, SEAT55.cabF);
-          for (const [P, q] of [[cast.cheryl, HERL55], [cast.zavier, HISL55]]) if (P) { P.force = 0; P.faceGaze = 0.92; F1.eyesOn = F1.eyesOn || {}; F1.eyesOn[P === cast.cheryl ? 'cheryl' : 'zavier'] = () => headTo(P, q, CL, t + 0.16, 0.24); }
+          cabSeat(cast.cheryl, 'cheryl', seatT(t), headTo(cast.cheryl, HERL55, CL, t, 1.8, 0.50, Math.PI / 2 - CAB.th), 0.95, TAKES.cheryl.seat, 0.92);
+          cabSeat(cast.zavier, 'zavier', seatT(t + 3.1), headTo(cast.zavier, HISL55, CL, t, 1.8, 0.50, Math.PI / 2 - CAB.th), 0.95, TAKES.zavier.seat, 0.95);
+          for (const [P, q] of [[cast.cheryl, HERL55], [cast.zavier, HISL55]]) if (P) { P.force = 0; P.faceGaze = 0.92; F1.eyesOn = F1.eyesOn || {}; F1.eyesOn[P === cast.cheryl ? 'cheryl' : 'zavier'] = () => headTo(P, q, CL, t + 0.18, 0.34); }
           /* (R15) THE STREET'S LAMPS sliding over her from her window as the cab passes them, about one every 1.6 s at its
              6.5 m/s, a warm sodium light laid on her own paint (the same path, phoneLight's: no light added); (R68) under the
              porch its own warm light, steady, once the cab is in */
@@ -10304,7 +10411,7 @@
             _phd.set(wn.x - hw.x, wn.y - hw.y, wn.z - hw.z);
             const under = smo(c01((t - T.porch - 2.6) / 1.4)), lamp = Math.pow(0.5 + 0.5 * Math.cos(2 * Math.PI * t / 1.6), 3);
             phoneLight(cast.cheryl, 0 * (under + lamp), _phd, 1e4, [1.0, 0.72, 0.42]); }              // (since R69 the cabin's own lamps light her: cabPeople)
-          const ah = WORLD.cabWorld([CAB.drv[0], 1.2, -6.0]); seatF(cast.driver, CAB.drv, t, [ah.x, ah.y, ah.z]);
+          { const ah = WORLD.cabWorld([CAB.drv[0], 1.2, -6.0]); cabSeat(cast.driver, 'driver', 3.75 + 0.6 * Math.sin(t * 0.55), [ah.x, ah.y, ah.z], 0.8, TAKES.driver.rest, 0.7); }
           filmLightSet(CABDARK); cabPeople({ cheryl: 'her', zavier: 'him', driver: 'drv' });
         } else {
           /* (R68) out on the drive: the taxi standing where it stopped, its driver inside it (its back seat not drawn), the
@@ -10340,7 +10447,7 @@
         /* (each lock's lamp green as its card is read, her card at her door and his at his (z_tail.js's cues), then idle) */
         WORLD.doorLed(9, 916, t >= T.doors + 0.72 && t < T.doors + 3.2);
         WORLD.doorLed(9, 914, t >= T.mine - 0.38 && t < T.mine + 2.5);
-      }, (t) => { walkBob(t, walksO); WORLD.cabEye(); herEyes(t, [['ch55o6', T.ch55o6], ['ch55o10', T.ch55o10]]); }, () => { cabPeople(null); filmLightSet(null); F1.eyesOn = null; hideF(cast.zavier); for (const P of [cast.cheryl, cast.zavier]) if (P) { P.faceGaze = null; P.force = null; } WORLD.cabAt(null); WORLD.taxiAt(null); WORLD.skyTrain(null); if (WORLD.streetTraffic) WORLD.streetTraffic(null); if (WORLD.streetPeople) WORLD.streetPeople(null); if (WORLD.lobbyDoors) WORLD.lobbyDoors(0); WORLD.liftDoors('L', 0); WORLD.liftDoors(9, 1); phoneLight(cast.cheryl, 0); hideF(cast.driver); });
+      }, (t) => { walkBob(t, walksO); WORLD.cabEye(); herEyes(t, [['ch55o6', T.ch55o6], ['ch55o10', T.ch55o10]]); }, () => { WORLD.roadMirror(false); cabPeople(null); filmLightSet(null); F1.eyesOn = null; hideF(cast.zavier); for (const P of [cast.cheryl, cast.zavier]) if (P) { P.faceGaze = null; P.force = null; } WORLD.cabAt(null); WORLD.taxiAt(null); WORLD.skyTrain(null); if (WORLD.streetTraffic) WORLD.streetTraffic(null); if (WORLD.streetPeople) WORLD.streetPeople(null); if (WORLD.lobbyDoors) WORLD.lobbyDoors(0); WORLD.liftDoors('L', 0); WORLD.liftDoors(9, 1); phoneLight(cast.cheryl, 0); hideF(cast.driver); });
     }
 
     /* ================================================================ F1 · THE KNOCK (the plan's 8; its clock KN55): his door
@@ -11221,7 +11328,7 @@
     const FM = { blink: 0, jaw: 1, wide: 2, round: 3, press: 4, smile: 5, browUp: 6, worry: 7, lookX: 8, lookY: 9, lidUp: 10 };
     /* s a smile, w worry, b the brows up, l the lids up (fear), e the eyes narrowed */
     const FEEL55 = {
-      ch55o7: { s: 0.10, b: 0.10 }, ch55o8: { b: 0.40, s: 0.10 }, ch55o9: { b: 0.25, w: 0.12 }, ch55o6: { s: 0.40, b: 0.35 }, ch55o10: { s: 0.55 },
+      ch55o7: { w: 0.12, e: 0.08 }, ch55o8: { b: 0.10, w: 0.12 }, ch55o9: { b: 0.25, w: 0.12 }, ch55o6: { s: 0.20, b: 0.22 }, ch55o10: { s: 0.26 },
       ch55k0: { l: 0.7, b: 0.55, w: 0.35 }, ch55k1: { s: 0.45, b: 0.45 }, ch55k2: { w: 0.6, l: 0.45, b: 0.2 }, ch55k3: { w: 0.7, l: 0.35 }, ch55k4: { w: 0.3, s: 0.15 }, ch55k6: { w: 0.7, b: 0.25, l: 0.2 },
       ch55h1: { s: 0.22, w: 0.25 }, ch55h4: { s: 0.35, w: 0.2 }, ch55h2: { w: 0.5, l: 0.3 }, ch55h3: { s: 0.45, b: 0.35 },
       ch55m7: { w: 0.5, b: 0.3, l: 0.2 }, ch55m1: { w: 0.7, l: 0.6 }, ch55m5: { w: 0.8, l: 0.9, b: 0.35 }, ch55m2: { w: 0.55 }, ch55m6: { w: 0.6 }, ch55m3: { w: 1.0, e: 0.45 }, ch55m4: { w: 0.8, l: 0.5, b: 0.2 },
@@ -11230,13 +11337,13 @@
       ch55c1: { w: 0.5, b: 0.4 }, ch55c2: { w: 1.0, l: 0.9 }, ch55c3: { w: 1.0, e: 0.3 }, ch55c4: { w: 0.7 }, ch55c5: { w: 0.5, l: 0.15 },
       ch55d1: { b: 0.6, w: 0.3 }, ch55d2: { s: 0.08 }, ch55d9: { b: 0.4, w: 0.5 }, ch55d8: { w: 0.15, e: 0.15 }, ch55d3: { w: 0.9, l: 0.8 }, ch55d4: { w: 0.6, e: 0.12 }, ch55d10: { w: 0.8 }, ch55d5: { w: 0.45 },
       /* (R73, 22 Dec 2026: "Ok show zavier") his own: a calm man, listening; what frightens him is in his lids, not his brows */
-      zv55o7: { s: 0.18 }, zv55o8: { s: 0.10, b: 0.15 }, zv55o4: { s: 0.25 }, zv55o9: { s: 0.35 }, zv55r3: { b: 0.4, l: 0.3 }, zv55k1: { b: 0.35, w: 0.15 }, zv55k5: { w: 0.3, l: 0.2 }, zv55k2: { w: 0.4, l: 0.35 }, zv55k3: { b: 0.15 },
+      zv55o7: { w: 0.10, e: 0.08 }, zv55o8: { b: 0.08 }, zv55o4: { s: 0.10 }, zv55o9: { s: 0.16 }, zv55r3: { b: 0.4, l: 0.3 }, zv55k1: { b: 0.35, w: 0.15 }, zv55k5: { w: 0.3, l: 0.2 }, zv55k2: { w: 0.4, l: 0.35 }, zv55k3: { b: 0.15 },
       zv55h1: { w: 0.3 }, zv55h2: { w: 0.35, l: 0.25 }, zv55m5: { w: 0.35, l: 0.4 }, zv55m3: { w: 0.45, l: 0.4 }, zv55m4: { w: 0.45 }, zv55a1: { w: 0.4 }, zv55a9: { w: 0.55 }, zv55a3: { w: 0.35 }, zv55a7: { w: 0.35 }, zv55a4: { w: 0.35 }, zv55a8: { w: 0.4 },
       zv55a5: { s: 0.12 }, zv55a6: { s: 0.22 }, zv55b1: { w: 0.35 }, zv55b2: { w: 0.4 }, zv55b4: { w: 0.45 }, zv55c1: { w: 0.45 }, zv55c2: { w: 0.4 }, zv55c4: { w: 0.35 }, zv55d1: { b: 0.1 }, zv55d2: { w: 0.65 }
     };
     /* what a scene has her feel between her lines */
-    const MOOD55 = { open: { s: 0.08 }, knock: { w: 0.4, l: 0.2 }, knockB: { w: 0.45, l: 0.2 }, mirror: { w: 0.55, l: 0.4 }, mirrorB: { w: 0.65, l: 0.4 }, A: { w: 0.35 }, B: { w: 0.6, l: 0.3 }, C: { w: 0.65, l: 0.2 }, D: { w: 0.45 }, play: { w: 0.3, l: 0.12 } };
-    const MOODZ55 = { open: { s: 0.05 }, knock: { w: 0.18, l: 0.1 }, knockB: { w: 0.25, l: 0.12 }, mirror: { w: 0.35, l: 0.3 }, mirrorB: { w: 0.4, l: 0.3 }, A: { w: 0.25 }, B: { w: 0.35, l: 0.15 }, C: { w: 0.3 }, D: { w: 0.3 } };
+    const MOOD55 = { open: { w: 0.14, e: 0.34 }, knock: { w: 0.4, l: 0.2 }, knockB: { w: 0.45, l: 0.2 }, mirror: { w: 0.55, l: 0.4 }, mirrorB: { w: 0.65, l: 0.4 }, A: { w: 0.35 }, B: { w: 0.6, l: 0.3 }, C: { w: 0.65, l: 0.2 }, D: { w: 0.45 }, play: { w: 0.3, l: 0.12 } };
+    const MOODZ55 = { open: { w: 0.10, e: 0.16 }, knock: { w: 0.18, l: 0.1 }, knockB: { w: 0.25, l: 0.12 }, mirror: { w: 0.35, l: 0.3 }, mirrorB: { w: 0.4, l: 0.3 }, A: { w: 0.25 }, B: { w: 0.35, l: 0.15 }, C: { w: 0.3 }, D: { w: 0.3 } };
     /* the voice that is not his, in his mouth (the exchange): his lips say it, his face does nothing with it: eyes wide and fixed, no blink */
     const TAKEN55 = { l: 0.62, w: 0.42 };
     const _fcV = new THREE.Vector3(), _fcD = new THREE.Vector3(), _fcM = new THREE.Matrix4(), _fcL = [0, 0, 0, 0];
@@ -11306,9 +11413,9 @@
       const sleep = P.faceDoze === true; P.faceDoze = false; P.group.updateWorldMatrix(true, true);
       const E = camera.matrixWorld.elements; faceLay(P, t, L, F, at || [E[12], E[13], E[14]], P.faceGaze != null ? P.faceGaze : name === 'open' && t < (T.porch || 0) ? 0 : 0.35 + 0.65 * k, sleep, taken);
     }
-    { const FL = FILMSAPI.films, wrap = (fn, nm) => (...a) => { const T = a.find(q => q && typeof q === 'object' && !(q instanceof Set) && !Array.isArray(q)) || {}, X = fn(...a); if (!X || !X.frame) return X;
+    { const FMS = FILMSAPI.films, wrap = (fn, nm) => (...a) => { const T = a.find(q => q && typeof q === 'object' && !(q instanceof Set) && !Array.isArray(q)) || {}, X = fn(...a); if (!X || !X.frame) return X;
         const f0 = X.frame, who = nm === 'end' ? a[0] : nm; X.frame = (t) => { const r = f0.call(X, t); for (const w of ['cheryl', 'zavier']) faceFilm(w, T, t, who, F1.eyesOn && F1.eyesOn[w] ? F1.eyesOn[w]() : null); return r; }; return X; };
-      for (const n of ['open', 'knock', 'knockB', 'mirror', 'mirrorB', 'glimpse']) FL[n] = wrap(FL[n], n);
+      for (const n of ['open', 'knock', 'knockB', 'mirror', 'mirrorB', 'glimpse']) FMS[n] = wrap(FMS[n], n);
       FILMSAPI.end = wrap(FILMSAPI.end, 'end'); }
     /* in play: the line she is saying, on the chapter's clock (c_play.js speakerStarts), and her full body wherever her lips could be seen */
     const FACEPLAY = { key: null, t0: 0, feel: null };
@@ -11445,7 +11552,7 @@
       onVision,
       plan: { FL9, FL12, LOB, COR, BAYS, CAR, RIN, LB, DESK, BR, ST, STATION, SPOT, FILMPLACE, WORLD, ZSHARE },
       /* (the body probes' handle: feetscan, jointscan, clipscan, headturn read the cast and every person by it) */
-      dbg: { cast, people, takes: TAKES, clocks: {}, fn: { rest, take, pose, hold, put, gaze, look: lookAt0, lookNow, doze: dozeF, stand: standF }, THREE, rooms: ROOMS, seat: SEAT55, beds: () => (BEDS.film ? Object.assign({}, BEDS.film) : null), bedSnd: BED_SND, hold: () => F1.hold || null,
+      dbg: { cast, people, WORLD, F1, takes: TAKES, clocks: {}, fn: { rest, take, pose, hold, put, gaze, look: lookAt0, lookNow, doze: dozeF, stand: standF }, THREE, rooms: ROOMS, seat: SEAT55, beds: () => (BEDS.film ? Object.assign({}, BEDS.film) : null), bedSnd: BED_SND, hold: () => F1.hold || null,
         /* where the lens is and where it looks (a probe's read: the films' framing measured, never guessed) */
         cam: () => { camera.updateMatrixWorld(true); const e = camera.matrixWorld.elements;
           return [e[12], e[13], e[14], -e[8], -e[9], -e[10], camera.fov, camera.aspect].map(v => +v.toFixed(3)); } },
@@ -12092,6 +12199,7 @@
     { const sfx = api.sfx;
       /* (R33's E1) the finale's theme under the titles, giving way to the arrival's own music as he begins */
       sfx(0.0, 'u55theme', 0.8);
+      sfx(0.02, 'u55carby', 0.95);                                      // (R72: it passes at 1.27 s, as the picture shows it)
       api.sfxFade(T.zv55o1 - 0.8, T.zv55o1 + 2.6, 'u55theme');
       sfx(T.zv55o1 - 1.4, 'u55marrive', 0.8);
       sfx(T.porch + 0.4, 'u55trainnear', 0.55);

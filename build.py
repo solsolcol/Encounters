@@ -22,7 +22,7 @@ VERSION = "33.0"
 # shown beside the version on the title screen and on ?diag, so the build on a phone can be told at a glance and held
 # against a report. BUMPED WITH EVERY BUILD THAT GOES LIVE, in the commit that makes it; a new chapter's run starts
 # again at 1 with its own version above.
-BUILD = "150"
+BUILD = "151"
 
 d = pathlib.Path(__file__).resolve().parent
 shell = (d / 'shell.html').read_text()
@@ -1116,6 +1116,7 @@ ASSETS = {
     'p55walkf':     ('assets/p55walkf.glb', True, False),     # the young woman in the white blouse (e4devf's NEAR body, e4c3, its takes only read) with Pim's Walking (e5c3, Meshy's own woman's walk) laid on it (people/walkers.sh): she walks the far pavement beyond the porch in the opening; her lighter body e4devfm is what is drawn
     'p55zav':       ('assets/p55zav.glb', True, False),     # Zavier's NEAR body for the finale's films (R73): episode 4 chapter 5's own (p5zavier) with the takes the films use, the library's laid on his rig
     'p55zavh':      ('assets/p55zavh.glb', True, False),     # Zavier's FULL body (p5zavierh) in three pieces: the rest, his face with eleven shapes, his mouth and lashes (tools/face); bound to the near body's bones by name
+    'p55drv':       ('assets/p55drv.glb', True, False),     # the taxi's driver seated: episode 4 chapter 3's devotee H (e4devh) with the library's Sitting_Answering_Questions laid on his rig
     # e5c5 (props): the rooms' things, made his way (18 Dec 2026)
     'w55bed':       ('assets/w55bed.glb', True, False),     # the hotel's double bed (both rooms), Meshy 60,000
     'w55chair':     ('assets/w55chair.glb', True, False),     # the armchair by the window (both rooms), Meshy 40,000
@@ -1139,6 +1140,8 @@ ASSETS = {
     # e5c5 (props): the street's shophouses, built in code (18 Dec 2026, R10)
     'w55shopfronts':('assets/w55shopfronts.webp', True, False),     # the lit shops' insides behind their glass (mini mart, pharmacy, noodle shop, guest house), cut from the street's reference picture (props/shopfronts.py)
     'w55shopsigns': ('assets/w55shopsigns.webp', True, False),     # the shops' fascia signs in Thai and English, generic (no brand), and the pharmacy's lit cross (props/shopsigns.py)
+    'w55neon':      ('assets/w55neon.webp', True, False),     # sixteen hanging signs, light boxes and neon, Thai over English (props/neon.py)
+    'w55plate':     ('assets/w55plate.webp', True, False),     # the taxi's number plate, black on yellow, an invented number (props/neon.py)
     # e5c5 (props): the taxi's cabin (22 Dec 2026, R69)
     'w55cab':       ('assets/w55cab.glb', True, False),     # the taxi's cabin (R69): a real car's inside ("Volvo S90 Recharge (Free)" by lazercar, CC BY 4.0), right-hand drive, a taxi's things added, eight lamps' light baked at every point (masters/v33.0/cab)
     # <<< e5c5 keys: the rows end <<<
@@ -1342,9 +1345,10 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            'w54sky', 'w54tree', 'w54treefar', 'w54bush',
            # <<< e5c4 keys <<<
            # >>> e5c5 keys (masters/v33.0/keys.py) >>>
-           'p55cheryl', 'p55cherylh', 'p55clerk', 'p55walkc', 'p55walkf', 'p55zav', 'p55zavh', 'w55bed', 'w55chair',
-           'w55case', 'w55bag', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9', 'w55city12', 'w55signs', 'w55trolley',
-           'w55plant', 'w55painting', 'w55sofa', 'w55foodcart', 'w55taxi', 'w55shopfronts', 'w55shopsigns', 'w55cab',
+           'p55cheryl', 'p55cherylh', 'p55clerk', 'p55walkc', 'p55walkf', 'p55zav', 'p55zavh', 'p55drv', 'w55bed',
+           'w55chair', 'w55case', 'w55bag', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9', 'w55city12', 'w55signs',
+           'w55trolley', 'w55plant', 'w55painting', 'w55sofa', 'w55foodcart', 'w55taxi', 'w55shopfronts',
+           'w55shopsigns', 'w55neon', 'w55plate', 'w55cab',
            # <<< e5c5 keys <<<
            }   # v16.6: episode 3's too — the single-file build carries episode 1 alone (and v24.0: episode 4's)
 HOSTED_ONLY |= E2_ONLY

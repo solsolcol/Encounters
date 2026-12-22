@@ -713,5 +713,14 @@
   "where": "her landing on the carpet when her fall is not caught, in the mirror's one take (R52)",
   "hit": 0.12,
   "why": "c: 44 % where a phone plays (the best; a 0.40, b 0.38, d 0.31), loudest 50 ms -12.7 dBFS (the fullest); no word heard"
+ },
+ "u55carby": {
+  "kind": "fx",
+  "take": "u55carby_d",
+  "where": "the opening's first picture (22 Dec 2026, R72): the pink taxi goes by the lens on the wet road, a metre off",
+  "af": "atrim=start=1.1,asetpts=PTS-STARTPTS,afade=t=in:d=0.18,aformat=channel_layouts=stereo,aeval=val(0)*1.35*cos(0.7854*(1+min(-0.08\\,max(-0.75\\,-0.75+0.42*(t-1.15)))))|val(1)*1.35*sin(0.7854*(1+min(-0.08\\,max(-0.75\\,-0.75+0.42*(t-1.15)))))",
+  "headcut": 1.1,
+  "hit": 1.25,
+  "why": "d: the widest swell of the four (its loudest half second at 2.25 to 2.5 s, 24 dB over its ends), 88 % where a phone plays, the only one with a splash (peak 0.24); all four came in one channel's picture: laid from the left to near the middle as the taxi goes, its first 1.1 s cut so it passes as the picture shows it (1.25 s)"
  }
 }

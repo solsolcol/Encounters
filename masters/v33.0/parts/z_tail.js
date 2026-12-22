@@ -53,6 +53,7 @@
     { const sfx = api.sfx;
       /* (R33's E1) the finale's theme under the titles, giving way to the arrival's own music as he begins */
       sfx(0.0, 'u55theme', 0.8);
+      sfx(0.02, 'u55carby', 0.95);                                      // (R72: it passes at 1.27 s, as the picture shows it)
       api.sfxFade(T.zv55o1 - 0.8, T.zv55o1 + 2.6, 'u55theme');
       sfx(T.zv55o1 - 1.4, 'u55marrive', 0.8);
       sfx(T.porch + 0.4, 'u55trainnear', 0.55);

@@ -22351,6 +22351,7 @@ const STING_SAMPLE = {
   u55mxheld: ['u55mxheld', 1],      // stem, 25.59 s, cue ~1: THE EXCHANGE: the quiet after the seventh answer, one held note, under the instinct (a loop)
   u55mxhigh: ['u55mxhigh', 1],      // stem, 34.42 s, cue ~1: THE EXCHANGE: his answer, the high white pad, up as the voice in his mouth answers (a loop)
   u55passby: ['u55passby', 1],      // fx, 5.89 s, cue ~0.8: the hotel at one in the morning (R33's E3): two guests passing outside his door with a suitcase, heard through it (the chapter clock); its hit at 3.65 s
+  u55carby: ['u55carby', 1],      // fx, 4.38 s, cue ~0.9: the opening's first picture (R72): the pink taxi goes by the lens on the wet road; it passes at 1.25 s
   u55phone: ['u55phone', 1],        // fx, 1.49 s, cue ~0.8: her message comes (ending D); its hit at 0.83 s
   u55plane: ['u55plane', 1],        // fx, 8.11 s, cue ~0.8: a plane high over the city (the chapter clock); its hit at 2.17 s
   u55quick: ['u55quick', 1],        // fx, 1.21 s, cue ~0.8: a quick moment's mark appears; its hit at 0.25 s

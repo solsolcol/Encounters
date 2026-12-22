@@ -23,6 +23,8 @@
     /* (R48, R50, 21 Dec 2026) his mirror's glass and frame rattling on its hooks at each blow */
     'u55rattle',
     /* (R52, 21 Dec 2026) her landing on the carpet when her fall is not caught */
-    'u55thud'
+    'u55thud',
+    /* (R72, 22 Dec 2026) the pink taxi going by the lens on the wet road, the film's first picture */
+    'u55carby'
   ];
   const SND55 = new Set(U55_SOUNDS);

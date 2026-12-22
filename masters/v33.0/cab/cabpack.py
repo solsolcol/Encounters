@@ -12,6 +12,7 @@ for name in ('cab', 'garland'):
     lm = np.stack([np.sqrt(np.clip(L[k][name][v] / S[k], 0, 1)) for k in LAMPS], 1); pos = co[v]
     if name == 'garland': g0 = np.array(json.load(open(d + '/cab.json'))['garland']); pos = pos - g0; man['garland'] = ax(g0[None])[0].tolist()
     ix = inv.reshape(-1, 3)
+    if name == 'cab': gp = ax(pos); sp = (np.abs(gp[:, 0]) < 0.024) & (gp[:, 1] > 1.40) & (gp[:, 1] < 1.468) & (gp[:, 2] > 0.95) & (gp[:, 2] < 1.10); uv = uv.copy(); uv[first[sp]] = (2256.0 / 4096, 1 - 459.0 / 2048); print('the lining\'s speck painted over:', int(sp.sum()), 'points')
     man['pieces'][name] = {'verts': len(v), 'pos': w(name + '_pos', ax(pos), np.float32), 'nor': w(name + '_nor', ax(no[first]), np.float32), 'uv': w(name + '_uv', np.stack([uv[first][:, 0], 1 - uv[first][:, 1]], 1), np.float32), 'l0': w(name + '_l0', lm[:, :4], np.float32), 'l1': w(name + '_l1', lm[:, 4:], np.float32), 'ix': w(name + '_ix', ix, np.uint32)}; print(name, len(v), 'points', len(ix), 'triangles')
 # the panes (each with metres for its uv: along the car, up the pane), and the windows' mask: side, windscreen, rear, a pixel about 9 mm, softened
 G = json.load(open(gj)); P, N, U, I = [], [], [], []; W, H = 256, 64; M = np.zeros((H, W, 3), np.float32)

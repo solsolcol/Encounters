@@ -493,5 +493,14 @@
   "family": "fx",
   "where": "her landing on the carpet when her fall is not caught, in the mirror's one take (R52)",
   "prompt": "A young woman falling backward and landing hard on the carpeted floor of a quiet hotel room: one heavy soft thud of a body hitting the floor, her hand slapping the carpet, a short sharp exhale of pain, close and dry, no words"
+ },
+ {
+  "name": "u55carby",
+  "secs": 5.5,
+  "loop": false,
+  "takes": 4,
+  "family": "fx",
+  "where": "the opening's first picture (22 Dec 2026, R72): the pink taxi goes by the lens on the wet road, a metre off",
+  "prompt": "One small car drives past the microphone very close on a wet city road at night: its engine and the hiss of its tyres through shallow water swell from behind on the left, a quick splash of spray as it goes by, then it draws away ahead, the wet hiss trailing off down the street. Real field recording, stereo pass-by from left to centre. No horn, no voices, no music."
  }
 ]
