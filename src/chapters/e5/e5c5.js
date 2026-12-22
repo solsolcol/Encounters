@@ -8876,12 +8876,17 @@
        both faces the darkest, his a silhouette in the room's entry and in the glass). What a film crew does: a small soft light that goes with a face and falls off at the throat (reaching the collar it lay on her shirt as a warm stain), from the
        key's own side but near his eyes' own height (from as high as the key it left the brows' underside black, one dark bar from temple to temple), wrapping past its edge as a soft lamp does; and the lamp's own reflection in the eyes, without which eyes are painted ones. Painted light, no light added (v15.1).
        Each person's own: `p` the middle of the face, `c` its colour, `e` the two irises' places (toward the key a millimetre and a half), `k` how much of them the lids leave */
-    const faceU = () => ({ p: { value: new THREE.Vector3(0, -999, 0) }, c: { value: new THREE.Color(0, 0, 0) }, e: { value: [new THREE.Vector3(0, -999, 0), new THREE.Vector3(0, -999, 0)] }, k: { value: 0 }, d: { value: new THREE.Vector3(0, 0, 1) } });
+    /* (R132, 22 Dec 2026, of Zavier: "He looks like his entire eye area is punched by someone". Measured: a generated sheet has the eye sockets' shade painted into it (his
+       skin over the eye is half as light as his cheek, hers two thirds), and the light here leaves a hollow that faces down in shade on top of that. `g`: within 34 mm of an
+       eye, at its full inside 10, the skin's own paint is lifted by g.x (its shade taken back out, at run time: the sheet is not touched) and a soft light that asks no
+       direction is laid, g.y of the face's own: what a film crew calls an eye light. Each person's own, EYELIFT below) */
+    const faceU = () => ({ p: { value: new THREE.Vector3(0, -999, 0) }, c: { value: new THREE.Color(0, 0, 0) }, e: { value: [new THREE.Vector3(0, -999, 0), new THREE.Vector3(0, -999, 0)] }, k: { value: 0 }, d: { value: new THREE.Vector3(0, 0, 1) }, g: { value: new THREE.Vector2(0, 0) } });
+    const EYELIFT = {};                                // (OFF in build 159: no value has been set from pictures yet; with none, g stays 0 and the skin is drawn exactly as before)
     const faceHook = function (sh, U, noSpark) {                 // (`noSpark`: the lids that close, tools/face/facerig.py lidShell: skin like the face's, lit like it, but the lamp's point of light is the eye's, never the lid's: it stood on the closed lid, R128)
-      sh.uniforms.uFcP = U.p; sh.uniforms.uFcC = U.c; sh.uniforms.uFcE = U.e; sh.uniforms.uFcK = U.k; sh.uniforms.uFcD = U.d; sh.uniforms.uFcS = FLU.sp;      // (`d`: where this face's own light comes from: filmLightAim. `uFcS`: the spark's softness and strength, FLU.sp)
+      sh.uniforms.uFcP = U.p; sh.uniforms.uFcC = U.c; sh.uniforms.uFcE = U.e; sh.uniforms.uFcK = U.k; sh.uniforms.uFcD = U.d; sh.uniforms.uFcS = FLU.sp; sh.uniforms.uFcG = U.g;      // (`d`: where this face's own light comes from: filmLightAim. `uFcS`: the spark's softness and strength, FLU.sp)
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vFcW;').replace('#include <project_vertex>', '#include <project_vertex>\nvFcW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uFcP;\nuniform vec3 uFcC;\nuniform vec3 uFcE[2];\nuniform float uFcK;\nuniform vec3 uFcD;\nuniform vec2 uFcS;\nvarying vec3 vFcW;')
-        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ float dFc = distance(vFcW, uFcP); if (dFc < 0.26) { float wFc = clamp((dot(inverseTransformDirection(normal, viewMatrix), uFcD) + 0.42) / 1.42, 0.0, 1.0); totalEmissiveRadiance += uFcC * diffuseColor.rgb * wFc * (0.4 + 0.6 * wFc) * (1.0 - smoothstep(0.105, 0.25, dFc));\n'
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uFcP;\nuniform vec3 uFcC;\nuniform vec3 uFcE[2];\nuniform float uFcK;\nuniform vec3 uFcD;\nuniform vec2 uFcS;\nuniform vec2 uFcG;\nvarying vec3 vFcW;')
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ float eLf = 1.0 - smoothstep(0.010, 0.034, min(distance(vFcW, uFcE[0]), distance(vFcW, uFcE[1]))); diffuseColor.rgb *= 1.0 + uFcG.x * eLf; float dFc = distance(vFcW, uFcP); if (dFc < 0.26) { totalEmissiveRadiance += uFcC * diffuseColor.rgb * uFcG.y * eLf; float wFc = clamp((dot(inverseTransformDirection(normal, viewMatrix), uFcD) + 0.42) / 1.42, 0.0, 1.0); totalEmissiveRadiance += uFcC * diffuseColor.rgb * wFc * (0.4 + 0.6 * wFc) * (1.0 - smoothstep(0.105, 0.25, dFc));\n'
           + (noSpark ? ' } }' : ' if (uFcK > 0.01) { float eFc = min(distance(vFcW, uFcE[0]), distance(vFcW, uFcE[1])) / uFcS.x; if (eFc < 3.2) { totalEmissiveRadiance += vec3(1.0, 0.94, 0.86) * uFcK * uFcS.y * exp(-eFc * eFc) * smoothstep(0.05, 0.45, wFc); } } } }'));      // (soft-edged: a hard white disc as close as the exchange's last picture of him was a lamp in his eye, and only in the one of them that lay square to it. And only in an eye the face's light reaches, R120: exactly 1 wherever that light falls at 0.45 of itself or more, so every lit eye is as it was)
     };
     /* (21 Dec 2026, build 129's pictures: the rim read off the normal as its map bends it drew a thin broken white line along
@@ -8936,6 +8941,8 @@
         if (!m.isMeshStandardMaterial || m.userData.flHook) continue;
         const prev = m.onBeforeCompile, pk = prev ? String(prev) : '', pkey = m.customProgramCacheKey ? m.customProgramCacheKey() : '';
         const cu = P.cabU || (P.cabU = cabU()), fu = P.faceU || (P.faceU = faceU()), mouth = m.name === 'mouth', lid = m.name === 'lid';
+        if (lid) o.renderOrder = -1;                     // (the lids blend: drawn first of everything that does, right on the skin they lie on)
+        if (!fu.gSet) { const who = Object.keys(cast).find(q => cast[q] === P), g = EYELIFT[who]; if (who) { if (g) fu.g.value.set(g[0], g[1]); fu.gSet = true; } }      // (each person's own lift of the skin round the eyes, R132)
         /* (the teeth stand in the lips' shade: lit as the face is, with nothing here to shade them, parted lips showed a white line. Neither key nor face light on them, their paint at half) */
         if (mouth) m.color.setScalar(0.46);
         m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); if (!mouth) { filmHook.call(this, sh); faceHook.call(this, sh, fu, lid); } cabSkin.call(this, sh, cu); };
@@ -10275,6 +10282,19 @@
         if (Math.hypot(ea[0] - eb[0], ea[1] - eb[1], ea[2] - eb[2]) < 0.01 && Math.hypot(ta[0] - tb[0], ta[1] - tb[1], ta[2] - tb[2]) < 0.01) {
           const u = smo(c01((t - A.t) / Math.max(1e-3, B.t - A.t))), k = HOLDPUSH * u * (A.push != null ? A.push : 1);
           yaw.position.set(yaw.position.x + (ta[0] - yaw.position.x) * k, yaw.position.y + (ta[1] - yaw.position.y) * k, yaw.position.z + (ta[2] - yaw.position.z) * k);
+        }
+      }
+      /* (build 159, found by the motion check in ending D's last scene: a HOLD pushes the lens in by a twenty-fifth of the way to what it looks at, and the push was let go in ONE frame
+         wherever the hold ended in a move and not in a cut: the lens thrown back 2 to 3 cm as it set off. The push a hold has reached now goes on into the move after it and is let
+         go over that move's first 1.2 s, eased; a cut still ends it at once) */
+      if (i > 0 && A && !A.cut && A.eye && A.at && A.yaw == null) {
+        const Z = f1Shape(keys[i - 1], nar);
+        if (Z && Z.eye && Z.at && Z.yaw == null) {
+          const ez = f1v(Z.eye), ea = f1v(A.eye), tz = f1v(Z.at), ta = f1v(A.at);
+          if (Math.hypot(ez[0] - ea[0], ez[1] - ea[1], ez[2] - ea[2]) < 0.01 && Math.hypot(tz[0] - ta[0], tz[1] - ta[1], tz[2] - ta[2]) < 0.01) {
+            const k = HOLDPUSH * (Z.push != null ? Z.push : 1) * (1 - smo(c01((t - A.t) / Math.min(1.2, Math.max(0.2, (B ? B.t : A.t + 1.2) - A.t)))));
+            yaw.position.set(yaw.position.x + (ta[0] - ea[0]) * k, yaw.position.y + (ta[1] - ea[1]) * k, yaw.position.z + (ta[2] - ea[2]) * k);
+          }
         }
       }
       /* the lens breathing */

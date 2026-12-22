@@ -161,7 +161,7 @@
        eye, at its full inside 10, the skin's own paint is lifted by g.x (its shade taken back out, at run time: the sheet is not touched) and a soft light that asks no
        direction is laid, g.y of the face's own: what a film crew calls an eye light. Each person's own, EYELIFT below) */
     const faceU = () => ({ p: { value: new THREE.Vector3(0, -999, 0) }, c: { value: new THREE.Color(0, 0, 0) }, e: { value: [new THREE.Vector3(0, -999, 0), new THREE.Vector3(0, -999, 0)] }, k: { value: 0 }, d: { value: new THREE.Vector3(0, 0, 1) }, g: { value: new THREE.Vector2(0, 0) } });
-    const EYELIFT = { zavier: [0.55, 0.30], cheryl: [0.30, 0.18], clerk: [0.30, 0.18] };
+    const EYELIFT = {};                                // (OFF in build 159: no value has been set from pictures yet; with none, g stays 0 and the skin is drawn exactly as before)
     const faceHook = function (sh, U, noSpark) {                 // (`noSpark`: the lids that close, tools/face/facerig.py lidShell: skin like the face's, lit like it, but the lamp's point of light is the eye's, never the lid's: it stood on the closed lid, R128)
       sh.uniforms.uFcP = U.p; sh.uniforms.uFcC = U.c; sh.uniforms.uFcE = U.e; sh.uniforms.uFcK = U.k; sh.uniforms.uFcD = U.d; sh.uniforms.uFcS = FLU.sp; sh.uniforms.uFcG = U.g;      // (`d`: where this face's own light comes from: filmLightAim. `uFcS`: the spark's softness and strength, FLU.sp)
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vFcW;').replace('#include <project_vertex>', '#include <project_vertex>\nvFcW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
@@ -222,6 +222,7 @@
         const prev = m.onBeforeCompile, pk = prev ? String(prev) : '', pkey = m.customProgramCacheKey ? m.customProgramCacheKey() : '';
         const cu = P.cabU || (P.cabU = cabU()), fu = P.faceU || (P.faceU = faceU()), mouth = m.name === 'mouth', lid = m.name === 'lid';
         if (lid) o.renderOrder = -1;                     // (the lids blend: drawn first of everything that does, right on the skin they lie on)
+        if (!fu.gSet) { const who = Object.keys(cast).find(q => cast[q] === P), g = EYELIFT[who]; if (who) { if (g) fu.g.value.set(g[0], g[1]); fu.gSet = true; } }      // (each person's own lift of the skin round the eyes, R132)
         /* (the teeth stand in the lips' shade: lit as the face is, with nothing here to shade them, parted lips showed a white line. Neither key nor face light on them, their paint at half) */
         if (mouth) m.color.setScalar(0.46);
         m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); if (!mouth) { filmHook.call(this, sh); faceHook.call(this, sh, fu, lid); } cabSkin.call(this, sh, cu); };

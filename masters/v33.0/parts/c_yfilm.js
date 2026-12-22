@@ -436,6 +436,19 @@
           yaw.position.set(yaw.position.x + (ta[0] - yaw.position.x) * k, yaw.position.y + (ta[1] - yaw.position.y) * k, yaw.position.z + (ta[2] - yaw.position.z) * k);
         }
       }
+      /* (build 159, found by the motion check in ending D's last scene: a HOLD pushes the lens in by a twenty-fifth of the way to what it looks at, and the push was let go in ONE frame
+         wherever the hold ended in a move and not in a cut: the lens thrown back 2 to 3 cm as it set off. The push a hold has reached now goes on into the move after it and is let
+         go over that move's first 1.2 s, eased; a cut still ends it at once) */
+      if (i > 0 && A && !A.cut && A.eye && A.at && A.yaw == null) {
+        const Z = f1Shape(keys[i - 1], nar);
+        if (Z && Z.eye && Z.at && Z.yaw == null) {
+          const ez = f1v(Z.eye), ea = f1v(A.eye), tz = f1v(Z.at), ta = f1v(A.at);
+          if (Math.hypot(ez[0] - ea[0], ez[1] - ea[1], ez[2] - ea[2]) < 0.01 && Math.hypot(tz[0] - ta[0], tz[1] - ta[1], tz[2] - ta[2]) < 0.01) {
+            const k = HOLDPUSH * (Z.push != null ? Z.push : 1) * (1 - smo(c01((t - A.t) / Math.min(1.2, Math.max(0.2, (B ? B.t : A.t + 1.2) - A.t)))));
+            yaw.position.set(yaw.position.x + (ta[0] - ea[0]) * k, yaw.position.y + (ta[1] - ea[1]) * k, yaw.position.z + (ta[2] - ea[2]) * k);
+          }
+        }
+      }
       /* the lens breathing */
       const L = LIFE[name] != null ? LIFE[name] : 0.6;
       yaw.rotation.y += 0.0032 * L * lifeN(t, 0.41, 0.93, 1.71);

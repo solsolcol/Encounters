@@ -23,7 +23,8 @@ def mat(name, img=None, vc=False, rough=0.55):
     return m
 sk = mat('skin', tex); body.data.materials.append(sk); face.data.materials.append(sk); mouth.data.materials.append(mat('mouth', vc=True, rough=0.35))
 lid = None                                             # (R128: the lids that close, a piece of their own with their own small sheet)
-if 'l_pos' in D: lid = mk('lid', D['l_pos'], D['l_ix'], D['l_uv'], D['l_nor']); lid.data.materials.append(mat('lid', sys.argv[7]))
+if 'l_pos' in D:
+    lid = mk('lid', D['l_pos'], D['l_ix'], D['l_uv'], D['l_nor']); lm_ = mat('lid', sys.argv[7]); nt_ = lm_.node_tree; nt_.links.new([q for q in nt_.nodes if q.type == 'TEX_IMAGE'][0].outputs[1], nt_.nodes['Principled BSDF'].inputs['Alpha']); lid.data.materials.append(lm_)      # (its sheet's alpha: it fades out into the face)
 sc.render.engine = 'CYCLES'; sc.cycles.samples = spp; sc.cycles.use_denoising = True; sc.render.resolution_x = px; sc.render.resolution_y = px; sc.view_settings.view_transform = 'Standard'; sc.cycles.max_bounces = 3
 w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (0.42, 0.45, 0.5, 1); w.node_tree.nodes['Background'].inputs[1].default_value = 0.55
 C = mathutils.Vector((float(D['f_pos'][:, 0].mean()) * SC, 0.0, (0.80 + 1) * SC))
