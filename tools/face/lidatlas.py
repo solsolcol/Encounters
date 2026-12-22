@@ -14,6 +14,7 @@
 #                                    then SH rows: the lashes: hairs drawn root to tip, inner corner to outer, in the alpha
 #   the DATA sheet (numbers, linear) R: how far down the eye a place is (0 on the open lid's edge, 1 where the lids meet; stored v/2 + 1/4)
 #                                    G: how far the lid travels at that column (mm / 16)   B: across the eye, 0 at the nose's corner, 1 at the ear's
+#                                    A: where the painted shade round the eyes may be lifted: skin, never a brow's hair nor the open eye itself
 #
 # Both cover ONE flat rectangle of the face (the dump's `rect`, metres in the tool's frame); a place on the skin finds itself in them
 # by where it is, straight on. The game's shader (masters/v33.0/parts/c_cast.js lidHook) lays the paint down to the lid's edge for the
@@ -23,13 +24,15 @@ import sys, numpy as np
 from PIL import Image, ImageDraw
 import scipy.sparse as sp
 from scipy.sparse.linalg import spsolve
-from scipy.ndimage import gaussian_filter, gaussian_filter1d, median_filter, grey_closing
+from scipy.ndimage import gaussian_filter, gaussian_filter1d, median_filter, grey_closing, maximum_filter
 PW, PH, SH, DW, DH, CB = 1024, 320, 160, 512, 160, 32   # the paint's rectangle; the lashes' strip; the data's rectangle; a band for the lashes' own cards (facerig.py)
 TH = PH + 8 + SH + CB; LAYOUT = [PH / TH, (PH + 4) / TH, (PH + 8) / TH, SH / TH]      # the paint sheet's rows, as the game's shader is told them (the file's own `lid` extras)
+LIDSKIN = 0.6                                           # how much of a closed lid's colour is the clean skin's own (the rest drawn in from round the eye)
+LIDFADE = 0.0040                                        # over how many metres the lid's paint runs out into the skin over it (at 2.6 mm a lid lighter than his brow's underside showed its outline)
 LASH_UP, LASH_DN = 0.0022, 0.0062                      # a lash seen from in front with the eye open (it stands toward the viewer: short); and hanging, the eye shut
 smo = lambda x: (lambda t: t * t * (3 - 2 * t))(np.clip(x, 0, 1))
-def flat(D, T, W, H):                                  # the face's paint round the eyes, straight on: W x H over the dump's rect (row 0 at the top)
-    pos, uv, ix, front = D['pos'], D['uv'], D['ix'], D['front']; X0, X1, Y0, Y1 = D['rect']; th, tw = T.shape[:2]; kx, ky = W / (X1 - X0), H / (Y1 - Y0)
+def flat(D, T, W, H):                                  # the face's paint round the eyes, straight on: W x H over the dump's rect (row 0 at the top); and the skin's own height there (its foremost point at each place). T None: the heights alone
+    pos, uv, ix, front = D['pos'], D['uv'], D['ix'], D['front']; X0, X1, Y0, Y1 = D['rect']; th, tw = T.shape[:2] if T is not None else (1, 1); kx, ky = W / (X1 - X0), H / (Y1 - Y0)
     tri = ix[front[ix].all(1)]; c = pos[tri].mean(1); tri = tri[(c[:, 0] > X0 - 0.003) & (c[:, 0] < X1 + 0.003) & (c[:, 1] > Y0 - 0.003) & (c[:, 1] < Y1 + 0.003)]
     img = np.zeros((H, W, 3), np.float32); zb = np.full((H, W), -9.0, np.float32); P = pos[tri]; Q = uv[tri]; px = (P[:, :, 0] - X0) * kx; py = (Y1 - P[:, :, 1]) * ky
     def tex(u, v):
@@ -45,10 +48,11 @@ def flat(D, T, W, H):                                  # the face's paint round 
         if not m.any(): continue
         z = w0 * P[t, 0, 2] + w1 * P[t, 1, 2] + w2 * P[t, 2, 2]; sub = zb[j0:j1, i0:i1]; m &= z > sub
         if not m.any(): continue
-        sub[m] = z[m]; img[j0:j1, i0:i1][m] = tex(w0[m] * Q[t, 0, 0] + w1[m] * Q[t, 1, 0] + w2[m] * Q[t, 2, 0], w0[m] * Q[t, 0, 1] + w1[m] * Q[t, 1, 1] + w2[m] * Q[t, 2, 1])
+        sub[m] = z[m]
+        if T is not None: img[j0:j1, i0:i1][m] = tex(w0[m] * Q[t, 0, 0] + w1[m] * Q[t, 1, 0] + w2[m] * Q[t, 2, 0], w0[m] * Q[t, 0, 1] + w1[m] * Q[t, 1, 1] + w2[m] * Q[t, 2, 1])
     hole = zb < -8
     if hole.any(): print('lidatlas: not covered by the face\'s own skin:', int(hole.sum()), 'of', W * H)
-    return img
+    return img, zb
 def membrane(img, m):                                  # the paint carried in over the places `m` from the paint round them: as smooth as can be, and exactly the paint at m's rim
     H, W = m.shape; idx = -np.ones((H, W), int); n = int(m.sum()); idx[m] = np.arange(n); jj, ii = np.where(m); rows, cols, vals = [np.arange(n)], [np.arange(n)], [np.full(n, 4.0)]; rhs = np.zeros((n, 3))
     for dj, di in ((1, 0), (-1, 0), (0, 1), (0, -1)):
@@ -72,31 +76,50 @@ def strip(seed=7, lash=1.0):                           # the lashes (`lash`: a w
         u = c0 + rs.uniform(0.012, 0.034) / (0.7 + 0.3 * lash)
     a = np.asarray(Image.fromarray((acc * 255).astype(np.uint8)).resize((PW, SH), Image.LANCZOS), np.float32) / 255; a = gaussian_filter(a, (0.9, 0.75)); a[:2] *= [[0.4], [0.8]]; a[-3:] = 0; return np.clip(a * 1.15, 0, 1)
 def build(D, T, lash=1.0):
-    X0, X1, Y0, Y1 = D['rect']; EY = list(D['eyes']); W, H = PW, PH; kx, ky = W / (X1 - X0), H / (Y1 - Y0); base = flat(D, T, W, H)
+    X0, X1, Y0, Y1 = D['rect']; EY = list(D['eyes']); W, H = PW, PH; kx, ky = W / (X1 - X0), H / (Y1 - Y0); base, _ = flat(D, T, W, H)
     xs = X0 + (np.arange(W) + 0.5) / kx; ys = Y1 - (np.arange(H) + 0.5) / ky; Yg = np.broadcast_to(ys[:, None], (H, W)); mid = float(np.mean([(E['x0'] + E['x1']) / 2 for E in EY]))
     low = np.stack([median_filter(base[..., c], size=(max(3, int(0.0011 * ky) | 1), max(3, int(0.0011 * kx) | 1))) for c in range(3)], 2)        # (a lash, a speck: not what a lid is filled from)
     env = gaussian_filter(np.stack([grey_closing(low[..., c], size=(int(0.0030 * ky) | 1, int(0.0030 * kx) | 1)) for c in range(3)], 2), (0.0006 * ky, 0.0006 * kx, 0))      # (the skin with every thin dark thing closed over: a lash, the fold's line, a speck at a corner)
     lumE = env @ [0.3, 0.6, 0.1]; gr = base - gaussian_filter(base, (0.0012 * ky, 0.0012 * kx, 0)); rs_ = np.random.RandomState(5)
+    lumB = np.stack([grey_closing(low[..., c], size=(int(0.0060 * ky) | 1, int(0.0060 * kx) | 1)) for c in range(3)], 2) @ [0.3, 0.6, 0.1]      # (what is still dark with everything under 6 mm closed over is a brow or a head of hair, not a smudge at an eye's corner)
+    # WHAT COLOUR A CLOSED LID IS: the clean skin's own, where the lid lies (22 Dec 2026, seen in the game on Master Zavier: his closed lids two grey patches). The fill was
+    # drawn in from whatever stood round the place it fills, and round his eye that is the underside of his brow, his lower lashes' line and two dark corners: grey from
+    # every side. So: the skin with EVERYTHING that is not skin closed over (the open eyes taken out first, then anything up to 12 mm: a brow, the lashes, a fold), smoothed:
+    # the colour the skin would have there. `LIDSKIN` of the fill is that, the rest the fill drawn in from round it (which keeps a little of the place's own shade)
+    opn = np.zeros((H, W), bool)
+    for E in EY:
+        xa, xb = float(E['xa']), float(E['xb']); own = (xs < mid) == ((xa + xb) / 2 < mid); xc = np.clip(xs, xa, xb); opn |= own[None] & (Yg < np.interp(xc, E['ex'], E['ey'])[None] + 0.0008) & (Yg > np.interp(xc, E['bx'], E['by'])[None] - 0.0008) & (xs[None] > xa - 0.0008) & (xs[None] < xb + 0.0008)
+    skin = gaussian_filter(np.stack([grey_closing(np.where(opn, 0, low[..., c]), size=(int(0.012 * ky) | 1, int(0.012 * kx) | 1)) for c in range(3)], 2), (0.0015 * ky, 0.0015 * kx, 0))
     Tc = base.copy(); Az = np.zeros((H, W), np.float32); V = np.full((H, W), 3.0, np.float32); Hm = np.zeros((H, W), np.float32); SU = np.zeros((H, W), np.float32); TS = np.zeros((W, 3), np.float32); info = []
     for E in EY:
         xa, xb = float(E['xa']), float(E['xb']); own = (xs < mid) == ((xa + xb) / 2 < mid); xc = np.clip(xs, xa, xb); R = np.interp(xc, E['ex'], E['ey']) + 0.00040; B = np.minimum(np.interp(xc, E['bx'], E['by']), R - 0.0006) - 0.00010
         u = (xs - xa) / (xb - xa); uc = np.clip(u, 0, 1); su = uc if E['s'] > 0 else 1 - uc; hh = np.maximum(R - B, 0.0006)
-        top = R + 0.0030 + 0.0055 * np.sin(np.pi * uc) ** 0.5                                    # how far up the fold's place is filled: 8.5 mm over the eye's middle, 3 at its corners
+        # how far up the fold's place is filled: 11 mm over the eye's middle, 3 at its corners. (At 8.5 the fill ended in the MIDDLE of the fold's painted shade, a soft band
+        #  from 4 to 8 mm over the open lid's edge, and what was left of the band stood over the closed lid as a line: seen in the game, 22 Dec 2026. It ends on clean skin now)
+        top = R + 0.0030 + 0.0080 * np.sin(np.pi * uc) ** 0.5
+        # AT THE OUTER CORNER THE LID'S PAINT REACHES FURTHER (22 Dec 2026, seen in the game on Cheryl: with her eyes shut, a dark smudge left beside each lid's outer end). A
+        # generated face has its outer lashes' sweep painted on the skin past the corner, up to 6 mm out and 6 up: the open eye's, and with the eye shut an orphan. So past
+        # the outer corner the paint runs out over 6 mm, not a millimetre and a half, and stands 6 mm tall there; the inner corner (the tear's place) as it was
+        top = np.maximum(top, R + 0.0060 * smo((su - 0.72) / 0.28))
         # (never into a brow: where the skin over the eye turns dark for a millimetre and more, the fill stops a millimetre under it)
         jB = np.clip(((Y1 - (B - 0.0065)) * ky).astype(int), 0, H - 1); jB2 = np.clip(((Y1 - (B - 0.0040)) * ky).astype(int), 0, H - 1); skinL = float(np.median([lumE[min(jB[i], jB2[i]):max(jB[i], jB2[i]) + 1, i].mean() for i in np.where(own & (u > 0.2) & (u < 0.8))[0]]))
         for i in np.where(own)[0]:
-            j0 = int(np.clip((Y1 - top[i]) * ky, 0, H - 1)); j1 = int(np.clip((Y1 - (R[i] + 0.0030)) * ky, 0, H - 1)); dk = np.where(lumE[j0:j1, i] < 0.74 * skinL)[0]
+            j0 = int(np.clip((Y1 - top[i]) * ky, 0, H - 1)); j1 = int(np.clip((Y1 - (R[i] + 0.0030)) * ky, 0, H - 1)); dk = np.where(lumB[j0:j1, i] < 0.74 * skinL)[0]
             if len(dk): top[i] = min(top[i], Y1 - (j0 + dk.max() + 1 + 0.0010 * ky) / ky)
         top = np.minimum(top, gaussian_filter1d(top, 0.0015 * kx, mode='nearest'))
-        side = smo((np.minimum(xs - (xa - 0.0016), (xb + 0.0016) - xs)) / 0.0016)               # nothing past a corner but a millimetre and a half of feather
-        zone = own[None] & (Yg > B[None]) & (Yg < top[None]) & (side[None] > 0)
-        Tc = np.where(zone[..., None], membrane(np.where(zone[..., None], 0, env), zone), Tc)
+        fa, fb = (0.0016, 0.0060) if E['s'] > 0 else (0.0060, 0.0016); side = smo(np.minimum((xs - (xa - fa)) / fa, ((xb + fb) - xs) / fb))               # past the inner corner a millimetre and a half of feather; past the outer one, six
+        # (PAST A CORNER NOTHING CLOSES: there is no lid's edge there to come down. The paint there fades in with the blink as the skin over the eye does (the game's shader
+        #  reads a place above the open edge that way: v under 0), and its foot is soft and 2.5 mm lower. Left as a lid's, its edge and the shade under it ran on past the
+        #  corner as a straight line: seen on her half-shut eyes, straight on, 22 Dec 2026)
+        ob = smo(np.maximum(xa - xs, xs - xb) / 0.0008); foot = B - 0.0025 * ob
+        zone = own[None] & (Yg > foot[None]) & (Yg < top[None]) & (side[None] > 0)
+        Tc = np.where(zone[..., None], LIDSKIN * skin + (1 - LIDSKIN) * membrane(np.where(zone[..., None], 0, env), zone), Tc)
         # (a closed lid is lit: a little lighter over the ball's middle than the hollow it lies in, a little darker along the lashes' roots)
         vv = (R[None] - Yg) / hh[None]; lit = 1 + 0.06 * np.exp(-((vv - 0.45) / 0.40) ** 2) * np.sin(np.pi * uc)[None] ** 0.7 - 0.06 * smo((vv - 0.84) / 0.16) * smo((1.02 - vv) / 0.02)
         grain = gaussian_filter(rs_.normal(0, 1, (H, W)), (0.00042 * ky, 0.00042 * kx)); grain *= float(np.abs(gr[~zone & own[None]]).mean()) * 0.55 / max(float(np.abs(grain).mean()), 1e-9)      # (the skin's own grain, as fine and as strong as the skin's round it)
         Tc = np.where(zone[..., None], Tc * lit[..., None] + grain[..., None] * np.array([1.0, 0.92, 0.86]), Tc)
-        a = smo((top[None] - Yg) / 0.0026) * smo((Yg - B[None]) / 0.00030 + 0.5) * side[None]; Az = np.where(own[None], np.maximum(Az, a * (Yg < top[None]) * (Yg > B[None] - 0.00015)), Az)
-        V = np.where(own[None], vv, V); Hm = np.where(own[None], hh[None], Hm); SU = np.where(own[None], su[None], SU)
+        a = smo((top[None] - Yg) / LIDFADE) * ((1 - ob[None]) * smo((Yg - B[None]) / 0.00030 + 0.5) + ob[None] * smo((Yg - foot[None]) / 0.0035)) * side[None]; Az = np.where(own[None], np.maximum(Az, a * (Yg < top[None]) * (Yg > foot[None] - 0.00015)), Az)
+        V = np.where(own[None], vv * (1 - ob[None]) - 0.5 * ob[None], V); Hm = np.where(own[None], hh[None], Hm); SU = np.where(own[None], su[None], SU)
         ts = np.stack([np.median(np.stack([env[np.clip(((Y1 - (R + d)) * ky).astype(int), 0, H - 1), np.arange(W), c] for d in (0.0008, 0.0012, 0.0016, 0.0020)], 0), 0) for c in range(3)], 1); TS = np.where(own[:, None], gaussian_filter1d(ts, 0.0012 * kx, axis=0, mode='nearest'), TS)
         info.append((round((xb - xa) * 1000, 1), round(float(hh.max()) * 1000, 1)))
     print('lids as paint: the eyes', [i[0] for i in info], 'mm wide; the lid travels', [i[1] for i in info], 'mm at the most; the sheet', W, 'x', H, '=', round(kx / 1000, 1), 'x', round(ky / 1000, 1), 'px a mm')
@@ -105,7 +128,7 @@ def sheets(S, band=None):                              # the two files the game 
     paint = np.zeros((TH, PW, 4), np.float32); paint[:PH, :, :3] = S['Tc']; paint[:PH, :, 3] = S['Az']; paint[PH:PH + 8, :, :3] = S['TS'][None]; paint[PH:PH + 8, :, 3] = 1
     paint[PH + 8:PH + 8 + SH, :, :3] = [0.150, 0.098, 0.080]; paint[PH + 8:PH + 8 + SH, :, 3] = S['strip']
     if band is not None: paint[PH + 8 + SH:, :band.shape[1]] = band
-    f = PW // DW; ds = lambda a: a.reshape(DH, PH // DH, DW, f).mean((1, 3)); data = np.zeros((DH, DW, 4), np.float32); data[..., 0] = np.clip((ds(np.clip(S['V'], -1.0, 3.0)) + 1.0) / 4.0, 0, 1); data[..., 1] = np.clip(ds(S['Hm']) / 0.016, 0, 1); data[..., 2] = ds(S['SU']); data[..., 3] = 1
+    f = PW // DW; ds = lambda a: a.reshape(DH, PH // DH, DW, f).mean((1, 3)); data = np.zeros((DH, DW, 3), np.float32); data[..., 0] = np.clip((ds(np.clip(S['V'], -1.0, 3.0)) + 1.0) / 4.0, 0, 1); data[..., 1] = np.clip(ds(S['Hm']) / 0.016, 0, 1); data[..., 2] = ds(S['SU'])
     return (np.clip(paint, 0, 1) * 255 + 0.5).astype(np.uint8), (np.clip(data, 0, 1) * 255 + 0.5).astype(np.uint8)
 def composite(P8, D8, base, b):                        # THE GAME'S SHADER, line for line (c_cast.js lidHook): base is the skin's own paint straight on (PH x PW); b the blink
     P = P8.astype(np.float32) / 255; Dd = D8.astype(np.float32) / 255; H, W = base.shape[:2]

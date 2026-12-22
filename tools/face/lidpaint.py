@@ -33,7 +33,12 @@ for e, (up, lo) in enumerate(EY):
     # (R71's second pass: strokes left at both corners and streaks on the closed lid: the WHOLE lid is one clean skin now, laid between the skin
     #  over it and a lid's own soft shade by a harmonic fill, with the fine grain of the skin round it)
     lash = (hy > -0.0011) & (hy < 0.0070 * np.clip(np.minimum(uu, 1 - uu) / 0.16 + 0.50, 0, 1)) & (uu > -0.17) & (uu < 1.15)
-    lash |= (np.abs(hy) < 0.0052) & ((uu < -0.004) & (uu > -0.21) | (uu > 1.004) & (uu < 1.17))
+    # (BESIDE THE CORNERS THE CLEANING RUNS OUT SOFTLY, AND NOT UNDER THE EYE'S LINE (22 Dec 2026). The two boxes beside the corners were cleaned 5 mm down as well as up and
+    #  laid in with an edge a sixth of a millimetre soft: a straight step 5 mm long under each inner corner, where the cleaned skin met the skin as painted. Seen on both
+    #  faces close up and first taken for the generator's own seam; laid beside the sheet as generated, it was this tool's. No upper lash is painted under the eye's line,
+    #  so nothing is cleaned more than a millimetre and a half under it; and the boxes are laid in over most of a millimetre)
+    side = (hy > -0.0015) & (hy < 0.0052) & ((uu < -0.004) & (uu > -0.21) | (uu > 1.004) & (uu < 1.17)); main = lash.copy(); lash |= side
+    soft = np.maximum(cv2.GaussianBlur(main.astype(np.float32), (0, 0), 2.6), np.minimum(cv2.GaussianBlur(side.astype(np.float32), (0, 0), 14.0) * 1.35, 1.0))
     seen = zb > -8; k0 = lash | ~seen; F = np.clip(img, 0, 255).astype(np.float32); near = cv2.dilate(k0.astype(np.uint8), np.ones((25, 25), np.uint8)) > 0; ring = near & ~k0 & (hy > 0.004); skin_ = np.median(F[ring], 0)
     # what the fill reads: the skin over and beside the lid only; under it (the eye, the lower lid) a lid's own tone, a little warmer and darker than the skin
     edge = np.array([0.80, 0.80, 0.86], np.float32) * skin_; F[k0] = skin_; low = (hy <= -0.0011) & (uu > -0.02) & (uu < 1.02); hold = ~k0 | low; G = F.copy(); G[low] = edge
@@ -41,7 +46,7 @@ for e, (up, lo) in enumerate(EY):
     for _ in range(2600): b_ = cv2.blur(g_, (3, 3), borderType=cv2.BORDER_REPLICATE); g_ = np.where(h_[..., None], f0, b_)
     fill = cv2.GaussianBlur(cv2.resize(g_, (nw, nh), interpolation=cv2.INTER_CUBIC), (0, 0), 2.0); rs = np.random.RandomState(5 + e); g = cv2.GaussianBlur(rs.randn(nh, nw).astype(np.float32), (0, 0), 1.4) * 5.0
     fold = np.exp(-((hy - 0.0046) / 0.00055) ** 2) * np.clip(np.minimum(uu, 1 - uu) / 0.2, 0, 1) * 0.10                    # her eyelid's fold, a soft line over it
-    fill = (fill + g[..., None]) * (1 - fold[..., None]); k = cv2.GaussianBlur(lash.astype(np.float32), (0, 0), 2.6)[..., None]; clean = img * (1 - k) + fill * k
+    fill = (fill + g[..., None]) * (1 - fold[..., None]); k = soft[..., None]; clean = img * (1 - k) + fill * k
     if dbg: cv2.imwrite(dbg + f'{e}-before.png', img); cv2.imwrite(dbg + f'{e}-after.png', clean)
     # back onto the sheet: every texel of these triangles that stands in the zone takes the front view's paint where it was cleaned
     for t in T:
@@ -53,7 +58,7 @@ for e, (up, lo) in enumerate(EY):
         r = 1.2 / max(abs(d) ** 0.5, 1); k = (u >= -r) & (v >= -r) & (u + v <= 1 + r)
         if not k.any(): continue
         X = p[0, 0] + u * (p[1, 0] - p[0, 0]) + v * (p[2, 0] - p[0, 0]); Y = p[0, 1] + u * (p[1, 1] - p[0, 1]) + v * (p[2, 1] - p[0, 1]); mx, my = ((X - X0) / PX - 0.5).astype(np.float32), ((Y1 - Y) / PX - 0.5).astype(np.float32)
-        s = cv2.remap(clean.astype(np.float32), mx, my, cv2.INTER_LINEAR); a_ = cv2.remap((k_ := cv2.GaussianBlur(lash.astype(np.float32), (0, 0), 2.6)), mx, my, cv2.INTER_LINEAR); sl = (slice(lo_[1], hi[1]), slice(lo_[0], hi[0]))
+        s = cv2.remap(clean.astype(np.float32), mx, my, cv2.INTER_LINEAR); a_ = cv2.remap(soft, mx, my, cv2.INTER_LINEAR); sl = (slice(lo_[1], hi[1]), slice(lo_[0], hi[0]))
         g_ = k & (a_ > 0.02); mod[sl] = np.where(g_[..., None], mod[sl] * (1 - np.minimum(a_ * 1.5, 1)[..., None]) + s * np.minimum(a_ * 1.5, 1)[..., None], mod[sl]); touched[sl] = np.maximum(touched[sl], g_)
     print('eye', e, 'triangles', len(T), 'lash pixels', int(lash.sum()))
 cv2.imwrite(sys.argv[4], np.clip(mod, 0, 255).astype(np.uint8)); print('texels touched', int(touched.sum()))

@@ -13,6 +13,7 @@ for p in ('fbml' if 'l_pos' in D else 'fbm'):             # (l: the open eye's l
     q['jo'] = w(p + '_jo', jo, np.uint16); q['we'] = w(p + '_we', we, np.float32)
     if p != 'b': q['m'] = w(p + '_m', np.transpose(D[p + '_m'], (1, 0, 2)), np.float32)
     if p == 'f' and 'f_uv1' in D: q['uv1'] = w('f_uv1', D['f_uv1'], np.float32)      # (where each point of the face lies in the lids' sheets: lidatlas.py)
+    if p == 'f' and 'f_mn' in D: q['mn'] = w('f_mn', D['f_mn'], np.float32)         # (the blink shape's own normals, as what they add to the open skin's: facerig.py lidLift)
     man['pieces'][p] = {'verts': n, **q}
 if 'lid_layout' in D: man['lid'] = [float(v) for v in D['lid_layout']]
 json.dump(man, open(o + '/face.json', 'w')); print({p: v['verts'] for p, v in man['pieces'].items()})

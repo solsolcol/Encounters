@@ -8876,18 +8876,47 @@
        both faces the darkest, his a silhouette in the room's entry and in the glass). What a film crew does: a small soft light that goes with a face and falls off at the throat (reaching the collar it lay on her shirt as a warm stain), from the
        key's own side but near his eyes' own height (from as high as the key it left the brows' underside black, one dark bar from temple to temple), wrapping past its edge as a soft lamp does; and the lamp's own reflection in the eyes, without which eyes are painted ones. Painted light, no light added (v15.1).
        Each person's own: `p` the middle of the face, `c` its colour, `e` the two irises' places (toward the key a millimetre and a half), `k` how much of them the lids leave */
-    /* (R132, 22 Dec 2026, of Zavier: "He looks like his entire eye area is punched by someone". Measured: a generated sheet has the eye sockets' shade painted into it (his
-       skin over the eye is half as light as his cheek, hers two thirds), and the light here leaves a hollow that faces down in shade on top of that. `g`: within 34 mm of an
-       eye, at its full inside 10, the skin's own paint is lifted by g.x (its shade taken back out, at run time: the sheet is not touched) and a soft light that asks no
-       direction is laid, g.y of the face's own: what a film crew calls an eye light. Each person's own, EYELIFT below) */
-    const faceU = () => ({ p: { value: new THREE.Vector3(0, -999, 0) }, c: { value: new THREE.Color(0, 0, 0) }, e: { value: [new THREE.Vector3(0, -999, 0), new THREE.Vector3(0, -999, 0)] }, k: { value: 0 }, d: { value: new THREE.Vector3(0, 0, 1) }, g: { value: new THREE.Vector2(0, 0) } });
-    const EYELIFT = {};                                // (OFF in build 159: no value has been set from pictures yet; with none, g stays 0 and the skin is drawn exactly as before)
-    const faceHook = function (sh, U, noSpark) {                 // (`noSpark`: the lids that close, tools/face/facerig.py lidShell: skin like the face's, lit like it, but the lamp's point of light is the eye's, never the lid's: it stood on the closed lid, R128)
-      sh.uniforms.uFcP = U.p; sh.uniforms.uFcC = U.c; sh.uniforms.uFcE = U.e; sh.uniforms.uFcK = U.k; sh.uniforms.uFcD = U.d; sh.uniforms.uFcS = FLU.sp; sh.uniforms.uFcG = U.g;      // (`d`: where this face's own light comes from: filmLightAim. `uFcS`: the spark's softness and strength, FLU.sp)
+    /* (R132, 22 Dec 2026, of Zavier: "He looks like his entire eye area is punched by someone". Measured in the corridor's light: the band over his eyes at a fifth of his
+       cheek. Half of it is in his paint (the shade of the photograph he was made from: the skin over his eyes half as light as his cheek), half in his shape (the skin under
+       his brow faces 40 degrees down: 0.58 of his cheek's light from the lamps here), and the films' dark grade deepens both. NOTHING OF IT IS MENDED HERE: both are mended
+       in his file, where every light and every device reads them alike: the shade taken out of the paint (tools/face/delight.py) and the band's normals turned toward a
+       smoother face's (tools/face/facerig.py bandFlat). Three ways were tried in this shader first and refused by their own pictures, each at several strengths side by
+       side: a round patch lifted about each eye (two glowing rounds on the cheeks, the dark over them left); a light of its own on the skin that faces down (a pale smear
+       between his brows); each pixel of the band lifted to the skin's own tone (every pore and line lifted with it: a flat ashen band with an edge, a mask)) */
+    const faceU = () => ({ p: { value: new THREE.Vector3(0, -999, 0) }, c: { value: new THREE.Color(0, 0, 0) }, e: { value: [new THREE.Vector3(0, -999, 0), new THREE.Vector3(0, -999, 0)] }, k: { value: 0 }, d: { value: new THREE.Vector3(0, 0, 1) },
+      lp: { value: null }, ld: { value: null }, lr: { value: new THREE.Vector4(0, 0, -9, -9) }, ll: { value: new THREE.Vector4(0.6, 0.62, 0.63, 0.3) }, b: { value: 0 } });      // (the lids as paint: lidHook below)
+    /* THE LIDS ARE PAINT ON THE FACE'S OWN SKIN (22 Dec 2026, R128 to R135; how it is done where an eye is paint, and where that comes from: docs/research/V33.0-EYELIDS.md; the two
+       sheets and every number here: tools/face/lidatlas.py, whose `composite` is this shader line for line). Nothing is laid over the face and no skin is pulled: the face's own
+       material (`face` in a file made by tools/face) paints the closed lid onto itself, down to the lid's edge for the blink it is told (`b`), and the lashes on that edge.
+       A place on the skin finds itself in the sheets by where it is, straight on, in the face's own unposed frame AFTER its shapes are laid (`transformed`: so a lid stays where
+       it is while the painted eye slides under it for a look aside); `lr` is that frame's line into the sheets, read once from the file (lidLine). All five reads are made
+       before any choice is, so no read stands in a branch. What it covers takes none of the eye's spark (fcLidK) */
+    const LIDGLSL = '{ vec2 qL = vLdO * uLdR.xy + uLdR.zw; vec2 qc = clamp(qL, 0.0, 1.0); float inL = step(0.0, qL.x) * step(qL.x, 1.0) * step(0.0, qL.y) * step(qL.y, 1.0) * step(0.004, uLdB); vec4 ptL = texture2D(uLdP, vec2(qc.x, qc.y * uLdL.x)); vec4 dtL = texture2D(uLdD, qc); vec3 tsL = texture2D(uLdP, vec2(qc.x, uLdL.y)).rgb; float vL = dtL.r * 4.0 - 1.0; float hL = dtL.g * 0.016; float sL = dtL.b; float tL = smoothstep(0.08, 0.70, uLdB); float eL = 0.00014 / max(hL, 0.0006); float revL = 1.0 - smoothstep(uLdB - eL, uLdB + eL, vL); float upL = smoothstep(-0.03, 0.03, -vL); float kL = ptL.a * mix(revL, tL, upL) * inL; diffuseColor.rgb = mix(diffuseColor.rgb, mix(mix(tsL, ptL.rgb, tL), ptL.rgb, upL), kL); float dL = (vL - uLdB) * hL; float hgL = smoothstep(0.25, 0.90, uLdB); float wxL = smoothstep(0.0, 0.07, sL) * smoothstep(0.0, 0.05, 1.0 - sL); float nlL = step(-0.95, vL) * step(vL, 2.9) * step(0.0007, hL) * inL; diffuseColor.rgb *= 1.0 - 0.20 * exp(-max(dL, 0.0) / 0.0009) * step(0.0, dL) * step(vL, 1.0) * (1.0 - smoothstep(0.75, 1.0, uLdB)) * smoothstep(0.0, 0.06, uLdB) * ptL.a * inL; float LdL = 0.0062 * (0.45 + 0.55 * hgL); float aDL = texture2D(uLdP, vec2(sL, uLdL.z + clamp(dL / LdL, 0.0, 0.985) * uLdL.w)).a * 0.85 * hgL * step(0.0, dL) * step(dL, LdL); float aUL = texture2D(uLdP, vec2(sL, uLdL.z + clamp(-dL / 0.0022, 0.0, 0.985) * uLdL.w)).a * 0.6 * (1.0 - hgL) * smoothstep(0.03, 0.12, uLdB) * step(dL, 0.0) * step(-dL, 0.0022); float lnL = exp(-(dL * dL) / 7.84e-8) * 0.50 * smoothstep(0.02, 0.10, uLdB); float aL = clamp((1.0 - (1.0 - lnL) * (1.0 - aDL) * (1.0 - aUL)) * wxL * nlL, 0.0, 1.0); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.0195, 0.0097, 0.0072), aL); fcLidK = max(kL, aL); }';
+    const lidHook = function (sh, U) {
+      sh.uniforms.uLdP = U.lp; sh.uniforms.uLdD = U.ld; sh.uniforms.uLdR = U.lr; sh.uniforms.uLdL = U.ll; sh.uniforms.uLdB = U.b;
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vLdO;').replace('#include <morphtarget_vertex>', '#include <morphtarget_vertex>\nvLdO = transformed.xy;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uLdP;\nuniform sampler2D uLdD;\nuniform vec4 uLdR;\nuniform vec4 uLdL;\nuniform float uLdB;\nvarying vec2 vLdO;')
+        .replace('#include <map_fragment>', '#include <map_fragment>\n' + LIDGLSL);
+    };
+    /* the open eye's lashes (the cards of the file's `lid` piece) are the OPEN lid's: let go as the lid comes down, where the shader above draws the closing lid's own */
+    const lashHook = function (sh, U) {
+      sh.uniforms.uLdB = U.b; sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uLdB;').replace('#include <map_fragment>', '#include <map_fragment>\ndiffuseColor.a *= 1.0 - smoothstep(0.04, 0.14, uLdB);');
+    };
+    /* the line from a face's own frame into the lids' sheets: every point of the face carries its place in them (the file's second texture coordinates, held to 0..1), so the
+       line through the points inside is the frame's, whatever the file's own units are */
+    function lidLine(g, out) {
+      const p = g.attributes.position, q = g.attributes.uv1; if (!p || !q) return false; const s = [[0, 0, 0, 0], [0, 0, 0, 0]]; let n = 0;
+      for (let i = 0; i < p.count; i++) { const u = q.getX(i), v = q.getY(i); if (u < 0.02 || u > 0.98 || v < 0.02 || v > 0.98) continue; const x = p.getX(i), y = p.getY(i); n++;
+        s[0][0] += x; s[0][1] += u; s[0][2] += x * x; s[0][3] += x * u; s[1][0] += y; s[1][1] += v; s[1][2] += y * y; s[1][3] += y * v; }
+      if (n < 50) return false; const L = s.map(([a, b, aa, ab]) => { const k = (n * ab - a * b) / (n * aa - a * a); return [k, (b - k * a) / n]; });
+      out.set(L[0][0], L[1][0], L[0][1], L[1][1]); return true;
+    }
+    const faceHook = function (sh, U, noSpark) {                 // (`noSpark`: the lashes' cards: lit as the skin, but the lamp's point of light is the eye's)
+      sh.uniforms.uFcP = U.p; sh.uniforms.uFcC = U.c; sh.uniforms.uFcE = U.e; sh.uniforms.uFcK = U.k; sh.uniforms.uFcD = U.d; sh.uniforms.uFcS = FLU.sp;      // (`d`: where this face's own light comes from: filmLightAim. `uFcS`: the spark's softness and strength, FLU.sp)
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vFcW;').replace('#include <project_vertex>', '#include <project_vertex>\nvFcW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uFcP;\nuniform vec3 uFcC;\nuniform vec3 uFcE[2];\nuniform float uFcK;\nuniform vec3 uFcD;\nuniform vec2 uFcS;\nuniform vec2 uFcG;\nvarying vec3 vFcW;')
-        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ float eLf = 1.0 - smoothstep(0.010, 0.034, min(distance(vFcW, uFcE[0]), distance(vFcW, uFcE[1]))); diffuseColor.rgb *= 1.0 + uFcG.x * eLf; float dFc = distance(vFcW, uFcP); if (dFc < 0.26) { totalEmissiveRadiance += uFcC * diffuseColor.rgb * uFcG.y * eLf; float wFc = clamp((dot(inverseTransformDirection(normal, viewMatrix), uFcD) + 0.42) / 1.42, 0.0, 1.0); totalEmissiveRadiance += uFcC * diffuseColor.rgb * wFc * (0.4 + 0.6 * wFc) * (1.0 - smoothstep(0.105, 0.25, dFc));\n'
-          + (noSpark ? ' } }' : ' if (uFcK > 0.01) { float eFc = min(distance(vFcW, uFcE[0]), distance(vFcW, uFcE[1])) / uFcS.x; if (eFc < 3.2) { totalEmissiveRadiance += vec3(1.0, 0.94, 0.86) * uFcK * uFcS.y * exp(-eFc * eFc) * smoothstep(0.05, 0.45, wFc); } } } }'));      // (soft-edged: a hard white disc as close as the exchange's last picture of him was a lamp in his eye, and only in the one of them that lay square to it. And only in an eye the face's light reaches, R120: exactly 1 wherever that light falls at 0.45 of itself or more, so every lit eye is as it was)
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uFcP;\nuniform vec3 uFcC;\nuniform vec3 uFcE[2];\nuniform float uFcK;\nuniform vec3 uFcD;\nuniform vec2 uFcS;\nvarying vec3 vFcW;\nfloat fcLidK = 0.0;')
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ float dFc = distance(vFcW, uFcP); if (dFc < 0.26) { float wFc = clamp((dot(inverseTransformDirection(normal, viewMatrix), uFcD) + 0.42) / 1.42, 0.0, 1.0); totalEmissiveRadiance += uFcC * diffuseColor.rgb * wFc * (0.4 + 0.6 * wFc) * (1.0 - smoothstep(0.105, 0.25, dFc));\n'
+          + (noSpark ? ' } }' : ' if (uFcK > 0.01) { float eFc = min(distance(vFcW, uFcE[0]), distance(vFcW, uFcE[1])) / uFcS.x; if (eFc < 3.2) { totalEmissiveRadiance += vec3(1.0, 0.94, 0.86) * uFcK * uFcS.y * exp(-eFc * eFc) * smoothstep(0.05, 0.45, wFc) * (1.0 - fcLidK); } } } }'));      // (soft-edged: a hard white disc as close as the exchange's last picture of him was a lamp in his eye, and only in the one of them that lay square to it. And only in an eye the face's light reaches, R120: exactly 1 wherever that light falls at 0.45 of itself or more, so every lit eye is as it was)
     };
     /* (21 Dec 2026, build 129's pictures: the rim read off the normal as its map bends it drew a thin broken white line along
        her jaw in the taxi, the line where the map's two sides meet: the rim reads the surface's own normal, before its map) */
@@ -8940,13 +8969,14 @@
       P.group.traverse(o => { if (!o.isMesh || !o.material) return; for (const m of (Array.isArray(o.material) ? o.material : [o.material])) {
         if (!m.isMeshStandardMaterial || m.userData.flHook) continue;
         const prev = m.onBeforeCompile, pk = prev ? String(prev) : '', pkey = m.customProgramCacheKey ? m.customProgramCacheKey() : '';
-        const cu = P.cabU || (P.cabU = cabU()), fu = P.faceU || (P.faceU = faceU()), mouth = m.name === 'mouth', lid = m.name === 'lid';
-        if (lid) o.renderOrder = -1;                     // (the lids blend: drawn first of everything that does, right on the skin they lie on)
-        if (!fu.gSet) { const who = Object.keys(cast).find(q => cast[q] === P), g = EYELIFT[who]; if (who) { if (g) fu.g.value.set(g[0], g[1]); fu.gSet = true; } }      // (each person's own lift of the skin round the eyes, R132)
+        const cu = P.cabU || (P.cabU = cabU()), fu = P.faceU || (P.faceU = faceU()), mouth = m.name === 'mouth', lid = m.name === 'lid', face = m.name === 'face' && !!(o.geometry && o.geometry.attributes.uv1);
+        if (lid) { o.renderOrder = -1;                   // (the lashes' cards blend: drawn first of everything that does, right on the skin they lie on)
+          fu.lp.value = m.map; fu.ld.value = m.aoMap; m.aoMap = null; if (m.userData && Array.isArray(m.userData.lid)) fu.ll.value.fromArray(m.userData.lid); }      // (the lids' two sheets ride on this material: its colour map the paint, its occlusion slot the numbers)
+        const lids = face && lidLine(o.geometry, fu.lr.value);
         /* (the teeth stand in the lips' shade: lit as the face is, with nothing here to shade them, parted lips showed a white line. Neither key nor face light on them, their paint at half) */
         if (mouth) m.color.setScalar(0.46);
-        m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); if (!mouth) { filmHook.call(this, sh); faceHook.call(this, sh, fu, lid); } cabSkin.call(this, sh, cu); };
-        m.customProgramCacheKey = () => (mouth ? 'filmMouth:' : lid ? 'filmLid:' : 'filmLight:') + pkey + '|' + pk;
+        m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); if (!mouth) { filmHook.call(this, sh); faceHook.call(this, sh, fu, lid); if (lids) lidHook.call(this, sh, fu); if (lid) lashHook.call(this, sh, fu); } cabSkin.call(this, sh, cu); };
+        m.customProgramCacheKey = () => (mouth ? 'filmMouth:' : lid ? 'filmLash:' : lids ? 'filmLids:' : 'filmLight:') + pkey + '|' + pk;
         /* (build 129's pictures: a hairline gap along her jaw, where two pieces of the generated skin meet, let the lit shop
            behind her through as a broken white line once the street was lit behind her. Both faces of every surface drawn:
            the gap shows the inside of her own head, dark) */
@@ -11962,6 +11992,7 @@
         v[FM.lookX] = Math.max(-1, Math.min(1, gx)); v[FM.lookY] = Math.max(-1, Math.min(1, gy)); if (gy < 0) bl = Math.max(bl, -gy * 0.30); else v[FM.lidUp] += gy * 0.25; }
       v[FM.blink] = Math.min(1, bl); v[FM.lidUp] = Math.min(1, v[FM.lidUp]) * (1 - v[FM.blink]);
       for (const q of F.ms) { const I = q.morphTargetInfluences; for (let i = 0; i < 11; i++) I[i] = v[i]; }
+      if (P.faceU && P.faceU.b) P.faceU.b.value = v[FM.blink];      // (the lids are paint: the face's own shader is told how far they are down, c_cast.js lidHook)
       F.v = v;
     }
     /* how much of a line's feeling is on her at `t` (R74): in over 0.65 s from half a second before she speaks, out over 1.3 s after,

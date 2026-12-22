@@ -81,6 +81,7 @@
         v[FM.lookX] = Math.max(-1, Math.min(1, gx)); v[FM.lookY] = Math.max(-1, Math.min(1, gy)); if (gy < 0) bl = Math.max(bl, -gy * 0.30); else v[FM.lidUp] += gy * 0.25; }
       v[FM.blink] = Math.min(1, bl); v[FM.lidUp] = Math.min(1, v[FM.lidUp]) * (1 - v[FM.blink]);
       for (const q of F.ms) { const I = q.morphTargetInfluences; for (let i = 0; i < 11; i++) I[i] = v[i]; }
+      if (P.faceU && P.faceU.b) P.faceU.b.value = v[FM.blink];      // (the lids are paint: the face's own shader is told how far they are down, c_cast.js lidHook)
       F.v = v;
     }
     /* how much of a line's feeling is on her at `t` (R74): in over 0.65 s from half a second before she speaks, out over 1.3 s after,

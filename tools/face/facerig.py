@@ -399,6 +399,36 @@ def lashRoot(E):
     return dict(rest=True, xg=xg, top=top, zr=z0 + 0.00010, xa=xa, xb=xb, nsk=nsk, om=om, jo=A['jo'][uix[wi[:, 0]]], we=A['we'][uix[wi[:, 0]]])
 def skinLid(E):                                        # (a body with no sheet: the skin itself stretches into the lid as it did; it has no lashes of its own)
     ids, d = E['skinBlink']; MD[ids, mi['blink']] = d; return dict(rest=None)
+def lidLift(ES):
+    # THE EYE'S HOLLOW COMES FORWARD AS THE LID CLOSES (measured 22 Dec 2026 along a line up through the middle of each eye: a generated face's eye is a flat plate set 2 to 3 mm
+    # BACK behind a ledge under the brow and another over the cheek, the eye painted on the plate; and the upper ledge is a WALL, two and a half millimetres of skin standing
+    # straight up at one place on the face. Painted shut and left there it was a closed eye at the bottom of a window, the wall over it a dark arc: his R133). A closed lid lies
+    # ON the eye and runs into the skin over and under it. So the blink shape moves the hollow's skin STRAIGHT FORWARD, never across the face (no paint is drawn out, no chart
+    # torn), onto ONE SMOOTH SURFACE GIVEN BY PLACE, straight on (a height for each place on the face: the skin's own foremost height all round the hollow, carried in over it
+    # as smoothly as can be, a little fuller over the ball). Every point goes to that surface's height at its own place, so the wall's points, one above another at one place,
+    # all come to one height and the wall is gone. (A first cut made the surface smooth along the SKIN, point to its neighbour: the wall is 2.5 mm of skin with no width on the
+    # face, and stayed a wall 1.3 mm high.) And the shape carries that surface's NORMALS, so the closed lid is lit as one smooth skin.
+    K = 5000.0; X0, X1, Y0, Y1 = RECT; W, H = int(round((X1 - X0) * K)), int(round((Y1 - Y0) * K)); _, H0 = LA.flat(dict(pos=A['pos'], uv=A['uv'], ix=ix, front=fru[inv], rect=RECT), None, W, H)
+    bad = H0 < -8
+    if bad.any(): from scipy.ndimage import distance_transform_edt as _edt; ii = _edt(bad, return_distances=False, return_indices=True); H0 = H0[tuple(ii)]
+    H0 = H0.astype(float); xs = X0 + (np.arange(W) + 0.5) / K; ys = Y1 - (np.arange(H) + 0.5) / K; Yg = np.broadcast_to(ys[:, None], (H, W)); mid = float(np.mean([(E['x0'] + E['x1']) / 2 for E in ES])); Hc = H0.copy(); wz = np.zeros((H, W)); dome = np.zeros((H, W))
+    for E in ES:
+        ex, ey, xa, xb = E['edge']; bx, by = E['B']; own = (xs < mid) == ((xa + xb) / 2 < mid); xc = np.clip(xs, xa, xb); R = np.interp(xc, ex, ey); B = np.minimum(np.interp(xc, bx, by), R - 0.0006); uc = np.clip((xs - xa) / (xb - xa), 0, 1)
+        hi = R + 0.0030 + 0.0032 * np.sin(np.pi * uc) ** 0.5; lo = B + 0.0002; zone = own[None] & (xs[None] > xa - 0.0022) & (xs[None] < xb + 0.0022) & (Yg > lo[None]) & (Yg < hi[None])
+        f3 = LA.membrane(np.repeat(np.where(zone, 0, H0)[..., None], 3, 2), zone)[..., 0]; Hc = np.where(zone, f3, Hc); wz = np.maximum(wz, zone.astype(float))
+        dome = np.maximum(dome, 0.0007 * np.sin(np.pi * np.clip((hi[None] - Yg) / np.maximum(hi - lo, 1e-4)[None], 0, 1)) * (np.sin(np.pi * uc) ** 0.7)[None] * zone)
+    sg = 0.0009 * K; wz = np.clip(gaussian_filter(wz, sg) * 1.5 - 0.1, 0, 1); Hs = H0 * (1 - wz) + (gaussian_filter(Hc, sg) + gaussian_filter(dome, 0.6 * sg)) * wz      # (run into the skin round it over a millimetre: no kink where the hollow's rim was)
+    gy, gx = np.gradient(gaussian_filter(Hs, 0.5 * sg), 1 / K); nf = np.dstack([-gx, gy, np.ones((H, W))]); nf /= np.linalg.norm(nf, axis=2, keepdims=True)          # (rows run DOWN the face: a height that grows with the row grows downward)
+    def at(F_, x, y):                                  # a field read at places on the face
+        c = np.stack([(Y1 - y) * K - 0.5, (x - X0) * K - 0.5]); return map_coordinates(F_, c, order=1, mode='nearest')
+    zw = np.zeros(nu); zw[inv] = A['pos'][:, 2]; x, y = U[:, 0], U[:, 1]; inr = fru & (x > X0) & (x < X1) & (y > Y0) & (y < Y1) & (free & used); w = np.where(inr, at(wz, x, y), 0.0)
+    dz = np.where(w > 0.02, np.clip(at(Hs, x, y) - zw, 0, 0.0060), 0.0); MD[:, mi['blink'], 2] = dz
+    ncl = np.stack([at(nf[..., c], x, y) for c in range(3)], 1)
+    if BANDMIX is not None: ncl = BANDMIX(ncl, x, y)
+    dn = (ncl[inv] - A['nor']) * w[inv][:, None]
+    for E in ES: k = (dz > 1e-6) & ((x < mid) == ((E['edge'][2] + E['edge'][3]) / 2 < mid)); print('lid lift: the eye\'s hollow comes forward by', round(float(dz[k].max()) * 1000, 2), 'mm at the most,', round(float(dz[k].mean()) * 1000, 2), 'on average, over', int(k.sum()), 'points')
+    print('lid lift: the light\'s normals turned on', int((np.linalg.norm(dn, axis=1) > 0.02).sum()), 'points, by', round(float(np.degrees(2 * np.arcsin(np.clip(np.linalg.norm(dn, axis=1).max() / 2, 0, 1)))), 0), 'degrees at the most')
+    return dn
 LB = dict(BW=LA.PW, H=LA.TH, y0=LA.PH + 8 + LA.SH)       # where the lashes' cards' swatches lie in the paint sheet: its last LA.CB rows, a hair's from the left edge, the line's beside it
 def lidSheets(ES):
     from PIL import Image as _I3
@@ -413,7 +443,7 @@ def lidSheets(ES):
     hair = np.dstack([np.broadcast_to((dark[None, None] * (1 - a_[..., None]) + pale[None, None] * a_[..., None]), (hh, hw, 3)), np.broadcast_to(0.92 * (1 - a_) ** 0.7 * smo(np.minimum(b_, 1 - b_) / 0.42), (hh, hw))])
     line = np.dstack([np.broadcast_to(dark[None, None], (hh, hw, 3)), np.broadcast_to(0.85 * smo(np.minimum(a_, 1 - a_) / 0.45) * np.ones((1, hw)), (hh, hw))])
     band = np.zeros((LA.CB, 128, 4)); band[:, :64] = np.pad(hair, ((4, 4), (4, 4), (0, 0)), mode='edge'); band[:, 64:] = np.pad(line, ((4, 4), (4, 4), (0, 0)), mode='edge'); band[:4, :, 3] = 0; band[28:, :, 3] = 0
-    P8, D8 = LA.sheets(S, band); _I3.fromarray(P8, 'RGBA').save(outP); _I3.fromarray(D8, 'RGBA').save(outD); print('the lids as paint:', outP, P8.shape[1], 'x', P8.shape[0], 'and', outD, D8.shape[1], 'x', D8.shape[0])
+    P8, D8 = LA.sheets(S, band); _I3.fromarray(P8, 'RGBA').save(outP); _I3.fromarray(D8, 'RGB').save(outD); print('the lids as paint:', outP, P8.shape[1], 'x', P8.shape[0], 'and', outD, D8.shape[1], 'x', D8.shape[0])
     if os.environ.get('LIDPREVIEW'): _I3.fromarray((np.clip(np.vstack([LA.composite(P8, D8, S['base'], b) for b in (0.0, 0.14, 0.4, 0.7, 1.0)]), 0, 1) * 255 + 0.5).astype(np.uint8)).save(os.environ['LIDPREVIEW']); print('   seen straight on, without light (open, 14 %, 40 %, 70 %, shut):', os.environ['LIDPREVIEW'])
 def lashes(E):                                         # the open eye's: the soft line of their roots along the lid's edge, and each hair a blade of three triangles, up and out, longer to the outer corner
     S_ = E['shell']; xg, yr, zr, xa, xb = S_['xg'], S_['top'], S_['zr'], S_['xa'], S_['xb']; wE = xb - xa; V, UVl, T, RX, BD = [], [], [], [], []; BW, Hh, y0 = LB['BW'], LB['H'], LB['y0']
@@ -438,13 +468,46 @@ def lashes(E):                                         # the open eye's: the sof
     # (the blink shape moves nothing of them: they are the OPEN lid's, and the shader lets them go as the lid comes down)
     nn = at(S_['nsk']); nn /= np.maximum(np.linalg.norm(nn, axis=1, keepdims=True), 1e-9); jc = np.clip(np.round((RX - xg[0]) / (xg[-1] - xg[0]) * NU_).astype(int), 0, NU_)
     return dict(pos=np.array(V), uv=np.array(UVl), tri=np.array(T), nor=nn, m=M, jo=S_['jo'][jc], we=S_['we'][jc])
+RECT = np.array([min(E['x0'] for E in EYES) - 0.014, max(E['x1'] for E in EYES) + 0.014, float(np.mean([E['cy'] for E in EYES])) - 0.014, float(np.mean([E['cy'] for E in EYES])) + 0.020])      # the flat rectangle of the face the lids' sheets cover (x0, x1, y0, y1)
+def bandFlat(s):
+    # THE HOLLOWS OF THE EYES LIT AS A SOFTER SURFACE (22 Dec 2026, R132, of Master Zavier: "He looks like his entire eye area is punched by someone"). Measured in the game, in
+    # the corridor's light: the skin under his brow faces 40 degrees down, so the light from above and beside the lens gives it 0.58 of what his cheek gets, on paint already
+    # half as light (tools/face/delight.py), and the picture's dark grade does the rest: a band at a fifth of his cheek from temple to temple. A deep-set eye under a top light
+    # is that dark in life too; a film crew fills it. Here the fill is in the skin's own NORMALS, which are what the light reads: over the band of the eyes each normal is turned
+    # by the share `s` toward the normal of the same face smoothed over `sig` metres (its brow's ridge and its hollows shallower to the light, the skin itself not moved),
+    # running out over 6 mm all round so no edge is lit. In the file, so every light, every device and every chapter's shader reads it alike, and nothing is worked out as the
+    # game runs. How far to smooth is read, not guessed: the tool prints how far down the normals point before and after (his: 25 to 47 degrees down from his eyes to his brow,
+    # hers 10 to 35). Two tries taught it: turned straight to the front, the skin over his eyes got darker (a flat front takes less of a light from above than his own brow
+    # does); and smoothed over 5 mm nothing changed at all (his brow's overhang is one slope 15 mm long, not a hollow: over 5 mm it is still that slope).
+    sig = float(os.environ.get('BANDSIG', '0.014')); K = 2500.0; m_ = max(0.026, 2.6 * sig); X0, X1, Y0, Y1 = RECT[0] - m_, RECT[1] + m_, RECT[2] - m_, RECT[3] + m_; W, H = int(round((X1 - X0) * K)), int(round((Y1 - Y0) * K))
+    _, H0 = LA.flat(dict(pos=A['pos'], uv=A['uv'], ix=ix, front=fru[inv], rect=np.array([X0, X1, Y0, Y1])), None, W, H); bad = H0 < -8
+    if bad.any(): from scipy.ndimage import distance_transform_edt as _edt; H0 = H0[tuple(_edt(bad, return_distances=False, return_indices=True))]
+    Hs = gaussian_filter(H0.astype(float), sig * K); gy, gx = np.gradient(Hs, 1 / K); nf = np.dstack([-gx, gy, np.ones((H, W))]); nf /= np.linalg.norm(nf, axis=2, keepdims=True)      # (rows run DOWN the face)
+    xs = X0 + (np.arange(W) + 0.5) / K; ys = Y1 - (np.arange(H) + 0.5) / K; wz = gaussian_filter((((xs > RECT[0] - 0.004) & (xs < RECT[1] + 0.004))[None] & ((ys > RECT[2] - 0.002) & (ys < RECT[3] + 0.004))[:, None]).astype(float), 0.006 * K)
+    at = lambda F_, x, y: map_coordinates(F_, np.stack([(Y1 - y) * K - 0.5, (x - X0) * K - 0.5]), order=1, mode='nearest')
+    x, y = A['pos'][:, 0], A['pos'][:, 1]; inr = fru[inv] & (x > X0) & (x < X1) & (y > Y0) & (y < Y1); w = np.where(inr, at(wz, x, y), 0.0) * s
+    n = A['nor'] * (1 - w[:, None]) + np.stack([at(nf[..., c], x, y) for c in range(3)], 1) * w[:, None]; n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
+    print('the eyes\' band lit softer: the normals of', int((w > 0.02).sum()), 'points turned toward the face\'s smoothed over', round(sig * 1000, 1), 'mm, by', round(float(np.degrees(np.arccos(np.clip((n * A['nor']).sum(1), -1, 1))).max()), 0), 'degrees at the most (share', s, ')')
+    mx_ = float(np.mean([(E['x0'] + E['x1']) / 2 for E in EYES])); ex_ = float(np.mean([abs((E['x0'] + E['x1']) / 2 - mx_) for E in EYES])); cy_ = float(np.mean([E['cy'] for E in EYES])); hs = np.arange(2, 16, 2)
+    for nm, xo in (('through the eyes', ex_), ('halfway to the middle', ex_ / 2), ('down the middle', 0.0)):
+        col = inr & (np.abs(np.abs(x - mx_) - xo) < 0.003); el = lambda q, h: (lambda v: float(np.degrees(np.arcsin(np.clip(v[1] / max(np.linalg.norm(v), 1e-9), -1, 1)))))(q[col & (np.abs(y - cy_ - h / 1000.0) < 0.0012)].mean(0)) if (col & (np.abs(y - cy_ - h / 1000.0) < 0.0012)).any() else float('nan')
+        print('   %-22s 2 to 14 mm over the eyes, degrees up (+) or down (-): before' % nm, ' '.join('%4.0f' % el(A['nor'], h) for h in hs), '| after', ' '.join('%4.0f' % el(n, h) for h in hs))
+    A['nor'] = n
+    # (and the CLOSED lid is lit by the same softened face: its own normals, the closed surface's, are turned by the same share at the same places (lidLift). Left as the
+    #  shape's own, a closed lid kept his brow's steep slope while the skin round it had lost it, and stood out as a dark patch: seen in the game, 22 Dec 2026)
+    def mix(nrm, xx, yy):
+        ok = (xx > X0) & (xx < X1) & (yy > Y0) & (yy < Y1); w_ = np.where(ok, at(wz, xx, yy), 0.0) * s; r = nrm * (1 - w_[:, None]) + np.stack([at(nf[..., c], xx, yy) for c in range(3)], 1) * w_[:, None]; return r / np.maximum(np.linalg.norm(r, axis=1, keepdims=True), 1e-9)
+    return mix
+BANDMIX = None
+FLAT = float(os.environ.get('BANDFLAT', '0'))
+if FLAT > 0: BANDMIX = bandFlat(FLAT)
 for E in EYES: E['edge'] = eyeEdge(E); E['R'] = E['edge'][:2]; E['shell'] = lashRoot(E) or skinLid(E)
-RECT = np.array([min(E['x0'] for E in EYES) - 0.009, max(E['x1'] for E in EYES) + 0.009, float(np.mean([E['cy'] for E in EYES])) - 0.014, float(np.mean([E['cy'] for E in EYES])) + 0.018])      # the flat rectangle of the face the lids' sheets cover (x0, x1, y0, y1)
 LIDS = [E for E in EYES if E['shell'].get('rest') is not None]
 if os.environ.get('LIDDUMP'):                         # (what a study of the lids' paint needs, without running the rig again: the face's own triangles, their places in the sheet, each eye's lines)
     np.savez_compressed(os.environ['LIDDUMP'], pos=A['pos'], uv=A['uv'], nor=A['nor'], ix=ix, front=fru[inv], sc=SC, lm=LM, rect=RECT,
         eyes=np.array([dict(x0=E['x0'], x1=E['x1'], cy=E['cy'], w=E['w'], s=E['s'], U=np.array(E['U']), L=np.array(E['L']), C=np.array(E['C']), ex=E['edge'][0], ey=E['edge'][1], xa=E['edge'][2], xb=E['edge'][3], bx=E['B'][0], by=E['B'][1], iris=LM[E['iris']], irisR=float(np.mean([np.hypot(*(LM[k, :2] - LM[E['iris'], :2])) for k in E['irisR']]))) for E in EYES], dtype=object))
     print('lid study dump:', os.environ['LIDDUMP'])
+MNB = lidLift(LIDS) if LIDS else None
 if LIDS: lidSheets(LIDS)
 for E in LIDS: E['lash'] = lashes(E)
 MV, MC, MW, MT = np.vstack(MV), np.vstack(MC), np.concatenate(MW), np.vstack(MT)
@@ -476,7 +539,8 @@ if LIDS:
     pp, nn_, uu_, tt, mm_, jj, ww = [], [], [], [], [], [], []; n0 = 0
     for E in LIDS:
         q = E['lash']; pp.append(q['pos']); nn_.append(q['nor']); uu_.append(q['uv']); tt.append(q['tri'] + n0); mm_.append(q['m']); jj.append(q['jo']); ww.append(q['we']); n0 += len(q['pos'])
-    LP = dict(l_pos=un_(np.vstack(pp)), l_nor=np.vstack(nn_), l_uv=np.vstack(uu_), l_ix=np.vstack(tt), l_m=np.vstack(mm_) / SC, l_jo=np.vstack(jj), l_we=np.vstack(ww), lid_layout=np.array(LA.LAYOUT),
+    LP = dict(l_pos=un_(np.vstack(pp)), l_nor=np.vstack(nn_), l_uv=np.vstack(uu_), l_ix=np.vstack(tt), l_m=np.vstack(mm_) / SC, l_jo=np.vstack(jj), l_we=np.vstack(ww), lid_layout=np.array(LA.LAYOUT),      # (the paint sheet's rows)
+        f_mn=MNB[vf],
         f_uv1=np.clip(np.stack([(A['pos'][vf][:, 0] - RECT[0]) / (RECT[1] - RECT[0]), (RECT[3] - A['pos'][vf][:, 1]) / (RECT[3] - RECT[2])], 1), 0, 1))      # (held to 0..1 for the file; the game takes the line through the points inside)
     print('the lashes:', len(LP['l_pos']), 'verts', len(LP['l_ix']), 'tris')
 np.savez_compressed(out, morphs=np.array(MORPHS), names=D['names'], ibm=D['ibm'], sc=SC, **LP,

@@ -27,7 +27,11 @@ for (const p of PIECES) {
     .setAttribute('JOINTS_0', acc(p + 'jo', rd(q.jo), 'VEC4')).setAttribute('WEIGHTS_0', acc(p + 'we', rd(q.we), 'VEC4'));
   if (q.uv) prim.setAttribute('TEXCOORD_0', acc(p + 'uv', rd(q.uv), 'VEC2')); if (q.uv1) prim.setAttribute('TEXCOORD_1', acc(p + 'uv1', rd(q.uv1), 'VEC2')); if (q.col) prim.setAttribute('COLOR_0', acc(p + 'col', rd(q.col), 'VEC3'));
   const mesh = doc.createMesh(NAMES[p]).addPrimitive(prim);
-  if (q.m) { const all = rd(q.m), n = q.verts * 3; man.morphs.forEach((nm, k) => prim.addTarget(doc.createPrimitiveTarget(nm).setAttribute('POSITION', acc(p + nm, all.slice(k * n, (k + 1) * n), 'VEC3')))); mesh.setExtras({ targetNames: man.morphs }).setWeights(man.morphs.map(() => 0)); }
+  /* (the blink shape carries its own normals where the rig gives them, `mn`: the eye's hollow brought forward into a closed lid is lit as that lid. Every shape must then carry
+     normals, since a loader that finds them on one reads them on all: the others' are nothing, one array shared) */
+  if (q.m) { const all = rd(q.m), n = q.verts * 3, mn = q.mn ? rd(q.mn) : null, zero = mn ? acc(p + 'n0', new Float32Array(n), 'VEC3') : null;
+    man.morphs.forEach((nm, k) => { const tg = doc.createPrimitiveTarget(nm).setAttribute('POSITION', acc(p + nm, all.slice(k * n, (k + 1) * n), 'VEC3')); if (mn) tg.setAttribute('NORMAL', nm === 'blink' ? acc(p + 'nblink', mn, 'VEC3') : zero); prim.addTarget(tg); });
+    mesh.setExtras({ targetNames: man.morphs }).setWeights(man.morphs.map(() => 0)); }
   if (p === 'b') node.setMesh(mesh); else { const nn = doc.createNode(NAMES[p]).setMesh(mesh).setSkin(skin), par = node.getParentNode ? node.getParentNode() : null; nn.setTranslation(node.getTranslation()).setRotation(node.getRotation()).setScale(node.getScale()); if (par) par.addChild(nn); else root.listScenes()[0].addChild(nn); }
   made[p] = q.verts;
 }
