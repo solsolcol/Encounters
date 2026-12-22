@@ -4,7 +4,7 @@
 # Writes docs/V33.0-E5C5-ASKS.md, and the page he opens on his phone.
 import re, sys, json, html
 R = '/home/user/Encounters/'
-NOW = '154'
+NOW = '155'
 A = {
  13: [('What is not done yet', 'said', '')],
  14: [('Her sitting pose replaced by a proper one we already had', 'live', '122'), ('The "side by side" and snoring talk out', 'live', '122'), ('The carpet line out', 'live', '122')],
@@ -61,14 +61,14 @@ A = {
  68: [('The intro really improved', 'live', 'made again in 151, shot again in 153')],
  69: [('The taxi\'s inside fully built', 'live', '151'), ('What else is not done', 'said', 'this list')],
  70: [('Context window back to 1M', 'live', 'done')],
- 71: [('Faces only if done properly', 'live', '151: Cheryl and Zavier'), ('The clerk\'s face', 'now', 'it talks, blinks and looks up')],
+ 71: [('Faces only if done properly', 'live', '151: Cheryl and Zavier'), ('The clerk\'s face', 'live', '154: it talks, blinks and looks up')],
  72: [('Every message really reread', 'live', 'this list (153)')],
  73: [('Zavier shown, the nine Prai model', 'live', '151 in the taxi, every film in 153')],
  74: [('Faces move at a natural, eased speed', 'live', '151')],
  75: [('Necks still in the car', 'live', '152')],
  76: [('Not looking at each other, more pensive', 'live', '152')],
  77: [('The longer pause at "I travelled with a friend"', 'live', '152')],
- 78: [('The camera eased when it moves and turns', 'live', '152')],
+ 78: [('The camera eased when it moves and turns', 'live', '152'), ('A small camera jump before every cut found and removed', 'live', '154')],
  79: [('"See you tomorrow"', 'live', '152'), ('Her head no longer vibrating', 'live', '152'), ('The breakfast line less cheerful', 'live', '152')],
  80: [('She thanks the clerk', 'live', '152')],
  81: [('Deliberate framing in every shot', 'live', '153')],
@@ -98,7 +98,7 @@ A = {
  105: [('Motion blur when she falls', 'live', '153')],
  106: [('Work done side by side, never waiting', 'rule', '')],
 }
-LEFT = [('The hotel lit with its real light', 'the lobby, lift, corridor and rooms', 'open'), ('Food stalls and motorbikes near the taxi', '', 'open'), ('The visions filmed like the rest', 'the three glimpses', 'open'),
+LEFT = [('The hotel lit with its real light', 'the lobby, lift, corridor and rooms', 'now'), ('Food stalls and motorbikes near the taxi', '', 'open'), ('The visions filmed like the rest', 'the three glimpses', 'open'),
         ('A 4 second hitch as you get control in his room', '', 'open'), ('The full set of checks on the live build', '', 'open'), ('The animation library brought up to date', '', 'open'),
         ('The HUD\'s own checks finished', 'from the café chapter', 'open'), ('Darren\'s hands checked while he is taken', 'from the café chapter', 'open'), ('The last look along the hospital road', 'from the tree chapter', 'open'),
         ('ElevenLabs credits topped up', 'no new voice, sound or music until then', 'you'), ('DON\'T MOVE tried on your own phone', '', 'you'), ('Your ear on the music and voices', '', 'you')]
@@ -123,7 +123,7 @@ C = {}
 for r in rows:
     for a in r['a']: C[a['s']] = C.get(a['s'], 0) + 1
 # (what is not done is counted off the one list of it, so the head of the page and the list always agree)
-C['open'] = sum(1 for t, b, s in LEFT if s == 'open'); C['you'] = sum(1 for t, b, s in LEFT if s == 'you')
+C['open'] = sum(1 for t, b, s in LEFT if s == 'open'); C['you'] = sum(1 for t, b, s in LEFT if s == 'you'); C['now'] = C.get('now', 0) + sum(1 for t, b, s in LEFT if s == 'now')
 md = ['# The finale: every ask of the past three days, and where each one stands', '', 'R102 and R103 of docs/V33.0-E5C5-PLAN.md. MADE BY masters/v33.0/asks/asks.py (his words read out of the plan; the states kept there): run it again after a change, never edit this file. Build %s is the one being made.' % NOW, '',
       ' · '.join('%s: %d' % (S[k], C.get(k, 0)) for k in ('live', 'now', 'open', 'you', 'said', 'rule')), '', '| R | His words | The ask | State |', '|---|---|---|---|']
 for r in rows:

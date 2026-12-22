@@ -154,10 +154,10 @@
        floor), the lamps are summed into one small volume a place, and everything that stands in the place, the people too, is lit
        by the light that is really there (rlPatch, on the paint's own program: no light added, no shadow pass, v15.1). A place
        whose file never lands is lit as it always was. */
-    const RLP = { on: false, keep: 0.05, spec: 0.55, gain: 1.0, pool: 0.3 };                         // what stays of the old even light, the shine's share, the whole's strength, the painted pools' share
+    const RLP = { on: false, keep: 0.05, spec: 0.55, gain: 1.0, pool: 0.3, knee: 0.12 };              // what stays of the old even light, the shine's share, the whole's strength, the painted pools' share, how soon a lamp's own bright spot is held (a wall a hand from a bulb gets twenty times the room's light: a film stock rolls it off, a screen burns it white)
     const rlNo = new THREE.Data3DTexture(new Uint16Array([0, 0, 0, 0x3c00]), 1, 1, 1); rlNo.format = THREE.RGBAFormat; rlNo.type = THREE.HalfFloatType; rlNo.needsUpdate = true; tex(rlNo);
     const rlV = () => [new THREE.Vector3(), new THREE.Vector3(1, 1, 1), new THREE.Vector3(1, 1, 1)].map(() => new THREE.Vector3(1, 1, 1));
-    const RLU = { uRL0: { value: rlNo }, uRL1: { value: rlNo }, uRL2: { value: rlNo }, uRLlo: { value: rlV() }, uRLhi: { value: rlV() }, uRLn: { value: rlV() }, uRLw: { value: new THREE.Vector3(0, 0, 0) }, uRLp: { value: new THREE.Vector4(RLP.keep, RLP.spec, RLP.gain, 0) } };
+    const RLU = { uRL0: { value: rlNo }, uRL1: { value: rlNo }, uRL2: { value: rlNo }, uRLlo: { value: rlV() }, uRLhi: { value: rlV() }, uRLn: { value: rlV() }, uRLw: { value: new THREE.Vector3(0, 0, 0) }, uRLp: { value: new THREE.Vector4(RLP.keep, RLP.spec, RLP.gain, RLP.knee) } };
     const RLGLSL = 'uniform highp sampler3D uRL0, uRL1, uRL2; uniform vec3 uRLlo[3], uRLhi[3], uRLn[3]; uniform vec3 uRLw; uniform vec4 uRLp; varying vec3 vRLp;\n'
       + 'vec3 rlTap(highp sampler3D T, vec3 p, vec3 lo, vec3 hi, vec3 n, vec3 d) { vec3 u = clamp((p - lo) / (hi - lo), 0.0, 1.0), q = (0.5 + u * (n - 1.0)) / n, w = d * d; float x = d.x > 0.0 ? 0.0 : 1.0, y = d.y > 0.0 ? 2.0 : 3.0, z = d.z > 0.0 ? 4.0 : 5.0;\n'
       + '  return texture(T, vec3(q.xy, (x + q.z) / 6.0)).rgb * w.x + texture(T, vec3(q.xy, (y + q.z) / 6.0)).rgb * w.y + texture(T, vec3(q.xy, (z + q.z) / 6.0)).rgb * w.z; }\n'
@@ -165,7 +165,7 @@
       + 'vec3 rlAll(vec3 p, vec3 d, vec3 w) { vec3 c = vec3(0.0); if (w.x > 0.0) c += w.x * rlTap(uRL0, p, uRLlo[0], uRLhi[0], uRLn[0], d); if (w.y > 0.0) c += w.y * rlTap(uRL1, p, uRLlo[1], uRLhi[1], uRLn[1], d); if (w.z > 0.0) c += w.z * rlTap(uRL2, p, uRLlo[2], uRLhi[2], uRLn[2], d); return c / max(w.x + w.y + w.z, 1e-4); }\n';
     const RLBODY = '\n#ifdef RE_IndirectDiffuse\n{ vec3 rw = uRLw; if (rw.x > 0.0) rw.x *= rlIn(vRLp, uRLlo[0], uRLhi[0]); if (rw.y > 0.0) rw.y *= rlIn(vRLp, uRLlo[1], uRLhi[1]); if (rw.z > 0.0) rw.z *= rlIn(vRLp, uRLlo[2], uRLhi[2]);\n'
       + '  float on = min(1.0, rw.x + rw.y + rw.z); if (on > 0.001) { vec3 rn = inverseTransformDirection(normal, viewMatrix), rp = vRLp + rn * 0.1; float kp = mix(1.0, uRLp.x, on);\n'
-      + '    reflectedLight.directDiffuse *= kp; reflectedLight.directSpecular *= kp; irradiance = irradiance * kp + rlAll(rp, rn, rw) * on * uRLp.z;\n'
+      + '    reflectedLight.directDiffuse *= kp; reflectedLight.directSpecular *= kp; vec3 rE = rlAll(rp, rn, rw) * uRLp.z; rE /= 1.0 + max(rE.r, max(rE.g, rE.b)) * uRLp.w; irradiance = irradiance * kp + rE * on;\n'
       + '#ifdef RE_IndirectSpecular\n    iblIrradiance *= kp; { vec3 rr = reflect(-inverseTransformDirection(geometryViewDir, viewMatrix), rn); vec3 rs = rlAll(vRLp + rr * 0.35 + rn * 0.06, rr, rw) * uRLp.z * RECIPROCAL_PI; radiance = mix(radiance, rs * uRLp.y * (0.55 + 0.45 * min(radiance * 2.2, vec3(2.5))), on); }\n#endif\n  } }\n#endif\n';
     function rlHook(sh) { for (const k in RLU) sh.uniforms[k] = RLU[k];
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vRLp;').replace('#include <project_vertex>', '#include <project_vertex>\n{ vec4 rlq = vec4(transformed, 1.0);\n#ifdef USE_BATCHING\nrlq = batchingMatrix * rlq;\n#endif\n#ifdef USE_INSTANCING\nrlq = instanceMatrix * rlq;\n#endif\nvRLp = (modelMatrix * rlq).xyz; }');

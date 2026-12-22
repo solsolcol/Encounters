@@ -16,5 +16,6 @@ for i,(n,t0,t1) in enumerate(shots):
     L=t1-t0; at=[t0+L*0.5] if L<5 else [t0+min(1.6,L*0.3), t1-min(1.2,L*0.2)]
     for j,m_ in enumerate(at):
         k+=1; t=43.0+0.4*(k%2); put(lab,"(()=>{ window.XOFF = %g - %g; flLast = 0; return 'ok'; })()"%(t,m_),60)
+        ask(lab,'xs',{'t':t},140); put(lab,"(()=>{ flLast = 0; return 'ok'; })()",60)   # (a frame drawn first: the shot's own light is asked for in one frame and eased in from the next)
         f='%s%02d%s-%s'%(pre,i,'ab'[j] if len(at)>1 else '',n); r=ask(lab,'xs',{'t':t,'out':S+'lab/%s/pic/%s.jpg'%(lab,f)},140); print(f,round(t0,1),round(t1,1),round(m_,1),r[:40],flush=True)
 print('DONE',flush=True)
