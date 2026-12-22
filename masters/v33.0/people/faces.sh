@@ -1,32 +1,68 @@
 #!/bin/sh
-# v33.0 · THE FACES THAT MOVE (R69 to R74: "facial animations"; the night clerk's added 22 Dec 2026 from R103's checklist). A body's own mesh, nothing remodelled: its mouth and
-# eyes made finer, the lips parted along their own line, a mouth behind them, eleven shapes (tools/face/facerig.py), each file written with every other byte of its body as it was.
-#   sh masters/v33.0/people/faces.sh clerk        writes assets/p55clerk.glb (his one file: takes, body and face)
-# Hers (assets/p55cherylh.glb, her full body) and Zavier's (assets/p55zavh.glb) were made the same way: SC 0.81, LASH 1 and SC his own (to3d.py prints it), LASH 0.5.
-# THE STEPS, each looked at before the next: the body written plain (glbplain) · its arrays (readhead) · its face straight on, unlit (rface) · 478 points on that picture (lm.py,
-# MediaPipe) · laid on the skin in metres (to3d: it prints the body's scale) · the shapes (facerig) · the painted lashes taken off the lids (lidpaint) · LOOKED AT (rrig: rest, open,
-# round, a three quarter talking) · packed (facepack.py, facepack.mjs). Tools' homes on this machine: Blender's python /home/user/bpyenv, MediaPipe's /home/user/mpenv, node's /home/user/deps.
+# v33.0 · THE FACES THAT MOVE (R69 to R74: "facial animations"; the night clerk's added 22 Dec 2026 from R103's checklist; THE EYES MADE AGAIN the same day, R128 to R135). A
+# body's own mesh, nothing remodelled: its mouth and eyes made finer, the lips parted along their own line, a mouth behind them, eleven shapes (tools/face/facerig.py), each file
+# written with every other byte of its body as it was.
+#   sh masters/v33.0/people/faces.sh clerk        makes his one file (takes, body and face), to lay on assets/p55clerk.glb
+#   sh masters/v33.0/people/faces.sh cheryl       makes her full body, to lay on assets/p55cherylh.glb
+#   sh masters/v33.0/people/faces.sh zavier       makes his full body, to lay on assets/p55zavh.glb, AND his far body, to lay on assets/p55zav.glb
+# Each prints where its files are; they are LOOKED AT in the game (the scene lab, a snapshot with SWAP) before they are moved onto the game's (by mv of a copy, never written
+# in place: a build's snapshots are hard links).
+# THE STEPS: the body written plain (glbplain) · its arrays (readhead) · its face straight on, unlit (rface) · 478 points on that picture (lm.py, MediaPipe) · laid on the skin
+# in metres (to3d: it prints the body's scale) · the painted lashes taken off the lids, in the sheet (lidpaint) · FOR ZAVIER the shade round the eyes taken out of the paint
+# (delight: his skin over the eyes was painted at half the light of his cheek) · the shapes, the lids as paint (the two small sheets lidatlas.py makes) and FOR ZAVIER the
+# band of the eyes lit as softly as hers (facerig, BANDFLAT) · packed (facepack.py, facepack.mjs) · FOR ZAVIER his shoes and belt (tools/shoes.mjs, tools/belttone.cjs) and
+# his far body given the same paint and the same softened band (delight, bandsoft, glbset), so the two are alike where one gives way to the other.
+# What the eyes are and why: docs/research/V33.0-EYELIDS.md. Tools' homes on this machine: Blender's python /home/user/bpyenv, MediaPipe's /home/user/mpenv, node's /home/user/deps.
+# WHAT IT STARTS FROM, in masters/v33.0/src/people/face-<who>/ (sources: not in git; on the sources branch): the body WITHOUT a face (clerk: plain.glb, his file as clerk.sh
+# writes it, written plain; cheryl and zavier: body.glb), and for zavier far-before.glb, his far body as it was before any of this. The arrays, the points and the sheet as
+# generated (full.npz, lm3d.npy, tex.png) are made from the body if they are not there.
 set -e
 cd "$(dirname "$0")/../../.."; ROOT=$(pwd); T=$ROOT/tools/face; MP=/home/user/mpenv/bin/python; BP=/home/user/bpyenv/bin/python; ND=/home/user/deps
-case "$1" in clerk) IN=assets/p55clerk.glb; SC=0.86; LASH=0.42;; *) echo "who? (clerk)"; exit 1;; esac
-F=$ROOT/masters/v33.0/src/people/face-$1; mkdir -p "$F"
-# (it takes the body WITHOUT a face: run clerk.sh first, which writes his file again from e4devg's)
-cp tools/glbplain.mjs "$ND/"
-(cd "$ND" && node glbplain.mjs "$ROOT/$IN" "$F/plain.glb")
-python3 -I "$T/readhead.py" "$F/plain.glb" "$F/full.npz"
-$BP "$T/rface.py" "$F/plain.glb" "$F/front.png" front 1024 flat 0.30 > "$F/front.log" 2>&1
-$MP "$T/lm.py" "$F/front.png" "$F/lm.json" "$F/lm.png"
-python3 -I "$T/to3d.py" "$F/full.npz" "$F/plain.glb" "$F/lm.json" "$F/front.log" 1024 0.30 "$F/lm3d.npy"
-python3 - "$F" <<'PY'
+DEL=0; FLAT=0; FAR=
+case "$1" in
+  clerk)  OUT=assets/p55clerk.glb;   SC=0.86; LASH=0.42;;
+  cheryl) OUT=assets/p55cherylh.glb; SC=0.81; LASH=1;;
+  zavier) OUT=assets/p55zavh.glb;    SC=0.87; LASH=0.5; DEL=1.0; FLAT=0.8; FAR=assets/p55zav.glb;;
+  *) echo "who? (clerk, cheryl, zavier)"; exit 1;; esac
+F=$ROOT/masters/v33.0/src/people/face-$1; mkdir -p "$F"; cp tools/glbplain.mjs "$T/facepack.mjs" "$T/glbset.mjs" "$ND/"
+if [ -f "$F/body.glb" ]; then BODY=$F/body.glb; else BODY=$F/plain.glb; fi
+[ -f "$BODY" ] || { echo "no body without a face in $F (clerk: run clerk.sh, then: node tools/glbplain.mjs assets/p55clerk.glb $F/plain.glb)"; exit 1; }
+if [ ! -f "$F/full.npz" ] || [ ! -f "$F/lm3d.npy" ] || [ ! -f "$F/tex.png" ]; then
+  [ -f "$F/plain.glb" ] || (cd "$ND" && node glbplain.mjs "$BODY" "$F/plain.glb")
+  python3 -I "$T/readhead.py" "$F/plain.glb" "$F/full.npz"
+  $BP "$T/rface.py" "$F/plain.glb" "$F/front.png" front 1024 flat 0.30 > "$F/front.log" 2>&1
+  $MP "$T/lm.py" "$F/front.png" "$F/lm.json" "$F/lm.png"
+  python3 -I "$T/to3d.py" "$F/full.npz" "$F/plain.glb" "$F/lm.json" "$F/front.log" 1024 0.30 "$F/lm3d.npy"
+  python3 - "$F" <<'PY'
 import json, struct, sys, glob
 from PIL import Image
 F = sys.argv[1]; b = open(F + '/plain.glb', 'rb').read(); jl = struct.unpack('<I', b[12:16])[0]; J = json.loads(b[20:20 + jl]); B = b[20 + jl + 8:]
 im = J['images'][0]; v = J['bufferViews'][im['bufferView']]; o = v.get('byteOffset', 0); open(F + '/tex0', 'wb').write(B[o:o + v['byteLength']]); Image.open(F + '/tex0').convert('RGB').save(F + '/tex.png')
 PY
-LASH=$LASH $MP "$T/facerig.py" "$F/full.npz" "$F/lm3d.npy" "$F/rig.npz" $SC "$F/tex.png"
+fi
 $MP "$T/lidpaint.py" "$F/full.npz" "$F/lm3d.npy" "$F/tex.png" "$F/tex2.png" $SC
-echo '[{"name":"rest","view":"front","m":{},"scale":0.24},{"name":"open","view":"front","m":{"jaw":0.6,"wide":0.2},"scale":0.24},{"name":"round","view":"front","m":{"jaw":0.3,"round":0.8},"scale":0.24},{"name":"talkq","view":"q1","m":{"jaw":0.35,"wide":0.5,"smile":0.4},"scale":0.24}]' > "$F/shots.json"
-$BP "$T/rrig.py" "$F/rig.npz" "$F/tex2.png" "$F/see-" "$F/shots.json" 640 20 > "$F/see.log" 2>&1
-$MP "$T/facepack.py" "$F/rig.npz" "$F/pack"; cp "$T/facepack.mjs" "$ND/"
-(cd "$ND" && node facepack.mjs "$F/plain.glb" "$F/pack" "$F/tex2.png" "$F/out.glb")
-echo "made $F/out.glb: look at $F/see-*.png, then: cp $F/out.glb $IN"
+SHEET=$F/tex2.png
+if [ "$DEL" != 0 ]; then $MP "$T/delight.py" "$F/full.npz" "$F/lm3d.npy" "$F/tex2.png" "$F/tex3.png" $SC $DEL "$F/delight"; SHEET=$F/tex3.png; fi
+LASH=$LASH BANDFLAT=$FLAT LASHTEX=$SHEET LIDSHEET=$F/lids-paint.png LIDDATA=$F/lids-data.png LIDPREVIEW=$F/lids-flat.png $MP "$T/facerig.py" "$F/full.npz" "$F/lm3d.npy" "$F/rig.npz" $SC "$F/tex.png"
+rm -rf "$F/pack"; $MP "$T/facepack.py" "$F/rig.npz" "$F/pack"
+(cd "$ND" && node facepack.mjs "$BODY" "$F/pack" "$SHEET" "$F/out.glb" "$F/lids-paint.png" "$F/lids-data.png")
+if [ "$1" = zavier ]; then
+  SOCK=0 TRIS=14000 node tools/shoes.mjs "$F/out.glb" assets/p54ryanh.glb "$F/shoed.glb" > "$F/shoes.log" 2>&1
+  NODE_PATH=$ND/node_modules node tools/belttone.cjs "$F/shoed.glb" "$F/out.glb" > "$F/belt.log" 2>&1
+fi
+echo "made $F/out.glb (the lids straight on, without light: $F/lids-flat.png): look at it in the game, then: cp $F/out.glb $F/new.glb && mv $F/new.glb $OUT"
+if [ -n "$FAR" ]; then
+  [ -f "$F/far-before.glb" ] || { echo "no $F/far-before.glb (his far body as it was before any of this)"; exit 1; }
+  mkdir -p "$F/far"; (cd "$ND" && node glbplain.mjs "$F/far-before.glb" "$F/far/plain.glb"); python3 -I "$T/readhead.py" "$F/far/plain.glb" "$F/far/full.npz" > /dev/null
+  python3 - "$F/far" <<'PY'
+import json, struct, sys
+from PIL import Image
+F = sys.argv[1]; b = open(F + '/plain.glb', 'rb').read(); jl = struct.unpack('<I', b[12:16])[0]; J = json.loads(b[20:20 + jl]); B = b[20 + jl + 8:]
+im = J['images'][0]; v = J['bufferViews'][im['bufferView']]; o = v.get('byteOffset', 0); open(F + '/tex0', 'wb').write(B[o:o + v['byteLength']]); Image.open(F + '/tex0').convert('RGB').save(F + '/tex.png')
+PY
+  # (the near body's 478 points lie on the far body's skin: 1.8 mm from it at the eyes, 3.4 at the worst: measured 22 Dec 2026, so they serve both)
+  $MP "$T/delight.py" "$F/far/full.npz" "$F/lm3d.npy" "$F/far/tex.png" "$F/far/tex-delit.png" $SC $DEL
+  $MP "$T/bandsoft.py" "$F/far/full.npz" "$F/lm3d.npy" $SC $FLAT "$F/far/nor.npy" "$F/far/tex-delit.png"
+  (cd "$ND" && node glbset.mjs "$F/far-before.glb" "$F/far.glb" "$F/far/tex-delit.png" "$F/far/nor.npy")
+  echo "made $F/far.glb: look at it in the game beside the near one, then: cp $F/far.glb $F/new.glb && mv $F/new.glb $FAR"
+fi

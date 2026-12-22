@@ -10068,3 +10068,45 @@ always still end up with these bloody obvious issues". All four were there to be
 - **A lens effect that begins at full strength is a jump.** The endings' dolly-zoom as the connection takes him was
   written `z = 1 + 0.45 * (1 - ease)`: 45 % wider and half a metre nearer between two frames, the check's largest
   lens finding in all twelve ending films. Eased in over 0.4 s it was still read as a step; over a second it is not.
+
+## Eyelids on a generated head, and what "dark round the eyes" is made of (v33.0, builds 159 and 160, R128 to R135, 22 Dec 2026)
+
+Three cuts of a closing eyelid went to Chad, each worse ("It's getting worse and worse"; "Do you need to research how
+its done? ... instead of keep brute forcing"). What the research and the measures taught, to be read before any face
+is touched again:
+
+- **A generated head has no lids and no socket: its eye is a flat plate 2 to 3 mm behind a ledge.** Three things that
+  cannot work on it: pulling the skin over the eye down (a generated sheet is thousands of small charts; 4 mm of paint
+  drawn to 13 tears along them); a lid of its own laid over the eye (it has an edge, two ends and the painted fold
+  above it, whatever is done to its alpha); fading that piece out. What works: the face's own shader repaints the
+  face's own skin from a small sheet, and the blink shape only brings the hollow FORWARD onto one smooth surface given
+  by place. The ledge under the brow is a wall (2.5 mm of skin at one spot of the face seen from in front): a closed eye
+  drawn behind it has a dark arc over it however it is painted.
+- **A fill is the colour of what it was drawn from.** The closed lid's paint was filled in from the pixels round the
+  eye, which are the brow's underside, the lash line and two dark corners: grey lids. Take the colour from clean skin
+  (everything that is not skin closed over first), and say what share is which.
+- **"Dark" is paint times light times grade: take it apart before bracketing anything.** His eye band read 0.19 of
+  his cheek. Laid out along lines up the face with a mid-grey skin (the light alone) and with no light (the paint
+  alone): half was baked into the paint (a model made from a photograph keeps the photograph's shade), half was the
+  shape (skin facing 25 to 47 degrees down under a top light). An afternoon went on brackets of a shader lift before
+  either number existed, and each bracket looked wrong in a new way (a patch, a smear, an ashen mask). Mend the file,
+  where every light and every device reads it alike: the low frequencies of the shade out of the paint
+  (tools/face/delight.py), the band's lighting normals toward a smoother face's (facerig bandFlat). Smoothing over 5 mm
+  changed nothing (his overhang is one 15 mm slope) and "normals straight to the front" made it darker: measure against
+  a face that reads right (hers).
+- **A change to a near body is a change to its far body.** The film draws the full body within 2.2 m and a lighter one
+  beyond: a mend in one alone is a face that changes as the lens moves. The near body's landmarks lay on the far body's
+  skin within 1.8 mm, so the same mend was laid on both (tools/face/bandsoft.py, glbset.mjs) and the two measured alike.
+- **A fault blamed on the generator was mine.** A 5 mm straight step under each inner eye corner had been live since
+  the faces first moved; I had written it down as "the generator's chart seam". Laid beside the sheet as generated, it
+  was my lid-cleaning tool's box, pasted in with a hard edge. Before a mark is called the generator's, lay the shipped
+  sheet beside the original.
+- **A probe that writes an attribute reads its layout first.** A quantized, meshopt-packed body's normals are
+  interleaved with other attributes: indexing the raw array by three scrambled every normal of the face, and the picture
+  (a face blotched like a leopard's) was one Chad could see as I opened it. Read and write through the attribute's own
+  getX and setXYZ. And a value the film writes every frame (P.faceK, P.force) cannot be set from outside: change what the
+  film reads.
+- **A measuring box is placed in the thing's own frame.** My first boxes sat on his forehead, not his eye band, and I
+  drew conclusions from them. Measure in millimetres of the face (its landmarks), then turn that into pixels.
+- **What he can see.** He sees every picture I open. A lab picture of a state that will never ship is still a picture
+  in front of him: say what it is when it is opened, or do not open it.

@@ -11173,8 +11173,92 @@ What the baseline contains, by release:
   door his face stands against a phone's right edge, a little of his cheek out of it by 17 s, as it did before build 156
   (the shot was framed for a wider picture); wherever the two stand and talk they are 0.97 to 1.19 m apart, in every
   film.
+- **v33.0 build 158** (22 Dec 2026, LIVE, deploy `6b2abbfd18aa10b443fb94ef`, 857 of 857 files identical; commit a7c24ab9; his R120 and R121).
+  R120, word for word: "When , zavier says sure see you tomorrow, there is a white glitter in his eye pupils, it looks
+  strange. Either improve the surrounding lighting to make it better, or try to remove or reduce that white glitter for
+  this frame specifically. I will prefer improving the surrounding lighting first". MEASURED FIRST: in his shot at the
+  doors none of the faces' shared light reached his face (it is aimed for a face turned to the other person, and his was
+  turned to the lens), so his sockets were black with the two eye sparks alone in them. MENDED AS HE PREFERRED, by the
+  light: each face's own light comes from the lens's side wherever the shared light misses a face turned to the lens (the
+  same fault stood in the clerk's desk shot and in two of ending D's), and a spark is drawn only in an eye its light
+  reaches. R121, word for word: "The ending credits scene, i think take that out and keep it safe somewhere first. I want
+  the player to go straight into season 2. And we will start building season 2 too. Think about a cool way to bridge into
+  season 2 that is impressive and exciting with cool effects and sound effects and music." DONE OF IT: the season's close
+  (the film after the last card, its two lines, the credits roll, its music and sounds) is out of the game and kept whole
+  in the masters folder with how to put it back; the finale ends on its last card until the bridge exists. STILL OWED: the
+  bridge, put to him as choices to tap, and Season 2's plan. ALSO IN IT (the phone pictures of builds 156 and 157): her
+  way out of her room in endings A and D one unbroken walk ending where she waits (the door opened on the far side of a
+  cut, so she no longer stands at it with her arms out); ending A with the first choice's mark shot from where he stops,
+  so he no longer hides her; ending B's door shot holding both heads on a phone; the two 1.2 m apart where they stand and
+  talk. Booted, the motion check passed (77 known).
+- **v33.0 build 159** (22 Dec 2026, LIVE about 21:10 UTC, deploy `6b2ae5aa4d0e40f5b87dd82a`, 857 of 857 files identical; commit 9ea14a04; his R122 and R124).
+  R122, word for word: "For option 4 ending why is it so dramatic and why are they fighting? They are friends not a
+  couple. Friends wont just argue like that. Make the ending more neutral with no such resentment." Seven lines of the
+  fourth ending written again as two friends speak, said again (Cheryl's six on her own voice, the clerk's one), measured,
+  the ending retimed: `ch55d9` "A while ago you said there was something in the wall." (it was "Ten minutes ago you told
+  me there was something in the wall, and now it's the pipes?"); `ch55d8` "All right. Maybe I'm just tired. Good night,
+  Zavier."; `ch55d4` "Did you know it wasn't the pipes?"; `ch55d10` "It's okay. I know you only wanted me to rest. But
+  next time, just tell me, okay?" (it was "You knew, and you still let me go in there alone."); `ch55d5` "Could we have
+  two other rooms, please? On a different floor." (it was one room, "Just for me."); `ck55d1` the two room numbers;
+  `ch55d6` "Good morning, Zavier. I hardly slept. I'll skip breakfast. See you in the lobby at nine." (it was a changed
+  flight and "Please don't come to the airport."). The outcome card's own words stand: they say what he did, not a
+  quarrel. R124, word for word: "The glitter in the eyes in cheryl and zavier need to be softened instead of having such
+  distinct edges": the hard white dot is a soft glint, in every shot of both. FOUND BY THE MOTION CHECK in ending D's new
+  last scene and mended: a hold's push was dropped by the move after it (c_yfilm.js filmLife), a step of the lens. HELD
+  BACK ON PURPOSE: a lift of the skin round the eyes, written that afternoon and never seen in the game, was switched off
+  and Master Zavier's live face file kept; the eyes went out with build 160, after they were seen.
+- **v33.0 build 160** (22 Dec 2026, LIVE 23:36 UTC, deploy `6b2b0936b9a5fcb16bbb6d16`, 857 of 857 files identical; his R123 and R128 to R135: the eyes).
+  His words: R123 "For zavier, his eyelashes is not mounted at the right spot, its too high and too low, and you need to
+  soften the look of the lashes."; R128 "The closed eyes are so crumpled looking its so bad. And the eyelashes are still
+  bad.."; R129 "It's getting worse and worse"; R130 "Why cant u blend the eyelids seamlessly into the face without that
+  black outline"; R131 (my own lab picture, marked by him with five red arrows: the dark edge round the lid and its two
+  ends); R132 "He looks like his entire eye area is punched by someone"; R133 "What the hell is this" (the dark arc over
+  her closed lid, ringed twice); R134 "Man do you really have what it takes to do the eyelids properly? Do you need to
+  research how its done? If you are clueless then you need to figure out how to get it done instead of keep brute forcing
+  with your dumb ass brain"; R135 "Why dont you search github too". THREE CUTS WERE REFUSED BEFORE THIS ONE, the first
+  two by him: the skin over the eye pulled down (4 mm of paint drawn out to 13 on a generated sheet torn along its
+  charts: crumpled); a lid of its own laid over the eye (a piece however it is blended: its edge, its two ends, the
+  painted fold standing over it); the same piece faded out at its edges. THEN THE RESEARCH HE ASKED FOR
+  (docs/research/V33.0-EYELIDS.md: how heads with real lids do it, how painted eyes do it, public projects, two real
+  photographs of closed eyes studied and kept off the repository) AND THE MEASURES. What they found: (1) a generated eye
+  is a flat plate set 2 to 3 mm BACK behind a ledge under the brow, and the ledge is a wall, 2.5 mm of skin at one place
+  on the face: R133's arc; (2) the closed lid was grey because its colour was drawn in from what stands round the eye
+  (the brow's underside, the lash line, two dark corners); (3) R132: the band over his eyes read 0.19 of his cheek in
+  the corridor's light, half of it in his PAINT (the shade of the photograph he was made from: the skin over his eyes at
+  0.54 of his cheek) and half in his SHAPE (the skin under his brow faces 25 to 47 degrees down; hers 10 to 35), the
+  films' dark grade deepening both; (4) a straight step 5 mm long under each inner eye corner, live since the faces first
+  moved, was my own lid-cleaning tool's hard box edge, which I had written down as the generator's seam. AS BUILT: nothing
+  is laid over the face and no skin is pulled; the face's own shader repaints its own skin from two small sheets the file
+  carries (tools/face/lidatlas.py), the closed lid's colour mostly the clean skin's own; the blink shape brings the eye's
+  hollow straight forward onto one smooth surface (tools/face/facerig.py lidLift: at most 3.35 mm on her, 3.21 on him,
+  2.42 on the clerk) and carries that surface's normals; past the outer corner the paint reaches 6 mm and fades in with
+  the blink; the lashes are thin soft brown cards on the lid's own edge, the closing lid's drawn by the shader. For him
+  the shade is taken out of the paint, low frequencies only (tools/face/delight.py, new: over his eyes 0.54 to 0.80 of
+  his cheek) and the band's lighting normals turned toward a smoother face's (facerig bandFlat: through the eyes 30 to 46
+  degrees down, now 14 to 18), in his near body and his far one alike (tools/face/bandsoft.py and glbset.mjs, new), so
+  the two never differ as the lens moves; the shader's own lift of the eye area, the afternoon's guess, is taken out.
+  The recipe makes all four files byte for byte as they ship (masters/v33.0/people/faces.sh: `p55cherylh` 5,116,432
+  bytes, `p55zavh` 5,972,316, `p55zav` 2,678,052, `p55clerk` 2,019,936). CHECKED: the band of his eyes 0.43 of his cheek
+  where it was 0.19 (hers 0.53), the same on his near and far bodies; the shader's line into the sheets within 0.0004;
+  every face photographed IN THE GAME (the scene lab on the build's own snapshot) open, 14 %, 40 %, 70 % and shut, from
+  in front and three quarters, a blink in nine steps, the films' own shots on a desktop and on a phone with the lids
+  open, half shut and shut; booted with no error; the motion check passed (25 films, no new fault, 66 known, 4 meant).
+  REFUSED ON THE WAY, each by its own picture: a round lifted patch about each eye; a light of its own on skin that faces
+  down (a pale smear between his brows); every pixel lifted to the skin's tone (a flat ashen mask). MINE TO OWN: one lab
+  picture he could see as I opened it showed his face blotched like a leopard's; that was my probe writing the face's
+  lighting normals back through the wrong layout (the attribute is interleaved), in the lab only, never in a build. NOT
+  SURE OF, said to him: on a phone his closed lids read a little lighter than the skin under his eyes; a lid half way
+  down reads heavy for the instant a blink passes it; her sleeping face is never seen from in front (the lens stands
+  behind her chair, by design), so a long closed eye was judged only in the lab's own views.
 
 ## The sheet, version by version
+
+**v192, PUBLISHED 22 Dec 2026** (`masters/v33.0/masterz-text-v192.xlsx`, sha256 97c470d8...a44bfac5; id
+`1BhzWXQkPx_s6CzDL9wmpJnyGrjb2oMC5SboAfphA8mQ`): made for episode 5 chapter 5's build 159 (his R122: the fourth ending
+as two friends speak, no fight): against v191 only VOICE LINES changed: 7 changed (`voice.ch55d9`, `voice.ch55d8`,
+`voice.ch55d4`, `voice.ch55d10`, `voice.ch55d5`, `voice.ck55d1`, `voice.ch55d6`: words, where it plays and length);
+the other tabs as v191. Published as a native Google Sheet and read back by a helper, 17,759 cells, 0 mismatched; its
+title and seven tabs read again by me.
 
 **v191, PUBLISHED 22 Dec 2026** (`masters/v33.0/masterz-text-v191.xlsx`, sha256 22a2d3cb...42e5709a; id
 `1cXurUJJI181-Ll4QVNxQhOXh7oLMziCTf4vNSNyNgAU`): made for episode 5 chapter 5's build 155 (his R108, R110 and R114:

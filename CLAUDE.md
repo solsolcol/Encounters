@@ -848,6 +848,12 @@ then, and the checks still to run ran on the live build: his word on a deploy st
   live, and he found it the same day (R118: "When cheryl exits the room, she clips into her room's cupboard"). The check reads the posed SKIN against every solid since (three points a centimetre inside), the distance by his own words (a metre and a half
   where both walk), and each ending as it plays with the first choice's mark as well. (v33.0, R112, R118)
 
+- A CRAFT I DO NOT KNOW IS RESEARCHED BEFORE IT IS TRIED AGAIN ("Man do you really have what it takes to do the eyelids properly? Do you need to research how its done? If you are
+  clueless then you need to figure out how to get it done instead of keep brute forcing with your dumb ass brain"; "Why dont you search github too", 22 Dec 2026, R134 and R135 of
+  docs/V33.0-E5C5-PLAN.md, after three cuts of a closing eyelid went to him, each worse). When a second try at a thing has failed, there is no third until how it is really done has been
+  looked up (the craft's own sources, public projects on GitHub, the real thing studied), written down with its sources in docs/research, and the fault's causes measured apart (for a face:
+  its paint alone, its light alone, its shape). Nothing of it goes to him before it is seen full size in the game. (v33.0, R134/R135)
+
 ### How the work is done and checked
 
 - Measure first, before anything moves. (v8.4)
@@ -2224,6 +2230,14 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
    chip write out and load back the picture (the same picture, proved), and a third speed-up (the soft focus's depth from lighter bodies, seam 108) is built and LEFT OFF: measured,
    it softens hair tips, and an optimisation here costs nothing of how people look. NOT PROVED on his phone (no run here has ever made the pause happen): his ?diag screenshot is
    still asked for. The lens effect as the connection takes him eased in (77 known motion faults left of 98).
+   Build 158 (22 Dec 2026, R120, R121; live, deploy 6b2abbfd18aa10b443fb94ef): each face lit from the lens's side where the shared face light missed it (the white sparks alone in his dark
+   eyes), the season's close (the ending credits) out of the game and kept whole in the masters folder, and the endings' staging seen in the phone pictures.
+   Build 159 (22 Dec 2026, R122, R124; live, deploy 6b2ae5aa4d0e40f5b87dd82a): the fourth ending's seven lines said again as two friends speak, no fight; the sparks in the eyes soft.
+   Build 160 (22 Dec 2026, R123, R128 to R135; live, deploy 6b2b0936b9a5fcb16bbb6d16): THE EYES. Closed lids are paint on the face's own skin, closing onto one smooth surface, in the clean
+   skin's colour, with soft thin lashes on the lid's edge; the dark round Master Zavier's eyes (half his paint, half the shape under his brow) mended in his files, near and far body alike.
+   How and why: docs/research/V33.0-EYELIDS.md; the recipe masters/v33.0/people/faces.sh makes the four shipped files (tools/face: lidatlas, facerig, lidpaint, delight, bandsoft, glbset).
+   STILL OWED, IN HIS ORDER (R121, R125 to R127): the bridge into Season 2 put to him as choices to tap, then Season 2's plan; every ask not yet live; the Bangkok street built out with a
+   full horizon; the street from the room windows made real, the mirrors and every film showing it; only then the comprehensive debug.
   HIS ASKS OF THREE DAYS, EACH WITH ITS STATE: docs/V33.0-E5C5-ASKS.md and his
    page https://claude.ai/artifact/GvGJDFm1WfqdpoXTfJuq9e, both written by masters/v33.0/asks/asks.py (a new message is a row there too).
    HIS R41 TO R47 AND R51 TO R54 (the films shot as one connected movie, an auteur's framing; the
@@ -2231,8 +2245,11 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
 
 ### Docs every session uses
 
-- **THE SHEET IS v191, PUBLISHED 22 Dec 2026** (`masters/v33.0/masterz-text-v191.xlsx`: build 155's lines, R108, R110 and R114: VOICE LINES 2 added, 3 gone, 5 changed,
+- **THE SHEET IS v192, PUBLISHED 22 Dec 2026** (`masters/v33.0/masterz-text-v192.xlsx`: build 159's lines, R122, the fourth ending as two friends speak: VOICE LINES 7 changed,
   nothing else; published and read back by a helper, 17,759 cells, 0 mismatched). The link to give Chad:
+  https://docs.google.com/spreadsheets/d/1BhzWXQkPx_s6CzDL9wmpJnyGrjb2oMC5SboAfphA8mQ/edit
+  v191 before it (`masters/v33.0/masterz-text-v191.xlsx`: build 155's lines, R108, R110 and R114: VOICE LINES 2 added, 3 gone, 5 changed,
+  nothing else; 17,759 cells read back, 0 mismatched):
   https://docs.google.com/spreadsheets/d/1cXurUJJI181-Ll4QVNxQhOXh7oLMziCTf4vNSNyNgAU/edit
   v190 before it (`masters/v33.0/masterz-text-v190.xlsx`: the finale's words written again as talk (R95 to R98) and
   the quick moments' and the rhythm game's new words; 17,765 cells read back, 0 mismatched):

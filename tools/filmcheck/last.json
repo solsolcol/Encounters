@@ -1,8 +1,8 @@
 {
  "chapter": "e5c5",
- "asset": "e5c5.7ab67492a7.js",
- "sha1": "f18ce4c22131436d8e8aa7c45f817db8d5be7ff0",
- "at": "2026-12-22T20:53:46.724Z",
+ "asset": "e5c5.bc8336716c.js",
+ "sha1": "220f80ee70911d307ac3ec9c508e68171511f84b",
+ "at": "2026-12-22T23:25:51.271Z",
  "films": {
   "open": {
    "secs": 112.6,
@@ -727,7 +727,7 @@
    "frames": 5621,
    "faults": [
     {
-     "state": "NEW",
+     "state": "known",
      "kind": "lens",
      "who": "the camera",
      "t0": 73.83,
@@ -737,7 +737,7 @@
      "note": "its way, m/s changed in a frame"
     },
     {
-     "state": "NEW",
+     "state": "known",
      "kind": "lens",
      "who": "the camera",
      "t0": 89.4,
@@ -747,7 +747,7 @@
      "note": "its way, m/s changed in a frame"
     },
     {
-     "state": "NEW",
+     "state": "known",
      "kind": "lens",
      "who": "the camera",
      "t0": 98.73,
@@ -757,7 +757,7 @@
      "note": "its way, m/s changed in a frame"
     },
     {
-     "state": "NEW",
+     "state": "known",
      "kind": "lens",
      "who": "the camera",
      "t0": 116.63,
@@ -773,7 +773,7 @@
    "frames": 5621,
    "faults": [
     {
-     "state": "NEW",
+     "state": "known",
      "kind": "lens",
      "who": "the camera",
      "t0": 73.83,
@@ -783,7 +783,7 @@
      "note": "its way, m/s changed in a frame"
     },
     {
-     "state": "NEW",
+     "state": "known",
      "kind": "lens",
      "who": "the camera",
      "t0": 89.4,
@@ -793,7 +793,7 @@
      "note": "its way, m/s changed in a frame"
     },
     {
-     "state": "NEW",
+     "state": "known",
      "kind": "lens",
      "who": "the camera",
      "t0": 98.73,
@@ -803,7 +803,7 @@
      "note": "its way, m/s changed in a frame"
     },
     {
-     "state": "NEW",
+     "state": "known",
      "kind": "lens",
      "who": "the camera",
      "t0": 116.63,

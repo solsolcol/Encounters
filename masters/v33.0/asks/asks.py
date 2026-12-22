@@ -4,7 +4,7 @@
 # Writes docs/V33.0-E5C5-ASKS.md, and the page he opens on his phone.
 import re, sys, json, html
 R = '/home/user/Encounters/'
-NOW = '158'
+NOW = '160'
 A = {
  13: [('What is not done yet', 'said', '')],
  14: [('Her sitting pose replaced by a proper one we already had', 'live', '122'), ('The "side by side" and snoring talk out', 'live', '122'), ('The carpet line out', 'live', '122')],
@@ -77,7 +77,7 @@ A = {
  84: [('The "room 916" label gone', 'live', '152')],
  85: [('Wide shots, close-ups, both of them from a distance', 'live', 'every film (153)')],
  86: [('Real cinematography learned', 'live', 'studied, and used shot by shot (153)')],
- 87: [('The pillar through the taxi', 'now', 'said fixed in 152, still seen: again'), ('The door through her body', 'live', '153'), ('Her body no longer snaps between poses', 'live', '152'), ('The fall slower, at one constant speed', 'live', '153'), ('Her shriek as she falls', 'live', '153'), ('The circle on her arm, not her face', 'live', '153'), ('Zoomed out a little', 'live', '153'), ('The moment refined further', 'live', 'her heel and the suitcase, the floor\'s view, the thud (153)')],
+ 87: [('The pillar through the taxi', 'live', '155: it was a street lamp post on the kerb, not the porch columns; the taxi drives clear of it'), ('The door through her body', 'live', '153'), ('Her body no longer snaps between poses', 'live', '152'), ('The fall slower, at one constant speed', 'live', '153'), ('Her shriek as she falls', 'live', '153'), ('The circle on her arm, not her face', 'live', '153'), ('Zoomed out a little', 'live', '153'), ('The moment refined further', 'live', 'her heel and the suitcase, the floor\'s view, the thud (153)')],
  88: [('The reflection stays when the mirror drops', 'live', '153')],
  89: [('Slow zooms, like on the mirror as it drops', 'live', '153'), ('Everything reviewed again by me', 'live', '153')],
  90: [('Spam tapping cannot win', 'live', '153'), ('Hits and misses, with timing accuracy', 'live', '153'), ('Seen on screen: PERFECT, GREAT, GOOD, TOO EARLY, MISSED', 'live', '153'), ('Screen shake', 'live', '153'), ('A sound for each hit and miss', 'live', '153')],
@@ -110,34 +110,35 @@ A = {
  117: [('Routine work to sub agents; hard work in parallel', 'rule', 'three helpers used for the records and the text sheet')],
  118: [('She clips into her room\'s cupboard as she leaves the room', 'live', '156; the check had it on its list of known faults and I let 155 go live with it')],
  119: [('What else can be done while the checks run', 'said', 'answered at once, and done: the build, the phone pictures, the records and the stutter work all went on beside the check')],
- 120: [('The white glitter in Zavier\'s pupils as he says "Sure, see you tomorrow"', 'now', 'the light around him first, as you prefer; taking the glitter down only if that is not enough')],
- 121: [('The ending credits scene taken out and kept safe', 'now', 'out of the game in build 158; its film, words, music and sounds kept whole in the masters folder, with how to put it back'),
+ 120: [('The white glitter in Zavier\'s pupils as he says "Sure, see you tomorrow"', 'live', '158: the light first, as you preferred: his face is lit from the camera side in that shot; the spark itself made soft in 159')],
+ 121: [('The ending credits scene taken out and kept safe', 'live', '158: out of the game; its film, words, music and sounds kept whole in the masters folder, with how to put it back'),
        ('The finale leads straight into season 2', 'open', 'needs the bridge and season 2\'s first chapter; until then the finale ends on its last card'),
        ('A bridge into season 2: impressive, exciting, its own effects, sound and music', 'you', 'thought out and put to you as choices to tap'),
        ('Start building season 2', 'open', 'its plan with the direction first, after the bridge is picked')],
- 122: [('The fourth ending: no fight and no resentment between two friends; neutral', 'now', 'its lines written again as two friends would speak, said again, and the ending retimed')],
- 123: [('Zavier\'s eyelashes on the edges of his lids (not above and below them), and softer', 'now', 'measured against his eyes and photographed close on both screens')],
- 124: [('The points of light in Cheryl\'s and Zavier\'s eyes soft, with no distinct edge', 'now', 'a soft glint in place of the hard white dot, in every shot of both')],
- 125: [('Every ask of the past three days finished to the full, nothing dropped', 'now', 'this list, row by row: each one not yet live carried through, each live one checked on the live build'),
+ 122: [('The fourth ending: no fight and no resentment between two friends; neutral', 'live', '159: its seven lines written again as two friends would speak, said again, the ending retimed')],
+ 123: [('Zavier\'s eyelashes on the edges of his lids (not above and below them), and softer', 'live', '160: thin soft lashes on the edge of the lid itself, open and shut')],
+ 124: [('The points of light in Cheryl\'s and Zavier\'s eyes soft, with no distinct edge', 'live', '159: a soft glint in place of the hard white dot, in every shot of both')],
+ 125: [('Every ask of the past three days finished to the full, nothing dropped', 'open', 'this list, row by row: what is not live is in the list at the foot of this page; the eyes were the first of it (160)'),
        ('Then a comprehensive bug test and debug of the whole chapter, everything found fixed', 'open', 'after the list above is clear: the code read, every film and every moment of play measured and photographed'),
        ('The street built out much further, its horizon full', 'open', ''),
        ('The street from the room windows made real: layers, mist, depth, a sharper picture', 'open', '')],
  126: [('The mirrors show the new street view exactly, as it is changed', 'open', 'every new layer drawn in the mirrors\' own pass too, and looked at in the glass')],
  127: [('Every cutscene that shows the street shows the updated one', 'open', 'each such shot listed and photographed after the change')],
- 128: [('Closed eyes look crumpled', 'now', 'the shut lid made smooth, clean skin (its shape and its shading), on both of them and the clerk'),
-       ('The eyelashes still bad', 'now', 'new lashes on the lids\' edges, thinner and softer, open and shut')],
- 129: [('"It is getting worse and worse" (read as: the faces and eyes)', 'now', 'nothing of the eyes goes live until seen full size in the game, open, half shut and shut, phone and desktop, all three faces')],
- 130: [('Eyelids blended into the face, no black outline', 'now', 'the lid a smooth piece painted and lit as the skin it covers; only a fine brown lash line left')],
- 131: [('His arrows on my picture of the new lid: the dark edge round it, its two ends', 'now', 'the lid reaches up over the hollow and past the corners and fades out there; no place where it starts')],
- 132: [('His eye area looks punched (too dark all round the eyes)', 'now', 'measured first: the paint round the eyes and the light in the hollow; then lifted so the eye area sits with the rest of the face')],
- 133: [('The dark arc standing over her closed lid', 'now', 'shut, the lid reaches up over the painted fold and fades out: one skin from brow to lashes; the specks and the hard black lashes with it')],
- 134: [('Research how eyelids are done instead of brute forcing', 'now', 'how it is done looked up and written down with sources (docs/research/V33.0-EYELIDS.md), real closed eyes studied; the lid made to that')],
- 135: [('Search GitHub too', 'now', 'public projects searched for how a head with no lids is given a blink; what fits written into the same note')],
+ 128: [('Closed eyes look crumpled', 'live', '160: the closed lid is painted on the face itself, smooth, in the skin colour, on all three faces'),
+       ('The eyelashes still bad', 'live', 'new lashes on the lids\' edges, thinner and softer, open and shut')],
+ 129: [('"It is getting worse and worse" (read as: the faces and eyes)', 'live', '160: seen full size in the game first: open, half shut and shut, phone and desktop, all three faces')],
+ 130: [('Eyelids blended into the face, no black outline', 'live', '160: nothing is laid over the eye any more: the lid is painted on the face itself, so it has no outline')],
+ 131: [('His arrows on my picture of the new lid: the dark edge round it, its two ends', 'live', '160: no edge and no ends: the lid is part of the face skin')],
+ 132: [('His eye area looks punched (too dark all round the eyes)', 'live', '160: half the dark was in his paint and half in the shape under his brow; both mended in his model (eye band 0.43 of his cheek, was 0.19; hers is 0.53)')],
+ 133: [('The dark arc standing over her closed lid', 'live', '160: the arc was a small wall of skin under her brow; the closed eye now comes forward onto one smooth surface')],
+ 134: [('Research how eyelids are done instead of brute forcing', 'live', '160: looked up and written down with sources, real closed eyes studied, the lid made to that; kept as a standing rule')],
+ 135: [('Search GitHub too', 'live', '160: public projects searched; what fits is in the same note')],
 }
-LEFT = [('His face against a phone\'s edge in one shot of ending B', 'back where it was before 156 (live in 157); the shot itself to be reframed for a phone', 'now'), ('Her stiff arms while she waits at her door', 'endings A and D', 'now'), ('He hides her for three seconds in one shot', 'ending A after the first choice', 'now'), ('The two stand closer than 1.2 m when they talk', 'every film; to widen', 'now'), ('Small camera steps in the endings', 'the largest, in every ending, is mended (live in 157); 77 small ones left to look at', 'now'), ('The hotel lit with its real light', 'the lobby, lift, corridor and rooms; made, not yet judged', 'open'), ('Food stalls and motorbikes near the taxi', '', 'open'), ('The visions filmed like the rest', 'the three glimpses', 'open'),
+LEFT = [('Small camera steps in the endings', 'the largest, in every ending, is mended (live in 157); 66 small ones left to look at', 'open'), ('The hotel lit with its real light', 'the lobby, lift, corridor and rooms; made, not yet judged', 'open'), ('Food stalls and motorbikes near the taxi', '', 'open'), ('The visions filmed like the rest', 'the three glimpses', 'open'),
+        ('The Bangkok street built out further, its horizon full', 'every film that shows it photographed again', 'open'), ('The street from the room windows made real', 'depth, mist, a sharper picture; the mirrors showing it', 'open'), ('A full bug test and debug of the whole finale', 'after everything above it', 'open'), ('Season 2 started', 'after you pick the bridge', 'open'),
         ('A 4 second hitch as you get control in his room', '', 'open'), ('The full set of checks on the live build', '', 'open'), ('The animation library brought up to date', '', 'open'),
         ('The HUD\'s own checks finished', 'from the café chapter', 'open'), ('Darren\'s hands checked while he is taken', 'from the café chapter', 'open'), ('The last look along the hospital road', 'from the tree chapter', 'open'),
-        ('Whether the opening still pauses on your phone', 'build 157 is live; if it does, one screenshot of the ?diag page right after: it lists every long frame', 'you'), ('DON\'T MOVE tried on your own phone', '', 'you'), ('Your ear on the music and voices', '', 'you')]
+        ('The bridge into season 2', 'coming to you as choices to tap', 'you'), ('Whether the opening still pauses on your phone', 'build 157 is live; if it does, one screenshot of the ?diag page right after: it lists every long frame', 'you'), ('DON\'T MOVE tried on your own phone', '', 'you'), ('Your ear on the music and voices', '', 'you')]
 WHEN = {13: '20 Dec', 32: '21 Dec', 69: '22 Dec'}
 plan = open(R + 'docs/V33.0-E5C5-PLAN.md', encoding='utf-8').read(); W = {}
 for l in plan.split('\n'):
