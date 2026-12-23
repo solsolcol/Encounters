@@ -108,7 +108,7 @@ rep(Y,"keys.push(keyAt(T.after, 'after', eyeC(-0.578, 0.127, 1.7), SEATC, { cut:
       "/* (FRAMES, 23 Dec 2026: from above and behind her the picture was a mass of black hair on a white shirt: nobody could tell it is a woman asleep. Her lids shut now (R128): from low in front,\n"
       "           near, her bowed face, slowly nearer (never from the side, nor her lap: the take holds her forearms up off it); and its own cut to over her shoulder at the glass doors and the morning in them) */\n"
       "        const ASL = [CC[0], 0.99, CC[2] + 0.10], TOD = [LOB.x + 0.55, 1.42, WORLD.place.ST.porch + 0.5];\n"
-      "        keys.push(...SH(T.after, tu0, 'after', eyeC(1.44, 0.58, 0.80), ASL, [40, 30], eyeC(1.26, 0.50, 0.78), ASL, [37, 28], { focus: false }),\n"
+      "        keys.push(...SH(T.after, tu0, 'after', eyeC(1.44, 0.58, 0.80), [ASL[0], 1.045, ASL[2]], [40, 30], eyeC(1.26, 0.50, 0.78), ASL, [37, 28], { focus: false }),\n"
       "                  ...SH(tu0, Math.max(T.end, tu1 + 0.1), 'dawn', eyeC(-1.00, 0.62, 1.42), TOD, [56, 44], eyeC(-0.92, 0.54, 1.45), [TOD[0], 1.48, TOD[2]], [53, 42], { focus: false })); }",'10 asleep, and the doors')
 # (the two mornings' street has its cars and its people, the lobby's nights before them their cars: v30.0, R49)
 rep(Y,"        if (t < T.lobby || (t >= T.after && k !== 'C')) hideF(cast.clerk);\n",

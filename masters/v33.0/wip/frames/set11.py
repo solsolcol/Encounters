@@ -11,10 +11,7 @@ def at(f,name,i,k):
     q=[x for x in L if x[0]==name]
     if i>=len(q): return None
     return q[i][1]+(q[i][2]-q[i][1])*k
-PH="""D goesL 0 .1
-D goesL 0 .55
-D goesL 0 .95
-C after 0 .1
+PH="""C after 0 .1
 C after 0 .9
 C dawn 0 .1
 C dawn 0 .97
