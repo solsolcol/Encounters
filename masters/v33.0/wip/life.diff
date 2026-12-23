@@ -270,8 +270,8 @@ diff -ruN base/b_world.js life/parts/b_world.js
           the lens stands in is never rightly hidden: when it is, every place is put right again) */
 diff -ruN base/b_worldx_life.js life/parts/b_worldx_life.js
 --- base/b_worldx_life.js	1970-01-01 00:00:00.000000000 +0000
-+++ life/parts/b_worldx_life.js	2026-12-23 15:22:10.347974052 +0000
-@@ -0,0 +1,205 @@
++++ life/parts/b_worldx_life.js	2026-12-23 15:28:53.925545049 +0000
+@@ -0,0 +1,210 @@
 +    /* ================================================================ THE STREET'S LIFE (R153 and R159, 23 Dec 2026: "The streets is still too empty looking"; R33's "the street alive";
 +       the written list docs/research/V33.0-STREET.md): who sells, eats, waits, rides and walks on the pavements either side of the taxi's way, and the small things a Bangkok pavement has beside
 +       them. Called from b_world.js (functions only here, so nothing of it is read before it is written). Every place is taken from the street's own table: the kerbs at z 93 and 114, the fronts
@@ -376,11 +376,16 @@ diff -ruN base/b_worldx_life.js life/parts/b_worldx_life.js
 +    }
 +    /* WHO IS DRAWN, AND BY WHICH BODY, from the lens about to draw (worldTick): nobody behind it or past 150 m; the lighter body near, the far one past PPLFAR; a person past 24 m turned twelve times a
 +       second, not sixty (nobody can tell at that size, and the bones are the cost). The dark under each pair of feet lies in one mesh */
++    /* is somebody standing dx, dz from the lens in its picture, a metre and a half to spare each side? (a skinned body is never culled by itself; proved over the opening's two lenses, every quarter second:
++       nobody in a picture is ever left out). A lens pitched past 20 degrees shows everyone before it */
++    function lifeInPic(E, f, fov, aspect) { const h = Math.hypot(f.x, f.z) || 1, ux = f.x / h, uz = f.z / h, p = Math.abs(f.y), k = Math.tan((fov || 50) * Math.PI / 360) * (aspect || 1) * 1.08, up = p * (Math.abs(E.y) + 1.5);
++      return (dx, dz) => { const fw = dx * ux + dz * uz; return p > 0.35 ? fw > -3 - Math.hypot(dx, dz) * 0.2 : fw > -1.5 && Math.abs(dz * ux - dx * uz) - 1.5 < (Math.max(0, fw) + up) * k; }; }
 +    function pplShow(cam) {
 +      if (PPL55.t == null) return; const E = lfv(3), f = lfv(4); cam.getWorldPosition(E); if (E.z < 40) return; cam.getWorldDirection(f); const sh = PPL55.shade; let n = 0;
++      const inPic = lifeInPic(E, f, cam.fov, cam.aspect);
 +      for (const X of PPL55.list) {
 +        if (!X.on) { if (X.g.visible) X.g.visible = false; continue; }
-+        const dx = X.g.position.x - E.x, dz = X.g.position.z - E.z, d = Math.hypot(dx, dz), see = d < 150 && dx * f.x + dz * f.z > -2.0 - d * 0.1;
++        const dx = X.g.position.x - E.x, dz = X.g.position.z - E.z, d = Math.hypot(dx, dz), see = d < 150 && inPic(dx, dz);
 +        if (X.g.visible !== see) X.g.visible = see; if (!see) continue;
 +        const nearB = d < PPLFAR || !X.far.length; if (X.near[0].visible !== nearB) { for (const q of X.near) q.visible = nearB; for (const q of X.far) q.visible = !nearB; }
 +        const T = d > 24 ? Math.floor(X.T * 12) / 12 : X.T, moved = X.path && X.fresh !== X.seen;
@@ -413,7 +418,7 @@ diff -ruN base/b_worldx_life.js life/parts/b_worldx_life.js
 +        const P = mesh.geometry.attributes.position, pos = new Float32Array(P.count * 3), v = V(0, 0, 0); for (let i = 0; i < P.count; i++) { mesh.getVertexPosition(i, v); mesh.localToWorld(v); pos.set([v.x, v.y, v.z], i * 3); }
 +        if (!o.rest && o.bare !== true) { const mt = lifeMitts(mesh, pos, b); mt.name = 'his bike\'s rain mitts'; const mh = new THREE.Group(); mh.rotation.y = o.turn != null ? o.turn : Math.PI; mh.add(mt); g.add(mh); }
 +        const ge = new THREE.BufferGeometry(); ge.setAttribute('position', new THREE.BufferAttribute(pos, 3)); ge.setAttribute('uv', mesh.geometry.attributes.uv); ge.setAttribute('aH', mesh.geometry.attributes.position); if (mesh.geometry.index) ge.setIndex(mesh.geometry.index); ge.computeVertexNormals(); lifeSeams(ge); owned.push(ge);
-+        const mt = lifeStill(mesh.material, o.who, o.s, o.t); if (mt.map) sheetOf(key, mt.map); const still = new THREE.Mesh(ge, mt); still.name = 'a rider: ' + o.who; still.frustumCulled = false; const h = new THREE.Group(); h.rotation.y = o.turn != null ? o.turn : Math.PI; h.add(still); g.add(h);
++        const mt = lifeStill(mesh.material, o.who, o.s, o.t); if (mt.map) sheetOf(key, mt.map); const still = new THREE.Mesh(ge, mt); still.name = 'a rider: ' + o.who; const h = new THREE.Group(); h.rotation.y = o.turn != null ? o.turn : Math.PI; h.add(still); g.add(h);
 +        const hd = b.Head.getWorldPosition(V(0, 0, 0)), hq = b.Head.getWorldQuaternion(new THREE.Quaternion()), ht = b.head_end ? b.head_end.getWorldPosition(V(0, 0, 0)) : hd.clone().add(V(0, 0.2, 0)), c = hd.clone().lerp(ht, 0.46);
 +        if (o.helmet != null) { const he = lifeHelmet(o.helmet); he.position.copy(c); he.rotation.x = 0.06; h.add(he); }
 +        if (o.box != null) { const bx = new THREE.Mesh(lifeBoxGeo(), M({ color: o.box, roughness: 0.55, emissive: new THREE.Color(o.box).multiplyScalar(0.06) })); bx.position.set(0, 1.08, -0.72); bx.name = "the delivery man's box"; h.add(bx); }
@@ -432,7 +437,7 @@ diff -ruN base/b_worldx_life.js life/parts/b_worldx_life.js
 +        RG.forEach(([al, r, col], ri) => { for (let i = 0; i < SEG; i++) { const th = i / SEG * Math.PI * 2, n = 1 + 0.022 * Math.sin(5 * th + al * 46) + 0.014 * Math.sin(9 * th - al * 71 + 1.3); const X = cx + Math.cos(th) * rx * r * n, Y = cy + Math.sin(th) * ry * r * n;
 +          POS.push(W.x + d.x * al + u.x * X + v.x * Y, W.y + d.y * al + u.y * X + v.y * Y, W.z + d.z * al + u.z * X + v.z * Y); COL.push(...col); if (ri < RG.length - 1) { const a = o + ri * SEG + i, c = o + ri * SEG + (i + 1) % SEG; IDX.push(a, a + SEG, c, c, a + SEG, c + SEG); } } }); }
 +      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(POS, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(COL, 3)); g.setIndex(IDX); g.computeVertexNormals(); owned.push(g);
-+      const m = new THREE.Mesh(g, M({ color: 0xffffff, vertexColors: true, roughness: 0.66, metalness: 0, side: THREE.DoubleSide })); m.frustumCulled = false; return m; }
++      const m = new THREE.Mesh(g, M({ color: 0xffffff, vertexColors: true, roughness: 0.66, metalness: 0, side: THREE.DoubleSide })); return m; }
 +    /* (a still's normals made from its own posed shape: averaged across the paint's seams, or every seam is a hard edge) */
 +    function lifeSeams(ge) { const P = ge.attributes.position, N = ge.attributes.normal, map = new Map(); for (let i = 0; i < P.count; i++) { const k = Math.round(P.getX(i) * 2000) + ',' + Math.round(P.getY(i) * 2000) + ',' + Math.round(P.getZ(i) * 2000); const a = map.get(k); if (a) a.push(i); else map.set(k, [i]); }
 +      for (const a of map.values()) { if (a.length < 2) continue; let x = 0, y = 0, z = 0; for (const i of a) { x += N.getX(i); y += N.getY(i); z += N.getZ(i); } const l = Math.hypot(x, y, z) || 1; for (const i of a) N.setXYZ(i, x / l, y / l, z / l); } }
@@ -474,6 +479,6 @@ diff -ruN base/b_worldx_life.js life/parts/b_worldx_life.js
 +        const mb = [mk(55601), mk(55602), mk(55603)], leg = mSteelDark; [[-131.0, SHOPH.near + 0.24, 0], [-98.5, SHOPH.near + 0.24, 1], [-63.0, SHOPH.near + 0.24, 2], [-37.0, SHOPH.near + 0.24, 0], [36.8, SHOPH.near + 0.24, 1], [-101.5, SHOPH.far - 0.24, 2], [-29.5, SHOPH.far - 0.24, 0], [12.6, SHOPH.far - 0.24, 1], [39.0, SHOPH.far - 0.24, 2]].forEach(([bx, z, i], k) => { const x = LOB.x + bx, w = 0.27, h = 0.92, a = (k * 0.7) % 0.5 - 0.25, c = Math.cos(a), s = Math.sin(a), W = (dx, dy, dz) => [x + dx * c + dz * s, y + dy, z - dx * s + dz * c];
 +          for (const f of [1, -1]) { const A = W(-w * f, 0.04, 0.165 * f), Bq = W(w * f, 0.04, 0.165 * f), Cq = W(w * f, h, 0.03 * f), D = W(-w * f, h, 0.03 * f); quadUV(mb[i], A, Bq, Cq, D); for (const q of [-w, w]) bar(leg, W(q, 0, 0.175 * f), W(q, h, 0.036 * f), 0.013, 5); } }); }
 +      /* one of the motorbike taxi men sitting on his bike at the stand, his hands on his legs, waiting */
-+      { const g = new THREE.Group(); g.position.set(LOB.x + 29.5, y, N - 1.05); g.rotation.y = -0.35; g.name = 'a motorbike taxi man on his bike'; gL.add(g); const k = 1.17 / 1.25; lifeRider(g, { who: 'devg', s: [0.95, 0.27, 0.03], t: [0.1, 0.14, 0.27], turn: 0, rest: true, lean: 0.04, seat: [0.815 * k, -0.2 * k] }); }
++      { const g = new THREE.Group(); g.position.set(LOB.x + 29.5, y, N - 1.05); g.rotation.y = -0.35; g.name = 'a motorbike taxi man on his bike'; gL.add(g); const k = 1.17 / 1.25; lifeRider(g, { who: 'devg', s: [0.95, 0.27, 0.03], t: [0.04, 0.04, 0.045], turn: 0, rest: true, lean: 0.04, seat: [0.815 * k, -0.2 * k] }); }
 +      flush(gLs);
 +    }

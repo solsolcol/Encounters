@@ -1,6 +1,6 @@
 diff -ruN base/a_head.js frames/parts/a_head.js
 --- base/a_head.js	2026-12-23 14:00:14.472292409 +0000
-+++ frames/parts/a_head.js	2026-12-23 15:16:34.740922458 +0000
++++ frames/parts/a_head.js	2026-12-23 15:29:06.433024573 +0000
 @@ -94,7 +94,7 @@
       through the coffee shop's window: from the street's side it lit their backs and the street read as dusk (build 41) */
    const MORNING = sky({
@@ -12,7 +12,7 @@ diff -ruN base/a_head.js frames/parts/a_head.js
      vmHemi: [0xf4f0ea, 0x7a6e62, 0.92], vmKey: [0xffeed4, 0.72] });
 diff -ruN base/b_world.js frames/parts/b_world.js
 --- base/b_world.js	2026-12-23 14:00:14.472841354 +0000
-+++ frames/parts/b_world.js	2026-12-23 15:16:34.740594356 +0000
++++ frames/parts/b_world.js	2026-12-23 15:29:06.432602578 +0000
 @@ -1004,20 +1004,20 @@
      function wallRun(mat, along, mid, d, a0, a1, y0, y1, opens = [], o = {}) {
        /* (R37: `caps: false` draws no piece's top or underside: a room's own face of a wall the corridor already builds (the
@@ -153,7 +153,7 @@ diff -ruN base/b_world.js frames/parts/b_world.js
 +      fragmentShader: '#include <common>\nuniform sampler2D uMap;\nuniform sampler2D uNr;\nuniform vec3 uC[8];\nuniform vec3 uW[5];\nuniform vec3 uEye;\nuniform sampler2D uNav;\nuniform float uNavK;\nvarying vec2 vU;\nvarying vec3 vP;\nvarying vec3 vN;\nvarying vec4 vA;\nvarying vec4 vB;\n' + CABGLSL
          + 'float bn(vec3 N, vec3 G, vec3 d) { return (0.40 + max(dot(N, d), 0.0)) / (0.40 + max(dot(G, d), 0.0)); }\n'
 -        + 'void main() {\n  vec4 T = texture2D(uMap, vU); T.a = clamp((1.0 - T.a) / 0.9, 0.0, 1.0); vec3 q = texture2D(uNr, vU).rgb; vec3 V = normalize(uEye - vP), G = normalize(vN); if (dot(G, V) < 0.0) G = -G;\n'
-+        + 'void main() {\n  vec4 T = texture2D(uMap, vU); T.a = clamp((1.0 - T.a) / 0.9, 0.0, 1.0); vec2 sn = vec2(vU.x * 8.0 - 6.0, (vU.y * 2048.0 - 1024.0) / 640.0); vec3 nv = texture2D(uNav, vec2((clamp(sn.x, 0.004, 0.996) + max(uNavK - 1.0, 0.0)) * 0.5, clamp(sn.y, 0.0, 1.0))).rgb; if (uNavK > 0.5 && sn.x > 0.0 && sn.x < 1.0 && sn.y > 0.0 && sn.y < 1.0) T = vec4(nv, 0.0); vec3 q = texture2D(uNr, vU).rgb; vec3 V = normalize(uEye - vP), G = normalize(vN); if (dot(G, V) < 0.0) G = -G;\n'
++        + 'void main() {\n  vec4 T = texture2D(uMap, vU); T.a = clamp((1.0 - T.a) / 0.9, 0.0, 1.0); vec2 navU = vec2(vU.x * 8.0 - 6.0, (vU.y * 2048.0 - 1024.0) / 640.0); vec3 navT = texture2D(uNav, vec2((clamp(navU.x, 0.004, 0.996) + max(uNavK - 1.0, 0.0)) * 0.5, clamp(navU.y, 0.0, 1.0))).rgb; if (uNavK > 0.5 && navU.x > 0.0 && navU.x < 1.0 && navU.y > 0.0 && navU.y < 1.0) T = vec4(navT, 0.0); vec3 q = texture2D(uNr, vU).rgb; vec3 V = normalize(uEye - vP), G = normalize(vN); if (dot(G, V) < 0.0) G = -G;\n'
          + '  vec3 p0 = dFdx(vP), p1 = dFdy(vP); vec2 s0 = dFdx(vU), s1 = dFdy(vU); vec3 b1 = cross(p1, G), b0 = cross(G, p0), Tx = b1 * s0.x + b0 * s1.x, Ty = b1 * s0.y + b0 * s1.y; float dm = max(dot(Tx, Tx), dot(Ty, Ty)), sc = dm == 0.0 ? 0.0 : inversesqrt(dm) * (dot(cross(p0, p1), G) < 0.0 ? -1.0 : 1.0);\n'
          + '  vec2 m = q.xy * 2.0 - 1.0; vec3 N = normalize(Tx * (m.x * sc) + Ty * (m.y * sc) + G * sqrt(max(0.05, 1.0 - dot(m, m))));\n'
          + '  vec3 E = uC[0] * vA.x * bn(N, G, vec3(-1.0, 0.0, 0.0)) + uC[1] * vA.y * bn(N, G, vec3(1.0, 0.0, 0.0)) + uC[2] * vA.z * bn(N, G, vec3(0.0, 0.2, -0.98)) + uC[3] * vA.w * bn(N, G, vec3(0.0, 0.2, 0.98)) + uC[4] * vB.x * bn(N, G, vec3(0.0, 1.0, 0.0)) + uC[5] * vB.y + uC[6] * vB.z + uC[7] * vB.w;\n'
@@ -215,7 +215,7 @@ diff -ruN base/b_world.js frames/parts/b_world.js
        if (was !== name || !worldGrade.laid) { worldGrade.laid = true; worldGrade(was === name ? 0 : 0.9); }
 diff -ruN base/c_cast.js frames/parts/c_cast.js
 --- base/c_cast.js	2026-12-23 14:00:14.472420939 +0000
-+++ frames/parts/c_cast.js	2026-12-23 15:16:34.641768212 +0000
++++ frames/parts/c_cast.js	2026-12-23 15:29:06.243459203 +0000
 @@ -292,11 +292,19 @@
      }
      /* the two lights turned for one lens: the picture's own, and each mirror's (b_world.js: its room is drawn from behind the glass, so a face looking into it was lit from
@@ -247,7 +247,7 @@ diff -ruN base/c_cast.js frames/parts/c_cast.js
          if (m > 0) { U.d.value.lerp(_flO, m).normalize(); P.faceOwn = m; P.faceV = P.faceV || [0, 0]; P.faceV[0] = _flV.x + (vx - _flV.x) * m; P.faceV[1] = _flV.z + (vz - _flV.z) * m; } }
 diff -ruN base/c_yfilm.js frames/parts/c_yfilm.js
 --- base/c_yfilm.js	2026-12-23 14:00:14.472460441 +0000
-+++ frames/parts/c_yfilm.js	2026-12-23 15:16:34.741709823 +0000
++++ frames/parts/c_yfilm.js	2026-12-23 15:29:06.440323391 +0000
 @@ -975,7 +975,7 @@
        const keys = [].concat(
          SH(0, T_IN, 'crane', CRE, CRA0(1.6), [62, 46], CRE, CRA0(1.6), [60, 48], { atP: CRA0(3.2), focus: false, ease: null }),

@@ -1,6 +1,6 @@
 diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 --- base/c_zzbridge.js	1970-01-01 00:00:00.000000000 +0000
-+++ bridge/parts/c_zzbridge.js	2026-12-23 15:23:05.406247055 +0000
++++ bridge/parts/c_zzbridge.js	2026-12-23 15:31:05.014388208 +0000
 @@ -0,0 +1,329 @@
 +    /* ================================================================ THE BRIDGE INTO SEASON 2, ITS PICTURE: "THROUGH THE MIRROR" (masters/v33.0/parts/c_zzbridge.js; its clock, its
 +       cues and THE SWITCH THAT IS OFF: y_zbridge.js). Chad, 22 Dec 2026 (R121 of docs/V33.0-E5C5-PLAN.md): "I want the player to go straight into season 2 ... Think about a cool way to
@@ -101,7 +101,7 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +            '  if (uFlip > 0.5) w.y = 2.0 * uWater - w.y; vW = w; gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.0); if ((aF > 1.5 && vE.z > 0.0) || (aF < 0.5 && vE.z <= 0.0)) gl_Position = vec4(2.0, 2.0, 2.0, 1.0); }'].join('\n'),
 +          fragmentShader: ['uniform sampler2D tAt; uniform float uHave, uT, uFlip, uWater; varying vec3 vP, vE, vW; varying float vF, vI, vTan, vD; varying vec4 vC, vAv;', BRNOISE,
 +            'const vec2 AT = vec2(2560.0, 2160.0);',
-+            'vec2 cellOf(float i) { return vec2(mod(i, 5.0), floor(i / 5.0 + 0.001)); }',
++            'vec2 cellOf(float v) { float i = floor(v + 0.5), r = floor(i / 5.0 + 0.001); return vec2(i - 5.0 * r, r); }',
 +            'float depthAt(vec2 uv, vec2 c) { vec2 q = clamp(uv, 0.004, 0.996); return textureLod(tAt, (vec2(c.x * 256.0, 1440.0 + c.y * 144.0) + vec2(q.x, 1.0 - q.y) * vec2(256.0, 144.0)) / AT, 0.0).g; }',
 +            'vec3 colAt(vec2 uv, vec2 c, float lod) { float m = 0.6 * exp2(lod); vec2 q = clamp(uv * vec2(512.0, 288.0), vec2(m), vec2(512.0, 288.0) - m); return textureLod(tAt, (c * vec2(512.0, 288.0) + vec2(q.x, 288.0 - q.y)) / AT, lod).rgb; }',
 +            'void main() { float fogk = exp(-vD * vD / 2300.0), wake = mix(0.30, 1.0, smoothstep(30.0, 6.0, vD)); vec2 half2 = 0.5 * vC.xy, ed = half2 - abs(vP.xy); float eb = min(ed.x, ed.y);',
