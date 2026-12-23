@@ -1,0 +1,4 @@
+[{"name": "f55tuktuk", "image": "masters/v33.0/src/props/refs/tuktuk-a1.png", "kind": "prop", "polys": 50000},
+ {"name": "f55bus", "image": "masters/v33.0/src/props/refs/bus-a1.png", "kind": "prop", "polys": 60000},
+ {"name": "f55grill", "image": "masters/v33.0/src/props/refs/grill-a1.png", "kind": "prop", "polys": 50000},
+ {"name": "f55fruit", "image": "masters/v33.0/src/props/refs/fruit-a1.png", "kind": "prop", "polys": 50000}]

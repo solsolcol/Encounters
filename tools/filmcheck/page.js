@@ -10,6 +10,7 @@
      door    someone's skin inside a door's leaf as it swings
      car     anything drawn on the street inside the taxi
      skin    a person's own skin inside a wall or a piece of furniture (R118)
+     seat    someone riding in the taxi with their skin through their seat's back (R154)
      apart   the two of them nearer each other than friends keep: 1.5 m walking together (R115), a metre standing (R37, R76)
      left    the lens left off its mount when the film ends (the first glimpse's bob left it up to 1.3 m high for the rest of the sitting, live from build 121 to 154)
    What is meant is named in allow.json, one moment at a time with its reason; never a whole kind. */
@@ -80,13 +81,43 @@
             P.group.traverse(o => { if (!o.isSkinnedMesh || !o.visible || !o.geometry.attributes.position) return; const N = o.geometry.attributes.position.count, st = Math.max(1, Math.floor(N / 900)); for (let i = 0; i < N; i += st) { o.getVertexPosition(i, DV); DV.applyMatrix4(o.matrixWorld); pts.push(DV.x, DV.y, DV.z); } }); SKIN.set(P, pts); }
           let n = 0; for (let i = 0; i < pts.length; i += 3) if (pts[i] > SB.min.x + 0.01 && pts[i] < SB.max.x - 0.01 && pts[i + 2] > SB.min.z + 0.01 && pts[i + 2] < SB.max.z - 0.01 && pts[i + 1] > SB.min.y + 0.01 && pts[i + 1] < SB.max.y - 0.01) n++;
           if (n >= 3) fault('skin', nm, t, n, 'points of the body inside ' + at); } } } }
+  /* ---- (R154, 23 Dec 2026: "Why is the driver clipping through his seat", his ring round the driver's seat back, his shirt showing through it from the back seat) SOMEONE RIDING,
+     THROUGH THEIR SEAT'S BACK. No check read a body against the cab's seats: the driver's place in his seat was never fitted again when his sitting take was changed (R94), and his
+     back stood up to 7 cm behind his seat back's rear face (2,096 skin points over five moments of his take, build 166, live). The cab's own shape is read once, in its own frame
+     (its right +x, its nose -z), from its triangles onto 2 cm cells: the driver's seat back's REAR face (what the back seat's lens sees) and the back bench's FRONT face. Every
+     third step each rider's posed skin (900 points a mesh) is laid in that frame. The driver: three points or more behind his seat back's rear face is his body through it. A
+     passenger: three points or more deeper than 8 cm in the bench's back (a seated body presses 5 to 6 cm into it where the cushion meets the back, hidden from every lens:
+     measured on both the same day; more is a body in the seat) */
+  let SEATG = null; const SI = new THREE.Matrix4(), SQ = V();
+  function seatGrids() {
+    const tris = [], a = V(), b = V(), c = V(), M = new THREE.Matrix4(); cabG.updateMatrixWorld(true); SI.copy(cabG.matrixWorld).invert();
+    cabG.traverse(m => { if (!m.isMesh || m.isSkinnedMesh || !m.geometry || !m.geometry.attributes.position || /^(glass|win)$/.test(m.name) || thin(m)) return; const p = m.geometry.attributes.position, idx = m.geometry.index, N = idx ? idx.count : p.count; if (N < 18000) return; M.multiplyMatrices(SI, m.matrixWorld);
+      for (let i = 0; i < N; i += 3) { a.fromBufferAttribute(p, idx ? idx.getX(i) : i).applyMatrix4(M); b.fromBufferAttribute(p, idx ? idx.getX(i + 1) : i + 1).applyMatrix4(M); c.fromBufferAttribute(p, idx ? idx.getX(i + 2) : i + 2).applyMatrix4(M);
+        if (Math.max(a.y, b.y, c.y) < 0.45 || Math.min(a.y, b.y, c.y) > 1.15 || Math.max(a.z, b.z, c.z) < -0.05 || Math.min(a.z, b.z, c.z) > 1.4 || Math.max(a.x, b.x, c.x) < -0.66 || Math.min(a.x, b.x, c.x) > 0.68) continue;
+        tris.push(a.x, a.y, a.z, b.x, b.y, b.z, c.x, c.y, c.z); } });
+    const grid = (x0, x1, y0, y1, z0, z1, far) => { const C = 0.02, NX = Math.round((x1 - x0) / C), NY = Math.round((y1 - y0) / C), G = new Float32Array(NX * NY).fill(NaN);
+      for (let i = 0; i < tris.length; i += 9) { const ax = tris[i], ay = tris[i + 1], az = tris[i + 2], bx = tris[i + 3], by = tris[i + 4], bz = tris[i + 5], cx = tris[i + 6], cy = tris[i + 7], cz = tris[i + 8];
+        if (Math.max(az, bz, cz) < z0 || Math.min(az, bz, cz) > z1) continue; const det = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy); if (Math.abs(det) < 1e-10) continue;
+        const i0 = Math.max(0, Math.floor((Math.min(ax, bx, cx) - x0) / C)), i1 = Math.min(NX - 1, Math.floor((Math.max(ax, bx, cx) - x0) / C)), j0 = Math.max(0, Math.floor((Math.min(ay, by, cy) - y0) / C)), j1 = Math.min(NY - 1, Math.floor((Math.max(ay, by, cy) - y0) / C));
+        for (let j = j0; j <= j1; j++) for (let k = i0; k <= i1; k++) { const x = x0 + (k + 0.5) * C, y = y0 + (j + 0.5) * C, u = ((by - cy) * (x - cx) + (cx - bx) * (y - cy)) / det, v = ((cy - ay) * (x - cx) + (ax - cx) * (y - cy)) / det, w = 1 - u - v; if (u < -0.001 || v < -0.001 || w < -0.001) continue;
+          const z = u * az + v * bz + w * cz; if (z < z0 || z > z1) continue; const q = j * NX + k, g = G[q]; if (g !== g || (far ? z > g : z < g)) G[q] = z; } }
+      return { G, NX, NY, x0, y0, C }; };
+    return { n: tris.length / 9, drv: grid(0.12, 0.66, 0.50, 1.10, 0.0, 0.45, true), her: grid(-0.62, -0.16, 0.62, 1.10, 1.0, 1.35, false), him: grid(0.16, 0.62, 0.62, 1.10, 1.0, 1.35, false) };
+  }
+  function seatsAt(t) { if (!RIDING()) return; if (!SEATG) SEATG = seatGrids(); if (!SEATG.n) return; cabG.updateMatrixWorld(true); SI.copy(cabG.matrixWorld).invert();
+    for (const w of who) { const P = cast[w]; if (!P.carried || P.hidden || !P.group.visible || !B[w].hips) continue; B[w].hips.getWorldPosition(SQ).applyMatrix4(SI);
+      const S = SQ.z < 0.5 ? (SQ.x > 0 ? SEATG.drv : null) : SQ.x < 0 ? SEATG.her : SEATG.him; if (!S) continue; const front = S === SEATG.drv, lim = front ? 0.003 : 0.08; let n = 0, worst = 0; P.group.updateWorldMatrix(true, true);
+      P.group.traverse(o => { if (!o.isSkinnedMesh || !o.visible || !o.geometry.attributes.position) return; const N = o.geometry.attributes.position.count, st = Math.max(1, Math.floor(N / 900));
+        for (let i = 0; i < N; i += st) { o.getVertexPosition(i, SQ); SQ.applyMatrix4(o.matrixWorld).applyMatrix4(SI); const k = Math.floor((SQ.x - S.x0) / S.C), j = Math.floor((SQ.y - S.y0) / S.C); if (k < 0 || j < 0 || k >= S.NX || j >= S.NY) continue;
+          const g = S.G[j * S.NX + k]; if (g !== g) continue; const d = SQ.z - g; if (d > lim) { n++; if (d > worst) worst = d; } } });
+      if (n >= 3) fault('seat', w, t, worst * 100, front ? "cm behind the seat's back: the body through it" : "cm into the back seat's back"); } }
   /* ---- the film, step by step */
   let seg = null, i = 0; const LK = [];
   for (let t = 0; t < END - 0.02; t += dt * (CL ? CL(t) : 1), i++) {
     X.frame(t); const cut = seg != null && F1.seg !== seg; seg = F1.seg; const cab = RIDING(); if (cab) { cabG.updateMatrixWorld(true); inv.copy(cabG.matrixWorld).invert(); }
     const r = { t, cut, cab, P: {} }; const cp = Math.cos(pitch.rotation.x); LK.push([yaw.position.x, yaw.position.y, yaw.position.z, -Math.sin(yaw.rotation.y) * cp, Math.sin(pitch.rotation.x), -Math.cos(yaw.rotation.y) * cp, camera.fov]);
     for (const w of who) { const P = cast[w]; if (P.hidden || !P.group.visible) continue; P.group.updateMatrixWorld(true); const o = { g: [P.group.position.x, P.group.position.z, P.group.rotation.y] }; for (const k of PARTS) { const b = B[w][k]; if (!b) continue; b.getWorldPosition(q); if (cab) q.applyMatrix4(inv); o[k] = [q.x, q.y, q.z]; } r.P[w] = o; }
-    R.push(r); if (i % 3 === 0) { doorsAt(t); wallsAt(t); if (OPT.cars !== false) carsAt(t); }
+    R.push(r); if (i % 3 === 0) { doorsAt(t); wallsAt(t); seatsAt(t); if (OPT.cars !== false) carsAt(t); }
   }
   /* (22 Dec 2026, build 156) HOW NEAR IS TOO NEAR, by his own words and not one number of mine for both: WALKING TOGETHER, 1.5 m
      ("Increase the distance between zavier and cheryl, dont make them walk so close together", R115: said of the opening, held in

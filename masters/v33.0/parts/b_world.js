@@ -3836,7 +3836,12 @@
                   win: { value: null }, eyeV: { value: new THREE.Vector3() }, tm: { value: 0 }, scale: [1, 1, 1, 1, 1, 1, 1, 1], cube: null, x: 0, th: 0, ready: false, phone: 0, brake: 0, train: 0, lampK: 1,
       /* (each one's own place in it, his feet's point in the cabin's frame: solved by contact on their posed skin, tools/probes/e5c5cabseat.mjs) and the
          light's balance: the windows' (`amb`), the street lamps' patches (`lamp`), the instruments' and the meter's */
-      seats: { cheryl: [-0.39, 0.129, 0.978], zavier: [0.39, 0.010, 0.907], driver: [0.39, -0.016, -0.011] }, g: { amb: 2.0, side: 1.15, lamp: 0.28, dash: 1.0, meter: 0.45, phone: 0.72 } };
+      /* (R154, 23 Dec 2026: "Why is the driver clipping through his seat", his ring round the driver's seat back seen from the back seat, his white shirt showing through it) THE DRIVER
+         8.5 cm FURTHER FORWARD. His sitting take was changed at R94 (the library's upright sit, for his shoulders) and his place in the seat never fitted again: his back stood up to
+         7 cm behind the seat back's rear face across its whole width (2,096 skin points over five moments of the take; rays from behind the seat, then his posed skin against the
+         seat's own surface: scratch b167/drv2.js, drv4.js). Tried at 0, 3, 5, 6.5, 8, 9.5 and 11 cm forward: clear from 8 (1 cm); 8.5 leaves 1.5 cm, his back a hand off the seat's
+         top as a man hunched at a wheel sits. The standing motion check reads every rider against their seat now (tools/filmcheck/page.js `seat`) */
+      seats: { cheryl: [-0.39, 0.129, 0.978], zavier: [0.39, 0.010, 0.907], driver: [0.39, -0.016, -0.096] }, g: { amb: 2.0, side: 1.15, lamp: 0.28, dash: 1.0, meter: 0.45, phone: 0.72 } };
     for (let i = 0; i < 8; i++) CAB.C.value.push(new THREE.Vector3()); for (let i = 0; i < 5; i++) CAB.W.value.push(new THREE.Vector3());
     const cabG = new THREE.Group(); cabG.name = "the taxi's cabin (F0)"; cabG.visible = false; gL.add(cabG);
     /* how far a way from a point of the cabin is open to the night (0..1): through the side windows, the windscreen, the rear glass */
