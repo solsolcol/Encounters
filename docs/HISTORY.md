@@ -11308,8 +11308,37 @@ What the baseline contains, by release:
   FIRST: a brow of his has no edge (its darkness runs down evenly over its last 12 mm); both brows' last traces lay about 2 mm out from the tool's inner corner. AS BUILT: each
   brow's inner end drawn 2.5 mm toward the nose from its own paint, straight on, as the eye was drawn out (tools/face/browin.py; nothing invented, no shape or point moved; only
   his near body's file changed). CHECKED flat in three steps and in the game beside build 165's; booted; the motion check passed. docs/research/V33.0-EYELIDS.md section 5d.
+- **v33.0 build 167** (23 Dec 2026, LIVE, deploy 6b2bca4942e88921c60eccd4; his R154 and R155: "Why is the driver clipping through his seat", "Why is he so bent?"). THE TAXI'S DRIVER sits
+  upright and fits his seat. Bent by my own casting rule (the head-damping every person's TALK take gets: his one take is his sit, and its middle is a man with his chin on his hand) and
+  through the seat because R94 had changed his take and never fitted him again. Fitted whole by measure: reclined 14 degrees, his legs laid to the floor, each hand on its own thigh; the
+  motion check reads every rider against their seat (kind `seat`). His hands are on his legs, not the wheel: said to him.
+- **v33.0 build 168** (23 Dec 2026, LIVE, deploy 6b2c0fb80afb3ee154ca2f8a; his R153, R156, R157 and R158 to R168). THE STREET'S BUILDINGS REAL ("The streets is still too empty looking ...
+  the buildings are too basic looking", "You didnt even improve the buildings itself."): two rows of shophouse fronts, the hotel a tower with its sign, the railway's viaduct, the road, 37
+  people, sellers, riders, tuk-tuks, and the roofs and the traffic under the rooms' windows. NO STUTTER FROM ANY OF IT (R157): the opening's worst moment a third lighter than build 167's
+  for a phone. EYES AS SHAPES, right from the side, with ONE set of lashes from open to shut (R162, R165). A face large enough to be read is always the full one (R167). "Encounters" alone
+  over the chapter's title, on a phone and a desktop (R163, R164). The first build made by many agents at once, each patch read by the session (R159, R160).
+- **v33.0 build 169** (23 Dec 2026; built and checked, never sent by itself: 170 carries it; his R169: "Sonetimes the eyes and iris and the white glitter in the eyes of both characters seem to
+  randomly twitch and move rapidly left to right or right to left"). My own code: a random jump of the eyes every second or so. One rule in the one function every face uses: the eyes go
+  once, eased, when what the person looks at is really elsewhere, then rest; the glint half as far as the iris. Read on every build by the motion check (kind `face`): 95 stretches in four
+  films of build 168, up to 2,745 degrees a second; none since.
+- **v33.0 build 170** (23 Dec 2026; @@LIVE170@@; his R125: "Only once you have done all of that, run a comprehensive bug test and debugging run"). EVERY LINE OF THE FINALE AND OF THE ENGINE
+  SINCE 16 DEC READ by five readers side by side, each fault proved before it was touched, each mend read again: docs/V33.0-E5C5-CODEREVIEW.md. The voice that speaks through his mouth had
+  been SILENT for everyone who played from the start, since the exchange was built: every probe had begun by a Continue, where it is decoded. A quick moment's "Got it" and "Too late" had
+  never once been drawn (R99, called live since 152). Cheryl gone from her own room after a vision; a phone without canvas roundRect with no world at all; a desktop stuck after "Step
+  back"; a page closed during the shaking mirror never seeing it; the hold a flinch for the finger that did as it was told; each ending's music too short for whoever takes his time over
+  CHANGE THE ROOM. With it R166, THE FACE STANDARD (one command makes a new face, one check refuses a bad one, the night clerk's made by it), and the real light in the two bedrooms of the
+  ninth floor. WHAT THE DAY TAUGHT: a sound ASKED FOR is not a sound HEARD, and a probe that begins by a Continue has not played the night: tools/probes/e5c5whole.mjs plays it whole, by
+  real presses, and reads of every sound whether it could be heard.
 
 ## The sheet, version by version
+
+**v194, PUBLISHED 23 Dec 2026** (`masters/v33.0/masterz-text-v194.xlsx`, sha256 a1b04281...43c02c535d; id
+`1Bf8Ig_-6EyZ64B3wcEQ5rqiuFW0XGFq8vtqPTHQvtLo`): made for episode 5 chapter 5's build 170 (R125's debug): against v193 EPISODE 5 3 added
+(`e5c5.words.herCalm`, `herShaken`, `herAfraid`), 9 gone (words nothing read), 3 changed (`e5c5.C.text`, `words.mapDoor`, `words.mapHelloNote`);
+VOICE LINES 7 changed (`voice.ch55h2` said again; the rest their notes); the other tabs as v193. Every changed row and each tab's end read back.
+
+**v193, PUBLISHED 23 Dec 2026** (`masters/v33.0/masterz-text-v193.xlsx`; id `19iQ29GbP2MLEC_0yl4mVCAdEzQIGmTV3LpTd_agz2pc`): build 168's words:
+`e5c5.words.titleSeries` "Encounters" (R163) and her breakfast line's take (`voice.ch55o6`); nothing else.
 
 **v192, PUBLISHED 22 Dec 2026** (`masters/v33.0/masterz-text-v192.xlsx`, sha256 97c470d8...a44bfac5; id
 `1BhzWXQkPx_s6CzDL9wmpJnyGrjb2oMC5SboAfphA8mQ`): made for episode 5 chapter 5's build 159 (his R122: the fourth ending

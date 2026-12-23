@@ -11,7 +11,11 @@ text comes up at all — the reply carries the full URL, not the version
 number alone. He reads these on his phone; a number he has to go hunting
 for in Drive is not a link.
 
-**THE CURRENT SHEET (23 Dec 2026): Master Z's Encounters — GAME TEXT v193 (edit here)**, id
+**THE CURRENT SHEET (23 Dec 2026): Master Z's Encounters — GAME TEXT v194 (edit here)**, id
+`1Bf8Ig_-6EyZ64B3wcEQ5rqiuFW0XGFq8vtqPTHQvtLo`
+(<https://docs.google.com/spreadsheets/d/1Bf8Ig_-6EyZ64B3wcEQ5rqiuFW0XGFq8vtqPTHQvtLo/edit>; v193 with build 170's words, R125's debug: EPISODE 5 3 added, 9 gone, 3 changed
+(`e5c5.C.text`, `words.mapDoor`, `words.mapHelloNote`), VOICE LINES 7 changed (`voice.ch55h2` said again, the rest their
+notes); every changed row and each tab's end read back). The one before it, v193, id
 `19iQ29GbP2MLEC_0yl4mVCAdEzQIGmTV3LpTd_agz2pc`
 (<https://docs.google.com/spreadsheets/d/19iQ29GbP2MLEC_0yl4mVCAdEzQIGmTV3LpTd_agz2pc/edit>; v192 with build 168's two
 cells: `e5c5.words.titleSeries` "Encounters", `voice.ch55o6`'s take). Two before it, v191: Master Z's Encounters — GAME TEXT v191, id

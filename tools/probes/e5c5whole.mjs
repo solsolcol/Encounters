@@ -71,6 +71,8 @@ const glimpse = async (id, name) => {
      game's pointer lock once play is clicked into, so a click goes to the world, not to the button) */
   if (PHONE) { const V = await box('.visionBtn'); if (!V) { log('no Spirit Vision button'); return; } await at(V.x, V.y); }
   else await p.keyboard.press('v');
+  /* (at one or two frames a second the click of a tap can come later than the 0.9 s that ties it to its own finger-down, and reads as a second press: opened, then shut. No phone is that slow; asked again once here) */
+  await sleep(1800); if (!(await p.evaluate(() => { const v = window.__enc.kit.vision(); return !!(v && v.on); }))) { log('the eye asked again', id); if (PHONE) { const V = await box('.visionBtn'); if (V) await at(V.x, V.y); } else await p.keyboard.press('v'); }
   await p.waitForFunction((id) => { const h = window.__enc.stage.hotspots.find(h => h.id === id); return h && h.enabled(); }, id, { timeout: 60000, polling: 300 }).catch(() => log('glimpse not offered', id));
   const on = await p.evaluate((id) => { const h = window.__enc.stage.hotspots.find(h => h.id === id); return !!(h && h.enabled()); }, id);
   if (!on) { log('glimpse', id, 'not offered'); return; }
