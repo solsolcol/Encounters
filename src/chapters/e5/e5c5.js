@@ -3220,7 +3220,7 @@
         if (!P.group.visible) continue;
         /* (o.lodK: a child is two thirds of a grown body's height, and is drawn at each level two thirds as far) */
         const g = P.group.position, d = lk * Math.hypot(g.x - _lens.x, g.y + 1.0 - _lens.y, g.z - _lens.z) / (P.o.lodK || 1);
-        showLevel(P, P.force != null ? P.force : levelFor(P.lvNow < 0 ? 3 : P.lvNow, d, P.lv[0] ? 0 : 1)); }
+        showLevel(P, P.force != null ? P.force : faceFull(P, d) ? 0 : levelFor(P.lvNow < 0 ? 3 : P.lvNow, d, P.lv[0] ? 0 : 1)); }
       for (const M0 of crowd) { if (!M0.group.visible || !M0.D.ready) continue;
         const g = M0.group.position, d = lk * Math.hypot(g.x - _lens.x, g.y + 0.8 - _lens.y, g.z - _lens.z);
         showLevel(M0, levelFor(M0.lvNow < 0 ? 3 : M0.lvNow, d, 1)); }
@@ -7968,8 +7968,8 @@
           rbox(mBrass, X + px, GY_DRIVE + 0.36, cz, 0.55, 0.035, 0.55, 0.008); rbox(K.trim, X + px, 3.8, cz, 0.62, 0.3, 0.62, 0.03); rbox(mBrass, X + px, 3.63, cz, 0.55, 0.035, 0.55, 0.008); }
         boxW(K.soff, X, 3.995, zm, 14.0, 0.002, z1 - z0 - 0.02, 32);
         for (const zt of [LOB.z + 5.0, LOB.z + 11.0]) { boxW(mSodiumWarm, X, 3.986, zt, 9.6, 0.012, 0.07, 32); for (const e of [-0.09, 0.09]) boxW(K.trim, X, 3.975, zt + e, 9.7, 0.045, 0.05, 63 & ~16); L.push([X, 3.982, zt, 5.6, 0, 0, 0, 0, 0.75, 0.30, 0.21, 0.11], [X, GY_DRIVE + 0.007, zt, 5.4, 0, 0, 0, 0, 1.5, 0.10, 0.072, 0.040]); }
-        boxW(K.trim, X, 4.12, z1 + 0.04, 14.2, 0.62, 0.1, 63 & ~2); boxW(mBrass, X, 3.8, z1 + 0.035, 14.16, 0.035, 0.11, 63 & ~2); boxW(mSodiumWarm, X, 3.776, z1 - 0.02, 13.9, 0.01, 0.03, 32); L.push([X, 3.90, z1 + 0.094, 7.0, 0, 0, 0, 0.27, 0, 0.055, 0.038, 0.019]);      /* (its hidden strip gives the lip a faint wash: at three times this the whole edge burned like a fire in a phone's last look up at the tower) */
-        for (const sx of [-1, 1]) { boxW(K.trim, X + sx * 7.05, 4.12, zm, 0.1, 0.62, z1 - z0, 4 | 8 | 16 | 32); boxW(mBrass, X + sx * 7.05, 3.8, zm, 0.11, 0.035, z1 - z0, 4 | 8 | 32); }
+        boxW(K.band, X, 4.12, z1 + 0.04, 14.2, 0.62, 0.1, 63 & ~2); boxW(mBrass, X, 3.8, z1 + 0.035, 14.16, 0.035, 0.11, 63 & ~2); boxW(mSodiumWarm, X, 3.776, z1 - 0.02, 13.9, 0.01, 0.03, 32); L.push([X, 3.90, z1 + 0.094, 7.0, 0, 0, 0, 0.27, 0, 0.028, 0.019, 0.0095]);      /* (the porch's edge in the hotel's dark bronze and its hidden strip a breath of light on it: in cream, right under a street lamp, the whole edge burned like a fire in a phone's look up at the tower, its strip as faint as you like) */
+        for (const sx of [-1, 1]) { boxW(K.band, X + sx * 7.05, 4.12, zm, 0.1, 0.62, z1 - z0, 4 | 8 | 16 | 32); boxW(mBrass, X + sx * 7.05, 3.8, zm, 0.11, 0.035, z1 - z0, 4 | 8 | 32); }
         if (have('w55road')) { const sx = X - 6.4, za = z1 - 1.86, zb = z1 - 0.16, ya = 4.9, yb = ya + 4.95; boxW(mSteelDark, sx, (ya + yb) / 2, (za + zb) / 2, 0.26, yb - ya + 0.12, zb - za + 0.12, 63);
           for (const pz of [za + 0.3, zb - 0.3]) boxW(mSteelDark, sx, 4.66, pz, 0.16, 0.52, 0.16, 15); bar(mGalv, [sx + 0.1, 8.6, zm + 3.2], [sx + 2.2, 4.42, zm + 3.2], 0.035, 5);
           for (const f of [-1, 1]) { const xx = sx + f * 0.136, l = f > 0 ? zb : za, r = f > 0 ? za : zb; hvUV(roadSheet(), [xx, ya, l], [xx, ya, r], [xx, yb, r], [xx, yb, l], [1, 1], [1, 0.65625], [0, 0.65625], [0, 1]); }
@@ -10642,23 +10642,40 @@
        side: a round patch lifted about each eye (two glowing rounds on the cheeks, the dark over them left); a light of its own on the skin that faces down (a pale smear
        between his brows); each pixel of the band lifted to the skin's own tone (every pore and line lifted with it: a flat ashen band with an edge, a mask)) */
     const faceU = () => ({ p: { value: new THREE.Vector3(0, -999, 0) }, c: { value: new THREE.Color(0, 0, 0) }, e: { value: [new THREE.Vector3(0, -999, 0), new THREE.Vector3(0, -999, 0)] }, k: { value: 0 }, d: { value: new THREE.Vector3(0, 0, 1) },
-      lp: { value: null }, ld: { value: null }, lr: { value: new THREE.Vector4(0, 0, -9, -9) }, ll: { value: new THREE.Vector4(0.6, 0.62, 0.63, 0.3) }, b: { value: 0 } });      // (the lids as paint: lidHook below)
+      lp: { value: null }, ld: { value: null }, lr: { value: new THREE.Vector4(0, 0, -9, -9) }, ll: { value: new THREE.Vector4(0.8163, 0.8265, 0.838, 0.0791) }, b: { value: 0 } });      // (the lids as paint: lidHook below)
     /* THE LIDS ARE PAINT ON THE FACE'S OWN SKIN (22 Dec 2026, R128 to R135; how it is done where an eye is paint, and where that comes from: docs/research/V33.0-EYELIDS.md; the two
        sheets and every number here: tools/face/lidatlas.py, whose `composite` is this shader line for line). Nothing is laid over the face and no skin is pulled: the face's own
-       material (`face` in a file made by tools/face) paints the closed lid onto itself, down to the lid's edge for the blink it is told (`b`), and the lashes on that edge.
+       material (`face` in a file made by tools/face) paints the closed lid onto itself, down to the lid's edge for the blink it is told (`b`).
        A place on the skin finds itself in the sheets by where it is, straight on, in the face's own unposed frame AFTER its shapes are laid (`transformed`: so a lid stays where
        it is while the painted eye slides under it for a look aside); `lr` is that frame's line into the sheets, read once from the file (lidLine). All five reads are made
-       before any choice is, so no read stands in a branch. What it covers takes none of the eye's spark (fcLidK) */
-    const LIDGLSL = '{ vec2 qL = vLdO * uLdR.xy + uLdR.zw; vec2 qc = clamp(qL, 0.0, 1.0); float inL = step(0.0, qL.x) * step(qL.x, 1.0) * step(0.0, qL.y) * step(qL.y, 1.0) * step(0.004, uLdB); vec4 ptL = texture2D(uLdP, vec2(qc.x, qc.y * uLdL.x)); vec4 dtL = texture2D(uLdD, qc); vec3 tsL = texture2D(uLdP, vec2(qc.x, uLdL.y)).rgb; float vL = dtL.r * 4.0 - 1.0; float hL = dtL.g * 0.016; float sL = dtL.b; float tL = smoothstep(0.08, 0.70, uLdB); float eL = 0.00014 / max(hL, 0.0006); float revL = 1.0 - smoothstep(uLdB - eL, uLdB + eL, vL); float upL = smoothstep(-0.03, 0.03, -vL); float kL = ptL.a * mix(revL, tL, upL) * inL; diffuseColor.rgb = mix(diffuseColor.rgb, mix(mix(tsL, ptL.rgb, tL), ptL.rgb, upL), kL); float dL = (vL - uLdB) * hL; float hgL = smoothstep(0.25, 0.90, uLdB); float wxL = smoothstep(0.0, 0.07, sL) * smoothstep(0.0, 0.05, 1.0 - sL); float nlL = step(-0.95, vL) * step(vL, 2.9) * step(0.0007, hL) * inL; diffuseColor.rgb *= 1.0 - 0.20 * exp(-max(dL, 0.0) / 0.0009) * step(0.0, dL) * step(vL, 1.0) * (1.0 - smoothstep(0.75, 1.0, uLdB)) * smoothstep(0.0, 0.06, uLdB) * ptL.a * inL; float LdL = 0.0062 * (0.45 + 0.55 * hgL); float aDL = texture2D(uLdP, vec2(sL, uLdL.z + clamp(dL / LdL, 0.0, 0.985) * uLdL.w)).a * 0.85 * hgL * step(0.0, dL) * step(dL, LdL); float aUL = texture2D(uLdP, vec2(sL, uLdL.z + clamp(-dL / 0.0022, 0.0, 0.985) * uLdL.w)).a * 0.6 * (1.0 - hgL) * smoothstep(0.03, 0.12, uLdB) * step(dL, 0.0) * step(-dL, 0.0022); float lnL = exp(-(dL * dL) / 7.84e-8) * 0.50 * smoothstep(0.02, 0.10, uLdB); float aL = clamp((1.0 - (1.0 - lnL) * (1.0 - aDL) * (1.0 - aUL)) * wxL * nlL, 0.0, 1.0); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.0195, 0.0097, 0.0072), aL); fcLidK = max(kL, aL); }';
+       before any choice is, so no read stands in a branch, and none within half a point of a sheet's edge: a sheet repeats, and the
+       first row read with the last gave a place at the top of his brow the lid's own numbers, a row of white dots across it whenever the eye was not open (R165, seen in the game from the side). The shade painted on his open lid's skin comes down with the lid's edge (R165): taken off where the sheet has it, laid on over the
+       edge where it now is, narrower and fainter as the eye shuts; with none painted, both are 1. What it covers takes none of the eye's spark (fcLidK) */
+    const LIDGLSL = '{ vec2 qL = vLdO * uLdR.xy + uLdR.zw; vec2 qc = clamp(qL, vec2(0.002, 0.004), vec2(0.998, 0.996)); float inL = step(0.0, qL.x) * step(qL.x, 1.0) * step(0.0, qL.y) * step(qL.y, 1.0) * step(0.004, uLdB); vec4 ptL = texture2D(uLdP, vec2(qc.x, qc.y * uLdL.x)); vec4 dtL = texture2D(uLdD, qc); vec3 tsL = texture2D(uLdP, vec2(qc.x, uLdL.y)).rgb; float vL = dtL.r * 4.0 - 1.0; float hL = dtL.g * 0.016; float wxL = smoothstep(0.02, 0.12, dtL.b) * smoothstep(0.02, 0.12, 1.0 - dtL.b); float dL = (vL - uLdB) * hL; float nrL = smoothstep(0.0, 0.25, vL + 1.0); vec3 s0L = texture2D(uLdP, vec2(qc.x, uLdL.z + clamp(max(-vL, 0.0) * hL / 0.008, 0.0, 1.0) * uLdL.w)).rgb; vec3 s1L = texture2D(uLdP, vec2(qc.x, uLdL.z + clamp(-dL * (1.0 + uLdB) / 0.008, 0.0, 1.0) * uLdL.w)).rgb; s0L = mix(vec3(1.0), s0L, nrL); s1L = pow(mix(vec3(1.0), s1L, nrL), vec3(1.0 - 0.45 * uLdB)); float tL = smoothstep(0.08, 0.70, uLdB); float eL = 0.00014 / max(hL, 0.0006); float revL = 1.0 - smoothstep(uLdB - eL, uLdB + eL, vL); float upL = smoothstep(-0.03, 0.03, -vL); float wcL = smoothstep(0.0, 0.04, dtL.b) * smoothstep(0.0, 0.04, 1.0 - dtL.b); float kUL = ptL.a * mix(smoothstep(0.62, 1.0, uLdB), mix(tL, smoothstep(0.02, 0.30, uLdB), smoothstep(-0.30, -0.02, vL)), wcL); float kDL = ptL.a * revL * mix(wcL, 1.0, smoothstep(0.80, 1.0, uLdB)); vec3 ovL = mix(diffuseColor.rgb / max(s0L, vec3(0.01)), ptL.rgb, kUL) * s1L; vec3 ldL = mix(diffuseColor.rgb, mix(tsL, ptL.rgb, tL) * s1L, kDL); diffuseColor.rgb = mix(diffuseColor.rgb, mix(ldL, ovL, upL), inL); diffuseColor.rgb *= 1.0 - (0.20 * wcL * exp(-max(dL, 0.0) / 0.0009) + 0.38 * wxL * exp(-(dL * dL) / 2.5e-7)) * step(0.0, dL) * step(vL, 1.0) * (1.0 - smoothstep(0.75, 1.0, uLdB)) * smoothstep(0.0, 0.06, uLdB) * ptL.a * inL; fcLidK = mix(kDL, kUL, upL) * inL; }';
+    /* A LID THAT COMES DOWN OVER THE EYE (23 Dec 2026, R165). The blink shape brings the whole eye forward to the shut lid's surface, all at once: half shut, eye and lid stood together half way,
+       with the open lid's edge a notch over them. So each point takes its own share of it: the shut lid's height once the lid's edge has passed it (`v` of the lids' numbers: how far down the
+       eye a place lies), the eye's own until then, over a rounded edge a millimetre deep; what lies over the open edge goes with the edge; at the corners, where the lid travels no more than
+       a few millimetres and lies close on the eye, all of it comes together and late (coming early it stood there in teeth, pale at both ends of a lid half way down); shut, all of it is the shape as the file has it. Its normals the same. (lidW: the share at a place; getMorph 0 is the blink shape, tools/face/facerig.py MORPHS) */
+    const LIDVERT = '\nuniform highp sampler2D uLdD;\nuniform vec4 uLdR;\nuniform float uLdB;\nfloat lidW(vec2 p) { vec2 q = p * uLdR.xy + uLdR.zw; if (uLdB < 0.004 || uLdB > 0.996 || q.x < 0.0 || q.x > 1.0 || q.y < 0.0 || q.y > 1.0) return uLdB; vec4 d = texture2D(uLdD, clamp(q, vec2(0.002, 0.004), vec2(0.998, 0.996))); float v = d.r * 4.0 - 1.0, e = 0.00045 / max(d.g * 0.016, 0.0006), on = smoothstep(0.0, 0.08, uLdB), end = smoothstep(0.84, 1.0, uLdB); float lid = max(smoothstep(v - e, v + e, uLdB) * on, end), over = mix(uLdB, on, smoothstep(-0.35, 0.0, v)); return mix(smoothstep(0.45, 1.0, uLdB), mix(over, lid, smoothstep(-0.02, 0.02, v)), smoothstep(0.0030, 0.0062, d.g * 0.016)); }';
     const lidHook = function (sh, U) {
       sh.uniforms.uLdP = U.lp; sh.uniforms.uLdD = U.ld; sh.uniforms.uLdR = U.lr; sh.uniforms.uLdL = U.ll; sh.uniforms.uLdB = U.b;
-      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vLdO;').replace('#include <morphtarget_vertex>', '#include <morphtarget_vertex>\nvLdO = transformed.xy;');
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uLdP;\nuniform sampler2D uLdD;\nuniform vec4 uLdR;\nuniform vec4 uLdL;\nuniform float uLdB;\nvarying vec2 vLdO;')
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vLdO;' + LIDVERT)
+        .replace('#include <morphnormal_vertex>', '#include <morphnormal_vertex>\n#ifdef USE_MORPHNORMALS\nobjectNormal += getMorph(gl_VertexID, 0, 1).xyz * (lidW(position.xy) - morphTargetInfluences[0]);\n#endif')
+        .replace('#include <morphtarget_vertex>', '#include <morphtarget_vertex>\nvLdO = transformed.xy;\n#ifdef USE_MORPHTARGETS\ntransformed += getMorph(gl_VertexID, 0, 0).xyz * (lidW(transformed.xy) - morphTargetInfluences[0]);\n#endif');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uLdP;\nuniform highp sampler2D uLdD;\nuniform vec4 uLdR;\nuniform vec4 uLdL;\nuniform float uLdB;\nvarying vec2 vLdO;')
         .replace('#include <map_fragment>', '#include <map_fragment>\n' + LIDGLSL);
     };
-    /* the open eye's lashes (the cards of the file's `lid` piece) are the OPEN lid's: let go as the lid comes down, where the shader above draws the closing lid's own */
+    /* THE LASHES (the cards of the file's `lid` piece) ARE ONE SET, FROM OPEN TO SHUT (R165: "Why as he blinks the lashes go missing?"): their blink shape carries them down with the lid's edge,
+       and what a turn needs half way over a straight line lies in the slot of the lips' `press` shape, which is nothing to a lid: laid here by 4 b (1 - b) (tools/face/facerig.py lashes).
+       A hair is soft, and what is behind it shows through: over skin it is brown, over the white of the eye, half shut, it came out grey. So where the eye is still open behind it the
+       same hair covers a little more and is a step browner, by as much as makes it the brown it is over skin (what lies behind is read by place, from the lids' numbers); open and shut, nothing */
     const lashHook = function (sh, U) {
-      sh.uniforms.uLdB = U.b; sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uLdB;').replace('#include <map_fragment>', '#include <map_fragment>\ndiffuseColor.a *= 1.0 - smoothstep(0.04, 0.14, uLdB);');
+      sh.uniforms.uLdB = U.b; sh.uniforms.uLdD = U.ld; sh.uniforms.uLdR = U.lr;
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uLdB;\nvarying vec2 vLdO;')
+        .replace('#include <morphtarget_vertex>', '#include <morphtarget_vertex>\n#ifdef USE_MORPHTARGETS\ntransformed += getMorph(gl_VertexID, 4, 0).xyz * (4.0 * uLdB * (1.0 - uLdB) - morphTargetInfluences[4]);\n#endif\nvLdO = transformed.xy;');
+      sh.fragmentShader = sh.fragmentShader.replace('totalEmissiveRadiance += uFlRC * fFl', 'totalEmissiveRadiance += 0.0 * uFlRC * fFl')      // (no light from behind on a hair: a card's edge takes it whole, and from the side his lashes stood blue: seen in the game, 23 Dec 2026)
+        .replace('#include <common>', '#include <common>\nuniform highp sampler2D uLdD;\nuniform vec4 uLdR;\nuniform float uLdB;\nvarying vec2 vLdO;')
+        .replace('#include <map_fragment>', '#include <map_fragment>\n{ vec4 dH = texture2D(uLdD, clamp(vLdO * uLdR.xy + uLdR.zw, vec2(0.002, 0.004), vec2(0.998, 0.996))); float vH = dH.r * 4.0 - 1.0; float oH = smoothstep(uLdB - 0.02, uLdB + 0.05, vH) * (1.0 - smoothstep(0.95, 1.15, vH)) * smoothstep(0.0, 0.06, dH.b) * smoothstep(0.0, 0.06, 1.0 - dH.b) * smoothstep(0.02, 0.25, uLdB); diffuseColor.a = 1.0 - pow(1.0 - diffuseColor.a, 1.0 + 0.6 * oH); diffuseColor.rgb *= mix(vec3(1.0), vec3(0.90, 0.76, 0.68), oH); }');
     };
     /* the line from a face's own frame into the lids' sheets: every point of the face carries its place in them (the file's second texture coordinates, held to 0..1), so the
        line through the points inside is the frame's, whatever the file's own units are */
@@ -10675,6 +10692,14 @@
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uFcP;\nuniform vec3 uFcC;\nuniform vec3 uFcE[2];\nuniform float uFcK;\nuniform vec3 uFcD;\nuniform vec2 uFcS;\nvarying vec3 vFcW;\nfloat fcLidK = 0.0;')
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ float dFc = distance(vFcW, uFcP); if (dFc < 0.26) { float wFc = clamp((dot(inverseTransformDirection(normal, viewMatrix), uFcD) + 0.42) / 1.42, 0.0, 1.0); totalEmissiveRadiance += uFcC * diffuseColor.rgb * wFc * (0.4 + 0.6 * wFc) * (1.0 - smoothstep(0.105, 0.25, dFc));\n'
           + (noSpark ? ' } }' : ' if (uFcK > 0.01) { float eFc = min(distance(vFcW, uFcE[0]), distance(vFcW, uFcE[1])) / uFcS.x; if (eFc < 3.2) { totalEmissiveRadiance += vec3(1.0, 0.94, 0.86) * uFcK * uFcS.y * exp(-eFc * eFc) * smoothstep(0.05, 0.45, wFc) * (1.0 - fcLidK); } } } }'));      // (soft-edged: a hard white disc as close as the exchange's last picture of him was a lamp in his eye, and only in the one of them that lay square to it. And only in an eye the face's light reaches, R120: exactly 1 wherever that light falls at 0.45 of itself or more, so every lit eye is as it was)
+    };
+    /* THE INSIDE OF A MOUTH takes a share of the light the face takes (its own soft light and the key; no rim, no spark): MOUTHK of it, on paint already at half */
+    const MOUTHK = 0.8;
+    const mouthHook = function (sh, U) {
+      sh.uniforms.uFcP = U.p; sh.uniforms.uFcC = U.c; sh.uniforms.uFcD = U.d; sh.uniforms.uFlKC = FLU.kc; sh.uniforms.uFlKD = FLU.kd;
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vFcW;').replace('#include <project_vertex>', '#include <project_vertex>\nvFcW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uFcP;\nuniform vec3 uFcC;\nuniform vec3 uFcD;\nuniform vec3 uFlKC;\nuniform vec3 uFlKD;\nvarying vec3 vFcW;')
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ vec3 nMo = inverseTransformDirection(normal, viewMatrix); float wMo = clamp((dot(nMo, uFcD) + 0.42) / 1.42, 0.0, 1.0); totalEmissiveRadiance += (uFcC * wMo * (0.4 + 0.6 * wMo) * (1.0 - smoothstep(0.105, 0.25, distance(vFcW, uFcP))) + uFlKC * max(dot(nMo, uFlKD), 0.0)) * diffuseColor.rgb * ' + MOUTHK.toFixed(2) + '; }');
     };
     /* (21 Dec 2026, build 129's pictures: the rim read off the normal as its map bends it drew a thin broken white line along
        her jaw in the taxi, the line where the map's two sides meet: the rim reads the surface's own normal, before its map) */
@@ -10731,9 +10756,10 @@
         if (lid) { o.renderOrder = -1;                   // (the lashes' cards blend: drawn first of everything that does, right on the skin they lie on)
           fu.lp.value = m.map; fu.ld.value = m.aoMap; m.aoMap = null; if (m.userData && Array.isArray(m.userData.lid)) fu.ll.value.fromArray(m.userData.lid); }      // (the lids' two sheets ride on this material: its colour map the paint, its occlusion slot the numbers)
         const lids = face && lidLine(o.geometry, fu.lr.value);
-        /* (the teeth stand in the lips' shade: lit as the face is, with nothing here to shade them, parted lips showed a white line. Neither key nor face light on them, their paint at half) */
+        /* (the teeth stand in the lips' shade: lit as the face is, with nothing here to shade them, parted lips showed a white line. Their paint at half; and, 23 Dec 2026, a share of the
+           face's own light (mouthHook): with none at all an open mouth in a dim room was a black hole in a lit face. The shade is in the mouth's own colours now: facerig.py teeth2) */
         if (mouth) m.color.setScalar(0.46);
-        m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); if (!mouth) { filmHook.call(this, sh); faceHook.call(this, sh, fu, lid); if (lids) lidHook.call(this, sh, fu); if (lid) lashHook.call(this, sh, fu); } cabSkin.call(this, sh, cu); };
+        m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); if (mouth) mouthHook.call(this, sh, fu); else { filmHook.call(this, sh); faceHook.call(this, sh, fu, lid); if (lids) lidHook.call(this, sh, fu); if (lid) lashHook.call(this, sh, fu); } cabSkin.call(this, sh, cu); };
         m.customProgramCacheKey = () => (mouth ? 'filmMouth:' : lid ? 'filmLash:' : lids ? 'filmLids:' : 'filmLight:') + pkey + '|' + pk;
         /* (build 129's pictures: a hairline gap along her jaw, where two pieces of the generated skin meet, let the lit shop
            behind her through as a broken white line once the street was lit behind her. Both faces of every surface drawn:
@@ -12970,8 +12996,8 @@
            Her hands stay under the picture, R20) */
         const CH = L.at;
         keys.push(...shotF(T.vis, T.m1, 'lobby', [LOB.x - 3.5, 1.42, LOB.z - 9.2], [LOB.x + 3.6, 0.98, CH[2] - 0.1], [34, 27], [LOB.x - 3.0, 1.40, LOB.z - 8.8], [LOB.x + 3.8, 0.98, CH[2] - 0.1], [31, 24.5], { focus: false }),
-                  ...shotF(T.m1, T.m2, 'asleep', [CH[0] - 0.64, 1.25, CH[2] + 2.45], [CH[0], 1.12, CH[2] + 0.05], [22, 25], [CH[0] - 0.54, 1.22, CH[2] + 2.16], [CH[0] + 0.01, 1.11, CH[2] + 0.05], [21, 24], { focus: false }),
-                  ...shotF(T.m2, T.out, 'face', [CH[0] - 0.46, 1.11, CH[2] + 1.36], [CH[0] + 0.05, 1.05, CH[2] + 0.10], [28, 25], [CH[0] - 0.38, 1.09, CH[2] + 1.18], [CH[0] + 0.055, 1.04, CH[2] + 0.10], [26, 23.5], { focus: false }));      // (straight in along the first picture's own line, closer each time; from her right front, where her shut eyes are seen)
+                  ...shotF(T.m1, T.m2, 'asleep', [CH[0] - 0.64, 1.25, CH[2] + 2.45], [CH[0] + 0.07, 1.12, CH[2] + 0.07], [22, 25], [CH[0] - 0.54, 1.22, CH[2] + 2.16], [CH[0] + 0.075, 1.11, CH[2] + 0.07], [21, 24], { focus: false }),
+                  ...shotF(T.m2, T.out, 'face', [CH[0] - 0.46, 1.11, CH[2] + 1.36], [CH[0] + 0.088, 1.05, CH[2] + 0.115], [28, 25], [CH[0] - 0.38, 1.09, CH[2] + 1.18], [CH[0] + 0.09, 1.04, CH[2] + 0.115], [26, 23.5], { focus: false }));      // (straight in along the first picture's own line, closer each time; from her right front, where her shut eyes are seen)
         look = 'MORNING'; day = true;
         /* (M7: her own sleeping take in the armchair the way it faces, dozeF: the draft asked for a take she does not have and
            stood her through the chair in her rest) */
@@ -13420,9 +13446,8 @@
       }
       /* ---------------------------------------------------------------- THE EXCHANGE. (a picture of him: `g` from inside the glass, by how near; the rest by name) */
       const G = isB ? [[20, 15], [17.5, 13], [15.5, 11.5], [13.5, 10], [12, 9]] : [[60, 44], [50, 37], [42, 31], [36, 27], [30, 22.5]];
-      const offHer = (f, n, e = 1) => () => { const q = f(), d = [0.212, 0.165, 0.127, 0.095, 0.066][n] * e; return [q[0] + 0.577 * d, q[1], q[2] - 0.817 * d]; };      // (B, a phone: he to the left, the dark of the wardrobe beside him, and she, a step behind him, wholly out: so long a lens laid her against his shoulder like a couple's portrait, or left her sleeve at the edge)
       const glassE = (n) => isB ? E6(5.60, 1.52, 0.14) : [E6(6.14, 1.53, 0.12), E6(6.02, 1.545, 0.26), E6(5.90, 1.56, 0.40), E6(5.74, 1.575, 0.60), E6(5.60, 1.585, 0.76)][n];
-      const fromGlass = (t0, t1, n) => shot(t0, t1, 'glass' + n, glassE(n), hisF, G[n], glassE(n), hisC, [G[n][0] * 0.88, G[n][1] * 0.88], isB ? { p: [null, offHer(hisF, n), null, offHer(hisC, n, 0.8)] } : {});
+      const fromGlass = (t0, t1, n) => shot(t0, t1, 'glass' + n, glassE(n), hisF, G[n], glassE(n), hisC, [G[n][0] * 0.88, G[n][1] * 0.88], {});
       /* his own reflection speaking, himself at the picture's edge (B: the two of them at the door, from the room) */
       const own = (t0, t1, far) => isB ? shot(t0, t1, 'own', E6(2.62, 1.30, 1.80), E6(1.05, 1.35, 3.12), [56, 40], E6(2.56, 1.30, 1.84), E6(1.05, 1.36, 3.12), [55, 39], { focus: false })
         : shot(t0, t1, 'own', E6(far ? 6.22 : 6.40, 1.55, far ? 1.05 : 2.20), E6(5.60, 1.55, 0.02), [far ? 36 : 31, far ? 33 : 35], E6(far ? 6.12 : 6.34, 1.55, far ? 0.90 : 2.02), E6(5.62, 1.55, 0.02), [far ? 33 : 28, far ? 28.5 : 32], { focus: false, p: [null, E6(5.0, 1.48, -1.45), null, E6(5.0, 1.50, -1.45)] });      // (a phone: aimed at him in the glass, as deep behind it as he stands before it; at the glass's middle he was a small figure at its edge)
@@ -13699,6 +13724,9 @@
           /* (he turns to the way out where he stands, before his first step: the about-face and the walk's first corner together were a spin) */
           else if ((k === 'A' || k === 'D') && Number.isFinite(T.out) && t >= T.out - 1.5) standF(Z, OWNZ.x, OWNZ.z, ryZG + angTo(ryZG, ryOut) * smo(c01((t - (T.out - 1.5)) / 1.15)), t + 1.7);
           else standF(Z, OWNZ.x, OWNZ.z, t < T.change + 0.3 || k !== 'C' ? ryZG : ryZH, t + 1.7);
+          /* (23 Dec 2026, every phone picture read: in B's pictures of him from the glass she stands a step behind him, and so long a lens, five metres off, laid her against his shoulder like a couple's portrait
+             or left a sliver of her sleeve beside his. It is his face alone: she is not drawn in them) */
+          if (isB && /^glass/.test((keys.filter(q => q.cut && q.t <= t).pop() || {}).name || '')) hideF(C);
           eyesF('cheryl', LKH, PT, t); if (Z && Z.group.visible) eyesF('zavier', LKZ, PT, t); else F1.eyesOn && delete F1.eyesOn.zavier;
           /* (M6) the exchange drives the mirror from its live state; before it and after it, the film's own clock */
           if (EX.on) { const now = performance.now() / 1000;
@@ -13856,7 +13884,7 @@
       v[FM.blink] = Math.min(1, bl); v[FM.lidUp] = Math.min(1, v[FM.lidUp]) * (1 - v[FM.blink]);
       for (const q of F.ms) { const I = q.morphTargetInfluences; for (let i = 0; i < 11; i++) I[i] = v[i]; }
       if (P.faceU && P.faceU.b) P.faceU.b.value = v[FM.blink];      // (the lids are paint: the face's own shader is told how far they are down, c_cast.js lidHook)
-      F.v = v;
+      F.v = v; F.key = L ? L.key : null; F.tk = taken;      // (what the motion check reads: tools/filmcheck/page.js, kind `face`)
     }
     /* how much of a line's feeling is on her at `t` (R74): in over 0.65 s from half a second before she speaks, out over 1.3 s after,
        eased both ways; `lead` a part of the face that goes first (the brows and lids 0.14 s ahead of the voice, a smile 0.12 behind).
@@ -13881,11 +13909,19 @@
         const f0 = X.frame, who = nm === 'end' ? a[0] : nm; X.frame = (t) => { const r = f0.call(X, t); for (const w of ['cheryl', 'zavier', 'clerk']) faceFilm(w, T, t, who, F1.eyesOn && F1.eyesOn[w] ? F1.eyesOn[w]() : null); return r; }; return X; };
       for (const n of ['open', 'knock', 'knockB', 'mirror', 'mirrorB', 'glimpse']) FMS[n] = wrap(FMS[n], n);
       FILMSAPI.end = wrap(FILMSAPI.end, 'end'); }
-    /* in play: the line she is saying, on the chapter's clock (c_play.js speakerStarts), and her full body wherever her lips could be seen */
+    /* A FACE LARGE ENOUGH TO BE READ IS ALWAYS THE FULL ONE (R167, 23 Dec 2026: "Are the eyeball and lashes fixes always on and consistent throughout the entire chapter and every
+       cutscene? Will there be instances where it somehow drops?"; R168, "from a code perspective"). The eyes, the lashes, the lids and the lips are part of a person's full body, and
+       the two loops here lay them every frame of every film and in play: nothing can switch them off. But the full body gave way to the lighter one, whose face does not move, as soon
+       as a person stood 2.2 m off through play's lens: a head 127 points tall on a phone. So in every wider shot nobody blinked and lips stood still over a line, and at the knock, her head
+       139 tall, the first third of a second was the lighter body. Now it gives way at 7 m through play's lens (a head 40 points tall on a phone's 1,688, its eye 4 wide), a boundary crossed only 7 %
+       past it. Called by peopleLevels (the assembler's EDITS lay the call into the line lifted from episode 5 chapter 1); held on every build by the motion check, kind `face` */
+    const FACEFAR = 7.0;
+    const faceFull = (P, d) => !!(P.lv[0] && P.lv[0].length) && d < (P.lvShown === 0 ? FACEFAR * 1.07 : FACEFAR);
+    /* in play: the line she is saying, on the chapter's clock (c_play.js speakerStarts), and her full body wherever her face could be read */
     const FACEPLAY = { key: null, t0: 0, feel: null };
     function faceSay(name) { if (/^ch55/.test(name) && !MUTE55.test(name)) { FACEPLAY.key = name; FACEPLAY.t0 = dayClock.t; } }
     function facePlay(wdt) {
-      const P = cast.cheryl; if (!P || !P.ready) return; const E = camera.matrixWorld.elements, near = !P.hidden && P.lv[0] && Math.hypot(P.group.position.x - E[12], P.group.position.z - E[14]) < (P.faceNear ? 4.9 : 4.4);
+      const P = cast.cheryl; if (!P || !P.ready) return; const E = camera.matrixWorld.elements, near = !P.hidden && P.lv[0] && Math.hypot(P.group.position.x - E[12], P.group.position.z - E[14]) < (P.faceNear ? FACEFAR * 1.07 : FACEFAR);
       if (near && P.force == null) { P.force = 0; P.faceNear = true; } else if (!near && P.faceNear) { P.force = null; P.faceNear = false; }
       if (!near) return; const t = dayClock.t, key = FACEPLAY.key, u = t - FACEPLAY.t0, len = key ? SECS[key] || 2.5 : 0, on = !!key && u < len + 0.4;
       /* (R74: what she feels and how surely she looks at him eased toward what the moment asks, never set: half of the way in 0.2 s) */

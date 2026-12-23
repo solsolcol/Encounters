@@ -1320,8 +1320,8 @@
            Her hands stay under the picture, R20) */
         const CH = L.at;
         keys.push(...shotF(T.vis, T.m1, 'lobby', [LOB.x - 3.5, 1.42, LOB.z - 9.2], [LOB.x + 3.6, 0.98, CH[2] - 0.1], [34, 27], [LOB.x - 3.0, 1.40, LOB.z - 8.8], [LOB.x + 3.8, 0.98, CH[2] - 0.1], [31, 24.5], { focus: false }),
-                  ...shotF(T.m1, T.m2, 'asleep', [CH[0] - 0.64, 1.25, CH[2] + 2.45], [CH[0], 1.12, CH[2] + 0.05], [22, 25], [CH[0] - 0.54, 1.22, CH[2] + 2.16], [CH[0] + 0.01, 1.11, CH[2] + 0.05], [21, 24], { focus: false }),
-                  ...shotF(T.m2, T.out, 'face', [CH[0] - 0.46, 1.11, CH[2] + 1.36], [CH[0] + 0.05, 1.05, CH[2] + 0.10], [28, 25], [CH[0] - 0.38, 1.09, CH[2] + 1.18], [CH[0] + 0.055, 1.04, CH[2] + 0.10], [26, 23.5], { focus: false }));      // (straight in along the first picture's own line, closer each time; from her right front, where her shut eyes are seen)
+                  ...shotF(T.m1, T.m2, 'asleep', [CH[0] - 0.64, 1.25, CH[2] + 2.45], [CH[0] + 0.07, 1.12, CH[2] + 0.07], [22, 25], [CH[0] - 0.54, 1.22, CH[2] + 2.16], [CH[0] + 0.075, 1.11, CH[2] + 0.07], [21, 24], { focus: false }),
+                  ...shotF(T.m2, T.out, 'face', [CH[0] - 0.46, 1.11, CH[2] + 1.36], [CH[0] + 0.088, 1.05, CH[2] + 0.115], [28, 25], [CH[0] - 0.38, 1.09, CH[2] + 1.18], [CH[0] + 0.09, 1.04, CH[2] + 0.115], [26, 23.5], { focus: false }));      // (straight in along the first picture's own line, closer each time; from her right front, where her shut eyes are seen)
         look = 'MORNING'; day = true;
         /* (M7: her own sleeping take in the armchair the way it faces, dozeF: the draft asked for a take she does not have and
            stood her through the chair in her rest) */
@@ -1770,9 +1770,8 @@
       }
       /* ---------------------------------------------------------------- THE EXCHANGE. (a picture of him: `g` from inside the glass, by how near; the rest by name) */
       const G = isB ? [[20, 15], [17.5, 13], [15.5, 11.5], [13.5, 10], [12, 9]] : [[60, 44], [50, 37], [42, 31], [36, 27], [30, 22.5]];
-      const offHer = (f, n, e = 1) => () => { const q = f(), d = [0.212, 0.165, 0.127, 0.095, 0.066][n] * e; return [q[0] + 0.577 * d, q[1], q[2] - 0.817 * d]; };      // (B, a phone: he to the left, the dark of the wardrobe beside him, and she, a step behind him, wholly out: so long a lens laid her against his shoulder like a couple's portrait, or left her sleeve at the edge)
       const glassE = (n) => isB ? E6(5.60, 1.52, 0.14) : [E6(6.14, 1.53, 0.12), E6(6.02, 1.545, 0.26), E6(5.90, 1.56, 0.40), E6(5.74, 1.575, 0.60), E6(5.60, 1.585, 0.76)][n];
-      const fromGlass = (t0, t1, n) => shot(t0, t1, 'glass' + n, glassE(n), hisF, G[n], glassE(n), hisC, [G[n][0] * 0.88, G[n][1] * 0.88], isB ? { p: [null, offHer(hisF, n), null, offHer(hisC, n, 0.8)] } : {});
+      const fromGlass = (t0, t1, n) => shot(t0, t1, 'glass' + n, glassE(n), hisF, G[n], glassE(n), hisC, [G[n][0] * 0.88, G[n][1] * 0.88], {});
       /* his own reflection speaking, himself at the picture's edge (B: the two of them at the door, from the room) */
       const own = (t0, t1, far) => isB ? shot(t0, t1, 'own', E6(2.62, 1.30, 1.80), E6(1.05, 1.35, 3.12), [56, 40], E6(2.56, 1.30, 1.84), E6(1.05, 1.36, 3.12), [55, 39], { focus: false })
         : shot(t0, t1, 'own', E6(far ? 6.22 : 6.40, 1.55, far ? 1.05 : 2.20), E6(5.60, 1.55, 0.02), [far ? 36 : 31, far ? 33 : 35], E6(far ? 6.12 : 6.34, 1.55, far ? 0.90 : 2.02), E6(5.62, 1.55, 0.02), [far ? 33 : 28, far ? 28.5 : 32], { focus: false, p: [null, E6(5.0, 1.48, -1.45), null, E6(5.0, 1.50, -1.45)] });      // (a phone: aimed at him in the glass, as deep behind it as he stands before it; at the glass's middle he was a small figure at its edge)
@@ -2049,6 +2048,9 @@
           /* (he turns to the way out where he stands, before his first step: the about-face and the walk's first corner together were a spin) */
           else if ((k === 'A' || k === 'D') && Number.isFinite(T.out) && t >= T.out - 1.5) standF(Z, OWNZ.x, OWNZ.z, ryZG + angTo(ryZG, ryOut) * smo(c01((t - (T.out - 1.5)) / 1.15)), t + 1.7);
           else standF(Z, OWNZ.x, OWNZ.z, t < T.change + 0.3 || k !== 'C' ? ryZG : ryZH, t + 1.7);
+          /* (23 Dec 2026, every phone picture read: in B's pictures of him from the glass she stands a step behind him, and so long a lens, five metres off, laid her against his shoulder like a couple's portrait
+             or left a sliver of her sleeve beside his. It is his face alone: she is not drawn in them) */
+          if (isB && /^glass/.test((keys.filter(q => q.cut && q.t <= t).pop() || {}).name || '')) hideF(C);
           eyesF('cheryl', LKH, PT, t); if (Z && Z.group.visible) eyesF('zavier', LKZ, PT, t); else F1.eyesOn && delete F1.eyesOn.zavier;
           /* (M6) the exchange drives the mirror from its live state; before it and after it, the film's own clock */
           if (EX.on) { const now = performance.now() / 1000;

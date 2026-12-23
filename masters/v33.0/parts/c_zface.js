@@ -82,7 +82,7 @@
       v[FM.blink] = Math.min(1, bl); v[FM.lidUp] = Math.min(1, v[FM.lidUp]) * (1 - v[FM.blink]);
       for (const q of F.ms) { const I = q.morphTargetInfluences; for (let i = 0; i < 11; i++) I[i] = v[i]; }
       if (P.faceU && P.faceU.b) P.faceU.b.value = v[FM.blink];      // (the lids are paint: the face's own shader is told how far they are down, c_cast.js lidHook)
-      F.v = v;
+      F.v = v; F.key = L ? L.key : null; F.tk = taken;      // (what the motion check reads: tools/filmcheck/page.js, kind `face`)
     }
     /* how much of a line's feeling is on her at `t` (R74): in over 0.65 s from half a second before she speaks, out over 1.3 s after,
        eased both ways; `lead` a part of the face that goes first (the brows and lids 0.14 s ahead of the voice, a smile 0.12 behind).
@@ -107,11 +107,19 @@
         const f0 = X.frame, who = nm === 'end' ? a[0] : nm; X.frame = (t) => { const r = f0.call(X, t); for (const w of ['cheryl', 'zavier', 'clerk']) faceFilm(w, T, t, who, F1.eyesOn && F1.eyesOn[w] ? F1.eyesOn[w]() : null); return r; }; return X; };
       for (const n of ['open', 'knock', 'knockB', 'mirror', 'mirrorB', 'glimpse']) FMS[n] = wrap(FMS[n], n);
       FILMSAPI.end = wrap(FILMSAPI.end, 'end'); }
-    /* in play: the line she is saying, on the chapter's clock (c_play.js speakerStarts), and her full body wherever her lips could be seen */
+    /* A FACE LARGE ENOUGH TO BE READ IS ALWAYS THE FULL ONE (R167, 23 Dec 2026: "Are the eyeball and lashes fixes always on and consistent throughout the entire chapter and every
+       cutscene? Will there be instances where it somehow drops?"; R168, "from a code perspective"). The eyes, the lashes, the lids and the lips are part of a person's full body, and
+       the two loops here lay them every frame of every film and in play: nothing can switch them off. But the full body gave way to the lighter one, whose face does not move, as soon
+       as a person stood 2.2 m off through play's lens: a head 127 points tall on a phone. So in every wider shot nobody blinked and lips stood still over a line, and at the knock, her head
+       139 tall, the first third of a second was the lighter body. Now it gives way at 7 m through play's lens (a head 40 points tall on a phone's 1,688, its eye 4 wide), a boundary crossed only 7 %
+       past it. Called by peopleLevels (the assembler's EDITS lay the call into the line lifted from episode 5 chapter 1); held on every build by the motion check, kind `face` */
+    const FACEFAR = 7.0;
+    const faceFull = (P, d) => !!(P.lv[0] && P.lv[0].length) && d < (P.lvShown === 0 ? FACEFAR * 1.07 : FACEFAR);
+    /* in play: the line she is saying, on the chapter's clock (c_play.js speakerStarts), and her full body wherever her face could be read */
     const FACEPLAY = { key: null, t0: 0, feel: null };
     function faceSay(name) { if (/^ch55/.test(name) && !MUTE55.test(name)) { FACEPLAY.key = name; FACEPLAY.t0 = dayClock.t; } }
     function facePlay(wdt) {
-      const P = cast.cheryl; if (!P || !P.ready) return; const E = camera.matrixWorld.elements, near = !P.hidden && P.lv[0] && Math.hypot(P.group.position.x - E[12], P.group.position.z - E[14]) < (P.faceNear ? 4.9 : 4.4);
+      const P = cast.cheryl; if (!P || !P.ready) return; const E = camera.matrixWorld.elements, near = !P.hidden && P.lv[0] && Math.hypot(P.group.position.x - E[12], P.group.position.z - E[14]) < (P.faceNear ? FACEFAR * 1.07 : FACEFAR);
       if (near && P.force == null) { P.force = 0; P.faceNear = true; } else if (!near && P.faceNear) { P.force = null; P.faceNear = false; }
       if (!near) return; const t = dayClock.t, key = FACEPLAY.key, u = t - FACEPLAY.t0, len = key ? SECS[key] || 2.5 : 0, on = !!key && u < len + 0.4;
       /* (R74: what she feels and how surely she looks at him eased toward what the moment asks, never set: half of the way in 0.2 s) */

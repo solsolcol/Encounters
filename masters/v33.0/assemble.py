@@ -71,6 +71,10 @@ COPY_FROM = {
 
 # (old, new): each `old` must occur exactly once in the assembled text
 EDITS = [
+    # (R167, 23 Dec 2026: "Are the eyeball and lashes fixes always on and consistent throughout the entire chapter and every cutscene?") a face large enough to be read is always the
+    # full body's (c_zface.js faceFull, which says why): the lighter body has no blink and no lips
+    ("showLevel(P, P.force != null ? P.force : levelFor(P.lvNow < 0 ? 3 : P.lvNow, d, P.lv[0] ? 0 : 1)); }",
+     "showLevel(P, P.force != null ? P.force : faceFull(P, d) ? 0 : levelFor(P.lvNow < 0 ? 3 : P.lvNow, d, P.lv[0] ? 0 : 1)); }"),
     # (M7, build 63's films measured by tools/probes/filmpace.mjs LENS=1) THE LOOK BETWEEN TWO KEYS TURNED BY ITS ANGLE: the
     # copied tracker drew a straight line between the two keys' aim points, so a turn from something in front of him to
     # something beside or behind him swept that line past his own eye and the look whipped round at 375 to 426 degrees a

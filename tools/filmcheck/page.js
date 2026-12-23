@@ -13,6 +13,8 @@
      skin    a person's own skin inside a wall or a piece of furniture (R118)
      seat    someone riding in the taxi with their skin through their seat's back (R154)
      apart   the two of them nearer each other than friends keep: 1.5 m walking together (R115), a metre standing (R37, R76)
+     face    a face that drops (R167): someone whose head stands 44 points tall or more on a phone's 1,688 drawn as the lighter body, whose face does not move; a piece of the full
+             body (its lashes, its lids, its mouth) not shown with it; eight seconds seen without a blink; lips still over a line of their own
      left    the lens left off its mount when the film ends (the first glimpse's bob left it up to 1.3 m high for the rest of the sitting, live from build 121 to 154)
    What is meant is named in allow.json, one moment at a time with its reason; never a whole kind. */
 (NAME, OPT) => {
@@ -112,13 +114,25 @@
         for (let i = 0; i < N; i += st) { o.getVertexPosition(i, SQ); SQ.applyMatrix4(o.matrixWorld).applyMatrix4(SI); const k = Math.floor((SQ.x - S.x0) / S.C), j = Math.floor((SQ.y - S.y0) / S.C); if (k < 0 || j < 0 || k >= S.NX || j >= S.NY) continue;
           const g = S.G[j * S.NX + k]; if (g !== g) continue; const d = SQ.z - g; if (d > lim) { n++; if (d > worst) worst = d; } } });
       if (n >= 3) fault('seat', w, t, worst * 100, front ? "cm behind the seat's back: the body through it" : "cm into the back seat's back"); } }
+  /* ---- (R167 of docs/V33.0-E5C5-PLAN.md, 23 Dec 2026: "Are the eyeball and lashes fixes always on and consistent throughout the entire chapter and every cutscene? Will there be
+     instances where it somehow drops?"; R168: "from a code perspective") A FACE THAT DROPS, read off the game's own choice at every step and off what is laid on the face, never off a picture. The head's size
+     is worked out here from the lens and the head's own bone, not taken from the rule it checks */
+  const FC = {}, FV = V(), FI = new THREE.Matrix4(), FCP = 390 / 844, faces = typeof peopleLevels === 'function' && typeof faceOf === 'function';
+  function facesAt(t) { if (!faces) return; camera.updateMatrixWorld(true); FI.copy(camera.matrixWorld).invert(); peopleLevels(); const tn = Math.tan(camera.fov * Math.PI / 360);
+    for (const w of who) { const P = cast[w]; if (!P.head || !P.lv || P.hidden || !P.group.visible) { delete FC[w]; continue; } const F = P.face, hasFace = (P.lv[0] || P.lv[1] || []).some(m => m.morphTargetInfluences && m.morphTargetInfluences.length >= 11); if (!hasFace) continue;
+      P.head.getWorldPosition(FV); FV.y += 0.09; FV.applyMatrix4(FI); const z = -FV.z, px = z > 0.05 ? 0.24 * 844 / tn / z : 0; if (px < 44 || Math.abs(FV.y / z / tn) > 1 || Math.abs(FV.x / z / tn) > Math.max(FCP, 16 / 9)) { delete FC[w]; continue; }
+      const L0 = P.lv[0] && P.lv[0].length ? P.lv[0] : P.lv[1]; if (P.lv[0] && P.lv[0].length && P.lvShown !== 0) { fault('face', w, t, px, 'points of head drawn as the lighter body (no blink, no lips)'); continue; }
+      const off = L0.filter(m => !m.visible).length; if (off) fault('face', w, t, off, 'pieces of the full body not shown (lashes, lids or mouth)');
+      const c = FC[w] || (FC[w] = { b: t, key: null, k0: 0, mx: 0 }), v = F && F.v; if (!v) { if (t - c.b > 0.5) fault('face', w, t, px, 'points of head with nothing laid on the face'); continue; }
+      if (v[0] > 0.85 || F.tk > 0.3) c.b = t; if (t - c.b > 8) fault('face', w, t, t - c.b, 'seconds seen without a blink');
+      if (F.key !== c.key) { if (c.key && c.t1 - c.k0 > 0.8 && c.mx < 0.06) fault('face', w, c.t1, c.mx, 'the most the lips move over ' + c.key); c.key = F.key || null; c.k0 = t; c.mx = 0; } if (c.key) { c.t1 = t; c.mx = Math.max(c.mx, v[1] + v[2] + v[3]); } } }
   /* ---- the film, step by step */
   let seg = null, i = 0; const LK = [];
   for (let t = 0; t < END - 0.02; t += dt * (CL ? CL(t) : 1), i++) {
     X.frame(t); const cut = seg != null && F1.seg !== seg; seg = F1.seg; const cab = RIDING(); if (cab) { cabG.updateMatrixWorld(true); inv.copy(cabG.matrixWorld).invert(); }
     const r = { t, cut, cab, P: {} }; const cp = Math.cos(pitch.rotation.x); LK.push([yaw.position.x, yaw.position.y, yaw.position.z, -Math.sin(yaw.rotation.y) * cp, Math.sin(pitch.rotation.x), -Math.cos(yaw.rotation.y) * cp, camera.fov]);
     for (const w of who) { const P = cast[w]; if (P.hidden || !P.group.visible) continue; P.group.updateMatrixWorld(true); const o = { g: [P.group.position.x, P.group.position.z, P.group.rotation.y] }; for (const k of PARTS) { const b = B[w][k]; if (!b) continue; b.getWorldPosition(q); if (cab) q.applyMatrix4(inv); o[k] = [q.x, q.y, q.z]; } r.P[w] = o; }
-    R.push(r); if (i % 3 === 0) { doorsAt(t); wallsAt(t); seatsAt(t); if (OPT.cars !== false) carsAt(t); }
+    R.push(r); facesAt(t); if (i % 3 === 0) { doorsAt(t); wallsAt(t); seatsAt(t); if (OPT.cars !== false) carsAt(t); }
   }
   /* (22 Dec 2026, build 156) HOW NEAR IS TOO NEAR, by his own words and not one number of mine for both: WALKING TOGETHER, 1.5 m
      ("Increase the distance between zavier and cheryl, dont make them walk so close together", R115: said of the opening, held in
