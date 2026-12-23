@@ -33,11 +33,11 @@
 # generated (full.npz, lm3d.npy, tex.png) are made from the body if they are not there.
 set -e
 cd "$(dirname "$0")/../../.."; ROOT=$(pwd); T=$ROOT/tools/face; MP=/home/user/mpenv/bin/python; BP=/home/user/bpyenv/bin/python; ND=/home/user/deps
-DEL=0; FLAT=0; FAR=; TALL=; LASHX=; TALLX=
+DEL=0; FLAT=0; FAR=; TALL=; LASHX=; TALLX=; BROWX=
 case "$1" in
   clerk)  OUT=assets/p55clerk.glb;   SC=0.86; LASH=0.42;;
   cheryl) OUT=assets/p55cherylh.glb; SC=0.81; LASH=1;;
-  zavier) OUT=assets/p55zavh.glb;    SC=0.87; LASH=0.9; DEL=1.0; FLAT=0.8; FAR=assets/p55zav.glb; TALL=1.8; LASHX="LASHN=2.6 LASHW=1.5 LASHA=0.58 LASHLINE=1.9 LASHLA=0.6 LASHENDS=0.04 LASHSPAN=0.03,1.05 LASHTAPER=0.75 LASHFADE=0.75"; TALLX="TALLLID=0.70 TALLLIDR=1.8 TALLSHADE=0.58 TALLREACH=1.1 TALLLOW=0.32 TALLWIDE=2.3 TALLWIDEIN=2.1 TALLALMOND=1 TALLALMPEAK=0.46 TALLALMQ=1.0";;
+  zavier) OUT=assets/p55zavh.glb;    SC=0.87; LASH=0.9; DEL=1.0; FLAT=0.8; FAR=assets/p55zav.glb; TALL=1.8; LASHX="LASHN=2.6 LASHW=1.5 LASHA=0.58 LASHLINE=1.9 LASHLA=0.6 LASHENDS=0.04 LASHSPAN=0.03,1.05 LASHTAPER=0.75 LASHFADE=0.75"; TALLX="TALLLID=0.70 TALLLIDR=1.8 TALLSHADE=0.58 TALLREACH=1.1 TALLLOW=0.32 TALLWIDE=2.3 TALLWIDEIN=2.1 TALLALMOND=1 TALLALMPEAK=0.46 TALLALMQ=1.0"; BROWX="BROWIN=2.5";;
   *) echo "who? (clerk, cheryl, zavier)"; exit 1;; esac
 F=$ROOT/masters/v33.0/src/people/face-$1; mkdir -p "$F"; cp tools/glbplain.mjs "$T/facepack.mjs" "$T/glbset.mjs" "$ND/"
 if [ -f "$F/body.glb" ]; then BODY=$F/body.glb; else BODY=$F/plain.glb; fi
@@ -64,6 +64,11 @@ if [ -n "$TALL" ]; then
   # (the same eye first WITHOUT the lid's own shade: the sheet facerig.py finds the eye's edge on, EDGETEX there; then as it ships)
   env $TALLX TALLLID=0 $MP "$T/eyetall.py" "$F/full.npz" "$F/lm3d.npy" "$SHEET" "$F/tex4-edge.png" "$F/lm3d-tall-edge.npy" "$F/full-tall-edge.npz" $SC $TALL > "$F/tall-edge.log" 2>&1; EDGE=$F/tex4-edge.png
   env $TALLX $MP "$T/eyetall.py" "$F/full.npz" "$F/lm3d.npy" "$SHEET" "$F/tex4.png" "$F/lm3d-tall.npy" "$F/full-tall.npz" $SC $TALL "$F/tall-"; SHEET=$F/tex4.png; MESH=$F/full-tall.npz; LMS=$F/lm3d-tall.npy
+  # (R152) each brow's end by the nose drawn a little toward the nose, on both sheets alike (tools/face/browin.py says what is measured and how it goes)
+  if [ -n "$BROWX" ]; then
+    env $BROWX $MP "$T/browin.py" "$MESH" "$LMS" "$EDGE" "$F/tex5-edge.png" $SC > "$F/brow-edge.log" 2>&1; EDGE=$F/tex5-edge.png
+    env $BROWX $MP "$T/browin.py" "$MESH" "$LMS" "$SHEET" "$F/tex5.png" $SC "$F/brow-"; SHEET=$F/tex5.png
+  fi
 fi
 env LASH=$LASH $LASHX BANDFLAT=$FLAT EDGETEX=$EDGE LASHTEX=$SHEET LIDSHEET=$F/lids-paint.png LIDDATA=$F/lids-data.png LIDPREVIEW=$F/lids-flat.png $MP "$T/facerig.py" "$MESH" "$LMS" "$F/rig.npz" $SC "$F/tex.png"
 rm -rf "$F/pack"; $MP "$T/facepack.py" "$F/rig.npz" "$F/pack"
