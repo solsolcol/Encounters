@@ -27,7 +27,8 @@ while :; do
     if [ -n "$p" ] && kill -0 "$p" 2>/dev/null; then head=$f; break; fi
     rm -f "$Q/$f"
   done
-  if [ "$head" = "$t" ]; then
+  mem=$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo)      # (R159, 23 Dec 2026: and 3 GB free: one browser on the finale holds 2.6)
+  if [ "$head" = "$t" ] && [ "${mem:-9999}" -gt 3000 ]; then
     for k in 1 2; do
       exec 9>"/tmp/encounters-browser-slot-$k.lock"
       if flock -n 9; then rm -f "$Q/$t"; "$@"; exit $?; fi

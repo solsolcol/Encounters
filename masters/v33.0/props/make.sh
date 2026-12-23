@@ -46,3 +46,19 @@ slim() { k=$1; shift; python3 -I tools/texslim.py assets/$k.glb /tmp/$k.slim.glb
 for k in w55trolley w55taxi w55sofa w55chair w55bed; do slim $k base=2048 normal=1024 mr=512; done
 slim w55plant base=1024 normal=512 mr=256; slim w55foodcart base=1024 normal=1024 mr=512
 for k in w55slip w55mbag w55kettle w55case w55bag; do slim $k base=1024 normal=512 mr=256; done
+
+# ---- THE STREET FILLED, ITS FIRST WAVE (23 Dec 2026, R153: "The streets is still too empty looking"): props/PROMPTS.txt 18, the seven pictures to Meshy's image-to-3D
+# (props/jobs-street2.json, jobs-street3.json), then Meshy's own lighter remesh, kept in $SRC as remeshed-f55<name>-<triangles>.glb (never the original thinned here).
+# Each file holds two levels: NEAR, the remesh cut by the share below with its sheets at 1024 (tools/prepmeshy.mjs, ERR the cut's error bound), and FAR, a sloppy cut of the
+# same vertices for while the thing is small on screen (tools/lodpair.mjs), so the far level costs one index list. Columns: the remesh, its triangles, the height in metres,
+# the share kept, the asset, the far level's triangles.
+W=${W:-/tmp/w55street}; mkdir -p $W
+for a in "tuktuk 20000 1.85 0.5 w55tuk 1400" "bus 12000 3.2 0.67 w55bus 1600" "grill 16000 2.55 0.5 w55grill 1300" "fruit 16000 2.45 0.5 w55fruit 1300" \
+         "cables 16000 4.0 0.56 w55wires 1500" "rubbish 8000 1.0 0.5 w55trash 700" "stand 14000 2.6 0.5 w55mstand 1200"; do
+  set -- $a
+  ERR=0.012 node tools/prepmeshy.mjs $SRC/remeshed-f55$1-$2.glb $W/near-$5.glb $3 h $4 0 1024
+  node tools/lodpair.mjs $W/near-$5.glb assets/$5.glb $6 $5
+done
+# THE TRAFFIC'S BODIES SEEN FROM THE ROOMS (R153, R137): the game's own far sedan and SUV (30,000 triangles each) cut to 898 and 893, their paint as vertex colours, no sheet
+node tools/farbody.cjs assets/e4sedanfar.glb assets/w55carup.glb 900 0.08 --smooth
+node tools/farbody.cjs assets/e4suvfar.glb assets/w55suvup.glb 900 0.08 --smooth

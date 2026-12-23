@@ -6099,7 +6099,7 @@
       const info = new Float32Array(list.length * 4), info2 = new Float32Array(list.length * 4), im = new THREE.InstancedMesh(g, cityMat(), list.length);
       const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
       list.forEach((b, i) => { m4.compose(p.set(b.x, b.y || 0, b.z), q.setFromAxisAngle(up, b.ry || 0), s.set(b.w, b.h, b.d)); im.setMatrixAt(i, m4);
-        info[i * 4] = Math.round(b.seed * 4096) / 4096; info[i * 4 + 1] = b.lit;      // (a whole number of 4096ths: the shader reads it back to the nearest one, below) info[i * 4 + 2] = b.tone; info[i * 4 + 3] = b.crown || 0;
+        info[i * 4] = Math.round(b.seed * 4096) / 4096; info[i * 4 + 1] = b.lit; info[i * 4 + 2] = b.tone; info[i * 4 + 3] = b.crown || 0;   /* (its seed a whole number of 4096ths: the shader reads it back to the nearest one, below) */
         info2[i * 4] = b.front || 0; info2[i * 4 + 1] = b.back || 0; info2[i * 4 + 2] = b.row ? 1 : 0; info2[i * 4 + 3] = (b.y || 0) > GY_DRIVE + 0.5 ? 1 : 0; });
       g.setAttribute('aCity', new THREE.InstancedBufferAttribute(info, 4)); g.setAttribute('aCity2', new THREE.InstancedBufferAttribute(info2, 4));
       im.instanceMatrix.needsUpdate = true; im.name = name; im.frustumCulled = false; parent.add(im); return im;
