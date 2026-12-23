@@ -21,13 +21,16 @@
 #     The face tool's points for the upper lid go up by the same lift (out <lm3d>), so facerig.py finds the lid where it now is: the lashes on the new edge, the look's slide
 #     under it, the lids' sheets from it.
 #   eyetall.py <mesh.npz> <lm3d.npy> <sheet.png> <out sheet.png> <out lm3d.npy> <out mesh.npz> <scale> <lift mm> [debug prefix]
-#   env: TALLSHADE (0.26) TALLLOW (0.2) TALLBAND mm (1.8) TALLRUN mm (2.0) TALLFOOT mm (0.7) TALLCHECK=1 (more of the measures printed)
+#     ALONG THE UPPER LID'S OWN EDGE, ON THE LID'S SKIN (R140, R141: "his eyelid edge can have some shading just a little more", "At the top of his eyes"): a soft shade,
+#     TALLLID of the skin's light taken at the edge, a third of that TALLLIDR mm above it and gone by twice that, nothing of it at either corner. (The shade UNDER the edge lies on the dark top of the iris and
+#     under the lashes' own line: measured in a flat picture, making it half again as strong changed nothing that is seen. What reads as the lid's edge is the skin beside it.)
+#   env: TALLSHADE (0.26) TALLREACH mm (0.75: how far under the edge the top shade runs before it is a third of itself) TALLLID (0: none) TALLLIDR mm (1.0: where it is a third of itself) TALLLOW (0.2) TALLBAND mm (1.8) TALLRUN mm (2.0) TALLFOOT mm (0.7) TALLCHECK=1 (more of the measures printed)
 import sys, os, numpy as np, cv2
 from scipy import ndimage as ndi
 from scipy.optimize import least_squares
 D = np.load(sys.argv[1], allow_pickle=True); LM = np.load(sys.argv[2]).copy(); tex = cv2.imread(sys.argv[3]).astype(np.float32); SC = float(sys.argv[7]); LIFT = float(sys.argv[8]) / 1000; dbg = sys.argv[9] if len(sys.argv) > 9 else None
 STOP = float(os.environ.get('TALLSHADE', '0.26')); SLOW = float(os.environ.get('TALLLOW', '0.2')); BAND = float(os.environ.get('TALLBAND', '1.8')) / 1000
-RUN = float(os.environ.get('TALLRUN', '2.0')) / 1000; FOOT = float(os.environ.get('TALLFOOT', '0.7')) / 1000; CHK = bool(os.environ.get('TALLCHECK'))
+REACH = float(os.environ.get('TALLREACH', '0.75')) / 1000; LIDK = float(os.environ.get('TALLLID', '0')); LIDR = float(os.environ.get('TALLLIDR', '1.0')) / 1000; RUN = float(os.environ.get('TALLRUN', '2.0')) / 1000; FOOT = float(os.environ.get('TALLFOOT', '0.7')) / 1000; CHK = bool(os.environ.get('TALLCHECK'))
 P = SC * (D['pos'].astype(float) + np.array([0, 1, 0])); ix = D['ix']; uv = D['uv'].astype(float); H, W = tex.shape[:2]; PX = 0.00006
 smo = lambda u: (lambda c: c * c * (3 - 2 * c))(np.clip(u, 0, 1)); mm = lambda v: round(float(v) * 1000, 2)
 disk = lambda mm_: (lambda r_: (np.hypot(*np.mgrid[-r_:r_ + 1, -r_:r_ + 1]) <= r_))(int(round(mm_ / 1000 / PX)))
@@ -132,13 +135,16 @@ def paint(M):
     wh = cv2.GaussianBlur(wh * wk[..., None], (0, 0), sgw) / np.maximum(cv2.GaussianBlur(wk, (0, 0), sgw), 1e-4)[..., None]
     base = irisN * aN + wh * (1 - aN); rs_ = np.random.RandomState(11 + e); grain = (cv2.GaussianBlur(rs_.randn(nh, nw).astype(np.float32), (0, 0), 1.2) * 2.0)[..., None]
     over = smo((GY - ny) / np.maximum(R2g - ny, 0.0005)) * (dN < rs + 0.0006)                             # the iris's upper half sits under the lid: a little less light all over it
-    t_ = np.clip(R2g - GY, 0, None); sh = (1 - STOP * np.exp(-(t_ / 0.00075) ** 1.6)) * (1 - 0.10 * over); new = (base + grain * (1 - wo * aN)) * sh[..., None]
+    t_ = np.clip(R2g - GY, 0, None); sh = (1 - STOP * np.exp(-(t_ / REACH) ** 1.6)) * (1 - 0.10 * over); new = (base + grain * (1 - wo * aN)) * sh[..., None]
     # what is laid: the strip over the old band, and wherever an iris was or now is; inside the new opening only, and NOTHING in the last twelfth of the eye at either corner
     # (the lids' own sheets end a little inside the painted corners: a shade laid out to the inner corner stood over the shut lid's end as a dark notch, seen in the game)
     km = np.maximum(smo((GY - ysg) / 0.0005), np.maximum(smo((rI + 0.0009 - dI) / 0.0003), smo((rs + 0.0009 - dN) / 0.0003)))[..., None]; cw = smo(np.minimum(uu, 1 - uu) / 0.08)[None, :, None]
     aa = (np.clip((R2g - GY) / PX / 2.5 + 0.5, 0, 1) * np.clip((GY - Bg) / PX / 2.5 + 0.5, 0, 1) * ((GX >= xa) & (GX <= xb)))[..., None]; k = km * cw * aa; out = img * (1 - k) + new * k
     # (R138) the thin faint line along the lower edge, and nothing else touched there
     kb = SLOW * np.exp(-((GY - Bg) / 0.00032) ** 2) * (np.sin(np.pi * uu) ** 0.5)[None, :] * ((GX >= xa) & (GX <= xb)); out = out * (1 - kb[..., None])
+    # (R140, R141) the soft shade along the upper lid's edge, on the lid's own skin: full at the edge, a third of itself LIDR above it, faded out toward both corners
+    if LIDK > 0:
+        ku = LIDK * np.exp(-(np.clip(GY - R2g, 0, None) / LIDR) ** 1.5) * (GY >= R2g) * smo(np.minimum(uu, 1 - uu) / 0.14)[None, :] * ((GX >= xa) & (GX <= xb)); out = out * (1 - ku[..., None])
     chg = (np.abs(out - img).max(2) > 0.4) & seen; soft = np.clip(cv2.GaussianBlur(ndi.binary_dilation(chg, np.ones((5, 5))).astype(np.float32), (0, 0), 1.0) * 1.6, 0, 1)
     print('eye', e, ': raised by', mm(lift.max()), 'mm; now', mm(R2[c2] - B[c2]), 'high at its iris; the iris', mm(2 * rI * sc), 'across (x', round(sc, 3), '), moved', mm(nx - cx), 'across and', mm(ny - cy), 'up: shown from', mm(B[c2] - ny), 'to', mm(R2[c2] - ny))
     if dbg:

@@ -16,17 +16,20 @@
 # only at the top and bottom of his eyes"; "Why are left and right eyes not the same size"): after the shade is out of his paint, BOTH OPEN EYES ARE BUILT TO ONE MEASURE, 1.8 mm
 # TALLER (tools/face/eyetall.py, which says how and what was measured: the sheet, the plate under the new strip, the tool's points for the upper lid), and his lashes are many
 # soft hairs that are seen at the game's distances (LASHN and its fellows in facerig.py). His far body is left as it is (its eye is five pixels wide where it is drawn).
+# SINCE R140 AND R141, the same day ("I think his eyelid edge can have some shading just a little more"; "At the top of his eyes"): a soft shade along the upper lid's own edge,
+# on the lid's skin (TALLLID 0.28 of its light at the edge, a third of that a millimetre above it, gone by two: eyetall.py says why there and not under the edge), the shade under the edge and the
+# line of the lashes' roots each a step stronger (TALLSHADE 0.26 to 0.40, LASHLINE 1.3 to 1.4, LASHLA 0.9 to 0.95): TALLX and LASHX below.
 # What the eyes are and why: docs/research/V33.0-EYELIDS.md. Tools' homes on this machine: Blender's python /home/user/bpyenv, MediaPipe's /home/user/mpenv, node's /home/user/deps.
 # WHAT IT STARTS FROM, in masters/v33.0/src/people/face-<who>/ (sources: not in git; on the sources branch): the body WITHOUT a face (clerk: plain.glb, his file as clerk.sh
 # writes it, written plain; cheryl and zavier: body.glb), and for zavier far-before.glb, his far body as it was before any of this. The arrays, the points and the sheet as
 # generated (full.npz, lm3d.npy, tex.png) are made from the body if they are not there.
 set -e
 cd "$(dirname "$0")/../../.."; ROOT=$(pwd); T=$ROOT/tools/face; MP=/home/user/mpenv/bin/python; BP=/home/user/bpyenv/bin/python; ND=/home/user/deps
-DEL=0; FLAT=0; FAR=; TALL=; LASHX=
+DEL=0; FLAT=0; FAR=; TALL=; LASHX=; TALLX=
 case "$1" in
   clerk)  OUT=assets/p55clerk.glb;   SC=0.86; LASH=0.42;;
   cheryl) OUT=assets/p55cherylh.glb; SC=0.81; LASH=1;;
-  zavier) OUT=assets/p55zavh.glb;    SC=0.87; LASH=0.6; DEL=1.0; FLAT=0.8; FAR=assets/p55zav.glb; TALL=1.8; LASHX="LASHN=2.2 LASHW=1.5 LASHA=0.62 LASHLINE=1.3 LASHLA=0.9 LASHENDS=0.10";;
+  zavier) OUT=assets/p55zavh.glb;    SC=0.87; LASH=0.6; DEL=1.0; FLAT=0.8; FAR=assets/p55zav.glb; TALL=1.8; LASHX="LASHN=2.2 LASHW=1.5 LASHA=0.62 LASHLINE=1.4 LASHLA=0.95 LASHENDS=0.10"; TALLX="TALLLID=0.28 TALLLIDR=1.0 TALLSHADE=0.40 TALLREACH=0.9";;
   *) echo "who? (clerk, cheryl, zavier)"; exit 1;; esac
 F=$ROOT/masters/v33.0/src/people/face-$1; mkdir -p "$F"; cp tools/glbplain.mjs "$T/facepack.mjs" "$T/glbset.mjs" "$ND/"
 if [ -f "$F/body.glb" ]; then BODY=$F/body.glb; else BODY=$F/plain.glb; fi
@@ -48,7 +51,7 @@ $MP "$T/lidpaint.py" "$F/full.npz" "$F/lm3d.npy" "$F/tex.png" "$F/tex2.png" $SC
 SHEET=$F/tex2.png
 if [ "$DEL" != 0 ]; then $MP "$T/delight.py" "$F/full.npz" "$F/lm3d.npy" "$F/tex2.png" "$F/tex3.png" $SC $DEL "$F/delight"; SHEET=$F/tex3.png; fi
 MESH=$F/full.npz; LMS=$F/lm3d.npy
-if [ -n "$TALL" ]; then $MP "$T/eyetall.py" "$F/full.npz" "$F/lm3d.npy" "$SHEET" "$F/tex4.png" "$F/lm3d-tall.npy" "$F/full-tall.npz" $SC $TALL "$F/tall-"; SHEET=$F/tex4.png; MESH=$F/full-tall.npz; LMS=$F/lm3d-tall.npy; fi
+if [ -n "$TALL" ]; then env $TALLX $MP "$T/eyetall.py" "$F/full.npz" "$F/lm3d.npy" "$SHEET" "$F/tex4.png" "$F/lm3d-tall.npy" "$F/full-tall.npz" $SC $TALL "$F/tall-"; SHEET=$F/tex4.png; MESH=$F/full-tall.npz; LMS=$F/lm3d-tall.npy; fi
 env LASH=$LASH $LASHX BANDFLAT=$FLAT LASHTEX=$SHEET LIDSHEET=$F/lids-paint.png LIDDATA=$F/lids-data.png LIDPREVIEW=$F/lids-flat.png $MP "$T/facerig.py" "$MESH" "$LMS" "$F/rig.npz" $SC "$F/tex.png"
 rm -rf "$F/pack"; $MP "$T/facepack.py" "$F/rig.npz" "$F/pack"
 (cd "$ND" && node facepack.mjs "$BODY" "$F/pack" "$SHEET" "$F/out.glb" "$F/lids-paint.png" "$F/lids-data.png")
