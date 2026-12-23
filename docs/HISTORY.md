@@ -11292,6 +11292,17 @@ What the baseline contains, by release:
   quarter and a little more of the skin's light at the edge, gone two millimetres above it, faded out toward both corners), the shade under the edge and the lashes' root line each a
   step stronger; the step between two that were tried either side of it. Only his near body's file changed. CHECKED in the game beside build 163's pictures on a desktop, a phone's
   taxi shot, booted, the motion check passed. docs/research/V33.0-EYELIDS.md section 5b.
+- **v33.0 build 165** (23 Dec 2026; BUILT AND CHECKED, its send waiting on his go-ahead as this is written; his R142 to R151, ten messages on Master Zavier's eyes, each sent as
+  the step before it was shown; builds 163 and 164 were never sent, so 165 carries R136 to R141 too). "The eyes dont look right it looks weird" of his whole face: measured, each
+  eye was painted 19.3 mm wide round a 12.3 mm iris and read round once it was 8.4 mm high. Three widths were shown side by side with build 164's; "Go with the most", "And shade
+  that even more"; then "just a little" more at the corners by the nose; then "more almond like and eased over the entire curvature". AS BUILT: each open eye drawn out 2.3 mm
+  at its outer corner and 2.1 at its inner, the iris untouched; its upper edge one even arc from corner to corner in place of a round cap over the iris; the shade on the lid's own
+  skin 0.70 of its light at the edge (164: 0.28), under the edge 0.58, the lower line 0.32; lashes a quarter longer, run out toward both corners, finer and paler to their ends
+  (R147: "slightly longer, cover more of his eye area ... all of it made softer"), their place found on the sheet without the shade. And R148/R149 ("a faint shape of a triangle
+  due to the shading area", over both shut eyes of a test face): the closed lid's paint had been filled from the shaded sheet; it is filled from the clean one, and every run
+  prints what of the shade is left with the eye shut (0.6 % of the skin's brightness). Of R137, the city: the lit windows' speckle (a per-block number that differed pixel by pixel)
+  gone, the towers' tops varied. CHECKED in the game at every step on a desktop and in the film's own shots on a phone; the recipe makes the built file; booted; the motion check
+  passed. docs/research/V33.0-EYELIDS.md section 5c.
 
 ## The sheet, version by version
 

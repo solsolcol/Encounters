@@ -4,7 +4,7 @@
 # Writes docs/V33.0-E5C5-ASKS.md, and the page he opens on his phone.
 import re, sys, json, html
 R = '/home/user/Encounters/'
-NOW = '164'
+NOW = '165'
 A = {
  13: [('What is not done yet', 'said', '')],
  14: [('Her sitting pose replaced by a proper one we already had', 'live', '122'), ('The "side by side" and snoring talk out', 'live', '122'), ('The carpet line out', 'live', '122')],
@@ -134,24 +134,24 @@ A = {
  134: [('Research how eyelids are done instead of brute forcing', 'live', '160: looked up and written down with sources, real closed eyes studied, the lid made to that; kept as a standing rule')],
  135: [('Search GitHub too', 'live', '160: public projects searched; what fits is in the same note')],
  136: [('Zavier\'s open eyes taller: they look very small now', 'now', 'built and checked, waiting to go live: 1.8 mm taller (the black line taken off in build 160 had been the eye\'s outline)')],
- 137: [('The street improved further', 'open', 'under way: the towers behind the rows still plain from the street; their shapes and crowns next'), ('The view straight down from the windows improved', 'open', 'next: real car bodies on the road, the hotel\'s back yard'), ('The buildings no longer basic', 'open', 'under way, seen in the lab from both floors: each block a building (paint, floors, air conditioners, lit galleries, shops, stair heads and water tanks on the roofs); not built yet')],
+ 137: [('The street improved further', 'now', 'first part built and checked, waiting to go live: the towers\' tops varied (steps, a pitched hat, a spire), the lit windows no longer speckled'), ('The view straight down from the windows improved', 'open', 'next: real car bodies on the road, the hotel\'s back yard'), ('The buildings no longer basic', 'open', 'under way, seen in the lab from both floors: each block a building (paint, floors, air conditioners, lit galleries, shops, stair heads and water tanks on the roofs); not built yet')],
  138: [('Zavier has eyelashes again, soft', 'now', 'built and checked, waiting to go live: many soft hairs that are seen at a film\'s distance'), ('A very faint thin dark line at the top and bottom of his eyes only', 'now', 'built and checked, waiting to go live: far less than the old one')],
  139: [('His two eyes the same size', 'now', 'built and checked, waiting to go live: both built to one measure (same height, same iris, the iris at the same place)')],
  140: [('A little more shading along his upper eyelid\'s edge', 'now', 'built and checked, waiting to go live: a soft shade on the lid\'s own skin along the top of each eye')],
  141: [('(where: at the top of his eyes)', 'said', 'said with R140')],
  142: [('His eyes do not look right, they look weird (his ring round the whole eye area of the whole face)', 'said', 'what he wants is in R143')],
- 143: [('The eyes\' shading a bit more', 'open', 'a small step more, measured, seen close and as a whole face'),
-       ('His eyes a little wider', 'open', 'each open eye widened a little, measured against a real eye\'s proportions')],
- 144: [('The widest of the three eye widths shown (C)', 'open', 'each open eye 3.7 mm wider than build 164\'s: his pick of the comparison picture')],
- 145: [('And its shading stronger still', 'open', 'a clear step more than C\'s, seen in the game beside C before it is built')],
+ 143: [('The eyes\' shading a bit more', 'now', 'built and checked, waiting to go live: then stronger still at his word (R145)'),
+       ('His eyes a little wider', 'now', 'built and checked, waiting to go live: then the widest of three at his pick (R144)')],
+ 144: [('The widest of the three eye widths shown (C)', 'now', 'built and checked, waiting to go live: each open eye 3.7 mm wider than build 164\'s, and 0.7 more by the nose (R150)')],
+ 145: [('And its shading stronger still', 'now', 'built and checked, waiting to go live: a clear step more than the strongest shown')],
  146: [('(said again: the widest, the strongest shade shown, and more shade on top)', 'said', 'said with R144 and R145')],
- 147: [('His eyelashes slightly longer', 'open', 'each hair a little longer'),
-       ('His eyelashes along more of the eye, not stopping abruptly', 'open', 'carried on toward both corners, shorter and finer to nothing there'),
-       ('All of his eyelashes softer', 'open', 'paler and finer, the line of their roots fainter')],
- 148: [('No faint triangle over his shut eye from the shading', 'open', 'the closed lid made from clean skin; the shade kept on the open eye')],
+ 147: [('His eyelashes slightly longer', 'now', 'built and checked, waiting to go live: each hair a quarter longer'),
+       ('His eyelashes along more of the eye, not stopping abruptly', 'now', 'built and checked, waiting to go live: carried on toward both corners, shorter and finer there'),
+       ('All of his eyelashes softer', 'now', 'built and checked, waiting to go live: each paler to its tip, the line of their roots fainter')],
+ 148: [('No faint triangle over his shut eye from the shading', 'now', 'built and checked, waiting to go live: the closed lid made from clean skin (measured: nothing of the shade left when shut); the shade kept on the open eye')],
  149: [('(the triangle is over both shut eyes)', 'said', 'said with R148: the mend is for both')],
- 150: [('The eyes\' corners by the nose stretched a little more toward the nose', 'open', '0.7 mm more at each inner corner: just a little')],
- 151: [('The eye\'s round upper curve more like an almond, eased across the whole eye', 'open', 'one smooth curve from corner to corner, at the height it has now over the iris')],
+ 150: [('The eyes\' corners by the nose stretched a little more toward the nose', 'now', 'built and checked, waiting to go live: 0.7 mm more at each inner corner')],
+ 151: [('The eye\'s round upper curve more like an almond, eased across the whole eye', 'now', 'built and checked, waiting to go live: one even curve from corner to corner, at the height it had over the iris')],
 }
 LEFT = [('Small camera steps in the endings', 'the largest, in every ending, is mended (live in 157); 66 small ones left to look at', 'open'), ('The hotel lit with its real light', 'the lobby, lift, corridor and rooms; made, not yet judged', 'open'), ('Food stalls and motorbikes near the taxi', '', 'open'), ('The visions filmed like the rest', 'the three glimpses', 'open'),
         ('Zavier\'s open eyes taller', 'R136', 'open'), ('The street and the view down from the windows improved further; the buildings less basic', 'R137', 'open'), ('The films other than the opening photographed with the new street', 'under way', 'open'), ('A full bug test and debug of the whole finale', 'after everything above it', 'open'), ('Season 2 started', 'after you pick the bridge', 'open'),

@@ -2244,8 +2244,12 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
    assets/p55zavh.glb changed; docs/research/V33.0-EYELIDS.md section 5).
    Build 164 (23 Dec 2026, R140, R141; BUILT AND CHECKED, NOT YET SENT, and it carries 163, which was never sent; snapshot /home/user/e55-s164a): a little more shading along his
    upper eyelid's edge (a soft shade on the lid's own skin: tools/face/eyetall.py TALLLID; docs/research/V33.0-EYELIDS.md section 5b).
-   STILL OWED: 164 sent; R137, UNDER WAY in the parts (not in 164): the city's blocks drawn as buildings and what stands on their roofs (seen in the lab from both floors); still to
-   do of it: the towers' shapes seen from the street, real car bodies on the road and the hotel's back yard seen straight down, then built as 165; the bridge into Season 2 (put to him as a tap, no answer yet), then Season 2's plan; every ask not yet live; only then the comprehensive debug.
+   Build 165 (23 Dec 2026, R142 to R151; BUILT AND CHECKED, NOT YET SENT, and it carries 163 and 164; snapshot /home/user/e55-s165a): Master Zavier's eyes as he picked them step by
+   step: each 4.4 mm wider (2.3 at the outer corner, 2.1 by the nose), the upper edge one even arc, the strongest shade, lashes a quarter longer and run out to both corners, and no
+   faint triangle over the shut lid (the closed lid is filled from the sheet WITHOUT the lid's shade: tools/face/lidatlas.py T2, facerig.py EDGETEX; the recipe prints what of the
+   shade is left shut). Of R137: the city's lit windows no longer speckled, the towers' tops varied. docs/research/V33.0-EYELIDS.md section 5c.
+   STILL OWED: 165 sent; the rest of R137 (real car bodies on the road seen from the rooms, the hotel's back yard, the lit signs from the twelfth floor, phone views); the bridge into
+   Season 2 (put to him as a tap, no answer yet), then Season 2's plan; every ask not yet live; only then the comprehensive debug.
   HIS ASKS OF THREE DAYS, EACH WITH ITS STATE: docs/V33.0-E5C5-ASKS.md and his
    page https://claude.ai/artifact/GvGJDFm1WfqdpoXTfJuq9e, both written by masters/v33.0/asks/asks.py (a new message is a row there too).
    HIS R41 TO R47 AND R51 TO R54 (the films shot as one connected movie, an auteur's framing; the

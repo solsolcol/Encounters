@@ -134,6 +134,15 @@ def build(D, T, lash=1.0, T2=None):
             if nm_ == 'TS': TS = np.where(own[:, None], ts, TS)
             else: TSC = np.where(own[:, None], ts, TSC)
         info.append((round((xb - xa) * 1000, 1), round(float(hh.max()) * 1000, 1)))
+    if T2 is not None:
+        # IS ANYTHING OF THAT SHADE LEFT WITH THE EYE SHUT? MEASURED, every run (the same two messages, read again in the game's own shader: shut, a place over the open
+        # lid's edge is the sheet as it ships times one less the fill's alpha, plus the fill; the fill runs out over LIDFADE under its top, and its top is only 3 mm over
+        # the eye at the corners: I took it that the shade stood on under a half-faded fill there, and raised the alpha wherever the two sheets differ. The measure said
+        # no: 0.6 % of the skin's brightness at the most, the shade tapering out before the corners. So the alpha is as it was, and the line below is the standing proof;
+        # a shade made wider or longer one day would show here first)
+        lw = np.array([0.3, 0.6, 0.1], np.float32); lc = base @ lw; shd = gaussian_filter(np.clip((lc - base2 @ lw) / np.maximum(lc, 1e-4), 0, 1), (0.0003 * ky, 0.0003 * kx))
+        left0 = float(((1 - Az) * shd).max()); n0 = int((((1 - Az) * shd) > 0.02).sum())
+        print('lids as paint: with the eye shut, of the shade on the lid\'s own skin', round(left0 * 100, 1), '% of the skin\'s brightness shows at the most (over 2 % on', n0, 'px of the sheet)')
     print('lids as paint: the eyes', [i[0] for i in info], 'mm wide; the lid travels', [i[1] for i in info], 'mm at the most; the sheet', W, 'x', H, '=', round(kx / 1000, 1), 'x', round(ky / 1000, 1), 'px a mm')
     return dict(base=base2, Tc=Tc, Az=Az, V=V, Hm=Hm, SU=SU, TS=TS, TSC=TSC, strip=strip(7, lash))
 def sheets(S, band=None):                              # the two files the game reads (band: CB rows of the lashes' cards' own swatches, laid at the paint sheet's foot from its left)

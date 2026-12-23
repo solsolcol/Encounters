@@ -10152,4 +10152,13 @@ is touched again:
   thing he meant is what is SEEN as the lid's edge (the skin beside it), and the knob for that did not exist yet. A flat picture and a brightness profile take two minutes.
 - **A PICTURE KEPT AS "BEFORE" IS CHECKED BY ITS OWN TIME** (the same day): a phone frame I compared against its "new" twin had not been retaken (the lab had quietly skipped that
   moment): zero pixels differed, and the file's time said why.
-
+- **A SHADE PAINTED FOR ONE STATE IS KEPT OUT OF EVERYTHING BUILT FROM THE PAINT FOR ANOTHER** (23 Dec 2026, R148/R149: "I can see a faint shape of a triangle due to the shading
+  area"). A shade laid on the open lid's skin went into the sheet; two tools then read that sheet as if it were plain skin: the closed lid's fill drew the dark in under its own
+  peaked outline, and the finder of the eye's edge took the shaded lid for eye (the lashes 0.9 mm too high). Whatever is BUILT FROM a sheet (a fill, a finder, a colour sample)
+  is given the sheet from before the shades; the recipe makes both and says which reads which (faces.sh: tex4-edge.png, EDGETEX).
+- **"A BIT MORE" IS ANSWERED WITH THREE STRENGTHS SIDE BY SIDE, THE LAST PLAINLY TOO MUCH** (the same day). One careful step at a time took three rounds of "more" (R140, R143,
+  R145); a picture of the step before and three steps, one above the other, got his pick in a minute ("Go with the most"). A taste is picked from a ladder, never met by a guess.
+- **A SECOND MEND WRITTEN ON A GUESS IS MEASURED BEFORE IT IS BUILT ON** (the same day; v9.0's rule again). Reading the shader I took it that the shade still stood beside both
+  corners with the eye shut and raised the fill's alpha there; the measure I wrote beside it said 0.6 % of the skin's brightness. The mend went, the measure stayed.
+- **A LAB LEFT ALONE PLAYS ITS FILM OUT** (the same day): my first "before" pictures of his eyes were all a briefing card: the lab had sat fifteen minutes and gone on into play.
+  A lab is held at a film second the moment it opens (zw/shoot.sh does), and one that has left its film is started again.

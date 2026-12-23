@@ -19,11 +19,14 @@
 # SINCE R140 AND R141, the same day ("I think his eyelid edge can have some shading just a little more"; "At the top of his eyes"): a soft shade along the upper lid's own edge,
 # on the lid's skin (TALLLID 0.28 of its light at the edge, a third of that a millimetre above it, gone by two: eyetall.py says why there and not under the edge), the shade under the edge and the
 # line of the lashes' roots each a step stronger (TALLSHADE 0.26 to 0.40, LASHLINE 1.3 to 1.4, LASHLA 0.9 to 0.95): TALLX and LASHX below.
-# SINCE R142 AND R143, the same day (of his whole face in build 164's pictures: "The eyes dont look right it looks weird"; "The shading needs to be abit more, and i think the
-# eyes need to be expanded horizontally by a little bit too"): EACH OPEN EYE IS 2.8 mm WIDER, 1.7 at its outer corner and 1.1 at its inner (TALLWIDE, TALLWIDEIN: measured, an eye
-# painted 19.3 mm wide round a 12.3 mm iris read round once it was 8.4 high; 22.0 now), the white and both lids drawn out, the iris untouched; and the shades a step stronger (the
-# lid's own 0.28 to 0.40 of its light at the edge, a third of that 1.25 mm above it; under the edge 0.40 to 0.44; the lower line 0.2 to 0.24). Seen in the game beside build 164's
-# and beside a smaller and a larger step (A: 2.0 mm, B: this, C: 3.7 mm) close up and as a whole face before it was taken.
+# SINCE R142 TO R151, the same day (of his whole face in build 164's pictures: "The eyes dont look right it looks weird"; then step by step as each was shown: wider, "Go with
+# the most", "And shade that even more", the lashes "slightly longer, cover more of his eye area ... all of it made softer", "a faint shape of a triangle due to the shading
+# area" over his shut eyes, the corners by the nose "just a little more towards the nose", the upper curve "more almond like and eased over the entire curvature"): EACH OPEN EYE
+# IS DRAWN OUT 2.3 mm AT ITS OUTER CORNER AND 2.1 AT ITS INNER (TALLWIDE, TALLWIDEIN: an eye painted 19.3 mm wide round a 12.3 mm iris read round once it was 8.4 high; 23.7 now),
+# its upper edge one even arc from corner to corner (TALLALMOND), the shades as strong as he picked (TALLLID 0.70 over 1.8 mm, TALLSHADE 0.58 over 1.1, TALLLOW 0.32), the
+# lashes a quarter longer, run out toward both corners, finer and paler to their ends (LASH, LASHSPAN, LASHTAPER, LASHFADE). TWO SHEETS ARE MADE: the one that ships, and the
+# same WITHOUT the lid's shade (tex4-edge.png, EDGETEX): on that one the rig finds the eye's edge (a strong shade read as eye and stood the lashes too high) and from that one the
+# closed lid is filled (filled from the shaded one it took the shade's dark: the triangle). The recipe prints what of the shade is left with the eye shut.
 # What the eyes are and why: docs/research/V33.0-EYELIDS.md. Tools' homes on this machine: Blender's python /home/user/bpyenv, MediaPipe's /home/user/mpenv, node's /home/user/deps.
 # WHAT IT STARTS FROM, in masters/v33.0/src/people/face-<who>/ (sources: not in git; on the sources branch): the body WITHOUT a face (clerk: plain.glb, his file as clerk.sh
 # writes it, written plain; cheryl and zavier: body.glb), and for zavier far-before.glb, his far body as it was before any of this. The arrays, the points and the sheet as
