@@ -1,0 +1,15 @@
+/* mini.mjs: the bridge's own picture on a small page of its own (three and the part file, the room a plain stand-in): what is behind the glass is the film's own code, drawn exactly; seconds to change, not minutes.
+   LAB=<dir> W= H= DPR= ; <LAB>/in/<n>.json { t, out, js?, w?, h?, reload? } -> <LAB>/out/<n>.txt */
+import { createRequire } from 'node:module'; import fs from 'node:fs'; import path from 'node:path';
+const { chromium } = createRequire('/home/user/Encounters/package.json')('playwright'), { LAUNCH } = await import('/home/user/Encounters/testlib.mjs');
+const LAB = process.env.LAB, B = process.env.BR, R = '/home/user/Encounters/', W = +(process.env.W || 1280), H = +(process.env.H || 720), DPR = +(process.env.DPR || 1); for (const d of ['in', 'out']) fs.mkdirSync(path.join(LAB, d), { recursive: true });
+const b = await chromium.launch(LAUNCH), ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: DPR }), p = await ctx.newPage();
+p.on('pageerror', e => console.log('PAGEERROR', e.message)); p.on('console', m => { if (/warn|error/.test(m.type())) console.log('CONSOLE', m.text().slice(0, 900)); });
+const file = (u) => u === '/' ? ['text/html', fs.readFileSync(B + '/mini.html')] : u.startsWith('/three/') ? ['text/javascript', fs.readFileSync(R + 'node_modules/three/build/' + u.slice(7))] : u === '/part.js' ? ['text/javascript', fs.readFileSync(B + '/parts/c_zzbridge.js')] : u === '/clock.js' ? ['text/javascript', fs.readFileSync(B + '/parts/y_zbridge.js')] : u === '/season.webp' ? ['image/webp', fs.readFileSync(B + '/season.webp')] : null;
+await p.route('**/*', (r) => { const u = new URL(r.request().url()).pathname, f = file(u); return f ? r.fulfill({ status: 200, contentType: f[0], body: f[1] }) : r.fulfill({ status: 404, body: '' }); });
+const load = async () => { await p.goto('http://mini.test/', { waitUntil: 'load', timeout: 60000 }); await p.waitForFunction(() => window.READY, null, { timeout: 120000 }); };
+await load(); console.log('open'); let last = Date.now();
+for (;;) { const l = fs.readdirSync(LAB + '/in').sort(); if (l.includes('stop')) break; const f = l.find(q => q.endsWith('.json')); if (!f) { if (Date.now() - last > 60000 * +(process.env.MINS || 60)) break; await new Promise(r => setTimeout(r, 150)); continue; }
+  last = Date.now(); let ans = ''; const n = f.slice(0, -5); try { const c = JSON.parse(fs.readFileSync(LAB + '/in/' + f, 'utf8')); if (c.w) await p.setViewportSize({ width: c.w, height: c.h }); if (c.reload) await load(); if (c.js) ans = JSON.stringify(await p.evaluate(c.js)); if (c.t != null) ans += ' ' + JSON.stringify(await p.evaluate((t) => window.SHOW(t), c.t)); if (c.out) await p.screenshot({ path: c.out, type: 'jpeg', quality: 92 }); } catch (e) { ans = 'ERROR ' + e.message.slice(0, 900); }
+  fs.rmSync(LAB + '/in/' + f, { force: true }); fs.writeFileSync(LAB + '/out/' + n + '.txt', ((Date.now() - last) / 1000).toFixed(1) + 's ' + ans); console.log(n, ((Date.now() - last) / 1000).toFixed(1) + 's', ans.slice(0, 300)); }
+await b.close(); process.exit(0);

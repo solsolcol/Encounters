@@ -135,12 +135,14 @@ def sheets(S, band=None):                              # the two files the game 
     if band is not None: paint[PH + 8 + SR:, :band.shape[1]] = band
     f = PW // DW; ds = lambda a: a.reshape(DH, PH // DH, DW, f).mean((1, 3)); data = np.zeros((DH, DW, 3), np.float32); data[..., 0] = np.clip((ds(np.clip(S['V'], -1.0, 3.0)) + 1.0) / 4.0, 0, 1); data[..., 1] = np.clip(ds(S['Hm']) / 0.016, 0, 1); data[..., 2] = ds(S['SU'])
     return (np.clip(paint, 0, 1) * 255 + 0.5).astype(np.uint8), (np.clip(data, 0, 1) * 255 + 0.5).astype(np.uint8)
-def composite(P8, D8, base, b):                        # THE GAME'S SHADER, line for line (c_cast.js lidHook): base is the skin's own paint straight on (PH x PW); b the blink
-    P = P8.astype(np.float32) / 255; Dd = D8.astype(np.float32) / 255; H, W = base.shape[:2]
+def composite(P8, D8, base, b):                        # the preview: the game's shader (compose) over the whole flat rectangle
+    H, W = base.shape[:2]; qx, qy = np.meshgrid((np.arange(W) + 0.5) / W, (np.arange(H) + 0.5) / H); return compose(P8, D8, base, b, qx, qy)
+def compose(P8, D8, base, b, qx, qy):                  # THE GAME'S SHADER, line for line (c_cast.js lidHook): base is the skin's own paint at the places qx, qy (0..1 over the rectangle, y down); b the blink
+    P = P8.astype(np.float32) / 255; Dd = D8.astype(np.float32) / 255; qx = np.asarray(qx, np.float32); qy = np.asarray(qy, np.float32)
     def tx(im, u, v):                                  # a texture read, bilinear, clamped (u, v 0..1 over the image; v down)
         h, w = im.shape[:2]; x = np.clip(u * w - 0.5, 0, w - 1); y = np.clip(v * h - 0.5, 0, h - 1); x0 = np.floor(x).astype(int); y0 = np.floor(y).astype(int); x1 = np.minimum(x0 + 1, w - 1); y1 = np.minimum(y0 + 1, h - 1); fx = (x - x0)[..., None]; fy = (y - y0)[..., None]
         return (im[y0, x0] * (1 - fx) + im[y0, x1] * fx) * (1 - fy) + (im[y1, x0] * (1 - fx) + im[y1, x1] * fx) * fy
-    qx, qy = np.meshgrid((np.arange(W) + 0.5) / W, (np.arange(H) + 0.5) / H); rp = PH / TH                     # q: the place in the rect (0..1, y down)
+    rp = PH / TH
     pt = tx(P, qx, qy * rp); dt = tx(Dd, qx, qy); ts = tx(P, qx, np.full_like(qy, (PH + 4) / TH))[..., :3]
     v = dt[..., 0] * 4.0 - 1.0; hm = dt[..., 1] * 0.016; on = float(b > 0.004)
     t = smo((b - 0.08) / 0.62); e = 0.00014 / np.maximum(hm, 0.0006); rev = 1 - smo((v - (b - e)) / (2 * e)); up = smo((-v + 0.03) / 0.06)[..., None]; sh_ = lambda d: tx(P, qx, (PH + 8.5 + np.clip(d / DR, 0, 1) * (SR - 1)) / TH)[..., :3]; near = smo((v + 1.0) / 0.25)[..., None]

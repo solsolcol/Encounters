@@ -1,0 +1,78 @@
+# THE FACE STANDARD
+
+Chad, 23 Dec 2026 (R166 of docs/V33.0-E5C5-PLAN.md): *"Will these learnings apply automatically to future models and chapters? So
+that i dont have to go through the same shit everytime we do a new chapter?"* One command makes a face, one check refuses a bad
+one, and the numbers are his own picks (`tools/face/standard.json`). How and why each thing works: docs/research/V33.0-EYELIDS.md.
+
+## 1 · A new person's face: one command, no number set by hand
+
+```bash
+sh tools/face/newface.sh <key> <full body .glb> --man|--woman --work <folder> [--far <its lighter body .glb>] [--takes <file whose takes it keeps>]
+```
+
+A body straight from Meshy in; out come `<key>h.glb` (lids that close over a round eye, one set of lashes, a mouth behind the lips,
+the eleven shapes), its lighter body, `face.sheet.png` and the check's verdict, in three to five minutes. The face is measured first,
+each step's number is worked out from what it lacks of the standard (settings.sh says each decision in words) and capped at about what
+Zavier's own picks did to him, so nobody becomes somebody else; a face already there is left alone. Where an eye cannot be read (a
+sheet too coarse) or the body was rigged at a wrong height, it says so. The finale's three keep `masters/v33.0/people/faces.sh`.
+
+## 2 · The check: pass or fail
+
+```bash
+sh tools/face/facecheck <file.glb> [--sheet <picture.png>]
+```
+
+It draws the finished file as the game does, without a browser: five states of the lid from 0, 45, 70 and 90 degrees, and the mouth as
+the finale's 133 spoken lines open it. 36 numbers are held to their limits, in half a minute (a minute and a half with the sheet). A
+pass is written to `tools/face/pass.json` by the file's sha256, and `chaptertest` fails any file that carries a face without one.
+`--code <parts folder or chapter .js>` reads the chapter's own code; `--prove <a file that passes>` plants 32 faults, each to be caught
+by its own limit. The numbers never replace the eye: the sheet is opened full size, and the person seen in the game, before it goes to him.
+
+## 3 · What a face is brought to (mm on the person's own scale)
+
+| | man | woman | whose |
+|---|---|---|---|
+| open eye, high / wide | 8.4 / 23.7 | 9.2 / 22.0 | his picks for Zavier (R136 to R150); Cheryl as she stands |
+| upper edge | one even almond arc | the same | R151 |
+| shade on the lid's edge | down to 0.16 of the cheek | only where the eye is raised | R140 to R147 |
+| lashes: how many a mm, thickness, length | 2.6, 1.5, 0.9 | 2.1, 1.15, 1.0 | R123, R138, R147; hers with R165 |
+| front of the eye before its outer corner | 9.6 | 9.6 | real eyes, EYELIDS section 6; R162 |
+| skin over the eyes, brows' heads, a hanging fold | lightened, drawn in, laid on its lid | the same | R132, R152; Ryan's |
+
+## 4 · Each fault named so far, and the limit that catches it
+
+| fault | limit |
+|---|---|
+| eyes small (R136), narrow (R143), unlike (R139) | at least 8.0 high, 20.0 wide; within 0.8 and 1.8 of one another |
+| bad from the side (R162) | 6.2 to 11.5 before the outer corner; 0.7 round; 0.3 before the lower lid; a fold's step 2.8 |
+| lashes off the lid, or gone as he blinks (R123, R165) | roots within 1.2 of the edge from open to shut; 0.45 of them always there; one set |
+| no lashes (R138), cut off short (R147), blue, pale | 8 sq mm; to 0.08 of both corners; brown and dark |
+| a black outline or dots on a closing lid (R130) | 0.4 and 0.05 sq mm |
+| a shut eye crumpled (R128), bruised, pale (R132) | roughness 2.5; 0.55 to 1.2 of the cheek |
+| dark over or under the eyes (R132, R165); a crack on the white | 0.60 and 0.70 of the cheek; 0.03 |
+| the world or the skin's inside seen through the lids | 0.05 and 0.6 sq mm |
+| a nostril painted as skin; brows far out (R152) | 0.45 of the cheek; 1.0 short of the inner corner |
+| teeth a white line, a mouth not shut, a hole behind the lips | 0.6 of white; 0.9 and 6 sq mm |
+| a crack round the face; a shape missing or out of order | 0.02; none |
+| eyes that twitch (R169), a blink that snaps, lips too fast (R74) | `--code`; and as it plays, on every build, the motion check's kind `face` |
+
+## 5 · What a new chapter carries
+
+GENERAL, copied whole from `masters/v33.0/parts`: in `c_cast.js` `faceU`, `LIDGLSL`, `LIDVERT`, `lidHook`, `lashHook`, `mouthHook`,
+`lidLine`, `filmLightHook`, `facePlace`; in `c_zface.js` `FM`, `lipsAt`, `lidK`, `blinkAt`, `eyesGo`, `faceOf`, `faceLay`, `feelW`,
+`faceFilm`, `faceFull`; in `assemble.py` the edit that lets `faceFull` choose the body. ITS OWN tables: `LIP55` (`tools/face/liplay.py`,
+from its takes), `FEEL55`, the moods, `WHO55`, `FACEK`.
+
+What they hold: a blink down in 0.10 s, up in 0.22, one within 6.5 s. THE EYES REST on what the person looks at (`eyesGo`, the one place
+that lays them): they GO once when it is really elsewhere (over 5 degrees, for 0.3 s), on a spring that never swings past, 45 degrees a
+second at the most, and not again until 1.3 s after they set off; else they creep after it, over 0.6 s, 8 degrees a second at the most;
+set at once only on a cut or a seek. NO RANDOM DARTS, ever: they were the twitch of R169. The point of light goes half as far as the
+iris. The full face is drawn within 7 m of the lens (R167). No lash takes a light from behind. The motion check refuses over 55 degrees a
+second, or over 2 degrees there and back within 0.9 s with both ways faster than 10 (`tools/filmcheck/eyesim.py` tries other numbers).
+
+## 6 · What stays his, and what is not covered
+
+How large, how dark, how long: a target is changed in `standard.json` on his word and the next face follows. The painted iris is the
+generator's: its shape and its painted lights are not mended. A known fault of one very file stands in `standard.json` under `known`, by
+its bytes: made again, it has no excuse. The night clerk is excused by name in `chaptertest`: his eyes were never made as shapes.
+Proved on Grace and Ryan of earlier chapters, start to end, their lighter bodies too; what they first failed was mended in the recipe.

@@ -1,0 +1,19 @@
+#!/bin/sh
+# tools/face/facecheck <finished face .glb> [--sheet out.png] [--no-pass]     pass or fail: every fault ever named of a face, against its limit (standard.json `limits`). A pass is written to pass.json by the file's sha256.
+# tools/face/facecheck --code <a chapter's parts folder or .js>              what the chapter's code must hold: the blink, the eyes' rest, the point of light, the lips
+# tools/face/facecheck --prove <a file that passes>                          the check itself proved: each fault planted in a copy of that file, each to be caught by its own limit
+T=$(cd "$(dirname "$0")" && pwd); MP=${FACE_PY:-/home/user/mpenv/bin/python}; ND=${FACE_ND:-/home/user/deps}
+[ "$1" = --code ] && exec python3 -I "$T/facecode.py" "$2" "$T/standard.json"
+PROVE=; [ "$1" = --prove ] && { PROVE=1; shift; }; F=$1; shift; [ -f "$F" ] || { sed -n 2,4p "$0"; exit 2; }; F=$(realpath "$F"); SHEET=; KEEP=1
+while [ $# -gt 0 ]; do case "$1" in --sheet) SHEET=$2; shift;; --no-pass) KEEP=;; --man|--woman) ;; esac; shift; done
+D=$(mktemp -d); trap 'rm -rf "$D"' EXIT; cp "$T/facedump.mjs" "$ND/"; (cd "$ND" && node facedump.mjs "$F" "$D") > "$D/dump.log" 2>&1 || { cat "$D/dump.log"; exit 2; }
+[ -n "$PROVE" ] && { "$MP" "$T/faceprove.py" "$D" "$T/standard.json"; exit $?; }
+echo "== $(basename "$F")"; "$MP" "$T/facecheck.py" "$D" "$T/standard.json" ${SHEET:+--sheet "$SHEET"} --json "$D/out.json" --sha "$(sha256sum "$F" | cut -d" " -f1)"; R=$?
+[ -n "$KEEP" ] && "$MP" - "$F" "$D/out.json" "$T/pass.json" <<'PY'
+import sys, json, hashlib, os, datetime
+f, o, p = sys.argv[1:4]; h = hashlib.sha256(open(f, 'rb').read()).hexdigest(); P = json.load(open(p)) if os.path.exists(p) else {}; O = json.load(open(o)) if os.path.exists(o) else {'bad': ['not measured']}
+if O['bad']: P.pop(h, None)
+else: P[h] = {'file': os.path.basename(f), 'on': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d'), 'read': {k: round(v, 3) for k, v in O['R'].items()}}
+json.dump(P, open(p, 'w'), indent=1); print(('written to pass.json: ' if not O['bad'] else 'no pass: ') + h[:16])
+PY
+exit $R

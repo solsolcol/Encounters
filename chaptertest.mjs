@@ -14,7 +14,7 @@ import { spawnSync } from 'node:child_process';
 
    A chapter file is a plain script that registers itself on
    window.__CHAPTERS__, so all this needs is a stub window and eval.       */
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, openSync, readSync, closeSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { DIR } from './testlib.mjs';
@@ -719,6 +719,34 @@ if (VOICE && Array.isArray(VOICE.LINES)) {
       if (!re.test(readFileSync(join(chapDir, f), 'utf8'))) errs.push(`ERR pinned '${p.key}' (${p.who}) is no longer used by ${f}`);
   }
   console.log(`pinned models: ${PINNED.map(p => p.key).join(', ')} checked`);
+}
+
+/* v33.0: A FACE HAS PASSED THE FACE CHECK (R166, Chad, 23 Dec 2026: "Will these learnings apply automatically to future
+   models and chapters? So that i dont have to go through the same shit everytime we do a new chapter?"). A person's file that
+   carries a face (a shape named blink) stands in tools/face/pass.json by its very bytes, written there by tools/face/facecheck
+   and nothing else; a face made or touched by hand, or never checked, fails here. And a chapter that moves a face holds the
+   shared code's numbers (the blink, the eyes at rest, the point of light: tools/face/facecode.py). docs/FACE-STANDARD.md. */
+{
+  const OLD = {   // a face made before the standard and left, by its file's name, with the reason
+    'p55clerk.glb': 'the night clerk: his lids, lashes and mouth are the standard ones, his eyes were never made as shapes (small and flat: 8 limits); he stands behind his desk, two metres and more from the lens',
+  };
+  const face = join(DIR, 'tools/face'), pass = existsSync(join(face, 'pass.json')) ? JSON.parse(readFileSync(join(face, 'pass.json'), 'utf8')) : {};
+  const seen = [];
+  for (const f of readdirSync(join(DIR, 'assets')).filter(f => f.endsWith('.glb'))) {
+    const fd = openSync(join(DIR, 'assets', f), 'r'), h = Buffer.alloc(20); readSync(fd, h, 0, 20, 0);
+    const j = Buffer.alloc(h.readUInt32LE(12)); readSync(fd, j, 0, j.length, 20); closeSync(fd);
+    if (!j.includes('"blink"')) continue;
+    seen.push(f);
+    if (OLD[f]) continue;
+    const sha = createHash('sha256').update(readFileSync(join(DIR, 'assets', f))).digest('hex');
+    if (!pass[sha]) errs.push(`ERR face: assets/${f} carries a face that has not passed the check: sh tools/face/facecheck assets/${f}`);
+  }
+  for (const f of Object.keys(OLD)) if (!seen.includes(f)) errs.push(`ERR face: '${f}' is excused in chaptertest and carries no face any more`);
+  for (const f of readdirSync(chapDir, { recursive: true }).filter(f => f.endsWith('.js') && /\blookX\b/.test(readFileSync(join(chapDir, f), 'utf8')))) {
+    const r = spawnSync('python3', ['-I', join(face, 'facecode.py'), join(chapDir, f), join(face, 'standard.json')], { encoding: 'utf8' });
+    if (r.status !== 0) for (const l of (r.stdout || r.stderr || 'did not run').split('\n').filter(l => /BAD|Error|did not/.test(l))) errs.push(`ERR face code, ${f}: ${l.trim()}`);
+  }
+  console.log(`faces checked: ${seen.join(', ') || 'none'}`);
 }
 
 /* v24.0: FRESH (Chad, 27 Oct 2026: "I don't want to see a reuse of old assets and environments as it makes things

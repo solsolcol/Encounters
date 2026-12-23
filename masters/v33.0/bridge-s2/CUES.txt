@@ -1,0 +1,17 @@
+second  sound      volume
+  0.30  u55brlow   0.62
+  0.75  u55rap2    0.20
+  4.20  u55rap1    0.42
+  4.23  u55brdrop  0.55
+  5.90  u55rap1    0.48
+  5.93  u55brdrop  0.65
+  7.40  u55rap3    0.55
+  7.43  u55brdrop  0.80
+  7.45  u55bridge  0.90
+ 10.56  u55brthru  0.95
+ 14.00  u55brpast  0.85
+ 35.90  u55brlow   0.75
+ 37.30  u55brbell  0.55
+ 39.50  zv55s1     1.00
+ 44.70  u55brnum   0.60
+ 47.45  u55brname  0.95

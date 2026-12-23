@@ -17,7 +17,8 @@
 #                 the neck: what lies on the neck above it is skin (its colour from the skin above, a soft shade where the cloth lies on it, deeper behind the edge), the collar's outside
 #                 is cloth (its colour from the cloth below), and so, over a soft border, is the ledge at the sides (what faces up there or stands off the neck). The thin pale scratches over the edge are gone too.
 #   facefix.py <mesh.npz> <lm3d.npy> <sheet in.png> <sheet out.png> <scale> <what,what=k,...> [pictures' prefix]
-import sys, numpy as np, cv2
+import os, sys, numpy as np, cv2
+FIXCAP = float(os.environ.get('FIXCAP', '0.40'))       # (R166: how dark a nostril's texel may be that open skin elsewhere on the body reads too. 0.10 for a new face: on a sheet of small charts 0.40 drew a dark line across the skin under her nose)
 from scipy.spatial import cKDTree
 from scipy.ndimage import map_coordinates, distance_transform_edt
 D = np.load(sys.argv[1], allow_pickle=True); LM = np.load(sys.argv[2]); tex = cv2.imread(sys.argv[3]).astype(np.float32); SC = float(sys.argv[5]); WHAT = dict((w.split('=') + [None])[:2] for w in sys.argv[6].split(',')); dbg = sys.argv[7] if len(sys.argv) > 7 else None
@@ -52,7 +53,7 @@ def texels(T, facing=False):                                         # every tex
         ys.append(yy[g]); xs.append(xx[g]); ps.append((p[0] + uu[:, None] * (p[1] - p[0]) + vv[:, None] * (p[2] - p[0]))[g]); ins.append(i_[g]); m_ = nor[ix[t]]; ns.append((m_[0] + uu[:, None] * (m_[1] - m_[0]) + vv[:, None] * (m_[2] - m_[0]))[g])
     y, x, q, s, m_ = np.concatenate(ys), np.concatenate(xs), np.concatenate(ps), np.concatenate(ins), np.concatenate(ns); o = np.argsort(~s, kind='stable'); y, x, q, m_ = y[o], x[o], q[o], m_[o]; _, i = np.unique(y.astype(np.int64) * W + x, return_index=True); return (y[i], x[i], q[i], m_[i] / np.maximum(np.linalg.norm(m_[i], axis=1, keepdims=True), 1e-9)) if facing else (y[i], x[i], q[i])
 def lay(y, x, c): out[y, x] = c; touched[y, x] = True
-def seamed(y, x, p, k, far=0.0012, drop=0.35, cap=0.40):                    # a texel of the dark whose neighbour on the sheet is open skin somewhere else on the body: half as dark, or the bilinear reading of that skin takes a dark fleck from it
+def seamed(y, x, p, k, far=0.0012, drop=0.35, cap=FIXCAP):                    # a texel of the dark whose neighbour on the sheet is open skin somewhere else on the body: half as dark, or the bilinear reading of that skin takes a dark fleck from it
     M = np.full((H, W), -1, np.int32); M[y, x] = np.arange(len(y)); bad = np.zeros(len(y), bool)
     for dy in (-1, 0, 1):
         for dx in (-1, 0, 1):

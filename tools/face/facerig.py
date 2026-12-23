@@ -168,6 +168,18 @@ def eyeEdge(E):
     print('eye edge by the paint: under the tool\'s line by', round(float((Uy - R)[ok].mean()) * 1000, 2), 'mm (most', round(float((Uy - R)[ok].max()) * 1000, 2), '); the painted eye', round((xb - xa) * 1000, 1), 'mm of', round(E['w'] * 1000, 1))
     okb = ~np.isnan(Bt); B = np.interp(xs, xs[okb], Bt[okb]) if okb.sum() >= 12 else Ly - 0.0003; B = np.convolve(np.pad(B, 3, mode='edge'), np.ones(7) / 7, mode='valid'); B = np.minimum(B, R - 0.0008); E['B'] = (xs, B)
     print('   its lower edge by the paint: under the tool\'s lower line by', round(float((Ly - B)[ok].mean()) * 1000, 2), 'mm; the painted eye is', round(float((R - B)[ok].max()) * 1000, 1), 'mm high')
+    if os.environ.get('EYEENDS'):                         # (R166: a painted white that runs on past the place the rule above ends the eye at: the closing lid's paint waits at the last hundredths of the eye's width, a corner's, and there his white stood bare over a lid half down. The eye's ends go out to where the white really ends and 0.7 mm on, 2.2 mm at the most, the two edges drawing together)
+        pale = (mx_ > 0.38) & ((mx_ - col.min(1)) / np.maximum(mx_, 1e-6) < 0.30); ends = []
+        for i_, (x_, s_) in enumerate(((xa, -1), (xb, 1))):
+            r0, b0 = float(np.interp(x_, xs, R)), float(np.interp(x_, xs, B)); g = 0.0
+            for d_ in np.arange(0.0001, 0.0022, 0.0001) if 'ends0' not in E else ():
+                w = (np.abs(x - x_ - s_ * d_) < 0.00025) & (y < r0 + 0.0002) & (y > b0 - 0.0002)
+                if w.sum() >= 8 and pale[w].mean() > 0.12: g = d_
+            ends.append(x_ + s_ * min(g + 0.0007, 0.0022) if g else x_)
+        ends = E.setdefault('ends0', ends); ends = [min(ends[0], xa), max(ends[1], xb)]      # (read once, on the face as it came: with its corners set back the skin there looks aside and is not read again)
+        if ends[0] < xa or ends[1] > xb:
+            xs2 = np.linspace(min(ends[0], xs[0]), max(ends[1], xs[-1]), 57); R2, B2 = np.interp(xs2, xs, R), np.interp(xs2, xs, B); mid_ = (R2 + B2) / 2; t_ = np.maximum(np.clip((xa - xs2) / max(xa - ends[0], 1e-9), 0, 1) * (ends[0] < xa), np.clip((xs2 - xb) / max(ends[1] - xb, 1e-9), 0, 1) * (ends[1] > xb)); q_ = 1 - 0.55 * t_ * t_ * (3 - 2 * t_)
+            print('   the white runs on past its ends by', round((xa - ends[0]) * 1000, 2), 'and', round((ends[1] - xb) * 1000, 2), 'mm: the eye taken to there'); xs, R, xa, xb = xs2, mid_ + (R2 - mid_) * q_, ends[0], ends[1]; E['B'] = (xs2, mid_ + (B2 - mid_) * q_)
     return xs, R, xa, xb
 # ------------------------------------------------------------------ 3b · THE EYES AS SHAPES (EYESHAPE=1: tools/face/eyeform.py says what and why): the ball, the lids' thickness, the corners set back
 import os
@@ -502,7 +514,10 @@ def lidLift(ES):
         c = np.stack([(Y1 - y) * K - 0.5, (x - X0) * K - 0.5]); return map_coordinates(F_, c, order=1, mode='nearest')
     global HSHUT, HOPEN; HSHUT, HOPEN = (lambda x, y: at(Hs, np.asarray(x, float), np.asarray(y, float))), (lambda x, y: at(H0, np.asarray(x, float), np.asarray(y, float)))      # (the height of the shut lid at a place, and of the open eye: the lashes ride between them)
     zw = np.zeros(nu); zw[inv] = A['pos'][:, 2]; x, y = U[:, 0], U[:, 1]; inr = fru & (x > X0) & (x < X1) & (y > Y0) & (y < Y1) & (free & used); w = np.where(inr, at(wz, x, y), 0.0)
-    dz = np.where(w > 0.02, np.clip(at(Hs, x, y) - zw, 0, 0.0060), 0.0); MD[:, mi['blink'], 2] = dz
+    un0_ = 0.0
+    if 'fold=2' in os.environ.get('EYEOPT', ''):           # (R166: a fold laid on its lid is two skins at one place. Both brought to the one height they came through each other, a broken dark line over a shut eye: what lies behind the foremost skin stays half a millimetre behind the shut lid)
+        from scipy.ndimage import maximum_filter; un0_ = 0.0005 * smo((at(maximum_filter(H0, 3), x, y) - zw - 0.00025) / 0.00035)
+    dz = np.where(w > 0.02, np.clip(at(Hs, x, y) - un0_ - zw, 0, 0.0060), 0.0); MD[:, mi['blink'], 2] = dz
     ncl = np.stack([at(nf[..., c], x, y) for c in range(3)], 1)
     if BANDMIX is not None: ncl = BANDMIX(ncl, x, y)
     dn = (ncl[inv] - A['nor']) * w[inv][:, None]
@@ -626,6 +641,20 @@ for E in LIDS: E['lash'] = lashes(E)
 MV, MC, MW, MT = np.vstack(MV), np.vstack(MC), np.concatenate(MW), np.vstack(MT)
 def turnP(Pp, w):
     a = TH * w; c, s_ = np.cos(a), np.sin(a); y, z = Pp[:, 1] - TMJ[1], Pp[:, 2] - TMJ[2]; return np.stack([np.zeros(len(Pp)), c * y - s_ * z - y, s_ * y + c * z - z], 1)
+if os.environ.get('MOUTHTUCK') and MOUTH2:
+    # (R166, a face the recipe had never seen: where a lip's skin runs back above its own edge, a thin upper lip, the lining sewn to that edge came out through it, a purple fleck three millimetres long on her shut
+    #  mouth. At rest, straight on, no place of the inside may stand before the skin: what does goes back, all but the edge that is sewn to the lips)
+    import facedraw as FD_; nl_ = len(ring); sewn = np.zeros(len(MV), bool); sewn[:nl_] = True; sewn[nl_ * 11:nl_ * 12] = True; cq = A['pos'][ix]; k_ = (np.abs(cq[:, :, 0] - XM).min(1) < HW * 1.3) & (np.abs(cq[:, :, 1] - LM[13, 1]).min(1) < 0.018) & (cq[:, :, 2].max(1) > ZLIP - 0.030); ts_ = np.ascontiguousarray(ix[k_].astype(np.int32)); tm_ = np.ascontiguousarray(np.array([t for t in MT if max(t) < nMouth], np.int32)); Kp = 12.0; Wp, Hp = int(HW * 2.7 * 1000 * Kp), int(44 * Kp); used = np.zeros(len(MV))
+    def pic(V, t): Z = np.full(Wp * Hp, -1e9, np.float32); T = np.full(Wp * Hp, -1, np.int32); a_, b_ = np.zeros(Wp * Hp, np.float32), np.zeros(Wp * Hp, np.float32); FD_.L_.ras(Wp, Hp, len(t), t, ((V[:, 0] - XM) * 1000 * Kp + Wp / 2).astype(np.float32), (Hp / 2 - (V[:, 1] - LM[13, 1]) * 1000 * Kp).astype(np.float32), np.ascontiguousarray((V[:, 2] * 1000).astype(np.float32)), Z, T, a_, b_, 0); return Z, T, a_, b_
+    Zs_ = pic(A['pos'], ts_)[0]
+    for it_ in range(14):
+        Zm_, Tm_, a_, b_ = pic(MV, tm_); bad_ = (Tm_ >= 0) & (Zs_ > -1e8) & (Zm_ > Zs_ - 0.05); n_ = int(bad_.sum())
+        if it_ == 0: first_ = n_
+        if not n_: break
+        t_ = tm_[Tm_[bad_]]; w_ = np.stack([a_[bad_], b_[bad_], 1 - a_[bad_] - b_[bad_]], 1); free_ = ~sewn[t_]; g_ = np.maximum((w_ * free_).sum(1), 0.12); need_ = (Zm_ - Zs_)[bad_] + 0.20; go_ = np.zeros(len(MV))
+        for c_ in range(3): np.maximum.at(go_, t_[:, c_], np.where(free_[:, c_], need_ / g_, 0))
+        go_ = np.minimum(go_, 0.9); go_ = np.minimum(go_, 2.5 - used); used += go_; MV[:, 2] -= go_ / 1000
+    print('the inside of the mouth tucked behind the lips at rest: it showed on', round(first_ / Kp ** 2, 2), 'sq mm, now', round(n_ / Kp ** 2, 2), '; set back at most', round(float(used.max()), 1), 'mm')
 MM = np.zeros((len(MV), len(MORPHS), 3)); MM[:, mi['jaw']] = turnP(MV, MW)
 # (what is sewn to the lips goes with the lips in every shape; what stands behind them by how near them it is)
 tr = cKDTree(np.vstack([pu, pl])); allr = np.concatenate([ring, ringL]); d, i = tr.query(MV); f = np.exp(-(d / 0.0035) ** 2)
@@ -650,7 +679,19 @@ F = MD[inv]
 jd = F[:, mi['jaw']][ix]; far = np.max([np.linalg.norm(jd[:, a] - jd[:, b], axis=1) for a, b in ((0, 1), (1, 2), (2, 0))], axis=0); cp = A['pos'][ix].mean(1)
 # (and it lies ACROSS the lips' line: a plain triangle of the cheek under the corner, large on a lighter body, is no bridge; taken away it was a black speck by the night clerk's mouth)
 ty_ = A['pos'][ix][:, :, 1] - lipY(np.clip(A['pos'][ix][:, :, 0], XL, XR)); across = (ty_.min(1) < 0.0006) & (ty_.max(1) > -0.0006)
-br_ = across & (far > 0.0025) & (np.abs(cp[:, 0] - XM) < HW * 1.05) & (np.abs(cp[:, 1] - lipY(np.clip(cp[:, 0], XL, XR))) < 0.007) & (cp[:, 2] > ZLIP - 0.02); print('bridges between the lips taken away:', int(br_.sum())); ix = ix[~br_]
+br_ = across & (far > 0.0025) & (np.abs(cp[:, 0] - XM) < HW * 1.05) & (np.abs(cp[:, 1] - lipY(np.clip(cp[:, 0], XL, XR))) < 0.007) & (cp[:, 2] > ZLIP - 0.02); print('bridges between the lips taken away:', int(br_.sum()))
+if os.environ.get('MOUTHTUCK') and br_.any():
+    # (R166: taken away they left a hole in a shut mouth, three square millimetres of its lining on her lips. Each stays, on the lip most of it lies on: its odd corner is given a point of its own that goes with the other two)
+    jn_ = np.linalg.norm(jd, axis=2); T_ = np.where(br_)[0]; new_ = []; fn_ = []
+    for t_ in T_:
+        lo_ = jn_[t_] > (jn_[t_].max() + jn_[t_].min()) / 2; odd = np.where(lo_ != (lo_.sum() >= 2))[0]; same = [c_ for c_ in range(3) if c_ not in odd]
+        for c_ in odd: new_.append((t_, c_, ix[t_, c_])); fn_.append(F[ix[t_, same]].mean(0))
+    n0_ = len(F); src_ = np.array([q_[2] for q_ in new_]); F = np.concatenate([F, np.array(fn_)])
+    for i_, (t_, c_, _) in enumerate(new_): ix[t_, c_] = n0_ + i_
+    for k_ in ('pos', 'nor', 'uv', 'jo', 'we'): A[k_] = np.concatenate([A[k_], A[k_][src_]])
+    inv = np.concatenate([inv, inv[src_]]); N = len(F); MNB = np.concatenate([MNB, MNB[src_]]) if LIDS else MNB
+    print('   kept, each on its own lip:', len(T_), 'triangles,', len(new_), 'points')
+else: ix = ix[~br_]
 mv = (np.abs(F).max(2) > 2e-6).any(1); tm = mv[ix].any(1)
 if LIDS: cq_ = A['pos'][ix].mean(1); tm |= fru[inv[ix]].all(1) & (cq_[:, 0] > RECT[0]) & (cq_[:, 0] < RECT[1]) & (cq_[:, 1] > RECT[2]) & (cq_[:, 1] < RECT[3])      # (all the skin the lids' sheets cover is the face's own piece: its shader is the one that reads them)
 def piece(sel):

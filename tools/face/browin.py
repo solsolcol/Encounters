@@ -15,6 +15,7 @@ import sys, os, shutil, numpy as np, cv2
 from scipy import ndimage as ndi
 IN = float(os.environ.get('BROWIN', '0')) / 1000; FROM = float(os.environ.get('BROWFROM', '14')) / 1000; FALL = float(os.environ.get('BROWFALL', '3.0')) / 1000
 CHK = bool(os.environ.get('BROWCHECK')); ONLY = bool(os.environ.get('BROWMEASURE')); dbg = sys.argv[6] if len(sys.argv) > 6 else None
+INS = [float(v_) / 1000 for v_ in os.environ['BROWINS'].split(',')] if os.environ.get('BROWINS') else [IN, IN]; IN = max(INS)          # (R166: BROWINS=right,left where a face's two brows are not alike)
 if IN <= 0 and not ONLY:
     if os.path.abspath(sys.argv[3]) != os.path.abspath(sys.argv[4]): shutil.copyfile(sys.argv[3], sys.argv[4])
     print('browin: nothing asked, the sheet as it came'); sys.exit(0)
@@ -65,6 +66,7 @@ for e, E in enumerate(BR):
     if dbg:
         i0, i1 = sorted((int(np.argmin(np.abs(gxs - (xh - s * 0.018)))), int(np.argmin(np.abs(gxs - (xh + s * 0.016))))))            # (the inner part: 18 mm of the brow, 16 past its head)
         z3 = lambda a_: cv2.resize(np.clip(a_[:, i0:i1], 0, 255).astype(np.uint8), None, fx=3, fy=3, interpolation=cv2.INTER_CUBIC); cv2.imwrite(dbg + f'{e}-before.png', z3(img))
+    IN = INS[e]
     if ONLY or IN <= 0: continue
     # THE BROW DRAWN OUT TOWARD THE NOSE. sd: metres toward the nose from the still place (FROM back along the brow from its head); the last trace, at c, goes IN further
     # (the skin past its end is run out before the face's middle: the other brow's side is never moved)
@@ -111,5 +113,5 @@ for e, E in enumerate(BR):
         # (only skin that faces the front view takes it: a texel of a triangle the view did not see keeps its paint)
         zt = p[0, 2] + u * (p[1, 2] - p[0, 2]) + v * (p[2, 2] - p[0, 2]); zs = cv2.remap(zb.astype(np.float32), mxx, myy, cv2.INTER_NEAREST); g_ = kk & (a_ > 0.02) & (zt > zs - 0.0015)
         mod[sl] = np.where(g_[..., None], mod[sl] * (1 - a_[..., None]) + sm_ * a_[..., None], mod[sl]); touched[sl] = np.maximum(touched[sl], g_)
-if ONLY or IN <= 0: sys.exit(0)
+if ONLY or max(INS) <= 0: sys.exit(0)
 cv2.imwrite(sys.argv[4], np.clip(mod, 0, 255).astype(np.uint8)); print('browin: texels touched', int(touched.sum()))
