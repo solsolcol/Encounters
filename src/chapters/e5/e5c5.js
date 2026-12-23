@@ -6337,6 +6337,104 @@
     const plasterMap = wPic(wPlaster(55330), 5.0, 5.0);
     /* (each paint glows a little of its own colour: the street lamps' light on it, so the pastels read at night as the picture's do) */
     const PAINTS = [0xd9d2c0, 0xa9cdb9, 0xbfb39e, 0xc99d92, 0xcfcdc4, 0xd6c79f, 0xa9a69c, 0xb9c4c8].map(c => M({ map: plasterMap, color: c, roughness: 0.94, emissive: new THREE.Color(c).multiplyScalar(0.07) }));
+    /* ---------------------------------------------------------------- (R156, 23 Dec 2026: "You didnt even improve the buildings itself.")
+       THE WALLS AT NIGHT AND IN THE WEATHER (docs/research/V33.0-BUILDINGS.md): the rows stood in one even pastel from kerb to parapet, clean, and each lit window was a sticker.
+       On the paints' own program, by the wall's place in the street: (a) ITS LIGHT: darker above, a pool of sodium light under each street lamp (they stand 25 m apart on both
+       kerbs, so the nearest is one mod), the colour of each hanging sign and lit shop on the wall beside it (one strip of a small picture a row: wallGlowDraw); (b) ITS WEATHER: the
+       paints quieter, patches, the rain's dark runs under every ledge, each ledge's own shade, splashed dirt over the pavement; none of it a picture, so nothing repeats.
+       WALL55.k: the weather's strength, the lamps', what is left of the even light above, the signs' and shops'. */
+    const WALL55 = { k: new THREE.Vector4(1.0, 1.0, 0.5, 1.0), lamp: new THREE.Vector4(LOB.x - 187.5, 8.9, ST.road[0] + 2.28, ST.road[1] - 2.43), fl: new THREE.Vector4(GY_DRIVE + SHOPH.gf, SHOPH.st, GY_DRIVE, LOB.x - 205),
+      cv: wCanvas(1024, 16), glow: { value: null }, signs: [], shops: [] };
+    { const [c, x] = WALL55.cv; x.fillStyle = '#000'; x.fillRect(0, 0, 1024, 16); const t = tex(done(THREE, c, false)); t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; t.anisotropy = 1; WALL55.glow.value = t; }
+    const wlh = (n) => { const v = Math.sin(n * 91.7 + 1.3) * 43758.5453; return v - Math.floor(v); };
+    const WALLGLSL = ['varying vec3 vWlP; varying vec3 vWlN; uniform vec4 uWlK; uniform vec4 uWlLamp; uniform vec4 uWlFl; uniform sampler2D uWlGlow;',
+      'float wlH(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }',
+      'float wlN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(wlH(i), wlH(i + vec2(1.0, 0.0)), f.x), mix(wlH(i + vec2(0.0, 1.0)), wlH(i + vec2(1.0, 1.0)), f.x), f.y); }',
+      'vec3 wlPaint(vec3 c) {',
+      '  float s = abs(vWlN.x) > 0.5 ? vWlP.z : vWlP.x, y = vWlP.y, up = step(abs(vWlN.y), 0.5);',
+      '  float below = uWlFl.y - mod(y - uWlFl.x, uWlFl.y);',                                    // metres under the ledge above
+      '  float g = dot(c, vec3(0.3, 0.59, 0.11)); c = mix(vec3(g), c, 0.66) * 0.92;',
+      '  float big = wlN(vec2(s * 0.21, y * 0.33)), mid = wlN(vec2(s * 1.7, y * 0.9));',
+      '  c *= 0.84 + 0.22 * big + 0.1 * mid;',
+      '  float run = smoothstep(0.44, 0.8, wlN(vec2(s * 5.3, y * 0.16 + 7.0)) * 0.7 + wlN(vec2(s * 17.0, y * 0.4)) * 0.3) * (0.22 + 0.78 * smoothstep(2.7, 0.0, below));',
+      '  float foot = smoothstep(1.5, 0.0, y - uWlFl.z) * (0.45 + 0.55 * mid);',
+      '  c = mix(c, c * vec3(0.30, 0.29, 0.27), uWlK.x * up * min(1.0, 0.66 * run + 0.42 * foot));',
+      '  return c * mix(1.0, 1.0 - 0.4 * smoothstep(0.5, 0.0, below), up); }',
+      'vec3 wlLight(vec3 lit, vec3 alb) {',
+      '  float y = vWlP.y - uWlFl.z, far = step((uWlLamp.z + uWlLamp.w) * 0.5, vWlP.z);',
+      '  vec3 n = normalize(vWlN), L = vec3(12.5 - mod(vWlP.x - uWlLamp.x + 12.5, 25.0), uWlLamp.y - vWlP.y, mix(uWlLamp.z, uWlLamp.w, far) - vWlP.z);',
+      '  float d2 = dot(L, L), e = 30.0 * max(dot(n, L) * inversesqrt(d2), 0.0) * smoothstep(-3.0, 1.0, L.y) / (d2 + 8.0);',
+      '  float gx = (vWlP.x - uWlFl.w) / 410.0;',
+      '  vec3 sg = texture2D(uWlGlow, vec2(gx, mix(0.625, 0.125, far))).rgb * smoothstep(1.5, 4.0, y) * (1.0 - smoothstep(7.0, 12.0, y));',
+      '  vec3 sp = texture2D(uWlGlow, vec2(gx, mix(0.875, 0.375, far))).rgb * (1.0 - smoothstep(2.6, 5.2, y));',
+      '  return lit * mix(1.0, uWlK.z, smoothstep(4.0, 14.0, y)) + alb * (vec3(1.0, 0.6, 0.27) * e * uWlK.y + (sg * 1.6 + sp * 0.9) * uWlK.w * (0.35 + 0.65 * abs(n.z))); }'].join('\n');
+    function wallHook(m) { const prev = m.onBeforeCompile, key = m.customProgramCacheKey();
+      m.onBeforeCompile = function (sh, r) { prev.call(this, sh, r);
+        sh.uniforms.uWlK = { value: WALL55.k }; sh.uniforms.uWlLamp = { value: WALL55.lamp }; sh.uniforms.uWlFl = { value: WALL55.fl }; sh.uniforms.uWlGlow = WALL55.glow;
+        sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWlP; varying vec3 vWlN;')
+          .replace('#include <fog_vertex>', '#include <fog_vertex>\n{ vec4 wq = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\n wq = instanceMatrix * wq;\n#endif\n vWlP = (modelMatrix * wq).xyz; vWlN = normalize(mat3(modelMatrix) * objectNormal); }');
+        sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + WALLGLSL)
+          .replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb = wlPaint(diffuseColor.rgb);')
+          .replace('#include <opaque_fragment>', 'outgoingLight = wlLight(outgoingLight, diffuseColor.rgb);\n#include <opaque_fragment>'); };
+      m.customProgramCacheKey = () => 'wall55|' + key; m.needsUpdate = true; }
+    for (const m of PAINTS) wallHook(m);
+    /* (the signs' and the lit shops' light along each row, drawn once the rows stand: four strips, near shops, near signs, far shops, far signs from the top) */
+    function wallGlowDraw() { const [, x] = WALL55.cv, px = (X) => (X - WALL55.fl.w) / 410 * 1024;
+      const css = (c, k) => 'rgb(' + c.map(v => Math.round(255 * Math.pow(Math.min(1, Math.max(0, v * k)), 1 / 2.2))).join(',') + ')';
+      const blob = (row, X, half, c, k) => { const q = px(X), r = half * 2.5, g = x.createLinearGradient(q - r, 0, q + r, 0); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.5, css(c, k)); g.addColorStop(1, 'rgba(0,0,0,0)');
+        x.fillStyle = g; x.fillRect(q - r, row * 4, r * 2, 4); };
+      x.globalCompositeOperation = 'source-over'; x.fillStyle = '#000'; x.fillRect(0, 0, 1024, 16); x.globalCompositeOperation = 'lighter';
+      for (const g of WALL55.signs) blob(g.f < 0 ? 3 : 1, g.x, 3.6, g.c, 0.8);
+      for (const g of WALL55.shops) blob(g.f < 0 ? 2 : 0, g.x, g.w + 2.4, g.c, 0.5);
+      x.globalCompositeOperation = 'source-over'; WALL55.glow.value.needsUpdate = true; }
+    /* THE LIT WINDOWS ARE ROOMS (interior mapping: Joost van Dongen, CGI 2008; the research note's section 2): behind each lit window a room, drawn by where the eye's ray ends in it:
+       its side walls, back wall, floor and ceiling at their own distances (so the room moves against its frame as the taxi passes, as a room does), a tube or a bulb on its ceiling
+       or only a television's blue, a wardrobe and a picture on its back wall, a curtain part drawn or a blind at the glass, the frame and its bars dark against the light. Each room
+       is its own from two numbers carried in its picture's coordinates (the whole part of u: its seed; of v: its width and height in eighths of a metre), nothing else stored. Far
+       off, where a room is a few pixels, it is its own average light, so nothing sparkles. ROOM55.k: its strength. */
+    const ROOM55 = { k: { value: 1.0 } };
+    const ROOMGLSL = ['varying vec3 vRmW; varying vec3 vRmN; varying vec2 vRmUv; uniform float uRmK;',
+      'float rmH(float n) { return fract(sin(n * 12.9898 + 4.1414) * 43758.5453); }',
+      'vec3 room55() {',
+      '  vec2 uv = fract(vRmUv); float id = floor(vRmUv.x), jj = floor(vRmUv.y), W = mod(jj, 64.0) * 0.125, H = floor(jj / 64.0) * 0.125;',
+      '  float h1 = rmH(id), h2 = rmH(id + 17.0), h3 = rmH(id + 31.0), h4 = rmH(id + 47.0), h5 = rmH(id + 59.0), h6 = rmH(id + 73.0), ct = rmH(id + 89.0);',
+      '  vec3 nOut = normalize(vRmN), t = normalize(cross(vec3(0.0, 1.0, 0.0), nOut)), V = normalize(vRmW - cameraPosition), d = vec3(dot(V, t), V.y, max(-dot(V, nOut), 0.03));',
+      '  float hw = W * 0.5 + 0.25 + 0.55 * h1, sill = clamp((2.85 - H) * 0.58, 0.04, 1.05), yf = -(H * 0.5 + sill), yc = yf + 2.85, dp = 3.0 + 2.2 * h2;',
+      '  vec3 p0 = vec3((uv.x - 0.5) * W, (0.5 - uv.y) * H, 0.0);',
+      '  float tx = ((d.x > 0.0 ? hw : -hw) - p0.x) / (d.x + (d.x >= 0.0 ? 1e-5 : -1e-5)), ty = ((d.y > 0.0 ? yc : yf) - p0.y) / (d.y + (d.y >= 0.0 ? 1e-5 : -1e-5)), tz = dp / d.z, th = min(tx, min(ty, tz));',
+      '  vec3 q = p0 + d * th;',
+      '  vec3 wallc = h3 < 0.3 ? vec3(0.86, 0.80, 0.66) : h3 < 0.55 ? vec3(0.70, 0.80, 0.74) : h3 < 0.75 ? vec3(0.72, 0.78, 0.86) : h3 < 0.9 ? vec3(0.88, 0.86, 0.82) : vec3(0.86, 0.72, 0.70);',
+      '  float tv = step(0.88, h4); vec3 lampc = h4 < 0.46 ? vec3(1.0, 0.80, 0.52) : h4 < 0.88 ? vec3(0.84, 0.94, 1.0) : vec3(0.36, 0.52, 1.0);',
+      '  vec3 lp = mix(vec3((h5 - 0.5) * W * 0.5, yc - 0.1, dp * 0.42), vec3(-hw + 0.3, yf + 0.7, dp * 0.6), tv), sc, sn;',
+      '  if (th == tz) { sc = wallc; sn = vec3(0.0, 0.0, -1.0); float wx = (h6 - 0.5) * hw * 1.2, px = wx + (h6 > 0.5 ? -1.3 : 1.3);',
+      '    if (abs(q.x - wx) < 0.55 && q.y < yf + 1.9) sc = vec3(0.30, 0.20, 0.13) * (0.78 + 0.22 * step(0.02, abs(q.x - wx)));',
+      '    if (abs(q.x - px) < 0.28 && abs(q.y - (yf + 1.65)) < 0.2) sc = vec3(0.50, 0.40, 0.30) + 0.3 * vec3(h1, h2, h5); }',
+      '  else if (th == ty) { if (d.y > 0.0) { sc = vec3(0.90, 0.89, 0.86); sn = vec3(0.0, -1.0, 0.0); }',
+      '    else { sc = wallc * 0.38 + 0.05; sn = vec3(0.0, 1.0, 0.0); vec2 tl = abs(fract(q.xz / 0.4) - 0.5); sc *= 0.86 + 0.14 * step(0.03, min(0.5 - tl.x, 0.5 - tl.y)); } }',
+      '  else { sc = wallc * 0.94; sn = vec3(d.x > 0.0 ? -1.0 : 1.0, 0.0, 0.0); }',
+      '  vec3 tl2 = lp - q; float l2 = dot(tl2, tl2), dim = 1.0 - 0.72 * tv, e = dim * (0.16 + 1.5 * max(dot(sn, tl2) * inversesqrt(l2), 0.0) / (0.55 + l2));',
+      '  vec3 col = sc * lampc * e * (0.62 + 0.5 * h2);',
+      '  if (th == ty && d.y > 0.0 && tv < 0.5) { vec2 lq = abs(q.xz - lp.xz); col = mix(col, lampc * 3.2, h4 < 0.46 ? step(length(q.xz - lp.xz), 0.11) : step(lq.x, 0.6) * step(lq.y, 0.035)); }',
+      '  vec3 cc = h1 < 0.33 ? vec3(0.80, 0.72, 0.56) : h1 < 0.6 ? vec3(0.62, 0.70, 0.80) : h1 < 0.8 ? vec3(0.86, 0.84, 0.80) : vec3(0.74, 0.52, 0.50); float cw = 0.0;',
+      '  if (ct < 0.34) cw = 0.0; else if (ct < 0.58) cw = step(uv.x, 0.22 + 0.3 * h5); else if (ct < 0.72) cw = step(1.0 - uv.x, 0.22 + 0.3 * h5);',
+      '  else if (ct < 0.86) cw = max(step(uv.x, 0.16 + 0.12 * h5), step(1.0 - uv.x, 0.16 + 0.12 * h6)); else if (ct < 0.94) cw = 0.72; else cw = 0.9 * step(0.35, fract(uv.y * H / 0.06));',
+      '  vec3 cur = cc * lampc * (0.34 + 0.2 * h2) * (0.72 + 0.28 * sin(uv.x * W * 26.0 + 2.0 * sin(uv.y * H * 2.3 + id))) * dim;',
+      '  col = mix(col, cur, cw);',
+      '  float panes = W > 2.6 ? 4.0 : W > 1.4 ? 3.0 : W > 0.8 ? 2.0 : 1.0; vec2 ed = min(uv, 1.0 - uv) * vec2(W, H);',
+      '  float bar = step(min(ed.x, ed.y), 0.035) + step(abs(fract(uv.x * panes + 0.5) - 0.5) * W / panes, 0.016) + (H > 1.1 ? step(abs(uv.y - 0.27) * H, 0.016) : 0.0);',
+      '  col = mix(col, vec3(0.045, 0.045, 0.05) + col * 0.06, min(bar, 1.0));',
+      '  vec3 avg = mix(wallc * lampc * (0.34 + 0.22 * h2) * dim, cc * lampc * (0.34 + 0.2 * h2) * dim * 0.86, ct < 0.34 ? 0.0 : ct < 0.86 ? 0.36 : 0.8) * 0.88;',
+      '  return mix(col, avg, smoothstep(0.035, 0.14, max(fwidth(vRmUv.x) * W, fwidth(vRmUv.y) * H))) * uRmK; }'].join('\n');
+    const mRoom = B({ color: 0xffffff });
+    mRoom.onBeforeCompile = (sh) => { sh.uniforms.uRmK = ROOM55.k;
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vRmW; varying vec3 vRmN; varying vec2 vRmUv;')
+        .replace('#include <fog_vertex>', '#include <fog_vertex>\n vRmW = (modelMatrix * vec4(transformed, 1.0)).xyz; vRmN = normalize(mat3(modelMatrix) * normal); vRmUv = uv;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + ROOMGLSL).replace('#include <opaque_fragment>', 'outgoingLight = room55();\n#include <opaque_fragment>'); };
+    mRoom.customProgramCacheKey = () => 'room55';
+    const roomCell = (xa, xb, h, sy) => { const W = Math.max(1, Math.min(63, Math.round((xb - xa) * 8))), H = Math.max(1, Math.min(63, Math.round(h * 8))), K = (wlh(xa * 7.13 + sy * 3.71) * 4000) | 0, J = W + 64 * H; return [K + 0.002, J + 0.002, K + 0.998, J + 0.998]; };
+    /* (what a unit's front has beside what the seed deals it, by its own place, so the seed's stream and everything laid from it stand as they were) */
+    const frontOf = (x, zf) => { const h = wlh(x * 3.17 + zf * 0.71), p = wlh(x * 2.7 + zf * 0.37);
+      return { hood: h < 0.5, fin: h > 0.2 && h < 0.62, cage: wlh(x * 5.3 + zf * 1.9) < 0.6, canopyK: wlh(x * 1.9 + zf * 2.3), par: p < 0.2 ? 0.55 : p < 0.72 ? 0.95 : 1.45, roofK: wlh(x * 4.1 + zf * 1.3) }; };
     const mStreak = M({ map: flipped(wStreaks(55331)), transparent: true, opacity: 0.75, depthWrite: false, roughness: 1 });
     const winMap = flipped(wWindows(55332));
     const mWinDark = M({ map: winMap, roughness: 0.3, metalness: 0.1, emissive: 0x050608 }), mWinLit = B({ map: winMap });
@@ -6382,7 +6480,7 @@
        lit), `full` whether it is drawn whole or plain */
     function shopUnit(R, u0, u1, zf, f, base, o, full) {
       const w = u1 - u0, cx = (u0 + u1) / 2, Z = (d) => zf + f * d, P = PAINTS[o.paint], gf = SHOPH.gf, st = SHOPH.st;
-      const top = base + gf + (o.storeys - 1) * st, par = 0.95, a0 = u0 + 0.2, a1 = u1 - 0.2, FB = f > 0 ? 63 & ~2 : 63 & ~1;
+      const top = base + gf + (o.storeys - 1) * st, par = o.par || 0.95, a0 = u0 + 0.2, a1 = u1 - 0.2, FB = f > 0 ? 63 & ~2 : 63 & ~1;
       if (!full) {                                                     // the plain unit: its face, its ledges, its windows flat, its shutter, its parapet
         vquadZ(P, Z(0), u0, u1, base, top + par, f);
         for (let k = 0; k < o.storeys; k++) { const y0 = base + gf + (k - 1) * st;
@@ -6395,6 +6493,10 @@
       }
       // the party walls' pilasters, full height, a little proud
       for (const px of [u0 + 0.1, u1 - 0.1]) boxW(P, px, (base + top + par) / 2, Z(0.04), 0.2, top + par - base, 0.08, FB);
+      /* (R156) THE FRONT'S DEPTH: fins at the party walls from the first floor to the parapet, a concrete canopy over the pavement at the first floor's line (where no awning hangs),
+         a hood over each storey's windows (below, with the storeys): the egg-crate front of a 1960s row, which catches the lamps' light and throws its own shade */
+      if (o.fin) for (const px of [u0 + 0.07, u1 - 0.07]) boxW(P, px, (base + gf + top + par) / 2, Z(0.3), 0.14, top + par - base - gf, 0.6, FB);
+      if (o.canopyK != null && o.canopyK < 0.6 && o.awning == null && o.kind !== 'pharm' && o.kind !== 'lobby') { boxW(P, cx, base + gf - 0.05, Z(0.64), w - 0.04, 0.1, 1.28, FB); boxW(P, cx, base + gf - 0.19, Z(1.25), w - 0.04, 0.18, 0.06, FB); }
       // THE GROUND FLOOR: the shopfront 0.25 back in its opening, its returns and soffit, the fascia over it with the sign
       const sh = base + 3.0, rec = Z(-0.25);
       vquadX(P, a0, Math.min(rec, Z(0)), Math.max(rec, Z(0)), base, sh, 1); vquadX(P, a1, Math.min(rec, Z(0)), Math.max(rec, Z(0)), base, sh, -1);
@@ -6448,22 +6550,27 @@
         fq(mStreak, u1 - 0.75 - R() * 0.6, u1 - 0.25, y0 - 1.0 - R() * 1.4, y0, Z(0.011), f);
         const lit = () => R() < 0.28, cellOf = (on) => on ? [2, 3, 5, 6][(R() * 4) | 0] : [0, 1, 4, 7][(R() * 4) | 0];
         const windowAt = (xa, xb, sy, h, dz = 0) => { const on = lit(), cell = cellOf(on), Zw = (d) => Z(d + dz);
-          fq(on ? mWinLit : mWinDark, xa, xb, sy, sy + h, Zw(0.012), f, WINCELL(cell));
+          if (on) fq(mRoom, xa, xb, sy, sy + h, Zw(0.012), f, roomCell(xa, xb, h, sy)); else fq(mWinDark, xa, xb, sy, sy + h, Zw(0.012), f, WINCELL(cell));
           for (const [ux, uy, uw, uh] of [[xa - 0.06, sy + h / 2, 0.12, h + 0.24], [xb + 0.06, sy + h / 2, 0.12, h + 0.24], [(xa + xb) / 2, sy + h + 0.06, xb - xa + 0.24, 0.12]])
             boxW(P, ux, uy, Zw(0.05), uw, uh, 0.1, FB);
           boxW(P, (xa + xb) / 2, sy - 0.05, Zw(0.08), xb - xa + 0.3, 0.1, 0.16, FB);
           fq(mStreak, xa + 0.1, xb - 0.1, sy - 1.0 - R() * 1.4, sy - 0.1, Zw(0.011), f);
           if (R() < 0.72) fq(mGrille, xa - 0.04, xb + 0.04, sy - 0.02, sy + h + 0.02, Zw(0.106), f, GRILLE(o.grille)); };
         if (kind !== 'balc') vquadZ(P, Z(0), a0, a1, y0, y1, f);
+        if (kind !== 'balc' && o.hood) boxW(P, cx, y0 + 2.555, Z(0.33), w - (o.fin ? 0.28 : 0.1), 0.07, 0.66, FB);   // (R156) the hood over this storey's windows
         if (kind === 'balc') {                                        // set back 0.9: its back wall, returns, ceiling; a door and a window; its railing on the ledge
           const back = Z(-0.9), zz = [Math.min(back, Z(0)), Math.max(back, Z(0))];
           vquadZ(P, back, a0, a1, y0, y1, f); vquadX(P, a0, zz[0], zz[1], y0, y1, 1); vquadX(P, a1, zz[0], zz[1], y0, y1, -1);
           orientQ(P, [a0, y1 - 0.001, back], [a1, y1 - 0.001, back], [a1, y1 - 0.001, Z(0)], [a0, y1 - 0.001, Z(0)], false);
           orientQ(P, [a0, y0 + 0.121, back], [a1, y0 + 0.121, back], [a1, y0 + 0.121, Z(0)], [a0, y0 + 0.121, Z(0)], true);
-          const dl = R() < 0.4; fq(dl ? mWinLit : mWinDark, a0 + 0.3, a0 + 1.2, y0 + 0.12, y0 + 2.3, Z(-0.888), f, WINCELL(dl ? 2 : 1));
+          const dl = R() < 0.4; if (dl) fq(mRoom, a0 + 0.3, a0 + 1.2, y0 + 0.12, y0 + 2.3, Z(-0.888), f, roomCell(a0 + 0.3, a0 + 1.2, 2.18, y0 + 0.12)); else fq(mWinDark, a0 + 0.3, a0 + 1.2, y0 + 0.12, y0 + 2.3, Z(-0.888), f, WINCELL(1));
           windowAt(a0 + 1.6, a1 - 0.35, y0 + 0.95, 1.3, -0.9);
           fq(mGrille, a0 + 0.02, a1 - 0.02, y0 + 0.12, y0 + 1.1, Z(0.37), f, GRILLE(5));
           boxW(mSteelDark, cx, y0 + 1.12, Z(0.37), a1 - a0, 0.05, 0.05, 63);
+          if (o.cage) {                                                // (R156) caged to the slab above, as most are: the grille again over the rail, its posts, its top rail
+            fq(mGrille, a0 + 0.02, a1 - 0.02, y0 + 1.16, y1 - 0.1, Z(0.37), f, GRILLE(o.grille));
+            for (const px of [a0 + 0.04, cx, a1 - 0.04]) bar(mSteelDark, [px, y0 + 0.12, Z(0.37)], [px, y1 - 0.06, Z(0.37)], 0.014, 4);
+            boxW(mSteelDark, cx, y1 - 0.08, Z(0.37), a1 - a0, 0.04, 0.04, 63); }
           if (R() < 0.5) { const ly = y0 + 2.05, lz = Z(-0.35); bar(mCable, [a0 + 0.1, ly, lz], [a1 - 0.1, ly, lz], 0.006, 4);
             for (let q = 0, px = a0 + 0.35; px < a1 - 0.5 && q < 5; q++, px += 0.45 + R() * 0.3) { const mi = (R() * mCloth.length) | 0, ch = 0.45 + R() * 0.4, cw = mi % 2 ? ch * 0.8 : 0.3 + R() * 0.25;
               quadUV(mCloth[mi], [px, ly - ch, lz], [px + cw, ly - ch, lz], [px + cw, ly, lz], [px, ly, lz]); } }
@@ -6472,10 +6579,10 @@
         } else windowAt(a0 + 0.4, a1 - 0.4, y0 + 0.92, 1.4);
         // its air conditioners: on brackets under or beside a window, a stain run down from each
         const nAC = R() < 0.55 ? 1 : R() < 0.35 ? 2 : 0;
-        for (let q = 0; q < nAC && kind !== 'balc'; q++) { const ax = q === 0 ? (R() < 0.5 ? a0 + 0.55 : a1 - 0.55) : cx + (R() - 0.5) * 0.6, ay = q === 0 ? y0 + 0.42 : y0 + 2.72;
+        for (let q = 0; q < nAC && kind !== 'balc'; q++) { const ax = q === 0 ? (R() < 0.5 ? a0 + 0.55 : a1 - 0.55) : cx + (R() - 0.5) * 0.6, ay = q === 0 ? y0 + 0.42 : o.hood ? y0 + 2.86 : y0 + 2.72;   // (on a hooded front the second one stands on the hood)
           rbox(mACBody, ax, ay, Z(0.2), 0.78, 0.52, 0.28, 0.02);
           fq(mACFront, ax - 0.37, ax + 0.37, ay - 0.24, ay + 0.24, Z(0.341), f);
-          for (const bx of [ax - 0.3, ax + 0.3]) { bar(mBracket, [bx, ay - 0.27, Z(0.0)], [bx, ay - 0.27, Z(0.36)], 0.012, 4); if (q > 0) bar(mBracket, [bx, ay - 0.27, Z(0.34)], [bx, ay - 0.6, Z(0.0)], 0.01, 4); }
+          for (const bx of [ax - 0.3, ax + 0.3]) { bar(mBracket, [bx, ay - 0.27, Z(0.0)], [bx, ay - 0.27, Z(0.36)], 0.012, 4); if (q > 0 && !o.hood) bar(mBracket, [bx, ay - 0.27, Z(0.34)], [bx, ay - 0.6, Z(0.0)], 0.01, 4); }
           fq(mStreak, ax - 0.12, ax + 0.12, ay - 1.6, ay - 0.27, Z(0.011), f);
           const px = ax + 0.36; bar(mACBody, [px, ay + 0.12, Z(0.2)], [px, ay + 0.12, Z(0.03)], 0.016, 6); bar(mACBody, [px, ay + 0.12, Z(0.03)], [px, ay + 1.0 + R() * 0.8, Z(0.03)], 0.016, 6); }
       }
@@ -6503,7 +6610,7 @@
       const zl = Math.min(za, zb), zr = Math.max(za, zb), r = cell;
       quadPart(mNeon, [x + t, y0, zr], [x + t, y0, zl], [x + t, y1, zl], [x + t, y1, zr], r); quadPart(mNeon, [x - t, y0, zl], [x - t, y0, zr], [x - t, y1, zr], [x - t, y1, zl], r);
       boxW(mSteelDark, x, (y0 + y1) / 2, (za + zb) / 2, t * 1.9, h + 0.05, w + 0.05, 63); for (const yb of [y0 + 0.35, y1 - 0.35]) bar(mSteelDark, [x, yb, zf], [x, yb, za], 0.022, 5);
-      STREETGLOW.push({ f, x, w: 0.6, c: c.map(v => v * 1.5) }); const hex = new THREE.Color(Math.min(1, c[0] * 1.35), Math.min(1, c[1] * 1.35), Math.min(1, c[2] * 1.35)).getHex(THREE.LinearSRGBColorSpace);
+      STREETGLOW.push({ f, x, w: 0.6, c: c.map(v => v * 1.5) }); WALL55.signs.push({ f, x, c }); const hex = new THREE.Color(Math.min(1, c[0] * 1.35), Math.min(1, c[1] * 1.35), Math.min(1, c[2] * 1.35)).getHex(THREE.LinearSRGBColorSpace);
       wetSrc(x, (y0 + y1) / 2, (za + zb) / 2, 0.9, hex, 0.42); if (Math.abs(x - LOB.x) < 62 && i % 2) glow(x, (y0 + y1) / 2, (za + zb) / 2, 4.6 * k, hex, 0.20, 'street', gL); }
     /* A ROW: units of 3.9 to 4.6 m (one in three keeps its neighbour's paint and height, as the picture's pairs do) from x0
        to x1; `plan` gives a unit by its start, where the row is designed (opposite the porch), else the seed deals it */
@@ -6524,11 +6631,12 @@
                                 : r < 0.95 ? { kind: 'pharm', sign: 0, lit: true } : { kind: 'lobby', sign: 8, lit: true }));
         if (!(d && 'awning' in d)) o.awning = R() < 0.42 ? (R() * AWNS.length) | 0 : null;
         o.floors = [null]; for (let s = 1; s < o.storeys; s++) o.floors.push(s < o.storeys - 1 && R() < 0.24 ? 'balc' : R() < 0.35 ? 'twin' : 'win');
+        if (!pair) Object.assign(o, frontOf(x, zf));
         units.push([x, x + w, o]); prev = o; x += w;
       }
       let last = -9, hung = (seed * 7) % 16;
       units.forEach(([u0, u1, o], i) => { const cx = (u0 + u1) / 2, full = cx - LOB.x > -182 && cx - LOB.x < SHOPH.detail; shopUnit(R, u0, u1, zf, f, base, o, full); if (!full) return;
-        const c = { mart: [0.92, 0.97, 1.0], pharm: [0.62, 1.0, 0.80], lobby: [0.75, 0.52, 0.28], noodle: [0.80, 0.62, 0.40] }[o.kind]; if (c) STREETGLOW.push({ f, x: cx, w: (u1 - u0) / 2 - 0.2, c });
+        const c = { mart: [0.92, 0.97, 1.0], pharm: [0.62, 1.0, 0.80], lobby: [0.75, 0.52, 0.28], noodle: [0.80, 0.62, 0.40] }[o.kind]; if (c) { STREETGLOW.push({ f, x: cx, w: (u1 - u0) / 2 - 0.2, c }); WALL55.shops.push({ f, x: cx, w: (u1 - u0) / 2, c }); }
         /* a hanging sign on two units in three, never two of a kind near each other */
         const h = h1c(i * 3.7 + seed); if (h < 0.66 || i - last > 2) { last = i; hung = (hung + 1 + ((h * 97) | 0) % 4) % 16; hangSign(u0 + (h < 0.33 ? 0.35 : u1 - u0 - 0.35), zf, f, base + SHOPH.gf + 0.15 + (h1c(i * 1.3 + seed) > 0.5 ? 0.9 : 0), hung, h1c(i * 9.1 + seed) < 0.3 ? 0.78 : 1); } });
       return units;
@@ -6547,8 +6655,9 @@
          one's side wall bare to the forecourt (the hotel stands back behind its porch) */
       const rowE = shopRow(55341, LOB.x + STX.hw, LOB.x + SHOPH.end, SHOPH.near, 1, GY_DRIVE, (a) => Math.abs(a - (LOB.x + 24)) < 2.3 ? { kind: 'mart', sign: 3, lit: true, awning: null } : null);
       const rowW = shopRow(55342, LOB.x - SHOPH.end, LOB.x - STX.hw, SHOPH.near, 1, GY_DRIVE, (a, b) => Math.abs(b - (LOB.x - 26)) < 2.3 ? { kind: 'noodle', sign: 14, lit: true, awning: 2 } : null);
+      wallGlowDraw();
       for (const [sx, o] of [[1, rowE[0][2]], [-1, rowW[rowW.length - 1][2]]]) {
-        const X = LOB.x + sx * STX.hw + sx * 0.01, hh = SHOPH.gf + (o.storeys - 1) * SHOPH.st + 1.03, y0 = GY_DRIVE, y1 = GY_DRIVE + hh;
+        const X = LOB.x + sx * STX.hw + sx * 0.01, hh = SHOPH.gf + (o.storeys - 1) * SHOPH.st + (o.par || 0.95) + 0.08, y0 = GY_DRIVE, y1 = GY_DRIVE + hh;
         vquadX(PAINTS[o.paint], X, ST.porch, SHOPH.near, y0, y1, -sx);
         const Xo = X - sx * 0.012, pz = ST.porch + 1.0;
         bar(mACBody, [X - sx * 0.08, y0 + 0.1, pz], [X - sx * 0.08, y1 - 0.2, pz], 0.05, 8);
@@ -6595,7 +6704,7 @@
         });
       }
       /* the street lamps' light on the far houses' faces (the picture's orange wash from below) */
-      for (let xx = -187.5; xx <= 187.5; xx += 25) pool(LOB.x + xx, GY_DRIVE + 5.0, SHOPH.far - 0.02, 12, 10, 0xffa860, 0.16, { parent: gL, rx: 0, ry: Math.PI, look: 'street' }); }
+      /* (R156: that wash was sixteen flat patches hung before the far row; the lamps' light is on both rows' own paint now, WALL55, and falls on their ledges, hoods and fins) */ }
     /* the lines: dashes between each side's two lanes, solid lines along both kerbs and the median */
     { const ly = GY_ROAD + 0.003;
       for (const zz of [(ST.road[0] + STX.medZ[0]) / 2, (STX.medZ[1] + ST.road[1]) / 2]) for (let xx = -333; xx < 333; xx += 9) floor(mLine, LOB.x + xx, zz - 0.07, LOB.x + xx + 3.0, zz + 0.07, ly);
