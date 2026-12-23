@@ -10,9 +10,9 @@ so the picture is kept for what is FAR, where a picture is right (nothing far mo
   * made from the picture SHARPENED TWICE OVER (Topaz, High Fidelity V3, on the picture's own first generation: src/props/refs/
     city9-a1-x2.png and city12-a1-x2.png, 7168 x 3072; its 9 px dark border patched from the original), written 4096 wide (a
     window shows its 110 degrees at 37 px a degree: a phone draws 27; 4096 is every phone's largest texture);
-  * only its rows down to VC of its height (the skyline, the towers, the blocks before them); from FADE0 to VC it dissolves into
-    the picture's own haze (its sky's colour low over the roofs), so its foot is haze where the street's own far end and the
-    mist before it meet it; everything nearer in the picture (the railway, the road, the roofs under the camera) is not in the file;
+  * only its rows down to VC of its height (the skyline, the towers, the blocks before them); about FADE0 it begins to dissolve into
+    the picture's own haze (its sky's colour low over the roofs), unevenly, as mist does, with wisps before the houses above
+    that, and by VC it is haze alone, so its foot is haze where the street's own far end and the mist before it meet it; everything nearer in the picture (the railway, the road, the roofs under the camera) is not in the file;
   * the sky above the picture laid over it in the same file as before (SKY rows: build 14), from the picture's own top row.
 
 b_world.js's cityBand hangs it round the LENS (it follows it: a far thing), drawn before everything else; its red aircraft lamps
@@ -98,9 +98,25 @@ for name, key in (('city9-a1', 'w55city9'), ('city12-a1', 'w55city12')):
     haze = np.median(skyrows.reshape(-1, 3), axis=0)
     HAZE[key] = [round(float(v), 5) for v in (lin(haze) * float(lin([0xd2])[0]))]
     v = (np.arange(Hp) + 0.5) / Hp * VC                      # each row's place in the whole picture
-    k = np.clip((v - FADE0) / (VC - FADE0), 0, 1); k = k * k * (3 - 2 * k)
+    # (R125.4, 23 Dec 2026: "some mist, atmospheric effects") THE FOOT IS MIST, NOT A LINE. It dissolved over one straight band of rows, and through a window
+    # the old town's houses ended on a ruled line with flat haze under them: a photograph laid on a fog bank. Now where it starts to give way WANDERS
+    # along the picture (a slow swell and a finer one: each column begins between 0.40 and 0.475 of the picture's height), it always ends at VC (the
+    # foot rows are haze alone, as the band's skirt needs), and WISPS of the same haze stand before the houses for a tenth of the height above that, long
+    # and low, thinning upward. Seeded: the same file every time
+    rm = np.random.default_rng(55021 + len(OUT))
+    def n1(n, sig):
+        x = ndimage.gaussian_filter1d(rm.standard_normal(n), sig, mode='wrap'); return x / (np.abs(x).max() + 1e-6)
+    start = FADE0 - 0.032 + 0.030 * n1(W_OUT, 230) + 0.013 * n1(W_OUT, 48)        # per column, in shares of the whole picture's height
+    start = np.minimum(start, VC - 0.035)
+    k = np.clip((v[:, None] - start[None, :]) / (VC - start[None, :]), 0, 1); k = k * k * (3 - 2 * k)
+    wisp = ndimage.gaussian_filter(rm.standard_normal((Hp // 2 + 4, W_OUT // 2)), (5.0, 46.0), mode=('nearest', 'wrap'))
+    wisp = wisp / (np.abs(wisp).max() + 1e-6)
+    wisp = np.asarray(Image.fromarray(((wisp + 1) * 127.5).astype(np.uint8)).resize((W_OUT, Hp), Image.BICUBIC)).astype(np.float32) / 127.5 - 1
+    up = np.clip((v - (FADE0 - 0.115)) / 0.125, 0, 1); up = up * up * (3 - 2 * up)   # nothing of it above 0.115 over the old line, all of it at the line
+    w = np.clip((wisp + 0.08) * 2.4, 0, 1) * 0.62 * up[:, None]
+    k = 1 - (1 - k) * (1 - w)
     k[-2:] = 1.0                                             # (the foot rows are haze alone: the band's skirt under them repeats the last)
-    pic = pic * (1 - k[:, None, None]) + haze[None, None, :] * k[:, None, None]
+    pic = pic * (1 - k[..., None]) + haze[None, None, :] * k[..., None]
     sky = make_sky(pic, W_OUT)
     full = np.concatenate([sky, pic], axis=0)
     out = Image.fromarray(np.clip(full + 0.5, 0, 255).astype(np.uint8), 'RGB')

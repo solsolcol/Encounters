@@ -55,6 +55,7 @@
     /* (build 17) parked on the street's near pavement past the porch: episode 4 chapter 1's underbone motorbike (v24.20, met
        under the first master's house); Bangkok's pavements are lined with the same kind */
     e4moto: 'e4c1 (v24.20): the underbone motorbike, parked on the hotel street\'s pavement',
+    w52bin: 'e5c2 (v30.0): the back lane\'s wheeled bin, on the hotel street\'s kerbs',
     /* (R33, the AAA pass's A4) the opening's traffic, both ways with its lamps lit: episode 4 chapter 1's night-traffic sedan
        and SUV, their lighter files (met in its taxi street and in episode 5 chapter 2's night traffic), tinted */
     e4sedanfar: 'e4c1 (v25.5): the night-traffic sedan, three of the cars moving on the hotel street in the opening, tinted',
@@ -3199,9 +3200,9 @@
        THINGS, read against what a Bangkok main road under the railway has: each pier's foot banded black and white as the kerbs are, a rain pipe down two of its
        faces; a steel fence down the median beside the piers (it stops people crossing under the railway), open at the two crossings; the crossings' stripes
        and their stop lines; an arrow in every lane; and on the kerbs, between the lamp posts and the poles, well clear of the porch's drive, the carts and
-       wherever anyone stands or walks: the city's green bins with their yellow lids, red fire hydrants, grey cable cabinets on their plinths. Each of those
+       wherever anyone stands or walks: wheeled bins, red fire hydrants, grey cable cabinets on their plinths. Each of those
        a solid, so the motion check reads a body or the cab in one. Traffic keeps left: the hotel's side runs toward +x */
-    { const mBin = M({ color: 0x2c6a3c, roughness: 0.62 }), mBinLid = M({ color: 0xd8b21c, roughness: 0.55 }), mHyd = M({ color: 0xa81e16, roughness: 0.5 }), mCab = M({ color: 0x858b90, roughness: 0.5, metalness: 0.35 });
+    { const mHyd = M({ color: 0xa81e16, roughness: 0.5 }), mCab = M({ color: 0x858b90, roughness: 0.5, metalness: 0.35 });
       const my = GY_ROAD + 0.18, ly = GY_ROAD + 0.0035, XING55 = [34, -58], fz = ST.rail + 1.55;
       for (let px = -200; px <= 200; px += 25) { const x = LOB.x + px;
         boxW(mKerbPaint, x, my + 0.45, ST.rail, 1.86, 0.9, 1.86, 15);
@@ -3226,15 +3227,17 @@
       /* the kerbs' things. Far kerb (the lamp posts' line): anywhere but where the uncle stands looking for a taxi; near kerb: only east of the drive and the
          parked motorbikes (the cab turns in across the kerb west of the porch, the carts and their tables stand west of that) */
       const zF = ST.road[1] + 0.55, zN = ST.drive[1] - 0.55;
-      const bin = (x, z) => { rbox(mBin, x, GY_DRIVE + 0.45, z, 0.5, 0.9, 0.5, 0.04); rbox(mBinLid, x, GY_DRIVE + 0.95, z, 0.54, 0.1, 0.54, 0.04); solidBox(0.56, 1.0, 0.56, x, GY_DRIVE + 0.5, z); };
+      /* the bins: episode 5 chapter 2's wheeled bin (a real model, WORLD_REUSE), its front to the pavement. A box in two colours stood here first and, from
+         beside it, read as a block of colour (v25.2) */
+      let nBin = 0; const bin = (x, z, ry) => { if (have('w52bin')) place('kerbBin' + (nBin++), 'w52bin', x, GY_DRIVE, z, ry, { parent: gL, h: 1.07 }); solidBox(0.62, 1.1, 0.78, x, GY_DRIVE + 0.55, z); };
       const hyd = (x, z) => { lathe(mHyd, [[0.0, 0], [0.11, 0], [0.11, 0.05], [0.085, 0.08], [0.085, 0.55], [0.11, 0.6], [0.09, 0.72], [0.03, 0.78], [0.0, 0.78]], x, GY_DRIVE, z, 12);
         bar(mHyd, [x - 0.17, GY_DRIVE + 0.42, z], [x + 0.17, GY_DRIVE + 0.42, z], 0.04, 8); solidBox(0.36, 0.8, 0.24, x, GY_DRIVE + 0.4, z); };
       const cab = (x, z) => { boxW(mConcrete, x, GY_DRIVE + 0.05, z, 1.0, 0.1, 0.48, 63 & ~32); rbox(mCab, x, GY_DRIVE + 0.75, z, 0.9, 1.3, 0.38, 0.03);
         for (const dx of [-0.2, 0.2]) boxW(mSteelDark, x + dx, GY_DRIVE + 1.2, z, 0.26, 0.1, 0.39, 63); solidBox(1.0, 1.4, 0.48, x, GY_DRIVE + 0.7, z); };
-      for (const x of [-181, -131, -68, -31, 31, 81, 131, 181]) bin(LOB.x + x, zF);
+      for (const [x, t] of [[-131, 0.1], [-68, -0.12], [-31, 0.06], [31, -0.08], [81, 0.14], [131, -0.05]]) bin(LOB.x + x, zF + 0.1, t);
       for (const x of [-156, -106, 44, 144]) hyd(LOB.x + x, zF);
       for (const x of [-194, -81, 19, 119]) cab(LOB.x + x, zF);
-      for (const x of [56, 106, 156]) bin(LOB.x + x, zN);
+      for (const [x, t] of [[56, 0.07], [106, -0.1]]) bin(LOB.x + x, zN - 0.1, Math.PI + t);
       for (const x of [69, 169]) hyd(LOB.x + x, zN);
       for (const x of [94, 144]) cab(LOB.x + x, zN); }
     flush(gLs);
@@ -3535,6 +3538,13 @@
       cityBlocks(gLs, blocks, 'the city round the street');
       cityLamps(gLs, lamps, "the city's far lamps");
       cityBlocks(gDn, towers, "the city's towers");
+      /* (R125.4, 23 Dec 2026) FROM A ROOM, A LOW ROOF WHERE A TOWER STANDS. The towers are the street's alone (above), so from a room their lots were holes: four
+         lots in ten near the hotel bare, the low blocks left standing alone on a lit plain (the twelfth floor's side view: one box in a field of lamps). Each
+         near tower's lot gets a low block of its own, drawn from a room only, so the city under a window is roofs wall to wall as a city's is. Its own stream
+         of numbers: nothing else of the city moves */
+      { const R2 = rng(55394), lows = towers.filter(b => b.y === GY_DRIVE && !b.ry && Math.hypot(b.x - LOB.x, b.z - ST.porch) < 240)
+          .map(b => Object.assign({}, b, { h: 10.5 + 8.5 * R2(), seed: R2(), crown: 0, lit: 0.08 + R2() * 0.2, tone: R2() * 0.6 }));
+        if (lows.length) UPONLY.push(cityBlocks(gLs, lows, "the city's low roofs, seen from a room")); WORLD_CITY.lows = lows.length; }
       cityLamps(gDn, lampsT, "the towers' lamps");
       cityFloor(gLs, LOB.x, GY_ROAD - 0.35, CZ, 3400, [CZ, 38], "the city's floor of lights");
       /* from a room: the built lamps as lights, and the traffic's */
