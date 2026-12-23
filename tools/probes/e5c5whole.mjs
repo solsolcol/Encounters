@@ -143,6 +143,18 @@ for (const id of ['hCase', 'hTable', 'hWindow']) await press(id, 2400000);
 await p.waitForFunction(() => window.__enc.getState() === 'cine', null, { timeout: 2400000, polling: 200 }).catch(() => {});
 await sleep(4000); await shot('mirror-a');
 await sleep(6000); await shot('mirror-b');
+/* HER FALL, the night's first quick moment, played as a player plays it (until 23 Dec 2026 this run stood at its START for ever and was read as a slow box): its words up, START pressed, the ring answered by one press
+   (MISS `mirror`: let run out), and its ANSWER read as it is DRAWN on the page and photographed twice: "Got it" and "Too late" had never once been seen, builds 152 to 169 (R99) */
+{ const missFall = (process.env.MISS || '').split(',').includes('mirror'), fx = () => p.evaluate(() => { const e = document.getElementById('evQuickFx'); if (!e || e.classList.contains('hide')) return null; const c = getComputedStyle(e), w = [...e.querySelectorAll('*')].filter(n => n.children.length === 0 && (n.textContent || '').trim()).map(n => { const r = n.getBoundingClientRect(), k = getComputedStyle(n); return { t: n.textContent.trim(), x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), o: +k.opacity }; }); return { shown: c.display !== 'none' && c.visibility !== 'hidden' && e.getClientRects().length > 0, w, cls: e.className }; });
+  let answered = false; for (;;) {
+    const r = await p.evaluate(() => { const E = window.__enc, d = E.kitDebug().event; return { st: E.getState(), k: d ? d.kind : null, brief: !!(d && d.briefing), t: d ? d.t : 0 }; });
+    if (r.st === 'decide') break;
+    if (r.k === 'timed' && r.brief) { await sleep(900); await shot('fall-words'); const B = await box('#evBtn'); if (B) { await at(B.x, B.y); log('START pressed, the fall'); } await sleep(300); continue; }
+    if (r.k === 'timed' && !answered && r.t > 0.25) { answered = true; await shot('fall-ring'); if (!missFall) { if (PHONE) await p.touchscreen.tap(195, 520); else await p.keyboard.press('e'); log('QUICK pressed, the fall'); }
+      await p.waitForFunction(() => { const e = document.getElementById('evQuickFx'); return !!e && !e.classList.contains('hide'); }, null, { timeout: 120000, polling: 'raf' }).catch(() => {}); const a = await fx(); await shot('fall-answer-1'); const b2 = await fx(); await shot('fall-answer-2');
+      log('THE FALL ANSWERED', JSON.stringify(a), '| a picture later', JSON.stringify(b2)); if (!(a && a.shown && a.w.some(q => q.w > 0 && q.h > 0))) fails.push('fall-answer'); }
+    await sleep(100); }
+}
 await p.waitForFunction(() => window.__enc.getState() === 'decide', null, { timeout: 2400000, polling: 300 });
 await sleep(1500); await shot('decide');
 log('decide:', await p.evaluate(() => document.getElementById('decide').innerText.replace(/\s+/g, ' ').slice(0, 500)));
@@ -233,7 +245,8 @@ while (Date.now() - t0 < 1000 * 60 * (VIRT ? 90 : 20)) {   // (VIRT: a page cloc
     if (MISS.has(dms === 1 ? 'dm' : 'dm2') && !D.moved && ms > 4200) { D.moved = true; await move(26); log('FLINCH at DON\'T MOVE', dms); await sleep(700); await shot('dontmove' + dms + '-flinch'); }
   } else if (r.kind === 'timed') {
     const Q = took['q' + quicks];
-    if (!Q.done) {
+    if (r.briefing) { if (!Q.go) { Q.go = true; await sleep(700); await tapEl('evBtn'); log('START pressed, a quick moment'); } }
+    else if (!Q.done) {
       const isDoor = K === 'A' && /P/.test(LEDGER) && quicks === 1, miss = isDoor ? MISS.has('door') : MISS.has('catch');
       /* (pressed first, then photographed: the ring closes in a second of the game's clock, and a picture taken first on
          this box took longer than that) */
