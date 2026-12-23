@@ -10135,3 +10135,16 @@ is touched again:
   four lots in ten were bare and the low blocks stood alone on a lit plain. Each such lot gets a low block drawn from a room only (its own stream of numbers: nothing else moves).
 - **BEFORE DRAWING A PROP, SEARCH THE ASSET LIST.** My kerb bins were rounded boxes in two colours; from beside them they read as blocks of colour (v25.2). The game already had a real
   wheeled bin (`w52bin`, e5c2), one mesh of 4,304 triangles: declared in WORLD_REUSE and placed.
+- **A GENERATED FACE'S TWO EYES ARE NOT PAINTED ALIKE: MEASURE EACH BEFORE CHANGING EITHER, AND BUILD BOTH TO ONE MEASURE** (v33.0 build 163, R139: "Why are left and right eyes not the
+  same size"). Each iris by a circle through its rim (only the rim points no lid cuts and no painted shade hides: with the lid-cut points in, one eye's circle came out 14 mm across);
+  each opening's height at its iris with the lower lid's line carried over any dip the generator drew round an iris's foot (with the dip counted, one eye read 0.4 mm taller than it
+  is). A change "by the same rule for each eye" (each raised to the same place on its own iris) made unequal eyes MORE unequal; one target for both, each eye moved by what it lacks.
+- **WHAT READS AS THE SIZE OF AN EYE IS ITS OUTLINE.** Taking a black line off the lids (build 160) left the paint under it exactly as it was and the eyes "very small": the line had
+  stood 1 to 2 mm over the eye. After any change to a face, lay it beside the one before in the same shot.
+- **A TEST THAT DRIVES ONE OF TWO THINGS THE GAME DRIVES TOGETHER SHOWS A FAULT THAT IS ITS OWN.** His lids are a shape AND a number the face's shader is told; my hook set the shape,
+  and three pictures showed an eye that would not shut. Drive the game's own function, or everything it writes.
+- **A FAULT THAT LOOKS NEW IS LAID BESIDE THE LIVE FILE BEFORE IT IS MENDED** (the notch at the shut lid's inner corner: live since build 160, the pink of the inner corner).
+- **LASHES UNDER A PIXEL ARE NOT THERE.** Thirty hairs 0.2 mm across show nothing at a film's distances; many soft hairs lying over one another read as lashes, and stay soft.
+- **THE SCENE LAB STANDS IN ITS FILM ONLY WHILE THE FILM LASTS**: a picture asked for near the film's end let it run out, and every picture after was of play behind a briefing
+  window. Ask the lab what it is in before reading its pictures; a lab that has left its film is started again.
+

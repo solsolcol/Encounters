@@ -11275,6 +11275,17 @@ What the baseline contains, by release:
   OWN: I ran the street on to 1,240 m as single pieces against a rule this project already had (v22.3: a long strip is laid in short lengths), and built 161 without photographing the
   road from a standing height; I read a half-float picture into a float array, got zeros, and for an hour took that for the fault. NOT SURE OF, said to him: the low blocks under a window
   are plain dark boxes; the crossings' stripes very bright; the other films that show the street or a window not yet photographed on 162.
+- **v33.0 build 163** (23 Dec 2026; BUILT AND CHECKED, its send waiting on his go-ahead as this is written; his R136, R138 and R139: "Zavier's default open eyes look very small now,
+  can you make his eyes bigger vertically?"; "He also looks like he dont have eyelashes. Add eyelashes but make sure they look softened. And add a very faint thin dark shading only
+  at the top and bottom of his eyes but not as excessive as previously"; "Why are left and right eyes not the same size"). MEASURED: the eye was never small in its shape; build 160
+  had taken off a black line the generator drew 1 to 2 mm over each eye, which had been read as the eye's outline, and the paint under it shows little over half of each iris; and
+  the two eyes were not painted alike (his right iris 0.8 mm lower in its opening, the lower lid dipping round its foot). AS BUILT (tools/face/eyetall.py, new; the recipe
+  masters/v33.0/people/faces.sh): both eyes to one measure, 1.8 mm taller (8.36 mm at the iris; the iris 12.3 mm, at one place in its opening); the iris laid again as a round thing
+  where the lid's paint hid it; the lower lid one smooth line; the plate under the new strip pushed straight back; a thin soft shade under the upper edge and a fainter one along the
+  lower; lashes that are seen (69 soft hairs to an eye, lying over one another), their line ending short of the corners. Only his near body's file changed. CHECKED in the game on
+  both screens; the other two faces byte for byte as shipped; booted; the motion check passed. MY OWN: the first cut raised each eye by a different amount and made them 9.4 and
+  8.3 mm, which he saw in my test picture before I had measured it; and my test of the blink showed an open eye three times because the hook never told the lids' paint. The whole
+  of it: docs/research/V33.0-EYELIDS.md section 5.
 
 ## The sheet, version by version
 
