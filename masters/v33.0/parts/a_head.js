@@ -336,7 +336,7 @@
       cardStill: 'DON’T MOVE: you held still', cardFlinch: 'DON’T MOVE: you moved {n} times', cardFlinch1: 'DON’T MOVE: you moved once',
       cardQuick: 'Quick moments in time: {n} of {m}',
       cardSeen: 'Seen with Spirit Vision: {n} of 3',
-      cardHer: 'Cheryl at the end: {s}', herStates: ['calm', 'shaken', 'frightened', 'gone home'],
+      cardHer: 'Cheryl at the end: {s}', herStates: ['calm', 'shaken', 'frightened'],
       cardBlack: 'You blacked out. It went on without you.',
       cardRank: 'Your night: {r}', cardRankBest: 'Your night: {r}. Your best: {b}',
       /* ANSWER IT (R28 and R29, 20 Dec 2026: the exchange's six held breaths made a knock-and-answer): its window's title and its

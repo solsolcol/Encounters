@@ -550,7 +550,7 @@
       cardStill: 'DON’T MOVE: you held still', cardFlinch: 'DON’T MOVE: you moved {n} times', cardFlinch1: 'DON’T MOVE: you moved once',
       cardQuick: 'Quick moments in time: {n} of {m}',
       cardSeen: 'Seen with Spirit Vision: {n} of 3',
-      cardHer: 'Cheryl at the end: {s}', herStates: ['calm', 'shaken', 'frightened', 'gone home'],
+      cardHer: 'Cheryl at the end: {s}', herStates: ['calm', 'shaken', 'frightened'],
       cardBlack: 'You blacked out. It went on without you.',
       cardRank: 'Your night: {r}', cardRankBest: 'Your night: {r}. Your best: {b}',
       /* ANSWER IT (R28 and R29, 20 Dec 2026: the exchange's six held breaths made a knock-and-answer): its window's title and its
@@ -10117,7 +10117,7 @@
            and air dip under it for a moment (bangDuck) */
         const pan = panTo(SPOT.bang.x, SPOT.bang.z), hit = BANG_HIT[bangAt.i % 3];
         bang55(1.0, pan);
-        room.blowAt = dayClock.t; room.shakeAt = dayClock.t + hit;
+        room.blowAt = dayClock.t; room.shakeAt = dayClock.t + hit; room.shakeK = 1;
         after(Math.max(0, hit - 0.1), () => { if (phase === 'room') sfx55('u55rattle', 0.8, pan); });   // (its own hit 0.1 s in)
         if (room.blows === 1) objectiveFor();
         /* (R55 to R57: after the second blow, his thought: he took it for her, next door, until it came again) */
@@ -10143,8 +10143,11 @@
         say('zv55r3');
         andThen(() => {
           const B9 = ROOMS.r914.bed, B6 = ROOMS.r916.bed;
-          after(HELLO.first, () => { if (live(run)) bang55(1.0, panTo(B9.x, B9.head)); });
-          for (const t of HELLO.hers) after(t, () => { if (live(run)) bang55(0.55, panTo(B6.x, B6.head)); });
+          /* (23 Dec 2026, R50 and R125's audit: "When it is banging, the mirror should shake, with a mirror shaking sound": these four never did. The first shakes his mirror hard, the three beyond the wall lightly) */
+          const blow = (v, pan, k) => { const hit = BANG_HIT[bangAt.i % 3]; bang55(v, pan); room.blowAt = dayClock.t; room.shakeAt = dayClock.t + hit; room.shakeK = k;
+            after(Math.max(0, hit - 0.1), () => { if (live(run)) sfx55('u55rattle', 0.8 * k, pan); }); };
+          after(HELLO.first, () => { if (live(run)) blow(1.0, panTo(B9.x, B9.head), 1); });
+          for (const t of HELLO.hers) after(t, () => { if (live(run)) blow(0.55, panTo(B6.x, B6.head), 0.45); });
           knockSoon(HELLO.knock);
         });
       };
@@ -10323,7 +10326,7 @@
       const s = dayClock.t - room.shakeAt;
       if (s < 0) return;
       if (s >= 0.9 || phase !== 'room') { room.shakeAt = 0; WORLD.mirrorAt('r914', 0); return; }
-      const k = 1 - s / 0.9; WORLD.mirrorAt('r914', k * k, dayClock.t, -1);
+      const k = 1 - s / 0.9; WORLD.mirrorAt('r914', k * k * (room.shakeK || 1), dayClock.t, -1);
     }
     /* (R48) how far the room's music and air are dipped under a blow: down over 0.3 s from its start, held to just past
        its hit, back over 1.2 s */
@@ -10363,6 +10366,8 @@
            his open door after the knock, the corridor; her room and the question as his */
         if (w === 'door') { want.cor = 0.45; want.ac = 0.25; want.room = 1; }
         else { want.ac = 0.5; want.city = phase === 'room' ? 0.32 - 0.22 * curt55.k : 0.1; want.room = 1; }
+        /* (R33's "music that follows the danger", 23 Dec 2026: it rose in the exchange only) while the banging goes on, the exchange's rising layer under the room's music, stronger the nearer he comes to it */
+        if (phase === 'room' && room.banging) want.rise = 0.12 + 0.48 * (1 - Math.min(1, Math.max(0, (distTo(SPOT.bang.x, SPOT.bang.z) - 0.9) / 3.6)));
         want.glim = glimK.hum;
       } else if (st === 'cine') {
         if (BEDS.film) { Object.assign(want, BEDS.film); fast = 0.35; } else hold = true;
@@ -10402,7 +10407,7 @@
       AMB55.next = dayClock.t + 16 + 14 * ambRnd();
     }
     /* the lines and sounds each phase can ask for, warmed as it begins (v10.2) */
-    const LINE_WARM = { room: /^zv55r[1-3]$/, hers: /^(ch55h[1-3]|zv55h[12])$/, ask: /^(zv55[A-D]|zv55v\d+)$/ };
+    const LINE_WARM = { room: /^zv55r[1-4]$/, hers: /^(ch55h[1-6]|zv55h[1-4])$/, ask: /^(zv55[A-D]|zv55v\d+)$/ };
     function warm(p) {
       if (!warmSounds) return;
       const list = Object.keys(LINES).filter(n => LINE_WARM[p] && LINE_WARM[p].test(n) && VOICED.has(n));
@@ -12203,7 +12208,9 @@
       return stubFilm('mirror', keys, [[0, 'LAMPS']], (t) => {
         FT55 = t; const C = cast.cheryl, Z = cast.zavier, out = t < pov;
         /* (M8) her room's air; his room's music giving way to the room's turn (THE EXCHANGE's low, struck layer) as the blows begin: the night's motif heard first here */
-        { const kk = smo(c01((t - T.b1) / 1.4)); bedsFilm({ ac: 0.4, city: 0.1, room: 1 - 0.7 * kk, xlow: 0.8 * kk, herb: 0.42 * kk }); }
+        /* (23 Dec 2026, R125's audit: that struck layer became his whispered chant at R28, and this film went on asking for it: he whispered under his own four lines, before anything had taken him, and the
+           room's music lay at 0.3 for half a minute, about -29 dBFS. The room's music stays now, the exchange's rising layer coming in under it with the blows) */
+        { const kk = smo(c01((t - T.b1) / 1.4)); bedsFilm({ ac: 0.4, city: 0.1, room: 1 - 0.25 * kk, rise: 0.4 * kk, herb: 0.42 * kk }); }
         WORLD.doorOpen(9, 916, 0);
         const said = (n, a = 0.25, b = 0.2) => Number.isFinite(T[n]) && t >= T[n] - a && t < T[n] + (SECS[n] || 2.5) - b;
         if (t < hg1) walkP(C, HERW, hg0, hg1, t, ryG, HS.ry);
@@ -12255,7 +12262,8 @@
       return stubFilm('mirrorB', keys, [[0, 'LAMPS']], (t) => {
         FT55 = t; const C = cast.cheryl, Z = cast.zavier, inn = t >= say || (!missed && t < T.ch55m2 + 1.15) || (missed && t >= T.ch55m3 - 0.25 && t < T.zv55m4 - 0.15);
         /* (M8, and the case's "familiar sensation": the room's struck layer thinning as the high white pad comes in under his thought) */
-        { const kk = smo(c01((t - T.close) / 3)); bedsFilm({ ac: 0.4 * (1 - 0.6 * kk), city: 0.1 * (1 - kk), room: 0.3 * (1 - kk), xlow: 0.8 * (1 - 0.5 * kk), xhigh: 0.55 * kk, herb: 0.42 }); }
+        /* (23 Dec 2026, R125's audit: as the film before it: no whisper; the room's music and the rising layer hold until the mirror's own music comes in with the rhythm) */
+        { const kk = smo(c01((t - T.close) / 3)), mm = 1 - smo(c01((t - T.rhythm + 0.4) / 1.8)); bedsFilm({ ac: 0.4 * (1 - 0.6 * kk), city: 0.1 * (1 - kk), room: 0.75 * mm, rise: 0.4 * mm, xhigh: 0.55 * kk, herb: 0.42 }); }
         WORLD.doorOpen(9, 916, 0);
         const said = (n) => Number.isFinite(T[n]) && t >= T[n] - 0.25 && t < T[n] + (SECS[n] || 2.5) - 0.2, there = t < T.rhythm;
         fallBlur(missed ? (t < FALL_LEFT() + 0.16 ? 1 : 0) : (t < 0.4 ? 0.6 : 0), missed ? 0.55 : 0.6);
@@ -13247,8 +13255,11 @@
        cracks the glass, costs him, and the knock it came before is gone. Each answer is named on its mark as it lands (PERFECT, GREAT, GOOD, TOO EARLY, MISSED) with its streak; a hit
        is a knuckle on the glass, a note higher for each in the streak, and the picture jumps toward it; a miss jolts the whole picture, reds its edges and lets the shape lunge.
        (The rounds' knocks never nearer than 0.23 s: two fingers' time, so each has a window of its own) */
-    const ROUND = { 1: [0, 0.6, 1.2], 2: [0, 0.5, 0.75, 1.25], 3: [0, 0.45, 0.7, 1.15, 1.6], 4: [0, 0.36, 0.6, 0.96, 1.32, 1.56],
-                    6: [0, 0.32, 0.56, 0.88, 1.12, 1.44, 1.68], 7: [0, 0.3, 0.53, 0.83, 1.06, 1.36, 1.59, 1.89] };
+    /* (R90 again, 23 Dec 2026, R125's audit: tapping at one steady rate of about 3 a second passed the later rounds one time in two (their gaps were near one pulse). Searched with the engine's own rules
+       (scratch b168/echo): quick knocks and long waits that share no pulse. Now ONE PHRASE that grows by a knock a round (knock-knock ... knock ... knock-knock-knock), its last round its own: steady tapping at any rate
+       from 1.5 to 8 a second passes the later rounds under one time in ten, a person 55 ms out 97 times in 100, as before. The first stays three even knocks: it teaches) */
+    const ROUND = { 1: [0, 0.6, 1.2], 2: [0, 0.28, 0.95, 1.62], 3: [0, 0.26, 0.92, 1.58, 1.84], 4: [0, 0.26, 0.92, 1.58, 1.84, 2.1],
+                    6: [0, 0.26, 0.92, 1.58, 1.84, 2.1, 2.52], 7: [0, 0.24, 0.48, 1.08, 1.68, 1.92, 2.16, 2.4] };
     const WORDS5 = { perfect: D.echoPerfect, great: D.echoGreat, good: D.echoGood }, sayAt = (j, text, tone, big) => { const p = S.films.markAt && S.films.markAt(j); if (p && K && K.pop) K.pop(text, { at: p, tone, big, secs: 0.85, rise: 26, key: 'mk' + j, cine: true }); };
     const RAP = ['u55rap1', 'u55rap2', 'u55rap3'], WALL = ['u55wall1', 'u55wall2', 'u55wall3'], TEP = ['u55tep1', 'u55tep2', 'u55tep3', 'u55tep4'];
     for (const i of [1, 2, 3, 4, 6, 7]) {
@@ -13385,12 +13396,11 @@
     step(T.lobby, () => { if (K && K.pulse) K.pulse(null); if (K && K.chill) K.chill(0, { secs: 0.3 }); if (K && K.hush) K.hush(0, { secs: 0.2 }); EX.zbT = 0; });
   }
   /* CHERYL AT THE END (the plan's 9.6: never a number on the screen; read by the card and the endings): from the answer
-     first (A calm, B shaken, C frightened, D gone home: she leaves in the morning), then a step worse for each thing she
-     went through: he said "Hello?" to the wall in front of her (H), she fell (X), he blacked out in front of her; never
-     "gone home" but in D, whose own story has her go */
+     first (A calm, B and D shaken, C frightened), then a step worse for each thing she went through: he said "Hello?" to the
+     wall in front of her (H), she fell (X), he blacked out in front of her. (R122, 23 Dec 2026: D said "gone home" of the
+     ending that was; now she writes that she will meet him in the lobby at nine) */
   function herState(k, L, REC) {
-    if (k === 'D') return 3;
-    return Math.min(2, { A: 0, B: 1, C: 2 }[k] + (L.has('H') ? 1 : 0) + (L.has('X') ? 1 : 0) + (REC && REC.black ? 1 : 0));
+    return Math.min(2, { A: 0, B: 1, C: 2, D: 1 }[k] + (L.has('H') ? 1 : 0) + (L.has('X') ? 1 : 0) + (REC && REC.black ? 1 : 0));
   }
   /* THE NIGHT, THE CARD (the plan's 9.6; CP6.3): opened over the ending's last picture, before its black (the film waits on
      it): the breaths let go in time, DON'T MOVE, the quick moments (catching her, the mirror, A's door), the glimpses, how
@@ -13808,8 +13818,10 @@
     }
     /* (M8) three blows, one side of her mirror shaking in its frame with each, the glass buzzing; the mark as her heel catches */
     { const sfx = api.sfx;
-      sfx(T.b1, 'u55bang2', 0.95); sfx(T.b1 + 0.05, 'u55bulge', 0.45);
-      sfx(T.b2, 'u55bang', 0.9); sfx(T.b3, 'u55bang3', 0.95); sfx(T.b3 + 0.05, 'u55bulge', 0.5);
+      /* (23 Dec 2026: each blow set so that its HIT falls as the glass shakes: two of the three takes hold their hit back 0.67 and 0.76 s (sound/picks.json `hit`; play has done so since R48) and were heard that
+         long after the mirror had moved; and with each the mirror's own rattle, its hit 0.1 s in: R50, "with a mirror shaking sound") */
+      sfx(T.b1 - 0.07, 'u55bang2', 0.95); sfx(T.b1 - 0.1, 'u55rattle', 0.7); sfx(T.b1 + 0.05, 'u55bulge', 0.45);
+      sfx(T.b2 - 0.67, 'u55bang', 0.9); sfx(T.b2 - 0.1, 'u55rattle', 0.75); sfx(T.b3 - 0.76, 'u55bang3', 0.95); sfx(T.b3 - 0.1, 'u55rattle', 0.8); sfx(T.b3 + 0.05, 'u55bulge', 0.5);
       sfx(T.trip, 'u55quick', 0.8); }
     /* (R32 and R33, 21 Dec 2026: the AAA pass's C4) her trip, the night's first quick moment, made big and taught where it comes */
     { const oq = { kind: 'timed', ring: true, demo: 'quick', at: stage.films.films.tripAt(), word: finePtr ? DATA.words.quickHerKey : DATA.words.quickHer,
@@ -13849,7 +13861,8 @@
       /* (CP8.4: the first of them 6.1 dB under the music at 0.8, past the 6 dB an effect may sit under the music it lands on;
          the three at the first film's own levels) */
       for (let i = 0, t = T.rhythm + 0.36; t < T.end - 0.4; i++, t += 1.43) {
-        if (i % 3 === 0) sfx(t, 'u55bang', 0.95); else if (i % 3 === 1) sfx(t, 'u55bang2', 0.9); else sfx(t, 'u55bang3', 0.95); }
+        if (i % 3 === 0) sfx(t - 0.67, 'u55bang', 0.95); else if (i % 3 === 1) sfx(t - 0.07, 'u55bang2', 0.9); else sfx(t - 0.76, 'u55bang3', 0.95);      // (each take's hit on the shake: 23 Dec 2026)
+        sfx(t - 0.1, 'u55rattle', i % 2 ? 0.5 : 0.62); }
       sfx(T.rhythm - 0.4, 'u55mmirror', 0.8);
       sfx(T.close, 'u55tone', 0.6);
       api.sfxFade(T.end - 1.6, T.end - 0.05, 'u55mmirror'); }

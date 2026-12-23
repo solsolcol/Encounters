@@ -1530,7 +1530,9 @@
       return stubFilm('mirror', keys, [[0, 'LAMPS']], (t) => {
         FT55 = t; const C = cast.cheryl, Z = cast.zavier, out = t < pov;
         /* (M8) her room's air; his room's music giving way to the room's turn (THE EXCHANGE's low, struck layer) as the blows begin: the night's motif heard first here */
-        { const kk = smo(c01((t - T.b1) / 1.4)); bedsFilm({ ac: 0.4, city: 0.1, room: 1 - 0.7 * kk, xlow: 0.8 * kk, herb: 0.42 * kk }); }
+        /* (23 Dec 2026, R125's audit: that struck layer became his whispered chant at R28, and this film went on asking for it: he whispered under his own four lines, before anything had taken him, and the
+           room's music lay at 0.3 for half a minute, about -29 dBFS. The room's music stays now, the exchange's rising layer coming in under it with the blows) */
+        { const kk = smo(c01((t - T.b1) / 1.4)); bedsFilm({ ac: 0.4, city: 0.1, room: 1 - 0.25 * kk, rise: 0.4 * kk, herb: 0.42 * kk }); }
         WORLD.doorOpen(9, 916, 0);
         const said = (n, a = 0.25, b = 0.2) => Number.isFinite(T[n]) && t >= T[n] - a && t < T[n] + (SECS[n] || 2.5) - b;
         if (t < hg1) walkP(C, HERW, hg0, hg1, t, ryG, HS.ry);
@@ -1582,7 +1584,8 @@
       return stubFilm('mirrorB', keys, [[0, 'LAMPS']], (t) => {
         FT55 = t; const C = cast.cheryl, Z = cast.zavier, inn = t >= say || (!missed && t < T.ch55m2 + 1.15) || (missed && t >= T.ch55m3 - 0.25 && t < T.zv55m4 - 0.15);
         /* (M8, and the case's "familiar sensation": the room's struck layer thinning as the high white pad comes in under his thought) */
-        { const kk = smo(c01((t - T.close) / 3)); bedsFilm({ ac: 0.4 * (1 - 0.6 * kk), city: 0.1 * (1 - kk), room: 0.3 * (1 - kk), xlow: 0.8 * (1 - 0.5 * kk), xhigh: 0.55 * kk, herb: 0.42 }); }
+        /* (23 Dec 2026, R125's audit: as the film before it: no whisper; the room's music and the rising layer hold until the mirror's own music comes in with the rhythm) */
+        { const kk = smo(c01((t - T.close) / 3)), mm = 1 - smo(c01((t - T.rhythm + 0.4) / 1.8)); bedsFilm({ ac: 0.4 * (1 - 0.6 * kk), city: 0.1 * (1 - kk), room: 0.75 * mm, rise: 0.4 * mm, xhigh: 0.55 * kk, herb: 0.42 }); }
         WORLD.doorOpen(9, 916, 0);
         const said = (n) => Number.isFinite(T[n]) && t >= T[n] - 0.25 && t < T[n] + (SECS[n] || 2.5) - 0.2, there = t < T.rhythm;
         fallBlur(missed ? (t < FALL_LEFT() + 0.16 ? 1 : 0) : (t < 0.4 ? 0.6 : 0), missed ? 0.55 : 0.6);

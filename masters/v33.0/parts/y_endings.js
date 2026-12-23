@@ -208,8 +208,11 @@
        cracks the glass, costs him, and the knock it came before is gone. Each answer is named on its mark as it lands (PERFECT, GREAT, GOOD, TOO EARLY, MISSED) with its streak; a hit
        is a knuckle on the glass, a note higher for each in the streak, and the picture jumps toward it; a miss jolts the whole picture, reds its edges and lets the shape lunge.
        (The rounds' knocks never nearer than 0.23 s: two fingers' time, so each has a window of its own) */
-    const ROUND = { 1: [0, 0.6, 1.2], 2: [0, 0.5, 0.75, 1.25], 3: [0, 0.45, 0.7, 1.15, 1.6], 4: [0, 0.36, 0.6, 0.96, 1.32, 1.56],
-                    6: [0, 0.32, 0.56, 0.88, 1.12, 1.44, 1.68], 7: [0, 0.3, 0.53, 0.83, 1.06, 1.36, 1.59, 1.89] };
+    /* (R90 again, 23 Dec 2026, R125's audit: tapping at one steady rate of about 3 a second passed the later rounds one time in two (their gaps were near one pulse). Searched with the engine's own rules
+       (scratch b168/echo): quick knocks and long waits that share no pulse. Now ONE PHRASE that grows by a knock a round (knock-knock ... knock ... knock-knock-knock), its last round its own: steady tapping at any rate
+       from 1.5 to 8 a second passes the later rounds under one time in ten, a person 55 ms out 97 times in 100, as before. The first stays three even knocks: it teaches) */
+    const ROUND = { 1: [0, 0.6, 1.2], 2: [0, 0.28, 0.95, 1.62], 3: [0, 0.26, 0.92, 1.58, 1.84], 4: [0, 0.26, 0.92, 1.58, 1.84, 2.1],
+                    6: [0, 0.26, 0.92, 1.58, 1.84, 2.1, 2.52], 7: [0, 0.24, 0.48, 1.08, 1.68, 1.92, 2.16, 2.4] };
     const WORDS5 = { perfect: D.echoPerfect, great: D.echoGreat, good: D.echoGood }, sayAt = (j, text, tone, big) => { const p = S.films.markAt && S.films.markAt(j); if (p && K && K.pop) K.pop(text, { at: p, tone, big, secs: 0.85, rise: 26, key: 'mk' + j, cine: true }); };
     const RAP = ['u55rap1', 'u55rap2', 'u55rap3'], WALL = ['u55wall1', 'u55wall2', 'u55wall3'], TEP = ['u55tep1', 'u55tep2', 'u55tep3', 'u55tep4'];
     for (const i of [1, 2, 3, 4, 6, 7]) {
@@ -346,12 +349,11 @@
     step(T.lobby, () => { if (K && K.pulse) K.pulse(null); if (K && K.chill) K.chill(0, { secs: 0.3 }); if (K && K.hush) K.hush(0, { secs: 0.2 }); EX.zbT = 0; });
   }
   /* CHERYL AT THE END (the plan's 9.6: never a number on the screen; read by the card and the endings): from the answer
-     first (A calm, B shaken, C frightened, D gone home: she leaves in the morning), then a step worse for each thing she
-     went through: he said "Hello?" to the wall in front of her (H), she fell (X), he blacked out in front of her; never
-     "gone home" but in D, whose own story has her go */
+     first (A calm, B and D shaken, C frightened), then a step worse for each thing she went through: he said "Hello?" to the
+     wall in front of her (H), she fell (X), he blacked out in front of her. (R122, 23 Dec 2026: D said "gone home" of the
+     ending that was; now she writes that she will meet him in the lobby at nine) */
   function herState(k, L, REC) {
-    if (k === 'D') return 3;
-    return Math.min(2, { A: 0, B: 1, C: 2 }[k] + (L.has('H') ? 1 : 0) + (L.has('X') ? 1 : 0) + (REC && REC.black ? 1 : 0));
+    return Math.min(2, { A: 0, B: 1, C: 2, D: 1 }[k] + (L.has('H') ? 1 : 0) + (L.has('X') ? 1 : 0) + (REC && REC.black ? 1 : 0));
   }
   /* THE NIGHT, THE CARD (the plan's 9.6; CP6.3): opened over the ending's last picture, before its black (the film waits on
      it): the breaths let go in time, DON'T MOVE, the quick moments (catching her, the mirror, A's door), the glimpses, how

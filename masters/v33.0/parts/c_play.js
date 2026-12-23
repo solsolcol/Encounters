@@ -283,7 +283,7 @@
            and air dip under it for a moment (bangDuck) */
         const pan = panTo(SPOT.bang.x, SPOT.bang.z), hit = BANG_HIT[bangAt.i % 3];
         bang55(1.0, pan);
-        room.blowAt = dayClock.t; room.shakeAt = dayClock.t + hit;
+        room.blowAt = dayClock.t; room.shakeAt = dayClock.t + hit; room.shakeK = 1;
         after(Math.max(0, hit - 0.1), () => { if (phase === 'room') sfx55('u55rattle', 0.8, pan); });   // (its own hit 0.1 s in)
         if (room.blows === 1) objectiveFor();
         /* (R55 to R57: after the second blow, his thought: he took it for her, next door, until it came again) */
@@ -309,8 +309,11 @@
         say('zv55r3');
         andThen(() => {
           const B9 = ROOMS.r914.bed, B6 = ROOMS.r916.bed;
-          after(HELLO.first, () => { if (live(run)) bang55(1.0, panTo(B9.x, B9.head)); });
-          for (const t of HELLO.hers) after(t, () => { if (live(run)) bang55(0.55, panTo(B6.x, B6.head)); });
+          /* (23 Dec 2026, R50 and R125's audit: "When it is banging, the mirror should shake, with a mirror shaking sound": these four never did. The first shakes his mirror hard, the three beyond the wall lightly) */
+          const blow = (v, pan, k) => { const hit = BANG_HIT[bangAt.i % 3]; bang55(v, pan); room.blowAt = dayClock.t; room.shakeAt = dayClock.t + hit; room.shakeK = k;
+            after(Math.max(0, hit - 0.1), () => { if (live(run)) sfx55('u55rattle', 0.8 * k, pan); }); };
+          after(HELLO.first, () => { if (live(run)) blow(1.0, panTo(B9.x, B9.head), 1); });
+          for (const t of HELLO.hers) after(t, () => { if (live(run)) blow(0.55, panTo(B6.x, B6.head), 0.45); });
           knockSoon(HELLO.knock);
         });
       };
@@ -489,7 +492,7 @@
       const s = dayClock.t - room.shakeAt;
       if (s < 0) return;
       if (s >= 0.9 || phase !== 'room') { room.shakeAt = 0; WORLD.mirrorAt('r914', 0); return; }
-      const k = 1 - s / 0.9; WORLD.mirrorAt('r914', k * k, dayClock.t, -1);
+      const k = 1 - s / 0.9; WORLD.mirrorAt('r914', k * k * (room.shakeK || 1), dayClock.t, -1);
     }
     /* (R48) how far the room's music and air are dipped under a blow: down over 0.3 s from its start, held to just past
        its hit, back over 1.2 s */
@@ -529,6 +532,8 @@
            his open door after the knock, the corridor; her room and the question as his */
         if (w === 'door') { want.cor = 0.45; want.ac = 0.25; want.room = 1; }
         else { want.ac = 0.5; want.city = phase === 'room' ? 0.32 - 0.22 * curt55.k : 0.1; want.room = 1; }
+        /* (R33's "music that follows the danger", 23 Dec 2026: it rose in the exchange only) while the banging goes on, the exchange's rising layer under the room's music, stronger the nearer he comes to it */
+        if (phase === 'room' && room.banging) want.rise = 0.12 + 0.48 * (1 - Math.min(1, Math.max(0, (distTo(SPOT.bang.x, SPOT.bang.z) - 0.9) / 3.6)));
         want.glim = glimK.hum;
       } else if (st === 'cine') {
         if (BEDS.film) { Object.assign(want, BEDS.film); fast = 0.35; } else hold = true;
@@ -568,7 +573,7 @@
       AMB55.next = dayClock.t + 16 + 14 * ambRnd();
     }
     /* the lines and sounds each phase can ask for, warmed as it begins (v10.2) */
-    const LINE_WARM = { room: /^zv55r[1-3]$/, hers: /^(ch55h[1-3]|zv55h[12])$/, ask: /^(zv55[A-D]|zv55v\d+)$/ };
+    const LINE_WARM = { room: /^zv55r[1-4]$/, hers: /^(ch55h[1-6]|zv55h[1-4])$/, ask: /^(zv55[A-D]|zv55v\d+)$/ };
     function warm(p) {
       if (!warmSounds) return;
       const list = Object.keys(LINES).filter(n => LINE_WARM[p] && LINE_WARM[p].test(n) && VOICED.has(n));

@@ -155,8 +155,10 @@
     }
     /* (M8) three blows, one side of her mirror shaking in its frame with each, the glass buzzing; the mark as her heel catches */
     { const sfx = api.sfx;
-      sfx(T.b1, 'u55bang2', 0.95); sfx(T.b1 + 0.05, 'u55bulge', 0.45);
-      sfx(T.b2, 'u55bang', 0.9); sfx(T.b3, 'u55bang3', 0.95); sfx(T.b3 + 0.05, 'u55bulge', 0.5);
+      /* (23 Dec 2026: each blow set so that its HIT falls as the glass shakes: two of the three takes hold their hit back 0.67 and 0.76 s (sound/picks.json `hit`; play has done so since R48) and were heard that
+         long after the mirror had moved; and with each the mirror's own rattle, its hit 0.1 s in: R50, "with a mirror shaking sound") */
+      sfx(T.b1 - 0.07, 'u55bang2', 0.95); sfx(T.b1 - 0.1, 'u55rattle', 0.7); sfx(T.b1 + 0.05, 'u55bulge', 0.45);
+      sfx(T.b2 - 0.67, 'u55bang', 0.9); sfx(T.b2 - 0.1, 'u55rattle', 0.75); sfx(T.b3 - 0.76, 'u55bang3', 0.95); sfx(T.b3 - 0.1, 'u55rattle', 0.8); sfx(T.b3 + 0.05, 'u55bulge', 0.5);
       sfx(T.trip, 'u55quick', 0.8); }
     /* (R32 and R33, 21 Dec 2026: the AAA pass's C4) her trip, the night's first quick moment, made big and taught where it comes */
     { const oq = { kind: 'timed', ring: true, demo: 'quick', at: stage.films.films.tripAt(), word: finePtr ? DATA.words.quickHerKey : DATA.words.quickHer,
@@ -190,7 +192,8 @@
       /* (CP8.4: the first of them 6.1 dB under the music at 0.8, past the 6 dB an effect may sit under the music it lands on;
          the three at the first film's own levels) */
       for (let i = 0, t = T.rhythm + 0.36; t < T.end - 0.4; i++, t += 1.43) {
-        if (i % 3 === 0) sfx(t, 'u55bang', 0.95); else if (i % 3 === 1) sfx(t, 'u55bang2', 0.9); else sfx(t, 'u55bang3', 0.95); }
+        if (i % 3 === 0) sfx(t - 0.67, 'u55bang', 0.95); else if (i % 3 === 1) sfx(t - 0.07, 'u55bang2', 0.9); else sfx(t - 0.76, 'u55bang3', 0.95);      // (each take's hit on the shake: 23 Dec 2026)
+        sfx(t - 0.1, 'u55rattle', i % 2 ? 0.5 : 0.62); }
       sfx(T.rhythm - 0.4, 'u55mmirror', 0.8);
       sfx(T.close, 'u55tone', 0.6);
       api.sfxFade(T.end - 1.6, T.end - 0.05, 'u55mmirror'); }
