@@ -447,7 +447,7 @@ LASHN, LASHW, LASHA, LASHLINE, LASHLA = (float(os.environ.get(k_, '1')) for k_ i
 #  LASHTAPER: how much shorter and finer a hair is at the span's very ends (0.75: a quarter of its length), growing to its full length a seventh of the way in, so the fringe
 #  runs out to nothing instead of stopping; LASHFADE: how soon a hair pales toward its tip (0.7 as it was; more: sooner, a softer tip). Unset, every face is made as it was.)
 LASHSPAN = [float(v_) for v_ in os.environ['LASHSPAN'].split(',')] if os.environ.get('LASHSPAN') else None; LASHTAPER = float(os.environ.get('LASHTAPER', '0')); LASHFADE = float(os.environ.get('LASHFADE', '0.7'))
-LASHF, LASHSIDE = float(os.environ.get('LASHF', '6.8')), int(os.environ.get('LASHSIDE', '3')); hs_ = np.random.RandomState(23)      # (EYESHAPE: how far the longest lash stands out of the lid, mm; and which hairs have a second blade, seen from the side: one in so many)
+LASHF, LASHSIDE = float(os.environ.get('LASHF', '6.8')), int(os.environ.get('LASHSIDE', '2'))      # (EYESHAPE: how far the longest lash stands out of the lid, mm; and which hairs have a second blade, seen from the side: one in so many)
 LASHENDS = float(os.environ.get('LASHENDS', '0.03'))      # (how far in from each painted corner the line of the roots begins, as a share of the eye's width: at 0.03 it runs out to both corners as a hair's line, a drawn flick where the edge falls steeply)
 rs = np.random.RandomState(7)
 # THE LIDS CLOSE AS PAINT ON THE FACE'S OWN SKIN (22 Dec 2026, Chad, R128 to R135 of docs/V33.0-E5C5-PLAN.md; the method and where it comes from: docs/research/V33.0-EYELIDS.md).
@@ -456,8 +456,8 @@ rs = np.random.RandomState(7)
 # where the eye is paint. NOTHING MOVES AND NOTHING IS LAID OVER THE FACE: the skin's own shader repaints the skin, from two small sheets made here by lidatlas.py (which says how).
 #   lashRoot(E): where the lashes' roots stand, along the eye's painted upper edge (eyeEdge), and what the skin there does in every shape.
 #   lidSheets:   the two sheets (LIDSHEET the paint, LIDDATA the numbers), and at the paint's foot the lashes' own cards' swatches.
-#   lashes(E):   the open eye's lashes, cards on a piece of their own (`l`) with the paint sheet as their own: a soft line along the lid's edge and soft tapering hairs, brown,
-#                lit as the skin is. They stay on the open lid's edge: the shader fades them out as the lid comes down and draws the closing lid's lashes itself.
+#   lashes(E):   the lashes, cards on a piece of their own (`l`) with the paint sheet as their own: a soft line along the lid's edge and soft tapering hairs, brown,
+#                lit as the skin is. One set, riding the lid's edge from open to shut (R165).
 from scipy.ndimage import gaussian_filter, gaussian_filter1d, maximum_filter, map_coordinates
 from scipy.interpolate import LinearNDInterpolator, NearestNDInterpolator
 import lidatlas as LA
@@ -500,6 +500,7 @@ def lidLift(ES):
     gy, gx = np.gradient(gaussian_filter(Hs, 0.5 * sg), 1 / K); nf = np.dstack([-gx, gy, np.ones((H, W))]); nf /= np.linalg.norm(nf, axis=2, keepdims=True)          # (rows run DOWN the face: a height that grows with the row grows downward)
     def at(F_, x, y):                                  # a field read at places on the face
         c = np.stack([(Y1 - y) * K - 0.5, (x - X0) * K - 0.5]); return map_coordinates(F_, c, order=1, mode='nearest')
+    global HSHUT; HSHUT = lambda x, y: at(Hs, np.asarray(x, float), np.asarray(y, float))      # (the height of the shut lid at a place: the lashes ride on it)
     zw = np.zeros(nu); zw[inv] = A['pos'][:, 2]; x, y = U[:, 0], U[:, 1]; inr = fru & (x > X0) & (x < X1) & (y > Y0) & (y < Y1) & (free & used); w = np.where(inr, at(wz, x, y), 0.0)
     dz = np.where(w > 0.02, np.clip(at(Hs, x, y) - zw, 0, 0.0060), 0.0); MD[:, mi['blink'], 2] = dz
     ncl = np.stack([at(nf[..., c], x, y) for c in range(3)], 1)
@@ -508,7 +509,7 @@ def lidLift(ES):
     for E in ES: k = (dz > 1e-6) & ((x < mid) == ((E['edge'][2] + E['edge'][3]) / 2 < mid)); print('lid lift: the eye\'s hollow comes forward by', round(float(dz[k].max()) * 1000, 2), 'mm at the most,', round(float(dz[k].mean()) * 1000, 2), 'on average, over', int(k.sum()), 'points')
     print('lid lift: the light\'s normals turned on', int((np.linalg.norm(dn, axis=1) > 0.02).sum()), 'points, by', round(float(np.degrees(2 * np.arcsin(np.clip(np.linalg.norm(dn, axis=1).max() / 2, 0, 1)))), 0), 'degrees at the most')
     return dn
-LB = dict(BW=LA.PW, H=LA.TH, y0=LA.PH + 8 + LA.SH)       # where the lashes' cards' swatches lie in the paint sheet: its last LA.CB rows, a hair's from the left edge, the line's beside it
+LB = dict(BW=LA.PW, H=LA.TH, y0=LA.PH + 8)       # where the lashes' cards' swatches lie in the paint sheet: its last LA.CB rows, a hair's from the left edge, the line's beside it
 def lidSheets(ES):
     from PIL import Image as _I3
     outP, outD = os.environ.get('LIDSHEET'), os.environ.get('LIDDATA')
@@ -518,7 +519,7 @@ def lidSheets(ES):
     # (R148, R149: the closed lid is filled from the sheet WITHOUT a shade painted on the lid's own skin, where there is one, EDGETEX; lidatlas.py build says why. The lashes'
     #  own colour is the clean skin's too. With no such sheet both are the sheet as it ships, as they were)
     TLc = np.asarray(_I3.open(os.environ['EDGETEX']).convert('RGB'), np.float32) / 255 if os.environ.get('EDGETEX') else None
-    S = LA.build(Dd, TL if TLc is None else TLc, LASHK, None if TLc is None else TL); tone = S['TSC'][S['TSC'].sum(1) > 0].mean(0)
+    S = LA.build(Dd, TL if TLc is None else TLc, None if TLc is None else TL); tone = S['TSC'][S['TSC'].sum(1) > 0].mean(0)
     # THE CARDS' PAINT: left, a hair (dark brown at its root, paler and fading out to its tip, soft at both sides); beside it, the line of their roots (soft at both edges).
     # Brown, never black: the skin's own dark, a third of the lid's tone
     dark = tone * np.array([0.30, 0.27, 0.26]); pale = tone * np.array([0.62, 0.56, 0.52]); hh, hw = 24, 56; a_ = np.linspace(0, 1, hh)[:, None]; b_ = np.linspace(0, 1, hw)[None]
@@ -528,13 +529,13 @@ def lidSheets(ES):
     P8, D8 = LA.sheets(S, band); _I3.fromarray(P8, 'RGBA').save(outP); _I3.fromarray(D8, 'RGB').save(outD); print('the lids as paint:', outP, P8.shape[1], 'x', P8.shape[0], 'and', outD, D8.shape[1], 'x', D8.shape[0])
     if os.environ.get('LIDPREVIEW'): _I3.fromarray((np.clip(np.vstack([LA.composite(P8, D8, S['base'], b) for b in (0.0, 0.14, 0.4, 0.7, 1.0)]), 0, 1) * 255 + 0.5).astype(np.uint8)).save(os.environ['LIDPREVIEW']); print('   seen straight on, without light (open, 14 %, 40 %, 70 %, shut):', os.environ['LIDPREVIEW'])
 def lashes(E):                                         # the open eye's: the soft line of their roots along the lid's edge, and each hair a blade of three triangles, up and out, longer to the outer corner
-    S_ = E['shell']; xg, yr, zr, xa, xb = S_['xg'], S_['top'], S_['zr'], S_['xa'], S_['xb']; wE = xb - xa; V, UVl, T, RX, BD = [], [], [], [], []; BW, Hh, y0 = LB['BW'], LB['H'], LB['y0']
+    S_ = E['shell']; xg, yr, zr, xa, xb = S_['xg'], S_['top'], S_['zr'], S_['xa'], S_['xb']; wE = xb - xa; V, UVl, T, RX, EL = [], [], [], [], []; BW, Hh, y0 = LB['BW'], LB['H'], LB['y0']
     hu = lambda a: (4 + a * 56 + 0.5) / BW; hv = lambda b: (y0 + 4 + b * 23 + 0.5) / Hh; lu = lambda a: (64 + 4 + a * 56 + 0.5) / BW
     # the line first (it is drawn under the hairs): half a millimetre deep with its soft edges, thinning to nothing at both corners
     xs = np.linspace(xa + LASHENDS * wE, xb - LASHENDS * wE, 34)
     for i, x in enumerate(xs):
         y, z = float(np.interp(x, xg, yr)), float(np.interp(x, xg, zr)); tk = 0.5 * 0.00052 * LASHLINE * float(np.clip((min(x - xa, xb - x) - (LASHENDS - 0.03) * wE) / (0.16 * wE), 0, 1)) ** 0.7
-        V += [np.array([x, y - tk, z + 0.00008]), np.array([x, y + tk, z + 0.00020])]; UVl += [[lu(i / 33), hv(0)], [lu(i / 33), hv(1)]]; RX += [x] * 2; BD += [np.zeros(3)] * 2
+        V += [np.array([x, y - tk, z + 0.00008]), np.array([x, y + tk, z + 0.00020])]; UVl += [[lu(i / 33), hv(0)], [lu(i / 33), hv(1)]]; RX += [x] * 2; EL += [np.nan] * 2
     for i in range(len(xs) - 1): a, b, c_, d_ = 2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 3; T += [[a, c_, b], [b, c_, d_]]
     n = int(40 * min(1.0, 0.45 + 0.55 * LASHK) * LASHN); outer = E['s']; nrm = lambda d: np.asarray(d, float) / np.linalg.norm(d)
     for i in range(n):
@@ -544,23 +545,30 @@ def lashes(E):                                         # the open eye's: the sof
         x = xa + wE * u
         root = np.array([x, float(np.interp(x, xg, yr)), float(np.interp(x, xg, zr)) + 0.00024])
         L = LASHK * (3.2 + 2.9 * o_ ** 0.8 - 1.0 * np.clip((o_ - 0.92) / 0.08, 0, 1)) * mm * rs.uniform(0.78, 1.08) * (0.6 + 0.4 * np.clip(o_ / 0.12, 0, 1)) * (0.55 + 0.45 * np.clip(min(u, 1 - u) / 0.14, 0, 1)) * tp; fan = outer * (o_ - 0.42) * 0.95 + rs.uniform(-0.12, 0.12)
-        d0, d1 = nrm([fan * 0.8, 0.10, 1.0]), nrm([fan, 0.95, 0.55]); e0, e1 = nrm([fan * 0.8, -0.70, 0.66]), nrm([fan, -0.93, 0.34]); sx = np.array([0.00021 * LASHW * (0.55 + 0.45 * tp), 0, 0])      # (a hair is 0.4 mm of paint across, soft at both sides: about 0.2 mm seen)
-        mid = d0 * L * 0.42; tip = mid + d1 * L * 0.60; mids = e0 * L * 0.42; tips = mids + e1 * L * 0.60          # (from its root: with the eye open; and as it hangs with the lid shut)
+        d0, d1 = nrm([fan * 0.8, 0.10, 1.0]), nrm([fan, 0.95, 0.55]); sx = np.array([0.00021 * LASHW * (0.55 + 0.45 * tp), 0, 0])      # (a hair is 0.4 mm of paint across, soft at both sides: about 0.2 mm seen)
+        mid = d0 * L * 0.42; tip = mid + d1 * L * 0.60          # (from its root)
         if EYESHAPE:                                   # (3b, R162: real lashes stand 7 to 9 mm out of the lid. From in front each hair is where it was, its root, its middle and its tip; what it gains is all toward the lens: out of the lid's edge, a little under its line, and turning up)
-            # (at exactly a quarter turn, every hair of one length and one bow lay over the next: one solid wedge. A hair's place from in front is the line from its root to its tip and nothing else, so along that
-            #  line each may stand out its own way: its own length toward the lens, its own bow; and what is seen from the side is finer, and pale at its end. hs_: a stream of their own, so the front stays as it was)
-            f_ = L / (LASHK * 5.6 * mm); zt = LASHF * mm * float(np.clip(f_, 0.25, 1.15)) * hs_.uniform(0.62, 1.12); bw_ = hs_.uniform(1.15, 3.0); ts_ = (0.0, 0.36, 0.70, 1.0); q_ = [np.array([tip[0] * t_ ** 1.1, tip[1] * t_ ** bw_, zt * (1.12 * t_ - 0.12 * t_ ** 2)]) for t_ in ts_]
+            f_ = L / (LASHK * 5.6 * mm); zt = LASHF * mm * float(np.clip(f_, 0.25, 1.15)); q_ = [np.zeros(3), np.array([tip[0] * 0.30, tip[1] * 0.10, zt * 0.42]), np.array([tip[0] * 0.66, tip[1] * 0.42, zt * 0.80]), np.array([tip[0], tip[1], zt])]; hw_ = [1.0, 0.86, 0.60, 0.10]; vv_ = [0.0, 0.34, 0.70, 1.0]; e_ = np.arctan2(tip[1], zt)
             for side_ in ((0, 1) if i % LASHSIDE == 0 else (0,)):
-                k = len(V); hw_ = (1.0, 0.86, 0.60, 0.10) if side_ == 0 else (0.62, 0.50, 0.32, 0.04); vv_ = ts_ if side_ == 0 else (0.10, 0.46, 0.82, 1.0)
+                k = len(V)
                 for j_, (c_, h_, v_) in enumerate(zip(q_, hw_, vv_)):
-                    t_ = q_[min(j_ + 1, 3)] - q_[max(j_ - 1, 0)]; w_ = sx * h_ if side_ == 0 else np.array([0, t_[2], -t_[1]]) / max(np.hypot(t_[1], t_[2]), 1e-9) * sx[0] * h_; V += [root + c_ - w_, root + c_ + w_]; BD += [np.zeros(3)] * 2; UVl += [[hu(0.5 - 0.5 * h_), hv(v_)], [hu(0.5 + 0.5 * h_), hv(v_)]]; RX += [x] * 2
+                    t_ = q_[min(j_ + 1, 3)] - q_[max(j_ - 1, 0)]; w_ = sx * h_ if side_ == 0 else np.array([0, t_[2], -t_[1]]) / max(np.hypot(t_[1], t_[2]), 1e-9) * sx[0] * h_ * 0.8; V += [root + c_ - w_, root + c_ + w_]; EL += [e_] * 2; UVl += [[hu(0.5 - 0.5 * h_), hv(v_)], [hu(0.5 + 0.5 * h_), hv(v_)]]; RX += [x] * 2
                 for j_ in range(3): a_, b_, c_, d_ = k + 2 * j_, k + 2 * j_ + 1, k + 2 * j_ + 2, k + 2 * j_ + 3; T += [[a_, b_, c_], [b_, d_, c_]]
             continue
-        k = len(V); V += [root - sx, root + sx, root + mid - sx * 0.7, root + mid + sx * 0.7, root + tip]; BD += [np.zeros(3), np.zeros(3), mids - mid, mids - mid, tips - tip]
+        k = len(V); V += [root - sx, root + sx, root + mid - sx * 0.7, root + mid + sx * 0.7, root + tip]; EL += [np.arctan2(tip[1], tip[2])] * 5
         UVl += [[hu(0), hv(0)], [hu(1), hv(0)], [hu(0.15), hv(0.42)], [hu(0.85), hv(0.42)], [hu(0.5), hv(1)]]; T += [[k, k + 1, k + 2], [k + 1, k + 3, k + 2], [k + 2, k + 3, k + 4]]; RX += [x] * 5
     RX = np.array(RX); at = lambda a: np.stack([np.interp(RX, xg, a[:, c]) for c in range(a.shape[1])], 1); M = np.zeros((len(V), len(MORPHS), 3))
     for nm in ('lidUp', 'browUp', 'worry', 'smile'): M[:, mi[nm]] = at(S_['om'][:, mi[nm]])
-    # (the blink shape moves nothing of them: they are the OPEN lid's, and the shader lets them go as the lid comes down)
+    # ONE SET OF LASHES, FROM OPEN TO SHUT (23 Dec 2026, Chad, R165 of docs/V33.0-E5C5-PLAN.md: "Why as he blinks the lashes go missing?"). These were the OPEN lid's alone: let go as the
+    # lid came down, while the shader drew a second set, flat lines of paint, on the closing lid. Now every hair and the line of their roots ride the lid's real edge: the edge comes
+    # straight down the eye from its painted line to where the lids meet (lidatlas.py: a place v of the way down is under the lid at a blink of v), lying on the shut lid's own surface, and each
+    # hair turns about its root as it goes: up and forward open, straight forward half way, forward and a little down shut, its length and its curve its own all the way. Two shapes
+    # carry it, for a turn is no straight line: `blink`, from open to shut; and in the slot of `press` (a lip's shape, nothing of a lid's) what is to be added half way, which the
+    # game's shader lays by 4 b (1 - b) (c_cast.js lashHook): three moments exact, and all between them within a tenth of a millimetre
+    RX_, EL_ = np.array(RX), np.array(EL); V0 = np.array(V); ro = np.stack([RX_, np.interp(RX_, xg, yr), np.interp(RX_, xg, zr)], 1); of = V0 - ro; ys_ = np.minimum(np.interp(np.clip(RX_, xa, xb), *E['B']), np.interp(np.clip(RX_, xa, xb), *E['edge'][:2]) - 0.0006) - 0.00010
+    def lashAt(b):
+        r_ = ro.copy(); r_[:, 1] = ro[:, 1] + (ys_ - ro[:, 1]) * b; r_[:, 2] = HSHUT(r_[:, 0], r_[:, 1]) + 0.00020 if b > 0 else ro[:, 2]; a_ = np.where(np.isnan(EL_), 0.0, (np.nan_to_num(EL_) + np.radians(25.0)) * b); o_ = of.copy(); o_[:, 1] = of[:, 1] * np.cos(a_) - of[:, 2] * np.sin(a_); o_[:, 2] = of[:, 1] * np.sin(a_) + of[:, 2] * np.cos(a_); return r_ + o_
+    P1, PH_ = lashAt(1.0), lashAt(0.5); M[:, mi['blink']] = P1 - V0; M[:, mi['press']] = PH_ - (V0 + P1) / 2
     nn = at(S_['nsk']); nn /= np.maximum(np.linalg.norm(nn, axis=1, keepdims=True), 1e-9); jc = np.clip(np.round((RX - xg[0]) / (xg[-1] - xg[0]) * NU_).astype(int), 0, NU_)
     return dict(pos=np.array(V), uv=np.array(UVl), tri=np.array(T), nor=nn, m=M, jo=S_['jo'][jc], we=S_['we'][jc])
 RECT = np.array([min(E['x0'] for E in EYES) - 0.014, max(E['x1'] for E in EYES) + 0.014, float(np.mean([E['cy'] for E in EYES])) - 0.014, float(np.mean([E['cy'] for E in EYES])) + 0.020])      # the flat rectangle of the face the lids' sheets cover (x0, x1, y0, y1)

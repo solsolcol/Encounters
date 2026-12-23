@@ -22,8 +22,6 @@ rep(W,"transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })
       "      /* (FRAMES, 23 Dec 2026: they were summed. From a lens low over the road, looking along it, a row of thirty signs lies on one line: thirty dim streaks made one sheet of pure white\n"
       "         beside the car ahead. A point of a wet road shows the one light that is mirrored in it: the brightest of what lies over it is kept, so nothing piles up) */\n"
       "      if (ONEPASS) m.forceSinglePass = true; mats.push(m);\n      const zr =",'19 the road')
-# ---------------- the bus and the tuk-tuks: their level picked from where they ARE (each was judged by the spot it was loaded on: near the lens it was drawn in its far level, its paint torn into shards)
-rep(W,"stand(R.key, 0, 0, 0, R.turn || 0, { parent: g, done:","stand(R.key, 0, 0, 0, R.turn || 0, { parent: g, moves: true, done:",'the bus its near level near')
 # ---------------- 20 · in the morning the road is dry light, no signs lying in it
 rep(W,"const e = E.y - GY_ROAD, lk = lightK('street') *","const e = E.y - GY_ROAD, dayK = lookNameW === 'MORNING' ? 0.1 : 1, lk = dayK * lightK('street') *",'20 the road by day')
 rep(W,"k *= s.own ? (RMIR.on ? smo(c01((e - 1.1) / 2.6)) : 1) : lk;","k *= s.own ? (RMIR.on ? smo(c01((e - 1.1) / 2.6)) : 1) * dayK : lk;",'20 the lamps by day')
@@ -47,5 +45,11 @@ rep(Y,"(a phone goes with her: its narrow picture stood on the empty floor until
 rep(Y,"'glass6', E6(6.58, 1.50, 2.12),","'glass6', E6(6.63, 1.50, 2.12),",'MB both whole')
 # ---------------- 19 · the lobby floor not burnt white by the doors: its polish mirrored the engine's little studio lamp (measured there at 194 183 168; every lamp of the lobby off in turn, nothing changed; the polish down: 172 133 100)
 rep(W,"const mStone = M({ map: wPic(wStone(55014), 2.4, 2.4), roughness: 0.16, metalness: 0.1, emissive: 0x0c0a08 });","const mStone = M({ map: wPic(wStone(55014), 2.4, 2.4), roughness: 0.16, metalness: 0.1, emissive: 0x0c0a08, envMapIntensity: 0.25 });     // (FRAMES, 23 Dec 2026: at 1 the polish gave back the reflection picture's own lamp as a white sheet on the floor inside the doors)",'19 the floor')
+# ---------------- 22 · the second mirror film: not one size of single after another: him past her shoulder as he asks if she is hurt, then her face, close
+rep(Y,"'him', E6(6.42, 1.52, 1.60), hisF, [40, 31], E6(6.38, 1.52, 1.59), hisF, [38, 29], {}),","'him', E6(6.19, 1.57, 2.16), E6(4.86, 1.50, 1.50), [47, 34], E6(6.12, 1.57, 2.12), E6(4.86, 1.51, 1.50), [44, 32], { p: [null, E6(4.80, 1.49, 1.42), null, E6(4.80, 1.50, 1.42)] }),",'MB him past her')
+rep(Y,"'her', E6(4.55, 1.58, 0.80), herF, [40, 31], E6(4.61, 1.57, 0.84), herF, [37, 28.5], {}));\n      }","'her', E6(4.72, 1.55, 0.92), herF, [36, 27], E6(4.80, 1.55, 0.97), herF, [32, 24], {}));\n      }",'MB her close')
+rep(Y,"'two', E6(6.45, 1.18, 3.72), E6(5.42, 1.10, 1.60), [58, 42], E6(6.40, 1.18, 3.64), E6(5.42, 1.11, 1.60), [56, 40], { focus: false }","'two', E6(6.45, 1.18, 3.72), E6(5.42, 1.10, 1.60), [63, 42], E6(6.40, 1.18, 3.64), E6(5.42, 1.11, 1.60), [61, 40], { focus: false }",'MB two whole')
+# ---------------- 19 · the arrival: her head whole beside her window on a phone
+rep(Y,"'arrive', CW([0.50, 1.27, 0.62]), CW([-1.2, 1.17, 0.86]), [50, 40], CW([0.46, 1.27, 0.64]), CW([-1.2, 1.17, 0.86]), [48, 38.5], { focus: false }","'arrive', CW([0.50, 1.27, 0.62]), CW([-1.2, 1.17, 0.86]), [52, 40], CW([0.46, 1.27, 0.64]), CW([-1.2, 1.17, 0.86]), [51, 38.5], { focus: false, p: [null, CW([-1.2, 1.17, 0.99]), null, CW([-1.2, 1.17, 1.02])] }",'19 the arrival')
 for f,s in T.items(): open(P+f,'w',encoding='utf-8').write(s)
 print('written',len(T),'files in',P)

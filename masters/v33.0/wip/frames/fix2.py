@@ -38,8 +38,8 @@ rep(W,"    /* a flat card of painted light lying on a surface or standing in the
 # ---------------- 20 · the breakfast table not burnt white in the morning; 20 and 10 · SEVEN IN THE MORNING OUTSIDE
 rep(W,"      lathe(mWhite, [[0.0, 0], [0.4, 0], [0.4, 0.03], [0.0, 0.03]], tx, 0.72, tz, 28);","      lathe(mTableTop, [[0.0, 0], [0.4, 0], [0.4, 0.03], [0.0, 0.03]], tx, 0.72, tz, 28);",'20 the table')
 rep(W,"    for (const [tx, tz] of BREAKFAST) {\n","    const mTableTop = M({ color: 0x8f8a80, roughness: 0.5, metalness: 0 });     // (FRAMES, 23 Dec 2026: white laminate stood at 255 of 255 in the window's light: a grey one reads as white there)\n    for (const [tx, tz] of BREAKFAST) {\n",'20 its paint')
-rep(W,"place('bkPlate', 'w51plate', tx, top, tz - 0.2, 0, { parent: gL, h: 0.024 });",
-      "place('bkPlate', 'w51plate', tx, top, tz - 0.2, 0, { parent: gL, h: 0.024, done: (m) => m.traverse(q => { if (q.isMesh) { q.material = [].concat(q.material).map(a => { const b = a.clone(); if (b.color) b.color.multiplyScalar(0.62); mats.push(b); return b; }); if (q.material.length === 1) q.material = q.material[0]; } }) });",'20 the plate')
+rep(W,"place('bkPlate', 'w51plate', tx, top, tz - 0.2, 0, { parent: gLin, h: 0.024 });",
+      "place('bkPlate', 'w51plate', tx, top, tz - 0.2, 0, { parent: gLin, h: 0.024, done: (m) => m.traverse(q => { if (q.isMesh) { q.material = [].concat(q.material).map(a => { const b = a.clone(); if (b.color) b.color.multiplyScalar(0.62); mats.push(b); return b; }); if (q.material.length === 1) q.material = q.material[0]; } }) });",'20 the plate')
 rep(W,"    let lookNameW = 'ROOM';\n","""    let lookNameW = 'ROOM';
     /* (FRAMES, 23 Dec 2026, read from the pictures of the two mornings, ending C's lobby and ending D's breakfast table, "7:12" on his phone: a day's sky over a street still lit for the
        night, its windows, its neon and its lamps) SEVEN IN THE MORNING OUTSIDE: whatever in the street shines by itself (every self-lit paint in the street's own groups and nowhere
@@ -50,7 +50,7 @@ rep(W,"    let lookNameW = 'ROOM';\n","""    let lookNameW = 'ROOM';
     const DAY55 = { self: 0.38, paint: 1.55, high: 1.7, room: 0.16, far: 6.0 };
     let NIGHTLIT = null, dayW = false;
     function nightLit() { const inS = new Set(), out = new Set(); gL.traverse(o => { if (!o.material || !(o.isMesh || o.isPoints)) return; let st = false; for (let p = o; p; p = p.parent) if (p === gLs) { st = true; break; } for (const m of [].concat(o.material)) if (m && (m.isMeshBasicMaterial || m.isMeshStandardMaterial) && m.color) (st ? inS : out).add(m); });
-      for (const m of [mShopIn, mSignLit, mNeon, mTube, mCross, mCrossBox, mWinLit, mShopGlow, mSodium]) { inS.add(m); out.delete(m); }
+      for (const m of [mShopIn, mSignLit, mNeon, mTube, mCross, mCrossBox, mWinLit, mSodium]) { inS.add(m); out.delete(m); }
       return [...inS].filter(m => !out.has(m)).map(m => ({ m, c: m.color.clone(), k: m.isMeshBasicMaterial ? DAY55.self : DAY55.paint })); }
     function dayOut(on) {
       if (on === dayW) return; dayW = on; if (!NIGHTLIT) NIGHTLIT = nightLit();
@@ -58,11 +58,11 @@ rep(W,"    let lookNameW = 'ROOM';\n","""    let lookNameW = 'ROOM';
       ROOM55.k.value = on ? DAY55.room : 1; WALL55.k.set(1.0, on ? 0 : 1.0, on ? DAY55.high : 0.5, on ? 0.06 : 1.0); CITYK.k.w = on ? 0.06 : 1; CITYK.g.y = on ? DAY55.far : 1;
     }
 """,'20 the morning')
-rep(W,"      lookNameW = name;\n","      lookNameW = name; dayOut(name === 'MORNING');\n",'20 with the look')
+rep(W,"      lookNameW = name; if (hvKit.v) hvKit.v.U.k.value.y = lightK('street');","      lookNameW = name; dayOut(name === 'MORNING'); if (hvKit.v) hvKit.v.U.k.value.y = lightK('street');",'20 with the look')
 rep(H,"bg: 0xb4c4d6, fog: [0xc8d0d8, 0.0024],","bg: 0xb4c4d6, fog: [0xccd4dc, 0.0105],     // (FRAMES, 23 Dec 2026: 0.0024; the morning's haze over the road, so the far row stands back in it)",'20 the haze')
 # (the street's cars on any clock: a third word, the way they go round on it, for a film that is not the opening)
 rep(W,"    function streetTraffic(t, J) {\n","    /* `loop`: (FRAMES, 23 Dec 2026) the metres of road after which a car comes round again, for a film on another clock than the opening's: the two mornings' street was empty */\n    function streetTraffic(t, J, loop) {\n",'20 traffic')
-rep(W,": null) : LOB.x + R.x0 + R.dir * R.v * t;",": null) : loop ? LOB.x + (((({ red: 68, suv: 20, bus: 112, white: 10, tuk: 95 })[R.name] || 0) + R.dir * (R.lane === 'C' ? 9.5 : 11.5) * t) % loop + loop * 1.5) % loop - loop / 2 : LOB.x + R.x0 + R.dir * R.v * t;",'20 its loop')
+rep(W,": null) : LOB.x + R.x0 + R.dir * R.v * t;",": null) : loop ? LOB.x + (((({ red: 68, suv: 20, bus: 112, rider2: 44, white: 10, delivery: 52, tuk: 95 })[R.name] || 0) + R.dir * (R.lane === 'C' ? 9.5 : 11.5) * t) % loop + loop * 1.5) % loop - loop / 2 : LOB.x + R.x0 + R.dir * R.v * t;",'20 its loop')
 # ---------------- 19 · the taxi's map
 rep(W,"    const cabMat = (extra) => new THREE.ShaderMaterial(Object.assign({\n","""    /* (FRAMES, 23 Dec 2026) THE MAP ON ITS SCREEN GOES WITH THE RIDE: it said "350 m" and "1.2 km" with the cab standing at the hotel's doors. Two more pictures of it, side by side on one sheet
        (drawn once here, on the chip before the film: nothing is uploaded on the way), and which shows a number: 0 the cabin's own, 1 the turn in, 2 there. `CAB.navK` */
@@ -110,9 +110,9 @@ rep(Y,"keys.push(keyAt(T.after, 'after', eyeC(-0.578, 0.127, 1.7), SEATC, { cut:
       "        const ASL = [CC[0], 0.99, CC[2] + 0.10], TOD = [LOB.x + 0.55, 1.42, WORLD.place.ST.porch + 0.5];\n"
       "        keys.push(...SH(T.after, tu0, 'after', eyeC(1.44, 0.58, 0.80), ASL, [40, 30], eyeC(1.26, 0.50, 0.78), ASL, [37, 28], { focus: false }),\n"
       "                  ...SH(tu0, Math.max(T.end, tu1 + 0.1), 'dawn', eyeC(-1.00, 0.62, 1.42), TOD, [56, 44], eyeC(-0.92, 0.54, 1.45), [TOD[0], 1.48, TOD[2]], [53, 42], { focus: false })); }",'10 asleep, and the doors')
-# (the two mornings' street, and the lobby's nights before them, have their cars and their people: v30.0, R49)
+# (the two mornings' street has its cars and its people, the lobby's nights before them their cars: v30.0, R49)
 rep(Y,"        if (t < T.lobby || (t >= T.after && k !== 'C')) hideF(cast.clerk);\n",
-      "        if (t < T.lobby || (t >= T.after && k !== 'C')) hideF(cast.clerk);\n        { const st = t >= T.lobby && (t < T.after || k === 'C' || k === 'D') ? t : null; if (WORLD.streetTraffic) WORLD.streetTraffic(st, null, 150); if (WORLD.streetPeople) WORLD.streetPeople(st); }\n",'20 people and cars')
+      "        if (t < T.lobby || (t >= T.after && k !== 'C')) hideF(cast.clerk);\n        { const st = t >= T.lobby && (t < T.after || k === 'C' || k === 'D') ? t : null; if (WORLD.streetTraffic) WORLD.streetTraffic(st, null, 150); if (WORLD.streetPeople) WORLD.streetPeople(t >= T.after ? st : null); }\n",'20 people and cars')
 rep(Y,"camera.rotation.z += Math.sin(u * 23) * 0.03 * k0; camera.rotation.y = Math.sin(u * 17 + 0.7) * 0.05 * k0;\n      }, () => { F1.eyesOn = null; hideF(cast.zavier);","camera.rotation.z += Math.sin(u * 23) * 0.03 * k0; camera.rotation.y = Math.sin(u * 17 + 0.7) * 0.05 * k0;\n      }, () => { F1.eyesOn = null; if (WORLD.streetTraffic) WORLD.streetTraffic(null); if (WORLD.streetPeople) WORLD.streetPeople(null); hideF(cast.zavier);",'20 and gone with the film')
 for f,s in T.items(): open(P+f,'w',encoding='utf-8').write(s)
 print('written',len(T),'files in',P)

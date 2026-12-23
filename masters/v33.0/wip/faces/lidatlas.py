@@ -11,6 +11,8 @@
 #                                                 membrane: it meets the paint round it exactly, so it has no edge). Alpha: where it is laid.
 #                                    then 8 rows: the colour of the lid's own skin just over the lashes, column by column (what first
 #                                                 shows as a lid comes down is that skin, still in the brow's shade)
+#                                    then SR rows: the shade painted on the open lid's own skin, by its height over the lid's edge (0 to DR), column by column: what it leaves of the skin's
+#                                                 light, 1 where there is none. It goes down with the edge (R165: left behind on the brow's side, a half shut lid was a pale strip under it)
 #                                    then CB rows: the lashes' own swatches (facerig.py)
 #   the DATA sheet (numbers, linear) R: how far down the eye a place is (0 on the open lid's edge, 1 where the lids meet; stored v/2 + 1/4)
 #                                    G: how far the lid travels at that column (mm / 16)   B: across the eye, 0 at the nose's corner, 1 at the ear's
@@ -26,8 +28,9 @@ from PIL import Image
 import scipy.sparse as sp
 from scipy.sparse.linalg import spsolve
 from scipy.ndimage import gaussian_filter, gaussian_filter1d, median_filter, grey_closing
-PW, PH, DW, DH, CB = 1024, 320, 512, 160, 32            # the paint's rectangle; the data's rectangle; a band for the lashes' own cards (facerig.py)
-TH = PH + 8 + CB; LAYOUT = [PH / TH, (PH + 4) / TH]      # the paint sheet's rows, as the game's shader is told them (the file's own `lid` extras)
+PW, PH, DW, DH, SR, CB = 1024, 320, 512, 160, 32, 32    # the paint's rectangle; the data's rectangle; the lid's own shade; a band for the lashes' own cards (facerig.py)
+DR = 0.008                                              # how high over the lid's edge the shade's rows reach (metres)
+TH = PH + 8 + SR + CB; LAYOUT = [PH / TH, (PH + 4) / TH, (PH + 8.5) / TH, (SR - 1) / TH]      # the paint sheet's rows, as the game's shader is told them (the file's own `lid` extras)
 LIDSKIN = 0.6                                           # how much of a closed lid's colour is the clean skin's own (the rest drawn in from round the eye)
 LIDFADE = 0.0040                                        # over how many metres the lid's paint runs out into the skin over it (at 2.6 mm a lid lighter than his brow's underside showed its outline)
 smo = lambda x: (lambda t: t * t * (3 - 2 * t))(np.clip(x, 0, 1))
@@ -69,7 +72,7 @@ def build(D, T, T2=None):
     low = np.stack([median_filter(base[..., c], size=(max(3, int(0.0011 * ky) | 1), max(3, int(0.0011 * kx) | 1))) for c in range(3)], 2)        # (a lash, a speck: not what a lid is filled from)
     env = gaussian_filter(np.stack([grey_closing(low[..., c], size=(int(0.0030 * ky) | 1, int(0.0030 * kx) | 1)) for c in range(3)], 2), (0.0006 * ky, 0.0006 * kx, 0))      # (the skin with every thin dark thing closed over: a lash, the fold's line, a speck at a corner)
     lumE = env @ [0.3, 0.6, 0.1]; gr = base - gaussian_filter(base, (0.0012 * ky, 0.0012 * kx, 0)); rs_ = np.random.RandomState(5)
-    base2, env2 = base, env
+    base2 = base
     if T2 is not None:
         base2, _ = flat(D, T2, W, H); low2 = np.stack([median_filter(base2[..., c], size=(max(3, int(0.0011 * ky) | 1), max(3, int(0.0011 * kx) | 1))) for c in range(3)], 2)
         env2 = gaussian_filter(np.stack([grey_closing(low2[..., c], size=(int(0.0030 * ky) | 1, int(0.0030 * kx) | 1)) for c in range(3)], 2), (0.0006 * ky, 0.0006 * kx, 0))
@@ -82,7 +85,7 @@ def build(D, T, T2=None):
     for E in EY:
         xa, xb = float(E['xa']), float(E['xb']); own = (xs < mid) == ((xa + xb) / 2 < mid); xc = np.clip(xs, xa, xb); opn |= own[None] & (Yg < np.interp(xc, E['ex'], E['ey'])[None] + 0.0008) & (Yg > np.interp(xc, E['bx'], E['by'])[None] - 0.0008) & (xs[None] > xa - 0.0008) & (xs[None] < xb + 0.0008)
     skin = gaussian_filter(np.stack([grey_closing(np.where(opn, 0, low[..., c]), size=(int(0.012 * ky) | 1, int(0.012 * kx) | 1)) for c in range(3)], 2), (0.0015 * ky, 0.0015 * kx, 0))
-    Tc = base.copy(); Az = np.zeros((H, W), np.float32); V = np.full((H, W), 3.0, np.float32); Hm = np.zeros((H, W), np.float32); SU = np.zeros((H, W), np.float32); TS = np.zeros((W, 3), np.float32); TSC = np.zeros((W, 3), np.float32); info = []
+    Tc = base.copy(); Az = np.zeros((H, W), np.float32); V = np.full((H, W), 3.0, np.float32); Hm = np.zeros((H, W), np.float32); SU = np.zeros((H, W), np.float32); TSC = np.zeros((W, 3), np.float32); RS = np.ones((SR, W, 3), np.float32); info = []
     for E in EY:
         xa, xb = float(E['xa']), float(E['xb']); own = (xs < mid) == ((xa + xb) / 2 < mid); xc = np.clip(xs, xa, xb); R = np.interp(xc, E['ex'], E['ey']) + 0.00040; B = np.minimum(np.interp(xc, E['bx'], E['by']), R - 0.0006) - 0.00010
         u = (xs - xa) / (xb - xa); uc = np.clip(u, 0, 1); su = uc if E['s'] > 0 else 1 - uc; hh = np.maximum(R - B, 0.0006)
@@ -112,10 +115,10 @@ def build(D, T, T2=None):
         Tc = np.where(zone[..., None], Tc * lit[..., None] + grain[..., None] * np.array([1.0, 0.92, 0.86]), Tc)
         a = smo((top[None] - Yg) / LIDFADE) * ((1 - ob[None]) * smo((Yg - B[None]) / 0.00030 + 0.5) + ob[None] * smo((Yg - foot[None]) / 0.0035)) * side[None]; Az = np.where(own[None], np.maximum(Az, a * (Yg < top[None]) * (Yg > foot[None] - 0.00015)), Az)
         V = np.where(own[None], vv * (1 - ob[None]) - 0.5 * ob[None], V); Hm = np.where(own[None], hh[None], Hm); SU = np.where(own[None], su[None], SU)
-        for en_, nm_ in ((env2, 'TS'), (env, 'TSC')):          # (the lid's own skin just over the lashes: as the sheet ships, for the lid's edge as it starts down; and clean, for the lashes' own colour)
-            ts = np.stack([np.median(np.stack([en_[np.clip(((Y1 - (R + d)) * ky).astype(int), 0, H - 1), np.arange(W), c] for d in (0.0008, 0.0012, 0.0016, 0.0020)], 0), 0) for c in range(3)], 1); ts = gaussian_filter1d(ts, 0.0012 * kx, axis=0, mode='nearest')
-            if nm_ == 'TS': TS = np.where(own[:, None], ts, TS)
-            else: TSC = np.where(own[:, None], ts, TSC)
+        # (the lid's own skin just over the lashes, clean: what comes down first, and the lashes' own colour)
+        ts = np.stack([np.median(np.stack([env[np.clip(((Y1 - (R + d)) * ky).astype(int), 0, H - 1), np.arange(W), c] for d in (0.0008, 0.0012, 0.0016, 0.0020)], 0), 0) for c in range(3)], 1); ts = gaussian_filter1d(ts, 0.0012 * kx, axis=0, mode='nearest'); TSC = np.where(own[:, None], ts, TSC)
+        if T2 is not None:                                     # (the shade on it, by its height over the edge: the sheet as it ships over the sheet without)
+            q_ = np.clip(base2 / np.maximum(base, 1e-3), 0, 1); q_ = gaussian_filter(q_, (0.0002 * ky, 0.0003 * kx, 0)); r_ = np.stack([q_[np.clip(((Y1 - (R + DR * i / (SR - 1))) * ky).astype(int), 0, H - 1), np.arange(W)] for i in range(SR)], 0); RS = np.where(own[None, :, None], r_, RS)
         info.append((round((xb - xa) * 1000, 1), round(float(hh.max()) * 1000, 1)))
     if T2 is not None:
         # IS ANYTHING OF THAT SHADE LEFT WITH THE EYE SHUT? MEASURED, every run (the same two messages, read again in the game's own shader: shut, a place over the open
@@ -127,10 +130,10 @@ def build(D, T, T2=None):
         left0 = float(((1 - Az) * shd).max()); n0 = int((((1 - Az) * shd) > 0.02).sum())
         print('lids as paint: with the eye shut, of the shade on the lid\'s own skin', round(left0 * 100, 1), '% of the skin\'s brightness shows at the most (over 2 % on', n0, 'px of the sheet)')
     print('lids as paint: the eyes', [i[0] for i in info], 'mm wide; the lid travels', [i[1] for i in info], 'mm at the most; the sheet', W, 'x', H, '=', round(kx / 1000, 1), 'x', round(ky / 1000, 1), 'px a mm')
-    return dict(base=base2, Tc=Tc, Az=Az, V=V, Hm=Hm, SU=SU, TS=TS, TSC=TSC)
+    return dict(base=base2, Tc=Tc, Az=Az, V=V, Hm=Hm, SU=SU, TSC=TSC, RS=RS)
 def sheets(S, band=None):                              # the two files the game reads (band: CB rows of the lashes' cards' own swatches, laid at the paint sheet's foot from its left)
-    paint = np.zeros((TH, PW, 4), np.float32); paint[:PH, :, :3] = S['Tc']; paint[:PH, :, 3] = S['Az']; paint[PH:PH + 8, :, :3] = S['TS'][None]; paint[PH:PH + 8, :, 3] = 1
-    if band is not None: paint[PH + 8:, :band.shape[1]] = band
+    paint = np.zeros((TH, PW, 4), np.float32); paint[:PH, :, :3] = S['Tc']; paint[:PH, :, 3] = S['Az']; paint[PH:PH + 8, :, :3] = S['TSC'][None]; paint[PH + 8:PH + 8 + SR, :, :3] = S['RS']; paint[PH:PH + 8 + SR, :, 3] = 1
+    if band is not None: paint[PH + 8 + SR:, :band.shape[1]] = band
     f = PW // DW; ds = lambda a: a.reshape(DH, PH // DH, DW, f).mean((1, 3)); data = np.zeros((DH, DW, 3), np.float32); data[..., 0] = np.clip((ds(np.clip(S['V'], -1.0, 3.0)) + 1.0) / 4.0, 0, 1); data[..., 1] = np.clip(ds(S['Hm']) / 0.016, 0, 1); data[..., 2] = ds(S['SU'])
     return (np.clip(paint, 0, 1) * 255 + 0.5).astype(np.uint8), (np.clip(data, 0, 1) * 255 + 0.5).astype(np.uint8)
 def composite(P8, D8, base, b):                        # THE GAME'S SHADER, line for line (c_cast.js lidHook): base is the skin's own paint straight on (PH x PW); b the blink
@@ -140,10 +143,11 @@ def composite(P8, D8, base, b):                        # THE GAME'S SHADER, line
         return (im[y0, x0] * (1 - fx) + im[y0, x1] * fx) * (1 - fy) + (im[y1, x0] * (1 - fx) + im[y1, x1] * fx) * fy
     qx, qy = np.meshgrid((np.arange(W) + 0.5) / W, (np.arange(H) + 0.5) / H); rp = PH / TH                     # q: the place in the rect (0..1, y down)
     pt = tx(P, qx, qy * rp); dt = tx(Dd, qx, qy); ts = tx(P, qx, np.full_like(qy, (PH + 4) / TH))[..., :3]
-    v = dt[..., 0] * 4.0 - 1.0; hm = dt[..., 1] * 0.016; su = dt[..., 2]
-    t = smo((b - 0.08) / 0.62); e = 0.00014 / np.maximum(hm, 0.0006); rev = 1 - smo((v - (b - e)) / (2 * e)); up = smo((-v + 0.03) / 0.06)
-    col = ts * (1 - t) + pt[..., :3] * t; col = col * (1 - up[..., None]) + pt[..., :3] * up[..., None]; k = pt[..., 3] * (rev * (1 - up) + t * up) * (b > 0.004)
-    out = base * (1 - k[..., None]) + col * k[..., None]
+    v = dt[..., 0] * 4.0 - 1.0; hm = dt[..., 1] * 0.016; on = float(b > 0.004)
+    t = smo((b - 0.08) / 0.62); e = 0.00014 / np.maximum(hm, 0.0006); rev = 1 - smo((v - (b - e)) / (2 * e)); up = smo((-v + 0.03) / 0.06)[..., None]; sh_ = lambda d: tx(P, qx, (PH + 8.5 + np.clip(d / DR, 0, 1) * (SR - 1)) / TH)[..., :3]; near = smo((v + 1.0) / 0.25)[..., None]
+    r0 = 1 + (sh_(np.maximum(-v, 0) * hm) - 1) * near; r1 = (1 + (sh_((b - v) * hm * (1 + b)) - 1) * near) ** (1 - 0.45 * b)          # (the shade the sheet has at this place, taken off; and the shade the lid's edge, come down, has there: at b 0 the same number)
+    kU = (pt[..., 3] * t)[..., None]; kL = (pt[..., 3] * rev)[..., None]; over = (base / np.maximum(r0, 0.05) * (1 - kU) + pt[..., :3] * kU) * r1; lid = base * (1 - kL) + (ts * (1 - t) + pt[..., :3] * t) * r1 * kL
+    out = base * (1 - on) + (lid * (1 - up) + over * up) * on
     d = (v - b) * hm; inl = (v > -0.95) & (v < 2.9) & (hm > 0.0007)
     sh = 0.20 * np.exp(-np.maximum(d, 0) / 0.0009) * (d > 0) * (v < 1.0) * (1 - smo((b - 0.75) / 0.25)) * smo(b / 0.06) * pt[..., 3]; return out * (1 - (sh * inl)[..., None])
 if __name__ == '__main__':

@@ -1,0 +1,99 @@
+# set10.py: the second sitting, everything in the parts: each finding's moments from the film's own lens. OUTDIR=ph the phone, OUTDIR=de DESK=1 a desktop's frame
+import sys,os; sys.path.insert(0,'/tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/ag/frames'); from live import *
+PH="""M 1.0
+M 9.0
+M 13.4
+M 21.0
+M 25.0
+M 28.5
+MB 2.6
+MB 5.6
+MB 8.6
+MB 13.0
+K 4.4
+A 8.0
+A 34
+A 42
+A 50
+A 66.6
+A 69.0
+A 118
+A 146
+A 170
+A 183
+B 10
+B 26
+B 74
+B 89
+B 130
+B 154
+C 30
+C 98
+C 104
+C 128
+C 142
+C 145.5
+C 148.4
+C 151
+C 155.5
+D 26.6
+D 27.6
+D 28.4
+D 122
+D 167.6
+D 169.2
+D 170.6
+D 178
+D 182
+D 186.5
+O 4.0
+O 9.0
+O 12.5
+O 21.6
+O 24.0
+O 26.0
+O 28.0
+O 30.5
+O 32.8
+O 34.5
+O 36.8
+O 45.0
+O 47.0"""
+DE="""M 1.0
+M 13.4
+MB 5.6
+MB 8.6
+MB 13.0
+A 34
+A 42
+A 50
+A 66.6
+A 170
+B 74
+B 154
+C 104
+C 128
+C 145.5
+C 151
+C 155.5
+D 167.6
+D 170.6
+D 178
+D 186.5
+O 4.0
+O 9.0
+O 24.0
+O 26.0
+O 30.5
+O 32.8
+O 34.5
+O 47.0"""
+d=os.environ.get('DESK'); base()
+if d: print(desk(True))
+want=sys.argv[1:]
+for l in (DE if d else PH).split('\n'):
+    k,t=l.split(); n=k.replace(':','')+t
+    if want and n not in want and k not in want: continue
+    pic(k,float(t),n)
+if d: print(desk(False))
+print('done',flush=True)

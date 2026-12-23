@@ -2,17 +2,26 @@
 import sys, numpy as np; S='/tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/ag/faces/'; sys.path.insert(0,S); sys.path.insert(0,S+'face')
 import fdraw, lidatlas as LA; from fdraw import L; from PIL import Image
 src=open(S+'face/lidatlas.py',encoding='utf-8').read(); i=src.index('def composite'); j=src.index("if __name__ == '__main__'",i); fn=src[i:j].replace('def composite(P8, D8, base, b):','def comp_pts(P8, D8, base, b, qx, qy):').replace('H, W = base.shape[:2]','pass').replace("    qx, qy = np.meshgrid((np.arange(W) + 0.5) / W, (np.arange(H) + 0.5) / H); rp = PH / TH","    rp = PH / TH"); exec(compile(fn,'comp','exec'),LA.__dict__); comp=LA.comp_pts
+import types; LO=types.ModuleType('lidatlas_live'); LO.__file__='x'; so=open('/home/user/Encounters/tools/face/lidatlas.py',encoding='utf-8').read(); exec(compile(so[:so.index("if __name__ == '__main__'")],'lo','exec'),LO.__dict__); i=so.index('def composite'); j=so.index("if __name__ == '__main__'",i); fn=so[i:j].replace('def composite(P8, D8, base, b):','def comp_pts(P8, D8, base, b, qx, qy):').replace('H, W = base.shape[:2]','pass').replace("    qx, qy = np.meshgrid((np.arange(W) + 0.5) / W, (np.arange(H) + 0.5) / H); rp = PH / TH","    rp = PH / TH"); exec(compile(fn,'compo','exec'),LO.__dict__); compo=LO.comp_pts
 class E:
     def __init__(s, rigdir, sheet):
+        s.ride=np.asarray(Image.open(rigdir+'/lids-paint.png')).shape[0]<400      # (R165: a rig whose lashes ride the lid: its paint sheet has no painted ones)
         s.D=D=dict(np.load(rigdir+'/rig.npz',allow_pickle=True)); s.names=[str(m) for m in D['morphs']]; s.SC=float(D['sc']); s.T=np.asarray(Image.open(sheet).convert('RGB'),np.float32)/255; s.P8=np.asarray(Image.open(rigdir+'/lids-paint.png').convert('RGBA')); s.D8=np.asarray(Image.open(rigdir+'/lids-data.png').convert('RGBA')); p=D['f_pos'][:,:2]; q=D['f_uv1']; k=((q>0.02)&(q<0.98)).all(1); s.line=[np.polyfit(p[k,c],q[k,c],1) for c in (0,1)]; s.hb=D['b_pos'][:,1]>0.35; r=np.full(len(s.hb),-1); r[s.hb]=np.arange(s.hb.sum()); t=D['b_ix']; s.bt=r[t[s.hb[t].all(1)]]
     def crop(s, C, wx, wy, wz):                        # only what lies near
         D=s.D; s.pc={}
         for p,(pos,ix) in dict(f=('f_pos',D['f_ix']),b=('b_pos',None)).items():
             V=(D[pos] if p=='f' else D[pos][s.hb])*s.SC; t=ix if p=='f' else s.bt; d=np.abs(V-C); k=(d[:,0]<wx)&(d[:,1]<wy)&(V[:,2]>C[2]-wz); s.pc[p]=t[k[t].all(1)]
         return s
+    def lidW(s, p, b):                                 # c_cast.js LIDVERT, line for line
+        qx=np.polyval(s.line[0],p[:,0]); qy=np.polyval(s.line[1],p[:,1]); out=np.full(len(p),b)
+        if b<0.004 or b>0.996: return out
+        m=(qx>=0)&(qx<=1)&(qy>=0)&(qy<=1); D=s.D8.astype(np.float32)/255; h,w=D.shape[:2]; x=np.clip(qx[m]*w-.5,0,w-1); y=np.clip(qy[m]*h-.5,0,h-1); x0=x.astype(int); y0=y.astype(int); x1=np.minimum(x0+1,w-1); y1=np.minimum(y0+1,h-1); fx=(x-x0)[:,None]; fy=(y-y0)[:,None]; d=(D[y0,x0]*(1-fx)+D[y0,x1]*fx)*(1-fy)+(D[y1,x0]*(1-fx)+D[y1,x1]*fx)*fy
+        ss=lambda a,c,t:(lambda q:q*q*(3-2*q))(np.clip((t-a)/(c-a),0,1)); v=d[:,0]*4-1; e=0.00045/np.maximum(d[:,1]*0.016,0.0006); on=ss(0,0.08,b); end=ss(0.84,1.0,b); lid=np.maximum(ss(v-e,v+e,b)*on,end); over=b+(on-b)*ss(-0.35,0,v); t=ss(-0.02,0.02,v); out[m]=over+(lid-over)*t; return out
     def draw(s, k, yaw, pitch, C, hw, K, asp=0.8, mode='light', key=(0.35,0.45,0.85), amb=0.45, ss=2, lash=True, side=1.0):
         D=s.D; w=np.array([k.get(n,0.0) for n in s.names]); b=k.get('blink',0.0); K=K*ss; W,H=int(2*hw*K),int(2*hw*K*asp); Z=np.full(W*H,-1e9,np.float32); T=np.full(W*H,-1,np.int32); l0=np.zeros(W*H,np.float32); l1=l0.copy(); a,c=np.radians(yaw),np.radians(pitch); R=np.array([[1,0,0],[0,np.cos(c),-np.sin(c)],[0,np.sin(c),np.cos(c)]])@np.array([[np.cos(a),0,np.sin(a)],[0,1,0],[-np.sin(a),0,np.cos(a)]])
-        F=D['f_pos']+np.tensordot(D['f_m'],w,axes=([1],[0])); sets=[('f',F*s.SC,s.pc['f']),('b',D['b_pos'][s.hb]*s.SC,s.pc['b'])]; base=0; off={}
+        F=D['f_pos']+np.tensordot(D['f_m'],w,axes=([1],[0])); wl=None
+        if s.ride and b>0: wl=s.lidW(F,b); F=F+D['f_m'][:,0]*(wl-b)[:,None]
+        sets=[('f',F*s.SC,s.pc['f']),('b',D['b_pos'][s.hb]*s.SC,s.pc['b'])]; base=0; off={}
         for p,V,t in sets:
             Q=((V-C)@R.T*1000).astype(np.float32); t=np.ascontiguousarray(t,np.int32); L.ras(W,H,len(t),t,(Q[:,0]*K+W/2).astype(np.float32),(-Q[:,1]*K+H/2).astype(np.float32),np.ascontiguousarray(Q[:,2]),Z,T,l0,l1,base); off[p]=(base,len(t),t,V); base+=len(t)
         im=np.zeros((W*H,3),np.float32)+np.array([0.10,0.12,0.16],np.float32); kk=np.array(key,float); kk/=np.linalg.norm(kk)
@@ -22,17 +31,19 @@ class E:
             tr=t[T[q]-b0]; A,B=l0[q][:,None],l1[q][:,None]; Cc=1-A-B; mix=lambda M:M[tr[:,0]]*A+M[tr[:,1]]*B+M[tr[:,2]]*Cc; uv=mix(D['f_uv'] if p=='f' else D['b_uv'][s.hb]); h_,w_=s.T.shape[:2]; fx=(uv[:,0]%1)*w_-.5; fy=(uv[:,1]%1)*h_-.5; x0=np.floor(fx).astype(int); y0=np.floor(fy).astype(int); ax=(fx-x0)[:,None]; ay=(fy-y0)[:,None]; g=lambda yy,xx:s.T[np.clip(yy,0,h_-1),np.clip(xx,0,w_-1)]; col=(g(y0,x0)*(1-ax)+g(y0,x0+1)*ax)*(1-ay)+(g(y0+1,x0)*(1-ax)+g(y0+1,x0+1)*ax)*ay
             if p=='f' and b>0.004:
                 pl=mix(F)[:,:2]; qx=np.polyval(s.line[0],pl[:,0]); qy=np.polyval(s.line[1],pl[:,1]); m=(qx>0)&(qx<1)&(qy>0)&(qy<1)
-                if m.any(): col[m]=comp(s.P8,s.D8,col[m],b,qx[m],qy[m])
+                if m.any(): col[m]=(comp if s.ride else compo)(s.P8,s.D8,col[m],b,qx[m],qy[m])
             col=np.clip(col,0,1)**2.2
             if mode=='light':
                 N=D['f_nor'] if p=='f' else D['b_nor'][s.hb]
-                if p=='f' and 'f_mn' in D and b>0: N=N+D['f_mn']*b
+                if p=='f' and 'f_mn' in D and b>0: N=N+D['f_mn']*(b if wl is None else s.lidW(D['f_pos'],b)[:,None])
                 nn=mix(N)@R.T; nn/=np.maximum(np.linalg.norm(nn,axis=1,keepdims=True),1e-9); kl=kk*np.array([side,1,1]); col=col*(amb+(1.6-amb)*np.clip(nn@kl,0,1))[:,None]
             im[q]=np.clip(col,0,1)**(1/2.2)
         im=im.reshape(H,W,3); Zi=Z.reshape(H,W)
-        fade=1-float(np.clip((b-0.04)/0.10,0,1))**2*(3-2*float(np.clip((b-0.04)/0.10,0,1)))
+        fade=1 if s.ride else 1-float(np.clip((b-0.04)/0.10,0,1))**2*(3-2*float(np.clip((b-0.04)/0.10,0,1)))
         if lash and 'l_pos' in D and fade>0.01:
-            V=(D['l_pos']+np.tensordot(D['l_m'],w,axes=([1],[0])))*s.SC; Q=(V-C)@R.T*1000; X=Q[:,0]*K+W/2; Y=-Q[:,1]*K+H/2; z=Q[:,2]; t=D['l_ix']; uv=D['l_uv']; h_,w_=s.P8.shape[:2]; P=s.P8.astype(np.float32)/255
+            V=D['l_pos']+np.tensordot(D['l_m'],w,axes=([1],[0]))
+            if s.ride: V=V+D['l_m'][:,4]*(4*b*(1-b)-w[4])
+            V=V*s.SC; Q=(V-C)@R.T*1000; X=Q[:,0]*K+W/2; Y=-Q[:,1]*K+H/2; z=Q[:,2]; t=D['l_ix']; uv=D['l_uv']; h_,w_=s.P8.shape[:2]; P=s.P8.astype(np.float32)/255
             for tt in t[np.argsort(z[t].mean(1))]:
                 x,y=X[tt],Y[tt]; lo=[max(int(np.floor(x.min())),0),max(int(np.floor(y.min())),0)]; hi=[min(int(np.ceil(x.max()))+1,W),min(int(np.ceil(y.max()))+1,H)]
                 if hi[0]<=lo[0] or hi[1]<=lo[1]: continue
