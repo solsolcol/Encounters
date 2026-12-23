@@ -15,7 +15,7 @@ def set_(k,t,V='null',pre=''):
     n_[0]+=1; tt=43.0+0.4*(n_[0]%2)
     if k=='O':       # the opening itself, on its own clock
         r=put(LAB,"(()=>{ const C=window.X0; C.frame=window.X0f; C.begin=window.X0b; window.VIEW=%s; F1.keysX=0; flLast=0; %s; return 'set'; })()"%(V,pre),60); return r,t
-    r=put(LAB,"(()=>{ const X=FRMF['%s']||(FRMF['%s']=(%s)()); if(!X._b){ X._b=1; try{ filmLightSet(null); cabPeople(null); WORLD.cabAt(null); WORLD.taxiAt(null); }catch(e){} if(X.begin) X.begin(F1.api,F1.s); } window.XX=X; window.XOFF=%s-(%s); window.VIEW=%s; const C=window.X0; C.frame=(q)=>window.XX.frame(q-window.XOFF); C.begin=null; F1.keysX=1; flLast=0; %s; return 'set'; })()"%(k,k,mk(k),tt,t,V,pre),90); return r,tt
+    r=put(LAB,"(()=>{ const X=FRMF['%s']||(FRMF['%s']=(%s)()); if(!X._b){ X._b=1; try{ filmLightSet(null); cabPeople(null); WORLD.cabAt(null); WORLD.taxiAt(null); WORLD.caseRoll(null); WORLD.packAt(null); WORLD.roadMirror(false); }catch(e){} if(X.begin) X.begin(F1.api,F1.s); } window.XX=X; window.XOFF=%s-(%s); window.VIEW=%s; const C=window.X0; C.frame=(q)=>window.XX.frame(q-window.XOFF); C.begin=null; F1.keysX=1; flLast=0; %s; return 'set'; })()"%(k,k,mk(k),tt,t,V,pre),90); return r,tt
 def pic(k,t,name,e=None,l=None,f=None,pre='',q=0.92):
     V='null' if e is None else '{e:%s,l:%s,f:%s}'%(e,l,f); r,tt=set_(k,t,V,pre)
     if 'set' not in r: print(name,'SET',r[:300],flush=True); return

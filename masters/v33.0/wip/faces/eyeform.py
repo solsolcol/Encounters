@@ -10,10 +10,13 @@
 #     the lids             whichever stands further forward, the face as it was or the ball with the lid's thickness on it: so a lid follows the ball near its edge and is the old face
 #                          by the brow and the cheek, with no ridge between
 #     the corners          set back a little, the outer one most
+#   The lids' own skin is first made smooth by place (its height straight on, over a millimetre): a generated lid is ridges of painted lashes and a wall 2.5 mm high at its fold, and
+#   seen from the side both are crumpled paper; and it is cut along two more lines beside its edge, so the edge is a row of points and never a saw.
 #   Everything a face does (the blink, the look, the raised lid) is made afterwards on this surface (facerig.py).
 import numpy as np
+from scipy.ndimage import gaussian_filter
 RC, RS = 0.0078, 0.0120                                # the clear front's radius and the white's
-OPT = dict(fwd=0.0038, tu=0.0017, tl=0.0011, back_out=0.0010, back_in=0.0010, rim=0.0006, cut=0.0001)
+OPT = dict(fwd=0.0038, tu=0.0017, tl=0.0011, thin=0.45, back_out=0.0010, back_in=0.0010, rim=0.0006, cut=0.0001, soft=0.0010)      # (thin: how much thinner the upper lid is 10 mm to the side of the pupil: over the ball's side it lies closer, and its edge bows)
 smo = lambda u: (lambda c: c * c * (3 - 2 * c))(np.clip(u, 0, 1))
 smax = lambda a, b, k: np.where(np.abs(a - b) < k, (a + b) / 2 + (a - b) ** 2 / (4 * k) + k / 4, np.maximum(a, b))      # the greater of two heights, rounded over k
 def ball(d, ir):                                       # the eye's own surface, metres behind its foremost point, at a distance from the iris's middle
@@ -30,12 +33,20 @@ def cutline(A, ix, s, okx, blend):
         k = (c == 1) & x[:, r]; q, m = ix[k], mid[k, r]; p, u, o = q[:, r], q[:, (r + 1) % 3], q[:, (r + 2) % 3]; out += [np.stack([p, m, o], 1), np.stack([m, u, o], 1)]
         k = (c == 2) & x[:, r] & x[:, (r + 1) % 3]; q = ix[k]; m, n = mid[k, r], mid[k, (r + 1) % 3]; p, u, o = q[:, r], q[:, (r + 1) % 3], q[:, (r + 2) % 3]; out += [np.stack([m, u, n], 1), np.stack([p, m, n], 1), np.stack([p, n, o], 1)]
     return B, np.vstack(out), np.concatenate([s, np.zeros(len(uk))]), len(uk)
+def smoothed(P, ix, sel, fr, soft, K=4000.0):       # the foremost height of these points' skin, by place, straight on, smoothed over `soft` among themselves alone: a function of place
+    T = ix[sel[ix].all(1) & fr[ix].all(1)]; x0, y0 = P[sel, 0].min() - 0.002, P[sel, 1].min() - 0.002; W, H = int((P[sel, 0].max() + 0.002 - x0) * K) + 2, int((P[sel, 1].max() + 0.002 - y0) * K) + 2; Z = np.full((H, W), -9.0)
+    for t in T:
+        p = P[t]; q = (p[:, :2] - [x0, y0]) * K; lo = np.maximum(np.floor(q.min(0)).astype(int), 0); hi = np.minimum(np.ceil(q.max(0)).astype(int) + 1, [W, H]); d = (q[1, 0] - q[0, 0]) * (q[2, 1] - q[0, 1]) - (q[2, 0] - q[0, 0]) * (q[1, 1] - q[0, 1])
+        if abs(d) < 1e-9 or (hi <= lo).any(): continue
+        gx, gy = np.meshgrid(np.arange(lo[0], hi[0]) + 0.5, np.arange(lo[1], hi[1]) + 0.5); u = ((gx - q[0, 0]) * (q[2, 1] - q[0, 1]) - (q[2, 0] - q[0, 0]) * (gy - q[0, 1])) / d; v = ((q[1, 0] - q[0, 0]) * (gy - q[0, 1]) - (gx - q[0, 0]) * (q[1, 1] - q[0, 1])) / d; k = (u >= -1e-3) & (v >= -1e-3) & (u + v <= 1.001); sl = (slice(lo[1], hi[1]), slice(lo[0], hi[0])); Z[sl] = np.where(k, np.maximum(Z[sl], p[0, 2] + u * (p[1, 2] - p[0, 2]) + v * (p[2, 2] - p[0, 2])), Z[sl])
+    m = Z > -8; w = gaussian_filter(m.astype(float), soft * K); G = gaussian_filter(np.where(m, Z, 0.0), soft * K) / np.maximum(w, 1e-6); i = np.clip((P[:, 0] - x0) * K - 0.5, 0, W - 1.001); j = np.clip((P[:, 1] - y0) * K - 0.5, 0, H - 1.001); i0, j0 = i.astype(int), j.astype(int); a, b = i - i0, j - j0
+    return (G[j0, i0] * (1 - a) + G[j0, i0 + 1] * a) * (1 - b) + (G[j0 + 1, i0] * (1 - a) + G[j0 + 1, i0 + 1] * a) * b
 def form(A, ix, eyes, front, blend, opt=None):
     # eyes: dict(xi, yi, ir: the painted iris; ex, ey, xa, xb: the painted upper edge and its two ends; bx, by: the painted lower edge; s: +1 where the ear is toward +x)
     O = dict(OPT, **(opt or {})); eps = 2e-5; rep = []
     for E in eyes:
         R = lambda x, E=E: np.interp(x, E['ex'], E['ey']); Bo = lambda x, E=E: np.minimum(np.interp(x, E['bx'], E['by']), R(x) - 0.0006); xa, xb = E['xa'], E['xb']; n = 0
-        for L_, off in ((R, O['cut']), (R, -O['cut']), (Bo, O['cut']), (Bo, -O['cut'])):
+        for L_, off in ((R, O['cut']), (R, -O['cut']), (Bo, O['cut']), (Bo, -O['cut']), (R, 0.00045), (R, 0.0010), (Bo, -0.00045), (Bo, -0.0010)):
             P = A['pos']; fr = front(P); s = P[:, 1] - L_(P[:, 0]) - off; s[np.abs(s) < eps] = 0.0; s = np.where(fr, s, 1.0); A, ix, s, k = cutline(A, ix, s, lambda x, y, z: (x > xa) & (x < xb), blend); n += k
         rep.append(n)
     P = A['pos']; fr = front(P); Z0 = P[:, 2].copy(); Z = Z0.copy(); moved = np.zeros(len(P), bool)
@@ -45,7 +56,10 @@ def form(A, ix, eyes, front, blend, opt=None):
         xo, xn = (xb, xa) if sg > 0 else (xa, xb); yc = lambda x: (np.interp(x, E['ex'], E['ey']) + np.interp(x, E['bx'], E['by'])) / 2
         back = O['back_out'] * np.exp(-((P[:, 0] - xo) ** 2 + (P[:, 1] - yc(xo)) ** 2) / 0.0045 ** 2) + O['back_in'] * np.exp(-((P[:, 0] - xn) ** 2 + (P[:, 1] - yc(xn)) ** 2) / 0.0040 ** 2); tp = np.clip(np.sin(np.pi * np.clip(u, 0, 1)), 0, 1) ** 0.5
         inside = near & (u > 0) & (u < 1) & (P[:, 1] <= R - O['cut'] + eps) & (P[:, 1] >= B + O['cut'] - eps); up = near & ~inside & (P[:, 1] > (R + B) / 2); lo = near & ~inside & ~up
-        base = Z0 - back; edge = np.clip(np.where(up, P[:, 1] - R, B - P[:, 1]) - O['cut'], 0, None); rd = O['rim'] * (1 - smo(edge / 0.0011)) ** 1.5       # (the lid's own front edge is round)
-        Z = np.where(inside, smax(zb, base - 0.0011 * tp, 0.0012), Z); Z = np.where(up, smax(base, zb + O['tu'] * tp - rd * tp, 0.0012), Z); Z = np.where(lo, smax(base, zb + O['tl'] * tp - rd * tp * 0.8, 0.0012), Z)
+        edge = np.clip(np.where(up, P[:, 1] - R, B - P[:, 1]) - O['cut'], 0, None); Zs = Z0.copy()
+        for k_, a_, b_ in ((up, 0.0050, 0.0085), (lo, 0.0050, 0.0100)): g_ = smoothed(P, ix, k_, fr, O['soft']); w_ = (1 - smo((edge - a_) / (b_ - a_))) * (1 - smo((np.abs(u - 0.5) - 0.56) / 0.16)); Zs = np.where(k_, Z0 * (1 - w_) + g_ * w_, Zs)
+        base = np.where(inside, Z0, Zs) - back; tuv = O['tu'] * (1 - O['thin'] * np.clip(np.abs(P[:, 0] - xi) / 0.010, 0, 1) ** 2)
+        rd = O['rim'] * (1 - smo(edge / 0.0011)) ** 1.5       # (the lid's own front edge is round)
+        Z = np.where(inside, smax(zb, base - 0.0011 * tp, 0.0012), Z); Z = np.where(up, smax(base, zb + tuv * tp - rd * tp, 0.0012), Z); Z = np.where(lo, smax(base, zb + O['tl'] * tp - rd * tp * 0.8, 0.0012), Z)
         moved |= near & (np.abs(Z - Z0) > 1e-6)
     A = dict(A); A['pos'] = P.copy(); A['pos'][:, 2] = Z; return A, ix, dict(cut=rep, moved=int(moved.sum()), most=float((Z - Z0).max()), least=float((Z - Z0).min()), z0=Z0)

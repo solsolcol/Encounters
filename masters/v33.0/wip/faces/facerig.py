@@ -340,6 +340,8 @@ for E in EYES:
     # his gaze: the painted eye slides under the lids over its own ball
     ic = LM[E['iris'], :2]; ir = np.mean([np.hypot(*(LM[k, :2] - ic)) for k in E['irisR']]); r = np.hypot(x - ic[0], y - ic[1])
     edge = np.minimum(Uy - y, y - Ly); ge = smo((edge + 0.0003) / 0.0010)
+    if EYESHAPE:                                       # (3b: a step stands at the painted edges now: what slides comes to rest a hair before it)
+        Rp_, Bp_ = np.interp(x, *E['edge'][:2]), np.minimum(np.interp(x, *E['B']), np.interp(x, *E['edge'][:2]) - 0.0006); edge = np.minimum(Rp_ - y, y - Bp_) - 0.0001; ge = smo(edge / 0.0015); ball = (edge > 0) & (x > E['edge'][2]) & (x < E['edge'][3])
     gx = np.where(x > ic[0], np.clip((E['x1'] - x) / max(E['x1'] - ic[0] - ir, 1e-4), 0, 1), np.clip((x - E['x0']) / max(ic[0] - ir - E['x0'], 1e-4), 0, 1)); gx = np.where(r < ir, 1, gx) ** 0.9
     gw = ball * ge * gx
     for nm, dx, dyy in (('lookX', 3.6 * mm, 0), ('lookY', 0, 2.4 * mm)):
@@ -444,6 +446,7 @@ LASHN, LASHW, LASHA, LASHLINE, LASHLA = (float(os.environ.get(k_, '1')) for k_ i
 #  LASHTAPER: how much shorter and finer a hair is at the span's very ends (0.75: a quarter of its length), growing to its full length a seventh of the way in, so the fringe
 #  runs out to nothing instead of stopping; LASHFADE: how soon a hair pales toward its tip (0.7 as it was; more: sooner, a softer tip). Unset, every face is made as it was.)
 LASHSPAN = [float(v_) for v_ in os.environ['LASHSPAN'].split(',')] if os.environ.get('LASHSPAN') else None; LASHTAPER = float(os.environ.get('LASHTAPER', '0')); LASHFADE = float(os.environ.get('LASHFADE', '0.7'))
+LASHF, LASHSIDE = float(os.environ.get('LASHF', '6.8')), int(os.environ.get('LASHSIDE', '2'))      # (EYESHAPE: how far the longest lash stands out of the lid, mm; and which hairs have a second blade, seen from the side: one in so many)
 LASHENDS = float(os.environ.get('LASHENDS', '0.03'))      # (how far in from each painted corner the line of the roots begins, as a share of the eye's width: at 0.03 it runs out to both corners as a hair's line, a drawn flick where the edge falls steeply)
 rs = np.random.RandomState(7)
 # THE LIDS CLOSE AS PAINT ON THE FACE'S OWN SKIN (22 Dec 2026, Chad, R128 to R135 of docs/V33.0-E5C5-PLAN.md; the method and where it comes from: docs/research/V33.0-EYELIDS.md).
@@ -464,7 +467,7 @@ def lashRoot(E):
     def surf(x, y):                                    # the skin's own height at a place
         x, y = np.broadcast_arrays(np.asarray(x, float), np.asarray(y, float)); z = li(x, y); bad = np.isnan(z)
         return np.where(bad, ne(x, y), z) if bad.any() else z
-    xg = np.linspace(xa - 0.0022, xb + 0.0022, NU_ + 1); xc = np.clip(xg, xa, xb); top = np.interp(xc, ex, ey) + 0.00005; z0 = surf(xg, top) + 0.00010
+    xg = np.linspace(xa - 0.0022, xb + 0.0022, NU_ + 1); xc = np.clip(xg, xa, xb); top = np.interp(xc, ex, ey) + 0.00005; z0 = surf(xg, top + (0.00030 if EYESHAPE else 0)) + 0.00010      # (3b: the lid's front, over the step)
     d_, i_ = KT.query(np.stack([xg, top + 0.0003, z0], 1), k=3); wi = fidx[i_]; ws = 1 / (d_ + 1e-5); ws /= ws.sum(1, keepdims=True)
     nsk = (A['nor'][uix[wi]] * ws[..., None]).sum(1); nsk /= np.maximum(np.linalg.norm(nsk, axis=1, keepdims=True), 1e-9)
     om = (MD[wi] * ws[..., None, None]).sum(1)         # what the skin at the lid's edge does in every shape: the lashes go with it
@@ -486,9 +489,12 @@ def lidLift(ES):
     H0 = H0.astype(float); xs = X0 + (np.arange(W) + 0.5) / K; ys = Y1 - (np.arange(H) + 0.5) / K; Yg = np.broadcast_to(ys[:, None], (H, W)); mid = float(np.mean([(E['x0'] + E['x1']) / 2 for E in ES])); Hc = H0.copy(); wz = np.zeros((H, W)); dome = np.zeros((H, W))
     for E in ES:
         ex, ey, xa, xb = E['edge']; bx, by = E['B']; own = (xs < mid) == ((xa + xb) / 2 < mid); xc = np.clip(xs, xa, xb); R = np.interp(xc, ex, ey); B = np.minimum(np.interp(xc, bx, by), R - 0.0006); uc = np.clip((xs - xa) / (xb - xa), 0, 1)
-        hi = R + 0.0030 + 0.0032 * np.sin(np.pi * uc) ** 0.5; lo = B + 0.0002; zone = own[None] & (xs[None] > xa - 0.0022) & (xs[None] < xb + 0.0022) & (Yg > lo[None]) & (Yg < hi[None])
-        f3 = LA.membrane(np.repeat(np.where(zone, 0, H0)[..., None], 3, 2), zone)[..., 0]; Hc = np.where(zone, f3, Hc); wz = np.maximum(wz, zone.astype(float))
-        dome = np.maximum(dome, 0.0007 * np.sin(np.pi * np.clip((hi[None] - Yg) / np.maximum(hi - lo, 1e-4)[None], 0, 1)) * (np.sin(np.pi * uc) ** 0.7)[None] * zone)
+        hi = R + 0.0030 + 0.0032 * np.sin(np.pi * uc) ** 0.5; lo = B + (-0.0002 if EYESHAPE else 0.0002); zone = own[None] & (xs[None] > xa - 0.0022) & (xs[None] < xb + 0.0022) & (Yg > lo[None]) & (Yg < hi[None])
+        f3 = LA.membrane(np.repeat(np.where(zone, 0, H0)[..., None], 3, 2), zone)[..., 0]
+        if EYESHAPE:                                   # (3b: a ball stands in the opening now: the shut lid lies ON it, a lid's thickness over it, as the skin over a real eye shows the clear front's own swell)
+            opn_ = own[None] & (xs[None] > xa) & (xs[None] < xb) & (Yg < R[None]) & (Yg > B[None]); tk_ = 0.0013 * (np.sin(np.pi * uc) ** 0.5)[None]; fl_ = gaussian_filter(np.where(opn_, H0 + tk_, np.where(zone, H0 - 0.0004, H0)), 0.0007 * K); f3 = EF.smax(f3, fl_, 0.0010)
+        Hc = np.where(zone, f3, Hc); wz = np.maximum(wz, zone.astype(float))
+        dome = np.maximum(dome, (0.0002 if EYESHAPE else 0.0007) * np.sin(np.pi * np.clip((hi[None] - Yg) / np.maximum(hi - lo, 1e-4)[None], 0, 1)) * (np.sin(np.pi * uc) ** 0.7)[None] * zone)
     sg = 0.0009 * K; wz = np.clip(gaussian_filter(wz, sg) * 1.5 - 0.1, 0, 1); Hs = H0 * (1 - wz) + (gaussian_filter(Hc, sg) + gaussian_filter(dome, 0.6 * sg)) * wz      # (run into the skin round it over a millimetre: no kink where the hollow's rim was)
     gy, gx = np.gradient(gaussian_filter(Hs, 0.5 * sg), 1 / K); nf = np.dstack([-gx, gy, np.ones((H, W))]); nf /= np.linalg.norm(nf, axis=2, keepdims=True)          # (rows run DOWN the face: a height that grows with the row grows downward)
     def at(F_, x, y):                                  # a field read at places on the face
@@ -539,6 +545,14 @@ def lashes(E):                                         # the open eye's: the sof
         L = LASHK * (3.2 + 2.9 * o_ ** 0.8 - 1.0 * np.clip((o_ - 0.92) / 0.08, 0, 1)) * mm * rs.uniform(0.78, 1.08) * (0.6 + 0.4 * np.clip(o_ / 0.12, 0, 1)) * (0.55 + 0.45 * np.clip(min(u, 1 - u) / 0.14, 0, 1)) * tp; fan = outer * (o_ - 0.42) * 0.95 + rs.uniform(-0.12, 0.12)
         d0, d1 = nrm([fan * 0.8, 0.10, 1.0]), nrm([fan, 0.95, 0.55]); e0, e1 = nrm([fan * 0.8, -0.70, 0.66]), nrm([fan, -0.93, 0.34]); sx = np.array([0.00021 * LASHW * (0.55 + 0.45 * tp), 0, 0])      # (a hair is 0.4 mm of paint across, soft at both sides: about 0.2 mm seen)
         mid = d0 * L * 0.42; tip = mid + d1 * L * 0.60; mids = e0 * L * 0.42; tips = mids + e1 * L * 0.60          # (from its root: with the eye open; and as it hangs with the lid shut)
+        if EYESHAPE:                                   # (3b, R162: real lashes stand 7 to 9 mm out of the lid. From in front each hair is where it was, its root, its middle and its tip; what it gains is all toward the lens: out of the lid's edge, a little under its line, and turning up)
+            f_ = L / (LASHK * 5.6 * mm); zt = LASHF * mm * float(np.clip(f_, 0.25, 1.15)); q_ = [np.zeros(3), np.array([tip[0] * 0.30, tip[1] * 0.10, zt * 0.42]), np.array([tip[0] * 0.66, tip[1] * 0.42, zt * 0.80]), np.array([tip[0], tip[1], zt])]; hw_ = [1.0, 0.86, 0.60, 0.10]; vv_ = [0.0, 0.34, 0.70, 1.0]
+            for side_ in ((0, 1) if i % LASHSIDE == 0 else (0,)):
+                k = len(V)
+                for j_, (c_, h_, v_) in enumerate(zip(q_, hw_, vv_)):
+                    t_ = q_[min(j_ + 1, 3)] - q_[max(j_ - 1, 0)]; w_ = sx * h_ if side_ == 0 else np.array([0, t_[2], -t_[1]]) / max(np.hypot(t_[1], t_[2]), 1e-9) * sx[0] * h_ * 0.8; V += [root + c_ - w_, root + c_ + w_]; BD += [np.zeros(3)] * 2; UVl += [[hu(0.5 - 0.5 * h_), hv(v_)], [hu(0.5 + 0.5 * h_), hv(v_)]]; RX += [x] * 2
+                for j_ in range(3): a_, b_, c_, d_ = k + 2 * j_, k + 2 * j_ + 1, k + 2 * j_ + 2, k + 2 * j_ + 3; T += [[a_, b_, c_], [b_, d_, c_]]
+            continue
         k = len(V); V += [root - sx, root + sx, root + mid - sx * 0.7, root + mid + sx * 0.7, root + tip]; BD += [np.zeros(3), np.zeros(3), mids - mid, mids - mid, tips - tip]
         UVl += [[hu(0), hv(0)], [hu(1), hv(0)], [hu(0.15), hv(0.42)], [hu(0.85), hv(0.42)], [hu(0.5), hv(1)]]; T += [[k, k + 1, k + 2], [k + 1, k + 3, k + 2], [k + 2, k + 3, k + 4]]; RX += [x] * 5
     RX = np.array(RX); at = lambda a: np.stack([np.interp(RX, xg, a[:, c]) for c in range(a.shape[1])], 1); M = np.zeros((len(V), len(MORPHS), 3))

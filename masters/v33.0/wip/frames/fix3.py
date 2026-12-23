@@ -22,5 +22,10 @@ rep(W,"transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })
       "      /* (FRAMES, 23 Dec 2026: they were summed. From a lens low over the road, looking along it, a row of thirty signs lies on one line: thirty dim streaks made one sheet of pure white\n"
       "         beside the car ahead. A point of a wet road shows the one light that is mirrored in it: the brightest of what lies over it is kept, so nothing piles up) */\n"
       "      if (ONEPASS) m.forceSinglePass = true; mats.push(m);\n      const zr =",'19 the road')
+# ---------------- the bus and the tuk-tuks: their level picked from where they ARE (each was judged by the spot it was loaded on: near the lens it was drawn in its far level, its paint torn into shards)
+rep(W,"stand(R.key, 0, 0, 0, R.turn || 0, { parent: g, done:","stand(R.key, 0, 0, 0, R.turn || 0, { parent: g, moves: true, done:",'the bus its near level near')
+# ---------------- 20 · in the morning the road is dry light, no signs lying in it
+rep(W,"const e = E.y - GY_ROAD, lk = lightK('street') *","const e = E.y - GY_ROAD, dayK = lookNameW === 'MORNING' ? 0.1 : 1, lk = dayK * lightK('street') *",'20 the road by day')
+rep(W,"k *= s.own ? (RMIR.on ? smo(c01((e - 1.1) / 2.6)) : 1) : lk;","k *= s.own ? (RMIR.on ? smo(c01((e - 1.1) / 2.6)) : 1) * dayK : lk;",'20 the lamps by day')
 for f,s in T.items(): open(P+f,'w',encoding='utf-8').write(s)
 print('written',len(T),'files in',P)
