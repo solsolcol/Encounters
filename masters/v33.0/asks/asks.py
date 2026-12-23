@@ -137,6 +137,8 @@ A = {
  137: [('The street improved further', 'open', 'read against real photographs of a Bangkok main road at night, then built'), ('The view straight down from the windows improved', 'open', ''), ('The buildings no longer basic', 'open', 'the city blocks\' faces and roofs first')],
  138: [('Zavier has eyelashes again, soft', 'now', 'built and checked, waiting to go live: many soft hairs that are seen at a film\'s distance'), ('A very faint thin dark line at the top and bottom of his eyes only', 'now', 'built and checked, waiting to go live: far less than the old one')],
  139: [('His two eyes the same size', 'now', 'built and checked, waiting to go live: both built to one measure (same height, same iris, the iris at the same place)')],
+ 140: [('A little more shading along his upper eyelid\'s edge', 'open', 'a small step more of the thin soft shade at the top of each eye; with R141')],
+ 141: [('(where: at the top of his eyes)', 'said', 'said with R140')],
 }
 LEFT = [('Small camera steps in the endings', 'the largest, in every ending, is mended (live in 157); 66 small ones left to look at', 'open'), ('The hotel lit with its real light', 'the lobby, lift, corridor and rooms; made, not yet judged', 'open'), ('Food stalls and motorbikes near the taxi', '', 'open'), ('The visions filmed like the rest', 'the three glimpses', 'open'),
         ('Zavier\'s open eyes taller', 'R136', 'open'), ('The street and the view down from the windows improved further; the buildings less basic', 'R137', 'open'), ('The films other than the opening photographed with the new street', 'under way', 'open'), ('A full bug test and debug of the whole finale', 'after everything above it', 'open'), ('Season 2 started', 'after you pick the bridge', 'open'),
