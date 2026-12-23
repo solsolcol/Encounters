@@ -28,7 +28,7 @@ diff -ruN base/c_cast.js motion/parts/c_cast.js
      function castOne(name, key, st) {
 diff -ruN base/c_yfilm.js motion/parts/c_yfilm.js
 --- base/c_yfilm.js	2026-12-23 14:00:14.472460441 +0000
-+++ motion/parts/c_yfilm.js	2026-12-23 15:37:24.004396843 +0000
++++ motion/parts/c_yfilm.js	2026-12-23 15:39:12.051368384 +0000
 @@ -451,10 +451,14 @@
        if (A && B && !B.cut && A.at && B.at && A.eye && B.eye && A.yaw == null && B.yaw == null) {
          const ea = f1v(A.eye), eb = f1v(B.eye), ta = f1v(A.at), tb = f1v(B.at);
@@ -293,8 +293,8 @@ diff -ruN base/c_yfilm.js motion/parts/c_yfilm.js
             never ran an ending with the ledger's P. He sets off 1.6 s after her and stops 1.3 m short of her) */
 -        if (P) { const HD = [[HIM6.x, HIM6.z], ...ZARC6, [R6.X(2.45), R6.Z(2.70)]]; zw = [HD, her0 + 2.2, T.door + 1.0]; her1 = T.door + 1.7; door0 = T.door - 0.05; door1 = T.door + 2.4;
 -          leaves(T.ch55a2 + 1.5, T.door - 1.0); POVS.push([T.door - 1.0, T.door + 1.3]);
-+        if (P) { const HD = [[HIM6.x, HIM6.z], ...ZARC6, [R6.X(2.45), R6.Z(2.70)]]; zw = [HD, her0 + 2.9, T.door + 2.4]; her1 = T.door + 0.75 + walkSecs([ENTRY6.wait, OUTS, OUTC], VHER); door0 = T.door - 0.05; door1 = T.door + 3.5;
-+          leaves(T.ch55a2 + 1.5, T.door - 1.0); POVS.push([T.door - 1.0, T.door + 2.4]);      // (R93: she goes out at her own pace, 1.6 m/s before; his eyes stay on the door until she is through it)
++        if (P) { const HD = [[HIM6.x, HIM6.z], ...ZARC6, [R6.X(2.45), R6.Z(2.70)]]; zw = [HD, her0 + 2.9, T.door + 1.5]; her1 = T.door + 0.75 + walkSecs([ENTRY6.wait, OUTS, OUTC], VHER); door0 = T.door - 0.05; door1 = T.door + 3.5;
++          leaves(T.ch55a2 + 1.5, T.door - 1.0); POVS.push([T.door - 1.0, T.door + 2.4]);      // (R93: she goes out at her own pace, 1.6 m/s before; his eyes stay on the door until she is through it; and he is on his way back as the picture leaves them, so a phone's narrow one does not stand empty)
            /* (build 158: his eyes' shot stands WHERE HE STOPS, the last point of his way. It read `HD[2]`, which was that point until build 156 gave his way two more to go round the
               bed's corner by: the shot was then taken from two metres behind him, a slip seen in build 156's own phone pictures) */
            { const hz = HD[HD.length - 1];
@@ -338,20 +338,26 @@ diff -ruN base/c_yfilm.js motion/parts/c_yfilm.js
            f1Lens(2 * Math.atan(Math.tan(F / 2) * z) * 180 / Math.PI);
            const pull = D - D / z; yaw.position.addScaledVector(_xd, pull);
          }
-@@ -1941,8 +1970,8 @@
+@@ -1940,28 +1969,31 @@
+         const inDm2 = dm2in && t >= T.dm2 + 0.3 && t < T.dm2 + 4.4;
          bedsFilm(endBeds(t));
          if (door0 >= 0) { doorAt('o', t, door0, 'u55door', 0.6, 0.2); doorAt('s', t, door1 + 0.5, 'u55doorshut', 0.6, 0.2); }
-         if (isB) doorAt('b', t, T.ch55b2 - 0.9, 'u55door', 0.6, 0);
+-        if (isB) doorAt('b', t, T.ch55b2 - 0.9, 'u55door', 0.6, 0);
 -        if ((k === 'A' || k === 'D' || isB) && her0 > 0) doorAt('hw', t, her0, 'u55herwalk', 0.5, 0.15);
 -        if ((k === 'A' || k === 'D') && Number.isFinite(T.out)) { doorAt('x', t, T.out + 3.0, 'u55door', 0.55, 0); if (k === 'D') doorAt('d', t, T.out + 0.6, 'u55door', 0.45, 0.4); }
++        if (isB) doorAt('b', t, T.ch55b2 - 1.26, 'u55door', 0.6, 0);
 +        if ((k === 'A' || k === 'D' || isB) && her0 > 0) { doorAt('hw', t, her0, 'u55herwalk', 0.5, 0.15); doorAt('hw2', t, her0 + 3.2, 'u55herwalk', 0.38, 0.2); }
++        /* (her slippers on the two ways that had no sound: out through the door he holds for her, and up the corridor from his room) */
++        if (k === 'A' && P) doorAt('hw3', t, T.door + 0.75, 'u55herwalk', 0.45, 0);
++        if (k === 'D') { doorAt('hw4', t, T.out - 0.1, 'u55herwalk', 0.4, 0); doorAt('hw5', t, T.out + 3.1, 'u55herwalk', 0.5, 0.05); }
 +        if ((k === 'A' || k === 'D') && Number.isFinite(T.out)) { doorAt('x', t, T.out + 3.0, 'u55door', 0.55, 0); if (k === 'D') doorAt('d', t, T.out - 0.7, 'u55door', 0.45, 0.4); }
          if (k === 'D') WORLD.bkScreen(t >= T.after && Number.isFinite(T.ch55d6) ? smo(c01((t - T.ch55d6 + 0.25) / 0.2)) : 0);
          const said = (n) => Number.isFinite(T[n]) && t >= T[n] - 0.25 && t < T[n] + (SECS[n] || 2.5) - 0.2;
          if (C) C.force = 0; if (Z) Z.force = 0;
-@@ -1950,18 +1979,18 @@
+         if (t < T.lobby) {
            let open = door0 >= 0 ? smo(c01((t - door0) / 0.9)) * (1 - smo(c01((t - door1) / 1.1))) : 0;
-           if (isB) open = smo(c01((t - T.ch55b2 + 0.9) / 0.9));
+-          if (isB) open = smo(c01((t - T.ch55b2 + 0.9) / 0.9));
++          if (isB) open = smo(c01((t - T.ch55b2 + 1.26) / 0.9));       // (and she is on its sill, and in a phone's narrow picture, as she begins to call him)
            if ((k === 'A' || k === 'D') && Number.isFinite(T.out)) open = Math.max(open, smo(c01((t - T.out - 3.0) / 0.9)));
 -          WORLD.doorOpen(9, 916, open); WORLD.doorOpen(9, 914, k === 'D' && Number.isFinite(T.out) ? smo(c01((t - T.out - 0.6) / 0.9)) : 0);
 +          WORLD.doorOpen(9, 916, open); WORLD.doorOpen(9, 914, k === 'D' && Number.isFinite(T.out) ? smo(c01((t - T.out + 0.75) / 0.9)) : 0);
@@ -369,8 +375,8 @@ diff -ruN base/c_yfilm.js motion/parts/c_yfilm.js
 -            if (t < T.ch55b2 - 0.1) walkP(C, HBW, her0, her0 + walkSecs(HBW, 1.3), t, -Math.PI / 2, ryHB);
 -            else if (t < T.change + 0.3) walkP(C, HBX, T.ch55b2 - 0.1, T.ch55b2 + 1.2, t, toward({ x: R6.X(0.42), z: dz6 }, OWNZ), -Math.PI / 2);
 -            else walkP(C, [[R6.X(0.42), dz6], [SB.x, SB.z]], T.change + 1.6, T.change + 2.9, t, toward(SB, ZB), toward({ x: R6.X(0.42), z: dz6 }, OWNZ)); }
-+            if (t < T.ch55b2 - 0.1) walkP(C, HBW, her0, her0 + walkSecs(HBW, VHER), t, -Math.PI / 2, ryHB);
-+            else if (t < T.change + 0.3) walkP(C, HBX, T.ch55b2 - 0.1, T.ch55b2 - 0.1 + walkSecs(HBX, VHER), t, toward({ x: R6.X(0.42), z: dz6 }, OWNZ), -Math.PI / 2);
++            if (t < T.ch55b2 - 0.46) walkP(C, HBW, her0, her0 + walkSecs(HBW, VHER), t, -Math.PI / 2, ryHB);
++            else if (t < T.change + 0.3) walkP(C, HBX, T.ch55b2 - 0.46, T.ch55b2 - 0.46 + walkSecs(HBX, VHER), t, toward({ x: R6.X(0.42), z: dz6 }, OWNZ), -Math.PI / 2);
 +            else walkP(C, [[R6.X(0.42), dz6], [SB.x, SB.z]], T.change + 1.6, T.change + 1.6 + walkSecs([[R6.X(0.42), dz6], [SB.x, SB.z]], VHER), t, toward(SB, ZB), toward({ x: R6.X(0.42), z: dz6 }, OWNZ)); }
            else standF(C, HB.x, HB.z, ryHB, t, t >= T.quiet && t < T.ch55c3 - 0.2 ? 'Tremble' : null);
            /* him: where he stands as it takes him; to the glass (B); to her */

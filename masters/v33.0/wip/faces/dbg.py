@@ -119,9 +119,9 @@ if 'collar' in WHAT:
     chin = LM[152]; ax, zc = chin[0], chin[2] - 0.115; TH = np.degrees(np.arctan2(P[:, 0] - ax, P[:, 2] - zc)); RR = np.hypot(P[:, 0] - ax, P[:, 2] - zc); y0, y1 = chin[1] - 0.125, chin[1] - 0.020; KT, KY = 4, 5000      # unrolled: a quarter of a degree and a fifth of a millimetre
     t3 = TH[ix]; T = np.where((tri[:, :, 1].min(1) < y1) & (tri[:, :, 1].max(1) > y0) & (np.abs(t3).max(1) < 85) & (np.ptp(t3, axis=1) < 40) & (np.abs(tri[:, :, 0] - ax).max(1) < 0.13))[0]
     src = lin(tex / 255).astype(np.float32); bb = np.array([(1 / 3, 1 / 3), (0.6, 0.2), (0.2, 0.6), (0.2, 0.2)]); fn = np.cross(tri[T][:, 1] - tri[T][:, 0], tri[T][:, 2] - tri[T][:, 0]); fn /= np.maximum(np.linalg.norm(fn, axis=1, keepdims=True), 1e-12)
-    pt = np.concatenate([tri[T][:, 0] * (1 - u - v) + tri[T][:, 1] * u + tri[T][:, 2] * v for u, v in bb]); q = uv[ix[T]]; tt = np.concatenate([q[:, 0] * (1 - u - v) + q[:, 1] * u + q[:, 2] * v for u, v in bb]); cc = src[np.clip((tt[:, 1] * H).astype(int), 0, H - 1), np.clip((tt[:, 0] * W).astype(int), 0, W - 1)]; n4 = np.tile(fn, (4, 1)); kd = cKDTree(pt); knit = np.zeros(len(T), bool)
-    for i, j in enumerate(kd.query_ball_point(tri[T].mean(1), 0.0035)):      # a triangle's paint averaged over the surface round it: warm is skin, dark and even is the T-shirt, the rest is the cardigan's knit
-        j = np.array(j); j = j[(n4[j] * fn[i]).sum(1) > 0.3]; m_ = cc[j].mean(0); sk0 = m_[2] > 1.6 * m_[0] and m_ @ LUM > 0.10; knit[i] = not sk0 and (m_ @ LUM > 0.045 or (cc[j] @ LUM).std() > 0.035)
+    pt = np.concatenate([tri[T][:, 0] * (1 - u - v) + tri[T][:, 1] * u + tri[T][:, 2] * v for u, v in bb]); q = uv[ix[T]]; tt = np.concatenate([q[:, 0] * (1 - u - v) + q[:, 1] * u + q[:, 2] * v for u, v in bb]); cc = src[np.clip((tt[:, 1] * H).astype(int), 0, H - 1), np.clip((tt[:, 0] * W).astype(int), 0, W - 1)]; n4 = np.tile(fn, (4, 1)); kd = cKDTree(pt); knit = np.zeros(len(T), bool); lt = cc @ LUM > 0.05; wm = cc[:, 2] > 1.5 * cc[:, 0]
+    for i, j in enumerate(kd.query_ball_point(tri[T].mean(1), 0.0035)):      # the paint of the surface round a triangle: what is light in it is warm on skin, there is nothing light on the T-shirt, and light that is not warm is the cardigan's knit
+        j = np.array(j); j = j[(n4[j] * fn[i]).sum(1) > 0.3]; knit[i] = lt[j].mean() > 0.12 and wm[j][lt[j]].mean() < 0.5
     Tall, T = T, T[~knit]; print('collar:', len(T), 'triangles of the neck and the T-shirt,', int(knit.sum()), 'of the cardigan left out')
     nw, nh = 140 * KT, int((y1 - y0) * KY); zb = np.zeros((nh, nw), np.float32); im = np.zeros((nh, nw, 3), np.float32)
     for t in T:                                        # the outermost surface: how far it stands from the neck's axis, and its paint
@@ -137,7 +137,7 @@ if 'collar' in WHAT:
         z = zb[:, i]
         for j in range(12 * w5, nh - 8 * w5):
             if z[j] > 0 and z[j - 1] > 0 and z[j:j + 2 * w5].max() - z[j - 1] > 0.0011 and z[j] - z[j - 1] > 0.00025 and sk_[j - 8 * w5:j - 2 * w5, i].mean() > 0.6:
-                if cl_[j + 2 * w5:j + 7 * w5, i].mean() > 0.75 and z[j:j + 2].max() - z[j - 1] < 0.016: up = np.arange(j - 10 * w5, j - 1 * w5); f = np.polyfit(up / KY, z[up], 1); ed[i], rn[i], sl_[i], rc[i] = y1 - j / KY, np.polyval(f, j / KY), f[0], z[j + 1]
+                if cl_[j + 2 * w5:j + 7 * w5, i].mean() > 0.75 and z[j:j + 2].max() - z[j - 1] < 0.016: up = np.arange(j - 10 * w5, j - 1 * w5); up = up[z[up] > 0]; f = np.polyfit(up / KY, z[up], 1); ed[i], rn[i], sl_[i], rc[i] = y1 - j / KY, np.polyval(f, j / KY), f[0], z[j + 1]
                 break
     x_ = np.arange(nw); cen = nw // 2; med = lambda v, n: np.array([np.nanmedian(v[max(0, i - n):i + n + 1]) if (~np.isnan(v[max(0, i - n):i + n + 1])).any() else np.nan for i in range(len(v))]); ok = ~np.isnan(ed) & (np.abs(ed - med(ed, 14)) < 0.0012); run = np.where(ok)[0]; l_, r_ = cen, cen      # from the middle of the throat outward for as long as the edge goes on
     for q in run[run >= cen]: r_ = q if q - r_ <= 14 else r_
@@ -146,29 +146,34 @@ if 'collar' in WHAT:
     print('collar: its edge found from', round(a0, 1), 'to', round(a1, 1), 'degrees round the neck (', int(ok.sum()), 'of', r_ - l_ + 1, 'lines ), standing', round(float(np.median((rc - rn)[ok])) * 1000, 1), 'mm out; the shape\'s edge eased by', round(float(np.abs(ed - E)[ok].max()) * 1000, 2), 'mm at the most')
     lvl = [int((y1 - (E[l_] if i < cen else E[r_]) - 0.010) * KY) for i in range(nw)]; Rs = np.array([np.median(zb[max(lvl[i] - 4 * w5, 0):lvl[i] + 4 * w5, i]) for i in range(nw)]); o_ = Rs > 0.03; Rs = np.interp(x_, x_[o_], Rs[o_])      # how far the neck itself stands from its axis, a centimetre over the edge's ends
     y, x, p, fc = texels(Tall, True); th = np.degrees(np.arctan2(p[:, 0] - ax, p[:, 2] - zc)); r = np.hypot(p[:, 0] - ax, p[:, 2] - zc); c = out[y, x].copy(); s = srgb(c); at = lambda F: np.interp((th + 70) * KT, x_, F); hy = p[:, 1] - at(E); neck_ = at(Rn) + at(Sl) * np.clip(-hy, -0.010, 0.006); up_ = fc[:, 1]
-    inn = smo(a0 - 0.2, a0 + 1.0, th) * (1 - smo(a1 - 1.0, a1 + 0.2, th)); front = smo(a0 + 1.0, a0 + 7.0, th) * (1 - smo(a1 - 7.0, a1 - 1.0, th)); skin = (s.max(1) > 0.42) & (s[:, 2] > s[:, 0] * 1.12); cloth = s.max(1) < 0.22; face_ = r > at(Rc) - 0.0014 + np.clip(-hy, 0, 0.004) * 0.6      # (`face_`: the collar's own outside)
+    inn = smo(a0 - 0.2, a0 + 1.0, th) * (1 - smo(a1 - 1.0, a1 + 0.2, th)); front = smo(-44.0, -37.0, th) * (1 - smo(37.0, 44.0, th)); skin = (s.max(1) > 0.42) & (s[:, 2] > s[:, 0] * 1.12); cloth = s.max(1) < 0.22; face_ = r > at(Rc) - 0.0014 + np.clip(-hy, 0, 0.004) * 0.6      # (`face_`: the collar's own outside)
     def tone(sel, wd):                                 # a surface's own colour at a place: the mean of what is truly it near there (fingers of six degrees and a few millimetres)
         cs = c[sel]; q = np.stack([th[sel] / 6.0, p[sel, 1] / wd], 1); kd = cKDTree(q)
         def f(m):
             d, i = kd.query(np.stack([th[m] / 6.0, p[m, 1] / wd], 1), k=60); w = np.exp(-d ** 2) + 1e-9; return (cs[i] * w[..., None]).sum(1) / w.sum(1)[:, None]
         return f
-    warm = smo(0.02, 0.06, c @ LUM) * smo(1.25, 1.7, c[:, 2] / np.maximum(c[:, 0], 1e-4)); low_ = p[:, 1] < chin[1] - 0.040; ledge = np.maximum(smo(0.34, 0.74, up_), smo(0.0030, 0.0065, r - at(Rs))) * low_ * (1 - front) * (np.abs(th) < 70)
+    warm = smo(0.02, 0.06, c @ LUM) * smo(1.25, 1.7, c[:, 2] / np.maximum(c[:, 0], 1e-4)); low_ = p[:, 1] < chin[1] - 0.040; ledge = np.maximum(smo(0.45, 0.88, up_), smo(0.0036, 0.0076, r - at(Rs))) * low_ * (1 - front * smo(-0.0016, -0.0004, hy)) * (np.abs(th) < 80)
     near_ = (r - neck_) < 0.0020; T_s = tone(near_ & ~face_ & skin & (hy > 0.0026) & (hy < 0.020) & (inn > 0.5), 0.006); T_c = tone(face_ & cloth & (hy < -0.0015) & (hy > -0.020) & (inn > 0.5) & (r < at(Rc) + 0.02), 0.006)
     # what is behind the edge in front: the neck, skin as far as it goes. From the edge to 2.4 mm over it the skin's own tone with its own fine grain, a little shade where the cloth lies on it, deeper and deeper down behind the edge (never cloth: a border of paint on this sheet is a
     # saw of half millimetre teeth, the shape's own edge is clean); above that, to 13 mm, only the thin pale scratches go (anything lighter than its skin by a twelfth)
     m = (inn > 0) & ~face_ & (hy > -0.0080) & (hy < 0.0150) & (r > neck_ - 0.0030) & (near_ | skin); print('   cloth painted on the neck:', int((m & cloth & (hy > 0)).sum()), 'texels, skin on the collar:', int(((inn > 0) & face_ & skin & (hy < 0) & (hy > -0.008)).sum()), ', skin on the ledge at the sides:', int((skin & (ledge > 0.5)).sum()))
     M=np.full((H,W),-1,np.int32); M[y,x]=np.arange(len(y))
-    for X_,Y_ in ((19.25,-68.4),(18.0,-68.8),(-19.0,-65.9),(5.0,-70.3),(0.0,-70.2),(30.0,-66.0)):
-        q=np.array([ax+X_/1000,chin[1]+Y_/1000]); a_=tri[:,:,:2]; bx=(a_.min(1)<=q).all(1)&(a_.max(1)>=q).all(1); best=None
+    def pick(yaw,pitch,X_,Y_,C):
+        a,b=np.radians(yaw),np.radians(pitch); Rm=np.array([[1,0,0],[0,np.cos(b),-np.sin(b)],[0,np.sin(b),np.cos(b)]])@np.array([[np.cos(a),0,np.sin(a)],[0,1,0],[-np.sin(a),0,np.cos(a)]])
+        Q=(tri-C)@Rm.T; a_=Q[:,:,:2]; q=np.array([X_,Y_])/1000; bx=(a_.min(1)<=q).all(1)&(a_.max(1)>=q).all(1); best=None
         for t in np.where(bx)[0]:
             A,B,C_=a_[t]; d=(B[0]-A[0])*(C_[1]-A[1])-(C_[0]-A[0])*(B[1]-A[1])
             if abs(d)<1e-14: continue
             u=((q[0]-A[0])*(C_[1]-A[1])-(C_[0]-A[0])*(q[1]-A[1]))/d; v=((B[0]-A[0])*(q[1]-A[1])-(q[0]-A[0])*(B[1]-A[1]))/d
             if u>=-1e-6 and v>=-1e-6 and u+v<=1+1e-6:
-                z=tri[t,0,2]+u*(tri[t,1,2]-tri[t,0,2])+v*(tri[t,2,2]-tri[t,0,2])
+                z=Q[t,0,2]+u*(Q[t,1,2]-Q[t,0,2])+v*(Q[t,2,2]-Q[t,0,2])
                 if best is None or z>best[0]: best=(z,t,u,v)
-        z,t,u,v=best; uu=uv[ix[t]][0]*(1-u-v)+uv[ix[t]][1]*u+uv[ix[t]][2]*v; tx,ty=int(uu[0]*W),int(uu[1]*H); j=M[ty,tx]; inT=t in set(Tall.tolist())
-        print((X_,Y_),'tri',t,'in Tall',inT,'knit?',(t not in set(T.tolist())),'texel',(tx,ty),'rgb',(srgb(lin(tex[ty,tx,::-1]/255))*255).astype(int),'place',None if j<0 else (p[j]-[ax,chin[1],zc]).round(4)*1000,'true place',np.round([X_,Y_,(z-zc)*1000],1),'r-neck',None if j<0 else round((r-neck_)[j]*1000,1),'hy',None if j<0 else round(hy[j]*1000,2),'m',None if j<0 else m[j],'face',None if j<0 else face_[j])
+        z,t,u,v=best; uu=uv[ix[t]][0]*(1-u-v)+uv[ix[t]][1]*u+uv[ix[t]][2]*v; tx,ty=int(uu[0]*W),int(uu[1]*H); j=M[ty,tx]; w=tri[t,0]+u*(tri[t,1]-tri[t,0])+v*(tri[t,2]-tri[t,0]); nn=nor[ix[t]].mean(0); nn/=np.linalg.norm(nn)
+        th_=np.degrees(np.arctan2(w[0]-ax,w[2]-zc)); r_=np.hypot(w[0]-ax,w[2]-zc); print((yaw,pitch,X_,Y_),'tri',t,'in Tall',t in set(Tall.tolist()),'T',t in set(T.tolist()),'rgb',(srgb(out[ty,tx,::-1])*255).astype(int),'theta %.1f r %.1f y-chin %.1f'%(th_,r_*1000,(w[1]-chin[1])*1000),'n',nn.round(2),'| texel:',None if j<0 else ('hy %.2f r-Rs %.1f up %.2f ledge %.2f warm %.2f front %.2f'%(hy[j]*1000,(r-at(Rs))[j]*1000,up_[j],ledge[j],warm[j],front[j])))
+    C0=chin+np.array([0,-0.062,-0.055])
+    for yaw,pitch,ox,pts in ((65,0,-0.03,((300,-140+28),(330,-0),(290,-40),(330,30))),(-65,0,0.03,((-270,80),(-290,0),(-240,-40),(-200,-75)))):
+        C1=C0+np.array([ox,0,0])
+        for px_,py_ in pts: pick(yaw,pitch,px_/12,py_/12,C1)
     sys.exit()
     t_ = T_s(m); own = c[m]; q = (own @ LUM) / np.maximum(t_ @ LUM, 1e-4); lowk = 1 - smo(0.0022, 0.0034, hy[m]); pale = smo(1.05, 1.12, q) * (1 - smo(0.0110, 0.0140, hy[m])); k = np.maximum(lowk, pale) * inn[m] * (1 - ledge[m]); gr = np.where(skin[m], np.clip(q, 0.94, 1.04), 1.0); sh = (1 - 0.20 * (1 - smo(0.0, 0.0024, hy[m]))) * (1 - 0.80 * smo(0.0003, 0.0045, -hy[m])); c[m] = own * (1 - k[:, None]) + t_ * (gr * sh)[:, None] * k[:, None]; g0 = np.zeros(len(y), bool); g0[np.where(m)[0][k > 0.01]] = True
     # the collar's outside: cloth wherever its paint is lighter than cloth or warm; and at the sides the ledge the neck runs out in (what faces up, or stands off the neck), painted as skin: cloth, over a soft border

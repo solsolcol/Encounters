@@ -152,7 +152,7 @@ if 'collar' in WHAT:
         def f(m):
             d, i = kd.query(np.stack([th[m] / 6.0, p[m, 1] / wd], 1), k=60); w = np.exp(-d ** 2) + 1e-9; return (cs[i] * w[..., None]).sum(1) / w.sum(1)[:, None]
         return f
-    warm = smo(0.02, 0.06, c @ LUM) * smo(1.25, 1.7, c[:, 2] / np.maximum(c[:, 0], 1e-4)); low_ = p[:, 1] < chin[1] - 0.040; ledge = np.maximum(smo(0.45, 0.88, up_), smo(0.0036, 0.0076, r - at(Rs))) * low_ * (1 - front * smo(-0.0016, -0.0004, hy)) * (np.abs(th) < 80)
+    warm = smo(0.02, 0.06, c @ LUM) * smo(1.25, 1.7, c[:, 2] / np.maximum(c[:, 0], 1e-4)); low_ = p[:, 1] < chin[1] - 0.040; ledge = np.maximum(smo(0.50, 0.90, up_), smo(0.0036, 0.0076, r - at(Rs)) * smo(0.25, 0.55, up_)) * low_ * (1 - front * smo(0.0002, 0.0012, hy)) * (np.abs(th) < 85)
     near_ = (r - neck_) < 0.0020; T_s = tone(near_ & ~face_ & skin & (hy > 0.0026) & (hy < 0.020) & (inn > 0.5), 0.006); T_c = tone(face_ & cloth & (hy < -0.0015) & (hy > -0.020) & (inn > 0.5) & (r < at(Rc) + 0.02), 0.006)
     # what is behind the edge in front: the neck, skin as far as it goes. From the edge to 2.4 mm over it the skin's own tone with its own fine grain, a little shade where the cloth lies on it, deeper and deeper down behind the edge (never cloth: a border of paint on this sheet is a
     # saw of half millimetre teeth, the shape's own edge is clean); above that, to 13 mm, only the thin pale scratches go (anything lighter than its skin by a twelfth)
