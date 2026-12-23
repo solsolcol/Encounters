@@ -1056,6 +1056,15 @@
     const g9 = new THREE.Group(); g9.name = 'the ninth floor'; world.add(g9);
     const g12 = new THREE.Group(); g12.name = 'the twelfth floor'; world.add(g12);
     const gL = new THREE.Group(); gL.name = 'the street and the lobby'; world.add(gL);
+    /* (R125 to R127, 23 Dec 2026: "the street view from the room window looks fake still") THE STREET ITSELF, DRAWN BELOW THE ROOMS: everything of the street that never
+       moves (its road, houses, lamps, poles, the viaduct, the city round it) stands in a group of its own inside the street's; while the lens is in a room that group is hung
+       under `gUp`, placed so the hotel's own front at that floor's height is the room's window wall. The window looks down on the very street they came by, in real depth,
+       where a painted band stood 62 m out over a painted ground. The street's placed things (the cab, the cars, the carts, the lobby) stay with the street and are not
+       drawn from a room. UPONLY: what is drawn only from a room (the lamps, their pools and the traffic's lights, which the street has as its own things);
+       OLDVIEW: the band, its ground, its lamps and its train, kept and hidden */
+    const gLs = new THREE.Group(); gLs.name = 'the street itself (also drawn below the rooms)'; gL.add(gLs);
+    const gUp = new THREE.Group(); gUp.name = 'the street, placed below a room'; gUp.visible = false; world.add(gUp);
+    const UPONLY = [], OLDVIEW = [], LAMPS55 = [];
     const groupAt = (x, z) => (z > 40 ? gL : z < -40 ? g12 : g9);
     const sideOf = (x, z = 0) => groupAt(x, z);
     const things = {};
@@ -2144,7 +2153,7 @@
       g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
       g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
       const mat = B({ color: 0xc8c8c8, fog: false, side: THREE.DoubleSide, vertexColors: true });
-      const band = new THREE.Mesh(g, mat); band.name = 'the city through the windows (' + key + ')'; band.frustumCulled = false; parent.add(band);
+      const band = new THREE.Mesh(g, mat); band.name = 'the city through the windows (' + key + ')'; band.frustumCulled = false; parent.add(band); OLDVIEW.push(band);
       if (have(key)) loadImageTexture(key, 'image/webp').then(t => { if (!t || !alive) return; madeTex.push(t); t.colorSpace = THREE.SRGBColorSpace;
         t.anisotropy = 8; mat.map = t; mat.color.setHex(0xd2d2d2); mat.needsUpdate = true; }).catch(() => {});
       else { waiting.add(key); mat.color.setHex(0x1a1612); }
@@ -2153,7 +2162,7 @@
       for (const [u, v] of C.lamps) {
         const a = -span / 2 + span * u, p = at(a, y0 + Hb * (1 - v), R - 0.3);
         const r = glow(p[0], p[1], p[2], 0.75, 0xff2a1a, 0.0, null, parent);
-        CITYS.lamps.push({ m: r.m, ph: (u * 7.31 + v * 3.17) % 1, per: 1.6 + ((u * 13.7) % 0.8) });
+        CITYS.lamps.push({ m: r.m, ph: (u * 7.31 + v * 3.17) % 1, per: 1.6 + ((u * 13.7) % 0.8) }); OLDVIEW.push(r.q);
       }
       /* the train: a strip in front of the band along the deck's line (main copy only), lit carriages drawn by a small
          shader at the head's place, faded in at the band's right end where the mirrored copy begins */
@@ -2211,7 +2220,7 @@
       const g = new THREE.PlaneGeometry(62, 130); g.rotateX(-Math.PI / 2); owned.push(g);
       const t = tex(done(THREE, wGround(), true)); t.anisotropy = 8;
       const m = B({ map: t, color: 0x9a948c, fog: false });
-      const q = new THREE.Mesh(g, m); q.name = 'the streets below the windows'; q.position.set(cx + dir * 31.5, -26.6, cz); parent.add(q);
+      const q = new THREE.Mesh(g, m); q.name = 'the streets below the windows'; q.position.set(cx + dir * 31.5, -26.6, cz); parent.add(q); OLDVIEW.push(q);
     }
     { const R9w = ROOMS.r914, R6w = ROOMS.r916;
       cityGround(g9, R9w.X(RIN.D), (R9w.Z(R9w.W / 2) + R6w.Z(R6w.W / 2)) / 2, 1);
@@ -2225,6 +2234,8 @@
     function cityTick() {
       const t = performance.now() / 1000;
       for (const L of CITYS.lamps) { const f = ((t / L.per) + L.ph) % 1; L.m.opacity = f < 0.42 ? 0.85 : 0.1; }
+      /* (R125) the city round the street: its clock, and its haze the fog's own as it stands this frame */
+      CITYK.k.z = t % 1000; if (scene.fog && scene.fog.isFogExp2 && !CITYK.own) { CITYK.haze.copy(scene.fog.color); CITYK.k.x = scene.fog.density; }
       if (SKYTRAIN.g && SKYTRAIN.auto) skyTrainAt(-240 + 11 * (t % 60));
       for (const T of CITYS.trains) { const per = 44, ph = CITYS.hold != null ? CITYS.hold : (t % per) / 22, L = T.m.uniforms.len.value;   // (a crossing of 22 s, then 22 s of empty viaduct; R33's F2: a film may hold where it is)
         const h0 = 1.05 + L, h1 = T.uA - 0.02;                                                    // (from wholly past the band's right end to wholly gone at the deck's left)
@@ -2501,10 +2512,232 @@
         scr.position.set((bb.min.x + bb.max.x) / 2, bb.max.y + 0.0012, (bb.min.z + bb.max.z) / 2);
         g.add(scr); bkScr.m = scr; bkScreen(bkScr.k); } }); }
 
+    /* ================================================================ THE CITY ROUND THE STREET (R125 to R127, 23 Dec 2026:
+       "the entire street needs to be completely built out even more ... And the horizon is empty beyond a certain point. It
+       needs to look full"). READ FIRST, from 62 pictures of build 160's street (every 30 m in four directions, from the porch,
+       and from 12 and 40 m up): past its own houses the street stood in an empty brown sky on every side: nothing behind the
+       rows, nothing where the road ran out at 200 m, and from above nothing at all. A real Bangkok road at midnight is seen
+       to its end by its LIGHTS: its lamps in two lines to the vanishing point, the blocks behind the shophouses with a window
+       lit here and there, towers further off with their red lamps, a floor of lights between them. BUILT, each one mesh: the
+       BLOCKS AND TOWERS (boxes; their windows drawn by the shader from each one's own seed: which are lit, how warm, a whole
+       office floor left on; a window smaller than a pixel gives its building its average, so nothing crawls on a phone), THE
+       LAMPS (points: the far street lamps, signs, the towers' red lamps blinking) and THE FLOOR OF LIGHTS under them all.
+       Their haze is the street's own fog, read each frame: a wall fades as the street's own walls do, a LIGHT carries several
+       times further (as a lit window does through haze), all of it thinner higher up. Linear colours drawn with no tone
+       mapping, so what they fade into is the fog's colour exactly, in the picture and in a mirror alike. */
+    const CITYK = { haze: new THREE.Color(0x5a4842), k: new THREE.Vector4(0.0125, 0.0016, 0, 1), g: new THREE.Vector4(GY_ROAD, 0, 0, 0), pts: [], v2: new THREE.Vector2(), sky: null };
+    /* THE SKY BEHIND THEM (the second cut: faded into the fog's one colour, every tower stood paler than the dark sky over it, a
+       cardboard cut-out): each fades into the sky's own colour in its own direction, read from the engine's sky picture (the
+       dome's: found here by its shape) and drawn through the same tone mapping, so a far tower is the sky's colour exactly and
+       only its lights are left; where no sky is found, the fog's colour */
+    CITYK.sky = (() => { let t = null; scene.traverse(o => { if (!t && o.isMesh && o.geometry && o.geometry.parameters && o.geometry.parameters.radius === 150 && o.material && o.material.side === THREE.BackSide && o.material.map) t = o.material.map; });
+      if (t) return t; const d = tex(new THREE.DataTexture(new Uint8Array([0x5a, 0x48, 0x42, 255]), 1, 1)); d.colorSpace = THREE.SRGBColorSpace; d.needsUpdate = true; return d; })();
+    const CITYSKY = 'uniform sampler2D uCitySky;\nvec3 citySky(vec3 w) { vec3 dir = normalize(w - cameraPosition); return texture2D(uCitySky, vec2(0.5, 0.5 + asin(clamp(dir.y, -1.0, 1.0)) / 3.14159265)).rgb; }';
+    const CITYGLSL = [
+      'varying vec3 vCityW; varying vec3 vCityL; varying vec3 vCityN; varying vec3 vCityS; varying vec4 vCityI;',
+      'uniform vec4 uCityK; uniform vec4 uCityG;', CITYSKY,
+      'float cityH(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+      'vec3 cityShade() {',
+      '  float seed = vCityI.x, lit = vCityI.y, kind = vCityI.w;',
+      '  float d = distance(vCityW, cameraPosition);',
+      '  float hk = mix(1.0, 0.55, clamp((vCityW.y - uCityG.x) / 180.0, 0.0, 1.0));',
+      '  float fs = 1.0 - exp(-pow(d * uCityK.x * hk, 2.0));',
+      '  float fl = exp(-pow(d * uCityK.y * hk, 2.0));',
+      '  vec3 sky = citySky(vCityW);',
+      '  float low = exp(-max(vCityL.y, 0.0) / 11.0);',                                   // (the street lamps' light, on its lowest floors)
+      '  if (kind > 4.5) {',                                                                 // (a lit sign on a roof: its colour its own, blocks of dark for its letters)
+      '    vec3 sc = seed < 0.25 ? vec3(1.0, 0.16, 0.14) : (seed < 0.5 ? vec3(0.25, 0.6, 1.0) : (seed < 0.75 ? vec3(0.25, 1.0, 0.5) : vec3(1.0, 0.9, 0.7)));',
+      '    float su = (abs(vCityN.x) > 0.5 ? vCityL.z : vCityL.x) / vCityS.y, sv = vCityL.y / vCityS.y;',
+      '    float glyph = step(0.42, cityH(floor(vec2(su * 2.6 + seed * 40.0, sv * 3.0)))) * step(0.18, sv) * step(sv, 0.82) * step(abs(su) * vCityS.y, (abs(vCityN.x) > 0.5 ? vCityS.z : vCityS.x) * 0.5 - 0.5);',
+      '    float face = step(abs(vCityN.y), 0.5) * step(0.5, abs(vCityN.z) + abs(vCityN.x) * step(vCityS.x, vCityS.z));',
+      '    return mix(vec3(0.012), sky, fs) + sc * (0.16 + 0.84 * glyph) * face * 0.8 * uCityK.w * fl;',
+      '  }',
+      '  vec3 paint = kind > 3.5 ? mix(vec3(0.17, 0.155, 0.125), mix(vec3(0.115, 0.155, 0.14), vec3(0.18, 0.125, 0.105), fract(seed * 23.7)), fract(seed * 13.9)) : vec3(0.026, 0.024, 0.026) * (0.6 + 0.8 * fract(seed * 11.3));',
+      '  if (vCityN.y > 0.5) return mix(paint * (kind > 3.5 ? 0.14 : 0.5), sky, fs);',
+      '  float side = step(0.5, abs(vCityN.x));',
+      '  float u = mix(vCityL.x, vCityL.z, side), fw = mix(vCityS.x, vCityS.z, side);',
+      '  float fid = side * (vCityN.x > 0.0 ? 1.0 : 2.0) + (1.0 - side) * (vCityN.z > 0.0 ? 3.0 : 4.0);',
+      '  float shade = (0.62 + 0.38 * fract(fid * 0.37 + seed * 3.1)) * (kind > 3.5 ? 0.12 + 0.5 * low : 0.5 + 0.9 * low);',
+      '  float fh = 3.1 + 0.5 * fract(seed * 7.31), bw = 3.0 + 1.6 * fract(seed * 3.17);',
+      '  vec2 g = vec2((u + fw * 0.5) / bw, vCityL.y / fh);',
+      '  vec2 cell = floor(g), f = fract(g);',
+      '  float office = kind > 3.5 ? 0.0 : step(fract(seed * 5.71), 0.3);',
+      '  float sty = fract(seed * 9.13);',                                                   // (its windows' kind: a pair of narrow ones, one plain, a wide one, or one over a balcony's dark band)
+      '  float wx = sty < 0.3 ? smoothstep(0.16, 0.2, f.x) * smoothstep(0.84, 0.8, f.x) * (1.0 - smoothstep(0.06, 0.03, abs(f.x - 0.5))) : (sty < 0.6 ? smoothstep(0.24, 0.29, f.x) * smoothstep(0.76, 0.71, f.x) : smoothstep(0.10, 0.14, f.x) * smoothstep(0.90, 0.86, f.x));',
+      '  wx = mix(wx, smoothstep(0.04, 0.08, f.x) * smoothstep(0.96, 0.92, f.x), office);',
+      '  float wy = sty > 0.8 ? smoothstep(0.44, 0.5, f.y) * smoothstep(0.9, 0.84, f.y) : smoothstep(0.36, 0.42, f.y) * smoothstep(0.84, 0.78, f.y);',
+      '  float balc = (sty > 0.8 && office < 0.5) ? smoothstep(0.34, 0.3, f.y) * 0.45 : 0.0;',
+      '  float r = cityH(cell + vec2(seed * 91.7, fid * 13.1));',
+      '  float fr = cityH(vec2(cell.y + 0.5, seed * 53.0 + fid));',
+      '  float offOn = step(fr, lit * 0.5) * step(r, 0.9) + step(lit * 0.5, fr) * step(r, lit * 0.1);',
+      '  float on = mix(step(r, lit), min(offOn, 1.0), office);',
+      '  float core = (office < 0.5 && fract(seed * 31.7) < 0.45 && abs(cell.x - floor(fw / bw * (0.25 + 0.5 * fract(seed * 2.3)))) < 0.5) ? 1.0 : 0.0;',   // (a stair lit all night, up one line of its windows)
+      '  on *= step(vCityL.y, vCityS.y - fh * 1.2);',                                        // (its top floor is plant: dark)
+      '  float tj = cityH(cell * 1.7 + vec2(3.3, seed * 17.0));',
+      '  vec3 wc = mix(vec3(1.0, 0.56, 0.22), vec3(0.62, 0.80, 1.0), clamp(vCityI.z + (tj - 0.5) * 0.8, 0.0, 1.0));',
+      '  float br = 0.16 + 0.84 * pow(cityH(cell * 2.3 + vec2(7.7, seed * 29.0)), 1.6);',  // (most windows dim behind a curtain, a few bright)
+      '  vec2 px = fwidth(g);',
+      '  float small = clamp((max(px.x, px.y) - 0.34) / 0.5, 0.0, 1.0);',
+      '  float avg = mix(lit, lit * 0.5 * 0.9 + (1.0 - lit * 0.5) * lit * 0.1, office) * 0.42 * mix(0.16, 0.34, office);',
+      '  float L = mix(wx * wy * max(on * br, core * 0.3), avg, small);',
+      '  wc = mix(wc, vec3(0.75, 0.9, 1.0), core * (1.0 - on));',
+      '  float glass = max(wx * wy * 0.4, balc) * (1.0 - small);',                                    // (an unlit window: darker than its wall)
+      '  float crown = (kind > 0.5 && kind < 3.5 && vCityL.y > vCityS.y - 2.2) ? 1.0 : 0.0;',
+      '  vec3 cc = kind < 1.5 ? vec3(1.0, 0.75, 0.42) : (kind < 2.5 ? vec3(0.45, 0.72, 1.0) : vec3(1.0, 0.3, 0.32));',
+      '  vec3 wall = paint * shade * (1.0 - glass) + vec3(1.0, 0.5, 0.18) * low * 0.035;',
+      '  return mix(wall, sky, fs) + (wc * L + cc * crown * 0.5) * uCityK.w * fl;',
+      '}'].join('\n');
+    function cityMat() {
+      const m = B({ color: 0xffffff, fog: false });
+      m.onBeforeCompile = (sh) => {
+        sh.uniforms.uCityK = { value: CITYK.k }; sh.uniforms.uCityG = { value: CITYK.g }; sh.uniforms.uCitySky = { value: CITYK.sky };
+        sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aCity;\nvarying vec3 vCityW; varying vec3 vCityL; varying vec3 vCityN; varying vec3 vCityS; varying vec4 vCityI;')
+          .replace('#include <fog_vertex>', '#include <fog_vertex>\n{ vec4 wq = vec4(transformed, 1.0); vec3 sz = vec3(1.0);\n#ifdef USE_INSTANCING\n sz = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz)); wq = instanceMatrix * wq;\n#endif\n vCityW = (modelMatrix * wq).xyz; vCityL = position * sz; vCityN = normal; vCityS = sz; vCityI = aCity; }');
+        sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + CITYGLSL)
+          .replace('#include <opaque_fragment>', 'outgoingLight = cityShade();\n#include <opaque_fragment>');
+      };
+      m.customProgramCacheKey = () => 'city55b';
+      return m;
+    }
+    /* the blocks: `list` of { x, y, z, w, d, h, ry, seed, lit (the share of its windows lit), tone (0 warm .. 1 cool), crown (0 none; 1 2 3 a lit top; 4 a block
+       of the street's own rows: painted, the lamps' light on its lower floors; 5 a lit sign: a thin box, its colour from its seed) } */
+    function cityBlocks(parent, list, name) {
+      const g = new THREE.BoxGeometry(1, 1, 1); g.translate(0, 0.5, 0); g.deleteAttribute('uv'); owned.push(g);
+      const info = new Float32Array(list.length * 4), im = new THREE.InstancedMesh(g, cityMat(), list.length);
+      const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+      list.forEach((b, i) => { m4.compose(p.set(b.x, b.y || 0, b.z), q.setFromAxisAngle(up, b.ry || 0), s.set(b.w, b.h, b.d)); im.setMatrixAt(i, m4);
+        info[i * 4] = b.seed; info[i * 4 + 1] = b.lit; info[i * 4 + 2] = b.tone; info[i * 4 + 3] = b.crown || 0; });
+      g.setAttribute('aCity', new THREE.InstancedBufferAttribute(info, 4));
+      im.instanceMatrix.needsUpdate = true; im.name = name; im.frustumCulled = false; parent.add(im); return im;
+    }
+    /* the lamps: `list` of [x, y, z, its size in metres, r, g, b, its blink's period in seconds (0: steady), its phase] */
+    function cityLamps(parent, list, name) {
+      const n = list.length, pos = new Float32Array(n * 3), col = new Float32Array(n * 3), al = new Float32Array(n * 3);
+      list.forEach((L, i) => { pos.set([L[0], L[1], L[2]], i * 3); col.set([L[4], L[5], L[6]], i * 3); al.set([L[3], L[7] || 0, L[8] || 0], i * 3); });
+      const g = new THREE.BufferGeometry(); owned.push(g);
+      g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('aC', new THREE.BufferAttribute(col, 3)); g.setAttribute('aL', new THREE.BufferAttribute(al, 3));
+      const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false,
+        uniforms: { uCityK: { value: CITYK.k }, uCityG: { value: CITYK.g }, uPx: { value: 360 } },
+        vertexShader: ['attribute vec3 aC; attribute vec3 aL; uniform vec4 uCityK; uniform vec4 uCityG; uniform float uPx; varying vec3 vC;',
+          'void main() {',
+          '  vec4 wp = modelMatrix * vec4(position, 1.0); vec4 mv = viewMatrix * wp; gl_Position = projectionMatrix * mv;',
+          '  float d = length(mv.xyz);',
+          '  float s = aL.x * uPx * projectionMatrix[1][1] / max(d, 1.0);',          // (the lamp's own size on the screen, in pixels)
+          '  float core = max(s, 1.25);',
+          '  gl_PointSize = min(core * 3.2, 96.0);',
+          '  float hk = mix(1.0, 0.55, clamp((wp.y - uCityG.x) / 180.0, 0.0, 1.0));',
+          '  float vis = exp(-pow(d * uCityK.y * hk, 2.0));',
+          '  float bl = aL.y > 0.0 ? (fract(uCityK.z / aL.y + aL.z) < 0.42 ? 1.0 : 0.1) : 1.0;',
+          '  vC = aC * vis * bl * min(1.0, (s * s) / 1.5625) * uCityK.w;',            // (a lamp smaller than the least it is drawn is dimmer by its area)
+          '}'].join('\n'),
+        fragmentShader: ['varying vec3 vC;',
+          'void main() {',
+          '  vec2 q = gl_PointCoord - 0.5; float r2 = dot(q, q) * 4.0; if (r2 > 1.0) discard;',
+          '  float a = exp(-r2 * 10.0) + 0.14 * exp(-r2 * 2.4) * (1.0 - r2);',
+          '  gl_FragColor = vec4(vC * a, 1.0);',
+          '  #include <tonemapping_fragment>',
+          '  #include <colorspace_fragment>',
+          '}'].join('\n') });
+      mats.push(m); CITYK.pts.push(m);
+      const pts = new THREE.Points(g, m); pts.name = name; pts.frustumCulled = false; pts.renderOrder = 3; parent.add(pts); return pts;
+    }
+    /* the floor of lights: the ground of the city round the street: dark roofs and yards with a small light here and there,
+       crossed by the side streets (their asphalt lit orange under a lamp every 27 m). Each light is filtered by the pixel's own
+       footprint on the ground (a lens low over it sees each pixel metres deep: the first cut drew every lamp as a fat oval),
+       and a patch finer than its lamps gives their average. `road`: [the road's middle z, how far either side of it is left
+       dark (the street itself and its houses: built)] */
+    function cityFloor(parent, x, y, z, size, road, name) {
+      const g = new THREE.PlaneGeometry(size, size); g.rotateX(-Math.PI / 2); owned.push(g);
+      const m = new THREE.ShaderMaterial({ fog: false,
+        uniforms: { uCitySky: { value: CITYK.sky }, uCityK: { value: CITYK.k }, uRoad: { value: new THREE.Vector2(road[0] - z, road[1]) } },
+        vertexShader: 'varying vec3 vW; varying vec2 vP; void main() { vec4 wp = modelMatrix * vec4(position, 1.0); vW = wp.xyz; vP = position.xz; gl_Position = projectionMatrix * viewMatrix * wp; }',
+        fragmentShader: ['varying vec3 vW; varying vec2 vP; uniform vec4 uCityK; uniform vec2 uRoad;', CITYSKY,
+          'float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+          /* a round light of radius r0 at c, seen through this pixel's footprint (dx, dy: what one pixel covers on the ground) */
+          'float spot(vec2 q, float r0, vec2 dx, vec2 dy) {',
+          '  float s2 = r0 * r0 * 0.25, a = s2 + 0.25 * (dx.x * dx.x + dy.x * dy.x), b = 0.25 * (dx.x * dx.y + dy.x * dy.y), c = s2 + 0.25 * (dx.y * dx.y + dy.y * dy.y);',
+          '  float det = max(a * c - b * b, 1e-9);',
+          '  return exp(-0.5 * (c * q.x * q.x - 2.0 * b * q.x * q.y + a * q.y * q.y) / det) * s2 / sqrt(det);',
+          '}',
+          'vec3 lights(vec2 p, vec2 cell, vec2 jit, float prob, float r0, float kind, vec2 dx, vec2 dy, float foot) {',
+          '  vec2 id = floor(p / cell);',
+          '  vec2 c = (id + 0.5 + (vec2(h1(id + 3.1 + kind), h1(id * 1.7 + 9.2 + kind)) - 0.5) * jit) * cell;',
+          '  float on = step(h1(id * 2.9 + 5.5 + kind), prob);',
+          '  float avg = prob * 1.5708 * r0 * r0 / (cell.x * cell.y);',
+          '  float sm = clamp((foot - 0.25 * min(cell.x, cell.y)) / (0.6 * min(cell.x, cell.y)), 0.0, 1.0);',
+          '  float hue = h1(id * 4.3 + 1.9 + kind);',
+          '  vec3 col = kind < 1.5 ? vec3(1.0, 0.45, 0.12) : (hue < 0.6 ? vec3(1.0, 0.7, 0.4) : (hue < 0.85 ? vec3(0.7, 0.83, 1.0) : (hue < 0.93 ? vec3(0.3, 1.0, 0.55) : vec3(1.0, 0.25, 0.3))));',
+          '  float lamp = mix(spot(p - c, r0, dx, dy) * on, avg, sm);',
+          '  float pool = kind < 1.5 ? mix(spot(p - c, 13.0, dx, dy) * on, prob * 1.5708 * 169.0 / (cell.x * cell.y), sm) * 0.03 : 0.0;',   // (the asphalt under a street lamp)
+          '  return col * (lamp + pool);',
+          '}',
+          'void main() {',
+          '  float d = distance(vW, cameraPosition);',
+          '  float fs = 1.0 - exp(-pow(d * uCityK.x, 2.0)), fl = exp(-pow(d * uCityK.y, 2.0));',
+          '  vec2 dx = dFdx(vP), dy = dFdy(vP); float foot = max(length(dx), length(dy));',
+          '  vec3 L = lights(vP, vec2(27.0, 92.0), vec2(0.12, 0.03), 0.84, 0.7, 0.0, dx, dy, foot) * 2.2',
+          '         + lights(vP, vec2(118.0, 27.0), vec2(0.03, 0.12), 0.84, 0.7, 1.0, dx, dy, foot) * 2.2',
+          '         + lights(vP, vec2(13.0, 13.0), vec2(0.6, 0.6), 0.16, 0.45, 2.0, dx, dy, foot) * 1.3;',
+          '  L *= step(uRoad.y, abs(vP.y - uRoad.x));',
+          '  float lot = 0.6 + 0.8 * h1(floor(vP / 21.0));',                                 // (roofs and yards: each lot its own dark)
+          '  gl_FragColor = vec4(mix(vec3(0.011, 0.010, 0.011) * mix(lot, 1.0, clamp(foot / 12.0, 0.0, 1.0)), citySky(vW), fs) + L * uCityK.w * fl, 1.0);',
+          '  #include <tonemapping_fragment>',
+          '  #include <colorspace_fragment>',
+          '}'].join('\n') });
+      mats.push(m);
+      const q = new THREE.Mesh(g, m); q.name = name; q.position.set(x, y, z); q.frustumCulled = false; parent.add(q); return q;
+    }
+    /* the traffic seen from a room (R125): each car its two head lamps and its two tail lamps, running its lane on the city's clock and coming round again; the
+       street's own cars (models, with the street) are not drawn from a room. `cars`: [its lane's z, +1 or -1, its speed, where it starts]; every speed a whole
+       number of road lengths in the clock's 1,000 s, so the clock coming round moves nothing */
+    function cityTraffic(parent, cars, len, name) {
+      const pos = [], col = [], at = [];
+      for (const [z, dir, v, x0] of cars) for (const [dx, dz, c] of [[2.1, 0.62, [1.0, 0.93, 0.8]], [2.1, -0.62, [1.0, 0.93, 0.8]], [-2.1, 0.66, [1.0, 0.07, 0.04]], [-2.1, -0.66, [1.0, 0.07, 0.04]]]) {
+        pos.push(dx * dir, GY_ROAD + 0.75, z + dz); col.push(c[0], c[1], c[2]); at.push(Math.round(v * 1000 / len) * len / 1000 * dir, x0, dx > 0 ? 0.55 : 0.38); }
+      const g = new THREE.BufferGeometry(); owned.push(g);
+      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aC', new THREE.Float32BufferAttribute(col, 3)); g.setAttribute('aT', new THREE.Float32BufferAttribute(at, 3));
+      const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false,
+        uniforms: { uCityK: { value: CITYK.k }, uPx: { value: 360 }, uLen: { value: len } },
+        vertexShader: ['attribute vec3 aC; attribute vec3 aT; uniform vec4 uCityK; uniform float uPx; uniform float uLen; varying vec3 vC;',
+          'void main() {',
+          '  vec3 p = position; p.x += mod(aT.y + aT.x * uCityK.z + uLen * 0.5, uLen) - uLen * 0.5;',
+          '  vec4 mv = modelViewMatrix * vec4(p, 1.0); gl_Position = projectionMatrix * mv;',
+          '  float d = length(mv.xyz), s = aT.z * uPx * projectionMatrix[1][1] / max(d, 1.0), core = max(s, 1.25);',
+          '  gl_PointSize = min(core * 3.2, 64.0);',
+          '  vC = aC * exp(-pow(d * uCityK.y, 2.0)) * min(1.0, (s * s) / 1.5625) * uCityK.w;',
+          '}'].join('\n'),
+        fragmentShader: ['varying vec3 vC;',
+          'void main() {',
+          '  vec2 q = gl_PointCoord - 0.5; float r2 = dot(q, q) * 4.0; if (r2 > 1.0) discard;',
+          '  gl_FragColor = vec4(vC * (exp(-r2 * 10.0) + 0.14 * exp(-r2 * 2.4) * (1.0 - r2)), 1.0);',
+          '  #include <tonemapping_fragment>',
+          '  #include <colorspace_fragment>',
+          '}'].join('\n') });
+      mats.push(m); CITYK.pts.push(m);
+      const pts = new THREE.Points(g, m); pts.name = name; pts.frustumCulled = false; pts.renderOrder = 3; parent.add(pts); return pts;
+    }
+    /* lots on a jittered grid, one building a cell where `keep` says so: always seven draws a cell, so a change to one cell
+       never deals the others again */
+    function cityLots(seed, cell, x0, x1, z0, z1, keep, make) {
+      const R = rng(seed), out = [];
+      for (let gx = x0; gx < x1; gx += cell) for (let gz = z0; gz < z1; gz += cell) {
+        const r = [R(), R(), R(), R(), R(), R(), R()];
+        const cx = gx + cell * (0.5 + (r[0] - 0.5) * 0.3), cz = gz + cell * (0.5 + (r[1] - 0.5) * 0.3);
+        if (!keep(cx, cz, r[2])) continue;
+        const b = make(cx, cz, r.slice(3), cell); if (b) out.push(b);
+      }
+      return out;
+    }
+    /* (each drawing, the picture's or a mirror's: the lamps' size on it follows its own height in pixels) */
+    function cityPx(r, rt) { if (!CITYK.pts.length) return; const h = rt ? rt.height : r.getDrawingBufferSize(CITYK.v2).y; for (const m of CITYK.pts) m.uniforms.uPx.value = h * 0.5; }
+
     /* ================================================================ THE STREET AT NIGHT (the opening): the porch over the
        drop-off, its drive, the road under the elevated railway's concrete, its pillars and its deck (M4: the plan's 6.1, its
        real things read against the kind of place: the food carts closing, the shop's light, the motorbike taxis, the signs) */
     const ST = { porch: LB.z1, drive: [LB.z1, LOB.z + 13.0], road: [LOB.z + 13.0, LOB.z + 34.0], rail: LOB.z + 23.5 };
+    /* (R125, 23 Dec 2026) the road, its pavements, its median and the viaduct run on to STLEN either way (they stopped at 200 m, in an empty haze); the
+       houses are built to SHOPH.end as before, and the city's blocks carry both rows on past it */
+    const STLEN = 620, WORLD_CITY = { k: CITYK, blocks: 0, lamps: 0 };
     /* (R32 and R33, 21 Dec 2026: the AAA pass's A4, THE ROAD WET AFTER RAIN) every light over the road laid again in it as a
        streak running from under it toward the lens, as a wet road at night shows it: painted light (v9.4), one card a light
        in one instanced mesh, laid each frame from where the lens stands (wetTick), only on the road's asphalt (the drive under
@@ -2514,9 +2747,9 @@
        the road only from where it points) */
     const WET = { src: [], cars: [], taxi: [], mesh: null, max: 220 };
     const wetSrc = (x, y, z, w, c, k, f = null) => { WET.src.push({ x, y, z, w, c, k, f }); };
-    floor(mPave, LOB.x - 200, ST.drive[0], LOB.x + 200, ST.drive[1], GY_DRIVE);
-    floor(mAsphalt, LOB.x - 200, ST.road[0], LOB.x + 200, ST.road[1], GY_ROAD);
-    boxW(mKerb, LOB.x, (GY_DRIVE + GY_ROAD) / 2, ST.drive[1], 400, GY_DRIVE - GY_ROAD, 0.2, 1 | 16);
+    floor(mPave, LOB.x - STLEN, ST.drive[0], LOB.x + STLEN, ST.drive[1], GY_DRIVE);
+    floor(mAsphalt, LOB.x - STLEN, ST.road[0], LOB.x + STLEN, ST.road[1], GY_ROAD);
+    boxW(mKerb, LOB.x, (GY_DRIVE + GY_ROAD) / 2, ST.drive[1], STLEN * 2, GY_DRIVE - GY_ROAD, 0.2, 1 | 16);
     /* the porch's roof on four columns, its soffit's downlights */
     rbox(mConcrete, LOB.x, 4.2, (ST.drive[0] + ST.drive[1]) / 2, 14, 0.4, ST.drive[1] - ST.drive[0], 0.05);
     for (const [px, pz] of [[-6, 4.0], [6, 4.0], [-6, 11.5], [6, 11.5]]) {
@@ -2525,9 +2758,9 @@
       solidBox(0.6, 1.2, 0.6, LOB.x + px, 0.6, LOB.z + pz); }
     for (const [px, pz] of [[-3, 6], [3, 6], [-3, 10], [3, 10], [0, 8]]) pool(LOB.x + px, GY_DRIVE + 0.006, LOB.z + pz, 3.2, 3.2, 0xffe0b0, 0.2, { parent: gL, look: 'street' });
     /* the railway's deck over the road, on its pillars every 25 m */
-    rbox(mConcrete, LOB.x, 11.0, ST.rail, 400, 1.6, 8.5, 0.1);
+    rbox(mConcrete, LOB.x, 11.0, ST.rail, STLEN * 2, 1.6, 8.5, 0.1);
     const mPier = M({ map: mConcrete.map || null, color: 0x9a948a, roughness: 0.92, emissive: 0x1e1812 });
-    for (let px = -200; px <= 200; px += 25) { rbox(mPier, LOB.x + px, 5.2, ST.rail, 1.8, 10.4 - GY_ROAD, 1.8, 0.06); rbox(mPier, LOB.x + px, 10.0, ST.rail, 3.0, 0.8, 7.0, 0.05); }
+    for (let px = -600; px <= 600; px += 25) { rbox(mPier, LOB.x + px, 5.2, ST.rail, 1.8, 10.4 - GY_ROAD, 1.8, 0.06); rbox(mPier, LOB.x + px, 10.0, ST.rail, 3.0, 0.8, 7.0, 0.05); }
     /* (build 17) THE STREET MADE A PLACE, read against the plan's 6.1 from the opening's porch shot (it was a lit box on a dark
        plain with one pillar and the sky): the viaduct's parapets; THE ROAD's median under the piers with its black and white
        kerbs, its lane dashes and edge lines; the far pavement and its kerb; SODIUM LAMPS on both kerbs every 25 m, their arms
@@ -2536,11 +2769,11 @@
        coffee shop's lit window; the porch's fascia and its lit soffit, the glass doors' frames, the doorman's stand, a brass
        luggage trolley, two palms; and THE TRAIN on the near track: four lit cars, nearly empty (the plan's 8) */
     const STX = { far: ST.road[1] + 4.5, medZ: [ST.rail - 2.0, ST.rail + 2.0], hw: 12.0, top: 46.0, deep: 20.0 };
-    for (const zz of [ST.rail - 4.15, ST.rail + 4.15]) boxW(mConcrete, LOB.x, 12.35, zz, 400, 1.1, 0.2, 1 | 2 | 16);
+    for (const zz of [ST.rail - 4.15, ST.rail + 4.15]) boxW(mConcrete, LOB.x, 12.35, zz, STLEN * 2, 1.1, 0.2, 1 | 2 | 16);
     /* the median: raised, its kerbs painted in black and white blocks (as Bangkok's are), the piers standing on it */
     { const my = GY_ROAD + 0.18;
-      floor(mConcrete, LOB.x - 200, STX.medZ[0], LOB.x + 200, STX.medZ[1], my);
-      for (const [zz, f] of [[STX.medZ[0], 2], [STX.medZ[1], 1]]) boxW(mKerbPaint, LOB.x, (my + GY_ROAD) / 2, zz, 400, my - GY_ROAD, 0.02, f);
+      floor(mConcrete, LOB.x - STLEN, STX.medZ[0], LOB.x + STLEN, STX.medZ[1], my);
+      for (const [zz, f] of [[STX.medZ[0], 2], [STX.medZ[1], 1]]) boxW(mKerbPaint, LOB.x, (my + GY_ROAD) / 2, zz, STLEN * 2, my - GY_ROAD, 0.02, f);
       solidXZ(LOB.x - 200, STX.medZ[0], LOB.x + 200, STX.medZ[1], 0.5); }
     /* ================================================================ (build 24) THE STREET'S SHOPHOUSES, BUILT IN CODE
        (R10 of the plan: "The street looks ridiculous with that single image looking like a flat card throughout. You need
@@ -2763,8 +2996,8 @@
     const FARPLAN = [['shut', 4, false, 0], ['mart', 3, true, null], ['gold', 1, false, null], ['noodle', 2, true, 2], ['pharm', 0, true, null], ['gate', 7, false, null],
                      ['shut', 5, false, 1], ['lobby', 8, true, 3], ['gold', null, false, null], ['gate', 10, false, null], ['shut', 12, false, 0], ['noodle', 13, true, null]];
     { let fi = 0;
-      floor(mPave, LOB.x - SHOPH.end, ST.road[1], LOB.x + SHOPH.end, SHOPH.far, GY_DRIVE);
-      boxW(mKerbRed, LOB.x, (GY_DRIVE + GY_ROAD) / 2, ST.road[1] + 0.1, SHOPH.end * 2, GY_DRIVE - GY_ROAD, 0.2, 2 | 16);
+      floor(mPave, LOB.x - STLEN, ST.road[1], LOB.x + STLEN, SHOPH.far, GY_DRIVE);
+      boxW(mKerbRed, LOB.x, (GY_DRIVE + GY_ROAD) / 2, ST.road[1] + 0.1, STLEN * 2, GY_DRIVE - GY_ROAD, 0.2, 2 | 16);
       shopRow(55340, LOB.x - SHOPH.end, LOB.x + SHOPH.end, SHOPH.far, -1, GY_DRIVE, (a, b) => {
         if (b < LOB.x - 26 || a > LOB.x + 26 || fi >= FARPLAN.length) return null;
         const [kind, sign, lit, awning] = FARPLAN[fi++]; return { kind, sign, lit, awning }; });
@@ -2816,8 +3049,8 @@
       for (let xx = -187.5; xx <= 187.5; xx += 25) pool(LOB.x + xx, GY_DRIVE + 5.0, SHOPH.far - 0.02, 12, 10, 0xffa860, 0.16, { parent: gL, rx: 0, ry: Math.PI, look: 'street' }); }
     /* the lines: dashes between each side's two lanes, solid lines along both kerbs and the median */
     { const ly = GY_ROAD + 0.003;
-      for (const zz of [(ST.road[0] + STX.medZ[0]) / 2, (STX.medZ[1] + ST.road[1]) / 2]) for (let xx = -198; xx < 198; xx += 9) floor(mLine, LOB.x + xx, zz - 0.07, LOB.x + xx + 3.0, zz + 0.07, ly);
-      for (const zz of [ST.road[0] + 0.35, STX.medZ[0] - 0.3, STX.medZ[1] + 0.3, ST.road[1] - 0.35]) floor(mLine, LOB.x - 200, zz - 0.06, LOB.x + 200, zz + 0.06, ly); }
+      for (const zz of [(ST.road[0] + STX.medZ[0]) / 2, (STX.medZ[1] + ST.road[1]) / 2]) for (let xx = -333; xx < 333; xx += 9) floor(mLine, LOB.x + xx, zz - 0.07, LOB.x + xx + 3.0, zz + 0.07, ly);
+      for (const zz of [ST.road[0] + 0.35, STX.medZ[0] - 0.3, STX.medZ[1] + 0.3, ST.road[1] - 0.35]) floor(mLine, LOB.x - STLEN, zz - 0.06, LOB.x + STLEN, zz + 0.06, ly); }
     /* the sodium lamps: a galvanised pole on each kerb every 25 m (between the piers), its arm over the road, the lamp's
        head, its glow; every pool on the road one mesh */
     { const lp = [], lu = [], li = [];
@@ -2828,7 +3061,7 @@
         bar(mGalv, [x, 8.95, pz + dz * 0.9], [x, 9.1, hz], 0.045, 8);
         rbox(mGalv, x, 9.06, hz + dz * 0.15, 0.28, 0.12, 0.62, 0.03);
         boxW(mSodium, x, 8.995, hz + dz * 0.18, 0.2, 0.004, 0.44, 32);
-        glow(x, 8.9, hz + dz * 0.18, 1.6, 0xffa850, 0.55, 'street', gL);
+        glow(x, 8.9, hz + dz * 0.18, 1.6, 0xffa850, 0.55, 'street', gL); LAMPS55.push([x, 8.9, hz + dz * 0.18]);
         wetSrc(x, 8.9, hz + dz * 0.18, 1.25, 0xffa850, 0.62);
         const k = lp.length / 3, hw = 4.2, cz = hz + dz * 0.6, y = GY_ROAD + 0.008;
         lp.push(x - hw, y, cz + hw, x + hw, y, cz + hw, x + hw, y, cz - hw, x - hw, y, cz - hw); lu.push(0, 0, 1, 0, 1, 1, 0, 1); li.push(k, k + 1, k + 2, k, k + 2, k + 3);
@@ -2836,7 +3069,8 @@
       const g = new THREE.BufferGeometry(); owned.push(g);
       g.setAttribute('position', new THREE.Float32BufferAttribute(lp, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(lu, 2)); g.setIndex(li);
       const m = new THREE.MeshBasicMaterial({ map: poolTex, color: 0xffa860, transparent: true, opacity: 0.2, depthWrite: false, blending: THREE.AdditiveBlending }); mats.push(m);
-      const q = new THREE.Mesh(g, m); q.name = "the street lamps' pools"; q.renderOrder = 2; gL.add(q); pools.push({ q, m, o0: 0.2, look: 'street' }); }
+      const q = new THREE.Mesh(g, m); q.name = "the street lamps' pools"; q.renderOrder = 2; gL.add(q); pools.push({ q, m, o0: 0.2, look: 'street' });
+      { const m2 = m.clone(); mats.push(m2); m2.opacity = 0.22; const q2 = new THREE.Mesh(g, m2); q2.name = "the street lamps' pools, seen from a room"; q2.renderOrder = 2; q2.visible = false; gLs.add(q2); UPONLY.push(q2); } }
     /* THE HOTEL'S TOWER over the porch: its face drawn here (wTower), its two sides, its roof's parapet and the red sign */
     { const tz = ST.porch - 0.05, x0 = LOB.x - STX.hw, x1 = LOB.x + STX.hw, y0 = 4.4, y1 = STX.top;
       const mFace = B({ map: tex(done(THREE, wTower(55300, 13, 8), false)) }), mSide = B({ map: tex(done(THREE, wTower(55301, 13, 7, 0.3), false)) });
@@ -2873,7 +3107,7 @@
       /* (R68) THE DOORS' TWO LEAVES, each its glass, its meeting stile and its brass pull, in a group of its own so they slide
          apart as the opening walks him in (lobbyDoors; shut at rest, as they always stood: the stiles and pulls where the
          fixed frame and pulls stood) */
-      flush(gL);
+      flush(gLs);
       for (const [g, sd] of [[LOBDOORS.l, -1], [LOBDOORS.r, 1]]) { gL.add(g);
         vquadZ(mGlass, ST.porch + 0.03, LOB.x + Math.min(0, sd * 0.98), LOB.x + Math.max(0, sd * 0.98), 0, 2.4, -1);
         boxW(mSteelDark, LOB.x + sd * 0.025, 1.2, ST.porch + 0.02, 0.05, 2.4, 0.05, 63);
@@ -2923,7 +3157,7 @@
        and the case was moved to turn on its wheels while its handle, a frozen mesh, never moved with it. Now one frame (`m`) holds the model and the handle as they stand, and the frame
        is moved. The handle a real cabin case's: a housing let into the shell's top, two tubes each of two lengths drawn out of it through their collars, a moulded grip with its button.
        WY, WZ the axle of the two wheels it rolls on; GY, GZ the grip's middle; all in the model's own metres */
-    flush(gL);
+    flush(gLs);
     const CASE55 = { g: new THREE.Group(), t: new THREE.Group(), m: new THREE.Group(), WY: 0.025, WZ: 0.096, GY: 0.984, GZ: 0.080 }, PACK55 = new THREE.Group();
     CASE55.g.name = 'her suitcase on the way in'; PACK55.name = 'his backpack on his back'; CASE55.g.visible = PACK55.visible = false; CASE55.g.add(CASE55.t); CASE55.t.add(CASE55.m); CASE55.m.position.set(0, -CASE55.WY, -CASE55.WZ); world.add(CASE55.g, PACK55);
     if (have(WK.case)) { place('caseOnTheWay', WK.case, 0, 0, 0, 0, { parent: CASE55.m, h: 0.58 });
@@ -2968,7 +3202,7 @@
     }
     /* motorbikes parked on the near pavement past the porch (e4c1's, declared: WORLD_REUSE) */
     if (have('e4moto')) /* (R87: the three that stood left of the porch were in the way of a taxi turning in clear of its columns: now with the fourth, right of it) */ for (const [px, ry, i] of [[17.4, -0.44, 0], [18.7, -0.36, 1], [20.0, -0.48, 2], [16.2, -0.4, 3]]) place('streetMoto' + i, 'e4moto', LOB.x + px, GY_DRIVE, ST.drive[1] - 1.2, ry, { parent: gL, h: 1.05 });
-    flush(gL);
+    flush(gLs);
     /* (R33, the AAA pass's A4) THE WET ROAD'S STREAKS: one card a light, on the line from the lens to under the light, as a
        wet road at night shows a light: brightest where the road would mirror it (e/(e+h) of the way out, e the lens's height
        over the road and h the light's, so a street lamp's lies near the lens and a car's lamp near the car), and running on
@@ -3225,6 +3459,55 @@
     /* (a probe's read: who is on the street, where, and whether each has landed) */
     function streetPeopleRead() { return PPL55.list.map(X => ({ who: X.who, kind: X.kind, ready: X.ready, shown: X.g.visible, speed: X.paceRead || null,
       at: X.g.visible ? [+X.g.position.x.toFixed(2), +X.g.position.y.toFixed(2), +X.g.position.z.toFixed(2)] : null })); }
+    /* ================================================================ THE CITY, PLACED ROUND THE STREET (R125): the two rows
+       carried on past the built houses to the road's end either way; the blocks of the sois behind both rows, low and close;
+       towers from 215 m out, a few very tall; the far ones to 1,560 m; none on the road's own line, so it runs between them to
+       its vanishing point. The lamps: both kerbs' sodium lamps on past the built ones, the signs of the far rows, a
+       junction's signals 262 m out either way, and a red lamp on every roof over 100 m, blinking each in its own time. */
+    { const CZ = ST.rail, R = rng(55390), blocks = [], lamps = [];
+      const lot = (x, z, w, d, h, o = {}) => blocks.push(Object.assign({ x, z, w, d, h, y: GY_DRIVE, ry: 0, seed: R(), lit: 0.1 + R() * 0.2, tone: R() * 0.6, crown: 0 }, o));
+      for (const sx of [-1, 1]) for (const zc of [SHOPH.far + STX.deep / 2, SHOPH.near - STX.deep / 2])
+        for (let x = SHOPH.end + 0.5; x < STLEN; ) { const w = 22 + R() * 24, h = R() < 0.14 ? 20 + R() * 9 : 12.5 + R() * 5.5; lot(LOB.x + sx * (x + w / 2), zc, w - 0.5, STX.deep, h, { crown: 4, lit: 0.05 + R() * 0.12 }); x += w; }
+      const hotel = (x, z) => Math.abs(x - LOB.x) < 34 && z < ST.porch + 1 && z > ST.porch - 64;
+      for (const b of cityLots(55391, 30, LOB.x - 630, LOB.x + 630, CZ - 210, CZ + 210, (x, z, r) => Math.abs(z - CZ) > 50 && !hotel(x, z) && r < 0.84,
+        (x, z, r, c) => ({ x, z, w: c * (0.52 + 0.34 * r[0]), d: c * (0.52 + 0.34 * r[1]), h: r[2] < 0.58 ? 11 + 9 * r[3] : r[2] < 0.9 ? 22 + 28 * r[3] : 50 + 44 * r[3] }))) lot(b.x, b.z, b.w, b.d, b.h);
+      for (const [seed, cell, q0, q1, zmin, prob, hf] of [[55392, 62, 215, 640, 64, 0.6, (r) => 58 + 200 * Math.pow(r, 2.4)], [55393, 150, 640, 1560, 90, 0.5, (r) => 50 + 260 * Math.pow(r, 2.0)]])
+        for (const b of cityLots(seed, cell, LOB.x - q1 - cell, LOB.x + q1 + cell, CZ - q1 - cell, CZ + q1 + cell, (x, z, r) => { const q = Math.hypot(x - LOB.x, z - CZ); return q >= q0 && q < q1 && Math.abs(z - CZ) > zmin && r < prob; },
+          (x, z, r, c) => ({ x, z, w: c * (0.3 + 0.24 * r[0]), d: c * (0.3 + 0.24 * r[1]), h: hf(r[2]), ry: (r[3] - 0.5) * 0.6, crown: r[3] < 0.27 ? 1 + ((r[0] * 3) | 0) : 0 })))
+          { const lit = 0.07 + 0.2 * R() * R() * 2.0, tone = 0.15 + 0.7 * R(), tier = R(), slab = R();
+            const w = slab < 0.28 ? b.w * 1.7 : b.w, d = slab < 0.28 ? b.d * 0.55 : b.d;                                   // (one in four a slab: long and thin)
+            if (tier < 0.36) { lot(b.x, b.z, w, d, b.h * 0.72, { ry: b.ry, lit, tone }); const k = 0.52 + 0.2 * R(); blocks.push({ x: b.x, z: b.z, y: GY_DRIVE + b.h * 0.72, w: w * k, d: d * k, h: b.h * 0.28, ry: b.ry, seed: R(), lit, tone, crown: b.crown }); }
+            else lot(b.x, b.z, w, d, b.h, { ry: b.ry, crown: b.crown, lit, tone });
+            if (tier > 0.62 && cell < 100) lot(b.x, b.z, w * 1.5, d * 1.5, 10 + 8 * R(), { ry: b.ry, lit: 0.3 + 0.3 * R(), tone: 0.6 }); }
+      /* lit signs on roofs: on the blocks near the street, their faces to it */
+      { let n = 0; for (const b of blocks.slice()) { if (n >= 16) break; const dz = b.z - CZ; if (b.crown || b.h < 16 || b.h > 70 || Math.abs(dz) > 130 || Math.abs(b.x - LOB.x) > 330 || R() > 0.3) continue;
+          const sw = Math.min(b.w * 0.8, 9 + R() * 9), sh = 2.6 + R() * 2.4; blocks.push({ x: b.x, z: b.z - Math.sign(dz) * (b.d / 2 - 0.5), y: b.y + b.h + 0.6, w: sw, d: 0.5, h: sh, ry: 0, seed: R(), lit: 0, tone: 0, crown: 5 }); n++; } }
+      for (const b of blocks) if (b.h > 100) { lamps.push([b.x, b.y + b.h + 1.6, b.z, 2.2, 1.0, 0.07, 0.04, 1.5 + R() * 0.9, R()]); if (b.h > 170) lamps.push([b.x + b.w * 0.5, b.y + b.h * 0.62, b.z + b.d * 0.5, 1.7, 1.0, 0.07, 0.04, 0, 0]); }
+      for (let xx = 212.5; xx < STLEN; xx += 25) for (const sx of [-1, 1]) for (const [pz, dz] of [[ST.road[0] - 0.6, 1], [ST.road[1] + 0.45, -1]]) lamps.push([LOB.x + sx * xx, 8.9, pz + dz * 2.88, 0.6, 1.0, 0.45, 0.12, 0, 0]);
+      const SIGNC = [[1.0, 0.25, 0.3], [0.3, 0.9, 1.0], [1.0, 0.75, 0.3], [0.5, 1.0, 0.55], [0.85, 0.4, 1.0], [1.0, 1.0, 0.95]];
+      for (const sx of [-1, 1]) for (const zf of [SHOPH.far - 0.4, SHOPH.near + 0.4]) for (let x = SHOPH.end + 4; x < STLEN; x += 7 + R() * 16) { const c = SIGNC[(R() * SIGNC.length) | 0]; lamps.push([LOB.x + sx * x, GY_DRIVE + 3.6 + R() * 4.5, zf, 0.4 + R() * 0.35, c[0], c[1], c[2], 0, 0]); }
+      for (const sx of [-1, 1]) for (const [zz, c] of [[(ST.road[0] + STX.medZ[0]) / 2, [1.0, 0.1, 0.06]], [(STX.medZ[1] + ST.road[1]) / 2, [0.15, 1.0, 0.5]]]) lamps.push([LOB.x + sx * 262, 5.6, zz, 0.8, c[0], c[1], c[2], 0, 0]);
+      cityBlocks(gLs, blocks, 'the city round the street');
+      cityLamps(gLs, lamps, "the city's far lamps");
+      cityFloor(gLs, LOB.x, GY_ROAD - 0.35, CZ, 3400, [CZ, 38], "the city's floor of lights");
+      /* from a room: the built lamps as lights, and the traffic's */
+      UPONLY.push(cityLamps(gLs, LAMPS55.map(p => [p[0], p[1], p[2], 1.1, 1.0, 0.5, 0.16, 0, 0]), "the street's own lamps, seen from a room"));
+      { const cars = [], LZ = [[ST.road[0] + 2.3, 1], [ST.road[0] + 6.0, 1], [STX.medZ[1] + 2.2, -1], [STX.medZ[1] + 6.2, -1]];
+        for (let i = 0; i < 15; i++) { const [z, dir] = LZ[i % 4]; cars.push([z, dir, 9 + R() * 6, R() * 660]); }
+        UPONLY.push(cityTraffic(gLs, cars, 660, "the traffic's lamps, seen from a room")); }
+      for (const o of UPONLY) o.visible = false;
+      for (const o of OLDVIEW) o.visible = false;
+      WORLD_CITY.blocks = blocks.length; WORLD_CITY.lamps = lamps.length; }
+    /* where the street hangs for each floor: the hotel's front (the tower's face, a hand inside the room's window wall, so nothing of it is before the glass), its
+       floor at the room's floor, the two rooms 6 m along the front from its middle. A floor's height in the tower: 4.4 m of ground floor and 3.2 m a floor (the tower's
+       own drawing: thirteen floors to 46 m) */
+    const UP55 = (() => { const zF = ST.porch - 0.05, ax = 6.0, o = {};
+      for (const [F, a, b, dir, yF] of [[9, ROOMS.r914, ROOMS.r916, 1, 26.8], [12, ROOMS.r1203, ROOMS.r1205, -1, 36.4]]) {
+        const xw = a.X(RIN.D) - dir * 0.1, zw = (a.Z(a.W / 2) + b.Z(b.W / 2)) / 2;
+        o[F] = { x: xw - zF * dir, y: -yF, z: zw + ax * dir, ry: dir * Math.PI / 2 }; }
+      return o; })();
+    let upW = null;
+
     /* ================================================================ THE TAXI'S CABIN (R69, 22 Dec 2026: "The car interior is
        also no fully built": it had been boxes drawn here). A REAL CAR'S INSIDE now (assets/w55cab.glb, masters/v33.0/cab: "Volvo S90
        Recharge (Free)" by lazercar, CC BY, credited: its outside, badges and glass roof gone, turned to right-hand drive, a taxi's meter, its map, the
@@ -3349,7 +3632,7 @@
     function cabWorld(p, out) { cabG.updateMatrixWorld(true); return (out || _cabV).set(p[0], p[1], p[2]).applyMatrix4(cabG.matrixWorld); }
     /* THE TRAIN: four cars on the viaduct's near track, built along -x from its head; each a dark grey body, its two sides
        drawn here (wTrainSide: the lit windows and doors, a stripe, nearly empty); moved as one group (skyTrainAt) */
-    { const tg = new THREE.Group(); tg.name = 'the train on the street\'s viaduct'; gL.add(tg);
+    { const tg = new THREE.Group(); tg.name = 'the train on the street\'s viaduct'; gLs.add(tg);
       const zc = ST.rail - 1.7, yc = 14.1, CL = 20.0, GAP = 0.8, side = B({ map: tex(done(THREE, wTrainSide(55310), false)) });
       for (let k = 0; k < 4; k++) { const cx = -(CL / 2) - k * (CL + GAP);
         rbox(mTrainBody, cx, yc, zc, CL, 3.6, 3.0, 0.2);
@@ -3411,6 +3694,12 @@
          the lens stands in is never rightly hidden: when it is, every place is put right again) */
       const own = at === 'L' ? gL : at === '12' ? g12 : g9;
       if (at !== pocketW || !own.visible) { pocketW = at; gL.visible = at === 'L'; g12.visible = at === '12'; g9.visible = at === '9'; }
+      /* (R125) the street itself under the room the lens is in, back with the street when it is there */
+      { const up = at === '9' ? UP55[9] : at === '12' ? UP55[12] : null;
+        if (up !== upW) { upW = up;
+          if (up) { gUp.position.set(up.x, up.y, up.z); gUp.rotation.y = up.ry; gUp.add(gLs); } else gL.add(gLs);
+          for (const o of UPONLY) o.visible = !!up; CITYK.g.x = GY_ROAD + (up ? up.y : 0); (up ? gUp : gLs).updateMatrixWorld(true); }
+        if (gUp.visible !== !!up) gUp.visible = !!up; }
       const bg = scene.background && scene.background.isColor ? scene.background.getHex() : null;
       if (bg != null && BG_OF[bg] && BG_OF[bg] !== lookNameW) worldLook(BG_OF[bg]);
       filmLightTick(cam);                                                  // (R33, the AAA pass's A3: c_cast.js)
@@ -3434,7 +3723,7 @@
     const prevBR = scene.onBeforeRender;
     const worldBR = function (r, s, cam, rt) {
       if (!alive) { if (scene.onBeforeRender === worldBR) scene.onBeforeRender = prevBR; return prevBR.call(this, r, s, cam, rt); }
-      try { worldTick(cam); } catch (e) { console.warn('e5c5 worldTick', e); }
+      try { cityPx(r, rt); worldTick(cam); } catch (e) { console.warn('e5c5 worldTick', e); }
       return prevBR.call(this, r, s, cam, rt);
     };
     scene.onBeforeRender = worldBR;
@@ -3519,7 +3808,7 @@
                     skyTrain: (x) => { SKYTRAIN.auto = x == null; if (x != null) skyTrainAt(x); },
                     /* (R33's F2) the train in the city through the ninth floor's windows: its crossing held at u (0 its head entering
                        at the band's right end, 1 gone at the left), null back to its own clock */
-                    cityTrain: (u) => { CITYS.hold = u == null ? null : Math.max(0, Math.min(1.2, u)); },
+                    cityTrain: (u) => { CITYS.hold = u == null ? null : Math.max(0, Math.min(1.2, u)); }, city: WORLD_CITY,
                     place: { FL9, FL12, LOB, COR, BAYS, CAR, RIN, LB, DESK, BR, ST, B914, B916, ZSHARE, doorZ },
                     state: () => ({ look: lookNameW, over: Object.assign({}, lookOver), pocket: pocketW,
                                     doors: { '914': FLOORS[9].doors['914'].k, '916': FLOORS[9].doors['916'].k },
