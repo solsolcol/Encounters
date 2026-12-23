@@ -52,5 +52,10 @@ rep(Y,"'two', E6(6.45, 1.18, 3.72), E6(5.42, 1.10, 1.60), [58, 42], E6(6.40, 1.1
 # ---------------- 19 · the arrival: her head whole beside her window on a phone
 rep(Y,"'arrive', CW([0.50, 1.27, 0.62]), CW([-1.2, 1.17, 0.86]), [50, 40], CW([0.46, 1.27, 0.64]), CW([-1.2, 1.17, 0.86]), [48, 38.5], { focus: false }","'arrive', CW([0.50, 1.27, 0.62]), CW([-1.2, 1.17, 0.86]), [52, 40], CW([0.46, 1.27, 0.64]), CW([-1.2, 1.17, 0.86]), [51, 38.5], { focus: false, p: [null, CW([-1.2, 1.17, 0.99]), null, CW([-1.2, 1.17, 1.02])] }",'19 the arrival')
 rep(Y,"        const SEATC = [CC[0], 0.85, CC[2]], DAWNC = [LOB.x + 0.3, 1.95, WORLD.place.ST.porch + 7.0];\n","",'10 two names nothing reads now')
+# (and the normaliser that dimmed every streak together where they piled up is out again: nothing piles up now)
+rep(W,"let n = 0, pile = 0;\n      const lay = (s) => {","let n = 0;\n      const lay = (s) => {",'19 pile, its count')
+rep(W,"        pile += (0.3 * _wc.r + 0.59 * _wc.g + 0.11 * _wc.b) * Math.max(0, Math.min(1, (16 - dn) / 12)) * _ws.x / (1 + dn);\n","",'19 pile, its sum')
+rep(W,"      pile = 0; if (e > 0.05) {","      if (e > 0.05) {",'19 pile, its start')
+rep(W,"      /* (23 Dec 2026, read from the merged street's pictures: each streak is a card of light laid over the others, and from a man's height all of them run to the lens's own feet: with the rows' shops and\n         signs in, the road there was one white sheet. Measured (light by width over distance, at the near end): 1.8 in the opening's crane, which is right; 2.7 and 6.3 in the two that burned) */\n      if (pile > 1.9 && im.instanceColor) { const q = im.instanceColor.array, g = Math.pow(1.9 / pile, 0.9); for (let i = 0; i < n * 3; i++) q[i] *= g; }\n","",'19 pile, its share')
 for f,s in T.items(): open(P+f,'w',encoding='utf-8').write(s)
 print('written',len(T),'files in',P)

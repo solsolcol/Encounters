@@ -43,7 +43,7 @@ class E:
         if lash and 'l_pos' in D and fade>0.01:
             V=D['l_pos']+np.tensordot(D['l_m'],w,axes=([1],[0]))
             if s.ride: V=V+D['l_m'][:,4]*(4*b*(1-b)-w[4])
-            V=V*s.SC; Q=(V-C)@R.T*1000; X=Q[:,0]*K+W/2; Y=-Q[:,1]*K+H/2; z=Q[:,2]; t=D['l_ix']; uv=D['l_uv']; h_,w_=s.P8.shape[:2]; P=s.P8.astype(np.float32)/255
+            Vl=V; V=V*s.SC; Dn=s.D8.astype(np.float32)/255; sst=lambda a,c,t:(lambda q:q*q*(3-2*q))(np.clip((t-a)/(c-a),0,1)); Q=(V-C)@R.T*1000; X=Q[:,0]*K+W/2; Y=-Q[:,1]*K+H/2; z=Q[:,2]; t=D['l_ix']; uv=D['l_uv']; h_,w_=s.P8.shape[:2]; P=s.P8.astype(np.float32)/255
             for tt in t[np.argsort(z[t].mean(1))]:
                 x,y=X[tt],Y[tt]; lo=[max(int(np.floor(x.min())),0),max(int(np.floor(y.min())),0)]; hi=[min(int(np.ceil(x.max()))+1,W),min(int(np.ceil(y.max()))+1,H)]
                 if hi[0]<=lo[0] or hi[1]<=lo[1]: continue
@@ -51,7 +51,11 @@ class E:
                 if abs(d)<1e-6: continue
                 gx,gy=np.meshgrid(np.arange(lo[0],hi[0])+.5,np.arange(lo[1],hi[1])+.5); u=((gx-x[0])*(y[2]-y[0])-(x[2]-x[0])*(gy-y[0]))/d; v=((x[1]-x[0])*(gy-y[0])-(gx-x[0])*(y[1]-y[0]))/d; sl=(slice(lo[1],hi[1]),slice(lo[0],hi[0])); m=(u>=0)&(v>=0)&(u+v<=1)&(z[tt[0]]*(1-u-v)+z[tt[1]]*u+z[tt[2]]*v>Zi[sl]-0.05)
                 if not m.any(): continue
-                q=uv[tt[0]]*(1-u-v)[...,None]+uv[tt[1]]*u[...,None]+uv[tt[2]]*v[...,None]; xx=np.clip(q[...,0]*w_-.5,0,w_-1.001); yy=np.clip(q[...,1]*h_-.5,0,h_-1.001); a0=xx.astype(int); c0=yy.astype(int); ax=(xx-a0)[...,None]; ay=(yy-c0)[...,None]; tx=(P[c0,a0]*(1-ax)+P[c0,a0+1]*ax)*(1-ay)+(P[c0+1,a0]*(1-ax)+P[c0+1,a0+1]*ax)*ay; al=(tx[...,3]*fade*m)[...,None]; im[sl]=im[sl]*(1-al)+tx[...,:3]*0.9*al
+                q=uv[tt[0]]*(1-u-v)[...,None]+uv[tt[1]]*u[...,None]+uv[tt[2]]*v[...,None]; xx=np.clip(q[...,0]*w_-.5,0,w_-1.001); yy=np.clip(q[...,1]*h_-.5,0,h_-1.001); a0=xx.astype(int); c0=yy.astype(int); ax=(xx-a0)[...,None]; ay=(yy-c0)[...,None]; tx=(P[c0,a0]*(1-ax)+P[c0,a0+1]*ax)*(1-ay)+(P[c0+1,a0]*(1-ax)+P[c0+1,a0+1]*ax)*ay; af=tx[...,3]; rg=tx[...,:3]
+                if s.ride and b>0.02:                  # c_cast.js lashHook, line for line
+                    pl=Vl[tt[0],:2]*(1-u-v)[...,None]+Vl[tt[1],:2]*u[...,None]+Vl[tt[2],:2]*v[...,None]; hh_,ww_=Dn.shape[:2]; xi=np.clip(np.polyval(s.line[0],pl[...,0])*ww_-.5,0,ww_-1.001); yi=np.clip(np.polyval(s.line[1],pl[...,1])*hh_-.5,0,hh_-1.001); i0=xi.astype(int); j0=yi.astype(int); fx=(xi-i0)[...,None]; fy=(yi-j0)[...,None]; dH=(Dn[j0,i0]*(1-fx)+Dn[j0,i0+1]*fx)*(1-fy)+(Dn[j0+1,i0]*(1-fx)+Dn[j0+1,i0+1]*fx)*fy; vH=dH[...,0]*4-1
+                    oH=sst(b-0.02,b+0.05,vH)*(1-sst(0.95,1.15,vH))*sst(0,0.06,dH[...,2])*sst(0,0.06,1-dH[...,2])*sst(0.02,0.25,b); af=1-(1-af)**(1+1.6*oH); rg=rg*(1-0.45*oH*0.7)[...,None]
+                al=(af*fade*m)[...,None]; im[sl]=im[sl]*(1-al)+rg*0.9*al
         return im.reshape(H//ss,ss,W//ss,ss,3).mean((1,3)) if ss>1 else im
 if __name__=='__main__':                                # edraw.py <old rig dir> <new rig dir> <out> <who> <r|l> "<shape=v,..>|.." "<yaws>"  half width 20, 12 px a mm
     a=sys.argv; R='/home/user/Encounters/masters/v33.0/src/people/face-%s/'%a[4]; sheet=R+('tex5.png' if a[4]=='zavier' else 'tex2.png'); lm=np.load(R+('lm3d-tall.npy' if a[4]=='zavier' else 'lm3d.npy')); rows=[]; iris,sg=((468,1),(473,-1))[a[5]=='l']; hw=float(a[8]) if len(a)>8 else 20; K=float(a[9]) if len(a)>9 else 12

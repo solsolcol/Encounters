@@ -1,6 +1,6 @@
 diff -ru base2/a_head.js parts/a_head.js
---- base2/a_head.js	2026-12-23 16:32:05.895948967 +0000
-+++ parts/a_head.js	2026-12-23 16:35:41.738351469 +0000
+--- base2/a_head.js	2026-12-23 16:47:42.331273837 +0000
++++ parts/a_head.js	2026-12-23 16:47:42.474146303 +0000
 @@ -94,7 +94,7 @@
       through the coffee shop's window: from the street's side it lit their backs and the street read as dusk (build 41) */
    const MORNING = sky({
@@ -11,8 +11,8 @@ diff -ru base2/a_head.js parts/a_head.js
      sun: 0.4,
      vmHemi: [0xf4f0ea, 0x7a6e62, 0.92], vmKey: [0xffeed4, 0.72] });
 diff -ru base2/b_world.js parts/b_world.js
---- base2/b_world.js	2026-12-23 16:32:05.896317784 +0000
-+++ parts/b_world.js	2026-12-23 16:35:41.772897818 +0000
+--- base2/b_world.js	2026-12-23 16:47:42.331708229 +0000
++++ parts/b_world.js	2026-12-23 16:47:42.508189213 +0000
 @@ -861,7 +861,7 @@
      const mPlate = M({ color: 0xf0ede6, roughness: 0.18, side: THREE.DoubleSide, emissive: 0x0e0e0e });
      const mNapkin = M({ color: 0xe8e4dc, roughness: 0.95, emissive: 0x0c0c0c });
@@ -131,16 +131,17 @@ diff -ru base2/b_world.js parts/b_world.js
        if (ONEPASS) m.forceSinglePass = true; mats.push(m);
        const zr = new THREE.Vector4(ST.road[0] + 0.25, STX.medZ[0] - 0.05, STX.medZ[1] + 0.05, ST.road[1] - 0.25);
        m.onBeforeCompile = (sh) => {
-@@ -3691,7 +3702,7 @@
+@@ -3691,26 +3702,22 @@
      function roadMirror(on) { RMIR.on = !!on; if (RMIR.mesh) RMIR.mesh.visible = RMIR.on; }
      function wetTick(E) {
        const im = WET.mesh; if (!im) return;
 -      const e = E.y - GY_ROAD, lk = lightK('street') * (RMIR.on ? smo(c01((e - 1.1) / 2.6)) : 1);
+-      let n = 0, pile = 0;
 +      const e = E.y - GY_ROAD, dayK = lookNameW === 'MORNING' ? 0.1 : 1, lk = dayK * lightK('street') * (RMIR.on ? smo(c01((e - 1.1) / 2.6)) : 1);
-       let n = 0, pile = 0;
++      let n = 0;
        const lay = (s) => {
          if (n >= WET.max) return;
-@@ -3699,7 +3710,7 @@
+         const dx = s.x - E.x, dz = s.z - E.z, D = Math.hypot(dx, dz); if (D < 1.2 || D > 95) return;
          const h = s.y - GY_ROAD; if (h <= 0.05) return;
          let k = s.k * (1 - Math.max(0, Math.min(1, (D - 50) / 45)));
          if (s.f) { const dot = -(s.f[0] * dx + s.f[1] * dz) / D; k *= 0.12 + 0.88 * Math.pow(Math.max(0, dot), 0.6); }
@@ -149,7 +150,19 @@ diff -ru base2/b_world.js parts/b_world.js
          if (k < 0.01) return;
          const ux = dx / D, uz = dz / D, dm = D * e / (e + h), dn = Math.max(0.5, (dm - 0.12 * D) / 0.88), L = Math.max(0.5, D - dn), dc = (D + dn) / 2;
          _wp.set(E.x + ux * dc, GY_ROAD + 0.012, E.z + uz * dc);
-@@ -3775,11 +3786,12 @@
+         _wq.setFromAxisAngle(_wy, Math.atan2(ux, uz)); _ws.set(s.w * (1 + 0.01 * D), 1, L);
+         im.setMatrixAt(n, _wm.compose(_wp, _wq, _ws)); im.setColorAt(n, _wc.setHex(s.c).multiplyScalar(k)); n++;
+-        pile += (0.3 * _wc.r + 0.59 * _wc.g + 0.11 * _wc.b) * Math.max(0, Math.min(1, (16 - dn) / 12)) * _ws.x / (1 + dn);
+       };
+-      pile = 0; if (e > 0.05) { for (const s of WET.src) lay(s); for (const s of WET.cars) lay(s); for (const s of WET.taxi) lay(s); }
+-      /* (23 Dec 2026, read from the merged street's pictures: each streak is a card of light laid over the others, and from a man's height all of them run to the lens's own feet: with the rows' shops and
+-         signs in, the road there was one white sheet. Measured (light by width over distance, at the near end): 1.8 in the opening's crane, which is right; 2.7 and 6.3 in the two that burned) */
+-      if (pile > 1.9 && im.instanceColor) { const q = im.instanceColor.array, g = Math.pow(1.9 / pile, 0.9); for (let i = 0; i < n * 3; i++) q[i] *= g; }
++      if (e > 0.05) { for (const s of WET.src) lay(s); for (const s of WET.cars) lay(s); for (const s of WET.taxi) lay(s); }
+       im.count = n; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true;
+     }
+     /* (R33, the AAA pass's A4) THE STREET'S TRAFFIC in the opening, a function of the film's clock (streetTraffic, from
+@@ -3775,11 +3782,12 @@
        if (taxiG.visible && TAXILAMP.f) { const k = face(TAXILAMP.f[0], TAXILAMP.f[1], TAXILAMP.at[0], TAXILAMP.at[1]);
          mTaxiHead.opacity = 0.06 + 0.94 * Math.pow(Math.max(0, k), 0.7); mTaxiTail.opacity = (0.7 + 0.3 * (TAXILAMP.b || 0)) * (0.2 + 0.8 * Math.pow(Math.max(0, -k), 0.5)); }
      }
@@ -164,7 +177,7 @@ diff -ru base2/b_world.js parts/b_world.js
          if (x == null || Math.abs(x - LOB.x) > 195) { R.g.visible = false; continue; }
          if (R.jam) R.mt.size = 0.85 * (1 + 0.5 * J.brake);                    // (their brake lamps, as the road fills)
          const zl = LANE55[R.lane] + (R.dz || 0);
-@@ -4065,13 +4077,27 @@
+@@ -4065,13 +4073,27 @@
        + 'float cabFront(vec3 P, vec3 l) { return cabPane(P, l, vec2(1.068, -1.244), vec2(0.4022, 0.9156), 0.9797, 0.76, 1); }\n'
        + 'float cabBack(vec3 P, vec3 l) { return cabPane(P, l, vec2(1.168, 2.064), vec2(0.3255, -0.9455), 0.8694, 0.68, 2); }\n'
        + 'float cabOpen(vec3 P, vec3 l) { float a = cabSide(P, l); return max(a, l.z < 0.0 ? cabFront(P, l) : cabBack(P, l)); }\n';
@@ -195,7 +208,7 @@ diff -ru base2/b_world.js parts/b_world.js
          + '  vec3 p0 = dFdx(vP), p1 = dFdy(vP); vec2 s0 = dFdx(vU), s1 = dFdy(vU); vec3 b1 = cross(p1, G), b0 = cross(G, p0), Tx = b1 * s0.x + b0 * s1.x, Ty = b1 * s0.y + b0 * s1.y; float dm = max(dot(Tx, Tx), dot(Ty, Ty)), sc = dm == 0.0 ? 0.0 : inversesqrt(dm) * (dot(cross(p0, p1), G) < 0.0 ? -1.0 : 1.0);\n'
          + '  vec2 m = q.xy * 2.0 - 1.0; vec3 N = normalize(Tx * (m.x * sc) + Ty * (m.y * sc) + G * sqrt(max(0.05, 1.0 - dot(m, m))));\n'
          + '  vec3 E = uC[0] * vA.x * bn(N, G, vec3(-1.0, 0.0, 0.0)) + uC[1] * vA.y * bn(N, G, vec3(1.0, 0.0, 0.0)) + uC[2] * vA.z * bn(N, G, vec3(0.0, 0.2, -0.98)) + uC[3] * vA.w * bn(N, G, vec3(0.0, 0.2, 0.98)) + uC[4] * vB.x * bn(N, G, vec3(0.0, 1.0, 0.0)) + uC[5] * vB.y + uC[6] * vB.z + uC[7] * vB.w;\n'
-@@ -4088,17 +4114,18 @@
+@@ -4088,17 +4110,18 @@
         and green, its body in blue, the runs in alpha */
      const wetT = (() => { const N = 512, H = new Float32Array(N * N), B0 = new Float32Array(N * N), r = rng(55410), px = new Uint8Array(N * N * 4);
        const bead = (cx, cy, R, el) => { const Y = R * el; for (let y = Math.floor(cy - Y - 1); y <= cy + Y + 1; y++) for (let x = Math.floor(cx - R - 1); x <= cx + R + 1; x++) { const u = (x - cx) / R, v = (y - cy) / Y, d = u * u + v * v; if (d >= 1) continue; const i = ((y + N) % N) * N + ((x + N) % N), h = Math.sqrt(1 - d) * R; if (h > H[i]) { H[i] = h; B0[i] = Math.min(1, (1 - d) * 3); } } };
@@ -219,7 +232,7 @@ diff -ru base2/b_world.js parts/b_world.js
          + '  vec3 near = sd ? (s < 0.0 ? uW[0] : uW[1]) : (vP.z < 0.0 ? uW[2] : uW[3]); vec3 c = near * (0.10 + 1.15 * smoothstep(-0.15, 0.95, -n.y)) * k;\n'
          + '  for (int i = 0; i < 2; i++) { vec3 l = normalize(uLP[i] - vP); vec2 q = sd ? vec2(l.z, l.y) : vec2(l.x, l.y); float g = max(dot(normalize(vec3(n * 0.9, 0.5)), normalize(vec3(q, 0.35))), 0.0), d2 = dot(uLP[i] - vP, uLP[i] - vP); c += uLC[i] * (60.0 / d2) * (pow(g, 26.0) * 2.4 * k + 0.012); }\n'
          + '  float fr = pow(1.0 - max(dot(G, V), 0.0), 4.0); float al = clamp(k * (0.16 + 0.55 * dot(n, n)) + 0.05 + 0.25 * fr, 0.0, 0.8); gl_FragColor = vec4(c, al);\n  #include <tonemapping_fragment>\n  #include <colorspace_fragment>\n}' });
-@@ -4187,6 +4214,22 @@
+@@ -4187,6 +4210,22 @@
        DAWN: Object.assign(ROOMLIGHTS(0, 0), { lobby: 0.6, street: 0.45, cafe: 0 })
      };
      let lookNameW = 'ROOM';
@@ -242,7 +255,7 @@ diff -ru base2/b_world.js parts/b_world.js
      const lookOver = {};
      /* (R33, the AAA pass's A2: with less of the flat light where only lamps light the room (LAMPS) and in the corridor (HALL),
         each lamp's own painted pools carry more, so the light comes from the lamps and the corners fall dark: the head's
-@@ -4199,7 +4242,7 @@
+@@ -4199,7 +4238,7 @@
      function worldLook(name) {
        if (!LOOKS_ON[name]) return false;
        const was = lookNameW;
@@ -252,8 +265,8 @@ diff -ru base2/b_world.js parts/b_world.js
        for (const p of pools) { const k = p.look ? lightK(p.look) : 1; p.m.opacity = p.o0 * k * pg; p.q.visible = k > 0.001; }
        if (was !== name || !worldGrade.laid) { worldGrade.laid = true; worldGrade(was === name ? 0 : 0.9); }
 diff -ru base2/c_cast.js parts/c_cast.js
---- base2/c_cast.js	2026-12-23 16:32:05.896081747 +0000
-+++ parts/c_cast.js	2026-12-23 16:35:41.774074333 +0000
+--- base2/c_cast.js	2026-12-23 16:47:42.331410211 +0000
++++ parts/c_cast.js	2026-12-23 16:47:42.508916561 +0000
 @@ -299,11 +299,19 @@
      }
      /* the two lights turned for one lens: the picture's own, and each mirror's (b_world.js: its room is drawn from behind the glass, so a face looking into it was lit from
@@ -284,8 +297,8 @@ diff -ru base2/c_cast.js parts/c_cast.js
          const wo = c01((fx * FLU.fd.value.x + fz * FLU.fd.value.z + 0.42) / 1.42), wn = c01((fx * _flO.x + fz * _flO.z + 0.42) / 1.42), m = (1 - smo(c01((wo - 0.2) / 0.25))) * smo(c01((wn - wo - 0.1) / 0.25));
          if (m > 0) { U.d.value.lerp(_flO, m).normalize(); P.faceOwn = m; P.faceV = P.faceV || [0, 0]; P.faceV[0] = _flV.x + (vx - _flV.x) * m; P.faceV[1] = _flV.z + (vz - _flV.z) * m; } }
 diff -ru base2/c_yfilm.js parts/c_yfilm.js
---- base2/c_yfilm.js	2026-12-23 16:32:05.896109036 +0000
-+++ parts/c_yfilm.js	2026-12-23 16:35:41.771026385 +0000
+--- base2/c_yfilm.js	2026-12-23 16:47:42.331445714 +0000
++++ parts/c_yfilm.js	2026-12-23 16:47:42.506303406 +0000
 @@ -979,32 +979,34 @@
        const PANP = () => { const u = smo(c01(((F1.t != null ? F1.t : 0) - T.zv55o7 + 0.45) / 0.95)); return CW([lp(-0.37, 0.37, u), lp(1.235, 1.245, u), 0.87])(); };
        /* (the train's picture stands on the kerb just short of a street lamp's post, the nearest to where the cab comes in it: b_world.js LAMPX) */

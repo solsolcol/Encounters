@@ -1,6 +1,6 @@
 # tools/face/facefix.py · SMALL FAULTS IN A GENERATED FACE'S PAINT, EACH MENDED BY MEASURE (23 Dec 2026, build 168; the finale's pictures read full size on a phone, R127, R160).
 #   Nothing is invented: what is painted is worked out from the body's own shape and its own paint, in linear light, and laid back texel by texel by where each texel is on the
-#   body, so a paint seam changes nothing. Four things, each asked for by name:
+#   body, so a paint seam changes nothing. Five things, each asked for by name:
 #     nostrils    "a pale drop at his nostril": the generator made his right nostril a notch 3 mm deep with a flat back wall painted as skin, a ball of flesh standing lit where a dark hollow
 #                 should be, and a pale streak in the left one. A nostril is dark because it is ENCLOSED, so that is what is measured: for each place under the nose the share of the
 #                 light from its own side that gets out of it (40 rays over the half sphere, the skin's own triangles in the way within 14 mm). Two ovals come out, his two nostrils, soft at
@@ -8,6 +8,9 @@
 #     under[=k]   "a dark smudge under her eyes": the skin 3 to 15 mm under her lower lids was painted at 0.62 of her cheek's light (a real under-eye is about 0.8). The same way as delight.py
 #                 (every thin dark thing closed over, so lashes, pores and lines keep their contrast; only the wide shade is lifted), under the lid's line alone, toward `k` (0.80) of the cheek.
 #     corners     two dark flecks past each outer corner (what lidpaint.py left of the painted outer lashes): any dark thing under 2.6 mm wide out there closed over with the skin beside it.
+#     fan         "a fan of streaks under the front of the eye": the generator painted lower lashes and creases as upright lines on the skin just under the lower lid. From in front they are faint;
+#                 from the side the skin there turns in under the lid and they are drawn out down it, a fan. So the skin from the lid's own painted edge to 8 mm under it is read level by level
+#                 (a level is a height under that edge) and each level is evened along the eye over 6 mm: the shade it had, no line in it. The edge itself, and both corners, as they are.
 #     collar      "the jagged edge where his neck meets the T-shirt": the shape has a clean collar standing out from the neck; the PAINT's border missed it by up to a millimetre, in
 #                 saw teeth, and at the sides, under the cardigan, the generator had run the neck out in a ledge painted as skin. The cardigan is left out (its triangles told by their paint, averaged
 #                 over 3.5 mm); round the neck's axis the neck's own line is carried down each quarter of a degree, and where the surface steps out from it is the collar's edge, eased along
@@ -93,7 +96,7 @@ if 'nostrils' in WHAT:
         g = s & (k > 0.5); print('nostrils: his', nm, 'one: enclosed over', '%.1f by %.1f mm' % (np.ptp(pp[g, 0]), np.ptp(pp[g, 1])), 'about', pp[g].mean(0).round(1), '; its paint as light', round(float(L[g].mean()), 3), 'before,', round(float((out[y[g], x[g]] @ LUM).mean()), 3), 'after; most enclosed', round(float(o[g].min()), 2))
     print('   painted toward', (srgb(dark[::-1]) * 255).round().astype(int), 'over', int(ch.sum()), 'texels;', nb, 'of them beside open skin on the sheet, half as dark')
 # ------------------------------------------------------------------------------------------------ under the eyes, and past their outer corners
-if 'under' in WHAT or 'corners' in WHAT:
+if 'under' in WHAT or 'corners' in WHAT or 'fan' in WHAT:
     EY = [([33, 246, 161, 160, 159, 158, 157, 173, 133], [33, 7, 163, 144, 145, 153, 154, 155, 133], 33, 133), ([362, 398, 384, 385, 386, 387, 388, 466, 263], [362, 382, 381, 380, 374, 373, 390, 249, 263], 263, 362)]; PX = 0.0002
     ce = np.array([[(LM[a][0] + LM[b][0]) / 2, LM[up + lo][:, 1].mean()] for up, lo, a, b in EY]); mx, cy = ce[:, 0].mean(), ce[:, 1].mean(); ex = abs(ce[0, 0] - ce[1, 0]) / 2; X0, X1, Y0, Y1 = mx - ex - 0.055, mx + ex + 0.055, cy - 0.055, cy + 0.045; zf = min(LM[up + lo][:, 2].min() for up, lo, _, _ in EY) - 0.035
     T = np.where((tri[:, :, 0].max(1) > X0) & (tri[:, :, 0].min(1) < X1) & (tri[:, :, 1].max(1) > Y0) & (tri[:, :, 1].min(1) < Y1) & (tri[:, :, 2].min(1) > zf))[0]; img, zb = flat(T, X0, X1, Y0, Y1, PX); nh, nw = zb.shape; L = img @ LUM
@@ -107,6 +110,17 @@ if 'under' in WHAT or 'corners' in WHAT:
         hi_ = smo(0.0025, 0.0040, GY - lower); zone = (smo(1.02, 1.14, half) * (1 - hi_) + smo(0.93, 1.00, half) * hi_) * (1 - smo(1.75, 1.95, half)) * (1 - smo(0.0060, 0.0085, np.abs(GY - lower - 0.001))) * (1 - smo(1.45, 1.6, np.where(np.abs(GX - mx) < ex, 9.0, half)))
         kr = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(0.0026 / PX) | 1,) * 2); cl = np.stack([cv2.GaussianBlur(cv2.morphologyEx(img[..., c].astype(np.float32), cv2.MORPH_CLOSE, kr), (0, 0), 0.0005 / PX) for c in range(3)], 2); lack = np.clip(1 - L / np.maximum(cl @ LUM, 1e-4), 0, 1); kz = cv2.GaussianBlur((zone * smo(0.05, 0.14, lack)).astype(np.float32), (0, 0), 0.00035 / PX)
         k = np.clip(at(kz)[:, 0] * 1.25, 0, 1); tgt = at(cl); ch = k > 0.02; lay(y[ch], x[ch], out[y[ch], x[ch]] * (1 - k[ch, None]) + tgt[ch] * k[ch, None]); img = img * (1 - np.clip(kz[..., None] * 1.25, 0, 1)) + cl * np.clip(kz[..., None] * 1.25, 0, 1); L = img @ LUM; print('corners: dark flecks past the outer corners closed over,', int(ch.sum()), 'texels; the darkest was', round(float(lack[zone > 0.5].max()), 2), 'of its skin\'s light short')
+    if 'fan' in WHAT:
+        Lb = cv2.GaussianBlur(L.astype(np.float32), (0, 0), 0.00025 / PX); nl = int(0.0125 / PX); hs = np.arange(nl) * PX; tg = img.copy(); w = np.zeros((nh, nw)); was = []
+        for up, lo, a, b in EY:
+            q = LM[lo][np.argsort(LM[lo][:, 0])]; cx = (q[0, 0] + q[-1, 0]) / 2; hw = (q[-1, 0] - q[0, 0]) / 2; ci = np.where(np.abs(gx - cx) < 1.30 * hw)[0]; xi = gx[ci]; yl = np.interp(xi, q[:, 0], q[:, 1]); inner = np.sign(mx - cx)
+            of_ = np.arange(-int(0.0014 / PX), int(0.0018 / PX) + 1); rows = np.clip(((Y1 - yl) / PX).astype(int)[None] + of_[:, None], 0, nh - 1); d_ = of_[np.argmin(Lb[rows, ci[None]] + 0.02 * np.abs(of_[:, None]) * PX / 0.001, 0)] * PX; sm = np.abs(xi - cx) < 0.80 * hw; d_ = np.where(sm, d_, np.median(d_[sm])); d_ = cv2.GaussianBlur(cv2.medianBlur(d_.astype(np.float32)[None], 5), (0, 0), 0.0025 / PX)[0]; ye = yl - d_      # (the painted lower edge: the dark line nearest the lid's own, column by column, evened)
+            U_ = np.stack([map_coordinates(img[..., c].astype(float), [(Y1 - (ye[None] - hs[:, None])) / PX - 0.5, np.broadcast_to(ci, (nl, len(ci)))], order=1, mode='nearest') for c in range(3)], 2).astype(np.float32)      # (level by level: row 0 the edge)
+            for c in range(3): U_[..., c] = cv2.GaussianBlur(cv2.medianBlur(U_[..., c], 5), (0, 0), sigmaX=0.0030 / PX, sigmaY=0.00035 / PX, borderType=cv2.BORDER_REPLICATE)
+            h = ye[None] - GY[:, ci]; tg[:, ci] = np.where(((h >= 0) & (h < hs[-1]))[..., None], np.stack([map_coordinates(U_[..., c].astype(float), [np.clip(h / PX, 0, nl - 1), np.broadcast_to(np.arange(len(ci)), h.shape)], order=1, mode='nearest') for c in range(3)], 2), tg[:, ci])
+            r_ = (xi - cx) / hw * inner; ends = (1 - smo(0.72, 1.00, r_)) * (1 - smo(0.95, 1.25, -r_)); w[:, ci] = np.maximum(w[:, ci], smo(0.0003, 0.0012, h) * (1 - smo(0.0065, 0.0105, h)) * ends[None]); was.append(float(np.median(-d_[sm])) * 1000)
+        w = cv2.GaussianBlur(w.astype(np.float32), (0, 0), 0.0002 / PX); k = at(w)[:, 0]; t_ = at(tg); ch = k > 0.01; hp = lambda I: (I @ LUM) - cv2.GaussianBlur((I @ LUM).astype(np.float32), (0, 0), sigmaX=0.0016 / PX, sigmaY=0.0001 / PX); r0 = float(hp(img)[w > 0.6].std() / ref); lay(y[ch], x[ch], out[y[ch], x[ch]] * (1 - k[ch, None]) + t_[ch] * k[ch, None]); img = img * (1 - w[..., None]) + tg * w[..., None]; L = img @ LUM
+        print('fan: the skin under the lower lids evened level by level; the painted edge lies', [round(q_, 2) for q_ in was], 'mm from the lid\'s line; its upright lines', round(r0, 3), 'of the cheek\'s light before,', round(float(hp(img)[w > 0.6].std() / ref), 3), 'after;', int(ch.sum()), 'texels')
     if 'under' in WHAT:
         TG = float(WHAT['under'] or 0.80); env = cv2.morphologyEx(L.astype(np.float32), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(0.007 / PX) | 1, int(0.006 / PX) | 1))); env = cv2.GaussianBlur(env, (0, 0), 0.0022 / PX) / ref; h = lower - GY
         w = smo(0.0006, 0.0034, h) * (1 - smo(0.014, 0.022, h)) * (1 - smo(1.35, 1.85, half)); G = 1 + w * (np.clip(TG / np.maximum(env, 0.05), 1, 1.6) - 1); G = cv2.GaussianBlur(G.astype(np.float32), (0, 0), 0.0008 / PX); g = at(G)[:, 0]; ch = np.abs(g - 1) > 0.004; was = L / ref

@@ -101,7 +101,7 @@ def build(D, T, T2=None):
             j0 = int(np.clip((Y1 - top[i]) * ky, 0, H - 1)); j1 = int(np.clip((Y1 - (R[i] + 0.0030)) * ky, 0, H - 1)); dk = np.where(lumB[j0:j1, i] < 0.74 * skinL)[0]
             if len(dk): top[i] = min(top[i], Y1 - (j0 + dk.max() + 1 + 0.0010 * ky) / ky)
         top = np.minimum(top, gaussian_filter1d(top, 0.0015 * kx, mode='nearest'))
-        fa, fb = (0.0016, 0.0060) if E['s'] > 0 else (0.0060, 0.0016); side = smo(np.minimum((xs - (xa - fa)) / fa, ((xb + fb) - xs) / fb))               # past the inner corner a millimetre and a half of feather; past the outer one, six
+        fa, fb = (0.0042, 0.0060) if E['s'] > 0 else (0.0060, 0.0042); side = smo(np.minimum((xs - (xa - fa)) / fa, ((xb + fb) - xs) / fb))               # past the inner corner four millimetres of feather (at one and a half it ended on a pale fold beside the nose, seen at half a turn: R165); past the outer one, six
         # (PAST A CORNER NOTHING CLOSES: there is no lid's edge there to come down. The paint there fades in with the blink as the skin over the eye does (the game's shader
         #  reads a place above the open edge that way: v under 0), and its foot is soft and 2.5 mm lower. Left as a lid's, its edge and the shade under it ran on past the
         #  corner as a straight line: seen on her half-shut eyes, straight on, 22 Dec 2026)
@@ -146,10 +146,12 @@ def composite(P8, D8, base, b):                        # THE GAME'S SHADER, line
     t = smo((b - 0.08) / 0.62); e = 0.00014 / np.maximum(hm, 0.0006); rev = 1 - smo((v - (b - e)) / (2 * e)); up = smo((-v + 0.03) / 0.06)[..., None]; sh_ = lambda d: tx(P, qx, (PH + 8.5 + np.clip(d / DR, 0, 1) * (SR - 1)) / TH)[..., :3]; near = smo((v + 1.0) / 0.25)[..., None]
     r0 = 1 + (sh_(np.maximum(-v, 0) * hm) - 1) * near; r1 = (1 + (sh_((b - v) * hm * (1 + b)) - 1) * near) ** (1 - 0.45 * b)          # (the shade the sheet has at this place, taken off; and the shade the lid's edge, come down, has there: at b 0 the same number)
     tn = t + (smo((b - 0.02) / 0.28) - t) * smo((v + 0.30) / 0.28)          # (just over the crease the clean skin is there sooner: what the generator painted along the open edge is no line on a lid coming down)
-    kU = (pt[..., 3] * tn)[..., None]; kL = (pt[..., 3] * rev)[..., None]; over = (base / np.maximum(r0, 0.05) * (1 - kU) + pt[..., :3] * kU) * r1; lid = base * (1 - kL) + (ts * (1 - t) + pt[..., :3] * t) * r1 * kL
+    kU = (pt[..., 3] * tn)[..., None]; wc = smo(dt[..., 2] / 0.04) * smo((1 - dt[..., 2]) / 0.04); kL = (pt[..., 3] * rev * (wc * (1 - t) + t))[..., None]      # (past a corner no lid comes down: there the number for how far down a place lies runs through the edge's own, and left a pale upright tick)
+    over = (base / np.maximum(r0, 0.05) * (1 - kU) + pt[..., :3] * kU) * r1; lid = base * (1 - kL) + (ts * (1 - t) + pt[..., :3] * t) * r1 * kL
     out = base * (1 - on) + (lid * (1 - up) + over * up) * on
     d = (v - b) * hm; inl = (v > -0.95) & (v < 2.9) & (hm > 0.0007)
-    sh = (0.20 * np.exp(-np.maximum(d, 0) / 0.0009) + 0.50 * np.exp(-(d / 0.00040) ** 2)) * (d > 0) * (v < 1.0) * (1 - smo((b - 0.75) / 0.25)) * smo(b / 0.06) * pt[..., 3]; return out * (1 - (sh * inl)[..., None])
+    wx = smo((dt[..., 2] - 0.02) / 0.10) * smo((0.98 - dt[..., 2]) / 0.10)          # (under the lid's edge its shade, and close under it a soft dark line; neither at a corner, where nothing comes down)
+    sh = (0.20 * np.exp(-np.maximum(d, 0) / 0.0009) + 0.38 * wx * np.exp(-(d / 0.00050) ** 2)) * (d > 0) * (v < 1.0) * (1 - smo((b - 0.75) / 0.25)) * smo(b / 0.06) * pt[..., 3]; return out * (1 - (sh * inl)[..., None])
 if __name__ == '__main__':
     D = dict(np.load(sys.argv[1], allow_pickle=True)); T = np.asarray(Image.open(sys.argv[2]).convert('RGB'), np.float32) / 255; S = build(D, T); P8, D8 = sheets(S)
     Image.fromarray(P8, 'RGBA').save(sys.argv[3]); Image.fromarray(D8, 'RGBA').save(sys.argv[4]); print('wrote', sys.argv[3], P8.shape[1], 'x', P8.shape[0], 'and', sys.argv[4], D8.shape[1], 'x', D8.shape[0])
