@@ -1,6 +1,6 @@
 diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 --- base/c_zzbridge.js	1970-01-01 00:00:00.000000000 +0000
-+++ bridge/parts/c_zzbridge.js	2026-12-23 15:05:29.924102740 +0000
++++ bridge/parts/c_zzbridge.js	2026-12-23 15:11:22.246434057 +0000
 @@ -0,0 +1,329 @@
 +    /* ================================================================ THE BRIDGE INTO SEASON 2, ITS PICTURE: "THROUGH THE MIRROR" (masters/v33.0/parts/c_zzbridge.js; its clock, its
 +       cues and THE SWITCH THAT IS OFF: y_zbridge.js). Chad, 22 Dec 2026 (R121 of docs/V33.0-E5C5-PLAN.md): "I want the player to go straight into season 2 ... Think about a cool way to
@@ -13,7 +13,7 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +    /* the panes: each chapter's own numbers, written by season.py from the pictures themselves: [chapter, the nearest thing in its picture and the farthest kept (metres), the tangent of half its
 +       lens, its middle colour]; in the order the flight meets them, newest first */
 +    //@@SEASON
-+    const SEASON55 = [['e5c5', 4.601, 35.38, 0.1132, 0.143, 0.082, 0.045], ['e5c4', 4.601, 35.38, 0.1132, 0.143, 0.082, 0.045], ['e5c3', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e5c2', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e5c1', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e4c5', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e4c4', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e4c3', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e4c2', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e4c1', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e3c5', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e3c4', 2.032, 6.39, 0.5696, 0.447, 0.406, 0.327], ['e3c3', 2.032, 6.39, 0.5696, 0.447, 0.406, 0.327], ['e3c2', 2.032, 6.39, 0.5696, 0.447, 0.406, 0.327], ['e3c1', 2.032, 6.39, 0.5696, 0.447, 0.406, 0.327], ['e2c5', 2.032, 6.39, 0.5696, 0.447, 0.406, 0.327], ['e2c4', 2.032, 6.39, 0.5696, 0.447, 0.406, 0.327], ['e2c3', 2.032, 6.39, 0.5696, 0.447, 0.406, 0.327], ['e2c2', 2.032, 6.39, 0.5696, 0.447, 0.406, 0.327], ['e2c1', 2.032, 6.39, 0.5696, 0.447, 0.406, 0.327], ['ch5', 0.866, 4.14, 0.5696, 0.16, 0.12, 0.078], ['ch4', 1.642, 22.62, 0.5696, 0.236, 0.157, 0.095], ['ch3', 2.636, 80.0, 0.5696, 0.322, 0.189, 0.157], ['ch2', 0.461, 5.96, 0.5696, 0.215, 0.096, 0.086], ['ch1', 1.946, 18.47, 0.4245, 0.259, 0.071, 0.043]];
++    const SEASON55 = [['e5c5', 4.601, 35.38, 0.1132, 0.143, 0.082, 0.045], ['e5c4', 3.3, 80.0, 0.3995, 0.223, 0.2, 0.154], ['e5c3', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e5c2', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e5c1', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e4c5', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e4c4', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e4c3', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e4c2', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e4c1', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e3c5', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e3c4', 2.032, 6.39, 0.5696, 0.447, 0.406, 0.327], ['e3c3', 2.032, 6.39, 0.5696, 0.447, 0.406, 0.327], ['e3c2', 2.032, 6.39, 0.5696, 0.447, 0.406, 0.327], ['e3c1', 2.032, 6.39, 0.5696, 0.447, 0.406, 0.327], ['e2c5', 2.032, 6.39, 0.5696, 0.447, 0.406, 0.327], ['e2c4', 2.032, 6.39, 0.5696, 0.447, 0.406, 0.327], ['e2c3', 2.032, 6.39, 0.5696, 0.447, 0.406, 0.327], ['e2c2', 2.032, 6.39, 0.5696, 0.447, 0.406, 0.327], ['e2c1', 2.032, 6.39, 0.5696, 0.447, 0.406, 0.327], ['ch5', 0.866, 4.14, 0.5696, 0.16, 0.12, 0.078], ['ch4', 1.642, 22.62, 0.5696, 0.236, 0.157, 0.095], ['ch3', 2.636, 80.0, 0.5696, 0.322, 0.189, 0.157], ['ch2', 0.461, 5.96, 0.5696, 0.215, 0.096, 0.086], ['ch1', 1.946, 18.47, 0.4245, 0.259, 0.071, 0.043]];
 +    //@@SEASONEND
 +    /* a smooth curve through [time, value] points that never overshoots them (Fritsch and Carlson's slopes) */
 +    function brCurve(K) {
@@ -73,9 +73,9 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +      const gw = (GL.geometry.parameters && GL.geometry.parameters.width) || 0.86, gh = (GL.geometry.parameters && GL.geometry.parameters.height) || 1.02;
 +      GL.updateWorldMatrix(true, false); const G = GL.matrixWorld.clone();
 +      const SC = new THREE.Scene(), cam2 = new THREE.PerspectiveCamera(50, 1, 0.05, 190); SC.background = new THREE.Color(0x010204);
-+      const rt = keep(new THREE.WebGLRenderTarget(16, 16, { samples: 4, type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }));
++      const rt = keep(new THREE.WebGLRenderTarget(16, 16, { samples: R.nar ? 2 : 4, type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }));
 +      const U = { uT: { value: 0 }, uEye: { value: new V3() }, uWater: { value: -1.35 }, uOn: { value: 0 }, tAt: { value: null }, uHave: { value: 0 }, uStreak: { value: 0 }, uDust: { value: 0 }, uEmber: { value: 0 }, uWarp: { value: 0 },
-+                  uPhone: { value: 0 }, uLit: { value: 0 }, uSoft: { value: 1 }, uSwell: { value: 0 } };
++                  uPhone: { value: 0 }, uLit: { value: 0 }, uSoft: { value: 1 }, uSwell: { value: 0 }, uSteps: { value: R.nar ? 11 : 18 } };
 +      /* (the season's pictures: one file, every chapter's picture and under them how far each thing in it stood. Its name put together here, not written as one word, so the build does not
 +         ask for it to be declared while the bridge is off; switched on, it is declared like any other: y_zbridge.js) */
 +      const KEY = ['w55', 'season'].join('');
@@ -99,7 +99,7 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +            'void main() { vec3 p = vec3(position.xy * iC.xy, position.z * 0.016); float sw = sin(uT * 0.55 + iA.w * 1.7 + iA.x) * 0.012 * step(iA.w, 23.5); mat3 M = ry(iB.x + sw) * rx(iB.y) * rz(iB.z + sw * 0.6); vec3 w = iA.xyz + M * p;',
 +            '  vec3 e = uEye; if (uFlip > 0.5) e.y = 2.0 * uWater - e.y; vE = transpose(M) * (e - iA.xyz); vP = p; vF = aF; vI = iA.w; vTan = iB.w; vC = iC; vAv = iD; vD = distance(e, iA.xyz);',
 +            '  if (uFlip > 0.5) w.y = 2.0 * uWater - w.y; vW = w; gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.0); if ((aF > 1.5 && vE.z > 0.0) || (aF < 0.5 && vE.z <= 0.0)) gl_Position = vec4(2.0, 2.0, 2.0, 1.0); }'].join('\n'),
-+          fragmentShader: ['uniform sampler2D tAt; uniform float uHave, uT, uFlip, uWater; varying vec3 vP, vE, vW; varying float vF, vI, vTan, vD; varying vec4 vC, vAv;', BRNOISE,
++          fragmentShader: ['uniform sampler2D tAt; uniform float uHave, uT, uFlip, uWater, uSteps; varying vec3 vP, vE, vW; varying float vF, vI, vTan, vD; varying vec4 vC, vAv;', BRNOISE,
 +            'const vec2 AT = vec2(2560.0, 2160.0);',
 +            'vec2 cellOf(float i) { return vec2(mod(i, 5.0), floor(i / 5.0 + 0.001)); }',
 +            'float depthAt(vec2 uv, vec2 c) { vec2 q = clamp(uv, 0.004, 0.996); return textureLod(tAt, (vec2(c.x * 256.0, 1440.0 + c.y * 144.0) + vec2(q.x, 1.0 - q.y) * vec2(256.0, 144.0)) / AT, 0.0).g; }',
@@ -113,7 +113,7 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +            '  vec2 uv = vP.xy / vC.xy + 0.5; vec3 col = av;',
 +            '  if (uHave > 0.5) { vec2 c = cellOf(vI), fr = vec2(16.0 / 9.0, 1.0) * vTan * 2.0; float zn = vC.z, zf = vC.w, s = D0 / zn, iN = 1.0 / zn, iF = 1.0 / zf;',
 +            '    vec2 dx = dFdx(uv) * vec2(512.0, 288.0), dy = dFdy(uv) * vec2(512.0, 288.0); float lod = clamp(0.5 * log2(max(dot(dx, dx), dot(dy, dy))), 0.0, 3.6);',
-+            '    vec2 hit = uv; if (uFlip < 0.5) { float a = iN, b = iF; int NS = vD > 9.0 ? 8 : 18; for (int k = 0; k < 18; k++) { if (k >= NS) break; float ip = mix(iN, iF, (float(k) + 1.0) / float(NS)), zp = 1.0 / ip; vec2 u = (vP.xy + sl * (zp * s - D0)) / (s * zp * fr) + 0.5; if (mix(iF, iN, depthAt(u, c)) >= ip) { b = ip; break; } a = ip; }',
++            '    vec2 hit = uv; if (uFlip < 0.5) { float a = iN, b = iF; int NS = vD > 9.0 ? 8 : int(uSteps); for (int k = 0; k < 18; k++) { if (k >= NS) break; float ip = mix(iN, iF, (float(k) + 1.0) / float(NS)), zp = 1.0 / ip; vec2 u = (vP.xy + sl * (zp * s - D0)) / (s * zp * fr) + 0.5; if (mix(iF, iN, depthAt(u, c)) >= ip) { b = ip; break; } a = ip; }',
 +            '      for (int k = 0; k < 6; k++) { float ip = 0.5 * (a + b), zp = 1.0 / ip; vec2 u = (vP.xy + sl * (zp * s - D0)) / (s * zp * fr) + 0.5; if (mix(iF, iN, depthAt(u, c)) >= ip) b = ip; else a = ip; } float zp = 1.0 / b; hit = (vP.xy + sl * (zp * s - D0)) / (s * zp * fr) + 0.5; }',
 +            '    else hit += vec2(sin(vW.y * 11.0 + vW.x * 4.0 + uT * 1.9), 0.0) * 0.010;',
 +            '    float o = max(abs(hit.x - 0.5), abs(hit.y - 0.5)); col = colAt(hit, c, lod) * (1.0 - 0.85 * smoothstep(0.5, 0.66, o));',
@@ -266,9 +266,9 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +          '  float x1 = (r - uWave.x) / 0.15, x2 = (r - uWave.x * 0.70) / 0.085, x3 = (r - uWave.x * 0.45) / 0.05; float dw = -x1 * exp(-x1 * x1) - 0.6 * x2 * exp(-x2 * x2) - 0.35 * x3 * exp(-x3 * x3);',
 +          '  uv += n * dw * 0.13 * uWave.y / vec2(uAsp, 1.0); uv = uVP + (uv - uVP) * (1.0 - uMem * 0.42 * (1.0 - smoothstep(0.0, 0.9, r)));',
 +          '  float ca = uChr * (0.25 + r); vec2 cd = n * ca * 0.012 / vec2(uAsp, 1.0); vec3 c = vec3(0.0);',
-+          '  if (uBlur > 0.0008) { float j = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453), w = 0.0; for (int i = 0; i < 16; i++) { float k = (float(i) + j) / 16.0, wt = 1.0 - 0.45 * k; vec2 u = uVP + (uv - uVP) * (1.0 - uBlur * k); c += vec3(S(u + cd * 0.7).r, S(u).g, S(u - cd * 0.7).b) * wt; w += wt; } c /= w; }',
++          '  if (uBlur > 0.0008) { float j = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453), sp = min(uChr, 1.0) * 0.85; vec3 w = vec3(0.0); for (int i = 0; i < 13; i++) { float k = (float(i) + j) / 13.0; vec3 wt = (1.0 - 0.45 * k) * max(vec3(1.0 - sp * (2.0 * k - 1.0), 1.0, 1.0 + sp * (2.0 * k - 1.0)), 0.0); c += S(uVP + (uv - uVP) * (1.0 - uBlur * k)) * wt; w += wt; } c /= w; }',
 +          '  else c = vec3(S(uv + cd).r, S(uv).g, S(uv - cd).b);',
-+          '  vec2 bu = clamp(uv, 0.01, 0.99); vec3 bl = BL(bu, 2.6) * 0.34 + BL(bu, 4.0) * 0.36 + BL(bu, 5.4) * 0.40; c += max(bl - 0.035, 0.0) * uBloom;',
++          '  vec2 bu = clamp(uv, 0.01, 0.99); vec3 bl = textureLod(tIn, bu, 2.6).rgb * 0.34 + BL(bu, 4.0) * 0.36 + BL(bu, 5.4) * 0.40; c += max(bl - 0.035, 0.0) * uBloom;',
 +          '  c += vec3(0.60, 0.74, 0.92) * uWave.y * (0.055 * exp(-x1 * x1 * 60.0) + 0.02 * exp(-x2 * x2 * 40.0)) * smoothstep(0.02, 0.2, uWave.x); c *= uGain; c += uFl.rgb * uFl.a * (1.0 - 0.35 * r);',
 +          '  if (uWhite.x > 0.0) { vec2 wd = (gl_FragCoord.xy / uRes - uWhite.yz) * vec2(uAsp, 1.0); float k = uWhite.x, wa = 1.6 * k * exp(-dot(wd, wd) / (0.012 + 1.9 * k * k * k)) + 1.05 * k * k * k * k; c = 1.0 - (1.0 - clamp(c, 0.0, 1.0)) * exp(-3.2 * wa * vec3(1.0, 0.985, 0.95)); } float mx = max(c.r, max(c.g, c.b)); c *= mx > 0.72 ? (0.72 + 0.28 * (1.0 - exp(-(mx - 0.72) / 0.28))) / mx : 1.0;',
 +          '  gl_FragColor = vec4(c, 1.0);\n  #include <colorspace_fragment>\n}'].join('\n') })));
@@ -333,7 +333,7 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +    FILMSAPI.films.bridge = picBridge;                                   // (asked for by y_zbridge.js alone, and only when its switch is on)
 diff -ruN base/y_zbridge.js bridge/parts/y_zbridge.js
 --- base/y_zbridge.js	1970-01-01 00:00:00.000000000 +0000
-+++ bridge/parts/y_zbridge.js	2026-12-23 15:05:29.928157234 +0000
++++ bridge/parts/y_zbridge.js	2026-12-23 15:09:54.563693250 +0000
 @@ -0,0 +1,50 @@
 +  /* ================================================================ THE BRIDGE INTO SEASON 2, "THROUGH THE MIRROR" (masters/v33.0/parts/y_zbridge.js: its clock, its words, its cues and its switch; its picture:
 +     c_zzbridge.js). Chad, 22 Dec 2026 (R121): "The ending credits scene, i think take that out and keep it safe somewhere first. I want the player to go straight into season 2. And we will
@@ -347,7 +347,7 @@ diff -ruN base/y_zbridge.js bridge/parts/y_zbridge.js
 +  const BR55 = { k1: 4.2, k2: 5.9, k3: 7.4, cross: 10.9, first: 14.6, burn: 35.0, bell: 37.3, line: 39.5, digits: 44.7, each: 0.26, white: 46.5, cut: 47.45, title: 47.7, end: 54.6 };
 +  /* (the case file's own words, S2·01, first line; and the casebook's own name for Season 2) */
 +  const BRWORDS = { s2season: 'Season 2', s2name: 'The Path To Becoming Master Z' };
-+  const BRLINE = { key: 'zv55b1', who: 'zv', text: 'There was a period in my life when my luck and career were at a very low point.', secs: 4.33 };
++  const BRLINE = { key: 'zv55s1', who: 'zv', text: 'There was a period in my life when my luck and career were at a very low point.', secs: 4.33 };
 +  function bridge(c, s, api) {
 +    const { tr, step, fade, rawK, stage } = api, T = BR55, F = stage.films.films.bridge(T), W = Object.assign({}, BRWORDS, DATA.words);
 +    step(0, () => F.begin(api, s));
@@ -359,7 +359,7 @@ diff -ruN base/y_zbridge.js bridge/parts/y_zbridge.js
 +    fade(T.cut, T.cut + 0.02, 0, 1);                                     // white to black in one step, on the bell
 +    /* the world's sound closes as the glass does: heard through it, then under it, then let go as the first pane comes */
 +    tr(0, T.end, (k, t) => { const K = api.kit; if (!K || !K.hush) return; const a = T.cross + 0.08, b = T.cross + 0.5, c = T.cross + 1.6, d = T.first + 0.3, u = t < a ? 0 : t < b ? (t - a) / (b - a) : t < c ? 1 : t < d ? 1 - (t - c) / (d - c) : 0; K.hush(u * 0.92, { secs: 0, hz: 320 }); }, rawK);
-+    step(T.line, () => { const K = api.kit; if (K && K.captions) K.captions([{ at: 0, end: BRLINE.secs + 0.4, text: BRLINE.text, sub: WHO[BRLINE.who] || '' }]); });
++    step(T.line, () => { const K = api.kit; if (K && K.captions) K.captions([{ at: 0, end: BRLINE.secs + 0.4, text: (LINES[BRLINE.key] || [])[2] || BRLINE.text, sub: WHO[BRLINE.who] || '' }]); });
 +    api.title(T.title, T.end - 0.4, { lines: [{ text: W.s2season, cls: 'sub' }, { text: W.s2name, cls: 'main' }], inS: 0.9, outS: 1.4 });
 +    { const sfx = api.sfx;
 +      /* the knocks: one far off in the black, then three from inside the glass, each answered by the glass itself */
@@ -378,7 +378,7 @@ diff -ruN base/y_zbridge.js bridge/parts/y_zbridge.js
 +      /* the quiet: one low held note, never silence (v31.0, R56); a temple's bell a long way off; his line; the number's lights, each with its own small note */
 +      sfx(T.burn + 0.9, 'u55brlow', 0.75);
 +      sfx(T.bell, 'u55brbell', 0.55);
-+      sfx(T.line, 'zv55b1', 1);
++      sfx(T.line, 'zv55s1', 1);
 +      sfx(T.digits, 'u55brnum', 0.6);
 +      sfx(T.cut, 'u55brname', 0.95);
 +    }

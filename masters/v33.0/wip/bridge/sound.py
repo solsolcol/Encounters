@@ -78,7 +78,7 @@ sb = np.sin(2 * np.pi * 73.42 * np.arange(L) / SR) * .5 + np.sin(2 * np.pi * 146
 # ---- 6. a temple's bell, a long way off
 b = rd('k5templebell'); b = filt(filt(b, 'low', 2600), 'high', 150); b = wet(b, HALL, 1.4)[:int(7.0 * SR)]; S['u55brbell'] = fades(b / act(b) * lin(-23), 0, 2.2)
 # ---- 7. his line: take a (it ends clean; take b ends on signal), at the level his other lines in this chapter have
-v = rd(SRC + 'line-a.mp3', 1); v = filt(v, 'high', 70); v = v[int(.045 * SR):]; v = np.concatenate([v, np.zeros((int(.05 * SR), 1))]); v = fades(v, .01, .03); v = v / act(v) * lin(-19.9); S['zv55b1'] = limit(v, lin(-3.5))
+v = rd(SRC + 'line-a.mp3', 1); v = filt(v, 'high', 70); v = v[int(.045 * SR):]; v = np.concatenate([v, np.zeros((int(.05 * SR), 1))]); v = fades(v, .01, .03); v = v / act(v) * lin(-19.9); S['zv55s1'] = limit(v, lin(-3.5))
 # ---- 8. the number being pressed: eight key tones, the real ones, small and off in a room; then the white rising
 N = np.zeros((int((T['cut'] - T['digits'] + .03) * SR), 2)); ROW, COL = [697, 770, 852, 941], [1209, 1336, 1477]
 for i, c in enumerate([0, 4, 1, 7, 5, 2, 6, 3]): rw, co = (3, 1) if c == 0 else ((c - 1) // 3, (c - 1) % 3); tq = np.arange(int(.15 * SR)) / SR; q = (np.sin(2 * np.pi * ROW[rw] * tq) + .8 * np.sin(2 * np.pi * COL[co] * tq)) * np.minimum(1, tq / .008) * np.minimum(1, (.15 - tq) / .03); put(N, st(q), i * T['each'], lin(-27))
@@ -86,7 +86,7 @@ N = wet(filt(N, 'low', 2400), ROOM, .8)[:len(N)]; rv = cy[::-1][-int(1.25 * SR):
 # ---- 9. the season's name: the bell near, the ground under it, and the low note going out
 Q = np.zeros((int(7.1 * SR), 2)); b = rd('k5templebell'); b = filt(b, 'high', 110); put(Q, b, 0, lin(-17) / act(b)); put(Q, np.tanh(filt(bo, 'high', 45) / np.abs(bo).max() * 2.2) * .7, -pk / SR + .0, .85); Q = wet(Q, HALL, .55)[:len(Q)]; put(Q, fades(S['u55brlow'][int(2 * SR):int(9 * SR)], .8, 4.5), 0, 1.15); S['u55brname'] = limit(fades(Q, 0, 3.2), .84)
 # ================= written out: mp3 at 44.1 kHz, Opus at 48; and measured
-KIND = {'zv55b1': 1}
+KIND = {'zv55s1': 1}
 for k, x in S.items():
     f = OUT + '/_.wav'; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', str(x.shape[1]), '-ar', str(SR), '-i', '-', '-c:a', 'pcm_s24le', f], input=x.astype(np.float32).tobytes(), check=True)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f, '-map_metadata', '-1', '-c:a', 'libmp3lame', '-b:a', '128k', '-ar', '44100', OUT + '/audio/' + k + '.mp3'], check=True); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f, '-map_metadata', '-1', '-c:a', 'libopus', '-b:a', '64k' if x.shape[1] == 1 else '128k' if k in ('u55bridge', 'u55brpast') else '96k', '-ar', '48000', OUT + '/audio-opus/' + k + '.ogg'], check=True)
@@ -98,7 +98,7 @@ Y = open(os.environ.get('CLOCK', HERE + '/parts/y_zbridge.js'), encoding='utf-8'
 for a, nm, vol in re.findall(r"^\s*sfx\(([^,]+), '(\w+)', ([\d.]+)\);", Y, re.M): cues.append((eval(a.replace('T.', "T['").replace(" ", "'] ", 1) if ' ' in a else a.replace('T.', "T['") + ("']" if 'T.' in a else ''), {'T': T}), nm, float(vol)))
 M = np.zeros((int((T['end'] + 1) * SR), 2)); V = M.copy(); MU = M.copy(); own = {}
 for a, nm, vol in cues:
-    x = S.get(nm); x = rd(nm) if x is None else st(x[:, 0]) if x.shape[1] == 1 else x; put(V if nm == 'zv55b1' else M, x, a, vol)
+    x = S.get(nm); x = rd(nm) if x is None else st(x[:, 0]) if x.shape[1] == 1 else x; put(V if nm == 'zv55s1' else M, x, a, vol)
     if nm in ('u55bridge', 'u55brlow', 'u55brname'): put(MU, x, a, vol)
 tt = np.arange(len(M)) / SR; ku = np.interp(tt, [0, T['cross'] + .08, T['cross'] + .5, T['cross'] + 1.6, T['first'] + .3], [0, 0, 1, 1, 0]) * .92; lo = filt(M, 'low', 446, 1); k2 = np.clip(ku / .92, 0, 1)[:, None]; M = M * (1 - k2) + lo * k2
 dk = np.interp(tt, [T['line'] - .12, T['line'], T['line'] + 4.4, T['line'] + 5.0], [1, .28, .28, 1])[:, None]; X = M * dk + V * lin(2.5)

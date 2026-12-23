@@ -17,7 +17,7 @@ diff -ruN base/a_head.js life/parts/a_head.js
      /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
 diff -ruN base/b_world.js life/parts/b_world.js
 --- base/b_world.js	2026-12-23 14:00:14.472841354 +0000
-+++ life/parts/b_world.js	2026-12-23 14:33:47.523385433 +0000
++++ life/parts/b_world.js	2026-12-23 15:12:07.328541290 +0000
 @@ -77,16 +77,23 @@
         opening, each 12 m and more from any lens (made barefoot for the temple's ground): six more of the Wai Kru's crowd
         (episode 4 chapter 3; on episode 5 chapter 2's Singapore street too), nobody the player knows by name. Only the near
@@ -58,7 +58,7 @@ diff -ruN base/b_world.js life/parts/b_world.js
      { const mStoolR = M({ color: 0xb4261c, roughness: 0.42, emissive: 0x120302 }), mStoolB = M({ color: 0x1f4f9a, roughness: 0.42, emissive: 0x02060f }), mTin = M({ color: 0xa8acb0, roughness: 0.32, metalness: 0.75, emissive: 0x0a0a0a }), mBulb = B({ color: 0xfff0d0 });
 -      const stool = (m, x, z, r) => { const y = GY_DRIVE; boxW(m, x, y + 0.445, z, 0.27, 0.02, 0.27, 63); boxW(m, x, y + 0.415, z, 0.245, 0.05, 0.245, 15); for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) bar(m, [x + a * 0.11, y + 0.42, z + b * 0.11], [x + a * 0.155, y, z + b * 0.155], 0.017, 4); };
 +      /* (R153: people sit on some of them now: a stool as high as its own sitter's seat comes to with both feet on the ground, worked out per body and take) */
-+      const LIFESTOOL = { 1: [0.483, 0.412, 0.407], 2: [0.476, 0.42], 3: [0.421, 0.455, 0.484, 0.407] };
++      const LIFESTOOL = { 1: [0.483, 0.367, 0.412], 2: [0.477, 0.367], 3: [0.477, 0.455, 0.455, 0.421] };
 +      const stool = (m, x, z, r, H = 0.455) => { const y = GY_DRIVE; boxW(m, x, y + H - 0.01, z, 0.27, 0.02, 0.27, 63); boxW(m, x, y + H - 0.04, z, 0.245, 0.05, 0.245, 15); for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) bar(m, [x + a * 0.11, y + H - 0.035, z + b * 0.11], [x + a * 0.155, y, z + b * 0.155], 0.017, 4); };
        const z0 = ST.drive[1] - 1.05, stop = (px, i, dir) => { const x = LOB.x + px; if (have('w55foodcart')) place('nightCart' + i, 'w55foodcart', x, GY_DRIVE, z0, Math.PI + (i % 2 ? 0.1 : -0.07), { parent: gL, h: 1.85 });
          lathe(mBulb, [[0, 0], [0.026, 0.012], [0.034, 0.045], [0.022, 0.08], [0, 0.09]], x - 0.1, GY_DRIVE + 1.60, z0 + 0.12, 8); glow(x - 0.1, GY_DRIVE + 1.62, z0 + 0.1, 1.5, 0xffdca0, 0.85, 'street', gL); glow(x - 0.1, GY_DRIVE + 1.62, z0 + 0.1, 5.0, 0xffb060, 0.16, 'street', gL);
@@ -100,8 +100,8 @@ diff -ruN base/b_world.js life/parts/b_world.js
 +      /* (R153, R159) MOTORBIKES WITH THEIR RIDERS (lifeRider: one of the crowd, posed once astride the game's own motorbike, a helmet on his head): one threads between the two lanes of
 +         the jam and goes past the cab's right windows (`by`: the second it is beside the cab, and its speed over the cab's), as every Bangkok jam has; a delivery rider with his box and
 +         another come the other way */
-+      { key: 'e4moto', tint: [1, 1, 1], lane: 'A', dz: 1.86, dir: 1, by: [16.5, 3.6], half: 0.96, lamp: 0.86, lw: 0.001, tw: 0.001, turn: Math.PI, rider: { who: 'devg', s: [0.03, 0.035, 0.045], t: [0.09, 0.13, 0.26], helmet: 0xc8201a } },
-+      { key: 'e4moto', tint: [1, 1, 1], lane: 'D', dz: 1.1, dir: -1, v: 13.5, x0: 238.0, half: 0.96, lamp: 0.86, lw: 0.001, tw: 0.001, turn: Math.PI, name: 'delivery', rider: { who: 'devc', s: [0.03, 0.30, 0.13], t: [0.05, 0.05, 0.055], helmet: 0x1b8a48, box: 0x128a44 } },
++      { key: 'e4moto', tint: [1, 1, 1], lane: 'A', dz: 1.86, dir: 1, by: [16.5, 3.6], half: 0.96, lamp: 0.86, lw: 0.001, tw: 0.001, turn: Math.PI, rider: { who: 'devg', near: true, s: [0.03, 0.035, 0.045], t: [0.09, 0.13, 0.26], helmet: 0xc8201a } },
++      { key: 'e4moto', tint: [1, 1, 1], lane: 'D', dz: 1.1, dir: -1, v: 13.5, x0: 238.0, half: 0.96, lamp: 0.86, lw: 0.001, tw: 0.001, turn: Math.PI, name: 'delivery', rider: { who: 'devd', s: [0.03, 0.30, 0.13], t: [0.05, 0.05, 0.055], helmet: 0x1b8a48, box: 0x128a44 } },
 +      { key: 'e4moto', tint: [1, 1, 1], lane: 'C', dz: -1.0, dir: -1, v: 12.0, x0: 352.0, half: 0.96, lamp: 0.86, lw: 0.001, tw: 0.001, turn: Math.PI, name: 'rider2', rider: { who: 'devf', s: [0.55, 0.12, 0.2], t: [0.08, 0.1, 0.18], helmet: 0xe8e4da } }
      ];
      { const mH = new THREE.PointsMaterial({ map: glowTex, color: 0xfff4e4, size: 1.5, sizeAttenuation: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
@@ -264,8 +264,8 @@ diff -ruN base/b_world.js life/parts/b_world.js
           the lens stands in is never rightly hidden: when it is, every place is put right again) */
 diff -ruN base/b_worldx_life.js life/parts/b_worldx_life.js
 --- base/b_worldx_life.js	1970-01-01 00:00:00.000000000 +0000
-+++ life/parts/b_worldx_life.js	2026-12-23 14:34:56.749247620 +0000
-@@ -0,0 +1,188 @@
++++ life/parts/b_worldx_life.js	2026-12-23 15:12:42.927803728 +0000
+@@ -0,0 +1,207 @@
 +    /* ================================================================ THE STREET'S LIFE (R153 and R159, 23 Dec 2026: "The streets is still too empty looking"; R33's "the street alive";
 +       the written list docs/research/V33.0-STREET.md): who sells, eats, waits, rides and walks on the pavements either side of the taxi's way, and the small things a Bangkok pavement has beside
 +       them. Called from b_world.js (functions only here, so nothing of it is read before it is written). Every place is taken from the street's own table: the kerbs at z 93 and 114, the fronts
@@ -275,31 +275,32 @@ diff -ruN base/b_worldx_life.js life/parts/b_worldx_life.js
 +       abreast; every walk is long enough that nobody comes or goes while the street is seen */
 +    function lifeRoles() {
 +      const N = ST.drive[1], F = ST.road[1], y = GY_DRIVE, L = LOB.x, C = 'Checkout_Gesture', I = 'Idle_3', E = 'Sitting_Answering_Questions', H = 'Chair_Sit_Idle_M';
-+      const navy = [0.05, 0.08, 0.2], maroon = [0.36, 0.05, 0.06], forest = [0.06, 0.22, 0.11], black = [0.04, 0.04, 0.045], mustard = [0.62, 0.38, 0.08], teal = [0.05, 0.32, 0.34], pink = [0.85, 0.36, 0.45],
-+        sky = [0.32, 0.52, 0.78], grey = [0.3, 0.31, 0.33], denim = [0.1, 0.14, 0.27], khaki = [0.42, 0.34, 0.22], cream = [0.86, 0.78, 0.62], vest = [0.95, 0.27, 0.03], plum = [0.26, 0.1, 0.28], white = [0.92, 0.92, 0.95];
-+      const R = [], add = (who, x, z, ry, take, s, t, o = {}) => R.push(Object.assign({ who, x: L + x, y, z, ry, take, s, t, phase: (R.length * 1.73) % 6 }, o));
-+      const walk = (who, x0, x1, z, s, t, d0 = 0, o = {}) => R.push(Object.assign({ who, y, path: [[L + x0, z], [L + x1, z]], take: 'Walking', s, t, d0, gap: 60 }, o));
-+      const eat = (who, tx, dx, dz, ry, take, s, t) => R.push({ who, y, sit: [L + tx + dx, N - 1.5 + dz], ry, take, s, t, phase: (R.length * 2.31) % 7 });   // (`up` is not asked: see lifeSkin)
++      const navy = [0.05, 0.08, 0.2], maroon = [0.36, 0.05, 0.06], forest = [0.06, 0.22, 0.11], black = [0.04, 0.04, 0.045], mustard = [0.62, 0.38, 0.08], teal = [0.05, 0.32, 0.34], pink = [0.85, 0.36, 0.45], sky = [0.32, 0.52, 0.78],
++        grey = [0.3, 0.31, 0.33], cream = [0.86, 0.78, 0.62], plum = [0.26, 0.1, 0.28], brick = [0.5, 0.17, 0.09], olive = [0.24, 0.24, 0.1], vest = [0.95, 0.27, 0.03], denim = [0.1, 0.14, 0.27], khaki = [0.42, 0.34, 0.22], brown = [0.16, 0.09, 0.05], ink = [0.045, 0.055, 0.1];
++      const R = [], add = (who, x, z, ry, take, s, t) => R.push({ who, x: L + x, y, z, ry, take, s, t, phase: (R.length * 1.73) % 6 });
++      const walk = (who, x0, x1, z, s, t, d0 = 0) => R.push({ who, y, path: [[L + x0, z], [L + x1, z]], take: 'Walking', s, t, d0, gap: 60 });
++      const eat = (who, tx, dx, dz, ry, take, s, t) => R.push({ who, y, sit: [L + tx + dx, N - 1.5 + dz], ry, take, s, t, phase: (R.length * 2.31) % 7 });
++      /* WHO WEARS WHICH BODY IS SOLVED, NOT PICKED (v5.29; tools/lab/crowdsolve.mjs): against the opening's own lens every quarter second, no two copies of one body are seen 30 pixels tall or more (of a 720-line
++         picture) within a third of the picture of each other: 0 of 176 moments, where the first cast had 67. Thirty-seven people, thirty-seven different pairs of shirt and trousers, nobody in the crowd's
++         temple white, no two like shirts side by side. A change of who stands where is dealt again by that tool */
 +      /* the noodle carts: each seller between his cart and the kerb, turned to the pavement; people at three of the four tin tables, on its own stools */
-+      add('devg', -144.3, N - 0.36, Math.PI, C, white, denim); add('devb', -143.6, N - 2.25, 0.15, I, teal, black);
-+      add('devd', -109.6, N - 0.36, Math.PI, C, grey, black); add('devg', -71.1, N - 0.36, Math.PI, C, maroon, denim); add('deve', -47.6, N - 0.36, Math.PI, C, sky, grey);
-+      eat('deva', -111.45, -0.2, -0.62, 0.0, E, pink, denim); eat('devc', -111.45, 0.62, 0.16, -Math.PI / 2, H, forest, khaki); eat('devf', -111.45, 0.32, -0.66, -0.12, H, cream, black);
-+      eat('devb', -69.05, -0.2, -0.62, 0.05, E, plum, black); eat('deva', -69.05, 0.32, -0.66, -0.1, H, mustard, denim);
-+      eat('devd', -49.45, -0.2, -0.62, 0.0, E, khaki, grey); eat('devc', -49.45, -0.18, 0.62, Math.PI, H, navy, khaki); eat('devf', -49.45, 0.62, 0.16, -Math.PI / 2, E, pink, denim);
-+      /* the stalls under their umbrellas, near and far: a seller behind each, a customer waiting at some */
-+      add('deve', -83.4, N - 2.36, 0.04, C, maroon, black); add('devc', -81.7, N - 1.8, 1.2 + Math.PI, I, black, denim);
-+      add('devb', -31.0, N - 2.36, -0.05, C, mustard, denim); add('deve', 43.7, N - 2.36, 0.05, C, plum, black);
-+      add('devd', -168.7, F + 1.98, Math.PI, C, sky, grey); add('devd', -43.8, F + 1.98, Math.PI, C, white, black); add('devb', -45.5, F + 1.1, 1.3, I, sky, denim);
-+      add('deve', 6.2, F + 1.95, Math.PI, C, teal, black); add('deva', 4.4, F + 1.2, 1.25, I, white, denim); add('devg', 56.2, F + 1.98, Math.PI, C, grey, black); add('devd', 68.7, F + 1.95, Math.PI, C, forest, khaki);
-+      /* the motorbike taxi men in their orange vests at the stand past the porch, one astride his bike (lifeThings); a tuk-tuk's driver beside it */
-+      add('devc', 30.1, SHOPH.near + 1.95, 1.35, 'Stand_and_Chat', vest, denim); add('devd', 31.25, SHOPH.near + 2.05, -1.45, 'Listening_Gesture', vest, black); add('devg', 26.3, N - 0.8, 0.9, I, navy, khaki);
-+      add('devg', 21.2, N - 1.6, -0.4, I, white, white);
++      add('deve', -144.3, N - 0.36, Math.PI, C, navy, denim); add('devg', -143.6, N - 2.25, 0.15, I, black, grey);
++      add('devg', -109.6, N - 0.36, Math.PI, C, cream, black); add('deve', -71.1, N - 0.36, Math.PI, C, black, brown); add('devf', -47.6, N - 0.36, Math.PI, C, olive, ink);
++      eat('deva', -111.45, -0.2, -0.62, 0.0, E, olive, grey); eat('devf', -111.45, 0.62, 0.16, -Math.PI / 2, H, navy, black); eat('devd', -111.45, 0.32, -0.66, -0.12, H, mustard, ink);
++      eat('devc', -69.05, -0.2, -0.62, 0.05, E, plum, grey); eat('devd', -69.05, 0.32, -0.66, -0.1, H, grey, khaki);
++      eat('devb', -49.45, -0.2, -0.62, 0.0, E, mustard, black); eat('deva', -49.45, -0.18, 0.62, Math.PI, H, sky, black);
++      /* the stalls under their umbrellas, near and far: a seller behind each, a customer waiting at two */
++      add('devb', -83.4, N - 2.36, 0.04, C, teal, khaki); add('devg', -31.0, N - 2.36, -0.05, C, brick, black); add('deve', 43.7, N - 2.36, 0.05, C, pink, khaki);
++      add('devb', -168.7, F + 1.98, Math.PI, C, mustard, brown); add('devb', -43.8, F + 1.98, Math.PI, C, forest, denim); add('devc', -45.5, F + 1.1, 1.3, I, sky, brown);
++      add('devf', 6.2, F + 1.95, Math.PI, C, maroon, khaki); add('devg', 4.4, F + 1.2, 1.25, I, mustard, denim); add('devg', 56.2, F + 1.98, Math.PI, C, mustard, grey); add('deve', 68.7, F + 1.95, Math.PI, C, forest, black);
++      /* the motorbike taxi men in their orange vests at the stand past the porch, a third on his bike (lifeThings); a woman waiting by the tuk-tuks, a girl by the shut noodle cart */
++      add('devc', 30.1, SHOPH.near + 1.95, 1.35, 'Stand_and_Chat', vest, grey); add('devd', 31.25, SHOPH.near + 2.05, -1.45, 'Listening_Gesture', vest, denim); add('devf', 26.3, N - 0.8, 0.9, I, grey, denim); add('deva', 21.2, N - 1.6, -0.4, I, forest, khaki);
 +      /* at the far kerb looking up the road for a taxi; at the bus stop, waiting */
-+      add('devd', -5, F + 0.6, Math.PI - 0.8, I, null, null); add('devf', -92.6, F + 1.05, Math.PI + 0.25, I, white, denim); add('deva', -94.9, F + 1.2, Math.PI - 0.2, I, sky, black);
-+      /* the walkers: he and a girl walking the way the cab goes, a couple after them; two women coming the other way past the hotel; along the near fronts a couple in file, a girl and a man coming toward the cab */
-+      walk('devc', -150, -86, F + 2.75, null, null, 14.4); walk('deva', -80, -14, F + 2.42, teal, denim); walk('devg', -80.1, -14.1, F + 2.86, black, khaki, 0.12);
-+      walk('devf', 45, -21, F + 2.75, null, null, 2.7); walk('devb', 112, 46, F + 2.42, maroon, grey); walk('devc', 112.3, 46.3, F + 2.86, white, denim, 0.1);
-+      walk('devb', -124, -84, N - 2.8, forest, black); walk('devd', -125.2, -85.2, N - 2.78, null, null, 0.05); walk('deva', -20, -78, N - 2.8, cream, denim); walk('devg', -23.4, -78, N - 2.78, sky, black, 0.1);
++      add('deve', -5, F + 0.6, Math.PI - 0.8, I, forest, grey); add('devc', -92.6, F + 1.05, Math.PI + 0.25, I, black, khaki); add('deve', -94.9, F + 1.2, Math.PI - 0.2, I, teal, brown);
++      /* the walkers: an old man walking the way the cab goes, a couple after him; a woman coming the other way past the hotel, a couple after her; a young man along the near fronts */
++      walk('devd', -150, -86, F + 2.75, black, ink, 14.4); walk('devf', -80, -14, F + 2.42, brick, khaki); walk('devd', -80.1, -14.1, F + 2.86, mustard, khaki, 0.12);
++      walk('devb', 45, -21, F + 2.75, navy, khaki, 2.7); walk('devg', 112, 46, F + 2.42, maroon, grey); walk('deva', 112.3, 46.3, F + 2.86, cream, denim, 0.1);
++      walk('devc', -124, -84, N - 2.8, brick, grey);
 +      return R;
 +    }
 +    /* A STREET PERSON'S CLOTHES AND SHOES, on the crowd's white cloth (its file untouched, v12.4). `aH` is the height on the body as it was made, 0 at the sole and 1 at the crown (these bodies'
@@ -404,12 +405,28 @@ diff -ruN base/b_worldx_life.js life/parts/b_worldx_life.js
 +          lifeLimb(b[S + 'UpLeg'], b[S + 'Leg'], b[S + 'Foot'], V(sx * 0.25, 0.42, 0.04), V(sx * 0.62, 0.88, 0.75)); b[S + 'Foot'].quaternion.copy(b[S + 'Leg'].getWorldQuaternion(new THREE.Quaternion()).invert().multiply(fq)); t.updateMatrixWorld(true);
 +          if (!o.rest) lifeLimb(b[S + 'Arm'], b[S + 'ForeArm'], b[S + 'Hand'], V(sx * 0.345, 1.03, 0.19), V(sx * 0.75, 0.86, -0.25)); }
 +        const P = mesh.geometry.attributes.position, pos = new Float32Array(P.count * 3), v = V(0, 0, 0); for (let i = 0; i < P.count; i++) { mesh.getVertexPosition(i, v); mesh.localToWorld(v); pos.set([v.x, v.y, v.z], i * 3); }
++        if (!o.rest && o.bare !== true) { const mt = lifeMitts(mesh, pos, b); mt.name = 'his bike\'s rain mitts'; const mh = new THREE.Group(); mh.rotation.y = o.turn != null ? o.turn : Math.PI; mh.add(mt); g.add(mh); }
 +        const ge = new THREE.BufferGeometry(); ge.setAttribute('position', new THREE.BufferAttribute(pos, 3)); ge.setAttribute('uv', mesh.geometry.attributes.uv); ge.setAttribute('aH', mesh.geometry.attributes.position); if (mesh.geometry.index) ge.setIndex(mesh.geometry.index); ge.computeVertexNormals(); lifeSeams(ge); owned.push(ge);
 +        const mt = lifeStill(mesh.material, o.who, o.s, o.t); if (mt.map) sheetOf(key, mt.map); const still = new THREE.Mesh(ge, mt); still.name = 'a rider: ' + o.who; still.frustumCulled = false; const h = new THREE.Group(); h.rotation.y = o.turn != null ? o.turn : Math.PI; h.add(still); g.add(h);
 +        const hd = b.Head.getWorldPosition(V(0, 0, 0)), hq = b.Head.getWorldQuaternion(new THREE.Quaternion()), ht = b.head_end ? b.head_end.getWorldPosition(V(0, 0, 0)) : hd.clone().add(V(0, 0.2, 0)), c = hd.clone().lerp(ht, 0.46);
 +        if (o.helmet != null) { const he = lifeHelmet(o.helmet); he.position.copy(c); he.rotation.x = 0.06; h.add(he); }
 +        if (o.box != null) { const bx = new THREE.Mesh(lifeBoxGeo(), M({ color: o.box, roughness: 0.55, emissive: new THREE.Color(o.box).multiplyScalar(0.06) })); bx.position.set(0, 1.08, -0.72); bx.name = "the delivery man's box"; h.add(bx); }
 +      }); }).catch(err => console.warn('e5c5 street: a rider failed', err)); }
++    /* A RIDER'S HANDS ARE INSIDE HIS BIKE'S RAIN MITTS (R17, R20: a hand that would have to close round a grip is never shown, and no finger is bent by code): the padded covers strapped over the grips in the wet
++       months, a soft sleeve from behind the wrist to past the fingertips, its cuff open toward him, a grey band round it. Each is fitted to that hand's own posed skin (its length and its width read point by
++       point, a centimetre and more clear all round; a far body with too few points there gets a grown hand's own size), so the hand is inside whatever the body. Both hands one mesh, 576 triangles */
++    function lifeMitts(mesh, pos, b) { const J = mesh.geometry.attributes.skinIndex, K = mesh.geometry.attributes.skinWeight, bones = mesh.skeleton.bones, POS = [], COL = [], IDX = [], SEG = 16, band = [0.42, 0.43, 0.44], cloth = [0.034, 0.037, 0.043];
++      for (const S of ['Left', 'Right']) { const hi = bones.indexOf(b[S + 'Hand']), W = b[S + 'Hand'].getWorldPosition(new THREE.Vector3()), H = [], q = new THREE.Vector3(), d = new THREE.Vector3();
++        const fa = W.clone().sub(b[S + 'ForeArm'].getWorldPosition(new THREE.Vector3())).normalize();
++        for (let i = 0; i < J.count; i++) { let w = 0; for (let c = 0; c < 4; c++) if (J.getComponent(i, c) === hi) w += K.getComponent(i, c); if (w > 0.2) { q.set(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]).sub(W); if (q.dot(fa) > -0.02) { H.push(q.clone()); d.add(q); } } }
++        if (H.length < 14) { d.copy(fa); const e = new THREE.Vector3(1, 0, 0).addScaledVector(d, -d.x).normalize(), f = new THREE.Vector3().crossVectors(d, e); for (const [al, x, y] of [[0.125, 0, 0], [0.05, 0.046, 0], [0.05, -0.046, 0], [0.05, 0, 0.03], [0.05, 0, -0.03]]) H.push(d.clone().multiplyScalar(al).addScaledVector(e, x).addScaledVector(f, y)); } d.normalize(); if (d.dot(fa) < 0.966) d.addScaledVector(fa, 2).normalize(); const u = new THREE.Vector3(1, 0, 0).addScaledVector(d, -d.x).normalize(), v = new THREE.Vector3().crossVectors(d, u); let a1 = 0, x0 = 9, x1 = -9, y0 = 9, y1 = -9;
++        for (const h of H) { a1 = Math.max(a1, h.dot(d)); const x = h.dot(u), y = h.dot(v); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
++        const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, hx = Math.max(0.03, (x1 - x0) / 2), hy = Math.max(0.024, (y1 - y0) / 2); let k = 1; for (const h of H) k = Math.max(k, Math.hypot((h.dot(u) - cx) / hx, (h.dot(v) - cy) / hy)); const rx = hx * k + 0.014, ry = hy * k + 0.014, o = POS.length / 3;
++        const RG = [[-0.075, 0.94, cloth], [-0.062, 1.05, cloth], [-0.048, 1.0, band], [-0.03, 1.0, band], [-0.018, 1.02, cloth], [a1 * 0.45, 1.06, cloth], [a1 - 0.02, 1.02, cloth], [a1 + 0.012, 0.86, cloth], [a1 + 0.034, 0.5, cloth], [a1 + 0.042, 0.02, cloth]];
++        RG.forEach(([al, r, col], ri) => { for (let i = 0; i < SEG; i++) { const th = i / SEG * Math.PI * 2, n = 1 + 0.022 * Math.sin(5 * th + al * 46) + 0.014 * Math.sin(9 * th - al * 71 + 1.3); const X = cx + Math.cos(th) * rx * r * n, Y = cy + Math.sin(th) * ry * r * n;
++          POS.push(W.x + d.x * al + u.x * X + v.x * Y, W.y + d.y * al + u.y * X + v.y * Y, W.z + d.z * al + u.z * X + v.z * Y); COL.push(...col); if (ri < RG.length - 1) { const a = o + ri * SEG + i, c = o + ri * SEG + (i + 1) % SEG; IDX.push(a, a + SEG, c, c, a + SEG, c + SEG); } } }); }
++      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(POS, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(COL, 3)); g.setIndex(IDX); g.computeVertexNormals(); owned.push(g);
++      const m = new THREE.Mesh(g, M({ color: 0xffffff, vertexColors: true, roughness: 0.66, metalness: 0, side: THREE.DoubleSide })); m.frustumCulled = false; return m; }
 +    /* (a still's normals made from its own posed shape: averaged across the paint's seams, or every seam is a hard edge) */
 +    function lifeSeams(ge) { const P = ge.attributes.position, N = ge.attributes.normal, map = new Map(); for (let i = 0; i < P.count; i++) { const k = Math.round(P.getX(i) * 2000) + ',' + Math.round(P.getY(i) * 2000) + ',' + Math.round(P.getZ(i) * 2000); const a = map.get(k); if (a) a.push(i); else map.set(k, [i]); }
 +      for (const a of map.values()) { if (a.length < 2) continue; let x = 0, y = 0, z = 0; for (const i of a) { x += N.getX(i); y += N.getY(i); z += N.getZ(i); } const l = Math.hypot(x, y, z) || 1; for (const i of a) N.setXYZ(i, x / l, y / l, z / l); } }
@@ -436,9 +453,11 @@ diff -ruN base/b_worldx_life.js life/parts/b_worldx_life.js
 +        const g = new THREE.PlaneGeometry(1, 1); g.rotateX(-Math.PI / 2); owned.push(g); const m = B({ map: tex(done(THREE, c, false)), transparent: true, opacity: 0.62, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
 +        const im = new THREE.InstancedMesh(g, m, 48); im.name = 'the dark under the street\'s people'; im.frustumCulled = false; im.count = 0; im.renderOrder = 1; im.visible = false; im.userData = { max: 48, m: new THREE.Matrix4() }; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); gL.add(im); PPL55.shade = im; }
 +      const F = ST.road[1], N = ST.drive[1], y = GY_DRIVE;
-+      if (have('w54rainfar')) { const T = [[-118.0, 4.5, 0.4], [-57.4, 4.9, 2.2], [21.6, 4.4, 1.1], [93.7, 4.8, 3.9]];
-+        many('w54rainfar', T.map(([px, h, ry]) => ({ x: LOB.x + px, y, z: F + 0.95, ry, s: 1 })), gLs, 3, (made) => { for (const im of made) { const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0); im.name = 'the street trees'; im.frustumCulled = false;
-+          T.forEach(([px, h, ry], i) => { im.setMatrixAt(i, m4.compose(new THREE.Vector3(LOB.x + px, y, F + 0.95), q.setFromAxisAngle(up, ry), new THREE.Vector3(h * 0.72, h, h * 0.72))); }); im.instanceMatrix.needsUpdate = true; } });
++      /* (its crown alone read as a ball on a stick at this size: each tree here is three stems out of one foot, of different heights, leaning and turned apart, as a street tree cut back and grown again is) */
++      const T = [[-57.4, 4.7, 2.2], [93.7, 4.5, 3.9]];
++      if (have('w54rainfar')) { const K = []; for (const [px, h, ry] of T) K.push([px, h, ry, 0.03, 0.4, 0.66], [px, h * 0.74, ry + 2.3, 0.3, ry + 0.9, 0.62], [px, h * 0.86, ry + 4.4, 0.22, ry + 3.6, 0.52]);
++        many('w54rainfar', K.map(([px]) => ({ x: LOB.x + px, y, z: F + 0.95, ry: 0, s: 1 })), gLs, 3, (made) => { for (const im of made) { const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), l = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), ax = new THREE.Vector3(); im.name = 'the street trees'; im.frustumCulled = false;
++          K.forEach(([px, h, ry, lean, to, w], i) => { l.setFromAxisAngle(ax.set(Math.cos(to), 0, -Math.sin(to)), lean); im.setMatrixAt(i, m4.compose(new THREE.Vector3(LOB.x + px, y - 0.05, F + 0.95), l.multiply(q.setFromAxisAngle(up, ry)), new THREE.Vector3(h * w, h, h * w * 0.9))); }); im.instanceMatrix.needsUpdate = true; } });
 +        for (const [px] of T) solidBox(0.4, 2, 0.4, LOB.x + px, y + 1, F + 0.95); }
 +      /* the wrapped tree and its shrine: three bands of cloth round the trunk, the shrine turned to the road, a warm lamp in it, a string of marigolds */
 +      { const px = LOB.x - 57.4, z = F + 0.95; [[0.86, 0xc02a6a], [1.02, 0xe0a020], [1.18, 0x2a8a4a]].forEach(([h, c]) => { const g = new THREE.CylinderGeometry(0.13, 0.135, 0.15, 14, 1, true); _rm.makeTranslation(px, y + h, z); geo(M({ color: c, roughness: 0.8, side: THREE.DoubleSide, emissive: new THREE.Color(c).multiplyScalar(0.12) }), g, _rm); });
