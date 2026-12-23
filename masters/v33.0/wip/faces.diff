@@ -2123,7 +2123,7 @@ diff -ruN base/b_worldx_life.js faces/parts/b_worldx_life.js
 +    }
 diff -ruN base/c_cast.js faces/parts/c_cast.js
 --- base/c_cast.js	2026-12-23 14:00:14.472420939 +0000
-+++ faces/parts/c_cast.js	2026-12-23 17:10:55.458035511 +0000
++++ faces/parts/c_cast.js	2026-12-23 17:25:44.077600438 +0000
 @@ -49,7 +49,12 @@
        /* THEIR REST, `Rest` (22 Dec 2026, every shot of the endings looked at full length: both stood with their knees bent, half crouched. Measured, tools/probes/kneebend.mjs: Meshy's Idle_3
           bends them 16 to 35 degrees; a person at ease stands at 2 to 8): Idle_3 above the waist, its arms already clear of their clothes, on the hips and legs of the library's calm Idle (Marcus's
@@ -2160,7 +2160,7 @@ diff -ruN base/c_cast.js faces/parts/c_cast.js
        sh.uniforms.uFlRC = FLU.rc; sh.uniforms.uFlRD = FLU.rd; sh.uniforms.uFlRP = FLU.rp; sh.uniforms.uFlKC = FLU.kc; sh.uniforms.uFlKD = FLU.kd;
        sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uFlRC;\nuniform vec3 uFlRD;\nuniform float uFlRP;\nuniform vec3 uFlKC;\nuniform vec3 uFlKD;')
          .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ vec3 nFl = inverseTransformDirection(normal, viewMatrix); float fFl = pow(1.0 - clamp(dot(nonPerturbedNormal, normalize(vViewPosition)), 0.0, 1.0), uFlRP); totalEmissiveRadiance += uFlRC * fFl * max(dot(nFl, uFlRD), 0.0) * smoothstep(-0.45, 0.05, nFl.y) * (0.3 + 0.7 * diffuseColor.rgb); totalEmissiveRadiance += uFlKC * diffuseColor.rgb * max(dot(nFl, uFlKD), 0.0); }');
-@@ -169,23 +180,38 @@
+@@ -169,23 +180,39 @@
         side: a round patch lifted about each eye (two glowing rounds on the cheeks, the dark over them left); a light of its own on the skin that faces down (a pale smear
         between his brows); each pixel of the band lifted to the skin's own tone (every pore and line lifted with it: a flat ashen band with an edge, a mask)) */
      const faceU = () => ({ p: { value: new THREE.Vector3(0, -999, 0) }, c: { value: new THREE.Color(0, 0, 0) }, e: { value: [new THREE.Vector3(0, -999, 0), new THREE.Vector3(0, -999, 0)] }, k: { value: 0 }, d: { value: new THREE.Vector3(0, 0, 1) },
@@ -2202,12 +2202,13 @@ diff -ruN base/c_cast.js faces/parts/c_cast.js
 +      sh.uniforms.uLdB = U.b; sh.uniforms.uLdD = U.ld; sh.uniforms.uLdR = U.lr;
 +      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uLdB;\nvarying vec2 vLdO;')
 +        .replace('#include <morphtarget_vertex>', '#include <morphtarget_vertex>\n#ifdef USE_MORPHTARGETS\ntransformed += getMorph(gl_VertexID, 4, 0).xyz * (4.0 * uLdB * (1.0 - uLdB) - morphTargetInfluences[4]);\n#endif\nvLdO = transformed.xy;');
-+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform highp sampler2D uLdD;\nuniform vec4 uLdR;\nuniform float uLdB;\nvarying vec2 vLdO;')
++      sh.fragmentShader = sh.fragmentShader.replace('totalEmissiveRadiance += uFlRC * fFl', 'totalEmissiveRadiance += 0.0 * uFlRC * fFl')      // (no light from behind on a hair: a card's edge takes it whole, and from the side his lashes stood blue: seen in the game, 23 Dec 2026)
++        .replace('#include <common>', '#include <common>\nuniform highp sampler2D uLdD;\nuniform vec4 uLdR;\nuniform float uLdB;\nvarying vec2 vLdO;')
 +        .replace('#include <map_fragment>', '#include <map_fragment>\n{ vec4 dH = texture2D(uLdD, clamp(vLdO * uLdR.xy + uLdR.zw, 0.0, 1.0)); float vH = dH.r * 4.0 - 1.0; float oH = smoothstep(uLdB - 0.02, uLdB + 0.05, vH) * (1.0 - smoothstep(0.95, 1.15, vH)) * smoothstep(0.0, 0.06, dH.b) * smoothstep(0.0, 0.06, 1.0 - dH.b) * smoothstep(0.02, 0.25, uLdB); diffuseColor.a = 1.0 - pow(1.0 - diffuseColor.a, 1.0 + 0.6 * oH); diffuseColor.rgb *= mix(vec3(1.0), vec3(0.90, 0.76, 0.68), oH); }');
      };
      /* the line from a face's own frame into the lids' sheets: every point of the face carries its place in them (the file's second texture coordinates, held to 0..1), so the
         line through the points inside is the frame's, whatever the file's own units are */
-@@ -203,6 +229,14 @@
+@@ -203,6 +230,14 @@
          .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ float dFc = distance(vFcW, uFcP); if (dFc < 0.26) { float wFc = clamp((dot(inverseTransformDirection(normal, viewMatrix), uFcD) + 0.42) / 1.42, 0.0, 1.0); totalEmissiveRadiance += uFcC * diffuseColor.rgb * wFc * (0.4 + 0.6 * wFc) * (1.0 - smoothstep(0.105, 0.25, dFc));\n'
            + (noSpark ? ' } }' : ' if (uFcK > 0.01) { float eFc = min(distance(vFcW, uFcE[0]), distance(vFcW, uFcE[1])) / uFcS.x; if (eFc < 3.2) { totalEmissiveRadiance += vec3(1.0, 0.94, 0.86) * uFcK * uFcS.y * exp(-eFc * eFc) * smoothstep(0.05, 0.45, wFc) * (1.0 - fcLidK); } } } }'));      // (soft-edged: a hard white disc as close as the exchange's last picture of him was a lamp in his eye, and only in the one of them that lay square to it. And only in an eye the face's light reaches, R120: exactly 1 wherever that light falls at 0.45 of itself or more, so every lit eye is as it was)
      };
@@ -2222,7 +2223,7 @@ diff -ruN base/c_cast.js faces/parts/c_cast.js
      /* (21 Dec 2026, build 129's pictures: the rim read off the normal as its map bends it drew a thin broken white line along
         her jaw in the taxi, the line where the map's two sides meet: the rim reads the surface's own normal, before its map) */
      /* (21 Dec 2026, build 134's pictures: a pale blue band under her jaw and on the underside of her nose in every close shot.
-@@ -258,9 +292,10 @@
+@@ -258,9 +293,10 @@
          if (lid) { o.renderOrder = -1;                   // (the lashes' cards blend: drawn first of everything that does, right on the skin they lie on)
            fu.lp.value = m.map; fu.ld.value = m.aoMap; m.aoMap = null; if (m.userData && Array.isArray(m.userData.lid)) fu.ll.value.fromArray(m.userData.lid); }      // (the lids' two sheets ride on this material: its colour map the paint, its occlusion slot the numbers)
          const lids = face && lidLine(o.geometry, fu.lr.value);
