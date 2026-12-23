@@ -144,6 +144,7 @@ A = {
        ('His eyes a little wider', 'open', 'each open eye widened a little, measured against a real eye\'s proportions')],
  144: [('The widest of the three eye widths shown (C)', 'open', 'each open eye 3.7 mm wider than build 164\'s: his pick of the comparison picture')],
  145: [('And its shading stronger still', 'open', 'a clear step more than C\'s, seen in the game beside C before it is built')],
+ 146: [('(said again: the widest, the strongest shade shown, and more shade on top)', 'said', 'said with R144 and R145')],
 }
 LEFT = [('Small camera steps in the endings', 'the largest, in every ending, is mended (live in 157); 66 small ones left to look at', 'open'), ('The hotel lit with its real light', 'the lobby, lift, corridor and rooms; made, not yet judged', 'open'), ('Food stalls and motorbikes near the taxi', '', 'open'), ('The visions filmed like the rest', 'the three glimpses', 'open'),
         ('Zavier\'s open eyes taller', 'R136', 'open'), ('The street and the view down from the windows improved further; the buildings less basic', 'R137', 'open'), ('The films other than the opening photographed with the new street', 'under way', 'open'), ('A full bug test and debug of the whole finale', 'after everything above it', 'open'), ('Season 2 started', 'after you pick the bridge', 'open'),
