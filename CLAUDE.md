@@ -2262,7 +2262,7 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
    his chin on his hand: c_cast.js `damp: false`), and through the seat because R94 changed his take and never fitted him again. He is fitted whole by measure (b_world.js CAB.drvFit;
    c_yfilm.js drvFit, seatLift's `sliftTo`): reclined 14 degrees, legs laid to the floor by the engine's seated legs, each hand on its own thigh in that thigh's frame; the motion
    check's `seat` kind reads every rider against their seat. His hands are on his legs, not the wheel (no Meshy driving animation; no finger posed by code): said to him.
-   Build 168 (23 Dec 2026, R153, R156, R157, R158 to R168; BUILT, NOT LIVE YET; snapshot /home/user/e55-s168b): the street's buildings real (two rows of shophouse fronts, the hotel a tower with
+   Build 168 (23 Dec 2026, R153, R156, R157, R158 to R168; LIVE, deploy 6b2c0fb80afb3ee154ca2f8a; snapshot /home/user/e55-s168b): the street's buildings real (two rows of shophouse fronts, the hotel a tower with
    its sign, the railway's viaduct, the road, 37 people, sellers, riders, tuk-tuks: b_worldr_rows.js, b_worldh_hotel.js, b_worldx_life.js) and the roofs and traffic under the rooms' windows
    (b_worldu_above.js); the three visions and every phone picture's mends; EYES AS SHAPES, right from the side, ONE set of lashes from open to shut (R162, R165: tools/face/eyeform.py); a face large enough to be read
    is ALWAYS the full one (R167: c_zface.js FACEFAR; the motion check's kind `face`); "Encounters" alone over the chapter's title (R163, R164); the opening's worst moment a third lighter than build 167's
