@@ -16,5 +16,11 @@ rep(Y,"'between', E6(4.86, 1.50, 3.35), E6(5.76, 1.50, 0.02), [44, 34], E6(5.26,
 rep(Y,"'her', E6(5.10, 1.45, 0.52), herF, [42, 32], E6(5.16, 1.45, 0.60), herF, [38, 28.5], {}","'her', E6(5.10, 1.45, 0.52), herF, [48, 32], E6(5.16, 1.45, 0.60), herF, [45, 28.5], { p: [null, headAt('cheryl')] }",'M her')
 # (the first blow: her own face in the glass as it jumps, the frame's left edge beside it, her sleeve alone no longer in its corner)
 rep(Y,"'edge', E6(5.06, 1.34, 1.18), E6(5.66, 1.60, 0.02), [58, 44], E6(5.12, 1.36, 1.06), E6(5.64, 1.61, 0.02), [55, 41], { focus: false }","'edge', E6(5.36, 1.39, 1.02), E6(5.55, 1.46, 0.02), [54, 42], E6(5.40, 1.40, 0.88), E6(5.56, 1.46, 0.02), [51, 39], { focus: false }",'M edge')
+# ---------------- 19 · the wet road never burns white: where many lights' streaks lie over one another the brightest is seen, not their sum
+rep(W,"transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });\n      if (ONEPASS) m.forceSinglePass = true; mats.push(m);\n      const zr =",
+      "transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.MaxEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, premultipliedAlpha: true });\n"
+      "      /* (FRAMES, 23 Dec 2026: they were summed. From a lens low over the road, looking along it, a row of thirty signs lies on one line: thirty dim streaks made one sheet of pure white\n"
+      "         beside the car ahead. A point of a wet road shows the one light that is mirrored in it: the brightest of what lies over it is kept, so nothing piles up) */\n"
+      "      if (ONEPASS) m.forceSinglePass = true; mats.push(m);\n      const zr =",'19 the road')
 for f,s in T.items(): open(P+f,'w',encoding='utf-8').write(s)
 print('written',len(T),'files in',P)

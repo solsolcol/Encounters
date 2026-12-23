@@ -1,0 +1,51 @@
+# tools/face/eyeform.py · THE EYE AS A SHAPE (23 Dec 2026, Chad, R162 of docs/V33.0-E5C5-PLAN.md, of Master Zavier from the side: "His eyes looks so bad from side view"; the
+#   measures and where they come from: docs/research/V33.0-EYELIDS.md section 6).
+#   A generated face's eye is a flat plate with an eye painted on it, set back in the face (his: level within 1.5 mm from its inner corner to 8 mm outside the pupil, 11 mm behind his
+#   brow). From in front it is an eye; from the side it is a hollow, its iris cut off by the skin in front of it. A real eye is a ball of 12 mm with a clear front of its own
+#   standing 2.8 mm out of it, and is the foremost thing there: its front 10 mm before the outer corner, the lids two thin walls lying over it.
+#   So the skin's own points are moved STRAIGHT FORWARD OR BACK, never across the face: from straight in front not a point of the paint moves, and the eye he picked (R136 to R152)
+#   stays as it is. Where the eye's paint ends (facerig.py's eyeEdge: the painted eye's own upper and lower edge) the skin is cut along that line, a tenth of a millimetre to
+#   either side, and between the two cuts stands the lid's thickness:
+#     inside the opening   the ball: the clear front (radius 7.8 mm, over the iris) and the white (radius 12 mm) round it, running into the corners where the ball has gone back
+#     the lids             whichever stands further forward, the face as it was or the ball with the lid's thickness on it: so a lid follows the ball near its edge and is the old face
+#                          by the brow and the cheek, with no ridge between
+#     the corners          set back a little, the outer one most
+#   Everything a face does (the blink, the look, the raised lid) is made afterwards on this surface (facerig.py).
+import numpy as np
+RC, RS = 0.0078, 0.0120                                # the clear front's radius and the white's
+OPT = dict(fwd=0.0038, tu=0.0017, tl=0.0011, back_out=0.0010, back_in=0.0010, rim=0.0006, cut=0.0001)
+smo = lambda u: (lambda c: c * c * (3 - 2 * c))(np.clip(u, 0, 1))
+smax = lambda a, b, k: np.where(np.abs(a - b) < k, (a + b) / 2 + (a - b) ** 2 / (4 * k) + k / 4, np.maximum(a, b))      # the greater of two heights, rounded over k
+def ball(d, ir):                                       # the eye's own surface, metres behind its foremost point, at a distance from the iris's middle
+    d = np.asarray(d, float); lim = RC - np.sqrt(RC ** 2 - ir ** 2); r0 = np.sqrt(RS ** 2 - ir ** 2); c = RC - np.sqrt(np.maximum(RC ** 2 - np.minimum(d, ir) ** 2, 0)); w = lim + r0 - np.sqrt(np.maximum(RS ** 2 - np.minimum(d, 0.0118) ** 2, 0)); w = w + np.maximum(d - 0.0118, 0) * 5.0
+    return -np.where(d <= ir, c, w)
+def cutline(A, ix, s, okx, blend):
+    # THE SKIN CUT ALONG A LINE (s = 0, given at every point): each edge it crosses gets a point there, its place, paint, light and bones read off the edge; an edge is cut by its own two
+    # ends alone, so the two triangles that share it are cut alike and no crack opens, and where the line ends (okx: which places it runs through) it ends in a corner
+    P = A['pos']; e = np.stack([ix[:, [0, 1]], ix[:, [1, 2]], ix[:, [2, 0]]], 1); lo, hi = e.min(2), e.max(2); sa, sb = s[lo], s[hi]; x = (sa * sb < 0); t = np.where(x, sa / np.where(x, sa - sb, 1), 0); px = P[lo] + (P[hi] - P[lo]) * t[..., None]; x &= okx(px[..., 0], px[..., 1], px[..., 2])
+    if not x.any(): return A, ix, s, 0
+    key = lo.astype(np.int64) * len(P) + hi; uk, first, inv = np.unique(key[x], return_index=True, return_inverse=True); a, b = uk // len(P), uk % len(P); f = t[x][first]; n0 = len(P); B = {k: np.vstack([A[k], A[k][a] * (1 - f)[:, None] + A[k][b] * f[:, None]]) for k in ('pos', 'nor', 'uv')}
+    j, w = blend(A['jo'][a], A['we'][a], A['jo'][b], A['we'][b], f); B['jo'] = np.vstack([A['jo'], j]); B['we'] = np.vstack([A['we'], w]); mid = np.full(x.shape, -1, np.int64); mid[x] = n0 + inv.reshape(-1); c = x.sum(1); out = [ix[c == 0]]
+    for r in range(3):
+        k = (c == 1) & x[:, r]; q, m = ix[k], mid[k, r]; p, u, o = q[:, r], q[:, (r + 1) % 3], q[:, (r + 2) % 3]; out += [np.stack([p, m, o], 1), np.stack([m, u, o], 1)]
+        k = (c == 2) & x[:, r] & x[:, (r + 1) % 3]; q = ix[k]; m, n = mid[k, r], mid[k, (r + 1) % 3]; p, u, o = q[:, r], q[:, (r + 1) % 3], q[:, (r + 2) % 3]; out += [np.stack([m, u, n], 1), np.stack([p, m, n], 1), np.stack([p, n, o], 1)]
+    return B, np.vstack(out), np.concatenate([s, np.zeros(len(uk))]), len(uk)
+def form(A, ix, eyes, front, blend, opt=None):
+    # eyes: dict(xi, yi, ir: the painted iris; ex, ey, xa, xb: the painted upper edge and its two ends; bx, by: the painted lower edge; s: +1 where the ear is toward +x)
+    O = dict(OPT, **(opt or {})); eps = 2e-5; rep = []
+    for E in eyes:
+        R = lambda x, E=E: np.interp(x, E['ex'], E['ey']); Bo = lambda x, E=E: np.minimum(np.interp(x, E['bx'], E['by']), R(x) - 0.0006); xa, xb = E['xa'], E['xb']; n = 0
+        for L_, off in ((R, O['cut']), (R, -O['cut']), (Bo, O['cut']), (Bo, -O['cut'])):
+            P = A['pos']; fr = front(P); s = P[:, 1] - L_(P[:, 0]) - off; s[np.abs(s) < eps] = 0.0; s = np.where(fr, s, 1.0); A, ix, s, k = cutline(A, ix, s, lambda x, y, z: (x > xa) & (x < xb), blend); n += k
+        rep.append(n)
+    P = A['pos']; fr = front(P); Z0 = P[:, 2].copy(); Z = Z0.copy(); moved = np.zeros(len(P), bool)
+    for E in eyes:
+        R = np.interp(P[:, 0], E['ex'], E['ey']); B = np.minimum(np.interp(P[:, 0], E['bx'], E['by']), R - 0.0006); xa, xb, xi, yi, ir, sg = (E[k] for k in ('xa', 'xb', 'xi', 'yi', 'ir', 's')); u = (P[:, 0] - xa) / (xb - xa); near = fr & (np.abs(P[:, 0] - xi) < 0.026) & (np.abs(P[:, 1] - yi) < 0.022)
+        k0 = near & (np.hypot(P[:, 0] - xi, P[:, 1] - yi) < 0.0022); zp = float(np.median(Z0[k0])); d = np.hypot(P[:, 0] - xi, P[:, 1] - yi); zb = zp + O['fwd'] + ball(d, ir)
+        xo, xn = (xb, xa) if sg > 0 else (xa, xb); yc = lambda x: (np.interp(x, E['ex'], E['ey']) + np.interp(x, E['bx'], E['by'])) / 2
+        back = O['back_out'] * np.exp(-((P[:, 0] - xo) ** 2 + (P[:, 1] - yc(xo)) ** 2) / 0.0045 ** 2) + O['back_in'] * np.exp(-((P[:, 0] - xn) ** 2 + (P[:, 1] - yc(xn)) ** 2) / 0.0040 ** 2); tp = np.clip(np.sin(np.pi * np.clip(u, 0, 1)), 0, 1) ** 0.5
+        inside = near & (u > 0) & (u < 1) & (P[:, 1] <= R - O['cut'] + eps) & (P[:, 1] >= B + O['cut'] - eps); up = near & ~inside & (P[:, 1] > (R + B) / 2); lo = near & ~inside & ~up
+        base = Z0 - back; edge = np.clip(np.where(up, P[:, 1] - R, B - P[:, 1]) - O['cut'], 0, None); rd = O['rim'] * (1 - smo(edge / 0.0011)) ** 1.5       # (the lid's own front edge is round)
+        Z = np.where(inside, smax(zb, base - 0.0011 * tp, 0.0012), Z); Z = np.where(up, smax(base, zb + O['tu'] * tp - rd * tp, 0.0012), Z); Z = np.where(lo, smax(base, zb + O['tl'] * tp - rd * tp * 0.8, 0.0012), Z)
+        moved |= near & (np.abs(Z - Z0) > 1e-6)
+    A = dict(A); A['pos'] = P.copy(); A['pos'][:, 2] = Z; return A, ix, dict(cut=rep, moved=int(moved.sum()), most=float((Z - Z0).max()), least=float((Z - Z0).min()), z0=Z0)
