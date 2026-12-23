@@ -160,6 +160,10 @@
                      all: `x` how wide (metres, where it has fallen to about a third), `y` how strong at its middle; set from pictures at a few of each (tools/lab: FLU.sp.value) */
                   sp: { value: new THREE.Vector2(0.00105, 0.37) }, so: [0.0019, 0.0013] };      // (picked from ten close pictures of his eyes and four of hers, 22 Dec 2026: wider than 1.3 mm it lay over the pupil like a cataract; higher than 1.3 mm it went under his narrower lid; stronger than 0.45 it was a point again)
     const filmHook = function (sh) {
+      /* (23 Dec 2026, the third vision's heel: white shards down her trouser leg. A generated body has a few triangles wound the wrong way round; both sides of every surface are drawn (filmLightHook), so
+         three.js turns the light's idea of those the wrong way, away from the eye, and the light from behind lit them whole. Turned back: only a triangle seen from its back whose own normal looked at us
+         before, so no edge and no true inside is touched) */
+      sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nif (!gl_FrontFacing && dot(nonPerturbedNormal, normalize(vViewPosition)) < 0.0) { normal = -normal; nonPerturbedNormal = -nonPerturbedNormal; }');
       sh.uniforms.uFlRC = FLU.rc; sh.uniforms.uFlRD = FLU.rd; sh.uniforms.uFlRP = FLU.rp; sh.uniforms.uFlKC = FLU.kc; sh.uniforms.uFlKD = FLU.kd;
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uFlRC;\nuniform vec3 uFlRD;\nuniform float uFlRP;\nuniform vec3 uFlKC;\nuniform vec3 uFlKD;')
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ vec3 nFl = inverseTransformDirection(normal, viewMatrix); float fFl = pow(1.0 - clamp(dot(nonPerturbedNormal, normalize(vViewPosition)), 0.0, 1.0), uFlRP); totalEmissiveRadiance += uFlRC * fFl * max(dot(nFl, uFlRD), 0.0) * smoothstep(-0.45, 0.05, nFl.y) * (0.3 + 0.7 * diffuseColor.rgb); totalEmissiveRadiance += uFlKC * diffuseColor.rgb * max(dot(nFl, uFlKD), 0.0); }');

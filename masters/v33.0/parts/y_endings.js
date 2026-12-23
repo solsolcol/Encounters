@@ -78,7 +78,8 @@
               ['zv55c3', 1.6], ['@black']]);
     else list = [['zv55d0', 0.3], ['ch55d1', 0.35], ['zv55d1', 0.4]].concat(has(L, 'P') ? [['ch55d2', 8.5]] : [['ch55d9', 0.4], ['ch55d8', 8.5]], link,
               [['@out'], [7.2], ['ch55d3', 0.45], ['ch55d4', 0.5], ['zv55d2', 0.5], ['ch55d10', 1.6], ['@lobby'], [0.9], ['ch55d5', 0.35], ['ck55d1', 1.2], ['zv55d3', 1.0], ['@after'], [1.6], ['ch55d6', 1.8], ['@black']]);
-    const T = tl(0.7, list); T.end = T.black + 1.6;
+    const T = tl(0.7, list); T.end = T.black + 1.6; T.musLate = k === 'A' && P ? 2.4 : 0;      // (how much later its music comes in: scEndA)
+   
     /* (the voice in his mouth, by its takes' own moments, so his lips say it: c_zface.js) */
     { const TV = tvTakes(k); for (const i of [1, 2, 3, 4, 6, 7]) if (TV[i]) T[TV[i]] = T['a' + i] + 0.05; if (k !== 'C') T.zv55v11 = T.dm + 0.15; T.zv55v12 = T.dm2 + 0.1; }
     /* (the lines said INSIDE the exchange, at its own moments: B's "Zav. Please." as the second turn begins; C's "Zav! Zav,
@@ -450,7 +451,7 @@
     /* (M8) its own music from the instinct to the black, taken down with the picture (the cards' bed comes in under it:
        c_yfilm.js endBeds); the lift on the way down; the new room's card and door; her message */
     { const sfx = api.sfx;
-      sfx(T.change - 0.4, 'u55mendA', 0.8);
+      sfx(T.change - 0.4 + T.musLate, 'u55mendA', 0.8);      // (where she fell, her thanks and her wrist make this ending four seconds longer: the piece comes in later under the held note, so it lasts to the last picture; it had run out two seconds before)
       api.sfxFade(T.black - 0.2, T.end - 0.1, 'u55mendA');
       sfx(T.lobby - 0.6, 'u55ding', 0.5); sfx(T.lobby - 0.1, 'u55liftdoor', 0.5);
       sfx(T.after + 0.15, 'u55card', 0.5); sfx(T.after + 0.55, 'u55door', 0.55);

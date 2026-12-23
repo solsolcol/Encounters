@@ -1291,8 +1291,8 @@
            way down the hall under that lamp, waiting, looking at him */
         const dz4 = FL9.z + doorZ(B914), HL = FLOORS[9].lamps, N1 = (NBAY + 1) * 2;
         keys.push(...shotF(T.vis, T.m1, 'run', [FL9.x + 0.22, 0.56, FL9.z - 4.0], [FL9.x + 0.10, 0.80, FL9.z - 31.0], [62, 52], [FL9.x - 0.06, 0.54, FL9.z - 10.6], [FL9.x + 0.10, 0.86, FL9.z - 31.0], [72, 60], { focus: false }),
-                  ...shotF(T.m1, T.m2, 'door', [FL9.x - 0.62, 1.20, dz4 + 1.30], [FL9.x + 0.95, 1.10, dz4 - 0.02], [46, 36], [FL9.x - 0.44, 1.19, dz4 + 1.08], [FL9.x + 0.95, 1.10, dz4 - 0.02], [42, 33], { focus: false }),
-                  ...shotF(T.m2, T.out, 'her', [FL9.x - 0.34, 1.22, dz4 - 6.2], [FL9.x + 0.08, 1.24, dz4 - 0.8], [24, 18.5], [FL9.x - 0.30, 1.24, dz4 - 5.5], [FL9.x + 0.08, 1.26, dz4 - 0.8], [22, 17], { focus: false }));
+                  ...shotF(T.m1, T.m2, 'door', [FL9.x - 0.80, 1.12, dz4 + 0.24], [FL9.x + 1.20, 1.28, dz4 - 0.03], [76, 58], [FL9.x - 0.56, 1.10, dz4 + 0.10], [FL9.x + 1.20, 1.30, dz4 - 0.04], [72, 54], { focus: false }),      // (from right across the hall, its number in the light: from beside it, it was a black door in a black wall)
+                  ...shotF(T.m2, T.out, 'her', [FL9.x - 0.34, 0.34, dz4 - 7.0], [FL9.x + 0.08, 0.98, dz4 - 0.8], [46, 33], [FL9.x - 0.27, 0.38, dz4 - 5.5], [FL9.x + 0.08, 1.04, dz4 - 0.8], [43, 31], { focus: false }));                      // (from the carpet, the whole of her, small and still between the only two lamps left)
         /* (a run: the lens low and bobbing, a step every 0.21 s; its first picture only) */
         post = (t) => { if (t > T.vis && t < T.m1) { const ph = (t - T.vis) * 15, k = smo(c01((t - T.vis) / 0.25)) * smo(c01((T.m1 - t) / 0.2)); camera.position.set(Math.sin(ph * 0.5) * 0.02 * k, -Math.cos(2 * ph) * 0.025 * k, 0); } };   // (set, never added: the frame's start has put it at nothing; a wave, eased in and out)
         onFrame = (t) => { const vis = t >= T.vis && t < T.back;
@@ -1317,16 +1317,16 @@
            Her hands stay under the picture, R20) */
         const CH = L.at;
         keys.push(...shotF(T.vis, T.m1, 'lobby', [LOB.x - 3.5, 1.42, LOB.z - 9.2], [LOB.x + 3.6, 0.98, CH[2] - 0.1], [34, 27], [LOB.x - 3.0, 1.40, LOB.z - 8.8], [LOB.x + 3.8, 0.98, CH[2] - 0.1], [31, 24.5], { focus: false }),
-                  ...shotF(T.m1, T.m2, 'asleep', [CH[0] + 0.95, 1.30, CH[2] + 2.35], [CH[0], 0.98, CH[2] + 0.05], [33, 25], [CH[0] + 0.84, 1.28, CH[2] + 2.10], [CH[0], 1.00, CH[2] + 0.05], [31, 23.5], { focus: false }),
-                  ...shotF(T.m2, T.out, 'face', [CH[0] + 0.62, 1.10, CH[2] + 1.32], [CH[0] - 0.01, 1.03, CH[2] + 0.10], [27, 20.5], [CH[0] + 0.52, 1.09, CH[2] + 1.16], [CH[0] - 0.01, 1.03, CH[2] + 0.10], [25, 19], { focus: false }));
+                  ...shotF(T.m1, T.m2, 'asleep', [CH[0] - 0.64, 1.25, CH[2] + 2.45], [CH[0], 1.15, CH[2] + 0.05], [25, 25], [CH[0] - 0.54, 1.22, CH[2] + 2.16], [CH[0], 1.14, CH[2] + 0.05], [24, 24], { focus: false }),
+                  ...shotF(T.m2, T.out, 'face', [CH[0] - 0.46, 1.11, CH[2] + 1.36], [CH[0] + 0.02, 1.05, CH[2] + 0.10], [28, 25], [CH[0] - 0.38, 1.09, CH[2] + 1.18], [CH[0] + 0.02, 1.04, CH[2] + 0.10], [26, 23.5], { focus: false }));      // (straight in along the first picture's own line, closer each time; from her right front, where her shut eyes are seen)
         look = 'MORNING'; day = true;
         /* (M7: her own sleeping take in the armchair the way it faces, dozeF: the draft asked for a take she does not have and
            stood her through the chair in her rest) */
         onFrame = (t) => { if (t > T.in && t < T.back) { dozeF(L.at, L.ry, t); clerkAt(t); } else { hideF(cast.cheryl); hideF(cast.clerk); } };
       } else {
         /* (23 Dec 2026: the hook working loose in the wall; the mirror gone off it, swinging, seen from the carpet; and what will matter: her heel coming back toward the suitcase behind her) */
-        const R = ROOMS.r916, M = R.mirror.at, K0 = hookAt(), KH = [K0.x, K0.y, K0.z], ryG = toward(HER_GLASS, { x: M[0], z: M[2] });
-        keys.push(...shotF(T.vis, T.m1, 'hook', E6(4.86, 2.02, 0.62), KH, [30, 23], E6(4.98, 2.00, 0.50), KH, [25, 19], { focus: false }),
+        const R = ROOMS.r916, M = R.mirror.at, ryG = toward(HER_GLASS, { x: M[0], z: M[2] });
+        keys.push(...shotF(T.vis, T.m1, 'hook', E6(5.12, 1.30, 2.45), E6(5.93, 1.40, 0.0), [54, 39], E6(5.26, 1.32, 2.12), E6(5.91, 1.42, 0.0), [51, 36], { focus: false }),      // (the whole mirror by its lamp, the city in it, straining on its hook: from up against the hook nobody could tell what was in the picture)
                   ...shotF(T.m1, T.m2, 'swing', E6(4.72, 0.42, 1.55), [M[0] - 0.06, 1.44, M[2]], [56, 43], E6(4.84, 0.40, 1.42), [M[0] - 0.06, 1.38, M[2]], [54, 41], { focus: false }),
                   ...shotF(T.m2, T.out, 'heel', E6(6.45, 0.17, 1.42), E6(5.88, 0.11, 1.95), [70, 36], E6(6.40, 0.17, 1.46), E6(5.87, 0.11, 1.95), [64, 33], { focus: false }));
         look = 'LAMPS';
@@ -1955,7 +1955,7 @@
         const lurch = k === 'C' && Number.isFinite(T.dm) && Number.isFinite(T.dm2) ? into(T.dm + 2.4, 0.8) * (1 - into(T.dm2 - 0.4, 1.2)) : 0;
         w.xlow = exk * Math.min(1, Math.max((0.5 + 0.35 * Math.max(EX.ans || 0, EX.voice || 0)) * thin + 0.3 * pr, lurch));
         w.xhigh = EX.black && t < T.lobby ? 1 : exk * Math.min(1, 0.5 + 0.5 * (EX.voice || 0) + 0.3 * pr);
-        w.xheld = qk * (1 - into(T.change + 1.0, 3.0));
+        w.xheld = qk * (1 - into(T.change + 1.0 + 0.8 * (T.musLate || 0), 3.0));
         w.card = into(T.black - 0.4, 1.6);
         /* (R33, 21 Dec 2026: the AAA pass's E2, "music that follows the danger second by second") THE RISE: a layer of tight
            tremolo strings over the exchange, a little louder and higher each round of ANSWER IT (EX.rn, 1 to 6: a semitone up

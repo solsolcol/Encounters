@@ -7937,7 +7937,7 @@
           rbox(mBrass, X + px, GY_DRIVE + 0.36, cz, 0.55, 0.035, 0.55, 0.008); rbox(K.trim, X + px, 3.8, cz, 0.62, 0.3, 0.62, 0.03); rbox(mBrass, X + px, 3.63, cz, 0.55, 0.035, 0.55, 0.008); }
         boxW(K.soff, X, 3.995, zm, 14.0, 0.002, z1 - z0 - 0.02, 32);
         for (const zt of [LOB.z + 5.0, LOB.z + 11.0]) { boxW(mSodiumWarm, X, 3.986, zt, 9.6, 0.012, 0.07, 32); for (const e of [-0.09, 0.09]) boxW(K.trim, X, 3.975, zt + e, 9.7, 0.045, 0.05, 63 & ~16); L.push([X, 3.982, zt, 5.6, 0, 0, 0, 0, 0.75, 0.30, 0.21, 0.11], [X, GY_DRIVE + 0.007, zt, 5.4, 0, 0, 0, 0, 1.5, 0.10, 0.072, 0.040]); }
-        boxW(K.trim, X, 4.12, z1 + 0.04, 14.2, 0.62, 0.1, 63 & ~2); boxW(mBrass, X, 3.8, z1 + 0.035, 14.16, 0.035, 0.11, 63 & ~2); boxW(mSodiumWarm, X, 3.776, z1 - 0.02, 13.9, 0.01, 0.03, 32); L.push([X, 4.02, z1 + 0.094, 7.0, 0, 0, 0, 0.34, 0, 0.16, 0.11, 0.055]);
+        boxW(K.trim, X, 4.12, z1 + 0.04, 14.2, 0.62, 0.1, 63 & ~2); boxW(mBrass, X, 3.8, z1 + 0.035, 14.16, 0.035, 0.11, 63 & ~2); boxW(mSodiumWarm, X, 3.776, z1 - 0.02, 13.9, 0.01, 0.03, 32); L.push([X, 3.90, z1 + 0.094, 7.0, 0, 0, 0, 0.27, 0, 0.055, 0.038, 0.019]);      /* (its hidden strip gives the lip a faint wash: at three times this the whole edge burned like a fire in a phone's last look up at the tower) */
         for (const sx of [-1, 1]) { boxW(K.trim, X + sx * 7.05, 4.12, zm, 0.1, 0.62, z1 - z0, 4 | 8 | 16 | 32); boxW(mBrass, X + sx * 7.05, 3.8, zm, 0.11, 0.035, z1 - z0, 4 | 8 | 32); }
         if (have('w55road')) { const sx = X - 6.4, za = z1 - 1.86, zb = z1 - 0.16, ya = 4.9, yb = ya + 4.95; boxW(mSteelDark, sx, (ya + yb) / 2, (za + zb) / 2, 0.26, yb - ya + 0.12, zb - za + 0.12, 63);
           for (const pz of [za + 0.3, zb - 0.3]) boxW(mSteelDark, sx, 4.66, pz, 0.16, 0.52, 0.16, 15); bar(mGalv, [sx + 0.1, 8.6, zm + 3.2], [sx + 2.2, 4.42, zm + 3.2], 0.035, 5);
@@ -10591,6 +10591,10 @@
                      all: `x` how wide (metres, where it has fallen to about a third), `y` how strong at its middle; set from pictures at a few of each (tools/lab: FLU.sp.value) */
                   sp: { value: new THREE.Vector2(0.00105, 0.37) }, so: [0.0019, 0.0013] };      // (picked from ten close pictures of his eyes and four of hers, 22 Dec 2026: wider than 1.3 mm it lay over the pupil like a cataract; higher than 1.3 mm it went under his narrower lid; stronger than 0.45 it was a point again)
     const filmHook = function (sh) {
+      /* (23 Dec 2026, the third vision's heel: white shards down her trouser leg. A generated body has a few triangles wound the wrong way round; both sides of every surface are drawn (filmLightHook), so
+         three.js turns the light's idea of those the wrong way, away from the eye, and the light from behind lit them whole. Turned back: only a triangle seen from its back whose own normal looked at us
+         before, so no edge and no true inside is touched) */
+      sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nif (!gl_FrontFacing && dot(nonPerturbedNormal, normalize(vViewPosition)) < 0.0) { normal = -normal; nonPerturbedNormal = -nonPerturbedNormal; }');
       sh.uniforms.uFlRC = FLU.rc; sh.uniforms.uFlRD = FLU.rd; sh.uniforms.uFlRP = FLU.rp; sh.uniforms.uFlKC = FLU.kc; sh.uniforms.uFlKD = FLU.kd;
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uFlRC;\nuniform vec3 uFlRD;\nuniform float uFlRP;\nuniform vec3 uFlKC;\nuniform vec3 uFlKD;')
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ vec3 nFl = inverseTransformDirection(normal, viewMatrix); float fFl = pow(1.0 - clamp(dot(nonPerturbedNormal, normalize(vViewPosition)), 0.0, 1.0), uFlRP); totalEmissiveRadiance += uFlRC * fFl * max(dot(nFl, uFlRD), 0.0) * smoothstep(-0.45, 0.05, nFl.y) * (0.3 + 0.7 * diffuseColor.rgb); totalEmissiveRadiance += uFlKC * diffuseColor.rgb * max(dot(nFl, uFlKD), 0.0); }');
@@ -12897,8 +12901,8 @@
            way down the hall under that lamp, waiting, looking at him */
         const dz4 = FL9.z + doorZ(B914), HL = FLOORS[9].lamps, N1 = (NBAY + 1) * 2;
         keys.push(...shotF(T.vis, T.m1, 'run', [FL9.x + 0.22, 0.56, FL9.z - 4.0], [FL9.x + 0.10, 0.80, FL9.z - 31.0], [62, 52], [FL9.x - 0.06, 0.54, FL9.z - 10.6], [FL9.x + 0.10, 0.86, FL9.z - 31.0], [72, 60], { focus: false }),
-                  ...shotF(T.m1, T.m2, 'door', [FL9.x - 0.62, 1.20, dz4 + 1.30], [FL9.x + 0.95, 1.10, dz4 - 0.02], [46, 36], [FL9.x - 0.44, 1.19, dz4 + 1.08], [FL9.x + 0.95, 1.10, dz4 - 0.02], [42, 33], { focus: false }),
-                  ...shotF(T.m2, T.out, 'her', [FL9.x - 0.34, 1.22, dz4 - 6.2], [FL9.x + 0.08, 1.24, dz4 - 0.8], [24, 18.5], [FL9.x - 0.30, 1.24, dz4 - 5.5], [FL9.x + 0.08, 1.26, dz4 - 0.8], [22, 17], { focus: false }));
+                  ...shotF(T.m1, T.m2, 'door', [FL9.x - 0.80, 1.12, dz4 + 0.24], [FL9.x + 1.20, 1.28, dz4 - 0.03], [76, 58], [FL9.x - 0.56, 1.10, dz4 + 0.10], [FL9.x + 1.20, 1.30, dz4 - 0.04], [72, 54], { focus: false }),      // (from right across the hall, its number in the light: from beside it, it was a black door in a black wall)
+                  ...shotF(T.m2, T.out, 'her', [FL9.x - 0.34, 0.34, dz4 - 7.0], [FL9.x + 0.08, 0.98, dz4 - 0.8], [46, 33], [FL9.x - 0.27, 0.38, dz4 - 5.5], [FL9.x + 0.08, 1.04, dz4 - 0.8], [43, 31], { focus: false }));                      // (from the carpet, the whole of her, small and still between the only two lamps left)
         /* (a run: the lens low and bobbing, a step every 0.21 s; its first picture only) */
         post = (t) => { if (t > T.vis && t < T.m1) { const ph = (t - T.vis) * 15, k = smo(c01((t - T.vis) / 0.25)) * smo(c01((T.m1 - t) / 0.2)); camera.position.set(Math.sin(ph * 0.5) * 0.02 * k, -Math.cos(2 * ph) * 0.025 * k, 0); } };   // (set, never added: the frame's start has put it at nothing; a wave, eased in and out)
         onFrame = (t) => { const vis = t >= T.vis && t < T.back;
@@ -12923,16 +12927,16 @@
            Her hands stay under the picture, R20) */
         const CH = L.at;
         keys.push(...shotF(T.vis, T.m1, 'lobby', [LOB.x - 3.5, 1.42, LOB.z - 9.2], [LOB.x + 3.6, 0.98, CH[2] - 0.1], [34, 27], [LOB.x - 3.0, 1.40, LOB.z - 8.8], [LOB.x + 3.8, 0.98, CH[2] - 0.1], [31, 24.5], { focus: false }),
-                  ...shotF(T.m1, T.m2, 'asleep', [CH[0] + 0.95, 1.30, CH[2] + 2.35], [CH[0], 0.98, CH[2] + 0.05], [33, 25], [CH[0] + 0.84, 1.28, CH[2] + 2.10], [CH[0], 1.00, CH[2] + 0.05], [31, 23.5], { focus: false }),
-                  ...shotF(T.m2, T.out, 'face', [CH[0] + 0.62, 1.10, CH[2] + 1.32], [CH[0] - 0.01, 1.03, CH[2] + 0.10], [27, 20.5], [CH[0] + 0.52, 1.09, CH[2] + 1.16], [CH[0] - 0.01, 1.03, CH[2] + 0.10], [25, 19], { focus: false }));
+                  ...shotF(T.m1, T.m2, 'asleep', [CH[0] - 0.64, 1.25, CH[2] + 2.45], [CH[0], 1.15, CH[2] + 0.05], [25, 25], [CH[0] - 0.54, 1.22, CH[2] + 2.16], [CH[0], 1.14, CH[2] + 0.05], [24, 24], { focus: false }),
+                  ...shotF(T.m2, T.out, 'face', [CH[0] - 0.46, 1.11, CH[2] + 1.36], [CH[0] + 0.02, 1.05, CH[2] + 0.10], [28, 25], [CH[0] - 0.38, 1.09, CH[2] + 1.18], [CH[0] + 0.02, 1.04, CH[2] + 0.10], [26, 23.5], { focus: false }));      // (straight in along the first picture's own line, closer each time; from her right front, where her shut eyes are seen)
         look = 'MORNING'; day = true;
         /* (M7: her own sleeping take in the armchair the way it faces, dozeF: the draft asked for a take she does not have and
            stood her through the chair in her rest) */
         onFrame = (t) => { if (t > T.in && t < T.back) { dozeF(L.at, L.ry, t); clerkAt(t); } else { hideF(cast.cheryl); hideF(cast.clerk); } };
       } else {
         /* (23 Dec 2026: the hook working loose in the wall; the mirror gone off it, swinging, seen from the carpet; and what will matter: her heel coming back toward the suitcase behind her) */
-        const R = ROOMS.r916, M = R.mirror.at, K0 = hookAt(), KH = [K0.x, K0.y, K0.z], ryG = toward(HER_GLASS, { x: M[0], z: M[2] });
-        keys.push(...shotF(T.vis, T.m1, 'hook', E6(4.86, 2.02, 0.62), KH, [30, 23], E6(4.98, 2.00, 0.50), KH, [25, 19], { focus: false }),
+        const R = ROOMS.r916, M = R.mirror.at, ryG = toward(HER_GLASS, { x: M[0], z: M[2] });
+        keys.push(...shotF(T.vis, T.m1, 'hook', E6(5.12, 1.30, 2.45), E6(5.93, 1.40, 0.0), [54, 39], E6(5.26, 1.32, 2.12), E6(5.91, 1.42, 0.0), [51, 36], { focus: false }),      // (the whole mirror by its lamp, the city in it, straining on its hook: from up against the hook nobody could tell what was in the picture)
                   ...shotF(T.m1, T.m2, 'swing', E6(4.72, 0.42, 1.55), [M[0] - 0.06, 1.44, M[2]], [56, 43], E6(4.84, 0.40, 1.42), [M[0] - 0.06, 1.38, M[2]], [54, 41], { focus: false }),
                   ...shotF(T.m2, T.out, 'heel', E6(6.45, 0.17, 1.42), E6(5.88, 0.11, 1.95), [70, 36], E6(6.40, 0.17, 1.46), E6(5.87, 0.11, 1.95), [64, 33], { focus: false }));
         look = 'LAMPS';
@@ -13561,7 +13565,7 @@
         const lurch = k === 'C' && Number.isFinite(T.dm) && Number.isFinite(T.dm2) ? into(T.dm + 2.4, 0.8) * (1 - into(T.dm2 - 0.4, 1.2)) : 0;
         w.xlow = exk * Math.min(1, Math.max((0.5 + 0.35 * Math.max(EX.ans || 0, EX.voice || 0)) * thin + 0.3 * pr, lurch));
         w.xhigh = EX.black && t < T.lobby ? 1 : exk * Math.min(1, 0.5 + 0.5 * (EX.voice || 0) + 0.3 * pr);
-        w.xheld = qk * (1 - into(T.change + 1.0, 3.0));
+        w.xheld = qk * (1 - into(T.change + 1.0 + 0.8 * (T.musLate || 0), 3.0));
         w.card = into(T.black - 0.4, 1.6);
         /* (R33, 21 Dec 2026: the AAA pass's E2, "music that follows the danger second by second") THE RISE: a layer of tight
            tremolo strings over the exchange, a little louder and higher each round of ANSWER IT (EX.rn, 1 to 6: a semitone up
@@ -14100,7 +14104,8 @@
               ['zv55c3', 1.6], ['@black']]);
     else list = [['zv55d0', 0.3], ['ch55d1', 0.35], ['zv55d1', 0.4]].concat(has(L, 'P') ? [['ch55d2', 8.5]] : [['ch55d9', 0.4], ['ch55d8', 8.5]], link,
               [['@out'], [7.2], ['ch55d3', 0.45], ['ch55d4', 0.5], ['zv55d2', 0.5], ['ch55d10', 1.6], ['@lobby'], [0.9], ['ch55d5', 0.35], ['ck55d1', 1.2], ['zv55d3', 1.0], ['@after'], [1.6], ['ch55d6', 1.8], ['@black']]);
-    const T = tl(0.7, list); T.end = T.black + 1.6;
+    const T = tl(0.7, list); T.end = T.black + 1.6; T.musLate = k === 'A' && P ? 2.4 : 0;      // (how much later its music comes in: scEndA)
+   
     /* (the voice in his mouth, by its takes' own moments, so his lips say it: c_zface.js) */
     { const TV = tvTakes(k); for (const i of [1, 2, 3, 4, 6, 7]) if (TV[i]) T[TV[i]] = T['a' + i] + 0.05; if (k !== 'C') T.zv55v11 = T.dm + 0.15; T.zv55v12 = T.dm2 + 0.1; }
     /* (the lines said INSIDE the exchange, at its own moments: B's "Zav. Please." as the second turn begins; C's "Zav! Zav,
@@ -14496,7 +14501,7 @@
     /* (M8) its own music from the instinct to the black, taken down with the picture (the cards' bed comes in under it:
        c_yfilm.js endBeds); the lift on the way down; the new room's card and door; her message */
     { const sfx = api.sfx;
-      sfx(T.change - 0.4, 'u55mendA', 0.8);
+      sfx(T.change - 0.4 + T.musLate, 'u55mendA', 0.8);      // (where she fell, her thanks and her wrist make this ending four seconds longer: the piece comes in later under the held note, so it lasts to the last picture; it had run out two seconds before)
       api.sfxFade(T.black - 0.2, T.end - 0.1, 'u55mendA');
       sfx(T.lobby - 0.6, 'u55ding', 0.5); sfx(T.lobby - 0.1, 'u55liftdoor', 0.5);
       sfx(T.after + 0.15, 'u55card', 0.5); sfx(T.after + 0.55, 'u55door', 0.55);
