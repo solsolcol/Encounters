@@ -4059,7 +4059,7 @@
     { id: "ch55o11", who: "cheryl55", ch: "e5c5", where: "the opening: to the clerk, before they leave the desk (R80, 22 Dec 2026)",
       text: "[grateful] Okay. Thank you so much. Good night.", secs: 3.37 },
     { id: "ch55o6", who: "cheryl55", ch: "e5c5", where: "the opening: at their two doors (the plan's draft)",
-      text: "[casual] Okay, this one's mine. So what time do you want to go for breakfast? Seven?", secs: 4.78 },
+      text: "[tired] Okay, this one's mine. So what time do you want to go for breakfast? Seven?", secs: 5.74 },
     { id: "zv55o4", who: "jamesAdult", ch: "e5c5", where: "the opening: at their two doors (the plan's draft)",
       text: "[calm] Seven is good. I'll meet you downstairs.", secs: 2.89 },
     { id: "ch55o10", who: "cheryl55", ch: "e5c5", where: "the opening: at her door, her card in the lock (R55 to R57: what happens that night, no history made up)",
