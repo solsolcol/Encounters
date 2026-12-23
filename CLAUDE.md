@@ -2242,8 +2242,10 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
    Build 163 (23 Dec 2026, R136, R138, R139; BUILT AND CHECKED, NOT YET SENT: its deploy command waits on his go-ahead; snapshot /home/user/e55-s163a): Master Zavier's open eyes
    1.8 mm taller and both built to one measure, soft lashes that are seen, a thin faint shade at the top and bottom of each (tools/face/eyetall.py; the recipe faces.sh; only
    assets/p55zavh.glb changed; docs/research/V33.0-EYELIDS.md section 5).
-   STILL OWED: 163 sent; R137 (the street and the view straight down from the windows improved further: "The buildings look too basic": the blocks' faces and roofs, then the
-   road seen from above, where the cars are points of light with no bodies); the bridge into Season 2 (put to him as a tap, no answer yet), then Season 2's plan; every ask not yet live; only then the comprehensive debug.
+   Build 164 (23 Dec 2026, R140, R141; BUILT AND CHECKED, NOT YET SENT, and it carries 163, which was never sent; snapshot /home/user/e55-s164a): a little more shading along his
+   upper eyelid's edge (a soft shade on the lid's own skin: tools/face/eyetall.py TALLLID; docs/research/V33.0-EYELIDS.md section 5b).
+   STILL OWED: 164 sent; R137, UNDER WAY in the parts (not in 164): the city's blocks drawn as buildings and what stands on their roofs (seen in the lab from both floors); still to
+   do of it: the towers' shapes seen from the street, real car bodies on the road and the hotel's back yard seen straight down, then built as 165; the bridge into Season 2 (put to him as a tap, no answer yet), then Season 2's plan; every ask not yet live; only then the comprehensive debug.
   HIS ASKS OF THREE DAYS, EACH WITH ITS STATE: docs/V33.0-E5C5-ASKS.md and his
    page https://claude.ai/artifact/GvGJDFm1WfqdpoXTfJuq9e, both written by masters/v33.0/asks/asks.py (a new message is a row there too).
    HIS R41 TO R47 AND R51 TO R54 (the films shot as one connected movie, an auteur's framing; the

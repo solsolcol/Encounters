@@ -4,7 +4,7 @@
 # Writes docs/V33.0-E5C5-ASKS.md, and the page he opens on his phone.
 import re, sys, json, html
 R = '/home/user/Encounters/'
-NOW = '163'
+NOW = '164'
 A = {
  13: [('What is not done yet', 'said', '')],
  14: [('Her sitting pose replaced by a proper one we already had', 'live', '122'), ('The "side by side" and snoring talk out', 'live', '122'), ('The carpet line out', 'live', '122')],
@@ -134,10 +134,10 @@ A = {
  134: [('Research how eyelids are done instead of brute forcing', 'live', '160: looked up and written down with sources, real closed eyes studied, the lid made to that; kept as a standing rule')],
  135: [('Search GitHub too', 'live', '160: public projects searched; what fits is in the same note')],
  136: [('Zavier\'s open eyes taller: they look very small now', 'now', 'built and checked, waiting to go live: 1.8 mm taller (the black line taken off in build 160 had been the eye\'s outline)')],
- 137: [('The street improved further', 'open', 'read against real photographs of a Bangkok main road at night, then built'), ('The view straight down from the windows improved', 'open', ''), ('The buildings no longer basic', 'open', 'the city blocks\' faces and roofs first')],
+ 137: [('The street improved further', 'open', 'under way: the towers behind the rows still plain from the street; their shapes and crowns next'), ('The view straight down from the windows improved', 'open', 'next: real car bodies on the road, the hotel\'s back yard'), ('The buildings no longer basic', 'open', 'under way, seen in the lab from both floors: each block a building (paint, floors, air conditioners, lit galleries, shops, stair heads and water tanks on the roofs); not built yet')],
  138: [('Zavier has eyelashes again, soft', 'now', 'built and checked, waiting to go live: many soft hairs that are seen at a film\'s distance'), ('A very faint thin dark line at the top and bottom of his eyes only', 'now', 'built and checked, waiting to go live: far less than the old one')],
  139: [('His two eyes the same size', 'now', 'built and checked, waiting to go live: both built to one measure (same height, same iris, the iris at the same place)')],
- 140: [('A little more shading along his upper eyelid\'s edge', 'open', 'a small step more of the thin soft shade at the top of each eye; with R141')],
+ 140: [('A little more shading along his upper eyelid\'s edge', 'now', 'built and checked, waiting to go live: a soft shade on the lid\'s own skin along the top of each eye')],
  141: [('(where: at the top of his eyes)', 'said', 'said with R140')],
 }
 LEFT = [('Small camera steps in the endings', 'the largest, in every ending, is mended (live in 157); 66 small ones left to look at', 'open'), ('The hotel lit with its real light', 'the lobby, lift, corridor and rooms; made, not yet judged', 'open'), ('Food stalls and motorbikes near the taxi', '', 'open'), ('The visions filmed like the rest', 'the three glimpses', 'open'),

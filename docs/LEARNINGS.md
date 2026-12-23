@@ -10147,4 +10147,9 @@ is touched again:
 - **LASHES UNDER A PIXEL ARE NOT THERE.** Thirty hairs 0.2 mm across show nothing at a film's distances; many soft hairs lying over one another read as lashes, and stay soft.
 - **THE SCENE LAB STANDS IN ITS FILM ONLY WHILE THE FILM LASTS**: a picture asked for near the film's end let it run out, and every picture after was of play behind a briefing
   window. Ask the lab what it is in before reading its pictures; a lab that has left its film is started again.
+- **BEFORE A NUMBER IS TURNED UP, MEASURE WHAT IT CHANGES ON THE SCREEN** (v33.0 build 164, R140: "his eyelid edge can have some shading just a little more"). The shade that was
+  there lay under the lid's edge, on the dark top of the iris and under the lashes' line: three stronger cuts of it changed a column of the flat picture by 2 units in 255. The
+  thing he meant is what is SEEN as the lid's edge (the skin beside it), and the knob for that did not exist yet. A flat picture and a brightness profile take two minutes.
+- **A PICTURE KEPT AS "BEFORE" IS CHECKED BY ITS OWN TIME** (the same day): a phone frame I compared against its "new" twin had not been retaken (the lab had quietly skipped that
+  moment): zero pixels differed, and the file's time said why.
 

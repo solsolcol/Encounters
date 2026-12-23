@@ -11286,6 +11286,12 @@ What the baseline contains, by release:
   both screens; the other two faces byte for byte as shipped; booted; the motion check passed. MY OWN: the first cut raised each eye by a different amount and made them 9.4 and
   8.3 mm, which he saw in my test picture before I had measured it; and my test of the blink showed an open eye three times because the hook never told the lids' paint. The whole
   of it: docs/research/V33.0-EYELIDS.md section 5.
+- **v33.0 build 164** (23 Dec 2026; BUILT AND CHECKED, its send waiting on his go-ahead as this is written; his R140 and R141: "I think his eyelid edge can have some shading
+  just a little more"; "At the top of his eyes"). Build 163 was never sent, so 164 carries R136 to R139 too. MEASURED FIRST: making the shade under the upper lid's edge half again as
+  strong changed nothing that is seen (it lies on the dark top of the iris and under the lashes' own line). AS BUILT: a soft shade on the lid's own skin along its upper edge (a
+  quarter and a little more of the skin's light at the edge, gone two millimetres above it, faded out toward both corners), the shade under the edge and the lashes' root line each a
+  step stronger; the step between two that were tried either side of it. Only his near body's file changed. CHECKED in the game beside build 163's pictures on a desktop, a phone's
+  taxi shot, booted, the motion check passed. docs/research/V33.0-EYELIDS.md section 5b.
 
 ## The sheet, version by version
 
