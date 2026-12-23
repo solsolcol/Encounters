@@ -16975,7 +16975,11 @@ function herRelease() {             // setChapter: into a chapter where she cann
 }
 
 /* a one-shot (v29.0: `offset`, seconds into its sample, for a sound begun partway; absent, 0, as always) */
+/* (R125, 23 Dec 2026) WHAT WAS ASKED FOR, AND COULD IT BE HEARD: a probe's list, null for every player. The finale's voice in his mouth was asked for, and silent, in every normal sitting for five
+   days: its eleven takes were never decoded unless he came by a Continue, and the probe that passed them read the asking alone */
+let sndAsk = null;
 function snd(name, vol = 1, rate = 1, pan = 0, offset = 0) {
+  if (sndAsk) sndAsk.push([name, !!packBufs[name], state]);
   if (muted) return null;
   const buf = sndBuf(name);
   if (!buf || !actx || actx.state !== 'running') return null;
@@ -22772,7 +22776,7 @@ function sting(kind, vol = 1) {
   if (kind === 'gwail') pulseSpike(0.8);
   const rec = { kind, how: '' };
   stingLog.push(rec); if (stingLog.length > 300) stingLog.shift();
-  if (!actx || muted || !sfxOut()) { rec.how = !actx ? 'no-ctx' : muted ? 'muted' : 'no-out'; return; }
+  if (!actx || muted || !sfxOut()) { rec.how = !actx ? 'no-ctx' : muted ? 'muted' : 'no-out'; const q = sndAsk && STING_SAMPLE[kind]; if (q) sndAsk.push([q[0], !!packBufs[q[0]], state]); return; }
   if (kind === 'step' && sndBuf('step1')) { stepSnd(0.5 * vol); rec.how = 'step'; return; }
   const smp = STING_SAMPLE[kind];
   if (smp) {
@@ -26133,6 +26137,7 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
                  /* v30.0: the placing logic's own account: what gave way and where it went, how often it solved, and how
                     many things still meet after giving (0 unless the page is too small for all of it) */
                  hudFit: (again) => { if (again) { hudFit.t = -1e9; hudFit.sig = ''; hudFitFrame(); } return { on: hudFit.on, breach: hudFit.breach, solves: hudFit.solves, gave: hudFit.gave, over: hudFit.over || {}, forms: Object.keys(hudForms.on).filter((h) => hudForms.on[h]).concat(Object.keys(hudFit.shortAt).map((id) => id + ':short')), reads: hudFit.reads, ms: +hudFit.ms.toFixed(1), worst: +hudFit.worst.toFixed(2) }; },
+                 sndHas: (n) => !!packBufs[n], sndAsked: (on) => { if (on !== undefined) sndAsk = on ? [] : null; return sndAsk; },      // (R125)
                  yaw, pitch, stats, groundAt, collideAt: collide, getState: () => state,   // v8.7: pitch, so a probe can aim the lens at the floor
                  skelLab,                                  // v15.2: the merge, proven
                  chapterNext: (k) => nextChapterKey(k), chapterStops, isPreview,   // v23.0: the preview seam, for the fixture
