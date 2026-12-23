@@ -204,3 +204,61 @@ code with real bevels and wear.
    oKR4WmQoPBgskDooujAw for the twelfth; 485 credits each), saved as city9-a1-x2.png and city12-a1-x2.png (7168 x 3072; kept on the working machine with the
    other references). Each came back with a dark border about 9 px wide on all four sides: props/city.py patches 12 px from the original, enlarged.
    Higgsfield's upscale was not used (0.16 credits left that day). props/city.py makes the two shipped files from them (4096 x 1090).
+
+18. THE STREET'S SEVEN (23 Dec 2026, R153: "The streets is still too empty looking, both on ground and the top down view, the buildings are too basic looking, come on do
+   better?"). Seven things a Bangkok street has that this one lacked, each a reference picture on white first (ElevenLabs flow TzoL7x8Ukc7cxn5Ik0Yn, gpt-image-2.6-sunburst,
+   2K, quality max, opaque, one take each; five at 1:1 cost 2,613 credits each, the bus at 3:2 and the cables at 2:3 1,355 each: 15,775 in all), LOOKED AT full size and
+   passed, kept on the working machine as src/props/refs/<name>-a1.png, then Meshy image-to-3D with no pose setting (props/jobs-street2.json, jobs-street3.json: 40 credits
+   each) and Meshy's own remesh for the lighter copy (about 5 each; ids in src/jobs.json). No real photograph could be fetched from this machine that day (Wikimedia 429,
+   Unsplash's bot wall), so each was written from what the real thing has, in words; no operator, route, plate or brand on any of them (v9.3).
+   S1 THE TUK-TUK (kerb and traffic) (refs/tuktuk-a1.png; node Lh49UmXtH0fOc4foes3R, session y2cGF8P0BYpTiEv4ZBmD; 1:1):
+     A clean product photograph for building a 3D model: one Bangkok tuk-tuk (a three-wheeled motor taxi) standing alone on a plain seamless pure white studio background,
+     three-quarter front view from slightly above. A single front wheel under a rounded blue steel nose with one round headlamp and handlebar steering behind a small flat
+     windscreen, the driver's saddle seat, an open passenger cabin behind it with a padded red vinyl bench, chromed steel grab rails and roof pillars, a yellow fabric roof
+     canopy with a small fringe, two rear wheels under blue mudguards, a chromed rear luggage rack. Slightly used, a little road dust. The whole vehicle fully in frame with
+     clear space around it. Even soft studio lighting, no harsh shadows, no shadow on the white floor. Photorealistic, natural colours, sharp focus. No driver, no people, no
+     text, no numbers, no lettering on the plate, no logos, no brand badges, no flags, no garlands.
+   S2 THE CITY BUS (the street's traffic) (refs/bus-a1.png; node FvTHznPg9zXMudD1sqOz, session XHvUd2cRPtI2ozewLc7B; 3:2):
+     A clean product photograph for building a 3D model: one Bangkok city bus standing alone on a plain seamless pure white studio background, three-quarter front view from
+     slightly above, showing its front and its left side. An older single-deck city bus about eleven metres long with a flat front, a large two-piece windscreen, rows of
+     sliding side windows with dark glass, two folding passenger doors on its left side, painted in a plain two-tone livery: cream above the window line and deep orange-red
+     below, with one thin blue stripe between them. A blank white destination board over the windscreen, steel bumpers, round headlamps, black tyres on plain steel wheels, a
+     little road grime along its skirts. The whole bus fully in frame with clear space around it. Even soft studio lighting, no harsh shadows, no shadow on the white floor.
+     Photorealistic, natural colours, sharp focus. No people, no driver, no text, no numbers, no route number, no lettering on the plates, no logos, no brand badges, no
+     advertisements.
+   S3 THE GRILL STALL UNDER ITS UMBRELLA (refs/grill-a1.png; node P9CIH9QQJSCI2A3FbbuC, session 2XKxvBCmchC6McQUp9Dp; 1:1):
+     A clean product photograph for building a 3D model: one Thai street food grill stall open for the night, standing alone on a plain seamless pure white studio
+     background, three-quarter front view from slightly above. A stainless steel pushcart on three small rubber wheels with a long charcoal grill trough on its top carrying
+     neat rows of bamboo skewers of grilled pork, chicken and sausages, a small glass-fronted case beside the grill with more skewers on a tray, a pot of dipping sauce, a
+     bundle of clear plastic bags hanging from a hook, a red plastic stool tucked behind it and a small gas cylinder underneath. A big round market umbrella with red and
+     white segments stands open over the whole cart on its own steel pole clamped to the cart, and one bare light bulb hangs under the umbrella. Slightly worn and greasy.
+     The whole stall and its umbrella fully in frame with clear space around them. Even soft studio lighting, no harsh shadows, no shadow on the white floor. Photorealistic,
+     natural colours, sharp focus. No people, no text, no signs, no price cards, no logos.
+   S4 THE FRUIT CART UNDER ITS UMBRELLA (refs/fruit-a1.png; node uHdRRZMHlDJ5Kojtdwtm, session tcT5CVOMppuVJ9PduRns; 1:1):
+     A clean product photograph for building a 3D model: one Thai fruit vendor's pushcart open for the night, standing alone on a plain seamless pure white studio
+     background, three-quarter front view from slightly above. A steel-framed cart on two bicycle wheels and a small front castor with a large glass display case on its top
+     holding cut fruit laid on crushed ice: wedges of watermelon, pineapple, green mango, guava and papaya. A wooden chopping board on its side shelf, clear plastic bags
+     hanging from a hook, a blue plastic cool box on the shelf underneath. A wide beach umbrella with rainbow-coloured segments stands open over the whole cart on a steel
+     pole fixed to the cart, and one bare light bulb hangs under the umbrella. Slightly worn. The whole cart and its umbrella fully in frame with clear space around them.
+     Even soft studio lighting, no harsh shadows, no shadow on the white floor. Photorealistic, natural colours, sharp focus. No people, no knives, no text, no signs, no
+     price cards, no logos.
+   S5 THE POLE'S TANGLE OF CABLES (refs/cables-a1.png; node qTjTeCTwcQiKbxPStvjm, session L64NDQWkBvMDY3iVh46E; 2:3):
+     A clean product photograph for building a 3D model: the upper four metres of a Bangkok roadside utility pole standing upright alone against a plain seamless pure white
+     studio background, seen straight on from slightly below its middle. A square grey weathered concrete pole carrying a thick chaotic tangle of dozens of black telephone
+     and power cables: large coiled loops of spare cable hanging in heavy bundles on both sides, a grey steel junction box, a small grey cylindrical transformer on a steel
+     bracket, a short steel crossarm with white ceramic insulators near the top, cable ties and clamps, a few loose ends drooping. Every cable is cut off short close to the
+     pole, none runs out of the frame. Dusty and weathered. The whole piece fully in frame with clear space around it. Even soft studio lighting, no harsh shadows.
+     Photorealistic, natural colours, sharp focus. No people, no birds, no text, no numbers, no signs, no logos, no sky, no buildings.
+   S6 RUBBISH LEFT AT THE KERB (refs/rubbish-a1.png; node Zpz2FA5t8pT2HT0OiYm1, session ie7IwwEieLOxqlVo4jMo; 1:1):
+     A clean product photograph for building a 3D model: a small pile of rubbish left at a city kerb for the night's collection, standing alone on a plain seamless pure
+     white studio background, three-quarter view from slightly above. Six full black plastic rubbish bags tied at the neck and heaped together, two clear plastic bags full
+     of empty plastic bottles, three flattened brown cardboard boxes leaning against the heap, and a stack of two empty blue plastic crates beside it. Slightly dirty. The
+     whole pile fully in frame with clear space around it. Even soft studio lighting, no harsh shadows, no shadow on the white floor. Photorealistic, natural colours, sharp
+     focus. No people, no animals, no text, no printing on the boxes, no labels, no logos, no brand names.
+   S7 THE MOTORBIKE TAXI STAND, NOBODY AT IT (refs/stand-a1.png; node qPwuI9pA2MGwgLlfeHHD, session 7gqlw7INIW3Br6zC37PL; 1:1):
+     A clean product photograph for building a 3D model: a Bangkok motorcycle taxi drivers' stand with nobody at it, standing alone on a plain seamless pure white studio
+     background, three-quarter front view from slightly above. A small roadside shelter: a frame of steel tubes with a faded blue tarpaulin roof, a long worn wooden bench
+     under it, three plain orange sleeveless vests hanging on a rail at its back, two motorcycle helmets lying on the bench, a red plastic cooler box and a potted plant
+     beside the bench, and a plain blank white signboard on a short pole at one end. Slightly worn and dusty. The whole stand fully in frame with clear space around it. Even
+     soft studio lighting, no harsh shadows, no shadow on the white floor. Photorealistic, natural colours, sharp focus. No motorcycles, no people, no text, no numbers on
+     the vests, no lettering on the signboard, no logos.

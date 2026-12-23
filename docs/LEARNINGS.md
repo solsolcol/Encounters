@@ -10162,3 +10162,18 @@ is touched again:
   corners with the eye shut and raised the fill's alpha there; the measure I wrote beside it said 0.6 % of the skin's brightness. The mend went, the measure stayed.
 - **A LAB LEFT ALONE PLAYS ITS FILM OUT** (the same day): my first "before" pictures of his eyes were all a briefing card: the lab had sat fifteen minutes and gone on into play.
   A lab is held at a film second the moment it opens (zw/shoot.sh does), and one that has left its film is started again.
+- **A RULE KEYED ON A PERSON'S TALK TAKE FALLS ON WHATEVER THAT TAKE IS** (v33.0 build 167, R155: "Why is he so bent?"). castOne's head-damping (the chest, neck and head drawn
+  half-way to the take's own middle) is right for a standing talk; the taxi's driver has ONE take, so his talk take is his sit, and the middle of the whole of that take is a man
+  leaning on his chin: he sat with his chest 45 degrees forward where the take holds it at 12. A person cast with fewer takes than the casting assumes is looked at pass by pass
+  (each pass switched off in turn, the bone's turn printed after each), and a blanket pass names the takes it is for.
+- **A CHAIR'S SIT DOES NOT FIT A CAR'S SEAT: FIT THE WHOLE BODY, NOT ITS PLACE** (the same build, R154/R155). Moving him 8.5 cm cleared his back from the seat back and left his
+  hips level with the cushion's top, his shins in its front and his soles 18 cm under the floor. A car seat needs: a recline (the group tipped about its seat point), the legs
+  laid forward to the floor (the engine's seated legs: ankle, knee pole, the foot's turn), the hands on the thighs IN THE THIGH'S OWN FRAME (a place in the body's frame left
+  them 0.4 to 2.1 cm off the leg through the take's sway), and the take held to its calm stretch. Measured as skin against every surface of the cab, never as a place.
+- **IN THE LAB, FOUR THINGS LIE** (the same build; each cost a round). (1) A skinned mesh's `bindMatrixInverse` is refreshed by `updateMatrixWorld`, not `updateWorldMatrix`:
+  after a group is moved, `getVertexPosition` reads stale skin until `group.updateMatrixWorld(true)`. (2) `P.eb` is the eased pose: with the film held it keeps the old one;
+  null it before measuring a change. (3) The mixer writes no bone again whose value did not change: whatever a script leaves on a bone stays, and each fitting round built on the
+  last (15 degrees of turn on a foot after eight); a fit is recomputed at the end from a clean pose (every bone set from the clip's own tracks at the action's time) and read back
+  through the game's own code. (4) The side of the nearest triangle says "inside" reliably only for the first centimetres (a seat has inner sheets, a wheel has spokes): a deep
+  reading is checked by where the surface really is (the rim's lowest height across its width, printed) before anything is moved for it. And a film moment used for a measure is
+  first shown to be INSIDE the shot that poses the body (second 25.7 of the opening is an outside shot: the driver is hidden there, and read as a man with no arms laid).

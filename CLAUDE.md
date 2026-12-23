@@ -2250,6 +2250,11 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
    shade is left shut). Of R137: the city's lit windows no longer speckled, the towers' tops varied. docs/research/V33.0-EYELIDS.md section 5c.
    Build 166 (23 Dec 2026, R152; LIVE, deploy 6b2ba064ddfcb7966854e8ee, and it carries 163 to 165, which were never sent by themselves; snapshot /home/user/e55-s166a): each of his brows drawn 2.5 mm toward his nose at its
    inner end, from its own paint (tools/face/browin.py; the recipe's BROWX; docs/research/V33.0-EYELIDS.md section 5d).
+   Build 167 (23 Dec 2026, R154, R155; built and checked, snapshot /home/user/e55-s167a; LIVE only if the title screen says build 167: its send waited on his go-ahead): the taxi's
+   driver sits upright and fits his seat. He was bent by my own casting rule (the head-damping every person's TALK take gets: his one take is his sit, and its middle is a man with
+   his chin on his hand: c_cast.js `damp: false`), and through the seat because R94 changed his take and never fitted him again. He is fitted whole by measure (b_world.js CAB.drvFit;
+   c_yfilm.js drvFit, seatLift's `sliftTo`): reclined 14 degrees, legs laid to the floor by the engine's seated legs, each hand on its own thigh in that thigh's frame; the motion
+   check's `seat` kind reads every rider against their seat. His hands are on his legs, not the wheel (no Meshy driving animation; no finger posed by code): said to him.
    STILL OWED: R153 (23 Dec 2026: "The streets is still too empty looking, both on ground and the top down view, the buildings are too basic looking": the street filled and its
    buildings made real, with R137's rest: real car bodies on the road seen from the rooms, the hotel's back yard, the lit signs from the twelfth floor, phone views); the bridge into
    Season 2 (put to him as a tap, no answer yet), then Season 2's plan; every ask not yet live; only then the comprehensive debug.

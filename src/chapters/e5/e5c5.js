@@ -11578,7 +11578,9 @@
           cabSeat(Z, 'zavier', seatT(t + 3.1), headTo(Z, HISL55, CL, t, 1.8, 0.50, Math.PI / 2 - CAB.th, HZ), 0.95, TAKES.zavier.seat, 0.95);
           for (const [P, q] of [[C, HERL55], [Z, HISL55]]) if (P) { P.force = 0; P.faceGaze = 0.92; F1.eyesOn = F1.eyesOn || {}; F1.eyesOn[P === C ? 'cheryl' : 'zavier'] = () => headTo(P, q, CL, t + 0.18, 0.34, null, 0, P === C ? HH : HZ); }
           phoneLight(C, 0);                                                                  // (since R69 the cabin's own lamps light her: cabPeople)
-          { const ah = WORLD.cabWorld([CAB.drv[0], 1.2, -6.0]); cabSeat(cast.driver, 'driver', 0.75 + 0.5 * Math.sin(t * 0.55), [ah.x, ah.y, ah.z], 0.8, TAKES.driver.rest, 0.7); }
+          /* (R155) the driver breathes through 0.25 s to 0.79 s of his sitting take (it was 0.25 to 1.25): from 1.0 s on the take's own hands begin to turn at the wrist, toward the
+             chin they go to at 1.5 s, and the hand's skin came down to 2 mm off his thigh (read through the ride: 1.0 to 1.5 cm in this stretch) */
+          { const ah = WORLD.cabWorld([CAB.drv[0], 1.2, -6.0]); cabSeat(cast.driver, 'driver', 0.52 + 0.27 * Math.sin(t * 0.55), [ah.x, ah.y, ah.z], 0.8, TAKES.driver.rest, 0.7); }
           filmLightSet(CABDARK); cabPeople({ cheryl: 'her', zavier: 'him', driver: 'drv' });
         } else {
           WORLD.cabAt(null); phoneLight(C, 0); hideF(cast.driver); cabPeople(null); filmLightSet(null); WORLD.roadMirror(t < T.in);
