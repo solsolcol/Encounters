@@ -14,7 +14,10 @@ A body straight from Meshy in; out come `<key>h.glb` (lids that close over a rou
 the eleven shapes), its lighter body, `face.sheet.png` and the check's verdict, in three to five minutes. The face is measured first,
 each step's number is worked out from what it lacks of the standard (settings.sh says each decision in words) and capped at about what
 Zavier's own picks did to him, so nobody becomes somebody else; a face already there is left alone. Where an eye cannot be read (a
-sheet too coarse) or the body was rigged at a wrong height, it says so. The finale's three keep `masters/v33.0/people/faces.sh`.
+sheet too coarse), an iris is painted too far from round to be raised, or the body was rigged at a wrong height, it says so. Zavier and
+Cheryl keep `masters/v33.0/people/faces.sh`. A body made for a crowd carries a small sheet: its paint is made finer first
+(`tools/sheetfine.py`, from its generator's own large one) and, the face made, brought down again to the size it is seen at
+(`tools/texfit.mjs`): the night clerk's recipe, `masters/v33.0/people/clerk.sh`.
 
 ## 2 · The check: pass or fail
 
@@ -23,9 +26,9 @@ sh tools/face/facecheck <file.glb> [--sheet <picture.png>]
 ```
 
 It draws the finished file as the game does, without a browser: five states of the lid from 0, 45, 70 and 90 degrees, and the mouth as
-the finale's 133 spoken lines open it. 36 numbers are held to their limits, in half a minute (a minute and a half with the sheet). A
+the finale's 133 spoken lines open it. 37 numbers are held to their limits, in half a minute (a minute and a half with the sheet). A
 pass is written to `tools/face/pass.json` by the file's sha256, and `chaptertest` fails any file that carries a face without one.
-`--code <parts folder or chapter .js>` reads the chapter's own code; `--prove <a file that passes>` plants 32 faults, each to be caught
+`--code <parts folder or chapter .js>` reads the chapter's own code; `--prove <a file that passes>` plants 33 faults, each to be caught
 by its own limit. The numbers never replace the eye: the sheet is opened full size, and the person seen in the game, before it goes to him.
 
 ## 3 · What a face is brought to (mm on the person's own scale)
@@ -46,6 +49,7 @@ by its own limit. The numbers never replace the eye: the sheet is opened full si
 | eyes small (R136), narrow (R143), unlike (R139) | at least 8.0 high, 20.0 wide; within 0.8 and 1.8 of one another |
 | bad from the side (R162) | 6.2 to 11.5 before the outer corner; 0.7 round; 0.3 before the lower lid; a fold's step 2.8 |
 | lashes off the lid, or gone as he blinks (R123, R165) | roots within 1.2 of the edge from open to shut; 0.45 of them always there; one set |
+| a lash line in waves on the shut lid (the night clerk's) | within 0.5 of one even curve, open to shut |
 | no lashes (R138), cut off short (R147), blue, pale | 8 sq mm; to 0.08 of both corners; brown and dark |
 | a black outline or dots on a closing lid (R130) | 0.4 and 0.05 sq mm |
 | a shut eye crumpled (R128), bruised, pale (R132) | roughness 2.5; 0.55 to 1.2 of the cheek |
@@ -73,6 +77,8 @@ second, or over 2 degrees there and back within 0.9 s with both ways faster than
 ## 6 · What stays his, and what is not covered
 
 How large, how dark, how long: a target is changed in `standard.json` on his word and the next face follows. The painted iris is the
-generator's: its shape and its painted lights are not mended. A known fault of one very file stands in `standard.json` under `known`, by
-its bytes: made again, it has no excuse. The night clerk is excused by name in `chaptertest`: his eyes were never made as shapes.
-Proved on Grace and Ryan of earlier chapters, start to end, their lighter bodies too; what they first failed was mended in the recipe.
+generator's. Where the eye is raised, its two irises are laid round, of one size and one colour, a bite in a rim closed; in an eye left as
+it is, an iris painted small or egg-shaped (Grace's) stays so, and THE CHECK DOES NOT SEE IT: look at the irises on the sheet. A known
+fault of one very file stands in `standard.json` under `known`, by its bytes: made again, it has no excuse. Nobody is excused by name.
+Proved on Grace and Ryan of earlier chapters, start to end, their lighter bodies too, and on the night clerk, who was a face in a crowd;
+what each first failed was mended in the recipe.

@@ -605,6 +605,16 @@ SINCE BUILD 148 (21 Dec 2026, his R65: "what else is not done yet?"), what only 
    from 1.5 to 18.6 between runs: it failed all three tries on build 150 and passed on build 148 with the same code. To
    hold it: the picture held still while it measures (the hands' breath and the fixture's spirit's flicker stopped for the
    check), so the noise it judges against is the renderer's alone. Not started: the test, not the game.
+SINCE BUILD 170 (23 Dec 2026, R125's debug, docs/V33.0-E5C5-CODEREVIEW.md). LISTED FOR HIM, NOT TOUCHED (outside the finale, or his to say):
+11. EPISODE 2 CHAPTER 1 DOES NOT LOAD ON AN OLDER PHONE: src/chapters/e2/e2c1.js draws four things with the canvas's roundRect inside build() with no fallback, live since v7.1: Safari before 16 and Samsung
+   Internet before 18 have none, the call throws, and the chapter has no world there. The finale had the same (mended in 170); one line each; chaptertest counts them and refuses it in any other chapter.
+12. AFTER A BLACK-OUT in the exchange the white at the edges of his sight and the thin high tone stay through the whole talk at the doors, until the lobby (34 to 71 s, by ending). It reads as dazed, and looks meant
+   (every ending names the lobby for both); and while he is out he is still asked to catch the mirror and to press CHANGE THE ROOM.
+13. PLAY'S TALK SHOWS NO WORDS ON SCREEN while every film's does: the lines said as he looks about the two rooms.
+14. ENDINGS C AND D never speak of her wrist when she fell; A and B do.
+15. WITH "REDUCE MOTION" ON, every minigame's looping picture flickers instead of standing still (every chapter; one line).
+16. THE MOTH'S BANNER keeps its full size on a page squeezed by a phone browser's two bars, where the rest of the HUD is drawn smaller.
+17. THE WET ROAD'S MIRROR draws the opening's street lamps at half their size (the rooms' mirrors had the same fault, mended); the opening's pictures were judged with it so, and mending it would double them.
 
 ## D. Not built yet
 

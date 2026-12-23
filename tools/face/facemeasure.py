@@ -1,5 +1,6 @@
 # tools/face/facemeasure.py · A FACE MEASURED BEFORE ANYTHING IS DONE TO IT (R166 of docs/V33.0-E5C5-PLAN.md): every number the recipe's steps need, read off the face itself
-#   facemeasure.py <mesh.npz> <lm3d.npy> <sheet.png> <scale> <out measure.json>      (the sheet with its painted lash lines already taken off: lidpaint.py)
+#   facemeasure.py <mesh.npz> <lm3d.npy> <sheet.png> <scale> <out measure.json> [the sheet as its generator drew it]      (the first sheet with its painted lash lines already taken off: lidpaint.py;
+#   the second only to read how high the eye was drawn with that line on: it took a millimetre and a half off the night clerk's)
 # The painted eyes are read by eyetall.py's own rule (its measure(), run here as it stands), so what is measured is what that tool will change. The rest is read off one picture of the face straight on,
 # its paint and its height together (lidatlas.py flat). Lengths in mm on the person's own scale; light as a share of the cheek's own, in linear light.
 import sys, os, json, numpy as np; T_ = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, T_)
@@ -7,6 +8,12 @@ from PIL import Image; import io, contextlib, lidatlas as LA
 mesh, lmf, sheet, sc, out = sys.argv[1:6]; SC = float(sc); src = open(T_ + '/eyetall.py', encoding='utf-8').read(); head = src[:src.index('MS = [measure(e, E) for e, E in enumerate(EY)]')]
 keep = sys.argv; sys.argv = ['eyetall.py', mesh, lmf, sheet, '-', '-', '-', sc, '0']; g = {'__name__': 'eyetall'}; exec(compile(head, 'eyetall.py', 'exec'), g); said = io.StringIO()
 with contextlib.redirect_stdout(said): MS = [g['measure'](e, E) for e, E in enumerate(g['EY'])]
+DRAWN = None
+if len(keep) > 6:
+    sys.argv = ['eyetall.py', mesh, lmf, keep[6], '-', '-', '-', sc, '0']; g2 = {'__name__': 'eyetall'}; exec(compile(head, 'eyetall.py', 'exec'), g2)
+    try:
+        with contextlib.redirect_stdout(io.StringIO()): DRAWN = [float(g2['measure'](e, E)['h']) for e, E in enumerate(g2['EY'])]
+    except Exception as x_: print('the eye as it was drawn could not be read (%s): the plain cap holds' % x_)
 sys.argv = keep; mm = lambda v: round(float(v) * 1000, 2); D = np.load(mesh, allow_pickle=True); LM = np.load(lmf); P = SC * (D['pos'].astype(float) + np.array([0, 1, 0])); nor = D['nor'].astype(float)
 R = dict(scale=SC, height_m=round(2 * SC, 3), eyes=[])
 # the whole of the face round the eyes, straight on: paint and height, a quarter of a millimetre
@@ -28,6 +35,7 @@ for e, M in enumerate(MS):
               fold=mm(steep[1] - top), fold_step=round(steep[0], 2), hangs=mm(max(z for y, z in wall if y > steep[1] - 0.0002 and y < steep[1] + 0.0035) - min(z for y, z in wall if y < steep[1] + 0.0003)), under_out=round(max(low), 2), under_roll=round(max(low) - float(np.median(low[:6])), 2),
               over_light=round(float(np.median([med(L, cx + dx, top + h, 0.0012) for dx in (-0.005, 0, 0.005) for h in (0.005, 0.007, 0.009)])) / cheek, 3), under_light=round(float(np.median([med(L, cx + dx, bot - h, 0.0012) for dx in (-0.005, 0, 0.005) for h in (0.004, 0.006, 0.008)])) / cheek, 3),
               under_light_low=round(float(np.median([med(L, cx + dx, bot - h, 0.0015) for dx in (-0.005, 0, 0.005) for h in (0.010, 0.013)])) / cheek, 3), edge_light=round(float(np.median([med(L, cx + dx, at(Re, cx + dx) + 0.0010, 0.0005) for dx in (-0.006, -0.003, 0, 0.003, 0.006)])) / cheek, 3), slope_over=round(up_n(cx, 0.008, 0.016), 0))
+    if DRAWN: ey['drawn'] = mm(DRAWN[e])
     R['eyes'].append(ey)
 # IS THE READING TO BE TRUSTED? A painted eye is 4 to 13 mm high and 13 to 30 wide, and a face's two are alike: one read otherwise was not read (hair over it, a lid's line taken for its edge)
 for e, ey in enumerate(R['eyes']): ey['read'] = bool(4 <= ey['high'] <= 13 and 13 <= ey['wide'] <= 30 and 10 <= ey['iris'] <= 14)

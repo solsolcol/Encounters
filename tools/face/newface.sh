@@ -9,13 +9,13 @@
 set -e; T=$(cd "$(dirname "$0")" && pwd); KEY=$1; BODY=$2; shift 2; SEX=; WORK=; FAR=; TAKES=
 while [ $# -gt 0 ]; do case "$1" in --man) SEX=man;; --woman) SEX=woman;; --work) WORK=$2; shift;; --far) FAR=$2; shift;; --takes) TAKES=$2; shift;; *) echo "what is $1?"; exit 1;; esac; shift; done
 [ -n "$SEX" ] && [ -n "$WORK" ] && [ -f "$BODY" ] || { sed -n 2p "$0"; exit 1; }
-MP=${FACE_PY:-/home/user/mpenv/bin/python}; ND=${FACE_ND:-/home/user/deps}; export FACE_PY=$MP FACE_ND=$ND; mkdir -p "$WORK"; W=$(realpath "$WORK"); BODY=$(realpath "$BODY"); [ -z "$FAR" ] || FAR=$(realpath "$FAR"); [ -z "$TAKES" ] || TAKES=$(realpath "$TAKES")
+MP=${FACE_PY:-/home/user/mpenv/bin/python}; ND=${FACE_ND:-/home/user/deps}; export FACE_PY=$MP FACE_ND=$ND TALLNOTCH=1.0 TALLROUND=1; mkdir -p "$WORK"; W=$(realpath "$WORK"); BODY=$(realpath "$BODY"); [ -z "$FAR" ] || FAR=$(realpath "$FAR"); [ -z "$TAKES" ] || TAKES=$(realpath "$TAKES")
 step() { echo "== $1"; }; DONE=; trap 'c=$?; [ -n "$DONE" ] || { echo "STOPPED ($c). The last words of its last log:"; tail -n 3 "$(ls -t "$W"/*.log "$W"/far/*.log 2>/dev/null | head -1)"; }' EXIT
 if [ -z "$FACE_ONLYFAR" ]; then      # (FACE_ONLYFAR=1: the lighter body alone, from a run that stands in the work folder)
 if [ ! -f "$W/lm3d.npy" ]; then step "the face found on the body"; sh "$T/headdata.sh" "$BODY" "$W" > "$W/headdata.log" 2>&1 || { tail -3 "$W/headdata.log"; exit 1; }; fi
 SC=$(sed -n 's/^scale \([0-9.]*\) .*/\1/p' "$W/headdata.log" | head -1); [ -n "$SC" ] || { echo "no scale read in $W/headdata.log"; exit 1; }
 step "measured"; $MP "$T/lidpaint.py" "$W/full.npz" "$W/lm3d.npy" "$W/tex.png" "$W/tex2.png" $SC > "$W/lidpaint.log" 2>&1
-$MP "$T/facemeasure.py" "$W/full.npz" "$W/lm3d.npy" "$W/tex2.png" $SC "$W/measure.json" > "$W/measure.log" 2>&1
+$MP "$T/facemeasure.py" "$W/full.npz" "$W/lm3d.npy" "$W/tex2.png" $SC "$W/measure.json" "$W/tex.png" > "$W/measure.log" 2>&1
 BROWMEASURE=1 $MP "$T/browin.py" "$W/full.npz" "$W/lm3d.npy" "$W/tex2.png" "$W/none.png" $SC > "$W/brow.log" 2>&1
 $MP "$T/faceplan.py" "$W/measure.json" "$W/brow.log" $SEX "$T/standard.json" "$W/settings.sh"; . "$W/settings.sh"
 step "the paint"; SHEET=$W/tex2.png; MESH=$W/full.npz; LMS=$W/lm3d.npy; EDGE=
@@ -28,7 +28,7 @@ if [ "$BROWIN" != 0 ]; then
   BROWINS=$BROWIN $MP "$T/browin.py" "$MESH" "$LMS" "$SHEET" "$W/tex5.png" $SC > "$W/brow-in.log" 2>&1; SHEET=$W/tex5.png; fi
 FIXCAP=0.10 $MP "$T/facefix.py" "$MESH" "$LMS" "$SHEET" "$W/tex6.png" $SC "$FIX" > "$W/fix.log" 2>&1; SHEET=$W/tex6.png
 step "the eyes, the lids, the lashes, the mouth"
-env EYEENDS=1 MOUTHTUCK=1 LASH=$LASH $LASHX BANDFLAT=$FLAT BANDLOW=$LOW EYESHAPE=1 EYEOPT=$EYEOPT EYEOUT="$W/eyes.npz" EDGETEX=$EDGE LASHTEX="$SHEET" LIDSHEET="$W/lids-paint.png" LIDDATA="$W/lids-data.png" LIDPREVIEW="$W/lids-flat.png" $MP "$T/facerig.py" "$MESH" "$LMS" "$W/rig.npz" $SC "$W/tex.png" > "$W/rig.log" 2>&1
+env EYEENDS=1 LIDEVEN=1 MOUTHTUCK=1 LASH=$LASH $LASHX BANDFLAT=$FLAT BANDLOW=$LOW EYESHAPE=1 EYEOPT=$EYEOPT EYEOUT="$W/eyes.npz" EDGETEX=$EDGE LASHTEX="$SHEET" LIDSHEET="$W/lids-paint.png" LIDDATA="$W/lids-data.png" LIDPREVIEW="$W/lids-flat.png" $MP "$T/facerig.py" "$MESH" "$LMS" "$W/rig.npz" $SC "$W/tex.png" > "$W/rig.log" 2>&1
 cp "$T/facepack.mjs" "$T/takesfrom.mjs" "$T/glbset.mjs" "$T/../glbplain.mjs" "$ND/"; rm -rf "$W/pack"; $MP "$T/facepack.py" "$W/rig.npz" "$W/pack" > "$W/pack.log" 2>&1; (cd "$ND" && node facepack.mjs "$BODY" "$W/pack" "$SHEET" "$W/${KEY}h.glb" "$W/lids-paint.png" "$W/lids-data.png") >> "$W/pack.log" 2>&1; rm -rf "$W/pack"
 [ -z "$TAKES" ] || { (cd "$ND" && node takesfrom.mjs "$W/${KEY}h.glb" "$TAKES" "$W/t.glb") >> "$W/pack.log" 2>&1; mv "$W/t.glb" "$W/${KEY}h.glb"; }
 else . "$W/settings.sh"; fi

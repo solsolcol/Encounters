@@ -2,7 +2,7 @@
 # v33.0 · THE FACES THAT MOVE (R69 to R74: "facial animations"; the night clerk's added 22 Dec 2026 from R103's checklist; THE EYES MADE AGAIN the same day, R128 to R135). A
 # body's own mesh, nothing remodelled: its mouth and eyes made finer, the lips parted along their own line, a mouth behind them, eleven shapes (tools/face/facerig.py), each file
 # written with every other byte of its body as it was.
-#   sh masters/v33.0/people/faces.sh clerk        makes his one file (takes, body and face), to lay on assets/p55clerk.glb
+#   sh masters/v33.0/people/faces.sh clerk        hands over to clerk.sh, which makes the whole of him since 23 Dec 2026 (R166: his paint at 2,048, his face by tools/face/newface.sh)
 #   sh masters/v33.0/people/faces.sh cheryl       makes her full body, to lay on assets/p55cherylh.glb
 #   sh masters/v33.0/people/faces.sh zavier       makes his full body, to lay on assets/p55zavh.glb, AND his far body, to lay on assets/p55zav.glb
 # Each prints where its files are; they are LOOKED AT in the game (the scene lab, a snapshot with SWAP) before they are moved onto the game's (by mv of a copy, never written
@@ -30,8 +30,7 @@
 # SINCE R152, the same day ("Shade his brows more inwards towards his nose, but just by a little more"): EACH BROW'S END BY THE NOSE IS DRAWN 2.5 mm TOWARD THE NOSE from its own
 # paint (BROWX: tools/face/browin.py, which measures where each brow ends first), on both sheets alike, after the eyes are made.
 # What the eyes are and why: docs/research/V33.0-EYELIDS.md. Tools' homes on this machine: Blender's python /home/user/bpyenv, MediaPipe's /home/user/mpenv, node's /home/user/deps.
-# WHAT IT STARTS FROM, in masters/v33.0/src/people/face-<who>/ (sources: not in git; on the sources branch): the body WITHOUT a face (clerk: plain.glb, his file as clerk.sh
-# writes it, written plain; cheryl and zavier: body.glb), and for zavier far-before.glb, his far body as it was before any of this. The arrays, the points and the sheet as
+# WHAT IT STARTS FROM, in masters/v33.0/src/people/face-<who>/ (sources: not in git; on the sources branch): the body WITHOUT a face (cheryl and zavier: body.glb), and for zavier far-before.glb, his far body as it was before any of this. The arrays, the points and the sheet as
 # generated (full.npz, lm3d.npy, tex.png) are made from the body if they are not there.
 # (23 Dec 2026, R162 and the endings' pictures read full size: build 168) FOUR THINGS MORE.
 #   FIX: small faults of a face's paint mended by measure (tools/face/facefix.py, which says how each is found): his nostrils, painted as skin in one and with a pale streak in the other; the
@@ -44,13 +43,13 @@ set -e
 cd "$(dirname "$0")/../../.."; ROOT=$(pwd); T=$ROOT/tools/face; MP=/home/user/mpenv/bin/python; BP=/home/user/bpyenv/bin/python; ND=/home/user/deps
 DEL=0; FLAT=0; LOW=0; FAR=; TALL=; LASHX=; TALLX=; BROWX=; FIX=; EYE=; EYEOPT=; FARFIX=
 case "$1" in
-  clerk)  OUT=assets/p55clerk.glb;   SC=0.86; LASH=0.42;;
+  clerk)  exec sh "$ROOT/masters/v33.0/people/clerk.sh";;
   cheryl) OUT=assets/p55cherylh.glb; SC=0.81; LASH=1; FLAT=0.75; LOW=1; LASHX="LASHN=2.1 LASHW=1.15 LASHA=0.60 LASHLINE=1.3 LASHLA=0.7 LASHENDS=0.04 LASHSPAN=0.03,1.03 LASHTAPER=0.7 LASHFADE=0.75"; FIX=corners,fan=0.35,under=0.80; EYE=1; EYEOPT=fwd=0.0024,back_out=0.0014,tu=0.0010,tl=0.0009,fold=1,lcap=0.0002,lslope=0.12;;
   zavier) OUT=assets/p55zavh.glb;    SC=0.87; LASH=0.9; DEL=1.0; FLAT=0.8; FAR=assets/p55zav.glb; TALL=1.8; LASHX="LASHN=2.6 LASHW=1.5 LASHA=0.58 LASHLINE=1.9 LASHLA=0.6 LASHENDS=0.04 LASHSPAN=0.03,1.05 LASHTAPER=0.75 LASHFADE=0.75"; TALLX="TALLLID=0.70 TALLLIDR=1.8 TALLSHADE=0.58 TALLREACH=1.1 TALLLOW=0.32 TALLWIDE=2.3 TALLWIDEIN=2.1 TALLALMOND=1 TALLALMPEAK=0.46 TALLALMQ=1.0"; BROWX="BROWIN=2.5"; FIX=nostrils,collar,fan; EYE=1; FARFIX=nostrils,collar,fan;;
   *) echo "who? (clerk, cheryl, zavier)"; exit 1;; esac
 F=$ROOT/masters/v33.0/src/people/face-$1; mkdir -p "$F"; cp tools/glbplain.mjs "$T/facepack.mjs" "$T/glbset.mjs" "$T/takesfrom.mjs" "$ND/"
 if [ -f "$F/body.glb" ]; then BODY=$F/body.glb; else BODY=$F/plain.glb; fi
-[ -f "$BODY" ] || { echo "no body without a face in $F (clerk: run clerk.sh, then: node tools/glbplain.mjs assets/p55clerk.glb $F/plain.glb)"; exit 1; }
+[ -f "$BODY" ] || { echo "no body without a face in $F"; exit 1; }
 if [ ! -f "$F/full.npz" ] || [ ! -f "$F/lm3d.npy" ] || [ ! -f "$F/tex.png" ]; then
   [ -f "$F/plain.glb" ] || (cd "$ND" && node glbplain.mjs "$BODY" "$F/plain.glb")
   python3 -I "$T/readhead.py" "$F/plain.glb" "$F/full.npz"

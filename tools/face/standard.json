@@ -69,6 +69,7 @@
   },
   "eyes_alike": {
    "high": 0.5,
+   "wide": 1.0,
    "from": "R139: why are left and right eyes not the same size"
   },
   "eye_depth": {
@@ -97,6 +98,7 @@
  },
  "caps": {
   "lift": 2.0,
+  "lift_over_drawn": 1.0,
   "widen_each_corner": 2.5,
   "forward": 3.8,
   "corner_back": 3.2,
@@ -105,7 +107,7 @@
   "keep_brow_before_eye": 1.5,
   "fold_hangs": 1.8,
   "keep_nose_before_eye": 2.0,
-  "from": "about what Zavier's own picks changed him by (1.8 raised, 2.3 and 2.1 wider, 3.8 forward, 2.5 at the brow, 0.70 shade): past that a face is another person's. The corner back further than his 1.0: a woman with a low root to her nose cannot have her eye brought further forward. The brow and the root of the nose must still stand before the eye (Cheryl's least: 1.5 and 7.7), or the ball is a bulge"
+  "from": "about what Zavier's own picks changed him by (1.8 raised, 2.3 and 2.1 wider, 3.8 forward, 2.5 at the brow, 0.70 shade): past that a face is another person's. The corner back further than his 1.0: a woman with a low root to her nose cannot have her eye brought further forward. The brow and the root of the nose must still stand before the eye (Cheryl's least: 1.5 and 7.7), or the ball is a bulge. An eye whose painted lash line was taken off may go to 1.0 over the height it was DRAWN at (the night clerk: drawn 7.2 and 6.8 high, 5.7 and 5.4 left of it)"
  },
  "limits": {
   "shapes": {
@@ -197,6 +199,12 @@
    "unit": "mm off",
    "most": 1.2,
    "from": "R123: not mounted at the right spot"
+  },
+  "lash_even": {
+   "what": "the lash line one even curve, at every state",
+   "unit": "mm",
+   "most": 0.5,
+   "from": "the night clerk, 23 Dec 2026: his shut lids' lashes stood along a lower edge read in waves (0.6 to 1.2); the approved faces 0.2 to 0.4"
   },
   "lash_off": {
    "what": "the roots standing off the skin",

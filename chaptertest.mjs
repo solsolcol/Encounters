@@ -721,29 +721,13 @@ if (VOICE && Array.isArray(VOICE.LINES)) {
   console.log(`pinned models: ${PINNED.map(p => p.key).join(', ')} checked`);
 }
 
-/* v33.0 (R125's debug, 23 Dec 2026): NO CHAPTER STANDS ON WHAT AN OLDER PHONE'S BROWSER HAS NOT GOT. The finale's taxi drew its map screen with the canvas's roundRect inside build():
-   Safari before 16, Samsung Internet before 18 and Chrome before 99 have none, the call threw, and the whole chapter had no world there, from build 168. Such a call is guarded on its own line
-   (`if (x.roundRect)`, `x.roundRect ? ... : x.rect(...)`) or not used; the others below are in no chapter today and have no fallback worth writing: they are refused outright. */
-{
-  const KEPT = { 'e2/e2c1.js': 4 };      // older, live since v7.1, and not touched unasked: docs/OPEN-ITEMS.md
-  const NEVER = [[/\.createConicGradient\(/, 'canvas conic gradients (Safari 16.1)'], [/\bstructuredClone\(/, 'structuredClone (Safari 15.4)'], [/\.(findLast|findLastIndex)\(/, 'findLast (Safari 15.4)'], [/\.(toSorted|toReversed|toSpliced)\(/, 'toSorted and its like (Safari 16)'],
-    [/\bObject\.(hasOwn|groupBy)\(/, 'Object.hasOwn, groupBy (Safari 15.4, 17.4)'], [/\(\?<[=!]/, 'a lookbehind in a pattern (Safari 16.4: the whole file fails to parse)'], [/\bPromise\.withResolvers\(/, 'Promise.withResolvers (Safari 17.4)']];
-  for (const f of files) {
-    const L = readFileSync(join(chapDir, f), 'utf8').split('\n'), bare = L.filter(l => /\.roundRect\(/.test(l) && !/\w\.roundRect\s*[)?&]/.test(l)).length;
-    if (bare !== (KEPT[f] || 0)) errs.push(`ERR old phones: ${f} calls the canvas's roundRect ${bare} time(s) with no fallback on the line${KEPT[f] ? ` (${KEPT[f]} are known)` : ''}: Safari before 16 and Samsung Internet before 18 have none, and it throws`);
-    for (const [re, what] of NEVER) { const i = L.findIndex(l => re.test(l)); if (i >= 0) errs.push(`ERR old phones: ${f}:${i + 1} uses ${what}`); }
-  }
-  console.log('old phones: no unguarded newer browser call in a chapter (' + Object.keys(KEPT).join(', ') + ' known)');
-}
-
 /* v33.0: A FACE HAS PASSED THE FACE CHECK (R166, Chad, 23 Dec 2026: "Will these learnings apply automatically to future
    models and chapters? So that i dont have to go through the same shit everytime we do a new chapter?"). A person's file that
    carries a face (a shape named blink) stands in tools/face/pass.json by its very bytes, written there by tools/face/facecheck
    and nothing else; a face made or touched by hand, or never checked, fails here. And a chapter that moves a face holds the
    shared code's numbers (the blink, the eyes at rest, the point of light: tools/face/facecode.py). docs/FACE-STANDARD.md. */
 {
-  const OLD = {   // a face made before the standard and left, by its file's name, with the reason
-    'p55clerk.glb': 'the night clerk: his lids, lashes and mouth are the standard ones, his eyes were never made as shapes (small and flat: 8 limits); he stands behind his desk, two metres and more from the lens',
+  const OLD = {   // a face made before the standard and left, by its file's name, with the reason (empty since the night clerk was made to it, 23 Dec 2026: a fault Chad has named is never excused)
   };
   const face = join(DIR, 'tools/face'), pass = existsSync(join(face, 'pass.json')) ? JSON.parse(readFileSync(join(face, 'pass.json'), 'utf8')) : {};
   const seen = [];

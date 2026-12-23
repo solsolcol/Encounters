@@ -166,7 +166,20 @@ def eyeEdge(E):
     if ok.sum() < 12: print('eye edge: not found by the paint, the tool\'s line kept'); E['B'] = (xs, Ly); return xs, Uy, xs[0], xs[-1]
     xa, xb = xs[ok][0], xs[ok][-1]; R = np.interp(xs, xs[ok], R[ok]); R = np.convolve(np.pad(R, 3, mode='edge'), np.ones(7) / 7, mode='valid'); R = np.minimum(R, Uy + 0.0002)
     print('eye edge by the paint: under the tool\'s line by', round(float((Uy - R)[ok].mean()) * 1000, 2), 'mm (most', round(float((Uy - R)[ok].max()) * 1000, 2), '); the painted eye', round((xb - xa) * 1000, 1), 'mm of', round(E['w'] * 1000, 1))
-    okb = ~np.isnan(Bt); B = np.interp(xs, xs[okb], Bt[okb]) if okb.sum() >= 12 else Ly - 0.0003; B = np.convolve(np.pad(B, 3, mode='edge'), np.ones(7) / 7, mode='valid'); B = np.minimum(B, R - 0.0008); E['B'] = (xs, B)
+    okb = ~np.isnan(Bt); B = np.interp(xs, xs[okb], Bt[okb]) if okb.sum() >= 12 else Ly - 0.0003; B = np.convolve(np.pad(B, 3, mode='edge'), np.ones(7) / 7, mode='valid'); B = np.minimum(B, R - 0.0008)
+    if os.environ.get('LIDEVEN'):                         # (R166, the night clerk: read place by place the lower edge ran in waves of half a millimetre and more, a false peak by the nose with them, and the shut lid's lashes stood along them. A lid's edge is one even line: a cubic through what was read, trusting the LOW readings (the painted eye really ends there) over the high ones (its white, pink there, passed for skin). The upper edge, where it is not already made even in the paint, a fourth-power line as it was read)
+        from numpy.polynomial import polynomial as PP_
+        t_ = 2 * (xs - xs[ok][0]) / max(xs[ok][-1] - xs[ok][0], 1e-6) - 1
+        def even(Y, deg, high):
+            w_ = np.ones(int(ok.sum()))
+            for _ in range(60): c_ = PP_.polyfit(t_[ok], Y[ok], deg, w=np.sqrt(w_)); d_ = Y[ok] - PP_.polyval(t_[ok], c_); w_ = np.where(d_ > 0, high, 1.0) / np.maximum(np.abs(d_) / 0.0003, 1)
+            return PP_.polyval(np.clip(t_, -1, 1), c_)
+        B1 = even(B, 3, 0.12); R1 = even(R, 4, 1.0); up_, un_, dr_ = float((B1 - B)[ok].max()), float((B - B1)[ok].max()), float(np.abs(R1 - R)[ok].max())
+        if up_ < 0.0005 and un_ < 0.0030: B = B1; print('   its lower edge made one even line: %.2f mm over what was read at the most, %.2f under it' % (up_ * 1000, un_ * 1000))
+        else: print('   ITS LOWER EDGE IS NOT AN EVEN LINE (a cubic lies %.2f mm over what was read, %.2f under it): left as it was read' % (up_ * 1000, un_ * 1000))
+        if 0.0001 < dr_ < 0.0009: R = np.minimum(R1, Uy + 0.0002); print('   its upper edge too, %.2f mm at the most' % (dr_ * 1000))
+        B = np.minimum(B, R - 0.0008)
+    E['B'] = (xs, B)
     print('   its lower edge by the paint: under the tool\'s lower line by', round(float((Ly - B)[ok].mean()) * 1000, 2), 'mm; the painted eye is', round(float((R - B)[ok].max()) * 1000, 1), 'mm high')
     if os.environ.get('EYEENDS'):                         # (R166: a painted white that runs on past the place the rule above ends the eye at: the closing lid's paint waits at the last hundredths of the eye's width, a corner's, and there his white stood bare over a lid half down. The eye's ends go out to where the white really ends and 0.7 mm on, 2.2 mm at the most, the two edges drawing together)
         pale = (mx_ > 0.38) & ((mx_ - col.min(1)) / np.maximum(mx_, 1e-6) < 0.30); ends = []

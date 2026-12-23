@@ -861,7 +861,7 @@ then, and the checks still to run ran on the live build: his word on a deploy st
   random dart, never a target let go or changed in a step. A later chapter with a moving face takes that code as it is, and its films are read by the motion check's kind `face`, which stops the build. (v33.0, R167, R169)
 - A NEW PERSON'S FACE IS MADE BY ONE COMMAND AND PASSED BY ONE CHECK ("Will these learnings apply automatically to future models and chapters? So that i dont have to go through the same shit everytime we do a new
   chapter?", 23 Dec 2026): `sh tools/face/newface.sh <key> <body .glb> --man|--woman --work <folder>` takes a body straight from Meshy and brings its eyes, lids, lashes, brows, nostrils and mouth to his own picks for
-  Zavier, no number set by hand; `sh tools/face/facecheck <file>` passes or refuses it by 36 limits, each a fault once named; chaptertest fails a face that never passed; the moving code is copied whole (docs/FACE-STANDARD.md).
+  Zavier, no number set by hand; `sh tools/face/facecheck <file>` passes or refuses it by 37 limits, each a fault once named; chaptertest fails a face that never passed; the moving code is copied whole (docs/FACE-STANDARD.md).
   A target changes only on his word, in tools/face/standard.json, and the next face follows. A face is still looked at full size in the game before it goes to him. (v33.0, R166)
 - A CRAFT I DO NOT KNOW IS RESEARCHED BEFORE IT IS TRIED AGAIN ("Man do you really have what it takes to do the eyelids properly? Do you need to research how its done? If you are
   clueless then you need to figure out how to get it done instead of keep brute forcing with your dumb ass brain"; "Why dont you search github too", 22 Dec 2026, R134 and R135 of

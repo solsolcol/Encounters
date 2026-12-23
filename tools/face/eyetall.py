@@ -50,6 +50,7 @@ D = np.load(sys.argv[1], allow_pickle=True); LM = np.load(sys.argv[2]).copy(); t
 STOP = float(os.environ.get('TALLSHADE', '0.26')); SLOW = float(os.environ.get('TALLLOW', '0.2')); BAND = float(os.environ.get('TALLBAND', '1.8')) / 1000
 ALM = float(os.environ.get('TALLALMOND', '0')); ALMPEAK = float(os.environ.get('TALLALMPEAK', '0.46')); ALMQ = float(os.environ.get('TALLALMQ', '1.0'))
 WIDEO = float(os.environ.get('TALLWIDE', '0')) / 1000; WIDEI = float(os.environ.get('TALLWIDEIN', '0')) / 1000; WFALL = float(os.environ.get('TALLWFALL', '4.5')) / 1000
+NOTCH = float(os.environ.get('TALLNOTCH', '0')) / 1000; ROUND = int(os.environ.get('TALLROUND', '0')); WIDES = [float(q_) for q_ in os.environ['TALLWIDES'].split(',')] if os.environ.get('TALLWIDES') else None
 REACH = float(os.environ.get('TALLREACH', '0.75')) / 1000; LIDK = float(os.environ.get('TALLLID', '0')); LIDR = float(os.environ.get('TALLLIDR', '1.0')) / 1000; RUN = float(os.environ.get('TALLRUN', '2.0')) / 1000; FOOT = float(os.environ.get('TALLFOOT', '0.7')) / 1000; CHK = bool(os.environ.get('TALLCHECK'))
 P = SC * (D['pos'].astype(float) + np.array([0, 1, 0])); ix = D['ix']; uv = D['uv'].astype(float); H, W = tex.shape[:2]; PX = 0.00006
 smo = lambda u: (lambda c: c * c * (3 - 2 * c))(np.clip(u, 0, 1)); mm = lambda v: round(float(v) * 1000, 2)
@@ -78,6 +79,9 @@ def measure(e, E):
     skin = (mx_ > 0.42) & (rgb[..., 0] > rgb[..., 2] * 1.12); pale = (mx_ - mn_) / np.maximum(mx_, 1e-6) < 0.34; cand = (~skin | pale) & seen & (GY - np.interp(GX, ux, uy) < 0.0004) & (GY - np.interp(GX, lx, ly) > -0.0016) & (GX > x0) & (GX < x1)
     cand = ndi.binary_closing(ndi.binary_opening(cand, np.ones((3, 3))), np.ones((7, 7))); lab, n = ndi.label(cand); ic = LM[E['iris'], :2]; r0 = float(np.mean([np.hypot(*(LM[k, :2] - ic)) for k in E['irisR']]))
     ci, cj = int((ic[0] - X0) / PX), int((Y1 - ic[1]) / PX); li = lab[cj, ci] if lab[cj, ci] else (np.bincount(lab[lab > 0]).argmax() if n else 0); comp = ndi.binary_fill_holes(lab == li)
+    # (R166, the night clerk) A PATCH OF LIGHT PAINTED ON THE IRIS IN THE COLOUR OF SKIN is the eye's, not the lid's: it left a bite in the eye's piece, and the iris's rim was read along the
+    # bite. A bite with a mouth narrower than twice TALLNOTCH mm is closed; an eye without one keeps its outline
+    if NOTCH > 0: comp = ndi.binary_fill_holes(cv2.morphologyEx(np.pad(comp, 40).astype(np.uint8), cv2.MORPH_CLOSE, disk(NOTCH * 1000).astype(np.uint8))[40:-40, 40:-40] > 0) & seen
     okc = comp.sum(0) * PX > 0.0006; cols = np.where(okc)[0]; ia, ib = cols[0], cols[-1]; xa, xb = gxs[ia], gxs[ib]
     top = np.where(okc, gys[np.argmax(comp, 0)], np.nan); bot = np.where(okc, gys[nh - 1 - np.argmax(comp[::-1], 0)], np.nan)
     fillc = lambda v: np.interp(np.arange(nw), cols, v[cols]); sg = 0.0005 / PX; R = ndi.gaussian_filter1d(fillc(top), sg, mode='nearest'); B = ndi.gaussian_filter1d(fillc(bot), sg, mode='nearest'); Rg, Bg = R[None, :], B[None, :]
@@ -106,7 +110,7 @@ def measure(e, E):
     xs_ = gxs - cx; fitc = okc & (gxs > xa + 0.001) & (gxs < xb - 0.001) & (np.abs(xs_) > 0.85 * rI); B2 = B.copy()
     if fitc.sum() > 40:
         pc = np.polyfit(xs_[fitc] * 1000, B[fitc] * 1000, 3); inn = np.abs(xs_) < 1.05 * rI; B2 = np.where(inn, np.maximum(B, np.polyval(pc, xs_ * 1000) / 1000 - 0.0001), B); B2 = np.maximum(ndi.gaussian_filter1d(B2, 0.0004 / PX, mode='nearest'), B)
-    cc = int(np.clip((cx - X0) / PX, 0, nw - 1)); B0 = B; B = B2; M = dict(B0=B0, E=E, e=e, img=img, zb=zb, seen=seen, gxs=gxs, gys=gys, GX=GX, GY=GY, rgb=rgb, lum=lum, mx_=mx_, mn_=mn_, comp=comp, R=R, B=B, ia=ia, ib=ib, xa=xa, xb=xb, okc=okc, ic=ic, r0=r0, cx=cx, cy=cy, rI=rI, pts=q, irisM=irisM,
+    cc = int(np.clip((cx - X0) / PX, 0, nw - 1)); B0 = B; B = B2; M = dict(B0=B0, E=E, e=e, img=img, zb=zb, seen=seen, gxs=gxs, gys=gys, GX=GX, GY=GY, rgb=rgb, lum=lum, mx_=mx_, mn_=mn_, comp=comp, R=R, B=B, ia=ia, ib=ib, xa=xa, xb=xb, okc=okc, ic=ic, r0=r0, cx=cx, cy=cy, rI=rI, pts=q, irisM=irisM, free=how == 'free', fit=fit,
         T=T, X0=X0, Y1=Y1, nw=nw, nh=nh, zf=zf, cc=cc, h=float(R[cc] - B[cc]), din=float((xb - cx) if E['inner'] > 0 else (cx - xa)))
     print('eye', e, ': painted', mm(xb - xa), 'mm wide,', mm(M['h']), 'high at its iris (the lower lid\'s line carried', mm((B - B0).max()), 'mm over a dip); the iris by its rim (', len(q), 'of', len(pts), 'points,', how, '): radius', mm(rI), ', misfit', mm(fit), '; its centre', mm(cx - ic[0]), mm(cy - ic[1]), 'mm from the tool\'s,', mm(M['din']), 'from the inner corner; shown from', mm(B[cc] - cy), 'to', mm(R[cc] - cy), ':', round(M['h'] / (2 * rI) * 100), '% of it')
     if CHK:                                             # (R143) what lies at each corner: the painted corner against the tool's, and the skin's height along the corner's own row, from 4 mm inside it to 6 mm past it, against the plate 2 mm inside
@@ -116,11 +120,28 @@ def measure(e, E):
                   ' '.join('%.1f:%.2f' % (d_ * 1000, (zb[jr, col(xc_ + sg_ * d_)] - z0_) * 1000) for d_ in np.arange(-0.004, 0.0061, 0.001)))
     return M
 MS = [measure(e, E) for e, E in enumerate(EY)]
+# (R166, the night clerk: TALLROUND) A PERSON'S TWO IRISES ARE ONE SIZE. Where one is read whole by its rim and the other's rim is spoilt (a bite of white in its foot, a patch of light at its side: no
+# free circle through it), the second is found again with the first one's radius, the points that lie off the circle left out: with a radius that was not its own its centre was a millimetre out
+def spoilt(MS):
+    for a, b in ((0, 1), (1, 0)):
+        A, M = MS[a], MS[b]
+        if A['free'] and not M['free'] and len(M['pts']) >= 20:
+            q = M['pts']; s_ = M['ic'][:2] + np.array([0, 0.0015])
+            for _ in range(4): d_ = lambda c_, q=q: np.hypot(q[:, 0] - c_[0], q[:, 1] - c_[1]) - A['rI']; s_ = least_squares(d_, s_, loss='soft_l1', f_scale=0.0001).x; r_ = np.abs(np.hypot(M['pts'][:, 0] - s_[0], M['pts'][:, 1] - s_[1]) - A['rI']); q = M['pts'][r_ < 0.00025] if (r_ < 0.00025).sum() >= 14 else q
+            if len(q) >= 14 and np.hypot(s_[0] - M['ic'][0], s_[1] - M['ic'][1]) < 0.0035 and float(np.sqrt(np.mean(d_(s_) ** 2))) < 0.00015:
+                M['cx'], M['cy'], M['rI'] = float(s_[0]), float(s_[1]), A['rI']; M['cc'] = int(np.clip((M['cx'] - M['X0']) / PX, 0, M['nw'] - 1)); M['h'] = float(M['R'][M['cc']] - M['B'][M['cc']]); M['din'] = float((M['xb'] - M['cx']) if M['E']['inner'] > 0 else (M['cx'] - M['xa'])); M['free'] = True
+                print('eye', b, ': its iris found again with the other one\'s radius', mm(A['rI']), 'on', len(q), 'of', len(M['pts']), 'points; centre', mm(M['cx'] - M['ic'][0]), mm(M['cy'] - M['ic'][1]), 'mm from the tool\'s;', mm(M['h']), 'high at it')
+if ROUND:
+    spoilt(MS); bad_ = [e for e, M in enumerate(MS) if not (M['free'] or M['fit'] < 0.0006)]      # (Ryan's, painted a little pointed at the foot, lie 0.34 mm off their circles and are laid as they always were; the night clerk's misread one lay 1.9 off, Grace's egg-shaped 1.6)
+    for M in MS: M['round'] = M['free'] or M['fit'] < 0.0003
+    if bad_:                                            # (an iris laid by a circle that is not its own came out with a bite of white in its foot: never silently)
+        print('STOPPED: the iris of eye', ' and '.join(str(e) for e in bad_), 'could not be found by its rim (the best circle lies', ' and '.join(str(mm(MS[e]['fit'])) for e in bad_), 'mm off it): it is painted too far from round, or its paint is too coarse. A finer sheet, or that iris mended in the paint first'); sys.exit(3)
 if os.environ.get('TALLMEASURE'): sys.exit(0)
 # ONE MEASURE FOR BOTH
 Ht = float(np.mean([M['h'] for M in MS])) + LIFT; rs = float(np.mean([M['rI'] for M in MS])); din = float(np.mean([M['din'] for M in MS]))
 print('both eyes to one measure:', mm(Ht), 'mm high at the iris; the iris', mm(2 * rs), 'mm across, its foot', mm(FOOT), 'under the lower lid, its top', mm(2 * rs - Ht - FOOT), 'under the upper,', mm(din), 'from the inner corner')
-def paint(M):
+RINGS = None
+def paint(M, probe=False):
     e, E = M['e'], M['E']; img, zb, seen, gxs, gys, GX, GY, rgb, lum, mx_, mn_, comp, R, B, ia, ib, xa, xb, ic, cx, cy, rI, X0, Y1, nw, nh = (M[k] for k in 'img zb seen gxs gys GX GY rgb lum mx_ mn_ comp R B ia ib xa xb ic cx cy rI X0 Y1 nw nh'.split())
     Rg, Bg = R[None, :], B[None, :]; cc = M['cc']; sc = rs / rI; B0 = M['B0']; dip = (B - B0)[None, :]
     if dip.max() > 1e-5:                                # the lid's own skin drawn up into the dip (a slide straight up, running out 2.5 mm under the line)
@@ -132,7 +153,7 @@ def paint(M):
     uu = np.clip((gxs - xa) / (xb - xa), 0, 1); arch = np.sin(np.pi * uu) ** 1.25; L1 = (Ht - (R[c2] - B[c2])) / max(arch[c2], 0.5); R2 = R + L1 * arch
     R2 = np.where(np.abs(gxs - nx) < rs * 0.55, np.minimum(R2, np.maximum(ny + rs - 0.0017, R)), R2); R2a = R2
     # (R143) how far the finished paint will be drawn out sideways at each place (nothing of the iris; the corners by dLo and dHi): said here, before the edge is shaped
-    dLo, dHi = (WIDEO, WIDEI) if E['inner'] > 0 else (WIDEI, WIDEO); aLo, aHi = nx - rs - 0.0003, nx + rs + 0.0003
+    kw_ = WIDES[e] if WIDES else 1.0; dLo, dHi = (WIDEO * kw_, WIDEI * kw_) if E['inner'] > 0 else (WIDEI * kw_, WIDEO * kw_); aLo, aHi = nx - rs - 0.0003, nx + rs + 0.0003
     def one(s_, c_, d_, room):                          # how far the paint s_ metres out from the iris's side goes: c_ the corner's own distance, d_ what the corner goes out by
         if d_ <= 0: return np.zeros_like(s_)
         run = min(max(0.004, 5 * d_), room - c_ - 0.0015); t_ = np.clip(s_ / c_, 0, 1)
@@ -156,6 +177,7 @@ def paint(M):
         w = good & (bins == k)
         if w.sum() >= 10: q_ = src[w]; o_ = np.argsort(q_.sum(1)); prof[k] = q_[o_[int(0.2 * len(o_)):max(int(0.6 * len(o_)), int(0.2 * len(o_)) + 1)]].mean(0)
     okp = ~np.isnan(prof[:, 0]); prof = np.stack([np.interp(np.arange(nb), np.where(okp)[0], prof[okp, c_]) for c_ in range(3)], 1); prof = ndi.gaussian_filter1d(prof, 1.2, axis=0, mode='nearest'); Pd = prof[bins]
+    if probe: return np.stack([np.interp(np.linspace(0, 1, 101) * rI, (np.arange(nb) + 0.5) * 0.00008, prof[:, c_]) for c_ in range(3)], 1)
     mj = np.clip(np.round((Y1 - (2 * cy - GY)) / PX - 0.5).astype(int), 0, nh - 1); ii = np.broadcast_to(np.arange(nw)[None], (nh, nw)); mirror = src[mj, ii]; mok = good[mj, ii] & (GY > cy + 0.0001)
     # (the ring's colour by its distance from the centre carries the LIGHT; the lower half laid over the centre line gives only its fibres: laid whole, the lit side of the
     #  lower half stood over the centre as a pale band with a straight foot)
@@ -164,7 +186,19 @@ def paint(M):
     jn = comp & (GY < ysg) & (GY > ysg - 0.0006) & (dI < rI - 0.0003); la = np.where(jn, img.mean(2), 0).sum(0); lb = np.where(jn, synth.mean(2), 0).sum(0); gcol = np.where(jn.sum(0) > 3, la / np.maximum(lb, 1e-3), 1.0)
     gcol = ndi.gaussian_filter1d(np.clip(gcol, 0.6, 1.25), 0.0006 / PX, mode='nearest'); synth = synth * (1 + (gcol[None, :] - 1) * (1 - smo((GY - ysg) / 0.0015)))[..., None]
     wo = comp * smo((ysg - 0.0001 - GY) / 0.0005) * smo((GY - Bg - 0.0002) / 0.0004); wo = np.maximum(wo, cv2.GaussianBlur(ndi.binary_dilation(keep, disk(0.30)).astype(np.float32), (0, 0), 1.5))[..., None]
-    patch = img * wo + synth * (1 - wo); aI = smo((rI + 0.00055 - dI) / 0.0005).astype(np.float32)
+    if M.get('round'):
+        # (a bite of the white or of the lid in the iris, reaching in from outside its rim: the ring's own colour there; a light painted inside the ring is kept)
+        lp = np.interp(dI, (np.arange(nb) + 0.5) * 0.00008, (prof[:, ::-1] / 255.0) @ [0.299, 0.587, 0.114]); lw = float(np.median(lum[good & (dI > rI + 0.0006)])) if (good & (dI > rI + 0.0006)).sum() > 50 else 0.7
+        pal = seen & (dI < rI + 0.0006) & (GY < Rg - 0.0002) & (lum > lp + 0.35 * np.maximum(lw - lp, 0.05)); labb, nbb = ndi.label(pal); out_ = np.unique(labb[pal & (dI > rI + 0.0002)]); bite = np.isin(labb, out_[out_ > 0]) & (dI < rI - 0.00005)
+        if bite.any(): bw = np.clip(cv2.GaussianBlur(ndi.binary_dilation(bite, disk(0.22)).astype(np.float32), (0, 0), 0.0001 / PX) * 1.3, 0, 1)[..., None]; wo = wo * (1 - bw); print('eye', e, ': a bite of', round(float(bite.sum()) * PX * PX * 1e6, 2), 'sq mm in the iris\'s rim painted as its ring is')
+        # (along the lower lid the ring laid there takes the light of the paint kept just over it: a ring lit from the side was drawn as a pale band along the lid)
+        jb = comp & (wo[..., 0] > 0.9) & (GY > Bg + 0.0005) & (GY < Bg + 0.0014) & (dI < rI - 0.0003); la = np.where(jb, img.mean(2), 0).sum(0); lb = np.where(jb, synth.mean(2), 0).sum(0); kb_ = jb.sum(0) > 3
+        if kb_.sum() > 10: gb = ndi.gaussian_filter1d(np.interp(np.arange(nw), np.where(kb_)[0], np.clip(la[kb_] / np.maximum(lb[kb_], 1e-3), 0.45, 1.25)), 0.0004 / PX, mode='nearest'); synth = synth * (1 + (gb[None, :] - 1) * (1 - smo((GY - Bg - 0.0009) / 0.0010)))[..., None]
+    patch = img * wo + synth * (1 - wo)
+    if RINGS is not None:
+        # (and its colour: a person's two irises are one colour, each ring brought to the mean of the two; the lights and the fibres painted in each are its own)
+        t_ = dI / rI; k_ = np.stack([np.interp(t_, np.linspace(0, 1, 101), np.clip(RINGS[2][:, c_] / np.maximum(RINGS[e][:, c_], 4), 0.6, 1.7)) for c_ in range(3)], 2); patch = np.clip(patch * (1 + (k_ - 1) * smo((rI - 0.0001 - dI) / 0.0004)[..., None]), 0, 255)
+    aI = smo((rI + 0.00055 - dI) / 0.0005).astype(np.float32)
     # ...laid where it belongs, at the one size: each place of the new eye reads the iris at the same place from its centre
     qi = ((cx + (GX - nx) / sc - X0) / PX - 0.5).astype(np.float32); qj = ((Y1 - (cy + (GY - ny) / sc)) / PX - 0.5).astype(np.float32)
     irisN = cv2.remap(patch.astype(np.float32), qi, qj, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); aN = cv2.remap(aI, qi, qj, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)[..., None]
@@ -237,6 +271,7 @@ def paint(M):
         for i_ in dict.fromkeys(E['up'] + E['lo']):
             x_ = float(wide(LMo[i_, 0], LMo[i_, 1])); jj, i2 = int(np.clip((Y1 - LMo[i_, 1]) / PX, 0, nh - 1)), int(np.clip((x_ - X0) / PX, 0, nw - 1)); LMo[i_, 0] = x_
             if zb[jj, i2] > -8: LMo[i_, 2] = zb[jj, i2] - float(push(np.array([x_]), np.array([LMo[i_, 1]]), np.array([zb[jj, i2]]))[0])
+if ROUND and all(M['round'] for M in MS): RINGS = [paint(M, probe=True) for M in MS]; RINGS.append((RINGS[0] + RINGS[1]) / 2); print('the two irises\' rings brought to one colour: light', ' and '.join('%.0f' % q_[20:90].mean() for q_ in RINGS[:2]), 'to', round(float(RINGS[2][20:90].mean())))
 for M in MS: paint(M)
 # the normals of what moved, from the new shape (points at one place are one point: a paint seam is not a crease)
 mv = np.abs(Pn[:, 2] - P[:, 2]) > 1e-6; nor = D['nor'].astype(np.float32).copy()

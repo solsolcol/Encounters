@@ -33,21 +33,11 @@ const her = () => p.evaluate(() => { const P = window.__enc.stage.dbg.cast.chery
 const spots = () => p.evaluate(() => Object.fromEntries(window.__enc.stage.hotspots.map(h => [h.id, !!(h.enabled ? h.enabled() : true)])));
 const run = async (name, fn) => { if (!wants(name)) return; try { await fn(); } catch (e) { ok(name, false, 'threw ' + String(e).slice(0, 300)); } };
 
-await run('step', async () => {
-  await to('ask:H,P', ['decide']); const back = await box('#stepBack'); await press(back.x, back.y); const up = await until(() => window.__enc.getState() === 'play', null, 20000); await sleep(600);
-  await p.evaluate(() => { const E = window.__enc; E.yaw.rotation.y += Math.PI; E.pitch.rotation.x = 0.2; }); await sleep(900);
-  const badge = await box('#interact'); await p.screenshot({ path: OUT + '/step.png' });
-  if (PHONE) { if (badge) await press(badge.x, badge.y); } else await p.keyboard.press('e');
-  const again = await until(() => window.__enc.getState() === 'decide', null, 20000);
-  let click = null; if (!PHONE && again) { await sleep(1200); const c = await box('#stepBack'); await press(c.x, c.y); await until(() => window.__enc.getState() === 'play', null, 20000); await sleep(500);
-    await p.evaluate(() => { window.__enc.yaw.rotation.y += 2.2; }); await sleep(500); await p.mouse.click(640, 420); await sleep(700); if (await p.evaluate(() => window.__enc.getState()) === 'play') await p.mouse.click(640, 420); click = await until(() => window.__enc.getState() === 'decide', null, 15000); }
-  /* (under the pointer's lock a click has no cursor and takes the lock alone: E is the way in, as the badge says, in every chapter. Asked only where the pointer is free) */
-  const locked = await p.evaluate(() => !!document.pointerLockElement); ok('step', up && !!badge && again && (locked || click !== false), { up, badge: !!badge, again, click, locked }); });
 await run('solid', async () => {
   await to('hers:P', ['play']); const h0 = await her(); await place(h0.x - 1.7, h0.z, -Math.PI / 2); await sleep(400);
   let least = 9; const t1 = Date.now(); if (!PHONE) await p.keyboard.down('w');
   while (Date.now() - t1 < 9000) { const d = await p.evaluate(() => { const E = window.__enc, P = E.stage.dbg.cast.cheryl.group.position; return Math.hypot(E.yaw.position.x - P.x, E.yaw.position.z - P.z); }); least = Math.min(least, d); await sleep(120); }
-  if (!PHONE) await p.keyboard.up('w'); const s = await spots(); ok('solid', least > 0.3 && least < 1.5 && s.hCase && s.hTable && s.hWindow, { least: +least.toFixed(2), hCase: s.hCase, hTable: s.hTable, hWindow: s.hWindow }); });
+  if (!PHONE) await p.keyboard.up('w'); const s = await spots(); ok('solid', least > 0.3 && least < 0.8 && s.hCase && s.hTable && s.hWindow, { least: +least.toFixed(2), hCase: s.hCase, hTable: s.hTable, hWindow: s.hWindow }); });
 await run('marks', async () => {
   await to('hers:P', ['play']); const R = await p.evaluate(() => { const q = (r) => { const R = window.__enc.stage.dbg.rooms[r]; return { x: R.X(-0.8), z: (R.Z(0) + R.Z(R.W)) / 2, xi: R.X(4.6), za: R.Z(0), zb: R.Z(R.W) }; }; return { a: q('r914'), b: q('r916') }; });
   await place(R.b.x, R.b.z, -Math.PI / 2); await sleep(500); const cor = await spots(); const wall = Math.abs(R.a.za - R.b.za) < Math.abs(R.a.zb - R.b.za) ? R.a.za : R.a.zb;
@@ -59,6 +49,17 @@ await run('vision', async () => {
     const on = await until((id) => { const h = window.__enc.stage.hotspots.find(h => h.id === id); return h && h.enabled(); }, id, 60000); await p.evaluate((id) => window.__enc.stage.hotspots.find(h => h.id === id).onInteract(), id);
     const film = await until(() => window.__enc.getState() === 'cine', null, 60000); await until(() => window.__enc.getState() === 'play', null, 240000); await sleep(600); const h = await her(); out.push({ id, on, film, vis: h.vis, off: +Math.hypot(h.x - h0.x, h.z - h0.z).toFixed(3) }); await p.screenshot({ path: OUT + '/after-' + id + '.png' }); }
   ok('vision', out.every(o => o.on && o.film && o.vis && o.off < 0.05), out); });
+/* (the question's cases after her room's: the question roots him where he stands, and a jump back from it, which play never makes, kept the root) */
+await run('step', async () => {
+  await to('ask:H,P', ['decide']); const back = await box('#stepBack'); await press(back.x, back.y); const up = await until(() => window.__enc.getState() === 'play', null, 20000); await sleep(600);
+  await p.evaluate(() => { const E = window.__enc; E.yaw.rotation.y += Math.PI; E.pitch.rotation.x = 0.2; }); await sleep(900);
+  const badge = await box('#interact'); await p.screenshot({ path: OUT + '/step.png' });
+  if (PHONE) { if (badge) await press(badge.x, badge.y); } else await p.keyboard.press('e');
+  const again = await until(() => window.__enc.getState() === 'decide', null, 20000);
+  let click = null; if (!PHONE && again) { await sleep(1200); const c = await box('#stepBack'); await press(c.x, c.y); await until(() => window.__enc.getState() === 'play', null, 20000); await sleep(500);
+    await p.evaluate(() => { window.__enc.yaw.rotation.y += 2.2; }); await sleep(500); await p.mouse.click(640, 420); await sleep(700); if (await p.evaluate(() => window.__enc.getState()) === 'play') await p.mouse.click(640, 420); click = await until(() => window.__enc.getState() === 'decide', null, 15000); }
+  /* (under the pointer's lock a click has no cursor and takes the lock alone: E is the way in, as the badge says, in every chapter. Asked only where the pointer is free) */
+  const locked = await p.evaluate(() => !!document.pointerLockElement); ok('step', up && !!badge && again && (locked || click !== false), { up, badge: !!badge, again, click, locked }); });
 await run('skip', async () => {
   await to('ask:H,P,3', ['decide']); const s0 = await p.evaluate(() => ({ s: window.__enc.kit.stat('sanity'), best: localStorage.getItem('mz.e5c5.nightBest') }));
   const C = await p.evaluate(() => { const r = document.querySelector('#choices button, .choice').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }); await press(C.x, C.y);

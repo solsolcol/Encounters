@@ -20,7 +20,7 @@ const T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).to
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const shot = async (n) => { await p.screenshot({ path: OUT + '/' + n + '.png' }); log('shot', n); };
 const info = () => p.evaluate(() => { const S = window.__enc.stage; return { st: window.__enc.getState(), ...S.info().story }; });
-await p.goto(PAGE + '?ch=e5c5', { waitUntil: 'load', timeout: 300000 });
+await p.goto(PAGE + '?ch=e5c5', { waitUntil: 'load', timeout: 2400000 });
 await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000 });
 await p.evaluate(() => document.getElementById('startBtn').click());
 /* the opening: pictures of it as it plays, then skipped */
@@ -36,7 +36,7 @@ const at = async (x, y) => { if (PHONE) await p.touchscreen.tap(x, y); else awai
 const box = (sel) => p.evaluate((sel) => { const el = document.querySelector(sel), r = el && el.getBoundingClientRect(); return r && r.width > 0 ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; }, sel);
 /* THE NIGHT's card: its briefing up, read, START pressed */
 const card = async (name) => {
-  await p.waitForFunction(() => { const d = window.__enc.kitDebug().event; return !!(d && d.briefing); }, null, { timeout: 300000, polling: 300 });
+  await p.waitForFunction(() => { const d = window.__enc.kitDebug().event; return !!(d && d.briefing); }, null, { timeout: 2400000, polling: 300 });
   await sleep(1200); await shot(name);
   const B = await box('#evBtn'); await at(B.x, B.y); log('START pressed', name);
   await p.waitForFunction(() => !window.__enc.kitDebug().event, null, { timeout: 60000, polling: 200 });
@@ -55,7 +55,7 @@ const herState = () => p.evaluate(() => {
     if (ua && fa) { ua.getWorldPosition(a); fa.getWorldPosition(b); out[side] = +(b.sub(a).normalize().angleTo(down) * 180 / Math.PI).toFixed(1); } }
   return out; });
 const choose = async (name, how) => {
-  await p.waitForFunction(() => { const el = document.getElementById('evPick'); return el && !el.classList.contains('hide'); }, null, { timeout: 300000, polling: 200 });
+  await p.waitForFunction(() => { const el = document.getElementById('evPick'); return el && !el.classList.contains('hide'); }, null, { timeout: 2400000, polling: 200 });
   log(name, 'cheryl', JSON.stringify(await herState()));
   await sleep(900); await shot(name);
   log(name, 'cheryl', JSON.stringify(await herState()));
@@ -125,25 +125,25 @@ if (G) await glimpse('g1', 'glimpse1');
 await press('curtains'); await sleep(2500); await shot('curtains');
 await press('switch'); await sleep(2500); await shot('lamps');
 /* the banging: he is put by the mirror's left side once it has begun (the first blow, then within a metre) */
-await p.waitForFunction(() => { const s = window.__enc.stage.info().story; return s.room && s.room.banging; }, null, { timeout: 300000, polling: 300 });
+await p.waitForFunction(() => { const s = window.__enc.stage.info().story; return s.room && s.room.banging; }, null, { timeout: 2400000, polling: 300 });
 await sleep(4000);
 await p.evaluate(() => { const E = window.__enc, P = E.stage.plan.SPOT.bang; E.yaw.position.set(P.x - 0.4, 1.62, P.z + 0.7); E.yaw.rotation.y = 0.5; });
 await sleep(1500); await shot('mirror914');
 await choose('choose1', CH1);
-await press('door914', 300000);
+await press('door914', 2400000);
 await p.waitForFunction(() => window.__enc.getState() === 'cine', null, { timeout: 60000, polling: 200 }).catch(() => {});
 await sleep(3500); await shot('knock-a');
 await choose('choose2', CH2);
 await p.waitForFunction(() => window.__enc.getState() === 'cine', null, { timeout: 60000, polling: 200 }).catch(() => {});
 await sleep(3000); await shot('knock-b');
-await p.waitForFunction(() => window.__enc.getState() === 'play' && window.__enc.stage.info().phase === 'hers', null, { timeout: 300000, polling: 300 });
+await p.waitForFunction(() => window.__enc.getState() === 'play' && window.__enc.stage.info().phase === 'hers', null, { timeout: 2400000, polling: 300 });
 await sleep(1500); await shot('hers');
 if (G) { await glimpse('g2', 'glimpse2'); await glimpse('g3', 'glimpse3'); }
-for (const id of ['hCase', 'hTable', 'hWindow']) await press(id, 300000);
-await p.waitForFunction(() => window.__enc.getState() === 'cine', null, { timeout: 300000, polling: 200 }).catch(() => {});
+for (const id of ['hCase', 'hTable', 'hWindow']) await press(id, 2400000);
+await p.waitForFunction(() => window.__enc.getState() === 'cine', null, { timeout: 2400000, polling: 200 }).catch(() => {});
 await sleep(4000); await shot('mirror-a');
 await sleep(6000); await shot('mirror-b');
-await p.waitForFunction(() => window.__enc.getState() === 'decide', null, { timeout: 300000, polling: 300 });
+await p.waitForFunction(() => window.__enc.getState() === 'decide', null, { timeout: 2400000, polling: 300 });
 await sleep(1500); await shot('decide');
 log('decide:', await p.evaluate(() => document.getElementById('decide').innerText.replace(/\s+/g, ' ').slice(0, 500)));
 const bt = await p.evaluate((i) => { const B = [...document.querySelectorAll('#choices button.choice')], r = B[i] && B[i].getBoundingClientRect(); return r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; }, 'ABCD'.indexOf(K));
