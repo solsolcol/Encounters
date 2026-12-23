@@ -337,6 +337,12 @@ def tongue():
 add(tongue())
 import os
 LASHK = float(os.environ.get('LASH', '1')); nMouth = sum(len(v) for v in MV); LASH = []                # (LASH=0.5: a man's, short)
+# (R138, 23 Dec 2026, of Master Zavier: "He also looks like he dont have eyelashes. Add eyelashes but make sure they look softened". A man's lashes at half length, 0.2 mm
+#  across and thirty to an eye, are under a pixel at every distance the game shows a face from: nothing is seen of them. Lashes that are SEEN and soft are many soft hairs lying
+#  over one another, darkest at their roots: LASHN times as many, each LASHW times as wide, its paint LASHA as strong; the line of their roots LASHLINE as deep, LASHLA as strong.
+#  Each 1 unless told: the faces made before these were are made as they were, to the last number)
+LASHN, LASHW, LASHA, LASHLINE, LASHLA = (float(os.environ.get(k_, '1')) for k_ in ('LASHN', 'LASHW', 'LASHA', 'LASHLINE', 'LASHLA'))
+LASHENDS = float(os.environ.get('LASHENDS', '0.03'))      # (how far in from each painted corner the line of the roots begins, as a share of the eye's width: at 0.03 it runs out to both corners as a hair's line, a drawn flick where the edge falls steeply)
 rs = np.random.RandomState(7)
 # THE LASHES SIT ON THE PAINTED EDGE OF THE EYE, AND ARE SOFT (22 Dec 2026, Chad, R123 of docs/V33.0-E5C5-PLAN.md: "his eyelashes is not mounted at the right spot, its too high and
 # too low, and you need to soften the look of the lashes"). They were rooted on the line the face tool finds for the upper lid (E['U']). On a generated face that line is not where the
@@ -440,8 +446,8 @@ def lidSheets(ES):
     # THE CARDS' PAINT: left, a hair (dark brown at its root, paler and fading out to its tip, soft at both sides); beside it, the line of their roots (soft at both edges).
     # Brown, never black: the skin's own dark, a third of the lid's tone
     dark = tone * np.array([0.30, 0.27, 0.26]); pale = tone * np.array([0.62, 0.56, 0.52]); hh, hw = 24, 56; a_ = np.linspace(0, 1, hh)[:, None]; b_ = np.linspace(0, 1, hw)[None]
-    hair = np.dstack([np.broadcast_to((dark[None, None] * (1 - a_[..., None]) + pale[None, None] * a_[..., None]), (hh, hw, 3)), np.broadcast_to(0.92 * (1 - a_) ** 0.7 * smo(np.minimum(b_, 1 - b_) / 0.42), (hh, hw))])
-    line = np.dstack([np.broadcast_to(dark[None, None], (hh, hw, 3)), np.broadcast_to(0.85 * smo(np.minimum(a_, 1 - a_) / 0.45) * np.ones((1, hw)), (hh, hw))])
+    hair = np.dstack([np.broadcast_to((dark[None, None] * (1 - a_[..., None]) + pale[None, None] * a_[..., None]), (hh, hw, 3)), np.broadcast_to(0.92 * LASHA * (1 - a_) ** 0.7 * smo(np.minimum(b_, 1 - b_) / 0.42), (hh, hw))])
+    line = np.dstack([np.broadcast_to(dark[None, None], (hh, hw, 3)), np.broadcast_to(0.85 * LASHLA * smo(np.minimum(a_, 1 - a_) / 0.45) * np.ones((1, hw)), (hh, hw))])
     band = np.zeros((LA.CB, 128, 4)); band[:, :64] = np.pad(hair, ((4, 4), (4, 4), (0, 0)), mode='edge'); band[:, 64:] = np.pad(line, ((4, 4), (4, 4), (0, 0)), mode='edge'); band[:4, :, 3] = 0; band[28:, :, 3] = 0
     P8, D8 = LA.sheets(S, band); _I3.fromarray(P8, 'RGBA').save(outP); _I3.fromarray(D8, 'RGB').save(outD); print('the lids as paint:', outP, P8.shape[1], 'x', P8.shape[0], 'and', outD, D8.shape[1], 'x', D8.shape[0])
     if os.environ.get('LIDPREVIEW'): _I3.fromarray((np.clip(np.vstack([LA.composite(P8, D8, S['base'], b) for b in (0.0, 0.14, 0.4, 0.7, 1.0)]), 0, 1) * 255 + 0.5).astype(np.uint8)).save(os.environ['LIDPREVIEW']); print('   seen straight on, without light (open, 14 %, 40 %, 70 %, shut):', os.environ['LIDPREVIEW'])
@@ -449,17 +455,17 @@ def lashes(E):                                         # the open eye's: the sof
     S_ = E['shell']; xg, yr, zr, xa, xb = S_['xg'], S_['top'], S_['zr'], S_['xa'], S_['xb']; wE = xb - xa; V, UVl, T, RX, BD = [], [], [], [], []; BW, Hh, y0 = LB['BW'], LB['H'], LB['y0']
     hu = lambda a: (4 + a * 56 + 0.5) / BW; hv = lambda b: (y0 + 4 + b * 23 + 0.5) / Hh; lu = lambda a: (64 + 4 + a * 56 + 0.5) / BW
     # the line first (it is drawn under the hairs): half a millimetre deep with its soft edges, thinning to nothing at both corners
-    xs = np.linspace(xa + 0.03 * wE, xb - 0.03 * wE, 34)
+    xs = np.linspace(xa + LASHENDS * wE, xb - LASHENDS * wE, 34)
     for i, x in enumerate(xs):
-        y, z = float(np.interp(x, xg, yr)), float(np.interp(x, xg, zr)); tk = 0.5 * 0.00052 * float(np.clip(min(x - xa, xb - x) / (0.16 * wE), 0, 1)) ** 0.7
+        y, z = float(np.interp(x, xg, yr)), float(np.interp(x, xg, zr)); tk = 0.5 * 0.00052 * LASHLINE * float(np.clip((min(x - xa, xb - x) - (LASHENDS - 0.03) * wE) / (0.16 * wE), 0, 1)) ** 0.7
         V += [np.array([x, y - tk, z + 0.00008]), np.array([x, y + tk, z + 0.00020])]; UVl += [[lu(i / 33), hv(0)], [lu(i / 33), hv(1)]]; RX += [x] * 2; BD += [np.zeros(3)] * 2
     for i in range(len(xs) - 1): a, b, c_, d_ = 2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 3; T += [[a, c_, b], [b, c_, d_]]
-    n = int(40 * min(1.0, 0.45 + 0.55 * LASHK)); outer = E['s']; nrm = lambda d: np.asarray(d, float) / np.linalg.norm(d)
+    n = int(40 * min(1.0, 0.45 + 0.55 * LASHK) * LASHN); outer = E['s']; nrm = lambda d: np.asarray(d, float) / np.linalg.norm(d)
     for i in range(n):
         u = (i + 0.5 + rs.uniform(-0.35, 0.35)) / n; u = 0.08 + 0.86 * u; x = xa + wE * u; o_ = u if outer > 0 else 1 - u      # 0 at the nose's side, 1 at the ear's
         root = np.array([x, float(np.interp(x, xg, yr)), float(np.interp(x, xg, zr)) + 0.00024])
         L = LASHK * (3.2 + 2.9 * o_ ** 0.8 - 1.0 * np.clip((o_ - 0.92) / 0.08, 0, 1)) * mm * rs.uniform(0.78, 1.08) * (0.6 + 0.4 * np.clip(o_ / 0.12, 0, 1)) * (0.55 + 0.45 * np.clip(min(u, 1 - u) / 0.14, 0, 1)); fan = outer * (o_ - 0.42) * 0.95 + rs.uniform(-0.12, 0.12)
-        d0, d1 = nrm([fan * 0.8, 0.10, 1.0]), nrm([fan, 0.95, 0.55]); e0, e1 = nrm([fan * 0.8, -0.70, 0.66]), nrm([fan, -0.93, 0.34]); sx = np.array([0.00021, 0, 0])      # (a hair is 0.4 mm of paint across, soft at both sides: about 0.2 mm seen)
+        d0, d1 = nrm([fan * 0.8, 0.10, 1.0]), nrm([fan, 0.95, 0.55]); e0, e1 = nrm([fan * 0.8, -0.70, 0.66]), nrm([fan, -0.93, 0.34]); sx = np.array([0.00021 * LASHW, 0, 0])      # (a hair is 0.4 mm of paint across, soft at both sides: about 0.2 mm seen)
         mid = d0 * L * 0.42; tip = mid + d1 * L * 0.60; mids = e0 * L * 0.42; tips = mids + e1 * L * 0.60          # (from its root: with the eye open; and as it hangs with the lid shut)
         k = len(V); V += [root - sx, root + sx, root + mid - sx * 0.7, root + mid + sx * 0.7, root + tip]; BD += [np.zeros(3), np.zeros(3), mids - mid, mids - mid, tips - tip]
         UVl += [[hu(0), hv(0)], [hu(1), hv(0)], [hu(0.15), hv(0.42)], [hu(0.85), hv(0.42)], [hu(0.5), hv(1)]]; T += [[k, k + 1, k + 2], [k + 1, k + 3, k + 2], [k + 2, k + 3, k + 4]]; RX += [x] * 5
