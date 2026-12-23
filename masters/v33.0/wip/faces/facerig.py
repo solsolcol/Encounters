@@ -500,7 +500,7 @@ def lidLift(ES):
     gy, gx = np.gradient(gaussian_filter(Hs, 0.5 * sg), 1 / K); nf = np.dstack([-gx, gy, np.ones((H, W))]); nf /= np.linalg.norm(nf, axis=2, keepdims=True)          # (rows run DOWN the face: a height that grows with the row grows downward)
     def at(F_, x, y):                                  # a field read at places on the face
         c = np.stack([(Y1 - y) * K - 0.5, (x - X0) * K - 0.5]); return map_coordinates(F_, c, order=1, mode='nearest')
-    global HSHUT; HSHUT = lambda x, y: at(Hs, np.asarray(x, float), np.asarray(y, float))      # (the height of the shut lid at a place: the lashes ride on it)
+    global HSHUT, HOPEN; HSHUT, HOPEN = (lambda x, y: at(Hs, np.asarray(x, float), np.asarray(y, float))), (lambda x, y: at(H0, np.asarray(x, float), np.asarray(y, float)))      # (the height of the shut lid at a place, and of the open eye: the lashes ride between them)
     zw = np.zeros(nu); zw[inv] = A['pos'][:, 2]; x, y = U[:, 0], U[:, 1]; inr = fru & (x > X0) & (x < X1) & (y > Y0) & (y < Y1) & (free & used); w = np.where(inr, at(wz, x, y), 0.0)
     dz = np.where(w > 0.02, np.clip(at(Hs, x, y) - zw, 0, 0.0060), 0.0); MD[:, mi['blink'], 2] = dz
     ncl = np.stack([at(nf[..., c], x, y) for c in range(3)], 1)
@@ -529,13 +529,13 @@ def lidSheets(ES):
     P8, D8 = LA.sheets(S, band); _I3.fromarray(P8, 'RGBA').save(outP); _I3.fromarray(D8, 'RGB').save(outD); print('the lids as paint:', outP, P8.shape[1], 'x', P8.shape[0], 'and', outD, D8.shape[1], 'x', D8.shape[0])
     if os.environ.get('LIDPREVIEW'): _I3.fromarray((np.clip(np.vstack([LA.composite(P8, D8, S['base'], b) for b in (0.0, 0.14, 0.4, 0.7, 1.0)]), 0, 1) * 255 + 0.5).astype(np.uint8)).save(os.environ['LIDPREVIEW']); print('   seen straight on, without light (open, 14 %, 40 %, 70 %, shut):', os.environ['LIDPREVIEW'])
 def lashes(E):                                         # the open eye's: the soft line of their roots along the lid's edge, and each hair a blade of three triangles, up and out, longer to the outer corner
-    S_ = E['shell']; xg, yr, zr, xa, xb = S_['xg'], S_['top'], S_['zr'], S_['xa'], S_['xb']; wE = xb - xa; V, UVl, T, RX, EL, ES_ = [], [], [], [], [], []; re_ = np.random.RandomState(31); BW, Hh, y0 = LB['BW'], LB['H'], LB['y0']
+    S_ = E['shell']; xg, yr, zr, xa, xb = S_['xg'], S_['top'], S_['zr'], S_['xa'], S_['xb']; wE = xb - xa; V, UVl, T, RX, EL, ES_, EX_ = [], [], [], [], [], [], []; re_ = np.random.RandomState(31); BW, Hh, y0 = LB['BW'], LB['H'], LB['y0']
     hu = lambda a: (4 + a * 56 + 0.5) / BW; hv = lambda b: (y0 + 4 + b * 23 + 0.5) / Hh; lu = lambda a: (64 + 4 + a * 56 + 0.5) / BW
     # the line first (it is drawn under the hairs): half a millimetre deep with its soft edges, thinning to nothing at both corners
     xs = np.linspace(xa + LASHENDS * wE, xb - LASHENDS * wE, 34)
     for i, x in enumerate(xs):
         y, z = float(np.interp(x, xg, yr)), float(np.interp(x, xg, zr)); tk = 0.5 * 0.00052 * LASHLINE * float(np.clip((min(x - xa, xb - x) - (LASHENDS - 0.03) * wE) / (0.16 * wE), 0, 1)) ** 0.7
-        V += [np.array([x, y - tk, z + 0.00008]), np.array([x, y + tk, z + 0.00020])]; UVl += [[lu(i / 33), hv(0)], [lu(i / 33), hv(1)]]; RX += [x] * 2; EL += [np.nan] * 2; ES_ += [0.0] * 2
+        V += [np.array([x, y - tk, z + 0.00008]), np.array([x, y + tk, z + 0.00020])]; UVl += [[lu(i / 33), hv(0)], [lu(i / 33), hv(1)]]; RX += [x] * 2; EL += [np.nan] * 2; ES_ += [0.0] * 2; EX_ += [0.0] * 2
     for i in range(len(xs) - 1): a, b, c_, d_ = 2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 3; T += [[a, c_, b], [b, c_, d_]]
     n = int(40 * min(1.0, 0.45 + 0.55 * LASHK) * LASHN); outer = E['s']; nrm = lambda d: np.asarray(d, float) / np.linalg.norm(d)
     for i in range(n):
@@ -554,22 +554,22 @@ def lashes(E):                                         # the open eye's: the sof
                 for j_, (c_, h_, v_) in enumerate(zip(q_, hw_, vv_)):
                     t_ = q_[min(j_ + 1, 3)] - q_[max(j_ - 1, 0)]; w_ = sx * h_ if side_ == 0 else np.array([0, t_[2], -t_[1]]) / max(np.hypot(t_[1], t_[2]), 1e-9) * sx[0] * h_ * 0.8; V += [root + c_ - w_, root + c_ + w_]; EL += [e_] * 2; UVl += [[hu(0.5 - 0.5 * h_), hv(v_)], [hu(0.5 + 0.5 * h_), hv(v_)]]; RX += [x] * 2
                 for j_ in range(3): a_, b_, c_, d_ = k + 2 * j_, k + 2 * j_ + 1, k + 2 * j_ + 2, k + 2 * j_ + 3; T += [[a_, b_, c_], [b_, d_, c_]]
-            ES_ += [re_.uniform(-8.0, 8.0)] * (len(V) - len(ES_)); continue
-        k = len(V); V += [root - sx, root + sx, root + mid - sx * 0.7, root + mid + sx * 0.7, root + tip]; EL += [np.arctan2(tip[1], tip[2])] * 5; ES_ += [re_.uniform(-8.0, 8.0)] * 5
+            ES_ += [re_.uniform(-8.0, 8.0)] * (len(V) - len(ES_)); EX_ += [re_.uniform(-0.8, 0.8) * mm] * (len(V) - len(EX_)); continue
+        k = len(V); V += [root - sx, root + sx, root + mid - sx * 0.7, root + mid + sx * 0.7, root + tip]; EL += [np.arctan2(tip[1], tip[2])] * 5; ES_ += [re_.uniform(-8.0, 8.0)] * 5; EX_ += [re_.uniform(-0.8, 0.8) * mm] * 5
         UVl += [[hu(0), hv(0)], [hu(1), hv(0)], [hu(0.15), hv(0.42)], [hu(0.85), hv(0.42)], [hu(0.5), hv(1)]]; T += [[k, k + 1, k + 2], [k + 1, k + 3, k + 2], [k + 2, k + 3, k + 4]]; RX += [x] * 5
     RX = np.array(RX); at = lambda a: np.stack([np.interp(RX, xg, a[:, c]) for c in range(a.shape[1])], 1); M = np.zeros((len(V), len(MORPHS), 3))
     for nm in ('lidUp', 'browUp', 'worry', 'smile'): M[:, mi[nm]] = at(S_['om'][:, mi[nm]])
     # ONE SET OF LASHES, FROM OPEN TO SHUT (23 Dec 2026, Chad, R165 of docs/V33.0-E5C5-PLAN.md: "Why as he blinks the lashes go missing?"). These were the OPEN lid's alone: let go as the
     # lid came down, while the shader drew a second set, flat lines of paint, on the closing lid. Now every hair and the line of their roots ride the lid's real edge: the edge comes
-    # straight down the eye from its painted line to where the lids meet (lidatlas.py: a place v of the way down is under the lid at a blink of v), lying on the shut lid's own surface, and each
-    # hair turns about its root as it goes: up and forward open, straight forward half way, forward and a little down shut (25 degrees, each hair its own by up to 8 either way: all
-    # alike they were a comb), its length and its curve its own all the way. Two shapes
+    # straight down the eye from its painted line to where the lids meet (lidatlas.py: a place v of the way down is under the lid at a blink of v), lying on the lid's own surface there, and each
+    # hair turns about its root as it goes: up and forward open, straight forward half way, forward and a little down shut (25 degrees, each hair its own by up to 8 either way,
+    # its tip a little aside: all alike they were a comb), its length and its curve its own all the way. Two shapes
     # carry it, for a turn is no straight line: `blink`, from open to shut; and in the slot of `press` (a lip's shape, nothing of a lid's) what is to be added half way, which the
     # game's shader lays by 4 b (1 - b) (c_cast.js lashHook): three moments exact, and all between them within a tenth of a millimetre
     RX_, EL_, ES_ = np.array(RX), np.array(EL), np.radians(25.0 + np.array(ES_)); V0 = np.array(V); ro = np.stack([RX_, np.interp(RX_, xg, yr), np.interp(RX_, xg, zr)], 1); of = V0 - ro; ys_ = np.minimum(np.interp(np.clip(RX_, xa, xb), *E['B']), np.interp(np.clip(RX_, xa, xb), *E['edge'][:2]) - 0.0006) - 0.00010
-    kz = 0.0
+    kz = 0.0; EX_ = np.array(EX_) * np.clip(of[:, 2] / max(float(of[:, 2].max()), 1e-6), 0, 1) ** 1.5      # (half way the lid's edge is round, and the roots stand on the middle of it: 0.55 of the way from the eye to the lid)
     def lashAt(b):
-        r_ = ro.copy(); r_[:, 1] = ro[:, 1] + (ys_ - ro[:, 1]) * b; r_[:, 2] = HSHUT(r_[:, 0], r_[:, 1]) + 0.00020 if b > 0 else ro[:, 2]; a_ = np.where(np.isnan(EL_), 0.0, (np.nan_to_num(EL_) + ES_) * b); o_ = of.copy(); o_[:, 1] = of[:, 1] * np.cos(a_) - of[:, 2] * np.sin(a_); o_[:, 2] = (of[:, 1] * np.sin(a_) + of[:, 2] * np.cos(a_)) * (1 - kz * 4 * b * (1 - b)); return r_ + o_
+        r_ = ro.copy(); r_[:, 1] = ro[:, 1] + (ys_ - ro[:, 1]) * b; r_[:, 2] = (lambda s_, o_: o_ + (s_ - o_) * (1 - 0.45 * 4 * b * (1 - b)) + 0.00020)(HSHUT(r_[:, 0], r_[:, 1]), HOPEN(r_[:, 0], r_[:, 1])) if b > 0 else ro[:, 2]; a_ = np.where(np.isnan(EL_), 0.0, (np.nan_to_num(EL_) + ES_) * b); o_ = of.copy(); o_[:, 1] = of[:, 1] * np.cos(a_) - of[:, 2] * np.sin(a_); o_[:, 2] = (of[:, 1] * np.sin(a_) + of[:, 2] * np.cos(a_)) * (1 - kz * 4 * b * (1 - b)); o_[:, 0] = of[:, 0] + EX_ * b; return r_ + o_
     # (THE BRIDGE OF THE NOSE: his is low, and his left eye stands 1.6 mm further out than his right: half way down, level with the bridge's deepest place, the far eye's tips showed past it from
     #  the side, brown wisps on the air 3 mm long. How far a hair stands toward the lens is no part of the picture from in front. So an eye whose hairs would stand more than 2 mm past the
     #  bridge half way (his right's own; approved as it stands, R165) has them all a little shorter that way; and half way each hair is drawn in by a seventh at the most)

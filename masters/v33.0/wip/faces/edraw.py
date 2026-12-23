@@ -16,7 +16,7 @@ class E:
         qx=np.polyval(s.line[0],p[:,0]); qy=np.polyval(s.line[1],p[:,1]); out=np.full(len(p),b)
         if b<0.004 or b>0.996: return out
         m=(qx>=0)&(qx<=1)&(qy>=0)&(qy<=1); D=s.D8.astype(np.float32)/255; h,w=D.shape[:2]; x=np.clip(qx[m]*w-.5,0,w-1); y=np.clip(qy[m]*h-.5,0,h-1); x0=x.astype(int); y0=y.astype(int); x1=np.minimum(x0+1,w-1); y1=np.minimum(y0+1,h-1); fx=(x-x0)[:,None]; fy=(y-y0)[:,None]; d=(D[y0,x0]*(1-fx)+D[y0,x1]*fx)*(1-fy)+(D[y1,x0]*(1-fx)+D[y1,x1]*fx)*fy
-        ss=lambda a,c,t:(lambda q:q*q*(3-2*q))(np.clip((t-a)/(c-a),0,1)); v=d[:,0]*4-1; e=0.00045/np.maximum(d[:,1]*0.016,0.0006); on=ss(0,0.08,b); end=ss(0.84,1.0,b); lid=np.maximum(ss(v-e,v+e,b)*on,end); over=b+(on-b)*ss(-0.35,0,v); t=ss(-0.02,0.02,v); out[m]=over+(lid-over)*t; return out
+        ss=lambda a,c,t:(lambda q:q*q*(3-2*q))(np.clip((t-a)/(c-a),0,1)); v=d[:,0]*4-1; e=0.00045/np.maximum(d[:,1]*0.016,0.0006); on=ss(0,0.08,b); end=ss(0.84,1.0,b); lid=np.maximum(ss(v-e,v+e,b)*on,end); over=b+(on-b)*ss(-0.35,0,v); t=ss(-0.02,0.02,v); q=over+(lid-over)*t; out[m]=b+(q-b)*ss(0.0012,0.0040,d[:,1]*0.016); return out
     def draw(s, k, yaw, pitch, C, hw, K, asp=0.8, mode='light', key=(0.35,0.45,0.85), amb=0.45, ss=2, lash=True, side=1.0):
         D=s.D; w=np.array([k.get(n,0.0) for n in s.names]); b=k.get('blink',0.0); K=K*ss; W,H=int(2*hw*K),int(2*hw*K*asp); Z=np.full(W*H,-1e9,np.float32); T=np.full(W*H,-1,np.int32); l0=np.zeros(W*H,np.float32); l1=l0.copy(); a,c=np.radians(yaw),np.radians(pitch); R=np.array([[1,0,0],[0,np.cos(c),-np.sin(c)],[0,np.sin(c),np.cos(c)]])@np.array([[np.cos(a),0,np.sin(a)],[0,1,0],[-np.sin(a),0,np.cos(a)]])
         F=D['f_pos']+np.tensordot(D['f_m'],w,axes=([1],[0])); wl=None
