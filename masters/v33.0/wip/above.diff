@@ -12,7 +12,7 @@ diff -ruN base/a_head.js above/parts/a_head.js
      /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
 diff -ruN base/b_world.js above/parts/b_world.js
 --- base/b_world.js	2026-12-23 14:00:14.472841354 +0000
-+++ above/parts/b_world.js	2026-12-23 14:25:38.217974005 +0000
++++ above/parts/b_world.js	2026-12-23 14:44:39.107250868 +0000
 @@ -52,6 +52,7 @@
    /* the models of the game the places stand (each declared with its reason: v17.4). None yet: the hotel's own things are
       made for it (M4: the plan's 6.2) */
@@ -57,7 +57,15 @@ diff -ruN base/b_world.js above/parts/b_world.js
          pos.push(dx * dir, GY_ROAD + 0.75, z + dz); col.push(c[0], c[1], c[2]); at.push(Math.round(v * 1000 / len) * len / 1000 * dir, x0, dx > 0 ? 0.55 : 0.38); }
        const g = new THREE.BufferGeometry(); owned.push(g);
        g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aC', new THREE.Float32BufferAttribute(col, 3)); g.setAttribute('aT', new THREE.Float32BufferAttribute(at, 3));
-@@ -3261,6 +3266,7 @@
+@@ -2891,6 +2896,7 @@
+        drop-off, its drive, the road under the elevated railway's concrete, its pillars and its deck (M4: the plan's 6.1, its
+        real things read against the kind of place: the food carts closing, the shop's light, the motorbike taxis, the signs) */
+     const ST = { porch: LB.z1, drive: [LB.z1, LOB.z + 13.0], road: [LOB.z + 13.0, LOB.z + 34.0], rail: LOB.z + 23.5 };
++    const YARD55 = { x0: LOB.x - 26, x1: LOB.x + 26, z0: 39.9, z1: ST.porch - 15.8 };                                                // (the hotel's own yard, from its back to the lane)
+     /* (R125, 23 Dec 2026) the road, its pavements, its median and the viaduct run on to STLEN either way (they stopped at 200 m, in an empty haze); the
+        houses are built to SHOPH.end as before, and the city's blocks carry both rows on past it */
+     const STLEN = 620, WORLD_CITY = { k: CITYK, blocks: 0, lamps: 0 };
+@@ -3261,6 +3267,7 @@
          const c = { mart: [0.92, 0.97, 1.0], pharm: [0.62, 1.0, 0.80], lobby: [0.75, 0.52, 0.28], noodle: [0.80, 0.62, 0.40] }[o.kind]; if (c) { STREETGLOW.push({ f, x: cx, w: (u1 - u0) / 2 - 0.2, c }); WALL55.shops.push({ f, x: cx, w: (u1 - u0) / 2, c }); }
          /* a hanging sign on two units in three, never two of a kind near each other */
          const h = h1c(i * 3.7 + seed); if (h < 0.66 || i - last > 2) { last = i; hung = (hung + 1 + ((h * 97) | 0) % 4) % 16; hangSign(u0 + (h < 0.33 ? 0.35 : u1 - u0 - 0.35), zf, f, base + SHOPH.gf + 0.15 + (h1c(i * 1.3 + seed) > 0.5 ? 0.9 : 0), hung, h1c(i * 9.1 + seed) < 0.3 ? 0.78 : 1); } });
@@ -65,7 +73,7 @@ diff -ruN base/b_world.js above/parts/b_world.js
        return units;
      }
      /* the far side, opposite the porch, as the picture has it: a motorcycle shop's shutter, the mini mart, the gold shop,
-@@ -3933,6 +3939,7 @@
+@@ -3933,6 +3940,7 @@
        { const R2 = rng(55394), lows = towers.filter(b => b.y === GY_DRIVE && !b.ry && Math.hypot(b.x - LOB.x, b.z - ST.porch) < 240)
            .map(b => Object.assign({}, b, { h: 10.5 + 8.5 * R2(), seed: R2(), crown: 0, lit: 0.08 + R2() * 0.2, tone: R2() * 0.6, cap: 0, tierTop: 0 }));
          { const more = []; for (const b of lows) { b.front = ((b.seed * 977.3) % 1) < 0.5 ? 3 : 4; b.back = 7 - b.front; cityDress(b, more, roofU); } for (const b of more) lows.push(b); }      // (R137) their roofs' things too
@@ -73,7 +81,7 @@ diff -ruN base/b_world.js above/parts/b_world.js
          if (lows.length) UPONLY.push(cityBlocks(gLs, lows, "the city's low roofs, seen from a room")); WORLD_CITY.lows = lows.length;
          if (roofU.tanks.length) UPONLY.push(cityBlocks(gLs, roofU.tanks, "the low roofs' water tanks, seen from a room", cityTankGeo()));
          if (roofU.tins.length) UPONLY.push(cityBlocks(gLs, roofU.tins, "the low roofs' tin roofs, seen from a room", cityRoofGeo())); }
-@@ -3940,14 +3947,18 @@
+@@ -3940,14 +3948,18 @@
        cityFloor(gLs, LOB.x, GY_ROAD - 0.35, CZ, 3400, [CZ, 38], "the city's floor of lights");
        /* from a room: the built lamps as lights, and the traffic's */
        UPONLY.push(cityLamps(gLs, LAMPS55.map(p => [p[0], p[1], p[2], 1.1, 1.0, 0.5, 0.16, 0, 0]), "the street's own lamps, seen from a room"));
@@ -95,7 +103,7 @@ diff -ruN base/b_world.js above/parts/b_world.js
            for (const key of ['w55carup', 'w55suvup']) { const mine = L.filter(c => c.key === key); if (!mine.length) continue;
              many(key, mine.map(c => ({ x: 0, y: GY_ROAD, z: c.z, ry: c.dir > 0 ? -Math.PI / 2 : Math.PI / 2 })), gLs, 0.3, (made) => { for (const im of made) {
                im.name = "the traffic's bodies, seen from a room"; im.visible = false; im.frustumCulled = false; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-@@ -3960,6 +3971,7 @@
+@@ -3960,6 +3972,7 @@
            runX(X0, X1, (a, b) => boxW(mLine, (a + b) / 2, ty + 0.2, tz + Math.sign(tz - ST.rail) * 1.28, b - a, 0.16, 0.12, SIDES)); }
          runX(X0, X1, (a, b) => boxW(mConcrete, (a + b) / 2, ty + 0.13, ST.rail, b - a, 0.26, 0.7, SIDES)); }
        flush(gLs);
@@ -105,8 +113,8 @@ diff -ruN base/b_world.js above/parts/b_world.js
        cityMist(gLs, LOB.x - 90, 150, CZ + 450, 2600, 330, 0.77, 0.32, "the city's mist, before the far towers");
 diff -ruN base/b_worldu_above.js above/parts/b_worldu_above.js
 --- base/b_worldu_above.js	1970-01-01 00:00:00.000000000 +0000
-+++ above/parts/b_worldu_above.js	2026-12-23 14:25:38.125253798 +0000
-@@ -0,0 +1,191 @@
++++ above/parts/b_worldu_above.js	2026-12-23 14:43:14.367563976 +0000
+@@ -0,0 +1,206 @@
 +    /* ================================================================ THE STREET AND THE CITY, SEEN FROM THE ROOMS' WINDOWS (23 Dec 2026, R153: "The streets is still too empty
 +       looking, both on ground and the top down view, the buildings are too basic looking, come on do better?"; R156: "You didnt even improve the buildings itself."; R137).
 +       READ FIRST in full-size pictures from both floors: from the ninth floor the two rows were lines of parapets with a black hole behind each (they are fronts only: the street never
@@ -179,7 +187,7 @@ diff -ruN base/b_worldu_above.js above/parts/b_worldu_above.js
 +            if (r[6] < 0.42 && far < FULL) { const lz = sz + f * (sd / 2 + 0.16); ABOVE55.lamps.push([sx, y + 2.2, lz, 0.2, r[7] < 0.6 ? 1.0 : 0.8, r[7] < 0.6 ? 0.72 : 0.94, r[7] < 0.6 ? 0.42 : 1.0, 0, 0]);
 +              ABOVE55.pools.push([sx, y + 0.02, lz + f * 0.9, 1.9]); }
 +            const nt2 = r[8] < 0.7 ? 1 + (r[9] < 0.4 ? 1 : 0) : 0;
-+            for (let k = 0; k < nt2; k++) lathe(r[10] < 0.32 ? mTankBlue : mTank, [[0.0, 0], [0.52, 0], [0.53, 0.05], [0.53, 1.1], [0.46, 1.24], [0.1, 1.31], [0.0, 1.32]], sx + (nt2 > 1 ? (k - 0.5) * 1.14 : 0), y + sh + 0.12, sz, 12);
++            for (let k = 0; k < nt2; k++) lathe(r[10] < 0.32 ? mTankBlue : mTank, [[0.53, 0], [0.53, 1.1], [0.44, 1.26], [0.0, 1.32]], sx + (nt2 > 1 ? (k - 0.5) * 1.14 : 0), y + sh + 0.12, sz, 9);
 +          }
 +          if (far > FULL) return;
 +          if (r[11] < 0.34) {                                                                                     // a lean-to: tin on four posts across the back, things under it in the dark
@@ -198,37 +206,51 @@ diff -ruN base/b_worldu_above.js above/parts/b_worldu_above.js
 +        });
 +      });
 +    }
-+    /* THE BLOCKS' OWN INSIDES: rows of small houses back to back along lanes, `taken` the rectangles that stand already ([x, z, half its width, half its depth]) */
++    /* THE BLOCKS' OWN INSIDES (fitted on a map of what stands before it was drawn: masters/v33.0, the ABOVE fork's map): lanes on every line of the city's 30 m grid that nothing stands
++       on, the small houses that face them side by side, the back houses and sheds in what is left, one place in six a yard, a big tree in a few. Pure: `taken` the rectangles that
++       stand already ([x, z, half width, half depth]), `R` a seeded stream; so it can be run and drawn outside the game */
++    function abovePack(taken, R, o) {
++      const T = taken.map(q => q.slice()), out = { houses: [], lanes: [], trees: [], spots: [] };
++      /* a coarse hash of what stands, 12 m a cell, so a try costs a few looks */
++      const H = new Map(), C = 12, put = (q) => { for (let i = Math.floor((q[0] - q[2]) / C); i <= Math.floor((q[0] + q[2]) / C); i++) for (let j = Math.floor((q[1] - q[3]) / C); j <= Math.floor((q[1] + q[3]) / C); j++) { const k = i * 4096 + j; let L = H.get(k); if (!L) H.set(k, L = []); L.push(q); } };
++      T.forEach(put);
++      const hit = (x, z, hw, hd, m) => { for (let i = Math.floor((x - hw - m) / C); i <= Math.floor((x + hw + m) / C); i++) for (let j = Math.floor((z - hd - m) / C); j <= Math.floor((z + hd + m) / C); j++) { const L = H.get(i * 4096 + j); if (L) for (const q of L) if (Math.abs(q[0] - x) < q[2] + hw + m && Math.abs(q[1] - z) < q[3] + hd + m) return true; } return false; };
++      /* the lanes: each line cut where a block stands on it, kept where it runs eight metres and more */
++      const run = (along, at, a, b) => { let s = null; for (let t = a; t <= b + 1; t += 1) { const ok = t <= b && !(along ? hit(t, at, 0.5, 2.1, 0.15) : hit(at, t, 2.1, 0.5, 0.15)); if (ok && s == null) s = t; if (!ok && s != null) { if (t - 1 - s >= 8) out.lanes.push(along ? [true, at, s - 0.5, t - 0.5] : [false, at, s - 0.5, t - 0.5]); s = null; } } };
++      for (const z of o.laneZ) run(true, z, o.x0, o.x1); for (const x of o.laneX) for (const [a, b] of o.zones) run(false, x, a, b);
++      const laneRects = out.lanes.map(([al, at, a, b]) => al ? [(a + b) / 2, at, (b - a) / 2, 2.1] : [at, (a + b) / 2, 2.1, (b - a) / 2]); laneRects.forEach(put);
++      /* the big trees, each in a yard */
++      for (let k = 0; k < 120 && out.trees.length < o.trees; k++) { const Z = o.zones[k % 2], x = o.cx + (R() - 0.5) * 210, z = Z[k % 2 ? 0 : 1] + (k % 2 ? 1 : -1) * (6 + R() * 78), h = 8.5 + R() * 3.5; if (hit(x, z, 3.0, 3.0, 0.2)) continue; put([x, z, 2.7, 2.7]); out.trees.push([x, z, h, R() * 6.28]); }
++      const add = (x, z, w, d, front) => { put([x, z, w / 2, d / 2]); out.houses.push([x, z, w, d, front]); };
++      /* first the houses that face a lane, side by side along it, as deep as the block allows */
++      for (const [al, at, a, b] of out.lanes) for (const sd of [-1, 1]) for (let t = a; t < b - 3; ) {
++        const w0 = 4.2 + R() * 3.4, d0 = 6.4 + R() * 4.2, gap = R(); let done = 0;
++        for (const w of [w0, 4.0]) { for (let d = d0; d >= 4.2; d -= 0.7) { const u = t + w / 2, v = at + sd * (2.15 + d / 2); if (u + w / 2 > b) break; const x = al ? u : v, z = al ? v : u, W = al ? w : d, D = al ? d : w; if (!hit(x, z, W / 2, D / 2, 0.02)) { add(x, z, W, D, al ? (sd > 0 ? 4 : 3) : (sd > 0 ? 2 : 1)); done = w; break; } } if (done) break; }
++        t += done ? done + (gap < 0.14 ? 0.9 + gap * 9 : 0.05) : 0.8; }
++      /* then what is left between them: sheds and back houses wherever one fits, one place in six left as a yard */
++      for (const [z0, z1] of o.zones) for (let z = z0; z < z1; z += 2.4) for (let x = o.x0; x < o.x1; x += 2.4) { const w0 = 4.0 + R() * 3.4, d0 = 4.0 + R() * 3.4, k = R(); if (k < 0.16) { if (k < 0.012) out.spots.push([x, z]); continue; }
++        for (const s of [1, 0.78, 0.6]) { const w = w0 * s, d = d0 * s; if (w < 2.6 || d < 2.6) break; if (!hit(x, z, w / 2, d / 2, 0.3)) { add(x, z, w, d, 0); break; } } }
++      return out;
++    }
 +    function aboveCity(parent, taken) {
-+      const A = aboveMats(), R = rng(55730), X0 = LOB.x, CZ = ST.rail, HX = 166, houses = [], tins = [], tanks = [], cars = [], trees = [], T = taken.slice(), hit = (x, z, hw, hd, m) => { for (const q of T) if (Math.abs(q[0] - x) < q[2] + hw + m && Math.abs(q[1] - z) < q[3] + hd + m) return true; return false; };
++      const A = aboveMats(), X0 = LOB.x, CZ = ST.rail, R = rng(55730), houses = [], tins = [], tanks = [], cars = [], y = GY_DRIVE + 0.03;
++      const laneZ = [YARD55.z0 - 2.6], laneX = []; for (let k = 0; k < 15; k++) { const z = CZ - 210 + 30 * k; if (z < SHOPH.near - 19 && Math.abs(z - YARD55.z0) > 8 || z > SHOPH.far + 16 && z < CZ + 187) laneZ.push(z); } for (let x = -150; x <= 150; x += 30) laneX.push(X0 + x);
++      const Pk = abovePack(taken, R, { x0: X0 - 166, x1: X0 + 166, cx: X0, laneZ, laneX, zones: [[CZ - 207, SHOPH.near - 15.5], [SHOPH.far + 15.5, CZ + 183]], trees: 5 }), R2 = rng(55733);
 +      /* (its seed one that reads as an old plain house in the city's shader: no office's glass, no gallery up its back) */
-+      const oldSeed = () => { for (let k = 0; k < 60; k++) { const s = Math.round(R() * 4096) / 4096; if ((s * 17.31) % 1 > 0.94) return s; } return 0.5; };
-+      const LANEZ = [], LANEX = []; for (let k = 0; k < 15; k++) { const z = CZ - 210 + 30 * k; if (z < SHOPH.near - 16 && z > CZ - 214 || z > SHOPH.far + 16 && z < CZ + 200) LANEZ.push(z); } for (let x = -150; x <= 150; x += 30) LANEX.push(X0 + x);
-+      const yard = (x, z, hw, hd) => Math.abs(x - X0) < 30 + hw && z + hd > 33 && z - hd < ST.porch + 2;
-+      /* the rain trees first: each in a yard of its own */
-+      for (let k = 0; k < 60 && trees.length < 9; k++) { const x = X0 + (R() - 0.5) * 230, s = R() < 0.5 ? 1 : -1, z = s > 0 ? SHOPH.far + 22 + R() * 90 : SHOPH.near - 34 - R() * 110, h = 8.5 + R() * 3.5;
-+        if (hit(x, z, 3.6, 3.6, 0.4) || yard(x, z, 5, 5) || LANEZ.some(q => Math.abs(q - z) < 5) || LANEX.some(q => Math.abs(q - x) < 5)) continue; T.push([x, z, 3.2, 3.2]); trees.push({ x, y: GY_DRIVE, z, s: h, ry: R() * 6.28 }); }
-+      for (const lz of LANEZ) for (const sd of [-1, 1]) {                                                            // either side of every lane a row of houses facing it, broken at the cross lanes
-+        for (let x = X0 - HX; x < X0 + HX; ) {
-+          const w = 4.4 + R() * 3.6, d = 7.0 + R() * 4.6, k = R(), h = k < 0.3 ? 3.3 + R() * 0.6 : k < 0.84 ? 6.2 + R() * 0.9 : 9.3 + R() * 1.6, r1 = R(), r2 = R(), r3 = R(), cx = x + w / 2, cz = lz + sd * (2.9 + d / 2);
-+          if (LANEX.some(q => Math.abs(q - cx) < 2.4 + w / 2) || hit(cx, cz, w / 2, d / 2, 0.35) || yard(cx, cz, w / 2, d / 2)) { x += 1.1; continue; }
-+          T.push([cx, cz, w / 2, d / 2]); const seed = oldSeed();
-+          houses.push({ x: cx, z: cz, w, d, h, y: GY_DRIVE, ry: 0, seed, lit: 0.10 + 0.24 * r1, tone: r2 * 0.6, crown: 0, front: sd > 0 ? 4 : 3, back: sd > 0 ? 3 : 4 });
-+          if (h < 8.4 && r3 < 0.72) { const tile = r3 < 0.27, rh = tile ? 1.7 + r1 * 0.8 : 0.8 + r1 * 0.9, acr = tile ? r2 < 0.6 : r2 < 0.5;       // its ridge along its front, or back from it
-+            tins.push({ x: cx, z: cz, y: GY_DRIVE + h, w: (acr ? w : d) + 0.7, d: (acr ? d : w) + 0.5, h: rh, ry: acr ? 0 : Math.PI / 2, seed, lit: 0, tone: 0, crown: tile ? 10 : 9 }); }
-+          else if (r1 < 0.6) tanks.push({ x: cx + (r2 - 0.5) * (w - 1.6), z: cz + sd * d * 0.22, y: GY_DRIVE + h, w: 1.1, d: 1.1, h: 1.35, ry: 0, seed: r3, lit: 0, tone: 0, crown: 7 });
-+          x += w + (R() < 0.16 ? 1.4 + R() * 2.2 : 0.06);
-+        }
-+      }
-+      /* the lanes: their asphalt under their lamps, a lamp point over each pool, a car left here and there */
-+      for (const lz of LANEZ) { for (let x = X0 - 165; x < X0 + 165 - 1; x += 30) { if (yard(x + 15, lz, 15, 2)) continue; floor(A.lane, x, lz - 2.2, x + 30, lz + 2.2, GY_DRIVE + 0.03);
-+          for (const dx of [7.5, 22.5]) ABOVE55.lamps.push([x + dx, GY_DRIVE + 5.2, lz - 1.9, 0.34, 1.0, 0.55, 0.22, 0, 0]);
-+          if (R() < 0.42) { const cx = x + 4 + R() * 21; if (!hit(cx, lz + 1.2, 2.2, 0.9, 0.1)) cars.push({ x: cx, y: GY_DRIVE + 0.04, z: lz + 1.15, ry: Math.PI / 2 + (R() < 0.5 ? Math.PI : 0), suv: R() < 0.3, c: (R() * 8) | 0 }); } } }
-+      for (const lx of LANEX) for (const [z0, z1] of [[CZ - 206, SHOPH.near - 15], [SHOPH.far + 15, CZ + 190]]) for (let z = z0; z < z1 - 4; z += 30) { const zb = Math.min(z1, z + 30); if (yard(lx, (z + zb) / 2, 2, 15)) continue;
-+        const y = GY_DRIVE + 0.026; quadPart(A.lane, [lx + 2.2, y, zb], [lx + 2.2, y, z], [lx - 2.2, y, z], [lx - 2.2, y, zb], [0, 0, (zb - z), 4.4]); }
++      const oldSeed = () => { for (let k = 0; k < 60; k++) { const s = Math.round(R2() * 4096) / 4096; if ((s * 17.31) % 1 > 0.94) return s; } return 0.5; };
++      for (const [x, z, w, d, front] of Pk.houses) { const k = R2(), r1 = R2(), r2 = R2(), r3 = R2(), h = front ? (k < 0.24 ? 3.4 + r1 * 0.5 : k < 0.80 ? 6.2 + r1 * 0.9 : 9.3 + r1 * 1.4) : (k < 0.6 ? 2.7 + r1 * 0.7 : 5.6 + r1 * 0.8), seed = oldSeed(), fr = front || (r2 < 0.5 ? 3 : 4);
++        houses.push({ x, z, w, d, h, y: GY_DRIVE, ry: 0, seed, lit: 0.08 + 0.24 * r2, tone: r3 * 0.6, crown: 0, front: fr, back: fr < 3 ? 3 - fr : 7 - fr });
++        if (h < 8.4 && r3 < 0.76) { const tile = r3 < 0.27, acr = w >= d ? r1 < 0.75 : r1 < 0.25, span = acr ? d : w, rh = Math.min(tile ? 0.34 * span : 0.2 * span, tile ? 2.4 : 1.5);       // its ridge along its longer side, mostly
++          tins.push({ x, z, y: GY_DRIVE + h, w: (acr ? w : d) + 0.5, d: span + 0.5, h: rh, ry: acr ? 0 : Math.PI / 2, seed, lit: 0, tone: 0, crown: tile ? 10 : 9 }); }
++        else if (r1 < 0.5 && w > 3.4) tanks.push({ x: x + (r2 - 0.5) * (w - 1.8), z: z + (r3 - 0.5) * (d - 1.8), y: GY_DRIVE + h, w: 1.1, d: 1.1, h: 1.35, ry: 0, seed: r2, lit: 0, tone: 0, crown: 7 }); }
++      /* the lanes: their asphalt under their lamps (the picture's two pools a 30 m), a lamp's point over each, a car left here and there */
++      for (const [al, at, a, b] of Pk.lanes) { quadPart(A.lane, ...(al ? [[a, y, at + 2.1], [b, y, at + 2.1], [b, y, at - 2.1], [a, y, at - 2.1]] : [[at + 2.1, y - 0.004, b], [at + 2.1, y - 0.004, a], [at - 2.1, y - 0.004, a], [at - 2.1, y - 0.004, b]]), al ? [a, 0, b, 4.4] : [b, 0, a, 4.4]);
++        for (let u = Math.ceil((a - 7.5) / 15) * 15 + 7.5; u <= b; u += 15) ABOVE55.lamps.push(al ? [u, GY_DRIVE + 5.0, at - 1.9, 0.34, 1.0, 0.55, 0.22, 0, 0] : [at - 1.9, GY_DRIVE + 5.0, u, 0.34, 1.0, 0.55, 0.22, 0, 0]);
++        if (cars.length < 16 && b - a > 14 && R2() < 0.34) { const u = a + 4 + R2() * (b - a - 8), s = R2() < 0.5 ? 1 : -1; cars.push(al ? { x: u, y: GY_DRIVE + 0.04, z: at + s * 1.15, ry: Math.PI / 2 + (s > 0 ? 0 : Math.PI), suv: R2() < 0.3, c: (R2() * 8) | 0 } : { x: at + s * 1.15, y: GY_DRIVE + 0.04, z: u, ry: s > 0 ? 0 : Math.PI, suv: R2() < 0.3, c: (R2() * 8) | 0 }); } }
 +      if (houses.length) cityBlocks(parent, houses, "the small houses along the lanes, seen from a room");
 +      if (tins.length) cityBlocks(parent, tins, "their tin and tile roofs, seen from a room", cityRoofGeo());
 +      if (tanks.length) cityBlocks(parent, tanks, "their water tanks, seen from a room", cityTankGeo());
++      const trees = Pk.trees.map(([x, z, h, ry]) => ({ x, y: GY_DRIVE, z, s: h, ry }));
 +      if (have('w54rainfar') && trees.length) many('w54rainfar', trees, parent, 0.3, (made) => { for (const im of made) { im.name = 'the rain trees among the houses, seen from a room'; im.frustumCulled = false; im.receiveShadow = false; } }); else if (trees.length) waiting.add('w54rainfar');
 +      ABOVE55.houses = houses.length; return cars;
 +    }
@@ -239,40 +261,40 @@ diff -ruN base/b_worldu_above.js above/parts/b_worldu_above.js
 +        many(key, L, parent, 0.3, (made) => { for (const im of made) { im.name = 'cars parked for the night, seen from a room'; im.frustumCulled = false; im.receiveShadow = false;
 +          L.forEach((c, i) => im.setColorAt(i, CARS55.c.setRGB(...PARKC55[c.c % PARKC55.length]))); if (im.instanceColor) im.instanceColor.needsUpdate = true; } }); }
 +    }
-+    /* THE HOTEL'S OWN YARD, straight down from the twelfth floor's windows */
++    /* THE HOTEL'S OWN YARD, under the twelfth floor's windows. From that window the sill hides everything nearer than 13 m from the wall, so what is to be seen stands along the lane:
++       the wall and its gate, the guard's hut with its light on, the staff's motorbikes under a tin roof, their cars in the bays, the laundry's low wing with its ducts on the roof, its lit
++       door and the hotel's sheets on the lines */
 +    function aboveYard(parent) {
-+      const A = aboveMats(), x0 = LOB.x - 26, x1 = LOB.x + 26, z1 = ST.porch - 15.8, z0 = 36, y = GY_DRIVE, cars = [], bikes = [], G = 63 & ~32;
++      const A = aboveMats(), { x0, x1, z0, z1 } = YARD55, y = GY_DRIVE, cars = [], bikes = [], G = 63 & ~32, W0 = x1 - 7.6;
 +      floor(A.yard, x0, z0, x1, z1, y + 0.01);
-+      for (const [xa, xb] of [[x0, LOB.x - 9.5], [LOB.x - 3.5, x1]]) boxW(mConcrete, (xa + xb) / 2, y + 1.1, z0, xb - xa, 2.2, 0.18, G);                                 // the wall on the lane, its gateway open
++      for (const [xa, xb] of [[x0, LOB.x - 9.5], [LOB.x - 3.5, x1]]) boxW(mConcrete, (xa + xb) / 2, y + 1.1, z0, xb - xa, 2.2, 0.18, G);
 +      for (const px of [x0, x1]) boxW(mConcrete, px, y + 1.1, (z0 + z1) / 2, 0.18, 2.2, z1 - z0, G);
-+      for (const px of [LOB.x - 9.5, LOB.x - 3.5]) boxW(mConcrete, px, y + 1.3, z0, 0.34, 2.6, 0.34, G);
-+      for (let k = 0; k <= 7; k++) floor(mLine, LOB.x - 1.4 + k * 2.7 - 0.05, z0 + 0.6, LOB.x - 1.4 + k * 2.7 + 0.05, z0 + 5.4, y + 0.022);                                // seven bays along the wall, four of them full
-+      [[0, 1, false], [1, 4, true], [3, 0, false], [6, 6, false]].forEach(([k, c, suv]) => cars.push({ x: LOB.x - 0.05 + k * 2.7, y: y + 0.02, z: z0 + 3.0, ry: k % 2 ? 0 : Math.PI, suv, c }));
-+      cars.push({ x: x0 + 3.2, y: y + 0.02, z: z1 - 7.5, ry: 0.04, suv: true, c: 0 });                                                                                 // the hotel's own car by the building
-+      /* the kitchen: a low block against the building, its flat roof with the vents' ducts and hoods, its back door open and lit */
-+      { const kx0 = LOB.x + 9, kx1 = LOB.x + 22, kz0 = z1 - 8.5, kh = 3.5; boxW(mStonePale, (kx0 + kx1) / 2, y + kh / 2, (kz0 + z1) / 2, kx1 - kx0, kh, z1 - kz0, 63 & ~48); floor(A.roof, kx0, kz0, kx1, z1, y + kh);
-+        boxW(mStonePale, (kx0 + kx1) / 2, y + kh + 0.16, kz0 + 0.08, kx1 - kx0, 0.32, 0.16, G); for (const px of [kx0 + 0.08, kx1 - 0.08]) boxW(mStonePale, px, y + kh + 0.16, (kz0 + z1) / 2, 0.16, 0.32, z1 - kz0, G);
-+        for (const [vx, vz] of [[kx0 + 3.0, kz0 + 3.2], [kx0 + 6.4, kz0 + 2.4], [kx0 + 9.6, kz0 + 4.0]]) { boxW(mGalv, vx, y + kh + 0.3, vz, 0.9, 0.6, 0.9, G); lathe(mGalv, [[0.0, 0], [0.26, 0], [0.26, 1.15], [0.46, 1.2], [0.46, 1.36], [0.0, 1.5]], vx, y + kh + 0.6, vz, 14); }
-+        boxW(mGalv, kx0 + 5.4, y + kh + 0.62, kz0 + 5.4, 6.4, 0.44, 0.44, G);
-+        fq(mRoom, kx0 + 1.6, kx0 + 2.7, y + 0.02, y + 2.15, kz0 - 0.012, -1, roomCell(kx0 + 1.6, kx0 + 2.7, 2.13, 3.3)); fq(mRoom, kx0 + 6.0, kx0 + 8.6, y + 1.2, y + 2.1, kz0 - 0.012, -1, roomCell(kx0 + 6.0, kx0 + 8.6, 0.9, 5.1));
-+        ABOVE55.pools.push([kx0 + 2.2, y + 0.03, kz0 - 1.6, 4.4]); ABOVE55.lamps.push([kx0 + 2.2, y + 2.55, kz0 - 0.2, 0.3, 0.85, 0.95, 1.0, 0, 0]); }
-+      for (let k = 0; k < 6; k++) { const px = LOB.x - 8.6 + k * 1.75; boxW(mACBody, px, y + 0.75, z1 - 1.3, 1.3, 1.3, 1.0, G); lathe(mShopDark, [[0.0, 0], [0.42, 0], [0.42, 0.02], [0.0, 0.021]], px, y + 1.41, z1 - 1.3, 14); }                                // the cold plant's condensers, their fans up
-+      /* the laundry's lines: the hotel's own sheets, hung out for the night */
-+      for (let q = 0; q < 3; q++) { const lz = z1 - 5.6 - q * 1.9, xa = LOB.x - 21, xb = LOB.x - 11.4, ly = y + 2.05; for (const px of [xa, xb]) bar(mGalv, [px, y, lz], [px, ly + 0.08, lz], 0.035, 5); bar(mCable, [xa, ly, lz], [xb, ly, lz], 0.01, 3);
-+        for (let k = 0; k < 5; k++) { if (wlh(q * 3.3 + k * 1.9) < 0.18) continue; const px = xa + 0.35 + k * 1.86, h = 1.35 + 0.2 * wlh(k + q * 5.0); quadUV(mCloth[2], [px, ly - h, lz], [px + 1.6, ly - h, lz], [px + 1.6, ly, lz], [px, ly, lz]); } }
-+      /* the staff's motorbikes under a tin roof, the guard's hut by the gate with its light on */
-+      { const sx0 = x0 + 0.6, sx1 = x0 + 9.4, sz0 = z0 + 0.5, sz1 = z0 + 3.1; for (const px of [sx0 + 0.1, sx1 - 0.1]) for (const pz of [sz0 + 0.1, sz1 - 0.1]) bar(mGalv, [px, y, pz], [px, y + 2.3, pz], 0.035, 5);
-+        quad(A.tin, [sx0 - 0.2, y + 2.24, sz1 + 0.35], [sx1 + 0.2, y + 2.24, sz1 + 0.35], [sx1 + 0.2, y + 2.6, sz0 - 0.2], [sx0 - 0.2, y + 2.6, sz0 - 0.2], 0, 0); for (let k = 0; k < 5; k++) bikes.push({ x: sx1 + 0.9 + k * 0.72, y, z: z0 + 1.7, ry: 0.1 * (wlh(k * 3.1) - 0.5), s: 0.84 }); }
-+      { const hx = LOB.x - 11.4, hz = z0 + 1.5; boxW(mStonePale, hx, y + 1.2, hz, 1.7, 2.4, 1.9, 63 & ~48); boxW(A.roof, hx, y + 2.46, hz, 2.1, 0.12, 2.3, G); quadPart(mRoom, [hx + 0.862, y + 0.95, hz + 0.6], [hx + 0.862, y + 0.95, hz - 0.6], [hx + 0.862, y + 1.95, hz - 0.6], [hx + 0.862, y + 1.95, hz + 0.6], roomCell(hz - 0.6, hz + 0.6, 1.0, 9.7)); ABOVE55.pools.push([hx + 2.0, y + 0.03, hz, 3.0]); }
-+      /* two lamps on their poles, the light they lay */
-+      for (const [lx, lz] of [[LOB.x + 4.5, z1 - 11.0], [x0 + 12.5, z1 - 13.0]]) { lathe(mGalv, [[0.0, 0], [0.1, 0], [0.09, 0.5], [0.055, 5.6], [0.0, 5.65]], lx, y, lz, 8); bar(mGalv, [lx, 5.4, lz], [lx, 5.62, lz + 1.0], 0.035, 5); boxW(mSodium, lx, 5.58, lz + 1.1, 0.2, 0.05, 0.42, 63); ABOVE55.lamps.push([lx, 5.55, lz + 1.1, 0.55, 1.0, 0.62, 0.28, 0, 0]); ABOVE55.pools.push([lx, y + 0.03, lz + 1.1, 11.0]); }
++      for (const px of [LOB.x - 9.5, LOB.x - 3.5]) { boxW(mConcrete, px, y + 1.3, z0, 0.36, 2.6, 0.36, G); ABOVE55.lamps.push([px, y + 2.85, z0, 0.26, 1.0, 0.85, 0.6, 0, 0]); }
++      for (let k = 0; k <= 7; k++) floor(mLine, LOB.x - 1.4 + k * 2.6 - 0.05, z0 + 0.5, LOB.x - 1.4 + k * 2.6 + 0.05, z0 + 5.2, y + 0.022);
++      [[0, 1, false], [1, 0, true], [3, 6, false], [4, 3, false], [6, 7, true]].forEach(([k, c, suv]) => cars.push({ x: LOB.x - 0.1 + k * 2.6, y: y + 0.02, z: z0 + 2.9, ry: k % 2 ? 0 : Math.PI, suv, c }));
++      cars.push({ x: LOB.x - 14.2, y: y + 0.02, z: z0 + 8.0, ry: Math.PI / 2 + 0.05, suv: true, c: 0 });                                                          // the hotel's own car
++      /* the laundry's wing: a low block from the building to the lane's wall, its ducts and hoods on the roof, its door open on the yard, the sheets on lines over it */
++      { const kh = 3.4, wz = (z0 + 0.2 + z1) / 2, wd = z1 - z0 - 0.2; boxW(mStonePale, (W0 + x1) / 2, y + kh / 2, wz, x1 - W0, kh, wd, 63 & ~48); floor(A.roof, W0, z0 + 0.2, x1, z1, y + kh);
++        for (const px of [W0 + 0.08, x1 - 0.08]) boxW(mStonePale, px, y + kh + 0.16, wz, 0.16, 0.32, wd, G); boxW(mStonePale, (W0 + x1) / 2, y + kh + 0.16, z0 + 0.28, x1 - W0, 0.32, 0.16, G);
++        for (const [vx, vz] of [[W0 + 1.5, z0 + 6.4], [W0 + 1.5, z0 + 9.0]]) { boxW(mGalv, vx, y + kh + 0.3, vz, 0.9, 0.6, 0.9, G); lathe(mGalv, [[0.0, 0], [0.26, 0], [0.26, 1.05], [0.46, 1.1], [0.46, 1.26], [0.0, 1.4]], vx, y + kh + 0.6, vz, 10); }
++        boxW(mGalv, W0 + 1.5, y + kh + 0.55, z0 + 7.7, 0.42, 0.42, 1.9, G);
++        for (let k = 0; k < 3; k++) { boxW(mACBody, W0 + 6.4, y + kh + 0.55, z0 + 5.8 + k * 1.6, 1.0, 1.1, 1.3, G); lathe(mShopDark, [[0.0, 0], [0.4, 0], [0.4, 0.02], [0.0, 0.021]], W0 + 6.4, y + kh + 1.11, z0 + 5.8 + k * 1.6, 10); }
++        const dz = z0 + 4.4, X = W0 - 0.012; quadPart(mRoom, [X, y + 0.02, dz - 0.6], [X, y + 0.02, dz + 0.6], [X, y + 2.15, dz + 0.6], [X, y + 2.15, dz - 0.6], roomCell(dz - 0.6, dz + 0.6, 2.13, 3.3)); quadPart(mRoom, [X, y + 1.2, dz + 2.2], [X, y + 1.2, dz + 4.6], [X, y + 2.1, dz + 4.6], [X, y + 2.1, dz + 2.2], roomCell(dz + 2.2, dz + 4.6, 0.9, 5.1));
++        ABOVE55.pools.push([W0 - 1.7, y + 0.03, dz, 5.0]); ABOVE55.lamps.push([W0 - 0.25, y + 2.6, dz, 0.34, 0.85, 0.95, 1.0, 0, 0]);
++        for (let q = 0; q < 3; q++) { const lz = z0 + 1.2 + q * 1.35, xa = W0 + 0.6, xb = x1 - 0.5, ly = y + kh + 1.95; for (const px of [xa, xb]) bar(mGalv, [px, y + kh, lz], [px, ly + 0.08, lz], 0.03, 4); bar(mCable, [xa, ly, lz], [xb, ly, lz], 0.01, 3);
++          for (let k = 0; k < 3; k++) { if (q === 1 && k === 2) continue; const px = xa + 0.25 + k * 2.05, h = 1.3 + 0.25 * wlh(k + q * 5.0); quadUV(mCloth[2], [px, ly - h, lz], [px + 1.75, ly - h, lz], [px + 1.75, ly, lz], [px, ly, lz]); } } }
++      /* the staff's motorbikes, half of them under a tin roof; the guard's hut by the gate */
++      { const sx0 = x0 + 0.5, sx1 = x0 + 6.4, sz0 = z0 + 0.4, sz1 = z0 + 3.0; for (const px of [sx0 + 0.1, sx1 - 0.1]) for (const pz of [sz0 + 0.1, sz1 - 0.1]) bar(mGalv, [px, y, pz], [px, y + 2.3, pz], 0.035, 4);
++        quad(A.tin, [sx0 - 0.2, y + 2.24, sz1 + 0.35], [sx1 + 0.2, y + 2.24, sz1 + 0.35], [sx1 + 0.2, y + 2.6, sz0 - 0.2], [sx0 - 0.2, y + 2.6, sz0 - 0.2], 0, 0); for (let k = 0; k < 6; k++) bikes.push({ x: sx1 + 0.7 + k * 0.74, y, z: z0 + 1.7, ry: 0.12 * (wlh(k * 3.1) - 0.5), s: 0.84 }); }
++      { const hx = LOB.x - 11.2, hz = z0 + 1.35; boxW(mStonePale, hx, y + 1.2, hz, 1.7, 2.4, 1.9, 63 & ~48); boxW(A.roof, hx, y + 2.46, hz, 2.1, 0.12, 2.3, G); quadPart(mRoom, [hx + 0.862, y + 0.95, hz + 0.6], [hx + 0.862, y + 0.95, hz - 0.6], [hx + 0.862, y + 1.95, hz - 0.6], [hx + 0.862, y + 1.95, hz + 0.6], roomCell(hz - 0.6, hz + 0.6, 1.0, 9.7)); ABOVE55.pools.push([hx + 2.2, y + 0.03, hz + 0.4, 4.2]); }
++      for (const [lx, lz] of [[LOB.x + 6.4, z0 + 7.2], [LOB.x - 14.0, z0 + 5.4]]) { lathe(mGalv, [[0.0, 0], [0.1, 0], [0.09, 0.5], [0.055, 5.6], [0.0, 5.65]], lx, y, lz, 6); bar(mGalv, [lx, 5.4, lz], [lx, 5.62, lz - 1.0], 0.035, 4); boxW(mSodium, lx, 5.58, lz - 1.1, 0.2, 0.05, 0.42, 63); ABOVE55.lamps.push([lx, 5.55, lz - 1.1, 0.6, 1.0, 0.62, 0.28, 0, 0]); ABOVE55.pools.push([lx, y + 0.03, lz - 1.1, 15.0]); }
 +      return { cars, bikes };
 +    }
 +    /* the carts and the kerb's motorbikes seen from a room (light bodies; the street's own are drawn from the street only): placed by the street's own places */
 +    function aboveKerb(parent, bikes) {
 +      const z0 = ST.drive[1] - 1.05, carts = [];
-+      for (const px of [-144.2, -109.5, -71, -47.5, -20.4, 19.6]) { carts.push({ x: LOB.x + px, y: GY_DRIVE, z: z0, ry: Math.PI }); if (px < -21) { ABOVE55.lamps.push([LOB.x + px - 0.1, GY_DRIVE + 1.66, z0 + 0.1, 0.32, 1.0, 0.8, 0.5, 0, 0]); ABOVE55.pools.push([LOB.x + px, GY_DRIVE + 0.03, z0, 4.4]); } }
-+      for (const [px, a] of [[-152.6, 0.35], [-151.7, 0.28], [-150.6, 0.42], [-127.0, 0.3], [-126.0, 0.38], [-93.0, 0.33], [-92.1, 0.24], [-60.0, 0.4], [-59.0, 0.31], [16.2, -0.4], [17.45, -0.36], [18.7, -0.42], [20.0, -0.38], [28.6, -0.42], [29.5, -0.35], [33.4, -0.46]]) bikes.push({ x: LOB.x + px, y: GY_DRIVE, z: z0, ry: a, s: 0.84 });      // (the street's own places)
++      for (const px of [-109.5, -71, -47.5, -20.4, 19.6]) { carts.push({ x: LOB.x + px, y: GY_DRIVE, z: z0, ry: Math.PI }); if (px < -21) { ABOVE55.lamps.push([LOB.x + px - 0.1, GY_DRIVE + 1.66, z0 + 0.1, 0.32, 1.0, 0.8, 0.5, 0, 0]); ABOVE55.pools.push([LOB.x + px, GY_DRIVE + 0.03, z0, 4.4]); } }
++      for (const [px, a] of [[-93.0, 0.33], [-92.1, 0.24], [-60.0, 0.4], [-59.0, 0.31], [16.2, -0.4], [17.45, -0.36], [18.7, -0.42], [20.0, -0.38], [28.6, -0.42], [29.5, -0.35], [33.4, -0.46]]) bikes.push({ x: LOB.x + px, y: GY_DRIVE, z: z0, ry: a, s: 0.84 });      // (the street's own places)
 +      const kit = (key, L, name) => { if (!L.length) return; if (!have(key)) { waiting.add(key); return; } many(key, L, parent, 0.3, (made) => { for (const im of made) { im.name = name; im.frustumCulled = false; im.receiveShadow = false; } }); };
 +      kit('w55cartup', carts, "the noodle carts, seen from a room"); kit('w55motoup', bikes, 'the parked motorbikes, seen from a room');
 +    }
@@ -288,7 +310,8 @@ diff -ruN base/b_worldu_above.js above/parts/b_worldu_above.js
 +    function aboveBuild(standing) {
 +      const g = new THREE.Group(); g.name = "the roofs, the lanes and the yards, seen from a room"; g.visible = false; gLs.add(g); ABOVE55.g = g; ABOVE55.lamps = []; ABOVE55.pools = []; UPONLY.push(g);
 +      const taken = []; for (const L of standing) for (const b of L) if ((b.y || 0) <= GY_DRIVE + 0.5 && Math.abs(b.x - LOB.x) < 200 && Math.abs(b.z - ST.rail) < 260) { const c = Math.abs(Math.cos(b.ry || 0)), s = Math.abs(Math.sin(b.ry || 0)); taken.push([b.x, b.z, (b.w * c + b.d * s) / 2, (b.w * s + b.d * c) / 2]); }
-+      taken.push([LOB.x, (SHOPH.near + ST.road[0]) / 2 - 6, 230, 16.5], [LOB.x, SHOPH.far + 6, 230, 10.5]);                                                        // the street itself and its two rows
++      { const n0 = SHOPH.near - 14.8, f1 = SHOPH.far + 14.8; taken.push([LOB.x, (n0 + f1) / 2, 230, (f1 - n0) / 2]); }                                                // the street itself and its two rows, to the backs of their houses
++      taken.push([(YARD55.x0 + YARD55.x1) / 2, (YARD55.z0 + ST.porch + 1) / 2, (YARD55.x1 - YARD55.x0) / 2 + 0.3, (ST.porch + 1 - YARD55.z0) / 2 + 0.3]);                       // the hotel and its yard
 +      aboveRoofs(g); const cars = aboveCity(g, taken), Y = aboveYard(g); for (const c of Y.cars) cars.push(c); aboveKerb(g, Y.bikes); aboveParked(g, cars);
 +      flush(g);
 +      /* the lamps as one set of points, the pools as one mesh */
