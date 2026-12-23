@@ -11,7 +11,10 @@ text comes up at all — the reply carries the full URL, not the version
 number alone. He reads these on his phone; a number he has to go hunting
 for in Drive is not a link.
 
-**THE CURRENT SHEET (22 Dec 2026): Master Z's Encounters — GAME TEXT v191 (edit here)**, id
+**THE CURRENT SHEET (23 Dec 2026): Master Z's Encounters — GAME TEXT v193 (edit here)**, id
+`19iQ29GbP2MLEC_0yl4mVCAdEzQIGmTV3LpTd_agz2pc`
+(<https://docs.google.com/spreadsheets/d/19iQ29GbP2MLEC_0yl4mVCAdEzQIGmTV3LpTd_agz2pc/edit>; v192 with build 168's two
+cells: `e5c5.words.titleSeries` "Encounters", `voice.ch55o6`'s take). Two before it, v191: Master Z's Encounters — GAME TEXT v191, id
 `1cXurUJJI181-Ll4QVNxQhOXh7oLMziCTf4vNSNyNgAU`
 (<https://docs.google.com/spreadsheets/d/1cXurUJJI181-Ll4QVNxQhOXh7oLMziCTf4vNSNyNgAU/edit>; v190 with build 155's
 words, the opening's talk (R108, R110, R114): "Sure, see you tomorrow" with no goodnight, each of the two with their

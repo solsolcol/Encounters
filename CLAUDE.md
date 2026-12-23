@@ -2262,10 +2262,13 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
    his chin on his hand: c_cast.js `damp: false`), and through the seat because R94 changed his take and never fitted him again. He is fitted whole by measure (b_world.js CAB.drvFit;
    c_yfilm.js drvFit, seatLift's `sliftTo`): reclined 14 degrees, legs laid to the floor by the engine's seated legs, each hand on its own thigh in that thigh's frame; the motion
    check's `seat` kind reads every rider against their seat. His hands are on his legs, not the wheel (no Meshy driving animation; no finger posed by code): said to him.
-   STILL OWED, IN THIS ORDER: R156 ("You didnt even improve the buildings itself.": the street's own shophouses, the hotel and the blocks beside them made real buildings, FIRST) with R157
-   (every new thing preloaded, no stutter or drop: measured against build 167 before it goes live); then R153 (23 Dec 2026: "The streets is still too empty looking, both on ground and the top down view, the buildings are too basic looking": the street filled and its
-   buildings made real, with R137's rest: real car bodies on the road seen from the rooms, the hotel's back yard, the lit signs from the twelfth floor, phone views); the bridge into
-   Season 2 (put to him as a tap, no answer yet), then Season 2's plan; every ask not yet live; only then the comprehensive debug.
+   Build 168 (23 Dec 2026, R153, R156, R157, R158 to R168; BUILT, NOT LIVE YET; snapshot /home/user/e55-s168b): the street's buildings real (two rows of shophouse fronts, the hotel a tower with
+   its sign, the railway's viaduct, the road, 37 people, sellers, riders, tuk-tuks: b_worldr_rows.js, b_worldh_hotel.js, b_worldx_life.js) and the roofs and traffic under the rooms' windows
+   (b_worldu_above.js); the three visions and every phone picture's mends; EYES AS SHAPES, right from the side, ONE set of lashes from open to shut (R162, R165: tools/face/eyeform.py); a face large enough to be read
+   is ALWAYS the full one (R167: c_zface.js FACEFAR; the motion check's kind `face`); "Encounters" alone over the chapter's title (R163, R164); the opening's worst moment a third lighter than build 167's
+   for a phone, each new thing's pictures at the size they are seen at, proved the same (R157: tools/texfit.mjs, texsame.mjs; e5c5price.mjs LIST=1).
+   STILL OWED, IN THIS ORDER: THE FACE STANDARD (R166, his question whether all this will be automatic for later models: one recipe for any new face, a check that blocks a bad one, docs/FACE-STANDARD.md and a rule here);
+   the hotel's real light judged; the bridge into Season 2 (built, switched off: his yes awaited) and Season 2's taps (docs/V34.0-SEASON2-PLAN.md §29); only then R125's comprehensive debug.
   HIS ASKS OF THREE DAYS, EACH WITH ITS STATE: docs/V33.0-E5C5-ASKS.md and his
    page https://claude.ai/artifact/GvGJDFm1WfqdpoXTfJuq9e, both written by masters/v33.0/asks/asks.py (a new message is a row there too).
    HIS R41 TO R47 AND R51 TO R54 (the films shot as one connected movie, an auteur's framing; the
@@ -2273,8 +2276,11 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
 
 ### Docs every session uses
 
-- **THE SHEET IS v192, PUBLISHED 22 Dec 2026** (`masters/v33.0/masterz-text-v192.xlsx`: build 159's lines, R122, the fourth ending as two friends speak: VOICE LINES 7 changed,
-  nothing else; published and read back by a helper, 17,759 cells, 0 mismatched). The link to give Chad:
+- **THE SHEET IS v193, PUBLISHED 23 Dec 2026** (`masters/v33.0/masterz-text-v193.xlsx`: build 168's words: `e5c5.words.titleSeries` "Encounters" (R163), and her breakfast line's take (`voice.ch55o6`);
+  nothing else; the changed rows and every tab's end read back). The link to give Chad:
+  https://docs.google.com/spreadsheets/d/19iQ29GbP2MLEC_0yl4mVCAdEzQIGmTV3LpTd_agz2pc/edit
+  v192 before it, 22 Dec 2026 (`masters/v33.0/masterz-text-v192.xlsx`: build 159's lines, R122, the fourth ending as two friends speak: VOICE LINES 7 changed,
+  nothing else; published and read back by a helper, 17,759 cells, 0 mismatched):
   https://docs.google.com/spreadsheets/d/1BhzWXQkPx_s6CzDL9wmpJnyGrjb2oMC5SboAfphA8mQ/edit
   v191 before it (`masters/v33.0/masterz-text-v191.xlsx`: build 155's lines, R108, R110 and R114: VOICE LINES 2 added, 3 gone, 5 changed,
   nothing else; 17,759 cells read back, 0 mismatched):
