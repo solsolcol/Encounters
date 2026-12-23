@@ -52,6 +52,7 @@
   /* the models of the game the places stand (each declared with its reason: v17.4). None yet: the hotel's own things are
      made for it (M4: the plan's 6.2) */
   const WORLD_REUSE = {
+    w54rainfar: 'e5c4 (v32.0): the rain tree\'s far body (6,280 triangles), its crown among the low roofs seen from a hotel room, never nearer than 40 m',
     /* (build 17) parked on the street's near pavement past the porch: episode 4 chapter 1's underbone motorbike (v24.20, met
        under the first master's house); Bangkok's pavements are lined with the same kind */
     e4moto: 'e4c1 (v24.20): the underbone motorbike, parked on the hotel street\'s pavement',
@@ -77,21 +78,28 @@
        opening, each 12 m and more from any lens (made barefoot for the temple's ground): six more of the Wai Kru's crowd
        (episode 4 chapter 3; on episode 5 chapter 2's Singapore street too), nobody the player knows by name. Only the near
        file's takes are read; the lighter body is what is drawn */
-    e4devb: 'e4c3 (v26.0): the woman in the white polo with orange trim, only her takes read: at a shop\'s front on the near pavement far down the street as the opening\'s crane comes down',
-    e4devbm: 'e4c3 (v26.0): her lighter body, drawn there',
-    e4devcm: 'e4c3 (v26.0): the young man with the sling bag\'s lighter body, drawn walking along the far pavement as the opening\'s crane comes down (his takes and his walk from p55walkc, people/keys.json)',
-    e4devd: 'e4c3 (v26.0): the old man in the pale lilac shirt, only his takes read: at the far kerb looking up the road for a taxi',
-    e4devdm: 'e4c3 (v26.0): his lighter body, drawn there',
-    e4deve: 'e4c3 (v26.0): the auntie with grey curls, only her takes read: at a shop\'s front across the road',
-    e4devem: 'e4c3 (v26.0): her lighter body, drawn there',
-    e4devfm: 'e4c3 (v26.0): the young woman in the white blouse\'s lighter body, drawn walking along the far pavement beyond the porch as the cab nears it (her takes and her walk from p55walkf, people/keys.json)',
-    e4devg: 'e4c3 (v26.0): the young man in the white polo with orange trim, only his takes read: past the porch by the noodle cart',
-    e4devgm: 'e4c3 (v26.0): his lighter body, drawn there'
+    e4devam: 'e4c3 (v26.0): the long-haired young woman of the Wai Kru\'s crowd, her lighter body: walking and eating on the street',
+    e4devaf: 'e4c3 (v26.0): her far body',
+    e4devbm: 'e4c3 (v26.0): the woman with the bun, her lighter body: at a noodle cart, selling fruit, walking',
+    e4devbf: 'e4c3 (v26.0): her far body',
+    e4devcm: 'e4c3 (v26.0): the young man with the sling bag, his lighter body: walking the far pavement, eating',
+    e4devcf: 'e4c3 (v26.0): his far body',
+    e4devdm: 'e4c3 (v26.0): the old man in lilac, his lighter body: at the far kerb looking for a taxi, selling, at the motorbike stand',
+    e4devdf: 'e4c3 (v26.0): his far body',
+    e4devem: 'e4c3 (v26.0): the auntie with grey curls, her lighter body: behind her stalls',
+    e4devef: 'e4c3 (v26.0): her far body',
+    e4devfm: 'e4c3 (v26.0): the young woman in the white blouse, her lighter body: walking the far pavement, waiting at the bus stop, eating',
+    e4devff: 'e4c3 (v26.0): her far body',
+    e4devgm: 'e4c3 (v26.0): the young man in the polo, his lighter body: past the porch, selling, riding',
+    e4devgf: 'e4c3 (v26.0): his far body',
+    /* (R153, 23 Dec 2026) the street's own small things that other chapters made */
+    w52busstop: 'e5c2 (v30.0): the bus stop\'s shelter round the corner from Darren\'s café: one on the far pavement, no number on it'
   };
   /* (episodes 1 to 3, declared all the same: v17.4) Chad's buffet warmers, on the breakfast room's counter. (R12: a table of
      its own, read by the assembler as the other two are: placed by a literal name, the warmers were refused as undeclared) */
   const WORLD_REUSE_OLD = {
-    foodwarmer: 'e2c2 (v10.1): Chad\'s own buffet warmers, on the hotel breakfast room\'s counter'
+    foodwarmer: 'e2c2 (v10.1): Chad\'s own buffet warmers, on the hotel breakfast room\'s counter',
+    tree4: 'ch1 (v2.3) and the camps of episode 2: a common round leafed tree, its bark and leaves photographs: two on the far kerb of the Bangkok street'
   };
   Object.assign(DATA.reuse, WORLD_REUSE_OLD);
   for (const k of Object.keys(WORLD_REUSE_OLD)) if (!DATA.assets.includes(k)) DATA.assets.push(k);
@@ -642,36 +650,6 @@
       return c; }
     function wKerbRed() { const [c, x] = wCanvas(256, 32); x.fillStyle = '#d6d2c8'; x.fillRect(0, 0, 128, 32); x.fillStyle = '#9a2a24'; x.fillRect(128, 0, 128, 32);
       x.fillStyle = 'rgba(0,0,0,0.2)'; for (let i = 0; i < 40; i++) x.fillRect((i * 37) % 256, (i * 13) % 32, 6, 2); return c; }
-    function wTower(seed, floors, bays, lit = 0.42) {
-      const R = rng(seed), W = 1024, H = 2048, [c, x] = wCanvas(W, H);
-      x.fillStyle = '#2a2723'; x.fillRect(0, 0, W, H);
-      for (let i = 0; i < 5000; i++) { const g = 34 + R() * 20; x.fillStyle = 'rgba(' + (g + 6) + ',' + (g + 2) + ',' + (g - 4) + ',0.22)'; x.fillRect(R() * W, R() * H, 2 + R() * 7, 2 + R() * 7); }
-      for (let i = 0; i < 70; i++) { const sx = R() * W, sy = R() * H * 0.85, gr = x.createLinearGradient(0, sy, 0, sy + 260 + R() * 420);
-        gr.addColorStop(0, 'rgba(0,0,0,0.28)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gr; x.fillRect(sx, sy, 3 + R() * 9, 700); }
-      const fh = H / floors, bw = W / bays;
-      for (let f = 0; f < floors; f++) {
-        const y0 = f * fh;
-        x.fillStyle = 'rgba(78,73,66,0.6)'; x.fillRect(0, y0 + fh * 0.8, W, fh * 0.2);
-        for (let b = 0; b < bays; b++) {
-          const wx = b * bw + bw * 0.13, wy = y0 + fh * 0.16, ww = bw * 0.74, wh = fh * 0.58;
-          x.fillStyle = '#121212'; x.fillRect(wx - 4, wy - 4, ww + 8, wh + 8);
-          if (R() < lit) {
-            const cool = R() < 0.18, gr = x.createRadialGradient(wx + ww / 2, wy + wh * 0.45, 4, wx + ww / 2, wy + wh * 0.45, ww * 0.75);
-            gr.addColorStop(0, cool ? '#e6ecff' : '#ffd9a0'); gr.addColorStop(1, cool ? '#8c98b4' : '#b8783e'); x.fillStyle = gr; x.fillRect(wx, wy, ww, wh);
-            const cl = ww * (0.08 + R() * 0.38), cr = ww * (0.08 + R() * 0.38), cc = cool ? 'rgba(70,78,96,0.92)' : 'rgba(120,70,40,0.9)';
-            x.fillStyle = cc; x.fillRect(wx, wy, cl, wh); x.fillRect(wx + ww - cr, wy, cr, wh);
-            x.fillStyle = 'rgba(0,0,0,0.25)'; for (let k = 0; k < 6; k++) { x.fillRect(wx + (cl / 6) * k, wy, 2, wh); x.fillRect(wx + ww - cr + (cr / 6) * k, wy, 2, wh); }
-          } else {
-            const gr = x.createLinearGradient(0, wy, 0, wy + wh); gr.addColorStop(0, '#0d1118'); gr.addColorStop(0.75, '#141820'); gr.addColorStop(1, '#3a2a1c');
-            x.fillStyle = gr; x.fillRect(wx, wy, ww, wh);
-          }
-          x.fillStyle = '#121212'; x.fillRect(wx + ww / 2 - 2, wy, 4, wh);
-          if (R() < 0.32) { x.fillStyle = '#5e5c56'; x.fillRect(wx + ww * 0.58, wy + wh + 7, ww * 0.32, fh * 0.1); x.fillStyle = '#3a3936'; x.fillRect(wx + ww * 0.6, wy + wh + 10, ww * 0.12, fh * 0.07); }
-        }
-        for (let b = 0; b <= bays; b++) { x.fillStyle = 'rgba(16,15,13,0.75)'; x.fillRect(b * bw - 5, y0, 10, fh); }
-      }
-      return c;
-    }
     /* (build 17) one long side of a train car at night: its body grey in the street's light, a stripe, two doors and its
        windows lit cool white, nearly empty (a seat's back here and there); drawn here */
     function wTrainSide(seed) {
@@ -687,17 +665,6 @@
     /* (build 17) a median's kerb painted in black and white blocks a metre each */
     function wKerbPaint() { const [c, x] = wCanvas(256, 32); x.fillStyle = '#d8d6d0'; x.fillRect(0, 0, 128, 32); x.fillStyle = '#16161a'; x.fillRect(128, 0, 128, 32);
       x.fillStyle = 'rgba(0,0,0,0.18)'; for (let i = 0; i < 40; i++) x.fillRect((i * 37) % 256, (i * 13) % 32, 6, 2); return c; }
-    /* (build 17) the coffee shop's lit window beside the lobby: a warm room, its tables and chairs' dark shapes, a lamp or two,
-       the glass's frames */
-    function wShopGlow(seed) {
-      const R = rng(seed), W = 512, H = 320, [c, x] = wCanvas(W, H);
-      const gr = x.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#d49a5c'); gr.addColorStop(0.55, '#a8683a'); gr.addColorStop(1, '#4a2c1a'); x.fillStyle = gr; x.fillRect(0, 0, W, H);
-      for (const lx of [110, 300, 450]) { const g = x.createRadialGradient(lx, 60, 4, lx, 60, 90); g.addColorStop(0, 'rgba(255,236,190,0.95)'); g.addColorStop(1, 'rgba(255,236,190,0)'); x.fillStyle = g; x.fillRect(lx - 90, 0, 180, 160); }
-      x.fillStyle = 'rgba(40,22,12,0.85)';
-      for (let i = 0; i < 5; i++) { const tx = 40 + i * 95 + R() * 20; x.fillRect(tx, 215, 70, 8); x.fillRect(tx + 32, 223, 6, 60); x.fillRect(tx - 18, 230, 16, 50); x.fillRect(tx + 72, 230, 16, 50); }
-      x.fillStyle = '#1a1612'; for (const fx of [0, 170, 340, W - 6]) x.fillRect(fx, 0, 6, H); x.fillRect(0, 0, W, 6); x.fillRect(0, H - 6, W, 6);
-      return c;
-    }
     function wExit() {
       const [c, x] = wCanvas(256, 96);
       x.fillStyle = '#0f8a3c'; x.fillRect(0, 0, 256, 96);
@@ -912,7 +879,6 @@
     const mGalv = M({ color: 0x6c7074, roughness: 0.5, metalness: 0.6, emissive: 0x08080a });
     const mSodium = B({ color: 0xffc070 });
     const mSodiumWarm = B({ color: 0xfff0d8 });
-    const mShopGlow = B({ map: tex(done(THREE, wShopGlow(55320), false)) });
     const mCarpetRed = M({ color: 0x7a1820, roughness: 0.95 });
     const mMonitor = B({ color: 0x2c3a52 });                     // (the clerk's monitor, on, seen from his side)
     const mCeladon = M({ color: 0x8fae9a, roughness: 0.22, metalness: 0.05, side: THREE.DoubleSide });
@@ -1070,6 +1036,10 @@
        drawn from a room. UPONLY: what is drawn only from a room (the lamps, their pools and the traffic's lights, which the street has as its own things);
        gDn: what is drawn only from the street (the city's towers and their lamps: from a room the city's far picture stands where they would, cityBand) */
     const gLs = new THREE.Group(); gLs.name = 'the street itself (also drawn below the rooms)'; gL.add(gLs);
+    /* (R157, 23 Dec 2026) THE LOBBY'S INSIDE in a group of its own: from out on the street, past the end of the hotel's neighbours, no line of sight reaches its glass (lobbySeen), yet its palms, sofas,
+       desk, breakfast tables and lamps were drawn there, twice a frame, a hundred and forty metres off behind two rows of houses */
+    const gLin = new THREE.Group(); gLin.name = "the lobby's inside"; gL.add(gLin);
+    const lobbySeen = (p) => { const x = Math.abs(p.x - LOB.x); return x <= STX.hw || p.y > 10 || p.z + (ST.porch - p.z) * (x - STX.hw) / (x + (p.x > LOB.x ? 11.3 : 6.0)) > SHOPH.near - 0.15; };
     const gUp = new THREE.Group(); gUp.name = 'the street, placed below a room'; gUp.visible = false; world.add(gUp);
     const UPONLY = [], LAMPS55 = [];
     const gDn = new THREE.Group(); gDn.name = "the city's towers (drawn from the street only)"; gLs.add(gDn);
@@ -1084,6 +1054,42 @@
       if (o.solid) { const [w, d, h] = o.solid; things[name + 'Solid'] = solidBox(w, h || 1.2, d, x, (h || 1.2) / 2, z, ry); }
       return g;
     }
+    /* ================================================================ LIGHTER LEVELS OF WHAT IS FAR OFF (R157, 23 Dec 2026: "You also need to make sure these additional props and
+       objects are preloaded and do not cause sudden stutter, pauses or performance drops"). Priced (tools/probes/e5c5price.mjs), the opening's first seven seconds were three million
+       triangles a frame: every car of the jam 30,000 at any distance, every motorbike 19,500, a cart 40,000, a palm 49,000, and all of it drawn a second time for the soft focus's depth,
+       with two whole bodies of 294,000. assets/w55cuts.glb (tools/cutlists.mjs) holds lighter levels of these very models as LISTS over their own vertices, each with how far it strays
+       from the whole model. They are laid behind each model's own index once, under the curtain, and one draw range picks the lightest whose straying is under CUT55.px of a pixel from
+       where the lens stands: no switch can be seen by its measure, nothing is uploaded or made on screen, and the full level is the shipped file's own. The people and the cabin have
+       lists for the DEPTH alone (cutDepth, the engine's hundred-and-eighth seam): the picture itself always draws every triangle of them */
+    const CUT55 = { key: 'w55cuts', px: 0.6, dpx: 1.0, list: [], by: null, laid: false, busy: false, off: false, v: new THREE.Vector3(), s: new THREE.Vector2(), H: 844 };
+    if (have(CUT55.key)) parseOnce(CUT55.key).then(({ scene: sc }) => { const by = new Map();
+      sc.traverse(o => { const u = o.userData; if (!o.isMesh || !u || !u.k || !o.geometry.index) return; const id = u.k + '|' + u.m; let r = by.get(id); if (!r) by.set(id, r = { k: u.k, v: u.v, c: u.c, s: u.s, w: u.w || 0, d: !!u.d, gl: u.g || 1, lv: [] }); r.lv.push({ e: u.e, ix: o.geometry.index.array }); });
+      CUT55.by = [...by.values()]; }).catch(e => { console.warn('w55cuts failed to load', e); if (ctx.loadFail) ctx.loadFail(CUT55.key, e); CUT55.laid = true; });
+    else { waiting.add(CUT55.key); CUT55.laid = true; }
+    /* (asked by the stage's ready until it says yes, once everything has landed: a mesh whose geometry is the shipped file's own, checked by its vertices, its index and the index's sum,
+       draws from a geometry of its own over the same vertices, its index the file's with the lists behind it) */
+    function cutLay() { if (CUT55.laid) return true; if (!CUT55.by || CUT55.busy) return false; CUT55.busy = true; const geo = new Map();
+      Promise.all([...new Set(CUT55.by.map(r => r.k))].filter(k => parsedGlb.has(k)).map(k => parseOnce(k).then(({ scene: sc }) => sc.traverse(o => { const g = o.geometry; if (!o.isMesh || !g || !g.index || geo.has(g)) return;
+        const I = g.index.array, r = CUT55.by.find(q => q.k === k && q.c === I.length && q.v === g.attributes.position.count); if (!r) return; let s = 0; for (let i = 0; i < I.length; i += 3) s = (s + I[i] + I[i + 1] * 3 + I[i + 2] * 7) >>> 0; if (s !== r.s) return;
+        let n = I.length; const at = [{ s: 0, n, e: 0 }]; for (const l of r.lv.slice().sort((x, y) => x.e - y.e)) { at.push({ s: n, n: l.ix.length, e: l.e }); n += l.ix.length; }
+        const J = new I.constructor(n); J.set(I); for (let i = 1, j = 1; j < at.length; j++) { const l = r.lv.find(q => q.e === at[j].e && q.ix.length === at[j].n); J.set(l.ix, at[j].s); }
+        geo.set(g, { ix: new THREE.BufferAttribute(J, 1), at, r }); })))).then(() => { if (!alive) return;
+        world.traverse(m => { const G = m.isMesh && !m.isInstancedMesh && geo.get(m.geometry); if (!G) return; const s = m.geometry, g = new THREE.BufferGeometry(); g.name = s.name; for (const k in s.attributes) g.setAttribute(k, s.attributes[k]);
+          g.setIndex(G.ix); g.morphAttributes = s.morphAttributes; g.morphTargetsRelative = s.morphTargetsRelative; if (!s.boundingSphere) s.computeBoundingSphere(); g.boundingSphere = s.boundingSphere; g.boundingBox = s.boundingBox; g.setDrawRange(0, G.at[0].n); owned.push(g); m.geometry = g;
+          CUT55.list.push({ m, g, at: G.at, w: G.r.w, d: G.r.d, gl: G.r.gl, i: 0, was: 0, k: G.r.k }); });
+        CUT55.laid = true; }).catch(e => { console.warn('w55cuts could not be laid', e); CUT55.laid = true; });
+      return false; }
+    const cutTo = (q, i) => { if (i === q.i) return; q.i = i; q.g.setDrawRange(q.at[i].s, q.at[i].n); };
+    /* (the pixels a metre is drawn at a metre off, by this lens; a skinned body is measured from its own middle line, for its bones carry it off its geometry's place) */
+    function cutPick(q, K, px, E) { if (CUT55.off) return 0; const M = q.m.matrixWorld; let sc, d; if (q.m.isSkinnedMesh) { sc = q.w || 1; let P = q.p; if (P === undefined) q.p = P = people.find(o => o.model && (o.lv[0] || []).includes(q.m)) || null; const g = P ? P.group.position : CUT55.v.setFromMatrixPosition(M); d = Math.max(0.25, Math.hypot(g.x - E.x, g.z - E.z) - 0.3); }
+      else { sc = M.getMaxScaleOnAxis(); d = Math.max(0.15, CUT55.v.copy(q.g.boundingSphere.center).applyMatrix4(M).distanceTo(E) - q.g.boundingSphere.radius * sc); }
+      let i = 0; const u = sc * K / d; while (i + 1 < q.at.length && q.at[i + 1].e * u <= px) i++; return i; }
+    /* each drawing of the world, by its own lens (worldTick); the lists for the depth alone are left out of it */
+    function cutTick(r, cam, E) { if (!CUT55.list.length) return; if (r) CUT55.H = r.getDrawingBufferSize(CUT55.s).y; const K = CUT55.H / (2 * Math.tan((cam.fov || 72) * Math.PI / 360)); for (const q of CUT55.list) if (!q.d && q.m.visible) cutTo(q, cutPick(q, K, CUT55.px / q.gl, E)); }   // (gl: a shining thing, stricter by so many times: what it mirrors shows a turn of its surface no outline does)
+    /* the soft focus's second drawing, at half the size, for how far off each point is and nothing else */
+    function cutDepth(on) { if (!CUT55.list.length) return; if (!on) { for (const q of CUT55.list) cutTo(q, q.was); return; } const E = camera.getWorldPosition(_camW), K = CUT55.H / (4 * Math.tan(camera.fov * Math.PI / 360)); for (const q of CUT55.list) { q.was = q.i; if (q.m.visible) cutTo(q, cutPick(q, K, CUT55.dpx, E)); } }
+    /* (a probe's read: each piece, its level now and its triangles; and `off`, for the same frame drawn whole and compared: tools/probes/e5c5same.mjs) */
+    function cutRead() { return CUT55.list.map(q => [q.k, q.i, q.at[q.i].n / 3, q.at.map(a => a.n / 3)]); }
 
     /* ================================================================ A DOOR'S LEAF (dark wood, its brass number at eye
        height, a lever handle, the peephole), built in its pivot's frame: the hinge at the origin, the leaf running along +z,
@@ -2197,7 +2203,7 @@
       if (SKYTRAIN.g && SKYTRAIN.auto) skyTrainAt(-240 + 11 * (t % 60));
       /* (R153) the cars' bodies seen from a room, each where its lamps are (cityTraffic's own sum: its start and its speed by the city's clock, round the road's 660 m) */
       for (const S of CARS55.sets) { if (!S.im.visible) continue;
-        S.cars.forEach((c, i) => { const x = (((c.x0 + c.ve * CITYK.k.z + 330) % 660) + 660) % 660 - 330; S.im.setMatrixAt(i, CARS55.m.makeRotationY(c.dir > 0 ? -Math.PI / 2 : Math.PI / 2).setPosition(x, GY_ROAD, c.z)); });
+        S.cars.forEach((c, i) => { const x = (((c.x0 + c.ve * CITYK.k.z + 330) % 660) + 660) % 660 - 330; CARS55.m.makeRotationY(c.ry != null ? c.ry : c.dir > 0 ? -Math.PI / 2 : Math.PI / 2).setPosition(x, GY_ROAD, c.z); if (S.base) CARS55.m.multiply(S.base); S.im.setMatrixAt(i, CARS55.m); });
         S.im.instanceMatrix.needsUpdate = true; }
     }
 
@@ -2256,13 +2262,13 @@
     /* (R85 and R89, 22 Dec 2026) THE TWO KEY CARDS as the clerk lays them down in the opening (c_yfilm.js picOpen; `keyCardsOn`): each in its paper folder, a corner of the
        card out of it, 914 before him and 916 before her: the two rooms next to each other, seen on the desk before they are seen in the corridor */
     const keyCards = new THREE.Group(); keyCards.name = 'the two key cards on the desk'; keyCards.visible = false;
-    { flush(gL); const mShade = B({ map: tex(done(THREE, wSoftShade(), false)), transparent: true, opacity: 0.62, depthWrite: false }), mCardW = M({ color: 0xe9e6df, roughness: 0.42, metalness: 0 }), y = DESK.top + 0.0405;
+    { flush(gLin); const mShade = B({ map: tex(done(THREE, wSoftShade(), false)), transparent: true, opacity: 0.62, depthWrite: false }), mCardW = M({ color: 0xe9e6df, roughness: 0.42, metalness: 0 }), y = DESK.top + 0.0405;
       /* (a leather pad on the desk, always there, its stitched edge and a lamp's warm light on it: black cards on a black top were two things in the dark) */
       { const [pc, px] = wCanvas(512, 340), r = rng(55620), g = px.createRadialGradient(256, 150, 20, 256, 170, 330); g.addColorStop(0, '#6a4326'); g.addColorStop(0.6, '#472b18'); g.addColorStop(1, '#2b1a0f'); px.fillStyle = g; px.fillRect(0, 0, 512, 340);
         for (let i = 0; i < 5200; i++) { px.fillStyle = `rgba(${r() < 0.5 ? '255,220,180' : '0,0,0'},${0.03 + r() * 0.05})`; px.beginPath(); px.arc(r() * 512, r() * 340, 0.6 + r() * 1.5, 0, 7); px.fill(); }
         px.strokeStyle = 'rgba(214,170,110,0.75)'; px.lineWidth = 2; px.setLineDash([9, 6]); px.strokeRect(16, 16, 480, 308); px.setLineDash([]);
         const mPad = M({ map: tex(done(THREE, pc, false)), roughness: 0.62, metalness: 0, emissive: 0x140b05 });
-        for (const zz of [3.10, 4.02]) { const G0 = new THREE.Group(); G0.position.set(DESK.x1 - 0.075, DESK.top + 0.0402, LOB.z - zz); gL.add(G0);
+        for (const zz of [3.10, 4.02]) { const G0 = new THREE.Group(); G0.position.set(DESK.x1 - 0.075, DESK.top + 0.0402, LOB.z - zz); gLin.add(G0);
         rbox(mDeskTop, 0, 0.0012, 0, 0.236, 0.0024, 0.356, 0.001); quadUV(mPad, [0.117, 0.0027, 0.177], [0.117, 0.0027, -0.177], [-0.117, 0.0027, -0.177], [-0.117, 0.0027, 0.177]); flush(G0); } }
       for (const [no, z, a] of [[914, LOB.z - 3.10, 0.06], [916, LOB.z - 4.02, -0.08]]) { const g = new THREE.Group(); g.position.set(DESK.x1 - 0.03, y + 0.0028, z); g.rotation.y = a; keyCards.add(g);
         const mF = M({ map: tex(done(THREE, wKeyFolder(no, 55600 + no), false)), roughness: 0.55, metalness: 0, emissive: 0x060a08 });
@@ -2270,7 +2276,7 @@
         rbox(mCardW, -0.052, 0.0022, -0.004, 0.03, 0.0012, 0.054, 0.0005);
         rbox(mCardW, 0, 0.0014, 0, 0.0996, 0.0022, 0.0656, 0.0006);
         quadUV(mF, [0.05, 0.0034, 0.0333], [0.05, 0.0034, -0.0333], [-0.05, 0.0034, -0.0333], [-0.05, 0.0034, 0.0333]); flush(g); }
-      gL.add(keyCards); }
+      gLin.add(keyCards); }
     /* (R110: each has their own booking, so each card is laid down when it is given: his, then hers) */
     const keyCardsOn = (his, hers = his) => { keyCards.visible = !!(his || hers); keyCards.children[0].visible = !!his; keyCards.children[1].visible = !!hers; };
     /* (build 17) THE PAINTING over the sofas on the right wall (props/PROMPTS.txt 13: a canal at dawn in old Siam), whole in a
@@ -2285,7 +2291,7 @@
         rbox(mGilt, fx - 0.05, cy + dy, cz + dz, 0.1, h, w, 0.02);
       bar(mBrass, [fx - 0.01, cy + ph / 2 + 0.22, cz], [fx - 0.2, cy + ph / 2 + 0.26, cz], 0.012, 8);
       rbox(mBrass, fx - 0.24, cy + ph / 2 + 0.25, cz, 0.12, 0.06, 0.7, 0.02);
-      pool(fx - 0.06, cy + 0.35, cz, 2.6, 1.6, 0xffe6c0, 0.18, { parent: gL, ry: -Math.PI / 2, rx: 0, look: 'lobby' }); }
+      pool(fx - 0.06, cy + 0.35, cz, 2.6, 1.6, 0xffe6c0, 0.18, { parent: gLin, ry: -Math.PI / 2, rx: 0, look: 'lobby' }); }
     /* (build 17) a low coffee table before the sofas, dark wood on four short legs, a celadon bowl on it (build 21: between the two
        sofas, which face each other across it) */
     { const tx = LB.x1 - 1.55, tz = LOB.z - 4.15;
@@ -2298,13 +2304,13 @@
        three; the boxes that stood for them are drawn only until the model lands (their own group, out of the lobby's merge) */
     { const sz = LOB.z - 4.15, SOFAS = [[LB.x1 - 0.43, -Math.PI / 2, 0], [LB.x1 - 2.67, Math.PI / 2, 1]];
       quadUV(mRug, [LB.x1 - 3.15, 0.003, sz + 1.2], [LB.x1 - 0.05, 0.003, sz + 1.2], [LB.x1 - 0.05, 0.003, sz - 1.2], [LB.x1 - 3.15, 0.003, sz - 1.2]);
-      flush(gL);
-      const stand0 = new THREE.Group(); stand0.name = 'the lobby sofas\' stand-ins (drawn until the model lands)'; gL.add(stand0);
+      flush(gLin);
+      const stand0 = new THREE.Group(); stand0.name = 'the lobby sofas\' stand-ins (drawn until the model lands)'; gLin.add(stand0);
       for (const [sx, ry] of SOFAS) { const back = ry < 0 ? 1 : -1;
         rbox(mPadded, sx, 0.22, sz, 0.78, 0.44, 1.9, 0.06); rbox(mPadded, sx + back * 0.3, 0.62, sz, 0.18, 0.8, 1.9, 0.04);
         solidXZ(sx - 0.39, sz - 1.03, sx + 0.39, sz + 1.03, 0.9); }
       flush(stand0);
-      if (have('w55sofa')) for (const [sx, ry, i] of SOFAS) place('lobbySofa' + i, 'w55sofa', sx, 0, sz, ry, { parent: gL, h: 1.087, done: () => { stand0.visible = false; } }); }
+      if (have('w55sofa')) for (const [sx, ry, i] of SOFAS) place('lobbySofa' + i, 'w55sofa', sx, 0, sz, ry, { parent: gLin, h: 1.087, done: () => { stand0.visible = false; } }); }
     /* (R37, 21 Dec 2026: "Is there any part in this chapter that could be non platonic? Make sure it is kept strictly platonic with
        no room for other interpretation") AN ARMCHAIR IN THE LOBBY, the rooms' own low club chair, before the coffee table and
        facing the glass doors: in ending C the two of them wait down here for the light, in the lobby with the night clerk at his
@@ -2316,7 +2322,7 @@
        only until the model lands */
     { const cx = LB.x1 - 1.55, cz = LOB.z - 2.3, ry = 0, cr = Math.cos(ry), sr = Math.sin(ry);
       LOBCHAIR.at = [cx, 0.45, cz]; LOBCHAIR.ry = ry;
-      const sG = new THREE.Group(); sG.name = "the lobby's armchair drawn in code (a stand-in)"; gL.add(sG);
+      const sG = new THREE.Group(); sG.name = "the lobby's armchair drawn in code (a stand-in)"; gLin.add(sG);
       rbox(mPadded, cx, 0.22, cz, 0.72, 0.44, 0.72, 0.06); rbox(mPadded, cx - 0.3 * sr, 0.6, cz - 0.3 * cr, 0.72, 0.8, 0.12, 0.04);
       flush(sG);
       solidXZ(cx - 0.38, cz - 0.38, cx + 0.38, cz + 0.38, 0.9);
@@ -2326,14 +2332,14 @@
          lobby's, is made a third shallower (its depth 0.66 of 1203's, its back's front kept where it was: tools/probes/
          e5c5seat.mjs CHAIRS='1,1,0.66,-0.085'), so she sits 17 cm further into it with nothing of her through it (0 chair hits
          at her rest, her seat carried: c_yfilm.js SEAT55.dozeDf, dozeDy) */
-      if (have(WK.chair)) place('lobbyChair', WK.chair, cx, 0, cz, ry, { parent: gL, h: 0.84, done: (m) => {
+      if (have(WK.chair)) place('lobbyChair', WK.chair, cx, 0, cz, ry, { parent: gLin, h: 0.84, done: (m) => {
         sG.visible = false; m.scale.y *= 0.76; m.scale.z *= 0.8 * 0.66; m.position.z += 0.05 - 0.085; } }); }
     /* (build 17) THE LOBBY'S PALMS (Meshy, his way: props/PROMPTS.txt 11): a pair inside the glass doors, a pair by the lift */
     if (have(WK.plant)) for (const [px, pz, ry, i] of [[-1.75, LB.z1 - 0.7, 0.4, 0], [1.75, LB.z1 - 0.7, 2.1, 1], [-1.45, LB.z0 + 0.7, 3.3, 2], [1.45, LB.z0 + 0.7, 4.6, 3]])
-      place('lobbyPalm' + i, WK.plant, LOB.x + px, 0, pz, ry, { parent: gL, h: 1.6, solid: [0.5, 0.5, 1.2] });
+      place('lobbyPalm' + i, WK.plant, LOB.x + px, 0, pz, ry, { parent: gLin, h: 1.6, solid: [0.5, 0.5, 1.2] });
     /* the warm downlights' pools on the stone */
     for (const [px, pz] of [[LOB.x - 3, LOB.z - 6], [LOB.x + 3, LOB.z - 6], [LOB.x - 3, LOB.z - 1.5], [LOB.x + 3, LOB.z - 1.5], [LOB.x, LOB.z - 4]]) {
-      pool(px, 0.006, pz, 2.6, 2.6, 0xffe2b8, 0.22, { parent: gL, look: 'lobby' }); }
+      pool(px, 0.006, pz, 2.6, 2.6, 0xffe2b8, 0.22, { parent: gLin, look: 'lobby' }); }
     /* (build 21) THE LOBBY'S CEILING, read against the kind of place (a three-star of the 1990s in Bangkok at night: it was one
        dark plane with no light in it): a plaster drop 0.9 m wide round the back and both side walls, its underside at 3.30, and
        over the middle the raised tray at 3.60 with a hidden warm strip along its edge (the cove: its face lit warm and its glow
@@ -2347,14 +2353,14 @@
       vquadX(mCove, LB.x0 + inset, LB.z0 + inset, LB.z1 - 0.01, ys, LB.h, 1, true);
       vquadX(mCove, LB.x1 - inset, LB.z0 + inset, LB.z1 - 0.01, ys, LB.h, -1, true);
       const ty = LB.h - 0.003, tl = LB.z1 - 0.01 - (LB.z0 + inset);
-      pool(LOB.x, ty, LB.z0 + inset + 1.0, LB.x1 - LB.x0 - 2 * inset, 2.0, 0xffd6a8, 0.46, { parent: gL, rx: Math.PI / 2, map: coveTex, look: 'lobby' });
-      pool(LB.x0 + inset + 1.0, ty, (LB.z0 + inset + LB.z1) / 2, tl, 2.0, 0xffd6a8, 0.46, { parent: gL, rx: Math.PI / 2, ry: Math.PI / 2, map: coveTex, look: 'lobby' });
-      pool(LB.x1 - inset - 1.0, ty, (LB.z0 + inset + LB.z1) / 2, tl, 2.0, 0xffd6a8, 0.46, { parent: gL, rx: Math.PI / 2, ry: -Math.PI / 2, map: coveTex, look: 'lobby' });
+      pool(LOB.x, ty, LB.z0 + inset + 1.0, LB.x1 - LB.x0 - 2 * inset, 2.0, 0xffd6a8, 0.46, { parent: gLin, rx: Math.PI / 2, map: coveTex, look: 'lobby' });
+      pool(LB.x0 + inset + 1.0, ty, (LB.z0 + inset + LB.z1) / 2, tl, 2.0, 0xffd6a8, 0.46, { parent: gLin, rx: Math.PI / 2, ry: Math.PI / 2, map: coveTex, look: 'lobby' });
+      pool(LB.x1 - inset - 1.0, ty, (LB.z0 + inset + LB.z1) / 2, tl, 2.0, 0xffd6a8, 0.46, { parent: gLin, rx: Math.PI / 2, ry: -Math.PI / 2, map: coveTex, look: 'lobby' });
       const down = (x, y, z, r, wall) => {
         lathe(mSodiumWarm, [[0.0, -0.002], [r - 0.01, -0.002], [r, 0.0]], x, y - 0.004, z, 20);
         lathe(mBrass, [[r, -0.001], [r + 0.025, -0.001], [r + 0.025, 0.002], [r, 0.002]], x, y - 0.004, z, 20);
-        glow(x, y - 0.06, z, 0.5, 0xfff0d8, 0.4, 'lobby', gL);
-        if (wall) { const [wx, wz, ry] = wall; pool(wx, 2.35, wz, 1.0, 2.0, 0xffdcb0, 0.12, { parent: gL, ry, rx: 0, look: 'lobby' }); } };
+        glow(x, y - 0.06, z, 0.5, 0xfff0d8, 0.4, 'lobby', gLin);
+        if (wall) { const [wx, wz, ry] = wall; pool(wx, 2.35, wz, 1.0, 2.0, 0xffdcb0, 0.12, { parent: gLin, ry, rx: 0, look: 'lobby' }); } };
       for (const xx of [-4.2, -2.4, 2.4, 4.2]) down(LOB.x + xx, yb, LB.z0 + BW / 2, 0.06, [LOB.x + xx, LB.z0 + 0.008, 0]);
       for (const zz of [71.8, 74.2, 77.4, 80.2]) down(LB.x0 + BW / 2, yb, LOB.z - 80 + zz, 0.06, [LB.x0 + 0.008, LOB.z - 80 + zz, Math.PI / 2]);
       for (const zz of [71.8, 80.2]) down(LB.x1 - BW / 2, yb, LOB.z - 80 + zz, 0.06, [LB.x1 - 0.008, LOB.z - 80 + zz, -Math.PI / 2]);
@@ -2370,9 +2376,9 @@
         bar(mBrass, [px + nx * 0.016, y, pz + nz * 0.016], [sx, y, sz], 0.0075, 8);
         bar(mBrass, [sx, y - 0.006, sz], [sx, y + 0.085, sz], 0.01, 10);
         lathe(mBrass, [[0.0, 0], [0.018, 0], [0.018, 0.032], [0.0, 0.032]], sx, y + 0.085, sz, 12);
-        const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.115, 0.22, 28, 1, true), mt); shade.position.set(sx, y + 0.17, sz); gL.add(shade); owned.push(shade.geometry);
-        pool(px + nx * 0.006, y + 0.1, pz + nz * 0.006, 1.3, 1.7, 0xffd49a, 0.2, { parent: gL, ry: nx > 0 ? Math.PI / 2 : nx < 0 ? -Math.PI / 2 : 0, rx: 0, look: 'lobby' });
-        glow(sx, y + 0.17, sz, 0.55, 0xffe0b0, 0.3, 'lobby', gL); };
+        const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.115, 0.22, 28, 1, true), mt); shade.position.set(sx, y + 0.17, sz); gLin.add(shade); owned.push(shade.geometry);
+        pool(px + nx * 0.006, y + 0.1, pz + nz * 0.006, 1.3, 1.7, 0xffd49a, 0.2, { parent: gLin, ry: nx > 0 ? Math.PI / 2 : nx < 0 ? -Math.PI / 2 : 0, rx: 0, look: 'lobby' });
+        glow(sx, y + 0.17, sz, 0.55, 0xffe0b0, 0.3, 'lobby', gLin); };
       for (const xx of [-2.2, 2.2]) sconce(LOB.x + xx, LB.z0, 0, 1, 1.95);
       for (const zz of [LOB.z - 6.1, LOB.z - 2.2]) sconce(LB.x1, zz, -1, 0, 1.95); }
     /* the lift's call button beside its frame (one: the ground floor only goes up), lit by liftCall as the floors' are */
@@ -2385,8 +2391,8 @@
       ceilQ(mSteel, X + CAR.x0, zl - 0.12 - 1.6, X + CAR.x1, zl - 0.12, CAR.h);
       vquadX(mSteel, X + CAR.x0, zl - 0.12 - 1.6, zl - 0.12, 0, CAR.h, 1); vquadX(mSteel, X + CAR.x1, zl - 0.12 - 1.6, zl - 0.12, 0, CAR.h, -1);
       vquadZ(mSteel, zl - 0.12 - 1.6, X + CAR.x0, X + CAR.x1, 0, CAR.h, 1);
-      flush(gL);
-      const doorsG = new THREE.Group(); gL.add(doorsG);
+      flush(gLin);
+      const doorsG = new THREE.Group(); gLin.add(doorsG);
       const lL = new THREE.Group(), lR = new THREE.Group(); doorsG.add(lL, lR);
       for (const [g, s] of [[lL, -1], [lR, 1]]) { rbox(mBrass, X + s * 0.225, DOOR_H / 2, zl - 0.06, 0.45, DOOR_H - 0.01, 0.03, 0.004); flush(g); g.userData.s = s; }
       const lsol = solidBox(0.9, 2.2, 0.06, X, 1.1, zl - 0.06);
@@ -2421,21 +2427,21 @@
       lathe(mSteelDark, [[0.04, 0], [0.04, 0.72], [0.0, 0.72]], tx, 0, tz, 12);
       lathe(mSteelDark, [[0.0, 0], [0.24, 0], [0.24, 0.015], [0.0, 0.015]], tx, 0, tz, 20);
       solidXZ(tx - 0.42, tz - 0.42, tx + 0.42, tz + 0.42, 0.8); }
-    flush(gL);
+    flush(gLin);
     /* (M7) THE BREAKFAST ROOM DRESSED: two of the cafe's bentwood chairs at each table (episode 5 chapter 2's, declared:
        WORLD_REUSE), facing across it; the buffet along the back wall, a counter in code with Chad's own chafing dishes on it
        (episode 2 chapter 2's, declared); and HIS TABLE laid for one: a plate, a cup of coffee on its saucer, a napkin, his
        phone face up (episode 4 chapter 2's, his own); the chair across from him empty, the morning street behind it */
     BREAKFAST.forEach(([tx, tz], i) => {
-      place('bkChair' + i + 'S', 'w52chair', tx, 0, tz - 0.58, 0, { parent: gL, h: 0.86 });
-      place('bkChair' + i + 'N', 'w52chair', tx, 0, tz + 0.58, Math.PI, { parent: gL, h: 0.86 }); });
+      place('bkChair' + i + 'S', 'w52chair', tx, 0, tz - 0.58, 0, { parent: gLin, h: 0.86 });
+      place('bkChair' + i + 'N', 'w52chair', tx, 0, tz + 0.58, Math.PI, { parent: gLin, h: 0.86 }); });
     { const cx = (BR.x0 + BR.x1) / 2, cz = BR.z0 + 0.42;
       rbox(mWood, cx, 0.44, cz, 4.4, 0.88, 0.62, 0.02); rbox(mStone, cx, 0.895, cz, 4.48, 0.03, 0.68, 0.01);
       solidXZ(cx - 2.24, cz - 0.34, cx + 2.24, cz + 0.34, 0.9);
       /* (R12: his chafing dishes are ONE model of the whole row of them, 2.9 m long at this height: four copies 1.07 m apart
          stood inside one another and the last ran into the wall past the counter's end, two 2 m apart still overlapped by
          0.9 m (tools/probes/e5c5clips.mjs, 18 Dec 2026). The one row, in the middle of the counter's 4.4 m) */
-      place('bkWarm0', 'foodwarmer', cx, 0.91, cz, 0, { parent: gL, h: 0.3 }); }
+      place('bkWarm0', 'foodwarmer', cx, 0.91, cz, 0, { parent: gLin, h: 0.3 }); }
     /* his setting, he sitting on the room's side facing the window (his right toward -x): the plate before him, the cup on
        its saucer at his right hand, the napkin at his left, his phone face up beyond the plate. HIS PHONE'S SCREEN (the film
        lights it as her message comes: bkScreen): a picture of the phone's lock screen laid just over the model's own glass,
@@ -2443,11 +2449,11 @@
     const bkScr = { m: null, k: 0 };
     function bkScreen(k) { bkScr.k = k; if (bkScr.m) { bkScr.m.visible = k > 0.005; bkScr.m.material.color.setScalar(Math.min(1, Math.max(0, k))); } }
     { const [tx, tz] = BKT, top = 0.752;
-      place('bkPlate', 'w51plate', tx, top, tz - 0.2, 0, { parent: gL, h: 0.024 });
-      place('bkSaucer', 'w52saucer', tx - 0.24, top, tz - 0.12, 0, { parent: gL, h: 0.018 });
-      place('bkCup', 'w52kopi', tx - 0.24, top + 0.012, tz - 0.12, Math.PI * 0.3, { parent: gL, h: 0.068 });
-      place('bkNapkin', 'w52napkin', tx + 0.24, top, tz - 0.2, 0.3 - Math.PI / 2, { parent: gL, h: 0.004 });
-      place('bkPhone', 'e4phone', tx - 0.07, top, tz + 0.08, 0.12, { parent: gL, done: (m, g) => {
+      place('bkPlate', 'w51plate', tx, top, tz - 0.2, 0, { parent: gLin, h: 0.024 });
+      place('bkSaucer', 'w52saucer', tx - 0.24, top, tz - 0.12, 0, { parent: gLin, h: 0.018 });
+      place('bkCup', 'w52kopi', tx - 0.24, top + 0.012, tz - 0.12, Math.PI * 0.3, { parent: gLin, h: 0.068 });
+      place('bkNapkin', 'w52napkin', tx + 0.24, top, tz - 0.2, 0.3 - Math.PI / 2, { parent: gLin, h: 0.004 });
+      place('bkPhone', 'e4phone', tx - 0.07, top, tz + 0.08, 0.12, { parent: gLin, done: (m, g) => {
         g.updateWorldMatrix(true, true);
         const inv = new THREE.Matrix4().copy(g.matrixWorld).invert(), bb = new THREE.Box3(), mm = new THREE.Matrix4();
         m.traverse(q => { if (q.isMesh && q.geometry) { if (!q.geometry.boundingBox) q.geometry.computeBoundingBox();
@@ -2484,6 +2490,7 @@
        Their haze is the street's own fog, read each frame: a wall fades as the street's own walls do, a LIGHT carries several
        times further (as a lit window does through haze), all of it thinner higher up. Linear colours drawn with no tone
        mapping, so what they fade into is the fog's colour exactly, in the picture and in a mirror alike. */
+    const ABOVE55 = { g: null, m: null, lamps: [], pools: [], standing: [], houses: 0 };                          // (what is drawn from a room only: b_worldu_above.js)
     const CARS55 = { sets: [], c: new THREE.Color(), m: new THREE.Matrix4() };            // (R153: the bodies of the cars seen from a room, each set an instanced mesh and its cars)
     const CITYK = { haze: new THREE.Color(0x5a4842), k: new THREE.Vector4(0.0125, 0.0016, 0, 1), g: new THREE.Vector4(GY_ROAD, 1, 0, 0), pts: [], v2: new THREE.Vector2(), sky: null, hz: new THREE.Vector4(0, 0, 0, 0) };
     /* THE SKY BEHIND THEM (the second cut: faded into the fog's one colour, every tower stood paler than the dark sky over it, a
@@ -2568,6 +2575,9 @@
       '    vec2 tcl = vec2(floor(rp.x / 2.7), step(0.0, vCityL.z)); float th = cityH(tcl + vec2(seed * 3.0, 1.0));',
       '    vec3 tcol = mix(vec3(0.33, 0.34, 0.36), vec3(0.36, 0.20, 0.12), step(0.55, th)) * (0.65 + 0.55 * cityH(tcl * 1.7 + 4.0));',
       '    float ribs = mix(1.0, 0.78 + 0.22 * step(0.5, fract(rp.x / 0.24)), 1.0 - clamp((rpx.x - 0.05) / 0.07, 0.0, 1.0));',
+      '    float tile = step(9.5, kind);',                                                                    // (R156: a clay tile roof: its courses across the slope, its colour the house's own)
+      '    vec3 tilc = mix(seed < 0.45 ? vec3(0.34, 0.15, 0.10) : (seed < 0.75 ? vec3(0.26, 0.19, 0.15) : vec3(0.12, 0.22, 0.19)), vec3(0.16, 0.15, 0.14), 0.45 * n1) * (0.75 + 0.5 * n2);',
+      '    tcol = mix(tcol, tilc, tile); ribs = mix(ribs, mix(1.0, 0.72 + 0.28 * smoothstep(0.1, 0.5, fract(abs(vCityL.z) / 0.34)), 1.0 - clamp((rpx.y - 0.06) / 0.10, 0.0, 1.0)), tile);',
       '    float ridge = tin * (1.0 - smoothstep(0.1, 0.22 + rm, abs(vCityL.z)));',
       '    rc = mix(rc, tcol * ribs * (1.0 + 0.5 * ridge), tin);',
       '    float par = (1.0 - smoothstep(0.22, 0.34 + rm, rim)) * bare;',
@@ -2704,7 +2714,33 @@
       '  wallc += alb * vec3(1.0, 0.8, 0.55) * wash * 0.22 * wg;',
       '  wallc += alb * vec3(1.0, 0.8, 0.55) * step(0.5, vCityJ.w) * exp(-y / 6.0) * 0.15 * wg;',
       '  vec3 avgW = paint * lightW * 0.85 + alb * vec3(0.62, 0.78, 0.86) * 0.05 * corr * wg;',
+      '  float nw = fine * norm;',                                                                          // (R137, R153: near, a lit window is a room; far, its average, as before)
+      '  if (nw > 0.001 && on > 0.5) {',
+      '    vec2 wa = mix(mix(sty < 0.3 ? vec2(0.18, 0.82) : (sty < 0.6 ? vec2(0.265, 0.735) : vec2(0.12, 0.88)), vec2(0.06, 0.94), office), vec2(0.14, 0.86), condo);',
+      '    vec2 wb = mix(mix(sty > 0.8 ? vec2(0.47, 0.87) : vec2(0.39, 0.81), vec2(0.34, 0.86), office), vec2(0.10, 0.86), condo);',
+      '    vec2 w1 = vec2((f.x - wa.x) / (wa.y - wa.x), (f.y - wb.x) / (wb.y - wb.x)), pw = vec2(px.x / (wa.y - wa.x), px.y / (wb.y - wb.x)) * 0.8 + 0.006;',
+      '    float h1 = cityH(cell * 5.1 + vec2(seed * 19.0, fid * 3.0)), h2 = cityH(cell * 6.7 + vec2(1.3, seed * 41.0)), h3 = cityH(cell * 4.3 + vec2(seed * 23.0, 6.1));',
+      /* its curtain: folds that hang unevenly, a lamp somewhere behind it, its own cloth */
+      '    float fd = 0.80 + 0.20 * sin(w1.x * (24.0 + 16.0 * h2) + 2.6 * sin(w1.x * 8.0 + h1 * 6.28)) * cityF(pw.x, 6.0); vec2 lq = (w1 - vec2(0.24 + 0.52 * h2, 0.70)) * vec2(1.5, 1.2);',
+      '    vec3 cl = h3 < 0.30 ? vec3(1.0, 0.84, 0.58) : (h3 < 0.44 ? vec3(1.0, 0.60, 0.34) : (h3 < 0.54 ? vec3(0.62, 0.86, 0.78) : (h3 < 0.62 ? vec3(0.95, 0.55, 0.55) : vec3(0.98, 0.92, 0.80))));',
+      '    vec3 cur = cl * fd * (0.42 + 0.95 * exp(-dot(lq, lq) * 2.2)) * (0.80 + 0.20 * smoothstep(0.0, 0.25, w1.y));',
+      /* the room behind it: lighter toward its ceiling, a tube or a bulb up there, a cupboard's or a shelf's dark shape */
+      '    float cb = 0.12 + 0.50 * h2, dk = cityB(w1, vec4(cb, -0.1, cb + 0.26 + 0.16 * h3, 0.52 + 0.30 * h1), pw);',
+      '    vec3 rm1 = vec3(mix(0.30, 0.98, smoothstep(-0.05, 0.95, w1.y))) * (1.0 - 0.72 * dk);',
+      '    rm1 += (h3 < 0.55 ? cityB(w1, vec4(0.22, 0.885, 0.74, 0.935), pw) : exp(-dot((w1 - vec2(0.55, 0.86)) * vec2(1.6, 1.0), (w1 - vec2(0.55, 0.86)) * vec2(1.6, 1.0)) * 90.0)) * 1.5;',
+      '    float gp = h1 < 0.44 ? 0.0 : (h1 < 0.74 ? cityX(w1.x, 0.5 - 0.10 - 0.20 * h2 + 0.12 * (h3 - 0.5), 0.5 + 0.10 + 0.20 * h2 + 0.12 * (h3 - 0.5), pw.x) : 1.0);',      // (drawn; half drawn; open)
+      '    vec3 lk = mix(cur, rm1, gp);',
+      '    float bl = step(0.74, h1) * step(h1, 0.90) * smoothstep(-pw.y, pw.y, w1.y - (0.30 + 0.45 * h2));',                                                              // (a blind let part of the way down)
+      '    lk = mix(lk, cl * vec3(0.62) * mix(1.0, 0.72 + 0.28 * step(0.5, fract(w1.y * 15.0)), cityF(pw.y, 15.0)), bl);',
+      '    lk = mix(lk, vec3(mix(0.42, 1.0, smoothstep(0.1, 0.95, w1.y))) * (1.0 - 0.55 * dk * step(0.4, h3)) + vec3(1.3) * cityB(vec2(fract(w1.x * 2.0), w1.y), vec4(0.2, 0.86, 0.8, 0.92), pw * vec2(2.0, 1.0)), office);',
+      /* its frame: a bar up the middle, on some a rail across */
+      '    float bars = max(cityX(w1.x, 0.485, 0.515, pw.x), step(0.5, h2) * cityX(w1.y, 0.70, 0.725, pw.y)); lk *= 1.0 - 0.82 * bars * (1.0 - 0.5 * condo);',
+      '    wc *= mix(vec3(1.0), lk * 1.18, nw);',
+      '  }',
+      /* somebody's television in a dark room, one window in twenty-five of a home */
+      '  float tvw = nw * home * (1.0 - on) * step(0.96, cityH(cell * 3.7 + vec2(seed * 67.0, fid * 5.0)));',
       '  vec3 emit = wc * wx * wy * max(on * br, core * 0.3) * norm * (1.0 - plant) * (1.0 - 0.45 * rail) + em;',
+      '  emit += vec3(0.30, 0.46, 0.85) * wx * wy * tvw * (1.0 - plant) * 0.20 * (0.62 + 0.38 * cityV(vec2(uCityK.z * 3.1, cell.x * 7.0 + cell.y * 13.0)));',
       '  vec3 emitAvg = wc * avg * (1.0 - corr) + vec3(0.80, 0.95, 1.0) * 0.012 * corr;',
       '  return mix(mix(wallc, avgW, small), sky, fs) + (mix(emit, emitAvg, small) + cc * (crown * 0.5 + edge * 0.35)) * uCityK.w * fl;',
       '}'].join('\n');
@@ -2831,7 +2867,7 @@
        number of road lengths in the clock's 1,000 s, so the clock coming round moves nothing */
     function cityTraffic(parent, cars, len, name) {
       const pos = [], col = [], at = [];
-      for (const [z, dir, v, x0] of cars) for (const [dx, dz, c] of [[2.1, 0.62, [1.0, 0.93, 0.8]], [2.1, -0.62, [1.0, 0.93, 0.8]], [-2.1, 0.66, [1.0, 0.07, 0.04]], [-2.1, -0.66, [1.0, 0.07, 0.04]]]) {
+      for (const [z, dir, v, x0, hl = 2.1, hw = 0.62] of cars) for (const [dx, dz, c] of [[hl, hw, [1.0, 0.93, 0.8]], [hl, -hw, [1.0, 0.93, 0.8]], [-hl, hw + 0.04, [1.0, 0.07, 0.04]], [-hl, -hw - 0.04, [1.0, 0.07, 0.04]]]) {
         pos.push(dx * dir, GY_ROAD + 0.75, z + dz); col.push(c[0], c[1], c[2]); at.push(Math.round(v * 1000 / len) * len / 1000 * dir, x0, dx > 0 ? 0.55 : 0.38); }
       const g = new THREE.BufferGeometry(); owned.push(g);
       g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aC', new THREE.Float32BufferAttribute(col, 3)); g.setAttribute('aT', new THREE.Float32BufferAttribute(at, 3));
@@ -2897,6 +2933,7 @@
        drop-off, its drive, the road under the elevated railway's concrete, its pillars and its deck (M4: the plan's 6.1, its
        real things read against the kind of place: the food carts closing, the shop's light, the motorbike taxis, the signs) */
     const ST = { porch: LB.z1, drive: [LB.z1, LOB.z + 13.0], road: [LOB.z + 13.0, LOB.z + 34.0], rail: LOB.z + 23.5 };
+    const YARD55 = { x0: LOB.x - 26, x1: LOB.x + 26, z0: 39.9, z1: ST.porch - 15.8 };                                                // (the hotel's own yard, from its back to the lane)
     /* (R125, 23 Dec 2026) the road, its pavements, its median and the viaduct run on to STLEN either way (they stopped at 200 m, in an empty haze); the
        houses are built to SHOPH.end as before, and the city's blocks carry both rows on past it */
     const STLEN = 620, WORLD_CITY = { k: CITYK, blocks: 0, lamps: 0 };
@@ -2923,14 +2960,9 @@
     /* the porch's roof on four columns, its soffit's downlights */
     rbox(mConcrete, LOB.x, 4.2, (ST.drive[0] + ST.drive[1]) / 2, 14, 0.4, ST.drive[1] - ST.drive[0], 0.05);
     for (const [px, pz] of [[-6, 4.0], [6, 4.0], [-6, 11.5], [6, 11.5]]) {
-      rbox(mStonePale, LOB.x + px, 2.0 + GY_DRIVE / 2, LOB.z + pz, 0.5, 4.0 - GY_DRIVE, 0.5, 0.03);
-      for (const yy of [GY_DRIVE + 0.18, 3.7]) rbox(mBrass, LOB.x + px, yy, LOB.z + pz, 0.53, 0.05, 0.53, 0.01);
-      solidBox(0.6, 1.2, 0.6, LOB.x + px, 0.6, LOB.z + pz); }
+      solidBox(0.6, 1.2, 0.6, LOB.x + px, 0.6, LOB.z + pz); }      // (the columns themselves, the porch's edge and its ceiling: hotelFoot, b_worldh_hotel.js)
     for (const [px, pz] of [[-3, 6], [3, 6], [-3, 10], [3, 10], [0, 8]]) pool(LOB.x + px, GY_DRIVE + 0.006, LOB.z + pz, 3.2, 3.2, 0xffe0b0, 0.2, { parent: gL, look: 'street' });
-    /* the railway's deck over the road, on its pillars every 25 m */
-    rbox(mConcrete, LOB.x, 11.0, ST.rail, STLEN * 2, 1.6, 8.5, 0.1);
-    const mPier = M({ map: mConcrete.map || null, color: 0x9a948a, roughness: 0.92, emissive: 0x1e1812 });
-    for (let px = -600; px <= 600; px += 25) { rbox(mPier, LOB.x + px, 5.2, ST.rail, 1.8, 10.4 - GY_ROAD, 1.8, 0.06); rbox(mPier, LOB.x + px, 10.0, ST.rail, 3.0, 0.8, 7.0, 0.05); }
+    /* (the railway's deck, its parapets and its pillars every 25 m: viaduct(), b_worldh_hotel.js, called below once the street's light is known) */
     /* (build 17) THE STREET MADE A PLACE, read against the plan's 6.1 from the opening's porch shot (it was a lit box on a dark
        plain with one pillar and the sky): the viaduct's parapets; THE ROAD's median under the piers with its black and white
        kerbs, its lane dashes and edge lines; the far pavement and its kerb; SODIUM LAMPS on both kerbs every 25 m, their arms
@@ -2939,7 +2971,6 @@
        coffee shop's lit window; the porch's fascia and its lit soffit, the glass doors' frames, the doorman's stand, a brass
        luggage trolley, two palms; and THE TRAIN on the near track: four lit cars, nearly empty (the plan's 8) */
     const STX = { far: ST.road[1] + 4.5, medZ: [ST.rail - 2.0, ST.rail + 2.0], hw: 12.0, top: 46.0, deep: 20.0 };
-    for (const zz of [ST.rail - 4.15, ST.rail + 4.15]) runX(LOB.x - STLEN, LOB.x + STLEN, (a, b) => boxW(mConcrete, (a + b) / 2, 12.35, zz, b - a, 1.1, 0.2, 1 | 2 | 16));
     /* the median: raised, its kerbs painted in black and white blocks (as Bangkok's are), the piers standing on it */
     { const my = GY_ROAD + 0.18;
       runX(LOB.x - STLEN, LOB.x + STLEN, (a, b) => { floor(mConcrete, a, STX.medZ[0], b, STX.medZ[1], my);
@@ -2972,49 +3003,63 @@
        paints quieter, patches, the rain's dark runs under every ledge, each ledge's own shade, splashed dirt over the pavement; none of it a picture, so nothing repeats.
        WALL55.k: the weather's strength, the lamps', what is left of the even light above, the signs' and shops'. */
     const WALL55 = { k: new THREE.Vector4(1.0, 1.0, 0.5, 1.0), lamp: new THREE.Vector4(LOB.x - 187.5, 8.9, ST.road[0] + 2.28, ST.road[1] - 2.43), fl: new THREE.Vector4(GY_DRIVE + SHOPH.gf, SHOPH.st, GY_DRIVE, LOB.x - 205),
-      cv: wCanvas(1024, 16), glow: { value: null }, signs: [], shops: [] };
-    { const [c, x] = WALL55.cv; x.fillStyle = '#000'; x.fillRect(0, 0, 1024, 16); const t = tex(done(THREE, c, false)); t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; t.anisotropy = 1; WALL55.glow.value = t; }
+      cv: wCanvas(2048, 16), glow: { value: null }, nz: null, m: null, signs: [], shops: [], cols: [] };
+    { const [c, x] = WALL55.cv; x.fillStyle = '#000'; x.fillRect(0, 0, 2048, 16); const t = tex(done(THREE, c, false)); t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; t.anisotropy = 1; WALL55.glow.value = t; }
     const wlh = (n) => { const v = Math.sin(n * 91.7 + 1.3) * 43758.5453; return v - Math.floor(v); };
-    const WALLGLSL = ['varying vec3 vWlP; varying vec3 vWlN; uniform vec4 uWlK; uniform vec4 uWlLamp; uniform vec4 uWlFl; uniform sampler2D uWlGlow;',
-      'float wlH(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }',
-      'float wlN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(wlH(i), wlH(i + vec2(1.0, 0.0)), f.x), mix(wlH(i + vec2(0.0, 1.0)), wlH(i + vec2(1.0, 1.0)), f.x), f.y); }',
+    /* (its noise is one small picture made here, 256 by 128 and mipmapped, two fetches a pixel where sixteen hashes were: red the big patches, green the middling, blue the rain's runs; far off it averages, so a far wall does not crawl) */
+    { const W = 256, H = 128, [c, x] = wCanvas(W, H), im = x.createImageData(W, H), R = rng(55340);
+      const grid = (nx, ny) => { const g = new Float32Array(nx * ny); for (let i = 0; i < g.length; i++) g[i] = R();
+        return (u, v) => { const X = u * nx, Y = v * ny, ix = Math.floor(X), iy = Math.floor(Y), a = X - ix, b = Y - iy, fx = a * a * (3 - 2 * a), fy = b * b * (3 - 2 * b), i1 = (ix + 1) % nx, j0 = (iy % ny) * nx, j1 = ((iy + 1) % ny) * nx;
+          return (g[j0 + ix] * (1 - fx) + g[j0 + i1] * fx) * (1 - fy) + (g[j1 + ix] * (1 - fx) + g[j1 + i1] * fx) * fy; }; };
+      const b1 = grid(4, 5), b2 = grid(9, 11), m1 = grid(32, 14), m2 = grid(71, 31), r1 = grid(58, 4), r2 = grid(121, 9);
+      for (let j = 0, k = 0; j < H; j++) for (let i = 0; i < W; i++, k += 4) { const u = (i + 0.5) / W, v = (j + 0.5) / H;
+        im.data[k] = 255 * (0.68 * b1(u, v) + 0.32 * b2(u, v)); im.data[k + 1] = 255 * (0.62 * m1(u, v) + 0.38 * m2(u, v)); im.data[k + 2] = 255 * (0.68 * r1(u, v) + 0.32 * r2(u, v)); im.data[k + 3] = 255; }
+      x.putImageData(im, 0, 0); const t = tex(done(THREE, c, true)); t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4; WALL55.nz = { value: t }; }
+    const WALLGLSL = ['varying vec3 vWlP; varying vec3 vWlN; uniform vec4 uWlK; uniform vec4 uWlLamp; uniform vec4 uWlFl; uniform sampler2D uWlGlow; uniform sampler2D uWlNz;',
       'vec3 wlPaint(vec3 c) {',
-      '  float s = abs(vWlN.x) > 0.5 ? vWlP.z : vWlP.x, y = vWlP.y, up = step(abs(vWlN.y), 0.5);',
+      '  float s = abs(vWlN.x) > 0.5 ? vWlP.z + 0.7 * vWlP.x : vWlP.x, y = vWlP.y, up = step(abs(vWlN.y), 0.5), row = step(103.0, vWlP.z);',
       '  float below = uWlFl.y - mod(y - uWlFl.x, uWlFl.y);',                                    // metres under the ledge above
-      '  float g = dot(c, vec3(0.3, 0.59, 0.11)); c = mix(vec3(g), c, 0.66) * 0.92;',
-      '  float big = wlN(vec2(s * 0.21, y * 0.33)), mid = wlN(vec2(s * 1.7, y * 0.9));',
-      '  c *= 0.84 + 0.22 * big + 0.1 * mid;',
-      '  float run = smoothstep(0.44, 0.8, wlN(vec2(s * 5.3, y * 0.16 + 7.0)) * 0.7 + wlN(vec2(s * 17.0, y * 0.4)) * 0.3) * (0.22 + 0.78 * smoothstep(2.7, 0.0, below));',
-      '  float foot = smoothstep(1.5, 0.0, y - uWlFl.z) * (0.45 + 0.55 * mid);',
-      '  c = mix(c, c * vec3(0.30, 0.29, 0.27), uWlK.x * up * min(1.0, 0.66 * run + 0.42 * foot));',
-      '  return c * mix(1.0, 1.0 - 0.4 * smoothstep(0.5, 0.0, below), up); }',
+      '  vec3 a = texture2D(uWlNz, vec2(s * 0.0525 + 0.37 * row, y * 0.066)).rgb, b = texture2D(uWlNz, vec2(s * 0.083, y * 0.041 + 0.43 * row)).rgb;',
+      '  float g = dot(c, vec3(0.3, 0.59, 0.11)); c = mix(vec3(g), c, 0.62) * 0.92;',
+      '  c *= 0.78 + 0.34 * a.r + 0.12 * a.g;',
+      '  float run = smoothstep(0.50, 0.78, b.b) * (0.2 + 0.8 * smoothstep(2.7, 0.0, below)) * (0.35 + 1.1 * a.r);',
+      '  float foot = smoothstep(1.5, 0.0, y - uWlFl.z) * (0.4 + 0.6 * b.g);',
+      '  c = mix(c, c * vec3(0.30, 0.29, 0.27), uWlK.x * up * min(1.0, 0.7 * run + 0.42 * foot));',
+      '  return c * mix(1.0, 1.0 - 0.42 * smoothstep(0.55, 0.0, below), up); }',
       'vec3 wlLight(vec3 lit, vec3 alb) {',
       '  float y = vWlP.y - uWlFl.z, far = step((uWlLamp.z + uWlLamp.w) * 0.5, vWlP.z);',
-      '  vec3 n = normalize(vWlN), L = vec3(12.5 - mod(vWlP.x - uWlLamp.x + 12.5, 25.0), uWlLamp.y - vWlP.y, mix(uWlLamp.z, uWlLamp.w, far) - vWlP.z);',
-      '  float d2 = dot(L, L), e = 30.0 * max(dot(n, L) * inversesqrt(d2), 0.0) * smoothstep(-3.0, 1.0, L.y) / (d2 + 8.0);',
-      '  float gx = (vWlP.x - uWlFl.w) / 410.0;',
-      '  vec3 sg = texture2D(uWlGlow, vec2(gx, mix(0.625, 0.125, far))).rgb * smoothstep(1.5, 4.0, y) * (1.0 - smoothstep(7.0, 12.0, y));',
-      '  vec3 sp = texture2D(uWlGlow, vec2(gx, mix(0.875, 0.375, far))).rgb * (1.0 - smoothstep(2.6, 5.2, y));',
-      '  return lit * mix(1.0, uWlK.z, smoothstep(4.0, 14.0, y)) + alb * (vec3(1.0, 0.6, 0.27) * e * uWlK.y + (sg * 1.6 + sp * 0.9) * uWlK.w * (0.35 + 0.65 * abs(n.z))); }'].join('\n');
-    function wallHook(m) { const prev = m.onBeforeCompile, key = m.customProgramCacheKey();
+      '  vec3 n = normalize(vWlN);',
+      '#ifdef DOUBLE_SIDED',
+      '  n *= gl_FrontFacing ? 1.0 : -1.0;',
+      '#endif',
+      '  vec3 L = vec3(12.5 - mod(vWlP.x - uWlLamp.x + 12.5, 25.0), uWlLamp.y - vWlP.y, mix(uWlLamp.z, uWlLamp.w, far) - vWlP.z);',
+      '  float d2 = dot(L, L), e = 34.0 * max(dot(n, L) * inversesqrt(d2), 0.0) * smoothstep(-3.0, 1.0, L.y) / (d2 + 8.0); e /= 1.0 + 0.6 * e;',
+      '  float gx = (vWlP.x - uWlFl.w) / 410.0, vy = (y - 6.2) / 2.5;',
+      '  vec3 sg = texture2D(uWlGlow, vec2(gx, mix(0.625, 0.125, far))).rgb * exp(-vy * vy);',
+      '  vec3 sp = texture2D(uWlGlow, vec2(gx, mix(0.875, 0.375, far))).rgb * (1.0 - smoothstep(2.2, 4.4, y));',
+      '  return lit * mix(1.0, uWlK.z, smoothstep(4.0, 14.0, y)) + alb * (vec3(1.0, 0.6, 0.27) * e * uWlK.y + (sg * 1.25 + sp * 0.6) * uWlK.w * (0.3 + 0.7 * abs(n.z))); }',
+      /* dark glass by night: the hazy sky and the lit street in it, more the more it is seen aslant; only where the picture is glass (dark), never its frame */
+      'vec3 wlGlass(vec3 o, vec3 alb) { float gl = 1.0 - smoothstep(0.02, 0.09, dot(alb, vec3(0.333))), k = 1.0 - abs(dot(normalize(cameraPosition - vWlP), normalize(vWlN))); return o + gl * vec3(0.30, 0.205, 0.155) * (0.03 + 0.42 * k * k * k); }'].join('\n');
+    /* (kind 0: a paint, its weather and its light; 1: a thing on the front, its light alone; 2: dark glass in its frame, its light and what the glass gives back; 3: bars and lattices, blended) */
+    function wallHook(m, kind = 0) { const prev = m.onBeforeCompile, key = m.customProgramCacheKey();
       m.onBeforeCompile = function (sh, r) { prev.call(this, sh, r);
-        sh.uniforms.uWlK = { value: WALL55.k }; sh.uniforms.uWlLamp = { value: WALL55.lamp }; sh.uniforms.uWlFl = { value: WALL55.fl }; sh.uniforms.uWlGlow = WALL55.glow;
+        sh.uniforms.uWlK = { value: WALL55.k }; sh.uniforms.uWlLamp = { value: WALL55.lamp }; sh.uniforms.uWlFl = { value: WALL55.fl }; sh.uniforms.uWlGlow = WALL55.glow; sh.uniforms.uWlNz = WALL55.nz;
         sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWlP; varying vec3 vWlN;')
-          .replace('#include <fog_vertex>', '#include <fog_vertex>\n{ vec4 wq = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\n wq = instanceMatrix * wq;\n#endif\n vWlP = (modelMatrix * wq).xyz; vWlN = normalize(mat3(modelMatrix) * objectNormal); }');
-        sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + WALLGLSL)
-          .replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb = wlPaint(diffuseColor.rgb);')
-          .replace('#include <opaque_fragment>', 'outgoingLight = wlLight(outgoingLight, diffuseColor.rgb);\n#include <opaque_fragment>'); };
-      m.customProgramCacheKey = () => 'wall55|' + key; m.needsUpdate = true; }
+          .replace('#include <fog_vertex>', '#include <fog_vertex>\n{ vec4 wq = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\n wq = instanceMatrix * wq;\n#endif\n vWlP = (modelMatrix * wq).xyz; vWlN = normalize(mat3(modelMatrix) * normal); }');
+        sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + WALLGLSL);
+        if (!kind) sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb = wlPaint(diffuseColor.rgb);');
+        if (kind === 3) sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb /= max(diffuseColor.a, 0.12);');      // (a small level of the picture has averaged the bars with the empty black between them: the bar's own colour back)
+        sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight = wlLight(outgoingLight, diffuseColor.rgb);\n' + (kind === 2 ? 'outgoingLight = wlGlass(outgoingLight, diffuseColor.rgb);\n' : '') + '#include <opaque_fragment>'); };
+      m.customProgramCacheKey = () => 'wall55' + kind + '|' + key; m.needsUpdate = true; return m; }
     for (const m of PAINTS) wallHook(m);
     /* (the signs' and the lit shops' light along each row, drawn once the rows stand: four strips, near shops, near signs, far shops, far signs from the top) */
-    function wallGlowDraw() { const [, x] = WALL55.cv, px = (X) => (X - WALL55.fl.w) / 410 * 1024;
-      const css = (c, k) => 'rgb(' + c.map(v => Math.round(255 * Math.pow(Math.min(1, Math.max(0, v * k)), 1 / 2.2))).join(',') + ')';
-      const blob = (row, X, half, c, k) => { const q = px(X), r = half * 2.5, g = x.createLinearGradient(q - r, 0, q + r, 0); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.5, css(c, k)); g.addColorStop(1, 'rgba(0,0,0,0)');
-        x.fillStyle = g; x.fillRect(q - r, row * 4, r * 2, 4); };
-      x.globalCompositeOperation = 'source-over'; x.fillStyle = '#000'; x.fillRect(0, 0, 1024, 16); x.globalCompositeOperation = 'lighter';
-      for (const g of WALL55.signs) blob(g.f < 0 ? 3 : 1, g.x, 3.6, g.c, 0.8);
-      for (const g of WALL55.shops) blob(g.f < 0 ? 2 : 0, g.x, g.w + 2.4, g.c, 0.5);
-      x.globalCompositeOperation = 'source-over'; WALL55.glow.value.needsUpdate = true; }
+    function wallGlowDraw() { const [, x] = WALL55.cv, W = 2048, im = x.createImageData(W, 16), A = [0, 1, 2, 3].map(() => new Float32Array(W * 3)), at = (X) => (X - WALL55.fl.w) / 410 * W, M1 = 410 / W;
+      /* (a sign's light on the wall beside it falls off within two metres, by distance; a lit shop's lies along its own front) */
+      const lay = (row, X, reach, fn, c, k) => { for (let i = Math.max(0, Math.floor(at(X - reach))), e = Math.min(W - 1, Math.ceil(at(X + reach))); i <= e; i++) { const q = k * fn(Math.abs((i + 0.5) * M1 + WALL55.fl.w - X)); for (let j = 0; j < 3; j++) A[row][i * 3 + j] += c[j] * q; } };
+      for (const g of WALL55.signs) lay(g.f < 0 ? 3 : 1, g.x, 9, (d) => Math.pow(1 + d * d / 1.7, -1.6), g.c, 1.0);
+      for (const g of WALL55.shops) lay(g.f < 0 ? 2 : 0, g.x, g.w + 3, (d) => d < g.w ? 1 : Math.max(0, 1 - (d - g.w) / 1.8) ** 2, g.c, 0.55);
+      for (let y = 0; y < 16; y++) for (let i = 0; i < W; i++) { const a = A[y >> 2], k = (y * W + i) * 4; for (let j = 0; j < 3; j++) im.data[k + j] = Math.round(255 * Math.pow(Math.min(1, a[i * 3 + j]), 1 / 2.2)); im.data[k + 3] = 255; }
+      x.putImageData(im, 0, 0); WALL55.glow.value.needsUpdate = true; }
     /* THE LIT WINDOWS ARE ROOMS (interior mapping: Joost van Dongen, CGI 2008; the research note's section 2): behind each lit window a room, drawn by where the eye's ray ends in it:
        its side walls, back wall, floor and ceiling at their own distances (so the room moves against its frame as the taxi passes, as a room does), a tube or a bulb on its ceiling
        or only a television's blue, a wardrobe and a picture on its back wall, a curtain part drawn or a blind at the glass, the frame and its bars dark against the light. Each room
@@ -3025,14 +3070,14 @@
       'float rmH(float n) { return fract(sin(n * 12.9898 + 4.1414) * 43758.5453); }',
       'vec3 room55() {',
       '  vec2 uv = fract(vRmUv); float id = floor(vRmUv.x), jj = floor(vRmUv.y), W = mod(jj, 64.0) * 0.125, H = floor(jj / 64.0) * 0.125;',
-      '  float h1 = rmH(id), h2 = rmH(id + 17.0), h3 = rmH(id + 31.0), h4 = rmH(id + 47.0), h5 = rmH(id + 59.0), h6 = rmH(id + 73.0), ct = rmH(id + 89.0);',
+      '  float of = step(3999.5, id), h1 = rmH(id), h2 = rmH(id + 17.0), h3 = rmH(id + 31.0), h4 = rmH(id + 47.0), h5 = rmH(id + 59.0), h6 = rmH(id + 73.0), ct = rmH(id + 89.0) * (1.0 - of);',
       '  vec3 nOut = normalize(vRmN), t = normalize(cross(vec3(0.0, 1.0, 0.0), nOut)), V = normalize(vRmW - cameraPosition), d = vec3(dot(V, t), V.y, max(-dot(V, nOut), 0.03));',
-      '  float hw = W * 0.5 + 0.25 + 0.55 * h1, sill = clamp((2.85 - H) * 0.58, 0.04, 1.05), yf = -(H * 0.5 + sill), yc = yf + 2.85, dp = 3.0 + 2.2 * h2;',
+      '  float hw = W * 0.5 + 0.25 + 0.55 * h1 + 2.4 * of, sill = clamp((2.85 - H) * 0.58, 0.04, 1.05), yf = -(H * 0.5 + sill), yc = yf + 2.85, dp = 3.0 + 2.2 * h2 + 3.5 * of;',
       '  vec3 p0 = vec3((uv.x - 0.5) * W, (0.5 - uv.y) * H, 0.0);',
       '  float tx = ((d.x > 0.0 ? hw : -hw) - p0.x) / (d.x + (d.x >= 0.0 ? 1e-5 : -1e-5)), ty = ((d.y > 0.0 ? yc : yf) - p0.y) / (d.y + (d.y >= 0.0 ? 1e-5 : -1e-5)), tz = dp / d.z, th = min(tx, min(ty, tz));',
       '  vec3 q = p0 + d * th;',
       '  vec3 wallc = h3 < 0.3 ? vec3(0.86, 0.80, 0.66) : h3 < 0.55 ? vec3(0.70, 0.80, 0.74) : h3 < 0.75 ? vec3(0.72, 0.78, 0.86) : h3 < 0.9 ? vec3(0.88, 0.86, 0.82) : vec3(0.86, 0.72, 0.70);',
-      '  float tv = step(0.88, h4); vec3 lampc = h4 < 0.46 ? vec3(1.0, 0.80, 0.52) : h4 < 0.88 ? vec3(0.84, 0.94, 1.0) : vec3(0.36, 0.52, 1.0);',
+      '  float tv = step(0.88, h4) * (1.0 - of); vec3 lampc = of > 0.5 ? vec3(0.84, 0.95, 1.0) : h4 < 0.46 ? vec3(1.0, 0.80, 0.52) : h4 < 0.88 ? vec3(0.84, 0.94, 1.0) : vec3(0.36, 0.52, 1.0);',
       '  vec3 lp = mix(vec3((h5 - 0.5) * W * 0.5, yc - 0.1, dp * 0.42), vec3(-hw + 0.3, yf + 0.7, dp * 0.6), tv), sc, sn;',
       '  if (th == tz) { sc = wallc; sn = vec3(0.0, 0.0, -1.0); float wx = (h6 - 0.5) * hw * 1.2, px = wx + (h6 > 0.5 ? -1.3 : 1.3);',
       '    if (abs(q.x - wx) < 0.55 && q.y < yf + 1.9) sc = vec3(0.30, 0.20, 0.13) * (0.78 + 0.22 * step(0.02, abs(q.x - wx)));',
@@ -3040,9 +3085,10 @@
       '  else if (th == ty) { if (d.y > 0.0) { sc = vec3(0.90, 0.89, 0.86); sn = vec3(0.0, -1.0, 0.0); }',
       '    else { sc = wallc * 0.38 + 0.05; sn = vec3(0.0, 1.0, 0.0); vec2 tl = abs(fract(q.xz / 0.4) - 0.5); sc *= 0.86 + 0.14 * step(0.03, min(0.5 - tl.x, 0.5 - tl.y)); } }',
       '  else { sc = wallc * 0.94; sn = vec3(d.x > 0.0 ? -1.0 : 1.0, 0.0, 0.0); }',
-      '  vec3 tl2 = lp - q; float l2 = dot(tl2, tl2), dim = 1.0 - 0.72 * tv, e = dim * (0.16 + 1.5 * max(dot(sn, tl2) * inversesqrt(l2), 0.0) / (0.55 + l2));',
+      '  vec3 tl2 = lp - q; float l2 = dot(tl2, tl2), dim = 1.0 - 0.72 * tv, e = of > 0.5 ? 0.44 + 0.14 * sn.y : dim * (0.16 + 1.5 * max(dot(sn, tl2) * inversesqrt(l2), 0.0) / (0.55 + l2));',
       '  vec3 col = sc * lampc * e * (0.62 + 0.5 * h2);',
-      '  if (th == ty && d.y > 0.0 && tv < 0.5) { vec2 lq = abs(q.xz - lp.xz); col = mix(col, lampc * 3.2, h4 < 0.46 ? step(length(q.xz - lp.xz), 0.11) : step(lq.x, 0.6) * step(lq.y, 0.035)); }',
+      '  if (of > 0.5 && th == ty && d.y > 0.0) { vec2 lo = abs(fract(q.xz / vec2(1.9, 2.3)) - 0.5) * vec2(1.9, 2.3); col = mix(col, lampc * 2.2, step(lo.x, 0.6) * step(lo.y, 0.08)); }',
+      '  else if (th == ty && d.y > 0.0 && tv < 0.5) { vec2 lq = abs(q.xz - lp.xz); col = mix(col, lampc * 3.2, h4 < 0.46 ? step(length(q.xz - lp.xz), 0.11) : step(lq.x, 0.6) * step(lq.y, 0.035)); }',
       '  vec3 cc = h1 < 0.33 ? vec3(0.80, 0.72, 0.56) : h1 < 0.6 ? vec3(0.62, 0.70, 0.80) : h1 < 0.8 ? vec3(0.86, 0.84, 0.80) : vec3(0.74, 0.52, 0.50); float cw = 0.0;',
       '  if (ct < 0.34) cw = 0.0; else if (ct < 0.58) cw = step(uv.x, 0.22 + 0.3 * h5); else if (ct < 0.72) cw = step(1.0 - uv.x, 0.22 + 0.3 * h5);',
       '  else if (ct < 0.86) cw = max(step(uv.x, 0.16 + 0.12 * h5), step(1.0 - uv.x, 0.16 + 0.12 * h6)); else if (ct < 0.94) cw = 0.72; else cw = 0.9 * step(0.35, fract(uv.y * H / 0.06));',
@@ -3060,18 +3106,19 @@
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + ROOMGLSL).replace('#include <opaque_fragment>', 'outgoingLight = room55();\n#include <opaque_fragment>'); };
     mRoom.customProgramCacheKey = () => 'room55';
     const roomCell = (xa, xb, h, sy) => { const W = Math.max(1, Math.min(63, Math.round((xb - xa) * 8))), H = Math.max(1, Math.min(63, Math.round(h * 8))), K = (wlh(xa * 7.13 + sy * 3.71) * 4000) | 0, J = W + 64 * H; return [K + 0.002, J + 0.002, K + 0.998, J + 0.998]; };
+    const officeCell = (xa, xb, h, sy) => { const [k0, j0, k1, j1] = roomCell(xa, xb, h, sy); return [k0 + 4000, j0, k1 + 4000, j1]; };
     /* (what a unit's front has beside what the seed deals it, by its own place, so the seed's stream and everything laid from it stand as they were) */
     const frontOf = (x, zf) => { const h = wlh(x * 3.17 + zf * 0.71), p = wlh(x * 2.7 + zf * 0.37);
       return { hood: h < 0.5, fin: h > 0.2 && h < 0.62, cage: wlh(x * 5.3 + zf * 1.9) < 0.6, canopyK: wlh(x * 1.9 + zf * 2.3), par: p < 0.2 ? 0.55 : p < 0.72 ? 0.95 : 1.45, roofK: wlh(x * 4.1 + zf * 1.3) }; };
     const mStreak = M({ map: flipped(wStreaks(55331)), transparent: true, opacity: 0.75, depthWrite: false, roughness: 1 });
     const winMap = flipped(wWindows(55332));
     const mWinDark = M({ map: winMap, roughness: 0.3, metalness: 0.1, emissive: 0x050608 }), mWinLit = B({ map: winMap });
-    const mGrille = M({ map: flipped(wGrilles()), alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.6 });
+    const mGrille = M({ map: flipped(wGrilles()), transparent: true, alphaTest: 0.02, depthWrite: false, forceSinglePass: true, side: THREE.DoubleSide, roughness: 0.6 });   // (R156: blended, not cut: a far grille was a row of dots)
     const mBracket = M({ color: 0x9c9a94, roughness: 0.7, emissive: 0x0c0c0c });
     const mACBody = M({ color: 0xd0cec6, roughness: 0.7, emissive: 0x0a0a0a }), mACFront = M({ map: flipped(wACFront(55333)), roughness: 0.7, emissive: 0x0a0a0a });
     const rollMap = wPic(wRoller(55334), 2.0, 1.2);
     const mRollGrey = M({ map: rollMap, color: 0xb0b2b0, roughness: 0.55, metalness: 0.1, emissive: 0x0a0a0a }), mRollGold = M({ map: rollMap, color: 0xc8a056, roughness: 0.45, metalness: 0.15, emissive: 0x140e04 });
-    const mGate = M({ map: wPic(wGate(), 0.64, 0.64), alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.6, emissive: 0x141414 }), mShopDark = B({ color: 0x1a1816 });
+    const mGate = M({ map: wPic(wGate(), 0.64, 0.64), transparent: true, alphaTest: 0.02, depthWrite: false, forceSinglePass: true, side: THREE.DoubleSide, roughness: 0.6, emissive: 0x141414 }), mShopDark = B({ color: 0x1a1816 });
     const AWNS = [['#2a4a8a', '#e6e6e0'], ['#2a6a44', '#e6e6e0'], ['#7c7c78', '#8e8e8a'], ['#8a2a2a', '#e6e6e0']].map(([a, b]) => M({ map: wPic(wAwning(a, b), 1.2, 1.2), roughness: 0.9, side: THREE.DoubleSide }));
     const mTube = B({ color: 0xf4fbff }), mCable = M({ color: 0x141414, roughness: 0.8 }), mPole = M({ color: 0x9a968e, roughness: 0.92, emissive: 0x0c0a08 });
     const mTank = M({ color: 0xb4b8bc, roughness: 0.4, metalness: 0.2, emissive: 0x080808 }), mTankBlue = M({ color: 0x2c5a9c, roughness: 0.6 });
@@ -3090,12 +3137,15 @@
       x.fillStyle = v; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over';
       return c; }
     const clothTex = [false, true].map((sh, i) => tex(done(THREE, wCloth(55350 + i, sh), false)));
-    const mCloth = [0xc84a3a, 0xe8e4d8, 0x3a5a8a, 0xd8b440, 0x5a8a5a].flatMap(c => clothTex.map(t => M({ map: t, color: c, roughness: 0.95, alphaTest: 0.5, side: THREE.DoubleSide })));
+    const mCloth = [0x9a4a42, 0xd6d2c8, 0x44566e, 0xb09a6a, 0x5c6a60].flatMap(c => clothTex.map(t => M({ map: t, color: c, roughness: 0.95, alphaTest: 0.5, side: THREE.DoubleSide })));
     const mKerbRed = M({ map: wPic(wKerbRed(), 2.0, 0.3), roughness: 0.8, emissive: 0x080808 });
-    const mShopIn = B({ color: 0xececec }), mSignLit = B({ color: 0xf2f2f2 }), mSignDim = M({ roughness: 0.75, emissive: 0x070707 });
+    const mShopIn = B({ color: 0xd6d6d6 }), mShopInB = B({ color: 0x7e7e7e }), mSignLit = B({ color: 0xa8a8a8 }), mSignDim = M({ roughness: 0.75, emissive: 0x070707 });
     const mCross = B({ color: 0xffffff, alphaTest: 0.5, side: THREE.DoubleSide }), mCrossBox = B({ color: 0x23b35f });
-    for (const m of [mShopIn, mSignLit, mSignDim, mCross]) m.visible = false;
-    for (const [key, ms] of [['w55shopfronts', [mShopIn]], ['w55shopsigns', [mSignLit, mSignDim, mCross]]])
+    for (const m of [mShopIn, mShopInB, mSignLit, mSignDim, mCross]) m.visible = false;
+    /* (R156: mShopInB, the mini mart's and the pharmacy's insides: those two pictures are near white all over, and at the noodle shop's strength they burned out: their shelves are read now)
+       THE FRONT'S THINGS under the same lamps and signs as its walls: shutters, gate, awnings, air conditioners and their brackets, the unlit boards, the grilles, the dark windows' frames (and what their glass gives back) */
+    for (const m of [mRollGrey, mRollGold, mACBody, mACFront, mBracket, mSignDim, ...AWNS]) wallHook(m, 1); wallHook(mWinDark, 2); for (const m of [mGrille, mGate]) wallHook(m, 3);
+    for (const [key, ms] of [['w55shopfronts', [mShopIn, mShopInB]], ['w55shopsigns', [mSignLit, mSignDim, mCross]]])
       if (have(key)) loadImageTexture(key, 'image/webp').then(t => { if (!t || !alive) return; madeTex.push(t); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
         for (const m of ms) { m.map = t; m.visible = true; m.needsUpdate = true; } }).catch(() => {});
       else waiting.add(key);
@@ -3111,10 +3161,12 @@
       const top = base + gf + (o.storeys - 1) * st, par = o.par || 0.95, a0 = u0 + 0.2, a1 = u1 - 0.2, FB = f > 0 ? 63 & ~2 : 63 & ~1;
       if (!full) {                                                     // the plain unit: its face, its ledges, its windows flat, its shutter, its parapet
         vquadZ(P, Z(0), u0, u1, base, top + par, f);
-        for (let k = 0; k < o.storeys; k++) { const y0 = base + gf + (k - 1) * st;
-          if (k > 0) { boxW(P, cx, y0 + 0.06, Z(0.18), w, 0.12, 0.36, f > 0 ? 1 | 16 | 32 : 2 | 16 | 32);
-            const cell = R() < 0.22 ? [2, 3, 5, 6][(R() * 4) | 0] : [0, 1, 4, 7][(R() * 4) | 0];
-            fq(cell === 2 || cell === 3 || cell === 5 || cell === 6 ? mWinLit : mWinDark, u0 + 0.5, u1 - 0.5, y0 + 0.95, y0 + 2.35, Z(0.01), f, WINCELL(cell)); } }
+        for (let k = 1; k < o.storeys; k++) { const y0 = base + gf + (k - 1) * st, on = R() < 0.24, tw = R() < 0.4;
+          boxW(P, cx, y0 + 0.06, Z(0.18), w, 0.12, 0.36, f > 0 ? 1 | 16 | 32 : 2 | 16 | 32);
+          if (o.hood) boxW(P, cx, y0 + 2.555, Z(0.33), w - 0.1, 0.07, 0.66, f > 0 ? 1 | 16 | 32 : 2 | 16 | 32);
+          for (const [xa, xb] of tw ? [[u0 + 0.55, cx - 0.25], [cx + 0.25, u1 - 0.55]] : [[u0 + 0.6, u1 - 0.6]]) { const l = on && R() < 0.75;
+            if (l) fq(mRoom, xa, xb, y0 + 0.95, y0 + 2.35, Z(0.012), f, roomCell(xa, xb, 1.4, y0)); else fq(mWinDark, xa, xb, y0 + 0.95, y0 + 2.35, Z(0.012), f, WINCELL([0, 1, 4, 7][(R() * 4) | 0])); }
+          if (R() < 0.45) boxW(mACBody, R() < 0.5 ? u0 + 0.75 : u1 - 0.75, y0 + 0.42, Z(0.2), 0.78, 0.52, 0.28, f > 0 ? 61 : 62); }
         vquadZ(R() < 0.25 ? mRollGold : mRollGrey, Z(0.012), a0, a1, base, base + 2.9, f);
         boxW(P, cx, top + par + 0.04, Z(0.06), w, 0.08, 0.3, f > 0 ? 1 | 16 : 2 | 16);
         return;
@@ -3132,7 +3184,7 @@
       vquadZ(P, Z(0), a0, a1, sh, base + gf, f);
       if (o.sign != null) { fq(o.lit ? mSignLit : mSignDim, u0 + 0.36, u1 - 0.36, sh + 0.08, sh + 0.68, Z(0.035), f, SIGNCELL(o.sign));
         boxW(mACBody, cx, sh + 0.38, Z(0.016), w - 0.7, 0.64, 0.03, FB);
-        if (o.lit) wetSrc(cx, sh + 0.38, Z(0.1), Math.min(2.0, (w - 0.72) * 0.6), 0xfff0d8, 0.2); }
+        if (o.lit) wetSrc(cx, sh + 0.38, Z(0.1), Math.min(2.0, (w - 0.72) * 0.6), 0xfff0d8, 0.13); }
       const k = o.kind;
       if (k === 'shut' || k === 'gold') {
         vquadZ(k === 'gold' ? mRollGold : mRollGrey, rec, a0, a1, base, sh - 0.12, f);
@@ -3151,12 +3203,12 @@
         pool(cx, base + 0.006, Z(1.4), w - 0.4, 2.4, 0xffe2b0, 0.24, { parent: gL, look: 'street' });
         wetSrc(cx, base + 1.0, Z(0.3), Math.min(2.0, w * 0.5), 0xffe2b0, 0.24);
       } else {                                                         // a lit shop: the picture's own inside behind its glass
-        fq(mShopIn, a0, a1, base, sh, rec, f, SHOPIN[k]);
+        fq(k === 'mart' || k === 'pharm' ? mShopInB : mShopIn, a0, a1, base, sh, rec, f, SHOPIN[k]);
         for (const px of [a0 + 0.03, a1 - 0.03]) boxW(mSteelDark, px, (base + sh) / 2, Z(-0.2), 0.05, sh - base, 0.05, 63);
         boxW(mSteelDark, cx, sh - 0.03, Z(-0.2), a1 - a0, 0.05, 0.05, 63);
         boxW(mTube, cx, sh - 0.09, Z(-0.15), a1 - a0 - 0.5, 0.03, 0.04, 63);
-        pool(cx, base + 0.006, Z(1.6), w, 3.0, k === 'pharm' ? 0xd8ffe8 : k === 'lobby' ? 0xffd8a0 : 0xf4f8ff, 0.3, { parent: gL, look: 'street' });
-        wetSrc(cx, base + 1.7, Z(0.3), Math.min(2.2, w * 0.55), k === 'pharm' ? 0xd8ffe8 : k === 'lobby' ? 0xffd8a0 : 0xf4f8ff, 0.34);
+        pool(cx, base + 0.006, Z(1.6), w, 3.0, k === 'pharm' ? 0xd8ffe8 : k === 'lobby' ? 0xffd8a0 : 0xe6eef8, k === 'lobby' ? 0.28 : 0.17, { parent: gL, look: 'street' });
+        wetSrc(cx, base + 1.7, Z(0.3), Math.min(2.2, w * 0.55), k === 'pharm' ? 0xd8ffe8 : k === 'lobby' ? 0xffd8a0 : 0xe6eef8, k === 'lobby' ? 0.3 : 0.17);
         if (k === 'pharm') {                                          // its lit cross, out from the fascia's corner, both faces
           const px = u1 - 0.55, py = sh + 0.95, zA = Math.min(Z(0.15), Z(0.85)), zB = Math.max(Z(0.15), Z(0.85));
           for (const dx of [-0.032, 0.032]) quadPart(mCross, [px + dx, py - 0.35, zA], [px + dx, py - 0.35, zB], [px + dx, py + 0.35, zB], [px + dx, py + 0.35, zA], CROSSCELL);
@@ -3174,8 +3226,6 @@
       for (let s = 1; s < o.storeys; s++) {
         const y0 = base + gf + (s - 1) * st, y1 = y0 + st, kind = o.floors[s];
         rbox(P, cx, y0 + 0.06, Z(0.2), w - 0.02, 0.12, 0.4, 0.01);
-        fq(mStreak, u0 + 0.25, u0 + 0.25 + 0.5 + R() * 0.6, y0 - 1.2 - R() * 1.2, y0, Z(0.011), f);
-        fq(mStreak, u1 - 0.75 - R() * 0.6, u1 - 0.25, y0 - 1.0 - R() * 1.4, y0, Z(0.011), f);
         const lit = () => R() < 0.28, cellOf = (on) => on ? [2, 3, 5, 6][(R() * 4) | 0] : [0, 1, 4, 7][(R() * 4) | 0];
         const windowAt = (xa, xb, sy, h, dz = 0) => { const on = lit(), cell = cellOf(on), Zw = (d) => Z(d + dz);
           if (on) fq(mRoom, xa, xb, sy, sy + h, Zw(0.012), f, roomCell(xa, xb, h, sy)); else fq(mWinDark, xa, xb, sy, sy + h, Zw(0.012), f, WINCELL(cell));
@@ -3216,6 +3266,7 @@
       }
       // THE TOP: the parapet, its coping, the mould under it; a water tank on its stand, an aerial, now and then a shed
       vquadZ(P, Z(0), a0, a1, top, top + par, f);
+      boxW(P, cx, top + par / 2, Z(-0.09), w, par, 0.18, f > 0 ? 2 | 4 | 8 | 16 : 1 | 4 | 8 | 16);   // (R156) its back and its two ends: from above it was an open frame
       rbox(P, cx, top + 0.06, Z(0.2), w - 0.02, 0.12, 0.4, 0.01);
       boxW(P, cx, top + par + 0.04, Z(0.04), w, 0.08, 0.3, FB);
       fq(mStreak, a0, a1, top + 0.15, top + par - 0.06, Z(0.011), f);
@@ -3257,16 +3308,35 @@
                                 : r < 0.74 ? { kind: 'noodle', sign: [2, 13, 14][(R() * 3) | 0], lit: R() < 0.7 }
                                 : r < 0.90 ? { kind: 'mart', sign: 3, lit: true }
                                 : r < 0.95 ? { kind: 'pharm', sign: 0, lit: true } : { kind: 'lobby', sign: 8, lit: true }));
-        if (!(d && 'awning' in d)) o.awning = R() < 0.42 ? (R() * AWNS.length) | 0 : null;
+        o.fixed = !!d; if (!(d && 'awning' in d)) o.awning = R() < 0.42 ? (R() * AWNS.length) | 0 : null;
         o.floors = [null]; for (let s = 1; s < o.storeys; s++) o.floors.push(s < o.storeys - 1 && R() < 0.24 ? 'balc' : R() < 0.35 ? 'twin' : 'win');
         if (!pair) Object.assign(o, frontOf(x, zf));
         units.push([x, x + w, o]); prev = o; x += w;
       }
+      /* (R156) THE DEAL READ AGAIN: chance put two mini marts wall to wall and the same board four times in one look. No lit shop of a kind within nine houses of another, no board within six; what must
+         change takes a shutter, a gate or a noodle shop by its own place */
+      { const seen = [], near = (n, j, v) => seen.slice(-n).some(q => q[j] === v); for (const [a, , o] of units) { const h = wlh(a * 3.3 + zf);
+          if (!o.fixed) { if ((o.kind === 'mart' || o.kind === 'pharm' || o.kind === 'lobby') && near(9, 0, o.kind) || o.kind === 'gold' && near(5, 0, 'gold') || o.kind === 'noodle' && near(2, 0, 'noodle')) {
+              o.kind = near(2, 0, 'noodle') ? ['shut', 'gate', 'shut'][(h * 3) | 0] : ['shut', 'gate', 'noodle', 'noodle'][(h * 4) | 0]; o.lit = o.kind === 'noodle'; o.sign = o.lit ? 2 : h < 0.4 ? 5 : null; }
+            const B = o.kind === 'noodle' ? [2, 13, 14] : o.kind === 'shut' ? [4, 5, 6, 7, 9, 10, 12, 15] : o.kind === 'gate' ? [5, 7, 10, 12, 15] : null;
+            if (o.sign != null && B && (near(6, 1, o.sign) || !B.includes(o.sign))) { const c = B.filter(v => !near(6, 1, v)); o.sign = c.length ? c[((h * 997) | 0) % c.length] : null; } }
+          seen.push([o.kind, o.sign]); } }
+      /* (R156, 23 Dec 2026) NOT ONE KIND OF BUILDING FOR 400 M: SPEC55 (part b_worldr_rows.js) names what else stands in this row and where; it takes the place of the houses that stood there, wall to
+         wall with its neighbours (so the street's module and its floor lines hold). WALL55.cols keeps what stands along each row, in order: [from, to, its roof, its paint, its kind, the face] */
+      const cols = [], row55 = specsOf(f);
+      for (const q of row55) { let i0 = 0; units.forEach(([a], i) => { if (Math.abs(a - (LOB.x + q.c - q.n * 2.125)) < Math.abs(units[i0][0] - (LOB.x + q.c - q.n * 2.125))) i0 = i; });
+        if (i0 + q.n > units.length || Math.abs(units[i0][0] - (LOB.x + q.c - q.n * 2.125)) > 3) continue;
+        const run = units.slice(i0, i0 + q.n), a = run[0][0], b = run[q.n - 1][1]; for (const U of run) U[2].spec = q; q.at = [a, b]; }
       let last = -9, hung = (seed * 7) % 16;
-      units.forEach(([u0, u1, o], i) => { const cx = (u0 + u1) / 2, full = cx - LOB.x > -182 && cx - LOB.x < SHOPH.detail; shopUnit(R, u0, u1, zf, f, base, o, full); if (!full) return;
+      units.forEach(([u0, u1, o], i) => { const cx = (u0 + u1) / 2, full = cx - LOB.x > -182 && cx - LOB.x < SHOPH.detail;
+        if (o.spec) { if (o.spec.at[0] === u0) { const C = specBuild(o.spec, o.spec.at[0], o.spec.at[1], zf, f, base); cols.push(C); for (const U of units) if (U[2].spec === o.spec) { U[2].noRoof = true; U[2].roofTop = C[2]; } } return; }   // (it brings its own roof)
+        cols.push([u0, u1, base + SHOPH.gf + (o.storeys - 1) * SHOPH.st, PAINTS[o.paint], o.kind, zf, f]);
+        shopUnit(R, u0, u1, zf, f, base, o, full); if (!full) return;
         const c = { mart: [0.92, 0.97, 1.0], pharm: [0.62, 1.0, 0.80], lobby: [0.75, 0.52, 0.28], noodle: [0.80, 0.62, 0.40] }[o.kind]; if (c) { STREETGLOW.push({ f, x: cx, w: (u1 - u0) / 2 - 0.2, c }); WALL55.shops.push({ f, x: cx, w: (u1 - u0) / 2, c }); }
         /* a hanging sign on two units in three, never two of a kind near each other */
         const h = h1c(i * 3.7 + seed); if (h < 0.66 || i - last > 2) { last = i; hung = (hung + 1 + ((h * 97) | 0) % 4) % 16; hangSign(u0 + (h < 0.33 ? 0.35 : u1 - u0 - 0.35), zf, f, base + SHOPH.gf + 0.15 + (h1c(i * 1.3 + seed) > 0.5 ? 0.9 : 0), hung, h1c(i * 9.1 + seed) < 0.3 ? 0.78 : 1); } });
+      rowSides(cols, zf, f); WALL55.cols.push(...cols);
+      (SHOPH.rows || (SHOPH.rows = [])).push({ units, zf, f, base });
       return units;
     }
     /* the far side, opposite the porch, as the picture has it: a motorcycle shop's shutter, the mini mart, the gold shop,
@@ -3284,6 +3354,7 @@
       const rowE = shopRow(55341, LOB.x + STX.hw, LOB.x + SHOPH.end, SHOPH.near, 1, GY_DRIVE, (a) => Math.abs(a - (LOB.x + 24)) < 2.3 ? { kind: 'mart', sign: 3, lit: true, awning: null } : null);
       const rowW = shopRow(55342, LOB.x - SHOPH.end, LOB.x - STX.hw, SHOPH.near, 1, GY_DRIVE, (a, b) => Math.abs(b - (LOB.x - 26)) < 2.3 ? { kind: 'noodle', sign: 14, lit: true, awning: 2 } : null);
       wallGlowDraw();
+      forecourtWalls([[1, rowE[0][2]], [-1, rowW[rowW.length - 1][2]]]);
       for (const [sx, o] of [[1, rowE[0][2]], [-1, rowW[rowW.length - 1][2]]]) {
         const X = LOB.x + sx * STX.hw + sx * 0.01, hh = SHOPH.gf + (o.storeys - 1) * SHOPH.st + (o.par || 0.95) + 0.08, y0 = GY_DRIVE, y1 = GY_DRIVE + hh;
         vquadX(PAINTS[o.paint], X, ST.porch, SHOPH.near, y0, y1, -sx);
@@ -3356,37 +3427,26 @@
       g.setAttribute('position', new THREE.Float32BufferAttribute(lp, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(lu, 2)); g.setIndex(li);
       const m = new THREE.MeshBasicMaterial({ map: poolTex, color: 0xffa860, transparent: true, opacity: 0.2, depthWrite: false, blending: THREE.AdditiveBlending }); mats.push(m);
       const q = new THREE.Mesh(g, m); q.name = "the street lamps' pools"; q.renderOrder = 2; gL.add(q); pools.push({ q, m, o0: 0.2, look: 'street' });
-      { const m2 = m.clone(); mats.push(m2); m2.opacity = 0.22; const q2 = new THREE.Mesh(g, m2); q2.name = "the street lamps' pools, seen from a room"; q2.renderOrder = 2; q2.visible = false; gLs.add(q2); UPONLY.push(q2); } }
+      { const m2 = m.clone(); mats.push(m2); m2.opacity = 0.40; m2.color.setHex(0xff9a4c); const g2 = g.clone(); owned.push(g2);       // (R153: seen from above the road was black between its lamps: nine metres by six now, twice as strong)
+        { const A = g2.attributes.position; for (let i = 0; i < A.count; i += 4) { let x = 0, z = 0; for (let j = 0; j < 4; j++) { x += A.getX(i + j) / 4; z += A.getZ(i + j) / 4; } for (let j = 0; j < 4; j++) { A.setX(i + j, x + (A.getX(i + j) - x) * 2.15); A.setZ(i + j, z + (A.getZ(i + j) - z) * 1.45); } } }
+        const q2 = new THREE.Mesh(g2, m2); q2.name = "the street lamps' pools, seen from a room"; q2.renderOrder = 2; q2.visible = false; gLs.add(q2); UPONLY.push(q2); } }
     /* THE HOTEL'S TOWER over the porch: its face drawn here (wTower), its two sides, its roof's parapet and the red sign */
     { const tz = ST.porch - 0.05, x0 = LOB.x - STX.hw, x1 = LOB.x + STX.hw, y0 = 4.4, y1 = STX.top;
-      const mFace = B({ map: tex(done(THREE, wTower(55300, 13, 8), false)) }), mSide = B({ map: tex(done(THREE, wTower(55301, 13, 7, 0.3), false)) });
-      quadUV(mFace, [x0, y0, tz], [x1, y0, tz], [x1, y1, tz], [x0, y1, tz]);
-      quadUV(mSide, [x1, y0, tz], [x1, y0, tz - STX.deep], [x1, y1, tz - STX.deep], [x1, y1, tz]);
-      quadUV(mSide, [x0, y0, tz - STX.deep], [x0, y0, tz], [x0, y1, tz], [x0, y1, tz - STX.deep]);
-      boxW(mConcrete, LOB.x, y1 + 0.6, tz - 0.15, STX.hw * 2 + 0.2, 1.2, 0.3, 1 | 4 | 8 | 16);
-      /* the sign on the roof: a steel frame and the red letters lit (the signs' sheet's "HOTEL"), never a name */
-      for (const xx of [-3.2, 3.2]) bar(mGalv, [LOB.x + xx, y1 + 1.2, tz - 1.0], [LOB.x + xx, y1 + 4.6, tz - 1.0], 0.06, 6);
-      bar(mGalv, [LOB.x - 3.4, y1 + 2.4, tz - 1.0], [LOB.x + 3.4, y1 + 2.4, tz - 1.0], 0.05, 6);
-      quadPart(mSignsLit, [LOB.x - 3.6, y1 + 1.6, tz - 0.94], [LOB.x + 3.6, y1 + 1.6, tz - 0.94], [LOB.x + 3.6, y1 + 4.2, tz - 0.94], [LOB.x - 3.6, y1 + 4.2, tz - 0.94], SIGN55.hotel);
-      glow(LOB.x, y1 + 2.9, tz - 0.6, 9.0, 0xff4030, 0.22, 'street', gL); }
+      viaduct(); hotelTower(tz, x0, x1, y0, y1); hotelFoot();          // (b_worldh_hotel.js)
+      glow(LOB.x, y1 + 1.6, tz + 1.5, 9.0, 0xff4030, 0.22, 'street', gL); }      // (the red word on the crown, its light)
     /* the ground floor either side of the lobby's glass: stone, and the coffee shop's lit window on the left */
     for (const sx of [-1, 1]) { const xa = LOB.x + sx * 6.0, xb = LOB.x + sx * STX.hw, zf = ST.porch;
-      vquadZ(mStonePale, zf, Math.min(xa, xb), Math.max(xa, xb), GY_DRIVE, 4.4, 1);
-      solidXZ(Math.min(xa, xb), zf - 0.1, Math.max(xa, xb), zf, 1.2); }
-    quadUV(mShopGlow, [CAFEWIN.x0, CAFEWIN.y0, ST.porch + 0.01], [CAFEWIN.x1, CAFEWIN.y0, ST.porch + 0.01], [CAFEWIN.x1, CAFEWIN.y1, ST.porch + 0.01], [CAFEWIN.x0, CAFEWIN.y1, ST.porch + 0.01]);
-    pool((CAFEWIN.x0 + CAFEWIN.x1) / 2, GY_DRIVE + 0.006, ST.porch + 1.4, 4.6, 2.6, 0xffd8a0, 0.16, { parent: gL, look: 'street' });
+      solidXZ(Math.min(xa, xb), zf - 0.1, Math.max(xa, xb), zf, 1.2); }      // (its stone, its pilasters, the function room's window: hotelFoot)
+    pool((CAFEWIN.x0 + CAFEWIN.x1) / 2, GY_DRIVE + 0.006, ST.porch + 1.4, 4.6, 2.6, 0xffd8a0, 0.07, { parent: gL, look: 'street' });      // (the coffee shop is shut: cafeNight, b_worldh_hotel.js)
     /* the porch: its fascia with a brass line, the soffit's lit discs over the pools, the doors' steel frames, the doorman's
        stand, a brass luggage trolley, two palms by the doors */
     { const pz1 = ST.drive[1];
-      boxW(mStonePale, LOB.x, 4.05, pz1 + 0.02, 14.04, 0.7, 0.04, 1 | 32);
-      boxW(mBrass, LOB.x, 3.78, pz1 + 0.045, 14.06, 0.03, 0.01, 1);
       for (const [px, pz] of [[-3, 6], [3, 6], [-3, 10], [3, 10], [0, 8]]) { lathe(mSodiumWarm, [[0.0, -0.002], [0.11, -0.002], [0.12, 0.0]], LOB.x + px, 3.990, LOB.z + pz, 20);
         lathe(mSteelDark, [[0.12, -0.001], [0.15, -0.001], [0.15, 0.002], [0.12, 0.002]], LOB.x + px, 3.990, LOB.z + pz, 20);
         pool(LOB.x + px, 3.991, LOB.z + pz, 2.4, 2.4, 0xffe0b0, 0.18, { parent: gL, rx: Math.PI / 2, look: 'street' });
         glow(LOB.x + px, 3.93, LOB.z + pz, 0.7, 0xfff0d8, 0.45, 'street', gL); }
       /* (its soffit a painted white under the slab, and the transom over the lobby's glass to the porch's roof: through the gap
          between them the night sky had shown, a band of navy over the doors) */
-      boxW(mSoffit, LOB.x, 3.995, (ST.drive[0] + ST.drive[1]) / 2, 14.0, 0.002, ST.drive[1] - ST.drive[0] - 0.02, 32);
       vquadZ(mStonePale, ST.porch + 0.004, LOB.x - STX.hw, LOB.x + STX.hw, 3.6, 4.4, 1);
       for (const xx of [-1.0, 1.0]) boxW(mSteelDark, LOB.x + xx, 1.2, ST.porch + 0.02, 0.05, 2.4, 0.05, 63);
       boxW(mSteelDark, LOB.x, 2.42, ST.porch + 0.02, 2.05, 0.05, 0.05, 63);
@@ -3415,12 +3475,14 @@
     /* (R72, 22 Dec 2026: the street outside the taxi alive) ALONG THE TAXI'S WAY: noodle carts still open under a bulb, a tin table and plastic stools by each, motorbikes
        nosed in to the kerb between them. A cart's bulb lights the pavement, the wet road and whoever rides past (STREETGLOW) */
     { const mStoolR = M({ color: 0xb4261c, roughness: 0.42, emissive: 0x120302 }), mStoolB = M({ color: 0x1f4f9a, roughness: 0.42, emissive: 0x02060f }), mTin = M({ color: 0xa8acb0, roughness: 0.32, metalness: 0.75, emissive: 0x0a0a0a }), mBulb = B({ color: 0xfff0d0 });
-      const stool = (m, x, z, r) => { const y = GY_DRIVE; boxW(m, x, y + 0.445, z, 0.27, 0.02, 0.27, 63); boxW(m, x, y + 0.415, z, 0.245, 0.05, 0.245, 15); for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) bar(m, [x + a * 0.11, y + 0.42, z + b * 0.11], [x + a * 0.155, y, z + b * 0.155], 0.017, 4); };
+      /* (R153: people sit on some of them now: a stool as high as its own sitter's seat comes to with both feet on the ground, worked out per body and take) */
+      const LIFESTOOL = { 1: [0.483, 0.367, 0.412], 2: [0.477, 0.367], 3: [0.477, 0.455, 0.455, 0.421] };
+      const stool = (m, x, z, r, H = 0.455) => { const y = GY_DRIVE; boxW(m, x, y + H - 0.01, z, 0.27, 0.02, 0.27, 63); boxW(m, x, y + H - 0.04, z, 0.245, 0.05, 0.245, 15); for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) bar(m, [x + a * 0.11, y + H - 0.035, z + b * 0.11], [x + a * 0.155, y, z + b * 0.155], 0.017, 4); };
       const z0 = ST.drive[1] - 1.05, stop = (px, i, dir) => { const x = LOB.x + px; if (have('w55foodcart')) place('nightCart' + i, 'w55foodcart', x, GY_DRIVE, z0, Math.PI + (i % 2 ? 0.1 : -0.07), { parent: gL, h: 1.85 });
         lathe(mBulb, [[0, 0], [0.026, 0.012], [0.034, 0.045], [0.022, 0.08], [0, 0.09]], x - 0.1, GY_DRIVE + 1.60, z0 + 0.12, 8); glow(x - 0.1, GY_DRIVE + 1.62, z0 + 0.1, 1.5, 0xffdca0, 0.85, 'street', gL); glow(x - 0.1, GY_DRIVE + 1.62, z0 + 0.1, 5.0, 0xffb060, 0.16, 'street', gL);
         pool(x, GY_DRIVE + 0.008, z0, 4.4, 3.4, 0xffc070, 0.55, { parent: gL, look: 'street' }); wetSrc(x, GY_DRIVE + 1.6, z0 + 0.6, 1.0, 0xffce8a, 0.6); STREETGLOW.push({ f: 1, x, w: 0.9, c: [1.0, 0.66, 0.34] });
         const tx = x + dir * 1.95, tz = z0 - 0.45; boxW(mTin, tx, GY_DRIVE + 0.72, tz, 0.86, 0.025, 0.58, 63); for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) bar(mTin, [tx + a * 0.38, GY_DRIVE + 0.71, tz + b * 0.24], [tx - a * 0.36, GY_DRIVE, tz + b * 0.24], 0.012, 5);
-        [[-0.2, -0.62, 0], [0.32, -0.66, 1], [0.62, 0.16, 0], [-0.18, 0.62, 0]].forEach(([a, b, c], k) => stool((k + i) % 3 === 1 ? mStoolB : mStoolR, tx + a, tz + b, 0)); boxW(mTin, tx - 0.2, GY_DRIVE + 0.775, tz + 0.05, 0.10, 0.09, 0.10, 63); boxW(mStoolR, tx + 0.02, GY_DRIVE + 0.785, tz + 0.1, 0.045, 0.11, 0.045, 63); };
+        [[-0.2, -0.62, 0], [0.32, -0.66, 1], [0.62, 0.16, 0], [-0.18, 0.62, 0]].forEach(([a, b, c], k) => stool((k + i) % 3 === 1 ? mStoolB : mStoolR, tx + a, tz + b, 0, (LIFESTOOL[i] || [])[k])); boxW(mTin, tx - 0.2, GY_DRIVE + 0.775, tz + 0.05, 0.10, 0.09, 0.10, 63); boxW(mStoolR, tx + 0.02, GY_DRIVE + 0.785, tz + 0.1, 0.045, 0.11, 0.045, 63); };
       stop(-144.2, 0, 1); stop(-109.5, 1, -1); stop(-71.0, 2, 1); stop(-47.5, 3, -1);
       if (have('e4moto')) [[-152.6, 0.35], [-151.7, 0.28], [-150.6, 0.42], [-127.0, 0.3], [-126.0, 0.38], [-93.0, 0.33], [-92.1, 0.24], [-60.0, 0.4], [-59.0, 0.31]].forEach(([px, a], i) => place('kerbMoto' + i, 'e4moto', LOB.x + px, GY_DRIVE, ST.drive[1] - 1.35, a, { parent: gL, h: 1.17 })); }
     /* (R153, 23 Dec 2026: "The streets is still too empty looking, both on ground and the top down view, the buildings are too basic looking, come on do better?") THE STREET FILLED,
@@ -3441,7 +3503,7 @@
       [[6.2, -0.05], [68.7, 0.06]].forEach(([px, a], i) => stall('fruitFar' + i, 'w55fruit', 2.45, px, zFar + 1.0, Math.PI + a, -0.25));
       stall('grillNear', 'w55grill', 2.55, -83.5, zNear - 1.3, 0.04, 0.25); stall('fruitNear0', 'w55fruit', 2.45, -31.0, zNear - 1.3, -0.05, 0.25); stall('fruitNear1', 'w55fruit', 2.45, 43.7, zNear - 1.3, 0.05, 0.25);
       if (have('w55mstand')) { place('motoStand', 'w55mstand', LOB.x + 31.0, GY_DRIVE, SHOPH.near + 0.78, 0, { parent: gLs, h: 2.6 }); solidBox(3.4, 2.4, 1.4, LOB.x + 31.0, GY_DRIVE + 1.2, SHOPH.near + 0.78); }
-      if (have('e4moto')) [[28.6, -0.42], [29.5, -0.35], [33.4, -0.46]].forEach(([px, a], i) => place('standMoto' + i, 'e4moto', LOB.x + px, GY_DRIVE, zNear - 1.05, a, { parent: gL, h: 1.05 }));
+      if (have('e4moto')) [[28.6, -0.42], [29.5, -0.35], [33.4, -0.46]].forEach(([px, a], i) => place('standMoto' + i, 'e4moto', LOB.x + px, GY_DRIVE, zNear - 1.05, a, { parent: gL, h: 1.17 }));
       if (have('w55tuk')) [[23.2, 0.03], [42.0, -0.02]].forEach(([px, a], i) => { place('kerbTuk' + i, 'w55tuk', LOB.x + px, GY_ROAD, zNear + 0.6, Math.PI + a, { parent: gLs, h: 1.85 }); solidBox(2.85, 1.7, 1.06, LOB.x + px, GY_ROAD + 0.85, zNear + 0.6); });
       if (have('w55trash')) [[51.9, zNear - 1.2, 0.4], [76.8, zNear - 1.2, 2.3], [48.2, zFar + 1.15, 1.1], [-173.2, zFar + 1.2, 3.7], [101.8, zFar + 1.15, 5.2]].forEach(([px, z, a], i) => place('kerbTrash' + i, 'w55trash', LOB.x + px, GY_DRIVE, z, a, { parent: gLs, h: 1.0 })); }
     /* (build 21) the taxi under the porch, its nose to +x as it pulls in (the films show it: WORLD.taxi; hidden in play) */
@@ -3520,7 +3582,7 @@
       for (let px = -200; px <= 200; px += 25) { const x = LOB.x + px;
         boxW(mKerbPaint, x, my + 0.45, ST.rail, 1.86, 0.9, 1.86, 15);
         for (const sx of [-1, 1]) { const pz = ST.rail - 0.45 * sx;
-          bar(mGalv, [x + sx * 0.96, 10.1, pz], [x + sx * 0.96, my + 0.3, pz], 0.055, 8); bar(mGalv, [x + sx * 0.96, my + 0.3, pz], [x + sx * 1.22, my + 0.05, pz], 0.055, 8); } }
+          bar(mGalv, [x + sx * 0.96, 8.2, pz], [x + sx * 0.96, my + 0.3, pz], 0.055, 8); bar(mGalv, [x + sx * 0.96, 8.2, pz], [x + sx * 1.2, 9.2, pz], 0.055, 8); bar(mGalv, [x + sx * 1.2, 9.2, pz], [x + sx * 1.2, 10.0, pz], 0.055, 8); bar(mGalv, [x + sx * 0.96, my + 0.3, pz], [x + sx * 1.22, my + 0.05, pz], 0.055, 8); } }
       /* the median's fence: a post every 2.5 m, two rails; open 3 m either side of a crossing's middle */
       { const runs = []; let a = LOB.x - 200;
         for (const c of XING55.map(c => LOB.x + c).sort((p, q) => p - q)) { runs.push([a, c - 3.0]); a = c + 3.0; } runs.push([a, LOB.x + 200]);
@@ -3537,6 +3599,7 @@
           A(0, 1.9, 0.075); A(1.9, 2.2, 0.30); A(2.2, 2.5, 0.20); A(2.5, 2.8, 0.10); };
         for (let ax = -180; ax <= 180; ax += 45) { if (XING55.some(c => Math.abs(c - ax) < 9)) continue;
           for (const [za, zb, dir] of [[ST.road[0], STX.medZ[0], 1], [STX.medZ[1], ST.road[1], -1]]) for (const k of [0.25, 0.75]) arrow(LOB.x + ax, za + (zb - za) * k, dir); } }
+      roadThings(XING55);
       /* the kerbs' things. Far kerb (the lamp posts' line): anywhere but where the uncle stands looking for a taxi; near kerb: only east of the drive and the
          parked motorbikes (the cab turns in across the kerb west of the porch, the carts and their tables stand west of that) */
       const zF = ST.road[1] + 0.55, zN = ST.drive[1] - 0.55;
@@ -3625,7 +3688,7 @@
     function wetTick(E) {
       const im = WET.mesh; if (!im) return;
       const e = E.y - GY_ROAD, lk = lightK('street') * (RMIR.on ? smo(c01((e - 1.1) / 2.6)) : 1);
-      let n = 0;
+      let n = 0, pile = 0;
       const lay = (s) => {
         if (n >= WET.max) return;
         const dx = s.x - E.x, dz = s.z - E.z, D = Math.hypot(dx, dz); if (D < 1.2 || D > 95) return;
@@ -3638,8 +3701,12 @@
         _wp.set(E.x + ux * dc, GY_ROAD + 0.012, E.z + uz * dc);
         _wq.setFromAxisAngle(_wy, Math.atan2(ux, uz)); _ws.set(s.w * (1 + 0.01 * D), 1, L);
         im.setMatrixAt(n, _wm.compose(_wp, _wq, _ws)); im.setColorAt(n, _wc.setHex(s.c).multiplyScalar(k)); n++;
+        pile += (0.3 * _wc.r + 0.59 * _wc.g + 0.11 * _wc.b) * Math.max(0, Math.min(1, (16 - dn) / 12)) * _ws.x / (1 + dn);
       };
-      if (e > 0.05) { for (const s of WET.src) lay(s); for (const s of WET.cars) lay(s); for (const s of WET.taxi) lay(s); }
+      pile = 0; if (e > 0.05) { for (const s of WET.src) lay(s); for (const s of WET.cars) lay(s); for (const s of WET.taxi) lay(s); }
+      /* (23 Dec 2026, read from the merged street's pictures: each streak is a card of light laid over the others, and from a man's height all of them run to the lens's own feet: with the rows' shops and
+         signs in, the road there was one white sheet. Measured (light by width over distance, at the near end): 1.8 in the opening's crane, which is right; 2.7 and 6.3 in the two that burned) */
+      if (pile > 1.9 && im.instanceColor) { const q = im.instanceColor.array, g = Math.pow(1.9 / pile, 0.9); for (let i = 0; i < n * 3; i++) q[i] *= g; }
       im.count = n; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true;
     }
     /* (R33, the AAA pass's A4) THE STREET'S TRAFFIC in the opening, a function of the film's clock (streetTraffic, from
@@ -3658,18 +3725,24 @@
       { key: 'e4sedanfar', tint: [0.78, 0.78, 0.8], lane: 'B', dir: 1, jam: [3.4, 9.5], half: 2.2, lamp: 0.72 },
       { key: 'e4sedanfar', tint: [0.42, 0.08, 0.07], lane: 'C', dir: -1, v: 11.0, x0: 68.0, half: 2.2, lamp: 0.72, name: 'red' },
       { key: 'e4suvfar', tint: [0.1, 0.1, 0.11], lane: 'C', dir: -1, v: 11.0, x0: 470.0, half: 2.4, lamp: 0.86, name: 'suv' },
-      { key: 'e4sedanfar', tint: [0.85, 0.85, 0.87], lane: 'D', dir: -1, v: 10.0, x0: 150.0, half: 2.2, lamp: 0.72, name: 'white' },
+      { key: 'e4sedanfar', tint: [0.86, 0.10, 0.36], cab: true, lane: 'D', dir: -1, v: 10.0, x0: 150.0, half: 2.2, lamp: 0.72, name: 'white' },
       { key: 'e4sedanfar', tint: [0.09, 0.12, 0.19], lane: 'A', dir: 1, jam: [8.1, 15.0], half: 2.2, lamp: 0.72 },
       { key: 'e4suvfar', tint: [0.42, 0.42, 0.44], lane: 'A', dir: 1, jam: [-7.6, -16.0], half: 2.4, lamp: 0.86 },
       { key: 'e4suvfar', tint: [0.07, 0.075, 0.08], lane: 'B', dir: 1, jam: [11.2, 21.0], half: 2.4, lamp: 0.86 },
-      { key: 'e4sedanfar', tint: [0.55, 0.42, 0.16], lane: 'B', dir: 1, jam: [-4.6, -13.0], half: 2.2, lamp: 0.72 },
+      { key: 'e4sedanfar', tint: [0.90, 0.30, 0.02], cab: true, lane: 'B', dir: 1, jam: [-4.6, -13.0], half: 2.2, lamp: 0.72 },
       /* (R153, 23 Dec 2026: "The streets is still too empty looking") A CITY BUS and TWO TUK-TUKS in the traffic, real models made his way (props/PROMPTS.txt 18). The bus comes
          the other way in the lane by the median and passes the cab's right windows at about second 29; a tuk-tuk overtakes on the far kerb lane; one sits in the jam ahead of
          the SUV in the lane beside the cab. `turn`: these files' noses point down -x (the game's far cars' down -z); `lw`, `tw`: half the gap of the head and the tail lamps
          (a tuk-tuk has one head lamp) */
       { key: 'w55bus', tint: [1, 1, 1], lane: 'C', dir: -1, v: 9.0, x0: 262.0, half: 5.54, lamp: 0.95, lw: 0.86, tw: 0.9, turn: -Math.PI / 2, name: 'bus' },
       { key: 'w55tuk', tint: [1, 1, 1], lane: 'D', dir: -1, v: 12.5, x0: 395.0, half: 1.43, lamp: 0.66, lw: 0.001, tw: 0.42, turn: -Math.PI / 2, name: 'tuk' },
-      { key: 'w55tuk', tint: [1, 1, 1], lane: 'B', dir: 1, jam: [16.6, 29.0], half: 1.43, lamp: 0.66, lw: 0.001, tw: 0.42, turn: -Math.PI / 2 }
+      { key: 'w55tuk', tint: [1, 1, 1], lane: 'B', dir: 1, jam: [16.6, 29.0], half: 1.43, lamp: 0.66, lw: 0.001, tw: 0.42, turn: -Math.PI / 2 },
+      /* (R153, R159) MOTORBIKES WITH THEIR RIDERS (lifeRider: one of the crowd, posed once astride the game's own motorbike, a helmet on his head): one threads between the two lanes of
+         the jam and goes past the cab's right windows (`by`: the second it is beside the cab, and its speed over the cab's), as every Bangkok jam has; a delivery rider with his box and
+         another come the other way */
+      { key: 'e4moto', tint: [1, 1, 1], lane: 'A', dz: 1.86, dir: 1, by: [16.5, 3.6], half: 0.96, lamp: 0.86, lw: 0.001, tw: 0.001, turn: Math.PI, rider: { who: 'devg', near: true, s: [0.03, 0.035, 0.045], t: [0.09, 0.13, 0.26], helmet: 0xc8201a } },
+      { key: 'e4moto', tint: [1, 1, 1], lane: 'D', dz: 1.1, dir: -1, v: 13.5, x0: 238.0, half: 0.96, lamp: 0.86, lw: 0.001, tw: 0.001, turn: Math.PI, name: 'delivery', rider: { who: 'devd', s: [0.03, 0.30, 0.13], t: [0.05, 0.05, 0.055], helmet: 0x1b8a48, box: 0x128a44 } },
+      { key: 'e4moto', tint: [1, 1, 1], lane: 'C', dz: -1.0, dir: -1, v: 12.0, x0: 352.0, half: 0.96, lamp: 0.86, lw: 0.001, tw: 0.001, turn: Math.PI, name: 'rider2', rider: { who: 'devf', s: [0.55, 0.12, 0.2], t: [0.08, 0.1, 0.18], helmet: 0xe8e4da } }
     ];
     { const mH = new THREE.PointsMaterial({ map: glowTex, color: 0xfff4e4, size: 1.5, sizeAttenuation: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
       const mT = new THREE.PointsMaterial({ map: glowTex, color: 0xff3424, size: 0.85, sizeAttenuation: true, transparent: true, opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending });
@@ -3684,7 +3757,8 @@
         pts(-R.half + 0.06, R.lamp, R.mh, R.lw != null ? R.lw : 0.62); pts(R.half - 0.05, R.lamp + 0.1, R.mt, R.tw != null ? R.tw : 0.62);
         const beam = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 7.5), mB); owned.push(beam.geometry);
         beam.rotation.x = -Math.PI / 2; beam.position.set(0, 0.03, -R.half - 3.6); beam.renderOrder = 2; g.add(beam);
-        stand(R.key, 0, 0, 0, R.turn || 0, { parent: g, done: (m) => m.traverse(q => { if (!q.isMesh) return; for (const mt of [].concat(q.material)) if (mt && mt.color) mt.color.setRGB(R.tint[0], R.tint[1], R.tint[2]); }) });
+        stand(R.key, 0, 0, 0, R.turn || 0, { parent: g, moves: true, done: (m) => m.traverse(q => { if (!q.isMesh) return; for (const mt of [].concat(q.material)) if (mt && mt.color) mt.color.setRGB(R.tint[0], R.tint[1], R.tint[2]); }) });
+        if (R.rider) lifeRider(g, R.rider); if (R.cab) lifeCab(g);
       } }
     /* (build 129's pictures: a car's head lamps, drawn as glows, shone white off its nose seen from behind) EACH LAMP SEEN FROM
        WHERE IT POINTS: its glow full facing the lens, a faint ember from the side, nothing from behind; each drawing of the
@@ -3701,13 +3775,13 @@
       WET.cars.length = 0; let n = 0;
       for (const R of TRAF55) {
         n++;
-        const x = !Number.isFinite(t) ? null : R.jam ? (J ? J.x + R.jam[1] + (R.jam[0] - R.jam[1]) * J.k + 0.45 * J.k * Math.sin(t * 0.37 + n * 2.1) : null) : LOB.x + R.x0 + R.dir * R.v * t;
+        const x = !Number.isFinite(t) ? null : R.by ? (J ? J.x + (t - R.by[0]) * R.by[1] : null) : R.jam ? (J ? J.x + R.jam[1] + (R.jam[0] - R.jam[1]) * J.k + 0.45 * J.k * Math.sin(t * 0.37 + n * 2.1) : null) : LOB.x + R.x0 + R.dir * R.v * t;
         if (x == null || Math.abs(x - LOB.x) > 195) { R.g.visible = false; continue; }
         if (R.jam) R.mt.size = 0.85 * (1 + 0.5 * J.brake);                    // (their brake lamps, as the road fills)
-        const zl = LANE55[R.lane];
+        const zl = LANE55[R.lane] + (R.dz || 0);
         R.g.visible = true; R.g.position.set(x, GY_ROAD, zl); R.g.rotation.y = R.dir > 0 ? -Math.PI / 2 : Math.PI / 2;
         const hx = x + R.dir * (R.half - 0.06), tx = x - R.dir * (R.half - 0.05);
-        for (const sd of [-0.62, 0.62]) {
+        for (const sd of R.lw != null && R.lw < 0.1 ? [0] : [-(R.lw || 0.62), R.lw || 0.62]) {   // (a motorbike and a tuk-tuk have one head lamp, a bus its own width)
           WET.cars.push({ x: hx, y: GY_ROAD + R.lamp, z: zl + sd, w: 0.5, c: 0xfff0dc, k: 0.85, f: [R.dir, 0], own: true });
           WET.cars.push({ x: tx, y: GY_ROAD + R.lamp + 0.1, z: zl + sd, w: 0.36, c: 0xff3020, k: 0.5, f: [-R.dir, 0], own: true }); }
       }
@@ -3722,42 +3796,20 @@
        and 20 m back); one past the porch by the noodle cart (20 m from the drive). The closing at dawn keeps nobody, as its
        film says: the night is over */
     const PPL55 = { list: [], clipOf: {}, t: null };
-    /* (R65, 21 Dec 2026: two of them WALK. The crowd has no walking take, so a walk the game already had is laid on each near
-       body in world space, bone by bone of the same rig (tools/retarget.mjs `same --align --hips`, docs/ANIMATION-LIBRARY.md;
-       the recipe masters/v33.0/people/walkers.sh): Ton's Walking (e4c3) on the young man with the sling bag, Pim's (e5c3,
-       Meshy's own woman's walk) on the young woman in the white blouse; their near files are this chapter's own (p55walkc,
-       p55walkf: e4c3's files untouched), their lighter bodies e4c3's) */
-    const PPLBODY55 = { devb: ['e4devb', 'e4devbm'], devc: ['p55walkc', 'e4devcm'], devd: ['e4devd', 'e4devdm'],
-                        deve: ['e4deve', 'e4devem'], devf: ['p55walkf', 'e4devfm'], devg: ['e4devg', 'e4devgm'] };
+    /* (R153 and R159, 23 Dec 2026: "The streets is still too empty looking") SIX BECAME SOME FORTY: sellers behind their stalls, people eating at the tin tables, the motorbike taxi men at
+       their stand, couples walking home on both pavements. Seven of the crowd (deva too, the long-haired girl), each in clothes of its own: the crowd is dressed in temple white, so a shirt
+       and trousers of any colour are laid on the white cloth by the paint's own program, and shoes on bare feet (pplDress: the cloth told by its lack of colour, the shoes by their height on
+       the body), so nobody is a twin and nobody is barefoot on a road. THEIR TAKES are the library's (docs/ANIMATION-LIBRARY.md), laid on each body in world space (people/street.sh) and
+       kept without the body (tools/takesonly.mjs: `p55st?`, 52 to 95 kB each, where the near files the takes were read from before were 7 MB in all): Idle_3, Walking (Ton's, Pim's),
+       Stand_and_Chat, Listening_Gesture, Checkout_Gesture (a seller's hands), Chair_Sit_Idle_M and Sitting_Answering_Questions. Near the lens the crowd's lighter body (8,300 triangles), past
+       PPLFAR metres its far one (2,600) on the same bones. */
+    const PPLBODY55 = { deva: ['p55sta', 'e4devam', 'e4devaf'], devb: ['p55stb', 'e4devbm', 'e4devbf'], devc: ['p55stc', 'e4devcm', 'e4devcf'], devd: ['p55std', 'e4devdm', 'e4devdf'],
+                        deve: ['p55ste', 'e4devem', 'e4devef'], devf: ['p55stf', 'e4devfm', 'e4devff'], devg: ['p55stg', 'e4devgm', 'e4devgf'] };
+    const PPLFAR = 13.5;
     const PFAR = ST.road[1] + 1.6, PFAR2 = ST.road[1] + 2.4, PNEAR = ST.drive[1] - 1.9;
-    const PPLROLES55 = [
-      /* (build 144: the Wai Kru's crowd carries no walking take (docs/ANIMATION-LIBRARY.md: Idle_3, armsopen, offer, prostrate,
-         seiza, sway), so build 143's three walkers never stood up (the probe: hidden, a take missing); every one stands now,
-         where the films look: down the street ahead of the crane as it comes down, and ahead of the cab's windscreen as it
-         nears the porch. A walker would need a walk laid on these bodies (tools/retarget.mjs), not done) */
-      /* as the crane comes down: a woman at a shop's front on the near pavement, a young man under an awning across the road,
-         an auntie at a shop's front further down it */
-      { who: 'devb', kind: 'stand', x: LOB.x - 143.6, y: GY_DRIVE, z: ST.drive[1] - 2.25, ry: 0.15, phase: 3.1 },     // (22 Dec 2026: at the first noodle cart, waiting for her bowl)
-      /* (R65: he walks the far pavement toward the hotel, as the cab does, 1.6 m in from its kerb, and the crane passes him: at
-         the film's start 15 m along his way) */
-      { who: 'devc', kind: 'walk', y: GY_DRIVE, path: [[LOB.x - 150, PFAR + 0.2], [LOB.x - 70, PFAR + 0.2]], phase: 11.5, gap: 30 },
-      { who: 'deve', kind: 'stand', x: LOB.x - 92, y: GY_DRIVE, z: SHOPH.far - 0.7, ry: Math.PI, phase: 1.1 },
-      /* ahead of the windscreen as the cab nears the porch: an uncle at the far kerb looking up the road for a taxi, a young
-         woman at a shop's front beyond the porch's line across the road, a young man by the noodle cart past the porch */
-      { who: 'devd', kind: 'stand', x: LOB.x - 5, y: GY_DRIVE, z: ST.road[1] + 0.6, ry: Math.PI - 0.8, phase: 2.3 },
-      /* (R65: she walks the far pavement away from the hotel's end toward the oncoming cab, seen ahead through its windscreen as
-         it nears the porch) */
-      { who: 'devf', kind: 'walk', y: GY_DRIVE, path: [[LOB.x + 45, PFAR2], [LOB.x - 15, PFAR2]], phase: 2.2, gap: 30 },
-      { who: 'devg', kind: 'stand', x: LOB.x + 21.2, y: GY_DRIVE, z: ST.drive[1] - 1.6, ry: -0.4, phase: 0.4 }
-    ];
-    /* a body's takes, from its near file (its body never stood in the scene, its sheets let go at once) */
-    function pplClips55(who) {
-      if (!PPL55.clipOf[who]) PPL55.clipOf[who] = parseOnce(PPLBODY55[who][0]).then(({ scene: src, animations }) => {
-        src.traverse(q => { if (!q.isMesh) return; for (const m of [].concat(q.material)) if (m) for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap']) {
-          const tx = m[k]; if (!tx) continue; if (tx.image && typeof tx.image.close === 'function') tx.image.close(); tx.dispose(); m[k] = null; } });
-        return animations || []; });
-      return PPL55.clipOf[who];
-    }
+    const PPLROLES55 = lifeRoles();   // (who stands, sits, sells and walks where: b_worldx_life.js)
+    /* a body's takes, from its small file */
+    function pplClips55(who) { if (!PPL55.clipOf[who]) PPL55.clipOf[who] = parseOnce(PPLBODY55[who][0]).then(({ animations }) => animations || []); return PPL55.clipOf[who]; }
     const pplLen55 = (P) => { let L = 0; for (let i = 0; i < P.length - 1; i++) L += Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]); return L; };
     function pplAlong55(P, d) {
       let acc = 0;
@@ -3766,54 +3818,23 @@
         acc += L; }
       return [P[0][0], P[0][1], 0];
     }
-    function mkPpl55(R) {
-      const g = new THREE.Group(); g.name = 'the street: ' + R.who + ' (' + R.kind + ')'; g.visible = false; gL.add(g);
-      const X = Object.assign({ g, ready: false, mixer: null, act: null, len: 1, speed: 1.25, L: R.path ? pplLen55(R.path) : 0 }, R); PPL55.list.push(X);
-      const [near, mid] = PPLBODY55[R.who];
-      if (!have(near) || !have(mid)) { waiting.add(have(near) ? mid : near); return X; }
-      Promise.all([parseOnce(mid), pplClips55(R.who)]).then(([body, clips]) => {
-        if (!alive) return;
-        const m = cloneSkinned(body.scene);
-        m.traverse(q => { if (q.isSkinnedMesh) { q.castShadow = false; q.receiveShadow = false; q.frustumCulled = false; for (const mm of [].concat(q.material)) if (mm && mm.map) sheetOf(mid, mm.map); } });
-        g.add(m); X.model = m; X.mixer = new THREE.AnimationMixer(m);
-        const want = R.kind === 'stand' ? 'Idle_3' : 'Walking', clip = clips.find(c => c.name === want);
-        if (!clip) { console.warn('e5c5 street: ' + near + ' has no take ' + want + ' (it has: ' + clips.map(c => c.name).join(', ') + ')'); return; }
-        const a = X.mixer.clipAction(clip); a.play(); X.act = a; X.len = clip.duration;
-        /* (the library's Walking is walked on the spot: the pace read from the PLANTED FOOT, v26.0, as episode 5 chapter 2 reads
-           it: the lower foot's speed backward under the body through one length of the take, its median the walking speed) */
-        if (R.kind !== 'stand') {
-          const feet = []; m.traverse(q => { if (q.isBone && /^(mixamorig:?)?(Left|Right)Foot$/.test(q.name)) feet.push(q); });
-          if (feet.length === 2) { const N = 48, v3 = new THREE.Vector3(), rows = [];
-            for (let i = 0; i <= N; i++) { a.time = clip.duration * i / N; X.mixer.update(0); m.updateMatrixWorld(true);
-              const ps = feet.map(f => { f.getWorldPosition(v3); g.worldToLocal(v3); return [v3.y, v3.z]; }); rows.push(ps[0][0] < ps[1][0] ? [0, ps[0][1]] : [1, ps[1][1]]); }
-            const vs = []; for (let i = 1; i < rows.length; i++) if (rows[i][0] === rows[i - 1][0]) vs.push(-(rows[i][1] - rows[i - 1][1]) / (clip.duration / N));
-            vs.sort((p, q) => p - q); const sp = vs.length ? vs[vs.length >> 1] : 0;
-            if (sp > 0.6 && sp < 2.2) { X.speed = sp; X.paceRead = +sp.toFixed(3); } else X.paceRead = -(+sp.toFixed(3) || 0.001); }
-        }
-        X.ready = true;
-        if (PPL55.t != null) streetPeople(PPL55.t);
-      }).catch(err => { console.warn('e5c5 street: ' + near + ' / ' + mid + ' failed to load', err); if (ctx.loadFail) ctx.loadFail(mid, err); });
-      return X;
-    }
     for (const R of PPLROLES55) mkPpl55(R);
-    /* THE STREET'S PEOPLE AT TIME t (null: nobody): each placed and posed from t alone, so a seek, a skip and a slow phone land
-       on one picture (v6.4) */
+    lifeThings();
+    /* THE STREET'S PEOPLE AT TIME t (null: nobody): each placed from t alone, so a seek, a skip and a slow phone land on one picture (v6.4); who is posed, and by which body, is
+       settled from the lens that draws (pplShow, worldTick): a person out of its sight costs nothing, bones and matrices included */
     function streetPeople(t) {
-      PPL55.t = Number.isFinite(t) ? t : null;
+      PPL55.t = Number.isFinite(t) ? t : null; PPL55.n = (PPL55.n || 0) + 1;
       for (const X of PPL55.list) {
-        if (!X.ready) continue;
-        if (PPL55.t == null) { X.g.visible = false; continue; }
+        if (!X.ready || PPL55.t == null) { X.on = false; X.g.visible = false; continue; }
         const T = PPL55.t + (X.phase || 0);
-        if (X.kind === 'stand') { X.g.position.set(X.x, X.y, X.z); X.g.rotation.y = X.ry; X.act.time = ((T % X.len) + X.len) % X.len; }
-        else {
-          const P = X.L / X.speed + (X.gap || 0), u = ((T % P) + P) % P, d = u * X.speed;
-          if (d > X.L) { X.g.visible = false; continue; }
+        if (X.path) { const P = X.L / X.speed + (X.gap || 0), u = ((T % P) + P) % P, d = u * X.speed;
+          if (d > X.L) { X.on = false; X.g.visible = false; continue; }
           const [x, z] = pplAlong55(X.path, d), [, , ra] = pplAlong55(X.path, Math.max(0, d - 0.6)), [, , rb] = pplAlong55(X.path, Math.min(X.L, d + 0.6));
-          X.g.position.set(x, X.y, z); X.g.rotation.y = ra + angTo(ra, rb) * 0.5;
-          X.act.time = ((u % X.len) + X.len) % X.len;
-        }
-        X.mixer.update(0); X.g.visible = true;
+          X.g.position.set(x, X.y + X.dy, z); X.g.rotation.y = ra + angTo(ra, rb) * 0.5; X.T = u; }
+        else X.T = T;
+        X.on = true; X.g.visible = true; X.fresh = PPL55.n;
       }
+      if (PPL55.shade) PPL55.shade.visible = PPL55.t != null;
     }
     /* (a probe's read: who is on the street, where, and whether each has landed) */
     function streetPeopleRead() { return PPL55.list.map(X => ({ who: X.who, kind: X.kind, ready: X.ready, shown: X.g.visible, speed: X.paceRead || null,
@@ -3939,6 +3960,7 @@
       { const R2 = rng(55394), lows = towers.filter(b => b.y === GY_DRIVE && !b.ry && Math.hypot(b.x - LOB.x, b.z - ST.porch) < 240)
           .map(b => Object.assign({}, b, { h: 10.5 + 8.5 * R2(), seed: R2(), crown: 0, lit: 0.08 + R2() * 0.2, tone: R2() * 0.6, cap: 0, tierTop: 0 }));
         { const more = []; for (const b of lows) { b.front = ((b.seed * 977.3) % 1) < 0.5 ? 3 : 4; b.back = 7 - b.front; cityDress(b, more, roofU); } for (const b of more) lows.push(b); }      // (R137) their roofs' things too
+        ABOVE55.standing = [blocks, lows];
         if (lows.length) UPONLY.push(cityBlocks(gLs, lows, "the city's low roofs, seen from a room")); WORLD_CITY.lows = lows.length;
         if (roofU.tanks.length) UPONLY.push(cityBlocks(gLs, roofU.tanks, "the low roofs' water tanks, seen from a room", cityTankGeo()));
         if (roofU.tins.length) UPONLY.push(cityBlocks(gLs, roofU.tins, "the low roofs' tin roofs, seen from a room", cityRoofGeo())); }
@@ -3946,14 +3968,18 @@
       cityFloor(gLs, LOB.x, GY_ROAD - 0.35, CZ, 3400, [CZ, 38], "the city's floor of lights");
       /* from a room: the built lamps as lights, and the traffic's */
       UPONLY.push(cityLamps(gLs, LAMPS55.map(p => [p[0], p[1], p[2], 1.1, 1.0, 0.5, 0.16, 0, 0]), "the street's own lamps, seen from a room"));
-      { const cars = [], LZ = [[ST.road[0] + 2.3, 1], [ST.road[0] + 6.0, 1], [STX.medZ[1] + 2.2, -1], [STX.medZ[1] + 6.2, -1]];
-        for (let i = 0; i < 15; i++) { const [z, dir] = LZ[i % 4]; cars.push([z, dir, 9 + R() * 6, R() * 660]); }
+      { const cars = [], LZ = [[ST.road[0] + 2.3, 1], [ST.road[0] + 6.0, 1], [STX.medZ[1] + 2.2, -1], [STX.medZ[1] + 6.2, -1]], LV = [12.4, 14.1, 11.3, 13.2], V = [], R4 = rng(55731);
+        for (let i = 0; i < 30; i++) R();                                                                   // (the numbers the fifteen cars took, so whatever follows is dealt as before)
+        /* (23 Dec 2026) five to a lane, one speed a lane: each had its own, and once they had bodies two of a lane ran through each other. A bus on the far side, a tuk-tuk each way */
+        LZ.forEach(([z, dir], k) => { for (let i = 0; i < 5; i++) { const key = k === 2 && i === 1 ? 'w55bus' : (k === 1 && i === 3) || (k === 3 && i === 2) ? 'w55tuk' : (i * 3 + k) % 4 === 2 ? 'w55suvup' : 'w55carup';
+          const hl = key === 'w55bus' ? 5.62 : key === 'w55tuk' ? 1.46 : 2.1, hw = key === 'w55bus' ? 0.95 : key === 'w55tuk' ? 0.36 : 0.62, x0 = i * 132 + (R4() - 0.5) * 84 + k * 37; V.push({ z, dir, v: LV[k], x0, key }); cars.push([z, dir, LV[k], x0, hl, hw]); } });
         UPONLY.push(cityTraffic(gLs, cars, 660, "the traffic's lamps, seen from a room"));
         /* (R153 and R137's "real car bodies on the road seen from the rooms") A BODY UNDER EACH OF THOSE CARS' LAMPS: from the ninth and the twelfth floor the road was four
            lines of lamps with nothing carrying them. The game's own far sedan and SUV cut to under 900 triangles (the street's own cars are 30,000 each and are not drawn from a
            room), their paint as vertex colours, one instanced mesh a kind, each car in a colour of its own, moved by the city's clock exactly as its lamps are (cityTick) */
         { const TINT = [[0.8, 0.8, 0.82], [0.12, 0.12, 0.13], [0.86, 0.32, 0.5], [0.5, 0.08, 0.07], [0.88, 0.72, 0.1], [0.36, 0.38, 0.42], [0.1, 0.16, 0.3], [0.66, 0.66, 0.7]];
-          const L = cars.map(([z, dir, v, x0], i) => ({ z, dir, ve: Math.round(v * 1000 / 660) * 660 / 1000 * dir, x0, key: i % 4 === 2 ? 'w55suvup' : 'w55carup', tint: TINT[(i * 3) % TINT.length] }));
+          const L = V.map(({ z, dir, v, x0, key }, i) => ({ z, dir, ve: Math.round(v * 1000 / 660) * 660 / 1000 * dir, x0, key, tint: TINT[(i * 3) % TINT.length], ry: key === 'w55bus' || key === 'w55tuk' ? (dir > 0 ? Math.PI : 0) : null }));
+          aboveRoad(gLs, L.filter(c => c.ry != null));                                                       // (their noses point to -x in their files)
           for (const key of ['w55carup', 'w55suvup']) { const mine = L.filter(c => c.key === key); if (!mine.length) continue;
             many(key, mine.map(c => ({ x: 0, y: GY_ROAD, z: c.z, ry: c.dir > 0 ? -Math.PI / 2 : Math.PI / 2 })), gLs, 0.3, (made) => { for (const im of made) {
               im.name = "the traffic's bodies, seen from a room"; im.visible = false; im.frustumCulled = false; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -3966,6 +3992,7 @@
           runX(X0, X1, (a, b) => boxW(mLine, (a + b) / 2, ty + 0.2, tz + Math.sign(tz - ST.rail) * 1.28, b - a, 0.16, 0.12, SIDES)); }
         runX(X0, X1, (a, b) => boxW(mConcrete, (a + b) / 2, ty + 0.13, ST.rail, b - a, 0.26, 0.7, SIDES)); }
       flush(gLs);
+      aboveBuild(ABOVE55.standing);                                                                        // (R153, R156: the roofs, the lanes, the yard, seen from a room)
       cityMist(gLs, LOB.x, 34, CZ + 72, 1000, 80, 0.13, 0.22, "the city's mist, over the far roofs");
       cityMist(gLs, LOB.x + 60, 80, CZ + 205, 1700, 190, 0.41, 0.28, "the city's mist, among the blocks");
       cityMist(gLs, LOB.x - 90, 150, CZ + 450, 2600, 330, 0.77, 0.32, "the city's mist, before the far towers");
@@ -4151,9 +4178,9 @@
       LOBBY:   ROOMLIGHTS(1, 1),
       STREET:  ROOMLIGHTS(1, 1),
       TAXI:    ROOMLIGHTS(1, 1),
-      MORNING: Object.assign(ROOMLIGHTS(0, 0), { lobby: 0.5, street: 0.2 }),
+      MORNING: Object.assign(ROOMLIGHTS(0, 0), { lobby: 0.5, street: 0.2, cafe: 0 }),
       /* (R33's F4) the season's close at first light: the street's lamps and shops still a little lit */
-      DAWN: Object.assign(ROOMLIGHTS(0, 0), { lobby: 0.6, street: 0.45 })
+      DAWN: Object.assign(ROOMLIGHTS(0, 0), { lobby: 0.6, street: 0.45, cafe: 0 })
     };
     let lookNameW = 'ROOM';
     const lookOver = {};
@@ -4168,7 +4195,7 @@
     function worldLook(name) {
       if (!LOOKS_ON[name]) return false;
       const was = lookNameW;
-      lookNameW = name;
+      lookNameW = name; if (hvKit.v) hvKit.v.U.k.value.y = lightK('street');      // (the hotel's and the viaduct's painted lamps go down with the street's in the morning)
       const pg = POOLGAIN[name] || 1;
       for (const p of pools) { const k = p.look ? lightK(p.look) : 1; p.m.opacity = p.o0 * k * pg; p.q.visible = k > 0.001; }
       if (was !== name || !worldGrade.laid) { worldGrade.laid = true; worldGrade(was === name ? 0 : 0.9); }
@@ -4186,9 +4213,9 @@
     let pocketW = '';
     /* what is drawn only from a room and only from the street, put right (said again every drawing and in the chapter's own frame: a warm pass flips what it finds) */
     function upRight(up) { if (gUp.visible !== up) gUp.visible = up; if (gDn.visible === up) gDn.visible = !up; for (const o of UPONLY) if (o.visible !== up) o.visible = up; }
-    function worldTick(cam) {
+    function worldTick(cam, r) {
       cityTick();
-      cam.getWorldPosition(_camW);
+      cam.getWorldPosition(_camW); pplShow(cam);
       const at = _camW.z > 40 ? 'L' : _camW.z < -40 ? '12' : '9';
       /* (e5c3's build 15: the engine's warm-up shows every hidden thing for one frame and turns each back after it; the place
          the lens stands in is never rightly hidden: when it is, every place is put right again) */
@@ -4209,7 +4236,8 @@
       /* the streaks are laid from where the PICTURE's lens stands: the wet road's mirror draws the street again from under the road as it is itself drawn, and that
          pass, laying them from its own lens down there, left none for whatever of the picture came after it (found 23 Dec 2026: at a man's height they were
          there or gone by the order two things happened to be drawn in) */
-      if (at === 'L') { if (!MIR.busy) wetTick(_camW); trafficFacing(_camW); }
+      if (at === 'L') { const sn = CUT55.off || lobbySeen(_camW); if (gLin.visible !== sn) gLin.visible = sn; if (!MIR.busy) wetTick(_camW); trafficFacing(_camW); }
+      cutTick(r, cam, _camW);                                              // (R157: each thing's level, for this drawing's own lens)
     }
     /* (R82, 22 Dec 2026: "the street image clips into the bed and covers half the room") ONE PLACE SHOWN, MADE SURE OF EVERY FRAME,
        before anything is drawn: the engine's warm passes show every place for one drawing and flip each back to the opposite of
@@ -4229,7 +4257,7 @@
     const prevBR = scene.onBeforeRender;
     const worldBR = function (r, s, cam, rt) {
       if (!alive) { if (scene.onBeforeRender === worldBR) scene.onBeforeRender = prevBR; return prevBR.call(this, r, s, cam, rt); }
-      try { cityPx(r, rt); worldTick(cam); } catch (e) { console.warn('e5c5 worldTick', e); }
+      try { cityPx(r, rt); worldTick(cam, r); } catch (e) { console.warn('e5c5 worldTick', e); }
       return prevBR.call(this, r, s, cam, rt);
     };
     scene.onBeforeRender = worldBR;

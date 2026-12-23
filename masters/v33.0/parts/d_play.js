@@ -40,13 +40,7 @@
     function updateSlow() {}
 
     /* (the engine's seams 107 and 108: the opening's shots drawn once under the curtain, and whose lighter body stands in for the soft focus's depth; the stage's preroll and depthLod) */
-    const PRE55 = { done: false, n: 0 }, DLOD55 = [];
-    /* (22 Dec 2026, build 157) THE LIGHTER BODIES IN THE SOFT FOCUS'S DEPTH PASS ARE BUILT AND LEFT OFF. Measured before it went anywhere (tools/probes/gradelean.mjs, a phone's
-       780 x 1,688 picture at 22.9 s of the opening, the switch off against on): 524 pixels differ by more than 10 levels where two pictures of one moment differ by 5 at most, all of
-       them along his hair's tips and the edge of his face, and softer there (the picture's own contrast at those pixels 24.4 against 30.5): a lighter body's outline is not the full
-       body's, so a hair's tip is taken for the street behind it and blurred with it. That is a cost to how the two of them look, small as it is, and an optimisation here has none
-       (CLAUDE.md, v15.0). It saves about half a million triangles a frame in the taxi's shots; it goes on only at his word */
-    const DEPTHLOD55 = false;
+    const PRE55 = { done: false, n: 0 };
     function snap() { return { phase, story: storySnap() }; }
     function restore() {}
     /* A SAME-CHAPTER REPLAY never runs build() again: everything a run changes is put back here (v8.1) */
@@ -109,7 +103,7 @@
          phoneLight) hooked her every material at the film's first frame, so three made each a new program the first time it
          drew her after that, on screen. Hooked here, as she lands and before the curtain lifts, the warm under the curtain
          makes them; with the lamp at nothing it draws her exactly as before) */
-      ready: () => { const r = worldReady(); if (r && FILMSAPI && FILMSAPI.lampWarm) FILMSAPI.lampWarm(); return r; },
+      ready: () => { const r = worldReady() && cutLay(); if (r && FILMSAPI && FILMSAPI.lampWarm) FILMSAPI.lampWarm(); return r; },   // (R157: and the lighter levels laid, before anything is warmed)
       /* (R109, 22 Dec 2026: "the pause and stutter is still there"; the engine's hundred-and-seventh seam) THE OPENING'S SHOTS, EACH DRAWN ONCE UNDER THE CURTAIN. Everything the
          curtain warms it warms as it stands under the curtain, drawn into one pixel from where play begins; the opening then cuts into a taxi whose cabin, two full bodies and two
          faces the phone has never really drawn, through a soft focus that draws the scene twice. His pause is at that cut, 7.65 s in ("when the intro reach 'i traveled with a
@@ -139,16 +133,11 @@
           if (camera.fov !== lens[3]) { camera.fov = lens[3]; camera.updateProjectionMatrix(); }
         }
       },
-      /* (R109; the engine's hundred-and-eighth seam) THE SOFT FOCUS'S DEPTH FROM THE LIGHTER BODIES. Its pass draws the whole scene a second time; two people close to the lens
-         are 587,000 triangles in it, for a depth read at half size. Whoever is shown at full detail is shown, for that pass alone, by their own lighter body on the same bones
-         (40,000 triangles), and put back exactly as they were */
-      depthLod: DEPTHLOD55 && ((on) => {
-        if (on) { DLOD55.length = 0;
-          for (const P of people) { if (!P.ready || !P.group || !P.group.visible || P.lvShown !== 0 || !P.lv[0] || !P.lv[1]) continue;
-            for (const m of P.lv[0]) { DLOD55.push(m, m.visible); m.visible = false; }
-            for (const m of P.lv[1]) { DLOD55.push(m, m.visible); m.visible = true; } } }
-        else { for (let i = 0; i < DLOD55.length; i += 2) DLOD55[i].visible = DLOD55[i + 1]; DLOD55.length = 0; }
-      }),
+      /* (R109 and R157; the engine's hundred-and-eighth seam) THE SOFT FOCUS'S DEPTH FROM LIGHTER LEVELS. Its pass draws the whole scene a second time, at half the size, to read how far
+         off each point is and nothing else. Build 157 stood the two people's 40,000-triangle bodies in for it and left it off: their hair's outline is another body's, millimetres off, and
+         the picture showed it. Now each piece is drawn from a cut of ITSELF (b_world.js CUT55, tools/cutlists.mjs: a body of 294,000 triangles as 35,000 that stray half a millimetre
+         from it), the level picked so that nothing strays by a whole pixel of that small picture, and put back exactly as it was */
+      depthLod: (on) => cutDepth(on),
       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
               dist: pileDist, screen: pileScreen, inView: pileInView,
               hits: pointerHitsPile, interact: interactPile,
