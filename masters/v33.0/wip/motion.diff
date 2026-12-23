@@ -28,7 +28,7 @@ diff -ruN base/c_cast.js motion/parts/c_cast.js
      function castOne(name, key, st) {
 diff -ruN base/c_yfilm.js motion/parts/c_yfilm.js
 --- base/c_yfilm.js	2026-12-23 14:00:14.472460441 +0000
-+++ motion/parts/c_yfilm.js	2026-12-23 15:10:26.459104462 +0000
++++ motion/parts/c_yfilm.js	2026-12-23 15:37:24.004396843 +0000
 @@ -451,10 +451,14 @@
        if (A && B && !B.cut && A.at && B.at && A.eye && B.eye && A.yaw == null && B.yaw == null) {
          const ea = f1v(A.eye), eb = f1v(B.eye), ta = f1v(A.at), tb = f1v(B.at);
@@ -81,6 +81,15 @@ diff -ruN base/c_yfilm.js motion/parts/c_yfilm.js
        const VZ = 1.08, VH = 0.82;                                                  // (his walk a calm one, hers a tired stroll with a case behind her: she falls a little further back all the way)
        const walkA = (P, way, t0, v, t, ry0, ryE) => { if (P === cast.zavier) walkP(P, way, t0, t0 + walkSecs(way, v), t, ryE, ry0, walkZ, restZ); else walkP(P, way, t0, t0 + walkSecs(way, v), t, ryE, ry0); };
        const ZO = [[LOB.x + 0.40, PO + 3.1], [LOB.x + 0.30, PO + 1.0], [LOB.x + 0.28, PO - 1.8]], HO = [[LOB.x - 1.15, PO + 3.75], [LOB.x - 0.35, PO + 1.4], [LOB.x - 0.25, PO - 1.8]], zo0 = T.out + 0.7, ho0 = T.out + 1.9;
+@@ -1033,7 +1042,7 @@
+       const PT = { ck: headAt('clerk'), ch: headAt('cheryl'), zv: headAt('zavier'), cardZ: P3(() => [DESK.x1 - 0.1, DESK.top, LOB.z - 3.10]), cardH: P3(() => [DESK.x1 - 0.1, DESK.top, LOB.z - 4.02]), side: () => [LOB.x + 3, 1.5, LOB.z - 1.5], doorsIn: () => [LOB.x, 1.5, PO], tower: () => [LOB.x - 0.5, 9, PO], room: () => [LOB.x + 2.5, 1.6, LOB.z - 6], lift: () => [LOB.x, 1.5, PL.LB.z0],
+         num: () => [FL9.x, 2.2, FL9.z + COR.zl], floorC: () => [FL9.x + 0.25, 0.45, FL9.z + 3.45], doorsC: () => [FL9.x - 0.35, 1.5, FL9.z + COR.zl - 2], floor: () => [FL9.x + 0.1, 0.2, FL9.z + 2.4], ahead: () => [FL9.x, 1.45, FL9.z + COR.ze], aheadL: () => [FL9.x - 0.5, 1.45, trackZ() - 7], floorA: () => [FL9.x + 0.3, 0.35, trackZ() - 4], doorsL: () => [FL9.x + 1.0, 1.5, trackZ() - 3.4], handle6: () => [FL9.x + 1.0, 1.05, dz6 + 0.3], handle4: () => [FL9.x + 1.0, 1.05, dz + 0.3], end: () => [FL9.x + 0.1, 1.5, FL9.z + COR.ze + 1] };
+       const LKH = [[-9, 'doorsIn'], [T.in + 1.6, 'room'], [T.desk - 0.4, 'side'], [T.ck55o1 + 0.4, 'ck'], [T.ck55o3 + 0.8, 'cardH'], [T.ch55o12 - 0.25, 'ck'], [T.ch55o11 + 2.55, 'lift'], [T.ride, 'floorC'], [T.hall + 0.4, 'ahead'],
+-        [T.hall + 4.9, 'floorA'], [T.hall + 6.4, 'aheadL'], [T.doors, 'zv'], [T.ch55o10 + 3.0, 'handle6'], [T.ch55o10 + 3.7, 'zv']];
++        [T.hall + 4.9, 'floorA'], [T.hall + 6.4, 'aheadL'], [T.doors, 'zv'], [T.ch55o10 + 3.0, 'handle6'], [T.ch55o10 + 4.5, 'zv']];      /* (her look back up at him is as he is about to answer, once she has come to rest from her own line: in the middle of that it stopped her whole body for a frame) */
+       const LKZ = [[-9, 'doorsIn'], [T.in + 1.4, 'ck'], [T.ck55o1 + 1.5, 'cardZ'], [T.ck55o1 + 3.1, 'side'], [T.ck55o2, 'ck'], [T.ch55o11 + 2.2, 'lift'], [T.ride, 'doorsC'], [T.hall + 0.2, 'ahead'], [T.hall + 4.6, 'doorsL'], [T.hall + 6.2, 'ahead'], [T.doors, 'ch'], [T.zv55o9 + 1.9, 'end'], [T.shut - 0.35, 'handle4']];
+       const LKC = [[-9, 'doorsIn'], [T.desk, 'zv'], [T.ck55o1 + 3.0, 'ch'], [T.ch55o11 + 2.9, 'zv']];
+       /* (their faces full where the lens is near enough to see them: the full body asked for by the shot, never by the lens's distance alone: a long lens is near) */
 @@ -1138,7 +1147,8 @@
        /* (22 Dec 2026, the lens of every film stepped through and read: called with his back to the door, as at the curtains, his eyes went round 180 degrees in two thirds of a second, through a straight line of
           points that passed his own head: a whip.) HE TURNS AS A MAN TURNS: by the angle there is to turn, about a second and a half for all the way round, and sets off as he comes round */

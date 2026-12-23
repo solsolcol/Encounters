@@ -1,6 +1,6 @@
 diff -ruN base/a_head.js frames/parts/a_head.js
 --- base/a_head.js	2026-12-23 14:00:14.472292409 +0000
-+++ frames/parts/a_head.js	2026-12-23 15:29:06.433024573 +0000
++++ frames/parts/a_head.js	2026-12-23 15:36:41.041536036 +0000
 @@ -94,7 +94,7 @@
       through the coffee shop's window: from the street's side it lit their backs and the street read as dusk (build 41) */
    const MORNING = sky({
@@ -12,7 +12,7 @@ diff -ruN base/a_head.js frames/parts/a_head.js
      vmHemi: [0xf4f0ea, 0x7a6e62, 0.92], vmKey: [0xffeed4, 0.72] });
 diff -ruN base/b_world.js frames/parts/b_world.js
 --- base/b_world.js	2026-12-23 14:00:14.472841354 +0000
-+++ frames/parts/b_world.js	2026-12-23 15:29:06.432602578 +0000
++++ frames/parts/b_world.js	2026-12-23 15:36:41.041127326 +0000
 @@ -1004,20 +1004,20 @@
      function wallRun(mat, along, mid, d, a0, a1, y0, y1, opens = [], o = {}) {
        /* (R37: `caps: false` draws no piece's top or underside: a room's own face of a wall the corridor already builds (the
@@ -215,7 +215,7 @@ diff -ruN base/b_world.js frames/parts/b_world.js
        if (was !== name || !worldGrade.laid) { worldGrade.laid = true; worldGrade(was === name ? 0 : 0.9); }
 diff -ruN base/c_cast.js frames/parts/c_cast.js
 --- base/c_cast.js	2026-12-23 14:00:14.472420939 +0000
-+++ frames/parts/c_cast.js	2026-12-23 15:29:06.243459203 +0000
++++ frames/parts/c_cast.js	2026-12-23 15:36:40.899001811 +0000
 @@ -292,11 +292,19 @@
      }
      /* the two lights turned for one lens: the picture's own, and each mirror's (b_world.js: its room is drawn from behind the glass, so a face looking into it was lit from
@@ -247,8 +247,15 @@ diff -ruN base/c_cast.js frames/parts/c_cast.js
          if (m > 0) { U.d.value.lerp(_flO, m).normalize(); P.faceOwn = m; P.faceV = P.faceV || [0, 0]; P.faceV[0] = _flV.x + (vx - _flV.x) * m; P.faceV[1] = _flV.z + (vz - _flV.z) * m; } }
 diff -ruN base/c_yfilm.js frames/parts/c_yfilm.js
 --- base/c_yfilm.js	2026-12-23 14:00:14.472460441 +0000
-+++ frames/parts/c_yfilm.js	2026-12-23 15:29:06.440323391 +0000
-@@ -975,7 +975,7 @@
++++ frames/parts/c_yfilm.js	2026-12-23 15:36:41.137515064 +0000
+@@ -970,32 +970,34 @@
+       const PANP = () => { const u = smo(c01(((F1.t != null ? F1.t : 0) - T.zv55o7 + 0.45) / 0.95)); return CW([lp(-0.37, 0.37, u), lp(1.235, 1.245, u), 0.87])(); };
+       /* (the train's picture stands on the kerb just short of a street lamp's post, the nearest to where the cab comes in it: b_world.js LAMPX) */
+       const LX0 = (() => { const x = cabX(T.zv55o8 + 1.62) + 9.5; let b = 1e9; for (let i = 0; i < 16; i++) { const q = LAMPX(i) - 1.7; if (q >= x && q < b) b = q; } return b < x + 22 ? b : x + 4; })();
++      /* (a phone's aim as the two of them come in: between them, so neither walks out of its narrow picture) */
++      const INP = () => { const a = cast.zavier.group.position, b = cast.cheryl.group.position; return [(a.x + b.x) / 2, 1.22, (a.z + b.z) / 2]; };
+       const c1 = T.ch55o7 + 3.72, tr0 = T.zv55o8 + 1.62, tr1 = T.zv55o8 + 3.62, EXT = (t) => t < T_IN || (t >= tr0 && t < tr1);
+       const SH = shotF, dT = T.desk;
        const keys = [].concat(
          SH(0, T_IN, 'crane', CRE, CRA0(1.6), [62, 46], CRE, CRA0(1.6), [60, 48], { atP: CRA0(3.2), focus: false, ease: null }),
          /* THE CAB. 1 · from the road beside her window, through the rain on it: her face lit by her phone, him a shape beyond her */
@@ -257,7 +264,32 @@ diff -ruN base/c_yfilm.js frames/parts/c_yfilm.js
          /* 2 · between the front seats, looking back at the two of them, the car behind them in the rear glass (a phone's narrow picture turns from her to him as he answers) */
          SH(c1, T.ch55o8 - 0.35, 'two', CW([0.0, 1.25, -0.34]), CW([0.0, 1.215, 0.9]), [42, 34], CW([0.0, 1.25, -0.27]), CW([0.0, 1.215, 0.9]), [40, 33], { p: [null, PANP], focus: false }),
          /* 3 · hers alone, turned to her window and the wet lights in it, room in the picture where she looks */
-@@ -1058,6 +1058,7 @@
+-        SH(T.ch55o8 - 0.35, T.zv55o8 - 0.2, 'hers', CW([0.17, 1.275, 0.22]), CW([-0.45, 1.235, 0.80]), [40, 31], CW([0.12, 1.275, 0.27]), CW([-0.455, 1.24, 0.80]), [38.5, 30], { p: [null, CW([-0.40, 1.24, 0.85])] }),
++        SH(T.ch55o8 - 0.35, T.zv55o8 - 0.2, 'hers', CW([0.17, 1.275, 0.22]), CW([-0.45, 1.235, 0.80]), [50, 31], CW([0.12, 1.275, 0.27]), CW([-0.455, 1.24, 0.80]), [48.5, 30], { p: [null, CW([-0.40, 1.225, 0.915]), null, CW([-0.40, 1.23, 0.93])] }),
+         /* 4 · his: "Not far now.", his eyes going up; and what he sees, from the road: the train over them, the taxi small in the jam under it */
+-        SH(T.zv55o8 - 0.2, tr0, 'his', CW([-0.22, 1.255, 0.24]), CW([0.45, 1.255, 0.76]), [41, 32], CW([-0.19, 1.255, 0.265]), CW([0.452, 1.257, 0.765]), [40, 31.2], { p: [null, CW([0.40, 1.255, 0.81])] }),
++        SH(T.zv55o8 - 0.2, tr0, 'his', CW([-0.22, 1.255, 0.24]), CW([0.45, 1.255, 0.76]), [50, 32], CW([-0.19, 1.255, 0.265]), CW([0.452, 1.257, 0.765]), [49, 31.2], { p: [null, CW([0.40, 1.245, 0.90])] }),
+         SH(tr0, tr1, 'train', [LX0, 0.72, CAB.z - 2.9], [LX0 - 17, 7.2, CAB.z + 5.1], [76, 65], [LX0 + 0.25, 0.78, CAB.z - 2.9], [LX0 - 17, 7.7, CAB.z + 5.1], [75, 64], { focus: false }),
+-        SH(tr1, T.porch, 'his', CW([-0.17, 1.255, 0.285]), CW([0.453, 1.258, 0.767]), [39.5, 30.8], CW([-0.14, 1.255, 0.31]), CW([0.455, 1.26, 0.77]), [38.5, 30], { p: [null, CW([0.40, 1.258, 0.81])] }),
++        SH(tr1, T.porch, 'his', CW([-0.17, 1.255, 0.285]), CW([0.453, 1.258, 0.767]), [51, 30.8], CW([-0.14, 1.255, 0.31]), CW([0.455, 1.26, 0.77]), [50, 30], { p: [null, CW([0.40, 1.248, 0.91]), null, CW([0.40, 1.248, 0.93])] }),
+         /* 5 · from behind them both, on the shelf under the rear glass: their heads dark at the picture's sides, the garland swinging; the cab turns in, the lobby's lit glass swinging into the windscreen */
+         SH(T.porch, T.dr55o1 - 0.2, 'behind', CW([0.0, 1.25, 1.46]), CW([-0.02, 1.13, -2.4]), [66, 50], CW([0.0, 1.27, 1.06]), CW([-0.10, 1.13, -2.4]), [62, 47], { focus: false }),
+         /* and past her, dark against it: the lobby's lit glass drawing up at her window: "This is your hotel." */
+         SH(T.dr55o1 - 0.2, T.zv55o10 - 0.12, 'arrive', CW([0.50, 1.27, 0.62]), CW([-1.2, 1.17, 0.86]), [50, 40], CW([0.46, 1.27, 0.64]), CW([-1.2, 1.17, 0.86]), [48, 38.5], { focus: false }),
+-        SH(T.zv55o10 - 0.12, T.out, 'thanks', CW([-0.20, 1.26, 0.20]), CW([0.44, 1.255, 0.78]), [41, 32], CW([-0.17, 1.26, 0.23]), CW([0.445, 1.257, 0.78]), [40, 31], { p: [null, CW([0.39, 1.256, 0.82])] }),
++        SH(T.zv55o10 - 0.12, T.out, 'thanks', CW([-0.20, 1.26, 0.20]), CW([0.44, 1.255, 0.78]), [50, 32], CW([-0.17, 1.26, 0.23]), CW([0.445, 1.257, 0.78]), [49, 31], { p: [null, CW([0.39, 1.246, 0.91])] }),
+         /* THE HOTEL: low on the wet road, square before the doors, no column between the lens and anyone; the taxi pulls away and there they are, small before the lit doors, he ahead, she
+            some way after him with her case; the lens climbs the tower over them */
+         [keyAt(T.out, 'hotel', [LOB.x - 1.2, GY_ROAD + 0.62, LOB.z + 18.6], [LOB.x + 0.05, 1.42, PO + 1], { cut: true, fp: 50, fd: 40, focus: false }),
+          keyAt(T.out + 2.7, 'hotel', [LOB.x - 1.25, GY_ROAD + 0.72, LOB.z + 18.8], [LOB.x - 0.05, 1.65, PO + 0.6], { fp: 52, fd: 42, focus: false }),
+          keyAt(T.in - 0.01, 'hotel', [LOB.x - 1.45, 1.0, LOB.z + 19.6], [LOB.x - 1.6, 18.0, PO - 0.5], { fp: 66, fd: 55, focus: false })],
+         /* INSIDE: the doors slide apart and they come in out of the night, toward the lens */
+-        SH(T.in, T.desk, 'in', [LOB.x + 1.0, 1.22, LOB.z - 3.7], [LOB.x + 0.02, 1.3, PO], [46, 36], [LOB.x + 0.85, 1.24, LOB.z - 3.8], [LOB.x - 1.0, 1.3, PO - 2.4], [48, 38], { focus: false }),
++        SH(T.in, T.desk, 'in', [LOB.x + 1.0, 1.22, LOB.z - 3.7], [LOB.x + 0.02, 1.3, PO], [54, 36], [LOB.x + 0.85, 1.24, LOB.z - 3.8], [LOB.x - 1.0, 1.3, PO - 2.4], [58, 38], { focus: false, p: [null, INP, null, INP] }),
+         /* THE DESK. the whole lobby, empty but for the three of them: he at the counter, she waiting behind with her case, and the lens coming in */
+         SH(dT, T.zv55o12 + 1.7, 'lobby', [LOB.x + 2.4, 0.8, LOB.z - 9.1], [LOB.x - 3.2, 1.28, LOB.z - 3.0], [62, 46], [LOB.x + 1.9, 0.9, LOB.z - 8.5], [LOB.x - 3.3, 1.3, LOB.z - 3.05], [58, 43], { focus: false }),
+         /* past the clerk at him, she small behind him in the lobby */
+@@ -1058,6 +1060,7 @@
            if (t < T.porch) WORLD.cabAt(cabX(t), 0, t);
            else { const q = taxiPos(t); WORLD.cabAt(q.x, q.th, t, q.z, q.y, smo(c01((t - T.porch - 3.1) / 1.5))); }
            WORLD.taxiAt(null); WORLD.skyTrain(t < T.zv55o8 ? -400 : t < T.porch ? cabX(t) + 96 - 34 * (t - T.zv55o8) : LOB.x - 40 + 16 * (t - T.porch));     // (R69: a train over the road the other way, as he says it)
@@ -265,7 +297,7 @@ diff -ruN base/c_yfilm.js frames/parts/c_yfilm.js
            CAB.brake = 0; CAB.phone = smo(c01((t - T_IN + 1.0) / 0.4)) * (1 - smo(c01((t - T.ch55o7 - 0.2) / 0.7)));
            CAB.train = smo(c01((t - T.zv55o8 - 0.35) / 0.5)) * (1 - smo(c01((t - T.zv55o8 - 2.9) / 0.8)));
            const HH = () => WORLD.cabWorld(CAB.her), HZ = () => WORLD.cabWorld(CAB.him);
-@@ -1166,7 +1167,7 @@
+@@ -1166,7 +1169,7 @@
        k(cA - 0.02, 'her', [D.at.x, EYE, dz], herLive, 50, 40);
        const SH = shotF, BH = [FL9.x + 2.12, 1.60, dz - 0.20], TH = headAt('cheryl', -0.07), BC = [HX - 0.60, 1.52, HZ - 0.62], TZ = headAt('zavier', -0.12);
        keys = keys.concat(
@@ -274,7 +306,7 @@ diff -ruN base/c_yfilm.js frames/parts/c_yfilm.js
          Number.isFinite(T.ch55k0) ? SH(T.ch55k0 - 0.15, T.zv55k1 - 0.15, 'toHer', BH, TH, [44, 34], [BH[0] - 0.08, BH[1], BH[2]], TH, [42, 32], {}) : [],
          SH(T.zv55k1 - 0.15, T.ch55k7 - 0.15, 'toHim', BC, TZ, [43, 40], [BC[0] + 0.04, BC[1], BC[2] + 0.03], TZ, [41, 38], {}),
          SH(T.ch55k7 - 0.15, k7b, 'toHer', BH, TH, [42, 32], [BH[0] - 0.14, BH[1], BH[2] + 0.02], TH, [39, 29], {}),
-@@ -1506,11 +1507,11 @@
+@@ -1506,11 +1509,11 @@
        const c1 = T.ch55m7 + 3.0, pov = T.back - 0.42, heel = T.back + 0.30, blows = [T.b1, T.b2, T.b3];
        const herF = headAt('cheryl', -0.04), hisF = headAt('zavier', -0.04);
        const keys = [].concat(
@@ -289,7 +321,7 @@ diff -ruN base/c_yfilm.js frames/parts/c_yfilm.js
          SH(T.b2 - 0.04, T.b3 - 0.04, 'start', E6(6.45, 1.36, 0.92), E6(5.32, 1.36, 1.46), [60, 45], E6(6.43, 1.36, 0.95), E6(5.32, 1.37, 1.46), [54, 40], { focus: false }),
          SH(T.b3 - 0.04, T.ch55m1 - 0.12, 'high', E6(2.7, 2.42, 3.75), E6(5.3, 0.95, 1.05), [58, 44], E6(2.75, 2.40, 3.70), E6(5.3, 0.96, 1.05), [57, 43], { focus: false }),
          SH(T.ch55m1 - 0.12, T.zv55m1 - 0.10, 'pastHer', E6(6.46, 1.60, 2.10), E6(5.74, 1.50, 0.02), [54, 40], E6(6.43, 1.59, 2.00), E6(5.76, 1.50, 0.02), [51, 38], { focus: false }),
-@@ -1567,7 +1568,7 @@
+@@ -1567,7 +1570,7 @@
                    ...SH(T.ch55m6 - 0.15, T.rhythm - 0.05, 'her', E6(4.55, 1.58, 0.80), herF, [40, 31], E6(4.61, 1.57, 0.84), herF, [37, 28.5], {}));
        }
        const say = T.ch55m4 + 3.9;
@@ -298,7 +330,7 @@ diff -ruN base/c_yfilm.js frames/parts/c_yfilm.js
                  /* "I felt that familiar sensation": nine seconds on his face, from where the thing is */
                  ...SH(T.close - 0.05, T.face - 0.05, 'feel', E6(5.72, 1.58, 0.10), headAt('zavier', -0.05), [64, 48], E6(5.44, 1.59, 0.66), headAt('zavier', -0.02), [38, 28], {}),
                  ...SH(T.face - 0.05, say, 'her', E6(4.22, 1.61, 1.42), herF, [40, 31], E6(4.30, 1.60, 1.46), herF, [37, 28.5], {}),
-@@ -1688,7 +1689,7 @@
+@@ -1688,7 +1691,7 @@
            leaves(T.ch55a2 + 1.5, shut0); shuts(shut0, shut1); alone(shut1, T.link - 0.05); }
        } else if (isB) {
          two6(0, T.zv55b0 + 1.9); toHim(T.zv55b0 + 1.9, T.ch55b1 - 0.15, 1); toHer(T.ch55b1 - 0.15, T.ch55b1 + 1.75);
@@ -307,7 +339,7 @@ diff -ruN base/c_yfilm.js frames/parts/c_yfilm.js
          /* at the door: he has stopped. His face, and her behind him, calling */
          /* (build 158, measured in the lab: from this lens his head, 1.41 m off, stands 8.5 degrees to one side of a phone's aim and hers, 2.37 m off at the door's sill, 5.2 to the
             other; with each head's own half-width they span 20 degrees, and a phone's picture at 43 was 20.6 wide in all, its aim off their middle: his face stood against its right
-@@ -1709,10 +1710,11 @@
+@@ -1709,10 +1712,11 @@
        }
        /* ---------------------------------------------------------------- THE EXCHANGE. (a picture of him: `g` from inside the glass, by how near; the rest by name) */
        const G = isB ? [[20, 15], [17.5, 13], [15.5, 11.5], [13.5, 10], [12, 9]] : [[60, 44], [50, 37], [42, 31], [36, 27], [30, 22.5]];
@@ -322,7 +354,7 @@ diff -ruN base/c_yfilm.js frames/parts/c_yfilm.js
          : shot(t0, t1, 'own', E6(far ? 6.22 : 6.40, 1.55, far ? 1.05 : 2.20), E6(5.60, 1.55, 0.02), [far ? 36 : 31, far ? 33 : 35], E6(far ? 6.12 : 6.34, 1.55, far ? 0.90 : 2.02), E6(5.62, 1.55, 0.02), [far ? 33 : 28, far ? 28.5 : 32], { focus: false, p: [null, E6(5.0, 1.48, -1.45), null, E6(5.0, 1.50, -1.45)] });      // (a phone: aimed at him in the glass, as deep behind it as he stands before it; at the glass's middle he was a small figure at its edge)
        const prof = (t0, t1, near) => isB ? shot(t0, t1, 'prof', E6(near ? 0.98 : 0.84, 1.53, near ? 2.36 : 2.16), hisF, [near ? 41 : 45, near ? 31 : 34], E6(near ? 1.03 : 0.88, 1.53, near ? 2.42 : 2.22), hisF, [near ? 37 : 42, near ? 28 : 32], {})
          : shot(t0, t1, 'prof', E6(near ? 4.10 : 3.72, 1.53, near ? 1.18 : 1.02), hisF, [near ? 34 : 42, near ? 25 : 31], E6(near ? 4.18 : 3.86, 1.53, near ? 1.20 : 1.06), hisF, [near ? 30 : 38, near ? 22.5 : 28.5], {});
-@@ -1748,22 +1750,22 @@
+@@ -1748,22 +1752,22 @@
        const hisL = (a, b) => () => { const q = headAt('zavier')(); return [q[0] - a, q[1] - 0.04, q[2] - b]; };      // (his head is turned to her here, across the way he stands: the room in the picture is left on that side, not on the side his body faces, where his face stood half out of a phone's)
        const cHim = (t0, t1, c = 0) => k === 'D' ? shot(t0, t1, 'cHim', [FL9.x - 0.62 + 0.06 * c, 1.53, dz6 + 0.42], hisL(0.045, 0.13), [44 - 4 * c, 33 - 3 * c], [FL9.x - 0.58 + 0.06 * c, 1.53, dz6 + 0.40], hisL(0.045, 0.13), [41 - 5 * c, 31 - 4 * c], { p: [null, hisL(0.02, 0.05), null, hisL(0.02, 0.05)] })
          : shot(t0, t1, 'cHim', [FL9.x - 0.78 + 0.06 * c, 1.53, dz6 + 0.78], hisF, [43 - 4 * c, 32 - 3 * c], [FL9.x - 0.73 + 0.08 * c, 1.53, dz6 + 0.74], hisF, [40 - 5 * c, 30 - 4 * c], {});
@@ -349,7 +381,7 @@ diff -ruN base/c_yfilm.js frames/parts/c_yfilm.js
        } else if (k === 'C') {
          shot(tA, T.ch55c3 + 5.2, 'toHer', E6(4.36, 1.62, 1.14), herF, [42, 32], E6(4.62, 1.59, 1.32), herF, [34, 26], {});
          shot(T.ch55c3 + 5.2, T.ch55c3 + 7.6, 'toHim', E6(6.12, 1.55, 2.42), hisF, [38, 29], E6(6.09, 1.55, 2.40), hisF, [37, 28], {});
-@@ -1788,8 +1790,9 @@
+@@ -1788,8 +1792,9 @@
             two of them walking 1.08 m apart for three seconds; and their ways ended 0.84 m apart at the lift. He goes round her a metre and a quarter off and leads; she sets off 2.4 s
             after him, a metre and a half behind and more; their ways end 1.4 m apart) */
          const w0 = e2 - 0.9, HL = [DH, [LX - 1.6, LZ - 5.9], [LX + 0.75, LBZ + 1.9]], ZL = [DZ, [HER_DESK.x + 1.40, HER_DESK.z + 0.55], [HER_DESK.x + 1.65, HER_DESK.z - 0.75], [LX - 0.50, LBZ + 1.25]]; WL = [HL, ZL, w0];
@@ -360,7 +392,7 @@ diff -ruN base/c_yfilm.js frames/parts/c_yfilm.js
        } else if (k === 'C') {
          /* by the armchairs, the desk a long way off with its one lamp */
          shot(T.lobby, T.ch55c4 + 3.0, 'lobC', [LX + 1.0, 1.05, LZ - 7.6], [LX + 3.9, 1.12, LZ - 1.6], [54, 41], [LX + 1.15, 1.08, LZ - 7.2], [LX + 3.9, 1.14, LZ - 1.6], [52, 39.5], { focus: false });
-@@ -1802,7 +1805,7 @@
+@@ -1802,7 +1807,7 @@
          lobW(T.lobby, T.ch55d5 + 1.5); shot(T.ch55d5 + 1.5, CK - 0.12, 'her', [DESK.x0 - 0.18, 1.56, LZ - 4.30], herF, [38, 30], [DESK.x0 - 0.10, 1.55, LZ - 4.27], herF, [36, 28], {});
          const herGo = () => { const g = cast.cheryl.group.position; return [g.x + 0.28, 1.12, g.z - 0.40]; };
          atClerk(CK - 0.12, CKE + 0.3); const w0 = CKE - 0.3, HL = [DH, [LX - 1.2, LZ - 5.9], [LX + 0.0, LBZ + 1.0]]; WL = [HL, null, w0];
@@ -369,7 +401,7 @@ diff -ruN base/c_yfilm.js frames/parts/c_yfilm.js
          shot(T.zv55d3 + 3.0, T.after, 'himD', [LX + 1.0, 1.52, LZ - 2.4], hisF, [44, 33], [LX + 1.12, 1.53, LZ - 2.2], hisF, [36, 27], {});
        }
        /* ---------------------------------------------------------------- AND AFTER */
-@@ -1814,7 +1817,11 @@
+@@ -1814,7 +1819,11 @@
          const eyeC = (b, sd, y) => [CC[0] + fC[0] * b + xC[0] * sd, y, CC[2] + fC[1] * b + xC[1] * sd];
          const SEATC = [CC[0], 0.85, CC[2]], DAWNC = [LOB.x + 0.3, 1.95, WORLD.place.ST.porch + 7.0];
          const tu0 = Number.isFinite(T.zv55c3) ? Math.min(T.black - 4.0, T.zv55c3 + 3.4) : T.after + 4.2, tu1 = tu0 + 3.0;
@@ -382,7 +414,7 @@ diff -ruN base/c_yfilm.js frames/parts/c_yfilm.js
        const zD = R12.P.z + doorZ(R12.bi, 12), E12 = (e, y, n) => [R12.X(e), y, R12.Z(n)], /* (22 Dec 2026, tools/filmcheck: his way in turned aside as soon as he was through the door, across the outer hand's width of its open leaf, which lies along the passage wall 0.93 m into the room: his side went through it for half a second, in A and in B. Straight on down the middle of the doorway until he is past it, then aside) */
        IN12 = [[R12.X(-0.62), zD], [R12.X(0.55), zD], [R12.X(1.25), zD - 0.30], [R12.X(2.2), R12.Z(2.86)], [R12.X(2.55), R12.Z(2.82)], [R12.X(4.1), R12.Z(2.70)], [R12.X(5.55), R12.Z(2.05)]], /* (between the open leaf on one side and the wardrobe's end on the other: 0.54 m of passage, down its middle) */ w12 = T.after + 1.25, e12 = w12 + walkSecs(IN12, 1.15), ryWin = toward({ x: R12.X(5.55), z: R12.Z(2.05) }, { x: R12.X(7.4), z: R12.Z(1.95) });
        if (k === 'A' || isB) {
-@@ -1841,7 +1848,7 @@
+@@ -1841,7 +1850,7 @@
        const looks = [[0, 'LAMPS']].concat((k === 'A' || k === 'D') && door0 >= 0 && !(k === 'A' && P) ? [[shut0, 'HALL'], [shut1, 'LAMPS']] : [], (k === 'A' || k === 'D') ? [[tA + 0.5, 'HALL']] : [], [[T.lobby, 'LOBBY'], [T.after, k === 'D' || k === 'C' ? 'MORNING' : 'HALL12']]);
        const ANS = [1, 2, 3, 4, 6, 7].map(i => T['a' + i]).filter(Number.isFinite);
        const linkHeld = Number.isFinite(T.link) ? T.link + 0.25 : null;
@@ -391,7 +423,7 @@ diff -ruN base/c_yfilm.js frames/parts/c_yfilm.js
        function exGrade(t) {
          if (!WORLD.gradeOver) return;
          if (!Number.isFinite(T.link) || !Number.isFinite(T.quiet) || t < T.link - 0.2 || t > T.quiet + 2.2) { if (EXGR.on) { EXGR.on = false; WORLD.gradeOver(null, 0); filmLightSet(null); } return; }
-@@ -1998,6 +2005,7 @@
+@@ -1998,6 +2007,7 @@
          else if (k === 'D') { hideF(C); hideF(Z); F1.eyesOn = null; }
          else { hideF(C); walkP(Z, IN12, w12, e12, t, ryWin, Math.PI / 2 * -1, TAKES.zavier.walk, TAKES.zavier.rest); eyesF('zavier', LKZ, PT, t); if (F1.eyesOn) delete F1.eyesOn.cheryl; }
          if (t < T.lobby || (t >= T.after && k !== 'C')) hideF(cast.clerk);
@@ -399,7 +431,7 @@ diff -ruN base/c_yfilm.js frames/parts/c_yfilm.js
          if (k === 'A' || isB) { const on12 = t >= T.after + 0.15, d12 = t >= T.after ? smo(c01((t - T.after - 0.55) / 1.0)) * (1 - smo(c01((t - w12 - 2.6) / 1.2))) : 0;
            if (WORLD.doorLed) WORLD.doorLed(12, 1203, on12);
            if (Math.abs(d12 - DOOR12K.k) > 1e-4) { DOOR12K.k = d12; WORLD.doorOpen(12, 1203, d12); } }
-@@ -2011,7 +2019,7 @@
+@@ -2011,7 +2021,7 @@
          const u = performance.now() / 1000 - EX.joltAt, k0 = EX.jolt * Math.exp(-u * 3.2);
          if (k0 < 0.002) { EX.jolt = 0; return; }
          camera.rotation.z += Math.sin(u * 23) * 0.03 * k0; camera.rotation.y = Math.sin(u * 17 + 0.7) * 0.05 * k0;
