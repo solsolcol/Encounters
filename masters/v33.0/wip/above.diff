@@ -1,7 +1,104 @@
+diff -ruN base/a_head.js above/parts/a_head.js
+--- base/a_head.js	2026-12-23 14:00:14.472292409 +0000
++++ above/parts/a_head.js	2026-12-23 14:19:23.145309401 +0000
+@@ -225,7 +225,7 @@
+       'w55chair', 'w55case', 'w55bag', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9', 'w55city12', 'w55signs',
+       'w55trolley', 'w55plant', 'w55painting', 'w55sofa', 'w55foodcart', 'w55taxi', 'w55shopfronts', 'w55shopsigns',
+       'w55neon', 'w55plate', 'w55cab', 'w55tuk', 'w55bus', 'w55grill', 'w55fruit', 'w55wires', 'w55trash',
+-      'w55mstand', 'w55carup', 'w55suvup',
++      'w55mstand', 'w55carup', 'w55suvup', 'w55cartup', 'w55motoup',
+       /* <<< this chapter's own keys <<< */
+     ],
+     /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
+diff -ruN base/b_world.js above/parts/b_world.js
+--- base/b_world.js	2026-12-23 14:00:14.472841354 +0000
++++ above/parts/b_world.js	2026-12-23 14:19:23.149231508 +0000
+@@ -52,6 +52,7 @@
+   /* the models of the game the places stand (each declared with its reason: v17.4). None yet: the hotel's own things are
+      made for it (M4: the plan's 6.2) */
+   const WORLD_REUSE = {
++    w54rainfar: 'e5c4 (v32.0): the rain tree\'s far body (6,280 triangles), its crown among the low roofs seen from a hotel room, never nearer than 40 m',
+     /* (build 17) parked on the street's near pavement past the porch: episode 4 chapter 1's underbone motorbike (v24.20, met
+        under the first master's house); Bangkok's pavements are lined with the same kind */
+     e4moto: 'e4c1 (v24.20): the underbone motorbike, parked on the hotel street\'s pavement',
+@@ -2191,7 +2192,7 @@
+       if (SKYTRAIN.g && SKYTRAIN.auto) skyTrainAt(-240 + 11 * (t % 60));
+       /* (R153) the cars' bodies seen from a room, each where its lamps are (cityTraffic's own sum: its start and its speed by the city's clock, round the road's 660 m) */
+       for (const S of CARS55.sets) { if (!S.im.visible) continue;
+-        S.cars.forEach((c, i) => { const x = (((c.x0 + c.ve * CITYK.k.z + 330) % 660) + 660) % 660 - 330; S.im.setMatrixAt(i, CARS55.m.makeRotationY(c.dir > 0 ? -Math.PI / 2 : Math.PI / 2).setPosition(x, GY_ROAD, c.z)); });
++        S.cars.forEach((c, i) => { const x = (((c.x0 + c.ve * CITYK.k.z + 330) % 660) + 660) % 660 - 330; CARS55.m.makeRotationY(c.ry != null ? c.ry : c.dir > 0 ? -Math.PI / 2 : Math.PI / 2).setPosition(x, GY_ROAD, c.z); if (S.base) CARS55.m.multiply(S.base); S.im.setMatrixAt(i, CARS55.m); });
+         S.im.instanceMatrix.needsUpdate = true; }
+     }
+ 
+@@ -2562,6 +2563,9 @@
+       '    vec2 tcl = vec2(floor(rp.x / 2.7), step(0.0, vCityL.z)); float th = cityH(tcl + vec2(seed * 3.0, 1.0));',
+       '    vec3 tcol = mix(vec3(0.33, 0.34, 0.36), vec3(0.36, 0.20, 0.12), step(0.55, th)) * (0.65 + 0.55 * cityH(tcl * 1.7 + 4.0));',
+       '    float ribs = mix(1.0, 0.78 + 0.22 * step(0.5, fract(rp.x / 0.24)), 1.0 - clamp((rpx.x - 0.05) / 0.07, 0.0, 1.0));',
++      '    float tile = step(9.5, kind);',                                                                    // (R156: a clay tile roof: its courses across the slope, its colour the house's own)
++      '    vec3 tilc = mix(seed < 0.45 ? vec3(0.34, 0.15, 0.10) : (seed < 0.75 ? vec3(0.26, 0.19, 0.15) : vec3(0.12, 0.22, 0.19)), vec3(0.16, 0.15, 0.14), 0.45 * n1) * (0.75 + 0.5 * n2);',
++      '    tcol = mix(tcol, tilc, tile); ribs = mix(ribs, mix(1.0, 0.72 + 0.28 * smoothstep(0.1, 0.5, fract(abs(vCityL.z) / 0.34)), 1.0 - clamp((rpx.y - 0.06) / 0.10, 0.0, 1.0)), tile);',
+       '    float ridge = tin * (1.0 - smoothstep(0.1, 0.22 + rm, abs(vCityL.z)));',
+       '    rc = mix(rc, tcol * ribs * (1.0 + 0.5 * ridge), tin);',
+       '    float par = (1.0 - smoothstep(0.22, 0.34 + rm, rim)) * bare;',
+@@ -2825,7 +2829,7 @@
+        number of road lengths in the clock's 1,000 s, so the clock coming round moves nothing */
+     function cityTraffic(parent, cars, len, name) {
+       const pos = [], col = [], at = [];
+-      for (const [z, dir, v, x0] of cars) for (const [dx, dz, c] of [[2.1, 0.62, [1.0, 0.93, 0.8]], [2.1, -0.62, [1.0, 0.93, 0.8]], [-2.1, 0.66, [1.0, 0.07, 0.04]], [-2.1, -0.66, [1.0, 0.07, 0.04]]]) {
++      for (const [z, dir, v, x0, hl = 2.1, hw = 0.62] of cars) for (const [dx, dz, c] of [[hl, hw, [1.0, 0.93, 0.8]], [hl, -hw, [1.0, 0.93, 0.8]], [-hl, hw + 0.04, [1.0, 0.07, 0.04]], [-hl, -hw - 0.04, [1.0, 0.07, 0.04]]]) {
+         pos.push(dx * dir, GY_ROAD + 0.75, z + dz); col.push(c[0], c[1], c[2]); at.push(Math.round(v * 1000 / len) * len / 1000 * dir, x0, dx > 0 ? 0.55 : 0.38); }
+       const g = new THREE.BufferGeometry(); owned.push(g);
+       g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aC', new THREE.Float32BufferAttribute(col, 3)); g.setAttribute('aT', new THREE.Float32BufferAttribute(at, 3));
+@@ -3261,6 +3265,7 @@
+         const c = { mart: [0.92, 0.97, 1.0], pharm: [0.62, 1.0, 0.80], lobby: [0.75, 0.52, 0.28], noodle: [0.80, 0.62, 0.40] }[o.kind]; if (c) { STREETGLOW.push({ f, x: cx, w: (u1 - u0) / 2 - 0.2, c }); WALL55.shops.push({ f, x: cx, w: (u1 - u0) / 2, c }); }
+         /* a hanging sign on two units in three, never two of a kind near each other */
+         const h = h1c(i * 3.7 + seed); if (h < 0.66 || i - last > 2) { last = i; hung = (hung + 1 + ((h * 97) | 0) % 4) % 16; hangSign(u0 + (h < 0.33 ? 0.35 : u1 - u0 - 0.35), zf, f, base + SHOPH.gf + 0.15 + (h1c(i * 1.3 + seed) > 0.5 ? 0.9 : 0), hung, h1c(i * 9.1 + seed) < 0.3 ? 0.78 : 1); } });
++      (SHOPH.rows || (SHOPH.rows = [])).push({ units, zf, f, base });                                       // (R156: their roofs, seen from a room: b_worldu_above.js)
+       return units;
+     }
+     /* the far side, opposite the porch, as the picture has it: a motorcycle shop's shutter, the mini mart, the gold shop,
+@@ -3933,6 +3938,7 @@
+       { const R2 = rng(55394), lows = towers.filter(b => b.y === GY_DRIVE && !b.ry && Math.hypot(b.x - LOB.x, b.z - ST.porch) < 240)
+           .map(b => Object.assign({}, b, { h: 10.5 + 8.5 * R2(), seed: R2(), crown: 0, lit: 0.08 + R2() * 0.2, tone: R2() * 0.6, cap: 0, tierTop: 0 }));
+         { const more = []; for (const b of lows) { b.front = ((b.seed * 977.3) % 1) < 0.5 ? 3 : 4; b.back = 7 - b.front; cityDress(b, more, roofU); } for (const b of more) lows.push(b); }      // (R137) their roofs' things too
++        ABOVE55.standing = [blocks, lows];
+         if (lows.length) UPONLY.push(cityBlocks(gLs, lows, "the city's low roofs, seen from a room")); WORLD_CITY.lows = lows.length;
+         if (roofU.tanks.length) UPONLY.push(cityBlocks(gLs, roofU.tanks, "the low roofs' water tanks, seen from a room", cityTankGeo()));
+         if (roofU.tins.length) UPONLY.push(cityBlocks(gLs, roofU.tins, "the low roofs' tin roofs, seen from a room", cityRoofGeo())); }
+@@ -3940,14 +3946,18 @@
+       cityFloor(gLs, LOB.x, GY_ROAD - 0.35, CZ, 3400, [CZ, 38], "the city's floor of lights");
+       /* from a room: the built lamps as lights, and the traffic's */
+       UPONLY.push(cityLamps(gLs, LAMPS55.map(p => [p[0], p[1], p[2], 1.1, 1.0, 0.5, 0.16, 0, 0]), "the street's own lamps, seen from a room"));
+-      { const cars = [], LZ = [[ST.road[0] + 2.3, 1], [ST.road[0] + 6.0, 1], [STX.medZ[1] + 2.2, -1], [STX.medZ[1] + 6.2, -1]];
+-        for (let i = 0; i < 15; i++) { const [z, dir] = LZ[i % 4]; cars.push([z, dir, 9 + R() * 6, R() * 660]); }
++      { const cars = [], LZ = [[ST.road[0] + 2.3, 1], [ST.road[0] + 6.0, 1], [STX.medZ[1] + 2.2, -1], [STX.medZ[1] + 6.2, -1]], LV = [12.4, 14.1, 11.3, 13.2], V = [], R4 = rng(55731);
++        for (let i = 0; i < 30; i++) R();                                                                   // (the numbers the fifteen cars took, so whatever follows is dealt as before)
++        /* (23 Dec 2026) five to a lane, one speed a lane: each had its own, and once they had bodies two of a lane ran through each other. A bus on the far side, a tuk-tuk each way */
++        LZ.forEach(([z, dir], k) => { for (let i = 0; i < 5; i++) { const key = k === 2 && i === 1 ? 'w55bus' : (k === 1 && i === 3) || (k === 3 && i === 2) ? 'w55tuk' : (i * 3 + k) % 4 === 2 ? 'w55suvup' : 'w55carup';
++          const hl = key === 'w55bus' ? 5.62 : key === 'w55tuk' ? 1.46 : 2.1, hw = key === 'w55bus' ? 0.95 : key === 'w55tuk' ? 0.36 : 0.62, x0 = i * 132 + (R4() - 0.5) * 84 + k * 37; V.push({ z, dir, v: LV[k], x0, key }); cars.push([z, dir, LV[k], x0, hl, hw]); } });
+         UPONLY.push(cityTraffic(gLs, cars, 660, "the traffic's lamps, seen from a room"));
+         /* (R153 and R137's "real car bodies on the road seen from the rooms") A BODY UNDER EACH OF THOSE CARS' LAMPS: from the ninth and the twelfth floor the road was four
+            lines of lamps with nothing carrying them. The game's own far sedan and SUV cut to under 900 triangles (the street's own cars are 30,000 each and are not drawn from a
+            room), their paint as vertex colours, one instanced mesh a kind, each car in a colour of its own, moved by the city's clock exactly as its lamps are (cityTick) */
+         { const TINT = [[0.8, 0.8, 0.82], [0.12, 0.12, 0.13], [0.86, 0.32, 0.5], [0.5, 0.08, 0.07], [0.88, 0.72, 0.1], [0.36, 0.38, 0.42], [0.1, 0.16, 0.3], [0.66, 0.66, 0.7]];
+-          const L = cars.map(([z, dir, v, x0], i) => ({ z, dir, ve: Math.round(v * 1000 / 660) * 660 / 1000 * dir, x0, key: i % 4 === 2 ? 'w55suvup' : 'w55carup', tint: TINT[(i * 3) % TINT.length] }));
++          const L = V.map(({ z, dir, v, x0, key }, i) => ({ z, dir, ve: Math.round(v * 1000 / 660) * 660 / 1000 * dir, x0, key, tint: TINT[(i * 3) % TINT.length], ry: key === 'w55bus' || key === 'w55tuk' ? (dir > 0 ? Math.PI : 0) : null }));
++          aboveRoad(gLs, L.filter(c => c.ry != null));                                                       // (their noses point to -x in their files)
+           for (const key of ['w55carup', 'w55suvup']) { const mine = L.filter(c => c.key === key); if (!mine.length) continue;
+             many(key, mine.map(c => ({ x: 0, y: GY_ROAD, z: c.z, ry: c.dir > 0 ? -Math.PI / 2 : Math.PI / 2 })), gLs, 0.3, (made) => { for (const im of made) {
+               im.name = "the traffic's bodies, seen from a room"; im.visible = false; im.frustumCulled = false; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+@@ -3960,6 +3970,7 @@
+           runX(X0, X1, (a, b) => boxW(mLine, (a + b) / 2, ty + 0.2, tz + Math.sign(tz - ST.rail) * 1.28, b - a, 0.16, 0.12, SIDES)); }
+         runX(X0, X1, (a, b) => boxW(mConcrete, (a + b) / 2, ty + 0.13, ST.rail, b - a, 0.26, 0.7, SIDES)); }
+       flush(gLs);
++      aboveBuild(ABOVE55.standing);                                                                        // (R153, R156: the roofs, the lanes, the yard, seen from a room)
+       cityMist(gLs, LOB.x, 34, CZ + 72, 1000, 80, 0.13, 0.22, "the city's mist, over the far roofs");
+       cityMist(gLs, LOB.x + 60, 80, CZ + 205, 1700, 190, 0.41, 0.28, "the city's mist, among the blocks");
+       cityMist(gLs, LOB.x - 90, 150, CZ + 450, 2600, 330, 0.77, 0.32, "the city's mist, before the far towers");
 diff -ruN base/b_worldu_above.js above/parts/b_worldu_above.js
 --- base/b_worldu_above.js	1970-01-01 00:00:00.000000000 +0000
-+++ above/parts/b_worldu_above.js	2026-12-23 14:18:01.207320572 +0000
-@@ -0,0 +1,184 @@
++++ above/parts/b_worldu_above.js	2026-12-23 14:19:23.153008190 +0000
+@@ -0,0 +1,192 @@
 +    /* ================================================================ THE STREET AND THE CITY, SEEN FROM THE ROOMS' WINDOWS (23 Dec 2026, R153: "The streets is still too empty
 +       looking, both on ground and the top down view, the buildings are too basic looking, come on do better?"; R156: "You didnt even improve the buildings itself."; R137).
 +       READ FIRST in full-size pictures from both floors: from the ninth floor the two rows were lines of parapets with a black hole behind each (they are fronts only: the street never
@@ -158,7 +255,7 @@ diff -ruN base/b_worldu_above.js above/parts/b_worldu_above.js
 +        for (let k = 0; k < 5; k++) { if (wlh(q * 3.3 + k * 1.9) < 0.18) continue; const px = xa + 0.35 + k * 1.86, h = 1.35 + 0.2 * wlh(k + q * 5.0); quadUV(mCloth[2], [px, ly - h, lz], [px + 1.6, ly - h, lz], [px + 1.6, ly, lz], [px, ly, lz]); } }
 +      /* the staff's motorbikes under a tin roof, the guard's hut by the gate with its light on */
 +      { const sx0 = x0 + 0.6, sx1 = x0 + 9.4, sz0 = z0 + 0.5, sz1 = z0 + 3.1; for (const px of [sx0 + 0.1, sx1 - 0.1]) for (const pz of [sz0 + 0.1, sz1 - 0.1]) bar(mGalv, [px, y, pz], [px, y + 2.3, pz], 0.035, 5);
-+        quad(A.tin, [sx0 - 0.2, y + 2.24, sz1 + 0.35], [sx1 + 0.2, y + 2.24, sz1 + 0.35], [sx1 + 0.2, y + 2.6, sz0 - 0.2], [sx0 - 0.2, y + 2.6, sz0 - 0.2], 0, 0); for (let k = 0; k < 5; k++) bikes.push({ x: sx1 + 0.9 + k * 0.72, y, z: z0 + 1.7, ry: 0.1 * (wlh(k * 3.1) - 0.5) }); }
++        quad(A.tin, [sx0 - 0.2, y + 2.24, sz1 + 0.35], [sx1 + 0.2, y + 2.24, sz1 + 0.35], [sx1 + 0.2, y + 2.6, sz0 - 0.2], [sx0 - 0.2, y + 2.6, sz0 - 0.2], 0, 0); for (let k = 0; k < 5; k++) bikes.push({ x: sx1 + 0.9 + k * 0.72, y, z: z0 + 1.7, ry: 0.1 * (wlh(k * 3.1) - 0.5), s: 0.84 }); }
 +      { const hx = LOB.x - 11.4, hz = z0 + 1.5; boxW(mStonePale, hx, y + 1.2, hz, 1.7, 2.4, 1.9, 63 & ~48); boxW(A.roof, hx, y + 2.46, hz, 2.1, 0.12, 2.3, G); quadPart(mRoom, [hx + 0.862, y + 0.95, hz + 0.6], [hx + 0.862, y + 0.95, hz - 0.6], [hx + 0.862, y + 1.95, hz - 0.6], [hx + 0.862, y + 1.95, hz + 0.6], roomCell(hz - 0.6, hz + 0.6, 1.0, 9.7)); ABOVE55.pools.push([hx + 2.0, y + 0.03, hz, 3.0]); }
 +      /* two lamps on their poles, the light they lay */
 +      for (const [lx, lz] of [[LOB.x + 4.5, z1 - 11.0], [x0 + 12.5, z1 - 13.0]]) { lathe(mGalv, [[0.0, 0], [0.1, 0], [0.09, 0.5], [0.055, 5.6], [0.0, 5.65]], lx, y, lz, 8); bar(mGalv, [lx, 5.4, lz], [lx, 5.62, lz + 1.0], 0.035, 5); boxW(mSodium, lx, 5.58, lz + 1.1, 0.2, 0.05, 0.42, 63); ABOVE55.lamps.push([lx, 5.55, lz + 1.1, 0.55, 1.0, 0.62, 0.28, 0, 0]); ABOVE55.pools.push([lx, y + 0.03, lz + 1.1, 11.0]); }
@@ -168,9 +265,17 @@ diff -ruN base/b_worldu_above.js above/parts/b_worldu_above.js
 +    function aboveKerb(parent, bikes) {
 +      const z0 = ST.drive[1] - 1.05, carts = [];
 +      for (const px of [-144.2, -109.5, -71, -47.5, -20.4, 19.6]) { carts.push({ x: LOB.x + px, y: GY_DRIVE, z: z0, ry: Math.PI }); if (px < -21) { ABOVE55.lamps.push([LOB.x + px - 0.1, GY_DRIVE + 1.66, z0 + 0.1, 0.32, 1.0, 0.8, 0.5, 0, 0]); ABOVE55.pools.push([LOB.x + px, GY_DRIVE + 0.03, z0, 4.4]); } }
-+      for (const px of ABOVE55.bikesAt || [16.2, 17.45, 18.7, 28.6, 29.5, 33.4, -59.0, -60.1, -61.0, -84.6, -85.6, -96.2]) bikes.push({ x: LOB.x + px, y: GY_DRIVE, z: ST.drive[1] - 1.1, ry: 0.12 * (wlh(px) - 0.5) });
++      for (const [px, a] of [[-152.6, 0.35], [-151.7, 0.28], [-150.6, 0.42], [-127.0, 0.3], [-126.0, 0.38], [-93.0, 0.33], [-92.1, 0.24], [-60.0, 0.4], [-59.0, 0.31], [16.2, -0.4], [17.45, -0.36], [18.7, -0.42], [20.0, -0.38], [28.6, -0.42], [29.5, -0.35], [33.4, -0.46]]) bikes.push({ x: LOB.x + px, y: GY_DRIVE, z: z0, ry: a, s: 0.84 });      // (the street's own places)
 +      const kit = (key, L, name) => { if (!L.length) return; if (!have(key)) { waiting.add(key); return; } many(key, L, parent, 0.3, (made) => { for (const im of made) { im.name = name; im.frustumCulled = false; im.receiveShadow = false; } }); };
 +      kit('w55cartup', carts, "the noodle carts, seen from a room"); kit('w55motoup', bikes, 'the parked motorbikes, seen from a room');
++    }
++    /* the bus and the tuk-tuks among the cars: their files' far bodies alone, one instanced mesh a kind, moved by the city's clock with the cars (cityTick, CARS55) */
++    function aboveRoad(parent, list) {
++      const by = {}; for (const c of list) (by[c.key] = by[c.key] || []).push(c);
++      for (const key in by) { const L = by[key]; if (!have(key)) { waiting.add(key); continue; }
++        parseOnce(key).then(({ scene: src }) => { if (!alive) return; src.updateMatrixWorld(true); let far = null; src.traverse(o => { if (o.isMesh && /_far$/.test(o.name)) far = o; }); if (!far) return;
++          const mat = far.material.clone(); mats.push(mat); bronzeLift({ material: mat }); const im = new THREE.InstancedMesh(far.geometry, mat, L.length); im.name = "the traffic's " + key.slice(3) + ', seen from a room'; im.visible = upW != null; im.frustumCulled = false; im.castShadow = im.receiveShadow = false;
++          im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); parent.add(im); owned.push(im); UPONLY.push(im); CARS55.sets.push({ im, cars: L, base: far.matrixWorld.clone() }); }); }
 +    }
 +    /* THE LOT: called once by the city's block (b_world.js), after the blocks stand; `standing` the lists of what stands already */
 +    function aboveBuild(standing) {

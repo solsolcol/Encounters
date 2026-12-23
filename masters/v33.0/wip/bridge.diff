@@ -1,7 +1,7 @@
 diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 --- base/c_zzbridge.js	1970-01-01 00:00:00.000000000 +0000
-+++ bridge/parts/c_zzbridge.js	2026-12-23 14:15:58.449219340 +0000
-@@ -0,0 +1,296 @@
++++ bridge/parts/c_zzbridge.js	2026-12-23 14:24:07.321297209 +0000
+@@ -0,0 +1,322 @@
 +    /* ================================================================ THE BRIDGE INTO SEASON 2, ITS PICTURE: "THROUGH THE MIRROR" (masters/v33.0/parts/c_zzbridge.js; its clock, its
 +       cues and THE SWITCH THAT IS OFF: y_zbridge.js). Chad, 22 Dec 2026 (R121 of docs/V33.0-E5C5-PLAN.md): "I want the player to go straight into season 2 ... Think about a cool way to
 +       bridge into season 2 that is impressive and exciting with cool effects and sound effects and music." The design: docs/V34.0-S2-BRIDGE.md.
@@ -13,7 +13,7 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +    /* the panes: each chapter's own numbers, written by season.py from the pictures themselves: [chapter, the nearest thing in its picture and the farthest kept (metres), the tangent of half its
 +       lens, its middle colour]; in the order the flight meets them, newest first */
 +    //@@SEASON
-+    const SEASON55 = [];
++    const SEASON55 = [['e5c5', 0.491, 80.0, 0.5696, 0.339, 0.295, 0.207], ['e5c4', 0.506, 6.73, 0.5696, 0.202, 0.252, 0.241], ['e5c3', 0.472, 80.0, 0.5696, 0.529, 0.414, 0.348], ['e5c2', 0.81, 80.0, 0.5696, 0.066, 0.085, 0.101], ['e5c1', 2.861, 80.0, 0.5696, 0.058, 0.069, 0.067], ['e4c5', 0.45, 1.35, 0.5696, 0.594, 0.558, 0.497], ['e4c4', 1.769, 80.0, 0.5696, 0.201, 0.097, 0.077], ['e4c3', 0.491, 80.0, 0.5696, 0.339, 0.295, 0.207], ['e4c2', 0.506, 6.73, 0.5696, 0.202, 0.252, 0.241], ['e4c1', 0.472, 80.0, 0.5696, 0.529, 0.414, 0.348], ['e3c5', 0.81, 80.0, 0.5696, 0.066, 0.085, 0.101], ['e3c4', 2.861, 80.0, 0.5696, 0.058, 0.069, 0.067], ['e3c3', 0.45, 1.35, 0.5696, 0.594, 0.558, 0.497], ['e3c2', 1.769, 80.0, 0.5696, 0.201, 0.097, 0.077], ['e3c1', 0.491, 80.0, 0.5696, 0.339, 0.295, 0.207], ['e2c5', 0.506, 6.73, 0.5696, 0.202, 0.252, 0.241], ['e2c4', 0.472, 80.0, 0.5696, 0.529, 0.414, 0.348], ['e2c3', 0.81, 80.0, 0.5696, 0.066, 0.085, 0.101], ['e2c2', 2.861, 80.0, 0.5696, 0.058, 0.069, 0.067], ['e2c1', 0.45, 1.35, 0.5696, 0.594, 0.558, 0.497], ['ch5', 1.769, 80.0, 0.5696, 0.201, 0.097, 0.077], ['ch4', 0.491, 80.0, 0.5696, 0.339, 0.295, 0.207], ['ch3', 0.506, 6.73, 0.5696, 0.202, 0.252, 0.241], ['ch2', 0.472, 80.0, 0.5696, 0.529, 0.414, 0.348], ['ch1', 1.769, 80.0, 0.5696, 0.201, 0.097, 0.077]];
 +    //@@SEASONEND
 +    /* a smooth curve through [time, value] points that never overshoots them (Fritsch and Carlson's slopes) */
 +    function brCurve(K) {
@@ -52,9 +52,14 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +        const wx = R.nar ? 0.60 : 1.50, wy = R.nar ? 0.60 : 0.20, tx = R.nar ? 0.86 : 1.75, ty = R.nar ? 1.45 : 1.18;
 +        const ox = last ? 0 : (side * wx) * (1 - tun) + Math.cos(th) * tx * tun, oy = last ? 0 : ((i % 4 < 2 ? 1 : -1) * wy + 0.06) * (1 - tun) + (Math.sin(th) * ty) * tun;
 +        const h = last ? (R.nar ? 3.6 : 2.3) : (R.nar ? 0.80 + 0.35 * u : 1.10 + 0.45 * u), d = Math.hypot(ox, oy) || 1;
-+        out.push({ i, t, gap: st, x: R.X(t) + ox, y: R.Y(t) + oy, z: R.Z(t), w: h * 16 / 9, h, ry: last ? 0 : -Math.atan2(ox, 2.1) * (R.nar ? 0.8 : 1.0), rx: last ? 0 : Math.atan2(oy, 3.2) * 0.8, rz: last ? 0 : tun * 0.10 * Math.sin(th * 2.0), ox, oy, d });
++        out.push({ i, cell: i, lum: 1, t, gap: st, x: R.X(t) + ox, y: R.Y(t) + oy, z: R.Z(t), w: h * 16 / 9, h, ry: last ? 0 : -Math.atan2(ox, 2.1) * (R.nar ? 0.8 : 1.0), rx: last ? 0 : Math.atan2(oy, 3.2) * 0.8, rz: last ? 0 : tun * 0.10 * Math.sin(th * 2.0), ox, oy, d });
 +        t += st; st *= r; }
 +      out[n - 1].t = T.burn; out[n - 1].z = R.Z(T.burn);
++      /* and from the tenth on, others of the season hung round each of them, more and more, so that the way closes into a tunnel of them */
++      const rr = rng(55719), tx = R.nar ? 0.90 : 1.80, ty = R.nar ? 1.45 : 1.22;
++      for (let i = 9; i < n - 1; i++) { const p = out[i], m = i < 11 ? 1 : i < 14 ? 2 : i < 18 ? 3 : 4, a0b = Math.atan2(p.oy, p.ox);
++        for (let j = 1; j <= m; j++) { const a = a0b + j * 6.28318 / (m + 1) + (rr() - 0.5) * 0.55, k = 1.06 + 0.34 * rr(), ox = Math.cos(a) * tx * k, oy = Math.sin(a) * ty * k, h = p.h * (0.62 + 0.34 * rr());
++          out.push({ i, cell: (i + 7 * j + 4) % 24, lum: 0.62, t: p.t, gap: p.gap, x: R.X(p.t) + ox, y: R.Y(p.t) + oy, z: p.z + (rr() - 0.5) * 1.6, w: h * 16 / 9, h, ry: -Math.atan2(ox, 2.1) * (R.nar ? 0.8 : 1.0), rx: Math.atan2(oy, 3.2) * 0.8, rz: 0.14 * (rr() - 0.5), ox, oy, d: 1, extra: true }); } }
 +      return out;
 +    }
 +    const BRNOISE = 'float bh(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }\n'
@@ -86,12 +91,12 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +        quad2([-e, e, 0], [e, e, 0], [e, e, -1], [-e, e, -1], 1); quad2([-e, -e, -1], [e, -e, -1], [e, -e, 0], [-e, -e, 0], 1); quad2([e, -e, 0], [e, -e, -1], [e, e, -1], [e, e, 0], 1); quad2([-e, -e, -1], [-e, -e, 0], [-e, e, 0], [-e, e, -1], 1);
 +        g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('aF', new THREE.Float32BufferAttribute(Fa, 1));
 +        const n = PN.length, A = new Float32Array(n * 4), Bz = new Float32Array(n * 4), C = new Float32Array(n * 4), D = new Float32Array(n * 4);
-+        PN.forEach((p, i) => { const S = SEASON55[i] || ['', 1.2, 60, 0.55, 0.3, 0.3, 0.32]; A.set([p.x, p.y, p.z, i], i * 4); Bz.set([p.ry, p.rx, p.rz, S[3]], i * 4); C.set([p.w, p.h, S[1], S[2]], i * 4); D.set([S[4], S[5], S[6], i === n - 1 ? 1 : 0], i * 4); });
++        PN.forEach((p, i) => { const S = SEASON55[p.cell] || ['', 1.2, 60, 0.55, 0.3, 0.3, 0.32]; A.set([p.x, p.y, p.z, p.cell], i * 4); Bz.set([p.ry, p.rx, p.rz, S[3]], i * 4); C.set([p.w, p.h, S[1], S[2]], i * 4); D.set([S[4], S[5], S[6], p.lum], i * 4); });
 +        g.setAttribute('iA', new THREE.InstancedBufferAttribute(A, 4)); g.setAttribute('iB', new THREE.InstancedBufferAttribute(Bz, 4)); g.setAttribute('iC', new THREE.InstancedBufferAttribute(C, 4)); g.setAttribute('iD', new THREE.InstancedBufferAttribute(D, 4));
 +        const m = keep(new THREE.ShaderMaterial({ uniforms: Object.assign({}, U, { uFlip: { value: flip ? 1 : 0 } }), side: THREE.DoubleSide, fog: false, toneMapped: false, transparent: flip, depthWrite: !flip,
 +          vertexShader: ['attribute float aF; attribute vec4 iA, iB, iC, iD; uniform vec3 uEye; uniform float uFlip, uWater, uT; varying vec3 vP, vE, vW; varying float vF, vI, vTan, vD; varying vec4 vC, vAv;',
 +            'mat3 ry(float a) { float c = cos(a), s = sin(a); return mat3(c, 0.0, -s, 0.0, 1.0, 0.0, s, 0.0, c); } mat3 rx(float a) { float c = cos(a), s = sin(a); return mat3(1.0, 0.0, 0.0, 0.0, c, s, 0.0, -s, c); } mat3 rz(float a) { float c = cos(a), s = sin(a); return mat3(c, s, 0.0, -s, c, 0.0, 0.0, 0.0, 1.0); }',
-+            'void main() { vec3 p = vec3(position.xy * iC.xy, position.z * 0.016); float sw = sin(uT * 0.55 + iA.w * 1.7) * 0.012 * (1.0 - iD.w); mat3 M = ry(iB.x + sw) * rx(iB.y) * rz(iB.z + sw * 0.6); vec3 w = iA.xyz + M * p;',
++            'void main() { vec3 p = vec3(position.xy * iC.xy, position.z * 0.016); float sw = sin(uT * 0.55 + iA.w * 1.7 + iA.x) * 0.012 * step(iA.w, 23.5); mat3 M = ry(iB.x + sw) * rx(iB.y) * rz(iB.z + sw * 0.6); vec3 w = iA.xyz + M * p;',
 +            '  vec3 e = uEye; if (uFlip > 0.5) e.y = 2.0 * uWater - e.y; vE = transpose(M) * (e - iA.xyz); vP = p; vF = aF; vI = iA.w; vTan = iB.w; vC = iC; vAv = iD; vD = distance(e, iA.xyz);',
 +            '  if (uFlip > 0.5) w.y = 2.0 * uWater - w.y; vW = w; gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.0); }'].join('\n'),
 +          fragmentShader: ['uniform sampler2D tAt; uniform float uHave, uT, uFlip, uWater; varying vec3 vP, vE, vW; varying float vF, vI, vTan, vD; varying vec4 vC, vAv;', BRNOISE,
@@ -103,38 +108,58 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +            '  vec3 av = vAv.rgb;',
 +            '  if (vF > 1.5 || (vF < 0.5 && vE.z < 0.0)) { gl_FragColor = vec4(av * 0.05 * fogk, 1.0); return; }',
 +            '  if (vF > 0.5) { gl_FragColor = vec4((vec3(0.30, 0.42, 0.46) * 0.55 + av * 0.9) * fogk * wake * (uFlip > 0.5 ? 0.35 : 1.0), 1.0); return; }',
-+            '  vec3 d = vP - vE; vec2 sl = d.xy / max(-d.z, 0.03); float bev = 1.0 - smoothstep(0.0, 0.032, eb);',
-+            '  vec2 bn2 = ed.x < ed.y ? vec2(sign(vP.x), 0.0) : vec2(0.0, sign(vP.y)); sl += bn2 * bev * -0.5;',
++            '  float D0 = 0.5 * vC.y / vTan; vec3 d = vP - vE; vec2 s0 = vP.xy / D0, ds = d.xy / max(-d.z, 0.03) - s0; ds *= 0.66 / (1.0 + 0.75 * length(ds)); vec2 sl = s0 + ds; float bev = 1.0 - smoothstep(0.0, 0.032, eb);',
++            '  vec2 bn2 = ed.x < ed.y ? vec2(sign(vP.x), 0.0) : vec2(0.0, sign(vP.y)); sl += bn2 * bev * -0.35;',
 +            '  vec2 uv = vP.xy / vC.xy + 0.5; vec3 col = av;',
-+            '  if (uHave > 0.5) { vec2 c = cellOf(vI), fr = vec2(16.0 / 9.0, 1.0) * vTan * 2.0; float D0 = 0.5 * vC.y / vTan, zn = vC.z, zf = vC.w, s = D0 / zn, iN = 1.0 / zn, iF = 1.0 / zf;',
++            '  if (uHave > 0.5) { vec2 c = cellOf(vI), fr = vec2(16.0 / 9.0, 1.0) * vTan * 2.0; float zn = vC.z, zf = vC.w, s = D0 / zn, iN = 1.0 / zn, iF = 1.0 / zf;',
 +            '    vec2 dx = dFdx(uv) * vec2(512.0, 288.0), dy = dFdy(uv) * vec2(512.0, 288.0); float lod = clamp(0.5 * log2(max(dot(dx, dx), dot(dy, dy))), 0.0, 3.6);',
-+            '    vec2 hit = uv; if (uFlip < 0.5) { float pi = iN, pg = -1.0; vec2 pu = uv; bool done = false;',
-+            '      for (int k = 0; k < 14; k++) { float f = (float(k) + 1.0) / 14.0, ip = mix(iN, iF, f), zp = 1.0 / ip; vec2 xy = vP.xy + sl * (zp * s - D0), u = xy / (s * zp * fr) + 0.5; float is = mix(iF, iN, depthAt(u, c)), g = is - ip;',
-+            '        if (g >= 0.0 && !done) { float w = clamp(-pg / max(g - pg, 1e-5), 0.0, 1.0); hit = mix(pu, u, k == 0 ? 1.0 : w); done = true; } if (!done) { pg = g; pu = u; pi = ip; hit = u; } } }',
++            '    vec2 hit = uv; if (uFlip < 0.5) { float a = iN, b = iF; int NS = vD > 9.0 ? 8 : 18; for (int k = 0; k < 18; k++) { if (k >= NS) break; float ip = mix(iN, iF, (float(k) + 1.0) / float(NS)), zp = 1.0 / ip; vec2 u = (vP.xy + sl * (zp * s - D0)) / (s * zp * fr) + 0.5; if (mix(iF, iN, depthAt(u, c)) >= ip) { b = ip; break; } a = ip; }',
++            '      for (int k = 0; k < 6; k++) { float ip = 0.5 * (a + b), zp = 1.0 / ip; vec2 u = (vP.xy + sl * (zp * s - D0)) / (s * zp * fr) + 0.5; if (mix(iF, iN, depthAt(u, c)) >= ip) b = ip; else a = ip; } float zp = 1.0 / b; hit = (vP.xy + sl * (zp * s - D0)) / (s * zp * fr) + 0.5; }',
 +            '    else hit += vec2(sin(vW.y * 11.0 + vW.x * 4.0 + uT * 1.9), 0.0) * 0.010;',
 +            '    float o = max(abs(hit.x - 0.5), abs(hit.y - 0.5)); col = colAt(hit, c, lod) * (1.0 - 0.85 * smoothstep(0.5, 0.66, o));',
-+            '    float fl = 0.94 + 0.09 * bn(vec2(uT * 2.3, vI * 7.7)) - 0.03; if (vAv.a > 0.5) fl = 0.86 + 0.34 * bn(vec2(uT * 7.0, 3.3)); col *= fl * 1.22; }',
++            '    float fl = 0.94 + 0.09 * bn(vec2(uT * 2.3, vI * 7.7)) - 0.03; if (vI > 23.5) fl = 0.86 + 0.34 * bn(vec2(uT * 7.0, 3.3)); col *= fl * 1.18 * vAv.a; }',
 +            '  float cth = clamp(normalize(-d).z, 0.0, 1.0), fr2 = pow(1.0 - cth, 4.0);',
 +            '  float st = abs(fract((vP.x + vP.y * 0.55 - vE.x * 0.42) * 0.36 + 0.13) - 0.5); col += vec3(0.62, 0.74, 0.86) * (0.030 * smoothstep(0.10, 0.0, st) + 0.16 * fr2);',
 +            '  col += (vec3(0.66, 0.80, 0.90) * 0.55 + av * 1.2) * (1.0 - smoothstep(0.0, 0.007, eb)) * 0.9 + vec3(0.5, 0.62, 0.7) * bev * 0.035;',
-+            '  col *= wake * fogk; if (uFlip > 0.5) { float dp = uWater - vW.y; col *= 0.62 * exp(-dp * 0.20); gl_FragColor = vec4(col, 1.0); } else gl_FragColor = vec4(col, 1.0); }'].join('\n') }));
++            '  col *= wake * fogk; if (uFlip > 0.5) { float dp = uWater - vW.y; col *= 0.80 * exp(-dp * 0.13); gl_FragColor = vec4(col, 1.0); } else gl_FragColor = vec4(col, 1.0); }'].join('\n') }));
 +        const q = new THREE.Mesh(g, m); q.frustumCulled = false; q.renderOrder = flip ? 0 : 3; SC.add(q); return q; };
 +      pane(true); pane(false);
 +      /* ---- each pane's light in the air behind it */
 +      { const g = keep(new THREE.InstancedBufferGeometry()); g.setAttribute('position', new THREE.Float32BufferAttribute([-0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0], 3));
-+        const n = PN.length, A = new Float32Array(n * 4), C = new Float32Array(n * 4); PN.forEach((p, i) => { const S = SEASON55[i] || ['', 1.2, 60, 0.55, 0.3, 0.3, 0.32]; A.set([p.x, p.y, p.z - 0.22, p.h], i * 4); C.set([S[4], S[5], S[6], p.w], i * 4); });
++        const n = PN.length, A = new Float32Array(n * 4), C = new Float32Array(n * 4); PN.forEach((p, i) => { const S = SEASON55[p.cell] || ['', 1.2, 60, 0.55, 0.3, 0.3, 0.32]; A.set([p.x, p.y, p.z - 0.22, p.h], i * 4); C.set([S[4] * p.lum, S[5] * p.lum, S[6] * p.lum, p.w], i * 4); });
 +        g.setAttribute('iA', new THREE.InstancedBufferAttribute(A, 4)); g.setAttribute('iC', new THREE.InstancedBufferAttribute(C, 4));
-+        const m = keep(new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false,
-+          vertexShader: 'attribute vec4 iA, iC; uniform vec3 uEye; varying vec2 vQ; varying vec3 vC; void main() { vQ = position.xy * 2.0; float d = distance(uEye, iA.xyz); vC = iC.rgb * exp(-d * d / 2300.0) * mix(0.35, 1.0, smoothstep(30.0, 6.0, d)); vec4 v = viewMatrix * vec4(iA.xyz, 1.0); v.xy += position.xy * vec2(iC.a, iA.w) * vec2(2.3, 2.7); gl_Position = projectionMatrix * v; }',
-+          fragmentShader: 'varying vec2 vQ; varying vec3 vC; void main() { float r = length(vQ), a = pow(max(0.0, 1.0 - r), 2.2); gl_FragColor = vec4(vC * a * 0.55, 1.0); }' }));
-+        const q = new THREE.Mesh(g, m); q.frustumCulled = false; q.renderOrder = 2; SC.add(q); }
++        for (const flip of [1, 0]) { const m = keep(new THREE.ShaderMaterial({ uniforms: Object.assign({}, U, { uFlip: { value: flip } }), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false,
++          vertexShader: 'attribute vec4 iA, iC; uniform vec3 uEye; uniform float uFlip, uWater; varying vec2 vQ; varying vec3 vC; void main() { vQ = position.xy * 2.0; float d = distance(uEye, iA.xyz); vC = iC.rgb * exp(-d * d / 2300.0) * mix(0.35, 1.0, smoothstep(30.0, 6.0, d)) * mix(1.0, 0.7, uFlip); vec3 c = iA.xyz; if (uFlip > 0.5) c.y = 2.0 * uWater - c.y; vec4 v = viewMatrix * vec4(c, 1.0); v.xy += position.xy * vec2(iC.a, iA.w) * vec2(2.3, 2.7 + 1.6 * uFlip); gl_Position = projectionMatrix * v; }',
++          fragmentShader: 'varying vec2 vQ; varying vec3 vC; void main() { float r = length(vQ), a = pow(max(0.0, 1.0 - r), 2.2); gl_FragColor = vec4(vC * a * 0.50, 1.0); }' }));
++          const q = new THREE.Mesh(g, m); q.frustumCulled = false; q.renderOrder = flip ? 0.5 : 2; SC.add(q); } }
++      /* ---- THE FIRST FIRE OF ALL, a long way off, from the moment the glass opens: one warm star low over the water where the way goes, and its road of light on the water */
++      { const g = keep(new THREE.PlaneGeometry(1, 1)), L = PN[24];
++        for (const flip of [1, 0]) { const m = keep(new THREE.ShaderMaterial({ uniforms: Object.assign({}, U, { uFlip: { value: flip }, uAt: { value: new V3(L.x, L.y, L.z - 0.5) } }), transparent: true, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending, fog: false, toneMapped: false,
++          vertexShader: 'uniform vec3 uEye, uAt; uniform float uFlip, uWater; varying vec2 vQ; varying float vD; void main() { vQ = position.xy * 2.0; vD = distance(uEye, uAt); vec3 c = uAt; if (uFlip > 0.5) c.y = 2.0 * uWater - c.y; vec4 v = viewMatrix * vec4(c, 1.0); float s = 3.2 + vD * 0.085; v.xy += position.xy * s * mix(vec2(1.0), vec2(0.55, 2.6), uFlip); gl_Position = projectionMatrix * v; }',
++          fragmentShader: ['uniform float uT, uFlip; varying vec2 vQ; varying float vD;', BRNOISE, 'void main() { float r = length(vQ), f = 0.82 + 0.36 * bn(vec2(uT * 6.0, 1.7)); float core = exp(-r * r * mix(26.0, 60.0, smoothstep(10.0, 90.0, vD))), halo = pow(max(0.0, 1.0 - r), 2.6); vec3 c = vec3(1.0, 0.50, 0.17) * halo * 0.34 + vec3(1.0, 0.78, 0.46) * core * 0.95; gl_FragColor = vec4(c * f * mix(1.0, 0.55, uFlip) * smoothstep(1.5, 9.0, vD), 1.0); }'].join('\n') }));
++          const q = new THREE.Mesh(g, m); q.frustumCulled = false; q.renderOrder = flip ? 0.6 : 2.5; SC.add(q); } }
++      /* ---- THE MIRROR'S BROKEN PIECES: what fell from it that night, hung in the dark all along the way, turning; each still holds a scrap of one of the pictures and flashes as it turns */
++      { const V = [], K = []; for (let i = 0; i < 5; i++) { const a = i / 5, b = (i + 1) / 5; V.push(0, 0, 0, Math.cos(a * 6.28318), Math.sin(a * 6.28318), 0, Math.cos(b * 6.28318), Math.sin(b * 6.28318), 0); K.push(-1, i, (i + 1) % 5); }
++        const g = keep(new THREE.InstancedBufferGeometry()); g.setAttribute('position', new THREE.Float32BufferAttribute(V, 3)); g.setAttribute('aK', new THREE.Float32BufferAttribute(K, 1));
++        const n = 700, A = new Float32Array(n * 4), Q = new Float32Array(n * 4), rr = rng(55737); for (let i = 0; i < n; i++) { const t = T.cross - 0.2 + (T.burn - T.cross - 0.1) * Math.pow(rr(), 0.86), a = rr() * 6.28318, rad = 0.62 + 2.9 * Math.pow(rr(), 1.4), y = R.Y(t) + Math.sin(a) * rad * (R.nar ? 1.0 : 0.62);
++          A.set([R.X(t) + Math.cos(a) * rad * (R.nar ? 0.7 : 1.05), Math.max(-1.25, y), R.Z(t), 0.018 + 0.105 * Math.pow(rr(), 2.4)], i * 4); Q.set([Math.floor(rr() * 25), rr(), rr(), rr()], i * 4); }
++        g.setAttribute('iA', new THREE.InstancedBufferAttribute(A, 4)); g.setAttribute('iR', new THREE.InstancedBufferAttribute(Q, 4)); g.instanceCount = n;
++        const m = keep(new THREE.ShaderMaterial({ uniforms: U, side: THREE.DoubleSide, fog: false, toneMapped: false,
++          vertexShader: ['attribute float aK; attribute vec4 iA, iR; uniform vec3 uEye; uniform float uT; varying vec2 vU; varying vec3 vL; varying float vI, vK, vD;',
++            'float hh(float x) { return fract(sin(x * 91.73) * 43758.5453); }', 'void main() { float r = aK < 0.0 ? 0.0 : 0.45 + 0.75 * hh(iR.w * 13.1 + aK * 3.7); vec3 p = vec3(position.xy * vec2(1.0, 0.62) * r, 0.0) * iA.w; vK = aK < 0.0 ? 0.0 : 1.0; vU = clamp(vec2(0.18 + 0.64 * iR.y, 0.18 + 0.64 * iR.z) + p.xy * vec2(0.9, 1.6), 0.02, 0.98); vI = iR.x;',
++            '  float a = iR.w * 40.0 + uT * (0.22 + iR.y * 0.75), b = iR.z * 30.0 + uT * (0.18 + iR.w * 0.6), ca = cos(a), sa = sin(a), cb = cos(b), sb = sin(b); p = vec3(p.x, p.y * cb, p.y * sb); p = vec3(p.x * ca + p.z * sa, p.y, -p.x * sa + p.z * ca); vec3 n = vec3(cb == 0.0 ? 0.0 : -sb * 0.0 + sa * cb, -sb, ca * cb);',
++            '  vec3 w = iA.xyz + p + vec3(0.0, 0.03 * sin(uT * 0.7 + iR.w * 20.0), 0.0), v = normalize(uEye - w); vD = distance(uEye, w); float f = abs(dot(n, v)); vec3 h = reflect(-v, n); float g1 = pow(max(dot(h, normalize(vec3(0.25, 0.35, -0.9))), 0.0), 40.0), g2 = pow(max(dot(h, normalize(vec3(-0.6, 0.2, 0.77))), 0.0), 60.0);',
++            '  vL = vec3(0.30 + 0.70 * f, g1 + g2, 0.0); vL *= exp(-vD * vD / 900.0) * smoothstep(0.22, 0.55, vD); gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.0); }'].join('\n'),
++          fragmentShader: ['uniform sampler2D tAt; uniform float uHave; varying vec2 vU; varying vec3 vL; varying float vI, vK, vD;', 'void main() { vec3 c = vec3(0.10, 0.13, 0.16); if (uHave > 0.5) { vec2 ce = vec2(mod(vI + 0.01, 5.0), floor((vI + 0.01) / 5.0)); ce.x = floor(ce.x); c = textureLod(tAt, (ce * vec2(512.0, 288.0) + vec2(vU.x * 512.0, (1.0 - vU.y) * 288.0)) / vec2(2560.0, 2160.0), 1.5).rgb; }',
++            '  c = c * vL.x * 0.95 + vec3(0.70, 0.84, 1.0) * vL.y * 1.5; c += vec3(0.45, 0.60, 0.70) * smoothstep(0.90, 0.99, vK) * vL.x * 0.45; gl_FragColor = vec4(c, 1.0); }'].join('\n') }));
++        const q = new THREE.Mesh(g, m); q.frustumCulled = false; q.renderOrder = 4; SC.add(q); }
 +      /* ---- THE BLACK WATER: what hangs over it seen in it, more the lower one looks along it; a breath of light where it meets the dark */
 +      { const g = keep(new THREE.PlaneGeometry(260, 360)); g.rotateX(-Math.PI / 2); const m = keep(new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, fog: false, toneMapped: false,
 +          vertexShader: 'varying vec3 vW; void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
 +          fragmentShader: ['uniform vec3 uEye; uniform float uT; varying vec3 vW;', BRNOISE, 'void main() { vec3 v = uEye - vW; float L = length(v), ct = clamp(v.y / L, 0.0, 1.0);',
 +            '  float rp = bn(vW.xz * vec2(2.2, 0.9) + vec2(uT * 0.35, uT * 0.12)) + 0.5 * bn(vW.xz * vec2(6.0, 2.4) - vec2(uT * 0.5, 0.0)) - 0.75; ct = clamp(ct + rp * 0.05, 0.0, 1.0);',
-+            '  float re = 0.05 + 0.95 * pow(1.0 - ct, 3.2); float far = exp(-L * L / 3200.0); vec3 c = vec3(0.0035, 0.0065, 0.011) + vec3(0.010, 0.018, 0.030) * pow(1.0 - ct, 8.0) * (0.6 + 0.5 * rp);',
-+            '  gl_FragColor = vec4(c * (0.35 + 0.65 * far), 1.0 - re * 0.92 * far); }'].join('\n') }));
++            '  float re = 0.34 + 0.66 * pow(1.0 - ct, 2.2); float far = exp(-L * L / 3200.0); vec3 c = vec3(0.0035, 0.0065, 0.011) + vec3(0.010, 0.018, 0.030) * pow(1.0 - ct, 8.0) * (0.6 + 0.5 * rp);',
++            '  gl_FragColor = vec4(c * (0.35 + 0.65 * far), 1.0 - re * 0.96 * (0.25 + 0.75 * far)); }'].join('\n') }));
 +        const q = new THREE.Mesh(g, m); q.position.set(0, -1.35, -120); q.renderOrder = 1; q.frustumCulled = false; SC.add(q); U.uWater.value = -1.35; mine.water = q; }
 +      { const g = keep(new THREE.PlaneGeometry(420, 90)), m = keep(new THREE.ShaderMaterial({ uniforms: U, depthWrite: false, fog: false, toneMapped: false, vertexShader: 'varying vec2 vQ; void main() { vQ = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
 +          fragmentShader: 'uniform float uPhone; varying vec2 vQ; void main() { float y = vQ.y; vec3 c = vec3(0.020, 0.034, 0.055) * exp(-abs(y) / 5.5) + vec3(0.006, 0.010, 0.018) * exp(-abs(y) / 26.0); gl_FragColor = vec4(c * (1.0 - uPhone) * exp(-vQ.x * vQ.x / 16000.0), 1.0); }' }));
@@ -150,7 +175,7 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +            '  gl_Position = vec4(q / uPx * A.w, A.z, A.w); }'].join('\n'),
 +          fragmentShader: 'uniform vec3 uC; varying vec2 vQ; varying float vA; void main() { float r = length(vec2(vQ.x, max(0.0, abs(vQ.y) - 0.0) * 0.9)); float k = pow(max(0.0, 1.0 - r), 1.6); gl_FragColor = vec4(uC * k * vA, 1.0); }' }));
 +        const q = new THREE.Mesh(g, m); q.frustumCulled = false; q.renderOrder = 6; SC.add(q); return m; };
-+      const dustM = fly(620, [7, 5, 22], '  vec3 q = iR.xyz * uBox + vec3(sin(uT * 0.21 + iR.w * 40.0), sin(uT * 0.17 + iR.x * 50.0), 0.0) * 0.12; vec3 o = uEye + vec3(0.0, 0.0, -uBox.z * 0.5 + 1.2); p = o + mod(q - o, uBox) - 0.5 * uBox; if (p.y < -1.3) a = 0.0; a *= uDust * (0.35 + 0.65 * iR.w);', [0.42, 0.50, 0.60], 2.1);
++      const dustM = fly(620, [7, 5, 22], '  vec3 q0 = iR.xyz * uBox + vec3(sin(uT * 0.21 + iR.w * 40.0), sin(uT * 0.17 + iR.x * 50.0), 0.0) * 0.12; vec3 o = uEye + vec3(0.0, 0.0, -uBox.z * 0.5 + 1.2); p = o + mod(q0 - o, uBox) - 0.5 * uBox; if (p.y < -1.3) a = 0.0; a *= uDust * (0.35 + 0.65 * iR.w);', [0.62, 0.74, 0.90], 3.0);
 +      const zB = R.Z(T.burn), xB = R.X(T.burn), yB = R.Y(T.burn);
 +      const embM = fly(90, [1, 1, 1], '  float age = uEmber * (0.55 + 0.9 * iR.w); p = vec3(' + xB.toFixed(3) + ', ' + yB.toFixed(3) + ', ' + zB.toFixed(3) + ') + vec3((iR.x - 0.5) * 3.4 + 0.35 * sin(age * 2.2 + iR.w * 30.0), (iR.y - 0.5) * 2.2 + 0.42 * age + 0.2 * sin(age * 3.1 + iR.x * 20.0), -0.6 - iR.z * 6.5); a = step(0.001, uEmber) * smoothstep(4.6, 0.6, age) * (0.55 + 0.45 * sin(age * 11.0 + iR.y * 40.0)); L = uStreak * 0.7;', [1.5, 0.52, 0.16], 3.4);
 +
@@ -202,16 +227,16 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +          'void main() { vec2 g = brRings(vL); vec4 u = vU; u.xy += g * 0.034 * u.w; vec3 b = texture2DProj(tDiffuse, u).rgb, m = vec3(ov(b.r, tint.r), ov(b.g, tint.g), ov(b.b, tint.b)) * dim;',
 +          '#ifdef TONE_MAPPING\n  m = toneMapping(m);\n#endif',
 +          '  vec2 su = gl_FragCoord.xy / uRes; vec3 inn = texture2D(tIn, su + g * 0.030).rgb; inn += max(textureLod(tIn, su, 4.0).rgb - 0.03, 0.0) * 0.8;',
-+          '  float r = length((vL - uRing[2].xy) * vec2(1.0, 0.92)), w = 0.055 * (bn(vL * 7.0 + uT * 0.5) - 0.5) + 0.030 * (bn(vL * 19.0 - uT * 0.8) - 0.5), f = uOpen * 1.12 - r + w * smoothstep(0.0, 0.25, uOpen) - 0.04;',
-+          '  float o = smoothstep(0.0, 0.05, f), lip = exp(-(f - 0.012) * (f - 0.012) / 0.00042) * smoothstep(0.02, 0.12, uOpen) * (1.0 - smoothstep(0.96, 1.0, uOpen));',
++          '  float r = length((vL - uRing[2].xy) * vec2(1.0, 0.92)), w = 0.060 * (bn(vL * 3.6 + uT * 0.45) - 0.5) + 0.012 * (bn(vL * 9.0 - uT * 0.7) - 0.5), f = uOpen * 1.12 - r + w * smoothstep(0.0, 0.25, uOpen) - 0.04;',
++          '  float o = smoothstep(0.0, 0.022, f), lip = exp(-(f - 0.008) * (f - 0.008) / 0.000075) * smoothstep(0.02, 0.12, uOpen) * (1.0 - smoothstep(0.96, 1.0, uOpen));',
 +          '  vec3 n = normalize(vec3(-g * 1.6, 1.0)); float sp = pow(max(dot(n, normalize(vec3(-0.35, 0.62, 0.72))), 0.0), 60.0), slope = clamp(length(g) * 0.9, 0.0, 1.0);',
-+          '  vec3 c = mix(m * (1.0 - 0.45 * smoothstep(0.0, 1.0, uOpen)), inn, o); c += vec3(0.62, 0.76, 0.92) * (lip * 0.55 + slope * sp * 0.75 + slope * 0.035);',
++          '  vec3 c = mix(m * (1.0 - 0.45 * smoothstep(0.0, 1.0, uOpen)), inn, o); c += vec3(0.62, 0.76, 0.92) * (lip * 0.85 + slope * sp * 0.75 + slope * 0.035);',
 +          '  gl_FragColor = vec4(c, 1.0);\n  #include <colorspace_fragment>\n}'].join('\n') })));
 +      pq.matrixAutoUpdate = false; pq.matrix.copy(G).multiply(new THREE.Matrix4().makeTranslation(0, 0, 0.004)); pq.matrixWorldNeedsUpdate = true; pq.renderOrder = 1; pq.name = "the bridge: the mirror's glass as a door"; pq.visible = false;
 +      /* its light on the wall round it and in the air before it, and the room's dust drawn in through it */
 +      const hg = keep(new THREE.PlaneGeometry(gw * 3.4, gh * 3.0)), hm = keep(new THREE.MeshBasicMaterial({ color: 0x9fc4ee, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, map: (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), gr = x.createRadialGradient(64, 64, 10, 64, 64, 64);
 +        gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.35, 'rgba(255,255,255,0.42)'); gr.addColorStop(0.7, 'rgba(255,255,255,0.09)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 128, 128); return keep(new THREE.CanvasTexture(c)); })() }));
-+      const hq = new THREE.Mesh(hg, hm); hq.matrixAutoUpdate = false; hq.matrix.copy(G).multiply(new THREE.Matrix4().makeTranslation(0, 0, 0.055)); hq.renderOrder = 3; hq.visible = false; hq.name = "the bridge: the door's light in the room";
++      const hq = new THREE.Mesh(hg, hm); hq.matrixAutoUpdate = false; hq.matrix.copy(G).multiply(new THREE.Matrix4().makeTranslation(0, 0, -0.012)); hq.renderOrder = 0; hq.visible = false; hq.name = "the bridge: the door's light in the room";
 +      const NIN = 150, ig = keep(new THREE.InstancedBufferGeometry()); ig.setAttribute('position', new THREE.Float32BufferAttribute([-1, 0, 0, 1, 0, 0, 1, 1, 0, -1, 0, 0, 1, 1, 0, -1, 1, 0], 3));
 +      { const rr = rng(55731), A = new Float32Array(NIN * 4); for (let i = 0; i < NIN * 4; i++) A[i] = rr(); ig.setAttribute('iR', new THREE.InstancedBufferAttribute(A, 4)); ig.instanceCount = NIN; }
 +      const im = keep(new THREE.ShaderMaterial({ uniforms: { uK: { value: 0 }, uPx: { value: new THREE.Vector2(1, 1) }, uHalf: { value: new THREE.Vector2(gw / 2, gh / 2) } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false,
@@ -240,7 +265,7 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +          '  if (uBlur > 0.0008) { float j = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453), w = 0.0; for (int i = 0; i < 12; i++) { float k = (float(i) + j) / 12.0, wt = 1.0 - 0.45 * k; vec2 u = uVP + (uv - uVP) * (1.0 - uBlur * k); c += vec3(S(u + cd * 0.7).r, S(u).g, S(u - cd * 0.7).b) * wt; w += wt; } c /= w; }',
 +          '  else c = vec3(S(uv + cd).r, S(uv).g, S(uv - cd).b);',
 +          '  vec2 bu = clamp(uv, 0.01, 0.99); vec3 bl = textureLod(tIn, bu, 3.0).rgb * 0.34 + textureLod(tIn, bu, 4.6).rgb * 0.36 + textureLod(tIn, bu, 6.0).rgb * 0.40; c += max(bl - 0.035, 0.0) * uBloom;',
-+          '  c += vec3(0.60, 0.74, 0.92) * uWave.y * (0.30 * exp(-x1 * x1) + 0.12 * exp(-x2 * x2)) * smoothstep(0.02, 0.2, uWave.x); c *= uGain; c += uFl.rgb * uFl.a * (1.0 - 0.35 * r);',
++          '  c += vec3(0.60, 0.74, 0.92) * uWave.y * (0.16 * exp(-x1 * x1 * 22.0) + 0.07 * exp(-x2 * x2 * 14.0)) * smoothstep(0.02, 0.2, uWave.x); c *= uGain; c += uFl.rgb * uFl.a * (1.0 - 0.35 * r);',
 +          '  c = mix(c, vec3(1.0, 0.99, 0.97), clamp(uWhite * (1.35 - 0.55 * r * (1.0 - uWhite)), 0.0, 1.0)); float mx = max(c.r, max(c.g, c.b)); c *= mx > 0.72 ? (0.72 + 0.28 * (1.0 - exp(-(mx - 0.72) / 0.28))) / mx : 1.0;',
 +          '  gl_FragColor = vec4(c, 1.0);\n  #include <colorspace_fragment>\n}'].join('\n') })));
 +      fs.frustumCulled = false; fs.renderOrder = 99999; fs.visible = false; fs.name = 'the bridge: what is behind the glass, over the whole screen';
@@ -256,7 +281,7 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +      const lensAt = (t) => { const x = R.X(t), y = R.Y(t), z = R.Z(t), v = R.speed(t), la = Math.max(2.6, v * 0.95), th = t + 0.95, w = brSm(T.cross - 1.7, T.cross + 0.5, t);
 +        let ax = R.X(th), ay = R.Y(th), az = z - la; const wP = brSm(T.burn + 0.6, T.burn + 3.4, t); ax += (PH.x - ax) * wP; ay += (PH.y + 0.062 - ay) * wP; if (wP > 0) az += (PH.z - az) * wP;
 +        /* a glance at each of the first panes as it comes up, less and less as they come quicker */
-+        for (const p of PN) { if (p.i > 9) break; const c0 = p.t - 1.05 * p.gap, u = (t - c0) / (0.95 * p.gap), g = Math.abs(u) < 1 ? Math.pow(1 - u * u, 2) * 0.30 * (1 - p.i / 10) : 0; if (g > 0) { ax += (p.x - ax) * g; ay += (p.y - ay) * g; } }
++        for (const p of PN) { if (p.i > 9 || p.extra) break; const c0 = p.t - 1.05 * p.gap, u = (t - c0) / (0.95 * p.gap), g = Math.abs(u) < 1 ? Math.pow(1 - u * u, 2) * 0.30 * (1 - p.i / 10) : 0; if (g > 0) { ax += (p.x - ax) * g; ay += (p.y - ay) * g; } }
 +        pS.set(x, y, z); aS.set(ax * w, ay * w, w > 0 ? az * w - 0.4 * (1 - w) : -0.4); return { v }; };
 +      const ring = (i, t0, x, y, k, t) => RINGS[i].set(x, y, t - t0, t >= t0 && t < t0 + 6 ? k : 0);
 +      return { R, PN, SC, cam2, rt, U, FU, BU, pq, fs, hq, iq, G, PH, T,
@@ -265,10 +290,11 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +          cam2.fov = f; cam2.position.copy(pS); cam2.up.set(0, 1, 0); cam2.lookAt(aS); if (ro) cam2.rotateZ(ro); cam2.updateMatrixWorld(true); U.uEye.value.copy(pS); U.uT.value = t;
 +          U.uStreak.value = Math.min(2.4, Math.max(0, v - 1.2) * 0.085); U.uDust.value = brSm(T.k3, T.cross, t) * (1 - brSm(T.burn - 0.3, T.burn + 0.2, t)) * 0.9 + 0.25 * brSm(T.burn + 1.0, T.burn + 4, t); U.uEmber.value = Math.max(0, t - T.burn); U.uPhone.value = brSm(T.burn + 0.9, T.burn + 2.6, t); U.uLit.value = Math.max(0, Math.min(8, (t - T.digits) / T.each)); U.uSoft.value = 1 - 0.35 * brSm(T.burn + 4, T.digits, t);
 +          mine.water.position.x = pS.x; mine.water.position.z = pS.z - 120; mine.sky.position.set(pS.x, -1.35, pS.z - 168); mine.sky.visible = t < T.burn; mine.water.visible = t < T.burn; mine.phone.visible = mine.table.visible = t > T.burn + 0.5;
++          const warm = t < 0.3; if (warm) { mine.phone.visible = mine.table.visible = true; }
 +          ring(0, T.k1, -0.17, 0.13, 0.75, t); ring(1, T.k2, 0.15, -0.06, 0.95, t); ring(2, T.k3, -0.02, 0.04, 1.25, t); ring(3, T.k3 + 0.55, 0.0, 0.03, 0.9 * brSm(T.k3, T.k3 + 1, t), t);
 +          BU.uOpen.value = brSm(T.k3 + 0.15, T.cross - 0.75, t); im.uniforms.uK.value = Math.max(0, Math.min(1, (t - T.k3 - 0.2) / (T.cross + 0.2 - T.k3 - 0.2)));
 +          hm.opacity = 0.30 * brSm(T.k3 + 0.3, T.cross - 1.0, t) + 0.05 * Math.max(0, 1 - Math.abs(t - T.k3 - 0.2) / 0.4);
-+          pq.visible = !inside; hq.visible = !inside && hm.opacity > 0.002; iq.visible = !inside && im.uniforms.uK.value > 0; fs.visible = inside; pq.matrixWorldNeedsUpdate = true;
++          pq.visible = !inside; hq.visible = !inside && hm.opacity > 0.002; iq.visible = !inside && im.uniforms.uK.value > 0; fs.visible = inside || warm; pq.matrixWorldNeedsUpdate = true;
 +          /* the one last drawing's numbers */
 +          const tw = t - T.cross + 0.10; FU.uWave.value.set(Math.max(0, tw) * 1.55, tw > 0 && tw < 1.7 ? Math.min(1, tw / 0.12) * Math.pow(1 - tw / 1.7, 1.4) : 0); const tb = t - T.burn + 0.05; if (tb > 0 && tb < 1.1) FU.uWave.value.set(tb * 2.3, Math.min(1, tb / 0.05) * Math.pow(1 - tb / 1.1, 1.5) * 1.2);
 +          FU.uMem.value = Math.max(0, 1 - Math.abs(t - T.cross) / 0.55) * 0.75 * (t < T.cross ? 1 : Math.max(0, 1 - (t - T.cross) / 0.55)); FU.uPane.value = z > 0 ? Math.min(1, z / 0.12) : 0; FU.uE2.value.copy(pS); FU.uTan.value = Math.tan(f * Math.PI / 360); cam2.matrixWorld.extractBasis(xa, ya, za); FU.uBx.value.copy(xa); FU.uBy.value.copy(ya); FU.uBz.value.copy(za);
