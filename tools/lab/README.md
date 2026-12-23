@@ -25,3 +25,10 @@ Added 22 Dec 2026 from the session's scratch folder; each line is the file's own
 - `python3 tools/lab/stance.py <lab> <who> <take>` how fast a walk really goes: each foot's own speed back over the ground while it is planted
 - `python3 tools/lab/texmem.py <lab>` every picture the chapter holds on the graphics chip: its size there with its smaller copies, and what draws it
 - `python3 tools/lab/fcheck.py <lab> [film ...]` the standing check's measuring half run in an open lab
+
+## Several at work at once (23 Dec 2026, R159)
+
+`sh aglab.sh <agent> <lab> [PHONE=1 W=390 H=844 MINS=60 ...]` opens a lab on an agent's OWN copy of the parts (scratch `ag/<agent>/parts`, assembled with `ENC_PARTS=... assemble.py --out ...`),
+over the last build's snapshot with the new asset files beside it; at most three labs at once and only with 3 GB of memory free (each browser on the finale holds 2.6 GB); it waits its turn and says
+`open`. `sh aglab.sh stop <lab>` closes it. A lab at rest draws nothing (tools/probes/lab.mjs holds the page's frames between requests: before that an idle lab ate a whole core). The copies here are
+the scratch folder's own scripts as they stand; they carry that session's scratch path at their top.

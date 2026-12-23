@@ -38,7 +38,7 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 | Chair_Sit_Idle_M | p54lily | meshy, no fingers | 10.67 | e5c4 | Upright chair sit. From 1.5 s to 8.5 s the right hand goes to the chin and the head drops onto it: use 9.4-10.67 and 0-1.1 only (they join: the take loops). On generated bodies the forearms sink into the thighs in every seated library take: frame above the lap (R17) or e5c3's arm lift (that chapter only). Worn by Lily and Desmond (e5c3), Cheryl in the taxi (e5c5, from p53lily, R14). |
 | Chair_Sit_Idle_M | p54ryan | meshy, no fingers | 10.67 | e5c4 | Upright chair sit. From 1.5 s to 8.5 s the right hand goes to the chin and the head drops onto it: use 9.4-10.67 and 0-1.1 only (they join: the take loops). On generated bodies the forearms sink into the thighs in every seated library take: frame above the lap (R17) or e5c3's arm lift (that chapter only). Worn by Lily and Desmond (e5c3), Cheryl in the taxi (e5c5, from p53lily, R14). |
 | Chair_Sit_Idle_M | p55cheryl | meshy, no fingers | 10.67 | e5c5 | Upright chair sit. From 1.5 s to 8.5 s the right hand goes to the chin and the head drops onto it: use 9.4-10.67 and 0-1.1 only (they join: the take loops). On generated bodies the forearms sink into the thighs in every seated library take: frame above the lap (R17) or e5c3's arm lift (that chapter only). Worn by Lily and Desmond (e5c3), Cheryl in the taxi (e5c5, from p53lily, R14). |
-| Chair_Sit_Idle_M | p55drv | mixamo | 10.67 | e5c5 | Upright chair sit. From 1.5 s to 8.5 s the right hand goes to the chin and the head drops onto it: use 9.4-10.67 and 0-1.1 only (they join: the take loops). On generated bodies the forearms sink into the thighs in every seated library take: frame above the lap (R17) or e5c3's arm lift (that chapter only). Worn by Lily and Desmond (e5c3), Cheryl in the taxi (e5c5, from p53lily, R14). |
+| Chair_Sit_Idle_M | p55drv | mixamo | 10.67 | e5c5 | The taxi's driver (R155). Only 0.25 to 0.79 s of it is used: later the right hand goes to the chin. HEAD DAMPING OFF for a man whose one take this is (damp: false): damping toward the take's middle pulled his chest 45 degrees forward. Reclined 14 degrees; legs to the floor and each hand onto its own thigh by the seat's fit (drvFit), since the bare take sat him through the seat. |
 | Chair_Sit_Idle_M | p55zav | mixamo | 10.67 | e5c5 | Upright chair sit. From 1.5 s to 8.5 s the right hand goes to the chin and the head drops onto it: use 9.4-10.67 and 0-1.1 only (they join: the take loops). On generated bodies the forearms sink into the thighs in every seated library take: frame above the lap (R17) or e5c3's arm lift (that chapter only). Worn by Lily and Desmond (e5c3), Cheryl in the taxi (e5c5, from p53lily, R14). |
 | Cough_While_Sleeping | p52darren | meshy, no fingers | 1.67 | e5c2 e5c4 |  |
 | Cough_While_Sleeping | sleepanim | mixamo, no fingers | 1.71 | e2c1 e2c2 |  |
@@ -111,7 +111,7 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 | Sitting_Answering_Questions | p52darren | meshy, no fingers | 9.67 | e5c2 e5c4 | Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only. |
 | Sitting_Answering_Questions | p53lily | meshy, no fingers | 9.67 | e5c3 | Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only. |
 | Sitting_Answering_Questions | p54lily | meshy, no fingers | 9.67 | e5c4 | Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only. |
-| Sitting_Answering_Questions | p55drv | mixamo | 9.67 | e5c5 | Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only. |
+| Sitting_Answering_Questions | p55drv | mixamo | 9.67 | e5c5 | The driver's first take (hands high, shoulders up: R94 'too tensed up'): not used since build 152. |
 | Sitting_Answering_Questions | p5collector | meshy, no fingers | 9.67 | e4c5 | Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only. |
 | Sitting_Answering_Questions | p5pho | mixamo | 9.67 | e4c5 e5c1 | Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only. |
 | Sitting_Answering_Questions | pho | mixamo | 9.67 | e4c3 e4c4 e4c5 e5c1 e5c2 | Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only. |
@@ -216,7 +216,7 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 | take | body (file) | rig | secs | chapters | judged |
 |---|---|---|---|---|---|
 | Carry_Heavy_Object_Walk_inplace | e4noi | mixamo | 6.50 | e4c1 |  |
-| Casual_Walk | p55cheryl | meshy, no fingers | 4.17 | e5c5 |  |
+| Casual_Walk | p55cheryl | meshy, no fingers | 4.17 | e5c5 | Meshy's own, on her rig (R93, R108). An unhurried woman's walk of three strides, no two alike; 0.69 m/s on the ground. NOT a loop as it comes: loop 1.067 to 3.833 s with a 0.3 s join, else her feet jump at the wrap. Her natural walk in every film of the finale. |
 | Female_Walk_Pick_Put_In_Pocket | young | mixamo, no fingers | 9.58 | ch1 |  |
 | March | p54gsoldier | meshy, no fingers | 3.97 | e5c4 |  |
 | March | p54gsoldierfar | meshy, no fingers | 3.97 | e5c4 |  |
@@ -303,10 +303,10 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 | Walking | p54ravi | mixamo | 1.03 | e5c4 |  |
 | Walking | p54rose | meshy, no fingers | 1.07 | e5c4 |  |
 | Walking | p54ryan | meshy, no fingers | 1.07 | e5c4 |  |
-| Walking | p55cheryl | meshy, no fingers | 1.07 | e5c5 |  |
+| Walking | p55cheryl | meshy, no fingers | 1.07 | e5c5 | The library walk on her rig: 1.35 m/s, loop 0.033 to 1.067 s. Read as robotic at a slow pace (R93): used only for her brisk walk; never slowed under about 1.1 m/s. |
 | Walking | p55walkc | mixamo | 1.03 | e5c5 |  |
 | Walking | p55walkf | mixamo | 1.07 | e5c5 |  |
-| Walking | p55zav | mixamo | 1.03 | e5c5 |  |
+| Walking | p55zav | mixamo | 1.03 | e5c5 | 1.39 m/s on the ground; started and stopped by easing (build 156: a held first frame showed as a hitch). |
 | Walking | p5collector | meshy, no fingers | 1.03 | e4c5 |  |
 | Walking | p5jun | mixamo | 1.03 | e4c5 e5c2 |  |
 | Walking | p5koh | mixamo | 1.03 | e4c5 e5c2 |  |
@@ -440,7 +440,7 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 | push_up_to_idle | admintee | mixamo | 3.21 | e2c1 e2c2 e2c5 e3c4 |  |
 | Shot_and_Fall_Backward | p54gsoldier | meshy, no fingers | 3.50 | e5c4 |  |
 | Shot_and_Fall_Backward | p54gsoldierfar | meshy, no fingers | 3.50 | e5c4 |  |
-| Shot_and_Slow_Fall_Backward | p55cheryl | meshy, no fingers | 4.40 | e5c5 |  |
+| Shot_and_Slow_Fall_Backward | p55cheryl | meshy, no fingers | 4.40 | e5c5 | Her fall (R59 to R61): chosen by joints and skin over falls with the arms out wide, which fold her armpits into flaps. Played slowed (R87) with the engine's motion blur. |
 | Stand_Up1 | p55cheryl | meshy, no fingers | 8.27 | e5c5 |  |
 | Tremble | p55cheryl | meshy, no fingers | 4.97 | e5c5 |  |
 | Tremble | p55zav | mixamo | 4.97 | e5c5 |  |

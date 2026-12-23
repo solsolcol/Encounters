@@ -5,5 +5,11 @@
  "*:Sitting_Answering_Questions": "Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only.",
  "*:Sit_Cross_Legged_on_Floor": "Cross-legged on the floor (2.5 s).",
  "p51grace:gsofa": "Written for Grace (text-to-motion): restless on a sofa, twisting a strap; e5c1 laid her hands by code (refused since R35 to R37).",
- "p4amma:wsit": "A wheelchair sit: hands in the lap, the back reclined 27 cm behind the hips (needs a seat back that takes it)."
+ "p4amma:wsit": "A wheelchair sit: hands in the lap, the back reclined 27 cm behind the hips (needs a seat back that takes it).",
+ "p55cheryl:Casual_Walk": "Meshy's own, on her rig (R93, R108). An unhurried woman's walk of three strides, no two alike; 0.69 m/s on the ground. NOT a loop as it comes: loop 1.067 to 3.833 s with a 0.3 s join, else her feet jump at the wrap. Her natural walk in every film of the finale.",
+ "p55cheryl:Walking": "The library walk on her rig: 1.35 m/s, loop 0.033 to 1.067 s. Read as robotic at a slow pace (R93): used only for her brisk walk; never slowed under about 1.1 m/s.",
+ "p55cheryl:Shot_and_Slow_Fall_Backward": "Her fall (R59 to R61): chosen by joints and skin over falls with the arms out wide, which fold her armpits into flaps. Played slowed (R87) with the engine's motion blur.",
+ "p55zav:Walking": "1.39 m/s on the ground; started and stopped by easing (build 156: a held first frame showed as a hitch).",
+ "p55drv:Chair_Sit_Idle_M": "The taxi's driver (R155). Only 0.25 to 0.79 s of it is used: later the right hand goes to the chin. HEAD DAMPING OFF for a man whose one take this is (damp: false): damping toward the take's middle pulled his chest 45 degrees forward. Reclined 14 degrees; legs to the floor and each hand onto its own thigh by the seat's fit (drvFit), since the bare take sat him through the seat.",
+ "p55drv:Sitting_Answering_Questions": "The driver's first take (hands high, shoulders up: R94 'too tensed up'): not used since build 152."
 }

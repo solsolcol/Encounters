@@ -10177,3 +10177,17 @@ is touched again:
   through the game's own code. (4) The side of the nearest triangle says "inside" reliably only for the first centimetres (a seat has inner sheets, a wheel has spokes): a deep
   reading is checked by where the surface really is (the rim's lowest height across its width, printed) before anything is moved for it. And a film moment used for a measure is
   first shown to be INSIDE the shot that poses the body (second 25.7 of the opening is an outside shot: the driver is hidden there, and read as a man with no arms laid).
+
+### v33.0 (23 Dec 2026): a comment laid in the middle of a line took the rest of it (again), and the look of every roof changed without a word
+
+`info[i * 4 + 1] = b.lit;  // (a whole number ...) info[i * 4 + 2] = b.tone; info[i * 4 + 3] = b.crown || 0;` The note was added by a targeted edit to explain the statement before it, on a line that held three.
+Nothing failed: two of an array's four numbers stayed 0, every tower lost its paint and its lit crown, and every roof thing (stair heads, tanks, tin roofs), known to the shader only by its crown number, was drawn as a
+building with lit windows: white glaring boxes on the roofs from the hotel's rooms, live in builds 166 and 167, seen by me in the baseline pictures and taken for "bright windows" until the line was read. The rule has
+stood since v19.5 (never append a comment onto a line of code); a rule that depends on remembering is not a net: tools/swallowscan.mjs is (it parses what each comment holds). AND: after ANY edit to a table that feeds a
+shader, the picture that table draws is looked at again, however small the edit (this one was "only a note").
+
+### v33.0 (23 Dec 2026): several full copies of the session at work at once
+
+What made it possible: the chapter's parts are copied whole for each (`ENC_PARTS`), assembled to a private file, and served over the last snapshot by a lab, so nobody's half-written code is in anybody else's way; each
+hands back a diff against one common base. What bounds it: memory (2.6 GB a browser) and four cores; a paused film in an open lab went on drawing every frame (a core each) until lab.mjs held its frames between
+requests. Unfinished work is saved to git every few minutes as a diff (masters/v33.0/wip), since a restart kills every copy at once.

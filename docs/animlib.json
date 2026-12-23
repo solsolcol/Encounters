@@ -3734,7 +3734,7 @@
     "take": "Walking",
     "secs": 1.07,
     "kind": "walk",
-    "note": ""
+    "note": "The library walk on her rig: 1.35 m/s, loop 0.033 to 1.067 s. Read as robotic at a slow pace (R93): used only for her brisk walk; never slowed under about 1.1 m/s."
    },
    {
     "take": "Idle_3",
@@ -3806,13 +3806,13 @@
     "take": "Shot_and_Slow_Fall_Backward",
     "secs": 4.4,
     "kind": "react",
-    "note": ""
+    "note": "Her fall (R59 to R61): chosen by joints and skin over falls with the arms out wide, which fold her armpits into flaps. Played slowed (R87) with the engine's motion blur."
    },
    {
     "take": "Casual_Walk",
     "secs": 4.17,
     "kind": "walk",
-    "note": ""
+    "note": "Meshy's own, on her rig (R93, R108). An unhurried woman's walk of three strides, no two alike; 0.69 m/s on the ground. NOT a loop as it comes: loop 1.067 to 3.833 s with a 0.3 s join, else her feet jump at the wrap. Her natural walk in every film of the finale."
    },
    {
     "take": "Idle",
@@ -3825,7 +3825,7 @@
  {
   "key": "p55cherylh",
   "file": "assets/p55cherylh.glb",
-  "bytes": 4749224,
+  "bytes": 5116432,
   "rig": "meshy",
   "joints": 24,
   "fingers": false,
@@ -3844,7 +3844,7 @@
  {
   "key": "p55clerk",
   "file": "assets/p55clerk.glb",
-  "bytes": 1665924,
+  "bytes": 2019936,
   "rig": "mixamo",
   "joints": 66,
   "fingers": true,
@@ -3899,13 +3899,13 @@
     "take": "Sitting_Answering_Questions",
     "secs": 9.67,
     "kind": "sit",
-    "note": "Seated talk: both hands up in front at chest height, gesturing; head level. A talking take only."
+    "note": "The driver's first take (hands high, shoulders up: R94 'too tensed up'): not used since build 152."
    },
    {
     "take": "Chair_Sit_Idle_M",
     "secs": 10.67,
     "kind": "sit",
-    "note": "Upright chair sit. From 1.5 s to 8.5 s the right hand goes to the chin and the head drops onto it: use 9.4-10.67 and 0-1.1 only (they join: the take loops). On generated bodies the forearms sink into the thighs in every seated library take: frame above the lap (R17) or e5c3's arm lift (that chapter only). Worn by Lily and Desmond (e5c3), Cheryl in the taxi (e5c5, from p53lily, R14)."
+    "note": "The taxi's driver (R155). Only 0.25 to 0.79 s of it is used: later the right hand goes to the chin. HEAD DAMPING OFF for a man whose one take this is (damp: false): damping toward the take's middle pulled his chest 45 degrees forward. Reclined 14 degrees; legs to the floor and each hand onto its own thigh by the seat's fit (drvFit), since the bare take sat him through the seat."
    }
   ]
  },
@@ -3992,7 +3992,7 @@
  {
   "key": "p55zav",
   "file": "assets/p55zav.glb",
-  "bytes": 2598384,
+  "bytes": 2678052,
   "rig": "mixamo",
   "joints": 66,
   "fingers": true,
@@ -4004,7 +4004,7 @@
     "take": "Walking",
     "secs": 1.03,
     "kind": "walk",
-    "note": ""
+    "note": "1.39 m/s on the ground; started and stopped by easing (build 156: a held first frame showed as a hitch)."
    },
    {
     "take": "Idle_3",
