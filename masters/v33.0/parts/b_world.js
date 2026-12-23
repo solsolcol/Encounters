@@ -3846,14 +3846,18 @@
          casting, c_cast.js TAKES.driver). A chair's sit does not fit a car's seat: the cushion is 58 cm deep and rises to its front, the floor is 26 cm under it, and at R154's place
          his hip joints stood level with the cushion's top, his shins in its front and his soles 18 cm under the floor (never in a shot: under the dash). So: his place a fourth number,
          his RECLINE (the whole of him tipped back about his seat's point, 14 degrees: with the take's own 12 his back lies on the seat's from his hips to his shoulder blades, pressed
-         1 to 3 cm into it as a body presses a seat, his shoulders 4 cm off it, his head 8 cm before the headrest and 6 to 9 cm under the roof); his hip joints 6 cm over the cushion;
-         `drvFit` his LEGS laid forward to the floor (the engine's own seated legs, P.restLegs: each ankle and each knee's pole in his own frame, the foot flat as it stands in his
-         bind) and his ARMS (each wrist's place over his own thigh and its elbow's pole: the hand's skin 8 mm to 1.4 cm clear of the leg through the take's sway, well short of the
-         wheel's rim; by the shoulder and the elbow alone, c_yfilm.js seatLift). What is left, said plainly: under him, where nothing can look, the seat's foam (his buttocks and the
-         backs of his thighs 4 cm and more into the cushion, his left thigh 2.4 cm into its bolster), and his toes 0.7 cm into the toe board's carpet */
-      seats: { cheryl: [-0.39, 0.129, 0.978], zavier: [0.39, 0.010, 0.907], driver: [0.42, 0.06, -0.38, 14 * Math.PI / 180] },
-      drvFit: { legs: { Left: { ank: [0.0894, 0.1809, 0.478], pole: [0.1485, 0.9879, 0.1614], footQ: [0.94229, 0.16418, 0.10773, 0.27118] }, Right: { ank: [-0.0506, 0.1807, 0.4779], pole: [-0.0984, 0.9835, 0.1594], footQ: [-0.9024, 0.26051, 0.12411, -0.32] } },
-                arms: { Left: { at: [0.1486, 0.6997, 0.0918], pole: [0.3688, 0.6748, -0.3058] }, Right: { at: [-0.1514, 0.6923, 0.0889], pole: [-0.3712, 0.6733, -0.3062] } } },
+         1 to 3 cm into it as a body presses a seat, his shoulders 5 cm off it, his head 8 cm before the headrest and 6 to 9 cm under the roof); his hip joints 6 cm over the cushion;
+         `drvFit` his LEGS laid forward (the engine's own seated legs, P.restLegs: each ankle and each knee's pole in his own frame; his heels on the floor and his toes up on the
+         toe board, 20 degrees, as a driver's feet lie; his knees either side of the wheel's lowest part, his thighs 2.6 cm and more under its rim, the right knee turned 6 cm out)
+         and his ARMS (each wrist's place over its own thigh, in that thigh's frame, and its elbow's pole in his own: the hand's skin 8 mm clear of the leg, its fingertips 5 cm short
+         of the wheel's rim, the elbows turned down off the seat's side and the door; by the shoulder and the elbow alone, c_yfilm.js seatLift). All of it found in the lab on the
+         film's own frames from a clean pose (scratch b167/apply.js: every bone first set to the take's own value, as the mixer writes no bone again whose value did not change and
+         eight fitting rounds had left 15 degrees of turn on a foot) and read back through this code at seven moments of the ride (b167/drvcheck.js). What is left, said plainly: the
+         seat's foam where he sits in it (his buttocks and the backs of his thighs 4.5 cm into the cushion, his left thigh 2.5 cm into its side bolster, his lower back 2 to 2.7 cm
+         into the seat back: as a body presses a seat, hidden by himself); nothing hard is touched (the wheel, the door, the console, the floor, the roof) */
+      seats: { cheryl: [-0.39, 0.129, 0.978], zavier: [0.39, 0.010, 0.907], driver: [0.42, 0.06, -0.39, 14 * Math.PI / 180] },
+      drvFit: { legs: { Left: { ank: [0.0894, 0.1771, 0.4976], pole: [0.1785, 0.986, 0.1713], footQ: [0.88086, 0.18022, 0.07788, 0.43075] }, Right: { ank: [-0.0606, 0.1768, 0.4975], pole: [-0.2534, 0.9813, 0.1691], footQ: [-0.83315, 0.27829, 0.07671, -0.47174] } },
+                arms: { Left: { at: [0.0372, 0.0125, -0.1856], pole: [0.2691, 0.5122, -0.1506] }, Right: { at: [-0.1099, 0.0341, -0.1746], pole: [-0.2259, 0.5112, -0.1508] } } },
       g: { amb: 2.0, side: 1.15, lamp: 0.28, dash: 1.0, meter: 0.45, phone: 0.72 } };
     for (let i = 0; i < 8; i++) CAB.C.value.push(new THREE.Vector3()); for (let i = 0; i < 5; i++) CAB.W.value.push(new THREE.Vector3());
     const cabG = new THREE.Group(); cabG.name = "the taxi's cabin (F0)"; cabG.visible = false; gL.add(cabG);

@@ -199,10 +199,11 @@
       /* (the drawn skin's own lift: the full body within its distance, else the near body's) */
       const R = S.byLv[P.sliftLevel != null ? P.sliftLevel : (P.lvNow === 0 ? 0 : 1)] || S.byLv[1] || S.byLv[0]; if (!R) return;
       P.sliftOn = R;
-      /* (R155) SOMEONE WITH PLACES OF HIS OWN FOR HIS HANDS (the taxi's driver: cabSeat, b_world.js CAB.drvFit): each wrist to its place in his own frame, the elbow toward its pole, by
-         the shoulder and the elbow alone as every lift here is; the hand, its wrist and its fingers as the take has them. Given back by seatLiftOff like any lift */
-      if (P.sliftTo) { for (const sd in R) { const r = R[sd], q = P.sliftTo[sd]; if (!q) continue; r.up.updateWorldMatrix(true, true); r.qUp.copy(r.up.quaternion); r.qFo.copy(r.fo.quaternion); r.on = true;
-          armTo({ up: r.up, fore: r.fo, hand: r.hd }, P.group.localToWorld(_slf.t.fromArray(q.at)), P.group.localToWorld(_slf.n.fromArray(q.pole))); } return; }
+      /* (R155) SOMEONE WITH PLACES OF HIS OWN FOR HIS HANDS (the taxi's driver: cabSeat, b_world.js CAB.drvFit): each wrist to its place OVER ITS OWN THIGH, given in that thigh's frame
+         (the take sways his hips, and a place in his body's frame left the hand 0.4 to 2.1 cm off the leg through the sway: on the thigh it rides with it), the elbow toward its pole
+         (his own frame), by the shoulder and the elbow alone as every lift here is; the hand, its wrist and its fingers as the take has them. Given back by seatLiftOff like any lift */
+      if (P.sliftTo) { for (const sd in R) { const r = R[sd], q = P.sliftTo[sd]; if (!q || !r.ul) continue; r.up.updateWorldMatrix(true, true); r.ul.updateWorldMatrix(true, false); r.qUp.copy(r.up.quaternion); r.qFo.copy(r.fo.quaternion); r.on = true;
+          armTo({ up: r.up, fore: r.fo, hand: r.hd }, r.ul.localToWorld(_slf.t.fromArray(q.at)), P.group.localToWorld(_slf.n.fromArray(q.pole))); } return; }
       const um = SLIFT.umax[rest] || 0.58;
       for (const sd in R) { const r = R[sd]; if (!(r.L > 0) && !(r.Le > 0) && !slShift(r, um)) continue;
         r.up.updateWorldMatrix(true, true);
