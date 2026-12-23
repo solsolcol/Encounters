@@ -70,11 +70,25 @@ for i, (nm, _) in enumerate(PASS):
     z = filt(rd(nm), 'high', 140); z = by(z, min(1.7, .75 + gap * .7), side, .05); put(P, z, PT[i] - base - len(z) / SR / 2, lin(-20.5 + (1.5 if nm in ('u52phi1', 'lc2om', 'k5boxloop', 'u54plaugh') else 0)) / act(z))
 P = wet(P, HALL, .30)[:len(P)]; fr = rd('fire'); fr = filt(fr, 'high', 90); put(P, fades(fr[SR:int(4.2 * SR)], 2.4, .05), T['burn'] - base - 3.15, lin(-19) / act(fr[SR:int(4 * SR)]))
 bo = rd('u5togboom'); pk = int(np.abs(bo.mean(1)).argmax()); hit = np.tanh(filt(bo, 'high', 45) / np.abs(bo).max() * 2.0) * .8; put(P, hit, T['burn'] - base - pk / SR, .9); cy = rd('cymbal'); rev = cy[::-1][-int(1.9 * SR):]; put(P, fades(rev, 1.2, .01), T['burn'] - base - len(rev) / SR, lin(-19) / act(rev))
-i0 = int((T['burn'] - base + .10) * SR); P[i0:] *= np.exp(-np.arange(len(P) - i0) / SR / .16)[:, None]; S['u55brpast'] = limit(P, .80)
+i0 = int((T['burn'] - base + .10) * SR); P[i0:] *= np.exp(-np.arange(len(P) - i0) / SR / .16)[:, None]; 
+# (measured in the whole mix: as the panes crowd together their air above 3.5 kHz stood as strong as everything under it, a hiss on a phone's small speaker. A high shelf, 9 dB down over 3.6 kHz, laid in as they quicken: none of it at 24 s, all of it from 31 s)
+def shelf(x, f, g_, q=.75):
+    A_ = 10 ** (g_ / 40); w0 = 2 * np.pi * f / SR; al = np.sin(w0) / (2 * q); c = np.cos(w0); r2 = 2 * np.sqrt(A_) * al
+    b0, b1, b2 = A_ * ((A_ + 1) + (A_ - 1) * c + r2), -2 * A_ * ((A_ - 1) + (A_ + 1) * c), A_ * ((A_ + 1) + (A_ - 1) * c - r2); a0, a1, a2 = (A_ + 1) - (A_ - 1) * c + r2, 2 * ((A_ - 1) - (A_ + 1) * c), (A_ + 1) - (A_ - 1) * c - r2
+    return sosfilt(np.array([[b0 / a0, b1 / a0, b2 / a0, 1, a1 / a0, a2 / a0]]), x, axis=0)
+tp = base + np.arange(len(P)) / SR; ks = np.interp(tp, [24.0, 31.0], [0, 1])[:, None]; P = P * (1 - ks) + shelf(P, 3600, -9) * ks
+S['u55brpast'] = limit(P, .80)
 # ---- 5. the quiet: one low note, the music's own first drone, held
 x = rd(SRC + 'music-b.mp3')[int(1.2 * SR):int(8.0 * SR)]; x = filt(x, 'low', 900); x = x * np.interp(np.arange(len(x)), np.linspace(0, len(x), 14), [1 / max(rms(x[int(len(x) * i / 14):int(len(x) * (i + 1) / 14)]), 1e-6) for i in range(14)])[:, None]; L = int(12.6 * SR); y = np.zeros((L, 2)); X = int(1.4 * SR); p = 0
 while p < L: put(y, fades(x, 1.4, 1.4), p / SR); p += len(x) - X
-sb = np.sin(2 * np.pi * 73.42 * np.arange(L) / SR) * .5 + np.sin(2 * np.pi * 146.83 * np.arange(L) / SR) * .32 + np.sin(2 * np.pi * 220.0 * np.arange(L) / SR + .4) * .16 * (1 + .3 * np.sin(2 * np.pi * .21 * np.arange(L) / SR)); y = y / act(y) * lin(-25) + st(sb) * lin(-30); S['u55brlow'] = fades(wet(y, HALL, .4)[:L], 1.6, .9)
+sb = np.sin(2 * np.pi * 73.42 * np.arange(L) / SR) * .5 + np.sin(2 * np.pi * 146.83 * np.arange(L) / SR) * .32 + np.sin(2 * np.pi * 220.0 * np.arange(L) / SR + .4) * .16 * (1 + .3 * np.sin(2 * np.pi * .21 * np.arange(L) / SR)); y = y / act(y) * lin(-25) + st(sb) * lin(-30)
+# (heard on a phone: its speaker plays nothing under 150 Hz, and this note was nearly all under it. A body in the middle: the drone's own upper part, and its D and A an octave and two up, each a pair a hair apart, slow, soft as glass)
+ph_ = lambda q: filt(filt(q, 'high', 150), 'high', 150); mid = np.zeros((L, 2)); xm = rd(SRC + 'music-b.mp3')[int(1.2 * SR):int(8.0 * SR)]; xm = filt(filt(xm, 'high', 260), 'low', 2200); xm = xm * np.interp(np.arange(len(xm)), np.linspace(0, len(xm), 14), [1 / max(rms(xm[int(len(xm) * i / 14):int(len(xm) * (i + 1) / 14)]), 1e-6) for i in range(14)])[:, None]; p = 0
+while p < L: put(mid, fades(xm, 1.4, 1.4), p / SR); p += len(xm) - X
+tq = np.arange(L) / SR; pad = np.zeros((L, 2))
+for f, a_, w_ in ((293.66, .50, .11), (440.0, .36, .17), (587.33, .20, .07), (880.0, .07, .13)):
+    e_ = .78 + .22 * np.sin(2 * np.pi * w_ * tq + f); pad += a_ * e_[:, None] * np.stack([np.sin(2 * np.pi * f * .9992 * tq), np.sin(2 * np.pi * f * 1.0009 * tq + .7)], 1)
+mid = mid / act(mid) * lin(-24.5) + pad / act(pad) * lin(-24.0); y = y * .85 + wet(mid, HALL, .5)[:L]; y = wet(y, HALL, .4)[:L]; y = y / act(ph_(y)) * lin(-20.5); S['u55brlow'] = limit(fades(y, 1.6, .9), .80)      # (its level set last: the hall adds to it)
 # ---- 6. a temple's bell, a long way off
 b = rd('k5templebell'); b = filt(filt(b, 'low', 2600), 'high', 150); b = wet(b, HALL, 1.4)[:int(7.0 * SR)]; S['u55brbell'] = fades(b / act(b) * lin(-23), 0, 2.2)
 # ---- 7. his line: take a (it ends clean; take b ends on signal), at the level his other lines in this chapter have

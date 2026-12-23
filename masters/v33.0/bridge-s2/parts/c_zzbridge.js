@@ -107,11 +107,12 @@
             '  vec3 av = vAv.rgb;',
             '  if (vF > 1.5 || (vF < 0.5 && vE.z < 0.0)) { gl_FragColor = vec4(av * 0.05 * fogk, 1.0); return; }',
             '  if (vF > 0.5) { gl_FragColor = vec4((vec3(0.30, 0.42, 0.46) * 0.55 + av * 0.9) * fogk * wake * (uFlip > 0.5 ? 0.35 : 1.0), 1.0); return; }',
-            '  float D0 = 0.5 * vC.y / vTan; vec3 d = vP - vE; vec2 s0 = vP.xy / D0, ds = d.xy / max(-d.z, 0.03) - s0; ds *= 0.50 / (1.0 + 0.75 * length(ds)); vec2 sl = s0 + ds; float bev = 1.0 - smoothstep(0.0, 0.032, eb);',
+            '  float D0 = 0.5 * vC.y / vTan; vec3 d = vP - vE; vec2 s0 = vP.xy / D0, ds = d.xy / max(-d.z, 0.03) - s0; ds *= mix(0.16, 0.50, smoothstep(1.0, 4.6, vD)) * (abs(vI - 3.0) < 0.5 ? 0.40 : 1.0) / (1.0 + 0.75 * length(ds)); vec2 sl = s0 + ds; float bev = 1.0 - smoothstep(0.0, 0.032, eb);',
             '  vec2 bn2 = ed.x < ed.y ? vec2(sign(vP.x), 0.0) : vec2(0.0, sign(vP.y)); sl += bn2 * bev * -0.35;',
             '  vec2 uv = vP.xy / vC.xy + 0.5; vec3 col = av;',
             '  if (uHave > 0.5) { vec2 c = cellOf(vI), fr = vec2(16.0 / 9.0, 1.0) * vTan * 2.0; float zn = vC.z, zf = vC.w, s = D0 / zn, iN = 1.0 / zn, iF = 1.0 / zf;',
             '    vec2 dx = dFdx(uv) * vec2(512.0, 288.0), dy = dFdy(uv) * vec2(512.0, 288.0); float lod = clamp(0.5 * log2(max(dot(dx, dx), dot(dy, dy))), 0.0, 3.6);',
+            /* (how far the depth is pushed: half of what it really is, a sixth at arm's length, where what the picture never saw would open wide; less again in the cafe's, sheet cell 3, whose chairs stand in front of everything, thin as rods) */
             /* THE PICTURE HAS DEPTH: the ray from the eye goes into it in even steps of 1 / metres (its place in the picture is then a straight line: U0 + U1 * ip) until it is behind what the picture
                shows there; the crossing is then halved out exactly. Where the picture's depth JUMPS at that crossing (more than the surface before it was already rising: a floor rises too) it is a thing's edge and no surface: the ray has gone behind the thing, and comes out on what
                stands past it. What the picture never saw (the background right behind a thing) is on the sheet too, painted in from what stands beside it (tools: season.py behind()): never the thing's own edge drawn out
@@ -138,7 +139,7 @@
         const n = PN.length, A = new Float32Array(n * 4), C = new Float32Array(n * 4); PN.forEach((p, i) => { const S = SEASON55[p.cell] || ['', 1.2, 60, 0.55, 0.3, 0.3, 0.32]; A.set([p.x, p.y, p.z - 0.22, p.h], i * 4); C.set([S[4] * p.lum, S[5] * p.lum, S[6] * p.lum, p.w], i * 4); });
         g.setAttribute('iA', new THREE.InstancedBufferAttribute(A, 4)); g.setAttribute('iC', new THREE.InstancedBufferAttribute(C, 4));
         for (const flip of [1, 0]) { const m = keep(new THREE.ShaderMaterial({ uniforms: Object.assign({}, U, { uFlip: { value: flip } }), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false,
-          vertexShader: 'attribute vec4 iA, iC; uniform vec3 uEye; uniform float uFlip, uWater; varying vec2 vQ; varying vec3 vC; void main() { vQ = position.xy * 2.0; float d = distance(uEye, iA.xyz); vC = iC.rgb * exp(-d * d / 2300.0) * mix(0.35, 1.0, smoothstep(30.0, 6.0, d)) * mix(1.0, 0.7, uFlip); vec3 c = iA.xyz; if (uFlip > 0.5) c.y = 2.0 * uWater - c.y; vec4 v = viewMatrix * vec4(c, 1.0); v.xy += position.xy * vec2(iC.a, iA.w) * vec2(2.3, 2.7 + 1.6 * uFlip); gl_Position = projectionMatrix * v; }',
+          vertexShader: 'attribute vec4 iA, iC; uniform vec3 uEye; uniform float uFlip, uWater; varying vec2 vQ; varying vec3 vC; void main() { vQ = position.xy * 2.0; float d = distance(uEye, iA.xyz); vC = iC.rgb * exp(-d * d / 2300.0) * mix(0.35, 1.0, smoothstep(30.0, 6.0, d)) * mix(1.0, 0.7, uFlip); vec3 c = iA.xyz; if (uFlip > 0.5) c.y = 2.0 * uWater - c.y; vec4 v = viewMatrix * vec4(c, 1.0); vC *= smoothstep(0.35, 3.2, -v.z); v.xy += position.xy * vec2(iC.a, iA.w) * vec2(2.3, 2.7 + 1.6 * uFlip); gl_Position = projectionMatrix * v; }',
           fragmentShader: 'varying vec2 vQ; varying vec3 vC; void main() { float r = length(vQ), a = pow(max(0.0, 1.0 - r), 2.2); gl_FragColor = vec4(vC * a * 0.36, 1.0); }' }));
           const q = new THREE.Mesh(g, m); q.frustumCulled = false; q.renderOrder = flip ? 0.5 : 2; SC.add(q); } }
       /* ---- THE FIRST FIRE OF ALL, a long way off, from the moment the glass opens: one warm star low over the water where the way goes, and its road of light on the water */
@@ -305,6 +306,8 @@
       /* the picture's colour: his room before the day, cold, its corners going; past the glass none of the room's colour at all */
       const GROOM = GR({ black: 0.012, contrast: 0.34, glow: 0.42, knee: 0.62, grain: 0.03, vignette: 0.62, sat: 0.80, split: 0.9, shadow: [0.86, 0.98, 1.20], high: [0.96, 1.0, 1.06] }), GIN = GR({ black: 0.008, contrast: 0.22, glow: 0.16, knee: 0.86, grain: 0.018, vignette: 0.26, sat: 1.06, split: 0.5, shadow: [0.97, 1.0, 1.05], high: [1.0, 1.0, 1.0] }); let gNow = null, tWas = -9;
       const colour = (t) => { const g = t < T.cross - 0.12 ? GROOM : GIN; if (g !== gNow && WORLD.gradeOver) { WORLD.gradeOver(g, gNow && Math.abs(t - tWas) < 0.5 ? 0.45 : 0); gNow = g; } tWas = t; };
+      /* the moment the whole-screen drawing takes over (the lens a hand from the glass): whatever that drawing adds of its own starts from nothing there, or the picture jumps */
+      let tIn = T.k3; { let b = T.cross; for (let i = 0; i < 40; i++) { const m = (tIn + b) / 2; if (R.Z(m) >= 0.30) tIn = m; else b = m; } }
       const ring = (i, t0, x, y, k, t) => RINGS[i].set(x, y, t - t0, t >= t0 && t < t0 + 6 ? k : 0);
       return { R, PN, SC, cam2, rt, U, FU, BU, pq, fs, hq, iq, G, PH, T,
         lay(t) { drawn = false; colour(t); const v = lensAt(t).v, f = R.lens(t), ro = R.roll(t), z = pS.z, inside = z < 0.30;
@@ -319,7 +322,7 @@
           pq.visible = !inside; hq.visible = !inside && (warm || t > T.k3 - 0.3); iq.visible = !inside && (warm || im.uniforms.uK.value > 0); fs.visible = inside || (warm && t < 0.9); pq.matrixWorldNeedsUpdate = true;
           /* the one last drawing's numbers */
           const tw = t - T.cross + 0.10; FU.uWave.value.set(Math.max(0, tw) * 1.55, tw > 0 && tw < 1.7 ? Math.min(1, tw / 0.12) * Math.pow(1 - tw / 1.7, 1.4) : 0); const tb = t - T.burn + 0.05; if (tb > 0 && tb < 0.45) FU.uWave.value.set(tb * 2.6, Math.min(1, tb / 0.05) * Math.pow(1 - tb / 0.45, 1.5) * 1.2);
-          FU.uMem.value = Math.max(0, 1 - Math.abs(t - T.cross) / 0.55) * 0.75 * (t < T.cross ? 1 : Math.max(0, 1 - (t - T.cross) / 0.55)); FU.uPane.value = z > 0 ? Math.min(1, z / 0.12) : 0; FU.uE2.value.copy(pS); FU.uTan.value = Math.tan(f * Math.PI / 360); cam2.matrixWorld.extractBasis(xa, ya, za); FU.uBx.value.copy(xa); FU.uBy.value.copy(ya); FU.uBz.value.copy(za);
+          FU.uMem.value = 0.75 * (t < T.cross ? brSm(tIn, T.cross + 0.02, t) : Math.pow(Math.max(0, 1 - (t - T.cross) / 0.55), 2)); FU.uPane.value = z > 0 ? Math.min(1, z / 0.12) : 0; FU.uE2.value.copy(pS); FU.uTan.value = Math.tan(f * Math.PI / 360); cam2.matrixWorld.extractBasis(xa, ya, za); FU.uBx.value.copy(xa); FU.uBy.value.copy(ya); FU.uBz.value.copy(za);
           FU.uBlur.value = Math.max(0, Math.min(0.15, (v - 3.0) * 0.0145)) * (t < T.burn + 0.4 ? 1 : 0.4); FU.uChr.value = Math.min(1.6, Math.max(0, v - 2.5) * 0.13) + 1.3 * FU.uMem.value;
           FU.uBloom.value = 0.62 + 0.35 * brSm(T.first + 8, T.burn - 1, t); FU.uGain.value = 1;
           { const b = t - T.burn, k = b < -0.22 ? 0 : b < 0.03 ? Math.pow((b + 0.22) / 0.25, 2.2) : Math.exp(-(b - 0.03) / 0.085); FU.uFl.value.set(1.0, 0.62, 0.30, 1.25 * k); FU.uGain.value *= 1 + 1.4 * k; }

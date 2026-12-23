@@ -10,8 +10,9 @@ second  sound      volume
   7.45  u55bridge  0.90
  10.56  u55brthru  0.95
  14.00  u55brpast  0.85
- 35.90  u55brlow   0.75
+ 35.50  u55brlow   0.68
  37.30  u55brbell  0.55
  39.50  zv55s1     1.00
  44.70  u55brnum   0.60
  47.45  u55brname  0.95
+  7.80 to 10.80  u55brlow fades out

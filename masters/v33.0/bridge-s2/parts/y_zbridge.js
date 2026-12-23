@@ -21,13 +21,13 @@
     fade(T.burn + 0.02, T.burn + 0.24, 0, 1);                            // the fire goes out: nothing at all, for a breath
     fade(T.burn + 0.55, T.burn + 1.5, 1, 0);
     fade(T.white + 0.4, T.cut - 0.1, 0, 1, '#ffffff');                   // the light grows out of the number in the picture; the film's own white takes its corners (the screen's shading lies over any picture)
-    fade(T.cut, T.cut + 0.02, 0, 1);                                     // white to black in one step, on the bell
+    fade(T.cut, T.cut, 1, 1);                                            // white to black in one step, on the bell
     /* the world's sound closes as the glass does: heard through it, then under it, then let go as the first pane comes */
     tr(0, T.end, (k, t) => { const K = api.kit; if (!K || !K.hush) return; const a = T.cross + 0.08, b = T.cross + 0.5, c = T.cross + 1.6, d = T.first + 0.3, u = t < a ? 0 : t < b ? (t - a) / (b - a) : t < c ? 1 : t < d ? 1 - (t - c) / (d - c) : 0; K.hush(u * 0.92, { secs: 0, hz: 320 }); }, rawK);
     step(T.line, () => { const K = api.kit; if (K && K.captions) K.captions([{ at: 0, end: BRLINE.secs + 0.4, text: (LINES[BRLINE.key] || [])[2] || BRLINE.text, sub: WHO[BRLINE.who] || '' }]); });
     /* (a last word of a letter or two never stands alone on a phone's last line: "Master Z" stays together) */
     api.title(T.title, T.end - 0.4, { lines: [{ text: W.s2season, cls: 'sub' }, { text: W.s2name.replace(/ (\S{1,2})$/, '\u00a0$1'), cls: 'main' }], inS: 0.9, outS: 1.4 });
-    { const sfx = api.sfx;
+    { const sfx = api.sfx, sfxFade = api.sfxFade;
       /* the knocks: one far off in the black, then three from inside the glass, each answered by the glass itself */
       sfx(0.3, 'u55brlow', 0.62);                                        // (music from its first second to its last: v31.0, R56)
       sfx(0.75, 'u55rap2', 0.20);
@@ -39,10 +39,11 @@
       sfx(T.k3 + 0.03, 'u55brdrop', 0.8);
       /* the music from the last knock, under the room, and through the glass with him: its last blow is the fire (MUSAT: what second of the file is second 0 of this clock) */
       sfx(T.k3 + 0.05, 'u55bridge', 0.9);
+      sfxFade(T.k3 + 0.4, T.k3 + 3.4, 'u55brlow');                       // (and the quiet's own note goes out under it)
       sfx(T.cross - 0.34, 'u55brthru', 0.95);
       sfx(T.first - 0.6, 'u55brpast', 0.85);                             // (every pane's own breath, mixed on this film's clock: masters/v33.0/bridge/sound.sh)
       /* the quiet: one low held note, never silence (v31.0, R56); a temple's bell a long way off; his line; the number's lights, each with its own small note */
-      sfx(T.burn + 0.9, 'u55brlow', 0.75);
+      sfx(T.burn + 0.5, 'u55brlow', 0.68);
       sfx(T.bell, 'u55brbell', 0.55);
       sfx(T.line, 'zv55s1', 1);
       sfx(T.digits, 'u55brnum', 0.6);
