@@ -2271,7 +2271,7 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
    (b_worldu_above.js); the three visions and every phone picture's mends; EYES AS SHAPES, right from the side, ONE set of lashes from open to shut (R162, R165: tools/face/eyeform.py); a face large enough to be read
    is ALWAYS the full one (R167: c_zface.js FACEFAR; the motion check's kind `face`); "Encounters" alone over the chapter's title (R163, R164); the opening's worst moment a third lighter than build 167's
    for a phone, each new thing's pictures at the size they are seen at, proved the same (R157: tools/texfit.mjs, texsame.mjs; e5c5price.mjs LIST=1).
-   Build 169 (23 Dec 2026, R169: the eyes twitching from side to side; BUILT, NOT LIVE YET; snapshot /home/user/e55-s169c): one place lays every eye in every film and in play (c_zface.js eyesGo: it goes once for a
+   Build 169 (23 Dec 2026, R169: the eyes twitching from side to side; BUILT, NOT LIVE YET; snapshot /home/user/e55-s169d): one place lays every eye in every film and in play (c_zface.js eyesGo: it goes once for a
    real change of look, eased, then rests; the random darts gone), the glint half as far as the iris; held on every build by the motion check (kind `face`: 95 stretches in four films of build 168, none now).
    STILL OWED, IN THIS ORDER: THE FACE STANDARD (R166, his question whether all this will be automatic for later models: one recipe for any new face, a check that blocks a bad one, docs/FACE-STANDARD.md and a rule here);
    the hotel's real light judged; the bridge into Season 2 (built, switched off: his yes awaited) and Season 2's taps (docs/V34.0-SEASON2-PLAN.md §29); only then R125's comprehensive debug.
