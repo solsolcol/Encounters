@@ -11251,6 +11251,30 @@ What the baseline contains, by release:
   down reads heavy for the instant a blink passes it; her sleeping face is never seen from in front (the lens stands
   behind her chair, by design), so a long closed eye was judged only in the lab's own views.
 
+- **v33.0 builds 161 and 162** (23 Dec 2026; BUILT AND CHECKED, their send waiting on his go-ahead as this is written; his R125.3, R125.4, R126 and R127).
+  His words: R125 "the entire street needs to be completely built out even more, right now it is still heavily lacking in details. And the horizon is empty beyond a certain point. It
+  needs to look full." and "the street view from the room window looks fake still, think of more ways to make it look better and make it better, maybe add some layering, some mist,
+  atmospheric effects, etc to actually make it have more depth than just a flat cutout. Upscale the resolution of that image so that it looks better."; R126 "The mirror reflection should
+  accurately reflect the updated street view as you make the changes"; R127 "All cutscenes that show this street view should also show the updated view". WHAT STOOD: each floor's window
+  showed one night picture hung 62 m outside it with everything in it, railway and roofs included (a photograph outside a window, soft at 2560 px across 110 degrees); the street ended
+  200 m either way in an empty haze. FIRST TRIED AND REFUSED BY ITS OWN PICTURES: the city made wholly in code (blocks, towers, lights); beside the old picture it was a step down, so the
+  picture is KEPT FOR WHAT IS FAR, where a picture is right. AS BUILT (161): the picture sharpened twice over (Topaz Image Upscale, High Fidelity, on the first generation: 485 credits
+  each; its 9 px dark border patched from the original), written 4096 wide, its rows down to 0.53 of its height, hung round the lens and drawn first; under the window the REAL STREET (its
+  static geometry, about 162,000 triangles, drawn again below the rooms: the ninth floor on the hotel's front, the twelfth on its back, as the rooms lie); between them the city's own low
+  blocks (20 m and under), a floor of lights, the street's lamps and the traffic's lamps as points, four sheets of drifting mist, each fading into the picture's own haze colour; the
+  painted train and painted ground retired (the real train runs on the real viaduct). On the street: the road, pavements, median and railway run 620 m either way; both rows carried on by
+  blocks; the sois' blocks behind; towers from 215 m to 1,560 m; lit signs from the street's own sheet on the near blocks; lamps on past the built ones; a red lamp blinking on every roof
+  over 100 m; the lens draws 1,700 m. The mirrors draw every layer in their own pass (the far picture follows that pass's lens). 161 WAS NEVER SENT: its send was refused by the session's
+  permission check, and while it waited the lab found the road plain black from a man's height looking along it (no line, no crossing, no pool, no reflection). The cause, measured: each
+  long flat piece was ONE piece 1,240 m long, and its depth came out wrong by more than the millimetres its markings, pools and mirror stand over it. AS BUILT (162): every long piece in
+  20 m lengths (runX), the mirror's plane and the city's floor in cells; the streaks laid from the picture's lens only; the street's small things (banded pier feet with rain pipes, a median
+  fence open at two crossings with their stripes and stop lines, lane arrows, hydrants, cable cabinets, and episode 5 chapter 2's real wheeled bin on the kerbs, declared); from a room
+  forty low roofs on the towers' lots; the far picture's foot an uneven mist with wisps. CHECKED: the black views back (a band of the picture 14.8 to 155), the opening at eighteen moments
+  on both screens, both floors' windows, a mirror and the looks down on both screens; booted with no error; the motion check passed (25 films, no new fault, 66 known, 4 meant). MINE TO
+  OWN: I ran the street on to 1,240 m as single pieces against a rule this project already had (v22.3: a long strip is laid in short lengths), and built 161 without photographing the
+  road from a standing height; I read a half-float picture into a float array, got zeros, and for an hour took that for the fault. NOT SURE OF, said to him: the low blocks under a window
+  are plain dark boxes; the crossings' stripes very bright; the other films that show the street or a window not yet photographed on 162.
+
 ## The sheet, version by version
 
 **v192, PUBLISHED 22 Dec 2026** (`masters/v33.0/masterz-text-v192.xlsx`, sha256 97c470d8...a44bfac5; id

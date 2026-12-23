@@ -10110,3 +10110,28 @@ is touched again:
   drew conclusions from them. Measure in millimetres of the face (its landmarks), then turn that into pixels.
 - **What he can see.** He sees every picture I open. A lab picture of a state that will never ship is still a picture
   in front of him: say what it is when it is opened, or do not open it.
+
+## A road a kilometre long has no true depth, a read that proves nothing, and a pass that lays things from its own lens (v33.0, builds 161 and 162, R125 to R127, 23 Dec 2026)
+
+- **A LONG FLAT PIECE IS LAID IN SHORT LENGTHS (v22.3's rule, met again the hard way).** Run on to 620 m either way, the road, its pavements, its median, its kerbs and its edge lines were
+  each ONE quad 1,240 m long. From a man's height, looking along the road, the lane lines (3 mm over it), the lamp pools (8 mm) and the wet road's mirror (9 mm) were all drawn UNDER the
+  road: a plain black road. A triangle's depth is worked out from its corners, and with corners hundreds of metres off the screen it is wrong by more than a few millimetres. The film's own
+  low shots passed (it depends on the view), which is why the build looked right. `runX(x0, x1, f, step = 20)` in b_world.js lays every long piece in 20 m lengths cut at the same places
+  (the pictures run on: they are laid by the world's own metres); a plane that lies over such a piece (the mirror) and a giant ground (the city's floor, 3.4 km) are cut into cells too.
+  AFTER ANY CHANGE TO A GROUND'S SIZE, photograph it from a standing height looking along it, not only from the shots the film has.
+- **HOW IT WAS FOUND, in the order that worked:** (1) hide the suspect layer and photograph again (the streaks came back: so the mirror's pass was involved); (2) cast a ray from the lens
+  to the thing that should show and list everything it meets, nearest first (mirror, line, road: the scene was right); (3) turn the thing's depth test off (it appeared: depth, not
+  culling, not light); (4) a polygon offset as a second proof; (5) the code's own sizes (one quad, 1,240 m).
+- **A MEASURE THAT READS ZERO IS PROVED ON A CASE KNOWN TO BE GOOD (again).** `readRenderTargetPixels` of a HALF-FLOAT target into a Float32Array returns all zeros and no error. I took
+  "the mirror's picture is empty" from it; the same read on a view that was plainly right also gave zeros. Read into a Uint16Array and decode the half floats (exponent 31 is NaN or Inf).
+- **A PASS DRAWN FROM INSIDE THE PICTURE RUNS THE WORLD'S STEP WITH ITS OWN LENS.** scene.onBeforeRender calls worldTick for every pass. The wet road's mirror draws the street again
+  from under the road while the picture is being drawn, and worldTick laid the streaks from THAT lens (under the road: none), leaving none for whatever of the picture was drawn after it:
+  at a man's height the streaks were there or gone by the order two things happened to be drawn in. Guard anything "laid from the lens" in such a pass (`MIR.busy`).
+- **THE LAB TAKES A NEW ASSET KEY BY ITSELF AND A CHANGED FILE ONLY THROUGH `SWAP=`** (labstart.sh's newkeys.py lists keys the snapshot lacks, never files that changed). Two lab starts
+  showed the old pictures before I read its log for the word SWAP.
+- **A PICTURE'S FOOT THAT DISSOLVES OVER ONE STRAIGHT BAND OF ROWS READS AS A PHOTOGRAPH LAID ON A FOG BANK.** Let where it starts wander along the picture (two swells of smoothed noise),
+  pin where it ends, and stand wisps of the same haze before the houses above it (masters/v33.0/props/city.py).
+- **WHAT IS DRAWN FROM ONE PLACE ONLY LEAVES HOLES FROM THE OTHER.** The towers are the street's alone (a plain block before a photograph is a box before a photograph), so from a room
+  four lots in ten were bare and the low blocks stood alone on a lit plain. Each such lot gets a low block drawn from a room only (its own stream of numbers: nothing else moves).
+- **BEFORE DRAWING A PROP, SEARCH THE ASSET LIST.** My kerb bins were rounded boxes in two colours; from beside them they read as blocks of colour (v25.2). The game already had a real
+  wheeled bin (`w52bin`, e5c2), one mesh of 4,304 triangles: declared in WORLD_REUSE and placed.

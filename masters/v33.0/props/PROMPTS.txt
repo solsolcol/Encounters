@@ -197,3 +197,10 @@ code with real bevels and wear.
    it, a potted plant at the edge. Photorealistic night photograph, crisp focus throughout, no people, no signs or text.
    Tried first and not used: Topaz Image Upscale v2 (Standard V2 at 4x: smeared, its own letters; Recover 3 at 6x: failed
    on all four) and Nano Banana 3's upscale (2x only on inputs this small).
+
+11. THE FAR CITY PICTURES SHARPENED (23 Dec 2026, R125.4: "Upscale the resolution of that image so that it looks better"). Each floor's first generation
+   (src/props/refs/city9-a1.png and city12-a1.png, 3584 x 1536; prompts 8 and 9 above) put through ElevenLabs' image editing with Topaz Image Upscale v2 at
+   2x (flow TzoL7x8Ukc7cxn5Ik0Yn: node KXnNwZ9Hqfyz7wfqqnOP, session V1y6I3EHMXa3PmIGGOOS for the ninth floor; node J4gVbbHCLEW1T76774fk, session
+   oKR4WmQoPBgskDooujAw for the twelfth; 485 credits each), saved as city9-a1-x2.png and city12-a1-x2.png (7168 x 3072; kept on the working machine with the
+   other references). Each came back with a dark border about 9 px wide on all four sides: props/city.py patches 12 px from the original, enlarged.
+   Higgsfield's upscale was not used (0.16 credits left that day). props/city.py makes the two shipped files from them (4096 x 1090).
