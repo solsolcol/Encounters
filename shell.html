@@ -4863,6 +4863,18 @@ body.finePtr .galPull,body.finePtr .galEndHint{display:block}
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.01ms !important;transition-duration:.01ms !important}
   #grade::after{animation:none}
+  /* (23 Dec 2026: THE MOTH AND A QUICK MOMENT'S ANSWER, STILL. Every animation of theirs begins and ends at nothing, so cut to a
+     hundredth of a millisecond each stood at its end, unseen, and the moth's dark ground, a ::before the rule above never
+     reaches, came up for its four seconds with nothing on it. Here they are laid as they stand at their middle, for as long
+     as main.js leaves them up) */
+  #moth::before,#moth .mlamp,#moth .mglow,#moth .mbug,#moth .mtr,#moth .mwl,#moth .mwr,#moth.said .msay{animation:none}
+  #moth.on::before,#moth.on .mglow,#moth.on.said .msay{opacity:1}
+  #moth.on .mlamp{background-color:#FFE4A8;box-shadow:0 0 14px 4px rgba(255,214,140,.72),0 0 30px 10px rgba(255,198,118,.3)}
+  #moth .mtr{opacity:0}
+  #evQuickFx.hit .qf2,#evQuickFx.miss .qdot{animation:none}
+  #evQuickFx.hit .qdot,#evQuickFx.hit .qf1,#evQuickFx.hit .qword,#evQuickFx.miss .qhl,#evQuickFx.miss .qhr,#evQuickFx.miss .qword{animation:none;opacity:1}
+  #evQuickFx.miss .qhl{transform:translate(-7px,0) rotate(-6deg)}
+  #evQuickFx.miss .qhr{transform:translate(7px,0) rotate(6deg)}
   /* (v21.23: the gallery STILL — an endless animation cut to a hundredth of a millisecond is not stopped, it lands on a
      random point of its loop every frame and flickers; and the rule above never reached ::before and ::after, where the
      window's rays and the frame's sheen kept turning at full speed) */
@@ -5733,6 +5745,10 @@ body.finePtr .galPull,body.finePtr .galEndHint{display:block}
 <!-- v7.0: a reaction event — tap, hold, mash, timed, heartbeat, focus, sequence -->
 <!-- v33.0: THE MOTH (seam 92): a pale moth flying up to a lamp at the top right; under it, once, the words -->
 <div id="moth" aria-hidden="true"><i class="mlamp"></i><i class="mglow"></i><i class="mtr mtr1"></i><i class="mtr mtr2"></i><i class="mtr mtr3"></i><span class="mbug"><i class="mwl"></i><i class="mwr"></i><i class="mbody"></i></span><span class="msay"></span></div>
+<!-- v33.0 (R99): a quick moment's ANSWER (main.js evQuickEcho). On the page itself, never inside #event: that layer is hidden
+     as the moment ends, before the answer is laid, and nothing inside a hidden layer is drawn (builds 152 to 169: its sound
+     alone was ever there; found by reading, 23 Dec 2026) -->
+<div id="evQuickFx" class="hide" aria-hidden="true"><i class="qf qf1"></i><i class="qf qf2"></i><i class="qh qhl"></i><i class="qh qhr"></i><i class="qdot"></i><b class="qword"></b></div>
 <div id="event" class="layer hide">
   <div class="evpanel">
     <span class="stencil" id="evLabel"></span>
@@ -5772,7 +5788,6 @@ body.finePtr .galPull,body.finePtr .galEndHint{display:block}
        mark at its place, the ring closing on it and the chapter's word under it -->
   <div id="evPick" class="hide"><button class="popt pl" type="button" data-i="0"><b class="pkey">A</b><span class="pw"></span></button><i class="pring" aria-hidden="true"></i><button class="popt pr" type="button" data-i="1"><span class="pw"></span><b class="pkey">D</b></button></div>
   <div id="evQuick" class="hide" aria-hidden="true"><i class="qring"></i><i class="qdot"></i><b class="qword"></b></div>
-  <div id="evQuickFx" class="hide" aria-hidden="true"><i class="qf qf1"></i><i class="qf qf2"></i><i class="qh qhl"></i><i class="qh qhr"></i><i class="qdot"></i><b class="qword"></b></div>
   <div id="evStill" class="hide" aria-hidden="true"><i class="stRing"></i><i class="stDot"></i></div>
   <div id="evEcho" class="hide" aria-hidden="true"><b class="ew"></b><div class="ebar"><i class="eline"></i><i class="ehead"></i></div></div>
   <div id="evTug" class="hide" aria-hidden="true"><span class="tline"><span class="tin"><i class="tthread"></i><i class="trope"></i><b class="tknot"></b><i class="tsrc"></i></span></span><i class="tgrip"></i><span class="tfoot"><b class="tword"></b><span class="twhere"></span><span class="tstr"><span class="tlab"></span><i class="ttrack"><i class="tfill"></i></i></span></span></div>

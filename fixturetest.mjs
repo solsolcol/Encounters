@@ -3476,6 +3476,14 @@ K.rhythmAbsent = await p.evaluate(() => { const el = document.getElementById('ev
   /* v33.0 · THE CATCH (the timed kind's opt-in `ring`): absent, the timed kind is drawn as it always was (its button, its
      panel, no ring); asked for, its mark stands at the place (a share of the screen here), its ring closes on it with the
      chapter's word under it, the panel and the button gone, and the timed kind's own rules decide it */
+  /* (23 Dec 2026, R125's debug: THE ANSWER IS SEEN (R99). From build 152 to 169 the answer's layer stood inside #event, which is
+     hidden as the moment ends, before the answer is laid: its class was right, its word was right, and nothing was ever drawn.
+     So it is read as DRAWN, in the very task it is laid (an observer of its class): its word has a place on the page. In time,
+     too soon and too late, each its own; an ordinary timed moment lays none; gone by itself) */
+  await p.evaluate(() => { window.__qfx = []; const fx = document.getElementById('evQuickFx');
+    window.__qfxO = new MutationObserver(() => { if (!/^(hit|miss)$/.test(fx.className)) return; const w = fx.querySelector('.qword'), q = w.getBoundingClientRect();
+      window.__qfx.push({ cls: fx.className, word: w.textContent, drawn: w.getClientRects().length > 0 && q.width > 4 && q.height > 4 }); });
+    window.__qfxO.observe(fx, { attributes: true, attributeFilter: ['class'] }); });
   let rq0 = null;
   r = await runEvent({ kind: 'timed', open: 0.2, close: 6 }, async () => {
     await untilT(0.3);
@@ -3485,6 +3493,7 @@ K.rhythmAbsent = await p.evaluate(() => { const el = document.getElementById('ev
     await tapOnce();
   });
   K.ringAbsent = !!rq0 && rq0.quickHidden && rq0.noRing && rq0.btn && r.ok === true;
+  const qf0 = await p.evaluate(() => window.__qfx.length);
   let rq = null;
   r = await runEvent({ kind: 'timed', ring: true, at: { sx: 0.3, sy: 0.4 }, word: 'Catch her', open: 0.3, close: 6 }, async () => {
     await untilT(0.5);
@@ -3500,6 +3509,14 @@ K.rhythmAbsent = await p.evaluate(() => { const el = document.getElementById('ev
   K.ringMissed = r.ok === false && r.early !== true;
   K.ringGoneAfter = await p.evaluate(() => document.getElementById('evQuick').classList.contains('hide') && !document.getElementById('event').classList.contains('ring'));
   if (!(K.ringAbsent && K.ringShown && K.ringInTime && K.ringMissed && K.ringGoneAfter)) console.log('ring runs', JSON.stringify({ rq0, rq, r }));
+  r = await runEvent({ kind: 'timed', ring: true, at: { sx: 0.5, sy: 0.5 }, open: 6, close: 8 }, tapOnce);
+  K.ringTooSoon = r.ok === false && r.early === true;
+  const qf = await p.evaluate(() => { window.__qfxO.disconnect(); return { list: window.__qfx, inside: !!document.getElementById('evQuickFx').closest('#event') }; });
+  K.quickAnswerAbsent = qf0 === 0;
+  K.quickAnswerSeen = !qf.inside && qf.list.length === 3 && qf.list.every(x => x.drawn === true) && qf.list.map(x => x.cls).join() === 'hit,miss,miss'
+    && new Set(qf.list.map(x => x.word)).size === 3 && qf.list.every(x => x.word.length > 2);
+  K.quickAnswerGone = await until(() => getComputedStyle(document.getElementById('evQuickFx')).display === 'none', 20000).then(() => true, () => false);
+  if (!(K.ringTooSoon && K.quickAnswerAbsent && K.quickAnswerSeen && K.quickAnswerGone)) console.log('quick answer', JSON.stringify({ qf0, qf, r }));
   /* v33.0 · DON'T MOVE (the hold kind's opt-in `ring`): absent, nothing of it; asked for, a ring where the finger came down,
      warming as it drifts; held still for its time it holds; drifted past the limit it is a flinch */
   let st0 = null;
@@ -3534,6 +3551,15 @@ K.rhythmAbsent = await p.evaluate(() => { const el = document.getElementById('ev
     await untilEv(evGone, null, 30000); await ptr('pointerup', 312, 300, { id: 73 });
   });
   K.stillFlinch = r.ok === false && !!st2 && st2.k > 0.5 && st2.k < 0.8 && st2.near;
+  /* (23 Dec 2026, R125's debug: ONE FINGER'S. With one finger kept still, a second that lands elsewhere, moves and lifts (the other
+     thumb of the hands that hold the phone) is nothing to it: until build 169 its lift was a flinch) */
+  r = await runEvent({ kind: 'hold', ring: true, secs: 1.6, grace: 5, drift: 8 }, async () => {
+    await ptr('pointerdown', 300, 300, { id: 74 }); await untilT(0.2);
+    await ptr('pointerdown', 520, 420, { id: 75 }); await ptr('pointermove', 560, 470, { id: 75 }); await settle(); await ptr('pointerup', 560, 470, { id: 75 });
+    await untilEv(evGone, null, 30000); await ptr('pointerup', 300, 300, { id: 74 });
+  });
+  K.stillOneFinger = r.kind === 'hold' && r.ok === true;
+  if (!K.stillOneFinger) console.log('still, a second finger', JSON.stringify(r));
   K.stillGoneAfter = await p.evaluate(() => document.getElementById('evStill').classList.contains('hide') && !document.getElementById('event').classList.contains('still'));
   if (!(K.stillAbsent && K.stillShown && K.stillHeld && K.stillFlinch && K.stillGoneAfter)) console.log('still runs', JSON.stringify({ st0, st1, st2, r }));
   /* v33.0 · THE MOTH (the ninety-second seam): absent, nothing drawn; called, its lamp up, the sheet's words beside it and

@@ -3330,15 +3330,47 @@ function kitSmear(k, opts = {}) {
   if (!smear.last) smear.last = performance.now();
 }
 function smearTick() {
-  if (smear.k === 0 && smear.to === 0) { smear.last = 0; if (smear.tex || smear.mesh) smearFree(); return; }
+  if (smear.k === 0 && smear.to === 0) { smear.last = 0; if (smear.tex || (smear.mesh && !smear.keep)) smearFree(); return; }
   const now = performance.now(), dt = smear.last ? Math.min(0.25, (now - smear.last) / 1000) : 0;
   smear.last = now;
   if (smear.k !== smear.to) smear.k = smear.to > smear.k ? Math.min(smear.to, smear.k + dt / smear.secs) : Math.max(smear.to, smear.k - dt / smear.secs);
 }
 function smearFree() {
   if (smear.tex) smear.tex.dispose();
+  smear.tex = null; smear.at = -1; smear.lastDraw = 0;
+  if (smear.keep && gradeDeclOf(CH)) { if (smear.mesh) smear.mesh.material.uniforms.map.value = null; return; }   // (kept for this chapter's next one: smearWarm)
+  smear.keep = false;
   if (smear.mesh) { smear.mesh.geometry.dispose(); smear.mesh.material.dispose(); }
-  smear.tex = smear.mesh = smear.scene = smear.cam = null; smear.at = -1; smear.lastDraw = 0;
+  smear.mesh = smear.scene = smear.cam = null;
+}
+function smearBuild() {
+  if (smear.mesh) return;
+  const mat = new THREE.ShaderMaterial({
+    uniforms: { map: { value: smear.tex }, a: { value: 0 } },
+    vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+    fragmentShader: 'uniform sampler2D map; uniform float a; varying vec2 vUv; void main() { gl_FragColor = vec4(texture2D(map, vUv).rgb, a); }',
+    transparent: true, depthTest: false, depthWrite: false, toneMapped: false
+  });
+  smear.mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat);
+  smear.mesh.frustumCulled = false;
+  smear.scene = new THREE.Scene(); smear.scene.add(smear.mesh);
+  smear.cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+}
+/* v33.0 (23 Dec 2026, R125's debug): MADE UNDER THE COVER, AND KEPT, for a chapter with a film look (`render.grade`, whose films ask
+   for this blur: episode 5 chapter 5's fall). Its one small program was made on the fall's own second frame, on screen, and thrown
+   away each time the blur came to rest, so made again at the next. Here it is built once, drawn into one pixel with nothing of it
+   showing (`a` 0), and kept until a chapter without the look comes (smearFree). Every other chapter never comes here: its blur is
+   made when it is first asked for and let go at rest, exactly as before */
+function smearWarm() {
+  if (!gradeDeclOf(CH) || !smear.ok) return;
+  smearBuild(); smear.keep = true;
+  const st = renderer.getScissorTest(), ac = renderer.autoClear;
+  try {
+    smear.mesh.material.uniforms.a.value = 0;
+    renderer.setScissor(0, 0, 1, 1); renderer.setScissorTest(true); renderer.autoClear = false;
+    renderer.render(smear.scene, smear.cam);
+  } catch { /* a warm that fails costs a hitch later, never the chapter */ }
+  finally { renderer.setScissorTest(st); renderer.autoClear = ac; }
 }
 const _smv = new THREE.Vector2();
 /* after both passes: the last frame over this one, then this frame (with the trail in it) copied for the next.
@@ -3357,18 +3389,7 @@ function smearPass() {
     smear.w = w; smear.h = h; smear.at = -1; smear.check = true;
     if (smear.mesh) smear.mesh.material.uniforms.map.value = smear.tex;
   }
-  if (!smear.mesh) {
-    const mat = new THREE.ShaderMaterial({
-      uniforms: { map: { value: smear.tex }, a: { value: 0 } },
-      vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
-      fragmentShader: 'uniform sampler2D map; uniform float a; varying vec2 vUv; void main() { gl_FragColor = vec4(texture2D(map, vUv).rgb, a); }',
-      transparent: true, depthTest: false, depthWrite: false, toneMapped: false
-    });
-    smear.mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat);
-    smear.mesh.frustumCulled = false;
-    smear.scene = new THREE.Scene(); smear.scene.add(smear.mesh);
-    smear.cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-  }
+  smearBuild();
   const now = performance.now();
   const dt = smear.lastDraw ? Math.min(0.25, (now - smear.lastDraw) / 1000) : 1 / 60;
   smear.lastDraw = now;
@@ -8959,11 +8980,15 @@ function evPress(x, y, pid, ts, ptype) {
 /* v22.0: a steady drag is one finger's; v23.0 CP13: and so are the hands-on gestures — a second finger landing on a
    phone (the hand that holds it) moved a twist's circle and its lifting let go of a held yield */
 const ONE_FINGER = new Set(['steady', 'craft', 'yield', 'surface', 'breath', 'gate', 'tug']);
+/* (23 Dec 2026: and DON'T MOVE, the hold with a ring: with one thumb kept still, the other thumb of the hands that hold the phone
+   touching the glass and lifting was read as HIS lift, a flinch, and its move as a drift of hundreds of pixels. A hold without a
+   ring answers as it always did) */
+const oneFinger = e => ONE_FINGER.has(e.kind) || (e.kind === 'hold' && !!e.o.ring);
 function evRelease(pid, ts, cancel) {
   if (ev && ev.started && !ev.briefing && ev.kind === 'rhythm') { if (pid !== undefined && ev.rBuilt) for (let l = 0; l < 3; l++) rhythmUp(ev, l, ts, 'p' + pid); return; }   // v30.0 (R24)
   const e = ev; if (!e || !e.down) return;
   // v22.0: a steady drag is one finger's — a second thumb lifting does not end it
-  if (ONE_FINGER.has(e.kind) && e.pid !== undefined && pid !== undefined && pid !== e.pid) return;
+  if (oneFinger(e) && e.pid !== undefined && pid !== undefined && pid !== e.pid) return;
   e.down = false;
   $('evBtn')?.classList.remove('down');
   /* the release carries no coordinates, so the drop lands where the last
@@ -8980,7 +9005,7 @@ function evRelease(pid, ts, cancel) {
 function evMove(x, y, pid, ts) {
   const e = ev; if (!e || !e.down) return;
   // v22.0: and its moves are that finger's (a second thumb's alternated with the first and jumped the mark)
-  if (ONE_FINGER.has(e.kind) && e.pid !== undefined && pid !== undefined && pid !== e.pid) return;
+  if (oneFinger(e) && e.pid !== undefined && pid !== undefined && pid !== e.pid) return;
   e.drift = Math.max(e.drift, Math.hypot(x - e.downX, y - e.downY));
   if (e.kind === 'hold' && e.o.ring) { e.hx = x - e.downX; e.hy = y - e.downY; }   // v33.0: DON'T MOVE's dot follows the finger
   if (e.kind === 'match') { e.lastX = x; e.lastY = y; if (e.drag) { evDragTo(x, y); evMatchHover(x, y); } }
@@ -9533,6 +9558,8 @@ function evQuickBuild(e) {
    two and falls, red, the mark goes out, the whole picture jolts once; a low crack (`missSnd`), a longer buzz. Its words are the sheet's (event.quickHit,
    event.quickMiss, event.quickEarly) unless the chapter names its own (`hitWord`, `missWord`) */
 let _qfxT = 0;
+/* (its layer stands on the page, NOT inside #event: evResolve hides #event before it calls this, and a hidden layer draws nothing in
+   it. Builds 152 to 169 had it inside, and not one answer was ever seen) */
 function evQuickEcho(ok, early, o) {
   const q = $('evQuick'), fx = $('evQuickFx');
   if (fx) {
@@ -9607,6 +9634,7 @@ function motionListen() {
   if (motion.on) return; motion.on = true;
   addEventListener('devicemotion', (ev0) => {
     const r = ev0 && ev0.rotationRate; if (!r) return;
+    if (r.alpha == null && r.beta == null && r.gamma == null) return;   // (a phone with no gyroscope whose browser sends the reading empty: not a phone lying still)
     const a = Math.abs(+r.alpha || 0) + Math.abs(+r.beta || 0) + Math.abs(+r.gamma || 0); if (!Number.isFinite(a)) return;
     const now = performance.now(), dt = motion.last ? Math.min(0.2, Math.max(0, (now - motion.last) / 1000)) : 0.016;
     motion.rr += (a - motion.rr) * (1 - Math.exp(-dt / 0.08)); motion.last = now; motion.seen = true;
@@ -16034,6 +16062,9 @@ document.addEventListener('visibilitychange', () => {
     return;
   }
   if (cine) cine.last = now;
+  /* (23 Dec 2026: nor is the time away a long frame of the film. The log was told so in tick(), which a hidden page never runs,
+     so every switch to another app in a film wrote a wait of 2,000 ms that never was into the list ?diag shows) */
+  stallLog.was = false;
   if (kitCaps && pageHiddenAt) kitCaps.t0 += now - pageHiddenAt;
   /* (and a timer on the screen: its first frame back took up to half a second off it for the time away) */
   if (kitTimer) kitTimer.last = 0;
@@ -23847,6 +23878,7 @@ async function warmWorld(items) {
      (`render.grade`, which the focus rides) never comes here: every chapter but episode 5 chapter 5 is unchanged by
      construction */
   try { focusWarm(); } catch {}
+  try { smearWarm(); } catch {}                 // (and the films' motion blur, for the same chapters)
   try { warmLightStates(); } catch {}           // v15: the light counts play will reach, compiled now
   /* v14.16: the geometry of what is hidden, too — v15: into ONE pixel. The
      warm draw exists to upload buffers and build pipelines, which a draw does

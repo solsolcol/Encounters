@@ -1278,8 +1278,15 @@
       /* (R54 and R57: "the glimpse grows out of it in the same move") HIS EYES DRAWN TO THE THING THAT SHIMMERS: from where he
          stands, a slow push toward it (a third of the way, never nearer than 0.8 m), the lens closing on it, and the white rises
          over the last half second: the vision comes out of the thing he looked at */
+      /* (23 Dec 2026, R125's debug: SHE WAS GONE FROM HER ROOM AFTER A VISION) The second and the third are pressed in her room, she standing in it. Each took her away in its first frame, before the
+         white, and nothing of play's puts a hidden person back but the next phase: she stayed gone until the mirror's film. A vision borrows her between its own two cuts, and gives her back where
+         she stood and as she was turned */
+      const HC = cast.cheryl, hcAt = HC && HC.ready && !HC.hidden && HC.group.visible ? { x: HC.group.position.x, z: HC.group.position.z, ry: HC.group.rotation.y } : null;
+      const hcHome = (t) => { if (!hcAt) hideF(HC); else if (t >= T.back) standF(HC, hcAt.x, hcAt.z, hcAt.ry, t); };       // (before the vision she is left as play has her)
       const G = [null, { p: SPOT.slippers, y: 0.12 }, { p: SPOT.glass, y: 0.66 }, { p: SPOT.mbag, y: 0.86 }][n] || null;
-      const pushEye = G ? (() => { const dx = G.p.x - home[0], dz = G.p.z - home[2], L = Math.hypot(dx, dz) || 1, m = Math.max(0, Math.min(L * 0.33, L - 0.8));
+      const pushEye = G ? (() => { const dx = G.p.x - home[0], dz = G.p.z - home[2], L = Math.hypot(dx, dz) || 1, m0 = Math.max(0, Math.min(L * 0.33, L - 0.8));
+        /* (she stands in the room: his eyes go no nearer to her than 0.6 m on the way, or than they were) */
+        const off = (q) => hcAt ? Math.hypot(home[0] + dx / L * q - hcAt.x, home[2] + dz / L * q - hcAt.z) : 9, lim = Math.min(0.6, off(0)); let m = 0; while (m < m0 && off(Math.min(m0, m + 0.04)) >= lim) m = Math.min(m0, m + 0.04);
         return [home[0] + dx / L * m, home[1] - 0.06, home[2] + dz / L * m]; })() : home;
       /* (23 Dec 2026, the motion check: the key takes the nearest thing whichever way he faces, and with it behind him his eyes were thrown round 150 degrees in the second and a quarter
          before the white. They go TOWARD it, as far as eyes go in that time, 49 degrees; within that they reach it, as they do whenever it was on his screen) */
@@ -1325,7 +1332,7 @@
         look = 'MORNING'; day = true;
         /* (M7: her own sleeping take in the armchair the way it faces, dozeF: the draft asked for a take she does not have and
            stood her through the chair in her rest) */
-        onFrame = (t) => { if (t > T.in && t < T.back) { dozeF(L.at, L.ry, t); clerkAt(t); } else { hideF(cast.cheryl); hideF(cast.clerk); } };
+        onFrame = (t) => { if (t >= T.vis && t < T.back) { dozeF(L.at, L.ry, t); clerkAt(t); } else { hcHome(t); hideF(cast.clerk); } };
       } else {
         /* (23 Dec 2026: the hook working loose in the wall; the mirror gone off it, swinging, seen from the carpet; and what will matter: her heel coming back toward the suitcase behind her) */
         const R = ROOMS.r916, M = R.mirror.at, ryG = toward(HER_GLASS, { x: M[0], z: M[2] });
@@ -1334,7 +1341,7 @@
                   ...shotF(T.m2, T.out, 'heel', E6(6.45, 0.17, 1.42), E6(5.88, 0.11, 1.95), [70, 36], E6(6.40, 0.17, 1.46), E6(5.87, 0.11, 1.95), [64, 33], { focus: false }));
         look = 'LAMPS';
         onFrame = (t) => { const vis = t >= T.vis && t < T.back, d = t - T.m1;
-          if (vis && t >= T.m2) backAt(Math.min(STEP_SECS * 0.86, (t - T.m2) * 0.62), ryG, t); else hideF(cast.cheryl);
+          if (!vis) hcHome(t); else if (t >= T.m2) backAt(Math.min(STEP_SECS * 0.86, (t - T.m2) * 0.62), ryG, t); else hideF(cast.cheryl);
           /* (it strains and jerks on the hook, then hangs from the other one and swings, each swing less) */
           const strain = vis && t < T.m1 ? smo(c01((t - T.vis) / 0.5)) : 0;
           if (d < 0 || !vis) WORLD.mirrorAt('r916', 0.9 * strain, t, -1, 0.035 * strain * smo(c01((t - T.vis - 0.5) / 0.9)), -1 + 0.15 * strain);
@@ -1348,7 +1355,7 @@
       post = (t) => { if (post0) post0(t);
         const v = t >= T.vis && t < T.back;
         if (v !== visGr.on && WORLD.gradeOver) { visGr.on = v; WORLD.gradeOver(v ? (day ? GRADES.VISIONDAY : GRADES.VISION) : null, 0); } };
-      return stubFilm('glimpse' + n, keys, [[0, was], [T.vis, look], [T.back, was]], onFrame, post, () => { WORLD.mirrorAt('r916', 0); hideF(cast.cheryl); if (n === 1) { WORLD.lampsAll(9, 1); WORLD.doorOpen(9, 914, 0); } if (n === 2) hideF(cast.clerk);
+      return stubFilm('glimpse' + n, keys, [[0, was], [T.vis, look], [T.back, was]], onFrame, post, () => { WORLD.mirrorAt('r916', 0); hideF(cast.cheryl); if (hcAt) standAt(HC, hcAt); if (n === 1) { WORLD.lampsAll(9, 1); WORLD.doorOpen(9, 914, 0); } if (n === 2) hideF(cast.clerk);
         if (visGr.on && WORLD.gradeOver) { visGr.on = false; WORLD.gradeOver(null, 0); } });
     }
 
@@ -1963,7 +1970,9 @@
         w.xlow = exk * Math.min(1, Math.max((0.5 + 0.35 * Math.max(EX.ans || 0, EX.voice || 0)) * thin + 0.3 * pr, lurch));
         w.xhigh = EX.black && t < T.lobby ? 1 : exk * Math.min(1, 0.5 + 0.5 * (EX.voice || 0) + 0.3 * pr);
         w.xheld = qk * (1 - into(T.change + 1.0 + 0.8 * (T.musLate || 0), 3.0));
-        w.card = into(T.black - 0.4, 1.6);
+        /* (23 Dec 2026, R125's debug, and R56: "There must always be some music at any point": the film's clock stands at the black while THE NIGHT is up, and a bed asked for by that clock stood at a sixth
+           of itself, the ending's own piece already going down on the wall's: the card was read in all but silence. Whole from the black on; the bed's own ease brings it in) */
+        w.card = t >= T.black - 0.02 ? 1 : into(T.black - 0.4, 1.6);
         /* (R33, 21 Dec 2026: the AAA pass's E2, "music that follows the danger second by second") THE RISE: a layer of tight
            tremolo strings over the exchange, a little louder and higher each round of ANSWER IT (EX.rn, 1 to 6: a semitone up
            every two rounds, its pad with it), held down while a round is open so it never fights the knocks he answers, up with
