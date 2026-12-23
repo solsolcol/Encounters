@@ -4,7 +4,7 @@
 # Writes docs/V33.0-E5C5-ASKS.md, and the page he opens on his phone.
 import re, sys, json, html
 R = '/home/user/Encounters/'
-NOW = '167'
+NOW = '168'
 A = {
  13: [('What is not done yet', 'said', '')],
  14: [('Her sitting pose replaced by a proper one we already had', 'live', '122'), ('The "side by side" and snoring talk out', 'live', '122'), ('The carpet line out', 'live', '122')],
@@ -154,8 +154,8 @@ A = {
  151: [('The eye\'s round upper curve more like an almond, eased across the whole eye', 'live', '166: one even curve from corner to corner, at the height it had over the iris')],
  152: [('His eyebrows shaded a little more inward, toward his nose', 'live', '166: each brow\'s end by the nose drawn 2.5 mm further in, from its own paint')],
  153: [('The street no longer empty, on the ground and seen from above', 'open', 'under way: the street read against a list of what a real one has, then filled with cars, people, stalls, signs'), ('The buildings no longer basic', 'open', 'under way: real facades, nothing a plain box')],
- 154: [('Why the driver clips through his seat', 'said', 'his sitting pose was changed on 22 Dec for his shoulders and he was never fitted to the seat again: his back stood up to 7 cm behind the seat back'), ('The driver no longer through his seat', 'now', 'fitted to his seat again, whole; measured clear at eight moments of the ride; the film check now reads every rider against their seat')],
- 155: [('Why the driver is so bent', 'said', 'my own casting code, not his pose: a rule that calms a talking head was laid on his one sitting pose and pulled his chest and head half-way to a man leaning on his chin'), ('His back and neck straighter', 'now', 'he sits upright against the seat, neck straight, head level; that rule is off for him'), ('No clipping from any angle', 'now', 'every point of his skin measured against the seat, wheel, door, console, floor and roof at eight moments: nothing hard is touched; hands flat on his legs, feet on the floor')],
+ 154: [('Why the driver clips through his seat', 'said', 'his sitting pose was changed on 22 Dec for his shoulders and he was never fitted to the seat again: his back stood up to 7 cm behind the seat back'), ('The driver no longer through his seat', 'live', 'fitted to his seat again, whole; measured clear at eight moments of the ride; the film check now reads every rider against their seat')],
+ 155: [('Why the driver is so bent', 'said', 'my own casting code, not his pose: a rule that calms a talking head was laid on his one sitting pose and pulled his chest and head half-way to a man leaning on his chin'), ('His back and neck straighter', 'live', 'he sits upright against the seat, neck straight, head level; that rule is off for him'), ('No clipping from any angle', 'live', 'every point of his skin measured against the seat, wheel, door, console, floor and roof at eight moments: nothing hard is touched; hands flat on his legs, feet on the floor')],
  156: [('The buildings themselves improved, not only things added to the street', 'open', 'first now: the street\'s own shophouses, the hotel and the blocks beside them made to look like real buildings, on the ground and from above')],
  157: [('The new street things preloaded: no sudden stutter, pause or drop in speed', 'open', 'each new file loads under the loading screen and is drawn once there; the opening is then measured frame by frame against the build before')],
 }
