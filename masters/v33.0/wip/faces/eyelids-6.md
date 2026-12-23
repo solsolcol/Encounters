@@ -28,7 +28,7 @@ that surface or the face's, whichever stands further out, run together over 1.2 
 corners set back a millimetre; both lids evened by place. Hers less forward (2.4 mm against his 3.8), her upper lid
 left lying under its fold, and the pouch under her lower lid brought back to a soft roll (it stood out as a ledge). Under
 her eyes the light too is evened (BANDLOW: the hollow beside her nose stood as a dark panel in a side light); over them
-not a point of light is changed.
+and on her nose not a point of light is changed.
 Now: his outer corner to the front of the eye 10.2 mm, hers 9.0.
 
 **From in front nothing moved**: his open eye in paint, the old file against the new, 0.02 % of the picture's points
