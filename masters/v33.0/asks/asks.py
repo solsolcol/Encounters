@@ -198,7 +198,7 @@ for r in rows:
 # (what is not done is counted off the one list of it, so the head of the page and the list always agree)
 C['open'] = sum(1 for t, b, s in LEFT if s == 'open'); C['you'] = sum(1 for t, b, s in LEFT if s == 'you'); C['now'] = C.get('now', 0) + sum(1 for t, b, s in LEFT if s == 'now')
 md = ['# The finale: every ask of the past three days, and where each one stands', '', 'R102 and R103 of docs/V33.0-E5C5-PLAN.md. MADE BY masters/v33.0/asks/asks.py (his words read out of the plan; the states kept there): run it again after a change, never edit this file. Build %s is the one being made.' % NOW, '',
-      ' · '.join('%s: %d' % (S[k], C.get(k, 0)) for k in ('live', 'live', '168: open', 'you', 'said', 'rule')), '', '| R | His words | The ask | State |', '|---|---|---|---|']
+      ' · '.join('%s: %d' % (S[k], C.get(k, 0)) for k in ('live', 'now', 'open', 'you', 'said', 'rule')), '', '| R | His words | The ask | State |', '|---|---|---|---|']
 for r in rows:
     q = ('"%s"' % r['q'].replace('\n', ' / ')) if r['q'] else '(%s)' % r['x']
     if not r['a']: md.append('| R%d | %s | no ask in it | |' % (r['n'], q))
