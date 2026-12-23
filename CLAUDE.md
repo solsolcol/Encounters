@@ -734,7 +734,9 @@ the list that fits it, with its version.
   what you have access to"): the open work is split into pieces that do not touch one another and each is given to a FORK of the session (Agent, `subagent_type: "fork"`: it carries the whole conversation
   and this file, on the session's own model and effort), as many as the machine can feed. Each has its OWN copy of the parts and its own assembled chapter (`ENC_PARTS`, assemble.py `--out`, scratch
   ag/<name>), edits nothing shared, writes nothing to git, and hands back a patch; every patch is read and merged by the session, which alone builds, checks and deploys. What bounds it is the machine
-  (four cores, 16 GB: three labs and two probes at once; a lab sleeps between requests since that day), never my wish to hold the work. (v33.0, R158/R159)
+  (four cores, 16 GB: three labs and two probes at once; a lab sleeps between requests since that day), never my wish to hold the work. AND EVERY PIECE IS REVIEWED BY THE SESSION BEFORE IT GOES IN
+  (R160: "Dont u need to review each agent's code and work too"): the patch read line by line, what it removes too, against the plan and these rules; its pictures opened full size and taken again on the
+  merged game; its numbers run again, never taken on its word; what does not pass goes back to the fork with the reason. (v33.0, R158 to R160)
 - e5c4 (14 Dec 2026: S1·19, the tree near Old Changi Hospital) IS PLANNED WITH ITS DIRECTION FIRST AND GOES LIVE ONCE, WHOLE
   ("Write the full build plan for the next chapter including the overall creative direction and storytelling direction
   as you recent chapter has been mostly substandard crap"; then his tap "Build it, show me when whole", of four choices,

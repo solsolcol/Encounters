@@ -10,7 +10,7 @@ A = {
  14: [('Her sitting pose replaced by a proper one we already had', 'live', '122'), ('The "side by side" and snoring talk out', 'live', '122'), ('The carpet line out', 'live', '122')],
  15: [('Her sitting and head turn in the taxi', 'live', '122, again in 152')],
  16: [('Reuse old animations instead of buying new ones', 'rule', '')],
- 17: [('An animation library, searched first', 'rule', 'kept in the project'), ('Its newest moves added: her walk, the driver, his shoes', 'open', '')],
+ 17: [('An animation library, searched first', 'rule', 'kept in the project'), ('Its newest moves added: her natural walk, his walk, the driver\'s sit, each with what it was measured to do', 'live', 'in the library since 23 Dec')],
  18: [],
  19: [('The exercise-like sitting gone', 'live', '122')],
  20: [('The old armchair pose gone', 'live', '122')],
@@ -160,6 +160,7 @@ A = {
  157: [('The new street things preloaded: no sudden stutter, pause or drop in speed', 'open', 'each new file loads under the loading screen and is drawn once there; the opening is then measured frame by frame against the build before')],
  158: [('Work faster, more efficient, more in parallel', 'rule', 'bigger steps; the build, the speed measure and the pictures run behind while the next piece is written; routine write-ups go to a helper')],
  159: [('As many agents as possible in parallel, all on Opus 5.6 at max effort, with the full context and every rule', 'rule', 'the open work split into pieces that do not touch one another, each given to a full copy of this session')],
+ 160: [('Every agent\'s code and work reviewed', 'rule', 'each patch read line by line, its pictures opened full size and taken again on the merged game, its numbers run again; what does not pass goes back')],
 }
 LEFT = [('Small camera steps in the endings', 'the largest, in every ending, is mended (live in 157); 66 small ones left to look at', 'open'), ('The hotel lit with its real light', 'the lobby, lift, corridor and rooms; made, not yet judged', 'open'), ('Food stalls and motorbikes near the taxi', '', 'open'), ('The visions filmed like the rest', 'the three glimpses', 'open'),
         ('Zavier\'s open eyes taller', 'R136', 'open'), ('The street and the view down from the windows improved further; the buildings less basic', 'R137', 'open'), ('The films other than the opening photographed with the new street', 'under way', 'open'), ('A full bug test and debug of the whole finale', 'after everything above it', 'open'), ('Season 2 started', 'after you pick the bridge', 'open'),
