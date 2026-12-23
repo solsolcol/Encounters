@@ -47,14 +47,14 @@
   /* HIS ROOM, 914, with its main light on: warm and even, the city's blue through the sheer */
   const ROOM = sky({
     stops: [[0.00, '#1e2230'], [0.46, '#262838'], [0.50, '#3e3648'], [0.53, '#342f44'], [0.60, '#22253a'], [0.80, '#151a2e'], [1.00, '#0e1224']],
-    bg: 0x10131f, fog: [0x14141c, 0.006],
+    bg: 0x10131f, fog: [0x8b6d60, 0.006],   // (R125: the street below the windows fades into the far picture's haze, as the tone mapping shows it; the room is 9 m deep, a 200th of it)
     hemi: [0xffe2c0, 0x3a2e28, 0.66], key: [0xffd2a0, 0.56, 1.6, 2.2, -0.8], fill: [0x8088a8, 0.2],
     vmHemi: [0xffe2c0, 0x3a2e28, 0.66], vmKey: [0xffd2a0, 0.5] });
   /* A ROOM ON ITS LAMPS (the main light off: his after the order, hers as he follows her in): the bedside lamps' warm pools,
      the rest of the room falling into the city's blue */
   const LAMPS = sky({
     stops: [[0.00, '#1a1e2c'], [0.46, '#20222f'], [0.50, '#30293a'], [0.53, '#2a2536'], [0.60, '#1c1f30'], [0.80, '#121626'], [1.00, '#0c0f1e']],
-    bg: 0x0c0e16, fog: [0x101016, 0.008],
+    bg: 0x0c0e16, fog: [0x8b6d60, 0.008],
     hemi: [0xffc890, 0x221a16, 0.25], key: [0xffb878, 0.22, 2.4, 1.4, -1.4], fill: [0x5a6688, 0.11],
     vmHemi: [0xffc890, 0x221a16, 0.36], vmKey: [0xffb878, 0.28] });
   /* THE NINTH FLOOR'S CORRIDOR: wall lamps in a row, warm on dark wood and the red-and-gold carpet */

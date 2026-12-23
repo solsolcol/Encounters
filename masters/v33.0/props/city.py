@@ -1,28 +1,45 @@
 #!/usr/bin/env python3
-"""v33.0 · THE CITY THROUGH THE WINDOWS (the tracker's CP4.4): each floor's night picture (props/PROMPTS.txt 8 and 9; kept on
-the working machine in src/props/refs) written for the game at 2560 wide (a window shows its 110 degrees at about twice
-a phone's own pixels a degree), and the places of its red aircraft lamps read off the picture (bright, saturated red
-specks above the roofs), printed as [u, v] (0..1 from the picture's left and top) for b_world.js's CITY table to blink.
-SINCE BUILD 14: the sky ABOVE the picture is made here and laid over it in the same file (SKY rows on top), so a window
-looked up through from close shows night sky where the picture's top edge and the background behind it had shown: each
-column begins as the picture's own top row (no seam), blurs into the mean as it climbs, and darkens with the angle above
-the horizon as a city's lit haze does; a faint slow cloud and a little grain against banding. b_world.js's cityBand maps
-the picture to v SKY_K..1 and the sky to 0..SKY_K (SKY_K printed).
+"""v33.0 · THE FAR CITY THROUGH THE WINDOWS (the tracker's CP4.4; made again at R125 to R127, 23 Dec 2026: "the street view from
+the room window looks fake still ... more depth than just a flat cutout. Upscale the resolution of that image").
+
+Each floor's night picture (props/PROMPTS.txt 8 and 9; kept on the working machine in src/props/refs) was a band 62 m outside the
+windows with everything in it, the railway and the roofs under the window included: a photograph hung outside, and at 2560 px
+across 110 degrees softer than a phone draws. SINCE R125 the street itself is drawn below the rooms (b_world.js: gLs under gUp),
+so the picture is kept for what is FAR, where a picture is right (nothing far moves against anything else as he walks):
+
+  * made from the picture SHARPENED TWICE OVER (Topaz, High Fidelity V3, on the picture's own first generation: src/props/refs/
+    city9-a1-x2.png and city12-a1-x2.png, 7168 x 3072; its 9 px dark border patched from the original), written 4096 wide (a
+    window shows its 110 degrees at 37 px a degree: a phone draws 27; 4096 is every phone's largest texture);
+  * only its rows down to VC of its height (the skyline, the towers, the blocks before them); from FADE0 to VC it dissolves into
+    the picture's own haze (its sky's colour low over the roofs), so its foot is haze where the street's own far end and the
+    mist before it meet it; everything nearer in the picture (the railway, the road, the roofs under the camera) is not in the file;
+  * the sky above the picture laid over it in the same file as before (SKY rows: build 14), from the picture's own top row.
+
+b_world.js's cityBand hangs it round the LENS (it follows it: a far thing), drawn before everything else; its red aircraft lamps
+blink where the picture has them (their places read off the first generation, printed as [u, v] of the WHOLE picture).
+Printed for b_world.js's CITYFAR and CITY: SKY_K (the sky's share of the file's height), VC, each picture's haze as the game
+draws it (linear, times the band's 0xd2 grey).
     python3 -I masters/v33.0/props/city.py"""
 import json, os, sys
 import numpy as np
 from PIL import Image
 from scipy import ndimage
+Image.MAX_IMAGE_PIXELS = None
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
-SKY = 512                      # rows of sky laid over the picture
+W_OUT = 4096                   # the file's width
+SKY = 160                      # rows of sky laid over the picture (smooth: a few rows are enough)
+VC, FADE0 = 0.53, 0.47         # the picture is kept down to VC of its height, dissolving into its haze from FADE0 (its horizon is 0.45 down it)
+BORDER = 12                    # the sharpened picture's dark border, patched from the original
 R_M, HB_M, TOP_M, SKY_M = 62.0, 62.0 * 1.92 / (3584 / 1536), 62.0 * 1.92 / (3584 / 1536) * 0.45, 200.0   # b_world.js cityBand's numbers
 
-def make_sky(pic, W, H):
-    """SKY rows, the last (bottom) one the picture's own top row; each row up a height h over the picture's top"""
+def make_sky(pic, W):
+    """SKY rows, the last (bottom) one the picture's own top row; each row up a height h over the picture's top. Its numbers were
+    written for 512 rows at 2560 across (build 14): f and wk carry them to this file's"""
+    f, wk = 512.0 / SKY, W / 2560.0
     top = pic[0]                                             # (W, 3)
     mean = top.mean(0)
     rng = np.random.default_rng(55020)
-    cloud = ndimage.gaussian_filter(rng.standard_normal((SKY // 4 + 8, W // 4 + 8)), (10, 34), mode='mirror')
+    cloud = ndimage.gaussian_filter(rng.standard_normal((SKY // 4 + 8, W // 4 + 8)), (10 / f, 34 * wk), mode='mirror')
     cloud = cloud / (np.abs(cloud).max() + 1e-6)
     cloud = np.asarray(Image.fromarray(((cloud + 1) * 127.5).astype(np.uint8)).resize((W, SKY), Image.BICUBIC)).astype(np.float32) / 127.5 - 1
     rows = np.zeros((SKY, W, 3), np.float32)
@@ -31,18 +48,21 @@ def make_sky(pic, W, H):
         h = TOP_M + SKY_M * t                                # metres over the eye at the band's distance
         el = np.degrees(np.arctan2(h, R_M)); el0 = np.degrees(np.arctan2(TOP_M, R_M))
         dark = 0.36 + 0.64 / (1 + ((el - el0) / 20.0) ** 2)  # the lit haze thins as the eye climbs (flat at the join, as the picture's own sky is)
-        sig = min(i * 1.6, 160.0)
+        sig = min(i * f * 1.6, 160.0) * wk
         col = ndimage.gaussian_filter1d(top, sig, axis=0, mode='mirror') if sig > 0.3 else top
-        k = min(1.0, i / 90.0)
+        k = min(1.0, i * f / 90.0)
         base = col * (1 - k) + mean * k
-        cl = 1 + 0.07 * cloud[SKY - 1 - i] * min(1.0, i / 60.0)
+        cl = 1 + 0.07 * cloud[SKY - 1 - i] * min(1.0, i * f / 60.0)
         rows[SKY - 1 - i] = base * dark * cl[:, None]
-    rows += rng.uniform(-0.9, 0.9, rows.shape).astype(np.float32) * np.minimum(1.0, np.arange(SKY)[::-1] / 40.0)[:, None, None]
+    rows += rng.uniform(-0.9, 0.9, rows.shape).astype(np.float32) * np.minimum(1.0, np.arange(SKY)[::-1] * f / 40.0)[:, None, None]
     return rows
+
+def lin(c): c = np.asarray(c, np.float64) / 255.0; return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+
 SRC = os.path.join(ROOT, 'masters/v33.0/src/props/refs')
-OUT = {}
-for name, key in (('city9-a1.png', 'w55city9'), ('city12-a1.png', 'w55city12')):
-    im = Image.open(os.path.join(SRC, name)).convert('RGB')
+OUT, HAZE = {}, {}
+for name, key in (('city9-a1', 'w55city9'), ('city12-a1', 'w55city12')):
+    im = Image.open(os.path.join(SRC, name + '.png')).convert('RGB')
     W, H = im.size
     a = np.asarray(im).astype(np.float32)
     r, g, b = a[..., 0], a[..., 1], a[..., 2]
@@ -55,17 +75,39 @@ for name, key in (('city9-a1.png', 'w55city9'), ('city12-a1.png', 'w55city12')):
             for i, (px, py, n) in enumerate(pts):
                 if abs(x - px) < 9 and abs(y - py) < 9: pts[i] = ((px * n + x) / (n + 1), (py * n + y) / (n + 1), n + 1); break
         else: pts.append((x, y, 1))
-    pts = [(round(px / W, 4), round(py / H, 4)) for px, py, n in pts if n >= 2]
+    pts = [(round(px / W, 4), round(py / H, 4)) for px, py, n in pts if n >= 2 and py / H < FADE0]
     OUT[key] = pts
-    small = im.resize((2560, round(2560 * H / W)), Image.LANCZOS)
-    pic = np.asarray(small).astype(np.float32)
-    Wp, Hp = small.size
-    sky = make_sky(pic, Wp, Hp)
+    # the sharpened picture, its border patched
+    big = Image.open(os.path.join(SRC, name + '-x2.png')).convert('RGB')
+    W2, H2 = big.size
+    assert (W2, H2) == (W * 2, H * 2), (big.size, im.size)
+    b2 = np.asarray(big).astype(np.float32).copy()
+    up = np.asarray(im.resize((W2, H2), Image.BICUBIC)).astype(np.float32)
+    edge = np.ones((H2, W2), np.float32)
+    edge[BORDER:H2 - BORDER, BORDER:W2 - BORDER] = 0
+    edge = np.clip(ndimage.gaussian_filter(edge, 3.0) * 3.0, 0, 1)
+    edge[:BORDER] = 1; edge[H2 - BORDER:] = 1; edge[:, :BORDER] = 1; edge[:, W2 - BORDER:] = 1
+    b2 = b2 * (1 - edge[..., None]) + up * edge[..., None]
+    # its rows down to VC, at the file's width
+    rows = int(round(H2 * VC))
+    Hp = int(round(W_OUT * rows / W2))
+    pic = np.asarray(Image.fromarray(np.clip(b2[:rows] + 0.5, 0, 255).astype(np.uint8), 'RGB').resize((W_OUT, Hp), Image.LANCZOS)).astype(np.float32)
+    # the picture's haze: its sky's colour low over the roofs (the median of the sky's own pixels, rows 0.05 to 0.25 of the whole
+    # picture: the towers that reach into them are few), a little of each column's own colour left in it
+    skyrows = a[int(H * 0.05):int(H * 0.25)]
+    haze = np.median(skyrows.reshape(-1, 3), axis=0)
+    HAZE[key] = [round(float(v), 5) for v in (lin(haze) * float(lin([0xd2])[0]))]
+    v = (np.arange(Hp) + 0.5) / Hp * VC                      # each row's place in the whole picture
+    k = np.clip((v - FADE0) / (VC - FADE0), 0, 1); k = k * k * (3 - 2 * k)
+    k[-2:] = 1.0                                             # (the foot rows are haze alone: the band's skirt under them repeats the last)
+    pic = pic * (1 - k[:, None, None]) + haze[None, None, :] * k[:, None, None]
+    sky = make_sky(pic, W_OUT)
     full = np.concatenate([sky, pic], axis=0)
     out = Image.fromarray(np.clip(full + 0.5, 0, 255).astype(np.uint8), 'RGB')
     dst = os.path.join(ROOT, 'assets', key + '.webp')
     tmp = dst + '.new'                       # (a new file renamed over the old: a build's snapshot made with ENC_DISTLINK shares
-    out.save(tmp, 'WEBP', quality=88, method=6)   # the old one's inode, and a save in place would change it under a probe)
+    out.save(tmp, 'WEBP', quality=90, method=6)   # the old one's inode, and a save in place would change it under a probe)
     os.replace(tmp, dst)
-    print(key, out.size, '%d KB' % (os.path.getsize(dst) // 1024), 'lamps', len(pts), 'SKY_K %.6f' % (SKY / out.size[1]))
+    print(key, out.size, '%d KB' % (os.path.getsize(dst) // 1024), 'lamps', len(pts), 'SKY_K %.6f' % (SKY / out.size[1]), 'VC', VC, 'haze sRGB', haze.round(1).tolist(), 'as drawn (linear)', HAZE[key])
 print(json.dumps(OUT))
+print(json.dumps(HAZE))
