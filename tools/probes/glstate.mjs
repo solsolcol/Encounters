@@ -12,13 +12,14 @@
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import { LAUNCH, PAGE } from '../../testlib.mjs';
+import { swapAssets } from './swap.mjs'; import { newAssets } from './newassets.mjs'; import { routeChapter } from './chroute.mjs';   // (R157, 23 Dec 2026: CHFILE, NEW and SWAP serve what is not built yet over the snapshot; DPR=<pixels a point>: a combination does not depend on it, and a small page is quick)
 const PHONE = !!process.env.PHONE, OUT = process.env.OUT || '/tmp/glstate', CH = process.env.CH || 'e5c5', CAP = +(process.env.CAP || 900);
 fs.mkdirSync(OUT, { recursive: true });
 const T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0) + 's', ...a);
 const b = await chromium.launch(LAUNCH);
-const ctx = await b.newContext(PHONE ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }
+const ctx = await b.newContext(PHONE ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: +(process.env.DPR || 2), isMobile: true, hasTouch: true }
                                      : { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
-const p = await ctx.newPage(); let errs = 0;
+const p = await ctx.newPage(); let errs = 0; if (process.env.COUNT) await (await import('./nodraw.mjs')).noDraw(p);   /* (COUNT=1: every call read and none drawn: the whole pre-roll and the film in minutes) */ await routeChapter(p, process.env.ENC_DIST || 'dist', CH); await swapAssets(p); await newAssets(p, process.env.ENC_DIST || 'dist');
 p.on('pageerror', e => { errs++; log('PAGEERROR', e.message); });
 p.on('console', m => { if (m.type() === 'error') { errs++; log('CONSOLE', m.text().slice(0, 240)); } });
 await p.addInitScript(() => {
