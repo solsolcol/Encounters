@@ -5851,7 +5851,7 @@
        Their haze is the street's own fog, read each frame: a wall fades as the street's own walls do, a LIGHT carries several
        times further (as a lit window does through haze), all of it thinner higher up. Linear colours drawn with no tone
        mapping, so what they fade into is the fog's colour exactly, in the picture and in a mirror alike. */
-    const CITYK = { haze: new THREE.Color(0x5a4842), k: new THREE.Vector4(0.0125, 0.0016, 0, 1), g: new THREE.Vector4(GY_ROAD, 0, 0, 0), pts: [], v2: new THREE.Vector2(), sky: null, hz: new THREE.Vector4(0, 0, 0, 0) };
+    const CITYK = { haze: new THREE.Color(0x5a4842), k: new THREE.Vector4(0.0125, 0.0016, 0, 1), g: new THREE.Vector4(GY_ROAD, 1, 0, 0), pts: [], v2: new THREE.Vector2(), sky: null, hz: new THREE.Vector4(0, 0, 0, 0) };
     /* THE SKY BEHIND THEM (the second cut: faded into the fog's one colour, every tower stood paler than the dark sky over it, a
        cardboard cut-out): each fades into the sky's own colour in its own direction, read from the engine's sky picture (the
        dome's: found here by its shape) and drawn through the same tone mapping, so a far tower is the sky's colour exactly and
@@ -5861,93 +5861,237 @@
     /* (R125) FROM A ROOM the haze is the far picture's own (CITYK.hz: its colour, and 1; from the street 0 and the sky's as above): the street's far end, the blocks
        behind it and the mist all dissolve into the colour the picture's foot is */
     const CITYSKY = 'uniform sampler2D uCitySky; uniform vec4 uCityHaze;\nvec3 citySky(vec3 w) { vec3 dir = normalize(w - cameraPosition); return mix(texture2D(uCitySky, vec2(0.5, 0.5 + asin(clamp(dir.y, -1.0, 1.0)) / 3.14159265)).rgb, uCityHaze.rgb, uCityHaze.a); }';
+    /* (R137, 23 Dec 2026: "The buildings look too basic") EACH BLOCK A BUILDING. Read first in build 163's pictures from both floors and from the street: a block was a
+       dark box with a few lit windows. What a Bangkok block shows at night, drawn here from each one's own seed: WHAT IT IS (flats, an office's bands of glass, a
+       condominium's balconies, an old concrete block, a row of shophouses), its paint faded and STREAKED by the rain, lighter where the street's lamps reach it; the slab's
+       edge and the pilaster of every bay; an AIR CONDITIONER's box under half the windows, a sill; a block of flats' OPEN GALLERIES up its back, a tube lit over every
+       door all night; a tower's PARKING DECKS; SHOPS along the foot of the face it turns to its road (shutters down, a few lit, a sign over each); a LAMP on the
+       wall here and there and its light down the wall; the top floor's louvres; a strip of light up a tower's corners, another floodlit from its foot. THE ROOF: screed
+       patched with tar, puddles with the sky in them, a lamp and its pool, corrugated tin (ribbed, rusted sheet by sheet). What stands on a roof is its own shape
+       (kinds 6, 7 and 9, placed below). Everything finer than a pixel gives its average (`small`, `fine`, and each lamp's own size against the pixel's), so nothing
+       crawls. aCity2: the face turned to its road and the one behind it (1 to 4: +x, -x, +z, -z), whether it wears a row's paint, whether it stands on another.
+       KEPT FROM R125's CUT, each learned from a picture: from a room nothing of it is drawn past 168 m (it is wholly haze by 165, and the far picture and the floor's lights
+       stand there), and it goes into that haze wall and windows alike (a dither there showed as a screen door); a window's edge is as soft as a pixel is wide on it; a
+       window's kind by its seed (a pair of narrow ones, one plain, a wide one, one over a balcony's dark band); most windows dim behind a curtain, a few bright, an unlit
+       one darker than its wall; a stair lit all night up one line of its windows; a tower's top floor dark; the street lamps' light on the lowest floors; a lit sign's
+       colour its own (kind 5) */
     const CITYGLSL = [
-      'varying vec3 vCityW; varying vec3 vCityL; varying vec3 vCityN; varying vec3 vCityS; varying vec4 vCityI;',
-      'uniform vec4 uCityK; uniform vec4 uCityG;', CITYSKY,
+      'varying vec3 vCityW; varying vec3 vCityL; varying vec3 vCityN; varying vec3 vCityS; varying vec4 vCityI; varying vec4 vCityJ;',
+      'uniform vec4 uCityK; uniform vec4 uCityG;',
+      CITYSKY,
       'float cityH(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+      'float cityV(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(cityH(i), cityH(i + vec2(1.0, 0.0)), f.x), mix(cityH(i + vec2(0.0, 1.0)), cityH(i + vec2(1.0, 1.0)), f.x), f.y); }',
+      'float cityX(float v, float a, float b, float e) { return smoothstep(a - e, a + e, v) * (1.0 - smoothstep(b - e, b + e, v)); }',
+      'float cityB(vec2 f, vec4 r, vec2 e) { return cityX(f.x, r.x, r.z, e.x) * cityX(f.y, r.y, r.w, e.y); }',
+      'vec3 cityPaint(float s) { float k = fract(s * 41.3); vec3 c = k < 0.24 ? vec3(0.62, 0.57, 0.46) : (k < 0.46 ? vec3(0.52, 0.52, 0.50) : (k < 0.60 ? vec3(0.44, 0.54, 0.48) : (k < 0.74 ? vec3(0.60, 0.47, 0.43) : (k < 0.88 ? vec3(0.45, 0.52, 0.60) : vec3(0.68, 0.67, 0.63))))); return c * (0.7 + 0.5 * fract(s * 11.3)); }',
+      'vec3 cityRow(float s) { return mix(vec3(0.17, 0.155, 0.125), mix(vec3(0.115, 0.155, 0.14), vec3(0.18, 0.125, 0.105), fract(s * 23.7)), fract(s * 13.9)); }',
       'vec3 cityShade() {',
       '  float seed = vCityI.x, lit = vCityI.y, kind = vCityI.w;',
       '  float d = distance(vCityW, cameraPosition);',
-      '  if (uCityHaze.a > 0.5 && d > 168.0) discard;',                                   // (from a room: not drawn past 168 m: it is wholly haze by 165 (below), and the far picture and the floor's lights stand there)
+      '  if (uCityHaze.a > 0.5 && d > 168.0) discard;',
       '  float hk = mix(1.0, 0.55, clamp((vCityW.y - uCityG.x) / 180.0, 0.0, 1.0));',
       '  float fs = 1.0 - exp(-pow(d * uCityK.x * hk, 2.0));',
       '  float fl = exp(-pow(d * uCityK.y * hk, 2.0));',
-      '  float up = uCityHaze.a * smoothstep(100.0, 165.0, d); fs = max(fs, up); fl *= 1.0 - up;',   // (from a room: into the haze, wall and windows alike. A dither there showed as a screen door)
+      '  float up = uCityHaze.a * smoothstep(100.0, 165.0, d); fs = max(fs, up); fl *= 1.0 - up;',
       '  vec3 sky = citySky(vCityW);',
-      '  float low = exp(-max(vCityL.y, 0.0) / 11.0);',                                   // (the street lamps' light, on its lowest floors)
-      '  if (kind > 4.5) {',                                                                 // (a lit sign on a roof: its colour its own, blocks of dark for its letters)
+      '  float thing = step(5.5, kind);',
+      '  float low = exp(-max(vCityL.y, 0.0) / 11.0) * (1.0 - thing);',
+      '  float wg = uCityG.y;',
+      '  vec3 glow = vec3(0.070, 0.058, 0.050) * wg;',
+      '  if (kind > 4.5 && kind < 5.5) {',
       '    vec3 sc = seed < 0.25 ? vec3(1.0, 0.16, 0.14) : (seed < 0.5 ? vec3(0.25, 0.6, 1.0) : (seed < 0.75 ? vec3(0.25, 1.0, 0.5) : vec3(1.0, 0.9, 0.7)));',
       '    float su = (abs(vCityN.x) > 0.5 ? vCityL.z : vCityL.x) / vCityS.y, sv = vCityL.y / vCityS.y;',
       '    float glyph = step(0.42, cityH(floor(vec2(su * 2.6 + seed * 40.0, sv * 3.0)))) * step(0.18, sv) * step(sv, 0.82) * step(abs(su) * vCityS.y, (abs(vCityN.x) > 0.5 ? vCityS.z : vCityS.x) * 0.5 - 0.5);',
       '    float face = step(abs(vCityN.y), 0.5) * step(0.5, abs(vCityN.z) + abs(vCityN.x) * step(vCityS.x, vCityS.z));',
       '    return mix(vec3(0.012), sky, fs) + sc * (0.16 + 0.84 * glyph) * face * 0.8 * uCityK.w * fl;',
       '  }',
-      '  vec3 paint = kind > 3.5 ? mix(vec3(0.17, 0.155, 0.125), mix(vec3(0.115, 0.155, 0.14), vec3(0.18, 0.125, 0.105), fract(seed * 23.7)), fract(seed * 13.9)) : vec3(0.026, 0.024, 0.026) * (0.6 + 0.8 * fract(seed * 11.3));',
-      '  if (vCityN.y > 0.5) {',                                                              // (a roof, seen from a room above it: its parapet a paler rim, plant and sheds and tanks on it, a lamp here and there)
+      '  if (kind > 6.5 && kind < 7.5) {',
+      '    vec3 n = normalize(vCityN);',
+      '    float hl = pow(max(dot(n, normalize(vec3(0.45, 0.4, 0.8))), 0.0), 6.0), rk = 0.5 + 0.5 * max(n.y, abs(n.x * 0.7 + n.z * 0.7));',
+      '    vec3 tc = seed < 0.62 ? vec3(0.40, 0.42, 0.44) : (seed < 0.86 ? vec3(0.07, 0.16, 0.40) : vec3(0.05, 0.05, 0.055));',
+      '    float band = seed < 0.62 ? 0.8 + 0.2 * step(0.5, fract(vCityL.y / vCityS.y * 3.0 + 0.25)) : 1.0;',
+      '    return mix(tc * glow * 1.6 * rk * band + tc * hl * vec3(0.20, 0.13, 0.07) * wg * (seed < 0.62 ? 1.0 : 0.3), sky, fs);',
+      '  }',
+      '  if (vCityN.y > 0.5) {',
       '    vec2 hs = vCityS.xz * 0.5, rp = vCityL.xz + hs; float rim = min(hs.x - abs(vCityL.x), hs.y - abs(vCityL.z));',
-      '    vec2 rc = floor(rp / 3.6), rf = fract(rp / 3.6), rpx = fwidth(rp / 3.6); float rh = cityH(rc + vec2(seed * 37.0, 5.0)), rs = clamp((max(rpx.x, rpx.y) - 0.3) / 0.5, 0.0, 1.0);',
-      '    float par = (1.0 - smoothstep(0.22, 0.34 + fwidth(rim), rim)) * 0.9;',
-      '    float thing = step(rh, 0.3) * step(1.1, rim) * smoothstep(0.12, 0.2, rf.x) * (1.0 - smoothstep(0.62 + 0.3 * rh, 0.7 + 0.3 * rh, rf.x)) * smoothstep(0.15, 0.23, rf.y) * (1.0 - smoothstep(0.55 + 0.4 * rh, 0.63 + 0.4 * rh, rf.y));',
-      '    float tone2 = mix(1.0 + par + thing * (rh < 0.1 ? 1.6 : (rh < 0.2 ? -0.55 : 0.7)), 1.0 + 0.3 * par + 0.12, rs);',
-      '    float rl = step(0.972, cityH(rc * 1.31 + vec2(seed * 11.0, 2.0))) * step(1.1, rim) * exp(-dot(rf - 0.5, rf - 0.5) * 60.0) * (1.0 - rs);',
-      '    return mix(paint * (kind > 3.5 ? 0.14 : 0.5) * tone2, sky, fs) + vec3(1.0, 0.62, 0.3) * rl * 0.9 * uCityK.w * fl;',
+      '    vec2 rpx = fwidth(rp); float rm = max(rpx.x, rpx.y), rs = clamp((rm - 0.5) / 1.2, 0.0, 1.0);',
+      '    float tin = step(8.5, kind), bare = (1.0 - tin) * (1.0 - thing);',
+      '    float n1 = cityV(rp * 0.21 + seed * 31.0), n2 = cityV(rp * 1.4 + seed * 7.0);',
+      '    vec3 rc = mix(vec3(0.36, 0.35, 0.33), vec3(0.19, 0.19, 0.20), smoothstep(0.42, 0.68, n1)) * (0.78 + 0.44 * n2);',
+      '    vec2 tcl = vec2(floor(rp.x / 2.7), step(0.0, vCityL.z)); float th = cityH(tcl + vec2(seed * 3.0, 1.0));',
+      '    vec3 tcol = mix(vec3(0.33, 0.34, 0.36), vec3(0.36, 0.20, 0.12), step(0.55, th)) * (0.65 + 0.55 * cityH(tcl * 1.7 + 4.0));',
+      '    float ribs = mix(1.0, 0.78 + 0.22 * step(0.5, fract(rp.x / 0.24)), 1.0 - clamp((rpx.x - 0.05) / 0.07, 0.0, 1.0));',
+      '    float ridge = tin * (1.0 - smoothstep(0.1, 0.22 + rm, abs(vCityL.z)));',
+      '    rc = mix(rc, tcol * ribs * (1.0 + 0.5 * ridge), tin);',
+      '    float par = (1.0 - smoothstep(0.22, 0.34 + rm, rim)) * bare;',
+      '    float pud = smoothstep(0.64, 0.72, cityV(rp * 0.42 + seed * 17.0)) * bare * (1.0 - rs);',
+      '    vec2 gc = floor(rp / 3.6), gf = fract(rp / 3.6); float g2 = cityH(gc + vec2(seed * 37.0, 5.0));',
+      '    float flatT = step(g2, 0.12) * step(1.1, rim) * cityB(gf, vec4(0.16, 0.19, 0.66 + 0.3 * g2, 0.59 + 0.4 * g2), vec2(0.04) + rpx / 3.6) * bare * (1.0 - rs);',
+      '    vec2 lc = floor(rp / 9.0), lf = (fract(rp / 9.0) - 0.5) * 9.0; float lon = step(0.80, cityH(lc * 1.31 + vec2(seed * 11.0, 2.0))) * step(1.2, rim) * bare;',
+      '    float pool = lon * exp(-dot(lf, lf) / 9.0);',
+      '    vec3 col = rc * glow * 1.25 * (1.0 + 0.7 * par + flatT * (g2 < 0.04 ? 1.4 : (g2 < 0.08 ? -0.5 : 0.6)));',
+      '    col = mix(col, sky * 0.42, pud * 0.8);',
+      '    col += rc * vec3(1.0, 0.62, 0.3) * pool * 0.32 * wg;',
+      '    float lk = 0.0225 / (0.0225 + rm * rm);',
+      '    vec3 em = vec3(1.0, 0.62, 0.3) * lon * exp(-dot(lf, lf) / (0.0225 + rm * rm)) * lk * 1.4;',
+      '    return mix(col, sky, fs) + em * uCityK.w * fl;',
       '  }',
       '  float side = step(0.5, abs(vCityN.x));',
-      '  float u = mix(vCityL.x, vCityL.z, side), fw = mix(vCityS.x, vCityS.z, side);',
+      '  float u = mix(vCityL.x, vCityL.z, side), fw = mix(vCityS.x, vCityS.z, side), y = vCityL.y, H = vCityS.y;',
       '  float fid = side * (vCityN.x > 0.0 ? 1.0 : 2.0) + (1.0 - side) * (vCityN.z > 0.0 ? 3.0 : 4.0);',
-      '  float shade = (0.62 + 0.38 * fract(fid * 0.37 + seed * 3.1)) * (kind > 3.5 ? 0.12 + 0.5 * low : 0.5 + 0.9 * low);',
+      '  float faceK = 0.62 + 0.38 * fract(fid * 0.37 + seed * 3.1);',
+      '  if (kind > 5.5) {',
+      '    vec3 pt = kind > 8.5 ? vec3(0.30, 0.27, 0.24) : (vCityJ.z > 0.5 ? cityRow(seed) * 3.8 : cityPaint(seed));',
+      '    float st0 = 0.6 + 0.6 * cityV(vec2(u * 1.9 + seed * 50.0, y * 0.3));',
+      '    float door = (kind < 6.5 && abs(fid - vCityJ.x) < 0.5) ? cityB(vec2(u, y), vec4(-0.45, 0.0, 0.45, 2.0), vec2(0.03) + fwidth(vec2(u, y))) : 0.0;',
+      '    return mix(pt * glow * (0.55 + 0.45 * faceK) * st0 * (1.0 - 0.6 * door), sky, fs);',
+      '  }',
+      '  float own = step(3.5, kind);',
+      '  float front = 1.0 - step(0.5, abs(fid - vCityJ.x)), back = 1.0 - step(0.5, abs(fid - vCityJ.y));',
+      '  float tyr = fract(seed * 17.31), ty = H > 52.0 ? 0.45 + 0.55 * tyr : tyr * 0.92;',
+      '  float office = (1.0 - own) * step(0.45, ty) * (1.0 - step(0.66, ty)), condo = (1.0 - own) * step(0.66, ty) * (1.0 - step(0.86, ty)), old = (1.0 - own) * step(0.86, ty), flats = (1.0 - own) * (1.0 - step(0.45, ty));',
       '  float fh = 3.1 + 0.5 * fract(seed * 7.31), bw = 3.0 + 1.6 * fract(seed * 3.17);',
-      '  vec2 g = vec2((u + fw * 0.5) / bw, vCityL.y / fh);',
+      '  vec2 g = vec2((u + fw * 0.5) / bw, y / fh);',
       '  vec2 cell = floor(g), f = fract(g);',
-      '  float office = kind > 3.5 ? 0.0 : step(fract(seed * 5.71), 0.3);',
-      '  vec2 px = fwidth(g); float ex = max(0.03, px.x * 0.75), ey = max(0.035, px.y * 0.75);',                 // (a window's edge is as soft as a pixel is wide on it)
-      '  float sty = fract(seed * 9.13);',                                                   // (its windows' kind: a pair of narrow ones, one plain, a wide one, or one over a balcony's dark band)
-      '  float wx = sty < 0.3 ? smoothstep(0.18 - ex, 0.18 + ex, f.x) * (1.0 - smoothstep(0.82 - ex, 0.82 + ex, f.x)) * smoothstep(0.03, 0.06 + ex, abs(f.x - 0.5)) : (sty < 0.6 ? smoothstep(0.265 - ex, 0.265 + ex, f.x) * (1.0 - smoothstep(0.735 - ex, 0.735 + ex, f.x)) : smoothstep(0.12 - ex, 0.12 + ex, f.x) * (1.0 - smoothstep(0.88 - ex, 0.88 + ex, f.x)));',
-      '  wx = mix(wx, smoothstep(0.06 - ex, 0.06 + ex, f.x) * (1.0 - smoothstep(0.94 - ex, 0.94 + ex, f.x)), office);',
-      '  float wy = sty > 0.8 ? smoothstep(0.47 - ey, 0.47 + ey, f.y) * (1.0 - smoothstep(0.87 - ey, 0.87 + ey, f.y)) : smoothstep(0.39 - ey, 0.39 + ey, f.y) * (1.0 - smoothstep(0.81 - ey, 0.81 + ey, f.y));',
-      '  float balc = (sty > 0.8 && office < 0.5) ? (1.0 - smoothstep(0.30, 0.34 + ey, f.y)) * 0.45 : 0.0;',
+      '  vec2 px = fwidth(g); float ex = max(0.03, px.x * 0.75), ey = max(0.035, px.y * 0.75); vec2 e2 = vec2(ex, ey);',
+      '  float small = clamp((max(px.x, px.y) - 0.34) / 0.5, 0.0, 1.0);',
+      '  float fine = 1.0 - clamp((max(px.x, px.y) - 0.06) / 0.12, 0.0, 1.0);',
+      '  float mp = max(px.x * bw, px.y * fh);',
+      '  float sty = fract(seed * 9.13);',
+      '  vec3 paint = mix(mix(cityPaint(seed), vec3(0.16, 0.19, 0.22), office * 0.7), cityRow(seed), own);',
+      '  vec3 alb = mix(paint, paint * 3.8, own);',
+      '  vec3 lightW = mix(glow * (0.55 + 0.45 * faceK) + vec3(0.17, 0.105, 0.05) * wg * low * mix(0.45, 1.0, front), vec3(faceK * (0.12 + 0.5 * low)), own);',
+      '  vec3 lit1 = mix(lightW, lightW * 0.26, own);',
+      '  float st = 0.6 * cityV(vec2(u * 1.9 + seed * 50.0, y * 0.11)) + 0.4 * cityV(vec2(u * 0.33 + seed * 9.0, y * 0.5));',
+      '  float grime = mix(1.0, 0.45 + 0.8 * st, 0.8 - 0.5 * office) * (1.0 - (1.0 - smoothstep(0.0, 2.4, H - y)) * 0.4 * (0.4 + 0.6 * st));',
+      '  float wx = sty < 0.3 ? cityX(f.x, 0.18, 0.82, ex) * smoothstep(0.03, 0.06 + ex, abs(f.x - 0.5)) : (sty < 0.6 ? cityX(f.x, 0.265, 0.735, ex) : cityX(f.x, 0.12, 0.88, ex));',
+      '  float wy0 = sty > 0.8 ? 0.47 : 0.39;',
+      '  float wy = sty > 0.8 ? cityX(f.y, 0.47, 0.87, ey) : cityX(f.y, 0.39, 0.81, ey);',
+      '  wx = mix(wx, cityX(f.x, 0.06, 0.94, ex), office); wy = mix(wy, cityX(f.y, 0.34, 0.86, ey), office);',
+      '  wx = mix(wx, cityX(f.x, 0.14, 0.86, ex), condo); wy = mix(wy, cityX(f.y, 0.10, 0.86, ey), condo);',
+      '  float balc = (sty > 0.8 ? (1.0 - smoothstep(0.30, 0.34 + ey, f.y)) * 0.45 : 0.0) * (1.0 - office) * (1.0 - condo);',
       '  float r = cityH(cell + vec2(seed * 91.7, fid * 13.1));',
       '  float fr = cityH(vec2(cell.y + 0.5, seed * 53.0 + fid));',
       '  float offOn = step(fr, lit * 0.5) * step(r, 0.9) + step(lit * 0.5, fr) * step(r, lit * 0.1);',
       '  float on = mix(step(r, lit), min(offOn, 1.0), office);',
-      '  float core = (office < 0.5 && fract(seed * 31.7) < 0.45 && abs(cell.x - floor(fw / bw * (0.25 + 0.5 * fract(seed * 2.3)))) < 0.5) ? 1.0 : 0.0;',   // (a stair lit all night, up one line of its windows)
-      '  on *= step(vCityL.y, vCityS.y - fh * 1.2);',                                        // (its top floor is plant: dark)
+      '  float core = (office < 0.5 && fract(seed * 31.7) < 0.45 && abs(cell.x - floor(fw / bw * (0.25 + 0.5 * fract(seed * 2.3)))) < 0.5) ? 1.0 : 0.0;',
+      '  on *= step(y, H - fh * 1.2);',
       '  float tj = cityH(cell * 1.7 + vec2(3.3, seed * 17.0));',
       '  vec3 wc = mix(vec3(1.0, 0.56, 0.22), vec3(0.62, 0.80, 1.0), clamp(vCityI.z + (tj - 0.5) * 0.8, 0.0, 1.0));',
-      '  float br = 0.16 + 0.84 * pow(cityH(cell * 2.3 + vec2(7.7, seed * 29.0)), 1.6);',  // (most windows dim behind a curtain, a few bright)
-      '  float small = clamp((max(px.x, px.y) - 0.34) / 0.5, 0.0, 1.0);',
+      '  float br = 0.16 + 0.84 * pow(cityH(cell * 2.3 + vec2(7.7, seed * 29.0)), 1.6);',
       '  float avg = mix(lit, lit * 0.5 * 0.9 + (1.0 - lit * 0.5) * lit * 0.1, office) * 0.42 * mix(0.16, 0.34, office);',
-      '  float L = mix(wx * wy * max(on * br, core * 0.3), avg, small);',
       '  wc = mix(wc, vec3(0.75, 0.9, 1.0), core * (1.0 - on));',
-      '  float glass = max(wx * wy * 0.4, balc) * (1.0 - small);',                                    // (an unlit window: darker than its wall)
-      '  float crown = (kind > 0.5 && kind < 3.5 && vCityL.y > vCityS.y - 2.2) ? 1.0 : 0.0;',
+      '  float gnd = (1.0 - step(0.5, cell.y)) * (1.0 - step(0.5, vCityJ.w));',
+      '  float np = H > 40.0 ? 3.0 : (H > 26.0 ? 2.0 : 0.0);',
+      '  float park = (office + condo) * step(0.5, cell.y) * (1.0 - step(np + 0.5, cell.y)) * (1.0 - step(0.5, vCityJ.w));',
+      '  float corr = flats * back * (1.0 - gnd);',
+      '  float plant = step(H - fh * 1.2, y) * step(30.0, H);',
+      '  float norm = (1.0 - gnd) * (1.0 - park) * (1.0 - corr);',
+      '  float win = wx * wy * norm * (1.0 - plant);',
+      '  float slab = 1.0 - smoothstep(0.0, 0.05 + px.y, f.y);',
+      '  float pil = 1.0 - smoothstep(0.035, 0.06 + px.x, min(f.x, 1.0 - f.x));',
+      '  vec3 wallc = paint * lightW * grime * (1.0 + (0.38 * slab + 0.24 * pil * (1.0 - 0.6 * office)) * (1.0 - small));',
+      '  vec3 em = vec3(0.0);',
+      '  float home = (flats + old + own) * norm * fine;',
+      '  float acOn = step(cityH(cell * 3.1 + vec2(seed * 7.0, fid)), 0.55) * home;',
+      '  wallc *= 1.0 + 0.5 * cityX(f.y, wy0 - 0.05, wy0 - 0.008, ey) * cityX(f.x, 0.1, 0.9, ex) * home;',
+      '  wallc *= 1.0 - 0.28 * cityX(f.x, 0.2, 0.8, ex) * (1.0 - smoothstep(0.0, wy0, f.y)) * st * home;',
+      '  wallc = mix(wallc, vec3(dot(wallc, vec3(0.34))) * 1.9 + lit1 * 0.02, cityB(f, vec4(0.72, 0.17, 0.92, 0.33), e2) * acOn);',
+      '  wallc *= 1.0 - 0.5 * cityB(f, vec4(0.72, 0.13, 0.92, 0.165), e2) * acOn;',
+      '  vec3 glassc = sky * (0.09 + 0.10 * office) * (0.7 + 0.6 * cityH(cell * 1.3 + vec2(seed, 9.0)));',
+      '  wallc = mix(wallc, glassc, win * (1.0 - small));',
+      '  wallc *= 1.0 - balc * norm * (1.0 - small);',
+      '  float bal = condo * norm * (1.0 - small);',
+      '  float rail = bal * cityX(f.y, 0.07, 0.36, ey) * cityX(f.x, 0.05, 0.95, ex);',
+      '  wallc = mix(wallc, wallc * 0.25 + paint * lightW * 0.9 * mix(0.6, 0.35 + 0.5 * step(0.5, fract(f.x * 13.0)), fine), rail * 0.75);',
+      '  wallc *= 1.0 + 0.5 * bal * (1.0 - smoothstep(0.05, 0.07 + px.y, f.y));',
+      '  if (corr > 0.5) {',
+      '    float tubeOn = step(cityH(cell * 1.9 + vec2(seed * 61.0, 4.0)), 0.72);',
+      '    vec2 tq = f - vec2(0.5, 0.86);',
+      '    float gl = tubeOn * exp(-(tq.x * tq.x * 5.0 + tq.y * tq.y * 3.5));',
+      '    vec3 inner = alb * (vec3(0.012) + vec3(0.62, 0.78, 0.86) * 0.42 * gl * wg) * (1.0 - 0.5 * cityB(f, vec4(0.58, 0.30, 0.82, 0.80), e2) - 0.6 * cityB(f, vec4(0.16, 0.52, 0.44, 0.78), e2));',
+      '    wallc = mix(wallc, inner, cityX(f.y, 0.30, 0.92, ey) * (1.0 - small));',
+      '    em += vec3(0.80, 0.95, 1.0) * cityB(f, vec4(0.34, 0.845, 0.66, 0.895), e2) * tubeOn;',
+      '  }',
+      '  if (park > 0.5) {',
+      '    float tubeOn = step(cityH(cell * 2.7 + vec2(seed * 43.0, 8.0)), 0.5);',
+      '    vec2 tq = f - vec2(0.5, 0.84);',
+      '    float gl = tubeOn * exp(-(tq.x * tq.x * 4.0 + tq.y * tq.y * 6.0));',
+      '    wallc = mix(wallc, vec3(0.5, 0.52, 0.5) * (vec3(0.006) + vec3(0.7, 0.85, 0.9) * 0.16 * gl * wg), cityX(f.y, 0.42, 0.90, ey) * (1.0 - small));',
+      '    em += vec3(0.80, 0.95, 1.0) * cityB(f, vec4(0.40, 0.83, 0.60, 0.87), e2) * tubeOn * 0.8;',
+      '  }',
+      '  if (gnd > 0.5) {',
+      '    float shop = front * (1.0 - office - condo);',
+      '    float sLit = step(cityH(vec2(cell.x * 1.37 + seed * 71.0, fid + 0.5)), 0.14 + 0.08 * own) * shop;',
+      '    float op = cityB(f, vec4(0.07, 0.02, 0.93, 0.72), e2) * shop;',
+      '    vec3 shut = vec3(0.30, 0.31, 0.33) * lit1 * mix(1.0, 0.8 + 0.2 * step(0.5, fract(f.y * 24.0)), fine);',
+      '    vec3 scol = cityH(vec2(cell.x * 3.3, seed * 17.0 + 3.0)) < 0.5 ? vec3(1.0, 0.82, 0.56) : vec3(0.86, 0.95, 1.0);',
+      '    wallc = mix(wallc, shut, op * (1.0 - sLit));',
+      '    wallc = mix(wallc, vec3(0.0), op * sLit);',
+      '    em += scol * op * sLit * 0.55 * mix(1.0, 0.6 + 0.4 * step(0.07, abs(fract(f.x * 3.0 + 0.5) - 0.5)), fine);',
+      '    float fa = cityB(f, vec4(0.05, 0.77, 0.95, 0.96), e2) * shop;',
+      '    float fh2 = cityH(vec2(cell.x * 2.1 + 5.0, seed * 37.0 + fid));',
+      '    vec3 fc = fh2 < 0.2 ? vec3(0.85, 0.12, 0.10) : (fh2 < 0.4 ? vec3(0.12, 0.3, 0.8) : (fh2 < 0.6 ? vec3(0.9, 0.75, 0.15) : (fh2 < 0.8 ? vec3(0.1, 0.55, 0.3) : vec3(0.85, 0.85, 0.8))));',
+      '    float faLit = max(sLit, step(cityH(vec2(cell.x * 4.7 + 1.0, seed * 91.0 + fid)), 0.22) * shop);',
+      '    float gly = mix(1.0, 0.45 + 0.55 * step(0.42, cityH(vec2(floor(f.x * 12.0) + cell.x * 12.0, seed * 3.0))), fine * cityX(f.y, 0.81, 0.92, 0.01) * cityX(f.x, 0.14, 0.86, 0.01));',
+      '    wallc = mix(wallc, fc * lit1 * 0.9 * gly, fa);',
+      '    em += fc * fa * faLit * 0.30 * gly;',
+      '    float lob = (office + condo) * front * cityB(f, vec4(0.04, 0.03, 0.96, 0.84), e2);',
+      '    wallc = mix(wallc, sky * 0.10, lob);',
+      '    em += vec3(1.0, 0.8, 0.55) * lob * step(abs(u), fw * 0.22) * 0.32;',
+      '  }',
+      '  float lu = (u + fw * 0.5) / 16.0, li = floor(lu);',
+      '  float lon = step(cityH(vec2(li + seed * 13.0, fid * 7.0)), 0.40) * (1.0 - office) * (1.0 - small);',
+      '  float lxc = (li + 0.3 + 0.4 * cityH(vec2(li * 1.7 + 2.0, seed * 5.0 + fid))) * 16.0 - fw * 0.5;',
+      '  float lyc = min(H - 0.5, 4.6 + 3.2 * cityH(vec2(li * 2.3 + 9.0, seed * 3.0 + fid)));',
+      '  float dul = u - lxc, dyl = lyc - y, lsp = 1.1 + 0.42 * max(dyl, 0.0);',
+      '  float pool = lon * step(-0.25, dyl) * exp(-dul * dul / (lsp * lsp)) * exp(-max(dyl, 0.0) / 4.5);',
+      '  vec3 lcol = cityH(vec2(li * 3.1, seed * 23.0 + fid)) < 0.6 ? vec3(1.0, 0.62, 0.30) : vec3(0.82, 0.92, 1.0);',
+      '  wallc += alb * grime * lcol * pool * 0.30 * wg;',
+      '  em += lcol * lon * exp(-(dul * dul + dyl * dyl) / (0.02 + mp * mp)) * (0.02 / (0.02 + mp * mp)) * 1.3;',
+      '  wallc *= mix(1.0, 0.55 + 0.25 * step(0.5, fract(y * 5.0)) * fine, plant * (1.0 - small));',
+      '  float crown = (kind > 0.5 && kind < 3.5 && y > H - 2.2) ? 1.0 : 0.0;',
       '  vec3 cc = kind < 1.5 ? vec3(1.0, 0.75, 0.42) : (kind < 2.5 ? vec3(0.45, 0.72, 1.0) : vec3(1.0, 0.3, 0.32));',
-      '  float lines = (1.0 - small) * (0.5 * (1.0 - smoothstep(0.0, 0.05 + px.y, f.y)) - 0.22 * (1.0 - smoothstep(0.0, 0.035 + px.x, f.x)));',   // (each floor's slab edge a little lighter, each bay's line darker)
-      '  vec3 wall = paint * shade * (1.0 - glass) * (1.0 + lines) + vec3(1.0, 0.5, 0.18) * low * 0.035;',
-      '  return mix(wall, sky, fs) + (wc * L + cc * crown * 0.5) * uCityK.w * fl;',
+      '  float edge = (kind > 1.5 && kind < 2.5 && H > 60.0) ? step(fw * 0.5 - 0.45, abs(u)) : 0.0;',
+      '  float wash = (kind > 0.5 && kind < 1.5) ? exp(-y / 16.0) * 0.5 : 0.0;',
+      '  wallc += alb * vec3(1.0, 0.8, 0.55) * wash * 0.22 * wg;',
+      '  vec3 avgW = paint * lightW * 0.85 + alb * vec3(0.62, 0.78, 0.86) * 0.05 * corr * wg;',
+      '  vec3 emit = wc * wx * wy * max(on * br, core * 0.3) * norm * (1.0 - plant) * (1.0 - 0.45 * rail) + em;',
+      '  vec3 emitAvg = wc * avg * (1.0 - corr) + vec3(0.80, 0.95, 1.0) * 0.012 * corr;',
+      '  return mix(mix(wallc, avgW, small), sky, fs) + (mix(emit, emitAvg, small) + cc * (crown * 0.5 + edge * 0.35)) * uCityK.w * fl;',
       '}'].join('\n');
     function cityMat() {
       const m = B({ color: 0xffffff, fog: false });
       m.onBeforeCompile = (sh) => {
         sh.uniforms.uCityK = { value: CITYK.k }; sh.uniforms.uCityG = { value: CITYK.g }; sh.uniforms.uCitySky = { value: CITYK.sky }; sh.uniforms.uCityHaze = { value: CITYK.hz };
-        sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aCity;\nvarying vec3 vCityW; varying vec3 vCityL; varying vec3 vCityN; varying vec3 vCityS; varying vec4 vCityI;')
-          .replace('#include <fog_vertex>', '#include <fog_vertex>\n{ vec4 wq = vec4(transformed, 1.0); vec3 sz = vec3(1.0);\n#ifdef USE_INSTANCING\n sz = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz)); wq = instanceMatrix * wq;\n#endif\n vCityW = (modelMatrix * wq).xyz; vCityL = position * sz; vCityN = normal; vCityS = sz; vCityI = aCity; }');
+        sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aCity; attribute vec4 aCity2;\nvarying vec3 vCityW; varying vec3 vCityL; varying vec3 vCityN; varying vec3 vCityS; varying vec4 vCityI; varying vec4 vCityJ;')
+          .replace('#include <fog_vertex>', '#include <fog_vertex>\n{ vec4 wq = vec4(transformed, 1.0); vec3 sz = vec3(1.0);\n#ifdef USE_INSTANCING\n sz = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz)); wq = instanceMatrix * wq;\n#endif\n vCityW = (modelMatrix * wq).xyz; vCityL = position * sz; vCityN = normal; vCityS = sz; vCityI = aCity; vCityJ = aCity2; }');
         sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + CITYGLSL)
           .replace('#include <opaque_fragment>', 'outgoingLight = cityShade();\n#include <opaque_fragment>');
       };
-      m.customProgramCacheKey = () => 'city55c';
+      m.customProgramCacheKey = () => 'city55d';
       return m;
     }
     /* the blocks: `list` of { x, y, z, w, d, h, ry, seed, lit (the share of its windows lit), tone (0 warm .. 1 cool), crown (0 none; 1 2 3 a lit top; 4 a block
        of the street's own rows: painted, the lamps' light on its lower floors; 5 a lit sign: a thin box, its colour from its seed) } */
-    function cityBlocks(parent, list, name) {
-      const g = new THREE.BoxGeometry(1, 1, 1); g.translate(0, 0.5, 0); g.deleteAttribute('uv'); owned.push(g);
-      const info = new Float32Array(list.length * 4), im = new THREE.InstancedMesh(g, cityMat(), list.length);
+    function cityBlocks(parent, list, name, geo) {
+      const g = geo || new THREE.BoxGeometry(1, 1, 1); if (!geo) { g.translate(0, 0.5, 0); g.deleteAttribute('uv'); } owned.push(g);
+      const info = new Float32Array(list.length * 4), info2 = new Float32Array(list.length * 4), im = new THREE.InstancedMesh(g, cityMat(), list.length);
       const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
       list.forEach((b, i) => { m4.compose(p.set(b.x, b.y || 0, b.z), q.setFromAxisAngle(up, b.ry || 0), s.set(b.w, b.h, b.d)); im.setMatrixAt(i, m4);
-        info[i * 4] = b.seed; info[i * 4 + 1] = b.lit; info[i * 4 + 2] = b.tone; info[i * 4 + 3] = b.crown || 0; });
-      g.setAttribute('aCity', new THREE.InstancedBufferAttribute(info, 4));
+        info[i * 4] = b.seed; info[i * 4 + 1] = b.lit; info[i * 4 + 2] = b.tone; info[i * 4 + 3] = b.crown || 0;
+        info2[i * 4] = b.front || 0; info2[i * 4 + 1] = b.back || 0; info2[i * 4 + 2] = b.row ? 1 : 0; info2[i * 4 + 3] = (b.y || 0) > GY_DRIVE + 0.5 ? 1 : 0; });
+      g.setAttribute('aCity', new THREE.InstancedBufferAttribute(info, 4)); g.setAttribute('aCity2', new THREE.InstancedBufferAttribute(info2, 4));
       im.instanceMatrix.needsUpdate = true; im.name = name; im.frustumCulled = false; parent.add(im); return im;
+    }
+    /* (R137) a water tank's shape and a tin roof's: a cylinder, and a gabled prism whose ridge runs along x; each a metre across standing on its foot, drawn by the city's
+       own shader (a roof's slopes carry normals that say "a roof" to it, whatever the prism is stretched to) */
+    function cityTankGeo() { const g = new THREE.CylinderGeometry(0.5, 0.5, 1, 14, 1); g.translate(0, 0.5, 0); g.deleteAttribute('uv'); return g; }
+    function cityRoofGeo() {
+      const P = [[-0.5, 0, 0.5], [0.5, 0, 0.5], [0.5, 1, 0], [-0.5, 1, 0], [0.5, 0, -0.5], [-0.5, 0, -0.5]], pos = [], nor = [];
+      const tri = (a, b, c, n) => { for (const i of [a, b, c]) { pos.push(P[i][0], P[i][1], P[i][2]); nor.push(n[0], n[1], n[2]); } };
+      tri(0, 1, 2, [0, 0.95, 0.31]); tri(0, 2, 3, [0, 0.95, 0.31]); tri(4, 5, 3, [0, 0.95, -0.31]); tri(4, 3, 2, [0, 0.95, -0.31]); tri(1, 4, 2, [1, 0, 0]); tri(5, 0, 3, [-1, 0, 0]);
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); return g;
     }
     /* the lamps: `list` of [x, y, z, its size in metres, r, g, b, its blink's period in seconds (0: steady), its phase] */
     function cityLamps(parent, list, name) {
@@ -6881,7 +7025,8 @@
        its vanishing point. The lamps: both kerbs' sodium lamps on past the built ones, the signs of the far rows, a
        junction's signals 262 m out either way, and a red lamp on every roof over 100 m, blinking each in its own time. */
     { const CZ = ST.rail, R = rng(55390), blocks = [], lamps = [], towers = [], lampsT = [];
-      const lot = (x, z, w, d, h, o = {}) => blocks.push(Object.assign({ x, z, w, d, h, y: GY_DRIVE, ry: 0, seed: R(), lit: 0.1 + R() * 0.2, tone: R() * 0.6, crown: 0 }, o));
+      const lot = (x, z, w, d, h, o = {}) => { const b = Object.assign({ x, z, w, d, h, y: GY_DRIVE, ry: 0, seed: R(), lit: 0.1 + R() * 0.2, tone: R() * 0.6, crown: 0 }, o);
+        b.front = b.crown === 4 ? (z > CZ ? 4 : 3) : (((b.seed * 977.3) % 1) < 0.5 ? 3 : 4); b.back = 7 - b.front; blocks.push(b); };      // (R137)
       for (const sx of [-1, 1]) for (const zc of [SHOPH.far + STX.deep / 2, SHOPH.near - STX.deep / 2])
         for (let x = SHOPH.end + 0.5; x < STLEN; ) { const w = 22 + R() * 24, h = R() < 0.14 ? 20 + R() * 9 : 12.5 + R() * 5.5; lot(LOB.x + sx * (x + w / 2), zc, w - 0.5, STX.deep, h, { crown: 4, lit: 0.05 + R() * 0.12 }); x += w; }
       const hotel = (x, z) => Math.abs(x - LOB.x) < 34 && z < ST.porch + 1 && z > ST.porch - 44;
@@ -6912,7 +7057,64 @@
       const SIGNC = [[1.0, 0.25, 0.3], [0.3, 0.9, 1.0], [1.0, 0.75, 0.3], [0.5, 1.0, 0.55], [0.85, 0.4, 1.0], [1.0, 1.0, 0.95]];
       for (const sx of [-1, 1]) for (const zf of [SHOPH.far - 0.4, SHOPH.near + 0.4]) for (let x = SHOPH.end + 4; x < STLEN; x += 7 + R() * 16) { const c = SIGNC[(R() * SIGNC.length) | 0]; lamps.push([LOB.x + sx * x, GY_DRIVE + 3.6 + R() * 4.5, zf, 0.4 + R() * 0.35, c[0], c[1], c[2], 0, 0]); }
       for (const sx of [-1, 1]) for (const [zz, c] of [[(ST.road[0] + STX.medZ[0]) / 2, [1.0, 0.1, 0.06]], [(STX.medZ[1] + ST.road[1]) / 2, [0.15, 1.0, 0.5]]]) lamps.push([LOB.x + sx * 262, 5.6, zz, 0.8, c[0], c[1], c[2], 0, 0]);
+      /* (R137, 23 Dec 2026: "I believe the street can be improved even further, as well as the top down street view. The buildings look too basic") WHAT STANDS ON THE
+         ROOFS, AND THE BLOCKS' OWN SHAPES. Every block was one plain box under a flat sheet. A Bangkok block is never that: a STAIR HEAD stands on every flat roof with the
+         WATER TANKS on it (stainless, or blue plastic), a LIFT'S ROOM beside it on the taller ones, a TIN SHED; the low old houses are under a TIN ROOF; a tower carries
+         its plant room and now and then a mast with a red lamp; two blocks in five are an L, a WING a floor or two lower. Their own stream of numbers (55395), drawn
+         after everything else is placed: nothing else of the city moves. Only what is seen: the roofs within 330 m along the road (further out a roof is a few pixels),
+         the towers within 700 m */
+      const R3 = rng(55395), roofT = { tanks: [], tins: [] }, roofU = { tanks: [], tins: [] };
+      const cityDress = (b, out, T) => {
+        if ((b.crown || 0) >= 5 || (b.y || 0) > GY_DRIVE + 0.5) return;
+        const top = (b.y || 0) + b.h, f = b.front || 4, r = []; for (let i = 0; i < 10; i++) r.push(R3());
+        const cs = Math.cos(b.ry || 0), sn = Math.sin(b.ry || 0), at = (lx, lz) => [b.x + lx * cs + lz * sn, b.z - lx * sn + lz * cs];
+        const thing = (lx, lz, w, d, h, o = {}) => { const [x, z] = at(lx, lz), t = Object.assign({ x, z, y: top, w, d, h, ry: b.ry || 0, seed: b.seed, lit: 0, tone: 0, crown: 6, front: f, row: b.crown === 4 }, o); out.push(t); return t; };
+        const tank = (lx, lz, y, dia, h) => { const [x, z] = at(lx, lz); T.tanks.push({ x, z, y, w: dia, d: dia, h, ry: 0, seed: R3(), lit: 0, tone: 0, crown: 7 }); };
+        if (b.crown === 4) {                                   // a block of the rows: each house its own stair head toward its back, a tank or two on most
+          const n = Math.max(1, Math.round(b.w / 8.6)), bk = f === 4 ? 1 : -1;
+          for (let i = 0; i < n; i++) { const q = [R3(), R3(), R3(), R3(), R3(), R3()];
+            const lx = -b.w / 2 + (i + 0.5) * b.w / n + (q[0] - 0.5) * 2.2, lz = bk * b.d * (0.14 + 0.2 * q[1]), w = 2.6 + 0.8 * q[2], d = 3.0 + 1.2 * q[3], h = 2.5 + 0.5 * q[4];
+            thing(lx, lz, w, d, h);
+            if (q[5] < 0.72) { const dia = 1.05 + 0.3 * R3(); tank(lx - w / 2 + dia / 2 + 0.1, lz, top + h, dia, 1.3 + 0.5 * R3()); if (q[5] < 0.3) tank(lx + w / 2 - dia / 2 - 0.1, lz, top + h, dia, 1.3 + 0.5 * R3()); } }
+          return;
+        }
+        if (b.h > 20.5) {                                      // a tower: its plant room, and on one in five a mast with a red lamp
+          thing((r[0] - 0.5) * b.w * 0.2, (r[1] - 0.5) * b.d * 0.2, b.w * (0.42 + 0.22 * r[2]), b.d * (0.42 + 0.22 * r[3]), 3.4 + 3.2 * r[4]);
+          if (r[5] < 0.2 && b.h > 45) { const mh = 9 + 10 * r[6], t = thing((r[7] - 0.5) * b.w * 0.3, (r[8] - 0.5) * b.d * 0.3, 0.5, 0.5, mh, { crown: 9 }); lampsT.push([t.x, top + mh + 0.5, t.z, 1.5, 1.0, 0.07, 0.04, 1.3 + R3() * 0.9, R3()]); }
+          return;
+        }
+        if (b.h <= 13.6 && r[0] < 0.42 && !b.ry) {              // a low old house under a tin roof, its ridge along its longer side
+          const long = b.w >= b.d; T.tins.push({ x: b.x, z: b.z, y: top, w: (long ? b.w : b.d) + 0.8, d: (long ? b.d : b.w) + 0.8, h: 1.5 + 1.1 * r[1], ry: long ? 0 : Math.PI / 2, seed: b.seed, lit: 0, tone: 0, crown: 9 });
+          return;
+        }
+        const mx = Math.max(0, b.w / 2 - 3.4), mz = Math.max(0, b.d / 2 - 3.6), sw = 3.2 + 1.2 * r[2], sd = 4.0 + 1.6 * r[3], sh = 2.7 + 0.5 * r[4];
+        const lx = (r[5] - 0.5) * 2 * mx, lz = (r[6] - 0.5) * 2 * mz;
+        thing(lx, lz, sw, sd, sh);                             // the stair head, the tanks on it
+        const nt = Math.min(1 + ((r[7] * 3) | 0), Math.max(1, Math.floor(sw / 1.35)));
+        for (let i = 0; i < nt; i++) { const dia = 1.05 + 0.25 * R3(); tank(lx - sw / 2 + 0.68 + i * 1.3, lz + (R3() - 0.5) * (sd - 1.6), top + sh, dia, 1.3 + 0.6 * R3()); }
+        if (b.h > 13 && r[8] < 0.55) thing(Math.max(-b.w / 2 + 2.2, Math.min(b.w / 2 - 2.2, lx + (lx > 0 ? -1 : 1) * (sw / 2 + 2.0))), lz, 3.6, 3.6, 3.4 + 0.6 * r[9]);     // the lift's room
+        if (r[9] < 0.45 && mx > 2 && mz > 2) thing(-lx * 0.8, -lz * 0.8, 4.2 + 2.0 * r[0], 3.0 + 1.4 * r[1], 2.1, { crown: 9 });                                          // a tin shed
+      };
+      /* a wing: the block keeps one side of its lot at its full height and the rest is a lower part of the same house (its floors the same height: the same seed), set to the
+         face it turns to its lane */
+      const cityWing = (b, out) => {
+        if (b.crown || b.ry || b.h >= 19 || b.h < 9 || b.w < 17 || (b.y || 0) !== GY_DRIVE) return;
+        const q = [R3(), R3(), R3(), R3()]; if (q[0] > 0.42) return;
+        const k = 0.56 + 0.14 * q[1], sd = q[2] < 0.5 ? -1 : 1, w0 = b.w, x0 = b.x, fh = 3.1 + 0.5 * ((b.seed * 7.31) % 1), fz = b.front === 4 ? -1 : 1;
+        const wd = b.d * (0.58 + 0.24 * q[3]), wh = Math.min(fh * Math.max(2, Math.round(b.h * (0.5 + 0.25 * q[1]) / fh)), b.h - fh);
+        b.w = w0 * k; b.x = x0 - sd * w0 * (1 - k) / 2;
+        out.push(Object.assign({}, b, { x: x0 + sd * w0 * k / 2, w: w0 * (1 - k), z: b.z + fz * (b.d - wd) / 2, d: wd, h: wh }));
+      };
+      { const seen = (b) => Math.abs(b.x - LOB.x) < 330 && Math.abs(b.z - CZ) < 215, more = [], wings = [];
+        for (const b of blocks) if (seen(b)) cityWing(b, wings);
+        for (const b of blocks) if (seen(b)) cityDress(b, more, roofT);
+        for (const b of wings) blocks.push(b); for (const b of more) blocks.push(b);
+        const moreT = []; for (const b of towers) if (Math.hypot(b.x - LOB.x, b.z - CZ) < 700) cityDress(b, moreT, roofT); for (const b of moreT) towers.push(b);
+        WORLD_CITY.wings = wings.length; WORLD_CITY.roofs = more.length + moreT.length; }
       cityBlocks(gLs, blocks, 'the city round the street');
+      if (roofT.tanks.length) cityBlocks(gLs, roofT.tanks, "the roofs' water tanks", cityTankGeo());
+      if (roofT.tins.length) cityBlocks(gLs, roofT.tins, 'the tin roofs of the low houses', cityRoofGeo());
+      WORLD_CITY.tanks = roofT.tanks.length; WORLD_CITY.tins = roofT.tins.length;
       cityLamps(gLs, lamps, "the city's far lamps");
       cityBlocks(gDn, towers, "the city's towers");
       /* (R125.4, 23 Dec 2026) FROM A ROOM, A LOW ROOF WHERE A TOWER STANDS. The towers are the street's alone (above), so from a room their lots were holes: four
@@ -6921,7 +7123,10 @@
          of numbers: nothing else of the city moves */
       { const R2 = rng(55394), lows = towers.filter(b => b.y === GY_DRIVE && !b.ry && Math.hypot(b.x - LOB.x, b.z - ST.porch) < 240)
           .map(b => Object.assign({}, b, { h: 10.5 + 8.5 * R2(), seed: R2(), crown: 0, lit: 0.08 + R2() * 0.2, tone: R2() * 0.6 }));
-        if (lows.length) UPONLY.push(cityBlocks(gLs, lows, "the city's low roofs, seen from a room")); WORLD_CITY.lows = lows.length; }
+        { const more = []; for (const b of lows) { b.front = ((b.seed * 977.3) % 1) < 0.5 ? 3 : 4; b.back = 7 - b.front; cityDress(b, more, roofU); } for (const b of more) lows.push(b); }      // (R137) their roofs' things too
+        if (lows.length) UPONLY.push(cityBlocks(gLs, lows, "the city's low roofs, seen from a room")); WORLD_CITY.lows = lows.length;
+        if (roofU.tanks.length) UPONLY.push(cityBlocks(gLs, roofU.tanks, "the low roofs' water tanks, seen from a room", cityTankGeo()));
+        if (roofU.tins.length) UPONLY.push(cityBlocks(gLs, roofU.tins, "the low roofs' tin roofs, seen from a room", cityRoofGeo())); }
       cityLamps(gDn, lampsT, "the towers' lamps");
       cityFloor(gLs, LOB.x, GY_ROAD - 0.35, CZ, 3400, [CZ, 38], "the city's floor of lights");
       /* from a room: the built lamps as lights, and the traffic's */
