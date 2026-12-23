@@ -170,6 +170,7 @@ A = {
  164: [('The same title on a desktop as well', 'now', '')],
  165: [('His lashes stay on the lid through the whole blink, as soft as when the eye is open', 'open', 'one set of lashes riding the lid\'s edge: open, half shut and shut')],
  166: [('Every new face in later chapters gets all of this by itself: one recipe, a check that blocks a bad face, and a written rule', 'open', 'answered; being made into a standard after the eyes are finished')],
+ 167: [('The new eyes, lashes and blinks on in every cutscene and in play, with no moment where they drop: proved frame by frame, and checked on every build', 'open', 'being measured now')],
 }
 LEFT = [('Small camera steps in the endings', 'the largest, in every ending, is mended (live in 157); 66 small ones left to look at', 'open'), ('The hotel lit with its real light', 'the lobby, lift, corridor and rooms; made, not yet judged', 'open'), ('Food stalls and motorbikes near the taxi', '', 'open'), ('The visions filmed like the rest', 'the three glimpses', 'open'),
         ('Zavier\'s open eyes taller', 'R136', 'open'), ('The street and the view down from the windows improved further; the buildings less basic', 'R137', 'open'), ('The films other than the opening photographed with the new street', 'under way', 'open'), ('A full bug test and debug of the whole finale', 'after everything above it', 'open'), ('Season 2 started', 'after you pick the bridge', 'open'),
