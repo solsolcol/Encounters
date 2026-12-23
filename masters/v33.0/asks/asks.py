@@ -4,7 +4,7 @@
 # Writes docs/V33.0-E5C5-ASKS.md, and the page he opens on his phone.
 import re, sys, json, html
 R = '/home/user/Encounters/'
-NOW = '162'
+NOW = '163'
 A = {
  13: [('What is not done yet', 'said', '')],
  14: [('Her sitting pose replaced by a proper one we already had', 'live', '122'), ('The "side by side" and snoring talk out', 'live', '122'), ('The carpet line out', 'live', '122')],
@@ -120,10 +120,10 @@ A = {
  124: [('The points of light in Cheryl\'s and Zavier\'s eyes soft, with no distinct edge', 'live', '159: a soft glint in place of the hard white dot, in every shot of both')],
  125: [('Every ask of the past three days finished to the full, nothing dropped', 'open', 'this list, row by row: what is not live is in the list at the foot of this page; the eyes were the first of it (160)'),
        ('Then a comprehensive bug test and debug of the whole chapter, everything found fixed', 'open', 'after the list above is clear: the code read, every film and every moment of play measured and photographed'),
-       ('The street built out much further, its horizon full', 'now', 'built and checked, waiting to go live: the road and railway run on 620 m either way with the city round them and lamps to the far end; crossings, lane arrows, a fence down the middle, bins, hydrants, cabinets'),
-       ('The street from the room windows made real: layers, mist, depth, a sharper picture', 'now', 'built and checked, waiting to go live: the real street under the window, low roofs, drifting mist, the far city picture twice as sharp and misty at its foot')],
- 126: [('The mirrors show the new street view exactly, as it is changed', 'now', 'built and checked, waiting to go live: every layer is drawn in the mirrors\' own pass; seen in the glass on both floors')],
- 127: [('Every cutscene that shows the street shows the updated one', 'now', 'built, waiting to go live: the opening seen at 18 moments on both screens; the other films still to photograph')],
+       ('The street built out much further, its horizon full', 'live', '162: the road and railway run on 620 m either way with the city round them and lamps to the far end; crossings, lane arrows, a fence down the middle, bins, hydrants, cabinets. More asked in R137'),
+       ('The street from the room windows made real: layers, mist, depth, a sharper picture', 'live', '162: the real street under the window, low roofs, drifting mist, the far city picture twice as sharp and misty at its foot. More asked in R137')],
+ 126: [('The mirrors show the new street view exactly, as it is changed', 'live', '162: every layer is drawn in the mirrors\' own pass; seen in the glass on both floors')],
+ 127: [('Every cutscene that shows the street shows the updated one', 'live', '162: the opening seen at 18 moments on both screens; the other films being photographed now')],
  128: [('Closed eyes look crumpled', 'live', '160: the closed lid is painted on the face itself, smooth, in the skin colour, on all three faces'),
        ('The eyelashes still bad', 'live', 'new lashes on the lids\' edges, thinner and softer, open and shut')],
  129: [('"It is getting worse and worse" (read as: the faces and eyes)', 'live', '160: seen full size in the game first: open, half shut and shut, phone and desktop, all three faces')],
@@ -137,7 +137,7 @@ A = {
  137: [('The street improved further', 'open', 'read against real photographs of a Bangkok main road at night, then built'), ('The view straight down from the windows improved', 'open', ''), ('The buildings no longer basic', 'open', 'the city blocks\' faces and roofs first')],
 }
 LEFT = [('Small camera steps in the endings', 'the largest, in every ending, is mended (live in 157); 66 small ones left to look at', 'open'), ('The hotel lit with its real light', 'the lobby, lift, corridor and rooms; made, not yet judged', 'open'), ('Food stalls and motorbikes near the taxi', '', 'open'), ('The visions filmed like the rest', 'the three glimpses', 'open'),
-        ('The Bangkok street built out further, its horizon full', 'built as 162, waiting to go live; the films other than the opening still to photograph', 'now'), ('The street from the room windows made real', 'built as 162, waiting to go live', 'now'), ('A full bug test and debug of the whole finale', 'after everything above it', 'open'), ('Season 2 started', 'after you pick the bridge', 'open'),
+        ('Zavier\'s open eyes taller', 'R136', 'open'), ('The street and the view down from the windows improved further; the buildings less basic', 'R137', 'open'), ('The films other than the opening photographed with the new street', 'under way', 'open'), ('A full bug test and debug of the whole finale', 'after everything above it', 'open'), ('Season 2 started', 'after you pick the bridge', 'open'),
         ('A 4 second hitch as you get control in his room', '', 'open'), ('The full set of checks on the live build', '', 'open'), ('The animation library brought up to date', '', 'open'),
         ('The HUD\'s own checks finished', 'from the café chapter', 'open'), ('Darren\'s hands checked while he is taken', 'from the café chapter', 'open'), ('The last look along the hospital road', 'from the tree chapter', 'open'),
         ('The bridge into season 2', 'coming to you as choices to tap', 'you'), ('Whether the opening still pauses on your phone', 'build 157 is live; if it does, one screenshot of the ?diag page right after: it lists every long frame', 'you'), ('DON\'T MOVE tried on your own phone', '', 'you'), ('Your ear on the music and voices', '', 'you')]

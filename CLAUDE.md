@@ -2236,11 +2236,11 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
    Build 160 (22 Dec 2026, R123, R128 to R135; live, deploy 6b2b0936b9a5fcb16bbb6d16): THE EYES. Closed lids are paint on the face's own skin, closing onto one smooth surface, in the clean
    skin's colour, with soft thin lashes on the lid's edge; the dark round Master Zavier's eyes (half his paint, half the shape under his brow) mended in his files, near and far body alike.
    How and why: docs/research/V33.0-EYELIDS.md; the recipe masters/v33.0/people/faces.sh makes the four shipped files (tools/face: lidatlas, facerig, lidpaint, delight, bandsoft, glbset).
-   Builds 161 and 162 (23 Dec 2026, R125 to R127; BUILT AND CHECKED, NOT YET SENT: the deploy command was refused by the session's permission check and waits on his go-ahead; snapshot
+   Build 162 (23 Dec 2026, R125 to R127; live, deploy 6b2b3f6793e75310f37bd621; build 161 was built and never sent: the session's permission check held its deploy command until he allowed it; snapshot
    /home/user/e55-s162a): the street run on 620 m either way with the city round it and its small things; from the rooms the real street under the window, low roofs, mist, the far city
    picture sharpened twice. 161 had the road plain black from a standing height (each long flat piece was one piece 1,240 m long: laid in 20 m lengths in 162, b_world.js runX).
-   STILL OWED, IN HIS ORDER (R121, R125 to R127): 162 sent and its other films photographed (R127); the bridge into Season 2 (put to him as a tap, no answer yet), then Season 2's plan;
-   every ask not yet live; only then the comprehensive debug.
+   STILL OWED: R136 (Master Zavier's open eyes taller: "look very small now"); R137 (the street and the view straight down from the windows improved further: "The buildings look too
+   basic"); 162's other films photographed (R127); the bridge into Season 2 (put to him as a tap, no answer yet), then Season 2's plan; every ask not yet live; only then the comprehensive debug.
   HIS ASKS OF THREE DAYS, EACH WITH ITS STATE: docs/V33.0-E5C5-ASKS.md and his
    page https://claude.ai/artifact/GvGJDFm1WfqdpoXTfJuq9e, both written by masters/v33.0/asks/asks.py (a new message is a row there too).
    HIS R41 TO R47 AND R51 TO R54 (the films shot as one connected movie, an auteur's framing; the

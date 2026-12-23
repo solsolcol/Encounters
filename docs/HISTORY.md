@@ -11251,7 +11251,8 @@ What the baseline contains, by release:
   down reads heavy for the instant a blink passes it; her sleeping face is never seen from in front (the lens stands
   behind her chair, by design), so a long closed eye was judged only in the lab's own views.
 
-- **v33.0 builds 161 and 162** (23 Dec 2026; BUILT AND CHECKED, their send waiting on his go-ahead as this is written; his R125.3, R125.4, R126 and R127).
+- **v33.0 build 162** (23 Dec 2026, LIVE 03:28 UTC, deploy `6b2b3f6793e75310f37bd621`, 857 of 857 files identical, sent at his go-ahead for the one command; build 161 built and never sent; his R125.3,
+  R125.4, R126 and R127).
   His words: R125 "the entire street needs to be completely built out even more, right now it is still heavily lacking in details. And the horizon is empty beyond a certain point. It
   needs to look full." and "the street view from the room window looks fake still, think of more ways to make it look better and make it better, maybe add some layering, some mist,
   atmospheric effects, etc to actually make it have more depth than just a flat cutout. Upscale the resolution of that image so that it looks better."; R126 "The mirror reflection should
