@@ -438,7 +438,8 @@
       'p55cheryl', 'p55cherylh', 'p55clerk', 'p55walkc', 'p55walkf', 'p55zav', 'p55zavh', 'p55drv', 'w55bed',
       'w55chair', 'w55case', 'w55bag', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9', 'w55city12', 'w55signs',
       'w55trolley', 'w55plant', 'w55painting', 'w55sofa', 'w55foodcart', 'w55taxi', 'w55shopfronts', 'w55shopsigns',
-      'w55neon', 'w55plate', 'w55cab',
+      'w55neon', 'w55plate', 'w55cab', 'w55tuk', 'w55bus', 'w55grill', 'w55fruit', 'w55wires', 'w55trash',
+      'w55mstand', 'w55carup', 'w55suvup',
       /* <<< this chapter's own keys <<< */
     ],
     /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
@@ -5566,6 +5567,10 @@
       /* (R125) the city round the street: its clock, and its haze the fog's own as it stands this frame */
       CITYK.k.z = t % 1000; if (scene.fog && scene.fog.isFogExp2 && !CITYK.own) { CITYK.haze.copy(scene.fog.color); CITYK.k.x = scene.fog.density; }
       if (SKYTRAIN.g && SKYTRAIN.auto) skyTrainAt(-240 + 11 * (t % 60));
+      /* (R153) the cars' bodies seen from a room, each where its lamps are (cityTraffic's own sum: its start and its speed by the city's clock, round the road's 660 m) */
+      for (const S of CARS55.sets) { if (!S.im.visible) continue;
+        S.cars.forEach((c, i) => { const x = (((c.x0 + c.ve * CITYK.k.z + 330) % 660) + 660) % 660 - 330; S.im.setMatrixAt(i, CARS55.m.makeRotationY(c.dir > 0 ? -Math.PI / 2 : Math.PI / 2).setPosition(x, GY_ROAD, c.z)); });
+        S.im.instanceMatrix.needsUpdate = true; }
     }
 
     /* ================================================================ THE LOBBY (its own pocket, LOB): x -6..6 of it, z -10..3,
@@ -5851,6 +5856,7 @@
        Their haze is the street's own fog, read each frame: a wall fades as the street's own walls do, a LIGHT carries several
        times further (as a lit window does through haze), all of it thinner higher up. Linear colours drawn with no tone
        mapping, so what they fade into is the fog's colour exactly, in the picture and in a mirror alike. */
+    const CARS55 = { sets: [], c: new THREE.Color(), m: new THREE.Matrix4() };            // (R153: the bodies of the cars seen from a room, each set an instanced mesh and its cars)
     const CITYK = { haze: new THREE.Color(0x5a4842), k: new THREE.Vector4(0.0125, 0.0016, 0, 1), g: new THREE.Vector4(GY_ROAD, 1, 0, 0), pts: [], v2: new THREE.Vector2(), sky: null, hz: new THREE.Vector4(0, 0, 0, 0) };
     /* THE SKY BEHIND THEM (the second cut: faded into the fog's one colour, every tower stood paler than the dark sky over it, a
        cardboard cut-out): each fades into the sky's own colour in its own direction, read from the engine's sky picture (the
@@ -6565,12 +6571,19 @@
     { const R = rng(55343);
       for (const [pz, base, fz, side] of [[ST.road[1] + 0.7, GY_DRIVE, SHOPH.far, -1], [ST.drive[1] - 0.6, GY_DRIVE, SHOPH.near, 1]]) {
         const poles = []; for (let px = -SHOPH.end + 25; px < SHOPH.end; px += 25) { if (side > 0 && Math.abs(px) < 20) continue; poles.push(LOB.x + px); }
+        /* (R153) SIX POLES WEAR THE REAL TANGLE: Bangkok's poles are known by their cables, and a crossarm, a drum and three rings drawn in code did not say it. A model made his
+           way (w55wires: the top four metres of a pole in dozens of cables, coils, a junction box, a transformer, its own crossarm and insulators) stands round the code's pole from
+           5 m up, turned so its crossarm lies across the street as the code's did; its own pole (measured: 6 cm and 5 cm off its box's middle) laid on the code's. Those poles
+           draw no crossarm, drum or rings of their own. In `gLs`: seen from the rooms too */
+        const WIRED = have('w55wires') ? (side < 0 ? [-150, -75, 0, 75] : [-125, 50]) : [];
         poles.forEach((px, i) => {
+          const wired = WIRED.includes(Math.round(px - LOB.x));
           boxW(mPole, px, base + 3.0, pz, 0.3, 6.0, 0.3, 63 & ~32); boxW(mPole, px, base + 8.0, pz, 0.24, 4.0, 0.24, 63 & ~32);
-          boxW(mPole, px, base + 8.6, pz, 0.12, 0.12, 1.3, 63);
+          if (!wired) boxW(mPole, px, base + 8.6, pz, 0.12, 0.12, 1.3, 63);
+          else place('poleWires' + (side < 0 ? 'F' : 'N') + i, 'w55wires', px + 0.053, base + 5.0, pz - 0.061, Math.PI / 2, { parent: gLs, h: 4.0 });
           boxW(mACBody, px, base + 2.6, pz + side * 0.2, 0.3, 0.42, 0.14, 63);
-          if (i % 4 === 1) { lathe(mTank, [[0.0, 0], [0.32, 0], [0.32, 1.0], [0.0, 1.05]], px, base + 6.4, pz - side * 0.42, 12); bar(mSteelDark, [px, base + 6.9, pz], [px, base + 6.9, pz - side * 0.42], 0.03, 4); }
-          if (i % 2 === 0) for (let q = 0; q < 3; q++) { const t = new THREE.TorusGeometry(0.34, 0.016, 4, 18);
+          if (i % 4 === 1 && !wired) { lathe(mTank, [[0.0, 0], [0.32, 0], [0.32, 1.0], [0.0, 1.05]], px, base + 6.4, pz - side * 0.42, 12); bar(mSteelDark, [px, base + 6.9, pz], [px, base + 6.9, pz - side * 0.42], 0.03, 4); }
+          if (i % 2 === 0 && !wired) for (let q = 0; q < 3; q++) { const t = new THREE.TorusGeometry(0.34, 0.016, 4, 18);
             geo(mCable, t, _gm.makeRotationY(0.3 + q * 0.4).setPosition(px + 0.32, base + 5.4 - q * 0.05, pz)); }
           for (let q = 0; q < 3; q++) { const tx = px + (R() - 0.5) * 9, ty = base + 4.6 + R() * 1.6, a = [px, base + 7.0 + R() * 0.6, pz], b = [tx, ty, fz + side * 0.05];
             let prevP = a; for (let s = 1; s <= 6; s++) { const t = s / 6, sag = Math.sin(t * Math.PI) * 0.35; const p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - sag, a[2] + (b[2] - a[2]) * t];
@@ -6673,6 +6686,27 @@
         [[-0.2, -0.62, 0], [0.32, -0.66, 1], [0.62, 0.16, 0], [-0.18, 0.62, 0]].forEach(([a, b, c], k) => stool((k + i) % 3 === 1 ? mStoolB : mStoolR, tx + a, tz + b, 0)); boxW(mTin, tx - 0.2, GY_DRIVE + 0.775, tz + 0.05, 0.10, 0.09, 0.10, 63); boxW(mStoolR, tx + 0.02, GY_DRIVE + 0.785, tz + 0.1, 0.045, 0.11, 0.045, 63); };
       stop(-144.2, 0, 1); stop(-109.5, 1, -1); stop(-71.0, 2, 1); stop(-47.5, 3, -1);
       if (have('e4moto')) [[-152.6, 0.35], [-151.7, 0.28], [-150.6, 0.42], [-127.0, 0.3], [-126.0, 0.38], [-93.0, 0.33], [-92.1, 0.24], [-60.0, 0.4], [-59.0, 0.31]].forEach(([px, a], i) => place('kerbMoto' + i, 'e4moto', LOB.x + px, GY_DRIVE, ST.drive[1] - 1.35, a, { parent: gL, h: 1.17 })); }
+    /* (R153, 23 Dec 2026: "The streets is still too empty looking, both on ground and the top down view, the buildings are too basic looking, come on do better?") THE STREET FILLED,
+       its first wave: what a Bangkok main road near midnight has that this one lacked, each a real model made his way (a checked picture on white, Meshy, Meshy's own lighter remesh:
+       props/PROMPTS.txt 18; two levels a file, the far one drawn while the thing is small on screen). All of it hangs in `gLs`, the street that is also drawn below the rooms, so
+       it is there from above too, where its umbrellas, roofs and tarpaulin are what a street looks like. PLACED BY THE STREET'S OWN TABLE of what stands where (the lamps every 25 m,
+       the poles between them, the bins, hydrants and cabinets on the kerb lines, the carts and their tables, the six people and the two who walk: the young man 1.8 m in from the far
+       kerb from x -150 to -70, the young woman 2.4 m in from x 45 to -15; the cab's own lens 0.64 m off the near kerb; the taxi's way out of the porch, in its lane from x 15.6):
+       every stall stands in the middle of a gap between a lamp and a pole, 6 m from each, none on a walker's line, its body a solid.
+         stalls open under an umbrella and a bulb: three on the far pavement, their fronts to the road, two on the near pavement between the noodle carts, one past the porch;
+         a motorbike taxis' stand against the shop fronts past the porch, three motorbikes nosed to the kerb before it, two tuk-tuks waiting at the kerb beside them;
+         rubbish put out for the night at five poles' feet */
+    { const zFar = ST.road[1], zNear = ST.drive[1], bulb = (x, y, z) => { glow(x, y, z, 1.4, 0xffdca0, 0.8, 'street', gL); glow(x, y, z, 4.6, 0xffb060, 0.14, 'street', gL); };
+      const stall = (name, key, h, px, z, ry, dzBulb) => { if (!have(key)) return; const x = LOB.x + px;
+        place(name, key, x, GY_DRIVE, z, ry, { parent: gLs, h }); solidBox(1.5, 1.2, 1.0, x, GY_DRIVE + 0.6, z, ry);
+        bulb(x, GY_DRIVE + 1.72, z + dzBulb); pool(x, GY_DRIVE + 0.008, z + dzBulb, 4.6, 3.6, 0xffc070, 0.5, { parent: gL, look: 'street' }); wetSrc(x, GY_DRIVE + 1.7, z + dzBulb * 2, 0.9, 0xffce8a, 0.45); };
+      [[-168.7, 0.05], [-43.7, -0.06], [56.2, 0.04]].forEach(([px, a], i) => stall('grillFar' + i, 'w55grill', 2.55, px, zFar + 1.0, Math.PI + a, -0.25));
+      [[6.2, -0.05], [68.7, 0.06]].forEach(([px, a], i) => stall('fruitFar' + i, 'w55fruit', 2.45, px, zFar + 1.0, Math.PI + a, -0.25));
+      stall('grillNear', 'w55grill', 2.55, -83.5, zNear - 1.3, 0.04, 0.25); stall('fruitNear0', 'w55fruit', 2.45, -31.0, zNear - 1.3, -0.05, 0.25); stall('fruitNear1', 'w55fruit', 2.45, 43.7, zNear - 1.3, 0.05, 0.25);
+      if (have('w55mstand')) { place('motoStand', 'w55mstand', LOB.x + 31.0, GY_DRIVE, SHOPH.near + 0.78, 0, { parent: gLs, h: 2.6 }); solidBox(3.4, 2.4, 1.4, LOB.x + 31.0, GY_DRIVE + 1.2, SHOPH.near + 0.78); }
+      if (have('e4moto')) [[28.6, -0.42], [29.5, -0.35], [33.4, -0.46]].forEach(([px, a], i) => place('standMoto' + i, 'e4moto', LOB.x + px, GY_DRIVE, zNear - 1.05, a, { parent: gL, h: 1.05 }));
+      if (have('w55tuk')) [[23.2, 0.03], [42.0, -0.02]].forEach(([px, a], i) => { place('kerbTuk' + i, 'w55tuk', LOB.x + px, GY_ROAD, zNear + 0.6, Math.PI + a, { parent: gLs, h: 1.85 }); solidBox(2.85, 1.7, 1.06, LOB.x + px, GY_ROAD + 0.85, zNear + 0.6); });
+      if (have('w55trash')) [[51.9, zNear - 1.2, 0.4], [76.8, zNear - 1.2, 2.3], [48.2, zFar + 1.15, 1.1], [-173.2, zFar + 1.2, 3.7], [101.8, zFar + 1.15, 5.2]].forEach(([px, z, a], i) => place('kerbTrash' + i, 'w55trash', LOB.x + px, GY_DRIVE, z, a, { parent: gLs, h: 1.0 })); }
     /* (build 21) the taxi under the porch, its nose to +x as it pulls in (the films show it: WORLD.taxi; hidden in play) */
     const taxiG = new THREE.Group(); taxiG.name = 'the taxi at the porch (the films\' own)'; taxiG.visible = false; gL.add(taxiG);
     /* (M7) the model at the group's own origin and the group placed, so the opening drives it in off the road (taxiAt) */
@@ -6891,7 +6925,14 @@
       { key: 'e4sedanfar', tint: [0.09, 0.12, 0.19], lane: 'A', dir: 1, jam: [8.1, 15.0], half: 2.2, lamp: 0.72 },
       { key: 'e4suvfar', tint: [0.42, 0.42, 0.44], lane: 'A', dir: 1, jam: [-7.6, -16.0], half: 2.4, lamp: 0.86 },
       { key: 'e4suvfar', tint: [0.07, 0.075, 0.08], lane: 'B', dir: 1, jam: [11.2, 21.0], half: 2.4, lamp: 0.86 },
-      { key: 'e4sedanfar', tint: [0.55, 0.42, 0.16], lane: 'B', dir: 1, jam: [-4.6, -13.0], half: 2.2, lamp: 0.72 }
+      { key: 'e4sedanfar', tint: [0.55, 0.42, 0.16], lane: 'B', dir: 1, jam: [-4.6, -13.0], half: 2.2, lamp: 0.72 },
+      /* (R153, 23 Dec 2026: "The streets is still too empty looking") A CITY BUS and TWO TUK-TUKS in the traffic, real models made his way (props/PROMPTS.txt 18). The bus comes
+         the other way in the lane by the median and passes the cab's right windows at about second 29; a tuk-tuk overtakes on the far kerb lane; one sits in the jam ahead of
+         the SUV in the lane beside the cab. `turn`: these files' noses point down -x (the game's far cars' down -z); `lw`, `tw`: half the gap of the head and the tail lamps
+         (a tuk-tuk has one head lamp) */
+      { key: 'w55bus', tint: [1, 1, 1], lane: 'C', dir: -1, v: 9.0, x0: 262.0, half: 5.54, lamp: 0.95, lw: 0.86, tw: 0.9, turn: -Math.PI / 2, name: 'bus' },
+      { key: 'w55tuk', tint: [1, 1, 1], lane: 'D', dir: -1, v: 12.5, x0: 395.0, half: 1.43, lamp: 0.66, lw: 0.001, tw: 0.42, turn: -Math.PI / 2, name: 'tuk' },
+      { key: 'w55tuk', tint: [1, 1, 1], lane: 'B', dir: 1, jam: [16.6, 29.0], half: 1.43, lamp: 0.66, lw: 0.001, tw: 0.42, turn: -Math.PI / 2 }
     ];
     { const mH = new THREE.PointsMaterial({ map: glowTex, color: 0xfff4e4, size: 1.5, sizeAttenuation: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
       const mT = new THREE.PointsMaterial({ map: glowTex, color: 0xff3424, size: 0.85, sizeAttenuation: true, transparent: true, opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending });
@@ -6900,13 +6941,13 @@
       for (const R of TRAF55) {
         const g = new THREE.Group(); g.name = "the street's traffic: " + R.key; g.visible = false; gL.add(g); R.g = g;
         R.mh = mH.clone(); R.mt = mT.clone(); mats.push(R.mh, R.mt);
-        const pts = (z, y, mat) => { const gl = new THREE.BufferGeometry(); owned.push(gl);
-          gl.setAttribute('position', new THREE.Float32BufferAttribute([-0.62, y, z, 0.62, y, z], 3));
+        const pts = (z, y, mat, w = 0.62) => { const gl = new THREE.BufferGeometry(); owned.push(gl);
+          gl.setAttribute('position', new THREE.Float32BufferAttribute([-w, y, z, w, y, z], 3));
           const q = new THREE.Points(gl, mat); q.frustumCulled = false; g.add(q); };
-        pts(-R.half + 0.06, R.lamp, R.mh); pts(R.half - 0.05, R.lamp + 0.1, R.mt);
+        pts(-R.half + 0.06, R.lamp, R.mh, R.lw != null ? R.lw : 0.62); pts(R.half - 0.05, R.lamp + 0.1, R.mt, R.tw != null ? R.tw : 0.62);
         const beam = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 7.5), mB); owned.push(beam.geometry);
         beam.rotation.x = -Math.PI / 2; beam.position.set(0, 0.03, -R.half - 3.6); beam.renderOrder = 2; g.add(beam);
-        stand(R.key, 0, 0, 0, 0, { parent: g, done: (m) => m.traverse(q => { if (!q.isMesh) return; for (const mt of [].concat(q.material)) if (mt && mt.color) mt.color.setRGB(R.tint[0], R.tint[1], R.tint[2]); }) });
+        stand(R.key, 0, 0, 0, R.turn || 0, { parent: g, done: (m) => m.traverse(q => { if (!q.isMesh) return; for (const mt of [].concat(q.material)) if (mt && mt.color) mt.color.setRGB(R.tint[0], R.tint[1], R.tint[2]); }) });
       } }
     /* (build 129's pictures: a car's head lamps, drawn as glows, shone white off its nose seen from behind) EACH LAMP SEEN FROM
        WHERE IT POINTS: its glow full facing the lens, a faint ember from the side, nothing from behind; each drawing of the
@@ -7170,7 +7211,17 @@
       UPONLY.push(cityLamps(gLs, LAMPS55.map(p => [p[0], p[1], p[2], 1.1, 1.0, 0.5, 0.16, 0, 0]), "the street's own lamps, seen from a room"));
       { const cars = [], LZ = [[ST.road[0] + 2.3, 1], [ST.road[0] + 6.0, 1], [STX.medZ[1] + 2.2, -1], [STX.medZ[1] + 6.2, -1]];
         for (let i = 0; i < 15; i++) { const [z, dir] = LZ[i % 4]; cars.push([z, dir, 9 + R() * 6, R() * 660]); }
-        UPONLY.push(cityTraffic(gLs, cars, 660, "the traffic's lamps, seen from a room")); }
+        UPONLY.push(cityTraffic(gLs, cars, 660, "the traffic's lamps, seen from a room"));
+        /* (R153 and R137's "real car bodies on the road seen from the rooms") A BODY UNDER EACH OF THOSE CARS' LAMPS: from the ninth and the twelfth floor the road was four
+           lines of lamps with nothing carrying them. The game's own far sedan and SUV cut to under 900 triangles (the street's own cars are 30,000 each and are not drawn from a
+           room), their paint as vertex colours, one instanced mesh a kind, each car in a colour of its own, moved by the city's clock exactly as its lamps are (cityTick) */
+        { const TINT = [[0.8, 0.8, 0.82], [0.12, 0.12, 0.13], [0.86, 0.32, 0.5], [0.5, 0.08, 0.07], [0.88, 0.72, 0.1], [0.36, 0.38, 0.42], [0.1, 0.16, 0.3], [0.66, 0.66, 0.7]];
+          const L = cars.map(([z, dir, v, x0], i) => ({ z, dir, ve: Math.round(v * 1000 / 660) * 660 / 1000 * dir, x0, key: i % 4 === 2 ? 'w55suvup' : 'w55carup', tint: TINT[(i * 3) % TINT.length] }));
+          for (const key of ['w55carup', 'w55suvup']) { const mine = L.filter(c => c.key === key); if (!mine.length) continue;
+            many(key, mine.map(c => ({ x: 0, y: GY_ROAD, z: c.z, ry: c.dir > 0 ? -Math.PI / 2 : Math.PI / 2 })), gLs, 0.3, (made) => { for (const im of made) {
+              im.name = "the traffic's bodies, seen from a room"; im.visible = false; im.frustumCulled = false; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+              mine.forEach((c, i) => im.setColorAt(i, CARS55.c.setRGB(c.tint[0], c.tint[1], c.tint[2]))); if (im.instanceColor) im.instanceColor.needsUpdate = true;
+              UPONLY.push(im); CARS55.sets.push({ im, cars: mine }); } }); } } }
       /* THE VIADUCT'S TWO TRACKS (from a room its deck was a bare dark slab): each two rails on their plinths, the power rail under its pale cover beside it, a
          cable trough down the middle */
       { const ty = 11.8, X0 = LOB.x - STLEN, X1 = LOB.x + STLEN, SIDES = 1 | 2 | 16;   // in lengths (runX): its sides and its top; the two far ends are 620 m off, in the haze

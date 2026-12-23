@@ -1144,6 +1144,16 @@ ASSETS = {
     'w55plate':     ('assets/w55plate.webp', True, False),     # the taxi's number plate, black on yellow, an invented number (props/neon.py)
     # e5c5 (props): the taxi's cabin (22 Dec 2026, R69)
     'w55cab':       ('assets/w55cab.glb', True, False),     # the taxi's cabin (R69): a real car's inside ("Volvo S90 Recharge (Free)" by lazercar, CC BY 4.0), right-hand drive, a taxi's things added, eight lamps' light baked at every point (masters/v33.0/cab)
+    # e5c5 (props): the street's own things, made his way (23 Dec 2026, R153)
+    'w55tuk':       ('assets/w55tuk.glb', True, False),     # a Bangkok tuk-tuk (two levels: Meshy's remesh cut to 10,000, a far cut of the same points)
+    'w55bus':       ('assets/w55bus.glb', True, False),     # an old city bus, cream over orange-red, no route, no operator (two levels: 8,040 and 2,715)
+    'w55grill':     ('assets/w55grill.glb', True, False),     # a grill stall under its red and white umbrella (two levels)
+    'w55fruit':     ('assets/w55fruit.glb', True, False),     # a fruit cart under its rainbow umbrella (two levels)
+    'w55wires':     ('assets/w55wires.glb', True, False),     # the top four metres of a utility pole in its tangle of cables, a transformer and a junction box (two levels)
+    'w55trash':     ('assets/w55trash.glb', True, False),     # rubbish put out at the kerb: black bags, bottles in clear bags, flat boxes, two crates (two levels)
+    'w55mstand':    ('assets/w55mstand.glb', True, False),     # a motorbike taxi stand with nobody at it: a tarpaulin roof, a bench, three vests, two helmets, a blank board (two levels)
+    'w55carup':     ('assets/w55carup.glb', True, False),     # a car's body for the road seen from a room: the game's own far sedan cut to 898 triangles, its paint as vertex colours (tools/farbody.cjs)
+    'w55suvup':     ('assets/w55suvup.glb', True, False),     # the same of the game's far SUV, 893 triangles
     # <<< e5c5 keys: the rows end <<<
     'e4buddha':     ('assets/e4buddha.glb', True, False),     # e4c1 v24.14: Chad's seated Buddha — "Yoga - Buddha" by T.Koeniger (Sketchfab, CC-BY-4.0), 0.32 m, 112k -> 50k triangles, base colour JPEG 2048 (tools/prepstatic.mjs), on the altar's top tier
     # e3c2 v19.6: the evening chant's crowd is Chad's congregation — his four
@@ -1348,7 +1358,8 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            'p55cheryl', 'p55cherylh', 'p55clerk', 'p55walkc', 'p55walkf', 'p55zav', 'p55zavh', 'p55drv', 'w55bed',
            'w55chair', 'w55case', 'w55bag', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9', 'w55city12', 'w55signs',
            'w55trolley', 'w55plant', 'w55painting', 'w55sofa', 'w55foodcart', 'w55taxi', 'w55shopfronts',
-           'w55shopsigns', 'w55neon', 'w55plate', 'w55cab',
+           'w55shopsigns', 'w55neon', 'w55plate', 'w55cab', 'w55tuk', 'w55bus', 'w55grill', 'w55fruit', 'w55wires',
+           'w55trash', 'w55mstand', 'w55carup', 'w55suvup',
            # <<< e5c5 keys <<<
            }   # v16.6: episode 3's too — the single-file build carries episode 1 alone (and v24.0: episode 4's)
 HOSTED_ONLY |= E2_ONLY

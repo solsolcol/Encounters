@@ -124,5 +124,59 @@
   "key": "w55plate",
   "file": "w55plate.webp",
   "note": "the taxi's number plate, black on yellow, an invented number (props/neon.py)"
+ },
+ {
+  "group": "the street's own things, made his way (23 Dec 2026, R153)",
+  "key": "w55tuk",
+  "file": "w55tuk.glb",
+  "note": "a Bangkok tuk-tuk (two levels: Meshy's remesh cut to 10,000, a far cut of the same points)"
+ },
+ {
+  "group": "the street's own things, made his way (23 Dec 2026, R153)",
+  "key": "w55bus",
+  "file": "w55bus.glb",
+  "note": "an old city bus, cream over orange-red, no route, no operator (two levels: 8,040 and 2,715)"
+ },
+ {
+  "group": "the street's own things, made his way (23 Dec 2026, R153)",
+  "key": "w55grill",
+  "file": "w55grill.glb",
+  "note": "a grill stall under its red and white umbrella (two levels)"
+ },
+ {
+  "group": "the street's own things, made his way (23 Dec 2026, R153)",
+  "key": "w55fruit",
+  "file": "w55fruit.glb",
+  "note": "a fruit cart under its rainbow umbrella (two levels)"
+ },
+ {
+  "group": "the street's own things, made his way (23 Dec 2026, R153)",
+  "key": "w55wires",
+  "file": "w55wires.glb",
+  "note": "the top four metres of a utility pole in its tangle of cables, a transformer and a junction box (two levels)"
+ },
+ {
+  "group": "the street's own things, made his way (23 Dec 2026, R153)",
+  "key": "w55trash",
+  "file": "w55trash.glb",
+  "note": "rubbish put out at the kerb: black bags, bottles in clear bags, flat boxes, two crates (two levels)"
+ },
+ {
+  "group": "the street's own things, made his way (23 Dec 2026, R153)",
+  "key": "w55mstand",
+  "file": "w55mstand.glb",
+  "note": "a motorbike taxi stand with nobody at it: a tarpaulin roof, a bench, three vests, two helmets, a blank board (two levels)"
+ },
+ {
+  "group": "the street's own things, made his way (23 Dec 2026, R153)",
+  "key": "w55carup",
+  "file": "w55carup.glb",
+  "note": "a car's body for the road seen from a room: the game's own far sedan cut to 898 triangles, its paint as vertex colours (tools/farbody.cjs)"
+ },
+ {
+  "group": "the street's own things, made his way (23 Dec 2026, R153)",
+  "key": "w55suvup",
+  "file": "w55suvup.glb",
+  "note": "the same of the game's far SUV, 893 triangles"
  }
 ]
