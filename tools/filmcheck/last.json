@@ -2,27 +2,49 @@
  "chapter": "e5c5",
  "asset": "e5c5.d07ea17335.js",
  "sha1": "6713c15b731fc7849939b50c941c114fd0e9961f",
- "at": "2026-12-23T19:01:51.643Z",
+ "at": "2026-12-23T19:03:14.525Z",
  "films": {
-  "knockB": {
-   "secs": 26.3,
-   "frames": 790,
+  "open": {
+   "secs": 113.6,
+   "frames": 3408,
    "faults": []
   },
-  "knockBP": {
-   "secs": 26.1,
-   "frames": 782,
+  "endA": {
+   "secs": 216.3,
+   "frames": 6488,
    "faults": []
   },
-  "mirrorB": {
-   "secs": 31.8,
-   "frames": 954,
+  "endAx": {
+   "secs": 220,
+   "frames": 6601,
    "faults": []
+  },
+  "endAp": {
+   "secs": 220.5,
+   "frames": 6615,
+   "faults": []
+  },
+  "endB": {
+   "secs": 195.6,
+   "frames": 5869,
+   "faults": []
+  },
+  "endBx": {
+   "error": "page.evaluate: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> /opt/pw-browsers/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-break"
+  },
+  "endC": {
+   "error": "page.evaluate: Target page, context or browser has been closed"
+  },
+  "endD": {
+   "error": "page.evaluate: Target page, context or browser has been closed"
+  },
+  "endDp": {
+   "error": "page.evaluate: Target page, context or browser has been closed"
   }
  },
  "new": 0,
  "known": 0,
  "meant": 0,
- "dnf": 0,
+ "dnf": 4,
  "errors": 0
 }

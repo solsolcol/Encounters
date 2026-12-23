@@ -855,6 +855,10 @@ then, and the checks still to run ran on the live build: his word on a deploy st
   live, and he found it the same day (R118: "When cheryl exits the room, she clips into her room's cupboard"). The check reads the posed SKIN against every solid since (three points a centimetre inside), the distance by his own words (a metre and a half
   where both walk), and each ending as it plays with the first choice's mark as well. (v33.0, R112, R118)
 
+- A FACE NEVER DROPS AND ITS EYES NEVER TWITCH, IN ANY SCENE OF ANY CHAPTER ("Are the eyeball and lashes fixes always on and consistent throughout the entire chapter and every cutscene?"; "Sonetimes the eyes and
+  iris and the white glitter in the eyes of both characters seem to randomly twitch and move rapidly left to right or right to left ... How to fix it in a way that works across all scenes automatically and in future
+  chapters?", 23 Dec 2026): a face large enough to be read is always the full body's; one place lays every eye (c_zface.js eyesGo): it goes once, eased, when what the person looks at is really elsewhere, then rests; never a
+  random dart, never a target let go or changed in a step. A later chapter with a moving face takes that code as it is, and its films are read by the motion check's kind `face`, which stops the build. (v33.0, R167, R169)
 - A CRAFT I DO NOT KNOW IS RESEARCHED BEFORE IT IS TRIED AGAIN ("Man do you really have what it takes to do the eyelids properly? Do you need to research how its done? If you are
   clueless then you need to figure out how to get it done instead of keep brute forcing with your dumb ass brain"; "Why dont you search github too", 22 Dec 2026, R134 and R135 of
   docs/V33.0-E5C5-PLAN.md, after three cuts of a closing eyelid went to him, each worse). When a second try at a thing has failed, there is no third until how it is really done has been
@@ -2267,6 +2271,8 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
    (b_worldu_above.js); the three visions and every phone picture's mends; EYES AS SHAPES, right from the side, ONE set of lashes from open to shut (R162, R165: tools/face/eyeform.py); a face large enough to be read
    is ALWAYS the full one (R167: c_zface.js FACEFAR; the motion check's kind `face`); "Encounters" alone over the chapter's title (R163, R164); the opening's worst moment a third lighter than build 167's
    for a phone, each new thing's pictures at the size they are seen at, proved the same (R157: tools/texfit.mjs, texsame.mjs; e5c5price.mjs LIST=1).
+   Build 169 (23 Dec 2026, R169: the eyes twitching from side to side; BUILT, NOT LIVE YET; snapshot /home/user/e55-s169c): one place lays every eye in every film and in play (c_zface.js eyesGo: it goes once for a
+   real change of look, eased, then rests; the random darts gone), the glint half as far as the iris; held on every build by the motion check (kind `face`: 95 stretches in four films of build 168, none now).
    STILL OWED, IN THIS ORDER: THE FACE STANDARD (R166, his question whether all this will be automatic for later models: one recipe for any new face, a check that blocks a bad one, docs/FACE-STANDARD.md and a rule here);
    the hotel's real light judged; the bridge into Season 2 (built, switched off: his yes awaited) and Season 2's taps (docs/V34.0-SEASON2-PLAN.md §29); only then R125's comprehensive debug.
   HIS ASKS OF THREE DAYS, EACH WITH ITS STATE: docs/V33.0-E5C5-ASKS.md and his
