@@ -3,7 +3,7 @@
 #   body, so a paint seam changes nothing. Four things, each asked for by name:
 #     nostrils    "a pale drop at his nostril": the generator made his right nostril a notch 3 mm deep with a flat back wall painted as skin, a ball of flesh standing lit where a dark hollow
 #                 should be, and a pale streak in the left one. A nostril is dark because it is ENCLOSED, so that is what is measured: for each place under the nose the share of the
-#                 light from its own side that gets out of it (48 rays over the half sphere, the skin's own triangles in the way within 14 mm). Two ovals come out, his two nostrils, soft at
+#                 light from its own side that gets out of it (40 rays over the half sphere, the skin's own triangles in the way within 14 mm). Two ovals come out, his two nostrils, soft at
 #                 their edges; what is open to less than half is painted as dark as the darkest paint already in them, what is open to four fifths not at all.
 #     under[=k]   "a dark smudge under her eyes": the skin 3 to 15 mm under her lower lids was painted at 0.62 of her cheek's light (a real under-eye is about 0.8). The same way as delight.py
 #                 (every thin dark thing closed over, so lashes, pores and lines keep their contrast; only the wide shade is lifted), under the lid's line alone, toward `k` (0.80) of the cheek.
@@ -57,18 +57,18 @@ tri = P[ix]
 if 'nostrils' in WHAT:
     c0 = LM[2]; q = (tri - c0) * 1000; near = (np.abs(q[:, :, 0]).min(1) < 19) & (np.abs(q[:, :, 1] - 4).min(1) < 13) & (q[:, :, 2].max(1) > -14); T = np.where(near)[0]; V = q[near].astype(np.float32); vn = nor[ix[near]].mean(1)
     fn = np.cross(V[:, 1] - V[:, 0], V[:, 2] - V[:, 0]); fn /= np.maximum(np.linalg.norm(fn, axis=1, keepdims=True), 1e-9); fn *= np.where((fn * vn).sum(1) < 0, -1, 1)[:, None]
-    S, N = [], []                                      # places on the skin, no two further apart than about half a millimetre
+    S, N = [], []                                      # places on the skin, no two further apart than about eight tenths of a millimetre
     for k in range(len(V)):
-        n = int(np.clip(np.ceil(np.linalg.norm(V[k] - np.roll(V[k], 1, 0), axis=1).max() / 0.55), 1, 12)); g = [(i + 1 / 3, j + 1 / 3) for i in range(n) for j in range(n - i)]; b = np.array([(i / n, j / n) for i, j in g]); S.append(V[k, 0] + b[:, :1] * (V[k, 1] - V[k, 0]) + b[:, 1:] * (V[k, 2] - V[k, 0])); N.append(np.repeat(fn[k][None], len(b), 0))
-    S = np.concatenate(S).astype(np.float32); N = np.concatenate(N).astype(np.float32); m = (np.abs(S[:, 0]) < 17) & (S[:, 1] > -4) & (S[:, 1] < 13) & (S[:, 2] > -9); S, N = S[m], N[m]
-    n = 48; i = np.arange(n) + 0.5; r = np.sqrt(i / n); th = np.pi * (1 + 5 ** 0.5) * i; R = np.stack([r * np.cos(th), r * np.sin(th), np.sqrt(1 - i / n)], 1).astype(np.float32); a = np.where((np.abs(N[:, 1]) < 0.9)[:, None], np.array([0, 1, 0], np.float32), np.array([1, 0, 0], np.float32)); tt = np.cross(a, N); tt /= np.linalg.norm(tt, axis=1, keepdims=True); bb = np.cross(N, tt)
+        n = int(np.clip(np.ceil(np.linalg.norm(V[k] - np.roll(V[k], 1, 0), axis=1).max() / 0.8), 1, 10)); g = [(i + 1 / 3, j + 1 / 3) for i in range(n) for j in range(n - i)]; b = np.array([(i / n, j / n) for i, j in g]); S.append(V[k, 0] + b[:, :1] * (V[k, 1] - V[k, 0]) + b[:, 1:] * (V[k, 2] - V[k, 0])); N.append(np.repeat(fn[k][None], len(b), 0))
+    S = np.concatenate(S).astype(np.float32); N = np.concatenate(N).astype(np.float32); m = (np.abs(S[:, 0]) < 16) & (S[:, 1] > -3.5) & (S[:, 1] < 12) & (S[:, 2] > -9) & (S[:, 2] < 8); S, N = S[m], N[m]; print('nostrils:', len(V), 'triangles near,', len(S), 'places read')
+    n = 40; i = np.arange(n) + 0.5; r = np.sqrt(i / n); th = np.pi * (1 + 5 ** 0.5) * i; R = np.stack([r * np.cos(th), r * np.sin(th), np.sqrt(1 - i / n)], 1).astype(np.float32); a = np.where((np.abs(N[:, 1]) < 0.9)[:, None], np.array([0, 1, 0], np.float32), np.array([1, 0, 0], np.float32)); tt = np.cross(a, N); tt /= np.linalg.norm(tt, axis=1, keepdims=True); bb = np.cross(N, tt)
     e1, e2 = V[:, 1] - V[:, 0], V[:, 2] - V[:, 0]; hit = np.zeros((len(S), n), bool); O = S + N * 0.05
     for j in range(n):                                 # one ray of every place at a time, against every triangle near
         d = tt * R[j, 0] + bb * R[j, 1] + N * R[j, 2]
         for k in range(0, len(S), 256):
             dd, oo = d[k:k + 256, None], O[k:k + 256, None]; pv = np.cross(dd, e2[None]); det = (e1[None] * pv).sum(2); inv = 1 / np.where(np.abs(det) < 1e-12, 1e30, det); sv = oo - V[None, :, 0]; u = (sv * pv).sum(2) * inv; qv = np.cross(sv, e1[None]); v = (dd * qv).sum(2) * inv; w = (e2[None] * qv).sum(2) * inv
             hit[k:k + 256, j] = ((u >= 0) & (v >= 0) & (u + v <= 1) & (w > 1e-3) & (w < 14)).any(1)
-    op = 1 - hit.mean(1); y, x, p = texels(T); pp = (p - c0) * 1000; dk, ik = cKDTree(S).query(pp, k=14); w = np.exp(-(dk / 0.55) ** 2) + 1e-9; o = (op[ik] * w).sum(1) / w.sum(1)
+    op = 1 - hit.mean(1); y, x, p = texels(T); pp = (p - c0) * 1000; dk, ik = cKDTree(S).query(pp, k=14); w = np.exp(-(dk / 0.7) ** 2) + 1e-9; o = (op[ik] * w).sum(1) / w.sum(1)
     box = (np.abs(pp[:, 0]) < 15) & (pp[:, 1] > -2.5) & (pp[:, 1] < 11) & (pp[:, 2] > -8.5) & (pp[:, 2] < 6.5) & (np.abs(pp[:, 0]) > 1.6); k = np.where(box, 1 - smo(0.50, 0.80, o), 0.0); base = out[y, x]; L = base @ LUM; deep = k > 0.75
     dark = base[deep & (L <= np.percentile(L[deep], 12))].mean(0) * min(1.0, 0.016 / max(float(base[deep & (L <= np.percentile(L[deep], 12))].mean(0) @ LUM), 1e-6)); ch = k > 0.02; lay(y[ch], x[ch], base[ch] * (1 - 0.97 * k[ch, None]) + dark * 0.97 * k[ch, None])
     for nm, s in (('right', pp[:, 0] < 0), ('left', pp[:, 0] > 0)):

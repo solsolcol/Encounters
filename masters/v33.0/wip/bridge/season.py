@@ -25,14 +25,16 @@ for i, k in enumerate(ORDER):
     src = k
     if k not in have:
         near = [j for j in ORDER if j in have]
-        if near: src = min(near, key=lambda j: abs(ORDER.index(j) - i)); miss.append('%s<-%s' % (k, src))
+        st = (PK.get('stand') or {}).get(k)                                         # (a chapter not taken yet: another's picture, named in picks.json, no two neighbours the same)
+        if st: src = st.rsplit('-', 1)[0]; miss.append('%s<-%s' % (k, st))
+        elif near: src = min(near, key=lambda j: abs(ORDER.index(j) - i)); miss.append('%s<-%s' % (k, src))
         else: miss.append(k + '<-none')
     cx, cy = i % 5, i // 5
     if src in have:
-        w = have[src] if src == k else have[src]; f = '%s/%s-%s' % (SH, src, w); J = json.load(open(f + '.json'))
+        w = have[src] if src == k or not (PK.get('stand') or {}).get(k) else PK['stand'][k].rsplit('-', 1)[1]; f = '%s/%s-%s' % (SH, src, w); J = json.load(open(f + '.json'))
         im = Image.open(f + '.png').convert('RGB'); W, H = im.size
         z = np.fromfile(f + '.z16', np.uint16).reshape(180, 320).astype(np.float32) / 256
-        bar = [0.1075, 0.1085, 0.8925, 0.8925] if have[src][0] == 'f' else None       # (a film's bars, 11 % at its top and its foot, are in its picture: the 16 by 9 of it between them)
+        bar = [0.1075, 0.1085, 0.8925, 0.8925] if w[0] == 'f' else None       # (a film's bars, 11 % at its top and its foot, are in its picture: the 16 by 9 of it between them)
         crop = (PK.get('crop') or {}).get(k, bar)
         if crop:                                       # (a tighter picture: x0, y0, x1, y1 as shares; its lens narrows with it, about the same middle)
             x0, y0, x1, y1 = crop; im = im.crop((int(x0 * W), int(y0 * H), int(x1 * W), int(y1 * H))); z = z[int(y0 * 180):int(y1 * 180), int(x0 * 320):int(x1 * 320)]; J['fov'] = 2 * np.degrees(np.arctan(np.tan(np.radians(J['fov'] / 2)) * (y1 - y0)))

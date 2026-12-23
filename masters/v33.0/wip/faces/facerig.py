@@ -302,6 +302,8 @@ kn_ *= fru; NN = A['nor'] * (1 - kn_[inv])[:, None] + vn[inv] * kn_[inv][:, None
 # ------------------------------------------------------------------ 7 · THE MOUTH BEHIND THE LIPS (one small mesh, its colours in its vertices)
 o = np.argsort(U[inv[up_ids], 0]); ring = inv[up_ids][o]; _, k = np.unique(np.round(U[ring, 0] / 0.0006).astype(int), return_index=True); ring = ring[k]
 ringL = inv[lo_ids][np.argsort(U[inv[lo_ids], 0])]; tl = cKDTree(U[ringL]); ringL = ringL[tl.query(U[ring])[1]]
+import os
+MOUTH2 = os.environ.get('MOUTH2', '1') != '0'          # (23 Dec 2026: the mouth closed behind, teeth that fade into it. 0: as it was before, to the last number)
 arch = lambda x, back: np.interp(np.abs(x - XM) / HW, [0, 0.5, 1.0], [0, 0.0030, 0.0125]) * 0 + 0
 def strip(rows):                                       # rows of points -> a grid of triangles
     n = len(rows[0][0]); V, C, W = [], [], []
@@ -315,8 +317,21 @@ def add(q): n = sum(len(v) for v in MV); MV.append(q[0]); MC.append(q[1]); MW.ap
 pu, pl = U[ring], U[ringL]; wu, wl = wj[ring], wj[ringL]; un = (pu[:, 0] - XM) / HW; edge = np.clip(1 - np.abs(un) ** 4, 0, 1)
 off = lambda p, dy, dz: p + np.stack([np.zeros(len(p)), dy * edge, dz * (0.25 + 0.75 * edge)], 1)
 LIPIN, GUM, DARK = [0.36, 0.10, 0.09], [0.30, 0.09, 0.09], [0.012, 0.004, 0.004]
+# THE MOUTH IS CLOSED BEHIND (23 Dec 2026, FRAMES' finding 11: "her teeth stop at a hard edge with the rest of the mouth black"). The two linings, the upper lip's and the lower's, ran 40 mm back and
+# ENDED there, 10 mm apart and more with the jaw open: from a lens at the mouth's height one looked straight through her head, between her teeth and her lower lip, at the inside of
+# the back of her neck, skin in full light, as far as where her hair begins: a white block with an upright edge. On the two men what stood there was their hair's dark inside, so nobody saw it;
+# from the side there was a wedge of the cheek's inside at each corner too. Now a throat joins the two linings and each side is shut by a cheek (nothing of the linings' own points moved).
+# And it is painted as an open mouth is seen: wet red just inside the lips, falling to a dark warm red a few millimetres in (never black: a black mouth is a hole).
+if MOUTH2: DARK = [0.040, 0.011, 0.010]
 add(strip([(pu, LIPIN, wu), (off(pu, 0.0006, -0.0028), LIPIN, wu), (off(pu, 0.0042, -0.0062), GUM, wu * 0.5), (off(pu, 0.0105, -0.0085), GUM, 0), (off(pu, 0.0125, -0.0200), DARK, 0), (off(pu, 0.0050, -0.0400), DARK, 0.2)]))
 add(strip([(off(pl, -0.0050, -0.0400), DARK, 0.4), (off(pl, -0.0130, -0.0200), DARK, 0.9), (off(pl, -0.0105, -0.0090), GUM, 1), (off(pl, -0.0046, -0.0066), GUM, np.maximum(wl, 0.8 * edge)), (off(pl, -0.0006, -0.0028), LIPIN, wl), (pl, LIPIN, wl)]))
+if MOUTH2:
+    DEEP = [0.020, 0.006, 0.006]; add(strip([(off(pu, 0.0050, -0.0400), DARK, 0.2), ((off(pu, 0.0050, -0.0400) + off(pl, -0.0050, -0.0400)) / 2 - np.array([0, 0, 0.004]), DEEP, 0.3), (off(pl, -0.0050, -0.0400), DARK, 0.4)]))      # the throat
+    UP_ = [(pu, LIPIN, wu), (off(pu, 0.0006, -0.0028), LIPIN, wu), (off(pu, 0.0042, -0.0062), GUM, wu * 0.5), (off(pu, 0.0105, -0.0085), GUM, 0 * wu), (off(pu, 0.0125, -0.0200), DARK, 0 * wu), (off(pu, 0.0050, -0.0400), DARK, 0 * wu + 0.2)]
+    LO_ = [(off(pl, -0.0050, -0.0400), DARK, 0 * wl + 0.4), (off(pl, -0.0130, -0.0200), DARK, 0 * wl + 0.9), (off(pl, -0.0105, -0.0090), GUM, 0 * wl + 1), (off(pl, -0.0046, -0.0066), GUM, np.maximum(wl, 0.8 * edge)), (off(pl, -0.0006, -0.0028), LIPIN, wl), (pl, LIPIN, wl)]
+    for j_ in (0, len(pu) - 1):                        # a cheek at each corner: the end of every row of both linings, fanned about their middle
+        q_ = np.array([p_[j_] for p_, _, _ in UP_ + LO_]); w_ = np.array([v_[j_] for _, _, v_ in UP_ + LO_]); c_ = np.array([k_ for _, k_, _ in UP_ + LO_], float) * 0.6; n_ = len(q_); f_ = [[i, (i + 1) % n_, n_] for i in range(n_)]; f_ = f_ if j_ else [[b, a, c] for a, b, c in f_]
+        add((np.vstack([q_, q_.mean(0)]), np.vstack([c_, np.array(DARK) * 0.8]), np.append(w_, w_.mean()), np.array(f_)))
 def teeth(up):                                         # a row along the arch: each tooth its own width, a darker line between
     wd = [8.4, 6.6, 7.6, 6.8, 6.6] if up else [5.3, 5.8, 6.7, 6.9, 7.0]; xs, col = [], []; x = 0.0
     for w_ in wd:
@@ -328,14 +343,35 @@ def teeth(up):                                         # a row along the arch: e
     r = lambda dy, dz: base_ + np.array([0, dy, dz])
     if up: return strip([(r(0.0100, -0.0010), GUM, 0), (r(0.0074, 0.0), c(0.55), 0), (r(0.0030, 0.0004), c(0.95), 0), (r(-0.0012, 0.0), c(1.0), 0), (r(-0.0016, -0.0012), c(0.7), 0), (r(0.0060, -0.0040), DARK, 0)])
     return strip([(r(-0.0010, -0.0040), DARK, 1), (r(-0.0012, -0.0012), c(0.6), 1), (r(-0.0014, 0.0), c(0.82), 1), (r(-0.0050, 0.0003), c(0.80), 1), (r(-0.0085, 0.0), c(0.5), 1), (r(-0.0110, -0.0008), GUM, 1)])
-add(teeth(True)); add(teeth(False))
+def teeth2(up):
+    # A ROW OF TEETH THAT READS AS TEETH (the same day). What was one ruled white bar with a dark line at every seven millimetres, as bright at the corner as in the middle: each tooth is now its own
+    # (a little rounded at its lower corners, the side ones shorter than the two in front), the line between two a soft one, and the row goes into the mouth's own shade: lit in front, less
+    # under the lip that hangs over it, and falling into the dark toward the corners, as the row turns away behind the cheeks. It stops inside the corners: run out to them it came through
+    # the skin beside the mouth whenever the lips drew together for an "oo"
+    wd, dl = ([8.4, 6.6, 7.6, 6.8, 6.6], [0.0, 0.75, 0.15, 0.5, 0.9]) if up else ([5.3, 5.8, 6.7, 6.9, 7.0], [0.1, 0.0, 0.2, 0.3, 0.5]); xs, col, rag = [], [], []; x = 0.0
+    for w_, d_ in zip(wd, dl):
+        for f, c, r_ in ((0.0, 0.62, 0.70), (0.09, 0.90, 0.22), (0.30, 1.0, 0.02), (0.70, 1.0, 0.0), (0.91, 0.90, 0.28), (1.0, 0.62, 0.80)): xs.append(x + w_ * f); col.append(c); rag.append(d_ + r_)
+        x += w_ + 1e-4
+    xs = np.array(xs) * mm; X = np.concatenate([-xs[:0:-1], xs]); K = np.concatenate([np.array(col)[:0:-1], col]); G_ = np.concatenate([np.array(rag)[:0:-1], rag]) * mm; keep = np.abs(X) < HW * 0.84; X, K, G_ = X[keep], K[keep], G_[keep]
+    z = -X ** 2 / (2 * 0.0235) * 1.02; dim = 0.10 + 0.90 * (1 - smo((np.abs(X) / HW - 0.24) / 0.56)); y0 = float(lipY(XM)); zf = ZLIP - (0.0052 if up else 0.0070); n = len(X); base_ = np.stack([XM + X, np.full(n, y0), zf + z], 1); c = lambda k: np.stack([0.66 * K * dim * k, 0.60 * K * dim * k, 0.51 * K * dim * k], 1); sg = 1 if up else -1
+    r = lambda dy, dz, g=0.0: base_ + np.stack([np.zeros(n), dy + sg * g * G_, np.full(n, dz)], 1); gum_ = np.array(GUM) * dim[:, None] * 0.55; back = np.array(DARK) * 0.8
+    if up: return strip([(r(0.0100, -0.0010), gum_, 0), (r(0.0074, 0.0), c(0.18), 0), (r(0.0032, 0.0004), c(0.34), 0), (r(0.0012, 0.0004), c(0.62), 0), (r(-0.0004, 0.0002, 0.35), c(0.90), 0), (r(-0.0013, -0.0001, 0.9), c(1.0), 0), (r(-0.0017, -0.0009, 1.0), c(0.72), 0), (r(-0.0012, -0.0021, 1.0), c(0.30), 0), (r(0.0060, -0.0045), back, 0)])
+    return strip([(r(-0.0016, -0.0045), back, 1), (r(-0.0014, -0.0021, 1.0), c(0.22), 1), (r(-0.0012, -0.0009, 1.0), c(0.42), 1), (r(-0.0016, 0.0, 0.8), c(0.50), 1), (r(-0.0050, 0.0003), c(0.42), 1), (r(-0.0085, 0.0), c(0.22), 1), (r(-0.0110, -0.0008), gum_, 1)])
+if MOUTH2: add(teeth2(True)); add(teeth2(False))
+else: add(teeth(True)); add(teeth(False))
 def tongue():
     a = np.linspace(-1, 1, 15); rows = []
     for v, (dy, dz, w_, k) in enumerate([(-0.0068, -0.0100, 0.0095, 0.8), (-0.0050, -0.0125, 0.0125, 1.0), (-0.0036, -0.0190, 0.0150, 0.85), (-0.0040, -0.0280, 0.0155, 0.45), (-0.0060, -0.0380, 0.0150, 0.12)]):
         X = a * w_; rows.append((np.stack([XM + X, np.full(15, float(lipY(XM)) + dy) - 0.0032 * a ** 2 - 0.0008 * np.exp(-(a / 0.12) ** 2), np.full(15, ZLIP + dz) - 0.003 * a ** 2], 1), np.array([0.42, 0.16, 0.15]) * k, 0.92))
     return strip(rows)
-add(tongue())
-import os
+def tongue2():
+    # THE TONGUE: a soft dark hump at the foot of the opening, seen between the rows when the mouth opens and never pink: it lies behind the lower teeth, a millimetre and a half higher than
+    # the first one did, and does not drop all the way with the jaw (0.6 of it, less at its root), as a tongue in speech does not; a shallow line down its middle; dark toward its sides
+    a = np.linspace(-1, 1, 17); rows = []
+    for dy, dz, w_, k, wj_ in ((-0.0066, -0.0102, 0.0090, 0.30, 0.72), (-0.0040, -0.0116, 0.0118, 0.52, 0.66), (-0.0025, -0.0150, 0.0142, 0.58, 0.60), (-0.0024, -0.0205, 0.0152, 0.42, 0.55), (-0.0034, -0.0285, 0.0155, 0.20, 0.48), (-0.0056, -0.0385, 0.0150, 0.07, 0.42)):
+        X = a * w_; rows.append((np.stack([XM + X, np.full(17, float(lipY(XM)) + dy) - 0.0030 * a ** 2 - 0.0006 * np.exp(-(a / 0.14) ** 2), np.full(17, ZLIP + dz) - 0.003 * a ** 2], 1), np.array([0.46, 0.15, 0.13]) * k * (1 - 0.62 * np.abs(a) ** 1.6)[:, None], wj_))
+    return strip(rows)
+add(tongue2() if MOUTH2 else tongue())
 LASHK = float(os.environ.get('LASH', '1')); nMouth = sum(len(v) for v in MV); LASH = []                # (LASH=0.5: a man's, short)
 # (R138, 23 Dec 2026, of Master Zavier: "He also looks like he dont have eyelashes. Add eyelashes but make sure they look softened". A man's lashes at half length, 0.2 mm
 #  across and thirty to an eye, are under a pixel at every distance the game shows a face from: nothing is seen of them. Lashes that are SEEN and soft are many soft hairs lying
