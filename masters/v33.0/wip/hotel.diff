@@ -150,8 +150,8 @@ diff -ruN base/b_world.js hotel/parts/b_world.js
        if (was !== name || !worldGrade.laid) { worldGrade.laid = true; worldGrade(was === name ? 0 : 0.9); }
 diff -ruN base/b_worldh_hotel.js hotel/parts/b_worldh_hotel.js
 --- base/b_worldh_hotel.js	1970-01-01 00:00:00.000000000 +0000
-+++ hotel/parts/b_worldh_hotel.js	2026-12-23 14:34:41.382557097 +0000
-@@ -0,0 +1,290 @@
++++ hotel/parts/b_worldh_hotel.js	2026-12-23 14:39:12.339945193 +0000
+@@ -0,0 +1,281 @@
 +    /* ================================================================ THE HOTEL'S OWN BUILDING, THE VIADUCT AND THE ROAD'S HARD THINGS (masters/v33.0/parts/b_worldh_hotel.js)
 +       (R156 and R153, 23 Dec 2026: "You didnt even improve the buildings itself."; docs/research/V33.0-BUILDINGS.md and V33.0-STREET.md)
 +       The hotel over the porch was one painting 24 m by 42 m, its foot two blank panels of pale stone, the railway's deck a brown slab on brown boxes, the road bare paint and
@@ -245,8 +245,8 @@ diff -ruN base/b_worldh_hotel.js hotel/parts/b_worldh_hotel.js
 +      cell(8, () => { folds(0, CW, [226, 184, 128], 0.78, 1.0); blaze(CW * 0.3, 168, 120, '255,240,206', 0.85); x.fillStyle = 'rgba(92,58,30,0.55)'; x.fillRect(CW * 0.3 - 22, 190, 44, 60); x.fillRect(CW * 0.55, 196, 140, 60); frame(); });
 +      cell(9, () => { folds(0, CW, [70, 96, 150], 0.6, 1.0); blaze(CW * 0.66, 170, 150, '150,190,255', 0.6); shade(true, 0.4); frame(); });
 +      cell(10, () => { folds(0, CW * 0.42, [196, 204, 210], 0.66, 1.0); glass('#cfd6d6', '#8f9490'); folds(0, CW * 0.4, [150, 160, 172], 0.6, 1.0); folds(CW * 0.74, CW, [150, 160, 172], 0.6, 1.0); x.fillStyle = '#f6fbff'; x.fillRect(CW * 0.44, 20, 92, 8); shade(false, 0.3); frame(); });
-+      cell(11, () => { glass('#e9c890', '#9a6c40'); x.fillStyle = '#7a4c2a'; x.fillRect(0, CH * 0.86, CW, CH * 0.14); for (const px of [0.14, 0.38, 0.62, 0.86]) { blaze(CW * px, 8, 74, '255,246,222', 0.75); x.fillStyle = '#fffbe8'; x.fillRect(CW * px - 5, 4, 10, 5); }
-+        x.fillStyle = '#5b3a22'; x.fillRect(CW * 0.2, CH * 0.3, CW * 0.13, CH * 0.58); x.fillRect(CW * 0.67, CH * 0.3, CW * 0.13, CH * 0.58); x.fillStyle = '#b9b3a6'; x.fillRect(CW * 0.215, CH * 0.33, CW * 0.1, CH * 0.53); x.fillRect(CW * 0.685, CH * 0.33, CW * 0.1, CH * 0.53);
++      cell(11, () => { glass('#b0945e', '#6c4a2a'); x.fillStyle = '#7a4c2a'; x.fillRect(0, CH * 0.86, CW, CH * 0.14); for (const px of [0.14, 0.38, 0.62, 0.86]) { blaze(CW * px, 8, 74, '255,240,206', 0.6); x.fillStyle = '#fff6da'; x.fillRect(CW * px - 5, 4, 10, 5); }
++        x.fillStyle = '#5b3a22'; x.fillRect(CW * 0.2, CH * 0.3, CW * 0.13, CH * 0.58); x.fillRect(CW * 0.67, CH * 0.3, CW * 0.13, CH * 0.58); x.fillStyle = '#7e776a'; x.fillRect(CW * 0.215, CH * 0.33, CW * 0.1, CH * 0.53); x.fillRect(CW * 0.685, CH * 0.33, CW * 0.1, CH * 0.53);
 +        x.fillStyle = '#43301e'; x.fillRect(CW * 0.43, CH * 0.26, CW * 0.14, CH * 0.26); x.fillStyle = '#a5824e'; x.fillRect(CW * 0.445, CH * 0.285, CW * 0.11, CH * 0.21); });
 +      const winT = flipped(c); winT.anisotropy = 8;
 +      /* the compressor's ledge behind its louvres; the hotel's cladding: honed granite in panels, their joints, a little of the lamps in its polish */
@@ -256,7 +256,7 @@ diff -ruN base/b_worldh_hotel.js hotel/parts/b_worldh_hotel.js
 +      for (let i = 0; i < 8; i++) for (let j = 0; j < 4; j++) { const v = (gr() - 0.5) * 16; gx.fillStyle = 'rgba(' + (v > 0 ? '255,240,220,' : '30,20,10,') + (Math.abs(v) / 110).toFixed(3) + ')'; gx.fillRect(j * 128 + (i % 2 ? 64 : 0) - 64, i * 64, 128, 64); }
 +      for (let i = 0; i < 9000; i++) { const v = gr(); gx.fillStyle = v < 0.4 ? 'rgba(52,40,32,0.35)' : v < 0.7 ? 'rgba(226,212,192,0.3)' : 'rgba(150,110,84,0.35)'; gx.fillRect(gr() * 512, gr() * 512, 1 + gr() * 2, 1 + gr() * 2); }
 +      gx.fillStyle = 'rgba(40,32,26,0.85)'; for (let i = 0; i < 8; i++) { gx.fillRect(0, i * 64, 512, 2); for (let j = 0; j < 5; j++) gx.fillRect(j * 128 + (i % 2 ? 64 : 0), i * 64, 2, 64); }
-+      return hvKit.v = { U, wall: paint(0xd6c7ab, 0.045), trim: paint(0xece2cc, 0.05), band: paint(0x8d6f58, 0.045), win: B({ map: winT, color: 0xdedede }), lob: B({ map: winT, color: 0xa4a09a }), louv: M({ map: flipped(lc), roughness: 0.7, emissive: 0x0b0a08 }),
++      return hvKit.v = { U, L: [], wall: paint(0xd6c7ab, 0.045), trim: paint(0xece2cc, 0.05), band: paint(0x8d6f58, 0.045), win: B({ map: winT, color: 0xdedede }), louv: M({ map: flipped(lc), roughness: 0.7, emissive: 0x0b0a08 }),
 +        clad: M({ map: wPic(gc, 4.8, 4.8), roughness: 0.32, emissive: 0x0d0a07 }), gran: M({ map: wPic(gc, 4.8, 4.8), color: 0x4a4644, roughness: 0.28, emissive: 0x040404 }), bronze: M({ color: 0x5a4a38, roughness: 0.4, metalness: 0.55, emissive: 0x0a0806 }),
 +        via: hook(M({ map: wPic(wConcrete(55605), 3.0, 3.0), color: 0xb4b2ac, roughness: 0.94, emissive: 0x070707 }), VIA, 'hvVia', FV),
 +        /* the porch's ceiling: painted panels with a shadow gap, warm with the light the floor gives back */
@@ -266,7 +266,7 @@ diff -ruN base/b_worldh_hotel.js hotel/parts/b_worldh_hotel.js
 +    /* THE TOWER, a Bangkok hotel of the 1990s: thirteen floors, eight bays. Its wall cream, its windows set back a hand's length and more in their openings behind their sills, a louvred
 +       compressor ledge under each; a white band proud of the wall at every floor and a brown pier at every bay running past the parapet; the two middle bays a glass front standing out
 +       0.9 m with the lift lobby of every floor lit in it, up to a stepped head. At midnight one window in three is lit, most behind drawn curtains, a few open rooms (mRoom). Its two
-+       sides plainer. On its roof the parapet, the plant room, the cooling towers and the tanks behind the red sign. Drawn from the street only (gDn): never from a room of its own */
++       sides plainer. On its roof the parapet, the plant room, two masts; the red sign on the crown's face. Drawn from the street only (gDn): never from a room of its own */
 +    function hotelTower(tz, x0, x1, y0, y1) {
 +      const K = hvKit(), R = rng(55602), NF = 13, BA = 8, fh = (y1 - y0) / NF, bw = (x1 - x0) / BA, ww = 2.1, sl = 0.92, hd = 2.46, dp = 0.34, cx = (x0 + x1) / 2, mid = (i) => x0 + (i + 0.5) * bw, side = (i) => i < 3 || i > 4;
 +      hvOwn(gDn, () => {
@@ -275,20 +275,20 @@ diff -ruN base/b_worldh_hotel.js hotel/parts/b_worldh_hotel.js
 +          for (let f = 0; f <= NF; f++) vquadZ(K.wall, tz, xa, xb, f === 0 ? y0 : y0 + (f - 1) * fh + hd, f === NF ? y1 : y0 + f * fh + sl, 1);
 +          for (let f = 0; f < NF; f++) { const yb = y0 + f * fh, ya = yb + sl, yt = yb + hd, zw = tz - dp, r = R(), r2 = R();
 +            vquadX(K.wall, xa, zw, tz, ya, yt, 1); vquadX(K.wall, xb, zw, tz, ya, yt, -1); orientQ(K.wall, [xa, yt, zw], [xb, yt, zw], [xb, yt, tz], [xa, yt, tz], false); orientQ(K.trim, [xa, ya, zw], [xb, ya, zw], [xb, ya, tz], [xa, ya, tz], true);
-+            if (r < 0.09) { fq(mRoom, xa, xb, ya, yt, zw, 1, roomCell(xa, xb, yt - ya, ya)); boxW(K.bronze, (xa + xb) / 2, (ya + yt) / 2, zw + 0.02, 0.06, yt - ya, 0.04, 1 | 4 | 8); }
++            if (r < 0.09) { fq(mRoom, xa, xb, ya, yt, zw, 1, roomCell(xa, xb, yt - ya, ya)); boxW(K.band, (xa + xb) / 2, (ya + yt) / 2, zw + 0.02, 0.06, yt - ya, 0.04, 1 | 4 | 8); }
 +            else fq(K.win, xa, xb, ya, yt, zw, 1, HVCELL(r < 0.34 ? 6 + ((r2 * 5) | 0) : [0, 0, 1, 2, 3, 4, 4][(r2 * 7) | 0]));
 +            boxW(K.trim, (xa + xb) / 2, ya - 0.04, tz + 0.06, ww + 0.26, 0.08, 0.16, 1 | 4 | 8 | 16 | 32);
 +            const lx = mid(i) + (i % 2 ? 0.44 : -0.44); fq(K.louv, lx - 0.52, lx + 0.52, yb + 0.22, yb + 0.76, tz + 0.012, 1);
-+            if (r2 > 0.55) fq(mStreak, lx - 0.3, lx + 0.3, yb - 0.75, yb + 0.02, tz + 0.014, 1); } }
++} }
 +        /* the glass front of the two middle bays */
 +        { const zc = tz + 0.9, xa = cx - 2.9, xb = cx + 2.9, yt = y1 + 2.9;
 +          for (const [X, f] of [[xa, -1], [xb, 1]]) vquadX(K.wall, X, tz, zc, y0, yt, f);
-+          for (let f = 0; f < NF; f++) { const yb = y0 + f * fh; const lb = HVCELL(f === 4 || f === 9 ? 5 : 11); fq(K.lob, xa, xb, yb + 0.5, yb + 2.86, zc, 1, (f * 7) % 3 === 1 ? [lb[2], lb[1], lb[0], lb[3]] : lb); vquadZ(K.band, zc + 0.01, xa, xb, yb - 0.34, yb + 0.5, 1); }
++          for (let f = 0; f < NF; f++) { const yb = y0 + f * fh; const lb = HVCELL(f === 4 || f === 9 ? 5 : 11); fq(K.win, xa, xb, yb + 0.5, yb + 2.86, zc, 1, (f * 7) % 3 === 1 ? [lb[2], lb[1], lb[0], lb[3]] : lb); vquadZ(K.band, zc + 0.01, xa, xb, yb - 0.34, yb + 0.5, 1); }
 +          vquadZ(K.band, zc + 0.01, xa, xb, y1 - 0.34, y1 + 0.3, 1); vquadZ(K.wall, zc, xa, xb, y1 + 0.3, yt, 1); boxW(K.trim, cx, yt + 0.09, tz + 0.45, 6.2, 0.18, 1.2, 63 & ~2);
 +          /* the red sign on the crown's face (it stood on a frame behind the parapet, where the crown would hide it from the road): the signs' sheet's own word */
 +          boxW(mSteelDark, cx, y1 + 1.58, zc + 0.05, 5.5, 2.06, 0.1, 63 & ~2); quadPart(mSignsLit, [cx - 2.66, y1 + 0.62, zc + 0.115], [cx + 2.66, y1 + 0.62, zc + 0.115], [cx + 2.66, y1 + 2.54, zc + 0.115], [cx - 2.66, y1 + 2.54, zc + 0.115], SIGN55.hotel);
-+          for (const mx of [-2.9, -1.45, 0, 1.45, 2.9]) boxW(K.bronze, cx + mx, (y0 + y1) / 2 + 0.1, zc + 0.05, Math.abs(mx) > 2 ? 0.16 : 0.07, y1 - y0 + 0.2, 0.12, 1 | 4 | 8);
-+          for (let f = 0; f < NF; f++) for (const dy of [0.5, 1.18, 2.86]) boxW(K.bronze, cx, y0 + f * fh + dy, zc + 0.04, xb - xa, 0.06, 0.09, 1 | 16 | 32); }
++          for (const mx of [-2.9, -1.45, 0, 1.45, 2.9]) boxW(K.band, cx + mx, (y0 + y1) / 2 + 0.1, zc + 0.05, Math.abs(mx) > 2 ? 0.16 : 0.07, y1 - y0 + 0.2, 0.12, 1 | 4 | 8);
++          for (let f = 0; f < NF; f++) for (const dy of [0.5, 1.18, 2.86]) boxW(K.band, cx, y0 + f * fh + dy, zc + 0.04, xb - xa, 0.06, 0.09, 1 | 16 | 32); }
 +        for (let f = 0; f <= NF; f++) for (const [a, b] of [[x0 - 0.22, cx - 2.9], [cx + 2.9, x1 + 0.22]]) boxW(K.trim, (a + b) / 2, y0 + f * fh + (f ? 0 : 0.14), tz + 0.15, b - a, f ? 0.26 : 0.54, 0.3, 1 | 4 | 8 | 16 | 32);
 +        for (let i = 0; i <= BA; i++) { if (i === 4 || i === 3 || i === 5) continue; const w = i === 0 || i === BA ? 0.8 : 0.44; boxW(K.band, x0 + i * bw + (i === 0 ? 0.18 : i === BA ? -0.18 : 0), (y0 + y1) / 2 + 0.75, tz + 0.21, w, y1 - y0 + 1.5, 0.42, 1 | 4 | 8 | 16); }
 +        for (const px of [cx - 3.12, cx + 3.12]) boxW(K.band, px, (y0 + y1) / 2 + 0.75, tz + 0.21, 0.44, y1 - y0 + 1.5, 0.42, 1 | 4 | 8 | 16);
@@ -302,22 +302,16 @@ diff -ruN base/b_worldh_hotel.js hotel/parts/b_worldh_hotel.js
 +          bar(K.trim, [X + sx * 0.09, y0, tz - 6.6], [X + sx * 0.09, y1, tz - 6.6], 0.07, 6); }
 +        /* the roof */
 +        for (const [w, d, px, pz, fc] of [[x1 - x0 + 0.1, 0.24, cx, tz - 0.1, 63], [0.24, STX.deep, x0 + 0.1, tz - STX.deep / 2, 63], [0.24, STX.deep, x1 - 0.1, tz - STX.deep / 2, 63]]) { boxW(K.wall, px, y1 + 0.55, pz, w, 1.1, d, fc & ~32); boxW(K.trim, px, y1 + 1.14, pz, w + 0.14, 0.1, d + 0.14, 63); }
-+        orientQ(mConcrete, [x0, y1 + 0.02, tz], [x1, y1 + 0.02, tz], [x1, y1 + 0.02, tz - STX.deep], [x0, y1 + 0.02, tz - STX.deep], true);
 +        boxW(K.wall, cx + 5.4, y1 + 2.0, tz - 9.0, 7.4, 4.0, 6.4, 63 & ~32); boxW(K.trim, cx + 5.4, y1 + 4.08, tz - 9.0, 7.8, 0.16, 6.8, 63); fq(K.louv, cx + 3.4, cx + 7.4, y1 + 1.2, y1 + 3.2, tz - 5.79, 1);
-+        for (const px of [-8.6, -5.4]) { boxW(mACBody, cx + px, y1 + 1.55, tz - 7.6, 2.5, 2.3, 2.5, 63 & ~32); fq(K.louv, cx + px - 1.1, cx + px + 1.1, y1 + 0.7, y1 + 1.9, tz - 6.34, 1); lathe(mSteelDark, [[0.0, 0], [0.9, 0], [0.98, 0.5], [0.86, 0.5], [0.8, 0.1], [0.0, 0.1]], cx + px, y1 + 2.7, tz - 7.6, 18); }
-+        for (const [px, pz] of [[-1.6, -4.6], [0.6, -4.9], [2.4, -14.2]]) { for (const [ax, az] of [[-0.6, -0.6], [0.6, -0.6], [-0.6, 0.6], [0.6, 0.6]]) bar(mSteelDark, [cx + px + ax, y1, tz + pz + az], [cx + px + ax, y1 + 1.6, tz + pz + az], 0.05, 4);
-+          lathe(mTank, [[0.0, 0], [0.92, 0], [0.94, 0.06], [0.94, 2.1], [0.8, 2.35], [0.0, 2.5]], cx + px, y1 + 1.6, tz + pz, 18); }
-+        bar(mGalv, [cx - 9.4, y1, tz - 1.2], [cx - 9.4, y1 + 5.4, tz - 1.2], 0.03, 5); bar(mGalv, [cx + 10.2, y1, tz - 1.2], [cx + 10.2, y1 + 6.2, tz - 1.2], 0.03, 5);
++        bar(mSteelDark, [cx - 9.4, y1, tz - 1.2], [cx - 9.4, y1 + 5.4, tz - 1.2], 0.03, 5); bar(mSteelDark, [cx + 10.2, y1, tz - 1.2], [cx + 10.2, y1 + 6.2, tz - 1.2], 0.03, 5);
 +      });
-+      /* the uplights themselves on the porch's roof and along the first band: a small lamp at the foot of each pier */
-+      hvOwn(gDn, () => { for (let i = 0; i <= BA; i++) { if (i === 4) continue; const px = i === 3 ? cx - 3.12 : i === 5 ? cx + 3.12 : x0 + i * bw + (i === 0 ? 0.18 : i === BA ? -0.18 : 0); boxW(mSteelDark, px, y0 + 0.5, tz + 0.72, 0.26, 0.16, 0.2, 63); boxW(mSodiumWarm, px, y0 + 0.585, tz + 0.72, 0.2, 0.01, 0.14, 16); } });
 +    }
 +    /* THE HOTEL'S FOOT, either side of the lobby's glass: honed granite in panels over a black plinth, a pilaster at each end with its brass lamp throwing its light up and down the stone, the
 +       coffee shop's window set back in its opening between bronze bars under a thin hood; the other side the function room, its long curtains drawn on a low light; a moulded band under the
 +       first floor's */
 +    function hotelFoot() {
-+      const K = hvKit(), zf = ST.porch, y0 = GY_DRIVE, L = [];
-+      hvOwn(gL, () => { for (const sx of [-1, 1]) { const xs = (v) => LOB.x + sx * v, a = Math.min(xs(6), xs(STX.hw)), b = Math.max(xs(6), xs(STX.hw)), wa = Math.min(xs(7.0), xs(11.2)), wb = wa + 4.2, wy0 = CAFEWIN.y0, wy1 = CAFEWIN.y1, zw = zf - 0.2, wm = (wa + wb) / 2;
++      const K = hvKit(), zf = ST.porch, y0 = GY_DRIVE, L = K.L;
++      { for (const sx of [-1, 1]) { const xs = (v) => LOB.x + sx * v, a = Math.min(xs(6), xs(STX.hw)), b = Math.max(xs(6), xs(STX.hw)), wa = Math.min(xs(7.0), xs(11.2)), wb = wa + 4.2, wy0 = CAFEWIN.y0, wy1 = CAFEWIN.y1, zw = zf - 0.2, wm = (wa + wb) / 2;
 +          for (const [u, v, p, q] of [[a, wa, y0, 4.4], [wb, b, y0, 4.4], [wa, wb, y0, wy0], [wa, wb, wy1, 4.4]]) vquadZ(K.clad, zf + 0.012, u, v, p, q, 1);
 +          vquadX(K.clad, wa, zw, zf + 0.012, wy0, wy1, 1); vquadX(K.clad, wb, zw, zf + 0.012, wy0, wy1, -1); orientQ(K.clad, [wa, wy1, zw], [wb, wy1, zw], [wb, wy1, zf + 0.012], [wa, wy1, zf + 0.012], false); orientQ(K.gran, [wa, wy0, zw], [wb, wy0, zw], [wb, wy0, zf + 0.012], [wa, wy0, zf + 0.012], true);
 +          if (sx > 0) for (let k = 0; k < 3; k++) fq(K.win, wa + k * 1.4, wa + (k + 1) * 1.4, wy0, wy1, zw + 0.002, 1, HVCELL(7));
@@ -332,11 +326,11 @@ diff -ruN base/b_worldh_hotel.js hotel/parts/b_worldh_hotel.js
 +            L.push([px, y0 + 0.007, zf + 0.75, 0.8, 0, 0, 0, 0, -0.7, 0.14, 0.095, 0.045]); }
 +          boxW(K.trim, (a + b) / 2, 4.12, zf + 0.12, b - a, 0.56, 0.24, 63 & ~2); boxW(K.trim, (a + b) / 2, 4.44, zf + 0.2, b - a + 0.1, 0.1, 0.42, 63 & ~2);
 +          if (sx > 0) L.push([wm, 1.7, zf + 0.03, 2.9, 0, 0, 0, 1.8, 0, 0.055, 0.032, 0.014]); L.push([wm, y0 + 0.007, zf + 0.9, 2.4, 0, 0, 0, 0, -0.9, sx > 0 ? 0.07 : 0.05, sx > 0 ? 0.045 : 0.04, 0.02]); }
-+      });
++      }
 +      /* THE PORCH: its four columns in the hotel's granite on black feet under a cream head, its edge a cream band on three sides over a bronze line with a warm light tucked behind it, its
 +         ceiling in panels with two long light troughs; and standing on its front corner, the one the taxis come from, the hotel's BLADE SIGN, its two faces read along the road (the
 +         neighbours' fronts hide everything of the tower lower than their roofs from down there): the word stacked, its Thai over it (w55road) */
-+      hvOwn(gL, () => { const z0 = ST.drive[0], z1 = ST.drive[1], zm = (z0 + z1) / 2, X = LOB.x;
++      { const z0 = ST.drive[0], z1 = ST.drive[1], zm = (z0 + z1) / 2, X = LOB.x;
 +        for (const [px, pz] of [[-6, 4.0], [6, 4.0], [-6, 11.5], [6, 11.5]]) { const cz = LOB.z + pz; rbox(K.clad, X + px, 2.0 + GY_DRIVE / 2, cz, 0.5, 4.0 - GY_DRIVE, 0.5, 0.03); rbox(K.gran, X + px, GY_DRIVE + 0.17, cz, 0.58, 0.34, 0.58, 0.02);
 +          rbox(mBrass, X + px, GY_DRIVE + 0.36, cz, 0.55, 0.035, 0.55, 0.008); rbox(K.trim, X + px, 3.8, cz, 0.62, 0.3, 0.62, 0.03); rbox(mBrass, X + px, 3.63, cz, 0.55, 0.035, 0.55, 0.008); }
 +        boxW(K.soff, X, 3.995, zm, 14.0, 0.002, z1 - z0 - 0.02, 32);
@@ -346,14 +340,13 @@ diff -ruN base/b_worldh_hotel.js hotel/parts/b_worldh_hotel.js
 +        if (have('w55road')) { const sx = X - 6.4, za = z1 - 1.86, zb = z1 - 0.16, ya = 4.9, yb = ya + 4.95; boxW(mSteelDark, sx, (ya + yb) / 2, (za + zb) / 2, 0.26, yb - ya + 0.12, zb - za + 0.12, 63);
 +          for (const pz of [za + 0.3, zb - 0.3]) boxW(mSteelDark, sx, 4.66, pz, 0.16, 0.52, 0.16, 15); bar(mGalv, [sx + 0.1, 8.6, zm + 3.2], [sx + 2.2, 4.42, zm + 3.2], 0.035, 5);
 +          for (const f of [-1, 1]) { const xx = sx + f * 0.136, l = f > 0 ? zb : za, r = f > 0 ? za : zb; hvUV(roadSheet(), [xx, ya, l], [xx, ya, r], [xx, yb, r], [xx, yb, l], [1, 1], [1, 0.65625], [0, 0.65625], [0, 1]); }
-+          glow(sx, (ya + yb) / 2, (za + zb) / 2, 8.0, 0xff4a30, 0.15, 'street', gL); wetSrc(sx, (ya + yb) / 2, zb, 1.0, 0xff5038, 0.42); } });
-+      hvLight(gL, L, "the hotel's wall lamps on its stone");
++          glow(sx, (ya + yb) / 2, (za + zb) / 2, 8.0, 0xff4a30, 0.15, 'street', gL); wetSrc(sx, (ya + yb) / 2, zb, 1.0, 0xff5038, 0.42); } }
 +    }
 +    /* THE NEIGHBOURS' BARE SIDES on the hotel's forecourt (each a party wall left open when the hotel was set back): what such a wall carries: the electricity meters and their conduits, a
 +       second pipe, a compressor to each floor with its stain, and on the noodle shop's side its kitchen's duct climbing past the roof; a caged lamp over the forecourt */
 +    function forecourtWalls(sides) {
-+      const K = hvKit(), L = [];
-+      hvOwn(gLs, () => { for (const [sx, o] of sides) { const X = LOB.x + sx * STX.hw, f = -sx, xo = (d) => X + f * d, top = GY_DRIVE + SHOPH.gf + (o.storeys - 1) * SHOPH.st + (o.par || 0.95), fs = f > 0 ? 4 : 8;
++      const K = hvKit(), L = K.L;
++      { for (const [sx, o] of sides) { const X = LOB.x + sx * STX.hw, f = -sx, xo = (d) => X + f * d, top = GY_DRIVE + SHOPH.gf + (o.storeys - 1) * SHOPH.st + (o.par || 0.95), fs = f > 0 ? 4 : 8;
 +          const ac = (y, z) => { rbox(mACBody, xo(0.2), y, z, 0.28, 0.52, 0.78, 0.02); hvX(mACFront, xo(0.341), z - 0.37, z + 0.37, y - 0.24, y + 0.24, f); for (const bz of [z - 0.3, z + 0.3]) { bar(mBracket, [X, y - 0.27, bz], [xo(0.36), y - 0.27, bz], 0.012, 4); bar(mBracket, [xo(0.34), y - 0.27, bz], [X, y - 0.6, bz], 0.01, 4); }
 +            hvX(mStreak, xo(0.02), z - 0.14, z + 0.14, y - 1.9, y - 0.27, f); bar(mACBody, [xo(0.03), y + 0.1, z + 0.36], [xo(0.03), Math.min(top - 0.3, y + 2.4), z + 0.36], 0.016, 5); };
 +          for (let s = 1; s < o.storeys; s++) { const y = GY_DRIVE + SHOPH.gf + (s - 1) * SHOPH.st; ac(y + 2.5, ST.porch + 4.7 - (s % 2) * 0.35); if (s % 2 === 0) ac(y + 0.62, ST.porch + 1.9); }
@@ -364,15 +357,14 @@ diff -ruN base/b_worldh_hotel.js hotel/parts/b_worldh_hotel.js
 +          bar(mACBody, [xo(0.09), GY_DRIVE + 0.1, ST.porch + 6.1], [xo(0.09), top - 0.2, ST.porch + 6.1], 0.055, 8); for (let y = 1.2; y < top - 1; y += 2.4) boxW(mBracket, xo(0.07), y, ST.porch + 6.1, 0.14, 0.05, 0.18, 63);
 +          if (sx < 0) { const z = ST.porch + 3.55; boxW(mGalv, xo(0.26), (2.7 + top + 1.3) / 2, z, 0.42, top + 1.3 - 2.7, 0.46, 63); boxW(mGalv, xo(0.12), 2.9, z, 0.24, 0.5, 0.46, 63); for (let y = 3.4; y < top + 1; y += 1.15) boxW(mSteelDark, xo(0.265), y, z, 0.47, 0.05, 0.51, 63); lathe(mGalv, [[0.0, 0], [0.24, 0], [0.24, 0.3], [0.36, 0.34], [0.05, 0.62], [0.0, 0.62]], xo(0.26), top + 1.3, z, 12); }
 +          { const y = 3.55, z = ST.porch + 5.55; rbox(mSteelDark, xo(0.1), y, z, 0.2, 0.16, 0.26, 0.02); boxW(mSodiumWarm, xo(0.13), y - 0.09, z, 0.13, 0.02, 0.18, 63); L.push([xo(0.03), y - 1.15, z, 0, 0, 1.5, 0, 1.5, 0, 0.24, 0.18, 0.10], [xo(1.0), GY_DRIVE + 0.007, z, 0, 0, 1.6, 1.5, 0, 0, 0.13, 0.095, 0.05]); } }
-+      });
-+      hvLight(gL, L, "the forecourt's two lamps on the neighbours' walls");
++      }
 +    }
 +    /* THE VIADUCT, as Bangkok's railway stands over its roads: a hollow girder, its bottom narrow, its webs leaning out to two wings, a parapet on each wing's edge, cast in three-metre
 +       segments; on every pier a head that opens out of the column to carry it on four bearings; a cable tray and a drain under each wing, a strip lamp under them every 12.5 m whose cold
 +       light picks the wing, the web and the pier's head out of the dark between the street lamps' orange. In 20 m lengths (runX). Before it was a slab and boxes of one flat brown */
 +    function viaduct() {
-+      const K = hvKit(), zr = ST.rail, X0 = LOB.x - STLEN, X1 = LOB.x + STLEN, my = GY_ROAD + 0.18, L = [];
-+      hvOwn(gLs, () => {
++      const K = hvKit(), zr = ST.rail, X0 = LOB.x - STLEN, X1 = LOB.x + STLEN, my = GY_ROAD + 0.18, L = K.L;
++      {
 +        const side = [[4.25, 12.9], [4.25, 11.56], [4.02, 11.34], [2.42, 11.02], [1.78, 9.95]];
 +        runX(X0, X1, (a, b) => { for (const f of [-1, 1]) { for (let i = 0; i < 4; i++) { const [d0, y0] = side[i], [d1, y1] = side[i + 1], P = (x, d, y) => [x, y, zr + f * d];      // (its corners given so its front looks out)
 +              if (f > 0) quad(K.via, P(a, d1, y1), P(b, d1, y1), P(b, d0, y0), P(a, d0, y0), a, y1); else quad(K.via, P(b, d1, y1), P(a, d1, y1), P(a, d0, y0), P(b, d0, y0), -b, y1); }
@@ -388,10 +380,9 @@ diff -ruN base/b_worldh_hotel.js hotel/parts/b_worldh_hotel.js
 +        /* under the wings: the cable tray on its hangers, the drain, the strip lamps */
 +        runX(LOB.x - 300, LOB.x + 300, (a, b) => { for (const f of [-1, 1]) { boxW(mGalv, (a + b) / 2, 10.93, zr + f * 3.72, b - a, 0.09, 0.3, 1 | 2 | 32); bar(mGalv, [a, 10.86, zr + f * 2.86], [b, 10.86, zr + f * 2.86], 0.075, 6); } });
 +        for (let x = LOB.x - 293.75; x <= LOB.x + 294; x += 12.5) for (const f of [-1, 1]) { boxW(mSteelDark, x, 10.985, zr + f * 3.2, 1.3, 0.09, 0.16, 63 & ~16); boxW(mTube, x, 10.93, zr + f * 3.2, 1.2, 0.03, 0.09, 1 | 2 | 32);
-+          for (const dx of [-0.5, 0.5]) bar(mGalv, [x + dx, 11.0, zr + f * 3.72], [x + dx, 11.27, zr + f * 3.72], 0.012, 4);
-+          if (Math.abs(x - LOB.x) < 215) { L.push([x, GY_ROAD + 0.0065, zr + f * 4.2, 3.6, 0, 0, 0, 0, -2.6, 0.050, 0.060, 0.066], [x, my + 0.004, zr + f * 1.1, 3.4, 0, 0, 0, 0, -0.9, 0.060, 0.072, 0.080]); } }
-+      });
-+      hvLight(gLs, L, "the strip lamps under the railway, on the road and the median");
++          if (Math.abs(x - LOB.x) < 140) for (const dx of [-0.5, 0.5]) bar(mGalv, [x + dx, 11.0, zr + f * 3.72], [x + dx, 11.27, zr + f * 3.72], 0.012, 4);
++          if (Math.abs(x - LOB.x) < 215) L.push([x, my + 0.004, zr + f * 1.1, 3.2, 0, 0, 0, 0, -0.85, 0.045, 0.054, 0.060], [x, GY_ROAD + 0.0065, zr + f * 3.6, 2.8, 0, 0, 0, 0, -1.4, 0.016, 0.019, 0.021]); }
++      }
 +    }
 +    /* the road's words on one sheet (w55road: masters/v33.0/props/road.py): the direction board, two street name plates, the hotel's blade sign; its material unseen until it lands */
 +    function roadSheet() { if (roadSheet.m) return roadSheet.m; const mR = roadSheet.m = B({ color: 0xa8a8a8 }); mR.visible = false;
@@ -401,7 +392,7 @@ diff -ruN base/b_worldh_hotel.js hotel/parts/b_worldh_hotel.js
 +       with the street's blue name plate on its post; and over the hotel's side of the road, ninety metres back, the green direction board on its gantry. The words on them are drawn into a picture
 +       here (w55road, masters/v33.0/props/road.py): plain names of real Bangkok roads, no emblem */
 +    function roadThings(crossings) {
-+      const K = hvKit(), R = rng(55610), [c, x] = wCanvas(512, 512), q = rng(55611), L = [];
++      const K = hvKit(), R = rng(55610), [c, x] = wCanvas(512, 512), q = rng(55611), L = K.L;
 +      const at = (i, fn) => { x.save(); x.translate((i % 2) * 256, (i >> 1) * 256); x.beginPath(); x.rect(0, 0, 256, 256); x.clip(); fn(); x.restore(); };
 +      x.clearRect(0, 0, 512, 512);
 +      at(0, () => { x.fillStyle = 'rgba(96,92,86,0.9)'; x.fillRect(12, 12, 232, 232); for (let i = 0; i < 900; i++) { x.fillStyle = q() < 0.5 ? 'rgba(40,38,34,0.35)' : 'rgba(150,146,138,0.3)'; x.fillRect(12 + q() * 230, 12 + q() * 230, 2, 2); }
@@ -411,19 +402,19 @@ diff -ruN base/b_worldh_hotel.js hotel/parts/b_worldh_hotel.js
 +      at(1, () => { x.fillStyle = 'rgba(100,96,90,0.95)'; x.fillRect(4, 44, 248, 168); x.fillStyle = '#4d4a46'; x.fillRect(14, 54, 228, 148); for (let i = 0; i < 10; i++) { x.fillStyle = '#070707'; x.fillRect(24 + i * 21.4, 64, 12, 128); x.fillStyle = 'rgba(170,160,148,0.45)'; x.fillRect(24 + i * 21.4 + 12, 64, 2, 128); } });
 +      const patch = (i, base, seam) => at(i, () => { x.fillStyle = seam; x.fillRect(10, 10, 236, 236); x.fillStyle = base; x.fillRect(17, 17, 222, 222); for (let k = 0; k < 2600; k++) { const v = q(); x.fillStyle = v < 0.55 ? 'rgba(8,8,9,0.4)' : 'rgba(150,146,140,0.18)'; x.fillRect(17 + q() * 220, 17 + q() * 220, 1 + q() * 2, 1 + q() * 2); }
 +        x.strokeStyle = 'rgba(4,4,5,0.55)'; x.lineWidth = 2; for (let k = 0; k < 2; k++) { let px = 20 + q() * 216, py = 18; x.beginPath(); x.moveTo(px, py); while (py < 236) { py += 14; px += (q() - 0.5) * 18; x.lineTo(px, py); } x.stroke(); } });
-+      patch(2, 'rgba(26,26,28,0.86)', 'rgba(8,8,9,0.95)'); patch(3, 'rgba(92,89,85,0.5)', 'rgba(12,12,13,0.8)');
++      patch(2, 'rgba(74,72,72,0.72)', 'rgba(10,10,11,0.95)'); patch(3, 'rgba(136,131,124,0.55)', 'rgba(16,16,17,0.9)');
 +      const m = M({ map: flipped(c), transparent: true, depthWrite: false, roughness: 0.55, metalness: 0.15, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }), y = GY_ROAD + 0.0018, CELL = [[0, 0, 0.5, 0.5], [0.5, 0, 1, 0.5], [0, 0.5, 0.5, 1], [0.5, 0.5, 1, 1]];
 +      const lay = (i, xx, zz, w, d, turn = 0) => { const co = Math.cos(turn), si = Math.sin(turn), P = (u, v) => [xx + u * co + v * si, y + i * 0.0002, zz - u * si + v * co]; quadPart(m, P(-w / 2, d / 2), P(w / 2, d / 2), P(w / 2, -d / 2), P(-w / 2, -d / 2), CELL[i]); };
 +      const clear = (xx, r) => !crossings.some(k => Math.abs(LOB.x + k - xx) < r);
-+      hvOwn(gL, () => {
++      {
 +        const lanes = [ST.road[0] + 2.3, ST.road[0] + 6.1, STX.medZ[1] + 2.3, STX.medZ[1] + 6.1];
 +        for (let xx = LOB.x - 192; xx < LOB.x + 200; xx += 9 + R() * 12) { const z = lanes[(R() * 4) | 0] + (R() - 0.5) * 1.5, w = 1.4 + R() * 3.4, d = 0.9 + R() * 1.5; if (clear(xx, 5)) lay(R() < 0.62 ? 2 : 3, xx, z, w, d); }
 +        for (const [z, o] of [[lanes[0] - 0.9, 0], [lanes[1] + 0.7, 13], [lanes[2] - 0.6, 6], [lanes[3] + 1.0, 21]]) for (let xx = LOB.x - 188 + o; xx < LOB.x + 200; xx += 27 + R() * 9) if (clear(xx, 4)) lay(0, xx, z, 0.95, 0.95, R() * 0.2 - 0.1);
 +        for (const z of [ST.road[0] + 0.36, ST.road[1] - 0.36]) for (let xx = LOB.x - 193.75; xx < LOB.x + 200; xx += 12.5) lay(1, xx, z, 0.8, 0.56);
 +        /* the signals */
-+        const mRed = M({ color: 0x3a0a08, roughness: 0.4 }), mAmb = M({ color: 0x3a2606, roughness: 0.4 }), mGo = B({ color: 0x6cffc4 }), mStop = B({ color: 0xff4a38 }), mBlk = M({ color: 0x0c0d0e, roughness: 0.6 });
++        const mRed = M({ color: 0x3c1a0a, roughness: 0.4 }), mGo = B({ color: 0x6cffc4 }), mStop = B({ color: 0xff4a38 }), mBlk = M({ color: 0x0c0d0e, roughness: 0.6 });
 +        const disc = (mat, X, yy, z, r, f) => { const n = 12; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, b = (i + 1) / n * Math.PI * 2, A = [X, yy + Math.sin(a) * r, z + Math.cos(a) * r], C = [X, yy + Math.sin(b) * r, z + Math.cos(b) * r]; if (f > 0) tri(mat, [X, yy, z], C, A); else tri(mat, [X, yy, z], A, C); } };
-+        const head = (X, yy, z, f) => { rbox(mBlk, X, yy, z, 0.24, 1.08, 0.36, 0.03); boxW(mBlk, X - f * 0.1, yy, z, 0.02, 1.36, 0.62, 63); [[0.34, mRed], [0, mAmb], [-0.34, mGo]].forEach(([d, mt]) => { disc(mt, X + f * 0.126, yy + d, z, 0.115, f); boxW(mBlk, X + f * 0.22, yy + d + 0.125, z, 0.2, 0.014, 0.26, 63); for (const s of [-1, 1]) boxW(mBlk, X + f * 0.2, yy + d + 0.06, z + s * 0.128, 0.15, 0.13, 0.012, 63); });
++        const head = (X, yy, z, f) => { rbox(mBlk, X, yy, z, 0.24, 1.08, 0.36, 0.03); boxW(mBlk, X - f * 0.1, yy, z, 0.02, 1.36, 0.62, 63); [[0.34, mRed], [0, mRed], [-0.34, mGo]].forEach(([d, mt]) => { disc(mt, X + f * 0.126, yy + d, z, 0.115, f); boxW(mBlk, X + f * 0.22, yy + d + 0.125, z, 0.2, 0.014, 0.26, 63); for (const s of [-1, 1]) boxW(mBlk, X + f * 0.2, yy + d + 0.06, z + s * 0.128, 0.15, 0.13, 0.012, 63); });
 +          L.push([X + f * 0.34, yy - 0.34, z, 0, 0, 0.42, 0, 0.42, 0, 0.08, 0.30, 0.21]); };
 +        for (const k of crossings) for (const [z, f, dir] of [[ST.road[0] - 0.55, -1, 1], [ST.road[1] + 0.5, 1, -1]]) { const X = LOB.x + k + dir * 2.0, zi = z + dir * 4.3, base = GY_DRIVE;      // the hotel's side runs toward +x: its driver sees the face that looks back at him
 +          lathe(mGalv, [[0.0, 0], [0.17, 0], [0.17, 0.04], [0.1, 0.08], [0.09, 0.5], [0.07, 6.0], [0.0, 6.02]], X, base, z, 10); bar(mGalv, [X, base + 5.65, z], [X, base + 6.05, zi], 0.045, 8); bar(mGalv, [X, base + 4.9, z], [X, base + 5.78, z + dir * 1.3], 0.03, 6);
@@ -439,6 +430,6 @@ diff -ruN base/b_worldh_hotel.js hotel/parts/b_worldh_hotel.js
 +          if (have('w55road')) { const mR = roadSheet(); hvX(mR, X - 0.152, bz - 2.6, bz + 2.6, 5.67, 7.77, -1, [0, 0, 1, 0.40625]);
 +            crossings.forEach((k, i) => { for (const [z, dir] of [[ST.road[0] - 0.55, 1], [ST.road[1] + 0.5, -1]]) { const xx = LOB.x + k + dir * 2.0, ce = [0, 0.40625 + (i % 2) * 0.125, 1, 0.53125 + (i % 2) * 0.125], yb = GY_DRIVE + 4.12; boxW(mSteelDark, xx - dir * 0.72, yb + 0.14, z, 1.24, 0.31, 0.02, 63); fq(mR, xx - dir * 0.72 - 0.6, xx - dir * 0.72 + 0.6, yb, yb + 0.28, z + 0.0125, 1, ce); fq(mR, xx - dir * 0.72 - 0.6, xx - dir * 0.72 + 0.6, yb, yb + 0.28, z - 0.0125, -1, ce); } });
 +          } else waiting.add('w55road'); }
-+      });
-+      hvLight(gL, L, "the signals' green");
++      }
++      hvLight(gLs, L, "the painted light of the hotel, the railway's strip lamps, the forecourt and the signals");
 +    }

@@ -1,6 +1,6 @@
 diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 --- base/c_zzbridge.js	1970-01-01 00:00:00.000000000 +0000
-+++ bridge/parts/c_zzbridge.js	2026-12-23 14:32:54.161376379 +0000
++++ bridge/parts/c_zzbridge.js	2026-12-23 14:40:13.510182606 +0000
 @@ -0,0 +1,326 @@
 +    /* ================================================================ THE BRIDGE INTO SEASON 2, ITS PICTURE: "THROUGH THE MIRROR" (masters/v33.0/parts/c_zzbridge.js; its clock, its
 +       cues and THE SWITCH THAT IS OFF: y_zbridge.js). Chad, 22 Dec 2026 (R121 of docs/V33.0-E5C5-PLAN.md): "I want the player to go straight into season 2 ... Think about a cool way to
@@ -13,7 +13,7 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +    /* the panes: each chapter's own numbers, written by season.py from the pictures themselves: [chapter, the nearest thing in its picture and the farthest kept (metres), the tangent of half its
 +       lens, its middle colour]; in the order the flight meets them, newest first */
 +    //@@SEASON
-+    const SEASON55 = [['e5c5', 0.87, 2.61, 0.4526, 0.221, 0.227, 0.234], ['e5c4', 0.87, 2.61, 0.4526, 0.221, 0.227, 0.234], ['e5c3', 0.87, 2.61, 0.4526, 0.221, 0.227, 0.234], ['e5c2', 0.87, 2.61, 0.4526, 0.221, 0.227, 0.234], ['e5c1', 0.87, 2.61, 0.4526, 0.221, 0.227, 0.234], ['e4c5', 0.87, 2.61, 0.4526, 0.221, 0.227, 0.234], ['e4c4', 0.87, 2.61, 0.4526, 0.221, 0.227, 0.234], ['e4c3', 0.87, 2.61, 0.4526, 0.221, 0.227, 0.234], ['e4c2', 0.87, 2.61, 0.4526, 0.221, 0.227, 0.234], ['e4c1', 0.87, 2.61, 0.4526, 0.221, 0.227, 0.234], ['e3c5', 0.87, 2.61, 0.4526, 0.221, 0.227, 0.234], ['e3c4', 0.87, 2.61, 0.4526, 0.221, 0.227, 0.234], ['e3c3', 0.87, 2.61, 0.4526, 0.221, 0.227, 0.234], ['e3c2', 0.461, 5.96, 0.5696, 0.215, 0.096, 0.086], ['e3c1', 0.461, 5.96, 0.5696, 0.215, 0.096, 0.086], ['e2c5', 0.461, 5.96, 0.5696, 0.215, 0.096, 0.086], ['e2c4', 0.461, 5.96, 0.5696, 0.215, 0.096, 0.086], ['e2c3', 0.461, 5.96, 0.5696, 0.215, 0.096, 0.086], ['e2c2', 0.461, 5.96, 0.5696, 0.215, 0.096, 0.086], ['e2c1', 0.461, 5.96, 0.5696, 0.215, 0.096, 0.086], ['ch5', 0.461, 5.96, 0.5696, 0.215, 0.096, 0.086], ['ch4', 0.461, 5.96, 0.5696, 0.215, 0.096, 0.086], ['ch3', 0.461, 5.96, 0.5696, 0.215, 0.096, 0.086], ['ch2', 0.461, 5.96, 0.5696, 0.215, 0.096, 0.086], ['ch1', 1.769, 80.0, 0.5696, 0.201, 0.097, 0.077]];
++    const SEASON55 = [['e5c5', 4.601, 35.38, 0.1132, 0.143, 0.082, 0.045], ['e5c4', 4.601, 35.38, 0.1132, 0.143, 0.082, 0.045], ['e5c3', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e5c2', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e5c1', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e4c5', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e4c4', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e4c3', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e4c2', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e4c1', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e3c5', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e3c4', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e3c3', 1.672, 21.91, 0.5696, 0.214, 0.154, 0.101], ['e3c2', 1.672, 21.91, 0.5696, 0.214, 0.154, 0.101], ['e3c1', 1.672, 21.91, 0.5696, 0.214, 0.154, 0.101], ['e2c5', 1.672, 21.91, 0.5696, 0.214, 0.154, 0.101], ['e2c4', 1.672, 21.91, 0.5696, 0.214, 0.154, 0.101], ['e2c3', 1.672, 21.91, 0.5696, 0.214, 0.154, 0.101], ['e2c2', 1.672, 21.91, 0.5696, 0.214, 0.154, 0.101], ['e2c1', 1.672, 21.91, 0.5696, 0.214, 0.154, 0.101], ['ch5', 1.672, 21.91, 0.5696, 0.214, 0.154, 0.101], ['ch4', 1.672, 21.91, 0.5696, 0.214, 0.154, 0.101], ['ch3', 2.636, 80.0, 0.5696, 0.322, 0.189, 0.157], ['ch2', 0.461, 5.96, 0.5696, 0.215, 0.096, 0.086], ['ch1', 4.654, 36.35, 0.3633, 0.062, 0.069, 0.062]];
 +    //@@SEASONEND
 +    /* a smooth curve through [time, value] points that never overshoots them (Fritsch and Carlson's slopes) */
 +    function brCurve(K) {
@@ -330,8 +330,8 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +    FILMSAPI.films.bridge = picBridge;                                   // (asked for by y_zbridge.js alone, and only when its switch is on)
 diff -ruN base/y_zbridge.js bridge/parts/y_zbridge.js
 --- base/y_zbridge.js	1970-01-01 00:00:00.000000000 +0000
-+++ bridge/parts/y_zbridge.js	2026-12-23 14:35:26.618048005 +0000
-@@ -0,0 +1,48 @@
++++ bridge/parts/y_zbridge.js	2026-12-23 14:37:31.724267798 +0000
+@@ -0,0 +1,49 @@
 +  /* ================================================================ THE BRIDGE INTO SEASON 2, "THROUGH THE MIRROR" (masters/v33.0/parts/y_zbridge.js: its clock, its words, its cues and its switch; its picture:
 +     c_zzbridge.js). Chad, 22 Dec 2026 (R121): "The ending credits scene, i think take that out and keep it safe somewhere first. I want the player to go straight into season 2. And we will
 +     start building season 2 too. Think about a cool way to bridge into season 2 that is impressive and exciting with cool effects and sound effects and music." The way it is told: docs/V34.0-S2-BRIDGE.md, 1.
@@ -359,6 +359,7 @@ diff -ruN base/y_zbridge.js bridge/parts/y_zbridge.js
 +    api.title(T.title, T.end - 0.4, { lines: [{ text: W.s2season, cls: 'sub' }, { text: W.s2name, cls: 'main' }], inS: 0.9, outS: 1.4 });
 +    { const sfx = api.sfx;
 +      /* the knocks: one far off in the black, then three from inside the glass, each answered by the glass itself */
++      sfx(0.3, 'u55brlow', 0.62);                                        // (music from its first second to its last: v31.0, R56)
 +      sfx(0.75, 'u55rap2', 0.20);
 +      sfx(T.k1, 'u55rap1', 0.42);
 +      sfx(T.k1 + 0.03, 'u55brdrop', 0.55);
