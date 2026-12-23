@@ -1,0 +1,31 @@
+diff -ruN base/c_cast.js faces/parts/c_cast.js
+--- base/c_cast.js	2026-12-23 14:00:14.472420939 +0000
++++ faces/parts/c_cast.js	2026-12-23 16:13:06.112152455 +0000
+@@ -203,6 +203,14 @@
+         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ float dFc = distance(vFcW, uFcP); if (dFc < 0.26) { float wFc = clamp((dot(inverseTransformDirection(normal, viewMatrix), uFcD) + 0.42) / 1.42, 0.0, 1.0); totalEmissiveRadiance += uFcC * diffuseColor.rgb * wFc * (0.4 + 0.6 * wFc) * (1.0 - smoothstep(0.105, 0.25, dFc));\n'
+           + (noSpark ? ' } }' : ' if (uFcK > 0.01) { float eFc = min(distance(vFcW, uFcE[0]), distance(vFcW, uFcE[1])) / uFcS.x; if (eFc < 3.2) { totalEmissiveRadiance += vec3(1.0, 0.94, 0.86) * uFcK * uFcS.y * exp(-eFc * eFc) * smoothstep(0.05, 0.45, wFc) * (1.0 - fcLidK); } } } }'));      // (soft-edged: a hard white disc as close as the exchange's last picture of him was a lamp in his eye, and only in the one of them that lay square to it. And only in an eye the face's light reaches, R120: exactly 1 wherever that light falls at 0.45 of itself or more, so every lit eye is as it was)
+     };
++    /* THE INSIDE OF A MOUTH takes a share of the light the face takes (its own soft light and the key; no rim, no spark): MOUTHK of it, on paint already at half */
++    const MOUTHK = 0.8;
++    const mouthHook = function (sh, U) {
++      sh.uniforms.uFcP = U.p; sh.uniforms.uFcC = U.c; sh.uniforms.uFcD = U.d; sh.uniforms.uFlKC = FLU.kc; sh.uniforms.uFlKD = FLU.kd;
++      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vFcW;').replace('#include <project_vertex>', '#include <project_vertex>\nvFcW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
++      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uFcP;\nuniform vec3 uFcC;\nuniform vec3 uFcD;\nuniform vec3 uFlKC;\nuniform vec3 uFlKD;\nvarying vec3 vFcW;')
++        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ vec3 nMo = inverseTransformDirection(normal, viewMatrix); float wMo = clamp((dot(nMo, uFcD) + 0.42) / 1.42, 0.0, 1.0); totalEmissiveRadiance += (uFcC * wMo * (0.4 + 0.6 * wMo) * (1.0 - smoothstep(0.105, 0.25, distance(vFcW, uFcP))) + uFlKC * max(dot(nMo, uFlKD), 0.0)) * diffuseColor.rgb * ' + MOUTHK.toFixed(2) + '; }');
++    };
+     /* (21 Dec 2026, build 129's pictures: the rim read off the normal as its map bends it drew a thin broken white line along
+        her jaw in the taxi, the line where the map's two sides meet: the rim reads the surface's own normal, before its map) */
+     /* (21 Dec 2026, build 134's pictures: a pale blue band under her jaw and on the underside of her nose in every close shot.
+@@ -258,9 +266,10 @@
+         if (lid) { o.renderOrder = -1;                   // (the lashes' cards blend: drawn first of everything that does, right on the skin they lie on)
+           fu.lp.value = m.map; fu.ld.value = m.aoMap; m.aoMap = null; if (m.userData && Array.isArray(m.userData.lid)) fu.ll.value.fromArray(m.userData.lid); }      // (the lids' two sheets ride on this material: its colour map the paint, its occlusion slot the numbers)
+         const lids = face && lidLine(o.geometry, fu.lr.value);
+-        /* (the teeth stand in the lips' shade: lit as the face is, with nothing here to shade them, parted lips showed a white line. Neither key nor face light on them, their paint at half) */
++        /* (the teeth stand in the lips' shade: lit as the face is, with nothing here to shade them, parted lips showed a white line. Their paint at half; and, 23 Dec 2026, a share of the
++           face's own light (mouthHook): with none at all an open mouth in a dim room was a black hole in a lit face. The shade is in the mouth's own colours now: facerig.py teeth2) */
+         if (mouth) m.color.setScalar(0.46);
+-        m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); if (!mouth) { filmHook.call(this, sh); faceHook.call(this, sh, fu, lid); if (lids) lidHook.call(this, sh, fu); if (lid) lashHook.call(this, sh, fu); } cabSkin.call(this, sh, cu); };
++        m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); if (mouth) mouthHook.call(this, sh, fu); else { filmHook.call(this, sh); faceHook.call(this, sh, fu, lid); if (lids) lidHook.call(this, sh, fu); if (lid) lashHook.call(this, sh, fu); } cabSkin.call(this, sh, cu); };
+         m.customProgramCacheKey = () => (mouth ? 'filmMouth:' : lid ? 'filmLash:' : lids ? 'filmLids:' : 'filmLight:') + pkey + '|' + pk;
+         /* (build 129's pictures: a hairline gap along her jaw, where two pieces of the generated skin meet, let the lit shop
+            behind her through as a broken white line once the street was lit behind her. Both faces of every surface drawn:

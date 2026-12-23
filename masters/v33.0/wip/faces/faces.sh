@@ -33,15 +33,22 @@
 # WHAT IT STARTS FROM, in masters/v33.0/src/people/face-<who>/ (sources: not in git; on the sources branch): the body WITHOUT a face (clerk: plain.glb, his file as clerk.sh
 # writes it, written plain; cheryl and zavier: body.glb), and for zavier far-before.glb, his far body as it was before any of this. The arrays, the points and the sheet as
 # generated (full.npz, lm3d.npy, tex.png) are made from the body if they are not there.
+# (23 Dec 2026, R162 and the endings' pictures read full size: build 168) FOUR THINGS MORE.
+#   FIX: small faults of a face's paint mended by measure (tools/face/facefix.py, which says how each is found): his nostrils, painted as skin in one and with a pale streak in the other; the
+#     saw-toothed line where his neck meets the T-shirt; the smudge under her eyes and the two flecks past each outer corner. Before the face is rigged, so all that is made after reads it.
+#   EYE: the eyes made as SHAPES (tools/face/eyeform.py): a ball in the opening, the lids lying over it, the corners set back, the lashes standing out of the lid: straight forward and back
+#     only, so from in front the eye is as it was. The blink, the look and the raised lid are made on that (facerig.py, EYESHAPE). His far body's points follow (tools/face/eyefar.py).
+#   The mouth is closed behind and its teeth fade into it (facerig.py, MOUTH2, on for all three faces).
+#   The takes of the file as it ships now are kept (tools/face/takesfrom.mjs): a take added to it since its sources were kept here is not lost by making its face again.
 set -e
 cd "$(dirname "$0")/../../.."; ROOT=$(pwd); T=$ROOT/tools/face; MP=/home/user/mpenv/bin/python; BP=/home/user/bpyenv/bin/python; ND=/home/user/deps
-DEL=0; FLAT=0; FAR=; TALL=; LASHX=; TALLX=; BROWX=
+DEL=0; FLAT=0; FAR=; TALL=; LASHX=; TALLX=; BROWX=; FIX=; EYE=; EYEOPT=; FARFIX=
 case "$1" in
   clerk)  OUT=assets/p55clerk.glb;   SC=0.86; LASH=0.42;;
-  cheryl) OUT=assets/p55cherylh.glb; SC=0.81; LASH=1;;
-  zavier) OUT=assets/p55zavh.glb;    SC=0.87; LASH=0.9; DEL=1.0; FLAT=0.8; FAR=assets/p55zav.glb; TALL=1.8; LASHX="LASHN=2.6 LASHW=1.5 LASHA=0.58 LASHLINE=1.9 LASHLA=0.6 LASHENDS=0.04 LASHSPAN=0.03,1.05 LASHTAPER=0.75 LASHFADE=0.75"; TALLX="TALLLID=0.70 TALLLIDR=1.8 TALLSHADE=0.58 TALLREACH=1.1 TALLLOW=0.32 TALLWIDE=2.3 TALLWIDEIN=2.1 TALLALMOND=1 TALLALMPEAK=0.46 TALLALMQ=1.0"; BROWX="BROWIN=2.5";;
+  cheryl) OUT=assets/p55cherylh.glb; SC=0.81; LASH=1; FIX=corners,under=0.80; EYE=1; EYEOPT=fwd=0.0028,back_out=0.0014,tu=0.0016;;
+  zavier) OUT=assets/p55zavh.glb;    SC=0.87; LASH=0.9; DEL=1.0; FLAT=0.8; FAR=assets/p55zav.glb; TALL=1.8; LASHX="LASHN=2.6 LASHW=1.5 LASHA=0.58 LASHLINE=1.9 LASHLA=0.6 LASHENDS=0.04 LASHSPAN=0.03,1.05 LASHTAPER=0.75 LASHFADE=0.75"; TALLX="TALLLID=0.70 TALLLIDR=1.8 TALLSHADE=0.58 TALLREACH=1.1 TALLLOW=0.32 TALLWIDE=2.3 TALLWIDEIN=2.1 TALLALMOND=1 TALLALMPEAK=0.46 TALLALMQ=1.0"; BROWX="BROWIN=2.5"; FIX=nostrils,collar; EYE=1; FARFIX=nostrils,collar;;
   *) echo "who? (clerk, cheryl, zavier)"; exit 1;; esac
-F=$ROOT/masters/v33.0/src/people/face-$1; mkdir -p "$F"; cp tools/glbplain.mjs "$T/facepack.mjs" "$T/glbset.mjs" "$ND/"
+F=$ROOT/masters/v33.0/src/people/face-$1; mkdir -p "$F"; cp tools/glbplain.mjs "$T/facepack.mjs" "$T/glbset.mjs" "$T/takesfrom.mjs" "$ND/"
 if [ -f "$F/body.glb" ]; then BODY=$F/body.glb; else BODY=$F/plain.glb; fi
 [ -f "$BODY" ] || { echo "no body without a face in $F (clerk: run clerk.sh, then: node tools/glbplain.mjs assets/p55clerk.glb $F/plain.glb)"; exit 1; }
 if [ ! -f "$F/full.npz" ] || [ ! -f "$F/lm3d.npy" ] || [ ! -f "$F/tex.png" ]; then
@@ -72,13 +79,15 @@ if [ -n "$TALL" ]; then
     env $BROWX $MP "$T/browin.py" "$MESH" "$LMS" "$SHEET" "$F/tex5.png" $SC "$F/brow-"; SHEET=$F/tex5.png
   fi
 fi
-env LASH=$LASH $LASHX BANDFLAT=$FLAT EDGETEX=$EDGE LASHTEX=$SHEET LIDSHEET=$F/lids-paint.png LIDDATA=$F/lids-data.png LIDPREVIEW=$F/lids-flat.png $MP "$T/facerig.py" "$MESH" "$LMS" "$F/rig.npz" $SC "$F/tex.png"
+if [ -n "$FIX" ]; then $MP "$T/facefix.py" "$MESH" "$LMS" "$SHEET" "$F/tex6.png" $SC $FIX "$F/fix"; SHEET=$F/tex6.png; fi
+env LASH=$LASH $LASHX BANDFLAT=$FLAT EYESHAPE=${EYE:-0} EYEOPT=$EYEOPT EYEOUT=$F/eyes.npz EDGETEX=$EDGE LASHTEX=$SHEET LIDSHEET=$F/lids-paint.png LIDDATA=$F/lids-data.png LIDPREVIEW=$F/lids-flat.png $MP "$T/facerig.py" "$MESH" "$LMS" "$F/rig.npz" $SC "$F/tex.png"
 rm -rf "$F/pack"; $MP "$T/facepack.py" "$F/rig.npz" "$F/pack"
 (cd "$ND" && node facepack.mjs "$BODY" "$F/pack" "$SHEET" "$F/out.glb" "$F/lids-paint.png" "$F/lids-data.png")
 if [ "$1" = zavier ]; then
   SOCK=0 TRIS=14000 node tools/shoes.mjs "$F/out.glb" assets/p54ryanh.glb "$F/shoed.glb" > "$F/shoes.log" 2>&1
   NODE_PATH=$ND/node_modules node tools/belttone.cjs "$F/shoed.glb" "$F/out.glb" > "$F/belt.log" 2>&1
 fi
+(cd "$ND" && node takesfrom.mjs "$F/out.glb" "$ROOT/$OUT" "$F/out-takes.glb") && mv "$F/out-takes.glb" "$F/out.glb"
 echo "made $F/out.glb (the lids straight on, without light: $F/lids-flat.png): look at it in the game, then: cp $F/out.glb $F/new.glb && mv $F/new.glb $OUT"
 if [ -n "$FAR" ]; then
   [ -f "$F/far-before.glb" ] || { echo "no $F/far-before.glb (his far body as it was before any of this)"; exit 1; }
@@ -91,7 +100,10 @@ im = J['images'][0]; v = J['bufferViews'][im['bufferView']]; o = v.get('byteOffs
 PY
   # (the near body's 478 points lie on the far body's skin: 1.8 mm from it at the eyes, 3.4 at the worst: measured 22 Dec 2026, so they serve both)
   $MP "$T/delight.py" "$F/far/full.npz" "$F/lm3d.npy" "$F/far/tex.png" "$F/far/tex-delit.png" $SC $DEL
-  $MP "$T/bandsoft.py" "$F/far/full.npz" "$F/lm3d.npy" $SC $FLAT "$F/far/nor.npy" "$F/far/tex-delit.png"
-  (cd "$ND" && node glbset.mjs "$F/far-before.glb" "$F/far.glb" "$F/far/tex-delit.png" "$F/far/nor.npy")
+  FSH=$F/far/tex-delit.png; FME=$F/far/full.npz; PLACES=
+  if [ -n "$FARFIX" ]; then $MP "$T/facefix.py" "$FME" "$F/lm3d.npy" "$FSH" "$F/far/tex-fix.png" $SC $FARFIX "$F/far/fix"; FSH=$F/far/tex-fix.png; fi
+  if [ -n "$EYE" ]; then $MP "$T/eyefar.py" "$FME" "$F/eyes.npz" $SC "$F/far/full-eye.npz" "$F/far/places.npy" "$EYEOPT"; FME=$F/far/full-eye.npz; PLACES=$F/far/places.npy; fi
+  $MP "$T/bandsoft.py" "$FME" "$F/lm3d.npy" $SC $FLAT "$F/far/nor.npy" "$FSH"
+  (cd "$ND" && node glbset.mjs "$F/far-before.glb" "$F/far.glb" "$FSH" "$F/far/nor.npy" $PLACES && node takesfrom.mjs "$F/far.glb" "$ROOT/$FAR" "$F/far-takes.glb") && mv "$F/far-takes.glb" "$F/far.glb"
   echo "made $F/far.glb: look at it in the game beside the near one, then: cp $F/far.glb $F/new.glb && mv $F/new.glb $FAR"
 fi

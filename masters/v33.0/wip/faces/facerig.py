@@ -181,6 +181,7 @@ if EYESHAPE:
         if n == 0: break
     sh_ = [dict(xi=LM[E['iris'], 0], yi=LM[E['iris'], 1], ir=float(np.mean([np.hypot(*(LM[k, :2] - LM[E['iris'], :2])) for k in E['irisR']])), ex=E['edge'][0], ey=E['edge'][1], xa=E['edge'][2], xb=E['edge'][3], bx=E['B'][0], by=E['B'][1], s=E['s']) for E in EYES]
     A, ix, rp_ = EF.form(A, ix, sh_, lambda P: front(P) & (headw_of(A) > 0.35) if len(P) == len(A['pos']) else front(P), blend, dict((k, float(v)) for k, v in (q.split('=') for q in os.environ.get('EYEOPT', '').split(',') if q)))
+    if os.environ.get('EYEOUT'): np.savez(os.environ['EYEOUT'], eyes=np.array(sh_, dtype=object))      # (the eyes' own numbers, for the body drawn from further off: eyefar.py)
     print('eye shape: the skin cut at', rp_['cut'], 'places along the painted edges;', rp_['moved'], 'points moved, forward by', round(rp_['most'] * 1000, 2), 'mm at the most, back by', round(-rp_['least'] * 1000, 2), '; the painted irises', [round(E['ir'] * 1000, 1) for E in sh_], 'mm')
 P = A['pos']; N = len(P); up_ids = np.array(up_ids); lo_ids = np.array(lo_ids)
 side = np.zeros(N, int); side[up_ids] = 1; side[lo_ids] = -1

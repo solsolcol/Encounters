@@ -22,10 +22,11 @@ smax = lambda a, b, k: np.where(np.abs(a - b) < k, (a + b) / 2 + (a - b) ** 2 / 
 def ball(d, ir):                                       # the eye's own surface, metres behind its foremost point, at a distance from the iris's middle
     d = np.asarray(d, float); lim = RC - np.sqrt(RC ** 2 - ir ** 2); r0 = np.sqrt(RS ** 2 - ir ** 2); c = RC - np.sqrt(np.maximum(RC ** 2 - np.minimum(d, ir) ** 2, 0)); w = lim + r0 - np.sqrt(np.maximum(RS ** 2 - np.minimum(d, 0.0118) ** 2, 0)); w = w + np.maximum(d - 0.0118, 0) * 5.0
     return -np.where(d <= ir, c, w)
-def cutline(A, ix, s, okx, blend):
+def cutline(A, ix, s, okx, blend, long=0.0):
     # THE SKIN CUT ALONG A LINE (s = 0, given at every point): each edge it crosses gets a point there, its place, paint, light and bones read off the edge; an edge is cut by its own two
-    # ends alone, so the two triangles that share it are cut alike and no crack opens, and where the line ends (okx: which places it runs through) it ends in a corner
-    P = A['pos']; e = np.stack([ix[:, [0, 1]], ix[:, [1, 2]], ix[:, [2, 0]]], 1); lo, hi = e.min(2), e.max(2); sa, sb = s[lo], s[hi]; x = (sa * sb < 0); t = np.where(x, sa / np.where(x, sa - sb, 1), 0); px = P[lo] + (P[hi] - P[lo]) * t[..., None]; x &= okx(px[..., 0], px[..., 1], px[..., 2])
+    # ends alone, so the two triangles that share it are cut alike and no crack opens, and where the line ends (okx: which places it runs through) it ends in a corner. (`long`: only edges
+    # longer than this: where the skin is fine enough already nothing is gained by a point more)
+    P = A['pos']; e = np.stack([ix[:, [0, 1]], ix[:, [1, 2]], ix[:, [2, 0]]], 1); lo, hi = e.min(2), e.max(2); sa, sb = s[lo], s[hi]; x = (sa * sb < 0); t = np.where(x, sa / np.where(x, sa - sb, 1), 0); px = P[lo] + (P[hi] - P[lo]) * t[..., None]; x &= np.linalg.norm(P[hi] - P[lo], axis=2) > long; x &= okx(px[..., 0], px[..., 1], px[..., 2])
     if not x.any(): return A, ix, s, 0
     key = lo.astype(np.int64) * len(P) + hi; uk, first, inv = np.unique(key[x], return_index=True, return_inverse=True); a, b = uk // len(P), uk % len(P); f = t[x][first]; n0 = len(P); B = {k: np.vstack([A[k], A[k][a] * (1 - f)[:, None] + A[k][b] * f[:, None]]) for k in ('pos', 'nor', 'uv')}
     j, w = blend(A['jo'][a], A['we'][a], A['jo'][b], A['we'][b], f); B['jo'] = np.vstack([A['jo'], j]); B['we'] = np.vstack([A['we'], w]); mid = np.full(x.shape, -1, np.int64); mid[x] = n0 + inv.reshape(-1); c = x.sum(1); out = [ix[c == 0]]
@@ -41,18 +42,18 @@ def smoothed(P, ix, sel, fr, soft, K=4000.0):       # the foremost height of the
         gx, gy = np.meshgrid(np.arange(lo[0], hi[0]) + 0.5, np.arange(lo[1], hi[1]) + 0.5); u = ((gx - q[0, 0]) * (q[2, 1] - q[0, 1]) - (q[2, 0] - q[0, 0]) * (gy - q[0, 1])) / d; v = ((q[1, 0] - q[0, 0]) * (gy - q[0, 1]) - (gx - q[0, 0]) * (q[1, 1] - q[0, 1])) / d; k = (u >= -1e-3) & (v >= -1e-3) & (u + v <= 1.001); sl = (slice(lo[1], hi[1]), slice(lo[0], hi[0])); Z[sl] = np.where(k, np.maximum(Z[sl], p[0, 2] + u * (p[1, 2] - p[0, 2]) + v * (p[2, 2] - p[0, 2])), Z[sl])
     m = Z > -8; w = gaussian_filter(m.astype(float), soft * K); G = gaussian_filter(np.where(m, Z, 0.0), soft * K) / np.maximum(w, 1e-6); i = np.clip((P[:, 0] - x0) * K - 0.5, 0, W - 1.001); j = np.clip((P[:, 1] - y0) * K - 0.5, 0, H - 1.001); i0, j0 = i.astype(int), j.astype(int); a, b = i - i0, j - j0
     return (G[j0, i0] * (1 - a) + G[j0, i0 + 1] * a) * (1 - b) + (G[j0 + 1, i0] * (1 - a) + G[j0 + 1, i0 + 1] * a) * b
-def form(A, ix, eyes, front, blend, opt=None):
+def form(A, ix, eyes, front, blend=None, opt=None):      # (blend None: a body drawn from further off, too coarse for a lid's edge: its points are moved, nothing is cut)
     # eyes: dict(xi, yi, ir: the painted iris; ex, ey, xa, xb: the painted upper edge and its two ends; bx, by: the painted lower edge; s: +1 where the ear is toward +x)
     O = dict(OPT, **(opt or {})); eps = 2e-5; rep = []
-    for E in eyes:
+    for E in (eyes if blend else []):
         R = lambda x, E=E: np.interp(x, E['ex'], E['ey']); Bo = lambda x, E=E: np.minimum(np.interp(x, E['bx'], E['by']), R(x) - 0.0006); xa, xb = E['xa'], E['xb']; n = 0
         for L_, off in ((R, O['cut']), (R, -O['cut']), (Bo, O['cut']), (Bo, -O['cut']), (R, 0.00045), (R, 0.0010), (Bo, -0.00045), (Bo, -0.0010)):
-            P = A['pos']; fr = front(P); s = P[:, 1] - L_(P[:, 0]) - off; s[np.abs(s) < eps] = 0.0; s = np.where(fr, s, 1.0); A, ix, s, k = cutline(A, ix, s, lambda x, y, z: (x > xa) & (x < xb), blend); n += k
+            P = A['pos']; fr = front(P); s = P[:, 1] - L_(P[:, 0]) - off; s[np.abs(s) < eps] = 0.0; s = np.where(fr, s, 1.0); A, ix, s, k = cutline(A, ix, s, lambda x, y, z: (x > xa) & (x < xb), blend, 0.0 if abs(off) <= O['cut'] else 0.00040); n += k
         rep.append(n)
     P = A['pos']; fr = front(P); Z0 = P[:, 2].copy(); Z = Z0.copy(); moved = np.zeros(len(P), bool)
     for E in eyes:
         R = np.interp(P[:, 0], E['ex'], E['ey']); B = np.minimum(np.interp(P[:, 0], E['bx'], E['by']), R - 0.0006); xa, xb, xi, yi, ir, sg = (E[k] for k in ('xa', 'xb', 'xi', 'yi', 'ir', 's')); u = (P[:, 0] - xa) / (xb - xa); near = fr & (np.abs(P[:, 0] - xi) < 0.026) & (np.abs(P[:, 1] - yi) < 0.022)
-        k0 = near & (np.hypot(P[:, 0] - xi, P[:, 1] - yi) < 0.0022); zp = float(np.median(Z0[k0])); d = np.hypot(P[:, 0] - xi, P[:, 1] - yi); zb = zp + O['fwd'] + ball(d, ir)
+        k0 = near & (np.hypot(P[:, 0] - xi, P[:, 1] - yi) < 0.0022); zp = float(np.median(Z0[k0])) if k0.sum() > 2 else float((lambda i: (Z0[i] / (np.hypot(P[i, 0] - xi, P[i, 1] - yi) + 1e-3)).sum() / (1 / (np.hypot(P[i, 0] - xi, P[i, 1] - yi) + 1e-3)).sum())(np.where(near)[0][np.argsort(np.hypot(P[near, 0] - xi, P[near, 1] - yi))[:4]])); d = np.hypot(P[:, 0] - xi, P[:, 1] - yi); zb = zp + O['fwd'] + ball(d, ir)
         xo, xn = (xb, xa) if sg > 0 else (xa, xb); yc = lambda x: (np.interp(x, E['ex'], E['ey']) + np.interp(x, E['bx'], E['by'])) / 2
         back = O['back_out'] * np.exp(-((P[:, 0] - xo) ** 2 + (P[:, 1] - yc(xo)) ** 2) / 0.0045 ** 2) + O['back_in'] * np.exp(-((P[:, 0] - xn) ** 2 + (P[:, 1] - yc(xn)) ** 2) / 0.0040 ** 2); tp = np.clip(np.sin(np.pi * np.clip(u, 0, 1)), 0, 1) ** 0.5
         inside = near & (u > 0) & (u < 1) & (P[:, 1] <= R - O['cut'] + eps) & (P[:, 1] >= B + O['cut'] - eps); up = near & ~inside & (P[:, 1] > (R + B) / 2); lo = near & ~inside & ~up

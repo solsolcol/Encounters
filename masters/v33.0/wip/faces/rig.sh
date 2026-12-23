@@ -6,4 +6,5 @@ case $who in
   cheryl) SC=0.81; LASH=1;;
   zavier) SC=0.87; LASH=0.9; FLAT=0.8; MESH=$F/full-tall.npz; LMS=$F/lm3d-tall.npy; SHEET=$F/tex5.png; EDGE=$F/tex5-edge.png; X="LASHN=2.6 LASHW=1.5 LASHA=0.58 LASHLINE=1.9 LASHLA=0.6 LASHENDS=0.04 LASHSPAN=0.03,1.05 LASHTAPER=0.75 LASHFADE=0.75";;
 esac
+[ -n "$SHEETX" ] && SHEET=$SHEETX
 env LASH=$LASH $X BANDFLAT=$FLAT EDGETEX=$EDGE LASHTEX=$SHEET LIDSHEET=$O/lids-paint.png LIDDATA=$O/lids-data.png LIDPREVIEW=$O/lids-flat.png "$@" /home/user/mpenv/bin/python $S/face/facerig.py $MESH $LMS $O/rig.npz $SC $F/tex.png > $O/log 2>&1; echo "$who EXIT $?" >> $O/log; tail -1 $O/log
