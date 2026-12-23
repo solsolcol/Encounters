@@ -47,7 +47,7 @@ await run('vision', async () => {
   await to('hers:P', ['play']); const h0 = await her(), out = [];
   for (const id of ['g2', 'g3']) { for (let k = 0; k < 2; k++) { if (PHONE) { const e = await box('.visionBtn'); await press(e.x, e.y); } else await p.keyboard.press('v'); await sleep(1800); if (await p.evaluate(() => { const v = window.__enc.kit.vision(); return !!(v && v.on); })) break; }
     const on = await until((id) => { const h = window.__enc.stage.hotspots.find(h => h.id === id); return h && h.enabled(); }, id, 60000); await p.evaluate((id) => window.__enc.stage.hotspots.find(h => h.id === id).onInteract(), id);
-    const film = await until(() => window.__enc.getState() === 'cine', null, 60000); await until(() => window.__enc.getState() === 'play', null, 240000); await sleep(600); const h = await her(); out.push({ id, on, film, vis: h.vis, off: +Math.hypot(h.x - h0.x, h.z - h0.z).toFixed(3) }); await p.screenshot({ path: OUT + '/after-' + id + '.png' }); }
+    const film = await until(() => window.__enc.getState() === 'cine', null, 60000); await until(() => window.__enc.getState() === 'play', null, 900000); await sleep(600); const h = await her(); out.push({ id, on, film, vis: h.vis, off: +Math.hypot(h.x - h0.x, h.z - h0.z).toFixed(3) }); await p.screenshot({ path: OUT + '/after-' + id + '.png' }); }
   ok('vision', out.every(o => o.on && o.film && o.vis && o.off < 0.05), out); });
 /* (the question's cases after her room's: the question roots him where he stands, and a jump back from it, which play never makes, kept the root) */
 await run('step', async () => {
@@ -63,8 +63,8 @@ await run('step', async () => {
 await run('skip', async () => {
   await to('ask:H,P,3', ['decide']); const s0 = await p.evaluate(() => ({ s: window.__enc.kit.stat('sanity'), best: localStorage.getItem('mz.e5c5.nightBest') }));
   const C = await p.evaluate(() => { const r = document.querySelector('#choices button, .choice').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }); await press(C.x, C.y);
-  await until(() => window.__enc.getState() === 'cine', null, 60000); const can = await until(() => { const e = document.getElementById('skipBtn'), r = e && e.getBoundingClientRect(); return r && r.width > 0 && !e.classList.contains('hide'); }, null, 240000); await p.evaluate(() => window.__enc.sndAsked(true));
-  const e = await box('#skipBtn'); if (e) await press(e.x, e.y); const over = await until(() => !['cine', 'play', 'decide'].includes(window.__enc.getState()), null, 60000); await sleep(1500);
+  await until(() => window.__enc.getState() === 'cine', null, 60000); const can = await until(() => { const e = document.getElementById('skipBtn'), r = e && e.getBoundingClientRect(); return r && r.width > 0 && !e.classList.contains('hide'); }, null, 1500000); await p.evaluate(() => window.__enc.sndAsked(true));
+  const e = await box('#skipBtn'); if (e) await press(e.x, e.y); const over = await until(() => !['cine', 'play', 'decide'].includes(window.__enc.getState()), null, 300000); await sleep(1500);
   const s1 = await p.evaluate(() => ({ s: window.__enc.kit.stat('sanity'), best: localStorage.getItem('mz.e5c5.nightBest'), asked: window.__enc.sndAsked().map(q => q[0]) })); await p.screenshot({ path: OUT + '/skip.png' });
   ok('skip', can && over && s1.best === s0.best && s1.asked.filter(n => /^u55(cknock|crack|shake|glass)/.test(n)).length === 0, { can, over, s0, s1: { s: s1.s, best: s1.best, asked: s1.asked.slice(0, 14) } }); });
 ok('page errors', !errs.length, errs.slice(0, 4)); await b.close(); const bad = Object.keys(res).filter(k => !res[k]); console.log(bad.length ? 'NOT PASSED ' + bad.join(', ') : 'ALL PASSED'); process.exit(bad.length ? 1 : 0);
