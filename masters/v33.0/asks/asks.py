@@ -148,6 +148,7 @@ A = {
  147: [('His eyelashes slightly longer', 'open', 'each hair a little longer'),
        ('His eyelashes along more of the eye, not stopping abruptly', 'open', 'carried on toward both corners, shorter and finer to nothing there'),
        ('All of his eyelashes softer', 'open', 'paler and finer, the line of their roots fainter')],
+ 148: [('No faint triangle over his shut eye from the shading', 'open', 'the closed lid made from clean skin; the shade kept on the open eye')],
 }
 LEFT = [('Small camera steps in the endings', 'the largest, in every ending, is mended (live in 157); 66 small ones left to look at', 'open'), ('The hotel lit with its real light', 'the lobby, lift, corridor and rooms; made, not yet judged', 'open'), ('Food stalls and motorbikes near the taxi', '', 'open'), ('The visions filmed like the rest', 'the three glimpses', 'open'),
         ('Zavier\'s open eyes taller', 'R136', 'open'), ('The street and the view down from the windows improved further; the buildings less basic', 'R137', 'open'), ('The films other than the opening photographed with the new street', 'under way', 'open'), ('A full bug test and debug of the whole finale', 'after everything above it', 'open'), ('Season 2 started', 'after you pick the bridge', 'open'),
