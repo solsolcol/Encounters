@@ -64,8 +64,8 @@ def membrane(img, m):                                  # the paint carried in ov
 # A SHADE PAINTED ON THE LID'S OWN SKIN IS NOT THE CLOSED LID'S (23 Dec 2026, Chad, R148 and R149 of docs/V33.0-E5C5-PLAN.md, of Master Zavier with his eyes shut: "I can see a
 # faint shape of a triangle due to the shading area"; "Seems to apply for both eyes"). The fill below is laid over a zone that stands 3 mm over the eye at its corners and 11
 # over its middle; filled from a sheet that carries a strong shade along the open lid's edge (eyetall.py TALLLID), it took the shade's dark and the zone's own peaked outline
-# showed. So `T` may be the sheet WITHOUT that shade (facerig.py EDGETEX) and `T2` the sheet as it ships: the closed lid is filled from T (clean skin), and only the colour
-# the lid's edge has as it starts down (the paint sheet's 8 rows) is read on T2, so a lid half lowered is still in its own shade. T2 None: one sheet for both, as it was.
+# showed. So `T` may be the sheet WITHOUT that shade (facerig.py EDGETEX) and `T2` the sheet as it ships: the closed lid is filled from T (clean skin), and what the shade takes
+# of the skin's light is kept apart, by its height over the lid's edge (RS), and rides that edge down (R165), so a lid half lowered is still in its own shade. T2 None: no shade.
 def build(D, T, T2=None):
     X0, X1, Y0, Y1 = D['rect']; EY = list(D['eyes']); W, H = PW, PH; kx, ky = W / (X1 - X0), H / (Y1 - Y0); base, _ = flat(D, T, W, H)
     xs = X0 + (np.arange(W) + 0.5) / kx; ys = Y1 - (np.arange(H) + 0.5) / ky; Yg = np.broadcast_to(ys[:, None], (H, W)); mid = float(np.mean([(E['x0'] + E['x1']) / 2 for E in EY]))
@@ -74,8 +74,7 @@ def build(D, T, T2=None):
     lumE = env @ [0.3, 0.6, 0.1]; gr = base - gaussian_filter(base, (0.0012 * ky, 0.0012 * kx, 0)); rs_ = np.random.RandomState(5)
     base2 = base
     if T2 is not None:
-        base2, _ = flat(D, T2, W, H); low2 = np.stack([median_filter(base2[..., c], size=(max(3, int(0.0011 * ky) | 1), max(3, int(0.0011 * kx) | 1))) for c in range(3)], 2)
-        env2 = gaussian_filter(np.stack([grey_closing(low2[..., c], size=(int(0.0030 * ky) | 1, int(0.0030 * kx) | 1)) for c in range(3)], 2), (0.0006 * ky, 0.0006 * kx, 0))
+        base2, _ = flat(D, T2, W, H)
     lumB = np.stack([grey_closing(low[..., c], size=(int(0.0060 * ky) | 1, int(0.0060 * kx) | 1)) for c in range(3)], 2) @ [0.3, 0.6, 0.1]      # (what is still dark with everything under 6 mm closed over is a brow or a head of hair, not a smudge at an eye's corner)
     # WHAT COLOUR A CLOSED LID IS: the clean skin's own, where the lid lies (22 Dec 2026, seen in the game on Master Zavier: his closed lids two grey patches). The fill was
     # drawn in from whatever stood round the place it fills, and round his eye that is the underside of his brow, his lower lashes' line and two dark corners: grey from

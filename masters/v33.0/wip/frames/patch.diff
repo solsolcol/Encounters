@@ -1,6 +1,6 @@
 diff -ru base2/a_head.js parts/a_head.js
 --- base2/a_head.js	2026-12-23 16:32:05.895948967 +0000
-+++ parts/a_head.js	2026-12-23 16:32:52.320979970 +0000
++++ parts/a_head.js	2026-12-23 16:35:41.738351469 +0000
 @@ -94,7 +94,7 @@
       through the coffee shop's window: from the street's side it lit their backs and the street read as dusk (build 41) */
    const MORNING = sky({
@@ -12,7 +12,7 @@ diff -ru base2/a_head.js parts/a_head.js
      vmHemi: [0xf4f0ea, 0x7a6e62, 0.92], vmKey: [0xffeed4, 0.72] });
 diff -ru base2/b_world.js parts/b_world.js
 --- base2/b_world.js	2026-12-23 16:32:05.896317784 +0000
-+++ parts/b_world.js	2026-12-23 16:32:52.357547277 +0000
++++ parts/b_world.js	2026-12-23 16:35:41.772897818 +0000
 @@ -861,7 +861,7 @@
      const mPlate = M({ color: 0xf0ede6, roughness: 0.18, side: THREE.DoubleSide, emissive: 0x0e0e0e });
      const mNapkin = M({ color: 0xe8e4dc, roughness: 0.95, emissive: 0x0c0c0c });
@@ -253,7 +253,7 @@ diff -ru base2/b_world.js parts/b_world.js
        if (was !== name || !worldGrade.laid) { worldGrade.laid = true; worldGrade(was === name ? 0 : 0.9); }
 diff -ru base2/c_cast.js parts/c_cast.js
 --- base2/c_cast.js	2026-12-23 16:32:05.896081747 +0000
-+++ parts/c_cast.js	2026-12-23 16:32:52.359564660 +0000
++++ parts/c_cast.js	2026-12-23 16:35:41.774074333 +0000
 @@ -299,11 +299,19 @@
      }
      /* the two lights turned for one lens: the picture's own, and each mirror's (b_world.js: its room is drawn from behind the glass, so a face looking into it was lit from
@@ -285,7 +285,7 @@ diff -ru base2/c_cast.js parts/c_cast.js
          if (m > 0) { U.d.value.lerp(_flO, m).normalize(); P.faceOwn = m; P.faceV = P.faceV || [0, 0]; P.faceV[0] = _flV.x + (vx - _flV.x) * m; P.faceV[1] = _flV.z + (vz - _flV.z) * m; } }
 diff -ru base2/c_yfilm.js parts/c_yfilm.js
 --- base2/c_yfilm.js	2026-12-23 16:32:05.896109036 +0000
-+++ parts/c_yfilm.js	2026-12-23 16:32:52.355722410 +0000
++++ parts/c_yfilm.js	2026-12-23 16:35:41.771026385 +0000
 @@ -979,32 +979,34 @@
        const PANP = () => { const u = smo(c01(((F1.t != null ? F1.t : 0) - T.zv55o7 + 0.45) / 0.95)); return CW([lp(-0.37, 0.37, u), lp(1.235, 1.245, u), 0.87])(); };
        /* (the train's picture stands on the kerb just short of a street lamp's post, the nearest to where the cab comes in it: b_world.js LAMPX) */
@@ -477,9 +477,11 @@ diff -ru base2/c_yfilm.js parts/c_yfilm.js
          shot(T.zv55d3 + 3.0, T.after, 'himD', [LX + 1.0, 1.52, LZ - 2.4], hisF, [44, 33], [LX + 1.12, 1.53, LZ - 2.2], hisF, [36, 27], {});
        }
        /* ---------------------------------------------------------------- AND AFTER */
-@@ -1872,7 +1878,11 @@
+@@ -1870,9 +1876,12 @@
+       else if (k === 'C') {
+         const LC = WORLD.LOBCHAIR, CC = LC.at, fC = [Math.sin(LC.ry), Math.cos(LC.ry)], xC = [Math.cos(LC.ry), -Math.sin(LC.ry)];
          const eyeC = (b, sd, y) => [CC[0] + fC[0] * b + xC[0] * sd, y, CC[2] + fC[1] * b + xC[1] * sd];
-         const SEATC = [CC[0], 0.85, CC[2]], DAWNC = [LOB.x + 0.3, 1.95, WORLD.place.ST.porch + 7.0];
+-        const SEATC = [CC[0], 0.85, CC[2]], DAWNC = [LOB.x + 0.3, 1.95, WORLD.place.ST.porch + 7.0];
          const tu0 = Number.isFinite(T.zv55c3) ? Math.min(T.black - 4.0, T.zv55c3 + 3.4) : T.after + 4.2, tu1 = tu0 + 3.0;
 -        keys.push(keyAt(T.after, 'after', eyeC(-0.578, 0.127, 1.7), SEATC, { cut: true, fp: 50, fd: 40 }), keyAt(tu0, 'after', eyeC(-0.566, 0.122, 1.69), SEATC, { fp: 49, fd: 39 }), keyAt(tu1, 'dawn', eyeC(-0.6, 0.06, 1.74), DAWNC, { fp: 56, fd: 46 }), keyAt(Math.max(T.end, tu1 + 0.1), 'dawn', eyeC(-0.62, 0.04, 1.75), DAWNC, { fp: 54, fd: 44 })); }
 +        /* (FRAMES, 23 Dec 2026: from above and behind her the picture was a mass of black hair on a white shirt: nobody could tell it is a woman asleep. Her lids shut now (R128): from low in front,
@@ -490,7 +492,7 @@ diff -ru base2/c_yfilm.js parts/c_yfilm.js
        const zD = R12.P.z + doorZ(R12.bi, 12), E12 = (e, y, n) => [R12.X(e), y, R12.Z(n)], /* (22 Dec 2026, tools/filmcheck: his way in turned aside as soon as he was through the door, across the outer hand's width of its open leaf, which lies along the passage wall 0.93 m into the room: his side went through it for half a second, in A and in B. Straight on down the middle of the doorway until he is past it, then aside) */
        IN12 = [[R12.X(-0.62), zD], [R12.X(0.55), zD], [R12.X(1.25), zD - 0.30], [R12.X(2.2), R12.Z(2.86)], [R12.X(2.55), R12.Z(2.82)], [R12.X(4.1), R12.Z(2.70)], [R12.X(5.55), R12.Z(2.05)]], /* (between the open leaf on one side and the wardrobe's end on the other: 0.54 m of passage, down its middle) */ w12 = T.after + 1.25, e12 = w12 + walkSecs(IN12, 1.15), ryWin = toward({ x: R12.X(5.55), z: R12.Z(2.05) }, { x: R12.X(7.4), z: R12.Z(1.95) });
        if (k === 'A' || isB) {
-@@ -1899,7 +1909,8 @@
+@@ -1899,7 +1908,8 @@
        const looks = [[0, 'LAMPS']].concat((k === 'A' || k === 'D') && door0 >= 0 && !(k === 'A' && P) ? [[shut0, 'HALL'], [shut1, 'LAMPS']] : [], (k === 'A' || k === 'D') ? [[tA + 0.5, 'HALL']] : [], [[T.lobby, 'LOBBY'], [T.after, k === 'D' || k === 'C' ? 'MORNING' : 'HALL12']]);
        const ANS = [1, 2, 3, 4, 6, 7].map(i => T['a' + i]).filter(Number.isFinite);
        const linkHeld = Number.isFinite(T.link) ? T.link + 0.25 : null;
@@ -500,7 +502,7 @@ diff -ru base2/c_yfilm.js parts/c_yfilm.js
        function exGrade(t) {
          if (!WORLD.gradeOver) return;
          if (!Number.isFinite(T.link) || !Number.isFinite(T.quiet) || t < T.link - 0.2 || t > T.quiet + 2.2) { if (EXGR.on) { EXGR.on = false; WORLD.gradeOver(null, 0); filmLightSet(null); } return; }
-@@ -2055,10 +2066,11 @@
+@@ -2055,10 +2065,11 @@
            if (k === 'C') { standF(C, LCH.h.x, LCH.h.z, toward(LCH.h, LCH.z), t); standF(Z, LCH.z.x, LCH.z.z, toward(LCH.z, LCH.h), t + 1.7); }
            else if (WL) { const [HL, ZL, w0] = WL, hw = w0 + (ZL ? 2.4 : 1.5); /* (R110, R115: he goes first, she after him and well behind) */ walkP(C, HL, hw, hw + walkSecs(HL, 0.82), t, Math.PI, ryDesk); if (ZL) walkP(Z, ZL, w0, w0 + walkSecs(ZL, 1.08), t, Math.PI, ryDesk, TAKES.zavier.walk, TAKES.zavier.rest); else standF(Z, LX + 0.55, LZ - 1.3, toward({ x: LX + 0.55, z: LZ - 1.3 }, { x: LX - 1.5, z: LBZ }), t + 1.7); }
            eyesF('cheryl', LKH, PT, t); eyesF('zavier', LKZ, PT, t);
@@ -513,7 +515,7 @@ diff -ru base2/c_yfilm.js parts/c_yfilm.js
          if (k === 'A' || isB) { const on12 = t >= T.after + 0.15, d12 = t >= T.after ? smo(c01((t - T.after - 0.55) / 1.0)) * (1 - smo(c01((t - w12 - 2.6) / 1.2))) : 0;
            if (WORLD.doorLed) WORLD.doorLed(12, 1203, on12);
            if (Math.abs(d12 - DOOR12K.k) > 1e-4) { DOOR12K.k = d12; WORLD.doorOpen(12, 1203, d12); } }
-@@ -2072,7 +2084,7 @@
+@@ -2072,7 +2083,7 @@
          const u = performance.now() / 1000 - EX.joltAt, k0 = EX.jolt * Math.exp(-u * 3.2);
          if (k0 < 0.002) { EX.jolt = 0; return; }
          camera.rotation.z += Math.sin(u * 23) * 0.03 * k0; camera.rotation.y = Math.sin(u * 17 + 0.7) * 0.05 * k0;

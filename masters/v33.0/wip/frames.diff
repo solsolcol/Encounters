@@ -1,6 +1,6 @@
 diff -ruN base/a_head.js frames/parts/a_head.js
 --- base/a_head.js	2026-12-23 14:00:14.472292409 +0000
-+++ frames/parts/a_head.js	2026-12-23 16:32:52.320979970 +0000
++++ frames/parts/a_head.js	2026-12-23 16:35:41.738351469 +0000
 @@ -94,7 +94,7 @@
       through the coffee shop's window: from the street's side it lit their backs and the street read as dusk (build 41) */
    const MORNING = sky({
@@ -59,7 +59,7 @@ diff -ruN base/a_head.js frames/parts/a_head.js
        /* ANSWER IT (R28 and R29, 20 Dec 2026: the exchange's six held breaths made a knock-and-answer): its window's title and its
 diff -ruN base/a_sounds.js frames/parts/a_sounds.js
 --- base/a_sounds.js	2026-12-23 14:00:14.472353517 +0000
-+++ frames/parts/a_sounds.js	2026-12-23 16:32:52.260970659 +0000
++++ frames/parts/a_sounds.js	2026-12-23 16:35:41.678468779 +0000
 @@ -25,6 +25,9 @@
      /* (R52, 21 Dec 2026) her landing on the carpet when her fall is not caught */
      'u55thud',
@@ -73,7 +73,7 @@ diff -ruN base/a_sounds.js frames/parts/a_sounds.js
    const SND55 = new Set(U55_SOUNDS);
 diff -ruN base/a_talk.js frames/parts/a_talk.js
 --- base/a_talk.js	2026-12-23 14:00:14.472781004 +0000
-+++ frames/parts/a_talk.js	2026-12-23 16:32:52.260722481 +0000
++++ frames/parts/a_talk.js	2026-12-23 16:35:41.678208960 +0000
 @@ -58,7 +58,7 @@
      ch55o11: '0000002020503060316031402220331034004600570057004600350013000100000000000000000000000000010011001200120023003500450044003210222021602190228013501520161015102420335041705190509150833067214d112f212e52188312831052203130215020602070207010601040002000100000000000000100110011002210322033103310530074008300730053002200120012001200120012000100010000000000000000000000',
      ch55o12: '00000000120012002300440065007500640053003200221021202150219020c020d020d020b010700030001000000000000000000000000000000000000000000000010012002300340055007600760055004400340033002300120001100040106010902080316052205310330023003300430053015204421a221e141d1606170115030308021d121e231744114400230112031107211632223320232014101400140014001300130012001200010001000000000000000000000000000000',
@@ -85,7 +85,7 @@ diff -ruN base/a_talk.js frames/parts/a_talk.js
      ck55a1: '00001100313141533159113e112d21463154214a113d21282126112c111d2216331154116415331b121e011f001f001f001f001d0007000211012100220043007300730043003300440043122229115b21762175224823362362237022502230222032203220322032202220122012401250343045104500340012011204010811091116313141604070307020601040102000100000000000000000010001001200121012202240344045204510330222263155517151703140222012102320352038103a003b002a00270014000200010012002300450076008600760065004400340033002300230012101230234044304420331222263145416331552128111942068303a3019300630242052208110a010a010a010a010a010700030001000000000000000000000000',
 diff -ruN base/b_world.js frames/parts/b_world.js
 --- base/b_world.js	2026-12-23 14:00:14.472841354 +0000
-+++ frames/parts/b_world.js	2026-12-23 16:32:52.357547277 +0000
++++ frames/parts/b_world.js	2026-12-23 16:35:41.772897818 +0000
 @@ -52,6 +52,7 @@
    /* the models of the game the places stand (each declared with its reason: v17.4). None yet: the hotel's own things are
       made for it (M4: the plan's 6.2) */
@@ -1430,7 +1430,7 @@ diff -ruN base/b_world.js frames/parts/b_world.js
      scene.onBeforeRender = worldBR;
 diff -ruN base/b_worldh_hotel.js frames/parts/b_worldh_hotel.js
 --- base/b_worldh_hotel.js	1970-01-01 00:00:00.000000000 +0000
-+++ frames/parts/b_worldh_hotel.js	2026-12-23 16:32:52.260993504 +0000
++++ frames/parts/b_worldh_hotel.js	2026-12-23 16:35:41.678488349 +0000
 @@ -0,0 +1,306 @@
 +    /* ================================================================ THE HOTEL'S OWN BUILDING, THE VIADUCT AND THE ROAD'S HARD THINGS (masters/v33.0/parts/b_worldh_hotel.js)
 +       (R156 and R153, 23 Dec 2026: "You didnt even improve the buildings itself."; docs/research/V33.0-BUILDINGS.md and V33.0-STREET.md)
@@ -1740,7 +1740,7 @@ diff -ruN base/b_worldh_hotel.js frames/parts/b_worldh_hotel.js
 +      const gm = new THREE.Mesh(pg, mr); gm.name = "the street in the coffee shop's glass"; gm.position.set((CAFEWIN.x0 + CAFEWIN.x1) / 2, (CAFEWIN.y0 + CAFEWIN.y1) / 2, ST.porch + 0.004); gm.renderOrder = 2; gL.add(gm); pools.push({ q: gm, m: mr, o0: 0.2, look: 'cafe' }); }
 diff -ruN base/b_worldr_rows.js frames/parts/b_worldr_rows.js
 --- base/b_worldr_rows.js	1970-01-01 00:00:00.000000000 +0000
-+++ frames/parts/b_worldr_rows.js	2026-12-23 16:32:52.261141030 +0000
++++ frames/parts/b_worldr_rows.js	2026-12-23 16:35:41.678599265 +0000
 @@ -0,0 +1,153 @@
 +    /* ================================================================ WHAT ELSE STANDS IN THE TWO ROWS (R156, 23 Dec 2026: "You didnt even improve the buildings itself.")
 +       The rows were one kind of house for 400 m either way. Here are the others a Bangkok road has among its shophouses (docs/research/V33.0-BUILDINGS.md), each built, none a picture: an apartment
@@ -1897,7 +1897,7 @@ diff -ruN base/b_worldr_rows.js frames/parts/b_worldr_rows.js
 +      wetSrc(cx, base + 3.4, Z(-1.0), 1.2, 0xcfe8ff, 0.24); return [u0, u1, base, P, 'lane', zf, f]; }
 diff -ruN base/b_worldu_above.js frames/parts/b_worldu_above.js
 --- base/b_worldu_above.js	1970-01-01 00:00:00.000000000 +0000
-+++ frames/parts/b_worldu_above.js	2026-12-23 16:32:52.261107759 +0000
++++ frames/parts/b_worldu_above.js	2026-12-23 16:35:41.678567124 +0000
 @@ -0,0 +1,208 @@
 +    /* ================================================================ THE STREET AND THE CITY, SEEN FROM THE ROOMS' WINDOWS (23 Dec 2026, R153: "The streets is still too empty
 +       looking, both on ground and the top down view, the buildings are too basic looking, come on do better?"; R156: "You didnt even improve the buildings itself."; R137).
@@ -2109,7 +2109,7 @@ diff -ruN base/b_worldu_above.js frames/parts/b_worldu_above.js
 +    }
 diff -ruN base/b_worldx_life.js frames/parts/b_worldx_life.js
 --- base/b_worldx_life.js	1970-01-01 00:00:00.000000000 +0000
-+++ frames/parts/b_worldx_life.js	2026-12-23 16:32:52.261075982 +0000
++++ frames/parts/b_worldx_life.js	2026-12-23 16:35:41.678525603 +0000
 @@ -0,0 +1,210 @@
 +    /* ================================================================ THE STREET'S LIFE (R153 and R159, 23 Dec 2026: "The streets is still too empty looking"; R33's "the street alive";
 +       the written list docs/research/V33.0-STREET.md): who sells, eats, waits, rides and walks on the pavements either side of the taxi's way, and the small things a Bangkok pavement has beside
@@ -2323,7 +2323,7 @@ diff -ruN base/b_worldx_life.js frames/parts/b_worldx_life.js
 +    }
 diff -ruN base/c_cast.js frames/parts/c_cast.js
 --- base/c_cast.js	2026-12-23 14:00:14.472420939 +0000
-+++ frames/parts/c_cast.js	2026-12-23 16:32:52.359564660 +0000
++++ frames/parts/c_cast.js	2026-12-23 16:35:41.774074333 +0000
 @@ -49,7 +49,12 @@
        /* THEIR REST, `Rest` (22 Dec 2026, every shot of the endings looked at full length: both stood with their knees bent, half crouched. Measured, tools/probes/kneebend.mjs: Meshy's Idle_3
           bends them 16 to 35 degrees; a person at ease stands at 2 to 8): Idle_3 above the waist, its arms already clear of their clothes, on the hips and legs of the library's calm Idle (Marcus's
@@ -2380,7 +2380,7 @@ diff -ruN base/c_cast.js frames/parts/c_cast.js
          if (m > 0) { U.d.value.lerp(_flO, m).normalize(); P.faceOwn = m; P.faceV = P.faceV || [0, 0]; P.faceV[0] = _flV.x + (vx - _flV.x) * m; P.faceV[1] = _flV.z + (vz - _flV.z) * m; } }
 diff -ruN base/c_play.js frames/parts/c_play.js
 --- base/c_play.js	2026-12-23 14:00:14.472375514 +0000
-+++ frames/parts/c_play.js	2026-12-23 16:32:52.260434733 +0000
++++ frames/parts/c_play.js	2026-12-23 16:35:41.677863113 +0000
 @@ -283,7 +283,7 @@
             and air dip under it for a moment (bangDuck) */
          const pan = panTo(SPOT.bang.x, SPOT.bang.z), hit = BANG_HIT[bangAt.i % 3];
@@ -2433,7 +2433,7 @@ diff -ruN base/c_play.js frames/parts/c_play.js
        const list = Object.keys(LINES).filter(n => LINE_WARM[p] && LINE_WARM[p].test(n) && VOICED.has(n));
 diff -ruN base/c_yfilm.js frames/parts/c_yfilm.js
 --- base/c_yfilm.js	2026-12-23 14:00:14.472460441 +0000
-+++ frames/parts/c_yfilm.js	2026-12-23 16:32:52.355722410 +0000
++++ frames/parts/c_yfilm.js	2026-12-23 16:35:41.771026385 +0000
 @@ -451,10 +451,14 @@
        if (A && B && !B.cut && A.at && B.at && A.eye && B.eye && A.yaw == null && B.yaw == null) {
          const ea = f1v(A.eye), eb = f1v(B.eye), ta = f1v(A.at), tb = f1v(B.at);
@@ -3005,9 +3005,11 @@ diff -ruN base/c_yfilm.js frames/parts/c_yfilm.js
          shot(T.zv55d3 + 3.0, T.after, 'himD', [LX + 1.0, 1.52, LZ - 2.4], hisF, [44, 33], [LX + 1.12, 1.53, LZ - 2.2], hisF, [36, 27], {});
        }
        /* ---------------------------------------------------------------- AND AFTER */
-@@ -1814,7 +1878,11 @@
+@@ -1812,9 +1876,12 @@
+       else if (k === 'C') {
+         const LC = WORLD.LOBCHAIR, CC = LC.at, fC = [Math.sin(LC.ry), Math.cos(LC.ry)], xC = [Math.cos(LC.ry), -Math.sin(LC.ry)];
          const eyeC = (b, sd, y) => [CC[0] + fC[0] * b + xC[0] * sd, y, CC[2] + fC[1] * b + xC[1] * sd];
-         const SEATC = [CC[0], 0.85, CC[2]], DAWNC = [LOB.x + 0.3, 1.95, WORLD.place.ST.porch + 7.0];
+-        const SEATC = [CC[0], 0.85, CC[2]], DAWNC = [LOB.x + 0.3, 1.95, WORLD.place.ST.porch + 7.0];
          const tu0 = Number.isFinite(T.zv55c3) ? Math.min(T.black - 4.0, T.zv55c3 + 3.4) : T.after + 4.2, tu1 = tu0 + 3.0;
 -        keys.push(keyAt(T.after, 'after', eyeC(-0.578, 0.127, 1.7), SEATC, { cut: true, fp: 50, fd: 40 }), keyAt(tu0, 'after', eyeC(-0.566, 0.122, 1.69), SEATC, { fp: 49, fd: 39 }), keyAt(tu1, 'dawn', eyeC(-0.6, 0.06, 1.74), DAWNC, { fp: 56, fd: 46 }), keyAt(Math.max(T.end, tu1 + 0.1), 'dawn', eyeC(-0.62, 0.04, 1.75), DAWNC, { fp: 54, fd: 44 })); }
 +        /* (FRAMES, 23 Dec 2026: from above and behind her the picture was a mass of black hair on a white shirt: nobody could tell it is a woman asleep. Her lids shut now (R128): from low in front,
@@ -3018,7 +3020,7 @@ diff -ruN base/c_yfilm.js frames/parts/c_yfilm.js
        const zD = R12.P.z + doorZ(R12.bi, 12), E12 = (e, y, n) => [R12.X(e), y, R12.Z(n)], /* (22 Dec 2026, tools/filmcheck: his way in turned aside as soon as he was through the door, across the outer hand's width of its open leaf, which lies along the passage wall 0.93 m into the room: his side went through it for half a second, in A and in B. Straight on down the middle of the doorway until he is past it, then aside) */
        IN12 = [[R12.X(-0.62), zD], [R12.X(0.55), zD], [R12.X(1.25), zD - 0.30], [R12.X(2.2), R12.Z(2.86)], [R12.X(2.55), R12.Z(2.82)], [R12.X(4.1), R12.Z(2.70)], [R12.X(5.55), R12.Z(2.05)]], /* (between the open leaf on one side and the wardrobe's end on the other: 0.54 m of passage, down its middle) */ w12 = T.after + 1.25, e12 = w12 + walkSecs(IN12, 1.15), ryWin = toward({ x: R12.X(5.55), z: R12.Z(2.05) }, { x: R12.X(7.4), z: R12.Z(1.95) });
        if (k === 'A' || isB) {
-@@ -1841,7 +1909,8 @@
+@@ -1841,7 +1908,8 @@
        const looks = [[0, 'LAMPS']].concat((k === 'A' || k === 'D') && door0 >= 0 && !(k === 'A' && P) ? [[shut0, 'HALL'], [shut1, 'LAMPS']] : [], (k === 'A' || k === 'D') ? [[tA + 0.5, 'HALL']] : [], [[T.lobby, 'LOBBY'], [T.after, k === 'D' || k === 'C' ? 'MORNING' : 'HALL12']]);
        const ANS = [1, 2, 3, 4, 6, 7].map(i => T['a' + i]).filter(Number.isFinite);
        const linkHeld = Number.isFinite(T.link) ? T.link + 0.25 : null;
@@ -3028,7 +3030,7 @@ diff -ruN base/c_yfilm.js frames/parts/c_yfilm.js
        function exGrade(t) {
          if (!WORLD.gradeOver) return;
          if (!Number.isFinite(T.link) || !Number.isFinite(T.quiet) || t < T.link - 0.2 || t > T.quiet + 2.2) { if (EXGR.on) { EXGR.on = false; WORLD.gradeOver(null, 0); filmLightSet(null); } return; }
-@@ -1867,7 +1936,7 @@
+@@ -1867,7 +1935,7 @@
             changing in one frame while the eye and its subject stay put). It comes on over a second and lets go over the three after (over 0.4 s the check still read its start
             as a step of the lens) */
          if (linkHeld != null && t >= linkHeld && t < linkHeld + 4.0) {
@@ -3037,7 +3039,7 @@ diff -ruN base/c_yfilm.js frames/parts/c_yfilm.js
            f1Lens(2 * Math.atan(Math.tan(F / 2) * z) * 180 / Math.PI);
            const pull = D - D / z; yaw.position.addScaledVector(_xd, pull);
          }
-@@ -1940,28 +2009,31 @@
+@@ -1940,28 +2008,31 @@
          const inDm2 = dm2in && t >= T.dm2 + 0.3 && t < T.dm2 + 4.4;
          bedsFilm(endBeds(t));
          if (door0 >= 0) { doorAt('o', t, door0, 'u55door', 0.6, 0.2); doorAt('s', t, door1 + 0.5, 'u55doorshut', 0.6, 0.2); }
@@ -3080,7 +3082,7 @@ diff -ruN base/c_yfilm.js frames/parts/c_yfilm.js
            else standF(C, HB.x, HB.z, ryHB, t, t >= T.quiet && t < T.ch55c3 - 0.2 ? 'Tremble' : null);
            /* him: where he stands as it takes him; to the glass (B); to her */
            if (pov && !inDm2) hideF(Z);
-@@ -1994,10 +2066,11 @@
+@@ -1994,10 +2065,11 @@
            if (k === 'C') { standF(C, LCH.h.x, LCH.h.z, toward(LCH.h, LCH.z), t); standF(Z, LCH.z.x, LCH.z.z, toward(LCH.z, LCH.h), t + 1.7); }
            else if (WL) { const [HL, ZL, w0] = WL, hw = w0 + (ZL ? 2.4 : 1.5); /* (R110, R115: he goes first, she after him and well behind) */ walkP(C, HL, hw, hw + walkSecs(HL, 0.82), t, Math.PI, ryDesk); if (ZL) walkP(Z, ZL, w0, w0 + walkSecs(ZL, 1.08), t, Math.PI, ryDesk, TAKES.zavier.walk, TAKES.zavier.rest); else standF(Z, LX + 0.55, LZ - 1.3, toward({ x: LX + 0.55, z: LZ - 1.3 }, { x: LX - 1.5, z: LBZ }), t + 1.7); }
            eyesF('cheryl', LKH, PT, t); eyesF('zavier', LKZ, PT, t);
@@ -3093,7 +3095,7 @@ diff -ruN base/c_yfilm.js frames/parts/c_yfilm.js
          if (k === 'A' || isB) { const on12 = t >= T.after + 0.15, d12 = t >= T.after ? smo(c01((t - T.after - 0.55) / 1.0)) * (1 - smo(c01((t - w12 - 2.6) / 1.2))) : 0;
            if (WORLD.doorLed) WORLD.doorLed(12, 1203, on12);
            if (Math.abs(d12 - DOOR12K.k) > 1e-4) { DOOR12K.k = d12; WORLD.doorOpen(12, 1203, d12); } }
-@@ -2011,7 +2084,7 @@
+@@ -2011,7 +2083,7 @@
          const u = performance.now() / 1000 - EX.joltAt, k0 = EX.jolt * Math.exp(-u * 3.2);
          if (k0 < 0.002) { EX.jolt = 0; return; }
          camera.rotation.z += Math.sin(u * 23) * 0.03 * k0; camera.rotation.y = Math.sin(u * 17 + 0.7) * 0.05 * k0;
@@ -3102,7 +3104,7 @@ diff -ruN base/c_yfilm.js frames/parts/c_yfilm.js
      }
  
      /* ================================================================ (R33, the AAA pass's F4) THE SEASON'S CLOSE: dawn over
-@@ -2047,7 +2120,7 @@
+@@ -2047,7 +2119,7 @@
          for (const P of people) if (P.ready && P.group) filmLightHook(P); },
        end: endPic, ex: EX, exReset, rec: REC, recReset, quickOpen, quickShut, QUICKSLOW, markAt,
        /* (R33's C4) a glimpse coming true: the vision's own look laid over the place's for a moment (y_endings.js glimFlash) */
@@ -3113,7 +3115,7 @@ diff -ruN base/c_yfilm.js frames/parts/c_yfilm.js
        people: () => people, shot: () => F1.shot
 diff -ruN base/d_play.js frames/parts/d_play.js
 --- base/d_play.js	2026-12-23 14:00:14.472593914 +0000
-+++ frames/parts/d_play.js	2026-12-23 16:32:52.260622885 +0000
++++ frames/parts/d_play.js	2026-12-23 16:35:41.678123268 +0000
 @@ -40,13 +40,7 @@
      function updateSlow() {}
  
@@ -3162,7 +3164,7 @@ diff -ruN base/d_play.js frames/parts/d_play.js
                hits: pointerHitsPile, interact: interactPile,
 diff -ruN base/y_endings.js frames/parts/y_endings.js
 --- base/y_endings.js	2026-12-23 14:00:14.472681452 +0000
-+++ frames/parts/y_endings.js	2026-12-23 16:32:52.260650597 +0000
++++ frames/parts/y_endings.js	2026-12-23 16:35:41.678149407 +0000
 @@ -64,19 +64,20 @@
        ['@quiet'], [0.8], ['zv55q1', 0.5]].concat(k === 'C' ? [] : (k === 'B' ? [['@walkin'], [4.4]] : []).concat([['@hook'], [1.3], ['@catch'], [1.5]]), [['zv55q2', 0.4], ['@change'], [0.8]]);
      let list;
@@ -3231,7 +3233,7 @@ diff -ruN base/y_endings.js frames/parts/y_endings.js
      }
 diff -ruN base/z_tail.js frames/parts/z_tail.js
 --- base/z_tail.js	2026-12-23 14:00:14.472722181 +0000
-+++ frames/parts/z_tail.js	2026-12-23 16:32:52.260403204 +0000
++++ frames/parts/z_tail.js	2026-12-23 16:35:41.677834570 +0000
 @@ -8,7 +8,7 @@
       doors; his door opening; play begins in his room, on its light */
    const TITLES55 = 4.6;

@@ -51,5 +51,6 @@ rep(Y,"'her', E6(4.55, 1.58, 0.80), herF, [40, 31], E6(4.61, 1.57, 0.84), herF, 
 rep(Y,"'two', E6(6.45, 1.18, 3.72), E6(5.42, 1.10, 1.60), [58, 42], E6(6.40, 1.18, 3.64), E6(5.42, 1.11, 1.60), [56, 40], { focus: false }","'two', E6(6.45, 1.18, 3.72), E6(5.42, 1.10, 1.60), [63, 42], E6(6.40, 1.18, 3.64), E6(5.42, 1.11, 1.60), [61, 40], { focus: false }",'MB two whole')
 # ---------------- 19 · the arrival: her head whole beside her window on a phone
 rep(Y,"'arrive', CW([0.50, 1.27, 0.62]), CW([-1.2, 1.17, 0.86]), [50, 40], CW([0.46, 1.27, 0.64]), CW([-1.2, 1.17, 0.86]), [48, 38.5], { focus: false }","'arrive', CW([0.50, 1.27, 0.62]), CW([-1.2, 1.17, 0.86]), [52, 40], CW([0.46, 1.27, 0.64]), CW([-1.2, 1.17, 0.86]), [51, 38.5], { focus: false, p: [null, CW([-1.2, 1.17, 0.99]), null, CW([-1.2, 1.17, 1.02])] }",'19 the arrival')
+rep(Y,"        const SEATC = [CC[0], 0.85, CC[2]], DAWNC = [LOB.x + 0.3, 1.95, WORLD.place.ST.porch + 7.0];\n","",'10 two names nothing reads now')
 for f,s in T.items(): open(P+f,'w',encoding='utf-8').write(s)
 print('written',len(T),'files in',P)
