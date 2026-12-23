@@ -131,7 +131,9 @@
        moment when what it showed comes true: drained and cold, its blacks crushed, its light blooming, a heavy dark edge and
        coarse grain, so a vision is never read as the room as it is (build 129's glimpses read as "a foggy picture of a
        corridor", the plan's 20.1) */
-    VISION: GR({ black: 0.06, contrast: 0.52, sat: 0.32, glow: 0.95, knee: 0.48, grain: 0.1, vignette: 0.78, split: 1.4, shadow: [0.78, 0.92, 1.22], high: [0.94, 1.0, 1.1] })
+    VISION: GR({ black: 0.06, contrast: 0.52, sat: 0.32, glow: 0.95, knee: 0.48, grain: 0.1, vignette: 0.78, split: 1.4, shadow: [0.78, 0.92, 1.22], high: [0.94, 1.0, 1.1] }),
+    /* (23 Dec 2026) the same for a place lit by day (the lobby at first light): at the night's glow and knee its pale walls and her shirt burned to one white */
+    VISIONDAY: GR({ black: 0.09, contrast: 0.5, sat: 0.34, glow: 0.28, knee: 0.84, grain: 0.1, vignette: 0.74, split: 1.4, shadow: [0.76, 0.92, 1.24], high: [0.80, 0.88, 1.0] })
   };
 
   /* LINES BEGIN: written by masters/v33.0/assemble.py from masters/v33.0/script/lines.json (edit that file and
@@ -11956,13 +11958,26 @@
       const itemAt = G ? [G.p.x, G.y, G.p.z] : homeAt;
       const pushEye = G ? (() => { const dx = G.p.x - home[0], dz = G.p.z - home[2], L = Math.hypot(dx, dz) || 1, m = Math.max(0, Math.min(L * 0.33, L - 0.8));
         return [home[0] + dx / L * m, home[1] - 0.06, home[2] + dz / L * m]; })() : home;
-      let keys = [keyAt(0, 'home', home, homeAt, { fp: 72, fd: 72 }), keyAt(T.vis - 0.01, 'push', pushEye, itemAt, { fp: 46, fd: 40 })], look = 'HALL', onFrame = null, post = null;
+      let keys = [keyAt(0, 'home', home, homeAt, { fp: 72, fd: 72 }), keyAt(T.vis - 0.01, 'push', pushEye, itemAt, { fp: 46, fd: 40 })], look = 'HALL', onFrame = null, post = null, day = false;
       if (n === 1) {
-        keys.push(keyAt(T.vis, 'run', [FL9.x + 0.25, 0.62, dz6 + 2.0], [FL9.x + 0.1, 0.55, FL9.z + COR.zl], { cut: true, fp: 64, fd: 54 }),
-                  keyAt(T.out, 'run', [FL9.x - 0.1, 0.6, dz6 + 12.0], [FL9.x, 0.55, FL9.z + COR.zl], { fp: 64, fd: 54 }));
-        /* (a run: the lens low and bobbing, a step every 0.21 s) */
-        post = (t) => { if (t > T.vis && t < T.out) { const ph = (t - T.vis) * 15, k = smo(c01((t - T.vis) / 0.25)) * smo(c01((T.out - t) / 0.25)); camera.position.set(Math.sin(ph * 0.5) * 0.02 * k, -Math.cos(2 * ph) * 0.025 * k, 0); } };   // (set, never added: the frame's start has put it at nothing; a wave, eased in and out)
-        onFrame = (t) => hideF(cast.cheryl);
+        /* (23 Dec 2026, "the visions filmed like the rest", R33, R85, R89: each was one plain shot of 3.4 s) THREE PICTURES, cut on the vision's own blinks (T.m1, T.m2). What this one shows is
+           what the fourth ending's corridor does (T.out there): his own door opening, and her standing alone in the hall. First the carpet from a run's height, the wall lamps going out
+           pair by pair from the far end, the dark coming on as fast as he goes into it; then his door, its lamp the one still lit, opening by itself with nobody at it; then her, a long
+           way down the hall under that lamp, waiting, looking at him */
+        const dz4 = FL9.z + doorZ(B914), HL = FLOORS[9].lamps, N1 = (NBAY + 1) * 2;
+        keys.push(...shotF(T.vis, T.m1, 'run', [FL9.x + 0.22, 0.56, FL9.z - 4.0], [FL9.x + 0.10, 0.80, FL9.z - 31.0], [62, 52], [FL9.x - 0.06, 0.54, FL9.z - 10.6], [FL9.x + 0.10, 0.86, FL9.z - 31.0], [72, 60], { focus: false }),
+                  ...shotF(T.m1, T.m2, 'door', [FL9.x - 0.62, 1.20, dz4 + 1.30], [FL9.x + 0.95, 1.10, dz4 - 0.02], [46, 36], [FL9.x - 0.44, 1.19, dz4 + 1.08], [FL9.x + 0.95, 1.10, dz4 - 0.02], [42, 33], { focus: false }),
+                  ...shotF(T.m2, T.out, 'her', [FL9.x - 0.34, 1.22, dz4 - 6.2], [FL9.x + 0.08, 1.24, dz4 - 0.8], [24, 18.5], [FL9.x - 0.30, 1.24, dz4 - 5.5], [FL9.x + 0.08, 1.26, dz4 - 0.8], [22, 17], { focus: false }));
+        /* (a run: the lens low and bobbing, a step every 0.21 s; its first picture only) */
+        post = (t) => { if (t > T.vis && t < T.m1) { const ph = (t - T.vis) * 15, k = smo(c01((t - T.vis) / 0.25)) * smo(c01((T.m1 - t) / 0.2)); camera.position.set(Math.sin(ph * 0.5) * 0.02 * k, -Math.cos(2 * ph) * 0.025 * k, 0); } };   // (set, never added: the frame's start has put it at nothing; a wave, eased in and out)
+        onFrame = (t) => { const vis = t >= T.vis && t < T.back;
+          for (let i = 0; i < HL.length; i++) { if (!vis) { WORLD.lampK(9, i, 1); continue; }
+            if (i >= N1) { WORLD.lampK(9, i, t < T.m1 ? 1 - 0.9 * smo(c01((t - T.vis - 0.2) / 1.1)) : 0.1); continue; }                       // (the lamps in the ceiling)
+            const b = i >> 1, off = T.vis + 0.12 + (NBAY - b) * 0.165, d = t - off, by = b === B914;                                            // (each pair dies with a stammer; the one by his door comes back)
+            const dead = d < 0 ? 1 : d < 0.16 ? (Math.floor(d / 0.04) % 2 ? 0.75 : 0.15) : 0;
+            WORLD.lampK(9, i, t >= T.m1 && by ? 0.92 - 0.35 * Math.max(0, Math.sin(t * 31) * Math.sin(t * 13.3)) : dead); }
+          WORLD.doorOpen(9, 914, vis && t >= T.m1 ? 0.62 * smo(c01((t - T.m1 - 0.12) / 1.5)) : 0);
+          if (vis && t >= T.m2) standF(cast.cheryl, FL9.x + 0.10, dz4 - 0.85, Math.PI + 0.06, t); else hideF(cast.cheryl); };
       } else if (n === 2) {
         /* (R37, 21 Dec 2026: what it foretells is ending C's last place, now the lobby at first light, the night clerk at his
            desk, not his room) */
@@ -11972,17 +11987,30 @@
            her chair by the window, her head bowed, her hair over her face, her folded arms and her hands hidden by her own body:
            asleep. From behind her right shoulder her left hand showed on her stomach, its fingers apart (R20): from her back, and
            narrower on a desktop, whose picture is wider. Tried from 29 places in the room, tools/probes/e5c5seat.mjs LENSES) */
-        keys.push(...chairShot('asleep', T.vis, T.out));
-        look = 'MORNING';
+        /* (23 Dec 2026: from behind and above her it was a black shape on a white one, and nobody could tell what it was. Her eyes are shut now, R128 to R135, so she can be seen from in front:
+           the whole lobby first from the desk's end, one lamp's length of empty floor and somebody small in the far armchair, the first light behind her; then her; then her face, asleep.
+           Her hands stay under the picture, R20) */
+        const CH = L.at;
+        keys.push(...shotF(T.vis, T.m1, 'lobby', [LOB.x - 3.5, 1.42, LOB.z - 9.2], [LOB.x + 3.6, 0.98, CH[2] - 0.1], [34, 27], [LOB.x - 3.0, 1.40, LOB.z - 8.8], [LOB.x + 3.8, 0.98, CH[2] - 0.1], [31, 24.5], { focus: false }),
+                  ...shotF(T.m1, T.m2, 'asleep', [CH[0] + 0.95, 1.30, CH[2] + 2.35], [CH[0], 0.98, CH[2] + 0.05], [33, 25], [CH[0] + 0.84, 1.28, CH[2] + 2.10], [CH[0], 1.00, CH[2] + 0.05], [31, 23.5], { focus: false }),
+                  ...shotF(T.m2, T.out, 'face', [CH[0] + 0.62, 1.10, CH[2] + 1.32], [CH[0] - 0.01, 1.03, CH[2] + 0.10], [27, 20.5], [CH[0] + 0.52, 1.09, CH[2] + 1.16], [CH[0] - 0.01, 1.03, CH[2] + 0.10], [25, 19], { focus: false }));
+        look = 'MORNING'; day = true;
         /* (M7: her own sleeping take in the armchair the way it faces, dozeF: the draft asked for a take she does not have and
            stood her through the chair in her rest) */
         onFrame = (t) => { if (t > T.in && t < T.back) { dozeF(L.at, L.ry, t); clerkAt(t); } else { hideF(cast.cheryl); hideF(cast.clerk); } };
       } else {
-        const R = ROOMS.r916, M = R.mirror.at;
-        keys.push(keyAt(T.vis, 'glass', [R.X(4.4), EYE, R.Z(1.6)], [M[0], 1.35, M[2]], { cut: true, fp: 52, fd: 44 }),
-                  keyAt(T.out, 'glass', [R.X(4.6), EYE - 0.05, R.Z(1.5)], [M[0], 1.15, M[2]], { fp: 48, fd: 40 }));
+        /* (23 Dec 2026: the hook working loose in the wall; the mirror gone off it, swinging, seen from the carpet; and what will matter: her heel coming back toward the suitcase behind her) */
+        const R = ROOMS.r916, M = R.mirror.at, K0 = hookAt(), KH = [K0.x, K0.y, K0.z], ryG = toward(HER_GLASS, { x: M[0], z: M[2] });
+        keys.push(...shotF(T.vis, T.m1, 'hook', E6(4.86, 2.02, 0.62), KH, [30, 23], E6(4.98, 2.00, 0.50), KH, [25, 19], { focus: false }),
+                  ...shotF(T.m1, T.m2, 'swing', E6(4.72, 0.42, 1.55), [M[0] - 0.06, 1.44, M[2]], [56, 43], E6(4.84, 0.40, 1.42), [M[0] - 0.06, 1.38, M[2]], [54, 41], { focus: false }),
+                  ...shotF(T.m2, T.out, 'heel', E6(6.45, 0.17, 1.42), E6(5.88, 0.11, 1.95), [70, 36], E6(6.40, 0.17, 1.46), E6(5.87, 0.11, 1.95), [64, 33], { focus: false }));
         look = 'LAMPS';
-        onFrame = (t) => { hideF(cast.cheryl); const k = c01((t - T.vis - 0.6) / (T.out - T.vis - 0.6)); WORLD.mirrorAt('r916', t < T.out ? 0.8 * (1 - k) : 0, t, -1, smo(k)); };
+        onFrame = (t) => { const vis = t >= T.vis && t < T.back, d = t - T.m1;
+          if (vis && t >= T.m2) backAt(Math.min(STEP_SECS * 0.86, (t - T.m2) * 0.62), ryG, t); else hideF(cast.cheryl);
+          /* (it strains and jerks on the hook, then hangs from the other one and swings, each swing less) */
+          const strain = vis && t < T.m1 ? smo(c01((t - T.vis) / 0.5)) : 0;
+          if (d < 0 || !vis) WORLD.mirrorAt('r916', 0.9 * strain, t, -1, 0.035 * strain * smo(c01((t - T.vis - 0.5) / 0.9)), -1 + 0.15 * strain);
+          else WORLD.mirrorAt('r916', 0, t, -1, 0.219, -Math.exp(-d * 1.5) * Math.cos(d * 5.2)); };
       }
       keys = keys.concat(ends);
       /* (R33, the AAA pass's C4: "play as visions") THE VISION'S OWN LOOK over the place's while it shows (GRADES.VISION: drained,
@@ -11991,8 +12019,8 @@
       const post0 = post, visGr = { on: false };
       post = (t) => { if (post0) post0(t);
         const v = t >= T.vis && t < T.back;
-        if (v !== visGr.on && WORLD.gradeOver) { visGr.on = v; WORLD.gradeOver(v ? GRADES.VISION : null, 0); } };
-      return stubFilm('glimpse' + n, keys, [[0, was], [T.vis, look], [T.back, was]], onFrame, post, () => { WORLD.mirrorAt('r916', 0); hideF(cast.cheryl);
+        if (v !== visGr.on && WORLD.gradeOver) { visGr.on = v; WORLD.gradeOver(v ? (day ? GRADES.VISIONDAY : GRADES.VISION) : null, 0); } };
+      return stubFilm('glimpse' + n, keys, [[0, was], [T.vis, look], [T.back, was]], onFrame, post, () => { WORLD.mirrorAt('r916', 0); hideF(cast.cheryl); if (n === 1) { WORLD.lampsAll(9, 1); WORLD.doorOpen(9, 914, 0); } if (n === 2) hideF(cast.clerk);
         if (visGr.on && WORLD.gradeOver) { visGr.on = false; WORLD.gradeOver(null, 0); } });
     }
 
@@ -12737,7 +12765,7 @@
         for (const P of people) if (P.ready && P.group) filmLightHook(P); },
       end: endPic, ex: EX, exReset, rec: REC, recReset, quickOpen, quickShut, QUICKSLOW, markAt,
       /* (R33's C4) a glimpse coming true: the vision's own look laid over the place's for a moment (y_endings.js glimFlash) */
-      visionLook: (on, secs = 0) => { if (WORLD.gradeOver) WORLD.gradeOver(on ? GRADES.VISION : null, secs); },
+      visionLook: (on, secs = 0, day = false) => { if (WORLD.gradeOver) WORLD.gradeOver(on ? (day ? GRADES.VISIONDAY : GRADES.VISION) : null, secs); },
       helpers: { track: f1Track, look: f1Look, lens: f1Lens, aim: f1Aim, levels: f1Levels },
       state: () => ({ film: F1.film, shot: F1.shot, look: F1.lit, seg: F1.film ? F1.seg : null }),
       people: () => people, shot: () => F1.shot
@@ -13467,7 +13495,7 @@
       fade(t + 0.04, t + 0.12, 0.85, 0, '#fff');
       fade(t + 0.16, t + 0.19, 0, 0.9);
       fade(t + 0.19, t + 0.27, 0.9, 0);
-      step(t, () => { if (F.visionLook) F.visionLook(true, 0.06); if (K && K.chill) K.chill(0.5, { secs: 0.08, cine: true });
+      step(t, () => { if (F.visionLook) F.visionLook(true, 0.06, k === 'C'); if (K && K.chill) K.chill(0.5, { secs: 0.08, cine: true });
         if (K && K.captions) K.captions([{ at: 0, end: 1.15, text: W.glimSaw, sub: '' }]); });
       step(t + 0.75, () => { if (F.visionLook) F.visionLook(false, 0.6); if (K && K.chill) K.chill(0, { secs: 0.6, cine: true }); });
     }
@@ -13893,7 +13921,8 @@
   /* THE GLIMPSES (the plan's 9.1, 9.3): pressed in Spirit Vision, his sight goes white, a few seconds of what may come
      play through it bleached and cold (the chill, asked of the film), and the white clears on his own view */
   /* (R54 and R57: 1.25 s of his eyes drawn to the thing before the white, 0.35 s before) */
-  const GL55 = (() => { const T = tl(0, [['@in'], [1.25], ['@vis'], [3.4], ['@out'], [0.45], ['@back'], [0.55], ['@stop']]); T.end = T.stop; return T; })();
+  /* (23 Dec 2026: three pictures a vision, 1.5, 1.4 and 1.4 s, cut at @m1 and @m2) */
+  const GL55 = (() => { const T = tl(0, [['@in'], [1.25], ['@vis'], [1.5], ['@m1'], [1.4], ['@m2'], [1.4], ['@out'], [0.45], ['@back'], [0.55], ['@stop']]); T.end = T.stop; return T; })();
   function filmGlimpse(n) {
     return function (c, s, api) {
       const { tr, step, fade, rawK, stage } = api, T = GL55, F = stage.films.films.glimpse(n, T), K = api.kit;
@@ -13910,24 +13939,30 @@
          shutter and flicker as it runs, a flash as it is torn away, and the white back to his room. Each blink lasts three
          drawn frames on a phone (v13.1: what must be seen lasts frames as well as time). In time order: a film applies every
          passed track every frame in the order given, so the latest given is the one standing */
-      const V = T.vis, M1 = V + 1.45, M2 = V + 2.5;
+      const V = T.vis, M1 = T.m1, M2 = T.m2;                       // (each cut falls under its own blink: black to the first, white to the second)
       fade(V - 0.5, V, 0, 1, '#fff');
       fade(V, V + 0.07, 1, 0, '#fff');
       fade(V + 0.1, V + 0.13, 0, 0.92);
       fade(V + 0.13, V + 0.21, 0.92, 0);
       fade(V + 0.3, V + 0.33, 0, 0.6, '#fff');
       fade(V + 0.33, V + 0.46, 0.6, 0, '#fff');
-      fade(M1, M1 + 0.03, 0, 0.85);
-      fade(M1 + 0.03, M1 + 0.11, 0.85, 0);
-      fade(M2, M2 + 0.03, 0, 0.45, '#fff');
-      fade(M2 + 0.03, M2 + 0.14, 0.45, 0, '#fff');
+      fade(M1 - 0.05, M1 - 0.01, 0, 1);
+      fade(M1 - 0.01, M1 + 0.04, 1, 1);
+      fade(M1 + 0.04, M1 + 0.13, 1, 0);
+      fade(M2 - 0.05, M2 - 0.01, 0, 1, '#fff');
+      fade(M2 - 0.01, M2 + 0.03, 1, 1, '#fff');
+      fade(M2 + 0.03, M2 + 0.16, 1, 0, '#fff');
       fade(T.out, T.out + 0.05, 0, 0.9, '#fff');
       fade(T.out + 0.05, T.out + 0.11, 0.9, 0.2, '#fff');
       fade(T.out + 0.11, T.back, 0.2, 1, '#fff');
       fade(T.back, T.end, 1, 0, '#fff');
       /* (R33's C4) the vision's own sound as his sight goes white, and the same, quieter, as it is torn away (in place of
          M8's thin high tone, which is the connection's own: a glimpse is not the Thevada) */
-      { const sfx = api.sfx; sfx(T.in, 'u55glim', 0.85); sfx(T.out - 0.05, 'u55glim', 0.4); }
+      { const sfx = api.sfx; sfx(T.in, 'u55glim', 0.85); sfx(T.out - 0.05, 'u55glim', 0.4);
+        /* (what each picture shows is heard, far off: his door; the bell on the desk; the hook straining until it gives, the mirror sliding, the suitcase) */
+        if (n === 1) { sfx(T.vis + 0.1, 'u55zbreath', 0.5); sfx(T.m1 + 0.02, 'u55door', 0.7); }
+        if (n === 2) sfx(T.m1 + 0.05, 'u55deskbell', 0.22);
+        if (n === 3) { sfx(T.m1 - 1.91, 'u55creak', 0.8); sfx(T.m1 - 0.1, 'u55rattle', 0.55); sfx(T.m2 - 1.22, 'u55slide', 0.5); sfx(T.m2 + 0.1, 'u55herwalk', 0.45); } }
       step(T.end, () => { if (K && K.chill) K.chill(0, { secs: 0 }); F.end(); });
     };
   }

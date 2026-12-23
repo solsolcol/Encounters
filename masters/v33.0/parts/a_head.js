@@ -131,7 +131,9 @@
        moment when what it showed comes true: drained and cold, its blacks crushed, its light blooming, a heavy dark edge and
        coarse grain, so a vision is never read as the room as it is (build 129's glimpses read as "a foggy picture of a
        corridor", the plan's 20.1) */
-    VISION: GR({ black: 0.06, contrast: 0.52, sat: 0.32, glow: 0.95, knee: 0.48, grain: 0.1, vignette: 0.78, split: 1.4, shadow: [0.78, 0.92, 1.22], high: [0.94, 1.0, 1.1] })
+    VISION: GR({ black: 0.06, contrast: 0.52, sat: 0.32, glow: 0.95, knee: 0.48, grain: 0.1, vignette: 0.78, split: 1.4, shadow: [0.78, 0.92, 1.22], high: [0.94, 1.0, 1.1] }),
+    /* (23 Dec 2026) the same for a place lit by day (the lobby at first light): at the night's glow and knee its pale walls and her shirt burned to one white */
+    VISIONDAY: GR({ black: 0.09, contrast: 0.5, sat: 0.34, glow: 0.28, knee: 0.84, grain: 0.1, vignette: 0.74, split: 1.4, shadow: [0.76, 0.92, 1.24], high: [0.80, 0.88, 1.0] })
   };
 
 //@@LINES

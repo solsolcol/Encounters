@@ -411,7 +411,7 @@
       fade(t + 0.04, t + 0.12, 0.85, 0, '#fff');
       fade(t + 0.16, t + 0.19, 0, 0.9);
       fade(t + 0.19, t + 0.27, 0.9, 0);
-      step(t, () => { if (F.visionLook) F.visionLook(true, 0.06); if (K && K.chill) K.chill(0.5, { secs: 0.08, cine: true });
+      step(t, () => { if (F.visionLook) F.visionLook(true, 0.06, k === 'C'); if (K && K.chill) K.chill(0.5, { secs: 0.08, cine: true });
         if (K && K.captions) K.captions([{ at: 0, end: 1.15, text: W.glimSaw, sub: '' }]); });
       step(t + 0.75, () => { if (F.visionLook) F.visionLook(false, 0.6); if (K && K.chill) K.chill(0, { secs: 0.6, cine: true }); });
     }

@@ -215,7 +215,8 @@
   /* THE GLIMPSES (the plan's 9.1, 9.3): pressed in Spirit Vision, his sight goes white, a few seconds of what may come
      play through it bleached and cold (the chill, asked of the film), and the white clears on his own view */
   /* (R54 and R57: 1.25 s of his eyes drawn to the thing before the white, 0.35 s before) */
-  const GL55 = (() => { const T = tl(0, [['@in'], [1.25], ['@vis'], [3.4], ['@out'], [0.45], ['@back'], [0.55], ['@stop']]); T.end = T.stop; return T; })();
+  /* (23 Dec 2026: three pictures a vision, 1.5, 1.4 and 1.4 s, cut at @m1 and @m2) */
+  const GL55 = (() => { const T = tl(0, [['@in'], [1.25], ['@vis'], [1.5], ['@m1'], [1.4], ['@m2'], [1.4], ['@out'], [0.45], ['@back'], [0.55], ['@stop']]); T.end = T.stop; return T; })();
   function filmGlimpse(n) {
     return function (c, s, api) {
       const { tr, step, fade, rawK, stage } = api, T = GL55, F = stage.films.films.glimpse(n, T), K = api.kit;
@@ -232,24 +233,30 @@
          shutter and flicker as it runs, a flash as it is torn away, and the white back to his room. Each blink lasts three
          drawn frames on a phone (v13.1: what must be seen lasts frames as well as time). In time order: a film applies every
          passed track every frame in the order given, so the latest given is the one standing */
-      const V = T.vis, M1 = V + 1.45, M2 = V + 2.5;
+      const V = T.vis, M1 = T.m1, M2 = T.m2;                       // (each cut falls under its own blink: black to the first, white to the second)
       fade(V - 0.5, V, 0, 1, '#fff');
       fade(V, V + 0.07, 1, 0, '#fff');
       fade(V + 0.1, V + 0.13, 0, 0.92);
       fade(V + 0.13, V + 0.21, 0.92, 0);
       fade(V + 0.3, V + 0.33, 0, 0.6, '#fff');
       fade(V + 0.33, V + 0.46, 0.6, 0, '#fff');
-      fade(M1, M1 + 0.03, 0, 0.85);
-      fade(M1 + 0.03, M1 + 0.11, 0.85, 0);
-      fade(M2, M2 + 0.03, 0, 0.45, '#fff');
-      fade(M2 + 0.03, M2 + 0.14, 0.45, 0, '#fff');
+      fade(M1 - 0.05, M1 - 0.01, 0, 1);
+      fade(M1 - 0.01, M1 + 0.04, 1, 1);
+      fade(M1 + 0.04, M1 + 0.13, 1, 0);
+      fade(M2 - 0.05, M2 - 0.01, 0, 1, '#fff');
+      fade(M2 - 0.01, M2 + 0.03, 1, 1, '#fff');
+      fade(M2 + 0.03, M2 + 0.16, 1, 0, '#fff');
       fade(T.out, T.out + 0.05, 0, 0.9, '#fff');
       fade(T.out + 0.05, T.out + 0.11, 0.9, 0.2, '#fff');
       fade(T.out + 0.11, T.back, 0.2, 1, '#fff');
       fade(T.back, T.end, 1, 0, '#fff');
       /* (R33's C4) the vision's own sound as his sight goes white, and the same, quieter, as it is torn away (in place of
          M8's thin high tone, which is the connection's own: a glimpse is not the Thevada) */
-      { const sfx = api.sfx; sfx(T.in, 'u55glim', 0.85); sfx(T.out - 0.05, 'u55glim', 0.4); }
+      { const sfx = api.sfx; sfx(T.in, 'u55glim', 0.85); sfx(T.out - 0.05, 'u55glim', 0.4);
+        /* (what each picture shows is heard, far off: his door; the bell on the desk; the hook straining until it gives, the mirror sliding, the suitcase) */
+        if (n === 1) { sfx(T.vis + 0.1, 'u55zbreath', 0.5); sfx(T.m1 + 0.02, 'u55door', 0.7); }
+        if (n === 2) sfx(T.m1 + 0.05, 'u55deskbell', 0.22);
+        if (n === 3) { sfx(T.m1 - 1.91, 'u55creak', 0.8); sfx(T.m1 - 0.1, 'u55rattle', 0.55); sfx(T.m2 - 1.22, 'u55slide', 0.5); sfx(T.m2 + 0.1, 'u55herwalk', 0.45); } }
       step(T.end, () => { if (K && K.chill) K.chill(0, { secs: 0 }); F.end(); });
     };
   }

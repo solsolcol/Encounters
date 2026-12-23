@@ -17,9 +17,9 @@ done
 export FPS=12
 t() { node tools/takesonly.mjs "$W/$1-6.glb" assets/p55st$1.glb "$2"; }
 t a Idle_3,Walking,Chair_Sit_Idle_M,Sitting_Answering_Questions
-t b Idle_3,Walking,Checkout_Gesture,Sitting_Answering_Questions
-t c Idle_3,Walking,Stand_and_Chat,Chair_Sit_Idle_M
-t d Idle_3,Walking,Checkout_Gesture,Listening_Gesture,Sitting_Answering_Questions
+t b Walking,Checkout_Gesture,Sitting_Answering_Questions
+t c Idle_3,Walking,Stand_and_Chat,Sitting_Answering_Questions
+t d Walking,Listening_Gesture,Chair_Sit_Idle_M
 t e Idle_3,Checkout_Gesture
-t f Idle_3,Walking,Chair_Sit_Idle_M,Sitting_Answering_Questions
-t g Idle_3,Walking,Checkout_Gesture,Chair_Sit_Idle_M,Stand_and_Chat
+t f Idle_3,Walking,Checkout_Gesture,Chair_Sit_Idle_M
+t g Idle_3,Walking,Checkout_Gesture,Chair_Sit_Idle_M
