@@ -12,7 +12,7 @@ diff -ruN base/a_head.js speed/parts/a_head.js
      /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
 diff -ruN base/b_world.js speed/parts/b_world.js
 --- base/b_world.js	2026-12-23 14:00:14.472841354 +0000
-+++ speed/parts/b_world.js	2026-12-23 14:22:59.360964691 +0000
++++ speed/parts/b_world.js	2026-12-23 14:24:18.658472197 +0000
 @@ -1064,6 +1064,10 @@
         drawn from a room. UPONLY: what is drawn only from a room (the lamps, their pools and the traffic's lights, which the street has as its own things);
         gDn: what is drawn only from the street (the city's towers and their lamps: from a room the city's far picture stands where they would, cityBand) */
@@ -35,7 +35,7 @@ diff -ruN base/b_world.js speed/parts/b_world.js
 +       from the whole model. They are laid behind each model's own index once, under the curtain, and one draw range picks the lightest whose straying is under CUT55.px of a pixel from
 +       where the lens stands: no switch can be seen by its measure, nothing is uploaded or made on screen, and the full level is the shipped file's own. The people and the cabin have
 +       lists for the DEPTH alone (cutDepth, the engine's hundred-and-eighth seam): the picture itself always draws every triangle of them */
-+    const CUT55 = { key: 'w55cuts', px: 0.6, dpx: 0.8, list: [], by: null, laid: false, busy: false, v: new THREE.Vector3(), s: new THREE.Vector2(), H: 844 };
++    const CUT55 = { key: 'w55cuts', px: 0.6, dpx: 0.8, list: [], by: null, laid: false, busy: false, off: false, v: new THREE.Vector3(), s: new THREE.Vector2(), H: 844 };
 +    if (have(CUT55.key)) parseOnce(CUT55.key).then(({ scene: sc }) => { const by = new Map();
 +      sc.traverse(o => { const u = o.userData; if (!o.isMesh || !u || !u.k || !o.geometry.index) return; const id = u.k + '|' + u.m; let r = by.get(id); if (!r) by.set(id, r = { k: u.k, v: u.v, c: u.c, s: u.s, w: u.w || 0, d: !!u.d, lv: [] }); r.lv.push({ e: u.e, ix: o.geometry.index.array }); });
 +      CUT55.by = [...by.values()]; }).catch(e => { console.warn('w55cuts failed to load', e); if (ctx.loadFail) ctx.loadFail(CUT55.key, e); CUT55.laid = true; });
@@ -55,14 +55,14 @@ diff -ruN base/b_world.js speed/parts/b_world.js
 +      return false; }
 +    const cutTo = (q, i) => { if (i === q.i) return; q.i = i; q.g.setDrawRange(q.at[i].s, q.at[i].n); };
 +    /* (the pixels a metre is drawn at a metre off, by this lens; a skinned body is measured from its own middle line, for its bones carry it off its geometry's place) */
-+    function cutPick(q, K, px, E) { const M = q.m.matrixWorld; let sc, d; if (q.m.isSkinnedMesh) { sc = q.w || 1; let P = q.p; if (P === undefined) q.p = P = people.find(o => o.model && (o.lv[0] || []).includes(q.m)) || null; const g = P ? P.group.position : CUT55.v.setFromMatrixPosition(M); d = Math.max(0.2, Math.hypot(g.x - E.x, g.z - E.z) - 0.45); }
++    function cutPick(q, K, px, E) { if (CUT55.off) return 0; const M = q.m.matrixWorld; let sc, d; if (q.m.isSkinnedMesh) { sc = q.w || 1; let P = q.p; if (P === undefined) q.p = P = people.find(o => o.model && (o.lv[0] || []).includes(q.m)) || null; const g = P ? P.group.position : CUT55.v.setFromMatrixPosition(M); d = Math.max(0.2, Math.hypot(g.x - E.x, g.z - E.z) - 0.45); }
 +      else { sc = M.getMaxScaleOnAxis(); d = Math.max(0.15, CUT55.v.copy(q.g.boundingSphere.center).applyMatrix4(M).distanceTo(E) - q.g.boundingSphere.radius * sc); }
 +      let i = 0; const u = sc * K / d; while (i + 1 < q.at.length && q.at[i + 1].e * u <= px) i++; return i; }
 +    /* each drawing of the world, by its own lens (worldTick); the lists for the depth alone are left out of it */
 +    function cutTick(r, cam, E) { if (!CUT55.list.length) return; if (r) CUT55.H = r.getDrawingBufferSize(CUT55.s).y; const K = CUT55.H / (2 * Math.tan((cam.fov || 72) * Math.PI / 360)); for (const q of CUT55.list) if (!q.d && q.m.visible) cutTo(q, cutPick(q, K, CUT55.px, E)); }
 +    /* the soft focus's second drawing, at half the size, for how far off each point is and nothing else */
 +    function cutDepth(on) { if (!CUT55.list.length) return; if (!on) { for (const q of CUT55.list) cutTo(q, q.was); return; } const E = camera.getWorldPosition(_camW), K = CUT55.H / (4 * Math.tan(camera.fov * Math.PI / 360)); for (const q of CUT55.list) { q.was = q.i; if (q.m.visible) cutTo(q, cutPick(q, K, CUT55.dpx, E)); } }
-+    /* (a probe's read: each piece, its level now and its triangles) */
++    /* (a probe's read: each piece, its level now and its triangles; and `off`, for the same frame drawn whole and compared: tools/probes/e5c5same.mjs) */
 +    function cutRead() { return CUT55.list.map(q => [q.k, q.i, q.at[q.i].n / 3, q.at.map(a => a.n / 3)]); }
  
      /* ================================================================ A DOOR'S LEAF (dark wood, its brass number at eye
@@ -255,7 +255,7 @@ diff -ruN base/b_world.js speed/parts/b_world.js
           pass, laying them from its own lens down there, left none for whatever of the picture came after it (found 23 Dec 2026: at a man's height they were
           there or gone by the order two things happened to be drawn in) */
 -      if (at === 'L') { if (!MIR.busy) wetTick(_camW); trafficFacing(_camW); }
-+      if (at === 'L') { const sn = lobbySeen(_camW); if (gLin.visible !== sn) gLin.visible = sn; if (!MIR.busy) wetTick(_camW); trafficFacing(_camW); }
++      if (at === 'L') { const sn = CUT55.off || lobbySeen(_camW); if (gLin.visible !== sn) gLin.visible = sn; if (!MIR.busy) wetTick(_camW); trafficFacing(_camW); }
 +      cutTick(r, cam, _camW);                                              // (R157: each thing's level, for this drawing's own lens)
      }
      /* (R82, 22 Dec 2026: "the street image clips into the bed and covers half the room") ONE PLACE SHOWN, MADE SURE OF EVERY FRAME,

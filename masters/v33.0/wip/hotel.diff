@@ -132,7 +132,7 @@ diff -ruN base/b_world.js hotel/parts/b_world.js
        if (was !== name || !worldGrade.laid) { worldGrade.laid = true; worldGrade(was === name ? 0 : 0.9); }
 diff -ruN base/b_worldh_hotel.js hotel/parts/b_worldh_hotel.js
 --- base/b_worldh_hotel.js	1970-01-01 00:00:00.000000000 +0000
-+++ hotel/parts/b_worldh_hotel.js	2026-12-23 14:23:31.111947915 +0000
++++ hotel/parts/b_worldh_hotel.js	2026-12-23 14:24:37.379985620 +0000
 @@ -0,0 +1,279 @@
 +    /* ================================================================ THE HOTEL'S OWN BUILDING, THE VIADUCT AND THE ROAD'S HARD THINGS (masters/v33.0/parts/b_worldh_hotel.js)
 +       (R156 and R153, 23 Dec 2026: "You didnt even improve the buildings itself."; docs/research/V33.0-BUILDINGS.md and V33.0-STREET.md)
@@ -247,12 +247,12 @@ diff -ruN base/b_worldh_hotel.js hotel/parts/b_worldh_hotel.js
 +       0.9 m with the lift lobby of every floor lit in it, up to a stepped head. At midnight one window in three is lit, most behind drawn curtains, a few open rooms (mRoom). Its two
 +       sides plainer. On its roof the parapet, the plant room, the cooling towers and the tanks behind the red sign. Drawn from the street only (gDn): never from a room of its own */
 +    function hotelTower(tz, x0, x1, y0, y1) {
-+      const K = hvKit(), R = rng(55602), FL = 13, BA = 8, fh = (y1 - y0) / FL, bw = (x1 - x0) / BA, ww = 2.1, sl = 0.92, hd = 2.46, dp = 0.34, cx = (x0 + x1) / 2, mid = (i) => x0 + (i + 0.5) * bw, side = (i) => i < 3 || i > 4;
++      const K = hvKit(), R = rng(55602), NF = 13, BA = 8, fh = (y1 - y0) / NF, bw = (x1 - x0) / BA, ww = 2.1, sl = 0.92, hd = 2.46, dp = 0.34, cx = (x0 + x1) / 2, mid = (i) => x0 + (i + 0.5) * bw, side = (i) => i < 3 || i > 4;
 +      hvOwn(gDn, () => {
 +        for (let i = 0; i <= BA; i++) { if (i === 4) continue; const a = i === 0 ? x0 : i === 5 ? mid(4) - 0.2 : mid(i - 1) + ww / 2, b = i === BA ? x1 : i === 3 ? mid(3) + 0.2 : mid(i) - ww / 2; vquadZ(K.wall, tz, a, b, y0, y1, 1); }
 +        for (let i = 0; i < BA; i++) { if (!side(i)) continue; const xa = mid(i) - ww / 2, xb = xa + ww;
-+          for (let f = 0; f <= FL; f++) vquadZ(K.wall, tz, xa, xb, f === 0 ? y0 : y0 + (f - 1) * fh + hd, f === FL ? y1 : y0 + f * fh + sl, 1);
-+          for (let f = 0; f < FL; f++) { const yb = y0 + f * fh, ya = yb + sl, yt = yb + hd, zw = tz - dp, r = R(), r2 = R();
++          for (let f = 0; f <= NF; f++) vquadZ(K.wall, tz, xa, xb, f === 0 ? y0 : y0 + (f - 1) * fh + hd, f === NF ? y1 : y0 + f * fh + sl, 1);
++          for (let f = 0; f < NF; f++) { const yb = y0 + f * fh, ya = yb + sl, yt = yb + hd, zw = tz - dp, r = R(), r2 = R();
 +            vquadX(K.wall, xa, zw, tz, ya, yt, 1); vquadX(K.wall, xb, zw, tz, ya, yt, -1); orientQ(K.wall, [xa, yt, zw], [xb, yt, zw], [xb, yt, tz], [xa, yt, tz], false); orientQ(K.trim, [xa, ya, zw], [xb, ya, zw], [xb, ya, tz], [xa, ya, tz], true);
 +            if (r < 0.09) { fq(mRoom, xa, xb, ya, yt, zw, 1, roomCell(xa, xb, yt - ya, ya)); boxW(K.bronze, (xa + xb) / 2, (ya + yt) / 2, zw + 0.02, 0.06, yt - ya, 0.04, 1 | 4 | 8); }
 +            else fq(K.win, xa, xb, ya, yt, zw, 1, HVCELL(r < 0.34 ? 6 + ((r2 * 5) | 0) : [0, 0, 1, 2, 3, 4, 4][(r2 * 7) | 0]));
@@ -262,20 +262,20 @@ diff -ruN base/b_worldh_hotel.js hotel/parts/b_worldh_hotel.js
 +        /* the glass front of the two middle bays */
 +        { const zc = tz + 0.9, xa = cx - 2.9, xb = cx + 2.9, yt = y1 + 2.9;
 +          for (const [X, f] of [[xa, -1], [xb, 1]]) vquadX(K.wall, X, tz, zc, y0, yt, f);
-+          for (let f = 0; f < FL; f++) { const yb = y0 + f * fh; fq(K.win, xa, xb, yb + 0.5, yb + 2.86, zc, 1, HVCELL(f === 4 || f === 9 ? 5 : 11)); vquadZ(K.band, zc + 0.01, xa, xb, yb - 0.34, yb + 0.5, 1); }
++          for (let f = 0; f < NF; f++) { const yb = y0 + f * fh; fq(K.win, xa, xb, yb + 0.5, yb + 2.86, zc, 1, HVCELL(f === 4 || f === 9 ? 5 : 11)); vquadZ(K.band, zc + 0.01, xa, xb, yb - 0.34, yb + 0.5, 1); }
 +          vquadZ(K.band, zc + 0.01, xa, xb, y1 - 0.34, y1 + 0.3, 1); vquadZ(K.wall, zc, xa, xb, y1 + 0.3, yt, 1); boxW(K.trim, cx, yt + 0.09, tz + 0.45, 6.2, 0.18, 1.2, 63 & ~2);
 +          /* the red sign on the crown's face (it stood on a frame behind the parapet, where the crown would hide it from the road): the signs' sheet's own word */
 +          boxW(mSteelDark, cx, y1 + 1.58, zc + 0.05, 5.5, 2.06, 0.1, 63 & ~2); quadPart(mSignsLit, [cx - 2.66, y1 + 0.62, zc + 0.115], [cx + 2.66, y1 + 0.62, zc + 0.115], [cx + 2.66, y1 + 2.54, zc + 0.115], [cx - 2.66, y1 + 2.54, zc + 0.115], SIGN55.hotel);
 +          for (const mx of [-2.9, -1.45, 0, 1.45, 2.9]) boxW(K.bronze, cx + mx, (y0 + y1) / 2 + 0.1, zc + 0.05, Math.abs(mx) > 2 ? 0.16 : 0.07, y1 - y0 + 0.2, 0.12, 1 | 4 | 8);
-+          for (let f = 0; f < FL; f++) for (const dy of [0.5, 1.18, 2.86]) boxW(K.bronze, cx, y0 + f * fh + dy, zc + 0.04, xb - xa, 0.06, 0.09, 1 | 16 | 32); }
-+        for (let f = 0; f <= FL; f++) for (const [a, b] of [[x0 - 0.22, cx - 2.9], [cx + 2.9, x1 + 0.22]]) boxW(K.trim, (a + b) / 2, y0 + f * fh + (f ? 0 : 0.14), tz + 0.15, b - a, f ? 0.26 : 0.54, 0.3, 1 | 4 | 8 | 16 | 32);
++          for (let f = 0; f < NF; f++) for (const dy of [0.5, 1.18, 2.86]) boxW(K.bronze, cx, y0 + f * fh + dy, zc + 0.04, xb - xa, 0.06, 0.09, 1 | 16 | 32); }
++        for (let f = 0; f <= NF; f++) for (const [a, b] of [[x0 - 0.22, cx - 2.9], [cx + 2.9, x1 + 0.22]]) boxW(K.trim, (a + b) / 2, y0 + f * fh + (f ? 0 : 0.14), tz + 0.15, b - a, f ? 0.26 : 0.54, 0.3, 1 | 4 | 8 | 16 | 32);
 +        for (let i = 0; i <= BA; i++) { if (i === 4 || i === 3 || i === 5) continue; const w = i === 0 || i === BA ? 0.8 : 0.44; boxW(K.band, x0 + i * bw + (i === 0 ? 0.18 : i === BA ? -0.18 : 0), (y0 + y1) / 2 + 0.75, tz + 0.21, w, y1 - y0 + 1.5, 0.42, 1 | 4 | 8 | 16); }
 +        for (const px of [cx - 3.12, cx + 3.12]) boxW(K.band, px, (y0 + y1) / 2 + 0.75, tz + 0.21, 0.44, y1 - y0 + 1.5, 0.42, 1 | 4 | 8 | 16);
 +        /* its two sides: the wall, a band a floor, a corner pier at the back, three windows a floor, a pipe */
 +        for (const sx of [-1, 1]) { const X = sx > 0 ? x1 : x0, zb = tz - STX.deep, sf = sx > 0 ? 4 : 8; vquadX(K.wall, X, zb, tz, y0, y1, sx);
-+          for (let f = 1; f <= FL; f++) boxW(K.trim, X + sx * 0.06, y0 + f * fh, (zb + tz) / 2, 0.12, 0.26, STX.deep, sf | 16 | 32);
++          for (let f = 1; f <= NF; f++) boxW(K.trim, X + sx * 0.06, y0 + f * fh, (zb + tz) / 2, 0.12, 0.26, STX.deep, sf | 16 | 32);
 +          boxW(K.band, X + sx * 0.1, (y0 + y1) / 2 + 0.75, zb + 0.4, 0.2, y1 - y0 + 1.5, 0.8, sf | 1 | 2);
-+          for (let f = 2; f < FL; f++) for (const dz of [3.6, 9.4, 15.0]) { const yb = y0 + f * fh, za = tz - dz - 0.72, z1 = za + 1.44, r = R(), ya = yb + 0.95, yt = yb + 2.35;
++          for (let f = 2; f < NF; f++) for (const dz of [3.6, 9.4, 15.0]) { const yb = y0 + f * fh, za = tz - dz - 0.72, z1 = za + 1.44, r = R(), ya = yb + 0.95, yt = yb + 2.35;
 +            hvX(K.win, X + sx * 0.02, za, z1, ya, yt, sx, HVCELL(r < 0.24 ? 6 + ((R() * 5) | 0) : [0, 1, 2, 3, 4][(R() * 5) | 0]));
 +            boxW(K.trim, X + sx * 0.07, ya - 0.05, (za + z1) / 2, 0.14, 0.09, 1.7, sf | 16 | 1 | 2); boxW(K.trim, X + sx * 0.12, yt + 0.06, (za + z1) / 2, 0.24, 0.09, 1.8, sf | 32 | 1 | 2 | 16); }
 +          bar(K.trim, [X + sx * 0.09, y0, tz - 6.6], [X + sx * 0.09, y1, tz - 6.6], 0.07, 6); }

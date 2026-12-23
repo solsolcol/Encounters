@@ -1,7 +1,7 @@
 diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 --- base/c_zzbridge.js	1970-01-01 00:00:00.000000000 +0000
-+++ bridge/parts/c_zzbridge.js	2026-12-23 14:24:07.321297209 +0000
-@@ -0,0 +1,322 @@
++++ bridge/parts/c_zzbridge.js	2026-12-23 14:29:30.761420191 +0000
+@@ -0,0 +1,325 @@
 +    /* ================================================================ THE BRIDGE INTO SEASON 2, ITS PICTURE: "THROUGH THE MIRROR" (masters/v33.0/parts/c_zzbridge.js; its clock, its
 +       cues and THE SWITCH THAT IS OFF: y_zbridge.js). Chad, 22 Dec 2026 (R121 of docs/V33.0-E5C5-PLAN.md): "I want the player to go straight into season 2 ... Think about a cool way to
 +       bridge into season 2 that is impressive and exciting with cool effects and sound effects and music." The design: docs/V34.0-S2-BRIDGE.md.
@@ -13,7 +13,7 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +    /* the panes: each chapter's own numbers, written by season.py from the pictures themselves: [chapter, the nearest thing in its picture and the farthest kept (metres), the tangent of half its
 +       lens, its middle colour]; in the order the flight meets them, newest first */
 +    //@@SEASON
-+    const SEASON55 = [['e5c5', 0.491, 80.0, 0.5696, 0.339, 0.295, 0.207], ['e5c4', 0.506, 6.73, 0.5696, 0.202, 0.252, 0.241], ['e5c3', 0.472, 80.0, 0.5696, 0.529, 0.414, 0.348], ['e5c2', 0.81, 80.0, 0.5696, 0.066, 0.085, 0.101], ['e5c1', 2.861, 80.0, 0.5696, 0.058, 0.069, 0.067], ['e4c5', 0.45, 1.35, 0.5696, 0.594, 0.558, 0.497], ['e4c4', 1.769, 80.0, 0.5696, 0.201, 0.097, 0.077], ['e4c3', 0.491, 80.0, 0.5696, 0.339, 0.295, 0.207], ['e4c2', 0.506, 6.73, 0.5696, 0.202, 0.252, 0.241], ['e4c1', 0.472, 80.0, 0.5696, 0.529, 0.414, 0.348], ['e3c5', 0.81, 80.0, 0.5696, 0.066, 0.085, 0.101], ['e3c4', 2.861, 80.0, 0.5696, 0.058, 0.069, 0.067], ['e3c3', 0.45, 1.35, 0.5696, 0.594, 0.558, 0.497], ['e3c2', 1.769, 80.0, 0.5696, 0.201, 0.097, 0.077], ['e3c1', 0.491, 80.0, 0.5696, 0.339, 0.295, 0.207], ['e2c5', 0.506, 6.73, 0.5696, 0.202, 0.252, 0.241], ['e2c4', 0.472, 80.0, 0.5696, 0.529, 0.414, 0.348], ['e2c3', 0.81, 80.0, 0.5696, 0.066, 0.085, 0.101], ['e2c2', 2.861, 80.0, 0.5696, 0.058, 0.069, 0.067], ['e2c1', 0.45, 1.35, 0.5696, 0.594, 0.558, 0.497], ['ch5', 1.769, 80.0, 0.5696, 0.201, 0.097, 0.077], ['ch4', 0.491, 80.0, 0.5696, 0.339, 0.295, 0.207], ['ch3', 0.506, 6.73, 0.5696, 0.202, 0.252, 0.241], ['ch2', 0.472, 80.0, 0.5696, 0.529, 0.414, 0.348], ['ch1', 1.769, 80.0, 0.5696, 0.201, 0.097, 0.077]];
++    const SEASON55 = [['e5c5', 0.87, 2.61, 0.4526, 0.221, 0.227, 0.234], ['e5c4', 0.87, 2.61, 0.4526, 0.221, 0.227, 0.234], ['e5c3', 0.87, 2.61, 0.4526, 0.221, 0.227, 0.234], ['e5c2', 0.87, 2.61, 0.4526, 0.221, 0.227, 0.234], ['e5c1', 0.87, 2.61, 0.4526, 0.221, 0.227, 0.234], ['e4c5', 0.87, 2.61, 0.4526, 0.221, 0.227, 0.234], ['e4c4', 0.87, 2.61, 0.4526, 0.221, 0.227, 0.234], ['e4c3', 0.87, 2.61, 0.4526, 0.221, 0.227, 0.234], ['e4c2', 0.87, 2.61, 0.4526, 0.221, 0.227, 0.234], ['e4c1', 0.87, 2.61, 0.4526, 0.221, 0.227, 0.234], ['e3c5', 0.87, 2.61, 0.4526, 0.221, 0.227, 0.234], ['e3c4', 0.87, 2.61, 0.4526, 0.221, 0.227, 0.234], ['e3c3', 0.87, 2.61, 0.4526, 0.221, 0.227, 0.234], ['e3c2', 0.461, 5.96, 0.5696, 0.215, 0.096, 0.086], ['e3c1', 0.461, 5.96, 0.5696, 0.215, 0.096, 0.086], ['e2c5', 0.461, 5.96, 0.5696, 0.215, 0.096, 0.086], ['e2c4', 0.461, 5.96, 0.5696, 0.215, 0.096, 0.086], ['e2c3', 0.461, 5.96, 0.5696, 0.215, 0.096, 0.086], ['e2c2', 0.461, 5.96, 0.5696, 0.215, 0.096, 0.086], ['e2c1', 0.461, 5.96, 0.5696, 0.215, 0.096, 0.086], ['ch5', 0.461, 5.96, 0.5696, 0.215, 0.096, 0.086], ['ch4', 0.461, 5.96, 0.5696, 0.215, 0.096, 0.086], ['ch3', 0.461, 5.96, 0.5696, 0.215, 0.096, 0.086], ['ch2', 0.461, 5.96, 0.5696, 0.215, 0.096, 0.086], ['ch1', 1.769, 80.0, 0.5696, 0.201, 0.097, 0.077]];
 +    //@@SEASONEND
 +    /* a smooth curve through [time, value] points that never overshoots them (Fritsch and Carlson's slopes) */
 +    function brCurve(K) {
@@ -31,7 +31,7 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +    function brRoad(T) {
 +      const F0 = T.first, FN = T.burn, V0 = 1.9, VN = 14.0, kv = Math.log(VN / V0) / (FN - F0);
 +      const inS = brCurve([[0, 0.05], [2.5, 0.09], [T.k1, 0.13], [T.k3, 0.20], [T.cross - 1.9, 0.44], [T.cross - 0.6, 0.98], [T.cross, 1.28], [T.cross + 0.8, 0.92], [T.cross + 1.9, 0.78], [F0 - 0.5, 1.55], [F0, V0]]);
-+      const outS = brCurve([[FN, VN], [FN + 0.35, 8.2], [FN + 0.8, 3.4], [FN + 1.6, 1.7], [FN + 3.0, 0.95], [FN + 5.0, 0.42], [FN + 7.0, 0.17], [FN + 9.0, 0.08], [T.cut, 0.05], [T.end + 1, 0.03]]);
++      const outS = brCurve([[FN, VN], [FN + 0.35, 8.2], [FN + 0.8, 3.2], [FN + 1.4, 1.35], [FN + 2.2, 0.62], [FN + 3.2, 0.30], [FN + 4.4, 0.155], [FN + 6.0, 0.075], [FN + 8.0, 0.045], [T.cut, 0.034], [T.end + 1, 0.02]]);
 +      const speed = (t) => (t <= F0 ? inS(t) : t < FN ? V0 * Math.exp(kv * (t - F0)) : outS(t));
 +      const HZ = 120, N = Math.ceil((T.end + 2) * HZ), S = new Float64Array(N + 1); for (let i = 1; i <= N; i++) S[i] = S[i - 1] + (speed((i - 1) / HZ) + speed(i / HZ)) / (2 * HZ);
 +      const run = (t) => { const q = Math.max(0, Math.min(N - 1e-6, t * HZ)), i = Math.floor(q); return S[i] + (S[i + 1] - S[i]) * (q - i); }, s0 = run(T.cross);
@@ -39,8 +39,8 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +      const X = (t) => 0.66 * (1 - brSm(0.6, T.cross - 1.3, t)) + 0.34 * Math.sin(0.46 * (t - F0) + 0.5) * brSm(T.cross + 0.4, F0 + 1.2, t) * (1 - brSm(FN - 2.6, FN - 0.7, t));
 +      const Y = (t) => 0.05 * (1 - brSm(0.6, T.cross - 1.3, t)) + 0.12 * brSm(T.cross + 0.2, F0, t) + 0.09 * Math.sin(0.61 * (t - F0)) * brSm(F0, F0 + 2, t) * (1 - brSm(FN - 2.6, FN - 0.7, t)) + 2.7 * brSm(F0 + 5.5, FN - 3.0, t);
 +      const nar = isNarrow();
-+      const lens = nar ? brCurve([[0, 58], [T.k3, 52], [T.cross, 62], [T.cross + 1.6, 72], [F0, 68], [F0 + 9, 70], [FN - 3, 82], [FN, 96], [FN + 0.6, 74], [FN + 3, 56], [FN + 7, 43], [T.cut, 38]])
-+                       : brCurve([[0, 45], [T.k3, 40], [T.cross, 50], [T.cross + 1.6, 58], [F0, 52], [F0 + 9, 55], [FN - 3, 70], [FN, 86], [FN + 0.6, 62], [FN + 3, 44], [FN + 7, 33], [T.cut, 28]]);
++      const lens = nar ? brCurve([[0, 58], [T.k3, 52], [T.cross, 62], [T.cross + 1.6, 72], [F0, 68], [F0 + 9, 70], [FN - 3, 82], [FN, 96], [FN + 0.6, 74], [FN + 2.4, 54], [FN + 4.6, 44], [FN + 8, 40], [T.cut, 37]])
++                       : brCurve([[0, 45], [T.k3, 40], [T.cross, 50], [T.cross + 1.6, 58], [F0, 52], [F0 + 9, 55], [FN - 3, 70], [FN, 86], [FN + 0.6, 62], [FN + 2.4, 41], [FN + 4.6, 31], [FN + 8, 27], [T.cut, 25]]);
 +      const roll = (t) => 0.045 * Math.sin(0.46 * (t - F0) + 1.9) * brSm(F0, F0 + 3, t) * (1 - brSm(FN - 3, FN - 0.8, t)) - 0.27 * brSm(FN - 10.5, FN - 4.2, t) * (1 - brSm(FN - 2.4, FN - 0.3, t));
 +      return { speed, X, Y, Z, lens, roll, nar };
 +    }
@@ -72,10 +72,10 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +      const V3 = THREE.Vector3, R = brRoad(T), PN = brPanes(T, R), GL = WORLD.ROOMS.r914.mirror.glass, GU = WORLD.ROOMS.r914.mirror.u, mine = [], keep = (o) => { mine.push(o); return o; };
 +      const gw = (GL.geometry.parameters && GL.geometry.parameters.width) || 0.86, gh = (GL.geometry.parameters && GL.geometry.parameters.height) || 1.02;
 +      GL.updateWorldMatrix(true, false); const G = GL.matrixWorld.clone();
-+      const SC = new THREE.Scene(), cam2 = new THREE.PerspectiveCamera(50, 1, 0.02, 190); SC.background = new THREE.Color(0x010204);
++      const SC = new THREE.Scene(), cam2 = new THREE.PerspectiveCamera(50, 1, 0.05, 190); SC.background = new THREE.Color(0x010204);
 +      const rt = keep(new THREE.WebGLRenderTarget(16, 16, { samples: 4, type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }));
 +      const U = { uT: { value: 0 }, uEye: { value: new V3() }, uWater: { value: -1.35 }, uOn: { value: 0 }, tAt: { value: null }, uHave: { value: 0 }, uStreak: { value: 0 }, uDust: { value: 0 }, uEmber: { value: 0 }, uWarp: { value: 0 },
-+                  uPhone: { value: 0 }, uLit: { value: 0 }, uSoft: { value: 1 }, uAspN: { value: R.nar ? 1 : 0 } };
++                  uPhone: { value: 0 }, uLit: { value: 0 }, uSoft: { value: 1 }, uSwell: { value: 0 } };
 +      /* (the season's pictures: one file, every chapter's picture and under them how far each thing in it stood. Its name put together here, not written as one word, so the build does not
 +         ask for it to be declared while the bridge is off; switched on, it is declared like any other: y_zbridge.js) */
 +      const KEY = ['w55', 'season'].join('');
@@ -93,12 +93,12 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +        const n = PN.length, A = new Float32Array(n * 4), Bz = new Float32Array(n * 4), C = new Float32Array(n * 4), D = new Float32Array(n * 4);
 +        PN.forEach((p, i) => { const S = SEASON55[p.cell] || ['', 1.2, 60, 0.55, 0.3, 0.3, 0.32]; A.set([p.x, p.y, p.z, p.cell], i * 4); Bz.set([p.ry, p.rx, p.rz, S[3]], i * 4); C.set([p.w, p.h, S[1], S[2]], i * 4); D.set([S[4], S[5], S[6], p.lum], i * 4); });
 +        g.setAttribute('iA', new THREE.InstancedBufferAttribute(A, 4)); g.setAttribute('iB', new THREE.InstancedBufferAttribute(Bz, 4)); g.setAttribute('iC', new THREE.InstancedBufferAttribute(C, 4)); g.setAttribute('iD', new THREE.InstancedBufferAttribute(D, 4));
-+        const m = keep(new THREE.ShaderMaterial({ uniforms: Object.assign({}, U, { uFlip: { value: flip ? 1 : 0 } }), side: THREE.DoubleSide, fog: false, toneMapped: false, transparent: flip, depthWrite: !flip,
++        const m = keep(new THREE.ShaderMaterial({ uniforms: Object.assign({}, U, { uFlip: { value: flip ? 1 : 0 } }), side: THREE.DoubleSide, fog: false, toneMapped: false, transparent: flip, depthWrite: true,
 +          vertexShader: ['attribute float aF; attribute vec4 iA, iB, iC, iD; uniform vec3 uEye; uniform float uFlip, uWater, uT; varying vec3 vP, vE, vW; varying float vF, vI, vTan, vD; varying vec4 vC, vAv;',
 +            'mat3 ry(float a) { float c = cos(a), s = sin(a); return mat3(c, 0.0, -s, 0.0, 1.0, 0.0, s, 0.0, c); } mat3 rx(float a) { float c = cos(a), s = sin(a); return mat3(1.0, 0.0, 0.0, 0.0, c, s, 0.0, -s, c); } mat3 rz(float a) { float c = cos(a), s = sin(a); return mat3(c, s, 0.0, -s, c, 0.0, 0.0, 0.0, 1.0); }',
 +            'void main() { vec3 p = vec3(position.xy * iC.xy, position.z * 0.016); float sw = sin(uT * 0.55 + iA.w * 1.7 + iA.x) * 0.012 * step(iA.w, 23.5); mat3 M = ry(iB.x + sw) * rx(iB.y) * rz(iB.z + sw * 0.6); vec3 w = iA.xyz + M * p;',
 +            '  vec3 e = uEye; if (uFlip > 0.5) e.y = 2.0 * uWater - e.y; vE = transpose(M) * (e - iA.xyz); vP = p; vF = aF; vI = iA.w; vTan = iB.w; vC = iC; vAv = iD; vD = distance(e, iA.xyz);',
-+            '  if (uFlip > 0.5) w.y = 2.0 * uWater - w.y; vW = w; gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.0); }'].join('\n'),
++            '  if (uFlip > 0.5) w.y = 2.0 * uWater - w.y; vW = w; gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.0); if ((aF > 1.5 && vE.z > 0.0) || (aF < 0.5 && vE.z <= 0.0)) gl_Position = vec4(2.0, 2.0, 2.0, 1.0); }'].join('\n'),
 +          fragmentShader: ['uniform sampler2D tAt; uniform float uHave, uT, uFlip, uWater; varying vec3 vP, vE, vW; varying float vF, vI, vTan, vD; varying vec4 vC, vAv;', BRNOISE,
 +            'const vec2 AT = vec2(2560.0, 2160.0);',
 +            'vec2 cellOf(float i) { return vec2(mod(i, 5.0), floor(i / 5.0 + 0.001)); }',
@@ -130,13 +130,13 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +        g.setAttribute('iA', new THREE.InstancedBufferAttribute(A, 4)); g.setAttribute('iC', new THREE.InstancedBufferAttribute(C, 4));
 +        for (const flip of [1, 0]) { const m = keep(new THREE.ShaderMaterial({ uniforms: Object.assign({}, U, { uFlip: { value: flip } }), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false,
 +          vertexShader: 'attribute vec4 iA, iC; uniform vec3 uEye; uniform float uFlip, uWater; varying vec2 vQ; varying vec3 vC; void main() { vQ = position.xy * 2.0; float d = distance(uEye, iA.xyz); vC = iC.rgb * exp(-d * d / 2300.0) * mix(0.35, 1.0, smoothstep(30.0, 6.0, d)) * mix(1.0, 0.7, uFlip); vec3 c = iA.xyz; if (uFlip > 0.5) c.y = 2.0 * uWater - c.y; vec4 v = viewMatrix * vec4(c, 1.0); v.xy += position.xy * vec2(iC.a, iA.w) * vec2(2.3, 2.7 + 1.6 * uFlip); gl_Position = projectionMatrix * v; }',
-+          fragmentShader: 'varying vec2 vQ; varying vec3 vC; void main() { float r = length(vQ), a = pow(max(0.0, 1.0 - r), 2.2); gl_FragColor = vec4(vC * a * 0.50, 1.0); }' }));
++          fragmentShader: 'varying vec2 vQ; varying vec3 vC; void main() { float r = length(vQ), a = pow(max(0.0, 1.0 - r), 2.2); gl_FragColor = vec4(vC * a * 0.36, 1.0); }' }));
 +          const q = new THREE.Mesh(g, m); q.frustumCulled = false; q.renderOrder = flip ? 0.5 : 2; SC.add(q); } }
 +      /* ---- THE FIRST FIRE OF ALL, a long way off, from the moment the glass opens: one warm star low over the water where the way goes, and its road of light on the water */
 +      { const g = keep(new THREE.PlaneGeometry(1, 1)), L = PN[24];
-+        for (const flip of [1, 0]) { const m = keep(new THREE.ShaderMaterial({ uniforms: Object.assign({}, U, { uFlip: { value: flip }, uAt: { value: new V3(L.x, L.y, L.z - 0.5) } }), transparent: true, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending, fog: false, toneMapped: false,
++        for (const flip of [1, 0]) { const m = keep(new THREE.ShaderMaterial({ uniforms: Object.assign({}, U, { uFlip: { value: flip }, uAt: { value: new V3(L.x, L.y, L.z - 0.5) } }), transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false,
 +          vertexShader: 'uniform vec3 uEye, uAt; uniform float uFlip, uWater; varying vec2 vQ; varying float vD; void main() { vQ = position.xy * 2.0; vD = distance(uEye, uAt); vec3 c = uAt; if (uFlip > 0.5) c.y = 2.0 * uWater - c.y; vec4 v = viewMatrix * vec4(c, 1.0); float s = 3.2 + vD * 0.085; v.xy += position.xy * s * mix(vec2(1.0), vec2(0.55, 2.6), uFlip); gl_Position = projectionMatrix * v; }',
-+          fragmentShader: ['uniform float uT, uFlip; varying vec2 vQ; varying float vD;', BRNOISE, 'void main() { float r = length(vQ), f = 0.82 + 0.36 * bn(vec2(uT * 6.0, 1.7)); float core = exp(-r * r * mix(26.0, 60.0, smoothstep(10.0, 90.0, vD))), halo = pow(max(0.0, 1.0 - r), 2.6); vec3 c = vec3(1.0, 0.50, 0.17) * halo * 0.34 + vec3(1.0, 0.78, 0.46) * core * 0.95; gl_FragColor = vec4(c * f * mix(1.0, 0.55, uFlip) * smoothstep(1.5, 9.0, vD), 1.0); }'].join('\n') }));
++          fragmentShader: ['uniform float uT, uFlip; varying vec2 vQ; varying float vD;', BRNOISE, 'void main() { float r = length(vQ), f = 0.82 + 0.36 * bn(vec2(uT * 6.0, 1.7)); float core = exp(-r * r * mix(26.0, 60.0, smoothstep(10.0, 90.0, vD))), halo = pow(max(0.0, 1.0 - r), 2.6); vec3 c = vec3(1.0, 0.48, 0.16) * halo * 0.30 + vec3(1.0, 0.76, 0.42) * core * 1.15; gl_FragColor = vec4(c * f * mix(1.0, 0.55, uFlip) * smoothstep(1.5, 9.0, vD), 1.0); }'].join('\n') }));
 +          const q = new THREE.Mesh(g, m); q.frustumCulled = false; q.renderOrder = flip ? 0.6 : 2.5; SC.add(q); } }
 +      /* ---- THE MIRROR'S BROKEN PIECES: what fell from it that night, hung in the dark all along the way, turning; each still holds a scrap of one of the pictures and flashes as it turns */
 +      { const V = [], K = []; for (let i = 0; i < 5; i++) { const a = i / 5, b = (i + 1) / 5; V.push(0, 0, 0, Math.cos(a * 6.28318), Math.sin(a * 6.28318), 0, Math.cos(b * 6.28318), Math.sin(b * 6.28318), 0); K.push(-1, i, (i + 1) % 5); }
@@ -165,7 +165,7 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +          fragmentShader: 'uniform float uPhone; varying vec2 vQ; void main() { float y = vQ.y; vec3 c = vec3(0.020, 0.034, 0.055) * exp(-abs(y) / 5.5) + vec3(0.006, 0.010, 0.018) * exp(-abs(y) / 26.0); gl_FragColor = vec4(c * (1.0 - uPhone) * exp(-vQ.x * vQ.x / 16000.0), 1.0); }' }));
 +        const q = new THREE.Mesh(g, m); q.renderOrder = -1; q.frustumCulled = false; SC.add(q); mine.sky = q; }
 +      /* ---- THE DUST: motes round the lens, each drawn as the line it makes while the lens goes by it (a point when it stands, a streak when it flies); and the same thing as the last fire's embers */
-+      const fly = (n, box, vert, col, size) => { const g = keep(new THREE.InstancedBufferGeometry()); g.setAttribute('position', new THREE.Float32BufferAttribute([-1, 0, 0, 1, 0, 0, 1, 1, 0, -1, 0, 0, 1, 1, 0, -1, 1, 0], 3));
++      const fly = (n, box, vert, col, size0) => { const size = size0.toFixed(2); const g = keep(new THREE.InstancedBufferGeometry()); g.setAttribute('position', new THREE.Float32BufferAttribute([-1, 0, 0, 1, 0, 0, 1, 1, 0, -1, 0, 0, 1, 1, 0, -1, 1, 0], 3));
 +        const rr = rng(55700 + n), A = new Float32Array(n * 4); for (let i = 0; i < n * 4; i++) A[i] = rr(); g.setAttribute('iR', new THREE.InstancedBufferAttribute(A, 4)); g.instanceCount = n;
 +        const m = keep(new THREE.ShaderMaterial({ uniforms: Object.assign({}, U, { uBox: { value: new V3(...box) }, uPx: { value: new THREE.Vector2(1, 1) }, uC: { value: new THREE.Color(...col) } }), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false,
 +          vertexShader: ['attribute vec4 iR; uniform vec3 uEye, uBox; uniform float uT, uStreak, uDust, uEmber; uniform vec2 uPx; varying vec2 vQ; varying float vA;', 'void main() { vec3 p; float a = 1.0, L = uStreak;', vert,
@@ -177,44 +177,47 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +        const q = new THREE.Mesh(g, m); q.frustumCulled = false; q.renderOrder = 6; SC.add(q); return m; };
 +      const dustM = fly(620, [7, 5, 22], '  vec3 q0 = iR.xyz * uBox + vec3(sin(uT * 0.21 + iR.w * 40.0), sin(uT * 0.17 + iR.x * 50.0), 0.0) * 0.12; vec3 o = uEye + vec3(0.0, 0.0, -uBox.z * 0.5 + 1.2); p = o + mod(q0 - o, uBox) - 0.5 * uBox; if (p.y < -1.3) a = 0.0; a *= uDust * (0.35 + 0.65 * iR.w);', [0.62, 0.74, 0.90], 3.0);
 +      const zB = R.Z(T.burn), xB = R.X(T.burn), yB = R.Y(T.burn);
-+      const embM = fly(90, [1, 1, 1], '  float age = uEmber * (0.55 + 0.9 * iR.w); p = vec3(' + xB.toFixed(3) + ', ' + yB.toFixed(3) + ', ' + zB.toFixed(3) + ') + vec3((iR.x - 0.5) * 3.4 + 0.35 * sin(age * 2.2 + iR.w * 30.0), (iR.y - 0.5) * 2.2 + 0.42 * age + 0.2 * sin(age * 3.1 + iR.x * 20.0), -0.6 - iR.z * 6.5); a = step(0.001, uEmber) * smoothstep(4.6, 0.6, age) * (0.55 + 0.45 * sin(age * 11.0 + iR.y * 40.0)); L = uStreak * 0.7;', [1.5, 0.52, 0.16], 3.4);
++      const embM = fly(90, [1, 1, 1], '  float age = uEmber * (0.55 + 0.9 * iR.w); p = vec3(' + xB.toFixed(3) + ', ' + yB.toFixed(3) + ', ' + zB.toFixed(3) + ') + vec3((iR.x - 0.5) * 3.4 + 0.35 * sin(age * 2.2 + iR.w * 30.0), (iR.y - 0.5) * 2.2 + 0.42 * age + 0.2 * sin(age * 3.1 + iR.x * 20.0), -5.2 - iR.z * 9.0); a = step(0.001, uEmber) * smoothstep(5.4, 0.8, age) * (0.62 + 0.38 * sin(age * 9.0 + iR.y * 40.0)); L = uStreak * 0.7;', [1.5, 0.52, 0.16], 3.4);
 +
-+      /* ---- THE TELEPHONE at the end of it all, propped on a dark table that is only there where its light falls: drawn soft, as a thing the lens has not found yet, so its number is light and never
-+         a number; eight places on it, and each comes on by itself */
-+      const PH = { z: R.Z(T.cut) - 0.62, x: R.X(T.cut), y: R.Y(T.cut) - 0.055 };
-+      { const c = document.createElement('canvas'); c.width = 512; c.height = 128; const x = c.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, 512, 128); x.fillStyle = '#fff'; x.font = '600 92px Arial, Helvetica, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
-+        /* (an 8-figure number no telephone can have: Singapore's begin with 3, 6, 8 or 9; and it is read only through the sheet's coarse levels, where it is eight soft lights) */
-+        '04175263'.split('').forEach((d, i) => x.fillText(d, 64 * i + 32, 68));
-+        const t = keep(new THREE.CanvasTexture(c)); t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; U.tNum = { value: t };
-+        const FR = [BRNOISE, 'uniform sampler2D tNum; uniform float uPhone, uLit, uSoft, uT, uGhost; varying vec2 vQ;',
-+          'float rb(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }',
-+          /* p: metres from the telephone's own middle; w: how soft it is seen */
-+          'vec3 phone(vec2 p, float w) { float body = rb(p, vec2(0.0365, 0.0755), 0.0085), scr = rb(p, vec2(0.0335, 0.0725), 0.006); vec3 c = vec3(0.0);',
-+          '  float on = 1.0 - smoothstep(-w, w, scr); float base = 0.16 + 0.10 * smoothstep(-0.07, 0.07, p.y); vec3 cold = vec3(0.50, 0.68, 1.0); c += cold * base * on;',
-+          '  c += cold * 0.10 * on * (1.0 - smoothstep(0.0, 0.0035 + w, abs(p.y + 0.012) - 0.006)) + cold * 0.12 * on * (1.0 - smoothstep(0.0, 0.004 + w, length((p - vec2(0.0, -0.052)) * vec2(0.45, 1.0)) - 0.005));',
-+          '  vec2 n = vec2(p.x / 0.0585 + 0.5, (p.y - 0.022) / 0.0146 + 0.5); float k = clamp(n.x, 0.0, 0.999) * 8.0, i = floor(k), lit = clamp(uLit - i, 0.0, 1.0); float lod = 3.1 + 1.5 * uSoft;',
-+          '  float in1 = step(-0.6, n.y) * step(n.y, 1.6) * step(-0.08, n.x) * step(n.x, 1.08); float dg = textureLod(tNum, vec2(n.x, n.y), lod).r * in1;',
-+          '  c += (vec3(0.62, 0.76, 1.0) * 0.55 + vec3(1.0, 0.98, 0.95) * 2.9 * lit * lit) * dg; vec2 cc = vec2((i + 0.5) / 8.0 * 0.0585 - 0.02925, 0.022);',
-+          '  for (int j = 0; j < 8; j++) { float fj = float(j), l = clamp(uLit - fj, 0.0, 1.0); vec2 q = p - vec2((fj + 0.5) / 8.0 * 0.0585 - 0.02925, 0.022); float r = length(q); c += vec3(1.0, 0.97, 0.93) * l * (0.018 / (1.0 + r * r * 26000.0) + 0.55 * exp(-r * r * 90000.0) * (1.0 - l) * 4.0 * l); }',
-+          '  float gl = 0.0006 / (0.0009 + max(scr, 0.0) * max(scr, 0.0) * 4.0) * 0.06; c += cold * gl * (1.0 + 0.35 * uLit) * (1.0 - on); float edge = 1.0 - smoothstep(0.0, 0.0011 + w, abs(body)); c += vec3(0.20, 0.27, 0.36) * edge * 0.30; return c; }'].join('\n');
-+        const g = keep(new THREE.PlaneGeometry(0.60, 0.46)), m = keep(new THREE.ShaderMaterial({ uniforms: Object.assign({ uGhost: { value: 0 } }, U), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false,
-+          vertexShader: 'varying vec2 vQ; void main() { vQ = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-+          fragmentShader: FR + '\nvoid main() { float w = 0.0016 + 0.0030 * uSoft; vec2 e = abs(vQ) / vec2(0.30, 0.23); float ed = 1.0 - smoothstep(0.62, 1.0, max(e.x, e.y)); gl_FragColor = vec4(phone(vQ, w) * uPhone * ed, 1.0); }' }));
-+        const q = new THREE.Mesh(g, m); q.position.set(PH.x, PH.y + 0.0735, PH.z); q.rotation.x = -0.26; q.renderOrder = 8; q.frustumCulled = false; SC.add(q); mine.phone = q;
-+        /* its table: the grain and the lacquer only where the telephone lights them, and the telephone standing upside down in the lacquer */
-+        const tg = keep(new THREE.PlaneGeometry(2.6, 2.4)); tg.rotateX(-Math.PI / 2);
++      /* ---- THE TELEPHONE at the end of it all, lying on a dark varnished table, its screen up, seen low and out of focus as a lens sees a thing it has not found yet: so its number is eight soft
++         round lights and never a number (no digit is drawn anywhere), and its keys twelve more, and a key glows as each of the eight comes on: somebody is pressing them, and nobody is there */
++      const PH = { z: R.Z(T.cut) - 0.262, x: R.X(T.cut), y: R.Y(T.cut) - 0.152 };
++      { const tg = keep(new THREE.PlaneGeometry(3.2, 3.2)); tg.rotateX(-Math.PI / 2);
 +        const tm = keep(new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false,
 +          vertexShader: 'uniform vec3 uEye; varying vec3 vP, vV; void main() { vP = position; vec4 w = modelMatrix * vec4(position, 1.0); vV = uEye - w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
-+          fragmentShader: FR.replace('uniform float uPhone, uLit, uSoft, uT, uGhost; varying vec2 vQ;', 'uniform float uPhone, uLit, uSoft, uT; varying vec3 vP, vV;') + ['',
-+            'void main() { vec2 p = vP.xz; float gr = bn(vec2(p.x * 9.0 + bn(p * vec2(3.0, 14.0)) * 1.6, p.y * 150.0)) * 0.55 + bn(vec2(p.x * 26.0, p.y * 420.0)) * 0.45; float po = smoothstep(0.62, 0.9, bn(vec2(p.x * 40.0, p.y * 900.0)));',
-+            '  vec3 wood = mix(vec3(0.115, 0.062, 0.036), vec3(0.23, 0.135, 0.078), gr) * (1.0 - 0.45 * po);',
-+            '  vec3 L = vec3(0.0, 0.0735, 0.0) - vec3(p.x, 0.0, p.y); float d2 = dot(L, L), fz = max(p.y, 0.0), li = (0.0016 * (0.25 + 0.75 * smoothstep(-0.01, 0.10, p.y))) / (d2 + 0.0022) * (0.45 + 0.55 * clamp(fz / sqrt(d2), 0.0, 1.0));',
-+            '  vec3 c = wood * vec3(0.50, 0.68, 1.0) * li * (1.0 + 0.55 * uLit) * 1.5;',
-+            /* the eye's ray, turned at the lacquer, met with the telephone's own leaning plane */
-+            '  vec3 v = normalize(vV), r = vec3(-v.x, v.y, -v.z); float an = 0.26, ca = cos(an), sa = sin(an); vec3 nn = vec3(0.0, sa, ca), o = vec3(p.x, 0.0, p.y); float dn = dot(r, nn);',
-+            '  if (dn < -0.02) { float t = -dot(o, nn) / dn; vec3 h = o + r * t; vec2 q = vec2(h.x, dot(h, vec3(0.0, ca, -sa)) - 0.0735); float rough = 0.004 + 0.05 * t + 0.0015 * gr; vec3 ref = phone(q + vec2(gr - 0.5, 0.0) * 0.0035 * (1.0 + 10.0 * t), 0.0022 + rough * 0.22); c += ref * (0.10 + 0.55 * pow(1.0 - clamp(v.y, 0.0, 1.0), 4.0)) * step(0.0, t) * (1.0 - 0.35 * po); }',
-+            '  float e = max(abs(p.x) / 1.3, abs(p.y) / 1.2); gl_FragColor = vec4(c * uPhone * (1.0 - smoothstep(0.55, 1.0, e)), 1.0); }'].join('\n') }));
-+        const tq = new THREE.Mesh(tg, tm); tq.position.set(PH.x, PH.y, PH.z); tq.renderOrder = 7; tq.frustumCulled = false; SC.add(tq); mine.table = tq; }
++          fragmentShader: ['uniform float uPhone, uLit, uSoft, uT; varying vec3 vP, vV;', BRNOISE,
++            'float rb(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }',
++            'const vec2 BD = vec2(0.0362, 0.0752); const float HT = 0.0082;',
++            'void main() { vec2 p = vP.xz; vec3 v = normalize(vV); vec2 st = v.xz / max(v.y, 0.04); float w = 0.0014 + 0.0016 * uSoft;',
++            /* the boards: long grain across the way, open pores, two joints; under lacquer, so what lights them is a cold sheen off a window somewhere behind, and the telephone */
++            '  float bd = floor(p.y / 0.19 + 0.35), bs = fract(p.y / 0.19 + 0.35), sh = bh(vec2(bd, 3.0)); vec2 g = vec2(p.x * 7.0 + sh * 40.0, p.y * 150.0 + sh * 19.0);',
++            '  float gr = bn(vec2(g.x + bn(p * vec2(3.0, 16.0) + sh * 9.0) * 1.8, g.y)) * 0.55 + bn(vec2(g.x * 3.1, g.y * 2.9)) * 0.45, po = smoothstep(0.66, 0.92, bn(vec2(p.x * 34.0 + sh * 7.0, p.y * 900.0)));',
++            '  float jt = smoothstep(0.0, 0.012, min(bs, 1.0 - bs)); vec3 wood = mix(vec3(0.080, 0.040, 0.022), vec3(0.205, 0.112, 0.060), gr) * (1.0 - 0.5 * po) * (0.80 + 0.35 * sh) * (0.25 + 0.75 * jt);',
++            '  float ds = max(rb(p, BD, 0.0085), 0.0), up = 0.5 + 0.5 * smoothstep(-0.2, 0.2, -p.y);',
++            '  vec3 c = wood * vec3(0.46, 0.66, 1.0) * (0.62 * exp(-ds / 0.030) + 0.20 * exp(-ds / 0.12)) * (1.0 + 0.5 * uLit / 8.0);',
++            '  float fr = pow(1.0 - clamp(v.y, 0.0, 1.0), 3.0), sheen = exp(-pow((p.x + 0.16 + 0.35 * p.y) / 0.17, 2.0)) * smoothstep(0.15, -0.9, p.y); c += vec3(0.30, 0.44, 0.66) * sheen * (0.10 + 0.55 * fr) * (0.55 + 0.45 * gr) * (1.0 - 0.6 * po) * jt * 0.42;',
++            /* its light lying in the lacquer before it: what little of its lit edge the varnish gives back toward the eye */
++            '  c += vec3(0.40, 0.58, 0.95) * exp(-pow(p.x / 0.045, 2.0)) * smoothstep(0.0, 0.004, p.y - BD.y) * exp(-(p.y - BD.y) / 0.045) * (0.05 + 0.03 * uLit / 8.0) * (0.6 + 0.4 * gr);',
++            /* the telephone: its sides (three heights of it), its rim, its glass */
++            '  vec2 pt = p + st * HT; float top = rb(pt, BD, 0.0085), side = min(rb(p + st * HT * 0.33, BD, 0.0085), min(rb(p + st * HT * 0.66, BD, 0.0085), rb(p, BD, 0.0085))); float body = 1.0 - smoothstep(-w, w, min(top, side)), face = 1.0 - smoothstep(-w, w, top);',
++            '  float shd = exp(-max(side, 0.0) / 0.006) * 0.55; c *= 1.0 - shd; c = mix(c, vec3(0.010, 0.013, 0.018) + vec3(0.09, 0.12, 0.17) * smoothstep(0.004, 0.0, abs(top)) * 0.9, body);',
++            '  vec2 sc = BD - vec2(0.0024); float scr = rb(pt, sc, 0.0066), on = 1.0 - smoothstep(-w * 1.3, w * 1.3, scr); vec3 ui = mix(vec3(0.040, 0.066, 0.115), vec3(0.066, 0.100, 0.165), smoothstep(0.07, -0.07, pt.y)) * (1.0 + 0.25 * uLit / 8.0);',
++            '  float bar = 1.0 - smoothstep(0.0, 0.004 + w, rb(pt - vec2(0.0, -0.0445), vec2(0.0290, 0.0058), 0.004)); ui += vec3(0.10, 0.15, 0.24) * bar * 0.55; c = mix(c, ui, on * face);',
++            '  float e = max(abs(p.x), abs(p.y)) / 1.6, fog = exp(-dot(vV, vV) * 0.05); gl_FragColor = vec4(c * uPhone * (1.0 - smoothstep(0.35, 1.0, e)) * fog, 1.0); }'].join('\n') }));
++        const tq = new THREE.Mesh(tg, tm); tq.position.set(PH.x, PH.y, PH.z); tq.renderOrder = 7; tq.frustumCulled = false; SC.add(tq); mine.table = tq;
++        /* the lights on its glass, each a disc as wide as the lens is open: [x, along the glass toward the eye, radius, how bright, which of the eight it is or -1, which of the eight presses it, r, g, b] */
++        const DI = [], NUM = [0, 4, 1, 7, 5, 2, 6, 3], KEYS = [1, 2, 3, 4, 5, 6, 7, 8, 9, -1, 0, -1]; for (let i = 0; i < 8; i++) DI.push([-0.0263 + 0.00752 * i, -0.0445, 0.0040, 1.0, i, -9, 1.0, 0.97, 0.92]);
++        KEYS.forEach((d, i) => DI.push([-0.0205 + 0.0205 * (i % 3), -0.0240 + 0.0162 * Math.floor(i / 3), 0.0060, d < 0 ? 0.10 : 0.17, -1, NUM.indexOf(d), 0.55, 0.72, 1.0])); DI.push([0, 0.0452, 0.0078, 0.52, -1, -9, 0.16, 0.95, 0.50]);
++        const BK = [], rb = rng(55761); for (let i = 0; i < 26; i++) { const q = rb(), w = rb(), c = w < 0.50 ? [0.62, 0.78, 1.0] : w < 0.72 ? [0.80, 0.90, 1.0] : w < 0.84 ? [0.30, 0.85, 0.80] : w < 0.93 ? [1.0, 0.30, 0.26] : [1.0, 0.72, 0.62]; BK.push([-1.15 + 2.75 * rb() * (0.6 + 0.4 * q), 0.05 + 0.80 * Math.pow(rb(), 1.5), -2.6 - 1.3 * q, 0.036 + 0.052 * rb(), (0.035 + 0.12 * Math.pow(rb(), 2)) * (R.nar ? 0.8 : 1)].concat(c)); }
++        const g = keep(new THREE.InstancedBufferGeometry()); g.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, -1, 0, 1, 1, 0, -1, 1, 0], 3)); const n = DI.length + BK.length, A = new Float32Array(n * 4), C = new Float32Array(n * 4), E = new Float32Array(n);
++        BK.forEach((d, j) => { const i = DI.length + j; A.set([PH.x + d[0], PH.y + d[1], PH.z + d[2], d[3]], i * 4); C.set([d[5], d[6], d[7], d[4]], i * 4); E[i] = -2; });
++        DI.forEach((d, i) => { A.set([PH.x + d[0], PH.y + 0.0090, PH.z + d[1], d[2]], i * 4); C.set([d[6], d[7], d[8], d[3]], i * 4); E[i] = d[4] >= 0 ? d[4] : d[5] >= 0 ? 100 + d[5] : -1; }); g.setAttribute('iA', new THREE.InstancedBufferAttribute(A, 4)); g.setAttribute('iC', new THREE.InstancedBufferAttribute(C, 4)); g.setAttribute('iE', new THREE.InstancedBufferAttribute(E, 1));
++        const m = keep(new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false,
++          vertexShader: ['attribute vec4 iA, iC; attribute float iE; uniform float uLit, uSoft, uPhone, uSwell; varying vec2 vQ; varying vec3 vC; varying float vS;',
++            'void main() { vQ = position.xy; float a = iC.a, r = iA.w * (0.72 + 0.34 * uSoft); if (iE >= 0.0 && iE < 50.0) { float l = uLit - iE, on = clamp(l * 2.2, 0.0, 1.0); a = 0.10 + on * (0.85 + 1.6 * exp(-max(l, 0.0) * 2.0)) + 1.6 * uSwell * on; r *= 1.0 + 0.30 * exp(-max(l, 0.0) * 2.2) * on + 26.0 * uSwell * uSwell * uSwell; } else if (iE > 50.0) { float l = uLit - (iE - 100.0); a += l > 0.0 ? 0.95 * exp(-l * 2.4) : 0.0; } else if (iE < -1.5) { a *= 1.0 - 0.7 * uSwell; r = iA.w; }',
++            '  vC = iC.rgb * a * uPhone; vec4 v = viewMatrix * vec4(iA.xyz, 1.0); vS = clamp(0.35 / uSoft, 0.2, 0.6); v.xy += position.xy * r * 1.12; gl_Position = projectionMatrix * v; }'].join('\n'),
++          fragmentShader: 'varying vec2 vQ; varying vec3 vC; varying float vS; void main() { float r = length(vQ) * 1.12, d = 1.0 - smoothstep(0.86, 1.06, r), e = smoothstep(0.55, 0.92, r) * d; gl_FragColor = vec4(vC * (d * 0.80 + e * 0.38), 1.0); }' }));
++        const q = new THREE.Mesh(g, m); q.renderOrder = 8; q.frustumCulled = false; SC.add(q); mine.phone = q; }
 +
 +      /* ================ IN HIS ROOM: the glass as a door. Laid 4 mm before the mirror's own glass, it shows that glass's own picture of the room, bent by the rings; from where it was struck the
 +         picture gives way to what is behind it, a wet bright lip round the opening */
@@ -262,10 +265,10 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +          '  float x1 = (r - uWave.x) / 0.15, x2 = (r - uWave.x * 0.70) / 0.085, x3 = (r - uWave.x * 0.45) / 0.05; float dw = -x1 * exp(-x1 * x1) - 0.6 * x2 * exp(-x2 * x2) - 0.35 * x3 * exp(-x3 * x3);',
 +          '  uv += n * dw * 0.13 * uWave.y / vec2(uAsp, 1.0); uv = uVP + (uv - uVP) * (1.0 - uMem * 0.42 * (1.0 - smoothstep(0.0, 0.9, r)));',
 +          '  float ca = uChr * (0.25 + r); vec2 cd = n * ca * 0.012 / vec2(uAsp, 1.0); vec3 c = vec3(0.0);',
-+          '  if (uBlur > 0.0008) { float j = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453), w = 0.0; for (int i = 0; i < 12; i++) { float k = (float(i) + j) / 12.0, wt = 1.0 - 0.45 * k; vec2 u = uVP + (uv - uVP) * (1.0 - uBlur * k); c += vec3(S(u + cd * 0.7).r, S(u).g, S(u - cd * 0.7).b) * wt; w += wt; } c /= w; }',
++          '  if (uBlur > 0.0008) { float j = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453), w = 0.0; for (int i = 0; i < 16; i++) { float k = (float(i) + j) / 16.0, wt = 1.0 - 0.45 * k; vec2 u = uVP + (uv - uVP) * (1.0 - uBlur * k); c += vec3(S(u + cd * 0.7).r, S(u).g, S(u - cd * 0.7).b) * wt; w += wt; } c /= w; }',
 +          '  else c = vec3(S(uv + cd).r, S(uv).g, S(uv - cd).b);',
 +          '  vec2 bu = clamp(uv, 0.01, 0.99); vec3 bl = textureLod(tIn, bu, 3.0).rgb * 0.34 + textureLod(tIn, bu, 4.6).rgb * 0.36 + textureLod(tIn, bu, 6.0).rgb * 0.40; c += max(bl - 0.035, 0.0) * uBloom;',
-+          '  c += vec3(0.60, 0.74, 0.92) * uWave.y * (0.16 * exp(-x1 * x1 * 22.0) + 0.07 * exp(-x2 * x2 * 14.0)) * smoothstep(0.02, 0.2, uWave.x); c *= uGain; c += uFl.rgb * uFl.a * (1.0 - 0.35 * r);',
++          '  c += vec3(0.60, 0.74, 0.92) * uWave.y * (0.10 * exp(-x1 * x1 * 40.0) + 0.05 * exp(-x2 * x2 * 26.0)) * smoothstep(0.02, 0.2, uWave.x); c *= uGain; c += uFl.rgb * uFl.a * (1.0 - 0.35 * r);',
 +          '  c = mix(c, vec3(1.0, 0.99, 0.97), clamp(uWhite * (1.35 - 0.55 * r * (1.0 - uWhite)), 0.0, 1.0)); float mx = max(c.r, max(c.g, c.b)); c *= mx > 0.72 ? (0.72 + 0.28 * (1.0 - exp(-(mx - 0.72) / 0.28))) / mx : 1.0;',
 +          '  gl_FragColor = vec4(c, 1.0);\n  #include <colorspace_fragment>\n}'].join('\n') })));
 +      fs.frustumCulled = false; fs.renderOrder = 99999; fs.visible = false; fs.name = 'the bridge: what is behind the glass, over the whole screen';
@@ -279,7 +282,7 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +      const pS = new V3(), aS = new V3(), eW = new V3(), aW = new V3(), xa = new V3(), ya = new V3(), za = new V3();
 +      /* the lens at a moment, in the glass's frame */
 +      const lensAt = (t) => { const x = R.X(t), y = R.Y(t), z = R.Z(t), v = R.speed(t), la = Math.max(2.6, v * 0.95), th = t + 0.95, w = brSm(T.cross - 1.7, T.cross + 0.5, t);
-+        let ax = R.X(th), ay = R.Y(th), az = z - la; const wP = brSm(T.burn + 0.6, T.burn + 3.4, t); ax += (PH.x - ax) * wP; ay += (PH.y + 0.062 - ay) * wP; if (wP > 0) az += (PH.z - az) * wP;
++        let ax = R.X(th), ay = R.Y(th), az = z - la; const wP = brSm(T.burn + 0.6, T.burn + 3.4, t); ax += (PH.x - ax) * wP; ay += (PH.y + 0.004 - ay) * wP; if (wP > 0) az += (PH.z - az) * wP;
 +        /* a glance at each of the first panes as it comes up, less and less as they come quicker */
 +        for (const p of PN) { if (p.i > 9 || p.extra) break; const c0 = p.t - 1.05 * p.gap, u = (t - c0) / (0.95 * p.gap), g = Math.abs(u) < 1 ? Math.pow(1 - u * u, 2) * 0.30 * (1 - p.i / 10) : 0; if (g > 0) { ax += (p.x - ax) * g; ay += (p.y - ay) * g; } }
 +        pS.set(x, y, z); aS.set(ax * w, ay * w, w > 0 ? az * w - 0.4 * (1 - w) : -0.4); return { v }; };
@@ -288,8 +291,8 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +        lay(t) { drawn = false; const v = lensAt(t).v, f = R.lens(t), ro = R.roll(t), z = pS.z, inside = z < 0.30;
 +          /* what is behind the glass, seen from the same place by its own lens */
 +          cam2.fov = f; cam2.position.copy(pS); cam2.up.set(0, 1, 0); cam2.lookAt(aS); if (ro) cam2.rotateZ(ro); cam2.updateMatrixWorld(true); U.uEye.value.copy(pS); U.uT.value = t;
-+          U.uStreak.value = Math.min(2.4, Math.max(0, v - 1.2) * 0.085); U.uDust.value = brSm(T.k3, T.cross, t) * (1 - brSm(T.burn - 0.3, T.burn + 0.2, t)) * 0.9 + 0.25 * brSm(T.burn + 1.0, T.burn + 4, t); U.uEmber.value = Math.max(0, t - T.burn); U.uPhone.value = brSm(T.burn + 0.9, T.burn + 2.6, t); U.uLit.value = Math.max(0, Math.min(8, (t - T.digits) / T.each)); U.uSoft.value = 1 - 0.35 * brSm(T.burn + 4, T.digits, t);
-+          mine.water.position.x = pS.x; mine.water.position.z = pS.z - 120; mine.sky.position.set(pS.x, -1.35, pS.z - 168); mine.sky.visible = t < T.burn; mine.water.visible = t < T.burn; mine.phone.visible = mine.table.visible = t > T.burn + 0.5;
++          U.uStreak.value = Math.min(2.4, Math.max(0, v - 1.2) * 0.085); U.uDust.value = brSm(T.k3, T.cross, t) * (1 - brSm(T.burn - 0.3, T.burn + 0.2, t)) * 0.9 + 0.25 * brSm(T.burn + 1.0, T.burn + 4, t); U.uEmber.value = Math.max(0, t - T.burn); U.uPhone.value = brSm(T.burn + 0.5, T.burn + 2.2, t); U.uSwell.value = brSm(T.white - 0.25, T.cut + 0.05, t); U.uLit.value = Math.max(0, Math.min(9.5, (t - T.digits) / T.each)); U.uSoft.value = 1 - 0.35 * brSm(T.burn + 4, T.digits, t);
++          mine.water.position.x = pS.x; mine.water.position.z = pS.z - 120; mine.sky.position.set(pS.x, -1.35, pS.z - 168); mine.sky.visible = t < T.burn; mine.water.visible = t < T.burn; mine.phone.visible = mine.table.visible = t > T.burn + 0.3;
 +          const warm = t < 0.3; if (warm) { mine.phone.visible = mine.table.visible = true; }
 +          ring(0, T.k1, -0.17, 0.13, 0.75, t); ring(1, T.k2, 0.15, -0.06, 0.95, t); ring(2, T.k3, -0.02, 0.04, 1.25, t); ring(3, T.k3 + 0.55, 0.0, 0.03, 0.9 * brSm(T.k3, T.k3 + 1, t), t);
 +          BU.uOpen.value = brSm(T.k3 + 0.15, T.cross - 0.75, t); im.uniforms.uK.value = Math.max(0, Math.min(1, (t - T.k3 - 0.2) / (T.cross + 0.2 - T.k3 - 0.2)));
@@ -298,10 +301,10 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +          /* the one last drawing's numbers */
 +          const tw = t - T.cross + 0.10; FU.uWave.value.set(Math.max(0, tw) * 1.55, tw > 0 && tw < 1.7 ? Math.min(1, tw / 0.12) * Math.pow(1 - tw / 1.7, 1.4) : 0); const tb = t - T.burn + 0.05; if (tb > 0 && tb < 1.1) FU.uWave.value.set(tb * 2.3, Math.min(1, tb / 0.05) * Math.pow(1 - tb / 1.1, 1.5) * 1.2);
 +          FU.uMem.value = Math.max(0, 1 - Math.abs(t - T.cross) / 0.55) * 0.75 * (t < T.cross ? 1 : Math.max(0, 1 - (t - T.cross) / 0.55)); FU.uPane.value = z > 0 ? Math.min(1, z / 0.12) : 0; FU.uE2.value.copy(pS); FU.uTan.value = Math.tan(f * Math.PI / 360); cam2.matrixWorld.extractBasis(xa, ya, za); FU.uBx.value.copy(xa); FU.uBy.value.copy(ya); FU.uBz.value.copy(za);
-+          FU.uBlur.value = Math.max(0, Math.min(0.20, (v - 3.0) * 0.0185)) * (t < T.burn + 0.4 ? 1 : 0.4); FU.uChr.value = Math.min(1.6, Math.max(0, v - 2.5) * 0.13) + 1.3 * FU.uMem.value;
++          FU.uBlur.value = Math.max(0, Math.min(0.15, (v - 3.0) * 0.0145)) * (t < T.burn + 0.4 ? 1 : 0.4); FU.uChr.value = Math.min(1.6, Math.max(0, v - 2.5) * 0.13) + 1.3 * FU.uMem.value;
 +          FU.uBloom.value = 0.62 + 0.35 * brSm(T.first + 8, T.burn - 1, t); FU.uGain.value = 1;
 +          { const b = t - T.burn, k = b < -0.22 ? 0 : b < 0.03 ? Math.pow((b + 0.22) / 0.25, 2.2) : Math.exp(-(b - 0.03) / 0.085); FU.uFl.value.set(1.0, 0.62, 0.30, 1.25 * k); FU.uGain.value *= 1 + 1.4 * k; }
-+          FU.uWhite.value = Math.pow(brSm(T.white, T.cut - 0.06, t), 1.7);
++          FU.uWhite.value = Math.pow(brSm(T.white + 0.42, T.cut - 0.05, t), 1.6);
 +          /* the engine's own lens: in the room it goes where the road goes; past the glass it waits in the empty sky over the hotel, so nothing of the world is drawn under what covers it */
 +          if (!inside) { eW.copy(pS).applyMatrix4(G); aW.copy(aS).applyMatrix4(G); f1Aim([eW.x, eW.y, eW.z], [aW.x, aW.y, aW.z], ro); }
 +          else { eW.set(0, 0, 0).applyMatrix4(G); yaw.position.set(eW.x, 420, eW.z); yaw.rotation.y = 0; pitch.rotation.x = 1.35; camera.rotation.z = 0; }
@@ -326,7 +329,7 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +    FILMSAPI.films.bridge = picBridge;                                   // (asked for by y_zbridge.js alone, and only when its switch is on)
 diff -ruN base/y_zbridge.js bridge/parts/y_zbridge.js
 --- base/y_zbridge.js	1970-01-01 00:00:00.000000000 +0000
-+++ bridge/parts/y_zbridge.js	2026-12-23 14:16:43.343628020 +0000
++++ bridge/parts/y_zbridge.js	2026-12-23 14:28:30.580079513 +0000
 @@ -0,0 +1,48 @@
 +  /* ================================================================ THE BRIDGE INTO SEASON 2, "THROUGH THE MIRROR" (masters/v33.0/parts/y_zbridge.js: its clock, its words, its cues and its switch; its picture:
 +     c_zzbridge.js). Chad, 22 Dec 2026 (R121): "The ending credits scene, i think take that out and keep it safe somewhere first. I want the player to go straight into season 2. And we will
@@ -347,7 +350,7 @@ diff -ruN base/y_zbridge.js bridge/parts/y_zbridge.js
 +    tr(0, T.end, (k, t) => F.frame(t), rawK);
 +    fade(1.3, 4.0, 1, 0);                                                // out of the last card's black, into the first light on a mirror
 +    fade(T.burn + 0.02, T.burn + 0.24, 0, 1);                            // the fire goes out: nothing at all, for a breath
-+    fade(T.burn + 1.05, T.burn + 2.3, 1, 0);
++    fade(T.burn + 0.55, T.burn + 1.5, 1, 0);
 +    fade(T.cut, T.cut + 0.02, 0, 1);                                     // white to black in one step, on the bell
 +    /* the world's sound closes as the glass does: heard through it, then under it, then let go as the first pane comes */
 +    tr(0, T.end, (k, t) => { const K = api.kit; if (!K || !K.hush) return; const u = t < T.cross - 0.25 ? 0 : t < T.cross + 0.15 ? (t - T.cross + 0.25) / 0.4 : t < T.first - 0.6 ? 1 - 0.55 * (t - T.cross - 0.15) / (T.first - 0.75 - T.cross) : t < T.first + 2.2 ? 0.45 * (1 - (t - T.first + 0.6) / 2.8) : 0; K.hush(Math.max(0, u) * 0.92, { secs: 0, hz: 320 }); }, rawK);

@@ -12,7 +12,7 @@ diff -ruN base/a_head.js above/parts/a_head.js
      /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
 diff -ruN base/b_world.js above/parts/b_world.js
 --- base/b_world.js	2026-12-23 14:00:14.472841354 +0000
-+++ above/parts/b_world.js	2026-12-23 14:19:23.149231508 +0000
++++ above/parts/b_world.js	2026-12-23 14:25:38.217974005 +0000
 @@ -52,6 +52,7 @@
    /* the models of the game the places stand (each declared with its reason: v17.4). None yet: the hotel's own things are
       made for it (M4: the plan's 6.2) */
@@ -30,7 +30,15 @@ diff -ruN base/b_world.js above/parts/b_world.js
          S.im.instanceMatrix.needsUpdate = true; }
      }
  
-@@ -2562,6 +2563,9 @@
+@@ -2478,6 +2479,7 @@
+        Their haze is the street's own fog, read each frame: a wall fades as the street's own walls do, a LIGHT carries several
+        times further (as a lit window does through haze), all of it thinner higher up. Linear colours drawn with no tone
+        mapping, so what they fade into is the fog's colour exactly, in the picture and in a mirror alike. */
++    const ABOVE55 = { g: null, m: null, lamps: [], pools: [], standing: [], houses: 0 };                          // (what is drawn from a room only: b_worldu_above.js)
+     const CARS55 = { sets: [], c: new THREE.Color(), m: new THREE.Matrix4() };            // (R153: the bodies of the cars seen from a room, each set an instanced mesh and its cars)
+     const CITYK = { haze: new THREE.Color(0x5a4842), k: new THREE.Vector4(0.0125, 0.0016, 0, 1), g: new THREE.Vector4(GY_ROAD, 1, 0, 0), pts: [], v2: new THREE.Vector2(), sky: null, hz: new THREE.Vector4(0, 0, 0, 0) };
+     /* THE SKY BEHIND THEM (the second cut: faded into the fog's one colour, every tower stood paler than the dark sky over it, a
+@@ -2562,6 +2564,9 @@
        '    vec2 tcl = vec2(floor(rp.x / 2.7), step(0.0, vCityL.z)); float th = cityH(tcl + vec2(seed * 3.0, 1.0));',
        '    vec3 tcol = mix(vec3(0.33, 0.34, 0.36), vec3(0.36, 0.20, 0.12), step(0.55, th)) * (0.65 + 0.55 * cityH(tcl * 1.7 + 4.0));',
        '    float ribs = mix(1.0, 0.78 + 0.22 * step(0.5, fract(rp.x / 0.24)), 1.0 - clamp((rpx.x - 0.05) / 0.07, 0.0, 1.0));',
@@ -40,7 +48,7 @@ diff -ruN base/b_world.js above/parts/b_world.js
        '    float ridge = tin * (1.0 - smoothstep(0.1, 0.22 + rm, abs(vCityL.z)));',
        '    rc = mix(rc, tcol * ribs * (1.0 + 0.5 * ridge), tin);',
        '    float par = (1.0 - smoothstep(0.22, 0.34 + rm, rim)) * bare;',
-@@ -2825,7 +2829,7 @@
+@@ -2825,7 +2830,7 @@
         number of road lengths in the clock's 1,000 s, so the clock coming round moves nothing */
      function cityTraffic(parent, cars, len, name) {
        const pos = [], col = [], at = [];
@@ -49,7 +57,7 @@ diff -ruN base/b_world.js above/parts/b_world.js
          pos.push(dx * dir, GY_ROAD + 0.75, z + dz); col.push(c[0], c[1], c[2]); at.push(Math.round(v * 1000 / len) * len / 1000 * dir, x0, dx > 0 ? 0.55 : 0.38); }
        const g = new THREE.BufferGeometry(); owned.push(g);
        g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aC', new THREE.Float32BufferAttribute(col, 3)); g.setAttribute('aT', new THREE.Float32BufferAttribute(at, 3));
-@@ -3261,6 +3265,7 @@
+@@ -3261,6 +3266,7 @@
          const c = { mart: [0.92, 0.97, 1.0], pharm: [0.62, 1.0, 0.80], lobby: [0.75, 0.52, 0.28], noodle: [0.80, 0.62, 0.40] }[o.kind]; if (c) { STREETGLOW.push({ f, x: cx, w: (u1 - u0) / 2 - 0.2, c }); WALL55.shops.push({ f, x: cx, w: (u1 - u0) / 2, c }); }
          /* a hanging sign on two units in three, never two of a kind near each other */
          const h = h1c(i * 3.7 + seed); if (h < 0.66 || i - last > 2) { last = i; hung = (hung + 1 + ((h * 97) | 0) % 4) % 16; hangSign(u0 + (h < 0.33 ? 0.35 : u1 - u0 - 0.35), zf, f, base + SHOPH.gf + 0.15 + (h1c(i * 1.3 + seed) > 0.5 ? 0.9 : 0), hung, h1c(i * 9.1 + seed) < 0.3 ? 0.78 : 1); } });
@@ -57,7 +65,7 @@ diff -ruN base/b_world.js above/parts/b_world.js
        return units;
      }
      /* the far side, opposite the porch, as the picture has it: a motorcycle shop's shutter, the mini mart, the gold shop,
-@@ -3933,6 +3938,7 @@
+@@ -3933,6 +3939,7 @@
        { const R2 = rng(55394), lows = towers.filter(b => b.y === GY_DRIVE && !b.ry && Math.hypot(b.x - LOB.x, b.z - ST.porch) < 240)
            .map(b => Object.assign({}, b, { h: 10.5 + 8.5 * R2(), seed: R2(), crown: 0, lit: 0.08 + R2() * 0.2, tone: R2() * 0.6, cap: 0, tierTop: 0 }));
          { const more = []; for (const b of lows) { b.front = ((b.seed * 977.3) % 1) < 0.5 ? 3 : 4; b.back = 7 - b.front; cityDress(b, more, roofU); } for (const b of more) lows.push(b); }      // (R137) their roofs' things too
@@ -65,7 +73,7 @@ diff -ruN base/b_world.js above/parts/b_world.js
          if (lows.length) UPONLY.push(cityBlocks(gLs, lows, "the city's low roofs, seen from a room")); WORLD_CITY.lows = lows.length;
          if (roofU.tanks.length) UPONLY.push(cityBlocks(gLs, roofU.tanks, "the low roofs' water tanks, seen from a room", cityTankGeo()));
          if (roofU.tins.length) UPONLY.push(cityBlocks(gLs, roofU.tins, "the low roofs' tin roofs, seen from a room", cityRoofGeo())); }
-@@ -3940,14 +3946,18 @@
+@@ -3940,14 +3947,18 @@
        cityFloor(gLs, LOB.x, GY_ROAD - 0.35, CZ, 3400, [CZ, 38], "the city's floor of lights");
        /* from a room: the built lamps as lights, and the traffic's */
        UPONLY.push(cityLamps(gLs, LAMPS55.map(p => [p[0], p[1], p[2], 1.1, 1.0, 0.5, 0.16, 0, 0]), "the street's own lamps, seen from a room"));
@@ -87,7 +95,7 @@ diff -ruN base/b_world.js above/parts/b_world.js
            for (const key of ['w55carup', 'w55suvup']) { const mine = L.filter(c => c.key === key); if (!mine.length) continue;
              many(key, mine.map(c => ({ x: 0, y: GY_ROAD, z: c.z, ry: c.dir > 0 ? -Math.PI / 2 : Math.PI / 2 })), gLs, 0.3, (made) => { for (const im of made) {
                im.name = "the traffic's bodies, seen from a room"; im.visible = false; im.frustumCulled = false; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-@@ -3960,6 +3970,7 @@
+@@ -3960,6 +3971,7 @@
            runX(X0, X1, (a, b) => boxW(mLine, (a + b) / 2, ty + 0.2, tz + Math.sign(tz - ST.rail) * 1.28, b - a, 0.16, 0.12, SIDES)); }
          runX(X0, X1, (a, b) => boxW(mConcrete, (a + b) / 2, ty + 0.13, ST.rail, b - a, 0.26, 0.7, SIDES)); }
        flush(gLs);
@@ -97,8 +105,8 @@ diff -ruN base/b_world.js above/parts/b_world.js
        cityMist(gLs, LOB.x - 90, 150, CZ + 450, 2600, 330, 0.77, 0.32, "the city's mist, before the far towers");
 diff -ruN base/b_worldu_above.js above/parts/b_worldu_above.js
 --- base/b_worldu_above.js	1970-01-01 00:00:00.000000000 +0000
-+++ above/parts/b_worldu_above.js	2026-12-23 14:19:23.153008190 +0000
-@@ -0,0 +1,192 @@
++++ above/parts/b_worldu_above.js	2026-12-23 14:25:38.125253798 +0000
+@@ -0,0 +1,191 @@
 +    /* ================================================================ THE STREET AND THE CITY, SEEN FROM THE ROOMS' WINDOWS (23 Dec 2026, R153: "The streets is still too empty
 +       looking, both on ground and the top down view, the buildings are too basic looking, come on do better?"; R156: "You didnt even improve the buildings itself."; R137).
 +       READ FIRST in full-size pictures from both floors: from the ninth floor the two rows were lines of parapets with a black hole behind each (they are fronts only: the street never
@@ -110,7 +118,6 @@ diff -ruN base/b_worldu_above.js above/parts/b_worldu_above.js
 +                     cars left for the night, a big rain tree here and there (episode 5 chapter 4's far one: a real model)
 +         aboveYard:  the hotel's own yard under the twelfth floor: its wall and gate, the staff's cars, the kitchen's lit door and its vents, the condensers, sheets on the lines
 +         aboveRoad:  a bus and two tuk-tuks among the cars, the noodle carts and the parked motorbikes (light bodies: the street's own are drawn from the street only) */
-+    const ABOVE55 = { g: null, tris: 0, houses: 0 };
 +    function aboveMats() {
 +      if (ABOVE55.m) return ABOVE55.m;
 +      /* a flat concrete roof, 9 m of it: screed in bays, tar patches, water stains, the damp left in its low places */
