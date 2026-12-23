@@ -403,6 +403,9 @@ def main():
         i = args.index('--out'); out = os.path.abspath(args[i + 1]); del args[i:i + 2]
     text, parts, rows = assemble(skip)
     node_check(text)
+    # (R159, 23 Dec 2026) no code swallowed by a comment laid in the middle of its line: caught here, the moment it is written, and again by the build
+    r = subprocess.run(['node', os.path.join(ROOT, 'tools/swallowscan.mjs')] + [os.path.join(PARTS_DIR, p) for p in parts], capture_output=True, text=True)
+    if r.returncode: die('code swallowed by a comment:\n' + r.stdout)
     by = {}
     for r in rows: by[r['who']] = by.get(r['who'], 0) + 1
     say = '%d parts, %d lines of code, %d spoken lines (%s; %d measured, %d chants), sha1 %s' % (
