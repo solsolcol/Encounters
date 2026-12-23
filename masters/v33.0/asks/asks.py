@@ -166,6 +166,7 @@ A = {
  160: [('Every agent\'s code and work reviewed', 'rule', 'each patch read line by line, its pictures opened full size and taken again on the merged game, its numbers run again; what does not pass goes back')],
  161: [('No name, label or code clashes, like those of the past', 'open', 'a check of every kind of name in the game, run over each agent\'s work before it goes in and over the whole game before each build')],
  162: [('Zavier\'s eyes made right from the side as well', 'open', 'a real shape under the paint: a round eye, a lid standing over it, lashes coming forward, the outer corner set back')],
+ 163: [('The opening\'s title without "Master Z\'s": just "Encounters"', 'now', '')],
 }
 LEFT = [('Small camera steps in the endings', 'the largest, in every ending, is mended (live in 157); 66 small ones left to look at', 'open'), ('The hotel lit with its real light', 'the lobby, lift, corridor and rooms; made, not yet judged', 'open'), ('Food stalls and motorbikes near the taxi', '', 'open'), ('The visions filmed like the rest', 'the three glimpses', 'open'),
         ('Zavier\'s open eyes taller', 'R136', 'open'), ('The street and the view down from the windows improved further; the buildings less basic', 'R137', 'open'), ('The films other than the opening photographed with the new street', 'under way', 'open'), ('A full bug test and debug of the whole finale', 'after everything above it', 'open'), ('Season 2 started', 'after you pick the bridge', 'open'),
