@@ -133,13 +133,14 @@ A = {
  133: [('The dark arc standing over her closed lid', 'live', '160: the arc was a small wall of skin under her brow; the closed eye now comes forward onto one smooth surface')],
  134: [('Research how eyelids are done instead of brute forcing', 'live', '160: looked up and written down with sources, real closed eyes studied, the lid made to that; kept as a standing rule')],
  135: [('Search GitHub too', 'live', '160: public projects searched; what fits is in the same note')],
+ 136: [('Zavier\'s open eyes taller: they look very small now', 'open', 'being measured: what made them smaller since the eyes\' build (160), then opened by that measure')],
 }
 LEFT = [('Small camera steps in the endings', 'the largest, in every ending, is mended (live in 157); 66 small ones left to look at', 'open'), ('The hotel lit with its real light', 'the lobby, lift, corridor and rooms; made, not yet judged', 'open'), ('Food stalls and motorbikes near the taxi', '', 'open'), ('The visions filmed like the rest', 'the three glimpses', 'open'),
         ('The Bangkok street built out further, its horizon full', 'built as 162, waiting to go live; the films other than the opening still to photograph', 'now'), ('The street from the room windows made real', 'built as 162, waiting to go live', 'now'), ('A full bug test and debug of the whole finale', 'after everything above it', 'open'), ('Season 2 started', 'after you pick the bridge', 'open'),
         ('A 4 second hitch as you get control in his room', '', 'open'), ('The full set of checks on the live build', '', 'open'), ('The animation library brought up to date', '', 'open'),
         ('The HUD\'s own checks finished', 'from the café chapter', 'open'), ('Darren\'s hands checked while he is taken', 'from the café chapter', 'open'), ('The last look along the hospital road', 'from the tree chapter', 'open'),
         ('The bridge into season 2', 'coming to you as choices to tap', 'you'), ('Whether the opening still pauses on your phone', 'build 157 is live; if it does, one screenshot of the ?diag page right after: it lists every long frame', 'you'), ('DON\'T MOVE tried on your own phone', '', 'you'), ('Your ear on the music and voices', '', 'you')]
-WHEN = {13: '20 Dec', 32: '21 Dec', 69: '22 Dec'}
+WHEN = {13: '20 Dec', 32: '21 Dec', 69: '22 Dec', 136: '23 Dec'}
 plan = open(R + 'docs/V33.0-E5C5-PLAN.md', encoding='utf-8').read(); W = {}
 for l in plan.split('\n'):
     m = re.match(r'\| R(\d+) \| (.*)$', l)
