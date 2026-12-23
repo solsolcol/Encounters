@@ -237,7 +237,7 @@
         runX(LOB.x - 300, LOB.x + 300, (a, b) => { for (const f of [-1, 1]) { boxW(mGalv, (a + b) / 2, 10.93, zr + f * 3.72, b - a, 0.09, 0.3, 1 | 2 | 32); bar(mGalv, [a, 10.86, zr + f * 2.86], [b, 10.86, zr + f * 2.86], 0.075, 6); } });
         for (let x = LOB.x - 293.75; x <= LOB.x + 294; x += 12.5) for (const f of [-1, 1]) { boxW(mSteelDark, x, 10.985, zr + f * 3.2, 1.3, 0.09, 0.16, 63 & ~16); boxW(mTube, x, 10.93, zr + f * 3.2, 1.2, 0.03, 0.09, 1 | 2 | 32);
           if (Math.abs(x - LOB.x) < 140) for (const dx of [-0.5, 0.5]) bar(mGalv, [x + dx, 11.0, zr + f * 3.72], [x + dx, 11.27, zr + f * 3.72], 0.012, 4);
-          if (Math.abs(x - LOB.x) < 215) L.push([x, my + 0.004, zr + f * 1.1, 3.2, 0, 0, 0, 0, -0.85, 0.045, 0.054, 0.060], [x, GY_ROAD + 0.0065, zr + f * 3.6, 2.8, 0, 0, 0, 0, -1.4, 0.016, 0.019, 0.021]); }
+          if (Math.abs(x - LOB.x) < 215) L.push([x, my + 0.004, zr + f * 0.9, 5.0, 0, 0, 0, 0, -1.1, 0.026, 0.031, 0.034], [x, GY_ROAD + 0.0065, zr + f * 4.2, 5.2, 0, 0, 0, 0, -2.1, 0.013, 0.0155, 0.017]); }       // (a lamp eleven metres up throws a wide soft light: narrower and stronger they were a row of pale ovals from a room)
       }
     }
     /* the road's words on one sheet (w55road: masters/v33.0/props/road.py): the direction board, two street name plates, the hotel's blade sign; its material unseen until it lands */

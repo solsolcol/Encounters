@@ -538,7 +538,7 @@
       mapCaught: 'You grabbed her arm.', mapFell: 'She fell and hurt her wrist.',
       mapHelloNote: 'It heard you. The banging came to your wall.',
       /* (R33, the AAA pass's E1, F3 and F4: the opening's titles over Bangkok at night; the season's close at dawn, its credits rolling) */
-      titleSeries: 'Master Z\'s Encounters',
+      titleSeries: 'Encounters',      // (R163, 23 Dec 2026: "Remove master z's")
       titleSeason: 'Season 1 Finale',
       credSeason: 'Season 1',
       credEpisodes: 'The season',
@@ -5921,7 +5921,7 @@
       '  float d = distance(vCityW, cameraPosition);',
       '  if (uCityHaze.a > 0.5 && d > 168.0) discard;',
       '  float hk = mix(1.0, 0.55, clamp((vCityW.y - uCityG.x) / 180.0, 0.0, 1.0));',
-      '  float fs = 1.0 - exp(-pow(d * uCityK.x * hk, 2.0));',
+      '  float fs = 1.0 - exp(-pow(d * uCityK.x * hk * (1.0 - 0.24 * uCityHaze.a), 2.0));',
       '  float fl = exp(-pow(d * uCityK.y * hk, 2.0));',
       '  float up = uCityHaze.a * smoothstep(100.0, 165.0, d); fs = max(fs, up); fl *= 1.0 - up;',
       '  vec3 sky = citySky(vCityW);',
@@ -6015,7 +6015,7 @@
       '  float fr = cityH(vec2(cell.y + 0.5, seed * 53.0 + fid));',
       '  float offOn = step(fr, lit * 0.5) * step(r, 0.9) + step(lit * 0.5, fr) * step(r, lit * 0.1);',
       '  float on = mix(step(r, lit), min(offOn, 1.0), office);',
-      '  float core = (office < 0.5 && fract(seed * 31.7) < 0.45 && abs(cell.x - floor(fw / bw * (0.25 + 0.5 * fract(seed * 2.3)))) < 0.5) ? 1.0 : 0.0;',
+      '  float core = (office < 0.5 && H > 12.5 && fract(seed * 31.7) < 0.45 && abs(cell.x - floor(fw / bw * (0.25 + 0.5 * fract(seed * 2.3)))) < 0.5) ? 1.0 : 0.0;',
       '  on *= step(y, H - fh * 1.2);',
       '  float tj = cityH(cell * 1.7 + vec2(3.3, seed * 17.0));',
       '  vec3 wc = mix(vec3(1.0, 0.56, 0.22), vec3(0.62, 0.80, 1.0), clamp(vCityI.z + (tj - 0.5) * 0.8, 0.0, 1.0));',
@@ -6079,7 +6079,7 @@
       '    em += fc * fa * faLit * 0.30 * gly;',
       '    float lob = (office + condo) * front * cityB(f, vec4(0.04, 0.03, 0.96, 0.84), e2);',
       '    wallc = mix(wallc, sky * 0.10, lob);',
-      '    em += vec3(1.0, 0.8, 0.55) * lob * step(abs(u), fw * 0.22) * 0.32;',
+      '    em += vec3(1.0, 0.8, 0.55) * lob * step(abs(u), fw * 0.22) * 0.32 * mix(1.0, (0.45 + 0.65 * smoothstep(0.0, 0.75, f.y)) * (0.25 + 0.75 * step(0.045, abs(fract(f.x * 3.0) - 0.5))) * (0.3 + 0.7 * step(0.02, abs(f.y - 0.62))), fine);',
       '  }',
       '  float lu = (u + fw * 0.5) / 16.0, li = floor(lu);',
       '  float lon = step(cityH(vec2(li + seed * 13.0, fid * 7.0)), 0.40) * (1.0 - office) * (1.0 - small);',
@@ -6099,7 +6099,7 @@
       '  wallc += alb * vec3(1.0, 0.8, 0.55) * step(0.5, vCityJ.w) * exp(-y / 6.0) * 0.15 * wg;',
       '  vec3 avgW = paint * lightW * 0.85 + alb * vec3(0.62, 0.78, 0.86) * 0.05 * corr * wg;',
       '  float nw = fine * norm;',                                                                          // (R137, R153: near, a lit window is a room; far, its average, as before)
-      '  if (nw > 0.001 && on > 0.5) {',
+      '  if (nw > 0.001 && max(on, core) > 0.5) {',
       '    vec2 wa = mix(mix(sty < 0.3 ? vec2(0.18, 0.82) : (sty < 0.6 ? vec2(0.265, 0.735) : vec2(0.12, 0.88)), vec2(0.06, 0.94), office), vec2(0.14, 0.86), condo);',
       '    vec2 wb = mix(mix(sty > 0.8 ? vec2(0.47, 0.87) : vec2(0.39, 0.81), vec2(0.34, 0.86), office), vec2(0.10, 0.86), condo);',
       '    vec2 w1 = vec2((f.x - wa.x) / (wa.y - wa.x), (f.y - wb.x) / (wb.y - wb.x)), pw = vec2(px.x / (wa.y - wa.x), px.y / (wb.y - wb.x)) * 0.8 + 0.006;',
@@ -6119,6 +6119,10 @@
       '    lk = mix(lk, vec3(mix(0.42, 1.0, smoothstep(0.1, 0.95, w1.y))) * (1.0 - 0.55 * dk * step(0.4, h3)) + vec3(1.3) * cityB(vec2(fract(w1.x * 2.0), w1.y), vec4(0.2, 0.86, 0.8, 0.92), pw * vec2(2.0, 1.0)), office);',
       /* its frame: a bar up the middle, on some a rail across */
       '    float bars = max(cityX(w1.x, 0.485, 0.515, pw.x), step(0.5, h2) * cityX(w1.y, 0.70, 0.725, pw.y)); lk *= 1.0 - 0.82 * bars * (1.0 - 0.5 * condo);',
+      '    vec2 bq = fract(w1 * vec2(6.0, 5.0)); float blk = step(0.13, bq.x) * step(0.13, bq.y) * (0.72 + 0.28 * cityH(floor(w1 * vec2(6.0, 5.0)) + cell * 3.0));',
+      '    float sdir = mod(cell.y, 2.0) < 0.5 ? w1.x : 1.0 - w1.x, flt = 1.0 - smoothstep(0.055, 0.075 + pw.y, abs(w1.y - 0.10 - 0.62 * sdir));',
+      '    vec3 stair = vec3(mix(0.50, 1.05, smoothstep(0.0, 1.0, w1.y))) * (fract(seed * 77.0) < 0.5 ? mix(0.75, 0.45 + 0.62 * blk, cityF(pw.x, 6.0)) : (1.0 - 0.62 * flt) * (1.0 - 0.82 * bars));',
+      '    lk = mix(lk, stair, core * (1.0 - on));',
       '    wc *= mix(vec3(1.0), lk * 1.18, nw);',
       '  }',
       /* somebody's television in a dark room, one window in twenty-five of a home */
@@ -7981,7 +7985,7 @@
         runX(LOB.x - 300, LOB.x + 300, (a, b) => { for (const f of [-1, 1]) { boxW(mGalv, (a + b) / 2, 10.93, zr + f * 3.72, b - a, 0.09, 0.3, 1 | 2 | 32); bar(mGalv, [a, 10.86, zr + f * 2.86], [b, 10.86, zr + f * 2.86], 0.075, 6); } });
         for (let x = LOB.x - 293.75; x <= LOB.x + 294; x += 12.5) for (const f of [-1, 1]) { boxW(mSteelDark, x, 10.985, zr + f * 3.2, 1.3, 0.09, 0.16, 63 & ~16); boxW(mTube, x, 10.93, zr + f * 3.2, 1.2, 0.03, 0.09, 1 | 2 | 32);
           if (Math.abs(x - LOB.x) < 140) for (const dx of [-0.5, 0.5]) bar(mGalv, [x + dx, 11.0, zr + f * 3.72], [x + dx, 11.27, zr + f * 3.72], 0.012, 4);
-          if (Math.abs(x - LOB.x) < 215) L.push([x, my + 0.004, zr + f * 1.1, 3.2, 0, 0, 0, 0, -0.85, 0.045, 0.054, 0.060], [x, GY_ROAD + 0.0065, zr + f * 3.6, 2.8, 0, 0, 0, 0, -1.4, 0.016, 0.019, 0.021]); }
+          if (Math.abs(x - LOB.x) < 215) L.push([x, my + 0.004, zr + f * 0.9, 5.0, 0, 0, 0, 0, -1.1, 0.026, 0.031, 0.034], [x, GY_ROAD + 0.0065, zr + f * 4.2, 5.2, 0, 0, 0, 0, -2.1, 0.013, 0.0155, 0.017]); }       // (a lamp eleven metres up throws a wide soft light: narrower and stronger they were a row of pale ovals from a room)
       }
     }
     /* the road's words on one sheet (w55road: masters/v33.0/props/road.py): the direction board, two street name plates, the hotel's blade sign; its material unseen until it lands */
@@ -14609,7 +14613,7 @@
      doors; his door opening; play begins in his room, on its light */
   const TITLES55 = 4.6;
   const OP55 = (() => {
-    /* (R33's E1) THE TITLES first: the street at night under "Master Z's Encounters · Season 1 Finale" on the finale's theme, TITLES55 seconds before he begins.
+    /* (R33's E1) THE TITLES first: the street at night under "Encounters · Season 1 Finale" (R163: "Remove master z's") on the finale's theme, TITLES55 seconds before he begins.
        (R14: the talk of sleeping, snoring and the carpet is out; R55 to R57: nothing made up of who they were before tonight.)
        (R68 to R97, 21 and 22 Dec 2026: "Overall the dialogues seem too cut and short. In real life people dont speak like that, and it seems to jump through alot of missing
        context"; "You can vary between wide shots, close ups ... showing both characters from a distance") THE ARRIVAL, said whole and shot as a film (c_yfilm.js picOpen):

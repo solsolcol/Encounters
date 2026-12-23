@@ -324,7 +324,7 @@
       mapCaught: 'You grabbed her arm.', mapFell: 'She fell and hurt her wrist.',
       mapHelloNote: 'It heard you. The banging came to your wall.',
       /* (R33, the AAA pass's E1, F3 and F4: the opening's titles over Bangkok at night; the season's close at dawn, its credits rolling) */
-      titleSeries: 'Master Z\'s Encounters',
+      titleSeries: 'Encounters',      // (R163, 23 Dec 2026: "Remove master z's")
       titleSeason: 'Season 1 Finale',
       credSeason: 'Season 1',
       credEpisodes: 'The season',

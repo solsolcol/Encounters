@@ -8,7 +8,7 @@
      doors; his door opening; play begins in his room, on its light */
   const TITLES55 = 4.6;
   const OP55 = (() => {
-    /* (R33's E1) THE TITLES first: the street at night under "Master Z's Encounters · Season 1 Finale" on the finale's theme, TITLES55 seconds before he begins.
+    /* (R33's E1) THE TITLES first: the street at night under "Encounters · Season 1 Finale" (R163: "Remove master z's") on the finale's theme, TITLES55 seconds before he begins.
        (R14: the talk of sleeping, snoring and the carpet is out; R55 to R57: nothing made up of who they were before tonight.)
        (R68 to R97, 21 and 22 Dec 2026: "Overall the dialogues seem too cut and short. In real life people dont speak like that, and it seems to jump through alot of missing
        context"; "You can vary between wide shots, close ups ... showing both characters from a distance") THE ARRIVAL, said whole and shot as a film (c_yfilm.js picOpen):
