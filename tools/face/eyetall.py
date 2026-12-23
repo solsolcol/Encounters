@@ -34,12 +34,21 @@
 #     (the white is drawn out, never the iris); the skin past each corner makes room over the next 5 times as far, so nothing there is pressed by more than three tenths; and over
 #     and under the eye the move runs out to nothing within TALLWFALL mm, so the brow and the cheek stay where they are. The tool's points for the eye's corners and both lids go
 #     out with the paint (out <lm3d>), so facerig.py finds the lids, the lashes and the look's slide on the wider eye. Nothing of the shape is moved for it.
-#   env: TALLWIDE mm (0: none; the outer corner) TALLWIDEIN mm (0; the inner corner) TALLWFALL mm (4.5) TALLSHADE (0.26) TALLREACH mm (0.75: how far under the edge the top shade runs before it is a third of itself) TALLLID (0: none) TALLLIDR mm (1.0: where it is a third of itself) TALLLOW (0.2) TALLBAND mm (1.8) TALLRUN mm (2.0) TALLFOOT mm (0.7) TALLCHECK=1 (more of the measures printed)
+#     THE UPPER EDGE AN ALMOND'S (R151, the same day: "The round curve of the eye should be more almond like and eased over the entire curvature of the eye"). The generator
+#     painted the lid as a low round dome over the iris; R136's lift was an arch laid on top of that dome, so the edge stayed a round bump over the iris with nearly straight
+#     sides down to the corners, and the widening drew those sides out longer. MEASURED (the opening's height every tenth of the eye's width): over the iris the edge was
+#     an arc of 7 mm radius, all but the iris's own (6.15: the lid lay round the iris like a cap), and straighter outside it; one even arc from corner to corner over
+#     this eye is of 12.6 mm radius. TALLALMOND (0: none; 1: wholly): the upper edge is ONE even curve from corner to corner AS THE EYE WILL STAND AFTER THE WIDENING, on
+#     the line between the corners: 4w(1-w) to the power TALLALMQ (1: an even arc, the same bend all the way; more: sharper at the corners), its highest point
+#     TALLALMPEAK of the way from the INNER corner (0.46: a little to the nose's side of the middle, as an eye's is), at the height the edge already has over the iris.
+#     It only ever raises the edge (the old painted edge is the least it can be): what it shows more of is the white over the iris's shoulders, laid as above.
+#   env: TALLALMOND (0) TALLALMPEAK (0.46) TALLALMQ (1.0) TALLWIDE mm (0: none; the outer corner) TALLWIDEIN mm (0; the inner corner) TALLWFALL mm (4.5) TALLSHADE (0.26) TALLREACH mm (0.75: how far under the edge the top shade runs before it is a third of itself) TALLLID (0: none) TALLLIDR mm (1.0: where it is a third of itself) TALLLOW (0.2) TALLBAND mm (1.8) TALLRUN mm (2.0) TALLFOOT mm (0.7) TALLCHECK=1 (more of the measures printed)
 import sys, os, numpy as np, cv2
 from scipy import ndimage as ndi
 from scipy.optimize import least_squares
 D = np.load(sys.argv[1], allow_pickle=True); LM = np.load(sys.argv[2]).copy(); tex = cv2.imread(sys.argv[3]).astype(np.float32); SC = float(sys.argv[7]); LIFT = float(sys.argv[8]) / 1000; dbg = sys.argv[9] if len(sys.argv) > 9 else None
 STOP = float(os.environ.get('TALLSHADE', '0.26')); SLOW = float(os.environ.get('TALLLOW', '0.2')); BAND = float(os.environ.get('TALLBAND', '1.8')) / 1000
+ALM = float(os.environ.get('TALLALMOND', '0')); ALMPEAK = float(os.environ.get('TALLALMPEAK', '0.46')); ALMQ = float(os.environ.get('TALLALMQ', '1.0'))
 WIDEO = float(os.environ.get('TALLWIDE', '0')) / 1000; WIDEI = float(os.environ.get('TALLWIDEIN', '0')) / 1000; WFALL = float(os.environ.get('TALLWFALL', '4.5')) / 1000
 REACH = float(os.environ.get('TALLREACH', '0.75')) / 1000; LIDK = float(os.environ.get('TALLLID', '0')); LIDR = float(os.environ.get('TALLLIDR', '1.0')) / 1000; RUN = float(os.environ.get('TALLRUN', '2.0')) / 1000; FOOT = float(os.environ.get('TALLFOOT', '0.7')) / 1000; CHK = bool(os.environ.get('TALLCHECK'))
 P = SC * (D['pos'].astype(float) + np.array([0, 1, 0])); ix = D['ix']; uv = D['uv'].astype(float); H, W = tex.shape[:2]; PX = 0.00006
@@ -121,7 +130,20 @@ def paint(M):
     dI = np.hypot(GX - cx, GY - cy); dN = np.hypot(GX - nx, GY - ny)
     # the new upper edge: up by what this eye lacks at its iris, to nothing at both painted corners; never so high that less than 1.7 mm of the iris's top stays under the lid
     uu = np.clip((gxs - xa) / (xb - xa), 0, 1); arch = np.sin(np.pi * uu) ** 1.25; L1 = (Ht - (R[c2] - B[c2])) / max(arch[c2], 0.5); R2 = R + L1 * arch
-    R2 = np.where(np.abs(gxs - nx) < rs * 0.55, np.minimum(R2, np.maximum(ny + rs - 0.0017, R)), R2); R2 = ndi.gaussian_filter1d(np.maximum(R2, R), 0.0003 / PX, mode='nearest'); lift = (R2 - R) * ((gxs >= xa) & (gxs <= xb)); R2g = R2[None, :]
+    R2 = np.where(np.abs(gxs - nx) < rs * 0.55, np.minimum(R2, np.maximum(ny + rs - 0.0017, R)), R2); R2a = R2
+    # (R143) how far the finished paint will be drawn out sideways at each place (nothing of the iris; the corners by dLo and dHi): said here, before the edge is shaped
+    dLo, dHi = (WIDEO, WIDEI) if E['inner'] > 0 else (WIDEI, WIDEO); aLo, aHi = nx - rs - 0.0003, nx + rs + 0.0003
+    def one(s_, c_, d_, room):                          # how far the paint s_ metres out from the iris's side goes: c_ the corner's own distance, d_ what the corner goes out by
+        if d_ <= 0: return np.zeros_like(s_)
+        run = min(max(0.004, 5 * d_), room - c_ - 0.0015); t_ = np.clip(s_ / c_, 0, 1)
+        return d_ * np.where(s_ <= c_, t_ ** 1.25, np.where(s_ <= c_ + 0.0005, 1.0, 1 - smo((s_ - c_ - 0.0005) / run)))
+    dispx = lambda x_: one(x_ - aHi, xb - aHi, dHi, gxs[-1] - aHi) - one(aLo - x_, aLo - xa, dLo, aLo - gxs[0])
+    if ALM > 0:                                         # (R151) one even curve from corner to corner as the eye will stand, at the height the edge has over the iris
+        u2 = np.clip((gxs + dispx(gxs) - (xa - dLo)) / ((xb + dHi) - (xa - dLo)), 0, 1); yA, yB = 0.5 * (R[ia] + B[ia]), 0.5 * (R[ib] + B[ib]); yc = yA + (yB - yA) * u2
+        pk = ALMPEAK if E['inner'] < 0 else 1 - ALMPEAK; w_ = u2 ** (np.log(0.5) / np.log(pk)); sh_ = (4 * w_ * (1 - w_)) ** ALMQ
+        A_ = yc + (R2[c2] - yc[c2]) / max(float(sh_[c2]), 0.5) * sh_; R2 = R2 + ALM * (np.maximum(A_, R) - R2)
+    if CHK: print('eye', e, ': the opening\'s height across the eye, mm, a tenth of its width apart from its low-x corner: as it was shaped', ' '.join('%.1f' % ((R2a[int(ia + (ib - ia) * q_)] - B[int(ia + (ib - ia) * q_)]) * 1000) for q_ in np.arange(0.1, 0.95, 0.1)), '; now', ' '.join('%.1f' % ((max(R2[int(ia + (ib - ia) * q_)], R[int(ia + (ib - ia) * q_)]) - B[int(ia + (ib - ia) * q_)]) * 1000) for q_ in np.arange(0.1, 0.95, 0.1)))
+    R2 = ndi.gaussian_filter1d(np.maximum(R2, R), 0.0003 / PX, mode='nearest'); lift = (R2 - R) * ((gxs >= xa) & (gxs <= xb)); R2g = R2[None, :]
     # the iris whole, where it stands now: what is painted and lit kept; the rest its own lower half over its centre line, on the ring's own colour by its distance from the centre
     hl = (dI < 0.85 * rI) & comp & (mx_ - mn_ < 0.16) & (lum > np.median(lum[M['irisM']]) + 0.05); hl = ndi.binary_opening(hl, np.ones((3, 3))); labh, nhl = ndi.label(hl); keep = np.zeros_like(hl)
     for q_ in range(1, nhl + 1):                        # (the eye's own point of light; a rim of light the generator left along the OLD edge goes with that edge)
@@ -165,12 +187,6 @@ def paint(M):
     # (R143) THE EYE MADE WIDER: the finished paint drawn out sideways past both corners (the head of this file says what was measured and how it goes)
     wide = None
     if WIDEO > 0 or WIDEI > 0:
-        dLo, dHi = (WIDEO, WIDEI) if E['inner'] > 0 else (WIDEI, WIDEO); aLo, aHi = nx - rs - 0.0003, nx + rs + 0.0003
-        def one(s_, c_, d_, room):                      # how far the paint s_ metres out from the iris's side goes: c_ the corner's own distance, d_ what the corner goes out by
-            if d_ <= 0: return np.zeros_like(s_)
-            run = min(max(0.004, 5 * d_), room - c_ - 0.0015); t_ = np.clip(s_ / c_, 0, 1)
-            return d_ * np.where(s_ <= c_, t_ ** 1.25, np.where(s_ <= c_ + 0.0005, 1.0, 1 - smo((s_ - c_ - 0.0005) / run)))
-        dispx = lambda x_: one(x_ - aHi, xb - aHi, dHi, gxs[-1] - aHi) - one(aLo - x_, aLo - xa, dLo, aLo - gxs[0])
         yLo, yHi = float(B.min()) - 0.0015, float(R2.max()) + 0.0015; rowk = lambda y_: smo((y_ - (yLo - WFALL)) / WFALL) * smo(((yHi + WFALL) - y_) / WFALL)
         Dx = dispx(gxs); wy = rowk(gys); mapx = np.empty((nh, nw), np.float32)
         for j in range(nh):

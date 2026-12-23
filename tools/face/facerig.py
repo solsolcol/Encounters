@@ -452,7 +452,10 @@ def lidSheets(ES):
     if not outP or not outD: sys.exit('facerig: LIDSHEET=<the lids\' paint, to write> and LIDDATA=<their numbers, to write> are needed')
     TL = np.asarray(_I3.open(os.environ['LASHTEX']).convert('RGB'), np.float32) / 255 if os.environ.get('LASHTEX') else TEXIM.astype(np.float32)      # (the sheet as it ships)
     Dd = dict(pos=A['pos'], uv=A['uv'], ix=ix, front=fru[inv], rect=RECT, eyes=[dict(x0=E['x0'], x1=E['x1'], cy=E['cy'], s=E['s'], ex=E['edge'][0], ey=E['edge'][1], xa=E['edge'][2], xb=E['edge'][3], bx=E['B'][0], by=E['B'][1]) for E in ES])
-    S = LA.build(Dd, TL, LASHK); tone = S['TS'][S['TS'].sum(1) > 0].mean(0)
+    # (R148, R149: the closed lid is filled from the sheet WITHOUT a shade painted on the lid's own skin, where there is one, EDGETEX; lidatlas.py build says why. The lashes'
+    #  own colour is the clean skin's too. With no such sheet both are the sheet as it ships, as they were)
+    TLc = np.asarray(_I3.open(os.environ['EDGETEX']).convert('RGB'), np.float32) / 255 if os.environ.get('EDGETEX') else None
+    S = LA.build(Dd, TL if TLc is None else TLc, LASHK, None if TLc is None else TL); tone = S['TSC'][S['TSC'].sum(1) > 0].mean(0)
     # THE CARDS' PAINT: left, a hair (dark brown at its root, paler and fading out to its tip, soft at both sides); beside it, the line of their roots (soft at both edges).
     # Brown, never black: the skin's own dark, a third of the lid's tone
     dark = tone * np.array([0.30, 0.27, 0.26]); pale = tone * np.array([0.62, 0.56, 0.52]); hh, hw = 24, 56; a_ = np.linspace(0, 1, hh)[:, None]; b_ = np.linspace(0, 1, hw)[None]

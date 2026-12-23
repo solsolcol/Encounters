@@ -75,12 +75,21 @@ def strip(seed=7, lash=1.0):                           # the lashes (`lash`: a w
         for k in range(n): hair(c0 + rs.uniform(-0.011, 0.011), prof * rs.uniform(0.55, 1.05) * (0.62 + 0.38 * lash), lean + rs.uniform(-0.16, 0.16), rs.uniform(0.07, 0.105), rs.uniform(0.5, 0.9) * (0.8 + 0.2 * lash), tip + rs.uniform(-0.006, 0.006))
         u = c0 + rs.uniform(0.012, 0.034) / (0.7 + 0.3 * lash)
     a = np.asarray(Image.fromarray((acc * 255).astype(np.uint8)).resize((PW, SH), Image.LANCZOS), np.float32) / 255; a = gaussian_filter(a, (0.9, 0.75)); a[:2] *= [[0.4], [0.8]]; a[-3:] = 0; return np.clip(a * 1.15, 0, 1)
-def build(D, T, lash=1.0):
+# A SHADE PAINTED ON THE LID'S OWN SKIN IS NOT THE CLOSED LID'S (23 Dec 2026, Chad, R148 and R149 of docs/V33.0-E5C5-PLAN.md, of Master Zavier with his eyes shut: "I can see a
+# faint shape of a triangle due to the shading area"; "Seems to apply for both eyes"). The fill below is laid over a zone that stands 3 mm over the eye at its corners and 11
+# over its middle; filled from a sheet that carries a strong shade along the open lid's edge (eyetall.py TALLLID), it took the shade's dark and the zone's own peaked outline
+# showed. So `T` may be the sheet WITHOUT that shade (facerig.py EDGETEX) and `T2` the sheet as it ships: the closed lid is filled from T (clean skin), and only the colour
+# the lid's edge has as it starts down (the paint sheet's 8 rows) is read on T2, so a lid half lowered is still in its own shade. T2 None: one sheet for both, as it was.
+def build(D, T, lash=1.0, T2=None):
     X0, X1, Y0, Y1 = D['rect']; EY = list(D['eyes']); W, H = PW, PH; kx, ky = W / (X1 - X0), H / (Y1 - Y0); base, _ = flat(D, T, W, H)
     xs = X0 + (np.arange(W) + 0.5) / kx; ys = Y1 - (np.arange(H) + 0.5) / ky; Yg = np.broadcast_to(ys[:, None], (H, W)); mid = float(np.mean([(E['x0'] + E['x1']) / 2 for E in EY]))
     low = np.stack([median_filter(base[..., c], size=(max(3, int(0.0011 * ky) | 1), max(3, int(0.0011 * kx) | 1))) for c in range(3)], 2)        # (a lash, a speck: not what a lid is filled from)
     env = gaussian_filter(np.stack([grey_closing(low[..., c], size=(int(0.0030 * ky) | 1, int(0.0030 * kx) | 1)) for c in range(3)], 2), (0.0006 * ky, 0.0006 * kx, 0))      # (the skin with every thin dark thing closed over: a lash, the fold's line, a speck at a corner)
     lumE = env @ [0.3, 0.6, 0.1]; gr = base - gaussian_filter(base, (0.0012 * ky, 0.0012 * kx, 0)); rs_ = np.random.RandomState(5)
+    base2, env2 = base, env
+    if T2 is not None:
+        base2, _ = flat(D, T2, W, H); low2 = np.stack([median_filter(base2[..., c], size=(max(3, int(0.0011 * ky) | 1), max(3, int(0.0011 * kx) | 1))) for c in range(3)], 2)
+        env2 = gaussian_filter(np.stack([grey_closing(low2[..., c], size=(int(0.0030 * ky) | 1, int(0.0030 * kx) | 1)) for c in range(3)], 2), (0.0006 * ky, 0.0006 * kx, 0))
     lumB = np.stack([grey_closing(low[..., c], size=(int(0.0060 * ky) | 1, int(0.0060 * kx) | 1)) for c in range(3)], 2) @ [0.3, 0.6, 0.1]      # (what is still dark with everything under 6 mm closed over is a brow or a head of hair, not a smudge at an eye's corner)
     # WHAT COLOUR A CLOSED LID IS: the clean skin's own, where the lid lies (22 Dec 2026, seen in the game on Master Zavier: his closed lids two grey patches). The fill was
     # drawn in from whatever stood round the place it fills, and round his eye that is the underside of his brow, his lower lashes' line and two dark corners: grey from
@@ -90,7 +99,7 @@ def build(D, T, lash=1.0):
     for E in EY:
         xa, xb = float(E['xa']), float(E['xb']); own = (xs < mid) == ((xa + xb) / 2 < mid); xc = np.clip(xs, xa, xb); opn |= own[None] & (Yg < np.interp(xc, E['ex'], E['ey'])[None] + 0.0008) & (Yg > np.interp(xc, E['bx'], E['by'])[None] - 0.0008) & (xs[None] > xa - 0.0008) & (xs[None] < xb + 0.0008)
     skin = gaussian_filter(np.stack([grey_closing(np.where(opn, 0, low[..., c]), size=(int(0.012 * ky) | 1, int(0.012 * kx) | 1)) for c in range(3)], 2), (0.0015 * ky, 0.0015 * kx, 0))
-    Tc = base.copy(); Az = np.zeros((H, W), np.float32); V = np.full((H, W), 3.0, np.float32); Hm = np.zeros((H, W), np.float32); SU = np.zeros((H, W), np.float32); TS = np.zeros((W, 3), np.float32); info = []
+    Tc = base.copy(); Az = np.zeros((H, W), np.float32); V = np.full((H, W), 3.0, np.float32); Hm = np.zeros((H, W), np.float32); SU = np.zeros((H, W), np.float32); TS = np.zeros((W, 3), np.float32); TSC = np.zeros((W, 3), np.float32); info = []
     for E in EY:
         xa, xb = float(E['xa']), float(E['xb']); own = (xs < mid) == ((xa + xb) / 2 < mid); xc = np.clip(xs, xa, xb); R = np.interp(xc, E['ex'], E['ey']) + 0.00040; B = np.minimum(np.interp(xc, E['bx'], E['by']), R - 0.0006) - 0.00010
         u = (xs - xa) / (xb - xa); uc = np.clip(u, 0, 1); su = uc if E['s'] > 0 else 1 - uc; hh = np.maximum(R - B, 0.0006)
@@ -120,10 +129,13 @@ def build(D, T, lash=1.0):
         Tc = np.where(zone[..., None], Tc * lit[..., None] + grain[..., None] * np.array([1.0, 0.92, 0.86]), Tc)
         a = smo((top[None] - Yg) / LIDFADE) * ((1 - ob[None]) * smo((Yg - B[None]) / 0.00030 + 0.5) + ob[None] * smo((Yg - foot[None]) / 0.0035)) * side[None]; Az = np.where(own[None], np.maximum(Az, a * (Yg < top[None]) * (Yg > foot[None] - 0.00015)), Az)
         V = np.where(own[None], vv * (1 - ob[None]) - 0.5 * ob[None], V); Hm = np.where(own[None], hh[None], Hm); SU = np.where(own[None], su[None], SU)
-        ts = np.stack([np.median(np.stack([env[np.clip(((Y1 - (R + d)) * ky).astype(int), 0, H - 1), np.arange(W), c] for d in (0.0008, 0.0012, 0.0016, 0.0020)], 0), 0) for c in range(3)], 1); TS = np.where(own[:, None], gaussian_filter1d(ts, 0.0012 * kx, axis=0, mode='nearest'), TS)
+        for en_, nm_ in ((env2, 'TS'), (env, 'TSC')):          # (the lid's own skin just over the lashes: as the sheet ships, for the lid's edge as it starts down; and clean, for the lashes' own colour)
+            ts = np.stack([np.median(np.stack([en_[np.clip(((Y1 - (R + d)) * ky).astype(int), 0, H - 1), np.arange(W), c] for d in (0.0008, 0.0012, 0.0016, 0.0020)], 0), 0) for c in range(3)], 1); ts = gaussian_filter1d(ts, 0.0012 * kx, axis=0, mode='nearest')
+            if nm_ == 'TS': TS = np.where(own[:, None], ts, TS)
+            else: TSC = np.where(own[:, None], ts, TSC)
         info.append((round((xb - xa) * 1000, 1), round(float(hh.max()) * 1000, 1)))
     print('lids as paint: the eyes', [i[0] for i in info], 'mm wide; the lid travels', [i[1] for i in info], 'mm at the most; the sheet', W, 'x', H, '=', round(kx / 1000, 1), 'x', round(ky / 1000, 1), 'px a mm')
-    return dict(base=base, Tc=Tc, Az=Az, V=V, Hm=Hm, SU=SU, TS=TS, strip=strip(7, lash))
+    return dict(base=base2, Tc=Tc, Az=Az, V=V, Hm=Hm, SU=SU, TS=TS, TSC=TSC, strip=strip(7, lash))
 def sheets(S, band=None):                              # the two files the game reads (band: CB rows of the lashes' cards' own swatches, laid at the paint sheet's foot from its left)
     paint = np.zeros((TH, PW, 4), np.float32); paint[:PH, :, :3] = S['Tc']; paint[:PH, :, 3] = S['Az']; paint[PH:PH + 8, :, :3] = S['TS'][None]; paint[PH:PH + 8, :, 3] = 1
     paint[PH + 8:PH + 8 + SH, :, :3] = [0.150, 0.098, 0.080]; paint[PH + 8:PH + 8 + SH, :, 3] = S['strip']
