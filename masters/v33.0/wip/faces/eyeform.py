@@ -57,7 +57,8 @@ def form(A, ix, eyes, front, blend, opt=None):
         back = O['back_out'] * np.exp(-((P[:, 0] - xo) ** 2 + (P[:, 1] - yc(xo)) ** 2) / 0.0045 ** 2) + O['back_in'] * np.exp(-((P[:, 0] - xn) ** 2 + (P[:, 1] - yc(xn)) ** 2) / 0.0040 ** 2); tp = np.clip(np.sin(np.pi * np.clip(u, 0, 1)), 0, 1) ** 0.5
         inside = near & (u > 0) & (u < 1) & (P[:, 1] <= R - O['cut'] + eps) & (P[:, 1] >= B + O['cut'] - eps); up = near & ~inside & (P[:, 1] > (R + B) / 2); lo = near & ~inside & ~up
         edge = np.clip(np.where(up, P[:, 1] - R, B - P[:, 1]) - O['cut'], 0, None); Zs = Z0.copy()
-        for k_, a_, b_ in ((up, 0.0050, 0.0085), (lo, 0.0050, 0.0100)): g_ = smoothed(P, ix, k_, fr, O['soft']); w_ = (1 - smo((edge - a_) / (b_ - a_))) * (1 - smo((np.abs(u - 0.5) - 0.56) / 0.16)); Zs = np.where(k_, Z0 * (1 - w_) + g_ * w_, Zs)
+        ga_ = smoothed(P, ix, up | lo, fr, O['soft']); cn_ = smo((np.abs(u - 0.5) - 0.42) / 0.075)      # (at the corners and past them the two lids are one skin: smoothed together there, or a crack stands where they meet)
+        for k_, a_, b_ in ((up, 0.0050, 0.0085), (lo, 0.0050, 0.0100)): g_ = smoothed(P, ix, k_, fr, O['soft']) * (1 - cn_) + ga_ * cn_; w_ = (1 - smo((edge - a_) / (b_ - a_))) * (1 - smo((np.abs(u - 0.5) - 0.56) / 0.16)); Zs = np.where(k_, Z0 * (1 - w_) + g_ * w_, Zs)
         base = np.where(inside, Z0, Zs) - back; tuv = O['tu'] * (1 - O['thin'] * np.clip(np.abs(P[:, 0] - xi) / 0.010, 0, 1) ** 2)
         rd = O['rim'] * (1 - smo(edge / 0.0011)) ** 1.5       # (the lid's own front edge is round)
         Z = np.where(inside, smax(zb, base - 0.0011 * tp, 0.0012), Z); Z = np.where(up, smax(base, zb + tuv * tp - rd * tp, 0.0012), Z); Z = np.where(lo, smax(base, zb + O['tl'] * tp - rd * tp * 0.8, 0.0012), Z)
