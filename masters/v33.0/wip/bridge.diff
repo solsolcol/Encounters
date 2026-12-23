@@ -298,3 +298,55 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +    }
 +    const BRG = { made: null, look: null };
 +    FILMSAPI.films.bridge = picBridge;                                   // (asked for by y_zbridge.js alone, and only when its switch is on)
+diff -ruN base/y_zbridge.js bridge/parts/y_zbridge.js
+--- base/y_zbridge.js	1970-01-01 00:00:00.000000000 +0000
++++ bridge/parts/y_zbridge.js	2026-12-23 14:16:43.343628020 +0000
+@@ -0,0 +1,48 @@
++  /* ================================================================ THE BRIDGE INTO SEASON 2, "THROUGH THE MIRROR" (masters/v33.0/parts/y_zbridge.js: its clock, its words, its cues and its switch; its picture:
++     c_zzbridge.js). Chad, 22 Dec 2026 (R121): "The ending credits scene, i think take that out and keep it safe somewhere first. I want the player to go straight into season 2. And we will
++     start building season 2 too. Think about a cool way to bridge into season 2 that is impressive and exciting with cool effects and sound effects and music." The way it is told: docs/V34.0-S2-BRIDGE.md, 1.
++
++     THE SWITCH. OFF: the season's last card ends the run exactly as it does today; nothing below is ever called, no file of it is asked for, no sound of it is warmed. ON: the engine's hundredth seam
++     (`closing`: the film after the season's last card) plays it. What else goes in when it is turned on is written in the bridge's hand-back: its picture's row, its sounds' rows, its line's row. */
++  const BRIDGE55 = false;
++  /* THE CLOCK (seconds of the film). Three knocks on the glass; the opening of it; through it at `cross`; the first pane goes by at `first`, the last, the fire, at `burn`; the quiet; the bell; his line; the
++     number's eight lights from `digits`, one every `each`; the white; the cut to black and the season's name */
++  const BR55 = { k1: 4.2, k2: 5.9, k3: 7.4, cross: 10.9, first: 14.6, burn: 35.0, bell: 37.3, line: 39.5, digits: 44.7, each: 0.26, white: 46.5, cut: 47.45, title: 47.7, end: 54.6 };
++  /* (the case file's own words, S2·01, first line; and the casebook's own name for Season 2) */
++  const BRWORDS = { s2season: 'Season 2', s2name: 'The Path To Becoming Master Z' };
++  const BRLINE = { key: 'zv55b1', who: 'zv', text: 'There was a period in my life when my luck and career were at a very low point.', secs: 4.33 };
++  function bridge(c, s, api) {
++    const { tr, step, fade, rawK, stage } = api, T = BR55, F = stage.films.films.bridge(T), W = Object.assign({}, BRWORDS, DATA.words);
++    step(0, () => F.begin(api, s));
++    tr(0, T.end, (k, t) => F.frame(t), rawK);
++    fade(1.3, 4.0, 1, 0);                                                // out of the last card's black, into the first light on a mirror
++    fade(T.burn + 0.02, T.burn + 0.24, 0, 1);                            // the fire goes out: nothing at all, for a breath
++    fade(T.burn + 1.05, T.burn + 2.3, 1, 0);
++    fade(T.cut, T.cut + 0.02, 0, 1);                                     // white to black in one step, on the bell
++    /* the world's sound closes as the glass does: heard through it, then under it, then let go as the first pane comes */
++    tr(0, T.end, (k, t) => { const K = api.kit; if (!K || !K.hush) return; const u = t < T.cross - 0.25 ? 0 : t < T.cross + 0.15 ? (t - T.cross + 0.25) / 0.4 : t < T.first - 0.6 ? 1 - 0.55 * (t - T.cross - 0.15) / (T.first - 0.75 - T.cross) : t < T.first + 2.2 ? 0.45 * (1 - (t - T.first + 0.6) / 2.8) : 0; K.hush(Math.max(0, u) * 0.92, { secs: 0, hz: 320 }); }, rawK);
++    step(T.line, () => { const K = api.kit; if (K && K.captions) K.captions([{ at: 0, end: BRLINE.secs + 0.4, text: BRLINE.text, sub: WHO[BRLINE.who] || '' }]); });
++    api.title(T.title, T.end - 0.4, { lines: [{ text: W.s2season, cls: 'sub' }, { text: W.s2name, cls: 'main' }], inS: 0.9, outS: 1.4 });
++    { const sfx = api.sfx;
++      /* the knocks: one far off in the black, then three from inside the glass, each answered by the glass itself */
++      sfx(0.75, 'u55rap2', 0.20);
++      sfx(T.k1, 'u55rap1', 0.42);
++      sfx(T.k1 + 0.03, 'u55brdrop', 0.55);
++      sfx(T.k2, 'u55rap1', 0.48);
++      sfx(T.k2 + 0.03, 'u55brdrop', 0.65);
++      sfx(T.k3, 'u55rap3', 0.55);
++      sfx(T.k3 + 0.03, 'u55brdrop', 0.8);
++      /* the music from the last knock, under the room, and through the glass with him: its last blow is the fire (MUSAT: what second of the file is second 0 of this clock) */
++      sfx(T.k3 + 0.05, 'u55bridge', 0.9);
++      sfx(T.cross - 0.34, 'u55brthru', 0.95);
++      sfx(T.first - 0.6, 'u55brpast', 0.85);                             // (every pane's own breath, mixed on this film's clock: masters/v33.0/bridge/sound.sh)
++      /* the quiet: one low held note, never silence (v31.0, R56); a temple's bell a long way off; his line; the number's lights, each with its own small note */
++      sfx(T.burn + 0.9, 'u55brlow', 0.75);
++      sfx(T.bell, 'u55brbell', 0.55);
++      sfx(T.line, 'zv55b1', 1);
++      sfx(T.digits, 'u55brnum', 0.6);
++      sfx(T.cut, 'u55brname', 0.95);
++    }
++    step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); if (K && K.hush) K.hush(0, { secs: 0 }); F.end(); });
++  }
++  if (BRIDGE55) { DATA.closing = bridge; Object.assign(DATA.words, Object.assign({}, BRWORDS, DATA.words)); if (!DATA.assets.includes('w55season')) DATA.assets.push('w55season'); }

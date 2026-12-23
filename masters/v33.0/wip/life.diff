@@ -1,0 +1,227 @@
+diff -ruN base/b_world.js life/parts/b_world.js
+--- base/b_world.js	2026-12-23 14:00:14.472841354 +0000
++++ life/parts/b_world.js	2026-12-23 14:17:17.929224065 +0000
+@@ -77,16 +77,20 @@
+        opening, each 12 m and more from any lens (made barefoot for the temple's ground): six more of the Wai Kru's crowd
+        (episode 4 chapter 3; on episode 5 chapter 2's Singapore street too), nobody the player knows by name. Only the near
+        file's takes are read; the lighter body is what is drawn */
+-    e4devb: 'e4c3 (v26.0): the woman in the white polo with orange trim, only her takes read: at a shop\'s front on the near pavement far down the street as the opening\'s crane comes down',
+-    e4devbm: 'e4c3 (v26.0): her lighter body, drawn there',
+-    e4devcm: 'e4c3 (v26.0): the young man with the sling bag\'s lighter body, drawn walking along the far pavement as the opening\'s crane comes down (his takes and his walk from p55walkc, people/keys.json)',
+-    e4devd: 'e4c3 (v26.0): the old man in the pale lilac shirt, only his takes read: at the far kerb looking up the road for a taxi',
+-    e4devdm: 'e4c3 (v26.0): his lighter body, drawn there',
+-    e4deve: 'e4c3 (v26.0): the auntie with grey curls, only her takes read: at a shop\'s front across the road',
+-    e4devem: 'e4c3 (v26.0): her lighter body, drawn there',
+-    e4devfm: 'e4c3 (v26.0): the young woman in the white blouse\'s lighter body, drawn walking along the far pavement beyond the porch as the cab nears it (her takes and her walk from p55walkf, people/keys.json)',
+-    e4devg: 'e4c3 (v26.0): the young man in the white polo with orange trim, only his takes read: past the porch by the noodle cart',
+-    e4devgm: 'e4c3 (v26.0): his lighter body, drawn there'
++    e4devam: 'e4c3 (v26.0): the long-haired young woman of the Wai Kru\'s crowd, her lighter body: walking and eating on the street',
++    e4devaf: 'e4c3 (v26.0): her far body',
++    e4devbm: 'e4c3 (v26.0): the woman with the bun, her lighter body: at a noodle cart, selling fruit, walking',
++    e4devbf: 'e4c3 (v26.0): her far body',
++    e4devcm: 'e4c3 (v26.0): the young man with the sling bag, his lighter body: walking the far pavement, eating',
++    e4devcf: 'e4c3 (v26.0): his far body',
++    e4devdm: 'e4c3 (v26.0): the old man in lilac, his lighter body: at the far kerb looking for a taxi, selling, at the motorbike stand',
++    e4devdf: 'e4c3 (v26.0): his far body',
++    e4devem: 'e4c3 (v26.0): the auntie with grey curls, her lighter body: behind her stalls',
++    e4devef: 'e4c3 (v26.0): her far body',
++    e4devfm: 'e4c3 (v26.0): the young woman in the white blouse, her lighter body: walking the far pavement, waiting at the bus stop, eating',
++    e4devff: 'e4c3 (v26.0): her far body',
++    e4devgm: 'e4c3 (v26.0): the young man in the polo, his lighter body: past the porch, selling, riding',
++    e4devgf: 'e4c3 (v26.0): his far body'
+   };
+   /* (episodes 1 to 3, declared all the same: v17.4) Chad's buffet warmers, on the breakfast room's counter. (R12: a table of
+      its own, read by the assembler as the other two are: placed by a literal name, the warmers were refused as undeclared) */
+@@ -3435,7 +3439,7 @@
+       [[6.2, -0.05], [68.7, 0.06]].forEach(([px, a], i) => stall('fruitFar' + i, 'w55fruit', 2.45, px, zFar + 1.0, Math.PI + a, -0.25));
+       stall('grillNear', 'w55grill', 2.55, -83.5, zNear - 1.3, 0.04, 0.25); stall('fruitNear0', 'w55fruit', 2.45, -31.0, zNear - 1.3, -0.05, 0.25); stall('fruitNear1', 'w55fruit', 2.45, 43.7, zNear - 1.3, 0.05, 0.25);
+       if (have('w55mstand')) { place('motoStand', 'w55mstand', LOB.x + 31.0, GY_DRIVE, SHOPH.near + 0.78, 0, { parent: gLs, h: 2.6 }); solidBox(3.4, 2.4, 1.4, LOB.x + 31.0, GY_DRIVE + 1.2, SHOPH.near + 0.78); }
+-      if (have('e4moto')) [[28.6, -0.42], [29.5, -0.35], [33.4, -0.46]].forEach(([px, a], i) => place('standMoto' + i, 'e4moto', LOB.x + px, GY_DRIVE, zNear - 1.05, a, { parent: gL, h: 1.05 }));
++      if (have('e4moto')) [[28.6, -0.42], [29.5, -0.35], [33.4, -0.46]].forEach(([px, a], i) => place('standMoto' + i, 'e4moto', LOB.x + px, GY_DRIVE, zNear - 1.05, a, { parent: gL, h: 1.17 }));
+       if (have('w55tuk')) [[23.2, 0.03], [42.0, -0.02]].forEach(([px, a], i) => { place('kerbTuk' + i, 'w55tuk', LOB.x + px, GY_ROAD, zNear + 0.6, Math.PI + a, { parent: gLs, h: 1.85 }); solidBox(2.85, 1.7, 1.06, LOB.x + px, GY_ROAD + 0.85, zNear + 0.6); });
+       if (have('w55trash')) [[51.9, zNear - 1.2, 0.4], [76.8, zNear - 1.2, 2.3], [48.2, zFar + 1.15, 1.1], [-173.2, zFar + 1.2, 3.7], [101.8, zFar + 1.15, 5.2]].forEach(([px, z, a], i) => place('kerbTrash' + i, 'w55trash', LOB.x + px, GY_DRIVE, z, a, { parent: gLs, h: 1.0 })); }
+     /* (build 21) the taxi under the porch, its nose to +x as it pulls in (the films show it: WORLD.taxi; hidden in play) */
+@@ -3652,18 +3656,24 @@
+       { key: 'e4sedanfar', tint: [0.78, 0.78, 0.8], lane: 'B', dir: 1, jam: [3.4, 9.5], half: 2.2, lamp: 0.72 },
+       { key: 'e4sedanfar', tint: [0.42, 0.08, 0.07], lane: 'C', dir: -1, v: 11.0, x0: 68.0, half: 2.2, lamp: 0.72, name: 'red' },
+       { key: 'e4suvfar', tint: [0.1, 0.1, 0.11], lane: 'C', dir: -1, v: 11.0, x0: 470.0, half: 2.4, lamp: 0.86, name: 'suv' },
+-      { key: 'e4sedanfar', tint: [0.85, 0.85, 0.87], lane: 'D', dir: -1, v: 10.0, x0: 150.0, half: 2.2, lamp: 0.72, name: 'white' },
++      { key: 'e4sedanfar', tint: [0.86, 0.10, 0.36], cab: true, lane: 'D', dir: -1, v: 10.0, x0: 150.0, half: 2.2, lamp: 0.72, name: 'white' },
+       { key: 'e4sedanfar', tint: [0.09, 0.12, 0.19], lane: 'A', dir: 1, jam: [8.1, 15.0], half: 2.2, lamp: 0.72 },
+       { key: 'e4suvfar', tint: [0.42, 0.42, 0.44], lane: 'A', dir: 1, jam: [-7.6, -16.0], half: 2.4, lamp: 0.86 },
+       { key: 'e4suvfar', tint: [0.07, 0.075, 0.08], lane: 'B', dir: 1, jam: [11.2, 21.0], half: 2.4, lamp: 0.86 },
+-      { key: 'e4sedanfar', tint: [0.55, 0.42, 0.16], lane: 'B', dir: 1, jam: [-4.6, -13.0], half: 2.2, lamp: 0.72 },
++      { key: 'e4sedanfar', tint: [0.90, 0.30, 0.02], cab: true, lane: 'B', dir: 1, jam: [-4.6, -13.0], half: 2.2, lamp: 0.72 },
+       /* (R153, 23 Dec 2026: "The streets is still too empty looking") A CITY BUS and TWO TUK-TUKS in the traffic, real models made his way (props/PROMPTS.txt 18). The bus comes
+          the other way in the lane by the median and passes the cab's right windows at about second 29; a tuk-tuk overtakes on the far kerb lane; one sits in the jam ahead of
+          the SUV in the lane beside the cab. `turn`: these files' noses point down -x (the game's far cars' down -z); `lw`, `tw`: half the gap of the head and the tail lamps
+          (a tuk-tuk has one head lamp) */
+       { key: 'w55bus', tint: [1, 1, 1], lane: 'C', dir: -1, v: 9.0, x0: 262.0, half: 5.54, lamp: 0.95, lw: 0.86, tw: 0.9, turn: -Math.PI / 2, name: 'bus' },
+       { key: 'w55tuk', tint: [1, 1, 1], lane: 'D', dir: -1, v: 12.5, x0: 395.0, half: 1.43, lamp: 0.66, lw: 0.001, tw: 0.42, turn: -Math.PI / 2, name: 'tuk' },
+-      { key: 'w55tuk', tint: [1, 1, 1], lane: 'B', dir: 1, jam: [16.6, 29.0], half: 1.43, lamp: 0.66, lw: 0.001, tw: 0.42, turn: -Math.PI / 2 }
++      { key: 'w55tuk', tint: [1, 1, 1], lane: 'B', dir: 1, jam: [16.6, 29.0], half: 1.43, lamp: 0.66, lw: 0.001, tw: 0.42, turn: -Math.PI / 2 },
++      /* (R153, R159) MOTORBIKES WITH THEIR RIDERS (lifeRider: one of the crowd, posed once astride the game's own motorbike, a helmet on his head): one threads between the two lanes of
++         the jam and goes past the cab's right windows (`by`: the second it is beside the cab, and its speed over the cab's), as every Bangkok jam has; a delivery rider with his box and
++         another come the other way */
++      { key: 'e4moto', tint: [1, 1, 1], lane: 'A', dz: 1.86, dir: 1, by: [16.5, 3.6], half: 0.96, lamp: 0.86, lw: 0.001, tw: 0.001, turn: Math.PI, rider: { who: 'devg', s: [0.03, 0.035, 0.045], t: [0.09, 0.13, 0.26], helmet: 0xc8201a } },
++      { key: 'e4moto', tint: [1, 1, 1], lane: 'D', dz: 1.1, dir: -1, v: 13.5, x0: 238.0, half: 0.96, lamp: 0.86, lw: 0.001, tw: 0.001, turn: Math.PI, name: 'delivery', rider: { who: 'devc', s: [0.03, 0.30, 0.13], t: [0.05, 0.05, 0.055], helmet: 0x1b8a48, box: 0x128a44 } },
++      { key: 'e4moto', tint: [1, 1, 1], lane: 'C', dz: -1.0, dir: -1, v: 12.0, x0: 352.0, half: 0.96, lamp: 0.86, lw: 0.001, tw: 0.001, turn: Math.PI, name: 'rider2', rider: { who: 'devf', s: [0.55, 0.12, 0.2], t: [0.08, 0.1, 0.18], helmet: 0xe8e4da } }
+     ];
+     { const mH = new THREE.PointsMaterial({ map: glowTex, color: 0xfff4e4, size: 1.5, sizeAttenuation: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+       const mT = new THREE.PointsMaterial({ map: glowTex, color: 0xff3424, size: 0.85, sizeAttenuation: true, transparent: true, opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending });
+@@ -3679,6 +3689,7 @@
+         const beam = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 7.5), mB); owned.push(beam.geometry);
+         beam.rotation.x = -Math.PI / 2; beam.position.set(0, 0.03, -R.half - 3.6); beam.renderOrder = 2; g.add(beam);
+         stand(R.key, 0, 0, 0, R.turn || 0, { parent: g, done: (m) => m.traverse(q => { if (!q.isMesh) return; for (const mt of [].concat(q.material)) if (mt && mt.color) mt.color.setRGB(R.tint[0], R.tint[1], R.tint[2]); }) });
++        if (R.rider) lifeRider(g, R.rider); if (R.cab) lifeCab(g);
+       } }
+     /* (build 129's pictures: a car's head lamps, drawn as glows, shone white off its nose seen from behind) EACH LAMP SEEN FROM
+        WHERE IT POINTS: its glow full facing the lens, a faint ember from the side, nothing from behind; each drawing of the
+@@ -3695,13 +3706,13 @@
+       WET.cars.length = 0; let n = 0;
+       for (const R of TRAF55) {
+         n++;
+-        const x = !Number.isFinite(t) ? null : R.jam ? (J ? J.x + R.jam[1] + (R.jam[0] - R.jam[1]) * J.k + 0.45 * J.k * Math.sin(t * 0.37 + n * 2.1) : null) : LOB.x + R.x0 + R.dir * R.v * t;
++        const x = !Number.isFinite(t) ? null : R.by ? (J ? J.x + (t - R.by[0]) * R.by[1] : null) : R.jam ? (J ? J.x + R.jam[1] + (R.jam[0] - R.jam[1]) * J.k + 0.45 * J.k * Math.sin(t * 0.37 + n * 2.1) : null) : LOB.x + R.x0 + R.dir * R.v * t;
+         if (x == null || Math.abs(x - LOB.x) > 195) { R.g.visible = false; continue; }
+         if (R.jam) R.mt.size = 0.85 * (1 + 0.5 * J.brake);                    // (their brake lamps, as the road fills)
+-        const zl = LANE55[R.lane];
++        const zl = LANE55[R.lane] + (R.dz || 0);
+         R.g.visible = true; R.g.position.set(x, GY_ROAD, zl); R.g.rotation.y = R.dir > 0 ? -Math.PI / 2 : Math.PI / 2;
+         const hx = x + R.dir * (R.half - 0.06), tx = x - R.dir * (R.half - 0.05);
+-        for (const sd of [-0.62, 0.62]) {
++        for (const sd of R.lw != null && R.lw < 0.1 ? [0] : [-(R.lw || 0.62), R.lw || 0.62]) {   // (a motorbike and a tuk-tuk have one head lamp, a bus its own width)
+           WET.cars.push({ x: hx, y: GY_ROAD + R.lamp, z: zl + sd, w: 0.5, c: 0xfff0dc, k: 0.85, f: [R.dir, 0], own: true });
+           WET.cars.push({ x: tx, y: GY_ROAD + R.lamp + 0.1, z: zl + sd, w: 0.36, c: 0xff3020, k: 0.5, f: [-R.dir, 0], own: true }); }
+       }
+@@ -3716,42 +3727,20 @@
+        and 20 m back); one past the porch by the noodle cart (20 m from the drive). The closing at dawn keeps nobody, as its
+        film says: the night is over */
+     const PPL55 = { list: [], clipOf: {}, t: null };
+-    /* (R65, 21 Dec 2026: two of them WALK. The crowd has no walking take, so a walk the game already had is laid on each near
+-       body in world space, bone by bone of the same rig (tools/retarget.mjs `same --align --hips`, docs/ANIMATION-LIBRARY.md;
+-       the recipe masters/v33.0/people/walkers.sh): Ton's Walking (e4c3) on the young man with the sling bag, Pim's (e5c3,
+-       Meshy's own woman's walk) on the young woman in the white blouse; their near files are this chapter's own (p55walkc,
+-       p55walkf: e4c3's files untouched), their lighter bodies e4c3's) */
+-    const PPLBODY55 = { devb: ['e4devb', 'e4devbm'], devc: ['p55walkc', 'e4devcm'], devd: ['e4devd', 'e4devdm'],
+-                        deve: ['e4deve', 'e4devem'], devf: ['p55walkf', 'e4devfm'], devg: ['e4devg', 'e4devgm'] };
++    /* (R153 and R159, 23 Dec 2026: "The streets is still too empty looking") SIX BECAME SOME FORTY: sellers behind their stalls, people eating at the tin tables, the motorbike taxi men at
++       their stand, couples walking home on both pavements. Seven of the crowd (deva too, the long-haired girl), each in clothes of its own: the crowd is dressed in temple white, so a shirt
++       and trousers of any colour are laid on the white cloth by the paint's own program, and shoes on bare feet (pplDress: the cloth told by its lack of colour, the shoes by their height on
++       the body), so nobody is a twin and nobody is barefoot on a road. THEIR TAKES are the library's (docs/ANIMATION-LIBRARY.md), laid on each body in world space (people/street.sh) and
++       kept without the body (tools/takesonly.mjs: `p55st?`, 52 to 95 kB each, where the near files the takes were read from before were 7 MB in all): Idle_3, Walking (Ton's, Pim's),
++       Stand_and_Chat, Listening_Gesture, Checkout_Gesture (a seller's hands), Chair_Sit_Idle_M and Sitting_Answering_Questions. Near the lens the crowd's lighter body (8,300 triangles), past
++       PPLFAR metres its far one (2,600) on the same bones. */
++    const PPLBODY55 = { deva: ['p55sta', 'e4devam', 'e4devaf'], devb: ['p55stb', 'e4devbm', 'e4devbf'], devc: ['p55stc', 'e4devcm', 'e4devcf'], devd: ['p55std', 'e4devdm', 'e4devdf'],
++                        deve: ['p55ste', 'e4devem', 'e4devef'], devf: ['p55stf', 'e4devfm', 'e4devff'], devg: ['p55stg', 'e4devgm', 'e4devgf'] };
++    const PPLFAR = 13.5;
+     const PFAR = ST.road[1] + 1.6, PFAR2 = ST.road[1] + 2.4, PNEAR = ST.drive[1] - 1.9;
+-    const PPLROLES55 = [
+-      /* (build 144: the Wai Kru's crowd carries no walking take (docs/ANIMATION-LIBRARY.md: Idle_3, armsopen, offer, prostrate,
+-         seiza, sway), so build 143's three walkers never stood up (the probe: hidden, a take missing); every one stands now,
+-         where the films look: down the street ahead of the crane as it comes down, and ahead of the cab's windscreen as it
+-         nears the porch. A walker would need a walk laid on these bodies (tools/retarget.mjs), not done) */
+-      /* as the crane comes down: a woman at a shop's front on the near pavement, a young man under an awning across the road,
+-         an auntie at a shop's front further down it */
+-      { who: 'devb', kind: 'stand', x: LOB.x - 143.6, y: GY_DRIVE, z: ST.drive[1] - 2.25, ry: 0.15, phase: 3.1 },     // (22 Dec 2026: at the first noodle cart, waiting for her bowl)
+-      /* (R65: he walks the far pavement toward the hotel, as the cab does, 1.6 m in from its kerb, and the crane passes him: at
+-         the film's start 15 m along his way) */
+-      { who: 'devc', kind: 'walk', y: GY_DRIVE, path: [[LOB.x - 150, PFAR + 0.2], [LOB.x - 70, PFAR + 0.2]], phase: 11.5, gap: 30 },
+-      { who: 'deve', kind: 'stand', x: LOB.x - 92, y: GY_DRIVE, z: SHOPH.far - 0.7, ry: Math.PI, phase: 1.1 },
+-      /* ahead of the windscreen as the cab nears the porch: an uncle at the far kerb looking up the road for a taxi, a young
+-         woman at a shop's front beyond the porch's line across the road, a young man by the noodle cart past the porch */
+-      { who: 'devd', kind: 'stand', x: LOB.x - 5, y: GY_DRIVE, z: ST.road[1] + 0.6, ry: Math.PI - 0.8, phase: 2.3 },
+-      /* (R65: she walks the far pavement away from the hotel's end toward the oncoming cab, seen ahead through its windscreen as
+-         it nears the porch) */
+-      { who: 'devf', kind: 'walk', y: GY_DRIVE, path: [[LOB.x + 45, PFAR2], [LOB.x - 15, PFAR2]], phase: 2.2, gap: 30 },
+-      { who: 'devg', kind: 'stand', x: LOB.x + 21.2, y: GY_DRIVE, z: ST.drive[1] - 1.6, ry: -0.4, phase: 0.4 }
+-    ];
+-    /* a body's takes, from its near file (its body never stood in the scene, its sheets let go at once) */
+-    function pplClips55(who) {
+-      if (!PPL55.clipOf[who]) PPL55.clipOf[who] = parseOnce(PPLBODY55[who][0]).then(({ scene: src, animations }) => {
+-        src.traverse(q => { if (!q.isMesh) return; for (const m of [].concat(q.material)) if (m) for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap']) {
+-          const tx = m[k]; if (!tx) continue; if (tx.image && typeof tx.image.close === 'function') tx.image.close(); tx.dispose(); m[k] = null; } });
+-        return animations || []; });
+-      return PPL55.clipOf[who];
+-    }
++    const PPLROLES55 = lifeRoles();   // (who stands, sits, sells and walks where: b_worldx_life.js)
++    /* a body's takes, from its small file */
++    function pplClips55(who) { if (!PPL55.clipOf[who]) PPL55.clipOf[who] = parseOnce(PPLBODY55[who][0]).then(({ animations }) => animations || []); return PPL55.clipOf[who]; }
+     const pplLen55 = (P) => { let L = 0; for (let i = 0; i < P.length - 1; i++) L += Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]); return L; };
+     function pplAlong55(P, d) {
+       let acc = 0;
+@@ -3760,54 +3749,23 @@
+         acc += L; }
+       return [P[0][0], P[0][1], 0];
+     }
+-    function mkPpl55(R) {
+-      const g = new THREE.Group(); g.name = 'the street: ' + R.who + ' (' + R.kind + ')'; g.visible = false; gL.add(g);
+-      const X = Object.assign({ g, ready: false, mixer: null, act: null, len: 1, speed: 1.25, L: R.path ? pplLen55(R.path) : 0 }, R); PPL55.list.push(X);
+-      const [near, mid] = PPLBODY55[R.who];
+-      if (!have(near) || !have(mid)) { waiting.add(have(near) ? mid : near); return X; }
+-      Promise.all([parseOnce(mid), pplClips55(R.who)]).then(([body, clips]) => {
+-        if (!alive) return;
+-        const m = cloneSkinned(body.scene);
+-        m.traverse(q => { if (q.isSkinnedMesh) { q.castShadow = false; q.receiveShadow = false; q.frustumCulled = false; for (const mm of [].concat(q.material)) if (mm && mm.map) sheetOf(mid, mm.map); } });
+-        g.add(m); X.model = m; X.mixer = new THREE.AnimationMixer(m);
+-        const want = R.kind === 'stand' ? 'Idle_3' : 'Walking', clip = clips.find(c => c.name === want);
+-        if (!clip) { console.warn('e5c5 street: ' + near + ' has no take ' + want + ' (it has: ' + clips.map(c => c.name).join(', ') + ')'); return; }
+-        const a = X.mixer.clipAction(clip); a.play(); X.act = a; X.len = clip.duration;
+-        /* (the library's Walking is walked on the spot: the pace read from the PLANTED FOOT, v26.0, as episode 5 chapter 2 reads
+-           it: the lower foot's speed backward under the body through one length of the take, its median the walking speed) */
+-        if (R.kind !== 'stand') {
+-          const feet = []; m.traverse(q => { if (q.isBone && /^(mixamorig:?)?(Left|Right)Foot$/.test(q.name)) feet.push(q); });
+-          if (feet.length === 2) { const N = 48, v3 = new THREE.Vector3(), rows = [];
+-            for (let i = 0; i <= N; i++) { a.time = clip.duration * i / N; X.mixer.update(0); m.updateMatrixWorld(true);
+-              const ps = feet.map(f => { f.getWorldPosition(v3); g.worldToLocal(v3); return [v3.y, v3.z]; }); rows.push(ps[0][0] < ps[1][0] ? [0, ps[0][1]] : [1, ps[1][1]]); }
+-            const vs = []; for (let i = 1; i < rows.length; i++) if (rows[i][0] === rows[i - 1][0]) vs.push(-(rows[i][1] - rows[i - 1][1]) / (clip.duration / N));
+-            vs.sort((p, q) => p - q); const sp = vs.length ? vs[vs.length >> 1] : 0;
+-            if (sp > 0.6 && sp < 2.2) { X.speed = sp; X.paceRead = +sp.toFixed(3); } else X.paceRead = -(+sp.toFixed(3) || 0.001); }
+-        }
+-        X.ready = true;
+-        if (PPL55.t != null) streetPeople(PPL55.t);
+-      }).catch(err => { console.warn('e5c5 street: ' + near + ' / ' + mid + ' failed to load', err); if (ctx.loadFail) ctx.loadFail(mid, err); });
+-      return X;
+-    }
+     for (const R of PPLROLES55) mkPpl55(R);
+-    /* THE STREET'S PEOPLE AT TIME t (null: nobody): each placed and posed from t alone, so a seek, a skip and a slow phone land
+-       on one picture (v6.4) */
++    lifeThings();
++    /* THE STREET'S PEOPLE AT TIME t (null: nobody): each placed from t alone, so a seek, a skip and a slow phone land on one picture (v6.4); who is posed, and by which body, is
++       settled from the lens that draws (pplShow, worldTick): a person out of its sight costs nothing, bones and matrices included */
+     function streetPeople(t) {
+-      PPL55.t = Number.isFinite(t) ? t : null;
++      PPL55.t = Number.isFinite(t) ? t : null; PPL55.n = (PPL55.n || 0) + 1;
+       for (const X of PPL55.list) {
+-        if (!X.ready) continue;
+-        if (PPL55.t == null) { X.g.visible = false; continue; }
++        if (!X.ready || PPL55.t == null) { X.on = false; X.g.visible = false; continue; }
+         const T = PPL55.t + (X.phase || 0);
+-        if (X.kind === 'stand') { X.g.position.set(X.x, X.y, X.z); X.g.rotation.y = X.ry; X.act.time = ((T % X.len) + X.len) % X.len; }
+-        else {
+-          const P = X.L / X.speed + (X.gap || 0), u = ((T % P) + P) % P, d = u * X.speed;
+-          if (d > X.L) { X.g.visible = false; continue; }
++        if (X.path) { const P = X.L / X.speed + (X.gap || 0), u = ((T % P) + P) % P, d = u * X.speed;
++          if (d > X.L) { X.on = false; X.g.visible = false; continue; }
+           const [x, z] = pplAlong55(X.path, d), [, , ra] = pplAlong55(X.path, Math.max(0, d - 0.6)), [, , rb] = pplAlong55(X.path, Math.min(X.L, d + 0.6));
+-          X.g.position.set(x, X.y, z); X.g.rotation.y = ra + angTo(ra, rb) * 0.5;
+-          X.act.time = ((u % X.len) + X.len) % X.len;
+-        }
+-        X.mixer.update(0); X.g.visible = true;
++          X.g.position.set(x, X.y + X.dy, z); X.g.rotation.y = ra + angTo(ra, rb) * 0.5; X.T = u; }
++        else X.T = T;
++        X.on = true; X.g.visible = true; X.fresh = PPL55.n;
+       }
++      if (PPL55.shade) PPL55.shade.visible = PPL55.t != null;
+     }
+     /* (a probe's read: who is on the street, where, and whether each has landed) */
+     function streetPeopleRead() { return PPL55.list.map(X => ({ who: X.who, kind: X.kind, ready: X.ready, shown: X.g.visible, speed: X.paceRead || null,
+@@ -4182,7 +4140,7 @@
+     function upRight(up) { if (gUp.visible !== up) gUp.visible = up; if (gDn.visible === up) gDn.visible = !up; for (const o of UPONLY) if (o.visible !== up) o.visible = up; }
+     function worldTick(cam) {
+       cityTick();
+-      cam.getWorldPosition(_camW);
++      cam.getWorldPosition(_camW); pplShow(cam);
+       const at = _camW.z > 40 ? 'L' : _camW.z < -40 ? '12' : '9';
+       /* (e5c3's build 15: the engine's warm-up shows every hidden thing for one frame and turns each back after it; the place
+          the lens stands in is never rightly hidden: when it is, every place is put right again) */
