@@ -11321,7 +11321,7 @@ What the baseline contains, by release:
   randomly twitch and move rapidly left to right or right to left"). My own code: a random jump of the eyes every second or so. One rule in the one function every face uses: the eyes go
   once, eased, when what the person looks at is really elsewhere, then rest; the glint half as far as the iris. Read on every build by the motion check (kind `face`): 95 stretches in four
   films of build 168, up to 2,745 degrees a second; none since.
-- **v33.0 build 170** (23 Dec 2026; @@LIVE170@@; his R125: "Only once you have done all of that, run a comprehensive bug test and debugging run"). EVERY LINE OF THE FINALE AND OF THE ENGINE
+- **v33.0 build 170** (23 Dec 2026; BUILT AND CHECKED, its send waiting on his go-ahead as this is written; his R125: "Only once you have done all of that, run a comprehensive bug test and debugging run"). EVERY LINE OF THE FINALE AND OF THE ENGINE
   SINCE 16 DEC READ by five readers side by side, each fault proved before it was touched, each mend read again: docs/V33.0-E5C5-CODEREVIEW.md. The voice that speaks through his mouth had
   been SILENT for everyone who played from the start, since the exchange was built: every probe had begun by a Continue, where it is decoded. A quick moment's "Got it" and "Too late" had
   never once been drawn (R99, called live since 152). Cheryl gone from her own room after a vision; a phone without canvas roundRect with no world at all; a desktop stuck after "Step

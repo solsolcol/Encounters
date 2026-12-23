@@ -2277,7 +2277,7 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
    for a phone, each new thing's pictures at the size they are seen at, proved the same (R157: tools/texfit.mjs, texsame.mjs; e5c5price.mjs LIST=1).
    Build 169 (23 Dec 2026, R169: the eyes twitching from side to side; BUILT, NOT LIVE YET; snapshot /home/user/e55-s169d): one place lays every eye in every film and in play (c_zface.js eyesGo: it goes once for a
    real change of look, eased, then rests; the random darts gone), the glint half as far as the iris; held on every build by the motion check (kind `face`: 95 stretches in four films of build 168, none now).
-   Build 170 (23 Dec 2026, R125, R166 and R69's light; BUILT, NOT LIVE YET, and it carries 169, never sent by itself; snapshot /home/user/e55-s170b): THE COMPREHENSIVE DEBUG, every line of the
+   Build 170 (23 Dec 2026, R125, R166 and R69's light; BUILT, NOT LIVE YET, and it carries 169, never sent by itself; snapshot /home/user/e55-s170d, chapter sha1 a5186827249e): THE COMPREHENSIVE DEBUG, every line of the
    finale and of the engine since 16 Dec read by five forks, each fault proved, mended and read again (docs/V33.0-E5C5-CODEREVIEW.md: who met each one). The worst: the Thevada's voice was SILENT for
    everyone who played from the start (its takes were never decoded; every probe had begun by a Continue, where they are: tools/probes/e5c5whole.mjs plays the whole night in one sitting and
    `__enc.sndAsked` says whether each sound asked for could be heard); a quick moment's "Got it" and "Too late" never once drawn since 152 (R99); Cheryl gone from her room after a vision; the finale
