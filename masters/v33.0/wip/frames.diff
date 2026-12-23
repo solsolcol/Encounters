@@ -1,6 +1,6 @@
 diff -ruN base/a_head.js frames/parts/a_head.js
 --- base/a_head.js	2026-12-23 14:00:14.472292409 +0000
-+++ frames/parts/a_head.js	2026-12-23 15:39:05.505171552 +0000
++++ frames/parts/a_head.js	2026-12-23 15:44:45.133093387 +0000
 @@ -94,7 +94,7 @@
       through the coffee shop's window: from the street's side it lit their backs and the street read as dusk (build 41) */
    const MORNING = sky({
@@ -12,7 +12,7 @@ diff -ruN base/a_head.js frames/parts/a_head.js
      vmHemi: [0xf4f0ea, 0x7a6e62, 0.92], vmKey: [0xffeed4, 0.72] });
 diff -ruN base/b_world.js frames/parts/b_world.js
 --- base/b_world.js	2026-12-23 14:00:14.472841354 +0000
-+++ frames/parts/b_world.js	2026-12-23 15:39:05.504824720 +0000
++++ frames/parts/b_world.js	2026-12-23 15:44:45.132686170 +0000
 @@ -1004,20 +1004,20 @@
      function wallRun(mat, along, mid, d, a0, a1, y0, y1, opens = [], o = {}) {
        /* (R37: `caps: false` draws no piece's top or underside: a room's own face of a wall the corridor already builds (the
@@ -215,7 +215,7 @@ diff -ruN base/b_world.js frames/parts/b_world.js
        if (was !== name || !worldGrade.laid) { worldGrade.laid = true; worldGrade(was === name ? 0 : 0.9); }
 diff -ruN base/c_cast.js frames/parts/c_cast.js
 --- base/c_cast.js	2026-12-23 14:00:14.472420939 +0000
-+++ frames/parts/c_cast.js	2026-12-23 15:39:05.447381668 +0000
++++ frames/parts/c_cast.js	2026-12-23 15:44:45.023309512 +0000
 @@ -292,11 +292,19 @@
      }
      /* the two lights turned for one lens: the picture's own, and each mirror's (b_world.js: its room is drawn from behind the glass, so a face looking into it was lit from
@@ -247,7 +247,7 @@ diff -ruN base/c_cast.js frames/parts/c_cast.js
          if (m > 0) { U.d.value.lerp(_flO, m).normalize(); P.faceOwn = m; P.faceV = P.faceV || [0, 0]; P.faceV[0] = _flV.x + (vx - _flV.x) * m; P.faceV[1] = _flV.z + (vz - _flV.z) * m; } }
 diff -ruN base/c_yfilm.js frames/parts/c_yfilm.js
 --- base/c_yfilm.js	2026-12-23 14:00:14.472460441 +0000
-+++ frames/parts/c_yfilm.js	2026-12-23 15:39:05.545515788 +0000
++++ frames/parts/c_yfilm.js	2026-12-23 15:44:45.225145399 +0000
 @@ -970,32 +970,34 @@
        const PANP = () => { const u = smo(c01(((F1.t != null ? F1.t : 0) - T.zv55o7 + 0.45) / 0.95)); return CW([lp(-0.37, 0.37, u), lp(1.235, 1.245, u), 0.87])(); };
        /* (the train's picture stands on the kerb just short of a street lamp's post, the nearest to where the cab comes in it: b_world.js LAMPX) */
@@ -317,7 +317,7 @@ diff -ruN base/c_yfilm.js frames/parts/c_yfilm.js
 -        SH(T.zv55m5 - 0.15, T.b1 - 0.04, 'glass', E6(5.62, 1.52, 0.10), E6(5.36, 1.44, 1.5), [76, 56], E6(5.52, 1.50, 0.34), E6(5.37, 1.45, 1.5), [70, 46], { focus: false }),
 -        SH(T.b1 - 0.04, T.b2 - 0.04, 'edge', E6(4.96, 1.40, 0.36), E6(5.40, 1.66, 0.035), [48, 36], E6(5.00, 1.41, 0.33), E6(5.40, 1.66, 0.035), [45, 33.5], { focus: false }),
 +        SH(T.zv55m5 - 0.15, T.b1 - 0.04, 'glass', E6(5.62, 1.52, 0.10), E6(5.36, 1.44, 1.5), [56, 56], E6(5.52, 1.50, 0.34), E6(5.37, 1.45, 1.5), [53, 46], { focus: false, p: [E6(5.50, 1.52, 0.10), E6(4.80, 1.50, 1.5), E6(5.44, 1.51, 0.18), E6(4.80, 1.50, 1.5)] }),
-+        SH(T.b1 - 0.04, T.b2 - 0.04, 'edge', E6(5.06, 1.34, 1.18), E6(5.66, 1.60, 0.02), [58, 44], E6(5.12, 1.36, 1.06), E6(5.64, 1.61, 0.02), [55, 41], { focus: false }),
++        SH(T.b1 - 0.04, T.b2 - 0.04, 'edge', E6(5.36, 1.39, 1.02), E6(5.55, 1.46, 0.02), [54, 42], E6(5.40, 1.40, 0.88), E6(5.56, 1.46, 0.02), [51, 39], { focus: false }),
          SH(T.b2 - 0.04, T.b3 - 0.04, 'start', E6(6.45, 1.36, 0.92), E6(5.32, 1.36, 1.46), [60, 45], E6(6.43, 1.36, 0.95), E6(5.32, 1.37, 1.46), [54, 40], { focus: false }),
          SH(T.b3 - 0.04, T.ch55m1 - 0.12, 'high', E6(2.7, 2.42, 3.75), E6(5.3, 0.95, 1.05), [58, 44], E6(2.75, 2.40, 3.70), E6(5.3, 0.96, 1.05), [57, 43], { focus: false }),
          SH(T.ch55m1 - 0.12, T.zv55m1 - 0.10, 'pastHer', E6(6.46, 1.60, 2.10), E6(5.74, 1.50, 0.02), [54, 40], E6(6.43, 1.59, 2.00), E6(5.76, 1.50, 0.02), [51, 38], { focus: false }),

@@ -323,11 +323,13 @@ LIPIN, GUM, DARK = [0.36, 0.10, 0.09], [0.30, 0.09, 0.09], [0.012, 0.004, 0.004]
 # from the side there was a wedge of the cheek's inside at each corner too. Now a throat joins the two linings and each side is shut by a cheek (nothing of the linings' own points moved).
 # And it is painted as an open mouth is seen: wet red just inside the lips, falling to a dark warm red a few millimetres in (never black: a black mouth is a hole).
 if MOUTH2: DARK = [0.040, 0.011, 0.010]
-add(strip([(pu, LIPIN, wu), (off(pu, 0.0006, -0.0028), LIPIN, wu), (off(pu, 0.0042, -0.0062), GUM, wu * 0.5), (off(pu, 0.0105, -0.0085), GUM, 0), (off(pu, 0.0125, -0.0200), DARK, 0), (off(pu, 0.0050, -0.0400), DARK, 0.2)]))
+# (the upper lip's inside lies in FRONT of the teeth: its third and fourth rows ran through them, so where the lips stood forward a torn edge of gum showed across the teeth)
+UPR = [(0.0006, -0.0028), (0.0040, -0.0043), (0.0105, -0.0052), (0.0125, -0.0200), (0.0050, -0.0400)] if MOUTH2 else [(0.0006, -0.0028), (0.0042, -0.0062), (0.0105, -0.0085), (0.0125, -0.0200), (0.0050, -0.0400)]
+add(strip([(pu, LIPIN, wu), (off(pu, *UPR[0]), LIPIN, wu), (off(pu, *UPR[1]), GUM, wu * 0.5), (off(pu, *UPR[2]), GUM, 0), (off(pu, *UPR[3]), DARK, 0), (off(pu, *UPR[4]), DARK, 0.2)]))
 add(strip([(off(pl, -0.0050, -0.0400), DARK, 0.4), (off(pl, -0.0130, -0.0200), DARK, 0.9), (off(pl, -0.0105, -0.0090), GUM, 1), (off(pl, -0.0046, -0.0066), GUM, np.maximum(wl, 0.8 * edge)), (off(pl, -0.0006, -0.0028), LIPIN, wl), (pl, LIPIN, wl)]))
 if MOUTH2:
     DEEP = [0.020, 0.006, 0.006]; add(strip([(off(pu, 0.0050, -0.0400), DARK, 0.2), ((off(pu, 0.0050, -0.0400) + off(pl, -0.0050, -0.0400)) / 2 - np.array([0, 0, 0.004]), DEEP, 0.3), (off(pl, -0.0050, -0.0400), DARK, 0.4)]))      # the throat
-    UP_ = [(pu, LIPIN, wu), (off(pu, 0.0006, -0.0028), LIPIN, wu), (off(pu, 0.0042, -0.0062), GUM, wu * 0.5), (off(pu, 0.0105, -0.0085), GUM, 0 * wu), (off(pu, 0.0125, -0.0200), DARK, 0 * wu), (off(pu, 0.0050, -0.0400), DARK, 0 * wu + 0.2)]
+    UP_ = [(pu, LIPIN, wu), (off(pu, *UPR[0]), LIPIN, wu), (off(pu, *UPR[1]), GUM, wu * 0.5), (off(pu, *UPR[2]), GUM, 0 * wu), (off(pu, *UPR[3]), DARK, 0 * wu), (off(pu, *UPR[4]), DARK, 0 * wu + 0.2)]
     LO_ = [(off(pl, -0.0050, -0.0400), DARK, 0 * wl + 0.4), (off(pl, -0.0130, -0.0200), DARK, 0 * wl + 0.9), (off(pl, -0.0105, -0.0090), GUM, 0 * wl + 1), (off(pl, -0.0046, -0.0066), GUM, np.maximum(wl, 0.8 * edge)), (off(pl, -0.0006, -0.0028), LIPIN, wl), (pl, LIPIN, wl)]
     for j_ in (0, len(pu) - 1):                        # a cheek at each corner: the end of every row of both linings, fanned about their middle
         q_ = np.array([p_[j_] for p_, _, _ in UP_ + LO_]); w_ = np.array([v_[j_] for _, _, v_ in UP_ + LO_]); c_ = np.array([k_ for _, k_, _ in UP_ + LO_], float) * 0.6; n_ = len(q_); f_ = [[i, (i + 1) % n_, n_] for i in range(n_)]; f_ = f_ if j_ else [[b, a, c] for a, b, c in f_]
@@ -350,10 +352,11 @@ def teeth2(up):
     # the skin beside the mouth whenever the lips drew together for an "oo"
     wd, dl = ([8.4, 6.6, 7.6, 6.8, 6.6], [0.0, 0.75, 0.15, 0.5, 0.9]) if up else ([5.3, 5.8, 6.7, 6.9, 7.0], [0.1, 0.0, 0.2, 0.3, 0.5]); xs, col, rag = [], [], []; x = 0.0
     for w_, d_ in zip(wd, dl):
-        for f, c, r_ in ((0.0, 0.62, 0.70), (0.09, 0.90, 0.22), (0.30, 1.0, 0.02), (0.70, 1.0, 0.0), (0.91, 0.90, 0.28), (1.0, 0.62, 0.80)): xs.append(x + w_ * f); col.append(c); rag.append(d_ + r_)
+        for f, c, r_ in ((0.0, 0.66, 0.46), (0.08, 0.92, 0.14), (0.30, 1.0, 0.02), (0.70, 1.0, 0.0), (0.92, 0.92, 0.18), (1.0, 0.66, 0.52)): xs.append(x + w_ * f); col.append(c); rag.append(d_ + r_)
         x += w_ + 1e-4
-    xs = np.array(xs) * mm; X = np.concatenate([-xs[:0:-1], xs]); K = np.concatenate([np.array(col)[:0:-1], col]); G_ = np.concatenate([np.array(rag)[:0:-1], rag]) * mm; keep = np.abs(X) < HW * 0.84; X, K, G_ = X[keep], K[keep], G_[keep]
-    z = -X ** 2 / (2 * 0.0235) * 1.02; dim = 0.10 + 0.90 * (1 - smo((np.abs(X) / HW - 0.24) / 0.56)); y0 = float(lipY(XM)); zf = ZLIP - (0.0052 if up else 0.0070); n = len(X); base_ = np.stack([XM + X, np.full(n, y0), zf + z], 1); c = lambda k: np.stack([0.66 * K * dim * k, 0.60 * K * dim * k, 0.51 * K * dim * k], 1); sg = 1 if up else -1
+    xs = np.array(xs) * mm; X = np.concatenate([-xs[:0:-1], xs]); K = np.concatenate([np.array(col)[:0:-1], col]); G_ = np.concatenate([np.array(rag)[:0:-1], rag]) * mm; keep = np.abs(X) < HW * 0.80; X, K, G_ = X[keep], K[keep], G_[keep]
+    # (the row keeps BEHIND the lips all the way along: on one arch of its own it stood level with the mouth's corners, and came through the cheek when they drew in)
+    zl = np.interp(XM + X, pu[:, 0], pu[:, 2]) if pu[0, 0] < pu[-1, 0] else np.interp(XM + X, pu[::-1, 0], pu[::-1, 2]); z = np.minimum(-X ** 2 / (2 * 0.0235) * 1.02, zl - ZLIP - 0.0035 * (np.abs(X) / HW) ** 2); dim = 0.05 + 0.95 * (1 - smo((np.abs(X) / HW - 0.27) / 0.53)); y0 = float(lipY(XM)); zf = ZLIP - (0.0052 if up else 0.0070); n = len(X); base_ = np.stack([XM + X, np.full(n, y0), zf + z], 1); c = lambda k: np.stack([0.66 * K * dim * k, 0.60 * K * dim * k, 0.51 * K * dim * k], 1); sg = 1 if up else -1
     r = lambda dy, dz, g=0.0: base_ + np.stack([np.zeros(n), dy + sg * g * G_, np.full(n, dz)], 1); gum_ = np.array(GUM) * dim[:, None] * 0.55; back = np.array(DARK) * 0.8
     if up: return strip([(r(0.0100, -0.0010), gum_, 0), (r(0.0074, 0.0), c(0.18), 0), (r(0.0032, 0.0004), c(0.34), 0), (r(0.0012, 0.0004), c(0.62), 0), (r(-0.0004, 0.0002, 0.35), c(0.90), 0), (r(-0.0013, -0.0001, 0.9), c(1.0), 0), (r(-0.0017, -0.0009, 1.0), c(0.72), 0), (r(-0.0012, -0.0021, 1.0), c(0.30), 0), (r(0.0060, -0.0045), back, 0)])
     return strip([(r(-0.0016, -0.0045), back, 1), (r(-0.0014, -0.0021, 1.0), c(0.22), 1), (r(-0.0012, -0.0009, 1.0), c(0.42), 1), (r(-0.0016, 0.0, 0.8), c(0.50), 1), (r(-0.0050, 0.0003), c(0.42), 1), (r(-0.0085, 0.0), c(0.22), 1), (r(-0.0110, -0.0008), gum_, 1)])
@@ -576,6 +579,17 @@ MM = np.zeros((len(MV), len(MORPHS), 3)); MM[:, mi['jaw']] = turnP(MV, MW)
 tr = cKDTree(np.vstack([pu, pl])); allr = np.concatenate([ring, ringL]); d, i = tr.query(MV); f = np.exp(-(d / 0.0035) ** 2)
 nl = len(ring)
 for nm in ('wide', 'round', 'press', 'smile'): MM[:, mi[nm]] = MD[allr[i], mi[nm]] * f[:, None]
+if MOUTH2:
+    # (the inside of a lip goes with ITS OWN lip, row by row and the same column: each point had taken the shape of whichever lip point lay nearest, a different one from column to column, and
+    #  drawn together the lips showed a torn edge of gum over the teeth. The teeth and the tongue are bone and muscle of their own: no lip moves them)
+    LSH = [1.0, 0.96, 0.60, 0.15, 0.0, 0.0]; k5 = np.array([1, 2, 3, 2, 1]) / 9.0
+    for nm in ('wide', 'round', 'press', 'smile'):
+        MM[:nMouth, mi[nm]] = 0
+        for r0, src_, sh_ in ((0, ring, LSH), (nl * 6, ringL, LSH[::-1])):
+            q_ = MD[src_, mi[nm]]; q2 = np.stack([np.convolve(np.pad(q_[:, c_], 2, mode='edge'), k5, 'valid') for c_ in range(3)], 1)
+            for r_, w_ in enumerate(sh_): MM[r0 + r_ * nl:r0 + (r_ + 1) * nl, mi[nm]] = q2 * w_
+        for e_, j_ in enumerate((0, nl - 1)):          # the cheeks at the corners: the ends of the same rows, and their middle
+            a_ = nl * 15 + e_ * 13; up_, lo_ = MD[ring[j_], mi[nm]], MD[ringL[j_], mi[nm]]; MM[a_:a_ + 13, mi[nm]] = np.vstack([np.outer(LSH, up_), np.outer(LSH[::-1], lo_), (up_ + lo_)[None] * 0.15])
 for r0, src_ in ((0, ring), (nl * 6 + nl * 5, ringL)): MM[r0:r0 + nl] = MD[src_]              # the very edge: the lips' own, exactly
 MM[nMouth:] = 0
 # ------------------------------------------------------------------ 8 · out: the pieces that move, the rest, the mouth
