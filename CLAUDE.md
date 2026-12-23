@@ -2239,18 +2239,19 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
    Build 162 (23 Dec 2026, R125 to R127; live, deploy 6b2b3f6793e75310f37bd621; build 161 was built and never sent: the session's permission check held its deploy command until he allowed it; snapshot
    /home/user/e55-s162a): the street run on 620 m either way with the city round it and its small things; from the rooms the real street under the window, low roofs, mist, the far city
    picture sharpened twice. 161 had the road plain black from a standing height (each long flat piece was one piece 1,240 m long: laid in 20 m lengths in 162, b_world.js runX).
-   Build 163 (23 Dec 2026, R136, R138, R139; BUILT AND CHECKED, NOT YET SENT: its deploy command waits on his go-ahead; snapshot /home/user/e55-s163a): Master Zavier's open eyes
+   Build 163 (23 Dec 2026, R136, R138, R139; never sent by itself, live inside build 166; snapshot /home/user/e55-s163a): Master Zavier's open eyes
    1.8 mm taller and both built to one measure, soft lashes that are seen, a thin faint shade at the top and bottom of each (tools/face/eyetall.py; the recipe faces.sh; only
    assets/p55zavh.glb changed; docs/research/V33.0-EYELIDS.md section 5).
-   Build 164 (23 Dec 2026, R140, R141; BUILT AND CHECKED, NOT YET SENT, and it carries 163, which was never sent; snapshot /home/user/e55-s164a): a little more shading along his
+   Build 164 (23 Dec 2026, R140, R141; never sent by itself, live inside build 166; snapshot /home/user/e55-s164a): a little more shading along his
    upper eyelid's edge (a soft shade on the lid's own skin: tools/face/eyetall.py TALLLID; docs/research/V33.0-EYELIDS.md section 5b).
-   Build 165 (23 Dec 2026, R142 to R151; BUILT AND CHECKED, NOT YET SENT, and it carries 163 and 164; snapshot /home/user/e55-s165a): Master Zavier's eyes as he picked them step by
+   Build 165 (23 Dec 2026, R142 to R151; never sent by itself, live inside build 166; snapshot /home/user/e55-s165a): Master Zavier's eyes as he picked them step by
    step: each 4.4 mm wider (2.3 at the outer corner, 2.1 by the nose), the upper edge one even arc, the strongest shade, lashes a quarter longer and run out to both corners, and no
    faint triangle over the shut lid (the closed lid is filled from the sheet WITHOUT the lid's shade: tools/face/lidatlas.py T2, facerig.py EDGETEX; the recipe prints what of the
    shade is left shut). Of R137: the city's lit windows no longer speckled, the towers' tops varied. docs/research/V33.0-EYELIDS.md section 5c.
-   Build 166 (23 Dec 2026, R152; BUILT AND CHECKED, NOT YET SENT, and it carries 163 to 165; snapshot /home/user/e55-s166a): each of his brows drawn 2.5 mm toward his nose at its
+   Build 166 (23 Dec 2026, R152; LIVE, deploy 6b2ba064ddfcb7966854e8ee, and it carries 163 to 165, which were never sent by themselves; snapshot /home/user/e55-s166a): each of his brows drawn 2.5 mm toward his nose at its
    inner end, from its own paint (tools/face/browin.py; the recipe's BROWX; docs/research/V33.0-EYELIDS.md section 5d).
-   STILL OWED: 166 sent; the rest of R137 (real car bodies on the road seen from the rooms, the hotel's back yard, the lit signs from the twelfth floor, phone views); the bridge into
+   STILL OWED: R153 (23 Dec 2026: "The streets is still too empty looking, both on ground and the top down view, the buildings are too basic looking": the street filled and its
+   buildings made real, with R137's rest: real car bodies on the road seen from the rooms, the hotel's back yard, the lit signs from the twelfth floor, phone views); the bridge into
    Season 2 (put to him as a tap, no answer yet), then Season 2's plan; every ask not yet live; only then the comprehensive debug.
   HIS ASKS OF THREE DAYS, EACH WITH ITS STATE: docs/V33.0-E5C5-ASKS.md and his
    page https://claude.ai/artifact/GvGJDFm1WfqdpoXTfJuq9e, both written by masters/v33.0/asks/asks.py (a new message is a row there too).
