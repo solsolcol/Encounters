@@ -1,0 +1,36 @@
+diff -ru a_sounds.js a_sounds.js
+--- a_sounds.js	2026-12-23 14:00:14.472353517 +0000
++++ a_sounds.js	2026-12-23 14:24:48.973696372 +0000
+@@ -25,6 +25,9 @@
+     /* (R52, 21 Dec 2026) her landing on the carpet when her fall is not caught */
+     'u55thud',
+     /* (R72, 22 Dec 2026) the pink taxi going by the lens on the wet road, the film's first picture */
+-    'u55carby'
++    'u55carby',
++    /* (R153 and R159, 23 Dec 2026) the opening's street heard as it is now seen: a city bus and a tuk-tuk down the cab's right side, a car across behind the lens, a grill's sizzle and
++       the noodle tables' low talk as the lens goes by them (masters/v33.0/sound/street/make.py) */
++    'u55buspass', 'u55tukpass', 'u55carfar', 'u55grill', 'u55stall'
+   ];
+   const SND55 = new Set(U55_SOUNDS);
+diff -ru z_tail.js z_tail.js
+--- z_tail.js	2026-12-23 14:00:14.472722181 +0000
++++ z_tail.js	2026-12-23 14:30:36.443996112 +0000
+@@ -49,6 +49,18 @@
+       sfx(T.zv55o8 + 0.9, 'u55trainnear', 0.6);                          // (over them as he names it, the picture gone out to the road under it)
+       /* (R68, R85) the two doors of the taxi as the picture goes out to the drive, and the taxi away; the glass doors sliding apart; the bell on the desk; the lift's bell across
+          the lobby and its doors; on nine the bell and its doors; her card, her door, and it shutting; his card, his door, and it shutting */
++      /* (R153 and R159, 23 Dec 2026) THE STREET HEARD as it is now seen: what goes by close is heard going by, on its own side, at the second it does (masters/v33.0/sound/street/
++         make.py: each file made to its own pass, worked out from the traffic's rows and the lens's track). The noodle tables on the left as the film opens, their low talk and their
++         spoons, the next set nearer as the lens goes over it; the grill's sizzle behind the lens as the cab creeps past it, left to right; the red car and the pale one the other
++         way under her two lines; as they pull off, the bus down his side of the cab and the tuk-tuk after it; and the dark car behind the lens as they stand before the hotel.
++         (each cue its file's own pass before that moment: 6.95, 2.55, 1.25, 1.9, 2.4, 2.2 and 1.9 s) */
++      sfx(T.zv55o1 - 5.75, 'u55stall', 0.6);                            // (passed at T.zv55o1 + 1.2)
++      sfx(T.zv55o1 + 1.9, 'u55grill', 0.95);                              // (at + 4.45, 2.1 m off)
++      sfx(T.ch55o7 + 0.08, 'u55carby', 0.55);                            // (the red car, at + 1.33, 14 m off)
++      sfx(T.ch55o8 - 1.3, 'u55carfar', 0.7);                             // (the pale car, at + 0.6, 16 m off)
++      sfx(T.porch - 0.8, 'u55buspass', 0.7);                            // (the bus, at + 1.6, 12 m off to the right)
++      sfx(T.porch + 0.76, 'u55tukpass', 0.7);                           // (the tuk-tuk, at + 2.96, 17 m off to the right)
++      sfx(T.out + 1.99, 'u55carfar', 0.55);                              // (the dark car, at + 3.89, 8.5 m behind the lens)
+       sfx(T.out - 0.25, 'u55taxidoor', 0.6);
+       sfx(T.out + 0.2, 'u55taxidoor', 0.38);
+       sfx(T.out + 0.35, 'u55carby', 0.34);

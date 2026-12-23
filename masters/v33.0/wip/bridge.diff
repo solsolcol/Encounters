@@ -1,7 +1,7 @@
 diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 --- base/c_zzbridge.js	1970-01-01 00:00:00.000000000 +0000
-+++ bridge/parts/c_zzbridge.js	2026-12-23 14:40:13.510182606 +0000
-@@ -0,0 +1,326 @@
++++ bridge/parts/c_zzbridge.js	2026-12-23 14:57:59.725256248 +0000
+@@ -0,0 +1,329 @@
 +    /* ================================================================ THE BRIDGE INTO SEASON 2, ITS PICTURE: "THROUGH THE MIRROR" (masters/v33.0/parts/c_zzbridge.js; its clock, its
 +       cues and THE SWITCH THAT IS OFF: y_zbridge.js). Chad, 22 Dec 2026 (R121 of docs/V33.0-E5C5-PLAN.md): "I want the player to go straight into season 2 ... Think about a cool way to
 +       bridge into season 2 that is impressive and exciting with cool effects and sound effects and music." The design: docs/V34.0-S2-BRIDGE.md.
@@ -13,7 +13,7 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +    /* the panes: each chapter's own numbers, written by season.py from the pictures themselves: [chapter, the nearest thing in its picture and the farthest kept (metres), the tangent of half its
 +       lens, its middle colour]; in the order the flight meets them, newest first */
 +    //@@SEASON
-+    const SEASON55 = [['e5c5', 4.601, 35.38, 0.1132, 0.143, 0.082, 0.045], ['e5c4', 4.601, 35.38, 0.1132, 0.143, 0.082, 0.045], ['e5c3', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e5c2', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e5c1', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e4c5', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e4c4', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e4c3', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e4c2', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e4c1', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e3c5', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e3c4', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e3c3', 1.672, 21.91, 0.5696, 0.214, 0.154, 0.101], ['e3c2', 1.672, 21.91, 0.5696, 0.214, 0.154, 0.101], ['e3c1', 1.672, 21.91, 0.5696, 0.214, 0.154, 0.101], ['e2c5', 1.672, 21.91, 0.5696, 0.214, 0.154, 0.101], ['e2c4', 1.672, 21.91, 0.5696, 0.214, 0.154, 0.101], ['e2c3', 1.672, 21.91, 0.5696, 0.214, 0.154, 0.101], ['e2c2', 1.672, 21.91, 0.5696, 0.214, 0.154, 0.101], ['e2c1', 1.672, 21.91, 0.5696, 0.214, 0.154, 0.101], ['ch5', 1.672, 21.91, 0.5696, 0.214, 0.154, 0.101], ['ch4', 1.672, 21.91, 0.5696, 0.214, 0.154, 0.101], ['ch3', 2.636, 80.0, 0.5696, 0.322, 0.189, 0.157], ['ch2', 0.461, 5.96, 0.5696, 0.215, 0.096, 0.086], ['ch1', 4.654, 36.35, 0.3633, 0.062, 0.069, 0.062]];
++    const SEASON55 = [['e5c5', 4.601, 35.38, 0.1132, 0.143, 0.082, 0.045], ['e5c4', 4.601, 35.38, 0.1132, 0.143, 0.082, 0.045], ['e5c3', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e5c2', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e5c1', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e4c5', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e4c4', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e4c3', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e4c2', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e4c1', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e3c5', 5.696, 80.0, 0.3491, 0.3, 0.168, 0.098], ['e3c4', 2.032, 6.39, 0.5696, 0.447, 0.406, 0.327], ['e3c3', 2.032, 6.39, 0.5696, 0.447, 0.406, 0.327], ['e3c2', 2.032, 6.39, 0.5696, 0.447, 0.406, 0.327], ['e3c1', 2.032, 6.39, 0.5696, 0.447, 0.406, 0.327], ['e2c5', 2.032, 6.39, 0.5696, 0.447, 0.406, 0.327], ['e2c4', 2.032, 6.39, 0.5696, 0.447, 0.406, 0.327], ['e2c3', 2.032, 6.39, 0.5696, 0.447, 0.406, 0.327], ['e2c2', 2.032, 6.39, 0.5696, 0.447, 0.406, 0.327], ['e2c1', 2.032, 6.39, 0.5696, 0.447, 0.406, 0.327], ['ch5', 0.866, 4.14, 0.5696, 0.16, 0.12, 0.078], ['ch4', 1.642, 22.62, 0.5696, 0.236, 0.157, 0.095], ['ch3', 2.636, 80.0, 0.5696, 0.322, 0.189, 0.157], ['ch2', 0.461, 5.96, 0.5696, 0.215, 0.096, 0.086], ['ch1', 1.946, 18.47, 0.4245, 0.259, 0.071, 0.043]];
 +    //@@SEASONEND
 +    /* a smooth curve through [time, value] points that never overshoots them (Fritsch and Carlson's slopes) */
 +    function brCurve(K) {
@@ -108,7 +108,7 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +            '  vec3 av = vAv.rgb;',
 +            '  if (vF > 1.5 || (vF < 0.5 && vE.z < 0.0)) { gl_FragColor = vec4(av * 0.05 * fogk, 1.0); return; }',
 +            '  if (vF > 0.5) { gl_FragColor = vec4((vec3(0.30, 0.42, 0.46) * 0.55 + av * 0.9) * fogk * wake * (uFlip > 0.5 ? 0.35 : 1.0), 1.0); return; }',
-+            '  float D0 = 0.5 * vC.y / vTan; vec3 d = vP - vE; vec2 s0 = vP.xy / D0, ds = d.xy / max(-d.z, 0.03) - s0; ds *= 0.66 / (1.0 + 0.75 * length(ds)); vec2 sl = s0 + ds; float bev = 1.0 - smoothstep(0.0, 0.032, eb);',
++            '  float D0 = 0.5 * vC.y / vTan; vec3 d = vP - vE; vec2 s0 = vP.xy / D0, ds = d.xy / max(-d.z, 0.03) - s0; ds *= 0.50 / (1.0 + 0.75 * length(ds)); vec2 sl = s0 + ds; float bev = 1.0 - smoothstep(0.0, 0.032, eb);',
 +            '  vec2 bn2 = ed.x < ed.y ? vec2(sign(vP.x), 0.0) : vec2(0.0, sign(vP.y)); sl += bn2 * bev * -0.35;',
 +            '  vec2 uv = vP.xy / vC.xy + 0.5; vec3 col = av;',
 +            '  if (uHave > 0.5) { vec2 c = cellOf(vI), fr = vec2(16.0 / 9.0, 1.0) * vTan * 2.0; float zn = vC.z, zf = vC.w, s = D0 / zn, iN = 1.0 / zn, iF = 1.0 / zf;',
@@ -269,7 +269,7 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +          '  if (uBlur > 0.0008) { float j = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453), w = 0.0; for (int i = 0; i < 16; i++) { float k = (float(i) + j) / 16.0, wt = 1.0 - 0.45 * k; vec2 u = uVP + (uv - uVP) * (1.0 - uBlur * k); c += vec3(S(u + cd * 0.7).r, S(u).g, S(u - cd * 0.7).b) * wt; w += wt; } c /= w; }',
 +          '  else c = vec3(S(uv + cd).r, S(uv).g, S(uv - cd).b);',
 +          '  vec2 bu = clamp(uv, 0.01, 0.99); vec3 bl = BL(bu, 2.6) * 0.34 + BL(bu, 4.0) * 0.36 + BL(bu, 5.4) * 0.40; c += max(bl - 0.035, 0.0) * uBloom;',
-+          '  c += vec3(0.60, 0.74, 0.92) * uWave.y * (0.10 * exp(-x1 * x1 * 40.0) + 0.05 * exp(-x2 * x2 * 26.0)) * smoothstep(0.02, 0.2, uWave.x); c *= uGain; c += uFl.rgb * uFl.a * (1.0 - 0.35 * r);',
++          '  c += vec3(0.60, 0.74, 0.92) * uWave.y * (0.055 * exp(-x1 * x1 * 60.0) + 0.02 * exp(-x2 * x2 * 40.0)) * smoothstep(0.02, 0.2, uWave.x); c *= uGain; c += uFl.rgb * uFl.a * (1.0 - 0.35 * r);',
 +          '  if (uWhite.x > 0.0) { vec2 wd = (gl_FragCoord.xy / uRes - uWhite.yz) * vec2(uAsp, 1.0); float k = uWhite.x, wa = 1.6 * k * exp(-dot(wd, wd) / (0.012 + 1.9 * k * k * k)) + 1.05 * k * k * k * k; c = 1.0 - (1.0 - clamp(c, 0.0, 1.0)) * exp(-3.2 * wa * vec3(1.0, 0.985, 0.95)); } float mx = max(c.r, max(c.g, c.b)); c *= mx > 0.72 ? (0.72 + 0.28 * (1.0 - exp(-(mx - 0.72) / 0.28))) / mx : 1.0;',
 +          '  gl_FragColor = vec4(c, 1.0);\n  #include <colorspace_fragment>\n}'].join('\n') })));
 +      fs.frustumCulled = false; fs.renderOrder = 99999; fs.visible = false; fs.name = 'the bridge: what is behind the glass, over the whole screen';
@@ -287,9 +287,12 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +        /* a glance at each of the first panes as it comes up, less and less as they come quicker */
 +        for (const p of PN) { if (p.i > 9 || p.extra) break; const c0 = p.t - 1.05 * p.gap, u = (t - c0) / (0.95 * p.gap), g = Math.abs(u) < 1 ? Math.pow(1 - u * u, 2) * 0.30 * (1 - p.i / 10) : 0; if (g > 0) { ax += (p.x - ax) * g; ay += (p.y - ay) * g; } }
 +        pS.set(x, y, z); aS.set(ax * w, ay * w, w > 0 ? az * w - 0.4 * (1 - w) : -0.4); return { v }; };
++      /* the picture's colour: his room before the day, cold, its corners going; past the glass none of the room's colour at all */
++      const GROOM = GR({ black: 0.012, contrast: 0.34, glow: 0.42, knee: 0.62, grain: 0.03, vignette: 0.62, sat: 0.80, split: 0.9, shadow: [0.86, 0.98, 1.20], high: [0.96, 1.0, 1.06] }), GIN = GR({ black: 0.008, contrast: 0.22, glow: 0.16, knee: 0.86, grain: 0.018, vignette: 0.26, sat: 1.06, split: 0.5, shadow: [0.97, 1.0, 1.05], high: [1.0, 1.0, 1.0] }); let gNow = null, tWas = -9;
++      const colour = (t) => { const g = t < T.cross - 0.12 ? GROOM : GIN; if (g !== gNow && WORLD.gradeOver) { WORLD.gradeOver(g, gNow && Math.abs(t - tWas) < 0.5 ? 0.45 : 0); gNow = g; } tWas = t; };
 +      const ring = (i, t0, x, y, k, t) => RINGS[i].set(x, y, t - t0, t >= t0 && t < t0 + 6 ? k : 0);
 +      return { R, PN, SC, cam2, rt, U, FU, BU, pq, fs, hq, iq, G, PH, T,
-+        lay(t) { drawn = false; const v = lensAt(t).v, f = R.lens(t), ro = R.roll(t), z = pS.z, inside = z < 0.30;
++        lay(t) { drawn = false; colour(t); const v = lensAt(t).v, f = R.lens(t), ro = R.roll(t), z = pS.z, inside = z < 0.30;
 +          /* what is behind the glass, seen from the same place by its own lens */
 +          cam2.fov = f; cam2.position.copy(pS); cam2.up.set(0, 1, 0); cam2.lookAt(aS); if (ro) cam2.rotateZ(ro); cam2.updateMatrixWorld(true); U.uEye.value.copy(pS); U.uT.value = t;
 +          U.uStreak.value = Math.min(2.4, Math.max(0, v - 1.2) * 0.085); U.uDust.value = brSm(T.k3, T.cross, t) * (1 - brSm(T.burn - 0.3, T.burn + 0.2, t)) * 0.9 + 0.25 * brSm(T.burn + 1.0, T.burn + 4, t); U.uEmber.value = Math.max(0, t - T.burn); U.uPhone.value = brSm(T.burn + 0.5, T.burn + 2.2, t); U.uSwell.value = brSm(T.white - 0.25, T.cut + 0.05, t); U.uLit.value = Math.max(0, Math.min(9.5, (t - T.digits) / T.each)); U.uSoft.value = 1 - 0.35 * brSm(T.burn + 4, T.digits, t);
@@ -297,7 +300,7 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +          const warm = t < 0.3; if (warm) { mine.phone.visible = mine.table.visible = true; }
 +          ring(0, T.k1, -0.17, 0.13, 0.75, t); ring(1, T.k2, 0.15, -0.06, 0.95, t); ring(2, T.k3, -0.02, 0.04, 1.25, t); ring(3, T.k3 + 0.55, 0.0, 0.03, 0.9 * brSm(T.k3, T.k3 + 1, t), t);
 +          BU.uOpen.value = brSm(T.k3 + 0.15, T.cross - 0.75, t); im.uniforms.uK.value = Math.max(0, Math.min(1, (t - T.k3 - 0.2) / (T.cross + 0.2 - T.k3 - 0.2)));
-+          hm.opacity = 0.30 * brSm(T.k3 + 0.3, T.cross - 1.0, t) + 0.05 * Math.max(0, 1 - Math.abs(t - T.k3 - 0.2) / 0.4);
++          hm.opacity = 0.62 * brSm(T.k3 + 0.3, T.cross - 1.2, t) + 0.10 * Math.max(0, 1 - Math.abs(t - T.k3 - 0.2) / 0.4);
 +          pq.visible = !inside; hq.visible = !inside && hm.opacity > 0.002; iq.visible = !inside && im.uniforms.uK.value > 0; fs.visible = inside || warm; pq.matrixWorldNeedsUpdate = true;
 +          /* the one last drawing's numbers */
 +          const tw = t - T.cross + 0.10; FU.uWave.value.set(Math.max(0, tw) * 1.55, tw > 0 && tw < 1.7 ? Math.min(1, tw / 0.12) * Math.pow(1 - tw / 1.7, 1.4) : 0); const tb = t - T.burn + 0.05; if (tb > 0 && tb < 0.45) FU.uWave.value.set(tb * 2.6, Math.min(1, tb / 0.05) * Math.pow(1 - tb / 0.45, 1.5) * 1.2);
@@ -330,8 +333,8 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +    FILMSAPI.films.bridge = picBridge;                                   // (asked for by y_zbridge.js alone, and only when its switch is on)
 diff -ruN base/y_zbridge.js bridge/parts/y_zbridge.js
 --- base/y_zbridge.js	1970-01-01 00:00:00.000000000 +0000
-+++ bridge/parts/y_zbridge.js	2026-12-23 14:37:31.724267798 +0000
-@@ -0,0 +1,49 @@
++++ bridge/parts/y_zbridge.js	2026-12-23 14:57:54.374488187 +0000
+@@ -0,0 +1,50 @@
 +  /* ================================================================ THE BRIDGE INTO SEASON 2, "THROUGH THE MIRROR" (masters/v33.0/parts/y_zbridge.js: its clock, its words, its cues and its switch; its picture:
 +     c_zzbridge.js). Chad, 22 Dec 2026 (R121): "The ending credits scene, i think take that out and keep it safe somewhere first. I want the player to go straight into season 2. And we will
 +     start building season 2 too. Think about a cool way to bridge into season 2 that is impressive and exciting with cool effects and sound effects and music." The way it is told: docs/V34.0-S2-BRIDGE.md, 1.
@@ -349,7 +352,8 @@ diff -ruN base/y_zbridge.js bridge/parts/y_zbridge.js
 +    const { tr, step, fade, rawK, stage } = api, T = BR55, F = stage.films.films.bridge(T), W = Object.assign({}, BRWORDS, DATA.words);
 +    step(0, () => F.begin(api, s));
 +    tr(0, T.end, (k, t) => F.frame(t), rawK);
-+    fade(1.3, 4.0, 1, 0);                                                // out of the last card's black, into the first light on a mirror
++    fade(1.2, 3.9, 1, 0.42);                                             // out of the last card's black, into a room before the day: held down, so the glass is the brightest thing in it
++    fade(T.k3 + 0.2, T.cross - 0.7, 0.42, 0);
 +    fade(T.burn + 0.02, T.burn + 0.24, 0, 1);                            // the fire goes out: nothing at all, for a breath
 +    fade(T.burn + 0.55, T.burn + 1.5, 1, 0);
 +    fade(T.cut, T.cut + 0.02, 0, 1);                                     // white to black in one step, on the bell

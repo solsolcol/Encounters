@@ -12,7 +12,7 @@ diff -ruN base/a_head.js hotel/parts/a_head.js
      /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
 diff -ruN base/b_world.js hotel/parts/b_world.js
 --- base/b_world.js	2026-12-23 14:00:14.472841354 +0000
-+++ hotel/parts/b_world.js	2026-12-23 14:54:08.577355472 +0000
++++ hotel/parts/b_world.js	2026-12-23 14:54:58.463176038 +0000
 @@ -636,36 +636,6 @@
        return c; }
      function wKerbRed() { const [c, x] = wCanvas(256, 32); x.fillStyle = '#d6d2c8'; x.fillRect(0, 0, 128, 32); x.fillStyle = '#9a2a24'; x.fillRect(128, 0, 128, 32);
@@ -50,10 +50,12 @@ diff -ruN base/b_world.js hotel/parts/b_world.js
      /* (build 17) one long side of a train car at night: its body grey in the street's light, a stripe, two doors and its
         windows lit cool white, nearly empty (a seat's back here and there); drawn here */
      function wTrainSide(seed) {
-@@ -683,15 +653,6 @@
+@@ -681,17 +651,6 @@
+     /* (build 17) a median's kerb painted in black and white blocks a metre each */
+     function wKerbPaint() { const [c, x] = wCanvas(256, 32); x.fillStyle = '#d8d6d0'; x.fillRect(0, 0, 128, 32); x.fillStyle = '#16161a'; x.fillRect(128, 0, 128, 32);
        x.fillStyle = 'rgba(0,0,0,0.18)'; for (let i = 0; i < 40; i++) x.fillRect((i * 37) % 256, (i * 13) % 32, 6, 2); return c; }
-     /* (build 17) the coffee shop's lit window beside the lobby: a warm room, its tables and chairs' dark shapes, a lamp or two,
-        the glass's frames */
+-    /* (build 17) the coffee shop's lit window beside the lobby: a warm room, its tables and chairs' dark shapes, a lamp or two,
+-       the glass's frames */
 -    function wShopGlow(seed) {
 -      const R = rng(seed), W = 512, H = 320, [c, x] = wCanvas(W, H);
 -      const gr = x.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#d49a5c'); gr.addColorStop(0.55, '#a8683a'); gr.addColorStop(1, '#4a2c1a'); x.fillStyle = gr; x.fillRect(0, 0, W, H);
@@ -66,7 +68,7 @@ diff -ruN base/b_world.js hotel/parts/b_world.js
      function wExit() {
        const [c, x] = wCanvas(256, 96);
        x.fillStyle = '#0f8a3c'; x.fillRect(0, 0, 256, 96);
-@@ -906,7 +867,6 @@
+@@ -906,7 +865,6 @@
      const mGalv = M({ color: 0x6c7074, roughness: 0.5, metalness: 0.6, emissive: 0x08080a });
      const mSodium = B({ color: 0xffc070 });
      const mSodiumWarm = B({ color: 0xfff0d8 });
@@ -74,7 +76,7 @@ diff -ruN base/b_world.js hotel/parts/b_world.js
      const mCarpetRed = M({ color: 0x7a1820, roughness: 0.95 });
      const mMonitor = B({ color: 0x2c3a52 });                     // (the clerk's monitor, on, seen from his side)
      const mCeladon = M({ color: 0x8fae9a, roughness: 0.22, metalness: 0.05, side: THREE.DoubleSide });
-@@ -2917,14 +2877,9 @@
+@@ -2917,14 +2875,9 @@
      /* the porch's roof on four columns, its soffit's downlights */
      rbox(mConcrete, LOB.x, 4.2, (ST.drive[0] + ST.drive[1]) / 2, 14, 0.4, ST.drive[1] - ST.drive[0], 0.05);
      for (const [px, pz] of [[-6, 4.0], [6, 4.0], [-6, 11.5], [6, 11.5]]) {
@@ -91,7 +93,7 @@ diff -ruN base/b_world.js hotel/parts/b_world.js
      /* (build 17) THE STREET MADE A PLACE, read against the plan's 6.1 from the opening's porch shot (it was a lit box on a dark
         plain with one pillar and the sky): the viaduct's parapets; THE ROAD's median under the piers with its black and white
         kerbs, its lane dashes and edge lines; the far pavement and its kerb; SODIUM LAMPS on both kerbs every 25 m, their arms
-@@ -2933,7 +2888,6 @@
+@@ -2933,7 +2886,6 @@
         coffee shop's lit window; the porch's fascia and its lit soffit, the glass doors' frames, the doorman's stand, a brass
         luggage trolley, two palms; and THE TRAIN on the near track: four lit cars, nearly empty (the plan's 8) */
      const STX = { far: ST.road[1] + 4.5, medZ: [ST.rail - 2.0, ST.rail + 2.0], hw: 12.0, top: 46.0, deep: 20.0 };
@@ -99,7 +101,7 @@ diff -ruN base/b_world.js hotel/parts/b_world.js
      /* the median: raised, its kerbs painted in black and white blocks (as Bangkok's are), the piers standing on it */
      { const my = GY_ROAD + 0.18;
        runX(LOB.x - STLEN, LOB.x + STLEN, (a, b) => { floor(mConcrete, a, STX.medZ[0], b, STX.medZ[1], my);
-@@ -3278,6 +3232,7 @@
+@@ -3278,6 +3230,7 @@
        const rowE = shopRow(55341, LOB.x + STX.hw, LOB.x + SHOPH.end, SHOPH.near, 1, GY_DRIVE, (a) => Math.abs(a - (LOB.x + 24)) < 2.3 ? { kind: 'mart', sign: 3, lit: true, awning: null } : null);
        const rowW = shopRow(55342, LOB.x - SHOPH.end, LOB.x - STX.hw, SHOPH.near, 1, GY_DRIVE, (a, b) => Math.abs(b - (LOB.x - 26)) < 2.3 ? { kind: 'noodle', sign: 14, lit: true, awning: 2 } : null);
        wallGlowDraw();
@@ -107,7 +109,7 @@ diff -ruN base/b_world.js hotel/parts/b_world.js
        for (const [sx, o] of [[1, rowE[0][2]], [-1, rowW[rowW.length - 1][2]]]) {
          const X = LOB.x + sx * STX.hw + sx * 0.01, hh = SHOPH.gf + (o.storeys - 1) * SHOPH.st + (o.par || 0.95) + 0.08, y0 = GY_DRIVE, y1 = GY_DRIVE + hh;
          vquadX(PAINTS[o.paint], X, ST.porch, SHOPH.near, y0, y1, -sx);
-@@ -3353,34 +3308,21 @@
+@@ -3353,34 +3306,21 @@
        { const m2 = m.clone(); mats.push(m2); m2.opacity = 0.22; const q2 = new THREE.Mesh(g, m2); q2.name = "the street lamps' pools, seen from a room"; q2.renderOrder = 2; q2.visible = false; gLs.add(q2); UPONLY.push(q2); } }
      /* THE HOTEL'S TOWER over the porch: its face drawn here (wTower), its two sides, its roof's parapet and the red sign */
      { const tz = ST.porch - 0.05, x0 = LOB.x - STX.hw, x1 = LOB.x + STX.hw, y0 = 4.4, y1 = STX.top;
@@ -130,7 +132,7 @@ diff -ruN base/b_world.js hotel/parts/b_world.js
 -    quadUV(mShopGlow, [CAFEWIN.x0, CAFEWIN.y0, ST.porch + 0.01], [CAFEWIN.x1, CAFEWIN.y0, ST.porch + 0.01], [CAFEWIN.x1, CAFEWIN.y1, ST.porch + 0.01], [CAFEWIN.x0, CAFEWIN.y1, ST.porch + 0.01]);
 -    pool((CAFEWIN.x0 + CAFEWIN.x1) / 2, GY_DRIVE + 0.006, ST.porch + 1.4, 4.6, 2.6, 0xffd8a0, 0.16, { parent: gL, look: 'street' });
 +      solidXZ(Math.min(xa, xb), zf - 0.1, Math.max(xa, xb), zf, 1.2); }      // (its stone, its pilasters, the function room's window: hotelFoot)
-+    pool((CAFEWIN.x0 + CAFEWIN.x1) / 2, GY_DRIVE + 0.006, ST.porch + 1.4, 4.6, 2.6, 0xffd8a0, 0.07, { parent: gL, look: 'street' });      // (the coffee shop is shut: cafeRoom, b_worldh_hotel.js)
++    pool((CAFEWIN.x0 + CAFEWIN.x1) / 2, GY_DRIVE + 0.006, ST.porch + 1.4, 4.6, 2.6, 0xffd8a0, 0.07, { parent: gL, look: 'street' });      // (the coffee shop is shut: cafeNight, b_worldh_hotel.js)
      /* the porch: its fascia with a brass line, the soffit's lit discs over the pools, the doors' steel frames, the doorman's
         stand, a brass luggage trolley, two palms by the doors */
      { const pz1 = ST.drive[1];
@@ -146,7 +148,7 @@ diff -ruN base/b_world.js hotel/parts/b_world.js
        vquadZ(mStonePale, ST.porch + 0.004, LOB.x - STX.hw, LOB.x + STX.hw, 3.6, 4.4, 1);
        for (const xx of [-1.0, 1.0]) boxW(mSteelDark, LOB.x + xx, 1.2, ST.porch + 0.02, 0.05, 2.4, 0.05, 63);
        boxW(mSteelDark, LOB.x, 2.42, ST.porch + 0.02, 2.05, 0.05, 0.05, 63);
-@@ -3514,7 +3456,7 @@
+@@ -3514,7 +3454,7 @@
        for (let px = -200; px <= 200; px += 25) { const x = LOB.x + px;
          boxW(mKerbPaint, x, my + 0.45, ST.rail, 1.86, 0.9, 1.86, 15);
          for (const sx of [-1, 1]) { const pz = ST.rail - 0.45 * sx;
@@ -155,7 +157,7 @@ diff -ruN base/b_world.js hotel/parts/b_world.js
        /* the median's fence: a post every 2.5 m, two rails; open 3 m either side of a crossing's middle */
        { const runs = []; let a = LOB.x - 200;
          for (const c of XING55.map(c => LOB.x + c).sort((p, q) => p - q)) { runs.push([a, c - 3.0]); a = c + 3.0; } runs.push([a, LOB.x + 200]);
-@@ -3531,6 +3473,7 @@
+@@ -3531,6 +3471,7 @@
            A(0, 1.9, 0.075); A(1.9, 2.2, 0.30); A(2.2, 2.5, 0.20); A(2.5, 2.8, 0.10); };
          for (let ax = -180; ax <= 180; ax += 45) { if (XING55.some(c => Math.abs(c - ax) < 9)) continue;
            for (const [za, zb, dir] of [[ST.road[0], STX.medZ[0], 1], [STX.medZ[1], ST.road[1], -1]]) for (const k of [0.25, 0.75]) arrow(LOB.x + ax, za + (zb - za) * k, dir); } }
@@ -163,7 +165,19 @@ diff -ruN base/b_world.js hotel/parts/b_world.js
        /* the kerbs' things. Far kerb (the lamp posts' line): anywhere but where the uncle stands looking for a taxi; near kerb: only east of the drive and the
           parked motorbikes (the cab turns in across the kerb west of the porch, the carts and their tables stand west of that) */
        const zF = ST.road[1] + 0.55, zN = ST.drive[1] - 0.55;
-@@ -4162,7 +4105,7 @@
+@@ -4145,9 +4086,9 @@
+       LOBBY:   ROOMLIGHTS(1, 1),
+       STREET:  ROOMLIGHTS(1, 1),
+       TAXI:    ROOMLIGHTS(1, 1),
+-      MORNING: Object.assign(ROOMLIGHTS(0, 0), { lobby: 0.5, street: 0.2 }),
++      MORNING: Object.assign(ROOMLIGHTS(0, 0), { lobby: 0.5, street: 0.2, cafe: 0 }),
+       /* (R33's F4) the season's close at first light: the street's lamps and shops still a little lit */
+-      DAWN: Object.assign(ROOMLIGHTS(0, 0), { lobby: 0.6, street: 0.45 })
++      DAWN: Object.assign(ROOMLIGHTS(0, 0), { lobby: 0.6, street: 0.45, cafe: 0 })
+     };
+     let lookNameW = 'ROOM';
+     const lookOver = {};
+@@ -4162,7 +4103,7 @@
      function worldLook(name) {
        if (!LOOKS_ON[name]) return false;
        const was = lookNameW;
@@ -174,8 +188,8 @@ diff -ruN base/b_world.js hotel/parts/b_world.js
        if (was !== name || !worldGrade.laid) { worldGrade.laid = true; worldGrade(was === name ? 0 : 0.9); }
 diff -ruN base/b_worldh_hotel.js hotel/parts/b_worldh_hotel.js
 --- base/b_worldh_hotel.js	1970-01-01 00:00:00.000000000 +0000
-+++ hotel/parts/b_worldh_hotel.js	2026-12-23 14:54:08.571987820 +0000
-@@ -0,0 +1,340 @@
++++ hotel/parts/b_worldh_hotel.js	2026-12-23 14:54:58.455965770 +0000
+@@ -0,0 +1,304 @@
 +    /* ================================================================ THE HOTEL'S OWN BUILDING, THE VIADUCT AND THE ROAD'S HARD THINGS (masters/v33.0/parts/b_worldh_hotel.js)
 +       (R156 and R153, 23 Dec 2026: "You didnt even improve the buildings itself."; docs/research/V33.0-BUILDINGS.md and V33.0-STREET.md)
 +       The hotel over the porch was one painting 24 m by 42 m, its foot two blank panels of pale stone, the railway's deck a brown slab on brown boxes, the road bare paint and
@@ -339,16 +353,16 @@ diff -ruN base/b_worldh_hotel.js hotel/parts/b_worldh_hotel.js
 +        bar(mSteelDark, [cx - 9.4, y1, tz - 1.2], [cx - 9.4, y1 + 5.4, tz - 1.2], 0.03, 5); bar(mSteelDark, [cx + 10.2, y1, tz - 1.2], [cx + 10.2, y1 + 6.2, tz - 1.2], 0.03, 5);
 +      });
 +    }
-+    /* THE HOTEL'S FOOT, either side of the lobby's glass: honed granite in panels over a black plinth, a pilaster at each end with its brass lamp throwing its light up and down the stone, coffee shop's window set back in its opening between bronze bars under a thin hood, a real room behind it (cafeRoom); the other side the function room, its long curtains drawn on a low light; a moulded band under the
++    /* THE HOTEL'S FOOT, either side of the lobby's glass: honed granite in panels over a black plinth, a pilaster at each end with its brass lamp throwing its light up and down the stone, coffee shop's window set back in its opening between bronze bars under a thin hood, the hotel's own breakfast room dark behind it (cafeNight); the other side the function room, its long curtains drawn on a low light; a moulded band under the
 +       first floor's */
 +    function hotelFoot() {
-+      const K = hvKit(), zf = ST.porch, y0 = GY_DRIVE, L = K.L; cafeRoom();
++      const K = hvKit(), zf = ST.porch, y0 = GY_DRIVE, L = K.L; cafeNight();
 +      { for (const sx of [-1, 1]) { const xs = (v) => LOB.x + sx * v, a = Math.min(xs(6), xs(STX.hw)), b = Math.max(xs(6), xs(STX.hw)), wa = Math.min(xs(7.0), xs(11.2)), wb = wa + 4.2, wy0 = CAFEWIN.y0, wy1 = CAFEWIN.y1, zw = zf - 0.2, wm = (wa + wb) / 2;
 +          for (const [u, v, p, q] of [[a, wa, y0, 4.4], [wb, b, y0, 4.4], [wa, wb, y0, wy0], [wa, wb, wy1, 4.4]]) vquadZ(K.clad, zf + 0.012, u, v, p, q, 1);
-+          vquadX(K.clad, wa, zw, zf + 0.012, wy0, wy1, 1); vquadX(K.clad, wb, zw, zf + 0.012, wy0, wy1, -1); orientQ(K.clad, [wa, wy1, zw], [wb, wy1, zw], [wb, wy1, zf + 0.012], [wa, wy1, zf + 0.012], false); orientQ(K.gran, [wa, wy0, zw], [wb, wy0, zw], [wb, wy0, zf + 0.012], [wa, wy0, zf + 0.012], true);
-+          if (sx > 0) for (let k = 0; k < 3; k++) fq(K.win, wa + k * 1.4, wa + (k + 1) * 1.4, wy0, wy1, zw + 0.002, 1, HVCELL(7));
++          if (sx > 0) { vquadX(K.clad, wa, zw, zf + 0.012, wy0, wy1, 1); vquadX(K.clad, wb, zw, zf + 0.012, wy0, wy1, -1); orientQ(K.clad, [wa, wy1, zw], [wb, wy1, zw], [wb, wy1, zf + 0.012], [wa, wy1, zf + 0.012], false); orientQ(K.gran, [wa, wy0, zw], [wb, wy0, zw], [wb, wy0, zf + 0.012], [wa, wy0, zf + 0.012], true);
++          for (let k = 0; k < 3; k++) fq(K.win, wa + k * 1.4, wa + (k + 1) * 1.4, wy0, wy1, zw + 0.002, 1, HVCELL(7));
 +          for (const mx of [wa + 0.04, wa + 1.4, wa + 2.8, wb - 0.04]) boxW(K.bronze, mx, (wy0 + wy1) / 2, zw + 0.05, 0.07, wy1 - wy0, 0.09, 1 | 4 | 8);
-+          for (const my of [wy0 + 0.04, wy1 - 0.62, wy1 - 0.04]) boxW(K.bronze, wm, my, zw + 0.045, wb - wa, 0.07, 0.08, 1 | 16 | 32);
++          for (const my of [wy0 + 0.04, wy1 - 0.62, wy1 - 0.04]) boxW(K.bronze, wm, my, zw + 0.045, wb - wa, 0.07, 0.08, 1 | 16 | 32); }
 +          boxW(K.gran, wm, wy0 - 0.05, zf + 0.09, wb - wa + 0.3, 0.1, 0.22, 63 & ~2); boxW(K.bronze, wm, wy1 + 0.2, zf + 0.42, wb - wa + 0.5, 0.07, 0.86, 63 & ~2);
 +          for (const q of [wa - 0.1, wb + 0.1]) bar(K.bronze, [q, wy1 + 0.75, zf + 0.01], [q, wy1 + 0.22, zf + 0.78], 0.014, 5);
 +          boxW(K.gran, (a + b) / 2, y0 + 0.24, zf + 0.05, b - a, 0.48, 0.1, 63 & ~34);
@@ -465,54 +479,18 @@ diff -ruN base/b_worldh_hotel.js hotel/parts/b_worldh_hotel.js
 +      }
 +      hvLight(gLs, L, "the painted light of the hotel, the railway's strip lamps, the forecourt and the signals");
 +    }
-+    /* THE COFFEE SHOP beside the lobby, shut for the night (it was one flat painting, its tables a row of letters: 23 Dec 2026): a real room behind the glass, 5.7 m by 4.3 m: boards to the
-+       waist and a warm wall over them, a tiled floor, the counter at the back with its machine and its shelf of cups under two small lamps left on, a chalk board, four round tables, the
-+       chairs of two put up on them and two left as the last guests rose. Its light is worked out here once, corner by corner, from those two lamps, the strip under the shelf and the little
-+       the street sends in, and kept as the mesh's own colours: one drawing, no light added; over it the glass's faint picture of the street, a second */
-+    function cafeRoom() {
-+      const X0 = LOB.x - 11.9, X1 = LOB.x - 6.14, Z0 = ST.porch - 4.6, Z1 = ST.porch - 0.21, Y1 = 3.22, p = [], c = [], T = new THREE.Matrix4(), v = new THREE.Vector3(), R = rng(55620);
-+      const LM = [[LOB.x - 10.75, 1.98, Z0 + 1.0, 0.62], [LOB.x - 9.45, 1.98, Z0 + 1.0, 0.62]], strip = [LOB.x - 10.1, 1.86, Z0 + 0.3];
-+      /* what reaches a point: the two lamps, the strip under the shelf, the street through the glass, the corners' own dark */
-+      const lit = (q, n) => { let k = 0.045; for (const [lx, ly, lz, w] of LM) { const dx = lx - q[0], dy = ly - q[1], dz = lz - q[2], d2 = dx * dx + dy * dy + dz * dz, cs = (dx * n[0] + dy * n[1] + dz * n[2]) / Math.sqrt(d2 + 1e-4); k += w * Math.max(0, cs * 0.85 + 0.15) / (d2 + 0.32) * (dy > 0 ? 1 : 0.22); }
-+        { const dx = Math.max(0, Math.abs(strip[0] - q[0]) - 1.2), dy = strip[1] - q[1], dz = strip[2] - q[2], d2 = dx * dx + dy * dy + dz * dz; k += 0.10 / (d2 + 0.12) * Math.max(0.1, Math.min(1, 0.4 + 0.6 * n[2])); }
-+        const st = 0.10 * Math.exp(-(Z1 - q[2]) / 1.1) * (n[2] > 0 ? 1 : 0.55), ed = Math.min(q[0] - X0, X1 - q[0], q[1] + 0.02, Y1 - q[1], q[2] - Z0), ao = 0.55 + 0.45 * Math.min(1, Math.max(0, ed) / 0.35); return [(k * 1.0 + st * 0.62) * ao, (k * 0.66 + st * 0.66) * ao, (k * 0.34 + st * 0.86) * ao]; };
-+      const put = (q, n, a, g = 0) => { const l = g ? [g, g, g] : lit(q, n); p.push(q[0], q[1], q[2]); c.push(a[0] * l[0], a[1] * l[1], a[2] * l[2]); };
-+      const face = (A, a, g) => { const n = [(A[1][1] - A[0][1]) * (A[2][2] - A[0][2]) - (A[1][2] - A[0][2]) * (A[2][1] - A[0][1]), (A[1][2] - A[0][2]) * (A[2][0] - A[0][0]) - (A[1][0] - A[0][0]) * (A[2][2] - A[0][2]), (A[1][0] - A[0][0]) * (A[2][1] - A[0][1]) - (A[1][1] - A[0][1]) * (A[2][0] - A[0][0])], l = Math.hypot(...n) || 1, m = n.map(e => e / l);
-+        for (let i = 1; i < A.length - 1; i++) { put(A[0], m, a, g); put(A[i], m, a, g); put(A[i + 1], m, a, g); } };
-+      const at = (x, y, z) => { v.set(x, y, z).applyMatrix4(T); return [v.x, v.y, v.z]; };
-+      /* a wall, a floor: cut into cells so the light falls across it; `tint(i, j)` its boards or tiles */
-+      const sheet = (o, u, w, nu, nv, tint) => { const P = (i, j) => [o[0] + u[0] * i / nu + w[0] * j / nv, o[1] + u[1] * i / nu + w[1] * j / nv, o[2] + u[2] * i / nu + w[2] * j / nv]; for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) face([P(i, j), P(i + 1, j), P(i + 1, j + 1), P(i, j + 1)], tint(i, j)); };
-+      const box = (x, y, z, w, h, d, a, g) => { const q = (i) => at(x + (i & 1 ? w : -w) / 2, y + (i & 2 ? h : -h) / 2, z + (i & 4 ? d : -d) / 2); for (const F of [[4, 5, 7, 6], [1, 0, 2, 3], [5, 1, 3, 7], [0, 4, 6, 2], [6, 7, 3, 2], [0, 1, 5, 4]]) face(F.map(q), a, g); };
-+      const rod = (a, b, r, col, n = 5) => { const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], l = Math.hypot(...d) || 1, e = d.map(k => k / l), s = Math.abs(e[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0], f = [e[1] * s[2] - e[2] * s[1], e[2] * s[0] - e[0] * s[2], e[0] * s[1] - e[1] * s[0]], fl = Math.hypot(...f), g = f.map(k => k / fl), h = [e[1] * g[2] - e[2] * g[1], e[2] * g[0] - e[0] * g[2], e[0] * g[1] - e[1] * g[0]];
-+        const P = (o, i) => { const t = i / n * Math.PI * 2; return at(...[0, 1, 2].map(k => o[k] + r * (g[k] * Math.cos(t) + h[k] * Math.sin(t)))); }; for (let i = 0; i < n; i++) face([P(a, i), P(a, i + 1), P(b, i + 1), P(b, i)], col); };
-+      const disc = (x, y, z, r0, r1, h, a, n = 14, g = 0) => { const P = (r, yy, i) => at(x + r * Math.cos(i / n * Math.PI * 2), yy, z - r * Math.sin(i / n * Math.PI * 2)), up = [], dn = []; for (let i = 0; i < n; i++) { face([P(r0, y, i), P(r0, y, i + 1), P(r1, y + h, i + 1), P(r1, y + h, i)], a, g); up.push(P(r1, y + h, i)); dn.push(P(r0, y, n - i)); } face(up, a, g); face(dn, a, g); };
-+      T.identity();
-+      const wood = (k) => [0.42 * k, 0.24 * k, 0.12 * k], pl = [0.86, 0.70, 0.46];
-+      sheet([X0, 1.12, Z0], [X1 - X0, 0, 0], [0, Y1 - 1.12, 0], 20, 8, () => pl); sheet([X0, 0, Z0], [X1 - X0, 0, 0], [0, 1.08, 0], 38, 3, (i) => wood(0.78 + 0.34 * R())); box((X0 + X1) / 2, 1.1, Z0 + 0.03, X1 - X0, 0.06, 0.06, wood(1.2));
-+      for (const [xx, f] of [[X0, 1], [X1, -1]]) { sheet([xx, 1.12, f > 0 ? Z1 : Z0], [0, 0, f > 0 ? Z0 - Z1 : Z1 - Z0], [0, Y1 - 1.12, 0], 14, 7, () => pl); sheet([xx, 0, f > 0 ? Z1 : Z0], [0, 0, f > 0 ? Z0 - Z1 : Z1 - Z0], [0, 1.12, 0], 28, 3, () => wood(0.78 + 0.34 * R())); }
-+      sheet([X0, 0.0, Z1], [X1 - X0, 0, 0], [0, 0, Z0 - Z1], 16, 12, (i, j) => (i + j) % 2 ? [0.52, 0.42, 0.30] : [0.17, 0.10, 0.07]); sheet([X0, Y1, Z0], [X1 - X0, 0, 0], [0, 0, Z1 - Z0], 12, 9, () => [0.46, 0.38, 0.28]);
-+      /* the counter: its boards, its top, the glass case at one end, the machine, a stack of cups; behind it the shelf with its strip, cups and jars */
-+      box(LOB.x - 10.1, 0.52, Z0 + 1.12, 3.1, 1.04, 0.5, wood(0.95)); for (let i = 0; i < 9; i++) box(LOB.x - 11.45 + i * 0.34, 0.52, Z0 + 1.385, 0.03, 0.96, 0.03, wood(0.5)); box(LOB.x - 10.1, 1.07, Z0 + 1.14, 3.24, 0.06, 0.66, [0.30, 0.17, 0.09]);
-+      box(LOB.x - 10.95, 1.30, Z0 + 1.08, 0.66, 0.40, 0.44, [0.50, 0.50, 0.52]); box(LOB.x - 10.95, 1.53, Z0 + 1.08, 0.70, 0.06, 0.46, [0.30, 0.30, 0.32]); box(LOB.x - 10.95, 1.24, Z0 + 1.31, 0.52, 0.16, 0.05, [0.12, 0.12, 0.13]); for (const dx of [-0.16, 0.16]) disc(LOB.x - 10.95 + dx, 1.56, Z0 + 1.1, 0.045, 0.05, 0.09, [0.8, 0.76, 0.68], 8);
-+      box(LOB.x - 9.05, 1.27, Z0 + 1.12, 0.8, 0.02, 0.42, [0.5, 0.42, 0.3]); for (const dx of [-0.4, 0.4]) box(LOB.x - 9.05 + dx, 1.28, Z0 + 1.12, 0.02, 0.36, 0.42, [0.35, 0.30, 0.24]); box(LOB.x - 9.05, 1.46, Z0 + 1.12, 0.84, 0.025, 0.46, [0.35, 0.30, 0.24]); for (let i = 0; i < 5; i++) disc(LOB.x - 9.36 + i * 0.155, 1.28, Z0 + 1.12, 0.055, 0.045, 0.06, [0.62, 0.36 + 0.1 * R(), 0.16], 7);
-+      for (const [yy, dp] of [[1.88, 0.24], [2.26, 0.24]]) box(LOB.x - 10.1, yy, Z0 + 0.13, 3.0, 0.035, dp, wood(1.05)); box(LOB.x - 10.1, 1.855, Z0 + 0.22, 2.6, 0.012, 0.03, [1.0, 0.74, 0.40], 1.3);
-+      for (const yy of [1.9, 2.28]) for (let i = 0; i < 13; i++) { if (R() < 0.18) continue; const q = R(); disc(LOB.x - 11.45 + i * 0.226, yy, Z0 + 0.13, 0.04 + 0.02 * q, 0.045 + 0.02 * q, 0.08 + 0.13 * q, q < 0.45 ? [0.82, 0.78, 0.70] : q < 0.7 ? [0.36, 0.20, 0.10] : [0.24, 0.30, 0.22], 7); }
-+      /* the two lamps left on: a cord, an enamel shade, the bulb */
-+      for (const [lx, ly, lz] of LM) { rod([lx, ly + 0.12, lz], [lx, Y1, lz], 0.006, [0.05, 0.05, 0.05], 4); disc(lx, ly + 0.0, lz, 0.17, 0.05, 0.14, [0.10, 0.09, 0.08], 14); disc(lx, ly - 0.012, lz, 0.12, 0.12, 0.012, [1.0, 0.76, 0.42], 12, 1.5); }
-+      /* the chalk board, its lines */
-+      box(LOB.x - 7.35, 1.98, Z0 + 0.03, 1.5, 1.0, 0.04, wood(0.7)); box(LOB.x - 7.35, 1.98, Z0 + 0.055, 1.4, 0.9, 0.012, [0.08, 0.09, 0.08]); for (let i = 0; i < 7; i++) { const w = 0.4 + 0.45 * R(); box(LOB.x - 7.94 + w / 2, 2.3 - i * 0.105, Z0 + 0.063, w, 0.022, 0.004, [0.7, 0.68, 0.6]); if (i) box(LOB.x - 6.86, 2.3 - i * 0.105, Z0 + 0.063, 0.14, 0.022, 0.004, [0.7, 0.68, 0.6]); }
-+      /* tables and chairs */
-+      const chair = () => { const k = wood(0.62); disc(0, 0.43, 0, 0.2, 0.2, 0.03, wood(0.85), 12); for (const [a, b] of [[-0.13, -0.13], [0.13, -0.13], [-0.13, 0.13], [0.13, 0.13]]) rod([a * 1.35, 0, b * 1.35], [a, 0.44, b], 0.014, k);
-+        let q = [-0.17, 0.44, 0.11]; for (let i = 1; i <= 8; i++) { const t = i / 8 * Math.PI, w = [-0.17 * Math.cos(t), 0.44 + 0.44 * Math.pow(Math.sin(t), 0.62), 0.11 + 0.07 * Math.sin(t)]; rod(q, w, 0.013, k, 4); q = w; } for (const dx of [-0.06, 0.06]) rod([dx, 0.45, 0.13], [dx * 1.1, 0.83, 0.17], 0.009, k, 4);
-+        for (const [a, b] of [[[-0.15, 0.2, -0.15], [0.15, 0.2, -0.15]], [[-0.15, 0.2, 0.15], [0.15, 0.2, 0.15]]]) rod(a, b, 0.008, k, 4); };
-+      const stand = (x, y, z, ry, over) => { T.makeRotationY(ry); if (over) T.multiply(new THREE.Matrix4().makeRotationX(Math.PI)); T.setPosition(x, y, z); chair(); T.identity(); };
-+      for (const [tx, tz, up] of [[-10.35, 1.15, 1], [-8.15, 0.95, 0], [-9.3, 2.15, 0], [-7.25, 2.1, 1]]) { const x = LOB.x + tx, z = Z1 - tz + 0.1; disc(x, 0.71, z, 0.36, 0.37, 0.03, wood(1.05), 18); rod([x, 0.03, z], [x, 0.71, z], 0.028, [0.10, 0.10, 0.10], 6); disc(x, 0, z, 0.22, 0.05, 0.05, [0.09, 0.09, 0.09], 12);
-+        if (up) { stand(x - 0.13, 1.20, z + 0.04, 0.5, true); stand(x + 0.17, 1.20, z - 0.1, 3.4, true); } else { stand(x - 0.55, 0, z + 0.12, -1.75, false); stand(x + 0.5, 0, z - 0.24, 1.2, false); disc(x + 0.08, 0.74, z, 0.03, 0.035, 0.07, [0.8, 0.76, 0.68], 7); } }
-+      const g = new THREE.BufferGeometry(); owned.push(g); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); g.computeBoundingSphere();
-+      const q = new THREE.Mesh(g, B({ vertexColors: true })); q.name = "the hotel's coffee shop, shut for the night"; q.matrixAutoUpdate = false; gL.add(q);
-+      /* the street in its glass: the far side's lights and signs drawn out soft, faint */
-+      const [gc, gx] = wCanvas(256, 160), Q = rng(55621); gx.fillStyle = '#000'; gx.fillRect(0, 0, 256, 160); const sk = gx.createLinearGradient(0, 0, 0, 160); sk.addColorStop(0, 'rgba(70,58,52,0.55)'); sk.addColorStop(0.5, 'rgba(24,20,20,0.3)'); sk.addColorStop(1, 'rgba(0,0,0,0)'); gx.fillStyle = sk; gx.fillRect(0, 0, 256, 160);
++    /* THE COFFEE SHOP beside the lobby, shut for the night. Its window was one flat painting whose tables read as a row of letters, hung in front of a room that is really there: the hotel's
++       breakfast room (ending D's morning), its tables, its bentwood chairs, its counter and the dishes on it. The painting is gone and the room is seen, most of it dark: two lamps left on over
++       the counter at the back, a little of their light on the boards and the nearest tables, and over the glass a faint picture of the street outside. Two drawings, dark in the morning's looks
++       ('cafe', LOOKS_ON), no light added */
++    function cafeNight() {
++      const cx = (BR.x0 + BR.x1) / 2, zb = BR.z0, L = [], w = (k) => [k, k * 0.66, k * 0.33];
++      for (const dx of [-1.15, 1.15]) { const x = cx + dx; L.push([x, LB.h - 0.012, zb + 0.75, 0.10, 0, 0, 0, 0, 0.10, 2.2, 1.7, 1.0], [x, LB.h - 0.016, zb + 0.75, 0.75, 0, 0, 0, 0, 0.6, ...w(0.20)], [x, 1.75, zb + 0.014, 1.15, 0, 0, 0, 1.55, 0, ...w(0.62)],
++          [x, 0.918, zb + 0.42, 1.0, 0, 0, 0, 0, -0.3, ...w(0.55)], [x, 0.45, zb + 0.745, 1.0, 0, 0, 0, 0.42, 0, ...w(0.16)], [x, 0.008, zb + 1.7, 1.7, 0, 0, 0, 0, -1.3, ...w(0.22)]); }
++      for (const [tx, tz] of BREAKFAST) { const k = 0.05 + 0.20 / (1 + Math.pow((tz - zb - 0.75) / 3.4, 2)); L.push([tx, 0.756, tz, 0.44, 0, 0, 0, 0, -0.44, ...w(k)]); }
++      for (const [X, f] of [[BR.x0 + 0.014, 1], [BR.x1 - 0.014, -1]]) L.push([X, 1.7, zb + 1.6, 0, 0, -f * 1.9, 0, 1.6, 0, ...w(0.16)]);
++      hvLight(gL, L, "the coffee shop's two lamps left on", 'cafe');
++      const [gc, gx] = wCanvas(256, 160); gx.fillStyle = '#000'; gx.fillRect(0, 0, 256, 160); const sk = gx.createLinearGradient(0, 0, 0, 160); sk.addColorStop(0, 'rgba(70,58,52,0.55)'); sk.addColorStop(0.5, 'rgba(24,20,20,0.3)'); sk.addColorStop(1, 'rgba(0,0,0,0)'); gx.fillStyle = sk; gx.fillRect(0, 0, 256, 160);
 +      for (const [px, py, r, col] of [[34, 60, 30, '190,120,255'], [74, 96, 26, '255,214,150'], [120, 52, 22, '110,220,255'], [150, 100, 34, '255,196,120'], [196, 64, 26, '255,110,90'], [232, 94, 30, '190,255,220']]) { const k = gx.createRadialGradient(px, py, 1, px, py, r); k.addColorStop(0, 'rgba(' + col + ',0.5)'); k.addColorStop(1, 'rgba(' + col + ',0)'); gx.fillStyle = k; gx.fillRect(px - r * 0.6, py - r, r * 1.2, r * 2); }
-+      const mr = new THREE.MeshBasicMaterial({ map: flipped(gc), transparent: true, opacity: 0.22, depthWrite: false, blending: THREE.AdditiveBlending }); mats.push(mr); const pg = new THREE.PlaneGeometry(CAFEWIN.x1 - CAFEWIN.x0, CAFEWIN.y1 - CAFEWIN.y0); owned.push(pg); { const uv = pg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setY(i, 1 - uv.getY(i)); }
-+      const gm = new THREE.Mesh(pg, mr); gm.name = "the street in the coffee shop's glass"; gm.position.set((CAFEWIN.x0 + CAFEWIN.x1) / 2, (CAFEWIN.y0 + CAFEWIN.y1) / 2, ST.porch - 0.185); gm.renderOrder = 2; gL.add(gm); pools.push({ q: gm, m: mr, o0: 0.22, look: 'street' });
-+      return p.length / 9; }
++      const mr = new THREE.MeshBasicMaterial({ map: flipped(gc), transparent: true, opacity: 0.2, depthWrite: false, blending: THREE.AdditiveBlending }), pg = new THREE.PlaneGeometry(CAFEWIN.x1 - CAFEWIN.x0, CAFEWIN.y1 - CAFEWIN.y0); mats.push(mr); owned.push(pg);
++      const gm = new THREE.Mesh(pg, mr); gm.name = "the street in the coffee shop's glass"; gm.position.set((CAFEWIN.x0 + CAFEWIN.x1) / 2, (CAFEWIN.y0 + CAFEWIN.y1) / 2, ST.porch + 0.004); gm.renderOrder = 2; gL.add(gm); pools.push({ q: gm, m: mr, o0: 0.2, look: 'cafe' }); }

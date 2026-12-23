@@ -1,0 +1,4 @@
+# the opening's lens at every quarter second (nothing drawn): place, turn and shape, to solve who may stand beside whom
+import sys,json; sys.path.insert(0,'/tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad'); from hot import *
+r=put(sys.argv[1],"""(()=>{ const C=F1.curFilm, o=[]; const P=new THREE.Vector3(), Q=new THREE.Quaternion(); for(let t=0;t<44;t+=0.25){ C.frame(t); camera.updateMatrixWorld(true); camera.getWorldPosition(P); camera.getWorldQuaternion(Q); o.push([t,P.x-LOB.x,P.y,P.z,Q.x,Q.y,Q.z,Q.w,camera.fov,camera.aspect].map(v=>+v.toFixed(4))); } return JSON.stringify({o,road:ST,sh:[SHOPH.near,SHOPH.far]}); })()""",110)
+v=json.loads(r[r.index('"'):].strip()); d=json.loads(v) if isinstance(v,str) else v; d=json.loads(d) if isinstance(d,str) else d; json.dump(d,open(sys.argv[2],'w')); print(len(d['o']), d['o'][0], d['o'][60], d['o'][120])

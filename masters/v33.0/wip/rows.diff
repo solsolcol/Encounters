@@ -1,6 +1,6 @@
 diff -ruN base/b_world.js rows/parts/b_world.js
 --- base/b_world.js	2026-12-23 14:00:14.472841354 +0000
-+++ rows/parts/b_world.js	2026-12-23 14:53:54.239440177 +0000
++++ rows/parts/b_world.js	2026-12-23 14:57:09.153366206 +0000
 @@ -2966,49 +2966,63 @@
         paints quieter, patches, the rain's dark runs under every ledge, each ledge's own shade, splashed dirt over the pavement; none of it a picture, so nothing repeats.
         WALL55.k: the weather's strength, the lamps', what is left of the even light above, the signs' and shops'. */
@@ -44,17 +44,18 @@ diff -ruN base/b_world.js rows/parts/b_world.js
        'vec3 wlLight(vec3 lit, vec3 alb) {',
        '  float y = vWlP.y - uWlFl.z, far = step((uWlLamp.z + uWlLamp.w) * 0.5, vWlP.z);',
 -      '  vec3 n = normalize(vWlN), L = vec3(12.5 - mod(vWlP.x - uWlLamp.x + 12.5, 25.0), uWlLamp.y - vWlP.y, mix(uWlLamp.z, uWlLamp.w, far) - vWlP.z);',
-+      '  vec3 n = normalize(vWlN);',
-+      '#ifdef DOUBLE_SIDED',
-+      '  n *= gl_FrontFacing ? 1.0 : -1.0;',
-+      '#endif',
-+      '  vec3 L = vec3(12.5 - mod(vWlP.x - uWlLamp.x + 12.5, 25.0), uWlLamp.y - vWlP.y, mix(uWlLamp.z, uWlLamp.w, far) - vWlP.z);',
-       '  float d2 = dot(L, L), e = 30.0 * max(dot(n, L) * inversesqrt(d2), 0.0) * smoothstep(-3.0, 1.0, L.y) / (d2 + 8.0);',
+-      '  float d2 = dot(L, L), e = 30.0 * max(dot(n, L) * inversesqrt(d2), 0.0) * smoothstep(-3.0, 1.0, L.y) / (d2 + 8.0);',
 -      '  float gx = (vWlP.x - uWlFl.w) / 410.0;',
 -      '  vec3 sg = texture2D(uWlGlow, vec2(gx, mix(0.625, 0.125, far))).rgb * smoothstep(1.5, 4.0, y) * (1.0 - smoothstep(7.0, 12.0, y));',
 -      '  vec3 sp = texture2D(uWlGlow, vec2(gx, mix(0.875, 0.375, far))).rgb * (1.0 - smoothstep(2.6, 5.2, y));',
 -      '  return lit * mix(1.0, uWlK.z, smoothstep(4.0, 14.0, y)) + alb * (vec3(1.0, 0.6, 0.27) * e * uWlK.y + (sg * 1.6 + sp * 0.9) * uWlK.w * (0.35 + 0.65 * abs(n.z))); }'].join('\n');
 -    function wallHook(m) { const prev = m.onBeforeCompile, key = m.customProgramCacheKey();
++      '  vec3 n = normalize(vWlN);',
++      '#ifdef DOUBLE_SIDED',
++      '  n *= gl_FrontFacing ? 1.0 : -1.0;',
++      '#endif',
++      '  vec3 L = vec3(12.5 - mod(vWlP.x - uWlLamp.x + 12.5, 25.0), uWlLamp.y - vWlP.y, mix(uWlLamp.z, uWlLamp.w, far) - vWlP.z);',
++      '  float d2 = dot(L, L), e = 34.0 * max(dot(n, L) * inversesqrt(d2), 0.0) * smoothstep(-3.0, 1.0, L.y) / (d2 + 8.0); e /= 1.0 + 0.6 * e;',
 +      '  float gx = (vWlP.x - uWlFl.w) / 410.0, vy = (y - 6.2) / 2.5;',
 +      '  vec3 sg = texture2D(uWlGlow, vec2(gx, mix(0.625, 0.125, far))).rgb * exp(-vy * vy);',
 +      '  vec3 sp = texture2D(uWlGlow, vec2(gx, mix(0.875, 0.375, far))).rgb * (1.0 - smoothstep(2.2, 4.4, y));',
@@ -151,9 +152,12 @@ diff -ruN base/b_world.js rows/parts/b_world.js
      const AWNS = [['#2a4a8a', '#e6e6e0'], ['#2a6a44', '#e6e6e0'], ['#7c7c78', '#8e8e8a'], ['#8a2a2a', '#e6e6e0']].map(([a, b]) => M({ map: wPic(wAwning(a, b), 1.2, 1.2), roughness: 0.9, side: THREE.DoubleSide }));
      const mTube = B({ color: 0xf4fbff }), mCable = M({ color: 0x141414, roughness: 0.8 }), mPole = M({ color: 0x9a968e, roughness: 0.92, emissive: 0x0c0a08 });
      const mTank = M({ color: 0xb4b8bc, roughness: 0.4, metalness: 0.2, emissive: 0x080808 }), mTankBlue = M({ color: 0x2c5a9c, roughness: 0.6 });
-@@ -3086,10 +3102,13 @@
+@@ -3084,12 +3100,15 @@
+       x.fillStyle = v; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over';
+       return c; }
      const clothTex = [false, true].map((sh, i) => tex(done(THREE, wCloth(55350 + i, sh), false)));
-     const mCloth = [0xc84a3a, 0xe8e4d8, 0x3a5a8a, 0xd8b440, 0x5a8a5a].flatMap(c => clothTex.map(t => M({ map: t, color: c, roughness: 0.95, alphaTest: 0.5, side: THREE.DoubleSide })));
+-    const mCloth = [0xc84a3a, 0xe8e4d8, 0x3a5a8a, 0xd8b440, 0x5a8a5a].flatMap(c => clothTex.map(t => M({ map: t, color: c, roughness: 0.95, alphaTest: 0.5, side: THREE.DoubleSide })));
++    const mCloth = [0x9a4a42, 0xd6d2c8, 0x44566e, 0xb09a6a, 0x5c6a60].flatMap(c => clothTex.map(t => M({ map: t, color: c, roughness: 0.95, alphaTest: 0.5, side: THREE.DoubleSide })));
      const mKerbRed = M({ map: wPic(wKerbRed(), 2.0, 0.3), roughness: 0.8, emissive: 0x080808 });
 -    const mShopIn = B({ color: 0xececec }), mSignLit = B({ color: 0xf2f2f2 }), mSignDim = M({ roughness: 0.75, emissive: 0x070707 });
 +    const mShopIn = B({ color: 0xd6d6d6 }), mShopInB = B({ color: 0x979797 }), mSignLit = B({ color: 0xa8a8a8 }), mSignDim = M({ roughness: 0.75, emissive: 0x070707 });
@@ -250,7 +254,7 @@ diff -ruN base/b_world.js rows/parts/b_world.js
      /* the far side, opposite the porch, as the picture has it: a motorcycle shop's shutter, the mini mart, the gold shop,
 diff -ruN base/b_worldr_rows.js rows/parts/b_worldr_rows.js
 --- base/b_worldr_rows.js	1970-01-01 00:00:00.000000000 +0000
-+++ rows/parts/b_worldr_rows.js	2026-12-23 14:11:17.731297051 +0000
++++ rows/parts/b_worldr_rows.js	2026-12-23 14:57:09.161982349 +0000
 @@ -0,0 +1,153 @@
 +    /* ================================================================ WHAT ELSE STANDS IN THE TWO ROWS (R156, 23 Dec 2026: "You didnt even improve the buildings itself.")
 +       The rows were one kind of house for 400 m either way. Here are the others a Bangkok road has among its shophouses (docs/research/V33.0-BUILDINGS.md), each built, none a picture: an apartment
@@ -337,7 +341,7 @@ diff -ruN base/b_worldr_rows.js rows/parts/b_worldr_rows.js
 +          else { fq(mWinDark, da, da + 2.0, y0 + 0.12, y0 + 2.4, Z(0.012), f, WINCELL(R() < 0.6 ? 1 : 0)); fq(mWinDark, wa, wa + 1.0, y0 + 1.1, y0 + 2.3, Z(0.012), f, WINCELL(4)); }
 +          if (tw) { boxW(mTube, mx, y1 - 0.09, Z(0.5), 0.6, 0.03, 0.05, 63); fq(R() < 0.5 ? K.warm : K.cool, xa, xb, y0 + 0.1, y1, Z(0.02), f, [0, 0, 1, 1]); }
 +          if (R() < 0.75) { const ax = flip ? xa + 0.75 : xb - 0.75, ay = y1 - 0.44; rbox(mACBody, ax, ay, Z(0.2), 0.78, 0.52, 0.28, 0.02); fq(mACFront, ax - 0.37, ax + 0.37, ay - 0.24, ay + 0.24, Z(0.341), f); }
-+          if (R() < 0.42) { const ly = y0 + 2.45, lz = Z(0.8); bar(mCable, [xa, ly, lz], [xb, ly, lz], 0.006, 4);
++          if (R() < 0.34) { const ly = y0 + 2.45, lz = Z(0.8); bar(mCable, [xa, ly, lz], [xb, ly, lz], 0.006, 4);
 +            for (let k = 0, px = xa + 0.2; px < xb - 0.55 && k < 6; k++, px += 0.42 + R() * 0.35) { const mi = (R() * mCloth.length) | 0, ch = 0.5 + R() * 0.45, cw = mi % 2 ? ch * 0.8 : 0.3 + R() * 0.3; quadUV(mCloth[mi], [px, ly - ch, lz], [px + cw, ly - ch, lz], [px + cw, ly, lz], [px, ly, lz]); } } } }
 +      boxW(P, cx, top + 0.02, Z(BD / 2), w, 0.18, BD, FB); boxW(P, cx, top + 0.5, Z(BD - 0.06), w, 0.8, 0.12, 63);
 +      for (const px of [u0 + 0.06, u1 - 0.06]) boxW(P, px, top + 0.5, Z((BD - 12) / 2), 0.12, 0.8, BD + 12, 63);
