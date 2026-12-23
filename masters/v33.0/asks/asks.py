@@ -151,6 +151,7 @@ A = {
  148: [('No faint triangle over his shut eye from the shading', 'open', 'the closed lid made from clean skin; the shade kept on the open eye')],
  149: [('(the triangle is over both shut eyes)', 'said', 'said with R148: the mend is for both')],
  150: [('The eyes\' corners by the nose stretched a little more toward the nose', 'open', '0.7 mm more at each inner corner: just a little')],
+ 151: [('The eye\'s round upper curve more like an almond, eased across the whole eye', 'open', 'one smooth curve from corner to corner, at the height it has now over the iris')],
 }
 LEFT = [('Small camera steps in the endings', 'the largest, in every ending, is mended (live in 157); 66 small ones left to look at', 'open'), ('The hotel lit with its real light', 'the lobby, lift, corridor and rooms; made, not yet judged', 'open'), ('Food stalls and motorbikes near the taxi', '', 'open'), ('The visions filmed like the rest', 'the three glimpses', 'open'),
         ('Zavier\'s open eyes taller', 'R136', 'open'), ('The street and the view down from the windows improved further; the buildings less basic', 'R137', 'open'), ('The films other than the opening photographed with the new street', 'under way', 'open'), ('A full bug test and debug of the whole finale', 'after everything above it', 'open'), ('Season 2 started', 'after you pick the bridge', 'open'),
