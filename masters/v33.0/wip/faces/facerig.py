@@ -595,7 +595,8 @@ def bandFlat(s):
     _, H0 = LA.flat(dict(pos=A['pos'], uv=A['uv'], ix=ix, front=fru[inv], rect=np.array([X0, X1, Y0, Y1])), None, W, H); bad = H0 < -8
     if bad.any(): from scipy.ndimage import distance_transform_edt as _edt; H0 = H0[tuple(_edt(bad, return_distances=False, return_indices=True))]
     Hs = gaussian_filter(H0.astype(float), sig * K); gy, gx = np.gradient(Hs, 1 / K); nf = np.dstack([-gx, gy, np.ones((H, W))]); nf /= np.linalg.norm(nf, axis=2, keepdims=True)      # (rows run DOWN the face)
-    xs = X0 + (np.arange(W) + 0.5) / K; ys = Y1 - (np.arange(H) + 0.5) / K; wz = gaussian_filter((((xs > RECT[0] - 0.004) & (xs < RECT[1] + 0.004))[None] & ((ys > RECT[2] - 0.002) & (ys < RECT[3] + 0.004))[:, None]).astype(float), 0.006 * K)
+    xs = X0 + (np.arange(W) + 0.5) / K; ys = Y1 - (np.arange(H) + 0.5) / K; wz = gaussian_filter((((xs > RECT[0] - 0.004) & (xs < RECT[1] + 0.004))[None] & ((ys > RECT[2] - (0.008 if LOW else 0.002)) & (ys < RECT[3] + 0.004))[:, None]).astype(float), 0.006 * K)
+    if LOW: cy0 = float(np.mean([E['cy'] for E in EYES])); wz = wz * smo((cy0 - 0.0052 - ys) / 0.0035)[:, None]          # (BANDLOW: under the eyes alone, from the lower lids down: a hollow beside the nose that a side light drew as a dark panel under her eye, R165; over them not a point turned)
     at = lambda F_, x, y: map_coordinates(F_, np.stack([(Y1 - y) * K - 0.5, (x - X0) * K - 0.5]), order=1, mode='nearest')
     x, y = A['pos'][:, 0], A['pos'][:, 1]; inr = fru[inv] & (x > X0) & (x < X1) & (y > Y0) & (y < Y1); w = np.where(inr, at(wz, x, y), 0.0) * s
     n = A['nor'] * (1 - w[:, None]) + np.stack([at(nf[..., c], x, y) for c in range(3)], 1) * w[:, None]; n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
@@ -610,9 +611,9 @@ def bandFlat(s):
     def mix(nrm, xx, yy):
         ok = (xx > X0) & (xx < X1) & (yy > Y0) & (yy < Y1); w_ = np.where(ok, at(wz, xx, yy), 0.0) * s; r = nrm * (1 - w_[:, None]) + np.stack([at(nf[..., c], xx, yy) for c in range(3)], 1) * w_[:, None]; return r / np.maximum(np.linalg.norm(r, axis=1, keepdims=True), 1e-9)
     return mix
-BANDMIX = None
+BANDMIX = None; LOW = bool(int(os.environ.get('BANDLOW', '0') or 0))
 FLAT = float(os.environ.get('BANDFLAT', '0'))
-if FLAT > 0: BANDMIX = bandFlat(FLAT)
+if FLAT > 0: BANDMIX = bandFlat(FLAT); BANDMIX = None if LOW else BANDMIX
 for E in EYES: E['edge'] = eyeEdge(E); E['R'] = E['edge'][:2]; E['shell'] = lashRoot(E) or skinLid(E)
 LIDS = [E for E in EYES if E['shell'].get('rest') is not None]
 if os.environ.get('LIDDUMP'):                         # (what a study of the lids' paint needs, without running the rig again: the face's own triangles, their places in the sheet, each eye's lines)

@@ -287,7 +287,9 @@ picture from in front stay. The skin is cut along the painted edges first (a lid
 there). Inside the opening a ball's cap stands: the clear front, the white falling away to both corners. The lids are
 that surface or the face's, whichever stands further out, run together over 1.2 mm, their front edges round; both
 corners set back a millimetre; both lids evened by place. Hers less forward (2.4 mm against his 3.8), her upper lid
-left lying under its fold, and the pouch under her lower lid brought back to a soft roll (it stood out as a ledge).
+left lying under its fold, and the pouch under her lower lid brought back to a soft roll (it stood out as a ledge). Under
+her eyes the light too is evened (BANDLOW: the hollow beside her nose stood as a dark panel in a side light); over them
+not a point of light is changed.
 Now: his outer corner to the front of the eye 10.2 mm, hers 9.0.
 
 **From in front nothing moved**: his open eye in paint, the old file against the new, 0.02 % of the picture's points
@@ -318,4 +320,14 @@ lies run through the edge's own value just past each corner: whatever is drawn "
 pale or a dark upright tick, unless it is kept off the corners by name. (3) A sheet's empty fill belongs to the
 NEAREST thing painted. Spread from what a step had changed, it ran up to the next chart's edge and drew a brown crack
 on the white of his eye. (4) Charts of the old files are read by the new shader's numbers: the three near faces (hers,
-his, the clerk's) and c_cast.js go in together or not at all.
+his, the clerk's) and c_cast.js go in together or not at all. (5) A sheet repeats: read within half
+a point of its edge it is mixed with the row at its other end. The lids' numbers read so gave a place at the top of his
+brow the lid's own, and a row of white dots stood across it whenever the eye was not open (53 and 38 bright points
+counted in two pictures, 0 after). My own drawer clamps and never showed it: a drawing outside the game is no proof of
+the game. (6) The films' light from behind falls whole on a card's edge: his lashes stood blue from the side. Hairs take
+none of it.
+
+**Proved.** The recipe run whole in a scratch copy makes the shipped bytes (all four files). The seam between the piece
+of the face that moves and the body: every point on it (344 of his, 213 of hers, 192 of the clerk's) has its twin in the
+same stored place and moves in no shape. In the game, on a phone's frame, from 80 degrees: his eye and hers open, half
+shut and shut.
