@@ -38,6 +38,11 @@
        in A he stood 0.29 m from her there) */
     FILMS['end' + k + 'p'] = () => { const T = endClock(k, LP); return [FILMSAPI.end(k, T, LP), T]; }; }
   if (!NAME) return JSON.stringify(Object.keys(FILMS));
+  /* (23 Dec 2026, R125's debug: EVERYONE WHERE PLAY HAS THEM AS THE FILM BEGINS. A film is told where a person stood in play and gives the place back; stepped from an empty room the two visions of
+     hers were passed for three days while Cheryl vanished from it after either) */
+  const PLAYED = { knock: 'room', knockH: 'room', knockB: 'door', knockBP: 'door', glimpse1: 'room', glimpse2: 'hers', glimpse3: 'hers', mirror: 'hers', mirrorHeld: 'hers', mirrorB: 'hers', mirrorBx: 'hers' }, PH = PLAYED[NAME] || (/^end/.test(NAME) ? 'ask' : null);
+  if (PH && typeof worldPhase === 'function') worldPhase(PH, false);
+  const WAS = {}; if (/^glimpse/.test(NAME)) for (const n of Object.keys(cast)) { const P = cast[n]; if (P && P.ready && !P.hidden && P.group.visible) WAS[n] = [P.group.position.x, P.group.position.z]; }
   const bone = (P, re) => { for (const n in P.bone) if (re.test(n)) return P.bone[n]; return null; }, who = Object.keys(cast).filter(n => cast[n] && cast[n].ready);
   const B = {}; for (const w of who) { const P = cast[w]; B[w] = { head: P.head || bone(P, /head$/i), hips: bone(P, /hips$/i), handL: bone(P, /lefthand$/i), handR: bone(P, /righthand$/i), footL: bone(P, /leftfoot$/i), footR: bone(P, /rightfoot$/i) }; }
   const PARTS = ['head', 'hips', 'handL', 'handR', 'footL', 'footR'], SNAP = { head: 16, hips: 14, handL: 46, handR: 46, footL: 75, footR: 75 }, F = [], q = V(), inv = new THREE.Matrix4();
@@ -164,6 +169,8 @@
   for (const w of who) { for (let k = 1; k < R.length; k++) { const a = R[k - 1].P[w], b = R[k].P[w]; if (!a || !b || R[k].cut || R[k].cab) continue; let d = b.g[2] - a.g[2]; d = Math.atan2(Math.sin(d), Math.cos(d)); const s = Math.abs(d) * FPS * 57.3; if (s > 230) fault('spin', w, R[k].t, s); }
     for (let k = FPS; k < R.length; k += Math.round(FPS / 5)) { const a = R[k - FPS].P[w], c = R[k].P[w]; if (!a || !c || R[k].cab || R[k - FPS].cab) continue; let cutIn = false, lo = 9, hi = -9; const mx = c.g[0] - a.g[0], mz = c.g[1] - a.g[1], m = Math.hypot(mx, mz); if (m < 0.35) continue; for (let j = k - FPS; j <= k; j++) { const o = R[j].P[w]; if (R[j].cut || !o || !o.footL || !o.footR) { cutIn = true; break; } const s = ((o.footL[0] - o.footR[0]) * mx + (o.footL[2] - o.footR[2]) * mz) / m; lo = Math.min(lo, s); hi = Math.max(hi, s); } if (!cutIn && hi - lo < Math.min(0.26, 0.38 * m)) fault('glide', w, R[k].t, m, 'metres gone in a second, the feet ' + (hi - lo).toFixed(2) + ' m apart at most'); } }
   if (X.end) X.end();
+  /* (23 Dec 2026, R125's debug) WHO STOOD IN PLAY STANDS THERE STILL when a film that gives play back to the very same place is over: either vision of her room took Cheryl out of it for good, from build 121 to 169 */
+  for (const n in WAS) { const P = cast[n], d = Math.hypot(P.group.position.x - WAS[n][0], P.group.position.z - WAS[n][1]); if (P.hidden || !P.group.visible) fault('gone', n, END, 1, 'not there any more as play takes over'); else if (d > 0.03) fault('gone', n, END, d, 'metres from where play had them'); }
   { const cp = camera.position, cr = camera.rotation, off = cp.length() + Math.abs(cr.x) + Math.abs(cr.y); if (off > 1e-4) fault('left', 'the camera', END, off, 'off its mount as the film ended: ' + [cp.x, cp.y, cp.z, cr.x, cr.y].map(q => +q.toFixed(3)).join(', ')); camera.position.set(0, 0, 0); }
   /* (R153, 23 Dec 2026) WHERE THE LENS IS, every `OPT.lens`th step: [t, x, y, z] in the world, asked for by LENS=<file> (filmcheck.mjs), so a thing put into a
      place a film crosses is put clear of the lens's own way instead of being found in front of it afterwards */

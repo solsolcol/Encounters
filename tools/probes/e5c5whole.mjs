@@ -4,14 +4,15 @@
      - each of the voice's takes as the stage is asked to say it; every line of play as it begins; every cue of every film (window.__sndMiss: asked for and not decoded);
      - Cheryl there in her room before, in and after each vision; the quick moment's answer DRAWN; each ending's music alive at the black; the card's bed up;
    Passes (exit 0) only with no page error, every real press taken, nothing asked for in silence.
-     ENC_DIST=<snapshot> CHROMIUM_PATH=/opt/pw-browsers/chromium END=A CH1=0 CH2=1 G=1 PHONE=1 VIRT=33 [MISS=...] [SLOWCHANGE=30] OUT=<dir> sh tools/bslot.sh node tools/probes/e5c5whole.mjs */
+   (DPR=1 VIRT=50 plays the exchange in about a quarter of an hour on this box; at two pixels a point, an hour.)
+     ENC_DIST=<snapshot> CHROMIUM_PATH=/opt/pw-browsers/chromium END=A CH1=0 CH2=1 G=1 PHONE=1 [DPR=1] VIRT=50 [MISS=...] [SLOWCHANGE=30] OUT=<dir> sh tools/bslot.sh node tools/probes/e5c5whole.mjs */
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import { LAUNCH, PAGE, toPlay } from '../../testlib.mjs';
 const OUT = process.env.OUT || '/tmp/e5c5whole'; fs.mkdirSync(OUT, { recursive: true });
 const K = process.env.END || 'A', PHONE = !!process.env.PHONE, CH1 = process.env.CH1 || '1', CH2 = process.env.CH2 || '0', G = !!process.env.G;
 const b = await chromium.launch(LAUNCH);
-const ctx = await b.newContext(PHONE ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 800 } });
+const ctx = await b.newContext(PHONE ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: +process.env.DPR || 2, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 800 } });
 const p = await ctx.newPage(); const errs = [];
 p.on('pageerror', e => errs.push('PAGEERROR ' + e.message));
 p.on('console', m => { if (m.type() === 'error' || /e5c5/.test(m.text())) errs.push('CONSOLE ' + m.type() + ' ' + m.text().slice(0, 240)); });

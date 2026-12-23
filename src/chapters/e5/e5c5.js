@@ -11438,8 +11438,8 @@
     /* ---------------------------------------------------------------- the things he can press (each offered only in its
        phase, only while no line is handing off, and never once it is done: derived, so a replay needs nothing put back) */
     /* (23 Dec 2026, R125's debug: both their doors stand open once he has followed her in, and he may go back to look at his own side of that wall: her dressing table, her glass and her make-up bag were
-       offered to him there, through the wall) her things are pressed in her room */
-    const inHer = () => { const R = ROOMS.r916, a = R.Z(0), b = R.Z(R.W); return myX() > R.X(0) - 0.05 && myZ() > Math.min(a, b) && myZ() < Math.max(a, b); };
+       offered to him there, through the wall) those three are not pressed from his own room; everywhere else their marks stand as they did, and lead him back to hers */
+    const inHis = () => { const R = ROOMS.r914, a = R.Z(0), b = R.Z(R.W); return myX() > R.X(0) && myZ() > Math.min(a, b) && myZ() < Math.max(a, b); };
     const hotspots = [
       { id: 'rack', pos: SPOT.rack, radius: 2.2, prompt: W.hotBag, markY: 0, hits: markHit(() => SPOT.rack),
         enabled: () => phase === 'room' && !play.busy && !play.found.has('b'), onInteract() { return putBag(); } },
@@ -11450,18 +11450,18 @@
       { id: 'door914', pos: SPOT.door914, radius: 2.4, prompt: W.hotDoor, markY: 0, hits: markHit(() => SPOT.door914),
         enabled: () => phase === 'room' && !play.busy && play.found.has('k'), onInteract() { return answerDoor(); } },
       { id: 'hCase', pos: SPOT.hCase, radius: 2.2, prompt: W.hotCase, markY: 0, hits: markHit(() => SPOT.hCase), ground: 'her room (the knock done)',
-        enabled: () => phase === 'hers' && !play.busy && !play.found.has('s') && !lineBusy() && inHer(), onInteract() { return lookAt('s'); } },
+        enabled: () => phase === 'hers' && !play.busy && !play.found.has('s') && !lineBusy(), onInteract() { return lookAt('s'); } },
       { id: 'hTable', pos: SPOT.hTable, radius: 2.2, prompt: W.hotTable, markY: 0, hits: markHit(() => SPOT.hTable), ground: 'her room (the knock done)',
-        enabled: () => phase === 'hers' && !play.busy && !play.found.has('t') && !lineBusy() && inHer(), onInteract() { return lookAt('t'); } },
+        enabled: () => phase === 'hers' && !play.busy && !play.found.has('t') && !lineBusy() && !inHis(), onInteract() { return lookAt('t'); } },
       { id: 'hWindow', pos: SPOT.hWindow, radius: 2.4, prompt: W.hotWindow, markY: 0, hits: markHit(() => SPOT.hWindow), ground: 'her room (the knock done)',
-        enabled: () => phase === 'hers' && !play.busy && !play.found.has('w') && !lineBusy() && inHer(), onInteract() { return lookAt('w'); } },
+        enabled: () => phase === 'hers' && !play.busy && !play.found.has('w') && !lineBusy(), onInteract() { return lookAt('w'); } },
       /* the glimpses, seen and pressed only in Spirit Vision */
       { id: 'g1', pos: SPOT.slippers, radius: 2.6, prompt: W.hotGlimpse, markY: 0, hits: markHit(() => SPOT.slippers),
         enabled: () => phase === 'room' && !play.busy && visOpen() && play.found.has('b') && !play.found.has('1') && !lineBusy(), onInteract() { return glimpse(1); } },
       { id: 'g2', pos: SPOT.glass, radius: 2.4, prompt: W.hotGlimpse, markY: 0, hits: markHit(() => SPOT.glass), ground: 'her room (the knock done)',
-        enabled: () => phase === 'hers' && !play.busy && visOpen() && !play.found.has('2') && !lineBusy() && inHer(), onInteract() { return glimpse(2); } },
+        enabled: () => phase === 'hers' && !play.busy && visOpen() && !play.found.has('2') && !lineBusy() && !inHis(), onInteract() { return glimpse(2); } },
       { id: 'g3', pos: SPOT.mbag, radius: 2.4, prompt: W.hotGlimpse, markY: 0, hits: markHit(() => SPOT.mbag), ground: 'her room (the knock done)',
-        enabled: () => phase === 'hers' && !play.busy && visOpen() && !play.found.has('3') && !lineBusy() && inHer(), onInteract() { return glimpse(3); } }
+        enabled: () => phase === 'hers' && !play.busy && visOpen() && !play.found.has('3') && !lineBusy() && !inHis(), onInteract() { return glimpse(3); } }
     ];
     /* the later ground the walk test enters (v26.18): her room, as the knock's film puts him there */
     GROUNDS.push({ what: 'her room (the knock done)', enter() { setPhase('hers'); }, ready() { return phase === 'hers'; } });
@@ -11497,7 +11497,7 @@
     const HERHALF = 0.22, herSolid = solidBox(HERHALF * 2, 2.2, HERHALF * 2, 0, -5, 0), herSol = { on: false, x: 0, z: 0 };
     function herOff() { if (!herSol.on) return; herSol.on = false; herSolid.position.y = -5; if (typeof reblock === 'function') reblock(herSolid, true); }
     function herTick() {
-      const P = cast.cheryl; if (!P || !P.ready || P.hidden || !P.group.visible || phase === 'ask') { herOff(); return; }
+      const P = cast.cheryl; if (!P || !P.ready || P.hidden || !P.group.visible || phase === 'ask' || getState() !== 'play') { herOff(); return; }   // (THE MIRROR begins inside this very frame: it is a film already)
       const x = P.group.position.x, z = P.group.position.z, r = HERHALF + 0.14 + 0.02;
       if (herSol.on && Math.abs(herSol.x - x) < 0.004 && Math.abs(herSol.z - z) < 0.004) return;
       if (Math.abs(myX() - x) < r && Math.abs(myZ() - z) < r) { herOff(); return; }
