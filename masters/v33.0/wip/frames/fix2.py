@@ -3,7 +3,7 @@ import sys
 P=sys.argv[1].rstrip('/')+'/'; T={}
 def rep(f,a,b,what,n=1):
     s=T.get(f) or open(P+f,encoding='utf-8').read(); assert s.count(a)==n,(f,what,s.count(a)); T[f]=s.replace(a,b); print('ok',f,what)
-W,Y,C='b_world.js','c_yfilm.js','c_cast.js'
+W,Y,C,H='b_world.js','c_yfilm.js','c_cast.js','a_head.js'
 # ---------------- 2 · the plates, by the model's own (its file read: back 40 x 15 cm, its middle 0.856 up, leaning 9 degrees; front 40 x 18.4 cm at 0.476, upright)
 rep(W,"{ const g = new THREE.PlaneGeometry(0.40, 0.176); { const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setY(i, 1 - uv.getY(i)); } owned.push(g);",
       "{ const g = new THREE.PlaneGeometry(0.408, 0.162); { const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setY(i, 1 - uv.getY(i)); } owned.push(g);",'2 the plate its own size')
@@ -45,17 +45,21 @@ rep(W,"    let lookNameW = 'ROOM';\n","""    let lookNameW = 'ROOM';
        night, its windows, its neon and its lamps) SEVEN IN THE MORNING OUTSIDE: whatever in the street shines by itself (every self-lit paint in the street's own groups and nowhere
        else: found once, by what is there, so a new sign is in it the day it is built) taken down to what the daylight leaves of it, a lit room to an ember, the walls' night shade and the
        lamps' and signs' light off them, the far blocks' windows out and their walls in the day; all put back with any other look */
+    /* `self`: what is left of a sign, a lit window, a tube; `paint`: the street's own paints and paving in the day, over the look's lights (they were mixed for the night); `high`: the walls'
+       upper floors, in the low sun while the pavement is still in the shade; `room`: a lit room; `far`: the blocks' walls */
+    const DAY55 = { self: 0.38, paint: 1.55, high: 1.7, room: 0.16, far: 6.0 };
     let NIGHTLIT = null, dayW = false;
-    function nightLit() { const inS = new Set(), out = new Set(); gL.traverse(o => { if (!o.material || !(o.isMesh || o.isPoints)) return; let st = false; for (let p = o; p; p = p.parent) if (p === gLs) { st = true; break; } for (const m of [].concat(o.material)) if (m && m.isMeshBasicMaterial && m.color) (st ? inS : out).add(m); });
+    function nightLit() { const inS = new Set(), out = new Set(); gL.traverse(o => { if (!o.material || !(o.isMesh || o.isPoints)) return; let st = false; for (let p = o; p; p = p.parent) if (p === gLs) { st = true; break; } for (const m of [].concat(o.material)) if (m && (m.isMeshBasicMaterial || m.isMeshStandardMaterial) && m.color) (st ? inS : out).add(m); });
       for (const m of [mShopIn, mSignLit, mNeon, mTube, mCross, mCrossBox, mWinLit, mShopGlow, mSodium]) { inS.add(m); out.delete(m); }
-      return [...inS].filter(m => !out.has(m)).map(m => ({ m, c: m.color.clone() })); }
+      return [...inS].filter(m => !out.has(m)).map(m => ({ m, c: m.color.clone(), k: m.isMeshBasicMaterial ? DAY55.self : DAY55.paint })); }
     function dayOut(on) {
       if (on === dayW) return; dayW = on; if (!NIGHTLIT) NIGHTLIT = nightLit();
-      for (const q of NIGHTLIT) { q.m.color.copy(q.c); if (on) q.m.color.multiplyScalar(0.38); }
-      ROOM55.k.value = on ? 0.16 : 1; WALL55.k.set(1.0, on ? 0 : 1.0, on ? 1.0 : 0.5, on ? 0.06 : 1.0); CITYK.k.w = on ? 0.06 : 1; CITYK.g.y = on ? 5.2 : 1;
+      for (const q of NIGHTLIT) { q.m.color.copy(q.c); if (on) q.m.color.multiplyScalar(q.k); }
+      ROOM55.k.value = on ? DAY55.room : 1; WALL55.k.set(1.0, on ? 0 : 1.0, on ? DAY55.high : 0.5, on ? 0.06 : 1.0); CITYK.k.w = on ? 0.06 : 1; CITYK.g.y = on ? DAY55.far : 1;
     }
 """,'20 the morning')
 rep(W,"      lookNameW = name;\n","      lookNameW = name; dayOut(name === 'MORNING');\n",'20 with the look')
+rep(H,"bg: 0xb4c4d6, fog: [0xc8d0d8, 0.0024],","bg: 0xb4c4d6, fog: [0xccd4dc, 0.0105],     // (FRAMES, 23 Dec 2026: 0.0024; the morning's haze over the road, so the far row stands back in it)",'20 the haze')
 # (the street's cars on any clock: a third word, the way they go round on it, for a film that is not the opening)
 rep(W,"    function streetTraffic(t, J) {\n","    /* `loop`: (FRAMES, 23 Dec 2026) the metres of road after which a car comes round again, for a film on another clock than the opening's: the two mornings' street was empty */\n    function streetTraffic(t, J, loop) {\n",'20 traffic')
 rep(W,": null) : LOB.x + R.x0 + R.dir * R.v * t;",": null) : loop ? LOB.x + (((({ red: 68, suv: 20, bus: 112, white: 10, tuk: 95 })[R.name] || 0) + R.dir * (R.lane === 'C' ? 9.5 : 11.5) * t) % loop + loop * 1.5) % loop - loop / 2 : LOB.x + R.x0 + R.dir * R.v * t;",'20 its loop')

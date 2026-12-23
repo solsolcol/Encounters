@@ -1,6 +1,18 @@
+diff -ru base/a_head.js frames/parts/a_head.js
+--- base/a_head.js	2026-12-23 14:00:14.472292409 +0000
++++ frames/parts/a_head.js	2026-12-23 15:16:34.740922458 +0000
+@@ -94,7 +94,7 @@
+      through the coffee shop's window: from the street's side it lit their backs and the street read as dusk (build 41) */
+   const MORNING = sky({
+     stops: [[0.00, '#e6d6bc'], [0.10, '#dcd2c2'], [0.30, '#b4c4d6'], [0.60, '#88a8cc'], [1.00, '#5e88c0']],
+-    bg: 0xb4c4d6, fog: [0xc8d0d8, 0.0024],
++    bg: 0xb4c4d6, fog: [0xccd4dc, 0.0105],     // (FRAMES, 23 Dec 2026: 0.0024; the morning's haze over the road, so the far row stands back in it)
+     hemi: [0xf4f0ea, 0x7a6e62, 1.05], key: [0xffe6c4, 1.05, -0.8, 2.2, -2.0], fill: [0xa8b8d4, 0.32],
+     sun: 0.4,
+     vmHemi: [0xf4f0ea, 0x7a6e62, 0.92], vmKey: [0xffeed4, 0.72] });
 diff -ru base/b_world.js frames/parts/b_world.js
 --- base/b_world.js	2026-12-23 14:00:14.472841354 +0000
-+++ frames/parts/b_world.js	2026-12-23 15:08:36.243455158 +0000
++++ frames/parts/b_world.js	2026-12-23 15:16:34.740594356 +0000
 @@ -1004,20 +1004,20 @@
      function wallRun(mat, along, mid, d, a0, a1, y0, y1, opens = [], o = {}) {
        /* (R37: `caps: false` draws no piece's top or underside: a room's own face of a wall the corridor already builds (the
@@ -169,7 +181,7 @@ diff -ru base/b_world.js frames/parts/b_world.js
          + '  vec3 near = sd ? (s < 0.0 ? uW[0] : uW[1]) : (vP.z < 0.0 ? uW[2] : uW[3]); vec3 c = near * (0.10 + 1.15 * smoothstep(-0.15, 0.95, -n.y)) * k;\n'
          + '  for (int i = 0; i < 2; i++) { vec3 l = normalize(uLP[i] - vP); vec2 q = sd ? vec2(l.z, l.y) : vec2(l.x, l.y); float g = max(dot(normalize(vec3(n * 0.9, 0.5)), normalize(vec3(q, 0.35))), 0.0), d2 = dot(uLP[i] - vP, uLP[i] - vP); c += uLC[i] * (60.0 / d2) * (pow(g, 26.0) * 2.4 * k + 0.012); }\n'
          + '  float fr = pow(1.0 - max(dot(G, V), 0.0), 4.0); float al = clamp(k * (0.16 + 0.55 * dot(n, n)) + 0.05 + 0.25 * fr, 0.0, 0.8); gl_FragColor = vec4(c, al);\n  #include <tonemapping_fragment>\n  #include <colorspace_fragment>\n}' });
-@@ -4150,6 +4175,19 @@
+@@ -4150,6 +4175,22 @@
        DAWN: Object.assign(ROOMLIGHTS(0, 0), { lobby: 0.6, street: 0.45 })
      };
      let lookNameW = 'ROOM';
@@ -177,19 +189,22 @@ diff -ru base/b_world.js frames/parts/b_world.js
 +       night, its windows, its neon and its lamps) SEVEN IN THE MORNING OUTSIDE: whatever in the street shines by itself (every self-lit paint in the street's own groups and nowhere
 +       else: found once, by what is there, so a new sign is in it the day it is built) taken down to what the daylight leaves of it, a lit room to an ember, the walls' night shade and the
 +       lamps' and signs' light off them, the far blocks' windows out and their walls in the day; all put back with any other look */
++    /* `self`: what is left of a sign, a lit window, a tube; `paint`: the street's own paints and paving in the day, over the look's lights (they were mixed for the night); `high`: the walls'
++       upper floors, in the low sun while the pavement is still in the shade; `room`: a lit room; `far`: the blocks' walls */
++    const DAY55 = { self: 0.38, paint: 1.55, high: 1.7, room: 0.16, far: 6.0 };
 +    let NIGHTLIT = null, dayW = false;
-+    function nightLit() { const inS = new Set(), out = new Set(); gL.traverse(o => { if (!o.material || !(o.isMesh || o.isPoints)) return; let st = false; for (let p = o; p; p = p.parent) if (p === gLs) { st = true; break; } for (const m of [].concat(o.material)) if (m && m.isMeshBasicMaterial && m.color) (st ? inS : out).add(m); });
++    function nightLit() { const inS = new Set(), out = new Set(); gL.traverse(o => { if (!o.material || !(o.isMesh || o.isPoints)) return; let st = false; for (let p = o; p; p = p.parent) if (p === gLs) { st = true; break; } for (const m of [].concat(o.material)) if (m && (m.isMeshBasicMaterial || m.isMeshStandardMaterial) && m.color) (st ? inS : out).add(m); });
 +      for (const m of [mShopIn, mSignLit, mNeon, mTube, mCross, mCrossBox, mWinLit, mShopGlow, mSodium]) { inS.add(m); out.delete(m); }
-+      return [...inS].filter(m => !out.has(m)).map(m => ({ m, c: m.color.clone() })); }
++      return [...inS].filter(m => !out.has(m)).map(m => ({ m, c: m.color.clone(), k: m.isMeshBasicMaterial ? DAY55.self : DAY55.paint })); }
 +    function dayOut(on) {
 +      if (on === dayW) return; dayW = on; if (!NIGHTLIT) NIGHTLIT = nightLit();
-+      for (const q of NIGHTLIT) { q.m.color.copy(q.c); if (on) q.m.color.multiplyScalar(0.38); }
-+      ROOM55.k.value = on ? 0.16 : 1; WALL55.k.set(1.0, on ? 0 : 1.0, on ? 1.0 : 0.5, on ? 0.06 : 1.0); CITYK.k.w = on ? 0.06 : 1; CITYK.g.y = on ? 5.2 : 1;
++      for (const q of NIGHTLIT) { q.m.color.copy(q.c); if (on) q.m.color.multiplyScalar(q.k); }
++      ROOM55.k.value = on ? DAY55.room : 1; WALL55.k.set(1.0, on ? 0 : 1.0, on ? DAY55.high : 0.5, on ? 0.06 : 1.0); CITYK.k.w = on ? 0.06 : 1; CITYK.g.y = on ? DAY55.far : 1;
 +    }
      const lookOver = {};
      /* (R33, the AAA pass's A2: with less of the flat light where only lamps light the room (LAMPS) and in the corridor (HALL),
         each lamp's own painted pools carry more, so the light comes from the lamps and the corners fall dark: the head's
-@@ -4162,7 +4200,7 @@
+@@ -4162,7 +4203,7 @@
      function worldLook(name) {
        if (!LOOKS_ON[name]) return false;
        const was = lookNameW;
@@ -200,7 +215,7 @@ diff -ru base/b_world.js frames/parts/b_world.js
        if (was !== name || !worldGrade.laid) { worldGrade.laid = true; worldGrade(was === name ? 0 : 0.9); }
 diff -ru base/c_cast.js frames/parts/c_cast.js
 --- base/c_cast.js	2026-12-23 14:00:14.472420939 +0000
-+++ frames/parts/c_cast.js	2026-12-23 15:08:36.137241559 +0000
++++ frames/parts/c_cast.js	2026-12-23 15:16:34.641768212 +0000
 @@ -292,11 +292,19 @@
      }
      /* the two lights turned for one lens: the picture's own, and each mirror's (b_world.js: its room is drawn from behind the glass, so a face looking into it was lit from
@@ -232,7 +247,7 @@ diff -ru base/c_cast.js frames/parts/c_cast.js
          if (m > 0) { U.d.value.lerp(_flO, m).normalize(); P.faceOwn = m; P.faceV = P.faceV || [0, 0]; P.faceV[0] = _flV.x + (vx - _flV.x) * m; P.faceV[1] = _flV.z + (vz - _flV.z) * m; } }
 diff -ru base/c_yfilm.js frames/parts/c_yfilm.js
 --- base/c_yfilm.js	2026-12-23 14:00:14.472460441 +0000
-+++ frames/parts/c_yfilm.js	2026-12-23 15:08:36.246600436 +0000
++++ frames/parts/c_yfilm.js	2026-12-23 15:16:34.741709823 +0000
 @@ -975,7 +975,7 @@
        const keys = [].concat(
          SH(0, T_IN, 'crane', CRE, CRA0(1.6), [62, 46], CRE, CRA0(1.6), [60, 48], { atP: CRA0(3.2), focus: false, ease: null }),

@@ -15,6 +15,8 @@ await p.addInitScript(() => { const o = window.createImageBitmap.bind(window), M
 /* and the same in the worker that decodes a model's own sheets: its code is a string in the game's file */
 await p.route('**/assets/game.*.js', async (r) => { const res = await r.fetch(); let t = await res.text(); const a = 'createImageBitmap.apply(self,d.a).then(function(b){', n = t.split(a).length - 1; if (n !== 1) say('the worker line found', n, 'times');
   t = t.replace(a, 'createImageBitmap.apply(self,d.a).then(function(b){var m=Math.max(b.width,b.height);if(m<=1024)return b;var k=1024/m;return createImageBitmap(b,{resizeWidth:Math.max(1,Math.round(b.width*k)),resizeHeight:Math.max(1,Math.round(b.height*k)),resizeQuality:"medium",premultiplyAlpha:"none",colorSpaceConversion:"none"})}).then(function(b){'); await r.fulfill({ response: res, body: t }); });
+/* (as tools/probes/lab.mjs, 23 Dec 2026: no sound in a run nobody hears: an empty pack for each, some 600 MB a page and the time of decoding it) */
+await p.route(/\/assets\/(opuspack|audiopack)[^/]*\.bin$/, (r) => r.fulfill({ status: 200, contentType: 'application/octet-stream', body: Buffer.from([0x4D, 0x5A, 0x50, 0x31, 2, 0, 0, 0, 0x7B, 0x7D]) }));
 await p.goto(PAGE + '?ch=' + KEY, { waitUntil: 'load', timeout: 180000 }); await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000 });
 await p.evaluate(() => { const E = window.__enc; if (E.setMuted) E.setMuted(true); document.getElementById('startBtn').click(); });
 const st = () => p.evaluate(() => window.__enc.getState());

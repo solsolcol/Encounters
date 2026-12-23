@@ -23,6 +23,9 @@ for ag in a:
             shutil.copy(t,c); n+=1; print('  %s: new file %s (%d lines)'%(ag,f,sum(1 for _ in open(t,encoding='utf-8')))); continue
         s=rd(t)
         if f=='a_head.js':
+            for pl in re.findall(r"^      'p55cheryl', 'p55cherylh',.*$",s,re.M):                       # (the people's line: keys.py writes it)
+                q=re.search(r"^      'p55cheryl', 'p55cherylh',.*$",rd(b),re.M).group(0)
+                if pl!=q: s=s.replace(pl,q)
             m=LIST.search(s)
             if m and m.group(0)!=base_list:
                 new=[k for k in K(m.group(0)) if k not in K(base_list)]; gone=[k for k in K(base_list) if k not in K(m.group(0))]; assert not gone,(ag,gone)
@@ -48,14 +51,16 @@ for ag in a:
     print('  %s: %d files'%(ag,n))
 p=T+'a_head.js'; s=rd(p); m=LIST.search(s)
 if keys:
-    have=K(m.group(0)); add=[k for k in keys if ("'%s'"%k) not in s]; line=m.group(0).rstrip(); assert line.endswith(','); s=s.replace(m.group(0),line+' '+' '.join("'%s',"%k for k in add)); open(p,'w',encoding='utf-8').write(s); notes.append('the list of models: + '+' '.join(add))
+    add=[k for k in keys if ("'%s'"%k) not in s]
+if keys and add:
+    line=m.group(0).rstrip(); assert line.endswith(','); s=s.replace(m.group(0),line+' '+' '.join("'%s',"%k for k in add)); open(p,'w',encoding='utf-8').write(s); notes.append('the list of models: + '+' '.join(add))
 p=T+'b_world.js'; s=rd(p)
 if moves: assert s.count(STAY)==1,s.count(STAY); s=s.replace(STAY,MOVE)
 if DAYO[0]: x='      lookNameW = name;'; assert s.count(x)==1,s.count(x); s=s.replace(x,x+" dayOut(name === 'MORNING');")
 if LOOP[0]: x=' : LOB.x + R.x0 + R.dir * R.v * t;'; assert s.count(x)==1,s.count(x); s=s.replace(x,' : loop ? '+LOOP[0]+x)
 if PLATE[0]: m=re.search(r"^ *place\('bkPlate',.*$",s,re.M).group(0); s=s.replace(m,PLATE[0].replace('{ parent: gL,','{ parent: gLin,') if 'gLin' in m else PLATE[0])
 if 'mWinLit, mShopGlow, mSodium]' in s and 'const mShopGlow' not in s: s=s.replace('mWinLit, mShopGlow, mSodium]','mWinLit, mSodium]'); notes.append("the coffee shop's old painting out of the morning's list (HOTEL took it out)")
-if 'speed' in a and 'hotel' in a: x='(x - STX.hw) / (x + 6.0) > SHOPH.near - 0.15'; assert s.count(x)==1; s=s.replace(x,'(x - STX.hw) / (x + 11.3) > SHOPH.near - 0.15'); notes.append("lobbySeen counts the coffee shop's window (11.3)")
+if 'speed' in a and 'hotel' in a: x='(x - STX.hw) / (x + 6.0) > SHOPH.near - 0.15'; assert s.count(x)==1; s=s.replace(x,'(x - STX.hw) / (x + (p.x > LOB.x ? 11.3 : 6.0)) > SHOPH.near - 0.15'); notes.append("lobbySeen counts the coffee shop's window (11.3)")
 if 'hotel' in a or 'above' in a or 'life' in a:
     n=len(re.findall(r'SHOPH\.rows = \[\]',s)); notes.append('SHOPH.rows pushed %d time(s)'%n)
 open(p,'w',encoding='utf-8').write(s)
