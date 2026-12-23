@@ -2,6 +2,7 @@
    fucking make it a sop to check for these sort of jerking problems?"). Run on EVERY build before it is sent (tools/netlifydeploy.py refuses a build this has not passed):
    the built chapter opened once, every film of it stepped thirty times a second with nothing drawn (page.js: what is measured, and what a fault is), about three minutes in all.
      ENC_DIST=<the build> CHROMIUM_PATH=/opt/pw-browsers/chromium sh tools/bslot.sh node tools/filmcheck/filmcheck.mjs [film ...] [--rebase]
+   CHFILE=<an assembled chapter> reads one that is not built yet over that build's files: such a run measures, it never passes a build.
    A fault is NEW unless allow.json names it (something meant, with its reason: one moment of one film, never a kind) or baseline.json holds it (known when the check was first
    laid on this chapter, each to be mended: the list may only shrink; --rebase writes it again and says so). No NEW fault and every film finished: pass.json is written with the
    built chapter's own sha1, which is what the deploy reads. Exit 1 on a NEW fault, 2 where it could not run. */
@@ -9,7 +10,7 @@ import { chromium } from 'playwright'; import fs from 'node:fs'; import path fro
 const HERE = path.dirname(fileURLToPath(import.meta.url)), DIST = process.env.ENC_DIST || 'dist', CH = process.env.CH || 'e5c5', REBASE = process.argv.includes('--rebase'), ONLY = process.argv.slice(2).filter(a => !a.startsWith('--'));
 const J = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(HERE, f), 'utf8')); } catch { return d; } };
 const asset = fs.readdirSync(path.join(DIST, 'assets')).find(f => new RegExp('^' + CH + '\\.[0-9a-f]+\\.js$').test(f)); if (!asset) { console.error('no ' + CH + ' in ' + DIST); process.exit(2); }
-const raw = fs.readFileSync(path.join(DIST, 'assets', asset), 'utf8'), sha = crypto.createHash('sha1').update(raw).digest('hex');
+const raw = fs.readFileSync(process.env.CHFILE || path.join(DIST, 'assets', asset), 'utf8'), sha = crypto.createHash('sha1').update(raw).digest('hex');
 const anchor = "FILMSAPI.end = wrap(FILMSAPI.end, 'end'); }"; if (raw.split(anchor).length !== 2) { console.error('the built chapter has no place for the check\'s door (' + anchor + ')'); process.exit(2); }
 const hooked = raw.replace(anchor, anchor + '\n    window.__labEval = (s) => eval(s);\n'), page = fs.readFileSync(path.join(HERE, 'page.js'), 'utf8'), fn = page.slice(page.indexOf('(NAME'));
 const ALLOW = J('allow.json', []), BASE = J('baseline.json', { faults: [] }).faults, norm = (s) => String(s || '').replace(/-?\d+(\.\d+)?/g, '#');
@@ -35,20 +36,23 @@ await p.evaluate(() => { const E = window.__enc; if (E.cineSeek) E.cineSeek(12.5
 await new Promise(r => setTimeout(r, 1500)); log('the chapter is open: ' + asset + ' ' + sha.slice(0, 12));
 /* LENS=<file>: every film's lens track written there as { film: [[t, x, y, z], ...] } (every sixth step and each cut): such a run only measures, it passes nothing */
 const LENS = process.env.LENS || '', lensOut = {};
-const call = (name) => p.evaluate(({ fn, name, opt }) => window.__labEval('(' + fn + ')(' + JSON.stringify(name) + ', ' + opt + ')'), { fn, name, opt: LENS ? '{ lens: 6 }' : '{}' });
+/* EYES=<file>: every step's eyes, film by film (page.js facesAt), for finding what turned them: such a run passes nothing either */
+const EYES = process.env.EYES || '', eyesOut = {};
+const call = (name) => p.evaluate(({ fn, name, opt }) => window.__labEval('(' + fn + ')(' + JSON.stringify(name) + ', ' + opt + ')'), { fn, name, opt: LENS ? '{ lens: 6 }' : EYES ? '{ eyes: true }' : '{}' });
 const films = ONLY.length ? ONLY : JSON.parse(await call('')), out = { chapter: CH, asset, sha1: sha, at: new Date().toISOString(), films: {} }; let fresh = 0, known = 0, meant = 0, dnf = 0; const now = [];
 for (const f of films) {
   let d; try { d = JSON.parse(await Promise.race([call(f), new Promise((_, rej) => setTimeout(() => rej(new Error('did not finish in 120 s')), 120000))])); } catch (e) { dnf++; log(f.padEnd(9), 'DID NOT FINISH:', String(e.message).slice(0, 160)); out.films[f] = { error: String(e.message).slice(0, 300) }; continue; }
   const rows = d.faults.map(q => { const a = ALLOW.find(e => covers(e, f, q)), k = !a && BASE.find(e => covers(e, f, q)); if (a) meant++; else if (k) known++; else fresh++; now.push(Object.assign({ film: f }, q)); return Object.assign({ state: a ? 'meant' : k ? 'known' : 'NEW' }, q); });
-  if (LENS && d.lens) lensOut[f] = d.lens;
+  if (LENS && d.lens) lensOut[f] = d.lens; if (EYES && d.eyes) eyesOut[f] = d.eyes;
   out.films[f] = { secs: d.secs, frames: d.frames, faults: rows }; log(f.padEnd(9), (d.secs + ' s').padStart(8), String(d.frames).padStart(5) + ' frames', rows.filter(r => r.state === 'NEW').length + ' new,', rows.filter(r => r.state === 'known').length + ' known,', rows.filter(r => r.state === 'meant').length + ' meant');
   for (const r of rows) if (r.state !== 'meant') console.log('        ' + r.state.padEnd(6) + r.kind.padEnd(6) + r.who.padEnd(17) + (r.t0.toFixed(2) + ' to ' + r.t1.toFixed(2)).padEnd(18) + ('x' + r.n).padEnd(6) + 'worst ' + String(r.worst).padEnd(9) + r.note.slice(0, 80));
 }
 await b.close();
 if (REBASE && !ONLY.length) { const keep = now.filter(q => !ALLOW.some(e => covers(e, q.film, q))); fs.writeFileSync(path.join(HERE, 'baseline.json'), JSON.stringify({ about: 'faults known when the check was laid on this build, each to be mended: this list may only shrink', at: out.at, sha1: sha, faults: keep }, null, 1) + '\n'); log('BASELINE WRITTEN AGAIN: ' + keep.length + ' known faults (was ' + BASE.length + ')'); known += fresh; fresh = 0; }
 out.new = fresh; out.known = known; out.meant = meant; out.dnf = dnf; out.errors = errs; if (!LENS) fs.writeFileSync(path.join(HERE, 'last.json'), JSON.stringify(out, null, 1) + '\n');
+if (EYES) { fs.writeFileSync(EYES, JSON.stringify(eyesOut) + '\n'); log('the eyes of ' + Object.keys(eyesOut).length + ' films written to ' + EYES); }
 if (LENS) { fs.writeFileSync(LENS, JSON.stringify(lensOut) + '\n'); log('the lens tracks of ' + Object.keys(lensOut).length + ' films written to ' + LENS); }
-const ok = !fresh && !dnf && !errs && !ONLY.length && !LENS;
+const ok = !fresh && !dnf && !errs && !ONLY.length && !LENS && !EYES && !process.env.CHFILE;
 if (ok) fs.writeFileSync(path.join(HERE, 'pass.json'), JSON.stringify({ chapter: CH, asset, sha1: sha, at: out.at, films: films.length, known, meant }, null, 1) + '\n');
-log(ok ? 'PASSED: ' + films.length + ' films, no new fault (' + known + ' known, ' + meant + ' meant); pass.json written for ' + sha.slice(0, 12) : 'NOT PASSED: ' + fresh + ' new, ' + dnf + ' did not finish, ' + errs + ' page errors' + (ONLY.length ? ' (a run of some films never passes a build)' : ''));
+log(ok ? 'PASSED: ' + films.length + ' films, no new fault (' + known + ' known, ' + meant + ' meant); pass.json written for ' + sha.slice(0, 12) : 'NOT PASSED: ' + fresh + ' new, ' + dnf + ' did not finish, ' + errs + ' page errors' + (process.env.CHFILE ? ' (a chapter not built yet never passes a build)' : ONLY.length ? ' (a run of some films never passes a build)' : ''));
 process.exit(fresh || dnf || errs ? 1 : 0);

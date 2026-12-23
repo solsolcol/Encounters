@@ -10787,7 +10787,10 @@
       else { P.head.getWorldPosition(U.p.value); U.p.value.y += 0.085; }
       P.faceK = FACEK[P.key] || FACE1; U.c.value.setRGB(flFace.r * P.faceK[0], flFace.g * P.faceK[1], flFace.b * P.faceK[2]); U.k.value = 0;
       if (F && F.ir) { const v = F.v, open = v ? Math.max(0, 1 - 1.7 * (v[0] || 0)) : 1; F.q.updateWorldMatrix(false, false);
-        for (let i = 0; i < 2; i++) { F.q.getVertexPosition(F.ir[i], _fpV); P.irisW = P.irisW || [new THREE.Vector3(), new THREE.Vector3()]; P.irisW[i].copy(_fpV).applyMatrix4(F.q.matrixWorld); } U.k.value = 0.85 * open * Math.min(1, 2.2 * (flFace.r + flKey.r)); }
+        /* (R169, 23 Dec 2026: "the white glitter in the eyes of both characters seem to randomly twitch and move rapidly left to right") THE POINT OF LIGHT rides the front of a ball, not the iris: as an eye turns it goes
+           about half as far as the iris does. So it is placed from the iris as the eye looks straight ahead, and half of what the look has moved it since */
+        const g = F.q.geometry, pa = g.attributes.position, mp = g.morphAttributes.position, lx = mp && mp[8], ly = mp && mp[9]; P.irisW = P.irisW || [new THREE.Vector3(), new THREE.Vector3()];
+        for (let i = 0; i < 2; i++) { const j = F.ir[i]; _fpV.set(pa.getX(j), pa.getY(j), pa.getZ(j)); if (v && lx && ly) { const a = 0.5 * (v[8] || 0), b = 0.5 * (v[9] || 0); _fpV.x += lx.getX(j) * a + ly.getX(j) * b; _fpV.y += lx.getY(j) * a + ly.getY(j) * b; _fpV.z += lx.getZ(j) * a + ly.getZ(j) * b; } P.irisW[i].copy(_fpV).applyMatrix4(_fpM); } U.k.value = 0.85 * open * Math.min(1, 2.2 * (flFace.r + flKey.r)); }
     }
     /* the two lights turned for one lens: the picture's own, and each mirror's (b_world.js: its room is drawn from behind the glass, so a face looking into it was lit from
        behind by the picture's key, and his reflection spoke out of the dark). `k`: the key's strength in it (a mirror's glass takes some of the light away) */
@@ -12063,7 +12066,7 @@
       if (!P || !P.ready || !P.head) return null; let H; if (at0) { const w = at0(); H = [w.x, w.y, w.z]; } else { P.head.getWorldPosition(_hsP); H = [_hsP.x, _hsP.y + 0.08, _hsP.z]; }
       const ang = (n) => { const q = places[n](), d = [q[0] - H[0], q[1] - H[1], q[2] - H[2]], l = Math.hypot(d[0], d[1], d[2]) || 1; let y = Math.atan2(d[0], d[2]) - ry; y = Math.atan2(Math.sin(y), Math.cos(y)); let p = Math.asin(d[1] / l); if (lim) { y = lim * Math.tanh(y / lim); p = Math.max(-0.32, Math.min(0.10, p * 0.45)); } return [y, p]; };
       let i = 0; while (i < seq.length - 1 && t >= seq[i + 1][0]) i++; let a = ang(seq[i][1]);
-      if (i > 0) { const b = ang(seq[i - 1][1]), w = lim ? Math.max(s, Math.abs(a[0] - b[0]) / 0.42) : s, k = smo(c01((t - seq[i][0]) / w)); a = [b[0] + (a[0] - b[0]) * k, b[1] + (a[1] - b[1]) * k]; }
+      if (i > 0) { const b = ang(seq[i - 1][1]), w = lim ? Math.max(s, Math.abs(a[0] - b[0]) / 0.42) : s, k = smo(c01((t - seq[i][0]) / w)), dy = a[0] - b[0]; a = [b[0] + (lim ? dy : Math.atan2(Math.sin(dy), Math.cos(dy))) * k, b[1] + (a[1] - b[1]) * k]; }      // (the eyes' own turn, R169: by the shorter way round; the head's is held inside a neck's reach already)
       const y = a[0] + ry, c = Math.cos(a[1]); return [H[0] + Math.sin(y) * c * 4, H[1] + Math.sin(a[1]) * 4, H[2] + Math.cos(y) * c * 4];
     }
     /* (M7) HER PHONE'S LIGHT ON HER FACE (the back seat): a cool light from her lap, laid by her own materials' shader on
@@ -13849,8 +13852,27 @@
        tenths, eased both ways (a real blink's: 100 to 150 ms down and held, about 200 up) */
     const lidK = (d) => d < 0 || d > 0.36 ? 0 : d < 0.10 ? smo(d / 0.10) : d < 0.14 ? 1 : 1 - smo((d - 0.14) / 0.22);
     function blinkAt(t, seed = 0) { let k = 0; const n = Math.floor(t / 3.3); for (let i = n - 1; i <= n; i++) { const at = i * 3.3 + 0.2 + hash1(i + seed) * 2.7; k = Math.max(k, lidK(t - at)); if (hash1(i * 3.1 + seed) < 0.2) k = Math.max(k, lidK(t - at - 0.42)); } return k; }
-    /* where the eyes rest between darts: a new small place every 0.5 to 1.6 s, reached in 45 ms */
-    function dartAt(t, seed, out) { const n = Math.floor(t / 0.55), g = (i) => { let j = i; while (hash1(j * 1.7 + seed) < 0.55 && i - j < 4) j--; return j; }; const a = g(n), b = g(n - 1), k = smo(c01((t - n * 0.55) / 0.045)); const X = (j) => (hash1(j + seed + 0.3) - 0.5) * 0.30, Y = (j) => (hash1(j + seed + 7.3) - 0.5) * 0.16; out[0] = X(b) + (X(a) - X(b)) * k; out[1] = Y(b) + (Y(a) - Y(b)) * k; return out; }
+    /* WHERE THE EYES ARE, against where they are asked to be (R169, 23 Dec 2026: "Sonetimes the eyes and iris and the white glitter in the eyes of both characters seem to randomly twitch
+       and move rapidly left to right or right to left that is very distracting, why does this happen? How to fix it in a way that works across all scenes automatically and in future
+       chapters?"). What threw them, all measured (tools/filmcheck EYES=): random darts laid here on purpose, a new small place every second or so in 45 thousandths of a second; a change of whom they
+       look at, 30 degrees across in half a second, by the longer way round for someone facing the back of a room (c_yfilm.js headTo); what stands far to the side looked for, let go and looked for
+       again as the head came round to it. So nothing lays an eye but this one place, for everyone, in every film and in play, and an eye does two things only:
+         it GOES, once, when what the person looks at is really elsewhere (over 5 degrees from where the eyes rest): a spring that never swings past, 45 degrees a second at most, and then not
+         again until a second and a third after it set off;
+         else it RESTS, and only creeps after what it looks at (over six tenths of a second, eight degrees a second at most), so a nodding head does not set the eyes swinging in it.
+       After a cut or a seek they are there already. A turn of 1 here is 18 degrees. The motion check reads them in every film of every build (its kind `face`) */
+    const EYEW = 8, EYEV = 2.5, EYESTIR = 0.28, EYEREST = 1.3, EYECREEP = 0.6;
+    function eyesGo(P, gx, gy, t) {
+      const G = P.eyeG || (P.eyeG = { x: 0, y: 0, vx: 0, vy: 0, hx: 0, hy: 0, on: false, tm: -9, dx: 0, t: -1e9, seg: null }), d = t - G.t, seg = F1.film ? F1.seg : 'play';
+      if (d < -1e-4 || d > 0.35 || seg !== G.seg) { G.x = G.hx = gx; G.y = G.hy = gy; G.vx = G.vy = G.dx = 0; G.on = false; G.tm = -9; }
+      else if (d > 1e-5) {
+        if (!G.on && Math.max(Math.abs(gx - G.hx), Math.abs(gy - G.hy)) > EYESTIR && t - G.tm > EYEREST) { G.on = true; G.tm = t; G.dx = Math.sign(gx - G.x); }
+        if (G.on && (gx - G.x) * G.dx < -0.02) G.on = false;                                                  // (what it went for has come back past it: rest, and creep after it)
+        if (G.on) { G.hx = gx; G.hy = gy; if (Math.hypot(gx - G.x, gy - G.y) < 0.05) G.on = false; }
+        else { const c = 1 - Math.exp(-d / EYECREEP), m = 0.42 * d, k = (q) => Math.max(-m, Math.min(m, q * c)); G.hx += k(gx - G.hx); G.hy += k(gy - G.hy); }      // (eight degrees a second at most: a settle, never a second move)
+        const n = Math.ceil(d / 0.017), h = d / n; for (let i = 0; i < n; i++) { G.vx += (EYEW * EYEW * (G.hx - G.x) - 2 * EYEW * G.vx) * h; G.vy += (EYEW * EYEW * (G.hy - G.y) - 2 * EYEW * G.vy) * h; const v = Math.hypot(G.vx, G.vy); if (v > EYEV) { G.vx *= EYEV / v; G.vy *= EYEV / v; } G.x += G.vx * h; G.y += G.vy * h; } }
+      G.t = t; G.seg = seg; return G;
+    }
     /* the pieces of a body's full skin that carry the shapes, and the middle of its eyes (the irises' own points: what the gaze moves most), once */
     function faceOf(P) {
       const LV = P && P.lv && (P.lv[0] || P.lv[1]); if (!LV) return null; if (P.face && P.face.of === LV) return P.face;      // (the clerk's one file carries its face: he has no fuller body)
@@ -13863,7 +13885,7 @@
         let b = -1, bd = 1e9; if (k) for (let i = 0; i < mx.count; i++) if (Math.abs(mx.getX(i)) > top * 0.92) { const d = (pos.getX(i) - m[0] / k) ** 2 + (pos.getY(i) - m[1] / k) ** 2 + (pos.getZ(i) - m[2] / k) ** 2; if (d < bd) { bd = d; b = i; } } return b; });
       P.face = { of: LV, ms, q, hi, eye: new THREE.Vector3(c[0] / n, c[1] / n, c[2] / n), ir: ir[0] >= 0 && ir[1] >= 0 ? ir : null, last: 0 }; return P.face;
     }
-    const _fcQ = new THREE.Quaternion(), _fcS = new THREE.Vector3(), _fcP = new THREE.Vector3(), _fcG = [0, 0];
+    const _fcQ = new THREE.Quaternion(), _fcS = new THREE.Vector3(), _fcP = new THREE.Vector3();
     /* lay a face: `t` the clock its lids and darts run on; `L` {key, u} the line being said; `mood` what it feels; `at` the world point it looks at
        (null: ahead), `ak` how surely; `sleep` the eyes shut */
     function faceLay(P, t, L, mood, at, ak, sleep, taken = 0) {
@@ -13874,12 +13896,13 @@
       v[FM.jaw] = (lp[0] * 0.80 + 0.035 * br * (sleep ? 1.6 : 1)) * free; v[FM.wide] = lp[1] * 0.75 * free; v[FM.round] = lp[2] * 0.85 * free;
       v[FM.smile] = (M.s || 0) * (1 - 0.45 * lp[2]); v[FM.worry] = M.w || 0; v[FM.browUp] = (M.b || 0) + 0.22 * lp[0] * lp[0]; v[FM.lidUp] = M.l || 0;
       let bl = sleep ? 1 : Math.max(blinkAt(t, F.hi + (P.key || '').length) * (1 - taken), (M.e || 0));
-      if (!sleep) { dartAt(t, F.hi + (P.key || '').length, _fcG); let gx = _fcG[0] * (1 - taken), gy = _fcG[1] * (1 - taken);
+      if (!sleep) { let gx = 0, gy = 0;
         if (at && ak > 1e-3 && P.head && F.hi >= 0) {
           _fcM.multiplyMatrices(P.head.matrixWorld, F.q.skeleton.boneInverses[F.hi]).multiply(F.q.bindMatrix); _fcV.copy(F.eye).applyMatrix4(_fcM); _fcM.decompose(_fcP, _fcQ, _fcS);
           _fcD.set(at[0], at[1], at[2]).sub(_fcV).normalize().applyQuaternion(_fcQ.invert());
-          const yw = Math.atan2(_fcD.x, _fcD.z), pt = Math.atan2(_fcD.y, Math.hypot(_fcD.x, _fcD.z)), ax = Math.max(-1, Math.min(1, yw / 0.32)), ay = Math.max(-1, Math.min(1, pt / 0.24)), near = Math.abs(yw) < 1.2 ? ak : 0;
-          gx = gx * (1 - 0.72 * near) + ax * near; gy = gy * (1 - 0.72 * near) + ay * near; }
+          const yw = Math.atan2(_fcD.x, _fcD.z), pt = Math.atan2(_fcD.y, Math.hypot(_fcD.x, _fcD.z)), aw = Math.abs(yw), ax = (F.yw = yw, Math.max(-1, Math.min(1, yw / 0.32)) * (1 - 0.4 * smo(c01((aw - 0.9) / 0.6)))), ay = Math.max(-1, Math.min(1, pt / 0.24)), near = ak * (1 - smo(c01((aw - 1.75) / 0.55)));      // (what stands far to the side is looked for with three fifths of the turn, what stands behind not at all)
+          gx = ax * near; gy = ay * near; }
+        { const E = eyesGo(P, gx, gy, t), q = 1 - taken; gx = E.x + 0.018 * Math.sin(t * 0.83 + F.hi) * q; gy = E.y + 0.010 * Math.sin(t * 1.27 + F.hi) * q; }      // (and a third of a degree of slow drift, so they are not glass)
         v[FM.lookX] = Math.max(-1, Math.min(1, gx)); v[FM.lookY] = Math.max(-1, Math.min(1, gy)); if (gy < 0) bl = Math.max(bl, -gy * 0.30); else v[FM.lidUp] += gy * 0.25; }
       v[FM.blink] = Math.min(1, bl); v[FM.lidUp] = Math.min(1, v[FM.lidUp]) * (1 - v[FM.blink]);
       for (const q of F.ms) { const I = q.morphTargetInfluences; for (let i = 0; i < 11; i++) I[i] = v[i]; }

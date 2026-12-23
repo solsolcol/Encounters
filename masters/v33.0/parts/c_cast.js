@@ -325,7 +325,10 @@
       else { P.head.getWorldPosition(U.p.value); U.p.value.y += 0.085; }
       P.faceK = FACEK[P.key] || FACE1; U.c.value.setRGB(flFace.r * P.faceK[0], flFace.g * P.faceK[1], flFace.b * P.faceK[2]); U.k.value = 0;
       if (F && F.ir) { const v = F.v, open = v ? Math.max(0, 1 - 1.7 * (v[0] || 0)) : 1; F.q.updateWorldMatrix(false, false);
-        for (let i = 0; i < 2; i++) { F.q.getVertexPosition(F.ir[i], _fpV); P.irisW = P.irisW || [new THREE.Vector3(), new THREE.Vector3()]; P.irisW[i].copy(_fpV).applyMatrix4(F.q.matrixWorld); } U.k.value = 0.85 * open * Math.min(1, 2.2 * (flFace.r + flKey.r)); }
+        /* (R169, 23 Dec 2026: "the white glitter in the eyes of both characters seem to randomly twitch and move rapidly left to right") THE POINT OF LIGHT rides the front of a ball, not the iris: as an eye turns it goes
+           about half as far as the iris does. So it is placed from the iris as the eye looks straight ahead, and half of what the look has moved it since */
+        const g = F.q.geometry, pa = g.attributes.position, mp = g.morphAttributes.position, lx = mp && mp[8], ly = mp && mp[9]; P.irisW = P.irisW || [new THREE.Vector3(), new THREE.Vector3()];
+        for (let i = 0; i < 2; i++) { const j = F.ir[i]; _fpV.set(pa.getX(j), pa.getY(j), pa.getZ(j)); if (v && lx && ly) { const a = 0.5 * (v[8] || 0), b = 0.5 * (v[9] || 0); _fpV.x += lx.getX(j) * a + ly.getX(j) * b; _fpV.y += lx.getY(j) * a + ly.getY(j) * b; _fpV.z += lx.getZ(j) * a + ly.getZ(j) * b; } P.irisW[i].copy(_fpV).applyMatrix4(_fpM); } U.k.value = 0.85 * open * Math.min(1, 2.2 * (flFace.r + flKey.r)); }
     }
     /* the two lights turned for one lens: the picture's own, and each mirror's (b_world.js: its room is drawn from behind the glass, so a face looking into it was lit from
        behind by the picture's key, and his reflection spoke out of the dark). `k`: the key's strength in it (a mirror's glass takes some of the light away) */

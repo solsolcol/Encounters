@@ -14,7 +14,8 @@
      seat    someone riding in the taxi with their skin through their seat's back (R154)
      apart   the two of them nearer each other than friends keep: 1.5 m walking together (R115), a metre standing (R37, R76)
      face    a face that drops (R167): someone whose head stands 44 points tall or more on a phone's 1,688 drawn as the lighter body, whose face does not move; a piece of the full
-             body (its lashes, its lids, its mouth) not shown with it; eight seconds seen without a blink; lips still over a line of their own
+             body (its lashes, its lids, its mouth) not shown with it; eight seconds seen without a blink; lips still over a line of their own; the EYES thrown from side to side
+             (R169): turning faster than 55 degrees a second, or there and back within nine tenths of a second
      left    the lens left off its mount when the film ends (the first glimpse's bob left it up to 1.3 m high for the rest of the sitting, live from build 121 to 154)
    What is meant is named in allow.json, one moment at a time with its reason; never a whole kind. */
 (NAME, OPT) => {
@@ -117,6 +118,7 @@
   /* ---- (R167 of docs/V33.0-E5C5-PLAN.md, 23 Dec 2026: "Are the eyeball and lashes fixes always on and consistent throughout the entire chapter and every cutscene? Will there be
      instances where it somehow drops?"; R168: "from a code perspective") A FACE THAT DROPS, read off the game's own choice at every step and off what is laid on the face, never off a picture. The head's size
      is worked out here from the lens and the head's own bone, not taken from the rule it checks */
+  const EYES = OPT.eyes ? [] : null;      // (EYES=<file>, filmcheck.mjs: every step's eyes and what they are asked: [who, t, across, up, the look asked for against the face, degrees, the shot])
   const FC = {}, FV = V(), FI = new THREE.Matrix4(), FCP = 390 / 844, faces = typeof peopleLevels === 'function' && typeof faceOf === 'function';
   function facesAt(t) { if (!faces) return; camera.updateMatrixWorld(true); FI.copy(camera.matrixWorld).invert(); peopleLevels(); const tn = Math.tan(camera.fov * Math.PI / 360);
     for (const w of who) { const P = cast[w]; if (!P.head || !P.lv || P.hidden || !P.group.visible) { delete FC[w]; continue; } const F = P.face, hasFace = (P.lv[0] || P.lv[1] || []).some(m => m.morphTargetInfluences && m.morphTargetInfluences.length >= 11); if (!hasFace) continue;
@@ -124,7 +126,12 @@
       const L0 = P.lv[0] && P.lv[0].length ? P.lv[0] : P.lv[1]; if (P.lv[0] && P.lv[0].length && P.lvShown !== 0) { fault('face', w, t, px, 'points of head drawn as the lighter body (no blink, no lips)'); continue; }
       const off = L0.filter(m => !m.visible).length; if (off) fault('face', w, t, off, 'pieces of the full body not shown (lashes, lids or mouth)');
       const c = FC[w] || (FC[w] = { b: t, key: null, k0: 0, mx: 0 }), v = F && F.v; if (!v) { if (t - c.b > 0.5) fault('face', w, t, px, 'points of head with nothing laid on the face'); continue; }
+      if (EYES) EYES.push([w, +t.toFixed(3), +v[8].toFixed(3), +v[9].toFixed(3), F.yw != null ? +(F.yw * 57.3).toFixed(1) : null, String(F1.seg)]);
       if (v[0] > 0.85 || F.tk > 0.3) c.b = t; if (t - c.b > 8) fault('face', w, t, t - c.b, 'seconds seen without a blink');
+      /* (R169, 23 Dec 2026: "Sonetimes the eyes and iris and the white glitter in the eyes of both characters seem to randomly twitch and move rapidly left to right or right to left") the eyes themselves, in their own turn (1 is 18 degrees):
+         how fast between two steps, and a move of over two degrees taken back within 0.9 s (both ways faster than 10 degrees a second: a slow settle is no move). A cut sets them down elsewhere: that is no move */
+      if (c.seg !== F1.seg || c.et == null || t - c.et > 0.2) { c.seg = F1.seg; c.et = t; c.ex = v[8]; c.ey = v[9]; c.mv = null; } else if (t - c.et > 1e-4) { const q = t - c.et, sp = Math.hypot(v[8] - c.ex, v[9] - c.ey) / q * 18; if (sp > 55) fault('face', w, t, sp, 'degrees a second: the eyes thrown');
+        const m = c.mv || (c.mv = { d: 0, t0: t, x0: c.ex, pk: 0 }), dx = v[8] - c.ex, dir = Math.abs(dx) / q > 0.25 ? Math.sign(dx) : 0; if (dir && dir !== m.d) { const amp = Math.abs(c.ex - m.x0), go = amp > 0.11 && amp / Math.max(0.03, c.et - m.t0) > 0.55; if (m.d && go && m.last && m.last.go && t - m.last.t < 0.9) fault('face', w, t, amp * 18, 'degrees: the eyes there and back'); m.last = m.d ? { go, t } : m.last; m.d = dir; m.x0 = c.ex; m.t0 = c.et; } c.et = t; c.ex = v[8]; c.ey = v[9]; }
       if (F.key !== c.key) { if (c.key && c.t1 - c.k0 > 0.8 && c.mx < 0.06) fault('face', w, c.t1, c.mx, 'the most the lips move over ' + c.key); c.key = F.key || null; c.k0 = t; c.mx = 0; } if (c.key) { c.t1 = t; c.mx = Math.max(c.mx, v[1] + v[2] + v[3]); } } }
   /* ---- the film, step by step */
   let seg = null, i = 0; const LK = [];
@@ -161,5 +168,5 @@
   /* (R153, 23 Dec 2026) WHERE THE LENS IS, every `OPT.lens`th step: [t, x, y, z] in the world, asked for by LENS=<file> (filmcheck.mjs), so a thing put into a
      place a film crosses is put clear of the lens's own way instead of being found in front of it afterwards */
   const lens = OPT.lens ? LK.map((q, k) => [R[k].t, q[0], q[1], q[2]].map(v => +v.toFixed(3))).filter((q, k) => k % OPT.lens === 0 || R[k].cut) : undefined;
-  return JSON.stringify({ film: NAME, secs: +END.toFixed(1), frames: R.length, ms: Math.round((performance.now() - t00) / R.length * 10) / 10, faults: F, lens });
+  return JSON.stringify({ film: NAME, secs: +END.toFixed(1), frames: R.length, ms: Math.round((performance.now() - t00) / R.length * 10) / 10, faults: F, lens, eyes: EYES || undefined });
 }
