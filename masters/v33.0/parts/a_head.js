@@ -180,7 +180,7 @@
         d: { sanity: 6, awareness: 12, wisdom: 15 }, verdict: 'good',
         say: 'We tried to leave, and it caught me at the door.',
         teach: 'It was already coming through me. It caught me at the door, with her right behind me. I should have sent her on first.' },
-      { k: 'C', text: 'Stay next to me. If anything goes wrong, shake me.',
+      { k: 'C', text: 'Stay where you are. If something goes wrong, shake me.',
         d: { sanity: -9, awareness: 6, wisdom: -12 }, verdict: 'bad',
         say: 'She shook me, because I asked her to.',
         teach: 'I gave her a job in something she couldn’t understand. She did it because I asked, and it broke the conversation halfway.' },
@@ -254,6 +254,8 @@
        under the cards by the card's. The places' own (the rooms' air conditioning, the corridor, the city through the
        window, the lobby, the street, the taxi) and the music that is always under the picture (R56 of e5c3): his room's,
        THE EXCHANGE's three layers, the cards', the season's close */
+    /* (R109: the opening's own loops, unpacked before it begins: main.js introSamples) */
+    introBeds: ['u55bstreet', 'u55btaxi', 'u55blobby', 'u55bcor'],
     ambience: { beds: [['u55bac', 0], ['u55bcor', 0], ['u55bcity', 0], ['u55blobby', 0], ['u55bstreet', 0], ['u55btaxi', 0],
                        ['u55mroom', 0], ['u55chant', 0], ['u55mxhigh', 0], ['u55mxheld', 0], ['u55mcard', 0], ['u55mclose', 0],
                        ['u55glimhum', 0],      // (R33's C4: a glimpse's hum in Spirit Vision, louder the nearer he stands: c_play.js glimTick)
@@ -294,7 +296,6 @@
          the device, v18.5) */
       nightTitle: 'THE NIGHT',
       nightBrief: 'Some choices change what happens later. A moth at the lamp means one just did.',
-      mothSaid: 'This will change what happens.',
       pickHello: 'Say: “Hello?”',
       pickQuiet: 'Stay quiet.',
       pickTruth: '“There’s something in that wall.”',
@@ -319,11 +320,11 @@
       /* THE NIGHT, the card at the end of every ending (the plan's 9.6): what the night was, its rank, the best kept */
       cardTitle: 'THE NIGHT', cardGo: 'CONTINUE',
       /* (R33, the AAA pass's D4) THE NIGHT'S MAP: each moment's name over what happened (y_endings.js nightCard) */
-      mapRoom: 'In your room', mapDoor: 'At her door', mapFall: 'When she fell', mapAnswer: 'Your answer', mapHer: 'Cheryl',
+      mapRoom: 'In your room', mapDoor: 'At your door', mapFall: 'When she fell', mapAnswer: 'Your answer', mapHer: 'Cheryl',
       mapPlayed: 'How you played', mapBlack: 'At the end',
       mapScores: 'Knocking answered {e} of 6 times, {a}% on the beat. Quick moments {q} of {m}. Visions {v} of 3.', mapHeld: 'You held still.', mapMoved1: 'You moved once.', mapMoved: 'You moved {n} times.',
       mapCaught: 'You grabbed her arm.', mapFell: 'She fell and hurt her wrist.',
-      mapHelloNote: 'It heard you. The banging came to your wall.',
+      mapHelloNote: 'It heard you. It banged right behind your bed.',
       /* (R33, the AAA pass's E1, F3 and F4: the opening's titles over Bangkok at night; the season's close at dawn, its credits rolling) */
       titleSeries: 'Encounters',      // (R163, 23 Dec 2026: "Remove master z's")
       titleSeason: 'Season 1 Finale',
@@ -336,11 +337,7 @@
       credSourceBy: 'Triple Gem Affiliation Consultancy, Singapore',
       credThanks: 'With thanks to',
       credEnd: 'Thank you for playing.',
-      cardEcho: 'Rhythms answered: {n} of 6',
-      cardStill: 'DON’T MOVE: you held still', cardFlinch: 'DON’T MOVE: you moved {n} times', cardFlinch1: 'DON’T MOVE: you moved once',
-      cardQuick: 'Quick moments in time: {n} of {m}',
-      cardSeen: 'Seen with Spirit Vision: {n} of 3',
-      cardHer: 'Cheryl at the end: {s}', herStates: ['calm', 'shaken', 'frightened'],
+      herCalm: 'Calm.', herShaken: 'Shaken.', herAfraid: 'Frightened.',
       cardBlack: 'You blacked out. It went on without you.',
       cardRank: 'Your night: {r}', cardRankBest: 'Your night: {r}. Your best: {b}',
       /* ANSWER IT (R28 and R29, 20 Dec 2026: the exchange's six held breaths made a knock-and-answer): its window's title and its
@@ -349,9 +346,7 @@
       echoBrief: 'It knocks a rhythm on the glass, and each knock leaves a mark. Listen first. Then tap the same rhythm back, one tap for each mark, just as its ring closes. A tap at the wrong time is a miss, so tapping fast will not work.',
       echoBriefKey: 'It knocks a rhythm on the glass, and each knock leaves a mark. Listen first. Then knock it back, one press of Space or one click for each mark, just as its ring closes. A press at the wrong time is a miss, so pressing fast will not work.',
       echoPerfect: 'PERFECT', echoGreat: 'GREAT', echoGood: 'GOOD', echoEarly: 'TOO EARLY', echoLate: 'MISSED', echoRun: 'x{n}', echoRound: '{h} of {n} on the beat',
-      changeRoom: 'CHANGE THE ROOM',
-      /* (the decision's thing to press, her mirror, if he steps back from the question: mine) */
-      hotAsk: 'Decide'
+      changeRoom: 'CHANGE THE ROOM'
     },
     sayPrefix: 'zv55'
   };

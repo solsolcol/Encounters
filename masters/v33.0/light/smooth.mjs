@@ -1,6 +1,6 @@
 /* smooth.mjs (v33.0, 23 Dec 2026) · the tracer's grain taken out of bake.cpp's answer before it is packed. Its first pictures in the game were judged on a phone: clouds half a metre wide on every wall and ceiling
    away from a lamp. They were not light, they were grain: each point of the 20 cm grid has its own error, and drawn between two points an error is a cloud. Light falls off slowly across a room, so each value
-   is the mean of its neighbours over about SIG points each way, those that lie in open air alone (a point inside a thing has no light of its own). node smooth.mjs <in.out> <out.out> [SIG 1.4] */
+   is the mean of its neighbours over about SIG points each way, those that lie in open air alone (a point inside a thing has no light of its own). node smooth.mjs <in.out> <out.out> [SIG 1.4] [RES 1] */
 import fs from 'node:fs';
 const [, , IN, OUT, SG] = process.argv, SIG = +(SG || 1.4), b = fs.readFileSync(IN), hd = new Uint32Array(b.buffer.slice(b.byteOffset, b.byteOffset + 16)), [nx, ny, nz, G] = hd, NC = nx * ny * nz, N = G * 6 * NC * 3;
 const F = new Float32Array(b.buffer.slice(b.byteOffset + 16, b.byteOffset + 16 + N * 4)), bad = b.subarray(16 + N * 4, 16 + N * 4 + NC), R = Math.ceil(SIG * 2.6), W = []; for (let i = -R; i <= R; i++) W.push(Math.exp(-i * i / (2 * SIG * SIG)));
@@ -9,4 +9,8 @@ const w0 = new Float32Array(NC); for (let c = 0; c < NC; c++) w0[c] = bad[c] ? 0
 const pass = (V, a) => { const [st, n] = DIM[a], o = new Float32Array(NC); for (let c = 0; c < NC; c++) { const i = at(c, a); let s = 0; for (let j = -R; j <= R; j++) { const q = i + j; if (q < 0 || q >= n) continue; s += V[c + j * st] * W[j + R]; } o[c] = s; } return o; };
 let d = w0; for (const a of [0, 1, 2]) d = pass(d, a);
 for (let g = 0; g < G * 6; g++) for (let w = 0; w < 3; w++) { let V = new Float32Array(NC); for (let c = 0; c < NC; c++) V[c] = F[(g * NC + c) * 3 + w] * w0[c]; for (const a of [0, 1, 2]) V = pass(V, a); for (let c = 0; c < NC; c++) F[(g * NC + c) * 3 + w] = V[c] / d[c]; }
-fs.writeFileSync(OUT, Buffer.concat([Buffer.from(hd.buffer), Buffer.from(F.buffer), bad])); console.log(OUT, nx + 'x' + ny + 'x' + nz, G + ' groups, SIG ' + SIG);
+/* smooth light needs no 20 cm grid: laid again on one RES times as coarse (its two ends where they were), so the file, and the sum made each time a lamp flickers, are RES cubed smaller */
+const RES = +(process.argv[5] || 1), M = [nx, ny, nz].map(n => Math.max(2, Math.round((n - 1) / RES) + 1)), MC = M[0] * M[1] * M[2], O = new Float32Array(G * 6 * MC * 3), ob = Buffer.alloc(MC);
+for (let z = 0; z < M[2]; z++) for (let y = 0; y < M[1]; y++) for (let x = 0; x < M[0]; x++) { const q = [x, y, z].map((v, k) => v / (M[k] - 1) * ([nx, ny, nz][k] - 1)), i = q.map((v, k) => Math.min(Math.floor(v), [nx, ny, nz][k] - 2)), f = q.map((v, k) => v - i[k]), c = z * M[0] * M[1] + y * M[0] + x;
+  for (let j = 0; j < 8; j++) { const w = (j & 1 ? f[0] : 1 - f[0]) * (j & 2 ? f[1] : 1 - f[1]) * (j & 4 ? f[2] : 1 - f[2]); if (w < 1e-6) continue; const s = (i[2] + (j >> 2 & 1)) * nx * ny + (i[1] + (j >> 1 & 1)) * nx + i[0] + (j & 1); for (let g = 0; g < G * 6; g++) for (let k = 0; k < 3; k++) O[(g * MC + c) * 3 + k] += w * F[(g * NC + s) * 3 + k]; } }
+fs.writeFileSync(OUT, Buffer.concat([Buffer.from(new Uint32Array([...M, G]).buffer), Buffer.from(O.buffer), ob])); console.log(OUT, M.join('x'), 'from', nx + 'x' + ny + 'x' + nz, G + ' groups, SIG ' + SIG);

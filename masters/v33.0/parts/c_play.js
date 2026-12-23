@@ -43,7 +43,7 @@
        that was up is done, and the new phase's order waits for whatever hands off to it (v21.21) */
     function book(p) {
       const keep = [...play.found].filter(c => LEDGER.includes(c) && RECEIPTS[p].includes(c));
-      phase = p; play.found = new Set(keep);
+      phase = p; play.found = new Set(keep); warm(p);
       if (kit) { kit.setPhase(p + ':' + mark()); kit.objective(null); kit.waypoint(null); if (kit.visionUrge) kit.visionUrge(false); }
       strain.urge = false;
     }
@@ -400,7 +400,7 @@
     let rooted55 = false;
     function unroot() { if (rooted55 && kit && kit.root) kit.root(false); rooted55 = false; }
     function askBegin() {
-      phase = 'ask'; lookAt0('LAMPS');
+      phase = 'ask'; lookAt0('LAMPS'); letGo(SPENT.ask.concat(saidOf('room', 'knock', 'knockB', 'hers', 'mirror', 'mirrorB')));
       if (kit && kit.root) { kit.root(true); rooted55 = true; }
       const run = play.run;
       after(0.6, () => { if (live(run)) openDecision(); });
@@ -480,7 +480,7 @@
     function sfx55(name, vol, pan = 0, rate = 1) { if (SND55.has(name) && worldSfx && !(soundOff && soundOff())) worldSfx(name, vol, rate, pan); }
     /* THE THEVADA'S VOICE (M8, CP8.2): a line of words of no language played as his voice (his bus, the music ducked under it:
        main.js isVoice holds every line of his), never captioned; a line with no take yet passes without a sound */
-    function tv55(name, vol = 1) { if (VOICED.has(name) && worldSfx && !(soundOff && soundOff())) worldSfx(name, vol, 1, 0); }
+    function tv55(name, vol = 1) { return VOICED.has(name) && worldSfx && !(soundOff && soundOff()) ? worldSfx(name, vol, 1, 0) : null; }   // (its source handed back: a skipped ending stops it, y_endings.js)
     function panTo(x, z) { const dx = x - myX(), dz = z - myZ(), a = Math.atan2(dx, -dz) + yaw.rotation.y; return THREE.MathUtils.clamp(Math.sin(a) * 0.75, -0.75, 0.75); }
     /* THE BANGING'S THREE VOICES (the plan's 14: "never the same twice running"): taken in turn, each a little off in pitch */
     const BANG55 = ['u55bang', 'u55bang2', 'u55bang3'], bangAt = { i: 0 };
@@ -542,7 +542,7 @@
       } else hold = true;
       const dk = st === 'play' ? bangDuck() : 0;          // (R48) the music and the air dipped under a blow, 6 dB at most
       for (const n of BED_NAMES) {
-        if (!hold) BEDS.mix[n] += (want[n] - BEDS.mix[n]) * (1 - Math.exp(-wdt / (BED_EASE[n] * fast)));
+        if (!hold) { BEDS.mix[n] += (want[n] - BEDS.mix[n]) * (1 - Math.exp(-wdt / (BED_EASE[n] * fast))); if (!(want[n] > 0) && BEDS.mix[n] < 0.0005) BEDS.mix[n] = 0; }   // (to nothing at last: a hair over it is still a loop, and one let go was decoded again for it)
         const dip = dk && (n === 'room' || n === 'ac' || n === 'city') ? 1 - 0.5 * dk : 1;
         if (B0[BEDS.at[n]]) B0[BEDS.at[n]][1] = SND55.has(BED_SND[n]) ? BEDS.mix[n] * dip : 0;
       }
@@ -561,7 +561,8 @@
     function ambRnd() { AMB55.seed = (AMB55.seed * 16807) % 2147483647; return (AMB55.seed - 1) / 2147483646; }
     function ambReset() { AMB55.next = dayClock.t + 20; AMB55.seed = 5; }
     function ambTick() {
-      if (!(phase === 'room' || phase === 'hers') || play.busy || (phase === 'room' && room.banging) || BEDS.where === 'door') return;
+      /* (R125's debug, 23 Dec 2026: the wait ran out while nothing could sound, so a siren or a motorbike came the instant he had answered a choice, over the blows or in the hush before her knock) */
+      if (!(phase === 'room' || phase === 'hers') || play.busy || (phase === 'room' && room.banging) || BEDS.where === 'door') { AMB55.next = Math.max(AMB55.next, dayClock.t + 8); return; }
       if (dayClock.t < AMB55.next) return;
       if (lineBusy()) { AMB55.next = dayClock.t + 2; return; }
       const n = AMB_LIST[Math.floor(ambRnd() * AMB_LIST.length) % AMB_LIST.length];
@@ -572,13 +573,25 @@
       else sfx55(n, 0.3 + 0.14 * ambRnd(), (ambRnd() * 2 - 1) * 0.7);
       AMB55.next = dayClock.t + 16 + 14 * ambRnd();
     }
-    /* the lines and sounds each phase can ask for, warmed as it begins (v10.2) */
-    const LINE_WARM = { room: /^zv55r[1-4]$/, hers: /^(ch55h[1-6]|zv55h[1-4])$/, ask: /^(zv55[A-D]|zv55v\d+)$/ };
+    /* the lines and sounds each phase can ask for, warmed as it begins (v10.2).
+       (R125's debug, 23 Dec 2026) HOWEVER HE COMES TO IT: this ran only where a phase was applied (a Continue, a probe), so for a player who walked from his room to the question the voice in his
+       mouth was never decoded, and each of its eleven takes, asked for once, was silent. book() asks too; and with the question's own go the four endings' first lines, so the one after a quick answer is there.
+       WHAT IS DONE WITH IS LET GO (episode 5 chapter 1's R81): every effect was asked for in every phase, 428 MB of decoded sound from play's first frame, the opening's music and all four endings' in it.
+       The opening's own go as play begins; the endings' music is the decision's (the engine decodes it as the question opens); the knock's and the mirror's, and his sight's two beds (asked for
+       again if he steps back and opens it), at the question; the three endings he did not choose as his own begins. Every way back into play asks for what it needs again */
+    const LINE_WARM = { room: ['room'], hers: ['hers'], ask: ['card', 'thevada', 'link', 'quiet'] };
+    const END_MUS = { A: 'u55mendA', B: 'u55mendB', C: 'u55mendC', D: 'u55mendD' };
+    const SPENT = { open: ['u55theme', 'u55marrive', 'u55btaxi', 'u55taxidoor', 'u55trainnear', 'u55case', 'u55carby', 'u55buspass', 'u55tukpass', 'u55carfar', 'u55grill', 'u55stall'],
+                    ask: ['u55mknock', 'u55mmirror', 'u55tone', 'u55visbed', 'u55vismus'] };
+    const saidOf = (...groups) => groups.flatMap(g => SAID[g] || []).filter(n => VOICED.has(n));
+    function letGo(names) { if (ctx.releaseSounds) ctx.releaseSounds(names); }
+    function letGoEnd(k) { const o = ['A', 'B', 'C', 'D'].filter(x => x !== k); letGo(o.map(x => END_MUS[x]).concat(saidOf(...o.map(x => 'end' + x)))); }
     function warm(p) {
       if (!warmSounds) return;
-      const list = Object.keys(LINES).filter(n => LINE_WARM[p] && LINE_WARM[p].test(n) && VOICED.has(n));
-      for (const s of U55_SOUNDS) list.push(s);
-      if (list.length) warmSounds(list.filter(n => VOICED.has(n) || SND55.has(n)));
+      const not = new Set([...SPENT.open, ...Object.values(END_MUS), ...(p === 'ask' ? SPENT.ask : [])]);
+      const first = p === 'ask' ? ['endA', 'endB', 'endC', 'endD'].map(g => SAID[g][0]) : [];
+      warmSounds(saidOf(...(LINE_WARM[p] || [])).concat(first, U55_SOUNDS.filter(s => !not.has(s))));
+      letGo(SPENT.open.concat(saidOf('open')));
     }
 
     /* ---------------------------------------------------------------- the things he can press (each offered only in its

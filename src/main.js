@@ -16217,6 +16217,11 @@ function introSamples() {
     if (k === 'step') { ['step1', 'step2', 'step3', 'step4'].forEach(n => out.add(n)); continue; }
     const smp = STING_SAMPLE[k]; if (smp) out.add(smp[0]);
   }
+  /* v33.0 (the hundred-and-ninth seam, `introBeds`; R109 and R125, 23 Dec 2026): THE LOOPS AN OPENING PLAYS UNDER ITSELF are no cue of
+     its, so nothing had them ready: each was unpacked the first time the film asked for it, on screen (episode 5 chapter 5's taxi,
+     18 s of it, on the cut into the taxi). A chapter that names them has them unpacked with the film's own sounds, before it begins;
+     no other chapter names any, and its list is what it was */
+  for (const n of (Array.isArray(CH.introBeds) ? CH.introBeds : [])) out.add(n);
   return [...out];
 }
 function warmIntroSet() { packWarm(introSamples()); }

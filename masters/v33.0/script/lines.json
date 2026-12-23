@@ -225,7 +225,7 @@
    "key": "ch55k0",
    "who": "ch",
    "at": "knock",
-   "where": "the knock: only if he said \"Hello?\" to the wall; first, before her two questions (the plan's 9.4) (the plan's draft)",
+   "where": "the knock: only if he said \"Hello?\" to the wall; after her first question (the plan's 9.4)",
    "text": "And I heard you calling my name through the wall. I thought something had happened to you.",
    "secs": 5.53
   },
@@ -339,7 +339,7 @@
    "who": "ch",
    "at": "hers",
    "where": "her room: the dressing table pressed",
-   "text": "It came from here, behind the mirror. If you stand here you can feel the wall shaking.",
+   "text": "It came from here, behind the mirror. When it bangs, you can feel the wall shake.",
    "secs": 6.36
   },
   {
@@ -410,7 +410,7 @@
    "key": "ch55m1",
    "who": "ch",
    "at": "mirror",
-   "where": "the mirror: she takes hold of his sleeve (the plan's draft)",
+   "where": "the mirror: she sees it first, and says so to him",
    "text": "Zavier... look at the mirror.",
    "secs": 2.8
   },
@@ -467,7 +467,7 @@
    "key": "ch55m6",
    "who": "ch",
    "at": "mirrorB",
-   "where": "the mirror: caught, against his shoulder (R55 to R57: what happens that night, no history made up)",
+   "where": "the mirror: caught, on her feet again, an arm's length from him",
    "text": "No, I'm fine. My legs just went weak.",
    "secs": 4.08
   },
@@ -1023,7 +1023,7 @@
    "key": "zv55c3",
    "who": "zv",
    "at": "endC",
-   "where": "ending C: his new room, every light on, his voice (the plan's draft)",
+   "where": "ending C: the lobby at first light, his voice",
    "text": "I asked her to shake me, and she did. She broke something that needed to finish, and she thought it was her fault.",
    "thought": true,
    "secs": 7.53
@@ -1177,7 +1177,7 @@
    "key": "zv55e1",
    "who": "zv",
    "at": "close",
-   "where": "the season's close at dawn (R33's F4): his last thought, the case file's own lesson, word for word",
+   "where": "kept with the season's close, out of the game since build 158 (R121): his last thought, the case file's own lesson, word for word",
    "text": "I could receive the signal. Something could speak through me.",
    "thought": true,
    "secs": 4.09
@@ -1186,7 +1186,7 @@
    "key": "zv55e2",
    "who": "zv",
    "at": "close",
-   "where": "the season's close at dawn (R33's F4): his last thought, the case file's own lesson, word for word",
+   "where": "kept with the season's close, out of the game since build 158 (R121): his last thought, the case file's own lesson, word for word",
    "text": "But actually understanding what was said needs another level of cultivation entirely.",
    "thought": true,
    "secs": 5.37

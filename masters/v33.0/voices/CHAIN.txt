@@ -59,7 +59,7 @@ zv55b1    zv take c  the tighter read               voice 0.12-7.10 s of 7.12, 2
 ch55b5    ch take c  the tighter read               voice 0.02-2.76 s of 2.88, 2.55 words a second  (d 2.78 s)  -> 2.89 s  [cast, RMS -16]
 zv55b2    zv take d  the tighter read               voice 0.12-3.66 s of 3.68, 1.98 words a second  (c 3.84 s)  -> 3.69 s  [him]
 zv55b3    zv take d  the only clean and whole take  voice 0.18-6.62 s of 6.64, 2.80 words a second  (a 5.18 s (cut on a word), b 7.20 s (cut on a word), c 5.44 s (cut on a word))  -> 6.65 s  [him]
-ch55b6    ch take d  the tighter read               voice 0.10-8.66 s of 8.80, 2.69 words a second  (c 8.74 s)  -> 8.77 s  [cast, RMS -16]
+ch55b6    ch take d  the tighter read               voice 0.10-8.66 s of 8.80, 2.69 words a second  (c 8.74 s); heard through a wall: under 1,000 Hz  -> 8.74 s  [cast, RMS -18]
 ch55c1    ch take d  the tighter read               voice 0.18-5.38 s of 5.52, 2.50 words a second  (c 5.46 s)  -> 5.43 s  [cast, RMS -16]
 zv55c1    zv take c  the tighter read               voice 0.10-3.18 s of 3.20, 2.60 words a second  (d 3.12 s)  -> 3.21 s  [him]
 ch55c2    ch take d  the tighter read               voice 0.12-3.08 s of 3.36, 2.03 words a second  (e 3.06 s)  -> 3.28 s  [cast, RMS -16]

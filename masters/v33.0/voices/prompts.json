@@ -284,8 +284,8 @@
   "who": "ch",
   "voice": "2OnsxUxIkaYycmpSRm1E",
   "model": "eleven_v4",
-  "prompt": "[nervous] It came from here, behind the mirror. If you stand here you can feel the wall shaking.",
-  "say": "It came from here, behind the mirror. If you stand here you can feel the wall shaking.",
+  "prompt": "[nervous] It came from here, behind the mirror. When it bangs, you can feel the wall shake.",
+  "say": "It came from here, behind the mirror. When it bangs, you can feel the wall shake.",
   "settings": {
    "stability": 0.8,
    "similarity": 0.9

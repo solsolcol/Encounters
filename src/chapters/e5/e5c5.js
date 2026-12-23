@@ -212,7 +212,7 @@
     'ch55h1': ['ch', 'hers', "That's just my suitcase. I was taking my things out when it started, and I got such a shock I left it like that."],
     'zv55h3': ['zv', 'hers', "What did it sound like from in here?"],
     'ch55h4': ['ch', 'hers', "Like somebody hitting the wall with their fist. I even knocked back, because I thought it was you playing a joke on me."],
-    'ch55h2': ['ch', 'hers', "It came from here, behind the mirror. If you stand here you can feel the wall shaking."],
+    'ch55h2': ['ch', 'hers', "It came from here, behind the mirror. When it bangs, you can feel the wall shake."],
     'zv55h1': ['zv', 'hers', "My room is on the other side of this wall. I heard it from the same place."],
     'ch55h3': ['ch', 'hers', "So it's not in your room, and it's not in mine? It's inside the wall?"],
     'zv55h2': ['zv', 'hers', "I don't know yet. Let me look around first."],
@@ -394,7 +394,7 @@
         d: { sanity: 6, awareness: 12, wisdom: 15 }, verdict: 'good',
         say: 'We tried to leave, and it caught me at the door.',
         teach: 'It was already coming through me. It caught me at the door, with her right behind me. I should have sent her on first.' },
-      { k: 'C', text: 'Stay next to me. If anything goes wrong, shake me.',
+      { k: 'C', text: 'Stay where you are. If something goes wrong, shake me.',
         d: { sanity: -9, awareness: 6, wisdom: -12 }, verdict: 'bad',
         say: 'She shook me, because I asked her to.',
         teach: 'I gave her a job in something she couldn’t understand. She did it because I asked, and it broke the conversation halfway.' },
@@ -468,6 +468,8 @@
        under the cards by the card's. The places' own (the rooms' air conditioning, the corridor, the city through the
        window, the lobby, the street, the taxi) and the music that is always under the picture (R56 of e5c3): his room's,
        THE EXCHANGE's three layers, the cards', the season's close */
+    /* (R109: the opening's own loops, unpacked before it begins: main.js introSamples) */
+    introBeds: ['u55bstreet', 'u55btaxi', 'u55blobby', 'u55bcor'],
     ambience: { beds: [['u55bac', 0], ['u55bcor', 0], ['u55bcity', 0], ['u55blobby', 0], ['u55bstreet', 0], ['u55btaxi', 0],
                        ['u55mroom', 0], ['u55chant', 0], ['u55mxhigh', 0], ['u55mxheld', 0], ['u55mcard', 0], ['u55mclose', 0],
                        ['u55glimhum', 0],      // (R33's C4: a glimpse's hum in Spirit Vision, louder the nearer he stands: c_play.js glimTick)
@@ -508,7 +510,6 @@
          the device, v18.5) */
       nightTitle: 'THE NIGHT',
       nightBrief: 'Some choices change what happens later. A moth at the lamp means one just did.',
-      mothSaid: 'This will change what happens.',
       pickHello: 'Say: “Hello?”',
       pickQuiet: 'Stay quiet.',
       pickTruth: '“There’s something in that wall.”',
@@ -533,11 +534,11 @@
       /* THE NIGHT, the card at the end of every ending (the plan's 9.6): what the night was, its rank, the best kept */
       cardTitle: 'THE NIGHT', cardGo: 'CONTINUE',
       /* (R33, the AAA pass's D4) THE NIGHT'S MAP: each moment's name over what happened (y_endings.js nightCard) */
-      mapRoom: 'In your room', mapDoor: 'At her door', mapFall: 'When she fell', mapAnswer: 'Your answer', mapHer: 'Cheryl',
+      mapRoom: 'In your room', mapDoor: 'At your door', mapFall: 'When she fell', mapAnswer: 'Your answer', mapHer: 'Cheryl',
       mapPlayed: 'How you played', mapBlack: 'At the end',
       mapScores: 'Knocking answered {e} of 6 times, {a}% on the beat. Quick moments {q} of {m}. Visions {v} of 3.', mapHeld: 'You held still.', mapMoved1: 'You moved once.', mapMoved: 'You moved {n} times.',
       mapCaught: 'You grabbed her arm.', mapFell: 'She fell and hurt her wrist.',
-      mapHelloNote: 'It heard you. The banging came to your wall.',
+      mapHelloNote: 'It heard you. It banged right behind your bed.',
       /* (R33, the AAA pass's E1, F3 and F4: the opening's titles over Bangkok at night; the season's close at dawn, its credits rolling) */
       titleSeries: 'Encounters',      // (R163, 23 Dec 2026: "Remove master z's")
       titleSeason: 'Season 1 Finale',
@@ -550,11 +551,7 @@
       credSourceBy: 'Triple Gem Affiliation Consultancy, Singapore',
       credThanks: 'With thanks to',
       credEnd: 'Thank you for playing.',
-      cardEcho: 'Rhythms answered: {n} of 6',
-      cardStill: 'DON’T MOVE: you held still', cardFlinch: 'DON’T MOVE: you moved {n} times', cardFlinch1: 'DON’T MOVE: you moved once',
-      cardQuick: 'Quick moments in time: {n} of {m}',
-      cardSeen: 'Seen with Spirit Vision: {n} of 3',
-      cardHer: 'Cheryl at the end: {s}', herStates: ['calm', 'shaken', 'frightened'],
+      herCalm: 'Calm.', herShaken: 'Shaken.', herAfraid: 'Frightened.',
       cardBlack: 'You blacked out. It went on without you.',
       cardRank: 'Your night: {r}', cardRankBest: 'Your night: {r}. Your best: {b}',
       /* ANSWER IT (R28 and R29, 20 Dec 2026: the exchange's six held breaths made a knock-and-answer): its window's title and its
@@ -563,9 +560,7 @@
       echoBrief: 'It knocks a rhythm on the glass, and each knock leaves a mark. Listen first. Then tap the same rhythm back, one tap for each mark, just as its ring closes. A tap at the wrong time is a miss, so tapping fast will not work.',
       echoBriefKey: 'It knocks a rhythm on the glass, and each knock leaves a mark. Listen first. Then knock it back, one press of Space or one click for each mark, just as its ring closes. A press at the wrong time is a miss, so pressing fast will not work.',
       echoPerfect: 'PERFECT', echoGreat: 'GREAT', echoGood: 'GOOD', echoEarly: 'TOO EARLY', echoLate: 'MISSED', echoRun: 'x{n}', echoRound: '{h} of {n} on the beat',
-      changeRoom: 'CHANGE THE ROOM',
-      /* (the decision's thing to press, her mirror, if he steps back from the question: mine) */
-      hotAsk: 'Decide'
+      changeRoom: 'CHANGE THE ROOM'
     },
     sayPrefix: 'zv55'
   };
@@ -10878,7 +10873,7 @@
        that was up is done, and the new phase's order waits for whatever hands off to it (v21.21) */
     function book(p) {
       const keep = [...play.found].filter(c => LEDGER.includes(c) && RECEIPTS[p].includes(c));
-      phase = p; play.found = new Set(keep);
+      phase = p; play.found = new Set(keep); warm(p);
       if (kit) { kit.setPhase(p + ':' + mark()); kit.objective(null); kit.waypoint(null); if (kit.visionUrge) kit.visionUrge(false); }
       strain.urge = false;
     }
@@ -11235,7 +11230,7 @@
     let rooted55 = false;
     function unroot() { if (rooted55 && kit && kit.root) kit.root(false); rooted55 = false; }
     function askBegin() {
-      phase = 'ask'; lookAt0('LAMPS');
+      phase = 'ask'; lookAt0('LAMPS'); letGo(SPENT.ask.concat(saidOf('room', 'knock', 'knockB', 'hers', 'mirror', 'mirrorB')));
       if (kit && kit.root) { kit.root(true); rooted55 = true; }
       const run = play.run;
       after(0.6, () => { if (live(run)) openDecision(); });
@@ -11315,7 +11310,7 @@
     function sfx55(name, vol, pan = 0, rate = 1) { if (SND55.has(name) && worldSfx && !(soundOff && soundOff())) worldSfx(name, vol, rate, pan); }
     /* THE THEVADA'S VOICE (M8, CP8.2): a line of words of no language played as his voice (his bus, the music ducked under it:
        main.js isVoice holds every line of his), never captioned; a line with no take yet passes without a sound */
-    function tv55(name, vol = 1) { if (VOICED.has(name) && worldSfx && !(soundOff && soundOff())) worldSfx(name, vol, 1, 0); }
+    function tv55(name, vol = 1) { return VOICED.has(name) && worldSfx && !(soundOff && soundOff()) ? worldSfx(name, vol, 1, 0) : null; }   // (its source handed back: a skipped ending stops it, y_endings.js)
     function panTo(x, z) { const dx = x - myX(), dz = z - myZ(), a = Math.atan2(dx, -dz) + yaw.rotation.y; return THREE.MathUtils.clamp(Math.sin(a) * 0.75, -0.75, 0.75); }
     /* THE BANGING'S THREE VOICES (the plan's 14: "never the same twice running"): taken in turn, each a little off in pitch */
     const BANG55 = ['u55bang', 'u55bang2', 'u55bang3'], bangAt = { i: 0 };
@@ -11377,7 +11372,7 @@
       } else hold = true;
       const dk = st === 'play' ? bangDuck() : 0;          // (R48) the music and the air dipped under a blow, 6 dB at most
       for (const n of BED_NAMES) {
-        if (!hold) BEDS.mix[n] += (want[n] - BEDS.mix[n]) * (1 - Math.exp(-wdt / (BED_EASE[n] * fast)));
+        if (!hold) { BEDS.mix[n] += (want[n] - BEDS.mix[n]) * (1 - Math.exp(-wdt / (BED_EASE[n] * fast))); if (!(want[n] > 0) && BEDS.mix[n] < 0.0005) BEDS.mix[n] = 0; }   // (to nothing at last: a hair over it is still a loop, and one let go was decoded again for it)
         const dip = dk && (n === 'room' || n === 'ac' || n === 'city') ? 1 - 0.5 * dk : 1;
         if (B0[BEDS.at[n]]) B0[BEDS.at[n]][1] = SND55.has(BED_SND[n]) ? BEDS.mix[n] * dip : 0;
       }
@@ -11396,7 +11391,8 @@
     function ambRnd() { AMB55.seed = (AMB55.seed * 16807) % 2147483647; return (AMB55.seed - 1) / 2147483646; }
     function ambReset() { AMB55.next = dayClock.t + 20; AMB55.seed = 5; }
     function ambTick() {
-      if (!(phase === 'room' || phase === 'hers') || play.busy || (phase === 'room' && room.banging) || BEDS.where === 'door') return;
+      /* (R125's debug, 23 Dec 2026: the wait ran out while nothing could sound, so a siren or a motorbike came the instant he had answered a choice, over the blows or in the hush before her knock) */
+      if (!(phase === 'room' || phase === 'hers') || play.busy || (phase === 'room' && room.banging) || BEDS.where === 'door') { AMB55.next = Math.max(AMB55.next, dayClock.t + 8); return; }
       if (dayClock.t < AMB55.next) return;
       if (lineBusy()) { AMB55.next = dayClock.t + 2; return; }
       const n = AMB_LIST[Math.floor(ambRnd() * AMB_LIST.length) % AMB_LIST.length];
@@ -11407,13 +11403,25 @@
       else sfx55(n, 0.3 + 0.14 * ambRnd(), (ambRnd() * 2 - 1) * 0.7);
       AMB55.next = dayClock.t + 16 + 14 * ambRnd();
     }
-    /* the lines and sounds each phase can ask for, warmed as it begins (v10.2) */
-    const LINE_WARM = { room: /^zv55r[1-4]$/, hers: /^(ch55h[1-6]|zv55h[1-4])$/, ask: /^(zv55[A-D]|zv55v\d+)$/ };
+    /* the lines and sounds each phase can ask for, warmed as it begins (v10.2).
+       (R125's debug, 23 Dec 2026) HOWEVER HE COMES TO IT: this ran only where a phase was applied (a Continue, a probe), so for a player who walked from his room to the question the voice in his
+       mouth was never decoded, and each of its eleven takes, asked for once, was silent. book() asks too; and with the question's own go the four endings' first lines, so the one after a quick answer is there.
+       WHAT IS DONE WITH IS LET GO (episode 5 chapter 1's R81): every effect was asked for in every phase, 428 MB of decoded sound from play's first frame, the opening's music and all four endings' in it.
+       The opening's own go as play begins; the endings' music is the decision's (the engine decodes it as the question opens); the knock's and the mirror's, and his sight's two beds (asked for
+       again if he steps back and opens it), at the question; the three endings he did not choose as his own begins. Every way back into play asks for what it needs again */
+    const LINE_WARM = { room: ['room'], hers: ['hers'], ask: ['card', 'thevada', 'link', 'quiet'] };
+    const END_MUS = { A: 'u55mendA', B: 'u55mendB', C: 'u55mendC', D: 'u55mendD' };
+    const SPENT = { open: ['u55theme', 'u55marrive', 'u55btaxi', 'u55taxidoor', 'u55trainnear', 'u55case', 'u55carby', 'u55buspass', 'u55tukpass', 'u55carfar', 'u55grill', 'u55stall'],
+                    ask: ['u55mknock', 'u55mmirror', 'u55tone', 'u55visbed', 'u55vismus'] };
+    const saidOf = (...groups) => groups.flatMap(g => SAID[g] || []).filter(n => VOICED.has(n));
+    function letGo(names) { if (ctx.releaseSounds) ctx.releaseSounds(names); }
+    function letGoEnd(k) { const o = ['A', 'B', 'C', 'D'].filter(x => x !== k); letGo(o.map(x => END_MUS[x]).concat(saidOf(...o.map(x => 'end' + x)))); }
     function warm(p) {
       if (!warmSounds) return;
-      const list = Object.keys(LINES).filter(n => LINE_WARM[p] && LINE_WARM[p].test(n) && VOICED.has(n));
-      for (const s of U55_SOUNDS) list.push(s);
-      if (list.length) warmSounds(list.filter(n => VOICED.has(n) || SND55.has(n)));
+      const not = new Set([...SPENT.open, ...Object.values(END_MUS), ...(p === 'ask' ? SPENT.ask : [])]);
+      const first = p === 'ask' ? ['endA', 'endB', 'endC', 'endD'].map(g => SAID[g][0]) : [];
+      warmSounds(saidOf(...(LINE_WARM[p] || [])).concat(first, U55_SOUNDS.filter(s => !not.has(s))));
+      letGo(SPENT.open.concat(saidOf('open')));
     }
 
     /* ---------------------------------------------------------------- the things he can press (each offered only in its
@@ -14130,7 +14138,7 @@
       sayLine, queueLine, queueFn, queueGap, dayClock, after,
       /* (M6: the exchange's live sounds, played inside a breath or DON'T MOVE while the film's clock stands: the play's own
          sound, which plays nothing for a sound not yet made) */
-      sfx: sfx55, tv: tv55,
+      sfx: sfx55, tv: tv55, letGoEnd,
       /* (whether the chapter was ever finished: the endings carry the night's game, so they cannot be skipped until it has
          been, as episode 3 chapter 5's films (the 41st seam's own rule)) */
       sealed: () => !!(ctx.sealedBefore && ctx.sealedBefore('e5c5')),
@@ -14222,7 +14230,7 @@
               ['zv55c3', 1.6], ['@black']]);
     else list = [['zv55d0', 0.3], ['ch55d1', 0.35], ['zv55d1', 0.4]].concat(has(L, 'P') ? [['ch55d2', 8.5]] : [['ch55d9', 0.4], ['ch55d8', 8.5]], link,
               [['@out'], [7.2], ['ch55d3', 0.45], ['ch55d4', 0.5], ['zv55d2', 0.5], ['ch55d10', 1.6], ['@lobby'], [0.9], ['ch55d5', 0.35], ['ck55d1', 1.2], ['zv55d3', 1.0], ['@after'], [1.6], ['ch55d6', 1.8], ['@black']]);
-    const T = tl(0.7, list); T.end = T.black + 1.6; T.musLate = k === 'A' && X ? 2.4 : 0;      // (how much later its music comes in: scEndA. 23 Dec 2026: where she FELL, which is what makes it longer; it had asked for the pipes)
+    const T = tl(0.7, list); T.end = T.black + 1.6; T.musLate = X ? { A: 3.2, B: 1.2, C: 0, D: 0 }[k] : 0;      // (how much later its music comes in, where she FELL, her wrist making the ending longer: scEndA, scEndB)
    
     /* (the voice in his mouth, by its takes' own moments, so his lips say it: c_zface.js) */
     { const TV = tvTakes(k); for (const i of [1, 2, 3, 4, 6, 7]) if (TV[i]) T[TV[i]] = T['a' + i] + 0.05; if (k !== 'C') T.zv55v11 = T.dm + 0.15; T.zv55v12 = T.dm2 + 0.1; }
@@ -14245,6 +14253,11 @@
     /* (23 Dec 2026, R125's debug: SKIP, on a replay, ran the whole exchange in one instant: each round answered `skipped` was taken for a round lost, 24 of his sanity gone, two dozen sounds started
        at once over the outcome card, a rank booked for a night nobody played. A skipped ending is not played: no sound, no price, no record) */
     const snd = (n, v = 0.8, pan = 0, rate = 1) => { if (S.sfx && !c.skipped) S.sfx(n, v, pan, rate); };
+    /* (and the voice in his mouth, a world's sound the film's end does not stop, is let down with a skipped ending: it talked on over the outcome card, up to eight seconds, and held back the line said there) */
+    let mouth = null;
+    const speakTv = (n, v) => { if (!c.skipped && S.tv) mouth = S.tv(n, v) || null; };
+    const tvStop = () => { const q = mouth; mouth = null; if (!q || !q.stop || !q.context) return;
+      try { const x = q.context.currentTime, g = q.__g && q.__g.gain; if (g) { g.cancelScheduledValues(x); g.setValueAtTime(g.value, x); g.linearRampToValueAtTime(0.0001, x + 0.3); } q.stop(x + 0.32); } catch (e) { /* it has ended */ } };
     const now = () => performance.now() / 1000;
     const sane = () => { const v = K && K.stat ? K.stat('sanity') : 100; if (v != null && v <= EXCH.floor && !EX.black) { EX.black = true; REC.black = true;
       snd('u55blackout', 0.9, 0); if (K && K.edge) K.edge({ color: [255, 255, 255], k: 1, secs: 1.2, cine: true }); } };
@@ -14418,7 +14431,7 @@
         if (K && K.award) K.award('sanity', -EXCH.held, { minigame: true }); sane();
       });
       /* (CP8.2) the voice in his mouth answers on, once the round is over */
-      step(at + 0.05, () => { if (!c.skipped && TV[i] && S.tv) S.tv(TV[i], 1.0); });
+      step(at + 0.05, () => { if (TV[i]) speakTv(TV[i], 1.0); });
     }
     /* DON'T MOVE AT THE FIFTH (C: she breaks it, the catch at once, and the second always comes). (2.5 s to put a finger
        down: the second comes with no warning after the first, and 1.8 was a scramble) */
@@ -14440,8 +14453,8 @@
     step(T.dm + 0.6, () => snd('u55bulge', 0.8, -0.2));
     /* (CP8.2) the voice speaking to the shape as it presses out, close (C: she shakes him out of it at 2.4 s, so it does not
        begin there); the fifth answer, or the voice through the second DON'T MOVE, at dm2 in all four */
-    if (k !== 'C') step(T.dm + 0.15, () => { if (!c.skipped && S.tv) S.tv('zv55v11', 0.9); });
-    step(T.dm2 + 0.1, () => { if (!c.skipped && S.tv) S.tv('zv55v12', 0.95); });
+    if (k !== 'C') step(T.dm + 0.15, () => speakTv('zv55v11', 0.9));
+    step(T.dm2 + 0.1, () => speakTv('zv55v12', 0.95));
     if (k !== 'C') {
       step(T.dm, () => { if (c.skipped || EX.black || !K || !K.event) return;
         K.event(dmOpts(EXCH.dm)).then((r) => { if (r && r.aborted) return; if (r && r.ok) return;
@@ -14456,7 +14469,7 @@
     } else {
       /* C: the shape presses; at 2.4 s she shakes him: it snaps back, the mirror lurches off a hook, QUICK at once */
       step(T.dm + 2.4, () => { EX.jolt = 1.2; EX.joltAt = now(); snd('u55creak', 0.9, -0.3); });
-      step(T.dm + 2.9, () => snd('u55quick', 0.8, 0));
+      step(T.dm + 2.92, () => snd('u55quick', 0.8, 0));      // (each mark's sound a moment after it opens: where the instructions come first, the film stands at the moment itself until START)
       quickAt(T.dm + 2.9, { kind: 'timed', ring: true, demo: 'quick', at: S.films.films.hookAt(), word: fine ? D.quickMirrorKey : D.quickMirror, open: 0, close: EXCH.close, guard: 0.15 },
         (r) => { REC.mirror = !!(r && r.ok); if (!REC.mirror) snd('u55break', 1.0, -0.3); else snd('u55catch', 0.9, -0.3); }, 0.4);
       step(T.dm2, () => { if (c.skipped || EX.black || !K || !K.event) return;
@@ -14473,6 +14486,7 @@
        the mirror's hook gives, let go the instant it comes; and (E3) his own held breath under DON'T MOVE and the catch */
     const hush = (on, secs) => { if (K && K.hush) K.hush(on ? 0.85 : 0, on ? { secs, floor: 0.35 } : { secs }); };
     step(T.dm - 1.3, () => { if (!c.skipped && !EX.black) hush(true, 0.5); EX.zbT = 0.7; });
+    step(T.dm - 0.05, () => hush(false, 0.8));      // (R125's debug: its instructions stand here in A, B and D, and were read in the hush, 10 dB down, for as long as he took)
     step(T.dm, () => hush(false, 0.12));
     step(T.dm + EXCH.dm + 0.5, () => { if (!EX.flinch) EX.zbT = 0; });
     step(T.dm2, () => { EX.zbT = EX.flinch || k === 'C' ? 0.7 : EX.zbT; });       // (C's only DON'T MOVE is this one: his held breath with it)
@@ -14489,18 +14503,18 @@
     if (Number.isFinite(T.hook)) {
       step(T.hook, () => snd('u55creak', 0.9, -0.3));
       step(T.hook + 0.7, () => snd('u55slide', 0.8, -0.3));
-      step(T.catch, () => snd('u55quick', 0.8, 0));
+      step(T.catch + 0.02, () => snd('u55quick', 0.8, 0));
       quickAt(T.catch, { kind: 'timed', ring: true, demo: 'quick', at: S.films.films.hookAt(), word: fine ? D.quickMirrorKey : D.quickMirror, open: 0, close: EXCH.close, guard: 0.15 },
         (r) => { REC.mirror = !!(r && r.ok); if (REC.mirror) snd('u55catch', 0.9, -0.3); });
     }
     /* (M8) A's door with the pipes: its mark */
-    if (Number.isFinite(T.door)) step(T.door, () => snd('u55quick', 0.8, 0));
+    if (Number.isFinite(T.door)) step(T.door + 0.02, () => snd('u55quick', 0.8, 0));
     /* (M8) the quiet: a long breath out */
     step(T.quiet + 0.2, () => snd('u55exhale', 0.85, 0));
     /* THE INSTINCT: CHANGE THE ROOM, pressed (never a timer: it waits as long as it must, and gives itself after 45 s
        so nothing locks) */
     waitAt(T.change, { kind: 'tap', button: D.changeRoom, prompt: D.changeWhy, secs: 45, low: true }, (r) => { if (!(r && r.skipped)) c.nightPlayed = true; REC.changed = !!(r && r.ok); if (REC.changed) snd('u55change', 0.9, 0); });
-    step(T.lobby, () => { if (K && K.pulse) K.pulse(null); if (K && K.chill) K.chill(0, { secs: 0.3 }); if (K && K.hush) K.hush(0, { secs: 0.2 }); EX.zbT = 0; });
+    step(T.lobby, () => { if (c.skipped) tvStop(); if (K && K.pulse) K.pulse(null); if (K && K.chill) K.chill(0, { secs: 0.3 }); if (K && K.hush) K.hush(0, { secs: 0.2 }); EX.zbT = 0; });
   }
   /* CHERYL AT THE END (the plan's 9.6: never a number on the screen; read by the card and the endings): from the answer
      first (A calm, B and D shaken, C frightened), then a step worse for each thing she went through: he said "Hello?" to the
@@ -14539,7 +14553,7 @@
         { what: W.mapDoor, took: P ? W.pickPipes : W.pickTruth, not: P ? W.pickTruth : W.pickPipes, note: P ? W.mothPipes : W.mothTruth, good: true },
         { what: W.mapFall, took: X ? W.mapFell : W.mapCaught, good: !X },
         { what: W.mapAnswer, took: ans ? ans.text : '', not: others, good: true },
-        { what: W.mapHer, took: (s => s.charAt(0).toUpperCase() + s.slice(1) + '.')(W.herStates[herState(k, L, REC)]) },
+        { what: W.mapHer, took: [W.herCalm, W.herShaken, W.herAfraid][herState(k, L, REC)] },
         { what: W.mapPlayed, took: W.mapScores.replace('{e}', String(REC.clean)).replace('{a}', String(REC.beats ? Math.round(100 * REC.hits / REC.beats) : 0)).replace('{q}', String(inTime)).replace('{m}', String(quick.length)).replace('{v}', String(seen))
             + ' ' + (REC.flinch === 0 ? W.mapHeld : REC.flinch === 1 ? W.mapMoved1 : W.mapMoved.replace('{n}', String(REC.flinch))), good: wrong === 0 }
       ].concat(REC.black ? [{ what: W.mapBlack, took: W.cardBlack, good: false }] : []);
@@ -14577,6 +14591,7 @@
     c.noSkip = !(api.stage.sealed && api.stage.sealed());
     api.stage.films.T = T;                                       // (a probe's handle on the ending's clock: tools/probes/e5c5shots.mjs)
     step(0, () => { F = api.stage.films.end(k, T, L0); F.begin(api, s); });
+    step(0, () => { if (api.stage.letGoEnd) api.stage.letGoEnd(k); });      // (the other three endings' music and lines let go: c_play.js)
     /* (the exchange first: its one track writes what the frame then draws, in the same frame) */
     exchange(k, c, api, T, L0);
     tr(0, T.end, (kk, t) => { if (F) F.frame(t); }, rawK);
@@ -14631,7 +14646,9 @@
     /* (M8) its own music from the instinct to the black, taken down with the picture (the cards' bed comes in under it:
        c_yfilm.js endBeds); the lift on the way down; the new room's card and door; her message */
     { const sfx = api.sfx;
-      sfx(T.change - 0.4 + T.musLate, 'u55mendA', 0.8);      // (where she fell, her thanks and her wrist make this ending four seconds longer: the piece comes in later under the held note, so it lasts to the last picture; it had run out two seconds before)
+      /* (where she fell, her thanks and her wrist make this ending four seconds longer: the piece comes in later under the held note, so it lasts to the last picture.
+         R125's debug, 23 Dec 2026: it began before CHANGE THE ROOM was pressed, so every second he took over the press was lost off its end: it begins as he presses) */
+      sfx(T.change + 0.05 + T.musLate, 'u55mendA', 0.8);
       api.sfxFade(T.black - 0.2, T.end - 0.1, 'u55mendA');
       sfx(T.lobby - 0.6, 'u55ding', 0.5); sfx(T.lobby - 0.1, 'u55liftdoor', 0.5);
       sfx(T.after + 0.15, 'u55card', 0.5); sfx(T.after + 0.55, 'u55door', 0.55);
@@ -14666,7 +14683,7 @@
     /* (M8) its own music from the instinct to the black, taken down with the picture (the cards' bed comes in under it:
        c_yfilm.js endBeds); the lift on the way down; the new room's card and door */
     { const sfx = api.sfx;
-      sfx(T.change - 0.4, 'u55mendB', 0.8);
+      sfx(T.change + 0.05 + T.musLate, 'u55mendB', 0.8);
       api.sfxFade(T.black - 0.2, T.end - 0.1, 'u55mendB');
       sfx(T.lobby - 0.6, 'u55ding', 0.5); sfx(T.lobby - 0.1, 'u55liftdoor', 0.5);
       sfx(T.after + 0.15, 'u55card', 0.5); sfx(T.after + 0.55, 'u55door', 0.55); }
@@ -14698,7 +14715,7 @@
        c_yfilm.js endBeds); the lift on the way down; (R37) no card and no door after it: the two of them stay in the lobby
        till it is light, so the morning comes in from the street, the first train far off over the road */
     { const sfx = api.sfx;
-      sfx(T.change - 0.4, 'u55mendC', 0.8);
+      sfx(T.change + 0.05, 'u55mendC', 0.8);
       api.sfxFade(T.black - 0.2, T.end - 0.1, 'u55mendC');
       sfx(T.lobby - 0.6, 'u55ding', 0.5); sfx(T.lobby - 0.1, 'u55liftdoor', 0.5);
       sfx(T.after + 0.6, 'u55trainfar', 0.4); }
@@ -14732,7 +14749,7 @@
     /* (M8) its own music from the instinct to the black, taken down with the picture (the cards' bed comes in under it:
        c_yfilm.js endBeds); the lift on the way down; the new room's card and door; her message */
     { const sfx = api.sfx;
-      sfx(T.change - 0.4, 'u55mendD', 0.8);
+      sfx(T.change + 0.05, 'u55mendD', 0.8);
       api.sfxFade(T.black - 0.2, T.end - 0.1, 'u55mendD');
       sfx(T.lobby - 0.6, 'u55ding', 0.5); sfx(T.lobby - 0.1, 'u55liftdoor', 0.5);
       sfx(T.after + 0.3, 'u55tray', 0.45);
@@ -14917,7 +14934,7 @@
     /* (R87: her shriek as her heel catches; the fall itself runs on into the second film, all at one slow pace: c_yfilm.js FALL55) */
     const T = tl(0.4, [['ch55m7', 0.35], ['zv55m5', 1.0], ['@b1'], [1.35], ['@b2'], [1.25], ['@b3'], [1.0], ['ch55m1', 0.4], ['zv55m1', 0.3],
                        ['ch55m5', 0.25], ['zv55m3', 0.1], ['@back'], [1.05], ['@trip'], [1.5], ['@stop']]);
-    T.end = T.stop; T.ch55m8 = T.trip;
+    T.end = T.stop; T.ch55m8 = T.trip + 0.02;      // (R125's debug: a moment after the trip, where the film stands still under the QUICK instructions until START: she shrieked over the window, and fell without a sound)
     return T;
   })();
   /* THE NIGHT'S FIRST QUICK MOMENT (the plan's 9.2, 9.3): "Catch her", the timed kind's ring closing on her head in 1.2 s
@@ -14945,14 +14962,15 @@
          long after the mirror had moved; and with each the mirror's own rattle, its hit 0.1 s in: R50, "with a mirror shaking sound") */
       sfx(T.b1 - 0.07, 'u55bang2', 0.95); sfx(T.b1 - 0.1, 'u55rattle', 0.7); sfx(T.b1 + 0.05, 'u55bulge', 0.45);
       sfx(T.b2 - 0.67, 'u55bang', 0.9); sfx(T.b2 - 0.1, 'u55rattle', 0.75); sfx(T.b3 - 0.76, 'u55bang3', 0.95); sfx(T.b3 - 0.1, 'u55rattle', 0.8); sfx(T.b3 + 0.05, 'u55bulge', 0.5);
-      sfx(T.trip, 'u55quick', 0.8); }
+      sfx(T.trip + 0.02, 'u55quick', 0.8); }
     /* (R32 and R33, 21 Dec 2026: the AAA pass's C4) her trip, the night's first quick moment, made big and taught where it comes */
     { const oq = { kind: 'timed', ring: true, demo: 'quick', at: stage.films.films.tripAt(), word: finePtr ? DATA.words.quickHerKey : DATA.words.quickHer,
                    open: 0, close: QUICK55.fall, guard: 0.15, slow: stage.films.FALLSLOW || stage.films.QUICKSLOW };
       step(T.trip, () => { if (!c.skipped) stage.films.quickOpen(api.kit, oq); });
-      api.eventWait(T.trip, oq, (r) => { stage.films.quickShut(api.kit); if (!(r && r.ok)) stage.night('X');
+      /* (23 Dec 2026, R125's debug: SKIP, on a replay, was booked as a catch missed: she had fallen, the endings and the night's map said so, for a moment he was never given. Skipped, she was caught) */
+      api.eventWait(T.trip, oq, (r) => { const got = !!(r && (r.ok || r.skipped)); stage.films.quickShut(api.kit); if (!got) stage.night('X');
         /* (R52) the answer to the fall: held, it unwinds; not held, it goes on to the floor (c_yfilm.js fallAt) */
-        if (stage.films.FALL55) stage.films.FALL55.res = !!(r && r.ok); }); }
+        if (stage.films.FALL55) stage.films.FALL55.res = got; }); }
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
   /* THE SECOND: what followed the catch (caught: "Sorry. Sorry."; missed: "Ah! My wrist..."), the blows settling into a

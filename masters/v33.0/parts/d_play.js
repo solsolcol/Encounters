@@ -166,7 +166,7 @@
       sayLine, queueLine, queueFn, queueGap, dayClock, after,
       /* (M6: the exchange's live sounds, played inside a breath or DON'T MOVE while the film's clock stands: the play's own
          sound, which plays nothing for a sound not yet made) */
-      sfx: sfx55, tv: tv55,
+      sfx: sfx55, tv: tv55, letGoEnd,
       /* (whether the chapter was ever finished: the endings carry the night's game, so they cannot be skipped until it has
          been, as episode 3 chapter 5's films (the 41st seam's own rule)) */
       sealed: () => !!(ctx.sealedBefore && ctx.sealedBefore('e5c5')),

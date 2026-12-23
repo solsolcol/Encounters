@@ -149,7 +149,7 @@
     /* (R87: her shriek as her heel catches; the fall itself runs on into the second film, all at one slow pace: c_yfilm.js FALL55) */
     const T = tl(0.4, [['ch55m7', 0.35], ['zv55m5', 1.0], ['@b1'], [1.35], ['@b2'], [1.25], ['@b3'], [1.0], ['ch55m1', 0.4], ['zv55m1', 0.3],
                        ['ch55m5', 0.25], ['zv55m3', 0.1], ['@back'], [1.05], ['@trip'], [1.5], ['@stop']]);
-    T.end = T.stop; T.ch55m8 = T.trip;
+    T.end = T.stop; T.ch55m8 = T.trip + 0.02;      // (R125's debug: a moment after the trip, where the film stands still under the QUICK instructions until START: she shrieked over the window, and fell without a sound)
     return T;
   })();
   /* THE NIGHT'S FIRST QUICK MOMENT (the plan's 9.2, 9.3): "Catch her", the timed kind's ring closing on her head in 1.2 s
@@ -171,14 +171,15 @@
          long after the mirror had moved; and with each the mirror's own rattle, its hit 0.1 s in: R50, "with a mirror shaking sound") */
       sfx(T.b1 - 0.07, 'u55bang2', 0.95); sfx(T.b1 - 0.1, 'u55rattle', 0.7); sfx(T.b1 + 0.05, 'u55bulge', 0.45);
       sfx(T.b2 - 0.67, 'u55bang', 0.9); sfx(T.b2 - 0.1, 'u55rattle', 0.75); sfx(T.b3 - 0.76, 'u55bang3', 0.95); sfx(T.b3 - 0.1, 'u55rattle', 0.8); sfx(T.b3 + 0.05, 'u55bulge', 0.5);
-      sfx(T.trip, 'u55quick', 0.8); }
+      sfx(T.trip + 0.02, 'u55quick', 0.8); }
     /* (R32 and R33, 21 Dec 2026: the AAA pass's C4) her trip, the night's first quick moment, made big and taught where it comes */
     { const oq = { kind: 'timed', ring: true, demo: 'quick', at: stage.films.films.tripAt(), word: finePtr ? DATA.words.quickHerKey : DATA.words.quickHer,
                    open: 0, close: QUICK55.fall, guard: 0.15, slow: stage.films.FALLSLOW || stage.films.QUICKSLOW };
       step(T.trip, () => { if (!c.skipped) stage.films.quickOpen(api.kit, oq); });
-      api.eventWait(T.trip, oq, (r) => { stage.films.quickShut(api.kit); if (!(r && r.ok)) stage.night('X');
+      /* (23 Dec 2026, R125's debug: SKIP, on a replay, was booked as a catch missed: she had fallen, the endings and the night's map said so, for a moment he was never given. Skipped, she was caught) */
+      api.eventWait(T.trip, oq, (r) => { const got = !!(r && (r.ok || r.skipped)); stage.films.quickShut(api.kit); if (!got) stage.night('X');
         /* (R52) the answer to the fall: held, it unwinds; not held, it goes on to the floor (c_yfilm.js fallAt) */
-        if (stage.films.FALL55) stage.films.FALL55.res = !!(r && r.ok); }); }
+        if (stage.films.FALL55) stage.films.FALL55.res = got; }); }
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
   /* THE SECOND: what followed the catch (caught: "Sorry. Sorry."; missed: "Ah! My wrist..."), the blows settling into a

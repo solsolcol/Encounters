@@ -14,6 +14,8 @@
 #                        a phone's band, 300 to 3400 Hz (two second-order passes each side, so it falls off steeply), a
 #                        little compression (3:1 over -24 dB, 5 ms / 120 ms) and the same RMS as its own take; written
 #                        as assets/audio/<key>tel.mp3 and assets/audio-opus/<key>tel.ogg. The clean take stays <key>.
+#   THROUGH A WALL       (wall.json; R125's debug, 23 Dec 2026: ending B's picture goes to the wall she is heard through, and her take was as clear as a line said to his face) the prepped take under 1,000 Hz
+#                        (two second-order passes: what a wall between two hotel rooms lets by), at RMS -18, two under the cast; in place of the clean take, whose raw stays in raw/
 #   files                assets/audio/<key>.mp3 (128 kbps, 44.1 kHz) and assets/audio-opus/<key>.ogg (64 kbps mono, 48 kHz),
 #                        metadata stripped; each encoding from its own source and measured (v9.6)
 # Writes voices/CHAIN.txt: one row a line (the take, why it was picked, what was cut, the file's length): the record.
@@ -23,6 +25,8 @@ P = json.load(open(os.path.join(HERE, 'picks.json'), encoding='utf-8'))
 C = {}
 PHONE = set(json.load(open(os.path.join(HERE, 'phone.json')))) if os.path.exists(os.path.join(HERE, 'phone.json')) else set()
 TRIM = {k: v for k, v in json.load(open(os.path.join(HERE, 'trims.json'), encoding='utf-8')).items() if k != 'about'} if os.path.exists(os.path.join(HERE, 'trims.json')) else {}
+WALL = set(json.load(open(os.path.join(HERE, 'wall.json')))) if os.path.exists(os.path.join(HERE, 'wall.json')) else set()
+WALLBAND = 'highpass=f=110:poles=2,lowpass=f=1000:poles=2,lowpass=f=1000:poles=2'
 only = sys.argv[1:]
 TMP = os.path.join(HERE, '_tmp'); os.makedirs(TMP, exist_ok=True)
 PREP, LEVEL, PEAK = (os.path.join(ROOT, 'masters', a, b) for a, b in (('v21.0', 'prep.py'), ('v11.1', 'level.py'), ('v9.7', 'peak.py')))
@@ -68,7 +72,9 @@ for lid, v in items:
     else:
         # (M10: a take whose words a phone plays well under its neighbours', its energy low or its read soft, names its own
         #  RMS, `level`, the limiter still holding its peaks at -1.5)
-        lv = -17 if v.get('chant') else v.get('level', -16)
+        lv = -17 if v.get('chant') else v.get('level', -18 if lid in WALL else -16)
+        if lid in WALL:
+            q = os.path.join(TMP, 'wall_%s.wav' % lid); run('ffmpeg', '-v', 'error', '-y', '-i', p, '-af', WALLBAND, '-ar', '48000', '-ac', '1', q); p = q; cut.append('heard through a wall: under 1,000 Hz')
         w = os.path.join(TMP, 'w_%s.wav' % lid); run('python3', LEVEL, p, w, str(lv))
         L = enc_flat(lid, w); how = 'chant, RMS %d' % lv if v.get('chant') else 'cast, RMS %g' % lv
         if lid in PHONE:
