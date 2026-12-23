@@ -1260,7 +1260,7 @@
     function picGlimpse(n, T) {
       const ry = yaw.rotation.y, p = pitch.rotation.x, fx = -Math.sin(ry) * Math.cos(p), fz = -Math.cos(ry) * Math.cos(p);
       const home = [yaw.position.x, yaw.position.y, yaw.position.z], homeAt = [home[0] + fx * 4, home[1] + Math.sin(p) * 4, home[2] + fz * 4];
-      const was = lookName, dz6 = FL9.z + doorZ(B916);
+      const was = lookName; let day = false;                          // (`day`: its picture is a place by daylight: GRADES.VISIONDAY)
       const ends = [keyAt(T.back, 'home', home, homeAt, { cut: true, fp: 72, fd: 72 }), keyAt(T.end, 'home', home, homeAt, { fp: 72, fd: 72 })];
       /* (R54 and R57: "the glimpse grows out of it in the same move") HIS EYES DRAWN TO THE THING THAT SHIMMERS: from where he
          stands, a slow push toward it (a third of the way, never nearer than 0.8 m), the lens closing on it, and the white rises
@@ -1269,7 +1269,7 @@
       const itemAt = G ? [G.p.x, G.y, G.p.z] : homeAt;
       const pushEye = G ? (() => { const dx = G.p.x - home[0], dz = G.p.z - home[2], L = Math.hypot(dx, dz) || 1, m = Math.max(0, Math.min(L * 0.33, L - 0.8));
         return [home[0] + dx / L * m, home[1] - 0.06, home[2] + dz / L * m]; })() : home;
-      let keys = [keyAt(0, 'home', home, homeAt, { fp: 72, fd: 72 }), keyAt(T.vis - 0.01, 'push', pushEye, itemAt, { fp: 46, fd: 40 })], look = 'HALL', onFrame = null, post = null, day = false;
+      let keys = [keyAt(0, 'home', home, homeAt, { fp: 72, fd: 72 }), keyAt(T.vis - 0.01, 'push', pushEye, itemAt, { fp: 46, fd: 40 })], look = 'HALL', onFrame = null, post = null;
       if (n === 1) {
         /* (23 Dec 2026, "the visions filmed like the rest", R33, R85, R89: each was one plain shot of 3.4 s) THREE PICTURES, cut on the vision's own blinks (T.m1, T.m2). What this one shows is
            what the fourth ending's corridor does (T.out there): his own door opening, and her standing alone in the hall. First the carpet from a run's height, the wall lamps going out

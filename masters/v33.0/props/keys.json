@@ -196,5 +196,17 @@
   "key": "w55shrine",
   "file": "w55shrine.glb",
   "note": "a Thai spirit house on its post for the foot of the wrapped tree on the far kerb, made his way (props/make.sh)"
+ },
+ {
+  "group": "the street's own things, made his way (23 Dec 2026, R153)",
+  "key": "w55cartup",
+  "file": "w55cartup.glb",
+  "note": "the noodle cart seen from a room, 894 triangles (tools/farbody.cjs assets/w55foodcart.glb <out> 900 0.12 --smooth)"
+ },
+ {
+  "group": "the street's own things, made his way (23 Dec 2026, R153)",
+  "key": "w55motoup",
+  "file": "w55motoup.glb",
+  "note": "the parked motorbike seen from a room, 1,482 triangles (tools/farbody.cjs assets/e4moto.glb <out> 1500 0.12 --smooth)"
  }
 ]

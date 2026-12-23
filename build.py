@@ -1112,11 +1112,16 @@ ASSETS = {
     'p55cheryl':    ('assets/p55cheryl.glb', True, False),     # Cheryl, his friend on the trip, about 30 (NEW): her NEAR body, Meshy's own remesh at 40,000 laid on her own rig (tools/riglod.mjs; NO finger bones), with Meshy's own takes on her own rig (people.sh: every candidate, to be measured, then the picked ones)
     'p55cherylh':   ('assets/p55cherylh.glb', True, False),     # Cheryl's FULL body: the generator's own model (every triangle, 300,000) on her rig, her paint mended (people/RECORD.md), drawn within 2.2 m and in close shots; bound at run time to the near body's bones by name (people.sh)
     'p55clerk':     ('assets/p55clerk.glb', True, False),     # the night clerk: e4devg's NEAR body (met twice as a face in a crowd: the Wai Kru, e4c3; the coffee shop's drinks stall, e5c2) in the hotel's uniform, his white polo navy with a gold collar and cuffs, his trousers charcoal, every fold kept (people/clerk.sh); drawn at every distance from this one file
-    'p55walkc':     ('assets/p55walkc.glb', True, False),     # the young man with the sling bag (e4devc's NEAR body, e4c3, its takes only read) with Ton's Walking (e4c3) laid on it in world space, bone by bone (people/walkers.sh): he walks the Bangkok street's far pavement in the opening, 15 m and more from every lens; his lighter body e4devcm is what is drawn
-    'p55walkf':     ('assets/p55walkf.glb', True, False),     # the young woman in the white blouse (e4devf's NEAR body, e4c3, its takes only read) with Pim's Walking (e5c3, Meshy's own woman's walk) laid on it (people/walkers.sh): she walks the far pavement beyond the porch in the opening; her lighter body e4devfm is what is drawn
     'p55zav':       ('assets/p55zav.glb', True, False),     # Zavier's NEAR body for the finale's films (R73): episode 4 chapter 5's own (p5zavier) with the takes the films use, the library's laid on his rig
     'p55zavh':      ('assets/p55zavh.glb', True, False),     # Zavier's FULL body (p5zavierh) in three pieces: the rest, his face with eleven shapes, his mouth and lashes (tools/face); bound to the near body's bones by name
     'p55drv':       ('assets/p55drv.glb', True, False),     # the taxi's driver seated: episode 4 chapter 3's devotee H (e4devh) with the library's Sitting_Answering_Questions laid on his rig
+    'p55sta':       ('assets/p55sta.glb', True, False),     # the takes alone (no body: tools/takesonly.mjs) laid on the Wai Kru crowd's e4deva for the Bangkok street (people/street.sh): standing, walking, talking, selling, sitting
+    'p55stb':       ('assets/p55stb.glb', True, False),     # the takes alone (no body: tools/takesonly.mjs) laid on the Wai Kru crowd's e4devb for the Bangkok street (people/street.sh): standing, walking, talking, selling, sitting
+    'p55stc':       ('assets/p55stc.glb', True, False),     # the takes alone (no body: tools/takesonly.mjs) laid on the Wai Kru crowd's e4devc for the Bangkok street (people/street.sh): standing, walking, talking, selling, sitting
+    'p55std':       ('assets/p55std.glb', True, False),     # the takes alone (no body: tools/takesonly.mjs) laid on the Wai Kru crowd's e4devd for the Bangkok street (people/street.sh): standing, walking, talking, selling, sitting
+    'p55ste':       ('assets/p55ste.glb', True, False),     # the takes alone (no body: tools/takesonly.mjs) laid on the Wai Kru crowd's e4deve for the Bangkok street (people/street.sh): standing, walking, talking, selling, sitting
+    'p55stf':       ('assets/p55stf.glb', True, False),     # the takes alone (no body: tools/takesonly.mjs) laid on the Wai Kru crowd's e4devf for the Bangkok street (people/street.sh): standing, walking, talking, selling, sitting
+    'p55stg':       ('assets/p55stg.glb', True, False),     # the takes alone (no body: tools/takesonly.mjs) laid on the Wai Kru crowd's e4devg for the Bangkok street (people/street.sh): standing, walking, talking, selling, sitting
     # e5c5 (props): the rooms' things, made his way (18 Dec 2026)
     'w55bed':       ('assets/w55bed.glb', True, False),     # the hotel's double bed (both rooms), Meshy 60,000
     'w55chair':     ('assets/w55chair.glb', True, False),     # the armchair by the window (both rooms), Meshy 40,000
@@ -1154,6 +1159,11 @@ ASSETS = {
     'w55mstand':    ('assets/w55mstand.glb', True, False),     # a motorbike taxi stand with nobody at it: a tarpaulin roof, a bench, three vests, two helmets, a blank board (two levels)
     'w55carup':     ('assets/w55carup.glb', True, False),     # a car's body for the road seen from a room: the game's own far sedan cut to 898 triangles, its paint as vertex colours (tools/farbody.cjs)
     'w55suvup':     ('assets/w55suvup.glb', True, False),     # the same of the game's far SUV, 893 triangles
+    'w55cuts':      ('assets/w55cuts.glb', True, False),     # lighter levels of the street's and the lobby's models, and of the two full bodies for the soft focus's depth, as index lists over their own vertices (tools/cutlists.mjs)
+    'w55road':      ('assets/w55road.webp', True, False),     # the road's words on one sheet: the green direction board, the crossings' blue street name plates, the hotel's blade sign: plain names of real Bangkok roads, no emblem (props/road.py)
+    'w55shrine':    ('assets/w55shrine.glb', True, False),     # a Thai spirit house on its post for the foot of the wrapped tree on the far kerb, made his way (props/make.sh)
+    'w55cartup':    ('assets/w55cartup.glb', True, False),     # the noodle cart seen from a room, 894 triangles (tools/farbody.cjs assets/w55foodcart.glb <out> 900 0.12 --smooth)
+    'w55motoup':    ('assets/w55motoup.glb', True, False),     # the parked motorbike seen from a room, 1,482 triangles (tools/farbody.cjs assets/e4moto.glb <out> 1500 0.12 --smooth)
     # <<< e5c5 keys: the rows end <<<
     'e4buddha':     ('assets/e4buddha.glb', True, False),     # e4c1 v24.14: Chad's seated Buddha — "Yoga - Buddha" by T.Koeniger (Sketchfab, CC-BY-4.0), 0.32 m, 112k -> 50k triangles, base colour JPEG 2048 (tools/prepstatic.mjs), on the altar's top tier
     # e3c2 v19.6: the evening chant's crowd is Chad's congregation — his four
@@ -1355,11 +1365,12 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            'w54sky', 'w54tree', 'w54treefar', 'w54bush',
            # <<< e5c4 keys <<<
            # >>> e5c5 keys (masters/v33.0/keys.py) >>>
-           'p55cheryl', 'p55cherylh', 'p55clerk', 'p55walkc', 'p55walkf', 'p55zav', 'p55zavh', 'p55drv', 'w55bed',
-           'w55chair', 'w55case', 'w55bag', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9', 'w55city12', 'w55signs',
-           'w55trolley', 'w55plant', 'w55painting', 'w55sofa', 'w55foodcart', 'w55taxi', 'w55shopfronts',
-           'w55shopsigns', 'w55neon', 'w55plate', 'w55cab', 'w55tuk', 'w55bus', 'w55grill', 'w55fruit', 'w55wires',
-           'w55trash', 'w55mstand', 'w55carup', 'w55suvup',
+           'p55cheryl', 'p55cherylh', 'p55clerk', 'p55zav', 'p55zavh', 'p55drv', 'p55sta', 'p55stb', 'p55stc',
+           'p55std', 'p55ste', 'p55stf', 'p55stg', 'w55bed', 'w55chair', 'w55case', 'w55bag', 'w55slip', 'w55mbag',
+           'w55kettle', 'w55city9', 'w55city12', 'w55signs', 'w55trolley', 'w55plant', 'w55painting', 'w55sofa',
+           'w55foodcart', 'w55taxi', 'w55shopfronts', 'w55shopsigns', 'w55neon', 'w55plate', 'w55cab', 'w55tuk',
+           'w55bus', 'w55grill', 'w55fruit', 'w55wires', 'w55trash', 'w55mstand', 'w55carup', 'w55suvup', 'w55cuts',
+           'w55road', 'w55shrine', 'w55cartup', 'w55motoup',
            # <<< e5c5 keys <<<
            }   # v16.6: episode 3's too — the single-file build carries episode 1 alone (and v24.0: episode 4's)
 HOSTED_ONLY |= E2_ONLY
