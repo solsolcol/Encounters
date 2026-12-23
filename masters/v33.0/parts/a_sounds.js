@@ -25,6 +25,9 @@
     /* (R52, 21 Dec 2026) her landing on the carpet when her fall is not caught */
     'u55thud',
     /* (R72, 22 Dec 2026) the pink taxi going by the lens on the wet road, the film's first picture */
-    'u55carby'
+    'u55carby',
+    /* (R153 and R159, 23 Dec 2026) the opening's street heard as it is now seen: a city bus and a tuk-tuk down the cab's right side, a car across behind the lens, a grill's sizzle and
+       the noodle tables' low talk as the lens goes by them (masters/v33.0/sound/street/make.py) */
+    'u55buspass', 'u55tukpass', 'u55carfar', 'u55grill', 'u55stall'
   ];
   const SND55 = new Set(U55_SOUNDS);

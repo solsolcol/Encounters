@@ -763,5 +763,50 @@
   "where": "her suitcase rolling behind her (R108 and R113 of the finale: she walks with it, its wheels heard on the porch's stone, the lobby's floor and the corridor); three takes, prompt_influence 0.35",
   "hit": 1.01,
   "why": "a: 91 % where a phone plays, loudest 50 ms -35.6 dBFS (others, phone/loudest: b 0.87/-36.0, c 0.89/-37.8)"
+ },
+ "u55buspass": {
+  "kind": "fx",
+  "take": "u55buspass_b",
+  "where": "the opening's street (R153, R159): the city bus passing the cab on its right, 12 m off, heard from inside it",
+  "hit": 2.4,
+  "hand": true,
+  "made": "masters/v33.0/sound/street/make.py",
+  "why": "b: its swell is the broader (half its loudness 0.8 s before and 1.2 s after, a 0.6 and 0.6: the bus is 12 m off at 15 m a second), 44 % over 300 Hz (a 42)"
+ },
+ "u55tukpass": {
+  "kind": "fx",
+  "take": "u55tukpass_d",
+  "where": "the opening's street (R153, R159): the tuk-tuk after the bus, 17 m off on the right, heard from inside the cab",
+  "hit": 2.2,
+  "hand": true,
+  "made": "masters/v33.0/sound/street/make.py",
+  "why": "d: the strongest putter of five (its loudness beats 18 times a second at 10.7 times the noise round it; a 2.9, b 5.4, c 4.2, e 4.9) and the broadest pass; its note sits at 150 to 300 Hz, so an open exhaust's harmonics are laid in over it (blat)"
+ },
+ "u55carfar": {
+  "kind": "fx",
+  "take": "u55carby_a",
+  "where": "the opening's street (R153, R159): a car crossing on the wet road, right to left: the pale one the other way, the dark one behind the lens at the hotel",
+  "hit": 1.9,
+  "hand": true,
+  "made": "masters/v33.0/sound/street/make.py",
+  "why": "a: of the opening taxi's own four takes (22 Dec) the smoothest swell; no new take made"
+ },
+ "u55grill": {
+  "kind": "fx",
+  "take": "u55grill_b",
+  "where": "the opening's street (R153, R159): the grill's sizzle going by behind the lens, left to right, 2.1 m off",
+  "hit": 2.55,
+  "hand": true,
+  "made": "masters/v33.0/sound/street/make.py",
+  "why": "b: 64 % over 300 Hz (a 28), its first seven seconds all sizzle (the tongs strike after); no word heard in it"
+ },
+ "u55stall": {
+  "kind": "fx",
+  "take": "u55stall_a",
+  "where": "the opening's street (R153, R159): the noodle tables on the left as the film opens, low talk and spoons",
+  "hit": 6.95,
+  "hand": true,
+  "made": "masters/v33.0/sound/street/make.py",
+  "why": "a: the fuller (its talk -46 to -50 dBFS, b -49 to -52), 56 % over 300 Hz (b 43); the transcriber writes nothing from either"
  }
 }

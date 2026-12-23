@@ -511,5 +511,50 @@
   "family": "fx",
   "where": "her suitcase rolling behind her (R108 and R113 of the finale: she walks with it, its wheels heard on the porch's stone, the lobby's floor and the corridor); three takes, prompt_influence 0.35",
   "prompt": "A small hard-shell cabin suitcase pulled along on two plastic wheels at a slow walking pace over a polished stone hotel lobby floor, one steady soft low rolling hum with a light click at each tile joint, close, quiet lobby at night, no voices, no music"
+ },
+ {
+  "name": "u55buspass",
+  "secs": 8.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the opening (R153, R159): the city bus going by down the cab's right side",
+  "prompt": "An old diesel city bus drives past on a wet road at night, heard from the pavement ten metres away: its big engine roars and labours in gear, loose panels and window frames rattle, heavy tyres hiss through water, then it draws away down the street and fades. One single pass, real field recording, no horn, no voices, no music.",
+  "model": "eleven_text_to_sound_v3",
+  "prompt_influence": 0.45
+ },
+ {
+  "name": "u55tukpass",
+  "secs": 6.0,
+  "loop": false,
+  "takes": 5,
+  "family": "fx",
+  "where": "the opening (R153, R159): the tuk-tuk after it (takes a, b these words; c, d, e the second words, 7 s, influence 0.6)",
+  "prompt": "A Bangkok tuk-tuk, a three-wheeled auto rickshaw, speeds past on a wet city road at night: the loud rattling putter of its small two-stroke engine rises quickly, buzzes by, pops once as it changes gear and fades away down the street. One single pass, real field recording, no horn, no voices, no music.",
+  "model": "eleven_text_to_sound_v3",
+  "prompt_influence": 0.45,
+  "prompt2": "Close street recording of a Thai tuk-tuk driving past at night: a raspy two-stroke engine with an open exhaust, fast blatting tuk-tuk-tuk-tuk putter, tinny body rattling, loud in the mid range, coming from far off, buzzing right by, the pitch dropping as it goes away. One vehicle only, no horn, no voices, no music."
+ },
+ {
+  "name": "u55grill",
+  "secs": 10.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the opening (R153, R159): the grill stall the cab creeps past in the jam",
+  "prompt": "Pork skewers grilling over hot charcoal at a night street stall, heard from one metre: a steady sizzle, fat dripping and spitting on the coals, a hand fan flapping now and then, tongs clicking once or twice on the metal grate. Close real field recording, no voices, no music, no traffic.",
+  "model": "eleven_text_to_sound_v3",
+  "prompt_influence": 0.45
+ },
+ {
+  "name": "u55stall",
+  "secs": 14.0,
+  "loop": false,
+  "takes": 2,
+  "family": "fx",
+  "where": "the opening (R153, R159): the noodle tables as the film opens",
+  "prompt": "A small street food stall late at night, heard from four metres: five or six people eating at metal tables, spoons tapping china bowls, a ladle in a soup pot, a plastic stool scraping, very low murmured talk with no clear words, one soft laugh. Real field recording, no music, no traffic.",
+  "model": "eleven_text_to_sound_v3",
+  "prompt_influence": 0.45
  }
 ]

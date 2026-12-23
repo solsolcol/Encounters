@@ -171,6 +171,7 @@ for n, o in PICKS.items():
     if only and n not in only: continue
     if n.startswith('_') or o.get('kind') == 'notmade': continue   # (v30.0: the voices' record and the sounds not made)
     if o.get('retired') and not only: continue                    # (a retired sound is not made again unless named)
+    if o.get('made'): continue                                     # (R159, 23 Dec 2026: a row that names its own maker, street/make.py, echo/make.py, is made there, never here)
     k = o['kind']; src = (os.path.join(R, 'raw', o['take'] + '.mp3') if os.path.exists(os.path.join(R, 'raw', o['take'] + '.mp3')) else os.path.join(os.environ.get('RAW', ''), o['take'] + '.mp3')) if o.get('take') else None
     af = o.get('af'); fc = HARM if o.get('harm') else o.get('fc')   # (R24: an effect or loop may name its own graph, its `fc`)
     if o.get('tail'):   # (v29.0) a take that ends on its own sound: its last `tail` s faded out (an end on signal is refused, v25.5)

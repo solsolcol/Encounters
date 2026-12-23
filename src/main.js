@@ -22531,6 +22531,11 @@ const STING_SAMPLE = {
   u55mxhigh: ['u55mxhigh', 1],      // stem, 34.42 s, cue ~1: THE EXCHANGE: his answer, the high white pad, up as the voice in his mouth answers (a loop)
   u55passby: ['u55passby', 1],      // fx, 5.89 s, cue ~0.8: the hotel at one in the morning (R33's E3): two guests passing outside his door with a suitcase, heard through it (the chapter clock); its hit at 3.65 s
   u55carby: ['u55carby', 1],      // fx, 4.38 s, cue ~0.9: the opening's first picture (R72): the pink taxi goes by the lens on the wet road; it passes at 1.25 s
+  u55buspass: ['u55buspass', 1],    // fx, 5.00 s, cue ~0.7: the opening's street (R153, R159): the city bus going by down the cab's right side, heard from inside it; it passes at 2.4 s
+  u55tukpass: ['u55tukpass', 1],    // fx, 3.70 s, cue ~0.7: the opening's street: the tuk-tuk after the bus, on the right; it passes at 2.2 s
+  u55carfar: ['u55carfar', 1],      // fx, 4.40 s, cue ~0.6: the opening's street: a car across on the wet road, right to left; it passes at 1.9 s
+  u55grill: ['u55grill', 1],        // fx, 5.40 s, cue ~0.95: the opening's street: a grill's sizzle going by behind the lens, left to right; nearest at 2.55 s
+  u55stall: ['u55stall', 1],        // fx, 7.90 s, cue ~0.6: the opening's street: the noodle tables on the left as the film opens, low talk (no words) and spoons; nearest at 6.95 s
   u55phone: ['u55phone', 1],        // fx, 1.49 s, cue ~0.8: her message comes (ending D); its hit at 0.83 s
   u55plane: ['u55plane', 1],        // fx, 8.11 s, cue ~0.8: a plane high over the city (the chapter clock); its hit at 2.17 s
   u55quick: ['u55quick', 1],        // fx, 1.21 s, cue ~0.8: a quick moment's mark appears; its hit at 0.25 s
