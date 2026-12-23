@@ -19,6 +19,11 @@
 # SINCE R140 AND R141, the same day ("I think his eyelid edge can have some shading just a little more"; "At the top of his eyes"): a soft shade along the upper lid's own edge,
 # on the lid's skin (TALLLID 0.28 of its light at the edge, a third of that a millimetre above it, gone by two: eyetall.py says why there and not under the edge), the shade under the edge and the
 # line of the lashes' roots each a step stronger (TALLSHADE 0.26 to 0.40, LASHLINE 1.3 to 1.4, LASHLA 0.9 to 0.95): TALLX and LASHX below.
+# SINCE R142 AND R143, the same day (of his whole face in build 164's pictures: "The eyes dont look right it looks weird"; "The shading needs to be abit more, and i think the
+# eyes need to be expanded horizontally by a little bit too"): EACH OPEN EYE IS 2.8 mm WIDER, 1.7 at its outer corner and 1.1 at its inner (TALLWIDE, TALLWIDEIN: measured, an eye
+# painted 19.3 mm wide round a 12.3 mm iris read round once it was 8.4 high; 22.0 now), the white and both lids drawn out, the iris untouched; and the shades a step stronger (the
+# lid's own 0.28 to 0.40 of its light at the edge, a third of that 1.25 mm above it; under the edge 0.40 to 0.44; the lower line 0.2 to 0.24). Seen in the game beside build 164's
+# and beside a smaller and a larger step (A: 2.0 mm, B: this, C: 3.7 mm) close up and as a whole face before it was taken.
 # What the eyes are and why: docs/research/V33.0-EYELIDS.md. Tools' homes on this machine: Blender's python /home/user/bpyenv, MediaPipe's /home/user/mpenv, node's /home/user/deps.
 # WHAT IT STARTS FROM, in masters/v33.0/src/people/face-<who>/ (sources: not in git; on the sources branch): the body WITHOUT a face (clerk: plain.glb, his file as clerk.sh
 # writes it, written plain; cheryl and zavier: body.glb), and for zavier far-before.glb, his far body as it was before any of this. The arrays, the points and the sheet as
@@ -29,7 +34,7 @@ DEL=0; FLAT=0; FAR=; TALL=; LASHX=; TALLX=
 case "$1" in
   clerk)  OUT=assets/p55clerk.glb;   SC=0.86; LASH=0.42;;
   cheryl) OUT=assets/p55cherylh.glb; SC=0.81; LASH=1;;
-  zavier) OUT=assets/p55zavh.glb;    SC=0.87; LASH=0.6; DEL=1.0; FLAT=0.8; FAR=assets/p55zav.glb; TALL=1.8; LASHX="LASHN=2.2 LASHW=1.5 LASHA=0.62 LASHLINE=1.4 LASHLA=0.95 LASHENDS=0.10"; TALLX="TALLLID=0.28 TALLLIDR=1.0 TALLSHADE=0.40 TALLREACH=0.9";;
+  zavier) OUT=assets/p55zavh.glb;    SC=0.87; LASH=0.6; DEL=1.0; FLAT=0.8; FAR=assets/p55zav.glb; TALL=1.8; LASHX="LASHN=2.2 LASHW=1.5 LASHA=0.62 LASHLINE=1.4 LASHLA=0.95 LASHENDS=0.10"; TALLX="TALLLID=0.40 TALLLIDR=1.25 TALLSHADE=0.44 TALLREACH=0.9 TALLLOW=0.24 TALLWIDE=1.7 TALLWIDEIN=1.1";;
   *) echo "who? (clerk, cheryl, zavier)"; exit 1;; esac
 F=$ROOT/masters/v33.0/src/people/face-$1; mkdir -p "$F"; cp tools/glbplain.mjs "$T/facepack.mjs" "$T/glbset.mjs" "$ND/"
 if [ -f "$F/body.glb" ]; then BODY=$F/body.glb; else BODY=$F/plain.glb; fi

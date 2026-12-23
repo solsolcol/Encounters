@@ -24,12 +24,23 @@
 #     ALONG THE UPPER LID'S OWN EDGE, ON THE LID'S SKIN (R140, R141: "his eyelid edge can have some shading just a little more", "At the top of his eyes"): a soft shade,
 #     TALLLID of the skin's light taken at the edge, a third of that TALLLIDR mm above it and gone by twice that, nothing of it at either corner. (The shade UNDER the edge lies on the dark top of the iris and
 #     under the lashes' own line: measured in a flat picture, making it half again as strong changed nothing that is seen. What reads as the lid's edge is the skin beside it.)
-#   env: TALLSHADE (0.26) TALLREACH mm (0.75: how far under the edge the top shade runs before it is a third of itself) TALLLID (0: none) TALLLIDR mm (1.0: where it is a third of itself) TALLLOW (0.2) TALLBAND mm (1.8) TALLRUN mm (2.0) TALLFOOT mm (0.7) TALLCHECK=1 (more of the measures printed)
+#     THE EYE MADE WIDER (R143, the same day, of his whole face: "The eyes dont look right it looks weird"; "i think the eyes need to be expanded horizontally by a little bit too").
+#     MEASURED FIRST: each eye is painted 19.3 mm wide from the white's one tip to the other, round an iris 12.3 mm across: the iris fills 64 % of it, where a real eye's fills about
+#     half (27 to 28 mm from corner to corner, 4 of them the pink corner by the nose, an iris of 11.7), and it was made 8.4 mm high for R136 and no wider, so it read round. The inner
+#     corners stand 39.9 mm apart, two of these eyes' widths; a real face's stand about one and a third. Past both corners the skin runs on smoothly (measured along each corner's own
+#     row: no ledge there, the face falls away to the temple and into the hollow by the nose), so the paint may be laid further out.
+#     WHAT IT DOES: when the eye is otherwise finished, its paint is DRAWN OUT SIDEWAYS, straight on: nothing of the iris moves (the stretch begins 0.3 mm outside it on each side);
+#     from there the white, both lids' edges, their shades and the corner go out, a little at first and by TALLWIDE mm at the outer corner (TALLWIDEIN at the inner), almost evenly
+#     (the white is drawn out, never the iris); the skin past each corner makes room over the next 5 times as far, so nothing there is pressed by more than three tenths; and over
+#     and under the eye the move runs out to nothing within TALLWFALL mm, so the brow and the cheek stay where they are. The tool's points for the eye's corners and both lids go
+#     out with the paint (out <lm3d>), so facerig.py finds the lids, the lashes and the look's slide on the wider eye. Nothing of the shape is moved for it.
+#   env: TALLWIDE mm (0: none; the outer corner) TALLWIDEIN mm (0; the inner corner) TALLWFALL mm (4.5) TALLSHADE (0.26) TALLREACH mm (0.75: how far under the edge the top shade runs before it is a third of itself) TALLLID (0: none) TALLLIDR mm (1.0: where it is a third of itself) TALLLOW (0.2) TALLBAND mm (1.8) TALLRUN mm (2.0) TALLFOOT mm (0.7) TALLCHECK=1 (more of the measures printed)
 import sys, os, numpy as np, cv2
 from scipy import ndimage as ndi
 from scipy.optimize import least_squares
 D = np.load(sys.argv[1], allow_pickle=True); LM = np.load(sys.argv[2]).copy(); tex = cv2.imread(sys.argv[3]).astype(np.float32); SC = float(sys.argv[7]); LIFT = float(sys.argv[8]) / 1000; dbg = sys.argv[9] if len(sys.argv) > 9 else None
 STOP = float(os.environ.get('TALLSHADE', '0.26')); SLOW = float(os.environ.get('TALLLOW', '0.2')); BAND = float(os.environ.get('TALLBAND', '1.8')) / 1000
+WIDEO = float(os.environ.get('TALLWIDE', '0')) / 1000; WIDEI = float(os.environ.get('TALLWIDEIN', '0')) / 1000; WFALL = float(os.environ.get('TALLWFALL', '4.5')) / 1000
 REACH = float(os.environ.get('TALLREACH', '0.75')) / 1000; LIDK = float(os.environ.get('TALLLID', '0')); LIDR = float(os.environ.get('TALLLIDR', '1.0')) / 1000; RUN = float(os.environ.get('TALLRUN', '2.0')) / 1000; FOOT = float(os.environ.get('TALLFOOT', '0.7')) / 1000; CHK = bool(os.environ.get('TALLCHECK'))
 P = SC * (D['pos'].astype(float) + np.array([0, 1, 0])); ix = D['ix']; uv = D['uv'].astype(float); H, W = tex.shape[:2]; PX = 0.00006
 smo = lambda u: (lambda c: c * c * (3 - 2 * c))(np.clip(u, 0, 1)); mm = lambda v: round(float(v) * 1000, 2)
@@ -89,8 +100,14 @@ def measure(e, E):
     cc = int(np.clip((cx - X0) / PX, 0, nw - 1)); B0 = B; B = B2; M = dict(B0=B0, E=E, e=e, img=img, zb=zb, seen=seen, gxs=gxs, gys=gys, GX=GX, GY=GY, rgb=rgb, lum=lum, mx_=mx_, mn_=mn_, comp=comp, R=R, B=B, ia=ia, ib=ib, xa=xa, xb=xb, okc=okc, ic=ic, r0=r0, cx=cx, cy=cy, rI=rI, pts=q, irisM=irisM,
         T=T, X0=X0, Y1=Y1, nw=nw, nh=nh, zf=zf, cc=cc, h=float(R[cc] - B[cc]), din=float((xb - cx) if E['inner'] > 0 else (cx - xa)))
     print('eye', e, ': painted', mm(xb - xa), 'mm wide,', mm(M['h']), 'high at its iris (the lower lid\'s line carried', mm((B - B0).max()), 'mm over a dip); the iris by its rim (', len(q), 'of', len(pts), 'points,', how, '): radius', mm(rI), ', misfit', mm(fit), '; its centre', mm(cx - ic[0]), mm(cy - ic[1]), 'mm from the tool\'s,', mm(M['din']), 'from the inner corner; shown from', mm(B[cc] - cy), 'to', mm(R[cc] - cy), ':', round(M['h'] / (2 * rI) * 100), '% of it')
+    if CHK:                                             # (R143) what lies at each corner: the painted corner against the tool's, and the skin's height along the corner's own row, from 4 mm inside it to 6 mm past it, against the plate 2 mm inside
+        for nm_, xc_, sg_, ci_ in (('its low-x corner', xa, -1, ia), ('its high-x corner', xb, 1, ib)):
+            yc_ = 0.5 * (R[ci_] + B[ci_]); jr = int(np.clip((Y1 - yc_) / PX, 0, nh - 1)); col = lambda x_: int(np.clip((x_ - X0) / PX, 0, nw - 1)); z0_ = zb[jr, col(xc_ - sg_ * 0.002)]
+            print('   ', nm_, ('(inner)' if sg_ == E['inner'] else '(outer)'), 'at x', mm(xc_), ', the tool\'s', mm(x0 if sg_ < 0 else x1), '(', mm(abs((x0 if sg_ < 0 else x1) - xc_)), 'mm further out ); skin height past it, mm out : mm forward of the plate:',
+                  ' '.join('%.1f:%.2f' % (d_ * 1000, (zb[jr, col(xc_ + sg_ * d_)] - z0_) * 1000) for d_ in np.arange(-0.004, 0.0061, 0.001)))
     return M
 MS = [measure(e, E) for e, E in enumerate(EY)]
+if os.environ.get('TALLMEASURE'): sys.exit(0)
 # ONE MEASURE FOR BOTH
 Ht = float(np.mean([M['h'] for M in MS])) + LIFT; rs = float(np.mean([M['rI'] for M in MS])); din = float(np.mean([M['din'] for M in MS]))
 print('both eyes to one measure:', mm(Ht), 'mm high at the iris; the iris', mm(2 * rs), 'mm across, its foot', mm(FOOT), 'under the lower lid, its top', mm(2 * rs - Ht - FOOT), 'under the upper,', mm(din), 'from the inner corner')
@@ -145,6 +162,28 @@ def paint(M):
     # (R140, R141) the soft shade along the upper lid's edge, on the lid's own skin: full at the edge, a third of itself LIDR above it, faded out toward both corners
     if LIDK > 0:
         ku = LIDK * np.exp(-(np.clip(GY - R2g, 0, None) / LIDR) ** 1.5) * (GY >= R2g) * smo(np.minimum(uu, 1 - uu) / 0.14)[None, :] * ((GX >= xa) & (GX <= xb)); out = out * (1 - ku[..., None])
+    # (R143) THE EYE MADE WIDER: the finished paint drawn out sideways past both corners (the head of this file says what was measured and how it goes)
+    wide = None
+    if WIDEO > 0 or WIDEI > 0:
+        dLo, dHi = (WIDEO, WIDEI) if E['inner'] > 0 else (WIDEI, WIDEO); aLo, aHi = nx - rs - 0.0003, nx + rs + 0.0003
+        def one(s_, c_, d_, room):                      # how far the paint s_ metres out from the iris's side goes: c_ the corner's own distance, d_ what the corner goes out by
+            if d_ <= 0: return np.zeros_like(s_)
+            run = min(max(0.004, 5 * d_), room - c_ - 0.0015); t_ = np.clip(s_ / c_, 0, 1)
+            return d_ * np.where(s_ <= c_, t_ ** 1.25, np.where(s_ <= c_ + 0.0005, 1.0, 1 - smo((s_ - c_ - 0.0005) / run)))
+        dispx = lambda x_: one(x_ - aHi, xb - aHi, dHi, gxs[-1] - aHi) - one(aLo - x_, aLo - xa, dLo, aLo - gxs[0])
+        yLo, yHi = float(B.min()) - 0.0015, float(R2.max()) + 0.0015; rowk = lambda y_: smo((y_ - (yLo - WFALL)) / WFALL) * smo(((yHi + WFALL) - y_) / WFALL)
+        Dx = dispx(gxs); wy = rowk(gys); mapx = np.empty((nh, nw), np.float32)
+        for j in range(nh):
+            xp = gxs + Dx * wy[j]; assert (np.diff(xp) > 0).all(), 'the stretch folds the paint over itself'
+            mapx[j] = (np.interp(gxs, xp, gxs) - X0) / PX - 0.5
+        mapy = np.broadcast_to(np.arange(nh, dtype=np.float32)[:, None], (nh, nw)).copy(); unw = out
+        out = cv2.remap(out.astype(np.float32), mapx, mapy, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE); out = np.where(seen[..., None], out, unw)
+        wide = lambda x_, y_: x_ + dispx(np.asarray(x_, float)) * rowk(np.asarray(y_, float))
+        ncomp = cv2.remap(comp.astype(np.float32), mapx, mapy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0) > 0.5; okn = ncomp.sum(0) * PX > 0.0006; cn = np.where(okn)[0]
+        # (what the wider eye's paint now lies on: the skin's height in the new strip against the eye's own plate carried out, a smooth surface through the old eye's skin)
+        core = ndi.binary_erosion(comp, disk(0.5)); Mq = lambda m_: np.stack([np.ones(int(m_.sum())), GX[m_] - cx, GY[m_] - cy, (GX[m_] - cx) ** 2, (GY[m_] - cy) ** 2, (GX[m_] - cx) * (GY[m_] - cy)], 1)
+        cq, *_ = np.linalg.lstsq(Mq(core), zb[core], rcond=None); ring = ncomp & ~comp & seen; over_ = (zb[ring] - Mq(ring) @ cq) if ring.any() else np.zeros(1)
+        print('eye', e, ': made wider by', mm(dLo), 'mm at its low-x corner and', mm(dHi), 'at its high-x: painted', mm(gxs[cn[-1]] - gxs[cn[0]]), 'mm wide now; its new strips\' skin stands', mm(np.percentile(over_, 95)), 'mm before the eye\'s own plate carried out (95 in 100 of it under that;', mm(over_.max()), 'at the most; the plate\'s own misfit', mm(np.sqrt(np.mean((zb[core] - Mq(core) @ cq) ** 2))), ')')
     chg = (np.abs(out - img).max(2) > 0.4) & seen; soft = np.clip(cv2.GaussianBlur(ndi.binary_dilation(chg, np.ones((5, 5))).astype(np.float32), (0, 0), 1.0) * 1.6, 0, 1)
     print('eye', e, ': raised by', mm(lift.max()), 'mm; now', mm(R2[c2] - B[c2]), 'high at its iris; the iris', mm(2 * rI * sc), 'across (x', round(sc, 3), '), moved', mm(nx - cx), 'across and', mm(ny - cy), 'up: shown from', mm(B[c2] - ny), 'to', mm(R2[c2] - ny))
     if dbg:
@@ -178,6 +217,10 @@ def paint(M):
     for i_ in E['up'][1:-1]:
         x_ = LM[i_, 0]; l_ = float(np.interp(x_, gxs, lift)); LMo[i_, 1] = LM[i_, 1] + l_; jj, i2 = int(np.clip((Y1 - LMo[i_, 1]) / PX, 0, nh - 1)), int(np.clip((x_ - X0) / PX, 0, nw - 1))
         if zb[jj, i2] > -8: LMo[i_, 2] = zb[jj, i2] - float(push(np.array([x_]), np.array([LMo[i_, 1]]), np.array([zb[jj, i2]]))[0])
+    if wide is not None:                                # (R143) the corners and both lids' points go out with the paint; each takes the skin's own height where it now stands
+        for i_ in dict.fromkeys(E['up'] + E['lo']):
+            x_ = float(wide(LMo[i_, 0], LMo[i_, 1])); jj, i2 = int(np.clip((Y1 - LMo[i_, 1]) / PX, 0, nh - 1)), int(np.clip((x_ - X0) / PX, 0, nw - 1)); LMo[i_, 0] = x_
+            if zb[jj, i2] > -8: LMo[i_, 2] = zb[jj, i2] - float(push(np.array([x_]), np.array([LMo[i_, 1]]), np.array([zb[jj, i2]]))[0])
 for M in MS: paint(M)
 # the normals of what moved, from the new shape (points at one place are one point: a paint seam is not a crease)
 mv = np.abs(Pn[:, 2] - P[:, 2]) > 1e-6; nor = D['nor'].astype(np.float32).copy()
@@ -189,4 +232,4 @@ if mv.any():
     nn = acc / np.maximum(np.linalg.norm(acc, axis=1, keepdims=True), 1e-20); okv = mv[vs] & full_[g]; nor[vs[okv]] = nn[g[okv]].astype(np.float32)
     print('normals made again on', int(okv.sum()), 'points, turned by', round(float(np.degrees(np.arccos(np.clip((nor[vs[okv]] * D['nor'][vs[okv]]).sum(1), -1, 1))).max()), 0), 'degrees at the most')
 pos = D['pos'].astype(np.float64).copy(); pos[:, 2] = np.where(mv, Pn[:, 2] / SC, pos[:, 2]); np.savez_compressed(sys.argv[6], **{k_: D[k_] for k_ in D.files if k_ not in ('pos', 'nor')}, pos=pos, nor=nor.astype(np.float64))
-cv2.imwrite(sys.argv[4], np.clip(mod, 0, 255).astype(np.uint8)); np.save(sys.argv[5], LMo); print('texels touched', int(touched.sum()), '; the upper lid\'s points raised by', mm(np.abs(LMo - LM)[:, 1].max()), 'mm at the most')
+cv2.imwrite(sys.argv[4], np.clip(mod, 0, 255).astype(np.uint8)); np.save(sys.argv[5], LMo); print('texels touched', int(touched.sum()), '; the upper lid\'s points raised by', mm(np.abs(LMo - LM)[:, 1].max()), 'mm at the most' + ('' if not (WIDEO > 0 or WIDEI > 0) else ', the eyes\' points moved out by ' + str(mm(np.abs(LMo - LM)[:, 0].max())) + ' mm at the most'))
