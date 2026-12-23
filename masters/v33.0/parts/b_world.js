@@ -2493,6 +2493,11 @@
        patched with tar, puddles with the sky in them, a lamp and its pool, corrugated tin (ribbed, rusted sheet by sheet). What stands on a roof is its own shape
        (kinds 6, 7 and 9, placed below). Everything finer than a pixel gives its average (`small`, `fine`, and each lamp's own size against the pixel's), so nothing
        crawls. aCity2: the face turned to its road and the one behind it (1 to 4: +x, -x, +z, -z), whether it wears a row's paint, whether it stands on another.
+       A BLOCK'S OWN NUMBER REACHES THE SHADER EXACT (found 23 Dec 2026 in a picture enlarged eight times: lit windows were a mosaic of lit and dark pixels, some
+       whole, some dotted). Every block's look hangs on one number carried to each pixel; carried across a triangle it comes out a few hundred-millionths off, a
+       different few at each pixel, and a random number made from it (which window is lit, how bright, a shop open or shut) is a different one at each pixel. It is
+       sent as a whole number of 4096ths and read back to the nearest one. And a fine pattern (a railing's bars, a shutter's slats, a sign's letters, a louvre's
+       blades) fades out by its own fineness before a pixel is half its step wide: until then they beat against the pixels as dots.
        KEPT FROM R125's CUT, each learned from a picture: from a room nothing of it is drawn past 168 m (it is wholly haze by 165, and the far picture and the floor's lights
        stand there), and it goes into that haze wall and windows alike (a dither there showed as a screen door); a window's edge is as soft as a pixel is wide on it; a
        window's kind by its seed (a pair of narrow ones, one plain, a wide one, one over a balcony's dark band); most windows dim behind a curtain, a few bright, an unlit
@@ -2505,11 +2510,12 @@
       'float cityH(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
       'float cityV(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(cityH(i), cityH(i + vec2(1.0, 0.0)), f.x), mix(cityH(i + vec2(0.0, 1.0)), cityH(i + vec2(1.0, 1.0)), f.x), f.y); }',
       'float cityX(float v, float a, float b, float e) { return smoothstep(a - e, a + e, v) * (1.0 - smoothstep(b - e, b + e, v)); }',
+      'float cityF(float p, float n) { return 1.0 - smoothstep(0.22, 0.45, p * n); }',
       'float cityB(vec2 f, vec4 r, vec2 e) { return cityX(f.x, r.x, r.z, e.x) * cityX(f.y, r.y, r.w, e.y); }',
       'vec3 cityPaint(float s) { float k = fract(s * 41.3); vec3 c = k < 0.24 ? vec3(0.62, 0.57, 0.46) : (k < 0.46 ? vec3(0.52, 0.52, 0.50) : (k < 0.60 ? vec3(0.44, 0.54, 0.48) : (k < 0.74 ? vec3(0.60, 0.47, 0.43) : (k < 0.88 ? vec3(0.45, 0.52, 0.60) : vec3(0.68, 0.67, 0.63))))); return c * (0.7 + 0.5 * fract(s * 11.3)); }',
       'vec3 cityRow(float s) { return mix(vec3(0.17, 0.155, 0.125), mix(vec3(0.115, 0.155, 0.14), vec3(0.18, 0.125, 0.105), fract(s * 23.7)), fract(s * 13.9)); }',
       'vec3 cityShade() {',
-      '  float seed = vCityI.x, lit = vCityI.y, kind = vCityI.w;',
+      '  float seed = floor(vCityI.x * 4096.0 + 0.5) / 4096.0, lit = vCityI.y, kind = floor(vCityI.w + 0.5);',
       '  float d = distance(vCityW, cameraPosition);',
       '  if (uCityHaze.a > 0.5 && d > 168.0) discard;',
       '  float hk = mix(1.0, 0.55, clamp((vCityW.y - uCityG.x) / 180.0, 0.0, 1.0));',
@@ -2518,7 +2524,7 @@
       '  float up = uCityHaze.a * smoothstep(100.0, 165.0, d); fs = max(fs, up); fl *= 1.0 - up;',
       '  vec3 sky = citySky(vCityW);',
       '  float thing = step(5.5, kind);',
-      '  float low = exp(-max(vCityL.y, 0.0) / 11.0) * (1.0 - thing);',
+      '  float low = exp(-max(vCityL.y, 0.0) / 11.0) * (1.0 - thing) * (1.0 - step(0.5, vCityJ.w));',
       '  float wg = uCityG.y;',
       '  vec3 glow = vec3(0.070, 0.058, 0.050) * wg;',
       '  if (kind > 4.5 && kind < 5.5) {',
@@ -2534,6 +2540,13 @@
       '    vec3 tc = seed < 0.62 ? vec3(0.40, 0.42, 0.44) : (seed < 0.86 ? vec3(0.07, 0.16, 0.40) : vec3(0.05, 0.05, 0.055));',
       '    float band = seed < 0.62 ? 0.8 + 0.2 * step(0.5, fract(vCityL.y / vCityS.y * 3.0 + 0.25)) : 1.0;',
       '    return mix(tc * glow * 1.6 * rk * band + tc * hl * vec3(0.20, 0.13, 0.07) * wg * (seed < 0.62 ? 1.0 : 0.3), sky, fs);',
+      '  }',
+      '  if (vCityN.y > 0.5 && kind > 7.5 && kind < 8.5) {',
+      '    vec3 hn = normalize(vCityN); float acr = abs(hn.z) > abs(hn.x) ? vCityL.x : vCityL.z; float hp = fwidth(acr);',
+      '    float seam = mix(1.0, 0.70 + 0.30 * smoothstep(0.05, 0.12 + hp, abs(fract(acr / 0.9) - 0.5)), 1.0 - clamp((hp - 0.12) / 0.2, 0.0, 1.0));',
+      '    vec3 hc = seed < 0.4 ? vec3(0.16, 0.30, 0.25) : (seed < 0.7 ? vec3(0.20, 0.21, 0.24) : vec3(0.40, 0.19, 0.11));',
+      '    float upl = exp(-vCityL.y / max(2.0, vCityS.y * 0.4)), fk = 0.6 + 0.4 * fract(dot(hn.xz, vec2(1.7, 3.1)) + seed * 3.0);',
+      '    return mix(hc * seam * (glow * 2.2 * fk + vec3(0.30, 0.22, 0.13) * upl * wg * 0.5), sky, fs);',
       '  }',
       '  if (vCityN.y > 0.5) {',
       '    vec2 hs = vCityS.xz * 0.5, rp = vCityL.xz + hs; float rim = min(hs.x - abs(vCityL.x), hs.y - abs(vCityL.z));',
@@ -2608,7 +2621,7 @@
       '  float np = H > 40.0 ? 3.0 : (H > 26.0 ? 2.0 : 0.0);',
       '  float park = (office + condo) * step(0.5, cell.y) * (1.0 - step(np + 0.5, cell.y)) * (1.0 - step(0.5, vCityJ.w));',
       '  float corr = flats * back * (1.0 - gnd);',
-      '  float plant = step(H - fh * 1.2, y) * step(30.0, H);',
+      '  float plant = max(step(H - fh * 1.2, y) * step(30.0, H), step(60.0, H) * step(1.5, cell.y) * (1.0 - step(1.0, mod(cell.y + floor(seed * 97.0), 14.0))));',
       '  float norm = (1.0 - gnd) * (1.0 - park) * (1.0 - corr);',
       '  float win = wx * wy * norm * (1.0 - plant);',
       '  float slab = 1.0 - smoothstep(0.0, 0.05 + px.y, f.y);',
@@ -2626,7 +2639,7 @@
       '  wallc *= 1.0 - balc * norm * (1.0 - small);',
       '  float bal = condo * norm * (1.0 - small);',
       '  float rail = bal * cityX(f.y, 0.07, 0.36, ey) * cityX(f.x, 0.05, 0.95, ex);',
-      '  wallc = mix(wallc, wallc * 0.25 + paint * lightW * 0.9 * mix(0.6, 0.35 + 0.5 * step(0.5, fract(f.x * 13.0)), fine), rail * 0.75);',
+      '  wallc = mix(wallc, wallc * 0.25 + paint * lightW * 0.9 * mix(0.6, 0.35 + 0.5 * step(0.5, fract(f.x * 13.0)), fine * cityF(px.x, 13.0)), rail * 0.75);',
       '  wallc *= 1.0 + 0.5 * bal * (1.0 - smoothstep(0.05, 0.07 + px.y, f.y));',
       '  if (corr > 0.5) {',
       '    float tubeOn = step(cityH(cell * 1.9 + vec2(seed * 61.0, 4.0)), 0.72);',
@@ -2647,7 +2660,7 @@
       '    float shop = front * (1.0 - office - condo);',
       '    float sLit = step(cityH(vec2(cell.x * 1.37 + seed * 71.0, fid + 0.5)), 0.14 + 0.08 * own) * shop;',
       '    float op = cityB(f, vec4(0.07, 0.02, 0.93, 0.72), e2) * shop;',
-      '    vec3 shut = vec3(0.30, 0.31, 0.33) * lit1 * mix(1.0, 0.8 + 0.2 * step(0.5, fract(f.y * 24.0)), fine);',
+      '    vec3 shut = vec3(0.30, 0.31, 0.33) * lit1 * mix(1.0, 0.8 + 0.2 * step(0.5, fract(f.y * 24.0)), fine * cityF(px.y, 24.0));',
       '    vec3 scol = cityH(vec2(cell.x * 3.3, seed * 17.0 + 3.0)) < 0.5 ? vec3(1.0, 0.82, 0.56) : vec3(0.86, 0.95, 1.0);',
       '    wallc = mix(wallc, shut, op * (1.0 - sLit));',
       '    wallc = mix(wallc, vec3(0.0), op * sLit);',
@@ -2656,7 +2669,7 @@
       '    float fh2 = cityH(vec2(cell.x * 2.1 + 5.0, seed * 37.0 + fid));',
       '    vec3 fc = fh2 < 0.2 ? vec3(0.85, 0.12, 0.10) : (fh2 < 0.4 ? vec3(0.12, 0.3, 0.8) : (fh2 < 0.6 ? vec3(0.9, 0.75, 0.15) : (fh2 < 0.8 ? vec3(0.1, 0.55, 0.3) : vec3(0.85, 0.85, 0.8))));',
       '    float faLit = max(sLit, step(cityH(vec2(cell.x * 4.7 + 1.0, seed * 91.0 + fid)), 0.22) * shop);',
-      '    float gly = mix(1.0, 0.45 + 0.55 * step(0.42, cityH(vec2(floor(f.x * 12.0) + cell.x * 12.0, seed * 3.0))), fine * cityX(f.y, 0.81, 0.92, 0.01) * cityX(f.x, 0.14, 0.86, 0.01));',
+      '    float gly = mix(1.0, 0.45 + 0.55 * step(0.42, cityH(vec2(floor(f.x * 12.0) + cell.x * 12.0, seed * 3.0))), fine * cityF(px.x, 12.0) * cityX(f.y, 0.81, 0.92, 0.01) * cityX(f.x, 0.14, 0.86, 0.01));',
       '    wallc = mix(wallc, fc * lit1 * 0.9 * gly, fa);',
       '    em += fc * fa * faLit * 0.30 * gly;',
       '    float lob = (office + condo) * front * cityB(f, vec4(0.04, 0.03, 0.96, 0.84), e2);',
@@ -2672,12 +2685,13 @@
       '  vec3 lcol = cityH(vec2(li * 3.1, seed * 23.0 + fid)) < 0.6 ? vec3(1.0, 0.62, 0.30) : vec3(0.82, 0.92, 1.0);',
       '  wallc += alb * grime * lcol * pool * 0.30 * wg;',
       '  em += lcol * lon * exp(-(dul * dul + dyl * dyl) / (0.02 + mp * mp)) * (0.02 / (0.02 + mp * mp)) * 1.3;',
-      '  wallc *= mix(1.0, 0.55 + 0.25 * step(0.5, fract(y * 5.0)) * fine, plant * (1.0 - small));',
-      '  float crown = (kind > 0.5 && kind < 3.5 && y > H - 2.2) ? 1.0 : 0.0;',
+      '  wallc *= mix(1.0, 0.55 + 0.25 * step(0.5, fract(y * 5.0)) * fine * cityF(px.y * fh, 5.0), plant * (1.0 - small));',
+      '  float crown = (kind > 0.5 && kind < 3.5 && y > H - max(2.2, 0.028 * H)) ? 1.0 : 0.0;',
       '  vec3 cc = kind < 1.5 ? vec3(1.0, 0.75, 0.42) : (kind < 2.5 ? vec3(0.45, 0.72, 1.0) : vec3(1.0, 0.3, 0.32));',
       '  float edge = (kind > 1.5 && kind < 2.5 && H > 60.0) ? step(fw * 0.5 - 0.45, abs(u)) : 0.0;',
       '  float wash = (kind > 0.5 && kind < 1.5) ? exp(-y / 16.0) * 0.5 : 0.0;',
       '  wallc += alb * vec3(1.0, 0.8, 0.55) * wash * 0.22 * wg;',
+      '  wallc += alb * vec3(1.0, 0.8, 0.55) * step(0.5, vCityJ.w) * exp(-y / 6.0) * 0.15 * wg;',
       '  vec3 avgW = paint * lightW * 0.85 + alb * vec3(0.62, 0.78, 0.86) * 0.05 * corr * wg;',
       '  vec3 emit = wc * wx * wy * max(on * br, core * 0.3) * norm * (1.0 - plant) * (1.0 - 0.45 * rail) + em;',
       '  vec3 emitAvg = wc * avg * (1.0 - corr) + vec3(0.80, 0.95, 1.0) * 0.012 * corr;',
@@ -2692,7 +2706,7 @@
         sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + CITYGLSL)
           .replace('#include <opaque_fragment>', 'outgoingLight = cityShade();\n#include <opaque_fragment>');
       };
-      m.customProgramCacheKey = () => 'city55d';
+      m.customProgramCacheKey = () => 'city55f';
       return m;
     }
     /* the blocks: `list` of { x, y, z, w, d, h, ry, seed, lit (the share of its windows lit), tone (0 warm .. 1 cool), crown (0 none; 1 2 3 a lit top; 4 a block
@@ -2702,7 +2716,7 @@
       const info = new Float32Array(list.length * 4), info2 = new Float32Array(list.length * 4), im = new THREE.InstancedMesh(g, cityMat(), list.length);
       const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
       list.forEach((b, i) => { m4.compose(p.set(b.x, b.y || 0, b.z), q.setFromAxisAngle(up, b.ry || 0), s.set(b.w, b.h, b.d)); im.setMatrixAt(i, m4);
-        info[i * 4] = b.seed; info[i * 4 + 1] = b.lit; info[i * 4 + 2] = b.tone; info[i * 4 + 3] = b.crown || 0;
+        info[i * 4] = Math.round(b.seed * 4096) / 4096; info[i * 4 + 1] = b.lit;      // (a whole number of 4096ths: the shader reads it back to the nearest one, below) info[i * 4 + 2] = b.tone; info[i * 4 + 3] = b.crown || 0;
         info2[i * 4] = b.front || 0; info2[i * 4 + 1] = b.back || 0; info2[i * 4 + 2] = b.row ? 1 : 0; info2[i * 4 + 3] = (b.y || 0) > GY_DRIVE + 0.5 ? 1 : 0; });
       g.setAttribute('aCity', new THREE.InstancedBufferAttribute(info, 4)); g.setAttribute('aCity2', new THREE.InstancedBufferAttribute(info2, 4));
       im.instanceMatrix.needsUpdate = true; im.name = name; im.frustumCulled = false; parent.add(im); return im;
@@ -2710,6 +2724,13 @@
     /* (R137) a water tank's shape and a tin roof's: a cylinder, and a gabled prism whose ridge runs along x; each a metre across standing on its foot, drawn by the city's
        own shader (a roof's slopes carry normals that say "a roof" to it, whatever the prism is stretched to) */
     function cityTankGeo() { const g = new THREE.CylinderGeometry(0.5, 0.5, 1, 14, 1); g.translate(0, 0.5, 0); g.deleteAttribute('uv'); return g; }
+    /* a tower's hat: a four-sided roof to a point, a metre across standing on its foot; its slopes' normals say "a roof" to the shader and which way each faces */
+    function cityHatGeo() {
+      const P = [[-0.5, 0, 0.5], [0.5, 0, 0.5], [0.5, 0, -0.5], [-0.5, 0, -0.5], [0, 1, 0]], pos = [], nor = [];
+      const tri = (a, b, c, n) => { for (const i of [a, b, c]) { pos.push(P[i][0], P[i][1], P[i][2]); nor.push(n[0], n[1], n[2]); } };
+      tri(0, 1, 4, [0, 0.8, 0.6]); tri(1, 2, 4, [0.6, 0.8, 0]); tri(2, 3, 4, [0, 0.8, -0.6]); tri(3, 0, 4, [-0.6, 0.8, 0]);
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); return g;
+    }
     function cityRoofGeo() {
       const P = [[-0.5, 0, 0.5], [0.5, 0, 0.5], [0.5, 1, 0], [-0.5, 1, 0], [0.5, 0, -0.5], [-0.5, 0, -0.5]], pos = [], nor = [];
       const tri = (a, b, c, n) => { for (const i of [a, b, c]) { pos.push(P[i][0], P[i][1], P[i][2]); nor.push(n[0], n[1], n[2]); } };
@@ -3660,7 +3681,7 @@
           (x, z, r, c) => ({ x, z, w: c * (0.3 + 0.24 * r[0]), d: c * (0.3 + 0.24 * r[1]), h: hf(r[2]), ry: (r[3] - 0.5) * 0.6, crown: r[3] < 0.27 ? 1 + ((r[0] * 3) | 0) : 0 })))
           { const lit = 0.07 + 0.2 * R() * R() * 2.0, tone = 0.15 + 0.7 * R(), tier = R(), slab = R();
             const w = slab < 0.28 ? b.w * 1.7 : b.w, d = slab < 0.28 ? b.d * 0.55 : b.d;                                   // (one in four a slab: long and thin)
-            if (tier < 0.36) { lot(b.x, b.z, w, d, b.h * 0.72, { ry: b.ry, lit, tone }); const k = 0.52 + 0.2 * R(); blocks.push({ x: b.x, z: b.z, y: GY_DRIVE + b.h * 0.72, w: w * k, d: d * k, h: b.h * 0.28, ry: b.ry, seed: R(), lit, tone, crown: b.crown }); }
+            if (tier < 0.36) { lot(b.x, b.z, w, d, b.h * 0.72, { ry: b.ry, lit, tone, cap: 1 }); const k = 0.52 + 0.2 * R(); blocks.push({ x: b.x, z: b.z, y: GY_DRIVE + b.h * 0.72, w: w * k, d: d * k, h: b.h * 0.28, ry: b.ry, seed: R(), lit, tone, crown: b.crown, tierTop: 1 }); }
             else lot(b.x, b.z, w, d, b.h, { ry: b.ry, crown: b.crown, lit, tone });
             if (tier > 0.62 && cell < 100) lot(b.x, b.z, w * 1.5, d * 1.5, 10 + 8 * R(), { ry: b.ry, lit: 0.3 + 0.3 * R(), tone: 0.6 }); }
       /* (R125) THE TOWERS APART: everything over 20 m (well under the ninth floor's eye: nothing of the kit stands over a room's horizon; and what stands on it) is drawn from the street only (gDn): from a room the far picture is the city's
@@ -3686,10 +3707,10 @@
          its plant room and now and then a mast with a red lamp; two blocks in five are an L, a WING a floor or two lower. Their own stream of numbers (55395), drawn
          after everything else is placed: nothing else of the city moves. Only what is seen: the roofs within 330 m along the road (further out a roof is a few pixels),
          the towers within 700 m */
-      const R3 = rng(55395), roofT = { tanks: [], tins: [] }, roofU = { tanks: [], tins: [] };
+      const R3 = rng(55395), roofT = { tanks: [], tins: [], hats: [] }, roofU = { tanks: [], tins: [], hats: [] };
       const cityDress = (b, out, T) => {
-        if ((b.crown || 0) >= 5 || (b.y || 0) > GY_DRIVE + 0.5) return;
-        const top = (b.y || 0) + b.h, f = b.front || 4, r = []; for (let i = 0; i < 10; i++) r.push(R3());
+        if ((b.crown || 0) >= 5 || b.cap || ((b.y || 0) > GY_DRIVE + 0.5 && !b.tierTop)) return;      // (a tower stepped once is dressed on its upper part, never under it)
+        const Ht = (b.y || 0) - GY_DRIVE + b.h, top = (b.y || 0) + b.h, f = b.front || 4, r = []; for (let i = 0; i < 10; i++) r.push(R3());
         const cs = Math.cos(b.ry || 0), sn = Math.sin(b.ry || 0), at = (lx, lz) => [b.x + lx * cs + lz * sn, b.z - lx * sn + lz * cs];
         const thing = (lx, lz, w, d, h, o = {}) => { const [x, z] = at(lx, lz), t = Object.assign({ x, z, y: top, w, d, h, ry: b.ry || 0, seed: b.seed, lit: 0, tone: 0, crown: 6, front: f, row: b.crown === 4 }, o); out.push(t); return t; };
         const tank = (lx, lz, y, dia, h) => { const [x, z] = at(lx, lz); T.tanks.push({ x, z, y, w: dia, d: dia, h, ry: 0, seed: R3(), lit: 0, tone: 0, crown: 7 }); };
@@ -3701,12 +3722,27 @@
             if (q[5] < 0.72) { const dia = 1.05 + 0.3 * R3(); tank(lx - w / 2 + dia / 2 + 0.1, lz, top + h, dia, 1.3 + 0.5 * R3()); if (q[5] < 0.3) tank(lx + w / 2 - dia / 2 - 0.1, lz, top + h, dia, 1.3 + 0.5 * R3()); } }
           return;
         }
-        if (b.h > 20.5) {                                      // a tower: its plant room, and on one in five a mast with a red lamp
-          thing((r[0] - 0.5) * b.w * 0.2, (r[1] - 0.5) * b.d * 0.2, b.w * (0.42 + 0.22 * r[2]), b.d * (0.42 + 0.22 * r[3]), 3.4 + 3.2 * r[4]);
-          if (r[5] < 0.2 && b.h > 45) { const mh = 9 + 10 * r[6], t = thing((r[7] - 0.5) * b.w * 0.3, (r[8] - 0.5) * b.d * 0.3, 0.5, 0.5, mh, { crown: 9 }); lampsT.push([t.x, top + mh + 0.5, t.z, 1.5, 1.0, 0.07, 0.04, 1.3 + R3() * 0.9, R3()]); }
+        if (Ht > 20.5) {
+          /* A TOWER'S TOP (seen from the street they were boxes cut off flat, a plant room on each). Three in ten step back twice more, each step smaller, the same house
+             (its seed, its lit crown on every step); one in seven ends in a HAT, a four-sided metal roof on a low drum, on half of them a spire; one in eight carries a
+             SCREEN WALL along one long side; the rest are flat. Then the plant room on whatever is uppermost, and on some a mast with a red lamp */
+          const q = [R3(), R3(), R3(), R3(), R3(), R3(), R3()], sm = Math.min(b.w, b.d); let tw = b.w, td = b.d, ty = top, mastK = r[5] < 0.2 && Ht > 45;
+          const tierOf = (k, h) => { const [x, z] = at(0, 0); out.push({ x, z, y: ty, w: tw * k, d: td * k, h, ry: b.ry || 0, seed: b.seed, lit: b.lit, tone: b.tone, crown: b.crown || 0, front: b.front || 0, back: b.back || 0 }); tw *= k; td *= k; ty += h; };
+          const lampAt = (x, y, z) => lampsT.push([x, y, z, 1.5, 1.0, 0.07, 0.04, 1.3 + R3() * 0.9, R3()]);
+          if (q[0] < 0.30 && sm > 12) { tierOf(0.70 + 0.12 * q[1], Math.min(15, 4.5 + 0.06 * Ht * (0.6 + 0.8 * q[2]))); tierOf(0.62 + 0.14 * q[3], 3.6 + 4.5 * q[4]); mastK = mastK || q[5] < 0.4; }
+          else if (q[0] < 0.44 && sm > 10) {
+            tierOf(0.86, 3.2 + 1.6 * q[1]); const [x, z] = at(0, 0), hh = Math.min(20, (0.42 + 0.4 * q[2]) * Math.min(tw, td));
+            T.hats.push({ x, z, y: ty, w: tw * 0.94, d: td * 0.94, h: hh, ry: b.ry || 0, seed: b.seed, lit: 0, tone: 0, crown: 8 });
+            if (q[3] < 0.5) { const mh = 6 + 9 * q[4]; thing(0, 0, 0.4, 0.4, mh, { crown: 9, y: ty + hh - 0.6 }); lampAt(x, ty + hh + mh - 0.1, z); }
+            return;
+          }
+          else if (q[0] < 0.56) { const long = b.w >= b.d, sd = q[1] < 0.5 ? -1 : 1, fh = 6 + 7 * q[2];
+            thing(long ? 0 : sd * (b.w / 2 - 0.45), long ? sd * (b.d / 2 - 0.45) : 0, long ? b.w * 0.98 : 0.7, long ? 0.7 : b.d * 0.98, fh, { front: 0 }); }
+          thing((r[0] - 0.5) * tw * 0.2, (r[1] - 0.5) * td * 0.2, tw * (0.42 + 0.22 * r[2]), td * (0.42 + 0.22 * r[3]), 3.4 + 3.2 * r[4], { y: ty });
+          if (mastK) { const mh = 9 + 10 * r[6], t = thing((r[7] - 0.5) * tw * 0.3, (r[8] - 0.5) * td * 0.3, 0.5, 0.5, mh, { crown: 9, y: ty }); lampAt(t.x, ty + mh + 0.5, t.z); }
           return;
         }
-        if (b.h <= 13.6 && r[0] < 0.42 && !b.ry) {              // a low old house under a tin roof, its ridge along its longer side
+        if (b.h <= 15.5 && r[0] < 0.6 && !b.ry) {               // a low old house under a tin roof, its ridge along its longer side
           const long = b.w >= b.d; T.tins.push({ x: b.x, z: b.z, y: top, w: (long ? b.w : b.d) + 0.8, d: (long ? b.d : b.w) + 0.8, h: 1.5 + 1.1 * r[1], ry: long ? 0 : Math.PI / 2, seed: b.seed, lit: 0, tone: 0, crown: 9 });
           return;
         }
@@ -3737,6 +3773,7 @@
       cityBlocks(gLs, blocks, 'the city round the street');
       if (roofT.tanks.length) cityBlocks(gLs, roofT.tanks, "the roofs' water tanks", cityTankGeo());
       if (roofT.tins.length) cityBlocks(gLs, roofT.tins, 'the tin roofs of the low houses', cityRoofGeo());
+      if (roofT.hats.length) cityBlocks(gDn, roofT.hats, "the towers' hats", cityHatGeo()); WORLD_CITY.hats = roofT.hats.length;
       WORLD_CITY.tanks = roofT.tanks.length; WORLD_CITY.tins = roofT.tins.length;
       cityLamps(gLs, lamps, "the city's far lamps");
       cityBlocks(gDn, towers, "the city's towers");
@@ -3745,7 +3782,7 @@
          near tower's lot gets a low block of its own, drawn from a room only, so the city under a window is roofs wall to wall as a city's is. Its own stream
          of numbers: nothing else of the city moves */
       { const R2 = rng(55394), lows = towers.filter(b => b.y === GY_DRIVE && !b.ry && Math.hypot(b.x - LOB.x, b.z - ST.porch) < 240)
-          .map(b => Object.assign({}, b, { h: 10.5 + 8.5 * R2(), seed: R2(), crown: 0, lit: 0.08 + R2() * 0.2, tone: R2() * 0.6 }));
+          .map(b => Object.assign({}, b, { h: 10.5 + 8.5 * R2(), seed: R2(), crown: 0, lit: 0.08 + R2() * 0.2, tone: R2() * 0.6, cap: 0, tierTop: 0 }));
         { const more = []; for (const b of lows) { b.front = ((b.seed * 977.3) % 1) < 0.5 ? 3 : 4; b.back = 7 - b.front; cityDress(b, more, roofU); } for (const b of more) lows.push(b); }      // (R137) their roofs' things too
         if (lows.length) UPONLY.push(cityBlocks(gLs, lows, "the city's low roofs, seen from a room")); WORLD_CITY.lows = lows.length;
         if (roofU.tanks.length) UPONLY.push(cityBlocks(gLs, roofU.tanks, "the low roofs' water tanks, seen from a room", cityTankGeo()));

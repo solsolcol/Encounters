@@ -34,7 +34,7 @@ DEL=0; FLAT=0; FAR=; TALL=; LASHX=; TALLX=
 case "$1" in
   clerk)  OUT=assets/p55clerk.glb;   SC=0.86; LASH=0.42;;
   cheryl) OUT=assets/p55cherylh.glb; SC=0.81; LASH=1;;
-  zavier) OUT=assets/p55zavh.glb;    SC=0.87; LASH=0.6; DEL=1.0; FLAT=0.8; FAR=assets/p55zav.glb; TALL=1.8; LASHX="LASHN=2.2 LASHW=1.5 LASHA=0.62 LASHLINE=1.4 LASHLA=0.95 LASHENDS=0.10"; TALLX="TALLLID=0.40 TALLLIDR=1.25 TALLSHADE=0.44 TALLREACH=0.9 TALLLOW=0.24 TALLWIDE=1.7 TALLWIDEIN=1.1";;
+  zavier) OUT=assets/p55zavh.glb;    SC=0.87; LASH=0.9; DEL=1.0; FLAT=0.8; FAR=assets/p55zav.glb; TALL=1.8; LASHX="LASHN=2.6 LASHW=1.5 LASHA=0.50 LASHLINE=1.9 LASHLA=0.6 LASHENDS=0.04 LASHSPAN=0.03,1.05 LASHTAPER=0.75 LASHFADE=0.75"; TALLX="TALLLID=0.70 TALLLIDR=1.8 TALLSHADE=0.58 TALLREACH=1.1 TALLLOW=0.32 TALLWIDE=2.3 TALLWIDEIN=1.4";;
   *) echo "who? (clerk, cheryl, zavier)"; exit 1;; esac
 F=$ROOT/masters/v33.0/src/people/face-$1; mkdir -p "$F"; cp tools/glbplain.mjs "$T/facepack.mjs" "$T/glbset.mjs" "$ND/"
 if [ -f "$F/body.glb" ]; then BODY=$F/body.glb; else BODY=$F/plain.glb; fi
@@ -56,8 +56,13 @@ $MP "$T/lidpaint.py" "$F/full.npz" "$F/lm3d.npy" "$F/tex.png" "$F/tex2.png" $SC
 SHEET=$F/tex2.png
 if [ "$DEL" != 0 ]; then $MP "$T/delight.py" "$F/full.npz" "$F/lm3d.npy" "$F/tex2.png" "$F/tex3.png" $SC $DEL "$F/delight"; SHEET=$F/tex3.png; fi
 MESH=$F/full.npz; LMS=$F/lm3d.npy
-if [ -n "$TALL" ]; then env $TALLX $MP "$T/eyetall.py" "$F/full.npz" "$F/lm3d.npy" "$SHEET" "$F/tex4.png" "$F/lm3d-tall.npy" "$F/full-tall.npz" $SC $TALL "$F/tall-"; SHEET=$F/tex4.png; MESH=$F/full-tall.npz; LMS=$F/lm3d-tall.npy; fi
-env LASH=$LASH $LASHX BANDFLAT=$FLAT LASHTEX=$SHEET LIDSHEET=$F/lids-paint.png LIDDATA=$F/lids-data.png LIDPREVIEW=$F/lids-flat.png $MP "$T/facerig.py" "$MESH" "$LMS" "$F/rig.npz" $SC "$F/tex.png"
+EDGE=
+if [ -n "$TALL" ]; then
+  # (the same eye first WITHOUT the lid's own shade: the sheet facerig.py finds the eye's edge on, EDGETEX there; then as it ships)
+  env $TALLX TALLLID=0 $MP "$T/eyetall.py" "$F/full.npz" "$F/lm3d.npy" "$SHEET" "$F/tex4-edge.png" "$F/lm3d-tall-edge.npy" "$F/full-tall-edge.npz" $SC $TALL > "$F/tall-edge.log" 2>&1; EDGE=$F/tex4-edge.png
+  env $TALLX $MP "$T/eyetall.py" "$F/full.npz" "$F/lm3d.npy" "$SHEET" "$F/tex4.png" "$F/lm3d-tall.npy" "$F/full-tall.npz" $SC $TALL "$F/tall-"; SHEET=$F/tex4.png; MESH=$F/full-tall.npz; LMS=$F/lm3d-tall.npy
+fi
+env LASH=$LASH $LASHX BANDFLAT=$FLAT EDGETEX=$EDGE LASHTEX=$SHEET LIDSHEET=$F/lids-paint.png LIDDATA=$F/lids-data.png LIDPREVIEW=$F/lids-flat.png $MP "$T/facerig.py" "$MESH" "$LMS" "$F/rig.npz" $SC "$F/tex.png"
 rm -rf "$F/pack"; $MP "$T/facepack.py" "$F/rig.npz" "$F/pack"
 (cd "$ND" && node facepack.mjs "$BODY" "$F/pack" "$SHEET" "$F/out.glb" "$F/lids-paint.png" "$F/lids-data.png")
 if [ "$1" = zavier ]; then
