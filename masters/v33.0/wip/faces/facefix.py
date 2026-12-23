@@ -178,9 +178,7 @@ if 'collar' in WHAT:
 # ------------------------------------------------------------------------------------------------ back on the sheet, with the fill between the charts beside what changed (a sheet drawn smaller mixes both)
 cover = np.zeros((H, W), np.uint8)
 for q in (uv[ix] * [W, H]).round().astype(np.int32): cv2.fillConvexPoly(cover, q, 1)
-have = touched.copy(); free = (cover == 0) & ~touched
-for _ in range(6):
-    new = free & ~have & (cv2.dilate(have.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0)
-    if not new.any(): break
-    s = cv2.blur((out * have[..., None]).astype(np.float32), (3, 3)); n = cv2.blur(have.astype(np.float32), (3, 3)); out[new] = (s / np.maximum(n, 1e-6)[..., None])[new]; have |= new
+# (the fill of a texel goes with the NEAREST thing painted on the sheet: charts lie flush, and spread from what had changed alone it ran up to the next chart's edge too: the skin
+#  under his lower lid came out on the white of his eye as a brown crack, along a seam of the white: 23 Dec 2026, seen in the first pictures of it)
+solid = (cover > 0) | touched; di, near = distance_transform_edt(~solid, return_indices=True); pad = ~solid & (di < 7) & touched[near[0], near[1]]; out[pad] = out[near[0][pad], near[1][pad]]; have = touched | pad
 res = tex.copy(); res[have] = np.clip(srgb(out[have]) * 255 + 0.5, 0, 255).astype(np.uint8); cv2.imwrite(sys.argv[4], res.astype(np.uint8)); print('facefix: texels painted', int(touched.sum()), 'of', W * H, '(', sys.argv[4], ')')

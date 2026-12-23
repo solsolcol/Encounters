@@ -46,7 +46,7 @@ DEL=0; FLAT=0; FAR=; TALL=; LASHX=; TALLX=; BROWX=; FIX=; EYE=; EYEOPT=; FARFIX=
 case "$1" in
   clerk)  OUT=assets/p55clerk.glb;   SC=0.86; LASH=0.42;;
   cheryl) OUT=assets/p55cherylh.glb; SC=0.81; LASH=1; FIX=corners,under=0.80; EYE=1; EYEOPT=fwd=0.0024,back_out=0.0014,tu=0.0010,tl=0.0009,fold=1;;
-  zavier) OUT=assets/p55zavh.glb;    SC=0.87; LASH=0.9; DEL=1.0; FLAT=0.8; FAR=assets/p55zav.glb; TALL=1.8; LASHX="LASHN=2.6 LASHW=1.5 LASHA=0.58 LASHLINE=1.9 LASHLA=0.6 LASHENDS=0.04 LASHSPAN=0.03,1.05 LASHTAPER=0.75 LASHFADE=0.75"; TALLX="TALLLID=0.70 TALLLIDR=1.8 TALLSHADE=0.58 TALLREACH=1.1 TALLLOW=0.32 TALLWIDE=2.3 TALLWIDEIN=2.1 TALLALMOND=1 TALLALMPEAK=0.46 TALLALMQ=1.0"; BROWX="BROWIN=2.5"; FIX=nostrils,collar; EYE=1; FARFIX=nostrils,collar;;
+  zavier) OUT=assets/p55zavh.glb;    SC=0.87; LASH=0.9; DEL=1.0; FLAT=0.8; FAR=assets/p55zav.glb; TALL=1.8; LASHX="LASHN=2.6 LASHW=1.5 LASHA=0.58 LASHLINE=1.9 LASHLA=0.6 LASHENDS=0.04 LASHSPAN=0.03,1.05 LASHTAPER=0.75 LASHFADE=0.75"; TALLX="TALLLID=0.70 TALLLIDR=1.8 TALLSHADE=0.58 TALLREACH=1.1 TALLLOW=0.32 TALLWIDE=2.3 TALLWIDEIN=2.1 TALLALMOND=1 TALLALMPEAK=0.46 TALLALMQ=1.0"; BROWX="BROWIN=2.5"; FIX=nostrils,collar,fan; EYE=1; FARFIX=nostrils,collar,fan;;
   *) echo "who? (clerk, cheryl, zavier)"; exit 1;; esac
 F=$ROOT/masters/v33.0/src/people/face-$1; mkdir -p "$F"; cp tools/glbplain.mjs "$T/facepack.mjs" "$T/glbset.mjs" "$T/takesfrom.mjs" "$ND/"
 if [ -f "$F/body.glb" ]; then BODY=$F/body.glb; else BODY=$F/plain.glb; fi
