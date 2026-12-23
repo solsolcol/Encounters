@@ -27,6 +27,8 @@
 # lashes a quarter longer, run out toward both corners, finer and paler to their ends (LASH, LASHSPAN, LASHTAPER, LASHFADE). TWO SHEETS ARE MADE: the one that ships, and the
 # same WITHOUT the lid's shade (tex4-edge.png, EDGETEX): on that one the rig finds the eye's edge (a strong shade read as eye and stood the lashes too high) and from that one the
 # closed lid is filled (filled from the shaded one it took the shade's dark: the triangle). The recipe prints what of the shade is left with the eye shut.
+# SINCE R152, the same day ("Shade his brows more inwards towards his nose, but just by a little more"): EACH BROW'S END BY THE NOSE IS DRAWN 2.5 mm TOWARD THE NOSE from its own
+# paint (BROWX: tools/face/browin.py, which measures where each brow ends first), on both sheets alike, after the eyes are made.
 # What the eyes are and why: docs/research/V33.0-EYELIDS.md. Tools' homes on this machine: Blender's python /home/user/bpyenv, MediaPipe's /home/user/mpenv, node's /home/user/deps.
 # WHAT IT STARTS FROM, in masters/v33.0/src/people/face-<who>/ (sources: not in git; on the sources branch): the body WITHOUT a face (clerk: plain.glb, his file as clerk.sh
 # writes it, written plain; cheryl and zavier: body.glb), and for zavier far-before.glb, his far body as it was before any of this. The arrays, the points and the sheet as

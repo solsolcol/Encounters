@@ -2248,7 +2248,9 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
    step: each 4.4 mm wider (2.3 at the outer corner, 2.1 by the nose), the upper edge one even arc, the strongest shade, lashes a quarter longer and run out to both corners, and no
    faint triangle over the shut lid (the closed lid is filled from the sheet WITHOUT the lid's shade: tools/face/lidatlas.py T2, facerig.py EDGETEX; the recipe prints what of the
    shade is left shut). Of R137: the city's lit windows no longer speckled, the towers' tops varied. docs/research/V33.0-EYELIDS.md section 5c.
-   STILL OWED: 165 sent; the rest of R137 (real car bodies on the road seen from the rooms, the hotel's back yard, the lit signs from the twelfth floor, phone views); the bridge into
+   Build 166 (23 Dec 2026, R152; BUILT AND CHECKED, NOT YET SENT, and it carries 163 to 165; snapshot /home/user/e55-s166a): each of his brows drawn 2.5 mm toward his nose at its
+   inner end, from its own paint (tools/face/browin.py; the recipe's BROWX; docs/research/V33.0-EYELIDS.md section 5d).
+   STILL OWED: 166 sent; the rest of R137 (real car bodies on the road seen from the rooms, the hotel's back yard, the lit signs from the twelfth floor, phone views); the bridge into
    Season 2 (put to him as a tap, no answer yet), then Season 2's plan; every ask not yet live; only then the comprehensive debug.
   HIS ASKS OF THREE DAYS, EACH WITH ITS STATE: docs/V33.0-E5C5-ASKS.md and his
    page https://claude.ai/artifact/GvGJDFm1WfqdpoXTfJuq9e, both written by masters/v33.0/asks/asks.py (a new message is a row there too).

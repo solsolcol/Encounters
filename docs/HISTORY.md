@@ -11303,6 +11303,11 @@ What the baseline contains, by release:
   prints what of the shade is left with the eye shut (0.6 % of the skin's brightness). Of R137, the city: the lit windows' speckle (a per-block number that differed pixel by pixel)
   gone, the towers' tops varied. CHECKED in the game at every step on a desktop and in the film's own shots on a phone; the recipe makes the built file; booted; the motion check
   passed. docs/research/V33.0-EYELIDS.md section 5c.
+- **v33.0 build 166** (23 Dec 2026; BUILT AND CHECKED, its send waiting on his go-ahead as this is written; his R152: "Shade his brows more inwards towards his nose, but just by a
+  little more"; build 165 was never sent, so 166 carries R136 to R151 too). His eyes' inner corners had gone 2.1 mm toward the nose in build 165 and his brows had stayed. MEASURED
+  FIRST: a brow of his has no edge (its darkness runs down evenly over its last 12 mm); both brows' last traces lay about 2 mm out from the tool's inner corner. AS BUILT: each
+  brow's inner end drawn 2.5 mm toward the nose from its own paint, straight on, as the eye was drawn out (tools/face/browin.py; nothing invented, no shape or point moved; only
+  his near body's file changed). CHECKED flat in three steps and in the game beside build 165's; booted; the motion check passed. docs/research/V33.0-EYELIDS.md section 5d.
 
 ## The sheet, version by version
 

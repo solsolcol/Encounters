@@ -4,7 +4,7 @@
 # Writes docs/V33.0-E5C5-ASKS.md, and the page he opens on his phone.
 import re, sys, json, html
 R = '/home/user/Encounters/'
-NOW = '165'
+NOW = '166'
 A = {
  13: [('What is not done yet', 'said', '')],
  14: [('Her sitting pose replaced by a proper one we already had', 'live', '122'), ('The "side by side" and snoring talk out', 'live', '122'), ('The carpet line out', 'live', '122')],
@@ -152,7 +152,7 @@ A = {
  149: [('(the triangle is over both shut eyes)', 'said', 'said with R148: the mend is for both')],
  150: [('The eyes\' corners by the nose stretched a little more toward the nose', 'now', 'built and checked, waiting to go live: 0.7 mm more at each inner corner')],
  151: [('The eye\'s round upper curve more like an almond, eased across the whole eye', 'now', 'built and checked, waiting to go live: one even curve from corner to corner, at the height it had over the iris')],
- 152: [('His eyebrows shaded a little more inward, toward his nose', 'open', 'each brow\'s end by the nose carried a little further in, softly: just a little')],
+ 152: [('His eyebrows shaded a little more inward, toward his nose', 'now', 'built and checked, waiting to go live: each brow\'s end by the nose drawn 2.5 mm further in, from its own paint')],
 }
 LEFT = [('Small camera steps in the endings', 'the largest, in every ending, is mended (live in 157); 66 small ones left to look at', 'open'), ('The hotel lit with its real light', 'the lobby, lift, corridor and rooms; made, not yet judged', 'open'), ('Food stalls and motorbikes near the taxi', '', 'open'), ('The visions filmed like the rest', 'the three glimpses', 'open'),
         ('Zavier\'s open eyes taller', 'R136', 'open'), ('The street and the view down from the windows improved further; the buildings less basic', 'R137', 'open'), ('The films other than the opening photographed with the new street', 'under way', 'open'), ('A full bug test and debug of the whole finale', 'after everything above it', 'open'), ('Season 2 started', 'after you pick the bridge', 'open'),
