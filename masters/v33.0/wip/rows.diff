@@ -1,7 +1,7 @@
 diff -ruN base/b_world.js rows/parts/b_world.js
 --- base/b_world.js	2026-12-23 14:00:14.472841354 +0000
-+++ rows/parts/b_world.js	2026-12-23 14:08:26.132543245 +0000
-@@ -2966,49 +2966,62 @@
++++ rows/parts/b_world.js	2026-12-23 14:53:54.239440177 +0000
+@@ -2966,49 +2966,63 @@
         paints quieter, patches, the rain's dark runs under every ledge, each ledge's own shade, splashed dirt over the pavement; none of it a picture, so nothing repeats.
         WALL55.k: the weather's strength, the lamps', what is left of the even light above, the signs' and shops'. */
      const WALL55 = { k: new THREE.Vector4(1.0, 1.0, 0.5, 1.0), lamp: new THREE.Vector4(LOB.x - 187.5, 8.9, ST.road[0] + 2.28, ST.road[1] - 2.43), fl: new THREE.Vector4(GY_DRIVE + SHOPH.gf, SHOPH.st, GY_DRIVE, LOB.x - 205),
@@ -61,7 +61,7 @@ diff -ruN base/b_world.js rows/parts/b_world.js
 +      '  return lit * mix(1.0, uWlK.z, smoothstep(4.0, 14.0, y)) + alb * (vec3(1.0, 0.6, 0.27) * e * uWlK.y + (sg * 1.25 + sp * 0.6) * uWlK.w * (0.3 + 0.7 * abs(n.z))); }',
 +      /* dark glass by night: the hazy sky and the lit street in it, more the more it is seen aslant; only where the picture is glass (dark), never its frame */
 +      'vec3 wlGlass(vec3 o, vec3 alb) { float gl = 1.0 - smoothstep(0.02, 0.09, dot(alb, vec3(0.333))), k = 1.0 - abs(dot(normalize(cameraPosition - vWlP), normalize(vWlN))); return o + gl * vec3(0.30, 0.205, 0.155) * (0.03 + 0.42 * k * k * k); }'].join('\n');
-+    /* (kind 0: a paint, its weather and its light; 1: a thing on the front, its light alone; 2: dark glass in its frame, its light and what the glass gives back) */
++    /* (kind 0: a paint, its weather and its light; 1: a thing on the front, its light alone; 2: dark glass in its frame, its light and what the glass gives back; 3: bars and lattices, blended) */
 +    function wallHook(m, kind = 0) { const prev = m.onBeforeCompile, key = m.customProgramCacheKey();
        m.onBeforeCompile = function (sh, r) { prev.call(this, sh, r);
 -        sh.uniforms.uWlK = { value: WALL55.k }; sh.uniforms.uWlLamp = { value: WALL55.lamp }; sh.uniforms.uWlFl = { value: WALL55.fl }; sh.uniforms.uWlGlow = WALL55.glow;
@@ -75,6 +75,7 @@ diff -ruN base/b_world.js rows/parts/b_world.js
 +          .replace('#include <fog_vertex>', '#include <fog_vertex>\n{ vec4 wq = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\n wq = instanceMatrix * wq;\n#endif\n vWlP = (modelMatrix * wq).xyz; vWlN = normalize(mat3(modelMatrix) * normal); }');
 +        sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + WALLGLSL);
 +        if (!kind) sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb = wlPaint(diffuseColor.rgb);');
++        if (kind === 3) sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb /= max(diffuseColor.a, 0.12);');      // (a small level of the picture has averaged the bars with the empty black between them: the bar's own colour back)
 +        sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight = wlLight(outgoingLight, diffuseColor.rgb);\n' + (kind === 2 ? 'outgoingLight = wlGlass(outgoingLight, diffuseColor.rgb);\n' : '') + '#include <opaque_fragment>'); };
 +      m.customProgramCacheKey = () => 'wall55' + kind + '|' + key; m.needsUpdate = true; return m; }
      for (const m of PAINTS) wallHook(m);
@@ -97,7 +98,7 @@ diff -ruN base/b_world.js rows/parts/b_world.js
      /* THE LIT WINDOWS ARE ROOMS (interior mapping: Joost van Dongen, CGI 2008; the research note's section 2): behind each lit window a room, drawn by where the eye's ray ends in it:
         its side walls, back wall, floor and ceiling at their own distances (so the room moves against its frame as the taxi passes, as a room does), a tube or a bulb on its ceiling
         or only a television's blue, a wardrobe and a picture on its back wall, a curtain part drawn or a blind at the glass, the frame and its bars dark against the light. Each room
-@@ -3019,14 +3032,14 @@
+@@ -3019,14 +3033,14 @@
        'float rmH(float n) { return fract(sin(n * 12.9898 + 4.1414) * 43758.5453); }',
        'vec3 room55() {',
        '  vec2 uv = fract(vRmUv); float id = floor(vRmUv.x), jj = floor(vRmUv.y), W = mod(jj, 64.0) * 0.125, H = floor(jj / 64.0) * 0.125;',
@@ -115,7 +116,7 @@ diff -ruN base/b_world.js rows/parts/b_world.js
        '  vec3 lp = mix(vec3((h5 - 0.5) * W * 0.5, yc - 0.1, dp * 0.42), vec3(-hw + 0.3, yf + 0.7, dp * 0.6), tv), sc, sn;',
        '  if (th == tz) { sc = wallc; sn = vec3(0.0, 0.0, -1.0); float wx = (h6 - 0.5) * hw * 1.2, px = wx + (h6 > 0.5 ? -1.3 : 1.3);',
        '    if (abs(q.x - wx) < 0.55 && q.y < yf + 1.9) sc = vec3(0.30, 0.20, 0.13) * (0.78 + 0.22 * step(0.02, abs(q.x - wx)));',
-@@ -3034,9 +3047,10 @@
+@@ -3034,9 +3048,10 @@
        '  else if (th == ty) { if (d.y > 0.0) { sc = vec3(0.90, 0.89, 0.86); sn = vec3(0.0, -1.0, 0.0); }',
        '    else { sc = wallc * 0.38 + 0.05; sn = vec3(0.0, 1.0, 0.0); vec2 tl = abs(fract(q.xz / 0.4) - 0.5); sc *= 0.86 + 0.14 * step(0.03, min(0.5 - tl.x, 0.5 - tl.y)); } }',
        '  else { sc = wallc * 0.94; sn = vec3(d.x > 0.0 ? -1.0 : 1.0, 0.0, 0.0); }',
@@ -128,7 +129,7 @@ diff -ruN base/b_world.js rows/parts/b_world.js
        '  vec3 cc = h1 < 0.33 ? vec3(0.80, 0.72, 0.56) : h1 < 0.6 ? vec3(0.62, 0.70, 0.80) : h1 < 0.8 ? vec3(0.86, 0.84, 0.80) : vec3(0.74, 0.52, 0.50); float cw = 0.0;',
        '  if (ct < 0.34) cw = 0.0; else if (ct < 0.58) cw = step(uv.x, 0.22 + 0.3 * h5); else if (ct < 0.72) cw = step(1.0 - uv.x, 0.22 + 0.3 * h5);',
        '  else if (ct < 0.86) cw = max(step(uv.x, 0.16 + 0.12 * h5), step(1.0 - uv.x, 0.16 + 0.12 * h6)); else if (ct < 0.94) cw = 0.72; else cw = 0.9 * step(0.35, fract(uv.y * H / 0.06));',
-@@ -3054,6 +3068,7 @@
+@@ -3054,18 +3069,19 @@
        sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + ROOMGLSL).replace('#include <opaque_fragment>', 'outgoingLight = room55();\n#include <opaque_fragment>'); };
      mRoom.customProgramCacheKey = () => 'room55';
      const roomCell = (xa, xb, h, sy) => { const W = Math.max(1, Math.min(63, Math.round((xb - xa) * 8))), H = Math.max(1, Math.min(63, Math.round(h * 8))), K = (wlh(xa * 7.13 + sy * 3.71) * 4000) | 0, J = W + 64 * H; return [K + 0.002, J + 0.002, K + 0.998, J + 0.998]; };
@@ -136,7 +137,21 @@ diff -ruN base/b_world.js rows/parts/b_world.js
      /* (what a unit's front has beside what the seed deals it, by its own place, so the seed's stream and everything laid from it stand as they were) */
      const frontOf = (x, zf) => { const h = wlh(x * 3.17 + zf * 0.71), p = wlh(x * 2.7 + zf * 0.37);
        return { hood: h < 0.5, fin: h > 0.2 && h < 0.62, cage: wlh(x * 5.3 + zf * 1.9) < 0.6, canopyK: wlh(x * 1.9 + zf * 2.3), par: p < 0.2 ? 0.55 : p < 0.72 ? 0.95 : 1.45, roofK: wlh(x * 4.1 + zf * 1.3) }; };
-@@ -3086,10 +3101,13 @@
+     const mStreak = M({ map: flipped(wStreaks(55331)), transparent: true, opacity: 0.75, depthWrite: false, roughness: 1 });
+     const winMap = flipped(wWindows(55332));
+     const mWinDark = M({ map: winMap, roughness: 0.3, metalness: 0.1, emissive: 0x050608 }), mWinLit = B({ map: winMap });
+-    const mGrille = M({ map: flipped(wGrilles()), alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.6 });
++    const mGrille = M({ map: flipped(wGrilles()), transparent: true, alphaTest: 0.02, depthWrite: false, forceSinglePass: true, side: THREE.DoubleSide, roughness: 0.6 });   // (R156: blended, not cut: a far grille was a row of dots)
+     const mBracket = M({ color: 0x9c9a94, roughness: 0.7, emissive: 0x0c0c0c });
+     const mACBody = M({ color: 0xd0cec6, roughness: 0.7, emissive: 0x0a0a0a }), mACFront = M({ map: flipped(wACFront(55333)), roughness: 0.7, emissive: 0x0a0a0a });
+     const rollMap = wPic(wRoller(55334), 2.0, 1.2);
+     const mRollGrey = M({ map: rollMap, color: 0xb0b2b0, roughness: 0.55, metalness: 0.1, emissive: 0x0a0a0a }), mRollGold = M({ map: rollMap, color: 0xc8a056, roughness: 0.45, metalness: 0.15, emissive: 0x140e04 });
+-    const mGate = M({ map: wPic(wGate(), 0.64, 0.64), alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.6, emissive: 0x141414 }), mShopDark = B({ color: 0x1a1816 });
++    const mGate = M({ map: wPic(wGate(), 0.64, 0.64), transparent: true, alphaTest: 0.02, depthWrite: false, forceSinglePass: true, side: THREE.DoubleSide, roughness: 0.6, emissive: 0x141414 }), mShopDark = B({ color: 0x1a1816 });
+     const AWNS = [['#2a4a8a', '#e6e6e0'], ['#2a6a44', '#e6e6e0'], ['#7c7c78', '#8e8e8a'], ['#8a2a2a', '#e6e6e0']].map(([a, b]) => M({ map: wPic(wAwning(a, b), 1.2, 1.2), roughness: 0.9, side: THREE.DoubleSide }));
+     const mTube = B({ color: 0xf4fbff }), mCable = M({ color: 0x141414, roughness: 0.8 }), mPole = M({ color: 0x9a968e, roughness: 0.92, emissive: 0x0c0a08 });
+     const mTank = M({ color: 0xb4b8bc, roughness: 0.4, metalness: 0.2, emissive: 0x080808 }), mTankBlue = M({ color: 0x2c5a9c, roughness: 0.6 });
+@@ -3086,10 +3102,13 @@
      const clothTex = [false, true].map((sh, i) => tex(done(THREE, wCloth(55350 + i, sh), false)));
      const mCloth = [0xc84a3a, 0xe8e4d8, 0x3a5a8a, 0xd8b440, 0x5a8a5a].flatMap(c => clothTex.map(t => M({ map: t, color: c, roughness: 0.95, alphaTest: 0.5, side: THREE.DoubleSide })));
      const mKerbRed = M({ map: wPic(wKerbRed(), 2.0, 0.3), roughness: 0.8, emissive: 0x080808 });
@@ -148,12 +163,12 @@ diff -ruN base/b_world.js rows/parts/b_world.js
 +    for (const m of [mShopIn, mShopInB, mSignLit, mSignDim, mCross]) m.visible = false;
 +    /* (R156: mShopInB, the mini mart's and the pharmacy's insides: those two pictures are near white all over, and at the noodle shop's strength they burned out: their shelves are read now)
 +       THE FRONT'S THINGS under the same lamps and signs as its walls: shutters, gate, awnings, air conditioners and their brackets, the unlit boards, the grilles, the dark windows' frames (and what their glass gives back) */
-+    for (const m of [mRollGrey, mRollGold, mGate, mACBody, mACFront, mBracket, mSignDim, mGrille, ...AWNS]) wallHook(m, 1); wallHook(mWinDark, 2);
++    for (const m of [mRollGrey, mRollGold, mACBody, mACFront, mBracket, mSignDim, ...AWNS]) wallHook(m, 1); wallHook(mWinDark, 2); for (const m of [mGrille, mGate]) wallHook(m, 3);
 +    for (const [key, ms] of [['w55shopfronts', [mShopIn, mShopInB]], ['w55shopsigns', [mSignLit, mSignDim, mCross]]])
        if (have(key)) loadImageTexture(key, 'image/webp').then(t => { if (!t || !alive) return; madeTex.push(t); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
          for (const m of ms) { m.map = t; m.visible = true; m.needsUpdate = true; } }).catch(() => {});
        else waiting.add(key);
-@@ -3105,10 +3123,12 @@
+@@ -3105,10 +3124,12 @@
        const top = base + gf + (o.storeys - 1) * st, par = o.par || 0.95, a0 = u0 + 0.2, a1 = u1 - 0.2, FB = f > 0 ? 63 & ~2 : 63 & ~1;
        if (!full) {                                                     // the plain unit: its face, its ledges, its windows flat, its shutter, its parapet
          vquadZ(P, Z(0), u0, u1, base, top + par, f);
@@ -170,7 +185,7 @@ diff -ruN base/b_world.js rows/parts/b_world.js
          vquadZ(R() < 0.25 ? mRollGold : mRollGrey, Z(0.012), a0, a1, base, base + 2.9, f);
          boxW(P, cx, top + par + 0.04, Z(0.06), w, 0.08, 0.3, f > 0 ? 1 | 16 : 2 | 16);
          return;
-@@ -3145,7 +3165,7 @@
+@@ -3145,7 +3166,7 @@
          pool(cx, base + 0.006, Z(1.4), w - 0.4, 2.4, 0xffe2b0, 0.24, { parent: gL, look: 'street' });
          wetSrc(cx, base + 1.0, Z(0.3), Math.min(2.0, w * 0.5), 0xffe2b0, 0.24);
        } else {                                                         // a lit shop: the picture's own inside behind its glass
@@ -179,7 +194,7 @@ diff -ruN base/b_world.js rows/parts/b_world.js
          for (const px of [a0 + 0.03, a1 - 0.03]) boxW(mSteelDark, px, (base + sh) / 2, Z(-0.2), 0.05, sh - base, 0.05, 63);
          boxW(mSteelDark, cx, sh - 0.03, Z(-0.2), a1 - a0, 0.05, 0.05, 63);
          boxW(mTube, cx, sh - 0.09, Z(-0.15), a1 - a0 - 0.5, 0.03, 0.04, 63);
-@@ -3168,8 +3188,6 @@
+@@ -3168,8 +3189,6 @@
        for (let s = 1; s < o.storeys; s++) {
          const y0 = base + gf + (s - 1) * st, y1 = y0 + st, kind = o.floors[s];
          rbox(P, cx, y0 + 0.06, Z(0.2), w - 0.02, 0.12, 0.4, 0.01);
@@ -188,7 +203,7 @@ diff -ruN base/b_world.js rows/parts/b_world.js
          const lit = () => R() < 0.28, cellOf = (on) => on ? [2, 3, 5, 6][(R() * 4) | 0] : [0, 1, 4, 7][(R() * 4) | 0];
          const windowAt = (xa, xb, sy, h, dz = 0) => { const on = lit(), cell = cellOf(on), Zw = (d) => Z(d + dz);
            if (on) fq(mRoom, xa, xb, sy, sy + h, Zw(0.012), f, roomCell(xa, xb, h, sy)); else fq(mWinDark, xa, xb, sy, sy + h, Zw(0.012), f, WINCELL(cell));
-@@ -3210,6 +3228,7 @@
+@@ -3210,6 +3229,7 @@
        }
        // THE TOP: the parapet, its coping, the mould under it; a water tank on its stand, an aerial, now and then a shed
        vquadZ(P, Z(0), a0, a1, top, top + par, f);
@@ -196,10 +211,24 @@ diff -ruN base/b_world.js rows/parts/b_world.js
        rbox(P, cx, top + 0.06, Z(0.2), w - 0.02, 0.12, 0.4, 0.01);
        boxW(P, cx, top + par + 0.04, Z(0.04), w, 0.08, 0.3, FB);
        fq(mStreak, a0, a1, top + 0.15, top + par - 0.06, Z(0.011), f);
-@@ -3256,11 +3275,21 @@
+@@ -3251,16 +3271,34 @@
+                                 : r < 0.74 ? { kind: 'noodle', sign: [2, 13, 14][(R() * 3) | 0], lit: R() < 0.7 }
+                                 : r < 0.90 ? { kind: 'mart', sign: 3, lit: true }
+                                 : r < 0.95 ? { kind: 'pharm', sign: 0, lit: true } : { kind: 'lobby', sign: 8, lit: true }));
+-        if (!(d && 'awning' in d)) o.awning = R() < 0.42 ? (R() * AWNS.length) | 0 : null;
++        o.fixed = !!d; if (!(d && 'awning' in d)) o.awning = R() < 0.42 ? (R() * AWNS.length) | 0 : null;
+         o.floors = [null]; for (let s = 1; s < o.storeys; s++) o.floors.push(s < o.storeys - 1 && R() < 0.24 ? 'balc' : R() < 0.35 ? 'twin' : 'win');
          if (!pair) Object.assign(o, frontOf(x, zf));
          units.push([x, x + w, o]); prev = o; x += w;
        }
++      /* (R156) THE DEAL READ AGAIN: chance put two mini marts wall to wall and the same board four times in one look. No lit shop of a kind within nine houses of another, no board within six; what must
++         change takes a shutter, a gate or a noodle shop by its own place */
++      { const seen = [], near = (n, j, v) => seen.slice(-n).some(q => q[j] === v); for (const [a, , o] of units) { const h = wlh(a * 3.3 + zf);
++          if (!o.fixed) { if ((o.kind === 'mart' || o.kind === 'pharm' || o.kind === 'lobby') && near(9, 0, o.kind) || o.kind === 'gold' && near(5, 0, 'gold') || o.kind === 'noodle' && near(2, 0, 'noodle')) {
++              o.kind = near(2, 0, 'noodle') ? ['shut', 'gate', 'shut'][(h * 3) | 0] : ['shut', 'gate', 'noodle', 'noodle'][(h * 4) | 0]; o.lit = o.kind === 'noodle'; o.sign = o.lit ? 2 : h < 0.4 ? 5 : null; }
++            const B = o.kind === 'noodle' ? [2, 13, 14] : o.kind === 'shut' ? [4, 5, 6, 7, 9, 10, 12, 15] : o.kind === 'gate' ? [5, 7, 10, 12, 15] : null;
++            if (o.sign != null && B && (near(6, 1, o.sign) || !B.includes(o.sign))) { const c = B.filter(v => !near(6, 1, v)); o.sign = c.length ? c[((h * 997) | 0) % c.length] : null; } }
++          seen.push([o.kind, o.sign]); } }
 +      /* (R156, 23 Dec 2026) NOT ONE KIND OF BUILDING FOR 400 M: SPEC55 (part b_worldr_rows.js) names what else stands in this row and where; it takes the place of the houses that stood there, wall to
 +         wall with its neighbours (so the street's module and its floor lines hold). WALL55.cols keeps what stands along each row, in order: [from, to, its roof, its paint, its kind, the face] */
 +      const cols = [], row55 = specsOf(f);
