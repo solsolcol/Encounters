@@ -135,6 +135,7 @@ A = {
  135: [('Search GitHub too', 'live', '160: public projects searched; what fits is in the same note')],
  136: [('Zavier\'s open eyes taller: they look very small now', 'open', 'being measured: what made them smaller since the eyes\' build (160), then opened by that measure')],
  137: [('The street improved further', 'open', 'read against real photographs of a Bangkok main road at night, then built'), ('The view straight down from the windows improved', 'open', ''), ('The buildings no longer basic', 'open', 'the city blocks\' faces and roofs first')],
+ 138: [('Zavier has eyelashes again, soft', 'open', 'with R136'), ('A very faint thin dark line at the top and bottom of his eyes only', 'open', 'far less than the old one')],
 }
 LEFT = [('Small camera steps in the endings', 'the largest, in every ending, is mended (live in 157); 66 small ones left to look at', 'open'), ('The hotel lit with its real light', 'the lobby, lift, corridor and rooms; made, not yet judged', 'open'), ('Food stalls and motorbikes near the taxi', '', 'open'), ('The visions filmed like the rest', 'the three glimpses', 'open'),
         ('Zavier\'s open eyes taller', 'R136', 'open'), ('The street and the view down from the windows improved further; the buildings less basic', 'R137', 'open'), ('The films other than the opening photographed with the new street', 'under way', 'open'), ('A full bug test and debug of the whole finale', 'after everything above it', 'open'), ('Season 2 started', 'after you pick the bridge', 'open'),
