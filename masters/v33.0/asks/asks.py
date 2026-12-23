@@ -139,6 +139,9 @@ A = {
  139: [('His two eyes the same size', 'now', 'built and checked, waiting to go live: both built to one measure (same height, same iris, the iris at the same place)')],
  140: [('A little more shading along his upper eyelid\'s edge', 'now', 'built and checked, waiting to go live: a soft shade on the lid\'s own skin along the top of each eye')],
  141: [('(where: at the top of his eyes)', 'said', 'said with R140')],
+ 142: [('His eyes do not look right, they look weird (his ring round the whole eye area of the whole face)', 'said', 'what he wants is in R143')],
+ 143: [('The eyes\' shading a bit more', 'open', 'a small step more, measured, seen close and as a whole face'),
+       ('His eyes a little wider', 'open', 'each open eye widened a little, measured against a real eye\'s proportions')],
 }
 LEFT = [('Small camera steps in the endings', 'the largest, in every ending, is mended (live in 157); 66 small ones left to look at', 'open'), ('The hotel lit with its real light', 'the lobby, lift, corridor and rooms; made, not yet judged', 'open'), ('Food stalls and motorbikes near the taxi', '', 'open'), ('The visions filmed like the rest', 'the three glimpses', 'open'),
         ('Zavier\'s open eyes taller', 'R136', 'open'), ('The street and the view down from the windows improved further; the buildings less basic', 'R137', 'open'), ('The films other than the opening photographed with the new street', 'under way', 'open'), ('A full bug test and debug of the whole finale', 'after everything above it', 'open'), ('Season 2 started', 'after you pick the bridge', 'open'),
