@@ -90,7 +90,7 @@
   "who": "ch",
   "voice": "2OnsxUxIkaYycmpSRm1E",
   "model": "eleven_v4",
-  "prompt": "[casual] Okay, this one's mine. So what time do you want to go for breakfast? Seven?",
+  "prompt": "[tired] Okay, this one's mine. So what time do you want to go for breakfast? Seven?",
   "say": "Okay, this one's mine. So what time do you want to go for breakfast? Seven?",
   "settings": {
    "stability": 0.8,

@@ -1086,7 +1086,7 @@
           else if (t < T.doors) { walkA(Z, ZTK, tk0 - 1.5, VZ, t, Math.PI, null); walkA(C, HTK, tk0 - 1.5, VH, t, Math.PI, null); }
           else {
             const hw1 = hi0 + walkSecs(HIN, VH), zw1 = zi0 + walkSecs(ZIN, VZ);
-            if (t < hi0) standF(C, D6[0], D6[1], 0.30, t, (t >= T.ch55o6 - 0.2 && t < T.ch55o6 + 4.6) || (t >= T.ch55o10 - 0.2 && t < T.ch55o10 + 3.4) ? HER : null); else if (t < hw1 + 0.1) walkP(C, HIN, hi0, hw1, t, null, 0.30); else hideF(C);
+            if (t < hi0) standF(C, D6[0], D6[1], 0.30, t, (t >= T.ch55o6 - 0.2 && t < T.ch55o6 + SECS.ch55o6 - 0.2) || (t >= T.ch55o10 - 0.2 && t < T.ch55o10 + 3.4) ? HER : null); else if (t < hw1 + 0.1) walkP(C, HIN, hi0, hw1, t, null, 0.30); else hideF(C);
             if (t < zi0) standF(Z, D4[0], D4[1], Math.PI - 0.30, t + 1.3); else if (t < zw1 + 0.1) walkP(Z, ZIN, zi0, zw1, t, null, Math.PI - 0.30, walkZ, restZ); else hideF(Z);
           }
           eyesF('cheryl', LKH, PT, t); eyesF('zavier', LKZ, PT, t);

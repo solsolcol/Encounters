@@ -2,7 +2,7 @@ zv55o1    zv take a  the easier pace                voice 0.10-3.48 s of 3.68, 3
 dr55o1    dr take c  the tighter read               voice 0.10-2.14 s of 2.24, 2.94 words a second  (d 2.08 s)  -> 2.21 s  [cast, RMS -16]
 ck55o1    ck take f  take d's first half, cut in its own silence voice 0.06-3.00 s of 3.20, 3.06 words a second  (d 5.08 s, e 5.16 s)  -> 3.21 s  [cast, RMS -16]
 ck55o2    ck take c  equal by every measure: the first voice 0.04-2.50 s of 2.72, 2.85 words a second  (d 2.46 s)  -> 2.73 s  [cast, RMS -16]
-ch55o6    ch take g  the tighter read               voice 0.06-4.64 s of 4.80, 3.28 words a second  (f 4.60 s)  -> 4.78 s  [cast, RMS -16]
+ch55o6    ch take k  R79 ("sound too cheerful"), undone by build 153's casual take and put right on 23 Dec 2026: of the four tired takes the lowest at its end (232 Hz), the flattest (spread 129) and a clean end; the casual take it replaces sat at 286 Hz voice 0.04-5.56 s of 5.76, 2.72 words a second  (f 4.60 s, g 4.58 s, h 5.54 s, i 5.68 s, j 5.56 s)  -> 5.74 s  [cast, RMS -16]
 zv55o4    zv take c  the tighter read               voice 0.06-2.86 s of 2.88, 2.50 words a second  (d 2.92 s)  -> 2.89 s  [him]
 zv55o5    zv take b  the only clean and whole take  voice 0.08-6.62 s of 6.64, 2.75 words a second  (a 6.24 s (cut on a word))  -> 6.65 s  [him]
 zv55r1    zv take d  the tighter read               voice 0.08-4.94 s of 4.96, 2.67 words a second  (c 5.02 s)  -> 4.97 s  [him]
