@@ -7213,7 +7213,25 @@
                   win: { value: null }, eyeV: { value: new THREE.Vector3() }, tm: { value: 0 }, scale: [1, 1, 1, 1, 1, 1, 1, 1], cube: null, x: 0, th: 0, ready: false, phone: 0, brake: 0, train: 0, lampK: 1,
       /* (each one's own place in it, his feet's point in the cabin's frame: solved by contact on their posed skin, tools/probes/e5c5cabseat.mjs) and the
          light's balance: the windows' (`amb`), the street lamps' patches (`lamp`), the instruments' and the meter's */
-      seats: { cheryl: [-0.39, 0.129, 0.978], zavier: [0.39, 0.010, 0.907], driver: [0.39, -0.016, -0.011] }, g: { amb: 2.0, side: 1.15, lamp: 0.28, dash: 1.0, meter: 0.45, phone: 0.72 } };
+      /* (R154, 23 Dec 2026: "Why is the driver clipping through his seat", his ring round the driver's seat back seen from the back seat, his white shirt showing through it) THE DRIVER
+         8.5 cm FURTHER FORWARD. His sitting take was changed at R94 (the library's upright sit, for his shoulders) and his place in the seat never fitted again: his back stood up to
+         7 cm behind the seat back's rear face across its whole width (2,096 skin points over five moments of the take; rays from behind the seat, then his posed skin against the
+         seat's own surface: scratch b167/drv2.js, drv4.js). Tried at 0, 3, 5, 6.5, 8, 9.5 and 11 cm forward: clear from 8 (1 cm); 8.5 leaves 1.5 cm, his back a hand off the seat's
+         top as a man hunched at a wheel sits. The standing motion check reads every rider against their seat now (tools/filmcheck/page.js `seat`) */
+      /* (R155, 23 Dec 2026: "Why is he so bent? ... Without clipping at all angles") THE DRIVER FITTED TO HIS SEAT AGAIN, WHOLE, by measure (every point of his posed skin against every
+         surface of the cabin, the nearest triangle and which side of it: scratch b167/drvfit.js; R154's place above was fitted to the bent pose that R155 found was a fault of the
+         casting, c_cast.js TAKES.driver). A chair's sit does not fit a car's seat: the cushion is 58 cm deep and rises to its front, the floor is 26 cm under it, and at R154's place
+         his hip joints stood level with the cushion's top, his shins in its front and his soles 18 cm under the floor (never in a shot: under the dash). So: his place a fourth number,
+         his RECLINE (the whole of him tipped back about his seat's point, 14 degrees: with the take's own 12 his back lies on the seat's from his hips to his shoulder blades, pressed
+         1 to 3 cm into it as a body presses a seat, his shoulders 4 cm off it, his head 8 cm before the headrest and 6 to 9 cm under the roof); his hip joints 6 cm over the cushion;
+         `drvFit` his LEGS laid forward to the floor (the engine's own seated legs, P.restLegs: each ankle and each knee's pole in his own frame, the foot flat as it stands in his
+         bind) and his ARMS (each wrist's place over his own thigh and its elbow's pole: the hand's skin 8 mm to 1.4 cm clear of the leg through the take's sway, well short of the
+         wheel's rim; by the shoulder and the elbow alone, c_yfilm.js seatLift). What is left, said plainly: under him, where nothing can look, the seat's foam (his buttocks and the
+         backs of his thighs 4 cm and more into the cushion, his left thigh 2.4 cm into its bolster), and his toes 0.7 cm into the toe board's carpet */
+      seats: { cheryl: [-0.39, 0.129, 0.978], zavier: [0.39, 0.010, 0.907], driver: [0.42, 0.06, -0.38, 14 * Math.PI / 180] },
+      drvFit: { legs: { Left: { ank: [0.0894, 0.1809, 0.478], pole: [0.1485, 0.9879, 0.1614], footQ: [0.94229, 0.16418, 0.10773, 0.27118] }, Right: { ank: [-0.0506, 0.1807, 0.4779], pole: [-0.0984, 0.9835, 0.1594], footQ: [-0.9024, 0.26051, 0.12411, -0.32] } },
+                arms: { Left: { at: [0.1486, 0.6997, 0.0918], pole: [0.3688, 0.6748, -0.3058] }, Right: { at: [-0.1514, 0.6923, 0.0889], pole: [-0.3712, 0.6733, -0.3062] } } },
+      g: { amb: 2.0, side: 1.15, lamp: 0.28, dash: 1.0, meter: 0.45, phone: 0.72 } };
     for (let i = 0; i < 8; i++) CAB.C.value.push(new THREE.Vector3()); for (let i = 0; i < 5; i++) CAB.W.value.push(new THREE.Vector3());
     const cabG = new THREE.Group(); cabG.name = "the taxi's cabin (F0)"; cabG.visible = false; gL.add(cabG);
     /* how far a way from a point of the cabin is open to the night (0..1): through the side windows, the windscreen, the rear glass */
@@ -9387,7 +9405,12 @@
       /* (R69, 22 Dec 2026: he was a standing man drawn down to the seat's height, his shirt through his own seat) sat: the library's seated take on his rig, its stretch
          with both hands low in front of him, as on a wheel's lower half */
       /* (R94, 22 Dec 2026: "Taxi driver's shoulders are too tensed up": that take lifts both elbows and leans him out of his seat) now the library's upright sit, its calm stretch: his shoulders down, his arms at rest */
-      driver: { rest: 'Chair_Sit_Idle_M', walk: 'Chair_Sit_Idle_M', talk: 'Chair_Sit_Idle_M' },
+      /* (R155, 23 Dec 2026: "Why is he so bent? Cant you make his back and neck straighter? Without clipping at all angles", his red curve down the driver's round back) HIS BEND WAS MINE,
+         not the take's. castOne lays `headDamp` on every person's TALK take: the chest's, the neck's and the head's turns drawn half-way to that take's own middle. His talk take is his
+         sitting take (he has one take), and the middle of the WHOLE of Chair_Sit_Idle_M is a man leaning forward with his chin on his hand (its 1.5 s to 8.5 s; he sits in its first
+         1.25 s): his chest was laid 45 degrees forward of where the take holds it (12), his head with it. Measured in the lab on the film's own frame, bone by bone, each pass switched
+         off in turn (scratch b167/steps2.js, trace.js, tracks.js). `damp: false`: no such pass on him; he sits as the take sits */
+      driver: { rest: 'Chair_Sit_Idle_M', walk: 'Chair_Sit_Idle_M', talk: 'Chair_Sit_Idle_M', damp: false },
       /* ZAVIER HIMSELF (R73, 22 Dec 2026: "Ok show zavier, using the same model as the one in the nine prai fight"): episode 4 chapter
          5's own body (p5zavier's near skin, its full one with a face that moves, tools/face), his takes that fight's Idle_3 and
          Walking and the library's laid on his rig (tools/retarget.mjs same --align --hips). Seen in the films only; play is his eyes */
@@ -9398,7 +9421,7 @@
       /* (build 24) her FULL body (every triangle the generator made, on her own rig's bones by name) within 2.2 m and in
          every close shot: a person the story turns on is never drawn up close from her lighter body (v26.5) */
       const P = mkPerson(key, S0.x, S0.z, S0.ry, { y: 0, take: T.rest, talk: T.talk, blobW: 0.7, blobD: 0.5,
-        headDamp: { [T.talk]: [0.5] }, hdBones: ['Spine', 'neck', 'Head'], pace: true, mix: T.mix || null, loops: T.loops || null, skins: T.full ? { 0: T.full } : {} });
+        headDamp: T.damp === false ? null : { [T.talk]: [0.5] }, hdBones: ['Spine', 'neck', 'Head'], pace: true, mix: T.mix || null, loops: T.loops || null, skins: T.full ? { 0: T.full } : {} });
       P.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 };
       P.ht = null;                                                 // (R45 to R55 of e5c1: no code pass on a hand made here)
       P.stillTalk = true;
@@ -10526,7 +10549,10 @@
        numbers: a take each person has, for the near skin (1) and the full one (0): the left hand's lift and elbow's, the right's */
     const SLIFTN = {
       p55cheryl: { Chair_Sit_Idle_M: { 0: [0.1202, 0.0103, 0.1402, 0], 1: [0.1163, 0, 0.135, 0] }, Sit_and_Doze_Off: { 0: [0.1271, 0, 0.1327, 0], 1: [0.1241, 0, 0.1291, 0] } },
-      p55zav: { Chair_Sit_Idle_M: { 0: [0.0851, 0.16, 0.0575, 0.16], 1: [0.083, 0.16, 0.0548, 0.16] } } };
+      p55zav: { Chair_Sit_Idle_M: { 0: [0.0851, 0.16, 0.0575, 0.16], 1: [0.083, 0.16, 0.0548, 0.16] } },
+      /* (R155) the taxi's driver: no lift read on him (his hands have places of their own, P.sliftTo). Since R94 gave him this take he had no row here, so his lift was READ IN THE GAME
+         the first frame he sat, at the cut into the car: the very read R77 took out of the game for the other two */
+      p55drv: { Chair_Sit_Idle_M: { 1: [0, 0, 0, 0] } } };
     /* the lift each arm needs, read once a person on the posed skin (null where the person has no arms or no skin) */
     function seatLiftOf(P, rest) {
       if (!SLIFT.at[rest]) return null;
@@ -10682,6 +10708,10 @@
       /* (the drawn skin's own lift: the full body within its distance, else the near body's) */
       const R = S.byLv[P.sliftLevel != null ? P.sliftLevel : (P.lvNow === 0 ? 0 : 1)] || S.byLv[1] || S.byLv[0]; if (!R) return;
       P.sliftOn = R;
+      /* (R155) SOMEONE WITH PLACES OF HIS OWN FOR HIS HANDS (the taxi's driver: cabSeat, b_world.js CAB.drvFit): each wrist to its place in his own frame, the elbow toward its pole, by
+         the shoulder and the elbow alone as every lift here is; the hand, its wrist and its fingers as the take has them. Given back by seatLiftOff like any lift */
+      if (P.sliftTo) { for (const sd in R) { const r = R[sd], q = P.sliftTo[sd]; if (!q) continue; r.up.updateWorldMatrix(true, true); r.qUp.copy(r.up.quaternion); r.qFo.copy(r.fo.quaternion); r.on = true;
+          armTo({ up: r.up, fore: r.fo, hand: r.hd }, P.group.localToWorld(_slf.t.fromArray(q.at)), P.group.localToWorld(_slf.n.fromArray(q.pole))); } return; }
       const um = SLIFT.umax[rest] || 0.58;
       for (const sd in R) { const r = R[sd]; if (!(r.L > 0) && !(r.Le > 0) && !slShift(r, um)) continue;
         r.up.updateWorldMatrix(true, true);
@@ -10765,9 +10795,20 @@
       _huI.identity().slerp(_huN, 0.36); _huN.copy(_huI).multiply(_huC).multiply(_huQ.copy(nr).invert());
       chest.getWorldQuaternion(_huQ); neck.quaternion.copy(_huQ.invert().multiply(_huN)); head.quaternion.copy(_huN.invert().multiply(_huH));
     }
+    /* (R155) THE DRIVER'S LEGS AND ARMS, his own (b_world.js CAB.drvFit, its numbers in his own frame): the legs handed to the engine's seated legs (P.restLegs: laid in every pose, given
+       back before the next, armsBack), the arms to the lift (P.sliftTo). Once, when his file has landed */
+    function drvFit(P, F) {
+      if (!F || !P.ready || P.restLegs) return;
+      const LG = { R: {}, wrote: false };
+      for (const sd of ['Left', 'Right']) { const up = slBone(P, sd + 'UpLeg'), fore = slBone(P, sd + 'Leg'), foot = slBone(P, sd + 'Foot'), q = F.legs[sd]; if (!up || !fore || !foot || !q) return;
+        LG.R[sd] = { up, fore, foot, ank: new THREE.Vector3().fromArray(q.ank), pole: new THREE.Vector3().fromArray(q.pole), footQ: new THREE.Quaternion().fromArray(q.footQ), qUp: new THREE.Quaternion(), qFore: new THREE.Quaternion(), qFoot: new THREE.Quaternion() }; }
+      P.restLegs = LG; P.sliftTo = F.arms;
+    }
     function cabSeat(P, nm, t, look, reach, take, up) {
       if (!P) return; const K = WORLD.CAB, q = K.seats[nm]; P.carried = true; seatLiftOff(P); const w = WORLD.cabWorld(q), ry = Math.PI / 2 - K.th;
-      P.hidden = false; put(P, w.x, w.z, ry, w.y); if (P.ready) P.group.visible = true; if (P.acts && P.acts[take]) pose(P, take, t, true);
+      P.hidden = false; put(P, w.x, w.z, ry, w.y); if (q[3]) { P.group.rotation.order = 'YXZ'; P.group.rotation.x = -q[3]; }      // (a seat's fourth number: its sitter tipped back about his own left-to-right line, R155)
+      if (nm === 'driver') drvFit(P, K.drvFit);
+      if (P.ready) P.group.visible = true; if (P.acts && P.acts[take]) pose(P, take, t, true);
       P.group.updateWorldMatrix(true, true); seatLiftAt(P, take, t); if (look) lookNow(P, look, 1, reach, 0); headUp(P, up || 0, up ? [0.012 * Math.sin(t * 0.83 + q[0] * 9), 0.008 * Math.sin(t * 0.97 + q[0] * 5), 0.012 * Math.sin(t * 1.13 + q[0] * 7)] : null);      // (R79: "cheryl head was vibrating in the car": a nod at 1.4 a second stood here for the road's shake)
     }
     /* (R12) THE SEATS' OWN NUMBERS, measured: `cabF` how far along the way she faces her seated take (Sit_Cab) sits in the

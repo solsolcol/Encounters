@@ -3841,7 +3841,20 @@
          7 cm behind the seat back's rear face across its whole width (2,096 skin points over five moments of the take; rays from behind the seat, then his posed skin against the
          seat's own surface: scratch b167/drv2.js, drv4.js). Tried at 0, 3, 5, 6.5, 8, 9.5 and 11 cm forward: clear from 8 (1 cm); 8.5 leaves 1.5 cm, his back a hand off the seat's
          top as a man hunched at a wheel sits. The standing motion check reads every rider against their seat now (tools/filmcheck/page.js `seat`) */
-      seats: { cheryl: [-0.39, 0.129, 0.978], zavier: [0.39, 0.010, 0.907], driver: [0.39, -0.016, -0.096] }, g: { amb: 2.0, side: 1.15, lamp: 0.28, dash: 1.0, meter: 0.45, phone: 0.72 } };
+      /* (R155, 23 Dec 2026: "Why is he so bent? ... Without clipping at all angles") THE DRIVER FITTED TO HIS SEAT AGAIN, WHOLE, by measure (every point of his posed skin against every
+         surface of the cabin, the nearest triangle and which side of it: scratch b167/drvfit.js; R154's place above was fitted to the bent pose that R155 found was a fault of the
+         casting, c_cast.js TAKES.driver). A chair's sit does not fit a car's seat: the cushion is 58 cm deep and rises to its front, the floor is 26 cm under it, and at R154's place
+         his hip joints stood level with the cushion's top, his shins in its front and his soles 18 cm under the floor (never in a shot: under the dash). So: his place a fourth number,
+         his RECLINE (the whole of him tipped back about his seat's point, 14 degrees: with the take's own 12 his back lies on the seat's from his hips to his shoulder blades, pressed
+         1 to 3 cm into it as a body presses a seat, his shoulders 4 cm off it, his head 8 cm before the headrest and 6 to 9 cm under the roof); his hip joints 6 cm over the cushion;
+         `drvFit` his LEGS laid forward to the floor (the engine's own seated legs, P.restLegs: each ankle and each knee's pole in his own frame, the foot flat as it stands in his
+         bind) and his ARMS (each wrist's place over his own thigh and its elbow's pole: the hand's skin 8 mm to 1.4 cm clear of the leg through the take's sway, well short of the
+         wheel's rim; by the shoulder and the elbow alone, c_yfilm.js seatLift). What is left, said plainly: under him, where nothing can look, the seat's foam (his buttocks and the
+         backs of his thighs 4 cm and more into the cushion, his left thigh 2.4 cm into its bolster), and his toes 0.7 cm into the toe board's carpet */
+      seats: { cheryl: [-0.39, 0.129, 0.978], zavier: [0.39, 0.010, 0.907], driver: [0.42, 0.06, -0.38, 14 * Math.PI / 180] },
+      drvFit: { legs: { Left: { ank: [0.0894, 0.1809, 0.478], pole: [0.1485, 0.9879, 0.1614], footQ: [0.94229, 0.16418, 0.10773, 0.27118] }, Right: { ank: [-0.0506, 0.1807, 0.4779], pole: [-0.0984, 0.9835, 0.1594], footQ: [-0.9024, 0.26051, 0.12411, -0.32] } },
+                arms: { Left: { at: [0.1486, 0.6997, 0.0918], pole: [0.3688, 0.6748, -0.3058] }, Right: { at: [-0.1514, 0.6923, 0.0889], pole: [-0.3712, 0.6733, -0.3062] } } },
+      g: { amb: 2.0, side: 1.15, lamp: 0.28, dash: 1.0, meter: 0.45, phone: 0.72 } };
     for (let i = 0; i < 8; i++) CAB.C.value.push(new THREE.Vector3()); for (let i = 0; i < 5; i++) CAB.W.value.push(new THREE.Vector3());
     const cabG = new THREE.Group(); cabG.name = "the taxi's cabin (F0)"; cabG.visible = false; gL.add(cabG);
     /* how far a way from a point of the cabin is open to the night (0..1): through the side windows, the windscreen, the rear glass */

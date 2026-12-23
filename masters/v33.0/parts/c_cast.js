@@ -59,7 +59,12 @@
       /* (R69, 22 Dec 2026: he was a standing man drawn down to the seat's height, his shirt through his own seat) sat: the library's seated take on his rig, its stretch
          with both hands low in front of him, as on a wheel's lower half */
       /* (R94, 22 Dec 2026: "Taxi driver's shoulders are too tensed up": that take lifts both elbows and leans him out of his seat) now the library's upright sit, its calm stretch: his shoulders down, his arms at rest */
-      driver: { rest: 'Chair_Sit_Idle_M', walk: 'Chair_Sit_Idle_M', talk: 'Chair_Sit_Idle_M' },
+      /* (R155, 23 Dec 2026: "Why is he so bent? Cant you make his back and neck straighter? Without clipping at all angles", his red curve down the driver's round back) HIS BEND WAS MINE,
+         not the take's. castOne lays `headDamp` on every person's TALK take: the chest's, the neck's and the head's turns drawn half-way to that take's own middle. His talk take is his
+         sitting take (he has one take), and the middle of the WHOLE of Chair_Sit_Idle_M is a man leaning forward with his chin on his hand (its 1.5 s to 8.5 s; he sits in its first
+         1.25 s): his chest was laid 45 degrees forward of where the take holds it (12), his head with it. Measured in the lab on the film's own frame, bone by bone, each pass switched
+         off in turn (scratch b167/steps2.js, trace.js, tracks.js). `damp: false`: no such pass on him; he sits as the take sits */
+      driver: { rest: 'Chair_Sit_Idle_M', walk: 'Chair_Sit_Idle_M', talk: 'Chair_Sit_Idle_M', damp: false },
       /* ZAVIER HIMSELF (R73, 22 Dec 2026: "Ok show zavier, using the same model as the one in the nine prai fight"): episode 4 chapter
          5's own body (p5zavier's near skin, its full one with a face that moves, tools/face), his takes that fight's Idle_3 and
          Walking and the library's laid on his rig (tools/retarget.mjs same --align --hips). Seen in the films only; play is his eyes */
@@ -70,7 +75,7 @@
       /* (build 24) her FULL body (every triangle the generator made, on her own rig's bones by name) within 2.2 m and in
          every close shot: a person the story turns on is never drawn up close from her lighter body (v26.5) */
       const P = mkPerson(key, S0.x, S0.z, S0.ry, { y: 0, take: T.rest, talk: T.talk, blobW: 0.7, blobD: 0.5,
-        headDamp: { [T.talk]: [0.5] }, hdBones: ['Spine', 'neck', 'Head'], pace: true, mix: T.mix || null, loops: T.loops || null, skins: T.full ? { 0: T.full } : {} });
+        headDamp: T.damp === false ? null : { [T.talk]: [0.5] }, hdBones: ['Spine', 'neck', 'Head'], pace: true, mix: T.mix || null, loops: T.loops || null, skins: T.full ? { 0: T.full } : {} });
       P.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 };
       P.ht = null;                                                 // (R45 to R55 of e5c1: no code pass on a hand made here)
       P.stillTalk = true;

@@ -40,7 +40,10 @@
        numbers: a take each person has, for the near skin (1) and the full one (0): the left hand's lift and elbow's, the right's */
     const SLIFTN = {
       p55cheryl: { Chair_Sit_Idle_M: { 0: [0.1202, 0.0103, 0.1402, 0], 1: [0.1163, 0, 0.135, 0] }, Sit_and_Doze_Off: { 0: [0.1271, 0, 0.1327, 0], 1: [0.1241, 0, 0.1291, 0] } },
-      p55zav: { Chair_Sit_Idle_M: { 0: [0.0851, 0.16, 0.0575, 0.16], 1: [0.083, 0.16, 0.0548, 0.16] } } };
+      p55zav: { Chair_Sit_Idle_M: { 0: [0.0851, 0.16, 0.0575, 0.16], 1: [0.083, 0.16, 0.0548, 0.16] } },
+      /* (R155) the taxi's driver: no lift read on him (his hands have places of their own, P.sliftTo). Since R94 gave him this take he had no row here, so his lift was READ IN THE GAME
+         the first frame he sat, at the cut into the car: the very read R77 took out of the game for the other two */
+      p55drv: { Chair_Sit_Idle_M: { 1: [0, 0, 0, 0] } } };
     /* the lift each arm needs, read once a person on the posed skin (null where the person has no arms or no skin) */
     function seatLiftOf(P, rest) {
       if (!SLIFT.at[rest]) return null;
@@ -196,6 +199,10 @@
       /* (the drawn skin's own lift: the full body within its distance, else the near body's) */
       const R = S.byLv[P.sliftLevel != null ? P.sliftLevel : (P.lvNow === 0 ? 0 : 1)] || S.byLv[1] || S.byLv[0]; if (!R) return;
       P.sliftOn = R;
+      /* (R155) SOMEONE WITH PLACES OF HIS OWN FOR HIS HANDS (the taxi's driver: cabSeat, b_world.js CAB.drvFit): each wrist to its place in his own frame, the elbow toward its pole, by
+         the shoulder and the elbow alone as every lift here is; the hand, its wrist and its fingers as the take has them. Given back by seatLiftOff like any lift */
+      if (P.sliftTo) { for (const sd in R) { const r = R[sd], q = P.sliftTo[sd]; if (!q) continue; r.up.updateWorldMatrix(true, true); r.qUp.copy(r.up.quaternion); r.qFo.copy(r.fo.quaternion); r.on = true;
+          armTo({ up: r.up, fore: r.fo, hand: r.hd }, P.group.localToWorld(_slf.t.fromArray(q.at)), P.group.localToWorld(_slf.n.fromArray(q.pole))); } return; }
       const um = SLIFT.umax[rest] || 0.58;
       for (const sd in R) { const r = R[sd]; if (!(r.L > 0) && !(r.Le > 0) && !slShift(r, um)) continue;
         r.up.updateWorldMatrix(true, true);
@@ -279,9 +286,20 @@
       _huI.identity().slerp(_huN, 0.36); _huN.copy(_huI).multiply(_huC).multiply(_huQ.copy(nr).invert());
       chest.getWorldQuaternion(_huQ); neck.quaternion.copy(_huQ.invert().multiply(_huN)); head.quaternion.copy(_huN.invert().multiply(_huH));
     }
+    /* (R155) THE DRIVER'S LEGS AND ARMS, his own (b_world.js CAB.drvFit, its numbers in his own frame): the legs handed to the engine's seated legs (P.restLegs: laid in every pose, given
+       back before the next, armsBack), the arms to the lift (P.sliftTo). Once, when his file has landed */
+    function drvFit(P, F) {
+      if (!F || !P.ready || P.restLegs) return;
+      const LG = { R: {}, wrote: false };
+      for (const sd of ['Left', 'Right']) { const up = slBone(P, sd + 'UpLeg'), fore = slBone(P, sd + 'Leg'), foot = slBone(P, sd + 'Foot'), q = F.legs[sd]; if (!up || !fore || !foot || !q) return;
+        LG.R[sd] = { up, fore, foot, ank: new THREE.Vector3().fromArray(q.ank), pole: new THREE.Vector3().fromArray(q.pole), footQ: new THREE.Quaternion().fromArray(q.footQ), qUp: new THREE.Quaternion(), qFore: new THREE.Quaternion(), qFoot: new THREE.Quaternion() }; }
+      P.restLegs = LG; P.sliftTo = F.arms;
+    }
     function cabSeat(P, nm, t, look, reach, take, up) {
       if (!P) return; const K = WORLD.CAB, q = K.seats[nm]; P.carried = true; seatLiftOff(P); const w = WORLD.cabWorld(q), ry = Math.PI / 2 - K.th;
-      P.hidden = false; put(P, w.x, w.z, ry, w.y); if (P.ready) P.group.visible = true; if (P.acts && P.acts[take]) pose(P, take, t, true);
+      P.hidden = false; put(P, w.x, w.z, ry, w.y); if (q[3]) { P.group.rotation.order = 'YXZ'; P.group.rotation.x = -q[3]; }      // (a seat's fourth number: its sitter tipped back about his own left-to-right line, R155)
+      if (nm === 'driver') drvFit(P, K.drvFit);
+      if (P.ready) P.group.visible = true; if (P.acts && P.acts[take]) pose(P, take, t, true);
       P.group.updateWorldMatrix(true, true); seatLiftAt(P, take, t); if (look) lookNow(P, look, 1, reach, 0); headUp(P, up || 0, up ? [0.012 * Math.sin(t * 0.83 + q[0] * 9), 0.008 * Math.sin(t * 0.97 + q[0] * 5), 0.012 * Math.sin(t * 1.13 + q[0] * 7)] : null);      // (R79: "cheryl head was vibrating in the car": a nod at 1.4 a second stood here for the road's shake)
     }
     /* (R12) THE SEATS' OWN NUMBERS, measured: `cabF` how far along the way she faces her seated take (Sit_Cab) sits in the
