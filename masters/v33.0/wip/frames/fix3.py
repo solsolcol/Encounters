@@ -27,5 +27,23 @@ rep(W,"stand(R.key, 0, 0, 0, R.turn || 0, { parent: g, done:","stand(R.key, 0, 0
 # ---------------- 20 · in the morning the road is dry light, no signs lying in it
 rep(W,"const e = E.y - GY_ROAD, lk = lightK('street') *","const e = E.y - GY_ROAD, dayK = lookNameW === 'MORNING' ? 0.1 : 1, lk = dayK * lightK('street') *",'20 the road by day')
 rep(W,"k *= s.own ? (RMIR.on ? smo(c01((e - 1.1) / 2.6)) : 1) : lk;","k *= s.own ? (RMIR.on ? smo(c01((e - 1.1) / 2.6)) : 1) * dayK : lk;",'20 the lamps by day')
+# ---------------- 3 · the light aimed by him in a tight side view too (his face in the picture, the middle of his head past its edge: he counted as out of it, and lay in the dark again: ending A, 66 s)
+rep(C,"function flInPic(cam, P) {","function flInPic(cam, P, r = 0) {",'3 how wide a head is')
+rep(C,"_flO.applyMatrix4(cam.projectionMatrix);\n      return (1 - smo(c01((Math.abs(_flO.x) - 1) / 0.3))) *","_flO.applyMatrix4(cam.projectionMatrix); const hx = r * 0.115 * cam.projectionMatrix.elements[0] / z;      // (`r`: the share of a head's own half-width it may stand past the edge and still be in the picture)\n      return (1 - smo(c01((Math.abs(_flO.x) - 1 - hx) / 0.3))) *",'3 and still in it')
+rep(C,"const w = flInPic(cam, Z) * (1 - flInPic(cam, C));","const w = flInPic(cam, Z, 0.7) * (1 - flInPic(cam, C));",'3 him')
+# ---------------- 10 · C: the morning's light on her as she sleeps, from the doors before her
+rep(Y,"const EXFL55 = {","const AFL55 = { rim: [0.30, 0.30, 0.31], key: [0.20, 0.20, 0.21], face: [0.36, 0.36, 0.37], side: 1 };      // (the day through the glass doors she faces: from in front her bowed face was the darkest thing in the picture)\n      const EXFL55 = {",'10 her light')
+rep(Y,"else if (k === 'C') { hideF(Z); F1.eyesOn = null; dozeF(WORLD.LOBCHAIR.at, WORLD.LOBCHAIR.ry, t); clerkAt(t); }","else if (k === 'C') { hideF(Z); F1.eyesOn = null; dozeF(WORLD.LOBCHAIR.at, WORLD.LOBCHAIR.ry, t); clerkAt(t); filmLightSet(AFL55); }",'10 on her')
+# ---------------- phones: slivers of the other one at the picture's edge, out of it or whole
+rep(Y,"herF, [40 - 3 * c, 30 - 2.5 * c], {});\n      /* down the length","herF, [40 - 3 * c, 30 - 2.5 * c], { p: [E6(4.22 + 0.07 * c, 1.63, 1.48 + 0.03 * c), null, E6(4.28 + 0.07 * c, 1.62, 1.51 + 0.03 * c), null] });      // (a phone: a hand's breadth further back, so the edge of his hair is out of its narrow picture)\n      /* down the length",'toHer')
+rep(Y,": shot(t0, t1, 'glass' + n, glassE(n), hisF, G[n], glassE(n), hisC, [G[n][0] * 0.88, G[n][1] * 0.88], {});",": shot(t0, t1, 'glass' + n, glassE(n), hisF, G[n], glassE(n), hisC, [G[n][0] * 0.88, G[n][1] * 0.88], isB ? { p: [null, offHer(hisF), null, offHer(hisC)] } : {});",'B close from the glass')
+rep(Y,"      const glassE = (n) =>","      const offHer = (f) => () => { const q = f(); return [q[0] + 0.041, q[1], q[2] - 0.058]; };      // (B, a phone, his face at its nearest: he a little to the left of the middle, and she, a step behind him, wholly out: a quarter of her face stood at the picture's edge)\n      const glassE = (n) =>",'B off her')
+rep(Y,"[X0 - 0.72, 1.56, Z0 + 0.68], hisC, [33, 24.5], {}); }","[X0 - 0.72, 1.56, Z0 + 0.68], hisC, [33, 24.5], k === 'C' ? { p: [[X0 - 0.80, 1.55, Z0 + 0.96], null, [X0 - 0.62, 1.56, Z0 + 0.76], null] } : {}); }      // (C, a phone: from where he stands between the lens and her: one of her eyes looked out from behind his collar)",'C the turning')
+rep(Y,"'twoB', Z(4.2, 1.42, 1.9), Z(1.86, 1.30, 3.03), [52, 36], Z(4.34, 1.42, 1.84), Z(1.86, 1.30, 3.03), [52, 36], { focus: false });","'twoB', Z(4.2, 1.42, 1.9), Z(1.86, 1.30, 3.03), [52, 36], Z(4.34, 1.42, 1.84), Z(1.86, 1.30, 3.03), [52, 36], { focus: false, p: [null, Z(1.86, 1.30, 2.985), null, Z(1.86, 1.30, 2.985)] });",'B two')
+rep(Y,"{ focus: false, p: [[LX - 0.10, 1.44, LZ + 2.0], [LX + 0.22, 1.16, LBZ + 1.2], [LX - 0.08, 1.44, LZ + 1.8], [LX + 0.24, 1.17, LBZ + 1.2]] });","{ focus: false, p: [[LX + 0.22, 1.44, LZ + 1.65], herGo, [LX + 0.18, 1.44, LZ + 1.5], [LX - 0.30, 1.17, LBZ + 1.5]] });",'D with her, past him')
+rep(Y,"return [g.x + 0.28, 1.12, g.z - 0.40]; };","return [g.x + 0.75, 1.14, g.z - 0.50]; };",'D ahead of her')
+rep(Y,"(a phone goes with her: its narrow picture stood on the empty floor until she was at the lift)","(a phone goes with her from the desk, and as she nears the lift he stands in it, watching her go)",'D said')
+# ---------------- the mirror's film: him whole in the glass too
+rep(Y,"'glass6', E6(6.58, 1.50, 2.12),","'glass6', E6(6.63, 1.50, 2.12),",'MB both whole')
 for f,s in T.items(): open(P+f,'w',encoding='utf-8').write(s)
 print('written',len(T),'files in',P)

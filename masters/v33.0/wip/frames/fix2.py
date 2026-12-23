@@ -75,8 +75,8 @@ rep(W,"    const cabMat = (extra) => new THREE.ShaderMaterial(Object.assign({\n"
         const pin = n ? [256, py - 10] : [140, py - 8]; x.fillStyle = '#ff5a4a'; x.beginPath(); x.moveTo(pin[0], pin[1]); x.bezierCurveTo(pin[0] - 44, pin[1] - 46, pin[0] - 30, pin[1] - 104, pin[0], pin[1] - 104); x.bezierCurveTo(pin[0] + 30, pin[1] - 104, pin[0] + 44, pin[1] - 46, pin[0], pin[1]); x.fill(); x.fillStyle = '#fff'; x.beginPath(); x.arc(pin[0], pin[1] - 68, 13, 0, 7); x.fill();
         const ay = n ? py + 62 : 520; x.fillStyle = '#ebf2ff'; x.beginPath(); x.moveTo(256, ay - 44); x.lineTo(222, ay + 30); x.lineTo(256, ay + 10); x.lineTo(290, ay + 30); x.closePath(); x.fill();
         x.fillStyle = '#185c42'; rr(14, 14, 484, 96, 16); x.fillStyle = '#fff'; x.textBaseline = 'middle'; x.textAlign = 'left'; x.font = '600 44px "Helvetica Neue", Arial, sans-serif';
-        if (!n) { x.beginPath(); x.moveTo(34, 58); x.lineTo(62, 36); x.lineTo(62, 50); x.lineTo(92, 50); x.lineTo(92, 90); x.lineTo(78, 90); x.lineTo(78, 65); x.lineTo(62, 65); x.lineTo(62, 80); x.closePath(); x.fill(); x.fillText('40 m', 112, 64); } else x.fillText('You have arrived', 34, 64);
-        x.fillStyle = '#1c222c'; rr(14, 552, 484, 74, 14); x.fillStyle = '#78dc96'; x.font = '600 38px "Helvetica Neue", Arial, sans-serif'; x.fillText('23:42', 34, 591); x.fillStyle = '#dce2ec'; x.font = '34px "Helvetica Neue", Arial, sans-serif'; x.textAlign = 'right'; x.fillText(n ? 'Hotel' : '0 min', 480, 591); x.restore(); }
+        if (!n) { x.beginPath(); x.moveTo(62, 58); x.lineTo(90, 36); x.lineTo(90, 50); x.lineTo(120, 50); x.lineTo(120, 90); x.lineTo(106, 90); x.lineTo(106, 65); x.lineTo(90, 65); x.lineTo(90, 80); x.closePath(); x.fill(); x.fillText('40 m', 140, 64); } else x.fillText('You have arrived', 66, 64);
+        x.fillStyle = '#1c222c'; rr(14, 552, 484, 74, 14); x.fillStyle = '#78dc96'; x.font = '600 38px "Helvetica Neue", Arial, sans-serif'; x.fillText('23:42', 74, 591); x.fillStyle = '#dce2ec'; x.font = '34px "Helvetica Neue", Arial, sans-serif'; x.textAlign = 'right'; x.fillText(n ? 'Hotel' : '0 min', 446, 591); x.restore(); }
       const t = tex(done(THREE, c, false)); t.flipY = false; t.anisotropy = 4; CAB.nav.value = t; }
     const cabMat = (extra) => new THREE.ShaderMaterial(Object.assign({
 """,'19 the map')
@@ -105,11 +105,11 @@ rep(Y,"'goesL', [LX + 3.4, 1.42, LZ + 1.0], [LX - 0.9, 1.10, LBZ + 1.2], [48, 36
       "'goesL', [LX - 0.45, 1.44, LZ + 1.7], [LX - 0.15, 1.16, LBZ + 1.2], [62, 38], [LX - 0.40, 1.44, LZ + 1.45], [LX + 0.0, 1.17, LBZ + 1.2], [58, 35], { focus: false, p: [[LX - 0.10, 1.44, LZ + 2.0], [LX + 0.22, 1.16, LBZ + 1.2], [LX - 0.08, 1.44, LZ + 1.8], [LX + 0.24, 1.17, LBZ + 1.2]] });",'20 past his shoulder')
 # ---------------- 10 · C: asleep from in front, then the doors
 rep(Y,"keys.push(keyAt(T.after, 'after', eyeC(-0.578, 0.127, 1.7), SEATC, { cut: true, fp: 50, fd: 40 }), keyAt(tu0, 'after', eyeC(-0.566, 0.122, 1.69), SEATC, { fp: 49, fd: 39 }), keyAt(tu1, 'dawn', eyeC(-0.6, 0.06, 1.74), DAWNC, { fp: 56, fd: 46 }), keyAt(Math.max(T.end, tu1 + 0.1), 'dawn', eyeC(-0.62, 0.04, 1.75), DAWNC, { fp: 54, fd: 44 })); }",
-      "/* (FRAMES, 23 Dec 2026: from above and behind her the picture was a mass of black hair on a white shirt: nobody could tell it is a woman asleep. Her lids shut now (R128): from in front and\n"
-      "           a little to one side, near, her bowed face and the chair's wings, slowly nearer; and its own cut to over her shoulder at the glass doors and the morning in them) */\n"
-      "        const ASL = [CC[0], 1.02, CC[2] + 0.10], TOD = [LOB.x + 0.55, 1.42, WORLD.place.ST.porch + 0.5];\n"
-      "        keys.push(...SH(T.after, tu0, 'after', eyeC(1.72, 0.62, 1.22), ASL, [40, 30], eyeC(1.50, 0.52, 1.20), ASL, [36, 27], { focus: false }),\n"
-      "                  ...SH(tu0, Math.max(T.end, tu1 + 0.1), 'dawn', eyeC(-1.00, 0.62, 1.42), TOD, [56, 44], eyeC(-0.80, 0.50, 1.52), TOD, [52, 41], { focus: false })); }",'10 asleep, and the doors')
+      "/* (FRAMES, 23 Dec 2026: from above and behind her the picture was a mass of black hair on a white shirt: nobody could tell it is a woman asleep. Her lids shut now (R128): from low in front,\n"
+      "           near, her bowed face, slowly nearer (never from the side, nor her lap: the take holds her forearms up off it); and its own cut to over her shoulder at the glass doors and the morning in them) */\n"
+      "        const ASL = [CC[0], 0.99, CC[2] + 0.10], TOD = [LOB.x + 0.55, 1.42, WORLD.place.ST.porch + 0.5];\n"
+      "        keys.push(...SH(T.after, tu0, 'after', eyeC(1.44, 0.58, 0.80), ASL, [40, 30], eyeC(1.26, 0.50, 0.78), ASL, [37, 28], { focus: false }),\n"
+      "                  ...SH(tu0, Math.max(T.end, tu1 + 0.1), 'dawn', eyeC(-1.00, 0.62, 1.42), TOD, [56, 44], eyeC(-0.92, 0.54, 1.45), [TOD[0], 1.48, TOD[2]], [53, 42], { focus: false })); }",'10 asleep, and the doors')
 # (the two mornings' street, and the lobby's nights before them, have their cars and their people: v30.0, R49)
 rep(Y,"        if (t < T.lobby || (t >= T.after && k !== 'C')) hideF(cast.clerk);\n",
       "        if (t < T.lobby || (t >= T.after && k !== 'C')) hideF(cast.clerk);\n        { const st = t >= T.lobby && (t < T.after || k === 'C' || k === 'D') ? t : null; if (WORLD.streetTraffic) WORLD.streetTraffic(st, null, 150); if (WORLD.streetPeople) WORLD.streetPeople(st); }\n",'20 people and cars')
