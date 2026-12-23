@@ -113,8 +113,8 @@ diff -ruN base/b_world.js above/parts/b_world.js
        cityMist(gLs, LOB.x - 90, 150, CZ + 450, 2600, 330, 0.77, 0.32, "the city's mist, before the far towers");
 diff -ruN base/b_worldu_above.js above/parts/b_worldu_above.js
 --- base/b_worldu_above.js	1970-01-01 00:00:00.000000000 +0000
-+++ above/parts/b_worldu_above.js	2026-12-23 14:43:14.367563976 +0000
-@@ -0,0 +1,206 @@
++++ above/parts/b_worldu_above.js	2026-12-23 15:02:20.223734749 +0000
+@@ -0,0 +1,205 @@
 +    /* ================================================================ THE STREET AND THE CITY, SEEN FROM THE ROOMS' WINDOWS (23 Dec 2026, R153: "The streets is still too empty
 +       looking, both on ground and the top down view, the buildings are too basic looking, come on do better?"; R156: "You didnt even improve the buildings itself."; R137).
 +       READ FIRST in full-size pictures from both floors: from the ninth floor the two rows were lines of parapets with a black hole behind each (they are fronts only: the street never
@@ -164,13 +164,10 @@ diff -ruN base/b_worldu_above.js above/parts/b_worldu_above.js
 +          const cx = (u0 + u1) / 2, w = u1 - u0, far = Math.abs(cx - LOB.x); if (far > REACH || o.noRoof) return;
 +          const P = PAINTS[o.paint], top = o.roofTop || topOf(o), par = o.par || 0.95, dp = dpOf(i), bk = zf - f * dp, za = Math.min(zf, bk), zb = Math.max(zf, bk), mz = (za + zb) / 2, Z = (d) => zf - f * d;      // Z(d): d metres back from the front
 +          floor(A.roof, u0, za, u1, zb, top + 0.015);
-+          vquadZ(P, Z(0.16), u0, u1, top, top + par, -f);                                                             // the front parapet's inner face
 +          boxW(P, cx, top + 0.34, Z(dp - 0.08), w, 0.68, 0.16, 63 & ~32);                                               // the back one
-+          const L = units[i - 1], N = units[i + 1], lt = L ? (L[2].roofTop || topOf(L[2])) : base, nt = N ? (N[2].roofTop || topOf(N[2])) : base;
-+          /* the bare side of a house taller than the next; between two of a height the low wall between their roofs */
-+          if (lt < top - 0.5) { vquadX(P, u0 + 0.012, za, zb, lt, top + 0.5, -1); boxW(P, u0 + 0.08, top + 0.3, mz, 0.16, 0.6, dp, 63 & ~32); }
-+          if (nt < top - 0.5) { vquadX(P, u1 - 0.012, za, zb, nt, top + 0.5, 1); boxW(P, u1 - 0.08, top + 0.3, mz, 0.16, 0.6, dp, 63 & ~32); }
-+          else if (Math.abs(nt - top) <= 0.5 && N) boxW(P, u1, top + 0.26, mz, 0.14, 0.52, dp, 63 & ~32);
++          /* between two houses of a height the low wall between their roofs (a taller one's bare side, and the parapets' backs, are the rows' own: b_worldr_rows.js, seen from the street too) */
++          const N = units[i + 1], nt = N ? (N[2].roofTop || topOf(N[2])) : base;
++          if (N && Math.abs(nt - top) <= 0.5) boxW(P, u1, top + 0.26, mz, 0.14, 0.52, dp, 63 & ~32);
 +          const y = top + 0.015, room = r[0] < 0.24 && far < FULL, side = r[1] < 0.5 ? -1 : 1;
 +          if (room) {                                                                                             // a room somebody built up there: brick and board, its window lit, tin over it
 +            const rw = w * (0.62 + 0.2 * r[2]), rd = 3.6 + 1.8 * r[3], rh = 2.45, rx = cx + side * (w - rw) * 0.42, d0 = 4.2 + 1.5 * r[4], rz = Z(d0 + rd / 2);
@@ -180,18 +177,20 @@ diff -ruN base/b_worldu_above.js above/parts/b_worldu_above.js
 +            fq(mShopDark, rx + rw * 0.22, rx + rw * 0.22 + 0.8, y, y + 1.95, zF, f);
 +            const zq = [Z(d0 - 0.5), Z(d0 + rd + 0.35)].sort((a, b) => a - b), yh = y + rh + 0.42, yl = y + rh + 0.06, hiF = f > 0;
 +            quad(A.tin, [rx - rw / 2 - 0.25, hiF ? yl : yh, zq[1]], [rx + rw / 2 + 0.25, hiF ? yl : yh, zq[1]], [rx + rw / 2 + 0.25, hiF ? yh : yl, zq[0]], [rx - rw / 2 - 0.25, hiF ? yh : yl, zq[0]], rx * 0.7, 0);
-+          } else if (r[0] < 0.92) {                                                                                // the stair head, its door, a lamp over some
-+            const sw = 2.3 + 0.5 * r[2], sd = 2.7 + 0.8 * r[3], sh = 2.45 + 0.3 * r[4], sx = cx + side * (w / 2 - sw / 2 - 0.12), sz = Z(dp * (0.52 + 0.2 * r[5]) + sd / 2);
-+            boxW(P, sx, y + sh / 2, sz, sw, sh, sd, 63 & ~48); boxW(A.roof, sx, y + sh + 0.06, sz, sw + 0.36, 0.12, sd + 0.36, 63 & ~32);
++          } else if (r[0] < 0.88) {                                                                                // the stair head, its door, a lamp over some
++            const lng = r[20] < 0.34, sw = lng ? Math.min(w - 0.5, 3.0 + 0.7 * r[2]) : 1.9 + 0.7 * r[2], sd = lng ? 1.9 + 0.5 * r[3] : 2.6 + 1.4 * r[3], sh = 2.3 + 0.75 * r[4], sx = r[21] < 0.2 ? cx : cx + side * (w / 2 - sw / 2 - 0.12), sz = Z(Math.min(dp - sd / 2 - 0.3, dp * (r[22] < 0.24 ? 0.2 + 0.1 * r[5] : 0.42 + 0.42 * r[5]) + sd / 2));
++            boxW(P, sx, y + sh / 2, sz, sw, sh, sd, 63 & ~48);
++            if (r[23] < 0.3) { const hq = r[24] < 0.5 ? 0.42 : 0.06, lq = r[24] < 0.5 ? 0.06 : 0.42; quad(A.tin, [sx - sw / 2 - 0.2, y + sh + lq, sz + sd / 2 + 0.3], [sx + sw / 2 + 0.2, y + sh + lq, sz + sd / 2 + 0.3], [sx + sw / 2 + 0.2, y + sh + hq, sz - sd / 2 - 0.3], [sx - sw / 2 - 0.2, y + sh + hq, sz - sd / 2 - 0.3], sx * 0.7, 0); }
++            else boxW(A.roof, sx, y + sh + 0.06, sz, sw + 0.36, 0.12, sd + 0.36, 63 & ~32);
 +            fq(mShopDark, sx - 0.42, sx + 0.42, y, y + 1.98, sz + f * (sd / 2 + 0.012), f);
 +            if (r[6] < 0.42 && far < FULL) { const lz = sz + f * (sd / 2 + 0.16); ABOVE55.lamps.push([sx, y + 2.2, lz, 0.2, r[7] < 0.6 ? 1.0 : 0.8, r[7] < 0.6 ? 0.72 : 0.94, r[7] < 0.6 ? 0.42 : 1.0, 0, 0]);
 +              ABOVE55.pools.push([sx, y + 0.02, lz + f * 0.9, 1.9]); }
-+            const nt2 = r[8] < 0.7 ? 1 + (r[9] < 0.4 ? 1 : 0) : 0;
++            const nt2 = r[23] >= 0.3 && r[8] < 0.62 ? 1 + (r[9] < 0.36 && sw > 2.3 ? 1 : 0) : 0;                     // (tanks on a flat cap only)
 +            for (let k = 0; k < nt2; k++) lathe(r[10] < 0.32 ? mTankBlue : mTank, [[0.53, 0], [0.53, 1.1], [0.44, 1.26], [0.0, 1.32]], sx + (nt2 > 1 ? (k - 0.5) * 1.14 : 0), y + sh + 0.12, sz, 9);
 +          }
 +          if (far > FULL) return;
-+          if (r[11] < 0.34) {                                                                                     // a lean-to: tin on four posts across the back, things under it in the dark
-+            const d1 = 2.6 + 1.2 * r[12], zq = [Z(dp - 0.3), Z(dp - 0.3 - d1)].sort((a, b) => a - b), xa = u0 + 0.3, xb = u1 - 0.3, hB = f > 0 ? 2.15 : 2.55, hF = f > 0 ? 2.55 : 2.15;
++          if (r[11] < 0.30) {                                                                                     // a lean-to: tin on four posts across the back, things under it in the dark
++            const d1 = 2.2 + 1.9 * r[12], hw = r[25] < 0.45, zq = [Z(dp - 0.3), Z(dp - 0.3 - d1)].sort((a, b) => a - b), xa = hw && side < 0 ? cx : u0 + 0.3, xb = hw && side > 0 ? cx : u1 - 0.3, hB = f > 0 ? 2.15 : 2.55, hF = f > 0 ? 2.55 : 2.15;
 +            for (const px of [xa + 0.1, xb - 0.1]) { bar(mSteelDark, [px, y, zq[0] + 0.1], [px, y + hB, zq[0] + 0.1], 0.03, 4); bar(mSteelDark, [px, y, zq[1] - 0.1], [px, y + hF, zq[1] - 0.1], 0.03, 4); }
 +            quad(A.tin, [xa - 0.15, y + hF + 0.03, zq[1] + 0.2], [xb + 0.15, y + hF + 0.03, zq[1] + 0.2], [xb + 0.15, y + hB + 0.03, zq[0] - 0.2], [xa - 0.15, y + hB + 0.03, zq[0] - 0.2], xa * 0.7, 0); }
 +          { const n = r[13] < 0.5 ? 1 + ((r[14] * 3) | 0) : 0;                                                        // compressors along the side wall

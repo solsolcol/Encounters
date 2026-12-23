@@ -5,7 +5,7 @@
    picks.json: {"ch1": "f3", ...} says which moment; a chapter with no picture yet takes a stand-in (named in STAND), and the script says so.   python3 -I season.py <shots dir> <out.webp> [--write <part file>]"""
 import sys, os, json
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 SH, OUT = sys.argv[1], sys.argv[2]; PART = sys.argv[sys.argv.index('--write') + 1] if '--write' in sys.argv else None
 ORDER = ['e5c5','e5c4','e5c3','e5c2','e5c1','e4c5','e4c4','e4c3','e4c2','e4c1','e3c5','e3c4','e3c3','e3c2','e3c1','e2c5','e2c4','e2c3','e2c2','e2c1','ch5','ch4','ch3','ch2','ch1']
 PK = {}
@@ -44,7 +44,7 @@ for i, k in enumerate(ORDER):
         im2 = (srgb(a) * 255 + 0.5).astype(np.uint8)
         zz = np.clip(z, 0.2, 200); near_m = float(np.percentile(zz, 1.5)); near_m = max(0.45, near_m * 0.96); far_m = float(min(80, max(near_m * 3, np.percentile(zz, 98.5))))
         iN, iF = 1 / near_m, 1 / far_m; v = np.clip((1 / np.clip(zz, near_m, far_m) - iF) / (iN - iF), 0, 1)
-        d = np.asarray(Image.fromarray((srgb(v) * 255 + 0.5).astype(np.uint8)).resize((DW, DH), Image.BILINEAR))
+        d = np.asarray(Image.fromarray((srgb(v) * 255 + 0.5).astype(np.uint8)).resize((DW, DH), Image.BILINEAR).filter(ImageFilter.GaussianBlur(0.9)))
         T.append([k, round(near_m, 3), round(far_m, 2), round(float(np.tan(np.radians(J['fov'] / 2))), 4)] + [round(float(q), 3) for q in a.reshape(-1, 3).mean(0) * 1.6])
         A[cy * CH:(cy + 1) * CH, cx * CW:(cx + 1) * CW] = im2; A[1440 + cy * DH:1440 + (cy + 1) * DH, cx * DW:(cx + 1) * DW] = d[..., None]
     else: T.append([k, 1.2, 40, 0.55, 0.05, 0.06, 0.08])

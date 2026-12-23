@@ -1,6 +1,6 @@
 diff -ruN base/b_world.js rows/parts/b_world.js
 --- base/b_world.js	2026-12-23 14:00:14.472841354 +0000
-+++ rows/parts/b_world.js	2026-12-23 14:57:09.153366206 +0000
++++ rows/parts/b_world.js	2026-12-23 15:02:20.245384698 +0000
 @@ -2966,49 +2966,63 @@
         paints quieter, patches, the rain's dark runs under every ledge, each ledge's own shade, splashed dirt over the pavement; none of it a picture, so nothing repeats.
         WALL55.k: the weather's strength, the lamps', what is left of the even light above, the signs' and shops'. */
@@ -160,7 +160,7 @@ diff -ruN base/b_world.js rows/parts/b_world.js
 +    const mCloth = [0x9a4a42, 0xd6d2c8, 0x44566e, 0xb09a6a, 0x5c6a60].flatMap(c => clothTex.map(t => M({ map: t, color: c, roughness: 0.95, alphaTest: 0.5, side: THREE.DoubleSide })));
      const mKerbRed = M({ map: wPic(wKerbRed(), 2.0, 0.3), roughness: 0.8, emissive: 0x080808 });
 -    const mShopIn = B({ color: 0xececec }), mSignLit = B({ color: 0xf2f2f2 }), mSignDim = M({ roughness: 0.75, emissive: 0x070707 });
-+    const mShopIn = B({ color: 0xd6d6d6 }), mShopInB = B({ color: 0x979797 }), mSignLit = B({ color: 0xa8a8a8 }), mSignDim = M({ roughness: 0.75, emissive: 0x070707 });
++    const mShopIn = B({ color: 0xd6d6d6 }), mShopInB = B({ color: 0x7e7e7e }), mSignLit = B({ color: 0xa8a8a8 }), mSignDim = M({ roughness: 0.75, emissive: 0x070707 });
      const mCross = B({ color: 0xffffff, alphaTest: 0.5, side: THREE.DoubleSide }), mCrossBox = B({ color: 0x23b35f });
 -    for (const m of [mShopIn, mSignLit, mSignDim, mCross]) m.visible = false;
 -    for (const [key, ms] of [['w55shopfronts', [mShopIn]], ['w55shopsigns', [mSignLit, mSignDim, mCross]]])
@@ -189,7 +189,16 @@ diff -ruN base/b_world.js rows/parts/b_world.js
          vquadZ(R() < 0.25 ? mRollGold : mRollGrey, Z(0.012), a0, a1, base, base + 2.9, f);
          boxW(P, cx, top + par + 0.04, Z(0.06), w, 0.08, 0.3, f > 0 ? 1 | 16 : 2 | 16);
          return;
-@@ -3145,7 +3166,7 @@
+@@ -3126,7 +3147,7 @@
+       vquadZ(P, Z(0), a0, a1, sh, base + gf, f);
+       if (o.sign != null) { fq(o.lit ? mSignLit : mSignDim, u0 + 0.36, u1 - 0.36, sh + 0.08, sh + 0.68, Z(0.035), f, SIGNCELL(o.sign));
+         boxW(mACBody, cx, sh + 0.38, Z(0.016), w - 0.7, 0.64, 0.03, FB);
+-        if (o.lit) wetSrc(cx, sh + 0.38, Z(0.1), Math.min(2.0, (w - 0.72) * 0.6), 0xfff0d8, 0.2); }
++        if (o.lit) wetSrc(cx, sh + 0.38, Z(0.1), Math.min(2.0, (w - 0.72) * 0.6), 0xfff0d8, 0.13); }
+       const k = o.kind;
+       if (k === 'shut' || k === 'gold') {
+         vquadZ(k === 'gold' ? mRollGold : mRollGrey, rec, a0, a1, base, sh - 0.12, f);
+@@ -3145,12 +3166,12 @@
          pool(cx, base + 0.006, Z(1.4), w - 0.4, 2.4, 0xffe2b0, 0.24, { parent: gL, look: 'street' });
          wetSrc(cx, base + 1.0, Z(0.3), Math.min(2.0, w * 0.5), 0xffe2b0, 0.24);
        } else {                                                         // a lit shop: the picture's own inside behind its glass
@@ -198,6 +207,13 @@ diff -ruN base/b_world.js rows/parts/b_world.js
          for (const px of [a0 + 0.03, a1 - 0.03]) boxW(mSteelDark, px, (base + sh) / 2, Z(-0.2), 0.05, sh - base, 0.05, 63);
          boxW(mSteelDark, cx, sh - 0.03, Z(-0.2), a1 - a0, 0.05, 0.05, 63);
          boxW(mTube, cx, sh - 0.09, Z(-0.15), a1 - a0 - 0.5, 0.03, 0.04, 63);
+-        pool(cx, base + 0.006, Z(1.6), w, 3.0, k === 'pharm' ? 0xd8ffe8 : k === 'lobby' ? 0xffd8a0 : 0xf4f8ff, 0.3, { parent: gL, look: 'street' });
+-        wetSrc(cx, base + 1.7, Z(0.3), Math.min(2.2, w * 0.55), k === 'pharm' ? 0xd8ffe8 : k === 'lobby' ? 0xffd8a0 : 0xf4f8ff, 0.34);
++        pool(cx, base + 0.006, Z(1.6), w, 3.0, k === 'pharm' ? 0xd8ffe8 : k === 'lobby' ? 0xffd8a0 : 0xe6eef8, k === 'lobby' ? 0.28 : 0.17, { parent: gL, look: 'street' });
++        wetSrc(cx, base + 1.7, Z(0.3), Math.min(2.2, w * 0.55), k === 'pharm' ? 0xd8ffe8 : k === 'lobby' ? 0xffd8a0 : 0xe6eef8, k === 'lobby' ? 0.3 : 0.17);
+         if (k === 'pharm') {                                          // its lit cross, out from the fascia's corner, both faces
+           const px = u1 - 0.55, py = sh + 0.95, zA = Math.min(Z(0.15), Z(0.85)), zB = Math.max(Z(0.15), Z(0.85));
+           for (const dx of [-0.032, 0.032]) quadPart(mCross, [px + dx, py - 0.35, zA], [px + dx, py - 0.35, zB], [px + dx, py + 0.35, zB], [px + dx, py + 0.35, zA], CROSSCELL);
 @@ -3168,8 +3189,6 @@
        for (let s = 1; s < o.storeys; s++) {
          const y0 = base + gf + (s - 1) * st, y1 = y0 + st, kind = o.floors[s];
@@ -215,7 +231,7 @@ diff -ruN base/b_world.js rows/parts/b_world.js
        rbox(P, cx, top + 0.06, Z(0.2), w - 0.02, 0.12, 0.4, 0.01);
        boxW(P, cx, top + par + 0.04, Z(0.04), w, 0.08, 0.3, FB);
        fq(mStreak, a0, a1, top + 0.15, top + par - 0.06, Z(0.011), f);
-@@ -3251,16 +3271,34 @@
+@@ -3251,16 +3271,35 @@
                                  : r < 0.74 ? { kind: 'noodle', sign: [2, 13, 14][(R() * 3) | 0], lit: R() < 0.7 }
                                  : r < 0.90 ? { kind: 'mart', sign: 3, lit: true }
                                  : r < 0.95 ? { kind: 'pharm', sign: 0, lit: true } : { kind: 'lobby', sign: 8, lit: true }));
@@ -242,19 +258,20 @@ diff -ruN base/b_world.js rows/parts/b_world.js
        let last = -9, hung = (seed * 7) % 16;
 -      units.forEach(([u0, u1, o], i) => { const cx = (u0 + u1) / 2, full = cx - LOB.x > -182 && cx - LOB.x < SHOPH.detail; shopUnit(R, u0, u1, zf, f, base, o, full); if (!full) return;
 +      units.forEach(([u0, u1, o], i) => { const cx = (u0 + u1) / 2, full = cx - LOB.x > -182 && cx - LOB.x < SHOPH.detail;
-+        if (o.spec) { if (o.spec.at[0] === u0) cols.push(specBuild(o.spec, o.spec.at[0], o.spec.at[1], zf, f, base)); return; }
++        if (o.spec) { if (o.spec.at[0] === u0) { const C = specBuild(o.spec, o.spec.at[0], o.spec.at[1], zf, f, base); cols.push(C); for (const U of units) if (U[2].spec === o.spec) { U[2].noRoof = true; U[2].roofTop = C[2]; } } return; }   // (it brings its own roof)
 +        cols.push([u0, u1, base + SHOPH.gf + (o.storeys - 1) * SHOPH.st, PAINTS[o.paint], o.kind, zf, f]);
 +        shopUnit(R, u0, u1, zf, f, base, o, full); if (!full) return;
          const c = { mart: [0.92, 0.97, 1.0], pharm: [0.62, 1.0, 0.80], lobby: [0.75, 0.52, 0.28], noodle: [0.80, 0.62, 0.40] }[o.kind]; if (c) { STREETGLOW.push({ f, x: cx, w: (u1 - u0) / 2 - 0.2, c }); WALL55.shops.push({ f, x: cx, w: (u1 - u0) / 2, c }); }
          /* a hanging sign on two units in three, never two of a kind near each other */
          const h = h1c(i * 3.7 + seed); if (h < 0.66 || i - last > 2) { last = i; hung = (hung + 1 + ((h * 97) | 0) % 4) % 16; hangSign(u0 + (h < 0.33 ? 0.35 : u1 - u0 - 0.35), zf, f, base + SHOPH.gf + 0.15 + (h1c(i * 1.3 + seed) > 0.5 ? 0.9 : 0), hung, h1c(i * 9.1 + seed) < 0.3 ? 0.78 : 1); } });
-+      rowSides(cols, zf, f, base); WALL55.cols.push(...cols);
++      rowSides(cols, zf, f); WALL55.cols.push(...cols);
++      (SHOPH.rows || (SHOPH.rows = [])).push({ units, zf, f, base });
        return units;
      }
      /* the far side, opposite the porch, as the picture has it: a motorcycle shop's shutter, the mini mart, the gold shop,
 diff -ruN base/b_worldr_rows.js rows/parts/b_worldr_rows.js
 --- base/b_worldr_rows.js	1970-01-01 00:00:00.000000000 +0000
-+++ rows/parts/b_worldr_rows.js	2026-12-23 14:57:09.161982349 +0000
++++ rows/parts/b_worldr_rows.js	2026-12-23 15:02:20.256597796 +0000
 @@ -0,0 +1,153 @@
 +    /* ================================================================ WHAT ELSE STANDS IN THE TWO ROWS (R156, 23 Dec 2026: "You didnt even improve the buildings itself.")
 +       The rows were one kind of house for 400 m either way. Here are the others a Bangkok road has among its shophouses (docs/research/V33.0-BUILDINGS.md), each built, none a picture: an apartment
@@ -355,7 +372,7 @@ diff -ruN base/b_worldr_rows.js rows/parts/b_worldr_rows.js
 +        fq(mRoom, a0, a1, base + 0.12, base + 3.15, gz, f, officeCell(a0, a1, 3.03, base)); orientQ(C, [a0, base + 3.15, gz], [a1, base + 3.15, gz], [a1, base + 3.15, Z(0)], [a0, base + 3.15, Z(0)], false); orientQ(mStonePale, [a0, base + 0.12, gz], [a1, base + 0.12, gz], [a1, base + 0.12, Z(0.1)], [a0, base + 0.12, Z(0.1)], true);
 +        const V = b === door ? [a0 + 0.03, mx - 0.85, mx, mx + 0.85, a1 - 0.03] : [a0 + 0.03, a0 + (a1 - a0) / 3, a0 + (a1 - a0) * 2 / 3, a1 - 0.03]; for (const px of V) boxW(mSteelDark, px, base + 1.63, Z(-0.86), 0.05, 3.03, 0.06, 63); boxW(mSteelDark, mx, base + 2.4, Z(-0.86), a1 - a0, 0.06, 0.06, 63);
 +        if (b === door) for (const dx of [-0.09, 0.09]) bar(mGalv, [mx + dx, base + 0.95, Z(-0.8)], [mx + dx, base + 1.6, Z(-0.8)], 0.014, 6);
-+        pool(mx, base + 0.008, Z(1.2), a1 - a0, 2.8, 0xdcecff, 0.26, { parent: gL, look: 'street' }); wetSrc(mx, base + 1.7, Z(0.2), 2.0, 0xdcecff, 0.28); STREETGLOW.push({ f, x: mx, w: (a1 - a0) / 2, c: [0.62, 0.70, 0.78] }); WALL55.shops.push({ f, x: mx, w: (a1 - a0) / 2, c: [0.62, 0.70, 0.78] }); }
++        pool(mx, base + 0.008, Z(1.2), a1 - a0, 2.8, 0xdcecff, 0.17, { parent: gL, look: 'street' }); wetSrc(mx, base + 1.7, Z(0.2), 2.0, 0xdcecff, 0.17); STREETGLOW.push({ f, x: mx, w: (a1 - a0) / 2, c: [0.62, 0.70, 0.78] }); WALL55.shops.push({ f, x: mx, w: (a1 - a0) / 2, c: [0.62, 0.70, 0.78] }); }
 +      boxW(C, cx, base + 0.06, Z(0.0), w, 0.12, 0.5, FB); boxW(C, cx, base + 3.5, Z(0.03), w, 0.72, 0.26, FB);
 +      { const dx = (post(door) + post(door + 1)) / 2; boxW(C, dx, base + 3.24, Z(1.05), bw * 1.15, 0.17, 2.1, FB); boxW(mTube, dx, base + 3.145, Z(1.0), bw * 0.8, 0.02, 0.09, 63); }
 +      const busy = [1 + ((R() * (n - 2)) | 0), 1 + ((R() * (n - 2)) | 0)];

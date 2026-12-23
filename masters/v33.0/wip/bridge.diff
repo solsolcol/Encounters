@@ -1,6 +1,6 @@
 diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 --- base/c_zzbridge.js	1970-01-01 00:00:00.000000000 +0000
-+++ bridge/parts/c_zzbridge.js	2026-12-23 14:57:59.725256248 +0000
++++ bridge/parts/c_zzbridge.js	2026-12-23 15:05:29.924102740 +0000
 @@ -0,0 +1,329 @@
 +    /* ================================================================ THE BRIDGE INTO SEASON 2, ITS PICTURE: "THROUGH THE MIRROR" (masters/v33.0/parts/c_zzbridge.js; its clock, its
 +       cues and THE SWITCH THAT IS OFF: y_zbridge.js). Chad, 22 Dec 2026 (R121 of docs/V33.0-E5C5-PLAN.md): "I want the player to go straight into season 2 ... Think about a cool way to
@@ -300,7 +300,7 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +          const warm = t < 0.3; if (warm) { mine.phone.visible = mine.table.visible = true; }
 +          ring(0, T.k1, -0.17, 0.13, 0.75, t); ring(1, T.k2, 0.15, -0.06, 0.95, t); ring(2, T.k3, -0.02, 0.04, 1.25, t); ring(3, T.k3 + 0.55, 0.0, 0.03, 0.9 * brSm(T.k3, T.k3 + 1, t), t);
 +          BU.uOpen.value = brSm(T.k3 + 0.15, T.cross - 0.75, t); im.uniforms.uK.value = Math.max(0, Math.min(1, (t - T.k3 - 0.2) / (T.cross + 0.2 - T.k3 - 0.2)));
-+          hm.opacity = 0.62 * brSm(T.k3 + 0.3, T.cross - 1.2, t) + 0.10 * Math.max(0, 1 - Math.abs(t - T.k3 - 0.2) / 0.4);
++          hm.opacity = 0.36 * brSm(T.k3 + 0.3, T.cross - 1.2, t) + 0.10 * Math.max(0, 1 - Math.abs(t - T.k3 - 0.2) / 0.4);
 +          pq.visible = !inside; hq.visible = !inside && hm.opacity > 0.002; iq.visible = !inside && im.uniforms.uK.value > 0; fs.visible = inside || warm; pq.matrixWorldNeedsUpdate = true;
 +          /* the one last drawing's numbers */
 +          const tw = t - T.cross + 0.10; FU.uWave.value.set(Math.max(0, tw) * 1.55, tw > 0 && tw < 1.7 ? Math.min(1, tw / 0.12) * Math.pow(1 - tw / 1.7, 1.4) : 0); const tb = t - T.burn + 0.05; if (tb > 0 && tb < 0.45) FU.uWave.value.set(tb * 2.6, Math.min(1, tb / 0.05) * Math.pow(1 - tb / 0.45, 1.5) * 1.2);
@@ -333,7 +333,7 @@ diff -ruN base/c_zzbridge.js bridge/parts/c_zzbridge.js
 +    FILMSAPI.films.bridge = picBridge;                                   // (asked for by y_zbridge.js alone, and only when its switch is on)
 diff -ruN base/y_zbridge.js bridge/parts/y_zbridge.js
 --- base/y_zbridge.js	1970-01-01 00:00:00.000000000 +0000
-+++ bridge/parts/y_zbridge.js	2026-12-23 14:57:54.374488187 +0000
++++ bridge/parts/y_zbridge.js	2026-12-23 15:05:29.928157234 +0000
 @@ -0,0 +1,50 @@
 +  /* ================================================================ THE BRIDGE INTO SEASON 2, "THROUGH THE MIRROR" (masters/v33.0/parts/y_zbridge.js: its clock, its words, its cues and its switch; its picture:
 +     c_zzbridge.js). Chad, 22 Dec 2026 (R121): "The ending credits scene, i think take that out and keep it safe somewhere first. I want the player to go straight into season 2. And we will
@@ -352,8 +352,8 @@ diff -ruN base/y_zbridge.js bridge/parts/y_zbridge.js
 +    const { tr, step, fade, rawK, stage } = api, T = BR55, F = stage.films.films.bridge(T), W = Object.assign({}, BRWORDS, DATA.words);
 +    step(0, () => F.begin(api, s));
 +    tr(0, T.end, (k, t) => F.frame(t), rawK);
-+    fade(1.2, 3.9, 1, 0.42);                                             // out of the last card's black, into a room before the day: held down, so the glass is the brightest thing in it
-+    fade(T.k3 + 0.2, T.cross - 0.7, 0.42, 0);
++    fade(1.2, 3.9, 1, 0.56);                                             // out of the last card's black, into a room before the day: held down, so the glass is the brightest thing in it
++    fade(T.k3 + 0.9, T.cross - 0.25, 0.56, 0);
 +    fade(T.burn + 0.02, T.burn + 0.24, 0, 1);                            // the fire goes out: nothing at all, for a breath
 +    fade(T.burn + 0.55, T.burn + 1.5, 1, 0);
 +    fade(T.cut, T.cut + 0.02, 0, 1);                                     // white to black in one step, on the bell

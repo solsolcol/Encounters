@@ -28,6 +28,14 @@ for t,row in seen:
         big[K[a][0]]=max(big[K[a][0]],K[a][2])
         for b in range(a+1,len(K)):
             if abs(K[a][1]-K[b][1])<0.667: C[K[a][0]][K[b][0]]+=1; C[K[b][0]][K[a][0]]+=1
+mx=[]
+for t,row in seen:
+    K=sorted((nx,i) for i,(nx,px) in row.items() if px>=MINPX); b=0; bi=[]
+    for a_ in range(len(K)):
+        w=[i for nx,i in K if K[a_][0]<=nx<K[a_][0]+0.667]
+        if len(w)>b: b=len(w); bi=w
+    mx.append((b,t,bi))
+mx.sort(reverse=True); print('most people known within one third at once:',[(b,t,len(bi)) for b,t,bi in mx[:5]], 'who', [ (i,R[i]['take'][:6],round(R[i]['x'])) for i in mx[0][2]])
 def clash(A): return sum(C[i][j] for i in range(N) for j in range(i+1,N) if A[i]==A[j])
 def frames(A):
     n=0
@@ -49,9 +57,9 @@ def soft(A):
 P_=[i for i,r in enumerate(R) if r['path']]; PAIRS=[(a,b) for a in P_ for b in P_ if a<b and abs(R[a]['path'][0][0]-R[b]['path'][0][0])<4 and abs(R[a]['path'][0][1]-R[b]['path'][0][1])<0.6]
 print('people',N,'seen large at some moment',sum(1 for v in big if v>0),'couples',PAIRS); print('as cast: clash samples',clash(cur),'frames with a twin in one third',frames(cur),'of',len(seen))
 random.seed(55700); best=None
-for run in range(24):
-    A=cur[:] if run==0 else [random.choice('abcdefg') for _ in R]; e=clash(A)*3+soft(A); T=30.0
-    for k in range(60000):
+for run in range(int(sys.argv[2]) if len(sys.argv)>2 else 24):
+    A=cur[:] if run==0 else [random.choice('abcdefg') for _ in R]; e=clash(A)*3+soft(A); T=60.0
+    for k in range(120000):
         i=random.randrange(N); o=A[i]
         if random.random()<0.4:
             j=random.randrange(N); d0=sum(C[i][m]*(A[m]==A[i]) for m in range(N) if m!=i)+sum(C[j][m]*(A[m]==A[j]) for m in range(N) if m!=j); s0=soft(A); A[i],A[j]=A[j],A[i]; d1=sum(C[i][m]*(A[m]==A[i]) for m in range(N) if m!=i)+sum(C[j][m]*(A[m]==A[j]) for m in range(N) if m!=j); de=(d1-d0)*3+soft(A)-s0
@@ -63,7 +71,7 @@ for run in range(24):
             d0=sum(C[i][m] for m in range(N) if m!=i and A[m]==o); d1=sum(C[i][m] for m in range(N) if m!=i and A[m]==n); s0=soft(A); A[i]=n; de=(d1-d0)*3+soft(A)-s0
             if de<=0 or random.random()<math.exp(-de/T): e+=de
             else: A[i]=o
-        T=max(0.05,T*0.9998)
+        T=max(0.05,T*0.9999)
     v=(clash(A),soft(A))
     if best is None or (v[0]*3+v[1])<(best[0][0]*3+best[0][1]): best=(v,A[:]); 
 A=best[1]; print('solved: clash samples',best[0][0],'soft',best[0][1],'frames with a twin in one third',frames(A),'of',len(seen)); import collections; print('bodies',dict(collections.Counter(A)))
