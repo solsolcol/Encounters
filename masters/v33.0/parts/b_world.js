@@ -2608,7 +2608,7 @@
        and a patch finer than its lamps gives their average. `road`: [the road's middle z, how far either side of it is left
        dark (the street itself and its houses: built)] */
     function cityFloor(parent, x, y, z, size, road, name) {
-      const g = new THREE.PlaneGeometry(size, size); g.rotateX(-Math.PI / 2); owned.push(g);
+      const g = new THREE.PlaneGeometry(size, size, 48, 48); g.rotateX(-Math.PI / 2); owned.push(g);   // in cells: one piece 3.4 km across has no true depth (runX)
       /* (R125) from a room it is gone between 230 and 430 m (seen through: the far picture stands behind it there); from the street whole, as it was */
       const m = new THREE.ShaderMaterial({ fog: false, transparent: true,
         uniforms: { uCitySky: { value: CITYK.sky }, uCityHaze: { value: CITYK.hz }, uCityK: { value: CITYK.k }, uRoad: { value: new THREE.Vector2(road[0] - z, road[1]) } },
@@ -2723,6 +2723,13 @@
     /* (R125, 23 Dec 2026) the road, its pavements, its median and the viaduct run on to STLEN either way (they stopped at 200 m, in an empty haze); the
        houses are built to SHOPH.end as before, and the city's blocks carry both rows on past it */
     const STLEN = 620, WORLD_CITY = { k: CITYK, blocks: 0, lamps: 0 };
+    /* (R125's proof, 23 Dec 2026) A LONG FLAT THING IS LAID IN SHORT LENGTHS (v22.3's rule: a long strip near the lens draws badly). Run on to STLEN, the road, its
+       pavements, its median, its kerbs and its edge lines were each ONE piece 1,240 m long. A triangle's depth is worked out from its corners, and with corners
+       hundreds of metres off the screen the road's came out wrong by more than the few millimetres its markings, its lamp pools and its wet mirror stand above
+       it: from a man's height, looking along the road, all three were drawn UNDER it (measured in the lab: a plain black road, no line, no reflection; each back
+       with its depth test off). So every long piece goes down in 20 m lengths, cut at the same places, its picture running on unbroken (a picture is laid by
+       the world's own metres) */
+    const runX = (x0, x1, f, step = 20) => { const n = Math.max(1, Math.ceil((x1 - x0) / step - 1e-6)); for (let i = 0; i < n; i++) f(x0 + (x1 - x0) * i / n, x0 + (x1 - x0) * (i + 1) / n); };
     /* (R32 and R33, 21 Dec 2026: the AAA pass's A4, THE ROAD WET AFTER RAIN) every light over the road laid again in it as a
        streak running from under it toward the lens, as a wet road at night shows it: painted light (v9.4), one card a light
        in one instanced mesh, laid each frame from where the lens stands (wetTick), only on the road's asphalt (the drive under
@@ -2732,9 +2739,10 @@
        the road only from where it points) */
     const WET = { src: [], cars: [], taxi: [], mesh: null, max: 220 };
     const wetSrc = (x, y, z, w, c, k, f = null) => { WET.src.push({ x, y, z, w, c, k, f }); };
-    floor(mPave, LOB.x - STLEN, ST.drive[0], LOB.x + STLEN, ST.drive[1], GY_DRIVE);
-    floor(mAsphalt, LOB.x - STLEN, ST.road[0], LOB.x + STLEN, ST.road[1], GY_ROAD);
-    boxW(mKerb, LOB.x, (GY_DRIVE + GY_ROAD) / 2, ST.drive[1], STLEN * 2, GY_DRIVE - GY_ROAD, 0.2, 1 | 16);
+    runX(LOB.x - STLEN, LOB.x + STLEN, (a, b) => {
+      floor(mPave, a, ST.drive[0], b, ST.drive[1], GY_DRIVE);
+      floor(mAsphalt, a, ST.road[0], b, ST.road[1], GY_ROAD);
+      boxW(mKerb, (a + b) / 2, (GY_DRIVE + GY_ROAD) / 2, ST.drive[1], b - a, GY_DRIVE - GY_ROAD, 0.2, 1 | 16); });
     /* the porch's roof on four columns, its soffit's downlights */
     rbox(mConcrete, LOB.x, 4.2, (ST.drive[0] + ST.drive[1]) / 2, 14, 0.4, ST.drive[1] - ST.drive[0], 0.05);
     for (const [px, pz] of [[-6, 4.0], [6, 4.0], [-6, 11.5], [6, 11.5]]) {
@@ -2754,11 +2762,11 @@
        coffee shop's lit window; the porch's fascia and its lit soffit, the glass doors' frames, the doorman's stand, a brass
        luggage trolley, two palms; and THE TRAIN on the near track: four lit cars, nearly empty (the plan's 8) */
     const STX = { far: ST.road[1] + 4.5, medZ: [ST.rail - 2.0, ST.rail + 2.0], hw: 12.0, top: 46.0, deep: 20.0 };
-    for (const zz of [ST.rail - 4.15, ST.rail + 4.15]) boxW(mConcrete, LOB.x, 12.35, zz, STLEN * 2, 1.1, 0.2, 1 | 2 | 16);
+    for (const zz of [ST.rail - 4.15, ST.rail + 4.15]) runX(LOB.x - STLEN, LOB.x + STLEN, (a, b) => boxW(mConcrete, (a + b) / 2, 12.35, zz, b - a, 1.1, 0.2, 1 | 2 | 16));
     /* the median: raised, its kerbs painted in black and white blocks (as Bangkok's are), the piers standing on it */
     { const my = GY_ROAD + 0.18;
-      floor(mConcrete, LOB.x - STLEN, STX.medZ[0], LOB.x + STLEN, STX.medZ[1], my);
-      for (const [zz, f] of [[STX.medZ[0], 2], [STX.medZ[1], 1]]) boxW(mKerbPaint, LOB.x, (my + GY_ROAD) / 2, zz, STLEN * 2, my - GY_ROAD, 0.02, f);
+      runX(LOB.x - STLEN, LOB.x + STLEN, (a, b) => { floor(mConcrete, a, STX.medZ[0], b, STX.medZ[1], my);
+        for (const [zz, f] of [[STX.medZ[0], 2], [STX.medZ[1], 1]]) boxW(mKerbPaint, (a + b) / 2, (my + GY_ROAD) / 2, zz, b - a, my - GY_ROAD, 0.02, f); });
       solidXZ(LOB.x - 200, STX.medZ[0], LOB.x + 200, STX.medZ[1], 0.5); }
     /* ================================================================ (build 24) THE STREET'S SHOPHOUSES, BUILT IN CODE
        (R10 of the plan: "The street looks ridiculous with that single image looking like a flat card throughout. You need
@@ -2981,8 +2989,8 @@
     const FARPLAN = [['shut', 4, false, 0], ['mart', 3, true, null], ['gold', 1, false, null], ['noodle', 2, true, 2], ['pharm', 0, true, null], ['gate', 7, false, null],
                      ['shut', 5, false, 1], ['lobby', 8, true, 3], ['gold', null, false, null], ['gate', 10, false, null], ['shut', 12, false, 0], ['noodle', 13, true, null]];
     { let fi = 0;
-      floor(mPave, LOB.x - STLEN, ST.road[1], LOB.x + STLEN, SHOPH.far, GY_DRIVE);
-      boxW(mKerbRed, LOB.x, (GY_DRIVE + GY_ROAD) / 2, ST.road[1] + 0.1, STLEN * 2, GY_DRIVE - GY_ROAD, 0.2, 2 | 16);
+      runX(LOB.x - STLEN, LOB.x + STLEN, (a, b) => { floor(mPave, a, ST.road[1], b, SHOPH.far, GY_DRIVE);
+        boxW(mKerbRed, (a + b) / 2, (GY_DRIVE + GY_ROAD) / 2, ST.road[1] + 0.1, b - a, GY_DRIVE - GY_ROAD, 0.2, 2 | 16); });
       shopRow(55340, LOB.x - SHOPH.end, LOB.x + SHOPH.end, SHOPH.far, -1, GY_DRIVE, (a, b) => {
         if (b < LOB.x - 26 || a > LOB.x + 26 || fi >= FARPLAN.length) return null;
         const [kind, sign, lit, awning] = FARPLAN[fi++]; return { kind, sign, lit, awning }; });
@@ -3035,7 +3043,7 @@
     /* the lines: dashes between each side's two lanes, solid lines along both kerbs and the median */
     { const ly = GY_ROAD + 0.003;
       for (const zz of [(ST.road[0] + STX.medZ[0]) / 2, (STX.medZ[1] + ST.road[1]) / 2]) for (let xx = -333; xx < 333; xx += 9) floor(mLine, LOB.x + xx, zz - 0.07, LOB.x + xx + 3.0, zz + 0.07, ly);
-      for (const zz of [ST.road[0] + 0.35, STX.medZ[0] - 0.3, STX.medZ[1] + 0.3, ST.road[1] - 0.35]) floor(mLine, LOB.x - STLEN, zz - 0.06, LOB.x + STLEN, zz + 0.06, ly); }
+      for (const zz of [ST.road[0] + 0.35, STX.medZ[0] - 0.3, STX.medZ[1] + 0.3, ST.road[1] - 0.35]) runX(LOB.x - STLEN, LOB.x + STLEN, (a, b) => floor(mLine, a, zz - 0.06, b, zz + 0.06, ly)); }
     /* the sodium lamps: a galvanised pole on each kerb every 25 m (between the piers), its arm over the road, the lamp's
        head, its glow; every pool on the road one mesh */
     { const lp = [], lu = [], li = [];
@@ -3187,6 +3195,48 @@
     }
     /* motorbikes parked on the near pavement past the porch (e4c1's, declared: WORLD_REUSE) */
     if (have('e4moto')) /* (R87: the three that stood left of the porch were in the way of a taxi turning in clear of its columns: now with the fourth, right of it) */ for (const [px, ry, i] of [[17.4, -0.44, 0], [18.7, -0.36, 1], [20.0, -0.48, 2], [16.2, -0.4, 3]]) place('streetMoto' + i, 'e4moto', LOB.x + px, GY_DRIVE, ST.drive[1] - 1.2, ry, { parent: gL, h: 1.05 });
+    /* (R125, 23 Dec 2026: "the entire street needs to be completely built out even more, right now it is still heavily lacking in details") THE STREET'S SMALL
+       THINGS, read against what a Bangkok main road under the railway has: each pier's foot banded black and white as the kerbs are, a rain pipe down two of its
+       faces; a steel fence down the median beside the piers (it stops people crossing under the railway), open at the two crossings; the crossings' stripes
+       and their stop lines; an arrow in every lane; and on the kerbs, between the lamp posts and the poles, well clear of the porch's drive, the carts and
+       wherever anyone stands or walks: the city's green bins with their yellow lids, red fire hydrants, grey cable cabinets on their plinths. Each of those
+       a solid, so the motion check reads a body or the cab in one. Traffic keeps left: the hotel's side runs toward +x */
+    { const mBin = M({ color: 0x2c6a3c, roughness: 0.62 }), mBinLid = M({ color: 0xd8b21c, roughness: 0.55 }), mHyd = M({ color: 0xa81e16, roughness: 0.5 }), mCab = M({ color: 0x858b90, roughness: 0.5, metalness: 0.35 });
+      const my = GY_ROAD + 0.18, ly = GY_ROAD + 0.0035, XING55 = [34, -58], fz = ST.rail + 1.55;
+      for (let px = -200; px <= 200; px += 25) { const x = LOB.x + px;
+        boxW(mKerbPaint, x, my + 0.45, ST.rail, 1.86, 0.9, 1.86, 15);
+        for (const sx of [-1, 1]) { const pz = ST.rail - 0.45 * sx;
+          bar(mGalv, [x + sx * 0.96, 10.1, pz], [x + sx * 0.96, my + 0.3, pz], 0.055, 8); bar(mGalv, [x + sx * 0.96, my + 0.3, pz], [x + sx * 1.22, my + 0.05, pz], 0.055, 8); } }
+      /* the median's fence: a post every 2.5 m, two rails; open 3 m either side of a crossing's middle */
+      { const runs = []; let a = LOB.x - 200;
+        for (const c of XING55.map(c => LOB.x + c).sort((p, q) => p - q)) { runs.push([a, c - 3.0]); a = c + 3.0; } runs.push([a, LOB.x + 200]);
+        for (const [ra, rb] of runs) { const n = Math.max(1, Math.round((rb - ra) / 2.5));
+          for (let i = 0; i <= n; i++) { const fx = ra + (rb - ra) * i / n; bar(mGalv, [fx, my, fz], [fx, my + 1.05, fz], 0.028, 6); }
+          for (const fy of [my + 0.55, my + 1.0]) bar(mGalv, [ra, fy, fz], [rb, fy, fz], 0.022, 6); } }
+      /* the crossings: stripes along the traffic's way across each side's two lanes, a stop line before each */
+      for (const c of XING55) { const xc = LOB.x + c;
+        for (const [z0, z1, flow] of [[ST.road[0] + 0.55, STX.medZ[0] - 0.45, 1], [STX.medZ[1] + 0.45, ST.road[1] - 0.55, -1]]) {
+          for (let z = z0; z + 0.5 <= z1 + 0.001; z += 1.0) floor(mLine, xc - 1.6, z, xc + 1.6, z + 0.5, ly);
+          floor(mLine, xc - flow * 3.6 - 0.15, z0, xc - flow * 3.6 + 0.15, z1, ly); } }
+      /* an arrow in every lane, every 45 m, pointing the lane's way (its head three steps) */
+      { const arrow = (x, zc, dir) => { const A = (p, q, hw) => floor(mLine, Math.min(x + dir * p, x + dir * q), zc - hw, Math.max(x + dir * p, x + dir * q), zc + hw, ly);
+          A(0, 1.9, 0.075); A(1.9, 2.2, 0.30); A(2.2, 2.5, 0.20); A(2.5, 2.8, 0.10); };
+        for (let ax = -180; ax <= 180; ax += 45) { if (XING55.some(c => Math.abs(c - ax) < 9)) continue;
+          for (const [za, zb, dir] of [[ST.road[0], STX.medZ[0], 1], [STX.medZ[1], ST.road[1], -1]]) for (const k of [0.25, 0.75]) arrow(LOB.x + ax, za + (zb - za) * k, dir); } }
+      /* the kerbs' things. Far kerb (the lamp posts' line): anywhere but where the uncle stands looking for a taxi; near kerb: only east of the drive and the
+         parked motorbikes (the cab turns in across the kerb west of the porch, the carts and their tables stand west of that) */
+      const zF = ST.road[1] + 0.55, zN = ST.drive[1] - 0.55;
+      const bin = (x, z) => { rbox(mBin, x, GY_DRIVE + 0.45, z, 0.5, 0.9, 0.5, 0.04); rbox(mBinLid, x, GY_DRIVE + 0.95, z, 0.54, 0.1, 0.54, 0.04); solidBox(0.56, 1.0, 0.56, x, GY_DRIVE + 0.5, z); };
+      const hyd = (x, z) => { lathe(mHyd, [[0.0, 0], [0.11, 0], [0.11, 0.05], [0.085, 0.08], [0.085, 0.55], [0.11, 0.6], [0.09, 0.72], [0.03, 0.78], [0.0, 0.78]], x, GY_DRIVE, z, 12);
+        bar(mHyd, [x - 0.17, GY_DRIVE + 0.42, z], [x + 0.17, GY_DRIVE + 0.42, z], 0.04, 8); solidBox(0.36, 0.8, 0.24, x, GY_DRIVE + 0.4, z); };
+      const cab = (x, z) => { boxW(mConcrete, x, GY_DRIVE + 0.05, z, 1.0, 0.1, 0.48, 63 & ~32); rbox(mCab, x, GY_DRIVE + 0.75, z, 0.9, 1.3, 0.38, 0.03);
+        for (const dx of [-0.2, 0.2]) boxW(mSteelDark, x + dx, GY_DRIVE + 1.2, z, 0.26, 0.1, 0.39, 63); solidBox(1.0, 1.4, 0.48, x, GY_DRIVE + 0.7, z); };
+      for (const x of [-181, -131, -68, -31, 31, 81, 131, 181]) bin(LOB.x + x, zF);
+      for (const x of [-156, -106, 44, 144]) hyd(LOB.x + x, zF);
+      for (const x of [-194, -81, 19, 119]) cab(LOB.x + x, zF);
+      for (const x of [56, 106, 156]) bin(LOB.x + x, zN);
+      for (const x of [69, 169]) hyd(LOB.x + x, zN);
+      for (const x of [94, 144]) cab(LOB.x + x, zN); }
     flush(gLs);
     /* (R33, the AAA pass's A4) THE WET ROAD'S STREAKS: one card a light, on the line from the lens to under the light, as a
        wet road at night shows a light: brightest where the road would mirror it (e/(e+h) of the way out, e the lens's height
@@ -3236,7 +3286,8 @@
        clipped there) and laid on it as water lies on asphalt: clear in the puddles, drawn out upright and broken by the stones between them, stronger the flatter it is
        looked along. Only while a film asks (`roadMirror`), at half the picture's size; the streaks come in as the lens rises past a man's height */
     const RMIR = { on: false, k: 0, mesh: null, sz: new THREE.Vector2(), rt: tex(new THREE.WebGLRenderTarget(256, 256, { type: THREE.HalfFloatType })) };
-    { const g = new THREE.PlaneGeometry(400, ST.road[1] - ST.road[0]); g.rotateX(-Math.PI / 2); owned.push(g); const tm = new THREE.Matrix4(), cam = new THREE.PerspectiveCamera(), eye = new THREE.Vector3(), lookP = new THREE.Vector3(), rot = new THREE.Matrix4(), up = new THREE.Vector3(), pl = new THREE.Plane(), clip = new THREE.Vector4(), q = new THREE.Vector4(), N = new THREE.Vector3(0, 1, 0), at = new THREE.Vector3();
+    { const g = new THREE.PlaneGeometry(400, ST.road[1] - ST.road[0], 20, 1); g.rotateX(-Math.PI / 2); owned.push(g);   // in 20 m lengths, as the road under it (runX)
+      const tm = new THREE.Matrix4(), cam = new THREE.PerspectiveCamera(), eye = new THREE.Vector3(), lookP = new THREE.Vector3(), rot = new THREE.Matrix4(), up = new THREE.Vector3(), pl = new THREE.Plane(), clip = new THREE.Vector4(), q = new THREE.Vector4(), N = new THREE.Vector3(0, 1, 0), at = new THREE.Vector3();
       const mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { tD: { value: RMIR.rt.texture }, uTM: { value: tm }, uK: { value: 1 }, uE: { value: eye } },
         vertexShader: 'uniform mat4 uTM;\nvarying vec4 vU;\nvarying vec3 vW;\nvoid main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vU = uTM * w; gl_Position = projectionMatrix * viewMatrix * w; }',
         fragmentShader: '#include <common>\nuniform sampler2D tD;\nuniform float uK;\nuniform vec3 uE;\nvarying vec4 vU;\nvarying vec3 vW;\nfloat h2(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }\nfloat vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h2(i), h2(i + vec2(1.0, 0.0)), f.x), mix(h2(i + vec2(0.0, 1.0)), h2(i + vec2(1.0, 1.0)), f.x), f.y); }\n'
@@ -3493,10 +3544,10 @@
         UPONLY.push(cityTraffic(gLs, cars, 660, "the traffic's lamps, seen from a room")); }
       /* THE VIADUCT'S TWO TRACKS (from a room its deck was a bare dark slab): each two rails on their plinths, the power rail under its pale cover beside it, a
          cable trough down the middle */
-      { const ty = 11.8, L = STLEN * 2;
-        for (const tz of [ST.rail - 2.0, ST.rail + 2.0]) { for (const rz of [-0.7175, 0.7175]) { boxW(mConcrete, LOB.x, ty + 0.07, tz + rz, L, 0.14, 0.36, 63 & ~32); boxW(mGalv, LOB.x, ty + 0.21, tz + rz, L, 0.14, 0.07, 63 & ~32); }
-          boxW(mLine, LOB.x, ty + 0.2, tz + Math.sign(tz - ST.rail) * 1.28, L, 0.16, 0.12, 63 & ~32); }
-        boxW(mConcrete, LOB.x, ty + 0.13, ST.rail, L, 0.26, 0.7, 63 & ~32); }
+      { const ty = 11.8, X0 = LOB.x - STLEN, X1 = LOB.x + STLEN, SIDES = 1 | 2 | 16;   // in lengths (runX): its sides and its top; the two far ends are 620 m off, in the haze
+        for (const tz of [ST.rail - 2.0, ST.rail + 2.0]) { for (const rz of [-0.7175, 0.7175]) runX(X0, X1, (a, b) => { boxW(mConcrete, (a + b) / 2, ty + 0.07, tz + rz, b - a, 0.14, 0.36, SIDES); boxW(mGalv, (a + b) / 2, ty + 0.21, tz + rz, b - a, 0.14, 0.07, SIDES); });
+          runX(X0, X1, (a, b) => boxW(mLine, (a + b) / 2, ty + 0.2, tz + Math.sign(tz - ST.rail) * 1.28, b - a, 0.16, 0.12, SIDES)); }
+        runX(X0, X1, (a, b) => boxW(mConcrete, (a + b) / 2, ty + 0.13, ST.rail, b - a, 0.26, 0.7, SIDES)); }
       flush(gLs);
       cityMist(gLs, LOB.x, 34, CZ + 72, 1000, 80, 0.13, 0.22, "the city's mist, over the far roofs");
       cityMist(gLs, LOB.x + 60, 80, CZ + 205, 1700, 190, 0.41, 0.28, "the city's mist, among the blocks");
@@ -3716,7 +3767,10 @@
       if (bg != null && BG_OF[bg] && BG_OF[bg] !== lookNameW) worldLook(BG_OF[bg]);
       filmLightTick(cam);                                                  // (R33, the AAA pass's A3: c_cast.js)
       rlTick(at);                                                         // (R69: the hotel's real light)
-      if (at === 'L') { wetTick(_camW); trafficFacing(_camW); }
+      /* the streaks are laid from where the PICTURE's lens stands: the wet road's mirror draws the street again from under the road as it is itself drawn, and that
+         pass, laying them from its own lens down there, left none for whatever of the picture came after it (found 23 Dec 2026: at a man's height they were
+         there or gone by the order two things happened to be drawn in) */
+      if (at === 'L') { if (!MIR.busy) wetTick(_camW); trafficFacing(_camW); }
     }
     /* (R82, 22 Dec 2026: "the street image clips into the bed and covers half the room") ONE PLACE SHOWN, MADE SURE OF EVERY FRAME,
        before anything is drawn: the engine's warm passes show every place for one drawing and flip each back to the opposite of
