@@ -17,7 +17,7 @@ diff -ruN base/a_head.js life/parts/a_head.js
      /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
 diff -ruN base/b_world.js life/parts/b_world.js
 --- base/b_world.js	2026-12-23 14:00:14.472841354 +0000
-+++ life/parts/b_world.js	2026-12-23 14:19:59.107264091 +0000
++++ life/parts/b_world.js	2026-12-23 14:33:47.523385433 +0000
 @@ -77,16 +77,23 @@
         opening, each 12 m and more from any lens (made barefoot for the temple's ground): six more of the Wai Kru's crowd
         (episode 4 chapter 3; on episode 5 chapter 2's Singapore street too), nobody the player knows by name. Only the near
@@ -52,7 +52,24 @@ diff -ruN base/b_world.js life/parts/b_world.js
    };
    /* (episodes 1 to 3, declared all the same: v17.4) Chad's buffet warmers, on the breakfast room's counter. (R12: a table of
       its own, read by the assembler as the other two are: placed by a literal name, the warmers were refused as undeclared) */
-@@ -3435,7 +3442,7 @@
+@@ -3409,12 +3416,14 @@
+     /* (R72, 22 Dec 2026: the street outside the taxi alive) ALONG THE TAXI'S WAY: noodle carts still open under a bulb, a tin table and plastic stools by each, motorbikes
+        nosed in to the kerb between them. A cart's bulb lights the pavement, the wet road and whoever rides past (STREETGLOW) */
+     { const mStoolR = M({ color: 0xb4261c, roughness: 0.42, emissive: 0x120302 }), mStoolB = M({ color: 0x1f4f9a, roughness: 0.42, emissive: 0x02060f }), mTin = M({ color: 0xa8acb0, roughness: 0.32, metalness: 0.75, emissive: 0x0a0a0a }), mBulb = B({ color: 0xfff0d0 });
+-      const stool = (m, x, z, r) => { const y = GY_DRIVE; boxW(m, x, y + 0.445, z, 0.27, 0.02, 0.27, 63); boxW(m, x, y + 0.415, z, 0.245, 0.05, 0.245, 15); for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) bar(m, [x + a * 0.11, y + 0.42, z + b * 0.11], [x + a * 0.155, y, z + b * 0.155], 0.017, 4); };
++      /* (R153: people sit on some of them now: a stool as high as its own sitter's seat comes to with both feet on the ground, worked out per body and take) */
++      const LIFESTOOL = { 1: [0.483, 0.412, 0.407], 2: [0.476, 0.42], 3: [0.421, 0.455, 0.484, 0.407] };
++      const stool = (m, x, z, r, H = 0.455) => { const y = GY_DRIVE; boxW(m, x, y + H - 0.01, z, 0.27, 0.02, 0.27, 63); boxW(m, x, y + H - 0.04, z, 0.245, 0.05, 0.245, 15); for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) bar(m, [x + a * 0.11, y + H - 0.035, z + b * 0.11], [x + a * 0.155, y, z + b * 0.155], 0.017, 4); };
+       const z0 = ST.drive[1] - 1.05, stop = (px, i, dir) => { const x = LOB.x + px; if (have('w55foodcart')) place('nightCart' + i, 'w55foodcart', x, GY_DRIVE, z0, Math.PI + (i % 2 ? 0.1 : -0.07), { parent: gL, h: 1.85 });
+         lathe(mBulb, [[0, 0], [0.026, 0.012], [0.034, 0.045], [0.022, 0.08], [0, 0.09]], x - 0.1, GY_DRIVE + 1.60, z0 + 0.12, 8); glow(x - 0.1, GY_DRIVE + 1.62, z0 + 0.1, 1.5, 0xffdca0, 0.85, 'street', gL); glow(x - 0.1, GY_DRIVE + 1.62, z0 + 0.1, 5.0, 0xffb060, 0.16, 'street', gL);
+         pool(x, GY_DRIVE + 0.008, z0, 4.4, 3.4, 0xffc070, 0.55, { parent: gL, look: 'street' }); wetSrc(x, GY_DRIVE + 1.6, z0 + 0.6, 1.0, 0xffce8a, 0.6); STREETGLOW.push({ f: 1, x, w: 0.9, c: [1.0, 0.66, 0.34] });
+         const tx = x + dir * 1.95, tz = z0 - 0.45; boxW(mTin, tx, GY_DRIVE + 0.72, tz, 0.86, 0.025, 0.58, 63); for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) bar(mTin, [tx + a * 0.38, GY_DRIVE + 0.71, tz + b * 0.24], [tx - a * 0.36, GY_DRIVE, tz + b * 0.24], 0.012, 5);
+-        [[-0.2, -0.62, 0], [0.32, -0.66, 1], [0.62, 0.16, 0], [-0.18, 0.62, 0]].forEach(([a, b, c], k) => stool((k + i) % 3 === 1 ? mStoolB : mStoolR, tx + a, tz + b, 0)); boxW(mTin, tx - 0.2, GY_DRIVE + 0.775, tz + 0.05, 0.10, 0.09, 0.10, 63); boxW(mStoolR, tx + 0.02, GY_DRIVE + 0.785, tz + 0.1, 0.045, 0.11, 0.045, 63); };
++        [[-0.2, -0.62, 0], [0.32, -0.66, 1], [0.62, 0.16, 0], [-0.18, 0.62, 0]].forEach(([a, b, c], k) => stool((k + i) % 3 === 1 ? mStoolB : mStoolR, tx + a, tz + b, 0, (LIFESTOOL[i] || [])[k])); boxW(mTin, tx - 0.2, GY_DRIVE + 0.775, tz + 0.05, 0.10, 0.09, 0.10, 63); boxW(mStoolR, tx + 0.02, GY_DRIVE + 0.785, tz + 0.1, 0.045, 0.11, 0.045, 63); };
+       stop(-144.2, 0, 1); stop(-109.5, 1, -1); stop(-71.0, 2, 1); stop(-47.5, 3, -1);
+       if (have('e4moto')) [[-152.6, 0.35], [-151.7, 0.28], [-150.6, 0.42], [-127.0, 0.3], [-126.0, 0.38], [-93.0, 0.33], [-92.1, 0.24], [-60.0, 0.4], [-59.0, 0.31]].forEach(([px, a], i) => place('kerbMoto' + i, 'e4moto', LOB.x + px, GY_DRIVE, ST.drive[1] - 1.35, a, { parent: gL, h: 1.17 })); }
+     /* (R153, 23 Dec 2026: "The streets is still too empty looking, both on ground and the top down view, the buildings are too basic looking, come on do better?") THE STREET FILLED,
+@@ -3435,7 +3444,7 @@
        [[6.2, -0.05], [68.7, 0.06]].forEach(([px, a], i) => stall('fruitFar' + i, 'w55fruit', 2.45, px, zFar + 1.0, Math.PI + a, -0.25));
        stall('grillNear', 'w55grill', 2.55, -83.5, zNear - 1.3, 0.04, 0.25); stall('fruitNear0', 'w55fruit', 2.45, -31.0, zNear - 1.3, -0.05, 0.25); stall('fruitNear1', 'w55fruit', 2.45, 43.7, zNear - 1.3, 0.05, 0.25);
        if (have('w55mstand')) { place('motoStand', 'w55mstand', LOB.x + 31.0, GY_DRIVE, SHOPH.near + 0.78, 0, { parent: gLs, h: 2.6 }); solidBox(3.4, 2.4, 1.4, LOB.x + 31.0, GY_DRIVE + 1.2, SHOPH.near + 0.78); }
@@ -61,7 +78,7 @@ diff -ruN base/b_world.js life/parts/b_world.js
        if (have('w55tuk')) [[23.2, 0.03], [42.0, -0.02]].forEach(([px, a], i) => { place('kerbTuk' + i, 'w55tuk', LOB.x + px, GY_ROAD, zNear + 0.6, Math.PI + a, { parent: gLs, h: 1.85 }); solidBox(2.85, 1.7, 1.06, LOB.x + px, GY_ROAD + 0.85, zNear + 0.6); });
        if (have('w55trash')) [[51.9, zNear - 1.2, 0.4], [76.8, zNear - 1.2, 2.3], [48.2, zFar + 1.15, 1.1], [-173.2, zFar + 1.2, 3.7], [101.8, zFar + 1.15, 5.2]].forEach(([px, z, a], i) => place('kerbTrash' + i, 'w55trash', LOB.x + px, GY_DRIVE, z, a, { parent: gLs, h: 1.0 })); }
      /* (build 21) the taxi under the porch, its nose to +x as it pulls in (the films show it: WORLD.taxi; hidden in play) */
-@@ -3652,18 +3659,24 @@
+@@ -3652,18 +3661,24 @@
        { key: 'e4sedanfar', tint: [0.78, 0.78, 0.8], lane: 'B', dir: 1, jam: [3.4, 9.5], half: 2.2, lamp: 0.72 },
        { key: 'e4sedanfar', tint: [0.42, 0.08, 0.07], lane: 'C', dir: -1, v: 11.0, x0: 68.0, half: 2.2, lamp: 0.72, name: 'red' },
        { key: 'e4suvfar', tint: [0.1, 0.1, 0.11], lane: 'C', dir: -1, v: 11.0, x0: 470.0, half: 2.4, lamp: 0.86, name: 'suv' },
@@ -89,7 +106,7 @@ diff -ruN base/b_world.js life/parts/b_world.js
      ];
      { const mH = new THREE.PointsMaterial({ map: glowTex, color: 0xfff4e4, size: 1.5, sizeAttenuation: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
        const mT = new THREE.PointsMaterial({ map: glowTex, color: 0xff3424, size: 0.85, sizeAttenuation: true, transparent: true, opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending });
-@@ -3679,6 +3692,7 @@
+@@ -3679,6 +3694,7 @@
          const beam = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 7.5), mB); owned.push(beam.geometry);
          beam.rotation.x = -Math.PI / 2; beam.position.set(0, 0.03, -R.half - 3.6); beam.renderOrder = 2; g.add(beam);
          stand(R.key, 0, 0, 0, R.turn || 0, { parent: g, done: (m) => m.traverse(q => { if (!q.isMesh) return; for (const mt of [].concat(q.material)) if (mt && mt.color) mt.color.setRGB(R.tint[0], R.tint[1], R.tint[2]); }) });
@@ -97,7 +114,7 @@ diff -ruN base/b_world.js life/parts/b_world.js
        } }
      /* (build 129's pictures: a car's head lamps, drawn as glows, shone white off its nose seen from behind) EACH LAMP SEEN FROM
         WHERE IT POINTS: its glow full facing the lens, a faint ember from the side, nothing from behind; each drawing of the
-@@ -3695,13 +3709,13 @@
+@@ -3695,13 +3711,13 @@
        WET.cars.length = 0; let n = 0;
        for (const R of TRAF55) {
          n++;
@@ -114,7 +131,7 @@ diff -ruN base/b_world.js life/parts/b_world.js
            WET.cars.push({ x: hx, y: GY_ROAD + R.lamp, z: zl + sd, w: 0.5, c: 0xfff0dc, k: 0.85, f: [R.dir, 0], own: true });
            WET.cars.push({ x: tx, y: GY_ROAD + R.lamp + 0.1, z: zl + sd, w: 0.36, c: 0xff3020, k: 0.5, f: [-R.dir, 0], own: true }); }
        }
-@@ -3716,42 +3730,20 @@
+@@ -3716,42 +3732,20 @@
         and 20 m back); one past the porch by the noodle cart (20 m from the drive). The closing at dawn keeps nobody, as its
         film says: the night is over */
      const PPL55 = { list: [], clipOf: {}, t: null };
@@ -170,7 +187,7 @@ diff -ruN base/b_world.js life/parts/b_world.js
      const pplLen55 = (P) => { let L = 0; for (let i = 0; i < P.length - 1; i++) L += Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]); return L; };
      function pplAlong55(P, d) {
        let acc = 0;
-@@ -3760,54 +3752,23 @@
+@@ -3760,54 +3754,23 @@
          acc += L; }
        return [P[0][0], P[0][1], 0];
      }
@@ -236,7 +253,7 @@ diff -ruN base/b_world.js life/parts/b_world.js
      }
      /* (a probe's read: who is on the street, where, and whether each has landed) */
      function streetPeopleRead() { return PPL55.list.map(X => ({ who: X.who, kind: X.kind, ready: X.ready, shown: X.g.visible, speed: X.paceRead || null,
-@@ -4182,7 +4143,7 @@
+@@ -4182,7 +4145,7 @@
      function upRight(up) { if (gUp.visible !== up) gUp.visible = up; if (gDn.visible === up) gDn.visible = !up; for (const o of UPONLY) if (o.visible !== up) o.visible = up; }
      function worldTick(cam) {
        cityTick();
@@ -247,14 +264,14 @@ diff -ruN base/b_world.js life/parts/b_world.js
           the lens stands in is never rightly hidden: when it is, every place is put right again) */
 diff -ruN base/b_worldx_life.js life/parts/b_worldx_life.js
 --- base/b_worldx_life.js	1970-01-01 00:00:00.000000000 +0000
-+++ life/parts/b_worldx_life.js	2026-12-23 14:24:26.751984800 +0000
-@@ -0,0 +1,187 @@
++++ life/parts/b_worldx_life.js	2026-12-23 14:34:56.749247620 +0000
+@@ -0,0 +1,188 @@
 +    /* ================================================================ THE STREET'S LIFE (R153 and R159, 23 Dec 2026: "The streets is still too empty looking"; R33's "the street alive";
 +       the written list docs/research/V33.0-STREET.md): who sells, eats, waits, rides and walks on the pavements either side of the taxi's way, and the small things a Bangkok pavement has beside
 +       them. Called from b_world.js (functions only here, so nothing of it is read before it is written). Every place is taken from the street's own table: the kerbs at z 93 and 114, the fronts
 +       at 89.5 and 117.5, the lamps every 25 m from x -187.5, the poles between them, the stalls and tables where b_world.js stands them. */
 +    /* WHO IS WHERE. `take`: the take held; `path`: a walk; `sit`: [stool x, stool z], `up` its top over the pavement. `s`, `t`: the shirt's and the trousers' colour (laid on the crowd's white
-+       cloth), `h` their height against the body's own. Walking lines: the near pavement along the fronts (z 90.0, behind the sellers); the far one at 116.6 to 117.0 (behind the stalls), a couple
++       cloth), `h` their height against the body's own. Walking lines: the near pavement 70 cm off the fronts (z 90.2, between the menu boards and the sellers' backs), in file; the far one at 116.4 to 116.9 (behind the stalls), a couple
 +       abreast; every walk is long enough that nobody comes or goes while the street is seen */
 +    function lifeRoles() {
 +      const N = ST.drive[1], F = ST.road[1], y = GY_DRIVE, L = LOB.x, C = 'Checkout_Gesture', I = 'Idle_3', E = 'Sitting_Answering_Questions', H = 'Chair_Sit_Idle_M';
@@ -262,7 +279,7 @@ diff -ruN base/b_worldx_life.js life/parts/b_worldx_life.js
 +        sky = [0.32, 0.52, 0.78], grey = [0.3, 0.31, 0.33], denim = [0.1, 0.14, 0.27], khaki = [0.42, 0.34, 0.22], cream = [0.86, 0.78, 0.62], vest = [0.95, 0.27, 0.03], plum = [0.26, 0.1, 0.28], white = [0.92, 0.92, 0.95];
 +      const R = [], add = (who, x, z, ry, take, s, t, o = {}) => R.push(Object.assign({ who, x: L + x, y, z, ry, take, s, t, phase: (R.length * 1.73) % 6 }, o));
 +      const walk = (who, x0, x1, z, s, t, d0 = 0, o = {}) => R.push(Object.assign({ who, y, path: [[L + x0, z], [L + x1, z]], take: 'Walking', s, t, d0, gap: 60 }, o));
-+      const eat = (who, tx, dx, dz, ry, take, s, t) => R.push({ who, y, sit: [L + tx + dx, N - 1.5 + dz], up: 0.455, ry, take, s, t, phase: (R.length * 2.31) % 7 });
++      const eat = (who, tx, dx, dz, ry, take, s, t) => R.push({ who, y, sit: [L + tx + dx, N - 1.5 + dz], ry, take, s, t, phase: (R.length * 2.31) % 7 });   // (`up` is not asked: see lifeSkin)
 +      /* the noodle carts: each seller between his cart and the kerb, turned to the pavement; people at three of the four tin tables, on its own stools */
 +      add('devg', -144.3, N - 0.36, Math.PI, C, white, denim); add('devb', -143.6, N - 2.25, 0.15, I, teal, black);
 +      add('devd', -109.6, N - 0.36, Math.PI, C, grey, black); add('devg', -71.1, N - 0.36, Math.PI, C, maroon, denim); add('deve', -47.6, N - 0.36, Math.PI, C, sky, grey);
@@ -270,19 +287,19 @@ diff -ruN base/b_worldx_life.js life/parts/b_worldx_life.js
 +      eat('devb', -69.05, -0.2, -0.62, 0.05, E, plum, black); eat('deva', -69.05, 0.32, -0.66, -0.1, H, mustard, denim);
 +      eat('devd', -49.45, -0.2, -0.62, 0.0, E, khaki, grey); eat('devc', -49.45, -0.18, 0.62, Math.PI, H, navy, khaki); eat('devf', -49.45, 0.62, 0.16, -Math.PI / 2, E, pink, denim);
 +      /* the stalls under their umbrellas, near and far: a seller behind each, a customer waiting at some */
-+      add('deve', -83.4, N - 2.32, 0.04, C, maroon, black); add('devc', -82.0, N - 2.0, 1.2 + Math.PI, I, black, denim);
-+      add('devb', -31.0, N - 2.25, -0.05, C, mustard, denim); add('deve', 43.7, N - 2.25, 0.05, C, plum, black);
++      add('deve', -83.4, N - 2.36, 0.04, C, maroon, black); add('devc', -81.7, N - 1.8, 1.2 + Math.PI, I, black, denim);
++      add('devb', -31.0, N - 2.36, -0.05, C, mustard, denim); add('deve', 43.7, N - 2.36, 0.05, C, plum, black);
 +      add('devd', -168.7, F + 1.98, Math.PI, C, sky, grey); add('devd', -43.8, F + 1.98, Math.PI, C, white, black); add('devb', -45.5, F + 1.1, 1.3, I, sky, denim);
 +      add('deve', 6.2, F + 1.95, Math.PI, C, teal, black); add('deva', 4.4, F + 1.2, 1.25, I, white, denim); add('devg', 56.2, F + 1.98, Math.PI, C, grey, black); add('devd', 68.7, F + 1.95, Math.PI, C, forest, khaki);
 +      /* the motorbike taxi men in their orange vests at the stand past the porch, one astride his bike (lifeThings); a tuk-tuk's driver beside it */
-+      add('devc', 30.1, SHOPH.near + 1.95, 1.35, 'Stand_and_Chat', vest, denim); add('devd', 31.25, SHOPH.near + 2.05, -1.45, 'Listening_Gesture', vest, black); add('devg', 24.95, N - 0.55, 0.5, I, navy, khaki);
++      add('devc', 30.1, SHOPH.near + 1.95, 1.35, 'Stand_and_Chat', vest, denim); add('devd', 31.25, SHOPH.near + 2.05, -1.45, 'Listening_Gesture', vest, black); add('devg', 26.3, N - 0.8, 0.9, I, navy, khaki);
 +      add('devg', 21.2, N - 1.6, -0.4, I, white, white);
 +      /* at the far kerb looking up the road for a taxi; at the bus stop, waiting */
 +      add('devd', -5, F + 0.6, Math.PI - 0.8, I, null, null); add('devf', -92.6, F + 1.05, Math.PI + 0.25, I, white, denim); add('deva', -94.9, F + 1.2, Math.PI - 0.2, I, sky, black);
 +      /* the walkers: he and a girl walking the way the cab goes, a couple after them; two women coming the other way past the hotel; along the near fronts a couple in file, a girl and a man coming toward the cab */
-+      walk('devc', -150, -86, F + 2.75, null, null, 14.4); walk('deva', -80, -14, F + 2.62, teal, denim); walk('devg', -80.1, -14.1, F + 3.06, black, khaki, 0.12);
-+      walk('devf', 45, -21, F + 2.75, null, null, 2.7); walk('devb', 112, 46, F + 2.62, maroon, grey); walk('devc', 112.3, 46.3, F + 3.06, white, denim, 0.1);
-+      walk('devb', -124, -84, N - 3.0, forest, black); walk('devd', -125.2, -85.2, N - 2.94, null, null, 0.05); walk('deva', -20, -78, N - 3.0, cream, denim); walk('devg', -23.4, -78, N - 2.96, sky, black, 0.1);
++      walk('devc', -150, -86, F + 2.75, null, null, 14.4); walk('deva', -80, -14, F + 2.42, teal, denim); walk('devg', -80.1, -14.1, F + 2.86, black, khaki, 0.12);
++      walk('devf', 45, -21, F + 2.75, null, null, 2.7); walk('devb', 112, 46, F + 2.42, maroon, grey); walk('devc', 112.3, 46.3, F + 2.86, white, denim, 0.1);
++      walk('devb', -124, -84, N - 2.8, forest, black); walk('devd', -125.2, -85.2, N - 2.78, null, null, 0.05); walk('deva', -20, -78, N - 2.8, cream, denim); walk('devg', -23.4, -78, N - 2.78, sky, black, 0.1);
 +      return R;
 +    }
 +    /* A STREET PERSON'S CLOTHES AND SHOES, on the crowd's white cloth (its file untouched, v12.4). `aH` is the height on the body as it was made, 0 at the sole and 1 at the crown (these bodies'
@@ -340,9 +357,10 @@ diff -ruN base/b_worldx_life.js life/parts/b_worldx_life.js
 +          vs.sort((p, q) => p - q); const sp = vs.length ? vs[vs.length >> 1] : 0; if (sp > 0.6 && sp < 2.2) { X.speed = sp; X.paceRead = +sp.toFixed(3); } else X.paceRead = -(+sp.toFixed(3) || 0.001);
 +          X.phase = (R.d0 || 0) / X.speed;
 +        }
-+        /* SET DOWN BY ITS OWN SKIN: the soles on the pavement (the middle of six moments of the take), a sitter's seat on the stool's top with the hips over its middle */
++        /* SET DOWN BY ITS OWN SKIN: the soles on the pavement (the middle of six moments of the take), a sitter's hips over the stool's middle (each stool is drawn as high as its own sitter's seat
++           then comes to: b_world.js LIFESTOOL, 41 to 48 cm) */
 +        const ys = []; let hx = 0, hz = 0; for (let i = 0; i < 6; i++) { pose(clip.duration * (i + 0.5) / 6); const r = lifeSkin(X, R.sit ? 'seat' : 'feet'); ys.push(r.lo); hx += r.hx / 6; hz += r.hz / 6; } ys.sort((p, q) => p - q);
-+        X.dy = (R.sit ? R.up : 0) - ys[2]; X.fit = { lo: ys.map(v => +v.toFixed(3)), hx: +hx.toFixed(3), hz: +hz.toFixed(3) };
++        if (R.sit) { const f = []; for (let i = 0; i < 6; i++) { pose(clip.duration * (i + 0.5) / 6); f.push(lifeSkin(X, 'feet').lo); } f.sort((p, q) => p - q); X.dy = -f[2]; } else X.dy = -ys[2]; X.fit = { lo: ys.map(v => +v.toFixed(3)), hx: +hx.toFixed(3), hz: +hz.toFixed(3), top: R.sit ? +(ys[2] + X.dy).toFixed(3) : null };
 +        if (R.sit) { const c = Math.cos(R.ry), s = Math.sin(R.ry); X.x = R.sit[0] - (hx * c + hz * s); X.z = R.sit[1] - (-hx * s + hz * c); }
 +        if (!R.path) { g.position.set(X.x, X.y + X.dy, X.z); g.rotation.y = X.ry; X.dirty = true; g.updateMatrixWorld(true); }
 +        X.ready = true; if (PPL55.t != null) streetPeople(PPL55.t);
@@ -373,17 +391,17 @@ diff -ruN base/b_worldx_life.js life/parts/b_worldx_life.js
 +      const J = A.clone().addScaledVector(dir, la * Math.cos(a)).addScaledVector(pn, la * Math.sin(a)); lifeTurn(up, Bp.sub(A), J.clone().sub(A));
 +      const B2 = lo.getWorldPosition(new THREE.Vector3()), C2 = end.getWorldPosition(new THREE.Vector3()); lifeTurn(lo, C2.sub(B2), A.clone().addScaledVector(dir, d).sub(B2));
 +    }
-+    /* A MAN ASTRIDE THE GAME'S MOTORBIKE, posed once and drawn as a still (v21.16): he sits as the library's chair sit does, set on the bike's own seat (measured on e4moto: its top 0.82 m up,
-+       20 cm behind its middle), leaning a little, his feet on its pegs and his wrists behind its grips (0.36 m either side, 0.98 up, 0.29 forward), the legs apart so the bike's middle passes between them;
++    /* A MAN ASTRIDE THE GAME'S MOTORBIKE, posed once and drawn as a still (v21.16): he sits as the library's chair sit does, set on the bike's own seat (measured on e4moto: its top 0.815 m up),
++       leaning forward 18 degrees so both hands reach (worked out on three of the bodies: wrists on their marks, elbows bent 117 to 153, knees 101 to 110, 0 to 41 of 2,094 leg points in the bike), his feet on its pegs and his wrists behind its grips (0.36 m either side, 0.98 up, 0.29 forward), the legs apart so the bike's middle passes between them;
 +       a helmet, and for the delivery man his box behind him. The bike's nose is down +z of `g`'s child, so he is built that way and turned with it */
 +    function lifeRider(g, o) { Promise.resolve().then(() => { const [takes, mid, far] = PPLBODY55[o.who], key = o.near ? mid : far; if (![takes, key].every(have)) { waiting.add(key); return; }
 +      return Promise.all([parseOnce(key), pplClips55(o.who)]).then(([body, clips]) => { if (!alive) return; const t = new THREE.Group(), m = cloneSkinned(body.scene), b = {}; t.add(m); m.traverse(q => { if (q.isBone) b[q.name] = q; });
 +        const clip = clips.find(c => c.name === 'Chair_Sit_Idle_M') || clips.find(c => /Sit/.test(c.name)), mx = new THREE.AnimationMixer(m), ac = mx.clipAction(clip); ac.play(); ac.time = 0.35; mx.update(0); t.updateMatrixWorld(true);
-+        let mesh = null; m.traverse(q => { if (q.isSkinnedMesh && !mesh) mesh = q; }); const X = { near: [mesh], g: t, hips: b.Hips }, r = lifeSkin(X, 'seat'), SEAT = o.seat || [0.815, -0.2]; m.position.set(-r.hx, SEAT[0] - r.lo, SEAT[1] - r.hz); t.updateMatrixWorld(true);
-+        const V = (x, y, z) => new THREE.Vector3(x, y, z); { const q = new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), o.lean != null ? o.lean : 0.2), s = b.Spine02, w = s.getWorldQuaternion(new THREE.Quaternion()), p = s.parent.getWorldQuaternion(new THREE.Quaternion()); s.quaternion.copy(p.invert().multiply(q.multiply(w))); t.updateMatrixWorld(true); }
-+        { const q = new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), -(o.lean != null ? o.lean : 0.2) * 0.8), s = b.neck, w = s.getWorldQuaternion(new THREE.Quaternion()), p = s.parent.getWorldQuaternion(new THREE.Quaternion()); s.quaternion.copy(p.invert().multiply(q.multiply(w))); t.updateMatrixWorld(true); }
++        let mesh = null; m.traverse(q => { if (q.isSkinnedMesh && !mesh) mesh = q; }); const X = { near: [mesh], g: t, hips: b.Hips }, r = lifeSkin(X, 'seat'), SEAT = o.seat || [0.815, -0.06]; m.position.set(-r.hx, SEAT[0] - r.lo, SEAT[1] - r.hz); t.updateMatrixWorld(true);
++        const V = (x, y, z) => new THREE.Vector3(x, y, z); { const q = new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), o.lean != null ? o.lean : 0.32), s = b.Spine02, w = s.getWorldQuaternion(new THREE.Quaternion()), p = s.parent.getWorldQuaternion(new THREE.Quaternion()); s.quaternion.copy(p.invert().multiply(q.multiply(w))); t.updateMatrixWorld(true); }
++        { const q = new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), -(o.lean != null ? o.lean : 0.32) * 0.8), s = b.neck, w = s.getWorldQuaternion(new THREE.Quaternion()), p = s.parent.getWorldQuaternion(new THREE.Quaternion()); s.quaternion.copy(p.invert().multiply(q.multiply(w))); t.updateMatrixWorld(true); }
 +        for (const [S, sx] of [['Left', 1], ['Right', -1]]) { const fq = b[S + 'Foot'].getWorldQuaternion(new THREE.Quaternion());
-+          lifeLimb(b[S + 'UpLeg'], b[S + 'Leg'], b[S + 'Foot'], V(sx * 0.245, 0.37, 0.0), V(sx * 0.62, 0.86, 0.75)); b[S + 'Foot'].quaternion.copy(b[S + 'Leg'].getWorldQuaternion(new THREE.Quaternion()).invert().multiply(fq)); t.updateMatrixWorld(true);
++          lifeLimb(b[S + 'UpLeg'], b[S + 'Leg'], b[S + 'Foot'], V(sx * 0.25, 0.42, 0.04), V(sx * 0.62, 0.88, 0.75)); b[S + 'Foot'].quaternion.copy(b[S + 'Leg'].getWorldQuaternion(new THREE.Quaternion()).invert().multiply(fq)); t.updateMatrixWorld(true);
 +          if (!o.rest) lifeLimb(b[S + 'Arm'], b[S + 'ForeArm'], b[S + 'Hand'], V(sx * 0.345, 1.03, 0.19), V(sx * 0.75, 0.86, -0.25)); }
 +        const P = mesh.geometry.attributes.position, pos = new Float32Array(P.count * 3), v = V(0, 0, 0); for (let i = 0; i < P.count; i++) { mesh.getVertexPosition(i, v); mesh.localToWorld(v); pos.set([v.x, v.y, v.z], i * 3); }
 +        const ge = new THREE.BufferGeometry(); ge.setAttribute('position', new THREE.BufferAttribute(pos, 3)); ge.setAttribute('uv', mesh.geometry.attributes.uv); ge.setAttribute('aH', mesh.geometry.attributes.position); if (mesh.geometry.index) ge.setIndex(mesh.geometry.index); ge.computeVertexNormals(); lifeSeams(ge); owned.push(ge);
@@ -418,7 +436,7 @@ diff -ruN base/b_worldx_life.js life/parts/b_worldx_life.js
 +        const g = new THREE.PlaneGeometry(1, 1); g.rotateX(-Math.PI / 2); owned.push(g); const m = B({ map: tex(done(THREE, c, false)), transparent: true, opacity: 0.62, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
 +        const im = new THREE.InstancedMesh(g, m, 48); im.name = 'the dark under the street\'s people'; im.frustumCulled = false; im.count = 0; im.renderOrder = 1; im.visible = false; im.userData = { max: 48, m: new THREE.Matrix4() }; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); gL.add(im); PPL55.shade = im; }
 +      const F = ST.road[1], N = ST.drive[1], y = GY_DRIVE;
-+      if (have('w54rainfar')) { const T = [[-118.0, 4.5, 0.4], [-57.4, 4.9, 2.2], [18.6, 4.4, 1.1], [81.0, 4.8, 3.9]];
++      if (have('w54rainfar')) { const T = [[-118.0, 4.5, 0.4], [-57.4, 4.9, 2.2], [21.6, 4.4, 1.1], [93.7, 4.8, 3.9]];
 +        many('w54rainfar', T.map(([px, h, ry]) => ({ x: LOB.x + px, y, z: F + 0.95, ry, s: 1 })), gLs, 3, (made) => { for (const im of made) { const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0); im.name = 'the street trees'; im.frustumCulled = false;
 +          T.forEach(([px, h, ry], i) => { im.setMatrixAt(i, m4.compose(new THREE.Vector3(LOB.x + px, y, F + 0.95), q.setFromAxisAngle(up, ry), new THREE.Vector3(h * 0.72, h, h * 0.72))); }); im.instanceMatrix.needsUpdate = true; } });
 +        for (const [px] of T) solidBox(0.4, 2, 0.4, LOB.x + px, y + 1, F + 0.95); }
@@ -430,8 +448,8 @@ diff -ruN base/b_worldx_life.js life/parts/b_worldx_life.js
 +      /* menu boards: two leaves leaning to each other, a chalked menu on both faces */
 +      { const mk = (seed) => { const R = rng(seed), [c, x] = wCanvas(256, 384); x.fillStyle = '#1b2220'; x.fillRect(0, 0, 256, 384); x.strokeStyle = '#6a4a2a'; x.lineWidth = 16; x.strokeRect(6, 6, 244, 372); x.fillStyle = ['#f6d25a', '#f2f0e6', '#f0906a'][seed % 3]; x.fillRect(46, 40, 164, 16); x.fillRect(70, 66, 116, 8);
 +          for (let i = 0; i < 8; i++) { const yy = 104 + i * 32; x.fillStyle = 'rgba(236,234,224,0.86)'; let px = 32; const n = 3 + ((R() * 3) | 0); for (let k = 0; k < n; k++) { const w = 12 + R() * 28; x.fillRect(px, yy, w, 6 + R() * 3); px += w + 6; if (px > 165) break; } x.fillStyle = '#f6d25a'; x.fillRect(196, yy, 26, 7); } return M({ map: tex(done(THREE, c, false)), roughness: 0.85, emissive: 0x0c0c0c }); };
-+        const mb = [mk(55601), mk(55602), mk(55603)], leg = mSteelDark; [[-131.0, N - 3.0, 0], [-98.5, N - 2.85, 1], [-63.0, N - 2.95, 2], [-37.0, N - 2.9, 0], [36.8, N - 2.9, 1], [-101.5, F + 3.0, 2], [-29.5, F + 3.05, 0], [12.6, F + 3.0, 1], [39.0, F + 3.05, 2]].forEach(([bx, z, i], k) => { const x = LOB.x + bx, w = 0.27, h = 0.92, a = (k * 0.7) % 0.5 - 0.25, c = Math.cos(a), s = Math.sin(a), W = (dx, dy, dz) => [x + dx * c + dz * s, y + dy, z - dx * s + dz * c];
-+          for (const f of [1, -1]) { const A = W(-w * f, 0.04, 0.24 * f), Bq = W(w * f, 0.04, 0.24 * f), Cq = W(w * f, h, 0.03 * f), D = W(-w * f, h, 0.03 * f); quadUV(mb[i], A, Bq, Cq, D); for (const q of [-w, w]) bar(leg, W(q, 0, 0.255 * f), W(q, h, 0.036 * f), 0.013, 5); } }); }
++        const mb = [mk(55601), mk(55602), mk(55603)], leg = mSteelDark; [[-131.0, SHOPH.near + 0.24, 0], [-98.5, SHOPH.near + 0.24, 1], [-63.0, SHOPH.near + 0.24, 2], [-37.0, SHOPH.near + 0.24, 0], [36.8, SHOPH.near + 0.24, 1], [-101.5, SHOPH.far - 0.24, 2], [-29.5, SHOPH.far - 0.24, 0], [12.6, SHOPH.far - 0.24, 1], [39.0, SHOPH.far - 0.24, 2]].forEach(([bx, z, i], k) => { const x = LOB.x + bx, w = 0.27, h = 0.92, a = (k * 0.7) % 0.5 - 0.25, c = Math.cos(a), s = Math.sin(a), W = (dx, dy, dz) => [x + dx * c + dz * s, y + dy, z - dx * s + dz * c];
++          for (const f of [1, -1]) { const A = W(-w * f, 0.04, 0.165 * f), Bq = W(w * f, 0.04, 0.165 * f), Cq = W(w * f, h, 0.03 * f), D = W(-w * f, h, 0.03 * f); quadUV(mb[i], A, Bq, Cq, D); for (const q of [-w, w]) bar(leg, W(q, 0, 0.175 * f), W(q, h, 0.036 * f), 0.013, 5); } }); }
 +      /* one of the motorbike taxi men sitting on his bike at the stand, his hands on his legs, waiting */
 +      { const g = new THREE.Group(); g.position.set(LOB.x + 29.5, y, N - 1.05); g.rotation.y = -0.35; g.name = 'a motorbike taxi man on his bike'; gL.add(g); const k = 1.17 / 1.25; lifeRider(g, { who: 'devg', s: [0.95, 0.27, 0.03], t: [0.1, 0.14, 0.27], turn: 0, rest: true, lean: 0.04, seat: [0.815 * k, -0.2 * k] }); }
 +      flush(gLs);
