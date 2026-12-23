@@ -1,6 +1,6 @@
 # set12.py: the variants of the endings (what the night's choices change), and the two shots that must hold on any page
 import sys,os,json; sys.path.insert(0,'/tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/ag/frames'); from set11 import *
-def page(w,h,pr): return ev("if(!window.PR0) window.PR0=renderer.getPixelRatio(); renderer.setPixelRatio(%s); renderer.setSize(%d,%d,false); camera.aspect=%d/%d; camera.updateProjectionMatrix(); return 'page '+renderer.domElement.width+'x'+renderer.domElement.height;"%(pr,w,h,w,h))
+def page(w,h,pr): return ev("const renderer=window.__enc.renderer; if(!window.PR0) window.PR0=renderer.getPixelRatio(); renderer.setPixelRatio(%s); renderer.setSize(%d,%d,false); camera.aspect=%d/%d; camera.updateProjectionMatrix(); return 'page '+renderer.domElement.width+'x'+renderer.domElement.height;"%(pr,w,h,w,h))
 base()
 def mids(f,lo=None,hi=None,names=None):
     L=[]

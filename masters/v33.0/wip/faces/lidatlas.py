@@ -145,8 +145,8 @@ def composite(P8, D8, base, b):                        # THE GAME'S SHADER, line
     v = dt[..., 0] * 4.0 - 1.0; hm = dt[..., 1] * 0.016; on = float(b > 0.004)
     t = smo((b - 0.08) / 0.62); e = 0.00014 / np.maximum(hm, 0.0006); rev = 1 - smo((v - (b - e)) / (2 * e)); up = smo((-v + 0.03) / 0.06)[..., None]; sh_ = lambda d: tx(P, qx, (PH + 8.5 + np.clip(d / DR, 0, 1) * (SR - 1)) / TH)[..., :3]; near = smo((v + 1.0) / 0.25)[..., None]
     r0 = 1 + (sh_(np.maximum(-v, 0) * hm) - 1) * near; r1 = (1 + (sh_((b - v) * hm * (1 + b)) - 1) * near) ** (1 - 0.45 * b)          # (the shade the sheet has at this place, taken off; and the shade the lid's edge, come down, has there: at b 0 the same number)
-    tn = t + (smo((b - 0.02) / 0.28) - t) * smo((v + 0.30) / 0.28)          # (just over the crease the clean skin is there sooner: what the generator painted along the open edge is no line on a lid coming down)
-    kU = (pt[..., 3] * tn)[..., None]; wc = smo(dt[..., 2] / 0.04) * smo((1 - dt[..., 2]) / 0.04); kL = (pt[..., 3] * rev * (wc * (1 - t) + t))[..., None]      # (past a corner no lid comes down: there the number for how far down a place lies runs through the edge's own, and left a pale upright tick)
+    wc = smo(dt[..., 2] / 0.04) * smo((1 - dt[..., 2]) / 0.04); tn = t + (smo((b - 0.02) / 0.28) - t) * smo((v + 0.30) / 0.28) * wc          # (just over the crease the clean skin is there sooner: what the generator painted along the open edge is no line on a lid coming down)
+    kU = (pt[..., 3] * tn)[..., None]; kL = (pt[..., 3] * rev * (wc + (1 - wc) * smo((b - 0.80) / 0.20)))[..., None]      # (past a corner no lid comes down: there the number for how far down a place lies runs through the edge's own, and left a pale upright tick)
     over = (base / np.maximum(r0, 0.05) * (1 - kU) + pt[..., :3] * kU) * r1; lid = base * (1 - kL) + (ts * (1 - t) + pt[..., :3] * t) * r1 * kL
     out = base * (1 - on) + (lid * (1 - up) + over * up) * on
     d = (v - b) * hm; inl = (v > -0.95) & (v < 2.9) & (hm > 0.0007)

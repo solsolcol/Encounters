@@ -13,7 +13,7 @@ JS=r"""(()=>{ window.CUTS=(key,mk,asp,dt)=>{ window.FRMF=window.FRMF||{}; const 
 CLK={'O':'OP55','K':'(knockClock(new Set(), FILMSAPI.films.knockLead()))','KB':'(knockClockB(new Set()))','M':'MR55','MB':'(mirrorClockB(new Set()))','MX':"(mirrorClockB(new Set(['X'])))"}
 def clk(k): return CLK[k] if k in CLK else "(endClock('%s',new Set(%s)))"%(k[0],json.dumps(k[2:].split('+') if len(k)>2 else []))
 def cuts(k,asp=0.462,dt=0.25,full=False):
-    put(LAB,"(()=>{ window.CUTT=%s; window.CUTEND=window.CUTT.end; return 'c'; })()"%clk(k),60)
+    put(LAB,"(()=>{ window.CUTT=%s; window.CUTEND=window.CUTT.end; return 'c'; })()"%clk(k),200)
     r=put(LAB,"CUTS('%s',%s,%s,%s)"%(k,'null' if k=='O' else mk(k),asp,dt),900); i=r.find('"[')
     try: d=json.loads(json.loads(r[i:r.rindex('"')+1]))
     except Exception as ex: print(k,'ERROR',r[:400]); return []

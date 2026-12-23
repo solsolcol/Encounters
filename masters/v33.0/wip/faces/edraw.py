@@ -54,7 +54,7 @@ class E:
                 q=uv[tt[0]]*(1-u-v)[...,None]+uv[tt[1]]*u[...,None]+uv[tt[2]]*v[...,None]; xx=np.clip(q[...,0]*w_-.5,0,w_-1.001); yy=np.clip(q[...,1]*h_-.5,0,h_-1.001); a0=xx.astype(int); c0=yy.astype(int); ax=(xx-a0)[...,None]; ay=(yy-c0)[...,None]; tx=(P[c0,a0]*(1-ax)+P[c0,a0+1]*ax)*(1-ay)+(P[c0+1,a0]*(1-ax)+P[c0+1,a0+1]*ax)*ay; af=tx[...,3]; rg=tx[...,:3]
                 if s.ride and b>0.02:                  # c_cast.js lashHook, line for line
                     pl=Vl[tt[0],:2]*(1-u-v)[...,None]+Vl[tt[1],:2]*u[...,None]+Vl[tt[2],:2]*v[...,None]; hh_,ww_=Dn.shape[:2]; xi=np.clip(np.polyval(s.line[0],pl[...,0])*ww_-.5,0,ww_-1.001); yi=np.clip(np.polyval(s.line[1],pl[...,1])*hh_-.5,0,hh_-1.001); i0=xi.astype(int); j0=yi.astype(int); fx=(xi-i0)[...,None]; fy=(yi-j0)[...,None]; dH=(Dn[j0,i0]*(1-fx)+Dn[j0,i0+1]*fx)*(1-fy)+(Dn[j0+1,i0]*(1-fx)+Dn[j0+1,i0+1]*fx)*fy; vH=dH[...,0]*4-1
-                    oH=sst(b-0.02,b+0.05,vH)*(1-sst(0.95,1.15,vH))*sst(0,0.06,dH[...,2])*sst(0,0.06,1-dH[...,2])*sst(0.02,0.25,b); af=1-(1-af)**(1+1.6*oH); rg=rg*(1-0.45*oH*0.7)[...,None]
+                    oH=sst(b-0.02,b+0.05,vH)*(1-sst(0.95,1.15,vH))*sst(0,0.06,dH[...,2])*sst(0,0.06,1-dH[...,2])*sst(0.02,0.25,b); af=1-(1-af)**(1+0.6*oH); rg=rg*(1+oH[...,None]*(np.array([0.90,0.76,0.68])**(1/2.2)-1))
                 al=(af*fade*m)[...,None]; im[sl]=im[sl]*(1-al)+rg*0.9*al
         return im.reshape(H//ss,ss,W//ss,ss,3).mean((1,3)) if ss>1 else im
 if __name__=='__main__':                                # edraw.py <old rig dir> <new rig dir> <out> <who> <r|l> "<shape=v,..>|.." "<yaws>"  half width 20, 12 px a mm

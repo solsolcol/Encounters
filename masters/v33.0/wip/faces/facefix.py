@@ -52,12 +52,12 @@ def texels(T, facing=False):                                         # every tex
         ys.append(yy[g]); xs.append(xx[g]); ps.append((p[0] + uu[:, None] * (p[1] - p[0]) + vv[:, None] * (p[2] - p[0]))[g]); ins.append(i_[g]); m_ = nor[ix[t]]; ns.append((m_[0] + uu[:, None] * (m_[1] - m_[0]) + vv[:, None] * (m_[2] - m_[0]))[g])
     y, x, q, s, m_ = np.concatenate(ys), np.concatenate(xs), np.concatenate(ps), np.concatenate(ins), np.concatenate(ns); o = np.argsort(~s, kind='stable'); y, x, q, m_ = y[o], x[o], q[o], m_[o]; _, i = np.unique(y.astype(np.int64) * W + x, return_index=True); return (y[i], x[i], q[i], m_[i] / np.maximum(np.linalg.norm(m_[i], axis=1, keepdims=True), 1e-9)) if facing else (y[i], x[i], q[i])
 def lay(y, x, c): out[y, x] = c; touched[y, x] = True
-def seamed(y, x, p, k, far=0.0012):                    # a texel of the dark whose neighbour on the sheet is open skin somewhere else on the body: half as dark, or the bilinear reading of that skin takes a dark fleck from it
+def seamed(y, x, p, k, far=0.0012, drop=0.35, cap=0.40):                    # a texel of the dark whose neighbour on the sheet is open skin somewhere else on the body: half as dark, or the bilinear reading of that skin takes a dark fleck from it
     M = np.full((H, W), -1, np.int32); M[y, x] = np.arange(len(y)); bad = np.zeros(len(y), bool)
     for dy in (-1, 0, 1):
         for dx in (-1, 0, 1):
-            j = M[np.clip(y + dy, 0, H - 1), np.clip(x + dx, 0, W - 1)]; h = j >= 0; bad[h] |= (k[j[h]] < k[h] - 0.35) & (np.linalg.norm(p[j[h]] - p[h], axis=1) > far)
-    return np.where(bad, np.minimum(k, 0.40), k), int(bad.sum())
+            j = M[np.clip(y + dy, 0, H - 1), np.clip(x + dx, 0, W - 1)]; h = j >= 0; bad[h] |= (k[j[h]] < k[h] - drop) & (np.linalg.norm(p[j[h]] - p[h], axis=1) > far)
+    return np.where(bad, np.minimum(k, cap), k), int(bad.sum())
 def flat(T, X0, X1, Y0, Y1, PX):                       # the paint straight on: each pixel the paint of the foremost skin (linear light), and which pixels are seen
     nw, nh = int(round((X1 - X0) / PX)), int(round((Y1 - Y0) / PX)); img = np.zeros((nh, nw, 3), np.float32); zb = np.full((nh, nw), -9.0); src = lin(tex / 255).astype(np.float32)
     for t in T:
@@ -119,8 +119,8 @@ if 'under' in WHAT or 'corners' in WHAT or 'fan' in WHAT:
             for c in range(3): U_[..., c] = cv2.GaussianBlur(cv2.medianBlur(U_[..., c], 5), (0, 0), sigmaX=0.0030 / PX, sigmaY=0.00035 / PX, borderType=cv2.BORDER_REPLICATE)
             h = ye[None] - GY[:, ci]; tg[:, ci] = np.where(((h >= 0) & (h < hs[-1]))[..., None], np.stack([map_coordinates(U_[..., c].astype(float), [np.clip(h / PX, 0, nl - 1), np.broadcast_to(np.arange(len(ci)), h.shape)], order=1, mode='nearest') for c in range(3)], 2), tg[:, ci])
             r_ = (xi - cx) / hw * inner; ends = (1 - smo(0.72, 1.00, r_)) * (1 - smo(0.95, 1.25, -r_)); w[:, ci] = np.maximum(w[:, ci], smo(0.0003, 0.0012, h) * (1 - smo(0.0065, 0.0105, h)) * ends[None]); was.append(float(np.median(-d_[sm])) * 1000)
-        w = cv2.GaussianBlur(w.astype(np.float32), (0, 0), 0.0002 / PX); k = at(w)[:, 0]; t_ = at(tg); ch = k > 0.01; hp = lambda I: (I @ LUM) - cv2.GaussianBlur((I @ LUM).astype(np.float32), (0, 0), sigmaX=0.0016 / PX, sigmaY=0.0001 / PX); r0 = float(hp(img)[w > 0.6].std() / ref); lay(y[ch], x[ch], out[y[ch], x[ch]] * (1 - k[ch, None]) + t_[ch] * k[ch, None]); img = img * (1 - w[..., None]) + tg * w[..., None]; L = img @ LUM
-        print('fan: the skin under the lower lids evened level by level; the painted edge lies', [round(q_, 2) for q_ in was], 'mm from the lid\'s line; its upright lines', round(r0, 3), 'of the cheek\'s light before,', round(float(hp(img)[w > 0.6].std() / ref), 3), 'after;', int(ch.sum()), 'texels')
+        w = cv2.GaussianBlur(w.astype(np.float32), (0, 0), 0.0002 / PX); k, nb = seamed(y, x, p, at(w)[:, 0], drop=0.01, cap=0.0); t_ = at(tg); ch = k > 0.01; hp = lambda I: (I @ LUM) - cv2.GaussianBlur((I @ LUM).astype(np.float32), (0, 0), sigmaX=0.0016 / PX, sigmaY=0.0001 / PX); r0 = float(hp(img)[w > 0.6].std() / ref); lay(y[ch], x[ch], out[y[ch], x[ch]] * (1 - k[ch, None]) + t_[ch] * k[ch, None]); img = img * (1 - w[..., None]) + tg * w[..., None]; L = img @ LUM
+        print('fan: the skin under the lower lids evened level by level; the painted edge lies', [round(q_, 2) for q_ in was], 'mm from the lid\'s line; its upright lines', round(r0, 3), 'of the cheek\'s light before,', round(float(hp(img)[w > 0.6].std() / ref), 3), 'after;', int(ch.sum()), 'texels (', nb, 'beside a seam left)')
     if 'under' in WHAT:
         TG = float(WHAT['under'] or 0.80); env = cv2.morphologyEx(L.astype(np.float32), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(0.007 / PX) | 1, int(0.006 / PX) | 1))); env = cv2.GaussianBlur(env, (0, 0), 0.0022 / PX) / ref; h = lower - GY
         w = smo(0.0006, 0.0034, h) * (1 - smo(0.014, 0.022, h)) * (1 - smo(1.35, 1.85, half)); G = 1 + w * (np.clip(TG / np.maximum(env, 0.05), 1, 1.6) - 1); G = cv2.GaussianBlur(G.astype(np.float32), (0, 0), 0.0008 / PX); g = at(G)[:, 0]; ch = np.abs(g - 1) > 0.004; was = L / ref
