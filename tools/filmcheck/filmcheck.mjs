@@ -17,6 +17,16 @@ const covers = (e, film, f) => e.film === film && e.kind === f.kind && e.who ===
 const T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0).padStart(4) + 's', ...a);
 const b = await chromium.launch(LAUNCH), ctx = await b.newContext({ viewport: { width: 960, height: 540 }, deviceScaleFactor: 1 }), p = await ctx.newPage(); let errs = 0;
 p.on('pageerror', e => { errs++; log('PAGEERROR', e.message.slice(0, 200)); });
+/* (23 Dec 2026) THE CHECK DRAWS NOTHING, SO NOTHING IS SENT TO BE DRAWN: no picture decoded, no texture, shape or draw handed to the graphics, no sound decoded. What is measured
+   (the lens, the bones, the skin, the solids) is all in the page's own numbers. A boot that took the memory of a whole game (2.6 GB, killed on a shared machine) and minutes of
+   software drawing takes a third of it. FULL=1 opens it as a player's */
+if (!process.env.FULL) await ctx.addInitScript(() => {
+  for (const C of [window.WebGLRenderingContext, window.WebGL2RenderingContext]) { if (!C) continue; const q = C.prototype;
+    for (const n of ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced', 'drawRangeElements', 'texImage2D', 'texSubImage2D', 'texStorage2D', 'texImage3D', 'texSubImage3D', 'texStorage3D', 'compressedTexImage2D',
+      'compressedTexSubImage2D', 'compressedTexImage3D', 'compressedTexSubImage3D', 'generateMipmap', 'bufferData', 'bufferSubData', 'copyTexSubImage2D', 'copyTexImage2D', 'copyTexSubImage3D', 'blitFramebuffer', 'renderbufferStorage', 'renderbufferStorageMultisample', 'clear', 'readPixels']) if (q[n]) q[n] = function () {}; }
+  const cib = window.createImageBitmap; if (cib) window.createImageBitmap = () => cib.call(window, new ImageData(2, 2));
+  for (const A of [window.BaseAudioContext, window.AudioContext, window.OfflineAudioContext]) if (A && A.prototype.decodeAudioData) A.prototype.decodeAudioData = function (d, ok) { const B = this.createBuffer(1, 441, 44100); if (ok) ok(B); return Promise.resolve(B); };
+});
 await p.route(new RegExp('/assets/' + CH + '\\.[0-9a-f]+\\.js$'), (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: hooked }));
 await p.goto(PAGE + '?ch=' + CH, { waitUntil: 'load', timeout: 120000 }); await p.waitForFunction(() => !!window.__enc, null, { timeout: 120000 });
 await p.evaluate(() => { const E = window.__enc; if (E.setMuted) E.setMuted(true); document.getElementById('startBtn').click(); });

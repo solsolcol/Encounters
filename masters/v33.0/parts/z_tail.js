@@ -109,7 +109,7 @@
   function knockClockB(L) {
     /* (R95: after the blow through her door, "It's strange.. come and listen for yourself.", and she goes; he follows, his thought over it, into her room: c_yfilm.js picKnockB) */
     const list = (L.has('P') ? [['zv55k3', 0.35], ['ch55k4', 0.7]] : [['zv55k2', 0.35], ['ch55k3', 0.7]]).concat([['@turn'], [1.25],
-                  ['ch55k6', 0.3], ['@follow'], [0.7], ['zv55k4', 2.4], ['@stop']]);
+                  ['ch55k6', 0.3], ['@follow'], [2.0], ['zv55k4', 3.4], ['@stop']]);        // (R93, 23 Dec 2026: her way through her room at her own pace: his thought comes as the picture finds the room, and she reaches the glass before play begins)
     const T = tl(0.3, list); T.end = T.stop + 0.4; return T;
   }
   function filmKnockB(c, s, api) {
@@ -121,7 +121,7 @@
 //@@CUE knockB
     }
     /* (M8) a blow through her open door as she turns to look; her room's air as he follows her in (c_yfilm.js) */
-    { const sfx = api.sfx; sfx(T.turn - 0.35, 'u55bang2', 0.95); sfx(T.follow + 0.1, 'u55herwalk', 0.42); }
+    { const sfx = api.sfx; sfx(T.turn - 0.35, 'u55bang2', 0.95); sfx(T.follow + 0.1, 'u55herwalk', 0.42); sfx(T.follow + 3.5, 'u55herwalk', 0.32); }
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
   function filmKnock(c, s, api) {

@@ -8,6 +8,7 @@ problems?" This is that check. It runs on EVERY build before the build is sent, 
     ENC_DIST=<the build> ... node tools/filmcheck/filmcheck.mjs --rebase                                                         write the known list again, and say so
 
 What it does: opens the built chapter once, and steps every film of it thirty times a second with nothing drawn, as the game plays it (a quick moment's slowed clock included).
+(23 Dec 2026: nothing is even handed to the graphics or decoded, neither pictures nor sounds: a third of the memory, 1.4 GB, and a quicker boot, the same faults to the hundredth on nine films read both ways. `FULL=1` opens it as a player's page.)
 At every step it reads the lens, every person's head, hips, hands and feet, the taxi and the doors, and answers with what a viewer would see as a fault:
 
 | kind | what it is |
@@ -16,6 +17,7 @@ At every step it reads the lens, every person's head, hips, hands and feet, the 
 | snap | a head or hips thrown out of their way in one frame; a hand or a foot thrown further than a step throws it (more is allowed the faster the body goes) |
 | buzz | a head, hips or hand trembling back and forth, frame after frame |
 | glide | someone going over the ground with their feet not going |
+| pace | someone going over the ground faster than they walk: her 1.0 m/s, him 1.55, over a second with no cut in it (23 Dec 2026: R93's calm walk, mended in build 153, was undone by a rule of build 155 in nine of her eleven walks after the opening, and nothing was reading how fast anyone goes; a moment that means her to hurry is named in allow.json) |
 | spin | a body turning faster than a body turns |
 | wall | someone's middle inside a wall, a desk, a wardrobe, a plant |
 | door | someone's skin inside a door's leaf as it swings |

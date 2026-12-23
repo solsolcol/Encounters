@@ -1,0 +1,13 @@
+#!/bin/sh
+# v33.0 · HOW THE TWO OF THEM STAND, and his hands as he walks (23 Dec 2026). Run after people.sh, faces.sh or any mend of their paint, on whatever files are in assets/: it adds or writes over
+# the takes named and proves everything else in each file unchanged (tools/takeblend.mjs), so its place in the order does not matter, and running it twice changes nothing.
+#   sh masters/v33.0/people/calm.sh
+# Every take it uses is in the files already, Meshy's own on their own rigs; nothing is bought and no bone is bent by a number of ours. Measured on their own posed skin by
+#   node tools/probes/armhang.mjs assets/p55cheryl.glb assets/p55cheryl.glb "Idle_Calm+Idle@0,Talk_Calm" 10        and        node tools/probes/filejoints.mjs assets/p55zav.glb 12 Walking,Idle_3
+cd "$(dirname "$0")/../../.."
+set -e
+# HER ARMS IN: her stand and her talk, each with the arms leaned 0.45 of the way to the library's calm Idle (c_cast.js TAKES.cheryl: rest and talk); and her wrists as she walks as they are
+# when she stands (Casual_Walk holds both hands bent 11 to 18 degrees outward the whole way, 20 to 26 off the hanging line; 0 and 6 now): its arms swing as they did
+node tools/takeblend.mjs assets/p55cheryl.glb assets/p55cheryl.glb "Idle_Calm=Idle_3~Idle*0.45:arms" "Talk_Calm=Listening_Gesture~Idle*0.45:arms" "Casual_Walk=Casual_Walk+Idle_Calm@0:hand"
+# HIS HANDS QUIET: the fight's finger keys out of his walk and his stand; his wrists as he walks as they are when he stands
+node tools/takeblend.mjs assets/p55zav.glb assets/p55zav.glb "Walking=Walking-:fingers" "Walking=Walking+Idle_3@0:hand" "Idle_3=Idle_3-:fingers"
