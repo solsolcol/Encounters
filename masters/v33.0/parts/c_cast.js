@@ -303,11 +303,19 @@
     }
     /* the two lights turned for one lens: the picture's own, and each mirror's (b_world.js: its room is drawn from behind the glass, so a face looking into it was lit from
        behind by the picture's key, and his reflection spoke out of the dark). `k`: the key's strength in it (a mirror's glass takes some of the light away) */
+    const _flM = new THREE.Matrix4();
+    /* how far a person's head is in this lens's picture: 1 in it, 0 a third of a half-width past its edge (cam's own matrices are fresh: filmLightAim has just read its place) */
+    function flInPic(cam, P, r = 0) {
+      if (!P || !P.ready || !P.group.visible) return 0; if (P.head) { P.head.updateWorldMatrix(true, false); P.head.getWorldPosition(_flO); } else { P.group.getWorldPosition(_flO); _flO.y += 1.5; }
+      _flO.applyMatrix4(_flM.copy(cam.matrixWorld).invert()); const z = -_flO.z; if (z < 0.1) return 0; _flO.applyMatrix4(cam.projectionMatrix); const hx = r * 0.115 * cam.projectionMatrix.elements[0] / z;      // (`r`: the share of a head's own half-width it may stand past the edge and still be in the picture)
+      return (1 - smo(c01((Math.abs(_flO.x) - 1 - hx) / 0.3))) * (1 - smo(c01((Math.abs(_flO.y) - 1) / 0.3))) * smo(c01((z - 0.1) / 0.3));
+    }
     function filmLightAim(cam, k = 1) {
       FLU.kc.value.copy(flKey).multiplyScalar(k); { const g = k > 1 ? 1 + (k - 1) * 0.5 : k; for (const P of people) if (P.faceU) { const f = P.faceK || FACE1; P.faceU.c.value.setRGB(flFace.r * f[0] * g, flFace.g * f[1] * g, flFace.b * f[2] * g); } }
       cam.getWorldPosition(_flC);
       const C = cast.cheryl, P = C && C.ready && C.group.visible ? C : people.find(q => q.ready && q.group.visible);
-      if (P) { P.group.getWorldPosition(_flP); _flP.y += 1.5; } else { cam.getWorldDirection(_flV); _flP.copy(_flC).add(_flV); }
+      if (P) { P.group.getWorldPosition(_flP); _flP.y += 1.5; const Z = cast.zavier;
+        if (P === C && Z) { const w = flInPic(cam, Z, 0.7) * (1 - flInPic(cam, C)); if (w > 0) { Z.group.getWorldPosition(_flH); _flH.y += 1.5; _flP.lerp(_flH, w); } } } else { cam.getWorldDirection(_flV); _flP.copy(_flC).add(_flV); }
       _flV.subVectors(_flP, _flC); _flV.y = 0; if (_flV.lengthSq() < 1e-6) _flV.set(0, 0, -1); _flV.normalize();
       FLU.rd.value.set(_flV.x, 0.15, _flV.z).normalize();
       /* the key: from the lens's side of the face, turned a quarter toward `side` and raised */
@@ -324,6 +332,7 @@
         if (!P.ready || !P.group.visible || !P.head || !(P.face && P.face.ms) || U.p.value.y < -900) continue;
         P.head.getWorldPosition(_flH); let fx = U.p.value.x - _flH.x, fz = U.p.value.z - _flH.z; const fl = Math.hypot(fx, fz); if (fl < 0.02) continue; fx /= fl; fz /= fl;      // (the way the face looks, level: from its head's bone to its middle. Proved against the line across its two irises, 2 degrees apart)
         let vx = U.p.value.x - _flC.x, vz = U.p.value.z - _flC.z; const vl = Math.hypot(vx, vz); if (vl < 0.05) continue; vx /= vl; vz /= vl;
+        if (flShot && flShot.prof) U.c.value.multiplyScalar(flShot.prof + (1 - flShot.prof) * smo(c01(-(fx * vx + fz * vz) / 0.6)));      // (seen from the side, the cheek stands square to this light and burns out: 214 to 220 of 255)
         _flO.set(-vx - flSide * 0.55 * vz, 0.12, -vz + flSide * 0.55 * vx).normalize();
         const wo = c01((fx * FLU.fd.value.x + fz * FLU.fd.value.z + 0.42) / 1.42), wn = c01((fx * _flO.x + fz * _flO.z + 0.42) / 1.42), m = (1 - smo(c01((wo - 0.2) / 0.25))) * smo(c01((wn - wo - 0.1) / 0.25));
         if (m > 0) { U.d.value.lerp(_flO, m).normalize(); P.faceOwn = m; P.faceV = P.faceV || [0, 0]; P.faceV[0] = _flV.x + (vx - _flV.x) * m; P.faceV[1] = _flV.z + (vz - _flV.z) * m; } }

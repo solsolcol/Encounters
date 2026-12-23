@@ -56,7 +56,6 @@
     /* (build 17) parked on the street's near pavement past the porch: episode 4 chapter 1's underbone motorbike (v24.20, met
        under the first master's house); Bangkok's pavements are lined with the same kind */
     e4moto: 'e4c1 (v24.20): the underbone motorbike, parked on the hotel street\'s pavement',
-    w52bin: 'e5c2 (v30.0): the back lane\'s wheeled bin, on the hotel street\'s kerbs',
     /* (R33, the AAA pass's A4) the opening's traffic, both ways with its lamps lit: episode 4 chapter 1's night-traffic sedan
        and SUV, their lighter files (met in its taxi street and in episode 5 chapter 2's night traffic), tinted */
     e4sedanfar: 'e4c1 (v25.5): the night-traffic sedan, three of the cars moving on the hotel street in the opening, tinted',
@@ -92,8 +91,6 @@
     e4devff: 'e4c3 (v26.0): her far body',
     e4devgm: 'e4c3 (v26.0): the young man in the polo, his lighter body: past the porch, selling, riding',
     e4devgf: 'e4c3 (v26.0): his far body',
-    /* (R153, 23 Dec 2026) the street's own small things that other chapters made */
-    w52busstop: 'e5c2 (v30.0): the bus stop\'s shelter round the corner from Darren\'s café: one on the far pavement, no number on it'
   };
   /* (episodes 1 to 3, declared all the same: v17.4) Chad's buffet warmers, on the breakfast room's counter. (R12: a table of
      its own, read by the assembler as the other two are: placed by a literal name, the warmers were refused as undeclared) */
@@ -861,7 +858,7 @@
     const mPlate = M({ color: 0xf0ede6, roughness: 0.18, side: THREE.DoubleSide, emissive: 0x0e0e0e });
     const mNapkin = M({ color: 0xe8e4dc, roughness: 0.95, emissive: 0x0c0c0c });
     const mLiftNum = B({ map: LIFTNUM.tx });
-    const mStone = M({ map: wPic(wStone(55014), 2.4, 2.4), roughness: 0.16, metalness: 0.1, emissive: 0x0c0a08 });
+    const mStone = M({ map: wPic(wStone(55014), 2.4, 2.4), roughness: 0.16, metalness: 0.1, emissive: 0x0c0a08, envMapIntensity: 0.25 });     // (FRAMES, 23 Dec 2026: at 1 the polish gave back the reflection picture's own lamp as a white sheet on the floor inside the doors)
     const mLobbyWall = M({ map: wPic(wPaper('#dcccb0', 55015), 1.2, 1.2), roughness: 0.9, emissive: 0x100e0a });
     const mDeskWood = M({ map: wPic(wBoards(55016, [80, 50, 30], 24), 1.2, 1.2), roughness: 0.45, emissive: 0x070403 });
     const mDeskTop = M({ color: 0x1e1a16, roughness: 0.2, metalness: 0.1 });
@@ -976,20 +973,20 @@
     function wallRun(mat, along, mid, d, a0, a1, y0, y1, opens = [], o = {}) {
       /* (R37: `caps: false` draws no piece's top or underside: a room's own face of a wall the corridor already builds (the
          same box) drew the underside over every door a second time, in the corridor's own plane) */
-      const solid = o.solid !== false, sides = o.sides || 3, mat2 = o.mat2 || mat, reveals = o.reveals !== false, caps = o.caps !== false;
+      const solid = o.solid !== false, sides = o.sides || 3, mat2 = o.mat2 || mat, reveals = o.reveals !== false, caps = o.caps !== false, rm = o.revealMat || mat;     // (`revealMat`: what an opening's own thickness is lined with, its two sides and its head: the corridor's in the frames' wood)
       const cuts = opens.slice().sort((p, q) => p.a0 - q.a0); let at = a0; const hd = d / 2;
-      const piece = (a, b, ya, yb, sol) => { if (b - a < 0.005 || yb - ya < 0.005) return;
+      const piece = (a, b, ya, yb, sol, un = mat) => { if (b - a < 0.005 || yb - ya < 0.005) return;
         const c = (a + b) / 2, h = yb - ya, yc = (ya + yb) / 2;
         if (along === 'x') {
-          if (sides & 1) boxW(mat, c, yc, mid, b - a, h, d, 1); if (sides & 2) boxW(mat2, c, yc, mid, b - a, h, d, 2); if (caps) boxW(mat, c, yc, mid, b - a, h, d, 16 | 32);
+          if (sides & 1) boxW(mat, c, yc, mid, b - a, h, d, 1); if (sides & 2) boxW(mat2, c, yc, mid, b - a, h, d, 2); if (caps) { if (un === mat) boxW(mat, c, yc, mid, b - a, h, d, 16 | 32); else { boxW(mat, c, yc, mid, b - a, h, d, 16); boxW(un, c, yc, mid, b - a, h, d, 32); } }
           if (sol && solid) solidBox(b - a, Math.max(1.2, h), d, c, Math.max(0.6, yc), mid); }
         else {
-          if (sides & 1) boxW(mat, mid, yc, c, d, h, b - a, 4); if (sides & 2) boxW(mat2, mid, yc, c, d, h, b - a, 8); if (caps) boxW(mat, mid, yc, c, d, h, b - a, 16 | 32);
+          if (sides & 1) boxW(mat, mid, yc, c, d, h, b - a, 4); if (sides & 2) boxW(mat2, mid, yc, c, d, h, b - a, 8); if (caps) { if (un === mat) boxW(mat, mid, yc, c, d, h, b - a, 16 | 32); else { boxW(mat, mid, yc, c, d, h, b - a, 16); boxW(un, mid, yc, c, d, h, b - a, 32); } }
           if (sol && solid) solidBox(d, Math.max(1.2, h), b - a, mid, Math.max(0.6, yc), c); } };
       const reveal = (a, ya, yb, f) => { if (!reveals || yb - ya < 0.005) return;
-        if (along === 'x') vquadX(mat, a, mid - hd, mid + hd, ya, yb, f); else vquadZ(mat, a, mid - hd, mid + hd, ya, yb, f); };
+        if (along === 'x') vquadX(rm, a, mid - hd, mid + hd, ya, yb, f); else vquadZ(rm, a, mid - hd, mid + hd, ya, yb, f); };
       for (const op of cuts) {
-        piece(at, op.a0, y0, y1, true); piece(op.a0, op.a1, y0, op.y0, op.y0 > 0.3); piece(op.a0, op.a1, op.y1, y1, false);
+        piece(at, op.a0, y0, y1, true); piece(op.a0, op.a1, y0, op.y0, op.y0 > 0.3); piece(op.a0, op.a1, op.y1, y1, false, rm);
         const ya = Math.max(y0, op.y0), yb = Math.min(y1, op.y1); reveal(op.a0, ya, yb, 1); reveal(op.a1, ya, yb, -1);
         at = op.a1; }
       piece(at, a1, y0, y1, true);
@@ -1000,6 +997,8 @@
       if (along === 'x') { if (ends & 1) vquadX(mat, a0, mid - hd, mid + hd, y0, y1, -1); if (ends & 2) vquadX(mat, a1, mid - hd, mid + hd, y0, y1, 1); }
       else { if (ends & 1) vquadZ(mat, a0, mid - hd, mid + hd, y0, y1, -1); if (ends & 2) vquadZ(mat, a1, mid - hd, mid + hd, y0, y1, 1); }
     }
+    /* (FRAMES, 23 Dec 2026) the shade under a table, on the wall behind it: black, deepest at the top edge (v 1: a canvas's top row), going out toward the floor and the two sides */
+    const kneeTex = (() => { const [c, x] = wCanvas(128, 128), im = x.createImageData(128, 128); for (let j = 0; j < 128; j++) for (let i = 0; i < 128; i++) { const u = Math.min(i, 127 - i) / 127, s = Math.min(1, u / 0.13), v = j / 127, k = (s * s * (3 - 2 * s)) * (1 - 0.6 * Math.pow(v, 1.7)); im.data[(j * 128 + i) * 4 + 3] = Math.round(255 * Math.max(0, k)); } x.putImageData(im, 0, 0); const t = tex(done(THREE, c, false)); return t; })();
     /* a flat card of painted light lying on a surface or standing in the air (never a light: v9.4); a glow round a bulb */
     const pools = [];
     /* (R69: which place's real light a painted pool stands in, null out of doors) */
@@ -1169,8 +1168,8 @@
       const ops = BAYS.map((b, i) => ({ a0: Z + doorZ(i, F) - DOOR_W / 2, a1: Z + doorZ(i, F) + DOOR_W / 2, y0: 0, y1: DOOR_H }));
       for (const side of [-1, 1]) {
         const mid = side < 0 ? X + COR.x0 - wd / 2 : X + COR.x1 + wd / 2, sides = side < 0 ? 1 : 2, face = side < 0 ? X + COR.x0 : X + COR.x1;
-        wallRun(mCD, 'z', mid, wd, ze, zl, 0, 1.0, ops, { sides });
-        wallRun(mCW, 'z', mid, wd, ze, zl, 1.0, H, ops, { sides, solid: false });
+        wallRun(mCD, 'z', mid, wd, ze, zl, 0, 1.0, ops, { sides, revealMat: mFrame });
+        wallRun(mCW, 'z', mid, wd, ze, zl, 1.0, H, ops, { sides, solid: false, revealMat: mFrame });
         /* the dado's rail and the skirting, between the doors. (R18, his phone picture: a dark bar straight across 304's open
            doorway at waist height. The doors' openings were walked in the order of the bays, from the lift DOWN the corridor,
            while this walk goes UP it from the far end: the first door's gap ran the rail from the far end to the door nearest
@@ -1637,6 +1636,10 @@
       rb(mWood, te + 0.3, 0.6, 0.25, 0.5, 0.2, 0.46, 0.01);
       drawer(te + 0.3, 0.6, 0.48, 1, 0.46, 0.16); pull(te + 0.3, 0.6, 0.498, 1, 0.14);
       sol(te - 0.58, 0, te + 0.58, 0.52, 0.8);
+      /* (FRAMES, 23 Dec 2026: from inside the glass the wall between its legs was the brightest thing under the table, a flat cream card: nothing here casts a shadow, v9.3) ITS SHADE on that
+         wall and on the floor under it, deepest up under the top, gone a hand below the drawer's line and at the skirting */
+      { const shade = (w, h, x, y, z, rx, o) => { const m = B({ map: kneeTex, transparent: true, opacity: o, depthWrite: false }), q = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); owned.push(q.geometry); q.position.set(x, y, z); q.rotation.order = 'YXZ'; q.rotation.set(rx, dir > 0 ? 0 : Math.PI, 0); q.renderOrder = 1; q.name = name + "'s dressing table's shade"; G.add(q); };
+        shade(1.30, 0.78, X(te), 0.37, Z(0.006), 0, 0.86); shade(1.22, 0.62, X(te), 0.007, Z(0.28), -Math.PI / 2, 0.62); }
       lathe(mPadded, [[0.0, 0], [0.19, 0], [0.19, 0.06], [0.0, 0.07]], X(te), 0.4, Z(0.85), 20);
       for (const [a, b] of [[-1, -1], [-1, 1], [1, -1], [1, 1]]) rb(mWood, te + a * 0.13, 0.2, 0.85 + b * 0.13, 0.03, 0.4, 0.03, 0.006);
       sol(te - 0.2, 0.65, te + 0.2, 1.05, 0.5);
@@ -2283,7 +2286,7 @@
        deep gilt frame, its picture light above it (a brass shade on an arm, its glow on the painting) */
     { const pw = 2.41, ph = 1.6, cz = LOB.z - 4.15, cy = 2.25, fx = LB.x1 - 0.01;
       const mPaint = M({ color: 0x1a1a1a, roughness: 0.62, emissive: 0x060606 }); mPaint.visible = false;
-      quadUV(mPaint, [fx - 0.05, cy - ph / 2, cz - pw / 2], [fx - 0.05, cy - ph / 2, cz + pw / 2], [fx - 0.05, cy + ph / 2, cz + pw / 2], [fx - 0.05, cy + ph / 2, cz - pw / 2]);
+      quadPart(mPaint, [fx - 0.05, cy - ph / 2, cz - pw / 2], [fx - 0.05, cy - ph / 2, cz + pw / 2], [fx - 0.05, cy + ph / 2, cz + pw / 2], [fx - 0.05, cy + ph / 2, cz - pw / 2], [0, 0, 1, 1]);
       if (have('w55painting')) loadImageTexture('w55painting', 'image/webp').then(t => { if (!t || !alive) return; madeTex.push(t); t.colorSpace = THREE.SRGBColorSpace;
         t.anisotropy = 8; t.flipY = false; mPaint.map = t; mPaint.color.setHex(0xf4f0e8); mPaint.visible = true; mPaint.needsUpdate = true; }).catch(() => {});
       else waiting.add('w55painting');
@@ -2422,8 +2425,9 @@
        room's length); the buffet along the back wall */
     const BKT = [LOB.x - 9.1, BR.z1 - 1.06];
     const BREAKFAST = [BKT, [LOB.x - 10.75, LOB.z - 4.7], [LOB.x - 7.45, LOB.z - 4.7], [LOB.x - 10.75, LOB.z - 1.4], [LOB.x - 7.45, LOB.z - 1.4]];
+    const mTableTop = M({ color: 0x8f8a80, roughness: 0.5, metalness: 0 });     // (FRAMES, 23 Dec 2026: white laminate stood at 255 of 255 in the window's light: a grey one reads as white there)
     for (const [tx, tz] of BREAKFAST) {
-      lathe(mWhite, [[0.0, 0], [0.4, 0], [0.4, 0.03], [0.0, 0.03]], tx, 0.72, tz, 28);
+      lathe(mTableTop, [[0.0, 0], [0.4, 0], [0.4, 0.03], [0.0, 0.03]], tx, 0.72, tz, 28);
       lathe(mSteelDark, [[0.04, 0], [0.04, 0.72], [0.0, 0.72]], tx, 0, tz, 12);
       lathe(mSteelDark, [[0.0, 0], [0.24, 0], [0.24, 0.015], [0.0, 0.015]], tx, 0, tz, 20);
       solidXZ(tx - 0.42, tz - 0.42, tx + 0.42, tz + 0.42, 0.8); }
@@ -2449,7 +2453,7 @@
     const bkScr = { m: null, k: 0 };
     function bkScreen(k) { bkScr.k = k; if (bkScr.m) { bkScr.m.visible = k > 0.005; bkScr.m.material.color.setScalar(Math.min(1, Math.max(0, k))); } }
     { const [tx, tz] = BKT, top = 0.752;
-      place('bkPlate', 'w51plate', tx, top, tz - 0.2, 0, { parent: gLin, h: 0.024 });
+      place('bkPlate', 'w51plate', tx, top, tz - 0.2, 0, { parent: gLin, h: 0.024, done: (m) => m.traverse(q => { if (q.isMesh) { q.material = [].concat(q.material).map(a => { const b = a.clone(); if (b.color) b.color.multiplyScalar(0.62); mats.push(b); return b; }); if (q.material.length === 1) q.material = q.material[0]; } }) });
       place('bkSaucer', 'w52saucer', tx - 0.24, top, tz - 0.12, 0, { parent: gLin, h: 0.018 });
       place('bkCup', 'w52kopi', tx - 0.24, top + 0.012, tz - 0.12, Math.PI * 0.3, { parent: gLin, h: 0.068 });
       place('bkNapkin', 'w52napkin', tx + 0.24, top, tz - 0.2, 0.3 - Math.PI / 2, { parent: gLin, h: 0.004 });
@@ -3518,7 +3522,9 @@
     { const [sc, sx] = wCanvas(256, 128); sx.shadowColor = 'rgba(0,0,0,1)'; sx.shadowOffsetX = 600; for (const [bl, x0, y0, w, h, a] of [[26, 30, 26, 196, 76, 0.75], [12, 38, 30, 180, 68, 0.7]]) { sx.shadowBlur = bl; sx.globalAlpha = a; sx.fillStyle = '#000'; sx.fillRect(x0 - 600, y0, w, h); }
       const g = new THREE.PlaneGeometry(5.4, 2.5); owned.push(g); const q = new THREE.Mesh(g, B({ map: tex(done(THREE, sc, false)), transparent: true, opacity: 0.86, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); q.rotation.x = -Math.PI / 2; q.position.y = 0.012; q.renderOrder = 1; q.name = 'the dark under the taxi'; taxiG.add(q); }
     /* (R72, 22 Dec 2026) its number plate over the model's own, which came out of the generator as marks that are no letters: the film's first shot is a metre from it */
-    { const g = new THREE.PlaneGeometry(0.345, 0.152); owned.push(g); const m = M({ roughness: 0.45, emissive: 0x3a3a3a }); m.visible = false; const q = new THREE.Mesh(g, m); q.position.set(-2.279, 0.80, 0); q.rotation.y = -Math.PI / 2; q.name = 'the taxi\'s number plate'; taxiG.add(q);
+    { const g = new THREE.PlaneGeometry(0.408, 0.162); { const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setY(i, 1 - uv.getY(i)); } owned.push(g); const m = M({ roughness: 0.45, emissive: 0x3a3a3a }); m.visible = false; const q = new THREE.Mesh(g, m); q.position.set(-2.214, 0.856, 0); q.rotation.order = 'YXZ'; q.rotation.set(-0.165, -Math.PI / 2, 0); q.name = 'the taxi\'s number plate'; taxiG.add(q);
+      /* (and on its nose, where the model's was a blank white board: the same plate, upright, a hair proud of it. Both places read from the model's own file: where its paint is a plate's) */
+      const q2 = new THREE.Mesh(g, m); q2.position.set(2.301, 0.476, 0); q2.scale.y = 1.17; q2.rotation.y = Math.PI / 2; q2.name = 'the taxi\'s number plate, its nose'; taxiG.add(q2);
       if (have('w55plate')) loadImageTexture('w55plate', 'image/webp').then(t => { if (!t || !alive) return; madeTex.push(t); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; m.map = t; m.emissiveMap = t; m.visible = true; m.needsUpdate = true; }).catch(() => {}); else waiting.add('w55plate'); }
     const TAXI_REST = { x: LOB.x + 0.5, z: LOB.z + 8.2, y: GY_DRIVE };
     taxiG.position.set(TAXI_REST.x, TAXI_REST.y, TAXI_REST.z);
@@ -3609,7 +3615,7 @@
       const zF = ST.road[1] + 0.55, zN = ST.drive[1] - 0.55;
       /* the bins: episode 5 chapter 2's wheeled bin (a real model, WORLD_REUSE), its front to the pavement. A box in two colours stood here first and, from
          beside it, read as a block of colour (v25.2) */
-      let nBin = 0; const bin = (x, z, ry) => { if (have('w52bin')) place('kerbBin' + (nBin++), 'w52bin', x, GY_DRIVE, z, ry, { parent: gL, h: 1.07 }); solidBox(0.62, 1.1, 0.78, x, GY_DRIVE + 0.55, z); };
+      let nBin = 0; const bin = (x, z, ry) => { if (have('w55bin')) place('kerbBin' + (nBin++), 'w55bin', x, GY_DRIVE, z, ry, { parent: gL, h: 1.07 }); solidBox(0.62, 1.1, 0.78, x, GY_DRIVE + 0.55, z); };
       const hyd = (x, z) => { lathe(mHyd, [[0.0, 0], [0.11, 0], [0.11, 0.05], [0.085, 0.08], [0.085, 0.55], [0.11, 0.6], [0.09, 0.72], [0.03, 0.78], [0.0, 0.78]], x, GY_DRIVE, z, 12);
         bar(mHyd, [x - 0.17, GY_DRIVE + 0.42, z], [x + 0.17, GY_DRIVE + 0.42, z], 0.04, 8); solidBox(0.36, 0.8, 0.24, x, GY_DRIVE + 0.4, z); };
       const cab = (x, z) => { boxW(mConcrete, x, GY_DRIVE + 0.05, z, 1.0, 0.1, 0.48, 63 & ~32); rbox(mCab, x, GY_DRIVE + 0.75, z, 0.9, 1.3, 0.38, 0.03);
@@ -3647,7 +3653,9 @@
           g.addColorStop(0, `rgba(255,255,255,${0.55 + pr() * 0.45})`); g.addColorStop(0.6, 'rgba(255,255,255,0.35)'); g.addColorStop(1, 'rgba(255,255,255,0)');
           px.fillStyle = g; px.fillRect(cx + ox - rr, cy + oy - rr, rr * 2, rr * 2); } }
       const pud = tex(done(THREE, pc, false)); pud.wrapS = pud.wrapT = THREE.RepeatWrapping; pud.colorSpace = THREE.NoColorSpace;
-      const m = new THREE.MeshBasicMaterial({ map: tex(done(THREE, c, false)), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+      const m = new THREE.MeshBasicMaterial({ map: tex(done(THREE, c, false)), transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.MaxEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, premultipliedAlpha: true });
+      /* (FRAMES, 23 Dec 2026: they were summed. From a lens low over the road, looking along it, a row of thirty signs lies on one line: thirty dim streaks made one sheet of pure white
+         beside the car ahead. A point of a wet road shows the one light that is mirrored in it: the brightest of what lies over it is kept, so nothing piles up) */
       if (ONEPASS) m.forceSinglePass = true; mats.push(m);
       const zr = new THREE.Vector4(ST.road[0] + 0.25, STX.medZ[0] - 0.05, STX.medZ[1] + 0.05, ST.road[1] - 0.25);
       m.onBeforeCompile = (sh) => {
@@ -3691,26 +3699,22 @@
     function roadMirror(on) { RMIR.on = !!on; if (RMIR.mesh) RMIR.mesh.visible = RMIR.on; }
     function wetTick(E) {
       const im = WET.mesh; if (!im) return;
-      const e = E.y - GY_ROAD, lk = lightK('street') * (RMIR.on ? smo(c01((e - 1.1) / 2.6)) : 1);
-      let n = 0, pile = 0;
+      const e = E.y - GY_ROAD, dayK = lookNameW === 'MORNING' ? 0.1 : 1, lk = dayK * lightK('street') * (RMIR.on ? smo(c01((e - 1.1) / 2.6)) : 1);
+      let n = 0;
       const lay = (s) => {
         if (n >= WET.max) return;
         const dx = s.x - E.x, dz = s.z - E.z, D = Math.hypot(dx, dz); if (D < 1.2 || D > 95) return;
         const h = s.y - GY_ROAD; if (h <= 0.05) return;
         let k = s.k * (1 - Math.max(0, Math.min(1, (D - 50) / 45)));
         if (s.f) { const dot = -(s.f[0] * dx + s.f[1] * dz) / D; k *= 0.12 + 0.88 * Math.pow(Math.max(0, dot), 0.6); }
-        k *= s.own ? (RMIR.on ? smo(c01((e - 1.1) / 2.6)) : 1) : lk;
+        k *= s.own ? (RMIR.on ? smo(c01((e - 1.1) / 2.6)) : 1) * dayK : lk;
         if (k < 0.01) return;
         const ux = dx / D, uz = dz / D, dm = D * e / (e + h), dn = Math.max(0.5, (dm - 0.12 * D) / 0.88), L = Math.max(0.5, D - dn), dc = (D + dn) / 2;
         _wp.set(E.x + ux * dc, GY_ROAD + 0.012, E.z + uz * dc);
         _wq.setFromAxisAngle(_wy, Math.atan2(ux, uz)); _ws.set(s.w * (1 + 0.01 * D), 1, L);
         im.setMatrixAt(n, _wm.compose(_wp, _wq, _ws)); im.setColorAt(n, _wc.setHex(s.c).multiplyScalar(k)); n++;
-        pile += (0.3 * _wc.r + 0.59 * _wc.g + 0.11 * _wc.b) * Math.max(0, Math.min(1, (16 - dn) / 12)) * _ws.x / (1 + dn);
       };
-      pile = 0; if (e > 0.05) { for (const s of WET.src) lay(s); for (const s of WET.cars) lay(s); for (const s of WET.taxi) lay(s); }
-      /* (23 Dec 2026, read from the merged street's pictures: each streak is a card of light laid over the others, and from a man's height all of them run to the lens's own feet: with the rows' shops and
-         signs in, the road there was one white sheet. Measured (light by width over distance, at the near end): 1.8 in the opening's crane, which is right; 2.7 and 6.3 in the two that burned) */
-      if (pile > 1.9 && im.instanceColor) { const q = im.instanceColor.array, g = Math.pow(1.9 / pile, 0.9); for (let i = 0; i < n * 3; i++) q[i] *= g; }
+      if (e > 0.05) { for (const s of WET.src) lay(s); for (const s of WET.cars) lay(s); for (const s of WET.taxi) lay(s); }
       im.count = n; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true;
     }
     /* (R33, the AAA pass's A4) THE STREET'S TRAFFIC in the opening, a function of the film's clock (streetTraffic, from
@@ -3775,11 +3779,12 @@
       if (taxiG.visible && TAXILAMP.f) { const k = face(TAXILAMP.f[0], TAXILAMP.f[1], TAXILAMP.at[0], TAXILAMP.at[1]);
         mTaxiHead.opacity = 0.06 + 0.94 * Math.pow(Math.max(0, k), 0.7); mTaxiTail.opacity = (0.7 + 0.3 * (TAXILAMP.b || 0)) * (0.2 + 0.8 * Math.pow(Math.max(0, -k), 0.5)); }
     }
-    function streetTraffic(t, J) {
+    /* `loop`: (FRAMES, 23 Dec 2026) the metres of road after which a car comes round again, for a film on another clock than the opening's: the two mornings' street was empty */
+    function streetTraffic(t, J, loop) {
       WET.cars.length = 0; let n = 0;
       for (const R of TRAF55) {
         n++;
-        const x = !Number.isFinite(t) ? null : R.by ? (J ? J.x + (t - R.by[0]) * R.by[1] : null) : R.jam ? (J ? J.x + R.jam[1] + (R.jam[0] - R.jam[1]) * J.k + 0.45 * J.k * Math.sin(t * 0.37 + n * 2.1) : null) : LOB.x + R.x0 + R.dir * R.v * t;
+        const x = !Number.isFinite(t) ? null : R.by ? (J ? J.x + (t - R.by[0]) * R.by[1] : null) : R.jam ? (J ? J.x + R.jam[1] + (R.jam[0] - R.jam[1]) * J.k + 0.45 * J.k * Math.sin(t * 0.37 + n * 2.1) : null) : loop ? LOB.x + (((({ red: 68, suv: 20, bus: 112, rider2: 44, white: 10, delivery: 52, tuk: 95 })[R.name] || 0) + R.dir * (R.lane === 'C' ? 9.5 : 11.5) * t) % loop + loop * 1.5) % loop - loop / 2 : LOB.x + R.x0 + R.dir * R.v * t;
         if (x == null || Math.abs(x - LOB.x) > 195) { R.g.visible = false; continue; }
         if (R.jam) R.mt.size = 0.85 * (1 + 0.5 * J.brake);                    // (their brake lamps, as the road fills)
         const zl = LANE55[R.lane] + (R.dz || 0);
@@ -4065,13 +4070,27 @@
       + 'float cabFront(vec3 P, vec3 l) { return cabPane(P, l, vec2(1.068, -1.244), vec2(0.4022, 0.9156), 0.9797, 0.76, 1); }\n'
       + 'float cabBack(vec3 P, vec3 l) { return cabPane(P, l, vec2(1.168, 2.064), vec2(0.3255, -0.9455), 0.8694, 0.68, 2); }\n'
       + 'float cabOpen(vec3 P, vec3 l) { float a = cabSide(P, l); return max(a, l.z < 0.0 ? cabFront(P, l) : cabBack(P, l)); }\n';
+    /* (FRAMES, 23 Dec 2026) THE MAP ON ITS SCREEN GOES WITH THE RIDE: it said "350 m" and "1.2 km" with the cab standing at the hotel's doors. Two more pictures of it, side by side on one sheet
+       (drawn once here, on the chip before the film: nothing is uploaded on the way), and which shows a number: 0 the cabin's own, 1 the turn in, 2 there. `CAB.navK` */
+    CAB.nav = { value: null }; CAB.navK = { value: 0 };
+    { const [c, x] = wCanvas(1024, 640), r = rng(55610); x.fillStyle = '#121820'; x.fillRect(0, 0, 1024, 640); const rr = (a, b, w, h, q) => { x.beginPath(); x.roundRect(a, b, w, h, q); x.fill(); };
+      for (const n of [0, 1]) { x.save(); x.beginPath(); x.rect(n * 512, 0, 512, 640); x.clip(); x.translate(n * 512, 0); x.lineCap = 'round'; x.lineJoin = 'round';
+        x.strokeStyle = '#26303c'; for (let i = 0; i < 20; i++) { x.lineWidth = 6 + r() * 9; const a = r() * 640, b = r() * 512; x.beginPath(); x.moveTo(0, a); x.lineTo(512, a + (r() - 0.5) * 260); x.stroke(); x.beginPath(); x.moveTo(b, 0); x.lineTo(b + (r() - 0.5) * 200, 640); x.stroke(); }
+        x.strokeStyle = '#3a4656'; x.lineWidth = 30; x.beginPath(); x.moveTo(256, 660); x.lineTo(256, 90); x.stroke();
+        const py = n ? 372 : 268; x.strokeStyle = '#428eff'; x.lineWidth = 22; x.beginPath(); if (!n) { x.moveTo(256, 520); x.lineTo(256, py + 30); x.quadraticCurveTo(256, py, 226, py); x.lineTo(150, py); } else { x.moveTo(256, py + 40); x.lineTo(256, py); } x.stroke();
+        const pin = n ? [256, py - 10] : [140, py - 8]; x.fillStyle = '#ff5a4a'; x.beginPath(); x.moveTo(pin[0], pin[1]); x.bezierCurveTo(pin[0] - 44, pin[1] - 46, pin[0] - 30, pin[1] - 104, pin[0], pin[1] - 104); x.bezierCurveTo(pin[0] + 30, pin[1] - 104, pin[0] + 44, pin[1] - 46, pin[0], pin[1]); x.fill(); x.fillStyle = '#fff'; x.beginPath(); x.arc(pin[0], pin[1] - 68, 13, 0, 7); x.fill();
+        const ay = n ? py + 62 : 520; x.fillStyle = '#ebf2ff'; x.beginPath(); x.moveTo(256, ay - 44); x.lineTo(222, ay + 30); x.lineTo(256, ay + 10); x.lineTo(290, ay + 30); x.closePath(); x.fill();
+        x.fillStyle = '#185c42'; rr(14, 14, 484, 96, 16); x.fillStyle = '#fff'; x.textBaseline = 'middle'; x.textAlign = 'left'; x.font = '600 44px "Helvetica Neue", Arial, sans-serif';
+        if (!n) { x.beginPath(); x.moveTo(62, 58); x.lineTo(90, 36); x.lineTo(90, 50); x.lineTo(120, 50); x.lineTo(120, 90); x.lineTo(106, 90); x.lineTo(106, 65); x.lineTo(90, 65); x.lineTo(90, 80); x.closePath(); x.fill(); x.fillText('40 m', 140, 64); } else x.fillText('You have arrived', 66, 64);
+        x.fillStyle = '#1c222c'; rr(14, 552, 484, 74, 14); x.fillStyle = '#78dc96'; x.font = '600 38px "Helvetica Neue", Arial, sans-serif'; x.fillText('23:42', 74, 591); x.fillStyle = '#dce2ec'; x.font = '34px "Helvetica Neue", Arial, sans-serif'; x.textAlign = 'right'; x.fillText(n ? 'Hotel' : '0 min', 446, 591); x.restore(); }
+      const t = tex(done(THREE, c, false)); t.flipY = false; t.anisotropy = 4; CAB.nav.value = t; }
     const cabMat = (extra) => new THREE.ShaderMaterial(Object.assign({
-      uniforms: { uMap: { value: null }, uNr: { value: null }, uCabInv: CAB.inv, uC: CAB.C, uW: CAB.W, uWin: CAB.win, uLP: CAB.LP, uLC: CAB.LC, uEye: CAB.eyeV },
+      uniforms: { uMap: { value: null }, uNr: { value: null }, uCabInv: CAB.inv, uC: CAB.C, uW: CAB.W, uWin: CAB.win, uLP: CAB.LP, uLC: CAB.LC, uEye: CAB.eyeV, uNav: CAB.nav, uNavK: CAB.navK },
       vertexShader: 'attribute vec4 _l0;\nattribute vec4 _l1;\nuniform mat4 uCabInv;\nvarying vec2 vU;\nvarying vec3 vP;\nvarying vec3 vN;\nvarying vec4 vA;\nvarying vec4 vB;\n'
         + 'void main() { vU = uv; vec4 w = modelMatrix * vec4(position, 1.0); vP = (uCabInv * w).xyz; vN = mat3(uCabInv) * (mat3(modelMatrix) * normal); vA = _l0 * _l0; vB = _l1 * _l1; gl_Position = projectionMatrix * viewMatrix * w; }',
-      fragmentShader: '#include <common>\nuniform sampler2D uMap;\nuniform sampler2D uNr;\nuniform vec3 uC[8];\nuniform vec3 uW[5];\nuniform vec3 uEye;\nvarying vec2 vU;\nvarying vec3 vP;\nvarying vec3 vN;\nvarying vec4 vA;\nvarying vec4 vB;\n' + CABGLSL
+      fragmentShader: '#include <common>\nuniform sampler2D uMap;\nuniform sampler2D uNr;\nuniform vec3 uC[8];\nuniform vec3 uW[5];\nuniform vec3 uEye;\nuniform sampler2D uNav;\nuniform float uNavK;\nvarying vec2 vU;\nvarying vec3 vP;\nvarying vec3 vN;\nvarying vec4 vA;\nvarying vec4 vB;\n' + CABGLSL
         + 'float bn(vec3 N, vec3 G, vec3 d) { return (0.40 + max(dot(N, d), 0.0)) / (0.40 + max(dot(G, d), 0.0)); }\n'
-        + 'void main() {\n  vec4 T = texture2D(uMap, vU); T.a = clamp((1.0 - T.a) / 0.9, 0.0, 1.0); vec3 q = texture2D(uNr, vU).rgb; vec3 V = normalize(uEye - vP), G = normalize(vN); if (dot(G, V) < 0.0) G = -G;\n'
+        + 'void main() {\n  vec4 T = texture2D(uMap, vU); T.a = clamp((1.0 - T.a) / 0.9, 0.0, 1.0); vec2 navU = vec2(vU.x * 8.0 - 6.0, (vU.y * 2048.0 - 1024.0) / 640.0); vec3 navT = texture2D(uNav, vec2((clamp(navU.x, 0.004, 0.996) + max(uNavK - 1.0, 0.0)) * 0.5, clamp(navU.y, 0.0, 1.0))).rgb; if (uNavK > 0.5 && navU.x > 0.0 && navU.x < 1.0 && navU.y > 0.0 && navU.y < 1.0) T = vec4(navT, 0.0); vec3 q = texture2D(uNr, vU).rgb; vec3 V = normalize(uEye - vP), G = normalize(vN); if (dot(G, V) < 0.0) G = -G;\n'
         + '  vec3 p0 = dFdx(vP), p1 = dFdy(vP); vec2 s0 = dFdx(vU), s1 = dFdy(vU); vec3 b1 = cross(p1, G), b0 = cross(G, p0), Tx = b1 * s0.x + b0 * s1.x, Ty = b1 * s0.y + b0 * s1.y; float dm = max(dot(Tx, Tx), dot(Ty, Ty)), sc = dm == 0.0 ? 0.0 : inversesqrt(dm) * (dot(cross(p0, p1), G) < 0.0 ? -1.0 : 1.0);\n'
         + '  vec2 m = q.xy * 2.0 - 1.0; vec3 N = normalize(Tx * (m.x * sc) + Ty * (m.y * sc) + G * sqrt(max(0.05, 1.0 - dot(m, m))));\n'
         + '  vec3 E = uC[0] * vA.x * bn(N, G, vec3(-1.0, 0.0, 0.0)) + uC[1] * vA.y * bn(N, G, vec3(1.0, 0.0, 0.0)) + uC[2] * vA.z * bn(N, G, vec3(0.0, 0.2, -0.98)) + uC[3] * vA.w * bn(N, G, vec3(0.0, 0.2, 0.98)) + uC[4] * vB.x * bn(N, G, vec3(0.0, 1.0, 0.0)) + uC[5] * vB.y + uC[6] * vB.z + uC[7] * vB.w;\n'
@@ -4088,17 +4107,18 @@
        and green, its body in blue, the runs in alpha */
     const wetT = (() => { const N = 512, H = new Float32Array(N * N), B0 = new Float32Array(N * N), r = rng(55410), px = new Uint8Array(N * N * 4);
       const bead = (cx, cy, R, el) => { const Y = R * el; for (let y = Math.floor(cy - Y - 1); y <= cy + Y + 1; y++) for (let x = Math.floor(cx - R - 1); x <= cx + R + 1; x++) { const u = (x - cx) / R, v = (y - cy) / Y, d = u * u + v * v; if (d >= 1) continue; const i = ((y + N) % N) * N + ((x + N) % N), h = Math.sqrt(1 - d) * R; if (h > H[i]) { H[i] = h; B0[i] = Math.min(1, (1 - d) * 3); } } };
-      for (let i = 0; i < 1500; i++) bead(r() * N, r() * N, 0.8 + Math.pow(r(), 3) * 3.2, 1); for (let i = 0; i < 150; i++) bead(r() * N, r() * N, 2.4 + Math.pow(r(), 2) * 5.2, 1 + r() * 0.35);
-      for (let i = 0; i < 9; i++) { let x = r() * N, y = r() * N; const n = 26 + r() * 60; for (let k = 0; k < n; k++) { bead(x, y, 1.3 + r() * 1.1, 1.2); y += 2.4; x += (r() - 0.5) * 1.5; } bead(x, y, 3.6 + r() * 2.4, 1.25); }
+      for (let i = 0; i < 1500; i++) bead(r() * N, r() * N, 0.8 + Math.pow(r(), 3) * 3.2, 1); for (let i = 0; i < 150; i++) bead(r() * N, r() * N, 2.0 + Math.pow(r(), 2) * 2.9, 1 + r() * 0.35);
+      for (let i = 0; i < 9; i++) { let x = r() * N, y = r() * N; const n = 26 + r() * 60; for (let k = 0; k < n; k++) { bead(x, y, 1.3 + r() * 1.1, 1.2); y += 2.4; x += (r() - 0.5) * 1.5; } bead(x, y, 2.7 + r() * 1.4, 1.25); }
       for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const i = y * N + x, dx = H[y * N + (x + 1) % N] - H[y * N + (x + N - 1) % N], dy = H[((y + 1) % N) * N + x] - H[((y + N - 1) % N) * N + x], k = 1 / Math.sqrt(dx * dx + dy * dy + 4);
         px[i * 4] = 127.5 + 127.5 * Math.max(-1, Math.min(1, -dx * k * 1.2)); px[i * 4 + 1] = 127.5 + 127.5 * Math.max(-1, Math.min(1, -dy * k * 1.2)); px[i * 4 + 2] = 255 * B0[i]; px[i * 4 + 3] = 255; }
       const t = new THREE.DataTexture(px, N, N, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.needsUpdate = true; madeTex.push(t); return t; })();
     const mWet = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
-      uniforms: { uWet: { value: wetT }, uCabInv: CAB.inv, uW: CAB.W, uLP: CAB.LP, uLC: CAB.LC, uEye: CAB.eyeV, uT: CAB.tm },
+      uniforms: { uWet: { value: wetT }, uCabInv: CAB.inv, uW: CAB.W, uLP: CAB.LP, uLC: CAB.LC, uEye: CAB.eyeV, uT: CAB.tm, uFaceA: { value: new THREE.Vector3(CAB.her[0], 1.225, CAB.her[2]) }, uFaceB: { value: new THREE.Vector3(CAB.him[0], 1.25, CAB.him[2]) } },
       vertexShader: 'uniform mat4 uCabInv;\nvarying vec2 vU;\nvarying vec3 vP;\nvarying vec3 vN;\nvoid main() { vU = uv; vec4 w = modelMatrix * vec4(position, 1.0); vP = (uCabInv * w).xyz; vN = mat3(uCabInv) * (mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }',
-      fragmentShader: '#include <common>\nuniform sampler2D uWet;\nuniform vec3 uW[5];\nuniform vec3 uLP[2];\nuniform vec3 uLC[2];\nuniform vec3 uEye;\nuniform float uT;\nvarying vec2 vU;\nvarying vec3 vP;\nvarying vec3 vN;\n'
+      fragmentShader: '#include <common>\nuniform sampler2D uWet;\nuniform vec3 uW[5];\nuniform vec3 uLP[2];\nuniform vec3 uLC[2];\nuniform vec3 uEye;\nuniform float uT;\nuniform vec3 uFaceA;\nuniform vec3 uFaceB;\nvarying vec2 vU;\nvarying vec3 vP;\nvarying vec3 vN;\n'
+        + 'float offFace(vec3 F, vec3 d) { vec3 a = F - uEye; return dot(a, d) < 0.0 ? 1.0 : smoothstep(0.09, 0.21, length(cross(a, d))); }\n'
         + 'void main() { vec3 V = normalize(uEye - vP), G = normalize(vN); if (dot(G, V) < 0.0) G = -G; bool sd = abs(G.x) > 0.6; float s = sd ? sign(vP.x) : 0.0;\n'
-        + '  vec2 u1 = vU * 3.4, u2 = vU * 2.3 + vec2(0.37, 0.61); u2 += sd ? vec2(-uT * 0.030, uT * 0.010) : vec2(0.0, -uT * 0.022); vec4 a = texture2D(uWet, u1), b = texture2D(uWet, u2); float k = max(a.b, b.b); vec2 n = (b.b > a.b ? b.xy : a.xy) * 2.0 - 1.0;\n'
+        + '  vec2 u1 = vU * 3.4, u2 = vU * 2.3 + vec2(0.37, 0.61); u2 += sd ? vec2(-uT * 0.030, uT * 0.010) : vec2(0.0, -uT * 0.022); vec4 a = texture2D(uWet, u1), b = texture2D(uWet, u2); float ff = min(offFace(uFaceA, -V), offFace(uFaceB, -V)), k = max(a.b, b.b) * mix(0.16, 1.0, ff); vec2 n = (b.b > a.b ? b.xy : a.xy) * 2.0 - 1.0;\n'
         + '  vec3 near = sd ? (s < 0.0 ? uW[0] : uW[1]) : (vP.z < 0.0 ? uW[2] : uW[3]); vec3 c = near * (0.10 + 1.15 * smoothstep(-0.15, 0.95, -n.y)) * k;\n'
         + '  for (int i = 0; i < 2; i++) { vec3 l = normalize(uLP[i] - vP); vec2 q = sd ? vec2(l.z, l.y) : vec2(l.x, l.y); float g = max(dot(normalize(vec3(n * 0.9, 0.5)), normalize(vec3(q, 0.35))), 0.0), d2 = dot(uLP[i] - vP, uLP[i] - vP); c += uLC[i] * (60.0 / d2) * (pow(g, 26.0) * 2.4 * k + 0.012); }\n'
         + '  float fr = pow(1.0 - max(dot(G, V), 0.0), 4.0); float al = clamp(k * (0.16 + 0.55 * dot(n, n)) + 0.05 + 0.25 * fr, 0.0, 0.8); gl_FragColor = vec4(c, al);\n  #include <tonemapping_fragment>\n  #include <colorspace_fragment>\n}' });
@@ -4187,6 +4207,22 @@
       DAWN: Object.assign(ROOMLIGHTS(0, 0), { lobby: 0.6, street: 0.45, cafe: 0 })
     };
     let lookNameW = 'ROOM';
+    /* (FRAMES, 23 Dec 2026, read from the pictures of the two mornings, ending C's lobby and ending D's breakfast table, "7:12" on his phone: a day's sky over a street still lit for the
+       night, its windows, its neon and its lamps) SEVEN IN THE MORNING OUTSIDE: whatever in the street shines by itself (every self-lit paint in the street's own groups and nowhere
+       else: found once, by what is there, so a new sign is in it the day it is built) taken down to what the daylight leaves of it, a lit room to an ember, the walls' night shade and the
+       lamps' and signs' light off them, the far blocks' windows out and their walls in the day; all put back with any other look */
+    /* `self`: what is left of a sign, a lit window, a tube; `paint`: the street's own paints and paving in the day, over the look's lights (they were mixed for the night); `high`: the walls'
+       upper floors, in the low sun while the pavement is still in the shade; `room`: a lit room; `far`: the blocks' walls */
+    const DAY55 = { self: 0.38, paint: 1.55, high: 1.7, room: 0.16, far: 6.0 };
+    let NIGHTLIT = null, dayW = false;
+    function nightLit() { const inS = new Set(), out = new Set(); gL.traverse(o => { if (!o.material || !(o.isMesh || o.isPoints)) return; let st = false; for (let p = o; p; p = p.parent) if (p === gLs) { st = true; break; } for (const m of [].concat(o.material)) if (m && (m.isMeshBasicMaterial || m.isMeshStandardMaterial) && m.color) (st ? inS : out).add(m); });
+      for (const m of [mShopIn, mSignLit, mNeon, mTube, mCross, mCrossBox, mWinLit, mSodium]) { inS.add(m); out.delete(m); }
+      return [...inS].filter(m => !out.has(m)).map(m => ({ m, c: m.color.clone(), k: m.isMeshBasicMaterial ? DAY55.self : DAY55.paint })); }
+    function dayOut(on) {
+      if (on === dayW) return; dayW = on; if (!NIGHTLIT) NIGHTLIT = nightLit();
+      for (const q of NIGHTLIT) { q.m.color.copy(q.c); if (on) q.m.color.multiplyScalar(q.k); }
+      ROOM55.k.value = on ? DAY55.room : 1; WALL55.k.set(1.0, on ? 0 : 1.0, on ? DAY55.high : 0.5, on ? 0.06 : 1.0); CITYK.k.w = on ? 0.06 : 1; CITYK.g.y = on ? DAY55.far : 1;
+    }
     const lookOver = {};
     /* (R33, the AAA pass's A2: with less of the flat light where only lamps light the room (LAMPS) and in the corridor (HALL),
        each lamp's own painted pools carry more, so the light comes from the lamps and the corners fall dark: the head's
@@ -4199,7 +4235,7 @@
     function worldLook(name) {
       if (!LOOKS_ON[name]) return false;
       const was = lookNameW;
-      lookNameW = name; if (hvKit.v) hvKit.v.U.k.value.y = lightK('street');      // (the hotel's and the viaduct's painted lamps go down with the street's in the morning)
+      lookNameW = name; dayOut(name === 'MORNING'); if (hvKit.v) hvKit.v.U.k.value.y = lightK('street');      // (the hotel's and the viaduct's painted lamps go down with the street's in the morning)
       const pg = POOLGAIN[name] || 1;
       for (const p of pools) { const k = p.look ? lightK(p.look) : 1; p.m.opacity = p.o0 * k * pg; p.q.visible = k > 0.001; }
       if (was !== name || !worldGrade.laid) { worldGrade.laid = true; worldGrade(was === name ? 0 : 0.9); }

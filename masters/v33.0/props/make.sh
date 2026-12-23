@@ -42,10 +42,12 @@ node tools/prepmeshy.mjs $SRC/original-f55sofa.glb assets/w55sofa.glb 2.05 w 1 0
 
 # (R109, 22 Dec 2026: "the pause and stutter is still there") THE UNSEEN SHEETS SLIMMED: the props' bumps and roughness came at 2048 like their paint and cost a phone's graphics
 # memory 43 MB a prop (the chapter 830 MB in all: pictures thrown out and sent again in the middle of the opening). The paint kept where it is seen close; the shapes untouched, byte for byte.
-slim() { k=$1; shift; python3 -I tools/texslim.py assets/$k.glb /tmp/$k.slim.glb "$@" && mv /tmp/$k.slim.glb assets/$k.glb; }
-for k in w55trolley w55taxi w55sofa w55chair w55bed; do slim $k base=2048 normal=1024 mr=512; done
-slim w55plant base=1024 normal=512 mr=256; slim w55foodcart base=1024 normal=1024 mr=512
-for k in w55slip w55mbag w55kettle w55case w55bag; do slim $k base=1024 normal=512 mr=256; done
+# (23 Dec 2026: made again from the same full files by tools/texfit.mjs, which averages a paint in linear light and a bump as a direction: against the full files, seen as near as the lens comes,
+# the old tool (texslim.py) changed 1 to 43 pixels in 100 by more than 6 levels of 255, this one 0 to 19 (tools/probes/texsame.mjs); the palm's bumps at 1024 again: they were what was seen)
+fit() { k=$1; shift; node tools/texfit.mjs ${FULL:-assets}/$k.glb /tmp/$k.fit.glb "$@" && mv /tmp/$k.fit.glb assets/$k.glb; }      # (FULL: a folder with the files as the lines above leave them)
+for k in w55trolley w55taxi w55sofa w55chair w55bed; do fit $k c=2048 n=1024 mr=512; done
+fit w55plant c=1024 n=1024 mr=256; fit w55foodcart c=1024 n=1024 mr=512
+for k in w55slip w55mbag w55kettle w55case w55bag; do fit $k c=1024 n=512 mr=256; done
 
 # ---- THE STREET FILLED, ITS FIRST WAVE (23 Dec 2026, R153: "The streets is still too empty looking"): props/PROMPTS.txt 18, the seven pictures to Meshy's image-to-3D
 # (props/jobs-street2.json, jobs-street3.json), then Meshy's own lighter remesh, kept in $SRC as remeshed-f55<name>-<triangles>.glb (never the original thinned here).
@@ -59,6 +61,10 @@ for a in "tuktuk 20000 1.85 0.5 w55tuk 1400" "bus 12000 3.2 0.67 w55bus 1600" "g
   ERR=0.012 node tools/prepmeshy.mjs $SRC/remeshed-f55$1-$2.glb $W/near-$5.glb $3 h $4 0 1024
   node tools/lodpair.mjs $W/near-$5.glb assets/$5.glb $6 $5
 done
+# (R157, 23 Dec 2026: "do not cause sudden stutter, pauses or performance drops") THE SHEETS OF WHAT IS NEVER SEEN CLOSE, made the size they are seen at: every film stepped and each model's largest look
+# measured on a phone and a big screen (tools/probes/texseen.mjs), then each file against its full one there (texsame.mjs: the same picture). 100 MB of a phone's graphics memory.
+for k in w55shrine w55trash; do fit $k c=512 n=512 mr=512; done; for k in w55tuk w55mstand; do fit $k c=1024 n=512 mr=512; done
+node tools/texfit.mjs assets/w52bin.glb assets/w55bin.glb c=512 n=512 mr=512; node tools/texfit.mjs assets/w52busstop.glb assets/w55busstop.glb c=1024 n=1024 mr=1024      # (episode 5 chapter 2's own, this street's copies)
 # THE TRAFFIC'S BODIES SEEN FROM THE ROOMS (R153, R137): the game's own far sedan and SUV (30,000 triangles each) cut to 898 and 893, their paint as vertex colours, no sheet
 node tools/farbody.cjs assets/e4sedanfar.glb assets/w55carup.glb 900 0.08 --smooth
 node tools/farbody.cjs assets/e4suvfar.glb assets/w55suvup.glb 900 0.08 --smooth

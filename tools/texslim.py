@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""tools/texslim.py · A MODEL'S UNSEEN SHEETS MADE SMALLER, ITS PAINT AND ITS SHAPE LEFT AS THEY ARE (R109 of docs/V33.0-E5C5-PLAN.md, 22 Dec 2026).
+"""(RETIRED 23 Dec 2026: tools/texfit.mjs does this and changes the picture far less: the proof in masters/v33.0/props/make.sh. Kept for the record of builds 157 to 167.)
+tools/texslim.py · A MODEL'S UNSEEN SHEETS MADE SMALLER, ITS PAINT AND ITS SHAPE LEFT AS THEY ARE (R109 of docs/V33.0-E5C5-PLAN.md, 22 Dec 2026).
 A generated prop comes with three sheets of one size: its paint, its bumps and its roughness. At 2048 each they cost a phone 21 MB apiece, 64 MB a
 prop, whatever their files weigh. The paint is what the eye reads; roughness at a quarter of the width looks the same.
     python3 -I tools/texslim.py <in.glb> <out.glb> base=2048 normal=1024 mr=512 [q=90]

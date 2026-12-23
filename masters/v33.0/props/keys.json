@@ -199,6 +199,18 @@
  },
  {
   "group": "the street's own things, made his way (23 Dec 2026, R153)",
+  "key": "w55busstop",
+  "file": "w55busstop.glb",
+  "note": "e5c2's bus stop (v30.0) for this street's far kerb, its sheets at 1024 for 2048 (tools/texfit.mjs): never nearer than 20 m, it held 64 MB of a phone's graphics memory"
+ },
+ {
+  "group": "the street's own things, made his way (23 Dec 2026, R153)",
+  "key": "w55bin",
+  "file": "w55bin.glb",
+  "note": "e5c2's wheeled bin (v30.0) for this street's kerbs, its sheets at the size it is seen at, 512 (tools/texfit.mjs): never nearer than 19 m"
+ },
+ {
+  "group": "the street's own things, made his way (23 Dec 2026, R153)",
   "key": "w55cartup",
   "file": "w55cartup.glb",
   "note": "the noodle cart seen from a room, 894 triangles (tools/farbody.cjs assets/w55foodcart.glb <out> 900 0.12 --smooth)"
