@@ -1,6 +1,6 @@
 diff -ru base/a_head.js frames/parts/a_head.js
 --- base/a_head.js	2026-12-23 14:00:14.472292409 +0000
-+++ frames/parts/a_head.js	2026-12-23 16:17:54.242495021 +0000
++++ frames/parts/a_head.js	2026-12-23 16:23:18.091494592 +0000
 @@ -94,7 +94,7 @@
       through the coffee shop's window: from the street's side it lit their backs and the street read as dusk (build 41) */
    const MORNING = sky({
@@ -12,7 +12,16 @@ diff -ru base/a_head.js frames/parts/a_head.js
      vmHemi: [0xf4f0ea, 0x7a6e62, 0.92], vmKey: [0xffeed4, 0.72] });
 diff -ru base/b_world.js frames/parts/b_world.js
 --- base/b_world.js	2026-12-23 14:00:14.472841354 +0000
-+++ frames/parts/b_world.js	2026-12-23 16:17:54.301994662 +0000
++++ frames/parts/b_world.js	2026-12-23 16:23:18.160007172 +0000
+@@ -888,7 +888,7 @@
+     const mPlate = M({ color: 0xf0ede6, roughness: 0.18, side: THREE.DoubleSide, emissive: 0x0e0e0e });
+     const mNapkin = M({ color: 0xe8e4dc, roughness: 0.95, emissive: 0x0c0c0c });
+     const mLiftNum = B({ map: LIFTNUM.tx });
+-    const mStone = M({ map: wPic(wStone(55014), 2.4, 2.4), roughness: 0.16, metalness: 0.1, emissive: 0x0c0a08 });
++    const mStone = M({ map: wPic(wStone(55014), 2.4, 2.4), roughness: 0.16, metalness: 0.1, emissive: 0x0c0a08, envMapIntensity: 0.25 });     // (FRAMES, 23 Dec 2026: at 1 the polish gave back the reflection picture's own lamp as a white sheet on the floor inside the doors)
+     const mLobbyWall = M({ map: wPic(wPaper('#dcccb0', 55015), 1.2, 1.2), roughness: 0.9, emissive: 0x100e0a });
+     const mDeskWood = M({ map: wPic(wBoards(55016, [80, 50, 30], 24), 1.2, 1.2), roughness: 0.45, emissive: 0x070403 });
+     const mDeskTop = M({ color: 0x1e1a16, roughness: 0.2, metalness: 0.1 });
 @@ -1004,20 +1004,20 @@
      function wallRun(mat, along, mid, d, a0, a1, y0, y1, opens = [], o = {}) {
        /* (R37: `caps: false` draws no piece's top or underside: a room's own face of a wall the corridor already builds (the
@@ -253,7 +262,7 @@ diff -ru base/b_world.js frames/parts/b_world.js
        if (was !== name || !worldGrade.laid) { worldGrade.laid = true; worldGrade(was === name ? 0 : 0.9); }
 diff -ru base/c_cast.js frames/parts/c_cast.js
 --- base/c_cast.js	2026-12-23 14:00:14.472420939 +0000
-+++ frames/parts/c_cast.js	2026-12-23 16:17:54.302621237 +0000
++++ frames/parts/c_cast.js	2026-12-23 16:23:18.164024081 +0000
 @@ -292,11 +292,19 @@
      }
      /* the two lights turned for one lens: the picture's own, and each mirror's (b_world.js: its room is drawn from behind the glass, so a face looking into it was lit from
@@ -285,7 +294,7 @@ diff -ru base/c_cast.js frames/parts/c_cast.js
          if (m > 0) { U.d.value.lerp(_flO, m).normalize(); P.faceOwn = m; P.faceV = P.faceV || [0, 0]; P.faceV[0] = _flV.x + (vx - _flV.x) * m; P.faceV[1] = _flV.z + (vz - _flV.z) * m; } }
 diff -ru base/c_yfilm.js frames/parts/c_yfilm.js
 --- base/c_yfilm.js	2026-12-23 14:00:14.472460441 +0000
-+++ frames/parts/c_yfilm.js	2026-12-23 16:17:54.300931526 +0000
++++ frames/parts/c_yfilm.js	2026-12-23 16:23:18.158154954 +0000
 @@ -970,32 +970,34 @@
        const PANP = () => { const u = smo(c01(((F1.t != null ? F1.t : 0) - T.zv55o7 + 0.45) / 0.95)); return CW([lp(-0.37, 0.37, u), lp(1.235, 1.245, u), 0.87])(); };
        /* (the train's picture stands on the kerb just short of a street lamp's post, the nearest to where the cab comes in it: b_world.js LAMPX) */
@@ -474,9 +483,9 @@ diff -ru base/c_yfilm.js frames/parts/c_yfilm.js
          const tu0 = Number.isFinite(T.zv55c3) ? Math.min(T.black - 4.0, T.zv55c3 + 3.4) : T.after + 4.2, tu1 = tu0 + 3.0;
 -        keys.push(keyAt(T.after, 'after', eyeC(-0.578, 0.127, 1.7), SEATC, { cut: true, fp: 50, fd: 40 }), keyAt(tu0, 'after', eyeC(-0.566, 0.122, 1.69), SEATC, { fp: 49, fd: 39 }), keyAt(tu1, 'dawn', eyeC(-0.6, 0.06, 1.74), DAWNC, { fp: 56, fd: 46 }), keyAt(Math.max(T.end, tu1 + 0.1), 'dawn', eyeC(-0.62, 0.04, 1.75), DAWNC, { fp: 54, fd: 44 })); }
 +        /* (FRAMES, 23 Dec 2026: from above and behind her the picture was a mass of black hair on a white shirt: nobody could tell it is a woman asleep. Her lids shut now (R128): from low in front,
-+           the chair round her, slowly nearer to her bowed face; and its own cut to over her shoulder at the glass doors and the morning in them) */
-+        const ASL = [CC[0], 0.98, CC[2] + 0.10], ASL0 = [CC[0], 0.90, CC[2] + 0.10], TOD = [LOB.x + 0.55, 1.42, WORLD.place.ST.porch + 0.5];
-+        keys.push(...SH(T.after, tu0, 'after', eyeC(1.52, 0.56, 0.74), ASL0, [54, 40], eyeC(1.30, 0.42, 0.72), ASL, [41, 31], { focus: false }),
++           near, her bowed face, slowly nearer (never from the side, nor her lap: the take holds her forearms up off it); and its own cut to over her shoulder at the glass doors and the morning in them) */
++        const ASL = [CC[0], 0.99, CC[2] + 0.10], TOD = [LOB.x + 0.55, 1.42, WORLD.place.ST.porch + 0.5];
++        keys.push(...SH(T.after, tu0, 'after', eyeC(1.44, 0.58, 0.80), ASL, [40, 30], eyeC(1.26, 0.50, 0.78), ASL, [37, 28], { focus: false }),
 +                  ...SH(tu0, Math.max(T.end, tu1 + 0.1), 'dawn', eyeC(-1.00, 0.62, 1.42), TOD, [56, 44], eyeC(-0.92, 0.54, 1.45), [TOD[0], 1.48, TOD[2]], [53, 42], { focus: false })); }
        const zD = R12.P.z + doorZ(R12.bi, 12), E12 = (e, y, n) => [R12.X(e), y, R12.Z(n)], /* (22 Dec 2026, tools/filmcheck: his way in turned aside as soon as he was through the door, across the outer hand's width of its open leaf, which lies along the passage wall 0.93 m into the room: his side went through it for half a second, in A and in B. Straight on down the middle of the doorway until he is past it, then aside) */
        IN12 = [[R12.X(-0.62), zD], [R12.X(0.55), zD], [R12.X(1.25), zD - 0.30], [R12.X(2.2), R12.Z(2.86)], [R12.X(2.55), R12.Z(2.82)], [R12.X(4.1), R12.Z(2.70)], [R12.X(5.55), R12.Z(2.05)]], /* (between the open leaf on one side and the wardrobe's end on the other: 0.54 m of passage, down its middle) */ w12 = T.after + 1.25, e12 = w12 + walkSecs(IN12, 1.15), ryWin = toward({ x: R12.X(5.55), z: R12.Z(2.05) }, { x: R12.X(7.4), z: R12.Z(1.95) });

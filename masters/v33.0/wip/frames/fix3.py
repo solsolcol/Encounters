@@ -45,5 +45,7 @@ rep(Y,"return [g.x + 0.28, 1.12, g.z - 0.40]; };","return [g.x + 0.75, 1.14, g.z
 rep(Y,"(a phone goes with her: its narrow picture stood on the empty floor until she was at the lift)","(a phone goes with her from the desk, and as she nears the lift he stands in it, watching her go)",'D said')
 # ---------------- the mirror's film: him whole in the glass too
 rep(Y,"'glass6', E6(6.58, 1.50, 2.12),","'glass6', E6(6.63, 1.50, 2.12),",'MB both whole')
+# ---------------- 19 · the lobby floor not burnt white by the doors: its polish mirrored the engine's little studio lamp (measured there at 194 183 168; every lamp of the lobby off in turn, nothing changed; the polish down: 172 133 100)
+rep(W,"const mStone = M({ map: wPic(wStone(55014), 2.4, 2.4), roughness: 0.16, metalness: 0.1, emissive: 0x0c0a08 });","const mStone = M({ map: wPic(wStone(55014), 2.4, 2.4), roughness: 0.16, metalness: 0.1, emissive: 0x0c0a08, envMapIntensity: 0.25 });     // (FRAMES, 23 Dec 2026: at 1 the polish gave back the reflection picture's own lamp as a white sheet on the floor inside the doors)",'19 the floor')
 for f,s in T.items(): open(P+f,'w',encoding='utf-8').write(s)
 print('written',len(T),'files in',P)
