@@ -4,7 +4,7 @@
 # Writes docs/V33.0-E5C5-ASKS.md, and the page he opens on his phone.
 import re, sys, json, html
 R = '/home/user/Encounters/'
-NOW = '169'
+NOW = '170'
 A = {
  10: [('The street built in code, no flat picture', 'live', '122 on; its buildings themselves: R156')],
  11: [('The shops\' insides sharp', 'live', 'redrawn at twice the size; too bright on the street, brought down with 168')],
@@ -24,7 +24,7 @@ A = {
  25: [('The empty space in his room built', 'live', '125')],
  26: [('No more walking on the spot', 'live', '125')],
  27: [('"Zavier" in every line, never "Zav"', 'live', '125')],
- 28: [('A better mirror game', 'live', '125'), ('No marching band', 'live', '125'), ('The whispered chant under it', 'live', '125'), ('The two spirit languages answering each other', 'live', '125'), ('More exciting and engaging', 'live', 'hits, misses, streaks, shake and sound (153)')],
+ 28: [('A better mirror game', 'live', '125'), ('No marching band', 'live', '125'), ('The whispered chant under it', 'live', '125'), ('The two spirit languages answering each other', 'now', 'I said this was live since 125: his own voice in it was SILENT for everyone who played from the start (only a Continue heard it). Found by the debug, mended in 170'), ('More exciting and engaging', 'live', 'hits, misses, streaks, shake and sound (153)')],
  29: [('Your pick: answer it beat for beat', 'live', '125')],
  30: [('The dark oval over the nine Prai film', 'live', '127'), ('Other chapters checked for it', 'live', 'none had it')],
  31: [('Spirit Vision music and sounds back in the tree chapter', 'live', '128'), ('Every other chapter checked and completed', 'live', '128'), ('Why it broke again', 'said', '')],
@@ -92,7 +92,7 @@ A = {
  96: [('Longer, real conversations with nothing skipped', 'live', '153')],
  97: [('What they say no longer mechanical', 'live', '153')],
  98: [('Her window line', 'live', '153')],
- 99: [('Quick moments answer a hit', 'live', '152'), ('Quick moments answer a miss', 'live', '152')],
+ 99: [('Quick moments answer a hit', 'now', 'I said this was live since 152: its words and burst were never once drawn. Found by the debug, mended in 170'), ('Quick moments answer a miss', 'now', 'the same; the sounds and the shake were there, the picture never was')],
  100: [('His neck straight', 'live', '152')],
  101: [('She turns to what you press, eased', 'live', '152')],
  102: [('Nothing dropped or left half done', 'live', 'this list (153)')],
@@ -102,7 +102,7 @@ A = {
  106: [('Work done side by side, never waiting', 'rule', '')],
  107: [('Zavier and the driver shaking in the taxi near the hotel', 'live', '155; it was my own smoothing rule from build 152')],
  108: [('"Sure, see you tomorrow", no goodnight', 'live', '155'), ('She really walks with her suitcase', 'live', '155; the same rule had frozen her legs')],
- 109: [('The opening gone through frame by frame, its problems fixed', 'live', '155; the new check finds nothing left in it'), ('The pause and stutter in it', 'you', '157 is live: every shot of the opening is drawn once under the loading screen first. I cannot make the pause happen here, so only your phone can say if it is gone')],
+ 109: [('The opening gone through frame by frame, its problems fixed', 'live', '155; the new check finds nothing left in it'), ('The pause and stutter in it', 'you', '157 draws every shot of the opening under the loading screen first; 170 also unpacks its long sounds there, which it had been doing in the middle of the film. I cannot make the pause happen here, so only your phone can say if it is gone')],
  110: [('"We should be asleep" out; every line more formal', 'live', '155'), ('Each booked their own room', 'live', '155'), ('She walks a little behind him', 'live', '155; about two metres')],
  111: [('Both of them shaking as the taxi scene begins', 'live', '155')],
  112: [('A fixed check for jerking on every build before it goes live', 'live', '155; a build that has not passed it cannot be sent'), ('The pillar through the taxi', 'live', '155; it was a street lamp post on the kerb')],
@@ -121,8 +121,8 @@ A = {
  122: [('The fourth ending: no fight and no resentment between two friends; neutral', 'live', '159: its seven lines written again as two friends would speak, said again, the ending retimed'), ('Its last card no longer says she went home', 'live', '168')],
  123: [('Zavier\'s eyelashes on the edges of his lids (not above and below them), and softer', 'live', '160: thin soft lashes on the edge of the lid itself, open and shut')],
  124: [('The points of light in Cheryl\'s and Zavier\'s eyes soft, with no distinct edge', 'live', '159: a soft glint in place of the hard white dot, in every shot of both')],
- 125: [('Every ask of the past three days finished to the full, nothing dropped', 'open', 'this list, row by row: what is not live is in the list at the foot of this page; the eyes were the first of it (160)'),
-       ('Then a comprehensive bug test and debug of the whole chapter, everything found fixed', 'open', 'after the list above is clear: the code read, every film and every moment of play measured and photographed'),
+ 125: [('Every ask of the past three days finished to the full, nothing dropped', 'now', 'this list, row by row: what is not live is in the list at the foot of this page; the eyes were the first of it (160)'),
+       ('Then a comprehensive bug test and debug of the whole chapter, everything found fixed', 'now', 'every line of the finale and of the engine under it read by five readers, each fault proved, mended and read again; then the whole night played by real taps'),
        ('The street built out much further, its horizon full', 'live', '162: the road and railway run on 620 m either way with the city round them and lamps to the far end; crossings, lane arrows, a fence down the middle, bins, hydrants, cabinets. More asked in R137'),
        ('The street from the room windows made real: layers, mist, depth, a sharper picture', 'live', '162: the real street under the window, low roofs, drifting mist, the far city picture twice as sharp and misty at its foot. More asked in R137')],
  126: [('The mirrors show the new street view exactly, as it is changed', 'live', '162: every layer is drawn in the mirrors\' own pass; seen in the glass on both floors')],
@@ -169,13 +169,13 @@ A = {
  163: [('The opening\'s title without "Master Z\'s": just "Encounters"', 'live', '168')],
  164: [('The same title on a desktop as well', 'live', '168')],
  165: [('His lashes stay on the lid through the whole blink, as soft as when the eye is open', 'live', '168: one set of lashes riding the lid\'s edge')],
- 166: [('Every new face in later chapters gets all of this by itself: one recipe, a check that blocks a bad face, and a written rule', 'open', 'answered; being made into a standard after the eyes are finished')],
+ 166: [('Every new face in later chapters gets all of this by itself: one recipe, a check that blocks a bad face, and a written rule', 'now', 'one command makes a new face to your own picks; one check of 37 limits refuses a bad one; proved on Grace, Ryan and the night clerk')],
  167: [('The new eyes, lashes and blinks on in every cutscene and in play, never dropping', 'live', '168: nine drops found by reading the code and closed; every build is now checked for it, frame by frame')],
  168: [('Answer from the code, not from photographs: are the eyes always on', 'said', 'yes, with one gap in wide shots, closed in 168')],
  169: [('Why the eyes and the white glint twitch from side to side', 'said', 'my own code: a random jump of the eyes every second or so, put in to make them look alive'), ('The eyes steady, in every scene and in later chapters', 'now', 'one rule in the one function every face uses: they move once, eased, when the person looks elsewhere, then rest; every build is checked for it')],
 }
-LEFT = [('Every new face right by itself', 'one recipe, a check that blocks a bad face, a written rule: next', 'open'), ('The hotel lit with its real light', 'the lobby, lift, corridor and rooms; made, not yet judged', 'open'),
-        ('The bridge into season 2', 'built and switched off: your yes', 'you'), ('Season 2', 'your answers on its first episode', 'you'), ('A full bug test and debug of the whole finale', 'after everything above it', 'open'), ('The opening\'s pause and stutter', 'a fix is live since 157: your word on your phone', 'you')]
+LEFT = [('Every new face right by itself', 'one recipe, a check that blocks a bad face, a written rule', 'now'), ('The hotel\'s real light', 'in the two bedrooms of the ninth floor, where it looks better; the lobby, corridors and twelfth floor looked worse with it and keep theirs', 'now'),
+        ('The bridge into season 2', 'built and switched off: your yes', 'you'), ('Season 2', 'your answers on its first episode', 'you'), ('A full bug test and debug of the whole finale', 'every line read, every fault found mended', 'now'), ('The opening\'s pause and stutter', 'one more cause found and taken out: your word on your phone', 'you')]
 WHEN = {13: '20 Dec', 32: '21 Dec', 69: '22 Dec', 136: '23 Dec'}
 plan = open(R + 'docs/V33.0-E5C5-PLAN.md', encoding='utf-8').read(); W = {}
 for l in plan.split('\n'):
