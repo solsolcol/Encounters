@@ -140,6 +140,7 @@
     /* ---------------------------------------------------------------- a film from play, and what it hands to. A film
        the engine will not play (not in play, or no such film) costs the film, never the story: its hand-off runs */
     function film(key, next, o = {}) {
+      herOff();                                                  // (no film's lens or way ever meets her solid)
       const run = play.run, go = () => { if (live(run)) next(); };
       if (!kit || !kit.film || !kit.film(key, Object.assign({ onDone: go, layFirst: true }, o))) go();
     }
@@ -319,7 +320,7 @@
       };
       if (!kit || !kit.event) { answered(false); return; }
       play.busy = true;
-      const ev = kit.event({ kind: 'pick', options: [W.pickHello, W.pickQuiet], quiet: 1, secs: 8 });
+      const ev = kit.event({ kind: 'pick', options: [W.pickHello, W.pickQuiet], quiet: 1, secs: 8, guard: 0.35 });      // (23 Dec 2026: it opens by itself as he walks the wall on A and D, or looks with the thumb that lands where an answer stands: a press in its first third of a second answers nothing)
       if (ev && ev.then) ev.then(r => answered(!!r && r.pick === 0), () => answered(false)); else answered(false);
     }
     /* A GLIMPSE pressed (the plan's 9.3): its receipt booked, his sight shut, its film; nothing changes in the world */
@@ -358,7 +359,7 @@
         film('knockB', () => { play.busy = false; worldPhase('hers'); BEDS.where = 'hers'; hersBegin([]); });
       };
       if (!kit || !kit.event) { answered(true); return; }
-      const ev = kit.event({ kind: 'pick', options: [W.pickTruth, W.pickPipes], quiet: 1, secs: 8 });
+      const ev = kit.event({ kind: 'pick', options: [W.pickTruth, W.pickPipes], quiet: 1, secs: 8, guard: 0.35 });
       if (ev && ev.then) ev.then(r => answered(!r || r.pick !== 0), () => answered(true)); else answered(true);
     }
 
@@ -372,7 +373,7 @@
     const HER_LINES = { s: ['ch55h1', 'zv55h3', 'ch55h4'], t: ['ch55h2', 'zv55h1', 'ch55h3', 'zv55h2'], w: ['ch55h5', 'zv55h4', 'ch55h6'] };
     function hersBegin(found) {
       lookAt0('LAMPS');
-      hers.looking = true; hers.said = ['s', 't', 'w'].filter(c => found.includes(c)).length;
+      hers.said = ['s', 't', 'w'].filter(c => found.includes(c)).length; hers.looking = hers.said < 3;      // (23 Dec 2026: a Continue once all three are looked at was told to look around)
       objectiveFor();
       if (hers.said >= 3) mirrorSoon();
     }
@@ -389,9 +390,11 @@
     function mirrorSoon() {
       const run = play.run;
       after(1.2, () => { if (!live(run)) return; play.busy = true;
-        book('ask');
+        /* (23 Dec 2026, R125's debug: the question was booked as this film BEGAN. A phone that closes a page left in the background, as phones do, came back at the question: the shaking mirror and her
+           fall, the one film a first play may not skip, never seen. It is booked as the film hands over; a Continue before that has all three looks behind it and comes to the mirror again) */
+        warm('ask');
         const noSkip = !(ctx.sealedBefore && ctx.sealedBefore('e5c5'));
-        film('mirror', () => film('mirrorB', () => { play.busy = false; worldPhase('ask'); askBegin(); }, { noSkip }), { noSkip }); });
+        film('mirror', () => film('mirrorB', () => { play.busy = false; book('ask'); worldPhase('ask'); askBegin(); }, { noSkip }), { noSkip }); });
     }
 
     /* ================================================================ THE DECISION (the plan's 10): opened as THE MIRROR ends,
@@ -464,7 +467,7 @@
         if (kit.pulse) kit.pulse(step < 0 ? null : { bpm: [100, 116, 134, 156][step], secs: 2, erratic: step === 3 ? 0.35 : 0 });
         strain.step = step;
       }
-      if (open && strain.heat >= 1 && getState() === 'play') {
+      if (open && strain.heat >= 1 && getState() === 'play' && !(kit.eventActive && kit.eventActive())) {      // (23 Dec 2026: nor while a choice is open: the eye's button is off the screen then, and he could not shut it)
         const v = kit.stat ? kit.stat('sanity') : null, roomLeft = (Number.isFinite(v) ? v : 100) - STRAIN.floor;
         if (roomLeft > 0) kit.award('sanity', -Math.min(roomLeft, STRAIN.drain * wdt), { minigame: true });
       }
@@ -596,6 +599,9 @@
 
     /* ---------------------------------------------------------------- the things he can press (each offered only in its
        phase, only while no line is handing off, and never once it is done: derived, so a replay needs nothing put back) */
+    /* (23 Dec 2026, R125's debug: both their doors stand open once he has followed her in, and he may go back to look at his own side of that wall: her dressing table, her glass and her make-up bag were
+       offered to him there, through the wall) her things are pressed in her room */
+    const inHer = () => { const R = ROOMS.r916, a = R.Z(0), b = R.Z(R.W); return myX() > R.X(0) - 0.05 && myZ() > Math.min(a, b) && myZ() < Math.max(a, b); };
     const hotspots = [
       { id: 'rack', pos: SPOT.rack, radius: 2.2, prompt: W.hotBag, markY: 0, hits: markHit(() => SPOT.rack),
         enabled: () => phase === 'room' && !play.busy && !play.found.has('b'), onInteract() { return putBag(); } },
@@ -606,18 +612,18 @@
       { id: 'door914', pos: SPOT.door914, radius: 2.4, prompt: W.hotDoor, markY: 0, hits: markHit(() => SPOT.door914),
         enabled: () => phase === 'room' && !play.busy && play.found.has('k'), onInteract() { return answerDoor(); } },
       { id: 'hCase', pos: SPOT.hCase, radius: 2.2, prompt: W.hotCase, markY: 0, hits: markHit(() => SPOT.hCase), ground: 'her room (the knock done)',
-        enabled: () => phase === 'hers' && !play.busy && !play.found.has('s') && !lineBusy(), onInteract() { return lookAt('s'); } },
+        enabled: () => phase === 'hers' && !play.busy && !play.found.has('s') && !lineBusy() && inHer(), onInteract() { return lookAt('s'); } },
       { id: 'hTable', pos: SPOT.hTable, radius: 2.2, prompt: W.hotTable, markY: 0, hits: markHit(() => SPOT.hTable), ground: 'her room (the knock done)',
-        enabled: () => phase === 'hers' && !play.busy && !play.found.has('t') && !lineBusy(), onInteract() { return lookAt('t'); } },
+        enabled: () => phase === 'hers' && !play.busy && !play.found.has('t') && !lineBusy() && inHer(), onInteract() { return lookAt('t'); } },
       { id: 'hWindow', pos: SPOT.hWindow, radius: 2.4, prompt: W.hotWindow, markY: 0, hits: markHit(() => SPOT.hWindow), ground: 'her room (the knock done)',
-        enabled: () => phase === 'hers' && !play.busy && !play.found.has('w') && !lineBusy(), onInteract() { return lookAt('w'); } },
+        enabled: () => phase === 'hers' && !play.busy && !play.found.has('w') && !lineBusy() && inHer(), onInteract() { return lookAt('w'); } },
       /* the glimpses, seen and pressed only in Spirit Vision */
       { id: 'g1', pos: SPOT.slippers, radius: 2.6, prompt: W.hotGlimpse, markY: 0, hits: markHit(() => SPOT.slippers),
         enabled: () => phase === 'room' && !play.busy && visOpen() && play.found.has('b') && !play.found.has('1') && !lineBusy(), onInteract() { return glimpse(1); } },
       { id: 'g2', pos: SPOT.glass, radius: 2.4, prompt: W.hotGlimpse, markY: 0, hits: markHit(() => SPOT.glass), ground: 'her room (the knock done)',
-        enabled: () => phase === 'hers' && !play.busy && visOpen() && !play.found.has('2') && !lineBusy(), onInteract() { return glimpse(2); } },
+        enabled: () => phase === 'hers' && !play.busy && visOpen() && !play.found.has('2') && !lineBusy() && inHer(), onInteract() { return glimpse(2); } },
       { id: 'g3', pos: SPOT.mbag, radius: 2.4, prompt: W.hotGlimpse, markY: 0, hits: markHit(() => SPOT.mbag), ground: 'her room (the knock done)',
-        enabled: () => phase === 'hers' && !play.busy && visOpen() && !play.found.has('3') && !lineBusy(), onInteract() { return glimpse(3); } }
+        enabled: () => phase === 'hers' && !play.busy && visOpen() && !play.found.has('3') && !lineBusy() && inHer(), onInteract() { return glimpse(3); } }
     ];
     /* the later ground the walk test enters (v26.18): her room, as the knock's film puts him there */
     GROUNDS.push({ what: 'her room (the knock done)', enter() { setPhase('hers'); }, ready() { return phase === 'hers'; } });
@@ -646,9 +652,22 @@
       if (WORLD.glimmer) WORLD.glimmer(glimK.v > 0.002 ? list : null, glimK.t);
     }
 
+    /* ================================================================ SHE IS SOLID IN PLAY (23 Dec 2026, R125's debug; episode 5 chapter 3's R15 and R19: "the player can clip through him with no
+       collision detection"; a person is solid). In her room, and in the corridor at his door while he chooses what to tell her, there was nothing of her to stop him: he walked through her. A column of
+       her size (0.44 m square; the engine keeps 0.14 m round every solid) where she stands, in play alone; never shut over him (a solid laid on him would hold him inside it), and off the floor before a
+       film begins and at the question, where he does not walk. Flooded: every mark of her room is in reach with it there */
+    const HERHALF = 0.22, herSolid = solidBox(HERHALF * 2, 2.2, HERHALF * 2, 0, -5, 0), herSol = { on: false, x: 0, z: 0 };
+    function herOff() { if (!herSol.on) return; herSol.on = false; herSolid.position.y = -5; if (typeof reblock === 'function') reblock(herSolid, true); }
+    function herTick() {
+      const P = cast.cheryl; if (!P || !P.ready || P.hidden || !P.group.visible || phase === 'ask') { herOff(); return; }
+      const x = P.group.position.x, z = P.group.position.z, r = HERHALF + 0.14 + 0.02;
+      if (herSol.on && Math.abs(herSol.x - x) < 0.004 && Math.abs(herSol.z - z) < 0.004) return;
+      if (Math.abs(myX() - x) < r && Math.abs(myZ() - z) < r) { herOff(); return; }
+      herSolid.position.set(x, 1.1, z); if (typeof reblock === 'function') reblock(herSolid, false); herSol.on = true; herSol.x = x; herSol.z = z;
+    }
     /* ================================================================ THE PLAY'S FRAME (d_play.js calls it every frame of
        play, after the line queue; the effects' every frame whatever the state) */
-    function storyTick(wdt) { strainTick(wdt); bangTick(); shakeTick(); ambTick(); }
+    function storyTick(wdt) { strainTick(wdt); bangTick(); shakeTick(); ambTick(); herTick(); }
     function fxTick(wdt, st) { flTick(wdt, st); curtTick(wdt, st); glimTick(wdt, st); decTick(wdt, st); bedsTick(wdt, st);
       WORLD.bagOn(play.found.has('b') || (phase != null && phase !== 'room')); }   // (build 7: his backpack on the rack once he has put it down)
 
@@ -681,7 +700,7 @@
     }
     function storyReset() {
       play.run++; play.busy = false; play.found = new Set(); decOpen = false; DEC55.on = false; DEC55.hb = undefined;
-      recReset(); exReset();
+      recReset(); exReset(); herOff();
       soundReset();
       if (kit && kit.captions) kit.captions(null);
       playClear();

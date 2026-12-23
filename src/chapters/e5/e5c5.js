@@ -799,11 +799,6 @@
     e4suvfar: 'e4c1 (v25.5): the night-traffic SUV, the black one crossing the porch\'s shot in the opening',
     /* (M7) the breakfast room dressed, ending D's last picture: the cafe's bentwood chairs, and his own phone, plate, cup,
        saucer and napkin on his table laid for one */
-    /* (M7) the taxi's back seat in the opening: its two front seats, seen from behind (a car's seat, made at Meshy his way) */
-    e4seat: 'e4c1 (v24.21): a car\'s front seat (Meshy his way), the Bangkok taxi\'s two front seats seen from its back seat',
-    /* (M7) the taxi's driver, seen only from the back seat (the back of his head and a shoulder): the old man in glasses in
-       his white shirt from the Wai Kru's crowd (e4c3), met there and as a face at the hawker centre's tables, never spoken to */
-    e4devh: 'e4c3 (v26.0): the old man in glasses from the Wai Kru\'s crowd, the taxi\'s driver seen from its back seat',
     /* (R65 of the finale: "a street is never left empty", R49 of episode 5 chapter 2) the street's people near midnight in the
        opening, each 12 m and more from any lens (made barefoot for the temple's ground): six more of the Wai Kru's crowd
        (episode 4 chapter 3; on episode 5 chapter 2's Singapore street too), nobody the player knows by name. Only the near
@@ -4787,7 +4782,7 @@
     function lampK(F, i, k) {
       const R = FLOORS[F], T = R && R.lamps[i]; if (!T) return;
       k = Math.max(0, Math.min(1.4, k)); if (Math.abs(k - T.k) < 1e-3) return; T.k = k;
-      const v = 0.12 + 0.88 * Math.min(1, k); T.mt.color.setRGB(1.0 * v, 0.89 * v, 0.69 * v);
+      const v = 0.12 + 0.88 * Math.min(1, k); T.mt.color.copy(T.c0 || (T.c0 = T.mt.color.clone())).multiplyScalar(v);      // (its own built colour: written as numbers of another colour space, every shade stood paler for good once it had flickered)
       for (const p of T.pools) { p.m.opacity = p.o0 * k * (POOLGAIN[lookNameW] || 1); p.q.visible = k > 0.01; }   // (R33: the look's pool gain kept)
     }
     function lampsAll(F, k) { const R = FLOORS[F]; if (R) for (let i = 0; i < R.lamps.length; i++) lampK(F, i, k); }
@@ -5367,7 +5362,7 @@
         renderer.render(sc, cam);
         filmLightAim(camera);
         renderer.xr.enabled = xr; renderer.shadowMap.autoUpdate = prevAuto;
-        renderer.setRenderTarget(prevT);
+        renderer.setRenderTarget(prevT); mirrorOut(renderer, camera);
         const vp = camera.viewport; if (vp !== undefined) renderer.state.viewport(vp);
         glass.visible = true; MIR.busy = false; MIR.n++;
         if (glass.material !== mat) glass.material = mat;
@@ -5393,7 +5388,7 @@
       const m = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, depthTest: false }); mats.push(m);
       const q = new THREE.Mesh(g, m); q.name = "the mirrors' warm (drawn only by the engine's warm passes)";
       q.visible = false; q.frustumCulled = false; world.add(q);
-      const mwSeen = new Set(), mwT = new THREE.WebGLRenderTarget(2, 2);
+      const mwSeen = new Set(), mwT = tex(new THREE.WebGLRenderTarget(2, 2));
       /* (build 144) EVERYTHING DRAWN ONCE INTO A TARGET OF TWO PIXELS, nothing culled (a target no glass samples, so no glass
          reads what it is drawn into), and with `bare` every light hidden and then once more onto the screen through a pixel
          of it: three makes a program for each material, each set of lights and each kind of target, and a mirror draws the
@@ -5558,7 +5553,8 @@
       /* FAR: drawn before everything else and into no depth, so whatever stands in the world (the street below, the blocks behind it, the mist) is drawn over it */
       const mat = B({ color: 0xc8c8c8, fog: false, side: THREE.DoubleSide, vertexColors: true, depthTest: false, depthWrite: false });
       const band = new THREE.Mesh(g, mat); band.name = 'the city through the windows (' + key + ')'; band.frustumCulled = false; band.renderOrder = -900; F.add(band);
-      if (have(key)) loadImageTexture(key, 'image/webp').then(t => { if (!t || !alive) return; madeTex.push(t); t.colorSpace = THREE.SRGBColorSpace;
+      if (have(key)) loadImageTexture(key, 'image/webp').then(t => { if (!alive) return; if (!t) { mat.color.setHex(0x1a1612); return; }      // (a picture that did not come: the dark of the city it has with no file, never a pale grey wall round the night)
+        madeTex.push(t); t.colorSpace = THREE.SRGBColorSpace;
         t.anisotropy = 8; mat.map = t; mat.color.setHex(0xd2d2d2); mat.needsUpdate = true; }).catch(() => {});
       else { waiting.add(key); mat.color.setHex(0x1a1612); }
       const C = CITY[key] || { lamps: [] };
@@ -5766,6 +5762,7 @@
     /* the lobby's lift: its car behind the back wall (its doors' leaves for liftDoors: FLOORS.L) */
     { const X = LOB.x, zl = LB.z0;
       floor(mSteelDark, X + CAR.x0, zl - 0.12 - 1.6, X + CAR.x1, zl - 0.12, 0.002);
+      boxW(mSteel, X, 0.002, zl - 0.06, 0.92, 0.004, 0.14, 16);      // (its doorway's sill, as the floors' lifts have theirs: 12 cm of the wall's thickness had no floor at all, a black slit under the doors)
       ceilQ(mSteel, X + CAR.x0, zl - 0.12 - 1.6, X + CAR.x1, zl - 0.12, CAR.h);
       vquadX(mSteel, X + CAR.x0, zl - 0.12 - 1.6, zl - 0.12, 0, CAR.h, 1); vquadX(mSteel, X + CAR.x1, zl - 0.12 - 1.6, zl - 0.12, 0, CAR.h, -1);
       vquadZ(mSteel, zl - 0.12 - 1.6, X + CAR.x0, X + CAR.x1, 0, CAR.h, 1);
@@ -5795,7 +5792,7 @@
       vquadZ(mGlass, gz, CAFEWIN.x0, CAFEWIN.x1, CAFEWIN.y0, CAFEWIN.y1, -1);
       for (const fx of [CAFEWIN.x0 + 0.03, LOB.x - 9.8, LOB.x - 8.4, CAFEWIN.x1 - 0.03]) boxW(mSteelDark, fx, (CAFEWIN.y0 + CAFEWIN.y1) / 2, fz, 0.06, hh, 0.06, 63);
       for (const fy of [CAFEWIN.y0 + 0.03, 2.55, CAFEWIN.y1 - 0.03]) boxW(mSteelDark, cw, fy, fz, ww, 0.06, 0.06, 63);
-      rbox(mStonePale, cw, CAFEWIN.y0 - 0.02, BR.z1 - 0.07, ww + 0.16, 0.04, 0.16, 0.006); }
+      rbox(mStonePale, cw, CAFEWIN.y0 - 0.02, BR.z1 - 0.075, ww + 0.16, 0.04, 0.15, 0.006); }
     /* HIS TABLE by the window's middle pane, and four more in the room, each a table for two (its chairs across it, along the
        room's length); the buffet along the back wall */
     const BKT = [LOB.x - 9.1, BR.z1 - 1.06];
@@ -5843,8 +5840,9 @@
         const gr = x.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, '#1c2a3e'); gr.addColorStop(1, '#0a1018'); x.fillStyle = gr; x.fillRect(0, 0, 256, 512);
         x.textAlign = 'center'; x.fillStyle = '#e8eef6'; x.font = '300 66px sans-serif'; x.fillText('7:12', 128, 112);
         x.font = '18px sans-serif'; x.fillStyle = '#a8b6c8'; x.fillText('Friday', 128, 144);
-        x.fillStyle = 'rgba(236,240,246,0.9)'; x.beginPath(); x.roundRect(14, 186, 228, 137, 16); x.fill();          // (R122: her message is four lines now)
-        x.fillStyle = '#2e9e5c'; x.beginPath(); x.roundRect(26, 198, 26, 26, 6); x.fill();
+        const rr = (a, b, w, h, q) => { x.beginPath(); if (x.roundRect) x.roundRect(a, b, w, h, q); else x.rect(a, b, w, h); x.fill(); };      // (not every phone's browser has roundRect)
+        x.fillStyle = 'rgba(236,240,246,0.9)'; rr(14, 186, 228, 137, 16);          // (R122: her message is four lines now)
+        x.fillStyle = '#2e9e5c'; rr(26, 198, 26, 26, 6);
         x.textAlign = 'left'; x.fillStyle = '#1a1e26'; x.font = 'bold 17px sans-serif'; x.fillText('Cheryl', 60, 218);
         x.font = '13px sans-serif'; x.fillStyle = '#6a7280'; x.textAlign = 'right'; x.fillText('now', 230, 218);
         x.textAlign = 'left'; x.fillStyle = '#20242c'; x.font = '15px sans-serif';
@@ -6149,7 +6147,7 @@
         info[i * 4] = Math.round(b.seed * 4096) / 4096; info[i * 4 + 1] = b.lit; info[i * 4 + 2] = b.tone; info[i * 4 + 3] = b.crown || 0;   /* (its seed a whole number of 4096ths: the shader reads it back to the nearest one, below) */
         info2[i * 4] = b.front || 0; info2[i * 4 + 1] = b.back || 0; info2[i * 4 + 2] = b.row ? 1 : 0; info2[i * 4 + 3] = (b.y || 0) > GY_DRIVE + 0.5 ? 1 : 0; });
       g.setAttribute('aCity', new THREE.InstancedBufferAttribute(info, 4)); g.setAttribute('aCity2', new THREE.InstancedBufferAttribute(info2, 4));
-      im.instanceMatrix.needsUpdate = true; im.name = name; im.frustumCulled = false; parent.add(im); return im;
+      im.instanceMatrix.needsUpdate = true; im.name = name; im.frustumCulled = false; parent.add(im); owned.push(im); return im;
     }
     /* (R137) a water tank's shape and a tin roof's: a cylinder, and a gabled prism whose ridge runs along x; each a metre across standing on its foot, drawn by the city's
        own shader (a roof's slopes carry normals that say "a roof" to it, whatever the prism is stretched to) */
@@ -6337,7 +6335,7 @@
     const WET = { src: [], cars: [], taxi: [], mesh: null, max: 220 };
     const wetSrc = (x, y, z, w, c, k, f = null) => { WET.src.push({ x, y, z, w, c, k, f }); };
     runX(LOB.x - STLEN, LOB.x + STLEN, (a, b) => {
-      floor(mPave, a, ST.drive[0], b, ST.drive[1], GY_DRIVE);
+      floor(mPave, a, ST.drive[0], b, ST.drive[1] - 0.1, GY_DRIVE);      // (to the kerb's own edge: under its top the two lay in one plane and flickered through each other, the street's whole length)
       floor(mAsphalt, a, ST.road[0], b, ST.road[1], GY_ROAD);
       boxW(mKerb, (a + b) / 2, (GY_DRIVE + GY_ROAD) / 2, ST.drive[1], b - a, GY_DRIVE - GY_ROAD, 0.2, 1 | 16); });
     /* the porch's roof on four columns, its soffit's downlights */
@@ -6398,6 +6396,9 @@
       for (let j = 0, k = 0; j < H; j++) for (let i = 0; i < W; i++, k += 4) { const u = (i + 0.5) / W, v = (j + 0.5) / H;
         im.data[k] = 255 * (0.68 * b1(u, v) + 0.32 * b2(u, v)); im.data[k + 1] = 255 * (0.62 * m1(u, v) + 0.38 * m2(u, v)); im.data[k + 2] = 255 * (0.68 * r1(u, v) + 0.32 * r2(u, v)); im.data[k + 3] = 255; }
       x.putImageData(im, 0, 0); const t = tex(done(THREE, c, true)); t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4; WALL55.nz = { value: t }; }
+    /* (R125) after a lost graphics context the engine lays every painted canvas back and has each picture drawn from one uploaded again, finding them on the materials of the world (main.js canvBack). These
+       reach their shaders through a hook alone, so no material named them; the solids' own, never drawn, names them for it: the walls' two here, the puddles' (THE WET ROAD) and the tower's (hvKit) */
+    matProxy.keepWallGlow = WALL55.glow.value; matProxy.keepWallNoise = WALL55.nz.value;
     const WALLGLSL = ['varying vec3 vWlP; varying vec3 vWlN; uniform vec4 uWlK; uniform vec4 uWlLamp; uniform vec4 uWlFl; uniform sampler2D uWlGlow; uniform sampler2D uWlNz;',
       'vec3 wlPaint(vec3 c) {',
       '  float s = abs(vWlN.x) > 0.5 ? vWlP.z + 0.7 * vWlP.x : vWlP.x, y = vWlP.y, up = step(abs(vWlN.y), 0.5), row = step(103.0, vWlP.z);',
@@ -6633,8 +6634,8 @@
             for (const px of [a0 + 0.04, cx, a1 - 0.04]) bar(mSteelDark, [px, y0 + 0.12, Z(0.37)], [px, y1 - 0.06, Z(0.37)], 0.014, 4);
             boxW(mSteelDark, cx, y1 - 0.08, Z(0.37), a1 - a0, 0.04, 0.04, 63); }
           if (R() < 0.5) { const ly = y0 + 2.05, lz = Z(-0.35); bar(mCable, [a0 + 0.1, ly, lz], [a1 - 0.1, ly, lz], 0.006, 4);
-            for (let q = 0, px = a0 + 0.35; px < a1 - 0.5 && q < 5; q++, px += 0.45 + R() * 0.3) { const mi = (R() * mCloth.length) | 0, ch = 0.45 + R() * 0.4, cw = mi % 2 ? ch * 0.8 : 0.3 + R() * 0.25;
-              quadUV(mCloth[mi], [px, ly - ch, lz], [px + cw, ly - ch, lz], [px + cw, ly, lz], [px, ly, lz]); } }
+            for (let q = 0, px = a0 + 0.35; px < a1 - 0.5 && q < 5; q++, px += 0.45 + R() * 0.3) { const mi = (R() * mCloth.length) | 0, ch = 0.45 + R() * 0.4, cw = mi % 2 ? ch * 0.8 : 0.3 + R() * 0.25, cz = lz + (q % 2) * 0.012;      // (a cloth hangs over the next one's edge: a centimetre apart, never in one plane)
+              quadUV(mCloth[mi], [px, ly - ch, cz], [px + cw, ly - ch, cz], [px + cw, ly, cz], [px, ly, cz]); } }
         } else if (kind === 'twin') {
           const mid = cx, h = 1.35, sy = y0 + 0.95; windowAt(a0 + 0.35, mid - 0.25, sy, h); windowAt(mid + 0.25, a1 - 0.35, sy, h);
         } else windowAt(a0 + 0.4, a1 - 0.4, y0 + 0.92, 1.4);
@@ -6727,7 +6728,7 @@
     const FARPLAN = [['shut', 4, false, 0], ['mart', 3, true, null], ['gold', 1, false, null], ['noodle', 2, true, 2], ['pharm', 0, true, null], ['gate', 7, false, null],
                      ['shut', 5, false, 1], ['lobby', 8, true, 3], ['gold', null, false, null], ['gate', 10, false, null], ['shut', 12, false, 0], ['noodle', 13, true, null]];
     { let fi = 0;
-      runX(LOB.x - STLEN, LOB.x + STLEN, (a, b) => { floor(mPave, a, ST.road[1], b, SHOPH.far, GY_DRIVE);
+      runX(LOB.x - STLEN, LOB.x + STLEN, (a, b) => { floor(mPave, a, ST.road[1] + 0.2, b, SHOPH.far, GY_DRIVE);      // (from the kerb's edge, as the near side)
         boxW(mKerbRed, (a + b) / 2, (GY_DRIVE + GY_ROAD) / 2, ST.road[1] + 0.1, b - a, GY_DRIVE - GY_ROAD, 0.2, 2 | 16); });
       shopRow(55340, LOB.x - SHOPH.end, LOB.x + SHOPH.end, SHOPH.far, -1, GY_DRIVE, (a, b) => {
         if (b < LOB.x - 26 || a > LOB.x + 26 || fi >= FARPLAN.length) return null;
@@ -6753,9 +6754,9 @@
           if (sx > 0) quadPart(mACFront, [xf, ay - 0.24, za], [xf, ay - 0.24, zb], [xf, ay + 0.24, zb], [xf, ay + 0.24, za], [0, 0, 1, 1]);
           else quadPart(mACFront, [xf, ay - 0.24, zb], [xf, ay - 0.24, za], [xf, ay + 0.24, za], [xf, ay + 0.24, zb], [0, 0, 1, 1]);
           for (const bz of [za + 0.07, zb - 0.07]) { bar(mBracket, [X, ay - 0.27, bz], [X - sx * 0.36, ay - 0.27, bz], 0.012, 4); bar(mBracket, [X - sx * 0.34, ay - 0.27, bz], [X, ay - 0.6, bz], 0.01, 4); } }
-        for (let q = 0; q < 3; q++) { const za = ST.porch + 0.6 + q * 2.0, zb = za + 1.4;
-          if (sx > 0) quadPart(mStreak, [X, y0 + 2, za], [X, y0 + 2, zb], [X, y1 - 0.1, zb], [X, y1 - 0.1, za], [0, 0, 1, 1]);
-          else quadPart(mStreak, [X, y0 + 2, zb], [X, y0 + 2, za], [X, y1 - 0.1, za], [X, y1 - 0.1, zb], [0, 0, 1, 1]); } } }
+        for (let q = 0; q < 3; q++) { const za = ST.porch + 0.6 + q * 2.0, zb = za + 1.4, Xs = X - sx * 0.007;      // (7 mm off the wall, 5 behind its windows: in the wall's own plane it flickered)
+          if (sx > 0) quadPart(mStreak, [Xs, y0 + 2, za], [Xs, y0 + 2, zb], [Xs, y1 - 0.1, zb], [Xs, y1 - 0.1, za], [0, 0, 1, 1]);
+          else quadPart(mStreak, [Xs, y0 + 2, zb], [Xs, y0 + 2, za], [Xs, y1 - 0.1, za], [Xs, y1 - 0.1, zb], [0, 0, 1, 1]); } } }
     /* THE POLES AND THEIR CABLES: a square concrete pole on each kerb every 25 m between the lamps, a crossarm, a
        transformer on every fourth, a coil of spare cable on every other; ten cables sagging pole to pole in a loose bundle,
        and three down from each pole to the houses */
@@ -7027,7 +7028,7 @@
         for (const [ox, oy] of [[0, 0], [128, 0], [-128, 0], [0, 128], [0, -128]]) { const g = px.createRadialGradient(cx + ox, cy + oy, 0, cx + ox, cy + oy, rr);
           g.addColorStop(0, `rgba(255,255,255,${0.55 + pr() * 0.45})`); g.addColorStop(0.6, 'rgba(255,255,255,0.35)'); g.addColorStop(1, 'rgba(255,255,255,0)');
           px.fillStyle = g; px.fillRect(cx + ox - rr, cy + oy - rr, rr * 2, rr * 2); } }
-      const pud = tex(done(THREE, pc, false)); pud.wrapS = pud.wrapT = THREE.RepeatWrapping; pud.colorSpace = THREE.NoColorSpace;
+      const pud = tex(done(THREE, pc, false)); pud.wrapS = pud.wrapT = THREE.RepeatWrapping; pud.colorSpace = THREE.NoColorSpace; matProxy.keepPuddles = pud;
       const m = new THREE.MeshBasicMaterial({ map: tex(done(THREE, c, false)), transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.MaxEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, premultipliedAlpha: true });
       /* (FRAMES, 23 Dec 2026: they were summed. From a lens low over the road, looking along it, a row of thirty signs lies on one line: thirty dim streaks made one sheet of pure white
          beside the car ahead. A point of a wet road shows the one light that is mirrored in it: the brightest of what lies over it is kept, so nothing piles up) */
@@ -7045,7 +7046,7 @@
       const g = new THREE.PlaneGeometry(1, 1); g.rotateX(-Math.PI / 2); owned.push(g);
       const im = new THREE.InstancedMesh(g, m, WET.max); im.name = "the wet road's streaks"; im.frustumCulled = false; im.renderOrder = 2;
       const blk = new THREE.Color(0, 0, 0); for (let i = 0; i < WET.max; i++) im.setColorAt(i, blk);
-      im.count = 0; gL.add(im); WET.mesh = im; }
+      im.count = 0; gL.add(im); owned.push(im); WET.mesh = im; }
     const _wm = new THREE.Matrix4(), _wp = new THREE.Vector3(), _wq = new THREE.Quaternion(), _ws = new THREE.Vector3(), _wy = new THREE.Vector3(0, 1, 0), _wc = new THREE.Color();
     /* THE WET ROAD'S TRUE MIRROR (R72, 22 Dec 2026: the film's first picture, the lens a hand off the asphalt, where the streaks above, made for a lens
        metres up, piled into one white sheet). The street drawn again from under the road (the hotel mirrors' way: the lens reflected in the road's plane, the picture
@@ -7448,7 +7449,7 @@
     /* (FRAMES, 23 Dec 2026) THE MAP ON ITS SCREEN GOES WITH THE RIDE: it said "350 m" and "1.2 km" with the cab standing at the hotel's doors. Two more pictures of it, side by side on one sheet
        (drawn once here, on the chip before the film: nothing is uploaded on the way), and which shows a number: 0 the cabin's own, 1 the turn in, 2 there. `CAB.navK` */
     CAB.nav = { value: null }; CAB.navK = { value: 0 };
-    { const [c, x] = wCanvas(1024, 640), r = rng(55610); x.fillStyle = '#121820'; x.fillRect(0, 0, 1024, 640); const rr = (a, b, w, h, q) => { x.beginPath(); x.roundRect(a, b, w, h, q); x.fill(); };
+    { const [c, x] = wCanvas(1024, 640), r = rng(55610); x.fillStyle = '#121820'; x.fillRect(0, 0, 1024, 640); const rr = (a, b, w, h, q) => { x.beginPath(); if (x.roundRect) x.roundRect(a, b, w, h, q); else x.rect(a, b, w, h); x.fill(); };
       for (const n of [0, 1]) { x.save(); x.beginPath(); x.rect(n * 512, 0, 512, 640); x.clip(); x.translate(n * 512, 0); x.lineCap = 'round'; x.lineJoin = 'round';
         x.strokeStyle = '#26303c'; for (let i = 0; i < 20; i++) { x.lineWidth = 6 + r() * 9; const a = r() * 640, b = r() * 512; x.beginPath(); x.moveTo(0, a); x.lineTo(512, a + (r() - 0.5) * 260); x.stroke(); x.beginPath(); x.moveTo(b, 0); x.lineTo(b + (r() - 0.5) * 200, 640); x.stroke(); }
         x.strokeStyle = '#3a4656'; x.lineWidth = 30; x.beginPath(); x.moveTo(256, 660); x.lineTo(256, 90); x.stroke();
@@ -7513,7 +7514,7 @@
           if (nm === 'win') { CAB.win.value = s.map; s.map.colorSpace = THREE.NoColorSpace; s.map.generateMipmaps = false; s.map.minFilter = THREE.LinearFilter; s.map.wrapS = s.map.wrapT = THREE.ClampToEdgeWrapping; s.map.needsUpdate = true; o.visible = false; return; }
           if (nm === 'glass') { o.material = mWet; o.renderOrder = 3; return; }
           if (nm === 'skin') { o.material = mCabSkin; CAB.skin = o; o.visible = false; return; }
-          if (s.map) { mc.uniforms.uMap.value = s.map; s.map.anisotropy = 4; } if (s.normalMap) { mc.uniforms.uNr.value = s.normalMap; s.normalMap.anisotropy = 4; } o.material = mc; if (/garland/.test(o.name)) CAB.garland = o; });
+          if (s.map) { mc.uniforms.uMap.value = s.map; s.map.anisotropy = 4; madeTex.push(s.map); } if (s.normalMap) { mc.uniforms.uNr.value = s.normalMap; s.normalMap.anisotropy = 4; madeTex.push(s.normalMap); } o.material = mc; if (/garland/.test(o.name)) CAB.garland = o; });
         if (d) { CAB.scale = d.scale; CAB.cube = d.cube; if (CAB.garland && d.garland) { const h = new THREE.Group(); h.position.fromArray(d.garland); const p = CAB.garland.parent; p.add(h); h.add(CAB.garland); CAB.garland.position.set(0, 0, 0); CAB.garland = h; } }
         CAB.ready = true; } }); void g; }
     /* WHAT THE CABIN'S LAMPS ARE, a moment at a time. The shops on her side, each front its own colour as wide as a shophouse (5.5 m), the
@@ -7670,6 +7671,10 @@
     }
     /* (R50's code review, F1 of episode 5 chapter 2: a hook let go only while it is the HEAD of the chain; dispose gives it
        back while it is the head: d_play.js) */
+    /* (R125, the debug's reading, 23 Dec 2026) WHAT A MIRROR'S OWN DRAWING SET FOR ITS OWN EYE, PUT BACK for the picture it is drawn in the middle of: the world's tick runs before every drawing of the
+       scene, and a glass draws the room again half-way through the picture's own. So whatever the picture drew after the glass was drawn by the glass's numbers: the lamps of the street and the
+       city at 0.62 of their size and a good part of their light, the far towers' red lamps three degrees aside of their towers, both jumping as the mirror came into the picture beside the window */
+    function mirrorOut(r, cam) { cityPx(r, r.getRenderTarget()); cam.getWorldPosition(_camW); const fg = upW ? CITYFAR.g[upW === UP55[9] ? 'w55city9' : 'w55city12'] : null; if (fg) { fg.position.copy(_camW); fg.updateMatrixWorld(true); } cutTick(r, cam, _camW); }
     const prevBR = scene.onBeforeRender;
     const worldBR = function (r, s, cam, rt) {
       if (!alive) { if (scene.onBeforeRender === worldBR) scene.onBeforeRender = prevBR; return prevBR.call(this, r, s, cam, rt); }
@@ -7808,7 +7813,7 @@
       const lo = lat(6, 6), md = lat(15, 15), hi = lat(43, 43), s1 = lat(41, 4), s2 = lat(17, 3);
       for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const u = i / N, v = j / N, o = (j * N + i) * 4;
         im.data[o] = 255 * (0.62 * lo(u, v) + 0.38 * md(u, v)); im.data[o + 1] = 255 * (0.4 * md(u, v) + 0.6 * hi(u, v)); im.data[o + 2] = 255 * (0.6 * s1(u, v) + 0.4 * s2(u, v)); im.data[o + 3] = 255; }
-      nx.putImageData(im, 0, 0); const nt = tex(done(THREE, nc, true)); nt.colorSpace = THREE.NoColorSpace;
+      nx.putImageData(im, 0, 0); const nt = tex(done(THREE, nc, true)); nt.colorSpace = THREE.NoColorSpace; matProxy.keepTower = nt;
       const U = { t: { value: nt }, k: { value: new THREE.Vector4(1.0, 1.0, 0.62, 1.0) } };
       const COM = ['varying vec3 vHvP; varying vec3 vHvN; uniform sampler2D uHvT; uniform vec4 uHvK; uniform vec4 uHvL; uniform vec4 uHvF; uniform sampler2D uHvG;',
         'vec3 hvLamps(vec3 n, vec3 P) { float far = step((uHvL.z + uHvL.w) * 0.5, P.z); vec3 L = vec3(12.5 - mod(P.x - uHvL.x + 12.5, 25.0), uHvL.y - P.y, mix(uHvL.z, uHvL.w, far) - P.z); float d2 = dot(L, L);',
@@ -7947,7 +7952,7 @@
           for (let k = 0; k < 3; k++) fq(K.win, wa + k * 1.4, wa + (k + 1) * 1.4, wy0, wy1, zw + 0.002, 1, HVCELL(7));
           for (const mx of [wa + 0.04, wa + 1.4, wa + 2.8, wb - 0.04]) boxW(K.bronze, mx, (wy0 + wy1) / 2, zw + 0.05, 0.07, wy1 - wy0, 0.09, 1 | 4 | 8);
           for (const my of [wy0 + 0.04, wy1 - 0.62, wy1 - 0.04]) boxW(K.bronze, wm, my, zw + 0.045, wb - wa, 0.07, 0.08, 1 | 16 | 32); }
-          boxW(K.gran, wm, wy0 - 0.05, zf + 0.09, wb - wa + 0.3, 0.1, 0.22, 63 & ~2); boxW(K.bronze, wm, wy1 + 0.2, zf + 0.42, wb - wa + 0.5, 0.07, 0.86, 63 & ~2);
+          boxW(K.gran, wm, wy0 - 0.05, zf + 0.1, wb - wa + 0.3, 0.1, 0.2, 63 & ~2); boxW(K.bronze, wm, wy1 + 0.2, zf + 0.42, wb - wa + 0.5, 0.07, 0.86, 63 & ~2);
           for (const q of [wa - 0.1, wb + 0.1]) bar(K.bronze, [q, wy1 + 0.75, zf + 0.01], [q, wy1 + 0.22, zf + 0.78], 0.014, 5);
           boxW(K.gran, (a + b) / 2, y0 + 0.24, zf + 0.05, b - a, 0.48, 0.1, 63 & ~34);
           for (const px of [xs(6.36), xs(11.68)]) { boxW(K.clad, px, 2.1, zf + 0.09, 0.56, 4.5, 0.18, 1 | 4 | 8); boxW(K.gran, px, y0 + 0.32, zf + 0.12, 0.66, 0.64, 0.26, 63 & ~34); boxW(K.trim, px, 3.86, zf + 0.13, 0.7, 0.14, 0.28, 63 & ~2);
@@ -8115,7 +8120,7 @@
       const R = rng(((Math.abs(X) * 37 + zf) | 0) + 7300), D = 12, zb = zf - f * D, z0 = Math.min(zf, zb), z1 = Math.max(zf, zb), h = y1 - y0, U = [0, 0, 1, 1];
       vquadX(mat, X, z0, z1, y0, y1, nx); boxW(mat, X - nx * 0.08, y1 + 0.03, (z0 + z1) / 2, 0.24, 0.09, D, 63);
       const face = (m, off, za, zc, ya, yb, r) => nx > 0 ? quadPart(m, [X + off, ya, zc], [X + off, ya, za], [X + off, yb, za], [X + off, yb, zc], r) : quadPart(m, [X - off, ya, za], [X - off, ya, zc], [X - off, yb, zc], [X - off, yb, za], r);
-      for (let i = lane ? 4 : 2; i--;) { const zc = zf - f * (0.8 + R() * (D - 2.6)), w = 0.7 + R() * 1.1; face(mStreak, 0.012, zc - w / 2, zc + w / 2, y1 - Math.min(h - 0.05, 1.2 + R() * 2.6), y1 - 0.02, U); }
+      for (let i = lane ? 4 : 2; i--;) { const zc = zf - f * (0.8 + R() * (D - 2.6)), w = 0.7 + R() * 1.1; face(mStreak, 0.007, zc - w / 2, zc + w / 2, y1 - Math.min(h - 0.05, 1.2 + R() * 2.6), y1 - 0.02, U); }
       if (h > 1.2) { const pz = zf - f * (0.9 + R() * 1.6); bar(mACBody, [X + nx * 0.08, y0 + 0.05, pz], [X + nx * 0.08, y1 - 0.12, pz], 0.045, 7); }
       if (h > 2.4) for (let y = y1 - 2.35; y > y0 + 0.5; y -= SHOPH.st) for (let q = 0; q < (lane ? 2 : 1); q++) if (R() < 0.6) {
         const zc = zf - f * (lane ? 1.8 + q * 4.4 + R() * 3 : 2.6 + R() * 6), on = R() < (lane ? 0.4 : 0.28); if (on) face(mRoom, 0.012, zc - 0.36, zc + 0.36, y, y + 0.8, roomCell(zc, zc + 0.72, 0.8, y)); else face(mWinDark, 0.012, zc - 0.36, zc + 0.36, y, y + 0.8, WINCELL(4));
@@ -8166,7 +8171,7 @@
           if (tw) { boxW(mTube, mx, y1 - 0.09, Z(0.5), 0.6, 0.03, 0.05, 63); fq(R() < 0.5 ? K.warm : K.cool, xa, xb, y0 + 0.1, y1, Z(0.02), f, [0, 0, 1, 1]); }
           if (R() < 0.75) { const ax = flip ? xa + 0.75 : xb - 0.75, ay = y1 - 0.44; rbox(mACBody, ax, ay, Z(0.2), 0.78, 0.52, 0.28, 0.02); fq(mACFront, ax - 0.37, ax + 0.37, ay - 0.24, ay + 0.24, Z(0.341), f); }
           if (R() < 0.34) { const ly = y0 + 2.45, lz = Z(0.8); bar(mCable, [xa, ly, lz], [xb, ly, lz], 0.006, 4);
-            for (let k = 0, px = xa + 0.2; px < xb - 0.55 && k < 6; k++, px += 0.42 + R() * 0.35) { const mi = (R() * mCloth.length) | 0, ch = 0.5 + R() * 0.45, cw = mi % 2 ? ch * 0.8 : 0.3 + R() * 0.3; quadUV(mCloth[mi], [px, ly - ch, lz], [px + cw, ly - ch, lz], [px + cw, ly, lz], [px, ly, lz]); } } } }
+            for (let k = 0, px = xa + 0.2; px < xb - 0.55 && k < 6; k++, px += 0.42 + R() * 0.35) { const mi = (R() * mCloth.length) | 0, ch = 0.5 + R() * 0.45, cw = mi % 2 ? ch * 0.8 : 0.3 + R() * 0.3, cz = lz + (k % 2) * 0.012; quadUV(mCloth[mi], [px, ly - ch, cz], [px + cw, ly - ch, cz], [px + cw, ly, cz], [px, ly, cz]); } } } }
       boxW(P, cx, top + 0.02, Z(BD / 2), w, 0.18, BD, FB); boxW(P, cx, top + 0.5, Z(BD - 0.06), w, 0.8, 0.12, 63);
       for (const px of [u0 + 0.06, u1 - 0.06]) boxW(P, px, top + 0.5, Z((BD - 12) / 2), 0.12, 0.8, BD + 12, 63);
       roofKit(P, u0, u1, zf, f, top + 0.1, R, BD); return [u0, u1, top, P, 'apt', zf, f]; }
@@ -8230,7 +8235,7 @@
       { const s = 4.6; quadPart(K.cool, [u0 + 0.014, base + 0.1, lz + s], [u0 + 0.014, base + 0.1, lz - s], [u0 + 0.014, ly + 2.4, lz - s], [u0 + 0.014, ly + 2.4, lz + s], U); quadPart(K.cool, [u1 - 0.014, base + 0.1, lz - s], [u1 - 0.014, base + 0.1, lz + s], [u1 - 0.014, ly + 1.6, lz + s], [u1 - 0.014, ly + 1.6, lz - s], U); }
       pool(cx, base + 0.012, lz, w * 1.1, 9.0, 0xcfe8ff, 0.34, { parent: gLs, look: 'street' });
       for (let i = 0; i < 4; i++) { const y = base + 4.7 + R() * 2.2, z = Z(-0.6 - R() * 7), z2 = z + (R() - 0.5) * 2; let p = [u0, y, z]; for (let k = 1; k <= 5; k++) { const t = k / 5, e = [u0 + w * t, y - Math.sin(t * Math.PI) * 0.22, z + (z2 - z) * t]; bar(mCable, p, e, 0.011, 4); p = e; } }
-      { const y = base + 5.6, z = Z(-3.4); bar(mCable, [u0, y, z], [u1, y, z], 0.007, 4); for (let k = 0, px = u0 + 0.4; px < u1 - 0.6; k++, px += 0.5 + R() * 0.3) { const mi = (R() * mCloth.length) | 0, ch = 0.55 + R() * 0.4, cw = mi % 2 ? ch * 0.8 : 0.35 + R() * 0.25; quadUV(mCloth[mi], [px, y - ch, z], [px + cw, y - ch, z], [px + cw, y, z], [px, y, z]); } }
+      { const y = base + 5.6, z = Z(-3.4); bar(mCable, [u0, y, z], [u1, y, z], 0.007, 4); for (let k = 0, px = u0 + 0.4; px < u1 - 0.6; k++, px += 0.5 + R() * 0.3) { const mi = (R() * mCloth.length) | 0, ch = 0.55 + R() * 0.4, cw = mi % 2 ? ch * 0.8 : 0.35 + R() * 0.25, cz = z + (k % 2) * 0.012; quadUV(mCloth[mi], [px, y - ch, cz], [px + cw, y - ch, cz], [px + cw, y, cz], [px, y, cz]); } }
       if (have('w55trash')) place('laneTrash', 'w55trash', u1 - 0.75, base, Z(-7.6), -Math.PI / 2, { parent: gLs, h: 0.95 });
       wetSrc(cx, base + 3.4, Z(-1.0), 1.2, 0xcfe8ff, 0.24); return [u0, u1, base, P, 'lane', zf, f]; }
     /* ================================================================ THE STREET AND THE CITY, SEEN FROM THE ROOMS' WINDOWS (23 Dec 2026, R153: "The streets is still too empty
@@ -8424,7 +8429,7 @@
       for (const key in by) { const L = by[key]; if (!have(key)) { waiting.add(key); continue; }
         parseOnce(key).then(({ scene: src }) => { if (!alive) return; src.updateMatrixWorld(true); let far = null; src.traverse(o => { if (o.isMesh && /_far$/.test(o.name)) far = o; }); if (!far) return;
           const mat = far.material.clone(); mats.push(mat); bronzeLift({ material: mat }); const im = new THREE.InstancedMesh(far.geometry, mat, L.length); im.name = "the traffic's " + key.slice(3) + ', seen from a room'; im.visible = upW != null; im.frustumCulled = false; im.castShadow = im.receiveShadow = false;
-          im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); parent.add(im); owned.push(im); UPONLY.push(im); CARS55.sets.push({ im, cars: L, base: far.matrixWorld.clone() }); }); }
+          im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); parent.add(im); owned.push(im); UPONLY.push(im); CARS55.sets.push({ im, cars: L, base: far.matrixWorld.clone() }); }).catch(err => { console.warn(key + ' failed to load', err); if (ctx.loadFail) ctx.loadFail(key, err); }); }
     }
     /* THE LOT: called once by the city's block (b_world.js), after the blocks stand; `standing` the lists of what stands already */
     function aboveBuild(standing) {
@@ -8631,7 +8636,7 @@
     function lifeThings() {
       { const [c, x] = wCanvas(64, 64), gr = x.createRadialGradient(32, 32, 2, 32, 32, 32); gr.addColorStop(0, 'rgba(0,0,0,0.85)'); gr.addColorStop(0.55, 'rgba(0,0,0,0.45)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
         const g = new THREE.PlaneGeometry(1, 1); g.rotateX(-Math.PI / 2); owned.push(g); const m = B({ map: tex(done(THREE, c, false)), transparent: true, opacity: 0.62, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
-        const im = new THREE.InstancedMesh(g, m, 48); im.name = 'the dark under the street\'s people'; im.frustumCulled = false; im.count = 0; im.renderOrder = 1; im.visible = false; im.userData = { max: 48, m: new THREE.Matrix4() }; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); gL.add(im); PPL55.shade = im; }
+        const im = new THREE.InstancedMesh(g, m, 48); im.name = 'the dark under the street\'s people'; im.frustumCulled = false; im.count = 0; im.renderOrder = 1; im.visible = false; im.userData = { max: 48, m: new THREE.Matrix4() }; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); gL.add(im); owned.push(im); PPL55.shade = im; }
       const F = ST.road[1], N = ST.drive[1], y = GY_DRIVE;
       /* (the far rain tree's plain-coloured crown read as a ball on a stick at this size: these are the game's own leafed tree, `tree4`, its bark and its leaves photographs, twigs breaking its outline, and a third
          of the triangles. Each stands by the kerb so its crown clears the fronts' awnings, no two of one height or turn) */
@@ -10543,6 +10548,7 @@
       const P = mkPerson(key, S0.x, S0.z, S0.ry, { y: 0, take: T.rest, talk: T.talk, blobW: 0.7, blobD: 0.5,
         headDamp: T.damp === false ? null : { [T.talk]: [0.5] }, hdBones: ['Spine', 'neck', 'Head'], pace: true, mix: T.mix || null, loops: T.loops || null, skins: T.full ? { 0: T.full } : {} });
       P.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 };
+      if (have(key)) parseOnce(key).catch(() => { P.lost = true; });      // (a file that did not come: nobody is waited for who will not land. The curtain stood six seconds more at each wait and the opening's shots were never drawn under it)
       P.ht = null;                                                 // (R45 to R55 of e5c1: no code pass on a hand made here)
       P.stillTalk = true;
       P.hidden = !st; P.group.visible = false;
@@ -10560,7 +10566,7 @@
     function standAt(P, st) {
       if (!P) return;
       if (!st) { P.hidden = true; P.group.visible = false; return; }
-      P.hidden = false;
+      P.hidden = false; P.turnTo = null;                        // (a turn left half made by a Continue taken from the menu went on after it, from the old place's angle)
       put(P, st.x, st.z, st.ry, st.y != null ? st.y : 0);
       if (P.ready) P.group.visible = true;
       /* (R26 of the finale: "Why is she loop walking on the same spot". A film poses its people (pose() sets P.cur), and the
@@ -10751,7 +10757,7 @@
         const prev = m.onBeforeCompile, pk = prev ? String(prev) : '', pkey = m.customProgramCacheKey ? m.customProgramCacheKey() : '';
         const cu = P.cabU || (P.cabU = cabU()), fu = P.faceU || (P.faceU = faceU()), mouth = m.name === 'mouth', lid = m.name === 'lid', face = m.name === 'face' && !!(o.geometry && o.geometry.attributes.uv1);
         if (lid) { o.renderOrder = -1;                   // (the lashes' cards blend: drawn first of everything that does, right on the skin they lie on)
-          fu.lp.value = m.map; fu.ld.value = m.aoMap; m.aoMap = null; if (m.userData && Array.isArray(m.userData.lid)) fu.ll.value.fromArray(m.userData.lid); }      // (the lids' two sheets ride on this material: its colour map the paint, its occlusion slot the numbers)
+          fu.lp.value = m.map; fu.ld.value = m.aoMap; if (m.aoMap) madeTex.push(m.aoMap); m.aoMap = null; if (m.userData && Array.isArray(m.userData.lid)) fu.ll.value.fromArray(m.userData.lid); }      // (the lids' two sheets ride on this material: its colour map the paint, its occlusion slot the numbers)
         const lids = face && lidLine(o.geometry, fu.lr.value);
         /* (the teeth stand in the lips' shade: lit as the face is, with nothing here to shade them, parted lips showed a white line. Their paint at half; and, 23 Dec 2026, a share of the
            face's own light (mouthHook): with none at all an open mouth in a dim room was a black hole in a lit face. The shade is in the mouth's own colours now: facerig.py teeth2) */
@@ -10829,7 +10835,7 @@
 
     /* ready only once every model is unpacked and every body that has landed is set up: all of it under the curtain
        (episode 4 chapter 4's R51; v14.15) */
-    function worldReady() { return parsePend === 0 && people.every(P => P.ready || !have(P.key)); }
+    function worldReady() { return parsePend === 0 && people.every(P => P.ready || P.lost || !have(P.key)); }
     /* ================================================================ THE PLAY (masters/v33.0/parts/c_play.js: the plan's 8 and
        9, its 10)
        THE PHASES (the plan's 8: each a save): room -> hers -> ask.
@@ -10972,6 +10978,7 @@
     /* ---------------------------------------------------------------- a film from play, and what it hands to. A film
        the engine will not play (not in play, or no such film) costs the film, never the story: its hand-off runs */
     function film(key, next, o = {}) {
+      herOff();                                                  // (no film's lens or way ever meets her solid)
       const run = play.run, go = () => { if (live(run)) next(); };
       if (!kit || !kit.film || !kit.film(key, Object.assign({ onDone: go, layFirst: true }, o))) go();
     }
@@ -11151,7 +11158,7 @@
       };
       if (!kit || !kit.event) { answered(false); return; }
       play.busy = true;
-      const ev = kit.event({ kind: 'pick', options: [W.pickHello, W.pickQuiet], quiet: 1, secs: 8 });
+      const ev = kit.event({ kind: 'pick', options: [W.pickHello, W.pickQuiet], quiet: 1, secs: 8, guard: 0.35 });      // (23 Dec 2026: it opens by itself as he walks the wall on A and D, or looks with the thumb that lands where an answer stands: a press in its first third of a second answers nothing)
       if (ev && ev.then) ev.then(r => answered(!!r && r.pick === 0), () => answered(false)); else answered(false);
     }
     /* A GLIMPSE pressed (the plan's 9.3): its receipt booked, his sight shut, its film; nothing changes in the world */
@@ -11190,7 +11197,7 @@
         film('knockB', () => { play.busy = false; worldPhase('hers'); BEDS.where = 'hers'; hersBegin([]); });
       };
       if (!kit || !kit.event) { answered(true); return; }
-      const ev = kit.event({ kind: 'pick', options: [W.pickTruth, W.pickPipes], quiet: 1, secs: 8 });
+      const ev = kit.event({ kind: 'pick', options: [W.pickTruth, W.pickPipes], quiet: 1, secs: 8, guard: 0.35 });
       if (ev && ev.then) ev.then(r => answered(!r || r.pick !== 0), () => answered(true)); else answered(true);
     }
 
@@ -11204,7 +11211,7 @@
     const HER_LINES = { s: ['ch55h1', 'zv55h3', 'ch55h4'], t: ['ch55h2', 'zv55h1', 'ch55h3', 'zv55h2'], w: ['ch55h5', 'zv55h4', 'ch55h6'] };
     function hersBegin(found) {
       lookAt0('LAMPS');
-      hers.looking = true; hers.said = ['s', 't', 'w'].filter(c => found.includes(c)).length;
+      hers.said = ['s', 't', 'w'].filter(c => found.includes(c)).length; hers.looking = hers.said < 3;      // (23 Dec 2026: a Continue once all three are looked at was told to look around)
       objectiveFor();
       if (hers.said >= 3) mirrorSoon();
     }
@@ -11221,9 +11228,11 @@
     function mirrorSoon() {
       const run = play.run;
       after(1.2, () => { if (!live(run)) return; play.busy = true;
-        book('ask');
+        /* (23 Dec 2026, R125's debug: the question was booked as this film BEGAN. A phone that closes a page left in the background, as phones do, came back at the question: the shaking mirror and her
+           fall, the one film a first play may not skip, never seen. It is booked as the film hands over; a Continue before that has all three looks behind it and comes to the mirror again) */
+        warm('ask');
         const noSkip = !(ctx.sealedBefore && ctx.sealedBefore('e5c5'));
-        film('mirror', () => film('mirrorB', () => { play.busy = false; worldPhase('ask'); askBegin(); }, { noSkip }), { noSkip }); });
+        film('mirror', () => film('mirrorB', () => { play.busy = false; book('ask'); worldPhase('ask'); askBegin(); }, { noSkip }), { noSkip }); });
     }
 
     /* ================================================================ THE DECISION (the plan's 10): opened as THE MIRROR ends,
@@ -11296,7 +11305,7 @@
         if (kit.pulse) kit.pulse(step < 0 ? null : { bpm: [100, 116, 134, 156][step], secs: 2, erratic: step === 3 ? 0.35 : 0 });
         strain.step = step;
       }
-      if (open && strain.heat >= 1 && getState() === 'play') {
+      if (open && strain.heat >= 1 && getState() === 'play' && !(kit.eventActive && kit.eventActive())) {      // (23 Dec 2026: nor while a choice is open: the eye's button is off the screen then, and he could not shut it)
         const v = kit.stat ? kit.stat('sanity') : null, roomLeft = (Number.isFinite(v) ? v : 100) - STRAIN.floor;
         if (roomLeft > 0) kit.award('sanity', -Math.min(roomLeft, STRAIN.drain * wdt), { minigame: true });
       }
@@ -11428,6 +11437,9 @@
 
     /* ---------------------------------------------------------------- the things he can press (each offered only in its
        phase, only while no line is handing off, and never once it is done: derived, so a replay needs nothing put back) */
+    /* (23 Dec 2026, R125's debug: both their doors stand open once he has followed her in, and he may go back to look at his own side of that wall: her dressing table, her glass and her make-up bag were
+       offered to him there, through the wall) her things are pressed in her room */
+    const inHer = () => { const R = ROOMS.r916, a = R.Z(0), b = R.Z(R.W); return myX() > R.X(0) - 0.05 && myZ() > Math.min(a, b) && myZ() < Math.max(a, b); };
     const hotspots = [
       { id: 'rack', pos: SPOT.rack, radius: 2.2, prompt: W.hotBag, markY: 0, hits: markHit(() => SPOT.rack),
         enabled: () => phase === 'room' && !play.busy && !play.found.has('b'), onInteract() { return putBag(); } },
@@ -11438,18 +11450,18 @@
       { id: 'door914', pos: SPOT.door914, radius: 2.4, prompt: W.hotDoor, markY: 0, hits: markHit(() => SPOT.door914),
         enabled: () => phase === 'room' && !play.busy && play.found.has('k'), onInteract() { return answerDoor(); } },
       { id: 'hCase', pos: SPOT.hCase, radius: 2.2, prompt: W.hotCase, markY: 0, hits: markHit(() => SPOT.hCase), ground: 'her room (the knock done)',
-        enabled: () => phase === 'hers' && !play.busy && !play.found.has('s') && !lineBusy(), onInteract() { return lookAt('s'); } },
+        enabled: () => phase === 'hers' && !play.busy && !play.found.has('s') && !lineBusy() && inHer(), onInteract() { return lookAt('s'); } },
       { id: 'hTable', pos: SPOT.hTable, radius: 2.2, prompt: W.hotTable, markY: 0, hits: markHit(() => SPOT.hTable), ground: 'her room (the knock done)',
-        enabled: () => phase === 'hers' && !play.busy && !play.found.has('t') && !lineBusy(), onInteract() { return lookAt('t'); } },
+        enabled: () => phase === 'hers' && !play.busy && !play.found.has('t') && !lineBusy() && inHer(), onInteract() { return lookAt('t'); } },
       { id: 'hWindow', pos: SPOT.hWindow, radius: 2.4, prompt: W.hotWindow, markY: 0, hits: markHit(() => SPOT.hWindow), ground: 'her room (the knock done)',
-        enabled: () => phase === 'hers' && !play.busy && !play.found.has('w') && !lineBusy(), onInteract() { return lookAt('w'); } },
+        enabled: () => phase === 'hers' && !play.busy && !play.found.has('w') && !lineBusy() && inHer(), onInteract() { return lookAt('w'); } },
       /* the glimpses, seen and pressed only in Spirit Vision */
       { id: 'g1', pos: SPOT.slippers, radius: 2.6, prompt: W.hotGlimpse, markY: 0, hits: markHit(() => SPOT.slippers),
         enabled: () => phase === 'room' && !play.busy && visOpen() && play.found.has('b') && !play.found.has('1') && !lineBusy(), onInteract() { return glimpse(1); } },
       { id: 'g2', pos: SPOT.glass, radius: 2.4, prompt: W.hotGlimpse, markY: 0, hits: markHit(() => SPOT.glass), ground: 'her room (the knock done)',
-        enabled: () => phase === 'hers' && !play.busy && visOpen() && !play.found.has('2') && !lineBusy(), onInteract() { return glimpse(2); } },
+        enabled: () => phase === 'hers' && !play.busy && visOpen() && !play.found.has('2') && !lineBusy() && inHer(), onInteract() { return glimpse(2); } },
       { id: 'g3', pos: SPOT.mbag, radius: 2.4, prompt: W.hotGlimpse, markY: 0, hits: markHit(() => SPOT.mbag), ground: 'her room (the knock done)',
-        enabled: () => phase === 'hers' && !play.busy && visOpen() && !play.found.has('3') && !lineBusy(), onInteract() { return glimpse(3); } }
+        enabled: () => phase === 'hers' && !play.busy && visOpen() && !play.found.has('3') && !lineBusy() && inHer(), onInteract() { return glimpse(3); } }
     ];
     /* the later ground the walk test enters (v26.18): her room, as the knock's film puts him there */
     GROUNDS.push({ what: 'her room (the knock done)', enter() { setPhase('hers'); }, ready() { return phase === 'hers'; } });
@@ -11478,9 +11490,22 @@
       if (WORLD.glimmer) WORLD.glimmer(glimK.v > 0.002 ? list : null, glimK.t);
     }
 
+    /* ================================================================ SHE IS SOLID IN PLAY (23 Dec 2026, R125's debug; episode 5 chapter 3's R15 and R19: "the player can clip through him with no
+       collision detection"; a person is solid). In her room, and in the corridor at his door while he chooses what to tell her, there was nothing of her to stop him: he walked through her. A column of
+       her size (0.44 m square; the engine keeps 0.14 m round every solid) where she stands, in play alone; never shut over him (a solid laid on him would hold him inside it), and off the floor before a
+       film begins and at the question, where he does not walk. Flooded: every mark of her room is in reach with it there */
+    const HERHALF = 0.22, herSolid = solidBox(HERHALF * 2, 2.2, HERHALF * 2, 0, -5, 0), herSol = { on: false, x: 0, z: 0 };
+    function herOff() { if (!herSol.on) return; herSol.on = false; herSolid.position.y = -5; if (typeof reblock === 'function') reblock(herSolid, true); }
+    function herTick() {
+      const P = cast.cheryl; if (!P || !P.ready || P.hidden || !P.group.visible || phase === 'ask') { herOff(); return; }
+      const x = P.group.position.x, z = P.group.position.z, r = HERHALF + 0.14 + 0.02;
+      if (herSol.on && Math.abs(herSol.x - x) < 0.004 && Math.abs(herSol.z - z) < 0.004) return;
+      if (Math.abs(myX() - x) < r && Math.abs(myZ() - z) < r) { herOff(); return; }
+      herSolid.position.set(x, 1.1, z); if (typeof reblock === 'function') reblock(herSolid, false); herSol.on = true; herSol.x = x; herSol.z = z;
+    }
     /* ================================================================ THE PLAY'S FRAME (d_play.js calls it every frame of
        play, after the line queue; the effects' every frame whatever the state) */
-    function storyTick(wdt) { strainTick(wdt); bangTick(); shakeTick(); ambTick(); }
+    function storyTick(wdt) { strainTick(wdt); bangTick(); shakeTick(); ambTick(); herTick(); }
     function fxTick(wdt, st) { flTick(wdt, st); curtTick(wdt, st); glimTick(wdt, st); decTick(wdt, st); bedsTick(wdt, st);
       WORLD.bagOn(play.found.has('b') || (phase != null && phase !== 'room')); }   // (build 7: his backpack on the rack once he has put it down)
 
@@ -11513,7 +11538,7 @@
     }
     function storyReset() {
       play.run++; play.busy = false; play.found = new Set(); decOpen = false; DEC55.on = false; DEC55.hb = undefined;
-      recReset(); exReset();
+      recReset(); exReset(); herOff();
       soundReset();
       if (kit && kit.captions) kit.captions(null);
       playClear();
@@ -13987,7 +14012,10 @@
     const pileLive = () => decOpen && phase === 'ask';
     function pileDist() { return Math.hypot(yaw.position.x - PILE_POS.x, yaw.position.z - PILE_POS.z); }
     function pileScreen() { camera.updateMatrixWorld(); return _ndc.set(PILE_POS.x, PILE_POS.y + 1.5, PILE_POS.z).project(camera); }
-    function pileInView() { if (!pileLive()) return false; const n = pileScreen(); return n.z < 1 && Math.abs(n.x) < 1.1 && Math.abs(n.y) < 1.1; }
+    /* (23 Dec 2026, R125's debug: STEPPED BACK FROM, THE QUESTION COULD NOT BE FOUND AGAIN. Its anchor is the very spot he is rooted on, so its mark stood under his own feet, in no picture whichever way
+       he looked: no badge, no order, E did nothing, and on a desktop, whose click under the pointer's lock presses only what the reticle is on, nothing was left but Esc. The question is his, not a thing
+       across the room: while it stands, it is there to be answered) */
+    function pileInView() { return pileLive(); }
     function pointerHitsPile() { return pileLive() && pileDist() < INTERACT_R; }
     function interactPile() { if (!pileLive() || getState() !== 'play') return false; openDecision(); return true; }
 
@@ -14050,6 +14078,7 @@
       const geos = new Set(), ms = new Set();
       world.traverse(o => {
         if (o.geometry) geos.add(o.geometry);
+        if (o.isSkinnedMesh && o.skeleton) o.skeleton.dispose();                 // (each body's bones ride on a picture of their own)
         if (o.material) for (const m of (Array.isArray(o.material) ? o.material : [o.material])) ms.add(m);
       });
       scene.remove(world);

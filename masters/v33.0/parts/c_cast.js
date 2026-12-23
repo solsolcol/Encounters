@@ -84,6 +84,7 @@
       const P = mkPerson(key, S0.x, S0.z, S0.ry, { y: 0, take: T.rest, talk: T.talk, blobW: 0.7, blobD: 0.5,
         headDamp: T.damp === false ? null : { [T.talk]: [0.5] }, hdBones: ['Spine', 'neck', 'Head'], pace: true, mix: T.mix || null, loops: T.loops || null, skins: T.full ? { 0: T.full } : {} });
       P.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 };
+      if (have(key)) parseOnce(key).catch(() => { P.lost = true; });      // (a file that did not come: nobody is waited for who will not land. The curtain stood six seconds more at each wait and the opening's shots were never drawn under it)
       P.ht = null;                                                 // (R45 to R55 of e5c1: no code pass on a hand made here)
       P.stillTalk = true;
       P.hidden = !st; P.group.visible = false;
@@ -101,7 +102,7 @@
     function standAt(P, st) {
       if (!P) return;
       if (!st) { P.hidden = true; P.group.visible = false; return; }
-      P.hidden = false;
+      P.hidden = false; P.turnTo = null;                        // (a turn left half made by a Continue taken from the menu went on after it, from the old place's angle)
       put(P, st.x, st.z, st.ry, st.y != null ? st.y : 0);
       if (P.ready) P.group.visible = true;
       /* (R26 of the finale: "Why is she loop walking on the same spot". A film poses its people (pose() sets P.cur), and the
@@ -292,7 +293,7 @@
         const prev = m.onBeforeCompile, pk = prev ? String(prev) : '', pkey = m.customProgramCacheKey ? m.customProgramCacheKey() : '';
         const cu = P.cabU || (P.cabU = cabU()), fu = P.faceU || (P.faceU = faceU()), mouth = m.name === 'mouth', lid = m.name === 'lid', face = m.name === 'face' && !!(o.geometry && o.geometry.attributes.uv1);
         if (lid) { o.renderOrder = -1;                   // (the lashes' cards blend: drawn first of everything that does, right on the skin they lie on)
-          fu.lp.value = m.map; fu.ld.value = m.aoMap; m.aoMap = null; if (m.userData && Array.isArray(m.userData.lid)) fu.ll.value.fromArray(m.userData.lid); }      // (the lids' two sheets ride on this material: its colour map the paint, its occlusion slot the numbers)
+          fu.lp.value = m.map; fu.ld.value = m.aoMap; if (m.aoMap) madeTex.push(m.aoMap); m.aoMap = null; if (m.userData && Array.isArray(m.userData.lid)) fu.ll.value.fromArray(m.userData.lid); }      // (the lids' two sheets ride on this material: its colour map the paint, its occlusion slot the numbers)
         const lids = face && lidLine(o.geometry, fu.lr.value);
         /* (the teeth stand in the lips' shade: lit as the face is, with nothing here to shade them, parted lips showed a white line. Their paint at half; and, 23 Dec 2026, a share of the
            face's own light (mouthHook): with none at all an open mouth in a dim room was a black hole in a lit face. The shade is in the mouth's own colours now: facerig.py teeth2) */
@@ -370,4 +371,4 @@
 
     /* ready only once every model is unpacked and every body that has landed is set up: all of it under the curtain
        (episode 4 chapter 4's R51; v14.15) */
-    function worldReady() { return parsePend === 0 && people.every(P => P.ready || !have(P.key)); }
+    function worldReady() { return parsePend === 0 && people.every(P => P.ready || P.lost || !have(P.key)); }

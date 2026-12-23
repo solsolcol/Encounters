@@ -33,7 +33,7 @@
       const R = rng(((Math.abs(X) * 37 + zf) | 0) + 7300), D = 12, zb = zf - f * D, z0 = Math.min(zf, zb), z1 = Math.max(zf, zb), h = y1 - y0, U = [0, 0, 1, 1];
       vquadX(mat, X, z0, z1, y0, y1, nx); boxW(mat, X - nx * 0.08, y1 + 0.03, (z0 + z1) / 2, 0.24, 0.09, D, 63);
       const face = (m, off, za, zc, ya, yb, r) => nx > 0 ? quadPart(m, [X + off, ya, zc], [X + off, ya, za], [X + off, yb, za], [X + off, yb, zc], r) : quadPart(m, [X - off, ya, za], [X - off, ya, zc], [X - off, yb, zc], [X - off, yb, za], r);
-      for (let i = lane ? 4 : 2; i--;) { const zc = zf - f * (0.8 + R() * (D - 2.6)), w = 0.7 + R() * 1.1; face(mStreak, 0.012, zc - w / 2, zc + w / 2, y1 - Math.min(h - 0.05, 1.2 + R() * 2.6), y1 - 0.02, U); }
+      for (let i = lane ? 4 : 2; i--;) { const zc = zf - f * (0.8 + R() * (D - 2.6)), w = 0.7 + R() * 1.1; face(mStreak, 0.007, zc - w / 2, zc + w / 2, y1 - Math.min(h - 0.05, 1.2 + R() * 2.6), y1 - 0.02, U); }
       if (h > 1.2) { const pz = zf - f * (0.9 + R() * 1.6); bar(mACBody, [X + nx * 0.08, y0 + 0.05, pz], [X + nx * 0.08, y1 - 0.12, pz], 0.045, 7); }
       if (h > 2.4) for (let y = y1 - 2.35; y > y0 + 0.5; y -= SHOPH.st) for (let q = 0; q < (lane ? 2 : 1); q++) if (R() < 0.6) {
         const zc = zf - f * (lane ? 1.8 + q * 4.4 + R() * 3 : 2.6 + R() * 6), on = R() < (lane ? 0.4 : 0.28); if (on) face(mRoom, 0.012, zc - 0.36, zc + 0.36, y, y + 0.8, roomCell(zc, zc + 0.72, 0.8, y)); else face(mWinDark, 0.012, zc - 0.36, zc + 0.36, y, y + 0.8, WINCELL(4));
@@ -84,7 +84,7 @@
           if (tw) { boxW(mTube, mx, y1 - 0.09, Z(0.5), 0.6, 0.03, 0.05, 63); fq(R() < 0.5 ? K.warm : K.cool, xa, xb, y0 + 0.1, y1, Z(0.02), f, [0, 0, 1, 1]); }
           if (R() < 0.75) { const ax = flip ? xa + 0.75 : xb - 0.75, ay = y1 - 0.44; rbox(mACBody, ax, ay, Z(0.2), 0.78, 0.52, 0.28, 0.02); fq(mACFront, ax - 0.37, ax + 0.37, ay - 0.24, ay + 0.24, Z(0.341), f); }
           if (R() < 0.34) { const ly = y0 + 2.45, lz = Z(0.8); bar(mCable, [xa, ly, lz], [xb, ly, lz], 0.006, 4);
-            for (let k = 0, px = xa + 0.2; px < xb - 0.55 && k < 6; k++, px += 0.42 + R() * 0.35) { const mi = (R() * mCloth.length) | 0, ch = 0.5 + R() * 0.45, cw = mi % 2 ? ch * 0.8 : 0.3 + R() * 0.3; quadUV(mCloth[mi], [px, ly - ch, lz], [px + cw, ly - ch, lz], [px + cw, ly, lz], [px, ly, lz]); } } } }
+            for (let k = 0, px = xa + 0.2; px < xb - 0.55 && k < 6; k++, px += 0.42 + R() * 0.35) { const mi = (R() * mCloth.length) | 0, ch = 0.5 + R() * 0.45, cw = mi % 2 ? ch * 0.8 : 0.3 + R() * 0.3, cz = lz + (k % 2) * 0.012; quadUV(mCloth[mi], [px, ly - ch, cz], [px + cw, ly - ch, cz], [px + cw, ly, cz], [px, ly, cz]); } } } }
       boxW(P, cx, top + 0.02, Z(BD / 2), w, 0.18, BD, FB); boxW(P, cx, top + 0.5, Z(BD - 0.06), w, 0.8, 0.12, 63);
       for (const px of [u0 + 0.06, u1 - 0.06]) boxW(P, px, top + 0.5, Z((BD - 12) / 2), 0.12, 0.8, BD + 12, 63);
       roofKit(P, u0, u1, zf, f, top + 0.1, R, BD); return [u0, u1, top, P, 'apt', zf, f]; }
@@ -148,6 +148,6 @@
       { const s = 4.6; quadPart(K.cool, [u0 + 0.014, base + 0.1, lz + s], [u0 + 0.014, base + 0.1, lz - s], [u0 + 0.014, ly + 2.4, lz - s], [u0 + 0.014, ly + 2.4, lz + s], U); quadPart(K.cool, [u1 - 0.014, base + 0.1, lz - s], [u1 - 0.014, base + 0.1, lz + s], [u1 - 0.014, ly + 1.6, lz + s], [u1 - 0.014, ly + 1.6, lz - s], U); }
       pool(cx, base + 0.012, lz, w * 1.1, 9.0, 0xcfe8ff, 0.34, { parent: gLs, look: 'street' });
       for (let i = 0; i < 4; i++) { const y = base + 4.7 + R() * 2.2, z = Z(-0.6 - R() * 7), z2 = z + (R() - 0.5) * 2; let p = [u0, y, z]; for (let k = 1; k <= 5; k++) { const t = k / 5, e = [u0 + w * t, y - Math.sin(t * Math.PI) * 0.22, z + (z2 - z) * t]; bar(mCable, p, e, 0.011, 4); p = e; } }
-      { const y = base + 5.6, z = Z(-3.4); bar(mCable, [u0, y, z], [u1, y, z], 0.007, 4); for (let k = 0, px = u0 + 0.4; px < u1 - 0.6; k++, px += 0.5 + R() * 0.3) { const mi = (R() * mCloth.length) | 0, ch = 0.55 + R() * 0.4, cw = mi % 2 ? ch * 0.8 : 0.35 + R() * 0.25; quadUV(mCloth[mi], [px, y - ch, z], [px + cw, y - ch, z], [px + cw, y, z], [px, y, z]); } }
+      { const y = base + 5.6, z = Z(-3.4); bar(mCable, [u0, y, z], [u1, y, z], 0.007, 4); for (let k = 0, px = u0 + 0.4; px < u1 - 0.6; k++, px += 0.5 + R() * 0.3) { const mi = (R() * mCloth.length) | 0, ch = 0.55 + R() * 0.4, cw = mi % 2 ? ch * 0.8 : 0.35 + R() * 0.25, cz = z + (k % 2) * 0.012; quadUV(mCloth[mi], [px, y - ch, cz], [px + cw, y - ch, cz], [px + cw, y, cz], [px, y, cz]); } }
       if (have('w55trash')) place('laneTrash', 'w55trash', u1 - 0.75, base, Z(-7.6), -Math.PI / 2, { parent: gLs, h: 0.95 });
       wetSrc(cx, base + 3.4, Z(-1.0), 1.2, 0xcfe8ff, 0.24); return [u0, u1, base, P, 'lane', zf, f]; }

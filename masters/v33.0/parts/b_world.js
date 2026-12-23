@@ -62,11 +62,6 @@
     e4suvfar: 'e4c1 (v25.5): the night-traffic SUV, the black one crossing the porch\'s shot in the opening',
     /* (M7) the breakfast room dressed, ending D's last picture: the cafe's bentwood chairs, and his own phone, plate, cup,
        saucer and napkin on his table laid for one */
-    /* (M7) the taxi's back seat in the opening: its two front seats, seen from behind (a car's seat, made at Meshy his way) */
-    e4seat: 'e4c1 (v24.21): a car\'s front seat (Meshy his way), the Bangkok taxi\'s two front seats seen from its back seat',
-    /* (M7) the taxi's driver, seen only from the back seat (the back of his head and a shoulder): the old man in glasses in
-       his white shirt from the Wai Kru's crowd (e4c3), met there and as a face at the hawker centre's tables, never spoken to */
-    e4devh: 'e4c3 (v26.0): the old man in glasses from the Wai Kru\'s crowd, the taxi\'s driver seen from its back seat',
     /* (R65 of the finale: "a street is never left empty", R49 of episode 5 chapter 2) the street's people near midnight in the
        opening, each 12 m and more from any lens (made barefoot for the temple's ground): six more of the Wai Kru's crowd
        (episode 4 chapter 3; on episode 5 chapter 2's Singapore street too), nobody the player knows by name. Only the near
@@ -1407,7 +1402,7 @@
     function lampK(F, i, k) {
       const R = FLOORS[F], T = R && R.lamps[i]; if (!T) return;
       k = Math.max(0, Math.min(1.4, k)); if (Math.abs(k - T.k) < 1e-3) return; T.k = k;
-      const v = 0.12 + 0.88 * Math.min(1, k); T.mt.color.setRGB(1.0 * v, 0.89 * v, 0.69 * v);
+      const v = 0.12 + 0.88 * Math.min(1, k); T.mt.color.copy(T.c0 || (T.c0 = T.mt.color.clone())).multiplyScalar(v);      // (its own built colour: written as numbers of another colour space, every shade stood paler for good once it had flickered)
       for (const p of T.pools) { p.m.opacity = p.o0 * k * (POOLGAIN[lookNameW] || 1); p.q.visible = k > 0.01; }   // (R33: the look's pool gain kept)
     }
     function lampsAll(F, k) { const R = FLOORS[F]; if (R) for (let i = 0; i < R.lamps.length; i++) lampK(F, i, k); }
@@ -1987,7 +1982,7 @@
         renderer.render(sc, cam);
         filmLightAim(camera);
         renderer.xr.enabled = xr; renderer.shadowMap.autoUpdate = prevAuto;
-        renderer.setRenderTarget(prevT);
+        renderer.setRenderTarget(prevT); mirrorOut(renderer, camera);
         const vp = camera.viewport; if (vp !== undefined) renderer.state.viewport(vp);
         glass.visible = true; MIR.busy = false; MIR.n++;
         if (glass.material !== mat) glass.material = mat;
@@ -2013,7 +2008,7 @@
       const m = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, depthTest: false }); mats.push(m);
       const q = new THREE.Mesh(g, m); q.name = "the mirrors' warm (drawn only by the engine's warm passes)";
       q.visible = false; q.frustumCulled = false; world.add(q);
-      const mwSeen = new Set(), mwT = new THREE.WebGLRenderTarget(2, 2);
+      const mwSeen = new Set(), mwT = tex(new THREE.WebGLRenderTarget(2, 2));
       /* (build 144) EVERYTHING DRAWN ONCE INTO A TARGET OF TWO PIXELS, nothing culled (a target no glass samples, so no glass
          reads what it is drawn into), and with `bare` every light hidden and then once more onto the screen through a pixel
          of it: three makes a program for each material, each set of lights and each kind of target, and a mirror draws the
@@ -2178,7 +2173,8 @@
       /* FAR: drawn before everything else and into no depth, so whatever stands in the world (the street below, the blocks behind it, the mist) is drawn over it */
       const mat = B({ color: 0xc8c8c8, fog: false, side: THREE.DoubleSide, vertexColors: true, depthTest: false, depthWrite: false });
       const band = new THREE.Mesh(g, mat); band.name = 'the city through the windows (' + key + ')'; band.frustumCulled = false; band.renderOrder = -900; F.add(band);
-      if (have(key)) loadImageTexture(key, 'image/webp').then(t => { if (!t || !alive) return; madeTex.push(t); t.colorSpace = THREE.SRGBColorSpace;
+      if (have(key)) loadImageTexture(key, 'image/webp').then(t => { if (!alive) return; if (!t) { mat.color.setHex(0x1a1612); return; }      // (a picture that did not come: the dark of the city it has with no file, never a pale grey wall round the night)
+        madeTex.push(t); t.colorSpace = THREE.SRGBColorSpace;
         t.anisotropy = 8; mat.map = t; mat.color.setHex(0xd2d2d2); mat.needsUpdate = true; }).catch(() => {});
       else { waiting.add(key); mat.color.setHex(0x1a1612); }
       const C = CITY[key] || { lamps: [] };
@@ -2386,6 +2382,7 @@
     /* the lobby's lift: its car behind the back wall (its doors' leaves for liftDoors: FLOORS.L) */
     { const X = LOB.x, zl = LB.z0;
       floor(mSteelDark, X + CAR.x0, zl - 0.12 - 1.6, X + CAR.x1, zl - 0.12, 0.002);
+      boxW(mSteel, X, 0.002, zl - 0.06, 0.92, 0.004, 0.14, 16);      // (its doorway's sill, as the floors' lifts have theirs: 12 cm of the wall's thickness had no floor at all, a black slit under the doors)
       ceilQ(mSteel, X + CAR.x0, zl - 0.12 - 1.6, X + CAR.x1, zl - 0.12, CAR.h);
       vquadX(mSteel, X + CAR.x0, zl - 0.12 - 1.6, zl - 0.12, 0, CAR.h, 1); vquadX(mSteel, X + CAR.x1, zl - 0.12 - 1.6, zl - 0.12, 0, CAR.h, -1);
       vquadZ(mSteel, zl - 0.12 - 1.6, X + CAR.x0, X + CAR.x1, 0, CAR.h, 1);
@@ -2415,7 +2412,7 @@
       vquadZ(mGlass, gz, CAFEWIN.x0, CAFEWIN.x1, CAFEWIN.y0, CAFEWIN.y1, -1);
       for (const fx of [CAFEWIN.x0 + 0.03, LOB.x - 9.8, LOB.x - 8.4, CAFEWIN.x1 - 0.03]) boxW(mSteelDark, fx, (CAFEWIN.y0 + CAFEWIN.y1) / 2, fz, 0.06, hh, 0.06, 63);
       for (const fy of [CAFEWIN.y0 + 0.03, 2.55, CAFEWIN.y1 - 0.03]) boxW(mSteelDark, cw, fy, fz, ww, 0.06, 0.06, 63);
-      rbox(mStonePale, cw, CAFEWIN.y0 - 0.02, BR.z1 - 0.07, ww + 0.16, 0.04, 0.16, 0.006); }
+      rbox(mStonePale, cw, CAFEWIN.y0 - 0.02, BR.z1 - 0.075, ww + 0.16, 0.04, 0.15, 0.006); }
     /* HIS TABLE by the window's middle pane, and four more in the room, each a table for two (its chairs across it, along the
        room's length); the buffet along the back wall */
     const BKT = [LOB.x - 9.1, BR.z1 - 1.06];
@@ -2463,8 +2460,9 @@
         const gr = x.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, '#1c2a3e'); gr.addColorStop(1, '#0a1018'); x.fillStyle = gr; x.fillRect(0, 0, 256, 512);
         x.textAlign = 'center'; x.fillStyle = '#e8eef6'; x.font = '300 66px sans-serif'; x.fillText('7:12', 128, 112);
         x.font = '18px sans-serif'; x.fillStyle = '#a8b6c8'; x.fillText('Friday', 128, 144);
-        x.fillStyle = 'rgba(236,240,246,0.9)'; x.beginPath(); x.roundRect(14, 186, 228, 137, 16); x.fill();          // (R122: her message is four lines now)
-        x.fillStyle = '#2e9e5c'; x.beginPath(); x.roundRect(26, 198, 26, 26, 6); x.fill();
+        const rr = (a, b, w, h, q) => { x.beginPath(); if (x.roundRect) x.roundRect(a, b, w, h, q); else x.rect(a, b, w, h); x.fill(); };      // (not every phone's browser has roundRect)
+        x.fillStyle = 'rgba(236,240,246,0.9)'; rr(14, 186, 228, 137, 16);          // (R122: her message is four lines now)
+        x.fillStyle = '#2e9e5c'; rr(26, 198, 26, 26, 6);
         x.textAlign = 'left'; x.fillStyle = '#1a1e26'; x.font = 'bold 17px sans-serif'; x.fillText('Cheryl', 60, 218);
         x.font = '13px sans-serif'; x.fillStyle = '#6a7280'; x.textAlign = 'right'; x.fillText('now', 230, 218);
         x.textAlign = 'left'; x.fillStyle = '#20242c'; x.font = '15px sans-serif';
@@ -2769,7 +2767,7 @@
         info[i * 4] = Math.round(b.seed * 4096) / 4096; info[i * 4 + 1] = b.lit; info[i * 4 + 2] = b.tone; info[i * 4 + 3] = b.crown || 0;   /* (its seed a whole number of 4096ths: the shader reads it back to the nearest one, below) */
         info2[i * 4] = b.front || 0; info2[i * 4 + 1] = b.back || 0; info2[i * 4 + 2] = b.row ? 1 : 0; info2[i * 4 + 3] = (b.y || 0) > GY_DRIVE + 0.5 ? 1 : 0; });
       g.setAttribute('aCity', new THREE.InstancedBufferAttribute(info, 4)); g.setAttribute('aCity2', new THREE.InstancedBufferAttribute(info2, 4));
-      im.instanceMatrix.needsUpdate = true; im.name = name; im.frustumCulled = false; parent.add(im); return im;
+      im.instanceMatrix.needsUpdate = true; im.name = name; im.frustumCulled = false; parent.add(im); owned.push(im); return im;
     }
     /* (R137) a water tank's shape and a tin roof's: a cylinder, and a gabled prism whose ridge runs along x; each a metre across standing on its foot, drawn by the city's
        own shader (a roof's slopes carry normals that say "a roof" to it, whatever the prism is stretched to) */
@@ -2957,7 +2955,7 @@
     const WET = { src: [], cars: [], taxi: [], mesh: null, max: 220 };
     const wetSrc = (x, y, z, w, c, k, f = null) => { WET.src.push({ x, y, z, w, c, k, f }); };
     runX(LOB.x - STLEN, LOB.x + STLEN, (a, b) => {
-      floor(mPave, a, ST.drive[0], b, ST.drive[1], GY_DRIVE);
+      floor(mPave, a, ST.drive[0], b, ST.drive[1] - 0.1, GY_DRIVE);      // (to the kerb's own edge: under its top the two lay in one plane and flickered through each other, the street's whole length)
       floor(mAsphalt, a, ST.road[0], b, ST.road[1], GY_ROAD);
       boxW(mKerb, (a + b) / 2, (GY_DRIVE + GY_ROAD) / 2, ST.drive[1], b - a, GY_DRIVE - GY_ROAD, 0.2, 1 | 16); });
     /* the porch's roof on four columns, its soffit's downlights */
@@ -3018,6 +3016,9 @@
       for (let j = 0, k = 0; j < H; j++) for (let i = 0; i < W; i++, k += 4) { const u = (i + 0.5) / W, v = (j + 0.5) / H;
         im.data[k] = 255 * (0.68 * b1(u, v) + 0.32 * b2(u, v)); im.data[k + 1] = 255 * (0.62 * m1(u, v) + 0.38 * m2(u, v)); im.data[k + 2] = 255 * (0.68 * r1(u, v) + 0.32 * r2(u, v)); im.data[k + 3] = 255; }
       x.putImageData(im, 0, 0); const t = tex(done(THREE, c, true)); t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4; WALL55.nz = { value: t }; }
+    /* (R125) after a lost graphics context the engine lays every painted canvas back and has each picture drawn from one uploaded again, finding them on the materials of the world (main.js canvBack). These
+       reach their shaders through a hook alone, so no material named them; the solids' own, never drawn, names them for it: the walls' two here, the puddles' (THE WET ROAD) and the tower's (hvKit) */
+    matProxy.keepWallGlow = WALL55.glow.value; matProxy.keepWallNoise = WALL55.nz.value;
     const WALLGLSL = ['varying vec3 vWlP; varying vec3 vWlN; uniform vec4 uWlK; uniform vec4 uWlLamp; uniform vec4 uWlFl; uniform sampler2D uWlGlow; uniform sampler2D uWlNz;',
       'vec3 wlPaint(vec3 c) {',
       '  float s = abs(vWlN.x) > 0.5 ? vWlP.z + 0.7 * vWlP.x : vWlP.x, y = vWlP.y, up = step(abs(vWlN.y), 0.5), row = step(103.0, vWlP.z);',
@@ -3253,8 +3254,8 @@
             for (const px of [a0 + 0.04, cx, a1 - 0.04]) bar(mSteelDark, [px, y0 + 0.12, Z(0.37)], [px, y1 - 0.06, Z(0.37)], 0.014, 4);
             boxW(mSteelDark, cx, y1 - 0.08, Z(0.37), a1 - a0, 0.04, 0.04, 63); }
           if (R() < 0.5) { const ly = y0 + 2.05, lz = Z(-0.35); bar(mCable, [a0 + 0.1, ly, lz], [a1 - 0.1, ly, lz], 0.006, 4);
-            for (let q = 0, px = a0 + 0.35; px < a1 - 0.5 && q < 5; q++, px += 0.45 + R() * 0.3) { const mi = (R() * mCloth.length) | 0, ch = 0.45 + R() * 0.4, cw = mi % 2 ? ch * 0.8 : 0.3 + R() * 0.25;
-              quadUV(mCloth[mi], [px, ly - ch, lz], [px + cw, ly - ch, lz], [px + cw, ly, lz], [px, ly, lz]); } }
+            for (let q = 0, px = a0 + 0.35; px < a1 - 0.5 && q < 5; q++, px += 0.45 + R() * 0.3) { const mi = (R() * mCloth.length) | 0, ch = 0.45 + R() * 0.4, cw = mi % 2 ? ch * 0.8 : 0.3 + R() * 0.25, cz = lz + (q % 2) * 0.012;      // (a cloth hangs over the next one's edge: a centimetre apart, never in one plane)
+              quadUV(mCloth[mi], [px, ly - ch, cz], [px + cw, ly - ch, cz], [px + cw, ly, cz], [px, ly, cz]); } }
         } else if (kind === 'twin') {
           const mid = cx, h = 1.35, sy = y0 + 0.95; windowAt(a0 + 0.35, mid - 0.25, sy, h); windowAt(mid + 0.25, a1 - 0.35, sy, h);
         } else windowAt(a0 + 0.4, a1 - 0.4, y0 + 0.92, 1.4);
@@ -3347,7 +3348,7 @@
     const FARPLAN = [['shut', 4, false, 0], ['mart', 3, true, null], ['gold', 1, false, null], ['noodle', 2, true, 2], ['pharm', 0, true, null], ['gate', 7, false, null],
                      ['shut', 5, false, 1], ['lobby', 8, true, 3], ['gold', null, false, null], ['gate', 10, false, null], ['shut', 12, false, 0], ['noodle', 13, true, null]];
     { let fi = 0;
-      runX(LOB.x - STLEN, LOB.x + STLEN, (a, b) => { floor(mPave, a, ST.road[1], b, SHOPH.far, GY_DRIVE);
+      runX(LOB.x - STLEN, LOB.x + STLEN, (a, b) => { floor(mPave, a, ST.road[1] + 0.2, b, SHOPH.far, GY_DRIVE);      // (from the kerb's edge, as the near side)
         boxW(mKerbRed, (a + b) / 2, (GY_DRIVE + GY_ROAD) / 2, ST.road[1] + 0.1, b - a, GY_DRIVE - GY_ROAD, 0.2, 2 | 16); });
       shopRow(55340, LOB.x - SHOPH.end, LOB.x + SHOPH.end, SHOPH.far, -1, GY_DRIVE, (a, b) => {
         if (b < LOB.x - 26 || a > LOB.x + 26 || fi >= FARPLAN.length) return null;
@@ -3373,9 +3374,9 @@
           if (sx > 0) quadPart(mACFront, [xf, ay - 0.24, za], [xf, ay - 0.24, zb], [xf, ay + 0.24, zb], [xf, ay + 0.24, za], [0, 0, 1, 1]);
           else quadPart(mACFront, [xf, ay - 0.24, zb], [xf, ay - 0.24, za], [xf, ay + 0.24, za], [xf, ay + 0.24, zb], [0, 0, 1, 1]);
           for (const bz of [za + 0.07, zb - 0.07]) { bar(mBracket, [X, ay - 0.27, bz], [X - sx * 0.36, ay - 0.27, bz], 0.012, 4); bar(mBracket, [X - sx * 0.34, ay - 0.27, bz], [X, ay - 0.6, bz], 0.01, 4); } }
-        for (let q = 0; q < 3; q++) { const za = ST.porch + 0.6 + q * 2.0, zb = za + 1.4;
-          if (sx > 0) quadPart(mStreak, [X, y0 + 2, za], [X, y0 + 2, zb], [X, y1 - 0.1, zb], [X, y1 - 0.1, za], [0, 0, 1, 1]);
-          else quadPart(mStreak, [X, y0 + 2, zb], [X, y0 + 2, za], [X, y1 - 0.1, za], [X, y1 - 0.1, zb], [0, 0, 1, 1]); } } }
+        for (let q = 0; q < 3; q++) { const za = ST.porch + 0.6 + q * 2.0, zb = za + 1.4, Xs = X - sx * 0.007;      // (7 mm off the wall, 5 behind its windows: in the wall's own plane it flickered)
+          if (sx > 0) quadPart(mStreak, [Xs, y0 + 2, za], [Xs, y0 + 2, zb], [Xs, y1 - 0.1, zb], [Xs, y1 - 0.1, za], [0, 0, 1, 1]);
+          else quadPart(mStreak, [Xs, y0 + 2, zb], [Xs, y0 + 2, za], [Xs, y1 - 0.1, za], [Xs, y1 - 0.1, zb], [0, 0, 1, 1]); } } }
     /* THE POLES AND THEIR CABLES: a square concrete pole on each kerb every 25 m between the lamps, a crossarm, a
        transformer on every fourth, a coil of spare cable on every other; ten cables sagging pole to pole in a loose bundle,
        and three down from each pole to the houses */
@@ -3647,7 +3648,7 @@
         for (const [ox, oy] of [[0, 0], [128, 0], [-128, 0], [0, 128], [0, -128]]) { const g = px.createRadialGradient(cx + ox, cy + oy, 0, cx + ox, cy + oy, rr);
           g.addColorStop(0, `rgba(255,255,255,${0.55 + pr() * 0.45})`); g.addColorStop(0.6, 'rgba(255,255,255,0.35)'); g.addColorStop(1, 'rgba(255,255,255,0)');
           px.fillStyle = g; px.fillRect(cx + ox - rr, cy + oy - rr, rr * 2, rr * 2); } }
-      const pud = tex(done(THREE, pc, false)); pud.wrapS = pud.wrapT = THREE.RepeatWrapping; pud.colorSpace = THREE.NoColorSpace;
+      const pud = tex(done(THREE, pc, false)); pud.wrapS = pud.wrapT = THREE.RepeatWrapping; pud.colorSpace = THREE.NoColorSpace; matProxy.keepPuddles = pud;
       const m = new THREE.MeshBasicMaterial({ map: tex(done(THREE, c, false)), transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.MaxEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, premultipliedAlpha: true });
       /* (FRAMES, 23 Dec 2026: they were summed. From a lens low over the road, looking along it, a row of thirty signs lies on one line: thirty dim streaks made one sheet of pure white
          beside the car ahead. A point of a wet road shows the one light that is mirrored in it: the brightest of what lies over it is kept, so nothing piles up) */
@@ -3665,7 +3666,7 @@
       const g = new THREE.PlaneGeometry(1, 1); g.rotateX(-Math.PI / 2); owned.push(g);
       const im = new THREE.InstancedMesh(g, m, WET.max); im.name = "the wet road's streaks"; im.frustumCulled = false; im.renderOrder = 2;
       const blk = new THREE.Color(0, 0, 0); for (let i = 0; i < WET.max; i++) im.setColorAt(i, blk);
-      im.count = 0; gL.add(im); WET.mesh = im; }
+      im.count = 0; gL.add(im); owned.push(im); WET.mesh = im; }
     const _wm = new THREE.Matrix4(), _wp = new THREE.Vector3(), _wq = new THREE.Quaternion(), _ws = new THREE.Vector3(), _wy = new THREE.Vector3(0, 1, 0), _wc = new THREE.Color();
     /* THE WET ROAD'S TRUE MIRROR (R72, 22 Dec 2026: the film's first picture, the lens a hand off the asphalt, where the streaks above, made for a lens
        metres up, piled into one white sheet). The street drawn again from under the road (the hotel mirrors' way: the lens reflected in the road's plane, the picture
@@ -4068,7 +4069,7 @@
     /* (FRAMES, 23 Dec 2026) THE MAP ON ITS SCREEN GOES WITH THE RIDE: it said "350 m" and "1.2 km" with the cab standing at the hotel's doors. Two more pictures of it, side by side on one sheet
        (drawn once here, on the chip before the film: nothing is uploaded on the way), and which shows a number: 0 the cabin's own, 1 the turn in, 2 there. `CAB.navK` */
     CAB.nav = { value: null }; CAB.navK = { value: 0 };
-    { const [c, x] = wCanvas(1024, 640), r = rng(55610); x.fillStyle = '#121820'; x.fillRect(0, 0, 1024, 640); const rr = (a, b, w, h, q) => { x.beginPath(); x.roundRect(a, b, w, h, q); x.fill(); };
+    { const [c, x] = wCanvas(1024, 640), r = rng(55610); x.fillStyle = '#121820'; x.fillRect(0, 0, 1024, 640); const rr = (a, b, w, h, q) => { x.beginPath(); if (x.roundRect) x.roundRect(a, b, w, h, q); else x.rect(a, b, w, h); x.fill(); };
       for (const n of [0, 1]) { x.save(); x.beginPath(); x.rect(n * 512, 0, 512, 640); x.clip(); x.translate(n * 512, 0); x.lineCap = 'round'; x.lineJoin = 'round';
         x.strokeStyle = '#26303c'; for (let i = 0; i < 20; i++) { x.lineWidth = 6 + r() * 9; const a = r() * 640, b = r() * 512; x.beginPath(); x.moveTo(0, a); x.lineTo(512, a + (r() - 0.5) * 260); x.stroke(); x.beginPath(); x.moveTo(b, 0); x.lineTo(b + (r() - 0.5) * 200, 640); x.stroke(); }
         x.strokeStyle = '#3a4656'; x.lineWidth = 30; x.beginPath(); x.moveTo(256, 660); x.lineTo(256, 90); x.stroke();
@@ -4133,7 +4134,7 @@
           if (nm === 'win') { CAB.win.value = s.map; s.map.colorSpace = THREE.NoColorSpace; s.map.generateMipmaps = false; s.map.minFilter = THREE.LinearFilter; s.map.wrapS = s.map.wrapT = THREE.ClampToEdgeWrapping; s.map.needsUpdate = true; o.visible = false; return; }
           if (nm === 'glass') { o.material = mWet; o.renderOrder = 3; return; }
           if (nm === 'skin') { o.material = mCabSkin; CAB.skin = o; o.visible = false; return; }
-          if (s.map) { mc.uniforms.uMap.value = s.map; s.map.anisotropy = 4; } if (s.normalMap) { mc.uniforms.uNr.value = s.normalMap; s.normalMap.anisotropy = 4; } o.material = mc; if (/garland/.test(o.name)) CAB.garland = o; });
+          if (s.map) { mc.uniforms.uMap.value = s.map; s.map.anisotropy = 4; madeTex.push(s.map); } if (s.normalMap) { mc.uniforms.uNr.value = s.normalMap; s.normalMap.anisotropy = 4; madeTex.push(s.normalMap); } o.material = mc; if (/garland/.test(o.name)) CAB.garland = o; });
         if (d) { CAB.scale = d.scale; CAB.cube = d.cube; if (CAB.garland && d.garland) { const h = new THREE.Group(); h.position.fromArray(d.garland); const p = CAB.garland.parent; p.add(h); h.add(CAB.garland); CAB.garland.position.set(0, 0, 0); CAB.garland = h; } }
         CAB.ready = true; } }); void g; }
     /* WHAT THE CABIN'S LAMPS ARE, a moment at a time. The shops on her side, each front its own colour as wide as a shophouse (5.5 m), the
@@ -4290,6 +4291,10 @@
     }
     /* (R50's code review, F1 of episode 5 chapter 2: a hook let go only while it is the HEAD of the chain; dispose gives it
        back while it is the head: d_play.js) */
+    /* (R125, the debug's reading, 23 Dec 2026) WHAT A MIRROR'S OWN DRAWING SET FOR ITS OWN EYE, PUT BACK for the picture it is drawn in the middle of: the world's tick runs before every drawing of the
+       scene, and a glass draws the room again half-way through the picture's own. So whatever the picture drew after the glass was drawn by the glass's numbers: the lamps of the street and the
+       city at 0.62 of their size and a good part of their light, the far towers' red lamps three degrees aside of their towers, both jumping as the mirror came into the picture beside the window */
+    function mirrorOut(r, cam) { cityPx(r, r.getRenderTarget()); cam.getWorldPosition(_camW); const fg = upW ? CITYFAR.g[upW === UP55[9] ? 'w55city9' : 'w55city12'] : null; if (fg) { fg.position.copy(_camW); fg.updateMatrixWorld(true); } cutTick(r, cam, _camW); }
     const prevBR = scene.onBeforeRender;
     const worldBR = function (r, s, cam, rt) {
       if (!alive) { if (scene.onBeforeRender === worldBR) scene.onBeforeRender = prevBR; return prevBR.call(this, r, s, cam, rt); }

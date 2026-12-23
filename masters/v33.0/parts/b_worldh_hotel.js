@@ -32,7 +32,7 @@
       const lo = lat(6, 6), md = lat(15, 15), hi = lat(43, 43), s1 = lat(41, 4), s2 = lat(17, 3);
       for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const u = i / N, v = j / N, o = (j * N + i) * 4;
         im.data[o] = 255 * (0.62 * lo(u, v) + 0.38 * md(u, v)); im.data[o + 1] = 255 * (0.4 * md(u, v) + 0.6 * hi(u, v)); im.data[o + 2] = 255 * (0.6 * s1(u, v) + 0.4 * s2(u, v)); im.data[o + 3] = 255; }
-      nx.putImageData(im, 0, 0); const nt = tex(done(THREE, nc, true)); nt.colorSpace = THREE.NoColorSpace;
+      nx.putImageData(im, 0, 0); const nt = tex(done(THREE, nc, true)); nt.colorSpace = THREE.NoColorSpace; matProxy.keepTower = nt;
       const U = { t: { value: nt }, k: { value: new THREE.Vector4(1.0, 1.0, 0.62, 1.0) } };
       const COM = ['varying vec3 vHvP; varying vec3 vHvN; uniform sampler2D uHvT; uniform vec4 uHvK; uniform vec4 uHvL; uniform vec4 uHvF; uniform sampler2D uHvG;',
         'vec3 hvLamps(vec3 n, vec3 P) { float far = step((uHvL.z + uHvL.w) * 0.5, P.z); vec3 L = vec3(12.5 - mod(P.x - uHvL.x + 12.5, 25.0), uHvL.y - P.y, mix(uHvL.z, uHvL.w, far) - P.z); float d2 = dot(L, L);',
@@ -171,7 +171,7 @@
           for (let k = 0; k < 3; k++) fq(K.win, wa + k * 1.4, wa + (k + 1) * 1.4, wy0, wy1, zw + 0.002, 1, HVCELL(7));
           for (const mx of [wa + 0.04, wa + 1.4, wa + 2.8, wb - 0.04]) boxW(K.bronze, mx, (wy0 + wy1) / 2, zw + 0.05, 0.07, wy1 - wy0, 0.09, 1 | 4 | 8);
           for (const my of [wy0 + 0.04, wy1 - 0.62, wy1 - 0.04]) boxW(K.bronze, wm, my, zw + 0.045, wb - wa, 0.07, 0.08, 1 | 16 | 32); }
-          boxW(K.gran, wm, wy0 - 0.05, zf + 0.09, wb - wa + 0.3, 0.1, 0.22, 63 & ~2); boxW(K.bronze, wm, wy1 + 0.2, zf + 0.42, wb - wa + 0.5, 0.07, 0.86, 63 & ~2);
+          boxW(K.gran, wm, wy0 - 0.05, zf + 0.1, wb - wa + 0.3, 0.1, 0.2, 63 & ~2); boxW(K.bronze, wm, wy1 + 0.2, zf + 0.42, wb - wa + 0.5, 0.07, 0.86, 63 & ~2);
           for (const q of [wa - 0.1, wb + 0.1]) bar(K.bronze, [q, wy1 + 0.75, zf + 0.01], [q, wy1 + 0.22, zf + 0.78], 0.014, 5);
           boxW(K.gran, (a + b) / 2, y0 + 0.24, zf + 0.05, b - a, 0.48, 0.1, 63 & ~34);
           for (const px of [xs(6.36), xs(11.68)]) { boxW(K.clad, px, 2.1, zf + 0.09, 0.56, 4.5, 0.18, 1 | 4 | 8); boxW(K.gran, px, y0 + 0.32, zf + 0.12, 0.66, 0.64, 0.26, 63 & ~34); boxW(K.trim, px, 3.86, zf + 0.13, 0.7, 0.14, 0.28, 63 & ~2);

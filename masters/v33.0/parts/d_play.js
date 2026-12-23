@@ -13,7 +13,10 @@
     const pileLive = () => decOpen && phase === 'ask';
     function pileDist() { return Math.hypot(yaw.position.x - PILE_POS.x, yaw.position.z - PILE_POS.z); }
     function pileScreen() { camera.updateMatrixWorld(); return _ndc.set(PILE_POS.x, PILE_POS.y + 1.5, PILE_POS.z).project(camera); }
-    function pileInView() { if (!pileLive()) return false; const n = pileScreen(); return n.z < 1 && Math.abs(n.x) < 1.1 && Math.abs(n.y) < 1.1; }
+    /* (23 Dec 2026, R125's debug: STEPPED BACK FROM, THE QUESTION COULD NOT BE FOUND AGAIN. Its anchor is the very spot he is rooted on, so its mark stood under his own feet, in no picture whichever way
+       he looked: no badge, no order, E did nothing, and on a desktop, whose click under the pointer's lock presses only what the reticle is on, nothing was left but Esc. The question is his, not a thing
+       across the room: while it stands, it is there to be answered) */
+    function pileInView() { return pileLive(); }
     function pointerHitsPile() { return pileLive() && pileDist() < INTERACT_R; }
     function interactPile() { if (!pileLive() || getState() !== 'play') return false; openDecision(); return true; }
 
@@ -76,6 +79,7 @@
       const geos = new Set(), ms = new Set();
       world.traverse(o => {
         if (o.geometry) geos.add(o.geometry);
+        if (o.isSkinnedMesh && o.skeleton) o.skeleton.dispose();                 // (each body's bones ride on a picture of their own)
         if (o.material) for (const m of (Array.isArray(o.material) ? o.material : [o.material])) ms.add(m);
       });
       scene.remove(world);

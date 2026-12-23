@@ -8696,7 +8696,7 @@ function evResolve(extra) {
   /* v33.0 (R99 of episode 5 chapter 5: "There should be visual and audio feedback when tapping the quick actions successfully or failing to click on it,
      right now there is zero feedback"): a quick moment (the timed kind's `ring`) answers for itself (evQuickEcho, below) */
   if (e.kind === 'timed' && e.o.ring) { if (!r.aborted && !r.skipped) evQuickEcho(r.ok, r.early, e.o); }
-  else if (!r.aborted && !r.skipped) snd(r.ok ? 'uiconfirm' : 'uiclick', r.ok ? 0.5 : 0.25);
+  else if (!r.aborted && !r.skipped && !(e.kind === 'echo' && !e.ecN)) snd(r.ok ? 'uiconfirm' : 'uiclick', r.ok ? 0.5 : 0.25);   // (a round of ANSWER IT with no knocks was never played: no chime)
   /* v24.5 (L2-2/L4-1): the chapter's answer — its bookmark, its note — comes in this promise's callback, a microtask after
      the frame, and the frame's autosave runs before it with the event already cleared: a save there held the minigame's
      payments under the old bookmark, and a Continue paid them again (the storm). The ledger's and the chooser's guard */
@@ -8999,15 +8999,37 @@ function evRelease(pid, ts, cancel) {
   if (e.kind === 'craft') evCraftRelease(e);              // v23.0
   if (e.kind === 'surface') e.sy = undefined;
   if (e.kind === 'gate') e.gy = undefined;
+  /* (23 Dec 2026, R125's debug; episode 5 chapter 2's R122: "Its extremely likely for mobile players to keep switching apps") A FINGER
+     THE SYSTEM TOOK out of DON'T MOVE, a call or another app, is no flinch of his: it is asked for again, with the whole of its
+     grace, where it was charged ten and cracked the glass */
+  if (e.kind === 'hold' && e.o.ring && cancel) { e.downAt = -1; e.graceAt = e.t; e.stX = e.stY = undefined; e.seat = false; return; }
   if (e.kind === 'hold' && e.t < e.o.secs) evResolve({ ok: false, score: 0 });
   if (e.kind === 'stabilise' && e.t < e.o.secs) evResolve({ ok: false, score: 0 });
+}
+/* (23 Dec 2026, R125's debug: DON'T MOVE, THE FINGER ALREADY DOWN. Its instructions say "Put a finger on the screen and hold the
+   phone perfectly still" over a START that is pressed as the finger comes DOWN; the hold opens a moment later and asked for a new
+   press, so whoever did as he was told and kept that finger where it was, was never seen: a flinch 2.5 seconds later, 10 of his
+   sanity, and again at the next. What is still down 0.6 s after the hold opened (longer than any tap on START) is the hold: a
+   finger, Space, or the mouse's button. Only the hold with a ring; every other hold as it was) */
+function evHoldOver(e) {
+  let q = null; for (const [id, v] of heldPtrs) if (v.type !== 'mouse') { q = [id, v]; break; }
+  if (q) evPress(q[1].x, q[1].y, q[0], undefined, q[1].type);
+  else if (mousePrimaryDown || heldKeys.has('Space') || heldKeys.has('KeyE') || heldKeys.has('Enter')) evPress(innerWidth / 2, innerHeight / 2);
+  else return;
+  e.seat = true;
 }
 function evMove(x, y, pid, ts) {
   const e = ev; if (!e || !e.down) return;
   // v22.0: and its moves are that finger's (a second thumb's alternated with the first and jumped the mark)
   if (oneFinger(e) && e.pid !== undefined && pid !== undefined && pid !== e.pid) return;
-  e.drift = Math.max(e.drift, Math.hypot(x - e.downX, y - e.downY));
-  if (e.kind === 'hold' && e.o.ring) { e.hx = x - e.downX; e.hy = y - e.downY; }   // v33.0: DON'T MOVE's dot follows the finger
+  /* (23 Dec 2026, R125's debug: AND WHERE STILL IS. Held by a key, the hold was laid at the screen's middle, and the MOUSE's drift
+     was read from there: "Hold Space. Don't move the mouse." was lost to the first pixel a resting hand gave it, hundreds of
+     pixels from the middle. A hold with no place of its own, a key's, or a finger's kept down from START, is still from where
+     its first move finds it) */
+  if (e.kind === 'hold' && e.o.ring && (e.pid === undefined || e.seat) && e.stX === undefined) { e.stX = x; e.stY = y; }
+  const x0 = e.stX ?? e.downX, y0 = e.stY ?? e.downY;
+  e.drift = Math.max(e.drift, Math.hypot(x - x0, y - y0));
+  if (e.kind === 'hold' && e.o.ring) { e.hx = x - x0; e.hy = y - y0; }   // v33.0: DON'T MOVE's dot follows the finger
   if (e.kind === 'match') { e.lastX = x; e.lastY = y; if (e.drag) { evDragTo(x, y); evMatchHover(x, y); } }
   /* v23.0: a hands-on step reads the drag round its prop; the surface rises with a drag UP (never pushed down by one) */
   if (e.kind === 'craft' && e.started && !e.briefing) evCraftMove(e, x, y, ts);
@@ -9404,6 +9426,10 @@ function evPickAt(e, x, y) {
 }
 function evPickChoose(e, i, timed) {
   if (!e || e.kind !== 'pick' || e.pk >= 0) return;
+  /* (23 Dec 2026, R125's debug: `guard`, opt-in seconds, as the decision's own window has 340 ms: a choice that opens by itself
+     while he walks along a wall on A and D, or drags to look with the thumb that rests where an answer comes up, was answered by
+     that press before a word of it was read. Absent, exactly as it was) */
+  if (!timed && e.t < (+e.o.guard || 0)) return;
   e.pk = i; e.pkAt = e.t; e.pkTimed = !!timed;
   const el = $('evPick');
   if (el) { el.classList.add('done'); el.classList.toggle('timed', !!timed);
@@ -10906,7 +10932,8 @@ function evFrame(dt, dLookX, dLookY) {
       break;
     case 'hold':
       if (o.ring) evStillFrame(e, o);                    // v33.0: DON'T MOVE's ring round the finger
-      if (!e.down) { if (e.t > o.grace && e.downAt < 0) evResolve({ ok: false, score: 0 }); break; }
+      if (o.ring && !e.down && e.downAt < 0 && e.t >= 0.6) evHoldOver(e);
+      if (!e.down) { if (e.t > o.grace + (e.graceAt || 0) && e.downAt < 0) evResolve({ ok: false, score: 0 }); break; }
       if (bar) bar.style.width = (100 * Math.min(1, (e.t - e.downAt) / o.secs)).toFixed(1) + '%';
       { const mo = o.motion ? motionJudge(e, o) : null;   // (v33.0, seam 97: null, the finger's drift judges as always)
         if (mo === true || (mo === null && (e.drift > o.drift || e.look > o.lookTol))) evResolve({ ok: false, score: 0 });

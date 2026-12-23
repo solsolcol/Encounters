@@ -188,7 +188,7 @@
     function lifeThings() {
       { const [c, x] = wCanvas(64, 64), gr = x.createRadialGradient(32, 32, 2, 32, 32, 32); gr.addColorStop(0, 'rgba(0,0,0,0.85)'); gr.addColorStop(0.55, 'rgba(0,0,0,0.45)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
         const g = new THREE.PlaneGeometry(1, 1); g.rotateX(-Math.PI / 2); owned.push(g); const m = B({ map: tex(done(THREE, c, false)), transparent: true, opacity: 0.62, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
-        const im = new THREE.InstancedMesh(g, m, 48); im.name = 'the dark under the street\'s people'; im.frustumCulled = false; im.count = 0; im.renderOrder = 1; im.visible = false; im.userData = { max: 48, m: new THREE.Matrix4() }; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); gL.add(im); PPL55.shade = im; }
+        const im = new THREE.InstancedMesh(g, m, 48); im.name = 'the dark under the street\'s people'; im.frustumCulled = false; im.count = 0; im.renderOrder = 1; im.visible = false; im.userData = { max: 48, m: new THREE.Matrix4() }; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); gL.add(im); owned.push(im); PPL55.shade = im; }
       const F = ST.road[1], N = ST.drive[1], y = GY_DRIVE;
       /* (the far rain tree's plain-coloured crown read as a ball on a stick at this size: these are the game's own leafed tree, `tree4`, its bark and its leaves photographs, twigs breaking its outline, and a third
          of the triangles. Each stands by the kerb so its crown clears the fronts' awnings, no two of one height or turn) */

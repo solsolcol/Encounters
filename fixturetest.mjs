@@ -3375,6 +3375,13 @@ K.rhythmAbsent = await p.evaluate(() => { const el = document.getElementById('ev
       && await p.evaluate(() => window.__chooseR.kind === 'pick' && window.__chooseR.pick === 1 && window.__chooseR.timed === true);
     await until(() => window.__enc.kit.getFade() < 0.02, 30000).catch(() => {});
   }
+  /* (R125's debug: `guard`, opt-in: a press in its first moment answers nothing, the same press after it does; absent, pickTap and pickKey above answer at once, as they always did) */
+  let g0 = null;
+  r = await runEvent({ kind: 'pick', options: ['Left', 'Right'], quiet: 1, secs: 8, guard: 0.6 }, async () => {
+    await untilT(0.05); await p.keyboard.press('a'); g0 = await p.evaluate(() => { const d = window.__enc.kitDebug().event; return d ? { t: d.t, pk: d.pk } : null; });
+    await untilT(0.8); await p.keyboard.press('a'); await untilEv(evGone, null, 20000); });
+  K.pickGuard = !!g0 && (g0.t >= 0.6 || g0.pk === -1) && r.kind === 'pick' && r.pick === 0 && r.timed === false;
+  if (!K.pickGuard) console.log('pick, its guard', JSON.stringify({ g0, r }));
   if (!(K.pickAbsent && K.pickTap && K.pickKey && K.pickTimesOut && K.pickGoneAfter && K.pickInFilm)) console.log('pick runs', JSON.stringify({ pk, pkSpace, r }));
   /* v33.0 (the ninety-sixth seam; R33 of episode 5 chapter 5, the AAA pass's C4: "a quick moment slows the world"): a moment in a
      film that asks `slow: { k, w }` lets the film run on at k of the wall's pace while it is open, to w past the moment and no
@@ -3560,6 +3567,29 @@ K.rhythmAbsent = await p.evaluate(() => { const el = document.getElementById('ev
   });
   K.stillOneFinger = r.kind === 'hold' && r.ok === true;
   if (!K.stillOneFinger) console.log('still, a second finger', JSON.stringify(r));
+  /* (R125's debug, 23 Dec 2026: FOUR MORE WAYS A PLAYER WHO DID AS HE WAS TOLD WAS CHARGED WITH A FLINCH. The finger that pressed START, kept down as its words say, is the hold; Space held with a hand resting
+     on the mouse is still from where the mouse's first move finds it, and lost only to a real push; a finger the system takes, a call or another app, is asked for again. And a tap on START, lifted, is no hold) */
+  await ptr('pointerdown', 300, 300, { id: 76 });
+  r = await runEvent({ kind: 'hold', ring: true, secs: 1.2, grace: 2.5, drift: 8 }, async () => { await untilEv(evGone, null, 30000); });
+  await ptr('pointerup', 300, 300, { id: 76 });
+  K.stillKeptDown = r.kind === 'hold' && r.ok === true;
+  const r76 = r;
+  r = await runEvent({ kind: 'hold', ring: true, secs: 1.6, grace: 5, drift: 8 }, async () => {
+    await untilT(0.1); await p.keyboard.down('Space'); await untilT(0.4); await ptr('pointermove', 700, 200, { id: 1, pt: 'mouse' }); await settle(); await ptr('pointermove', 702, 201, { id: 1, pt: 'mouse' });
+    await untilEv(evGone, null, 30000); await p.keyboard.up('Space'); });
+  K.stillKeyMouse = r.kind === 'hold' && r.ok === true;
+  const r77 = r;
+  r = await runEvent({ kind: 'hold', ring: true, secs: 6, grace: 5, drift: 8 }, async () => {
+    await untilT(0.1); await p.keyboard.down('Space'); await untilT(0.4); await ptr('pointermove', 700, 200, { id: 1, pt: 'mouse' }); await settle(); await ptr('pointermove', 740, 230, { id: 1, pt: 'mouse' });
+    await untilEv(evGone, null, 30000); await p.keyboard.up('Space'); });
+  K.stillKeyPushed = r.ok === false;
+  let live = null;
+  r = await runEvent({ kind: 'hold', ring: true, secs: 1.4, grace: 5, drift: 8 }, async () => {
+    await untilT(0.1); await ptr('pointerdown', 300, 300, { id: 78 }); await untilT(0.5); await ptr('pointercancel', 300, 300, { id: 78 }); await untilT(0.8);
+    live = await p.evaluate(() => { const d = window.__enc.kitDebug().event; return !!d && d.kind === 'hold' && !d.down; });
+    await ptr('pointerdown', 340, 320, { id: 79 }); await untilEv(evGone, null, 30000); await ptr('pointerup', 340, 320, { id: 79 }); });
+  K.stillTakenAway = live === true && r.kind === 'hold' && r.ok === true;
+  if (!(K.stillKeptDown && K.stillKeyMouse && K.stillKeyPushed && K.stillTakenAway)) console.log('still, as he was told', JSON.stringify({ r76, r77, live, r }));
   K.stillGoneAfter = await p.evaluate(() => document.getElementById('evStill').classList.contains('hide') && !document.getElementById('event').classList.contains('still'));
   if (!(K.stillAbsent && K.stillShown && K.stillHeld && K.stillFlinch && K.stillGoneAfter)) console.log('still runs', JSON.stringify({ st0, st1, st2, r }));
   /* v33.0 · THE MOTH (the ninety-second seam): absent, nothing drawn; called, its lamp up, the sheet's words beside it and

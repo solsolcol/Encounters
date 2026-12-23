@@ -189,7 +189,7 @@
       for (const key in by) { const L = by[key]; if (!have(key)) { waiting.add(key); continue; }
         parseOnce(key).then(({ scene: src }) => { if (!alive) return; src.updateMatrixWorld(true); let far = null; src.traverse(o => { if (o.isMesh && /_far$/.test(o.name)) far = o; }); if (!far) return;
           const mat = far.material.clone(); mats.push(mat); bronzeLift({ material: mat }); const im = new THREE.InstancedMesh(far.geometry, mat, L.length); im.name = "the traffic's " + key.slice(3) + ', seen from a room'; im.visible = upW != null; im.frustumCulled = false; im.castShadow = im.receiveShadow = false;
-          im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); parent.add(im); owned.push(im); UPONLY.push(im); CARS55.sets.push({ im, cars: L, base: far.matrixWorld.clone() }); }); }
+          im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); parent.add(im); owned.push(im); UPONLY.push(im); CARS55.sets.push({ im, cars: L, base: far.matrixWorld.clone() }); }).catch(err => { console.warn(key + ' failed to load', err); if (ctx.loadFail) ctx.loadFail(key, err); }); }
     }
     /* THE LOT: called once by the city's block (b_world.js), after the blocks stand; `standing` the lists of what stands already */
     function aboveBuild(standing) {
