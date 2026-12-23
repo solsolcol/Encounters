@@ -138,5 +138,8 @@
     for (let k = FPS; k < R.length; k += Math.round(FPS / 5)) { const a = R[k - FPS].P[w], c = R[k].P[w]; if (!a || !c || R[k].cab || R[k - FPS].cab) continue; let cutIn = false, lo = 9, hi = -9; const mx = c.g[0] - a.g[0], mz = c.g[1] - a.g[1], m = Math.hypot(mx, mz); if (m < 0.35) continue; for (let j = k - FPS; j <= k; j++) { const o = R[j].P[w]; if (R[j].cut || !o || !o.footL || !o.footR) { cutIn = true; break; } const s = ((o.footL[0] - o.footR[0]) * mx + (o.footL[2] - o.footR[2]) * mz) / m; lo = Math.min(lo, s); hi = Math.max(hi, s); } if (!cutIn && hi - lo < Math.min(0.26, 0.38 * m)) fault('glide', w, R[k].t, m, 'metres gone in a second, the feet ' + (hi - lo).toFixed(2) + ' m apart at most'); } }
   if (X.end) X.end();
   { const cp = camera.position, cr = camera.rotation, off = cp.length() + Math.abs(cr.x) + Math.abs(cr.y); if (off > 1e-4) fault('left', 'the camera', END, off, 'off its mount as the film ended: ' + [cp.x, cp.y, cp.z, cr.x, cr.y].map(q => +q.toFixed(3)).join(', ')); camera.position.set(0, 0, 0); }
-  return JSON.stringify({ film: NAME, secs: +END.toFixed(1), frames: R.length, ms: Math.round((performance.now() - t00) / R.length * 10) / 10, faults: F });
+  /* (R153, 23 Dec 2026) WHERE THE LENS IS, every `OPT.lens`th step: [t, x, y, z] in the world, asked for by LENS=<file> (filmcheck.mjs), so a thing put into a
+     place a film crosses is put clear of the lens's own way instead of being found in front of it afterwards */
+  const lens = OPT.lens ? LK.map((q, k) => [R[k].t, q[0], q[1], q[2]].map(v => +v.toFixed(3))).filter((q, k) => k % OPT.lens === 0 || R[k].cut) : undefined;
+  return JSON.stringify({ film: NAME, secs: +END.toFixed(1), frames: R.length, ms: Math.round((performance.now() - t00) / R.length * 10) / 10, faults: F, lens });
 }

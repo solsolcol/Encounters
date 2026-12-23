@@ -23,18 +23,22 @@ await p.evaluate(() => { const E = window.__enc; if (E.setMuted) E.setMuted(true
 await p.waitForFunction(() => window.__enc.getState() === 'cine' && typeof window.__labEval === 'function', null, { timeout: 600000, polling: 300 });
 await p.evaluate(() => { const E = window.__enc; if (E.cineSeek) E.cineSeek(12.5); });       // (a seek holds the film where it is: nothing of the engine's poses the people while they are measured)
 await new Promise(r => setTimeout(r, 1500)); log('the chapter is open: ' + asset + ' ' + sha.slice(0, 12));
-const call = (name) => p.evaluate(({ fn, name }) => window.__labEval('(' + fn + ')(' + JSON.stringify(name) + ', {})'), { fn, name });
+/* LENS=<file>: every film's lens track written there as { film: [[t, x, y, z], ...] } (every sixth step and each cut): such a run only measures, it passes nothing */
+const LENS = process.env.LENS || '', lensOut = {};
+const call = (name) => p.evaluate(({ fn, name, opt }) => window.__labEval('(' + fn + ')(' + JSON.stringify(name) + ', ' + opt + ')'), { fn, name, opt: LENS ? '{ lens: 6 }' : '{}' });
 const films = ONLY.length ? ONLY : JSON.parse(await call('')), out = { chapter: CH, asset, sha1: sha, at: new Date().toISOString(), films: {} }; let fresh = 0, known = 0, meant = 0, dnf = 0; const now = [];
 for (const f of films) {
   let d; try { d = JSON.parse(await Promise.race([call(f), new Promise((_, rej) => setTimeout(() => rej(new Error('did not finish in 120 s')), 120000))])); } catch (e) { dnf++; log(f.padEnd(9), 'DID NOT FINISH:', String(e.message).slice(0, 160)); out.films[f] = { error: String(e.message).slice(0, 300) }; continue; }
   const rows = d.faults.map(q => { const a = ALLOW.find(e => covers(e, f, q)), k = !a && BASE.find(e => covers(e, f, q)); if (a) meant++; else if (k) known++; else fresh++; now.push(Object.assign({ film: f }, q)); return Object.assign({ state: a ? 'meant' : k ? 'known' : 'NEW' }, q); });
+  if (LENS && d.lens) lensOut[f] = d.lens;
   out.films[f] = { secs: d.secs, frames: d.frames, faults: rows }; log(f.padEnd(9), (d.secs + ' s').padStart(8), String(d.frames).padStart(5) + ' frames', rows.filter(r => r.state === 'NEW').length + ' new,', rows.filter(r => r.state === 'known').length + ' known,', rows.filter(r => r.state === 'meant').length + ' meant');
   for (const r of rows) if (r.state !== 'meant') console.log('        ' + r.state.padEnd(6) + r.kind.padEnd(6) + r.who.padEnd(17) + (r.t0.toFixed(2) + ' to ' + r.t1.toFixed(2)).padEnd(18) + ('x' + r.n).padEnd(6) + 'worst ' + String(r.worst).padEnd(9) + r.note.slice(0, 80));
 }
 await b.close();
 if (REBASE && !ONLY.length) { const keep = now.filter(q => !ALLOW.some(e => covers(e, q.film, q))); fs.writeFileSync(path.join(HERE, 'baseline.json'), JSON.stringify({ about: 'faults known when the check was laid on this build, each to be mended: this list may only shrink', at: out.at, sha1: sha, faults: keep }, null, 1) + '\n'); log('BASELINE WRITTEN AGAIN: ' + keep.length + ' known faults (was ' + BASE.length + ')'); known += fresh; fresh = 0; }
-out.new = fresh; out.known = known; out.meant = meant; out.dnf = dnf; out.errors = errs; fs.writeFileSync(path.join(HERE, 'last.json'), JSON.stringify(out, null, 1) + '\n');
-const ok = !fresh && !dnf && !errs && !ONLY.length;
+out.new = fresh; out.known = known; out.meant = meant; out.dnf = dnf; out.errors = errs; if (!LENS) fs.writeFileSync(path.join(HERE, 'last.json'), JSON.stringify(out, null, 1) + '\n');
+if (LENS) { fs.writeFileSync(LENS, JSON.stringify(lensOut) + '\n'); log('the lens tracks of ' + Object.keys(lensOut).length + ' films written to ' + LENS); }
+const ok = !fresh && !dnf && !errs && !ONLY.length && !LENS;
 if (ok) fs.writeFileSync(path.join(HERE, 'pass.json'), JSON.stringify({ chapter: CH, asset, sha1: sha, at: out.at, films: films.length, known, meant }, null, 1) + '\n');
 log(ok ? 'PASSED: ' + films.length + ' films, no new fault (' + known + ' known, ' + meant + ' meant); pass.json written for ' + sha.slice(0, 12) : 'NOT PASSED: ' + fresh + ' new, ' + dnf + ' did not finish, ' + errs + ' page errors' + (ONLY.length ? ' (a run of some films never passes a build)' : ''));
 process.exit(fresh || dnf || errs ? 1 : 0);
