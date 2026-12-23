@@ -433,6 +433,12 @@
     const glowTex = (() => { const [c, x] = wCanvas(64, 64);
       const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.18, 'rgba(255,255,255,0.7)'); g.addColorStop(1, 'rgba(255,255,255,0)');
       x.fillStyle = g; x.fillRect(0, 0, 64, 64); return tex(done(THREE, c, false)); })();
+    /* (R153's review, 23 Dec 2026) A STREET LAMP'S HALO in the night's haze: a small bright heart, then a fall that has come to nothing well before the picture's own rim. On glowTex, a straight
+       slope to its rim, every lamp of the street stood in a grey disc with an edge. Its last step is broken up with a seeded noise: eight bits of so soft a slope show as rings */
+    const haloTex = (() => { const N = 128, [c, x] = wCanvas(N, N), im = x.createImageData(N, N), R = rng(55610 + 7);
+      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const r = Math.min(1, Math.hypot(i + 0.5 - N / 2, j + 0.5 - N / 2) / (N / 2)), k = 0.78 * Math.exp(-r * r / 0.0068) + 0.30 * Math.exp(-r / 0.135), e = 1 - r;
+          const o = (j * N + i) * 4; im.data[o] = im.data[o + 1] = im.data[o + 2] = 255; im.data[o + 3] = Math.max(0, Math.min(255, 255 * k * Math.min(1, e * e * 6) + R() - 0.5)); }
+      x.putImageData(im, 0, 0); return tex(done(THREE, c, false)); })();
 
     /* brushed steel: fine vertical strokes, a soft sheen across it, a few fingerprints at hand height */
     function wBrushed(seed, base = 168) {
@@ -1044,8 +1050,8 @@
       q.renderOrder = 2; (o.parent || sideOf(x)).add(q);
       const rec = { q, m, o0: opacity, look: o.look || null, rlIn: rlPlaceOf(x, z, o.look) }; pools.push(rec); return rec;
     }
-    function glow(x, y, z, s, color, opacity, look = null, parent = null) {
-      const m = new THREE.SpriteMaterial({ map: glowTex, color, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending });
+    function glow(x, y, z, s, color, opacity, look = null, parent = null, map = glowTex) {
+      const m = new THREE.SpriteMaterial({ map, color, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending });
       mats.push(m); const sp = new THREE.Sprite(m); sp.position.set(x, y, z); sp.scale.set(s, s, 1); (parent || sideOf(x)).add(sp);
       const rec = { q: sp, m, o0: opacity, look }; pools.push(rec); return rec;
     }
@@ -3341,7 +3347,7 @@
         bar(mGalv, [x, 8.95, pz + dz * 0.9], [x, 9.1, hz], 0.045, 8);
         rbox(mGalv, x, 9.06, hz + dz * 0.15, 0.28, 0.12, 0.62, 0.03);
         boxW(mSodium, x, 8.995, hz + dz * 0.18, 0.2, 0.004, 0.44, 32);
-        glow(x, 8.9, hz + dz * 0.18, 1.6, 0xffa850, 0.55, 'street', gL); LAMPS55.push([x, 8.9, hz + dz * 0.18]);
+        glow(x, 8.9, hz + dz * 0.18, 4.2, 0xff9440, 0.62, 'street', gL, haloTex); LAMPS55.push([x, 8.9, hz + dz * 0.18]);
         wetSrc(x, 8.9, hz + dz * 0.18, 1.25, 0xffa850, 0.62);
         const k = lp.length / 3, hw = 4.2, cz = hz + dz * 0.6, y = GY_ROAD + 0.008;
         lp.push(x - hw, y, cz + hw, x + hw, y, cz + hw, x + hw, y, cz - hw, x - hw, y, cz - hw); lu.push(0, 0, 1, 0, 1, 1, 0, 1); li.push(k, k + 1, k + 2, k, k + 2, k + 3);
