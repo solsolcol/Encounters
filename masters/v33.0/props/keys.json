@@ -220,5 +220,41 @@
   "key": "w55motoup",
   "file": "w55motoup.glb",
   "note": "the parked motorbike seen from a room, 1,482 triangles (tools/farbody.cjs assets/e4moto.glb <out> 1500 0.12 --smooth)"
+ },
+ {
+  "group": "the breakfast table's own copies, their sheets at the size they are seen at (23 Dec 2026, R157; tools/texfit.mjs)",
+  "key": "w55bistro",
+  "file": "w55bistro.glb",
+  "note": "e5c2's bentwood bistro chair (w52chair, v30.0), two at each breakfast table; its shine at 512"
+ },
+ {
+  "group": "the breakfast table's own copies, their sheets at the size they are seen at (23 Dec 2026, R157; tools/texfit.mjs)",
+  "key": "w55dish",
+  "file": "w55dish.glb",
+  "note": "e5c1's white porcelain plate (w51plate, v29.0), a breakfast plate's size; its relief at 512, its shine at 256"
+ },
+ {
+  "group": "the breakfast table's own copies, their sheets at the size they are seen at (23 Dec 2026, R157; tools/texfit.mjs)",
+  "key": "w55saucer",
+  "file": "w55saucer.glb",
+  "note": "e5c2's saucer and spoon (w52saucer, v30.0); its relief at 512, its shine at 256"
+ },
+ {
+  "group": "the breakfast table's own copies, their sheets at the size they are seen at (23 Dec 2026, R157; tools/texfit.mjs)",
+  "key": "w55kopi",
+  "file": "w55kopi.glb",
+  "note": "e5c2's cup of coffee (w52kopi, v30.0); its relief at 512, its shine at 256"
+ },
+ {
+  "group": "the breakfast table's own copies, their sheets at the size they are seen at (23 Dec 2026, R157; tools/texfit.mjs)",
+  "key": "w55napkin",
+  "file": "w55napkin.glb",
+  "note": "e5c2's folded paper napkin (w52napkin, v30.0); 512, its shine at 256"
+ },
+ {
+  "group": "the breakfast table's own copies, their sheets at the size they are seen at (23 Dec 2026, R157; tools/texfit.mjs)",
+  "key": "w55handset",
+  "file": "w55handset.glb",
+  "note": "e4c2's phone, his own (e4phone, v25.5), face up on his table; its shine at 256"
  }
 ]

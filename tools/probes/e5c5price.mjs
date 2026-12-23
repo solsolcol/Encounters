@@ -6,6 +6,7 @@
      ENC_DIST=<snapshot> CHROMIUM_PATH=/opt/pw-browsers/chromium [CHFILE=<an assembled chapter>] [NEW="<key>=<file>;..."] [SWAP=...] [T=<from>,<to>,<step>] [ONLY=film|rooms] [DESK=1]
        OUT=<dir> sh tools/bslot.sh node tools/probes/e5c5price.mjs
      node tools/probes/e5c5price.mjs --vs <A/moments.jsonl> <B/moments.jsonl>      two runs beside each other: worst, typical, and every moment that grew
+   LIST=1 also writes OUT/pictures.json: every picture held, its size, its bytes and the things that wear it (with ONLY=rooms, about two minutes)
    OUT/moments.jsonl one line a moment as it comes (a stopped run goes on from the next), OUT/summary.txt the worst and what is in them. */
 import fs from 'node:fs'; import path from 'node:path';
 const read = (f) => fs.readFileSync(f, 'utf8').trim().split('\n').filter(Boolean).map(l => JSON.parse(l));
@@ -34,6 +35,7 @@ await p.addInitScript(() => { /* the graphics memory held, by what is asked for 
   const G = window.__held = { tex: 0, buf: 0 }, P = window.WebGL2RenderingContext && WebGL2RenderingContext.prototype; if (!P) return; const tb = new WeakMap(), bb = new WeakMap();
   const BPP = { 0x8058: 4, 0x8C43: 4, 0x881A: 8, 0x8814: 16, 0x8C3A: 4, 0x8229: 1, 0x822B: 2, 0x822D: 2, 0x822E: 4, 0x822F: 4, 0x8230: 8 };
   const st = P.texStorage2D; P.texStorage2D = function (tg, lv, f, w, h) { const t = this.getParameter(tg === 0x8513 ? 0x8514 : 0x8069); if (t && BPP[f]) { let n = 0; for (let i = 0; i < lv; i++) n += Math.max(1, w >> i) * Math.max(1, h >> i); n *= BPP[f] * (tg === 0x8513 ? 6 : 1); G.tex += n - (tb.get(t) || 0); tb.set(t, n); } return st.apply(this, arguments); };
+  G.of = (t) => tb.get(t) || 0;
   const dt = P.deleteTexture; P.deleteTexture = function (t) { if (t && tb.has(t)) { G.tex -= tb.get(t); tb.delete(t); } return dt.apply(this, arguments); };
   const bd = P.bufferData; P.bufferData = function (tg, d) { const q = this.getParameter(tg === 0x8893 ? 0x8895 : 0x8894); const n = typeof d === 'number' ? d : (d && d.byteLength) || 0; if (q) { G.buf += n - (bb.get(q) || 0); bb.set(q, n); } return bd.apply(this, arguments); };
   const db = P.deleteBuffer; P.deleteBuffer = function (q) { if (q && bb.has(q)) { G.buf -= bb.get(q); bb.delete(q); } return db.apply(this, arguments); }; });
@@ -66,6 +68,13 @@ if (ONLY !== 'film') { /* the rooms' windows as he can stand at them, a phone's 
   await p.evaluate(() => window.__labEval(`(()=>{ if(!window.F1E0){ window.F1E0=f1Eased; f1Eased=(t,keys)=>{ window.F1E0(t,keys); const V=window.VIEW; if(!V) return; const e=new THREE.Vector3(...V.e), d=new THREE.Vector3(...V.l).sub(e); yaw.position.copy(e); yaw.rotation.y=Math.atan2(-d.x,-d.z); pitch.rotation.x=Math.atan2(d.y,Math.hypot(d.x,d.z)); camera.rotation.set(0,0,0); camera.fov=V.f; camera.updateProjectionMatrix(); if (kit && kit.focus) kit.focus(null,{secs:0}); }; } return 'ok'; })()`));
   for (const [id, e, l] of [['r914-out', [5, 1.62, -25.7], [40, -8, -25.7]], ['r914-along', [7.3, 1.62, -25.7], [34, -9, 50]], ['r914-down', [7.5, 1.62, -25.7], [14, -30, -25.7]], ['r914-in', [6.9, 1.62, -25.7], [0, 1.2, -26]], ['r1203-out', [-5, 1.62, -84.7], [-40, -8, -84.7]], ['r1203-along', [-7.3, 1.62, -84.7], [-34, -9, -150]], ['r1203-down', [-7.5, 1.62, -84.7], [-14, -30, -84.7]]]) {
     if (had.has(id)) continue; await p.evaluate(([e, l]) => { window.VIEW = { e, l, f: 72 }; window.__labEval('flLast=0'); }, [e, l]); await p.evaluate(() => window.__price.at(43.02)); put(Object.assign({ id, kind: 'room' }, await p.evaluate(() => window.__price.at(43.0)))); } }
+if (process.env.LIST) { const P = await p.evaluate(() => { const E = window.__enc, R = E.renderer, seen = new Map(), H = window.__held;
+    const add = (t, nm, k) => { if (!t || !t.isTexture) return; const w = R.properties.get(t).__webglTexture; if (!w) return; const im = t.image || {}, e = seen.get(w) || { mb: +(H.of(w) / 1048576).toFixed(3), w: im.width || 0, h: im.height || 0, k, tn: t.name || '', by: {} }; e.by[nm] = (e.by[nm] || 0) + 1; seen.set(w, e); };
+    const roots = new Set(); let top = E.scene; while (top && top.parent) top = top.parent; roots.add(top); if (E.vmScene) roots.add(E.vmScene);
+    for (const r of roots) r.traverse(o => { const ms = Array.isArray(o.material) ? o.material : o.material ? [o.material] : []; if (!ms.length) return; const ch = []; let q = o; while (q) { if (q.name) ch.push(q.name); q = q.parent; } const nm = ch.slice(0, 3).join(' < ').slice(0, 110) || o.type;
+      for (const m of ms) { for (const k in m) if (m[k] && m[k].isTexture) add(m[k], nm, k); if (m.uniforms) for (const k in m.uniforms) add(m.uniforms[k] && m.uniforms[k].value, nm, 'u:' + k); } });
+    return { held: +(H.tex / 1048576).toFixed(1), list: [...seen.values()].map(e => ({ mb: e.mb, w: e.w, h: e.h, k: e.k, tn: e.tn, n: Object.keys(e.by).length, by: Object.keys(e.by).slice(0, 3) })).sort((a, b) => b.mb - a.mb) }; });
+  fs.writeFileSync(path.join(OUT, 'pictures.json'), JSON.stringify(P)); log('pictures:', P.list.length, 'named,', P.list.reduce((a, e) => a + e.mb, 0).toFixed(0), 'MB of', P.held, 'held'); }
 const M = read(FILE), L = [`${process.env.CHFILE || DIST}${DESK ? ', a desktop' : ', a phone'}; page errors ${errs}`, ...table('', M)];
 for (const k of ['film', 'room']) { const a = M.filter(m => m.kind === k).sort((x, y) => y.tris - x.tris); for (const m of a.slice(0, k === 'film' ? 4 : 2)) { L.push(`${m.id}: ${K(m.tris)} triangles in ${m.calls} calls; by target: ${m.tgt.map(([n, t, c]) => n + ' ' + K(t) + '/' + c).join(', ')}`); for (const [n, t, c] of m.top.slice(0, 16)) L.push('    ' + K(t).padStart(6) + ' in ' + String(c).padStart(3) + '  ' + n); } }
 L.push(`held at the end: pictures ${M[M.length - 1].heldTexMB} MB, shapes ${M[M.length - 1].heldBufMB} MB, ${M[M.length - 1].progs} programs, ${M[M.length - 1].texs} pictures, ${M[M.length - 1].geoms} shapes`);

@@ -228,7 +228,8 @@
       'w55city9', 'w55city12', 'w55signs', 'w55trolley', 'w55plant', 'w55painting', 'w55sofa', 'w55foodcart',
       'w55taxi', 'w55shopfronts', 'w55shopsigns', 'w55neon', 'w55plate', 'w55cab', 'w55tuk', 'w55bus', 'w55grill',
       'w55fruit', 'w55wires', 'w55trash', 'w55mstand', 'w55carup', 'w55suvup', 'w55cuts', 'w55road', 'w55shrine',
-      'w55busstop', 'w55bin', 'w55cartup', 'w55motoup',
+      'w55busstop', 'w55bin', 'w55cartup', 'w55motoup', 'w55bistro', 'w55dish', 'w55saucer', 'w55kopi', 'w55napkin',
+      'w55handset',
       /* <<< this chapter's own keys <<< */
     ],
     /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */

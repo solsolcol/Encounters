@@ -64,7 +64,13 @@ done
 # (R157, 23 Dec 2026: "do not cause sudden stutter, pauses or performance drops") THE SHEETS OF WHAT IS NEVER SEEN CLOSE, made the size they are seen at: every film stepped and each model's largest look
 # measured on a phone and a big screen (tools/probes/texseen.mjs), then each file against its full one there (texsame.mjs: the same picture). 100 MB of a phone's graphics memory.
 for k in w55shrine w55trash; do fit $k c=512 n=512 mr=512; done; for k in w55tuk w55mstand; do fit $k c=1024 n=512 mr=512; done
-node tools/texfit.mjs assets/w52bin.glb assets/w55bin.glb c=512 n=512 mr=512; node tools/texfit.mjs assets/w52busstop.glb assets/w55busstop.glb c=1024 n=1024 mr=1024      # (episode 5 chapter 2's own, this street's copies)
+node tools/texfit.mjs assets/w52bin.glb assets/w55bin.glb c=512 n=512 mr=512; node tools/texfit.mjs assets/w52busstop.glb assets/w55busstop.glb c=1024 n=512 mr=512      # (episode 5 chapter 2's own, this street's copies)
+# (the smallest set of sheets that still draws the same picture, each tried by texsame.mjs: the bus and the grill cart pass at none and keep theirs whole)
+fit w55wires c=1024 n=1024 mr=256; fit w55fruit c=1024 n=1024 mr=512
+# THE BREAKFAST TABLE'S THINGS are older chapters' own (three sheets of 1,024 each, 16 MB a saucer): this table's copies (their originals never touched)
+own() { a=$1; b=$2; shift 2; node tools/texfit.mjs assets/$a.glb assets/$b.glb "$@"; }
+own w52chair w55bistro c=1024 n=1024 mr=512; own w52napkin w55napkin c=512 n=512 mr=256; own e4phone w55handset c=1024 n=1024 mr=256
+for q in "w51plate w55dish" "w52saucer w55saucer" "w52kopi w55kopi"; do own $q c=1024 n=512 mr=256; done
 # THE TRAFFIC'S BODIES SEEN FROM THE ROOMS (R153, R137): the game's own far sedan and SUV (30,000 triangles each) cut to 898 and 893, their paint as vertex colours, no sheet
 node tools/farbody.cjs assets/e4sedanfar.glb assets/w55carup.glb 900 0.08 --smooth
 node tools/farbody.cjs assets/e4suvfar.glb assets/w55suvup.glb 900 0.08 --smooth

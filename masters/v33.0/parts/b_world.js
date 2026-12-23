@@ -62,12 +62,6 @@
     e4suvfar: 'e4c1 (v25.5): the night-traffic SUV, the black one crossing the porch\'s shot in the opening',
     /* (M7) the breakfast room dressed, ending D's last picture: the cafe's bentwood chairs, and his own phone, plate, cup,
        saucer and napkin on his table laid for one */
-    w52chair: 'e5c2 (v30.0): the cafe\'s bentwood bistro chair, two at each breakfast table',
-    w52kopi: 'e5c2 (v30.0): a cup of coffee on its saucer, at his place in the breakfast room',
-    w52saucer: 'e5c2 (v30.0): the cup\'s saucer and spoon',
-    w52napkin: 'e5c2 (v30.0): a folded paper napkin by his plate',
-    w51plate: 'e5c1 (v29.0): a white porcelain plate, made a breakfast plate\'s size',
-    e4phone: 'e4c2 (v25.5): his own phone, face up on his breakfast table as her message comes',
     /* (M7) the taxi's back seat in the opening: its two front seats, seen from behind (a car's seat, made at Meshy his way) */
     e4seat: 'e4c1 (v24.21): a car\'s front seat (Meshy his way), the Bangkok taxi\'s two front seats seen from its back seat',
     /* (M7) the taxi's driver, seen only from the back seat (the back of his head and a shoulder): the old man in glasses in
@@ -2437,8 +2431,8 @@
        (episode 2 chapter 2's, declared); and HIS TABLE laid for one: a plate, a cup of coffee on its saucer, a napkin, his
        phone face up (episode 4 chapter 2's, his own); the chair across from him empty, the morning street behind it */
     BREAKFAST.forEach(([tx, tz], i) => {
-      place('bkChair' + i + 'S', 'w52chair', tx, 0, tz - 0.58, 0, { parent: gLin, h: 0.86 });
-      place('bkChair' + i + 'N', 'w52chair', tx, 0, tz + 0.58, Math.PI, { parent: gLin, h: 0.86 }); });
+      place('bkChair' + i + 'S', 'w55bistro', tx, 0, tz - 0.58, 0, { parent: gLin, h: 0.86 });
+      place('bkChair' + i + 'N', 'w55bistro', tx, 0, tz + 0.58, Math.PI, { parent: gLin, h: 0.86 }); });
     { const cx = (BR.x0 + BR.x1) / 2, cz = BR.z0 + 0.42;
       rbox(mWood, cx, 0.44, cz, 4.4, 0.88, 0.62, 0.02); rbox(mStone, cx, 0.895, cz, 4.48, 0.03, 0.68, 0.01);
       solidXZ(cx - 2.24, cz - 0.34, cx + 2.24, cz + 0.34, 0.9);
@@ -2453,11 +2447,11 @@
     const bkScr = { m: null, k: 0 };
     function bkScreen(k) { bkScr.k = k; if (bkScr.m) { bkScr.m.visible = k > 0.005; bkScr.m.material.color.setScalar(Math.min(1, Math.max(0, k))); } }
     { const [tx, tz] = BKT, top = 0.752;
-      place('bkPlate', 'w51plate', tx, top, tz - 0.2, 0, { parent: gLin, h: 0.024, done: (m) => m.traverse(q => { if (q.isMesh) { q.material = [].concat(q.material).map(a => { const b = a.clone(); if (b.color) b.color.multiplyScalar(0.62); mats.push(b); return b; }); if (q.material.length === 1) q.material = q.material[0]; } }) });
-      place('bkSaucer', 'w52saucer', tx - 0.24, top, tz - 0.12, 0, { parent: gLin, h: 0.018 });
-      place('bkCup', 'w52kopi', tx - 0.24, top + 0.012, tz - 0.12, Math.PI * 0.3, { parent: gLin, h: 0.068 });
-      place('bkNapkin', 'w52napkin', tx + 0.24, top, tz - 0.2, 0.3 - Math.PI / 2, { parent: gLin, h: 0.004 });
-      place('bkPhone', 'e4phone', tx - 0.07, top, tz + 0.08, 0.12, { parent: gLin, done: (m, g) => {
+      place('bkPlate', 'w55dish', tx, top, tz - 0.2, 0, { parent: gLin, h: 0.024, done: (m) => m.traverse(q => { if (q.isMesh) { q.material = [].concat(q.material).map(a => { const b = a.clone(); if (b.color) b.color.multiplyScalar(0.62); mats.push(b); return b; }); if (q.material.length === 1) q.material = q.material[0]; } }) });
+      place('bkSaucer', 'w55saucer', tx - 0.24, top, tz - 0.12, 0, { parent: gLin, h: 0.018 });
+      place('bkCup', 'w55kopi', tx - 0.24, top + 0.012, tz - 0.12, Math.PI * 0.3, { parent: gLin, h: 0.068 });
+      place('bkNapkin', 'w55napkin', tx + 0.24, top, tz - 0.2, 0.3 - Math.PI / 2, { parent: gLin, h: 0.004 });
+      place('bkPhone', 'w55handset', tx - 0.07, top, tz + 0.08, 0.12, { parent: gLin, done: (m, g) => {
         g.updateWorldMatrix(true, true);
         const inv = new THREE.Matrix4().copy(g.matrixWorld).invert(), bb = new THREE.Box3(), mm = new THREE.Matrix4();
         m.traverse(q => { if (q.isMesh && q.geometry) { if (!q.geometry.boundingBox) q.geometry.computeBoundingBox();

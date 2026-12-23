@@ -442,7 +442,8 @@
       'w55city9', 'w55city12', 'w55signs', 'w55trolley', 'w55plant', 'w55painting', 'w55sofa', 'w55foodcart',
       'w55taxi', 'w55shopfronts', 'w55shopsigns', 'w55neon', 'w55plate', 'w55cab', 'w55tuk', 'w55bus', 'w55grill',
       'w55fruit', 'w55wires', 'w55trash', 'w55mstand', 'w55carup', 'w55suvup', 'w55cuts', 'w55road', 'w55shrine',
-      'w55busstop', 'w55bin', 'w55cartup', 'w55motoup',
+      'w55busstop', 'w55bin', 'w55cartup', 'w55motoup', 'w55bistro', 'w55dish', 'w55saucer', 'w55kopi', 'w55napkin',
+      'w55handset',
       /* <<< this chapter's own keys <<< */
     ],
     /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
@@ -803,12 +804,6 @@
     e4suvfar: 'e4c1 (v25.5): the night-traffic SUV, the black one crossing the porch\'s shot in the opening',
     /* (M7) the breakfast room dressed, ending D's last picture: the cafe's bentwood chairs, and his own phone, plate, cup,
        saucer and napkin on his table laid for one */
-    w52chair: 'e5c2 (v30.0): the cafe\'s bentwood bistro chair, two at each breakfast table',
-    w52kopi: 'e5c2 (v30.0): a cup of coffee on its saucer, at his place in the breakfast room',
-    w52saucer: 'e5c2 (v30.0): the cup\'s saucer and spoon',
-    w52napkin: 'e5c2 (v30.0): a folded paper napkin by his plate',
-    w51plate: 'e5c1 (v29.0): a white porcelain plate, made a breakfast plate\'s size',
-    e4phone: 'e4c2 (v25.5): his own phone, face up on his breakfast table as her message comes',
     /* (M7) the taxi's back seat in the opening: its two front seats, seen from behind (a car's seat, made at Meshy his way) */
     e4seat: 'e4c1 (v24.21): a car\'s front seat (Meshy his way), the Bangkok taxi\'s two front seats seen from its back seat',
     /* (M7) the taxi's driver, seen only from the back seat (the back of his head and a shoulder): the old man in glasses in
@@ -5821,8 +5816,8 @@
        (episode 2 chapter 2's, declared); and HIS TABLE laid for one: a plate, a cup of coffee on its saucer, a napkin, his
        phone face up (episode 4 chapter 2's, his own); the chair across from him empty, the morning street behind it */
     BREAKFAST.forEach(([tx, tz], i) => {
-      place('bkChair' + i + 'S', 'w52chair', tx, 0, tz - 0.58, 0, { parent: gLin, h: 0.86 });
-      place('bkChair' + i + 'N', 'w52chair', tx, 0, tz + 0.58, Math.PI, { parent: gLin, h: 0.86 }); });
+      place('bkChair' + i + 'S', 'w55bistro', tx, 0, tz - 0.58, 0, { parent: gLin, h: 0.86 });
+      place('bkChair' + i + 'N', 'w55bistro', tx, 0, tz + 0.58, Math.PI, { parent: gLin, h: 0.86 }); });
     { const cx = (BR.x0 + BR.x1) / 2, cz = BR.z0 + 0.42;
       rbox(mWood, cx, 0.44, cz, 4.4, 0.88, 0.62, 0.02); rbox(mStone, cx, 0.895, cz, 4.48, 0.03, 0.68, 0.01);
       solidXZ(cx - 2.24, cz - 0.34, cx + 2.24, cz + 0.34, 0.9);
@@ -5837,11 +5832,11 @@
     const bkScr = { m: null, k: 0 };
     function bkScreen(k) { bkScr.k = k; if (bkScr.m) { bkScr.m.visible = k > 0.005; bkScr.m.material.color.setScalar(Math.min(1, Math.max(0, k))); } }
     { const [tx, tz] = BKT, top = 0.752;
-      place('bkPlate', 'w51plate', tx, top, tz - 0.2, 0, { parent: gLin, h: 0.024, done: (m) => m.traverse(q => { if (q.isMesh) { q.material = [].concat(q.material).map(a => { const b = a.clone(); if (b.color) b.color.multiplyScalar(0.62); mats.push(b); return b; }); if (q.material.length === 1) q.material = q.material[0]; } }) });
-      place('bkSaucer', 'w52saucer', tx - 0.24, top, tz - 0.12, 0, { parent: gLin, h: 0.018 });
-      place('bkCup', 'w52kopi', tx - 0.24, top + 0.012, tz - 0.12, Math.PI * 0.3, { parent: gLin, h: 0.068 });
-      place('bkNapkin', 'w52napkin', tx + 0.24, top, tz - 0.2, 0.3 - Math.PI / 2, { parent: gLin, h: 0.004 });
-      place('bkPhone', 'e4phone', tx - 0.07, top, tz + 0.08, 0.12, { parent: gLin, done: (m, g) => {
+      place('bkPlate', 'w55dish', tx, top, tz - 0.2, 0, { parent: gLin, h: 0.024, done: (m) => m.traverse(q => { if (q.isMesh) { q.material = [].concat(q.material).map(a => { const b = a.clone(); if (b.color) b.color.multiplyScalar(0.62); mats.push(b); return b; }); if (q.material.length === 1) q.material = q.material[0]; } }) });
+      place('bkSaucer', 'w55saucer', tx - 0.24, top, tz - 0.12, 0, { parent: gLin, h: 0.018 });
+      place('bkCup', 'w55kopi', tx - 0.24, top + 0.012, tz - 0.12, Math.PI * 0.3, { parent: gLin, h: 0.068 });
+      place('bkNapkin', 'w55napkin', tx + 0.24, top, tz - 0.2, 0.3 - Math.PI / 2, { parent: gLin, h: 0.004 });
+      place('bkPhone', 'w55handset', tx - 0.07, top, tz + 0.08, 0.12, { parent: gLin, done: (m, g) => {
         g.updateWorldMatrix(true, true);
         const inv = new THREE.Matrix4().copy(g.matrixWorld).invert(), bb = new THREE.Box3(), mm = new THREE.Matrix4();
         m.traverse(q => { if (q.isMesh && q.geometry) { if (!q.geometry.boundingBox) q.geometry.computeBoundingBox();
@@ -13425,10 +13420,9 @@
       }
       /* ---------------------------------------------------------------- THE EXCHANGE. (a picture of him: `g` from inside the glass, by how near; the rest by name) */
       const G = isB ? [[20, 15], [17.5, 13], [15.5, 11.5], [13.5, 10], [12, 9]] : [[60, 44], [50, 37], [42, 31], [36, 27], [30, 22.5]];
-      const offHer = (f) => () => { const q = f(); return [q[0] + 0.041, q[1], q[2] - 0.058]; };      // (B, a phone, his face at its nearest: he a little to the left of the middle, and she, a step behind him, wholly out: a quarter of her face stood at the picture's edge)
+      const offHer = (f, n, e = 1) => () => { const q = f(), d = [0.212, 0.165, 0.127, 0.095, 0.066][n] * e; return [q[0] + 0.577 * d, q[1], q[2] - 0.817 * d]; };      // (B, a phone: he to the left, the dark of the wardrobe beside him, and she, a step behind him, wholly out: so long a lens laid her against his shoulder like a couple's portrait, or left her sleeve at the edge)
       const glassE = (n) => isB ? E6(5.60, 1.52, 0.14) : [E6(6.14, 1.53, 0.12), E6(6.02, 1.545, 0.26), E6(5.90, 1.56, 0.40), E6(5.74, 1.575, 0.60), E6(5.60, 1.585, 0.76)][n];
-      const fromGlass = (t0, t1, n) => isB && n < 3 ? shot(t0, t1, 'glass' + n, glassE(n), hisF, [n ? 22 : 24, G[n][1]], glassE(n), hisC, [n ? 21.5 : 23, G[n][1] * 0.88], { p: [null, E6(1.02, 1.49, 3.12), null, E6(1.02, 1.49, 3.12)] })
-        : shot(t0, t1, 'glass' + n, glassE(n), hisF, G[n], glassE(n), hisC, [G[n][0] * 0.88, G[n][1] * 0.88], isB ? { p: [null, offHer(hisF), null, offHer(hisC)] } : {});
+      const fromGlass = (t0, t1, n) => shot(t0, t1, 'glass' + n, glassE(n), hisF, G[n], glassE(n), hisC, [G[n][0] * 0.88, G[n][1] * 0.88], isB ? { p: [null, offHer(hisF, n), null, offHer(hisC, n, 0.8)] } : {});
       /* his own reflection speaking, himself at the picture's edge (B: the two of them at the door, from the room) */
       const own = (t0, t1, far) => isB ? shot(t0, t1, 'own', E6(2.62, 1.30, 1.80), E6(1.05, 1.35, 3.12), [56, 40], E6(2.56, 1.30, 1.84), E6(1.05, 1.36, 3.12), [55, 39], { focus: false })
         : shot(t0, t1, 'own', E6(far ? 6.22 : 6.40, 1.55, far ? 1.05 : 2.20), E6(5.60, 1.55, 0.02), [far ? 36 : 31, far ? 33 : 35], E6(far ? 6.12 : 6.34, 1.55, far ? 0.90 : 2.02), E6(5.62, 1.55, 0.02), [far ? 33 : 28, far ? 28.5 : 32], { focus: false, p: [null, E6(5.0, 1.48, -1.45), null, E6(5.0, 1.50, -1.45)] });      // (a phone: aimed at him in the glass, as deep behind it as he stands before it; at the glass's middle he was a small figure at its edge)
@@ -13533,8 +13527,8 @@
         const tu0 = Number.isFinite(T.zv55c3) ? Math.min(T.black - 4.0, T.zv55c3 + 3.4) : T.after + 4.2, tu1 = tu0 + 3.0;
         /* (FRAMES, 23 Dec 2026: from above and behind her the picture was a mass of black hair on a white shirt: nobody could tell it is a woman asleep. Her lids shut now (R128): from low in front,
            near, her bowed face, slowly nearer (never from the side, nor her lap: the take holds her forearms up off it); and its own cut to over her shoulder at the glass doors and the morning in them) */
-        const ASL = [CC[0], 0.99, CC[2] + 0.10], TOD = [LOB.x + 0.55, 1.42, WORLD.place.ST.porch + 0.5];
-        keys.push(...SH(T.after, tu0, 'after', eyeC(1.44, 0.58, 0.80), ASL, [40, 30], eyeC(1.26, 0.50, 0.78), ASL, [37, 28], { focus: false }),
+        const ASL = [CC[0], 1.05, CC[2] + 0.10], TOD = [LOB.x + 0.55, 1.42, WORLD.place.ST.porch + 0.5];
+        keys.push(...SH(T.after, tu0, 'after', eyeC(1.44, 0.58, 0.80), ASL, [34, 28], eyeC(1.26, 0.50, 0.78), ASL, [33, 26], { focus: false }),
                   ...SH(tu0, Math.max(T.end, tu1 + 0.1), 'dawn', eyeC(-1.00, 0.62, 1.42), TOD, [56, 44], eyeC(-0.92, 0.54, 1.45), [TOD[0], 1.48, TOD[2]], [53, 42], { focus: false })); }
       const zD = R12.P.z + doorZ(R12.bi, 12), E12 = (e, y, n) => [R12.X(e), y, R12.Z(n)], /* (22 Dec 2026, tools/filmcheck: his way in turned aside as soon as he was through the door, across the outer hand's width of its open leaf, which lies along the passage wall 0.93 m into the room: his side went through it for half a second, in A and in B. Straight on down the middle of the doorway until he is past it, then aside) */
       IN12 = [[R12.X(-0.62), zD], [R12.X(0.55), zD], [R12.X(1.25), zD - 0.30], [R12.X(2.2), R12.Z(2.86)], [R12.X(2.55), R12.Z(2.82)], [R12.X(4.1), R12.Z(2.70)], [R12.X(5.55), R12.Z(2.05)]], /* (between the open leaf on one side and the wardrobe's end on the other: 0.54 m of passage, down its middle) */ w12 = T.after + 1.25, e12 = w12 + walkSecs(IN12, 1.15), ryWin = toward({ x: R12.X(5.55), z: R12.Z(2.05) }, { x: R12.X(7.4), z: R12.Z(1.95) });

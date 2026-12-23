@@ -1166,6 +1166,13 @@ ASSETS = {
     'w55bin':       ('assets/w55bin.glb', True, False),     # e5c2's wheeled bin (v30.0) for this street's kerbs, its sheets at the size it is seen at, 512 (tools/texfit.mjs): never nearer than 19 m
     'w55cartup':    ('assets/w55cartup.glb', True, False),     # the noodle cart seen from a room, 894 triangles (tools/farbody.cjs assets/w55foodcart.glb <out> 900 0.12 --smooth)
     'w55motoup':    ('assets/w55motoup.glb', True, False),     # the parked motorbike seen from a room, 1,482 triangles (tools/farbody.cjs assets/e4moto.glb <out> 1500 0.12 --smooth)
+    # e5c5 (props): the breakfast table's own copies, their sheets at the size they are seen at (23 Dec 2026, R157; tools/texfit.mjs)
+    'w55bistro':    ('assets/w55bistro.glb', True, False),     # e5c2's bentwood bistro chair (w52chair, v30.0), two at each breakfast table; its shine at 512
+    'w55dish':      ('assets/w55dish.glb', True, False),     # e5c1's white porcelain plate (w51plate, v29.0), a breakfast plate's size; its relief at 512, its shine at 256
+    'w55saucer':    ('assets/w55saucer.glb', True, False),     # e5c2's saucer and spoon (w52saucer, v30.0); its relief at 512, its shine at 256
+    'w55kopi':      ('assets/w55kopi.glb', True, False),     # e5c2's cup of coffee (w52kopi, v30.0); its relief at 512, its shine at 256
+    'w55napkin':    ('assets/w55napkin.glb', True, False),     # e5c2's folded paper napkin (w52napkin, v30.0); 512, its shine at 256
+    'w55handset':   ('assets/w55handset.glb', True, False),     # e4c2's phone, his own (e4phone, v25.5), face up on his table; its shine at 256
     # <<< e5c5 keys: the rows end <<<
     'e4buddha':     ('assets/e4buddha.glb', True, False),     # e4c1 v24.14: Chad's seated Buddha — "Yoga - Buddha" by T.Koeniger (Sketchfab, CC-BY-4.0), 0.32 m, 112k -> 50k triangles, base colour JPEG 2048 (tools/prepstatic.mjs), on the altar's top tier
     # e3c2 v19.6: the evening chant's crowd is Chad's congregation — his four
@@ -1372,7 +1379,8 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            'w55kettle', 'w55city9', 'w55city12', 'w55signs', 'w55trolley', 'w55plant', 'w55painting', 'w55sofa',
            'w55foodcart', 'w55taxi', 'w55shopfronts', 'w55shopsigns', 'w55neon', 'w55plate', 'w55cab', 'w55tuk',
            'w55bus', 'w55grill', 'w55fruit', 'w55wires', 'w55trash', 'w55mstand', 'w55carup', 'w55suvup', 'w55cuts',
-           'w55road', 'w55shrine', 'w55busstop', 'w55bin', 'w55cartup', 'w55motoup',
+           'w55road', 'w55shrine', 'w55busstop', 'w55bin', 'w55cartup', 'w55motoup', 'w55bistro', 'w55dish',
+           'w55saucer', 'w55kopi', 'w55napkin', 'w55handset',
            # <<< e5c5 keys <<<
            }   # v16.6: episode 3's too — the single-file build carries episode 1 alone (and v24.0: episode 4's)
 HOSTED_ONLY |= E2_ONLY
