@@ -2,7 +2,7 @@
    cause sudden stutter, pauses or performance drops"). The chapter opened on a phone's page, the opening film held and stepped a second at a time, then the lens stood at the rooms'
    windows; for each moment, everything the engine hands to the graphics chip to draw ONE frame, every pass of it (the world, the wet road's mirror, the soft focus's depth, the
    look, his hands): triangles, draw calls, the pictures those draws read and their bytes, programs in all, and WHICH THINGS the triangles belong to. Counted at three's own door
-   (renderBufferDirect); nothing is really drawn (nodraw.mjs; DRAW=1 draws), so a run takes minutes and little memory on a box with no graphics chip, and no count depends on it.
+   (renderBufferDirect); nothing is really drawn (nodraw.mjs; DRAW=1 draws), so a run takes minutes and little memory on a box with no graphics chip, and no count depends on it. The page stands at the device's REAL pixels (a phone 2 a point): the lighter levels are chosen by them (b_world.js cutPick), and a run at a quarter of a pixel a point flattered them.
      ENC_DIST=<snapshot> CHROMIUM_PATH=/opt/pw-browsers/chromium [CHFILE=<an assembled chapter>] [NEW="<key>=<file>;..."] [SWAP=...] [T=<from>,<to>,<step>] [ONLY=film|rooms] [DESK=1]
        OUT=<dir> sh tools/bslot.sh node tools/probes/e5c5price.mjs
      node tools/probes/e5c5price.mjs --vs <A/moments.jsonl> <B/moments.jsonl>      two runs beside each other: worst, typical, and every moment that grew
@@ -24,7 +24,7 @@ if (process.argv[2] === '--vs') {
   process.exit(0);
 }
 const { chromium } = await import('playwright'), { LAUNCH, PAGE } = await import('../../testlib.mjs'), { swapAssets } = await import('./swap.mjs'), { newAssets } = await import('./newassets.mjs'), { routeChapter } = await import('./chroute.mjs'), { noDraw } = await import('./nodraw.mjs');
-const OUT = process.env.OUT || '/tmp/e5c5price', DIST = process.env.ENC_DIST || 'dist', DESK = !!process.env.DESK, DPR = +(process.env.DPR || 0.25), ONLY = process.env.ONLY || '';
+const OUT = process.env.OUT || '/tmp/e5c5price', DIST = process.env.ENC_DIST || 'dist', DESK = !!process.env.DESK, DPR = +(process.env.DPR || (DESK ? 1 : 2)), ONLY = process.env.ONLY || '';
 fs.mkdirSync(OUT, { recursive: true }); const T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0) + 's', ...a), FILE = path.join(OUT, 'moments.jsonl');
 const had = new Set(fs.existsSync(FILE) ? read(FILE).map(m => m.id) : []);
 const b = await chromium.launch(LAUNCH), ctx = await b.newContext(DESK ? { viewport: { width: 1280, height: 720 }, deviceScaleFactor: DPR } : { viewport: { width: 390, height: 844 }, deviceScaleFactor: DPR, isMobile: true, hasTouch: true });

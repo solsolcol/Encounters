@@ -5,7 +5,9 @@
    The chapter lays the lists behind the model's own index and draws, by one draw range, the lightest level whose straying is under a stated part of a pixel from where the lens stands
    (b_world.js CUT55): no switch can be seen by its measure, no new buffer layout or state is made, nothing is uploaded on screen. A list is used only on the very mesh it was cut from
    (its vertices, its index count and the index's own sum are checked), so a model remade later simply draws whole until this is run again.
-     node tools/cutlists.mjs <spec.json> <out.glb>      spec: [{ "key": "e4sedanfar", "file": "assets/e4sedanfar.glb", "shares": [0.5, 0.25, 0.12, 0.06], "min": 2000, "tall": <metres, a skinned body's> }] */
+     node tools/cutlists.mjs <spec.json> <out.glb>      spec: [{ "key": "e4sedanfar", "file": "assets/e4sedanfar.glb", "shares": [0.5, 0.25, 0.12, 0.06], "min": 2000, "tall": <metres, a skinned body's>, "gloss": <how many times stricter the picture is> }]
+   (GLOSS, found by the first proof, tools/probes/e5c5same.mjs: a car's paint mirrors the street, and a cut that strayed under a third of a pixel still turned its surface by a degree or two, enough to
+   move the lights in its rear window. So a shining thing asks for its lighter level only that many times farther off; the soft focus's depth has no shine and takes it at once.) */
 import fs from 'node:fs'; import { NodeIO, Document } from '@gltf-transform/core'; import { ALL_EXTENSIONS, EXTMeshoptCompression } from '@gltf-transform/extensions';
 import { MeshoptSimplifier as MS, MeshoptEncoder, MeshoptDecoder } from 'meshoptimizer';
 await Promise.all([MS.ready, MeshoptEncoder.ready, MeshoptDecoder.ready]);
@@ -25,7 +27,7 @@ for (const S of spec) { const d = await io.read(S.file), rep = [];
     for (const sh of S.shares) { const [idx, err] = MS.simplifyWithAttributes(I, P, 3, A, 5, [WU, WU, WN, WN, WN], null, Math.floor(T0 * sh) * 3, 1.0, ['Permissive', 'Prune']); const n = idx.length / 3; if (n > prev * 0.85 || n < 40) continue; prev = n; total += n;
       { const [remap] = MeshoptEncoder.reorderMesh(idx, true, true), back = new Map(); for (let i = 0; i < remap.length; i++) if (remap[i] !== 0xffffffff) back.set(remap[i], i); for (let i = 0; i < idx.length; i++) idx[i] = back.get(idx[i]); }
       const e = err * span, q = D.createPrimitive().setIndices(D.createAccessor().setType('SCALAR').setArray(N > 65535 ? new Uint32Array(idx) : new Uint16Array(idx)).setBuffer(buf));
-      scene.addChild(D.createNode('c' + total).setMesh(D.createMesh('c' + total).addPrimitive(q)).setExtras(Object.assign({ k: S.key, m: node.getName(), e: +e.toPrecision(4), v: N, c: I.length, s: sum, d: S.shape ? 1 : 0 }, toM ? { w: +toM.toPrecision(5) } : {})));
+      scene.addChild(D.createNode('c' + total).setMesh(D.createMesh('c' + total).addPrimitive(q)).setExtras(Object.assign({ k: S.key, m: node.getName(), e: +e.toPrecision(4), v: N, c: I.length, s: sum, d: S.shape ? 1 : 0, g: S.gloss || 1 }, toM ? { w: +toM.toPrecision(5) } : {})));
       line.push(`${n} strays ${toM ? (e * toM * 1000).toFixed(2) + ' mm' : (e * Math.max(...node.getWorldScale()) * 1000).toFixed(1) + ' mm'}`); }
     rep.push(`${node.getName()} ${T0}: ${line.join(', ')}`); }
   console.log(S.key + (S.shape ? ' (depth)' : '') + ' · ' + rep.join(' · ')); }

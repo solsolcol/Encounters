@@ -178,5 +178,23 @@
   "key": "w55suvup",
   "file": "w55suvup.glb",
   "note": "the same of the game's far SUV, 893 triangles"
+ },
+ {
+  "group": "the street's own things, made his way (23 Dec 2026, R153)",
+  "key": "w55cuts",
+  "file": "w55cuts.glb",
+  "note": "lighter levels of the street's and the lobby's models, and of the two full bodies for the soft focus's depth, as index lists over their own vertices (tools/cutlists.mjs)"
+ },
+ {
+  "group": "the street's own things, made his way (23 Dec 2026, R153)",
+  "key": "w55road",
+  "file": "w55road.webp",
+  "note": "the road's words on one sheet: the green direction board, the crossings' blue street name plates, the hotel's blade sign: plain names of real Bangkok roads, no emblem (props/road.py)"
+ },
+ {
+  "group": "the street's own things, made his way (23 Dec 2026, R153)",
+  "key": "w55shrine",
+  "file": "w55shrine.glb",
+  "note": "a Thai spirit house on its post for the foot of the wrapped tree on the far kerb, made his way (props/make.sh)"
  }
 ]

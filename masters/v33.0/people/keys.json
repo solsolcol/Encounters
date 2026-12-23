@@ -19,18 +19,6 @@
  },
  {
   "group": "people",
-  "key": "p55walkc",
-  "file": "p55walkc.glb",
-  "note": "the young man with the sling bag (e4devc's NEAR body, e4c3, its takes only read) with Ton's Walking (e4c3) laid on it in world space, bone by bone (people/walkers.sh): he walks the Bangkok street's far pavement in the opening, 15 m and more from every lens; his lighter body e4devcm is what is drawn"
- },
- {
-  "group": "people",
-  "key": "p55walkf",
-  "file": "p55walkf.glb",
-  "note": "the young woman in the white blouse (e4devf's NEAR body, e4c3, its takes only read) with Pim's Walking (e5c3, Meshy's own woman's walk) laid on it (people/walkers.sh): she walks the far pavement beyond the porch in the opening; her lighter body e4devfm is what is drawn"
- },
- {
-  "group": "people",
   "key": "p55zav",
   "file": "p55zav.glb",
   "note": "Zavier's NEAR body for the finale's films (R73): episode 4 chapter 5's own (p5zavier) with the takes the films use, the library's laid on his rig"
@@ -46,5 +34,47 @@
   "key": "p55drv",
   "file": "p55drv.glb",
   "note": "the taxi's driver seated: episode 4 chapter 3's devotee H (e4devh) with the library's Sitting_Answering_Questions laid on his rig"
+ },
+ {
+  "group": "people",
+  "key": "p55sta",
+  "file": "p55sta.glb",
+  "note": "the takes alone (no body: tools/takesonly.mjs) laid on the Wai Kru crowd's e4deva for the Bangkok street (people/street.sh): standing, walking, talking, selling, sitting"
+ },
+ {
+  "group": "people",
+  "key": "p55stb",
+  "file": "p55stb.glb",
+  "note": "the takes alone (no body: tools/takesonly.mjs) laid on the Wai Kru crowd's e4devb for the Bangkok street (people/street.sh): standing, walking, talking, selling, sitting"
+ },
+ {
+  "group": "people",
+  "key": "p55stc",
+  "file": "p55stc.glb",
+  "note": "the takes alone (no body: tools/takesonly.mjs) laid on the Wai Kru crowd's e4devc for the Bangkok street (people/street.sh): standing, walking, talking, selling, sitting"
+ },
+ {
+  "group": "people",
+  "key": "p55std",
+  "file": "p55std.glb",
+  "note": "the takes alone (no body: tools/takesonly.mjs) laid on the Wai Kru crowd's e4devd for the Bangkok street (people/street.sh): standing, walking, talking, selling, sitting"
+ },
+ {
+  "group": "people",
+  "key": "p55ste",
+  "file": "p55ste.glb",
+  "note": "the takes alone (no body: tools/takesonly.mjs) laid on the Wai Kru crowd's e4deve for the Bangkok street (people/street.sh): standing, walking, talking, selling, sitting"
+ },
+ {
+  "group": "people",
+  "key": "p55stf",
+  "file": "p55stf.glb",
+  "note": "the takes alone (no body: tools/takesonly.mjs) laid on the Wai Kru crowd's e4devf for the Bangkok street (people/street.sh): standing, walking, talking, selling, sitting"
+ },
+ {
+  "group": "people",
+  "key": "p55stg",
+  "file": "p55stg.glb",
+  "note": "the takes alone (no body: tools/takesonly.mjs) laid on the Wai Kru crowd's e4devg for the Bangkok street (people/street.sh): standing, walking, talking, selling, sitting"
  }
 ]
