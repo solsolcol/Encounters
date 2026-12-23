@@ -1,0 +1,5 @@
+#!/bin/sh
+# (LIFE fork, 23 Dec 14:42 UTC: the shell's memory limit is 14.3 GB, not the machine's 16; four windows starting together were killed for memory six times in four minutes. ONE WINDOW STARTS AT A TIME, two stand open, and
+# none starts with under 5 GB free)
+while :; do for k in 2; do exec 9>"/tmp/encounters-lab-slot-$k.lock"; if flock -n 9; then exec 8>/tmp/encounters-lab-boot.lock; flock 8; m=$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo)
+  if [ "$m" -gt 4300 ] && true; then ( "$@" > /tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/lab/frames/log.txt 2>&1; echo EXIT $? >> /tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/lab/frames/log.txt ) 8>&- & c=$!; for i in $(seq 1 200); do grep -q "^open\|^EXIT" /tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/lab/frames/log.txt 2>/dev/null && break; sleep 2; done; flock -u 8; exec 8>&-; wait $c; exit; fi; flock -u 8; exec 8>&-; fi; done; sleep 3; done

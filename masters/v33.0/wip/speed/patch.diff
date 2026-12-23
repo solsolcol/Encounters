@@ -1,0 +1,320 @@
+diff -ru /tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/ag/base/a_head.js /tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/ag/speed/parts/a_head.js
+--- /tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/ag/base/a_head.js	2026-12-23 14:00:14.472292409 +0000
++++ /tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/ag/speed/parts/a_head.js	2026-12-23 14:23:22.933634675 +0000
+@@ -225,7 +225,7 @@
+       'w55chair', 'w55case', 'w55bag', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9', 'w55city12', 'w55signs',
+       'w55trolley', 'w55plant', 'w55painting', 'w55sofa', 'w55foodcart', 'w55taxi', 'w55shopfronts', 'w55shopsigns',
+       'w55neon', 'w55plate', 'w55cab', 'w55tuk', 'w55bus', 'w55grill', 'w55fruit', 'w55wires', 'w55trash',
+-      'w55mstand', 'w55carup', 'w55suvup',
++      'w55mstand', 'w55carup', 'w55suvup', 'w55cuts',
+       /* <<< this chapter's own keys <<< */
+     ],
+     /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
+diff -ru /tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/ag/base/b_world.js /tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/ag/speed/parts/b_world.js
+--- /tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/ag/base/b_world.js	2026-12-23 14:00:14.472841354 +0000
++++ /tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/ag/speed/parts/b_world.js	2026-12-23 15:00:12.050889339 +0000
+@@ -1064,6 +1064,10 @@
+        drawn from a room. UPONLY: what is drawn only from a room (the lamps, their pools and the traffic's lights, which the street has as its own things);
+        gDn: what is drawn only from the street (the city's towers and their lamps: from a room the city's far picture stands where they would, cityBand) */
+     const gLs = new THREE.Group(); gLs.name = 'the street itself (also drawn below the rooms)'; gL.add(gLs);
++    /* (R157, 23 Dec 2026) THE LOBBY'S INSIDE in a group of its own: from out on the street, past the end of the hotel's neighbours, no line of sight reaches its glass (lobbySeen), yet its palms, sofas,
++       desk, breakfast tables and lamps were drawn there, twice a frame, a hundred and forty metres off behind two rows of houses */
++    const gLin = new THREE.Group(); gLin.name = "the lobby's inside"; gL.add(gLin);
++    const lobbySeen = (p) => { const x = Math.abs(p.x - LOB.x); return x <= STX.hw || p.y > 10 || p.z + (ST.porch - p.z) * (x - STX.hw) / (x + 6.0) > SHOPH.near - 0.15; };
+     const gUp = new THREE.Group(); gUp.name = 'the street, placed below a room'; gUp.visible = false; world.add(gUp);
+     const UPONLY = [], LAMPS55 = [];
+     const gDn = new THREE.Group(); gDn.name = "the city's towers (drawn from the street only)"; gLs.add(gDn);
+@@ -1078,6 +1082,42 @@
+       if (o.solid) { const [w, d, h] = o.solid; things[name + 'Solid'] = solidBox(w, h || 1.2, d, x, (h || 1.2) / 2, z, ry); }
+       return g;
+     }
++    /* ================================================================ LIGHTER LEVELS OF WHAT IS FAR OFF (R157, 23 Dec 2026: "You also need to make sure these additional props and
++       objects are preloaded and do not cause sudden stutter, pauses or performance drops"). Priced (tools/probes/e5c5price.mjs), the opening's first seven seconds were three million
++       triangles a frame: every car of the jam 30,000 at any distance, every motorbike 19,500, a cart 40,000, a palm 49,000, and all of it drawn a second time for the soft focus's depth,
++       with two whole bodies of 294,000. assets/w55cuts.glb (tools/cutlists.mjs) holds lighter levels of these very models as LISTS over their own vertices, each with how far it strays
++       from the whole model. They are laid behind each model's own index once, under the curtain, and one draw range picks the lightest whose straying is under CUT55.px of a pixel from
++       where the lens stands: no switch can be seen by its measure, nothing is uploaded or made on screen, and the full level is the shipped file's own. The people and the cabin have
++       lists for the DEPTH alone (cutDepth, the engine's hundred-and-eighth seam): the picture itself always draws every triangle of them */
++    const CUT55 = { key: 'w55cuts', px: 0.6, dpx: 1.0, list: [], by: null, laid: false, busy: false, off: false, v: new THREE.Vector3(), s: new THREE.Vector2(), H: 844 };
++    if (have(CUT55.key)) parseOnce(CUT55.key).then(({ scene: sc }) => { const by = new Map();
++      sc.traverse(o => { const u = o.userData; if (!o.isMesh || !u || !u.k || !o.geometry.index) return; const id = u.k + '|' + u.m; let r = by.get(id); if (!r) by.set(id, r = { k: u.k, v: u.v, c: u.c, s: u.s, w: u.w || 0, d: !!u.d, gl: u.g || 1, lv: [] }); r.lv.push({ e: u.e, ix: o.geometry.index.array }); });
++      CUT55.by = [...by.values()]; }).catch(e => { console.warn('w55cuts failed to load', e); if (ctx.loadFail) ctx.loadFail(CUT55.key, e); CUT55.laid = true; });
++    else { waiting.add(CUT55.key); CUT55.laid = true; }
++    /* (asked by the stage's ready until it says yes, once everything has landed: a mesh whose geometry is the shipped file's own, checked by its vertices, its index and the index's sum,
++       draws from a geometry of its own over the same vertices, its index the file's with the lists behind it) */
++    function cutLay() { if (CUT55.laid) return true; if (!CUT55.by || CUT55.busy) return false; CUT55.busy = true; const geo = new Map();
++      Promise.all([...new Set(CUT55.by.map(r => r.k))].filter(k => parsedGlb.has(k)).map(k => parseOnce(k).then(({ scene: sc }) => sc.traverse(o => { const g = o.geometry; if (!o.isMesh || !g || !g.index || geo.has(g)) return;
++        const I = g.index.array, r = CUT55.by.find(q => q.k === k && q.c === I.length && q.v === g.attributes.position.count); if (!r) return; let s = 0; for (let i = 0; i < I.length; i += 3) s = (s + I[i] + I[i + 1] * 3 + I[i + 2] * 7) >>> 0; if (s !== r.s) return;
++        let n = I.length; const at = [{ s: 0, n, e: 0 }]; for (const l of r.lv.slice().sort((x, y) => x.e - y.e)) { at.push({ s: n, n: l.ix.length, e: l.e }); n += l.ix.length; }
++        const J = new I.constructor(n); J.set(I); for (let i = 1, j = 1; j < at.length; j++) { const l = r.lv.find(q => q.e === at[j].e && q.ix.length === at[j].n); J.set(l.ix, at[j].s); }
++        geo.set(g, { ix: new THREE.BufferAttribute(J, 1), at, r }); })))).then(() => { if (!alive) return;
++        world.traverse(m => { const G = m.isMesh && !m.isInstancedMesh && geo.get(m.geometry); if (!G) return; const s = m.geometry, g = new THREE.BufferGeometry(); g.name = s.name; for (const k in s.attributes) g.setAttribute(k, s.attributes[k]);
++          g.setIndex(G.ix); g.morphAttributes = s.morphAttributes; g.morphTargetsRelative = s.morphTargetsRelative; if (!s.boundingSphere) s.computeBoundingSphere(); g.boundingSphere = s.boundingSphere; g.boundingBox = s.boundingBox; g.setDrawRange(0, G.at[0].n); owned.push(g); m.geometry = g;
++          CUT55.list.push({ m, g, at: G.at, w: G.r.w, d: G.r.d, gl: G.r.gl, i: 0, was: 0, k: G.r.k }); });
++        CUT55.laid = true; }).catch(e => { console.warn('w55cuts could not be laid', e); CUT55.laid = true; });
++      return false; }
++    const cutTo = (q, i) => { if (i === q.i) return; q.i = i; q.g.setDrawRange(q.at[i].s, q.at[i].n); };
++    /* (the pixels a metre is drawn at a metre off, by this lens; a skinned body is measured from its own middle line, for its bones carry it off its geometry's place) */
++    function cutPick(q, K, px, E) { if (CUT55.off) return 0; const M = q.m.matrixWorld; let sc, d; if (q.m.isSkinnedMesh) { sc = q.w || 1; let P = q.p; if (P === undefined) q.p = P = people.find(o => o.model && (o.lv[0] || []).includes(q.m)) || null; const g = P ? P.group.position : CUT55.v.setFromMatrixPosition(M); d = Math.max(0.25, Math.hypot(g.x - E.x, g.z - E.z) - 0.3); }
++      else { sc = M.getMaxScaleOnAxis(); d = Math.max(0.15, CUT55.v.copy(q.g.boundingSphere.center).applyMatrix4(M).distanceTo(E) - q.g.boundingSphere.radius * sc); }
++      let i = 0; const u = sc * K / d; while (i + 1 < q.at.length && q.at[i + 1].e * u <= px) i++; return i; }
++    /* each drawing of the world, by its own lens (worldTick); the lists for the depth alone are left out of it */
++    function cutTick(r, cam, E) { if (!CUT55.list.length) return; if (r) CUT55.H = r.getDrawingBufferSize(CUT55.s).y; const K = CUT55.H / (2 * Math.tan((cam.fov || 72) * Math.PI / 360)); for (const q of CUT55.list) if (!q.d && q.m.visible) cutTo(q, cutPick(q, K, CUT55.px / q.gl, E)); }   // (gl: a shining thing, stricter by so many times: what it mirrors shows a turn of its surface no outline does)
++    /* the soft focus's second drawing, at half the size, for how far off each point is and nothing else */
++    function cutDepth(on) { if (!CUT55.list.length) return; if (!on) { for (const q of CUT55.list) cutTo(q, q.was); return; } const E = camera.getWorldPosition(_camW), K = CUT55.H / (4 * Math.tan(camera.fov * Math.PI / 360)); for (const q of CUT55.list) { q.was = q.i; if (q.m.visible) cutTo(q, cutPick(q, K, CUT55.dpx, E)); } }
++    /* (a probe's read: each piece, its level now and its triangles; and `off`, for the same frame drawn whole and compared: tools/probes/e5c5same.mjs) */
++    function cutRead() { return CUT55.list.map(q => [q.k, q.i, q.at[q.i].n / 3, q.at.map(a => a.n / 3)]); }
+ 
+     /* ================================================================ A DOOR'S LEAF (dark wood, its brass number at eye
+        height, a lever handle, the peephole), built in its pivot's frame: the hinge at the origin, the leaf running along +z,
+@@ -2250,13 +2290,13 @@
+     /* (R85 and R89, 22 Dec 2026) THE TWO KEY CARDS as the clerk lays them down in the opening (c_yfilm.js picOpen; `keyCardsOn`): each in its paper folder, a corner of the
+        card out of it, 914 before him and 916 before her: the two rooms next to each other, seen on the desk before they are seen in the corridor */
+     const keyCards = new THREE.Group(); keyCards.name = 'the two key cards on the desk'; keyCards.visible = false;
+-    { flush(gL); const mShade = B({ map: tex(done(THREE, wSoftShade(), false)), transparent: true, opacity: 0.62, depthWrite: false }), mCardW = M({ color: 0xe9e6df, roughness: 0.42, metalness: 0 }), y = DESK.top + 0.0405;
++    { flush(gLin); const mShade = B({ map: tex(done(THREE, wSoftShade(), false)), transparent: true, opacity: 0.62, depthWrite: false }), mCardW = M({ color: 0xe9e6df, roughness: 0.42, metalness: 0 }), y = DESK.top + 0.0405;
+       /* (a leather pad on the desk, always there, its stitched edge and a lamp's warm light on it: black cards on a black top were two things in the dark) */
+       { const [pc, px] = wCanvas(512, 340), r = rng(55620), g = px.createRadialGradient(256, 150, 20, 256, 170, 330); g.addColorStop(0, '#6a4326'); g.addColorStop(0.6, '#472b18'); g.addColorStop(1, '#2b1a0f'); px.fillStyle = g; px.fillRect(0, 0, 512, 340);
+         for (let i = 0; i < 5200; i++) { px.fillStyle = `rgba(${r() < 0.5 ? '255,220,180' : '0,0,0'},${0.03 + r() * 0.05})`; px.beginPath(); px.arc(r() * 512, r() * 340, 0.6 + r() * 1.5, 0, 7); px.fill(); }
+         px.strokeStyle = 'rgba(214,170,110,0.75)'; px.lineWidth = 2; px.setLineDash([9, 6]); px.strokeRect(16, 16, 480, 308); px.setLineDash([]);
+         const mPad = M({ map: tex(done(THREE, pc, false)), roughness: 0.62, metalness: 0, emissive: 0x140b05 });
+-        for (const zz of [3.10, 4.02]) { const G0 = new THREE.Group(); G0.position.set(DESK.x1 - 0.075, DESK.top + 0.0402, LOB.z - zz); gL.add(G0);
++        for (const zz of [3.10, 4.02]) { const G0 = new THREE.Group(); G0.position.set(DESK.x1 - 0.075, DESK.top + 0.0402, LOB.z - zz); gLin.add(G0);
+         rbox(mDeskTop, 0, 0.0012, 0, 0.236, 0.0024, 0.356, 0.001); quadUV(mPad, [0.117, 0.0027, 0.177], [0.117, 0.0027, -0.177], [-0.117, 0.0027, -0.177], [-0.117, 0.0027, 0.177]); flush(G0); } }
+       for (const [no, z, a] of [[914, LOB.z - 3.10, 0.06], [916, LOB.z - 4.02, -0.08]]) { const g = new THREE.Group(); g.position.set(DESK.x1 - 0.03, y + 0.0028, z); g.rotation.y = a; keyCards.add(g);
+         const mF = M({ map: tex(done(THREE, wKeyFolder(no, 55600 + no), false)), roughness: 0.55, metalness: 0, emissive: 0x060a08 });
+@@ -2264,7 +2304,7 @@
+         rbox(mCardW, -0.052, 0.0022, -0.004, 0.03, 0.0012, 0.054, 0.0005);
+         rbox(mCardW, 0, 0.0014, 0, 0.0996, 0.0022, 0.0656, 0.0006);
+         quadUV(mF, [0.05, 0.0034, 0.0333], [0.05, 0.0034, -0.0333], [-0.05, 0.0034, -0.0333], [-0.05, 0.0034, 0.0333]); flush(g); }
+-      gL.add(keyCards); }
++      gLin.add(keyCards); }
+     /* (R110: each has their own booking, so each card is laid down when it is given: his, then hers) */
+     const keyCardsOn = (his, hers = his) => { keyCards.visible = !!(his || hers); keyCards.children[0].visible = !!his; keyCards.children[1].visible = !!hers; };
+     /* (build 17) THE PAINTING over the sofas on the right wall (props/PROMPTS.txt 13: a canal at dawn in old Siam), whole in a
+@@ -2279,7 +2319,7 @@
+         rbox(mGilt, fx - 0.05, cy + dy, cz + dz, 0.1, h, w, 0.02);
+       bar(mBrass, [fx - 0.01, cy + ph / 2 + 0.22, cz], [fx - 0.2, cy + ph / 2 + 0.26, cz], 0.012, 8);
+       rbox(mBrass, fx - 0.24, cy + ph / 2 + 0.25, cz, 0.12, 0.06, 0.7, 0.02);
+-      pool(fx - 0.06, cy + 0.35, cz, 2.6, 1.6, 0xffe6c0, 0.18, { parent: gL, ry: -Math.PI / 2, rx: 0, look: 'lobby' }); }
++      pool(fx - 0.06, cy + 0.35, cz, 2.6, 1.6, 0xffe6c0, 0.18, { parent: gLin, ry: -Math.PI / 2, rx: 0, look: 'lobby' }); }
+     /* (build 17) a low coffee table before the sofas, dark wood on four short legs, a celadon bowl on it (build 21: between the two
+        sofas, which face each other across it) */
+     { const tx = LB.x1 - 1.55, tz = LOB.z - 4.15;
+@@ -2292,13 +2332,13 @@
+        three; the boxes that stood for them are drawn only until the model lands (their own group, out of the lobby's merge) */
+     { const sz = LOB.z - 4.15, SOFAS = [[LB.x1 - 0.43, -Math.PI / 2, 0], [LB.x1 - 2.67, Math.PI / 2, 1]];
+       quadUV(mRug, [LB.x1 - 3.15, 0.003, sz + 1.2], [LB.x1 - 0.05, 0.003, sz + 1.2], [LB.x1 - 0.05, 0.003, sz - 1.2], [LB.x1 - 3.15, 0.003, sz - 1.2]);
+-      flush(gL);
+-      const stand0 = new THREE.Group(); stand0.name = 'the lobby sofas\' stand-ins (drawn until the model lands)'; gL.add(stand0);
++      flush(gLin);
++      const stand0 = new THREE.Group(); stand0.name = 'the lobby sofas\' stand-ins (drawn until the model lands)'; gLin.add(stand0);
+       for (const [sx, ry] of SOFAS) { const back = ry < 0 ? 1 : -1;
+         rbox(mPadded, sx, 0.22, sz, 0.78, 0.44, 1.9, 0.06); rbox(mPadded, sx + back * 0.3, 0.62, sz, 0.18, 0.8, 1.9, 0.04);
+         solidXZ(sx - 0.39, sz - 1.03, sx + 0.39, sz + 1.03, 0.9); }
+       flush(stand0);
+-      if (have('w55sofa')) for (const [sx, ry, i] of SOFAS) place('lobbySofa' + i, 'w55sofa', sx, 0, sz, ry, { parent: gL, h: 1.087, done: () => { stand0.visible = false; } }); }
++      if (have('w55sofa')) for (const [sx, ry, i] of SOFAS) place('lobbySofa' + i, 'w55sofa', sx, 0, sz, ry, { parent: gLin, h: 1.087, done: () => { stand0.visible = false; } }); }
+     /* (R37, 21 Dec 2026: "Is there any part in this chapter that could be non platonic? Make sure it is kept strictly platonic with
+        no room for other interpretation") AN ARMCHAIR IN THE LOBBY, the rooms' own low club chair, before the coffee table and
+        facing the glass doors: in ending C the two of them wait down here for the light, in the lobby with the night clerk at his
+@@ -2310,7 +2350,7 @@
+        only until the model lands */
+     { const cx = LB.x1 - 1.55, cz = LOB.z - 2.3, ry = 0, cr = Math.cos(ry), sr = Math.sin(ry);
+       LOBCHAIR.at = [cx, 0.45, cz]; LOBCHAIR.ry = ry;
+-      const sG = new THREE.Group(); sG.name = "the lobby's armchair drawn in code (a stand-in)"; gL.add(sG);
++      const sG = new THREE.Group(); sG.name = "the lobby's armchair drawn in code (a stand-in)"; gLin.add(sG);
+       rbox(mPadded, cx, 0.22, cz, 0.72, 0.44, 0.72, 0.06); rbox(mPadded, cx - 0.3 * sr, 0.6, cz - 0.3 * cr, 0.72, 0.8, 0.12, 0.04);
+       flush(sG);
+       solidXZ(cx - 0.38, cz - 0.38, cx + 0.38, cz + 0.38, 0.9);
+@@ -2320,14 +2360,14 @@
+          lobby's, is made a third shallower (its depth 0.66 of 1203's, its back's front kept where it was: tools/probes/
+          e5c5seat.mjs CHAIRS='1,1,0.66,-0.085'), so she sits 17 cm further into it with nothing of her through it (0 chair hits
+          at her rest, her seat carried: c_yfilm.js SEAT55.dozeDf, dozeDy) */
+-      if (have(WK.chair)) place('lobbyChair', WK.chair, cx, 0, cz, ry, { parent: gL, h: 0.84, done: (m) => {
++      if (have(WK.chair)) place('lobbyChair', WK.chair, cx, 0, cz, ry, { parent: gLin, h: 0.84, done: (m) => {
+         sG.visible = false; m.scale.y *= 0.76; m.scale.z *= 0.8 * 0.66; m.position.z += 0.05 - 0.085; } }); }
+     /* (build 17) THE LOBBY'S PALMS (Meshy, his way: props/PROMPTS.txt 11): a pair inside the glass doors, a pair by the lift */
+     if (have(WK.plant)) for (const [px, pz, ry, i] of [[-1.75, LB.z1 - 0.7, 0.4, 0], [1.75, LB.z1 - 0.7, 2.1, 1], [-1.45, LB.z0 + 0.7, 3.3, 2], [1.45, LB.z0 + 0.7, 4.6, 3]])
+-      place('lobbyPalm' + i, WK.plant, LOB.x + px, 0, pz, ry, { parent: gL, h: 1.6, solid: [0.5, 0.5, 1.2] });
++      place('lobbyPalm' + i, WK.plant, LOB.x + px, 0, pz, ry, { parent: gLin, h: 1.6, solid: [0.5, 0.5, 1.2] });
+     /* the warm downlights' pools on the stone */
+     for (const [px, pz] of [[LOB.x - 3, LOB.z - 6], [LOB.x + 3, LOB.z - 6], [LOB.x - 3, LOB.z - 1.5], [LOB.x + 3, LOB.z - 1.5], [LOB.x, LOB.z - 4]]) {
+-      pool(px, 0.006, pz, 2.6, 2.6, 0xffe2b8, 0.22, { parent: gL, look: 'lobby' }); }
++      pool(px, 0.006, pz, 2.6, 2.6, 0xffe2b8, 0.22, { parent: gLin, look: 'lobby' }); }
+     /* (build 21) THE LOBBY'S CEILING, read against the kind of place (a three-star of the 1990s in Bangkok at night: it was one
+        dark plane with no light in it): a plaster drop 0.9 m wide round the back and both side walls, its underside at 3.30, and
+        over the middle the raised tray at 3.60 with a hidden warm strip along its edge (the cove: its face lit warm and its glow
+@@ -2341,14 +2381,14 @@
+       vquadX(mCove, LB.x0 + inset, LB.z0 + inset, LB.z1 - 0.01, ys, LB.h, 1, true);
+       vquadX(mCove, LB.x1 - inset, LB.z0 + inset, LB.z1 - 0.01, ys, LB.h, -1, true);
+       const ty = LB.h - 0.003, tl = LB.z1 - 0.01 - (LB.z0 + inset);
+-      pool(LOB.x, ty, LB.z0 + inset + 1.0, LB.x1 - LB.x0 - 2 * inset, 2.0, 0xffd6a8, 0.46, { parent: gL, rx: Math.PI / 2, map: coveTex, look: 'lobby' });
+-      pool(LB.x0 + inset + 1.0, ty, (LB.z0 + inset + LB.z1) / 2, tl, 2.0, 0xffd6a8, 0.46, { parent: gL, rx: Math.PI / 2, ry: Math.PI / 2, map: coveTex, look: 'lobby' });
+-      pool(LB.x1 - inset - 1.0, ty, (LB.z0 + inset + LB.z1) / 2, tl, 2.0, 0xffd6a8, 0.46, { parent: gL, rx: Math.PI / 2, ry: -Math.PI / 2, map: coveTex, look: 'lobby' });
++      pool(LOB.x, ty, LB.z0 + inset + 1.0, LB.x1 - LB.x0 - 2 * inset, 2.0, 0xffd6a8, 0.46, { parent: gLin, rx: Math.PI / 2, map: coveTex, look: 'lobby' });
++      pool(LB.x0 + inset + 1.0, ty, (LB.z0 + inset + LB.z1) / 2, tl, 2.0, 0xffd6a8, 0.46, { parent: gLin, rx: Math.PI / 2, ry: Math.PI / 2, map: coveTex, look: 'lobby' });
++      pool(LB.x1 - inset - 1.0, ty, (LB.z0 + inset + LB.z1) / 2, tl, 2.0, 0xffd6a8, 0.46, { parent: gLin, rx: Math.PI / 2, ry: -Math.PI / 2, map: coveTex, look: 'lobby' });
+       const down = (x, y, z, r, wall) => {
+         lathe(mSodiumWarm, [[0.0, -0.002], [r - 0.01, -0.002], [r, 0.0]], x, y - 0.004, z, 20);
+         lathe(mBrass, [[r, -0.001], [r + 0.025, -0.001], [r + 0.025, 0.002], [r, 0.002]], x, y - 0.004, z, 20);
+-        glow(x, y - 0.06, z, 0.5, 0xfff0d8, 0.4, 'lobby', gL);
+-        if (wall) { const [wx, wz, ry] = wall; pool(wx, 2.35, wz, 1.0, 2.0, 0xffdcb0, 0.12, { parent: gL, ry, rx: 0, look: 'lobby' }); } };
++        glow(x, y - 0.06, z, 0.5, 0xfff0d8, 0.4, 'lobby', gLin);
++        if (wall) { const [wx, wz, ry] = wall; pool(wx, 2.35, wz, 1.0, 2.0, 0xffdcb0, 0.12, { parent: gLin, ry, rx: 0, look: 'lobby' }); } };
+       for (const xx of [-4.2, -2.4, 2.4, 4.2]) down(LOB.x + xx, yb, LB.z0 + BW / 2, 0.06, [LOB.x + xx, LB.z0 + 0.008, 0]);
+       for (const zz of [71.8, 74.2, 77.4, 80.2]) down(LB.x0 + BW / 2, yb, LOB.z - 80 + zz, 0.06, [LB.x0 + 0.008, LOB.z - 80 + zz, Math.PI / 2]);
+       for (const zz of [71.8, 80.2]) down(LB.x1 - BW / 2, yb, LOB.z - 80 + zz, 0.06, [LB.x1 - 0.008, LOB.z - 80 + zz, -Math.PI / 2]);
+@@ -2364,9 +2404,9 @@
+         bar(mBrass, [px + nx * 0.016, y, pz + nz * 0.016], [sx, y, sz], 0.0075, 8);
+         bar(mBrass, [sx, y - 0.006, sz], [sx, y + 0.085, sz], 0.01, 10);
+         lathe(mBrass, [[0.0, 0], [0.018, 0], [0.018, 0.032], [0.0, 0.032]], sx, y + 0.085, sz, 12);
+-        const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.115, 0.22, 28, 1, true), mt); shade.position.set(sx, y + 0.17, sz); gL.add(shade); owned.push(shade.geometry);
+-        pool(px + nx * 0.006, y + 0.1, pz + nz * 0.006, 1.3, 1.7, 0xffd49a, 0.2, { parent: gL, ry: nx > 0 ? Math.PI / 2 : nx < 0 ? -Math.PI / 2 : 0, rx: 0, look: 'lobby' });
+-        glow(sx, y + 0.17, sz, 0.55, 0xffe0b0, 0.3, 'lobby', gL); };
++        const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.115, 0.22, 28, 1, true), mt); shade.position.set(sx, y + 0.17, sz); gLin.add(shade); owned.push(shade.geometry);
++        pool(px + nx * 0.006, y + 0.1, pz + nz * 0.006, 1.3, 1.7, 0xffd49a, 0.2, { parent: gLin, ry: nx > 0 ? Math.PI / 2 : nx < 0 ? -Math.PI / 2 : 0, rx: 0, look: 'lobby' });
++        glow(sx, y + 0.17, sz, 0.55, 0xffe0b0, 0.3, 'lobby', gLin); };
+       for (const xx of [-2.2, 2.2]) sconce(LOB.x + xx, LB.z0, 0, 1, 1.95);
+       for (const zz of [LOB.z - 6.1, LOB.z - 2.2]) sconce(LB.x1, zz, -1, 0, 1.95); }
+     /* the lift's call button beside its frame (one: the ground floor only goes up), lit by liftCall as the floors' are */
+@@ -2379,8 +2419,8 @@
+       ceilQ(mSteel, X + CAR.x0, zl - 0.12 - 1.6, X + CAR.x1, zl - 0.12, CAR.h);
+       vquadX(mSteel, X + CAR.x0, zl - 0.12 - 1.6, zl - 0.12, 0, CAR.h, 1); vquadX(mSteel, X + CAR.x1, zl - 0.12 - 1.6, zl - 0.12, 0, CAR.h, -1);
+       vquadZ(mSteel, zl - 0.12 - 1.6, X + CAR.x0, X + CAR.x1, 0, CAR.h, 1);
+-      flush(gL);
+-      const doorsG = new THREE.Group(); gL.add(doorsG);
++      flush(gLin);
++      const doorsG = new THREE.Group(); gLin.add(doorsG);
+       const lL = new THREE.Group(), lR = new THREE.Group(); doorsG.add(lL, lR);
+       for (const [g, s] of [[lL, -1], [lR, 1]]) { rbox(mBrass, X + s * 0.225, DOOR_H / 2, zl - 0.06, 0.45, DOOR_H - 0.01, 0.03, 0.004); flush(g); g.userData.s = s; }
+       const lsol = solidBox(0.9, 2.2, 0.06, X, 1.1, zl - 0.06);
+@@ -2415,21 +2455,21 @@
+       lathe(mSteelDark, [[0.04, 0], [0.04, 0.72], [0.0, 0.72]], tx, 0, tz, 12);
+       lathe(mSteelDark, [[0.0, 0], [0.24, 0], [0.24, 0.015], [0.0, 0.015]], tx, 0, tz, 20);
+       solidXZ(tx - 0.42, tz - 0.42, tx + 0.42, tz + 0.42, 0.8); }
+-    flush(gL);
++    flush(gLin);
+     /* (M7) THE BREAKFAST ROOM DRESSED: two of the cafe's bentwood chairs at each table (episode 5 chapter 2's, declared:
+        WORLD_REUSE), facing across it; the buffet along the back wall, a counter in code with Chad's own chafing dishes on it
+        (episode 2 chapter 2's, declared); and HIS TABLE laid for one: a plate, a cup of coffee on its saucer, a napkin, his
+        phone face up (episode 4 chapter 2's, his own); the chair across from him empty, the morning street behind it */
+     BREAKFAST.forEach(([tx, tz], i) => {
+-      place('bkChair' + i + 'S', 'w52chair', tx, 0, tz - 0.58, 0, { parent: gL, h: 0.86 });
+-      place('bkChair' + i + 'N', 'w52chair', tx, 0, tz + 0.58, Math.PI, { parent: gL, h: 0.86 }); });
++      place('bkChair' + i + 'S', 'w52chair', tx, 0, tz - 0.58, 0, { parent: gLin, h: 0.86 });
++      place('bkChair' + i + 'N', 'w52chair', tx, 0, tz + 0.58, Math.PI, { parent: gLin, h: 0.86 }); });
+     { const cx = (BR.x0 + BR.x1) / 2, cz = BR.z0 + 0.42;
+       rbox(mWood, cx, 0.44, cz, 4.4, 0.88, 0.62, 0.02); rbox(mStone, cx, 0.895, cz, 4.48, 0.03, 0.68, 0.01);
+       solidXZ(cx - 2.24, cz - 0.34, cx + 2.24, cz + 0.34, 0.9);
+       /* (R12: his chafing dishes are ONE model of the whole row of them, 2.9 m long at this height: four copies 1.07 m apart
+          stood inside one another and the last ran into the wall past the counter's end, two 2 m apart still overlapped by
+          0.9 m (tools/probes/e5c5clips.mjs, 18 Dec 2026). The one row, in the middle of the counter's 4.4 m) */
+-      place('bkWarm0', 'foodwarmer', cx, 0.91, cz, 0, { parent: gL, h: 0.3 }); }
++      place('bkWarm0', 'foodwarmer', cx, 0.91, cz, 0, { parent: gLin, h: 0.3 }); }
+     /* his setting, he sitting on the room's side facing the window (his right toward -x): the plate before him, the cup on
+        its saucer at his right hand, the napkin at his left, his phone face up beyond the plate. HIS PHONE'S SCREEN (the film
+        lights it as her message comes: bkScreen): a picture of the phone's lock screen laid just over the model's own glass,
+@@ -2437,11 +2477,11 @@
+     const bkScr = { m: null, k: 0 };
+     function bkScreen(k) { bkScr.k = k; if (bkScr.m) { bkScr.m.visible = k > 0.005; bkScr.m.material.color.setScalar(Math.min(1, Math.max(0, k))); } }
+     { const [tx, tz] = BKT, top = 0.752;
+-      place('bkPlate', 'w51plate', tx, top, tz - 0.2, 0, { parent: gL, h: 0.024 });
+-      place('bkSaucer', 'w52saucer', tx - 0.24, top, tz - 0.12, 0, { parent: gL, h: 0.018 });
+-      place('bkCup', 'w52kopi', tx - 0.24, top + 0.012, tz - 0.12, Math.PI * 0.3, { parent: gL, h: 0.068 });
+-      place('bkNapkin', 'w52napkin', tx + 0.24, top, tz - 0.2, 0.3 - Math.PI / 2, { parent: gL, h: 0.004 });
+-      place('bkPhone', 'e4phone', tx - 0.07, top, tz + 0.08, 0.12, { parent: gL, done: (m, g) => {
++      place('bkPlate', 'w51plate', tx, top, tz - 0.2, 0, { parent: gLin, h: 0.024 });
++      place('bkSaucer', 'w52saucer', tx - 0.24, top, tz - 0.12, 0, { parent: gLin, h: 0.018 });
++      place('bkCup', 'w52kopi', tx - 0.24, top + 0.012, tz - 0.12, Math.PI * 0.3, { parent: gLin, h: 0.068 });
++      place('bkNapkin', 'w52napkin', tx + 0.24, top, tz - 0.2, 0.3 - Math.PI / 2, { parent: gLin, h: 0.004 });
++      place('bkPhone', 'e4phone', tx - 0.07, top, tz + 0.08, 0.12, { parent: gLin, done: (m, g) => {
+         g.updateWorldMatrix(true, true);
+         const inv = new THREE.Matrix4().copy(g.matrixWorld).invert(), bb = new THREE.Box3(), mm = new THREE.Matrix4();
+         m.traverse(q => { if (q.isMesh && q.geometry) { if (!q.geometry.boundingBox) q.geometry.computeBoundingBox();
+@@ -3678,7 +3718,7 @@
+         pts(-R.half + 0.06, R.lamp, R.mh, R.lw != null ? R.lw : 0.62); pts(R.half - 0.05, R.lamp + 0.1, R.mt, R.tw != null ? R.tw : 0.62);
+         const beam = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 7.5), mB); owned.push(beam.geometry);
+         beam.rotation.x = -Math.PI / 2; beam.position.set(0, 0.03, -R.half - 3.6); beam.renderOrder = 2; g.add(beam);
+-        stand(R.key, 0, 0, 0, R.turn || 0, { parent: g, done: (m) => m.traverse(q => { if (!q.isMesh) return; for (const mt of [].concat(q.material)) if (mt && mt.color) mt.color.setRGB(R.tint[0], R.tint[1], R.tint[2]); }) });
++        stand(R.key, 0, 0, 0, R.turn || 0, { parent: g, moves: true, done: (m) => m.traverse(q => { if (!q.isMesh) return; for (const mt of [].concat(q.material)) if (mt && mt.color) mt.color.setRGB(R.tint[0], R.tint[1], R.tint[2]); }) });
+       } }
+     /* (build 129's pictures: a car's head lamps, drawn as glows, shone white off its nose seen from behind) EACH LAMP SEEN FROM
+        WHERE IT POINTS: its glow full facing the lens, a faint ember from the side, nothing from behind; each drawing of the
+@@ -4180,7 +4220,7 @@
+     let pocketW = '';
+     /* what is drawn only from a room and only from the street, put right (said again every drawing and in the chapter's own frame: a warm pass flips what it finds) */
+     function upRight(up) { if (gUp.visible !== up) gUp.visible = up; if (gDn.visible === up) gDn.visible = !up; for (const o of UPONLY) if (o.visible !== up) o.visible = up; }
+-    function worldTick(cam) {
++    function worldTick(cam, r) {
+       cityTick();
+       cam.getWorldPosition(_camW);
+       const at = _camW.z > 40 ? 'L' : _camW.z < -40 ? '12' : '9';
+@@ -4203,7 +4243,8 @@
+       /* the streaks are laid from where the PICTURE's lens stands: the wet road's mirror draws the street again from under the road as it is itself drawn, and that
+          pass, laying them from its own lens down there, left none for whatever of the picture came after it (found 23 Dec 2026: at a man's height they were
+          there or gone by the order two things happened to be drawn in) */
+-      if (at === 'L') { if (!MIR.busy) wetTick(_camW); trafficFacing(_camW); }
++      if (at === 'L') { const sn = CUT55.off || lobbySeen(_camW); if (gLin.visible !== sn) gLin.visible = sn; if (!MIR.busy) wetTick(_camW); trafficFacing(_camW); }
++      cutTick(r, cam, _camW);                                              // (R157: each thing's level, for this drawing's own lens)
+     }
+     /* (R82, 22 Dec 2026: "the street image clips into the bed and covers half the room") ONE PLACE SHOWN, MADE SURE OF EVERY FRAME,
+        before anything is drawn: the engine's warm passes show every place for one drawing and flip each back to the opposite of
+@@ -4223,7 +4264,7 @@
+     const prevBR = scene.onBeforeRender;
+     const worldBR = function (r, s, cam, rt) {
+       if (!alive) { if (scene.onBeforeRender === worldBR) scene.onBeforeRender = prevBR; return prevBR.call(this, r, s, cam, rt); }
+-      try { cityPx(r, rt); worldTick(cam); } catch (e) { console.warn('e5c5 worldTick', e); }
++      try { cityPx(r, rt); worldTick(cam, r); } catch (e) { console.warn('e5c5 worldTick', e); }
+       return prevBR.call(this, r, s, cam, rt);
+     };
+     scene.onBeforeRender = worldBR;
+diff -ru /tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/ag/base/d_play.js /tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/ag/speed/parts/d_play.js
+--- /tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/ag/base/d_play.js	2026-12-23 14:00:14.472593914 +0000
++++ /tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/ag/speed/parts/d_play.js	2026-12-23 14:23:22.929078043 +0000
+@@ -40,13 +40,7 @@
+     function updateSlow() {}
+ 
+     /* (the engine's seams 107 and 108: the opening's shots drawn once under the curtain, and whose lighter body stands in for the soft focus's depth; the stage's preroll and depthLod) */
+-    const PRE55 = { done: false, n: 0 }, DLOD55 = [];
+-    /* (22 Dec 2026, build 157) THE LIGHTER BODIES IN THE SOFT FOCUS'S DEPTH PASS ARE BUILT AND LEFT OFF. Measured before it went anywhere (tools/probes/gradelean.mjs, a phone's
+-       780 x 1,688 picture at 22.9 s of the opening, the switch off against on): 524 pixels differ by more than 10 levels where two pictures of one moment differ by 5 at most, all of
+-       them along his hair's tips and the edge of his face, and softer there (the picture's own contrast at those pixels 24.4 against 30.5): a lighter body's outline is not the full
+-       body's, so a hair's tip is taken for the street behind it and blurred with it. That is a cost to how the two of them look, small as it is, and an optimisation here has none
+-       (CLAUDE.md, v15.0). It saves about half a million triangles a frame in the taxi's shots; it goes on only at his word */
+-    const DEPTHLOD55 = false;
++    const PRE55 = { done: false, n: 0 };
+     function snap() { return { phase, story: storySnap() }; }
+     function restore() {}
+     /* A SAME-CHAPTER REPLAY never runs build() again: everything a run changes is put back here (v8.1) */
+@@ -109,7 +103,7 @@
+          phoneLight) hooked her every material at the film's first frame, so three made each a new program the first time it
+          drew her after that, on screen. Hooked here, as she lands and before the curtain lifts, the warm under the curtain
+          makes them; with the lamp at nothing it draws her exactly as before) */
+-      ready: () => { const r = worldReady(); if (r && FILMSAPI && FILMSAPI.lampWarm) FILMSAPI.lampWarm(); return r; },
++      ready: () => { const r = worldReady() && cutLay(); if (r && FILMSAPI && FILMSAPI.lampWarm) FILMSAPI.lampWarm(); return r; },   // (R157: and the lighter levels laid, before anything is warmed)
+       /* (R109, 22 Dec 2026: "the pause and stutter is still there"; the engine's hundred-and-seventh seam) THE OPENING'S SHOTS, EACH DRAWN ONCE UNDER THE CURTAIN. Everything the
+          curtain warms it warms as it stands under the curtain, drawn into one pixel from where play begins; the opening then cuts into a taxi whose cabin, two full bodies and two
+          faces the phone has never really drawn, through a soft focus that draws the scene twice. His pause is at that cut, 7.65 s in ("when the intro reach 'i traveled with a
+@@ -139,16 +133,11 @@
+           if (camera.fov !== lens[3]) { camera.fov = lens[3]; camera.updateProjectionMatrix(); }
+         }
+       },
+-      /* (R109; the engine's hundred-and-eighth seam) THE SOFT FOCUS'S DEPTH FROM THE LIGHTER BODIES. Its pass draws the whole scene a second time; two people close to the lens
+-         are 587,000 triangles in it, for a depth read at half size. Whoever is shown at full detail is shown, for that pass alone, by their own lighter body on the same bones
+-         (40,000 triangles), and put back exactly as they were */
+-      depthLod: DEPTHLOD55 && ((on) => {
+-        if (on) { DLOD55.length = 0;
+-          for (const P of people) { if (!P.ready || !P.group || !P.group.visible || P.lvShown !== 0 || !P.lv[0] || !P.lv[1]) continue;
+-            for (const m of P.lv[0]) { DLOD55.push(m, m.visible); m.visible = false; }
+-            for (const m of P.lv[1]) { DLOD55.push(m, m.visible); m.visible = true; } } }
+-        else { for (let i = 0; i < DLOD55.length; i += 2) DLOD55[i].visible = DLOD55[i + 1]; DLOD55.length = 0; }
+-      }),
++      /* (R109 and R157; the engine's hundred-and-eighth seam) THE SOFT FOCUS'S DEPTH FROM LIGHTER LEVELS. Its pass draws the whole scene a second time, at half the size, to read how far
++         off each point is and nothing else. Build 157 stood the two people's 40,000-triangle bodies in for it and left it off: their hair's outline is another body's, millimetres off, and
++         the picture showed it. Now each piece is drawn from a cut of ITSELF (b_world.js CUT55, tools/cutlists.mjs: a body of 294,000 triangles as 35,000 that stray half a millimetre
++         from it), the level picked so that nothing strays by a whole pixel of that small picture, and put back exactly as it was */
++      depthLod: (on) => cutDepth(on),
+       pile: { pos: PILE_POS, radius: INTERACT_R, group: pile,
+               dist: pileDist, screen: pileScreen, inView: pileInView,
+               hits: pointerHitsPile, interact: interactPile,

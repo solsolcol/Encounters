@@ -1,0 +1,6 @@
+import { NodeIO } from '@gltf-transform/core'; import { ALL_EXTENSIONS } from '@gltf-transform/extensions'; import { MeshoptDecoder } from 'meshoptimizer'; import * as THREE from 'three';
+await MeshoptDecoder.ready; const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder });
+const d = await io.read(process.argv[2]), root = d.getRoot(), rest = new Map(root.listNodes().map(n => [n.getName(), n.getRotation()]));
+console.log([...rest.keys()].filter(n => /Hand/.test(n)).join(' '));
+for (const a of root.listAnimations()) { const R = {}; for (const c of a.listChannels()) { const n = c.getTargetNode().getName(); if (c.getTargetPath() !== 'rotation' || !/Hand(Thumb|Index|Middle|Ring|Pinky)/.test(n)) continue; const O = c.getSampler().getOutput(), q0 = new THREE.Quaternion().fromArray(rest.get(n)); let lo = 999, hi = 0; for (let i = 0; i < O.getCount(); i++) { const q = new THREE.Quaternion().fromArray(O.getElement(i, [])), g = q0.angleTo(q) * 57.3; lo = Math.min(lo, g); hi = Math.max(hi, g); } R[n.replace('Hand', '')] = lo.toFixed(0) + '-' + hi.toFixed(0); }
+  if (!Object.keys(R).length) continue; for (const s of ["Left", "Right"]) console.log(a.getName(), s, ["Thumb","Index","Middle","Ring","Pinky"].map(f => f + " " + [1,2,3].map(i => R[s + f + i]).join("/")).join("  ")); }

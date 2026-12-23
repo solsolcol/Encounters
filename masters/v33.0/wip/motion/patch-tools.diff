@@ -1,0 +1,862 @@
+--- a/tools/filmcheck/page.js
++++ b/tools/filmcheck/page.js
+@@ -5,6 +5,7 @@
+      snap    a head or hips thrown out of their way in one frame; a hand or a foot thrown further than a step throws it
+      buzz    a head, hips or hand trembling: back and forth, frame after frame
+      glide   someone going over the ground with their feet not going
++    pace    someone going faster than they walk: her 1.0 m/s, him 1.55 (R93: her brisk walk came back by itself when a film's clock asked it of her, and nothing was looking)
+      spin    a body turning faster than a body turns
+      wall    someone's middle inside a wall, a desk, a plant
+      door    someone's skin inside a door's leaf as it swings
+@@ -134,6 +135,11 @@
+   for (let k = 2; k < R.length; k++) { if (R[k].cut || R[k - 1].cut) continue; const a = LK[k - 2], b = LK[k - 1], c = LK[k], e = len(d2(a, b, c)) * FPS, w = Math.hypot(c[3] - 2 * b[3] + a[3], c[4] - 2 * b[4] + a[4], c[5] - 2 * b[5] + a[5]) * FPS * 57.3, f = Math.abs(c[6] - 2 * b[6] + a[6]) * FPS; if (e > 0.25) fault('lens', 'the camera', R[k].t, e, 'its way, m/s changed in a frame'); if (w > 9) fault('lens', 'the camera', R[k].t, w, 'its look, degrees/s changed in a frame'); if (f > 9) fault('lens', 'the camera', R[k].t, f, 'its zoom'); }
+   for (const w of who) for (const pt of PARTS) { const J = []; for (let k = 2; k < R.length; k++) { const a = R[k - 2].P[w], b = R[k - 1].P[w], c = R[k].P[w]; if (!a || !b || !c || !a[pt] || !b[pt] || !c[pt] || R[k].cut || R[k - 1].cut || R[k].cab !== R[k - 2].cab) { J.push(null); continue; } const v = d2(a[pt], b[pt], c[pt]), m = len(v) * 1000; J.push(v); const gv = /hand|foot/.test(pt) ? Math.hypot(c.g[0] - b.g[0], c.g[1] - b.g[1]) * FPS : 0; if (m > SNAP[pt] * (1 + 0.9 * gv)) fault('snap', w, R[k].t, m, pt); }   // (a hand or a foot is thrown further the faster the body goes: a heel coming down from a brisk stride stops from 4 m/s)
+     if (/foot/.test(pt)) continue; for (let k = 15; k < J.length; k++) { let fl = 0, s = 0, n = 0; for (let j = k - 14; j <= k; j++) { const u = J[j - 1], v = J[j]; if (!u || !v) continue; n++; s += len(v); if (u[0] * v[0] + u[1] * v[1] + u[2] * v[2] < -1e-6) fl++; } if (n > 9 && fl >= 7 && s / n > (/hand/.test(pt) ? 0.0045 : 0.0025)) fault('buzz', w, R[k + 2] ? R[k + 2].t : R[k].t, s / n * 1000, pt); } }
++  /* (R93, 23 Dec 2026: "cheryl's walking animations is very robotic and fast". Mended in build 153, undone by build 155's own rule, live for a day in nine of her eleven walks after the opening: found by reading the code,
++     because no check read how fast anyone goes. The ground gone over in a second with no cut in it. A moment that means her to hurry is named in allow.json) */
++  { const PACE = OPT.pace || { cheryl: 1.0, zavier: 1.55 };
++    for (const w of who) { if (!PACE[w]) continue; for (let k = FPS; k < R.length; k++) { const a = R[k - FPS].P[w], c = R[k].P[w]; if (!a || !c) continue; let bad = false; for (let j = k - FPS; j <= k; j++) if (R[j].cab || !R[j].P[w] || (j > k - FPS && R[j].cut)) { bad = true; break; } if (bad) continue;
++      const el = R[k].t - R[k - FPS].t; if (el < 0.5) continue; const v = Math.hypot(c.g[0] - a.g[0], c.g[1] - a.g[1]) / el; if (v > PACE[w]) fault('pace', w, R[k].t, v, 'm/s, faster than their own walk'); } } }
+   for (const w of who) { for (let k = 1; k < R.length; k++) { const a = R[k - 1].P[w], b = R[k].P[w]; if (!a || !b || R[k].cut || R[k].cab) continue; let d = b.g[2] - a.g[2]; d = Math.atan2(Math.sin(d), Math.cos(d)); const s = Math.abs(d) * FPS * 57.3; if (s > 230) fault('spin', w, R[k].t, s); }
+     for (let k = FPS; k < R.length; k += Math.round(FPS / 5)) { const a = R[k - FPS].P[w], c = R[k].P[w]; if (!a || !c || R[k].cab || R[k - FPS].cab) continue; let cutIn = false, lo = 9, hi = -9; const mx = c.g[0] - a.g[0], mz = c.g[1] - a.g[1], m = Math.hypot(mx, mz); if (m < 0.35) continue; for (let j = k - FPS; j <= k; j++) { const o = R[j].P[w]; if (R[j].cut || !o || !o.footL || !o.footR) { cutIn = true; break; } const s = ((o.footL[0] - o.footR[0]) * mx + (o.footL[2] - o.footR[2]) * mz) / m; lo = Math.min(lo, s); hi = Math.max(hi, s); } if (!cutIn && hi - lo < Math.min(0.26, 0.38 * m)) fault('glide', w, R[k].t, m, 'metres gone in a second, the feet ' + (hi - lo).toFixed(2) + ' m apart at most'); } }
+   if (X.end) X.end();
+--- a/tools/filmcheck/filmcheck.mjs
++++ b/tools/filmcheck/filmcheck.mjs
+@@ -17,6 +17,16 @@
+ const T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0).padStart(4) + 's', ...a);
+ const b = await chromium.launch(LAUNCH), ctx = await b.newContext({ viewport: { width: 960, height: 540 }, deviceScaleFactor: 1 }), p = await ctx.newPage(); let errs = 0;
+ p.on('pageerror', e => { errs++; log('PAGEERROR', e.message.slice(0, 200)); });
++/* (23 Dec 2026) THE CHECK DRAWS NOTHING, SO NOTHING IS SENT TO BE DRAWN: no picture decoded, no texture, shape or draw handed to the graphics, no sound decoded. What is measured
++   (the lens, the bones, the skin, the solids) is all in the page's own numbers. A boot that took the memory of a whole game (2.6 GB, killed on a shared machine) and minutes of
++   software drawing takes a third of it. FULL=1 opens it as a player's */
++if (!process.env.FULL) await ctx.addInitScript(() => {
++  for (const C of [window.WebGLRenderingContext, window.WebGL2RenderingContext]) { if (!C) continue; const q = C.prototype;
++    for (const n of ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced', 'drawRangeElements', 'texImage2D', 'texSubImage2D', 'texStorage2D', 'texImage3D', 'texSubImage3D', 'texStorage3D', 'compressedTexImage2D',
++      'compressedTexSubImage2D', 'compressedTexImage3D', 'compressedTexSubImage3D', 'generateMipmap', 'bufferData', 'bufferSubData', 'copyTexSubImage2D', 'copyTexImage2D', 'copyTexSubImage3D', 'blitFramebuffer', 'renderbufferStorage', 'renderbufferStorageMultisample', 'clear', 'readPixels']) if (q[n]) q[n] = function () {}; }
++  const cib = window.createImageBitmap; if (cib) window.createImageBitmap = () => cib.call(window, new ImageData(2, 2));
++  for (const A of [window.BaseAudioContext, window.AudioContext, window.OfflineAudioContext]) if (A && A.prototype.decodeAudioData) A.prototype.decodeAudioData = function (d, ok) { const B = this.createBuffer(1, 441, 44100); if (ok) ok(B); return Promise.resolve(B); };
++});
+ await p.route(new RegExp('/assets/' + CH + '\\.[0-9a-f]+\\.js$'), (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: hooked }));
+ await p.goto(PAGE + '?ch=' + CH, { waitUntil: 'load', timeout: 120000 }); await p.waitForFunction(() => !!window.__enc, null, { timeout: 120000 });
+ await p.evaluate(() => { const E = window.__enc; if (E.setMuted) E.setMuted(true); document.getElementById('startBtn').click(); });
+--- a/tools/filmcheck/README.md
++++ b/tools/filmcheck/README.md
+@@ -8,6 +8,7 @@
+     ENC_DIST=<the build> ... node tools/filmcheck/filmcheck.mjs --rebase                                                         write the known list again, and say so
+ 
+ What it does: opens the built chapter once, and steps every film of it thirty times a second with nothing drawn, as the game plays it (a quick moment's slowed clock included).
++(23 Dec 2026: nothing is even handed to the graphics or decoded, neither pictures nor sounds: a third of the memory, 1.4 GB, and a quicker boot, the same faults to the hundredth on nine films read both ways. `FULL=1` opens it as a player's page.)
+ At every step it reads the lens, every person's head, hips, hands and feet, the taxi and the doors, and answers with what a viewer would see as a fault:
+ 
+ | kind | what it is |
+@@ -16,6 +17,7 @@
+ | snap | a head or hips thrown out of their way in one frame; a hand or a foot thrown further than a step throws it (more is allowed the faster the body goes) |
+ | buzz | a head, hips or hand trembling back and forth, frame after frame |
+ | glide | someone going over the ground with their feet not going |
++| pace | someone going over the ground faster than they walk: her 1.0 m/s, him 1.55, over a second with no cut in it (23 Dec 2026: R93's calm walk, mended in build 153, was undone by a rule of build 155 in nine of her eleven walks after the opening, and nothing was reading how fast anyone goes; a moment that means her to hurry is named in allow.json) |
+ | spin | a body turning faster than a body turns |
+ | wall | someone's middle inside a wall, a desk, a wardrobe, a plant |
+ | door | someone's skin inside a door's leaf as it swings |
+--- a/tools/filmcheck/baseline.json
++++ b/tools/filmcheck/baseline.json
+@@ -2,666 +2,5 @@
+  "about": "faults known when the check was laid on this build, each to be mended: this list may only shrink",
+  "at": "2026-12-22T20:53:46.724Z",
+  "sha1": "f18ce4c22131436d8e8aa7c45f817db8d5be7ff0",
+- "faults": [
+-  {
+-   "film": "knock",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 0.17,
+-   "t1": 0.8,
+-   "n": 19,
+-   "worst": 21.34,
+-   "note": "its look, degrees/s changed in a frame"
+-  },
+-  {
+-   "film": "knockH",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 0.2,
+-   "t1": 0.5,
+-   "n": 6,
+-   "worst": 12.38,
+-   "note": "its look, degrees/s changed in a frame"
+-  },
+-  {
+-   "film": "knockB",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 11.17,
+-   "t1": 11.2,
+-   "n": 2,
+-   "worst": 14.59,
+-   "note": "its look, degrees/s changed in a frame"
+-  },
+-  {
+-   "film": "knockBP",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 10.9,
+-   "t1": 10.93,
+-   "n": 2,
+-   "worst": 14.48,
+-   "note": "its look, degrees/s changed in a frame"
+-  },
+-  {
+-   "film": "glimpse1",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 0.2,
+-   "t1": 1.23,
+-   "n": 32,
+-   "worst": 22.52,
+-   "note": "its look, degrees/s changed in a frame"
+-  },
+-  {
+-   "film": "mirror",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 12.93,
+-   "t1": 13,
+-   "n": 3,
+-   "worst": 21.17,
+-   "note": "its look, degrees/s changed in a frame"
+-  },
+-  {
+-   "film": "mirror",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 14.33,
+-   "t1": 14.33,
+-   "n": 1,
+-   "worst": 9.88,
+-   "note": "its look, degrees/s changed in a frame"
+-  },
+-  {
+-   "film": "mirror",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 15.53,
+-   "t1": 15.57,
+-   "n": 2,
+-   "worst": 12,
+-   "note": "its look, degrees/s changed in a frame"
+-  },
+-  {
+-   "film": "mirror",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 34,
+-   "t1": 34.07,
+-   "n": 3,
+-   "worst": 13.32,
+-   "note": "its look, degrees/s changed in a frame"
+-  },
+-  {
+-   "film": "mirrorHeld",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 12.93,
+-   "t1": 13,
+-   "n": 3,
+-   "worst": 21.17,
+-   "note": "its look, degrees/s changed in a frame"
+-  },
+-  {
+-   "film": "mirrorHeld",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 14.33,
+-   "t1": 14.33,
+-   "n": 1,
+-   "worst": 9.88,
+-   "note": "its look, degrees/s changed in a frame"
+-  },
+-  {
+-   "film": "mirrorHeld",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 15.53,
+-   "t1": 15.57,
+-   "n": 2,
+-   "worst": 12,
+-   "note": "its look, degrees/s changed in a frame"
+-  },
+-  {
+-   "film": "mirrorHeld",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 34,
+-   "t1": 34.07,
+-   "n": 3,
+-   "worst": 13.32,
+-   "note": "its look, degrees/s changed in a frame"
+-  },
+-  {
+-   "film": "mirrorHeld",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 35.49,
+-   "t1": 35.53,
+-   "n": 2,
+-   "worst": 3,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "mirrorHeld",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 35.49,
+-   "t1": 36.09,
+-   "n": 14,
+-   "worst": 164.17,
+-   "note": "its look, degrees/s changed in a frame"
+-  },
+-  {
+-   "film": "mirrorHeld",
+-   "kind": "snap",
+-   "who": "cheryl",
+-   "t0": 35.49,
+-   "t1": 35.53,
+-   "n": 2,
+-   "worst": 24,
+-   "note": "head"
+-  },
+-  {
+-   "film": "mirrorHeld",
+-   "kind": "snap",
+-   "who": "cheryl",
+-   "t0": 35.49,
+-   "t1": 35.53,
+-   "n": 2,
+-   "worst": 23.35,
+-   "note": "hips"
+-  },
+-  {
+-   "film": "mirrorB",
+-   "kind": "glide",
+-   "who": "cheryl",
+-   "t0": 12.4,
+-   "t1": 12.4,
+-   "n": 1,
+-   "worst": 0.46,
+-   "note": "metres gone in a second, the feet 0.16 m apart at most"
+-  },
+-  {
+-   "film": "mirrorBx",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 0.6,
+-   "t1": 0.8,
+-   "n": 5,
+-   "worst": 45.05,
+-   "note": "its look, degrees/s changed in a frame"
+-  },
+-  {
+-   "film": "mirrorBx",
+-   "kind": "snap",
+-   "who": "cheryl",
+-   "t0": 0.6,
+-   "t1": 0.63,
+-   "n": 2,
+-   "worst": 22.57,
+-   "note": "head"
+-  },
+-  {
+-   "film": "mirrorBx",
+-   "kind": "glide",
+-   "who": "cheryl",
+-   "t0": 12.6,
+-   "t1": 12.6,
+-   "n": 1,
+-   "worst": 0.48,
+-   "note": "metres gone in a second, the feet 0.14 m apart at most"
+-  },
+-  {
+-   "film": "endA",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 47.2,
+-   "t1": 47.2,
+-   "n": 1,
+-   "worst": 0.75,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endA",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 71.5,
+-   "t1": 71.5,
+-   "n": 1,
+-   "worst": 0.75,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endA",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 85.9,
+-   "t1": 85.93,
+-   "n": 2,
+-   "worst": 1.68,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endA",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 93.9,
+-   "t1": 93.9,
+-   "n": 1,
+-   "worst": 0.74,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endA",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 111.2,
+-   "t1": 111.23,
+-   "n": 2,
+-   "worst": 0.53,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endAx",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 47.2,
+-   "t1": 47.2,
+-   "n": 1,
+-   "worst": 0.75,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endAx",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 71.5,
+-   "t1": 71.5,
+-   "n": 1,
+-   "worst": 0.75,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endAx",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 85.9,
+-   "t1": 85.93,
+-   "n": 2,
+-   "worst": 1.68,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endAx",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 93.9,
+-   "t1": 93.9,
+-   "n": 1,
+-   "worst": 0.74,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endAx",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 111.2,
+-   "t1": 111.23,
+-   "n": 2,
+-   "worst": 0.53,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endAp",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 39.3,
+-   "t1": 39.3,
+-   "n": 1,
+-   "worst": 0.71,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endAp",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 90.63,
+-   "t1": 90.67,
+-   "n": 2,
+-   "worst": 1.68,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endAp",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 115.93,
+-   "t1": 115.97,
+-   "n": 2,
+-   "worst": 0.53,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endB",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 18.87,
+-   "t1": 19,
+-   "n": 5,
+-   "worst": 0.43,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endB",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 73.33,
+-   "t1": 73.37,
+-   "n": 2,
+-   "worst": 4.09,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endB",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 104.43,
+-   "t1": 104.47,
+-   "n": 2,
+-   "worst": 0.29,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endBx",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 18.87,
+-   "t1": 19,
+-   "n": 5,
+-   "worst": 0.43,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endBx",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 73.33,
+-   "t1": 73.37,
+-   "n": 2,
+-   "worst": 4.09,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endBx",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 104.43,
+-   "t1": 104.47,
+-   "n": 2,
+-   "worst": 0.29,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endBp",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 18.87,
+-   "t1": 19,
+-   "n": 5,
+-   "worst": 0.43,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endBp",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 73.33,
+-   "t1": 73.37,
+-   "n": 2,
+-   "worst": 4.09,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endBp",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 104.43,
+-   "t1": 104.47,
+-   "n": 2,
+-   "worst": 0.29,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endC",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 47.9,
+-   "t1": 47.9,
+-   "n": 1,
+-   "worst": 0.75,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endC",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 51.3,
+-   "t1": 51.3,
+-   "n": 1,
+-   "worst": 0.75,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endC",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 55.77,
+-   "t1": 55.77,
+-   "n": 1,
+-   "worst": 0.74,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endC",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 83.93,
+-   "t1": 83.93,
+-   "n": 1,
+-   "worst": 0.74,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endCx",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 47.9,
+-   "t1": 47.9,
+-   "n": 1,
+-   "worst": 0.75,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endCx",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 51.3,
+-   "t1": 51.3,
+-   "n": 1,
+-   "worst": 0.75,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endCx",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 55.77,
+-   "t1": 55.77,
+-   "n": 1,
+-   "worst": 0.74,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endCx",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 83.93,
+-   "t1": 83.93,
+-   "n": 1,
+-   "worst": 0.74,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endCp",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 47.9,
+-   "t1": 47.9,
+-   "n": 1,
+-   "worst": 0.75,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endCp",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 51.3,
+-   "t1": 51.3,
+-   "n": 1,
+-   "worst": 0.75,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endCp",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 55.77,
+-   "t1": 55.77,
+-   "n": 1,
+-   "worst": 0.74,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endCp",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 83.93,
+-   "t1": 83.93,
+-   "n": 1,
+-   "worst": 0.74,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endD",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 73.83,
+-   "t1": 73.83,
+-   "n": 1,
+-   "worst": 0.74,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endD",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 89.4,
+-   "t1": 89.43,
+-   "n": 2,
+-   "worst": 1.68,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endD",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 98.73,
+-   "t1": 98.73,
+-   "n": 1,
+-   "worst": 0.74,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endD",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 116.63,
+-   "t1": 116.67,
+-   "n": 2,
+-   "worst": 0.53,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endDx",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 73.83,
+-   "t1": 73.83,
+-   "n": 1,
+-   "worst": 0.74,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endDx",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 89.4,
+-   "t1": 89.43,
+-   "n": 2,
+-   "worst": 1.68,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endDx",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 98.73,
+-   "t1": 98.73,
+-   "n": 1,
+-   "worst": 0.74,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endDx",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 116.63,
+-   "t1": 116.67,
+-   "n": 2,
+-   "worst": 0.53,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endDp",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 65.6,
+-   "t1": 65.6,
+-   "n": 1,
+-   "worst": 0.75,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endDp",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 84.57,
+-   "t1": 84.6,
+-   "n": 2,
+-   "worst": 1.67,
+-   "note": "its way, m/s changed in a frame"
+-  },
+-  {
+-   "film": "endDp",
+-   "kind": "lens",
+-   "who": "the camera",
+-   "t0": 111.83,
+-   "t1": 111.87,
+-   "n": 2,
+-   "worst": 0.53,
+-   "note": "its way, m/s changed in a frame"
+-  }
+- ]
+-}
++ "faults": []
++}
+\ No newline at end of file
+--- /dev/null
++++ b/tools/takeblend.mjs
+@@ -0,0 +1,53 @@
++/* tools/takeblend.mjs · A TAKE MADE FROM TWO A BODY ALREADY HAS, WRITTEN INTO ITS OWN FILE (23 Dec 2026, for episode 5 chapter 5: Cheryl stood with her arms held out from her sides
++   and her hands bent away from her, and Zavier's fingers were hooked as he walked).
++   Meshy's library stands hold a woman's arms 15 to 20 degrees off her sides (Idle_3, and her talk), or hang them straight down through her loose shirt (Idle: 7 cm inside it). Each is
++   Meshy's own on her own rig; between the two, by a share, is how she would stand: nothing is bent by a number of ours, both takes are played, one leaned toward the other.
++     node tools/takeblend.mjs <in.glb> <out.glb> <recipe> [<recipe> ...]          (in and out may be the same file)
++   A recipe:
++     New=A~B*0.45:arms       the take A, with the bones of the group moved that share of the way toward the take B, both as they move (B played a whole number of times over A's length,
++                             so a take that loops still does)
++     New=A+B@0:hand          the take A, with the bones of the group as B holds them at that second, held
++     New=A-:fingers          the take A without its turns of the group: those bones stay as the body was modelled
++   The groups: arms (shoulder, upper arm, forearm, hand), hand (the hand alone), fingers, hands (both), upper (everything above the hips), all.
++   New may be A's own name: the take is written over (a second run of `+` or `-` changes nothing; `~` onto its own name is refused, it would lean twice).
++   Everything else in the file goes through as it is, and is read back and proved so: every mesh, skin, image and other take the same, or nothing is written. */
++import { NodeIO, Accessor } from '@gltf-transform/core'; import { ALL_EXTENSIONS } from '@gltf-transform/extensions'; import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer'; import * as THREE from 'three'; import fs from 'node:fs';
++await MeshoptDecoder.ready; await MeshoptEncoder.ready;
++const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder, 'meshopt.encoder': MeshoptEncoder });
++const [IN, OUT, ...RECIPES] = process.argv.slice(2), die = (m) => { console.error('takeblend: ' + m); process.exit(1); };
++if (!IN || !OUT || !RECIPES.length) die('node tools/takeblend.mjs <in.glb> <out.glb> <New=A~B*0.45:arms | New=A+B@0:hand | New=A-:fingers> ...');
++const PRE = '(?:mixamorig:?)?', GROUPS = { arms: new RegExp('^' + PRE + '(Left|Right)(Shoulder|Arm|ForeArm|Hand)$'), hand: new RegExp('^' + PRE + '(Left|Right)Hand$'), fingers: new RegExp('^' + PRE + '(Left|Right)Hand(Thumb|Index|Middle|Ring|Pinky|_End)'), hands: new RegExp('^' + PRE + '(Left|Right)Hand'), upper: new RegExp('^(?!' + PRE + '(Hips|(Left|Right)(UpLeg|Leg|Foot|Toe)))'), all: /./ };
++const doc = await io.read(IN), root = doc.getRoot(), buffer = root.listBuffers()[0], ANIM = () => new Map(root.listAnimations().map(a => [a.getName(), a]));
++const print = (d) => { const H = []; const num = (a) => { const v = a.getArray(); let h = 2166136261; const b = new Uint8Array(v.buffer, v.byteOffset, v.byteLength); for (let i = 0; i < b.length; i++) h = Math.imul(h ^ b[i], 16777619); return a.getType() + v.constructor.name + v.length + ':' + (h >>> 0); };
++  for (const m of d.getRoot().listMeshes()) for (const p of m.listPrimitives()) H.push('mesh ' + m.getName() + ' ' + p.listSemantics().sort().map(s => s + num(p.getAttribute(s))).join() + (p.getIndices() ? num(p.getIndices()) : ''));
++  for (const s of d.getRoot().listSkins()) H.push('skin ' + s.listJoints().map(j => j.getName()).join() + num(s.getInverseBindMatrices()));
++  for (const t of d.getRoot().listTextures()) { const b = t.getImage(); let h = 2166136261; for (let i = 0; i < b.length; i++) h = Math.imul(h ^ b[i], 16777619); H.push('image ' + t.getName() + b.length + ':' + (h >>> 0)); }
++  for (const n of d.getRoot().listNodes()) H.push('node ' + n.getName() + [n.getTranslation(), n.getRotation(), n.getScale()].flat().map(v => v.toFixed(6)).join());
++  for (const a of d.getRoot().listAnimations()) H.push('take ' + a.getName() + ' ' + a.listChannels().map(c => (c.getTargetNode() ? c.getTargetNode().getName() : '?') + c.getTargetPath() + num(c.getSampler().getInput()) + num(c.getSampler().getOutput())).sort().join()); return H; };
++const before = print(doc), touched = new Set(), qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), qc = new THREE.Quaternion();
++const times = (c) => { const I = c.getSampler().getInput(); return Array.from({ length: I.getCount() }, (_, i) => I.getScalar(i)); }, lengthOf = (a) => Math.max(...a.listChannels().map(c => { const t = times(c); return t[t.length - 1]; }));
++const rotOf = (a) => new Map(a.listChannels().filter(c => c.getTargetPath() === 'rotation' && c.getTargetNode()).map(c => [c.getTargetNode().getName(), c]));
++const at = (c, t, q) => { const T = c._T || (c._T = times(c)), O = c.getSampler().getOutput(); let i = 0; while (i < T.length - 2 && T[i + 1] <= t) i++; const j = Math.min(i + 1, T.length - 1), u = T[j] > T[i] ? Math.min(1, Math.max(0, (t - T[i]) / (T[j] - T[i]))) : 0; return q.fromArray(O.getElement(i, [])).normalize().slerp(qc.fromArray(O.getElement(j, [])).normalize(), u); };
++/* the numbers written as the file writes its own (a quantised file's rotations are 16 bits each, normalised) */
++const write = (vals, like) => { const A = like.getArray(), int = A instanceof Int16Array, out = int ? new Int16Array(vals.length) : new Float32Array(vals.length); for (let i = 0; i < vals.length; i++) out[i] = int ? Math.round(vals[i] * 32767) : vals[i]; return doc.createAccessor().setType('VEC4').setArray(out).setNormalized(int).setBuffer(buffer); };
++for (const R of RECIPES) {
++  const m = R.match(/^([^=]+)=(.+?)(?:~(.+?)\*([\d.]+)|\+(.+?)@([\d.]+)|(-)):(\w+)$/); if (!m) die('not a recipe: ' + R);
++  const [, NEW, AN, B1, W, B2, T0, OFF, G] = m, A = ANIM().get(AN), B = OFF ? A : ANIM().get(B1 || B2), g = GROUPS[G]; if (!A || !B) die(R + ': no take ' + (!A ? AN : B1 || B2) + ' in ' + IN + ' (it has ' + [...ANIM().keys()].join(', ') + ')'); if (!g) die('no such group: ' + G); if (B1 && NEW === AN) die(R + ': ' + AN + ' would lean again at every run; give it a name of its own');
++  const dA = lengthOf(A), dB = lengthOf(B), n = Math.max(1, Math.round(dA / dB)), RB = rotOf(B), RA = rotOf(A), old = ANIM().get(NEW), N = doc.createAnimation(NEW); let moved = 0, most = 0, bones = new Set();
++  for (const c of A.listChannels()) { const node = c.getTargetNode(), nm = node ? node.getName() : '', s0 = c.getSampler(); let input = s0.getInput(), output = s0.getOutput();
++    if (OFF && g.test(nm)) { bones.add(nm); moved++; continue; }
++    if (!OFF && c.getTargetPath() === 'rotation' && g.test(nm) && RB.has(nm)) { bones.add(nm); const T = times(c), v = [];
++      if (B1) { for (const t of T) { at(RA.get(nm), t, qa); at(RB.get(nm), (t / dA * n * dB) % dB, qb); most = Math.max(most, qa.angleTo(qb) * +W * 57.3); qa.slerp(qb, +W).normalize(); const L = v.length; if (L && v[L - 4] * qa.x + v[L - 3] * qa.y + v[L - 2] * qa.z + v[L - 1] * qa.w < 0) qa.set(-qa.x, -qa.y, -qa.z, -qa.w); v.push(qa.x, qa.y, qa.z, qa.w); } output = write(v, s0.getOutput()); }
++      else { at(RB.get(nm), +T0, qb); for (const t of T) most = Math.max(most, at(RA.get(nm), t, qa).angleTo(qb) * 57.3); for (let k = 0; k < 2; k++) v.push(qb.x, qb.y, qb.z, qb.w); output = write(v, s0.getOutput()); input = doc.createAccessor().setType('SCALAR').setArray(new Float32Array([0, dA])).setBuffer(buffer); }
++      moved++; }
++    const s = doc.createAnimationSampler().setInput(input).setOutput(output).setInterpolation(s0.getInterpolation()); N.addSampler(s).addChannel(doc.createAnimationChannel().setTargetNode(node).setTargetPath(c.getTargetPath()).setSampler(s)); }
++  /* (a bone B moves and A does not: a finger, say, that A leaves at rest) */
++  if (B2) for (const [nm, c] of RB) if (g.test(nm) && !RA.has(nm)) { at(c, +T0, qb); const s = doc.createAnimationSampler().setInput(doc.createAccessor().setType('SCALAR').setArray(new Float32Array([0, dA])).setBuffer(buffer)).setOutput(write([qb.x, qb.y, qb.z, qb.w, qb.x, qb.y, qb.z, qb.w], c.getSampler().getOutput())).setInterpolation('LINEAR'); N.addSampler(s).addChannel(doc.createAnimationChannel().setTargetNode(c.getTargetNode()).setTargetPath('rotation').setSampler(s)); moved++; bones.add(nm); }
++  if (old) { for (const c of old.listChannels()) c.dispose(); for (const s of old.listSamplers()) s.dispose(); old.dispose(); } touched.add(NEW);
++  console.log(`${NEW}: ${AN} (${dA.toFixed(2)} s) ${B1 ? 'leaned ' + W + ' of the way to ' + B1 + ' (played ' + n + ' times over it)' : OFF ? 'without its own turns' : 'with ' + B2 + ' at ' + T0 + ' s'} in ${bones.size} bones (${G})${OFF ? '' : '; the furthest any of them moved: ' + most.toFixed(1) + ' degrees'}`);
++}
++/* what nothing uses now goes; nothing else is touched */
++for (const a of root.listAccessors()) if (a.listParents().every(p => p.propertyType === 'Root' || p === buffer || p.propertyType === 'Buffer')) a.dispose();
++const bytes = await io.writeBinary(doc), back = print(await io.readBinary(bytes)), keep = (H) => H.filter(l => !(l.startsWith('take ') && [...touched].some(t => l.startsWith('take ' + t + ' ')))).sort().join('\n');
++if (keep(before) !== keep(back)) { const a = new Set(keep(back).split('\n')); die('NOTHING WRITTEN: something else in the file would change: ' + keep(before).split('\n').filter(l => !a.has(l)).slice(0, 3).map(l => l.slice(0, 90)).join(' | ')); }
++fs.writeFileSync(OUT + '.tmp', bytes); fs.renameSync(OUT + '.tmp', OUT); console.log(`${OUT}: ${(bytes.length / 1024).toFixed(0)} KB (${(fs.statSync(IN).size / 1024).toFixed(0)} before, if another file); everything else in it as it was`);
+--- /dev/null
++++ b/tools/probes/armhang.mjs
+@@ -0,0 +1,56 @@
++/* armhang.mjs · HOW A BODY'S ARMS HANG IN A STANDING TAKE, read on its own posed skin in plain Node.
++     node tools/probes/armhang.mjs <body.glb> <takes.glb[,takes2.glb]> <Take,Take|U+L@t,...> [N=8]
++   For each take (or a mix, upper of U on the legs of L held at t seconds): the upper arm's angle off the hanging line (out to the side, and fore and aft), the elbow's bend, the
++   hand's turn at the wrist, the nearest the hand comes to the body's own skin (cm; under 0: inside), how much of the arm is inside it, and the hips' width between the hands. */
++import { NodeIO } from '@gltf-transform/core'; import { ALL_EXTENSIONS } from '@gltf-transform/extensions'; import { MeshoptDecoder } from 'meshoptimizer'; import * as THREE from 'three';
++await MeshoptDecoder.ready; const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder });
++const [BODY, TF, LIST, NA] = process.argv.slice(2), N = +(NA || 8), doc = await io.read(BODY), root = doc.getRoot();
++const map = new Map(), byName = new Map(), scene = new THREE.Scene();
++const build = (n, parent) => { const o = new THREE.Object3D(); o.name = n.getName(); o.position.fromArray(n.getTranslation()); o.quaternion.fromArray(n.getRotation()); o.scale.fromArray(n.getScale()); parent.add(o); map.set(n, o); byName.set(n.getName(), o); for (const c of n.listChildren()) build(c, o); };
++for (const s of root.listScenes()) for (const n of s.listChildren()) build(n, scene);
++const rest = [...map.values()].map(o => [o, o.position.clone(), o.quaternion.clone(), o.scale.clone()]);
++/* the skin: every skinned mesh of the file, bound to its joints */
++const PARTS = []; for (const n of root.listNodes()) { const m = n.getMesh(), sk = n.getSkin(); if (!m || !sk) continue; const J = sk.listJoints(), I = sk.getInverseBindMatrices(), ibm = J.map((_, i) => new THREE.Matrix4().fromArray(I.getElement(i, [])));
++  for (const p of m.listPrimitives()) { const P = p.getAttribute('POSITION'), W = p.getAttribute('WEIGHTS_0'), K = p.getAttribute('JOINTS_0'), X = p.getIndices(), nV = P.getCount(), pos = new Float32Array(nV * 3), w = new Float32Array(nV * 4), k = new Uint16Array(nV * 4), e = [];
++    for (let i = 0; i < nV; i++) { P.getElement(i, e); pos.set(e.slice(0, 3), i * 3); W.getElement(i, e); w.set(e.slice(0, 4), i * 4); K.getElement(i, e); k.set(e.slice(0, 4), i * 4); }
++    PARTS.push({ pos, w, k, nV, idx: X ? Uint32Array.from(X.getArray()) : null, names: J.map(j => j.getName()), joints: J.map(j => map.get(j)), ibm }); } }
++const TAKES = new Map(); for (const f of TF.split(',')) { const d = f === BODY ? doc : await io.read(f); for (const a of d.getRoot().listAnimations()) { const ch = a.listChannels().map(c => ({ n: c.getTargetNode() && c.getTargetNode().getName(), p: c.getTargetPath(), I: c.getSampler().getInput(), O: c.getSampler().getOutput() })).filter(c => c.n && byName.has(c.n));
++    for (const c of ch) { c.t = Array.from({ length: c.I.getCount() }, (_, i) => c.I.getScalar(i)); c.v = Array.from({ length: c.O.getCount() }, (_, i) => c.O.getElement(i, [])); } TAKES.set(a.getName(), { ch, d: Math.max(...ch.map(c => c.t[c.t.length - 1])) }); } }
++const LOWER = /^(Hips|(Left|Right)(UpLeg|Leg|Foot|Toe\w*))$/, qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), va = new THREE.Vector3(), vb = new THREE.Vector3();
++const lay = (T, t, f = () => true) => { for (const c of T.ch) { if (!f(c.n)) continue; const o = byName.get(c.n); let i = 0; while (i < c.t.length - 2 && c.t[i + 1] < t) i++; const j = Math.min(i + 1, c.t.length - 1), u = c.t[j] > c.t[i] ? Math.min(1, Math.max(0, (t - c.t[i]) / (c.t[j] - c.t[i]))) : 0;
++    if (c.p === 'rotation') o.quaternion.copy(qa.fromArray(c.v[i])).slerp(qb.fromArray(c.v[j]), u).normalize(); else if (c.p === 'translation') o.position.copy(va.fromArray(c.v[i])).lerp(vb.fromArray(c.v[j]), u); else if (c.p === 'scale') o.scale.copy(va.fromArray(c.v[i])).lerp(vb.fromArray(c.v[j]), u); } };
++const W3 = (n) => { const o = byName.get(n); return new THREE.Vector3().setFromMatrixPosition(o.matrixWorld); }, deg = 57.29578, ang = (a, b) => a.angleTo(b) * deg;
++const D0 = new THREE.Vector3(0, -1, 0);
++/* the bind pose of each wrist, from the skin's own bind matrices (a body made with straight wrists): the hand's turn against the forearm there, and the hand's own long axis */
++const BIND = {}; { const P = PARTS[0], im = (n) => P.ibm[P.names.indexOf(n)].clone().invert(); for (const s of ['Left', 'Right']) { const F = im(s + 'ForeArm'), H = im(s + 'Hand'), rel = F.clone().invert().multiply(H), q = new THREE.Quaternion(), t = new THREE.Vector3(), sc = new THREE.Vector3(); rel.decompose(t, q, sc);
++    const pf = new THREE.Vector3().setFromMatrixPosition(F), ph = new THREE.Vector3().setFromMatrixPosition(H), dir = ph.clone().sub(pf).normalize(), qh = new THREE.Quaternion(); H.decompose(t, qh, sc); const dn = new THREE.Vector3(0, -1, 0), dw = ph.clone().sub(pf).normalize(), pn = dn.sub(dw.clone().multiplyScalar(dn.dot(dw))).normalize(), qhb = new THREE.Quaternion(); H.decompose(t, qhb, sc); BIND[s] = { q, ax: dir.applyQuaternion(qhb.clone().invert()).normalize(), pn: pn.clone().applyQuaternion(qhb.clone().invert()) }; } }
++function read(pose) {
++  for (const [o, p, q, s] of rest) { o.position.copy(p); o.quaternion.copy(q); o.scale.copy(s); } pose(); scene.updateMatrixWorld(true);
++  /* the body's own frame: up, and its side from the two shoulders */
++  const L = W3('LeftArm'), R = W3('RightArm'), side = L.clone().sub(R).setY(0).normalize(), fwd = new THREE.Vector3().crossVectors(side, new THREE.Vector3(0, 1, 0)).normalize();       // (side points to her left)
++  const S = {}; for (const s of ['Left', 'Right']) { const sg = s === 'Left' ? 1 : -1, a = W3(s + 'Arm'), e = W3(s + 'ForeArm'), h = W3(s + 'Hand'), u = e.clone().sub(a).normalize(), f = h.clone().sub(e).normalize();
++    S[s] = { out: Math.atan2(u.dot(side) * sg, -u.y) * deg, fore: Math.atan2(u.dot(fwd), -u.y) * deg, fout: Math.atan2(f.dot(side) * sg, -f.y) * deg, elbow: ang(u, f), hx: h.clone().sub(L.clone().add(R).multiplyScalar(0.5)).dot(side) * sg * 100 }; }
++  for (const s of ['Left', 'Right']) { const h = byName.get(s + 'Hand'), b = BIND[s], q = b.q.clone().invert().multiply(h.quaternion), ax = b.ax, d = q.x * ax.x + q.y * ax.y + q.z * ax.z, tw = new THREE.Quaternion(ax.x * d, ax.y * d, ax.z * d, q.w).normalize(), sw = q.clone().multiply(tw.clone().invert()); S[s].wb = 2 * Math.acos(Math.min(1, Math.abs(sw.w))) * deg; let r = 2 * Math.atan2(d, q.w) * deg; if (r > 180) r -= 360; if (r < -180) r += 360; S[s].wt = r;  const qw = new THREE.Quaternion(); h.getWorldQuaternion(qw); const pp = b.pn.clone().applyQuaternion(qw), sg = s === 'Left' ? 1 : -1; S[s].palm = Math.atan2(-pp.dot(fwd), -pp.dot(side) * sg) * deg; const hd = b.ax.clone().applyQuaternion(qw); S[s].ho = Math.atan2(hd.dot(side) * sg, -hd.y) * deg; S[s].hf = Math.atan2(hd.dot(fwd), -hd.y) * deg; const fd = W3(s + 'Hand').sub(W3(s + 'ForeArm')).normalize(); S[s].ff = Math.atan2(fd.dot(fwd), -fd.y) * deg; }
++  /* the posed skin, arms apart from the rest */
++  const m = new THREE.Matrix4(), v = new THREE.Vector3(), o = new THREE.Vector3(); let body = [], nrm = [], arm = { Left: [], Right: [] };
++  for (const P of PARTS) { const Mx = P.joints.map((j, i) => new THREE.Matrix4().multiplyMatrices(j.matrixWorld, P.ibm[i])), out = new Float32Array(P.nV * 3), dom = new Array(P.nV);
++    for (let i = 0; i < P.nV; i++) { o.set(0, 0, 0); let bw = -1, bk = 0; for (let j = 0; j < 4; j++) { const w = P.w[i * 4 + j]; if (!w) continue; v.set(P.pos[i * 3], P.pos[i * 3 + 1], P.pos[i * 3 + 2]).applyMatrix4(Mx[P.k[i * 4 + j]]); o.addScaledVector(v, w); if (w > bw) { bw = w; bk = P.k[i * 4 + j]; } } out.set([o.x, o.y, o.z], i * 3); dom[i] = P.names[bk]; }
++    const nn = new Float32Array(P.nV * 3), A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(); if (P.idx) for (let q = 0; q < P.idx.length; q += 3) { const [x, y, z] = [P.idx[q], P.idx[q + 1], P.idx[q + 2]]; A.fromArray(out, x * 3); B.fromArray(out, y * 3).sub(A); C.fromArray(out, z * 3).sub(A); B.cross(C); for (const t of [x, y, z]) { nn[t * 3] += B.x; nn[t * 3 + 1] += B.y; nn[t * 3 + 2] += B.z; } }
++    for (let i = 0; i < P.nV; i++) { const d = dom[i], s = /^Left/.test(d) ? 'Left' : 'Right'; if (/ForeArm|Hand/.test(d)) arm[s].push(out[i * 3], out[i * 3 + 1], out[i * 3 + 2], /Hand/.test(d) ? 1 : 0); else if (!/^(Left|Right)(Arm|Shoulder)$/.test(d)) { body.push(out[i * 3], out[i * 3 + 1], out[i * 3 + 2]); const l = Math.hypot(nn[i * 3], nn[i * 3 + 1], nn[i * 3 + 2]) || 1; nrm.push(nn[i * 3] / l, nn[i * 3 + 1] / l, nn[i * 3 + 2] / l); } } }
++  /* nearest body point of every arm point, by a grid of 4 cm */
++  const G = new Map(), C = 0.04, key = (x, y, z) => Math.floor(x / C) + ',' + Math.floor(y / C) + ',' + Math.floor(z / C); for (let i = 0; i < body.length; i += 3) { const k = key(body[i], body[i + 1], body[i + 2]); (G.get(k) || G.set(k, []).get(k)).push(i); }
++  for (const s of ['Left', 'Right']) { const Q = arm[s]; let near = 99, inside = 0, deep = 0, hn = 99, n = 0; for (let i = 0; i < Q.length; i += 4) { n++; const cx = Math.floor(Q[i] / C), cy = Math.floor(Q[i + 1] / C), cz = Math.floor(Q[i + 2] / C); let bd = 1e9, bi = -1;
++      for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) for (let c = -2; c <= 2; c++) { const g = G.get((cx + a) + ',' + (cy + b) + ',' + (cz + c)); if (!g) continue; for (const q of g) { const d = (body[q] - Q[i]) ** 2 + (body[q + 1] - Q[i + 1]) ** 2 + (body[q + 2] - Q[i + 2]) ** 2; if (d < bd) { bd = d; bi = q; } } }
++      if (bi < 0) continue; const d = Math.sqrt(bd), sd = ((Q[i] - body[bi]) * nrm[bi] + (Q[i + 1] - body[bi + 1]) * nrm[bi + 1] + (Q[i + 2] - body[bi + 2]) * nrm[bi + 2]) < 0 ? -d : d; if (sd < -0.004) { inside++; deep = Math.min(deep, sd); } near = Math.min(near, sd); if (Q[i + 3]) hn = Math.min(hn, sd); }
++    Object.assign(S[s], { near: near * 100, hand: hn * 100, inside: 100 * inside / n, deep: deep * 100 }); }
++  const head = W3('Head'), hips = W3('Hips'), nk = byName.get('neck') ? W3('neck') : head; S.lean = Math.atan2(nk.clone().sub(hips).dot(fwd), nk.y - hips.y) * deg; S.headFwd = head.clone().sub(hips).dot(fwd) * 100;
++  for (const s of ['Left', 'Right']) { const a = W3(s + 'UpLeg'), k = W3(s + 'Leg'), f = W3(s + 'Foot'); S[s].knee = ang(k.clone().sub(a), f.clone().sub(k)); }
++  return S;
++}
++const f1 = (x) => (x == null ? '-' : x.toFixed(1)).padStart(6);
++console.log('take                          t    | L: out  fore  fout elbow  hand  arm in% deep | R: out  fore  fout elbow  hand  arm in% deep | hand-to-hand  lean head  knees | wrists: bend L R roll L R');
++for (const spec of LIST.split(',')) { const mx = spec.match(/^(.+)\+(.+)@([\d.]+)$/), up = (mx ? mx[1] : spec).split('~'), U = TAKES.get(up[0]), bl = up[1] ? up[1].split('*') : null, V = bl ? TAKES.get(bl[0]) : null, bw = bl ? +bl[1] : 0, Lw = mx ? TAKES.get(mx[2]) : null; if (!U || (mx && !Lw)) { console.log(spec, 'NOT THERE; has', [...TAKES.keys()].join(' ')); continue; }
++  const A = []; for (let k = 0; k < N; k++) { const t = U.d * (k + 0.5) / N, S = read(() => { if (Lw) { lay(U, t, n => !LOWER.test(n)); if (V) { const AR = /^(Left|Right)(Shoulder|Arm|ForeArm|Hand)$/, sv = []; for (const [n, o] of byName) if (AR.test(n)) sv.push([o, o.quaternion.clone()]); const nB = Math.max(1, Math.round(U.d / V.d)); lay(V, (t / U.d * nB * V.d) % V.d, n => AR.test(n)); for (const [o, q] of sv) { const b = o.quaternion.clone(); o.quaternion.copy(q).slerp(b, bw); } } lay(Lw, +mx[3], n => LOWER.test(n)); } else lay(U, t); }); A.push(S);
++    if (process.env.ALL || k === 0) { const l = S.Left, r = S.Right; console.log(spec.padEnd(28), t.toFixed(2).padStart(5), '|', f1(l.out), f1(l.fore), f1(l.fout), f1(l.elbow), f1(l.hand), f1(l.inside), f1(l.deep), '|', f1(r.out), f1(r.fore), f1(r.fout), f1(r.elbow), f1(r.hand), f1(r.inside), f1(r.deep), '|', f1(l.hx + r.hx), '  ', f1(S.lean), f1(S.headFwd), f1(l.knee), f1(r.knee), '|', f1(l.wb), f1(r.wb), f1(l.wt), f1(r.wt), '| palm', f1(l.palm), f1(r.palm), '| forearm fore', f1(l.ff), f1(r.ff), 'hand out', f1(l.ho), f1(r.ho), 'hand fore', f1(l.hf), f1(r.hf)); } }
++  const rg = (g) => { const v = A.map(g); return Math.min(...v).toFixed(0) + '..' + Math.max(...v).toFixed(0); };
++  console.log('   over the take:', 'out L', rg(s => s.Left.out), 'R', rg(s => s.Right.out), '| fore L', rg(s => s.Left.fore), 'R', rg(s => s.Right.fore), '| elbow L', rg(s => s.Left.elbow), 'R', rg(s => s.Right.elbow), '| hand gap L', rg(s => s.Left.hand), 'R', rg(s => s.Right.hand), '| inside% L', rg(s => s.Left.inside), 'R', rg(s => s.Right.inside), '| deep L', rg(s => s.Left.deep), 'R', rg(s => s.Right.deep), '| hands apart', rg(s => s.Left.hx + s.Right.hx), 'cm | knees', rg(s => s.Left.knee), rg(s => s.Right.knee), '| wrist bend L', rg(s => s.Left.wb), 'R', rg(s => s.Right.wb), 'roll L', rg(s => s.Left.wt), 'R', rg(s => s.Right.wt), '| palm L', rg(s => s.Left.palm), 'R', rg(s => s.Right.palm), '| hand out L', rg(s => s.Left.ho), 'R', rg(s => s.Right.ho), 'fore L', rg(s => s.Left.hf), 'R', rg(s => s.Right.hf)); }
+--- /dev/null
++++ b/masters/v33.0/people/calm.sh
+@@ -0,0 +1,13 @@
++#!/bin/sh
++# v33.0 · HOW THE TWO OF THEM STAND, and his hands as he walks (23 Dec 2026). Run after people.sh, faces.sh or any mend of their paint, on whatever files are in assets/: it adds or writes over
++# the takes named and proves everything else in each file unchanged (tools/takeblend.mjs), so its place in the order does not matter, and running it twice changes nothing.
++#   sh masters/v33.0/people/calm.sh
++# Every take it uses is in the files already, Meshy's own on their own rigs; nothing is bought and no bone is bent by a number of ours. Measured on their own posed skin by
++#   node tools/probes/armhang.mjs assets/p55cheryl.glb assets/p55cheryl.glb "Idle_Calm+Idle@0,Talk_Calm" 10        and        node tools/probes/filejoints.mjs assets/p55zav.glb 12 Walking,Idle_3
++cd "$(dirname "$0")/../../.."
++set -e
++# HER ARMS IN: her stand and her talk, each with the arms leaned 0.45 of the way to the library's calm Idle (c_cast.js TAKES.cheryl: rest and talk); and her wrists as she walks as they are
++# when she stands (Casual_Walk holds both hands bent 11 to 18 degrees outward the whole way, 20 to 26 off the hanging line; 0 and 6 now): its arms swing as they did
++node tools/takeblend.mjs assets/p55cheryl.glb assets/p55cheryl.glb "Idle_Calm=Idle_3~Idle*0.45:arms" "Talk_Calm=Listening_Gesture~Idle*0.45:arms" "Casual_Walk=Casual_Walk+Idle_Calm@0:hand"
++# HIS HANDS QUIET: the fight's finger keys out of his walk and his stand; his wrists as he walks as they are when he stands
++node tools/takeblend.mjs assets/p55zav.glb assets/p55zav.glb "Walking=Walking-:fingers" "Walking=Walking+Idle_3@0:hand" "Idle_3=Idle_3-:fingers"

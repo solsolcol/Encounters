@@ -1,0 +1,3 @@
+import sys,json; S='/tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad'; sys.path.insert(0,S); from hot import *
+g=grab('b_worldx_life.js','lifeMitts'); r=grab('b_worldx_life.js','lifeRider')
+print(put('life',"(()=>{ globalThis.lifeMitts = "+g+"; lifeRider = "+r+"; let n=0, G=null; WORLD.STREET && 0; let root=scene; root.traverse(o=>{ if(o.name==='a rider: devg'&&!G){ const h=o.parent,g=h.parent; if(g&&!/taxi man/.test(g.name||'')) G=[g,h]; } }); if(!G) return 'no rider'; G[0].remove(G[1]); lifeRider(G[0],{who:'devg',near:true,s:[0.03,0.035,0.045],t:[0.09,0.13,0.26],helmet:0xc8201a}); globalThis.__rg=G[0]; return 'rider laid again on '+(G[0].name||'a bike'); })()",60)[-160:])
