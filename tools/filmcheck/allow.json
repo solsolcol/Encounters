@@ -38,5 +38,45 @@
   "t1": 34.76,
   "worst": 16,
   "why": "the step back ends as her heel meets the suitcase behind her: a hard stop, which is the story (she trips on it); the cut to her heel is on it"
+ },
+ {
+  "film": "knock",
+  "kind": "face",
+  "who": "zavier",
+  "note": "degrees: the eyes there and back",
+  "t0": 20.5,
+  "t1": 20.6,
+  "worst": 12.5,
+  "why": "his head swings 45 degrees to her at the knock (R196, a real performer's turn laid with it) and his eyes, which went first, come back to the middle as it arrives: the way a head and its eyes do it; the look itself never leaves her"
+ },
+ {
+  "film": "knockH",
+  "kind": "face",
+  "who": "zavier",
+  "note": "degrees: the eyes there and back",
+  "t0": 28.2,
+  "t1": 28.3,
+  "worst": 12.5,
+  "why": "his head swings 45 degrees to her at the knock (R196, a real performer's turn laid with it) and his eyes, which went first, come back to the middle as it arrives: the way a head and its eyes do it; the look itself never leaves her"
+ },
+ {
+  "film": "knockBP",
+  "kind": "face",
+  "who": "cheryl",
+  "note": "of its whole way a second: browInnerUp thrown, not eased",
+  "t0": 11.2,
+  "t1": 11.4,
+  "worst": 2.4,
+  "why": "she starts at the bang (11.18 s): her brows go up in two frames, as a start does (the engine's reaction, laid over the performance)"
+ },
+ {
+  "film": "knockBP",
+  "kind": "face",
+  "who": "cheryl",
+  "note": "of its whole way a second: browOuterUp thrown, not eased",
+  "t0": 11.2,
+  "t1": 11.4,
+  "worst": 2.4,
+  "why": "she starts at the bang (11.18 s): her brows go up in two frames, as a start does (the engine's reaction, laid over the performance)"
  }
 ]

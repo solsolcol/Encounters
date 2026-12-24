@@ -213,6 +213,12 @@ A = {
  207: [("Cheryl's walk: no limp, an ordinary pace", 'live', '179: the walk itself was made with a limp; this one lands both feet alike'), ('Where she says to hurry, she hurries', 'live', '179: nearly twice as fast')],
  208: [('Faster: every piece side by side, live as each one passes', 'rule', '')],
  209: [('Always side by side, without being told', 'rule', '')],
+ 210: [('Where the subagents are: told', 'said', '')],
+ 211: [('All the checks on the rented machine', 'rule', '')],
+ 212: [('The resources used to the full without being taught', 'rule', '')],
+ 213: [('Even more side by side', 'rule', '')],
+ 214: [('Everything on the rented machine, which is never idle', 'rule', '')],
+ 215: [('Every agent allowed on the rented machine', 'rule', '')],
 }
 LEFT = [("The bodies moving with their voices, from the same recorded people as the faces", "being made now", 'open'),
         ("Real room light on the people in the taxi, the lift, rooms 1203 and 1205 and the morning; true reflections; a soft shadow on the floor under each of them", "being made now", 'open'),
