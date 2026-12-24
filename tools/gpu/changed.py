@@ -43,7 +43,7 @@ if OUT:
         m=meta(B,s['piece']); a,z=m['from'],m['from']+m['n']/m['fps']; L.append('%s:%.1f:0.3:7\n'%(s['film'],max(a,min(t-0.9,z-1.95))))
     open(OUT+'/moments.txt','w').write(''.join(L))
     def pic(q):
-        i,(t,s)=q; m=meta(B,s['piece']); u=max(0,min(t-m['from'],m['n']/m['fps']-0.1)); z='%d:%d'%(468,int(round(m['h']*468/m['w']/2))*2); g="[0:v]split[a][a2];[1:v]split[b][b2];[a2][b2]blend=all_mode=difference,scale=iw/6:-2:flags=area,lutrgb=r='min(val*8,255)':g='min(val*8,255)':b='min(val*8,255)',scale=%s:flags=neighbor[d];[a]scale=%s[x];[b]scale=%s[y];[x][y][d]hstack=inputs=3"%(z,z,z)
+        i,(t,s)=q; m=meta(B,s['piece']); u=max(0,min(t-m['from'],m['n']/m['fps']-0.1)); z='%d:%d'%(468,int(round(m['h']*468/m['w']/2))*2); g="[0:v]split[a][a2];[1:v]split[b][b2];[a2]format=gbrp[a3];[b2]format=gbrp[b3];[a3][b3]blend=all_mode=difference,scale=iw/6:-2:flags=area,lutrgb=r='min(val*8,255)':g='min(val*8,255)':b='min(val*8,255)',scale=%s:flags=neighbor[d];[a]scale=%s[x];[b]scale=%s[y];[x][y][d]hstack=inputs=3"%(z,z,z)
         subprocess.run(['ffmpeg','-loglevel','error','-y','-ss','%.3f'%u,'-i',os.path.join(A,s['piece']+'.mp4'),'-ss','%.3f'%u,'-i',os.path.join(B,s['piece']+'.mp4'),'-filter_complex',g,'-frames:v','1','-q:v','3','%s/%02d-%s-%s.jpg'%(OUT,i+1,s['film'],str(t).replace('.','_'))])
     with cf.ThreadPoolExecutor(6) as ex: list(ex.map(pic,enumerate(best)))
 print('CHANGED: %d stretches in %d of %d pieces of film (what two recordings of one build differ by: under %.1f of the %.1f levels asked for)'%(len(ALL),sum(1 for n,o,w,q in res if o),len(res),max([q for n,o,w,q in res]+[0])+0.05,LEVEL))
