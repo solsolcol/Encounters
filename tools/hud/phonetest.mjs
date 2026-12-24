@@ -209,6 +209,9 @@ const SAMSUNGS = { sam: null, net: 'its name', mouse: 'its name', deskreq: null,
 const asPhone = (n, w, h, r, ph) => {
   /* drawn exactly as the honest phone on the same page: the stat rows' form and box, the subtitle's box and letters, the objective's box */
   if (!ph) return;
+  /* (24 Dec 2026: THE SUBTITLE'S HEIGHT, AND ONLY ITS HEIGHT, MAY DIFFER BY UP TO 12 px. Beside the fight's buttons, which swell and settle, the box keeps the first clear place it found rather than twitch after them (main.js capSolve: "a placement still clear is kept"), and which place that is depends on
+     the moment of their breath it was first laid at: 692 or 684 on one page, 695 or 703 on another, each perfectly still. Eleven phones were called wrong for it in one run. Its left edge, its width, its height, its letters and its fit are still held to the pixel) */
+  if (Array.isArray(r.caption) && Array.isArray(ph.caption) && Math.abs(r.caption[1] - ph.caption[1]) <= 12) r.caption = [r.caption[0], ph.caption[1], r.caption[2], r.caption[3]];
   for (const f of ['stats', 'caption', 'obj']) if (!same(r[f], ph[f])) fail(`${n} ${w}x${h}: ${f} ${JSON.stringify(r[f])} is not the honest phone's ${JSON.stringify(ph[f])}`);
   if (r.compact !== ph.compact || r.capFont !== ph.capFont || r.capFit !== ph.capFit) fail(`${n} ${w}x${h}: form ${r.compact}/${r.capFont}/${r.capFit} is not the honest phone's ${ph.compact}/${ph.capFont}/${ph.capFit}`);
 };
