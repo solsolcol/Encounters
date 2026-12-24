@@ -3,6 +3,7 @@
 NO GRAPHICS CARD there: pictures are drawn in software, as here. What needs the card, or real speed, stays on the rented machine (docs/WORKFLOW.md, "The farm").
 
   python3 -I tools/farm/farm.py ask "<name>" "<command>" [ "<name>" "<command>" ... ] [options]     each command on a machine of its own, in the project's folder, the build in dist/ (ENC_DIST), the browser ready
+  python3 -I tools/farm/farm.py check --patch <file.diff>     a piece that is not in the tree yet: the finale's motion check, the faces on their lines, every chapter's data and names, four machines, about two minutes (a patch of parts is put together there)
   python3 -I tools/farm/farm.py harness [all | @release | <names>] [options]                          the harnesses of runtests.mjs, one a machine
   python3 -I tools/farm/farm.py wait <ask>            the words of an ask already pushed, a line a job as it ends
   python3 -I tools/farm/farm.py words <ask> [<name>]  the whole words of its jobs (kept in $FARMDIR/<ask>/)
@@ -136,11 +137,12 @@ def harness(names, o):
     return out      # (through runtests.mjs: a harness that prints a fault and still ends well is red there)
 
 if __name__ == '__main__':
-    if len(sys.argv) < 3 and sys.argv[1:2] != ['harness']: print(__doc__); sys.exit(2)
+    if len(sys.argv) < 3 and sys.argv[1:2] not in (['harness'], ['check']): print(__doc__); sys.exit(2)
     o, rest = opts(sys.argv[2:]); do = sys.argv[1]
     if do == 'ask':
         if not rest or len(rest) % 2: sys.exit('a name and a command, in pairs')
         id_ = ask([(rest[i], rest[i + 1], None) for i in range(0, len(rest), 2)], o); sys.exit(0 if o.get('no-wait') else wait(id_))
+    elif do == 'check': id_ = ask([('motion check', 'QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs', None), ('faces on the lines', 'node tools/face/lates.mjs', None), ('every chapter', 'node runtests.mjs chapter && node tools/namescan.mjs | tail -n 3', None), ('text', 'node runtests.mjs text', None)], o); sys.exit(0 if o.get('no-wait') else wait(id_))
     elif do == 'harness': id_ = ask(harness(rest, o), o); sys.exit(0 if o.get('no-wait') else wait(id_))
     elif do == 'wait': sys.exit(wait(rest[0]))
     elif do == 'words':
