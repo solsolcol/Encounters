@@ -4314,6 +4314,10 @@
       text: "[reflective] I could receive the signal. Something could speak through me.", secs: 4.09 },
     { id: "zv55e2", who: "jamesAdult", ch: "e5c5", where: "kept with the season's close, out of the game since build 158 (R121): his last thought, the case file's own lesson, word for word",
       text: "[reflective] But actually understanding what was said needs another level of cultivation entirely.", secs: 5.37 },
+    { id: "zv55s1", who: "jamesAdult", ch: "e5c5", where: "the bridge into Season 2: over the telephone on the table (S2.01's first line, Master Z's own words)",
+      text: "[reflective] There was a period in my life when my luck and career were at a very low point.", secs: 4.33 },
+    { id: "zv55s2", who: "jamesAdult", ch: "e5c5", where: "the bridge into Season 2: over his telephone, its screen on My mobile number (S2.01's hook, Master Z's own words)",
+      text: "[reflective] Then Master Krukai told me my mobile number carried energy. I did not believe him.", secs: 5.76 },
         /* E5C5 LINES END */
   ];
 

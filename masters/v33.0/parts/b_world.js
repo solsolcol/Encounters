@@ -193,7 +193,10 @@
     const RLPLACE = { 9: ['r914', 'r916'] }; let rlAt = '';
     /* the painted pools were the light until now: where the real one is in, they stay as a lamp's own faint bloom */
     function rlPools(p) { for (const q of pools) { if (q.rl || !q.rlIn || q.rlIn !== p) continue; q.rl = true; q.o0 *= RLP.pool; } if (typeof worldLook === 'function' && lookNameW) worldLook(lookNameW); }
-    function rlTick(at) { if (!RLP.on) return; const L = RLPLACE[at] || []; let ok = 0; for (const p of L) { rlLoad(p); const V = RLVOL[p]; if (!V || !V.ready) continue; ok++;
+    /* (R173: the bridge into Season 2 plays its first ten seconds in his room before the day, every lamp off and the curtains nearly shut, and was lit and approved by the light that room had before this one:
+       it holds this one off while it runs, and lets it back as it ends) */
+    let rlHeld = false; const rlHold = (v) => { rlHeld = !!v; if (!v) rlAt = ''; };
+    function rlTick(at) { if (!RLP.on) return; if (rlHeld) { if (rlAt !== 'held') { rlAt = 'held'; RLU.uRLw.value.set(0, 0); } return; } const L = RLPLACE[at] || []; let ok = 0; for (const p of L) { rlLoad(p); const V = RLVOL[p]; if (!V || !V.ready) continue; ok++;
         { const R = ROOMS[p], G = RLG.r, no = p.slice(1), D = FLOORS[R.F].doors[no], dk = D ? Math.min(1, D.k * 1.6) : 0, la = lightK(R.look + 'Lamp'), ov = R.rl || RL0O;
             rlSet(V, 'lampA', la * G.lampA * (ov.lampA == null ? 1 : ov.lampA)); rlSet(V, 'lampB', la * G.lampB * (ov.lampB == null ? 1 : ov.lampB)); rlSet(V, 'main', lightK(R.look + 'Light') * G.main * (ov.main == null ? 1 : ov.main)); rlSet(V, 'win', (1 - 0.93 * (R.drawn || 0)) * G.win * (ov.win == null ? 1 : ov.win)); rlSet(V, 'door', dk * G.door * rlHall(R.F)); rlSet(V, 'bath', lightK(R.look + 'Bath') * G.bath); rlSet(V, 'tv', (R.snow && R.snow.visible ? R.snow.opacity : 0) * G.tv); }
         rlMix(V); }
@@ -4382,7 +4385,7 @@
     /* (build 7) his backpack on 914's rack, from the moment he puts it down (the play derives it from its ledger every frame) */
     function bagOn(on) { const g = ROOMS.r914 && ROOMS.r914.bagG; if (g && g.visible !== !!on) g.visible = !!on; }
     const WORLD = { things, look: worldLook, lookName: () => lookNameW, light: worldLight, gradeOver: worldGradeOver, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, lobbyDoors, liftCall, liftNum, lampK, lampsAll,
-                    curtainsAt, mirrorAt, mirrorPose, mirrorFx, FLOORS, ROOMS, LOBCHAIR, bagOn, taxi: taxiG, bkScreen, taxiAt, cabAt, cabWorld, cabEye, CAB, CABGLSL, roadMirror, TAXI_REST, streetTraffic, TRAF55, streetPeople, streetPeopleRead, mirrorMarks, keyCardsOn, caseRoll, caseStand, packAt, tvStatic, glimmer, RL: { P: RLP, U: RLU, G: RLG, V: RLVOL, tag: () => rlAt },
+                    curtainsAt, mirrorAt, mirrorPose, mirrorFx, rlHold, FLOORS, ROOMS, LOBCHAIR, bagOn, taxi: taxiG, bkScreen, taxiAt, cabAt, cabWorld, cabEye, CAB, CABGLSL, roadMirror, TAXI_REST, streetTraffic, TRAF55, streetPeople, streetPeopleRead, mirrorMarks, keyCardsOn, caseRoll, caseStand, packAt, tvStatic, glimmer, RL: { P: RLP, U: RLU, G: RLG, V: RLVOL, tag: () => rlAt },
                     skyTrain: (x) => { SKYTRAIN.auto = x == null; if (x != null) skyTrainAt(x); },
                     /* (R33's F2) the train in the city through the ninth floor's windows: its crossing held at u (0 its head entering
                        at the band's right end, 1 gone at the left), null back to its own clock */

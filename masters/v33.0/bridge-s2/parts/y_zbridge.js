@@ -5,11 +5,14 @@
      THE SWITCH. OFF: the season's last card ends the run exactly as it does today; nothing below is ever called, no file of it is asked for, no sound of it is warmed. ON: the engine's hundredth seam
      (`closing`: the film after the season's last card) plays it. What else goes in when it is turned on is written in the bridge's hand-back: its picture's row, its sounds' rows, its line's row. */
   const BRIDGE55 = false;
-  /* THE CLOCK (seconds of the film). Three knocks on the glass; the opening of it; through it at `cross`; the first pane goes by at `first`, the last, the fire, at `burn`; the quiet; the bell; his line; the
-     number's eight lights from `digits`, one every `each`; the white; the cut to black and the season's name */
-  const BR55 = { k1: 4.2, k2: 5.9, k3: 7.4, cross: 10.9, first: 14.6, burn: 35.0, bell: 37.3, line: 39.5, digits: 44.7, each: 0.26, white: 46.5, cut: 47.45, title: 47.7, end: 54.6 };
+  /* THE CLOCK (seconds of the film). Three knocks on the glass; the opening of it; through it at `cross`; the first pane goes by at `first`, the last, the fire, at `burn`; the quiet; the bell; his two lines; the
+     number's eight digits from `digits`, on "my mobile number", one every `each`; the white, on "I did not believe him"; the cut to black and the season's name */
+  const BR55 = { k1: 4.2, k2: 5.9, k3: 7.4, cross: 10.9, first: 14.6, burn: 35.0, bell: 37.3, line: 39.5, line2: 44.55, digits: 46.2, each: 0.26, white: 50.4, cut: 51.35, title: 51.6, end: 58.5 };
   /* (the case file's own words, S2·01, first line; and the casebook's own name for Season 2) */
   const BRWORDS = { s2season: 'Season 2', s2name: 'The Path To Becoming Master Z' };
+  /* (R173: "i am not sure whats on the phone at the ending shot?": the case file's own next words, said over it: S2·01's hook, "Then Master Krukai told me something I found difficult to believe — that my mobile
+     number carried energy. I did not believe him.") */
+  const BRLINE2 = { key: 'zv55s2', who: 'zv', text: 'Then Master Krukai told me my mobile number carried energy. I did not believe him.', secs: 5.76 };
   const BRLINE = { key: 'zv55s1', who: 'zv', text: 'There was a period in my life when my luck and career were at a very low point.', secs: 4.33 };
   function bridge(c, s, api) {
     const { tr, step, fade, rawK, stage } = api, T = BR55, F = stage.films.films.bridge(T), W = Object.assign({}, BRWORDS, DATA.words);
@@ -24,7 +27,7 @@
     fade(T.cut, T.cut, 1, 1);                                            // white to black in one step, on the bell
     /* the world's sound closes as the glass does: heard through it, then under it, then let go as the first pane comes */
     tr(0, T.end, (k, t) => { const K = api.kit; if (!K || !K.hush) return; const a = T.cross + 0.08, b = T.cross + 0.5, c = T.cross + 1.6, d = T.first + 0.3, u = t < a ? 0 : t < b ? (t - a) / (b - a) : t < c ? 1 : t < d ? 1 - (t - c) / (d - c) : 0; K.hush(u * 0.92, { secs: 0, hz: 320 }); }, rawK);
-    step(T.line, () => { const K = api.kit; if (K && K.captions) K.captions([{ at: 0, end: BRLINE.secs + 0.4, text: (LINES[BRLINE.key] || [])[2] || BRLINE.text, sub: WHO[BRLINE.who] || '' }]); });
+    step(T.line, () => { const K = api.kit, L = (q) => (LINES[q.key] || [])[2] || q.text, at2 = T.line2 - T.line; if (K && K.captions) K.captions([{ at: 0, end: BRLINE.secs + 0.4, text: L(BRLINE), sub: WHO[BRLINE.who] || '' }, { at: at2, end: at2 + BRLINE2.secs + 0.3, text: L(BRLINE2), sub: WHO[BRLINE2.who] || '' }]); });
     /* (a last word of a letter or two never stands alone on a phone's last line: "Master Z" stays together) */
     api.title(T.title, T.end - 0.4, { lines: [{ text: W.s2season, cls: 'sub' }, { text: W.s2name.replace(/ (\S{1,2})$/, '\u00a0$1'), cls: 'main' }], inS: 0.9, outS: 1.4 });
     { const sfx = api.sfx, sfxFade = api.sfxFade;
@@ -42,10 +45,11 @@
       sfxFade(T.k3 + 0.4, T.k3 + 3.4, 'u55brlow');                       // (and the quiet's own note goes out under it)
       sfx(T.cross - 0.34, 'u55brthru', 0.95);
       sfx(T.first - 0.6, 'u55brpast', 0.85);                             // (every pane's own breath, mixed on this film's clock: masters/v33.0/bridge/sound.sh)
-      /* the quiet: one low held note, never silence (v31.0, R56); a temple's bell a long way off; his line; the number's lights, each with its own small note */
+      /* the quiet: one low held note, never silence (v31.0, R56); a temple's bell a long way off; his two lines; the number's digits, each with its own small note */
       sfx(T.burn + 0.5, 'u55brlow', 0.68);
       sfx(T.bell, 'u55brbell', 0.55);
       sfx(T.line, 'zv55s1', 1);
+      sfx(T.line2, 'zv55s2', 1);
       sfx(T.digits, 'u55brnum', 0.6);
       sfx(T.cut, 'u55brname', 0.95);
     }

@@ -8,7 +8,7 @@ import numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve
 HERE = os.path.dirname(os.path.abspath(__file__)); SRC = os.environ.get('SRC', HERE + '/snd/'); A = os.environ.get('A', '/home/user/Encounters/assets/audio-opus/'); OUT = os.environ.get('OUT', HERE + '/out'); SR = 48000
 for d in ('audio', 'audio-opus'): os.makedirs(OUT + '/' + d, exist_ok=True)
-T = dict(k1=4.2, k2=5.9, k3=7.4, cross=10.9, first=14.6, burn=35.0, bell=37.3, line=39.5, digits=44.7, each=0.26, white=46.5, cut=47.45, title=47.7, end=54.6)
+T = dict(k1=4.2, k2=5.9, k3=7.4, cross=10.9, first=14.6, burn=35.0, bell=37.3, line=39.5, line2=44.55, digits=46.2, each=0.26, white=50.4, cut=51.35, title=51.6, end=58.5)
 def rd(f, ch=2):
     f = f if os.path.exists(f) else A + f + '.ogg'
     r = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-f', 'f32le', '-ac', str(ch), '-ar', str(SR), '-'], capture_output=True).stdout; return np.frombuffer(r, np.float32).reshape(-1, ch).astype(np.float64)
@@ -79,7 +79,7 @@ def shelf(x, f, g_, q=.75):
 tp = base + np.arange(len(P)) / SR; ks = np.interp(tp, [24.0, 31.0], [0, 1])[:, None]; P = P * (1 - ks) + shelf(P, 3600, -9) * ks
 S['u55brpast'] = limit(P, .80)
 # ---- 5. the quiet: one low note, the music's own first drone, held
-x = rd(SRC + 'music-b.mp3')[int(1.2 * SR):int(8.0 * SR)]; x = filt(x, 'low', 900); x = x * np.interp(np.arange(len(x)), np.linspace(0, len(x), 14), [1 / max(rms(x[int(len(x) * i / 14):int(len(x) * (i + 1) / 14)]), 1e-6) for i in range(14)])[:, None]; L = int(12.6 * SR); y = np.zeros((L, 2)); X = int(1.4 * SR); p = 0
+x = rd(SRC + 'music-b.mp3')[int(1.2 * SR):int(8.0 * SR)]; x = filt(x, 'low', 900); x = x * np.interp(np.arange(len(x)), np.linspace(0, len(x), 14), [1 / max(rms(x[int(len(x) * i / 14):int(len(x) * (i + 1) / 14)]), 1e-6) for i in range(14)])[:, None]; L = int(16.9 * SR); y = np.zeros((L, 2)); X = int(1.4 * SR); p = 0      # (12.6 until R173: the quiet holds two lines now)
 while p < L: put(y, fades(x, 1.4, 1.4), p / SR); p += len(x) - X
 sb = np.sin(2 * np.pi * 73.42 * np.arange(L) / SR) * .5 + np.sin(2 * np.pi * 146.83 * np.arange(L) / SR) * .32 + np.sin(2 * np.pi * 220.0 * np.arange(L) / SR + .4) * .16 * (1 + .3 * np.sin(2 * np.pi * .21 * np.arange(L) / SR)); y = y / act(y) * lin(-25) + st(sb) * lin(-30)
 # (heard on a phone: its speaker plays nothing under 150 Hz, and this note was nearly all under it. A body in the middle: the drone's own upper part, and its D and A an octave and two up, each a pair a hair apart, slow, soft as glass)
@@ -93,6 +93,8 @@ mid = mid / act(mid) * lin(-24.5) + pad / act(pad) * lin(-24.0); y = y * .85 + w
 b = rd('k5templebell'); b = filt(filt(b, 'low', 2600), 'high', 150); b = wet(b, HALL, 1.4)[:int(7.0 * SR)]; S['u55brbell'] = fades(b / act(b) * lin(-23), 0, 2.2)
 # ---- 7. his line: take a (it ends clean; take b ends on signal), at the level his other lines in this chapter have
 v = rd(SRC + 'line-a.mp3', 1); v = filt(v, 'high', 70); v = v[int(.045 * SR):]; v = np.concatenate([v, np.zeros((int(.05 * SR), 1))]); v = fades(v, .01, .03); v = v / act(v) * lin(-19.9); S['zv55s1'] = limit(v, lin(-3.5))
+# (R173, "i am not sure whats on the phone at the ending shot?": the casebook's own next words, said over it. Take c: a clean end, 0.6 s tighter than a; b and d end on signal)
+v = rd(SRC + 'line2-c.mp3', 1); v = filt(v, 'high', 70); v = v[int(.045 * SR):]; v = np.concatenate([v, np.zeros((int(.05 * SR), 1))]); v = fades(v, .01, .03); v = v / act(v) * lin(-19.9); S['zv55s2'] = limit(v, lin(-3.5))
 # ---- 8. the number being pressed: eight key tones, the real ones, small and off in a room; then the white rising
 N = np.zeros((int((T['cut'] - T['digits'] + .03) * SR), 2)); ROW, COL = [697, 770, 852, 941], [1209, 1336, 1477]
 for i, c in enumerate([0, 4, 1, 7, 5, 2, 6, 3]): rw, co = (3, 1) if c == 0 else ((c - 1) // 3, (c - 1) % 3); tq = np.arange(int(.15 * SR)) / SR; q = (np.sin(2 * np.pi * ROW[rw] * tq) + .8 * np.sin(2 * np.pi * COL[co] * tq)) * np.minimum(1, tq / .008) * np.minimum(1, (.15 - tq) / .03); put(N, st(q), i * T['each'], lin(-27))
@@ -101,7 +103,9 @@ N = wet(filt(N, 'low', 2400), ROOM, .8)[:len(N)]; rv = cy[::-1][-int(1.25 * SR):
 Q = np.zeros((int(7.1 * SR), 2)); b = rd('k5templebell'); b = filt(b, 'high', 110); put(Q, b, 0, lin(-17) / act(b)); put(Q, np.tanh(filt(bo, 'high', 45) / np.abs(bo).max() * 2.2) * .7, -pk / SR + .0, .85); Q = wet(Q, HALL, .55)[:len(Q)]; put(Q, fades(S['u55brlow'][int(2 * SR):int(9 * SR)], .8, 4.5), 0, 1.15); S['u55brname'] = limit(fades(Q, 0, 3.2), .84)
 # ================= written out: mp3 at 44.1 kHz, Opus at 48; and measured
 KIND = {'zv55s1': 1}
+ONLY = set(filter(None, os.environ.get('ONLY', '').split(',')))      # (only these written out: what has not changed keeps its shipped bytes)
 for k, x in S.items():
+    if ONLY and k not in ONLY: continue
     f = OUT + '/_.wav'; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', str(x.shape[1]), '-ar', str(SR), '-i', '-', '-c:a', 'pcm_s24le', f], input=x.astype(np.float32).tobytes(), check=True)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f, '-map_metadata', '-1', '-c:a', 'libmp3lame', '-b:a', '128k', '-ar', '44100', OUT + '/audio/' + k + '.mp3'], check=True); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f, '-map_metadata', '-1', '-c:a', 'libopus', '-b:a', '64k' if x.shape[1] == 1 else '128k' if k in ('u55bridge', 'u55brpast') else '96k', '-ar', '48000', OUT + '/audio-opus/' + k + '.ogg'], check=True)
 os.remove(OUT + '/_.wav')
@@ -112,10 +116,10 @@ Y = open(os.environ.get('CLOCK', HERE + '/parts/y_zbridge.js'), encoding='utf-8'
 for a, nm, vol in re.findall(r"^\s*sfx\(([^,]+), '(\w+)', ([\d.]+)\);", Y, re.M): cues.append((eval(a.replace('T.', "T['").replace(" ", "'] ", 1) if ' ' in a else a.replace('T.', "T['") + ("']" if 'T.' in a else ''), {'T': T}), nm, float(vol)))
 M = np.zeros((int((T['end'] + 1) * SR), 2)); V = M.copy(); MU = M.copy(); own = {}
 for a, nm, vol in cues:
-    x = S.get(nm); x = rd(nm) if x is None else st(x[:, 0]) if x.shape[1] == 1 else x; put(V if nm == 'zv55s1' else M, x, a, vol)
+    x = S.get(nm); x = rd(nm) if x is None else st(x[:, 0]) if x.shape[1] == 1 else x; put(V if nm in ('zv55s1', 'zv55s2') else M, x, a, vol)
     if nm in ('u55bridge', 'u55brlow', 'u55brname'): put(MU, x, a, vol)
 tt = np.arange(len(M)) / SR; ku = np.interp(tt, [0, T['cross'] + .08, T['cross'] + .5, T['cross'] + 1.6, T['first'] + .3], [0, 0, 1, 1, 0]) * .92; lo = filt(M, 'low', 446, 1); k2 = np.clip(ku / .92, 0, 1)[:, None]; M = M * (1 - k2) + lo * k2
-dk = np.interp(tt, [T['line'] - .12, T['line'], T['line'] + 4.4, T['line'] + 5.0], [1, .28, .28, 1])[:, None]; X = M * dk + V * lin(2.5)
+dk = np.interp(tt, [T['line'] - .12, T['line'], T['line'] + 4.4, T['line'] + 4.8, T['line2'] - .12, T['line2'], T['line2'] + 5.8, T['line2'] + 6.4], [1, .28, .28, .5, .5, .28, .28, 1])[:, None]; X = M * dk + V * lin(2.5)
 X = limit(X, .97); f = OUT + '/preview.wav'; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-i', '-', f], input=X.astype(np.float32).tobytes(), check=True); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f, '-map_metadata', '-1', '-b:a', '192k', OUT + '/preview.mp3'], check=True); os.remove(f)
 Z = ph(X); print('the film second by second, through a phone (dBFS):'); print(' '.join('%d:%d' % (s, round(float(db(rms(Z[s * SR:(s + 1) * SR]))))) for s in range(0, int(T['end']) + 1)))
 q = slice(int(T['line'] * SR), int((T['line'] + 4.3) * SR)); print('his line over what is under it: %.1f dB' % (db(rms(ph(V * lin(2.5))[q])) - db(rms(ph(M * dk)[q])))); print('the music alone, flight: %.1f dBFS (14.6 to 35 s)' % db(rms(ph(MU)[int(14.6 * SR):int(35 * SR)])), ' over full scale:', int((np.abs(X).max(1) > 1).sum()))

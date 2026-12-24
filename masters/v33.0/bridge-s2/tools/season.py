@@ -6,7 +6,7 @@
    picks.json: {"ch1": "f3", ...} says which moment; a chapter with no picture yet takes a stand-in (named in STAND), and the script says so.   python3 -I season.py <shots dir> <out.webp> [--write <part file>]"""
 import sys, os, json
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 SH, OUT = sys.argv[1], sys.argv[2]; PART = sys.argv[sys.argv.index('--write') + 1] if '--write' in sys.argv else None
 ORDER = ['e5c5','e5c4','e5c3','e5c2','e5c1','e4c5','e4c4','e4c3','e4c2','e4c1','e3c5','e3c4','e3c3','e3c2','e3c1','e2c5','e2c4','e2c3','e2c2','e2c1','ch5','ch4','ch3','ch2','ch1']
 PK = {}
@@ -62,6 +62,11 @@ for i, k in enumerate(ORDER):
         w = have[src] if src == k or not (PK.get('stand') or {}).get(k) else PK['stand'][k].rsplit('-', 1)[1]; f = '%s/%s-%s' % (SH, src, w); J = json.load(open(f + '.json'))
         im = Image.open(f + '.png').convert('RGB'); W, H = im.size
         z = np.fromfile(f + '.z16', np.uint16).reshape(180, 320).astype(np.float32) / 256
+        # (R173: a ghost one sees through leaves no depth of its own, nor does a mark drawn on the glass: cut out here by hand, each a depth in metres, or a place whose depth it takes, its feet, and an
+        #  outline, on a picture 640 by 360)
+        for dm, pts in (PK.get('cut') or {}).get(k, []):
+            if isinstance(dm, list): dm = float(z[min(179, int(dm[1] / 2)), min(319, int(dm[0] / 2))])
+            mk = Image.new('L', (320, 180), 0); ImageDraw.Draw(mk).polygon([(a / 2, b / 2) for a, b in pts], fill=255); z[np.asarray(mk) > 0] = dm
         bar = [0.1075, 0.1085, 0.8925, 0.8925] if w[0] == 'f' else None       # (a film's bars, 11 % at its top and its foot, are in its picture: the 16 by 9 of it between them)
         crop = (PK.get('crop') or {}).get(k, bar)
         if crop:                                       # (a tighter picture: x0, y0, x1, y1 as shares; its lens narrows with it, about the same middle)

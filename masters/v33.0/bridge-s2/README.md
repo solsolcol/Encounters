@@ -37,9 +37,14 @@ What nobody had heard:
   fire (35.50) and goes out under the music (7.8 to 10.8);
 - the last seconds of the flight were a hiss: a shelf takes 9 dB off over 3.6 kHz as the panes crowd.
 
-## BEFORE IT GOES IN: his room on build 170 (found 23 Dec 2026, NOT mended here)
+## SWITCHED ON, 24 Dec 2026 (R173 to R177), and what changed first
 
-The video is build 169's room. Build 170 gave the two ninth-floor bedrooms their real light, and this film's first ten seconds are in his (914), with every lamp off and the curtains 0.72 drawn: there it comes
-out far too dark (the picture's mean at 5 s 17 where the video has 43; at 2.5 s 9 for 24). Past the glass nothing changes. Two ways, neither photographed yet: hold the real light off while this film runs
-(`WORLD.RL.U.uRLw.value.set(0, 0)` every frame of picBridge's frame(), given back in its end()), which should give the video's room again; or give the window's own light its strength
-(`WORLD.ROOMS.r914.rl = { win: 4..18 }`). `tools/video/run.sh ONLY=140,152,164,176 AT='{...}'` tries both in one run (its snapshot is build 170's); then only frames 0 to 319 are recorded again.
+Chad: "The bridge is good, but the images of each chapter shown can pick better ones" ... "I said the most memorable not just peak moment" ... "Also i am not sure whats on the phone at the ending shot?"
+
+- **The twenty-five pictures** are each chapter's most memorable scene, thought about one chapter at a time (the list and why: docs/V34.0-S2-BRIDGE.md, section 7); the wheelchair's kept as it was. Taken by
+  hand with `tools/mlab.mjs` (a chapter held open in play, the lens laid where the picture wants it, his own hands and the game's own marks left in where they are the memory: the nine Prai's fight with its
+  tiles and its FIRE button, Darren's streaks of light). `tools/picks.json` holds every pick, its crop, and `cut`: a ghost one sees through leaves no depth of its own, so its outline is cut by hand and given
+  the depth of its feet, or it lay flat on the road behind it. The last pane is the first night's scare, and the way goes into her face.
+- **The telephone** is found now: a dial screen open on *My mobile number*, eight digits that come on one by one and never stand still; and the case file's own next words over it (zv55s2). Its first digit
+  never shows 3, 6, 8 or 9, so no frame of it can be a number that belongs to anyone here.
+- **His room** is lit as it was when he saw it: `WORLD.rlHold` holds build 170's real light off while the film runs.

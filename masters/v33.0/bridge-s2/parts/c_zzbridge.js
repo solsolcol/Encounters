@@ -9,7 +9,7 @@
     /* the panes: each chapter's own numbers, written by season.py from the pictures themselves: [chapter, the nearest thing in its picture and the farthest kept (metres), the tangent of half its
        lens, its middle colour]; in the order the flight meets them, newest first */
     //@@SEASON
-    const SEASON55 = [['e5c5', 4.601, 35.38, 0.1132, 0.13, 0.092, 0.069], ['e5c4', 3.3, 80.0, 0.3995, 0.215, 0.201, 0.172], ['e5c3', 5.696, 80.0, 0.3491, 0.258, 0.177, 0.134], ['e5c2', 1.688, 11.33, 0.2805, 0.196, 0.154, 0.128], ['e5c1', 1.29, 36.77, 0.3656, 0.171, 0.172, 0.189], ['e4c5', 0.499, 54.32, 0.4526, 0.384, 0.308, 0.255], ['e4c4', 0.713, 2.65, 0.2862, 0.225, 0.183, 0.183], ['e4c3', 2.178, 80.0, 0.5696, 0.276, 0.366, 0.252], ['e4c2', 1.024, 80.0, 0.2739, 0.27, 0.258, 0.244], ['e4c1', 0.45, 80.0, 0.5091, 0.253, 0.208, 0.171], ['e3c5', 2.494, 7.53, 0.5696, 0.282, 0.256, 0.231], ['e3c4', 1.144, 7.38, 0.5696, 0.17, 0.105, 0.081], ['e3c3', 2.239, 7.24, 0.5696, 0.33, 0.284, 0.255], ['e3c2', 0.795, 14.31, 0.5696, 0.276, 0.16, 0.099], ['e3c1', 4.74, 80.0, 0.5696, 0.376, 0.35, 0.332], ['e2c5', 2.82, 80.0, 0.5696, 0.245, 0.221, 0.186], ['e2c4', 2.482, 80.0, 0.5696, 0.1, 0.108, 0.106], ['e2c3', 0.45, 25.71, 0.5696, 0.1, 0.072, 0.047], ['e2c2', 0.739, 8.54, 0.5696, 0.094, 0.097, 0.109], ['e2c1', 2.032, 6.39, 0.5696, 0.433, 0.407, 0.358], ['ch5', 0.866, 4.14, 0.5696, 0.148, 0.123, 0.097], ['ch4', 1.642, 22.62, 0.5696, 0.211, 0.162, 0.123], ['ch3', 2.636, 80.0, 0.5696, 0.281, 0.199, 0.179], ['ch2', 0.461, 5.96, 0.5696, 0.181, 0.108, 0.102], ['ch1', 1.946, 18.47, 0.4245, 0.204, 0.087, 0.07]];
+    const SEASON55 = [['e5c5', 1.042, 3.13, 0.3804, 0.179, 0.113, 0.082], ['e5c4', 2.506, 80.0, 0.4388, 0.104, 0.089, 0.091], ['e5c3', 1.054, 6.04, 0.494, 0.343, 0.371, 0.424], ['e5c2', 1.08, 3.24, 0.5231, 0.174, 0.146, 0.128], ['e5c1', 0.532, 1.6, 0.2902, 0.467, 0.427, 0.427], ['e4c5', 2.304, 9.39, 0.3562, 0.252, 0.204, 0.266], ['e4c4', 0.713, 2.65, 0.2862, 0.225, 0.183, 0.183], ['e4c3', 0.709, 4.89, 0.3656, 0.411, 0.337, 0.264], ['e4c2', 0.979, 2.94, 0.2547, 0.421, 0.376, 0.352], ['e4c1', 1.391, 4.17, 0.3112, 0.195, 0.23, 0.229], ['e3c5', 0.495, 8.39, 0.4711, 0.223, 0.089, 0.077], ['e3c4', 0.45, 7.22, 0.3031, 0.126, 0.116, 0.118], ['e3c3', 3.019, 24.91, 0.3409, 0.384, 0.264, 0.173], ['e3c2', 0.45, 14.52, 0.6009, 0.257, 0.145, 0.098], ['e3c1', 1.084, 4.39, 0.3443, 0.311, 0.229, 0.166], ['e2c5', 1.114, 16.64, 0.2854, 0.338, 0.296, 0.227], ['e2c4', 0.576, 80.0, 0.3226, 0.138, 0.135, 0.122], ['e2c3', 3.33, 80.0, 0.3264, 0.07, 0.069, 0.064], ['e2c2', 0.45, 5.12, 0.3725, 0.172, 0.187, 0.207], ['e2c1', 1.316, 3.95, 0.3357, 0.354, 0.386, 0.436], ['ch5', 0.476, 23.27, 0.5774, 0.204, 0.155, 0.12], ['ch4', 2.074, 6.22, 0.2971, 0.178, 0.158, 0.152], ['ch3', 2.475, 25.06, 0.2926, 0.316, 0.188, 0.174], ['ch2', 0.9, 3.32, 0.5908, 0.206, 0.162, 0.153], ['ch1', 0.476, 14.72, 0.4157, 0.178, 0.147, 0.155]];
     //@@SEASONEND
     /* a smooth curve through [time, value] points that never overshoots them (Fritsch and Carlson's slopes) */
     function brCurve(K) {
@@ -38,7 +38,7 @@
       /* (the lens goes on opening INTO the fire; the long lens of the quiet begins in the black after it, where nothing is seen: a cut) */
       const cut = FN + 0.4, lensA = nar ? brCurve([[0, 58], [T.k3, 52], [T.cross, 62], [T.cross + 1.6, 72], [F0, 68], [F0 + 9, 70], [FN - 3, 82], [FN, 96], [FN + 0.6, 100]])
                        : brCurve([[0, 45], [T.k3, 40], [T.cross, 50], [T.cross + 1.6, 58], [F0, 52], [F0 + 9, 55], [FN - 3, 70], [FN, 86], [FN + 0.6, 90]]),
-            lensB = nar ? brCurve([[cut, 66], [FN + 2.4, 53], [FN + 4.6, 44], [FN + 8, 40], [T.cut, 37]]) : brCurve([[cut, 54], [FN + 2.4, 40], [FN + 4.6, 31], [FN + 8, 27], [T.cut, 25]]), lens = (t) => (t < cut ? lensA(t) : lensB(t));
+            lensB = nar ? brCurve([[cut, 66], [FN + 2.4, 53], [T.line, 46], [T.line2, 41], [T.digits, 38], [T.cut, 34]]) : brCurve([[cut, 54], [FN + 2.4, 40], [T.line, 33], [T.line2, 28], [T.digits, 25], [T.cut, 20]]), lens = (t) => (t < cut ? lensA(t) : lensB(t));
       const roll = (t) => 0.045 * Math.sin(0.46 * (t - F0) + 1.9) * brSm(F0, F0 + 3, t) * (1 - brSm(FN - 3, FN - 0.8, t)) - 0.27 * brSm(FN - 10.5, FN - 4.2, t) * (1 - brSm(FN - 2.4, FN - 0.3, t));
       return { speed, X, Y, Z, lens, roll, nar, cut };
     }
@@ -48,8 +48,9 @@
       for (let i = 0; i < n; i++) {
         const u = i / (n - 1), side = i % 2 ? 1 : -1, tun = brSm(12.5, 17, i), th = i * 2.39996 + 0.7, last = i === n - 1;
         const wx = R.nar ? 0.60 : 1.50, wy = R.nar ? 0.60 : 0.20, tx = R.nar ? 0.86 : 1.75, ty = R.nar ? 1.45 : 1.18;
-        const ox = last ? 0 : (side * wx) * (1 - tun) + Math.cos(th) * tx * tun, oy = last ? 0 : ((i % 4 < 2 ? 1 : -1) * wy + 0.06) * (1 - tun) + (Math.sin(th) * ty) * tun;
-        const h = last ? (R.nar ? 3.6 : 2.3) : (R.nar ? 0.80 + 0.35 * u : 1.10 + 0.45 * u), d = Math.hypot(ox, oy) || 1;
+        const h = last ? (R.nar ? 3.6 : 2.3) : (R.nar ? 0.80 + 0.35 * u : 1.10 + 0.45 * u);
+        /* (the last of all is the first night of all: her, as he stands up with the note in his hand; hung so that the way goes into her face, which is a third of the way down her picture) */
+        const ox = last ? 0 : (side * wx) * (1 - tun) + Math.cos(th) * tx * tun, oy = last ? -0.14 * h : ((i % 4 < 2 ? 1 : -1) * wy + 0.06) * (1 - tun) + (Math.sin(th) * ty) * tun, d = Math.hypot(ox, oy) || 1;
         out.push({ i, cell: i, lum: 1, t, gap: st, x: R.X(t) + ox, y: R.Y(t) + oy, z: R.Z(t), w: h * 16 / 9, h, ry: last ? 0 : -Math.atan2(ox, 2.1) * (R.nar ? 0.8 : 1.0), rx: last ? 0 : Math.atan2(oy, 3.2) * 0.8, rz: last ? 0 : tun * 0.10 * Math.sin(th * 2.0), ox, oy, d });
         t += st; st *= r; }
       out[n - 1].t = T.burn; out[n - 1].z = R.Z(T.burn);
@@ -144,7 +145,7 @@
           const q = new THREE.Mesh(g, m); q.frustumCulled = false; q.renderOrder = flip ? 0.5 : 2; SC.add(q); } }
       /* ---- THE FIRST FIRE OF ALL, a long way off, from the moment the glass opens: one warm star low over the water where the way goes, and its road of light on the water */
       { const g = keep(new THREE.PlaneGeometry(1, 1)), L = PN[24];
-        for (const flip of [1, 0]) { const m = keep(new THREE.ShaderMaterial({ uniforms: Object.assign({}, U, { uFlip: { value: flip }, uAt: { value: new V3(L.x, L.y, L.z - 0.5) } }), transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false,
+        for (const flip of [1, 0]) { const m = keep(new THREE.ShaderMaterial({ uniforms: Object.assign({}, U, { uFlip: { value: flip }, uAt: { value: new V3(L.x, R.Y(T.burn), L.z - 0.5) } }), transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false,
           vertexShader: 'uniform vec3 uEye, uAt; uniform float uFlip, uWater; varying vec2 vQ; varying float vD; void main() { vQ = position.xy * 2.0; vD = distance(uEye, uAt); vec3 c = uAt; if (uFlip > 0.5) c.y = 2.0 * uWater - c.y; vec4 v = viewMatrix * vec4(c, 1.0); float s = 3.2 + vD * 0.085; v.xy += position.xy * s * mix(vec2(1.0), vec2(0.55, 2.6), uFlip); gl_Position = projectionMatrix * v; }',
           fragmentShader: ['uniform float uT, uFlip; varying vec2 vQ; varying float vD;', BRNOISE, 'void main() { float r = length(vQ), f = 0.82 + 0.36 * bn(vec2(uT * 6.0, 1.7)); float core = exp(-r * r * mix(26.0, 60.0, smoothstep(10.0, 90.0, vD))), halo = pow(max(0.0, 1.0 - r), 2.6); vec3 c = vec3(1.0, 0.48, 0.16) * halo * 0.30 + vec3(1.0, 0.76, 0.42) * core * 1.15; gl_FragColor = vec4(c * f * mix(1.0, 0.55, uFlip) * smoothstep(1.5, 9.0, vD), 1.0); }'].join('\n') }));
           const q = new THREE.Mesh(g, m); q.frustumCulled = false; q.renderOrder = flip ? 0.6 : 2.5; SC.add(q); } }
@@ -189,16 +190,33 @@
       const zB = R.Z(T.burn), xB = R.X(T.burn), yB = R.Y(T.burn);
       const embM = fly(90, [1, 1, 1], '  float age = uEmber * (0.55 + 0.9 * iR.w); p = vec3(' + xB.toFixed(3) + ', ' + yB.toFixed(3) + ', ' + zB.toFixed(3) + ') + vec3((iR.x - 0.5) * 3.4 + 0.35 * sin(age * 2.2 + iR.w * 30.0), (iR.y - 0.5) * 2.2 + 0.42 * age + 0.2 * sin(age * 3.1 + iR.x * 20.0), -5.2 - iR.z * 9.0); a = step(0.001, uEmber) * smoothstep(5.4, 0.8, age) * (0.62 + 0.38 * sin(age * 9.0 + iR.y * 40.0)); L = uStreak * 0.7;', [1.9, 0.62, 0.18], 7.0);
 
-      /* ---- THE TELEPHONE at the end of it all, lying on a dark varnished table, its screen up, seen low and out of focus as a lens sees a thing it has not found yet: so its number is eight soft
-         round lights and never a number (no digit is drawn anywhere), and its keys twelve more, and a key glows as each of the eight comes on: somebody is pressing them, and nobody is there */
+      /* ---- THE TELEPHONE at the end of it all, lying on a dark varnished table, its screen up: first seen low and out of focus, soft round lights and nothing more; then the lens rises over it and finds
+         it, and it is his phone, its dial screen open on MY MOBILE NUMBER and eight digits hidden behind eight dots. (R173, Chad, 24 Dec 2026: "i am not sure whats on the phone at the ending shot?": until
+         then it stayed out of focus to the end and nobody could have known.) As he says "my mobile number" the dots give way one by one, each to a digit that is never still: his old number turning into another,
+         which is the case itself. No number can ever be read: every digit turns, each at its own pace, and the first never shows a figure a number here begins with (3, 6, 8, 9). A key glows as each of the
+         eight comes on: somebody is pressing them, and nobody is there */
+      const SCRW = 0.0676, SCRH = 0.1456, NUMY = -0.0452, NUMP = 0.0069, NUMG = 0.0040, NUMH = 0.0108, KEYX = 0.0205, KEYY = -0.0225, KEYD = 0.0163;
+      const paint = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.textAlign = 'center'; x.textBaseline = 'middle'; f(x, w, h); const t = keep(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 8; return t; };
+      const FACEF = (w, px) => w + ' ' + px.toFixed(1) + 'px -apple-system, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+      U.tScr = { value: paint(640, 1380, (x, w, h) => { const k = w / SCRW, X = (m) => w / 2 + m * k, Y = (m) => h / 2 + m * k, disc = (mx, my, r, c) => { x.fillStyle = c; x.beginPath(); x.arc(X(mx), Y(my), r * k, 0, 6.2832); x.fill(); };
+        const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#0d1a33'); g.addColorStop(0.45, '#0a1326'); g.addColorStop(1, '#070c18'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+        x.fillStyle = '#c9d6ec'; x.font = FACEF(600, 0.0027 * k); x.textAlign = 'left'; x.fillText('22:48', X(-0.0292), Y(-0.0689)); x.textAlign = 'center';
+        x.strokeStyle = '#c9d6ec'; x.lineWidth = 0.00022 * k; x.strokeRect(X(0.0248), Y(-0.0702), 0.0045 * k, 0.0023 * k); x.fillRect(X(0.0252), Y(-0.0698), 0.0026 * k, 0.0015 * k); x.fillRect(X(0.0295), Y(-0.0694), 0.0004 * k, 0.0007 * k);
+        x.fillStyle = '#a9bee0'; x.font = FACEF(600, 0.0049 * k); x.fillText('My mobile number', X(0), Y(-0.0572));
+        x.fillStyle = 'rgba(150,180,230,0.20)'; x.fillRect(X(-0.0275), Y(-0.0357), 0.055 * k, 0.00016 * k);
+        const L = ['', 'ABC', 'DEF', 'GHI', 'JKL', 'MNO', 'PQRS', 'TUV', 'WXYZ']; for (let i = 0; i < 12; i++) { const mx = KEYX * (i % 3 - 1), my = KEYY + KEYD * Math.floor(i / 3), ch = i < 9 ? String(i + 1) : i === 9 ? '*' : i === 10 ? '0' : '#', sub = i < 9 ? L[i] : i === 10 ? '+' : '';
+          disc(mx, my, 0.0070, 'rgba(132,164,220,0.15)'); x.fillStyle = '#e8effb'; x.font = FACEF(500, (ch === '*' ? 0.0098 : 0.0068) * k); x.fillText(ch, X(mx), Y(my + (ch === '*' ? 0.0021 : sub ? -0.0010 : 0.0003))); if (sub) { x.fillStyle = '#94a9cc'; x.font = FACEF(600, 0.0018 * k); x.fillText(sub, X(mx), Y(my + 0.0036)); } }
+        const cy = KEYY + KEYD * 4 + 0.0018; disc(0, cy, 0.0076, '#1fae55'); x.save(); x.translate(X(0), Y(cy)); x.rotate(-2.36); x.strokeStyle = '#f2fff6'; x.lineCap = 'round'; x.lineWidth = 0.0013 * k; x.beginPath(); x.arc(0, -0.0024 * k, 0.0042 * k, 0.22 * Math.PI, 0.78 * Math.PI); x.stroke(); x.lineWidth = 0.0024 * k; for (const a of [0.20, 0.80]) { const q = a * Math.PI, px = Math.cos(q) * 0.0042 * k, py = -0.0024 * k + Math.sin(q) * 0.0042 * k; x.beginPath(); x.moveTo(px, py); x.lineTo(px + (a < 0.5 ? -0.0004 : 0.0004) * k, py - 0.0007 * k); x.stroke(); } x.restore(); }) };
+      /* (the digits themselves, two reels of ten: every figure; and the first place's, without 3, 6, 8 and 9) */
+      U.tDig = { value: paint(256, 1280, (x, w) => { x.fillStyle = '#000'; x.fillRect(0, 0, w, 1280); x.fillStyle = '#fff'; x.font = FACEF(600, 118); for (const [c, S] of [[0, '0123456789'], [1, '0124570152']]) for (let i = 0; i < 10; i++) x.fillText(S[i], 64 + 128 * c, 1280 - 128 * i - 60); }) }; U.tDig.value.wrapT = THREE.RepeatWrapping; U.uRoll = { value: 0 }; U.uTurn = { value: 0 };
       const PH = { z: R.Z(T.cut) - 0.262, x: R.X(T.cut), y: R.Y(T.cut) - 0.152 };
       { const tg = keep(new THREE.PlaneGeometry(3.2, 3.2)); tg.rotateX(-Math.PI / 2);
         const tm = keep(new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false,
           vertexShader: 'uniform vec3 uEye; varying vec3 vP, vV; void main() { vP = position; vec4 w = modelMatrix * vec4(position, 1.0); vV = uEye - w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
-          fragmentShader: ['uniform float uPhone, uLit, uSoft, uT; varying vec3 vP, vV;', BRNOISE,
+          fragmentShader: ['uniform float uPhone, uLit, uSoft, uSwell, uT, uRoll, uTurn; uniform sampler2D tScr, tDig; varying vec3 vP, vV;', BRNOISE,
             'float rb(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }',
             'const vec2 BD = vec2(0.0362, 0.0752); const float HT = 0.0082;',
-            'void main() { vec2 p = vP.xz; vec3 v = normalize(vV); vec2 st = v.xz / max(v.y, 0.04); float w = 0.0014 + 0.0016 * uSoft;',
+            'void main() { vec2 p = vP.xz; vec3 v = normalize(vV); vec2 st = v.xz / max(v.y, 0.04); float w = 0.00022 + 0.0028 * uSoft;',
             /* the boards: long grain across the way, open pores, two joints; under lacquer, so what lights them is a cold sheen off a window somewhere behind, and the telephone */
             '  float bd = floor(p.y / 0.19 + 0.35), bs = fract(p.y / 0.19 + 0.35), sh = bh(vec2(bd, 3.0)); vec2 g = vec2(p.x * 7.0 + sh * 40.0, p.y * 150.0 + sh * 19.0);',
             '  float gr = bn(vec2(g.x + bn(p * vec2(3.0, 16.0) + sh * 9.0) * 1.8, g.y)) * 0.55 + bn(vec2(g.x * 3.1, g.y * 2.9)) * 0.45, po = smoothstep(0.66, 0.92, bn(vec2(p.x * 34.0 + sh * 7.0, p.y * 900.0)));',
@@ -210,14 +228,25 @@
             '  c += vec3(0.40, 0.58, 0.95) * exp(-pow(p.x / 0.045, 2.0)) * smoothstep(0.0, 0.004, p.y - BD.y) * exp(-(p.y - BD.y) / 0.045) * (0.05 + 0.03 * uLit / 8.0) * (0.6 + 0.4 * gr);',
             /* the telephone: its sides (three heights of it), its rim, its glass */
             '  vec2 pt = p + st * HT; float top = rb(pt, BD, 0.0085), side = min(rb(p + st * HT * 0.33, BD, 0.0085), min(rb(p + st * HT * 0.66, BD, 0.0085), rb(p, BD, 0.0085))); float body = 1.0 - smoothstep(-w, w, min(top, side)), face = 1.0 - smoothstep(-w, w, top);',
-            '  float shd = exp(-max(side, 0.0) / 0.006) * 0.55; c *= 1.0 - shd; c = mix(c, vec3(0.010, 0.013, 0.018) + vec3(0.09, 0.12, 0.17) * smoothstep(0.004, 0.0, abs(top)) * 0.9, body);',
+            '  float shd = exp(-max(side, 0.0) / 0.006) * 0.55; c *= 1.0 - shd; c = mix(c, vec3(0.010, 0.013, 0.018) + vec3(0.09, 0.12, 0.17) * smoothstep(mix(0.0011, 0.0042, uSoft), 0.0, abs(top)) * mix(1.6, 0.9, uSoft), body);',
             '  vec2 sc = BD - vec2(0.0024); float scr = rb(pt, sc, 0.0066), on = 1.0 - smoothstep(-w * 1.3, w * 1.3, scr); vec3 ui = mix(vec3(0.017, 0.030, 0.056), vec3(0.030, 0.048, 0.086), smoothstep(0.07, -0.07, pt.y)) * (1.0 + 0.25 * uLit / 8.0);',
-            '  float bar = 1.0 - smoothstep(0.0, 0.004 + w, rb(pt - vec2(0.0, -0.0445), vec2(0.0290, 0.0058), 0.004)); ui += vec3(0.10, 0.15, 0.24) * bar * 0.55; c = mix(c, ui, on * face);',
+            '  float shp = 1.0 - smoothstep(0.16, 0.80, uSoft); if (shp > 0.0) { vec2 su = vec2(pt.x / ' + SCRW.toFixed(4) + ' + 0.5, 0.5 - pt.y / ' + SCRH.toFixed(4) + '); float ld = 5.0 * uSoft * uSoft + 1.4 * uSoft; vec2 dl = 0.75 * exp2(ld) / vec2(640.0, 1380.0) * step(0.02, uSoft);',
+            '    vec3 tx = uSoft > 0.02 ? 0.25 * (textureLod(tScr, su + dl, ld).rgb + textureLod(tScr, su - dl, ld).rgb + textureLod(tScr, su + vec2(dl.x, -dl.y), ld).rgb + textureLod(tScr, su + vec2(-dl.x, dl.y), ld).rgb) : texture2D(tScr, su).rgb;',
+            /* the number's eight places: a dot, then a digit that turns */
+            '    if (abs(pt.y - (' + NUMY.toFixed(4) + ')) < 0.0085) for (int i = 0; i < 8; i++) { float fi = float(i), cx = (fi - 3.5) * ' + NUMP.toFixed(4) + ' + (fi > 3.5 ? 0.5 : -0.5) * ' + NUMG.toFixed(4) + '; vec2 q = vec2((pt.x - cx) / ' + NUMP.toFixed(4) + ' + 0.5, (pt.y - (' + NUMY.toFixed(4) + ')) / ' + NUMH.toFixed(4) + '); if (q.x < -0.5 || q.x > 1.5) continue;',
+            '      float l = uLit - fi, lit = clamp(l * 2.4, 0.0, 1.0), dt = 1.0 - smoothstep(0.00085, 0.00125 + 0.0016 * uSoft, length(vec2(pt.x - cx, pt.y - (' + NUMY.toFixed(4) + ')))); tx += vec3(0.62, 0.74, 0.95) * dt * 0.62 * (1.0 - lit);',
+            '      if (lit > 0.0 && q.x > 0.0 && q.x < 1.0) { float hh2 = fract(sin(fi * 12.9898 + 4.1) * 43758.5453), sp = 0.72 + 0.56 * hh2, r = fi * 3.37 + uRoll * sp, tw = uTurn * sp, a = 0.0; for (int j = 0; j < 5; j++) { float r1 = r + tw * (float(j) - 2.0) * 0.25, v = floor(r1) + smoothstep(0.52, 0.98, fract(r1)) - q.y * 0.94; a += textureLod(tDig, vec2((fi < 0.5 ? 0.5 : 0.0) + q.x * 0.5, v / 10.0 + 0.05), ld * 0.6 + 0.35).r; }',
+            '        a *= 0.2 * (1.0 - smoothstep(0.42, 0.76, abs(q.y))); tx += vec3(0.80, 0.91, 1.0) * a * lit * (1.05 + 1.5 * exp(-max(l, 0.0) * 1.5) + 2.2 * uSwell); }',
+            '      tx += vec3(0.24, 0.42, 0.80) * lit * exp(-dot(vec2(pt.x - cx, pt.y - (' + NUMY.toFixed(4) + ')), vec2(pt.x - cx, pt.y - (' + NUMY.toFixed(4) + '))) / 0.00003) * (0.10 + 0.55 * exp(-max(l, 0.0) * 1.8) + 0.8 * uSwell); }',
+            /* and the key that is pressed as each comes on */
+            '    for (int i = 0; i < 8; i++) { float l = uLit - float(i); if (l <= 0.0 || l > 5.0) continue; int d = i == 0 ? 0 : i == 1 ? 4 : i == 2 ? 1 : i == 3 ? 7 : i == 4 ? 5 : i == 5 ? 2 : i == 6 ? 6 : 3; vec2 kc = d == 0 ? vec2(0.0, 3.0) : vec2(float((d - 1) % 3) - 1.0, float((d - 1) / 3)); vec2 e2 = pt - vec2(kc.x * ' + KEYX.toFixed(4) + ', ' + KEYY.toFixed(4) + ' + kc.y * ' + KEYD.toFixed(4) + '); float r2 = length(e2); tx += vec3(0.46, 0.66, 1.0) * exp(-l * 1.3) * (0.60 * (1.0 - smoothstep(0.0066, 0.0074, r2)) + 0.35 * exp(-r2 * r2 / 0.00009)); }',
+            '    ui = mix(ui, tx * tx * 0.55 + tx * 0.45, shp); }',
+            '  c = mix(c, ui, on * face);',
             '  float e = max(abs(p.x), abs(p.y)) / 1.6, fog = exp(-dot(vV, vV) * 0.05); gl_FragColor = vec4(c * uPhone * (1.0 - smoothstep(0.35, 1.0, e)) * fog, 1.0); }'].join('\n') }));
         const tq = new THREE.Mesh(tg, tm); tq.position.set(PH.x, PH.y, PH.z); tq.renderOrder = 7; tq.frustumCulled = false; SC.add(tq); mine.table = tq;
         /* the lights on its glass, each a disc as wide as the lens is open: [x, along the glass toward the eye, radius, how bright, which of the eight it is or -1, which of the eight presses it, r, g, b] */
-        const DI = [], NUM = [0, 4, 1, 7, 5, 2, 6, 3], KEYS = [1, 2, 3, 4, 5, 6, 7, 8, 9, -1, 0, -1]; for (let i = 0; i < 8; i++) DI.push([-0.0263 + 0.00752 * i, -0.0445, 0.0029, 1.0, i, -9, 1.0, 0.97, 0.92]);
-        KEYS.forEach((d, i) => DI.push([-0.0205 + 0.0205 * (i % 3), -0.0240 + 0.0162 * Math.floor(i / 3), 0.0037, d < 0 ? 0.13 : 0.23, -1, NUM.indexOf(d), 0.55, 0.72, 1.0])); DI.push([0, 0.0452, 0.0060, 0.52, -1, -9, 0.16, 0.95, 0.50]);
+        const DI = [], NUM = [0, 4, 1, 7, 5, 2, 6, 3], KEYS = [1, 2, 3, 4, 5, 6, 7, 8, 9, -1, 0, -1]; for (let i = 0; i < 8; i++) DI.push([(i - 3.5) * NUMP + (i > 3 ? 0.5 : -0.5) * NUMG, NUMY, 0.0027, 0.55, -1, -9, 0.80, 0.90, 1.0]);
+        KEYS.forEach((d, i) => DI.push([KEYX * (i % 3 - 1), KEYY + KEYD * Math.floor(i / 3), 0.0044, d < 0 ? 0.13 : 0.21, -1, NUM.indexOf(d), 0.55, 0.72, 1.0])); DI.push([0, KEYY + KEYD * 4 + 0.0018, 0.0064, 0.52, -1, -9, 0.16, 0.95, 0.50]);
         const BK = [], rb = rng(55761); for (let i = 0; i < 26; i++) { const q = rb(), w = rb(), c = w < 0.50 ? [0.62, 0.78, 1.0] : w < 0.72 ? [0.80, 0.90, 1.0] : w < 0.84 ? [0.30, 0.85, 0.80] : w < 0.93 ? [1.0, 0.30, 0.26] : [1.0, 0.72, 0.62]; BK.push([-1.15 + 2.75 * rb() * (0.6 + 0.4 * q), 0.05 + 0.80 * Math.pow(rb(), 1.5), -2.6 - 1.3 * q, 0.036 + 0.052 * rb(), (0.035 + 0.12 * Math.pow(rb(), 2)) * (R.nar ? 0.8 : 1)].concat(c)); }
         const g = keep(new THREE.InstancedBufferGeometry()); g.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, -1, 0, 1, 1, 0, -1, 1, 0], 3)); const n = DI.length + BK.length, A = new Float32Array(n * 4), C = new Float32Array(n * 4), E = new Float32Array(n);
         BK.forEach((d, j) => { const i = DI.length + j; A.set([PH.x + d[0], PH.y + d[1], PH.z + d[2], d[3]], i * 4); C.set([d[5], d[6], d[7], d[4]], i * 4); E[i] = -2; });
@@ -225,7 +254,7 @@
         const m = keep(new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false,
           vertexShader: ['attribute vec4 iA, iC; attribute float iE; uniform float uLit, uSoft, uPhone, uSwell; varying vec2 vQ; varying vec3 vC; varying float vS;',
             'void main() { vQ = position.xy; float a = iC.a, r = iA.w * (0.72 + 0.34 * uSoft); if (iE >= 0.0 && iE < 50.0) { float l = uLit - iE, on = clamp(l * 2.2, 0.0, 1.0); a = 0.10 + on * (0.85 + 1.6 * exp(-max(l, 0.0) * 2.0)) + 1.6 * uSwell * on; r *= 1.0 + 0.30 * exp(-max(l, 0.0) * 2.2) * on + 0.9 * uSwell; } else if (iE > 50.0) { float l = uLit - (iE - 100.0); a += l > 0.0 ? 0.95 * exp(-l * 2.4) : 0.0; } else if (iE < -1.5) { a *= 1.0 - 0.7 * uSwell; r = iA.w; }',
-            '  vC = iC.rgb * a * uPhone; vec4 v = viewMatrix * vec4(iA.xyz, 1.0); vS = clamp(0.35 / uSoft, 0.2, 0.6); v.xy += position.xy * r * 1.12; gl_Position = projectionMatrix * v; }'].join('\n'),
+            '  if (iE > -1.5) a *= smoothstep(0.14, 0.72, uSoft); vC = iC.rgb * a * uPhone; vec4 v = viewMatrix * vec4(iA.xyz, 1.0); vS = clamp(0.35 / uSoft, 0.2, 0.6); v.xy += position.xy * r * 1.12; gl_Position = projectionMatrix * v; }'].join('\n'),
           fragmentShader: 'varying vec2 vQ; varying vec3 vC; varying float vS; void main() { float r = length(vQ) * 1.12, d = 1.0 - smoothstep(0.86, 1.06, r), e = smoothstep(0.55, 0.92, r) * d; gl_FragColor = vec4(vC * (d * 0.80 + e * 0.38), 1.0); }' }));
         const q = new THREE.Mesh(g, m); q.renderOrder = 8; q.frustumCulled = false; SC.add(q); mine.phone = q; }
 
@@ -297,8 +326,13 @@
       pq.onBeforeRender = (r) => { if (warm || BU.uOpen.value > 0) drawIn(r); }; fs.onBeforeRender = (r) => drawIn(r);
       world.add(pq); world.add(hq); world.add(iq); world.add(fs);
       const pS = new V3(), aS = new V3(), eW = new V3(), aW = new V3(), xa = new V3(), ya = new V3(), za = new V3();
+      /* THE QUIET'S OWN WAY for the lens (R173), begun in the black after the fire: low over the table and a long way back, the phone a few soft lights; then up and over it as he speaks, until it looks down on the
+         dial screen; then in, slowly, to the number. Back from the phone's middle, up from the table, aside; and where along the glass it looks: each one smooth curve of the film's clock */
+      const Q1 = { back: brCurve(R.nar ? [[R.cut, 0.60], [T.line - 0.4, 0.43], [T.line2, 0.305], [T.digits, 0.232], [T.cut, 0.176]] : [[R.cut, 0.86], [T.line - 0.4, 0.60], [T.line2, 0.37], [T.digits, 0.215], [T.cut, 0.150]]), up: brCurve([[R.cut, 0.120], [T.line - 0.4, 0.160], [T.line2, 0.240], [T.digits, 0.272], [T.cut, 0.222]]),
+                   side: brCurve([[R.cut, 0.075], [T.line, 0.045], [T.line2, 0.012], [T.digits, 0], [T.cut + 1, 0]]), at: brCurve(R.nar ? [[R.cut, -0.05], [T.line, -0.012], [T.line2, 0.002], [T.digits, 0.006], [T.cut, -0.012]] : [[R.cut, 0], [T.line, -0.004], [T.line2, -0.010], [T.digits, -0.012], [T.cut, -0.030]]) };
       /* the lens at a moment, in the glass's frame */
-      const lensAt = (t) => { const x = R.X(t), y = R.Y(t), z = R.Z(t), v = R.speed(t), la = Math.max(2.6, v * 0.95), th = t + 0.95, w = brSm(T.cross - 1.7, T.cross + 0.5, t);
+      const lensAt = (t) => { if (t >= R.cut) { pS.set(PH.x + Q1.side(t), PH.y + Q1.up(t), PH.z + Q1.back(t)); aS.set(PH.x, PH.y + 0.006, PH.z + Q1.at(t)); return { v: R.speed(t) }; }
+         const x = R.X(t), y = R.Y(t), z = R.Z(t), v = R.speed(t), la = Math.max(2.6, v * 0.95), th = t + 0.95, w = brSm(T.cross - 1.7, T.cross + 0.5, t);
         let ax = R.X(th), ay = R.Y(th), az = z - la; const wP = brSm(T.burn + 0.6, T.burn + 3.4, t); ax += (PH.x - ax) * wP; ay += (PH.y + 0.004 - ay) * wP; if (wP > 0) az += (PH.z - az) * wP;
         /* a glance at each of the first panes as it comes up, less and less as they come quicker */
         for (const p of PN) { if (p.i > 9 || p.extra) break; const c0 = p.t - 1.05 * p.gap, u = (t - c0) / (0.95 * p.gap), g = Math.abs(u) < 1 ? Math.pow(1 - u * u, 2) * 0.30 * (1 - p.i / 10) : 0; if (g > 0) { ax += (p.x - ax) * g; ay += (p.y - ay) * g; } }
@@ -313,7 +347,7 @@
         lay(t) { drawn = false; colour(t); const v = lensAt(t).v, f = R.lens(t), ro = R.roll(t), z = pS.z, inside = z < 0.30;
           /* what is behind the glass, seen from the same place by its own lens */
           cam2.fov = f; cam2.position.copy(pS); cam2.up.set(0, 1, 0); cam2.lookAt(aS); if (ro) cam2.rotateZ(ro); cam2.updateMatrixWorld(true); U.uEye.value.copy(pS); U.uT.value = t;
-          U.uStreak.value = Math.min(2.4, Math.max(0, v - 1.2) * 0.085); U.uDust.value = brSm(T.k3, T.cross, t) * (1 - brSm(T.burn - 0.3, T.burn + 0.2, t)) * 0.9 + 0.25 * brSm(T.burn + 1.0, T.burn + 4, t); U.uEmber.value = Math.max(0, t - T.burn); U.uPhone.value = brSm(T.burn + 0.5, T.burn + 2.2, t); U.uSwell.value = brSm(T.white - 0.25, T.cut + 0.05, t); U.uLit.value = Math.max(0, Math.min(9.5, (t - T.digits) / T.each)); U.uSoft.value = 1 - 0.35 * brSm(T.burn + 4, T.digits, t);
+          U.uStreak.value = Math.min(2.4, Math.max(0, v - 1.2) * 0.085); U.uDust.value = brSm(T.k3, T.cross, t) * (1 - brSm(T.burn - 0.3, T.burn + 0.2, t)) * 0.9 + 0.25 * brSm(T.burn + 1.0, T.burn + 4, t); U.uEmber.value = Math.max(0, t - T.burn); U.uPhone.value = brSm(T.burn + 0.5, T.burn + 2.2, t); U.uSwell.value = brSm(T.white - 0.25, T.cut + 0.05, t); U.uLit.value = Math.max(0, Math.min(9.5, (t - T.digits) / T.each)); U.uSoft.value = 1 - brSm(T.line + 1.0, T.line2 + 1.3, t); { const a = Math.max(0, t - T.digits), b = Math.max(0, t - T.digits - 2.6); U.uRoll.value = 5.0 * a + 4.6 * b * b; U.uTurn.value = (5.0 + 9.2 * b) / 60; }
           mine.water.position.x = pS.x; mine.water.position.z = pS.z - 120; mine.sky.position.set(pS.x, -1.35, pS.z - 168); mine.sky.visible = t < T.burn; mine.water.visible = t < T.burn; mine.phone.visible = mine.table.visible = t > T.burn + 0.3;
           warm = seen < 2 && t < T.k1 - 0.4; if (warm) { mine.phone.visible = mine.table.visible = true; }
           ring(0, T.k1, -0.17, 0.13, 0.75, t); ring(1, T.k2, 0.15, -0.06, 0.95, t); ring(2, T.k3, -0.02, 0.04, 1.25, t); ring(3, T.k3 + 0.55, 0.0, 0.03, 0.9 * brSm(T.k3, T.k3 + 1, t), t);
@@ -337,7 +371,7 @@
     function picBridge(T) {
       let B = null;
       return {
-        begin(api, s) { F1.s = s; F1.film = 'bridge'; F1.lit = ''; F1.api = api; noHands(); if (!B) { B = brMake(T); BRG.made = B; } for (const P of people) hideF(P);
+        begin(api, s) { F1.s = s; F1.film = 'bridge'; F1.lit = ''; F1.api = api; noHands(); if (WORLD.rlHold) WORLD.rlHold(true); if (!B) { B = brMake(T); BRG.made = B; } for (const P of people) hideF(P);
           WORLD.curtainsAt('r914', 0.72); WORLD.mirrorPose('r914', 'hang'); WORLD.mirrorAt('r914', 0); WORLD.mirrorFx('r914', null); if (WORLD.mirrorMarks) WORLD.mirrorMarks('r914', null); if (WORLD.bagOn) WORLD.bagOn(false); },
         frame(t) { camera.rotation.y = 0; camera.position.set(0, 0, 0); noHands(); for (const P of people) hideF(P); f1Look(BRG.look || 'MORNING'); if (WORLD.lookName() !== (BRG.look || 'MORNING')) WORLD.look(BRG.look || 'MORNING'); if (typeof dayOut === 'function') dayOut(false);                    // (the room's morning light, but no day outside its window yet)
          
@@ -346,7 +380,7 @@
           const inside = t > T.cross - 0.2; bedsFilm(inside ? {} : { ac: 0.34 * (1 - brSm(T.k3, T.cross - 0.4, t)), city: 0.16 * (1 - brSm(T.k3, T.cross - 0.4, t)) });
           if (B) { B.lay(t); F1.seg = B.pq.visible ? 0 : t < B.R.cut ? 1 : 2; }      // (past the glass the engine's own lens is parked in the sky, and in the black after the fire the lens is another: two cuts, for whoever reads it)
           f1Levels(); },
-        end() { F1.film = ''; if (B) { B.free(); B = null; BRG.made = null; } camera.rotation.y = 0; camera.rotation.z = 0; camera.position.set(0, 0, 0); if (kit && kit.hush) kit.hush(0, { secs: 0 }); WORLD.mirrorAt('r914', 0); WORLD.curtainsAt('r914', 0); if (WORLD.gradeOver) WORLD.gradeOver(null, 0); bedsFilm(null); WORLD.look('ROOM'); }
+        end() { F1.film = ''; if (WORLD.rlHold) WORLD.rlHold(false); if (B) { B.free(); B = null; BRG.made = null; } camera.rotation.y = 0; camera.rotation.z = 0; camera.position.set(0, 0, 0); if (kit && kit.hush) kit.hush(0, { secs: 0 }); WORLD.mirrorAt('r914', 0); WORLD.curtainsAt('r914', 0); if (WORLD.gradeOver) WORLD.gradeOver(null, 0); bedsFilm(null); WORLD.look('ROOM'); }
       };
     }
     const BRG = { made: null, look: null };

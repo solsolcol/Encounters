@@ -32,6 +32,7 @@
        at full pace the fall read four times as fast as anyone sees it. Missed, and held) */
     mirror: () => { at(5.4, -29.4, 1.5); return [FM.mirror(MR55), MR55, fallClock(MR55, false)]; }, mirrorHeld: () => { at(5.4, -29.4, 1.5); return [FM.mirror(MR55), MR55, fallClock(MR55, true)]; },
     mirrorB: () => { const T = mirrorClockB(S0); return [FM.mirrorB(T, false), T]; }, mirrorBx: () => { const T = mirrorClockB(LX); return [FM.mirrorB(T, true), T]; },
+    bridge: () => [FM.bridge(BR55), BR55],
     close: () => [FM.close(CL55), CL55] };
   for (const k of ['A', 'B', 'C', 'D']) { FILMS['end' + k] = () => { const T = endClock(k, S0); return [FILMSAPI.end(k, T, S0), T]; }; FILMS['end' + k + 'x'] = () => { const T = endClock(k, LX); return [FILMSAPI.end(k, T, LX), T]; };
     /* (22 Dec 2026, R118: the endings with the ledger's P, his answer at the knock, stage the two differently at her door in A and D, and no run of this check had ever played one:

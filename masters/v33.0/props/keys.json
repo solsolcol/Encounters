@@ -268,5 +268,11 @@
   "key": "w55ltr916",
   "file": "w55ltr916.glb",
   "note": "her room: what every lamp, the window and the door give at each point of the room, each apart, from six sides (masters/v33.0/light)"
+ },
+ {
+  "group": "the bridge into Season 2",
+  "key": "w55season",
+  "file": "w55season.webp",
+  "note": "the season's twenty-five chapters, a picture and its depth each (bridge/season.py)"
  }
 ]

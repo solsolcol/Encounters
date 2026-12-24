@@ -22,7 +22,7 @@ VERSION = "33.0"
 # shown beside the version on the title screen and on ?diag, so the build on a phone can be told at a glance and held
 # against a report. BUMPED WITH EVERY BUILD THAT GOES LIVE, in the commit that makes it; a new chapter's run starts
 # again at 1 with its own version above.
-BUILD = "171"
+BUILD = "172"
 
 d = pathlib.Path(__file__).resolve().parent
 shell = (d / 'shell.html').read_text()
@@ -1176,6 +1176,8 @@ ASSETS = {
     # e5c5 (props): the two bedrooms' real light, traced (R69, R72; judged and turned on 23 Dec 2026)
     'w55ltr914':    ('assets/w55ltr914.glb', True, False),     # his room: what every lamp, the window and the door give at each point of the room, each apart, from six sides (masters/v33.0/light)
     'w55ltr916':    ('assets/w55ltr916.glb', True, False),     # her room: what every lamp, the window and the door give at each point of the room, each apart, from six sides (masters/v33.0/light)
+    # e5c5 (props): the bridge into Season 2
+    'w55season':    ('assets/w55season.webp', True, False),     # the season's twenty-five chapters, a picture and its depth each (bridge/season.py)
     # <<< e5c5 keys: the rows end <<<
     'e4buddha':     ('assets/e4buddha.glb', True, False),     # e4c1 v24.14: Chad's seated Buddha — "Yoga - Buddha" by T.Koeniger (Sketchfab, CC-BY-4.0), 0.32 m, 112k -> 50k triangles, base colour JPEG 2048 (tools/prepstatic.mjs), on the altar's top tier
     # e3c2 v19.6: the evening chant's crowd is Chad's congregation — his four
@@ -1383,7 +1385,7 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            'w55foodcart', 'w55taxi', 'w55shopfronts', 'w55shopsigns', 'w55neon', 'w55plate', 'w55cab', 'w55tuk',
            'w55bus', 'w55grill', 'w55fruit', 'w55wires', 'w55trash', 'w55mstand', 'w55carup', 'w55suvup', 'w55cuts',
            'w55road', 'w55shrine', 'w55busstop', 'w55bin', 'w55cartup', 'w55motoup', 'w55bistro', 'w55dish',
-           'w55saucer', 'w55kopi', 'w55napkin', 'w55handset', 'w55ltr914', 'w55ltr916',
+           'w55saucer', 'w55kopi', 'w55napkin', 'w55handset', 'w55ltr914', 'w55ltr916', 'w55season',
            # <<< e5c5 keys <<<
            }   # v16.6: episode 3's too — the single-file build carries episode 1 alone (and v24.0: episode 4's)
 HOSTED_ONLY |= E2_ONLY

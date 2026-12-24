@@ -16607,7 +16607,7 @@ const ADULT_TAKES = new Set([
   'zv54u5', 'zv54u6', 'zv54u7', 'zv54u8', 'zv54u9', 'zv54u10', 'zv54u11',
   /* E5C4 ADULT END */
   /* E5C5 ADULT BEGIN: v33.0, episode 5 chapter 5 (masters/v33.0/voices/install.py) */
-  'zv55o1', 'zv55o7', 'zv55o8', 'zv55o10', 'zv55o12', 'zv55o4', 'zv55o9', 'zv55o5', 'zv55r1', 'zv55r4',
+  'zv55o1', 'zv55o7', 'zv55o8', 'zv55o10', 'zv55o12', 'zv55o4', 'zv55s1', 'zv55s2', 'zv55o9', 'zv55o5', 'zv55r1', 'zv55r4',
   'zv55r2', 'zv55r3', 'zv55k1', 'zv55k5', 'zv55k2', 'zv55k3', 'zv55k4', 'zv55h3', 'zv55h1', 'zv55h2',
   'zv55h4', 'zv55m5', 'zv55m1', 'zv55m3', 'zv55m6', 'zv55m4', 'zv55m2', 'zv55l1', 'zv55l2', 'zv55l3',
   'zv55q1', 'zv55q2', 'zv55v1', 'zv55v2', 'zv55v3', 'zv55v4', 'zv55v5', 'zv55v6', 'zv55v7', 'zv55v9',
@@ -22634,6 +22634,16 @@ const STING_SAMPLE = {
   u55tep2: ['u55tep2', 1],          // echo, 0.60 s, cue ~0.8: ANSWER IT: his whispered answer: Mo
   u55tep3: ['u55tep3', 1],          // echo, 0.60 s, cue ~0.8: ANSWER IT: his whispered answer: Sa
   u55tep4: ['u55tep4', 1],          // echo, 0.60 s, cue ~0.8: ANSWER IT: his whispered answer: Ra
+  u55bridge: ['u55bridge', 1],      // stem, 27.59 s, cue 0.9: THE BRIDGE's music: from the third knock to the fire, its last bar cut dead on it
+  u55brthru: ['u55brthru', 1],      // fx, 6.20 s, cue 0.95: the lens through the glass; its hit at 0.34 s
+  u55brpast: ['u55brpast', 1],      // stem, 21.70 s, cue 0.85: every pane going by with half a second of its own chapter in it, and the fire at 21.0 s
+  u55brdrop: ['u55brdrop', 1],      // fx, 2.60 s, cue 0.55 to 0.8: the glass answering a knock
+  u55brlow: ['u55brlow', 1],        // stem, 16.90 s, cue ~0.7: the bridge's low note, under its first seconds and its quiet
+  u55brbell: ['u55brbell', 1],      // fx, 7.00 s, cue 0.55: a temple's bell a long way off
+  u55brnum: ['u55brnum', 1],        // fx, 5.18 s, cue 0.6: the eight keys pressed, then, under his last words, the white rising
+  u55brname: ['u55brname', 1],      // stem, 7.10 s, cue 0.95: the season's name
+  zv55s1: ['zv55s1', 1],            // voice, 4.33 s: "There was a period in my life when my luck and career were at a very low point." (S2.01's first line)
+  zv55s2: ['zv55s2', 1],            // voice, 5.76 s: "Then Master Krukai told me my mobile number carried energy. I did not believe him." (S2.01's hook)
   u55theme: ['u55theme', 1],        // stem, 96.49 s, cue ~1: THE FINALE'S THEME (R33's E1): under the opening's titles over Bangkok at night, and the season's close at dawn with its credits
   u55thud: ['u55thud', 1],          // fx, 1.61 s, cue ~0.8: her landing on the carpet when her fall is not caught, in the mirror's one take (R52); its hit at 0.12 s
   u55tone: ['u55tone', 1],          // fx, 7.49 s, cue ~0.8: the feeling: a thin high tone rising; its hit at 2.93 s
