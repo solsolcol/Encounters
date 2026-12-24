@@ -891,6 +891,7 @@ then, and the checks still to run ran on the live build: his word on a deploy st
 - An optimisation is proven, not argued: behind an OPT switch, the same frame compared pixel for pixel and every matrix
   bit for bit, invariants checked. (v15.0)
 - Prove every new check by breaking what it guards, on a throwaway copy, never the real asset. (v14.16)
+- What finds nothing says so and stops the build: a search, a replace by words, a measure, a take asked of a body (five faults of one night were silent and read as good: docs/LEARNINGS.md, 24 Dec 2026). (v34.0)
 - Fix the class, not just the instance: the engine default with a console warning, the harness check or the build-time
   static scan that stops it coming back. (v14.1)
 - If the same fix fails twice, the measure is the wrong one; find the measured why. (v9.3)
