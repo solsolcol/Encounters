@@ -37,7 +37,7 @@ def take(u, f=None):
     except tarfile.ReadError: os.remove(f); return      # (a picture somebody sent home by one of these addresses)
     if any(n.endswith('over.tgz') for n in names) or any(n.endswith('build.txt') for n in names):
         c = commit(f); said = False      # (R160, "Dont u need to review each agent's code and work too": a build waits here until the one who answers for it has read all of it and written its commit into SHIPDIR/read.txt. An agent's push with a new number goes nowhere by itself)
-        while not any(c.startswith(l) for l in rd(os.path.join(D, 'read.txt')) if len(l) >= 8):
+        while not any(c[:8] == l[:8] for l in rd(os.path.join(D, 'read.txt')) if len(l) >= 8):      # (a parcel may carry the commit's short name)
             if not said: said = True; tell('HELD: a build of', c[:8], 'by', whose, 'is ready and nobody has marked it as read (its commit into', os.path.join(D, 'read.txt') + ')')
             if time.time() - T0 > 26 * 60: return
             time.sleep(1)
