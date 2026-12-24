@@ -250,10 +250,11 @@
     function filmLightSet(o) { flShot = o || null; }
     function filmLightHook(P) {
       if (!PLSKY.ready) return;                                      // (the bodies' own shade lands with them, under the curtain: a program is made once, with it)
-      P.group.traverse(o => { if (!o.isMesh || !o.material) return; for (const m of (Array.isArray(o.material) ? o.material : [o.material])) {
+      P.group.traverse(o => { if (!o.isMesh || !o.material) return; const mm = Array.isArray(o.material) ? o.material : [o.material]; if (mm.some(m => m.isMeshStandardMaterial)) plSky(P.key, o);      // (the shade is the PIECE's, not the paint's: two pieces that share one paint, his shoes on his light body and on his full one, each need their own; before the loop, which leaves a paint already hooked: his white shoes were black from build 179 to 181)
+      for (const m of mm) {
         if (!m.isMeshStandardMaterial || m.userData.flHook) continue;
         const prev = m.onBeforeCompile, pk = prev ? String(prev) : '', pkey = m.customProgramCacheKey ? m.customProgramCacheKey() : '';
-        const pu = P.plU || (P.plU = plU()); plSky(P.key, o); const cu = P.cabU || (P.cabU = cabU()), fu = P.faceU || (P.faceU = faceU()), D = FC55.dress(P, o, m, (t) => madeTex.push(t)), mouth = D.mouth, lid = D.lid, lids = D.lids;      // (what a face lays in its own materials: src/faces/cast.mjs)
+        const pu = P.plU || (P.plU = plU()), cu = P.cabU || (P.cabU = cabU()), fu = P.faceU || (P.faceU = faceU()), D = FC55.dress(P, o, m, (t) => madeTex.push(t)), mouth = D.mouth, lid = D.lid, lids = D.lids;      // (what a face lays in its own materials: src/faces/cast.mjs)
         m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); plHook(sh, pu, !(mouth || lid || lids), lids && /sk/.test(D.key)); if (mouth) { mouthHook.call(this, sh, fu); D.before.call(this, sh); } else { filmHook.call(this, sh); faceHook.call(this, sh, fu, lid); D.before.call(this, sh); } cabSkin.call(this, sh, cu); D.after(sh); };
         m.customProgramCacheKey = () => 'pl|' + D.key + (mouth ? 'filmMouth:' : lid ? 'filmLash:' : lids ? 'filmLids:' : 'filmLight:') + pkey + '|' + pk;
         /* (build 129's pictures: a hairline gap along her jaw, where two pieces of the generated skin meet, let the lit shop
