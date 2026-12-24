@@ -98,7 +98,7 @@ def drop(id_):
     f = F / 'asks' / id_ / 'ask.json'; n = 0
     if not f.exists(): return
     a = json.loads(f.read_text())
-    for p in list(JOBS.glob(f'?_{id_}_*')):
+    for p in list(JOBS.glob(f'*_{id_}_*')):
         i = int(p.name.rsplit('_', 1)[1]); p.unlink(missing_ok=True); n += 1; a['take'] = [x for x in a.get('take') or [] if x != i]
     if n: f.write_text(json.dumps(a)); say(f'{id_}: {n} jobs taken out')
     with Lock(F / 'w' / (id_ + '.lock')):
