@@ -15,7 +15,7 @@ def take(u):
         with lock:
             r = subprocess.run([sys.executable, '-I', R + '/tools/ship.py', 'file://' + f, PROXY], capture_output=True, text=True, env=dict(os.environ, SHIPDIR=D)); o = (r.stdout + r.stderr).strip().split('\n')
             live = [l.strip() for l in o if ' LIVE:' in l]; tell(live[0][:200] if live else 'REFUSED (%d): ' % r.returncode + ' | '.join(l.strip()[:200] for l in o if re.search(r'NEW|NOT SENT|STOP|FAILED|Error|GATE', l))[:900])
-    else:
+    elif any(n.endswith('commit.txt') for n in names):      # (anything else is a job's own tar, sent home by one of these addresses: neither a build nor its films)
         c = tarfile.open(f).extractfile(next(n for n in names if n.endswith('commit.txt'))).read().decode().strip(); n = re.search(r'BUILD = "(\d+)"', subprocess.run(['git', '-C', R, 'show', c + ':build.py'], capture_output=True, text=True).stdout)[1]; o = os.path.join(D, 'films-' + n); os.makedirs(o, exist_ok=True)
         with tarfile.open(f) as t:
             for m in t.getmembers():
