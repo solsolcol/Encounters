@@ -8,7 +8,7 @@
 import hashlib, json, os, pathlib, random, re, shutil, subprocess, sys, time
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-SCREENS = ('phone', 'desk'); OPEN, AGAIN, ONE, SIZE = dict(phone=44, desk=54), 14, dict(phone=2.9, desk=5.7), dict(phone=(390, 844), desk=(640, 360))
+SCREENS = ('phone', 'desk'); OPEN, AGAIN, ONE, SIZE = dict(phone=40, desk=57), dict(phone=4, desk=11), dict(phone=2.6, desk=4.4), dict(phone=(390, 844), desk=(640, 360))
 say = print
 try: FONT = lambda n: ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', n); FONT(12)
 except OSError: FONT = lambda n: ImageFont.load_default(n)
@@ -23,11 +23,11 @@ def cut(L, want, s, every):
         for i, p in enumerate(P):
             if not p and n > 1: continue
             fro = 0 if i == 0 and a == 0 else (p[0] - every / 2 if p else a); to = '' if i == n - 1 and b > 9e8 else f'{(P[i + 1][0] - every / 2) if i < n - 1 else b:g}'
-            out.append((f'{f}={fro:g}-{to}#{i + 1}', len(p) * ONE[s] + AGAIN, f))
+            out.append((f'{f}={fro:g}-{to}#{i + 1}', len(p) * ONE[s] + AGAIN[s], f))
     return out
 def share(I, s, most):
     """the pieces dealt out: the dearest first, each to the machine with the least to do; an opening first in its machine, since it needs a page of its own"""
-    w = sum(c for _, c, _ in I); n = max(1, min(len(I), most, round((w + 40) / 130))); M = [[OPEN[s] - AGAIN, []] for _ in range(n)]
+    w = sum(c for _, c, _ in I); n = max(1, min(len(I), most, round((w + 40) / 130))); M = [[OPEN[s] - AGAIN[s], []] for _ in range(n)]
     for x in sorted(I, key=lambda x: -x[1]): m = min(M, key=lambda m: m[0]); m[0] += x[1]; m[1].append(x)
     return [(m[0], [x[0] for x in sorted(m[1], key=lambda x: (x[2] != 'intro', x[0]))]) for m in M if m[1]]
 def jobs(key, L, want, screens, every, most, label):
