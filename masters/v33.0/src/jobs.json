@@ -76,6 +76,66 @@
    "glb": 49012164
   }
  },
+ "f55bus": {
+  "credits": 40,
+  "expires_at": 1798283611831,
+  "image": "masters/v33.0/src/props/refs/bus-a1.png",
+  "image_to_3d": "01a2a299-3a09-726f-b6b0-5c03afdf142d",
+  "remesh": {
+   "12000": "01a2a2aa-8a4d-7386-b88d-3ce1d5662133"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 60000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 58257668
+  }
+ },
+ "f55cables": {
+  "credits": 40,
+  "expires_at": 1798283737976,
+  "image": "masters/v33.0/src/props/refs/cables-a1.png",
+  "image_to_3d": "01a2a29a-386f-7469-a51d-34718808622f",
+  "remesh": {
+   "16000": "01a2a2aa-8d93-75d5-b97f-fdd8a82f1cb3"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 60000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 76132496
+  }
+ },
  "f55cart": {
   "credits": 40,
   "expires_at": 1797818966503,
@@ -182,6 +242,66 @@
   },
   "sizes": {
    "glb": 68066536
+  }
+ },
+ "f55fruit": {
+  "credits": 40,
+  "expires_at": 1798283795587,
+  "image": "masters/v33.0/src/props/refs/fruit-a1.png",
+  "image_to_3d": "01a2a299-50e3-7602-867d-3ffbc35663ed",
+  "remesh": {
+   "16000": "01a2a2aa-8c88-7404-9c74-9758a1457da5"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 50000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 69368440
+  }
+ },
+ "f55grill": {
+  "credits": 40,
+  "expires_at": 1798283721194,
+  "image": "masters/v33.0/src/props/refs/grill-a1.png",
+  "image_to_3d": "01a2a299-43b6-75b1-ba15-adcb29a409f0",
+  "remesh": {
+   "16000": "01a2a2aa-8b54-7345-ae81-d1f7376a3bec"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 50000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 63099084
   }
  },
  "f55kettle": {
@@ -292,6 +412,36 @@
    "glb": 59024492
   }
  },
+ "f55rubbish": {
+  "credits": 40,
+  "expires_at": 1798283902007,
+  "image": "masters/v33.0/src/props/refs/rubbish-a1.png",
+  "image_to_3d": "01a2a29a-417c-726f-afd7-595f081e572a",
+  "remesh": {
+   "8000": "01a2a2aa-8e78-730e-9af9-ca0eedbae790"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 40000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 63888524
+  }
+ },
  "f55slip": {
   "credits": 40,
   "expires_at": 1797814710040,
@@ -346,6 +496,36 @@
    "glb": 56194488
   }
  },
+ "f55stand": {
+  "credits": 40,
+  "expires_at": 1798283799136,
+  "image": "masters/v33.0/src/props/refs/stand-a1.png",
+  "image_to_3d": "01a2a29a-4d3b-765d-b623-55a58c8a3991",
+  "remesh": {
+   "14000": "01a2a2aa-8f98-71eb-bd43-f1b69aa46006"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 50000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 74523700
+  }
+ },
  "f55taxi": {
   "credits": 40,
   "expires_at": 1797820105889,
@@ -371,6 +551,36 @@
   },
   "sizes": {
    "glb": 50915584
+  }
+ },
+ "f55tuktuk": {
+  "credits": 40,
+  "expires_at": 1798283659811,
+  "image": "masters/v33.0/src/props/refs/tuktuk-a1.png",
+  "image_to_3d": "01a2a299-2ca5-7366-b3da-eaa1c80e6a55",
+  "remesh": {
+   "20000": "01a2a2aa-8926-73f7-bf45-fc02c175c799"
+  },
+  "settings": {
+   "ai_model": "latest",
+   "enable_pbr": true,
+   "geometry_resolution": "4k",
+   "image_enhancement": true,
+   "model_type": "standard",
+   "multi_view_thumbnails": true,
+   "save_pre_remeshed_model": false,
+   "should_remesh": true,
+   "should_texture": true,
+   "target_formats": [
+    "glb"
+   ],
+   "target_polycount": 50000,
+   "texture_model": "meshy-7",
+   "texture_resolution": "8k",
+   "topology": "triangle"
+  },
+  "sizes": {
+   "glb": 65819140
   }
  },
  "p55cheryl": {
@@ -511,6 +721,72 @@
     "credits": 9,
     "size": 75229560,
     "task": "01a285f0-e292-7751-9f33-ad682b59f5a6"
+   }
+  }
+ },
+ "p55cheryl2": {
+  "model_file": "masters/v33.0/src/people/body-p55cheryl-40000.glb",
+  "rig": "01a299be-ac19-7040-a252-7b8070d1acf2",
+  "rig_credits": 5,
+  "rig_settings": {
+   "height_meters": 1.62,
+   "include_fingers": false,
+   "skeleton_template": "meshyrig"
+  },
+  "rig_sizes": {
+   "rigged": 40802008,
+   "walk": 40782184
+  },
+  "takes": {
+   "fall": {
+    "actions": [
+     366,
+     370,
+     187,
+     345
+    ],
+    "credits": 12,
+    "size": 40525804,
+    "task": "01a299bf-b216-70ff-8877-35e4687c5389"
+   },
+   "falls2": {
+    "actions": [
+     189,
+     190,
+     185,
+     183
+    ],
+    "credits": 12,
+    "size": 40478256,
+    "task": "01a299ca-61ce-76f6-9199-02eaf0139b30"
+   },
+   "lie": {
+    "actions": [
+     188,
+     265,
+     266,
+     8,
+     182
+    ],
+    "credits": 15,
+    "size": 40531884,
+    "task": "01a299ec-9b5b-7054-be9a-320f348f669e"
+   },
+   "ups": {
+    "actions": [
+     344,
+     346,
+     347,
+     348,
+     349,
+     350,
+     351,
+     352,
+     353
+    ],
+    "credits": 27,
+    "size": 40947392,
+    "task": "01a299ca-6974-72dd-8b25-ba3174bbb3a4"
    }
   }
  }
