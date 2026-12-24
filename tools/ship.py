@@ -13,8 +13,10 @@ for i in range(900):
         urllib.request.urlretrieve(RES, f); break
     except Exception: time.sleep(2)
 else: say('NO RESULTS CAME'); sys.exit(1)
-say('the results are here', os.path.getsize(f) >> 20, 'MB'); tarfile.open(f).extractall(W, filter='data'); os.remove(f); Q = W + '/res'; fc = open(Q + '/filmcheck.txt').read()
-if 'PASSED:' not in fc.split('\n')[-2] + fc.split('\n')[-3] or not os.path.exists(Q + '/pass.json') or 'NOT PASSED' in fc: say('NOT SENT: the motion check did not pass'); print('\n'.join(l for l in fc.split('\n') if ' NEW ' in l or 'PASSED' in l)); sys.exit(2)
+say('the results are here', os.path.getsize(f) >> 20, 'MB'); tarfile.open(f).extractall(W, filter='data'); os.remove(f); Q = W + '/res'; bt = open(Q + '/build.txt').read() if os.path.exists(Q + '/build.txt') else ''
+if bt and 'BUILD_EXIT 0' not in bt: say('NOT SENT: the build itself was refused on the machine'); print('\n'.join('NEW ' + l.strip()[:220] for l in bt.strip().split('\n')[-9:] if l.strip())); sys.exit(2)
+fc = open(Q + '/filmcheck.txt').read()
+if 'PASSED:' not in fc.split('\n')[-2] + fc.split('\n')[-3] or not os.path.exists(Q + '/pass.json') or 'NOT PASSED' in fc: w = [l if ' NEW ' in l else 'NEW ' + l.strip() for l in fc.split('\n') if re.search(r' NEW |PASSED|PAGEERROR|NO SUCH TAKE|DID NOT FINISH', l)]; lost = [l for l in w if re.search(r'NEW +words ', l)]; say('NOT SENT: ' + ('a mend looks for words that are not there (tools/filmcheck/words.mjs)' if lost and len(lost) == len(w) - 1 else 'the motion check did not pass')); print('\n'.join(w)); sys.exit(2)
 L = open(Q + '/lates.txt').read() if os.path.exists(Q + '/lates.txt') else ''
 if L and 'LATES_EXIT 0' not in L: say('NOT SENT: a face goes against its own line (tools/face/lates.mjs)'); print('\n'.join('NEW ' + l for l in L.split('\n') if l and not l.startswith('ok'))); sys.exit(2)      # (every feeling, blink, look and lip of every spoken line, held to the line's own clock)
 REF = open(Q + '/commit.txt').read().strip() if os.path.exists(Q + '/commit.txt') else 'HEAD'; WORDS = opt('say') or re.sub(r'^v[\d.]+: *(build \d+: *)?', '', run('git', '-C', R, 'log', '-1', '--format=%s', REF).stdout.strip())      # (no --say: the commit's own first line)

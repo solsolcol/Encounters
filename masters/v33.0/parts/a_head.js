@@ -129,12 +129,15 @@
     /* (R33's F4) the dawn: warm and soft, the light blooming a little, the shadows cool */
     DAWN: GR({ black: 0.0105, contrast: 0.2495, foot: 0.6, glow: 0.55, knee: 0.66, grain: 0.03, vignette: 0.34, sat: 1.05, shadow: [0.9, 0.96, 1.1], high: [1.1, 1.0, 0.88] }),
     /* (R33, the AAA pass's C4: "play as visions") A GLIMPSE'S OWN LOOK, laid over the place's while the vision shows and for a
-       moment when what it showed comes true: drained and cold, its blacks crushed, its light blooming, a heavy dark edge and
-       coarse grain, so a vision is never read as the room as it is (build 129's glimpses read as "a foggy picture of a
-       corridor", the plan's 20.1) */
-    VISION: GR({ black: 0.06, contrast: 0.52, sat: 0.32, glow: 0.95, knee: 0.48, grain: 0.1, vignette: 0.78, split: 1.4, shadow: [0.78, 0.92, 1.22], high: [0.94, 1.0, 1.1] }),
+       moment when what it showed comes true, so a vision is never read as the room as it is (build 129's glimpses read as "a foggy
+       picture of a corridor", the plan's 20.1). It was drained to a third of its colour until Chad saw it (R231, 24 Dec 2026: "why are they
+       black and white"): IN COLOUR, told by a cold, wrong light: the dark blue where the hotel's is warm, the lamps white where they are
+       amber, the carpet a deeper red, her skin her own; a dark edge, its light blooming, its colours a little apart at the sides */
+    VISION: GR({ black: 0.035, contrast: 0.44, sat: 1.0, glow: 0.9, knee: 0.5, grain: 0.06, vignette: 0.7, split: 1.4, foot: 0.4, shadow: [0.72, 1.01, 1.48], high: [0.97, 1.09, 1.2] }),
+    /* (the first one's second picture, a dark door that opens by itself in a dark hall: its wood, its number and the room behind it are to be seen) */
+    VISIONDOOR: GR({ black: 0.004, contrast: 0.3, sat: 1.0, glow: 0.9, knee: 0.5, grain: 0.06, vignette: 0.55, split: 1.4, foot: 1.8, shadow: [0.72, 1.01, 1.48], high: [0.97, 1.09, 1.2] }),
     /* (23 Dec 2026) the same for a place lit by day (the lobby at first light): at the night's glow and knee its pale walls and her shirt burned to one white */
-    VISIONDAY: GR({ black: 0.09, contrast: 0.5, sat: 0.34, glow: 0.28, knee: 0.84, grain: 0.1, vignette: 0.74, split: 1.4, shadow: [0.76, 0.92, 1.24], high: [0.80, 0.88, 1.0] })
+    VISIONDAY: GR({ black: 0.05, contrast: 0.44, sat: 0.95, glow: 0.28, knee: 0.84, grain: 0.06, vignette: 0.68, split: 1.4, shadow: [0.70, 0.96, 1.32], high: [0.90, 0.99, 1.1] })
   };
 
 //@@LINES

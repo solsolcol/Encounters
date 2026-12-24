@@ -1484,7 +1484,7 @@
            way down the hall under that lamp, waiting, looking at him */
         const dz4 = FL9.z + doorZ(B914), HL = FLOORS[9].lamps, N1 = (NBAY + 1) * 2;
         keys.push(...shotF(T.vis, T.m1, 'run', [FL9.x + 0.22, 0.56, FL9.z - 4.0], [FL9.x + 0.10, 0.80, FL9.z - 31.0], [62, 52], [FL9.x - 0.06, 0.54, FL9.z - 10.6], [FL9.x + 0.10, 0.86, FL9.z - 31.0], [72, 60], { focus: false }),
-                  ...shotF(T.m1, T.m2, 'door', [FL9.x - 0.80, 1.12, dz4 + 0.24], [FL9.x + 1.20, 1.28, dz4 - 0.03], [76, 58], [FL9.x - 0.56, 1.10, dz4 + 0.10], [FL9.x + 1.20, 1.30, dz4 - 0.04], [72, 54], { focus: false }),      // (from right across the hall, its number in the light: from beside it, it was a black door in a black wall)
+                  ...shotF(T.m1, T.m2, 'door', [FL9.x - 1.0, 1.05, dz4 + 1.10], [FL9.x + 1.40, 1.20, dz4 + 0.12], [66, 50], [FL9.x - 0.88, 1.06, dz4 + 1.05], [FL9.x + 1.40, 1.20, dz4 + 0.12], [64, 48.5], { focus: false }),      // (from beside it, by its own lamp: as it swings, his dark room, the foot of his bed and the city in the window are seen behind it. From right across the hall there was only his wardrobe behind it, black on black)
                   ...shotF(T.m2, T.out, 'her', [FL9.x - 0.34, 0.34, dz4 - 7.0], [FL9.x + 0.08, 0.98, dz4 - 0.8], [46, 33], [FL9.x - 0.27, 0.38, dz4 - 5.5], [FL9.x + 0.08, 1.04, dz4 - 0.8], [43, 31], { focus: false }));                      // (from the carpet, the whole of her, small and still between the only two lamps left)
         /* (a run: the lens low and bobbing, a step every 0.21 s; its first picture only) */
         post = (t) => { if (t > T.vis && t < T.m1) { const ph = (t - T.vis) * 15, k = smo(c01((t - T.vis) / 0.25)) * smo(c01((T.m1 - t) / 0.2)); camera.position.set(Math.sin(ph * 0.5) * 0.02 * k, -Math.cos(2 * ph) * 0.025 * k, 0); } };   // (set, never added: the frame's start has put it at nothing; a wave, eased in and out)
@@ -1494,7 +1494,7 @@
             const b = i >> 1, off = T.vis + 0.12 + (NBAY - b) * 0.165, d = t - off, by = b === B914;                                            // (each pair dies with a stammer; the one by his door comes back)
             const dead = d < 0 ? 1 : d < 0.16 ? (Math.floor(d / 0.04) % 2 ? 0.75 : 0.15) : 0;
             WORLD.lampK(9, i, t >= T.m1 && by ? 0.92 - 0.35 * Math.max(0, Math.sin(t * 31) * Math.sin(t * 13.3)) : dead); }
-          WORLD.doorOpen(9, 914, vis && t >= T.m1 ? 0.62 * smo(c01((t - T.m1 - 0.12) / 1.5)) : 0);
+          WORLD.doorOpen(9, 914, vis && t >= T.m1 ? 0.95 * smo(c01((t - T.m1 - 0.12) / 1.5)) : 0);
           if (vis && t >= T.m2) standF(cast.cheryl, FL9.x + 0.10, dz4 - 0.85, Math.PI + 0.06, t); else hideF(cast.cheryl); };
       } else if (n === 2) {
         /* (R37, 21 Dec 2026: what it foretells is ending C's last place, now the lobby at first light, the night clerk at his
@@ -1531,16 +1531,17 @@
           else WORLD.mirrorAt('r916', 0, t, -1, 0.219, -Math.exp(-d * 1.5) * Math.cos(d * 5.2)); };
       }
       keys = keys.concat(ends);
-      /* (R33, the AAA pass's C4: "play as visions") THE VISION'S OWN LOOK over the place's while it shows (GRADES.VISION: drained,
-         cold, its light blooming, a heavy dark edge, coarse grain), laid on its cut and given back on the cut home; its flicker,
-         its shutter and its sound are the film's (z_tail.js filmGlimpse) */
-      const post0 = post, visGr = { on: false };
+      /* (R33, the AAA pass's C4: "play as visions") THE VISION'S OWN LOOK over the place's while it shows (GRADES.VISION: in colour
+         since R231, its light cold and wrong), laid on its cut and given back on the cut home; its flicker, its shutter and its sound are
+         the film's (z_tail.js filmGlimpse) */
+      const post0 = post, visGr = { on: false, g: null }, lookOf = (t) => n === 1 && t >= T.m1 && t < T.m2 ? GRADES.VISIONDOOR : day ? GRADES.VISIONDAY : GRADES.VISION;
       post = (t) => { if (post0) post0(t);
-        const v = t >= T.vis && t < T.back;
+        const v = t >= T.vis && t < T.back, g = v ? lookOf(t) : null;
         /* (HUNT-GONE, 24 Dec 2026: the FIRST vision puts out every lamp but the pair at his door, and since the corridor has its real light, build 176, a lamp that dies takes its ceiling, wall and carpet with it: the door that opens by itself was a black shape on black for a second and a half. While the vision shows, the hall keeps the even light it was directed under) */
-        if (v !== visGr.on && WORLD.gradeOver) { visGr.on = v; if (n === 1 && WORLD.rlHold) WORLD.rlHold(v); WORLD.gradeOver(v ? (day ? GRADES.VISIONDAY : GRADES.VISION) : null, 0); } };
+        if (v !== visGr.on) { visGr.on = v; if (n === 1 && WORLD.rlHold) WORLD.rlHold(v); }
+        if (g !== visGr.g && WORLD.gradeOver) { visGr.g = g; WORLD.gradeOver(g, 0); } };
       return stubFilm('glimpse' + n, keys, [[0, was], [T.vis, look], [T.back, was]], onFrame, post, () => { WORLD.mirrorAt('r916', 0); hideF(cast.cheryl); if (hcAt) standAt(HC, hcAt); if (n === 1) { WORLD.lampsAll(9, 1); WORLD.doorOpen(9, 914, 0); } if (n === 2) hideF(cast.clerk);
-        if (visGr.on && WORLD.gradeOver) { visGr.on = false; if (n === 1 && WORLD.rlHold) WORLD.rlHold(false); WORLD.gradeOver(null, 0); } });
+        if (visGr.on && WORLD.gradeOver) { visGr.on = false; visGr.g = null; if (n === 1 && WORLD.rlHold) WORLD.rlHold(false); WORLD.gradeOver(null, 0); } });
     }
 
     /* ================================================================ F2 · THE MIRROR (the plan's 8; its clock MR55): his look

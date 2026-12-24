@@ -14,3 +14,5 @@ mirrorB=5-31
 knockB=0-20
 endB=98-120
 glimpse1=0-7
+glimpse2=0-7
+glimpse3=0-7

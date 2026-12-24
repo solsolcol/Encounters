@@ -22,7 +22,7 @@ VERSION = "33.0"
 # shown beside the version on the title screen and on ?diag, so the build on a phone can be told at a glance and held
 # against a report. BUMPED WITH EVERY BUILD THAT GOES LIVE, in the commit that makes it; a new chapter's run starts
 # again at 1 with its own version above.
-BUILD = "192"
+BUILD = "193"
 
 d = pathlib.Path(__file__).resolve().parent
 # (24 Dec 2026, R225 and R228) WHAT HAS NOT CHANGED IS NOT DONE AGAIN: the name each asset's bytes give it, and what went into each sound pack, are kept from one build to the next in node_modules/.cache/enc-files.json, each
@@ -1488,15 +1488,18 @@ for key in ASSETS:
     assert f'__{key.upper()}_B64__' in bundle, f'__{key.upper()}_B64__ missing from bundle'
 assert '__ASSET_MAP_B64__' in bundle, '__ASSET_MAP_B64__ missing from bundle'
 
-bundle = bundle.replace('__VERSION__', VERSION)   # the number shown under Credits
-assert '__BUILD__' in bundle, '__BUILD__ missing from bundle'
-bundle = bundle.replace('__BUILD__', BUILD)        # and the build beside it (R111)
+def swap(text, old, new, where):      # (24 Dec 2026, H-REVIEW: a word-for-word change that finds nothing does nothing and says nothing; here it stops the build, by name)
+    assert old in text, f'{where}: {old[:80]!r} is not there to be replaced'
+    return text.replace(old, new)
+
+bundle = swap(bundle, '__VERSION__', VERSION, 'the engine')   # the number shown under Credits
+bundle = swap(bundle, '__BUILD__', BUILD, 'the engine')        # and the build beside it (R111)
 
 guard = lambda js: js.replace('</script', '<\\/script')   # an inline </script> ends the tag early
 
 # ---------------------------------------------------------------- embedded
-emb = bundle.replace('__ASSET_MAP_B64__',
-                     base64.b64encode(b'{}').decode())    # empty map = embedded mode
+emb = swap(bundle, '__ASSET_MAP_B64__',
+           base64.b64encode(b'{}').decode(), 'the engine')    # empty map = embedded mode
 _tokens = lambda text, put: re.sub(r'__([A-Z0-9_]+?)_B64__', lambda m: put.get(m.group(1), m.group(0)), text)      # (every asset's token in one reading of the text, not a reading for each of 800)
 _put = {}
 for key, (name, wanted, _pre) in ASSETS.items():
@@ -1516,9 +1519,9 @@ emb = _tokens(emb, _put)
 single_chapters = {k: t for k, t in chapters.items() if chapter_episode(t) == 1}
 print(f'  single-file build carries episode 1 only: {", ".join(sorted(single_chapters))}')
 all_chapters = '\n'.join(guard(t) for t in single_chapters.values())
-single = shell.replace('<script>/*BUNDLE*/</script>',
-                       '<script>\n' + guard(strings) + '\n' + all_chapters
-                       + '\n' + guard(emb) + '\n</script>')
+single = swap(shell, '<script>/*BUNDLE*/</script>',
+              '<script>\n' + guard(strings) + '\n' + all_chapters
+              + '\n' + guard(emb) + '\n</script>', 'shell.html')
 p = d / 'hellnote.html'
 p.write_text(single)
 print(f'wrote {p} {p.stat().st_size / 1024:.0f} KB')
@@ -1548,9 +1551,11 @@ for key, (name, wanted, _pre) in ASSETS.items():
         (dist / out).write_bytes((d / name).read_bytes())
     asset_map[key] = out
 
-hosted = bundle.replace('__ASSET_MAP_B64__',
-                        base64.b64encode(json.dumps(asset_map).encode()).decode())
+hosted = swap(bundle, '__ASSET_MAP_B64__',
+              base64.b64encode(json.dumps(asset_map).encode()).decode(), 'the engine')
 hosted = _tokens(hosted, {key.upper(): '' for key in ASSETS})      # no bytes ride along
+_left = sorted(set(re.findall(r'__[A-Z0-9_]+?_B64__', hosted)))
+assert not _left, f'the engine asks for assets that build.py does not have: {_left}'
 
 # v15.2: THE FONTS, AT HOME (docs/V15.2-PLAN.md §2). Google answers the one
 # stylesheet URL in shell.html with different font files per browser, so
@@ -1635,10 +1640,10 @@ print(f'  preload for {BOOT}: logo + {", ".join(preload_keys)}'
     'maximum-scale=1,viewport-fit=cover">\n'
     '<meta name="color-scheme" content="light dark">\n'   # v26.18: the page's own dark theme listed (shell.html :root); was 'only light' (v15.2)
     + '\n'.join(preloads) + '\n</head>\n<body>\n'
-    + shell.replace(GF_LINK.group(0), font_script).replace('<script>/*BUNDLE*/</script>',
-                    f'<script defer src="{st_out}"></script>\n'
-                    + ''.join(f'<script defer src="{c}"></script>\n' for c in ch_outs)
-                    + f'<script defer src="{js_out}"></script>')
+    + swap(swap(shell, GF_LINK.group(0), font_script, 'shell.html'), '<script>/*BUNDLE*/</script>',
+           f'<script defer src="{st_out}"></script>\n'
+           + ''.join(f'<script defer src="{c}"></script>\n' for c in ch_outs)
+           + f'<script defer src="{js_out}"></script>', 'shell.html')
     + '\n</body>\n</html>\n')
 
 # v30.0 (docs/HUD-LAYOUT-PLAN.md §3 G): THE PHONE'S OWN CHECK, dist/hud.html. No lab here can run a real Samsung Internet
