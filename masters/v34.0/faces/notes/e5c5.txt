@@ -7,37 +7,46 @@
 ## open
 # zv55o1 | Zavier | Thought: a tired traveller watching the city go by; nothing is wrong yet
 Thought.
-Feels: tired, a little.
+Feels: tired, clearly.
 Looks: at the traffic.
+On "trips": blinks.
+On "friend": half a smile, a little.
 
 # ch55o7 | Cheryl | tired and a little amused at how silly it is
-Feels: tired, clearly; amused, a trace.
+Feels: tired, clearly.
+Then, from "how": disbelieving, a little; amused, a little.
 Looks: at the traffic.
 On "midnight": lifts her brows.
-On "many": frowns.
-After: 1.5 seconds, breathes out.
-Listening: Zavier, amused, a trace, from "cars".
+On "stuck": scoffs, a little.
+On "how": one brow goes up.
+On "many": eyes widen, a little.
+After: 1.5 seconds, sighs.
+Listening: Zavier, amused, a little, from "cars"; half a smile on "many".
 
 # zv55o7 | Zavier | he has sat in this traffic many times
-Feels: tired, a little; amused, a trace.
+Feels: tired, a little; amused, a little.
 Looks: at the traffic.
-On "bangkok": nods.
-After: 1 second.
-Listening: Cheryl, tired, a little, from "every".
+On "bangkok": half a smile.
+On "every": lifts his brows.
+On "night": nods.
+After: 1 second, breathes out.
+Listening: Cheryl, tired, clearly, from "every"; presses her lips on "night".
 
 # ch55o8 | Cheryl | she only wants to be there
 Feels: tired, clearly.
 Looks: at the road; at him from "hotel".
+On "much": bows her brows, a little.
 On "further": lifts her brows.
-After: 1 second.
+After: 1 second, presses her lips.
 
 # zv55o8 | Zavier | he finds the train line for her, glad to have something to point at
-Feels: calm, a little.
+Feels: calm, a little; polite, a little.
 Looks: at the train line.
 On "see": lifts his brows.
+On "there": eyes narrow, a little.
 On "next": nods.
 After: 1.5 seconds.
-Listening: Cheryl, relieved, a trace, from "hotel".
+Listening: Cheryl, relieved, a little, from "hotel"; lifts her brows on "there"; lets go on "next".
 
 # dr55o1 | driver | the end of a long drive
 Feels: polite, a little; tired, a little.
@@ -48,84 +57,111 @@ On "hotel": nods.
 Feels: polite, clearly.
 Looks: at the driver.
 On "thank": nods.
+On "good": half a smile.
 After: 1 second.
 
 # zv55o12 | Zavier | courteous and brief
-Feels: polite, clearly; tired, a trace.
+Feels: polite, clearly; tired, a little.
 Looks: at the clerk.
 On "evening": nods.
-After: 1 second.
-Listening: clerk, polite, a little, from "zavier".
+On "booking": lifts his brows, a little.
+On "zavier": blinks.
+After: 1 second, presses his lips, a little.
+Listening: clerk, polite, clearly, from "evening"; lifts his brows on "booking"; nods on "zavier".
 
 # ck55o1 | clerk | a good host; for an instant, as he says the number, he thinks of the ninth floor
 Feels: polite, clearly.
-On "nine": flash.
-On "welcome": nods.
 Looks: at him; at the key card from "nine"; at him from "sir".
-After: 1.5 seconds.
+On "welcome": nods.
+On "nine": the smile goes.
+On "one": bows his brows, a little.
+On "sir": the smile comes.
+After: 1.5 seconds, swallows.
 
 # ch55o14 | Cheryl | her own booking, said clearly
 Feels: polite, clearly.
 Looks: at the clerk.
-On "separate": nods.
-After: 1 second.
+On "separate": lifts her brows.
+On "cheryl": nods.
+After: 1 second, presses her lips, a little.
+Listening: clerk, polite, clearly, from "separate"; nods on "cheryl".
 
 # ck55o3 | clerk | the same smile, the same thought put away
 Feels: polite, clearly.
-On "miss": nods.
 Looks: at the key card; at her from "miss".
+On "nine": the smile goes.
+On "six": eyes narrow, a little.
+On "miss": the smile comes.
 After: 1 second.
+Listening: Cheryl, polite, a little, from "nine"; nods on "miss".
 
 # ch55o12 | Cheryl | already thinking of tomorrow
 Feels: polite, clearly.
 Looks: at her key card; at the clerk from "what".
 On "thank": nods.
-On "breakfast": lifts her brows.
+On "what": lifts her brows.
+On "breakfast": one brow goes up, a little.
 After: 1 second.
 
 # ck55o2 | clerk | an easy question; he is glad of it
 Feels: polite, clearly.
 Looks: at her.
+On "breakfast": lifts his brows.
 On "six": nods.
+On "ten": half a smile, a little.
 After: 1 second.
-Listening: Cheryl, polite, a little, from "ten".
+Listening: Cheryl, polite, a little, from "six"; nods on "ten".
 
 # ch55o11 | Cheryl | polite because she always is; her eyes are already on her room
 Feels: polite, clearly; tired, a little.
-On "thank": nods.
 Looks: at the clerk; at her key card from "good".
-After: 1 second.
-Listening: clerk, polite, a little, from "thank".
+On "okay": nods.
+On "much": half a smile.
+On "night": nods.
+After: 1 second, sighs, a little.
+Listening: clerk, polite, clearly, from "thank"; nods on "night".
 
 # ch55o6 | Cheryl | she finds the number, then the practical question
-Feels: tired, a little; polite, a little.
+Feels: tired, clearly.
+Then, from "so": polite, a little; tired, a little.
 Looks: at her door; at him from "what".
 On "mine": nods.
-On "seven": lifts her brows.
-After: 1 second.
-Listening: Zavier, tired, a trace, from "breakfast".
+On "what": lifts her brows.
+On "seven": one brow goes up.
+After: 1 second, presses her lips.
+Listening: Zavier, tired, a little, from "breakfast"; lifts his brows on "what"; nods on "seven".
 
 # zv55o4 | Zavier | settled in a word
-Feels: polite, a little; tired, a trace.
+Feels: polite, a little; tired, a little.
 Looks: at her; at his door from "downstairs".
 On "good": nods.
+On "meet": half a smile, a little.
 After: 1 second.
+Listening: Cheryl, polite, a little, from "good"; nods on "downstairs".
 
 # ch55o10 | Cheryl | she knows herself: she may sleep through it
 Feels: amused, a little; tired, a little.
 Looks: at her key card; at him from "start"; at her door from "good".
+On "not": eyes widen, a little.
+On "start": half a smile.
 On "without": lifts her brows.
+On "night": nods.
 After: 1 second.
+Listening: Zavier, amused, a little, from "start"; half a smile on "without".
 
 # zv55o9 | Zavier | a nod between two people who are both tired
 Feels: polite, a little; tired, a little.
 Looks: at her; at his door from "tomorrow".
 On "sure": nods.
+On "tomorrow": half a smile, a little.
+After: 1 second, breathes out.
 
 # zv55o5 | Zavier | Thought: his own door, his own room
 Thought.
-Feels: tired, a little.
+Feels: tired, clearly.
 Looks: at his door.
+On "after": sighs.
+On "own": blinks.
 
 ## room
 # zv55r1 | Zavier | Thought: an ordinary night
@@ -154,149 +190,191 @@ After: 2 seconds, goes still.
 
 ## knock
 # ch55k1 | Cheryl | half laughing; she wants it to be a joke
-Feels: amused, clearly.
+Feels: amused, a little; puzzled, a little.
+Then, from "were": puzzled, clearly.
 Looks: at him; at the corridor from "knocking"; at him from "door".
-On "pranking": lifts her brows.
-After: 1.5 seconds.
-Listening: Zavier, puzzled, a little, from "knocking".
+On "pranking": half a smile.
+On "me": one brow goes up.
+On "were": the smile goes.
+On "knocking": bows her brows.
+On "door": lifts her brows.
+After: 1.5 seconds, presses her lips.
+Listening: Zavier, puzzled, clearly, from "knocking"; bows his brows on "knocking"; lips part on "door".
 
 # ch55k0 | Cheryl | the joke is thinner now
-Feels: amused, a trace; concerned, a little.
+Feels: puzzled, clearly.
+Then, from "thought": concerned, clearly; uneasy, a little.
 Looks: at the wall; at him from "something".
-On "name": lifts her brows.
-After: 1 second.
-Listening: Zavier, puzzled, clearly, from "name".
+On "heard": lifts her brows.
+On "name": bows her brows.
+On "something": pleads, a little.
+On "happened": eyes widen, a little.
+After: 1 second, swallows.
+Listening: Zavier, puzzled, clearly, from "name"; eyes narrow on "wall"; eyes widen, a little on "happened".
 
 # zv55k1 | Zavier | plain, and beginning to add it up
 Feels: puzzled, clearly.
-Hides: some of it.
+Then, from "been": concerned, clearly.
 Looks: at her; at the wall from "whole".
 On "no": shakes his head.
-After: 1.5 seconds.
-Listening: Cheryl, puzzled, a little, from "touch".
+On "anything": lifts his brows.
+On "whole": eyes narrow.
+After: 1.5 seconds, jaw tightens.
+Listening: Cheryl, puzzled, clearly, from "touch"; bows her brows on "anything"; bites her lip on "whole".
 
 # ch55k7 | Cheryl | she tells it again to hear whether it makes sense
 Feels: puzzled, clearly.
-Then, from "nobody": uneasy, a little.
+Then, from "nobody": frightened, a little; uneasy, clearly.
 Looks: at him; at the corridor from "banging"; at him from "nobody".
-On "who": lifts her brows.
+On "who": one brow goes up.
+On "banging": bows her brows.
+On "opened": lifts her brows.
 On "nobody": shakes her head.
-After: 1.5 seconds.
-Listening: Zavier, concerned, a little, from "banging".
+On "outside": eyes widen.
+After: 1.5 seconds, swallows.
+Listening: Zavier, concerned, clearly, from "banging"; bows his brows on "door"; jaw tightens on "nobody".
 
 # zv55k5 | Zavier | he gives her the only half he is sure of
-Feels: concerned, a little.
+Feels: concerned, clearly.
 Looks: at the wall; at her from "thought".
 On "too": nods.
-After: 1.5 seconds.
-Listening: Cheryl, puzzled, a little, from "too".
+On "thought": pleads, a little.
+On "moving": lifts his brows.
+On "around": presses his lips.
+After: 1.5 seconds, breathes out.
+Listening: Cheryl, uneasy, clearly, from "too"; eyes widen on "too"; lips part on "moving".
 
 # ch55k2 | Cheryl | the joke runs out while she is still saying it
-Feels: amused, a little.
-On "so": the smile goes.
-Then, from "so": uneasy, clearly.
+Feels: amused, a little; puzzled, a little.
+Then, from "so": uneasy, clearly; frightened, a little.
 Looks: at him; at the wall from "wasn't" (3); at him from "who".
-On "who": lifts her brows.
+On "wasn't": shakes her head.
+On "unpacking": lifts her brows.
+On "so": the smile goes.
+On "if": bows her brows.
+On "who": eyes widen.
+On "knocking": swallows.
 After: 2 seconds, goes still.
-Listening: Zavier, concerned, a little, from "who".
+Listening: Zavier, concerned, clearly, from "so"; bows his brows on "who"; presses his lips on "knocking".
 
 ## knockB
 # zv55k2 | Zavier | he decides to tell her, and watches how it lands
 Feels: concerned, clearly.
-Hides: some of it.
+Then, from "something": uneasy, clearly.
 Looks: at the corridor; at the wall from "something"; at her from "wall".
 On "don't": shakes his head.
+On "somebody": bows his brows.
+On "think" (2): eyes narrow.
+On "something": jaw tightens.
 On "wall": presses his lips.
-After: 2 seconds.
-Listening: Cheryl, frightened, a little, from "wall".
+After: 2 seconds, swallows.
+Listening: Cheryl, frightened, clearly, from "wall"; bows her brows on "somebody"; eyes widen on "something"; sucks in a breath on "wall".
 
 # ch55k3 | Cheryl | she would rather not have been told; the please is real
-Feels: frightened, clearly.
-Hides: some of it.
+Feels: frightened, strongly.
 Looks: at him; at the wall from "middle"; at him from "please".
 On "don't": shakes her head.
-On "please": breathes in.
+On "say": draws back.
+On "middle": eyes widen.
+On "please": pleads.
+On "things": chin trembles, a little.
 After: 2 seconds, swallows.
-Listening: Zavier, ashamed, a trace, from "please".
+Listening: Zavier, ashamed, clearly, from "please"; bows his brows on "don't"; presses his lips on "please"; breathes out on "things".
 
 # zv55k3 | Zavier | a kind lie, and he is not good at lying
-Feels: calm, a little.
-Hides: most of it.
+Feels: calm, a little; concerned, a little.
 Looks: at the wall; at her from "water".
-On "pipes": flash.
+On "old": lifts his brows.
+On "could": half a smile, a little.
+On "pipes": blinks hard.
+On "inside": jaw tightens.
 After: 1.5 seconds, swallows.
-Listening: Cheryl, puzzled, a little, from "building".
+Listening: Cheryl, puzzled, clearly, from "building"; one brow goes up on "pipes"; lips part on "knocking".
 
 # ch55k4 | Cheryl | she takes it because she wants to
-Feels: doubtful, a little.
-Then, from "okay": relieved, a little.
+Feels: doubtful, clearly.
+Then, from "okay": relieved, a little; uneasy, a little.
 Looks: at him; at the wall from "only"; at him from "sleep".
-On "pipes": lifts her brows.
-After: 1 second, breathes out.
-Listening: Zavier, ashamed, a trace, from "sleep".
+On "pipes": one brow goes up.
+On "okay": lets go.
+On "only": lifts her brows.
+On "sleep": half a smile, a little.
+After: 1 second, sighs.
+Listening: Zavier, ashamed, clearly, from "only"; presses his lips on "sleep".
 
 # ch55k6 | Cheryl | she wants somebody else to hear it too
-Feels: uneasy, a little; puzzled, a little.
+Feels: uneasy, clearly; puzzled, a little.
 Looks: at her door; at him from "listen".
-On "strange": frowns.
+On "strange": bows her brows.
 On "come": nods.
-After: 1 second.
-Listening: Zavier, concerned, a little, from "strange".
+On "listen": eyes widen, a little.
+On "yourself": pleads, a little.
+After: 1 second, bites her lip.
+Listening: Zavier, concerned, clearly, from "strange"; eyes narrow on "listen"; nods on "yourself".
 
 # zv55k4 | Zavier | Thought: he goes because he cannot leave her with it
 Thought.
-Feels: uneasy, a little.
-Hides: some of it.
+Feels: uneasy, clearly.
 Looks: at her door.
+On "uneasy": jaw tightens.
+On "followed": breathes out.
 
 ## hers
 # ch55h1 | Cheryl | a little embarrassed at the mess, then the shock again
-Feels: ashamed, a trace; amused, a trace.
-Then, from "started": uneasy, clearly.
+Feels: ashamed, a little; amused, a little.
+Then, from "started": uneasy, clearly; frightened, a little.
 Looks: at the suitcase; at the wall from "started"; at the suitcase from "left".
-On "shock": breathes in.
-After: 1 second.
+On "just": half a smile.
+On "started": the smile goes.
+On "shock": eyes widen.
+On "left": lifts her brows.
+After: 1 second, presses her lips.
 
 # zv55h3 | Zavier | he asks quietly, as one would ask a patient
-Feels: concerned, a little.
-Hides: some of it.
+Feels: concerned, clearly.
 Looks: at the wall; at her from "here".
+On "sound": bows his brows, a little.
 After: 1.5 seconds.
-Listening: Cheryl, uneasy, a little, from "sound".
+Listening: Cheryl, uneasy, clearly, from "sound"; swallows on "here".
 
 # ch55h4 | Cheryl | the fist comes back to her; then the sting of having answered it
-Feels: uneasy, clearly.
-Then, from "even": ashamed, a little; uneasy, clearly.
+Feels: uneasy, clearly; frightened, a little.
+Then, from "even": ashamed, clearly; uneasy, a little.
 Looks: at the wall; at him from "thought".
-On "fist": frowns.
-On "back": swallows.
-After: 1.5 seconds, presses her lips.
+On "hitting": bows her brows.
+On "fist": winces, a little.
+On "even": shakes her head.
+On "joke": half a smile, a little.
+After: 1.5 seconds, bites her lip.
 Listening: Zavier, concerned, clearly, from "back".
 
 # ch55h2 | Cheryl | showing him the place without going near it
 Feels: uneasy, clearly.
 Looks: at the mirror; at the wall from "wall".
 On "here": nods.
-On "shake": lifts her brows.
-After: 1.5 seconds.
-Listening: Zavier, concerned, a little, from "mirror".
+On "mirror": bows her brows.
+On "bangs": blinks hard.
+On "feel": eyes widen.
+After: 1.5 seconds, swallows.
+Listening: Zavier, concerned, clearly, from "mirror".
 
 # zv55h1 | Zavier | it fits, and he does not like it
 Feels: concerned, clearly.
-Hides: some of it.
 Looks: at the wall; at her from "heard"; at the mirror from "place".
 On "same": presses his lips.
 After: 1.5 seconds.
-Listening: Cheryl, puzzled, clearly, from "side".
+Listening: Cheryl, puzzled, clearly, from "side"; bows her brows on "other"; eyes widen on "same".
 
 # ch55h3 | Cheryl | she works it out aloud and wishes she had not
 Feels: puzzled, clearly.
-Then, from "inside": frightened, a little.
+Then, from "inside": frightened, clearly.
 Looks: at the wall; at him from "mine"; at the wall from "inside".
-On "mine": lifts her brows.
-On "inside": goes still.
+On "not": shakes her head.
+On "your": bows her brows.
+On "mine": one brow goes up.
+On "inside": eyes widen.
 After: 2 seconds, swallows.
-Listening: Zavier, concerned, a little, from "inside".
+Listening: Zavier, concerned, clearly, from "inside".
 
 # zv55h2 | Zavier | the honest half of the truth
 Feels: calm, a little; concerned, a little.
@@ -306,10 +384,12 @@ On "don't": shakes his head.
 After: 1 second.
 
 # ch55h5 | Cheryl | a little impatient: not there, here
-Feels: uneasy, a little.
+Feels: uneasy, clearly.
 Looks: at the window; at the wall from "wall".
 On "no": shakes her head.
-After: 1 second.
+On "sound": bows her brows.
+On "wall": eyes widen, a little.
+After: 1 second, presses her lips.
 
 # zv55h4 | Zavier | he is ruling things out
 Feels: calm, a little.
@@ -321,114 +401,138 @@ After: 1 second.
 Feels: uneasy, a little; tired, a little.
 Looks: at the window; at him from "twice".
 On "locked": nods.
-After: 1 second.
+On "already": lifts her brows.
+On "twice": half a smile, a little.
+After: 1 second, sighs, a little.
 
 ## mirror
 # ch55m7 | Cheryl | she jokes because she is frightened, and hears how it sounds
-Feels: amused, a little; uneasy, clearly.
-On "knocking": the smile goes.
+Feels: uneasy, clearly; amused, a little.
 Looks: at him; at the wall from "tell"; at him from "knocking".
 On "now": lifts her brows.
-After: 1.5 seconds.
-Listening: Zavier, concerned, a little, from "call".
+On "call": one brow goes up.
+On "desk": half a smile.
+On "knocking": the smile goes.
+After: 1.5 seconds, swallows.
+Listening: Zavier, concerned, clearly, from "call"; eyes narrow on "wall".
 
 # zv55m5 | Zavier | he has felt something; everything in him goes quiet
-Feels: calm, clearly.
+Feels: concerned, clearly; calm, a little.
 Looks: at the wall.
-On "wait": goes still.
-On "listen": blinks.
+On "wait": eyes widen, a little.
+On "moment": eyes narrow.
+On "listen": goes still.
 After: 2.5 seconds.
-Listening: Cheryl, frightened, a little, from "say".
+Listening: Cheryl, frightened, clearly, from "say"; sucks in a breath on "wait"; eyes widen on "listen".
 
 # ch55m1 | Cheryl | she has seen it move and he has not; she cannot take her eyes off it
 Feels: frightened, strongly.
-Hides: some of it.
-On "zavier": breathes in.
-On "mirror": flash.
 Looks: at the mirror.
+On "zavier": sucks in a breath.
+On "look": eyes widen.
+On "mirror": lips tremble.
 After: 2.5 seconds, swallows.
-Listening: Zavier, frightened, a trace, from "mirror".
+Listening: Zavier, frightened, clearly, from "mirror"; eyes widen on "look"; jaw tightens on "mirror".
 
 # zv55m1 | Zavier | Thought: he watches it and counts how far away they both are
 Thought.
-Feels: frightened, a little.
+Feels: frightened, clearly.
 Hides: some of it.
 Looks: at the mirror.
+On "shaking": eyes narrow.
+On "banging": blinks hard.
 On "neither": swallows.
+On "anywhere": jaw tightens.
 
 # ch55m5 | Cheryl | it is out loud now
-Feels: terrified, a little.
+Feels: terrified, clearly.
 Looks: at the mirror.
 On "itself": shakes her head.
-On "moving" (2): breathes in.
+On "touching": eyes widen.
+On "moving" (2): pleads.
 After: 1 second, goes still.
-Listening: Zavier, frightened, a trace, from "touching".
+Listening: Zavier, frightened, clearly, from "touching"; bows his brows on "itself"; jaw tightens on "touching".
 
 # ch55m8 | Cheryl | her heel goes
 Feels: terrified, strongly.
 Looks: at him.
 
 # zv55m3 | Zavier | low and steady, for her
-Feels: calm, clearly; concerned, clearly.
-Hides: some of it.
+Feels: concerned, strongly; calm, a little.
 Looks: at the mirror; at her from "step".
+On "come": pleads, a little.
+On "away": nods.
+On "step": eyes widen, a little.
 On "slowly": nods.
-After: 1 second.
-Listening: Cheryl, frightened, clearly, from "away".
+After: 1 second, presses his lips.
+Listening: Cheryl, frightened, strongly, from "away"; lips part on "step"; bites her lip on "slowly".
 
 ## mirrorB
 # ch55m2 | Cheryl | silly with fright, saying sorry to him
-Feels: frightened, clearly; ashamed, a little.
+Feels: ashamed, clearly; frightened, clearly.
 Looks: at the suitcase; at him from "didn't"; at the suitcase from "suitcase".
-On "sorry": shakes her head.
-After: 1.5 seconds, breathes out.
-Listening: Zavier, concerned, clearly, from "sorry".
+On "sorry": winces.
+On "didn't": shakes her head.
+On "own": pleads, a little.
+On "suitcase": bites her lip.
+After: 1.5 seconds, lets go.
+Listening: Zavier, concerned, clearly, from "sorry"; shakes his head on "didn't".
 
 # zv55m6 | Zavier | her first, the mirror after
-Feels: concerned, clearly.
+Feels: concerned, strongly.
 Looks: at her; at the mirror from "hurt".
 On "okay": nods.
-After: 1 second.
+On "are": pleads.
+On "hurt": bows his brows.
+After: 1 second, lips part.
 
 # ch55m6 | Cheryl | not fine, and she says she is
-Feels: frightened, a little; amused, a trace.
-Hides: some of it.
+Feels: frightened, clearly.
 Looks: at the floor; at the mirror from "weak".
-On "fine": nods.
+On "no": shakes her head.
+On "fine": half a smile, a little.
+On "legs": lets go.
+On "weak": mouth turns down, a little.
 After: 1.5 seconds, swallows.
-Listening: Zavier, concerned, a little, from "fine".
+Listening: Zavier, concerned, clearly, from "fine"; bows his brows on "weak".
 
 # ch55m3 | Cheryl | it hurts
 Feels: hurt, strongly.
 Looks: at her wrist.
-On "ah": breathes in.
-On "landed": frowns.
-After: 2 seconds, presses her lips.
-Listening: Zavier, concerned, strongly, from "wrist".
+On "ah": winces, strongly.
+On "landed": blinks hard.
+On "wrist" (2): winces.
+After: 2 seconds, bites her lip.
+Listening: Zavier, concerned, strongly, from "wrist"; winces, a little on "wrist"; bows his brows on "landed".
 
 # zv55m4 | Zavier | he crouches, and keeps his voice slow
-Feels: concerned, clearly.
+Feels: concerned, strongly.
 Looks: at her wrist; at her from "can"; at the mirror from "time".
-On "move": shakes his head.
+On "don't": shakes his head.
+On "move": bows his brows.
+On "can": pleads, a little.
 On "time": nods.
-After: 1.5 seconds.
-Listening: Cheryl, hurt, clearly, from "move".
+After: 1.5 seconds, presses his lips.
+Listening: Cheryl, hurt, clearly, from "move"; nods on "up"; winces, a little on "time".
 
 # zv55m2 | Zavier | Thought: it is beginning, and he knows it
 Thought.
-Feels: concerned, a little.
-Then, from "recognised": calm, clearly.
-Hides: some of it.
+Feels: concerned, clearly.
+Then, from "recognised": calm, clearly; uneasy, a little.
 Looks: nowhere.
-On "about": blinks.
+On "familiar": eyes narrow.
+On "recognised": eyes widen, a little.
+On "knew": jaw tightens.
+On "about": blinks hard.
 
 # ch55m4 | Cheryl | she forgets the mirror; she is looking at a sick friend
-Feels: frightened, clearly; concerned, clearly.
+Feels: concerned, strongly; frightened, clearly.
 Looks: at him.
-On "okay": lifts her brows.
-On "white": frowns.
-On "say": breathes in.
-After: 2 seconds.
+On "zavier": bows her brows.
+On "okay": pleads.
+On "completely": eyes widen.
+On "something": lips tremble.
+After: 2 seconds, swallows.
 Listening: Zavier, calm, clearly, from "completely".
 
 ## link
@@ -451,16 +555,23 @@ Looks: nowhere.
 # zv55q1 | Zavier | Thought: he is back in his own face, a piece at a time
 Thought.
 Feels: tired, strongly.
-Then, from "still": puzzled, a little.
+Then, from "still": puzzled, clearly; tired, a little.
 Looks: down; at the mirror from "still".
-On "eventually": breathes out.
+On "eventually": blinks hard.
+On "quiet": sighs.
+On "still": bows his brows.
+On "discussed": shakes his head.
 
 # zv55q2 | Zavier | Thought: he is sure of one thing only
 Thought.
 Feels: tired, clearly.
-Then, from "change": calm, clearly.
+Then, from "change": calm, clearly; concerned, a little.
 Looks: at the mirror; at the door from "change".
+On "extremely": eyes narrow.
+On "strong": jaw tightens.
+On "change": eyes widen, a little.
 On "room": nods.
+On "argue": presses his lips.
 
 ## thevada
 # zv55v1 | Zavier | something calm, speaking to something behind the glass
@@ -494,157 +605,194 @@ Looks: nowhere.
 Feels: possessed.
 Looks: nowhere.
 After: 3 seconds.
-Listening: Cheryl, terrified, a little, from "ovaro".
+Listening: Cheryl, terrified, clearly, from "ovaro"; eyes widen on "imaral"; lips tremble on "lareth".
 # zv55v12 | Zavier | patient with it, as with a child
 Feels: possessed.
 Looks: nowhere.
 After: 3 seconds.
-Listening: Cheryl, terrified, a little, from "esseth".
+Listening: Cheryl, terrified, clearly, from "esseth"; swallows on "evrid"; chin trembles on "tavrel".
 
 ## endA
 # zv55a0 | Zavier | he makes it sound like an errand
-Feels: calm, clearly; concerned, a little.
-Hides: some of it.
+Feels: concerned, clearly; calm, a little.
 Looks: at her; at the door from "outside"; at her from "until".
+On "need": bows his brows.
 On "first": nods.
-On "until": presses his lips.
-After: 1.5 seconds.
-Listening: Cheryl, puzzled, clearly, from "leave".
+On "don't": shakes his head.
+On "until": eyes widen, a little.
+On "out": presses his lips.
+After: 1.5 seconds, swallows.
+Listening: Cheryl, puzzled, clearly, from "leave"; one brow goes up on "first"; bows her brows on "don't"; lips part on "until".
 
 # ch55a1 | Cheryl | she does not like leaving him with it
-Feels: concerned, clearly; frightened, a little.
+Feels: concerned, strongly; frightened, a little.
 Looks: at him; at the mirror from "that".
-On "you": lifts her brows.
-On "alone": frowns.
-After: 1.5 seconds.
-Listening: Zavier, calm, a little, from "alone".
+On "you": pleads.
+On "want": eyes widen.
+On "alone": shakes her head.
+On "that": winces, a little.
+After: 1.5 seconds, bites her lip.
+Listening: Zavier, calm, a little, from "alone"; half a smile, a little on "alone".
 
 # zv55a1 | Zavier | he tells the truth and leaves out how much of it he does not know
-Feels: calm, clearly.
-Hides: most of it.
+Feels: calm, clearly; polite, a little.
 Looks: at her; at the mirror from "before"; at the door from "door".
-On "fine": nods.
-On "before": flash.
+On "fine": half a smile.
+On "felt": eyes narrow, a little.
+On "before": bows his brows, a little.
+On "stay": nods.
+On "door": presses his lips.
 After: 1.5 seconds.
-Listening: Cheryl, concerned, a little, from "before".
+Listening: Cheryl, concerned, clearly, from "before"; bows her brows on "felt"; nods on "door".
 
 # ch55a2 | Cheryl | she gives him an order of her own
 Feels: concerned, clearly; frightened, a little.
 Looks: at the mirror; at him from "anything"; at the door from "me".
 On "okay": nods.
-On "shout": nods.
+On "right": lifts her brows.
+On "anything": bows her brows.
+On "shout": eyes widen.
+On "me": nods.
 After: 1 second, swallows.
-Listening: Zavier, polite, a trace, from "shout".
+Listening: Zavier, polite, a little, from "shout"; nods on "me".
 
 # ch55a9 | Cheryl | she has caught him, and it frightens her more than the noise
 Feels: doubtful, clearly.
-Then, from "why": uneasy, clearly.
+Then, from "why": frightened, clearly.
 Looks: at him.
-On "pipes": lifts her brows.
-On "out": frowns.
-After: 1.5 seconds.
-Listening: Zavier, ashamed, clearly, from "pipes".
+On "told": one brow goes up.
+On "only": scoffs, a little.
+On "why": pleads.
+On "out": shakes her head.
+After: 1.5 seconds, lips part.
+Listening: Zavier, ashamed, clearly, from "pipes"; shuts his eyes on "pipes"; swallows on "why".
 
 # zv55a9 | Zavier | he gives up the lie; there is no time for it
 Feels: ashamed, clearly.
 Then, from "please": concerned, strongly.
 Looks: at the floor; at her from "not".
+On "scared": pleads, a little.
 On "not": shakes his head.
-On "please": breathes in.
-After: 1 second.
-Listening: Cheryl, frightened, a little, from "not".
+On "please": pleads.
+On "now": nods.
+After: 1 second, jaw tightens.
+Listening: Cheryl, frightened, clearly, from "not"; eyes widen on "not"; sucks in a breath on "please".
 
 # zv55a2 | Zavier | Thought: alone with it
 Thought.
-Feels: uneasy, a little.
-Hides: some of it.
+Feels: uneasy, clearly.
 Looks: at the door; at the mirror from "alone".
-On "alone": breathes out.
+On "outside": sighs.
+On "alone": eyes narrow.
 
 # ch55a3 | Cheryl | she stood out there and heard it all
-Feels: frightened, clearly; concerned, a little.
+Feels: frightened, clearly; puzzled, a little.
 Looks: at him; at his door from "inside".
-On "somebody": frowns.
-On "who": lifts her brows.
-After: 2 seconds.
-Listening: Zavier, tired, clearly, from "talking".
+On "hear": bows her brows.
+On "somebody": eyes widen.
+On "whole": shakes her head.
+On "who": pleads.
+After: 2 seconds, swallows.
+Listening: Zavier, tired, clearly, from "talking"; bows his brows on "somebody"; blinks hard on "who".
 
 # zv55a3 | Zavier | worn out, and it sounds mad even to him
-Feels: tired, strongly; puzzled, a little.
+Feels: tired, clearly; puzzled, clearly.
 Looks: at the floor; at her from "mouth"; at the floor from "saying".
 On "nobody": shakes his head.
-On "own": swallows.
-After: 2 seconds.
-Listening: Cheryl, disbelieving, clearly, from "mouth".
+On "coming": bows his brows.
+On "own": lifts his brows.
+On "mouth": scoffs, a little.
+On "don't": pleads, a little.
+On "saying": lets go.
+After: 2 seconds, swallows.
+Listening: Cheryl, disbelieving, clearly, from "mouth"; mouth falls open, a little on "mouth"; shakes her head on "saying".
 
 # ch55a4 | Cheryl | not blaming him: she cannot fit it in her head
-Feels: disbelieving, clearly.
+Feels: disbelieving, clearly; concerned, a little.
 Looks: at him.
+On "how": eyes widen.
 On "not": shakes her head.
-After: 1.5 seconds.
-Listening: Zavier, tired, clearly, from "not".
+On "saying": bows her brows.
+After: 1.5 seconds, lips part.
+Listening: Zavier, tired, clearly, from "not"; shakes his head on "know".
 
 # ch55a10 | Cheryl | she says what she did not want to say
-Feels: frightened, a little; uneasy, clearly.
+Feels: frightened, clearly.
 Looks: at the wall; at him from "different".
-On "you": shakes her head.
-On "voice": swallows.
-After: 2 seconds.
-Listening: Zavier, tired, clearly, from "sound".
+On "even": shakes her head.
+On "you": pleads, a little.
+On "different": eyes widen.
+After: 2 seconds, bites her lip.
+Listening: Zavier, tired, clearly, from "sound"; bows his brows on "different"; shuts his eyes on "voice".
 
 # zv55a7 | Zavier | it frightens him too; this is all he will show of it
 Feels: tired, clearly; frightened, a little.
-Hides: some of it.
 Looks: at the floor; at her from "stop".
 On "know": nods.
-On "stop": flash.
+On "hear": bows his brows.
+On "couldn't": shakes his head.
+On "stop": pleads, a little.
 After: 2 seconds, presses his lips.
-Listening: Cheryl, concerned, clearly, from "hear".
+Listening: Cheryl, concerned, clearly, from "hear"; pleads, a little on "couldn't".
 
 # zv55a4 | Zavier | he has one thing left to do and he does it
 Feels: tired, clearly; calm, clearly.
 Looks: at her; at his door from "rooms"; at her from "both".
+On "later": lets go.
+On "need": eyes widen, a little.
 On "now": nods.
-After: 1 second.
-Listening: Cheryl, disbelieving, a little, from "change".
+On "both": lifts his brows.
+After: 1 second, jaw tightens.
+Listening: Cheryl, disbelieving, clearly, from "change"; one brow goes up on "now".
 
 # ch55a11 | Cheryl | her practical self is back, and it helps
 Feels: disbelieving, clearly; tired, a little.
 Looks: at him; at the corridor from "tell".
-On "now": lifts her brows.
-On "them": frowns.
-After: 1 second.
-Listening: Zavier, calm, a little, from "tell".
+On "now": eyes widen.
+On "one": scoffs.
+On "what": one brow goes up.
+On "them": bows her brows.
+After: 1 second, sighs, a little.
+Listening: Zavier, calm, a little, from "tell"; half a smile, a little on "tell".
 
 # zv55a8 | Zavier | it is that simple
 Feels: calm, clearly; tired, a little.
 Looks: at her; at the corridor from "just".
 On "nothing": shakes his head.
+On "just": lifts his brows.
+On "room": half a smile, a little.
 After: 1 second.
 
 # ck55a1 | clerk | he asks nothing, because he knows
 Feels: polite, clearly.
-Hides: some of it.
 Looks: at him; at the key cards from "twelfth"; at her from "five".
 On "problem": nods.
-On "twelfth": flash.
-After: 2 seconds.
-Listening: Zavier, calm, a little, from "twelfth".
+On "move": the smile goes.
+On "twelfth": eyes widen, a little.
+On "three": the smile comes.
+On "five": nods.
+After: 2 seconds, presses his lips.
+Listening: Zavier, calm, a little, from "twelfth"; eyes narrow, a little on "twelfth".
 
 # ck55a2 | clerk | real kindness
-Feels: concerned, a little; polite, clearly.
+Feels: concerned, clearly; polite, a little.
 Looks: at her hand; at her from "bring".
-On "ice": nods.
+On "hand": bows his brows.
+On "bring": nods.
+On "ice": half a smile.
 After: 1 second.
-Listening: Cheryl, polite, a little, from "ice".
+Listening: Cheryl, polite, clearly, from "ice"; lifts her brows on "hand"; nods on "ice".
 
 # ch55a5 | Cheryl | under her breath, not wanting the desk to hear
 Feels: puzzled, clearly; uneasy, a little.
 Looks: ahead; at the clerk from "even"; ahead from "why".
-On "strange": frowns.
-On "why": lifts her brows.
-After: 2 seconds.
-Listening: Zavier, concerned, a little, from "ask".
+On "strange": bows her brows.
+On "one": lifts her brows.
+On "doesn't": shakes her head.
+On "even": eyes narrow.
+On "why": one brow goes up.
+After: 2 seconds, presses her lips.
+Listening: Zavier, concerned, clearly, from "ask"; jaw tightens on "why".
 
 # ch55a6 | Cheryl | her message, read in her voice
 Message.
@@ -662,286 +810,364 @@ Looks: at the phone.
 ## endB
 # zv55b0 | Zavier | quick and flat; no room for a question
 Feels: concerned, strongly.
-Hides: some of it.
 Looks: at her; at the door from "leaving"; at her from "leave".
+On "come": eyes widen.
 On "now": nods.
+On "phone": bows his brows.
+On "leave": jaw tightens.
 After: 0.5 seconds.
-Listening: Cheryl, frightened, clearly, from "now".
+Listening: Cheryl, frightened, strongly, from "now"; sucks in a breath on "now"; nods on "card".
 
 # ch55b1 | Cheryl | she does not need telling twice
-Feels: frightened, clearly.
+Feels: frightened, strongly.
 Looks: at her phone; at the door from "quickly".
 On "okay": nods.
-On "go": breathes in.
+On "quickly": eyes widen.
 After: 0.5 seconds.
 
 # ch55b2 | Cheryl | the open door behind her, and he will not move
 Feels: frightened, strongly.
 Looks: at him; at the corridor from "door's"; at him from "zavier" (2).
+On "zavier": bows her brows.
+On "why": pleads.
 On "stop": shakes her head.
-On "zavier" (2): breathes in.
-After: 1 second.
+On "door's": eyes widen.
+On "zavier" (2): pleads, strongly.
+After: 1 second, lips tremble.
 
 # ch55b3 | Cheryl | pleading now
-Feels: near tears, a little; frightened, clearly.
+Feels: near tears, clearly; frightened, clearly.
 Looks: at him.
-On "please": breathes in.
+On "zavier": pleads.
+On "please": chin trembles.
 On "scaring": shakes her head.
+On "go": lips tremble.
 After: 1.5 seconds, swallows.
 
 # ch55b4 | Cheryl | it comes out in order, the way one tells the police
 Feels: frightened, clearly; disbelieving, a little.
+Then, from "what": puzzled, clearly; uneasy, clearly.
 Looks: at her door; at him from "turned"; at her door from "mirror"; at him from "language".
 On "almost": nods.
-On "language": lifts her brows.
-After: 2 seconds.
-Listening: Zavier, tired, clearly, from "talking".
+On "turned": eyes widen.
+On "mirror": winces, a little.
+On "what": bows her brows.
+On "language": one brow goes up.
+After: 2 seconds, lips part.
+Listening: Zavier, tired, clearly, from "talking"; bows his brows on "mirror"; blinks hard on "language".
 
 # zv55b1 | Zavier | he looks for it and there is nothing there
-Feels: tired, strongly; puzzled, clearly.
+Feels: tired, clearly; puzzled, clearly.
 Looks: at the floor; at her from "every"; at the floor from "understand".
 On "don't": shakes his head.
-On "any": swallows.
-After: 2 seconds.
-Listening: Cheryl, concerned, clearly, from "learned".
+On "learned": lifts his brows.
+On "every": eyes narrow.
+On "understand": pleads, a little.
+On "any": lets go.
+After: 2 seconds, swallows.
+Listening: Cheryl, concerned, clearly, from "learned"; bows her brows on "every".
 
 # ch55b5 | Cheryl | gently, afraid of the answer
 Feels: concerned, clearly; uneasy, a little.
 Looks: at him.
-On "ever": lifts her brows.
-After: 1.5 seconds.
-Listening: Zavier, tired, clearly, from "happened".
+On "ever": pleads, a little.
+On "before": lifts her brows.
+After: 1.5 seconds, bites her lip.
+Listening: Zavier, tired, clearly, from "happened"; breathes out on "before".
 
 # zv55b2 | Zavier | as much as he can honestly say
-Feels: tired, clearly.
+Feels: tired, clearly; uneasy, a little.
 Looks: at the wall; at her from "never".
 On "something": nods.
 On "never": shakes his head.
-After: 2 seconds.
+On "that": jaw tightens.
+After: 2 seconds, presses his lips.
 
 # ch55b7 | Cheryl | she is still seeing it
-Feels: near tears, a little; uneasy, clearly.
+Feels: near tears, clearly; uneasy, clearly.
 Looks: at the lift doors; at him from "calling"; at the lift doors from "blink".
-On "open": frowns.
-On "blink": shakes her head.
+On "open": eyes widen, a little.
+On "whole": shakes her head.
+On "pulling": bows her brows.
+On "name": pleads.
+On "blink": chin trembles.
 After: 2 seconds, swallows.
-Listening: Zavier, ashamed, a little, from "pulling".
+Listening: Zavier, ashamed, clearly, from "pulling"; shuts his eyes on "name"; presses his lips on "blink".
 
 # zv55b4 | Zavier | he wants her to know he had not left
-Feels: tired, clearly; ashamed, a little.
+Feels: tired, clearly; ashamed, clearly.
 Looks: at the lift doors; at her from "wanted"; at the lift doors from "couldn't".
 On "hear": nods.
+On "wanted": pleads.
 On "couldn't": shakes his head.
-After: 2 seconds.
-Listening: Cheryl, relieved, a trace, from "wanted".
+After: 2 seconds, presses his lips.
+Listening: Cheryl, relieved, a little, from "wanted"; pleads, a little on "couldn't".
 
 # ck55b1 | clerk | he asks nothing, because he knows
 Feels: polite, clearly.
-Hides: some of it.
 Looks: at him; at the key cards from "twelfth"; at her from "five".
 On "problem": nods.
-On "twelfth": flash.
-After: 2 seconds.
+On "move": the smile goes.
+On "twelfth": eyes widen, a little.
+On "three": the smile comes.
+On "five": nods.
+After: 2 seconds, presses his lips.
 
 # ck55b2 | clerk | real kindness
-Feels: concerned, a little; polite, clearly.
+Feels: concerned, clearly; polite, a little.
 Looks: at her hand; at her from "bring".
-On "ice": nods.
+On "hand": bows his brows.
+On "bring": nods.
+On "ice": half a smile.
 After: 1 second.
-Listening: Cheryl, polite, a little, from "ice".
+Listening: Cheryl, polite, clearly, from "ice"; lifts her brows on "hand"; nods on "ice".
 
 # zv55b3 | Zavier | Thought: he counts how close she was
 Thought.
-Feels: tired, clearly; ashamed, a little.
+Feels: tired, clearly; ashamed, clearly.
 Looks: at the window; down from "her".
-On "anyway": breathes out.
+On "together": bows his brows.
+On "through": blinks hard.
+On "anyway": sighs.
+On "behind": jaw tightens.
 
 # ch55b6 | Cheryl | through the wall, cheerful for somebody at home
 Behind the wall.
 
 ## endC
 # zv55c0 | Zavier | he hands her the one thing she can do
-Feels: calm, clearly; concerned, a little.
-Hides: some of it.
+Feels: calm, clearly; concerned, clearly.
 Looks: at her; at the mirror from "talking"; at her from "shake".
 On "stay": nods.
-On "wrong": presses his lips.
-After: 1.5 seconds.
-Listening: Cheryl, disbelieving, a little, from "shake".
+On "talking": eyes narrow, a little.
+On "wrong": bows his brows.
+On "shake": eyes widen, a little.
+On "me": nods.
+After: 1.5 seconds, presses his lips.
+Listening: Cheryl, disbelieving, clearly, from "shake"; bows her brows on "talking"; eyes widen on "shake".
 
 # ch55c1 | Cheryl | nervous questions, one after another
-Feels: disbelieving, clearly; frightened, a little.
+Feels: disbelieving, clearly; frightened, clearly.
 Looks: at him.
-On "shake": lifts her brows.
-On "wrong": frowns.
+On "shake": one brow goes up.
+On "hard": scoffs, a little.
+On "how" (2): pleads.
+On "wrong": bows her brows.
 After: 1.5 seconds, swallows.
-Listening: Zavier, calm, a little, from "hard".
+Listening: Zavier, calm, a little, from "hard"; half a smile, a little on "hard".
 
 # zv55c1 | Zavier | he trusts her with it
-Feels: calm, clearly.
+Feels: calm, clearly; concerned, a little.
 Looks: at her; at the mirror from "know".
 On "hard": nods.
-After: 1 second.
-Listening: Cheryl, frightened, a little, from "know".
+On "have": lifts his brows.
+On "know": half a smile, a little.
+After: 1 second, breathes out.
+Listening: Cheryl, frightened, clearly, from "know"; nods on "know".
 
 # ch55c2 | Cheryl | with everything she has
 Feels: terrified, strongly.
 Looks: at him.
-On "zavier" (2): breathes in.
-After: 1 second.
+On "zavier": eyes widen.
+On "wake" (2): pleads, strongly.
+After: 1 second, lips tremble.
 
 # ch55c3 | Cheryl | it all comes out; then the small question underneath
 Feels: near tears, strongly.
-Then, from "sorry": ashamed, clearly; near tears, clearly.
+Then, from "sorry": ashamed, clearly; near tears, strongly.
 Looks: at him; at the floor from "talking" (2); at him from "looking"; at the floor from "sorry"; at him from "wrong".
 On "shake": nods.
-On "anything": shakes her head.
-On "sorry": breathes in.
+On "talking" (2): shakes her head.
+On "open": eyes widen, a little.
+On "anything": chin trembles.
+On "sorry": blinks hard.
+On "wrong": pleads.
 After: 2.5 seconds, swallows.
-Listening: Zavier, concerned, clearly, from "sorry".
+Listening: Zavier, concerned, strongly, from "sorry"; bows his brows on "open"; shakes his head on "sorry".
 
 # zv55c2 | Zavier | he makes sure she hears it
-Feels: calm, clearly; concerned, a little.
+Feels: concerned, clearly; polite, a little.
 Looks: at her.
 On "no": shakes his head.
 On "exactly": nods.
+On "asked": half a smile.
 After: 2 seconds.
-Listening: Cheryl, relieved, a little, from "exactly".
+Listening: Cheryl, relieved, clearly, from "exactly"; lets go on "asked"; chin trembles, a little on "do".
 
 # ch55c4 | Cheryl | emptied out; the lights are on and she wants to stay in them
-Feels: tired, strongly; near tears, a trace.
+Feels: tired, strongly; near tears, a little.
 Looks: at the chairs; at the lift from "back"; at him from "bright".
-On "sit": lifts her brows.
-On "any": shakes her head.
-After: 1.5 seconds.
-Listening: Zavier, concerned, a little, from "don't".
+On "sit": pleads, a little.
+On "while": lifts her brows.
+On "don't": shakes her head.
+On "any": bows her brows.
+On "bright": lets go.
+After: 1.5 seconds, sighs.
+Listening: Zavier, concerned, clearly, from "don't"; nods on "bright".
 
 # zv55c5 | Zavier | nothing to decide
-Feels: calm, clearly; tired, clearly.
+Feels: calm, clearly; polite, a little.
 Looks: at her; at the glass doors from "until".
 On "course": nods.
+On "morning": half a smile, a little.
 After: 1.5 seconds, breathes out.
-Listening: Cheryl, relieved, a little, from "course".
+Listening: Cheryl, relieved, clearly, from "course"; lets go on "course".
 
 # ch55c5 | Cheryl | calm enough now to be curious
-Feels: puzzled, clearly; tired, clearly.
+Feels: puzzled, clearly; tired, a little.
 Looks: ahead; at him from "one"; ahead from "answer".
 On "two": lifts her brows.
-On "answer": nods.
-After: 2 seconds.
-Listening: Zavier, tired, clearly, from "talk".
+On "people": eyes narrow.
+On "one": nods.
+On "answer": one brow goes up.
+After: 2 seconds, bites her lip.
+Listening: Zavier, tired, clearly, from "talk"; bows his brows on "answer".
 
 # zv55c4 | Zavier | somebody else heard it; he is less alone with it
-Feels: tired, clearly; relieved, a trace.
+Feels: tired, clearly; relieved, a little.
 Looks: ahead.
-On "how": nods.
-After: 2 seconds.
+On "felt": nods.
+On "too": lifts his brows, a little.
+After: 2 seconds, sighs.
 
 # zv55c3 | Zavier | Thought: he watches her sleep in the chair across from him and thinks of what it cost her
 Thought.
-Feels: ashamed, a little; tired, clearly.
+Feels: ashamed, clearly; tired, a little.
 Looks: at the glass doors; down from "fault".
+On "did": nods.
+On "broke": bows his brows.
+On "fault": pleads, a little.
 
 ## endD
 # zv55d0 | Zavier | he lies as kindly as he can, looking at anything but her
-Feels: polite, a little; tired, a little.
-Hides: most of it.
+Feels: polite, clearly; tired, a little.
 Looks: at the wall; at her from "swap"; at his door from "mine".
-On "pipes": flash.
-On "sleep": nods.
+On "just": half a smile.
+On "pipes": the smile goes.
+On "why": lifts his brows.
+On "mine": nods.
+On "sleep": the smile comes.
 After: 1.5 seconds, swallows.
-Listening: Cheryl, disbelieving, clearly, from "pipes".
+Listening: Cheryl, disbelieving, clearly, from "pipes"; one brow goes up on "pipes"; lips part on "swap".
 
 # ch55d1 | Cheryl | she saw what she saw
-Feels: disbelieving, clearly.
+Feels: disbelieving, clearly; doubtful, a little.
 Looks: at him; at the mirror from "mirror"; at him from "you".
-On "pipes": lifts her brows.
-On "shaking": frowns.
-After: 1.5 seconds.
-Listening: Zavier, ashamed, a trace, from "saw".
+On "pipes": scoffs.
+On "mirror": eyes widen.
+On "shaking": shakes her head.
+On "saw": bows her brows.
+After: 1.5 seconds, presses her lips.
+Listening: Zavier, ashamed, clearly, from "saw"; jaw tightens on "saw".
 
 # zv55d1 | Zavier | the lie again, smaller
-Feels: polite, a little; concerned, a little.
-Hides: most of it.
+Feels: polite, clearly; concerned, a little.
 Looks: at the wall; at the key card from "here"; at her from "tired".
 On "old": nods.
-On "tired": flash.
-After: 1.5 seconds.
-Listening: Cheryl, doubtful, clearly, from "whole".
+On "whole": lifts his brows.
+On "wall": the smile goes.
+On "here": half a smile, a little.
+On "tired": pleads, a little.
+On "sleep": nods.
+After: 1.5 seconds, swallows.
+Listening: Cheryl, doubtful, clearly, from "whole"; eyes narrow on "whole"; bites her lip on "tired".
 
 # ch55d2 | Cheryl | too tired to argue; she lets him have it
-Feels: doubtful, a little; tired, clearly.
+Feels: doubtful, clearly; tired, clearly.
 Looks: at the key card; at him from "say"; at the door from "good".
 On "okay": nods.
-After: 1 second, breathes out.
+On "say": one brow goes up.
+On "night": half a smile, a little.
+After: 1 second, sighs.
 
 # ch55d9 | Cheryl | puzzled, not angry
-Feels: puzzled, clearly.
+Feels: puzzled, clearly; hurt, a little.
 Looks: at him; at the wall from "wall".
-On "something": frowns.
-After: 1.5 seconds.
-Listening: Zavier, ashamed, a little, from "something".
+On "while": eyes narrow.
+On "said": bows her brows.
+On "something": lifts her brows.
+After: 1.5 seconds, presses her lips.
+Listening: Zavier, ashamed, clearly, from "something"; swallows on "wall".
 
 # ch55d8 | Cheryl | she decides to be the one who is wrong
-Feels: tired, strongly; polite, a trace.
+Feels: tired, strongly; polite, a little.
 Looks: at the key card; at him from "good".
 On "right": nods.
-On "maybe": breathes out.
-After: 1 second.
-Listening: Zavier, ashamed, clearly, from "tired".
+On "maybe": lets go.
+On "tired": half a smile, a little.
+On "night": nods.
+After: 1 second, sighs.
+Listening: Zavier, ashamed, clearly, from "tired"; pleads, a little on "tired".
 
 # ch55d3 | Cheryl | she cannot stop seeing it
-Feels: terrified, a little; near tears, a little.
+Feels: terrified, clearly; near tears, a little.
 Looks: nowhere; at him from "behind".
-On "somebody": breathes in.
-On "standing": shakes her head.
+On "somebody": eyes widen.
+On "looked": shakes her head.
+On "mirror": winces, a little.
+On "standing": pleads.
+On "behind": chin trembles.
 After: 2 seconds, swallows.
-Listening: Zavier, frightened, clearly, from "behind".
+Listening: Zavier, frightened, clearly, from "behind"; eyes widen on "standing"; jaw tightens on "behind".
 
 # ch55d4 | Cheryl | she already knows; she asks it quietly
-Feels: hurt, a little; tired, clearly.
+Feels: hurt, clearly; tired, a little.
 Looks: at him.
-On "wasn't": lifts her brows.
-After: 2 seconds.
-Listening: Zavier, ashamed, strongly, from "know".
+On "know": bows her brows.
+On "wasn't": pleads, a little.
+On "pipes": mouth turns down, a little.
+After: 2 seconds, presses her lips.
+Listening: Zavier, ashamed, strongly, from "know"; shuts his eyes on "wasn't".
 
 # zv55d2 | Zavier | a friend who told a kind lie and got it wrong
-Feels: ashamed, clearly.
-Hides: some of it.
-On "yes": nods.
+Feels: ashamed, strongly.
 Looks: at her; at the floor from "knew"; at her from "sorry".
+On "yes": nods.
+On "knew": mouth turns down, a little.
+On "sorry": pleads.
 After: 2 seconds, swallows.
-Listening: Cheryl, hurt, a little, from "knew".
+Listening: Cheryl, hurt, clearly, from "knew"; bites her lip on "knew"; lets go on "sorry".
 
 # ch55d10 | Cheryl | she means it, and she means the second half too
-Feels: tired, clearly; polite, a little.
+Feels: tired, clearly; hurt, a little.
+Then, from "next": polite, a little; concerned, a little.
 Looks: at the floor; at him from "only"; at him from "okay" (2).
 On "okay": nods.
-On "next": lifts her brows.
+On "only": lifts her brows.
+On "rest": half a smile, a little.
+On "next": eyes widen, a little.
+On "tell": nods.
+On "okay" (2): one brow goes up.
 After: 2 seconds.
-Listening: Zavier, ashamed, a little, from "tell".
+Listening: Zavier, ashamed, clearly, from "only"; breathes out on "time"; nods on "tell".
 
 # ch55d5 | Cheryl | she does the asking for both of them
 Feels: polite, clearly; tired, clearly.
 Looks: at the clerk.
-On "different": presses her lips.
+On "two": lifts her brows.
 On "please": nods.
-After: 1.5 seconds.
-Listening: clerk, polite, a little, from "different".
+On "different": bows her brows.
+After: 1.5 seconds, presses her lips.
+Listening: clerk, polite, a little, from "two"; lifts his brows on "two"; the smile goes on "different".
 
 # ck55d1 | clerk | he understands which floor it was
 Feels: polite, clearly.
-Hides: some of it.
 Looks: at her; at the key cards from "fifteenth"; at him from "four".
 On "yes": nods.
-On "floor": flash.
-After: 1.5 seconds.
+On "miss": the smile goes.
+On "fifteenth": eyes widen, a little.
+On "two": the smile comes.
+On "four": nods.
+After: 1.5 seconds, presses his lips.
 
 # zv55d3 | Zavier | Thought: what the kind lie did
 Thought.
 Feels: ashamed, strongly.
 Looks: at the wall; down from "alone".
-On "alone": swallows.
+On "pipes": mouth turns down.
+On "sleep": blinks hard.
+On "alone": bows his brows.
+On "wall": swallows.
 
 # ch55d6 | Cheryl | her message in the morning
 Message.

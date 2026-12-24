@@ -4,7 +4,7 @@
 # Writes docs/V33.0-E5C5-ASKS.md, and the page he opens on his phone.
 import re, sys, json, html
 R = '/home/user/Encounters/'
-NOW = '173'
+NOW = '175'
 A = {
  10: [('The street built in code, no flat picture', 'live', '122 on; its buildings themselves: R156')],
  11: [('The shops\' insides sharp', 'live', 'redrawn at twice the size; too bright on the street, brought down with 168')],
@@ -30,7 +30,7 @@ A = {
  31: [('Spirit Vision music and sounds back in the tree chapter', 'live', '128'), ('Every other chapter checked and completed', 'live', '128'), ('Why it broke again', 'said', '')],
  32: [('A full review against Until Dawn', 'said', '23 upgrades put to you')],
  33: [('The film look, light and shadow in every room, people lit like film', 'live', '129 to 131'), ('The street alive', 'live', '168: cars, signs, people, stalls, a bus, tuk-tuks, sellers, riders and moving motorbikes'), ('The thing in the glass, the climax\'s camera', 'live', '130'), ('The game on the mirror, DON\'T MOVE by the phone, the room reacting, slow quick-moments', 'live', '131'),
-      ('The moth, the decision as a scene, the night\'s map', 'live', '131'), ('The main theme, music that follows the danger, sound in the room', 'live', '132'), ('Faces that act', 'live', 'Cheryl and Zavier; the clerk is next (153)'), ('The season\'s close', 'live', '132')],
+      ('The moth, the decision as a scene, the night\'s map', 'live', '131'), ('The main theme, music that follows the danger, sound in the room', 'live', '132'), ('Faces that act', 'live', 'all three, by the expression engine since 173; more expressive still: R180'), ('Real light in every room', 'open', 'the two bedrooms have it (170); in the lobby, the corridors and room 1203 it looked worse when I tried it, so they keep the older painted light'), ('The season\'s close', 'live', '132')],
  34: [('Why the decision was see-through', 'said', '')],
  35: [('Your pick: solid dark behind the words', 'live', '133')],
  36: [('Blur by distance, natural', 'live', '134')],
@@ -122,7 +122,7 @@ A = {
  123: [('Zavier\'s eyelashes on the edges of his lids (not above and below them), and softer', 'live', '160: thin soft lashes on the edge of the lid itself, open and shut')],
  124: [('The points of light in Cheryl\'s and Zavier\'s eyes soft, with no distinct edge', 'live', '159: a soft glint in place of the hard white dot, in every shot of both')],
  125: [('Every ask of the past three days finished to the full, nothing dropped', 'live', 'all of it is live with 171; only what waits on you, and the faces, are in the list at the foot of this page'),
-       ('Then a comprehensive bug test and debug of the whole chapter, everything found fixed', 'live', 'every line of the finale and of the engine under it read by five readers, each fault proved, mended and read again; then the whole night played by real taps'),
+       ('Then a comprehensive bug test and debug of the whole chapter, everything found fixed', 'live', 'every line of the finale and of the engine under it read by five readers, each fault proved, mended and read again; then the whole night played by real taps. Said plainly: by real taps the whole night was played to ending A only; B, C and D are being played now'),
        ('The street built out much further, its horizon full', 'live', '162: the road and railway run on 620 m either way with the city round them and lamps to the far end; crossings, lane arrows, a fence down the middle, bins, hydrants, cabinets. More asked in R137'),
        ('The street from the room windows made real: layers, mist, depth, a sharper picture', 'live', '162: the real street under the window, low roofs, drifting mist, the far city picture twice as sharp and misty at its foot. More asked in R137')],
  126: [('The mirrors show the new street view exactly, as it is changed', 'live', '162: every layer is drawn in the mirrors\' own pass; seen in the glass on both floors')],
@@ -173,7 +173,7 @@ A = {
  167: [('The new eyes, lashes and blinks on in every cutscene and in play, never dropping', 'live', '168: nine drops found by reading the code and closed; every build is now checked for it, frame by frame')],
  168: [('Answer from the code, not from photographs: are the eyes always on', 'said', 'yes, with one gap in wide shots, closed in 168')],
  169: [('Why the eyes and the white glint twitch from side to side', 'said', 'my own code: a random jump of the eyes every second or so, put in to make them look alive'), ('The eyes steady, in every scene and in later chapters', 'live', 'one rule in the one function every face uses: they move once, eased, when the person looks elsewhere, then rest; every build is checked for it')],
- 170: [('Does it need its own expression engine, built into the game\'s engine? The best approach? The state of the art? How sure am I?', 'said', 'answered in full on 24 Dec, from the research (the plan is written)'), ('An exhaustive research on how it is really done, before anything is built', 'said', 'done, eight pieces with their sources, then what others use, measured'), ('Every face far more refined, reactive and expressive: brows, muscles, cheeks, lips, eyes, iris', 'live', 'the finale, build 173: Cheryl, Zavier and the clerk'), ('The same across every chapter and episode', 'open', 'the engine is the game’s own now; the other chapters’ people next, one chapter at a time')],
+ 170: [('Does it need its own expression engine, built into the game\'s engine? The best approach? The state of the art? How sure am I?', 'said', 'answered in full on 24 Dec, from the research (the plan is written)'), ('An exhaustive research on how it is really done, before anything is built', 'said', 'done, eight pieces with their sources, then what others use, measured'), ('Every face far more refined, reactive and expressive: brows, muscles, cheeks, lips, eyes, iris', 'live', 'the finale, build 173: Cheryl, Zavier and the clerk'), ('The same across every chapter and episode', 'open', 'paused at your word (R180) until the finale is right: Darren nearly ready, Ryan and Auntie Lily have their heads, Desmond is held up by his glasses, nobody else begun')],
  171: [('Build 171 on the live site', 'live', 'since 24 Dec, 11:32 your time; every file on the site checked the same'), ('A checked build goes live by itself from now on, never asked', 'rule', '')],
  172: [('What else is waiting on you?', 'said', 'answered 24 Dec')],
  173: [('The bridge into season 2: liked', 'live', 'in the game after the season\'s last card, build 172'), ('Each chapter\'s picture in it its most memorable moment', 'live', 'twenty-four taken again; the nine Prai: the fight; the wheelchair one as it was'), ('What is on the phone at its end, plain to anyone', 'live', 'it opens on My mobile number, and he says so')],
@@ -186,8 +186,14 @@ A = {
  180: [('The finale’s faces first, before any other chapter: more polished, more expressive, more nuanced', 'now', 'the other chapters’ faces wait; what the finale’s faces still lack is being listed from the pictures themselves and mended, one thing after another')],
  181: [('What of the past four days is not done, missed, dropped or left halfway', 'said', 'every message from 20 December on read again, one by one; what is left is at the foot of this page')],
 }
-LEFT = [('The faces far more expressive, in every chapter', 'live in the finale (build 173), one line sent to you four ways; next, the other chapters, one at a time', 'open'),
-        ('Season 2', 'your answers on its first episode', 'you'), ('The opening\'s pause and stutter', 'one more cause found and taken out in 171: your word on your phone', 'you')]
+LEFT = [("The finale’s faces more polished, more expressive, more nuanced", "being made now: brows that really slant in fear, faces that live while they listen, lines and colour in the skin, every line acted again", 'now'),
+        ("Moving faces in the other chapters", "paused at your word until the finale’s are right. Darren nearly ready; Ryan and Auntie Lily have their new heads; Desmond is held up by his glasses; nobody else begun", 'open'),
+        ("Real light in the lobby, the corridors and room 1203", "part of the upgrades you said yes to: I tried it, it looked worse, so they keep the older painted light; only the two bedrooms have the real one", 'open'),
+        ("The whole night played right through by real taps, to endings B, C and D", "ending A done; the other three are being played now", 'open'),
+        ("Season 2: start building", "planned, nothing built yet: your answers on it first", 'you'),
+        ("The opening’s pause and stutter", "five fixes are in; I cannot make it happen here, so only your phone can say", 'you'),
+        ("DON’T MOVE by holding the phone itself still", "live since 131, never tried on a real phone: nothing here has that sensor", 'you'),
+        ("The music by your ear", "two takes of each piece are on a page; mine were picked by measure until you say", 'you')]
 WHEN = {13: '20 Dec', 32: '21 Dec', 69: '22 Dec', 136: '23 Dec', 171: '24 Dec'}
 plan = open(R + 'docs/V33.0-E5C5-PLAN.md', encoding='utf-8').read(); W = {}
 for l in plan.split('\n'):

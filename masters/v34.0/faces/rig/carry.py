@@ -97,7 +97,13 @@ def carry(who,f=None,quiet=False):
     # THE LIPS' CUT, by the very line it was made on (facerig.py: the tool's points between the lips, from corner to corner). Which lip a point on it belongs to: by how the jaw takes it, where the
     # two lips part by over 1.5 mm; toward the corners by the lip its own triangles lie on, slivers on the line itself taking their neighbours' word
     ids=[61,78,191,80,81,82,13,312,311,310,415,308,291]; q=L[ids]; q=q[np.argsort(q[:,0])]; lx,ly,lz=q[:,0],q[:,1],q[:,2]; XL,XR=lx[0],lx[-1]; hv=V[:,1]-np.interp(V[:,0],lx,ly); frz=np.interp(V[:,0],lx,lz); J=f.M[:,f.names.index('jaw')][:,1]
-    on=(np.abs(hv)<6e-5)&(V[:,0]>XL-3e-5)&(V[:,0]<XR+3e-5)&(np.abs(V[:,2]-frz)<0.004); T=f.T; cT=V[T].mean(1); hT=cT[:,1]-np.interp(cT[:,0],lx,ly); lab=np.where(np.abs(hT)>1.2e-4,np.sign(hT),0).astype(int); nT=np.where((np.abs(hT)<0.004)&(cT[:,0]>XL-0.004)&(cT[:,0]<XR+0.004)&(np.abs(cT[:,2]-np.interp(cT[:,0],lx,lz))<0.006))[0]
+    on=(np.abs(hv)<6e-5)&(V[:,0]>XL-3e-5)&(V[:,0]<XR+3e-5)&(np.abs(V[:,2]-frz)<0.004)
+    # (24 Dec 2026, Darren: the cut does not keep to that line everywhere; for 5 mm of his it ran up to 0.4 mm over it, along an old seam of the generator's, and there his lower lip's points were taken for the upper one's:
+    #  seven threads of skin across his open mouth, which no limit read and a picture showed. A place within 0.7 mm of the line where two points stand together and the jaw takes them 3 mm apart IS the cut)
+    from scipy.spatial import cKDTree as KD0
+    cn=np.where((np.abs(hv)<7e-4)&(V[:,0]>XL)&(V[:,0]<XR)&(np.abs(V[:,2]-frz)<0.005))[0]; pr=KD0(V[cn]).query_pairs(2e-5,output_type='ndarray') if len(cn) else np.zeros((0,2),int); pr=cn[pr]; pr=pr[np.abs(J[pr[:,0]]-J[pr[:,1]])>0.003] if len(pr) else pr; was_=int(on.sum()); on[pr.ravel()]=True
+    if on.sum()>was_ and not quiet: print('   the cut leaves its line by up to %.2f mm: %d points of it found by the jaw'%(np.abs(hv[on]).max()*1000,on.sum()-was_))
+    T=f.T; cT=V[T].mean(1); hT=cT[:,1]-np.interp(cT[:,0],lx,ly); lab=np.where(np.abs(hT)>1.2e-4,np.sign(hT),0).astype(int); nT=np.where((np.abs(hT)<0.004)&(cT[:,0]>XL-0.004)&(cT[:,0]<XR+0.004)&(np.abs(cT[:,2]-np.interp(cT[:,0],lx,lz))<0.006))[0]
     Tn=T[nT]; e=np.sort(np.stack([Tn[:,[0,1]],Tn[:,[1,2]],Tn[:,[2,0]]],1),2); ke=e[:,:,0]*len(V)+e[:,:,1]; uq,iv=np.unique(ke,return_inverse=True); iv=iv.reshape(ke.shape); ln_=lab[nT]
     for _ in range(12):
         z_=ln_==0
@@ -116,7 +122,7 @@ def carry(who,f=None,quiet=False):
     ok_=~np.isnan(hi); gu,gl=np.interp(V[:,0],bx[ok_],hi[ok_]),np.interp(V[:,0],bx[ok_],lo[ok_]); f.tw=on; f.lowtw=on&np.where(gu-gl>0.0015,np.abs(J-gl)<np.abs(J-gu),sT<0); f.line=(lx,ly,lz); f.ends=(XL,XR)
     from scipy.spatial import cKDTree as KD
     u_=np.where(f.tw&~f.lowtw)[0]; l_=np.where(f.lowtw)[0]; d_,k_=KD(V[l_]).query(V[u_]); m=d_<6e-5; f.pairs=np.stack([u_[m],l_[k_[m]]],1); f.hv=hv
-    side=lambda P:np.sign(P[:,1]-np.interp(P[:,0],lx,ly)); near=lambda P:(P[:,0]>lx[0])&(P[:,0]<lx[-1])&(np.abs(P[:,1]-np.interp(P[:,0],lx,ly))<0.016)&(P[:,2]>L[61,2]-0.02); sv=side(V); sv[f.tw]=np.where(f.lowtw[f.tw],-1,1); sv[(sv==0)]=1; nv=near(V); st=side(C); nt=near(C); f.side=sv; f.nearlip=nv
+    side=lambda P:np.sign(P[:,1]-np.interp(P[:,0],lx,ly)); near=lambda P:(P[:,0]>lx[0])&(P[:,0]<lx[-1])&(np.abs(P[:,1]-np.interp(P[:,0],lx,ly))<0.016)&(P[:,2]>L[61,2]-0.02); sv=side(V); sv[f.tw]=np.where(f.lowtw[f.tw],-1,1); sv[(sv==0)]=1; nl_=~f.tw&(np.abs(hv)<7e-4)&(V[:,0]>XL)&(V[:,0]<XR)&(np.abs(V[:,2]-frz)<0.005)&(gu-gl>0.0015); sv[nl_]=np.where(np.abs(J-gl)[nl_]<np.abs(J-gu)[nl_],-1,1); nv=near(V); st=side(C); nt=near(C); f.side=sv; f.nearlip=nv
     Q=np.zeros((len(V),3)); tri=np.zeros(len(V),int); bw=np.zeros((len(V),3)); off=np.zeros(len(V))
     for g,tt in ((~nv,np.ones(len(TT),bool)),(nv&(sv>=0),~(nt&(st<0))),(nv&(sv<0),~(nt&(st>=0)))):
         i=np.where(g)[0]; j=np.where(tt)[0]; tree=cKDTree(C[j]); q,t,b,d=FT.closest(V[i],tree,W,TT[j],TN[j],14); Q[i]=q; tri[i]=j[t]; bw[i]=b; off[i]=d

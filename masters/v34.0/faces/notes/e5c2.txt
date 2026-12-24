@@ -93,6 +93,36 @@ Feels: taken, clearly.
 # u52phi6 | Darren | not him, and letting go
 Feels: taken, a little.
 
+# u52grn1 | Darren | the breath going out of him as it takes him
+Feels: taken, a little; hurt, a little.
+
+# u52grn2 | Darren | laid down, it does not like to be moved
+Feels: taken, a little; hurt, a little.
+
+# u52grn3 | Darren | held, somewhere under it
+Feels: hurt, a little; taken, a trace.
+
+# u52grn4 | Darren | held, somewhere under it
+Feels: hurt, a little; taken, a trace.
+
+# u52grl1 | Darren | not him. It fights
+Feels: taken, strongly.
+
+# u52grl2 | Darren | not him. It fights
+Feels: taken, strongly.
+
+# u52grl3 | Darren | not him. It fights
+Feels: taken, strongly.
+
+# u52moan1 | Darren | a man asleep in a bad dream
+Feels: hurt, a little; taken, a trace.
+
+# u52moan2 | Darren | a man asleep in a bad dream
+Feels: hurt, a little; taken, a trace.
+
+# u52moan3 | Darren | a man asleep in a bad dream
+Feels: hurt, a little; taken, a trace.
+
 # zv52o8 | Zavier | he calls to him, and there is nobody to hear
 Heard.
 
@@ -205,7 +235,10 @@ On "okay": nods.
 On "don't": frowns.
 After: 1.2 seconds.
 
-# dr52ec2 | Darren | it comes up on him all at once
+# u52retch | Darren | it comes up on him all at once, before he can say so
+Feels: sick, strongly.
+
+# dr52ec2 | Darren | he says it between two of them
 Feels: sick, clearly.
 Looks: at the ground; at him from "bro"; at the ground from "vomiting".
 On "feel": swallows.

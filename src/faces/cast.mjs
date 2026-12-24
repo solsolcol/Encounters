@@ -106,6 +106,9 @@ export function castOf(THREE, K) {
     if (!p || F.hi < 0 || !(sure > 1e-3)) return [0, 0];
     _fcM.multiplyMatrices(P.head.matrixWorld, F.q.skeleton.boneInverses[F.hi]).multiply(F.q.bindMatrix); _fcV.copy(F.eye).applyMatrix4(_fcM); _fcM.decompose(_fcP, _fcQ, _fcS); _fcD.set(p[0], p[1], p[2]).sub(_fcV).normalize().applyQuaternion(_fcQ.invert());
     const yw = Math.atan2(_fcD.x, _fcD.z), pt = Math.atan2(_fcD.y, Math.hypot(_fcD.x, _fcD.z)), aw = Math.abs(yw), k = sure * (1 - smo(c01((aw - 1.75) / 0.55))); F.yw = yw; return [Math.max(-1, Math.min(1, yw / 0.32)) * (1 - 0.4 * smo(c01((aw - 0.9) / 0.6))) * k, Math.max(-1, Math.min(1, pt / 0.24)) * k]; }
+  /* PLAYED TO THE LENS (R180): an actor does less in a close shot and more on a stage. A real brow raise of 2.2 mm is 9 pixels of a phone where the face fills the picture and 2 where it is a fifth of its height, so a face small in the
+     picture plays bigger than life, by the root of how much smaller, never more than `most`; from a third of the picture's height up it plays as it is. By the lens of the moment alone: a cut changes it with the picture, a push eases it */
+  const _rcV = V3(), REACH = { full: 0.34, most: 1.45, tall: 0.23 }, reach = (P) => { const c = K.camera; if (!P.head || !c.fov) return 1; c.updateWorldMatrix(true, false); const E = c.matrixWorld.elements; _rcV.setFromMatrixPosition(P.head.matrixWorld); const d = Math.hypot(_rcV.x - E[12], _rcV.y - E[13], _rcV.z - E[14]), f = REACH.tall / Math.max(0.05, 2 * d * Math.tan(c.fov * D2R / 2)); return Math.max(1, Math.min(REACH.most, Math.sqrt(REACH.full / Math.max(1e-3, f)))); };
   const FO = new Float64Array(M), FE = new Float64Array(11);
   /* the face laid on the body: the whole set where its file has it, the first eleven where it has not */
   function write(P, F, o, key, taken) {
@@ -117,7 +120,7 @@ export function castOf(THREE, K) {
   function drive(P, F, q, t, id, at, sure) {
     const H = heldAt(id + P.key, t, q.say), live = t + H.h, cry = P.faceCry || 0, doze = P.faceDoze === true, taken = P.faceTaken || 0, shut = P.faceShut || 0, S = K.film(); P.faceCry = P.faceTaken = P.faceShut = 0; P.faceDoze = false; P.group.updateWorldMatrix(true, true); if (!doze) headBeat(P, headAt(P.self, q, t));
     const E = doze ? null : (() => { const g = eyesAsk(P, F, at, sure), e = eyesGo(P, g[0], g[1], t, S.on ? S.seg : 'play'); return { x: (e.x + 0.018 * Math.sin(live * 0.83 + F.hi)) * 18, y: (e.y + 0.010 * Math.sin(live * 1.27 + F.hi)) * 12 }; })();
-    face(P.self, q, t, { eyes: E || { x: 0, y: 0 }, heard: (l, u) => u + H.h - (H.at.has(l) ? H.at.get(l) : H.h), live, gap: F.gap, over: cry > 0 && K.cry ? { w: cry, v: K.cry } : null, asleep: doze ? 1 : shut, taken, under: taken > 0 && F.murmur ? murmur(F.murmur, q, t, live, taken) : null }, FO);
+    face(P.self, q, t, { gain: reach(P), eyes: E || { x: 0, y: 0 }, heard: (l, u) => u + H.h - (H.at.has(l) ? H.at.get(l) : H.h), live, gap: F.gap, over: cry > 0 && K.cry ? { w: cry, v: K.cry } : null, asleep: doze ? 1 : shut, taken, under: taken > 0 && F.murmur ? murmur(F.murmur, q, t, live, taken) : null }, FO);
     let key = null, held = 0; for (const l of q.say) if (t >= l.t && t < l.t + (l.score ? l.score.secs : 2.5) + 0.25 && l.track) key = l.key; for (const l of q.say) if (l.score && l.score.blank && t > l.t - 1.4 && t < l.t + l.score.end + 1.6) held = 1; write(P, F, FO, key, held);
   }
   /* a murmur that goes round for as long as they are held, giving way to whatever is said through them */

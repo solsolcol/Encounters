@@ -14,7 +14,7 @@ export function hdOf(mesh) {
   /* how many millimetres each of the ENGINE's shapes parts the lips in their middle: what the voice's shut lips are worked out with (mix.mjs `gap`); the upper lip goes with a raised chin */
   const mid = Float64Array.from(NAMES, (k) => k in D ? gap[D[k] * 5 + 2] : 0); mid[I.mouthShrugLower] += 0.85 * mid[I.mouthShrugUpper]; if (!(mid[I.mouthClose] < 0)) throw new Error('a head whose mouthClose does not close');
   const S = ['Left', 'Right'].map(s => Object.fromEntries(['cheekSquint', 'noseSneer', 'mouthSmile', 'mouthUpperUp', 'eyeSquint', 'mouthDimple', 'browDown', 'browInnerUp', 'browOuterUp', 'mouthFrown', 'foldNaso', 'foldCrow', 'foldUnder', 'foldGlab', 'foldFrown', 'foldNose', 'foldBrowOut'].map(k => [k, at(k + s)])));
-  const J = Object.fromEntries(['blink', 'lookX', 'lookY', 'mouthShrugLower', 'mouthShrugUpper', 'foldBrowIn', 'foldChin', 'lipMeet0'].map(k => [k, at(k)])); return { names, n, D, from, gap, deep, gap0: E.gap0 || [0, 0, 0, 0, 0], deep0: E.deep0 || [0, 0, 0, 0, 0], mid, S, J, W: [at('eyeWideLeft'), at('eyeWideRight')], rise: E.rise ? 0.5 * (E.rise[0] + E.rise[1]) : 0.09, w: new Float64Array(n) };
+  const J = Object.fromEntries(['blink', 'lookX', 'lookY', 'mouthShrugLower', 'mouthShrugUpper', 'foldBrowIn', 'foldChin', 'lipMeet0'].map(k => [k, at(k)])), Q = 'browWorryLeft' in D ? ['Left', 'Right'].map(s => [at('browWorry' + s), at('browOuterDown' + s)]) : null; return { Q, names, n, D, from, gap, deep, gap0: E.gap0 || [0, 0, 0, 0, 0], deep0: E.deep0 || [0, 0, 0, 0, 0], mid, S, J, W: [at('eyeWideLeft'), at('eyeWideRight')], rise: E.rise ? 0.5 * (E.rise[0] + E.rise[1]) : 0.09, w: new Float64Array(n) };
 }
 export function hdDrive(H, o) {
   const w = H.w, J = H.J, F = H.from; for (let i = 0; i < H.n; i++) w[i] = F[i] >= 0 ? o[F[i]] : 0;
@@ -22,6 +22,11 @@ export function hdDrive(H, o) {
   /* A MUSCLE SATURATES: what raises one cheek, and what raises one lower lid, do not add up without end */
   for (const s of H.S) { const c = w[s.cheekSquint], n = w[s.noseSneer], own = c + 0.8 * n, room = Math.max(1.05 - 0.35 * w[s.mouthSmile] - 0.30 * w[s.mouthUpperUp], 0.45); if (own > room) { const q = room / own; w[s.cheekSquint] = c * q; w[s.noseSneer] = n * (0.5 + 0.5 * q); }
     const up = 0.42 * w[s.cheekSquint] + 0.30 * w[s.noseSneer] + 0.16 * w[s.mouthSmile], e = w[s.eyeSquint]; if (e + up > 0.95) w[s.eyeSquint] = Math.max(0.95 - up, 0.25 * e); }
+  /* A FRIGHTENED BROW SLANTS, IT DOES NOT STAND STILL (R180, 24 Dec 2026: "still not polished enough and not expressive enough or nuanced enough"). In fear and in sorrow two muscles pull on one brow, the one that lifts its inner end and
+     the one that draws it down and in; added up as movements they only took each other back (4.4 mm up and 4.3 down: her most frightened line had the brows of a calm woman), where on twenty-four actors the inner end goes UP 3.6 mm,
+     the middle DOWN 2.0 and the outer end DOWN 2.1 (docs/research/V34.0-FACES-LEARNT.md section 2). So the pair has two movements of its own: the inner end lifted, by how much both are on; and the outer end let down, which nothing here
+     could do, with every knit brow, more with a frightened one, and a little with a cheek that rises in a smile */
+  if (H.Q) for (let s = 0; s < 2; s++) { const S = H.S[s], i = w[S.browInnerUp], d = w[S.browDown], u = w[S.browOuterUp], v = i * d; w[H.Q[s][0]] = Math.min(1, v); w[H.Q[s][1]] = Math.min(1, (0.65 * d + 0.30 * v + 0.45 * w[S.cheekSquint] * w[S.mouthSmile]) * (1 - u)); }
   /* FOLDS COME WITH WHAT SQUEEZES THEM, late and soft */
   const chin = w[J.mouthShrugLower]; for (const s of H.S) { const c = w[s.cheekSquint], n = w[s.noseSneer], sm = w[s.mouthSmile], sq = w[s.eyeSquint], d = w[s.browDown];
     w[s.foldNaso] = hdS(sm + 0.55 * n + 0.35 * w[s.mouthUpperUp] + 0.30 * c + 0.25 * w[s.mouthDimple], 0.18); w[s.foldCrow] = hdS(0.85 * c + 0.35 * sq + 0.25 * sm, 0.25); w[s.foldUnder] = hdS(0.75 * c + 0.6 * sq + 0.35 * sm, 0.12);
