@@ -1,0 +1,20 @@
+{
+ "id": "24232744-PLANA",
+ "by": "PLAN-A",
+ "commit": "5f09bb6e71a4174ae87092449e95a521833659f1",
+ "jobs": [
+  {
+   "name": "motion e5c4 worn",
+   "run": "CH=e5c4 node tools/filmcheck/filmcheck.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "motion e5c4 as it is",
+   "run": "git stash list >/dev/null; CH=e5c4 node tools/filmcheck/filmcheck.mjs --only none",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "24232744-PLANA.patch"
+}
