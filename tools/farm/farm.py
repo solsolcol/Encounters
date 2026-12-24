@@ -5,6 +5,7 @@ NO GRAPHICS CARD there: pictures are drawn in software, as here. What needs the 
   python3 -I tools/farm/farm.py ask "<name>" "<command>" [ "<name>" "<command>" ... ] [options]     each command on a machine of its own, in the project's folder, the build in dist/ (ENC_DIST), the browser ready
   python3 -I tools/farm/farm.py check --patch <file.diff>     a piece that is not in the tree yet: the finale's motion check, the faces on their lines, every chapter's data and names, four machines, about two minutes (a patch of parts is put together there)
   python3 -I tools/farm/farm.py harness [all | @release | <names>] [options]                          the harnesses of runtests.mjs, one a machine
+  python3 -I tools/farm/farm.py film <chapter> [<film>[=<from>-<to>] ...] [--patch <diff> | --build N] [--pages phone,desk] [--out <folder>]      its films filmed WITHOUT A CARD, cut in pieces over many machines, joined at home, with their sheets (tools/farm/film.py)
   python3 -I tools/farm/farm.py builds [--watch]      every new build number runs its harnesses there by itself: what is red now and was green for the build before it, a line each, and the table in docs/FARM.md. --watch: goes on looking for 28 minutes (under Monitor)
   python3 -I tools/farm/farm.py busy                  how many machines are at work now, whose, and how many jobs wait
   python3 -I tools/farm/farm.py drop <ask> [...]      AN ASK NO LONGER WANTED, TAKEN BACK CLEANLY: its jobs still waiting on GitHub end by themselves, well, seconds after their turn comes (never cancel a run: that can send Chad a mail)
@@ -82,7 +83,7 @@ def ask(jobs, o):
     c = commit_of(o); id_ = time.strftime('%d%H%M%S', time.gmtime()) + ('-' + re.sub(r'\W', '', o['by'])[:12] if o['by'] else ''); ASK.mkdir(parents=True, exist_ok=True)
     # what has been asked before is taken away with this push (an ask is read once, by the run its own push started)
     old = [f for f in ASK.iterdir() if f.name != 'README.md' and time.time() - f.stat().st_mtime > 900]; [f.unlink() for f in old]
-    A = {'id': id_, 'by': o['by'], 'commit': c, 'jobs': [dict(name=n, run=r, mins=int(m or o['mins']), want='' if o.get('light') else o.get('want') or 'build browser') for n, r, m in jobs]}; paths = [ASK / (id_ + '.json')]
+    A = {'id': id_, 'by': o['by'], 'commit': c, **({'most': int(o['most'])} if o.get('most') else {}), 'jobs': [dict(name=n, run=r, mins=int(m or o['mins']), want='' if o.get('light') else o.get('want') or 'build browser') for n, r, m in jobs]}; paths = [ASK / (id_ + '.json')]
     if o.get('patch') or o.get('with'):
         t = pathlib.Path(o['patch']).read_text(encoding='utf-8') if o.get('patch') else ''
         if t and not t.endswith('\n'): t += '\n'
@@ -223,7 +224,7 @@ LONG = ['fixture', 'hud', 'walk', 'leak', 'resume', 'final', 'restart', 'inv', '
 # RED THERE, GREEN ON THE CARD, the same day: they read a moment after a fixed wait, and a machine that draws in software is not there yet. They stay on the rented machine (REAL_GPU=1); asked by name they run here all the same
 CARD = {'fixture': 'an hour and more there, 14 minutes on the card; its shove and its hidden tab are read by the clock', 'step': 'the decision has not opened again 4 s after the key', 'cine': "a scene's fade and the prologue's black are read a drawn frame too soon", 'leak': 'pieces are counted after a fixed wait: green there on 195, red on 197, green on the card', 'hud motion': 'three cases of 192 had not come to rest in time; its other seven checks are green there'}
 # WHAT LOOKS AT NO PICTURE (nodraw.mjs): each run both ways on one build, its answers compared line by line. What it cannot hear is a shader that does not compile: a build's own suite draws every chapter, and hears that
-UNDRAWN = {'census', 'final', 'inv', 'menu', 'motion', 'pile', 'restart', 'resume', 'sanity', 'state', 'step', 'tick', 'title'}      # (compared 24 Dec 2026 on build 200. NOT the same undrawn, so drawn always: ghost, hosted, perf, sound, cine, leak)
+UNDRAWN = {'census', 'final', 'inv', 'menu', 'motion', 'pile', 'restart', 'resume', 'sanity', 'state', 'step', 'tick', 'title', 'walk'}      # (compared 24 Dec 2026 on build 200. NOT the same undrawn, so drawn always: ghost, hosted, perf, sound, cine, leak)
 def harness(names, o):
     t = (R / 'runtests.mjs').read_text(encoding='utf-8'); L = re.findall(r"name: '(\w+)',\s*file: '([\w.]+)'.*?group: '(\w+)'", t)
     if len(L) < 20: sys.exit('runtests.mjs is not written as it was: its list cannot be read')
@@ -231,6 +232,9 @@ def harness(names, o):
     # (@card: a build's tests that stay on a card, drawn: card.py begins them by itself on the second rented machine)
     if '@card' in names: return [(n, f'node runtests.mjs {n}', HARD.get(n, o['mins'])) for n, f, g in L if n in CARD] + [('walk e5c5', 'WALK_ONLY=e5c5 node runtests.mjs walk', HARD['walk'])] + ([('hud motion', 'HUD_ONLY=motion node runtests.mjs hud', HARD['hud'])] if HUDS else [])
     bare = not (o.get('drawn') or o.get('suite') or o.get('quiet')); go = lambda n, pre='', un=False: pre + ('NODE_OPTIONS=$NODRAW ' if (bare or un) and n in UNDRAWN else '') + 'node runtests.mjs ' + n
+    if 'fixture' in names and o.get('on') != 'github' and not o.get('quiet') and place(o) == 'github':      # (24 Dec 2026: five of them at once held a quarter of GitHub's machines for an hour and a half)
+        say('fixture is not asked of GitHub: 79 minutes there, 14 on a card. On the first rented machine: a job of its queue, `cd /root/enc && node runtests.mjs fixture` (a patch: tools/gpu/try.sh); on the second: --on card2 when it takes checks'); names = [n for n in names if n != 'fixture']
+        if not names: sys.exit(2)
     pick = [n for n, f, g in L if n in names or ((not names or 'all' in names or '@' + g in names) and (n not in CARD or (bare and n in UNDRAWN)))]; pick.sort(key=lambda n: LONG.index(n) if n in LONG else 99)
     if (not names or 'all' in names) and not o.get('quiet'): say('these stay on the rented card: ' + '; '.join(f'{k} ({v})' for k, v in CARD.items() if not (bare and k in UNDRAWN)))
     if not pick: sys.exit('no such harness: ' + ' '.join(n for n, _, _ in L))
@@ -259,6 +263,9 @@ if __name__ == '__main__':
     elif do == 'check': id_ = ask([('motion check', 'QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs', None), ('faces on the lines', 'node tools/face/lates.mjs', None), ('every chapter', 'node runtests.mjs chapter && node tools/namescan.mjs | tail -n 3', None), ('text', 'node runtests.mjs text', None)], o); sys.exit(0 if o.get('no-wait') else wait(id_))
     elif do == 'harness':
         J = harness(rest, o); J = reach(J, o['patch']) if o.get('patch') and (not rest or 'all' in rest or any(x.startswith('@') for x in rest)) else J; n = re.search(r'BUILD = "(\d+)"', git('show', commit_of(o) + ':build.py'))[1] if o.get('suite') else ''; id_ = ask([(f'{n} · {a}' if n else a, r, m) for a, r, m in J], o); sys.exit(0 if o.get('no-wait') else wait(id_))
+    elif do == 'film':
+        import importlib.util as iu
+        sp = iu.spec_from_file_location('film', R / 'tools/farm/film.py'); F = iu.module_from_spec(sp); sp.loader.exec_module(F); sys.exit(F.main(rest, o, dict(ask=ask, wait=wait, files=files, say=say, HOME=HOME, R=R)))
     elif do == 'wait': sys.exit(wait(rest[0]))
     elif do == 'words':
         a, run = run_of(rest[0]); [say(f'== {j["name"]}: {words_of(rest[0], j)["verdict"]}\n' + (HOME / rest[0] / (re.sub(r"[^\w.-]", "_", j["name"]) + ".txt")).read_text()) for j in jobs_of(run) if j['status'] == 'completed' and (len(rest) < 2 or j['name'] == rest[1])]
