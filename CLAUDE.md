@@ -20,7 +20,8 @@ damn hours to build? Use your common sense. Why do you keep forgetting this"*; *
 remember how to be efficient"*. A promise does not survive a session; this paragraph does. Every time:
 
 1. An ask or fix is BUILT AND DEPLOYED the moment it is written (static checks, build, deploy, byte check); nothing waits
-   on a test, probe, review or photograph still running.
+   on a test, probe, review or photograph still running. A CHECKED BUILD GOES LIVE BY ITSELF, NO QUESTION PUT TO HIM (24 Dec 2026, R171 of
+   the finale: *"Put it live automatically, you should not need my permission for it"*).
 2. Tests run AFTER, on the live build, in the background; never wait on them to build the next thing. A new build ends
    the old build's round; the round restarts on the new build's snapshot.
 3. Build again only when a test finds something NEW.
