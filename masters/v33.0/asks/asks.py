@@ -238,12 +238,16 @@ A = {
  232: [('Say what is still not done', 'live', ''), ('Speed it up, split the work wider', 'doing', '')],
  233: [('No check, picture or model made less for speed', 'rule', '')],
 }
-LEFT = [("The bodies moving with their voices, from the same recorded people as the faces", "being made now", 'open'),
-        ("Real room light on the people in the taxi, the lift, rooms 1203 and 1205 and the morning; true reflections; a soft shadow on the floor under each of them", "being made now", 'open'),
-        ("The faces and the light seen moving, judged before against after by someone who does not know which is new", "next", 'open'),
-        ("Moving faces in the other chapters", "paused at your word until the finale’s are right (build 179 is the one to look at). Darren nearly ready; Ryan and Auntie Lily have their new heads; Desmond is held up by his glasses; nobody else begun", 'open'),
-        ("The whole night played right through by real taps, to endings B, C and D", "ending A done; the other three still to be played", 'open'),
-        ("The opening’s pause and stutter", "five fixes are in; I cannot make it happen here, so only your phone can say", 'you'),
+LEFT = [("Light on faces from the lamps you can see, as strong against the shaded side as Until Dawn’s", "being made now, the corridor first", 'open'),
+        ("Bodies that act: shoulders that turn with the head, breath you can see, a listener who answers", "being made now", 'open'),
+        ("A camera that moves for a reason", "the opening is live (build 194); the knock, the mirror and the four endings are being directed now, by four agents side by side", 'open'),
+        ("Fear in Cheryl’s hurry", "her walks are even and faster since build 180; the fear is being made now", 'open'),
+        ("The wait from Start to the opening’s first picture", "about 50 seconds at a middling phone’s speed; being cut now", 'open'),
+        ("Two small things seen on the way", "a torn-looking edge on her trouser leg in the third vision; an item’s last line cut in the bag on some small screens; both being mended", 'open'),
+        ("Catching the falling mirror in endings B and D by a real tap, and the engine’s own test on the newest build", "running", 'open'),
+        ("Moving faces in the other chapters", "paused at your word until the finale’s are right. Darren nearly ready; Ryan and Auntie Lily have their new heads; Desmond is held up by his glasses; nobody else begun", 'open'),
+        ("The new footsteps and breaths, by ear", "checked by their numbers; nobody has listened to them: I cannot hear", 'you'),
+        ("The opening’s pause and stutter", "every cause found is mended; I cannot make it happen here, so only your phone can say", 'you'),
         ("DON’T MOVE by holding the phone itself still", "live since 131, never tried on a real phone: nothing here has that sensor", 'you'),
         ("The music by your ear", "two takes of each piece are on a page; mine were picked by measure until you say", 'you')]
 WHEN = {13: '20 Dec', 32: '21 Dec', 69: '22 Dec', 136: '23 Dec', 171: '24 Dec'}
