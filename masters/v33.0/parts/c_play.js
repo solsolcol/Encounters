@@ -436,7 +436,11 @@
           /* (her face held in the picture's upper part, above the window: the look aimed below it by the angle that puts it
              0.42 of the half-height above the middle at the lens of this moment, so it stays there as the lens closes;
              aimed at her face, it stood behind the question on a phone, build 131's first pictures) */
-          const up = Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * 0.42);
+          /* (24 Dec 2026: the window over the picture is as tall as its words, and on a short page it left her nothing but her eyes) in the middle of what the window leaves of the page, read off
+             the window itself: 0.42 on a tall phone, as before, higher where the window reaches higher */
+          const pn = typeof document !== 'undefined' && document.querySelector ? document.querySelector('#decide .panel') : null, pr = pn && pn.getBoundingClientRect ? pn.getBoundingClientRect() : null, H = typeof innerHeight === 'number' ? innerHeight : 0;
+          const free = pr && H > 0 && pr.height > 0 ? Math.max(0.16, Math.min(0.62, pr.top / H)) : 0.44; DEC55.f = DEC55.f === undefined || DEC55.t < 0.1 ? free : DEC55.f + (free - DEC55.f) * Math.min(1, (wdt || 0) * 3);
+          const up = Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * Math.max(0.3, Math.min(0.78, 1 - (0.14 + DEC55.f))));
           const ty = Math.atan2(-dx, -dz), tp = Math.atan2(dy, Math.hypot(dx, dz)) - up, u = smo(c01(DEC55.t / 1.4));
           yaw.rotation.y = DEC55.y0 + wrapPI(ty - DEC55.y0) * u; pitch.rotation.x = DEC55.p0 + (tp - DEC55.p0) * u;
         }
@@ -593,7 +597,9 @@
       if (!warmSounds) return;
       const not = new Set([...SPENT.open, ...Object.values(END_MUS), ...(p === 'ask' ? SPENT.ask : [])]);
       const first = p === 'ask' ? ['endA', 'endB', 'endC', 'endD'].map(g => SAID[g][0]) : [];
-      warmSounds(saidOf(...(LINE_WARM[p] || [])).concat(first, U55_SOUNDS.filter(s => !not.has(s))));
+      /* (24 Dec 2026, the whole night played on build 170: the engine's own struck note, which answers a choice and a quick moment, and the paper of the question were each asked for before they were
+         unpacked, and the first of each was silent) */
+      warmSounds(saidOf(...(LINE_WARM[p] || [])).concat(first, ['uiconfirm', 'paper'], U55_SOUNDS.filter(s => !not.has(s))));
       letGo(SPENT.open.concat(saidOf('open')));
     }
 

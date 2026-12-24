@@ -3524,6 +3524,20 @@ K.rhythmAbsent = await p.evaluate(() => { const el = document.getElementById('ev
     && new Set(qf.list.map(x => x.word)).size === 3 && qf.list.every(x => x.word.length > 2);
   K.quickAnswerGone = await until(() => getComputedStyle(document.getElementById('evQuickFx')).display === 'none', 20000).then(() => true, () => false);
   if (!(K.ringTooSoon && K.quickAnswerAbsent && K.quickAnswerSeen && K.quickAnswerGone)) console.log('quick answer', JSON.stringify({ qf0, qf, r }));
+  /* (24 Dec 2026, the finale's fall played on a phone: its mark stood half off the page, its words cut) THE MARK, ITS WORDS AND ITS ANSWER'S WORD ARE WHOLE ON THE PAGE for a thing past the
+     screen's edge: the place handed in stands far to the left of the picture, the words long */
+  let rw = null;
+  const farLeft = await p.evaluate(() => { const c = window.__enc.camera; c.updateMatrixWorld(true); const m = c.matrixWorld.elements; return { x: m[12] - m[8] * 3 - m[0] * 12, y: m[13] - m[9] * 3 - m[1] * 12, z: m[14] - m[10] * 3 - m[2] * 12 }; });
+  await p.evaluate(() => { window.__qfw = null; const fx = document.getElementById('evQuickFx'); window.__qfwO = new MutationObserver(() => { if (!/^(hit|miss)$/.test(fx.className)) return;
+    Promise.resolve().then(() => { const q = fx.querySelector('.qword').getBoundingClientRect(); window.__qfw = [Math.round(q.left), Math.round(q.right)]; }); }); window.__qfwO.observe(fx, { attributes: true, attributeFilter: ['class'] }); });
+  r = await runEvent({ kind: 'timed', ring: true, at: farLeft, word: 'Tap to hold on to her arm', open: 0.2, close: 6 }, async () => {
+    await untilT(0.4);
+    rw = await p.evaluate(() => { const b = (s) => { const q = document.querySelector(s).getBoundingClientRect(); return [Math.round(q.left), Math.round(q.right)]; }; return { dot: b('#evQuick .qdot'), word: b('#evQuick .qword'), W: innerWidth }; });
+    await ptr('pointerdown', 630, 420, { id: 63 }); await ptr('pointerup', 630, 420, { id: 63 });
+  });
+  const rwA = await p.evaluate(() => { window.__qfwO.disconnect(); return window.__qfw; });
+  K.ringWhole = r.ok === true && !!rw && (rw.dot[0] + rw.dot[1]) / 2 >= 37 && rw.word[0] >= 0 && rw.word[1] <= rw.W && rw.word[1] - rw.word[0] > 60 && !!rwA && rwA[0] >= 0 && rwA[1] <= rw.W;
+  if (!K.ringWhole) console.log('ring whole', JSON.stringify({ rw, rwA, farLeft, r }));
   /* v33.0 · DON'T MOVE (the hold kind's opt-in `ring`): absent, nothing of it; asked for, a ring where the finger came down,
      warming as it drifts; held still for its time it holds; drifted past the limit it is a flinch */
   let st0 = null;

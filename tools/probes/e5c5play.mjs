@@ -37,8 +37,9 @@ await run('solid', async () => {
   await to('hers:P', ['play']); const h0 = await her();
   /* (walked up to from the open floor before the window, not from where her bed stands: put inside its solid he could not take a step) */
   const F = await p.evaluate((h) => { const R = window.__enc.stage.dbg.rooms.r916, z = R.Z(3.1); return { x: h.x, z, ry: Math.atan2(0, -(h.z - z)) }; }, h0); await place(F.x, F.z, F.ry); await sleep(400);
-  let least = 9; const t1 = Date.now(); if (!PHONE) await p.keyboard.down('w');
-  while (Date.now() - t1 < 9000) { const d = await p.evaluate(() => { const E = window.__enc, P = E.stage.dbg.cast.cheryl.group.position; return Math.hypot(E.yaw.position.x - P.x, E.yaw.position.z - P.z); }); least = Math.min(least, d); await sleep(120); }
+  /* (24 Dec 2026: it walked nine seconds by the wall clock, and on a slow box was still a metre and a half from her: he walks until he has stood still for twenty drawn frames near her, or five minutes) */
+  let least = 9, still = 0; const t1 = Date.now(); if (!PHONE) await p.keyboard.down('w');
+  while (Date.now() - t1 < 300000 && still < 20) { const d = await p.evaluate(() => new Promise(r => requestAnimationFrame(() => { const E = window.__enc, P = E.stage.dbg.cast.cheryl.group.position; r(Math.hypot(E.yaw.position.x - P.x, E.yaw.position.z - P.z)); }))); still = d < least - 0.002 ? 0 : still + 1; least = Math.min(least, d); }
   if (!PHONE) await p.keyboard.up('w'); const s = await spots(); ok('solid', least > 0.3 && least < 0.8 && s.hCase && s.hTable && s.hWindow, { least: +least.toFixed(2), hCase: s.hCase, hTable: s.hTable, hWindow: s.hWindow }); });
 await run('marks', async () => {
   await to('hers:P', ['play']); const R = await p.evaluate(() => { const q = (r) => { const R = window.__enc.stage.dbg.rooms[r]; return { x: R.X(-0.8), z: (R.Z(0) + R.Z(R.W)) / 2, xi: R.X(4.6), za: R.Z(0), zb: R.Z(R.W) }; }; return { a: q('r914'), b: q('r916') }; });

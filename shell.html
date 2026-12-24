@@ -2162,13 +2162,13 @@ body.evbrief .soundBtn{visibility:hidden!important}
   gap:clamp(10px,3vw,22px);padding:0 14px;z-index:2;pointer-events:none;--pk:1}
 #evPick .popt{pointer-events:auto;flex:0 1 auto;min-width:min(36vw,220px);max-width:42vw;min-height:56px;padding:12px 16px;
   display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--ui);font-size:1.02rem;font-weight:600;line-height:1.3;
-  color:var(--bone);background:rgba(7,8,11,.86);border:1.5px solid rgba(232,226,212,.38);border-radius:8px;
+  color:var(--bone);background:rgba(7,8,11,.96);border:1.5px solid rgba(232,226,212,.38);border-radius:8px;
   box-shadow:0 6px 24px rgba(0,0,0,.45);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;
   transition:border-color .15s,background .15s,transform .15s,opacity .25s}
 #evPick .popt:hover{border-color:rgba(245,231,200,.75)}
 #evPick .popt.chosen{border-color:#F5E7C8;background:rgba(40,34,24,.94);box-shadow:0 0 28px rgba(255,214,150,.45);transform:scale(1.04)}
 #evPick .popt.dim{opacity:.32}
-#evPick .popt.quiet:not(.chosen){border-style:dashed;color:rgba(232,226,212,.8)}   /* (the answer time takes if nothing is pressed: drawn a little quieter from the start) */
+#evPick .popt.quiet:not(.chosen){border-style:dashed;color:rgba(232,226,212,.88)}   /* (24 Dec 2026: both cards solid, R34's word for the question: a striped shirt showed through the words) (the answer time takes if nothing is pressed: drawn a little quieter from the start) */
 #evPick .pkey{display:none;font-family:var(--mono);font-size:.72rem;font-weight:700;padding:2px 6px;border-radius:3px;
   border:1px solid rgba(232,226,212,.4);color:var(--dust)}
 body.finePtr #evPick .pkey{display:inline-block}
@@ -2200,7 +2200,7 @@ body.finePtr #evPick .pkey{display:inline-block}
 #evQuick .qring{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;box-sizing:border-box;
   border:3px solid rgba(255,255,255,.95);box-shadow:0 0 12px rgba(255,255,255,.4);transform:scale(calc(1 + (1 - var(--qk)) * 1.8))}
 #evQuick.late .qring{border-color:#FF8A6E;box-shadow:0 0 14px rgba(255,110,90,.55)}
-#evQuick .qword{position:absolute;left:0;top:44px;transform:translateX(-50%);white-space:nowrap;font-family:var(--ui);
+#evQuick .qword{position:absolute;left:var(--qw,0px);top:44px;transform:translateX(-50%);white-space:nowrap;font-family:var(--ui);
   font-size:1rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--bone);text-shadow:0 1px 3px #000,0 0 12px rgba(0,0,0,.8)}
 /* v33.0 (R99 of episode 5 chapter 5) · A QUICK MOMENT'S ANSWER (main.js evQuickEcho), left where the mark stood for under a second. Caught: the mark flares,
    two rings of light run out from it, the word rises. Missed: the ring is two halves that part and drop, red, the mark goes dark, the picture jolts once */
@@ -2211,7 +2211,7 @@ body.finePtr #evPick .pkey{display:inline-block}
 #evQuickFx .qh{top:-30px;width:30px;height:60px;box-sizing:border-box;border:4px solid #FF5A46;box-shadow:0 0 14px rgba(255,80,60,.7)}
 #evQuickFx .qhl{left:-30px;border-right:0;border-radius:30px 0 0 30px}
 #evQuickFx .qhr{left:0;border-left:0;border-radius:0 30px 30px 0}
-#evQuickFx .qword{left:0;top:44px;transform:translateX(-50%);white-space:nowrap;font-family:var(--ui);font-size:1.12rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 1px 3px #000,0 0 14px rgba(0,0,0,.85)}
+#evQuickFx .qword{left:var(--qw,0px);top:44px;transform:translateX(-50%);white-space:nowrap;font-family:var(--ui);font-size:1.12rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 1px 3px #000,0 0 14px rgba(0,0,0,.85)}
 #evQuickFx.hit .qdot{animation:qfDot .5s ease-out both}
 #evQuickFx.hit .qf1{animation:qfRing .62s cubic-bezier(.15,.7,.3,1) both}
 #evQuickFx.hit .qf2{animation:qfRing .8s cubic-bezier(.15,.7,.3,1) .09s both}

@@ -9576,8 +9576,14 @@ function evQuickBuild(e) {
   const o = e.o, el = $('evQuick'); if (!el) return;
   el.querySelector('.qword').textContent = String(o.word ?? '');
   el.classList.remove('hide');
+  e.qwAt = -1;
   evQuickFrame(e, o);
 }
+/* v33.0 (24 Dec 2026, the finale's whole night played on build 170: its first quick moment stood half off a phone's bottom corner, its words cut) THE MARK
+   AND ITS WORDS STAND WHOLE ON THEIR PAGE, wherever the thing is: a place in the world past the screen's edge is held inside it by the closed ring's own
+   size, and the words under the mark stand aside by as much as their length needs (`x` the mark's place, `w` their width, `W` the page's: --qw) */
+const QMARK_R = 38;
+const evQuickWord = (x, w, W) => (w + 16 >= W ? W / 2 - x : Math.max(w / 2 + 8 - x, Math.min(0, W - w / 2 - 8 - x))).toFixed(1) + 'px';
 /* v33.0 · A QUICK MOMENT ANSWERED (R99, above). The mark goes with its event the instant it is pressed or missed, so the answer is a layer of its own
    (#evQuickFx, left where the mark stood) that outlives it by under a second. IN TIME: the ring snaps shut on the mark and bursts, two rings of light run
    out from it, the word turns to a tick; a clean struck note (`hitSnd`, else the engine's own), a short buzz. TOO LATE, OR TOO EARLY: the ring splits in
@@ -9592,6 +9598,7 @@ function evQuickEcho(ok, early, o) {
     fx.style.setProperty('--qx', (q && q.style.getPropertyValue('--qx')) || '50vw'); fx.style.setProperty('--qy', (q && q.style.getPropertyValue('--qy')) || '45vh');
     const w = fx.querySelector('.qword'); if (w) w.textContent = ok ? (o.hitWord ?? T('event.quickHit')) : early ? T('event.quickEarly') : (o.missWord ?? T('event.quickMiss'));
     fx.className = ''; void fx.offsetWidth; fx.className = ok ? 'hit' : 'miss';
+    if (w) fx.style.setProperty('--qw', evQuickWord((parseFloat(fx.style.getPropertyValue('--qx')) || 50) / 100 * innerWidth, w.offsetWidth, innerWidth));
     clearTimeout(_qfxT); _qfxT = setTimeout(() => { fx.className = 'hide'; }, 950);
   }
   if (ok) { snd(o.hitSnd || 'uiconfirm', 0.9); haptic(28); }
@@ -9605,12 +9612,15 @@ function evQuickFrame(e, o) {
   else if (at && Number.isFinite(at.x)) {
     camera.updateMatrixWorld();
     _qv.set(at.x, at.y || 0, at.z || 0).project(camera);
-    if (_qv.z < 1) { sx = Math.max(0.06, Math.min(0.94, _qv.x * 0.5 + 0.5)); sy = Math.max(0.08, Math.min(0.9, -_qv.y * 0.5 + 0.5)); }
+    const mx = Math.min(0.5, Math.max(0.06, QMARK_R / Math.max(1, innerWidth)));
+    if (_qv.z < 1) { sx = Math.max(mx, Math.min(1 - mx, _qv.x * 0.5 + 0.5)); sy = Math.max(0.08, Math.min(0.9, -_qv.y * 0.5 + 0.5)); }
   }
   const k = Math.max(0, Math.min(1, (e.t - (o.open || 0)) / Math.max(0.1, (o.close || 1.2) - (o.open || 0))));
   el.style.setProperty('--qx', (sx * 100).toFixed(2) + 'vw');
   el.style.setProperty('--qy', (sy * 100).toFixed(2) + 'vh');
   el.style.setProperty('--qk', k.toFixed(4));
+  if (e.qwAt !== innerWidth) { e.qwAt = innerWidth; e.qwW = el.querySelector('.qword').offsetWidth; }
+  el.style.setProperty('--qw', evQuickWord(sx * innerWidth, e.qwW, innerWidth));
   el.classList.toggle('late', k > 0.7);
 }
 

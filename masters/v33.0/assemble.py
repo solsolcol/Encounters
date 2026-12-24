@@ -60,7 +60,9 @@ KEY_RE = re.compile(r'^(zv|ch|ck|dr)55[A-Za-z0-9]+$')  # zv55 Master Zavier, ch5
 # (18 Dec 2026, M6: 'breath' is named as the breath KIND of the exchange's answers (kit.event({ kind: 'breath' })), not as a
 #  sound; the shared sound of that name is already asked for by episode 1's five chapters, e4c3 and e4c4, so it stays in the
 #  shared pack and nothing moves by this chapter naming it too)
-REUSED_SOUNDS = {'breath'}
+# (24 Dec 2026: 'uiconfirm' and 'paper' are the ENGINE's own, asked for by main.js in every chapter and so in the shared pack whoever names them:
+#  this chapter asks for them to be unpacked ahead, c_play.js warm)
+REUSED_SOUNDS = {'breath', 'uiconfirm', 'paper'}
 
 # (v30.0, 7 Dec 2026, R91) copied from a FROZEN copy (pinned/), its bytes exactly the chapter's at the sha1 below, as v29.1
 # did for chapters 1 and 2: the chapter before may change (its lesson card did) without moving a copied line under this one

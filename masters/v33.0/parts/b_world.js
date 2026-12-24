@@ -1889,7 +1889,9 @@
           '    lit = 1.0 + (ck.r - ck.g) * 0.45 * inb;',
           '    vec2 fw = fwidth(cu) * 1024.0;',
           '    float px = ck.b * 16.0 / max(max(fw.x, fw.y), 0.0001);',
-          '    cs = (1.0 - smoothstep(0.7, 2.0, px)) * inb;',
+          /* (24 Dec 2026, the whole night's pictures at one pixel a point: a faint dark SQUARE round the first crack. The map knows how far a break is up to 16 of its points and no further; drawn small, those
+             16 are under two of the screen's pixels, and every place in the map, however far from a break, took half of a break's dark) what is as far as the map can say is far */
+          '    cs = (1.0 - smoothstep(0.7, 2.0, px)) * (1.0 - smoothstep(0.86, 0.98, ck.b)) * inb;',
           '    ln = (1.0 - smoothstep(0.0, 0.9, px)) * (0.25 + 0.75 * vn(cu * 41.0)) * inb; }',
           '  vec3 b = texture2DProj(tDiffuse, u).rgb;',
           '  vec3 c = vec3(ov(b.r, tint.r), ov(b.g, tint.g), ov(b.b, tint.b)) * dim * lit;',

@@ -5269,7 +5269,9 @@
           '    lit = 1.0 + (ck.r - ck.g) * 0.45 * inb;',
           '    vec2 fw = fwidth(cu) * 1024.0;',
           '    float px = ck.b * 16.0 / max(max(fw.x, fw.y), 0.0001);',
-          '    cs = (1.0 - smoothstep(0.7, 2.0, px)) * inb;',
+          /* (24 Dec 2026, the whole night's pictures at one pixel a point: a faint dark SQUARE round the first crack. The map knows how far a break is up to 16 of its points and no further; drawn small, those
+             16 are under two of the screen's pixels, and every place in the map, however far from a break, took half of a break's dark) what is as far as the map can say is far */
+          '    cs = (1.0 - smoothstep(0.7, 2.0, px)) * (1.0 - smoothstep(0.86, 0.98, ck.b)) * inb;',
           '    ln = (1.0 - smoothstep(0.0, 0.9, px)) * (0.25 + 0.75 * vn(cu * 41.0)) * inb; }',
           '  vec3 b = texture2DProj(tDiffuse, u).rgb;',
           '  vec3 c = vec3(ov(b.r, tint.r), ov(b.g, tint.g), ov(b.b, tint.b)) * dim * lit;',
@@ -11275,7 +11277,11 @@
           /* (her face held in the picture's upper part, above the window: the look aimed below it by the angle that puts it
              0.42 of the half-height above the middle at the lens of this moment, so it stays there as the lens closes;
              aimed at her face, it stood behind the question on a phone, build 131's first pictures) */
-          const up = Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * 0.42);
+          /* (24 Dec 2026: the window over the picture is as tall as its words, and on a short page it left her nothing but her eyes) in the middle of what the window leaves of the page, read off
+             the window itself: 0.42 on a tall phone, as before, higher where the window reaches higher */
+          const pn = typeof document !== 'undefined' && document.querySelector ? document.querySelector('#decide .panel') : null, pr = pn && pn.getBoundingClientRect ? pn.getBoundingClientRect() : null, H = typeof innerHeight === 'number' ? innerHeight : 0;
+          const free = pr && H > 0 && pr.height > 0 ? Math.max(0.16, Math.min(0.62, pr.top / H)) : 0.44; DEC55.f = DEC55.f === undefined || DEC55.t < 0.1 ? free : DEC55.f + (free - DEC55.f) * Math.min(1, (wdt || 0) * 3);
+          const up = Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * Math.max(0.3, Math.min(0.78, 1 - (0.14 + DEC55.f))));
           const ty = Math.atan2(-dx, -dz), tp = Math.atan2(dy, Math.hypot(dx, dz)) - up, u = smo(c01(DEC55.t / 1.4));
           yaw.rotation.y = DEC55.y0 + wrapPI(ty - DEC55.y0) * u; pitch.rotation.x = DEC55.p0 + (tp - DEC55.p0) * u;
         }
@@ -11432,7 +11438,9 @@
       if (!warmSounds) return;
       const not = new Set([...SPENT.open, ...Object.values(END_MUS), ...(p === 'ask' ? SPENT.ask : [])]);
       const first = p === 'ask' ? ['endA', 'endB', 'endC', 'endD'].map(g => SAID[g][0]) : [];
-      warmSounds(saidOf(...(LINE_WARM[p] || [])).concat(first, U55_SOUNDS.filter(s => !not.has(s))));
+      /* (24 Dec 2026, the whole night played on build 170: the engine's own struck note, which answers a choice and a quick moment, and the paper of the question were each asked for before they were
+         unpacked, and the first of each was silent) */
+      warmSounds(saidOf(...(LINE_WARM[p] || [])).concat(first, ['uiconfirm', 'paper'], U55_SOUNDS.filter(s => !not.has(s))));
       letGo(SPENT.open.concat(saidOf('open')));
     }
 
@@ -13126,8 +13134,15 @@
     /* (23 Dec 2026, the motion check: the lean was in the shot's own eye, and the lens is the mean of where the track has it before AND AFTER this moment: the answer coming, the half of it
        still to come leaned all at once, 10 cm and 5 degrees between two frames, as he caught her. The shot's eye stands; HIS LEAN is laid after it, from the answer on, over most of a
        second (leanTo, picMirror's last step), and the second film begins on it, leaned, and lets it go) */
-    const LEAN = (a) => { const A = ASK2(); return [A[0] + (HER_TRIP.x - A[0]) * 0.3 * a, EYE - 0.05 * a, A[2] + (HER_TRIP.z - A[2]) * 0.3 * a]; };
-    const lungeEye = () => LEAN(0), leanTo = (t) => { if (FALL55.res !== true || FALL55.at === null) return; const a = smo(c01((t - FALL55.at) / 0.9)), P0 = LEAN(0), P1 = LEAN(1); yaw.position.x += (P1[0] - P0[0]) * a; yaw.position.y += (P1[1] - P0[1]) * a; yaw.position.z += (P1[2] - P0[2]) * a; yaw.updateMatrixWorld(true); };
+    /* (24 Dec 2026, the whole night played on build 170: the ring stood half off a phone's bottom left corner, its words cut. Measured: her arm hung UNDER the picture, on a phone and on a
+       desktop alike, for nearly the whole of the ring's time: his eyes were 80 cm from her. R87: "The circle to tap should be at her arm instead of her face, and the framing can be zoomed
+       out just a little") FROM A STEP FURTHER BACK, as far as the bed behind him lets him stand; the lens holds her face AND the arm he reaches for (herFall) */
+    const ASKF = () => { const A = ASK2(), dx = A[0] - HER_TRIP.x, dz = A[2] - HER_TRIP.z, d = Math.hypot(dx, dz) || 1; return [A[0] + dx / d * 0.28, EYE, A[2] + dz / d * 0.28]; };
+    const LEAN = (a) => { const A = ASKF(); return [A[0] + (HER_TRIP.x - A[0]) * 0.3 * a, EYE - 0.05 * a, A[2] + (HER_TRIP.z - A[2]) * 0.3 * a]; };
+    const lungeEye = () => LEAN(0), leanTo = (t) => { if (FALL55.res !== true || FALL55.at === null) return; const a = smo(c01((t - FALL55.at) / 0.9)), P0 = LEAN(0), P1 = LEAN(1), L = herFall(), Y = yaw.position, look = () => [Math.atan2(Y.x - L[0], Y.z - L[2]), Math.atan2(L[1] - Y.y, Math.hypot(L[0] - Y.x, L[2] - Y.z))], A0 = look();
+      /* (24 Dec 2026, measured: he leaned in without turning his eyes, her face slid 80 points to one side on a phone, and the second film, which looks at her, began with a step of 33) his eyes stay on
+         what they were on as he leans */
+      Y.x += (P1[0] - P0[0]) * a; Y.y += (P1[1] - P0[1]) * a; Y.z += (P1[2] - P0[2]) * a; const A1 = look(); yaw.rotation.y += angDiff(A0[0], A1[0]); pitch.rotation.x += A1[1] - A0[1]; yaw.updateMatrixWorld(true); };
     const toward = (a, b) => Math.atan2(b.x - a.x, b.z - a.z);
     /* where she is as her legs go: the ring's mark is at her head, and FOLLOWS it down as she sags (R58: build 138's first
        picture of the new fall had the mark half a metre over her bowed head, in the film's top bar; the engine reads this
@@ -13218,7 +13233,7 @@
       seatLiftOff(P); P.hidden = false; put(P, HER_TRIP.x, HER_TRIP.z, ry); if (P.ready) P.group.visible = true;
       P.group.position.x -= DX * w; P.group.position.z -= DZ * w; P.group.rotation.y = fallRy(ry, tk); pose(P, FALL_TAKE, tk, false, B, w, STEP_SECS);
     }
-    function tripMark(P) { const a = slBone(P, 'RightForeArm'), b = slBone(P, 'RightHand'); if (!a || !b) return; P.group.updateWorldMatrix(true, true); a.getWorldPosition(_tmA); b.getWorldPosition(_tmB); TRIPAT.x = (_tmA.x + _tmB.x) / 2; TRIPAT.y = (_tmA.y + _tmB.y) / 2; TRIPAT.z = (_tmA.z + _tmB.z) / 2; }
+    function tripMark(P) { const a = slBone(P, 'RightForeArm'), b = slBone(P, 'RightHand'); if (!a || !b) return; P.group.updateWorldMatrix(true, true); a.getWorldPosition(_tmA); b.getWorldPosition(_tmB); TRIPAT.x = _tmA.x + (_tmB.x - _tmA.x) * 0.1; TRIPAT.y = _tmA.y + (_tmB.y - _tmA.y) * 0.1; TRIPAT.z = _tmA.z + (_tmB.z - _tmA.z) * 0.1; }
     function fallAt(u, ry, t) {
       const P = cast.cheryl; if (!P) return;
       /* (22 Dec 2026, tools/filmcheck, the fall stepped as the game plays it: the ring's answer comes between two frames, and the first frame after it took the whole of that frame's
@@ -13228,6 +13243,9 @@
       if (FALL55.res !== null && FALL55.at === null) FALL55.at = FALL55.tl != null && FALL55.tl <= t && t - FALL55.tl < 0.25 ? FALL55.tl : t;
       if (!P.acts || !P.acts[FALL_TAKE]) { standF(P, HER_TRIP.x, HER_TRIP.z, ry, u, TAKES.cheryl.back); return; }
       const ua = FALL55.at === null ? u : Math.max(0, FALL55.at - (t - u)), d = FALL55.at === null ? 0 : t - FALL55.at;
+      /* (24 Dec 2026: her voice is heard at the world's own pace while the film runs at a quarter of it, so her lips' own track had her mouth shut all through her shriek) SHE CRIES OUT with her
+         mouth open as she goes, and it closes as his hand has her (c_zface.js: `faceCry`, asked for every frame) */
+      P.faceCry = smo(c01((u - 0.01) / 0.09)) * (FALL55.res === true ? 1 - smo(c01(d / 0.55)) : 1);
       if (FALL55.res === true) {
         /* held: pulled up at once, at the world's own pace, and turned to him */
         /* (and SHE IS SLOWED BEFORE SHE IS LIFTED: the fall stopped dead in one frame, her head going 0.7 m a second one moment and nothing the next. It runs down over a sixth of a second as
@@ -13250,6 +13268,7 @@
     const paceUp = (x) => { const W = 0.35, u = c01(x / W); return FSLOW * x + (1 - FSLOW) * (x < W ? W * (u * u * u - u * u * u * u / 2) : W / 2 + x - W); };
     function landAt(t, ry) {
       const P = cast.cheryl; if (!P || !P.acts || !P.acts[FALL_TAKE]) return; const L = FALL_LEFT(), u = t < L ? FALL55.ue + t * FSLOW : FALL_LAND - FALL_U0 + paceUp(t - L);
+      P.faceCry = 1 - smo(c01((t - L + 0.1) / 0.45));
       fallPose(P, u, ry); if (t >= L && t < L + 0.6 && !FALL55.thud) { FALL55.thud = true; sfx55('u55thud', 0.95, 0); }
     }
     /* A BODY'S START AT A BLOW: back from the wall a hand's width and up again (the whole of them, a moment) */
@@ -13273,6 +13292,9 @@
     /* (as she steps back from the glass his eyes go with her, half as far as her head goes and no faster: they rode her living head, and were swung 40 degrees a second by the step) */
     const herBack = () => { const h = herMid(), g = headAt('cheryl', -0.1)(); return [0, 1, 2].map(i => g[i] + (h[i] - g[i]) * 0.45); };
     const herMid = () => { const h = headLive(cast.cheryl, [HER_TRIP.x, 1.4, HER_TRIP.z]), P = cast.cheryl, b = P && slBone(P, 'Hips'); if (!b) return h; b.updateWorldMatrix(true, false); b.getWorldPosition(_hlV); return [h[0] * 0.88 + _hlV.x * 0.12, h[1] * 0.88 + _hlV.y * 0.12, h[2] * 0.88 + _hlV.z * 0.12]; };
+    /* her face and the arm he reaches for, both, for as long as it is to be caught; once he has it his eyes go up to her face again */
+    const herFall = () => { const h = herMid(), P = cast.cheryl, b = P && slBone(P, 'RightForeArm'); if (!b) return h; b.updateWorldMatrix(true, false); b.getWorldPosition(_hlV);
+      const k = 0.35 * (FALL55.res === true && FALL55.at !== null ? 1 - smo(c01((FT55 - FALL55.at) / 0.6)) : 1); return [h[0] + (_hlV.x - h[0]) * k, h[1] + (_hlV.y - h[1]) * k, h[2] + (_hlV.z - h[2]) * k]; };
     /* (R37 and R76: where he stands beside her at the glass, a full metre from her) */
     const HIM6 = { x: R6.X(4.74), z: R6.Z(1.50) };
     function picMirror(T) {
@@ -13298,9 +13320,9 @@
         /* her heel, and what is behind it */
         SH(heel, T.trip, 'heel', E6(6.45, 0.17, 1.42), E6(5.88, 0.11, 1.95), [70, 36], E6(6.42, 0.17, 1.45), E6(5.87, 0.11, 1.95), [66, 34], { focus: false }),
         /* and she goes: his eyes, reaching */
-        [Object.assign(keyAt(T.trip, 'fall', fallEye(T.trip), herMid, { cut: true, fp: 62, fd: 54, flow: true }), { ease: 'lin' }),
-         Object.assign(keyAt(T.trip + 0.9, 'fall', fallEye(T.trip), herMid, { fp: 54, fd: 45, flow: true }), { ease: 'lin' }),
-         Object.assign(keyAt(T.end, 'fall', fallEye(T.trip), herMid, { fp: 54, fd: 45, flow: true }), { ease: 'lin' })]);
+        [Object.assign(keyAt(T.trip, 'fall', fallEye(T.trip), herFall, { cut: true, fp: 62, fd: 54, flow: true }), { ease: 'lin' }),
+         Object.assign(keyAt(T.trip + 0.9, 'fall', fallEye(T.trip), herFall, { fp: 56, fd: 48, flow: true }), { ease: 'lin' }),
+         Object.assign(keyAt(T.end, 'fall', fallEye(T.trip), herFall, { fp: 56, fd: 48, flow: true }), { ease: 'lin' })]);
       const PT = { ch: headAt('cheryl'), zv: headAt('zavier'), glass: () => [MA[0] - 0.2, 1.52, MA[2]], edge: () => [R6.X(5.4), 1.6, MA[2]], floor: () => [R6.X(5.5), 0.2, R6.Z(1.0)] };
       const LKH = [[-9, 'glass'], [T.ch55m7 + 0.4, 'zv'], [T.ch55m7 + 3.4, 'glass'], [T.ch55m7 + 4.6, 'zv'], [T.zv55m5 + 0.6, 'glass'], [T.b1, 'edge'], [T.ch55m1 + 0.2, 'zv'], [T.ch55m1 + 1.2, 'glass'], [T.ch55m5 + 1.6, 'edge'], [T.zv55m3 + 0.9, 'zv'], [T.zv55m3 + 2.1, 'glass']];
       const LKZ = [[-9, 'ch'], [T.ch55m7 + 2.4, 'floor'], [T.ch55m7 + 3.6, 'ch'], [T.zv55m5 + 1.2, 'glass'], [T.ch55m1 + 0.4, 'ch'], [T.ch55m1 + 1.6, 'glass'], [T.zv55m3 - 0.1, 'ch']];
@@ -13324,7 +13346,7 @@
         let kk = 0; for (const tb of blows) if (t >= tb) kk = Math.max(kk, Math.exp(-(t - tb) * 3.2));
         WORLD.mirrorAt('r916', Math.max(kk * 1.25, t >= T.b3 ? 0.45 : 0), t, -1, 0);
         { const d = t - T.b3, dip = d >= 0 && d < 1.6 ? 1 - 0.72 * Math.exp(-d * 2.6) * (0.6 + 0.4 * Math.sin(d * 46)) : 1; if (Math.abs(dip - (F1.dip6 || 1)) > 0.01) { F1.dip6 = dip; WORLD.light('r916Lamp', dip >= 0.995 ? null : dip); } }
-      }, (t) => { flinch(t, blows, t < T.b2 ? 1.6 : 0.9); if (t >= T.trip) { leanTo(t); const k = smo(c01((t - T.trip) / 0.7)); camera.rotation.z += -0.055 * k * (FALL55.res === true && FALL55.at !== null ? 1 - smo(c01((t - FALL55.at) / 0.5)) : 1); }
+      }, (t) => { flinch(t, blows, t < T.b2 ? 1.6 : 0.9); if (t >= T.trip) { if (cast.cheryl) tripMark(cast.cheryl); /* (where her arm is once she has been set down on the floor: it was read before, and the ring stood up to 18 cm off her arm late in the fall) */ leanTo(t); const k = smo(c01((t - T.trip) / 0.7)); camera.rotation.z += -0.055 * k * (FALL55.res === true && FALL55.at !== null ? 1 - smo(c01((t - FALL55.at) / 0.5)) : 1); }
         if (t >= pov) herEyes(t, []); }, () => { if (kit && kit.smear && blur55) { blur55 = 0; kit.smear(0, { secs: 0.3, cine: true }); } hideF(cast.zavier); F1.eyesOn = null; F1.dip6 = 1; WORLD.light('r916Lamp', null); for (const P of [cast.cheryl, cast.zavier]) if (P) { P.faceGaze = null; P.force = null; } });
     }
     /* THE SECOND: held, she is on her feet again and shaking, the two of them over her case; not held, the floor's own view of her coming down onto it, still slow, and the thud; his face over
@@ -13340,7 +13362,7 @@
                   ...SH(T.zv55m4 - 0.15, T.rhythm - 0.05, 'up', E6(5.30, 0.30, 3.18), headAt('zavier', -0.12), [54, 42], E6(5.27, 0.33, 3.10), headAt('zavier', -0.10), [50, 39], {}));   // (from the floor beside her head: nothing of her across it)
       } else {
         const cH = T.ch55m2 + 1.15;
-        keys.push(keyAt(0, 'fall', () => { const A = LEAN(1); return [A[0] + 0.10, A[1] - 0.16, A[2] - 0.06]; }, herMid, { cut: true, fp: 54, fd: 45 }), keyAt(cH - 0.01, 'fall', () => { const A = lungeEye(); return [A[0], A[1] - 0.02, A[2]]; }, herMid, { fp: 52, fd: 43 }),
+        keys.push(keyAt(0, 'fall', () => { const A = LEAN(1); return [A[0] + 0.10, A[1] - 0.16, A[2] - 0.06]; }, herMid, { cut: true, fp: 56, fd: 48 }), keyAt(cH - 0.01, 'fall', () => { const A = lungeEye(); return [A[0], A[1] - 0.02, A[2]]; }, herMid, { fp: 52, fd: 43 }),
                   ...SH(cH, T.zv55m6 - 0.15, 'two', E6(6.45, 1.18, 3.72), E6(5.42, 1.10, 1.60), [63, 42], E6(6.40, 1.18, 3.64), E6(5.42, 1.11, 1.60), [61, 40], { focus: false }),
                   ...SH(T.zv55m6 - 0.15, T.ch55m6 - 0.15, 'him', E6(6.19, 1.57, 2.16), E6(4.86, 1.50, 1.50), [47, 34], E6(6.12, 1.57, 2.12), E6(4.86, 1.51, 1.50), [44, 32], { p: [null, E6(4.80, 1.49, 1.42), null, E6(4.80, 1.50, 1.42)] }),
                   ...SH(T.ch55m6 - 0.15, T.rhythm - 0.05, 'her', E6(4.72, 1.55, 0.92), herF, [36, 27], E6(4.80, 1.55, 0.97), herF, [32, 24], {}));
@@ -13422,7 +13444,7 @@
       const keys = [], POVS = [], isPov = (t) => { for (const [a, b] of POVS) if (t >= a && t < b) return true; return false; };
       const shot = (...a) => { const q = SH(...a); keys.push(...q); return q; };
       /* his own eyes on the glass from t0 to t1, the whole of it held on every screen */
-      const held = (t, eye, o = {}) => keyAt(t, 'held', eye, MID, Object.assign(eye === BDOOR ? { fp: 26, fd: 20, hold: HOLD, back: 0.05 } : { fp: 62, fd: 48, hold: HOLD, back: 0.6 }, o));
+      const held = (t, eye, o = {}) => keyAt(t, 'held', eye, MID, Object.assign(eye === BDOOR ? { fp: 26, fd: 20, hold: HOLD, back: 0.05 } : { fp: 62, fd: 48, hold: HOLD, back: 0.6, fmax: 80 }, o));      // (24 Dec 2026: two moments of A needed 76.3 and 77.6 on a phone, past the 76 a key is allowed, and were left at 62, the frame cut at both sides)
       const povGlass = (t0, t1, eye, o = {}) => { POVS.push([t0, t1]); keys.push(held(t0, eye, Object.assign({ cut: true }, o)), held(t1 - 0.01, eye)); };
       /* ---------------------------------------------------------------- BEFORE IT COMES: the two of them at her mirror */
       let her0 = 0, her1 = 0, door0 = -1, door1 = -1, zw = null;
@@ -13939,7 +13961,7 @@
       const lp = L ? lipsAt(L.key, L.u, _fcL) : (_fcL[0] = _fcL[1] = _fcL[2] = _fcL[3] = 0, _fcL);           // (a track begins and ends shut, eased)
       const br = Math.sin(t * 1.35) * 0.5 + 0.5;                                       // (breath: the lips a hair apart and shut again)
       v[FM.press] = lp[3] * 0.95; const free = 1 - 0.85 * lp[3];
-      v[FM.jaw] = (lp[0] * 0.80 + 0.035 * br * (sleep ? 1.6 : 1)) * free; v[FM.wide] = lp[1] * 0.75 * free; v[FM.round] = lp[2] * 0.85 * free;
+      v[FM.jaw] = Math.max((lp[0] * 0.80 + 0.035 * br * (sleep ? 1.6 : 1)) * free, M.j || 0); v[FM.wide] = Math.max(lp[1] * 0.75 * free, (M.j || 0) * 0.4); v[FM.round] = lp[2] * 0.85 * free * (1 - (M.j || 0));      // (`j`: a cry, the mouth open whatever the lips' track says, c_yfilm.js faceCry)
       v[FM.smile] = (M.s || 0) * (1 - 0.45 * lp[2]); v[FM.worry] = M.w || 0; v[FM.browUp] = (M.b || 0) + 0.22 * lp[0] * lp[0]; v[FM.lidUp] = M.l || 0;
       let bl = sleep ? 1 : Math.max(blinkAt(t, F.hi + (P.key || '').length) * (1 - taken), (M.e || 0));
       if (!sleep) { let gx = 0, gy = 0;
@@ -13971,7 +13993,7 @@
         const V = /^zv55v/.test(n), G = V ? TAKEN55 : FEEL55[n] || {}, w = feelW(t, st, len, 0); sum += w; if (V) taken = Math.max(taken, w); else k = Math.max(k, w);
         for (const c in S0) S0[c] += feelW(t, st, len, c === 'b' || c === 'l' ? 0.14 : c === 's' ? -0.12 : 0) * (G[c] || 0); }
       const M = W.mood[name] || {}, r = Math.max(0, 1 - sum), q = Math.max(1, sum), F = {}; for (const c in S0) F[c] = S0[c] / q + (M[c] || 0) * r;
-      const sleep = P.faceDoze === true; P.faceDoze = false; P.group.updateWorldMatrix(true, true);
+      const sleep = P.faceDoze === true; P.faceDoze = false; F.j = 0.6 * (P.faceCry || 0); P.faceCry = 0; P.group.updateWorldMatrix(true, true);
       const E = camera.matrixWorld.elements; faceLay(P, t, L, F, at || [E[12], E[13], E[14]], P.faceGaze != null ? P.faceGaze : name === 'open' && t < (T.porch || 0) ? 0 : 0.35 + 0.65 * k, sleep, taken);
     }
     { const FMS = FILMSAPI.films, wrap = (fn, nm) => (...a) => { const T = a.find(q => q && typeof q === 'object' && !(q instanceof Set) && !Array.isArray(q)) || {}, X = fn(...a); if (!X || !X.frame) return X;

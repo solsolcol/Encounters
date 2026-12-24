@@ -89,7 +89,7 @@
       const lp = L ? lipsAt(L.key, L.u, _fcL) : (_fcL[0] = _fcL[1] = _fcL[2] = _fcL[3] = 0, _fcL);           // (a track begins and ends shut, eased)
       const br = Math.sin(t * 1.35) * 0.5 + 0.5;                                       // (breath: the lips a hair apart and shut again)
       v[FM.press] = lp[3] * 0.95; const free = 1 - 0.85 * lp[3];
-      v[FM.jaw] = (lp[0] * 0.80 + 0.035 * br * (sleep ? 1.6 : 1)) * free; v[FM.wide] = lp[1] * 0.75 * free; v[FM.round] = lp[2] * 0.85 * free;
+      v[FM.jaw] = Math.max((lp[0] * 0.80 + 0.035 * br * (sleep ? 1.6 : 1)) * free, M.j || 0); v[FM.wide] = Math.max(lp[1] * 0.75 * free, (M.j || 0) * 0.4); v[FM.round] = lp[2] * 0.85 * free * (1 - (M.j || 0));      // (`j`: a cry, the mouth open whatever the lips' track says, c_yfilm.js faceCry)
       v[FM.smile] = (M.s || 0) * (1 - 0.45 * lp[2]); v[FM.worry] = M.w || 0; v[FM.browUp] = (M.b || 0) + 0.22 * lp[0] * lp[0]; v[FM.lidUp] = M.l || 0;
       let bl = sleep ? 1 : Math.max(blinkAt(t, F.hi + (P.key || '').length) * (1 - taken), (M.e || 0));
       if (!sleep) { let gx = 0, gy = 0;
@@ -121,7 +121,7 @@
         const V = /^zv55v/.test(n), G = V ? TAKEN55 : FEEL55[n] || {}, w = feelW(t, st, len, 0); sum += w; if (V) taken = Math.max(taken, w); else k = Math.max(k, w);
         for (const c in S0) S0[c] += feelW(t, st, len, c === 'b' || c === 'l' ? 0.14 : c === 's' ? -0.12 : 0) * (G[c] || 0); }
       const M = W.mood[name] || {}, r = Math.max(0, 1 - sum), q = Math.max(1, sum), F = {}; for (const c in S0) F[c] = S0[c] / q + (M[c] || 0) * r;
-      const sleep = P.faceDoze === true; P.faceDoze = false; P.group.updateWorldMatrix(true, true);
+      const sleep = P.faceDoze === true; P.faceDoze = false; F.j = 0.6 * (P.faceCry || 0); P.faceCry = 0; P.group.updateWorldMatrix(true, true);
       const E = camera.matrixWorld.elements; faceLay(P, t, L, F, at || [E[12], E[13], E[14]], P.faceGaze != null ? P.faceGaze : name === 'open' && t < (T.porch || 0) ? 0 : 0.35 + 0.65 * k, sleep, taken);
     }
     { const FMS = FILMSAPI.films, wrap = (fn, nm) => (...a) => { const T = a.find(q => q && typeof q === 'object' && !(q instanceof Set) && !Array.isArray(q)) || {}, X = fn(...a); if (!X || !X.frame) return X;
