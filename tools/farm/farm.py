@@ -170,9 +170,11 @@ def builds(watch=False):
         s = '# The harnesses, build by build\n\nWritten by `python3 -I tools/farm/farm.py builds` (docs/WORKFLOW.md, "The farm"): every push with a new BUILD number runs them on GitHub\'s machines by itself. A gap: nothing that test reads had changed since the build before, or its run for that one was still at work. A number: green, in so many seconds, drawn in software. `step`, `cine` and `leak` are not here: they need the rented card.\n\n**Red as they stand:** ' + ('none' if not red else '\n- ' + '\n- '.join(red)) + '\n\n| | ' + ' | '.join(B) + ' |\n|---|' + '---|' * len(B) + '\n' + ''.join(f'| {h} | ' + ' | '.join(cell(D[b].get(h)) for b in B) + ' |\n' for h in H)
         p = R / 'docs/FARM.md'; was = p.read_text(encoding='utf-8') if p.exists() else ''; p.write_text(s, encoding='utf-8'); return s != was
     while True:
-        for r in api('actions/workflows/farm.yml/runs?per_page=25&event=push').get('workflow_runs', []):
-            if f'{r["id"]}' in D.get('0', {}): continue
-            S = [(m, j) for j in jobs_of(r['id']) for m in [re.match(r'(\d+) · (.+)$', j['name'])] if m]      # (whatever the run is called: "queued" is said of one while any of its jobs waits)
+        import concurrent.futures as fu
+        L = [r for r in api('actions/workflows/farm.yml/runs?per_page=100&event=push').get('workflow_runs', []) if f'{r["id"]}' not in D.get('0', {})]
+        with fu.ThreadPoolExecutor(8) as P: Q = list(P.map(lambda r: jobs_of(r['id']), L))
+        for r, J in zip(L, Q):
+            S = [(m, j) for j in J for m in [re.match(r'(\d+) · (.+)$', j['name'])] if m]      # (whatever the run is called: "queued" is said of one while any of its jobs waits)
             for m, j in S:
                 b, h = m[1], m[2]
                 if j['status'] != 'completed' or h in D.get(b, {}): continue
@@ -182,7 +184,7 @@ def builds(watch=False):
                 D.setdefault(b, {})[h] = {'ok': ok, 'secs': V['secs'], 'last': (L[-1] if L else '')[:160] if ok else V['verdict'] + ' · ' + why('build-' + b, j, V), 'job': j['id']}
                 if not ok and (not before or before[-1]): say(f'RED build {b} {h}: {D[b][h]["last"]} · words: {HOME}/build-{b}/{re.sub(r"[^A-Za-z0-9_.-]", "_", j["name"])}.txt')
                 elif ok and before and not before[-1]: say(f'green again: {h}, build {b}')
-            if r['status'] == 'completed': D.setdefault('0', {})[str(r['id'])] = {'ok': True, 'secs': 0, 'last': '', 'job': 0}
+            if r['status'] == 'completed' or (not S and len(J) > 1): D.setdefault('0', {})[str(r['id'])] = {'ok': True, 'secs': 0, 'last': '', 'job': 0}
         done = D.pop('0', {}); f.write_text(json.dumps(dict(D, **({'0': done} if done else {})))); new = bool(D) and table(); D.update({'0': done} if done else {})
         if new and (not watch or time.time() - saved > 420): saved = time.time(); sh('flock', '/tmp/enc-git.lock', 'env', 'ENC_COAUTHOR=Claude Opus 5.6', 'timeout', '100', 'sh', 'tools/gitsave.sh', 'farm: the harnesses, build by build', 'docs/FARM.md')
         if not watch or time.time() - t > 28 * 60: return
