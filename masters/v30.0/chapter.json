@@ -1,0 +1,18 @@
+{
+ "key": "e5c2",
+ "out": "src/chapters/e5/e5c2.js",
+ "old": "masters/v30.0/assemble.py",
+ "script": {
+  "file": "script/lines.json",
+  "by": "masters/v30.0/assemble.py",
+  "from": "masters/v30.0/script/lines.json",
+  "tables": [
+   "SECS",
+   "LINES",
+   "SAID",
+   "CHANTS",
+   "VOICED",
+   "WHO"
+  ]
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "key": "e5c5",
+ "out": "src/chapters/e5/e5c5.js",
+ "old": "masters/v33.0/assemble.py",
+ "swallow": true,
+ "script": {
+  "file": "script/lines.json",
+  "by": "masters/v33.0/assemble.py",
+  "from": "masters/v33.0/script/lines.json",
+  "tables": [
+   "SECS",
+   "LINES",
+   "SAID",
+   "POOLS",
+   "CHANTS",
+   "VOICED",
+   "WHO"
+  ],
+  "pools": {
+   "thevada": "tv"
+  },
+  "breathers": [
+   "cheryl",
+   "zavier"
+  ],
+  "films": [
+   "glimpse"
+  ],
+  "air": "AIR55"
+ }
+}

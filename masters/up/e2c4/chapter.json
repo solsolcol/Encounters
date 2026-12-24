@@ -1,0 +1,34 @@
+{
+ "key": "e2c4",
+ "out": "src/chapters/e2/e2c4.js",
+ "join": "bytes",
+ "order": [
+  "head.js",
+  "sounds.js",
+  "light.js",
+  "world.js",
+  "light_lamps.js",
+  "cast.js",
+  "world_tonner.js",
+  "play.js",
+  "play_confusion.js",
+  "play_frame.js",
+  "films.js",
+  "endings.js",
+  "tail.js"
+ ],
+ "cuts": {
+  "sounds.js": "  const SECS = {",
+  "light.js": "  const FLARE = {",
+  "world.js": "  function build(ctx) {",
+  "light_lamps.js": "    /* --------------------------------------------------------- the lights */",
+  "cast.js": "    /* ------------------------------------------------------------ the cast */",
+  "world_tonner.js": "    /* ------------------------------------------------ the tonner, parked",
+  "play.js": "    /* ------------------------------------------------------------- the day",
+  "play_confusion.js": "    /* ------------------------------------------------- THE CONFUSION",
+  "play_frame.js": "    /* ------------------------------------------------------------ hotspots",
+  "films.js": "  /* ------------------------------------------------------------ THE FILM",
+  "endings.js": "  /* ---------------------------------------------------------- the scenes",
+  "tail.js": "  (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e2c4 = Object.assign(DATA, {"
+ }
+}

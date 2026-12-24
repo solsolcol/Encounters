@@ -1,0 +1,36 @@
+{
+ "key": "e2c1",
+ "out": "src/chapters/e2/e2c1.js",
+ "join": "bytes",
+ "order": [
+  "head.js",
+  "sounds.js",
+  "world.js",
+  "world_beds.js",
+  "light.js",
+  "world_camp.js",
+  "world_films.js",
+  "cast.js",
+  "play.js",
+  "play_frame.js",
+  "world_paint.js",
+  "films.js",
+  "endings.js",
+  "tail.js"
+ ],
+ "cuts": {
+  "sounds.js": "  const SECS = { n1shower: 4.05, n1board",
+  "world.js": "  function build(ctx) {",
+  "world_beds.js": "    /* ------------------------------------------- THE REAL BUNK BED (v9.0)",
+  "light.js": "    /* ---------------------------------------------------- fans and tubes */",
+  "world_camp.js": "    /* ---------------------------------------------- the board, the clock */",
+  "world_films.js": "    /* ------------------------------------ the film's three sets (v7.9) ---",
+  "cast.js": "    /* ------------------------------------------------------- the extras ---",
+  "play.js": "    /* ------------------------------------------------------------ the pile",
+  "play_frame.js": "    /* --------------------------------------------------------- hotspots */",
+  "world_paint.js": "  /* ---------------------------------------------------------- textures ---- */",
+  "films.js": "  /* ------------------------------------------------------------ THE FILM",
+  "endings.js": "  /* ---------------------------------------------------------- the scenes",
+  "tail.js": "  (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e2c1 = Object.assign(DATA, {"
+ }
+}

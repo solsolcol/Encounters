@@ -1,0 +1,26 @@
+{
+ "key": "e2c3",
+ "out": "src/chapters/e2/e2c3.js",
+ "join": "bytes",
+ "order": [
+  "head.js",
+  "sounds.js",
+  "world.js",
+  "cast.js",
+  "world_road.js",
+  "play.js",
+  "films.js",
+  "endings.js",
+  "tail.js"
+ ],
+ "cuts": {
+  "sounds.js": "  const SECS = { n3spot1: 3.16, n3spot2:",
+  "world.js": "  function build(ctx) {",
+  "cast.js": "    /* ------------------------------------------------------------ the cast",
+  "world_road.js": "    /* ---------------------------------------------- THE ROAD POCKET (film)",
+  "play.js": "    /* ---------------------------------------------------------- the pile",
+  "films.js": "  /* ------------------------------------------------------------ THE FILM",
+  "endings.js": "  /* ---------------------------------------------------------- the scenes",
+  "tail.js": "  (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e2c3 = Object.assign(DATA, {"
+ }
+}
