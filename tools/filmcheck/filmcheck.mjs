@@ -16,7 +16,9 @@ const page = fs.readFileSync(path.join(HERE, 'page.js'), 'utf8'), fn = page.slic
 const ALLOW = J('allow.json', []), BASE = J('baseline.json', { faults: [] }).faults, norm = (s) => String(s || '').replace(/-?\d+(\.\d+)?/g, '#');
 const covers = (e, film, f) => e.film === film && e.kind === f.kind && e.who === f.who && norm(e.note) === norm(f.note) && f.t0 >= e.t0 - 0.6 && f.t1 <= e.t1 + 0.6 && (f.kind === 'apart' ? f.worst >= e.worst - 0.05 : f.worst <= e.worst * 1.3 + 1);
 const T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0).padStart(4) + 's', ...a);
-const b = await chromium.launch(LAUNCH), ctx = await b.newContext({ viewport: { width: 960, height: 540 }, deviceScaleFactor: 1 }), p = await ctx.newPage(); let errs = 0;
+/* (R211, 24 Dec 2026: "Are you running all the checks on the gpu?") PAGES=<n>: the films dealt out among so many pages, each a chapter opened of its own, the longest first: four on the rented card's machine (tools/gpu/checks.sh) take a quarter of the time */
+const PAGES = Math.max(1, +process.env.PAGES || 1), b = await chromium.launch(LAUNCH); let errs = 0, tell = true;
+const open1 = async () => { const ctx = await b.newContext({ viewport: { width: 960, height: 540 }, deviceScaleFactor: 1 }), p = await ctx.newPage(), first = tell; tell = false;
 p.on('pageerror', e => { errs++; log('PAGEERROR', e.message.slice(0, 200)); });
 /* (23 Dec 2026) THE CHECK DRAWS NOTHING, SO NOTHING IS SENT TO BE DRAWN: no picture decoded, no texture, shape or draw handed to the graphics, no sound decoded. What is measured
    (the lens, the bones, the skin, the solids) is all in the page's own numbers. A boot that took the memory of a whole game (2.6 GB, killed on a shared machine) and minutes of
@@ -33,20 +35,23 @@ await p.goto(PAGE + '?ch=' + CH, { waitUntil: 'load', timeout: 120000 }); await 
 await p.evaluate(() => { const E = window.__enc; if (E.setMuted) E.setMuted(true); document.getElementById('startBtn').click(); });
 await p.waitForFunction(() => window.__enc.getState() === 'cine' && typeof window.__labEval === 'function', null, { timeout: 600000, polling: 300 });
 await p.evaluate(() => { const E = window.__enc; if (E.cineSeek) E.cineSeek(12.5); });       // (a seek holds the film where it is: nothing of the engine's poses the people while they are measured)
-await new Promise(r => setTimeout(r, 1500)); log('the chapter is open: ' + asset + ' ' + sha.slice(0, 12));
+await new Promise(r => setTimeout(r, 1500)); if (first) log('the chapter is open: ' + asset + ' ' + sha.slice(0, 12) + (PAGES > 1 ? ' (' + PAGES + ' pages)' : '')); return p; };
+const P = await Promise.all(Array.from({ length: PAGES }, open1));
 /* LENS=<file>: every film's lens track written there as { film: [[t, x, y, z], ...] } (every sixth step and each cut): such a run only measures, it passes nothing */
 const LENS = process.env.LENS || '', lensOut = {};
 /* EYES=<file>: every step's eyes, film by film (page.js facesAt), for finding what turned them: such a run passes nothing either */
 const EYES = process.env.EYES || '', eyesOut = {};
-const call = (name) => p.evaluate(({ fn, name, opt }) => window.__labEval('(' + fn + ')(' + JSON.stringify(name) + ', ' + opt + ')'), { fn, name, opt: LENS ? '{ lens: 6 }' : EYES ? '{ eyes: true }' : '{}' });
+const call = (name, p = P[0]) => p.evaluate(({ fn, name, opt }) => window.__labEval('(' + fn + ')(' + JSON.stringify(name) + ', ' + opt + ')'), { fn, name, opt: LENS ? '{ lens: 6 }' : EYES ? '{ eyes: true }' : '{}' });
 const films = ONLY.length ? ONLY : JSON.parse(await call('')), out = { chapter: CH, asset, sha1: sha, at: new Date().toISOString(), films: {} }; let fresh = 0, known = 0, meant = 0, dnf = 0; const now = [];
-for (const f of films) {
-  let d; try { d = JSON.parse(await Promise.race([call(f), new Promise((_, rej) => setTimeout(() => rej(new Error('did not finish in 120 s')), 120000))])); } catch (e) { dnf++; log(f.padEnd(9), 'DID NOT FINISH:', String(e.message).slice(0, 160)); out.films[f] = { error: String(e.message).slice(0, 300) }; continue; }
+const LONG = ['endAp', 'endAx', 'endA', 'endBx', 'endB', 'endBp', 'endD', 'endDx', 'endDp', 'endC', 'endCx', 'endCp', 'open', 'close', 'bridge'], order = PAGES > 1 ? [...films].sort((x, y) => (LONG.indexOf(x) + 99) % 99 - (LONG.indexOf(y) + 99) % 99) : [...films], done = {};
+const one = async (f, p) => {
+  let d; try { d = JSON.parse(await Promise.race([call(f, p), new Promise((_, rej) => setTimeout(() => rej(new Error('did not finish in 120 s')), 120000))])); } catch (e) { dnf++; log(f.padEnd(9), 'DID NOT FINISH:', String(e.message).slice(0, 160)); done[f] = { error: String(e.message).slice(0, 300) }; return; }
   const rows = d.faults.map(q => { const a = ALLOW.find(e => covers(e, f, q)), k = !a && BASE.find(e => covers(e, f, q)); if (a) meant++; else if (k) known++; else fresh++; now.push(Object.assign({ film: f }, q)); return Object.assign({ state: a ? 'meant' : k ? 'known' : 'NEW' }, q); });
   if (LENS && d.lens) lensOut[f] = d.lens; if (EYES && d.eyes) eyesOut[f] = d.eyes;
-  out.films[f] = { secs: d.secs, frames: d.frames, faults: rows }; log(f.padEnd(9), (d.secs + ' s').padStart(8), String(d.frames).padStart(5) + ' frames', rows.filter(r => r.state === 'NEW').length + ' new,', rows.filter(r => r.state === 'known').length + ' known,', rows.filter(r => r.state === 'meant').length + ' meant');
-  for (const r of rows) if (r.state !== 'meant') console.log('        ' + r.state.padEnd(6) + r.kind.padEnd(6) + r.who.padEnd(17) + (r.t0.toFixed(2) + ' to ' + r.t1.toFixed(2)).padEnd(18) + ('x' + r.n).padEnd(6) + 'worst ' + String(r.worst).padEnd(9) + r.note.slice(0, 80));
-}
+  done[f] = { secs: d.secs, frames: d.frames, faults: rows }; log(f.padEnd(9), (d.secs + ' s').padStart(8), String(d.frames).padStart(5) + ' frames', rows.filter(r => r.state === 'NEW').length + ' new,', rows.filter(r => r.state === 'known').length + ' known,', rows.filter(r => r.state === 'meant').length + ' meant');
+  for (const r of rows) if (r.state !== 'meant') console.log('        ' + (PAGES > 1 ? f.padEnd(9) : '') + r.state.padEnd(6) + r.kind.padEnd(6) + r.who.padEnd(17) + (r.t0.toFixed(2) + ' to ' + r.t1.toFixed(2)).padEnd(18) + ('x' + r.n).padEnd(6) + 'worst ' + String(r.worst).padEnd(9) + r.note.slice(0, 80));
+};
+await Promise.all(P.map(async (p) => { while (order.length) await one(order.shift(), p); })); for (const f of films) out.films[f] = done[f];
 await b.close();
 if (REBASE && !ONLY.length) { const keep = now.filter(q => !ALLOW.some(e => covers(e, q.film, q))); fs.writeFileSync(path.join(HERE, 'baseline.json'), JSON.stringify({ about: 'faults known when the check was laid on this build, each to be mended: this list may only shrink', at: out.at, sha1: sha, faults: keep }, null, 1) + '\n'); log('BASELINE WRITTEN AGAIN: ' + keep.length + ' known faults (was ' + BASE.length + ')'); known += fresh; fresh = 0; }
 out.new = fresh; out.known = known; out.meant = meant; out.dnf = dnf; out.errors = errs; if (!LENS) fs.writeFileSync(path.join(HERE, 'last.json'), JSON.stringify(out, null, 1) + '\n');
