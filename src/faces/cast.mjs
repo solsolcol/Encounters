@@ -85,7 +85,7 @@ export function castOf(THREE, K) {
     /* (the teeth stand in the lips' shade: lit as the face is, with nothing here to shade them, parted lips showed a white line. Their paint at half) */
     if (mouth) m.color.setScalar(o.userData && o.userData.real ? 0.62 : 0.46);
     const mq = mouth && K.skin ? of(P) : null, wm = mq && mq.mouth && mq.mouth.mesh === o ? Object.keys(WHO).find(w => WHO[w].P() === P) : null, mo = wm && K.skin.of[wm] ? P.skinMo || (P.skinMo = skMouthU(THREE, o, K.skin.of[wm])) : null;      // (whoever the chapter gives a skin has a mouth lit through the lips: surface.mjs)
-    return { fu, mouth, lid, lids, fx, key: (fx ? fx.area ? 'fxa' : 'fx' : '') + (half !== 4 ? 'half' + half : '') + (sk ? 'sk' : '') + (mo ? 'mo' : ''), before(sh) { if (mo) skMouthHook(sh, mo); if (lids) lidHook.call(this, sh, fu); if (lid) lashHook.call(this, sh, fu, half); if (sk) skinHook(sh, sk, { lids: true, lights: K.skin.lights || [] }); }, after(sh) { if (fx) fxHook(sh, fx, { lids }); } };
+    return { fu, mouth, lid, lids, fx, key: (fx ? fx.area ? 'fxa' : 'fx' : '') + (half !== 4 ? 'half' + half : '') + (sk ? 'sk' : '') + (mo ? 'mo' : ''), before(sh) { if (mo) skMouthHook(sh, mo, { lights: K.skin.lights || [] }); if (lids) lidHook.call(this, sh, fu); if (lid) lashHook.call(this, sh, fu, half); if (sk) skinHook(sh, sk, { lids: true, lights: K.skin.lights || [] }); }, after(sh) { if (fx) fxHook(sh, fx, { lids }); } };
   }
   /* the whole of it on a landed body, for a chapter that lays nothing of its own on its people's materials */
   function join(P, made) {

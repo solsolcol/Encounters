@@ -36,11 +36,21 @@ P = {
  'sick':      ({4: .7, 7: .8, 9: .6, 10: .6, 15: .4, 17: .3, 25: .4, 1: .3}, {9: [.3, .8], 10: [.3, .8], 7: [.4, .9]}, {'disgust': 1, 'happy': -1, 'neutral': -.8, 'contempt': -.5, 'sad': -.1, 'anger': -.3}),
  'tired':     ({43: .33, 1: .15, 4: .1, 15: .1, 26: .06}, {43: [.22, .42], 1: [0, .4], 4: [0, .3], 15: [0, .3], 26: [0, .1], 14: [0, .2]}, {'sad': .5, 'neutral': .5, 'happy': -1, 'contempt': -.7, 'disgust': -.8, 'fear': -.8}),
 }
+# TALK=1: the same search for the half of a face that is free WHILE THEY TALK (24 Dec 2026: "It's moving by itself!", said in terror, was read as wonder: a fright whose mouth is wide open needs the whole brow up, a fright that is talking has the voice's mouth, and then the
+# whole brow up is only surprise; what is left to say it is the brow drawn together as it rises). Three mouths of speech stand in turn under every try; the start and the pull toward it are what actors were measured to do (feelings.json); what comes out goes into heads/<who>.json as `talk`
+TALK = os.environ.get('TALK'); MOUTHS = [{25: .5, 26: .28, 38: .2}, {25: .35, 26: .1, 20: .2}, {18: .35, 22: .2, 26: .1}] if TALK else [{}]
+if TALK:
+    W = {f: x[2] for f, x in P.items()}; W['fear'] = {**W['fear'], 'surprise': -.35}; W['terror'] = {**W['terror'], 'surprise': -.25}; W['dread'] = {**W['dread'], 'surprise': -.3}
+    P = {'fear': ({1: .99, 2: .3, 4: .77, 5: .82, 7: .2}, {4: [.3, 1], 7: [0, .4]}), 'terror': ({1: 1, 2: .48, 4: .72, 5: 1, 7: .1}, {4: [.3, 1], 5: [.7, 1], 7: [0, .4]}), 'dread': ({1: .61, 2: .09, 4: .63, 5: .64, 7: .2}, {4: [.3, .9], 7: [0, .4]}),
+         'concern': ({1: .74, 4: .46, 7: .13, 5: .1}, {4: [.25, .8], 7: [0, .4], 5: [0, .4]}), 'grief': ({1: .93, 4: .73, 7: .6, 6: .28}, {4: [.4, 1], 7: [.1, .9], 6: [0, .5]}), 'hurt': ({1: .77, 4: .55, 7: .4}, {4: [.3, .9], 7: [0, .7]}), 'shame': ({1: .6, 4: .45, 43: .28, 7: .3}, {43: [.2, .4], 7: [0, .5]}),
+         'anger': ({4: .9, 5: .54, 7: .35, 9: .2}, {4: [.7, 1], 9: [0, .35]}), 'doubt': ({4: .62, 7: .7, 2: .15}, {4: [.3, .9], 7: [.3, .9], 2: [0, .5]}), 'puzzled': ({4: .55, 1: .35, 2: .35, 7: .3}, {4: [.2, .8], 7: [0, .6]}), 'disbelief': ({1: .63, 2: .92, 5: .81, 4: .25}, {4: [0, .45]}),
+         'sick': ({4: .66, 1: .5, 7: .85, 9: .45}, {9: [.2, .8], 7: [.4, .95]}), 'smile': ({6: .75, 7: .5, 12: .45}, {12: [.3, .6], 7: [.1, .85]}), 'polite': ({12: .3, 6: .25, 2: .14, 1: .2, 7: .15}, {12: [.2, .45], 6: [.1, .5]}), 'relief': ({1: .42, 7: .3, 6: .3, 12: .3}, {12: [.2, .45], 6: [.1, .55]})}
+    P = {f: (a, b, W[f]) for f, (a, b) in P.items()}
 DONE = {}
-def look(au, yaw=(0, 18), K=2.0):
+def look(au, yaw=(18,) if TALK else (0, 18), K=2.0):
     R = [];
-    for y in yaw:
-        im = (np.clip(r.shot(tokit(face(au), I), y, hw=70, K=K, asp=1.2, C=c, ss=1), 0, 1) * 255).astype(np.uint8)[:, :, ::-1].copy(); q = RD.read(im); 
+    for y, mo in [(y, mo) for y in yaw for mo in MOUTHS]:
+        im = (np.clip(r.shot(tokit(face({**mo, **au}), I), y, hw=70, K=K, asp=1.2, C=c, ss=1), 0, 1) * 255).astype(np.uint8)[:, :, ::-1].copy(); q = RD.read(im); 
         if q: R.append(q)
     return (np.mean([x[0] for x in R], 0), np.mean([x[1] for x in R]), np.mean([x[2] for x in R])) if R else None
 def worth(q, w, au, au0): return -9 if q is None else float(sum(v * q[0][E.index(k)] for k, v in w.items())) - 0.22 * sum((au.get(a, 0) - au0.get(a, 0)) ** 2 for a in set(au) | set(au0))
@@ -63,7 +73,7 @@ for f, (a0, B, w) in P.items():
     print('%-10s %-58s -> %-58s %d faces, %.0f s | %s' % (f, sh(q0), sh(q), n, time.time() - t1, ', '.join('%d %.2f' % (k, au[k]) for k in sorted(au) if au[k] >= .03)), flush=True)
 cells = []
 for f, d in DONE.items():
-    im = (np.clip(r.shot(tokit(face(d['au']), I), 14, hw=70, K=3.72, asp=1.2, C=c, ss=2), 0, 1) * 255).astype(np.uint8)[:, :, ::-1].copy(); k = np.argsort(-np.array(d['reads']))[:2]
+    im = (np.clip(r.shot(tokit(face({**MOUTHS[0], **{int(k): v for k, v in d['au'].items()}}), I), 14, hw=70, K=3.72, asp=1.2, C=c, ss=2), 0, 1) * 255).astype(np.uint8)[:, :, ::-1].copy(); k = np.argsort(-np.array(d['reads']))[:2]
     cv2.putText(im, f, (8, 26), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (90, 235, 255), 2); cv2.putText(im, ' '.join('%s %d%%' % (E[j], round(100 * d['reads'][j])) for j in k), (8, im.shape[0] - 12), cv2.FONT_HERSHEY_SIMPLEX, 0.62, (255, 255, 255), 2); cells.append(im)
 n = 6; h, w_ = cells[0].shape[:2]; m = np.zeros((h * ((len(cells) + n - 1) // n), w_ * n, 3), np.uint8)
 for i, im in enumerate(cells): m[h * (i // n):h * (i // n + 1), w_ * (i % n):w_ * (i % n + 1)] = im
