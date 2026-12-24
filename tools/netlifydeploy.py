@@ -49,6 +49,8 @@ def _filmcheck():
     got = [g for g in got if len(os.path.basename(g).split('.')) == 3]
     if not got: return 'no ' + ch + ' chapter in ' + DIST
     h = hashlib.sha1(open(got[0], 'rb').read()).hexdigest()
+    names = hashlib.sha1('\n'.join(sorted(os.listdir(os.path.join(DIST, 'assets')))).encode()).hexdigest()      # (every name carries its file's own hash: one engine, one body, one word changed is another build; H-REVIEW's catch, 24 Dec 2026: two builds with one chapter and two engines shared a pass)
+    if P and P.get('build') != names: return 'the pass is for another build of this chapter (the engine or a file of it differs): step the films of this one'
     if not P or P.get('sha1') != h: return 'the films of this build (%s, %s) have not passed the motion check: run  ENC_DIST=%s sh tools/bslot.sh node tools/filmcheck/filmcheck.mjs' % (os.path.basename(got[0]), h[:12], DIST)
     print('motion check: passed for %s at %s (%s films, %s known, %s meant)' % (h[:12], P.get('at'), P.get('films'), P.get('known'), P.get('meant')), flush=True); return None
 _fc = _filmcheck()
@@ -85,8 +87,10 @@ def live_has(rel, size):
 import re
 HASHED = re.compile(r'^assets/.+\.[0-9a-f]{10}\.[A-Za-z0-9]+$')
 carry, send = [], []
-for rel, f in sorted(files.items()):
-    (carry if HASHED.match(rel) and live_has(rel, f['size']) else send).append(rel)
+import concurrent.futures as _cf                                              # (24 Dec 2026, R225: 895 questions one after another took a minute and a half; thirty-two at once, three seconds)
+_names = sorted(files)
+with _cf.ThreadPoolExecutor(32) as _ex: _have = list(_ex.map(lambda rel: bool(HASHED.match(rel)) and live_has(rel, files[rel]['size']), _names))
+for rel, h in zip(_names, _have): (carry if h else send).append(rel)
 sent_bytes = sum(files[r]['size'] for r in send)
 print(f'carry {len(carry)} from the live site, send {len(send)} ({sent_bytes / 1e6:.1f} MB):', flush=True)
 for r in send: print('   send', r, files[r]['size'], flush=True)
@@ -101,7 +105,8 @@ try: os.makedirs(CACHE, exist_ok=True)
 except Exception: CACHE = None
 def sha1b(b): return hashlib.sha1(b).hexdigest()
 got = {'sent': 0, 'cache': 0, 'live': 0}
-for rel, f in M['files'].items():
+def lay(it):                                                                 # (sixteen files at once, each by itself proved against the manifest: 24 Dec 2026; one mismatch and nothing is published)
+    rel, f = it
     dst = os.path.join(OUT, rel); os.makedirs(os.path.dirname(dst) or '.', exist_ok=True)
     if f['how'] == 'send':
         b = open(os.path.join('_deploy/send', rel), 'rb').read(); how = 'sent'
@@ -123,8 +128,14 @@ for rel, f in M['files'].items():
                 try: open(cp, 'wb').write(b)
                 except Exception: pass
     if b is None or sha1b(b) != f['sha1']:
-        print('FAILED', rel, flush=True); sys.exit(1)
-    open(dst, 'wb').write(b); got[how] += 1
+        print('FAILED', rel, flush=True); return None
+    open(dst, 'wb').write(b); return how
+import concurrent.futures, time
+T0 = time.time()
+with concurrent.futures.ThreadPoolExecutor(16) as ex: done = list(ex.map(lay, M['files'].items()))
+if None in done: print('FAILED:', done.count(None), 'files could not be proved', flush=True); sys.exit(1)
+for how in done: got[how] += 1
+print('laid in %.0f s' % (time.time() - T0), flush=True)
 n = sum(len(fs) for _, _, fs in os.walk(OUT))
 if n != len(M['files']): print('FAILED: _site holds', n, 'files, the manifest', len(M['files']), flush=True); sys.exit(1)
 print('rebuilt', n, 'files:', got, flush=True)
@@ -152,15 +163,15 @@ r = c.getresponse(); rb = r.read()
 print('build request', r.status, r.reason, flush=True)
 if r.status >= 300: print(rb[:500], flush=True); sys.exit(1)
 d = json.loads(rb); d = d[0] if isinstance(d, list) else d
-did = d.get('deploy_id'); print('deploy', did, 'build', d.get('id'), flush=True)
+did = d.get('deploy_id'); print('deploy', did, 'build', d.get('id'), flush=True); _t0 = time.time()
 last = None
-for k in range(360):
+for k in range(900):
     try:
         with urllib.request.urlopen(urllib.request.Request(PROXY + f'/api/v1/deploys/{did}', headers={'User-Agent': 'netlify-mcp'}), timeout=60) as rr: st = json.loads(rr.read())
     except Exception as e:
         print('poll error', e, flush=True); time.sleep(5); continue
     s = st.get('state')
-    if s != last: print('state', s, flush=True); last = s
+    if s != last: print('state', s, 'at %.0f s' % (time.time() - _t0), flush=True); last = s
     if s in ('ready', 'error'):
         if s == 'error': print('error:', st.get('error_message'), flush=True); sys.exit(1)
         print('DONE', did, flush=True)
@@ -196,7 +207,7 @@ for k in range(360):
                 except Exception:
                     time.sleep(2 * (attempt + 1))
             return rel, fetch_ok(url, rel)
-        with cf.ThreadPoolExecutor(8) as ex: res = list(ex.map(check, [r for r in files if r != '_headers']))
+        with cf.ThreadPoolExecutor(32) as ex: res = list(ex.map(check, [r for r in files if r != '_headers']))
         bad = [r for r, ok in res if not ok]
         print(f'verify fetched {got[0] / 1e6:.1f} MB (the {len(sent)} files sent, and any carried one whose length differed)', flush=True)
         def hdr(path):
@@ -210,5 +221,5 @@ for k in range(360):
             import subprocess; _r = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); ref = subprocess.run(['git', '-C', _r, 'log', '-1', '--format=%h', '--', 'src', 'assets', 'shell.html', 'build.py'], capture_output=True, text=True).stdout.strip(); m = re.search(r'^BUILD = "(\d+)"', open(os.path.join(_r, 'build.py')).read(), re.M)
             json.dump({'build': m[1] if m else None, 'ref': next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--ref=')), ref), 'deploy': did, 'files': len(res)}, open(_lj, 'w'), indent=1); open(os.path.join(_r, 'tools', 'gpu', 'list.txt'), 'w').write('\n'.join(sorted(files)) + '\n'); print('live.json and gpu/list.txt written', flush=True)
         sys.exit(0 if not bad and hok else 3)
-    time.sleep(5)
+    time.sleep(2)
 print('timed out waiting', did, flush=True); sys.exit(1)

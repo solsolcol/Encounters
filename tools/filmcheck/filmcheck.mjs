@@ -59,6 +59,6 @@ out.new = fresh; out.known = known; out.meant = meant; out.dnf = dnf; out.errors
 if (EYES) { fs.writeFileSync(EYES, JSON.stringify(eyesOut) + '\n'); log('the eyes of ' + Object.keys(eyesOut).length + ' films written to ' + EYES); }
 if (LENS) { fs.writeFileSync(LENS, JSON.stringify(lensOut) + '\n'); log('the lens tracks of ' + Object.keys(lensOut).length + ' films written to ' + LENS); }
 const ok = !fresh && !dnf && !errs && !ONLY.length && !LENS && !EYES && !process.env.CHFILE;
-if (ok) fs.writeFileSync(path.join(HERE, 'pass.json'), JSON.stringify({ chapter: CH, asset, sha1: sha, at: out.at, films: films.length, known, meant }, null, 1) + '\n');
+if (ok) fs.writeFileSync(path.join(HERE, 'pass.json'), JSON.stringify({ chapter: CH, asset, sha1: sha, build: crypto.createHash('sha1').update(fs.readdirSync(path.join(DIST, 'assets')).sort().join('\n')).digest('hex'), at: out.at, films: films.length, known, meant }, null, 1) + '\n');
 log(ok ? 'PASSED: ' + films.length + ' films, no new fault (' + known + ' known, ' + meant + ' meant); pass.json written for ' + sha.slice(0, 12) : 'NOT PASSED: ' + fresh + ' new, ' + dnf + ' did not finish, ' + errs + ' page errors' + (process.env.CHFILE ? ' (a chapter not built yet never passes a build)' : ONLY.length ? ' (a run of some films never passes a build)' : ''));
 process.exit(fresh || dnf || errs ? 1 : 0);
