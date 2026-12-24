@@ -12,6 +12,10 @@
 # tools/prepmonk.mjs: NOTHIN=1, REPAINT (the face three times its share, the head two on the near level and one on the
 # full, the hands one and a half: v26.1), FINS, WSMOOTH=0, XSCALE=1000. No code pass bends her hands or fingers (R45 to
 # R55): the chapter sets `P.ht = null`. Each file is written BESIDE (src/people/out-*) and moved over assets/.
+# WHAT THIS RECIPE DOES NOT KNOW, AND WIPES (24 Dec 2026): the files the game ships have been worked on since. So after it, in this order, or git's own copy goes back:
+#   the near body's takes laid on it later (Sit_and_Doze_Off, Chair_Sit_Idle_M, Shot_and_Slow_Fall_Backward, Idle, the calm pair, Casual_Walk, the even Quick_Walk, Walk_Hurry):
+#     git show HEAD:assets/p55cheryl.glb > <old.glb>; node tools/face/takesfrom.mjs <the new near body> <old.glb> <out.glb>, and <out.glb> goes into assets/; then calm.sh, then walks.sh
+#   the full body's whole face (eyes, lids, lashes, mouth, 73 movements): faces.sh, then masters/v34.0/faces/rig/heads.sh. Without them p55cherylh.glb is a woman with a painted face
 cd "$(dirname "$0")/../../.."
 SRC=masters/v33.0/src/people
 n=p55cheryl; log=$SRC/$n-people.log; : > $log

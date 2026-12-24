@@ -1735,8 +1735,17 @@ canvas.addEventListener('webglcontextrestored', () => {
   /* never twice in a row: a browser that gives them back empty again within two minutes is left alone; no storage to remember it by, no loading again: it can never loop (HUNT-GONE, proved on build 188) */
   const once = () => { try { const k = 'mz.ctxReload', t = +sessionStorage.getItem(k) || 0; if (Date.now() - t < 120000) return false; sessionStorage.setItem(k, String(Date.now())); return true; } catch { return false; } };
   if (!CANV.keep) { CANV.lost = false;
-    let n = 0, blank = 0; for (const r of CANV.all) { const c = r.deref(); if (!c || c.isConnected || !(c.width > 1 && c.height > 1)) continue; n++; try { const d = c.getContext('2d').getImageData(0, 0, Math.min(16, c.width), Math.min(16, c.height)).data; let z = 0; for (let i = 0; i < d.length; i++) z += d[i]; if (!z) blank++; } catch { /* not to be read */ } }
-    if (OPT.ctxRestore && n > 8 && blank > n / 2 && once()) { try { autosave(true); } catch (e) { /* the last save stands */ } location.reload(); }
+    /* (the same evening, HUNT-GONE again: it counted every canvas ever made that is still in memory, thrown-away ones too, and at the very instant the graphics are back they may not be emptied yet: missed in chapter 2. Asked now of the pictures the world
+       WEARS, corner and middle both, and again half a second, two and six seconds later: tools/probes/ctxsight.mjs) */
+    const gone = () => { const C = new Set(), take = (root) => root.traverse(o => { for (const m of (o.material ? [].concat(o.material) : [])) if (m) {
+        for (const k in m) { const t = m[k]; if (t && t.isTexture && CANV.seen.has(t.image)) C.add(t.image); }
+        if (m.uniforms) for (const u in m.uniforms) { const t = m.uniforms[u] && m.uniforms[u].value; if (t && t.isTexture && CANV.seen.has(t.image)) C.add(t.image); } } });
+      try { take(scene); take(vmScene); } catch { /* what could be read */ }
+      let n = 0, blank = 0; const clear = (x, a, b, w, h) => { const d = x.getImageData(a, b, w, h).data; for (let i = 0; i < d.length; i++) if (d[i]) return false; return true; };
+      for (const c of C) { if (c.isConnected || !(c.width > 1 && c.height > 1)) continue; n++; try { const x = c.getContext('2d'), w = Math.min(24, c.width), h = Math.min(24, c.height); if (clear(x, 0, 0, w, h) && clear(x, (c.width - w) >> 1, (c.height - h) >> 1, w, h)) blank++; } catch { /* not to be read */ } }
+      return n > 2 && blank > n / 2; };
+    const look = () => { if (!OPT.ctxRestore || CANV.keep || !gone() || !once()) return false; try { autosave(true); } catch (e) { /* the last save stands */ } location.reload(); return true; };      // (`once` last: it writes its time down)
+    if (!look()) for (const ms of [500, 2000, 6000]) setTimeout(look, ms);
     return; }
   canvBack();
   /* (again a moment later, and once more: a browser that gives a 2D canvas back after the WebGL context clears it then) */

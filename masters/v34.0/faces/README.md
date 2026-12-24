@@ -5,6 +5,9 @@ measures and proofs. SINCE BUILD 173 (24 Dec 2026) THE ENGINE IS THE GAME'S OWN:
 
 - e5c5.sh (24 Dec 2026) : THE FINALE'S FACE FILE, assets/faces-e5c5.json, WHOLE, IN ONE COMMAND, from what data/ keeps: the lips from the words, the file, the performances, IN THAT ORDER, and held against the one the game ships. Never pack.mjs by itself: that gives the lips he refused (R187) and nobody's acting
 - act/ (24 Dec 2026, R196 to R200) : one filmed person's unbroken stretch under every line, said and heard: the choices (ch2, zv2, ck2, listen.json) and make.sh, which makes the performances from them (kept in data/e5c5-acts.json.gz and e5c5-rows-held.json.gz)
+- RECORDS, NOT TOOLS (24 Dec 2026): capture/, cast/*.py, drive/, state/, surface/'s t1 to t10 and wr.py, mind/'s eyes_today, today and run, engine/test.mjs and trial/make.mjs with its c_zface.js are how the numbers were come by, kept as they were
+  run: their paths are that day's work folders, and what they cut out of the chapter's code has moved into src/faces since (trial/make.mjs says so and stops). Still run, and held green: engine/testmix.mjs, engine/skintest.mjs, engine/headtest.mjs,
+  surface/sametext.mjs, notes/notecheck.mjs, tools/face/facecheck (each with its planted faults where it says --prove)
 - engine/ : the mixer and the track decoder with their tests (`node testmix.mjs <rows.json>`, `--prove`), the vertex step (written, not compiled), the measures of three.js's shapes
 - surface/ : the sheet of lines and blood drawn from a head's landmarks (sheet.py), the shader's arithmetic, the pictures of what is recommended (t9_her.jpg, t9_zav.jpg)
 - mind/ : the director's note and its reader (run.mjs), the feelings as muscles in time (feelings.json), the check by numbers and its planted faults
