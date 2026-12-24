@@ -232,6 +232,7 @@ A = {
  226: [("The whole workflow written into the project's rules, for every future session", 'open', ''), ("Today's research and every lesson indexed and kept in the project", 'open', '')],
  227: [('Say what is used on the rented machine', 'doing', ''), ('Make it better still, by measure', 'doing', '')],
  228: [('Say how else the workflow gets faster', 'doing', ''), ('Each of those improvements made', 'doing', '')],
+ 229: [('Can the rented machine have more cores and memory', 'doing', '')],
 }
 LEFT = [("The bodies moving with their voices, from the same recorded people as the faces", "being made now", 'open'),
         ("Real room light on the people in the taxi, the lift, rooms 1203 and 1205 and the morning; true reflections; a soft shadow on the floor under each of them", "being made now", 'open'),
