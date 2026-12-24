@@ -163,7 +163,7 @@ def builds(watch=False):
     """the suites that begin by themselves (plan.mjs: jobs named "<build> · <harness>"), read into docs/FARM.md; said aloud is only what changed: a harness red that was green the last time it ran, and one green again"""
     f = HOME / 'builds.json'; HOME.mkdir(parents=True, exist_ok=True); D = json.loads(f.read_text()) if f.exists() else {}; t = saved = time.time(); order = lambda: sorted(D, key=int)
     def table():
-        B = order()[-10:]; H = sorted({h for b in B for h in D[b]}, key=lambda h: (LONG.index(h.split()[0]) if h.split()[0] in LONG else 99, h)); last = {}
+        B = order()[-10:]; H = sorted({h for b in B for h in D[b] if h not in CARD}, key=lambda h: (LONG.index(h.split()[0]) if h.split()[0] in LONG else 99, h)); last = {}
         for h in H:
             for b in order(): last[h] = (b, D[b][h]) if h in D[b] else last.get(h)
         red = [f'`{h}` (build {last[h][0]}): {last[h][1]["last"]}' for h in H if not last[h][1]['ok']]; cell = lambda x: '' if not x else (f'{x["secs"]} s' if x['ok'] else '**RED**')
@@ -172,7 +172,7 @@ def builds(watch=False):
     while True:
         for r in api('actions/workflows/farm.yml/runs?per_page=25&event=push').get('workflow_runs', []):
             if f'{r["id"]}' in D.get('0', {}): continue
-            J = [j for j in jobs_of(r['id'])] if r['status'] != 'queued' else []; S = [(m, j) for j in J for m in [re.match(r'(\d+) · (.+)$', j['name'])] if m]
+            S = [(m, j) for j in jobs_of(r['id']) for m in [re.match(r'(\d+) · (.+)$', j['name'])] if m]      # (whatever the run is called: "queued" is said of one while any of its jobs waits)
             for m, j in S:
                 b, h = m[1], m[2]
                 if j['status'] != 'completed' or h in D.get(b, {}): continue
