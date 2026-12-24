@@ -1403,7 +1403,7 @@
     function doorOpen(F, no, k) {
       const R = FLOORS[F], D = R && R.doors[String(no)]; if (!D) return;
       /* (R12: swung 88 degrees, not 95: wide open its free edge went 3 cm into the entry's wall, tools/probes/e5c5clips.mjs) */
-      D.k = k; D.piv.rotation.y = D.side * k * 88 * DEG;
+      D.k = k; D.piv.rotation.y = D.side * k * 88 * DEG; if (D.sill) D.sill.visible = k < 0.03;
       D.sol.position.y = k > 0.08 ? -5 : 1.1;
       if (typeof reblock === 'function') reblock(D.sol, k > 0.08);
       if (D.leafSol) { D.leafSol.position.y = k > 0.95 ? 1.1 : -5; if (typeof reblock === 'function') reblock(D.leafSol, !(k > 0.95)); }
@@ -2142,6 +2142,15 @@
     floorKit(9, FL9, g9, [914, 916]);
     roomKit('r914', 9, FL9, 1, B914, g9, { look: 'r914' });
     roomKit('r916', 9, FL9, 1, B916, g9, { look: 'r916' });
+    /* (24 Dec 2026, HUNT-GONE) HIS DOOR, SEEN FROM INSIDE. Since the rooms have their real light (build 170) the lamps by the bed hardly reach it, and with the deep blacks (186) the door he goes to as she knocks was 94 to 99 % black on a phone,
+       its lever and its peephole with it. The lamps' light laid on the leaf's own wood, as every lamp's light is (v9.4); and what tells of a lit corridor behind a shut door: the line of light under it with its spill on the floor, the bright
+       point in its peephole. Those three burn with the wall lamp outside and are gone as the door opens (doorOpen) */
+    { const D = FLOORS[9].doors['914'], w = DOOR_W - 0.012, h = DOOR_H - 0.012, S = D.sill = new THREE.Group(); D.piv.add(S);
+      const L = FLOORS[9].lamps.reduce((a, b) => (b.z != null && (!a || Math.abs(b.z - D.zc) < Math.abs(a.z - D.zc)) ? b : a), null);
+      const wood = pool(0.0236, h / 2 + 0.006, w / 2, w, h, 0xffffff, 0.14, { map: mDoorWood.map, parent: D.piv, rx: 0, ry: Math.PI / 2, look: 'r914Lamp' }); wood.rlIn = null;      // (whole: the real light takes nothing off it)
+      const line = pool(0.0245, 0.008, w / 2, w - 0.02, 0.016, 0xffd49a, 0.8, { parent: S, rx: 0, ry: Math.PI / 2 }), spill = pool(0.27, 0.006, w / 2, 0.50, w + 0.16, 0xffd49a, 0.16, { parent: S }), eye = pool(0.035, 1.42, w / 2, 0.016, 0.016, 0xffe2b0, 0.8, { parent: S, rx: 0, ry: Math.PI / 2 });
+      const uw = wood.q.geometry.attributes.uv, us = spill.q.geometry.attributes.uv; for (let i = 0; i < 4; i++) { uw.setXY(i, uw.getY(i) * h, uw.getX(i) * w); us.setX(i, 0.5 + 0.5 * us.getX(i)); }      // (the grain up the door, at its real size; the spill brightest at the gap)
+      L.pools.push(line, spill, eye); }
     floorKit(12, FL12, g12, [1203, 1205], { floor: mCorFloor12, wall: mCorWall12, dado: mCorDado12 });
     roomKit('r1203', 12, FL12, -1, 1, g12, { look: 'r1203', walls: mRoomWall12, floor: mRoomFloor12 });
     roomKit('r1205', 12, FL12, -1, 2, g12, { look: 'r1205', walls: mRoomWall12, floor: mRoomFloor12 });
@@ -2445,7 +2454,7 @@
        room's length); the buffet along the back wall */
     const BKT = [LOB.x - 9.1, BR.z1 - 1.06];
     const BREAKFAST = [BKT, [LOB.x - 10.75, LOB.z - 4.7], [LOB.x - 7.45, LOB.z - 4.7], [LOB.x - 10.75, LOB.z - 1.4], [LOB.x - 7.45, LOB.z - 1.4]];
-    const mTableTop = M({ color: 0x8f8a80, roughness: 0.5, metalness: 0 });     // (FRAMES, 23 Dec 2026: white laminate stood at 255 of 255 in the window's light: a grey one reads as white there)
+    const mTableTop = M({ color: 0xb8b3a9, roughness: 0.5, metalness: 0 });     // (FRAMES, 23 Dec 2026: white laminate stood at 255 of 255 in the window's light: a grey one reads as white there)
     for (const [tx, tz] of BREAKFAST) {
       lathe(mTableTop, [[0.0, 0], [0.4, 0], [0.4, 0.03], [0.0, 0.03]], tx, 0.72, tz, 28);
       lathe(mSteelDark, [[0.04, 0], [0.04, 0.72], [0.0, 0.72]], tx, 0, tz, 12);
