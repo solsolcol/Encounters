@@ -129,7 +129,7 @@ def harness(names, o):
     t = (R / 'runtests.mjs').read_text(encoding='utf-8'); L = re.findall(r"name: '(\w+)',\s*file: '([\w.]+)'.*?group: '(\w+)'", t)
     if len(L) < 20: sys.exit('runtests.mjs is not written as it was: its list cannot be read')
     pick = [n for n, f, g in L if n in names or ((not names or 'all' in names or '@' + g in names) and n not in CARD)]; pick.sort(key=lambda n: LONG.index(n) if n in LONG else 99)
-    if not names or 'all' in names: say('these two stay on the rented card: ' + '; '.join(f'{k} ({v})' for k, v in CARD.items()))
+    if (not names or 'all' in names) and not o.get('quiet'): say('these two stay on the rented card: ' + '; '.join(f'{k} ({v})' for k, v in CARD.items()))
     if not pick: sys.exit('no such harness: ' + ' '.join(n for n, _, _ in L))
     out = [(n, f'node runtests.mjs {n}', HARD.get(n, o['mins'])) for n in pick if n != 'walk']
     if 'walk' in pick:      # (one chapter a machine, by the test's own list, so a chapter added to it is walked here too; three heavy ones in one browser took all of a machine's memory)
@@ -143,6 +143,7 @@ if __name__ == '__main__':
     if do == 'ask':
         if not rest or len(rest) % 2: sys.exit('a name and a command, in pairs')
         id_ = ask([(rest[i], rest[i + 1], None) for i in range(0, len(rest), 2)], o); sys.exit(0 if o.get('no-wait') else wait(id_))
+    elif do == 'list': print(json.dumps([dict(name=n, run=r, mins=int(m)) for n, r, m in harness(rest, dict(o, quiet=1))], ensure_ascii=False))      # (plan.mjs reads it on GitHub's machine: one list, here)
     elif do == 'check': id_ = ask([('motion check', 'QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs', None), ('faces on the lines', 'node tools/face/lates.mjs', None), ('every chapter', 'node runtests.mjs chapter && node tools/namescan.mjs | tail -n 3', None), ('text', 'node runtests.mjs text', None)], o); sys.exit(0 if o.get('no-wait') else wait(id_))
     elif do == 'harness': id_ = ask(harness(rest, o), o); sys.exit(0 if o.get('no-wait') else wait(id_))
     elif do == 'wait': sys.exit(wait(rest[0]))

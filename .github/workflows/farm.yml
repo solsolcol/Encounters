@@ -1,23 +1,80 @@
 # THE FARM (R232, R233 of docs/V33.0-E5C5-PLAN.md, 24 Dec 2026: "Find ways to speed it up and parallelize the work ... Without compromising any quality of the work"): every check that needs no graphics card, each on a machine of its own, up to
 # twenty at once. GitHub lends them to a public repository for nothing (4 cores, 16 GB each). docs/WORKFLOW.md, "The farm"; tools/farm/farm.py asks, tools/farm/plan.mjs lays out, tools/farm/machine.sh is what each machine does.
-# It begins ONLY when a push to the working branch lays an ask in tools/farm/ask/. It reads the repository and nothing else: no secret, no deploy, nothing written back.
+# It begins ONLY when a push to the working branch lays an ask in tools/farm/ask/, or brings a new BUILD number in build.py: then the build and its motion check are made here too (the job "build": the same parcel the rented machine sends home, for
+# tools/conveyor.py to take from whichever has it first), and every harness runs on it, but those still at work for the build before. It reads the repository and nothing else: no secret, no deploy, nothing written back.
 # IT NEVER ENDS RED, whatever a check says: a red run sends Chad a mail. A verdict is in the words (the notes on each job, its log, its file).
 name: Farm
 on:
   push:
     branches: ['claude/vigilant-maxwell-frsy11']
-    paths: ['tools/farm/ask/**']
+    paths: ['tools/farm/ask/**', 'build.py']
 permissions:
   contents: read
 jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: true
+    steps:
+      - name: is it a new build
+        id: new
+        continue-on-error: true
+        shell: bash
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/farm" && cd "$RUNNER_TEMP/farm" && git init -q . && git remote add origin "https://github.com/$GITHUB_REPOSITORY" && git sparse-checkout set --no-cone '/tools/farm/' '/build.py'
+          for i in 1 2 3; do git fetch -q --depth 1 --filter=blob:none origin "$GITHUB_SHA" && break; sleep 3; done
+          git checkout -q "$GITHUB_SHA"; N=$(sed -n 's/^BUILD = "\([0-9]*\)".*/\1/p' build.py)
+          git fetch -q --depth 1 --filter=blob:none origin "$BEFORE" && O=$(git show "$BEFORE:build.py" | sed -n 's/^BUILD = "\([0-9]*\)".*/\1/p') || O=$N
+          echo "build $N, before it $O"; [ -n "$N" ] && [ "$N" != "$O" ] && echo "n=$N" >> "$GITHUB_OUTPUT"; echo "assets=$(git rev-parse HEAD:assets)" >> "$GITHUB_OUTPUT"; echo "sha=${GITHUB_SHA:0:8}" >> "$GITHUB_OUTPUT"
+      - name: what a machine kept from before
+        if: steps.new.outputs.n != ''
+        continue-on-error: true
+        uses: actions/cache/restore@v5
+        with:
+          path: |
+            ~/enc/.git
+            ~/.enc-kept
+            ~/.cache/ms-playwright
+          key: farm-1-${{ steps.new.outputs.assets }}
+          restore-keys: farm-1-
+      - name: the build and its check
+        if: steps.new.outputs.n != ''
+        continue-on-error: true
+        shell: bash
+        env:
+          FARM_NAME: build ${{ steps.new.outputs.n }}
+          FARM_ASK: build
+          FARM_COMMIT: ${{ github.sha }}
+          FARM_RUN: bash tools/farm/build.sh
+          FARM_MINS: 15
+          FARM_WANT: assets browser
+          FARM_PATCH: ''
+        run: bash "$RUNNER_TEMP/farm/tools/farm/machine.sh"
+      - name: the parcel
+        if: always() && steps.new.outputs.n != ''
+        continue-on-error: true
+        uses: actions/upload-artifact@v5
+        with:
+          name: conveyor-${{ steps.new.outputs.n }}-${{ steps.new.outputs.sha }}
+          path: ${{ runner.temp }}/out
+          retention-days: 2
+          compression-level: 0
+          if-no-files-found: ignore
   plan:
     name: plan
     runs-on: ubuntu-latest
     timeout-minutes: 8
     continue-on-error: true
+    permissions:
+      contents: read
+      actions: read
     outputs:
       any: ${{ steps.plan.outputs.any }}
       jobs: ${{ steps.plan.outputs.jobs }}
+      most: ${{ steps.plan.outputs.most }}
     steps:
       - name: what is asked
         id: plan
@@ -25,8 +82,9 @@ jobs:
         shell: bash
         env:
           BEFORE: ${{ github.event.before }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
-          git init -q . && git remote add origin "https://github.com/$GITHUB_REPOSITORY" && git sparse-checkout set --no-cone '/tools/farm/'
+          git init -q . && git remote add origin "https://github.com/$GITHUB_REPOSITORY" && git sparse-checkout set --no-cone '/tools/farm/' '/build.py' '/runtests.mjs' '/walktest.mjs'
           for i in 1 2 3; do git fetch -q --depth 1 --filter=blob:none origin "$GITHUB_SHA" && break; sleep 3; done
           git fetch -q --depth 1 --filter=blob:none origin "$BEFORE" || BEFORE=
           git checkout -q "$GITHUB_SHA" && BEFORE="$BEFORE" node tools/farm/plan.mjs
@@ -39,7 +97,7 @@ jobs:
     continue-on-error: true
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: ${{ fromJson(needs.plan.outputs.most) }}
       matrix:
         job: ${{ fromJson(needs.plan.outputs.jobs) }}
     steps:
