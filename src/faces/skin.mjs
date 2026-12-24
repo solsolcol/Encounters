@@ -60,5 +60,14 @@ export function fxLay(THREE, mesh, { still = 4e-5, blink = ['eyeBlinkLeft', 'eye
   g.setAttribute('aFx', new THREE.BufferAttribute(L.off, 1)); if (area) { g.setAttribute('aFg', g.attributes._g0); g.deleteAttribute('_g0'); } g.morphAttributes = {}; const at = (k) => k in D ? D[k] : -1;
   const X = { L, names, at, share, area, blink: blink.map(at), U: { t: { value: tex }, w: { value: Array.from({ length: FXV }, () => new THREE.Vector4()) }, b: { value: new THREE.Vector2(at(blink[0]), at(blink[1])) } }, dispose() { tex.dispose(); } }; mesh.userData.fx = X; return X;
 }
+/* NO DOTS ON THE SKIN (R180, 24 Dec 2026: rows of black pinholes above her lip and along her jaw). A graphics chip works out a pixel's paint and light once, at its middle, even where only a corner of it is covered: at the rim of a triangle
+   as thin as a hair that middle lies far outside it, and the paint read there is another island's, hair or darkness (four dots in five: masters/v34.0/faces/rig/dots.py). `centroid` has both read where the skin really is. And a sliver that
+   a movement turns over showed its back, lit from behind (the fifth): the face's own skin has one light, whichever way a sliver lies. From the material's onBeforeCompile, with every other hook; the material's key says so (`edgeKey`) */
+export const edgeKey = (face) => face ? 'cF' : 'c';
+export function edgeHook(THREE, sh, { face = false } = {}) {
+  const C = THREE.ShaderChunk, put = (where, name, f) => { const i = '#include <' + name + '>', t = f(C[name]); if (t === C[name]) throw new Error('edgeHook: nothing to change in ' + name); if (sh[where].includes(i)) sh[where] = sh[where].replace(i, t); };
+  const uv = (t) => t.replace('varying vec2 vMapUv;', 'centroid varying vec2 vMapUv;'), no = (t) => t.replace('varying vec3 vNormal;', 'centroid varying vec3 vNormal;');
+  put('vertexShader', 'uv_pars_vertex', uv); put('fragmentShader', 'uv_pars_fragment', uv); put('vertexShader', 'normal_pars_vertex', no); put('fragmentShader', 'normal_pars_fragment', no); if (face) put('fragmentShader', 'normal_fragment_begin', (t) => t.replace('normal *= faceDirection;', ''));
+}
 /* `share`: the blink's own strength is the lids' business (lidW): its shapes go to the shader whole */
 export function fxSet(X, w) { const V = X.U.w.value, S = X.L.sc; for (let k = 0; k < X.L.M; k++) { const s = X.share && (k === X.blink[0] || k === X.blink[1]) ? 1 : w[k], v = V[k >> 1]; if (k & 1) { v.z = s * S[k * 2]; v.w = s * S[k * 2 + 1]; } else { v.x = s * S[k * 2]; v.y = s * S[k * 2 + 1]; } } }

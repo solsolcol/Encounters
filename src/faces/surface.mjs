@@ -89,6 +89,8 @@ export function skinSet(U, o, c) {
    form factor, taken as a product). The front teeth stand 2 mm behind
    the lips, and depth is counted from THEM: the piece's own front is the pocket's rim, 6 mm before them (counted from there the whole mouth went black). The lips go back round the teeth
    and close toward their corners: both by the square of how far aside. Wide open the front teeth keep four fifths, a dog tooth two thirds, the lower ones under half, the last ones an eighth; parted a little, the front ones two thirds and a dog tooth a quarter. Lamp, sky and shine alike.
+   And WHICH teeth a lamp reaches is the lips' doing too: seen from a tooth, the lamp must stand in the opening. One at the side lights the far teeth through it and never the near ones, behind the cheek (her own back teeth on the lamp's side had burned gold): `skWin`, each of the chapter's
+   lights followed from the tooth to the plane of the lips.
    And the light that has been round the mouth already: what comes in at the lips goes from wall to wall, pink from them and from nowhere in particular, more of it the wider they stand (24 Dec 2026: with a floor under the lamp's own light instead, her open mouths were a black hole
    with orange back teeth in it, the lamp's colour and side still on them). By the chapter's own `lights`, their brightness and not their colour */
 export function skMouthU(THREE, mesh, S) {
@@ -98,9 +100,17 @@ export function skMouthU(THREE, mesh, S) {
 }
 export function skMouthHook(sh, U, { lights = [] } = {}) {
   const put = (s, a, b) => { if (!s.includes(a)) throw new Error('skMouthHook: no ' + a); return s.replace(a, b); }; sh.uniforms.uMoP = U;
-  sh.vertexShader = put(put(sh.vertexShader, '#include <common>', '#include <common>\nuniform vec4 uMoP; varying float vMoV, vMoA;'), '#include <begin_vertex>', `#include <begin_vertex>
-{ float x = (position.x - uMoP.x) * uMoP.z, d = 2.0 + max((uMoP.y - position.z) * uMoP.z - 0.016 * x * x, 0.0), a = uMoP.w * max(1.0 - x * x / 1130.0, 0.15); vMoV = 0.05 + 0.80 * a / sqrt(a * a + d * d) * 22.0 / sqrt(484.0 + d * d); vMoA = 0.34 * uMoP.w / (uMoP.w + 4.0) * (1.0 - 0.45 * smoothstep(12.0, 34.0, d)); }`);
-  sh.fragmentShader = put(put(put(sh.fragmentShader, '#include <common>', '#include <common>\nvarying float vMoV, vMoA;'), '#include <emissivemap_fragment>', `${lights.length ? `totalEmissiveRadiance += diffuseColor.rgb * vec3(1.0, 0.80, 0.74) * (vMoA * dot(${lights.map(l => '(' + l[1] + ')').join(' + ')}, vec3(0.30, 0.55, 0.15)));\n` : ''}diffuseColor.rgb *= vMoV;\n#include <emissivemap_fragment>`), '#include <aomap_fragment>', '#include <aomap_fragment>\nreflectedLight.directSpecular *= vMoV; reflectedLight.indirectSpecular *= vMoV;');
+  sh.vertexShader = put(put(sh.vertexShader, '#include <common>', '#include <common>\nuniform vec4 uMoP; varying float vMoV, vMoA; varying vec2 vMoP; varying vec3 vMoF, vMoX;'), '#include <begin_vertex>', `#include <begin_vertex>
+{ float x = (position.x - uMoP.x) * uMoP.z, d = 2.0 + max((uMoP.y - position.z) * uMoP.z - 0.016 * x * x, 0.0), a = uMoP.w * max(1.0 - x * x / 1130.0, 0.15); vMoV = 0.05 + 0.80 * a / sqrt(a * a + d * d) * 22.0 / sqrt(484.0 + d * d); vMoA = 0.34 * uMoP.w / (uMoP.w + 4.0) * (1.0 - 0.45 * smoothstep(12.0, 34.0, d)); vMoP = vec2(x, d);
+#ifdef USE_SKINNING
+  vMoF = (modelMatrix * skinMatrix * vec4(0.0, 0.0, 1.0, 0.0)).xyz; vMoX = (modelMatrix * skinMatrix * vec4(1.0, 0.0, 0.0, 0.0)).xyz;
+#else
+  vMoF = (modelMatrix * vec4(0.0, 0.0, 1.0, 0.0)).xyz; vMoX = (modelMatrix * vec4(1.0, 0.0, 0.0, 0.0)).xyz;
+#endif
+}`);
+  sh.fragmentShader = put(put(put(sh.fragmentShader, '#include <common>', '#include <common>\nvarying float vMoV, vMoA; varying vec2 vMoP; varying vec3 vMoF, vMoX;\nfloat skWin(vec3 l) { float z = dot(l, normalize(vMoF)); return z < 0.03 ? 0.0 : 1.0 - smoothstep(13.0, 25.0, abs(vMoP.x + dot(l, normalize(vMoX)) / z * vMoP.y)); }'), '#include <emissivemap_fragment>', `float skMoL = vMoV;
+${lights.length ? `{ float wS = 0.0, wN = 0.0001, cL; ${lights.map(([d, c]) => `cL = dot(${c}, vec3(0.30, 0.55, 0.15)); wN += cL; wS += cL * skWin(${d});`).join(' ')} skMoL *= 0.08 + 0.92 * wS / wN; }
+totalEmissiveRadiance += (diffuseColor.rgb * vec3(1.0, 0.80, 0.74) + vec3(0.085, 0.017, 0.013)) * (vMoA * dot(${lights.map(l => '(' + l[1] + ')').join(' + ')}, vec3(0.30, 0.55, 0.15)));\n` : ''}diffuseColor.rgb *= skMoL;\n#include <emissivemap_fragment>`), '#include <aomap_fragment>', '#include <aomap_fragment>\nreflectedLight.directSpecular *= skMoL; reflectedLight.indirectSpecular *= skMoL;');
 }
 export function skMouthSet(U, H) { let g = 0; for (let j = 1; j < 4; j++) { g += H.gap0[j]; for (let i = 0; i < H.n; i++) if (H.w[i]) g += H.w[i] * H.gap[i * 5 + j]; } U.value.w = 1 + Math.max(0, g / 6); }      // (half the mean of the three middle places' own openings)
 /* THE COLOUR OF A MOMENT: every mood and every feeling a line lays (`tint`: [flush, pallor, red, wet], feelings.json), each coming over its own seconds and leaving slower: blood takes 2 to 6 s to rise in a face and longer to go, tears

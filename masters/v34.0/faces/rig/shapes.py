@@ -1,5 +1,5 @@
 # shapes.py · THE WHOLE SET ON ONE HEAD: the 53 movements, the lids' own (sliding over the eye), and the FOLDS, drawn once on the shared skin where the kit's data shows it squeezed; and what drives what
-import sys,time; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
+import os,sys,time; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import curtain as CU; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from rig import *; from scipy.spatial import cKDTree; import eyeform as EF
 # the fold lines on the kit's skin, its left side, millimetres (x across, y up): line, depth of the crease, its half width, the bulge beside it and how far off, which side the bulge is
 LINES={ # name: (points, crease mm, half width mm, bulge mm, bulge off mm, bulge half width, both sides?)
@@ -18,11 +18,12 @@ def onto(P2):                                          # a drawn point's place o
     return out
 def dense(p,n=9):
     p=np.array(p,float); t=np.linspace(0,len(p)-1,(len(p)-1)*n+1); i=np.minimum(t.astype(int),len(p)-2); f=t-i; m=np.gradient(p,axis=0); a,b=p[i],p[i+1]; h=f[:,None]; return a*(2*h**3-3*h**2+1)+m[i]*(h**3-2*h**2+h)+b*(-2*h**3+3*h**2)+m[i+1]*(h**3-h**2)      # a smooth line through them
+WIDE=float(os.environ.get('WIDE','1.57'))      # (R180: a wide eye's upper lid rose 1.4 mm at full; actors in strong fear 1.2 in the middle and 2.3 in the strongest sixth: 2.2 here)
 FOLD={'cheryl':0.65,'grace':0.65}      # (how deep a person's folds go: a young woman's skin folds softer; an old man's would be over 1)
 class Full(Rig):
     def __init__(s,who,f=None,fold=None,**q):
         s.foldk=(FOLD.get(who) or WHO.get(who,{}).get('fold',0.9)) if fold is None else fold
-        Rig.__init__(s,who,f,**q); z=np.load(F+'/move-%s.npz'%who); s.W=z['W']; s.who=who; s.names2=list(ENAME); s.auto=False; s.cm={}; s.actorBrow(); s.makeLids(); s.makeFolds(); s.auto=True; s.makeInner()
+        Rig.__init__(s,who,f,**q); z=np.load(F+'/move-%s.npz'%who); s.W=z['W']; s.who=who; s.names2=list(ENAME); s.auto=False; s.cm={}; s.actorBrow(); s.browEnds(); s.makeLids(); s.makeFolds(); s.auto=True; s.makeInner()
     def add(s,name,X,Xm=None):
         if name in s.new: s.X[s.new[name]]=X; 
         else: s.new[name]=len(s.X); s.X=np.concatenate([s.X,X[None]]); s.Xm=np.concatenate([s.Xm,(np.zeros((1,)+s.Xm.shape[1:]) if Xm is None else Xm[None])]); s.names2.append(name)
@@ -34,6 +35,17 @@ class Full(Rig):
         for e,(u,l) in enumerate(f.eyes):
             sd='R' if u[:,0].mean()<f.L[1,0] else 'L'; yu=np.interp(V[:,0],u[:,0],u[:,1]); inn=u[-1,0] if sd=='R' else u[0,0]; q_=smo(-0.0030,0.0060,(V[:,0]-inn)*(1 if sd=='R' else -1)); h_=V[:,1]-yu; k=smo(0,1,(h_-(0.0045-0.0075*q_))/(0.0080+0.0135*q_))      # (over the eye a fold of skin comes down on the lid; by the nose it gives way slowly, or the fold ran on to the bridge as a drawn line)
             s.X[s.new['browDown_'+sd]]=s.X[s.new['browDown_'+sd]]-k[:,None]*(0.40*s.X[s.new['browOuterUp_'+sd]]+0.40*s.X[s.new['browInnerUp_'+sd]])
+    def browEnds(s):                                   # A BROW'S TWO ENDS, EACH BY ITSELF (R180, 24 Dec 2026: fear and sorrow asked for the raised inner end and the lowered brow together, and on every head the two only cancelled: 5.1 mm up x 0.87 against 5.2 down x 0.82; and
+        #   nothing at all brought a brow's outer end down). Actors in strong fear: inner end +3.6 mm, middle -2.0, outer end -2.1, the two brows 3.4 closer (RAVDESS, docs/research/V34.0-FACES-LEARNT.md section 2). So two more a side:
+        #   browWorry, the inner end alone lifted 2.9 mm with the forehead over it, nothing from the brow's middle on; browOuterDown, the tail alone lowered 3.0 mm, nothing at the inner end. The first is the head's own movement of that end, masked along
+        #   the brow; the second slides down along the skull with the temple under it (curtain.py); the eye, its painted edge and the lashes have none of them
+        f=s.f; V=f.V; L=f.L; u88=0.088/np.linalg.norm(L[33]-L[263]); xm=0.5*(L[107,0]+L[336,0])
+        for e,(u,l) in enumerate(f.eyes):
+            sd='R' if u[:,0].mean()<L[1,0] else 'L'; a,b,c=(107,105,70) if sd=='R' else (336,334,300); sg=-1 if sd=='R' else 1; x=(V[:,0]-L[a,0])*sg; xb,xc=(L[b,0]-L[a,0])*sg,(L[c,0]-L[a,0])*sg; q=np.where(x<xb,x/xb,1+(x-xb)/max(xc-xb,1e-4)); yu=np.interp(V[:,0],u[:,0],u[:,1]); h=V[:,1]-yu
+            lidk=smo(0.0040,0.0150,h); at=lambda X,i:float(X[np.argsort(np.linalg.norm(V-L[i],axis=1))[:6],1].mean())*1000*u88
+            half=1-0.5*smo(0.0,1.0,np.clip(-x/max((L[a,0]-xm)*sg,1e-4),0,1)); w=s.X[s.new['browInnerUp_'+sd]]*((1-smo(0.12,0.86,q))*half*np.maximum(lidk,smo(0.35,0.0,q)))[:,None]; w=w*(2.9/max(at(w,a),0.3)); w[:,0]-=sg*0.00066/u88*np.clip(w[:,1]*1000*u88/2.9,0,1); s.add('browWorry_'+sd,w)      # (and drawn toward the other by two thirds of a millimetre: in fear the actors' two brows close by 3.4)
+            s.add('browOuterDown_'+sd,CU.tailDown(V,f.N,L,sd,f.on,much=0.0030/u88))
+            s.X[s.new['browDown_'+sd]]=CU.curtain(V,s.X[s.new['browDown_'+sd]],L,sd,f.on)      # (what lies between brow and lid gathers evenly: curtain.py)
     def makeLids(s):
         f=s.f; V=f.V; L=f.L; lift={}
         for e,(u,l) in enumerate(f.eyes):
@@ -59,7 +71,7 @@ class Full(Rig):
                 X=X0+win[:,None]*(X-X0); X[isball]=0; h_=V[:,1]-yl; X[:,2]=np.where(isball,-0.0008*min(1.0,a*1.6)*smo(0,0.35,env)*(1-smo(0.0003,0.0011,h_)),X[:,2]); return X      # (the eye's foot, which the lid is about to cover, sinks back a little: at her outer corner it stands a hair before the lid)
             s.add('eyeSquint_'+sd,lay('eyeSquint_'+sd,1.0))
             for n,a in (('cheekSquint_',0.42),('mouthSmile_',0.16),('noseSneer_',0.30)): s.X[s.new[n+sd]]=np.where((skin|isball)[:,None],lay(n+sd,a),s.X[s.new[n+sd]])      # (a raised cheek pushes the lower lid up with it)
-            lu=f.M[:,f.names.index('lidUp')]*(np.sign(V[:,0]-L[1,0])==(1 if sd=='L' else -1))[:,None]; lu=s.soften(lu,(V[:,1]>yu-0.0002)&~ins&(np.hypot(np.maximum(V[:,1]-yu,0),dx)>0.0007)); lm=np.linalg.norm(lu,axis=1); wl_=np.clip(lm/max(lm.max(),1e-9),0,1); s.add('eyeWide_'+sd,lu+f.X[EI['eyeWide_'+sd]]*(0.6*(1-wl_))[:,None])      # (the lid's own signed-off rise at its edge, the kit's movement taking over as that fades: never the two together, and no step between them)
+            lu=f.M[:,f.names.index('lidUp')]*(np.sign(V[:,0]-L[1,0])==(1 if sd=='L' else -1))[:,None]; lu=lu*WIDE; lu=s.soften(lu,(V[:,1]>yu-0.0002)&~ins&(np.hypot(np.maximum(V[:,1]-yu,0),dx)>0.0007)); lm=np.linalg.norm(lu,axis=1); wl_=np.clip(lm/max(lm.max(),1e-9),0,1); s.add('eyeWide_'+sd,lu+f.X[EI['eyeWide_'+sd]]*(0.6*(1-wl_))[:,None])      # (the lid's own signed-off rise at its edge, the kit's movement taking over as that fades: never the two together, and no step between them)
         s.lift=lift; s.tieLashes()
     def tieLashes(s):                                  # THE LASHES GO UP WITH THE LID'S OWN EDGE. The shipped strip climbed 1.05 mm where the edge under it climbed 0.85: at a wide eye a line of pale skin came out under the
         #   lashes, and from a normal distance it broke into white specks along the lid (seen on her fear, 24 Dec 2026). Each place of the strip takes the edge's rise at its own place, and a breath less
@@ -74,7 +86,7 @@ class Full(Rig):
                 if b.sum()>1: rl[k]=np.median(D[b][:,1])
             ok=np.isfinite(rs)&np.isfinite(rl)&(rl>1e-4)
             if ok.sum()<6: continue
-            rt=np.interp(gx,gx[ok],np.clip(rs[ok]/rl[ok],0.4,1.05)); rt=np.convolve(np.pad(rt,2,mode='edge'),np.ones(5)/5,mode='valid'); new[me]=D[me]*(rt_:=np.interp(P[me][:,0],gx,rt))[:,None]; new[me,1]-=0.00003*np.clip(D[me][:,1]/0.0009,0,1); log.append('%s %.2f to %.2f'%(sd,rt_.min(),rt_.max()))
+            rt=np.interp(gx,gx[ok],np.clip(rs[ok]/rl[ok],0.4,1.05*WIDE)); rt=np.convolve(np.pad(rt,2,mode='edge'),np.ones(5)/5,mode='valid'); new[me]=D[me]*(rt_:=np.interp(P[me][:,0],gx,rt))[:,None]; new[me,1]-=0.00003*np.clip(D[me][:,1]/0.0009,0,1); log.append('%s %.2f to %.2f'%(sd,rt_.min(),rt_.max()))
         m=q['m'].copy(); m[:,j]=(new/s.SC).astype(m.dtype); q['m']=m; s.lashup=m[:,j]; print('   the lashes tied to the lid\'s edge: their rise times',', '.join(log),flush=True)
     def soften(s,X,free,n=30):                         # a movement let fade out over the skin round it: the free points take their neighbours' mean, the held ones stay
         f=s.f; K=f.K; m=K.max()+1; from scipy.sparse import csr_matrix; T=f.T; e=np.unique(np.sort(np.vstack([K[T[:,[0,1]]],K[T[:,[1,2]]],K[T[:,[2,0]]]]),1),axis=0); e=e[e[:,0]!=e[:,1]]; P=np.zeros((m,3)); P[K]=f.V; w=1/np.maximum(np.linalg.norm(P[e[:,0]]-P[e[:,1]],axis=1),1e-4)
@@ -109,6 +121,11 @@ class Full(Rig):
     amount=staticmethod(lambda k,n: k.get(n,0.0) if n+'_L' not in EI else (k.get(n+'_L',0.0)+k.get(n+'_R',0.0))/2)
     def makeInner(s,least=0.00025):                    # TWO MOVEMENTS AT ONCE may press the skin past what lies behind it though neither does alone: for each pair the inner mouth's own correction, kept only where it is needed
         import itertools; q=s.P['mouth']; V=q['pos'].astype(float)*s.SC; T=q['ix']; from scipy.sparse import csr_matrix; e_=np.vstack([T[:,[0,1]],T[:,[1,2]],T[:,[2,0]]]); AD=csr_matrix((np.ones(2*len(e_)),(np.r_[e_[:,0],e_[:,1]],np.r_[e_[:,1],e_[:,0]])),shape=(len(V),len(V))); AD.data[:]=1; dg=np.maximum(np.asarray(AD.sum(1)).ravel(),1); sel=s.sel_front(); s.inner=(V,AD,dg,sel)
+        # (R180: a lower lip rolled in, the lips a little apart, had her lower teeth standing out through it, a dotted line with notches; a mouth torn wide open had the gum's foot through the fold under the lip, small dark shards. A pair's own correction
+        #  goes with both of its strengths, a tenth of itself where the jaw hardly opens; so what the lower row has to give way goes with the roll itself, and the gum's foot with the jaw)
+        low=s.Xm[s.new['jawOpen']][:,1]<-0.004
+        for k,to in (({'mouthRollLower':1.0,'jawOpen':0.2},'mouthRollLower'),(mix(B('mouthLowerDown',0.65),B('mouthStretch',0.85),{'jawOpen':0.8}),'jawOpen')):
+            P,_=s.skin(k); M,_=s.posed(k,'mouth'); X=(M-V)[None].copy(); s.keepin(X,0,P,V,sel,s.room,AD,dg); c=np.minimum(X[0,:,2]-(M-V)[:,2],0)*low; s.Xm[s.new[to]][:,2]+=c/k[to]; print('   the lower row goes back behind the skin with %s: by up to %.1f mm'%(to,-c.min()*1000))
         for a,b in itertools.combinations(s.MOV,2):
             if {a,b}<={'mouthLeft','mouthRight','jawLeft','jawRight'}: continue
             k=mix(*[(B(n,0.8) if n+'_L' in EI else {n:0.45 if n=='jawOpen' else 0.8}) for n in (a,b)]); P,_=s.skin(k); M,_=s.posed(k,'mouth'); X=(M-V)[None].copy(); s.keepin(X,0,P,V,sel,s.room,AD,dg); c=X[0,:,2]-(M-V)[:,2]
@@ -121,6 +138,8 @@ class Full(Rig):
             if own>room: q=room/own; o['cheekSquint_'+sd],o['noseSneer_'+sd]=c*q,n_*(0.5+0.5*q)
             up=0.42*v('cheekSquint_'+sd)+0.30*v('noseSneer_'+sd)+0.16*v('mouthSmile_'+sd); e_=v('eyeSquint_'+sd)
             if e_+up>0.95: o['eyeSquint_'+sd]=max(0.95-up,0.25*e_)
+        for sd in ('L','R'):                            # (the brow's two ends come with fear and sorrow by themselves: src/faces/head.mjs hdDrive has the same rule)
+            if 'browWorry_'+sd in s.new: b_=v('browInnerUp_'+sd)*v('browDown_'+sd); o['browWorry_'+sd]=v('browWorry_'+sd)+b_; o['browOuterDown_'+sd]=v('browOuterDown_'+sd)+(0.65*v('browDown_'+sd)+0.3*b_)*(1-min(v('browOuterUp_'+sd),1.0))
         for sd in ('L','R'):
             o['foldNaso_'+sd]=v('foldNaso_'+sd)+r(v('mouthSmile_'+sd)+0.55*v('noseSneer_'+sd)+0.35*v('mouthUpperUp_'+sd)+0.30*v('cheekSquint_'+sd)+0.25*v('mouthDimple_'+sd),0.18)
             o['foldCrow_'+sd]=v('foldCrow_'+sd)+r(0.85*v('cheekSquint_'+sd)+0.35*v('eyeSquint_'+sd)+0.25*v('mouthSmile_'+sd),0.25); o['foldUnder_'+sd]=v('foldUnder_'+sd)+r(0.75*v('cheekSquint_'+sd)+0.6*v('eyeSquint_'+sd)+0.35*v('mouthSmile_'+sd),0.12)

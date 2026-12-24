@@ -17,4 +17,8 @@ measures and proofs. SINCE BUILD 173 (24 Dec 2026) THE ENGINE IS THE GAME'S OWN:
   steps every film of that copy in plain Node with the motion check's own page.js (the whole finale in about eight minutes on a busy machine, no browser) and writes every face at every step; `trial/read.mjs` says how much each does, in
   millimetres. Nothing of the game is touched. The eyes are the finale's own (eyesGo, R169), fed to the engine
 - learn/ (24 Dec 2026, R178) : what others do, read into numbers: actors_aus.py, actors_mm.py (twenty-four actors tracked in 3D), actress.py (a filmed actress on our own line), beat_get.py and beds.py (BEAT: thirty people's recorded faces, and the stretch of one of them laid under each of our lines by the voice's rhythm)
-- rig/ : heads.sh (a head of sixty-nine movements from the file with the first eleven), shapes.py, teeth.py, tables.py, toglb.mjs
+- rig/ : heads.sh (a head's movements from the file with the first eleven), shapes.py, curtain.py (skin that gathers evenly under a lowered brow), teeth.py, tables.py, toglb.mjs
+- mind/ again (24 Dec 2026, R180) : readable.py (what a face is taken for, by a reader taught on photographs of people; its two model files are fetched to a folder outside the project and never shipped), fitread.py (every feeling searched for on one head; TALK=1: the brows and
+  lids of it while the mouth is busy with words), heads/found/<who>.json (what the search found), curate.py (the hand on it), heads/<who>.json (what the packer reads)
+- learn/life.py, data/life-rows.json.gz (24 Dec 2026, R180) : seventeen stretches of eight people LISTENING (BEAT), for whoever is silent
+- measure/alive.py : how far and how often every part of every face moves over the whole finale, speaking and silent, beside Until Dawn's

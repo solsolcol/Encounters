@@ -26,9 +26,9 @@ sh tools/face/facecheck <file.glb> [--sheet <picture.png>]
 ```
 
 It draws the finished file as the game does, without a browser: five states of the lid from 0, 45, 70 and 90 degrees, and the mouth as
-the finale's 133 spoken lines open it. 38 numbers are held to their limits, in half a minute (a minute and a half with the sheet). A
+the finale's 133 spoken lines open it; and since 24 Dec 2026 it draws a MOVING face as a graphics chip does, triangle by triangle (`facedots.py`). 41 numbers are held to their limits, in three quarters of a minute (two minutes with the sheet). A
 pass is written to `tools/face/pass.json` by the file's sha256, and `chaptertest` fails any file that carries a face without one.
-`--code <parts folder or chapter .js>` reads the chapter's own code; `--prove <a file that passes>` plants 33 faults, each to be caught
+`--code <parts folder or chapter .js>` reads the chapter's own code; `--prove <a file that passes>` plants 36 faults, each to be caught
 by its own limit. The numbers never replace the eye: the sheet is opened full size, and the person seen in the game, before it goes to him.
 
 ## 3 · What a face is brought to (mm on the person's own scale)
@@ -59,6 +59,10 @@ by its own limit. The numbers never replace the eye: the sheet is opened full si
 | teeth a white line, a mouth not shut, a hole behind the lips | 0.6 of white; 0.9 and 6 sq mm |
 | a crack round the face; a shape missing or out of order | 0.02; none |
 | a hard grey band over each eye in a mixed feeling, a second eyebrow (her fear, 24 Dec 2026) | `light`: in six strong feelings the hundredth worst point is lit within 12 degrees of the skin's own direction |
+| two brows that read as one (R179) | `between`: the skin between them at most 0.10 as dark as a brow |
+| black pinholes in rows along the nose, the mouth's corner and the jaw as the face moves (24 Dec 2026) | `pinholes`: at most 4 over five faces, three turns, three sizes; cured in the engine (src/faces/skin.mjs `edgeHook`: paint and light read where the skin really is) and in the rig (carry.py) |
+| red threads across an open mouth | `threads`: no triangle of skin joining the open lips |
+| a row of bright dots across both brows at more than arm's length (24 Dec 2026) | no limit of the file: the lids' two sheets end where they end (src/faces/cast.mjs: never left to repeat) |
 | eyes that twitch (R169), a blink that snaps, lips too fast (R74) | `--code`; and as it plays, on every build, the motion check's kind `face` |
 
 ## 5 · What a new chapter carries
@@ -69,6 +73,14 @@ SINCE BUILD 173 (24 Dec 2026, R170, R178) THE MOVING FACE IS THE GAME'S OWN ENGI
 (`MOOD55`), whose lines they are (`WHO55`), and one file of its lines, `assets/faces-<chapter>.json`, made from the acting notes (`masters/v34.0/faces/notes`), the lips read from each voice (`tools/face/voice/speak.py`) and a real person's
 upper face under each line (`masters/v34.0/faces/learn/beds.py`) by `masters/v34.0/faces/engine/pack.mjs`; `chaptertest` fails a line of a person with a face that has none, or one as long as an older take. HOW STRONG A FEELING IS comes
 from people measured, never from a guess (`docs/research/V34.0-FACES-LEARNT.md`, `mind/feelings.json`). `facecheck --code` reads both halves.
+
+SINCE BUILD 175 (24 Dec 2026, R180: "this current state is still not good enough and the facial expressions are still not polished enough and not expressive enough or nuanced enough"; docs/V34.0-FACES-PLAN.md section 8.3) A NEW PERSON ALSO GETS, in this order:
+1. A head of SEVENTY-THREE movements (`rig/heads.sh`), four more than build 173's: each brow's two ends by themselves; and an eye that opens 2.2 mm wider for a fright (1.4 before).
+2. THE CORNERS OF THE MOUTH MEASURED AT REST against the line of the lips: a head made with them high smiles for ever. `rest` in `FACE.person` brings them down (Cheryl: 2.9 mm, two thirds of it taken).
+3. ITS OWN RECIPE OF EVERY FEELING (`mind/fitread.py`, then `mind/curate.py`, into `mind/heads/<who>.json`): the same pulls are not the same face on two heads. TWO of each: the silent whole face, and `talk`, the brows and lids of it while the voice has the mouth (the lift always with its knit, or a
+   terror said out loud is read as wonder). Read back by `mind/readable.py`, which is right on 63 % of real photographs: a lead; the drawn face is looked at.
+4. THE LISTENING FACES (`learn/life.py`, `data/life-rows.json.gz`): the packer lays a real person's silent face under everyone who is not speaking, in the kind that fits the scene's mood. A face is silent seven tenths of the time.
+5. ITS SKIN (`masters/v33.0/people/skins.sh`, `surface/skinsheet.py`; `SKIN55` in `c_zface.js` is the shape): lines that come with the muscles, the blood's colour, wet lids, a mouth lit through its lips. A face that asks for none is drawn as before, letter for letter.
 
 BEFORE IT (a chapter on a head of eleven movements), GENERAL, copied whole from `masters/v33.0/parts`: in `c_cast.js` `faceU`, `LIDGLSL`, `LIDVERT`, `lidHook`, `lashHook`, `mouthHook`,
 `lidLine`, `filmLightHook`, `facePlace`; in `c_zface.js` `FM`, `lipsAt`, `lidK`, `blinkAt`, `eyesGo`, `faceOf`, `faceLay`, `feelW`,

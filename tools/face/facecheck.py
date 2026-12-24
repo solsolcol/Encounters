@@ -67,10 +67,13 @@ def measure(h, sheet=None, yaws=(0, 45, 70, 90), lips=True):
         for b in ST[1:]:
             B = lum(V[(e, b, 0)]['bare'].astype(np.float32)); m = ndi.median_filter(B, int(1.3 * KF) | 1); r = ok & (u > 0.05) & (u < 0.95) & (v > -0.5) & ((b - v) * t > 1.6); dots = max(dots, float((r & (B > m * 1.28 + 0.01)).sum()) / KF ** 2); dark = max(dark, float((r & (B < m * 0.72)).sum()) / KF ** 2)
         B = lum(V[(e, 0.0, 0)]['bare'].astype(np.float32)); k = o & (v > 0.22) & (v < 0.8) & (u > 0.15) & (u < 0.85); wt = float(np.percentile(B[k], 75)); dk = k & (B < 0.35 * wt); lab, n_ = ndi.label(ndi.binary_dilation(dk, iterations=1)); big_ = {int(q) for q in np.unique(lab[(np.hypot(x_, y_) < 3.0) & dk])}; k2 = k & ~np.isin(lab, list(big_ - {0})); white.append(float((dk & k2).sum()) / max(float(k2.sum()), 1.0))          # (dark on the white that is not the iris: what hangs together with the pupil is the iris, wherever it was painted)
-    ov, un, gap = [], [], []
+    ov, un, gap, btw = [], [], [], []
     for e, E in enumerate(G['E']):
         top, bot = (hs[e] * 0.5 + 0.4, hs[e] * 0.5 - 0.4) if hs else (4, 4); ov.append(med([bx(E['C'][0] + d, E['C'][1] + (top + q) / 1000) for d in (-.005, 0, .005) for q in (5, 7, 9)]) / ck); un.append(med([bx(E['C'][0] + d, E['C'][1] - (bot + q) / 1000) for d in (-.005, 0, .005) for q in (4, 6, 8)]) / ck)
         j0, _ = px(0, E['C'][1] + (top + 18) / 1000); j1, _ = px(0, E['C'][1] + (top + 4.5) / 1000); band = L[max(j0, 0):j1]; sk = np.median(np.sort(band, 0)[int(len(band) * .55):], 0); pr = ndi.gaussian_filter1d(np.clip(1 - band / np.maximum(sk, 1e-3), 0, 1).sum(0) / Kw, 0.7 * Kw); xi = E['C'][0] + E['sg'] * (ws[e] * 0.0005 if ws else 0.0115); toN = E['sg']; ii = [px(E['C'][0] + toN * d / 1000, 0)[1] for d in np.arange(-4, 28, 0.25)]; q = np.array([pr[i] if 0 <= i < W else 0 for i in ii]); fl = np.percentile(q, 8); bd = np.median(q[:24]); below = [k for k in range(24, len(q)) if q[k] < fl + 0.35 * (bd - fl)]; gap.append(((xi - E['C'][0]) * toN * 1000) - (-4 + 0.25 * below[0]) if below else -9.0)
+        # (R179: the skin between the two brows, from two millimetres past this one's head to the face's middle, against the brow's own darkness)
+        if below: d_ = np.arange(-4, 28, 0.25); to = (mx - E['C'][0]) * toN * 1000; m_ = (d_ > d_[below[0]] + 2.2) & (d_ < to); btw.append(float(np.mean(q[m_]) - fl) / max(float(bd - fl), 1e-6) if m_.sum() > 3 else 1.0)
+    R['between'] = max(btw) if btw else 0.0; say['between'] = ' and '.join('%.2f' % b for b in btw)
     jn = px(mx, G['E'][0]['C'][1] - 0.02)[0]; ZZ = info['Z']; q = (slice(jn, min(jn + int(0.036 * 1000 * Kw), H)), slice(W // 2 - 14 * Kw, W // 2 + 14 * Kw)); tip = np.unravel_index(int(np.argmax(ZZ[q])), ZZ[q].shape)[0] + jn; jt, it = np.unravel_index(int(np.argmax(ZZ[q])), ZZ[q].shape); ns = nostrils(h, np.array([mx, Cw[1] + (H / 2 - tip) / Kw / 1000, Cw[2] + ZZ[tip, it + W // 2 - 14 * Kw] / 1000]), ck); R['nostril'] = max(ns); say['nostril'] = '%.2f and %.2f' % tuple(ns)
     R['over_eyes'], R['under_eyes'], R['brow_gap'] = min(ov), min(un), float(np.mean(gap)); say['brow_gap'] = ' and '.join('%.1f' % g for g in gap); R['lid_tone'] = min(lidc); R['lid_tone_high'] = max(lidc); R['lid_rough'] = max(rough) * 100
     if hs:
@@ -84,6 +87,11 @@ def measure(h, sheet=None, yaws=(0, 45, 70, 90), lips=True):
 def light(M, R, say):                                     # the light of a mixed feeling against the skin's own direction (facedump.mjs lightOf); a face of the first eleven movements mixes nothing
     q = M.get('light'); R['light'] = float(q['worst']) if q else 0.0
     if q: say['light'] = 'worst in %s; %.2f in a hundred points over 30 degrees off' % (q['feel'], q['far'])
+def more(R, say, d, spoil=None, tags=('rest', 'fear', 'shriek', 'joy', 'grief'), yaws=(-32, 8, 40)):                                     # what only the picture a graphics chip makes can show (facedots.py): dots on the skin of a moving face, threads of skin between open lips. A face of the first eleven movements has neither list
+    if not os.path.exists(d + '/w.json'): R['pinholes'] = R['threads'] = 0; return
+    import facedots as D; f = D.Face(d); w = json.load(open(d + '/w.json')); w['rec'] = [q for q in w['rec'] if q['tag'] in tags]; spoil and spoil(f); n, at, _ = D.count(f, w, yaws=yaws); R['pinholes'] = n; R['threads'], where = D.threads(f)
+    if at: P = (f.pos if f.bo is None else np.vstack([f.pos, f.bo[0]])) * f.SC * 1000; q = max(set(a[3] for a in at), key=lambda t: sum(a[3] == t for a in at)); say['pinholes'] = 'most at x %.0f y %.0f z %.0f' % tuple(P[f.ix[q]].mean(0))
+    if where: say['threads'] = 'at %s' % where[:3]
 def judge(R, say, quiet=False, known={}):                # known: faults of this very file (by its bytes) understood and left, each with its reason: they may only shrink, and a file made again has none
     bad = []; rows = []
     for k, q in LIM.items():
@@ -96,6 +104,6 @@ def judge(R, say, quiet=False, known={}):                # known: faults of this
         for k, v, l, ok in rows: print('%s %-16s %-22s %-28s %s%s' % ('  ok ' if ok else 'known' if ok is None else ' BAD ', k, v, l, LIM[k]['what'], ' (%s)' % say[k] if k in say else ''))
     return bad
 if __name__ == '__main__':
-    t = time.time(); h = F.Head(sys.argv[1]); R, say, _ = measure(h, arg('--sheet')); light(h.M, R, say); KN = json.load(open(sys.argv[2])).get('known', {}).get((arg('--sha') or '')[:16], {}).get('limits', {}); bad = judge(R, say, known=KN); import resource as RU; mb = (RU.getrusage(RU.RUSAGE_SELF).ru_maxrss + int(os.environ.get('FACE_JOBS', '3')) * RU.getrusage(RU.RUSAGE_CHILDREN).ru_maxrss) / 1024; print('%d of %d limits held, %.0f s, at most %.1f GB: %s' % (len(LIM) - len(bad), len(LIM), time.time() - t, mb / 1024, ('A PASS' + (', %d of them on a fault known and left' % len(KN) if KN else '')) if not bad else 'REFUSED for ' + ', '.join(bad)))
+    t = time.time(); h = F.Head(sys.argv[1]); R, say, _ = measure(h, arg('--sheet')); light(h.M, R, say); more(R, say, sys.argv[1]); KN = json.load(open(sys.argv[2])).get('known', {}).get((arg('--sha') or '')[:16], {}).get('limits', {}); bad = judge(R, say, known=KN); import resource as RU; mb = (RU.getrusage(RU.RUSAGE_SELF).ru_maxrss + int(os.environ.get('FACE_JOBS', '3')) * RU.getrusage(RU.RUSAGE_CHILDREN).ru_maxrss) / 1024; print('%d of %d limits held, %.0f s, at most %.1f GB: %s' % (len(LIM) - len(bad), len(LIM), time.time() - t, mb / 1024, ('A PASS' + (', %d of them on a fault known and left' % len(KN) if KN else '')) if not bad else 'REFUSED for ' + ', '.join(bad)))
     if arg('--json'): json.dump(dict(R=R, bad=bad), open(arg('--json'), 'w'))
     sys.exit(1 if bad else 0)

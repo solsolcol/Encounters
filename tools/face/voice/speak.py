@@ -64,7 +64,12 @@ def make(key, r, note, out, again=False):
     if k != 1:
         for j, q in enumerate(H.names):
             if q.startswith(('jaw', 'mouth')): W[:, j] = np.clip(W[:, j] * k, 0, 1)
-    gap = H.gap(W[:, H.act]); bad = check(gap, L['p']); np.savez_compressed(o, w=W.astype(np.float32), names=np.array(H.names), lip=gap.astype(np.float32), fps=60, actor=idn, take=sha, say=json.dumps(L, ensure_ascii=False))
+    gap = H.gap(W[:, H.act]); tq = np.arange(len(gap)) / 60      # (24 Dec 2026, "My mum": now and then the actor's shapes cannot shut his lips where the skin did, 2.5 mm left at the m. The gap is what the game's own head shuts its lips by (src/faces/mix.mjs, `meet`): where the finished skin was shut and the shapes are not, the gap says shut)
+    for q in L['p']:
+        if q['p'] in CLOSE and q['t'] > 0.12:
+            m = np.where((tq > q['t'] - 0.15) & (tq < q['t'] + 0.03))[0]
+            if len(m) and gap[m].min() >= 1 and g[m].min() < 0.5: b = bump(tq, tq[m[np.argmin(g[m])]]); gap = np.minimum(gap, gap * (1 - b) - 0.2 * b)
+    bad = check(gap, L['p']); np.savez_compressed(o, w=W.astype(np.float32), names=np.array(H.names), lip=gap.astype(np.float32), fps=60, actor=idn, take=sha, say=json.dumps(L, ensure_ascii=False))
     shut = sum(q['p'] in CLOSE for q in L['p']); print(f"{key} ({who}, {idn}{', ' + json.dumps(spec) if spec else ''}) {len(x) / 16000:.2f} s in {time.time() - T0:.0f} s: {shut} p b m, {n} finished here; opens {np.percentile(gap, 95):.1f} mm" + (f"; not in the lists: {' '.join(L['miss'])}" if L['miss'] else '') + ''.join('\n    REFUSED: ' + b for b in bad), flush=True)
     return not bad
 
