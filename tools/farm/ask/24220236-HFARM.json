@@ -1,0 +1,26 @@
+{
+ "id": "24220236-HFARM",
+ "by": "H-FARM",
+ "commit": "49007be1d7098762e3f0b7f6294015678086a938",
+ "jobs": [
+  {
+   "name": "film phone",
+   "run": "bash farm-with/fm.sh phone",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "film desk",
+   "run": "bash farm-with/fm.sh desk",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "film full",
+   "run": "bash farm-with/fm.sh full",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "24220236-HFARM.patch"
+}
