@@ -1,7 +1,7 @@
 {
- "id": "24212158-HLENSBC",
- "by": "H-LENS-BC",
- "commit": "2d939c789984821444b962129119c3e01d0ada04",
+ "id": "24214221-HLIGHT",
+ "by": "H-LIGHT",
+ "commit": "e60eacf414a59fa519d4bd1daae8c107ff304732",
  "jobs": [
   {
    "name": "motion check",
@@ -28,5 +28,5 @@
    "want": "build browser"
   }
  ],
- "patch": "24212158-HLENSBC.patch"
+ "patch": "24214221-HLIGHT.patch"
 }
