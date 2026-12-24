@@ -1,0 +1,13 @@
+{
+ "id": "24195519-HFARM",
+ "by": "H-FARM",
+ "commit": "860a5eae2b9a3613e350f819c2b1a64c2ba8ac70",
+ "jobs": [
+  {
+   "name": "chapter",
+   "run": "node chaptertest.mjs",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ]
+}
