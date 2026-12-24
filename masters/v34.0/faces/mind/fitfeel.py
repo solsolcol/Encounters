@@ -25,12 +25,13 @@ def feel(au):                                    # the six millimetres, over bot
         if have: raise SystemExit('these heads have the two movements already: take them from the marks (to be written when they are)')
         r[0] += 2.9 * v; r[1] -= 0.6 * od; r[2] -= 3.0 * od; r[4] *= 1.0 if au.get(5, 0) == 0 else 1.0; r[4] += 0.8 * g(5); out.append(r)      # (the wider eye the heads are being given: 2.2 mm at full for 1.4)
     return np.mean(out, 0)
+# (ceilings: a lower lid, a cheek or a corner at its very end reads as a grimace whatever the millimetres say)
 FREE = {'fear': [1, 2, 4, 5, 7, 15], 'terror': [1, 2, 4, 5, 7, 15], 'dread': [1, 2, 4, 5, 7, 15], 'grief': [1, 4, 7, 15], 'concern': [1, 4, 7, 15], 'hurt': [1, 4, 7, 15], 'shame': [1, 4, 7, 15], 'anger': [4, 5, 7, 15, 10], 'doubt': [1, 4, 7, 15], 'puzzled': [1, 4, 7], 'smile': [2, 4, 7, 12, 6], 'polite': [1, 2, 4, 7, 12], 'relief': [1, 4, 7, 12], 'disbelief': [1, 2, 4, 5], 'sick': [1, 4, 7, 15]}
 print('%-10s %-44s %-44s %s' % ('', 'the actors: inner middle outer together lids corners', 'ours now', 'ours fitted'))
 for f, (aim, src) in AIM.items():
     old = {int(k): v for k, v in F[f]['au'].items()}; fr = FREE[f]; x0 = np.array([old.get(a, 0) for a in fr]); aim = np.array(aim); W = np.array([1.2, 0.8, 1.0, 0.7, 1.0, 0.8])
     cost = lambda x: float((((feel({**old, **dict(zip(fr, x))}) - aim) * W) ** 2).sum() + 1.2 * ((x - x0) ** 2).sum())
-    r = min((minimize(cost, s, bounds=[(0, 1)] * len(fr), method='L-BFGS-B') for s in (x0, np.clip(x0 + 0.2, 0, 1), np.full(len(fr), 0.4))), key=lambda q: q.fun); new = {**old, **dict(zip(fr, np.round(r.x, 2)))}; fm = lambda v: ' '.join('%+5.1f' % q for q in v)
+    r = min((minimize(cost, s, bounds=[(0, {6: 0.75, 7: 0.85, 15: 0.85}.get(a, 1)) for a in fr], method='L-BFGS-B') for s in (x0, np.clip(x0 + 0.2, 0, 1), np.full(len(fr), 0.4))), key=lambda q: q.fun); new = {**old, **dict(zip(fr, np.round(r.x, 2)))}; fm = lambda v: ' '.join('%+5.1f' % q for q in v)
     print('%-10s %-44s %-44s %s   %s' % (f, fm(aim), fm(feel(old)), fm(feel(new)), ', '.join('AU%d %.2f>%.2f' % (a, old.get(a, 0), new[a]) for a in fr if abs(old.get(a, 0) - new[a]) > 0.02)))
     F[f]['au'] = {str(a): float(v) for a, v in new.items() if v >= 0.03}; F[f]['mm'] = {'aim': [float(q) for q in aim], 'from': src}
-if '--write' in sys.argv: json.dump(F, open(P, 'w'), ensure_ascii=False, indent=1); print('written')
+if '--write' in sys.argv: open(P, 'w', encoding='utf-8').write('{\n' + ',\n'.join('  %s: %s' % (json.dumps(k), json.dumps(v, ensure_ascii=False)) for k, v in F.items()) + '\n}\n'); print('written')
