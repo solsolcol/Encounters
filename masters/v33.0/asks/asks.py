@@ -181,6 +181,7 @@ A = {
  175: [('His anger at it', 'said', '')],
  176: [('The most memorable scene, not just the peak', 'live', 'what a player would tell a friend about each chapter')],
  177: [('What is special, memorable, iconic in each chapter', 'live', 'a line a chapter, sent to him; the pictures were taken from it')],
+ 178: [('Learn the faces from others: a library, or the values developers and animators use', 'now', 'each feeling taken from actors measured and from open libraries, never from a guess')],
 }
 LEFT = [('The faces far more expressive, in every chapter', 'the engine, the voices\' lips and the acting notes for the whole finale are made as a trial; next, one line shown to you four ways, to pick from', 'open'),
         ('Season 2', 'your answers on its first episode', 'you'), ('The opening\'s pause and stutter', 'one more cause found and taken out in 171: your word on your phone', 'you')]
