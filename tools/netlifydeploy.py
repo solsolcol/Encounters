@@ -54,6 +54,17 @@ def _filmcheck():
 _fc = _filmcheck()
 if _fc and '--no-filmcheck' in sys.argv: print('MOTION CHECK SKIPPED BY --no-filmcheck: ' + _fc, flush=True)
 elif _fc: print('NOT SENT: ' + _fc, flush=True); sys.exit(3)
+# (R218 to R220, 24 Dec 2026: "it becomes even more important to check for clashes, regression, bugs, code review, merge problems"; "You only put it in place after i asked for it?") THE MERGE GATE COMES SECOND: what the game had
+# at the last build that went live (tools/live.json: its commit) against what it has; anything gone stops the build here, unless it is named: --gone=name,name (meant, and read by a person). After a deploy that verifies, live.json is this build.
+_lj = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'live.json')
+def _gate():
+    import subprocess
+    try: J = json.load(open(_lj))
+    except Exception: return 'tools/live.json does not say which commit is live: write {"ref": "<commit>"} there'
+    g = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--gone=')), ''); r = subprocess.run([sys.executable, '-I', os.path.join(os.path.dirname(_lj), 'mergegate.py'), J['ref']] + (['--gone', g] if g else []) + ['--built', DIST], capture_output=True, text=True); print('\n'.join('  ' + l for l in r.stdout.split('\n') if 'STOP' in l or 'GATE' in l or 'GONE' in l), flush=True)
+    return None if r.returncode == 0 else 'the merge gate found something gone since build ' + str(J.get('build')) + ' (python3 -I tools/mergegate.py ' + J['ref'] + '): put it back, or name it with --gone='
+_mg = _gate()
+if _mg: print('NOT SENT: ' + _mg, flush=True); sys.exit(4)
 
 files = {}
 for root, _, names in os.walk(DIST):
@@ -195,6 +206,9 @@ for k in range(360):
         hok = 'immutable' in hdr('/' + an) and 'must-revalidate' in hdr('/')
         print(f'VERIFY: {len(res)} served files checked, {len(res) - len(bad)} identical to {DIST}; _headers in force: {hok}', flush=True)
         for r in bad: print('  MISMATCH', r, flush=True)
+        if not bad and hok:                                                   # (it is live, whole: the gate's next measure, and the rented machine's list of the live files)
+            import subprocess; _r = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); ref = subprocess.run(['git', '-C', _r, 'log', '-1', '--format=%h', '--', 'src', 'assets', 'shell.html', 'build.py'], capture_output=True, text=True).stdout.strip(); m = re.search(r'^BUILD = "(\d+)"', open(os.path.join(_r, 'build.py')).read(), re.M)
+            json.dump({'build': m[1] if m else None, 'ref': next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--ref=')), ref), 'deploy': did, 'files': len(res)}, open(_lj, 'w'), indent=1); open(os.path.join(_r, 'tools', 'gpu', 'list.txt'), 'w').write('\n'.join(sorted(files)) + '\n'); print('live.json and gpu/list.txt written', flush=True)
         sys.exit(0 if not bad and hok else 3)
     time.sleep(5)
 print('timed out waiting', did, flush=True); sys.exit(1)

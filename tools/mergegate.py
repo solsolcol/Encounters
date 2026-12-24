@@ -35,6 +35,8 @@ for p in chf:
     cmp(f'{k}: sounds asked for', rx(r"'(u55[a-z0-9]+|z5[a-z0-9]+)'", a), rx(r"'(u55[a-z0-9]+|z5[a-z0-9]+)'", b)); cmp(f'{k}: assets asked for', rx(r"'([pw]5[0-9][a-z0-9]+)'", a), rx(r"'([pw]5[0-9][a-z0-9]+)'", b)); print(f'     {k}: lines {a.count(chr(10))} -> {b.count(chr(10))}')
 gone = [p for p in ls if p and not os.path.exists(os.path.join(R, p))]; cmp('source and asset files', [p for p in ls if p], [p for p in ls if p and p not in gone] + [p for p in subprocess.run(['git', '-C', R, 'ls-files', 'src', 'assets', 'shell.html', 'build.py', 'wrap.py'], capture_output=True, text=True).stdout.split('\n') if p])
 ch = subprocess.run(['git', '-C', R, 'diff', '--name-only', ref, '--', 'src', 'assets', 'shell.html', 'build.py', 'wrap.py'], capture_output=True, text=True).stdout.split(); print('     changed since: ' + ', '.join(ch))
+if '--built' in A:                                                            # (the build itself against the list of what is live: tools/gpu/list.txt, names without their hashes)
+    un = lambda n: re.sub(r'\.[0-9a-f]{10}(?=\.)', '', n); nd = A[A.index('--built') + 1]; cmp("the build's files, against the live", {un(l.strip()) for l in new('tools/gpu/list.txt').split('\n') if l.strip()}, {un(os.path.relpath(os.path.join(r, f), nd)) for r, _, fs in os.walk(nd) for f in fs})
 if '--dist' in A:
     i = A.index('--dist'); nd, od = A[i + 1], A[i + 2]; base = lambda d: {re.sub(r'\.[0-9a-f]{10}(?=\.)', '', os.path.relpath(os.path.join(r, f), d)): os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(d) for f in fs}; o, n = base(od), base(nd); cmp("the build's files", o, n)
     for k in sorted(set(o) & set(n)):

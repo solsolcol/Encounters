@@ -57,7 +57,8 @@
   function endClock(k, L) {
     const P = has(L, 'P'), X = has(L, 'X');
     const link = [['@link'], [0.6], ['zv55l1', 0.5],
-      ['@a1'], [ansLen(k, 1)], ['zv55l2', 0.4],
+      ['@a1'], [ansLen(k, 1)], ['zv55l2', k === 'B' ? 4.75 : 0.4],      // (in B she pleads before the wall knocks again: ch55b3, below)
+     
       ['@a2'], [ansLen(k, 2)], ['@a3'], [ansLen(k, 3)], ['@a4'], [ansLen(k, 4)],
       ['zv55l3', 0.3], ['@dm'], [EXCH.dm + 0.8], ['@dm2'], [dm2Len() + 0.8],
       ['@a6'], [ansLen(k, 6)], ['@a7'], [ansLen(k, 7)],
@@ -84,7 +85,7 @@
     { const TV = tvTakes(k); for (const i of [1, 2, 3, 4, 6, 7]) if (TV[i]) T[TV[i]] = T['a' + i] + 0.05; if (k !== 'C') T.zv55v11 = T.dm + 0.15; T.zv55v12 = T.dm2 + 0.1; }
     /* (the lines said INSIDE the exchange, at its own moments: B's "Zav. Please." as the second turn begins; C's "Zav! Zav,
        wake up!" as she shakes him at the fifth) */
-    if (k === 'B') T.ch55b3 = T.a2;
+    if (k === 'B') T.ch55b3 = T.a2 - 4.35;      // (24 Dec 2026, found by a reader of the whole run: her plea was two words when it was laid on the round's first instant; four seconds long since R96, it drowned two of the four knocks he is asked to listen for and answer, 18 and 22 dB under her)
     if (k === 'C') T.ch55c2 = T.dm + 2.4;
     return T;
   }
@@ -163,7 +164,7 @@
       if (!EX.echo && EX.epT > 0) EX.epT = Math.max(0, EX.epT - wdt * 0.55);
       EX.ans = EX.cue ? Math.min(1, EX.ans + wdt * 4) : Math.max(0, EX.ans - wdt * 1.5);
       let white = t >= T.quiet ? Math.max(0, 0.3 * (1 - (t - T.quiet) / 1.6)) : 0.3 + 0.45 * voiceAt(t) + (EX.echo ? 0.3 * kt : 0);
-      if (EX.black) white = 1;
+      if (EX.black) white = t < T.quiet ? 1 : Math.max(0, 1 - (t - T.quiet) / 2.5);      // (he comes to as it goes quiet: held at 1, a player who had blacked out caught the mirror and changed the rooms through a white fog)
       /* (R90: a miss reds the edges of his sight for half a second) */
       const hr = EX.hurtAt > 0 ? Math.exp(-(w - EX.hurtAt) * 3.0) : 0;
       if (K && K.edge) K.edge(hr > 0.1 && !EX.black ? { color: [255, 48, 30], k: Math.min(1, 0.95 * hr), secs: 0.01, cine: true } : { color: [255, 255, 255], k: Math.min(1, white), secs: 0.01, cine: true });
@@ -295,7 +296,9 @@
        moment the shape is about to press out (a brief of its own: the night's card no longer teaches it) */
     /* (23 Dec 2026, R125's debug: in C the first is hers to break: no ring opens at it, and three seconds later the mirror's quick ring asks for a tap: told there to keep a finger down, he had it
        down as the ring closed. C's one DON'T MOVE is the second, and it is taught there) */
-    waitAt((k === 'C' ? T.dm2 : T.dm) - 0.05, { kind: 'guard', label: D.stillWord, demo: 'still', brief: fine ? D.stillBriefKey : D.stillBrief, motion: true }, () => {});
+    const stillAt = (k === 'C' ? T.dm2 : T.dm) - 0.05, stillTeach = { kind: 'guard', label: D.stillWord, demo: 'still', brief: fine ? D.stillBriefKey : D.stillBrief, motion: true };
+    step(stillAt - 0.01, () => { if (EX.black) stillTeach.brief = ''; });      // (blacked out, nothing is asked of him: no instructions for a game that never comes)
+    waitAt(stillAt, stillTeach, () => {});
     step(T.dm, () => { if (K && K.pulse) K.pulse({ bpm: 118, erratic: 0.25, secs: 1.2, sound: 'u55heart', vol: 0.6 }); if (K && K.chill) K.chill(0.4, { secs: 1.5, cine: true }); EX.pc = [0.44, 0.6]; });
     /* (M8) the glass under the pressure as the shape presses out of it */
     step(T.dm + 0.6, () => snd('u55bulge', 0.8, -0.2));

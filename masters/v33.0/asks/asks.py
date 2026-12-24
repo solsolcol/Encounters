@@ -223,7 +223,7 @@ A = {
  217: [('How the renting is charged: told', 'said', '')],
  218: [('Clashes, lost things, regressions and bugs of side by side work caught before anything goes in', 'rule', 'a gate stands in the deploy itself since 24 December')],
  219: [('The check for what a merge loses made part of every deploy, never waiting to be asked for', 'rule', 'done: the deploy refuses a build that lost anything')],
- 220: [('Every merge made before that check, gone back over: anything lost put back', 'open', '')],
+ 220: [('Every merge made before that check, gone back over: anything lost put back', 'said', 'done: 18 agents’ 5,500 lines held against the game; one loss found, mended the same day')],
  221: [('How the rented machine is used and what makes it faster: told, and done', 'said', '')],
  222: [('The lightest and fastest tool for running the game on the card: timed, and the fastest used', 'open', '')],
  223: [('The lean browsers on GitHub searched, tested on the card, the fastest used', 'open', '')],

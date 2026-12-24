@@ -12064,7 +12064,7 @@
        by a different amount each frame, and the look shook by as much; and a film sought to a moment had the head of another street */
     function headTo(P, seq, places, t, s, lim, ry = 0, at0 = null) {
       if (!P || !P.ready || !P.head) return null; let H; if (at0) { const w = at0(); H = [w.x, w.y, w.z]; } else { P.head.getWorldPosition(_hsP); H = [_hsP.x, _hsP.y + 0.08, _hsP.z]; }
-      const ang = (n) => { const q = places[n](), d = [q[0] - H[0], q[1] - H[1], q[2] - H[2]], l = Math.hypot(d[0], d[1], d[2]) || 1; let y = Math.atan2(d[0], d[2]) - ry; y = Math.atan2(Math.sin(y), Math.cos(y)); let p = Math.asin(d[1] / l); if (lim) { const nr = smo(c01((Math.hypot(d[0], d[2]) - 0.3) / 0.45)), go = 1 - smo(c01((Math.abs(y) - 1.9) / 0.8)); y = lim * Math.tanh(y / lim) * nr * go; p = Math.max(-0.32, Math.min(0.10, p * 0.45)) * go; } return [y, p]; };      // (`go`, 24 Dec 2026, R207: she reached her own door while it was still what she looked at, walked by it, and her head was thrown 99 degrees from one shoulder to the other in a frame; and the rule that lets nobody snap held her whole body still for it. What is passed at arm's length, or has gone behind, is let go of)
+      const ang = (n) => { const q = places[n](), d = [q[0] - H[0], q[1] - H[1], q[2] - H[2]], l = Math.hypot(d[0], d[1], d[2]) || 1; let y = Math.atan2(d[0], d[2]) - ry; y = Math.atan2(Math.sin(y), Math.cos(y)); let p = Math.asin(d[1] / l); if (lim) { const nr = smo(c01((Math.hypot(d[0], d[2]) - 0.3) / 0.45)), go = 1 - smo(c01((Math.abs(y) - 2.6) / 0.45)); y = lim * Math.tanh(y / lim) * nr * go; p = Math.max(-0.32, Math.min(0.10, p * 0.45)) * go; } return [y, p]; };      // (`go`, 24 Dec 2026, R207: she reached her own door while it was still what she looked at, walked by it, and her head was thrown 99 degrees from one shoulder to the other in a frame; and the rule that lets nobody snap held her whole body still for it. What is passed at arm's length, or has gone behind, is let go of)
       let i = 0; while (i < seq.length - 1 && t >= seq[i + 1][0]) i++; let a = ang(seq[i][1]);
       if (i > 0) { const b = ang(seq[i - 1][1]), w = lim ? Math.max(s, Math.abs(a[0] - b[0]) / 0.42) : s, k = smo(c01((t - seq[i][0]) / w)), dy = a[0] - b[0]; a = [b[0] + (lim ? dy : Math.atan2(Math.sin(dy), Math.cos(dy))) * k, b[1] + (a[1] - b[1]) * k]; }      // (the eyes' own turn, R169: by the shorter way round; the head's is held inside a neck's reach already)
       const y = a[0] + ry, c = Math.cos(a[1]); return [H[0] + Math.sin(y) * c * 4, H[1] + Math.sin(a[1]) * 4, H[2] + Math.cos(y) * c * 4];
@@ -14495,7 +14495,8 @@
   function endClock(k, L) {
     const P = has(L, 'P'), X = has(L, 'X');
     const link = [['@link'], [0.6], ['zv55l1', 0.5],
-      ['@a1'], [ansLen(k, 1)], ['zv55l2', 0.4],
+      ['@a1'], [ansLen(k, 1)], ['zv55l2', k === 'B' ? 4.75 : 0.4],      // (in B she pleads before the wall knocks again: ch55b3, below)
+     
       ['@a2'], [ansLen(k, 2)], ['@a3'], [ansLen(k, 3)], ['@a4'], [ansLen(k, 4)],
       ['zv55l3', 0.3], ['@dm'], [EXCH.dm + 0.8], ['@dm2'], [dm2Len() + 0.8],
       ['@a6'], [ansLen(k, 6)], ['@a7'], [ansLen(k, 7)],
@@ -14522,7 +14523,7 @@
     { const TV = tvTakes(k); for (const i of [1, 2, 3, 4, 6, 7]) if (TV[i]) T[TV[i]] = T['a' + i] + 0.05; if (k !== 'C') T.zv55v11 = T.dm + 0.15; T.zv55v12 = T.dm2 + 0.1; }
     /* (the lines said INSIDE the exchange, at its own moments: B's "Zav. Please." as the second turn begins; C's "Zav! Zav,
        wake up!" as she shakes him at the fifth) */
-    if (k === 'B') T.ch55b3 = T.a2;
+    if (k === 'B') T.ch55b3 = T.a2 - 4.35;      // (24 Dec 2026, found by a reader of the whole run: her plea was two words when it was laid on the round's first instant; four seconds long since R96, it drowned two of the four knocks he is asked to listen for and answer, 18 and 22 dB under her)
     if (k === 'C') T.ch55c2 = T.dm + 2.4;
     return T;
   }
@@ -14601,7 +14602,7 @@
       if (!EX.echo && EX.epT > 0) EX.epT = Math.max(0, EX.epT - wdt * 0.55);
       EX.ans = EX.cue ? Math.min(1, EX.ans + wdt * 4) : Math.max(0, EX.ans - wdt * 1.5);
       let white = t >= T.quiet ? Math.max(0, 0.3 * (1 - (t - T.quiet) / 1.6)) : 0.3 + 0.45 * voiceAt(t) + (EX.echo ? 0.3 * kt : 0);
-      if (EX.black) white = 1;
+      if (EX.black) white = t < T.quiet ? 1 : Math.max(0, 1 - (t - T.quiet) / 2.5);      // (he comes to as it goes quiet: held at 1, a player who had blacked out caught the mirror and changed the rooms through a white fog)
       /* (R90: a miss reds the edges of his sight for half a second) */
       const hr = EX.hurtAt > 0 ? Math.exp(-(w - EX.hurtAt) * 3.0) : 0;
       if (K && K.edge) K.edge(hr > 0.1 && !EX.black ? { color: [255, 48, 30], k: Math.min(1, 0.95 * hr), secs: 0.01, cine: true } : { color: [255, 255, 255], k: Math.min(1, white), secs: 0.01, cine: true });
@@ -14733,7 +14734,9 @@
        moment the shape is about to press out (a brief of its own: the night's card no longer teaches it) */
     /* (23 Dec 2026, R125's debug: in C the first is hers to break: no ring opens at it, and three seconds later the mirror's quick ring asks for a tap: told there to keep a finger down, he had it
        down as the ring closed. C's one DON'T MOVE is the second, and it is taught there) */
-    waitAt((k === 'C' ? T.dm2 : T.dm) - 0.05, { kind: 'guard', label: D.stillWord, demo: 'still', brief: fine ? D.stillBriefKey : D.stillBrief, motion: true }, () => {});
+    const stillAt = (k === 'C' ? T.dm2 : T.dm) - 0.05, stillTeach = { kind: 'guard', label: D.stillWord, demo: 'still', brief: fine ? D.stillBriefKey : D.stillBrief, motion: true };
+    step(stillAt - 0.01, () => { if (EX.black) stillTeach.brief = ''; });      // (blacked out, nothing is asked of him: no instructions for a game that never comes)
+    waitAt(stillAt, stillTeach, () => {});
     step(T.dm, () => { if (K && K.pulse) K.pulse({ bpm: 118, erratic: 0.25, secs: 1.2, sound: 'u55heart', vol: 0.6 }); if (K && K.chill) K.chill(0.4, { secs: 1.5, cine: true }); EX.pc = [0.44, 0.6]; });
     /* (M8) the glass under the pressure as the shape presses out of it */
     step(T.dm + 0.6, () => snd('u55bulge', 0.8, -0.2));
