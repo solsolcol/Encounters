@@ -86,7 +86,7 @@ CLAUDE.md's first section is the one-screen law. This is the manual behind it: e
 
 | For | Tool | How fast (24 Dec 2026) |
 |---|---|---|
-| a whole build, its check and its films | `tools/gpu/all.sh "<PUT address>" "film=from-to" ...` | build 36 s, check 25 to 50 s, films beside it |
+| a whole build, its check and its films | by itself at a push (tools/gpu/watch.sh); by hand `tools/gpu/all.sh "<PUT address>" ["<PUT address for the films>"] "film=from-to" ...` | build 8 s (`npm run build` is tools/build.mjs: only what changed is read again, the checks side by side), check 24 s, films after it |
 | the motion check, 26 films | `QUICK=1 PAGES=8 node tools/filmcheck/filmcheck.mjs` (`feed.mjs`, `glstub.js`: several browsers, the graphics answered in the page, nothing fetched it never reads) | was 142 s and more; the same numbers to the last bit |
 | the check again on a build that stands | `tools/gpu/recheck.sh "<PUT address>"` | no new build |
 | a film, every picture | `node tools/gpu/rec.mjs <out> <film> <from> <to>` (`CAP=shm`, the default: the browser writes each raw picture into memory, ffmpeg's NVENC packs it) | 9 to 12 ms a picture: 4 to 5 times the old way; this working machine: 2,000 ms |

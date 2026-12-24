@@ -12477,6 +12477,8 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
    HIS R41 TO R47 AND R51 TO R54 (the films shot as one connected movie, an auteur's framing; the
    people talking far more): docs/V33.0-E5C5-DIRECTION.md, read first. Its tracker **docs/V33.0-E5C5-BUILD.md** (read it first: M9's log). Waiting on his ear: the thirteen pieces of music, two takes each, on a page (https://claude.ai/artifact/WWLFYbexPVuTs6d9mdSLJp). **`src/chapters/e5/e5c5.js` is GENERATED** by masters/v33.0/assemble.py from masters/v33.0/parts/*.js: edit the parts, never the chapter file.
 
+FROM BUILD 180 ON (24 Dec 2026) every build of the finale has its own line, written by tools/ship.py the moment it is live, in docs/V33.0-E5C5-BUILD.md's log: what it brings, its deploy, its snapshot, the commit it was made from.
+
 ## Rules replaced (moved from CLAUDE.md, 24 Dec 2026, R226: his later words stand over them; kept word for word)
 
 The first section as it stood from 18 Nov to 24 Dec 2026 (now "THE WORKFLOW COMES FIRST" and docs/WORKFLOW.md):

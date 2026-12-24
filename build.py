@@ -25,6 +25,18 @@ VERSION = "33.0"
 BUILD = "186"
 
 d = pathlib.Path(__file__).resolve().parent
+# (24 Dec 2026, R225 and R228) WHAT HAS NOT CHANGED IS NOT DONE AGAIN: the name each asset's bytes give it, and what went into each sound pack, are kept from one build to the next in node_modules/.cache/enc-files.json, each
+# under the file's own place, size and moment of writing. ENC_FRESH=1, or that file thrown away, and everything is read again
+import os
+KEPT_AT = d / 'node_modules' / '.cache' / 'enc-files.json'
+try: KEPT = {} if os.environ.get('ENC_FRESH') else json.loads(KEPT_AT.read_text())
+except Exception: KEPT = {}
+def print_of(p):
+    st = os.stat(p); return [st.st_size, st.st_mtime_ns, st.st_ino]
+def md5_of(p):
+    k = 'md5|' + str(p.relative_to(d)); now = print_of(p); was = KEPT.get(k)
+    if not was or was[:3] != now: was = KEPT[k] = now + [hashlib.md5(p.read_bytes()).hexdigest()]
+    return was[3]
 shell = (d / 'shell.html').read_text()
 # v30.0 (docs/HUD-LAYOUT-PLAN.md §7): THE STYLESHEET'S LENGTHS FOLLOW ONE SCALE. shell.html stays written in plain px and
 # rem, the design at full size; here every length in its stylesheet is rewritten to follow two custom properties that are
@@ -156,6 +168,7 @@ def _quoted(t):
     return q
 
 
+@__import__('functools').lru_cache(maxsize=None)
 def chapter_sounds(key):
     """Every sound a chapter can ask for, read out of its own source."""
     t = chapters[key]
@@ -207,13 +220,15 @@ _extra = [p.stem for p in opus_dir.glob('*.ogg') if p.stem not in set(SOUNDS)]
 assert not _extra, f'opus encode with no mp3: {", ".join(_extra)}'
 
 
-def write_pack(stem, names, folder, ext):
-    body = {n: base64.b64encode((folder / f'{n}{ext}').read_bytes()).decode()
-            for n in names}
-    out = d / 'assets' / f'{stem}.json'
-    out.write_text(json.dumps(body))
-    write_pack_bin(stem, names, folder, ext)
-    return out.stat().st_size
+# (24 Dec 2026) THE TEXT FORM IS WRITTEN FOR THE SINGLE-FILE BUILD'S PACK ALONE (`text`): the others' had been written by every build and read by nobody since v15: 885 MB beside the assets and 3 of this file's 12 seconds; what is left
+# of them is taken away here
+def write_pack(stem, names, folder, ext, text=False):
+    if text:
+        body = {n: base64.b64encode((folder / f'{n}{ext}').read_bytes()).decode()
+                for n in names}
+        (d / 'assets' / f'{stem}.json').write_text(json.dumps(body))
+    else: (d / 'assets' / f'{stem}.json').unlink(missing_ok=True)
+    return write_pack_bin(stem, names, folder, ext)
 
 
 # v15: THE BINARY PACK, for the hosted build. The same sound files, byte for
@@ -227,6 +242,9 @@ def write_pack(stem, names, folder, ext):
 # The single-file build keeps the JSON pack (it is base64 inside the HTML
 # anyway), and the engine reads either.
 def write_pack_bin(stem, names, folder, ext):
+    out = d / 'assets' / f'{stem}.bin'; key = 'pack|' + stem      # (written again only when one of its sounds has changed, come or gone)
+    now = hashlib.sha1(json.dumps([[n] + print_of(folder / f'{n}{ext}') for n in names]).encode()).hexdigest()
+    if KEPT.get(key) == now and out.exists(): return out.stat().st_size
     blobs, index, off = [], {}, 0
     for n in names:
         b = (folder / f'{n}{ext}').read_bytes()
@@ -234,8 +252,9 @@ def write_pack_bin(stem, names, folder, ext):
         blobs.append(b)
         off += len(b)
     idx = json.dumps(index, separators=(',', ':')).encode()
-    out = d / 'assets' / f'{stem}.bin'
-    out.write_bytes(b'MZP1' + len(idx).to_bytes(4, 'little') + idx + b''.join(blobs))
+    # a file of its own, put in the old one's place: written INTO the old one, it changed every kept build that shares the disk with it by a hard link (ENC_DISTLINK), under the old name
+    new = out.with_suffix('.new'); new.write_bytes(b'MZP1' + len(idx).to_bytes(4, 'little') + idx + b''.join(blobs)); os.replace(new, out)
+    KEPT[key] = now
     return out.stat().st_size
 
 
@@ -249,7 +268,7 @@ def write_pack_bin(stem, names, folder, ext):
 # would have grown hellnote.html by its whole soundtrack.
 SOUNDS_SINGLE = sorted(set(SHARED_SOUNDS) | {n for _k, v in PACK_OF.items()
                                              if chapter_episode(chapters[_k]) == 1 for n in v})
-_all_kb = write_pack('audiopack-all', SOUNDS_SINGLE, audio_dir, '.mp3') // 1024
+_all_kb = write_pack('audiopack-all', SOUNDS_SINGLE, audio_dir, '.mp3', text=True) // 1024
 _sh_mp3 = write_pack('audiopack', SHARED_SOUNDS, audio_dir, '.mp3') // 1024
 _sh_opus = write_pack('opuspack', SHARED_SOUNDS, opus_dir, '.ogg') // 1024
 print(f'  sound packs: {len(SOUNDS)} sounds, {len(SHARED_SOUNDS)} shared '
@@ -1478,14 +1497,17 @@ guard = lambda js: js.replace('</script', '<\\/script')   # an inline </script> 
 # ---------------------------------------------------------------- embedded
 emb = bundle.replace('__ASSET_MAP_B64__',
                      base64.b64encode(b'{}').decode())    # empty map = embedded mode
+_tokens = lambda text, put: re.sub(r'__([A-Z0-9_]+?)_B64__', lambda m: put.get(m.group(1), m.group(0)), text)      # (every asset's token in one reading of the text, not a reading for each of 800)
+_put = {}
 for key, (name, wanted, _pre) in ASSETS.items():
     if key in HOSTED_ONLY:
         print(f'  embed {name}: hosted only, not inlined')
         continue
     name = EMBED_SRC.get(key, name)
     data = base64.b64encode((d / name).read_bytes()).decode() if wanted else ''
-    emb = emb.replace(f'__{key.upper()}_B64__', data)
+    _put[key.upper()] = data
     print(f'  embed {name}: {str(len(data) // 1024) + " KB" if wanted else "skipped"}')
+emb = _tokens(emb, _put)
 # v7.0: the single-file build carries EPISODE ONE ONLY (docs/EPISODES-PLAN.md
 # §9, Chad's approval of the plan): it inlines everything it carries, so ten
 # episodes would make it hundreds of megabytes and stop it opening on a
@@ -1514,23 +1536,21 @@ asset_map = {}
 for key, (name, wanted, _pre) in ASSETS.items():
     if not wanted:
         continue
-    body = (d / name).read_bytes()
-    tag = hashlib.md5(body).hexdigest()[:10]
+    tag = md5_of(d / name)[:10]
     out = f'assets/{key}.{tag}{pathlib.Path(name).suffix}'
     # v28.0: ENC_DISTLINK=1 hard-links the asset into dist instead of writing a second copy of its bytes (the same
     # bytes by construction: the name alone differs), for a build on a machine short of room. Unset, or where a link
     # cannot be made, the copy is written as it always was.
     if __import__('os').environ.get('ENC_DISTLINK') == '1':
         try: __import__('os').link(d / name, dist / out)
-        except OSError: (dist / out).write_bytes(body)
+        except OSError: (dist / out).write_bytes((d / name).read_bytes())
     else:
-        (dist / out).write_bytes(body)
+        (dist / out).write_bytes((d / name).read_bytes())
     asset_map[key] = out
 
 hosted = bundle.replace('__ASSET_MAP_B64__',
                         base64.b64encode(json.dumps(asset_map).encode()).decode())
-for key in ASSETS:                                        # no bytes ride along
-    hosted = hosted.replace(f'__{key.upper()}_B64__', '')
+hosted = _tokens(hosted, {key.upper(): '' for key in ASSETS})      # no bytes ride along
 
 # v15.2: THE FONTS, AT HOME (docs/V15.2-PLAN.md §2). Google answers the one
 # stylesheet URL in shell.html with different font files per browser, so
@@ -1671,6 +1691,8 @@ if _udecls:
 # default etag revalidation so an update reaches players at once
 (dist / '_headers').write_text(
     '/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n')
+
+KEPT_AT.parent.mkdir(parents=True, exist_ok=True); KEPT_AT.write_text(json.dumps(KEPT))
 
 zip_path = d / f'masterz-encounters-v{VERSION}.zip'
 zip_path.unlink(missing_ok=True)

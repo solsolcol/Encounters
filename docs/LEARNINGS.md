@@ -10203,3 +10203,26 @@ requests. Unfinished work is saved to git every few minutes as a diff (masters/v
 - **A HAND-WRITTEN EXCEPTION FOR ONE MODE IS LOOKED FOR WHEN THE NEXT MODE IS MADE.** `if (tag.on) return` kept the pointer lock and the bag out of the fight; the rails came after it, aimed by every click as the
   fight is, and nobody asked where the fight was excepted. A new mode begins by listing every place the last one is named.
 - **THE NET SHOWS A WINDOW AS IT OPENS, AND PLAYERS TOUCH IT.** The bag was read on every page for two weeks with nothing picked; tapped, on a phone turned sideways, an item's name was out of reach the whole time.
+
+## A day of eleven agents, one rented card and seven builds: what it taught (v34.0, 24 Dec 2026, R196 to R229; the way of working itself: docs/WORKFLOW.md)
+
+- **WHAT I MADE LOOKED RIGHT TO ME AND LOST TO A JUDGE WHO DID NOT KNOW**: true light on the people won in the taxi and the lobby and lost in every bedroom and corridor (wood gone violet: given back); the blacks I had lifted because
+  they "closed up" made the whole picture milky (lightest of three: last in six moments of fourteen); a frightened hurry with an even step had no fear in it. Two builds, the same moments, shuffled, a fresh reader: half an hour, every time.
+- **A TEST PASSES WHAT NOBODY TOLD IT TO ASK.** Twenty-five faults stood in builds that every test had passed: black shoes, a clerk's throat blotched like a wound, a button that said the opposite of what it did, her suitcase jumping from one
+  side of her to the other in the hotel's own shot, both faces at twice their light for one picture, hair gone grey. They were found by hunters each given one question (what is missing? what moves without a reason? what is said and not done?)
+  and by giving EVERY changed piece a verdict (tools/hunkledger.py: 930 of them), never by running the tests again.
+- **A STEP THAT MAKES A LIST CAN LOSE FROM IT IN SILENCE** (five rooms' light fell out of a build): what the game had is held against what it has, name by name, before every deploy (tools/mergegate.py). AND THE GATE READS THE COMMIT THE BUILD
+  WAS MADE FROM, never the working tree: the tree had gone on to the next build, and a sound build was refused for it.
+- **THE INSTRUMENT IS MEASURED BEFORE THE GAME IS BLAMED.** One picture in a hundred from the card lacked a face or a wall: the OpenGL driver, not the game (the same moment drawn 400 times; the calls asked for counted). Its Vulkan path loses
+  none, and on the same evening opened most pages with every picture painted on a 2D canvas BLACK, until those were painted in the page's own memory. A new way of drawing is held against the old one over hundreds of whole pictures before it
+  is everybody's.
+- **A FACE TIMED ON A LAB TWITCHED ON EVERY PHONE**: performances are laid by the sound's own clock, and checked with the sound on, at the real delay between asking for a line and hearing it (tools/face/lates.mjs, in every release since).
+- **ONE RECORDING UNDER MANY WALKS IS A LIE THE EAR HEARS.** Her steps were seven hurried footfalls in one file, 171 a minute, laid under walks of 98 to 149. Cut into single steps, each played by the foot as it lands: the picture leads, never
+  a cue at a written second.
+- **A RECIPE THAT WRITES INTO ONE SESSION'S FOLDER IS NO RECIPE.** The acting of three people, their lips and the face file could not have been made again by anybody the next day: the script named that session's temporary folder, and the README's own
+  command made the lips he had refused. Every recipe is run once from an empty folder and its result held against what ships, to the byte. And A HALF-MADE THING MUST NOT PASS: a head with eleven movements passed every limit of the face check that
+  a head with seventy-three passes; it is refused by name now.
+- **A FILE WRITTEN INTO, NOT PUT IN THE PLACE OF, CHANGES EVERY KEPT BUILD THAT SHARES IT BY A HARD LINK**: the sound packs had been doing it (build.py writes a new file and renames it now).
+- **SMALL SLIPS THAT COST THE MOST TIME**: a bare `git pull` here starts fetching thirteen gigabytes of sources (name the branch, or pull only on the machine); a `pkill` or `ps | grep` that finds its own command; an agent that stops at two
+  hundred turns with half a sentence for a report (it is not done: write to it); a disk that fills because every agent copies a build (300 MB each, said in the brief).
+- **THE NUMBERS** (docs/WORKFLOW.md section 5 keeps them): a build 49 s to 8, the check of 26 films 142 s to 24, a deploy 290 s to 71, a picture filmed 2,000 ms to 11; from a push to the live site about three minutes, with nobody in between.
