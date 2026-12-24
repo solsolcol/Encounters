@@ -176,11 +176,11 @@ A = {
  170: [('Does it need its own expression engine, built into the game\'s engine? The best approach? The state of the art? How sure am I?', 'said', 'answered in full on 24 Dec, from the research (the plan is written)'), ('An exhaustive research on how it is really done, before anything is built', 'open', 'seven of its eight pieces are written down with their sources; the last, fifty movements on your own heads, works and is being written up'), ('Every face far more refined, reactive and expressive: brows, muscles, cheeks, lips, eyes, iris', 'open', 'after the research'), ('The same across every chapter and episode', 'open', 'part of the same work')],
  171: [('Build 171 on the live site', 'live', 'since 24 Dec, 11:32 your time; every file on the site checked the same'), ('A checked build goes live by itself from now on, never asked', 'rule', '')],
  172: [('What else is waiting on you?', 'said', 'answered 24 Dec')],
- 173: [('The bridge into season 2: liked', 'open', 'it goes into the game once its pictures are chosen again'), ('Each chapter\'s picture in it its most memorable moment', 'open', 'the nine Prai: the fight; the wheelchair one stays'), ('What is on the phone at its end, plain to anyone', 'open', '')],
- 174: [('Not the peak of every chapter by rule', 'open', 'each chapter thought about by itself')],
+ 173: [('The bridge into season 2: liked', 'live', 'in the game after the season\'s last card, build 172'), ('Each chapter\'s picture in it its most memorable moment', 'live', 'twenty-four taken again; the nine Prai: the fight; the wheelchair one as it was'), ('What is on the phone at its end, plain to anyone', 'live', 'it opens on My mobile number, and he says so')],
+ 174: [('Not the peak of every chapter by rule', 'live', 'each chapter thought about by itself')],
  175: [('His anger at it', 'said', '')],
- 176: [('The most memorable scene, not just the peak', 'open', 'what a player would tell a friend about each chapter')],
- 177: [('What is special, memorable, iconic in each chapter', 'open', 'a line a chapter, sent to him; the pictures are taken from it')],
+ 176: [('The most memorable scene, not just the peak', 'live', 'what a player would tell a friend about each chapter')],
+ 177: [('What is special, memorable, iconic in each chapter', 'live', 'a line a chapter, sent to him; the pictures were taken from it')],
 }
 LEFT = [('The faces far more expressive, in every chapter', 'the engine, the voices\' lips and the acting notes for the whole finale are made as a trial; next, one line shown to you four ways, to pick from', 'open'),
         ('The bridge into season 2', 'built and switched off: your yes', 'you'), ('Season 2', 'your answers on its first episode', 'you'), ('The opening\'s pause and stutter', 'one more cause found and taken out in 171: your word on your phone', 'you')]
