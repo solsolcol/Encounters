@@ -194,6 +194,7 @@ A = {
  188: [('Other tools for faces: is the research done, was Blender used?', 'now', '')],
  189: [('An extremely deep research: Blender with Higgsfield, all its 3D, and faces with it', 'open', ''), ('The case studies of games made with them, and how we do the same', 'open', ''), ('Higgsfield’s rented graphics cards for the heavy work', 'rule', '')],
  190: [('Your link, Higgsfield’s Blender page: read whole, and used', 'open', '')],
+ 191: [('How Claude, Blender and Higgsfield are combined to the fullest', 'said', '')],
 }
 LEFT = [("Moving faces in the other chapters", "paused at your word until the finale’s are right (build 175 is live for you to look at). Darren nearly ready; Ryan and Auntie Lily have their new heads; Desmond is held up by his glasses; nobody else begun", 'open'),
         ("The whole night played right through by real taps, to endings B, C and D", "ending A done; the other three are being played now", 'open'),
