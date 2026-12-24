@@ -3088,6 +3088,14 @@ body.invopen .soundBtn{display:none}
 .invPanel.winCompact .invInfo .ivPane{width:62px;height:62px}
 .invPanel.winCompact .invInfo .ivZoom{width:22px;height:22px;right:2px;bottom:2px} .invPanel.winCompact .invInfo .ivZoom svg{width:13px;height:13px}   /* (the whole pane opens the zoom: its sign stays clear of the thing it shows) */
 .invPanel.winCompact .invHint{grid-column:2;grid-row:5;margin-top:6px}
+/* (24 Dec 2026, HUNT-OLD: the mend above, made for a phone turned sideways, reached every computer whose window is under about 800 px tall: a clicked item's picture 62 px instead of 108, and no hint, though there was room for both) WHERE THE PAGE HAS THE
+   ROOM (a computer's window), the bag's wide form is taller, and a clicked item keeps its big picture and the hint under it */
+@media (min-height:560px){
+  #inv .invPanel.winCompact{height:min(calc(94 * var(--pvh)),540px)}
+  .invPanel.winCompact .invInfo.has ~ .invHint{display:block}
+  .invPanel.winCompact .invInfo .ivPane{width:108px;height:108px}
+  .invPanel.winCompact .invInfo .ivZoom{width:30px;height:30px;right:4px;bottom:4px} .invPanel.winCompact .invInfo .ivZoom svg{width:17px;height:17px}
+}
 .invClose{background:none;border:1px solid var(--line);color:#9AA1B0;
   font-family:var(--ui);font-size:.92rem;padding:7px 13px;cursor:pointer;
   border-radius:4px}
