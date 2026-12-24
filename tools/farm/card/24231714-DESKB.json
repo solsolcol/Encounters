@@ -1,0 +1,14 @@
+{
+ "id": "24231714-DESKB",
+ "by": "DESK-B",
+ "commit": "1b4f08b22111e7f7f9d577cd41032a8d123b41e3",
+ "jobs": [
+  {
+   "name": "fixture",
+   "run": "node runtests.mjs fixture",
+   "mins": 120,
+   "want": "build browser"
+  }
+ ],
+ "patch": "24231714-DESKB.patch"
+}
