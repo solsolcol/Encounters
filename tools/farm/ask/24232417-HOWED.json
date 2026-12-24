@@ -1,0 +1,14 @@
+{
+ "id": "24232417-HOWED",
+ "by": "H-OWED",
+ "commit": "3f5178fdf084eaf9f349c33db9971a136b05cab0",
+ "jobs": [
+  {
+   "name": "bag as it is",
+   "run": "NODRAW=1 node tools/exam/bag.mjs e5c4 --out $FARM_OUT",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "24232417-HOWED.patch"
+}
