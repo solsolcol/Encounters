@@ -4,7 +4,7 @@
 # Writes docs/V33.0-E5C5-ASKS.md, and the page he opens on his phone.
 import re, sys, json, html
 R = '/home/user/Encounters/'
-NOW = '200'
+NOW = '205'
 A = {
  10: [('The street built in code, no flat picture', 'live', '122 on; its buildings themselves: R156')],
  11: [('The shops\' insides sharp', 'live', 'redrawn at twice the size; too bright on the street, brought down with 168')],
@@ -241,22 +241,23 @@ A = {
  235: [("Zavier's body in the taxi sits as a real man sits, elbows in, in every shot of the ride", 'live', 'build 198')],
  236: [('More hands on the narrow place: two merging desks at once', 'live', 'two merging desks at work since 20:32'), ('How else it can be faster, by measure', 'doing', '')],
  237: [('His shoulders open and level, standing, walking and sitting, in every take he wears', 'live', 'build 199')],
- 238: [('This chapter finished first, to the most stringent quality', 'doing', ''), ('The plan for all twenty-four older chapters, with its tracker', 'doing', ''), ('Every older chapter brought to this level, working backwards', 'open', '')],
- 239: [('The machines for the older chapters chosen by measure, and rented when the work is ready for them', 'doing', '')],
- 240: [('The bar written into the plan and its checks', 'doing', ''), ('Every change to an older chapter proved clearly better, phone and desktop, nothing broken', 'open', '')],
- 241: [('The list of everything in each older chapter, made before it is touched and checked on every build', 'doing', '')],
+ 238: [('This chapter finished first, to the most stringent quality', 'doing', ''), ('The plan for all twenty-four older chapters, with its tracker', 'live', 'every chapter read, your picks in each written down, a verdict for every film'), ('Every older chapter brought to this level, working backwards', 'open', '')],
+ 239: [('The machines for the older chapters chosen by measure, and rented when the work is ready for them', 'live', 'a second one with 32 cores since 21:01, filming every older chapter as it is')],
+ 240: [('The bar written into the plan and its checks', 'live', 'a judge who does not know which is new, phone and desktop; a tie keeps yours'), ('Every change to an older chapter proved clearly better, phone and desktop, nothing broken', 'open', '')],
+ 241: [('The list of everything in each older chapter, made before it is touched and checked on every build', 'live', 'all 24 lists made; every build is stopped if anything is missing')],
  242: [('Add, improve, refine, upgrade; never delete or remove', 'rule', '')],
  243: [("The backpack's straps right, before anything else goes out", 'live', 'build 200')],
  244: [("The finale's camera (operator's hand, focus, moves with a reason, film look) in every older chapter", 'open', '')],
  245: [('Every core of both machines at work', 'doing', '')],
 }
-LEFT = [("A camera that moves for a reason", "live: the opening, endings A and D. Next out: the knock, then the mirror, endings B and C", 'open'),
-        ("Light on faces from the lamps you can see", "live in both corridors (chosen eight times of eight by a judge who did not know which was new); the bedrooms, the lobby and the lift are next", 'open'),
-        ("Bodies that act", "live: shoulders and chest that turn with the head. Next: breath you can see, a listener who answers, fear below the neck", 'open'),
-        ("Small things seen on the way", "spikes at the corner of her shirt’s hem, a rough collar edge, pale shut eyelids, orange streaks between his hair: all being mended", 'open'),
-        ("The wait from Start to the opening’s first picture", "about 50 seconds at a middling phone’s speed; being cut now", 'open'),
-        ("All twenty-four older chapters brought to this level: added to and refined, nothing removed, each change clearly better on a phone and a desktop", "begins when this chapter is done, working backwards from the tree near Old Changi Hospital; being made ready now: every film of every chapter filmed as it is, a check that stops a build if anything is missing, and the film-maker’s camera for older films", 'open'),
-        ("The new footsteps and breaths, by ear", "they had not reached the live game until build 197 (a packing fault of mine, mended and guarded); nobody has listened to them: I cannot hear", 'you'),
+LEFT = [("A camera that moves for a reason", "live: the opening, the knock, the mirror, the game on the mirror, endings A and D. Being made: the knock’s last pictures, endings B and C, a second pass on A and D", 'open'),
+        ("Light on faces from the lamps you can see", "live in the corridors, the bedrooms, the lobby and the taxi; her white shirt no longer outshines her face since build 204. Being made: the last of it, room by room", 'open'),
+        ("Bodies that act", "live: shoulders and chest that turn with the head, his shoulders open and level, both of them sitting back in the taxi with their hands on their own legs (204). Being made: breath you can see, a listener who answers, arms that hang at their sides", 'open'),
+        ("Small things seen on the way", "his lips and shut lids, a ragged edge at her shirt’s hem and collar: being mended", 'open'),
+        ("The wait from Start to the opening’s first picture", "about 50 seconds at a middling phone’s speed; the work is moved behind the title screen now, being proved", 'open'),
+        ("The whole chapter walked and tapped to all four endings, phone and desktop, as a player does", "under way; its first find was yours of 21 December, the banging order that could hardly be cleared: mended in build 203", 'open'),
+        ("All twenty-four older chapters brought to this level: added to and refined, nothing removed, each change clearly better on a phone and a desktop", "begins when this chapter is done, working backwards from the tree near Old Changi Hospital. Ready now: all twenty-four read and planned, nearly all their films filmed as they are, a check in every build that stops it if anything of theirs is missing", 'open'),
+        ("The new footsteps and breaths, by ear", "nobody has listened to them: I cannot hear", 'you'),
         ("The opening’s pause and stutter", "every cause found is mended; I cannot make it happen here, so only your phone can say", 'you'),
         ("DON’T MOVE by holding the phone itself still", "live since 131, never tried on a real phone: nothing here has that sensor", 'you'),
         ("The music by your ear", "two takes of each piece are on a page; mine were picked by measure until you say", 'you')]
