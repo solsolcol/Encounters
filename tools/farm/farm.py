@@ -17,6 +17,7 @@ NO GRAPHICS CARD there: pictures are drawn in software, as here. What needs the 
             --with <a.mjs,b.json,...>     files of one's own, laid there in farm-with/ (text): node farm-with/a.mjs
             --mins 40                     the hard limit of each command          --light   no build, no assets, no browser (a check that reads the source alone)
             --want "assets browser"       what is laid out before the command (build: the assets and the build; the default is "build browser")
+            --drawn                       (harness) every page drawn. Unsaid: a harness that looks at no picture runs with nothing drawn (UNDRAWN below), its answers the same line by line, in a third of the time; a build's own suite is always drawn
             --suite                       (harness) told as a build's own suite, so that `builds` reads it into the table
             --on card2 | github           where: the second rented machine (with the card, ten lanes: tools/farm/card.py), or GitHub's. Unsaid: GitHub's, and by itself the rented one when more than 25 jobs wait there. ITS WORDS ARE READ THERE, the ask says how; exit 3: asked, not answered here
             --by H-X  --no-wait
@@ -44,7 +45,7 @@ def say(*a): print(*a, flush=True)
 def opts(A):
     o, rest, i = {'mins': 40, 'by': ''}, [], 0
     while i < len(A):
-        if A[i] in ('--light', '--no-wait', '--watch', '--suite'): o[A[i][2:]] = True
+        if A[i] in ('--light', '--no-wait', '--watch', '--suite', '--drawn'): o[A[i][2:]] = True
         elif A[i].startswith('--'): o[A[i][2:]] = A[i + 1]; i += 1
         else: rest.append(A[i])
         i += 1
@@ -219,17 +220,24 @@ HARD = {'hud': 120, 'final': 60, 'walk': 60, 'fixture': 120, 'leak': 60}
 LONG = ['fixture', 'hud', 'walk', 'leak', 'resume', 'final', 'restart', 'inv', 'menu', 'sound', 'tick', 'perf', 'sanity', 'pile', 'state']
 # RED THERE, GREEN ON THE CARD, the same day: they read a moment after a fixed wait, and a machine that draws in software is not there yet. They stay on the rented machine (REAL_GPU=1); asked by name they run here all the same
 CARD = {'fixture': 'an hour and more there, 14 minutes on the card; its shove and its hidden tab are read by the clock', 'step': 'the decision has not opened again 4 s after the key', 'cine': "a scene's fade and the prologue's black are read a drawn frame too soon", 'leak': 'pieces are counted after a fixed wait: green there on 195, red on 197, green on the card', 'hud motion': 'three cases of 192 had not come to rest in time; its other seven checks are green there'}
+# WHAT LOOKS AT NO PICTURE (nodraw.mjs): each run both ways on one build, its answers compared line by line. What it cannot hear is a shader that does not compile: a build's own suite draws every chapter, and hears that
+UNDRAWN = set()
 def harness(names, o):
     t = (R / 'runtests.mjs').read_text(encoding='utf-8'); L = re.findall(r"name: '(\w+)',\s*file: '([\w.]+)'.*?group: '(\w+)'", t)
     if len(L) < 20: sys.exit('runtests.mjs is not written as it was: its list cannot be read')
-    pick = [n for n, f, g in L if n in names or ((not names or 'all' in names or '@' + g in names) and n not in CARD)]; pick.sort(key=lambda n: LONG.index(n) if n in LONG else 99)
-    if (not names or 'all' in names) and not o.get('quiet'): say('these stay on the rented card: ' + '; '.join(f'{k} ({v})' for k, v in CARD.items()))
+    HUDS = 'HUD_ONLY' in (R / 'hudtest.mjs').read_text(encoding='utf-8')
+    # (@card: a build's tests that stay on a card, drawn: card.py begins them by itself on the second rented machine)
+    if '@card' in names: return [(n, f'node runtests.mjs {n}', HARD.get(n, o['mins'])) for n, f, g in L if n in CARD] + [('walk e5c5', 'WALK_ONLY=e5c5 node runtests.mjs walk', HARD['walk'])] + ([('hud motion', 'HUD_ONLY=motion node runtests.mjs hud', HARD['hud'])] if HUDS else [])
+    bare = not (o.get('drawn') or o.get('suite') or o.get('quiet')); go = lambda n, pre='', un=False: pre + ('NODE_OPTIONS=$NODRAW ' if (bare or un) and n in UNDRAWN else '') + 'node runtests.mjs ' + n
+    pick = [n for n, f, g in L if n in names or ((not names or 'all' in names or '@' + g in names) and (n not in CARD or (bare and n in UNDRAWN)))]; pick.sort(key=lambda n: LONG.index(n) if n in LONG else 99)
+    if (not names or 'all' in names) and not o.get('quiet'): say('these stay on the rented card: ' + '; '.join(f'{k} ({v})' for k, v in CARD.items() if not (bare and k in UNDRAWN)))
     if not pick: sys.exit('no such harness: ' + ' '.join(n for n, _, _ in L))
-    out = [(n, f'node runtests.mjs {n}', HARD.get(n, o['mins'])) for n in pick if n != 'walk']
+    out = [(n, go(n), HARD.get(n, o['mins'])) for n in pick if n != 'walk']
     if 'walk' in pick:      # (one chapter a machine, by the test's own list, so a chapter added to it is walked here too; three heavy ones in one browser took all of a machine's memory)
         K = re.findall(r"'(\w+)'", re.search(r'const KEYS = \[([^\]]*)\]', (R / 'walktest.mjs').read_text(encoding='utf-8'))[1]); at = min(len(out), sum(LONG.index(n) < 2 for n in pick if n in LONG and n != 'walk'))
-        out[at:at] = [('walk ' + k, f'WALK_ONLY={k} node runtests.mjs walk', HARD['walk']) for k in K]
-    if 'hud' in pick and 'HUD_ONLY' in (R / 'hudtest.mjs').read_text(encoding='utf-8'):      # (its eight checks, a machine each)
+        # (the finale drawn takes more than a machine's 16 GB there: undrawn, always; the cards draw it on every build)
+        out[at:at] = [('walk ' + k, go('walk', f'WALK_ONLY={k} ', k == 'e5c5'), HARD['walk']) for k in K]
+    if 'hud' in pick and HUDS:      # (its eight checks, a machine each)
         P = re.findall(r"'(\w+)'", re.search(r'const PARTS = \[([^\]]*)\]', (R / 'hudtest.mjs').read_text(encoding='utf-8'))[1]); at = next(i for i, j in enumerate(out) if j[0] == 'hud'); out[at:at + 1] = [('hud ' + k, f'HUD_ONLY={k} node runtests.mjs hud', HARD['hud']) for k in P if 'hud ' + k not in CARD]
     return out      # (through runtests.mjs: a harness that prints a fault and still ends well is red there)
 

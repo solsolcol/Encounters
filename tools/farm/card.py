@@ -8,6 +8,7 @@
    card.py drop <ask>              its jobs that have not begun are taken out (farm.py drop, from home, does this too, by the next push it sees)
    card.py show <ask> [name]       what has ended, a line a job, waiting up to 40 seconds for something new (a call to this machine may not last a minute); with a name, that job's whole words
    card.py busy                    how many of these jobs run, wait and have ended
+   card.py builds                  EVERY NEW BUILD NUMBER runs here, by itself, the tests that need a card (farm.py list @card), as GitHub's machines run all the others: what each said, build by build, and a red's own words
 AN ASK'S COPY IS ITS OWN: only what nobody writes is shared by hard links (the assets, the packages, git's objects). Everything else is copied: the motion check writes its pass into the tree, an assembled chapter is written over the old one, and a linked file written in place is changed in every copy at once."""
 import sys, os, json, re, subprocess, time, pathlib, fcntl, shutil, signal, threading
 LANES, FREE = int(os.environ.get('FARM_LANES') or 10), 3.0      # (PAGES say little of a machine: 79 of them, films being taken, used 22 of 32 cores. So its cores are asked)
@@ -124,15 +125,39 @@ def lanes():
             k, id_, i = J.pop(0).split('_'); (JOBS / f'{k}_{id_}_{i}').unlink(); young += 1
             run.append((subprocess.Popen(['bash', '-c', f'. /root/env.sh; exec python3 -I {here} job {id_} {int(i)}'], stdout=open(F / 'jobs.log', 'a'), stderr=subprocess.STDOUT, start_new_session=True), time.time()))
 
+def suite(h, n):
+    """a new build's own tests that stay on a card; one still at work, or waiting, for the build before is not begun again"""
+    R = F / 'repo'; r = sh(f"git sparse-checkout set --no-cone /tools/farm/ /build.py /runtests.mjs /walktest.mjs /hudtest.mjs && git -c advice.detachedHead=false checkout -q -f {h} && python3 -I tools/farm/farm.py list @card", R)
+    if r.returncode: say(f'build {n}: its list could not be read: ' + r.stderr.strip()[-200:]); return
+    at = set()
+    for d in (F / 'asks').glob('build-*'):
+        a = json.loads((d / 'ask.json').read_text()); at |= {a['jobs'][i - 1]['name'] for i in a.get('take') or [] if not (F / 'out' / d.name / f'{i:02d}' / 'verdict.json').exists()}
+    J = [j for j in json.loads(r.stdout) if j['name'] not in at]; d = F / 'asks' / f'build-{n}'
+    if not J or d.exists(): return
+    d.mkdir(parents=True); (d / 'ask.json').write_text(json.dumps({'id': d.name, 'by': 'the build itself', 'commit': h, 'jobs': [dict(j, want='build browser') for j in J]})); queue(d.name)
+
+def builds():
+    for d in sorted((F / 'asks').glob('build-*'), key=lambda p: int(p.name[6:]))[-6:]:
+        a = json.loads((d / 'ask.json').read_text()); out = []
+        for i in a.get('take') or []:
+            v = F / 'out' / d.name / f'{i:02d}' / 'verdict.json'; V = json.loads(v.read_text()) if v.exists() else None; out.append(f'{a["jobs"][i - 1]["name"]} ' + ('at work or waiting' if not V else f'{V["secs"]} s' if V['verdict'] == 'ok' else V['verdict'].upper()))
+        print(d.name + ': ' + ' | '.join(out))
+        for i in a.get('take') or []:
+            v = F / 'out' / d.name / f'{i:02d}' / 'verdict.json'
+            if v.exists() and json.loads(v.read_text())['verdict'] != 'ok': print(f'   {a["jobs"][i - 1]["name"]}: ' + ' / '.join(l.strip()[:200] for l in (v.parent / 'words.txt').read_text(errors='replace').split('\n') if re.search(r'ERR |broken|FAIL|Error|\bfalse\b', l))[:700])
+
 def feed():
     p = F / 'feed.pid'
     if p.exists() and pathlib.Path('/proc/' + p.read_text().strip()).exists() and p.read_text().strip() != str(os.getpid()): sys.exit('one stands by already')
-    p.write_text(str(os.getpid())); JOBS.mkdir(exist_ok=True); base(); threading.Thread(target=lanes, daemon=True).start(); last = ''
+    p.write_text(str(os.getpid())); JOBS.mkdir(exist_ok=True); base(); threading.Thread(target=lanes, daemon=True).start(); last = last_b = ''
     while True:
         h = sh(f'git ls-remote {URL} refs/heads/{B}').stdout.split('\t')[0]
         if h and h != last:
             try:
                 for id_ in fetch(h, 'tools/farm/card'): queue(id_)
+                b = re.search(r'^BUILD = "(\d+)"', sh(f'git show {h}:build.py', F / 'repo').stdout, re.M); b = b[1] if b else ''
+                if b and last_b and b != last_b: suite(h, b)
+                last_b = b or last_b
                 for id_ in sh(f'git show {h}:tools/farm/dropped.txt', F / 'repo').stdout.split(): drop(id_)
                 last = h
             except Exception as e: say('the push could not be read:', e)
@@ -161,4 +186,6 @@ if __name__ == '__main__':
         for n in A[2:]: (F / 'out' / A[1] / f'{int(n):02d}' / 'verdict.json').unlink(missing_ok=True); (JOBS / f'1_{A[1]}_{int(n):02d}').write_text('')
     elif A[0] == 'show': show(*A[1:3])
     elif A[0] == 'busy': busy()
+    elif A[0] == 'builds': builds()
+    elif A[0] == 'suite': suite(A[1], A[2])
     else: print(__doc__); sys.exit(2)
