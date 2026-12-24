@@ -7,6 +7,8 @@ want() { case " $FARM_WANT " in *" $1 "*) return 0;; *) return 1;; esac; }
 say "$FARM_NAME · $(nproc) cores, $(free -g | awk 'NR==2 {print $2}') GB, $(lscpu | sed -n 's/^Model name: *//p' | head -1) · commit ${FARM_COMMIT:0:8}"
 # the browser is fetched beside the project
 (cd "$RUNNER_TEMP" && mkdir -p pw && cd pw && want browser && npx -y playwright@1.62.1 install chromium > "$OUT/browser.txt" 2>&1; echo $? > "$RUNNER_TEMP/browser.ok") &
+# the packages the tools and three harnesses use that the project's own list does not name (sharp, gltf-transform): beside the project, in the folder above it, as on our own machine; the same versions
+(npm i --no-save --no-audit --no-fund --ignore-scripts --prefix "$HOME" sharp@0.35.5 @gltf-transform/core@4.5.1 @gltf-transform/extensions@4.5.1 @gltf-transform/functions@4.5.1 meshoptimizer@1.3.0 > "$OUT/npm-tools.txt" 2>&1; [ -d "$HOME/node_modules/sharp" ] || echo "the tools' packages did not come: $(tail -n 2 "$OUT/npm-tools.txt")" >> "$OUT/machine.txt") &
 # (the project's store, the browser and what the build remembers are kept between runs: farm.yml, the cache. The store is only ever added to; the files are laid out fresh)
 if [ -d "$W/.git" ]; then cd "$W" && rm -f .git/index .git/*.lock .git/shallow.lock && say "its store was kept ($(du -sm .git | cut -f1) MB)"; else git init -q "$W" && cd "$W" && git remote add origin "https://github.com/$GITHUB_REPOSITORY" && git config gc.auto 0; fi
 git sparse-checkout init --no-cone && { echo '/*'; for e in mp3 wav jpg png webp glb xlsx ogg osm gz csv npz npy blend fbx zip tar mp4; do echo "!/masters/**/*.$e"; done; want build || echo '!/assets/'; } > .git/info/sparse-checkout

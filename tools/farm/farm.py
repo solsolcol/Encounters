@@ -10,6 +10,7 @@ NO GRAPHICS CARD there: pictures are drawn in software, as here. What needs the 
 
   options:  --build 194 | --commit <id>   what is tried (default: the branch's last pushed commit; --build: the commit that made that build)
             --patch <file.diff>           laid on that commit there: a piece not yet in the tree is tried without touching it
+            --with <a.mjs,b.json,...>     files of one's own, laid there in farm-with/ (text): node farm-with/a.mjs
             --mins 40                     the hard limit of each command          --light   no build, no assets, no browser (a check that reads the source alone)
             --by H-X  --no-wait
 Run it in the background: it pushes the ask at once and says one line a job as it ends:   ok 132 s walk · <its last line>.  Exit 1 if any was not ok.
@@ -53,12 +54,16 @@ def ask(jobs, o):
     # what has been asked before is taken away with this push (an ask is read once, by the run its own push started)
     old = [f for f in ASK.iterdir() if f.name != 'README.md' and time.time() - f.stat().st_mtime > 900]; [f.unlink() for f in old]
     A = {'id': id_, 'by': o['by'], 'commit': c, 'jobs': [dict(name=n, run=r, mins=int(m or o['mins']), want='' if o.get('light') else 'build browser') for n, r, m in jobs]}; paths = [ASK / (id_ + '.json')]
-    if o.get('patch'):
-        t = pathlib.Path(o['patch']).read_text(encoding='utf-8')
+    if o.get('patch') or o.get('with'):
+        t = pathlib.Path(o['patch']).read_text(encoding='utf-8') if o.get('patch') else ''
+        if t and not t.endswith('\n'): t += '\n'
+        for f in filter(None, str(o.get('with') or '').split(',')):      # (a new file, written as the diff that makes it)
+            L = pathlib.Path(f).read_text(encoding='utf-8').split('\n'); end = L[-1] == ''; L = L[:-1] if end else L; q = 'farm-with/' + pathlib.Path(f).name
+            t += f'diff --git a/{q} b/{q}\nnew file mode 100644\n--- /dev/null\n+++ b/{q}\n@@ -0,0 +1,{len(L)} @@\n' + ''.join('+' + l + '\n' for l in L) + ('' if end else '\\ No newline at end of file\n')
         if len(t) > 2_000_000: sys.exit('a patch over 2 MB is not sent')
         A['patch'] = id_ + '.patch'; (ASK / A['patch']).write_text(t, encoding='utf-8'); paths.append(ASK / A['patch'])
     paths[0].write_text(json.dumps(A, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
-    r = sh('flock', '/tmp/enc-git.lock', 'env', 'ENC_COAUTHOR=Claude Opus 5.6', 'timeout', '100', 'sh', 'tools/gitsave.sh', f'farm: {len(jobs)} jobs on {c[:8]}{" with a patch" if o.get("patch") else ""}{" by " + o["by"] if o["by"] else ""} ({", ".join(n for n, _, _ in jobs)[:120]})', *[str(p.relative_to(R)) for p in paths + old])
+    r = sh('flock', '/tmp/enc-git.lock', 'env', 'ENC_COAUTHOR=Claude Opus 5.6', 'timeout', '100', 'sh', 'tools/gitsave.sh', f'farm: {len(jobs)} jobs on {c[:8]}{" with a patch" if o.get("patch") or o.get("with") else ""}{" by " + o["by"] if o["by"] else ""} ({", ".join(n for n, _, _ in jobs)[:120]})', *[str(p.relative_to(R)) for p in paths + old])
     if r.returncode: sys.exit('the ask was not pushed: ' + (r.stderr or r.stdout).strip()[:300])
     d = HOME / id_; d.mkdir(parents=True, exist_ok=True)
     (d / 'ask.json').write_text(json.dumps(dict(A, tip=git('rev-parse', 'HEAD'), t=time.time()))); say(f'ASKED {id_}: {len(jobs)} jobs on {c[:8]}'); return id_
