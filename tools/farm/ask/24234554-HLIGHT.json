@@ -1,0 +1,63 @@
+{
+ "id": "24234554-HLIGHT",
+ "by": "H-LIGHT",
+ "commit": "8d4b5a491c2703a76fc1eb9e5e69189b44291f08",
+ "most": 18,
+ "jobs": [
+  {
+   "name": "e5c5 as it is, phone 1",
+   "run": "bash farm-with/filmjob.sh e5c5 phone 3 intro=0-#1 endD=0-94.5#1 endD=94.5-#2 glimpse2=0-#1 mirrorB=0-#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c5 as it is, phone 2",
+   "run": "bash farm-with/filmjob.sh e5c5 phone 3 endA=106.5-#2 endB=100.5-#2 endC=79.5-#2 glimpse1=0-#1 glimpse3=0-#1 mirror=0-#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c5 as it is, phone 3",
+   "run": "bash farm-with/filmjob.sh e5c5 phone 3 endA=0-106.5#1 endB=0-100.5#1 endC=0-79.5#1 knock=0-#1 knockB=0-#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c5 as it is, desk 1",
+   "run": "bash farm-with/filmjob.sh e5c5 desk 3 intro=0-55.5#1 endA=70.5-142.5#2 endC=0-52.5#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c5 as it is, desk 2",
+   "run": "bash farm-with/filmjob.sh e5c5 desk 3 endA=142.5-#3 endC=103.5-#3 endC=52.5-103.5#2",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c5 as it is, desk 3",
+   "run": "bash farm-with/filmjob.sh e5c5 desk 3 intro=55.5-#2 endA=0-70.5#1 glimpse3=0-#1 knock=0-#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c5 as it is, desk 4",
+   "run": "bash farm-with/filmjob.sh e5c5 desk 3 endB=0-67.5#1 endD=61.5-124.5#2 glimpse2=0-#1 mirrorB=0-#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c5 as it is, desk 5",
+   "run": "bash farm-with/filmjob.sh e5c5 desk 3 endB=67.5-133.5#2 endD=124.5-#3 glimpse1=0-#1 knockB=0-#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c5 as it is, desk 6",
+   "run": "bash farm-with/filmjob.sh e5c5 desk 3 endB=133.5-#3 endD=0-61.5#1 mirror=0-#1",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "24234554-HLIGHT.patch"
+}
