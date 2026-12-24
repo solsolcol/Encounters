@@ -1,0 +1,32 @@
+{
+ "id": "24205352-HSPEED",
+ "by": "H-SPEED",
+ "commit": "4d278898e0fa49107fee70b79d1ee0608d6b7aea",
+ "jobs": [
+  {
+   "name": "frames",
+   "run": "bash farm-with/hsfarm.sh time 1",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "frames at a phone's speed",
+   "run": "N=1 bash farm-with/hsfarm.sh time 4",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "frames by function",
+   "run": "N=1 Q='open=5-40 knock=0-20 mirror=0-30 endA=0-30 play=0-20' bash farm-with/hsfarm.sh prof 1",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "frames elsewhere",
+   "run": "CH=e4c5 Q='open=3-25 play=0-20' bash farm-with/hsfarm.sh time 1; rm -rf dist distB; mv distA dist; git checkout -q -f . ; CH=ch1 Q='open=3-25 play=0-20' bash farm-with/hsfarm.sh time 1",
+   "mins": 45,
+   "want": "build browser"
+  }
+ ],
+ "patch": "24205352-HSPEED.patch"
+}
