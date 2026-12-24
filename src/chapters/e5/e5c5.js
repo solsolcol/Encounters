@@ -13458,6 +13458,7 @@
           leaves(T.ch55a2 + 1.5, shut0); shuts(shut0, shut1); alone(shut1, T.link - 0.05); }
       } else if (isB) {
         two6(0, T.zv55b0 + 1.9); toHim(T.zv55b0 + 1.9, T.ch55b1 - 0.15, 1); toHer(T.ch55b1 - 0.15, T.ch55b1 + 1.75);
+        /* (R207, 24 Dec 2026: "Even during the option when she say lets hurry and leave the room, she still walks slow") A HURRY: she is off as she says it, the door opening as she comes to it, straight through to the sill without a stop; he after her, as quick, and stops dead a metre short */
         her0 = T.ch55b1 + 0.9; shot(T.ch55b1 + 1.75, T.ch55b2 - 0.35, 'goes', E6(6.42, 1.42, 1.25), E6(3.0, 1.12, 2.5), [58, 43], E6(6.34, 1.42, 1.28), E6(3.0, 1.12, 2.5), [57, 42], { focus: false });
         /* at the door: he has stopped. His face, and her behind him, calling */
         /* (build 158, measured in the lab: from this lens his head, 1.41 m off, stands 8.5 degrees to one side of a phone's aim and hers, 2.37 m off at the door's sill, 5.2 to the
@@ -13468,7 +13469,7 @@
         /* (R115 and tools/filmcheck: he walked 0.55 s behind her and stopped 0.26 m from where she stood by the wardrobe, 18 cm from its doors. She goes on to the door's sill and
            turns there (from the nook beside the door, once it has opened: tools/filmcheck's door test caught her in the leaf's swing when she went straight to the sill); he sets off 2 s
            after her and stops where he did, a metre from the sill and from the nook) */
-        const HB2 = [[HIM6.x, HIM6.z], ...ZARC6, BSTOP6]; zw = [HB2, her0 + 2.6, null];                   // (R93: at her own pace she is longer about it, and he the longer in setting off)
+        const HB2 = [[HIM6.x, HIM6.z], ...ZARC6, BSTOP6]; zw = [HB2, her0 + 1.6, null];                   // (R93: at her own pace she is longer about it, and he the longer in setting off)
       } else if (k === 'C') {
         two6(0, T.zv55c0 + 2.2); toHim(T.zv55c0 + 2.2, T.ch55c1 - 0.15); toHer(T.ch55c1 - 0.15, T.zv55c1 - 0.15); toHim(T.zv55c1 - 0.15, T.zv55c1 + 2.0, 1); toHer(T.zv55c1 + 2.0, T.link - 0.05, 1);
       } else {
@@ -13716,7 +13717,7 @@
         const inDm2 = dm2in && t >= T.dm2 + 0.3 && t < T.dm2 + 4.4;
         bedsFilm(endBeds(t));
         if (door0 >= 0) { doorAt('o', t, door0, 'u55door', 0.6, 0.2); doorAt('s', t, door1 + 0.5, 'u55doorshut', 0.6, 0.2); }
-        if (isB) doorAt('b', t, T.ch55b2 - 1.26, 'u55door', 0.6, 0);
+        if (isB) doorAt('b', t, T.ch55b2 - 2.35, 'u55door', 0.6, 0);
         if ((k === 'A' || k === 'D' || isB) && her0 > 0) { doorAt('hw', t, her0, 'u55herwalk', 0.5, 0.15); doorAt('hw2', t, her0 + 3.2, 'u55herwalk', 0.38, 0.2); }
         /* (her slippers on the two ways that had no sound: out through the door he holds for her, and up the corridor from his room) */
         if (k === 'A' && P) doorAt('hw3', t, T.door + 0.75, 'u55herwalk', 0.45, 0);
@@ -13727,7 +13728,7 @@
         if (C) C.force = 0; if (Z) Z.force = 0;
         if (t < T.lobby) {
           let open = door0 >= 0 ? smo(c01((t - door0) / 0.9)) * (1 - smo(c01((t - door1) / 1.1))) : 0;
-          if (isB) open = smo(c01((t - T.ch55b2 + 1.26) / 0.9));       // (and she is on its sill, and in a phone's narrow picture, as she begins to call him)
+          if (isB) open = smo(c01((t - T.ch55b2 + 2.35) / 0.9));       // (and she is on its sill, and in a phone's narrow picture, as she begins to call him)
           if ((k === 'A' || k === 'D') && Number.isFinite(T.out)) open = Math.max(open, smo(c01((t - T.out - 3.0) / 0.9)));
           WORLD.doorOpen(9, 916, open); WORLD.doorOpen(9, 914, k === 'D' && Number.isFinite(T.out) ? smo(c01((t - T.out + 0.75) / 0.9)) : 0);
           /* her. (R87: "When cheryl leaves her room, the door clips through her body": nobody stands in the leaf's way as it swings: she waits 1.3 m in until it has opened past her) */
@@ -13738,13 +13739,13 @@
           else if (k === 'D') { if (t < T.out - 0.3) hideF(C); else { const C4 = [[FL9.x + 0.55, dz4], [FL9.x - 0.12, dz4 - 0.7], [FL9.x - 0.24, dz6 + 2.6], [SC.x, SC.z]], c0 = T.out - 0.1; walkP(C, C4, c0, c0 + walkSecs(C4, VHER), t, SCr, -Math.PI / 2); } }      // (R93: his door is opening as the picture comes to the corridor, and she comes out of it)
           /* (she waits in the nook beside the door, on the bathroom's side, clear of the leaf as it opens and a metre from where he stops; then to the sill, calling) */
           else if (isB) { const HBW = [[HB.x, HB.z], [R6.X(4.75), R6.Z(2.75)], [R6.X(1.6), R6.Z(2.70)], ENTRY6.nook], HBX = [ENTRY6.nook, [R6.X(0.42), dz6]];
-            if (t < T.ch55b2 - 0.46) walkP(C, HBW, her0, her0 + walkSecs(HBW, VHURRY), t, -Math.PI / 2, ryHB);
-            else if (t < T.change + 0.3) walkP(C, HBX, T.ch55b2 - 0.46, T.ch55b2 - 0.46 + walkSecs(HBX, VHURRY), t, toward({ x: R6.X(0.42), z: dz6 }, OWNZ), -Math.PI / 2);
+            if (t < T.ch55b2 - 1.62) walkP(C, HBW, her0, her0 + walkSecs(HBW, VHURRY), t, -Math.PI / 2, ryHB);
+            else if (t < T.change + 0.3) walkP(C, HBX, T.ch55b2 - 1.62, T.ch55b2 - 1.62 + walkSecs(HBX, VHURRY), t, toward({ x: R6.X(0.42), z: dz6 }, OWNZ), -Math.PI / 2);
             else walkP(C, [[R6.X(0.42), dz6], [SB.x, SB.z]], T.change + 1.6, T.change + 1.6 + walkSecs([[R6.X(0.42), dz6], [SB.x, SB.z]], VHER), t, toward(SB, ZB), toward({ x: R6.X(0.42), z: dz6 }, OWNZ)); }
           else standF(C, HB.x, HB.z, ryHB, t, t >= T.quiet && t < T.ch55c3 - 0.2 ? 'Tremble' : null);
           /* him: where he stands as it takes him; to the glass (B); to her */
           if (pov && !inDm2) hideF(Z);
-          else if (t < T.link - 0.06 && zw) { const [pts, z0, z1] = zw, e = z0 + walkSecs(pts, isB ? 1.3 : 1.15);
+          else if (t < T.link - 0.06 && zw) { const [pts, z0, z1] = zw, e = z0 + walkSecs(pts, isB ? 1.5 : 1.15);
             if (z1 != null && t >= z1) walkP(Z, pts.slice().reverse(), z1, z1 + walkSecs(pts, 1.25), t, ryZG, null, TAKES.zavier.walk, TAKES.zavier.rest);
             /* (B: he turns back to the glass as she speaks from the door, where he has stopped: a turn of its own, eased over a second and a half from the way his walk left him facing.
                Asked of the walk's own end it began a quarter of the way in whenever he had stopped before her line, and spun him: tools/filmcheck) */
@@ -14502,12 +14503,12 @@
     let list;
     /* (R96 and R97, 22 Dec 2026: "Overall the dialogues seem too cut and short ... it seems to jump through alot of missing context") each conversation whole, in the order it would be had.
        (M7: the gaps are the staging's: her walk out of the room, his to the door and back with the pipes, his across the room to the glass in B, his out to her: c_yfilm.js endPic)
-       (R93, 23 Dec 2026: each of her walks at her own pace, 0.92 m/s then, 1.15 since R207 and a hurry in B, whose gap is 2.4 s shorter for it: 2 s more for her way out in A, 1.5 at the door with the pipes, 1.4 to the door in B, 1.5 out and 0.8 up the corridor in D) */
+       (R93, 23 Dec 2026: each of her walks at her own pace, 0.92 m/s then, 1.15 since R207 and a hurry in B, whose gap is 2.6 s shorter for it: 2 s more for her way out in A, 1.5 at the door with the pipes, 1.4 to the door in B, 1.5 out and 0.8 up the corridor in D) */
     if (k === 'A') list = [['zv55a0', 0.3]].concat(P ? [['ch55a9', 0.3], ['zv55a9', 0.35], ['ch55a2', 4.4], ['@door'], [3.7]] : [['ch55a1', 0.3], ['zv55a1', 0.35], ['ch55a2', 6.0]])
       .concat([['zv55a2', 0.9]], P ? [[0.9]] : [], link, [['@out'], [5.0], ['ch55a3', 0.35], ['zv55a3', 0.35], ['ch55a4', 0.25], ['ch55a10', 0.4], ['zv55a7', 0.45], ['zv55a4', 0.35],
                                           ['ch55a11', 0.3], ['zv55a8', 0.9], ['@lobby'], [1.0], ['ck55a1', 0.35]],
               X ? [['ck55a2', 0.3]] : [], [['ch55a5', 1.0], ['@after'], [7.2], ['ch55a6', 0.5], ['zv55a5', 0.6], ['ch55a7', 0.5], ['zv55a6', 2.2], ['@black']]);
-    else if (k === 'B') list = [['zv55b0', 0.25], ['ch55b1', 3.6], ['ch55b2', 0.7]].concat(link, [['@out'], [3.6], ['ch55b4', 0.35], ['zv55b1', 0.35], ['ch55b5', 0.4], ['zv55b2', 0.5], ['ch55b7', 0.35], ['zv55b4', 1.0],
+    else if (k === 'B') list = [['zv55b0', 0.25], ['ch55b1', 3.4], ['ch55b2', 0.7]].concat(link, [['@out'], [3.6], ['ch55b4', 0.35], ['zv55b1', 0.35], ['ch55b5', 0.4], ['zv55b2', 0.5], ['ch55b7', 0.35], ['zv55b4', 1.0],
                                           ['@lobby'], [1.0], ['ck55b1', 0.35]],
               X ? [['ck55b2', 0.3]] : [], [[4.6], ['@after'], [6.2], ['zv55b3', 1.2], ['ch55b6', 2.0], ['@black']]);
     /* (C: R37, 21 Dec 2026: the two of them in the lobby with the night clerk till the morning, never in his room) */
