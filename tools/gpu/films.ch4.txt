@@ -1,0 +1,6 @@
+# ch4's films, filmed when a push says `Films: ch4` (named.sh, films.sh, older.sh): the engine's own names, whole, on a phone and on a desktop; `play` adds the stills of play. The moments laid beside the before: pairs.ch4.txt, or four a film where there is none
+intro
+endA
+endB
+endC
+endD

@@ -1,5 +1,7 @@
 /* what lates.mjs has to be told of episode 5 chapter 5: where its people's heads, its lines and its own words about its faces are. Its films' times are e5c5.json (lates/times.mjs) */
 export const source = 'src/chapters/e5/e5c5.js', lines = 'assets/faces-e5c5.json', heads = { cheryl: 'p55cherylh.glb', zavier: 'p55zavh.glb', clerk: 'p55clerk.glb' }, key = (w) => ({ cheryl: 'p55cheryl', zavier: 'p55zav', clerk: 'p55clerk' })[w];
+/* the films whose times are read (times.mjs): a vision, an ending's other way of going, only where somebody's face is another in it */
+export const timed = ['open', 'knock', 'knockH', 'knockB', 'knockBP', 'glimpse1', 'mirror', 'mirrorHeld', 'mirrorB', 'mirrorBx', 'endA', 'endAp', 'endAx', 'endB', 'endBp', 'endBx', 'endC', 'endCx', 'endD', 'endDx'];
 /* a film by the motion check's name for it, and the name the chapter's faces know it by */
 export const film = (id) => /^mirrorB/.test(id) ? 'mirrorB' : /^mirror/.test(id) ? 'mirror' : /^knockB/.test(id) ? 'knockB' : /^knock/.test(id) ? 'knock' : /^end/.test(id) ? id[3] : /^glimpse/.test(id) ? 'glimpse' : id;
 /* what the chapter hands the engine (its FACE.cast call), taken from its own text and run with what stands round it here: a change of a mood, a person or a mute there is a change here */

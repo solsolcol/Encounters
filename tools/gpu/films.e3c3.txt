@@ -1,0 +1,8 @@
+# e3c3's films, filmed when a push says `Films: e3c3` (named.sh, films.sh, older.sh): the engine's own names, whole, on a phone and on a desktop; `play` adds the stills of play. The moments laid beside the before: pairs.e3c3.txt, or four a film where there is none
+intro
+trance
+roar
+endA
+endB
+endC
+endD

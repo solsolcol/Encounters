@@ -1,0 +1,23 @@
+{
+ "about": "whose faces this chapter has, for chapter.sh: the two letters their lines begin with, their near body's file (the head the marks are measured on), its landmarks (tools/face/lm.py's), and how far the mouth's own mark stands from the lip line there",
+ "heads": {
+  "cheryl": {
+   "lines": "ch",
+   "glb": "p55cherylh",
+   "marks": "masters/v33.0/src/people/face-cheryl/lm3d.npy",
+   "mouth": "0.81"
+  },
+  "zavier": {
+   "lines": "zv",
+   "glb": "p55zavh",
+   "marks": "masters/v33.0/src/people/face-zavier/lm3d-tall.npy",
+   "mouth": "0.87"
+  },
+  "clerk": {
+   "lines": "ck",
+   "glb": "p55clerk",
+   "marks": "masters/v34.0/faces/rig/eyes/clerk-lm.npy",
+   "mouth": "0.86"
+  }
+ }
+}

@@ -5,6 +5,7 @@
    The chapter lays the lists behind the model's own index and draws, by one draw range, the lightest level whose straying is under a stated part of a pixel from where the lens stands
    (b_world.js CUT55): no switch can be seen by its measure, no new buffer layout or state is made, nothing is uploaded on screen. A list is used only on the very mesh it was cut from
    (its vertices, its index count and the index's own sum are checked), so a model remade later simply draws whole until this is run again.
+     node tools/cutlists.mjs e5c5                       a chapter's own: its spec is <its masters folder>/props/cuts.json, its file assets/w<its number>cuts.glb
      node tools/cutlists.mjs <spec.json> <out.glb>      spec: [{ "key": "e4sedanfar", "file": "assets/e4sedanfar.glb", "shares": [0.5, 0.25, 0.12, 0.06], "min": 2000, "tall": <metres, a skinned body's>, "gloss": <how many times stricter the picture is> }]
    (GLOSS, found by the first proof, tools/probes/e5c5same.mjs: a car's paint mirrors the street, and a cut that strayed under a third of a pixel still turned its surface by a degree or two, enough to
    move the lights in its rear window. So a shining thing asks for its lighter level only that many times farther off; the soft focus's depth has no shine and takes it at once.) */
@@ -12,7 +13,8 @@ import fs from 'node:fs'; import { NodeIO, Document } from '@gltf-transform/core
 import { MeshoptSimplifier as MS, MeshoptEncoder, MeshoptDecoder } from 'meshoptimizer';
 await Promise.all([MS.ready, MeshoptEncoder.ready, MeshoptDecoder.ready]);
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder, 'meshopt.decoder': MeshoptDecoder });
-const [SPEC, OUT] = process.argv.slice(2), spec = JSON.parse(fs.readFileSync(SPEC, 'utf8')), D = new Document(), buf = D.createBuffer(), scene = D.createScene('cuts'); let total = 0;
+const { home, isKey, tag } = await import('./chapters.mjs'), A = process.argv.slice(2), [SPEC, OUT] = isKey(A[0]) ? [home(A[0]).dir + '/props/cuts.json', A[1] || 'assets/w' + tag(A[0]) + 'cuts.glb'] : A; if (!SPEC || !OUT || !fs.existsSync(SPEC)) { console.log('no such spec: ' + SPEC); process.exit(2); }
+const spec = JSON.parse(fs.readFileSync(SPEC, 'utf8')), D = new Document(), buf = D.createBuffer(), scene = D.createScene('cuts'); let total = 0;
 for (const S of spec) { const d = await io.read(S.file), rep = [];
   let big = 0, tallIn = 1; if (S.tall) for (const n of d.getRoot().listNodes()) { const m = n.getMesh(); if (!m) continue; for (const q of m.listPrimitives()) { const a = q.getAttribute('POSITION'), c = q.getIndices(); if (!c || c.getCount() <= big) continue; big = c.getCount(); let lo = 1e9, hi = -1e9; const v = [0, 0, 0]; for (let i = 0; i < a.getCount(); i++) { a.getElement(i, v); for (const t of [v[1]]) { if (t < lo) lo = t; if (t > hi) hi = t; } } tallIn = hi - lo; } }
   for (const node of d.getRoot().listNodes()) { const me = node.getMesh(); if (!me) continue; const prims = me.listPrimitives(); if (prims.length !== 1) { rep.push(node.getName() + ': ' + prims.length + ' parts, left'); continue; }

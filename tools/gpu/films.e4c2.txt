@@ -1,0 +1,10 @@
+# e4c2's films, filmed when a push says `Films: e4c2` (named.sh, films.sh, older.sh): the engine's own names, whole, on a phone and on a desktop; `play` adds the stills of play. The moments laid beside the before: pairs.e4c2.txt, or four a film where there is none
+intro
+call
+visit
+exam
+clear
+endA
+endB
+endC
+endD

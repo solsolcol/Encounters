@@ -62,7 +62,8 @@ def line(k, P, dur, D):
     return q, sh, te, talk
 if __name__ == '__main__':
     src, out = sys.argv[1:3]; J = json.load(open(src)); only = sys.argv[3:]; M = {}
-    for w, f in (('ch', 'cheryl'), ('zv', 'zavier'), ('ck', 'clerk')):          # what each movement parts THESE lips by, in mm (marks.mjs' own measures, handed in LIPMARKS)
+    who = os.path.join(os.environ['LIPMARKS'], 'who.json'); WHO = list(json.load(open(who)).items()) if os.path.exists(who) else [('ch', 'cheryl'), ('zv', 'zavier'), ('ck', 'clerk')]      # whose head a line is said by, by its first two letters (chapter.sh; the finale's where nobody says)
+    for w, f in WHO:          # what each movement parts THESE lips by, in mm (marks.mjs' own measures, handed in LIPMARKS)
         d = json.load(open(os.path.join(os.environ['LIPMARKS'], f + '.json'))); M[w] = {n: d['move'][i][13][1] - d['move'][i][14][1] for i, n in enumerate(d['names'])}
     n = 0
     for k, r in J.items():
@@ -71,7 +72,7 @@ if __name__ == '__main__':
         if not P or x is None: continue
         dur = len(x) / 16000; q, sh, te, talk = line(k, P, dur, loud(x)); N = r['names']; m = int(np.ceil(dur * 30)) + 1; at = np.arange(m) / 30; tt = np.arange(len(sh)) / HZ; w = np.zeros((m, len(N)))
         for c, v in q.items(): w[:, N.index(c)] = np.interp(at, tt, v, right=0)
-        g = np.zeros(m); G = M.get(k[:2], M['zv'])
+        g = np.zeros(m); G = M.get(k[:2]) or M.get('zv') or next(iter(M.values()))
         for i, c in enumerate(N):
             if c != 'mouthClose' and c in G: g += w[:, i] * G[c]
         s2, t2 = np.interp(at, tt, sh, right=0), np.interp(at, tt, te, right=0); g = np.maximum(0, g * (1 - s2)); g = g * (1 - t2) + np.minimum(g, 1.2) * t2; w[0] = w[-1] = 0; g[0] = g[-1] = 0

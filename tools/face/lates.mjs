@@ -3,10 +3,11 @@
    recorded film run with the sound off, by the film's clock alone. On a phone the sound comes a tenth of a second late, on earphones a quarter; the sound's clock goes in coarse steps; in play nobody knows of a line before
    it is said; a film stands still for a choice; the chapter is played again. That day build 179 threw the brows at the first word of up to every second line on every device, and all our checks said it was clean.
      node tools/face/lates.mjs [chapter: e5c5] [only: late play still again story round lips]        about half a minute, no browser; exit 1 at the first limit passed
-   It is the engine itself (src/faces), the heads' own files (assets), the lines (assets/faces-<chapter>.json) and the films' times (lates/<chapter>.json: read again off a build by lates/times.mjs when films are cut anew;
-   a time a little old does no harm). What a chapter has of its own is lates/<chapter>.mjs. The limits are the motion check's (tools/filmcheck/page.js, kind `face`). */
-import { rig, FACES } from './lates/rig.mjs';
-const CH = process.argv[2] || 'e5c5', ONLY = new Set(process.argv.slice(3)), want = (k) => !ONLY.size || ONLY.has(k), { NAMES, I, M, ready, face } = FACES, T0 = Date.now(), R = await rig(CH), { BOOK, films, heads, people, setup } = R; let bad = 0;
+   It is the engine itself (src/faces), the heads' own files (assets), the lines (assets/faces-<chapter>.json) and the films' times (lates/<chapter>.json: read again off a build by `lates/times.mjs <chapter>` when films are cut anew;
+   a time a little old does no harm). What a chapter has of its own is lates/<chapter>.mjs (e5c5.mjs is the pattern). The limits are the motion check's (tools/filmcheck/page.js, kind `face`). */
+import fs from 'node:fs'; import { rig, FACES } from './lates/rig.mjs';
+const CH = process.argv[2] || 'e5c5'; if (!fs.existsSync(new URL('./lates/' + CH + '.mjs', import.meta.url))) { console.log(CH + ' has told this test nothing of its faces yet: write tools/face/lates/' + CH + '.mjs (e5c5.mjs is the pattern), then node tools/face/lates/times.mjs ' + CH); process.exit(2); }
+const ONLY = new Set(process.argv.slice(3)), want = (k) => !ONLY.size || ONLY.has(k), { NAMES, I, M, ready, face } = FACES, T0 = Date.now(), R = await rig(CH), { BOOK, films, heads, people, setup } = R; let bad = 0;
 const BROW = 1.7, CORNER = 2.4, FELT = NAMES.map((n, i) => /^(brow|cheekSquint|noseSneer|eyeSquint)/.test(n) ? [i, BROW] : /^mouth(Smile|Frown|Dimple)/.test(n) ? [i, CORNER] : null).filter(Boolean), say = (ok, what) => { if (!ok) bad++; console.log((ok ? 'ok    ' : 'FAULT ') + what); };
 const line = (k) => BOOK.line(k), ear = (T, lat, step = 0) => { const at = new Map(); return { now: 0, get voiceAt() { return (k) => { const t0 = T[k]; if (t0 === undefined || this.now < t0) return null; if (!at.has(k)) at.set(k, Math.min(this.now, t0 + 1 / 60)); const L = line(k); let a = this.now - at.get(k); if (step) a = Math.floor(a / step) * step; return a > (L ? L.secs : 2.5) ? null : a - lat; }; } }; };
 
