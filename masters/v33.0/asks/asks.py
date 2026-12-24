@@ -219,6 +219,11 @@ A = {
  213: [('Even more side by side', 'rule', '')],
  214: [('Everything on the rented machine, which is never idle', 'rule', '')],
  215: [('Every agent allowed on the rented machine', 'rule', '')],
+ 216: [('One rented machine, never a second unasked', 'rule', '')],
+ 217: [('How the renting is charged: told', 'said', '')],
+ 218: [('Clashes, lost things, regressions and bugs of side by side work caught before anything goes in', 'open', '')],
+ 219: [('The check for what a merge loses made part of every deploy, never waiting to be asked for', 'open', '')],
+ 220: [('Every merge made before that check, gone back over: anything lost put back', 'open', '')],
 }
 LEFT = [("The bodies moving with their voices, from the same recorded people as the faces", "being made now", 'open'),
         ("Real room light on the people in the taxi, the lift, rooms 1203 and 1205 and the morning; true reflections; a soft shadow on the floor under each of them", "being made now", 'open'),
