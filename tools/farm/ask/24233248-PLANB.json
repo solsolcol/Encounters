@@ -1,0 +1,26 @@
+{
+ "id": "24233248-PLANB",
+ "by": "PLAN-B",
+ "commit": "2835e1eb68a0123c52389595b1dd32331b116501",
+ "jobs": [
+  {
+   "name": "pb cost e4c4",
+   "run": "bash farm-with/cost.sh e4c4 final c-e4c4.json phone",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "pb cost e4c5",
+   "run": "bash farm-with/cost.sh e4c5 final c-e4c5.json phone",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "pb cost e5c3",
+   "run": "bash farm-with/cost.sh e5c3 final c-e5c3.json phone",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "24233248-PLANB.patch"
+}
