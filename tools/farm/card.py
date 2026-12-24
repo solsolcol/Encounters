@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""card.py · THE FARM'S JOBS ON A RENTED MACHINE (R245, 24 Dec 2026: "Make full use of all the cores and gpu and machines you have active"). The same asks as GitHub's machines take (farm.py), here with the card, as jobs of this machine's own queue (tools/gpu/queue.sh).
-   card.py feed                    stands by: every three seconds it looks whether a push has laid an ask in tools/farm/card/ (farm.py ask ... --on card2), lays it out and queues it. One of these a machine: (setsid nohup python3 -I /root/farm/card.py feed > /root/farm/feed.err 2>&1 &)
+"""card.py · THE FARM'S JOBS ON A RENTED MACHINE (R245, 24 Dec 2026: "Make full use of all the cores and gpu and machines you have active"). The same asks as GitHub's machines take (farm.py), here with the card, on ten lanes of their own beside the machine's queue (tools/gpu/queue.sh).
+   card.py feed                    stands by: every three seconds it looks whether a push has laid an ask in tools/farm/card/ (farm.py ask ... --on card2) and queues it; and it is the lanes: a job begins where the machine has cores free (FREE below), ten at once at the most,
+                                   the short asks first, never while a release is being built. One of these a machine: bash -c '. /root/env.sh; setsid nohup python3 -I /root/farm/card.py feed > /root/farm/feed.err 2>&1 &'
    card.py take <push> <ask> [n ...]   an ask that lies in tools/farm/ask/ (GitHub's) at that push, or some of its jobs, taken here
-   card.py job <ask> <n>           one job, called by the queue: the ask's own copy of the project (made by the first of its jobs to come), the command, its verdict
+   card.py job <ask> <n>           one job, called by a lane: the ask's own copy of the project (made by the first of its jobs to come), the command, its verdict
    card.py show <ask> [name]       what has ended, a line a job, waiting up to 75 seconds for something new; with a name, that job's whole words
    card.py busy                    how many of these jobs run, wait and have ended
 AN ASK'S COPY IS ITS OWN: only what nobody writes is shared by hard links (the assets, the packages, git's objects). Everything else is copied: the motion check writes its pass into the tree, an assembled chapter is written over the old one, and a linked file written in place is changed in every copy at once."""
-import sys, os, json, re, subprocess, time, pathlib, fcntl, shutil, signal
-F = pathlib.Path('/root/farm'); BASE = F / 'base'; JOBS = pathlib.Path('/root/jobs'); URL = 'https://github.com/solsolcol/encounters'; B = 'claude/vigilant-maxwell-frsy11'
+import sys, os, json, re, subprocess, time, pathlib, fcntl, shutil, signal, threading
+LANES, FREE = int(os.environ.get('FARM_LANES') or 10), 3.0      # (PAGES say little of a machine: 79 of them, films being taken, used 22 of 32 cores. So its cores are asked)
+F = pathlib.Path('/root/farm'); BASE = F / 'base'; JOBS = F / 'jobs'; URL = 'https://github.com/solsolcol/encounters'; B = 'claude/vigilant-maxwell-frsy11'
 def sh(c, cwd=None, **k): return subprocess.run(['bash', '-c', c], cwd=cwd, capture_output=True, text=True, **k)
 def say(*a): print(time.strftime('%H:%M:%S', time.gmtime()), *a, flush=True)
 class Lock:
@@ -64,9 +66,7 @@ def job(id_, n):
 
 def queue(id_, take=None):
     a = json.loads((F / 'asks' / id_ / 'ask.json').read_text()); a['take'] = take or list(range(1, len(a['jobs']) + 1)); (F / 'asks' / id_ / 'ask.json').write_text(json.dumps(a)); JOBS.mkdir(exist_ok=True)
-    # (40 to 49: behind the films, 10 to 39; from 50 up only two lanes take a job. A short ask goes before a long one)
-    k = 41 if len(a['take']) <= 6 else 45
-    for n in a['take']: p = JOBS / f'.{id_}-{n:02d}'; p.write_text(f'exec python3 -I /root/farm/card.py job {id_} {n}\n'); p.rename(JOBS / f'{k}-farm-{id_}-{n:02d}.sh')
+    for n in a['take']: (JOBS / f'{1 if len(a["take"]) <= 6 else 2}_{id_}_{n:02d}').write_text('')      # (a short ask goes before a long one)
     say(f'{id_}: {len(a["take"])} jobs queued ({a.get("by")})')
 
 def fetch(push, folder, names=None):
@@ -83,10 +83,30 @@ def fetch(push, folder, names=None):
         (d / 'ask.json').write_text(json.dumps(a)); new.append(id_)
     return new
 
+def used(was):
+    """the cores at work since it was last asked, by every process's own clock (this machine's load reads 0 whatever it does)"""
+    D = {}
+    for p in os.listdir('/proc'):
+        if p.isdigit():
+            try: r = open(f'/proc/{p}/stat').read().rsplit(')', 1)[1].split(); D[p] = int(r[11]) + int(r[12])
+            except OSError: pass
+    t = time.time(); return D, t, sum(c - was[0].get(p, c) for p, c in D.items()) / os.sysconf('SC_CLK_TCK') / max(.1, t - was[1]) if was else 99.0
+
+def lanes():
+    run, was, n = [], None, os.cpu_count(); here = pathlib.Path(__file__).resolve(); D, t, u = used(None); was = (D, t)
+    while True:
+        time.sleep(2); D, t, u = used(was); was = (D, t); run = [(q, s) for q, s in run if q.poll() is None]; young = sum(t - s < 14 for _, s in run); (F / 'state').write_text(f'{len(run)} {u:.1f} {n}')
+        on = pathlib.Path('/root/release.on')
+        if on.exists() and time.time() - on.stat().st_mtime < 480: continue
+        J = sorted(p.name for p in JOBS.iterdir())
+        while J and len(run) < LANES and n - u - 2 * young > FREE:      # (one just begun has not yet taken what it will: it is counted as two cores)
+            k, id_, i = J.pop(0).split('_'); (JOBS / f'{k}_{id_}_{i}').unlink(); young += 1
+            run.append((subprocess.Popen(['bash', '-c', f'. /root/env.sh; exec python3 -I {here} job {id_} {int(i)}'], stdout=open(F / 'jobs.log', 'a'), stderr=subprocess.STDOUT, start_new_session=True), time.time()))
+
 def feed():
     p = F / 'feed.pid'
     if p.exists() and pathlib.Path('/proc/' + p.read_text().strip()).exists() and p.read_text().strip() != str(os.getpid()): sys.exit('one stands by already')
-    p.write_text(str(os.getpid())); last = ''; base()
+    p.write_text(str(os.getpid())); JOBS.mkdir(exist_ok=True); base(); threading.Thread(target=lanes, daemon=True).start(); last = ''
     while True:
         h = sh(f'git ls-remote {URL} refs/heads/{B}').stdout.split('\t')[0]
         if h and h != last:
@@ -106,7 +126,7 @@ def show(id_, name=None):
     print(f'{sum(V["verdict"] == "ok" for V in D.values())} ok, {sum(V["verdict"] != "ok" for V in D.values())} not, {len(T) - len(D)} still at work or waiting; its files: {O}/<nn>/')
 
 def busy():
-    q = len(list(JOBS.glob('*-farm-*.sh'))); r = int(sh("pgrep -fc 'farm/card.py job' || true").stdout.strip() or 0); d = len(list((F / 'out').glob('*/*/verdict.json'))); print(f'{r} farm jobs run here, {q} wait, {d} have ended; load {os.getloadavg()[0]:.0f}; pages {sh("ps ax -o args | grep -c [t]ype=renderer").stdout.strip()}')
+    r, u, n = (F / 'state').read_text().split(); q = len(list(JOBS.iterdir())); d = len(list((F / 'out').glob('*/*/verdict.json'))); print(f'{r} of the farm\'s jobs run here, {q} wait, {d} have ended; {u} of {n} cores at work')
 
 if __name__ == '__main__':
     A = sys.argv[1:] or ['']
