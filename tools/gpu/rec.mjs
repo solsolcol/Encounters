@@ -1,7 +1,7 @@
 /* rec.mjs · THE FINALE'S FILMS AS A PHONE SHOWS THEM, EVERY FRAME, AS MOVING PICTURES (R189, R202, R203, 24 Dec 2026). This machine has no graphics card: until now a face was judged from single frames.
      node tools/gpu/rec.mjs <out folder> <film>=<from>-<to> [...]      films by the motion check's own names (tools/filmcheck/page.js: open, knock, knockB, glimpse1, mirror, mirrorHeld, mirrorB, endA ...); no range: the whole film
      node tools/gpu/rec.mjs <out folder> @<list>                   the next line of a list that several recorders share, one after another until it is empty (all.sh: six pages opened for a build's films, never one a film)
-     ENC_DIST=<a build> [CHFILE=<another chapter in its place>] [SWAP=<key>=<file>,...] [FPS=30] [DPR=2] [W=390 H=844 | DESK=1] [CRF=17]
+     ENC_DIST=<a build> [CHFILE=<another chapter in its place>] [SWAP=<key>=<file>,...] [POOL=0 PRE=<JavaScript run in the chapter first: a look tried without a build>] [FPS=30] [DPR=2] [W=390 H=844 | DESK=1] [CRF=17]
      source tools/gpu/env.sh on a rented card (testlib.mjs)
    One page opened once (open.mjs; lent by the pool where one stands open, and then nothing is waited for); each film stepped by its own clock (never the wall's), drawn by the game's own drawing, the picture taken from the canvas in the frame it is drawn, and handed to ffmpeg: <out>/<film>.mp4, and <film>.json: { fps, from, n, at: [each frame's second] }.
    The film's bars, words and buttons are the page's, not the canvas's: they are not in it. A film already whole in the folder is not made again.
@@ -15,6 +15,7 @@ fs.mkdirSync(OUT, { recursive: true }); const CAP = process.env.CAP || (process.
 for (const x of ['SIGTERM', 'SIGINT', 'SIGHUP']) process.on(x, () => process.exit(143));
 const C0 = await openChapter({ log, CH, DIST, look: LOOK, shm: CAP === 'shm' }), { p, prof: PROF, asset } = C0, ev = (js) => p.evaluate((js) => window.__labEval(js), js);      // (a page of its own, or one that stood open already: open.mjs)
 log('the chapter is open:', asset, CAP, CAP === 'shm' ? ENC : '');
+if (process.env.PRE) { if (process.env.POOL !== '0') { console.log('PRE changes the page it runs in: a page of its own only (POOL=0)'); process.exit(2); } log('PRE:', String(await ev(fs.existsSync(process.env.PRE) ? fs.readFileSync(process.env.PRE, 'utf8') : process.env.PRE)).slice(0, 200)); }      // (PRE=<JavaScript, or a file of it>: run once inside the chapter before the films: a look, a number tried without a build)
 /* a film in the place of the one that stands open: the page's film goes on at its own second 43, and draws whatever film is asked, at whatever second of it */
 const FILMS = `({ at: (x, z, r) => { yaw.position.set(x, EYE, z); yaw.rotation.y = r; pitch.rotation.x = 0; yaw.updateMatrixWorld(true); }, of(k) { const S0 = new Set(), LX = new Set(['X']), LP = new Set(['P']), FM = FILMSAPI.films, A = this.at; let T;
   if (k === 'open') return [FM.open(OP55), OP55]; if (k === 'knock') { A(2.3, -24.4, 3.1); T = knockClock(S0, FM.knockLead()); return [FM.knock(T), T]; } if (k === 'knockH') { A(5.2, -26.2, 1.5); T = knockClock(new Set(['H']), FM.knockLead()); return [FM.knock(T), T]; }

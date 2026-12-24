@@ -13815,17 +13815,16 @@
       const G = isB ? [[20, 15], [17.5, 13], [15.5, 11.5], [13.5, 10], [12, 9]] : [[60, 44], [50, 37], [42, 31], [36, 27], [30, 22.5]];
       const glassE = (n) => isB ? E6(5.60, 1.52, 0.14) : [E6(6.14, 1.53, 0.12), E6(6.02, 1.545, 0.26), E6(5.90, 1.56, 0.40), E6(5.74, 1.575, 0.60), E6(5.60, 1.585, 0.76)][n];
       /* (24 Dec 2026, the same judge, of ending D at 104 s: "his face pressed against the very edge he looks at", and of 88 and 92 s "more mildly". The room ahead of a face is 9.5 cm wherever the lens stands, and at the
-         fifth picture's nearness that is a quarter of a phone's: his face, two thirds of the width, was pushed against its side) The two nearest have him in the MIDDLE, his eyes on the upper third */
+         fifth picture's nearness that is a quarter of a phone's: his face, two thirds of the width, was pushed against its side) The fourth picture has him in the MIDDLE, his eyes on the upper third (it won); the fifth, tried the same way in build 192, slid until the picture's edge cut his far eye, and is as it was */
       const hisN = (up, dx = 0, dz = 0) => Object.assign(() => { const q = headAt('zavier')(); return [q[0] + dx, q[1] + up, q[2] + dz]; }, { who: 'zavier' });
-      const fromGlass = (t0, t1, n) => n > 2 && !isB ? shot(t0, t1, 'glass' + n, glassE(n), (n === 3 ? hisN(-0.072, -0.009, 0.008) : hisN(-0.040, 0.009, -0.008)), G[n], glassE(n), (n === 3 ? hisN(-0.060, -0.009, 0.008) : hisN(-0.034, 0.009, -0.008)), [G[n][0] * 0.88, G[n][1] * 0.88], {}) : shot(t0, t1, 'glass' + n, glassE(n), hisF, G[n], glassE(n), hisC, [G[n][0] * 0.88, G[n][1] * 0.88], {});
+      const fromGlass = (t0, t1, n) => n === 3 && !isB ? shot(t0, t1, 'glass' + n, glassE(n), hisN(-0.072, -0.009, 0.008), G[n], glassE(n), hisN(-0.060, -0.009, 0.008), [G[n][0] * 0.88, G[n][1] * 0.88], {}) : shot(t0, t1, 'glass' + n, glassE(n), hisF, G[n], glassE(n), hisC, [G[n][0] * 0.88, G[n][1] * 0.88], {});
       /* his own reflection speaking, himself at the picture's edge (B: the two of them at the door, from the room) */
       const own = (t0, t1, far) => isB ? shot(t0, t1, 'own', E6(2.62, 1.30, 1.80), E6(1.05, 1.35, 3.12), [56, 40], E6(2.56, 1.30, 1.84), E6(1.05, 1.36, 3.12), [55, 39], { focus: { blur: 3.2 }, rack: [[-9, headAt('zavier')], [t0 + 2.2, headAt('cheryl')], [t0 + 4.2, headAt('zavier')]] })
         : shot(t0, t1, 'own', E6(far ? 6.22 : 6.40, 1.55, far ? 1.05 : 2.20), E6(5.60, 1.55, 0.02), [far ? 36 : 31, far ? 33 : 35], E6(far ? 6.12 : 6.34, 1.55, far ? 0.90 : 2.02), E6(5.62, 1.55, 0.02), [far ? 33 : 28, far ? 28.5 : 32], { focus: false, p: [null, E6(5.0, 1.48, -1.45), null, E6(5.0, 1.50, -1.45)] });      // (a phone: aimed at him in the glass, as deep behind it as he stands before it; at the glass's middle he was a small figure at its edge)
       const prof = (t0, t1, near) => isB ? shot(t0, t1, 'prof', E6(near ? 0.98 : 0.84, 1.53, near ? 2.36 : 2.16), hisF, [near ? 41 : 45, near ? 31 : 34], E6(near ? 1.03 : 0.88, 1.53, near ? 2.42 : 2.22), hisF, [near ? 37 : 42, near ? 28 : 32], {})
         : shot(t0, t1, 'prof', E6(near ? 4.10 : 3.72, 1.53, near ? 1.18 : 1.02), hisF, [near ? 34 : 42, near ? 25 : 31], E6(near ? 4.18 : 3.86, 1.53, near ? 1.20 : 1.06), hisF, [near ? 30 : 38, near ? 22.5 : 28.5], k === 'C' && !near ? { tight: [1, 0.96] } : {});      // (C: she stands at his shoulder, in a desktop's picture with him)
-      /* (24 Dec 2026, the same judge, of ending A at 98 s, the room from its high corner between his last two answers: "his last close-up; and the mirror there is seen from above like furniture, a red bag the strongest thing in the
-         frame") As it presses hardest nobody looks down on the room: his face from the other side, the dark of the room behind it */
-      const near6 = (t0, t1) => shot(t0, t1, 'near6', E6(5.95, 1.55, 1.62), hisN(-0.050, 0, -0.018), [35, 26], E6(5.92, 1.55, 1.60), hisN(-0.045, 0, -0.018), [33.5, 25], { go: 1 });
+      /* (24 Dec 2026: between his last two answers his profile from the window's side was tried in the place of the room from its high corner, build 192, and lost to it three times of three before a judge who did not know which was new:
+         "it opens on him whole, from behind, standing before the mirror in the lamplit room, so place and danger are clear at once") */
       const high = (t0, t1) => isB ? shot(t0, t1, 'high', E6(5.9, 2.40, 3.4), E6(1.6, 0.95, 3.05), [40, 30], E6(5.7, 2.38, 3.38), E6(1.6, 0.96, 3.05), [38, 28.5], { focus: false }) : alone(t0, t1);
       const small = (t0, t1) => isB ? shot(t0, t1, 'small', E6(5.55, 0.42, 3.45), E6(1.4, 1.10, 3.05), [44, 32], E6(5.55, 0.42, 3.45), E6(1.4, 1.10, 3.05), [43.5, 31.6], { focus: false })
         : shot(t0, t1, 'small', E6(2.55, 0.40, 3.55), E6(5.0, 1.22, 1.35), [62, 46], E6(2.57, 0.40, 3.53), E6(5.0, 1.22, 1.35), [61, 45.5], { focus: false });
@@ -13839,7 +13838,7 @@
       /* DON'T MOVE, his own eyes; the second only where he moved: else the voice speaks to it and he is seen (taken out of the film's keys the moment he moves: onFrame) */
       povGlass(T.zv55l3 - 0.3, T.a6 - 0.9, OWN, { pushT: T.a6 - 0.9 });
       const DM2 = k === 'C' ? [] : (() => { const n0 = keys.length; fromGlass(T.dm2 + 0.3, T.dm2 + 4.4, 3); const q = keys.splice(n0); q.push(held(T.dm2 + 4.4, OWN, { cut: true })); return q; })();
-      povGlass(T.a6 - 0.9, T.a6 + 0.45, OWN); (isB ? high : near6)(T.a6 + 0.45, T.a7 - 0.9);
+      povGlass(T.a6 - 0.9, T.a6 + 0.45, OWN); high(T.a6 + 0.45, T.a7 - 0.9);
       povGlass(T.a7 - 0.9, T.a7 + 0.45, OWN); { const qz = T.quiet - 0.1; if (qz - T.a7 > 6.4) { fromGlass(T.a7 + 0.45, T.a7 + 3.6, 4); own(T.a7 + 3.6, qz, true); } else fromGlass(T.a7 + 0.45, qz, 4); }   // (the seventh, his face at its nearest, until the quiet)
       /* THE QUIET: the room, and how small he is in it; then his face, his own again */
       small(T.quiet - 0.1, T.zv55q1 + 3.9);
