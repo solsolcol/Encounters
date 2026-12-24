@@ -3712,7 +3712,7 @@
  {
   "key": "p55cheryl",
   "file": "assets/p55cheryl.glb",
-  "bytes": 2562568,
+  "bytes": 2586272,
   "rig": "meshy",
   "joints": 24,
   "fingers": false,
@@ -3725,12 +3725,6 @@
     "secs": 0.03,
     "kind": "other",
     "note": ""
-   },
-   {
-    "take": "Walking",
-    "secs": 1.07,
-    "kind": "walk",
-    "note": "The library walk on her rig: 1.35 m/s, loop 0.033 to 1.067 s, knees 12 and 9 degrees as the feet land, the left step 10 % longer. Read as robotic (R93). In no film since build 179: Quick_Walk does both her paces."
    },
    {
     "take": "Idle_3",
@@ -3830,9 +3824,15 @@
    },
    {
     "take": "Quick_Walk",
-    "secs": 3.0,
+    "secs": 4.0,
     "kind": "walk",
     "note": "HER WALK from build 179 (R207), for an easy pace (1.15 m/s; 1.0 with her case) and for a hurry (1.75). Meshy's action 115 on her own rig. Even: knees 6 and 10 degrees as the feet land, both steps 29 cm, push 34.5 and 36.8, foot down 48 and 46 % of the time, feet 1.5 cm from the middle line; 1.41 m/s and 120 steps a minute as made; an exact loop (one 1.0 s stride three times over, the seam 0.0 cm). Its wrists held as in Idle_Calm (people/calm.sh)."
+   },
+   {
+    "take": "Walk_Hurry",
+    "secs": 4.0,
+    "kind": "walk",
+    "note": ""
    }
   ]
  },
@@ -4002,7 +4002,7 @@
  {
   "key": "p55zav",
   "file": "assets/p55zav.glb",
-  "bytes": 2532316,
+  "bytes": 2596960,
   "rig": "mixamo",
   "joints": 66,
   "fingers": true,
@@ -4053,15 +4053,21 @@
     "note": ""
    },
    {
-    "take": "Walking",
-    "secs": 1.03,
-    "kind": "walk",
-    "note": "1.39 m/s on the ground; started and stopped by easing (build 156: a held first frame showed as a hitch). Left against right (tools/gaitsym.mjs): knees 12 and 9 degrees as the feet land, the left step 12 % longer (39.0 against 34.7 cm), the rest within 7 %."
-   },
-   {
     "take": "Idle_3",
     "secs": 9.97,
     "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Walk_Even",
+    "secs": 4.13,
+    "kind": "walk",
+    "note": ""
+   },
+   {
+    "take": "Walk_Hurry",
+    "secs": 4.13,
+    "kind": "walk",
     "note": ""
    }
   ]

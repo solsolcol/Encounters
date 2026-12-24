@@ -12,7 +12,7 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 **EVERY WALK PASSES `node tools/gaitsym.mjs <file> <take>` BEFORE IT IS CAST** (R207, 24 Dec 2026: "I dont know why cheryl walks as though she has a limp"): its left step against its right,
 the knees as the feet land, the push, the time each foot is down. A left step unlike the right one is a limp, and no still picture shows it.
 
-112 rigged files, 589 takes. Rig families: meshy 46, mixamo 64, other 2.
+112 rigged files, 590 takes. Rig families: meshy 46, mixamo 64, other 2.
 
 ## Seated, kneeling, lying (107)
 
@@ -215,7 +215,7 @@ the knees as the feet land, the push, the time each foot is down. A left step un
 | restpose | encik2 | mixamo | 0.08 | e2c1 e2c2 e2c5 |  |
 | stand | e4dog | other | 12.00 | e4c1 e5c3 |  |
 
-## Walking and running (106)
+## Walking and running (107)
 
 | take | body (file) | rig | secs | chapters | judged |
 |---|---|---|---|---|---|
@@ -224,7 +224,7 @@ the knees as the feet land, the push, the time each foot is down. A left step un
 | Female_Walk_Pick_Put_In_Pocket | young | mixamo, no fingers | 9.58 | ch1 |  |
 | March | p54gsoldier | meshy, no fingers | 3.97 | e5c4 |  |
 | March | p54gsoldierfar | meshy, no fingers | 3.97 | e5c4 |  |
-| Quick_Walk | p55cheryl | meshy, no fingers | 3.00 | e5c5 | HER WALK from build 179 (R207), for an easy pace (1.15 m/s; 1.0 with her case) and for a hurry (1.75). Meshy's action 115 on her own rig. Even: knees 6 and 10 degrees as the feet land, both steps 29 cm, push 34.5 and 36.8, foot down 48 and 46 % of the time, feet 1.5 cm from the middle line; 1.41 m/s and 120 steps a minute as made; an exact loop (one 1.0 s stride three times over, the seam 0.0 cm). Its wrists held as in Idle_Calm (people/calm.sh). |
+| Quick_Walk | p55cheryl | meshy, no fingers | 4.00 | e5c5 | HER WALK from build 179 (R207), for an easy pace (1.15 m/s; 1.0 with her case) and for a hurry (1.75). Meshy's action 115 on her own rig. Even: knees 6 and 10 degrees as the feet land, both steps 29 cm, push 34.5 and 36.8, foot down 48 and 46 % of the time, feet 1.5 cm from the middle line; 1.41 m/s and 120 steps a minute as made; an exact loop (one 1.0 s stride three times over, the seam 0.0 cm). Its wrists held as in Idle_Calm (people/calm.sh). |
 | Run_02 | e4girl | mixamo | 0.70 | e4c3 |  |
 | Run_02 | p53desmond | meshy, no fingers | 0.70 | e5c3 |  |
 | Run_02 | p54desmond | meshy, no fingers | 0.70 | e5c4 |  |
@@ -267,7 +267,10 @@ the knees as the feet land, the push, the time each foot is down. A left step un
 | Unsteady_Walk | p5praicome | meshy, no fingers | 2.97 | e4c5 |  |
 | Unsteady_Walk | p5praiheavy | meshy, no fingers | 2.97 | e4c5 |  |
 | Unsteady_Walk | p5praihide | meshy, no fingers | 2.97 | e4c5 |  |
+| Walk_Even | p55zav | mixamo | 4.13 | e5c5 |  |
 | Walk_Fight_Forward | owner | mixamo | 1.70 | e3c3 e3c4 e3c5 e4c1 |  |
+| Walk_Hurry | p55cheryl | meshy, no fingers | 4.00 | e5c5 |  |
+| Walk_Hurry | p55zav | mixamo | 4.13 | e5c5 |  |
 | walkdance | e4dancera | mixamo | 7.97 | e4c3 |  |
 | walkdance | e4dancerb | mixamo | 7.97 | e4c3 |  |
 | Walking | admintee | mixamo | 1.04 | e2c1 e2c2 e2c5 e3c4 |  |
@@ -308,10 +311,8 @@ the knees as the feet land, the push, the time each foot is down. A left step un
 | Walking | p54ravi | mixamo | 1.03 | e5c4 |  |
 | Walking | p54rose | meshy, no fingers | 1.07 | e5c4 |  |
 | Walking | p54ryan | meshy, no fingers | 1.07 | e5c4 |  |
-| Walking | p55cheryl | meshy, no fingers | 1.07 | e5c5 | The library walk on her rig: 1.35 m/s, loop 0.033 to 1.067 s, knees 12 and 9 degrees as the feet land, the left step 10 % longer. Read as robotic (R93). In no film since build 179: Quick_Walk does both her paces. |
 | Walking | p55walkc | mixamo | 1.03 | - |  |
 | Walking | p55walkf | mixamo | 1.07 | - |  |
-| Walking | p55zav | mixamo | 1.03 | e5c5 | 1.39 m/s on the ground; started and stopped by easing (build 156: a held first frame showed as a hitch). Left against right (tools/gaitsym.mjs): knees 12 and 9 degrees as the feet land, the left step 12 % longer (39.0 against 34.7 cm), the rest within 7 %. |
 | Walking | p5collector | meshy, no fingers | 1.03 | e4c5 |  |
 | Walking | p5jun | mixamo | 1.03 | e4c5 e5c2 |  |
 | Walking | p5koh | mixamo | 1.03 | e4c5 e5c2 |  |

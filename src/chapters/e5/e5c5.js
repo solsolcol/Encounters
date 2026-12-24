@@ -8615,7 +8615,7 @@
       for (const C of [A, B]) for (let x = 0; x < 3; x++) { const e = C[x * 2 + (q[x] >= 0 ? 0 : 1)], w = Math.abs(q[x]); e.x = Math.max(e.x * 0.12, e.x - L.x * w); e.y = Math.max(e.y * 0.12, e.y - L.y * w); e.z = Math.max(e.z * 0.12, e.z - L.z * w); }
       L.multiplyScalar(PL.lamp); for (const C of [A, B]) for (const e of C) e.multiplyScalar(PL.fill);      // (what a picture asks for: a little more between the lit side and the other than a room gives by itself)
       /* (a lamp right overhead makes two black pits of anybody's eyes; what a crew does about it: it comes down to half way, on the side it leans to already, and where it leans to none on the side the film's own key stands) */
-      if (q[1] > PL.steep) { const h = Math.hypot(q[0], q[2]), w = plSS(0.1, 0.5, h), k = FLU.kd.value, kh = Math.hypot(k.x, k.z) || 1; let x = (h > 1e-3 ? q[0] / h : 0) * w + k.x / kh * (1 - w), z = (h > 1e-3 ? q[2] / h : 0) * w + k.z / kh * (1 - w); const n2 = Math.hypot(x, z) || 1, c = Math.sqrt(1 - PL.steep * PL.steep); _pld.set(x / n2 * c, PL.steep, z / n2 * c); }
+      if (q[1] > PL.steep) { const h = Math.hypot(q[0], q[2]), w = plSS(0.05, 0.7, h), k = FLU.kd.value, kh = Math.hypot(k.x, k.z) || 1; let x = (h > 1e-3 ? q[0] / h : 0) * w + k.x / kh * (1 - w), z = (h > 1e-3 ? q[2] / h : 0) * w + k.z / kh * (1 - w); const c = Math.sqrt(1 - PL.steep * PL.steep); _pld.set(x * c, PL.steep, z * c).normalize(); }      /* (right under a lamp the two sides pull against one another and the light comes from overhead: stretched back to its full length it sprang from one side of a face to the other in one picture, 24 Dec 2026) */
       U.d.value.copy(_pld); }
     /* where a place has no grid of its own: the same six sides made from what does light the person there, for the hair's shine alone (`on` stays 0: the skin and the cloth keep the stage's own lights): the cabin's light in the taxi, the stage's three elsewhere */
     let PLL = null; const _plv = new THREE.Vector3();
@@ -10511,7 +10511,7 @@
          wrist; her talk the same; the library's calm Idle hangs them straight down through her loose shirt, 7 cm inside it, the wrists bent the other way. Between the two is how a person
          stands: `Idle_Calm` and `Talk_Calm`, Idle_3 and Listening_Gesture with the arms leaned 0.45 of the way to Idle, both playing (written into her file by tools/takeblend.mjs,
          people/calm.sh): 6 to 13 degrees, her hands 2 cm from her trousers, no wrist bent more than 7, nothing inside her) */
-      cheryl: { rest: 'Rest', mix: [['Rest', 'Idle_Calm', 'Idle', 0]], walk: 'Quick_Walk', run: 'Quick_Walk', loops: { Quick_Walk: [0, 3, 0], Casual_Walk: [1.067, 3.833, 0.3], Walking: [0.0333, 1.0667, 0] }, talk: 'Talk_Calm', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', doze: 'Sit_and_Doze_Off', full: 'p55cherylh' },
+      cheryl: { rest: 'Rest', mix: [['Rest', 'Idle_Calm', 'Idle', 0], ['Talk_Stand', 'Talk_Calm', 'Idle', 0]], walk: 'Quick_Walk', run: 'Walk_Hurry', loops: { Quick_Walk: [0, 4, 0], Walk_Hurry: [0, 4, 0], Casual_Walk: [1.067, 3.833, 0.3], Tremble: [0.933, 4.467, 0.45] }, talk: 'Talk_Stand', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', doze: 'Sit_and_Doze_Off', full: 'p55cherylh' },
       /* THE NIGHT CLERK (CP3.4): a body the game has, in the hotel's uniform (people/clerk.sh); his file's own takes (Idle_3,
          seiza, prostrate, offer, sway: Meshy's, on his rig), standing behind the desk in his rest and speaking in it (no
          talking gesture: P.stillTalk); his near body at every distance (`skins` empty: the desk's shot is 1.75 m) */
@@ -10532,7 +10532,7 @@
          Walking and the library's laid on his rig (tools/retarget.mjs same --align --hips). Seen in the films only; play is his eyes.
          (23 Dec 2026: that fight's fingers came with its two takes, a hand hooked at the knuckles as he walks and a finger bent 20 degrees sideways as he stands: both takes leave his fingers as
          he was modelled now, together and a little bent, and his wrists as he stands: people/calm.sh) */
-      zavier: { rest: 'Rest', mix: [['Rest', 'Idle_3', 'Idle', 0]], walk: 'Walking', talk: 'Rest', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', look: 'Long_Breathe_and_Look_Around', full: 'p55zavh' }
+      zavier: { rest: 'Rest', mix: [['Rest', 'Idle_3', 'Idle', 0]], walk: 'Walk_Even', run: 'Walk_Hurry', loops: { Walk_Even: [0, 4.1333, 0], Walk_Hurry: [0, 4.1333, 0] }, talk: 'Rest', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', look: 'Long_Breathe_and_Look_Around', full: 'p55zavh' }
     };
     function castOne(name, key, st) {
       const S0 = st || { x: 0, z: 0, ry: 0 }, T = TAKES[name];
@@ -12226,9 +12226,9 @@
         root: (() => { const h = B.find(b => /hips$/i.test(b.name)), r = h && h.parent && h.parent.parent; return r && r !== P.group ? r : null; })(), rS: new THREE.Vector3(), rD: new THREE.Vector3(), rO: new THREE.Vector3() };
     }
     function blendBack(P) {
-      const E = P && P.eb; if (!E || !E.on) return; lookBack(P);
+      const E = P && P.eb; if (!E || !E.on) { feetBack(P); return; } lookBack(P);
       for (let i = 0; i < E.B.length; i++) E.B[i].quaternion.copy(E.S[i]);
-      if (E.hips) E.hips.position.copy(E.hS); if (E.root) E.root.position.copy(E.rS); P.group.position.copy(E.gS); P.group.rotation.y = E.yS; E.on = false;
+      if (E.hips) E.hips.position.copy(E.hS); if (E.root) E.root.position.copy(E.rS); P.group.position.copy(E.gS); P.group.rotation.y = E.yS; E.on = false; feetBack(P);
     }
     const FASTTAKE = /^(Step_Back|Shot_and_Slow_Fall_Backward)$/;
     function easePeople(dt, film, t, cut = false) {
@@ -12462,28 +12462,92 @@
        that stays where it is, a planted toe goes back at the pace the body would go forward; the ankle, which the cast's own measure reads, rolls forward over the toe and reads
        slow: 1.20 for 1.35). Her Casual_Walk was never measured at all (the cast measures only takes named Walking) and was played as if it went 1.1 m a second: it goes 0.69,
        so over every metre her feet walked 0.63 and slid the rest. Her stroll where she strolls, her brisker walk where she hurries (over 0.98 m/s) */
-    const PACE55 = { cheryl: { Quick_Walk: 1.41, Walking: 1.35 }, zavier: { Walking: 1.39 } };
-    const VHER = 1.15, VHURRY = 1.75;                              // (m/s. R207, 24 Dec 2026: "she walks slowly. Even during the option when she say lets hurry and leave the room, she still walks slow": it was 0.92 everywhere. An easy indoor walk; and where the story hurries, a hurry. In the opening, with her case behind her, 1.0)
-    const paceOf = (P, take) => { const M = P === cast.cheryl ? PACE55.cheryl : P === cast.zavier ? PACE55.zavier : null; return (M && M[take]) || (P.pace && P.pace[take]) || 1.1; };
-    function walkP(P, pts, t0, t1, t, ryEnd, ry0, take = TAKES.cheryl.walk, rest = TAKES.cheryl.rest) {
-      if (!P) return;
-      const pr = walkProf(t, t0, t1), [x, z, hd] = alongSoft(pts, pr.u), L = lenPts(pts);
+    const PACE55 = { cheryl: { Quick_Walk: 1.41, Walk_Hurry: 1.56 }, zavier: { Walk_Even: 1.36, Walk_Hurry: 1.52 } };
+    const VHER = 1.15, VHURRY = 1.75;                              // (m/s. R207, 24 Dec 2026: "she walks slowly. Even during the option when she say lets hurry and leave the room, she still walks slow": it was 0.92 everywhere. An easy indoor walk; and where the story hurries, a hurry. In the opening, with her case behind her, 1.05)
+    const nameOf = (P) => P === cast.cheryl ? 'cheryl' : P === cast.zavier ? 'zavier' : '';
+    const paceOf = (P, take) => { const M = PACE55[nameOf(P)]; return (M && M[take]) || (P.pace && P.pace[take]) || 1.1; };
+    /* HOW A WALK BEGINS, GOES AND ENDS (R207, 24 Dec 2026, looked for in every walk of the night and not only in hers). It began in the middle of a stride, whichever the take's first picture happened to be, went by the ground alone while it was still
+       half a standing pose (the feet slid under a body that was setting off), and ended wherever the ground ran out, one foot in the air, melting into her rest. A person sets off from two feet together and stops on two feet together, in whole steps.
+       So (1) every walk begins and ends at the moment of its take when the feet pass each other under the body (GAIT55: that moment, and half a stride); (2) its steps are a whole number: a few shorter ones where the ground asks for a part of one, as
+       anybody does, the swing smaller by just as much as the steps are quicker, so the planted foot stays where it is; (3) as a body gathers speed it lengthens its step and quickens it, each by the root of the speed: together they are the speed, and
+       nothing slides; (4) faster than 1.45 m a second it is the same walk with a longer stride (Walk_Hurry); (5) a turn where someone stands is stepped, not spun: a foot for every sixty degrees or so */
+    const GAIT55 = { cheryl: { Quick_Walk: [0.183, 0.5], Walk_Hurry: [0.183, 0.5] }, zavier: { Walk_Even: [0.017, 0.51667], Walk_Hurry: [0.017, 0.51667] } };
+    function stepClock(t, t0, t1, L, pace, G, ta = 0.55, td = 0.75) {
+      const D = Math.max(1e-3, t1 - t0), a = Math.min(ta, D * 0.35), d = Math.min(td, D * 0.4), V = L / (D - a / 2 - d / 2), x = Math.min(D, Math.max(0, t - t0)), A = 2 * a / 3, C = D - a - d, E = 2 * d / 3;
+      const F = x < a ? A * Math.pow(x / a, 1.5) : x > D - d ? A + C + E * (1 - Math.pow((D - x) / d, 1.5)) : A + x - a, S = (A + C + E) * V / pace, n = G ? Math.max(1, Math.ceil(S / G[1] - 0.12)) : 0, s = G ? n * G[1] / S : 1;
+      const v = x < a ? x / a : x > D - d ? (D - x) / d : 1; return { ph: (G ? G[0] : 0) + s * F * V / pace, w: Math.min(1, 1 / s) * Math.sqrt(v) * smo(c01(v / 0.35)), n };
+    }
+    const TSTEP = 0.36, turnSteps = (a) => Math.abs(a) < 0.25 ? 0 : Math.max(1, Math.round(Math.abs(a) / 1.05));
+    /* a walk as a function of the film's clock alone: where the body is, which way it faces, which moment of the take and how much of it. `lead`: how long before the first step the turn to the way may begin (a film that asks for the walk from
+       before `t0` on gives it; one that stands them there itself till then cannot) */
+    function walkOf(P, pts, t0, t1, ryEnd, ry0, take, lead) {
+      const L = lenPts(pts), h0 = alongSoft(pts, 0.001)[2], h1 = alongSoft(pts, 0.999)[2], a0 = ry0 != null ? angTo(ry0, h0) : 0, a1 = ryEnd != null ? angTo(h1, ryEnd) : 0;
+      /* (a turn takes what a body takes to turn that far, about 115 degrees a second, never a fixed half second: at her door she spun round at 440) */
+      const Ts = Math.max(0.5, Math.abs(a0) / 2), Te = Math.max(0.6, Math.abs(a1) / 2), ld = Math.abs(a0) > 1 ? Math.min(lead, Math.max(0, Ts - 0.35)) : 0, tb = t0 - ld, GG = GAIT55[nameOf(P)];
+      if (L / Math.max(0.2, t1 - t0 - 0.65) > 1.45 && GG && GG.Walk_Hurry && P.acts && P.acts.Walk_Hurry) take = 'Walk_Hurry';
+      const G = GG && P.acts && P.acts[take] ? GG[take] : null, pace = paceOf(P, take), n0 = G && ld > 0 ? Math.max(1, Math.min(turnSteps(a0), Math.floor((ld + 0.3) / 0.4))) : 0, n1 = G ? Math.min(turnSteps(a1), Math.max(1, Math.floor(Te / 0.36))) : 0, n = stepClock(t0, t0, t1, L, pace, G).n;
+      const step = (t) => { const c = stepClock(t, t0, t1, L, pace, G); if (!G) return c; let w = c.w, ph = c.ph;
+        if (n0) { const u = c01((t - tb) / (ld + 0.3)); ph += n0 * G[1] * (smo(u) - 1); w = 1 - (1 - w) * (1 - TSTEP * Math.sin(Math.PI * u)); } if (n1 && t > t1) { const u = c01((t - t1) / Te); ph += n1 * G[1] * smo(u); w = 1 - (1 - w) * (1 - TSTEP * Math.sin(Math.PI * u)); } return { ph, w }; };
+      const at = (t) => { const [x, z, hd] = alongSoft(pts, walkProf(t, t0, t1).u); return { x, z, ry: t <= tb ? (ry0 != null ? ry0 : hd) : t >= t1 ? hd + (ryEnd != null ? angTo(hd, ryEnd) : 0) * smo(c01((t - t1) / Te)) : ry0 != null && t < tb + Ts ? ry0 + angTo(ry0, hd) * smo(c01((t - tb) / Ts)) : hd }; };
+      return { take, G, pace, tb, te: t1 + Te, n0, N: n0 + n + n1, step, at };
+    }
+    /* THE FEET STAY WHERE THEY ARE PUT DOWN (R207). A take planted on its own pace holds its feet in the middle of a walk (under 2 cm); as a walk begins, ends or turns, the body speeds up, slows and comes round over feet that were made for an even pace, and
+       they slid 5 to 30 cm. So a walk has its footprints: where each foot stands before it, under the body at the middle of each of its steps, and where it stands at the end; between two prints the foot goes as the take's own foot goes (`q`, how much
+       of its way to the next print it has done at each moment of a stride, read once from the body itself), lifted as the pose lifts it and a little more where the steps are small; the leg is laid to it (armTo) and the foot keeps the way it pointed.
+       All of it a function of the film's clock. Taken off before anything poses them again (feetBack) */
+    const _ftA = new THREE.Vector3(), _ftB = new THREE.Vector3(), _ftQ = new THREE.Quaternion(), _ftP = new THREE.Quaternion(), _ftY = new THREE.Quaternion(), _ftU = new THREE.Vector3(0, 1, 0);
+    function feetBack(P) { const F = P && P.ft; if (!F || !F.on) return; for (const r of F.R) { r.up.quaternion.copy(r.sUp); r.fore.quaternion.copy(r.sFore); r.foot.quaternion.copy(r.sFoot); } F.on = false; }
+    function feetOf(P, take, rest, G) {
+      const F = P.ft || (P.ft = { on: false, T: {}, S: {}, R: ['Left', 'Right'].map(s => { const b = (n) => slBone(P, s + n), up = b('UpLeg'), fore = b('Leg'), foot = b('Foot'); return up && fore && foot ? { up, fore, foot, sUp: new THREE.Quaternion(), sFore: new THREE.Quaternion(), sFoot: new THREE.Quaternion() } : null; }) }); if (F.R.some(r => !r)) return null;
+      const read = () => { P.group.updateWorldMatrix(true, true); return F.R.map(r => { r.foot.getWorldPosition(_ftA); P.group.worldToLocal(_ftA); return [_ftA.x, _ftA.y, _ftA.z]; }); };
+      if (!F.S[rest]) { pose(P, rest, 0, true); F.S[rest] = read(); }
+      if (!F.T[take]) { const M = 24, X = []; for (let k = 0; k <= M; k++) { pose(P, take, G[0] + 2 * G[1] * k / M, true); X.push(read()); } const st = X[0][0][1] <= X[0][1][1] ? 0 : 1, pc = paceOf(P, take) * 2 * G[1];      // (`st`: the foot that stands as the other swings by it)
+        /* (each foot from the middle of its own time on the ground: the standing one from here, the other from half a stride on) */
+        const q = [0, 1].map(i => { const o = i === st ? 0 : M / 2, f = (k) => X[(k + o) % M][i][2] + pc * k / M, a = f(0), Q = []; let m = 0; for (let k = 0; k <= M; k++) { m = Math.max(m, Math.min(1, (f(k) - a) / pc)); Q.push(m); } Q[M] = 1; return Q; });
+        F.T[take] = { st, q, off: [0, 1].map(i => { const p = X[i === st ? 0 : M / 2][i]; return [p[0], p[2]]; }) }; }
+      return F;
+    }
+    /* (all of it read once, under the curtain, as the two of them have landed: d_play.js ready) */
+    function feetWarm() { for (const P of [cast.cheryl, cast.zavier]) { if (!P || !P.ready || P.ftWarm) continue; P.ftWarm = true; const GG = GAIT55[nameOf(P)], cur = P.cur; feetBack(P);
+      for (const k in GG) if (P.acts[k]) for (const r of ['Rest', 'Tremble']) if (P.acts[r]) feetOf(P, k, r, GG[k]); if (cur && P.acts[cur]) pose(P, cur, P.acts[cur].time, true); P.filmT = null; } }
+    function feetLay(P, W, t, rest) {
+      const G = W.G, F = P.ft, T = F.T[W.take], S = F.S[rest], N = W.N, kap = (u) => (W.step(u).ph - G[0]) / G[1] + W.n0, K = kap(t), hold = smo(c01((t - W.tb) / 0.2)) * smo(c01((W.te - t) / 0.2)); if (!(hold > 0) || !(N > 0)) return;
+      const when = (k) => { if (k <= 0) return W.tb; if (k >= N) return W.te; let a = W.tb, b = W.te; for (let i = 0; i < 26; i++) { const m = (a + b) / 2; if (kap(m) < k) a = m; else b = m; } return (a + b) / 2; };
+      const print = (i, k) => { const u = when(k), B = W.at(u), w = k <= 0 || k >= N ? 0 : c01(W.step(u).w), x = lp(S[i][0], T.off[i][0], w), z = lp(S[i][2], T.off[i][1], w), c = Math.cos(B.ry), s = Math.sin(B.ry); return [B.x + x * c + z * s, B.z - x * s + z * c, B.ry]; };
+      const Q = (i, s) => { const q = T.q[i], x = c01(s) * (q.length - 1), j = Math.min(q.length - 2, Math.floor(x)); return q[j] + (q[j + 1] - q[j]) * (x - j); };
+      P.group.updateWorldMatrix(true, true); const B = W.at(t), w = W.step(t).w;
+      for (const i of [0, 1]) { const r = F.R[i], par = (W.n0 + (i === T.st ? 0 : 1)) % 2, a = Math.floor((K - par) / 2) * 2 + par, b = a + 2, first = a < 0, last = b > N; let q = Q(i, (K - a) / 2);
+        /* (the first step goes from where the foot stands, the last comes in beside the other: each half as long as a whole one, begun and ended softly; the last foot leaves only when the other has the weight) */
+        if (first && last) q = smo(c01(K / N)); else if (first) q = smo(c01(K / Math.max(0.3, b) / 0.62)); else if (last) q = smo(c01(((K - a) / Math.max(0.3, N - a) - 0.4) / 0.58)); q = c01(q);
+        const p0 = print(i, first ? 0 : a), p1 = print(i, last ? N : b), far = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), yw = p0[2] + angTo(p0[2], p1[2]) * q;
+        r.sUp.copy(r.up.quaternion); r.sFore.copy(r.fore.quaternion); r.sFoot.copy(r.foot.quaternion); r.foot.getWorldPosition(_ftA); r.foot.getWorldQuaternion(_ftQ);
+        _ftB.set(lp(_ftA.x, lp(p0[0], p1[0], q), hold), _ftA.y + (0.03 + 0.03 * Math.min(1, far / 0.3)) * 4 * q * (1 - q) * Math.max(1 - w, first || last ? 0.8 : 0) * Math.min(1, far / 0.06), lp(_ftA.z, lp(p0[1], p1[1], q), hold));
+        r.fore.getWorldPosition(_ftA); _ftA.x += Math.sin(B.ry) * 0.6; _ftA.z += Math.cos(B.ry) * 0.6; armTo({ up: r.up, fore: r.fore, hand: r.foot }, _ftB, _ftA);
+        _ftY.setFromAxisAngle(_ftU, angTo(B.ry, yw) * hold); _ftQ.premultiply(_ftY); r.foot.parent.getWorldQuaternion(_ftP); r.foot.quaternion.copy(_ftP.invert().multiply(_ftQ)); r.foot.updateWorldMatrix(false, true); }
+      F.on = true;
+    }
+    function walkP(P, pts, t0, t1, t, ryEnd, ry0, take = TAKES.cheryl.walk, rest = TAKES.cheryl.rest, lead = 0) {
+      if (!P) return; feetBack(P);
       /* (23 Dec 2026, R93 again: "cheryl's walking animations is very robotic and fast , can you make it more natural and eased?". A rule stood here that put her on the very take he had
-         complained of whenever a film's clock asked more than 0.98 m/s of her, and nine of her eleven walks after the opening did. It is gone: SHE WALKS HER OWN CASUAL WALK, at VHER or
-         less, and a film gives each walk its time. Her brisk walk is there for a moment that means it, asked for by name) */
-      let ry = hd;
-      /* (a turn takes what a body takes to turn that far, about 130 degrees a second, never a fixed half second: at her door she
-         spun round at 440) */
-      if (t <= t0) ry = ry0 != null ? ry0 : hd;
-      else if (t >= t1) { const a = ryEnd != null ? angTo(hd, ryEnd) : 0; ry = hd + a * smo(c01((t - t1) / Math.max(0.6, Math.abs(a) / 2.3))); }
-      else if (ry0 != null) { const a = angTo(ry0, hd), Ts = Math.max(0.5, Math.abs(a) / 2.3); if (t < t0 + Ts) ry = ry0 + a * smo(c01((t - t0) / Ts)); }
-      P.hidden = false; put(P, x, z, ry, 0); if (P.ready) P.group.visible = true;
-      /* (the rest she slows into is her rest as she will stand in it: its own moment of the film's clock, wrapped as a standing pose wraps it; given the bare clock it stood at its last
-         frame, and her hands went 5 cm in the frame she stopped) */
-      const pace = paceOf(P, take), dR = P.acts && P.acts[rest] ? P.acts[rest].getClip().duration : 1;
-      const tr = t + (Number.isFinite(P.rOff) ? P.rOff : 0);
-      if (P.acts && P.acts[take] && P.acts[rest] && pr.v > 0.001) pose(P, take, (L * pr.u) / pace, true, rest, 1 - pr.v, ((tr % dR) + dR) % dR);
+         complained of whenever a film's clock asked more than 0.98 m/s of her, and nine of her eleven walks after the opening did. It is gone: every film gives each walk its time) */
+      stepPose(P, walkOf(P, pts, t0, t1, ryEnd, ry0, take, lead), t, rest, t + (Number.isFinite(P.rOff) ? P.rOff : 0));
+    }
+    /* one moment of a walk, or of a turn on the spot, laid on a body: its place and heading, so much of the take, its feet on their prints. (The rest it slows into is its rest as it will stand in it: its own moment of the film's clock, wrapped as a
+       standing pose wraps it; given the bare clock it stood at its last frame, and her hands went 5 cm in the frame she stopped) */
+    function stepPose(P, W, t, rest, tr) {
+      const B = W.at(t), { ph, w } = W.step(t), dR = P.acts && P.acts[rest] ? P.acts[rest].getClip().duration : 1, legs = W.G && P.ready && t > W.tb && t < W.te && P.acts[rest] ? feetOf(P, W.take, rest, W.G) : null;
+      P.hidden = false; put(P, B.x, B.z, B.ry, 0); if (P.ready) P.group.visible = true;
+      if (P.acts && P.acts[W.take] && P.acts[rest] && w > 0.001) pose(P, W.take, ph, true, rest, 1 - w, ((tr % dR) + dR) % dR);
       else if (P.acts && P.acts[rest]) pose(P, rest, tr, true);
+      if (legs) feetLay(P, W, t, rest);
+    }
+    /* A TURN WHERE SOMEONE STANDS, with no walk in it (she comes round to the noise at his door, he to the way out of her room): stood through it they went round like something on a turntable, their feet with them. Stepped, as the turns a walk begins
+       and ends with; before it and after it the plain stand. `from` and `to`: where it is made, and where it ends if it shifts a little; `tt`: the moment of the rest it stands in */
+    function turnF(P, from, to, ra, rb, t0, secs, t, tt, take = null) {
+      if (!P) return; const a = angTo(ra, rb), b = to || from, K = (q) => smo(c01((q - t0) / secs)), M = GAIT55[nameOf(P)], tk = P === cast.zavier ? TAKES.zavier.walk : TAKES.cheryl.walk, rest = take || (P.rest && P.rest.take) || 'Rest', n = turnSteps(a);
+      if (t <= t0 || t >= t0 + secs || !n || !M || !P.ready || !P.acts || !P.acts[tk] || !P.acts[rest]) { const k = K(t); standF(P, lp(from[0], b[0], k), lp(from[1], b[1], k), ra + a * k, tt, take); return; }
+      feetBack(P); seatLiftOff(P); if (!take) P.rOff = tt - FT55; const G = M[tk];
+      stepPose(P, { take: tk, G, tb: t0, te: t0 + secs, n0: 0, N: n, at: (q) => { const k = K(q); return { x: lp(from[0], b[0], k), z: lp(from[1], b[1], k), ry: ra + a * k }; }, step: (q) => { const u = c01((q - t0) / secs); return { ph: G[0] + n * G[1] * smo(u), w: TSTEP * Math.sin(Math.PI * u) }; } }, t, rest, tt);
     }
     /* HIS EYES WALKED along `pts` from t0 to t1, for a film key (an eye or an aim may be a function: f1v): FT55 is the film's
        moment, set by each film's frame before its keys are read. The walker's bob is laid after the track by walkBob, from
@@ -12634,7 +12698,7 @@
          the ninth floor. At the desk he checks in while she waits behind; then she steps up to the counter, 1.7 m along from him, for her own room; in the lift he stands at the doors,
          she at the back. `walkA`: each on their own way, from their own moment */
       const HER = TAKES.cheryl.talk, walkZ = TAKES.zavier.walk, restZ = TAKES.zavier.rest;
-      const VZ = 1.08, VH = 1.0;                                                  // (his walk a calm one, hers a tired stroll with a case behind her: she falls a little further back all the way)
+      const VZ = 1.15, VH = 1.05;                                                  // (his walk a calm one, hers a tired stroll with a case behind her: she falls a little further back all the way)
       const walkA = (P, way, t0, v, t, ry0, ryE) => { if (P === cast.zavier) walkP(P, way, t0, t0 + walkSecs(way, v), t, ryE, ry0, walkZ, restZ); else walkP(P, way, t0, t0 + walkSecs(way, v), t, ryE, ry0); };
       const ZO = [[LOB.x + 0.40, PO + 3.1], [LOB.x + 0.30, PO + 1.0], [LOB.x + 0.28, PO - 1.8]], HO = [[LOB.x - 1.15, PO + 3.75], [LOB.x - 0.35, PO + 1.4], [LOB.x - 0.25, PO - 1.8]], zo0 = T.out + 0.7, ho0 = T.out + 1.9;
       const DSK = { z: [HER_DESK.x + 0.02, LOB.z - 2.62], w: [LOB.x - 2.05, LOB.z - 3.75], h: [HER_DESK.x, LOB.z - 4.32] }, CASEW = [DSK.w[0] + 0.46, DSK.w[1] - 0.34];
@@ -12899,7 +12963,7 @@
        hand read inside the bed. And its turn: one corner of 95 degrees a metre into the walk, taken in 0.4 s on top of the about-face he began it with, 240 degrees in a second and a
        half, a pirouette at 290 degrees a second) ROUND THE BED'S FOOT IN AN ARC, 0.4 m off its corner and more: from where he stands at the glass (ZARC6, from HIM6) and from
        where his eyes are for the question (ZARC6A, from WORLD_AT.ask); the same arcs walked the other way to come back */
-    const ZARC6 = [[R6.X(4.80), R6.Z(2.15)], [R6.X(4.55), R6.Z(2.55)], [R6.X(4.10), R6.Z(2.70)]], ZARC6A = [[R6.X(4.93), R6.Z(2.05)], [R6.X(4.63), R6.Z(2.50)], [R6.X(4.13), R6.Z(2.70)]];
+    const ZARC6 = [[R6.X(4.86), R6.Z(2.17)], [R6.X(4.63), R6.Z(2.62)], [R6.X(4.12), R6.Z(2.78)]], ZARC6A = [[R6.X(4.98), R6.Z(2.08)], [R6.X(4.70), R6.Z(2.57)], [R6.X(4.15), R6.Z(2.78)]];
     /* THE SECOND: over her shoulder, his answer; her face as she takes it; and the blow, seen from beside her door, both their heads coming round to it. "Come and listen for yourself." is said with
        her back to him, her eyes on her own door; the two of them come down the corridor toward it, and into her room, seen from her window: the empty room they come into. Play takes it just inside her door */
     function picKnockB(T) {
@@ -12907,12 +12971,12 @@
       const ans = Number.isFinite(T.zv55k3) ? 'zv55k3' : 'zv55k2', rep = Number.isFinite(T.ch55k4) ? 'ch55k4' : 'ch55k3';
       const BC = [HX - 0.52, 1.52, HZ - 0.55], TZ = headAt('zavier', -0.10), blow = T.turn - 0.37, in6 = T.follow + 2.5;
       /* (corners a walker takes: out of the doorway, down the corridor, in at her door's middle, past the bed's foot) */
-      const HERK = [[HX, HZ], [FL9.x + 0.16, dz - 2.4], [FL9.x + 0.22, dz6 + 1.0], [FL9.x + 0.55, dz6 + 0.1]], HISK = [[KNK.z.x, KNK.z.z], [FL9.x + 0.30, dz - 0.5], [FL9.x - 0.22, dz - 2.6], [FL9.x - 0.15, dz6 + 1.0], [FL9.x + 0.5, dz6 + 0.1]];
+      const HERK = [[HX, HZ], [FL9.x + 0.16, dz - 2.4], [FL9.x + 0.22, dz6 + 1.0], [FL9.x + 0.55, dz6 + 0.1]], HISK = [[KNK.z.x - 0.10, KNK.z.z], [FL9.x + 0.30, dz - 0.5], [FL9.x - 0.22, dz - 2.6], [FL9.x - 0.15, dz6 + 1.0], [FL9.x + 0.5, dz6 + 0.1]];
       /* (R118, 22 Dec 2026: "When cheryl exits the room, she clips into her room's cupboard") THE WAY THROUGH HER ROOM'S ENTRY. The wardrobe's front stands 3.46 m from the shared
          wall from 0.9 to 2.0 m in, the bathroom's wall 1.95 m from it, the door's middle 3.34: every way in and out went 0.3 m or less from the wardrobe's front, a body's own half
          width, her arm through its doors. Now round its corner half a metre off and down the entry's middle (ENTRY6) */
       const HERI = [[FL9.x + 0.30, dz6 + 0.25], [R6.X(0.5), dz6 + 0.02], [R6.X(1.2), R6.Z(2.98)], [R6.X(2.2), R6.Z(2.80)], [R6.X(4.7), R6.Z(2.75)], [HS.cheryl.x, HS.cheryl.z]], HISI = [[FL9.x - 0.05, dz6 + 2.2], [FL9.x + 0.55, dz6 + 0.08], [R6.X(0.6), dz6 + 0.02], [R6.X(1.05), R6.Z(2.98)]];
-      const h0 = T.follow - 0.1, hv = 1.15, h6 = in6 - 1.2;                    // (his walk's pace; `h6`: she is coming through her door as the picture finds the empty room, and has the length of it to cross at her own pace, R93)
+      const h0 = T.follow - 0.1, hv = 1.3, vh6 = 1.35, h6 = in6 - 1.2;                    // (his walk's pace; `h6`: she is coming through her door as the picture finds the empty room, and has the length of it to cross at her own pace, R93)
       const keys = [].concat(
         SH(0, T[rep] - 0.15, 'toHim', BC, TZ, [42, 35], [BC[0] + 0.14, BC[1], BC[2] + 0.11], TZ, [39, 32], {}),
         SH(T[rep] - 0.15, blow, 'close', [FL9.x + 0.90, 1.50, dz - 0.36], headAt('cheryl', -0.03), [40, 31], [FL9.x + 0.76, 1.49, dz - 0.35], headAt('cheryl', -0.03), [37, 28.5], {}),
@@ -12931,11 +12995,11 @@
         WORLD.doorOpen(9, 914, 1);
         WORLD.doorOpen(9, 916, 1);
         const tn = smo(c01((t - T.turn + 0.22) / 0.75));
-        if (t < h0) standF(C, HX, HZ, D.cheryl.ry + angTo(D.cheryl.ry, Math.PI - 0.12) * tn, t, null);
-        else if (t < in6) walkP(C, HERK, h0, h0 + walkSecs(HERK, VHER), t, null, Math.PI - 0.12);
-        else walkP(C, HERI, h6, h6 + walkSecs(HERI, VHER), t, HS.cheryl.ry, null);
+        if (t < h0) turnF(C, [HX, HZ], null, D.cheryl.ry, Math.PI - 0.12, T.turn - 0.22, 0.75, t, t);
+        else if (t < in6) walkP(C, HERK, h0, h0 + walkSecs(HERK, vh6), t, null, Math.PI - 0.12);
+        else walkP(C, HERI, h6, h6 + walkSecs(HERI, vh6), t, HS.cheryl.ry, null);
         const z0 = T.follow + 1.6, zr = KNK.ry - 0.5 * tn;      // (R115 everywhere: he set off 0.45 s after her and walked 0.84 to 1.12 m from her; now two metres behind)
-        if (t < z0) standF(Z, KNK.z.x - 0.10 * tn, KNK.z.z, zr, t + 1.7, null);
+        if (t < z0) turnF(Z, [KNK.z.x, KNK.z.z], [KNK.z.x - 0.10, KNK.z.z], KNK.ry, KNK.ry - 0.5, T.turn - 0.22, 0.75, t, t + 1.7);
         else if (t < in6) walkP(Z, HISK, z0, z0 + walkSecs(HISK, hv), t, null, zr, TAKES.zavier.walk, TAKES.zavier.rest);
         else walkP(Z, HISI, in6 + 0.6, in6 + 0.6 + walkSecs(HISI, hv), t, null, null, TAKES.zavier.walk, TAKES.zavier.rest);
         for (const P of [C, Z]) if (P) P.force = t < T.follow ? 0 : null;
@@ -13355,10 +13419,10 @@
         fallBlur(missed ? (t < FALL_LEFT() + 0.16 ? 1 : 0) : (t < 0.4 ? 0.6 : 0), missed ? 0.55 : 0.6);
         if (missed && there) landAt(t, ryG);
         /* (held: she is still coming up as this film takes over, on the very next frame of the same picture, and turns from his hand to his face as she finds her feet) */
-        else if (there) { const T1 = FALL55.T, d1 = T1 && FALL55.res === true && FALL55.at !== null ? T1.end + t - FALL55.at : LIFTS, ryA = toward(HER_TRIP, { x: WORLD_AT.ask.x, z: WORLD_AT.ask.z }), tn = angDiff(ryA, ryHim) * smo(c01((t - 0.1) / 1.2));
+        else if (there) { const T1 = FALL55.T, d1 = T1 && FALL55.res === true && FALL55.at !== null ? T1.end + t - FALL55.at : LIFTS, ryA = toward(HER_TRIP, { x: WORLD_AT.ask.x, z: WORLD_AT.ask.z }), tH = angDiff(ryA, ryHim), tn = tH * smo(c01((t - 0.1) / 1.2));
           if (d1 < LIFTS) { fallAt(T1.end - T1.trip + t, ryG, T1.end + t); C.group.rotation.y += tn; }
-          else standF(C, HER_TRIP.x, HER_TRIP.z, ryA + tn, t < T.ch55m2 + 1.15 ? d1 : t, t >= T.ch55m2 + 1.15 && t < T.zv55m6 - 0.15 ? 'Tremble' : null); }
-        else standF(C, HB.x, HB.z, t < T.face - 0.6 ? toward(HB, { x: MA[0], z: MA[2] }) : HER_ASK.ry, t);
+          else turnF(C, [HER_TRIP.x, HER_TRIP.z], null, ryA, ryA + tH, 0.1, 1.2, t, t < T.ch55m2 + 1.15 ? d1 : t, t >= T.ch55m2 + 1.15 && t < T.zv55m6 - 0.15 ? 'Tremble' : null); }
+        else turnF(C, [HB.x, HB.z], null, toward(HB, { x: MA[0], z: MA[2] }), HER_ASK.ry, T.face - 0.7, 0.9, t, t);
         if (C) C.force = 0;
         if (inn) { hideF(Z); F1.eyesOn = null; for (const P of [C, Z]) if (P) P.faceGaze = null; }
         else { standF(Z, HIM6.x, HIM6.z, there ? ryZH : ryZG, t + 1.7); if (Z) Z.force = 0; if (!(missed && there)) eyesF('cheryl', LKH, PT, t); eyesF('zavier', LKZ, PT, t); }
@@ -13427,7 +13491,8 @@
          the rest of the ending: build 158's phone pictures of the corridor found her standing square to the lens for a second with her arms held out from her sides, her rest pose) */
       const SC = k === 'D' ? { x: FL9.x - 0.35, z: dz6 + 1.45 } : { x: FL9.x - 0.62, z: dz6 + 0.12 };
       const INW = [OUT[1], ENTRY6.wait], OUTW = [OUT[1], ENTRY6.wait, OUTS, k === 'A' ? [SC.x, SC.z] : OUTC]; let tIn = 0, tGo = 0, cutGo = 0, shut0 = 0, shut1 = 0;
-      const herOut = (t0) => { cutGo = t0; her0 = t0 - 0.5; tIn = her0 + lenPts(INW) / VHER + 0.275; tGo = tIn; her1 = her0 + walkSecs(OUTW, VHER); door0 = tIn - 0.9; door1 = her1 + 0.1; shut0 = door0 - 0.2; shut1 = her1 + 1.1; };
+      const VOUT = k === 'A' ? 1.3 : VHER;      // (R207: in A she is sent out of the room by a man who is frightened, and goes; in D she is only told good night)
+      const herOut = (t0) => { cutGo = t0; her0 = t0 - 0.5; tIn = her0 + lenPts(INW) / VOUT + 0.275; tGo = tIn; her1 = her0 + walkSecs(OUTW, VOUT); door0 = tIn - 0.9; door1 = her1 + 0.1; shut0 = door0 - 0.2; shut1 = her1 + 1.1; };
       /* (build 158: the picture comes out here BEFORE her door opens, so a phone's narrow picture begins on the door itself, which stood at its very right edge, and goes with
          her as she comes out and crosses to the far wall) */
       /* (a phone's aim, a function of the film's clock: ON HER DOOR until she is nearly through it, then WITH HER, a little ahead of her while she walks, to where she stops. Two
@@ -13447,7 +13512,7 @@
         her0 = T.ch55a2 + 1.2;
         /* (R115 and tools/filmcheck, 22 Dec 2026: he followed her 0.6 s behind and stopped 0.29 m from where she stood waiting for the door, the two bodies in one another; the check
            never ran an ending with the ledger's P. He sets off 1.6 s after her and stops 1.3 m short of her) */
-        if (P) { const HD = [[HIM6.x, HIM6.z], ...ZARC6, [R6.X(2.45), R6.Z(2.70)]]; zw = [HD, her0 + 2.9, T.door + 1.5]; her1 = T.door + 0.75 + walkSecs([ENTRY6.wait, OUTS, OUTC], VHER); door0 = T.door - 0.05; door1 = T.door + 3.5;
+        if (P) { const HD = [[HIM6.x, HIM6.z], ...ZARC6, [R6.X(2.45), R6.Z(2.70)]]; zw = [HD, her0 + 2.9, T.door + 1.5]; her1 = T.door + 0.75 + walkSecs([ENTRY6.wait, OUTS, OUTC], VOUT); door0 = T.door - 0.05; door1 = T.door + 3.5;
           leaves(T.ch55a2 + 1.5, T.door - 1.0); POVS.push([T.door - 1.0, T.door + 2.4]);      // (R93: she goes out at her own pace, 1.6 m/s before; his eyes stay on the door until she is through it; and he is on his way back as the picture leaves them, so a phone's narrow one does not stand empty)
           /* (build 158: his eyes' shot stands WHERE HE STOPS, the last point of his way. It read `HD[2]`, which was that point until build 156 gave his way two more to go round the
              bed's corner by: the shot was then taken from two metres behind him, a slip seen in build 156's own phone pictures) */
@@ -13590,7 +13655,7 @@
         keys.push(...SH(T.after, tu0, 'after', eyeC(1.44, 0.58, 0.80), ASL, [34, 28], eyeC(1.26, 0.50, 0.78), ASL, [33, 26], { focus: false }),
                   ...SH(tu0, Math.max(T.end, tu1 + 0.1), 'dawn', eyeC(-1.00, 0.62, 1.42), TOD, [56, 44], eyeC(-0.92, 0.54, 1.45), [TOD[0], 1.48, TOD[2]], [53, 42], { focus: false })); }
       const zD = R12.P.z + doorZ(R12.bi, 12), E12 = (e, y, n) => [R12.X(e), y, R12.Z(n)], /* (22 Dec 2026, tools/filmcheck: his way in turned aside as soon as he was through the door, across the outer hand's width of its open leaf, which lies along the passage wall 0.93 m into the room: his side went through it for half a second, in A and in B. Straight on down the middle of the doorway until he is past it, then aside) */
-      IN12 = [[R12.X(-0.62), zD], [R12.X(0.55), zD], [R12.X(1.25), zD - 0.30], [R12.X(2.2), R12.Z(2.86)], [R12.X(2.55), R12.Z(2.82)], [R12.X(4.1), R12.Z(2.70)], [R12.X(5.55), R12.Z(2.05)]], /* (between the open leaf on one side and the wardrobe's end on the other: 0.54 m of passage, down its middle) */ w12 = T.after + 1.25, e12 = w12 + walkSecs(IN12, 1.15), ryWin = toward({ x: R12.X(5.55), z: R12.Z(2.05) }, { x: R12.X(7.4), z: R12.Z(1.95) });
+      IN12 = [[R12.X(-0.62), zD], [R12.X(0.55), zD], [R12.X(1.25), zD - 0.30], [R12.X(2.2), R12.Z(2.86)], [R12.X(2.55), R12.Z(2.82)], [R12.X(4.1), R12.Z(2.70)], [R12.X(5.55), R12.Z(2.05)]], /* (between the open leaf on one side and the wardrobe's end on the other: 0.54 m of passage, down its middle) */ w12 = T.after + 1.25, e12 = w12 + walkSecs(IN12, 1.2), ryWin = toward({ x: R12.X(5.55), z: R12.Z(2.05) }, { x: R12.X(7.4), z: R12.Z(1.95) });
       if (k === 'A' || isB) {
         const M1 = isB ? T.zv55b3 : T.ch55a6, WALL12 = E12(3.6, 1.28, 0.0);
         /* the door of the new room, from inside it, dark: the corridor's light, and him in it */
@@ -13697,12 +13762,12 @@
       const heardDoor = {};
       const doorAt = (key, t, at, name, vol, pan) => { if (!heardDoor[key] && Number.isFinite(at) && t >= at && t < at + 1.2) { heardDoor[key] = true; sfx55(name, vol, pan); } };
       /* ---------------------------------------------------------------- WHERE THEY ARE AND WHERE THEY LOOK */
-      const PT = { ch: headAt('cheryl'), zv: headAt('zavier'), glass: () => [MA[0] - 0.2, 1.54, MA[2]], in: () => [R6.X(5.7), 1.56, R6.Z(-0.7)], door: () => [R6.X(0), 1.4, dz6], floor: () => [FL9.x, 0.3, dz6 - 0.4], far: () => [FL9.x, 1.4, dz6 + 8], clerk: () => { const c = STATION.lobby.clerk; return [c.x, 1.62, c.z]; },
+      const PT = { ch: headAt('cheryl'), zv: headAt('zavier'), glass: () => [MA[0] - 0.2, 1.54, MA[2]], in: () => [R6.X(5.7), 1.56, R6.Z(-0.7)], door: () => [R6.X(0), 1.4, dz6], thru: () => [FL9.x - 0.95, 1.42, dz6], /* (going out by it she looks through it, to the corridor's far wall: her eyes held to the doorway itself were thrown aside as she walked past it) */ floor: () => [FL9.x, 0.3, dz6 - 0.4], far: () => [FL9.x, 1.4, dz6 + 8], clerk: () => { const c = STATION.lobby.clerk; return [c.x, 1.62, c.z]; },
         seat5: () => [WORLD.LOBCHAIR.at[0], 0.5, WORLD.LOBCHAIR.at[2]], lift: () => [LX, 1.5, LBZ], win: () => [R12.X(7.6), 1.1, R12.Z(1.7)], wall: () => [R12.X(4.2), 1.5, R12.Z(-0.2)], down: () => { const g = cast.zavier.group.position, r = cast.zavier.group.rotation.y; return [g.x + Math.sin(r) * 1.2, 0.4, g.z + Math.cos(r) * 1.2]; }, herD: () => { const g = cast.cheryl.group.position, r = cast.cheryl.group.rotation.y; return [g.x + Math.sin(r) * 1.2, 0.5, g.z + Math.cos(r) * 1.2]; } };
-      const LKH = { A: [[-9, 'zv'], [her0 + 0.2, 'door'], [her1 + 0.2, 'door'], [T.out + 3.0, 'zv'], [T.zv55a3 + 5.2, 'herD'], [T.ch55a4 - 0.4, 'zv'], [T.zv55a7 + 3.0, 'far'], [T.zv55a7 + 5.5, 'zv'], [T.lobby, 'clerk'], [T.ch55a5 + 1.2, 'zv'], [T.ch55a5 + 2.6, 'lift']],
+      const LKH = { A: [[-9, 'zv'], [her0 + 0.2, 'thru'], [her1 + 0.2, 'door'], [T.out + 3.0, 'zv'], [T.zv55a3 + 5.2, 'herD'], [T.ch55a4 - 0.4, 'zv'], [T.zv55a7 + 3.0, 'far'], [T.zv55a7 + 5.5, 'zv'], [T.lobby, 'clerk'], [T.ch55a5 + 1.2, 'zv'], [T.ch55a5 + 2.6, 'lift']],
         B: [[-9, 'zv'], [her0 + 0.2, 'door'], [T.ch55b2 - 0.6, 'zv'], [T.link, 'zv'], [T.zv55b1 + 4.0, 'herD'], [T.ch55b5 - 0.4, 'zv'], [T.lobby, 'clerk'], [CKE + 0.2, 'lift']],
         C: [[-9, 'zv'], [T.link, 'glass'], [T.a1, 'zv'], [T.zv55l2 + 2, 'glass'], [T.a2, 'zv'], [T.lobby, 'seat5'], [T.ch55c4 + 1.6, 'zv'], [T.ch55c5 + 3.2, 'herD'], [T.ch55c5 + 5.2, 'zv']],
-        D: [[-9, 'zv'], [her0 + 0.2, 'door'], [T.out, 'zv'], [T.ch55d4 + 1.6, 'herD'], [T.ch55d10 - 0.3, 'zv'], [T.lobby, 'clerk'], [CKE - 0.2, 'lift']] }[k];
+        D: [[-9, 'zv'], [her0 + 0.2, 'thru'], [T.out, 'zv'], [T.ch55d4 + 1.6, 'herD'], [T.ch55d10 - 0.3, 'zv'], [T.lobby, 'clerk'], [CKE - 0.2, 'lift']] }[k];
       const LKZ = { A: [[-9, 'ch'], [her0 + 3.0, 'door'], [T.zv55a2 + 0.9, 'glass'], [T.link - 0.2, 'in'], [T.quiet + 1.2, 'down'], [T.zv55q1 + 4.4, 'glass'], [T.change + 0.4, 'door'], [T.out + 3.6, 'ch'], [T.zv55a3 + 2.4, 'floor'], [T.zv55a3 + 4.4, 'ch'], [T.zv55a7 + 1.4, 'floor'], [T.zv55a7 + 5.0, 'ch'], [T.lobby, 'clerk'], [CKE + 0.3, 'lift'], [T.after, 'win'], [T.ch55a7, 'wall'], [T.zv55a6, 'win']],
         B: [[-9, 'ch'], [her0 + 0.8, 'door'], [T.ch55b2 - 0.6, 'in'], [T.quiet + 1.2, 'down'], [T.zv55q1 + 4.4, 'glass'], [T.change + 0.6, 'ch'], [T.zv55b1 + 2.6, 'down'], [T.zv55b1 + 5.0, 'ch'], [T.zv55b2 + 1.6, 'down'], [T.ch55b7 - 0.2, 'ch'], [T.lobby, 'clerk'], [CKE + 0.3, 'lift'], [T.after, 'win'], [T.ch55b6 + 0.6, 'wall']],
         C: [[-9, 'ch'], [T.link - 0.2, 'in'], [T.quiet + 1.2, 'down'], [T.zv55q1 + 4.4, 'glass'], [T.change + 0.5, 'ch'], [T.lobby, 'ch'], [T.ch55c5 + 1.0, 'seat5'], [T.zv55c4 - 0.3, 'ch']],
@@ -13722,24 +13787,24 @@
         /* (her slippers on the two ways that had no sound: out through the door he holds for her, and up the corridor from his room) */
         if (k === 'A' && P) doorAt('hw3', t, T.door + 0.75, 'u55herwalk', 0.45, 0);
         if (k === 'D') { doorAt('hw4', t, T.out - 0.1, 'u55herwalk', 0.4, 0); doorAt('hw5', t, T.out + 3.1, 'u55herwalk', 0.5, 0.05); }
-        if ((k === 'A' || k === 'D') && Number.isFinite(T.out)) { doorAt('x', t, T.out + 3.0, 'u55door', 0.55, 0); if (k === 'D') doorAt('d', t, T.out - 0.7, 'u55door', 0.45, 0.4); }
+        if ((k === 'A' || k === 'D') && Number.isFinite(T.out)) { doorAt('x', t, T.out + (k === 'D' ? 2.6 : 3.0), 'u55door', 0.55, 0); if (k === 'D') doorAt('d', t, T.out - 0.7, 'u55door', 0.45, 0.4); }
         if (k === 'D') WORLD.bkScreen(t >= T.after && Number.isFinite(T.ch55d6) ? smo(c01((t - T.ch55d6 + 0.25) / 0.2)) : 0);
         const said = (n) => Number.isFinite(T[n]) && t >= T[n] - 0.25 && t < T[n] + (SECS[n] || 2.5) - 0.2;
         if (C) C.force = 0; if (Z) Z.force = 0;
         if (t < T.lobby) {
           let open = door0 >= 0 ? smo(c01((t - door0) / 0.9)) * (1 - smo(c01((t - door1) / 1.1))) : 0;
           if (isB) open = smo(c01((t - T.ch55b2 + 2.5) / 0.75));       // (and she is on its sill, and in a phone's narrow picture, as she begins to call him)
-          if ((k === 'A' || k === 'D') && Number.isFinite(T.out)) open = Math.max(open, smo(c01((t - T.out - 3.0) / 0.9)));
+          if ((k === 'A' || k === 'D') && Number.isFinite(T.out)) open = Math.max(open, smo(c01((t - T.out - (k === 'D' ? 2.6 : 3.0)) / 0.9)));
           WORLD.doorOpen(9, 916, open); WORLD.doorOpen(9, 914, k === 'D' && Number.isFinite(T.out) ? smo(c01((t - T.out + 0.75) / 0.9)) : 0);
           /* her. (R87: "When cheryl leaves her room, the door clips through her body": nobody stands in the leaf's way as it swings: she waits 1.3 m in until it has opened past her) */
-          if (k === 'A' && P && t < T.door + 0.75) { const IN = [OUT[0], OUT[1], ENTRY6.wait]; walkP(C, IN, her0, her0 + walkSecs(IN, VHER), t, -Math.PI / 2, ryHB); }
+          if (k === 'A' && P && t < T.door + 0.75) { const IN = [OUT[0], OUT[1], ENTRY6.wait]; walkP(C, IN, her0, her0 + walkSecs(IN, VOUT), t, -Math.PI / 2, ryHB, undefined, undefined, 0.8); }
           else if (k === 'A' && P && t < T.out) walkP(C, [ENTRY6.wait, OUTS, OUTC], T.door + 0.75, her1, t, Math.PI / 2, -Math.PI / 2);
-          else if ((k === 'A' || k === 'D') && t < T.link) { if (t < cutGo) standF(C, HB.x, HB.z, ryHB, t); else walkP(C, OUTW, her0, her1, t, k === 'A' ? SCr : Math.PI / 2, null, undefined, 'Tremble'); if (k === 'D' && t > shut1) hideF(C); }
+          else if ((k === 'A' || k === 'D') && t < T.link) { if (t < cutGo) standF(C, HB.x, HB.z, ryHB, t); else walkP(C, OUTW, her0, her1, t, k === 'A' ? SCr : Math.PI / 2, null, undefined, k === 'A' ? 'Tremble' : undefined); if (k === 'D' && t > shut1) hideF(C); }
           else if (k === 'A') standF(C, SC.x, SC.z, SCr, t, t < T.ch55a3 - 0.3 ? 'Tremble' : null);
-          else if (k === 'D') { if (t < T.out - 0.3) hideF(C); else { const C4 = [[FL9.x + 0.55, dz4], [FL9.x - 0.12, dz4 - 0.7], [FL9.x - 0.24, dz6 + 2.6], [SC.x, SC.z]], c0 = T.out - 0.1; walkP(C, C4, c0, c0 + walkSecs(C4, VHER), t, SCr, -Math.PI / 2); } }      // (R93: his door is opening as the picture comes to the corridor, and she comes out of it)
+          else if (k === 'D') { if (t < T.out - 0.3) hideF(C); else { const C4 = [[FL9.x + 0.55, dz4], [FL9.x - 0.12, dz4 - 0.7], [FL9.x - 0.24, dz6 + 2.6], [SC.x, SC.z]], c0 = T.out - 0.1; walkP(C, C4, c0, c0 + walkSecs(C4, 1.65), t, SCr, -Math.PI / 2); } }      // (R93: his door is opening as the picture comes to the corridor, and she comes out of it)
           /* (she waits in the nook beside the door, on the bathroom's side, clear of the leaf as it opens and a metre from where he stops; then to the sill, calling) */
           else if (isB) { const HBW = [[HB.x, HB.z], [R6.X(4.75), R6.Z(2.75)], [R6.X(1.6), R6.Z(2.70)], ENTRY6.nook], HBX = [ENTRY6.nook, [R6.X(0.42), dz6]];
-            if (t < T.ch55b2 - 2.0) walkP(C, HBW, her0, her0 + walkSecs(HBW, VHURRY), t, -Math.PI / 2, ryHB);
+            if (t < T.ch55b2 - 2.0) walkP(C, HBW, her0, her0 + walkSecs(HBW, VHURRY), t, -Math.PI / 2, ryHB, undefined, undefined, 0.6);
             else if (t < T.change + 0.3) walkP(C, HBX, T.ch55b2 - 2.0, T.ch55b2 - 2.0 + walkSecs(HBX, VHER), t, toward({ x: R6.X(0.42), z: dz6 }, OWNZ), -Math.PI / 2);
             else walkP(C, [[R6.X(0.42), dz6], [SB.x, SB.z]], T.change + 1.6, T.change + 1.6 + walkSecs([[R6.X(0.42), dz6], [SB.x, SB.z]], VHER), t, toward(SB, ZB), toward({ x: R6.X(0.42), z: dz6 }, OWNZ)); }
           else standF(C, HB.x, HB.z, ryHB, t, t >= T.quiet && t < T.ch55c3 - 0.2 ? 'Tremble' : null);
@@ -13750,15 +13815,15 @@
             /* (B: he turns back to the glass as she speaks from the door, where he has stopped: a turn of its own, eased over a second and a half from the way his walk left him facing.
                Asked of the walk's own end it began a quarter of the way in whenever he had stopped before her line, and spun him: tools/filmcheck) */
             else if (isB && t >= Math.max(e, T.ch55b2 - 0.2)) { const t0 = Math.max(e, T.ch55b2 - 0.2), a = pts[pts.length - 2], b = pts[pts.length - 1], ry0 = Math.atan2(b[0] - a[0], b[1] - a[1]);
-              standF(Z, b[0], b[1], ry0 + angTo(ry0, ryZG) * smo(c01((t - t0) / 1.6)), t + 1.7); }
-            else walkP(Z, pts, z0, e, t, isB ? null : -Math.PI / 2, ryZH, TAKES.zavier.walk, TAKES.zavier.rest); }
-          else if (t < T.link - 0.06) standF(Z, HIM6.x, HIM6.z, (shut1 > 0 ? t < shut1 - 0.2 : t < T.link - 1.7) ? ryZH : ryZG, t + 1.7, null);
+              turnF(Z, b, null, ry0, ryZG, t0, 1.6, t, t + 1.7); }
+            else walkP(Z, pts, z0, e, t, isB ? null : -Math.PI / 2, ryZH, TAKES.zavier.walk, TAKES.zavier.rest, 0.6); }
+          else if (t < T.link - 0.06) { if (shut1 > 0) standF(Z, HIM6.x, HIM6.z, t < shut1 - 0.2 ? ryZH : ryZG, t + 1.7, null); else turnF(Z, [HIM6.x, HIM6.z], null, ryZH, ryZG, T.link - 1.9, 1.4, t, t + 1.7); }
           else if (isB && t >= T.walkin) { const IN = [BSTOP6, ...ZARC6A.slice().reverse(), [NEAR[0], NEAR[2]]], BACK = [[NEAR[0], NEAR[2]], ...ZARC6A, [ZB.x, ZB.z]];
             if (t < T.change + 0.3) walkP(Z, IN, T.walkin, T.walkin + walkSecs(IN, 1.2), t, ryZG, ryZG, TAKES.zavier.walk, TAKES.zavier.rest);
             else walkP(Z, BACK, T.change + 0.6, T.change + 0.6 + walkSecs(BACK, 1.25), t, toward(ZB, SB), ryZG, TAKES.zavier.walk, TAKES.zavier.rest); }
-          else if ((k === 'A' || k === 'D') && t >= T.out - 0.3) walkP(Z, HOUT, T.out - 0.3, T.out - 0.3 + walkSecs(HOUT, 1.35), t, HCr, ryOut, TAKES.zavier.walk, TAKES.zavier.rest);
+          else if ((k === 'A' || k === 'D') && t >= T.out - 0.3) walkP(Z, HOUT, T.out - 0.3, T.out - 0.3 + walkSecs(HOUT, k === 'D' ? 1.5 : 1.35), t, HCr, ryOut, TAKES.zavier.walk, TAKES.zavier.rest);
           /* (he turns to the way out where he stands, before his first step: the about-face and the walk's first corner together were a spin) */
-          else if ((k === 'A' || k === 'D') && Number.isFinite(T.out) && t >= T.out - 1.5) standF(Z, OWNZ.x, OWNZ.z, ryZG + angTo(ryZG, ryOut) * smo(c01((t - (T.out - 1.5)) / 1.15)), t + 1.7);
+          else if ((k === 'A' || k === 'D') && Number.isFinite(T.out) && t >= T.out - 1.5) turnF(Z, [OWNZ.x, OWNZ.z], null, ryZG, ryOut, T.out - 1.5, 1.15, t, t + 1.7);
           else standF(Z, OWNZ.x, OWNZ.z, t < T.change + 0.3 || k !== 'C' ? ryZG : ryZH, t + 1.7);
           /* (23 Dec 2026, every phone picture read: in B's pictures of him from the glass she stands a step behind him, and so long a lens, five metres off, laid her against his shoulder like a couple's portrait
              or left a sliver of her sleeve beside his. It is his face alone: she is not drawn in them) */
@@ -13775,7 +13840,7 @@
         } else if (t < T.after) {
           clerkAt(t);
           if (k === 'C') { standF(C, LCH.h.x, LCH.h.z, toward(LCH.h, LCH.z), t); standF(Z, LCH.z.x, LCH.z.z, toward(LCH.z, LCH.h), t + 1.7); }
-          else if (WL) { const [HL, ZL, w0] = WL, hw = w0 + (ZL ? 2.9 : 1.5); /* (R110, R115: he goes first, she after him and well behind) */ walkP(C, HL, hw, hw + walkSecs(HL, 1.0), t, Math.PI, ryDesk); if (ZL) walkP(Z, ZL, w0, w0 + walkSecs(ZL, 1.08), t, Math.PI, ryDesk, TAKES.zavier.walk, TAKES.zavier.rest); else standF(Z, LX + 0.55, LZ - 1.3, toward({ x: LX + 0.55, z: LZ - 1.3 }, { x: LX - 1.5, z: LBZ }), t + 1.7); }
+          else if (WL) { const [HL, ZL, w0] = WL, hw = w0 + (ZL ? 2.9 : 1.5); /* (R110, R115: he goes first, she after him and well behind) */ walkP(C, HL, hw, hw + walkSecs(HL, 1.1), t, Math.PI, ryDesk, undefined, undefined, 1); if (ZL) walkP(Z, ZL, w0, w0 + walkSecs(ZL, 1.15), t, Math.PI, ryDesk, TAKES.zavier.walk, TAKES.zavier.rest, 1); else standF(Z, LX + 0.55, LZ - 1.3, toward({ x: LX + 0.55, z: LZ - 1.3 }, { x: LX - 1.5, z: LBZ }), t + 1.7); }
           eyesF('cheryl', LKH, PT, t); eyesF('zavier', LKZ, PT, t);
         } else if (k === 'C') { hideF(Z); F1.eyesOn = null; dozeF(WORLD.LOBCHAIR.at, WORLD.LOBCHAIR.ry, t); clerkAt(t); filmLightSet(AFL55); }
         else if (k === 'D') { hideF(C); hideF(Z); F1.eyesOn = null; }
@@ -13827,6 +13892,7 @@
       /* (R66) every body's paint made ready under the curtain (d_play.js ready), in the order the opening lays it on: the
          street's lamps on hers (phoneLight, the lamp at nothing), then the films' own key and rim on everyone's (c_cast.js
          filmLightHook, which the films' tick otherwise lays the first frame a body is drawn: in the opening, on screen) */
+      feetWarm,
       lampWarm: () => { if (cast.cheryl && cast.cheryl.ready) phoneLight(cast.cheryl, 0);
         for (const P of people) if (P.ready && P.group) filmLightHook(P); },
       end: endPic, ex: EX, exReset, rec: REC, recReset, quickOpen, quickShut, QUICKSLOW, markAt,
@@ -14361,7 +14427,7 @@
          phoneLight) hooked her every material at the film's first frame, so three made each a new program the first time it
          drew her after that, on screen. Hooked here, as she lands and before the curtain lifts, the warm under the curtain
          makes them; with the lamp at nothing it draws her exactly as before) */
-      ready: () => { const r = worldReady() && cutLay(); if (r && FILMSAPI && FILMSAPI.lampWarm) FILMSAPI.lampWarm(); return r; },   // (R157: and the lighter levels laid, before anything is warmed)
+      ready: () => { const r = worldReady() && cutLay(); if (r && FILMSAPI) { if (FILMSAPI.feetWarm) FILMSAPI.feetWarm(); if (FILMSAPI.lampWarm) FILMSAPI.lampWarm(); } return r; },   // (R157: and the lighter levels laid, before anything is warmed)
       /* (R109, 22 Dec 2026: "the pause and stutter is still there"; the engine's hundred-and-seventh seam) THE OPENING'S SHOTS, EACH DRAWN ONCE UNDER THE CURTAIN. Everything the
          curtain warms it warms as it stands under the curtain, drawn into one pixel from where play begins; the opening then cuts into a taxi whose cabin, two full bodies and two
          faces the phone has never really drawn, through a soft focus that draws the scene twice. His pause is at that cut, 7.65 s in ("when the intro reach 'i traveled with a
@@ -14505,7 +14571,7 @@
     /* (R96 and R97, 22 Dec 2026: "Overall the dialogues seem too cut and short ... it seems to jump through alot of missing context") each conversation whole, in the order it would be had.
        (M7: the gaps are the staging's: her walk out of the room, his to the door and back with the pipes, his across the room to the glass in B, his out to her: c_yfilm.js endPic)
        (R93, 23 Dec 2026: each of her walks at her own pace, 0.92 m/s then, 1.15 since R207 and a hurry in B, whose gap is 2 s shorter for it: 2 s more for her way out in A, 1.5 at the door with the pipes, 1.4 to the door in B, 1.5 out and 0.8 up the corridor in D) */
-    if (k === 'A') list = [['zv55a0', 0.3]].concat(P ? [['ch55a9', 0.3], ['zv55a9', 0.35], ['ch55a2', 4.4], ['@door'], [3.7]] : [['ch55a1', 0.3], ['zv55a1', 0.35], ['ch55a2', 6.0]])
+    if (k === 'A') list = [['zv55a0', 0.3]].concat(P ? [['ch55a9', 0.3], ['zv55a9', 0.35], ['ch55a2', 2.7], ['@door'], [3.7]] : [['ch55a1', 0.3], ['zv55a1', 0.35], ['ch55a2', 5.0]])
       .concat([['zv55a2', 0.9]], P ? [[0.9]] : [], link, [['@out'], [5.0], ['ch55a3', 0.35], ['zv55a3', 0.35], ['ch55a4', 0.25], ['ch55a10', 0.4], ['zv55a7', 0.45], ['zv55a4', 0.35],
                                           ['ch55a11', 0.3], ['zv55a8', 0.9], ['@lobby'], [1.0], ['ck55a1', 0.35]],
               X ? [['ck55a2', 0.3]] : [], [['ch55a5', 1.0], ['@after'], [7.2], ['ch55a6', 0.5], ['zv55a5', 0.6], ['ch55a7', 0.5], ['zv55a6', 2.2], ['@black']]);
@@ -14515,8 +14581,8 @@
     /* (C: R37, 21 Dec 2026: the two of them in the lobby with the night clerk till the morning, never in his room) */
     else if (k === 'C') list = [['zv55c0', 0.3], ['ch55c1', 0.35], ['zv55c1', 0.9]].concat(link, [[0.6], ['ch55c3', 0.45], ['zv55c2', 1.0], ['@lobby'], [1.0], ['ch55c4', 0.45], ['zv55c5', 0.8], ['ch55c5', 0.5], ['zv55c4', 1.6], ['@after'], [0.8],
               ['zv55c3', 1.6], ['@black']]);
-    else list = [['zv55d0', 0.3], ['ch55d1', 0.35], ['zv55d1', 0.4]].concat(has(L, 'P') ? [['ch55d2', 8.5]] : [['ch55d9', 0.4], ['ch55d8', 8.5]], link,
-              [['@out'], [7.2], ['ch55d3', 0.45], ['ch55d4', 0.5], ['zv55d2', 0.5], ['ch55d10', 1.6], ['@lobby'], [0.9], ['ch55d5', 0.35], ['ck55d1', 1.2], ['zv55d3', 1.0], ['@after'], [1.6], ['ch55d6', 1.8], ['@black']]);
+    else list = [['zv55d0', 0.3], ['ch55d1', 0.35], ['zv55d1', 0.4]].concat(has(L, 'P') ? [['ch55d2', 7.3]] : [['ch55d9', 0.4], ['ch55d8', 7.3]], link,
+              [['@out'], [6.0], ['ch55d3', 0.45], ['ch55d4', 0.5], ['zv55d2', 0.5], ['ch55d10', 1.6], ['@lobby'], [0.9], ['ch55d5', 0.35], ['ck55d1', 1.2], ['zv55d3', 1.0], ['@after'], [1.6], ['ch55d6', 1.8], ['@black']]);
     const T = tl(0.7, list); T.end = T.black + 1.6; T.musLate = X ? { A: 3.2, B: 1.2, C: 0, D: 0 }[k] : 0;      // (how much later its music comes in, where she FELL, her wrist making the ending longer: scEndA, scEndB)
    
     /* (the voice in his mouth, by its takes' own moments, so his lips say it: c_zface.js) */
@@ -15231,7 +15297,7 @@
   function knockClockB(L) {
     /* (R95: after the blow through her door, "It's strange.. come and listen for yourself.", and she goes; he follows, his thought over it, into her room: c_yfilm.js picKnockB) */
     const list = (L.has('P') ? [['zv55k3', 0.35], ['ch55k4', 0.7]] : [['zv55k2', 0.35], ['ch55k3', 0.7]]).concat([['@turn'], [1.25],
-                  ['ch55k6', 0.3], ['@follow'], [2.0], ['zv55k4', 3.4], ['@stop']]);        // (R93, 23 Dec 2026: her way through her room at her own pace: his thought comes as the picture finds the room, and she reaches the glass before play begins)
+                  ['ch55k6', 0.3], ['@follow'], [2.0], ['zv55k4', 2.2], ['@stop']]);        // (R93, 23 Dec 2026: her way through her room at her own pace: his thought comes as the picture finds the room, and she reaches the glass before play begins)
     const T = tl(0.3, list); T.end = T.stop + 0.4; return T;
   }
   function filmKnockB(c, s, api) {
