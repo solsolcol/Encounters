@@ -1,7 +1,7 @@
 {
- "id": "24224405-HLIGHT",
- "by": "H-LIGHT",
- "commit": "5e0bdae7d4cfc7cc41dd2ff8b3e4f2b2741c465a",
+ "id": "24230144-LCAM",
+ "by": "L-CAM",
+ "commit": "624206e704e8af7661cbf3b18048abe0e420fba0",
  "jobs": [
   {
    "name": "motion check",
@@ -28,5 +28,5 @@
    "want": "build browser"
   }
  ],
- "patch": "24224405-HLIGHT.patch"
+ "patch": "24230144-LCAM.patch"
 }
