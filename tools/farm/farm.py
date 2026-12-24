@@ -5,6 +5,7 @@ NO GRAPHICS CARD there: pictures are drawn in software, as here. What needs the 
   python3 -I tools/farm/farm.py ask "<name>" "<command>" [ "<name>" "<command>" ... ] [options]     each command on a machine of its own, in the project's folder, the build in dist/ (ENC_DIST), the browser ready
   python3 -I tools/farm/farm.py check --patch <file.diff>     a piece that is not in the tree yet: the finale's motion check, the faces on their lines, every chapter's data and names, four machines, about two minutes (a patch of parts is put together there)
   python3 -I tools/farm/farm.py harness [all | @release | <names>] [options]                          the harnesses of runtests.mjs, one a machine
+  python3 -I tools/farm/farm.py builds [--watch]      every new build number runs its harnesses there by itself: what is red now and was green for the build before it, a line each, and the table in docs/FARM.md. --watch: goes on looking for 28 minutes (under Monitor)
   python3 -I tools/farm/farm.py wait <ask>            the words of an ask already pushed, a line a job as it ends
   python3 -I tools/farm/farm.py words <ask> [<name>]  the whole words of its jobs (kept in $FARMDIR/<ask>/)
   python3 -I tools/farm/farm.py files <ask> [<name>]  what they left in FARM_OUT and the pictures they took
@@ -37,7 +38,7 @@ def say(*a): print(*a, flush=True)
 def opts(A):
     o, rest, i = {'mins': 40, 'by': ''}, [], 0
     while i < len(A):
-        if A[i] in ('--light', '--no-wait'): o[A[i][2:]] = True
+        if A[i] in ('--light', '--no-wait', '--watch'): o[A[i][2:]] = True
         elif A[i].startswith('--'): o[A[i][2:]] = A[i + 1]; i += 1
         else: rest.append(A[i])
         i += 1
@@ -91,8 +92,17 @@ def jobs_of(run):
         if len(x) < 100: return [j for j in J if j['name'] != 'plan']
         p += 1
 
+def why(id_, j, V):
+    """the one line of a red that says what is wrong: the test's own words for it, else its last line"""
+    try: t = (HOME / id_ / (re.sub(r'[^\w.-]', '_', j['name']) + '.txt')).read_text()
+    except OSError: t = ''
+    for q in (r'ERR .*', r'.*(?:promise broken|MISSED:|NOT PASSED| FAILED).*', r'.*(?:Error|Timeout \d+ms).*', r'.*\b(?:false|FAIL)\b.*'):
+        m = [x.strip().lstrip('! ') for x in re.findall(q, t) if not x.strip().startswith(('at ', '! at '))]
+        if m: return re.sub(r'\s+', ' ', m[0])[:220]
+    L = [l for l in V.get('last', '').split('\n') if l.strip()]; return (L[-1] if L else '').strip()[:220]
+
 def words_of(id_, j):
-    d = HOME / id_; k = re.sub(r'[^\w.-]', '_', j['name']); f = d / (k + '.txt'); v = d / (k + '.json')
+    d = HOME / id_; d.mkdir(parents=True, exist_ok=True); k = re.sub(r'[^\w.-]', '_', j['name']); f = d / (k + '.txt'); v = d / (k + '.json')
     if v.exists(): return json.loads(v.read_text())
     N = {n['title']: n['message'] for n in api(f'check-runs/{j["id"]}/annotations?per_page=50') if n.get('title')}
     V = json.loads(N['verdict']) if N.get('verdict') else {'verdict': 'NOT RUN: ' + str(j.get('conclusion')), 'secs': 0, 'all': 0, 'last': '', 'machine': N.get('machine', '')}
@@ -106,7 +116,7 @@ def wait(id_):
             try: V = words_of(id_, j)
             except RuntimeError: continue
             seen.add(j['id']); ok = V['verdict'] == 'ok'; bad += not ok; last = [l for l in V.get('last', '').split('\n') if l.strip()]
-            say(f'{"ok " if ok else V["verdict"] + " ·"} {V["secs"]} s ({V["all"]} in all) {j["name"]} · {(last[-1] if last else "")[:170]}')
+            say(f'{"ok " if ok else V["verdict"] + " ·"} {V["secs"]} s ({V["all"]} in all) {j["name"]} · {((last[-1] if last else "") if ok else why(id_, j, V))[:200]}')
         if len(seen) < n: time.sleep(8)
     say(f'{len(seen) - bad} ok, {bad} not, {n - len(seen)} not ended; {round(time.time() - a["t"])} s since it was asked; words in {HOME / id_}'); return 1 if bad or len(seen) < n else 0
 
@@ -119,6 +129,35 @@ def files(id_, name=None):
             p = (q / m.filename).resolve()
             if str(p).startswith(str(q.resolve())): z.extract(m, q)
         say(f'{ids[x["name"]]}: {len(z.infolist())} files, {x["size_in_bytes"] // 1024} KB, in {q}')
+
+def builds(watch=False):
+    """the suites that begin by themselves (plan.mjs: jobs named "<build> · <harness>"), read into docs/FARM.md; said aloud is only what changed: a harness red that was green the last time it ran, and one green again"""
+    f = HOME / 'builds.json'; HOME.mkdir(parents=True, exist_ok=True); D = json.loads(f.read_text()) if f.exists() else {}; t = saved = time.time(); order = lambda: sorted(D, key=int)
+    def table():
+        B = order()[-10:]; H = sorted({h for b in B for h in D[b]}, key=lambda h: (LONG.index(h.split()[0]) if h.split()[0] in LONG else 99, h)); last = {}
+        for h in H:
+            for b in order(): last[h] = (b, D[b][h]) if h in D[b] else last.get(h)
+        red = [f'`{h}` (build {last[h][0]}): {last[h][1]["last"]}' for h in H if not last[h][1]['ok']]; cell = lambda x: '' if not x else (f'{x["secs"]} s' if x['ok'] else '**RED**')
+        s = '# The harnesses, build by build\n\nWritten by `python3 -I tools/farm/farm.py builds` (docs/WORKFLOW.md, "The farm"): every push with a new BUILD number runs them on GitHub\'s machines by itself. A gap: the run for the build before was still at work. A number: green, in so many seconds, drawn in software. `step` and `cine` are not here: they need the rented card.\n\n**Red as they stand:** ' + ('none' if not red else '\n- ' + '\n- '.join(red)) + '\n\n| | ' + ' | '.join(B) + ' |\n|---|' + '---|' * len(B) + '\n' + ''.join(f'| {h} | ' + ' | '.join(cell(D[b].get(h)) for b in B) + ' |\n' for h in H)
+        p = R / 'docs/FARM.md'; was = p.read_text(encoding='utf-8') if p.exists() else ''; p.write_text(s, encoding='utf-8'); return s != was
+    while True:
+        for r in api('actions/workflows/farm.yml/runs?per_page=25&event=push').get('workflow_runs', []):
+            if f'{r["id"]}' in D.get('0', {}): continue
+            J = [j for j in jobs_of(r['id'])] if r['status'] != 'queued' else []; S = [(m, j) for j in J for m in [re.match(r'(\d+) · (.+)$', j['name'])] if m]
+            for m, j in S:
+                b, h = m[1], m[2]
+                if j['status'] != 'completed' or h in D.get(b, {}): continue
+                try: V = words_of('build-' + b, j)
+                except RuntimeError: continue
+                ok = V['verdict'] == 'ok'; L = [l for l in V.get('last', '').split('\n') if l.strip()]; before = [D[q][h]['ok'] for q in order() if h in D[q] and int(q) < int(b)]
+                D.setdefault(b, {})[h] = {'ok': ok, 'secs': V['secs'], 'last': (L[-1] if L else '')[:160] if ok else V['verdict'] + ' · ' + why('build-' + b, j, V), 'job': j['id']}
+                if not ok and (not before or before[-1]): say(f'RED build {b} {h}: {D[b][h]["last"]} · words: {HOME}/build-{b}/{re.sub(r"[^A-Za-z0-9_.-]", "_", j["name"])}.txt')
+                elif ok and before and not before[-1]: say(f'green again: {h}, build {b}')
+            if r['status'] == 'completed': D.setdefault('0', {})[str(r['id'])] = {'ok': True, 'secs': 0, 'last': '', 'job': 0}
+        done = D.pop('0', {}); f.write_text(json.dumps(dict(D, **({'0': done} if done else {})))); new = bool(D) and table(); D.update({'0': done} if done else {})
+        if new and (not watch or time.time() - saved > 420): saved = time.time(); sh('flock', '/tmp/enc-git.lock', 'env', 'ENC_COAUTHOR=Claude Opus 5.6', 'timeout', '100', 'sh', 'tools/gitsave.sh', 'farm: the harnesses, build by build', 'docs/FARM.md')
+        if not watch or time.time() - t > 28 * 60: return
+        time.sleep(25)
 
 HARD = {'hud': 120, 'final': 60, 'walk': 60, 'fixture': 120, 'leak': 60}
 # the longest begin first (their seconds there, 24 Dec 2026), so that all end about together
@@ -138,11 +177,12 @@ def harness(names, o):
     return out      # (through runtests.mjs: a harness that prints a fault and still ends well is red there)
 
 if __name__ == '__main__':
-    if len(sys.argv) < 3 and sys.argv[1:2] not in (['harness'], ['check']): print(__doc__); sys.exit(2)
+    if len(sys.argv) < 3 and sys.argv[1:2] not in (['harness'], ['check'], ['builds']): print(__doc__); sys.exit(2)
     o, rest = opts(sys.argv[2:]); do = sys.argv[1]
     if do == 'ask':
         if not rest or len(rest) % 2: sys.exit('a name and a command, in pairs')
         id_ = ask([(rest[i], rest[i + 1], None) for i in range(0, len(rest), 2)], o); sys.exit(0 if o.get('no-wait') else wait(id_))
+    elif do == 'builds': builds(o.get('watch'))
     elif do == 'list': print(json.dumps([dict(name=n, run=r, mins=int(m)) for n, r, m in harness(rest, dict(o, quiet=1))], ensure_ascii=False))      # (plan.mjs reads it on GitHub's machine: one list, here)
     elif do == 'check': id_ = ask([('motion check', 'QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs', None), ('faces on the lines', 'node tools/face/lates.mjs', None), ('every chapter', 'node runtests.mjs chapter && node tools/namescan.mjs | tail -n 3', None), ('text', 'node runtests.mjs text', None)], o); sys.exit(0 if o.get('no-wait') else wait(id_))
     elif do == 'harness': id_ = ask(harness(rest, o), o); sys.exit(0 if o.get('no-wait') else wait(id_))
