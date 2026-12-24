@@ -4,7 +4,7 @@
 # Writes docs/V33.0-E5C5-ASKS.md, and the page he opens on his phone.
 import re, sys, json, html
 R = '/home/user/Encounters/'
-NOW = '187'
+NOW = '188'
 A = {
  10: [('The street built in code, no flat picture', 'live', '122 on; its buildings themselves: R156')],
  11: [('The shops\' insides sharp', 'live', 'redrawn at twice the size; too bright on the street, brought down with 168')],
@@ -228,7 +228,7 @@ A = {
  222: [('The lightest and fastest tool for running the game on the card: timed, and the fastest used', 'live', 'the fastest way found and used: 4 to 5 times faster filming')],
  223: [('The lean browsers on GitHub searched, tested on the card, the fastest used', 'said', 'tested: the leanest ones on GitHub cannot draw a 3D game at all; ours made lean is the fastest')],
  224: [('Everything merged yesterday and today read again by five bug hunters, every fault proved and mended', 'doing', 'more than thirty faults found that no test had seen, each mended within the hour; the last readers are finishing')],
- 225: [('The whole way of working made as fast as it can be', 'live', 'a build 49 seconds to 8, its check 142 to 24, a deploy 290 to 71, filming about 200 times faster than this machine; a finished change now goes live by itself'), ('Every change of yesterday and today checked, each with its own verdict: nothing skipped', 'doing', '930 changes, each with its own verdict: about two in three done'), ('Anything missing, replaced or gone found by comparing the scenes object by object', 'doing', 'scene by scene since 22 December: grey hair, black shoes, a jumping suitcase found and mended')],
+ 225: [('The whole way of working made as fast as it can be', 'live', 'a build 35 seconds to 7, its check 142 to 24, a deploy 290 to about 80, filming about 200 times faster than this machine; a finished change now goes live by itself'), ('Every change of yesterday and today checked, each with its own verdict: nothing skipped', 'doing', '930 changes, each with its own verdict: about two in three done'), ('Anything missing, replaced or gone found by comparing the scenes object by object', 'doing', 'scene by scene since 22 December: grey hair, black shoes, a jumping suitcase found and mended')],
  226: [("The whole workflow written into the project's rules, for every future session", 'live', 'the rules rewritten: the workflow first, a manual behind it (docs/WORKFLOW.md), a third shorter, nothing lost'), ("Today's research and every lesson indexed and kept in the project", 'live', 'every study, every agent’s notes and the day’s lessons are in the project')],
  227: [('Say what is used on the rented machine', 'said', 'Google’s own Chrome driven by Playwright, drawing on the card through Vulkan'), ('Make it better still, by measure', 'live', 'moved to Vulkan (the other way dropped a wall or a face from 1 picture in 100); next: pages kept open, ready')],
  228: [('Say how else the workflow gets faster', 'said', 'the slow part left is opening the game’s page, 12 to 25 seconds each time'), ('Each of those improvements made', 'doing', 'done: a push is built, checked, sent live and filmed by itself; the build in 8 seconds. Next: a pool of open pages')],
