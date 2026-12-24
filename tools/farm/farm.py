@@ -131,9 +131,9 @@ def harness(names, o):
     if not names or 'all' in names: say('these two stay on the rented card: ' + '; '.join(f'{k} ({v})' for k, v in CARD.items()))
     if not pick: sys.exit('no such harness: ' + ' '.join(n for n, _, _ in L))
     out = [(n, f'node runtests.mjs {n}', HARD.get(n, o['mins'])) for n in pick if n != 'walk']
-    if 'walk' in pick:      # (three chapters a machine, by the test's own list, so a chapter added to it is walked here too)
+    if 'walk' in pick:      # (one chapter a machine, by the test's own list, so a chapter added to it is walked here too; three heavy ones in one browser took all of a machine's memory)
         K = re.findall(r"'(\w+)'", re.search(r'const KEYS = \[([^\]]*)\]', (R / 'walktest.mjs').read_text(encoding='utf-8'))[1]); at = min(len(out), sum(LONG.index(n) < 2 for n in pick if n in LONG and n != 'walk'))
-        out[at:at] = [('walk ' + ' '.join(K[i:i + 3]), f'WALK_ONLY={",".join(K[i:i + 3])} node runtests.mjs walk', HARD['walk']) for i in range(0, len(K), 3)]
+        out[at:at] = [('walk ' + k, f'WALK_ONLY={k} node runtests.mjs walk', HARD['walk']) for k in K]
     return out      # (through runtests.mjs: a harness that prints a fault and still ends well is red there)
 
 if __name__ == '__main__':
