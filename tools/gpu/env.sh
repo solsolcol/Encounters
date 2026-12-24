@@ -10,3 +10,5 @@ export ENC_DIST=${ENC_DIST:-/root/dist}
 # THE DRIVER'S STORE OF COMPILED PROGRAMS WAS FULL (24 Dec 2026, evening: 1,025 MB at /workspace/.cache/nvidia, and one gigabyte is the driver's own limit): every new build's programs pushed the last ones out, and a page that finds its programs gone compiles them all again: 39 seconds of processor in the card's process where 11 are enough,
 # and up to 20 seconds of waiting. Twelve gigabytes now, and nobody sweeps it. EVERY process that draws must have these two (one without them sweeps the store back to one gigabyte for all): so they stand here
 export __GL_SHADER_DISK_CACHE_SIZE=12884901888 __GL_SHADER_DISK_CACHE_SKIP_CLEANUP=1
+# how many pages may be open at once on this machine (up.sh counts its cores)
+[ -f /root/pages.sh ] && . /root/pages.sh
