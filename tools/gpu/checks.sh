@@ -5,7 +5,7 @@ cd /workspace; export PATH=/workspace/node/bin:$PATH; T0=$(date +%s); say() { ec
 until grep -q BOX_READY /workspace/box.log; do sleep 1; done; say box ready; rm -rf /root/res; mkdir -p /root/res/films /root/res/npz
 # (the live build fetched afresh, twenty-four files at a time: 10 seconds; copied from /workspace, which is a network's disk, it took a minute and a half)
 [ -d /root/site ] || { mkdir -p /root/site; xargs -P 24 -I{} sh -c 'mkdir -p "/root/site/$(dirname "{}")"; curl -sSf --retry 3 -o "/root/site/{}" "https://masterz-encounters-game.netlify.app/{}"' < /workspace/list.txt; }
-[ -d /root/enc ] || cp -r enc /root/enc; cd /root/enc; git sparse-checkout add tools/face/look; git pull -q; say the live build is here
+[ -d /root/enc ] || cp -r enc /root/enc; cd /root/enc; git checkout -q -- .; git sparse-checkout add tools/face/look; git pull -q || { echo "THE PROJECT DID NOT UPDATE"; exit 1; }; say the live build is here
 until curl -sSf -o /root/over.tgz "$1" 2>/dev/null; do sleep 2; done; tar xzf /root/over.tgz -C /root/site && ls /root/site/assets | grep -c . ; K=$(tar tzf /root/over.tgz | grep '^assets/e5c5\.' | sed 's#assets/##'); [ -n "$K" ] && find /root/site/assets -name 'e5c5.*.js' ! -name "$K" -delete; say the build is laid: $(ls /root/site/assets/e5c5.*.js)
 export CHROMIUM_PATH=$(cat /workspace/chrome.path) ENC_DIST=/root/site; UP="$2"; shift 2
 (PAGES=4 node tools/filmcheck/filmcheck.mjs > /root/res/filmcheck.txt 2>&1; echo CHECK_EXIT $? >> /root/res/filmcheck.txt; cp tools/filmcheck/pass.json tools/filmcheck/last.json /root/res/ 2>/dev/null; echo "check $(tail -n 2 /root/res/filmcheck.txt | head -1)") &
