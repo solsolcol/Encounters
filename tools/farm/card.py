@@ -7,6 +7,7 @@
    card.py again <ask> <n ...>     those of its jobs once more
    card.py drop <ask>              its jobs that have not begun are taken out (farm.py drop, from home, does this too, by the next push it sees)
    card.py show <ask> [name]       what has ended, a line a job, waiting up to 40 seconds for something new (a call to this machine may not last a minute); with a name, that job's whole words
+   card.py now                     one glance: cores (real work and kernel), browsers, what runs, what waits, since when, for whom
    card.py busy                    how many of these jobs run, wait and have ended
    card.py builds                  EVERY NEW BUILD NUMBER runs here, by itself, the tests that need a card (farm.py list @card), as GitHub's machines run all the others: what each said, build by build, and a red's own words
 AN ASK'S COPY IS ITS OWN: only what nobody writes is shared by hard links (the assets, the packages, git's objects). Everything else is copied: the motion check writes its pass into the tree, an assembled chapter is written over the old one, and a linked file written in place is changed in every copy at once."""
@@ -146,7 +147,7 @@ def lanes():
 
 def suite(h, n):
     """a new build's own tests that stay on a card. One still AT WORK for a build before is not begun again; one that only WAITED for it is taken over: it is the newest build that has to be told"""
-    R = F / 'repo'; r = sh(f"git sparse-checkout set --no-cone /tools/farm/ /build.py /runtests.mjs /walktest.mjs /hudtest.mjs && git -c advice.detachedHead=false checkout -q -f {h} && python3 -I tools/farm/farm.py list @card", R)
+    R = F / 'repo'; r = sh(f"git sparse-checkout set --no-cone /tools/farm/ /build.py /runtests.mjs /walktest.mjs /hudtest.mjs && git -c advice.detachedHead=false checkout -q -f {h} && python3 -I tools/farm/farm.py list @card && python3 -I tools/farm/farm.py list all", R)
     if r.returncode: say(f'build {n}: its list could not be read: ' + r.stderr.strip()[-200:]); return
     at = set()
     for d in (F / 'asks').glob('build-*'):
@@ -155,7 +156,8 @@ def suite(h, n):
             w = next(iter(JOBS.glob(f'*_{d.name}_{i:02d}')), None)
             if w: w.unlink(missing_ok=True); o = F / 'out' / d.name / f'{i:02d}'; o.mkdir(parents=True, exist_ok=True); (o / 'words.txt').write_text(''); (o / 'verdict.json').write_text(json.dumps({'verdict': f'left to build {n}', 'secs': 0, 'all': 0, 'name': a['jobs'][i - 1]['name'], 'last': ''}))
         at |= {a['jobs'][i - 1]['name'] for i in a.get('take') or [] if not (F / 'out' / d.name / f'{i:02d}' / 'verdict.json').exists()}
-    J = [j for j in json.loads(r.stdout) if j['name'] not in at]; d = F / 'asks' / f'build-{n}'
+    A_ = [j for l in r.stdout.strip().split('\n') if l.startswith('[') for j in json.loads(l)]; J = [j for i, j in enumerate(A_) if j['name'] not in at and j['name'] not in [k['name'] for k in A_[:i]]];      # (those that need the card first, then all the others)
+    d = F / 'asks' / f'build-{n}'
     if not J or d.exists(): return
     d.mkdir(parents=True); (d / 'ask.json').write_text(json.dumps({'id': d.name, 'by': 'the build itself', 'commit': h, 'jobs': [dict(j, want='build browser') for j in J]})); queue(d.name)
 
@@ -195,6 +197,20 @@ def show(id_, name=None):
     for i, V in D.items(): L = [l for l in V['last'].split('\n') if l.strip()]; print(f'{"ok " if V["verdict"] == "ok" else V["verdict"] + " ·"} {V["secs"]} s ({V["all"]} in all) {V["name"]} · {(L[-1] if L else "")[:200]}')
     print(f'{sum(V["verdict"] == "ok" for V in D.values())} ok, {sum(V["verdict"] != "ok" for V in D.values())} not, {len(T) - len(D)} still at work or waiting; its files: {O}/<nn>/')
 
+def now():
+    """one glance: the cores by their own clocks over eight seconds, the pages' real work beside the kernel's, what runs, what waits and since when"""
+    def snap():
+        D = {}
+        for p in os.listdir('/proc'):
+            if p.isdigit():
+                try: f = open(f'/proc/{p}/stat').read().rsplit(')', 1)[1].split(); D[p] = (int(f[11]), int(f[12]))
+                except OSError: pass
+        return D
+    a, t = snap(), time.time(); time.sleep(8); b, d = snap(), time.time() - t; u, k = (sum(b[p][i] - a[p][i] for p in b if p in a) / os.sysconf('SC_CLK_TCK') / d for i in (0, 1)); r, _, n, *w = (F / 'state').read_text().split(); J = []
+    for p in sorted(JOBS.iterdir(), key=lambda p: (F / 'asks' / p.name.split('_')[1] / 'ask.json').stat().st_mtime): _, i, x = p.name.split('_'); A = json.loads((F / 'asks' / i / 'ask.json').read_text()); J.append((A.get('by') or '?', A['jobs'][int(x) - 1]['name'], (time.time() - (F / 'asks' / i / 'ask.json').stat().st_mtime) / 60))
+    who = {}; [who.__setitem__(j[0], who.get(j[0], 0) + 1) for j in J]; q = subprocess.run(['nvidia-smi', '--query-gpu=utilization.gpu,memory.used', '--format=csv,noheader'], capture_output=True, text=True).stdout.strip(); done = sum(time.time() - v.stat().st_mtime < 600 for v in (F / 'out').glob('*/*/verdict.json'))
+    print(f'THE SECOND MACHINE: {u + k:.1f} of {n} cores busy ({u:.1f} real work, {k:.1f} the sandbox\'s kernel), {w[0] if w else "?"} browsers open, the card {q}; the farm\'s jobs: {r} run, {len(J)} wait, {done} ended in the last ten minutes' + (f'; the oldest waits {J[0][2]:.0f} min ({J[0][1]}, {J[0][0]}); whose: ' + ', '.join(f'{k} {v}' for k, v in sorted(who.items(), key=lambda x: -x[1])[:8]) if J else ''))
+
 def busy():
     r, u, n, *b = (F / 'state').read_text().split(); q = len(list(JOBS.iterdir())); d = len(list((F / 'out').glob('*/*/verdict.json'))); print(f'{r} of the farm\'s jobs run here, {q} wait, {d} have ended; {u} of {n} cores at work' + (f', {b[0]} browsers open on the whole machine' if b else ''))
 
@@ -209,6 +225,7 @@ if __name__ == '__main__':
         for n in A[2:]: (F / 'out' / A[1] / f'{int(n):02d}' / 'verdict.json').unlink(missing_ok=True); (JOBS / f'1_{A[1]}_{int(n):02d}').write_text('')
     elif A[0] == 'show': show(*A[1:3])
     elif A[0] == 'busy': busy()
+    elif A[0] == 'now': now()
     elif A[0] == 'builds': builds()
     elif A[0] == 'suite': suite(A[1], A[2])
     else: print(__doc__); sys.exit(2)

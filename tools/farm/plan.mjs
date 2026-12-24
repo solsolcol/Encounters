@@ -2,6 +2,7 @@
      { "id", "commit": the full id of the commit to be tried, "patch": a file beside it to be laid on that commit, or none, "jobs": [{ "name", "run", "mins", "want": "build browser" | "browser" | "" }] }
    AND A PUSH WITH A NEW BUILD NUMBER (build.py's BUILD) is a suite of its own: every harness, on that commit, but the walks of chapters of which no file has changed, and those whose last run, for the build before, is still at work (the two longest take half an hour there, and builds come faster): they take the next build. A long
    list, a suite or an ask of more than ten jobs, has eight machines at the most, fewer where other long lists are at work, so that some are always free for the short ones. A suite's jobs are named "<build> · <harness>"; farm.py builds reads them at home.
+   WHILE THE SECOND RENTED MACHINE IS ON (the file tools/farm/card/on; farm.py card2 on | off) A BUILD'S SUITE RUNS THERE and none here: over half of what waited here was suites, and films can run nowhere else for nothing.
    What cannot be read is told in a note and left out; nothing here may fail. */
 import fs from 'node:fs'; import { execFileSync } from 'node:child_process';
 const out = (k, v) => fs.appendFileSync(process.env.GITHUB_OUTPUT || '/dev/stdout', `${k}=${v}\n`), note = (t) => console.log('::notice title=plan::' + String(t).replace(/%/g, '%25').replace(/\r/g, '').replace(/\n/g, '%0A').slice(0, 3000));
@@ -16,7 +17,8 @@ const api = async (p) => JSON.parse(execFileSync('gh', ['api', 'repos/' + proces
 /* what else is still at work, or waits: of every other run not yet ended, the names of its jobs that have not */
 let OTHERS; const others = async () => { if (!OTHERS) { OTHERS = []; try { for (const st of ['in_progress', 'queued']) for (const r of (await api(`/actions/workflows/farm.yml/runs?status=${st}&per_page=40`)).workflow_runs || []) if (String(r.id) !== process.env.GITHUB_RUN_ID) OTHERS.push(((await api(`/actions/runs/${r.id}/jobs?per_page=100`)).jobs || []).filter(j => j.status !== 'completed').map(j => j.name)); } catch (e) { note('what is still at work could not be read: ' + e.message); } } return OTHERS; };
 const num = (ref) => { try { return /^BUILD = "(\d+)"/m.exec(git('show', ref + ':build.py'))[1]; } catch { return ''; } }, N = num('HEAD'), O = B ? num(B) : N; let most = 20;
-if (N && O && N !== O) try {
+const THERE = fs.existsSync('tools/farm/card/on'); if (N && O && N !== O && THERE) note(`build ${N}: its harnesses run on the second rented machine (tools/farm/card/on)`);
+if (N && O && N !== O && !THERE) try {
   const S = JSON.parse(execFileSync('python3', ['-I', 'tools/farm/farm.py', 'list', 'all'], { encoding: 'utf8' })), C = git('rev-parse', 'HEAD').trim(), at = new Set((await others()).flat().map(n => (/^\d+ · (.+)$/.exec(n) || [])[1]).filter(Boolean));
   /* A CHAPTER'S WALK IS NOT WALKED AGAIN WHEN NOTHING IT READS HAS CHANGED since the commit that made the build before (found by its own number, never by this push's first parent: what was saved in between counts): only when every file changed, but the records, the parts, the tools
      and the BUILD line itself, is another chapter's own: its file, or an asset whose key stands in that chapter's source and in no other, nor in the engine. Anything else, one line of the engine, and every chapter is walked */
