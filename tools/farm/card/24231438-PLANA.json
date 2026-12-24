@@ -1,7 +1,7 @@
 {
- "id": "24225748-HSPEED",
- "by": "H-SPEED",
- "commit": "a473112130ba4aed5f34fa4e4a4e1086d392878e",
+ "id": "24231438-PLANA",
+ "by": "PLAN-A",
+ "commit": "bdbc293571ff1a803b4f96cec1111c8cfca7b106",
  "jobs": [
   {
    "name": "motion check",
@@ -28,5 +28,5 @@
    "want": "build browser"
   }
  ],
- "patch": "24225748-HSPEED.patch"
+ "patch": "24231438-PLANA.patch"
 }
