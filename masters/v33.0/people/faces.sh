@@ -5,8 +5,8 @@
 #   sh masters/v33.0/people/faces.sh clerk        hands over to clerk.sh, which makes the whole of him since 23 Dec 2026 (R166: his paint at 2,048, his face by tools/face/newface.sh)
 #   sh masters/v33.0/people/faces.sh cheryl       makes her full body, to lay on assets/p55cherylh.glb
 #   sh masters/v33.0/people/faces.sh zavier       makes his full body, to lay on assets/p55zavh.glb, AND his far body, to lay on assets/p55zav.glb
-# Each prints where its files are; they are LOOKED AT in the game (the scene lab, a snapshot with SWAP) before they are moved onto the game's (by mv of a copy, never written
-# in place: a build's snapshots are hard links).
+# Each prints where its files are; his far body is LOOKED AT in the game (the scene lab, a snapshot with SWAP) before it is moved onto the game's (by mv of a copy, never written
+# in place: a build's snapshots are hard links). A NEAR HEAD IS HALF MADE HERE (24 Dec 2026): masters/v34.0/faces/rig/heads.sh finishes it, and what that makes is what the game ships.
 # THE STEPS: the body written plain (glbplain) · its arrays (readhead) · its face straight on, unlit (rface) · 478 points on that picture (lm.py, MediaPipe) · laid on the skin
 # in metres (to3d: it prints the body's scale) · the painted lashes taken off the lids, in the sheet (lidpaint) · FOR ZAVIER the shade round the eyes taken out of the paint
 # (delight: his skin over the eyes was painted at half the light of his cheek) · the shapes, the lids as paint (the two small sheets lidatlas.py makes) and FOR ZAVIER the
@@ -45,7 +45,7 @@ DEL=0; FLAT=0; LOW=0; FAR=; TALL=; LASHX=; TALLX=; BROWX=; FIX=; EYE=; EYEOPT=; 
 case "$1" in
   clerk)  exec sh "$ROOT/masters/v33.0/people/clerk.sh";;
   cheryl) OUT=assets/p55cherylh.glb; SC=0.81; LASH=1; FLAT=0.75; LOW=1; LASHX="LASHN=2.1 LASHW=1.15 LASHA=0.60 LASHLINE=1.3 LASHLA=0.7 LASHENDS=0.04 LASHSPAN=0.03,1.03 LASHTAPER=0.7 LASHFADE=0.75"; FIX=corners,fan=0.35,under=0.80; EYE=1; EYEOPT=fwd=0.0024,back_out=0.0014,tu=0.0010,tl=0.0009,fold=1,lcap=0.0002,lslope=0.12;;
-  zavier) OUT=assets/p55zavh.glb;    SC=0.87; LASH=0.9; DEL=1.0; FLAT=0.8; FAR=assets/p55zav.glb; TALL=1.8; LASHX="LASHN=2.6 LASHW=1.5 LASHA=0.58 LASHLINE=1.9 LASHLA=0.6 LASHENDS=0.04 LASHSPAN=0.03,1.05 LASHTAPER=0.75 LASHFADE=0.75"; TALLX="TALLLID=0.70 TALLLIDR=1.8 TALLSHADE=0.58 TALLREACH=1.1 TALLLOW=0.32 TALLWIDE=2.3 TALLWIDEIN=2.1 TALLALMOND=1 TALLALMPEAK=0.46 TALLALMQ=1.0"; BROWX="BROWIN=2.5"; FIX=nostrils,collar,fan; EYE=1; FARFIX=nostrils,collar,fan; GAP="GAPMORE=1.0"; FARGAP="GAPMORE=2.0";;
+  zavier) OUT=assets/p55zavh.glb;    SC=0.87; LASH=0.9; DEL=1.0; FLAT=0.8; FAR=assets/p55zav.glb; TALL=1.8; LASHX="LASHN=2.6 LASHW=1.5 LASHA=0.58 LASHLINE=1.9 LASHLA=0.6 LASHENDS=0.04 LASHSPAN=0.03,1.05 LASHTAPER=0.75 LASHFADE=0.75"; TALLX="TALLLID=0.70 TALLLIDR=1.8 TALLSHADE=0.58 TALLREACH=1.1 TALLLOW=0.32 TALLWIDE=2.3 TALLWIDEIN=2.1 TALLALMOND=1 TALLALMPEAK=0.46 TALLALMQ=1.0"; BROWX="BROWIN=2.5"; FIX=nostrils,collar,fan; EYE=1; FARFIX=nostrils,collar,fan; GAP=; FARGAP="GAPMORE=2.0";;
   *) echo "who? (clerk, cheryl, zavier)"; exit 1;; esac
 F=$ROOT/masters/v33.0/src/people/face-$1; mkdir -p "$F"; cp tools/glbplain.mjs "$T/facepack.mjs" "$T/glbset.mjs" "$T/takesfrom.mjs" "$ND/"
 if [ -f "$F/body.glb" ]; then BODY=$F/body.glb; else BODY=$F/plain.glb; fi
@@ -80,6 +80,7 @@ if [ -n "$TALL" ]; then
 fi
 if [ -n "$FIX" ]; then $MP "$T/facefix.py" "$MESH" "$LMS" "$SHEET" "$F/tex6.png" $SC $FIX "$F/fix"; SHEET=$F/tex6.png; fi
 # (R179, 24 Dec 2026: "I didnt ask for zavier's brows to be connected, i only asked for it to be slightly longer") plain skin between the two brows, each brow ending in its own hairs: tools/face/browgap.py, last of all that touches the paint there
+# (Zavier's near body gets it from masters/v34.0/faces/rig/heads.sh, which comes after this and has done it since build 174: asked for in both it is laid twice, each brow 0.4 mm shorter than he saw. His far body gets it here.)
 if [ -n "$GAP" ]; then env $GAP $MP "$T/browgap.py" "$MESH" "$LMS" "$SHEET" "$F/tex7.png" $SC "$F/gap-"; SHEET=$F/tex7.png; fi
 env LASH=$LASH $LASHX BANDFLAT=$FLAT BANDLOW=$LOW EYESHAPE=${EYE:-0} EYEOPT=$EYEOPT EYEOUT=$F/eyes.npz EDGETEX=$EDGE LASHTEX=$SHEET LIDSHEET=$F/lids-paint.png LIDDATA=$F/lids-data.png LIDPREVIEW=$F/lids-flat.png $MP "$T/facerig.py" "$MESH" "$LMS" "$F/rig.npz" $SC "$F/tex.png"
 rm -rf "$F/pack"; $MP "$T/facepack.py" "$F/rig.npz" "$F/pack"
@@ -89,7 +90,7 @@ if [ "$1" = zavier ]; then
   NODE_PATH=$ND/node_modules node tools/belttone.cjs "$F/shoed.glb" "$F/out.glb" > "$F/belt.log" 2>&1
 fi
 (cd "$ND" && node takesfrom.mjs "$F/out.glb" "$ROOT/$OUT" "$F/out-takes.glb") && mv "$F/out-takes.glb" "$F/out.glb"
-echo "made $F/out.glb (the lids straight on, without light: $F/lids-flat.png): look at it in the game, then: cp $F/out.glb $F/new.glb && mv $F/new.glb $OUT"
+echo "made $F/out.glb (the lids straight on, without light: $F/lids-flat.png): the first eleven movements only. THE GAME'S HEAD HAS SEVENTY-THREE, real teeth and a tongue: laid over $OUT as it is, this file takes the acting out of the finale and passes the face check. NEXT: cp $F/out.glb $F/eleven.glb && sh masters/v34.0/faces/rig/heads.sh $1        (FIT=1 before it if the SHAPE has changed, not only the paint)"
 if [ -n "$FAR" ]; then
   [ -f "$F/far-before.glb" ] || { echo "no $F/far-before.glb (his far body as it was before any of this)"; exit 1; }
   mkdir -p "$F/far"; (cd "$ND" && node glbplain.mjs "$F/far-before.glb" "$F/far/plain.glb"); python3 -I "$T/readhead.py" "$F/far/plain.glb" "$F/far/full.npz" > /dev/null

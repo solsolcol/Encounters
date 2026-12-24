@@ -1,5 +1,7 @@
 # env.sh · WHAT EVERY JOB ON THE RENTED MACHINE IS GIVEN, IN ONE PLACE (sourced by every script here and by the queue before each job; /root/env.sh is a link to it). Change the browser's way of drawing here and nowhere else.
 # VULKAN, never OpenGL (HUNT-WORLD, 24 Dec 2026): the card's OpenGL path leaves a whole thing (a face, a wall, the sofa, the sky) out of 1 or 2 pictures of every 100 without a word; 530 moments drawn twice on Vulkan: none different; one moment drawn 400 times: none missing; the same speed.
+# --disable-accelerated-2d-canvas (HUNT-GONE, the same evening): on that path a page often opened with every picture PAINTED on a 2D canvas empty for its whole life (walls, ceilings, carpets, curtains pure black: 13 of 14 pages), with no error; painted in the page's own memory they are whole. Any film or picture made
+# on Vulkan between 18:19 and 18:37 UTC of 24 Dec 2026 whose walls are black is thrown away. A quick test of a page: read one pixel of each map that is a canvas.
 export PATH=/workspace/node/bin:$PATH REAL_GPU=1
 [ -f /workspace/chrome.path ] && export CHROMIUM_PATH=$(cat /workspace/chrome.path)
-export GPU_ARGS="--headless=new --ignore-gpu-blocklist --enable-gpu --use-gl=angle --use-angle=vulkan --enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan --disable-vulkan-surface"
+export GPU_ARGS="--headless=new --ignore-gpu-blocklist --enable-gpu --use-gl=angle --use-angle=vulkan --enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan --disable-vulkan-surface --disable-accelerated-2d-canvas"

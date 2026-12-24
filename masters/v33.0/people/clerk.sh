@@ -37,4 +37,4 @@ python3 -I tools/recloth.py $D/sheet.png $D/mask.pgm $D/uniform.png \
 node tools/sheetio.mjs put assets/e4devg.glb $D/uniform.png $D/body.glb
 rm -f $D/first-plain.glb $D/first.glb $D/mask.pgm $D/sheet.webp $D/uniform.webp; rm -rf $D/face
 sh tools/face/newface.sh p55clerk $D/body.glb --man --work $D/face --takes assets/p55clerk.glb
-echo "look at $D/face/face.sheet.png full size, and at him in the game (the scene lab, a snapshot with SWAP), then: cp $D/face/p55clerkh.glb $D/new.glb && mv $D/new.glb assets/p55clerk.glb (or at the size he is seen at: node tools/texfit.mjs $D/face/p55clerkh.glb $D/new.glb c=1024)"
+echo "look at $D/face/face.sheet.png full size. These are the first eleven movements only: laid over assets/p55clerk.glb as it is, this file takes his acting, his teeth and his tongue out. NEXT: node tools/texfit.mjs $D/face/p55clerkh.glb masters/v33.0/src/people/face-clerk/eleven.glb c=1024 (the size he is seen at), then FIT=1 sh masters/v34.0/faces/rig/heads.sh clerk"

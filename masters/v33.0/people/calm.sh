@@ -1,6 +1,7 @@
 #!/bin/sh
 # v33.0 · HOW THE TWO OF THEM STAND, and his hands as he walks (23 Dec 2026). Run after people.sh, faces.sh or any mend of their paint, on whatever files are in assets/: it adds or writes over
-# the takes named and proves everything else in each file unchanged (tools/takeblend.mjs), so its place in the order does not matter, and running it twice changes nothing.
+# the takes named and proves everything else in each file unchanged (tools/takeblend.mjs), so running it twice changes nothing.
+# THE BODIES MADE AGAIN FROM THEIR SOURCES, IN THIS ORDER: people.sh, faces.sh (his far body), this, walks.sh (it makes Walk_Even and both Walk_Hurry out of the walks as this leaves them, once, and takes `Walking` out of both files).
 #   sh masters/v33.0/people/calm.sh
 # Every take it uses is in the files already, Meshy's own on their own rigs; nothing is bought and no bone is bent by a number of ours. Measured on their own posed skin by
 #   node tools/probes/armhang.mjs assets/p55cheryl.glb assets/p55cheryl.glb "Idle_Calm+Idle@0,Talk_Calm" 10        and        node tools/probes/filejoints.mjs assets/p55zav.glb 12 Walking,Idle_3
@@ -17,4 +18,8 @@ if ! node tools/mergetakes.mjs list assets/p55cheryl.glb | grep -q '"Quick_Walk 
 fi
 node tools/takeblend.mjs assets/p55cheryl.glb assets/p55cheryl.glb "Quick_Walk=Quick_Walk+Idle_Calm@0:hand"
 # HIS HANDS QUIET: the fight's finger keys out of his walk and his stand; his wrists as he walks as they are when he stands
-node tools/takeblend.mjs assets/p55zav.glb assets/p55zav.glb "Walking=Walking-:fingers" "Walking=Walking+Idle_3@0:hand" "Idle_3=Idle_3-:fingers"
+# (24 Dec 2026: since walks.sh his shipped file has no `Walking`: his two walks were made from it, quiet already. Asked for a take that is not there this stopped here with an error, her half done and his not)
+if node tools/mergetakes.mjs list assets/p55zav.glb | grep -q '"Walking ('; then
+  node tools/takeblend.mjs assets/p55zav.glb assets/p55zav.glb "Walking=Walking-:fingers" "Walking=Walking+Idle_3@0:hand"
+fi
+node tools/takeblend.mjs assets/p55zav.glb assets/p55zav.glb "Idle_3=Idle_3-:fingers"

@@ -1,8 +1,9 @@
 # lib.py: what everything here shares: a recording opened, its face in millimetres on the kit's own head, its head's turns, its talk and its silences
 import numpy as np, json, os, re, sys, glob
 from scipy.ndimage import gaussian_filter1d, median_filter
-HERE='/tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/ag/h-act'; SC='/tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad'
-Z=np.load(SC+'/ag/f-rig/ict/ict.npz'); NEU=Z['neutral'].astype(np.float64); EXP=Z['exp']; EN=[str(x) for x in Z['expN']]; EI={n:i for i,n in enumerate(EN)}
+HERE=os.environ.get('ACT_WORK') or os.getcwd()            # THE WORK FOLDER, make.sh's: beat/ and out/sh/ (the recordings' numbers: get.py, shoulders.py), person-*.json, talk95-*.json, marks/ and heads.json of the shipped heads, rows-lips.json, out/. (It was one session's own temporary folder, written out in seven files: gone with it, nobody's performance could have been made again)
+RIG=os.environ.get('FACERIG_DATA') or '/home/user/Encounters/masters/v34.0/faces/rig'; HERO=os.environ.get('HERO_DROP') or HERE+'/hero'      # ict/ict.npz (../rig/README.md); and the new head of Cheryl that was dropped (R200), for the drawings of strip3, ham and doll2 alone
+Z=np.load(RIG+'/ict/ict.npz'); NEU=Z['neutral'].astype(np.float64); EXP=Z['exp']; EN=[str(x) for x in Z['expN']]; EI={n:i for i,n in enumerate(EN)}
 LM68=[1225,1888,1052,367,1719,1722,2199,1447,966,3661,4390,3927,3924,2608,3272,4088,3443,268,493,1914,2044,1401,3615,4240,4114,2734,2509,978,4527,4942,4857,1140,2075,1147,4269,3360,1507,1542,1537,1528,1518,1511,3742,3751,3756,3721,3725,3732,5708,5695,2081,0,4275,6200,6213,6346,6461,5518,5957,5841,5702,5711,5533,6216,6207,6470,5517,5966]
 MM=88/np.linalg.norm(NEU[LM68[36]]-NEU[LM68[45]])          # the units Until Dawn was read in: outer eye corners 88 mm apart
 def ict(n):

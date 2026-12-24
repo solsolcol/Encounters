@@ -5,9 +5,9 @@ UD={'brows':(1.4,1.7),'lower lids':(1.2,1.4),'cheeks':(1.8,2.3),'wings':(2.1,2.4
 UPSET={'frightened','terrified','near tears','hurt','sick'}
 class Marks:
     def __init__(s,who):                                        # where each of the 478 places sits on the new head (Cheryl), or the shipped head's own list (the men, until theirs are made)
-        M=json.load(open('/tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/alive/%s.json'%who)); s.rest=np.array(M['rest']); s.new=os.path.exists('/tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/hero/drop/hero-%s-shape.pkl'%who)
+        M=json.load(open(HERE+'/marks/%s.json'%who)); s.rest=np.array(M['rest']); s.new=os.path.exists(HERO+'/hero-%s-shape.pkl'%who)
         if s.new:
-            d=doll(who); K=D2.K; A=s.rest[[33,133,362,263,61,291,1,152,107,336,70,300]]; B=d.P[[K.LM68[q] for q in (36,39,42,45,48,54,30,8,21,22,17,26)]]; ca,cb=A.mean(0),B.mean(0); U,Z,Vt=np.linalg.svd((B-cb).T@(A-ca)); Q=U@np.diag([1,1,np.sign(np.linalg.det(U@Vt))])@Vt; sc=(Z*[1,1,np.sign(np.linalg.det(U@Vt))]).sum()/((A-ca)**2).sum(); G=(s.rest[:468]-ca)@Q.T*sc+cb; from scipy.spatial import cKDTree; a,b=K.RNG['face']; s.ix=a+cKDTree(d.P[a:b]).query(G)[1]; s.ix[13]=K.LM68[62]; s.ix[14]=K.LM68[66]; s.mm=1000*d.u; s.d=d; s.P0=d.P[s.ix]*s.mm; s.fit=float(np.linalg.norm(d.P[s.ix]-G,axis=1).mean()*s.mm)
+            import doll2 as D2; d=doll(who); K=D2.K; A=s.rest[[33,133,362,263,61,291,1,152,107,336,70,300]]; B=d.P[[K.LM68[q] for q in (36,39,42,45,48,54,30,8,21,22,17,26)]]; ca,cb=A.mean(0),B.mean(0); U,Z,Vt=np.linalg.svd((B-cb).T@(A-ca)); Q=U@np.diag([1,1,np.sign(np.linalg.det(U@Vt))])@Vt; sc=(Z*[1,1,np.sign(np.linalg.det(U@Vt))]).sum()/((A-ca)**2).sum(); G=(s.rest[:468]-ca)@Q.T*sc+cb; from scipy.spatial import cKDTree; a,b=K.RNG['face']; s.ix=a+cKDTree(d.P[a:b]).query(G)[1]; s.ix[13]=K.LM68[62]; s.ix[14]=K.LM68[66]; s.mm=1000*d.u; s.d=d; s.P0=d.P[s.ix]*s.mm; s.fit=float(np.linalg.norm(d.P[s.ix]-G,axis=1).mean()*s.mm)
             s.D={k:v[s.ix]*s.mm for k,v in d.D.items()}
         else: s.names=M['names']; s.D=np.array(M['move']); s.P0=s.rest[:468]; s.fit=0
     def go(s,N,O,blinks=False):                                 # (time, 468, 3) in mm from rest

@@ -1,7 +1,7 @@
 # shoulders.py: of the recordings our lines use, the two collar bones' turns (BEAT's own body file, streamed and thrown away: nothing of it is kept but these six columns)
 import json,sys,os,re,subprocess,io,time,numpy as np
 from concurrent.futures import ProcessPoolExecutor
-H='/tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/ag/h-act/'; L=[s['rfilename'] for s in json.load(open(H+'../../learn/beat-list.json'))['siblings']]; B='https://huggingface.co/datasets/haiyangliu0/BEAT/resolve/main/'
+H=(os.environ.get('ACT_WORK') or os.getcwd())+'/'; os.makedirs(H+'out/sh',exist_ok=True); from get import L; B='https://huggingface.co/datasets/haiyangliu0/BEAT/resolve/main/'
 def order(txt):
     n=1; out={}; j=None
     for l in txt.split('\n'):

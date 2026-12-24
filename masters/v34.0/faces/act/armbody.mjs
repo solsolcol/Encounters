@@ -2,7 +2,7 @@
      node tools/probes/armhang.mjs <body.glb> <takes.glb[,takes2.glb]> <Take,Take|U+L@t,...> [N=8]
    For each take (or a mix, upper of U on the legs of L held at t seconds): the upper arm's angle off the hanging line (out to the side, and fore and aft), the elbow's bend, the
    hand's turn at the wrist, the nearest the hand comes to the body's own skin (cm; under 0: inside), how much of the arm is inside it, and the hips' width between the hands. */
-import { createRequire } from 'node:module'; const RQ = createRequire('/home/user/deps/node_modules/x.js'); const { NodeIO } = RQ('@gltf-transform/core'), { ALL_EXTENSIONS } = RQ('@gltf-transform/extensions'), { MeshoptDecoder } = RQ('meshoptimizer'); import * as THREE from '/home/user/Encounters/node_modules/three/build/three.module.js'; import fs from 'node:fs'; import { bodyLay, bodyBack } from '/tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/ag/h-act/eng/body.mjs';
+import { createRequire } from 'node:module'; const RQ = createRequire('/home/user/deps/node_modules/x.js'); const { NodeIO } = RQ('@gltf-transform/core'), { ALL_EXTENSIONS } = RQ('@gltf-transform/extensions'), { MeshoptDecoder } = RQ('meshoptimizer'); import * as THREE from '/home/user/Encounters/node_modules/three/build/three.module.js'; import fs from 'node:fs'; import { bodyLay, bodyBack } from '/home/user/Encounters/src/faces/body.mjs';
 await MeshoptDecoder.ready; const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder });
 const [BODY, TF, LIST, NA, ACTS, WHO] = process.argv.slice(2), N = +(NA || 3), doc = await io.read(BODY), root = doc.getRoot();
 const map = new Map(), byName = new Map(), scene = new THREE.Scene();

@@ -1,15 +1,15 @@
 # doll2.py: Cheryl's new head (H-HEAD's drop) moved by the engine's names, with her own skin, the engine's own rule for a frightened brow (src/faces/head.mjs), her eyes turned
-import os,sys,pickle,ctypes,re; SC='/tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad'; os.environ.setdefault('FACERIG_DATA',SC+'/ag/f-rig'); sys.path[:0]=['/home/user/Encounters/masters/v34.0/faces/rig',SC+'/ag/h-head']
+import os,sys,pickle,ctypes,re; HERE=os.environ.get('ACT_WORK') or os.getcwd(); HERO=os.environ.get('HERO_DROP') or HERE+'/hero'; sys.path[:0]=['/home/user/Encounters/masters/v34.0/faces/rig']      # (FACERIG_DATA: ../rig/README.md)
 import numpy as np, ictlib as K; from PIL import Image
 class _U(pickle.Unpickler):
     def find_class(s,m,n):
         try: return super().find_class(m,n)
         except Exception: return type(n,(),{'__setstate__':lambda s,st:s.__dict__.update(st if isinstance(st,dict) else {}),'__init__':lambda s,*a:None})
-LIB=ctypes.CDLL(os.path.dirname(os.path.abspath(__file__))+'/libdoll2.so'); P_=lambda a:a.ctypes.data_as(ctypes.c_void_p)
+LIB=ctypes.CDLL(HERE+'/libdoll2.so'); P_=lambda a:a.ctypes.data_as(ctypes.c_void_p)
 lin=lambda c:np.where(c<=0.04045,c/12.92,((c+0.055)/1.055)**2.4)
 class Doll2:
     def __init__(s,who='cheryl',file=None):
-        D=_U(open(file or SC+'/hero/drop/hero-%s-shape.pkl'%who,'rb')).load(); s.P=np.asarray(D['P'],np.float64); s.D={k:np.asarray(v,np.float32) for k,v in D['D'].items()}; s.E={}
+        D=_U(open(file or HERO+'/hero-%s-shape.pkl'%who,'rb')).load(); s.P=np.asarray(D['P'],np.float64); s.D={k:np.asarray(v,np.float32) for k,v in D['D'].items()}; s.E={}
         for k,v in D['E'].items(): d=v if isinstance(v,dict) else v.__dict__; s.E[k]=d
         n=len(s.P); s.col=np.zeros((n,3),np.float32); R=K.RNG; q=lambda a:slice(*R[a])
         for a,c in (('head',(.52,.33,.24)),('socket',(.20,.05,.05)),('eyeSL',(.42,.2,.16)),('eyeSR',(.42,.2,.16)),('gums',(.36,.12,.12)),('teeth',(.72,.68,.60)),('ballL',(.62,.60,.58)),('ballR',(.62,.60,.58))): s.col[q(a)]=c
@@ -30,7 +30,7 @@ class Doll2:
         for e in 'LR':
             s.at[e]=(len(s.col),len(s.col)+len(G)); s.T=np.vstack([s.T,np.array(F,np.int32)+len(s.col)]); s.UV=np.vstack([s.UV,np.full((len(F),6),-1,np.float32)]); s.col=np.vstack([s.col,cb]); s.wet=np.concatenate([s.wet,np.ones(len(G),np.uint8)])
         s.T=np.ascontiguousarray(s.T.astype(np.int32)); s.UV=np.ascontiguousarray(s.UV.astype(np.float32)); s.col=np.ascontiguousarray(s.col.astype(np.float32))
-        t=np.asarray(Image.open(SC+'/hero/drop/skin-%s-face.jpg'%who).convert('RGB').resize((1024,1024),Image.LANCZOS),np.float32)/255; s.tex=np.ascontiguousarray(lin(t).astype(np.float32)); s.u=0.088/np.linalg.norm(s.P[K.LM68[36]]-s.P[K.LM68[45]]); s.ctr=np.array([s.P[K.LM68[30],0],s.P[K.LM68[30],1]+0.004/s.u,s.P[:,2].mean()]); s.neck=np.array([s.ctr[0],s.P[K.LM68[8],1]-0.005,s.P[K.LM68[30],2]-0.105])
+        t=np.asarray(Image.open(HERO+'/skin-%s-face.jpg'%who).convert('RGB').resize((1024,1024),Image.LANCZOS),np.float32)/255; s.tex=np.ascontiguousarray(lin(t).astype(np.float32)); s.u=0.088/np.linalg.norm(s.P[K.LM68[36]]-s.P[K.LM68[45]]); s.ctr=np.array([s.P[K.LM68[30],0],s.P[K.LM68[30],1]+0.004/s.u,s.P[:,2].mean()]); s.neck=np.array([s.ctr[0],s.P[K.LM68[8],1]-0.005,s.P[K.LM68[30],2]-0.105])
     def weights(s,w):                                            # engine names to the head's own, with the engine's rule for two muscles on one brow
         o={}
         for n,v in w.items():

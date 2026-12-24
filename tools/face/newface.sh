@@ -38,3 +38,4 @@ if [ -n "$FAR" ]; then step "its lighter body, the same surface"; F=$W/far; mkdi
   $MP "$T/bandsoft.py" "$F/full-eye.npz" "$W/lm3d.npy" $SC $([ "$LOW" = 1 ] && echo 0.001 || echo $FLAT) "$F/nor.npy" "$FS" >> "$F/far.log" 2>&1; (cd "$ND" && node glbset.mjs "$FAR" "$W/$KEY.glb" "$FS" "$F/nor.npy" "$F/places.npy") >> "$F/far.log" 2>&1; rm -f "$F/plain.glb" "$F"/full*.npz; fi
 rm -f "$W/plain.glb" "$W"/tex4-edge.png "$W/none.png"; DONE=1; echo "made $W/${KEY}h.glb"; [ -z "$FACE_ONLYFAR" ] || exit 0
 if [ -f "$T/facecheck" ]; then step "the check"; sh "$T/facecheck" "$W/${KEY}h.glb" --$SEX --sheet "$W/face.sheet.png"; fi
+echo "the first eleven movements only. NEXT, before it goes into the game: sh masters/v34.0/faces/rig/newhead.sh $KEY $W <the game's file .glb>        (seventy-three, real teeth and a tongue: chaptertest refuses a face without them)"

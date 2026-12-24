@@ -2,7 +2,9 @@
 #   turns from the body's own file (first joints only), the voice's loudness and pitch a hundred times a second, the words and the sounds with their times. The sound itself is read once and thrown away.
 import json,sys,os,re,subprocess,io,time,numpy as np
 from concurrent.futures import ProcessPoolExecutor
-HERE=os.path.dirname(os.path.abspath(__file__)); L=[s['rfilename'] for s in json.load(open(HERE+'/../../learn/beat-list.json'))['siblings']]; B='https://huggingface.co/datasets/haiyangliu0/BEAT/resolve/main/'
+HERE=os.environ.get('ACT_WORK') or os.getcwd()      # (the work folder: beat/ is filled there)
+if not os.path.exists(HERE+'/beat-list.json'): subprocess.run(['curl','-sSf','-m','90','-o',HERE+'/beat-list.json','https://huggingface.co/api/datasets/haiyangliu0/BEAT'],check=True)      # every recording's name, from the collection's own page
+os.makedirs(HERE+'/beat',exist_ok=True); L=[s['rfilename'] for s in json.load(open(HERE+'/beat-list.json'))['siblings']]; B='https://huggingface.co/datasets/haiyangliu0/BEAT/resolve/main/'
 def curl(u,o=None,t=100):
     for tr in range(6):
         r=subprocess.run(['curl','-sS','-L','-m',str(t),'-w','%{http_code}','-o',o,u],capture_output=True,text=True)
@@ -43,6 +45,7 @@ def one(s):
 if __name__=='__main__':
     W=[]
     for a in sys.argv[1:]:                                     # e.g. 8:1:* or 8:0:1,20,40 or *:1:first
+        if a=='used': U={m['rec'] for q in ('ch2','zv2','ck2') for m in json.load(open(HERE+'/out/%s.json'%q)).values()}|{h['rec'] for q in json.load(open(HERE+'/out/listen.json')).values() for h in q.values()}; W+=[s[:-5] for s in L if s.endswith('.json') and s.split('/')[-1][:-5] in U]; continue      # every recording the choices in out/ name
         p,k,i=a.split(':')
         for s in L:
             m=re.search(r'/(\d+)_([a-z]+)_(\d+)_(\d+)_(\d+)\.json$',s)

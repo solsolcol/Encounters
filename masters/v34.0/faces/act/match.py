@@ -1,7 +1,7 @@
 # match.py <out.json> <who=rec-prefix> ... [LINES=a,b] : EACH OF OUR LINES GIVEN ONE UNBROKEN STRETCH OF ONE REAL PERSON, by the rhythm of the voice (talk and pauses, loudness, pitch, where the stresses fall), stretched a little
 #   to lay their stresses on ours (subsequence time warping, every step between two thirds and one and a half times their own pace, made smooth after)
 import sys; sys.path.insert(0,'.'); from lib import *; import subprocess, re
-REPO='/home/user/Encounters'; HZ=30; ROWS=json.load(open(SC+'/b177/rows-lips.json')); LINES={r['key']:r for r in json.load(open(REPO+'/masters/v33.0/script/lines.json'))['lines']}
+REPO='/home/user/Encounters'; HZ=30; ROWS=json.load(open(HERE+'/rows-lips.json')); LINES={r['key']:r for r in json.load(open(REPO+'/masters/v33.0/script/lines.json'))['lines']}
 FUNC=set('a an the and or but if so of to in on at it its it\'s is was were be been am are i i\'m you your me my he she him her his we us our they them their this that there then than as for with from by do did does done have has had not no can could would should will just only'.split())
 def wavof(k):
     f=next((q for q in (REPO+'/assets/audio-opus/%s.ogg'%k,REPO+'/assets/audio/%s.mp3'%k) if os.path.exists(q)),None)

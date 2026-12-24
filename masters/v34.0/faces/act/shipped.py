@@ -1,8 +1,8 @@
 # shipped.py: the three heads the game ships, in millimetres: what each movement carries each mark (marks.mjs), through the engine's own drive
 import json,re,subprocess,numpy as np,os
-SC='/tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad'; HERE=SC+'/ag/h-act'; HD=json.load(open(HERE+'/heads.json'))
+HERE=os.environ.get('ACT_WORK') or os.getcwd(); HD=json.load(open(HERE+'/heads.json'))
 class Head:
-    def __init__(s,who): M=json.load(open(SC+'/ag/mesh/marks-%s.json'%who)); s.names=M['names']; s.rest=np.array(M['rest'])[:468]; s.D=np.array(M['move'])[:,:468]; s.who=who; assert s.names==HD[who]['names']
+    def __init__(s,who): M=json.load(open(HERE+'/marks/%s.json'%who)); s.names=M['names']; s.rest=np.array(M['rest'])[:468]; s.D=np.array(M['move'])[:,:468]; s.who=who; assert s.names==HD[who]['names']
     def go(s,W): return np.einsum('ti,ikc->tkc',np.asarray(W,float),s.D)          # (time, marks, xyz) mm from the file's own rest
 R={'brows':[9,107,336,105,334,70,300,66,296,69,299,108,337],'lower lids':[145,374,153,380,144,373,110,339],'cheeks':[205,425,50,280,118,347,101,330],'wings':[129,358,49,279,48,278],'upper lip':[0,37,267,39,269,164],'lower lip':[17,84,314,152],'corners':[61,291]}
 if __name__=='__main__':

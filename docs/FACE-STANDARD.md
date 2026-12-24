@@ -67,11 +67,11 @@ by its own limit. The numbers never replace the eye: the sheet is opened full si
 
 ## 5 · What a new chapter carries
 
-SINCE BUILD 173 (24 Dec 2026, R170, R178) THE MOVING FACE IS THE GAME'S OWN ENGINE (`src/faces`, handed to a chapter as `ctx.faces`), and a new person's head carries fifty-seven movements with real teeth, gums and a tongue
-(`masters/v34.0/faces/rig/run.sh`, then `heads.sh`, after `newface.sh`). A chapter carries only how a face is laid on its bodies: from `masters/v33.0/parts`, whole, in `c_cast.js` `faceU`, `LIDGLSL`, `LIDVERT`, `lidHook`, `lashHook`,
+SINCE BUILD 173 (24 Dec 2026, R170, R178) THE MOVING FACE IS THE GAME'S OWN ENGINE (`src/faces`, handed to a chapter as `ctx.faces`), and a new person's head carries seventy-three movements with real teeth, gums and a tongue
+(one command after `tools/face/newface.sh`: `masters/v34.0/faces/rig/newhead.sh`; the finale's own three by `heads.sh`. The first recipe alone makes ELEVEN: `chaptertest` refuses such a head since 24 Dec 2026). A chapter carries only how a face is laid on its bodies: from `masters/v33.0/parts`, whole, in `c_cast.js` `faceU`, `LIDGLSL`, `LIDVERT`, `lidHook`, `lashHook`,
 `mouthHook`, `lidLine`, `filmLightHook`, `facePlace`; in `c_zface.js` `eyesGo`, `faceOf`, `faceWrite`, `faceDo`, `faceFilm`, `facePlay`, `faceFull`. ITS OWN: who its people are and how much each shows (`SELF55`), the scenes' moods
-(`MOOD55`), whose lines they are (`WHO55`), and one file of its lines, `assets/faces-<chapter>.json`, made from the acting notes (`masters/v34.0/faces/notes`), the lips read from each voice (`tools/face/voice/speak.py`) and a real person's
-upper face under each line (`masters/v34.0/faces/learn/beds.py`) by `masters/v34.0/faces/engine/pack.mjs`; `chaptertest` fails a line of a person with a face that has none, or one as long as an older take. HOW STRONG A FEELING IS comes
+(`MOOD55`), whose lines they are (`WHO55`), and one file of its lines, `assets/faces-<chapter>.json`, made from the acting notes (`masters/v34.0/faces/notes`), when each sound is said (`tools/face/voice/speak.py`), the lips made from those words (`lips.py` beside it) and a real person's
+upper face under each line (`masters/v34.0/faces/learn/beds.py`) by `masters/v34.0/faces/engine/pack.mjs`, the performances laid in last (`act/pack3.mjs`). THE ORDER IS IN ONE SCRIPT, the finale's: `masters/v34.0/faces/e5c5.sh`; `chaptertest` fails a line of a person with a face that has none, or one as long as an older take. HOW STRONG A FEELING IS comes
 from people measured, never from a guess (`docs/research/V34.0-FACES-LEARNT.md`, `mind/feelings.json`). `facecheck --code` reads both halves.
 
 SINCE BUILD 175 (24 Dec 2026, R180: "this current state is still not good enough and the facial expressions are still not polished enough and not expressive enough or nuanced enough"; docs/V34.0-FACES-PLAN.md section 8.3) A NEW PERSON ALSO GETS, in this order:

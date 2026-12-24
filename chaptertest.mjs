@@ -739,6 +739,8 @@ if (VOICE && Array.isArray(VOICE.LINES)) {
     if (OLD[f]) continue;
     const sha = createHash('sha256').update(readFileSync(join(DIR, 'assets', f))).digest('hex');
     if (!pass[sha]) errs.push(`ERR face: assets/${f} carries a face that has not passed the check: sh tools/face/facecheck assets/${f}`);
+    /* (24 Dec 2026) and it is the whole head. The first recipe (faces.sh, clerk.sh, newface.sh) makes eleven movements, and such a file passes every limit of the check: over a shipped head it takes the acting, the teeth and the tongue out, and src/faces lays it the old way without a word */
+    if (!j.includes('"browWorryLeft"')) errs.push(`ERR face: assets/${f} carries the first eleven movements only, not the seventy-three the engine plays: masters/v34.0/faces/rig/heads.sh (the finale's three) or newhead.sh (anyone new)`);
   }
   for (const f of Object.keys(OLD)) if (!seen.includes(f)) errs.push(`ERR face: '${f}' is excused in chaptertest and carries no face any more`);
   for (const f of readdirSync(chapDir, { recursive: true }).filter(f => f.endsWith('.js') && /\blookX\b/.test(readFileSync(join(chapDir, f), 'utf8')))) {

@@ -1,14 +1,14 @@
 # strip3.py <out.jpg> <choice.json> <line> ... [FPS COLS K YAW NOPOST=1 LIPSONLY=1]: a line played whole on the head, pictures in time, the word under each
-import sys; sys.path.insert(0,'.'); from act2 import *; import doll2 as D2; from PIL import Image, ImageDraw, ImageFont
+import sys; sys.path.insert(0,'.'); from act2 import *; from PIL import Image, ImageDraw, ImageFont
 ft=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',16); _d={}
 def doll(who):
-    w=who if os.path.exists(SC+'/hero/drop/hero-%s-shape.pkl'%who) else 'cheryl'
+    import doll2 as D2; w=who if os.path.exists(HERO+'/hero-%s-shape.pkl'%who) else 'cheryl'
     if w not in _d: _d[w]=D2.Doll2(w)
     return _d[w]
 def corners(N,O,f,who='cheryl'):                                 # the mouth's corners by measure: never up in a line nobody is glad in (what lifts them past it is taken off, then drawn down)
     d=doll(who); mm=1000*d.u; ix={n:i for i,n in enumerate(N)}; O=O.copy(); up={'polite':2.4,'relieved':2.4,'amused':4.0}; dn={'near tears':-2.0,'hurt':-1.6,'terrified':-1.6,'frightened':-1.4,'ashamed':-1.0,'concerned':-.9,'uneasy':-.9,'sick':-1.2,'doubtful':-.6,'tired':-.7,'puzzled':-.6,'calm':-.6,'pensive':-.6,'reverent':-.6,'disbelieving':-.4,'possessed':-.5}; ff=[x for x,l in f] or ['calm']; lim=float(np.mean([up.get(x,dn.get(x,-.1)) for x in ff[:2]]))
     for s in('Left','Right'):
-        y=np.zeros(len(O)); lm=D2.K.LM68[54 if s=='Left' else 48]
+        y=np.zeros(len(O)); lm=LM68[54 if s=='Left' else 48]
         for n,i in ix.items():
             if n.startswith(('mouth','cheek','nose')) and n!='mouthClose' and (n in('mouthLeft','mouthRight') or not n.endswith(('Left','Right')) or n.endswith(s)):
                 for q in [n if n in('mouthLeft','mouthRight') else re.sub('(Left|Right)$',lambda z:'_'+z[0][0],n)]:

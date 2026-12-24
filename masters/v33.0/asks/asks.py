@@ -256,7 +256,7 @@ def words(n):
         if s.startswith('(tap)'): return ('', 'your tap: Solid dark behind words')
         return ('', 'three pictures, no words' if s.startswith('(three') else 'a picture, no words')
     x = m.group(2) or ''; return (q, 'with a picture' if 'picture' in x or 'screenshot' in x or 'copy' in x else '')
-S = {'live': 'Live', 'now': 'In build ' + NOW, 'open': 'Not done', 'you': 'Needs you', 'said': 'Answered', 'rule': 'Always'}
+S = {'live': 'Live', 'now': 'In build ' + NOW, 'doing': 'Being done', 'open': 'Not done', 'you': 'Needs you', 'said': 'Answered', 'rule': 'Always'}
 rows, day = [], ''
 for n in sorted(A):
     day = WHEN.get(n, day); q, x = words(n); rows.append({'n': n, 'd': day, 'q': q.replace(' / ', '\n'), 'x': x, 'a': [{'t': t, 's': s, 'b': b} for t, s, b in A[n]]})

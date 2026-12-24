@@ -1,4 +1,5 @@
 #!/bin/sh
+# (a helper of the day the engine was patched, 24 Dec 2026: src/faces has held the change since build 179, patch_eng.py and patch_body.py no longer fit it, and the folders in it were that session's)
 # rebase.sh: the engine as it is committed now, my change laid on it, and the change as one patch (give/engine.patch)
 cd /tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/ag/h-act; R=/home/user/Encounters; H=$(git -C $R rev-parse --short HEAD); rm -rf pt; mkdir -p pt/a/src/faces pt/b/src/faces
 for f in $(git -C $R ls-tree --name-only HEAD src/faces/ | sed 's#.*/##'); do git -C $R show HEAD:src/faces/$f > pt/a/src/faces/$f; cp pt/a/src/faces/$f eng/$f; done; python3 patch_eng.py || exit 1; cp pt/a/src/faces/mix.mjs old/mix.mjs; cp pt/a/src/faces/track.mjs old/track.mjs
