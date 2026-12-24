@@ -57,7 +57,9 @@
          wrist; her talk the same; the library's calm Idle hangs them straight down through her loose shirt, 7 cm inside it, the wrists bent the other way. Between the two is how a person
          stands: `Idle_Calm` and `Talk_Calm`, Idle_3 and Listening_Gesture with the arms leaned 0.45 of the way to Idle, both playing (written into her file by tools/takeblend.mjs,
          people/calm.sh): 6 to 13 degrees, her hands 2 cm from her trousers, no wrist bent more than 7, nothing inside her) */
-      cheryl: { rest: 'Rest', mix: [['Rest', 'Idle_Calm', 'Idle', 0], ['Talk_Stand', 'Talk_Calm', 'Idle', 0]], walk: 'Quick_Walk', run: 'Walk_Flee', loops: { Quick_Walk: [0, 4, 0], Walk_Flee: [0, 4, 0], Casual_Walk: [1.067, 3.833, 0.3], Tremble: [0.933, 4.467, 0.45] }, talk: 'Talk_Stand', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', doze: 'Sit_and_Doze_Off', full: 'p55cherylh' },
+      /* HER FEAR ON HER FEET (24 Dec 2026, the mirror's film read frame by frame: she stood stooped, both knees bent 50 degrees and her head 18 cm before her hips, for two seconds as he asked if she was hurt; and so in the corridor of ending A and at his door). Meshy's Tremble is right above
+         the waist and crouches below it in its second half (tools/stance.mjs, which every standing take passes before it is cast): `Shaken`, its upper body on the hips and legs of her own calm stand, knees 2 and 9 degrees, written into her file by people/calm.sh */
+      cheryl: { rest: 'Rest', mix: [['Rest', 'Idle_Calm', 'Idle', 0], ['Talk_Stand', 'Talk_Calm', 'Idle', 0]], walk: 'Quick_Walk', run: 'Walk_Flee', loops: { Quick_Walk: [0, 4, 0], Walk_Flee: [0, 4, 0], Casual_Walk: [1.067, 3.833, 0.3], Shaken: [0.933, 4.467, 0.45] }, talk: 'Talk_Stand', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', doze: 'Sit_and_Doze_Off', full: 'p55cherylh' },
       /* THE NIGHT CLERK (CP3.4): a body the game has, in the hotel's uniform (people/clerk.sh); his file's own takes (Idle_3,
          seiza, prostrate, offer, sway: Meshy's, on his rig), standing behind the desk in his rest and speaking in it (no
          talking gesture: P.stillTalk); his near body at every distance (`skins` empty: the desk's shot is 1.75 m) */
@@ -128,7 +130,7 @@
       if (P.ready) P.group.visible = true;
       /* (R26 of the finale: "Why is she loop walking on the same spot". A film poses its people (pose() sets P.cur), and the
          film that walks her into her room left her walking take as hers; play went on playing it where she stood. A person
-         stood at a station of play stands: at rest, eased in; a take the play then gives her (the door's Tremble) wins) */
+         stood at a station of play stands: at rest, eased in; a take the play then gives her (the door's Shaken) wins) */
       rest(P, 0.4);
     }
     function worldPhase(p, place = true) {

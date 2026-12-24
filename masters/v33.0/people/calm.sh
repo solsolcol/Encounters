@@ -17,6 +17,10 @@ if ! node tools/mergetakes.mjs list assets/p55cheryl.glb | grep -q '"Quick_Walk 
   node tools/retarget.mjs $T assets/p55cheryl.glb assets/.p55cheryl-walk.glb Quick_Walk same --align --hips && mv assets/.p55cheryl-walk.glb assets/p55cheryl.glb
 fi
 node tools/takeblend.mjs assets/p55cheryl.glb assets/p55cheryl.glb "Quick_Walk=Quick_Walk+Idle_Calm@0:hand"
+# HER FEAR ON HER FEET (24 Dec 2026): Meshy's Tremble crouches below the waist from 2.45 to 4.2 s (both knees 46 to 50 degrees, her head 18 cm before her hips: tools/stance.mjs), and a film held it for two seconds. Its upper body on the hips and legs of her own
+# calm stand: knees 2 and 9. A take that stands is read by tools/stance.mjs before it is cast, as a walk is by tools/gaitsym.mjs
+node tools/takeblend.mjs assets/p55cheryl.glb assets/p55cheryl.glb "Shaken=Tremble+Idle@0:lower"
+node tools/stance.mjs assets/p55cheryl.glb Shaken | tail -n 1
 # HIS HANDS QUIET: the fight's finger keys out of his walk and his stand; his wrists as he walks as they are when he stands
 # (24 Dec 2026: since walks.sh his shipped file has no `Walking`: his two walks were made from it, quiet already. Asked for a take that is not there this stopped here with an error, her half done and his not)
 if node tools/mergetakes.mjs list assets/p55zav.glb | grep -q '"Walking ('; then

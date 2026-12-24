@@ -960,7 +960,7 @@
     }
     /* (all of it read once, under the curtain, as the two of them have landed: d_play.js ready) */
     function feetWarm() { for (const P of [cast.cheryl, cast.zavier]) { if (!P || !P.ready || P.ftWarm) continue; P.ftWarm = true; const GG = GAIT55[nameOf(P)], cur = P.cur; feetBack(P);
-      for (const k in GG) if (P.acts[k]) for (const r of ['Rest', 'Tremble']) if (P.acts[r]) feetOf(P, k, r, GG[k]); if (cur && P.acts[cur]) pose(P, cur, P.acts[cur].time, true); P.filmT = null; } }
+      for (const k in GG) if (P.acts[k]) for (const r of ['Rest', 'Shaken']) if (P.acts[r]) feetOf(P, k, r, GG[k]); if (cur && P.acts[cur]) pose(P, cur, P.acts[cur].time, true); P.filmT = null; } }
     /* AN ANKLE OPENS ONLY SO FAR (24 Dec 2026, H-REVIEW: at her turn from the desk one foot pointed along its own shin). A leg sent back to its print, the foot kept at the take's own pitch, could straighten the ankle to 178 degrees where a stride's toe-off
        opens it to 162. Past 148 it gives, softly, and never passes 164: the foot turned about the line across it, the toe drawn up by no more than that takes, nothing else of the body touched. (Laid flat by how far its print was, it moved the foot so fast
        that the rule that eases a snapped body took hold of the whole of it) */
@@ -2018,7 +2018,7 @@
         /* (held: she is still coming up as this film takes over, on the very next frame of the same picture, and turns from his hand to his face as she finds her feet) */
         else if (there) { const T1 = FALL55.T, d1 = T1 && FALL55.res === true && FALL55.at !== null ? T1.end + t - FALL55.at : LIFTS, ryA = toward(HER_TRIP, { x: WORLD_AT.ask.x, z: WORLD_AT.ask.z }), tH = angDiff(ryA, ryHim), tn = tH * smo(c01((t - 0.1) / 1.2));
           if (d1 < LIFTS) { fallAt(T1.end - T1.trip + t, ryG, T1.end + t); C.group.rotation.y += tn; }
-          else turnF(C, [HER_TRIP.x, HER_TRIP.z], null, ryA, ryA + tH, 0.1, 1.2, t, t < T.ch55m2 + 1.15 ? d1 : t, t >= T.ch55m2 + 1.15 && t < T.zv55m6 - 0.15 ? 'Tremble' : null); }
+          else turnF(C, [HER_TRIP.x, HER_TRIP.z], null, ryA, ryA + tH, 0.1, 1.2, t, t < T.ch55m2 + 1.15 ? d1 : t, t >= T.ch55m2 + 1.15 && t < T.zv55m6 - 0.15 ? 'Shaken' : null); }
         else turnF(C, [HB.x, HB.z], null, toward(HB, { x: MA[0], z: MA[2] }), HER_ASK.ry, T.face - 0.7, 0.9, t, t);
         if (C) C.force = 0;
         if (inn) { hideF(Z); F1.eyesOn = null; for (const P of [C, Z]) if (P) P.faceGaze = null; }
@@ -2089,7 +2089,7 @@
          pace), so its leaf has gone past before she is in its way (tools/filmcheck's door and skin tests hold that); and the picture goes out to the corridor a fifth of a second
          before the door moves (`shut0`), where a door opening inward is simply someone coming out) */
       /* (and where she waits in the corridor, SC: across it from her own door in A, where the film finds her afterwards; in D further along, where she comes to later. In A HER WAY OUT
-         ENDS THERE, turned to her door (it ended a hand's width short of it, facing along the corridor), and SHE STOPS FRIGHTENED, in her own Tremble take, as she stands there for
+         ENDS THERE, turned to her door (it ended a hand's width short of it, facing along the corridor), and SHE STOPS FRIGHTENED, in her own Shaken take, as she stands there for
          the rest of the ending: build 158's phone pictures of the corridor found her standing square to the lens for a second with her arms held out from her sides, her rest pose) */
       const SC = k === 'D' ? { x: FL9.x - 0.35, z: dz6 + 1.45 } : { x: FL9.x - 0.62, z: dz6 + 0.12 };
       const INW = [OUT[1], ENTRY6.wait], OUTW = [OUT[1], ENTRY6.wait, OUTS, k === 'A' ? [SC.x, SC.z] : OUTC]; let tIn = 0, tGo = 0, cutGo = 0, shut0 = 0, shut1 = 0;
@@ -2407,8 +2407,8 @@
           /* her. (R87: "When cheryl leaves her room, the door clips through her body": nobody stands in the leaf's way as it swings: she waits 1.3 m in until it has opened past her) */
           if (k === 'A' && P && t < T.door + 0.75) { const IN = [OUT[0], OUT[1], ENTRY6.wait]; walkP(C, IN, her0, her0 + walkSecs(IN, VOUT), t, -Math.PI / 2, ryHB, undefined, undefined, 0.8); }
           else if (k === 'A' && P && t < T.out) walkP(C, [ENTRY6.wait, OUTS, OUTC], T.door + 0.75, her1, t, Math.PI / 2, -Math.PI / 2);
-          else if ((k === 'A' || k === 'D') && t < T.link) { if (k === 'D') C.gl55 = { t: cutGo + 0.5, at: PT.glass }; if (t < cutGo) standF(C, HB.x, HB.z, ryHB, t); else walkP(C, OUTW, her0, her1, t, k === 'A' ? SCr : Math.PI / 2, null, undefined, k === 'A' ? 'Tremble' : undefined); if (k === 'D' && t > shut1) hideF(C); }
-          else if (k === 'A') standF(C, SC.x, SC.z, SCr, t, t < T.ch55a3 - 0.3 ? 'Tremble' : null);
+          else if ((k === 'A' || k === 'D') && t < T.link) { if (k === 'D') C.gl55 = { t: cutGo + 0.5, at: PT.glass }; if (t < cutGo) standF(C, HB.x, HB.z, ryHB, t); else walkP(C, OUTW, her0, her1, t, k === 'A' ? SCr : Math.PI / 2, null, undefined, k === 'A' ? 'Shaken' : undefined); if (k === 'D' && t > shut1) hideF(C); }
+          else if (k === 'A') standF(C, SC.x, SC.z, SCr, t, t < T.ch55a3 - 0.3 ? 'Shaken' : null);
           else if (k === 'D') { if (t < T.out - 0.3) hideF(C); else { const C4 = [[FL9.x + 0.55, dz4], [FL9.x - 0.12, dz4 - 0.7], [FL9.x - 0.24, dz6 + 2.6], [SC.x, SC.z]], c0 = T.out - 0.1; walkP(C, C4, c0, c0 + walkSecs(C4, 1.65), t, SCr, -Math.PI / 2); } }      // (R93: his door is opening as the picture comes to the corridor, and she comes out of it)
           /* (she stops at the door itself, clear of the leaf as it opens (5 cm more since her trunk goes with her head, build 197: the motion check found the leaf 7 mm in her for one picture); then through it, and calls him from the doorway) */
           else if (isB) { const ATD = [R6.X(0.80), R6.Z(2.75)], SILL = [R6.X(-0.05), R6.Z(3.46)], HBW = [[HB.x, HB.z], [R6.X(4.75), R6.Z(2.75)], [R6.X(1.6), R6.Z(2.70)], ATD], HBX = [ATD, SILL];
@@ -2418,7 +2418,7 @@
             if (t < T.ch55b2 - 1.95) walkP(C, HBW, her0, her0 + walkSecs(HBW, VHURRY), t, toward({ x: ATD[0], z: ATD[1] }, { x: R6.X(0.03), z: R6.Z(2.95) }), ryHB, undefined, undefined, 0.6);
             else if (t < T.change + 0.3) walkP(C, HBX, T.ch55b2 - 1.95, T.ch55b2 - 1.95 + walkSecs(HBX, 1.5), t, toward({ x: SILL[0], z: SILL[1] }, OWNZ), toward({ x: ATD[0], z: ATD[1] }, { x: R6.X(0.03), z: R6.Z(2.95) }));
             else walkP(C, [SILL, [SB.x, SB.z]], T.change + 1.6, T.change + 1.6 + walkSecs([SILL, [SB.x, SB.z]], VHER), t, toward(SB, ZB), toward({ x: SILL[0], z: SILL[1] }, OWNZ)); }
-          else standF(C, HB.x, HB.z, ryHB, t, t >= T.quiet && t < T.ch55c3 - 0.2 ? 'Tremble' : null);
+          else standF(C, HB.x, HB.z, ryHB, t, t >= T.quiet && t < T.ch55c3 - 0.2 ? 'Shaken' : null);
           /* him: where he stands as it takes him; to the glass (B); to her */
           if (pov && !inDm2) hideF(Z);
           else if (t < T.link - 0.06 && zw) { const [pts, z0, z1] = zw, e = z0 + walkSecs(pts, isB ? 1.5 : 1.15);
