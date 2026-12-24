@@ -180,6 +180,7 @@ A = {
  174: [('Not the peak of every chapter by rule', 'open', 'each chapter thought about by itself')],
  175: [('His anger at it', 'said', '')],
  176: [('The most memorable scene, not just the peak', 'open', 'what a player would tell a friend about each chapter')],
+ 177: [('What is special, memorable, iconic in each chapter', 'open', 'a line a chapter, sent to him; the pictures are taken from it')],
 }
 LEFT = [('The faces far more expressive, in every chapter', 'the engine, the voices\' lips and the acting notes for the whole finale are made as a trial; next, one line shown to you four ways, to pick from', 'open'),
         ('The bridge into season 2', 'built and switched off: your yes', 'you'), ('Season 2', 'your answers on its first episode', 'you'), ('The opening\'s pause and stutter', 'one more cause found and taken out in 171: your word on your phone', 'you')]
