@@ -7,3 +7,6 @@ export PATH=/workspace/node/bin:$PATH REAL_GPU=1
 export GPU_ARGS="--headless=new --ignore-gpu-blocklist --enable-gpu --use-gl=angle --use-angle=vulkan --enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan --disable-vulkan-surface --disable-accelerated-2d-canvas"
 # the build every tool reads unless told another (a tool without it looks for ./dist and finds nothing: three agents lost a run to that in one evening)
 export ENC_DIST=${ENC_DIST:-/root/dist}
+# THE DRIVER'S STORE OF COMPILED PROGRAMS WAS FULL (24 Dec 2026, evening: 1,025 MB at /workspace/.cache/nvidia, and one gigabyte is the driver's own limit): every new build's programs pushed the last ones out, and a page that finds its programs gone compiles them all again: 39 seconds of processor in the card's process where 11 are enough,
+# and up to 20 seconds of waiting. Twelve gigabytes now, and nobody sweeps it. EVERY process that draws must have these two (one without them sweeps the store back to one gigabyte for all): so they stand here
+export __GL_SHADER_DISK_CACHE_SIZE=12884901888 __GL_SHADER_DISK_CACHE_SKIP_CLEANUP=1
