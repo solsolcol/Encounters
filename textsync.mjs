@@ -30,6 +30,7 @@
    "remove this from the game": the engine hides an empty UI string, and an
    empty chapter string is left as an empty string for the chapter to skip.  */
 import { readFileSync, writeFileSync, readdirSync } from 'fs';
+import { spawnSync } from 'child_process';
 import { createRequire } from 'module';
 import { DIR } from './testlib.mjs';
 import { join } from 'path';
@@ -409,7 +410,7 @@ function writeStrings(map) {
    choice by its own `k: 'A'` — because the point of this tool is that it
    edits values in place and leaves the file otherwise untouched. */
 function writeChapter(map) {
-  let n = 0;
+  let n = 0; const touched = [];
   const setField = (block, field, v) => {
     const re = new RegExp(`(\\b${field}:\\s*)'(?:[^'\\\\]|\\\\.)*'`);
     if (!re.test(block)) return null;
@@ -417,7 +418,7 @@ function writeChapter(map) {
   };
 
   for (const { key, ch, path } of chapterFiles()) {
-    let s = readFileSync(path, 'utf8');
+    let s = readFileSync(path, 'utf8'); const was = s;
     const has = f => `${key}.${f}` in map;
 
     // the top-level fields, matched before the choices array
@@ -468,8 +469,10 @@ function writeChapter(map) {
       }
       s = s.slice(0, start) + block + s.slice(end);
     }
-    writeFileSync(path, s);
+    writeFileSync(path, s); if (s !== was) touched.push(path);
   }
+  /* (v35.0) every chapter's file is made of its parts: what the sheet changed in it goes into them at once, or the next putting together would write over his words */
+  if (touched.length) { const root = new URL('.', import.meta.url).pathname, r = spawnSync('python3', ['-I', root + 'tools/assemble.py', '--touched'], { cwd: root, encoding: 'utf8', input: touched.map(p => p.startsWith(root) ? p.slice(root.length) : p).join('\n') }); console.log((r.stdout + r.stderr).trimEnd()); if (r.status) { console.error('  ! a changed word is in its chapter\'s file and not in its parts: see above'); process.exitCode = 1; } }
   return n;
 }
 

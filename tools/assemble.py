@@ -6,14 +6,17 @@
                                  [--out FILE]                   written somewhere else: a scratch copy to try
                                  [--parts DIR]                  from a private copy of the parts (ENC_PARTS does the same: several at work at once)
                                  [--without NAME.js] ...        leaving a part out
-    python3 -I tools/assemble.py --same [key ...]               is every chapter what its parts make? (no key: all that have parts; nothing written; 1 when one is not)
-    git status --porcelain | cut -c4- | python3 -I tools/assemble.py --touched       every chapter whose folder (parts, script, chapter.json, pinned, its old assembler) holds one of the paths, assembled and written
-                                                                (what a machine does after a patch of parts: the farm, the rented card)
+                                 [--over]                       over a file that was changed by hand (without it such a change stops the writing: it is not in the parts, and would be lost)
+    python3 -I tools/assemble.py --same [--brief] [key ...]     IS EVERY CHAPTER THE VERY FILE ITS PARTS MAKE? In every build (tools/build.mjs), so a chapter's file can never be edited beside its parts, nor its parts changed and
+                                                                the file forgotten: 1 when one is not, with which of the two was changed, where, and the command that mends it. Nothing is written
+    git status --porcelain | cut -c4- | python3 -I tools/assemble.py --touched       AFTER ANY PATCH IS LAID (the farm and the rented card do it by themselves): every chapter whose folder (parts, script, chapter.json, pinned,
+                                                                its old assembler) holds one of the paths, assembled and written; and one whose FILE alone is among them (a patch made against src/chapters/ch5.js) has that
+                                                                change carried into its parts (tools/chapterparts.py take)
     python3 -I tools/assemble.py --own e5c4                     its old assembler's constants written into its chapter.json, each edit with its reason; from then on that file is
                                                                 the one place they are changed, and masters/v32.0/assemble.py is a record
 
 WHERE A CHAPTER IS TOLD: a `chapter.json` beside its parts: masters/<version>/chapter.json for the nine that were always made of parts (e4c2 to e5c5), masters/up/<key>/chapter.json for the
-sixteen that were written by hand in one file and are cut into parts by tools/chapterparts.py the day their work begins. What it may say:
+sixteen that were written by hand in one file and were cut into parts by tools/chapterparts.py on 24 Dec 2026. What it may say:
 
     key, out        the chapter, and the file it makes
     old             masters/v32.0/assemble.py: the constants (edits, copies, places, sounds) are READ from there each time, so nothing stands in two places. `--own` ends that
@@ -23,6 +26,7 @@ sixteen that were written by hand in one file and are cut into parts by tools/ch
     copy            { "COPY": [file, sha1, say] }: where a marker of that name copies from, pinned; `say` true: the marker says how its first line begins
     edits           [{ why, old, new }]: each `old` stands exactly once in the assembled text
     script          the words: { file, by, from, tables, at, key_re, num, ... } (read_script and lines_block below)
+    ahead           { why, file }: its parts hold work that is not in the game yet. `file` is the sha1 the chapter's file stands at until then: --same holds the file to it, and a change to it is laid on both by chapterparts.py take
     own_fx, reused_sounds, signed, assets_named, scans, swallow     the tests an assembled chapter must pass before it is written
 
 MARKERS, each a whole line of a part:
@@ -35,7 +39,7 @@ IT REFUSES TO WRITE when a pinned file has changed, a range is bad or does not b
 `say` differ, a sound of another chapter is named, a copied line calls a helper with other inputs, an asset is named that build.py does not have, or node and the build's own scans refuse the file.
 PROVED (24 Dec 2026): all twenty-five chapters to the byte: tools/chapterparts.py --prove
 """
-import ast, hashlib, importlib.util, io, json, os, re, subprocess, sys, tempfile, tokenize
+import ast, collections, hashlib, importlib.util, io, json, os, re, subprocess, sys, tempfile, time, tokenize
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 ABBREV = re.compile(r'\bL\.?P\b\.?')                  # chaptertest's own test (v21.8): a title's letters
@@ -56,9 +60,28 @@ def rel(p):
 
 # ---------------------------------------------------------------- where a chapter is told
 
+def bring(done=[]):
+    """a checkout that keeps only some of the project's folders (the rented machine's: src, assets, tools, the finale's) has every chapter's parts brought into it, the first time they are asked for: words, a few megabytes, nothing heavier"""
+    if done: return
+    done.append(1); g = lambda *a: subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True)
+    if g('config', '--bool', 'core.sparseCheckout').stdout.strip() != 'true': return
+    F = [l.split(' ', 1) for l in g('ls-files', '-t', '--', 'masters').stdout.split('\n') if l]; homes, need = [f[:-len('chapter.json')] for _, f in F if re.fullmatch(r'masters/(up/)?[^/]+/chapter\.json', f)], set()
+    for t, f in F:      # ("S": known to git, left out of this checkout)
+        h = next((h for h in homes if t == 'S' and f.endswith(('.js', '.json', '.py')) and f.startswith(h)), None); m = h and re.match(r'(parts|pinned|script)/|(sound/breath)/MADE\.json$', f[len(h):])
+        if h and h.startswith('masters/up/'): need.add('masters/up')
+        elif m: need.add(h + (m[1] or m[2]))
+        elif h and f[len(h):] in ('chapter.json', 'assemble.py') and g('config', '--bool', 'core.sparseCheckoutCone').stdout.strip() == 'false': need.add(f)      # (a checkout by whole folders has the files that stand straight in them with the folders)
+    if not need: return
+    for i in range(5):
+        r = g('sparse-checkout', 'add', *sorted(need))
+        if not r.returncode: print('(this checkout had left out the parts of the chapters: brought in, %d folders)' % len(need)); return
+        time.sleep(2)
+    print('(this checkout leaves out the parts of the chapters, and they could not be brought in: %s)' % r.stderr.strip()[:300])
+
+
 def configs():
     """every chapter.json there is: { key: its path }"""
-    out, base = {}, os.path.join(ROOT, 'masters')
+    bring(); out, base = {}, os.path.join(ROOT, 'masters')
     for d in sorted(os.listdir(base)):
         f = os.path.join(base, d, 'chapter.json')
         if os.path.isfile(f): out.setdefault(json.load(open(f, encoding='utf-8'))['key'], f)
@@ -101,6 +124,7 @@ def config(key):
     if key not in where: die('no chapter.json tells of %r (there are: %s)' % (key, ', '.join(sorted(where))))
     f = where[key]; C = json.load(open(f, encoding='utf-8')); C['here'] = os.path.dirname(f); C['told'] = f
     if C.get('old'):
+        if 'edits' in C or 'copy' in C: die('%s: `edits` and `copy` stand in %s until --own takes them over: told in both, one list would be lost' % (rel(f), C['old']))
         D = from_old(C); S = C.get('script')
         for k, v in D.items():
             if k in ('at', 'key_re', 'num', 'breaths') and S is not None: S.setdefault(k, v)
@@ -290,7 +314,8 @@ def sounds_own(C, S, text, rows):
     own = {r['key'] for r in rows} | {r['phone'] for r in rows if r.get('phone')} | set(C.get('reused_sounds') or [])
     if os.path.isfile(phone): own |= {k + 'tel' for k in json.load(open(phone, encoding='utf-8'))}      # (a line's phone copy: its key + 'tel')
     if not os.path.isdir(audio): return
-    theirs = sorted(s[:-4] for s in os.listdir(audio) if s.endswith('.mp3') and s[:-4] not in own and not s.startswith(C['own_fx']) and ("'%s'" % s[:-4]) in text)
+    quoted = set(re.findall(r"'(?=([\w-]+)')", text))      # (every quoted word once: 1,500 sounds looked for one at a time in the whole text took four seconds a chapter)
+    theirs = sorted(s[:-4] for s in os.listdir(audio) if s.endswith('.mp3') and s[:-4] not in own and not s.startswith(C['own_fx']) and (s[:-4] in quoted if re.fullmatch(r'[\w-]+', s[:-4]) else ("'%s'" % s[:-4]) in text))
     if theirs: die('the chapter names, in quotes, sounds that are not its own (rename, or declare the reuse and take them off this list): ' + ', '.join(theirs))
 
 
@@ -327,7 +352,8 @@ def part_names(C, folder, skip=()):
     return [f for f in there if f not in skip]
 
 
-def assemble(C, folder=None, skip=()):
+def assemble(C, folder=None, skip=(), tests=True, trace=None):
+    """the chapter's text, its parts' paths, its lines. `tests` False: the text alone (is the file what its parts make?). `trace`, a list: where each line of the text comes from: (its part, the line in it, from 0), or (None, what wrote it)"""
     folder = folder or os.environ.get('ENC_PARTS') or os.path.join(C['here'], C.get('parts', 'parts')); S, rows, pace, speakers, srcs = C.get('script'), [], 0, {}, {}
     if S is not None: S['path'] = os.path.join(C['here'], S.get('file', 'script/lines.json')); pace, speakers, rows = read_script(S)
     air = read_breaths(C, S, rows) if S and S.get('breaths') else None
@@ -342,20 +368,23 @@ def assemble(C, folder=None, skip=()):
             srcs[kind] = (name, text.split('\n'), says)
         return srcs[kind]
 
-    parts, copied, lined, aired, out = part_names(C, folder, skip), [], 0, 0, []
+    parts, copied, lined, aired, out, whence = part_names(C, folder, skip), [], 0, 0, [], []
     raw = C['join'] == 'bytes'
     for name in parts:
-        body = open(os.path.join(folder, name), 'rb').read().decode('utf-8'); mark = []
-        if raw and not re.search(r'(?m)^//@@', body): out.append(body); continue
-        for ln in body.split('\n'):
-            if ln == '//@@LINES': mark.extend(lines_block(S, pace, speakers, rows)); lined += 1; continue
-            if ln == '//@@AIR': mark.extend(air_block(S, air)); aired += 1; continue
+        body = open(os.path.join(folder, name), 'rb').read().decode('utf-8'); mark, frm = [], []
+        if raw and body and not body.endswith('\n') and name != parts[-1]: die('%s: %s does not end with a line of its own: the next part would stand on its last line' % (C['key'], name))
+        if raw and not re.search(r'(?m)^//@@', body): out.append(body); whence.extend((name, i) for i in range(body.count('\n') + (not body.endswith('\n') and body != ''))); continue
+        for at, ln in enumerate(body.split('\n')):
+            while len(frm) < len(mark): frm.append(frm_was)
+            frm_was = (name, at)
+            if ln == '//@@LINES': mark.extend(lines_block(S, pace, speakers, rows)); lined += 1; frm_was = (None, "the lines' tables, written from %s" % rel(S['path'])); continue
+            if ln == '//@@AIR': mark.extend(air_block(S, air)); aired += 1; frm_was = (None, 'the breaths, written from %s' % S['breaths']); continue
             c = re.match(r'^//@@CUE (\w+)$', ln)
             if c:
                 # (15 Dec 2026: a film's voiced lines as LITERAL cues in the film's own source, at each line's own start: the engine warms what a film cues by reading the film's source; v10.2)
                 if c.group(1) not in S['at'] and c.group(1) not in (S.get('films') or []): die('%s: //@@CUE names no place: %s' % (name, c.group(1)))
                 mark.extend("        if (T.%s != null) sfx(T.%s, '%s', 1);" % (r['key'], r['key'], r['key']) for r in rows if r['at'] == c.group(1) and 'secs' in r)
-                mark.extend(breath_cues(air, c.group(1)) if air else []); continue
+                mark.extend(breath_cues(air, c.group(1)) if air else []); frm_was = (None, "the lines' cues of %s, written from %s" % (c.group(1), rel(S['path']))); continue
             m = re.match(r'^//@@(COPY\d*) (\d+)-(\d+)(?: :: (.+))?\s*$', ln.strip() if C['join'] == 'kept' else ln)      # (v25.0's markers may stand indented)
             if not m:
                 if ln.startswith('//@@'): die('%s: a marker that is not understood: %s' % (name, ln))
@@ -364,10 +393,11 @@ def assemble(C, folder=None, skip=()):
             if not (1 <= a <= b <= len(lines)): die('%s: bad range %d-%d' % (name, a, b))
             if says and not head: die('%s: the marker does not say how line %d of %s begins' % (name, a, src))
             if head and not lines[a - 1].lstrip().startswith(head): die('%s: line %d of %s begins %r, not %r' % (name, a, src, lines[a - 1].lstrip()[:60], head))
-            mark.extend(lines[a - 1:b]); copied.append((src, lines, a, b))
-        if raw: out.append('\n'.join(mark)); continue
-        out.extend(mark)
-        if C['join'] == 'lines' and out and out[-1] == '': out.pop()            # a part's own last newline
+            mark.extend(lines[a - 1:b]); copied.append((src, lines, a, b)); frm_was = (None, 'lines %d to %d of %s, copied by %s' % (a, b, src, name))
+        while len(frm) < len(mark): frm.append(frm_was)
+        if raw: out.append('\n'.join(mark)); whence.extend(frm[:-1] if mark[-1] == '' else frm); continue
+        out.extend(mark); whence.extend(frm)
+        if C['join'] == 'lines' and out and out[-1] == '': out.pop(); whence.pop()            # a part's own last newline
     if S and lined != 1: die('the //@@LINES marker must stand exactly once in the parts (found %d)' % lined)
     if air is not None and aired != 1: die('the //@@AIR marker must stand exactly once in the parts (found %d)' % aired)
     text = ''.join(out) if raw else '\n'.join(out)
@@ -375,7 +405,10 @@ def assemble(C, folder=None, skip=()):
     for e in C['edits']:
         n = text.count(e['old'])
         if n != 1: die('an edit matches %d times, not once: %r' % (n, e['old'][:80]))
+        if trace is not None: a = text.count('\n', 0, text.index(e['old'])); whence[a:a + e['old'].count('\n') + 1] = [(None, 'an edit of this chapter\'s own list, which begins %r' % e['new'].strip()[:50])] * (e['new'].count('\n') + 1)
         text = text.replace(e['old'], e['new'])
+    if trace is not None: trace[:] = whence[:text.count('\n') + (not text.endswith('\n'))]
+    if not tests: return text, [os.path.join(folder, p) for p in parts], rows
     if C.get('signed') is not None: signatures(C, text, copied)
     if C.get('assets_named'): assets_used(text)
     # the card lines and the choices' own `say` are one sentence in two places (the sheet edits the chapter's; the voice says the script's): held together here
@@ -421,35 +454,111 @@ def own(key):
     print('%s holds its own constants now (%d edits, %d with their reason); %s is a record: never run again' % (rel(f), len(D['edits']), sum(1 for w in why if w), was))
 
 
-def same(keys):
-    bad = 0; where = configs()
+def blob(b):
+    """a file's name in git's own store: so an earlier version of a chapter is known by its bytes"""
+    return sha(b'blob %d\0' % len(b) + b)
+
+
+def versions(out):
+    """every version git knows of a file, the newest first (None: git cannot say here)"""
+    r = subprocess.run(['git', 'log', '--format=', '--raw', '--no-abbrev', '--no-renames', '-n', '400', '--', out], cwd=ROOT, capture_output=True, text=True)
+    return [l.split()[3] for l in r.stdout.split('\n') if l.startswith(':')] if r.returncode == 0 else None
+
+
+def changed(C, made, there):
+    """which of the two was changed: 'parts' (the file is as it was last put together here, or as it was committed), 'file' (its parts still make a version of it that stood before), 'both', or '' where git cannot say"""
+    if sha(there) == wrote(C['out']): return 'parts'
+    V = versions(C['out'])
+    return '' if not V else 'file' if blob(made) in V else 'parts' if blob(there) == V[0] else 'both'
+
+
+def why_not(C, made, there, trace):
+    """a chapter whose file is not what its parts make: where the two part, which was changed, and what mends it"""
+    a, b = made.decode('utf-8').split('\n'), there.decode('utf-8', 'replace').split('\n'); i = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
+    from_, k = trace[min(i, len(trace) - 1)] if trace else (None, 'nothing'), C['key']
+    take, put = 'python3 -I tools/chapterparts.py take %s' % k, 'python3 -I tools/assemble.py --chapter %s' % k
+    say = ['%s IS NOT WHAT ITS PARTS MAKE: they part at line %d of it (%s)' % (C['out'], i + 1, '%s, line %d' % (from_[0], from_[1] + 1) if from_[0] else from_[1]),
+           '    the file:  ' + (b[i].strip()[:150] if i < len(b) else '(it has ended)'), '    its parts: ' + (a[i].strip()[:150] if i < len(a) else '(they have ended)') + (' (only the blanks differ)' if i < min(len(a), len(b)) and a[i].split() == b[i].split() else '')]
+    say.append({'file': '    THE FILE WAS CHANGED BY HAND, its parts were not. Carry the change into them: ' + take,
+                'parts': '    ITS PARTS WERE CHANGED and the file was not put together since: ' + put,
+                'both': '    BOTH WERE CHANGED. If the file was changed by hand, this lays that change on the parts as they are now: %s ; if it is only an older putting together of them: %s --over' % (take, put),
+                '': '    if its parts were changed: %s ; if the file was changed by hand: %s' % (put, take)}[changed(C, made, there)])
+    return '\n'.join(say)
+
+
+def same(keys, brief=False):
+    bad, good, where = [], 0, configs()
+    for k in keys:
+        if k not in where: die('no chapter.json tells of %r' % k)
     for k in keys or sorted(where):
-        C = config(k); folder = os.path.join(C['here'], C.get('parts', 'parts'))
-        if not os.path.isdir(folder):
-            if keys: die('%s has no parts yet' % k)
-            continue
-        text = assemble(C)[0].encode('utf-8'); there = open(os.path.join(ROOT, C['out']), 'rb').read(); ok = text == there; bad += not ok
-        print('%-6s %s  %s%s' % (k, 'the same, to the byte' if ok else 'IS NOT WHAT ITS PARTS MAKE', C['out'], '' if ok else ' (its parts: sha1 %s; the file: %s)' % (sha(text)[:12], sha(there)[:12])))
-    return 1 if bad else 0
+        C = config(k); folder = os.path.join(C['here'], C.get('parts', 'parts')); f = os.path.join(ROOT, C['out']); H = C.get('ahead')
+        if not os.path.isfile(f): bad.append('%-6s %s is not there' % (k, C['out'])); continue
+        there, trace = open(f, 'rb').read(), []
+        try: made = assemble(C, folder, tests=False, trace=trace)[0].encode('utf-8')      # (the folder said: ENC_PARTS is one chapter's private copy, never what is committed)
+        except SystemExit as e: bad.append('%-6s CANNOT BE PUT TOGETHER: %s' % (k, str(e).replace('assemble: ', '', 1))); continue
+        if made == there: good += 1; note = '; what its parts were ahead by is in it now: take `ahead` out of %s' % rel(C['told']) if H else ''; brief and not note or print('%-6s the same, to the byte  %s%s' % (k, C['out'], note)); continue
+        if H and sha(there) == H['file']: good += 1; brief or print('%-6s held at %s, as it is live; its parts are ahead of it: %s' % (k, H['file'][:12], H['why'])); continue
+        if H: bad.append('%-6s %s WAS CHANGED while its parts are ahead of it (%s). This lays the change on them too, and holds the file at what it is now: python3 -I tools/chapterparts.py take %s' % (k, C['out'], H['why'], k)); continue
+        bad.append('%-6s %s' % (k, why_not(C, made, there, trace)))
+    if not keys:
+        told = {config(k)['out'] for k in where}
+        for d, _, fs in sorted(os.walk(os.path.join(ROOT, 'src/chapters'))):
+            for n in sorted(fs):
+                o = rel(os.path.join(d, n))
+                if n.endswith('.js') and n != 'chtest.js' and o not in told: bad.append('%-6s no chapter.json tells of %s: every chapter is made of parts (masters/up/README.md); only the fixture, chtest.js, is one file' % (n[:-3], o))
+    print('\n'.join(bad + ['%d chapters, each the very file its parts make' % good if not bad else '%d of %d chapters REFUSED' % (len(bad), good + len(bad))])); return 1 if bad else 0
 
 
 def touched(paths):
-    """the chapters whose folder holds one of these paths, in the chapters' order"""
-    out = []
+    """the chapters whose folder holds one of these paths, in the chapters' order; and those whose file alone is among them"""
+    out, alone = [], []
     for k, f in sorted(configs().items()):
-        home = rel(os.path.dirname(f)) + '/'
-        if any(p.startswith(home) and re.match(r'(parts|script|pinned|sound/breath)/|chapter\.json$|assemble\.py$', p[len(home):]) for p in paths) and os.path.isdir(os.path.join(os.path.dirname(f), json.load(open(f, encoding='utf-8')).get('parts', 'parts'))): out.append(k)
-    return out
+        home = rel(os.path.dirname(f)) + '/'; J = json.load(open(f, encoding='utf-8')); has = os.path.isdir(os.path.join(os.path.dirname(f), J.get('parts', 'parts')))
+        if has and any(p.startswith(home) and re.match(r'(parts|script|pinned|sound/breath)/|chapter\.json$|assemble\.py$', p[len(home):]) for p in paths): out.append(k)
+        elif has and J['out'] in paths: alone.append(k)
+    return out, alone
 
 
-def write(C, folder=None, skip=(), out=None, check=False):
+def memory(name):
+    """a file of this working copy's own, in git's folder (never committed); None where there is no git"""
+    r = subprocess.run(['git', 'rev-parse', '--git-dir'], cwd=ROOT, capture_output=True, text=True)
+    return os.path.join(ROOT, r.stdout.strip(), name) if r.returncode == 0 else None
+
+
+def wrote(out, b=None):
+    """what was last put together here, by its sha1: a file that is still that is ours to write over"""
+    f = memory('enc-assembled.json')
+    if not f: return ''
+    try: M = json.load(open(f, encoding='utf-8'))
+    except (OSError, ValueError): M = {}
+    if b is None: return M.get(out, '')
+    M[out] = sha(b); open(f + '.tmp', 'w', encoding='utf-8').write(json.dumps(M)); os.replace(f + '.tmp', f)
+
+
+def by_hand(C, text, out):
+    """what stands in the chapter's file and never came from its parts would go now with not a word: it stops here instead"""
+    if not os.path.isfile(out): return
+    there, made = open(out, 'rb').read(), text.encode('utf-8'); side = changed(C, made, there) if there != made else ''
+    if side in ('', 'parts'): return
+    B = subprocess.run(['git', 'show', 'HEAD:' + C['out']], cwd=ROOT, capture_output=True).stdout if side == 'both' else made
+    F, P, B = (collections.Counter(x.decode('utf-8', 'replace').split('\n')) for x in (there, made, B))
+    put, gone = [l for l in F if l.strip() and F[l] > max(P[l], B[l])], [l for l in B if l.strip() and F[l] < min(P[l], B[l])]
+    if put or gone: die('%s holds what neither its parts nor the last commit has (%s): it was changed by hand, or is an older putting together. Nothing is written over it. Changed by hand: python3 -I tools/chapterparts.py take %s lays the change on the parts. Only older: --over' % (C['out'],
+                        ' and '.join((['%d lines put in (the first: %s)' % (len(put), put[0].strip()[:100])] if put else []) + (['%d taken out (the first: %s)' % (len(gone), gone[0].strip()[:100])] if gone else [])), C['key']))
+
+
+def write(C, folder=None, skip=(), out=None, check=False, over=False):
     text, parts, rows = assemble(C, folder, skip)
     if C.get('node', C['join'] == 'bytes') or C.get('scans'): node_check(C, text, parts)
     say = summary(C, text, parts, rows)
     if check: print('ok: ' + say + ' (not written)'); return
-    out = os.path.abspath(out) if out else os.path.join(ROOT, C['out']); os.makedirs(os.path.dirname(out), exist_ok=True); tmp = out + '.tmp'
+    if C.get('ahead') and not out: print('NOTE: this puts into the game what its parts were ahead by: %s' % C['ahead']['why'])
+    own_file = not out; out = os.path.abspath(out) if out else os.path.join(ROOT, C['out']); os.makedirs(os.path.dirname(out), exist_ok=True); tmp = out + '.tmp'
+    if own_file and not over: by_hand(C, text, out)
     with open(tmp, 'wb') as f: f.write(text.encode('utf-8'))
-    os.replace(tmp, out); print('wrote %s: %s' % (rel(out) if out.startswith(ROOT + os.sep) else out, say))      # (written beside and laid over: a kept copy of the project may share the old one's bytes)
+    os.replace(tmp, out)
+    if own_file: wrote(C['out'], text.encode('utf-8'))
+    print('wrote %s: %s' % (rel(out) if out.startswith(ROOT + os.sep) else out, say))      # (written beside and laid over: a kept copy of the project may share the old one's bytes)
 
 
 def main():
@@ -464,14 +573,17 @@ def main():
             if not many: break
         return got if many else (got[0] if got else None)
     if '--own' in args: own(take('--own')); return
-    if '--same' in args: args.remove('--same'); sys.exit(same(args))
+    if '--same' in args: args.remove('--same'); brief = '--brief' in args; args = [a for a in args if a != '--brief']; sys.exit(same(args, brief))
+    over = '--over' in args; args = [a for a in args if a != '--over'] if over else args
     if args == ['--touched']:
-        for k in touched([l.strip().strip('"') for l in sys.stdin.read().split('\n') if l.strip()]): write(config(k))
+        put, alone = touched([l.strip().strip('"') for l in sys.stdin.read().split('\n') if l.strip()])
+        for k in put: write(config(k), over=over)
+        if alone: sys.path.insert(0, os.path.join(ROOT, 'tools')); sys.dont_write_bytecode = True; import chapterparts; [chapterparts.take(k) for k in alone]
         return
     key, out, folder, skip = take('--chapter'), take('--out'), take('--parts'), take('--without', True); check = '--check' in args
     if check: args.remove('--check')
     if not key or args: die('say which chapter: --chapter <key> (and %r is not understood)' % args if args else 'say which chapter: --chapter <key>')
-    write(config(key), folder and os.path.abspath(folder), skip, out, check)
+    write(config(key), folder and os.path.abspath(folder), skip, out, check, over)
 
 
 if __name__ == '__main__':

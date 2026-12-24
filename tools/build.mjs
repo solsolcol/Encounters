@@ -2,7 +2,7 @@
    thirteen programs one after another, 34 seconds on the rented machine; it is the same thirteen, side by side, and a file that was read by a check before and has not changed since is not read by it again.
      the checks that read one file at a time (its grammar, usebefore, undefscan, dupfuncs, swallowscan): only the files that changed since each passed. What has passed is remembered by the sha1 of the file AND of the check itself (its own text and
        acorn's), in node_modules/.cache/enc-build.json: a check that is changed reads everything again; the store thrown away, or ENC_FRESH=1, and everything is read again
-     the two that read the whole game against itself (namescan, clashscan): always
+     those that read the whole game against itself (namescan, clashscan, inventory), and every chapter against its parts (assemble.py --same): always
      patchthree, esbuild, then build.py BESIDE the checks, then wrap.py
    A check that refuses refuses the build, exit 1, with its own words; and as build.py has written dist/ by then, that dist is taken away (dist.refused), so nothing refused can be sent. */
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import vm from 'node:vm'; import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:url';
@@ -18,7 +18,8 @@ const grammar = async (files) => { const bad = []; for (const f of files) try { 
 const SWALLOW = [...all('src', /\.js$/), ...parts, ...all('tools', /\.js$/), 'tools/patchthree.mjs', 'shell.html'];      // (the very list swallowscan.mjs takes for itself when it is told none: its `sources`)
 let refused = 0; const done = (p) => p.then(([name, x, words, note]) => { if (x) refused++; console.log(at() + (x ? 'REFUSED ' : 'ok ') + name + (note ? ' · ' + note : '')); if (x || process.env.ENC_WORDS) console.log(words.trimEnd()); return x; }), node = (tool) => (files) => run(tool, process.execPath, [tool, ...files]);
 const checks = [each('grammar', null, CH, grammar), each('usebefore', 'tools/probes/usebefore.mjs', [...CH, 'src/main.js'], node('tools/probes/usebefore.mjs')), each('undefscan', 'tools/probes/undefscan.mjs', CH, node('tools/probes/undefscan.mjs')), each('dupfuncs', 'tools/probes/dupfuncs.mjs', [...CH, 'src/main.js'], node('tools/probes/dupfuncs.mjs')),
-  each('swallowscan', 'tools/swallowscan.mjs', SWALLOW, node('tools/swallowscan.mjs')), run('namescan', process.execPath, ['tools/namescan.mjs']), run('clashscan', process.execPath, ['tools/clashscan.mjs']), run('inventory', process.execPath, ['tools/inventory.mjs', 'all', '--brief'])].map(done);
+  each('swallowscan', 'tools/swallowscan.mjs', SWALLOW, node('tools/swallowscan.mjs')), run('namescan', process.execPath, ['tools/namescan.mjs']), run('clashscan', process.execPath, ['tools/clashscan.mjs']), run('inventory', process.execPath, ['tools/inventory.mjs', 'all', '--brief']),
+  run('parts', 'python3', ['-I', 'tools/assemble.py', '--same', '--brief'])].map(done);      // (v35.0: every chapter is the very file its parts make, or the build is refused with the command that mends it)
 const must = async (name, cmd, args) => { const [, x, words] = await run(name, cmd, args); if (words.trim() && (x || !/^(patchthree)$/.test(name))) console.log(words.trimEnd()); console.log(at() + (x ? 'FAILED ' : 'ok ') + name); if (x) { await Promise.all(checks); process.exit(1); } };
 /* (24 Dec 2026, H-LOAD's catch: these three were written INTO their old files, which a copy of the project made of hard links shares with every other copy: two builds in the same second could put one tree's engine into another's dist) */
 for (const f of ['bundle.js', 'hellnote.html', 'wrapped.html']) fs.rmSync(f, { force: true });
