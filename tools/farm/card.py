@@ -34,7 +34,11 @@ def lay(a, w, id_):
     if a.get('patch'):
         r = sh(f"git apply --whitespace=nowarn {F}/asks/{id_}/{a['patch']}", w)
         if r.returncode: return f"the patch does not apply to {a['commit'][:8]}: " + r.stderr.strip()[-300:]
-        for v in sorted({m[1] for m in re.finditer(r'^.. (masters/[^/]+)/parts/', sh('git status --porcelain', w).stdout, re.M)}):
+        if (w / 'tools/assemble.py').exists():
+            r = sh('git status --porcelain | cut -c4- | python3 -I tools/assemble.py --touched', w)
+            if r.returncode: return 'a chapter does not assemble: ' + (r.stderr or r.stdout).strip()[-400:]
+        else:
+         for v in sorted({m[1] for m in re.finditer(r'^.. (masters/[^/]+)/parts/', sh('git status --porcelain', w).stdout, re.M)}):
             r = sh(f'python3 -I {v}/assemble.py', w)
             if r.returncode: return f'{v} does not assemble: ' + (r.stderr or r.stdout).strip()[-400:]
     if sh(f'cmp -s package-lock.json {BASE}/package-lock.json', w).returncode: sh('rm -rf node_modules && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci --ignore-scripts --no-audit --no-fund', w)

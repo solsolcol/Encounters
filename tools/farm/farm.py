@@ -188,7 +188,8 @@ def whose(files):
     """of each changed file, the one chapter it is the own of: its source, its parts, or an asset whose key stands in that chapter's source and in no other's, nor in the engine's; '' for anything else (plan.mjs asks this too, on GitHub's machine)"""
     ch = lambda p: (re.match(r'src/chapters/(?:[^/]+/)?([^/]+)\.js$', p) or ['', ''])[1]; bp = (R / 'build.py').read_text(encoding='utf-8'); S = [(str(p.relative_to(R)), p.read_text(encoding='utf-8')) for p in [*(R / 'src').rglob('*.js'), *(R / 'src').rglob('*.mjs'), R / 'shell.html']]
     def one(f):
-        m = re.match(r'(masters/v[\d.]+)/(?:parts|pinned)/', f)
+        m = re.match(r'(masters/(?:v[\d.]+|up/\w+))/(?:parts|pinned)/', f)
+        if m and (R / m[1] / 'chapter.json').exists(): return ch(str(json.loads((R / m[1] / 'chapter.json').read_text(encoding='utf-8')).get('out') or ''))
         if m: m = re.search(r"OUT = os\.path\.join\(ROOT, '([^']+)'\)", (R / m[1] / 'assemble.py').read_text(encoding='utf-8')); return ch(m[1]) if m else ''
         if ch(f) or not re.match(r'assets/[^/]+$', f): return ch(f)
         K = re.findall(r"'(\w+)':\s*\('" + re.escape(f) + "'", bp); at = [ch(p) for p, t in S if any(re.search('[\'"`]' + k + '[\'"`]', t) for k in K)]; return at[0] if len(at) == 1 else ''
@@ -196,7 +197,7 @@ def whose(files):
 
 def reach(J, patch):
     """of a list of harnesses, those a patch can reach: one that changes nothing but chapters' own files is walked in those chapters alone, and the two longest, which load no chapter but the fixture, are left to the build's own suite"""
-    t = pathlib.Path(patch).read_text(encoding='utf-8'); F = sorted({f for f in re.findall(r'^(?:\+\+\+ b|--- a)/([^\t\n]+)', t, re.M) + re.findall(r'^diff --git a/(\S+) b/', t, re.M)}); F = [f for f in F if not re.match(r'(?:docs|masters(?!/v[\d.]+/(?:parts|pinned)/)|tools(?!/hud/)|\.github|\.claude)/|[^/]+\.(?:md|csv)$', f)]; own = whose(F)
+    t = pathlib.Path(patch).read_text(encoding='utf-8'); F = sorted({f for f in re.findall(r'^(?:\+\+\+ b|--- a)/([^\t\n]+)', t, re.M) + re.findall(r'^diff --git a/(\S+) b/', t, re.M)}); F = [f for f in F if not re.match(r'(?:docs|masters(?!/(?:v[\d.]+|up/\w+)/(?:parts|pinned)/)|tools(?!/hud/)|\.github|\.claude)/|[^/]+\.(?:md|csv)$', f)]; own = whose(F)
     if not F or not all(own): return J
     keep = [j for j in J if not (j[0].startswith('walk ') and j[0][5:] not in own) and j[0].split()[0] not in ('fixture', 'hud')]
     if len(keep) < len(J): say(f'this patch changes nothing but {", ".join(sorted(set(own)))}: {len(keep)} of {len(J)} harnesses can be reached by it (the other chapters\' walks, the engine\'s test and the HUD\'s are left to the build\'s own suite; ask one by its name to have it all the same)')
