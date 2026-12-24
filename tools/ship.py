@@ -23,6 +23,11 @@ K = open(Q + '/askscan.txt').read() if os.path.exists(Q + '/askscan.txt') else '
 if K and 'ASKSCAN_EXIT 0' not in K: say('NOT SENT: something is asked for that is not there (tools/askscan.mjs; what is understood goes into its KNOWN list with its reason)'); print('\n'.join('NEW ' + l for l in K.split('\n') if l.startswith('  '))); sys.exit(2)      # (28 sounds of the finale played nothing on the live site for a day with every check green)
 REF = open(Q + '/commit.txt').read().strip() if os.path.exists(Q + '/commit.txt') else 'HEAD'; WORDS = opt('say') or re.sub(r'^v[\d.]+: *(build \d+: *)?', '', run('git', '-C', R, 'log', '-1', '--format=%s', REF).stdout.strip())      # (no --say: the commit's own first line)
 GONE = opt('gone') or ','.join(x.strip() for l in re.findall(r'(?mi)^gone, meant: *(.+)$', run('git', '-C', R, 'log', '-1', '--format=%B', REF).stdout) for x in l.split(','))      # (what a build takes away on purpose is named in its commit: a line "Gone, meant: a, b")
+sys.dont_write_bytecode = True; sys.path.insert(0, R + '/tools/filmcheck'); import gate; FREE = gate.unstepped(REF)      # (chapters its commit lets through with no motion check: `Unstepped: e3c4 (why)`)
+for g in sorted(glob.glob(Q + '/filmcheck-*.txt')):      # (the finale on a phone's frame, and every older chapter this build changes on both: tools/filmcheck/gate.sh)
+    k, t = os.path.basename(g)[10:-4], open(g).read()
+    if ('PASSED:' in t and 'NOT PASSED' not in t) or k.split('-')[0] in FREE: continue
+    w = [l if ' NEW ' in l else 'NEW ' + l.strip() for l in t.split('\n') if re.search(r' NEW |PASSED|PAGEERROR|NO SUCH TAKE|DID NOT FINISH|no table|rror', l)]; say('NOT SENT: the motion check did not pass on ' + k); print('\n'.join(w[:60])); sys.exit(2)
 N = re.search(r'BUILD = "(\d+)"', run('git', '-C', R, 'show', (open(Q + '/commit.txt').read().strip() if os.path.exists(Q + '/commit.txt') else 'HEAD') + ':build.py').stdout)[1];      # (the number the build itself carries: the tree here may have gone on)
 J = json.load(open(R + '/tools/live.json')); live = J.get('snap') or max(glob.glob(HOME + '/e55-s*'), key=os.path.getmtime); snap = next(p for p in (f'{HOME}/e55-s{N}{c}' for c in 'abcdefghij') if not os.path.exists(p))
 subprocess.run(['cp', '-al', live, snap], check=True); subprocess.run(['tar', 'xzf', Q + '/over.tgz', '-C', snap, '--unlink-first'], check=True); want = dict(reversed(l.split(None, 1)) for l in open(Q + '/sha1.txt').read().strip().split('\n')); bad = 0
@@ -32,7 +37,7 @@ for r, _, fs in os.walk(snap):
         if k not in want: os.remove(p); continue
         bad += hashlib.sha1(open(p, 'rb').read()).hexdigest() != want.pop(k)
 if bad or want: say('NOT SENT: the build laid here is not the one the machine made:', bad, 'differ,', len(want), 'missing', list(want)[:5]); sys.exit(3)
-say('laid and proved:', snap); shutil.copy(Q + '/pass.json', R + '/tools/filmcheck/pass.json'); ref = open(Q + '/commit.txt').read().strip() if os.path.exists(Q + '/commit.txt') else ''
+say('laid and proved:', snap); shutil.copy(Q + '/pass.json', R + '/tools/filmcheck/pass.json'); [(os.makedirs(os.path.dirname(d), exist_ok=True), shutil.copy(g, d)) for g in glob.glob(Q + '/passes/**/*.json', recursive=True) for d in [R + '/tools/filmcheck/' + os.path.relpath(g, Q + '/passes')]]; ref = open(Q + '/commit.txt').read().strip() if os.path.exists(Q + '/commit.txt') else ''
 d = run(sys.executable, '-I', R + '/tools/netlifydeploy.py', snap, PROXY, SITE, *(['--ref=' + ref] if ref else []), *(['--gone=' + GONE] if GONE else [])); print('\n'.join(l for l in (d.stdout + d.stderr).split('\n') if re.search(r'NOT SENT|STOP|GATE|VERIFY|FAILED|error|DONE|Traceback|Error', l)), flush=True)
 if d.returncode: say('DEPLOY FAILED', d.returncode); print(d.stdout[-1500:], d.stderr[-1500:]); sys.exit(4)
 J = json.load(open(R + '/tools/live.json')); J['snap'] = snap; J['build'] = N; json.dump(J, open(R + '/tools/live.json', 'w'), indent=1); ch = json.load(open(Q + '/pass.json'))['sha1'][:12]; day = time.strftime('%d %b %Y, %H:%M UTC', time.gmtime())

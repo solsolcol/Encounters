@@ -47,7 +47,8 @@ Three lists decide what a finding is (each chapter's own):
   "deploy now", never for hurry).
 
 `page.js` is the measuring half and nobody's: the chapter's table is laid into it by `chapter.mjs` (`pagefn.py` for the Python tools) and the whole is evaluated inside the chapter's own closure, which `tools/lab/door.mjs` opens. `tools/lab/fcheck.py <lab>` runs the same code in an open lab while a film is being worked on.
-THE DEPLOY READS THE FINALE'S pass.json ALONE (tools/netlifydeploy.py, tools/ship.py). A build that touches another chapter is held to that chapter's lists by whoever runs it with `CH=<key>`.
+THE DEPLOY'S GATE (`gate.py`, asked by tools/netlifydeploy.py and tools/ship.py; `gate.sh` runs what it asks for on the rented machine and on GitHub's): a build goes out when THE FINALE has passed on both frames, a desktop's and a phone's, and EVERY OLDER CHAPTER WHOSE OWN BUILT FILE IT CHANGES has passed on both as well, each held to its own known lists,
+each pass made on that very build. Which chapters a build changes is read from the files' names (tools/gpu/list.txt has the live build's). A chapter without a table cannot pass: a build that changes one says so in a line of its commit, `Unstepped: e3c4 (why)`, and is let through, aloud. By hand: `python3 -I tools/filmcheck/gate.py <a build> --ref=<its commit>`.
 
 What it found the first day (22 Dec 2026, build 154 live): the first glimpse's running camera left the lens up to 1.3 m above its mount for the rest of the sitting (live since
 build 121); a twitch as the fall's ring closed; his body through room 1203's open door; the two bodies in one another for the mirror film's first half second; twenty small pops

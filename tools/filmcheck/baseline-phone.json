@@ -1,0 +1,11 @@
+{
+ "about": "faults known when the check was laid on this build, each to be mended: this list may only shrink",
+ "at": "2026-12-24T22:40:35.772Z",
+ "sha1": "bf18c3c762564d241be97009494b7fc5dd13cb0e",
+ "faults": [
+  {"film":"mirror","kind":"lens","who":"the camera","t0":14.3,"t1":14.4,"n":3,"worst":15.2,"note":"its look, degrees/s changed in a frame"},
+  {"film":"mirror","kind":"lens","who":"the camera","t0":15.53,"t1":15.63,"n":3,"worst":22.52,"note":"its look, degrees/s changed in a frame"},
+  {"film":"mirrorHeld","kind":"lens","who":"the camera","t0":14.3,"t1":14.4,"n":3,"worst":15.2,"note":"its look, degrees/s changed in a frame"},
+  {"film":"mirrorHeld","kind":"lens","who":"the camera","t0":15.53,"t1":15.63,"n":3,"worst":22.52,"note":"its look, degrees/s changed in a frame"}
+ ]
+}

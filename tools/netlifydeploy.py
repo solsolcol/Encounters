@@ -40,19 +40,10 @@ def sha1(p):
 # (R112 of docs/V33.0-E5C5-PLAN.md, 22 Dec 2026: "why cant you fucking make it a sop to check for these sort of jerking problems?") THE STANDING MOTION CHECK COMES FIRST: a build
 # whose films have not been stepped frame by frame and passed (tools/filmcheck/filmcheck.mjs: its pass.json carries the built chapter's own sha1) is not sent. `--no-filmcheck`
 # sends it anyway and says so: for his own "deploy now", never for my hurry.
+# SINCE V35.0 THE PHONE'S FRAME AS WELL, AND EVERY OLDER CHAPTER THIS BUILD CHANGES, on both frames: which, and by what they pass, is tools/filmcheck/gate.py's to say (ship.py asks it too).
 def _filmcheck():
-    import glob
-    here = os.path.dirname(os.path.abspath(__file__)); pj = os.path.join(here, 'filmcheck', 'pass.json')
-    try: P = json.load(open(pj))
-    except Exception: P = None
-    ch = (P or {}).get('chapter', 'e5c5'); got = glob.glob(os.path.join(DIST, 'assets', ch + '.*.js'))
-    got = [g for g in got if len(os.path.basename(g).split('.')) == 3]
-    if not got: return 'no ' + ch + ' chapter in ' + DIST
-    h = hashlib.sha1(open(got[0], 'rb').read()).hexdigest()
-    names = hashlib.sha1('\n'.join(sorted(os.listdir(os.path.join(DIST, 'assets')))).encode()).hexdigest()      # (every name carries its file's own hash: one engine, one body, one word changed is another build; H-REVIEW's catch, 24 Dec 2026: two builds with one chapter and two engines shared a pass)
-    if P and P.get('build') != names: return 'the pass is for another build of this chapter (the engine or a file of it differs): step the films of this one'
-    if not P or P.get('sha1') != h: return 'the films of this build (%s, %s) have not passed the motion check: run  ENC_DIST=%s sh tools/bslot.sh node tools/filmcheck/filmcheck.mjs' % (os.path.basename(got[0]), h[:12], DIST)
-    print('motion check: passed for %s at %s (%s films, %s known, %s meant)' % (h[:12], P.get('at'), P.get('films'), P.get('known'), P.get('meant')), flush=True); return None
+    sys.dont_write_bytecode = True; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'filmcheck')); import gate      # (every name in assets/ carries its file's own hash: one engine, one body, one word changed is another build; H-REVIEW's catch, 24 Dec 2026: two builds with one chapter and two engines shared a pass)
+    bad, said = gate.judge(DIST, next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--ref=')), 'HEAD')); print('\n'.join('motion check: ' + l for l in said), flush=True); return '; '.join(bad) or None
 _fc = _filmcheck()
 if _fc and '--no-filmcheck' in sys.argv: print('MOTION CHECK SKIPPED BY --no-filmcheck: ' + _fc, flush=True)
 elif _fc: print('NOT SENT: ' + _fc, flush=True); sys.exit(3)
