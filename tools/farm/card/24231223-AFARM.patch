@@ -1,0 +1,13 @@
+diff --git a/farm-with/abc.sh b/farm-with/abc.sh
+new file mode 100644
+--- /dev/null
++++ b/farm-with/abc.sh
+@@ -0,0 +1,8 @@
++#!/bin/bash
++# the same walk three ways AT THE SAME TIME, so the crowd is the same for all three: as it is; a page that is given four cores (its worker threads are then 4, not 17); a page that tidies its memory on one thread
++. /root/env.sh; R=$CHROMIUM_PATH; export ENC_DIST; D=$FARM_OUT; cat > $D/four.sh <<E
++#!/bin/bash
++exec taskset -c \$FOUR $R "\$@"
++E
++chmod +x $D/four.sh; one() { local t=$(date +%s%N); case $1 in A) WALK_ONLY=$2 node runtests.mjs walk;; B) FOUR=$3 CHROMIUM_PATH=$D/four.sh WALK_ONLY=$2 node runtests.mjs walk;; C) GPU_ARGS="$GPU_ARGS --js-flags=--single-threaded-gc" WALK_ONLY=$2 node runtests.mjs walk;; esac > $D/$1-$2-$4.txt 2>&1; echo "$1 $2 $(( ($(date +%s%N) - t) / 1000000 )) ms $(grep -c "1/1 passed" $D/$1-$2-$4.txt)"; }
++for r in 1 2 3; do for k in ch3 e2c1; do case $r in 1) O="A B C";; 2) O="B C A";; 3) O="C A B";; esac; for w in $O; do one $w $k $(( (r * 8) % 28 ))-$(( (r * 8) % 28 + 3 )) $r & sleep .4; done; wait; done; done

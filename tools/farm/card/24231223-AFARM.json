@@ -1,0 +1,14 @@
+{
+ "id": "24231223-AFARM",
+ "by": "AFARM",
+ "commit": "0559d9f1ce16efdee5c86cba36c62400bd90a1c7",
+ "jobs": [
+  {
+   "name": "a page's threads",
+   "run": "bash farm-with/abc.sh",
+   "mins": 20,
+   "want": "build browser"
+  }
+ ],
+ "patch": "24231223-AFARM.patch"
+}
