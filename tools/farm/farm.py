@@ -7,6 +7,7 @@ NO GRAPHICS CARD there: pictures are drawn in software, as here. What needs the 
   python3 -I tools/farm/farm.py harness [all | @release | <names>] [options]                          the harnesses of runtests.mjs, one a machine
   python3 -I tools/farm/farm.py builds [--watch]      every new build number runs its harnesses there by itself: what is red now and was green for the build before it, a line each, and the table in docs/FARM.md. --watch: goes on looking for 28 minutes (under Monitor)
   python3 -I tools/farm/farm.py busy                  how many machines are at work now, whose, and how many jobs wait
+  python3 -I tools/farm/farm.py drop <ask> [...]      AN ASK NO LONGER WANTED, TAKEN BACK CLEANLY: its jobs still waiting on GitHub end by themselves, well, seconds after their turn comes (never cancel a run: that can send Chad a mail)
   python3 -I tools/farm/farm.py wait <ask>            the words of an ask already pushed, a line a job as it ends
   python3 -I tools/farm/farm.py words <ask> [<name>]  the whole words of its jobs (kept in $FARMDIR/<ask>/)
   python3 -I tools/farm/farm.py files <ask> [<name>]  what they left in FARM_OUT and the pictures they took
@@ -19,7 +20,7 @@ NO GRAPHICS CARD there: pictures are drawn in software, as here. What needs the 
             --suite                       (harness) told as a build's own suite, so that `builds` reads it into the table
             --on card2 | github           where: the second rented machine (with the card, ten lanes: tools/farm/card.py), or GitHub's. Unsaid: GitHub's, and by itself the rented one when more than 25 jobs wait there. ITS WORDS ARE READ THERE, the ask says how; exit 3: asked, not answered here
             --by H-X  --no-wait
-NEVER STOP A RUN on GitHub, one's own or another's (no .../cancel): a stopped run may send Chad a mail as a red one does. An ask no longer wanted is left to end; stopping this program here is harmless.
+NEVER STOP A RUN on GitHub, one's own or another's (no .../cancel): a stopped run may send Chad a mail as a red one does. An ask no longer wanted is taken back with `drop`; stopping this program here is harmless.
 TWENTY MACHINES ARE LENT TO ALL OF US TOGETHER: a piece is checked by `check` and the harnesses it can break; every harness runs by itself on every build. With --patch, `harness all` leaves out what the patch cannot reach, and says so.
 Run it in the background: it pushes the ask at once and says one line a job as it ends:   ok 132 s walk · <its last line>.  Exit 1 if any was not ok.
 All of it is public, as the repository is: nothing private in a command, a patch or what a check prints. Only a push of this branch starts it, and no run ever ends red (a red run would send Chad a mail): the verdict is in the words."""
@@ -236,6 +237,9 @@ if __name__ == '__main__':
         id_ = ask([(rest[i], rest[i + 1], None) for i in range(0, len(rest), 2)], o); sys.exit(0 if o.get('no-wait') else wait(id_))
     elif do == 'builds': builds(o.get('watch'))
     elif do == 'busy': busy()
+    elif do == 'drop':
+        p = R / 'tools/farm/dropped.txt'; L = [l for l in (p.read_text().split('\n') if p.exists() else []) if l][-60:]; p.write_text('\n'.join(L + [x for x in rest if x not in L]) + '\n')
+        r = sh('flock', '/tmp/enc-git.lock', 'env', 'ENC_COAUTHOR=Claude Opus 5.6', 'timeout', '100', 'sh', 'tools/gitsave.sh', 'farm: taken back: ' + ', '.join(rest)[:100], 'tools/farm/dropped.txt'); say((r.stdout or r.stderr).strip().split('\n')[-1][:160])
     elif do == 'whose': print(json.dumps(whose(rest)))
     elif do == 'list': print(json.dumps([dict(name=n, run=r, mins=int(m)) for n, r, m in harness(rest, dict(o, quiet=1))], ensure_ascii=False))      # (plan.mjs reads it on GitHub's machine: one list, here)
     elif do == 'check': id_ = ask([('motion check', 'QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs', None), ('faces on the lines', 'node tools/face/lates.mjs', None), ('every chapter', 'node runtests.mjs chapter && node tools/namescan.mjs | tail -n 3', None), ('text', 'node runtests.mjs text', None)], o); sys.exit(0 if o.get('no-wait') else wait(id_))

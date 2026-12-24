@@ -4,6 +4,8 @@
 set -u; T0=$(date +%s); say() { echo "$(( $(date +%s) - T0 ))s $*" | tee -a "$OUT/machine.txt"; }; OUT=$RUNNER_TEMP/out; mkdir -p "$OUT"; HERE=$(cd "$(dirname "$0")" && pwd); FARM=$(cd "$HERE/../.." && pwd); W=$HOME/enc; WORDS=$OUT/words.txt; : > "$WORDS"
 tell() { node "$HERE/say.mjs" "$1" "$2" "$(( $(date +%s) - T0 ))" "$OUT"; exit 0; }      # (verdict, the command's own seconds)
 want() { case " $FARM_WANT " in *" $1 "*) return 0;; *) return 1;; esac; }
+# an ask taken back (farm.py drop) ends here, well, in a second or two: its id stands in the branch's newest tools/farm/dropped.txt
+git -C "$FARM" fetch -q --depth 1 --filter=blob:none origin "$GITHUB_REF_NAME" 2> /dev/null && git -C "$FARM" show FETCH_HEAD:tools/farm/dropped.txt 2> /dev/null | grep -qx "${FARM_ASK:-none}" && tell "DROPPED: taken back before its turn" 0
 say "$FARM_NAME · $(nproc) cores, $(free -g | awk 'NR==2 {print $2}') GB, $(lscpu | sed -n 's/^Model name: *//p' | head -1) · commit ${FARM_COMMIT:0:8}"
 # MEMORY IS WHAT RUNS OUT THERE (24 Dec 2026: three heavy chapters walked in one browser, everything drawn in software out of the same 16 GB, and the machine was cut off in the middle of its words): 12 GB more on its disk, and what we run stands in a group of its own
 # that may not take the last gigabyte from GitHub's own program: a browser that grows too large is stopped alone, and the check says so
