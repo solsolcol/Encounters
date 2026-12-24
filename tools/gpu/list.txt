@@ -33,7 +33,7 @@ assets/audiopack_e5c1.5160a7a06b.bin
 assets/audiopack_e5c2.d94a6a625b.bin
 assets/audiopack_e5c3.5d5a2a34bd.bin
 assets/audiopack_e5c4.37b3bb7439.bin
-assets/audiopack_e5c5.9d48146e20.bin
+assets/audiopack_e5c5.819d05fae0.bin
 assets/bed.1fd3751aac.glb
 assets/botak.1da08fb2d4.glb
 assets/boy.9553cf9767.glb
@@ -215,7 +215,7 @@ assets/e5c1.10467ae834.js
 assets/e5c2.4e51f7eb85.js
 assets/e5c3.ec5ec8d63b.js
 assets/e5c4.beb26ae9f3.js
-assets/e5c5.f3241f05d4.js
+assets/e5c5.74fba2d96e.js
 assets/encik.c57480426b.glb
 assets/encik2.935dd08eea.glb
 assets/fatherwalk.db07daacfc.glb
@@ -306,7 +306,7 @@ assets/forest.64e5f367ef.glb
 assets/fx5burst.547bb4a045.png
 assets/fx5fire.f955ff0894.png
 assets/fx5smoke.4cd56c59cc.png
-assets/game.a40565f004.js
+assets/game.c76ed73345.js
 assets/ghost.5620ed600d.glb
 assets/ghostcyclist.e22d0b0e7a.glb
 assets/ghostsoldier.cc992629a0.glb
@@ -376,7 +376,7 @@ assets/opuspack_e5c1.a241fdeaf2.bin
 assets/opuspack_e5c2.9720279f5d.bin
 assets/opuspack_e5c3.ab66de1558.bin
 assets/opuspack_e5c4.cb4cd90141.bin
-assets/opuspack_e5c5.08fdf0b21d.bin
+assets/opuspack_e5c5.6c47419f7d.bin
 assets/owner.6ba9fce67f.glb
 assets/p4amma.84769e94eb.glb
 assets/p4ammah.0ee35cbe72.glb
