@@ -1,0 +1,32 @@
+{
+ "id": "24230827-PLANB",
+ "by": "PLAN-B",
+ "commit": "8cb87895d60622f96cec76c3072456979b09f9c6",
+ "jobs": [
+  {
+   "name": "pb e4c4 r2 1 phone",
+   "run": "bash farm-with/ft.sh e4c4 head,lightT j-e4c4r2-1.json phone",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "pb e4c4 r2 2 phone",
+   "run": "bash farm-with/ft.sh e4c4 head,lightT j-e4c4r2-2.json phone",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "pb e4c4 r2 1 desk",
+   "run": "bash farm-with/ft.sh e4c4 head,lightT j-e4c4r2-1.json desk",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "pb e4c4 r2 2 desk",
+   "run": "bash farm-with/ft.sh e4c4 head,lightT j-e4c4r2-2.json desk",
+   "mins": 45,
+   "want": "build browser"
+  }
+ ],
+ "patch": "24230827-PLANB.patch"
+}
