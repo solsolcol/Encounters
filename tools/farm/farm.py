@@ -26,7 +26,7 @@ Run it in the background: it pushes the ask at once and says one line a job as i
 All of it is public, as the repository is: nothing private in a command, a patch or what a check prints. Only a push of this branch starts it, and no run ever ends red (a red run would send Chad a mail): the verdict is in the words."""
 import sys, os, json, re, subprocess, time, pathlib, io, zipfile
 R = pathlib.Path(__file__).resolve().parents[2]; ASK = R / 'tools/farm/ask'; REPO = 'repos/solsolcol/encounters'
-HOME = pathlib.Path(os.environ.get('FARMDIR') or '/tmp/enc-farm'); T0 = time.time(); CARD2 = pathlib.Path('/tmp/enc-farm/card2.json')      # ({"session": "<its id>"}, laid there while the second machine is on and taken away before it is stopped; never in the repository)
+HOME = pathlib.Path(os.environ.get('FARMDIR') or '/tmp/enc-farm'); T0 = time.time(); CARD2 = pathlib.Path('/tmp/enc-farm/card2.json')      # ({"session": "<its id>"}, laid there while the second machine is on and taken away before it is stopped, never in the repository; "held": "<why, until when>" beside it: nothing is sent there meanwhile)
 def sh(*a, **k): return subprocess.run(a, capture_output=True, text=True, cwd=R, **k)
 def git(*a):
     r = sh('git', *a)
@@ -58,6 +58,8 @@ def queued():
 
 def place(o):
     """where an ask goes: where it was told to, or the rented machine when it stands ready and GitHub's queue is long"""
+    held = json.loads(CARD2.read_text()).get('held') if CARD2.exists() else ''
+    if held: o.get('on') == 'card2' and say(f'the second rented machine takes no check now ({held}): this goes to GitHub'); return 'github'
     if o.get('on') in ('github', 'card2') or o.get('suite') or not CARD2.exists():
         if o.get('on') == 'card2' and not CARD2.exists(): sys.exit('the second rented machine is not on (no /tmp/enc-farm/card2.json): ask without --on')
         return o.get('on') or 'github'

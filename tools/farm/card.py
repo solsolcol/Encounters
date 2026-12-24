@@ -117,9 +117,10 @@ def lanes():
     while True:
         time.sleep(2); D, t, u = used(was); was = (D, t); run = [(q, s) for q, s in run if q.poll() is None]; young = sum(t - s < 14 for _, s in run); (F / 'state').write_text(f'{len(run)} {u:.1f} {n}')
         on = pathlib.Path('/root/release.on')
-        if on.exists() and time.time() - on.stat().st_mtime < 480: continue
+        if (on.exists() and time.time() - on.stat().st_mtime < 480) or (F / 'hold').exists(): continue      # (touch /root/farm/hold: nothing new begins)
+        most = int((F / 'lanes').read_text()) if (F / 'lanes').exists() else LANES      # (echo 4 > /root/farm/lanes)
         J = sorted(p.name for p in JOBS.iterdir())
-        while J and len(run) < LANES and n - u - 2 * young > FREE:      # (one just begun has not yet taken what it will: it is counted as two cores)
+        while J and len(run) < most and n - u - 2 * young > FREE:      # (one just begun has not yet taken what it will: it is counted as two cores)
             k, id_, i = J.pop(0).split('_'); (JOBS / f'{k}_{id_}_{i}').unlink(); young += 1
             run.append((subprocess.Popen(['bash', '-c', f'. /root/env.sh; exec python3 -I {here} job {id_} {int(i)}'], stdout=open(F / 'jobs.log', 'a'), stderr=subprocess.STDOUT, start_new_session=True), time.time()))
 
