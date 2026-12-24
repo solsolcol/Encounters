@@ -1,7 +1,7 @@
 {
- "id": "24215307-HLOAD8",
- "by": "H-LOAD8",
- "commit": "8d6548b25be3403e4dae6fae0b5987a4ffdc6b6b",
+ "id": "24220936-DESKA",
+ "by": "DESK-A",
+ "commit": "0837c4b871dae7559d0ba85389935376eabe766d",
  "jobs": [
   {
    "name": "motion check",
@@ -28,5 +28,5 @@
    "want": "build browser"
   }
  ],
- "patch": "24215307-HLOAD8.patch"
+ "patch": "24220936-DESKA.patch"
 }
