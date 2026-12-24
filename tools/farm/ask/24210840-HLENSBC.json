@@ -1,7 +1,7 @@
 {
- "id": "24205338-HBAG",
- "by": "H-BAG",
- "commit": "d96676743b7e0f5bdee7a215dc6ed527b42b5b38",
+ "id": "24210840-HLENSBC",
+ "by": "H-LENS-BC",
+ "commit": "b1d26543b73b330961467818f91a51c9ea6720ee",
  "jobs": [
   {
    "name": "motion check",
@@ -28,5 +28,5 @@
    "want": "build browser"
   }
  ],
- "patch": "24205338-HBAG.patch"
+ "patch": "24210840-HLENSBC.patch"
 }
