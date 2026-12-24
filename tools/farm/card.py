@@ -11,7 +11,7 @@
    card.py builds                  EVERY NEW BUILD NUMBER runs here, by itself, the tests that need a card (farm.py list @card), as GitHub's machines run all the others: what each said, build by build, and a red's own words
 AN ASK'S COPY IS ITS OWN: only what nobody writes is shared by hard links (the assets, the packages, git's objects). Everything else is copied: the motion check writes its pass into the tree, an assembled chapter is written over the old one, and a linked file written in place is changed in every copy at once."""
 import sys, os, json, re, subprocess, time, pathlib, fcntl, shutil, signal, threading
-LANES, FREE, BROWSERS = int(os.environ.get('FARM_LANES') or 10), 3.0, 12      # (NO MORE THAN A DOZEN BROWSERS ON THE WHOLE MACHINE, whoever opened them; measured 24 Dec 2026: with 38 open its 32 cores did 2 to 4 cores of real work, the rest was the sandbox's own kernel; with 8 they did 12, and a walk that had taken 200 s took 20. `echo 16 > /root/farm/browsers` to try another number)
+LANES, FREE, BROWSERS = int(os.environ.get('FARM_LANES') or 10), 3.0, 7      # (NOTHING NEW WHILE SEVEN BROWSERS ARE OPEN ON THE WHOLE MACHINE, whoever opened them; measured 24 Dec 2026 over 190 stretches of ten seconds, the real work of all pages together: 4 to 7 browsers 5.1 cores, 8 to 11 3.9, 12 to 15 1.7, 16 to 43 1.3 to 2.0, the rest is the sandbox's own kernel; a walk that had taken 200 s in the crowd took 20. `echo 16 > /root/farm/browsers` to try another number)
 F = pathlib.Path('/root/farm'); BASE = F / 'base'; JOBS = F / 'jobs'; URL = 'https://github.com/solsolcol/encounters'; B = 'claude/vigilant-maxwell-frsy11'
 def sh(c, cwd=None, **k): return subprocess.run(['bash', '-c', c], cwd=cwd, capture_output=True, text=True, **k)
 def say(*a): print(time.strftime('%H:%M:%S', time.gmtime()), *a, flush=True)
@@ -139,7 +139,8 @@ def lanes():
         if (on.exists() and time.time() - on.stat().st_mtime < 480) or (F / 'hold').exists(): continue      # (touch /root/farm/hold: nothing new begins)
         most = int((F / 'lanes').read_text()) if (F / 'lanes').exists() else LANES      # (echo 4 > /root/farm/lanes)
         J = sorted(p.name for p in JOBS.iterdir()); full = int((F / 'browsers').read_text()) if (F / 'browsers').exists() else BROWSERS
-        while J and len(run) < most and n - u - 2 * young > FREE and B_ + young < full:      # (one just begun has not yet taken what it will: it is counted as two cores)
+        while J and len(run) < most and n - u - 2 * young > FREE and max(B_ + young, len(run)) < full:      # (a job still being laid out has no browser yet: it is counted all the same)
+                 # (one just begun has not yet taken what it will: it is counted as two cores)
             k, id_, i = J.pop(0).split('_'); (JOBS / f'{k}_{id_}_{i}').unlink(); young += 1
             run.append((subprocess.Popen(['bash', '-c', f'. /root/env.sh; exec python3 -I {here} job {id_} {int(i)}'], stdout=open(F / 'jobs.log', 'a'), stderr=subprocess.STDOUT, start_new_session=True), time.time()))
 

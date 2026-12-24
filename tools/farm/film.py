@@ -115,11 +115,12 @@ def main(rest, o, K):
     room(HOME, {out, keep if two else out}); (out / 'words.txt').write_text('\n'.join(lines) + '\n'); [say(l) for l in lines[:40]]; say(f'{sum(1 for _ in (out / "new/page").glob("*.jpg"))} stills, {n} sheets in {(time.time() - t0) / 60:.1f} minutes: {out}'); return 1 if bad else 0
 
 def room(HOME, mine):
-    """our own disk is small: of what this tool has made, the oldest goes when it is over 700 MB in all (a set is filmed again in minutes)"""
+    """our own disk is small: of what this tool has made, the oldest goes when it is over 400 MB in all, or over 150 where less than half a gigabyte is free (a set is filmed again in minutes)"""
+    most = 400 if shutil.disk_usage('/').free > 5e8 else 150
     D = sorted([p for p in [*HOME.glob('films/*'), *HOME.glob('stills/*/*')] if p.is_dir()], key=lambda p: p.stat().st_mtime, reverse=True); n = 0
     for p in D:
         n += sum(f.stat().st_size for f in p.rglob('*') if f.is_file() and not f.is_symlink()) / 1e6
-        if n > 700 and p not in mine and time.time() - p.stat().st_mtime > 3600: shutil.rmtree(p, ignore_errors=True); say(f'cleared, to keep room: {p}')
+        if n > most and p not in mine and time.time() - p.stat().st_mtime > 3600: shutil.rmtree(p, ignore_errors=True); say(f'cleared, to keep room: {p}')
 
 def pairs(old, out, key, FF, S, L, want, every, most, lines):
     if (out / 'old').is_symlink(): (out / 'old').unlink()
