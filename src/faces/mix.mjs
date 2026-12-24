@@ -75,7 +75,7 @@ export const REACT = {
 export const EYE = { rest: 1.75, most: 1.35, least: 0.30, notice: 0.3, x: 18, y: 12 };      // (R169's own numbers: 45 degrees a second at its quickest, a second and three quarters from one going to the next)
 const held = (v, m) => m * Math.max(-1, Math.min(1, v / m));
 export function ready(s, feelings) {
-  const by = (a) => (a || []).map(x => ({ ...x })).sort((x, y) => x.t - y.t), q = { say: by(s.say), mood: by(s.mood), keep: by(s.keep).map(k => ({ a: 0.35, b: 0.45, ...k, v: Object.entries(k.v).map(([n, v]) => { if (I[n] === undefined) throw new Error('no such shape: ' + n); return [I[n], v]; }) })), enter: s.enter || null, still: (s.still || []).map(x => [...x]), hear: by(s.hear), look: [], ev: [], pose: [], beat: [], blink: [], lines: [] }, ask = by(s.look);
+  const by = (a) => (a || []).map(x => ({ ...x })).sort((x, y) => x.t - y.t), q = { known: s.known === true, say: by(s.say), mood: by(s.mood), keep: by(s.keep).map(k => ({ a: 0.35, b: 0.45, ...k, v: Object.entries(k.v).map(([n, v]) => { if (I[n] === undefined) throw new Error('no such shape: ' + n); return [I[n], v]; }) })), enter: s.enter || null, still: (s.still || []).map(x => [...x]), hear: by(s.hear), look: [], ev: [], pose: [], beat: [], blink: [], lines: [] }, ask = by(s.look);
   const lay = (E, t, k = 1) => { for (const e of E) q.ev.push([SLOT[e[0]], e[1] * k, t + e[2], e[3], t + e[4], e[5], e[6] || 0, e[7] === undefined ? 1 : e[7], e[8] || 0, e[9] || 0, e[10] || 0]); };
   for (const l of q.say) { const c = l.score; if (!c) continue; lay(c.ev, l.t); for (const p of c.pose) q.pose.push([l.t + p[0], l.t + p[1], p[2], p[3], p[4]]); for (const b of c.beat) q.beat.push([l.t + b[0], b[1], b[2], b[3]]); for (const b of c.blink) q.blink.push([l.t + b[0], b[1]]); if (s.looks !== false) for (const [t, at] of c.look) ask.push({ t: l.t + t, at }); q.lines.push([l.t - 0.6, l.t + c.end]); if (c.still !== null && c.still !== undefined) q.still.push([l.t + c.still, l.t + c.end]); if (c.blank) q.still.push([l.t - 1.4, l.t + c.end + 0.7]); }
   for (const h of by(s.hear)) { lay(h.score.ev, h.t); for (const p of h.score.pose) q.pose.push([h.t + p[0], h.t + p[1], p[2], p[3], p[4]]); for (const b of h.score.beat || []) q.beat.push([h.t + b[0], b[1], b[2], b[3]]); for (const b of h.score.blink || []) q.blink.push([h.t + b[0], b[1]]); }
@@ -97,13 +97,19 @@ export const lid = (d, k = 1) => { if (d <= 0) return 0; if (d < 0.066) return s
    has one of its own beside it (`BLINKBY`): so nobody is ever seen longer than twice their own rate without one, less a second and more this (6.4 s at 3.2: the face standard's 6.5; a frightened line has few of its own, and two in a
    row stood 9.6 s open) */
 const BLINKBY = 0.9;
-export function blinkAt(P, q, t, live = t) {
-  let k = 0; for (const b of q.blink) { if (b[0] > t) break; if (t - b[0] < 1.4) k = Math.max(k, lid(t - b[0], b[1])); }
+/* `ride`: the moment of the blink a big look carries (cast.mjs), after which none comes for a while; and where the looks to come are known (a film), one that would come of itself in the half second before a look comes with the look: people hold their blink for the turn (Goettker and Hayhoe, PNAS 2026: 38,000
+   blinks of 81 people, fewest from half a second before a head turn, most in it) */
+export function blinkAt(P, q, t, live = t, ride = null) {
+  const gone = (a) => ride !== null && a > ride - 0.01 && a < ride + Math.max(1.2, P.apart), wait = (a) => { if (q.known) for (const l of q.look) if (a > l.t - 0.5 && a < l.t + 0.05) return l.t + 0.05 - a; return 0; };
+  let k = ride !== null ? lid(t - ride) : 0; for (const b of q.blink) { if (b[0] > t) break; if (t - b[0] < 1.4 && !gone(b[0])) k = Math.max(k, lid(t - b[0], b[1])); }
   const n = Math.floor(live / P.blink), off = live - t;
   /* (`apart`, 24 Dec 2026, R185 "overly twitchy": counted on build 177, her blinks came 21 to 25 a minute with a third of them under two seconds after the last, one in the taxi at 14.0 s and the next at 15.0: people's average over lively talk, and a flutter on a face that
      should be still. Such a person's come one at a time: no two nearer than this, the ones between the lines at an even pace, three tenths early or late, about fourteen a minute, and never eight seconds without one) */
-  if (P.apart > 0.42) { for (let i = n - 1; i <= n; i++) { const at = P.blink * (i + 0.35 + 0.3 * chance(i, P.seed)), a = at - off; if (!q.blink.some(b => Math.abs(b[0] - a) < P.apart)) k = Math.max(k, lid(live - at)); } return k; }
-  for (let i = n - 1; i <= n; i++) { const at = i * P.blink + 0.2 + chance(i, P.seed) * (P.blink - 0.9), a = at - off; if (q.lines.some(l => a > l[0] - 0.5 && a < l[1] + 0.4) && q.blink.some(b => Math.abs(b[0] - a) < BLINKBY)) continue; k = Math.max(k, lid(live - at)); if (chance(i, P.seed + 31) < P.twice) k = Math.max(k, lid(live - at - 0.44)); } return k; }
+  if (P.apart > 0.42) { for (let i = n - 1; i <= n; i++) { const at = P.blink * (i + 0.35 + 0.3 * chance(i, P.seed)), a = at - off, w = wait(a); if (!gone(a + w) && !q.blink.some(b => Math.abs(b[0] - a) < P.apart)) k = Math.max(k, lid(live - at - w)); } return k; }
+  for (let i = n - 1; i <= n; i++) { const at = i * P.blink + 0.2 + chance(i, P.seed) * (P.blink - 0.9), a = at - off; if (q.lines.some(l => a > l[0] - 0.5 && a < l[1] + 0.4) && q.blink.some(b => Math.abs(b[0] - a) < BLINKBY) || gone(a + wait(a))) continue; k = Math.max(k, lid(live - at - wait(a))); if (chance(i, P.seed + 31) < P.twice) k = Math.max(k, lid(live - at - 0.44)); } return k; }
+
+/* whether they blink anywhere from `back` seconds ago to `on` seconds from now */
+export function blinkNear(P, q, t, live, back, on) { for (let d = -back; d <= on; d += 0.05) if (blinkAt(P, q, t + d, live + d) > 0.3) return true; return false; }
 
 /* the lids of someone taken over: a third of the way down over eyes that have rolled up (the eye-roll sign of a trance, Spiegel 1972: the white left showing between the iris gone up and a lid come half down), and trembling in short bouts, five or six small beats
    a second (eyelid flutter as seizures and trances have it, 3 to 6 a second), never at rest for long; how far down is mine */
@@ -155,7 +161,7 @@ function felt(P, q, t, env, live, SHOWS, hush, out) {
   if (P.lids < 1) for (const L of LID) { let c = 0; for (let k = 0; k < 4; k++) c += out[L[k]] * LIDK[k]; if (c > 1e-4) { const w = P.lids * (1 - Math.exp(-c / P.lids)) / c; for (let k = 0; k < 4; k++) out[L[k]] *= w; } }
 }
 export function face(P, q, t, env, out) {
-  const { aim, heard, gap, over, eyes, asleep = 0, taken = 0, under = null, gain = 1 } = env || {}, live = env && env.live !== undefined ? env.live : t, SHOWS = P.shows * gain;
+  const { aim, heard, gap, over, eyes, asleep = 0, taken = 0, under = null, gain = 1, ride = null } = env || {}, live = env && env.live !== undefined ? env.live : t, SHOWS = P.shows * gain;
   let hush = 0; for (const [a, b] of q.still) hush = Math.max(hush, window1(t, a, b, 0.35, 0.45));      // (gone still: no blink, hardly a breath)
   RS.fill(0); for (const [i, v] of P.rest) RS[i] = v;
   if (P.ease > 0) { EA.fill(0); for (const [d, w] of BELL) { felt(P, q, t + d * P.ease, env, live + d * P.ease, SHOWS, hush, EO); for (let i = 0; i < M; i++) EA[i] += w * EO[i]; } out.set(EA); } else felt(P, q, t, env, live, SHOWS, hush, out);
@@ -181,7 +187,7 @@ export function face(P, q, t, env, out) {
   gx += 0.30 * (wave(live / 7.3 + P.seed) - 0.5); gy += 0.18 * (wave(live / 5.1 + P.seed * 0.7) - 0.5); } if (taken > 0) { gx *= 1 - taken; gy += (EYE.y - gy) * taken; } const ex = Math.max(-1, Math.min(1, gx / EYE.x)), ey = Math.max(-1, Math.min(1, gy / EYE.y));
   out[I.eyeLookOutLeft] = out[I.eyeLookInRight] = Math.max(0, ex); out[I.eyeLookInLeft] = out[I.eyeLookOutRight] = Math.max(0, -ex); out[I.eyeLookUpLeft] = out[I.eyeLookUpRight] = Math.max(0, ey); out[I.eyeLookDownLeft] = out[I.eyeLookDownRight] = Math.max(0, -ey);
   let open = 1 - taken; for (const [a, b] of q.still) open *= 1 - window1(t, a, b, 0.2, 0.2);
-  for (const [B, W, b] of [[I.eyeBlinkLeft, I.eyeWideLeft, blinkAt(P, q, t - 0.008, live - 0.008)], [I.eyeBlinkRight, I.eyeWideRight, blinkAt(P, q, t, live)]]) { const low = out[B] + (1 - out[B]) * (P.lids < 1 ? 0.24 * Math.max(0, -ey - 0.12) : 0.30 * Math.max(0, -ey)), v = low + (1 - low) * b * open; out[B] = v + (1 - v) * asleep; out[W] *= 1 - out[B]; }
+  for (const [B, W, b] of [[I.eyeBlinkLeft, I.eyeWideLeft, blinkAt(P, q, t - 0.008, live - 0.008, ride)], [I.eyeBlinkRight, I.eyeWideRight, blinkAt(P, q, t, live, ride)]]) { const low = out[B] + (1 - out[B]) * (P.lids < 1 ? 0.24 * Math.max(0, -ey - 0.12) : 0.30 * Math.max(0, -ey)), v = low + (1 - low) * b * open; out[B] = v + (1 - v) * asleep; out[W] = Math.max(out[W], Math.min(P.hold > 0 ? P.hold : 1, out[W] + 0.07 * Math.max(0, ey))) * (1 - out[B]); }      // (the upper lid goes up with the eye as it comes down with it)
   if (taken > 0) for (const [B, W, s] of [[I.eyeBlinkLeft, I.eyeWideLeft, 0], [I.eyeBlinkRight, I.eyeWideRight, 1]]) { const h = taken * hang(live - P.late[s]); out[B] = 1 - (1 - out[B]) * (1 - h); out[W] *= 1 - h; }
   /* and where they came from: a face handed over (a film to play, play to a film) gives way over `secs` */
   if (q.enter && t < q.enter.t + q.enter.secs) { const w = 1 - step((t - q.enter.t) / q.enter.secs); for (let i = 0; i < M; i++) out[i] += (q.enter.v[i] - out[i]) * w; }

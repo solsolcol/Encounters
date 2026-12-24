@@ -89,12 +89,12 @@ BEFORE IT (a chapter on a head of eleven movements), GENERAL, copied whole from 
 `faceFilm`, `faceFull`; in `assemble.py` the edit that lets `faceFull` choose the body. ITS OWN tables: `LIP55` (`tools/face/liplay.py`,
 from its takes), `FEEL55`, the moods, `WHO55`, `FACEK`.
 
-What they hold: a blink down in 0.07 to 0.10 s, most of the way up in 0.2 and the rest slowly, one within 6.5 s. THE EYES REST on what the person looks at (`eyesGo`, the one place
-that lays them): they GO once when it is really elsewhere (over 5 degrees, for 0.3 s), on a spring that never swings past, 45 degrees a
-second at the most, and not again until 1.3 s after they set off; else they creep after it, over 0.6 s, 8 degrees a second at the most;
-set at once only on a cut or a seek. NO RANDOM DARTS, ever: they were the twitch of R169. The point of light goes half as far as the
-iris. The full face is drawn within 7 m of the lens (R167). No lash takes a light from behind. The motion check refuses over 55 degrees a
-second, or over 2 degrees there and back within 0.9 s with both ways faster than 10 (`tools/filmcheck/eyesim.py` tries other numbers).
+What they hold: a blink down in 0.07 to 0.10 s, most of the way up in 0.2 and the rest slowly, one within 6.5 s. THE EYES LEAD AND THEN HOLD (`eyesGo`, the one place
+that lays them; since build 178): they GO the moment what the person looks at changes, 0.12 s and 0.014 more for each degree, eased at both ends, never past the mark; the head comes an eighth of a second after them; while it comes round, nods
+or sways, the eyes turn back in it and hold the thing in the room. A big look (over 20 degrees) carries a blink, and nobody blinks of themselves in the half second before a look.
+Set at once only on a cut or a seek. NO RANDOM DARTS, ever: they were the twitch of R169. The point of light goes half as far as the
+iris. The full face is drawn within 7 m of the lens (R167). No lash takes a light from behind. The motion check refuses over 130 degrees a
+second in the head, their line of sight in the room over 3 degrees there and back within 0.6 s with both ways faster than 10, or eyes off what they look at by over 3 degrees for 0.8 s.
 
 ## 6 · What stays his, and what is not covered
 
