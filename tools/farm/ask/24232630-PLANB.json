@@ -1,0 +1,21 @@
+{
+ "id": "24232630-PLANB",
+ "by": "PLAN-B",
+ "commit": "80a8bab0eb18a383ab6e3b632dcf80c3c66b8f7c",
+ "most": 18,
+ "jobs": [
+  {
+   "name": "e5c2 new, phone 1",
+   "run": "bash farm-with/filmjob.sh e5c2 phone 2 endA=3-31#1 endB=11-30#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c2 new, desk 1",
+   "run": "bash farm-with/filmjob.sh e5c2 desk 2 endA=3-31#1 endB=11-30#1",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "24232630-PLANB.patch"
+}
