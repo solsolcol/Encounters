@@ -1,0 +1,14 @@
+{
+ "id": "24210021-HBAG",
+ "by": "H-BAG",
+ "commit": "db5cc1c12fcdcf53225c41f346c04e0be61ef771",
+ "jobs": [
+  {
+   "name": "bag poses",
+   "run": "node tools/gpu/ask.mjs farm-with/poses.js > $FARM_OUT/bones.txt 2>&1; ls -la $FARM_OUT; head -c 300 $FARM_OUT/bones.txt; test $(wc -c < $FARM_OUT/bones.txt) -gt 1000000",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "24210021-HBAG.patch"
+}
