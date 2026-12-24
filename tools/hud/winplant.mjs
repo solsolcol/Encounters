@@ -13,7 +13,19 @@
    button, its first sentence, its panel), so a window changed tomorrow is planted in all the same. Plant and reading
    are ONE task of the page: the game's own fit of a window runs on the frame after and would mend some of them.
    Exit 0 only if every plant that could be laid was caught. A plant with nothing to lay it on in that window is counted
-   "not laid" and said so. */
+   "not laid" and said so.
+
+   ITS FIRST RUN caught 24 of 34. The ten misses were three kinds, read on 24 Dec 2026 and none of them met by moving the number:
+     - a button pushed off the right edge (4): the check had taken it for one that scrolling reaches, because a window that
+       scrolls down answers that it could scroll sideways too. THE CHECK WAS BLIND: mended in wincheck.js (`sideways`);
+     - a button drawn 28 px across (4): the game gives a press within a finger's reach of a small button to that button
+       (main.js pressAt), so a small button standing alone IS a finger's size to press: the plant was no fault as laid.
+       It is laid now as the fault it can be: two small buttons side by side, each left with half the space between them;
+     - the false "more below" mark over the decision's sheet (2): the plant had laid its mark inside the sheet, whose blurred
+       backdrop makes the page's coordinates its own, so the mark stood off the page. Laid now where the game lays it,
+       on the window's layer.
+   And one plant more: words inside a picture drawn at a fifth of their written size (`picWordsTiny`), which the check read as
+   written until the same day. */
 import { chromium } from 'playwright';
 import { fileURLToPath } from 'node:url';
 import { LAUNCH } from '../../testlib.mjs';
@@ -46,12 +58,15 @@ const LIB = `
   const faced = () => { let best = null, a = 0; for (const e of all) { const cs = getComputedStyle(e), q = e.getBoundingClientRect(); const face = (cs.backgroundColor && cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent') || cs.backgroundImage !== 'none' || parseFloat(cs.borderTopWidth) > 0; if (face && q.width * q.height > a && q.width < innerWidth * 1.5 && !e.closest('[aria-hidden="true"]')) { a = q.width * q.height; best = e; } } return best; };
 `;
 const PLANTS = [
-  { name: 'buttonOffRight', what: "the window's first button pushed 30 px off the page's right edge", kind: 'off', has: ['#__plantA'],
+  /* (past the page's edge or past the side of the window that holds it: either word is right, by where the window ends) */
+  { name: 'buttonOffRight', what: "the window's first button pushed 30 px off the page's right edge", kind: ['off', 'cut'], has: ['#__plantA'],
     js: `const b = btns[0]; if (!b) return null; tag(b, '__plantA'); const q = b.getBoundingClientRect(); css(b, { translate: (innerWidth - q.right + 30) + 'px 0px' }); return back();` },
   { name: 'buttonUnder', what: "something laid over the first button's middle", kind: 'under', has: ['#__plantA'],
     js: `const b = btns[0]; if (!b) return null; tag(b, '__plantA'); const q = b.getBoundingClientRect(), c = document.createElement('div'); c.style.cssText = 'position:fixed;z-index:2147483000;pointer-events:auto;background:#400;left:' + (q.left + q.width / 2 - 12) + 'px;top:' + (q.top + q.height / 2 - 12) + 'px;width:24px;height:24px'; document.body.appendChild(c); undo.push(() => c.remove()); return back();` },
-  { name: 'buttonSmall', what: 'the first button drawn 28 px across, its press with it', kind: 'small', has: ['#__plantA'],
-    js: `const b = btns[0]; if (!b) return null; tag(b, '__plantA'); css(b, { width: '28px', height: '28px', 'min-width': '0', 'min-height': '0', padding: '0', overflow: 'hidden', flex: 'none' }); return back();` },
+  { name: 'buttonSmall', what: 'the first button drawn 28 px across with another of its size 2 px beside it, so each is left half the space between them to press', kind: 'small', has: ['#__plantA'],
+    js: `const b = btns[0]; if (!b) return null; const c = b.cloneNode(true); c.removeAttribute('id'); tag(b, '__plantA'); const o = { width: '28px', height: '28px', 'min-width': '0', 'min-height': '0', padding: '0', margin: '0', overflow: 'hidden', flex: 'none' };
+         css(b, o); for (const k in o) c.style.setProperty(k, o[k], 'important'); c.style.setProperty('position', 'absolute', 'important'); c.style.setProperty('left', '0'); c.style.setProperty('top', '0'); b.after(c); undo.push(() => c.remove());
+         const q = b.getBoundingClientRect(), r = c.getBoundingClientRect(); c.style.setProperty('translate', (q.right + 2 - r.left) + 'px ' + (q.top - r.top) + 'px', 'important'); return back();` },
   { name: 'wordsCut', what: 'the first sentence clipped by the box that holds it', kind: 'cut', has: ['#__plantA'],
     js: `const w = words[0]; if (!w || !w.parentElement || w.parentElement === root) return null; tag(w, '__plantA'); css(w.parentElement, { 'max-height': '6px', overflow: 'hidden' }); return back();` },
   { name: 'wordsTiny', what: 'the first sentence drawn in 7 px letters', kind: 'tiny', has: ['#__plantA'],
@@ -65,7 +80,9 @@ const PLANTS = [
   { name: 'buttonUnderFold', what: 'a button left under the fold of a panel made to scroll', kind: 'fold', has: ['button'],
     js: `const p = faced(); if (!p || p.scrollHeight < 200 || !p.querySelector('button')) return null; css(p, { 'max-height': '120px', height: '120px', 'overflow-y': 'auto', 'align-content': 'start' }); for (const c of root.querySelectorAll('.winCue')) css(c, { display: 'none' }); return back();` },
   { name: 'falseMark', what: 'the mark that says "more below" laid over the foot of a panel with nothing more below', kind: 'falsecue', has: ['#__plantA'],
-    js: `const p = faced(); if (!p) return null; tag(p, '__plantA'); css(p, { 'overflow-y': 'auto' }); if (p.scrollHeight - p.clientHeight > 8) { back()(); return null; } const q = p.getBoundingClientRect(), c = document.createElement('i'); c.className = 'winCue on'; c.style.cssText = 'position:fixed;display:block;opacity:1;visibility:visible;pointer-events:none;background:#640;left:' + q.left + 'px;top:' + (Math.min(q.bottom, innerHeight) - 22) + 'px;width:' + q.width + 'px;height:22px'; p.appendChild(c); undo.push(() => c.remove()); return back();` },
+    js: `const p = faced(); if (!p) return null; tag(p, '__plantA'); css(p, { 'overflow-y': 'auto' }); if (p.scrollHeight - p.clientHeight > 8) { back()(); return null; } const q = p.getBoundingClientRect(), c = document.createElement('i'); c.className = 'winCue on'; c.style.cssText = 'position:fixed;display:block;opacity:1;visibility:visible;pointer-events:none;background:#640;left:' + q.left + 'px;top:' + (Math.min(q.bottom, innerHeight) - 22) + 'px;width:' + q.width + 'px;height:22px'; (p.closest('.layer') || p).appendChild(c); undo.push(() => c.remove()); return back();` },
+  { name: 'picWordsTiny', what: 'a line of words inside a picture, written at 12 and drawn at under 3', kind: 'tiny', has: ['#__plantA'],
+    js: `const w = words[0] || btns[0]; if (!w) return null; const N = 'http://www.w3.org/2000/svg', g = document.createElementNS(N, 'svg'), t = document.createElementNS(N, 'text'); g.setAttribute('viewBox', '0 0 600 40'); g.style.cssText = 'display:block;width:140px;height:9.3px;flex:none'; t.setAttribute('x', '4'); t.setAttribute('y', '20'); t.style.fontSize = '12px'; t.style.fill = '#fff'; t.textContent = 'A few words too small to read'; t.id = '__plantA'; g.appendChild(t); w.after(g); undo.push(() => g.remove()); return back();` },
 ].filter(P => !ONLY || ONLY.has(P.name));
 
 const b = await chromium.launch(LAUNCH);
@@ -98,9 +115,10 @@ for (const wn of WANT) {
       }, [Wn.root, LIB, P.js]);
       if (!r.laid) { notLaid++; console.log(`  ${wn} ${w}x${h} ${P.name}: NOT LAID (this window has nothing to lay it on)`); continue; }
       laid++;
-      const hit = r.fresh.find(f => f.kind === P.kind && P.has.every(s => (f.what + ' ' + f.where).includes(s)));
+      const kinds = [].concat(P.kind);
+      const hit = r.fresh.find(f => kinds.includes(f.kind) && P.has.every(s => (f.what + ' ' + f.where).includes(s)));
       if (hit) { caught++; console.log(`  ${wn} ${w}x${h} ${P.name}: caught (${hit.kind}: ${hit.what.slice(0, 60)})`); }
-      else { missed.push(`${wn} ${w}x${h} ${P.name}`); console.log(`  ${wn} ${w}x${h} ${P.name}: MISSED: ${P.what}; wanted "${P.kind}" naming ${P.has.join(' and ')}; the check reported ${r.fresh.length ? r.fresh.slice(0, 6).map(f => f.kind + ' ' + f.what.slice(0, 40) + ' @ ' + f.where).join(' || ') : 'nothing new'}`); }
+      else { missed.push(`${wn} ${w}x${h} ${P.name}`); console.log(`  ${wn} ${w}x${h} ${P.name}: MISSED: ${P.what}; wanted "${kinds.join('" or "')}" naming ${P.has.join(' and ')}; the check reported ${r.fresh.length ? r.fresh.slice(0, 6).map(f => f.kind + ' ' + f.what.slice(0, 40) + ' @ ' + f.where).join(' || ') : 'nothing new'}`); }
     }
     await runIn(p, Wn.close);
     await settle();

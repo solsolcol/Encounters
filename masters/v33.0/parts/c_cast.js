@@ -299,7 +299,7 @@
            face's own light (mouthHook): with none at all an open mouth in a dim room was a black hole in a lit face. The shade is in the mouth's own colours now: facerig.py teeth2) */
         if (mouth) m.color.setScalar(o.userData && o.userData.real ? 0.62 : 0.46);
         m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); if (mouth) mouthHook.call(this, sh, fu); else { filmHook.call(this, sh); faceHook.call(this, sh, fu, lid); if (lids) lidHook.call(this, sh, fu); if (lid) lashHook.call(this, sh, fu, half); } cabSkin.call(this, sh, cu); if (fx) FACE.fxHook(sh, fx, { lids }); };
-        m.customProgramCacheKey = () => (fx ? 'fx' : '') + (half !== 4 ? 'half' + half : '') + (mouth ? 'filmMouth:' : lid ? 'filmLash:' : lids ? 'filmLids:' : 'filmLight:') + pkey + '|' + pk;
+        m.customProgramCacheKey = () => (fx ? fx.area ? 'fxa' : 'fx' : '') + (half !== 4 ? 'half' + half : '') + (mouth ? 'filmMouth:' : lid ? 'filmLash:' : lids ? 'filmLids:' : 'filmLight:') + pkey + '|' + pk;
         /* (build 129's pictures: a hairline gap along her jaw, where two pieces of the generated skin meet, let the lit shop
            behind her through as a broken white line once the street was lit behind her. Both faces of every surface drawn:
            the gap shows the inside of her own head, dark) */

@@ -18,7 +18,13 @@ const LR = (n, k) => [[I[n + 'Left'], k, 0], [I[n + 'Right'], k, 1]], ON = (n, k
 export const AU = { 1: LR('browInnerUp', 1), 2: LR('browOuterUp', 1), 4: LR('browDown', 1), 5: LR('eyeWide', 1), 6: LR('cheekSquint', 1), 7: LR('eyeSquint', 1), 9: LR('noseSneer', 1), 10: LR('mouthUpperUp', 1), 12: LR('mouthSmile', 1), 14: LR('mouthDimple', 1), 15: LR('mouthFrown', 1),
   16: LR('mouthLowerDown', 1), 17: [...ON('mouthShrugLower', 1), ...ON('mouthShrugUpper', 0.35)], 18: ON('mouthPucker', 1), 20: LR('mouthStretch', 1), 22: ON('mouthFunnel', 1), 24: LR('mouthPress', 1), 25: [...LR('mouthLowerDown', 0.30), ...LR('mouthUpperUp', 0.10), ...ON('jawOpen', 0.10)], 26: ON('jawOpen', 0.40),
   28: [...ON('mouthRollLower', 1), ...ON('mouthRollUpper', 0.7)], 31: ON('jawClench', 1), 38: LR('nostrilWide', 1), 43: LR('eyeBlink', 1), 90: [...LR('mouthPress', 0.35), ...ON('mouthShrugLower', 0.22), ...ON('jawForward', 0.08)], 91: [...LR('nostrilWide', 0.35), ...LR('mouthLowerDown', 0.14), ...ON('jawOpen', 0.05)] };
+const BEDK = 0.85;      // (they are ordinary people telling a story; the line's own note is what makes it acted)
 const AUS = Object.keys(AU).map(Number), SLOT = Object.fromEntries(AUS.map((a, i) => [a, i])), NA = AUS.length;
+
+/* A REAL PERSON'S UPPER FACE UNDER A LINE (R178): brows, lids, cheeks and the wings of the nose, as somebody recorded while talking in the same feeling moved them, from the stretch whose voice rises and falls most like this
+   line's (masters/v34.0/faces/learn/beds.py; BEAT, thirty people on Apple's shapes). `BED` is what of a face it holds, both sides alike: each side of ours takes it at its own moment and its own strength */
+export const BED = ['browInnerUp', 'browDown', 'browOuterUp', 'eyeSquint', 'eyeWide', 'cheekSquint', 'noseSneer'];
+const BEDI = BED.map(n => [I[n + 'Left'], I[n + 'Right']]), BV = new Float64Array(BED.length);
 
 /* the smooth step every coming and going uses: its speed and its change of speed are nothing at both ends */
 export const step = (x) => x <= 0 ? 0 : x >= 1 ? 1 : x * x * x * (x * (x * 6 - 15) + 10);
@@ -64,10 +70,12 @@ export function ready(s, feelings) {
 /* a blink as real ones are (the mean of 270 measured): down in 0.060 s, shut for 0.062, then open again quickly at first and slowly at the last. `k` stretches the shut part (a tired lid) */
 export const lid = (d, k = 1) => { if (d <= 0) return 0; if (d < 0.066) return step(d / 0.066); d -= 0.066 + 0.056 * k; if (d < 0) return 1; const w = Math.sqrt(k), u = d / (0.52 * w); return u >= 1 ? 0 : (0.42 * (1 - step(d / (0.20 * w))) + 0.58 * (1 - step(u))); };
 /* what the lids do by themselves: one in every few seconds, one in six a double, the same ones at the same moments always. One that would fall inside a line is left out whole where the line
-   has one of its own beside it (within 2.6 s: so nobody is ever seen more than nine seconds without one; a frightened line has few of its own, and two of them in a row stood 9.6 s open) */
+   has one of its own beside it (`BLINKBY`): so nobody is ever seen longer than twice their own rate without one, less a second and more this (6.4 s at 3.2: the face standard's 6.5; a frightened line has few of its own, and two in a
+   row stood 9.6 s open) */
+const BLINKBY = 0.9;
 export function blinkAt(P, q, t, live = t) {
   let k = 0; for (const b of q.blink) { if (b[0] > t) break; if (t - b[0] < 1.4) k = Math.max(k, lid(t - b[0], b[1])); }
-  const n = Math.floor(live / P.blink), off = live - t; for (let i = n - 1; i <= n; i++) { const at = i * P.blink + 0.2 + chance(i, P.seed) * (P.blink - 0.9), a = at - off; if (q.lines.some(l => a > l[0] - 0.5 && a < l[1] + 0.4) && q.blink.some(b => Math.abs(b[0] - a) < 2.6)) continue; k = Math.max(k, lid(live - at)); if (chance(i, P.seed + 31) < 0.17) k = Math.max(k, lid(live - at - 0.44)); } return k; }
+  const n = Math.floor(live / P.blink), off = live - t; for (let i = n - 1; i <= n; i++) { const at = i * P.blink + 0.2 + chance(i, P.seed) * (P.blink - 0.9), a = at - off; if (q.lines.some(l => a > l[0] - 0.5 && a < l[1] + 0.4) && q.blink.some(b => Math.abs(b[0] - a) < BLINKBY)) continue; k = Math.max(k, lid(live - at)); if (chance(i, P.seed + 31) < 0.17) k = Math.max(k, lid(live - at - 0.44)); } return k; }
 
 /* THE HEAD: what the feeling holds, and the small beats on the words that matter: [nod, turn, tilt] in degrees, laid over the body's own take by whoever draws it, before the eyes are aimed from it */
 export function headAt(P, q, t) {
@@ -90,6 +98,9 @@ export function face(P, q, t, env, out) {
   for (const s of [0, 1]) { const u = live - P.late[s], k = 1 - 0.85 * hush; X[s][SLOT[1]] += 0.045 * k * wave(u / 4.3 + P.seed * 0.31); X[s][SLOT[2]] += 0.035 * k * wave(u / 5.9 + P.seed * 0.17); X[s][SLOT[7]] += 0.05 * k * wave(u / 3.7 + P.seed * 0.53); X[s][SLOT[91]] += 0.30 * (1 - 0.6 * hush) * wave(u / 3.9 + P.seed * 0.71); } spread(0); lay(out);
   /* WHAT IS FELT, AND WHAT IS DONE ON A WORD: every event its own muscle, its own start, its own rise and fall; two of one muscle never add past its end */
   clear(); zero(); for (const e of q.ev) { if (e[2] > t) break; if (t > e[4] + e[5] + 0.06) continue; for (const s of [0, 1]) { const u = t - P.late[s]; let w = window1(u, e[2], e[4], e[3], e[5]); if (w <= 0) continue; T[s][e[0]] = 1 - (1 - T[s][e[0]]) * (1 - w); const since = u - e[2] - e[3]; if (e[6] && since > 0) w *= 1 - (1 - e[7]) * step(since / (e[6] * 1.6)); if (e[8] && since > 0) w *= 1 - e[9] * wave(since / e[8]); X[s][e[0]] = 1 - (1 - X[s][e[0]]) * (1 - Math.min(1, e[1] * P.shows) * w); } } spread(0.55); lay(out);
+  /* THE LIFE UNDER THE LINE: laid over what is felt so that neither ever goes past its end, and a little less where a feeling already holds that part of the face */
+  for (const l of q.say) { const B = l.track && l.track.bed; if (!B || (l.score && l.score.blank)) continue; const u = heard ? heard(l, t - l.t) : t - l.t; if (u < -0.2 || u > B.secs + 0.2) continue;
+    for (const s of [0, 1]) { BV.fill(0); read(B, u - P.late[s], BV); for (let j = 0; j < BV.length; j++) { const i = BEDI[j][s]; out[i] = 1 - (1 - Math.min(1, out[i])) * (1 - Math.min(0.9, BV[j] * BEDK * P.shows * (1 - 0.8 * hush))); } } }
   /* THE VOICE: the line's own recorded face, and what speech keeps for itself while it speaks (a feeling colours the words; it cannot open an m) */
   const meet = []; for (const l of q.say) { const K = l.track; if (!K) continue; const u = (heard ? heard(l, t - l.t) : t - l.t) + K.pre; if (u < 0 || u > K.secs) continue; const w = window1(u, 0, K.secs - 0.2, 0.16, 0.2); TV.fill(0); read(K, u, TV); clear(); const cut = l.cut === undefined ? 1 : 1 - step((t - l.cut + 0.05) / 0.2); if (K.gap) meet.push([w * cut, TV[M] * K.gap]); for (let i = 0; i < M; i++) { V[i] = TV[i] * cut; C[i] = CLAIM[i] * w * cut; } lay(out); }
   /* THE SHOT'S OWN WORD: over everything but the eyes and the blink */

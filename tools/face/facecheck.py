@@ -81,6 +81,9 @@ def measure(h, sheet=None, yaws=(0, 45, 70, 90), lips=True):
     if sheet:
         B = {a[1]: o for a, o in zip(jobs, out) if a[0] == 'b'}; pic = np.vstack([np.hstack([B[(e, b, y)] for y in (90, 70, 45, 0)]) for e in (0, 1) for b in (0.0, 0.5, 1.0)]); Image.fromarray((np.clip(pic, 0, 1) * 255 + 0.5).astype(np.uint8)).save(sheet)
     return R, say, pic
+def light(M, R, say):                                     # the light of a mixed feeling against the skin's own direction (facedump.mjs lightOf); a face of the first eleven movements mixes nothing
+    q = M.get('light'); R['light'] = float(q['worst']) if q else 0.0
+    if q: say['light'] = 'worst in %s; %.2f in a hundred points over 30 degrees off' % (q['feel'], q['far'])
 def judge(R, say, quiet=False, known={}):                # known: faults of this very file (by its bytes) understood and left, each with its reason: they may only shrink, and a file made again has none
     bad = []; rows = []
     for k, q in LIM.items():
@@ -93,6 +96,6 @@ def judge(R, say, quiet=False, known={}):                # known: faults of this
         for k, v, l, ok in rows: print('%s %-16s %-22s %-28s %s%s' % ('  ok ' if ok else 'known' if ok is None else ' BAD ', k, v, l, LIM[k]['what'], ' (%s)' % say[k] if k in say else ''))
     return bad
 if __name__ == '__main__':
-    t = time.time(); h = F.Head(sys.argv[1]); R, say, _ = measure(h, arg('--sheet')); KN = json.load(open(sys.argv[2])).get('known', {}).get((arg('--sha') or '')[:16], {}).get('limits', {}); bad = judge(R, say, known=KN); import resource as RU; mb = (RU.getrusage(RU.RUSAGE_SELF).ru_maxrss + int(os.environ.get('FACE_JOBS', '3')) * RU.getrusage(RU.RUSAGE_CHILDREN).ru_maxrss) / 1024; print('%d of %d limits held, %.0f s, at most %.1f GB: %s' % (len(LIM) - len(bad), len(LIM), time.time() - t, mb / 1024, ('A PASS' + (', %d of them on a fault known and left' % len(KN) if KN else '')) if not bad else 'REFUSED for ' + ', '.join(bad)))
+    t = time.time(); h = F.Head(sys.argv[1]); R, say, _ = measure(h, arg('--sheet')); light(h.M, R, say); KN = json.load(open(sys.argv[2])).get('known', {}).get((arg('--sha') or '')[:16], {}).get('limits', {}); bad = judge(R, say, known=KN); import resource as RU; mb = (RU.getrusage(RU.RUSAGE_SELF).ru_maxrss + int(os.environ.get('FACE_JOBS', '3')) * RU.getrusage(RU.RUSAGE_CHILDREN).ru_maxrss) / 1024; print('%d of %d limits held, %.0f s, at most %.1f GB: %s' % (len(LIM) - len(bad), len(LIM), time.time() - t, mb / 1024, ('A PASS' + (', %d of them on a fault known and left' % len(KN) if KN else '')) if not bad else 'REFUSED for ' + ', '.join(bad)))
     if arg('--json'): json.dump(dict(R=R, bad=bad), open(arg('--json'), 'w'))
     sys.exit(1 if bad else 0)

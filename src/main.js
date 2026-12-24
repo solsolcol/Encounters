@@ -9620,7 +9620,11 @@ function evQuickFrame(e, o) {
   }
   const k = Math.max(0, Math.min(1, (e.t - (o.open || 0)) / Math.max(0.1, (o.close || 1.2) - (o.open || 0))));
   el.style.setProperty('--qx', (sx * 100).toFixed(2) + 'vw');
-  el.style.setProperty('--qy', (sy * 100).toFixed(2) + 'vh');
+  /* (in the pixels of the page that is SEEN, as the picture under it is drawn. It was a share of `vh`, which on a phone whose
+     browser keeps its bars is a larger page's: the ring stood under its thing by the bars' height times how far down it was,
+     24 to 44 px for a thing above the middle, up to 83 low down. 24 Dec 2026, docs/HUD-CODEREVIEW.md section 3c, L20;
+     tools/hud/markcheck.mjs) */
+  el.style.setProperty('--qy', (sy * innerHeight).toFixed(1) + 'px');
   el.style.setProperty('--qk', k.toFixed(4));
   if (e.qwAt !== innerWidth) { e.qwAt = innerWidth; e.qwW = el.querySelector('.qword').offsetWidth; }
   el.style.setProperty('--qw', evQuickWord(sx * innerWidth, e.qwW, innerWidth));
@@ -15384,7 +15388,10 @@ function tryLock() {
      lock on a touch screen is exactly the fault the lines above describe) */
   if (touchFirst()) return;
   if (lockBlocked || locked || state === 'title') return;
-  if (tag.on) return;                          // v28.0 (seam 60): the tag mode's mouse is free (a click picks a target, v9.4)
+  /* v28.0 (seam 60): the tag mode's mouse is free (a click picks a target, v9.4). 24 Dec 2026: and so is the rails', whose
+     every click is aimed (seam 89). They were left out of this line when they were made: a desktop player who paused episode
+     5 chapter 4's way back came back with no pointer, and every breath after it went to the one spot it had vanished on */
+  if (tag.on || rails.on) return;
   if (state === 'ledger' || led.open) return;   // v24.0 (CP13): under the open book a click that missed both lines locked the cursor
   try {
     const r = canvas.requestPointerLock?.();
@@ -15398,6 +15405,8 @@ document.addEventListener('pointerlockchange', () => {
   if (locked && state === 'gallery') document.exitPointerLock?.();
   /* (v27.0, seam 58: nor over a picture looked at, which is closed by its button) */
   if (locked && state === 'picture') document.exitPointerLock?.();
+  /* (24 Dec 2026: nor over a mode whose clicks are aimed, where a lock asked for a moment before it opened lands after it) */
+  if (locked && state === 'play' && (tag.on || rails.on)) document.exitPointerLock?.();
   setHint();
 });
 document.addEventListener('pointerlockerror', () => { lockBlocked = true; setHint(); });
@@ -20686,7 +20695,7 @@ function zavFrame() {
 }
 
 function invOpen() {
-  if (inv.open || state !== 'play' || ev || tag.on) return;   // the bag belongs to the walk, not the cards (v14.4: nor to a live event; v28.0: nor to the tag mode — what he wore when it opened is what he fights with)
+  if (inv.open || state !== 'play' || ev || tag.on || rails.on) return;   // the bag belongs to the walk, not the cards (v14.4: nor to a live event; v28.0: nor to the tag mode — what he wore when it opened is what he fights with; 24 Dec 2026: nor to the rails, which hide its button and forgot its key: I opened it over them, on a desktop)
   inv.open = true;
   invEl().classList.remove('hide');
   zavInit(); zavLoad();

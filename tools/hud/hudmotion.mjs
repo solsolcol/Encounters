@@ -18,7 +18,8 @@
    other thing coming or going). A move as the thing's OWN WORDS change is the thing laid again and is not a fault; a
    move on the frame another thing appears (+), goes (-) or changes its own words or size (~) is that thing's doing and
    is listed as `for` it (it is a fault only if both were set by the same act: read the list). Anything else is a HOP, and the run fails on it.
-   One line a case, written as it comes; a case already written is not run again; every case has a hard limit. */
+   One line a case, written as it comes; a case already written is not run again; every case has a hard limit. One that
+   ran out of time is looked at once more at the run's end, with three times the time (as hudsweep.mjs does, and why). */
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import { LAUNCH } from '../../testlib.mjs';
@@ -134,7 +135,7 @@ const judge = (rows) => {
   return moves.sort((x, y) => x.at - y.at);
 };
 let bad = 0, n = 0;
-for (const [name, w, h] of todo) {
+for (const [name, w, h, again] of todo) {         // (a case out of time is put at the end of this very list, once)
   const t1 = Date.now();
   const one = (async () => {
     let rows;
@@ -175,11 +176,12 @@ for (const [name, w, h] of todo) {
     return { name, w, h, frames: rows.length, moves: moves.length, hops: hops.length, list: moves.slice(0, 8) };
   })();
   let row;
-  try { row = await Promise.race([one, new Promise((_, rej) => setTimeout(() => rej(new Error('limit')), CASE_MS))]); }
+  try { row = await Promise.race([one, new Promise((_, rej) => setTimeout(() => rej(new Error('limit')), (again ? 3 : 1) * CASE_MS))]); }
   catch (e) {
     row = { name, w, h, dnf: String(e && e.message || e) };
     try { await p.evaluate(() => { if (window.__hudMo) window.__hudMo.on = false; }); if (name.startsWith('ev:')) await run(`K.abortEvent(); K.objective(null, { complete: false });`); else await leave(p, name); } catch (e2) { /* (the page is gone: the next case says so) */ }
   }
+  if (row.dnf && !again) { todo.push([name, w, h, true]); console.log(`${name} ${w}x${h}: out of time (${row.dnf}): looked at again at the end`); continue; }
   row.ms = Date.now() - t1;
   fs.appendFileSync(file, JSON.stringify(row) + '\n');
   n++;

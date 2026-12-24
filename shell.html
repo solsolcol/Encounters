@@ -37,6 +37,15 @@
      rule under `prefers-color-scheme: dark` that changes nothing, for a browser that looks for one */
   color-scheme:light dark;
 }
+/* v33.0 (24 Dec 2026, docs/HUD-CODEREVIEW.md section 3c, L20) · THE PAGE AS IT IS SEEN, one hundredth of its height. `vh` is a share
+   of the LARGEST page a phone's browser would give, with its bars away. This page never scrolls, so the bars never go: in
+   Safari on an iPhone a window 94vh tall is 36 px taller than the whole page that is seen, and loses its head and its foot.
+   What must stand inside the page is written by this number, never by vh. Where no bar is up the two are the same to the
+   pixel (a desktop, the whole screen, every lab page); a browser older than the unit keeps vh. In one place, because a `dvh`
+   declaration laid after a `vh` one stops being a fallback once a var() is in it (the build puts one in every length): an old
+   browser does not drop it, it voids it, and the box loses its height altogether */
+:root{--pvh:1vh}
+@supports (height:1dvh){:root{--pvh:1dvh}}
 body{color-scheme:only light}
 @media (prefers-color-scheme: dark){:root{color-scheme:light dark}}
 
@@ -137,7 +146,9 @@ body.ledgeropen #objective,body.ledgeropen #hotmarks{opacity:0;transition:opacit
 /* v24.0 · S48: a phone's chat over a film — a dark messaging screen at the right of a desktop's frame, low and centred
    on a phone's, inside the letterbox; drawn by filmPhoneDraw from the film's own clock */
 #filmPhone{position:fixed;z-index:7;pointer-events:none;right:max(5vw,24px);top:50%;transform:translateY(-50%);
-  width:clamp(240px,24vw,330px);aspect-ratio:9/16.5;border-radius:26px;padding:9px;
+  /* (never taller than the page it is drawn on: on a phone turned sideways it stood 440 px tall on a page of 340, the sender's
+     name past the top and the line he types past the foot. There it is a shorter phone, its chat at full size) */
+  width:clamp(240px,24vw,330px);aspect-ratio:9/16.5;max-height:calc(100 * var(--pvh) - 16px);border-radius:26px;padding:9px;
   background:linear-gradient(160deg,#1b1d22,#0b0c0f);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 24px 60px rgba(0,0,0,.65);
   animation:fpIn .5s cubic-bezier(.2,1.1,.4,1)}
 @keyframes fpIn{from{opacity:0;transform:translateY(-46%) scale(.94)}}
@@ -166,7 +177,7 @@ body.ledgeropen #objective,body.ledgeropen #hotmarks{opacity:0;transition:opacit
 @keyframes fpCaret{50%{opacity:0}}
 .fpSend{color:#5fb8a8;font-size:1.05rem}
 @media (max-aspect-ratio:3/4){
-  #filmPhone{right:50%;top:auto;bottom:max(17vh,120px);transform:translateX(50%);width:min(72vw,300px)}
+  #filmPhone{right:50%;top:auto;bottom:max(17vh,120px);transform:translateX(50%);width:min(72vw,300px);max-height:calc(100 * var(--pvh) - max(17vh,120px) - 8px)}
   @keyframes fpIn{from{opacity:0;transform:translateX(50%) translateY(14px) scale(.94)}}
 }
 @keyframes hudFlash{0%{opacity:0}18%{opacity:.62}100%{opacity:0}}
@@ -1042,7 +1053,7 @@ body.inplay .cBtn.hide{display:none}
 /* v32.0 (seam 89): THE RAILS (main.js kit.rails). Its hold stands at the foot of the screen under the left thumb, gold
    while it is down; its rings are one canvas over the picture; the walk hint, the bag and the torch's and the eye's buttons
    step aside while the mode is on. Nothing here applies in a chapter that never opens the mode (no element, no class). */
-#railsFx{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;pointer-events:none;z-index:3}
+#railsFx{position:fixed;left:0;top:0;width:100vw;height:calc(100 * var(--pvh));pointer-events:none;z-index:3}
 .railsHold{position:fixed;left:max(22px,env(safe-area-inset-left));bottom:max(26px,env(safe-area-inset-bottom));width:124px;height:124px;border-radius:50%;z-index:11;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0;margin:0;cursor:pointer;touch-action:none;
   user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;font-family:var(--ui);color:#F4EBD6;
@@ -3039,7 +3050,9 @@ body.menuopen .soundBtn,body.menuopen #volWrap,body.invopen #volWrap{display:non
 body.invopen .soundBtn{display:none}
 #inv{align-items:center;justify-content:center;pointer-events:auto;padding:16px;
   background:rgba(4,5,8,.86);backdrop-filter:blur(4px);z-index:8}
-#inv .invPanel{width:min(580px,100%);max-height:94vh;
+/* (its height: ten pixels off each end of the page, or 94 hundredths where the page is so short that that is more. 94 alone hid
+   the last 12 px of the bag's lower row on a page 650 tall, where it stands whole: 623 px on 630) */
+#inv .invPanel{width:min(580px,100%);max-height:max(calc(94 * var(--pvh)),calc(100 * var(--pvh) - 20px));
   display:flex;flex-direction:column;overflow:hidden;
   background:linear-gradient(180deg,#12151C,#0C0F14);
   border:1px solid #2E3542;border-top:2px solid var(--sodium);
@@ -3056,7 +3069,7 @@ body.invopen .soundBtn{display:none}
    words (which scroll in their own box) and the hint on the RIGHT. Taken by the count alone (main.js winFitHeld,
    `count: ".slot"`): where the bag holds more than its page shows and this form then shows more slots whole, each no
    smaller than a finger. An upright phone is too narrow for two columns to show more, and never takes it) */
-#inv .invPanel.winCompact{width:min(940px,100%);height:min(94vh,430px);display:grid;
+#inv .invPanel.winCompact{width:min(940px,100%);height:min(calc(94 * var(--pvh)),430px);display:grid;
   grid-template-columns:minmax(252px,1fr) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto;column-gap:18px}
 .invPanel.winCompact .invHead{grid-column:1/-1;grid-row:1;margin-bottom:6px}
 .invPanel.winCompact .invGrids{display:contents}
@@ -3190,7 +3203,7 @@ body.invopen .soundBtn{display:none}
 #invZoom{position:fixed;inset:0;z-index:13;display:flex;align-items:center;
   justify-content:center;padding:16px;background:rgba(3,4,7,.82);backdrop-filter:blur(3px)}
 #invZoom.hide{display:none}
-.izBox{width:min(620px,100%);max-height:94vh;display:flex;flex-direction:column;
+.izBox{width:min(620px,100%);max-height:calc(94 * var(--pvh));display:flex;flex-direction:column;
   background:linear-gradient(180deg,#12151C,#0C0F14);border:1px solid #2E3542;
   border-top:2px solid var(--sodium);box-shadow:0 24px 70px rgba(0,0,0,.75);
   padding:14px 16px 12px;animation:fadeup .28s var(--ease)}
@@ -3216,7 +3229,10 @@ body.invopen .soundBtn{display:none}
   #inv{padding:10px}
   #inv .invPanel{padding:13px 13px 11px}
   .invHead{margin-bottom:9px}
-  .invBag{gap:6px} .invGear{gap:8px;grid-template-columns:auto 150px auto;height:264px}
+  /* (24 Dec 2026: the figure's column may give up width, never the worn slots: on a page 320 wide the three were 294 px in a
+     window of 272, and all four slots were cut 11 px at the window's sides. Found by the windows' check the day it stopped
+     taking what is past a side for something scrolling reaches; from 342 px wide on, not a pixel is different) */
+  .invBag{gap:6px} .invGear{gap:8px;grid-template-columns:auto minmax(96px,150px) auto;height:264px}
   .gearCol .slot{width:64px;height:64px}
   .gslot .cap{font-size:.55rem;max-width:72px}
   .slot{max-width:54px}          /* both bag rows fit a 664px screen */
@@ -3277,7 +3293,7 @@ body.invopen .soundBtn{display:none}
    (v30.0, R94: and on a page far wider than it is tall, a phone turned sideways, it is no taller than two fifths of
    the page: 92.8vh wide is 40vh tall at its own shape, 1300 by 560. A picture may give up more than words may; on an
    upright phone and on a desktop the other two limits are the smaller, and nothing changes) */
-#logo{display:block;width:min(100%,600px,92.8vh);width:min(100%,600px,92.8dvh);height:auto;margin:0 auto 2px}
+#logo{display:block;width:min(100%,600px,calc(92.8 * var(--pvh)));height:auto;margin:0 auto 2px}
 #title h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;
   font-size:clamp(2.2rem,8vw,3.8rem);line-height:1;letter-spacing:-.015em;
   text-wrap:balance;margin-bottom:8px}
@@ -3581,7 +3597,7 @@ body.visionOn #stats{background:rgba(8,10,14,.58);border-radius:12px;padding:10p
    says so) */
 #decide .panel{width:calc(min(760px,100%) - var(--winSide,0%));background:rgba(9,11,15,.94);
   border-top:1px solid var(--line);backdrop-filter:blur(14px);
-  max-height:calc(100vh - var(--winTop,84px));max-height:calc(100dvh - var(--winTop,84px));overflow-y:auto;
+  max-height:calc(100 * var(--pvh) - var(--winTop,84px));overflow-y:auto;
   opacity:1;animation:rise .45s var(--ease)}
 @keyframes rise{from{transform:translateY(40px)}}
 .panel{border-top:2px solid var(--sodium)}
@@ -3973,7 +3989,7 @@ body.capsOn #interact{padding-bottom:calc(var(--capTop,170px) + 14px)}
   #event.full.resist,#event.full.focus,#event.full.steady,#event.full.craft,#event.full.yield,#event.full.surface,#event.full.breath:not(.low),#event.full.gate:not(.low){padding-top:calc(max(14px,env(safe-area-inset-top)) + var(--statsRest,166px) + var(--objH,40px) + 12px)}   /* (v22.0: and STEADY's — over the bars its drift and slip move) */
   /* v24.2 (L5-5): and COME BACK's gauge starts UNDER that panel — at 26vh it stood inside it (x 333–355 of the panel's
      35–355), so its goal line, and the mark the moment it reached it, were behind the panel's words */
-  #event.full.surface:not(.low) #evSurface{top:calc(max(14px,env(safe-area-inset-top)) + var(--statsRest,166px) + var(--objH,40px) + 124px);height:min(40vh,calc(100vh - 430px))}
+  #event.full.surface:not(.low) #evSurface{top:calc(max(14px,env(safe-area-inset-top)) + var(--statsRest,166px) + var(--objH,40px) + 124px);height:min(calc(40 * var(--pvh)),calc(100 * var(--pvh) - 430px))}
   /* v8.3: the marks are bigger on a phone — the screen is a third the width
      of a desktop's and the same 34 px diamond reads as a speck on it */
   .hmark{width:44px;height:44px;margin:-22px 0 0 -22px}
@@ -4136,7 +4152,7 @@ body.hasTorch.unlockopen .torchBtn{display:none}
   animation:unSpin 80s linear infinite}
 @keyframes unSpin{to{transform:rotate(360deg)}}
 @keyframes unRaysIn{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
-.unBox{position:relative;width:min(560px,100%);height:min(92vh,720px);display:flex;flex-direction:column;
+.unBox{position:relative;width:min(560px,100%);height:min(calc(92 * var(--pvh)),720px);display:flex;flex-direction:column;
   align-items:center;justify-content:space-between;text-align:center;gap:8px}
 .unLabel{display:flex;align-items:center;gap:14px;font-family:var(--ui);font-weight:700;
   font-size:clamp(.92rem,3.4vw,1.16rem);letter-spacing:.34em;text-transform:uppercase;color:var(--sodium);
@@ -5683,6 +5699,12 @@ body.finePtr .galPull,body.finePtr .galEndHint{display:block}
         <span class="credWho" data-t="credits.ictWho">ICT-FaceKit &middot; USC Institute for Creative Technologies &middot; MIT Licence</span>
         <a class="credLink" href="https://github.com/USC-ICT/ICT-FaceKit"
            target="_blank" rel="noopener noreferrer" data-t="credits.ictLink">github.com/USC-ICT/ICT-FaceKit</a>
+      </li>
+      <li>
+        <span class="credWhat" data-t="credits.beat">How a face moves while someone talks: thirty people recorded, under every line</span>
+        <span class="credWho" data-t="credits.beatWho">BEAT &middot; Haiyang Liu and others, 2022 &middot; Apache Licence 2.0</span>
+        <a class="credLink" href="https://huggingface.co/datasets/haiyangliu0/BEAT"
+           target="_blank" rel="noopener noreferrer" data-t="credits.beatLink">huggingface.co/datasets/haiyangliu0/BEAT</a>
       </li>
       <li>
         <span class="credWhat" data-t="credits.anim">Animation, two of the crowd, and the soldiers&rsquo; takes</span>

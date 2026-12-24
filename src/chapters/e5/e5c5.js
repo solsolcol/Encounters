@@ -10634,7 +10634,7 @@
            face's own light (mouthHook): with none at all an open mouth in a dim room was a black hole in a lit face. The shade is in the mouth's own colours now: facerig.py teeth2) */
         if (mouth) m.color.setScalar(o.userData && o.userData.real ? 0.62 : 0.46);
         m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); if (mouth) mouthHook.call(this, sh, fu); else { filmHook.call(this, sh); faceHook.call(this, sh, fu, lid); if (lids) lidHook.call(this, sh, fu); if (lid) lashHook.call(this, sh, fu, half); } cabSkin.call(this, sh, cu); if (fx) FACE.fxHook(sh, fx, { lids }); };
-        m.customProgramCacheKey = () => (fx ? 'fx' : '') + (half !== 4 ? 'half' + half : '') + (mouth ? 'filmMouth:' : lid ? 'filmLash:' : lids ? 'filmLids:' : 'filmLight:') + pkey + '|' + pk;
+        m.customProgramCacheKey = () => (fx ? fx.area ? 'fxa' : 'fx' : '') + (half !== 4 ? 'half' + half : '') + (mouth ? 'filmMouth:' : lid ? 'filmLash:' : lids ? 'filmLids:' : 'filmLight:') + pkey + '|' + pk;
         /* (build 129's pictures: a hairline gap along her jaw, where two pieces of the generated skin meet, let the lit shop
            behind her through as a broken white line once the street was lit behind her. Both faces of every surface drawn:
            the gap shows the inside of her own head, dark) */
@@ -13764,7 +13764,7 @@
        look at, and what happens to them: FACE.face (src/faces/mix.mjs), a function of the clock and nothing else. What is said here is only the chapter's own: who is who, the moods, how a face is laid on this
        chapter's bodies. A body whose file still has the first eleven shapes takes the same script, said in those */
     const FM = { blink: 0, jaw: 1, wide: 2, round: 3, press: 4, smile: 5, browUp: 6, worry: 7, lookX: 8, lookY: 9, lidUp: 10 };
-    const SELF55 = { cheryl: FACE.person({ seed: 5, lead: 'right', shows: 1, blink: 3.2, head: 0.8 }), zavier: FACE.person({ seed: 9, lead: 'left', shows: 0.8, blink: 3.6, head: 0.7 }), clerk: FACE.person({ seed: 14, lead: 'left', shows: 0.9, blink: 3.4, head: 0.8 }) };
+    const SELF55 = { cheryl: FACE.person({ seed: 5, lead: 'right', shows: 1, blink: 3.2, head: 0.8 }), zavier: FACE.person({ seed: 9, lead: 'left', shows: 0.8, blink: 3.2, head: 0.7 }), clerk: FACE.person({ seed: 14, lead: 'left', shows: 0.9, blink: 3.2, head: 0.8 }) };
     /* what a scene is to them between the lines */
     const MOOD55 = { open: { cheryl: ['tired', 0.6], zavier: ['tired', 0.45], clerk: ['polite', 0.4] }, knock: { cheryl: ['uneasy', 0.5], zavier: ['concerned', 0.4] }, knockB: { cheryl: ['uneasy', 0.6], zavier: ['uneasy', 0.4] }, mirror: { cheryl: ['uneasy', 0.7], zavier: ['uneasy', 0.5] }, mirrorB: { cheryl: ['frightened', 0.55], zavier: ['concerned', 0.5] },
       A: { cheryl: ['concerned', 0.45], zavier: ['concerned', 0.35], clerk: ['polite', 0.35] }, B: { cheryl: ['uneasy', 0.6], zavier: ['concerned', 0.45], clerk: ['polite', 0.35] }, C: { cheryl: ['uneasy', 0.55], zavier: ['concerned', 0.4], clerk: ['tired', 0.4] }, D: { cheryl: ['concerned', 0.5], zavier: ['concerned', 0.35], clerk: ['polite', 0.35] }, play: { cheryl: ['uneasy', 0.45] } };

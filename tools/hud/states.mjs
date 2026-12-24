@@ -3,6 +3,8 @@
    element's computed style) both drive the page through these, so a state added here is checked by both.
    Each state is set by the engine's own verbs on the FIXTURE chapter (no location, no models: it boots in seconds). */
 import { PAGE } from '../../testlib.mjs';
+import { pageBars } from './pagebars.mjs';
+import { nightMap } from './nightmap.mjs';
 
 /* pairs MEANT to meet, each with its reason (reviewed against the code; an unknown meeting is never silently allowed) */
 export const ALLOW = [
@@ -19,6 +21,7 @@ export const ALLOW = [
   ['#evStill *', '#evStill *', "DON'T MOVE (v33.0): its ring is round the finger and its dot is the finger"],
   ['#evEcho *', '#evEcho *', 'ANSWER IT (v33.0, R29): its dots and its light lie on its line, its word over them'],
   ['#moth *', '#moth *', 'the moth (v33.0): its lamp, its glow, the moth landing on the lamp and the words beside it are one picture'],
+  ['#barTop, #barBot', '*', "a film's two black bars: the Skip button, a drawn phone and a film's titles stand over them on purpose"],
 ];
 
 /* things that follow a point in the 3D world (main.js writes their place every frame from a projected point): a meeting
@@ -160,6 +163,17 @@ export const STATES = {
                   off: `K.objective(null, { complete: false }); K.captions(null); K.button('hudA', null); K.button('hudB', null); K.weaponOut(false); ${HOMEJS}`, gone: HIDDEN('interact') },
   prompt: { on: `K.objective(${J(OBJ2)}, { complete: false }); K.weaponOut(true); ${STAND(5.6)}`, wait: SHOWN('prompt'),
             off: `K.objective(null, { complete: false }); K.weaponOut(false); ${HOMEJS}`, gone: HIDDEN('prompt') },
+  /* (A FILM, held still at one moment of its clock. Until 24 Dec 2026 no state of the net was a film, though a film has pieces of
+     its own: the black bars, the subtitle over the lower one, the Skip button, a drawn phone's chat, titles. Each is a small
+     film of the fixture's, stopped by the engine's own seek: past its phone, with a long line of subtitle and the Skip button up;
+     with the phone's chat and the Skip button up; and under its titles. Found by reading the stylesheet:
+     docs/HUD-CODEREVIEW.md section 3c, L22) */
+  film: { grid: 'few', on: `K.film('phone'); E.cine.seek(3.3); ${capJs(CAPL)}`, wait: `E.getState() === 'cine' && !document.getElementById('cineSkip').classList.contains('hide') && document.getElementById('caption').classList.contains('on')`,
+          off: `K.captions(null); E.cine.skip();`, gone: `window.__enc.getState() === 'play'` },
+  filmPhone: { grid: 'few', on: `K.film('phone'); E.cine.seek(3.1);`, wait: `E.getState() === 'cine' && !document.getElementById('filmPhone').classList.contains('hide') && document.querySelectorAll('#filmPhone .fpMsg').length >= 2`,
+               off: `E.cine.skip();`, gone: `window.__enc.getState() === 'play'` },
+  filmTitle: { grid: 'few', on: `K.film('titles'); E.cine.seek(1.0);`, wait: `E.getState() === 'cine' && !document.getElementById('cineTitle').classList.contains('hide')`,
+               off: `E.cine.skip();`, gone: `window.__enc.getState() === 'play'` },
   hintFull: { on: `K.objective(${J(OBJ4)}, { complete: false }); K.button('hudA', { label: 'SMELL', key: 'KeyN', onPress() {} }); K.button('hudB', { label: 'LOOK', key: 'KeyL', onPress() {} }); K.weaponOut(true); ${HINT_ON}`,
               off: `K.objective(null, { complete: false }); K.button('hudA', null); K.button('hudB', null); K.weaponOut(false); ${HINT_OFF}` },
 };
@@ -172,7 +186,10 @@ const EVS = {
   steady: `{ kind: 'steady', secs: 900, amp0: 0, amp1: 0, tug0: 0, tug1: 0, grace: 900, lead: 600 }`,
   seesaw: `{ kind: 'seesaw', secs: 900, push0: 0, push1: 0, inst: 0, flipGap0: 900, flipGap1: 900, grace: 900, lead: 600 }`,
   focus: `{ kind: 'focus', targets: [{ sx: 0.5, sy: 0.5 }, { sx: 0.3, sy: 0.4 }], secs: 900 }`,
-  sequence: `{ kind: 'sequence', items: [{ label: 'Light the candle' }, { label: 'Pour the water' }, { label: 'Tie the thread' }], secs: 900 }`,
+  /* (HELD AT ONE ITEM, `each`, since 24 Dec 2026: an item left alone is let pass after a second and a bit, and its word
+     ("Missed") makes the panel 3 px taller: the sweep read 242 px or 245 by how fast it got there, two cases a run, never the
+     same two (docs/HUD-LAYOUT-PLAN.md section 6.1 row 52). Read now with no word yet, and, as `sequenceSaid`, with the word up) */
+  sequence: `{ kind: 'sequence', items: [{ label: 'Light the candle' }, { label: 'Pour the water' }, { label: 'Tie the thread' }], each: 900, secs: 900 }`,
   match: `{ kind: 'match', pairs: [{ id: 'a', label: 'The bowl', to: 'On the mat' }, { id: 'b', label: 'The thread', to: 'Round his wrist' }], secs: 900 }`,
   craft: `{ kind: 'craft', at: { sx: 0.5, sy: 0.5 }, steps: [{ g: 'twist', turns: 40 }] }`,
   yield: `{ kind: 'yield', fill: 9000, at: { sx: 0.5, sy: 0.5 } }`,
@@ -212,6 +229,13 @@ for (const k of Object.keys(EVS)) {
   STATES['ev_' + k + '_run'] = { grid: 'few', on: `K.objective(${J(OBJ2)}, { complete: false }); window.__hudEv = K.event(${o});`, off: `K.abortEvent(); K.objective(null, { complete: false });`,
                                  wait: `${EVD}.started && ${EVD}.briefing`, then: `E.evPress(); E.evRelease();`, wait2: `${EVD}.started && !${EVD}.briefing`, gone: `!window.__enc.kit.eventActive()` };
 }
+/* (the sequence with its first item pressed too soon: its word up under the next item, both held) */
+STATES.ev_sequenceSaid_run = { ...STATES.ev_sequence_run, then2: `E.evPress(); E.evRelease();`, wait3: `!!document.getElementById('evNote').textContent.trim()` };
+/* (THE NIGHT'S MAP: the one briefing that is a road of rows, episode 5 chapter 5's card, at its longest; its words from the
+   chapter's own file, and a word that is not found stops the sweep: tools/hud/nightmap.mjs) */
+{ const q = nightMap(fileURLToPath(new URL('../../src/chapters', import.meta.url)));
+  STATES.ev_nightMap_brief = { grid: 'few', on: `K.objective(${J(OBJ2)}, { complete: false }); window.__hudEv = K.event(${J({ kind: 'guard', label: q.label, demo: 'night', brief: q.text, briefButton: q.go, map: q.map })});`, off: `K.abortEvent(); K.objective(null, { complete: false });`,
+                               wait: `(E.kitDebug().event || {}).started && (E.kitDebug().event || {}).briefing && document.querySelectorAll('#evMap .mrow').length === ${q.map.length}`, gone: `!window.__enc.kit.eventActive()` }; }
 export const SIZES_PHONE = [];
 for (const w of [320, 360, 375, 384, 393, 412, 430, 480, 600]) for (const h of [480, 553, 600, 650, 672, 704, 740, 785, 832, 880, 932]) SIZES_PHONE.push([w, h]);
 /* (pages turned sideways. 8 Dec 2026, R97 to R99: three more, after a sideways page was found never to have been looked
@@ -229,6 +253,7 @@ export const HOME = { phone: [390, 844], desk: [1280, 800] };
 export async function openPlay(browser, touch, errs, dpr = 1) {
   const [w0, h0] = touch ? HOME.phone : HOME.desk;
   const ctx = await browser.newContext(touch ? { viewport: { width: w0, height: h0 }, deviceScaleFactor: dpr, hasTouch: true, isMobile: true, userAgent: UA } : { viewport: { width: w0, height: h0 }, deviceScaleFactor: dpr });
+  await pageBars(ctx, process.env.BARS);      // (BARS=<px>: the page a browser with bars leaves, tools/hud/pagebars.mjs)
   const p = await ctx.newPage();
   if (errs) p.on('pageerror', e => errs.push('PAGEERROR ' + e.message));
   p.setDefaultTimeout(120000);
@@ -254,6 +279,8 @@ export async function enter(p, st) {
   if (S.wait) await until(p, S.wait);
   if (S.then) await run(p, S.then);
   if (S.wait2) await until(p, S.wait2);
+  if (S.then2) await run(p, S.then2);
+  if (S.wait3) await until(p, S.wait3);
 }
 export async function leave(p, st) {
   const S = STATES[st];

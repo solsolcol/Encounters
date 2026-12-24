@@ -3,6 +3,8 @@
    chin). Here each point of the skin carries only the shapes that move it: a short list of entries, 8 bytes each (the way it goes in 11, 11 and 10 bits, its light's turn in 8, 8 and 8, the shape's number), read in the
    vertex step from one small whole-number texture. 2.6 to 4.4 MB a head, any number of shapes, ONE program for every face, two shapes' strengths to a uniform vector (a phone gives 256: forty are taken).
    The file stays an ordinary glTF with ordinary shapes: the list is made from it once, under the curtain, and the shapes are let go.
+   THE LIGHT'S TURN ADDS UP IN THE SKIN'S OWN AREA: a head whose file says so (`_G0`, the skin's direction at rest, and `turn`, by how much a shape's bytes are to be taken: rig/tables.py) keeps for each movement what it does to the
+   area of the skin at a point, which is a plain sum; the sum is put on the direction at rest, made one long, and the rest taken off. Finished directions do not add up: a brow half down with its inner end raised painted a grey band
      const X = fxLay(THREE, mesh, { still: 4e-5 })     the mesh's list made and laid (its shapes gone from three.js's hands); X.names, X.at(name)
      fxHook(sh, X, { lids })                           from the material's onBeforeCompile, AFTER every other hook of it (lids: the face's own lid share, c_cast.js lidW, decides how far each point of the blink has come)
      fxSet(X, w)                                       the strengths, 0..1, in X.names' order, every frame
@@ -20,8 +22,12 @@ export function fxList(P, N, n, still = 4e-5, turn = 0.03) {
 }
 /* the same sum the shader makes, for a point, on the processor: what a test holds against the shapes themselves, and what finds an iris for the lamp's spark */
 export function fxRead(L, i, w, out) { out.fill(0); const e0 = L.off[i] >>> 8, m = L.off[i] & 255; for (let j = 0; j < m; j++) { const e = (e0 + j) * 2, a = L.data[e] | 0, b = L.data[e + 1] | 0, k = L.data[e + 1] >>> 24, p = w[k] * L.sc[k * 2], u = w[k] * L.sc[k * 2 + 1]; if (!w[k]) continue; out[0] += ((a << 21) >> 21) * p; out[1] += ((a << 10) >> 21) * p; out[2] += (a >> 22) * (1023 / 511) * p; out[3] += ((b << 24) >> 24) * u; out[4] += ((b << 16) >> 24) * u; out[5] += ((b << 8) >> 24) * u; } return out; }
-const DECL = (lids) => `
+const DECL = (lids, area) => `
 #define FX_LIDS ${lids ? 1 : 0}
+#define FX_AREA ${area ? 1 : 0}
+#if FX_AREA
+attribute vec3 aFg;
+#endif
 attribute uint aFx;
 uniform highp usampler2D uFxT;
 uniform vec4 uFxW[${FXV}];
@@ -38,18 +44,21 @@ void fxSum() {
     vec3 v = vec3(float((b << 24) >> 24), float((b << 16) >> 24), float((b << 8) >> 24)) * w.y;
     if (s == uFxB.x || s == uFxB.y) { fxBP += p; fxBN += v; } else { fxP += p; fxN += v; }
   }
+#if FX_AREA
+  vec3 g = aFg + fxN; fxN = g * inversesqrt(max(dot(g, g), 0.04)) - aFg;
+#endif
 }`;
 export function fxHook(sh, X, { lids = false } = {}) {
   sh.uniforms.uFxT = X.U.t; sh.uniforms.uFxW = X.U.w; sh.uniforms.uFxB = X.U.b; const rep = (a, b) => { if (!sh.vertexShader.includes(a)) throw new Error('fxHook: no ' + a); sh.vertexShader = sh.vertexShader.replace(a, a + '\n' + b); };
-  rep('#include <common>', DECL(lids));                       // (a hook laid before this one put its own words after the same line: they now stand after these, and lidW with them)
+  rep('#include <common>', DECL(lids, X.area));                       // (a hook laid before this one put its own words after the same line: they now stand after these, and lidW with them)
   rep('#include <morphnormal_vertex>', lids ? 'fxSum(); objectNormal += fxN + fxBN * lidW(position.xy);' : 'fxSum(); objectNormal += fxN + fxBN;');
   rep('#include <morphtarget_vertex>', lids ? 'transformed += fxP + fxBP * uLdB; transformed += fxBP * (lidW(transformed.xy) - uLdB);' : 'transformed += fxP + fxBP;');
 }
 export function fxLay(THREE, mesh, { still = 4e-5, blink = ['eyeBlinkLeft', 'eyeBlinkRight'], share = false } = {}) {
   const g = mesh.geometry, A = g.morphAttributes.position, B = g.morphAttributes.normal, D = mesh.morphTargetDictionary || {}, names = []; for (const k in D) names[D[k]] = k; const n = g.attributes.position.count, flat = (a) => { const o = new Float32Array(n * 3); for (let i = 0; i < n; i++) { o[i * 3] = a.getX(i); o[i * 3 + 1] = a.getY(i); o[i * 3 + 2] = a.getZ(i); } return o; };
-  const L = fxList(A.map(flat), B ? B.map(flat) : null, n, still), tex = new THREE.DataTexture(L.data, FXWIDE, L.H, THREE.RGIntegerFormat, THREE.UnsignedIntType); tex.internalFormat = 'RG32UI'; tex.minFilter = tex.magFilter = THREE.NearestFilter; tex.generateMipmaps = false; tex.unpackAlignment = 4; tex.needsUpdate = true;
-  g.setAttribute('aFx', new THREE.BufferAttribute(L.off, 1)); g.morphAttributes = {}; const at = (k) => k in D ? D[k] : -1;
-  const X = { L, names, at, share, blink: blink.map(at), U: { t: { value: tex }, w: { value: Array.from({ length: FXV }, () => new THREE.Vector4()) }, b: { value: new THREE.Vector2(at(blink[0]), at(blink[1])) } }, dispose() { tex.dispose(); } }; mesh.userData.fx = X; return X;
+  const turn = (mesh.userData && mesh.userData.turn) || {}, area = !!(B && g.attributes._g0), L = fxList(A.map(flat), B ? B.map((b, k) => { const o = flat(b), s = turn[names[k]] || 1; if (s !== 1) for (let i = 0; i < o.length; i++) o[i] *= s; return o; }) : null, n, still), tex = new THREE.DataTexture(L.data, FXWIDE, L.H, THREE.RGIntegerFormat, THREE.UnsignedIntType); tex.internalFormat = 'RG32UI'; tex.minFilter = tex.magFilter = THREE.NearestFilter; tex.generateMipmaps = false; tex.unpackAlignment = 4; tex.needsUpdate = true;
+  g.setAttribute('aFx', new THREE.BufferAttribute(L.off, 1)); if (area) { g.setAttribute('aFg', g.attributes._g0); g.deleteAttribute('_g0'); } g.morphAttributes = {}; const at = (k) => k in D ? D[k] : -1;
+  const X = { L, names, at, share, area, blink: blink.map(at), U: { t: { value: tex }, w: { value: Array.from({ length: FXV }, () => new THREE.Vector4()) }, b: { value: new THREE.Vector2(at(blink[0]), at(blink[1])) } }, dispose() { tex.dispose(); } }; mesh.userData.fx = X; return X;
 }
 /* `share`: the blink's own strength is the lids' business (lidW): its shapes go to the shader whole */
 export function fxSet(X, w) { const V = X.U.w.value, S = X.L.sc; for (let k = 0; k < X.L.M; k++) { const s = X.share && (k === X.blink[0] || k === X.blink[1]) ? 1 : w[k], v = V[k >> 1]; if (k & 1) { v.z = s * S[k * 2]; v.w = s * S[k * 2 + 1]; } else { v.x = s * S[k * 2]; v.y = s * S[k * 2 + 1]; } } }

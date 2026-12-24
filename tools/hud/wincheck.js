@@ -4,7 +4,8 @@
    wrong with it, found by measure, with no list of what a window holds:
 
      off     words or a button drawn past the page's edge, with no way to scroll them in
-     cut     words or a button clipped by a box that hides what overflows it (lost: nothing brings them back)
+     cut     words or a button clipped by a box that hides what overflows it (lost: nothing brings them back), or past the
+             side of a box that no rule of the stylesheet ever meant to be scrolled sideways
      scroll  NOT a fault by itself: a box whose content is taller than it and that scrolls (how far), listed so a window
              that should hold everything at once can be told from one meant to scroll
      fold    a BUTTON that only scrolling reaches (how far): a fault where it is the window's way on (Continue under
@@ -15,7 +16,7 @@
      nocue   a box that scrolls with more than a line out of sight and NOTHING TO SAY SO (the game's own mark for it,
              .winCue.on, is looked for at that box's foot): a fault where the window is not a list
      small   a button under 40 px on its short side on a touch page (a finger's size)
-     tiny    words under 10 px
+     tiny    words drawn under 10 px (words inside a picture by the size they are DRAWN at: the picture's own scale)
 
    Also answered, for the record: how much smaller the window is drawn (winK, the game's own number for it), its
    smallest letters (minFont) and the smallest letters of a SENTENCE in it (minSentence: four words or more), so a
@@ -31,6 +32,20 @@
     return true;
   };
   const nm = (el) => (el.id ? '#' + el.id : el.tagName.toLowerCase() + (el.classList.length ? '.' + Array.from(el.classList).slice(0, 2).join('.') : ''));
+  /* WHICH BOXES ARE MEANT TO BE SCROLLED SIDEWAYS: those a rule of the page's own stylesheet says so of (`overflow-x`, or
+     `overflow` for both). A box that only says `overflow-y:auto` ANSWERS `auto` for both ways, because a browser makes
+     the other one so; and a button pushed past the right edge of such a window was taken for one that "only scrolling
+     reaches", and waved through as a list's: the planted faults' own finding (tools/hud/winplant.mjs buttonOffRight,
+     missed in 4 of 4, 24 Dec 2026). Nobody scrolls a window sideways to find its button */
+  let SIDEWAYS = null;
+  const sideways = (el) => {
+    if (!SIDEWAYS) {
+      SIDEWAYS = [];
+      const read = (rules) => { for (const r of rules) { if (r.style && r.selectorText && /auto|scroll/.test(r.style.overflowX || '')) SIDEWAYS.push(r.selectorText); if (r.cssRules && r.cssRules.length) read(r.cssRules); } };
+      for (const sh of document.styleSheets) { let rs = null; try { rs = sh.cssRules; } catch (e) { rs = null; } if (rs) read(rs); }
+    }
+    return SIDEWAYS.some((q) => { try { return el.matches(q); } catch (e) { return false; } });
+  };
   const R = (q) => [Math.round(q.l), Math.round(q.t), Math.round(q.r - q.l), Math.round(q.b - q.t)];
   const PRESS = 'button, a[href], input, select, textarea, [role="button"], [role="tab"], [tabindex]:not([tabindex="-1"])';
   window.__winCheck = function (sel, o) {
@@ -59,7 +74,7 @@
         const ar = a.getBoundingClientRect(), l = ar.left + a.clientLeft, t = ar.top + a.clientTop, r = l + a.clientWidth, b = t + a.clientHeight;
         if (ox !== 'visible') {
           const out = Math.max(0, l - q.l, q.r - r);
-          if (out > 1) { if ((ox === 'auto' || ox === 'scroll') && a.scrollWidth - a.clientWidth > 1) scrX = Math.max(scrX, out); else { cutX = Math.max(cutX, out); by = by || a; } }
+          if (out > 1) { if ((ox === 'auto' || ox === 'scroll') && a.scrollWidth - a.clientWidth > 1 && sideways(a)) scrX = Math.max(scrX, out); else { cutX = Math.max(cutX, out); by = by || a; } }
           q.l = Math.min(Math.max(q.l, l), r); q.r = Math.max(Math.min(q.r, r), l); v.l = Math.max(v.l, l); v.r = Math.min(v.r, r);
         }
         if (oy !== 'visible') {
@@ -100,7 +115,7 @@
       return o2;
     };
     const texts = [], press = [], faults = [], scrolls = [];
-    let minFont = 1e9, minFontWhat = '', minSent = 1e9, minSentWhat = '';
+    let minFont = 1e9, minFontWhat = '', minSent = 1e9, minSentWhat = '', minPic = 1e9, minPicWhat = '';
     for (const el of all) {
       let l = 1e9, t = 1e9, r = -1e9, b = -1e9, str = '';
       const rs = [];
@@ -115,10 +130,16 @@
            episode's title is held to three lines in its tab, and its unseen fourth "met" the line under it) */
         { const c0 = getComputedStyle(el); if ((c0.webkitLineClamp && c0.webkitLineClamp !== 'none') || c0.textOverflow === 'ellipsis') { const q = el.getBoundingClientRect(); l = Math.max(l, q.left); t = Math.max(t, q.top); r = Math.min(r, q.right); b = Math.min(b, q.bottom); } }
         if (!(r > l && b > t)) continue;
-        const fs = parseFloat(getComputedStyle(el).fontSize) || 0;
+        /* (WORDS INSIDE A PICTURE ARE DRAWN AT THE PICTURE'S SCALE: the size the stylesheet writes is in the picture's own units.
+           The episode card's map is drawn 520 units wide into 300 px and less on a phone, so letters written 10 were
+           drawn 6, and this check read 10: 24 Dec 2026, found by reading) */
+        let fs = parseFloat(getComputedStyle(el).fontSize) || 0;
+        const inPic = el.namespaceURI !== 'http://www.w3.org/1999/xhtml';
+        if (inPic && el.getScreenCTM) { const m = el.getScreenCTM(); if (m) fs *= Math.hypot(m.c, m.d); }
         texts.push({ el, l, t, r, b, s: str.trim().slice(0, 48), fs, rs });
-        /* (words drawn inside a picture are sized by the picture: left out of the letters' record) */
-        if (el.namespaceURI === 'http://www.w3.org/1999/xhtml') {
+        /* (words drawn inside a picture are sized by the picture: kept in a record of their own, never the window's) */
+        if (inPic) { if (fs < minPic) { minPic = fs; minPicWhat = str.trim().slice(0, 32); } }
+        else {
           if (fs < minFont) { minFont = fs; minFontWhat = str.trim().slice(0, 32); }
           if (str.trim().split(/\s+/).length >= 4 && fs < minSent) { minSent = fs; minSentWhat = str.trim().slice(0, 32); }
         }
@@ -244,6 +265,7 @@
     for (const el of [root].concat(Array.from(root.querySelectorAll('*')))) { const v = parseFloat(el.style && el.style.getPropertyValue('--winK')); if (v > 0 && v < winK) winK = v; }
     return { page: [W, H], panel: [Math.round(pq.left), Math.round(pq.top), Math.round(pq.width), Math.round(pq.height)], panelOff: Math.round(Math.max(0, -pq.left, -pq.top, pq.right - W, pq.bottom - H)),
       texts: texts.length, press: press.length, winK, minFont: minFont < 1e9 ? Math.round(minFont * 10) / 10 : null, minFontWhat,
-      minSentence: minSent < 1e9 ? Math.round(minSent * 10) / 10 : null, minSentenceWhat: minSentWhat, scrolls, faults: faults.slice(0, 60), nfaults: faults.length };
+      minSentence: minSent < 1e9 ? Math.round(minSent * 10) / 10 : null, minSentenceWhat: minSentWhat,
+      minPicture: minPic < 1e9 ? Math.round(minPic * 10) / 10 : null, minPictureWhat: minPicWhat, scrolls, faults: faults.slice(0, 60), nfaults: faults.length };
   };
 })();

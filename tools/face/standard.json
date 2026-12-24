@@ -331,23 +331,29 @@
    "unit": "mm",
    "most": 0.02,
    "from": "a crack round the face"
+  },
+  "light": {
+   "what": "the light of a mixed feeling against the skin's own direction, the hundredth worst point",
+   "unit": "degrees",
+   "most": 12.0,
+   "from": "a hard grey band over each eye, a second eyebrow, on her fear (24 Dec 2026)"
   }
  },
  "moving": {
   "about": "what the chapter's code must hold (read by facecheck --code off its c_cast.js and c_zface.js; the motion check's kind `face` reads it as it plays, on every build)",
   "blink_down_s": [
-   0.08,
+   0.06,
    0.15
   ],
   "blink_up_s": [
    0.15,
-   0.3
+   0.55
   ],
   "blink_longest_wait_s": 6.5,
   "glint_share_of_the_look": 0.5,
   "full_face_within_m": 7.0,
   "lips_most_a_second": 12.2,
-  "from": "blink: a real one is down in about 0.1 s and up in 0.2 (R74); gaze and glint: R169 as shipped in build 169, `the eyes and iris and the white glitter seem to randomly twitch`: the eyes REST on what the person looks at; they GO once when it is really elsewhere (over 5 degrees, for 0.3 s: a person's own time to see and look), 45 degrees a second at the most, and not again until 1.3 s after they set off; else they creep after it, over 0.6 s and 8 degrees a second at the most; set at once only on a cut or a seek; NO random darts, ever; full face: R167; lips: R74, the fastest the finale's own tracks go, plus a tenth",
+  "from": "blink: a real one is down in about 0.1 s and up in 0.2 (R74); measured since on 270 filmed ones (docs/research/V34.0-FACES-MIND.md): down in 0.06, shut 0.06, half open again in 0.2 and the rest slowly by 0.52; gaze and glint: R169 as shipped in build 169, `the eyes and iris and the white glitter seem to randomly twitch`: the eyes REST on what the person looks at; they GO once when it is really elsewhere (over 5 degrees, for 0.3 s: a person's own time to see and look), 45 degrees a second at the most, and not again until 1.3 s after they set off; else they creep after it, over 0.6 s and 8 degrees a second at the most; set at once only on a cut or a seek; NO random darts, ever; full face: R167; lips: R74, the fastest the finale's own tracks go, plus a tenth",
   "gaze_deg_a_second_most": 45,
   "gaze_spring": 8,
   "gaze_goes_past_deg": 5,
@@ -358,12 +364,6 @@
   "gaze_creep_deg_a_second_most": 8
  },
  "known": {
-  "about": "faults of one very file (the first 16 letters of its sha256) understood and left, with the reason; made again, it has no excuse",
-  "d4f832c1319c6aee": {
-   "file": "p55cherylh.glb",
-   "limits": {
-    "nostril": "the skin's colour runs a little way into her nostrils, seen only from under her nose, where no shot looks; `nostrils` added to her FIX in faces.sh mends it"
-   }
-  }
+  "about": "faults of one very file (the first 16 letters of its sha256) understood and left, with the reason; made again, it has no excuse"
  }
 }

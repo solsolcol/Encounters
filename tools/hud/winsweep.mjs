@@ -8,7 +8,8 @@
    Each case is read by tools/hud/wincheck.js (off the page, cut, under something, met by something, too small).
 
      ENC_DIST=<snapshot> CHROMIUM_PATH=... OUT=<dir> [CTX=phone|desk] [ONLY=gallery,choose] [SIZES=384x650,...]
-       [SHOTS=1|all] [DPR=2] sh tools/bslot.sh node tools/hud/winsweep.mjs
+       [SHOTS=1|all] [DPR=2] [BARS=104] [VARS=2] sh tools/bslot.sh node tools/hud/winsweep.mjs
+     (BARS: the page a phone's browser really leaves, tools/hud/pagebars.mjs; VARS: only the first so many contents of each window)
 
    One line a case, written as it comes; a case already on disk is not run again; every case has a hard limit.
    A window is opened ONCE and the page resized under it (as a phone turned, or its bars coming and going), then closed. */
@@ -94,7 +95,10 @@ const WINS = {
          its five rows is given a rank and a score, and the card its own, as a player who finished the episode has them;
          the same elements, the engine's own classes) */
       after: "const R = ['S', 'A', 'B', 'A', 'C']; document.querySelectorAll('#epTally .epStop').forEach((s, i) => { s.classList.remove('none'); s.querySelector('.r').textContent = R[i % 5]; s.querySelector('.s').textContent = (97 - i * 9) + '%'; }); document.getElementById('epRank').textContent = 'A'; document.getElementById('epScore').textContent = '87%';" }))` },
-  inv: { root: '#inv', open: `for (const id of ${J(ITEMS_ALL)}) { try { K.give(id); } catch (e) {} } E.invOpen();`, close: `E.invClose();` },
+  /* (THE BAG WITH AN ITEM TAPPED, every item in turn, by the press that shows its words: 24 Dec 2026. Until then the bag was read
+     only as it opens, with nothing picked, which is the one moment its words are a line long) */
+  inv: { root: '#inv', open: `for (const id of ${J(ITEMS_ALL)}) { try { K.give(id); } catch (e) {} } E.invOpen();`, close: `E.invClose();`,
+    variants: `[{ v: '-', js: '' }].concat([...document.querySelectorAll('#inv .slot[data-item]')].map(el => el.dataset.item).map(id => ({ v: 'picked.' + id, js: "const el = document.querySelector('#inv .slot[data-item=\\"" + id + "\\"]'), r = el.getBoundingClientRect(); el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }));" })))` },
   invZoom: { root: '#invZoom', open: `for (const id of ${J(ITEMS_ALL)}) { try { K.give(id); } catch (e) {} } E.invOpen();`, close: `try { E.ivZoomClose(); } catch (e) {} E.invClose();`,
     variants: `${J(ITEMS_VIEW)}.map(id => ({ v: id, js: "try { window.__enc.ivZoomClose(); } catch (e) {} window.__enc.ivZoomOpen('" + id + "');" }))` },
   unlock: { root: '#unlock', open: ``, close: `E.unlockClose();`,
@@ -169,7 +173,7 @@ for (const name of only) {
     else if (Wn.open) await run(Wn.open);
     if (Wn.wait) await until(Wn.wait);
     await settle();
-    const vars = Wn.variants ? await run('return ' + Wn.variants + ';') : [{ v: '-', js: '' }];
+    const vars = (Wn.variants ? await run('return ' + Wn.variants + ';') : [{ v: '-', js: '' }]).slice(0, +process.env.VARS || undefined);
     for (const va of vars) {
       const todo = SIZES.filter(([w, h]) => !done.has(name + '|' + va.v + '|' + w + 'x' + h));
       if (!todo.length) continue;

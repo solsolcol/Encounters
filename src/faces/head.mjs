@@ -14,7 +14,7 @@ export function hdOf(mesh) {
   /* how many millimetres each of the ENGINE's shapes parts the lips in their middle: what the voice's shut lips are worked out with (mix.mjs `gap`); the upper lip goes with a raised chin */
   const mid = Float64Array.from(NAMES, (k) => k in D ? gap[D[k] * 5 + 2] : 0); mid[I.mouthShrugLower] += 0.85 * mid[I.mouthShrugUpper]; if (!(mid[I.mouthClose] < 0)) throw new Error('a head whose mouthClose does not close');
   const S = ['Left', 'Right'].map(s => Object.fromEntries(['cheekSquint', 'noseSneer', 'mouthSmile', 'mouthUpperUp', 'eyeSquint', 'mouthDimple', 'browDown', 'browInnerUp', 'browOuterUp', 'mouthFrown', 'foldNaso', 'foldCrow', 'foldUnder', 'foldGlab', 'foldFrown', 'foldNose', 'foldBrowOut'].map(k => [k, at(k + s)])));
-  const J = Object.fromEntries(['blink', 'lookX', 'lookY', 'mouthShrugLower', 'mouthShrugUpper', 'foldBrowIn', 'foldChin', 'lipMeet0'].map(k => [k, at(k)])); return { names, n, D, from, gap, deep, gap0: E.gap0 || [0, 0, 0, 0, 0], deep0: E.deep0 || [0, 0, 0, 0, 0], mid, S, J, w: new Float64Array(n) };
+  const J = Object.fromEntries(['blink', 'lookX', 'lookY', 'mouthShrugLower', 'mouthShrugUpper', 'foldBrowIn', 'foldChin', 'lipMeet0'].map(k => [k, at(k)])); return { names, n, D, from, gap, deep, gap0: E.gap0 || [0, 0, 0, 0, 0], deep0: E.deep0 || [0, 0, 0, 0, 0], mid, S, J, W: [at('eyeWideLeft'), at('eyeWideRight')], rise: E.rise ? 0.5 * (E.rise[0] + E.rise[1]) : 0.09, w: new Float64Array(n) };
 }
 export function hdDrive(H, o) {
   const w = H.w, J = H.J, F = H.from; for (let i = 0; i < H.n; i++) w[i] = F[i] >= 0 ? o[F[i]] : 0;
@@ -27,8 +27,11 @@ export function hdDrive(H, o) {
     w[s.foldNaso] = hdS(sm + 0.55 * n + 0.35 * w[s.mouthUpperUp] + 0.30 * c + 0.25 * w[s.mouthDimple], 0.18); w[s.foldCrow] = hdS(0.85 * c + 0.35 * sq + 0.25 * sm, 0.25); w[s.foldUnder] = hdS(0.75 * c + 0.6 * sq + 0.35 * sm, 0.12);
     w[s.foldGlab] = hdS(d + 0.25 * w[s.browInnerUp] * d, 0.2); w[s.foldFrown] = hdS(w[s.mouthFrown] + 0.35 * chin, 0.2); w[s.foldNose] = hdS(n, 0.2); w[s.foldBrowOut] = hdS(w[s.browOuterUp], 0.2); }
   w[J.mouthShrugUpper] = Math.max(0.85 * chin, Math.min(w[J.mouthShrugUpper], chin)); w[J.foldBrowIn] = hdS(0.5 * (w[H.S[0].browInnerUp] + w[H.S[1].browInnerUp]), 0.2); w[J.foldChin] = hdS(chin, 0.15);
-  /* a squint brings the upper lid down a fifth of a blink, a knit brow a little */
-  b += (0.20 * Math.max(w[H.S[0].eyeSquint], w[H.S[1].eyeSquint]) + 0.06 * Math.max(w[H.S[0].browDown], w[H.S[1].browDown])) * (1 - b); w[J.blink] = Math.max(0, Math.min(1, b));
+  /* a squint brings the upper lid down a fifth of a blink, a knit brow a little; a lid somebody holds up stays up (in fear both are asked for at once: the brow knit, the lower lid tight, the upper raised) */
+  const wide = Math.min(1, 0.5 * (w[H.W[0]] + w[H.W[1]])); b += (0.20 * Math.max(w[H.S[0].eyeSquint], w[H.S[1].eyeSquint]) + 0.06 * Math.max(w[H.S[0].browDown], w[H.S[1].browDown])) * (1 - b) * (1 - wide) * (1 - wide); b = Math.max(0, Math.min(1, b));
+  /* ONE LID, ONE PLACE. The wide eye raises the lid's skin; the blink paints the lid down over the eye from its edge AT REST. Both at once left a sliver of pale lid between the painted edge and the lashes on the raised one, and at the
+     size of a face that sliver broke into dots all along the eye (seen on her fear, 24 Dec 2026). So the two are one height: from the raised edge down. Above the edge at rest it is all skin, below it all paint */
+  if (wide > 1e-4) { const up = wide * H.rise, p = b * (1 + up) - up; b = Math.max(0, p); const k = Math.max(0, -p / up); w[H.W[0]] *= k; w[H.W[1]] *= k; } w[J.blink] = b;
   /* LIPS THAT WOULD CROSS GIVE WAY, by half each, wherever across the mouth they would; one rolled in behind the other does not cross it */
   for (let j = 0; j < 5; j++) { let g = H.gap0[j], z = H.deep0[j]; for (let i = 0; i < H.n; i++) if (w[i]) { g += w[i] * H.gap[i * 5 + j]; z += w[i] * H.deep[i * 5 + j]; } w[J.lipMeet0 + j] = g < 0 ? -g * (1 - hdS(z, 1.7, 2.7)) : 0; }
   return w;

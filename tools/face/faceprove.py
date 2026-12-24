@@ -61,5 +61,5 @@ FAULTS = [('two shapes changed places', 'shapes'), ('a shape missing on the lash
 sides = {'a hole in the lid'}; lips = {'no lining behind the lips', 'teeth showing with the mouth shut'}; caught = 0; n = 0; R0 = None
 for name, want in FAULTS:
     if ONLY and not any(o in name for o in ONLY): continue
-    n += 1; R, say, _ = K.measure(plant(name, fresh()), yaws=(0, 45, 70, 90) if name in sides else (0, 45) if 'half way' in name else (0,), lips=name in lips); bad = K.judge(R, say, quiet=True); ok = any(w in bad for w in want.split()); caught += ok; k = want.split()[0]; print('%s %-42s %s' % ('caught' if ok else 'MISSED', name, 'by ' + ', '.join(bad) if bad else 'by nothing') + ('' if ok else ' (its own: %s read %s)' % (k, R.get(k))), flush=True)
+    n += 1; R, say, _ = K.measure(plant(name, fresh()), yaws=(0, 45, 70, 90) if name in sides else (0, 45) if 'half way' in name else (0,), lips=name in lips); K.light(H0.M, R, say); bad = K.judge(R, say, quiet=True); ok = any(w in bad for w in want.split()); caught += ok; k = want.split()[0]; print('%s %-42s %s' % ('caught' if ok else 'MISSED', name, 'by ' + ', '.join(bad) if bad else 'by nothing') + ('' if ok else ' (its own: %s read %s)' % (k, R.get(k))), flush=True)
 print('%d of %d planted faults caught by their own limits' % (caught, n)); sys.exit(0 if caught == n else 1)

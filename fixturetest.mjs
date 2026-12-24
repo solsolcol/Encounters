@@ -4151,6 +4151,40 @@ K.railsUnderMenu = await tagUntil(`return E.getState() === 'menu';`, 20000) && a
 await p.keyboard.up('Space');
 await p.keyboard.press('KeyM');
 await tagUntil(`return E.getState() === 'play';`, 20000);
+/* (24 Dec 2026, docs/HUD-CODEREVIEW.md section 3c, L23.) THE MOUSE STAYS HIS ON THE RAILS, and the bag stays shut: every click of the
+   mode is aimed, so the pointer is never locked in it, not even by the key that closes the menu (a real press, which the
+   browser would lock on); and I, whose button the mode hides, opens nothing. Until that day both slipped past the mode */
+K.railsMouseFree = await tagCheckSrc('railsMouseFree', `
+  let was = false; const t0 = performance.now(); while (performance.now() - t0 < 1200) { await frames(1); if (E.rails().locked) was = true; }
+  return { neverLocked: !was, on: E.rails().on === true };`);
+await p.keyboard.press('KeyI');
+K.railsBagShut = await tagCheckSrc('railsBagShut', `
+  await frames(3); const R = { play: E.getState() === 'play', shut: !document.body.classList.contains('invopen'), live: E.rails().live === true };
+  if (!R.shut) { E.invClose(); await frames(2); }
+  return R;`);
+/* (24 Dec 2026, the first of the two proofs S89.2 of docs/V32.0-E5C4-BUILD.md still owed.) A FILM BEGUN INSIDE THE MODE. It
+   is level and at the lens the mode found from the moment it is asked for and on every frame it plays (a film places its
+   lens by the rig alone, so the chapter's roll and angle would tilt it: main.js railsCamZero), the mode open under it but
+   not live, its hold out of sight; and when the film ends the mode goes on, the roll, the angle and the place the
+   chapter's again */
+K.railsFilm = await tagCheckSrc('railsFilm', `
+  const R = {}, P = __rl.P, b = __rlB; window.__rlDone = null; await frames(3);
+  R.before = near(E.rails().roll, P.roll) && near(E.rails().fov, P.fov) && Math.abs(P.roll) > 0.01 && Math.abs(P.fov - b.fov) > 1;
+  R.begun = kit.film('lay', { onDone: () => { window.__rlDone = true; kit.fade(0, 0.3); } }) === true;
+  const a = E.rails(); R.levelAtOnce = a.roll === 0 && near(a.fov, b.fov);
+  let n = 0, roll = 0, lens = 0, live = 0, hold = 0;
+  const t0 = performance.now();
+  while (performance.now() - t0 < 60000) {
+    await frames(1); if (E.getState() !== 'cine') break;
+    const s = E.rails(), h = document.getElementById('railsHold');
+    n++; roll = Math.max(roll, Math.abs(s.roll)); lens = Math.max(lens, Math.abs(s.fov - b.fov));
+    if (s.live) live++; if (h && getComputedStyle(h).display !== 'none') hold++; if (!s.on) live += 1000;
+  }
+  R.levelAllThrough = n >= 2 && roll < 1e-9 && lens < 1e-6; R.openNotLive = live === 0; R.holdAway = hold === 0;
+  R._frames = n; R._roll = roll; R._lens = lens; R._live = live; R._hold = hold;
+  return R;`) && await tagUntil(`return window.__rlDone === true && E.getState() === 'play';`, 60000) && await tagCheckSrc('railsFilmBack', `
+  await frames(4); const s = E.rails(), P = __rl.P;
+  return { live: s.on && s.live, roll: near(s.roll, P.roll), lens: near(s.fov, P.fov), place: near(s.pos[0], P.x) && near(s.pos[2], P.z) && near(s.ry, P.yaw) };`);
 K.railsLeft = await tagCheckSrc('railsLeft', `
   const R = {}, P = __rl.P, b = __rlB; await frames(3);
   R.liveAgain = E.rails().live === true && near(E.rails().pos[0], P.x);
@@ -5059,6 +5093,30 @@ K.decideSceneOn = await p.evaluate(async () => {
   K.shoveResetClears = !!r.q && r.mid > 0 && r.q.on === false && r.q.laid === 0 && r.q.n === 0 && Math.abs(r.pitch) < 1e-9;
   if (!K.shoveResetClears) console.log('shoveResetClears parts:', JSON.stringify(r));
 }
+
+/* v32.0 (seam 89; 24 Dec 2026, the second of the two proofs S89.2 still owed): kitReset LEAVES THE RAILS (a restart, a
+   Continue, a change of chapter in the middle of them): no mode, no class, no hold, no canvas of rings, the roll and the
+   lens given back, and the chapter's own step never called again (here, among the resets in play) */
+K.railsResetClears = await p.evaluate(async () => {
+  const E = window.__enc, kit = E.kit, R = {};
+  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+  const near = (a, b) => Math.abs(a - b) < 1e-6;
+  R.inPlay = E.getState() === 'play';
+  const b = E.rails(); let n = 0;
+  R.opened = kit.rails({ pose: () => ({ x: b.pos[0] + 1, y: b.pos[1], z: b.pos[2], yaw: 0.4, pitch: 0, roll: 0.2, fov: 40 }), onFrame() { n++; }, hold: { label: 'HOLD' } }) === true;
+  kit.railsMarks([{ sx: 0.5, sy: 0.5, r: 30 }]);
+  await frames(5);
+  const q = E.rails();
+  R.wasOn = q.on && q.live && near(q.roll, 0.2) && near(q.fov, 40) && !!document.getElementById('railsHold') && !!document.getElementById('railsFx') && document.body.classList.contains('railsOn') && n >= 2;
+  E.kitReset(); const n1 = n; await frames(4);
+  const r = E.rails();
+  R.left = !r.on && !r.live && !document.body.classList.contains('railsOn') && !document.body.classList.contains('railsHeld');
+  R.nothingDrawn = !document.getElementById('railsHold') && !document.getElementById('railsFx');
+  R.lensBack = near(r.roll, b.roll) && near(r.fov, b.fov);
+  R.stepSilent = n === n1;
+  if (!Object.values(R).every(v => v === true)) console.log('railsResetClears parts:', JSON.stringify(R), JSON.stringify({ b, q, r, n, n1 }));
+  return Object.values(R).every(v => v === true);
+}).catch(() => false);
 
 /* v28.0 (seams 60, 61, 65): kitReset takes an open tag mode down (no boom, no class, the rig left to whoever resets: a
    restart, a Continue, a change of chapter), with every button of the chapter's own and a retry card; and a chapter that

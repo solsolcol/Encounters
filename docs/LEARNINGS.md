@@ -10191,3 +10191,15 @@ shader, the picture that table draws is looked at again, however small the edit 
 What made it possible: the chapter's parts are copied whole for each (`ENC_PARTS`), assembled to a private file, and served over the last snapshot by a lab, so nobody's half-written code is in anybody else's way; each
 hands back a diff against one common base. What bounds it: memory (2.6 GB a browser) and four cores; a paused film in an open lab went on drawing every frame (a core each) until lab.mjs held its frames between
 requests. Unfinished work is saved to git every few minutes as a diff (masters/v33.0/wip), since a restart kills every copy at once.
+
+### v33.0 (24 Dec 2026): what a page with a browser's bars does to `vh`, and what a check calls out of reach
+
+- **`vh` IS NOT THE PAGE THAT IS SEEN.** It is a share of the largest page the browser would give, its bars away. This page never scrolls, so on a phone the bars never go: 56 px of them in Chrome, about 81 in Safari
+  on an iPhone, 104 in Samsung Internet with both. A window 94vh tall loses its head and its foot, and a mark placed in vh stands under its thing. EVERY LAB PAGE IS ALL PAGE, so the two numbers were the same in every
+  sweep ever run here: it was found by reading the stylesheet. What must stand inside the page is written by `--pvh`; what the code knows in pixels it writes in pixels; `BARS=<px>` gives any check of tools/hud such a page.
+  And two declarations, a `vh` one and a `dvh` one after it, are no fallback once a var() is in the second: an old browser does not drop it, it voids it.
+- **A CHECK THAT EXCUSES WHAT SCROLLING REACHES ASKS WHICH WAY THE BOX SCROLLS.** The windows' check took a button pushed past a window's SIDE for one under the fold. Its planted faults said so for two weeks as "24 of
+  34"; the day it was mended it found all four worn slots cut on a 320 px page.
+- **A HAND-WRITTEN EXCEPTION FOR ONE MODE IS LOOKED FOR WHEN THE NEXT MODE IS MADE.** `if (tag.on) return` kept the pointer lock and the bag out of the fight; the rails came after it, aimed by every click as the
+  fight is, and nobody asked where the fight was excepted. A new mode begins by listing every place the last one is named.
+- **THE NET SHOWS A WINDOW AS IT OPENS, AND PLAYERS TOUCH IT.** The bag was read on every page for two weeks with nothing picked; tapped, on a phone turned sideways, an item's name was out of reach the whole time.

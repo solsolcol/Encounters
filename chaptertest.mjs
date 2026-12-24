@@ -748,6 +748,24 @@ if (VOICE && Array.isArray(VOICE.LINES)) {
   console.log(`faces checked: ${seen.join(', ') || 'none'}`);
 }
 
+/* v34.0: EVERY LINE OF A PERSON WITH A FACE HAS ITS FACE (R170). A chapter whose people move by the expression engine
+   (src/faces) keeps what each line does to a face in one file, assets/faces-<chapter>.json, made from the acting notes and
+   the recordings (masters/v34.0/faces/engine/pack.mjs). A line said again, added or taken out without the file made again
+   would speak with the lips of an older take, or with none, and nothing would say so: so every key of it is a line of the
+   registry, as long as its take; every spoken line of the chapter by someone whose face it moves is in it; and it holds
+   the feelings its moods ask for. */
+for (const f of readdirSync(join(DIR, 'assets')).filter(f => /^faces-\w+\.json$/.test(f))) {
+  const key = f.slice(6, -5), J = JSON.parse(readFileSync(join(DIR, 'assets', f), 'utf8')), src = readFileSync(join(chapDir, files.find(q => q.split('/').pop() === key + '.js') || ''), 'utf8');
+  const reg = new Map([...readFileSync(join(DIR, 'src/voicelines.js'), 'utf8').matchAll(/\{[^{}]*\bid:\s*"([^"]+)"[^{}]*\}/g)].map(m => [m[1], +((m[0].match(/\bsecs:\s*([\d.]+)/) || [])[1] || 0)]));
+  let lips = 0; for (const [k, q] of Object.entries(J.lines)) {
+    if (!reg.has(k)) { errs.push(`ERR ${f}: '${k}' is no line of the registry`); continue; }
+    if (q.t) { lips++; const s = q.s && q.s.secs; if (s && reg.get(k) && Math.abs(s - reg.get(k)) > 0.35) errs.push(`ERR ${f}: '${k}' has a face ${s} s long for a take of ${reg.get(k)} s: make the file again (masters/v34.0/faces/engine/pack.mjs)`); } }
+  const who = [...new Set(Object.keys(J.lines).map(k => k.slice(0, 4)))], said = [...reg.keys()].filter(k => who.includes(k.slice(0, 4)) && new RegExp(`\\b${k}\\b`).test(src) && !J.lines[k]);
+  if (said.length) errs.push(`ERR ${f}: no face for ${said.length} line(s) the chapter says: ${said.join(', ')}`);
+  for (const m of src.matchAll(/\[\s*'([a-z ]+)',\s*0?\.\d+\s*\]/g)) if (/MOOD/.test(src.slice(Math.max(0, m.index - 1800), m.index)) && !(J.feel || {})[m[1]]) errs.push(`ERR ${f}: a scene's mood '${m[1]}' is no feeling it holds`);
+  console.log(`faces: ${f}: ${Object.keys(J.lines).length} lines, ${lips} with lips, ${Object.keys(J.feel || {}).length} feelings`);
+}
+
 /* v24.0: FRESH (Chad, 27 Oct 2026: "I don't want to see a reuse of old assets and environments as it makes things
    look very repetitive. I want a new episode to feel fresh and different, so players feel real progression"). A
    chapter of episode 4 or later may not load a model or an image a chapter of an EARLIER episode loads, nor cue a

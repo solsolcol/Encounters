@@ -4,10 +4,13 @@
    the engine's own verbs, and only resizes the page between cases.
 
      ENC_DIST=<snapshot> CHROMIUM_PATH=... OUT=<dir> [CTX=phone|desk] [STATES=a,b] [SIZES=360x672,...] [LIMIT=n]
-       sh tools/bslot.sh node tools/hud/hudsweep.mjs
+       sh tools/bslot.sh node tools/hud/hudsweep.mjs     (BARS=104: the page a phone's browser really leaves, tools/hud/pagebars.mjs)
 
    RESUMABLE: a case already in <OUT>/<ctx>.jsonl is not run again; a run stopped at any point goes on from the next case.
    NEVER WAITED ON: every case has a hard limit (CASE_MS) and is written as "dnf" (did not finish), which counts as a fault.
+   ONE THAT RAN OUT OF TIME IS LOOKED AT ONCE MORE at the run's end, with three times the time (24 Dec 2026: on a box with two
+   other browsers on it, eleven of 35 desktop cases "did not finish" and the harness was red with nothing wrong in any). Out of
+   time twice, it is a fault as it always was.
    No list of HUD elements lives here: only the STATES (what the game is doing) and the SIZES. What meets what is found.
    The pairs meant to meet are in ALLOW below, each with its reason; anything not there is reported. */
 import { chromium } from 'playwright';
@@ -38,13 +41,6 @@ console.log(`${CTX}: ${todo.length} case(s) to run, ${done.size} already on disk
 if (!todo.length) process.exit(0);
 const LIMIT = +(process.env.LIMIT || 0);
 const FRESH = process.env.FRESH === '1';
-/* PIX=1: THE PIXEL BASELINE (docs/HUD-LAYOUT-PLAN.md section 3 E; build 41). Beside each case's boxes, a picture of the HUD
-   ALONE, held still: every CSS animation at the start of its loop, the 3D picture and the two things the game paints
-   afresh on every frame (the heartbeat's trace, the rhythm game's canvas) taken out, the page behind it black. Two
-   builds' pictures of the same case are then the same to the pixel unless something of the HUD was drawn differently:
-   tools/hud/pixcmp.py reads two such folders and says which cases differ, by how many pixels and where. It sees what
-   the boxes cannot: a colour, a shadow, a letter's weight, a thing drawn under another */
-const PIX = process.env.PIX === '1'; if (PIX) fs.mkdirSync(`${OUT}/pix-${CTX}`, { recursive: true });
 
 const b = await chromium.launch(LAUNCH);
 const [w0, h0] = touch ? HOME.phone : HOME.desk;
@@ -63,7 +59,7 @@ const look = () => p.evaluate((world) => new Promise(res => requestAnimationFram
   res(JSON.stringify(r.units.filter(u => !u.world).map(u => u.name + u.box.join(',')))); }))), WORLD);
 const settle = async () => { let a = await look(); for (let i = 0; i < 12; i++) { await p.waitForTimeout(140); const c = await look(); if (c === a) return true; a = c; } return false; };
 let n = 0, bad = 0, cur = null;
-for (const [st, w, h] of todo) {
+for (const [st, w, h, again] of todo) {           // (a case out of time is put at the end of this very list, once)
   if (LIMIT && n >= LIMIT) break;
   const t1 = Date.now();
   const one = (async () => {
@@ -102,22 +98,12 @@ for (const [st, w, h] of todo) {
   })();
   let rec;
   try {
-    const got = await Promise.race([one, new Promise((_, rej) => setTimeout(() => rej(new Error('did not finish in ' + CASE_MS + ' ms')), CASE_MS))]);
+    const got = await Promise.race([one, new Promise((_, rej) => setTimeout(() => rej(new Error('did not finish in ' + (again ? 3 : 1) * CASE_MS + ' ms')), (again ? 3 : 1) * CASE_MS))]);
     const faults = got.r.faults.filter(f => f.kind !== 'meant');
     rec = { ctx: CTX, state: st, w, h, ms: Date.now() - t1, still: got.still, game: got.gs, units: got.r.units, faults };
     const isBad = faults.some(f => f.kind !== 'under' && f.kind !== 'world');
     if (isBad) bad++;
     if (SHOTS && (isBad || SHOTS_ALL)) await p.screenshot({ path: `${OUT}/shots-${CTX}/${st}_${w}x${h}.png` }).catch(() => {});
-    if (PIX) {
-      await p.evaluate(() => {
-        window.__pixHeld = window.__hudFreeze(0);
-        let s = document.getElementById('__pixCss'); if (!s) { s = document.createElement('style'); s.id = '__pixCss'; document.head.appendChild(s); }
-        s.textContent = '#scene,#ecg,#evRhythm canvas{visibility:hidden !important} html,body{background:#000 !important}';
-        void document.body.offsetWidth;
-      });
-      await p.screenshot({ path: `${OUT}/pix-${CTX}/${st}_${w}x${h}.png` }).catch(() => {});
-      await p.evaluate(() => { const s = document.getElementById('__pixCss'); if (s) s.textContent = ''; window.__hudThaw(window.__pixHeld); window.__pixHeld = null; });
-    }
     /* the game's own account of its placing (main.js hudFit), kept beside the check's */
     rec.fit = await p.evaluate(() => (window.__enc.hudFit ? window.__enc.hudFit() : null)).catch(() => null);
     rec.k = await p.evaluate(() => (window.__enc.hudScale ? window.__enc.hudScale().k : null)).catch(() => null);
@@ -128,7 +114,11 @@ for (const [st, w, h] of todo) {
        stops here with nothing written for this case, and goes on from it when it is started again. The first cut wrote
        "did not finish" for every case left, 1,468 of them in a second, when its browser was stopped under it) */
     if (!b.isConnected() || p.isClosed()) { console.log(`${CTX}: the browser is gone after ${n} case(s): stopped. Start it again to go on from here.`); process.exit(3); }
-    rec = { ctx: CTX, state: st, w, h, ms: Date.now() - t1, dnf: String(e.message).slice(0, 200), faults: [{ kind: 'dnf' }] }; bad++; cur = null;
+    /* (and nothing of it is left on the page for the next state to be read with) */
+    cur = null;
+    try { await Promise.race([leave(p, st), new Promise(r => setTimeout(r, 20000))]); } catch (e2) { /* (it had not come up) */ }
+    if (!again) { todo.push([st, w, h, true]); console.log(`${st} ${w}x${h}: out of time (${String(e.message).slice(0, 80)}): looked at again at the end`); continue; }
+    rec = { ctx: CTX, state: st, w, h, ms: Date.now() - t1, dnf: String(e.message).slice(0, 200), faults: [{ kind: 'dnf' }] }; bad++;
   }
   fs.appendFileSync(file, JSON.stringify(rec) + '\n');
   n++;

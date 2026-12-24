@@ -46,7 +46,7 @@ for key in ('roots', 'fixed', 'world', 'unscaled', 'windows'):
         m = re.match(r'#([A-Za-z0-9_-]+)', sel)
         if m: hud.add(m.group(1))
 for row in layout.get('fit', []):
-    m = re.match(r'#([A-Za-z0-9_-]+)', row['host'])
+    m = re.match(r'#([A-Za-z0-9_-]+)', row.get('host') or '')      # (the round buttons' row is a flow of `items`, with no host, since build 37: this list stopped there for two weeks)
     if m: hud.add(m.group(1))
 # ---- the engine's screen states, and the kit's verbs that open a thing over play ----------------------------------------
 states = sorted(set(re.findall(r"\bstate\s*(?:===|!==|=)\s*'([a-z][A-Za-z]*)'", main)))

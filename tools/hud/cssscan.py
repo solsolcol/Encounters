@@ -14,6 +14,15 @@ This scan reads every <style> block of the page and refuses:
   - a selector list that runs into an at-rule (`a,\n@media ... {`), which a browser drops with everything inside.
 The build runs it before anything else is done with the page (build.py) and stops on a finding.
 
+AND (24 Dec 2026, docs/HUD-CODEREVIEW.md section 3c, L20) A THING AS TALL AS THE PAGE, WRITTEN IN THE WRONG PAGE. `vh` is a
+share of the page a phone's browser would give with its bars away, and this page never scrolls, so they never go: the bag,
+an item's bigger view and the unlocked item, 92 and 94 `vh` tall, lost their heads and their feet on every phone whose
+browser keeps its bars, and no lab page could show it. So it also refuses, outside the one rule that makes the unit:
+  - nine tenths of the page or more written in `vh` (a height, or the page less something: `calc(100vh - 430px)`):
+    it is written `calc(94 * var(--pvh))`, one hundredth of the page as it is SEEN;
+  - `dvh` (and `svh`, `lvh`) written by hand: beside a var(), which the build puts in every length, an old browser voids the
+    declaration instead of dropping it, and the box loses its height.
+
   python3 -I tools/hud/cssscan.py [file]     scan (shell.html by default); exit 1 on a finding
   python3 -I tools/hud/cssscan.py --prove    plant each kind in a copy of the text: each must be caught, the real one clean
 """
@@ -97,6 +106,36 @@ def scan_css(css, base_text=None, base=0):
     return out
 
 
+PAGE_UNIT = re.compile(r'(?<![\w.#-])(\d+(?:\.\d+)?|\.\d+)(vh|dvh|svh|lvh)\b')
+
+
+def scan_page(html):
+    """Findings of the second kind: (line, what, the value, the selector or property it stands in)."""
+    out = []
+    for m in re.finditer(r'<style[^>]*>(.*?)</style>', html, re.S):
+        base = m.start(1)
+        # comments blanked out, their length kept, so a place in the text is a place in the page; animations' own steps left
+        # out (a mote that rises half a page is not a box that must stand inside it)
+        css = re.sub(r'/\*.*?\*/', lambda c: re.sub(r'[^\n]', ' ', c.group(0)), m.group(1), flags=re.S)
+        for k in re.finditer(r'@keyframes[^{]*\{', css):
+            d, i = 1, k.end()
+            while i < len(css) and d:
+                d += {'{': 1, '}': -1}.get(css[i], 0)
+                i += 1
+            css = css[:k.start()] + re.sub(r'[^\n]', ' ', css[k.start():i]) + css[i:]
+        for u in PAGE_UNIT.finditer(css):
+            lo = max(css.rfind(c, 0, u.start()) for c in '{;}') + 1
+            decl = css[lo:min([x for x in (css.find(c, u.end()) for c in ';}') if x >= 0] or [len(css)])].strip()
+            if decl.startswith('--pvh') or decl.startswith('@supports'):   # (the one rule that makes the unit)
+                continue
+            n, unit = float(u.group(1)), u.group(2)
+            if unit != 'vh':
+                out.append((_line(html, base + u.start()), '`%s` written by hand' % unit, decl[:110], 'write it with var(--pvh)'))
+            elif n >= 90:
+                out.append((_line(html, base + u.start()), 'nine tenths of the page or more, written in vh', decl[:110], 'write it with var(--pvh)'))
+    return out
+
+
 def scan_html(html):
     out = []
     for m in re.finditer(r'<style[^>]*>(.*?)</style>', html, re.S):
@@ -112,6 +151,10 @@ def check(html, where='shell.html'):
         for ln, what, before, rule in found:
             lines.append('  line %d: %s\n    before the cut: ...%s\n    the rule it ran into: ...%s' % (ln, what, before, rule))
         raise SystemExit('\n'.join(lines))
+    tall = scan_page(html)
+    if tall:
+        raise SystemExit('\n'.join(['cssscan: %s has %d length(s) as tall as the page and written in the wrong page (tools/hud/cssscan.py):' % (where, len(tall))]
+                                   + ['  line %d: %s\n    %s\n    %s' % x for x in tall]))
     return 0
 
 
@@ -133,6 +176,21 @@ def prove(html):
         caught = len(got) > len(real)
         print('  planted %-24s %s' % (name + ':', 'caught' if caught else 'MISSED'))
         ok &= caught
+    tall = scan_page(html)
+    print('lengths as tall as the page:', 'all by the page as it is seen' if not tall else '%d finding(s)' % len(tall))
+    ok &= not tall
+    for name, plant in {
+        'a window 94vh tall': anchor + '#plantD{max-height:94vh}\n',
+        'the page less a number': anchor + '#plantE{height:min(40vh,calc(100vh - 430px))}\n',
+        'a dvh by hand': anchor + '#plantF{height:50vh;height:50dvh}\n',
+    }.items():
+        got = scan_page(html.replace(anchor, plant))
+        caught = len(got) == len(tall) + 1
+        print('  planted %-24s %s' % (name + ':', 'caught' if caught else 'MISSED'))
+        ok &= caught
+    still = scan_page(html.replace(anchor, anchor + '#plantG{bottom:12vh}\n@keyframes plantH{from{transform:translateY(100vh)}}\n/* 94vh */\n'))
+    print('  left alone (a rest, an animation, a comment):', 'yes' if len(still) == len(tall) else 'NO')
+    ok &= len(still) == len(tall)
     print('prove:', 'all caught' if ok else 'FAILED')
     return ok
 
@@ -146,5 +204,8 @@ if __name__ == '__main__':
     found = scan_html(html)
     for ln, what, before, rule in found:
         print('line %d: %s\n  before the cut: ...%s\n  the rule it ran into: ...%s' % (ln, what, before, rule))
-    print('cssscan: %d finding(s) in %s' % (len(found), path.name))
-    sys.exit(1 if found else 0)
+    tall = scan_page(html)
+    for x in tall:
+        print('line %d: %s\n  %s\n  %s' % x)
+    print('cssscan: %d finding(s) in %s' % (len(found) + len(tall), path.name))
+    sys.exit(1 if found or tall else 0)

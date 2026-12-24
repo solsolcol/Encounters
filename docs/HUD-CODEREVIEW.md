@@ -2,7 +2,7 @@
 
 His words: "on a code level, is it possible to examine this comprehensively with no stone left unturned?" (R81); "And also
 figuring out by reading code too" (R86). This is the record of the reading, kept as it goes: what each rule ASSUMES about
-another thing, each lead with its verdict. It is not finished (§4 says what is read and what is not).
+another thing, each lead with its verdict. Every rule has been read once since 24 Dec 2026 (§4).
 
 ## 1 · Every place where one thing is placed by a number that stands for another thing (the play HUD)
 
@@ -82,12 +82,48 @@ FOR, and does anything keep the two together?
 | L18 | the refusal's words rest 44 px under the page's middle, which is the reticle's half and a gap | SAME SCALE (both are HUD roots): follows |
 | L19 | a worn amulet's number is written INSIDE sanity's number (`#vSan[data-arm]::after`, a generated layer again), and in the compact rows each row is a grid of its own: the wider last column moves that row's bar | CONFIRMED on the live build by measure (17 to 28 px out of line on every phone since build 39; HUD plan row 47): a piece of its own beside the number in the compact rows (`#vArm`, a thing that stays in the registry); a check of its own, since nothing lies over anything (tools/hud/barscheck.mjs) |
 
+## 3c · Every other rule read one by one: the windows, the panels, the cards, the dials (24 Dec 2026, on build 171's source)
+
+Listed by a script again (`tools/hud/rulelist.py`): the stylesheet holds 2,115 rules; 536 are the play HUD's, read at build 41 and
+unchanged since; THE OTHER 1,579 WERE READ HERE, in order, in shell.html's own text, 243 of them written since build 41 (build 172
+added none). The same question of each (what other thing's size or place does this number stand for, and what keeps the two
+together), and four asked of the whole by script, so that nothing leans on having noticed: is every name in it a thing the page or
+the code really has (1,017 names: all but eight, which the code builds from a word, `g-twist`, `r-rare`); is every number it reads
+ever set (100: all); is every animation it names there (all); which of the page's things does each state hide, laid out as a
+table, things down and states across. Every lead was then taken to the code and refuted if it could be. A MEND NAMED HERE IS A PATCH
+TRIED ON A HAND-CHANGED COPY OF BUILD 171, not a build.
+
+| # | lead | verdict |
+|---|---|---|
+| L20 | `vh` is a share of the LARGEST page a phone's browser would give, its bars away; this page never scrolls, so the bars never go; and 65 lengths in 52 rules are written in it, while everything else (percentages, `position:fixed`, innerHeight, every measure of main.js) is the page that is SEEN. No lab page has bars, so no sweep could show it: the kin of R102 | CONFIRMED for what must stand INSIDE the page (tools/hud/pagebars.mjs gives any check such a page: 56 px of bars as Chrome's, 81 as Safari's on an iPhone, 104 as Samsung Internet's two). "ITEM UNLOCKED": on 384 x 650 its title is off the top and CLOSE is cut in half (17 px), on 390 x 664 6 px at each end, turned sideways 9. An amulet's BIGGER VIEW: 18 px off each end, 9, 17. THE BAG turned sideways (740 x 304): 17 px off each end. A QUICK MOMENT'S RING and its answer (main.js wrote its place in vh): under its thing by 24 to 83 px, right in 6 of 30 readings. MENDED in one place: `--pvh`, a hundredth of the page as it is seen (`1dvh`, or `1vh` in a browser older than the unit), and every height that must fit the page written by it: every one of those cases inside the page, 30 of 30 readings within a pixel (tools/hud/markcheck.mjs). What leans only on another `vh` is left (below) |
+| L21 | the drawn phone of a film (`#filmPhone`, episode 4 chapter 1's opening: Pong's message) is 240 px wide at least and 9 by 16.5: 440 px tall, on a page of 340 with a phone turned sideways | CONFIRMED: 50 px of it off the page at the top and as much at the foot on 740 x 340, 68 on 780 x 304, 24 on 852 x 393 (the sender's name and the line he types), and 62 off the top of a small upright iPhone's page (375 x 553). MENDED: never taller than the page it is drawn on, its chat at full size: nothing off any of ten phone pages. SEEN AND LEFT: on a sideways page the Skip button stands over the phone's send arrow and the sound button over its corner, as on the live build |
+| L22 | NO STATE OF THE NET WAS A FILM: the black bars, the subtitle over the lower one, the Skip button, the drawn phone, the titles had never been laid out by any check | CONFIRMED as a blind spot. Three states (`film`, `filmPhone`, `filmTitle`), each a small film of the fixture's held still by the engine's own seek, on ten phone pages and three desktop windows: L21, and nothing else |
+| L23 | read off the table of states: `.railsHold`, the on-rails game's big round button (z 11), is hidden in eight states and the bag's is not one of them | HALF REFUTED, HALF LARGER THAN THE LEAD. The hold IS taken off the page while the bag is open (the bag counts as a card: `cardup`). But the bag should not open there at all: its button steps aside in that mode and its KEY (I) was never told (main.js invOpen refuses the fight's mode and not the rails). And the same line is missing one function down: `tryLock`, which takes the mouse pointer for a look round, refuses the fight's mode and not the rails, whose every click is aimed. PROVED on build 171 with a real mouse: after "Return to the game" the pointer is taken, and clicks at 300,300, 900,500 and 640,200 were all told as 640,359. MENDED: after the menu each click is told where it was made, and I is refused |
+| L24 | the episode card's map of ten episodes is a picture 520 units wide drawn into the card's width | CONFIRMED BY THE NUMBER, listed: its "UNLOCKED" is drawn 5.8 px tall on a 384-wide page and 4.6 on 320 (the check skipped words inside a picture: mended). Its own picture was not looked at that day |
+| L25 | the Skip button (its top 57 px over the page's foot) and a film's subtitle (its foot at `12vh + 10px`) meet on a page 340 px tall | REFUTED: 6 px, and they are the subtitle box's own padding, clear of its words |
+| L26 | a chapter's own buttons (`.cBtn`) are hidden by a hand-written list of twelve states that has no `retryopen` in it | REFUTED: the retry card is refused outside the fight's mode, and the same list hides them in that |
+| L27 | THE NIGHT'S MAP (`#evMap`, episode 5 chapter 5's card: seven rows, the tallest instructions in the game) has rules of its own and no state in the sweep; `briefcheck` says it reads it | CONFIRMED, in the check: two of the chapter's keys it reads the map's words by were renamed two days after it was written; from then on it printed one line, left the map out and answered "all fit" (and it answered success whatever it found). Its reader is a file of its own now (tools/hud/nightmap.mjs), STOPS where a word is missing, and serves the sweep's new state `ev_nightMap_brief` too; `briefcheck` answers failure when a window does not fit. THE MAP ITSELF: whole on every page 640 px tall or more, and on both desktop windows; on 375 x 553, 320 x 568 and 740 x 340 it scrolls, its button out of sight, and says so |
+| L28 | words the stylesheet writes itself (L8's and L19's kind): six in all | SOUND: the drawn phone's "Message" (inside its bar), a chapter button's letters where it has no icon (measured to its ring, row 14), a worn amulet's number (L19), the two ticks of the choice and the gallery, and the bag's "!" (6 px outside its button and 1 more at its beat, in a gap of 12) |
+| L29 | the banner of a broken amulet (z 11) stands over any window opened in the 3.4 s it is up | AS DESIGNED, and written so in the rule ("Over everything but the splash"): it must be seen |
+| L30 | the item's own entrance (`#showcase`), the fight's cut-in (`#cutIn`), the credits roll, the change of chapter's black: laid over the whole page, in no list and no state | LEFT OUT ON PURPOSE, each for its reason: no word and nothing to press in the first two; the roll is out of the game since build 158; the last is a black sheet with one word at `#worldLoad`'s place |
+| L31 | a quick moment's answer (`#evQuickFx`: the burst and its word, under a second) | SOUND: it is left where its mark stood, and its word is held on the page (build 171, `--qw`); its place is L20's |
+| L32 | small labels: an episode tab's stamp 8.96 px, a worn slot's caption 8.8 on a narrow phone, a rarity 9.3 | KNOWN (HUD plan row 26): the design's own, never drawn more than a tenth smaller |
+| L33 | the bag on a page 320 px wide: the figure's column is a fixed 150 px between the two of worn slots | CONFIRMED, by the windows' check the day it stopped being blind sideways: the three columns are 294 px in a box of 272, and all four worn slots are cut 11 px at the window's sides (320 x 553, 320 x 568). MENDED: the figure's column gives up the width (96 to 150 px), the slots never; from 342 px wide on, nothing moves |
+| L34 | THE BAG WITH AN ITEM TAPPED was no state of the net: it was read as it opens, with nothing picked, the one moment its words are a line long | CONFIRMED as a blind spot (new variants, each item tapped by the press that shows its words) AND A FAULT BEHIND IT, live since build 38: on a phone turned sideways the words of a tapped item stand in a strip 20 to 102 px tall, CENTRED in it (`.invInfo.has{align-items:center}`), so the item's name and what it does are cut off above and cannot be scrolled to, and the box holds up to 133 px more than it shows with no mark (740 x 340, 780 x 304, 852 x 393). OPEN: HUD plan row 57 says what its mend needs. On nine upright pages, nothing wrong beside L33 with any of the five items read |
+| L35 | the mark "more below" on a briefing that scrolls | OPEN, read in the code, and two runs fit it (read while the window comes in, the mark is not at its foot; read after, it is): the window rises 40 px into place and the mark is laid by its foot as it sets out (main.js evWinFit), up to 8 px under the window's own, until he scrolls; every other window is measured where it comes to rest (winHold). The mend is written, NOT TRIED (HUD plan row 58) |
+| L36 | the chapters that reach into the page by themselves: at build 41 two (e4c2, e4c4), today five (e5c3, e5c4 and e5c5 too) | READ, all of them, and SOUND: each only READS a box or a class (where the decision's window, the objective, the stats, the hold and the round buttons stand; a mouse or a finger), in the page that is seen; none writes a place or a size |
+
+WHAT WAS LEFT ALONE, AND WHY. The cards' own heights (`88vh`, the menu's, the credits' `86vh`) stay in `vh`: on the one page where that
+is more than what is seen (Samsung Internet with both its bars, 663 px on 650) the 13 px are the card's own edge, and counting them
+in the page seen would draw every card an eighth smaller on an iPhone, where all of them stand whole today. The black bars, the
+subtitle over them and the lights of the unlocked item stay in it too: each leans only on others written the same way.
+
 ## 4 · What is read, and what is not yet
 
 Read: the top group's 31 rules; the 33 declarations of §1; the subtitle's fit; the popped words; the 74 writes of §2; the
 258 keyframes (by script, for lengths); the placing logic's own code, line by line, after it was written (three changes
 came of it). Since 9 Dec 2026 (§3b): the 216 rules of the play HUD that place or size a thing with a number, one
-by one. NOT YET: the stylesheet's other 1,650 rules one by one (the windows, the minigames' panels and dials, the cards,
-the menus, the bag, the gallery: their behaviour is what the windows' sweeps and the minigame states read, on every
-page; their rules have not been read for what each assumes); the two chapters that reach into the page themselves
-(e4c2, e4c4).
+by one. Since 24 Dec 2026 (§3c): THE REST OF IT, 1,579 rules (the windows, the minigames' panels and dials, the cards, the
+menus, the bag, the gallery), and the five chapters that read the page by themselves: every rule of the stylesheet has now
+been read once for what it assumes. A rule added later is read the day it is written (`tools/hud/rulelist.py ... --rest` lists
+them).

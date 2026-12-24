@@ -6,7 +6,15 @@ F = os.environ.get('FACERIG') or os.path.dirname(os.path.abspath(__file__)); sys
 from shapes import *; from scipy.spatial import cKDTree
 who, out = sys.argv[1], sys.argv[2]; r = Full(who); f = r.f; SC = r.SC; V = f.V; n = len(V); N0 = f.N / np.maximum(np.linalg.norm(f.N, axis=1, keepdims=True), 1e-9); O = dict(who=who, SC=SC, pos=(V / SC).astype(np.float32), nor=N0.astype(np.float32), ix=f.T.astype(np.uint32), uv=f.uv.astype(np.float32), uv1=f.uv1.astype(np.float32))
 names = [k for k in r.names2 if not k.startswith(('eyeLook', 'eyeBlink'))]
-def turned(d): N = f.N + (r.gn(V + d) - r.g0); N = N / np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9); return N - N0
+# THE TURN OF THE LIGHT ADDS UP ONLY IF IT IS SAID IN THE SKIN'S OWN AREA (24 Dec 2026). It was each movement's finished direction less the rest's: a brow all the way down folds the skin right over, and that finished direction, at
+#   two thirds of the strength and with the brow's inner end raised against it, painted a hard grey band over each eye, a second eyebrow, where the skin itself had hardly turned (a third of a feeling's points round the eyes up to 119
+#   degrees wrong, seen in the game on her fear; the sheets drawn here, by the true skin, could not show it). The area direction of a skin (the sum of its triangles' cross products) is a plain sum of what each movement does to it, so
+#   movements that undo one another undo their light too: taken at six tenths of the strength, against the area at rest, four of it at most. The phone puts it on the skin's rest direction (`g0`), makes it one long, and takes the rest
+#   direction off again (src/faces/skin.mjs): 5 degrees off at the 99th of a hundred points in fear, grief, anger, surprise and joy, on both faces, where it had been up to 82
+T_ = f.T; nk_ = r.nk
+def area(P): q = np.cross(P[T_[:, 1]] - P[T_[:, 0]], P[T_[:, 2]] - P[T_[:, 0]]); A = np.zeros((nk_, 3)); [np.add.at(A, f.K[T_[:, j]], q) for j in range(3)]; return A[f.K]
+A0 = area(V); a0 = np.maximum(np.linalg.norm(A0, axis=1, keepdims=True), 1e-15); O['g0'] = r.g0.astype(np.float32)
+def turned(d, s=0.6, most=4.0): q = (area(V + s * d) - A0) / a0 / s; return q * np.minimum(1, most / np.maximum(np.linalg.norm(q, axis=1, keepdims=True), 1e-9))
 def put(k, d, nd):                                     # only the points a movement touches: where it goes (file units) and how its light turns
     i = np.where((np.linalg.norm(d, axis=1) > 4e-5) | (np.linalg.norm(nd, axis=1) > 0.03))[0]; O['fi_' + k] = i.astype(np.uint32); O['fd_' + k] = (d[i] / SC).astype(np.float32); O['fn_' + k] = nd[i].astype(np.float32); return len(i)
 old = list(r.old); z = np.zeros((n, 3)); tot = 0
@@ -29,4 +37,8 @@ for (a, b), c in r.cm.items(): i = np.where(c < -3e-5)[0]; O['ci_%s+%s' % (a, b)
 P0 = f.h.P['face']['pos'].astype(float); D, I = cKDTree(P0).query(V / SC, k=3); W = 1 / np.maximum(D, 1e-7); W[D[:, 0] < 2e-6] = [1, 0, 0]; W /= W.sum(1, keepdims=True); O['src'] = I.astype(np.uint32); O['srcw'] = W.astype(np.float32); O['shipped'] = P0.astype(np.float32)
 
 if getattr(r, 'lashup', None) is not None: O['lashUp'] = r.lashup.astype(np.float32)
+# HOW FAR A WIDE EYE RAISES THE LID'S EDGE, as a share of the whole way it has down: the lid has one place, not two (src/faces/head.mjs)
+q_ = r.P['lid']; P_ = q_['pos'].astype(float); ub, uu = q_['m'][:, old.index('blink'), 1].astype(float), (r.lashup if getattr(r, 'lashup', None) is not None else q_['m'][:, old.index('lidUp')])[:, 1].astype(float); O['rise'] = np.zeros(2, np.float32)
+for e_, sd_ in enumerate((1, -1)): me_ = (P_[:, 0] > 0) == (sd_ > 0); a_, b_ = np.percentile(P_[me_][:, 0], [35, 65]); k_ = me_ & (P_[:, 0] > a_) & (P_[:, 0] < b_); O['rise'][e_] = np.median(uu[k_]) / max(-np.median(ub[k_]), 1e-9)
+print('   a wide eye raises the lid by', np.round(O['rise'], 3), 'of its whole way down')
 O['names'] = np.array(['blink', 'lookX', 'lookY'] + names + ['lipMeet%d' % j for j in range(5)]); np.savez_compressed(out, **O); print('%s: %d points, %d triangles, %d shapes, %.1f entries a point, %d corrections; %.2f MB' % (who, n, len(f.T), len(O['names']), tot / n, len(r.cm), os.path.getsize(out) / 1e6))

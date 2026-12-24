@@ -16,8 +16,8 @@ import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
 import { LAUNCH, DIR } from '../../testlib.mjs';
-import { openPlay, steady, HOME, UA } from './states.mjs';
-import { PAGE } from '../../testlib.mjs';
+import { openPlay, steady, HOME } from './states.mjs';
+import { nightMap } from './nightmap.mjs';
 const OUT = process.env.OUT || '/tmp/briefcheck'; fs.mkdirSync(OUT, { recursive: true });
 const touch = (process.env.CTX || 'phone') !== 'desk';
 const SIZES = (process.env.SIZES || (touch ? '384x650,384x704,375x553,320x568,360x640,390x844,740x340' : '1280x720,800x600')).split(',').map(s => s.split('x').map(Number));
@@ -39,29 +39,10 @@ for (const f of files) {
   }
 }
 /* (v33.0, build 131: the night's map, the engine's ninety-ninth seam: a briefing that is a road of rows (main.js evMapLay),
-   episode 5 chapter 5's card at the night's end. Its words from the chapter file as every briefing's are: its six rows laid
-   at their longest (his Hello and its note, the pipes and their note, the fall, the longest answer with the other three
-   locked under it, Cheryl gone home, how he played with a flinch counted), the rank with a best after it) */
-{
-  const src = fs.readFileSync(path.join(chapDir, 'e5', 'e5c5.js'), 'utf8');
-  const w = (k) => { const m = new RegExp('\\b' + k + "\\s*:\\s*('(?:[^'\\\\\\n]|\\\\.)*')").exec(src); return m ? (new Function('return ' + m[1]))() : null; };
-  const herStates = (() => { const m = /herStates\s*:\s*(\[[^\]]*\])/.exec(src); return m ? (new Function('return ' + m[1]))() : []; })();
-  const answers = [...src.matchAll(/\{ k: '([A-D])', text: ('(?:[^'\\\n]|\\.)*')/g)].map(m => (new Function('return ' + m[2]))());
-  const need = ['mapRoom', 'mapDoor', 'mapFall', 'mapAnswer', 'mapHer', 'mapPlayed', 'mapScores', 'mapMoved', 'mapHelloNote', 'pickHello', 'pickQuiet',
-                'pickTruth', 'pickPipes', 'mothPipes', 'mapFell', 'cardHer', 'cardRankBest', 'cardGo'];
-  const W = Object.fromEntries(need.map(k => [k, w(k)]));
-  if (need.every(k => typeof W[k] === 'string') && answers.length === 4 && herStates.length) {
-    const longest = answers.reduce((x, y) => (y.length > x.length ? y : x));
-    const rows = [
-      { what: W.mapRoom, took: W.pickHello, not: W.pickQuiet, note: W.mapHelloNote, good: true },
-      { what: W.mapDoor, took: W.pickPipes, not: W.pickTruth, note: W.mothPipes, good: true },
-      { what: W.mapFall, took: W.mapFell, good: false },
-      { what: W.mapAnswer, took: longest, not: answers.filter(x => x !== longest), good: true },
-      { what: W.mapHer, took: (s => s.charAt(0).toUpperCase() + s.slice(1) + '.')(herStates.reduce((x, y) => (y.length > x.length ? y : x))) },
-      { what: W.mapPlayed, took: W.mapScores.replace('{e}', '5').replace('{q}', '2').replace('{m}', '3').replace('{v}', '2') + ' ' + W.mapMoved.replace('{n}', '2'), good: false }];
-    TEXTS.push({ ch: 'e5c5', key: 'nightMap', text: W.cardRankBest.replace('{r}', 'B').replace('{b}', 'A'), map: rows, go: W.cardGo });
-  } else console.log('the night map: its words were not all found in the chapter file', JSON.stringify(Object.keys(W).filter(k => typeof W[k] !== 'string')), answers.length);
-}
+   episode 5 chapter 5's card at the night's end, its rows at their longest, its words from the chapter file as every
+   briefing's are: tools/hud/nightmap.mjs, which STOPS where a word is not found. Until 24 Dec 2026 the reader was here, named
+   two of the chapter's keys as they had been, printed one line when they were gone and went on without the map) */
+{ const q = nightMap(chapDir); TEXTS.push({ ch: 'e5c5', key: 'nightMap', text: q.text, map: q.map, go: q.go, label: q.label }); }
 const file = path.join(OUT, (touch ? 'phone' : 'desk') + '.jsonl');
 const done = new Set();
 if (fs.existsSync(file)) for (const l of fs.readFileSync(file, 'utf8').split('\n')) { if (!l.trim()) continue; try { const r = JSON.parse(l); done.add(r.ch + '|' + r.key + '|' + r.n); } catch { } }
@@ -70,16 +51,7 @@ const todo = TEXTS.filter(t => !done.has(t.ch + '|' + t.key + '|' + t.n) && (!ON
 console.log(`${TEXTS.length} briefing texts in ${new Set(TEXTS.map(t => t.ch)).size} chapters; ${todo.length} to run, ${done.size} on disk; ${SIZES.length} page sizes each`);
 if (!todo.length) process.exit(0);
 const b = await chromium.launch(LAUNCH), errs = [];
-let p;
-if (process.env.DPR) {
-  const [hw, hh] = touch ? HOME.phone : HOME.desk;
-  const ctx = await b.newContext(touch ? { viewport: { width: hw, height: hh }, deviceScaleFactor: +process.env.DPR, hasTouch: true, isMobile: true, userAgent: UA } : { viewport: { width: hw, height: hh }, deviceScaleFactor: +process.env.DPR });
-  p = await ctx.newPage(); p.on('pageerror', e => errs.push('PAGEERROR ' + e.message)); p.setDefaultTimeout(120000);
-  await p.goto(PAGE + '?ch=chtest', { waitUntil: 'load', timeout: 300000 });
-  await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000 });
-  await p.evaluate(() => document.getElementById('startBtn').click());
-  await p.waitForFunction(() => window.__enc.getState() === 'play', null, { timeout: 300000, polling: 200 });
-} else p = await openPlay(b, touch, errs);
+const p = await openPlay(b, touch, errs, +(process.env.DPR || 1));   // (BARS=<px>: the page a browser with bars leaves, tools/hud/pagebars.mjs)
 await steady(p);
 const run = (js, arg) => p.evaluate(([js, arg]) => { const E = window.__enc, K = E.kit; return (new Function('E', 'K', 'arg', js))(E, K, arg); }, [js, arg]);
 const [w0, h0] = touch ? HOME.phone : HOME.desk;
@@ -88,7 +60,7 @@ for (const t of todo) {
   const one = (async () => {
     await run(`K.abortEvent();`);
     await p.waitForFunction(() => !window.__enc.kit.eventActive(), null, { timeout: 15000, polling: 100 }).catch(() => { });
-    if (t.map) await run(`window.__briefEv = K.event({ kind: 'guard', label: 'THE NIGHT', demo: 'night', brief: arg.text, briefButton: arg.go, map: arg.map });`, t);
+    if (t.map) await run(`window.__briefEv = K.event({ kind: 'guard', label: arg.label, demo: 'night', brief: arg.text, briefButton: arg.go, map: arg.map });`, t);
     else await run(`window.__briefEv = K.event({ kind: 'timed', open: 600, close: 900, label: 'HOW IT IS PLAYED', brief: arg });`, t.text);
     await p.waitForFunction(() => { const e = window.__enc.kitDebug().event || {}; return e.started && e.briefing; }, null, { timeout: 20000, polling: 100 });
     const rec = { ch: t.ch, key: t.key, n: t.n, len: t.text.length, lines: t.text.split('\n').length, sizes: [] };
@@ -100,7 +72,9 @@ for (const t of todo) {
         const keep = panel.style.animation; panel.style.animation = 'none';
         const P = panel.getBoundingClientRect(), B = btn.getBoundingClientRect(), T = pr.getBoundingClientRect(), W = innerWidth, H = innerHeight, r1 = (v) => Math.round(v * 10) / 10;
         const cs = getComputedStyle(panel);
-        const out = { k: window.__enc.hudScale ? window.__enc.hudScale().k : 1, page: [W, H], panel: [r1(P.left), r1(P.top), r1(P.width), r1(P.height)], start: [r1(B.left), r1(B.top), r1(B.width), r1(B.height)],
+        /* (does a window that holds more than it shows SAY SO: the game's own mark, over this window's foot) */
+        const cue = [...document.querySelectorAll('.winCue.on')].map(c => c.getBoundingClientRect()).some(c => Math.abs(c.bottom - Math.min(P.bottom, H)) < 6 && c.left < P.right - 4 && c.right > P.left + 4);
+        const out = { cue, k: window.__enc.hudScale ? window.__enc.hudScale().k : 1, page: [W, H], panel: [r1(P.left), r1(P.top), r1(P.width), r1(P.height)], start: [r1(B.left), r1(B.top), r1(B.width), r1(B.height)],
           words: [r1(T.left), r1(T.top), r1(T.width), r1(T.height)], fs: parseFloat(getComputedStyle(pr).fontSize),
           offTop: r1(Math.max(0, -P.top)), offFoot: r1(Math.max(0, P.bottom - H)), offSide: r1(Math.max(0, -P.left, P.right - W)),
           startOff: r1(Math.max(0, B.bottom - H, -B.top)), startOut: r1(Math.max(0, B.bottom - P.bottom, P.top - B.top)),
@@ -108,7 +82,9 @@ for (const t of todo) {
           wordsOut: r1(Math.max(0, T.bottom - P.bottom, P.top - T.top, T.right - P.right, P.left - T.left)), wordsOverStart: r1(Math.max(0, T.bottom - B.top)) };
         panel.style.animation = keep; return out;
       });
-      m.bad = m.offTop > 0.5 || m.offFoot > 0.5 || m.offSide > 0.5 || m.startOff > 0.5 || m.startOut > 0.5 || m.scrolls || m.wordsOut > 0.5 || m.wordsOverStart > 0.5;
+      m.bad = m.offTop > 0.5 || m.offFoot > 0.5 || m.offSide > 0.5 || m.wordsOverStart > 0.5 || (m.scrolls ? !m.cue : m.startOff > 0.5 || m.startOut > 0.5 || m.wordsOut > 0.5);
+      /* (a window that scrolls and says so is not a fault: START is then reached by scrolling, as in every window (main.js evWinFit);
+         it is counted and listed apart, so a window that begins to scroll is seen the day it does) */
       if (SHOTS && (m.bad || SHOTS_ALL)) { m.shot = `${touch ? 'p' : 'd'}_${t.ch}_${t.key}_${t.n}_${w}x${h}.png`; await p.waitForTimeout(450); await p.screenshot({ path: path.join(OUT, m.shot) }); }
       rec.sizes.push(m);
     }
@@ -127,13 +103,14 @@ await run(`K.abortEvent();`).catch(() => { });
 await p.setViewportSize({ width: w0, height: h0 });
 /* the verdict, read back from what is on disk */
 const rows = fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l));
-let bad = 0;
+let bad = 0, scrolled = 0;
 for (const r of rows) {
+  for (const m of r.sizes) if (!m.bad && m.scrolls) { scrolled++; console.log(`  scrolls, and says so: ${r.ch} ${r.key} on ${m.page[0]}x${m.page[1]}`); }
   if (r.dnf) { console.log(`${r.ch} ${r.key}: did not finish (${r.dnf})`); bad++; continue; }
   for (const m of r.sizes) if (m.bad) { bad++;
     console.log(`${r.ch} ${r.key} (${r.len} letters) on ${m.page[0]}x${m.page[1]}: window ${m.panel[2]}x${m.panel[3]} at y ${m.panel[1]}` + (m.offTop ? `, ${m.offTop}px above the page` : '') + (m.offFoot ? `, ${m.offFoot}px below the page` : '')
       + (m.offSide ? `, ${m.offSide}px past a side` : '') + (m.startOff ? `, START ${m.startOff}px off the page` : '') + (m.startOut ? `, START ${m.startOut}px out of its window` : '') + (m.scrolls ? ', the window holds more than it shows' : '')
       + (m.wordsOut ? `, the words ${m.wordsOut}px out of the window` : '') + (m.wordsOverStart ? `, the words ${m.wordsOverStart}px over START` : '')); }
 }
-console.log(`${rows.length} texts x ${SIZES.length} page sizes read; cases where the window does not fit: ${bad}; page errors: ${errs.length ? errs.join(' | ') : 'none'}`);
-await b.close(); process.exit(0);
+console.log(`${rows.length} texts x ${SIZES.length} page sizes read; cases where the window does not fit: ${bad}; that scroll and say so: ${scrolled}; page errors: ${errs.length ? errs.join(' | ') : 'none'}`);
+await b.close(); process.exit(bad || errs.length ? 1 : 0);     // (24 Dec 2026: it had always said 0, whatever it found)
