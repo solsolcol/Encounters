@@ -1,0 +1,56 @@
+{
+ "id": "24222704-HFARM",
+ "by": "H-FARM",
+ "commit": "f160585c9e008e44d4e3299b1fb128d3b6e6f49f",
+ "jobs": [
+  {
+   "name": "phone 1",
+   "run": "bash farm-with/fm.sh phone 20-26",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "phone 2",
+   "run": "bash farm-with/fm.sh phone 26-32 32-38",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "phone 4",
+   "run": "bash farm-with/fm.sh phone 38-42 42-46 46-50 50-54",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "desk 1",
+   "run": "bash farm-with/fm.sh desk 20-26",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "desk 2",
+   "run": "bash farm-with/fm.sh desk 26-32 32-38",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "desk 4",
+   "run": "bash farm-with/fm.sh desk 38-42 42-46 46-50 50-54",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "full phone",
+   "run": "bash farm-with/fm.sh bigphone 20-23",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "full desk",
+   "run": "bash farm-with/fm.sh bigdesk 20-23",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "24222704-HFARM.patch"
+}

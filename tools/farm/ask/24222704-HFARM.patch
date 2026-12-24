@@ -137,10 +137,10 @@ new file mode 100644
 +        const open = await p.evaluate(async (i) => { const E = window.__enc; let own = await window.__fast(45, () => E.getState() === 'decide' || E.cine.active()); if (E.cine.active()) { E.cine.skip(); own = await window.__fast(45, () => E.getState() === 'decide'); } if (E.getState() !== 'decide') { E.decide(); await window.__fast(1); } if (E.getState() !== 'decide') return 'the question did not open: ' + E.getState(); await window.__fast(2); await window.__landed(); const b = [...document.querySelectorAll('#choices button.choice')][i]; if (!b) return 'no such choice'; b.click(); const ok = await window.__fast(8, () => E.cine.active()); return ok ? (own ? '' : 'opened by hand') : 'its scene did not begin: ' + E.getState(); }, 'ABCD'.indexOf(name[3]));
 +        if (/did not|no such/.test(open)) throw new Error(open); from += open ? ' (' + open + ')' : ''; }
 +      else { const ph = (WAY[key] || {})[name]; from = ph || 'play'; if (ph) await phase(p, ph); const ok = await p.evaluate(async (n) => { const E = window.__enc; if (E.cine.active()) return 'began by itself'; for (let i = 0; i < 40; i++) { if (E.kit.film(n, { layFirst: true, onDone() {} })) return ''; await window.__fast(0.25); if (E.cine.active()) return 'began by itself'; } return 'NO'; }, name); if (ok === 'NO') throw new Error('kit.film refused ' + name + ' in ' + from); if (ok) from += ' (' + ok + ')'; } }
-+    const dur = await p.evaluate((h) => { window.__hand.how = h; window.__hand.said = []; return window.__enc.cine.dur(); }, how), ready = ((Date.now() - t0) / 1000).toFixed(0), sk = await p.evaluate(([a, f, on]) => (a > 0.5 ? window.__rec.skip(a, f, 12) : ((window.__blind = false), null)), [FROM, FPS, BLIND]), at = [], parts = [], smalls = [], N1 = Math.max(1, Math.round(SHOT * FOUT)), sum = { ms: 0, waited: 0, undrawn: 0 }; let over = false, line = Promise.resolve(), left = 0, size = null, shot = 0;
++    const dur = await p.evaluate((h) => { window.__hand.how = h; window.__hand.said = []; return window.__enc.cine.dur(); }, how), ready = ((Date.now() - t0) / 1000).toFixed(0), sk = await p.evaluate(([a, f, on]) => (a > 0.5 ? window.__rec.skip(a, f, 12) : ((window.__blind = false), null)), [FROM, FPS, BLIND]), at = [], parts = [], smalls = [], N1 = Math.max(1, Math.round(SHOT * FOUT)), sum = { ms: 0, waited: 0, undrawn: 0 }; let over = false, line = Promise.resolve(), left = 0, size = null, shot = 0; log(key, name, SCR, 'STANDS READY after', ready, 's' + (sk ? ', blind to ' + sk.t.toFixed(1) + ' s of it: ' + sk.n + ' steps, ' + (sk.blind / Math.max(1, sk.n)).toFixed(0) + ' ms each; the settling pictures ' + (sk.settle / 12).toFixed(0) + ' ms each' : ''));
 +    const picture = async () => { const s = at.length ? at[at.length - 1] : 0; await p.screenshot({ path: path.join(dir, 'page', name + '-' + SCR + '-' + (over ? 'z-after' : s.toFixed(1).padStart(5, '0')) + '.jpg'), type: 'jpeg', quality: 86, scale: 'device', animations: 'allow', caret: 'initial', timeout: 30000 }); shot++; };      // (the last one: what the film hands over to)
 +    while (!over && at.length < MAX * FPS && !(at.length > 60 * FPS && at[at.length - 1] - at[at.length - 60 * FPS] < 0.01)) { const had = new Set(big(PROF)), id = SEQ++; let n = 0; await p.evaluate(n => window.__rec.open(n), 'any-' + id + '.raw');
-+      for (let k = 0; k < 3 && !over; k++) { const r = await p.evaluate(([n, f, e, u]) => window.__rec.go(n, f, e, u), [N1, FPS, EVERY, TO]); n += r.n; at.push(...r.t); over = r.over; size = [r.W, r.H]; for (const x in sum) sum[x] += r[x]; if (r.n) await picture(); }
++      for (let k = 0; k < 3 && !over; k++) { const r = await p.evaluate(([n, f, e, u]) => window.__rec.go(n, f, e, u), [N1, FPS, EVERY, TO]); n += r.n; at.push(...r.t); over = r.over; size = [r.W, r.H]; if (r.n) log(key, name, SCR, 'to', r.t[r.t.length - 1].toFixed(1), 's:', r.n, 'pictures of', size.join('x') + ',', (r.ms / r.n).toFixed(0), 'ms each'); for (const x in sum) sum[x] += r[x]; if (r.n) await picture(); }
 +      await p.evaluate(() => window.__rec.close()); if (!n) break; const raw = big(PROF).find(x => !had.has(x)); if (!raw || fs.statSync(raw).size !== n * size[0] * size[1] * 3 / 2) throw new Error('the pictures are not whole: ' + raw);
 +      const q = path.join(PARTS, id + '.mp4'), s = path.join(PARTS, id + '-s.mp4'); parts.push([q, n]); smalls.push([s, n]); left++; const vf = OUTW ? '[0:v]split=2[v][b];[b]scale=' + OUTW + ':-2:flags=area[s]' : '[0:v]null[v]';
 +      line = line.then(() => run(['-f', 'rawvideo', '-pix_fmt', 'yuv420p', '-s', size[0] + 'x' + size[1], '-r', String(FOUT), '-i', raw, '-filter_complex', vf, '-map', '[v]', ...code(24), '-g', '60', '-video_track_timescale', '15360', q, ...(OUTW ? ['-map', '[s]', ...code(29), '-g', '60', '-video_track_timescale', '15360', s] : [])])).then(() => { fs.rmSync(raw, { force: true }); left--; }); line.catch(() => {}); if (left > 3) await line; }
@@ -175,19 +175,21 @@ new file mode 100644
 +async function one(key, name) { if (name === 'play') return stills(key); if (fs.existsSync(path.join(OUT, key, name + '-' + SCR + '.json'))) return log(key, name, 'is there already'); let hung = null, late = false; await Promise.race([film(key, name), new Promise(r => { hung = setTimeout(() => { late = true; r(); }, 600000); })]); clearTimeout(hung); if (late) { log(key, name, 'DID NOT FINISH: ten minutes'); fs.writeFileSync(path.join(OUT, key, name + '-' + SCR + '.bad'), 'ten minutes\n'); await drop(); } }
 +for (let q; (q = NEXT());) { const [key, name] = q.split(':'); for (const n of name === '*' ? all(key) : [name]) { await one(key, n); if (LIST && fs.existsSync(LIST + '.halt')) break; } await drop(); }
 +await ctx.close().catch(() => {}); log('ALL DONE'); process.exit(0);
+diff --git a/farm-with/encoder.sh b/farm-with/encoder.sh
+new file mode 100644
+--- /dev/null
++++ b/farm-with/encoder.sh
+@@ -0,0 +1,2 @@
++# encoder.sh · GitHub's machines have no ffmpeg (24 Dec 2026: 443 seconds of drawing lost for want of it): one ready-made file from pip, 30 MB, 4 seconds, with x264. Sourced: `. farm-with/encoder.sh`
++command -v ffmpeg > /dev/null || { D=${RUNNER_TEMP:-/tmp}/ff; mkdir -p "$D/bin" && (cd "$D" && for i in 1 2 3; do python3 -m pip download -q --no-deps --only-binary=:all: imageio-ffmpeg==0.6.0 -d . > pip.txt 2>&1 && break; sleep 3; done; python3 -m zipfile -e imageio_ffmpeg*.whl x && cp x/imageio_ffmpeg/binaries/ffmpeg-linux* bin/ffmpeg && chmod +x bin/ffmpeg); export PATH=$D/bin:$PATH; }; ffmpeg -version 2> /dev/null | head -1 | cut -c1-60
 diff --git a/farm-with/fm.sh b/farm-with/fm.sh
 new file mode 100644
 --- /dev/null
 +++ b/farm-with/fm.sh
-@@ -0,0 +1,11 @@
+@@ -0,0 +1,6 @@
 +#!/bin/bash
-+# what a picture costs on one of these machines: fm.sh <name of the setting>
-+O=$FARM_OUT/film; mkdir -p $O; export OUTW=0 BLIND=1 SHOT=3 EVERY=2
-+one() { FROM=$1 TO=$2 PART=$3 node farm-with/filmpart.mjs $O e5c4:fence 2>&1 | grep -v "ALL DONE" | cut -c1-900; }      # (from, to, part)
-+small() { export DPR=1.0052; unset DESK; }; desk() { export DESK=1 DPR=0.5; }; bigp() { export DPR=2; unset DESK; }; bigd() { export DESK=1 DPR=1; }
-+case $1 in
-+ phone) small; echo "== phone 392x848, one page"; one 20 26 s1; echo "== two pages"; one 26 32 t1 & one 32 38 t2 & wait; echo "== four pages"; one 38 42 u1 & one 42 46 u2 & one 46 50 u3 & one 50 54 u4 & wait;;
-+ desk) desk; echo "== desktop 640x360, one page"; one 20 26 s1; echo "== two pages"; one 26 32 t1 & one 32 38 t2 & wait; echo "== four pages"; one 38 42 u1 & one 42 46 u2 & one 46 50 u3 & one 50 54 u4 & wait;;
-+ full) bigp; echo "== phone 780x1688, one page"; one 20 24 f1; bigd; echo "== desktop 1280x720, one page"; one 20 24 f1;;
-+esac
-+free -g | sed -n 2p; ls -la $O/e5c4 | awk '{print $5,$9}'
++# what a picture costs on one of these machines: fm.sh <screen: phone, desk, bigphone, bigdesk> <piece from-to ...>, all the pieces side by side
++. farm-with/encoder.sh; s=$1; shift; O=$FARM_OUT/film; mkdir -p $O; export OUTW=0 BLIND=1 SHOT=3 EVERY=2; T0=$(date +%s)
++case $s in phone) export DPR=1.0052;; desk) export DESK=1 DPR=0.5;; bigphone) export DPR=2;; bigdesk) export DESK=1 DPR=1;; esac
++n=0; for x in "$@"; do n=$((n+1)); (FROM=${x%-*} TO=${x#*-} PART=$n node farm-with/filmpart.mjs $O e5c4:fence 2>&1 | grep -v "ALL DONE" | cut -c1-700) & done; wait
++echo "== $# pages side by side, $s: $(( $(date +%s) - T0 )) s"; free -g | sed -n 2p; ls -la $O/e5c4 | awk '{print $5,$9}' | grep "\."
