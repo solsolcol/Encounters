@@ -1,0 +1,14 @@
+{
+ "id": "24233513-PLANA",
+ "by": "PLAN-A",
+ "commit": "59655f9ecc1936b3492800b8833e99378c74c2f1",
+ "jobs": [
+  {
+   "name": "fixture",
+   "run": "node runtests.mjs fixture",
+   "mins": 120,
+   "want": "build browser"
+  }
+ ],
+ "patch": "24233513-PLANA.patch"
+}
