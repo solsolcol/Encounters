@@ -226,6 +226,7 @@ A = {
  220: [('Every merge made before that check, gone back over: anything lost put back', 'open', '')],
  221: [('How the rented machine is used and what makes it faster: told, and done', 'said', '')],
  222: [('The lightest and fastest tool for running the game on the card: timed, and the fastest used', 'open', '')],
+ 223: [('The lean browsers on GitHub searched, tested on the card, the fastest used', 'open', '')],
 }
 LEFT = [("The bodies moving with their voices, from the same recorded people as the faces", "being made now", 'open'),
         ("Real room light on the people in the taxi, the lift, rooms 1203 and 1205 and the morning; true reflections; a soft shadow on the floor under each of them", "being made now", 'open'),

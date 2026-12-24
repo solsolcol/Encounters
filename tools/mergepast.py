@@ -43,7 +43,7 @@ def main():
         for k, ns in d.items(): print(f'    {k}: {", ".join(ns[:40])}' + (f' ... ({len(ns)})' if len(ns) > 40 else ''))
     print(f'\n{len(gone)} names gone since {ref}')
 def patches(folder):
-    tree = {}; src = glob.glob(R + '/src/**/*.*', recursive=True) + glob.glob(R + '/masters/v33.0/**/*.js', recursive=True) + glob.glob(R + '/masters/v3[34].0/**/*.*', recursive=True) + glob.glob(R + '/tools/**/*.*', recursive=True) + [R + '/' + f for f in ('build.py', 'shell.html', 'fixturetest.mjs', 'chaptertest.mjs')]; norm = lambda s: re.sub(r'\s+', ' ', s).strip(); have = set()
+    tree = {}; src = glob.glob(R + '/src/**/*.*', recursive=True) + glob.glob(R + '/masters/v33.0/**/*.js', recursive=True) + glob.glob(R + '/masters/v3[34].0/**/*.*', recursive=True) + glob.glob(R + '/tools/**/*.*', recursive=True) + [f for f in glob.glob(R + '/*.*') if not f.endswith(('hellnote.html', 'wrapped.html', 'bundle.js'))] + glob.glob(R + '/docs/**/*.md', recursive=True); norm = lambda s: re.sub(r'\s+', ' ', s).strip(); have = set()
     for f in set(src):
         if os.path.getsize(f) < 6e6 and re.search(r'\.(m?js|py|sh|json|html|md|css)$', f):
             for l in open(f, encoding='utf-8', errors='replace'): have.add(norm(l))

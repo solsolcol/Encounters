@@ -19,7 +19,7 @@ passed() { # the build in /root/dist is one whose films passed the motion check 
   [ "$(curl -s -o /dev/null -w '%{http_code}' https://masterz-encounters-game.netlify.app/assets/$(basename $c))" = 200 ]; }
 ready() { # the build that passed, kept; the project's tests beside it, with the one package they want that the project does not carry
   [ -f $O/ready ] && return 0
-  if ! passed; then n=$(( $(cat $O/waits 2>/dev/null || echo 0) + 1 )); echo $n > $O/waits; [ $n -gt 120 ] && { say "no build has passed in all this time: given up"; return 1; }; sleep 15; later $J 5$(( $(printf '%d' "'$J") - 97 ))-owed-$J.sh; say "no passed build yet ($n): waiting its turn again"; return 1; fi
+  if ! passed; then (nohup bash $K/owed.sh watch > $O/watch.txt 2>&1 &); say "no passed build yet: out of the queue until there is one"; return 1; fi
   rm -rf $D $P; cp -al /root/dist $D; mkdir -p $P $O/node_modules; tar cf - -C /root/enc --exclude=./.git --exclude=./node_modules --exclude=./assets --exclude=./dist --exclude=./masters . | tar xf - -C $P; ln -sfn /root/enc/node_modules $P/node_modules; mkdir -p $P/tools/gpu; cp $K/*.mjs $P/tools/gpu/
   (cd $O && npm i --no-save --no-audit --no-fund --ignore-scripts --prefix $O sharp@0.35.5 > $O/npm.txt 2>&1); [ -d $O/node_modules/sharp ] || say "SHARP DID NOT COME: $(tail -n 2 $O/npm.txt | cut -c1-200)"
   (cd $P && node tools/gpu/owedpatch.mjs night tools/probes/e5c5whole.mjs tools/probes/e5c5whole-owed.mjs && node tools/gpu/owedpatch.mjs hud hudtest.mjs hudtest-owed.mjs) || return 1
@@ -29,6 +29,7 @@ night() { # <folder> <ending> <first choice> <second> <glimpses>
 VW=""; for s in 23 43 63 83 103 123 143 163 183 203 223 243 263 283; do for d in f:0 l:-90 b:180 r:90; do VW="$VW,s$(printf %03d $s)$(case ${d%%:*} in f) echo 1ahead;; b) echo 2back;; l) echo 3left;; r) echo 4right;; esac):$s:0:${d##*:}:2"; done; done; VW=${VW#,}
 W1=ch3,e2c1,e2c2,e2c3,e2c4,e2c5; W2=e3c1,e3c2,e3c3,e3c4,e3c5,e4c1,e4c2,e4c3,e4c4,e4c5,e5c1,e5c2,e5c3,e5c4,e5c5
 case $J in
+watch) exec 9> $O/watch.lock; flock -n 9 || exit 0; rm -f /root/jobs/5[0-4]-owed-?.sh; echo "waiting $(date -u +%H:%M:%S)"; until passed; do sleep 10; done; echo "a build has passed $(date -u +%H:%M:%S)"; bash $K/owed.sh put;;   # (outside the queue, so that nothing waits behind a wait)
 put) mkdir -p /root/jobs; for j in a b c d e; do later $j 5$(( $(printf '%d' "'$j") - 97 ))-owed-$j.sh; done; ls /root/jobs;;
 a) ready || exit 0; rm -rf $R $N; mkdir -p $R $N; cp $O/build.txt $R/; touch $N/hold; night c C 1 0 1; night d D 1 1 ""; night b B 0 1 1; cd $P
    if [ -f $O/again ]; then until [ $(ls $N/*/at 2>/dev/null | wc -l) = 3 ] || past 540 || ! pgrep -f e5c5whole-owed > /dev/null; do sleep 2; done; say "the nights once more, at the question"; exit 0; fi
