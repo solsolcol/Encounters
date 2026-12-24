@@ -72,7 +72,7 @@ def gazes(r):                                                    # [(from, to, t
     G=30*np.stack([.5*(r.g('eyeLookOutLeft')+r.g('eyeLookInRight')-r.g('eyeLookInLeft')-r.g('eyeLookOutRight')),.5*(r.g('eyeLookUpLeft')+r.g('eyeLookUpRight')-r.g('eyeLookDownLeft')-r.g('eyeLookDownRight'))],1); bad=np.zeros(len(G),bool)
     for e in r.ev: bad[max(0,int((e[0]-e[2]-.05)*60)):int((e[0]+e[3]+.08)*60)]=True
     T=np.arange(len(G)); G=np.stack([np.interp(T,T[~bad],G[~bad,c]) for c in(0,1)],1); G=np.stack([median_filter(G[:,c],9) for c in(0,1)],1)
-    if r.H is not None: G[:,0]+=r.H[:,1]-np.median(r.H[:,1]); G[:,1]-=r.H[:,0]-np.median(r.H[:,0])
+    if r.H is not None: G[:,0]+=r.H[:,1]+r.C[:,1]-np.median(r.H[:,1]+r.C[:,1]); G[:,1]-=r.H[:,0]+r.C[:,0]-np.median(r.H[:,0]+r.C[:,0])
     M=np.stack([median_filter(G[::10,c],121,mode='nearest') for c in(0,1)],1); M=np.stack([np.interp(T,T[::10],M[:,c]) for c in(0,1)],1); D=G-M; far=np.hypot(D[:,0],D[:,1]*1.2)>6; o=[]
     for a,e in closed(far,12):
         if o and a/60-o[-1][1]<.3: o[-1]=[o[-1][0],e/60,*np.median(D[int(o[-1][0]*60):e],0)]
@@ -91,7 +91,7 @@ def movement(who,b,dur,pre=.7,post=1.0,hz=30,hk=1.0):                   # their 
         if a>u[0] and e<u[-1]:
             p,q=float(np.interp(a,u,t)),float(np.interp(e,u,t))
             if not gl or p-gl[-1][0]>1.6: gl.append((p,min(q,p+1.8),x,y))
-    return dict(t=t,X=X,blink=bl,H=H,src=u,rec=b['rec'],glance=gl)
+    return dict(t=t,X=X,blink=bl,H=H,src=u,rec=b['rec'],glance=gl,flip=False)
 st=lambda x:np.where(x<=0,0,np.where(x>=1,1,x*x*x*(x*(x*6-15)+10)))
 def words(k):
     P=M.ROWS[k]['say']['p']; return [(p['t'],P[i+1]['t'] if i+1<len(P) else p['t']+.3,p['word']) for i,p in enumerate(P)]

@@ -24,6 +24,10 @@ def eul(E):                                                     # (n,3) x y z in
     return X@Y@Q
 def ang(R):                                                     # as pitch (down +), yaw (to their left +), roll: the engine's own order, turn then nod then tilt
     p=np.arcsin(np.clip(-R[:,1,2],-1,1)); y=np.arctan2(R[:,0,2],R[:,2,2]); r=np.arctan2(R[:,1,0],R[:,1,1]); return np.degrees(np.stack([p,y,r],1))
+CLOCK=json.load(open(HERE+'/out/clock.json')) if os.path.exists(HERE+'/out/clock.json') else {}
+def clock(n,live,whole):                                         # [frames a second, how far the face runs behind the body, s]
+    if n in CLOCK: return CLOCK[n]
+    p='_'.join(n.split('_')[:2]); q=[v[1] for k,v in CLOCK.items() if k.startswith(p)]; return [60 if live<.6*whole else 120, float(np.median(q)) if q else 1.0]
 class Rec:
     def __init__(s,f):
         s.f=f; s.n=os.path.basename(f)[:-4]; D=np.load(f); s.names=[str(x) for x in D['names']]; s.W=D['w'].astype(np.float32)/65535; s.t=D['t'].astype(np.float64); s.lo=D['lo'].astype(np.float32); s.f0=D['f0'].astype(np.float32); s.vo=D['vo'].astype(np.float32); g=json.loads(str(D['words'])); s.words=[tuple(x) for x in g.get('words',[])]; s.phones=[tuple(x) for x in g.get('phones',[])]
@@ -31,7 +35,14 @@ class Rec:
         j=np.clip(np.searchsorted(s.t,s.T),0,len(s.t)-1); s.W=s.W[j]
         s.H=None
         if len(D['h'])>100 and D['ft']>0:
-            H=D['h'].astype(np.float64); ft=float(D['ft']); q=np.clip((s.T/ft).astype(int),0,len(H)-1); R=eul(H[:,18:21])@eul(H[:,21:24])@eul(H[:,24:27]); s.H=ang(R)[q]; s.C=ang(eul(H[:,3:6])@eul(H[:,6:9])@eul(H[:,9:12])@eul(H[:,12:15])@eul(H[:,15:18]))[q]      # the head on the chest; the chest in the room
+            # THE BODY OF THE SAME MOMENT. The body's file does not run on the face's clock: its frames a second are not always what its header says (three of Reamey's: 60, where it says 24), and the face comes 0.0 to 1.4 s behind it, a recording at a time (body/clock8.py, by how the eyes hold the room while the head turns: one sharp meeting in every file);
+            # and the two are each other's mirror (all three performers: the eyes go to the side the head then comes FROM). So the body is read at its own rate, that much earlier, its left and right changed over (24 Dec 2026: until then every head's turn was a second early, and Reamey's long talks two and a half times too slow)
+            H=D['h'].astype(np.float64); live=int(np.flatnonzero(np.abs(np.diff(H,axis=0)).max(1)>0)[-1])+2; H=H[:live]; fps,lag=clock(s.n,live,len(D['h'])); x=np.clip((s.T-lag)*fps,0,len(H)-1.001); i=x.astype(int); k=(x-i)[:,None]; at=lambda A:A[i]*(1-k)+A[i+1]*k; un=lambda A:np.degrees(np.unwrap(np.radians(A),axis=0))
+            m=np.array([1.,-1.,-1.]); s.H=at(un(ang(eul(H[:,18:21])@eul(H[:,21:24])@eul(H[:,24:27]))))*m; s.C=at(un(ang(eul(H[:,3:6])@eul(H[:,6:9])@eul(H[:,9:12])@eul(H[:,12:15])@eul(H[:,15:18]))))*m      # the head on the chest; the chest in the room
+            hy=np.radians(gaussian_filter1d(un(ang(eul(H[:,3:6])))[:,1],fps*.5)); s.P=at(np.stack([H[:,0]*np.cos(hy)-H[:,2]*np.sin(hy),H[:,1],H[:,0]*np.sin(hy)+H[:,2]*np.cos(hy)],1))*[-1.,1.,1.]      # the hips, cm: to their left, up, forward
+            g=HERE+'/out/sh/'+s.n+'.npz'; s.S=None
+            if os.path.exists(g):                                # the two collar bones' rise, degrees: (their left, their right)
+                Q=np.load(g)['s'].astype(np.float64)[:live]; up=lambda e,d:np.degrees(np.arcsin(np.clip((eul(e)@np.array([d,0.,0.]))[:,1],-1,1))); s.S=at(np.stack([up(Q[:,:3],-1.),up(Q[:,3:],1.)],1))
         s.talk=np.zeros(len(s.T),bool)
         for a,b,c in s.words:
             if c.strip(): s.talk[int(a*60):int(b*60)+1]=True

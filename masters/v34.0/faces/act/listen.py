@@ -28,7 +28,7 @@ def cand(who,dur,step=.4):
     return o
 def stretch(who,b,dur,flip,pre=.4,post=.7):
     m=dict(rec=b[0],flow=(b[1]+np.arange(0,dur+1/30,1/30)*b[2]).tolist()); tk=movement(who,m,dur,pre,post)
-    if flip: X=tk['X']; tk['X']={a:X[MIR(a)] if MIR(a) in X else X[a] for a in X}; tk['H']=tk['H']*[1,-1,-1]; tk['glance']=[(p,q,-x,y) for p,q,x,y in tk['glance']]
+    if flip: X=tk['X']; tk['X']={a:X[MIR(a)] if MIR(a) in X else X[a] for a in X}; tk['H']=tk['H']*[1,-1,-1]; tk['flip']=True
     return tk
 def hear(k,who,used,glad):                                       # the best listening for one line
     dur=float(M.ROWS[k]['w'].__len__()/M.ROWS[k]['rate']) if k in M.ROWS else 3.0; P=M.ROWS[k]['say']['p']; st_=[p['t'] for p in P if p['stress']==1]; end=P[-1]['t'] if P else dur; C=cand(who,dur)

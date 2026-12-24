@@ -547,6 +547,7 @@
         root: (() => { const h = B.find(b => /hips$/i.test(b.name)), r = h && h.parent && h.parent.parent; return r && r !== P.group ? r : null; })(), rS: new THREE.Vector3(), rD: new THREE.Vector3(), rO: new THREE.Vector3() };
     }
     function blendBack(P) {
+      if (P && P.trunk) FC55.bodyBack(P);      // (the body of a line's own moment, src/faces/body.mjs: laid last of all with the face, so off before anything else)
       const E = P && P.eb; if (!E || !E.on) { feetBack(P); return; } lookBack(P);
       for (let i = 0; i < E.B.length; i++) E.B[i].quaternion.copy(E.S[i]);
       if (E.hips) E.hips.position.copy(E.hS); if (E.root) E.root.position.copy(E.rS); P.group.position.copy(E.gS); P.group.rotation.y = E.yS; E.on = false; feetBack(P);
