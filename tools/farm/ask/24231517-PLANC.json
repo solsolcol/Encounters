@@ -1,0 +1,27 @@
+{
+ "id": "24231517-PLANC",
+ "by": "PLAN-C",
+ "commit": "5c28a0494da8b987c7c3ca034c7dcc90d878d2ce",
+ "most": 18,
+ "jobs": [
+  {
+   "name": "ch5 as it is, phone 1",
+   "run": "bash farm-with/filmjob.sh ch5 phone 2 endA=15-36#1 endD=1-45#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "ch5 as it is, desk 1",
+   "run": "bash farm-with/filmjob.sh ch5 desk 2 endA=15-36#1 endD=1-23#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "ch5 as it is, desk 2",
+   "run": "bash farm-with/filmjob.sh ch5 desk 2 endD=23-45#2",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "24231517-PLANC.patch"
+}
