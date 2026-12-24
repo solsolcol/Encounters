@@ -2289,7 +2289,7 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
    `__enc.sndAsked` says whether each sound asked for could be heard); a quick moment's "Got it" and "Too late" never once drawn since 152 (R99); Cheryl gone from her room after a vision; the finale
    not loading on a phone without canvas roundRect (every new canvas call is guarded: Safari before 16, Samsung Internet before 18); a desktop stuck after "Step back". THE FACE STANDARD (R166:
    docs/FACE-STANDARD.md; the night clerk's face made by it, nobody excused). THE REAL LIGHT in the two ninth-floor bedrooms (b_world.js RLP, RLPLACE; masters/v33.0/light); the lobby, the corridors and
-   1203 looked worse with it and keep theirs. The hundred-and-ninth seam, `introBeds` (an opening's own loops unpacked before it begins: R109's last lead).
+   1203 looked worse with it (the lobby and the corridors have it since build 176, in their own white). The hundred-and-ninth seam, `introBeds` (an opening's own loops unpacked before it begins: R109's last lead).
    Build 171 (24 Dec 2026, R171; LIVE, deploy 6b2c923da9ba9908b7f6c413, and it carries 170 and 169; snapshot /home/user/e55-s171e, chapter sha1 9f5f4d4cb446): the whole night played by real taps and read picture by picture: the ring at her
    fall on her arm and in the picture on every screen (R87, called done in 153 and not so), her mouth open as she shrieks, a quick moment's mark and words whole on any page and the film look's glow without its red blotches (engine), her
    face above the question on a short page, the answers of a choice solid.
@@ -2304,6 +2304,8 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
    Build 174 (24 Dec 2026, R179; LIVE, deploy 6b2cebf57dc52f69f43b1ef0): Zavier's brows two again, plain skin between.
    Build 175 (24 Dec 2026, R180; LIVE, deploy 6b2d10429c33158d26d69ce6; snapshot /home/user/e55-s175b, chapter sha1 33e4fd7f98dd): THE FINALE'S FACES A SECOND TIME, judged by what each face is TAKEN FOR and not by its millimetres alone: every head its own recipe of every feeling, another for the brows while the mouth
    talks, a real person's listening face under whoever is silent, lines, blood and wet lids on the skin, the heads cleaned, 110 lines acted again. docs/V34.0-FACES-PLAN.md section 8.3 (what was wrong, thirteen points), docs/FACE-STANDARD.md section 5 (what every new person gets, in order). The other chapters' faces come after his word on these.
+   Build 176 (24 Dec 2026, R181's list; LIVE, deploy 6b2d20aa73da7b188e1b8325; snapshot /home/user/e55-s176a, chapter sha1 c0f78c4c1c43): the real light in the two corridors and the lobby, each place in its own white (b_world.js RLW; 1203 and 1205 keep their blue, judged twice);
+   Cheryl's face in her fall; a tapped item's words in the bag on a phone turned sideways.
    STILL OWED: his word on the opening's stutter (R109: his phone, or its ?diag). SEASON 2: "Not yet", his tap of 24 Dec 2026 (R183): never raised again until he does (its plan: docs/V34.0-SEASON2-PLAN.md).
   HIS ASKS OF THREE DAYS, EACH WITH ITS STATE: docs/V33.0-E5C5-ASKS.md and his
    page https://claude.ai/artifact/GvGJDFm1WfqdpoXTfJuq9e, both written by masters/v33.0/asks/asks.py (a new message is a row there too).

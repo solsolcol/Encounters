@@ -30,7 +30,7 @@ A = {
  31: [('Spirit Vision music and sounds back in the tree chapter', 'live', '128'), ('Every other chapter checked and completed', 'live', '128'), ('Why it broke again', 'said', '')],
  32: [('A full review against Until Dawn', 'said', '23 upgrades put to you')],
  33: [('The film look, light and shadow in every room, people lit like film', 'live', '129 to 131'), ('The street alive', 'live', '168: cars, signs, people, stalls, a bus, tuk-tuks, sellers, riders and moving motorbikes'), ('The thing in the glass, the climax\'s camera', 'live', '130'), ('The game on the mirror, DON\'T MOVE by the phone, the room reacting, slow quick-moments', 'live', '131'),
-      ('The moth, the decision as a scene, the night\'s map', 'live', '131'), ('The main theme, music that follows the danger, sound in the room', 'live', '132'), ('Faces that act', 'live', 'all three, by the expression engine since 173; more expressive still: R180'), ('Real light in every room', 'open', 'the two bedrooms have it (170); in the lobby, the corridors and room 1203 it looked worse when I tried it, so they keep the older painted light'), ('The season\'s close', 'live', '132')],
+      ('The moth, the decision as a scene, the night\'s map', 'live', '131'), ('The main theme, music that follows the danger, sound in the room', 'live', '132'), ('Faces that act', 'live', 'all three, by the expression engine since 173; more expressive still: R180'), ('Real light in every room', 'live', 'the two bedrooms since 170, the lobby and both corridors since 176; room 1203 looks better with the blue light it had, tried twice'), ('The season\'s close', 'live', '132')],
  34: [('Why the decision was see-through', 'said', '')],
  35: [('Your pick: solid dark behind the words', 'live', '133')],
  36: [('Blur by distance, natural', 'live', '134')],
@@ -189,7 +189,6 @@ A = {
  183: [('Season 2: not yet', 'rule', 'the faces and everything else first; I will not bring it up again until you do')],
 }
 LEFT = [("Moving faces in the other chapters", "paused at your word until the finale’s are right (build 175 is live for you to look at). Darren nearly ready; Ryan and Auntie Lily have their new heads; Desmond is held up by his glasses; nobody else begun", 'open'),
-        ("Real light in the lobby, the corridors and room 1203", "part of the upgrades you said yes to: I tried it, it looked worse, so they keep the older painted light; only the two bedrooms have the real one", 'open'),
         ("The whole night played right through by real taps, to endings B, C and D", "ending A done; the other three are being played now", 'open'),
         ("The opening’s pause and stutter", "five fixes are in; I cannot make it happen here, so only your phone can say", 'you'),
         ("DON’T MOVE by holding the phone itself still", "live since 131, never tried on a real phone: nothing here has that sensor", 'you'),
