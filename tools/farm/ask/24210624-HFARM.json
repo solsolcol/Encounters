@@ -1,0 +1,14 @@
+{
+ "id": "24210624-HFARM",
+ "by": "H-FARM",
+ "commit": "d903469bfa0b4a9d827407f0bcdffbe364930eb1",
+ "jobs": [
+  {
+   "name": "three ways of drawing",
+   "run": "bash farm-with/gl.sh",
+   "mins": 45,
+   "want": "build browser"
+  }
+ ],
+ "patch": "24210624-HFARM.patch"
+}
