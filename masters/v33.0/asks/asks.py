@@ -177,6 +177,9 @@ A = {
  171: [('Build 171 on the live site', 'live', 'since 24 Dec, 11:32 your time; every file on the site checked the same'), ('A checked build goes live by itself from now on, never asked', 'rule', '')],
  172: [('What else is waiting on you?', 'said', 'answered 24 Dec')],
  173: [('The bridge into season 2: liked', 'open', 'it goes into the game once its pictures are chosen again'), ('Each chapter\'s picture in it its most memorable moment', 'open', 'the nine Prai: the fight; the wheelchair one stays'), ('What is on the phone at its end, plain to anyone', 'open', '')],
+ 174: [('Not the peak of every chapter by rule', 'open', 'each chapter thought about by itself')],
+ 175: [('His anger at it', 'said', '')],
+ 176: [('The most memorable scene, not just the peak', 'open', 'what a player would tell a friend about each chapter')],
 }
 LEFT = [('The faces far more expressive, in every chapter', 'the engine, the voices\' lips and the acting notes for the whole finale are made as a trial; next, one line shown to you four ways, to pick from', 'open'),
         ('The bridge into season 2', 'built and switched off: your yes', 'you'), ('Season 2', 'your answers on its first episode', 'you'), ('The opening\'s pause and stutter', 'one more cause found and taken out in 171: your word on your phone', 'you')]
