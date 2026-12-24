@@ -2147,6 +2147,20 @@ bc0b4b5e3af436d960cd6777ae6fd0945fdd5c9572c5fc0b0546ad4cc50911ff  masters/v29.0/
 fd1f7c8c737f3db5b99239b9fbedad17fdc8aa8fe8749e2448453b3da52885fa  masters/v29.0/src/props/thumb-takeaway-left.png
 5435cd994ead8091efe8f843974955545396b01dd07409e3f86ad94575d01a4d  masters/v29.0/src/props/thumb-takeaway-right.png
 9235687cc48cc7e466189e118d27e138e0c54427e2cf72e36a3c91af97644f35  masters/v29.0/src/sky/table_mountain_2_puresky_4k.hdr
+e91acdac33d5a2cb8ba9e52a8525a57c66af91b9d7d57cc00d71a11856076576  masters/v29.1/src/icons/iconphrangan-a.png
+ffeef639f43bf40b41979e0fd6dafd389ea265f0da2097221357f27210a188a7  masters/v29.1/src/icons/iconphrangan-b.png
+d1e59ed583dc488dab4d20529f301dd6f70c27ccafadfe7cda7a0d17af08f717  masters/v29.1/src/props/jobs.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  masters/v29.1/src/props/jobs.json.lock
+7595508883925882adced7077283a25ee599d1fb017936599f2d718c8e496bb9  masters/v29.1/src/props/original-phrangan.glb
+d5bc36a471b86a2c6a8ed139e9c5c3d24f01e6949c9460f9c3e219bc296b2938  masters/v29.1/src/props/phrangan/ref_a.png
+aeeac07659aee88d1d4e49d51f2b2e008da32fdcb4eea9208c442eafa27025a5  masters/v29.1/src/props/phrangan/ref_b.png
+2201be42ce82b192a741bfaae5c374bb8f67582bfad62b99872d6176091a41ee  masters/v29.1/src/props/phrangan/ref_c.png
+3ed1bf13bf519f13a18cb1dcda58295f7c23c21d7d057585d6fd1f47f64abad1  masters/v29.1/src/props/phrangan/ref_d.png
+17cf4260786ab0793ecd36148d1f001a984771c7c120e0d1f76204b002b450d6  masters/v29.1/src/props/remeshed-phrangan-50000.glb
+bc3be6e43ab2266c452cae4417fd9f478971978f4f24652b08ae48ef72634d7a  masters/v29.1/src/props/thumb-phrangan-back.png
+55c720ee590c162564625fa4a13c80c28b28b4bc73261b060d30dcdeea4b2053  masters/v29.1/src/props/thumb-phrangan-front.png
+407446ca37744c7ab7859ef8795e6e0ffae6faa4a9605f47f4c5bf2a62a45980  masters/v29.1/src/props/thumb-phrangan-left.png
+628562e909a80d64dd7b66b530ee43ba0a7eeb26e8af5d83498cd0770396be6d  masters/v29.1/src/props/thumb-phrangan-right.png
 2c4e963704809ac5e4fa39f1b45dab3ce1e8e5573ba2967e5937b52e5a627366  masters/v30.0/src/jobs.json
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  masters/v30.0/src/jobs.json.lock
 e5b2396cacb3bf54f34aa5b90b0d4c656bd63050fb88cde449b7772e9311604a  masters/v30.0/src/people/bodies.log
@@ -3212,7 +3226,7 @@ f765c5349ab64edb2d944ac20c4a09dcc85d5036d509536646cfbd44e1ca4418  masters/v33.0/
 65189885eeeb17c22c9d3626487b3595723edc851fcc5065a1be9e74f663afd6  masters/v33.0/src/bridge-s2/takes/thru-b.mp3
 0a19b273a8bebc786364bc7d5c7edfdf975ea045e40397ddb759e1a319722edb  masters/v33.0/src/bridge-s2/video/bridge-into-season-2.mp4
 562c6abadd75e104796cc6d0a1e7cd8576055bf6c53378dbc53b2edc2b1088be  masters/v33.0/src/bridge-s2/video/bridge-s2-b172.mp4
-666de75b5f5e779a3c47c73524174befc1734ea753649dd09863f46870bdf9b7  masters/v33.0/src/jobs.json
+ae581d1f5e427b850061d017b410483f7d73de08322a6ddedd2800d9ce56d058  masters/v33.0/src/jobs.json
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  masters/v33.0/src/jobs.json.lock
 baaa00b536ba02b7dff368222a6e0ced8147a5838881b609612e8417297ed8d2  masters/v33.0/src/people/body-p55cheryl-40000.glb
 d4ab128781941c509d5fdb0a4852a4c257fa343742df3a1239adaac05f8d2a6f  masters/v33.0/src/people/clerk/mask.pgm
@@ -3450,6 +3464,7 @@ e28e3467d8508aa2e033273b0cf33a57313aeceab66694758dab1f8155cfb25d  masters/v33.0/
 8cb674ed5e00b372b783a9898b25d446c1b1892f06c1a6b733889841d16bcad2  masters/v33.0/src/people/take-p55cheryl2-lie.glb
 dd129131c4d112243534d511b647cd64f06e1347bc7c4a41652ad06511d1c654  masters/v33.0/src/people/take-p55cheryl2-ups.glb
 862485d9460acbfcaceb779639c9ee5ca1e4ce2035b947e55eb10d3410a9ff6a  masters/v33.0/src/people/take-p55cheryl2-walking.glb
+32941a7afdbf81e8ea6a8b2ee4c62fea224006fec06414346bc97a3d00b489fb  masters/v33.0/src/people/take-p55cheryl2-walks4.glb
 92e94eebd3651191054fae2738ee7f8def40057d948afbbb357c43981951fd39  masters/v33.0/src/people/thumb-f55bed-back.png
 f1ab356dbafd3a1983e7d2eecf3eb291fc84d53fa618dfc21ddaca7689867de8  masters/v33.0/src/people/thumb-f55bed-front.png
 7140ce2d7615d10f9d84b83afabeaa3c56b7fc383e999a91364b9592290a711c  masters/v33.0/src/people/thumb-f55bed-left.png
