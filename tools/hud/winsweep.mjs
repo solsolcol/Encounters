@@ -90,11 +90,12 @@ const WINS = {
   /* (with every chapter's rank on record, as a player who finished the episode has: the card's five rows are those) */
   episode: { root: '#episode', flow: 'episode', close: null, open: `${CH}.forEach((k, i) => E.markSealed(k, 55 + (i * 9) % 40, ['S', 'A', 'B', 'C'][i % 4]));`,
     /* (the card comes in over some seconds, a row at a time, its button last: read once the button is in) */
-    variants: `[1, 2, 3, 4].map(n => ({ v: 'episode' + n, js: "const b = document.getElementById('epBtn'); b.classList.remove('in'); window.__enc.episodeCard(" + n + ");", pre: 400, wait: "document.getElementById('epBtn').classList.contains('in')",
+    /* (24 Dec 2026: THE EPISODES ARE ASKED OF THE GAME. Written by hand as 1 to 4, this list never opened episode 5's card, whose two-line title and closing words stood its CONTINUE under the edge of a 1280 x 720 window: found by a play through it by real taps, not here. And each with A+, the widest rank there is) */
+    variants: `[...new Set(${CH}.map(k => +(window.__CHAPTERS__[k].episode || 1)))].sort((a, b) => a - b).map(n => ({ v: 'episode' + n, js: "const b = document.getElementById('epBtn'); b.classList.remove('in'); window.__enc.episodeCard(" + n + ");", pre: 400, wait: "document.getElementById('epBtn').classList.contains('in')",
       /* (a probe's page keeps no record of finished chapters, so the card comes up with no ranks: once it is in, each of
          its five rows is given a rank and a score, and the card its own, as a player who finished the episode has them;
          the same elements, the engine's own classes) */
-      after: "const R = ['S', 'A', 'B', 'A', 'C']; document.querySelectorAll('#epTally .epStop').forEach((s, i) => { s.classList.remove('none'); s.querySelector('.r').textContent = R[i % 5]; s.querySelector('.s').textContent = (97 - i * 9) + '%'; }); document.getElementById('epRank').textContent = 'A'; document.getElementById('epScore').textContent = '87%';" }))` },
+      after: "const R = ['S', 'A', 'B', 'A', 'C']; document.querySelectorAll('#epTally .epStop').forEach((s, i) => { s.classList.remove('none'); s.querySelector('.r').textContent = R[i % 5]; s.querySelector('.s').textContent = (97 - i * 9) + '%'; }); document.getElementById('epRank').textContent = 'A+'; document.getElementById('epScore').textContent = '87%';" }))` },
   /* (THE BAG WITH AN ITEM TAPPED, every item in turn, by the press that shows its words: 24 Dec 2026. Until then the bag was read
      only as it opens, with nothing picked, which is the one moment its words are a line long) */
   inv: { root: '#inv', open: `for (const id of ${J(ITEMS_ALL)}) { try { K.give(id); } catch (e) {} } E.invOpen();`, close: `E.invClose();`,

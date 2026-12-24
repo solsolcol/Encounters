@@ -79,9 +79,7 @@
    "compact": "#choMore",
    "still": ".sealing, .out"
   },
-  {
-   "panel": "#episode .epCard"
-  },
+  { "panel": "#episode .epCard", "compact": true, "count": "#epBtn" },
   {
    "panel": "#title .card"
   },

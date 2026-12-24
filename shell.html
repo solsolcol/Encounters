@@ -3932,6 +3932,20 @@ body.capsOn #interact{padding-bottom:calc(var(--capTop,170px) + 14px)}
   transition:opacity .4s,transform .18s var(--ease),box-shadow .18s var(--ease)}
 #epBtn.in{opacity:1}
 #epBtn:hover,#epBtn:focus-visible{transform:translateY(-2px);box-shadow:0 10px 28px -10px rgba(255,179,103,.6);outline:none}
+/* THE EPISODE'S CARD, ITS SHORT FORM (24 Dec 2026, the finale played by real taps on three screens: the season's last card held its CONTINUE under the page's edge, whole in a 1280 x 720 window and all but 20 px of it on a 384 x 650 phone, with the card already as small as
+   its words allow; only the mark at the foot said so). Taken by measure, where the full form cannot show its button (src/hudlayout.json, `count`): the title on one line, the stamp beside the rank and not under it, less air between the rows. Nothing is left out of it */
+.epCard.winCompact{padding:16px 22px 14px}
+.epCard.winCompact #epTitle{max-width:none;font-size:clamp(1.45rem,4.6vw,2.1rem);margin:4px auto 6px}
+.epCard.winCompact .epRankWrap{display:flex;align-items:center;justify-content:center;gap:24px;margin:2px auto 0;padding:0}
+.epCard.winCompact #epRank{font-size:clamp(3.8rem,15vw,5.4rem)}
+.epCard.winCompact .epClosed{margin:0}
+.epCard.winCompact .epRays{top:138px}
+.epCard.winCompact .epScoreRow{margin-top:4px}
+.epCard.winCompact .epStencil.small{margin:10px 0 5px}
+.epCard.winCompact .epStop{padding:6px 2px}
+.epCard.winCompact .epMap{max-width:440px}
+.epCard.winCompact .epNext{margin:4px auto 10px}
+.epCard.winCompact #epBtn{padding:12px 34px}
 @media (prefers-reduced-motion:reduce){.epRays,.epMap.in .next .halo,#epRank.glow,.epClosed.stampin{animation:none}.epClosed{opacity:.9}}
 #core{font-family:var(--ui);font-size:1.4rem;line-height:1.55;font-weight:500;
   color:var(--bone);max-width:40ch;margin:22px auto 0;text-wrap:pretty}
