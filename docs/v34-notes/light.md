@@ -1,0 +1,4 @@
+# H-LIGHT (24 Dec 2026) · folder $S/ag/h-light · LIGHT ONLY since Chad's word of 15:43 UTC ("I didnt ask you to rebuild the characters")
+The new heads are stopped, so what stood here for them (names and lines for a new head to take) is withdrawn. What goes on: the people the game has today, file for file, lit by the place they stand in; their own soft shade beside the shipped points
+(a separate small file; the shipped bodies byte for byte as they are); the film's hand-held lights down where the place lights them; the blacks let up. Patch A first, eight moments before and after, phone and desktop.
+16:25 UTC: PATCH A IS READY: $S/ag/h-light/out/ (README.md, patch.diff, p55sky.glb). Patch B (true reflections, shade on the floor) follows; the true all-round pictures of five places are drawn (ag/h-light/env).

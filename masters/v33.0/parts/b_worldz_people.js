@@ -38,6 +38,8 @@
     const PLWET = '    if (uPlE.w > -0.5) { vec3 V = inverseTransformDirection(geometryViewDir, viewMatrix), ea = vPlW - uPlEb[0].xyz, eb = vPlW - uPlEb[1].xyz, e = dot(ea, ea) < dot(eb, eb) ? ea : eb; float er = length(e), ew = (1.0 - smoothstep(0.012, 0.08, vSkW.z)) * (1.0 - smoothstep(0.0142, 0.0170, er)) * (1.0 - fcLidK) * uPlEb[0].w;\n'
       + '      if (ew > 0.01) { vec3 n = e / max(er, 1e-4), d = reflect(-V, n); reflectedLight.directSpecular += ew * uPlEk.y * (0.028 + 0.972 * pow(1.0 - saturate(dot(n, V)), 5.0)) * mix(0.35, 1.0, plPass(d)) * min(plEnv(d, 0.24), vec3(1.6)) * uPlK.z * on; }\n'
       + '      if (vSkW.w > 0.02) reflectedLight.directSpecular += vSkW.w * uPlEk.z * (0.03 + 0.97 * pow(1.0 - nv, 5.0)) * plso * plEnv(r_, 0.34) * uPlK.z * on; }\n';
+    /* BLACK HAIR IS BLACK (24 Dec 2026, HUNT-GONE: since build 179 the place's own light on a paint that is dark brown made her hair grey-brown at the desk, 4,1,1 of 22 Dec to 42,32,26, an older woman's; his and the clerk's too): the paint darker only where it is dark already and inside the hair's own ball, so skin, cloth and the rest of the picture stay as they are */
+    const PLBLACK = 'float hl_ = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)), hh_ = smoothstep(0.10, 0.035, hl_) * smoothstep(uPlH.w, uPlH.w * 0.82, distance(vPlW, uPlH.xyz)); diffuseColor.rgb *= 1.0 - 0.6 * hh_; ';
     /* laid in a person's program: `sh` as onBeforeCompile gives it, `U` that person's (plU()). It stands FIRST in the chain, so the film's lights after it may ask plPass */
     function plHook(sh, U, hair, wet) {
       sh.uniforms.uEv = RLU.uEv; sh.uniforms.uPlE = U.e; sh.uniforms.uPlEk = U.ek; sh.uniforms.uPlEb = U.eb;
@@ -46,7 +48,7 @@
         .replace('#include <skinnormal_vertex>', '#include <skinnormal_vertex>\n{ vec3 plb = aSky.xyz / 15.0;\n#ifdef USE_SKINNING\nplb = (skinMatrix * vec4(plb, 0.0)).xyz;\n#endif\nvSky = vec4((modelMatrix * vec4(plb, 0.0)).xyz, aSky.w / 31.0); }')
         .replace('#include <project_vertex>', '#include <project_vertex>\nvPlW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + PLGLSL)
-        .replace('#include <emissivemap_fragment>', '{ plN = inverseTransformDirection(normal, viewMatrix); plO = clamp(vSky.w, 0.0, 1.0); plD = dot(vSky.xyz, vSky.xyz) > 0.04 ? normalize(vSky.xyz) : plN; }\n#include <emissivemap_fragment>')
+        .replace('#include <emissivemap_fragment>', '{ ' + (hair ? PLBLACK : '') + 'plN = inverseTransformDirection(normal, viewMatrix); plO = clamp(vSky.w, 0.0, 1.0); plD = dot(vSky.xyz, vSky.xyz) > 0.04 ? normalize(vSky.xyz) : plN; }\n#include <emissivemap_fragment>')
         .replace('#include <lights_fragment_begin>', PLBEGIN)
         .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n{ vec3 plS = plShade(diffuseColor.rgb), plq = vec3(0.0); float on = uPlK.x, kp = mix(1.0, uPlK.y, on), nv = saturate(dot(normal, geometryViewDir));\n'
           + '  vec3 plt = mix(vec3(1.0), uPlT, smoothstep(0.30, 0.20, distance(vPlW, uPlH.xyz)));\n'
@@ -123,7 +125,7 @@
       const wr = (A6[0].x + A6[1].x + A6[2].x + A6[4].x + A6[5].x) / Math.max(1e-4, A6[0].z + A6[1].z + A6[2].z + A6[4].z + A6[5].z);      // (how warm the light is that reaches the head, before its lamp is taken out of it)
       if (cab) plKeyCab(U, U.a.value, U.b.value, fw); else plKey(U, U.a.value, U.b.value); U.y.value.set(Math.max(_plh.y + 0.06, _plp.y + 0.05), _plp.y, fy); U.k.value.set(Math.min(on, o2) * PL.k, PL.keep, PL.gain * gn, RLP.knee); U.f.value.set(Math.min(0.9, Math.max(PN.film[0] * 0.85, PN.film[0] + (PL.hold[0] * lv - ef * gn) * PL.hold[1])), PN.film[1], PN.film[2], PL.sheen * (/^p55zav/.test(P.key) ? 0.6 : 1));
       { const t = PLTINT[P.key]; if (t) { const w = plSS(1.12, 1.75, wr); U.t.value.set(1 + (t[0] - 1) * w, 1 + (t[1] - 1) * w, 1 + (t[2] - 1) * w); } }      // (his skin's paint runs orange: a warm lamp a little less so on his head and neck, as the film's own light always was; under a white one nothing is taken, or his lips go purple)
-      evFor(U, old > 0.5 ? '' : here, mix * (1 - Math.min(1, old * 2))); U.ek.value.w = PN.spec; plFloor(P, U, cab, on);
+      evFor(U, old > 0.5 ? '' : here, mix * (1 - Math.min(1, old * 2))); U.ek.value.w = PN.spec * (old > 0.5 ? Math.min(1, old * 2 - 1) : 1);      /* (at a doorway between the two lights both reflections are nothing: the one fades out up to it, the other in from it; the second came in whole, in one picture) */ plFloor(P, U, cab, on);
       U.h.value.set(_plh.x, _plh.y + 0.08, _plh.z, P.key === 'p55cheryl' ? 0.32 : 0.24);
     }
     /* THE BODIES' OWN SHADE, traced once per file (masters/v34.0/light): one small file for all of them, each mesh's four bytes a point named `<the body's file>|<the mesh>`. Laid on the geometry as `aSky` before that person's

@@ -21273,6 +21273,7 @@ function showEpisodeCard(n) {
     : (nextBuilt ? T('episode.next') : T('episode.nextUnwritten')).replace('{episode}', epName);
   const btn = $('epBtn');
   btn.textContent = nextBuilt || typeof CH.closing === 'function' ? T('episode.continue') : T('episode.toTitle');      // (a chapter that closes a season goes on from here into its closing film, never straight to the title: v14.2, no line lies; the finale's said "Back to the title screen" over the bridge into Season 2 from build 172 to 180)
+  if (typeof CH.closing === 'function') warmCues(cuesOf(CH.closing));      // (24 Dec 2026, HUNT-FLOW: its sounds were first unpacked after the press, half a second of black on a strong machine, seconds on a phone; this card's own show is five seconds long)
   btn.classList.remove('in'); btn.disabled = true;
   ui.complete.classList.add('hide');
   ui.hud.classList.add('hide');

@@ -1029,12 +1029,12 @@
     }
     function pullOff() { if (PULL.on && PULL.S) { PULL.B.forEach((b, i) => b.quaternion.copy(PULL.S[i])); PULL.on = false; } }
     /* (after her pose) `k` how surely: her arm on the case, and the case where the hand is; `y0` the floor */
-    function pullCase(P, k, y0 = 0) {
+    function pullCase(P, k, y0 = 0, q = null) {
       if (!P || !P.ready || !PULL.Q || !(k > 0)) { if (WORLD.caseRoll) WORLD.caseRoll(null); return; }
       PULL.S = PULL.B.map(b => b.quaternion.clone()); PULL.B.forEach((b, i) => b.quaternion.slerp(PULL.Q[i], k)); PULL.on = true;
       /* (the grip where her fingers begin, against her palm: her hand's own frame, read from its skin: the fingers' way and the back of the hand, in the hand bone's axes) */
       P.group.updateWorldMatrix(true, true); PULL.B[3].getWorldPosition(PULL.v); PULL.B[3].getWorldQuaternion(PKQ); PULL.g.set(0.186, 0.981, -0.063).multiplyScalar(0.085).add(PULL.w.set(0.711, -0.090, 0.697).multiplyScalar(-0.026)).applyQuaternion(PKQ).add(PULL.v);
-      WORLD.caseRoll(PULL.g, P.group.rotation.y, y0);
+      WORLD.caseRoll(PULL.g, P.group.rotation.y, y0, q, k);
     }
     /* his backpack where his back is: his upper spine's own place and turn since its bind */
     const PKQ = new THREE.Quaternion(), PKV = new THREE.Vector3(), PKO = new THREE.Vector3();
@@ -1210,12 +1210,13 @@
           WORLD.caseRoll(null); WORLD.packAt(null);
           WORLD.roadMirror(false);
           CAB.lampK = 1 - 0.72 * jamK(t);                                                    // (crawling under them, a lamp's patch stands on a face for seconds: a quarter of its light)
-          if (t < T.porch) WORLD.cabAt(cabX(t), 0, t);
-          else { const q = taxiPos(t); WORLD.cabAt(q.x, q.th, t, q.z, q.y, smo(c01((t - T.porch - 3.1) / 1.5))); }
           WORLD.taxiAt(null); WORLD.skyTrain(t < T.zv55o8 ? -400 : t < T.porch ? cabX(t) + 96 - 34 * (t - T.zv55o8) : LOB.x - 40 + 16 * (t - T.porch));     // (R69: a train over the road the other way, as he says it)
           CAB.navK.value = t < T.porch - 0.3 ? 0 : t < T.dr55o1 - 1.3 ? 1 : 2;
           CAB.brake = 0; CAB.phone = smo(c01((t - T_IN + 1.0) / 0.4)) * (1 - smo(c01((t - T.ch55o7 - 0.2) / 0.7)));
           CAB.train = smo(c01((t - T.zv55o8 - 0.35) / 0.5)) * (1 - smo(c01((t - T.zv55o8 - 2.9) / 0.8)));
+          /* (after what lights it is said, 24 Dec 2026, H-REVIEW: laid before, the first picture of every shot in the cab had the light of the last one: coming back from the train, both faces at more than twice their light for one picture) */
+          if (t < T.porch) WORLD.cabAt(cabX(t), 0, t);
+          else { const q = taxiPos(t); WORLD.cabAt(q.x, q.th, t, q.z, q.y, smo(c01((t - T.porch - 3.1) / 1.5))); }
           const HH = () => WORLD.cabWorld(CAB.her), HZ = () => WORLD.cabWorld(CAB.him);
           cabSeat(C, 'cheryl', seatT(t), headTo(C, HERL55, CL, t, 1.8, 0.50, Math.PI / 2 - CAB.th, HH), 0.95, TAKES.cheryl.seat, 0.92);
           cabSeat(Z, 'zavier', seatT(t + 3.1), headTo(Z, HISL55, CL, t, 1.8, 0.50, Math.PI / 2 - CAB.th, HZ), 0.95, TAKES.zavier.seat, 0.95);
@@ -1250,8 +1251,9 @@
           for (const P of [C, Z]) if (P && P.group.visible && t < T.desk) P.group.position.y = GY_DRIVE * smo(c01((P.group.position.z - PO - 0.05) / 0.5));
           /* HER CASE AND HIS BAG: pulled as she walks, stood by her where she stands; his bag on his back until his door has shut on him */
           const wk = t < T.in ? smo(c01((t - ho0) / 0.6)) : t < T.desk ? 1 : t < T.lift ? 0 : t < T.ride ? 1 : t < hw0 ? 0 : t < T.doors ? smo(c01((t - hw0) / 0.6)) : t < hi0 ? 0 : 1;
-          if (C && C.group.visible && wk > 0.02) pullCase(C, wk, C.group.position.y);
-          else if (C && C.group.visible) { const q = t < T.in ? [HO[0][0] - 0.36, HO[0][1] + 0.08, Math.PI + 0.35, GY_DRIVE] : t < T.lift ? [CASEW[0], CASEW[1], -Math.PI / 2, 0] : t < T.doors ? [CASEC[0], CASEC[1], Math.PI, 0] : [D6[0] - 0.42, D6[1] + 0.02, 0.1, 0]; WORLD.caseStand(q[0], q[1], q[2], q[3]); }
+          const QO = [HO[0][0] + 0.40, HO[0][1] + 0.30, Math.PI + 0.20, GY_DRIVE];      // (at her right, the hand that pulls it)
+          if (C && C.group.visible && wk > (t < T.in ? 1e-4 : 0.02)) pullCase(C, wk, C.group.position.y, t < T.in ? QO : null);
+          else if (C && C.group.visible) { const q = t < T.in ? QO : t < T.lift ? [CASEW[0], CASEW[1], -Math.PI / 2, 0] : t < T.doors ? [CASEC[0], CASEC[1], Math.PI, 0] : [D6[0] - 0.42, D6[1] + 0.02, 0.1, 0]; WORLD.caseStand(q[0], q[1], q[2], q[3]); }
           else WORLD.caseRoll(null);
           packOn(Z, Z && Z.group.visible);
         }
@@ -1259,7 +1261,9 @@
         /* (R33, the AAA pass's A4) the street's traffic, both ways, while the street is in sight; (R65) and its people near midnight */
         if (WORLD.streetTraffic) WORLD.streetTraffic(t < T.ride ? t : null, JAM(t));
         if (WORLD.streetPeople) WORLD.streetPeople(t < T.ride ? t : null);
-        if (WORLD.keyCardsOn) WORLD.keyCardsOn(t >= T.ck55o1 + 0.9 && t < T.ck55o3 + 1.6, t >= T.ck55o3 + 0.5 && t < T.ch55o11 + 1.2);
+        /* (24 Dec 2026, H-REVIEW: each card went off the desk in the middle of a shot, nobody's hand near it) taken up on the next cut after it is time: no hand is drawn (R17) */
+        const cutAfter = (a) => { for (const K of keys) if (K.cut && K.t > a) return K.t; return a; };
+        if (WORLD.keyCardsOn) WORLD.keyCardsOn(t >= T.ck55o1 + 0.9 && t < cutAfter(T.ck55o3 + 1.6), t >= T.ck55o3 + 0.5 && t < cutAfter(T.ch55o11 + 1.2));
         /* the glass doors for the two of them, the lift's in the lobby at its bell, the car's shut as it goes up and opening on the corridor; its number climbing */
         if (WORLD.lobbyDoors) WORLD.lobbyDoors(t < T.ride ? DOORK(t) : 0);
         WORLD.liftDoors('L', t < T.ride ? smo(c01((t - T.lift - 0.7) / 1.0)) : 0);

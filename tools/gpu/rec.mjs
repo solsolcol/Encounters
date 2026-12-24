@@ -1,7 +1,7 @@
 /* rec.mjs · THE FINALE'S FILMS AS A PHONE SHOWS THEM, EVERY FRAME, AS MOVING PICTURES (R189, R202, R203, 24 Dec 2026). This machine has no graphics card: until now a face was judged from single frames.
      node tools/gpu/rec.mjs <out folder> <film>=<from>-<to> [...]      films by the motion check's own names (tools/filmcheck/page.js: open, knock, knockB, glimpse1, mirror, mirrorHeld, mirrorB, endA ...); no range: the whole film
      ENC_DIST=<a build> [CHFILE=<another chapter in its place>] [SWAP=<key>=<file>,...] [FPS=30] [DPR=2] [W=390 H=844 | DESK=1] [CRF=17]
-     REAL_GPU=1 GPU_ARGS="--use-gl=angle --use-angle=gl-egl --ignore-gpu-blocklist --enable-gpu" on a rented card (testlib.mjs)
+     source tools/gpu/env.sh on a rented card (testlib.mjs)
    One page opened once; each film stepped by its own clock (never the wall's), drawn by the game's own drawing, the picture taken from the canvas in the frame it is drawn, and handed to ffmpeg: <out>/<film>.mp4, and <film>.json: { fps, from, n, at: [each frame's second] }.
    The film's bars, words and buttons are the page's, not the canvas's: they are not in it. A film already whole in the folder is not made again.
    THE QUICK WAY, the default on a card since R222 (Chad, 24 Dec 2026: "There are better and lighter and faster versions with better gpu acceleration?"; every way timed: docs/research/V34.0-GPU-TOOLS.md): 8 to 9 ms a picture where it was

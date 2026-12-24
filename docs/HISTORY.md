@@ -11341,6 +11341,70 @@ What the baseline contains, by release:
 `1wPQIr_io5bYPnoOuM_yz4d_jvwrK8aipsWWLsrsEvEQ`): made for build 173 (R170, R178): against v195 UI TEXT 6 added (`credits.ict`, `credits.ictWho`,
 `credits.ictLink`, `credits.beat`, `credits.beatWho`, `credits.beatLink`); nothing changed or gone. The new rows and each tab's end read back.
 
+**v195 to v177, as they stood in CLAUDE.md until 24 Dec 2026, newest first:**
+
+  v195 before it, 24 Dec 2026 (`masters/v33.0/masterz-text-v195.xlsx`: build 172's four rows, the bridge into Season 2: `e5c5.words.s2season`, `e5c5.words.s2name`, `voice.zv55s1`,
+  `voice.zv55s2`; nothing changed or gone; the new rows and each tab's end read back). The link to give Chad:
+  https://docs.google.com/spreadsheets/d/1u21LX-eNgYXqlL2PcxrR_qknsT7Ztq-qqnxnCX5v6aQ/edit
+  v194 before it, 23 Dec 2026 (`masters/v33.0/masterz-text-v194.xlsx`: build 170's words, R125's debug: answer C's own button, two notes on the night's map, her line at the dressing
+  table; the changed rows and every tab's end read back):
+  https://docs.google.com/spreadsheets/d/1Bf8Ig_-6EyZ64B3wcEQ5rqiuFW0XGFq8vtqPTHQvtLo/edit
+  v193 before it, 23 Dec 2026 (`masters/v33.0/masterz-text-v193.xlsx`: build 168's words: `e5c5.words.titleSeries` "Encounters" (R163), and her breakfast line's take (`voice.ch55o6`);
+  nothing else):
+  https://docs.google.com/spreadsheets/d/19iQ29GbP2MLEC_0yl4mVCAdEzQIGmTV3LpTd_agz2pc/edit
+  v192 before it, 22 Dec 2026 (`masters/v33.0/masterz-text-v192.xlsx`: build 159's lines, R122, the fourth ending as two friends speak: VOICE LINES 7 changed,
+  nothing else; published and read back by a helper, 17,759 cells, 0 mismatched):
+  https://docs.google.com/spreadsheets/d/1BhzWXQkPx_s6CzDL9wmpJnyGrjb2oMC5SboAfphA8mQ/edit
+  v191 before it (`masters/v33.0/masterz-text-v191.xlsx`: build 155's lines, R108, R110 and R114: VOICE LINES 2 added, 3 gone, 5 changed,
+  nothing else; 17,759 cells read back, 0 mismatched):
+  https://docs.google.com/spreadsheets/d/1cXurUJJI181-Ll4QVNxQhOXh7oLMziCTf4vNSNyNgAU/edit
+  v190 before it (`masters/v33.0/masterz-text-v190.xlsx`: the finale's words written again as talk (R95 to R98) and
+  the quick moments' and the rhythm game's new words; 17,765 cells read back, 0 mismatched):
+  https://docs.google.com/spreadsheets/d/1KjVrSNILte28Cjhoe35uz3fK1WBXcqW6aa68f9DXxus/edit
+  v188 before it (`masters/v33.0/masterz-text-v188.xlsx`: v187 with build 138's words, the
+  26 new lines of the night itself (R55 to R57: VOICE LINES 26 added, 3 changed); 17,645 cells read back, 0 mismatched).
+  The link to give Chad: https://docs.google.com/spreadsheets/d/1he8aGJWL_1nr7kB1hhVbQo0bcuWSNwdW6Ozz6G33aPk/edit
+  v187 before it (`masters/v33.0/masterz-text-v187.xlsx`: v186 with build 136's words, her
+  window text formal (R39: `voice.ch55t1` "Checked in safely. See you at breakfast tomorrow.", `voice.zv55t1` "Noted. Breakfast
+  at seven."); 17,489 cells read back, 0 mismatched). The link to give Chad:
+  https://docs.google.com/spreadsheets/d/1QXGHMPAXLcFfBBkXfSx1wmdRZWbGAcpQd9OYAro6zT4/edit
+  v186 before it (`masters/v33.0/masterz-text-v186.xlsx`: v185 with build 135's words, the
+  finale kept strictly platonic (R37): "grab her arm" for "catch her" (EPISODE 5 3 changed) and her three lines said again
+  (`voice.ch55a6`, `ch55a7`, `ch55c4`); 17,489 cells read back, 0 mismatched):
+  https://docs.google.com/spreadsheets/d/1RmxzHBdbkMrQGrp-OfIe8loF7UwNvrQ562s2MUq2L98/edit
+  v185 before it (`masters/v33.0/masterz-text-v185.xlsx`: v184 with build 132's words, the
+  finale's sound and story wave (R33): the opening titles, her first text, the season's credits (EPISODE 5 14 added) and four
+  new voice lines (`voice.ch55t1`, `zv55t1`, `zv55e1`, `zv55e2`); 17,489 cells read back, 0 mismatched):
+  https://docs.google.com/spreadsheets/d/1mNUzAPZ70onxjNH1OXFeCPBKF-cHho8LN3D5q2wnvkE/edit
+  v184 before it (`masters/v33.0/masterz-text-v184.xlsx`: v183 with builds 129 to 131's words,
+  the finale's upgrade (R33): the night's map, the glimpse's flash back, DON'T MOVE by the phone's stillness (EPISODE 5 22 added,
+  3 changed, 2 gone); 17,423 cells read back, 0 mismatched): https://docs.google.com/spreadsheets/d/1xiyKBXIP_9owjlh_QlzZGL7LYqtFGsAvdYoD-orxZPM/edit
+  v183 before it (`masters/v33.0/masterz-text-v183.xlsx`: v182 with build 125's words: her five
+  lines saying "Zavier" (R27), ANSWER IT's (R28, R29: UI TEXT 3 added; EPISODE 5 4 added, 7 gone, 2 changed); 17,363 cells
+  read back, 0 mismatched). The link to give Chad: https://docs.google.com/spreadsheets/d/197tPSyJH-77IJJ2Lr77bjuNlUe7g3CLNH6QH7qx7rVE/edit
+  v182 before it (`masters/v33.0/masterz-text-v182.xlsx`: v181 less the finale's seven voice lines his R14 took out (the carpet
+  talk and the snoring banter) and the clerk's line without "side by side"; 17,363 cells read back, 0 mismatched):
+  https://docs.google.com/spreadsheets/d/1zRCW82cM_Dg8UVvBkxH9qq1ZvFhUxGV1vwXxd-W8Ojg/edit
+  v181 before it (`masters/v33.0/masterz-text-v181.xlsx`: v180 with the finale's words: UI TEXT
+  3 rows added (`event.pick`, `moth.said`, `ep5.after`), EPISODE 5 78 rows and VOICE LINES 105 rows added, nothing changed
+  or gone; 17,405 cells read back, 0 mismatched): https://docs.google.com/spreadsheets/d/1y3YIisExTKkjVahtVzVnmu1HPA_Jsq8QUNckQfNiL8o/edit
+  v180 before it (`masters/v32.0/masterz-text-v180.xlsx`: v179 with build 110's words (R98 to
+  R103: 8 EPISODE 5 rows added, the walk in's 6 retired, the way back's instructions changed; 9 voice lines added); 16,533
+  cells read back, 0 mismatched): https://docs.google.com/spreadsheets/d/1BV1CMVM0o6aS39o_z2MVkpeO9CI0t9Ihdmp9YUbMgrA/edit
+  v179 before it (`masters/v32.0/masterz-text-v179.xlsx`: v178 with build 109's nineteen
+  EPISODE 5 rows, the way back's new words (R97); 16,473 cells read back, 0 mismatched):
+  https://docs.google.com/spreadsheets/d/1jpNebD46QJGEgk4pqdzqZmrdSu1oO5GzzS4WvW-RLOQ/edit
+  v178 before it (`masters/v32.0/masterz-text-v178.xlsx`: v177 with build 101's two rows,
+  the game's shorter instructions and one voice line's length; 16,416 cells read back, 0 mismatched):
+  https://docs.google.com/spreadsheets/d/1lTkRFzZkftEIvZWrR3vCqQDzL8ksO6fkKgh2sOFMqb8/edit
+  v177 before it (`masters/v32.0/masterz-text-v177.xlsx`: v173 with episode 5 chapter 4's
+  77 EPISODE 5 rows and 351 VOICE LINES rows, and episode 5 chapter 3's later builds (9 rows added and 5 changed in
+  EPISODE 5; 33 voice lines added, 21 changed, 5 gone); v174 to v176 were never published; made from the tree of
+  e5c4's build 99; 16,416 cells read back in one call, 0 mismatched: `tools/sheetgrid.py`, then `tools/sheetcmp.py`,
+  its tab list passed whole: `tr '\n' '\0' < args.txt | xargs -0 python3 -I tools/sheetcmp.py <workbook>`, a tab's
+  name has a space). v177's link: https://docs.google.com/spreadsheets/d/1gDEO5VTV_hQPkjHCJCmSGhL9vZb_t-cyMEEEeliWZBs/edit
+
+
 **v195, PUBLISHED 24 Dec 2026** (`masters/v33.0/masterz-text-v195.xlsx`, sha256 f08c4c29...4ebd7f38a78; id
 `1u21LX-eNgYXqlL2PcxrR_qknsT7Ztq-qqnxnCX5v6aQ`): made for episode 5 chapter 5's build 172 (R173 to R177, the bridge into Season 2): against v194
 EPISODE 5 2 added (`e5c5.words.s2season`, `e5c5.words.s2name`), VOICE LINES 2 added (`voice.zv55s1`, `voice.zv55s2`); nothing changed or gone. The
@@ -12171,3 +12235,304 @@ being improved; `assets/pho.glb`, key `pho` (chapter 3), masters/v24.49/make.sh 
   with a soft shade of their own, Zavier's lilac face and purple lips gone; Cheryl's walk without its limp, at an ordinary pace, and a real hurry where she says to hurry. Before it he had asked "What new methods are you actually using? What changed? Nothing has improved" (R206), and it was so: a day of research and pictures had put nothing in the game.
   WHAT IT TAUGHT: (1) THE ACTING: a rule gives an average face; a person does particular things: what a face does between its words is recorded, never written. (2) THE LIGHT: walls lit truly and people lit by hand are two pictures laid over each other; and a tint that mends a face under one lamp spoils it under the next. (3) THE WALK: a limp is a left step
   unlike the right one, which no still picture and no measure of pace shows: a walk is measured left against right before it is cast. (4) TWO FINISHED PIECES HAD WAITED ON EACH OTHER AND ON ME (R208, R209): a piece is merged the moment it is handed over, and goes live as soon as it passes.
+
+### Episode 5: The Signal And The Translator (Chad's name, v23.5) · moved from CLAUDE.md, 24 Dec 2026, word for word
+
+S1·16–S1·20, cases four to eight, one a chapter, ending on Season 1's finale; the casebook's own hinge between episodes 4
+and 5 is the end of case four, "I had thought I was only there to assist my teacher" (the grouping is Chad's, approved
+v23.5). **e5c1, The Love Spell That Followed Me Home** (S1·16, case four: Grandmaster Pho breaks a love spell in Grace's
+own home while Master Zavier holds the water, and at three that morning it comes looking for him) is BEING BUILT from 27
+Nov 2026 (R3), in the run since build 1 (27 Nov, deploy `6b0937cb2d0b6fb4faa299a0`: its places, play and films still
+being built; build 2 live the same day, deploy `6b0950636dbb617747b10583`; build 3, deploy `6b09e3964c48e868058d0c7a`; build 9 live 30 Nov 2026, deploy `6b0e07c4b1777076cf710c88`; build 10 live 1 Dec 2026, deploy `6b0e8b29dfdc6bc4db9a1bd9`, both people made again in his A pose; build 11 live the same day, deploy `6b0eb3037b76c98c39ebbf29`; build 15 live the same day, deploy `6b0ef6bb6a91c80b84a85c99`; build 18 live the same day, deploy `6b0f3e2072163bbd53875185`: the first-pass voices back but Grace's, the chant the seesaw's, sounds that wait and come back; build 19 live the same day, deploy `6b0f4ab1f910c6d3f8099ac9`: a floor through every doorway of his flat; build 20 live 2 Dec 2026, deploy `6b0fa895eb210228fb17e6e4`: his R85 to R96; build 21 live the same day, deploy `6b0fb944698bd2f9b0db985f`: build 20's checks answered (Grace's sit, the smoke, the jar); build 22 live the same day, deploy `6b0fd32f8879e65bc0efece5`: his R97 to R101; build 23 live the same day, deploy `6b100444c49cd9861ba56dba`: R102, Marcus's head after "Show us the way."; build 24 live the same day, deploy `6b101a197d13970d6bfaa84d`: his R103 to R105 (the corridor, the blocks across, the shower, his groan, Grace's hands, the night's red edge); build 25 live the same day, deploy `6b104e4495a9b924afd5cdd3`: R106, Grace's left hand on top of her right again; build 26 live the same day, deploy `6b10563d55daa11c94aaba0b`: R107, nothing of the night under the outcome and rank cards; build 27 live the same day, deploy `6b1078aa8b374f86bed2c39d`: R110, his picks of the improvement ideas (the light, the circle's gold and burning, D's burn, the minigames' answers, the table and the bedroom door); build 28 live the same day, deploy `6b108020a820cc56671396e1`: R111, the gold rings as soft beams of light: every build in its tracker);
+since 09:06 UTC that day in a NEW session on branch `claude/vigilant-maxwell-frsy11`, the old one dead because `main`,
+the branch it was made from, left GitHub (R9; docs/LEARNINGS.md, "A session is made FROM A BRANCH": never delete the
+branch a session was made from). Its tracker **docs/V29.0-E5C1-BUILD.md** (read it first: the milestones M0 to M10, each
+checkpoint ticked as it lands, section 6 how each piece is picked up), its plan docs/V29.0-E5C1-PLAN.md, its research
+docs/research/V29.0-LOVESPELL.md. **`src/chapters/e5/e5c1.js` is GENERATED** by masters/v29.0/assemble.py from
+masters/v29.0/parts/*.js: edit the parts, never the chapter file.
+**e5c2, The Language I Couldn't Understand** (S1·17, case five, his third year: a friend taken over in his café after
+closing, the forty-five-minute tug of war he cannot win, Grandmaster Pho on a video call from Thailand, Thep and Pee,
+the Yin amulet's unkept promise) is BEING BUILT from 4 Dec 2026 (R8 and R9: the plan approved whole by his picks:
+the café, Darren with no apron, a small Yin amulet, lesson card 1). Build 1 live 4 Dec 2026 (deploy `6b12b8969511a0ce473263d0`: the
+chapter in the run on stand-ins); build 2 live the same day (deploy `6b12d8d2869072dc32143521`: R20, Darren's poses fitted by
+measure, lying on the floor before the bench); build 3 live the same day (deploy `6b12e3d9ea632974ae51b817`: the call, the
+teaching and the four endings directed and voiced); build 4 live the same day (deploy `6b12f29edbb033d934f23feb`: R21,
+Grandmaster Pho live on the phone's screen in the video call); build 5 live the same day (deploy `6b12fe5ca4d39bb08b9db5ee`:
+Darren's throat no longer folds in his close-ups); build 6 live the same day (deploy `6b1308e3543ff4d3b54f9ae3`: the
+play's own sound, the amulet's thread through Spirit Vision, seated at the table, no hand of his in play, the café's
+espresso machine, grinder and plants); build 7 live the same day (deploy `6b130ed0654cc4f4ebbf2ebe`: the black after the
+teaching lifted, the tug's knot on his forehead, the glass); build 8 live the same day (deploy `6b1310e8cabcbf882af9d189`: the
+table back at the question); build 9 live the same day (deploy `6b131c39c67e19be4c144e14`: R23 and R24, the tug of war a
+rhythm game, the engine's eighty-fourth seam, on its own music; the water glass off Darren's hand and phone, the café's
+clock after the call, his sight shut as the question opens); build 10 live the same day (deploy `6b1333c06a6fc183d0e5b037`: R25 and R26, the rhythm game drawn as the spirit world, threads of light and dark streaks of smoke, no arcade parts; Darren seated at the opening's cut, ending A's eyes lifting from the phone to him); build 11 live 5 Dec 2026 (deploy `6b139960161459a26389770b`: R28, Darren's nine lines said again by Kai, a clearer voice, Lee and Roy sent for his ear; his talking take looped whole, no jump); build 12 live the same day (deploy `6b13abf51a843c609728cdf2`: build 11's checks, his talk begun where it faces his front, his walk from the door eased, the close shots of him talking holding his whole head on a phone and a desktop); build 13 live the same day in two waves (deploy `6b14563d6bc301a938f26c03`: R30 to R46, the closing-up phase, the Phi's language between it and Grandmaster Pho, 38 new lines, the tug of war's sounds and stakes; deploy `6b145e7dc0222f56e6fd31af`: R41, the MRT station behind the hawker centre with its trains, and the street), then R48's comprehensive debug, its fixes live in two batches (deploy `6b146c73c5e51d1409ac380f`: the chairs put up on the tables lying on their seats, the opening's walk eased, ending D's phone; deploy `6b147c3599f7ea7fc83e0f43`: the endings' phones and amulet, Darren drawn from the front, no patch under his arm); build 14 live 6 Dec 2026 in two deploys (deploy `6b14b0434c42290a2d9c9440`: R49, the station Aljunied (EW9) in English, Chinese and Tamil, the street's boards in Chinese and English, Sims Ave's plates, the blocks' void decks, lights and numbers, people outside from four existing bodies; and R50's code review's F1, the world's hook kept when arriving from e5c1; deploy `6b14b540ff8593a7ab3454de`: F2, the shop lines after a Continue, the passer-by in shoes timed into a phone's frame; deploy `6b14b9ac4a703e607bc54a26`: L8, the side street's ground; docs/V30.0-E5C2-CODEREVIEW.md); his R51 (is it accurate to the real Aljunied? no: docs/research/V30.0-ALJUNIED.md) put to him; build 15 live the same day (deploy `6b159116157798fe4e7f0aea`: R52, the real Aljunied from its map and forty photographs: No. 84 Lorong 25A in its real 1970s row, the coffee shop at the row's end, the field across the road, the station on its own line rebuilt from its photographs, Sims Avenue and bus stop 81011 round the corner, the sky standing where the lens is); build 16 live the same day (deploy `6b159931696b0208753c6360`, its phone pictures' follow-up `6b159e4b11f651ce8efe64b9`, its measured fixes `6b15a389ad8a8f6c695f125d`: R53, the outside lively: the night's traffic both ways with its lamps lit, two taxis waiting, the coffee shop open late with its people, more people waiting by the station and at the taxi stand, motorbikes and bins, a passing car heard; Sims Avenue one way east as the real one is; every car and walker coming and going out of sight; the people all from the Wai Kru's crowd, never someone the player knows); build 17 live 7 Dec 2026 (deploy `6b1629a2404ab689fbac380e`, its roof colours' fix `6b162dddfaa86bb13b7ecd23`: R54, the place itself built up and lit: the city all round from OpenStreetMap (169 real buildings painted for the night, those past 150 m pulled in along their line from the café and made smaller by the same share: masters/v30.0/osm/, credited), a band of far estates to the horizon that goes with the lens, the night sky warmed by the city with its low cloud and the haze thinner, the field's trees grown and more, each street lamp's light strong under it and wide round it, more lamps, the five-foot way's tubes, the church lit); build 18 live the same day (deploy `6b1648ffcdbe5b9ae23aaf8b`: R55 to R62, the Phi's language never captioned, a suspense piece as the opening ends, black smoke round Darren's head in Spirit Vision, no spirit's voice once Pho is done, the phone rising in after the lift, music under every stretch (the teaching's own piece), his phone's keyboard in ending A); build 19 live the same day
+(deploy `6b167f716960a716eb3c9ed6`: R63 to R65, Darren in by the left aisle clear of every chair, the opening's suspense and
+the turn's new dread (M2b, made) handed into play with no gap, the teaching's phone rising in); build 20 live the same day
+(deploy `6b16bb29602d3f7210a58bfc`: R66, an engine change for Samsung Internet alone: the whole screen asked on a tap, its
+two toolbars having squeezed the page until the fight's HUD layers met; its root `dark` so its forced dark may leave the
+HUD's colours alone); build 21 live the same day (deploy `6b16e155a9249c96ae9737ac`: R67 to R69, R73, R76, the phone subtitle box smaller, at the very foot, fitted clear of every HUD element and moved on any collision, the desktop untouched; R75, ending D his own challenge to the amulet, five lines said again); build 22 live the same day (deploy `6b16e641265d82ea7dd8f024`: R74, Darren's hands no longer through the table as he starts and stops a line, his rest at the table his talk's own quiet start); build 23 live the same day (deploy `6b16eb0332f817f73f55c825`: the fit's box width floored to its free stretch); build 24 live the same day (deploy `6b16f0ddc8cd3d9b477b2180`: R77, the lesson card his pick, Iṇa, AN 6.45); build 25 live the same day (deploy `6b16f8b171cabf81157006c1`: R80, the phone subtitle higher, level with the fight's main button, clear of its ring of light); build 26 live the same day (deploy `6b16fbf2deff176536012891`: the subtitle's placement tries lower and a tall free stretch before it gives up). build 27 live the same day (deploy `6b170458ca21ce59c351f330`: R90 and R91, eight older lesson cards his taps: a Pali line under e2c4, e3c3, e3c5, e4c1, e4c3 and e5c1, e4c2 and e4c5 rewritten from Master Z's own lines; e3c4, e2c5, e3c1, e3c2 and e4c4 left as they are; the finished-chapter card's lesson fitted to the card). build 28 live the same day (deploy `6b1733376c1ef922bbb667a0`: R81 to R89, AN ENGINE CHANGE: the HUD's one scale and its placing logic, the net first; the party tiles clear of the objective by the general logic, never a rule for the pair; the phone's own check at /hud.html). build 29 live 8 Dec 2026 (deploy `6b177e3079a73e7fb5fd03bf`: R92, his tap "Smaller still": the HUD a quarter smaller on a squeezed phone page, never smaller than a finger allows; a thing that appears is placed before it is first drawn); build 30 live the same day (deploy `6b17a4fc2fd77c76cb712785`: R93, every minigame's instructions window and looping picture checked: not broken by the HUD work; four old flaws mended, a briefing a window fitted to its page; a running minigame's words placed by measure; the motion probe, and the two hops it found live since build 28); build 31 live the same day (deploy `6b17d30bc2b23ceda86e3045`: R94, every other window checked, twenty of them listed from the source, with every chapter's own words in each: 1,345 of 2,496 phone cases had something wrong on build 30, 3 on build 31, none new; every window fitted to its page by measure, the title screen's buttons reachable on a phone turned sideways, the HUD kept placed under a decision); build 32 live the same day (deploy `6b18225179d62993f04ecdb4`: R95, his tap "Compact cards": choosing a Sak Yant or a piece for the shop on a short page shows all three at once, each card its drawing, name, rarity and power, the picked card's long words in one box under them, taken by measure, tall phones and the desktop as before; one new line of words, `choose.read`; a window fitted again when the objective above it changes height); build 33 live the same day (deploy `6b183507403a8614243bbfea`: build 32's own fault, found by a real Confirm on the live site: the mark that says "more below" lit over the card being sealed; a window that is leaving is left as it stands); build 34 live the same day (deploy `6b1848dbab362fbb2321bfd3`: the same mark lit over CONTINUE on the episode card on a 384 x 650 page since build 31, found by the new check's first reading of every window: the mark needs something under it); build 35 live the same day (deploy `6b187148a6d26202597b902e`: R96, of e5c1's opening film: the taxi pulling away at the right edge of a desktop's picture, through the lamp post and the motorbike, taken out; its sounds and its place at her kerb after the film kept); build 36 live the same day (deploy `6b1879aecda4a1ccb846560e`: R99, the three stat rows one line each on a small page, taken by measure; a phone drawn at the same scale whichever way it is held); build 37 live the same day (deploy `6b188d608159372dfb8e78a6`: R97, a page turned sideways: the round buttons wrap into a second column, a weapon's buttons take their row; one fault of mine in it, the walk hint squeezed beside a weapon's buttons on upright phones, mended in build 38); build 38 live 9 Dec 2026 (deploy `6b18af0a97a98d77061364ad`: that fault mended; on a phone turned sideways the bag, the decision, choosing a Sak Yant or a shop piece, the gallery and a minigame's instructions each drawn for the page; a press just beside a small button counts as that button); build 39 live the same day (deploy `6b18e5020f7b62093b8ef354`: R100, the three stat bars compact on every phone, upright and sideways, their bars on one line at any width; a running minigame's words no longer over its dial (the nearest clear place: across the dial, or beside it on a phone turned sideways); the lotus drawn whole on a short page; a low instructions window under the top bars; the check repaired by its own planted faults); build 40 live the same day (deploy `6b191a87bcc1b2984c017182`: R102, every Samsung phone treated as a phone at last: its touchscreen says a finger can hover and the game's phone test asked that it cannot, so it had been drawn as a desktop, tall stat rows and the big subtitle; the test is the pointer alone now, a net under it; and R101, his tap: a soft dark edge behind the stat names and numbers; its follow-up the same day, deploy `6b1925274a5fa37bd10ec1bf`: ?diag's new "Phone test" row says how the stat rows will be drawn in play); build 41 live the same day (deploy `6b195bfa04882822d6b06885`: R103 to R109, every Samsung browser or device a phone by any of four signs and none may escape, every other phone by its pointer, its name, its small touch screen or a real finger, the thumbs' hint on tablets, never the pointer lock on a phone; and R97's leftovers: a running minigame's words in a short form, the phone turned during a minigame, the broken amulet's banner a row, the eye's word and press area, the sanity number seen whole on a sideways phone, a worn amulet's number beside the compact bars); build 42 live the same day (deploy `6b195e5e49f5d0df0ec81811`: R111, the build number beside the version on the title screen, "v29.1 · build 42": build.py BUILD, BUMPED WITH EVERY BUILD THAT GOES LIVE); build 43 live the same day (deploy `6b197984ba55d7de2b305920`: R115 to R117, ending C a whole story in sound, eight new lines and eight new sounds, and "Darren? Darren!" into ending D's dead line); build 44 live the same day (deploy `6b197d9a8b03795dfc33decf`: R119 to R121, AN ENGINE CHANGE: a phone's browser sent to the background can lose its graphics process, and every picture painted on a 2D canvas came back blank (his restarted chapter "looks off"); every such canvas is now copied into the page's memory as the page hides and laid back when the graphics return, main.js `canvKeep`/`canvBack`, proved by tools/probes/e5c2ctxloss.mjs CRASH=1 HIDE=1); build 45 live the same day (R122: every chapter put through a real graphics crash with the page hidden first, tools/probes/crashsweep.mjs, all 22 back whole; the sound now waits with the picture while the page is hidden, it had run on ahead of a stopped film; graphics that never come back save the run and load the page again); build 46 live the same day (deploy `6b19a4cef6303180a77c07c8`: R122's second part: a key or a finger held as he leaves the app let go, the run saved as the page hides, a film, captions and a shown timer waiting exactly as long as the sound, a cancelled touch never a tap, a cancelled drag put back); build 47 live the same day (deploy `6b19bae450235a1fc095337f`: R114's HUD rows: the seesaw clear of the torch, a guard for the round buttons no chapter has, two rows kept at the page's limit). UNDER WAY AT HIS DIRECTION (R81 to R111): the HUD one dynamic layout, group by group behind its net (docs/HUD-LAYOUT-PLAN.md, read first: §7 the scale, §8 the placing logic, §8b the minigames, §8c the windows, §6.1 the faults and each one's state, §9 where it stands, §10 the stages; docs/HUD-CODEREVIEW.md the code read). SINCE BUILD 47 (deploy `6b19bae450235a1fc095337f`): the seesaw drawn clear of what stands beside it (row 36, mended); the eye's word under a weapon's buttons GUARDED by chaptertest (row 48: no chapter has the set, and one that would fails); the fight's top party tile (37.4 px tall on a 568 x 320 page) and the hands-on dial's finger passing under its words on two sideways pages KEPT AT THE PAGE'S LIMIT (rows 41 and 49: no place on those pages holds both; a mend of 49 was built and taken out by its own sweep). WHAT IS LEFT is §6.1's listed rows 50 to 52 and of the net (§9): the windows', panels' and cards' rules read one by one (about 1,650), the pixel baseline (its first run is noisier than most changes: not yet a net), the windows' planted faults (first run 24 of 34: three kinds of miss to read). WAITING ON HIM: his own look at build 42 on his Samsung phone (the title screen says which build it has; no lab here runs a real Samsung Internet). CLOSED AT HIS WORD (R113, his tap "Keep as it is"): a tablet 1,100 px and longer on its longer side keeps the desktop's picture quality, a smaller one the phone's: never asked again. The amount of the scale is HIS, picked (R92: `HUD_GIVE` 1.5, floor 0.75): never changed without his word. Its tracker **docs/V30.0-E5C2-BUILD.md** (read it
+first), its plan docs/V30.0-E5C2-PLAN.md. **`src/chapters/e5/e5c2.js` is GENERATED** by masters/v30.0/assemble.py from
+masters/v30.0/parts/*.js: edit the parts, never the chapter file.
+**e5c3, The Room That Didn't Want Us There** (S1·18, case six, ten years into his cultivation: a devotee's hotel room on a
+temple trip pushes him out, a chant comes out of his own mouth, "Chant. Blow. Retreat." down the corridor to the lift; the
+case's answer: tell the hotel, change rooms) is BEING BUILT from 10 Dec 2026 (R3 of its plan: the plan approved whole by
+his four taps: built as written, the four answers kept, the lesson card *parivajjana* (MN 2), the hotel in a small town in
+Thailand). In the run since build 2 (10 Dec 2026, deploy `6b1a614de1152e0c210b5dbe`); build 3 (deploy
+`6b1a6d309d09d8bafea7359b`: the hotel's things from Meshy, the spirit house lit); build 4 (deploy
+`6b1a71fe9bbe310925661be1`: R6, his Nang Kwak in the spirit house); build 5 (deploy `6b1a8eca925f31f0cdf03ef4`: R7's first
+fixes, every arm MEASURED against skin: tools/probes/armclip.js); build 6 (deploy `6b1aa41186b5d636888f0f14`: R7 done,
+every film measured clean, the close shots set on measured heads); build 7 (deploy `6b1aae4c0ab3ad9033af0d19`: Desmond
+speaks in his rest take in every close single, his talking take having swayed his face out of a tight frame); build 8
+(deploy `6b1ab3997db86ba2dfe11854`: his head's place in that rest take measured, the singles set on it); build 9 (deploy
+`6b1ac39e7a230f7c96baec22`: every ending measured whole, no arm going in, no face cut; the lobby lift car's walls solid);
+build 10 (deploy `6b1acc61a9e7f32bde7863f7`: the walk harness passes, a solid off the floor no column; every Continue
+lands right); build 11 (deploy `6b1adbc1b18ca77940e05ea9`: R8 and R9, episode 5 chapter 2's ending C without the back
+door's swing and its amulet set down clear on the shelf; the shove through walls in pieces; the lesson card's cut-off
+music retired); build 12 (deploy `6b1ae062ab2e5afc56df7292`: R10's first part, the lift's number whole, the lift doors
+sliding open slowly as the light fails and the tubes stutter back with their buzz, the opening on a picture from its
+first second, BACK AWAY's lift doors opening at last); build 13 (deploy `6b1ae60faf92d1dea233d1ac`: R10's outside, every
+building of the street a photograph on its own face, the town through the windows a photograph with its chedi, the
+hotel's sign and name in Thai, the opening a crane down the street); build 14 (deploy `6b1ae8a5cc7961b87293731d`: the street's two ends
+closed by rows standing across them, no shot sees it stop in open sky); build 15 (deploy `6b1af934bc455a56c1893c16`: R11 to
+R13, the night sky a photograph recoloured to the town's light, the town all round each room's window as a 200-degree
+panorama, the rows across the lane with their roofs; R10's beds a real model; and a live bug fixed, room 304 invisible
+after the opening was skipped in the street); build 16 (deploy `6b1b067c2b141f3e93f89251`: the beds off the wall, after
+the proof of build 15: the release build, every Continue, the advance from chapter 2, every film measured, the harnesses);
+build 17 (deploy `6b1b21ad56e5726a15571112`: R14, the comprehensive debug, docs/V31.0-E5C3-CODEREVIEW.md: BLOW pressed as
+the finger comes down (the engine's kit.button `down`: a tap made with the other thumb on the stick makes no click); Spirit
+Vision's force drawn at last (a violet-edged spirit shape with black smoke, his breath light blue); BACK AWAY's save held
+as it began; endings A and B under music to their end; the door, the lift, the thresholds, the key tag, the open door's
+solid, the curtains, Pim behind her counter); build 18 (deploy `6b1b31996d1af9f1ff16efb9`: no new rush once BACK AWAY's
+lift stands open, so "Get in the lift" is not pressed under a shove); build 19 (deploy `6b1b966cb866ac9a699ec69f`: R15 to
+R19, Desmond at his take's own walking pace and solid in play, his walk waiting for the player; his 19 lines said again on
+eleven_v4 so he is one voice, measured by tools/voiceid.py; four layers of night haze and two of drifting cloud in the
+town through every window; the banging at 8 s; the corridors' rail no longer across every doorway; what the R14 debug
+missed and why, in its code-review record's last section); build 20 (deploy `6b1c003c395154e6e12ade4e`: R20, the room key
+a card, a card lock on every door, tapped in 508's film with its beep and green lamp; the town's mist curling and drifting,
+the clouds moving; his line in his room before the knock; Desmond runs); build 21 (deploy `6b1c05fe1b9f6235dc5427d9`:
+R21/R22, BACK AWAY made again as his pick "Look, blow, back away": the force shows itself closer each time, seen through
+Spirit Vision, thrown back by BLOW only when seen, faced and close); build 22 (deploy `6b1c0c4873111ba2e1f939f0`: AN
+ENGINE CHANGE, the eye pressed as a finger comes down, as a tap on it while the other thumb holds the stick made no
+click; the spots spaced near the door; the card's lamp seen); build 23 (deploy `6b1c181c85ff227838407293`: R23, the mist
+and clouds one soft field of noise with no edges; the engine no longer throws "−0" for a sliver of a sanity drain); build 24
+(deploy `6b1c336743bfeb98119c0a02`: R24, the chant a soft whispered murmur, BLOW in the middle of the screen in gold (the
+engine's 86th seam, kit.button `mid`), the thing a red and black smoke column, his breath gold, his line on first seeing it,
+the door's push with his sight forced open on it, Sanity, a shake and a red edge (seam 56's new `cine`), its wail and its
+cry; Spirit Vision's own open and close sounds, silent in this chapter since build 1). Builds 25 to 30 (11 and 12 Dec 2026, R26 to R50;
+build 30 live, deploy `6b1cf10e93a5da0d0d3062f1`): BACK AWAY with LP Phiboon worn first, harder, a faint at the fourth
+hit; his grunts, groan and lines through it; endings B, C and D made again (C and D: the walk out of the lift with its
+bob, 508 kept dark, its flickers heard); the seated arms lifted onto the legs (this chapter only); the bathroom corner, the
+television's neck, every peephole through its door; each build in the tracker's section 5. Builds 31 to 33 (12 Dec 2026, R51 to R57): the words thrown over the screen fitted to
+the page (main.js popFit, popClearY: an engine change, every chapter's words over the screen, one-line words untouched);
+endings C and D directed again with a frightening room, the shout, cries of pain, the fall, and closes that say what he
+understood; music at every moment of the chapter (two standing rules above). Build 34 (12 Dec 2026, R58, deploy `6b1dc2407f3337d6aef261ae`):
+the music heard, measured as the game plays it (tools/probes/mixrender.mjs), the chapter's own duck and limiter (the 87th
+seam, `mix`). Build 35 (13 Dec 2026, R59 to R61, deploy `6b1e2b93281aaba830a85dcf`): endings C and D's
+walk to 508 at a brisk walk (it had flown at 14 m/s since build 33, measured by tools/probes/e5c3pace.mjs), the whisper
+louder. Builds 36 to 44 (13 Dec 2026, R62 to R76; build 44 live, deploy `6b1f122e604184907b81fdaf`): his eyes turn to
+Desmond in the lift; Desmond's fused glasses painted dark (his pick) and the skin round them made again from the original
+paint from every side (masters/v31.0/people/facefix, make.sh the recipe), his eyes and brows untouched.
+Its tracker **docs/V31.0-E5C3-BUILD.md** (read it
+first), its plan docs/V31.0-E5C3-PLAN.md. **`src/chapters/e5/e5c3.js` is GENERATED** by masters/v31.0/assemble.py from
+masters/v31.0/parts/*.js: edit the parts, never the chapter file.
+**e5c4, The Thing In The Tree** (S1·19, case seven: a night walk with ten devotees to the outside of Old Changi Hospital,
+the chant he now recognises clearing the path, "don't look, just walk" under a great tree, a devotee's fever and the holy
+water the next morning) was built from 14 Dec 2026 and is LIVE since 16 Dec 2026 at his R64 ("Deploy now", over his R2's
+"show me when whole"): VERSION 32.0, build 99, deploy `6b21f9cf8979b1d2564c6506`, byte-verified (822 files); the M9 checks
+still to run run after, on the live build. Build 100 live the same day (deploy `6b220fdb399114458403be61`): the harnesses green on
+build 99; the mix measured (R58) and the films' music made 3 dB louder, the duck 0.2, five quiet lines lifted. Build 101 live
+the same day (deploy `6b221fb8430f54c4b131fb4f`): his R65 to R70 (the morning's walk through the doorway's middle and Ryan's
+seated shots above his hands; the stances varied; the roadside cabinet closed; the lens drawing 400 m, the engine's
+ninetieth seam `render.far`; the line keeping up with his walk; the game's instructions shorter). Build 102 live the same day
+(deploy `6b22275bccafc6a13623098f`): the balcony aimed at Ryan's face, the line easing to a stop. Build 103 live the same day
+(deploy `6b222b8ada3939fb36b64976`): the morning's walks clear of each other. Builds 104 to 109 live the same day (build 109's deploy
+`6b22d951bd08cc61c8f97ecc`): his R77 to R97 (the group's brisk walk, Spirit Vision's own sounds, EYES DOWN and CHANT ALOUD
+beside it at the foot, the endings' fixes, the village end and the car park filled, the walk in's music, and his five picks
+for the way back: every clear hits hard with each ghost's own end and scream, a miss and a hit's side shown, tearing free
+from a grab, the streak shown, a results card with the best rank kept); each in the tracker's CP10.5 to CP10.9. Build 110 live
+the same day (deploy `6b2300713380bbadd5408213`): his R98 to R104 (the walk in's first game taken out, its heavy places cleared
+by his own breath; the whispered chant under his line, made at last; the way back opening with fewer pocongs; the pocong's
+shroud coming apart; the results card closing with its own animation; CHANT ALOUD needed for two swarms and the tree's last
+hold; the premonition at the hospital, red smoke round the buildings in his sight; the holy water's pour heard; a hit's hard
+shake and pained groan; a walker's bob in every film): the tracker's CP10.10. Build 111 live the same day (deploy
+`6b230e38c51907daa848ecc4`): the premonition's red on the buildings themselves. Build 112 live the same day (deploy
+`6b2318d0735a29901b6b5f7f`): the walks to Ryan at a walker's own pace in every ending (they had peaked at 2.8 to 4.7 m/s),
+the whisper heard, CHANT ALOUD's balance; the tracker's CP10.11 and CP10.12. Build 113 live the same day (deploy
+`6b23213ccca3a7e116cdeb7b`): the walk in's heavy places a dark smoke with a red glow in it, not a stain; CP10.13. Build 114 live
+17 Dec 2026 (deploy `6b235d84a0fdad0a5a218c23`): his R106, the hawker centre as the real Changi Village one stands (red tiered
+sheet, two louvred lanterns, the grey awning, its green wave sign), and his R7's stair view beside his photograph; CP10.15. Build 116 live
+the same day (deploy `6b236b537a138aaea72364a1`): R6's sweep (the forest walls dark under their crowns, no slit of sky; the hall's
+frame and lamp) and his R107/R108 (the bank's bushes a wild simpoh air made on Meshy, nothing else of them changed); CP10.16. Build 119 live
+the same day (deploy `6b23aee28275d45f36b800e4`): his R110/R111, the walk in's whispered chant comes and goes, faded in and out
+(measured by tools/probes/e5c4chant.mjs); CP10.17. Build 120 live the same day (deploy `6b23eb5fefaddc1d54d51e8b`): his R112 and
+R113, the opening's speakers turn a little to whom they talk to and back, eased (tools/probes/e5c4ringturn.mjs); ending B's walk
+to the tree at a walker's pace on ways of their own, nobody through anybody or the bus stop, the ring dealt again where there
+is room (tools/probes/e5c4busclip.mjs PACE=1); CP10.18. Its tracker **docs/V32.0-E5C4-BUILD.md** (read it first:
+milestones M0 to M10, each checkpoint ticked and pushed as it lands), its plan docs/V32.0-E5C4-PLAN.md (written at his R77
+of e5c3's plan, his R1 there: the creative direction, the storytelling direction, what made e5c3 poor and what changes,
+every scene and ending line by line, the checks that run before its first live build). APPROVED by his taps (R2, R4):
+built as written and shown to him ONCE, whole; the four answers kept; the walk back's game KEEP THEM WALKING; the lesson
+card *amanasikāra* (MN 20); two new men, Jason and Ryan; the game the on-rails golden-breath game his R13 to R40 asked
+for (KEEP THEM WALKING replaced). Its code read: docs/V32.0-E5C4-CODEREVIEW.md. **`src/chapters/e5/e5c4.js` is
+GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the parts, never the chapter file.
+**e5c5, The Mirror That Wouldn't Stop Banging** (S1·20, case eight, Season 1's finale: a trip to Thailand with a friend, two hotel rooms side by side, banging near the mirror, her knock, one side of her mirror shaking, the Thevada speaking through his mouth to whatever was in that room, and one instinct: change the room) was built from 17 Dec 2026 from its plan, docs/V33.0-E5C5-PLAN.md (his R3 tap: "Build all as written", shown to him ONCE when whole; R6: the night played as a horror drama in the style of Until Dawn: choices with a moth, quick moments, DON'T MOVE, HOLD YOUR BREATH, glimpses; no game over, no cheap jump scares), and is LIVE since 18 Dec 2026, WHOLE: VERSION 33.0, build 121, deploy `6b25684aa424aa3494346290`, 849 of 849 files identical, after every check of its plan's §17 (the fixture alone, the memory harness alone, episode 1's control and the HUD net green on the release build; every film's lens, look and pace measured; the way in from e5c4's ending by real clicks). Since then his asks R14 to R29, each live as built (the tracker's log): build 125, deploy `6b27c96005f257a44444f09e`, the mirror's held breaths made ANSWER IT (a knock-and-answer, the engine's `echo` kind, the ninety-third seam) at his R28/R29, his whispered chant under the exchange in place of its struck drum; build 126 (deploy
+   `6b27da693a6501d582824cc1`) its touches; build 127 (deploy `6b28083bd00d50866cbc7138`), his R30, an engine fix: the
+   stylesheet rule hiding a chapter's own button in a film, a menu or a card made whole again (cut in two by the rails' rules
+   on 14 Dec, it drew episode 4 chapter 5's SMELL as a page-sized dark oval over its film at the gate); build 128 (deploy
+   `6b28121138256180fcd1e44f`), his R31, an engine fix: a change of chapter set Spirit Vision up from the LAST chapter's
+   declaration (since 20 Nov; episode 5 chapter 4 entered from chapter 3 had no sound at all in it), and episode 5 chapters 1 to 3
+   given Spirit Vision's bed, music and heart. Builds 129 to 137 (21 Dec 2026, R33 to R50): the AAA pass's waves, kept platonic
+   (R37), the banging heard and marked with the mirror shaking (R48, R50), the windows' walls whole (R49), her deeper in the
+   lobby's chair (R38). Build 138 (21 Dec 2026, R52, R55 to R63; live, deploy 6b297bbbc25b8d83e556b2b6): 26 new lines of the night itself (no history made up),
+   the knock, the mirror and the opening each one take, her fall made again from Meshy's Shot_and_Slow_Fall_Backward,
+   chosen by her joints and her skin (tools/probes/skinfold.mjs, new: a fall with the arms out wide folded her armpits
+   into flaps, R59 to R61). Builds 139 to 150 (21 Dec 2026, R64 to R68; build 150 live, deploy 6b29b9ee1d5e2b1ec7e77310):
+   the opening's long stutter gone (every body's paint made ready under the curtain; the finale's light states shipped in
+   src/lightseeds.json; the mirrors' warm drawing shows every hidden thing itself, so no picture program is made on screen
+   as play begins: tools/probes/e5c5stall.mjs), the opening one film ending on play's own view with the chapter's title over the live picture (the
+   engine's hundred-and-third seam, `cardOver`), its phone shots mended by measure (where each head falls: e5c5open.mjs
+   HEADS=1), the corridor's join hidden by a glance at the carpet, never by her back (R37), the Bangkok street given six
+   standing passers-by from the Wai Kru's crowd, two of them walking (R65: a walk the game had laid on each, people/walkers.sh); the endings' last places one take each (A and B into 1203 through its door, B turning to the wall her voice comes through; C lifting from her asleep to the morning at the doors); the glimpses' light in Spirit Vision drawn by the vision itself (it had come out a dark smudge in the negative); DON'T MOVE's phone sensor no longer counted quiet after one long frame (main.js motionLive). Builds 151 to 154 (22 Dec 2026, R69 to R106; build 154 live, deploy 6b2a53ce5ddb2a2fd34165f1): the taxi's inside built whole and the
+   street outside it alive (R69, R72); FACES THAT MOVE, lips read from each voice, blinks, feeling, for Cheryl, Zavier and the night clerk (tools/face,
+   masters/v33.0/people/faces.sh); ZAVIER SEEN in the films (R73: `p55zav`, the nine Prai fight's body, its own copy); every line written again as real
+   talk and recorded (R95 to R98, docs/V33.0-E5C5-LOGIC.md); every film shot again, wide, close and from far off (R81 to R89, docs/V33.0-E5C5-SHOTS.md),
+   every lens and every body eased (R78, R87, R91); her fall slow, blurred, with her shriek and the ring at her arm (R87, R105); ANSWER IT by the rhythm
+   alone (R90), every quick moment answered (R99); each face its own light.
+   Build 155 (22 Dec 2026, R107 to R117; live, deploy 6b2a74f0d57d15e8090c14cf): the opening staged again (the taxi's shaking and her gliding walk were build 152's own easing rule; the
+   taxi clear of the kerb's lamp post; each books their own room; she walks two metres behind him with a suitcase rebuilt and heard), and THE STANDING MOTION CHECK (tools/filmcheck,
+   the rule of R112 above: its baseline holds 153 known faults of the other films, to shrink), which found and mended a camera left up to 1.3 m off its mount after the first
+   glimpse (live since build 121). The stutter (R109) is NOT proved gone: ?diag now lists a film's long frames on the device (main.js stallMark); his screenshot is asked for.
+   Build 156 (22 Dec 2026, R118, R119; live, deploy 6b2a951af7bb47bb3d298423): her way out of her room clear of the wardrobe and of her door in every ending (it was on the motion
+   check's KNOWN list and went live in 155); the two a metre and a half apart wherever both walk, in every film (R115); the check reads each body's posed skin against every solid
+   and the endings as they play with the first choice's mark (98 known faults left of 153); her brisk walk's held frame and his walks' start and stop mended.
+   Build 157 (22 Dec 2026, R109; live, deploy 6b2aa1f9bf4bcc53a3606006): the opening's pause and stutter, a fifth answer. Every shot of the opening is drawn once under the loading
+   screen (the engine's hundred-and-seventh seam, a stage's `preroll`: each cut whole, then everything each shot has staged into one pixel), the look's pass no longer makes a phone's
+   chip write out and load back the picture (the same picture, proved), and a third speed-up (the soft focus's depth from lighter bodies, seam 108) is built and LEFT OFF: measured,
+   it softens hair tips, and an optimisation here costs nothing of how people look. NOT PROVED on his phone (no run here has ever made the pause happen): his ?diag screenshot is
+   still asked for. The lens effect as the connection takes him eased in (77 known motion faults left of 98).
+   Build 158 (22 Dec 2026, R120, R121; live, deploy 6b2abbfd18aa10b443fb94ef): each face lit from the lens's side where the shared face light missed it (the white sparks alone in his dark
+   eyes), the season's close (the ending credits) out of the game and kept whole in the masters folder, and the endings' staging seen in the phone pictures.
+   Build 159 (22 Dec 2026, R122, R124; live, deploy 6b2ae5aa4d0e40f5b87dd82a): the fourth ending's seven lines said again as two friends speak, no fight; the sparks in the eyes soft.
+   Build 160 (22 Dec 2026, R123, R128 to R135; live, deploy 6b2b0936b9a5fcb16bbb6d16): THE EYES. Closed lids are paint on the face's own skin, closing onto one smooth surface, in the clean
+   skin's colour, with soft thin lashes on the lid's edge; the dark round Master Zavier's eyes (half his paint, half the shape under his brow) mended in his files, near and far body alike.
+   How and why: docs/research/V33.0-EYELIDS.md; the recipe masters/v33.0/people/faces.sh makes the four shipped files (tools/face: lidatlas, facerig, lidpaint, delight, bandsoft, glbset).
+   Build 162 (23 Dec 2026, R125 to R127; live, deploy 6b2b3f6793e75310f37bd621; build 161 was built and never sent: the session's permission check held its deploy command until he allowed it; snapshot
+   /home/user/e55-s162a): the street run on 620 m either way with the city round it and its small things; from the rooms the real street under the window, low roofs, mist, the far city
+   picture sharpened twice. 161 had the road plain black from a standing height (each long flat piece was one piece 1,240 m long: laid in 20 m lengths in 162, b_world.js runX).
+   Build 163 (23 Dec 2026, R136, R138, R139; never sent by itself, live inside build 166; snapshot /home/user/e55-s163a): Master Zavier's open eyes
+   1.8 mm taller and both built to one measure, soft lashes that are seen, a thin faint shade at the top and bottom of each (tools/face/eyetall.py; the recipe faces.sh; only
+   assets/p55zavh.glb changed; docs/research/V33.0-EYELIDS.md section 5).
+   Build 164 (23 Dec 2026, R140, R141; never sent by itself, live inside build 166; snapshot /home/user/e55-s164a): a little more shading along his
+   upper eyelid's edge (a soft shade on the lid's own skin: tools/face/eyetall.py TALLLID; docs/research/V33.0-EYELIDS.md section 5b).
+   Build 165 (23 Dec 2026, R142 to R151; never sent by itself, live inside build 166; snapshot /home/user/e55-s165a): Master Zavier's eyes as he picked them step by
+   step: each 4.4 mm wider (2.3 at the outer corner, 2.1 by the nose), the upper edge one even arc, the strongest shade, lashes a quarter longer and run out to both corners, and no
+   faint triangle over the shut lid (the closed lid is filled from the sheet WITHOUT the lid's shade: tools/face/lidatlas.py T2, facerig.py EDGETEX; the recipe prints what of the
+   shade is left shut). Of R137: the city's lit windows no longer speckled, the towers' tops varied. docs/research/V33.0-EYELIDS.md section 5c.
+   Build 166 (23 Dec 2026, R152; LIVE, deploy 6b2ba064ddfcb7966854e8ee, and it carries 163 to 165, which were never sent by themselves; snapshot /home/user/e55-s166a): each of his brows drawn 2.5 mm toward his nose at its
+   inner end, from its own paint (tools/face/browin.py; the recipe's BROWX; docs/research/V33.0-EYELIDS.md section 5d).
+   Build 167 (23 Dec 2026, R154, R155; LIVE, deploy 6b2bca4942e88921c60eccd4; snapshot /home/user/e55-s167a): the taxi's
+   driver sits upright and fits his seat. He was bent by my own casting rule (the head-damping every person's TALK take gets: his one take is his sit, and its middle is a man with
+   his chin on his hand: c_cast.js `damp: false`), and through the seat because R94 changed his take and never fitted him again. He is fitted whole by measure (b_world.js CAB.drvFit;
+   c_yfilm.js drvFit, seatLift's `sliftTo`): reclined 14 degrees, legs laid to the floor by the engine's seated legs, each hand on its own thigh in that thigh's frame; the motion
+   check's `seat` kind reads every rider against their seat. His hands are on his legs, not the wheel (no Meshy driving animation; no finger posed by code): said to him.
+   Build 168 (23 Dec 2026, R153, R156, R157, R158 to R168; LIVE, deploy 6b2c0fb80afb3ee154ca2f8a; snapshot /home/user/e55-s168b): the street's buildings real (two rows of shophouse fronts, the hotel a tower with
+   its sign, the railway's viaduct, the road, 37 people, sellers, riders, tuk-tuks: b_worldr_rows.js, b_worldh_hotel.js, b_worldx_life.js) and the roofs and traffic under the rooms' windows
+   (b_worldu_above.js); the three visions and every phone picture's mends; EYES AS SHAPES, right from the side, ONE set of lashes from open to shut (R162, R165: tools/face/eyeform.py); a face large enough to be read
+   is ALWAYS the full one (R167: c_zface.js FACEFAR; the motion check's kind `face`); "Encounters" alone over the chapter's title (R163, R164); the opening's worst moment a third lighter than build 167's
+   for a phone, each new thing's pictures at the size they are seen at, proved the same (R157: tools/texfit.mjs, texsame.mjs; e5c5price.mjs LIST=1).
+   Build 169 (23 Dec 2026, R169: the eyes twitching from side to side; never sent by itself, live inside build 171; snapshot /home/user/e55-s169d): one place lays every eye in every film and in play (c_zface.js eyesGo: it goes once for a
+   real change of look, eased, then rests; the random darts gone), the glint half as far as the iris; held on every build by the motion check (kind `face`: 95 stretches in four films of build 168, none now).
+   Build 170 (23 Dec 2026, R125, R166 and R69's light; never sent by itself, live inside build 171, and it carries 169; snapshot /home/user/e55-s170d, chapter sha1 a5186827249e): THE COMPREHENSIVE DEBUG, every line of the
+   finale and of the engine since 16 Dec read by five forks, each fault proved, mended and read again (docs/V33.0-E5C5-CODEREVIEW.md: who met each one). The worst: the Thevada's voice was SILENT for
+   everyone who played from the start (its takes were never decoded; every probe had begun by a Continue, where they are: tools/probes/e5c5whole.mjs plays the whole night in one sitting and
+   `__enc.sndAsked` says whether each sound asked for could be heard); a quick moment's "Got it" and "Too late" never once drawn since 152 (R99); Cheryl gone from her room after a vision; the finale
+   not loading on a phone without canvas roundRect (every new canvas call is guarded: Safari before 16, Samsung Internet before 18); a desktop stuck after "Step back". THE FACE STANDARD (R166:
+   docs/FACE-STANDARD.md; the night clerk's face made by it, nobody excused). THE REAL LIGHT in the two ninth-floor bedrooms (b_world.js RLP, RLPLACE; masters/v33.0/light); the lobby, the corridors and
+   1203 looked worse with it (the lobby and the corridors have it since build 176, in their own white). The hundred-and-ninth seam, `introBeds` (an opening's own loops unpacked before it begins: R109's last lead).
+   Build 171 (24 Dec 2026, R171; LIVE, deploy 6b2c923da9ba9908b7f6c413, and it carries 170 and 169; snapshot /home/user/e55-s171e, chapter sha1 9f5f4d4cb446): the whole night played by real taps and read picture by picture: the ring at her
+   fall on her arm and in the picture on every screen (R87, called done in 153 and not so), her mouth open as she shrieks, a quick moment's mark and words whole on any page and the film look's glow without its red blotches (engine), her
+   face above the question on a short page, the answers of a choice solid.
+   Build 172 (24 Dec 2026, R173 to R177; LIVE, deploy 6b2cae828e8207a35161b6f6; snapshot /home/user/e55-s172a, chapter sha1 27e0cbb7d579): THE BRIDGE INTO SEASON 2 IS IN THE GAME ("The bridge is good, but the images ... can pick
+   better ones"; "I said the most memorable not just peak moment"): after the season's last card the mirror opens and the way goes back through all twenty-five chapters, each pane its most memorable scene, thought
+   about one by one (the list and why: docs/V34.0-S2-BRIDGE.md section 7; the wheelchair's kept), into her face of the first night; then his telephone, plain at last: My mobile number, its digits never still, and
+   the casebook's next words over it. Its kit, tools and README: masters/v33.0/bridge-s2 (its two parts are the game's now: edit masters/v33.0/parts/c_zzbridge.js and y_zbridge.js).
+   Build 173 (24 Dec 2026, R170, R178; LIVE, deploy 6b2cdd01935e601d95b6bed2; snapshot /home/user/e55-s173e, chapter sha1 2bc04d1ab8d3): THE FACES OF THE FINALE PLAYED BY AN ENGINE OF THEIR OWN (src/faces, `ctx.faces`): sixty-nine
+   movements a head, real teeth and a tongue, every line's lips from its own voice, an acting note, the listener's face, and a real person's brows, lids and cheeks under it; the strength of every feeling taken from
+   actors measured and open libraries, never a guess. docs/V34.0-FACES-PLAN.md (section 8.1 where it stands, 8.2 what its first pictures taught), docs/research/V34.0-FACES-LEARNT.md. His answer
+   to the four-way video was R180: build 175.
+   Build 174 (24 Dec 2026, R179; LIVE, deploy 6b2cebf57dc52f69f43b1ef0): Zavier's brows two again, plain skin between.
+   Build 175 (24 Dec 2026, R180; LIVE, deploy 6b2d10429c33158d26d69ce6; snapshot /home/user/e55-s175b, chapter sha1 33e4fd7f98dd): THE FINALE'S FACES A SECOND TIME, judged by what each face is TAKEN FOR and not by its millimetres alone: every head its own recipe of every feeling, another for the brows while the mouth
+   talks, a real person's listening face under whoever is silent, lines, blood and wet lids on the skin, the heads cleaned, 110 lines acted again. docs/V34.0-FACES-PLAN.md section 8.3 (what was wrong, thirteen points), docs/FACE-STANDARD.md section 5 (what every new person gets, in order). The other chapters' faces come after his word on these.
+   Build 176 (24 Dec 2026, R181's list; LIVE, deploy 6b2d20aa73da7b188e1b8325; snapshot /home/user/e55-s176a, chapter sha1 c0f78c4c1c43): the real light in the two corridors and the lobby, each place in its own white (b_world.js RLW; 1203 and 1205 keep their blue, judged twice);
+   Cheryl's face in her fall; a tapped item's words in the bag on a phone turned sideways.
+   Build 177 (24 Dec 2026, R184 to R187; LIVE, deploy 6b2d28ada0900c95e402576c; snapshot /home/user/e55-s177a, chapter sha1 9773f6732a88): THE QUIET FACE: eyes open, everything felt small, slow and even, Zavier calm in every scene; the lips made from every sound of
+   every word and timed by the sound's own clock. docs/V34.0-FACES-PLAN.md section 8.4; the motion check refuses a face that is not still.
+   Build 178 (24 Dec 2026; LIVE, deploy 6b2d3f1a47d5a53210405095; snapshot /home/user/e55-s178c, chapter sha1 95167ec1ef7b): the eyes go to a look first and hold it while the head follows; no two people blink at once.
+   Build 179 (24 Dec 2026, R195 to R209; LIVE, deploy 6b2d517670428f5bcf534d38; snapshot /home/user/e55-s179d, chapter sha1 b0a065b2d100): A REAL PERFORMER'S RECORDED FACE ON EVERY LINE, said and listened to, on Cheryl, Zavier and the clerk exactly as they are (docs/V34.0-FACES-PLAN.md section 8.5); THE PEOPLE LIT BY THE PLACE THEY STAND IN (b_worldz_people.js,
+   assets/p55sky.glb made by masters/v34.0/light: again whenever a body's file is made again), Zavier's lilac face mended; Cheryl's walk without its limp, and a hurry where she hurries (R207).
+   NEXT: the same performers' bodies moving with their voices, and true light where there is none yet (1203, 1205, the lift, the taxi, the morning); then before and after judged moving, blind, on the rented card (tools/gpu).
+   LIVE NOW: build 183, deploy `6b2d613ac48ef24453d67baf`, 897 files identical; snapshot /home/user/e55-s183a; chapter sha1 cc16cd2db05b; from e3118433 (24 Dec 2026, 18:16 UTC).
+   STILL OWED: his word on the opening's stutter (R109: his phone, or its ?diag). SEASON 2: "Not yet", his tap of 24 Dec 2026 (R183): never raised again until he does (its plan: docs/V34.0-SEASON2-PLAN.md).
+  HIS ASKS OF THREE DAYS, EACH WITH ITS STATE: docs/V33.0-E5C5-ASKS.md and his
+   page https://claude.ai/artifact/GvGJDFm1WfqdpoXTfJuq9e, both written by masters/v33.0/asks/asks.py (a new message is a row there too).
+   HIS R41 TO R47 AND R51 TO R54 (the films shot as one connected movie, an auteur's framing; the
+   people talking far more): docs/V33.0-E5C5-DIRECTION.md, read first. Its tracker **docs/V33.0-E5C5-BUILD.md** (read it first: M9's log). Waiting on his ear: the thirteen pieces of music, two takes each, on a page (https://claude.ai/artifact/WWLFYbexPVuTs6d9mdSLJp). **`src/chapters/e5/e5c5.js` is GENERATED** by masters/v33.0/assemble.py from masters/v33.0/parts/*.js: edit the parts, never the chapter file.
+
+## Rules replaced (moved from CLAUDE.md, 24 Dec 2026, R226: his later words stand over them; kept word for word)
+
+The first section as it stood from 18 Nov to 24 Dec 2026 (now "THE WORKFLOW COMES FIRST" and docs/WORKFLOW.md):
+
+#### EFFICIENCY COMES FIRST (Chad, 18 Nov 2026: read this before anything else)
+
+His words that evening: *"I'm not going to wait 3 hours, build everything immediately and deploy immediately, and
+only further build if the tests find anything new"*; *"Im tired of telling you that you are inefficient, i already said
+many times build as fast as you can, deploy, then let the tests run. If the tests takes 6 hours, are you going to wait 6
+damn hours to build? Use your common sense. Why do you keep forgetting this"*; *"Also i want you to swear you will always
+remember how to be efficient"*. A promise does not survive a session; this paragraph does. Every time:
+
+1. An ask or fix is BUILT AND DEPLOYED the moment it is written (static checks, build, deploy, byte check); nothing waits
+   on a test, probe, review or photograph still running. A CHECKED BUILD GOES LIVE BY ITSELF, NO QUESTION PUT TO HIM (24 Dec 2026, R171 of
+   the finale: *"Put it live automatically, you should not need my permission for it"*).
+2. Tests run AFTER, on the live build, in the background; never wait on them to build the next thing. A new build ends
+   the old build's round; the round restarts on the new build's snapshot.
+3. Build again only when a test finds something NEW.
+4. At most two browsers at once on this box (five made spurious failures, 18 Nov).
+5. A question from him is answered at once, on one phone screen, while the work goes on.
+
+**NO PICTURE EVER HOLDS A DEPLOY** (Chad, 21 Dec 2026, R62 of the finale: *"Why are you letting the photographing bottleneck
+your work? Learn how to be more efficient PERMANENTLY. THIS IS NOT THE FUCKING FIRST TIME I SAID IT"*; build 138 sat
+built and booted for twenty minutes while I waited on a photograph run that stalled twice). The moment a build has booted
+the chapter it changes (any probe that plays it counts), it DEPLOYS; every photograph, measure and probe runs AFTER, on
+the live build. The body rules' "before it goes to him" means before I REPORT a pose as right, never before it deploys.
+While a probe runs I do the next piece of work (records, the next fix), never sit on it; a probe silent past its usual
+time is stopped and started again alone, once, then left for later.
+
+**BUT NOT ONE DEPLOY PER SMALL FIX** (Chad, 24 Nov 2026: *"I think you deploy way too excessively now, even 1 small
+change gets deployed and wasting time"*). My own small fixes (a debug round's findings, a tweak) are BATCHED: made and
+checked on a local build, live ONCE when the batch is in. One of HIS asks still goes live as soon as it is built and
+seen to boot, so he can play it at once; rule 1 (never wait on a test) stands.
+
+On helpers, as it stood from 30 Nov to 24 Dec 2026:
+
+- NO HELPERS: I DO IT ALL ("Your helpers approach have been complete crap so far and they do a worse job than the crap you
+  are already doing. Who told you that helpers were the way to do it?", 30 Nov 2026, and his pick of "No helpers, I do
+  it all", R31 and R32 of docs/V29.0-E5C1-PLAN.md; then, when episode 5 chapter 2 was set up with five helpers again
+  because that word lived only in the last chapter's plan: "I thought i told you to stop fucking using helpers", 4 Dec
+  2026, R14 of docs/V30.0-E5C2-PLAN.md). Every piece of the work is done by me, in this session: building, models,
+  sound, research, checks and reviews. No subagent, helper, background agent, reviewer or reader is started for any of
+  it, at any effort. Where an older rule here names a helper, an independent reviewer or a reader (the effort fitted to
+  the work, v28.0; the end check's independent reviewer, v24.35; a blind reader's leads, R28/R30; the independent
+  reader of a fact, v21.22), that checking is done by me and by the measures, never by a helper. A long job runs in the
+  background as a command (a build, a probe, a deploy), never as an agent. (v29.0, R32; v30.0, R14)
+  HIS LATER WORD, OVER THIS RULE (22 Dec 2026, R117 of docs/V33.0-E5C5-PLAN.md: "You need to hurry the fuck up and parallelize your work. Split the easy and routine work to sub
+  agents. Do the hard ones in parallel, dont get bottlenecked by waiting for photos and probes."; R106 and R116 before it): THE EASY AND ROUTINE WORK GOES TO SUB AGENTS (records, the
+  history, the text sheet, a list, a recipe run again, a harness run once the labs are shut), each briefed with exactly what to read and what to hand back, at low or medium effort,
+  told to commit nothing; what they hand back is read before it is used. THE HARD WORK STAYS MINE (design, direction, a body, a fault's cause) and goes several pieces at once: a
+  probe, a build or a picture run goes in the background and the next piece is begun in the same step; nothing is waited on that something else could be done beside. Never more
+  than two browsers at once on this box, so a helper is given no browser work while the labs are open. (v33.0, R117)
+  AND HIS WORD OVER THAT (23 Dec 2026, R159: "Spawn as many agents as possible working in parallel, all on opus 5.6 max effort, with proper full context and all md amd rules provided to them just like
+  what you have access to"): the open work is split into pieces that do not touch one another and each is given to a FORK of the session (Agent, `subagent_type: "fork"`: it carries the whole conversation
+  and this file, on the session's own model and effort), as many as the machine can feed. Each has its OWN copy of the parts and its own assembled chapter (`ENC_PARTS`, assemble.py `--out`, scratch
+  ag/<name>), edits nothing shared, writes nothing to git, and hands back a patch; every patch is read and merged by the session, which alone builds, checks and deploys. What bounds it is the machine
+  (four cores, 16 GB: three labs and two probes at once; a lab sleeps between requests since that day), never my wish to hold the work. AND EVERY PIECE IS REVIEWED BY THE SESSION BEFORE IT GOES IN
+  (R160: "Dont u need to review each agent's code and work too"): the patch read line by line, what it removes too, against the plan and these rules; its pictures opened full size and taken again on the
+  merged game; its numbers run again, never taken on its word; what does not pass goes back to the fork with the reason. (v33.0, R158 to R160)

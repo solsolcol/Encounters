@@ -680,3 +680,147 @@ full size, and goes live in a batch; R99 goes live alone, first.**
 - SEEN IN ITS PICTURES AND LEFT FOR ITS GROUP: on 568 x 320 the objective rests under the short stats (the narrow
   page's own rest) where it could stand beside them; the fullest state on that page (objective with its timer, the
   banner, a subtitle, seven buttons) is clear of everything but fills the middle of the picture.
+
+## 11 · THE LAW OF THE HUD, whole, with what each build of it taught (moved from CLAUDE.md word for word, 24 Dec 2026; its bones stay there)
+
+- THE HUD IS ONE DYNAMIC LAYOUT, NEVER A FIX AIMED AT ONE PHONE ("the UI endgame is to make all ui elements size and
+  layout and placement completely and fully dynamic and responsive to all kinds of scenarios with a powerful collision
+  and clipping logic ... regardless of phones, browsers or dekstop at all possible kinds of resolutions and aspect ratio
+  , landscape or portrait ... even in the most extreme edge case"; of his Samsung page: "if we were to resize just based
+  on this samsung example, it would have screwed up other phone sizes, browsers, and also screw up the desktop layouts
+  too ... it becomes too specific and too much headache to maintain different layouts and fixed for different cases. But
+  if it were truly dynamic in a perfect way, this wouldn't have been an issue", 7 Dec 2026, R82 and R83 of
+  docs/V30.0-E5C2-PLAN.md). A HUD or screen change is never one more hard-coded number or one more screen case: sizes
+  come from one scale worked out from the page as it really is (today's look kept wherever everything fits), places from
+  one logic that measures what is drawn; a thing that must clear another reads where that other really is. His fear is
+  SILENT BREAKAGE ("whether doing so will break many things silently until i find out by myself", R84): nothing of the
+  HUD changes ahead of the net that would catch it. A COLLISION FOUND IS NEVER MENDED BY A RULE FOR THAT PAIR ("im not sure
+  your fix is too specific or not, which will cause other issues further down the line", R89, as I began one for the
+  party tiles and the objective): it goes onto the layout's list and is mended by the general logic. And WHAT IS SEEN IN
+  A PICTURE IS SAID THE MOMENT IT IS SEEN, whatever was being looked for ("You dont see this overlap and collision?",
+  R88: I saw it in my own check picture and went on reading the subtitle). The plan and its stages:
+  docs/HUD-LAYOUT-PLAN.md (its §6: taken as the whole of it, the net first). (v30.0, R81 to R89) AS BUILT (build 28):
+  shell.html is written at FULL SIZE in plain px and rem, and never for a phone: the build makes every length follow the
+  one scale (tools/hud/unitize.py; main.js `hudScaleSet`). A HUD thing is a ROW of `src/hudlayout.json` (it stays, or
+  it gives way in its band's way to everything placed before it: main.js `hudFit`), never a rule about two things. A give
+  is taken only if it clears everything and stays on the page, else the thing rests where it did (never worse than
+  before); it keeps its own middle or goes down, never sideways across another; what a finger presses keeps its size
+  when its drawing shrinks. Every such change is proved by the HUD's own net (Testing) against a baseline of the build
+  before it. SINCE BUILD 29 (R92, his tap "Smaller still"): on a page smaller than its layout was drawn for, the HUD
+  gives up room one and a half times as fast as the page loses it (his Samsung page with both bars, 384 x 650: three
+  quarters), and THE FLOOR IS A FINGER'S, 0.75: under it something he presses is under 40 px (two smaller floors were
+  refused by the sweep of their own builds). A pressable thing reaches half-way to its neighbour and no further,
+  measured from its own edge. And A THING THAT APPEARS IS PLACED BEFORE IT IS FIRST DRAWN: a change of the body's
+  classes or of a row's own is read in the same task (main.js `hudFitNow`), and a thing still fading in counts as
+  there (`hudFitSeen`): on build 28 the refusal's words stood two frames over a fight button before stepping aside,
+  and the harness that measures in that very task (fixturetest tagHudPhone) was right to stay red.
+  SINCE BUILDS 30 AND 31 (R93, R94): A WINDOW IS FITTED TO ITS PAGE BY MEASURE (main.js `winFitOne`, a minigame's
+  instructions `evWinFit`; the registry's `windows` and `winfit`): at full size wherever it holds everything; drawn
+  smaller by exactly what it takes (`--winK`), NEVER SO SMALL THAT ITS WORDS STOP BEING READABLE (never under three
+  quarters, no sentence under 11 px, no label under 9); and where that is not enough it scrolls AND SAYS SO (the mark
+  at the foot of what scrolls). A new window is a row of `winfit`, never a rule for one phone. It stands under what
+  stays across the page's top and clear of the round buttons AND THEIR LABELS, below or beside them, whichever leaves
+  it more room. Learned the hard way, each caught before it went live: one floor for every window drew the three Sak
+  Yant in letters 8.5 px tall (a check that finds nothing cut or covered passes a window too small to read: the
+  smallest sentence is now recorded and counted); a least height is never written on "every button of a window" (a
+  column's piece loses the one the column gives it, and the Sak Yant cards were squeezed over one another); the mark
+  is given only to a box that really scrolls. A PROBE OPENS A WINDOW AS A PLAYER REACHES IT (the selector through the
+  pause menu; an item's bigger view only where the bag offers it): two of the sweep's "faults" were its own. And A
+  THING THE LOGIC PLACED DOES NOT MOVE AFTER IT IS FIRST DRAWN with nothing new on the page to move it for
+  (tools/hud/hudmotion.mjs: two such hops had been live since build 28).
+  SINCE BUILD 32 (R95, his tap "Compact cards"): A WINDOW MAY HAVE A SHORT FORM, named in its row (`compact`) and
+  TAKEN ONLY BY MEASURE: where its full form, drawn as small as its words allow, still holds more than its page
+  shows, and its short form then shows MORE OF ITS CARDS WHOLE AT ONCE (a count, each card's foot against its
+  list's); else it stays as it was; never by a page's size (main.js `winFitHeld`; the choice of one: each card a
+  row, the picked card's long words in one box under them). WHAT A TAP OPENS MUST NOT MOVE WHAT IS TAPPED: that box
+  holds every description in its one cell and so has the height of the longest from the first moment (two quick
+  taps on a card confirm it; a card that moved under the finger could have confirmed its neighbour). "Does it fit
+  whole" was the wrong question for the short form (the two smallest pages missed it by 2 and 36 px and fell back
+  to cards with hundreds of pixels out of sight): ask which form shows more.
+  SINCE BUILD 33: A WINDOW ON ITS WAY OUT IS LEFT AS IT STANDS (a row's `still`: the classes that mean it is
+  leaving; not fitted while one stands, its marks off): build 32 fitted the choice of one again under its own seal,
+  with every animation at its end, and the seal's unseen rings lit "more below" over the card being sealed. A
+  WINDOW LEAVING IS A STATE OF ITS OWN AND IS IN THE NET (tools/hud/sealcheck.mjs: every card confirmed on every
+  page, the window read while it seals); A MARK MUST HAVE SOMETHING UNDER IT (wincheck `falsecue`). And THE CHECK
+  BY THE THING ITSELF ON THE LIVE BUILD, a real tap on the real button, is made for every ask however green the
+  sweeps are: it found this an hour after they had all passed.
+  SINCE BUILD 34: WHAT IS OUT OF SIGHT MUST BE SOMETHING. The foot of a box is air (its padding; a card's padding
+  and edge under its last line): asked of the box's whole scroll length, "is there more below" lit the mark over
+  CONTINUE on the episode card with everything in sight (since build 31, on his own page size). The engine takes
+  the air off (main.js `winMoreSet`); the check reads what a box hides BY THE THINGS IN IT, words, buttons and
+  pictures, never by its scroll length. A NEW CHECK IS POINTED AT EVERYTHING THE DAY IT IS WRITTEN (it found this
+  on its first full reading), AND ITS FALSE FINDINGS ARE READ AS CAREFULLY AS ITS TRUE ONES (49 of its first 55 were
+  its own, told apart by one picture). And fixturetest is run WITH NOTHING BESIDE IT: one of its checks judges a
+  picture against the picture's own noise, and went red beside a sweep and beside a build, never alone.
+  SINCE BUILD 36 (R99: "Look at how much space the sanity, awareness, wisdom hud are taking on such a small layout"):
+  A HUD THING THAT STAYS MAY HAVE A SHORT FORM, a row of the registry's `forms`, drawn by the stylesheet under its
+  class and TAKEN ONLY BY MEASURE (main.js `hudFormsRead`: where its full form would reach further down the page
+  than the row's share of the page's height; the stats: one line a row past three tenths), never by a page's name
+  (HIS ONE EXCEPTION, R100: the stats' short form on every phone, always);
+  the full form is laid, measured and the class decided in one task, before anything is drawn. A NUMBER THAT MIRRORS
+  ANOTHER THING'S SIZE IS READ FROM THE THING where the thing can change form (`--statsRest`: the five rests that
+  were "166px" under the stats). A REFERENCE PAGE IS A CLAIM THAT THE LAYOUT FITS IT: the short page's was 568 x 340,
+  never looked at with everything on it; it is the narrow page's, turned (780 x 360), so a phone is drawn at the
+  same scale whichever way it is held (the give and the floor are his, untouched). And IN A REPORT A CHANGE IS
+  EXPLAINED ONLY BY A DIFFERENCE from the baseline (another scale, give, form or window fit), never by a state
+  ("the scale is under 1 there" waved through every change on the very pages his phone has: tools/hud/hudreport.py).
+  SINCE BUILDS 37 AND 38 (R97: "And for those items and tasks still not done, finish them"; a page turned
+  sideways): THE ROUND BUTTONS ARE A FLOW (the registry's first row, `items`; main.js `hudFitFlow`): each stays
+  exactly where it rests while it is on the page and nothing that stays lies over its own circle; the rest go into
+  a second column from its top; a column ends at the first thing in its way. A FORM MAY BE TAKEN BY MEETING
+  (`forms`, `meets`: a weapon's buttons take their row where their column would meet a round button at rest). A
+  THING AT REST GIVES WAY FOR WHAT LIES OVER IT, NOT FOR WHAT STANDS NEAR (a row's `touch`): the design's own
+  clearances are smaller than any clear space a logic keeps, and three cuts of build 37 forgot it (a button slid
+  under FIRE; a desktop's label near the stats sent five buttons into the picture; and, LIVE for a day, the walk
+  hint squeezed beside a weapon's buttons on every upright phone). A WINDOW'S SHORT FORM, for any window
+  (`compact: true`, `count`): taken where it shows more of what it counts whole, each no smaller than a finger;
+  IT MAY NOT SQUEEZE ONE OF THEM (the bag's wide form was taken on a 320 x 553 page for four worn slots shown
+  whole, with the ten carried ones pressed into a strip); where both forms show as many, the one DRAWN LARGER.
+  `underIf`: a window stands under these too where it then still shows all it holds, else it is solved again
+  without them (never worse than before). A box that scrolls by design in a form says so (`--winOwn`) and is not
+  counted as room the window lacks. A PRESS WITHIN A FINGER'S REACH OF A SMALL BUTTON IS THAT BUTTON'S (main.js
+  `pressAt`: one rule for every window, no button named or redrawn). THE NET, learned the hard way: A THING LEFT
+  OUT OF A COMPARISON BY NAME IS A THING NOT COMPARED (I told the report to ignore the walk hint because two runs
+  disagreed about it, and the hint is where the fault was: mend the probe so the runs agree); A ROW OR A RULE
+  GETS ITS STATE IN THE NET THE DAY IT IS WRITTEN (the badge and the prompt went live as rows no sweep had shown;
+  the decision with no objective up read the stats and no case had one); a probe holds up what the game's own
+  timers take away (states.mjs HINT_ON); and THE CHECK'S OWN STRENGTH IS MEASURED BY PLANTED FAULTS
+  (tools/hud/hudplant.mjs: sixteen ways of spoiling the HUD, laid and read in one task of the page): its first
+  run caught 27 of 32 and showed that `off` had only ever fired by a rounding's leftovers (every thing was
+  trimmed at the page's own edge before it was asked whether it was off the page). A release is built AGAIN from
+  the corrected source whenever a sweep refuses something after it was built: build 38 was, twice.
+  SINCE BUILD 39 (R97, R100; the stat bars compact on every phone: its own rule below): A THING THAT SLIDES (a running
+  minigame's words) KEEPS ITS ORDER BETWEEN ITS NEIGHBOURS WHERE A PLACE THERE HAS NOTHING OVER ANYTHING; WHERE IT HAS
+  NOT, NOTHING OVER ANYTHING COMES BEFORE THE ORDER: it takes the clear place NEAREST ITS REST, in its own column past
+  a neighbour or beside whatever is placed, asked with the clear space and then for a place that merely touches
+  nothing (main.js `hudFitRight`). "Above or below by its middle" alone was fragile: a box 25 px shorter flipped
+  which side of its dial it belonged on, and two cases were worse than the live build (never shipped: A CHANGE IS
+  COMPARED WITH THE BASELINE CASE BY CASE, by the area lying over things, and a case that is worse is a refusal
+  whatever the totals say). "Beside the thing most in its way" chose the stats' corner, not the dial: a search
+  names no thing, it takes the nearest clear place. A BRIEFING THAT STANDS LOW stands under the stats and the
+  objective where the page holds it whole there, else it is an ordinary briefing while it is up (`lowUnder`,
+  `lowOver`); what the top of the page says is placed under a briefing when it is new (`hudFitTopSig`). A NARROW
+  PAGE THAT IS WIDE FOR ITS HEIGHT IS NOT AN UPRIGHT PHONE (568 x 320, 640 x 360): a rule written "640 px wide or
+  less" for upright phones is scoped by the page's SHAPE too. A DIAL IS DRAWN WHOLE ON ITS PAGE (the lotus hung
+  10 px off a sideways page's foot). A SHORT FORM IS LOOKED AT ON EVERY WIDTH BEFORE IT IS TAKEN EVERYWHERE: the
+  stats' was drawn for the box his own page gives it and pushed its longest row out to the right on every other
+  phone width; rows that must line up share ONE measured width (`even`, `hudFormEven`). AND THE SWEEP READS A STATE
+  ON THE PAGE IT WAS OPENED ON where a thing takes its size from the page as it opens (tools/hud/hudsweep.mjs
+  FRESH=1): opened on a tall page and then resized, the steady ring was read 117 px across where a player's is 96.
+  SINCE BUILD 41 (R97's leftovers): A ROW THAT SLIDES MAY HAVE A SHORT FORM (the registry row's `short`: a running
+  minigame's words without their title), TAKEN ONLY WHERE THE FULL FORM, PLACED AS WELL AS THE PAGE ALLOWS, STILL LIES
+  OVER SOMETHING, laid and solved again in one task; NEVER FOR A PANEL DRAWN IN A WINDOW (a layer that dims the page
+  stands over the HUD by design: `hudFitWindow`); NOTHING OF IT CARRIED from one minigame or page to the next. Three
+  cuts were refused by their own sweeps before that held. A THING THAT DOES NOT NARROW IS NOT HELD BY A STRETCH
+  NARROWER THAN ITSELF (it goes on down), and a row may say how far (`limit`). A THING THAT BEATS FOR EVER (the eye's
+  button asking) is measured before its beat and judged at the largest of it from the first instant (`hudFitRect`,
+  `hudFitBeat`); what a finger presses does not beat with the drawing. A HUD THING WITH NO STATE IN THE NET IS NOT IN
+  THE NET: the broken amulet's banner lay over the objective on most phones and no sweep had ever raised it; found by
+  READING THE STYLESHEET RULE BY RULE (docs/HUD-CODEREVIEW.md section 3b), which also found a layer the stylesheet
+  generated (`::after` with words: IN NO LIST, so nothing kept clear of it and no check could see it: the eye's word
+  is a real piece now) and a fault of ALIGNMENT, which no check of what lies over what can see (a worn amulet's
+  number pushed sanity's bar out of line: its own check, tools/hud/barscheck.mjs). A THING THROWN FOR A SECOND (the
+  number a point of sanity leaves as) is placed as it is made, against what the layout has placed, by where its
+  animation really shows it. A MEND IS LOOKED AT IN ITS OWN PICTURE BEFORE IT IS BUILT ON: four of this build's first
+  mends were refused that way (the bars a fifth shorter and "AWARENE..." cut; the number on top of the figures; the
+  short words on an iPhone that had no fault; the party list drawn over the menu button).

@@ -3570,9 +3570,11 @@
         rbox(alu, x, 0.850, z, 0.0125, 0.230, 0.0080, 0.002); rbox(blk, x, 0.962, z, 0.022, 0.030, 0.020, 0.005); }
       rbox(blk, 0, CASE55.GY, z, 0.170, 0.030, 0.027, 0.011); rbox(btn, 0, CASE55.GY + 0.0165, z, 0.034, 0.005, 0.014, 0.002); flush(CASE55.m); }
     if (have(WK.bag)) place('packOnHisBack', WK.bag, 0, 0, 0, Math.PI, { parent: PACK55, h: 0.46 });
-    function caseRoll(grip, ry, y0 = 0) { const C = CASE55; if (!grip) { C.g.visible = false; return; }
+    /* (24 Dec 2026, H-REVIEW: in the hotel's own shot she stood with it at her left, and the picture she set off in it stood at her right, 94 cm away: live from build 155) TAKEN UP, never swapped: `q` where it stands (as caseStand has it), `k` how far it has been drawn from there to her hand */
+    function caseRoll(grip, ry, y0 = 0, q = null, k = 1) { const C = CASE55; if (!grip) { C.g.visible = false; return; }
       const gy = C.GY - C.WY, gz = C.GZ - C.WZ, L = Math.hypot(gy, gz), h = Math.max(0.35, Math.min(L * 0.9995, grip.y - y0 - C.WY)), d = Math.sqrt(Math.max(0, L * L - h * h));
-      C.g.visible = true; C.g.position.set(grip.x - Math.sin(ry) * d, y0 + C.WY, grip.z - Math.cos(ry) * d); C.g.rotation.y = ry; C.t.rotation.x = Math.acos(h / L) - Math.atan2(gz, gy); }
+      C.g.visible = true; C.g.position.set(grip.x - Math.sin(ry) * d, y0 + C.WY, grip.z - Math.cos(ry) * d); C.g.rotation.y = ry; C.t.rotation.x = Math.acos(h / L) - Math.atan2(gz, gy);
+      if (q && k < 1) { const p = C.g.position.clone(), lean = C.t.rotation.x; caseStand(q[0], q[1], q[2], q[3]); C.g.position.lerp(p, k); C.g.rotation.y = q[2] + Math.atan2(Math.sin(ry - q[2]), Math.cos(ry - q[2])) * k; C.t.rotation.x = lean * k; } }
     function caseStand(x, z, ry, y0 = 0) { const C = CASE55; C.g.visible = true; C.g.position.set(x + Math.sin(ry) * C.WZ, y0 + C.WY, z + Math.cos(ry) * C.WZ); C.g.rotation.y = ry; C.t.rotation.x = 0; }
     function packAt(p, q) { PACK55.visible = !!p; if (p) { PACK55.position.copy(p); PACK55.quaternion.copy(q); } }
     /* where the taxi stands: x, z, its heading th (0 along +x, its nose), y its wheels' ground; null hides it */

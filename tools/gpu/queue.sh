@@ -7,4 +7,4 @@
 #   for l in 1 2 3 4 5 6; do (nohup bash /root/enc/tools/gpu/queue.sh $l > /dev/null 2>&1 &); done
 source /root/env.sh; export LANE=$1
 while true; do if [ -e /root/release.on ] && [ -n "$(find /root/release.on -mmin -8 2>/dev/null)" ]; then sleep 2; continue; fi; if [ "$LANE" != 1 ] && [ "$(ps aux | grep -c "[t]ype=renderer")" -ge "${PAGES_MAX:-16}" ]; then sleep 2; continue; fi; n=$(flock /root/q.lock bash -c 'for j in $(ls /root/jobs/*.sh 2>/dev/null); do b=$(basename $j .sh); k=${b%%-*}; if [ "$LANE" != 1 ] && [ "$LANE" != 3 ] && [ "$k" -ge 50 ] 2>/dev/null; then continue; fi; mv $j /root/done/$b.sh; echo $b; break; done')
-  if [ -n "$n" ]; then echo "== $n lane $LANE $(date -u +%H:%M:%S)" >> /root/runner.log; bash /root/done/$n.sh > /root/done/$n.log 2>&1; echo "== $n ended $? $(date -u +%H:%M:%S)" >> /root/runner.log; else sleep 1; fi; done
+  if [ -n "$n" ]; then source /root/env.sh; echo "== $n lane $LANE $(date -u +%H:%M:%S)" >> /root/runner.log; bash /root/done/$n.sh > /root/done/$n.log 2>&1; echo "== $n ended $? $(date -u +%H:%M:%S)" >> /root/runner.log; else sleep 1; fi; done

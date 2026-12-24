@@ -6,9 +6,9 @@
 B=${1:-claude/vigilant-maxwell-frsy11}; RAW=https://raw.githubusercontent.com/solsolcol/encounters/$B/tools/gpu; T0=$(date +%s); say() { echo "$(( $(date +%s) - T0 ))s $*"; }
 mkdir -p /root/jobs /root/done /root/u /workspace; cd /workspace; export PWV=${PWV:-1.62.1}
 if ! grep -q BOX_READY /workspace/box.log 2>/dev/null || [ ! -x /workspace/node/bin/node ] || ! command -v ffmpeg > /dev/null; then curl -sSf -o box.sh "$RAW/box.sh" && bash box.sh > /workspace/box.log 2>&1; fi; grep -q BOX_READY /workspace/box.log || { say "THE BOX IS NOT READY"; tail -n 5 /workspace/box.log; exit 1; }; say "browser, node, ffmpeg, the live build's files"
-# what every job is given without asking (queue.sh reads it first)
-[ -f /root/env.sh ] || echo 'export PATH=/workspace/node/bin:$PATH CHROMIUM_PATH=$(cat /workspace/chrome.path) REAL_GPU=1 GPU_ARGS="--headless=new --use-gl=angle --use-angle=gl-egl --ignore-gpu-blocklist --enable-gpu"' > /root/env.sh; source /root/env.sh
 [ -d /root/enc/.git ] || cp -r /workspace/enc /root/enc; cd /root/enc; git checkout -q -- . ; git sparse-checkout add src assets tools masters/v33.0 > /dev/null; git pull -q; say "the project: $(git log --oneline -1 | cut -c1-70)"
+# what every job is given without asking (env.sh, one home for it: the queue reads it before each job)
+ln -sfn /root/enc/tools/gpu/env.sh /root/env.sh; source /root/env.sh
 [ -d node_modules/esbuild ] && [ -d node_modules/three ] && [ -f /root/npm.ok ] || { PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci --ignore-scripts > /root/npm.log 2>&1 && touch /root/npm.ok; }; say "packages"
 [ -d /root/dist ] || { cp -r /workspace/site /root/dist 2>/dev/null; }
 [ -x /root/mp/bin/python ] || { python3 -m venv /root/mp && /root/mp/bin/pip install -q opencv-python-headless numpy scipy pillow > /root/mp.log 2>&1; }; say "python with opencv, numpy, scipy"

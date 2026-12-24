@@ -6848,9 +6848,11 @@
         rbox(alu, x, 0.850, z, 0.0125, 0.230, 0.0080, 0.002); rbox(blk, x, 0.962, z, 0.022, 0.030, 0.020, 0.005); }
       rbox(blk, 0, CASE55.GY, z, 0.170, 0.030, 0.027, 0.011); rbox(btn, 0, CASE55.GY + 0.0165, z, 0.034, 0.005, 0.014, 0.002); flush(CASE55.m); }
     if (have(WK.bag)) place('packOnHisBack', WK.bag, 0, 0, 0, Math.PI, { parent: PACK55, h: 0.46 });
-    function caseRoll(grip, ry, y0 = 0) { const C = CASE55; if (!grip) { C.g.visible = false; return; }
+    /* (24 Dec 2026, H-REVIEW: in the hotel's own shot she stood with it at her left, and the picture she set off in it stood at her right, 94 cm away: live from build 155) TAKEN UP, never swapped: `q` where it stands (as caseStand has it), `k` how far it has been drawn from there to her hand */
+    function caseRoll(grip, ry, y0 = 0, q = null, k = 1) { const C = CASE55; if (!grip) { C.g.visible = false; return; }
       const gy = C.GY - C.WY, gz = C.GZ - C.WZ, L = Math.hypot(gy, gz), h = Math.max(0.35, Math.min(L * 0.9995, grip.y - y0 - C.WY)), d = Math.sqrt(Math.max(0, L * L - h * h));
-      C.g.visible = true; C.g.position.set(grip.x - Math.sin(ry) * d, y0 + C.WY, grip.z - Math.cos(ry) * d); C.g.rotation.y = ry; C.t.rotation.x = Math.acos(h / L) - Math.atan2(gz, gy); }
+      C.g.visible = true; C.g.position.set(grip.x - Math.sin(ry) * d, y0 + C.WY, grip.z - Math.cos(ry) * d); C.g.rotation.y = ry; C.t.rotation.x = Math.acos(h / L) - Math.atan2(gz, gy);
+      if (q && k < 1) { const p = C.g.position.clone(), lean = C.t.rotation.x; caseStand(q[0], q[1], q[2], q[3]); C.g.position.lerp(p, k); C.g.rotation.y = q[2] + Math.atan2(Math.sin(ry - q[2]), Math.cos(ry - q[2])) * k; C.t.rotation.x = lean * k; } }
     function caseStand(x, z, ry, y0 = 0) { const C = CASE55; C.g.visible = true; C.g.position.set(x + Math.sin(ry) * C.WZ, y0 + C.WY, z + Math.cos(ry) * C.WZ); C.g.rotation.y = ry; C.t.rotation.x = 0; }
     function packAt(p, q) { PACK55.visible = !!p; if (p) { PACK55.position.copy(p); PACK55.quaternion.copy(q); } }
     /* where the taxi stands: x, z, its heading th (0 along +x, its nose), y its wheels' ground; null hides it */
@@ -8622,6 +8624,8 @@
     const PLWET = '    if (uPlE.w > -0.5) { vec3 V = inverseTransformDirection(geometryViewDir, viewMatrix), ea = vPlW - uPlEb[0].xyz, eb = vPlW - uPlEb[1].xyz, e = dot(ea, ea) < dot(eb, eb) ? ea : eb; float er = length(e), ew = (1.0 - smoothstep(0.012, 0.08, vSkW.z)) * (1.0 - smoothstep(0.0142, 0.0170, er)) * (1.0 - fcLidK) * uPlEb[0].w;\n'
       + '      if (ew > 0.01) { vec3 n = e / max(er, 1e-4), d = reflect(-V, n); reflectedLight.directSpecular += ew * uPlEk.y * (0.028 + 0.972 * pow(1.0 - saturate(dot(n, V)), 5.0)) * mix(0.35, 1.0, plPass(d)) * min(plEnv(d, 0.24), vec3(1.6)) * uPlK.z * on; }\n'
       + '      if (vSkW.w > 0.02) reflectedLight.directSpecular += vSkW.w * uPlEk.z * (0.03 + 0.97 * pow(1.0 - nv, 5.0)) * plso * plEnv(r_, 0.34) * uPlK.z * on; }\n';
+    /* BLACK HAIR IS BLACK (24 Dec 2026, HUNT-GONE: since build 179 the place's own light on a paint that is dark brown made her hair grey-brown at the desk, 4,1,1 of 22 Dec to 42,32,26, an older woman's; his and the clerk's too): the paint darker only where it is dark already and inside the hair's own ball, so skin, cloth and the rest of the picture stay as they are */
+    const PLBLACK = 'float hl_ = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)), hh_ = smoothstep(0.10, 0.035, hl_) * smoothstep(uPlH.w, uPlH.w * 0.82, distance(vPlW, uPlH.xyz)); diffuseColor.rgb *= 1.0 - 0.6 * hh_; ';
     /* laid in a person's program: `sh` as onBeforeCompile gives it, `U` that person's (plU()). It stands FIRST in the chain, so the film's lights after it may ask plPass */
     function plHook(sh, U, hair, wet) {
       sh.uniforms.uEv = RLU.uEv; sh.uniforms.uPlE = U.e; sh.uniforms.uPlEk = U.ek; sh.uniforms.uPlEb = U.eb;
@@ -8630,7 +8634,7 @@
         .replace('#include <skinnormal_vertex>', '#include <skinnormal_vertex>\n{ vec3 plb = aSky.xyz / 15.0;\n#ifdef USE_SKINNING\nplb = (skinMatrix * vec4(plb, 0.0)).xyz;\n#endif\nvSky = vec4((modelMatrix * vec4(plb, 0.0)).xyz, aSky.w / 31.0); }')
         .replace('#include <project_vertex>', '#include <project_vertex>\nvPlW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + PLGLSL)
-        .replace('#include <emissivemap_fragment>', '{ plN = inverseTransformDirection(normal, viewMatrix); plO = clamp(vSky.w, 0.0, 1.0); plD = dot(vSky.xyz, vSky.xyz) > 0.04 ? normalize(vSky.xyz) : plN; }\n#include <emissivemap_fragment>')
+        .replace('#include <emissivemap_fragment>', '{ ' + (hair ? PLBLACK : '') + 'plN = inverseTransformDirection(normal, viewMatrix); plO = clamp(vSky.w, 0.0, 1.0); plD = dot(vSky.xyz, vSky.xyz) > 0.04 ? normalize(vSky.xyz) : plN; }\n#include <emissivemap_fragment>')
         .replace('#include <lights_fragment_begin>', PLBEGIN)
         .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n{ vec3 plS = plShade(diffuseColor.rgb), plq = vec3(0.0); float on = uPlK.x, kp = mix(1.0, uPlK.y, on), nv = saturate(dot(normal, geometryViewDir));\n'
           + '  vec3 plt = mix(vec3(1.0), uPlT, smoothstep(0.30, 0.20, distance(vPlW, uPlH.xyz)));\n'
@@ -8707,7 +8711,7 @@
       const wr = (A6[0].x + A6[1].x + A6[2].x + A6[4].x + A6[5].x) / Math.max(1e-4, A6[0].z + A6[1].z + A6[2].z + A6[4].z + A6[5].z);      // (how warm the light is that reaches the head, before its lamp is taken out of it)
       if (cab) plKeyCab(U, U.a.value, U.b.value, fw); else plKey(U, U.a.value, U.b.value); U.y.value.set(Math.max(_plh.y + 0.06, _plp.y + 0.05), _plp.y, fy); U.k.value.set(Math.min(on, o2) * PL.k, PL.keep, PL.gain * gn, RLP.knee); U.f.value.set(Math.min(0.9, Math.max(PN.film[0] * 0.85, PN.film[0] + (PL.hold[0] * lv - ef * gn) * PL.hold[1])), PN.film[1], PN.film[2], PL.sheen * (/^p55zav/.test(P.key) ? 0.6 : 1));
       { const t = PLTINT[P.key]; if (t) { const w = plSS(1.12, 1.75, wr); U.t.value.set(1 + (t[0] - 1) * w, 1 + (t[1] - 1) * w, 1 + (t[2] - 1) * w); } }      // (his skin's paint runs orange: a warm lamp a little less so on his head and neck, as the film's own light always was; under a white one nothing is taken, or his lips go purple)
-      evFor(U, old > 0.5 ? '' : here, mix * (1 - Math.min(1, old * 2))); U.ek.value.w = PN.spec; plFloor(P, U, cab, on);
+      evFor(U, old > 0.5 ? '' : here, mix * (1 - Math.min(1, old * 2))); U.ek.value.w = PN.spec * (old > 0.5 ? Math.min(1, old * 2 - 1) : 1);      /* (at a doorway between the two lights both reflections are nothing: the one fades out up to it, the other in from it; the second came in whole, in one picture) */ plFloor(P, U, cab, on);
       U.h.value.set(_plh.x, _plh.y + 0.08, _plh.z, P.key === 'p55cheryl' ? 0.32 : 0.24);
     }
     /* THE BODIES' OWN SHADE, traced once per file (masters/v34.0/light): one small file for all of them, each mesh's four bytes a point named `<the body's file>|<the mesh>`. Laid on the geometry as `aSky` before that person's
@@ -12820,12 +12824,12 @@
     }
     function pullOff() { if (PULL.on && PULL.S) { PULL.B.forEach((b, i) => b.quaternion.copy(PULL.S[i])); PULL.on = false; } }
     /* (after her pose) `k` how surely: her arm on the case, and the case where the hand is; `y0` the floor */
-    function pullCase(P, k, y0 = 0) {
+    function pullCase(P, k, y0 = 0, q = null) {
       if (!P || !P.ready || !PULL.Q || !(k > 0)) { if (WORLD.caseRoll) WORLD.caseRoll(null); return; }
       PULL.S = PULL.B.map(b => b.quaternion.clone()); PULL.B.forEach((b, i) => b.quaternion.slerp(PULL.Q[i], k)); PULL.on = true;
       /* (the grip where her fingers begin, against her palm: her hand's own frame, read from its skin: the fingers' way and the back of the hand, in the hand bone's axes) */
       P.group.updateWorldMatrix(true, true); PULL.B[3].getWorldPosition(PULL.v); PULL.B[3].getWorldQuaternion(PKQ); PULL.g.set(0.186, 0.981, -0.063).multiplyScalar(0.085).add(PULL.w.set(0.711, -0.090, 0.697).multiplyScalar(-0.026)).applyQuaternion(PKQ).add(PULL.v);
-      WORLD.caseRoll(PULL.g, P.group.rotation.y, y0);
+      WORLD.caseRoll(PULL.g, P.group.rotation.y, y0, q, k);
     }
     /* his backpack where his back is: his upper spine's own place and turn since its bind */
     const PKQ = new THREE.Quaternion(), PKV = new THREE.Vector3(), PKO = new THREE.Vector3();
@@ -13001,12 +13005,13 @@
           WORLD.caseRoll(null); WORLD.packAt(null);
           WORLD.roadMirror(false);
           CAB.lampK = 1 - 0.72 * jamK(t);                                                    // (crawling under them, a lamp's patch stands on a face for seconds: a quarter of its light)
-          if (t < T.porch) WORLD.cabAt(cabX(t), 0, t);
-          else { const q = taxiPos(t); WORLD.cabAt(q.x, q.th, t, q.z, q.y, smo(c01((t - T.porch - 3.1) / 1.5))); }
           WORLD.taxiAt(null); WORLD.skyTrain(t < T.zv55o8 ? -400 : t < T.porch ? cabX(t) + 96 - 34 * (t - T.zv55o8) : LOB.x - 40 + 16 * (t - T.porch));     // (R69: a train over the road the other way, as he says it)
           CAB.navK.value = t < T.porch - 0.3 ? 0 : t < T.dr55o1 - 1.3 ? 1 : 2;
           CAB.brake = 0; CAB.phone = smo(c01((t - T_IN + 1.0) / 0.4)) * (1 - smo(c01((t - T.ch55o7 - 0.2) / 0.7)));
           CAB.train = smo(c01((t - T.zv55o8 - 0.35) / 0.5)) * (1 - smo(c01((t - T.zv55o8 - 2.9) / 0.8)));
+          /* (after what lights it is said, 24 Dec 2026, H-REVIEW: laid before, the first picture of every shot in the cab had the light of the last one: coming back from the train, both faces at more than twice their light for one picture) */
+          if (t < T.porch) WORLD.cabAt(cabX(t), 0, t);
+          else { const q = taxiPos(t); WORLD.cabAt(q.x, q.th, t, q.z, q.y, smo(c01((t - T.porch - 3.1) / 1.5))); }
           const HH = () => WORLD.cabWorld(CAB.her), HZ = () => WORLD.cabWorld(CAB.him);
           cabSeat(C, 'cheryl', seatT(t), headTo(C, HERL55, CL, t, 1.8, 0.50, Math.PI / 2 - CAB.th, HH), 0.95, TAKES.cheryl.seat, 0.92);
           cabSeat(Z, 'zavier', seatT(t + 3.1), headTo(Z, HISL55, CL, t, 1.8, 0.50, Math.PI / 2 - CAB.th, HZ), 0.95, TAKES.zavier.seat, 0.95);
@@ -13041,8 +13046,9 @@
           for (const P of [C, Z]) if (P && P.group.visible && t < T.desk) P.group.position.y = GY_DRIVE * smo(c01((P.group.position.z - PO - 0.05) / 0.5));
           /* HER CASE AND HIS BAG: pulled as she walks, stood by her where she stands; his bag on his back until his door has shut on him */
           const wk = t < T.in ? smo(c01((t - ho0) / 0.6)) : t < T.desk ? 1 : t < T.lift ? 0 : t < T.ride ? 1 : t < hw0 ? 0 : t < T.doors ? smo(c01((t - hw0) / 0.6)) : t < hi0 ? 0 : 1;
-          if (C && C.group.visible && wk > 0.02) pullCase(C, wk, C.group.position.y);
-          else if (C && C.group.visible) { const q = t < T.in ? [HO[0][0] - 0.36, HO[0][1] + 0.08, Math.PI + 0.35, GY_DRIVE] : t < T.lift ? [CASEW[0], CASEW[1], -Math.PI / 2, 0] : t < T.doors ? [CASEC[0], CASEC[1], Math.PI, 0] : [D6[0] - 0.42, D6[1] + 0.02, 0.1, 0]; WORLD.caseStand(q[0], q[1], q[2], q[3]); }
+          const QO = [HO[0][0] + 0.40, HO[0][1] + 0.30, Math.PI + 0.20, GY_DRIVE];      // (at her right, the hand that pulls it)
+          if (C && C.group.visible && wk > (t < T.in ? 1e-4 : 0.02)) pullCase(C, wk, C.group.position.y, t < T.in ? QO : null);
+          else if (C && C.group.visible) { const q = t < T.in ? QO : t < T.lift ? [CASEW[0], CASEW[1], -Math.PI / 2, 0] : t < T.doors ? [CASEC[0], CASEC[1], Math.PI, 0] : [D6[0] - 0.42, D6[1] + 0.02, 0.1, 0]; WORLD.caseStand(q[0], q[1], q[2], q[3]); }
           else WORLD.caseRoll(null);
           packOn(Z, Z && Z.group.visible);
         }
@@ -13050,7 +13056,9 @@
         /* (R33, the AAA pass's A4) the street's traffic, both ways, while the street is in sight; (R65) and its people near midnight */
         if (WORLD.streetTraffic) WORLD.streetTraffic(t < T.ride ? t : null, JAM(t));
         if (WORLD.streetPeople) WORLD.streetPeople(t < T.ride ? t : null);
-        if (WORLD.keyCardsOn) WORLD.keyCardsOn(t >= T.ck55o1 + 0.9 && t < T.ck55o3 + 1.6, t >= T.ck55o3 + 0.5 && t < T.ch55o11 + 1.2);
+        /* (24 Dec 2026, H-REVIEW: each card went off the desk in the middle of a shot, nobody's hand near it) taken up on the next cut after it is time: no hand is drawn (R17) */
+        const cutAfter = (a) => { for (const K of keys) if (K.cut && K.t > a) return K.t; return a; };
+        if (WORLD.keyCardsOn) WORLD.keyCardsOn(t >= T.ck55o1 + 0.9 && t < cutAfter(T.ck55o3 + 1.6), t >= T.ck55o3 + 0.5 && t < cutAfter(T.ch55o11 + 1.2));
         /* the glass doors for the two of them, the lift's in the lobby at its bell, the car's shut as it goes up and opening on the corridor; its number climbing */
         if (WORLD.lobbyDoors) WORLD.lobbyDoors(t < T.ride ? DOORK(t) : 0);
         WORLD.liftDoors('L', t < T.ride ? smo(c01((t - T.lift - 0.7) / 1.0)) : 0);

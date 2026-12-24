@@ -9,7 +9,7 @@
 #   d  the HUD's test (hudtest.mjs), its eight checks in four lanes
 #   e  the bag on every page size, every item tapped and every item's bigger view, without and with a phone's own bars, in four lanes
 O=/root/owed; K=$O/kit; P=$O/enc; D=$O/dist; N=$O/night; J="$1"; R=$O/res/$J; T0=$(date +%s); say() { echo "$(( $(date +%s) - T0 ))s $*"; }; past() { [ $(( $(date +%s) - T0 )) -ge "$1" ]; }
-export PATH=/workspace/node/bin:$PATH CHROMIUM_PATH=$(cat /workspace/chrome.path) ENC_DIST=$D REAL_GPU=1 GPU_ARGS="--headless=new --use-gl=angle --use-angle=gl-egl --ignore-gpu-blocklist --enable-gpu"
+source /root/enc/tools/gpu/env.sh; export ENC_DIST=$D
 later() { echo "bash $K/owed.sh $1" > /root/jobs/.$2 && mv /root/jobs/.$2 /root/jobs/$2; }          # (into the queue again, for a job that must wait: the queue goes on meanwhile)
 run() { local s=$1 l=$2; shift 2; local t=$(date +%s); timeout -k 5 $s "$@" > $R/$l.txt 2>&1; local x=$?; echo "$l: exit $x$([ $x = 124 ] && echo ' (OUT OF TIME)') in $(( $(date +%s) - t )) s | $(tail -n 1 $R/$l.txt | cut -c1-150)" >> $R/summary.txt; }
 pair() { # <folder> <across h|v> <quality>: pictures two to a sheet at their own full size, in the order of their names (the sheets are what goes home)
