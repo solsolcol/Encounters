@@ -229,7 +229,7 @@
       'w55plant', 'w55painting', 'w55sofa', 'w55foodcart', 'w55taxi', 'w55shopfronts', 'w55shopsigns', 'w55neon',
       'w55plate', 'w55cab', 'w55tuk', 'w55bus', 'w55grill', 'w55fruit', 'w55wires', 'w55trash', 'w55mstand',
       'w55carup', 'w55suvup', 'w55cuts', 'w55road', 'w55shrine', 'w55busstop', 'w55bin', 'w55cartup', 'w55motoup',
-      'w55bistro', 'w55dish', 'w55saucer', 'w55kopi', 'w55napkin', 'w55handset', 'w55ltr914', 'w55ltr916',
+      'w55bistro', 'w55dish', 'w55saucer', 'w55kopi', 'w55napkin', 'w55handset', 'w55ltr914', 'w55ltr916', 'w55ltc9', 'w55ltc12', 'w55ltlobby',
       'w55season',
       /* <<< this chapter's own keys <<< */
     ],

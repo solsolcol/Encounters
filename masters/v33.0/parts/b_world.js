@@ -150,30 +150,34 @@
        by the light that is really there (rlPatch, on the paint's own program: no light added, no shadow pass, v15.1). A place
        whose file never lands is lit as it always was.
        JUDGED 23 Dec 2026, each place as it was and as it would be, the same moments in one page: IN THE TWO BEDROOMS OF THE NINTH FLOOR it is plainly better (a flat grey ceiling and wall became a room lit
-       by its bedside lamps) and it is on there; the lobby lost its white shine and went brown, 1203 lost the city's blue, the corridor went orange: those keep the light they had, and their parts are gone.
+       by its bedside lamps) and it is on there; the lobby lost its white shine and went brown, 1203 lost the city's blue, the corridor went orange: those kept the light they had.
+       JUDGED AGAIN 24 Dec 2026 (build 176), with EACH PLACE ITS OWN WHITE (RLW): the lamps' light goes where it really goes, in the colour the place had, and the painted pools stay. THE TWO CORRIDORS AND THE LOBBY are
+       plainly better by it, and lit by it now: under every pair of lamps the ceiling is lit, where it had been one black slab over a lit wall, the cove lights the ceiling round it, and by day the street's side of
+       the lobby is lit through its glass. 1203 and 1205 are still better blue: they keep theirs, and have no file.
        THE PEOPLE KEEP THEIR OWN LIGHT, each face set shot by shot (c_cast.js filmLightHook): this one over it burnt them out. Its first pictures were clouded all over, the tracer's grain: smooth.mjs.
        AND MADE CHEAP: a grid twice as coarse (it is smooth now), one reading for a flat wall where there were six, 0.23 MB a room; both are here before the curtain lifts, so nothing changes on screen */
     /* (keep: 0.05 as it was first judged, beside the lamps; from PLAY's own eye the way to the door, where he goes to answer her knock, was 65 % black on a phone: 0.24, of 0.05, 0.14 and 0.24, where door and wall are read apart and the lamps' side is as it was) */
     const RLP = { on: true, keep: 0.24, spec: 0.55, gain: 1.0, pool: 0.3, knee: 0.12 };              // what stays of the old even light, the shine's share, the whole's strength, the painted pools' share, how soon a lamp's own bright spot is held (a wall a hand from a bulb gets twenty times the room's light: a film stock rolls it off, a screen burns it white)
     const rlNo = new THREE.Data3DTexture(new Uint16Array([0, 0, 0, 0x3c00]), 1, 1, 1); rlNo.format = THREE.RGBAFormat; rlNo.type = THREE.HalfFloatType; rlNo.needsUpdate = true; tex(rlNo);
-    const rlV = () => [new THREE.Vector3(1, 1, 1), new THREE.Vector3(1, 1, 1)];
-    const RLU = { uRL0: { value: rlNo }, uRL1: { value: rlNo }, uRLlo: { value: rlV() }, uRLhi: { value: rlV() }, uRLn: { value: rlV() }, uRLw: { value: new THREE.Vector2(0, 0) }, uRLp: { value: new THREE.Vector4(RLP.keep, RLP.spec, RLP.gain, RLP.knee) } };
-    const RLGLSL = 'uniform highp sampler3D uRL0, uRL1; uniform vec3 uRLlo[2], uRLhi[2], uRLn[2]; uniform vec2 uRLw; uniform vec4 uRLp; varying vec3 vRLp;\n'
+    const rlV = () => [new THREE.Vector3(1, 1, 1), new THREE.Vector3(1, 1, 1), new THREE.Vector3(1, 1, 1)];
+    const RLU = { uRL0: { value: rlNo }, uRL1: { value: rlNo }, uRL2: { value: rlNo }, uRLt: { value: [new THREE.Vector4(1, 1, 1, 1), new THREE.Vector4(1, 1, 1, 1), new THREE.Vector4(1, 1, 1, 1)] }, uRLk: { value: rlV() }, uRLlo: { value: rlV() }, uRLhi: { value: rlV() }, uRLn: { value: rlV() }, uRLw: { value: new THREE.Vector3(0, 0, 0) }, uRLp: { value: new THREE.Vector4(RLP.keep, RLP.spec, RLP.gain, RLP.knee) } };
+    const RLGLSL = 'uniform highp sampler3D uRL0, uRL1, uRL2; uniform vec3 uRLlo[3], uRLhi[3], uRLn[3], uRLk[3]; uniform vec4 uRLt[3]; uniform vec3 uRLw; uniform vec4 uRLp; varying vec3 vRLp;\n'
       + 'vec3 rlTap(highp sampler3D T, vec3 p, vec3 lo, vec3 hi, vec3 n, vec3 d) { vec3 u = clamp((p - lo) / (hi - lo), 0.0, 1.0), q = (0.5 + u * (n - 1.0)) / n, w = d * d; float x = d.x > 0.0 ? 0.0 : 1.0, y = d.y > 0.0 ? 2.0 : 3.0, z = d.z > 0.0 ? 4.0 : 5.0;\n'
       + '  vec3 c = vec3(0.0); if (w.x > 0.004) c += textureLod(T, vec3(q.xy, (x + q.z) / 6.0), 0.0).rgb * w.x; if (w.y > 0.004) c += textureLod(T, vec3(q.xy, (y + q.z) / 6.0), 0.0).rgb * w.y; if (w.z > 0.004) c += textureLod(T, vec3(q.xy, (z + q.z) / 6.0), 0.0).rgb * w.z; return c; }\n'
       + 'float rlIn(vec3 p, vec3 lo, vec3 hi) { vec3 a = smoothstep(vec3(-0.23, -0.6, -0.23), vec3(-0.07, -0.3, -0.07), min(p - lo, hi - p)); return a.x * a.y * a.z; }\n'
-      + 'vec3 rlAll(vec3 p, vec3 d, vec2 w) { vec3 c = vec3(0.0); if (w.x > 0.0) c += w.x * rlTap(uRL0, p, uRLlo[0], uRLhi[0], uRLn[0], d); if (w.y > 0.0) c += w.y * rlTap(uRL1, p, uRLlo[1], uRLhi[1], uRLn[1], d); return c / max(w.x + w.y, 1e-4); }\n';
-    const RLBODY = '\n#ifdef RE_IndirectDiffuse\n{ vec2 rw = uRLw; if (rw.x > 0.0) rw.x *= rlIn(vRLp, uRLlo[0], uRLhi[0]); if (rw.y > 0.0) rw.y *= rlIn(vRLp, uRLlo[1], uRLhi[1]);\n'
-      + '  float on = min(1.0, rw.x + rw.y); if (on > 0.001) { vec3 rn = inverseTransformDirection(normal, viewMatrix), rp = vRLp + rn * 0.1; float kp = mix(1.0, uRLp.x, on);\n'
+      + 'vec3 rlWhite(vec3 e, vec4 t) { return mix(dot(e, vec3(0.2126, 0.7152, 0.0722)) * t.rgb, e, t.a); }\n'
+      + 'vec3 rlAll(vec3 p, vec3 d, vec3 w) { vec3 c = vec3(0.0); if (w.x > 0.0) c += w.x * rlWhite(rlTap(uRL0, p, uRLlo[0], uRLhi[0], uRLn[0], d), uRLt[0]) * uRLk[0].x; if (w.y > 0.0) c += w.y * rlWhite(rlTap(uRL1, p, uRLlo[1], uRLhi[1], uRLn[1], d), uRLt[1]) * uRLk[1].x; if (w.z > 0.0) c += w.z * rlWhite(rlTap(uRL2, p, uRLlo[2], uRLhi[2], uRLn[2], d), uRLt[2]) * uRLk[2].x; return c / max(w.x + w.y + w.z, 1e-4); }\n';
+    const RLBODY = '\n#ifdef RE_IndirectDiffuse\n{ vec3 rw = uRLw; if (rw.x > 0.0) rw.x *= rlIn(vRLp, uRLlo[0], uRLhi[0]); if (rw.y > 0.0) rw.y *= rlIn(vRLp, uRLlo[1], uRLhi[1]); if (rw.z > 0.0) rw.z *= rlIn(vRLp, uRLlo[2], uRLhi[2]);\n'
+      + '  float on = min(1.0, rw.x + rw.y + rw.z); if (on > 0.001) { float rsw = rw.x + rw.y + rw.z, rk = (rw.x * uRLk[0].y + rw.y * uRLk[1].y + rw.z * uRLk[2].y) / rsw, rsp = (rw.x * uRLk[0].z + rw.y * uRLk[1].z + rw.z * uRLk[2].z) / rsw; vec3 rn = inverseTransformDirection(normal, viewMatrix), rp = vRLp + rn * 0.1; float kp = mix(1.0, rk, on);\n'
       + '    reflectedLight.directDiffuse *= kp; reflectedLight.directSpecular *= kp; vec3 rE = rlAll(rp, rn, rw) * uRLp.z; rE /= 1.0 + max(rE.r, max(rE.g, rE.b)) * uRLp.w; irradiance = irradiance * kp + rE * on;\n'
-      + '#ifdef RE_IndirectSpecular\n    iblIrradiance *= kp; { vec3 rs = rE * RECIPROCAL_PI; radiance = mix(radiance, rs * uRLp.y * (0.55 + 0.45 * min(radiance * 2.2, vec3(2.5))), on); }\n#endif\n  } }\n#endif\n';
+      + '#ifdef RE_IndirectSpecular\n    iblIrradiance *= kp; { vec3 rs = rE * RECIPROCAL_PI; radiance = mix(radiance, rs * uRLp.y * (0.55 + 0.45 * min(radiance * 2.2, vec3(2.5))), on * rsp); }\n#endif\n  } }\n#endif\n';
     function rlHook(sh) { if (sh.skinning) return; for (const k in RLU) sh.uniforms[k] = RLU[k];
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vRLp;').replace('#include <project_vertex>', '#include <project_vertex>\n{ vec4 rlq = vec4(transformed, 1.0);\n#ifdef USE_BATCHING\nrlq = batchingMatrix * rlq;\n#endif\n#ifdef USE_INSTANCING\nrlq = instanceMatrix * rlq;\n#endif\nvRLp = (modelMatrix * rlq).xyz; }');
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + RLGLSL).replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>' + RLBODY); }
     const rlDone = new WeakSet();
     function rlPatch(m) { if (!RLP.on || !m || !m.isMeshStandardMaterial || rlDone.has(m)) return; rlDone.add(m);
       const prev = m.onBeforeCompile, own = prev !== THREE.Material.prototype.onBeforeCompile, key = own ? m.customProgramCacheKey() : '', pk = own ? String(prev) : '';
-      m.onBeforeCompile = function (sh, r) { if (own) prev.call(this, sh, r); rlHook(sh); }; m.customProgramCacheKey = () => 'rl1|' + key + '|' + pk; m.needsUpdate = true; }
+      m.onBeforeCompile = function (sh, r) { if (own) prev.call(this, sh, r); rlHook(sh); }; m.customProgramCacheKey = () => 'rl2|' + key + '|' + pk; m.needsUpdate = true; }
     for (const m of mats) rlPatch(m); { const push0 = mats.push; mats.push = function (...a) { for (const m of a) rlPatch(m); return push0.apply(this, a); }; }
     const RLVOL = {};
     function rlLoad(p) { const key = 'w55lt' + p; if (RLVOL[p] || !have(key)) return; const V = RLVOL[p] = { p, ready: false, want: {}, now: [] };
@@ -188,20 +192,32 @@
       if (!ch) return; const A = V.acc, B = V.bits, H = V.half; for (let k = 0, j = 0; k < A.length; k += 3, j += 4) { H[j] = A[k] > 6.2e-5 ? (B[k] - 0x38000000) >>> 13 : 0; H[j + 1] = A[k + 1] > 6.2e-5 ? (B[k + 1] - 0x38000000) >>> 13 : 0; H[j + 2] = A[k + 2] > 6.2e-5 ? (B[k + 2] - 0x38000000) >>> 13 : 0; } V.tex.needsUpdate = true; }
     const RL0 = [0, 0, 0], RLC = {};                                                      // (a weight's own array kept a name, so no frame makes one)
     /* each group's own strength against the others, set from pictures */
-    const RLG = { r: { lampA: 1, lampB: 1, main: 0.42, win: 1, door: 0.8, bath: 1, tv: 1.2 }, };
+    const RLG = { r: { lampA: 1, lampB: 1, main: 0.42, win: 1, door: 0.8, bath: 1, tv: 1.2 }, c: { l: 1, down: 0.7, d: 0.5, lift: 0.8 }, L: { cove: 0.65, down: 1.0, sconce: 1.1, desk: 1.5, street: 1.6, day: 3.0 } };
     function rlSet(V, n, k, r = 1, g = 1, b = 1) { const id = V.p + n, a = RLC[id] || (RLC[id] = [0, 0, 0]); a[0] = k * r; a[1] = k * g; a[2] = k * b; V.want[n] = a; }
-    const RLPLACE = { 9: ['r914', 'r916'] }; let rlAt = '';
+    const RLPLACE = { 9: ['r914', 'c9', 'r916'], 12: ['c12'], L: ['lobby'] }; let rlAt = '';
+    /* EACH PLACE'S OWN WHITE (24 Dec 2026, set from pictures beside the light it had): [its white r, g, b, how much of the lamps' own colour stays, the traced light's strength, what stays of the old even light, how much of the shine is given over to it] */
+    const RLW = { r914: [1, 1, 1, 1, 1, RLP.keep, 1], r916: [1, 1, 1, 1, 1, RLP.keep, 1], c9: [1.06, 1.0, 0.88, 0.5, 0.85, 0.2, 0.5], c12: [1.06, 1.0, 0.88, 0.5, 0.85, 0.2, 0.5], lobby: [1.04, 1.0, 0.94, 0.35, 1.1, 0.12, 0.3] };
     /* the painted pools were the light until now: where the real one is in, they stay as a lamp's own faint bloom */
-    function rlPools(p) { for (const q of pools) { if (q.rl || !q.rlIn || q.rlIn !== p) continue; q.rl = true; q.o0 *= RLP.pool; } if (typeof worldLook === 'function' && lookNameW) worldLook(lookNameW); }
+    function rlPools(p) { if (p[0] !== 'r') return; for (const q of pools) { if (q.rl || !q.rlIn || q.rlIn !== p) continue; q.rl = true; q.o0 *= RLP.pool; } if (typeof worldLook === 'function' && lookNameW) worldLook(lookNameW); }
     /* (R173: the bridge into Season 2 plays its first ten seconds in his room before the day, every lamp off and the curtains nearly shut, and was lit and approved by the light that room had before this one:
        it holds this one off while it runs, and lets it back as it ends) */
     let rlHeld = false; const rlHold = (v) => { rlHeld = !!v; if (!v) rlAt = ''; };
-    function rlTick(at) { if (!RLP.on) return; if (rlHeld) { if (rlAt !== 'held') { rlAt = 'held'; RLU.uRLw.value.set(0, 0); } return; } const L = RLPLACE[at] || []; let ok = 0; for (const p of L) { rlLoad(p); const V = RLVOL[p]; if (!V || !V.ready) continue; ok++;
-        { const R = ROOMS[p], G = RLG.r, no = p.slice(1), D = FLOORS[R.F].doors[no], dk = D ? Math.min(1, D.k * 1.6) : 0, la = lightK(R.look + 'Lamp'), ov = R.rl || RL0O;
+    function rlTick(at) { if (!RLP.on) return; if (rlHeld) { if (rlAt !== 'held') { rlAt = 'held'; RLU.uRLw.value.set(0, 0, 0); } return; }
+      const seen = at !== 'L' || gLin.visible;                              // (the street alone in the picture: nothing of the lobby's to work out)
+      const L = RLPLACE[at] || []; let ok = 0; for (const p of L) { rlLoad(p); const V = RLVOL[p]; if (!V || !V.ready || !seen) continue; ok++;
+        if (p[0] === 'r') { const R = ROOMS[p], G = RLG.r, no = p.slice(1), D = FLOORS[R.F].doors[no], dk = D ? Math.min(1, D.k * 1.6) : 0, la = lightK(R.look + 'Lamp'), ov = R.rl || RL0O;
             rlSet(V, 'lampA', la * G.lampA * (ov.lampA == null ? 1 : ov.lampA)); rlSet(V, 'lampB', la * G.lampB * (ov.lampB == null ? 1 : ov.lampB)); rlSet(V, 'main', lightK(R.look + 'Light') * G.main * (ov.main == null ? 1 : ov.main)); rlSet(V, 'win', (1 - 0.93 * (R.drawn || 0)) * G.win * (ov.win == null ? 1 : ov.win)); rlSet(V, 'door', dk * G.door * rlHall(R.F)); rlSet(V, 'bath', lightK(R.look + 'Bath') * G.bath); rlSet(V, 'tv', (R.snow && R.snow.visible ? R.snow.opacity : 0) * G.tv); }
+        else if (p[0] === 'c') { const F = p === 'c9' ? 9 : 12, R = FLOORS[F], G = RLG.c, N = R.lamps.length - 1;      // (a pair of wall lamps a bay, each as it burns now: one that dies takes its own ceiling with it; the row of downlights; what falls out of an open door, and out of the lift)
+            for (let i = 0; i < 9; i++) rlSet(V, 'l' + i, ((R.lamps[i * 2] ? R.lamps[i * 2].k : 0) + (R.lamps[i * 2 + 1] ? R.lamps[i * 2 + 1].k : 0)) / 2 * G.l); rlSet(V, 'down', R.lamps[N].k * G.down);
+            for (const n of V.names) if (n[0] === 'd' && n !== 'down') { const no = n.slice(1), Q = ROOMS['r' + no], D = R.doors[no]; rlSet(V, n, (D ? Math.min(1, D.k * 1.6) : 0) * G.d * (0.45 * lightK(Q.look + 'Lamp') + 0.9 * lightK(Q.look + 'Light'))); }
+            rlSet(V, 'lift', Math.max(0, Math.min(1, R.lift ? R.lift.k : 0)) * G.lift); }
+        else { const G = RLG.L, k = lightK('lobby'); for (const n of ['cove', 'down', 'sconce', 'desk']) rlSet(V, n, k * G[n]);
+            if (dayW) rlSet(V, 'street', G.day, 0.55, 1.0, 1.9); else rlSet(V, 'street', lightK('street') * G.street); }      // (through the glass: the street's lamps by night, the sky by day)
         rlMix(V); }
-      const tag = at + ok; if (tag === rlAt) return; rlAt = tag; const T = [RLU.uRL0, RLU.uRL1], W = [0, 0]; for (let i = 0; i < 2; i++) { const V = RLVOL[L[i]]; if (!V || !V.ready) { T[i].value = rlNo; continue; } T[i].value = V.tex; W[i] = 1; const b = V.box; RLU.uRLlo.value[i].set(Math.min(b[0], b[3]), b[1], Math.min(b[2], b[5])); RLU.uRLhi.value[i].set(Math.max(b[0], b[3]), b[4], Math.max(b[2], b[5])); RLU.uRLn.value[i].set(V.n[0], V.n[1], V.n[2]); }
-      RLU.uRLw.value.set(W[0], W[1]); }
+      const tag = at + ok; if (tag === rlAt) return; rlAt = tag; const T = [RLU.uRL0, RLU.uRL1, RLU.uRL2], W = [0, 0, 0];
+      for (let i = 0; i < 3; i++) { const V = RLVOL[L[i]]; if (!V || !V.ready || !seen) { T[i].value = rlNo; continue; } T[i].value = V.tex; W[i] = 1; const b = V.box, q = RLW[L[i]]; RLU.uRLt.value[i].set(q[0], q[1], q[2], q[3]); RLU.uRLk.value[i].set(q[4], q[5], q[6]);
+        RLU.uRLlo.value[i].set(Math.min(b[0], b[3]), b[1], Math.min(b[2], b[5])); RLU.uRLhi.value[i].set(Math.max(b[0], b[3]), b[4], Math.max(b[2], b[5])); RLU.uRLn.value[i].set(V.n[0], V.n[1], V.n[2]); }
+      RLU.uRLw.value.set(W[0], W[1], W[2]); }
     const RL0O = {};
     /* how bright the corridor is outside a room's door: its lamps near it */
     function rlHall(F) { const R = FLOORS[F]; let s = 0, n = 0; for (const T of R.lamps) if (T.z != null) { s += T.k; n++; } return n ? s / n : 1; }
@@ -4255,7 +4271,7 @@
     let pocketW = '';
     /* what is drawn only from a room and only from the street, put right (said again every drawing and in the chapter's own frame: a warm pass flips what it finds) */
     function upRight(up) { if (gUp.visible !== up) gUp.visible = up; if (gDn.visible === up) gDn.visible = !up; for (const o of UPONLY) if (o.visible !== up) o.visible = up; }
-    for (const p of RLPLACE[9]) rlLoad(p);      // (the two bedrooms' real light: with the chapter's other files, under the curtain)
+    for (const L of Object.values(RLPLACE)) for (const p of L) rlLoad(p);      // (the hotel's real light, every place: with the chapter's other files, under the curtain)
     function worldTick(cam, r) {
       cityTick();
       cam.getWorldPosition(_camW); pplShow(cam);
@@ -4275,11 +4291,11 @@
       const bg = scene.background && scene.background.isColor ? scene.background.getHex() : null;
       if (bg != null && BG_OF[bg] && BG_OF[bg] !== lookNameW) worldLook(BG_OF[bg]);
       filmLightTick(cam);                                                  // (R33, the AAA pass's A3: c_cast.js)
-      rlTick(at);                                                         // (R69: the hotel's real light)
       /* the streaks are laid from where the PICTURE's lens stands: the wet road's mirror draws the street again from under the road as it is itself drawn, and that
          pass, laying them from its own lens down there, left none for whatever of the picture came after it (found 23 Dec 2026: at a man's height they were
          there or gone by the order two things happened to be drawn in) */
       if (at === 'L') { const sn = CUT55.off || lobbySeen(_camW); if (gLin.visible !== sn) gLin.visible = sn; if (!MIR.busy) wetTick(_camW); trafficFacing(_camW); }
+      rlTick(at);                                                         // (R69: the hotel's real light: after it is known whether the lobby is in the picture)
       cutTick(r, cam, _camW);                                              // (R157: each thing's level, for this drawing's own lens)
     }
     /* (R82, 22 Dec 2026: "the street image clips into the bed and covers half the room") ONE PLACE SHOWN, MADE SURE OF EVERY FRAME,
