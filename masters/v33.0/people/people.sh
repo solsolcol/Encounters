@@ -16,7 +16,8 @@
 #   the near body's takes laid on it later (Sit_and_Doze_Off, Chair_Sit_Idle_M, Shot_and_Slow_Fall_Backward, Idle, the calm pair, Casual_Walk, the even Quick_Walk, Walk_Hurry):
 #     git show HEAD:assets/p55cheryl.glb > <old.glb>; node tools/face/takesfrom.mjs <the new near body> <old.glb> <out.glb>, and <out.glb> goes into assets/; then calm.sh, then walks.sh
 #   the full body's whole face (eyes, lids, lashes, mouth, 73 movements): faces.sh, then masters/v34.0/faces/rig/heads.sh. Without them p55cherylh.glb is a woman with a painted face
-#   and last of all, on both files, tailor.sh: her shirt's and her trousers' cloth held by the right bones. Without it the shirt has a bite out of its side wherever she sits
+#   then, on both files, tailor.sh: her shirt's and her trousers' cloth held by the right bones. Without it the shirt has a bite out of its side wherever she sits
+#   and last of all, on both and on Zavier's near one, borders.sh: the hem of her hair and the ears painted as what they are. Without it her collar's stripes run through her hair from behind
 cd "$(dirname "$0")/../../.."
 SRC=masters/v33.0/src/people
 n=p55cheryl; log=$SRC/$n-people.log; : > $log

@@ -108,4 +108,6 @@ mend left at a seam). Both bodies mended (mended-rigged-p55cheryl.glb, 2,556 tex
 beside them untouched (the pictures, before and after, in the scratchpad's e55/mend-*.png). NOT MENDED, said plainly: the
 thin pale seam in the hair over her left ear and the ragged edge where her hair meets the collar at the back (a fill
 there would smear the hair's strands; both are read in M7's own shots, and framed from where they do not show if they do).
+MENDED SINCE, 24 Dec 2026 (borders.sh, tools/face/borderpaint.py): neither was a seam or a clip, both were paint of one thing on the shape
+of another, and the hair's own clean paint mirrored over the edge keeps its strands.
 people.sh lays her takes on the mended bodies.
