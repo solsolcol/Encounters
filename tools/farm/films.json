@@ -23,5 +23,5 @@
  "e5c2": {"intro": 23.8, "turn": 42.3, "call": 71.5, "teach": 59.8, "endA": 46.6, "endB": 49.9, "endC": 51.3, "endD": 72.7},
  "e5c3": {"intro": 35, "door": 25.4, "lift": 19.1, "endA": 56.9, "endB": 61.3, "endC": 64.5, "endD": 87.5},
  "e5c4": {"intro": 86.7, "fence": 65.9, "turn": 17.1, "endA": 142.4, "endB": 108.6, "endC": 120.8, "endD": 96.3},
- "e5c5": {"intro": 113.6, "knock": 60, "knockB": 45, "glimpse1": 8, "glimpse2": 8, "glimpse3": 8, "mirror": 60, "mirrorB": 60, "endA": 165, "endB": 182, "endC": 158, "endD": 180}
+ "e5c5": {"intro": 113.6, "knock": 36.2, "knockB": 25.1, "glimpse1": 8, "glimpse2": 8, "glimpse3": 8, "mirror": 36.4, "mirrorB": 31.8, "endA": 215.3, "endB": 198.0, "endC": 156.3, "endD": 187.3}
 }
