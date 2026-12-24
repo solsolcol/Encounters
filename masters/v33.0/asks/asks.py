@@ -4,7 +4,7 @@
 # Writes docs/V33.0-E5C5-ASKS.md, and the page he opens on his phone.
 import re, sys, json, html
 R = '/home/user/Encounters/'
-NOW = '205'
+NOW = '207'
 A = {
  10: [('The street built in code, no flat picture', 'live', '122 on; its buildings themselves: R156')],
  11: [('The shops\' insides sharp', 'live', 'redrawn at twice the size; too bright on the street, brought down with 168')],
@@ -253,10 +253,10 @@ A = {
 LEFT = [("A camera that moves for a reason", "live: the opening, the knock, the mirror, the game on the mirror, endings A and D. Being made: the knock’s last pictures, endings B and C, a second pass on A and D", 'open'),
         ("Light on faces from the lamps you can see", "live in the corridors, the bedrooms, the lobby and the taxi; her white shirt no longer outshines her face since build 204. Being made: the last of it, room by room", 'open'),
         ("Bodies that act", "live: shoulders and chest that turn with the head, his shoulders open and level, both of them sitting back in the taxi with their hands on their own legs (204). Being made: breath you can see, a listener who answers, arms that hang at their sides", 'open'),
-        ("Small things seen on the way", "his lips and shut lids, a ragged edge at her shirt’s hem and collar: being mended", 'open'),
+        ("Small things seen on the way", "live since 207: her shirt’s hem, collar, hair and ears end cleanly; since 206 the windows across the road are lit again. Being made: his lips and both their shut lids, heels that stand on the floor, her arms at her sides as she walks", 'open'),
         ("The wait from Start to the opening’s first picture", "about 50 seconds at a middling phone’s speed; the work is moved behind the title screen now, being proved", 'open'),
-        ("The whole chapter walked and tapped to all four endings, phone and desktop, as a player does", "under way; its first find was yours of 21 December, the banging order that could hardly be cleared: mended in build 203", 'open'),
-        ("All twenty-four older chapters brought to this level: added to and refined, nothing removed, each change clearly better on a phone and a desktop", "begins when this chapter is done, working backwards from the tree near Old Changi Hospital. Ready now: all twenty-four read and planned, nearly all their films filmed as they are, a check in every build that stops it if anything of theirs is missing", 'open'),
+        ("The whole chapter walked and tapped to all four endings, phone and desktop, as a player does", "under way; its first find was yours of 21 December: about one player in six could not find the banging. Mended in build 203 (I first told you it was nearly everybody: that was wrong)", 'open'),
+        ("All twenty-four older chapters brought to this level: added to and refined, nothing removed, each change clearly better on a phone and a desktop", "begins when this chapter is done, working backwards from the tree near Old Changi Hospital. Ready now: all twenty-four filmed as they are, read, and each with its own page of direction (what it is about, how it is filmed, what nobody touches); two checks that stop a build if anything of theirs is missing or moves differently", 'open'),
         ("The new footsteps and breaths, by ear", "nobody has listened to them: I cannot hear", 'you'),
         ("The opening’s pause and stutter", "every cause found is mended; I cannot make it happen here, so only your phone can say", 'you'),
         ("DON’T MOVE by holding the phone itself still", "live since 131, never tried on a real phone: nothing here has that sensor", 'you'),
