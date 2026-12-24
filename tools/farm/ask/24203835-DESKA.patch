@@ -1,0 +1,109 @@
+diff --git a/masters/v33.0/parts/b_worldz_people.js b/masters/v33.0/parts/b_worldz_people.js
+index c2d8417..7ffa298 100644
+--- a/masters/v33.0/parts/b_worldz_people.js
++++ b/masters/v33.0/parts/b_worldz_people.js
+@@ -44,13 +44,17 @@
+       + 'vec3 plAt(int i) { return vPlW.y > uPlY.y ? mix(uPlB[i], uPlA[i], clamp((vPlW.y - uPlY.y) / max(uPlY.x - uPlY.y, 0.05), 0.0, 1.0)) : mix(uPlC[i], uPlB[i], clamp((vPlW.y - uPlY.z) / max(uPlY.y - uPlY.z, 0.05), 0.0, 1.0)); }\n'
+       + 'vec3 plE(vec3 n) { vec3 q = n * n; return q.x * plAt(n.x >= 0.0 ? 0 : 1) + q.y * plAt(n.y >= 0.0 ? 2 : 3) + q.z * plAt(n.z >= 0.0 ? 4 : 5); }\n'
+       + 'float plPass(vec3 l) { float c = sqrt(max(0.0, 1.0 - plO)); return mix(1.0, smoothstep(c - 0.36, c + 0.24, dot(plD, l)), clamp((1.0 - plO) * 3.2 - 0.12, 0.0, 1.0)); }\n'
+-      + 'vec3 plFilm() { vec3 f = mix(vec3(1.0), uPlF.xyz, uPlK.x); f.z *= smoothstep(0.021, 0.036, min(distance(vPlW, uPlEb[0].xyz), distance(vPlW, uPlEb[1].xyz))) * (1.0 - uPlNk.x); return f; }\n'      // (the light from behind draws a line wherever a surface turns away: along the lids' own edge it stood as pale lashes, white when the eyes shut. None of it within a lid's reach of an eye)
++      /* NO HOLE IN A LIT FIELD (24 Dec 2026, evening: seen from his other side in the knock's new pictures he had A BLACK EYE, a dark red ring round it; Chad's R132 before it: "He looks like his entire eye area is punched by someone"). The light from behind was cut out of a disc round each eye, 2.1 to 3.6 cm, so that no lid's
++         edge would glow; wherever that light lay strong on the cheek and the temple, the disc stood out as a bruise. Where it falls is now a matter of WHERE ON THE HEAD (`plFront`): ear, jaw, temple, hair and neck have it, the front of a face (socket, nose, the cheek under the eye) next to none, one slow way from the one to the other;
++         and the thin shine along an edge (`plLid`) is let go over four centimetres, so no circle can be seen. Tried beside three others at eight moments, on him and on her: without the front's part a face goes flat */
++      + 'float plLid() { return smoothstep(0.022, 0.062, min(distance(vPlW, uPlEb[0].xyz), distance(vPlW, uPlEb[1].xyz))); }\nfloat plFront() { return mix(0.08, 1.0, smoothstep(0.052, 0.112, distance(vPlW, (uPlEb[0].xyz + uPlEb[1].xyz) * 0.5))); }\n'
++      + 'vec3 plFilm() { vec3 f = mix(vec3(1.0), uPlF.xyz, uPlK.x); f.z *= plLid() * plFront() * (1.0 - uPlNk.x); return f; }\n'      // (the light from behind draws a line wherever a surface turns away: along the lids' own edge it stood as pale lashes, white when the eyes shut. None of it within a lid's reach of an eye)
+      
+       + 'vec3 plShade(vec3 a) { a = clamp(a, 0.0, 0.9); return max(vec3(plO), ((plO * (2.0404 * a - 0.3324) + (-4.7951 * a + 0.6417)) * plO + (2.7552 * a + 0.6903)) * plO); }\n';
+     /* what of a lamp the nose lets by (its bar from bridge to tip, uPlNa to uPlNb; soft at the edge, softer the further the shadow falls); and one lamp laid: its light and shine as any lamp's, and how softly it goes round (skin a little, redder there; cloth `wrap`) */
+     const PLNOSE = 'float plNose(vec3 d) { if (uPlNk.w < 0.01 || uPlNa.w < 0.001) return 1.0; vec3 u = uPlNb.xyz - uPlNa.xyz, w = vPlW - uPlNa.xyz; float b = dot(d, u), c = dot(u, u), e = dot(u, w), f = dot(d, w), t = clamp((e - b * f) / max(c - b * b, 1e-8), 0.0, 1.0), s = max(0.0, b * t - f), r = mix(uPlNa.w, uPlNb.w, t), q = length(w + s * d - t * u), p = 0.18 * r + 0.10 * s; return 1.0 - uPlNk.w * (1.0 - smoothstep(r - p, r + p, q)) * smoothstep(0.002, 0.007, s); }\n';
+     const PLONE = (d, l) => '  if (on > 0.001 && uPlNk.x > 0.0 && ' + l + '.g > 0.002) { vec3 c_ = plt * ' + l + ' * uPlK.z * on * plPass(' + d + ') * plNose(' + d + '); float n0 = dot(plN, ' + d + '), b_ = smoothstep(uPlH.w * 0.9, uPlH.w * 1.1, distance(vPlW, uPlH.xyz)); vec3 wk = mix(vec3(0.23, 0.19, 0.17), vec3(uPlNk.y), b_); directLight.direction = normalize((viewMatrix * vec4(' + d + ', 0.0)).xyz); directLight.color = c_; directLight.visible = true; RE_Direct(directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight); reflectedLight.directDiffuse += c_ * (clamp((vec3(n0) + wk) / (vec3(1.0) + wk), 0.0, 1.0) - max(n0, 0.0)) * BRDF_Lambert(diffuseColor.rgb); }\n';
+-    const PLEDGE = '  if (on > 0.001 && uPlNk.x > 0.0) { float lid_ = smoothstep(0.021, 0.036, min(distance(vPlW, uPlEb[0].xyz), distance(vPlW, uPlEb[1].xyz))), g_ = pow(1.0 - saturate(dot(nonPerturbedNormal, geometryViewDir)), 3.0), hk_ = smoothstep(0.10, 0.035, dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722))) * smoothstep(uPlH.w, uPlH.w * 0.82, distance(vPlW, uPlH.xyz)); vec3 nb_ = inverseTransformDirection(nonPerturbedNormal, viewMatrix); for (int i = 0; i < 2; i++) { vec3 d = uPlBd[i], c_ = plt * uPlBc[i] * (uPlK.z * on * lid_ * plPass(d)); float n0 = dot(mix(plN, nb_, 0.75), d); reflectedLight.directDiffuse += c_ * clamp((n0 + 0.12) / 1.12, 0.0, 1.0) * BRDF_Lambert(diffuseColor.rgb); reflectedLight.directSpecular += c_ * ((0.03 + uPlNk.z * g_) * mix(1.0, uPlNm.y * (0.55 + 0.45 * dot(plN, nb_)), hk_) * smoothstep(-0.05, 0.45, n0) * RECIPROCAL_PI); } }\n';
++    const PLEDGE = '  if (on > 0.001 && uPlNk.x > 0.0) { float lid_ = plLid(), ff_ = plFront(), g_ = pow(1.0 - saturate(dot(nonPerturbedNormal, geometryViewDir)), 3.0), hk_ = smoothstep(0.10, 0.035, dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722))) * smoothstep(uPlH.w, uPlH.w * 0.82, distance(vPlW, uPlH.xyz)); vec3 nb_ = inverseTransformDirection(nonPerturbedNormal, viewMatrix); for (int i = 0; i < 2; i++) { vec3 d = uPlBd[i], c_ = plt * uPlBc[i] * (uPlK.z * on * lid_ * plPass(d)); float n0 = dot(mix(plN, nb_, 0.75), d); reflectedLight.directDiffuse += c_ * ff_ * clamp((n0 + 0.12) / 1.12, 0.0, 1.0) * BRDF_Lambert(diffuseColor.rgb); reflectedLight.directSpecular += c_ * ((0.03 + uPlNk.z * g_) * mix(1.0, uPlNm.y * (0.55 + 0.45 * dot(plN, nb_)), hk_) * smoothstep(-0.05, 0.45, n0) * RECIPROCAL_PI); } }\n';
+     const PLDIR = 'getDirectionalLightInfo( directionalLight, directLight );', PLBEGIN = THREE.ShaderChunk.lights_fragment_begin.replace(PLDIR, PLDIR + '\n directLight.color *= plPass(inverseTransformDirection(directLight.direction, viewMatrix));');
+     if (PLBEGIN === THREE.ShaderChunk.lights_fragment_begin) console.warn("the people's own shade: three.js's directional light line has moved");
+     /* HAIR'S OWN SHINE. A strand is a thin cylinder: what it mirrors comes from a whole ring of directions round it, so hair shines in soft bands across its fall wherever a room is bright, however black its colour; a head shaded as cloth is a black lump
+diff --git a/masters/v33.0/parts/c_yfilm.js b/masters/v33.0/parts/c_yfilm.js
+index 6c82e68..0da9870 100644
+--- a/masters/v33.0/parts/c_yfilm.js
++++ b/masters/v33.0/parts/c_yfilm.js
+@@ -2032,10 +2032,15 @@
+       /* (R118: down the entry's middle and round the wardrobe's corner, ENTRY6; the corridor's point is OUTC, the sill's OUTS) */
+       const OUTS = [R6.X(0.4), dz6], OUTC = [FL9.x - 0.42, dz6 + 0.06];
+       const OUT = [[HB.x, HB.z], [R6.X(4.75), R6.Z(2.75)], ENTRY6.wait, OUTS, OUTC];
+-      const HOUT = [[ASK[0], ASK[2]], ...ZARC6A, [R6.X(1.1), R6.Z(2.86)], [R6.X(0.35), dz6], [FL9.x + 0.42, dz6]], ryOut = toward({ x: ASK[0], z: ASK[2] }, { x: ZARC6A[0][0], z: ZARC6A[0][1] });
++      const HCX = k === 'A' ? 0.80 : 0.42;      // (A: on the sill of her door, the dark room at his back, 1.4 m from where she stands; at 0.42 their faces were 0.79 m apart: "near for colleagues", R113)
++      const HOUT = [[ASK[0], ASK[2]], ...ZARC6A, [R6.X(1.1), R6.Z(2.86)], [R6.X(0.35), dz6], [FL9.x + HCX, dz6]], ryOut = toward({ x: ASK[0], z: ASK[2] }, { x: ZARC6A[0][0], z: ZARC6A[0][1] });
+       const ryAtDoor = toward({ x: R6.X(0.4), z: dz6 }, { x: R6.X(1.5), z: R6.Z(3.05) }), ryZG = toward({ x: OWN[0], z: OWN[2] }, { x: MA[0] - 0.2, z: MA[2] }), ryZH = toward(HIM6, HB);
+       const keys = [], POVS = [], isPov = (t) => { for (const [a, b] of POVS) if (t >= a && t < b) return true; return false; };
+       const shot = (...a) => { const q = SH(...a); keys.push(...q); return q; };
++      /* R37, R76, R110 (24 Dec 2026, a blind judge of ending A at 156 s: "his profile lies over her nose and mouth, which reads as a kiss"). IN ENDINGS A AND D A FACE IS IN THE PICTURE ALONE, OR THE TWO OF THEM STAND WELL APART IN IT: the lens of
++         every single stands on the way between them, nearer the one who is not seen, never behind his shoulder or hers; no face over the other's, touching it, or nearer to it than a third of a face, on a phone and on a desktop. Measured on every
++         frame, never by eye: tools/lens/faces.py on tools/lens/track.mjs's own record. `face`: one face, by its size */
++      const AD = k === 'A' || k === 'D', face = (t0, t1, name, who, e, z, ax = 0, pe = e) => { const h = headAt(who, -0.04), A = ax ? Object.assign(() => { const p = h(); return [p[0] + ax, p[1], p[2]]; }, { who }) : h, q = SH(t0, t1, name, e, A, [0, 0], e, A, [0, 0], { s: z, still: true, p: [pe, null, pe, null] }); keys.push(...q); return q; };
+       /* his own eyes on the glass from t0 to t1, the whole of it held on every screen */
+       const held = (t, eye, o = {}) => keyAt(t, 'held', eye, MID, Object.assign(eye === BDOOR ? { fp: 26, fd: 20, hold: HOLD, back: 0.05 } : { fp: 62, fd: 48, hold: HOLD, back: 0.6, fmax: 80 }, o));      // (24 Dec 2026: two moments of A needed 76.3 and 77.6 on a phone, past the 76 a key is allowed, and were left at 62, the frame cut at both sides)
+       const povGlass = (t0, t1, eye, o = {}) => { POVS.push([t0, t1]); keys.push(held(t0, eye, Object.assign({ cut: true }, o)), held(t1 - 0.01, eye)); };
+@@ -2068,11 +2073,14 @@
+       const toHim = (t0, t1, c = 0) => shot(t0, t1, 'toHim', E6(6.18 - 0.08 * c, 1.56, 2.30 - 0.04 * c), hisF, [42 - 4 * c, 32 - 3 * c], E6(6.13 - 0.08 * c, 1.56, 2.28 - 0.04 * c), hisF, [40 - 4 * c, 30 - 3 * c], {});
+       const toHer = (t0, t1, c = 0, q = {}) => shot(t0, t1, 'toHer', E6(4.22 + 0.07 * c, 1.63, 1.42 + 0.03 * c), herF, [42 - 3 * c, 32 - 2.5 * c], E6(4.28 + 0.07 * c, 1.62, 1.45 + 0.03 * c), herF, [40 - 3 * c, 30 - 2.5 * c], { p: [E6(4.22 + 0.07 * c, 1.63, 1.48 + 0.03 * c), null, E6(4.28 + 0.07 * c, 1.62, 1.51 + 0.03 * c), null], ...q });      // (a phone: a hand's breadth further back, so the edge of his hair is out of its narrow picture)
+       /* down the length of the room at whoever is leaving it */
+-      const leaves = (t0, t1) => shot(t0, t1, 'goes', E6(6.42, 1.34, 2.72), E6(3.0, 1.12, 2.86), [62, 46], E6(6.36, 1.36, 2.70), E6(2.2, 1.12, 2.98), [58, 43], { focus: false });
++      const leaves = (t0, t1) => shot(t0, t1, 'goes', E6(6.42, 1.34, k === 'A' && P ? 3.30 : 2.72), E6(3.0, 1.12, 2.86), [62, 46], E6(6.36, 1.36, k === 'A' && P ? 3.28 : 2.70), E6(2.2, 1.12, 2.98), [58, 43], { focus: false });      // (A with the ledger: he goes to the door after her, and from the middle of the window's end his head came over hers)
+       const alone = (t0, t1) => shot(t0, t1, 'alone', E6(2.7, 2.42, 3.75), E6(5.1, 1.0, 1.2), [58, 43], E6(2.85, 2.40, 3.65), E6(5.1, 1.0, 1.2), [56, 41.5], { focus: false });
++      /* (A, D: each of them alone, the two looking opposite ways. A phone from the room's side of them, as the picture of the two that begins it: behind him the lamp, behind her the city. A desktop's wide one from the glass's side of them: from the room's side
++         the mirror stood in his picture's edge, and half of her in it) */
++      const his6 = (t0, t1, s) => face(t0, t1, 'toHim', 'zavier', E6(6.05, 1.56, 1.55), s, 0, E6(5.22, 1.55, 2.92)), hers6 = (t0, t1, s) => face(t0, t1, 'toHer', 'cheryl', E6(5.26, 1.56, 0.86), s, 0, E6(4.16, 1.58, 1.98));
+       if (k === 'A') {
+         const h1 = P ? T.ch55a9 : T.ch55a1, z2 = P ? T.zv55a9 : T.zv55a1;
+-        two6(0, T.zv55a0 + 2.7); toHim(T.zv55a0 + 2.7, h1 - 0.15); toHer(h1 - 0.15, z2 - 0.15); toHim(z2 - 0.15, T.ch55a2 - 0.15, 1); toHer(T.ch55a2 - 0.15, T.ch55a2 + 1.5, 1);
++        two6(0, T.zv55a0 + 2.7); his6(T.zv55a0 + 2.7, h1 - 0.15, [0.24, 0.34]); hers6(h1 - 0.15, z2 - 0.15, [0.26, 0.37]); his6(z2 - 0.15, T.ch55a2 - 0.15, [0.28, 0.41]); hers6(T.ch55a2 - 0.15, T.ch55a2 + 1.5, [0.29, 0.41]);
+         her0 = T.ch55a2 + 1.2;
+         /* (R115 and tools/filmcheck, 22 Dec 2026: he followed her 0.6 s behind and stopped 0.29 m from where she stood waiting for the door, the two bodies in one another; the check
+            never ran an ending with the ledger's P. He sets off 1.6 s after her and stops 1.3 m short of her) */
+@@ -2103,7 +2111,7 @@
+         two6(0, T.zv55c0 + 2.2); toHim(T.zv55c0 + 2.2, T.ch55c1 - 0.15); toHer(T.ch55c1 - 0.15, T.zv55c1 - 0.15); toHim(T.zv55c1 - 0.15, T.zv55c1 + 2.0, 1); toHer(T.zv55c1 + 2.0, T.link - 0.05, 1);
+       } else {
+         const a2 = P ? T.ch55d2 : T.ch55d9, last = P ? T.ch55d2 : T.ch55d8, go = last + (P ? 1.2 : 1.4);
+-        two6(0, T.zv55d0 + 2.0); toHim(T.zv55d0 + 2.0, T.ch55d1 - 0.15); toHer(T.ch55d1 - 0.15, T.zv55d1 - 0.15); toHim(T.zv55d1 - 0.15, a2 - 0.15, 1); toHer(a2 - 0.15, go + 0.3, 1);
++        two6(0, T.zv55d0 + 2.0); his6(T.zv55d0 + 2.0, T.ch55d1 - 0.15, [0.24, 0.34]); hers6(T.ch55d1 - 0.15, T.zv55d1 - 0.15, [0.26, 0.37]); his6(T.zv55d1 - 0.15, a2 - 0.15, [0.28, 0.41]); hers6(a2 - 0.15, go + 0.3, [0.29, 0.41]);
+         herOut(go + 0.3);
+         leaves(go + 0.3, shut0); shuts(shut0, shut1); alone(shut1, T.link - 0.05);
+       }
+@@ -2148,20 +2156,19 @@
+       /* THE INSTINCT: his face against the city, closing, until he does as it says */
+       { const X0 = OWN2[0], Z0 = OWN2[2]; shot(T.zv55q2 - 0.15, T.change + 0.3, 'instinct', [X0 - 0.95, 1.55, Z0 + 0.82], hisF, [44, 33], [X0 - 0.72, 1.56, Z0 + 0.68], hisC, [33, 24.5], k === 'C' ? { p: [[X0 - 0.80, 1.55, Z0 + 0.96], null, [X0 - 0.62, 1.56, Z0 + 0.76], null], tight: [1, 0.94] } : {}); }      // (C, a phone: from where he stands between the lens and her: one of her eyes looked out from behind his collar)
+       /* ---------------------------------------------------------------- AFTER IT */
+-      const HC = { x: FL9.x + 0.42, z: dz6 }, tA = T.change + 0.3;
+-      const cHer = (t0, t1, c = 0) => k === 'D' ? shot(t0, t1, 'cHer', [FL9.x + 0.62 - 0.05 * c, 1.60, dz6 - 0.92], herF, [40 - 4 * c, 30 - 3 * c], [FL9.x + 0.60 - 0.05 * c, 1.60, dz6 - 0.86], herF, [38 - 4 * c, 28.5 - 3 * c], {})
+-        : shot(t0, t1, 'cHer', [FL9.x + 1.13 - 0.10 * c, 1.59, dz6 - 0.40], herF, [43 - 4 * c, 32 - 3 * c], [FL9.x + 1.07 - 0.10 * c, 1.59, dz6 - 0.38], herF, [41 - 4 * c, 30.5 - 3 * c], {});
+-      const hisL = (a, b) => () => { const q = headAt('zavier')(); return [q[0] - a, q[1] - 0.04, q[2] - b]; };      // (his head is turned to her here, across the way he stands: the room in the picture is left on that side, not on the side his body faces, where his face stood half out of a phone's)
+-      const cHim = (t0, t1, c = 0) => k === 'D' ? shot(t0, t1, 'cHim', [FL9.x - 0.62 + 0.06 * c, 1.53, dz6 + 0.42], hisL(0.045, 0.13), [44 - 4 * c, 33 - 3 * c], [FL9.x - 0.58 + 0.06 * c, 1.53, dz6 + 0.40], hisL(0.045, 0.13), [41 - 5 * c, 31 - 4 * c], { p: [null, hisL(0.02, 0.05), null, hisL(0.02, 0.05)] })
+-        : shot(t0, t1, 'cHim', [FL9.x - 0.78 + 0.06 * c, 1.53, dz6 + 0.78], hisF, [43 - 4 * c, 32 - 3 * c], [FL9.x - 0.73 + 0.08 * c, 1.53, dz6 + 0.74], hisF, [40 - 5 * c, 30 - 4 * c], {});
+-      const cTwo = (t0, t1, d = 2.4) => shot(t0, t1, 'cTwo', [FL9.x - 0.08, 1.42, dz6 + d], [FL9.x - 0.08, 1.40, dz6], [52, 39], [FL9.x - 0.08, 1.42, dz6 + d - 0.15], [FL9.x - 0.08, 1.40, dz6], [50, 37.5], { focus: false, p: [[FL9.x - 0.08, 1.42, dz6 + Math.max(d, 3.7)], null, [FL9.x - 0.08, 1.42, dz6 + Math.max(d, 3.7) - 0.15], null] });
++      const HC = { x: FL9.x + HCX, z: dz6 }, tA = T.change + 0.3;
++      /* (A: she across the corridor from the open door of 916, he on its sill: both from the way they came, as the pictures of the two of them are. D: she along the corridor from him, the whole empty length of it behind her as she says what stood behind her;
++         he with the open door of the room at his back) */
++      const cHer = (t0, t1, c = 0) => face(t0, t1, 'cHer', 'cheryl', k === 'D' ? [FL9.x - 0.12, 1.42, dz6 - 0.18] : [FL9.x + 0.58, 1.55, dz6 + 0.80], [0.23 + 0.05 * c, 0.33 + 0.07 * c], k === 'D' ? 0.08 : 0);
++      const cHim = (t0, t1, c = 0) => face(t0, t1, 'cHim', 'zavier', k === 'D' ? [FL9.x - 0.70, 1.54, dz6 + 0.93] : [FL9.x - 0.50, 1.54, dz6 + 0.84], [0.24 + 0.05 * c, 0.34 + 0.08 * c]);
++      const cTwo = (t0, t1, d = 2.4) => shot(t0, t1, 'cTwo', [FL9.x - 0.08, 1.42, dz6 + d], [FL9.x - 0.08, 1.40, dz6], [52, 39], [FL9.x - 0.08, 1.42, dz6 + d - 0.15], [FL9.x - 0.08, 1.40, dz6], [50, 37.5], { focus: false, p: k === 'A' ? [[FL9.x + 0.10, 1.42, dz6 + 4.5], [FL9.x + 0.08, 1.38, dz6], [FL9.x + 0.10, 1.42, dz6 + 4.35], [FL9.x + 0.08, 1.38, dz6]] : [[FL9.x - 0.08, 1.42, dz6 + Math.max(d, 3.7)], null, [FL9.x - 0.08, 1.42, dz6 + Math.max(d, 3.7) - 0.15], null] });
+       const cFar = (t0, t1, d = 11) => shot(t0, t1, 'cFar', [FL9.x + 0.04, 1.02, dz6 + d], [FL9.x, 1.16, dz6], [26, 19.5], [FL9.x + 0.04, 1.02, dz6 + d - 0.7], [FL9.x, 1.16, dz6], [25, 18.8], { focus: false });
+       const clo = (t0, t1, who, at, o0, o1) => shot(t0, t1, 'clo', at, who === 'h' ? herF : hisF, o0, [at[0] + (who === 'h' ? -0.03 : 0.03), at[1], at[2]], who === 'h' ? herF : hisF, o1, {});
+       if (k === 'A') {
+         cFar(tA + 0.5, T.ch55a3 - 0.15, 7.6); cHer(T.ch55a3 - 0.15, T.zv55a3 - 0.15); cHim(T.zv55a3 - 0.15, T.zv55a3 + 4.0); cTwo(T.zv55a3 + 4.0, T.ch55a4 - 0.15);
+-        clo(T.ch55a4 - 0.15, T.ch55a4 + 2.5, 'h', [FL9.x + 0.34, 1.50, dz6 + 0.66], [46, 29], [44.5, 27.5]); cHim(T.ch55a4 + 2.5, T.ch55a10 + 1.7, 1); clo(T.ch55a10 + 1.7, T.zv55a7 - 0.15, 'h', [FL9.x + 0.32, 1.50, dz6 + 0.64], [44.5, 27.5], [43, 26.5]);
++        face(T.ch55a4 - 0.15, T.ch55a4 + 2.5, 'clo', 'cheryl', [FL9.x + 0.50, 1.53, dz6 + 0.74], [0.30, 0.43]); cHim(T.ch55a4 + 2.5, T.ch55a10 + 1.7, 1); face(T.ch55a10 + 1.7, T.zv55a7 - 0.15, 'clo', 'cheryl', [FL9.x + 0.48, 1.53, dz6 + 0.72], [0.32, 0.46]);
+         /* (R198: his confession over two faces: his, and from "I just couldn't stop it" hers, who has looked away and comes back to him) */
+-        cHim(T.zv55a7 - 0.15, T.zv55a7 + 4.5, 1); cHer(T.zv55a7 + 4.5, T.zv55a4 - 0.15, 1); cFar(T.zv55a4 - 0.15, T.ch55a11 - 0.15); cHer(T.ch55a11 - 0.15, T.zv55a8 - 0.15, 1); cTwo(T.zv55a8 - 0.15, T.lobby, 1.9);
++        cHim(T.zv55a7 - 0.15, T.zv55a7 + 4.5, 1); cHer(T.zv55a7 + 4.5, T.zv55a4 - 0.15, 1); shot(T.zv55a4 - 0.15, T.ch55a11 - 0.15, 'cFar', [FL9.x + 0.10, 1.20, dz6 + 4.9], [FL9.x + 0.08, 1.14, dz6], [50, 36], [FL9.x + 0.10, 1.20, dz6 + 4.6], [FL9.x + 0.08, 1.14, dz6], [50, 36], { focus: false }); cHer(T.ch55a11 - 0.15, T.zv55a8 - 0.15, 1); cTwo(T.zv55a8 - 0.15, T.lobby, 1.9);
+       } else if (isB) {
+         const Z = E6;
+         shot(tA, T.ch55b4 - 0.15, 'back', Z(6.42, 1.30, 2.76), Z(2.6, 1.12, 3.0), [54, 41], Z(6.36, 1.30, 2.73), Z(2.2, 1.14, 3.0), [50, 38], { focus: false });
+@@ -2334,7 +2341,7 @@
+       const heardDoor = {};
+       const doorAt = (key, t, at, name, vol, pan) => { if (!heardDoor[key] && Number.isFinite(at) && t >= at && t < at + 1.2) { heardDoor[key] = true; sfx55(name, vol, pan); } };
+       /* ---------------------------------------------------------------- WHERE THEY ARE AND WHERE THEY LOOK */
+-      const PT = { ch: headAt('cheryl'), zv: headAt('zavier'), glass: () => [MA[0] - 0.2, 1.54, MA[2]], in: () => [R6.X(5.7), 1.56, R6.Z(-0.7)], door: () => [R6.X(0), 1.4, dz6], thru: () => [FL9.x - 0.95, 1.42, dz6], /* (going out by it she looks through it, to the corridor's far wall: her eyes held to the doorway itself were thrown aside as she walked past it) */ floor: () => [FL9.x, 0.3, dz6 - 0.4], far: () => [FL9.x, 1.4, dz6 + 8], clerk: () => { const c = STATION.lobby.clerk; return [c.x, 1.62, c.z]; },
++      const PT = { ch: headAt('cheryl'), zv: headAt('zavier'), glass: () => [MA[0] - 0.2, 1.54, MA[2]], in: () => [R6.X(5.7), 1.56, R6.Z(-0.7)], door: () => [R6.X(0), 1.4, dz6], thru: () => [FL9.x - 0.95, 1.42, dz6], /* (going out by it she looks through it, to the corridor's far wall: her eyes held to the doorway itself were thrown aside as she walked past it) */ floor: () => [FL9.x + HCX - 0.42, 0.3, dz6 - 0.4], far: () => [FL9.x, 1.4, dz6 + 8], clerk: () => { const c = STATION.lobby.clerk; return [c.x, 1.62, c.z]; },
+         seat5: () => [WORLD.LOBCHAIR.at[0], 0.5, WORLD.LOBCHAIR.at[2]], lift: () => [LX, 1.5, LBZ], win: () => [R12.X(7.6), 1.1, R12.Z(1.7)], wall: () => [R12.X(4.2), 1.5, R12.Z(-0.2)], down: () => { const g = cast.zavier.group.position, r = cast.zavier.group.rotation.y; return [g.x + Math.sin(r) * 1.2, 0.4, g.z + Math.cos(r) * 1.2]; }, herD: () => { const g = cast.cheryl.group.position, r = cast.cheryl.group.rotation.y; return [g.x + Math.sin(r) * 1.2, 0.5, g.z + Math.cos(r) * 1.2]; } };
+       const LKH = { A: [[-9, 'zv'], [her0 + 0.2, 'thru'], [her1 + 0.2, 'door'], [T.out + 3.0, 'zv'], [T.zv55a3 + 5.2, 'herD'], [T.ch55a4 - 0.4, 'zv'], [T.zv55a7 + 3.0, 'far'], [T.zv55a7 + 5.5, 'zv'], [T.lobby, 'clerk'], [T.ch55a5 + 1.2, 'zv'], [T.ch55a5 + 2.6, 'lift']],
+         B: [[-9, 'zv'], [her0 + 0.2, 'door'], [T.ch55b2 - 0.6, 'zv'], [T.link, 'zv'], [T.zv55b1 + 4.0, 'herD'], [T.ch55b5 - 0.4, 'zv'], [T.lobby, 'clerk'], [CKE + 0.2, 'lift']],
