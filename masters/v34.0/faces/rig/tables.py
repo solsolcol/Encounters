@@ -20,7 +20,8 @@ h = hat(x); h = h / np.maximum(h.sum(1, keepdims=True), 1e-9); G = {k: (h @ (r.X
 # (and how far the lower lip comes to stand BEHIND the upper there: a lip rolled in passes behind the other, and is not two lips crossing)
 E = {k: (h @ (r.X[r.new[k]][pr[:, 0], 2] - r.X[r.new[k]][pr[:, 1], 2])) * 1000 for k in names}; O['dep0'] = (h @ (V[pr[:, 0], 2] - V[pr[:, 1], 2])) * 1000; O['dep'] = np.stack([E[k] for k in names]).astype(np.float32)
 # THE INNER MOUTH: worked out on the processor (it is small): each movement's own, the linings that go with lips that meet, the pairs' corrections (depth only)
-nm = len(r.P['mouth']['pos'])
+nm = len(r.P['mouth']['pos']); Q_ = r.P['mouth']
+if 'part' in Q_: O['mpos'] = Q_['pos'].astype(np.float32); O['mnor'] = Q_['nor'].astype(np.float32); O['mcol'] = Q_['col'].astype(np.float32); O['mix'] = Q_['ix'].astype(np.uint32)      # (teeth.py: a mouth of its own, not the shipped one's points)
 for k in names: d = r.Xm[r.new[k]] if r.new[k] < len(r.Xm) else np.zeros((nm, 3)); i = np.where(np.linalg.norm(d, axis=1) > 4e-5)[0]; O['mi_' + k] = i.astype(np.uint16); O['md_' + k] = (d[i] / SC).astype(np.float32)
 for j in range(5): d = r.mlink[1][:, None] * meet[j][r.mlink[0]]; i = np.where(np.linalg.norm(d, axis=1) > 1e-6)[0]; O['mi_lipMeet%d' % j] = i.astype(np.uint16); O['md_lipMeet%d' % j] = (d[i] / SC).astype(np.float32)
 for (a, b), c in r.cm.items(): i = np.where(c < -3e-5)[0]; O['ci_%s+%s' % (a, b)] = i.astype(np.uint16); O['cd_%s+%s' % (a, b)] = (c[i] / SC).astype(np.float32)

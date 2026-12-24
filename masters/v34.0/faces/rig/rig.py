@@ -7,7 +7,9 @@ class Rig(FD.Head):
     def __init__(s,who,f=None,light=True):
         s.__dict__.update(head(who).__dict__); s.f=f or CA.carry(who); f=s.f; s.new={n:i for i,n in enumerate(ENAME)}; s.X=f.X.copy(); s.old=list(s.names); s.light=light
         q=s.P['face']; s.P=dict(s.P); s.P['face']=dict(pos=(f.V/s.SC).astype(np.float32),ix=np.ascontiguousarray(f.T.astype(np.int32)),nor=f.N.astype(np.float32),uv=f.uv.astype(np.float32),uv1=f.uv1.astype(np.float32),m=(f.M/s.SC).astype(np.float32),mn=f.mn.astype(np.float32) if f.mn is not None else None)
-        s.K=f.K; s.nk=s.K.max()+1; s.g0=s.gn(f.V); s.mouth(who); s.fix=[]
+        s.K=f.K; s.nk=s.K.max()+1; s.g0=s.gn(f.V)
+        if os.environ.get('TEETH','1')!='0': import teeth; s.P['mouth']=teeth.lay(s,who)      # (real teeth, gums and a tongue in the place of the drawn rows)
+        s.mouth(who); s.fix=[]
     def gn(s,V):                                       # the skin's own direction at each point, one for a place
         T=s.f.T; n=np.cross(V[T[:,1]]-V[T[:,0]],V[T[:,2]]-V[T[:,0]]); N=np.zeros((s.nk,3)); 
         for k in range(3): np.add.at(N,s.K[T[:,k]],n)
@@ -23,10 +25,12 @@ class Rig(FD.Head):
         # each point's share of the jaw as the old rig gives it: the turn its lower teeth take, and how much of that turn a point takes
         kinds={}
         for c in range(lb.max()+1):
-            i=np.where(lb==c)[0]; P=V[i]; red=col[i].mean(0); deep=np.ptp(P[:,2]); wide=np.ptp(P[:,0]); teeth=(len(i)>150)&(red[2]/max(red[0],1e-3)>0.6)
+            i=np.where(lb==c)[0]; P=V[i]; red=col[i].mean(0)
+            if 'part' in q and q['part'][i[0]]>=0: kinds[c]=['upper teeth','lower teeth','gum','tongue','bag'][q['part'][i[0]]]; continue
+            deep=np.ptp(P[:,2]); wide=np.ptp(P[:,0]); teeth=(len(i)>150)&(red[2]/max(red[0],1e-3)>0.6)
             kinds[c]=('upper teeth' if np.abs(J[i]).max()<0.001 else 'lower teeth') if teeth else 'lining' if P[:,2].max()>zl-0.0045 and len(i)>150 else 'cheek' if wide<0.002 else 'tongue' if wide<0.036 and P[:,1].max()<yl else 'throat'
         i=np.where(np.isin(lb,[c for c in kinds if kinds[c]=='lower teeth']))[0]; Rj,tj=rigid(V[i],V[i]+J[i]); full=V@Rj.T+tj-V; share=np.clip((J*full).sum(1)/np.maximum((full*full).sum(1),1e-12),0,1); s.share_jaw=share
-        s.mlink=(np.zeros(len(V),int),np.zeros(len(V)))      # (which point of the lips' edge each inner point follows, and how far)
+        s.mlink=(np.zeros(len(V),int),np.zeros(len(V))); s.hold=np.zeros(len(V),bool)      # (`hold`: a lining's first row IS the lip's edge and never leaves it: pushed back with the rest it opened a line of the skin's inside all round an open mouth. Which point of the lips' edge each inner point follows, and how far)
         for c,kind in kinds.items():
             i=np.where(lb==c)[0]; P=V[i]; w=np.zeros(len(i)); g=np.zeros(len(i),int)
             if kind in ('lining','cheek'):
@@ -38,7 +42,7 @@ class Rig(FD.Head):
             if 'lining' in kind:                       # (the roof of the upper lining rises with the lip and the floor of the lower one sinks with it, deep into the mouth: left behind, its inner rows hung into a smile as dark spikes)
                 sg=1.0 if upper else -1.0; wy=np.interp(dep,[0,0.020,0.040],[1,0.95,0.55]); G=f.V[g]
                 for n,j in s.new.items(): X[j,i,1]+=sg*np.clip(wy-w,0,None)*np.clip(sg*(f.X[j,g,1]-(s.jd(n,G)[:,1] if n in s.jaw and not upper else 0)),0,None)
-            s.mlink[0][i]=g; s.mlink[1][i]=w
+            s.mlink[0][i]=g; s.mlink[1][i]=w; s.hold[i]=(w>0.999)&(np.linalg.norm(P-f.V[g],axis=1)<6e-5)
             info.append((kind,len(i)))
         # WHAT LIES BEHIND THE LIPS STAYS BEHIND THEM (her smile showed the gum as a dark bar under the lip; a raised chin the same): for each movement the moved skin's own height is drawn from straight on, and every
         # inner point that would stand before it goes back behind it, by as much as it stood behind at rest, a millimetre and a half at the most; its neighbours a little with it
@@ -69,10 +73,11 @@ class Rig(FD.Head):
             if hit.any():
                 bw=BC[k[hit]]; push=(w[hit]/np.maximum((bw*bw).sum(1),0.3))[:,None]*bw; t=tv[hit]
                 for c in range(3): np.maximum.at(ov,t[:,c],push[:,c])
+            ov[s.hold]=0
             if ov.max()<=0: return
             m=ov.copy()
             for _ in range(4): m=np.maximum(m,0.72*np.asarray((AD@m)/dg))
-            X[j,:,2]-=m
+            m[s.hold]=0; X[j,:,2]-=m
     def jd(s,n,P): 
         if n not in s.jaw: return np.zeros_like(P)
         R,t=s.jaw[n]; return P@R.T+t-P
