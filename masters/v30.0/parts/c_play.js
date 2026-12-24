@@ -91,7 +91,7 @@
        beat chained on a line never stops */
     function sayLine(name, vol = 1, onStart, pan) {
       if (dayClock.t < speak.until) return false;
-      const start = (silent) => { speak.voiceTo = dayClock.t + (SECS[name] || 2.5); speak.until = speak.voiceTo + 0.25; heard.add(name); speakerStarts(name); if (silent) showLine(name); if (onStart) onStart(); };
+      const start = (silent) => { speak.voiceTo = dayClock.t + (SECS[name] || 2.5); speak.until = speak.voiceTo + 0.25; heard.add(name); speakerStarts(name); FC52.say(name); if (silent) showLine(name); if (onStart) onStart(); };
       if (!VOICED.has(name)) { start(true); return true; }
       if ((soundOff && soundOff()) || !worldSfx) { start(false); return true; }
       if (worldSfx(name, vol, 1, pan)) { start(false); return true; }
@@ -134,7 +134,7 @@
       queueFn(() => {
         const s = PHI_SECS[name] || 3.0;
         if (!(soundOff && soundOff()) && worldSfx) worldSfx(name, vol, 1, darrenPan());
-        speak.voiceTo = dayClock.t + s; speak.until = speak.voiceTo + gap;
+        FC52.say(name); speak.voiceTo = dayClock.t + s; speak.until = speak.voiceTo + gap;
         phi52.until = wallClock.t + s;
       });
     }
@@ -627,7 +627,7 @@
       if (soundOff && soundOff()) showLine(name); else if (worldSfx) worldSfx(name, 1, 1, 0);
       heard.add(name); TUGFX.voiceTo = now + (SECS[name] || 2) + 0.5;
       if (name === 'zv52g6') { const run = play.run; after(SECS[name] + 0.5, () => { if (!live(run) || !(kit && kit.eventActive && kit.eventActive())) return;
-        if (!(soundOff && soundOff()) && worldSfx) worldSfx('u52phi2', 0.85, 1, darrenPan()); phi52.until = wallClock.t + PHI_SECS.u52phi2;
+        if (!(soundOff && soundOff()) && worldSfx) worldSfx('u52phi2', 0.85, 1, darrenPan()); FC52.say('u52phi2'); phi52.until = wallClock.t + PHI_SECS.u52phi2;
         TUGFX.voiceTo = wallClock.t + PHI_SECS.u52phi2 + 0.4; }); }
     }
     /* the picture shaken and Darren jerked side to side, every frame of the tug (taken off again when it ends) */
@@ -674,7 +674,7 @@
       tugHurt(1, 'miss');
       /* (now and then it shouts at him in its own language: "Let go!") */
       if (wallClock.t >= TUGFX.phiAt && wallClock.t >= TUGFX.voiceTo && tugRnd() < 0.35) { TUGFX.phiAt = wallClock.t + 9 + tugRnd() * 6;
-        const run = play.run; after(0.35, () => { if (!live(run)) return; if (!(soundOff && soundOff()) && worldSfx) worldSfx('u52phi3', 0.8, 1, darrenPan());
+        const run = play.run; after(0.35, () => { if (!live(run)) return; if (!(soundOff && soundOff()) && worldSfx) worldSfx('u52phi3', 0.8, 1, darrenPan()); FC52.say('u52phi3');
           phi52.until = wallClock.t + PHI_SECS.u52phi3; TUGFX.voiceTo = wallClock.t + PHI_SECS.u52phi3 + 0.3; }); }
       /* (the yank once in 0.6 s at most and his breath knocked out once in 1.5 s: near the end bars are lost several a second) */
       if (dayClock.t >= (tug52.yankAt || 0)) { tug52.yankAt = dayClock.t + 0.6; sfx52('u52yank', 0.32, 0); if (kit && kit.pulse) kit.pulse({ kick: true }); }
@@ -924,7 +924,7 @@
       amb52.next = dayClock.t + A.gap[0] + ambRnd() * (A.gap[1] - A.gap[0]);
     }
     /* a one-shot of the play (a literal name, warmed with its phase: v10.2), panned to where it comes from */
-    function sfx52(name, vol, pan = 0) { if (worldSfx && !(soundOff && soundOff())) worldSfx(name, vol, 1, pan); }
+    function sfx52(name, vol, pan = 0) { FC52.say(name); if (worldSfx && !(soundOff && soundOff())) worldSfx(name, vol, 1, pan); }
     function panTo(x, z) { const dx = x - myX(), dz = z - myZ(), a = Math.atan2(dx, -dz) + yaw.rotation.y; return THREE.MathUtils.clamp(Math.sin(a) * 0.75, -0.75, 0.75); }
     function soundReset() {
       for (const k of BED_NAMES) BEDS.mix[k] = 0;

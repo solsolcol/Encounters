@@ -90,6 +90,14 @@ EDITS = [
     # one under his neck, then neck and Head; a Mixamo rig's Spine2, Neck, Head as before, unchanged for everyone else)
     ("for (const nm of ['Spine2', 'Neck', 'Head']) { const re = new RegExp('^(mixamorig:?)?' + nm + '$');",
      "for (const nm of (P.o.hdBones || ['Spine2', 'Neck', 'Head'])) { const re = new RegExp('^(mixamorig:?)?' + nm + '$');"),
+    # (v34.0, 24 Dec 2026: Darren's face on the expression engine, c_zface.js; the finale's own three edits of the same copied machinery) a fuller body's pieces keep their movements' names and what
+    # the file says of the head; a face large enough to be read is always the full body's (R167); and which cut a film stands in, so that eyes are there already after one
+    ("const mesh = new THREE.SkinnedMesh(sm.geometry, mat);",
+     "const mesh = new THREE.SkinnedMesh(sm.geometry, mat); if (sm.morphTargetDictionary) { mesh.morphTargetDictionary = { ...sm.morphTargetDictionary }; Object.assign(mesh.userData, sm.userData); }"),
+    ("showLevel(P, P.force != null ? P.force : levelFor(P.lvNow < 0 ? 3 : P.lvNow, d, P.lv[0] ? 0 : 1)); }",
+     "showLevel(P, P.force != null ? P.force : faceFull(P, d) ? 0 : levelFor(P.lvNow < 0 ? 3 : P.lvNow, d, P.lv[0] ? 0 : 1)); }"),
+    ("let i = 0; while (i < K.length - 1 && t >= K[i + 1].t) i++;\n      const nar = isNarrow(), A = f1Shape(K[i], nar), B = f1Shape(K[i + 1], nar);",
+     "let i = 0; while (i < K.length - 1 && t >= K[i + 1].t) i++;\n      { let s = i; while (s > 0 && !K[s].cut) s--; F1.seg = s; }\n      const nar = isNarrow(), A = f1Shape(K[i], nar), B = f1Shape(K[i + 1], nar);"),
 ]
 
 AT = ['open', 'close', 'turn', 'safe', 'tug', 'call', 'teach', 'sit', 'ask', 'endA', 'endB', 'endC', 'endD', 'card']   # (build 13: close, turn and ask, the new beats' places)

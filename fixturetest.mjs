@@ -3572,6 +3572,7 @@ K.rhythmAbsent = await p.evaluate(() => { const el = document.getElementById('ev
   if (!K.ringWhole) console.log('ring whole', JSON.stringify({ rw, rwA, farLeft, r }));
   /* v33.0 · DON'T MOVE (the hold kind's opt-in `ring`): absent, nothing of it; asked for, a ring where the finger came down,
      warming as it drifts; held still for its time it holds; drifted past the limit it is a flinch */
+  /* STILL-PROOF */
   let st0 = null;
   r = await runEvent({ kind: 'hold', secs: 1.0, grace: 5, drift: 8 }, async () => {
     st0 = await p.evaluate(() => ({ hidden: document.getElementById('evStill').classList.contains('hide'), noClass: !document.getElementById('event').classList.contains('still') }));
@@ -3638,6 +3639,7 @@ K.rhythmAbsent = await p.evaluate(() => { const el = document.getElementById('ev
   if (!(K.stillKeptDown && K.stillKeyMouse && K.stillKeyPushed && K.stillTakenAway)) console.log('still, as he was told', JSON.stringify({ r76, r77, live, r }));
   K.stillGoneAfter = await p.evaluate(() => document.getElementById('evStill').classList.contains('hide') && !document.getElementById('event').classList.contains('still'));
   if (!(K.stillAbsent && K.stillShown && K.stillHeld && K.stillFlinch && K.stillGoneAfter)) console.log('still runs', JSON.stringify({ st0, st1, st2, r }));
+  /* STILL-PROOF-END */
   /* v33.0 · THE MOTH (the ninety-second seam): absent, nothing drawn; called, its lamp up, the sheet's words beside it and
      the moth on its way; gone again on its own; a chapter's own words. (kitReset taking it away is checked further down,
      beside the other resets in play, mothClearedByReset: a kitReset here cleared the conduct the card's check reads,
@@ -5052,7 +5054,7 @@ K.gradeSeam = await (async () => {
   R.focusInFilm = filmOn && f2.live === true && f2.rt === true && f2.drawn >= fr0 + 2 && hf(S1) < 0.7 * hf(S0);
   /* (seam 108, R109) THE DEPTH PASS'S LIGHTER BODIES: a stage with a depthLod(on) is told on before every depth pass draws and off after it; with it taken away the pass
      draws on and tells nobody */
-  const dl = await p.evaluate(async () => { const E = window.__enc, S = E.stage, c = S.dlodCount, a = { n: E.depthLod(), on: c.on, off: c.off, drawn: E.focus().drawn };
+  const dl = await p.evaluate(async () => { const E = window.__enc, S = E.stage, c = S.dlodCount; if (!c) return { err: 'the stage has no dlodCount', ch: E.chapter && (E.chapter.key || E.chapter.id), state: E.getState(), keys: Object.keys(S || {}).join(' ').slice(0, 700) }; const a = { n: E.depthLod(), on: c.on, off: c.off, drawn: E.focus().drawn };
     const keep = S.depthLod; delete S.depthLod; const frs = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
     await frs(3); const b = { n: E.depthLod(), on: c.on, off: c.off, drawn: E.focus().drawn }; S.depthLod = keep; return { a, b }; })
     /* (22 Dec 2026, build 157's run alone: this step came back unread, a bare null, and the two checks failed with nothing to say why; the same block run by itself on the same
@@ -5265,6 +5267,7 @@ K.tagGoneWithChapter = await p.evaluate(() => {
        fast passes a finger held still. DECLARED: the phone's own turning judges: a phone held still passes a finger that
        wanders past the drift, the ring saying the phone judges; a sharp turn (150 degrees a second) is a flinch; a sensor gone
        quiet hands the judgement back to the finger, whose wander then fails. Each hold run alone, its answer read */
+    /* PHONE-MOTION */
     {
       const feed = (rate) => pEval(`if (window.__mfeed) clearInterval(window.__mfeed); window.__mfeed = null; window.__mrate = arg;
         if (arg != null) window.__mfeed = setInterval(() => window.dispatchEvent(new DeviceMotionEvent('devicemotion', { rotationRate: { alpha: window.__mrate, beta: 0, gamma: 0 }, interval: 50 })), 50);
@@ -5312,6 +5315,7 @@ K.tagGoneWithChapter = await p.evaluate(() => {
       if (!(K.motionAbsent && K.motionStill && K.motionFlinch && K.motionQuiet)) console.log('motion parts:', JSON.stringify({ A, B, C, D }));
       await pp.waitForTimeout(400);
     }
+    /* PHONE-MOTION-END */
     /* a finger down on the stick's half BEFORE the mode opens */
     await touch('touchStart', [[80, 700, 1]]);
     await touch('touchMove', [[80, 694, 1]]);

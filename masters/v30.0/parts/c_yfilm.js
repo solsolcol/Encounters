@@ -168,7 +168,8 @@
       /* (R48's debug, R34: a shiver the eye can see, as play's) */
       const a = 0.0045 * smo(c01(tk / 0.8));
       P.group.position.x += a * (Math.sin(t * 83) + 0.6 * Math.sin(t * 131 + 1.3)); P.group.position.z += a * Math.sin(t * 97 + 0.7);
-      darrenEyes(tk > TAKEN_EYES);
+      /* (v34.0: his eyes GO up, under lids coming down; the whites are laid behind his shut lids, and his lids open on them, half way and trembling: c_zface.js) */
+      darrenEyes(tk > TAKEN_EYES); faceTaken(smo(c01((tk - TAKEN_EYES + 1.1) / 1.0)), tk < TAKEN_EYES + 1 ? lidsShut(tk, TAKEN_EYES - 0.06, TAKEN_EYES + 0.12, 0.16, 0.55) : 0);
     }
     const picTurn = {
       begin(api, s) { F1.s = s; F1.film = 'turn'; F1.lit = ''; F1.api = api; noHands(); if (WORLD.frontDoor) WORLD.frontDoor(0); if (WORLD.tableAt) WORLD.tableAt(0); if (WORLD.clock) WORLD.clock('10:13');
@@ -492,7 +493,8 @@
         f1Look(thai ? 'THAI' : 'CAFE');
         /* Darren on the floor: his lying's still stretch; his eyes back at the lift, his look on Zavier */
         const P = cast.darren;
-        if (P && P.ready) { f1Show(P, true); pose(P, LIE_TAKE, winT(LIE_WIN, t), false); darrenEyes(t < T.lift); }
+        /* (v34.0: he comes back as a sleeper does: his lids shut, his own eyes come down behind them, and they open slowly on the room) */
+        if (P && P.ready) { f1Show(P, true); pose(P, LIE_TAKE, winT(LIE_WIN, t), false); darrenEyes(t < T.lift + 0.95); faceTaken(1 - smo(c01((t - T.lift - 0.75) / 0.35)), lidsShut(t, T.lift + 0.75, T.lift + 1.25, 0.45, 0.9)); }
         /* Grandmaster Pho in his room: his lines, his whispers (a little of his talking take), his rest between */
         f2Speak(cast.pho, t, PHO_REST, [[T.ph52c1, SECS.ph52c1, 'Sitting_Answering_Questions', 0.6], [T.phoA, PHI_SECS.u52pho1, 'Sitting_Answering_Questions', 0.22],
                                         [T.phoB, PHI_SECS.u52pho2, 'Sitting_Answering_Questions', 0.22], [T.phoC, PHI_SECS.u52pho3, 'Sitting_Answering_Questions', 0.22],
@@ -683,7 +685,7 @@
     const TALK_REST_WIN = [DTALK_FROM, 0.25, 7.0];
     function darrenSits(t, lines = [], asleep = 0) {
       const P = cast.darren; if (!P || !P.ready) return;
-      put(P, DARREN_SIT.x, DARREN_SIT.z, DARREN_SIT.ry, 0); lieTilt(P, false); f1Show(P, true); darrenEyes(false);
+      put(P, DARREN_SIT.x, DARREN_SIT.z, DARREN_SIT.ry, 0); lieTilt(P, false); f1Show(P, true); darrenEyes(false); if (asleep > 0.5) P.faceDoze = true;
       const rT = winT(REST_WIN, t), tab = !!P.acts.TalkRest, restN = tab ? 'TalkRest' : DARREN_REST, restT = tab ? winT(TALK_REST_WIN, t) : rT;
       if (asleep > 0.001) { pose(P, 'Sit_and_Doze_Off', 2.0 + (t % 12), false, DARREN_REST, 1 - asleep, rT); return; }
       let W = 0;
@@ -699,7 +701,7 @@
     /* Darren lying on the floor (his lying take as play lays him), his head toward `ry`'s quarter: a turn from play's */
     function darrenLies(t, x, z, turn = 0, eyes = true) {
       const P = cast.darren; if (!P || !P.ready) return;
-      put(P, x, z, (P.lieTurn != null ? P.lieTurn : 0) + turn, 0); pose(P, LIE_TAKE, winT(LIE_WIN, t), false); lieTilt(P, true); f1Show(P, true); darrenEyes(eyes);
+      put(P, x, z, (P.lieTurn != null ? P.lieTurn : 0) + turn, 0); pose(P, LIE_TAKE, winT(LIE_WIN, t), false); lieTilt(P, true); f1Show(P, true); darrenEyes(eyes); faceTaken(eyes ? 1 : 0);
     }
     /* the café as the decision left it: the table in place with the glass and the amulet, Darren at the bench */
     function endBase(look) { if (WORLD.tableAt) WORLD.tableAt(0); WORLD.glassOn(true); WORLD.amuletAt('table'); WORLD.parcelAt('none'); if (WORLD.frontDoor) WORLD.frontDoor(0); if (WORLD.backDoor) WORLD.backDoor(0); auraOf(0, 0); }
@@ -1014,7 +1016,7 @@
           if (WORLD.frontDoor) WORLD.frontDoor(f1Env(t, T.leave - 0.3, T.leave + 1.2, 0.3, 0.5) + f1Env(t, T.inside - 0.4, T.inside + 1.0, 0.3, 0.5));
           if (t < T.hang) darrenSits(t, [[T.dr52ed1, SECS.dr52ed1]]);
           else if (t < T.glass) { const P = cast.darren; if (P) f1Show(P, false); }
-          else darrenLies(t, DFLOOR.x, DFLOOR.z, Math.PI / 2, t < T.free);   // (R58: his eyes his own at T.free, with no whisper now)
+          else { darrenLies(t, DFLOOR.x, DFLOOR.z, Math.PI / 2, t < T.free + 0.45); faceTaken(1 - smo(c01((t - T.free - 0.25) / 0.35)), lidsShut(t, T.free + 0.25, T.free + 0.75, 0.45, 0.9)); }   // (R58: his eyes his own at T.free, with no whisper now; v34.0: behind his shut lids, as in the call)
           /* the cold at the stop */
           const cold = f1Env(t, T.cold, T.run, 0.8, 0.4);
           if (kit && kit.chill) kit.chill(0.6 * cold, { cine: true });

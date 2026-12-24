@@ -14,6 +14,8 @@ painted out to the white of his own eye, a faint red at the rims, nothing else c
 import sys, os, numpy as np
 from PIL import Image
 
+# (24 Dec 2026) KNOWN=<the face recipe's eyes.npz>: a face made by tools/face/newface.sh has each iris and both edges of its opening on record, so nothing is guessed from the colours (his left iris was found 7 mm too high, and most of it left)
+KNOWN = [dict(e) for e in np.load(os.environ['KNOWN'], allow_pickle=True)['eyes']] if os.environ.get('KNOWN') else None
 D, OUT = sys.argv[1], sys.argv[2]; CHECK = sys.argv[3] if len(sys.argv) > 3 else None
 pos = np.fromfile(D + '/pos.f32', np.float32).reshape(-1, 3)
 uv = np.fromfile(D + '/uv.f32', np.float32).reshape(-1, 2)
@@ -22,7 +24,7 @@ base = [f for f in os.listdir(D) if f.startswith('base.')][0]
 sheet = np.asarray(Image.open(os.path.join(D, base)).convert('RGB')).astype(np.float32); SH, SW = sheet.shape[:2]
 RES = 0.00004
 # the face: the highest points' front; the eyes stand about 0.125 m under the top of the head (measured below, not assumed)
-top = pos[:, 1].max()
+top = float(open(D + '/top.txt').read()) if os.path.exists(D + '/top.txt') else pos[:, 1].max()
 win = (-0.075, 0.075, top - 0.20, top - 0.08)                       # x0, x1, y0, y1 in metres
 W = int((win[1] - win[0]) / RES); H = int((win[3] - win[2]) / RES)
 tri = pos[idx]                                                       # T x 3 x 3
@@ -85,6 +87,8 @@ for side, (xa, xb) in (('his left', (0.008, 0.06)), ('his right', (-0.06, -0.008
     # the radius is held to the widest chord seen (the fit can run large where only the lower arc is open)
     half = max((abs(P_[i + 1, 0] - P_[i, 0]) / 2 for i in range(0, len(P_) - 1, 2)), default=rad)
     rad = min(rad, half * 1.05) * 1.03
+    kn = next((e for e in KNOWN if (e['s'] > 0) == (xa > 0)), None) if KNOWN else None
+    if kn: cx, cy, rad = (kn['xi'] - win[0]) / RES, (win[3] - kn['yi']) / RES, (kn['ir'] + 0.0013) / RES
     yy_, xx_ = np.mgrid[0:H, 0:W]
     disc = (xx_ - cx) ** 2 + (yy_ - cy) ** 2 <= rad * rad
     # the upper lid's line: in each column of the disc, the first near-black pixel from the top (the lashes); the iris
@@ -97,14 +101,16 @@ for side, (xa, xb) in (('his left', (0.008, 0.06)), ('his right', (-0.06, -0.008
         dk = [y for y in col if L[y, c] < 75]
         if not dk: continue
         lash[dk[0] + LASH:, c] = False
+    if kn:
+        gx_ = win[0] + (np.arange(W) + 0.5) * RES; up_ = np.interp(gx_, kn['ex'], kn['ey']); lo_ = np.interp(gx_, kn['bx'], kn['by']); gy_ = (win[3] - (np.arange(H) + 0.5) * RES)[:, None]; lash = ~((gy_ < up_[None] - 0.0001) & (gy_ > lo_[None] + 0.0001) & (gx_[None] > kn['xa'] - 0.004) & (gx_[None] < kn['xb'] + 0.004))
     gapm = np.zeros_like(white)                            # every dark run between white on its left and its right
     for r in range(r0, r1 + 1):
         cs = np.where(wm[r])[0]
         if len(cs) < 2: continue
         for i_ in np.where(np.diff(cs) > 4)[0]: gapm[r, cs[i_] + 1:cs[i_ + 1]] = True
-    gapm &= (L < 165)
+    gapm &= (L < 165) & (not kn)
     iris = (disc | gapm) & hit & ~lash & ~(wm & (L > 185))
-    iris[:max(0, r0 - int(0.0008 / RES))] = False          # never above the lid: no higher than 0.8 mm over the white's top
+    if not kn: iris[:max(0, r0 - int(0.0008 / RES))] = False          # never above the lid: no higher than 0.8 mm over the white's top
     opening |= disc & ~lash
     # grow by 2 pixels inside the disc so no dark rim is left for the sheet's filtering to draw
     g = iris.copy()

@@ -145,20 +145,26 @@
     /* ================================================================ DARREN'S EYES ROLLED UP (the plan's 5, beat 1: "his
        eyes roll up (the whites)"): each of his two bodies' sheets swapped for its own copy with the irises painted out to
        his whites (people/eyes.py: p52darreneyes for the near body, p52darrenheyes for the full one, each in its own layout);
-       loaded once, the first time it is asked for; given back at once (the original sheets are kept, never disposed) */
-    const EYES = { tex: {}, orig: new Map(), want: false };
+       given back at once (the original sheets are kept, never disposed) */
+    const EYES = { tex: {}, orig: new Map(), want: false, asked: false, pend: 0 };
+    /* (24 Dec 2026: both sheets were asked for the moment the film first needed them, in the middle of the shot his eyes roll up in: two 2,048 pictures fetched, unpacked and sent to the graphics chip on screen, the whites late.
+       They come in under the curtain now, as soon as both his bodies have landed, and lie on his materials as `whites`, where the engine's warm-up finds every picture; drawn with the same filters as the sheet they stand in for) */
+    function eyesLoad() {
+      const P = cast.darren; if (EYES.asked || !P || !P.ready || !P.lv[0] || !P.lv[1]) return; EYES.asked = true;
+      for (const [lv, key] of [[1, 'p52darreneyes'], [0, 'p52darrenheyes']]) { if (!have(key)) continue; EYES.pend++;
+        loadImageTexture(key, 'image/webp').then(tx => { if (!alive || !tx) return; const skin = P.lv[lv].flatMap(q => [].concat(q.material)).filter(m => m && m.name !== 'lid' && m.name !== 'mouth'), was = skin[0] && skin[0].map;
+          tx.flipY = false; tx.colorSpace = THREE.SRGBColorSpace; if (was) { tx.minFilter = was.minFilter; tx.magFilter = was.magFilter; tx.anisotropy = was.anisotropy; tx.generateMipmaps = was.generateMipmaps; } tx.needsUpdate = true;
+          madeTex.push(tx); EYES.tex[key] = tx; for (const m of skin) m.whites = tx; if (EYES.want) darrenEyes(true); }).catch((e) => { console.warn(key + ' failed to load', e); }).finally(() => { EYES.pend--; }); }
+    }
     function darrenEyes(on) {
       EYES.want = !!on;
       const P = cast.darren; if (!P || !P.ready) return;
       for (const [lv, key] of [[1, 'p52darreneyes'], [0, 'p52darrenheyes']]) {
         const skins = P.lv[lv]; if (!skins || !skins.length) continue;
-        if (on && !EYES.tex[key] && have(key)) { EYES.tex[key] = 'loading';
-          loadImageTexture(key, 'image/webp').then(tx => { if (!alive || !tx) return; tx.flipY = false; tx.colorSpace = THREE.SRGBColorSpace; tx.needsUpdate = true;
-            madeTex.push(tx); EYES.tex[key] = tx; if (EYES.want) darrenEyes(true); }).catch(() => { EYES.tex[key] = null; }); }
         const tx = EYES.tex[key];
-        for (const q of skins) for (const m of [].concat(q.material)) { if (!m) continue;
+        for (const q of skins) for (const m of [].concat(q.material)) { if (!m || m.name === 'lid' || m.name === 'mouth') continue;      // (his lashes and the inside of his mouth have paint of their own)
           if (!EYES.orig.has(m)) EYES.orig.set(m, m.map);
-          const want = on && tx && tx !== 'loading' ? tx : EYES.orig.get(m);
+          const want = on && tx ? tx : EYES.orig.get(m);
           if (want && m.map !== want) { m.map = want; m.needsUpdate = true; } }
       }
     }
@@ -170,7 +176,7 @@
        (fxTick), as the full body is added only when a film first comes close to him (the copied people's fullOn) */
     function frontFaces(P) {
       if (!P || !P.ready || !P.lv) return;
-      for (const L of P.lv) if (L) for (const q of L) for (const m of [].concat(q.material)) if (m && m.side !== THREE.FrontSide) { m.side = THREE.FrontSide; m.needsUpdate = true; }
+      for (const L of P.lv) if (L) for (const q of L) for (const m of [].concat(q.material)) if (m && m.name !== 'lid' && m.name !== 'mouth' && m.side !== THREE.FrontSide) { m.side = THREE.FrontSide; m.needsUpdate = true; }
     }
 
     /* his model levelled while he lies (and given back for every other take): called wherever Lie_Side is put on or off */
@@ -335,10 +341,12 @@
       flickTick(st === 'play' ? wdt : 99);                    // (build 13: the light over the counter flickering, play only)
       /* (R57: the smoke round his head in play; a film draws its own, or none) */
       if (st !== 'cine') smokeTick(wdt);
-      peopleTick(wdt, st !== 'cine');
+      faceJoin(); peopleTick(wdt, st !== 'cine'); faceTick(wdt, st);
       if (st !== 'cine') { peopleLevels(); lodTick(); }
     }
     function worldReset() { worldAt = null; worldPhase('safe', false); smokeReset(); }
+    /* (v34.0, 24 Dec 2026) the expression engine, and this chapter's lines for it: fetched under the curtain like a model; lost for good after three tries, his face keeps its moods, looks and blinks and only its lips are still */
+    const FACE = ctx.faces; let FB52 = FACE.book({}), faceIn = false; FACE.load('p52faces').then(b => { FB52 = b; faceIn = true; }, () => { faceIn = true; });
     /* ready only once every model is unpacked and every body that has landed is set up: all of it under the curtain
-       (episode 4 chapter 4's R51; v14.15) */
-    function worldReady() { return parsePend === 0 && people.every(P => P.ready || !have(P.key)); }
+       (episode 4 chapter 4's R51; v14.15); and his face's own pieces laid on his full body as it lands, so that its programs are made there too */
+    function worldReady() { faceJoin(); eyesLoad(); return faceIn && parsePend === 0 && EYES.pend === 0 && people.every(P => P.ready || !have(P.key)); }
