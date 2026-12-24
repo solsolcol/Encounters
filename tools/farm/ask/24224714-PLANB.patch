@@ -1,0 +1,454 @@
+diff --git a/farm-with/ft.sh b/farm-with/ft.sh
+new file mode 100644
+--- /dev/null
++++ b/farm-with/ft.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++# ft.sh <chapter> <trial's tag | head> <jobs.json> <phone|desk> : single full-size pictures of a chapter's films with a trial laid on the built chapter, on one of the farm's machines (no card). Laid there by farm.py --with, with lab.mjs, the trial's .diff and the jobs
++k=$1; t=$2; j=$3; x=$4; export TAG=$t BLIND=1 OUTW=0; [ "$x" = desk ] && export DESK=1; O=$FARM_OUT/shots; mkdir -p "$O"
++if [ "$t" != head ]; then cat $ENC_DIST/assets/$k.*.js > /tmp/pb.js; patch -s -o /tmp/$k.$t.js /tmp/pb.js farm-with/$k.$t.diff || { echo "the trial does not lie on the built chapter"; exit 1; }; export CHFILE=/tmp/$k.$t.js; node --check $CHFILE || exit 1; fi
++LAB=farm-with/$j node farm-with/lab.mjs "$O" "$k:-" 2>&1 | cut -c1-3500; n=$(ls "$O/$k" 2> /dev/null | wc -l); echo "$n pictures"; [ "$n" -gt 0 ]
+diff --git a/farm-with/lab.mjs b/farm-with/lab.mjs
+new file mode 100644
+--- /dev/null
++++ b/farm-with/lab.mjs
+@@ -0,0 +1,161 @@
++/* recany.mjs · ANY CHAPTER'S FILMS AS A PLAYER GETS THEM, AND WHAT HE SEES IN PLAY (Chad's R238 to R242, 24 Dec 2026: "Whatever you do for the older chapters need to be clearly superior and better to what currently exists"): the BEFORE that everything new is laid beside.
++     node tools/gpu/recany.mjs <out folder> <chapter>:<film> [...]        a film by the engine's own names: intro, any of the chapter's `films` (fence, trance ...), endA to endD; `play`: the stills of play
++     node tools/gpu/recany.mjs <out folder> <chapter>:*                   all of it, in one page
++     node tools/gpu/recany.mjs <out folder> @<list>                       the next line of a list several recorders share, until it is empty (<list>.halt: everybody goes home after the film in hand)
++     ENC_DIST=<a build> [DESK=1] [OUTW=390 the small copy's width, 0 none] [SHOT=3 seconds between two pictures of the whole page] [FPS=30] [MAX=400 seconds of one film at the most] [ONLY=<phase,...> for play] [CHFILE=<another chapter in its place>] [SWAP=<key>=<file>]
++     source tools/gpu/env.sh on a rented card (testlib.mjs)
++   rec.mjs knows the finale alone, and SEEKS its films. Here a film is PLAYED, by whatever plays it in the game: Start for the opening, kit.film for a film from play, a press on the choice for an ending; from the phase play has it in (WAY, END below); the chapter begun again before each.
++   THE CLOCK. Everything the page reads (performance.now, Date.now, the frames' own stamps, setTimeout and setInterval) is one clock that this tool moves 1/FPS of a second a picture, so a body, a light, a timer and the film go on together however long a picture takes; it stands still while a model or a picture is still landing. Chances fall the same every
++   time (CHANCE). The page's own CSS (a caption fading in) still runs on the wall's.
++   WHAT IS KEPT, in <out>/<chapter>/: <film>-<phone|desk>.mp4, the canvas as the game draws it with the film's black (or white) and its two bars laid in; the small copy (small/); page/<film>-<screen>-<seconds>.jpg, the WHOLE PAGE as the player sees it (captions, bars, buttons), every SHOT seconds; <film>-<screen>.json (its length by the game, the
++   film's own second of every picture, what went wrong). Whatever is there already is not made again.
++   A FILM THAT WAITS ON HIS HAND goes on as a good player would (HAND: START after a second and a half, then a finger held, tapping, or going round): episode 3 chapter 5's stamp, episode 5 chapter 1's circle, episode 5 chapter 4's ending A. No sound is loaded (rec.mjs's own way): films run on their clock, not on the voices. */
++import { chromium } from 'playwright'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { spawn, execSync } from 'node:child_process'; import { LAUNCH, PAGE } from '../testlib.mjs'; import { lookOf, assetOf } from '../tools/gpu/open.mjs'; import { swapAssets } from '../tools/probes/swap.mjs';
++const [, , OUT, ...WANT] = process.argv, DIST = process.env.ENC_DIST || 'dist', DESK = !!process.env.DESK, SCR = DESK ? 'desk' : 'phone', FPS = +(process.env.FPS || 30), OUTW = +(process.env.OUTW ?? (DESK ? 640 : 390)), SHOT = +(process.env.SHOT || 3), MAX = +(process.env.MAX || 400), GPU = !!process.env.REAL_GPU, T0 = Date.now(), EVERY = +(process.env.EVERY || 1), BLIND = !!process.env.BLIND, STILL = +(process.env.STILL || 0), FOUT = FPS / EVERY; let FROM = 0, TO = 1e9, PART = '';      // (each film of the list with its own: `<chapter>:<film>=<from>-<to>#<part>`)
++const log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0).padStart(4) + 's', ...a), sleep = (ms) => new Promise(r => setTimeout(r, ms)); fs.mkdirSync(OUT, { recursive: true });
++/* from which phase play begins each film (the chapter's own code: where kit.film is called), and which phase opens the question. A phase is given as a save writes it */
++const WAY = { e3c3: { trance: 'trance', roar: 'called' }, e3c4: { merit: 'yinDone', runout: 'hanHold:done' }, e3c5: { made: 'counter', card: 'counter:yin,m.red,m.shy,m.little,give', home: 'counter:yin,m.red,m.shy,m.little,give,card,vow', red: 'open1', shy: 'open2', little: 'open3' }, e4c1: { storm: 'storm' },
++  e4c2: { call: 'night', visit: 'visit', exam: 'clearing:k,b,tA', clear: 'clearing:k,b,tA,x' }, e4c3: { festival: 'place', between: 'check', tell: 'knelt', answers: 'knelt' }, e4c4: { trance: 'bless', lost: 'bless' }, e4c5: { devotee: 'walk', prepare: 'hunt', together: 'fight', bagtied: 'fight', collector: 'table' },
++  e5c1: { keepsake: 'room:w,l,p,g,h,k,v', cord: 'breaking', home: 'breaking' }, e5c2: { turn: 'close:a,b,k,m,v', call: 'tug', teach: 'tug' }, e5c3: { door: 'room', lift: 'retreat' }, e5c4: { fence: 'in', turn: 'tree' } };
++const END = { e2c1: 'decide', e2c2: 'encik', e2c3: 'decide', e2c4: 'decide', e2c5: 'decide', e3c1: 'decide', e3c2: 'decide', e3c3: 'decide', e3c4: 'decide', e3c5: 'decide', e4c1: 'decide', e4c2: 'decide', e4c3: 'decide', e4c4: 'kept', e4c5: 'ask', e5c1: 'ask', e5c2: 'ask:e', e5c3: 'lift', e5c4: 'turn' };
++/* the phases play is photographed in, in order; null: as the chapter begins */
++const PLAY = { e2c1: [null, 'fallin', 'punish', 'standby', 'free', 'lightsout', 'night'], e2c2: [null, 'ask:recruit4', 'encik'], e2c3: [null, 'gear', 'look:', 'pressure'], e2c4: [null, 'load', 'line', 'serial', 'moment', 'cease'], e2c5: [null, 'talk', 'spot', 'clear:'],
++  e3c1: [null, 'stall', 'shoes', 'wai', 'present', 'bless', 'go', 'wait', 'seat', 'yant', 'turn'], e3c2: [null, 'book', 'place', 'chant', 'fight', 'peak'], e3c3: [null, 'browse', 'owner', 'gift', 'wear', 'join', 'chant', 'trance', 'arrive', 'wait', 'called'], e3c4: [null, 'yin', 'yinKeeper', 'yinHold', 'yinDone', 'han', 'hanHold', 'tray', 'trayHold'],
++  e3c5: [null, 'counter', 'care', 'sit', 'open1', 'open2', 'open3', 'after'], e4c1: [null, 'arrive', 'called', 'consult', 'items', 'work', 'storm'], e4c2: [null, 'shop', 'night', 'visit', 'clearing', 'clearing:k,b,tA'], e4c3: [null, 'arrive', 'baisri', 'tables', 'place', 'festival', 'seen', 'check', 'dawn', 'hall', 'knelt', 'told', 'breath', 'taught'],
++  e4c4: [null, 'history', 'sight', 'bless'], e4c5: [null, 'walk', 'hunt', 'fight', 'table'], e5c1: [null, 'room', 'breaking', 'night', 'night:u'], e5c2: [null, 'close', 'safe', 'tug', 'sit'], e5c3: [null, 'room', 'knock', 'fifth', 'retreat'], e5c4: [null, 'in', 'fence', 'back', 'tree'] };
++const HAND = { 'e3c5:red': 'tap', 'e5c1:endB': 'round', 'e5c1:endA': 'round', 'e5c1:endC': 'round', 'e5c1:endD': 'round' };      // (any other wait: the finger held)
++
++/* ---- in the page, before anything of the game's: one clock, one row of chances, the pictures' door */
++const DRIVE = () => {
++  const P = performance, now0 = P.now.bind(P), date0 = Date.now.bind(Date), raf0 = window.requestAnimationFrame.bind(window), st0 = window.setTimeout.bind(window), ct0 = window.clearTimeout.bind(window), C = (window.__clk = { on: false, vt: 0, base: 0, now0 });
++  P.now = () => (C.on ? C.vt : now0()); Date.now = () => (C.on ? Math.round(C.base + C.vt) : date0());
++  const T = new Map(); let nid = 1048576; const call = (e) => { try { if (typeof e.fn === 'function') e.fn(...e.a); else (0, eval)(String(e.fn)); } catch (x) { st0(() => { throw x; }, 0); } };      // (what a timer throws is a page error still)
++  const fire = (id) => { const e = T.get(id); if (!e) return; if (e.every) { e.due = P.now() + e.every; arm(id, e); } else T.delete(id); call(e); }, arm = (id, e) => { if (!C.on) e.real = st0(() => fire(id), Math.max(0, e.due - now0())); };
++  const make = (fn, ms, every, a) => { const id = nid++, w = Math.max(0, +ms || 0), e = { fn, a, due: P.now() + w, every: every ? Math.max(1, w) : 0, real: 0 }; T.set(id, e); arm(id, e); return id; };
++  window.setTimeout = (fn, ms, ...a) => make(fn, ms, false, a); window.setInterval = (fn, ms, ...a) => make(fn, ms, true, a); window.clearTimeout = window.clearInterval = (id) => { const e = T.get(id); if (e) { ct0(e.real); T.delete(id); } else ct0(id); };
++  let gate = false, held = [], hid = 0, screen = 0; window.requestAnimationFrame = (f) => { if (!gate) return raf0((t) => { if (gate) held.push([++hid, f]); else f(t); }); held.push([++hid, f]); return hid; }; const caf0 = window.cancelAnimationFrame.bind(window); window.cancelAnimationFrame = (id) => { held = held.filter(h => h[0] !== id); caf0(id); };
++  const frame = (t) => { const h = held; held = []; for (const x of h) { try { x[1](t); } catch (e) { st0(() => { throw e; }, 0); } } };
++  window.__gate = () => { if (gate) return; gate = true; const R = window.__enc.renderer, f = R.render; R.render = function (s, c) { if (!this.getRenderTarget()) screen++; if (window.__blind) { if (s.matrixWorldAutoUpdate) s.updateMatrixWorld(); if (c.parent === null && c.matrixWorldAutoUpdate) c.updateMatrixWorld(); return; } return f.apply(this, arguments); }; };
++  /* from the wall's clock to this one: every timer that was waiting keeps what it had left */
++  window.__virtual = () => { if (C.on) return; const n = now0(); C.base = date0() - n; C.vt = n; C.on = true; for (const e of T.values()) ct0(e.real); };
++  const tick = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => r(); c.port2.postMessage(0); }), wait0 = (ms) => new Promise(r => st0(r, ms));
++  const pending = () => { try { return window.__enc.loads().pending || 0; } catch { return 0; } };
++  /* everything asked for has landed (the clock stands meanwhile; the page's frames do too), `ms` at the most */
++  const landed = async (ms = 20000) => { const t = now0(); let q = 0; while (now0() - t < ms) { if (pending()) q = 0; else if (++q > 3) return true; await wait0(50); } return false; };
++  const hand = { how: 'hold', st: null, said: [] }; window.__hand = hand;
++  const press = () => { const E = window.__enc, v = E.evState && E.evState(), H = hand; if (!v || v.done === true) { if (H.st && H.st.down) { try { E.evRelease(); } catch { /* it is gone */ } } H.st = null; return; } if (!H.st) { H.st = { t: C.vt, down: false, a: 0, n: 0 }; H.said.push(v.kind); }
++    const S = H.st, secs = (C.vt - S.t) / 1000, host = document.getElementById('event'), pe = (k, x, y) => host.dispatchEvent(new PointerEvent(k, { clientX: x, clientY: y, pointerId: 7, pointerType: 'touch', isPrimary: true, bubbles: true, cancelable: true, buttons: k === 'pointerup' ? 0 : 1 }));
++    if (document.body.classList.contains('evbrief')) { if (secs > 1.5) { const r = document.getElementById('evBtn').getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; E.evPress(x, y); E.evRelease(); S.t = C.vt; } return; }
++    if (secs < 0.5) return; if (H.how === 'tap') { if (secs > 0.5 + S.n * 0.35) { E.evPress(); E.evRelease(); S.n++; } return; }
++    if (H.how === 'round') { const x = innerWidth / 2, y = innerHeight * 0.56, R = Math.min(innerWidth, innerHeight) * 0.24; if (!S.down) { S.down = true; E.evPress(x + R, y); return; } S.a += 2 * Math.PI / 3 / 30; pe('pointermove', x + R * Math.cos(S.a), y + R * Math.sin(S.a)); return; } if (!S.down) { S.down = true; E.evPress(); } };
++  /* one step of the clock: the timers that fall due, each at its own moment, then the frames */
++  const step = (ms) => { const to = C.vt + ms; for (let g = 0; g < 4000; g++) { let b = null, id = 0; for (const [k, e] of T) if (e.due <= to && (!b || e.due < b.due || (e.due === b.due && k < id))) { b = e; id = k; } if (!b) break; C.vt = Math.max(C.vt, b.due); if (b.every) b.due = Math.max(b.due, C.vt - 1000) + b.every; else T.delete(id); call(b); } C.vt = to; press(); frame(to); };
++  /* the page let go on by itself: on the wall's clock (`__real`, before the clock is taken), or `secs` of this one, as quickly as it draws */
++  window.__real = (ms, until) => new Promise(done => { const t0 = now0(), go = () => raf0((t) => { frame(t); if (until()) return done(true); if (now0() - t0 > ms) return done(false); go(); }); go(); });
++  window.__fast = async (secs, until, by = 1 / 30) => { for (let t = 0, i = 0; t < secs; t += by, i++) { if (until && until()) return true; step(by * 1000); await tick(); if (i % 10 === 9 && pending()) await landed(); } return !!(until && until()); }; window.__landed = landed;
++  /* the pictures' door (open.mjs's): a worker that holds one private file open; a picture handed to it is written at its own place and its buffer comes back */
++  const door = async (name) => { const code = `let h; onmessage = async (e) => { const m = e.data; try { if (m.open) { const r = await navigator.storage.getDirectory(), f = await r.getFileHandle(m.open, { create: true }); h = await f.createSyncAccessHandle(); h.truncate(0); postMessage({ ok: 1 }); } else if (m.buf) { h.write(new Uint8Array(m.buf), { at: m.at }); postMessage({ buf: m.buf }, [m.buf]); } else { h.flush(); h.close(); postMessage({ ok: 2 }); } } catch (x) { postMessage({ bad: String(x), ok: 3 }); } };`;
++    const w = new Worker(URL.createObjectURL(new Blob([code], { type: 'text/javascript' }))), pool = [], wait = []; let bad = null, ok = null, made = 0; w.onmessage = ({ data: d }) => { if (d.bad) bad = d.bad; if (d.buf) { const g = wait.shift(); if (g) g(d.buf); else pool.push(d.buf); } else if (ok) ok(); };
++    const say = (m) => new Promise(r => { ok = r; w.postMessage(m); }), sure = () => { if (bad) throw new Error('the pictures\' file: ' + bad); }; await say({ open: name }); sure();
++    return { buf: (n) => pool.length ? pool.pop() : made < 4 ? (made++, new ArrayBuffer(n)) : new Promise(r => wait.push(r)), back: (b) => pool.push(b), put: (buf, at) => w.postMessage({ buf, at }, [buf]), close: async () => { await say({ close: 1 }); w.terminate(); sure(); } }; };
++  const tints = new Map(), rgb = (s) => { if (!s) return [0, 0, 0]; if (!tints.has(s)) { const c = document.createElement('canvas').getContext('2d'); c.fillStyle = s; c.fillRect(0, 0, 1, 1); tints.set(s, [...c.getImageData(0, 0, 1, 1).data].slice(0, 3)); } return tints.get(s); };
++  /* THE PICTURE LEAVES THE CARD AS THE ENCODER WANTS IT (planes of brightness and colour, 1.5 bytes a point in place of 4, the right way up), with the film's black or white and its two bars, the page's own layers read as they stand, laid in on the card. Read as plain colours a picture was 5.3 MB, handed from process to
++     process to file to encoder: two thirds of the rented machine's processor went to the kernel for that alone (24 Dec 2026) */
++  let Q = null; const yuv = (gl, W, H) => { const sh = (k, t) => { const o = gl.createShader(k); gl.shaderSource(o, '#version 300 es\nprecision highp float; precision highp int; precision highp sampler2D;\n' + t); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error('the recorder\'s own shader: ' + gl.getShaderInfoLog(o)); return o; }, g = gl.createProgram();
++    gl.attachShader(g, sh(gl.VERTEX_SHADER, 'void main() { vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }'));
++    gl.attachShader(g, sh(gl.FRAGMENT_SHADER, `uniform sampler2D t; uniform ivec2 s, bars; uniform vec4 fade; out vec4 o;
++      vec3 at(int x, int y) { if (y < bars.x || y >= s.y - bars.y) return vec3(0.0); if (fade.a > 0.999) return fade.rgb; return mix(texelFetch(t, ivec2(x, s.y - 1 - y), 0).rgb, fade.rgb, fade.a); }
++      float lum(int x, int y) { return (16.0 + dot(at(x, y), vec3(65.481, 128.553, 24.966))) / 255.0; }
++      float col(int i, vec3 k) { int w = s.x / 2, x = (i % w) * 2, y = (i / w) * 2; return (128.0 + dot((at(x, y) + at(x + 1, y) + at(x, y + 1) + at(x + 1, y + 1)) * 0.25, k)) / 255.0; }
++      void main() { ivec2 p = ivec2(gl_FragCoord.xy); int x = p.x * 4; if (p.y < s.y) { o = vec4(lum(x, p.y), lum(x + 1, p.y), lum(x + 2, p.y), lum(x + 3, p.y)); return; }
++        int n = (p.y - s.y) * s.x + x, u = s.x * s.y / 4; vec3 k = n < u ? vec3(-37.797, -74.203, 112.0) : vec3(112.0, -93.786, -18.214); if (n >= u) n -= u; o = vec4(col(n, k), col(n + 1, k), col(n + 2, k), col(n + 3, k)); }`)); gl.linkProgram(g); if (!gl.getProgramParameter(g, gl.LINK_STATUS)) throw new Error('the recorder\'s own shader does not link');
++    const tex = (f, w, h) => { const o = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, o); gl.texStorage2D(gl.TEXTURE_2D, 1, f, w, h); for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST); return o; }, a = tex(gl.RGB8, W, H), b = tex(gl.RGBA8, W / 4, H * 3 / 2), fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, b, 0);
++    return { gl, W, H, g, a, fb, vao: gl.createVertexArray(), u: Object.fromEntries(['t', 's', 'bars', 'fade'].map(n => [n, gl.getUniformLocation(g, n)])) }; };
++  const planes = (E, buf, W, H, drawn) => { const gl = E.renderer.getContext(); if (W % 4 || H % 4) throw new Error('a screen of ' + W + ' x ' + H + ' cannot be read in planes: both must be whole fours'); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.activeTexture(gl.TEXTURE0); if (!Q || Q.gl !== gl || Q.W !== W || Q.H !== H) { Q = yuv(gl, W, H); gl.bindFramebuffer(gl.FRAMEBUFFER, null); }
++    const f = document.getElementById('cineFade'), a = f ? Math.max(0, Math.min(1, +(f.style.opacity || 0))) : 0, c = a > 0 ? rgb(f.style.background || f.style.backgroundColor) : [0, 0, 0], k = H / innerHeight; let nt = 0, nb = 0; if (document.body.classList.contains('cine')) { const t = document.getElementById('barTop').getBoundingClientRect(), b = document.getElementById('barBot').getBoundingClientRect(); nt = Math.max(0, Math.min(H, Math.round(t.bottom * k))); nb = Math.max(0, Math.min(H, Math.round((innerHeight - b.top) * k))); }
++    gl.bindTexture(gl.TEXTURE_2D, Q.a); if (drawn && a < 0.999) gl.copyTexSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 0, 0, W, H); gl.bindFramebuffer(gl.FRAMEBUFFER, Q.fb); gl.viewport(0, 0, W / 4, H * 3 / 2); for (const x of [gl.BLEND, gl.DEPTH_TEST, gl.CULL_FACE, gl.SCISSOR_TEST, gl.STENCIL_TEST, gl.RASTERIZER_DISCARD, gl.SAMPLE_ALPHA_TO_COVERAGE]) gl.disable(x); gl.colorMask(true, true, true, true); gl.bindSampler(0, null);
++    gl.useProgram(Q.g); gl.bindVertexArray(Q.vao); gl.uniform1i(Q.u.t, 0); gl.uniform2i(Q.u.s, W, H); gl.uniform2i(Q.u.bars, nt, nb); gl.uniform4f(Q.u.fade, c[0] / 255, c[1] / 255, c[2] / 255, drawn ? a : 1); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.pixelStorei(gl.PACK_ALIGNMENT, 4); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null); gl.readPixels(0, 0, W / 4, H * 3 / 2, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(buf)); gl.bindVertexArray(null); gl.bindTexture(gl.TEXTURE_2D, null); gl.bindFramebuffer(gl.FRAMEBUFFER, null); E.renderer.resetState(); };
++  const R = (window.__rec = { D: null, n: 0, open: async (name) => { R.D = await door(name); R.n = 0; }, close: async () => { await R.D.close(); R.D = null; },
++    one: async (fps) => { step(1000 / fps); await tick(); },
++    /* the film goes on to second `to` with nothing drawn, then `m` pictures are drawn and not kept (what eases from picture to picture has some) */
++    skip: async (to, fps, m) => { const E = window.__enc, t0 = now0(); let n = 0; window.__blind = true; while (E.cine.active() && E.cine.t() < to - (m + 0.5) / fps) { step(1000 / fps); if (++n % 10 === 9) { await tick(); if (pending()) await landed(8000); } } window.__blind = false; const t1 = now0(); for (let i = 0; i < m && E.cine.active(); i++) { step(1000 / fps); await tick(); } return { n, blind: t1 - t0, settle: now0() - t1, t: E.cine.active() ? E.cine.t() : -1 }; },
++    /* up to `n` pictures of the film that is playing; stops when it is over */
++    go: async (n, fps, every, until) => { const E = window.__enc, gl = E.renderer.getContext(), W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, N = W * H * 3 / 2, o = { W, H, n: 0, t: [], over: false, undrawn: 0, waited: 0, ms: 0 }, t0 = now0(); for (let i = 0; i < n; i++) { if (!E.cine.active() || E.cine.t() >= until - 0.001) { o.over = true; break; } if (i % 3 === 0 && pending()) { const w = now0(); await landed(8000); o.waited += now0() - w; }
++        const buf = await R.D.buf(N); for (let k = 1; k < every; k++) { window.__blind = true; step(1000 / fps); window.__blind = false; } const s0 = screen; step(1000 / fps); if (!E.cine.active()) { o.over = true; R.D.back(buf); break; }      // (between the drawing and the reading nothing is waited for, or the browser takes the canvas away)
++        const drawn = screen !== s0; if (!drawn && +(document.getElementById('cineFade').style.opacity || 0) < 0.999) o.undrawn++;
++        planes(E, buf, W, H, drawn); R.D.put(buf, R.n++ * N); o.n++; o.t.push(+E.cine.t().toFixed(3)); await tick(); }
++      o.ms = now0() - t0; return o; } });
++  let a = 1; window.__chance = (n) => { a = Math.imul(n, 2654435761) | 0; }; Math.random = () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
++  document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = '#barTop,#barBot{transition:none!important}'; document.head.appendChild(s); });      // (the bars slide in by the page's own CSS, on the wall's clock: they stand in their place from the film's first picture)
++};
++
++const PROF = path.join(fs.existsSync('/dev/shm') ? '/dev/shm' : os.tmpdir(), 'enc-any-' + process.pid), PARTS = PROF + '-parts'; fs.mkdirSync(PARTS, { recursive: true }); process.on('exit', () => { for (const d of [PROF, PARTS]) fs.rmSync(d, { recursive: true, force: true }); }); for (const x of ['SIGTERM', 'SIGINT', 'SIGHUP']) process.on(x, () => process.exit(143));
++const ctx = await chromium.launchPersistentContext(PROF, { ...LAUNCH, ...lookOf() }); await ctx.addInitScript(DRIVE); await ctx.addInitScript(`window.__blind0 = ${BLIND}`);
++await ctx.route(/\/assets\/(opuspack|audiopack)[^/]*\.bin$/, r => r.fulfill({ status: 200, contentType: 'application/octet-stream', body: Buffer.from([0x4D, 0x5A, 0x50, 0x31, 2, 0, 0, 0, 0x7B, 0x7D]) }));      // (deaf: no sound is fetched or unpacked)
++const once = (a) => new Promise(ok => { const c = spawn('ffmpeg', ['-loglevel', 'error', '-y', ...a], { stdio: ['ignore', 'inherit', 'pipe'], env: { ...process.env, MALLOC_MMAP_THRESHOLD_: '536870912', MALLOC_TRIM_THRESHOLD_: '4294967296', MALLOC_TOP_PAD_: '67108864' } }); let e = '';      // (its own memory kept from picture to picture)
++  c.stderr.on('data', d => { e += d; }); c.on('close', x => ok(x ? String(e).split('\n')[0].slice(0, 200) || 'ffmpeg ' + x : '')); }); let SEQ = 0;
++/* the card's memory is shared with every page that is open on it: a press that finds none left waits and asks again, and after a minute goes to the processor */
++const run = async (a) => { let e = ''; for (let i = 0; i < 12; i++) { e = await once(a); if (!e) return; if (!/nvenc|memory|device/i.test(e)) break; await sleep(5000); } if (a.includes('hevc_nvenc')) { const b = []; for (let i = 0; i < a.length; i++) { if (a[i] === '-c:v' && a[i + 1] === 'hevc_nvenc') { b.push('-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20'); while (i < a.length && a[i] !== '-g') i++; i--; continue; } if (a[i] === '-tag:v') { i++; continue; } b.push(a[i]); } e = await once(b); if (!e) return; } throw new Error('ffmpeg: ' + e); };
++const big = (d) => { let o = []; try { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) o = o.concat(big(f)); else if (/File System/.test(d) && fs.statSync(f).size > 262144) o.push(f); } } catch { /* a folder just gone */ } return o; };
++const code = (cq) => GPU ? ['-c:v', 'hevc_nvenc', '-preset', 'p5', '-tune', 'hq', '-rc', 'vbr', '-cq', String(cq), '-b:v', '0', '-bf', '3', '-spatial_aq', '1', '-temporal_aq', '1', '-tag:v', 'hvc1'] : ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', String(cq - 4)];
++
++/* THE CARD'S MEMORY IS WHAT RUNS OUT FIRST (24 Dec 2026: twenty-one pages on an L40S's 46 GB: contexts lost, the game's pages opening themselves again, no room for the encoder): a page is opened only where there is room for it and for the others that are being opened; at most DOORS at once */
++const DOORS = +(process.env.DOORS || 7), ROOM = +(process.env.ROOM || 3600), DOOR = '/dev/shm/enc-any-door-', FREE = '/dev/shm/enc-any-free', free = () => { let at = 0, v = 0; try { at = fs.statSync(FREE).mtimeMs; v = +fs.readFileSync(FREE, 'utf8'); } catch { /* nobody has asked yet */ } if (Date.now() - at < 2500 && v > 0) return v; try { fs.writeFileSync(FREE, String(v || 1)); v = +execSync('nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits').toString().trim().split('\n')[0]; fs.writeFileSync(FREE, String(v)); return v; } catch { return 1e9; } };      // (asked once for everybody every two and a half seconds: twenty waiting recorders asking each for itself took a quarter of the machine)
++const door = async () => { if (!GPU) return () => {}; for (;;) { let mine = '', others = 0; for (let i = 0; i < DOORS; i++) { const d = DOOR + i; try { const o = +fs.readFileSync(d, 'utf8'); if (o === process.pid || fs.existsSync('/proc/' + o)) { others++; continue; } fs.rmSync(d, { force: true }); } catch { /* nobody's */ } if (!mine) try { fs.writeFileSync(d, String(process.pid), { flag: 'wx' }); mine = d; } catch { others++; } }
++  if (mine) { if (free() > ROOM * (others + 1) + 2500) return () => fs.rmSync(mine, { force: true }); fs.rmSync(mine, { force: true }); } await sleep(1000 + Math.random() * 1500); } };
++async function fresh(key, box) {
++  const shut = await door(); try { return await opened(key, box); } finally { shut(); }
++}
++async function opened(key, box) {
++  const p = await ctx.newPage(); p.on('pageerror', e => box.errs.push('PAGEERROR ' + e.message.slice(0, 240) + ' | ' + String(e.stack || '').split('\n').slice(1, 3).map(s => s.trim().slice(0, 120)).join(' < '))); p.on('console', m => { if (m.type() === 'error' && !/preload|AudioContext|404/.test(m.text())) box.errs.push('CONSOLE ' + m.text().slice(0, 300)); });
++  if (process.env.CHFILE) await p.route(new RegExp('/assets/' + key + '\\.[0-9a-f]+\\.js$'), r => r.fulfill({ status: 200, contentType: 'text/javascript', body: fs.readFileSync(process.env.CHFILE, 'utf8') })); if (process.env.SWAP) await swapAssets(p);
++  await p.goto(PAGE + '?ch=' + key + '&opt=lightWarm:0,preroll:0', { waitUntil: 'load', timeout: 180000 }); await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000, polling: 100 });
++  const got = await p.evaluate(async () => { const E = window.__enc; if (E.setMuted) E.setMuted(true); window.__chance(7); window.__gate(); window.__blind = window.__blind0; document.getElementById('startBtn').click(); const ok = await window.__real(240000, () => E.cine.active() || E.getState() === 'play'); window.__virtual(); return ok && E.getState(); });
++  if (!got) throw new Error('it did not begin'); return p;
++}
++/* THE PAGE A CHAPTER IS FILMED IN. Opening one is what costs (a chapter's models and its drawing programs: half a minute to a minute of processor, against ten seconds for a minute of film), so it is kept from film to film, and before each the chapter begins again as the game itself begins it again (E.restart, what "play again"
++   does: every prop, person, order and number put back, in play, at the start). The opening film needs a page of its own; so does whatever follows a page that went wrong. FRESH=1: a page of its own for every film */
++let HELD = null; const drop = async () => { const h = HELD; HELD = null; if (h) await h.p.close().catch(() => {}); };
++async function page(key, name, errs) {
++  if (HELD && HELD.key === key && name !== 'intro' && !process.env.FRESH) { HELD.box.errs = errs; const ok = await Promise.race([sleep(90000), HELD.p.evaluate(async () => { const E = window.__enc; if (E.renderer.getContext().isContextLost()) return false; window.__chance(7); if (E.cine.active()) E.cine.skip(); await window.__fast(0.2); E.restart(); await window.__fast(4, () => false); await window.__landed(); return E.getState() === 'play'; })]).catch(() => false); if (ok) return { p: HELD.p, again: true }; log(key, name, 'the page in hand is no good any more: another'); }
++  await drop(); const box = { errs }, p = await fresh(key, box); HELD = { key, p, box }; return { p, again: false };
++}
++/* past the opening, into play, everything landed */
++async function play(p) { const st = await p.evaluate(async () => { const E = window.__enc; if (E.cine.active()) E.cine.skip(); const ok = await window.__fast(90, () => E.getState() === 'play'); await window.__landed(); await window.__fast(3); await window.__landed(); return [ok, E.getState()]; }); if (st[1] !== 'play') throw new Error('play did not begin: ' + st[1]); }
++async function phase(p, ph) { return p.evaluate(async (ph) => { const E = window.__enc; if (ph !== null) { if (!E.stage.applyPhase) return 'no phases'; E.stage.applyPhase(ph); } await window.__fast(1.2, () => E.cine.active()); await window.__landed(); return E.getState(); }, ph); }
++
++/* WHAT HE SEES IN PLAY: each phase as it begins, and from before each thing that may be touched in it */
++async function stills(key) {
++  const dir = path.join(OUT, key, 'play'); fs.mkdirSync(dir, { recursive: true }); const errs = [], rows = [], only = process.env.ONLY && process.env.ONLY.split(',');
++  for (const ph of PLAY[key] || [null]) { if (only && !only.includes(String(ph))) continue; const name = String(ph === null ? 'start' : ph).replace(/[^a-zA-Z0-9]+/g, '_').replace(/_$/, '') || 'start', done = path.join(dir, name + '-' + SCR + '.json'); if (fs.existsSync(done)) continue; let ok = false; const e0 = errs.length;
++    try { const { p, again } = await page(key, 'play', errs); if (!again) await play(p); if (ph !== null) await phase(p, ph); await p.evaluate(async () => { const E = window.__enc; if (E.cine.active()) { E.cine.skip(); await window.__fast(6, () => E.getState() === 'play'); } await window.__fast(3); await window.__landed(); await window.__fast(0.2); });
++      const pic = (n) => p.screenshot({ path: path.join(dir, n + '-' + SCR + '.jpg'), type: 'jpeg', quality: 88, scale: 'device', animations: 'allow', caret: 'initial', timeout: 30000 });
++      await pic(name + '-00begin');
++      /* (the first order comes when the line before it has been said: waited for, three quarters of a minute at the most) */
++      await p.evaluate(async () => { const E = window.__enc; window.__on = () => { const h = E.stage.hotspots, L = typeof h === 'function' ? h() : h; return (Array.isArray(L) ? L : []).filter(s => { try { return !!(s && s.pos && (typeof s.enabled === 'function' ? s.enabled() : s.enabled !== false)); } catch { return false; } }).length; }; await window.__fast(45, () => window.__on() > 0 || E.getState() !== 'play'); await window.__fast(1.5); await window.__landed(); await window.__fast(0.1); }); await pic(name + '-00order');
++      const spots = await p.evaluate(() => { const E = window.__enc, h = E.stage.hotspots, L = typeof h === 'function' ? h() : h; const on = (s) => { try { return !!(s && s.pos && (typeof s.enabled === 'function' ? s.enabled() : s.enabled !== false)); } catch { return false; } }; const o = (Array.isArray(L) ? L : []).filter(on).map(s => ({ id: String(s.id), x: s.pos.x, y: s.pos.y ?? 1, z: s.pos.z, r: +(typeof s.r === 'function' ? s.r() : s.r) || 0, label: String(typeof s.label === 'function' ? s.label() : s.label || '') })); return { state: E.getState(), at: E.yaw.position.toArray(), ry: E.yaw.rotation.y, obj: String((document.getElementById('objective') || {}).innerText || '').split('\n').map(t => t.trim()).filter(t => t && !/^(objective|✓|0:00)$/i.test(t)).join(' '), o }; });
++      let i = 0; for (const s of spots.o.slice(0, 10)) { const ok = await p.evaluate(async (s) => { const E = window.__enc, Y = E.yaw, P = E.pitch, me = [Y.position.x, Y.position.z], R = Math.max(0.7, Math.min(1.5, (s.r || 1.8) * 0.75)), a0 = Math.atan2(me[0] - s.x, me[1] - s.z); let best = null;
++            for (const r of [R, R * 0.8, R * 1.2]) for (let k = 0; k < 24 && !best; k++) { const a = a0 + (k % 2 ? -1 : 1) * Math.ceil(k / 2) * Math.PI / 12, x = s.x + Math.sin(a) * r, z = s.z + Math.cos(a) * r; if (!E.collideAt(x, z)) best = { x, z }; } if (!best) return false;
++            Y.position.x = best.x; Y.position.z = best.z; const dx = s.x - best.x, dz = s.z - best.z; Y.rotation.y = Math.atan2(-dx, -dz); await window.__fast(0.1); P.rotation.x = Math.max(-1.1, Math.min(0.5, Math.atan2(s.y - Y.position.y, Math.hypot(dx, dz)))); await window.__fast(0.5); Y.rotation.y = Math.atan2(-dx, -dz); await window.__fast(0.1); return E.getState() === 'play'; }, s); if (!ok) { rows.push(name + ' ' + s.id + ': no place to stand'); continue; } await pic(name + '-' + String(++i).padStart(2, '0') + s.id.replace(/[^a-zA-Z0-9]+/g, '_')); }
++      fs.writeFileSync(done, JSON.stringify({ key, phase: ph, screen: SCR, state: spots.state, at: spots.at, facing: spots.ry, objective: spots.obj, spots: spots.o, errs: errs.slice(e0) })); log(key, 'play', name, spots.state, spots.o.length, 'things to touch', i, 'photographed', JSON.stringify(spots.obj).slice(0, 90), errs.length > e0 ? 'ERRORS: ' + errs[e0] : ''); ok = true;
++    } catch (x) { log(key, 'play', name, 'DID NOT FINISH:', String(x.message).split('\n')[0].slice(0, 200), errs[e0] || ''); fs.writeFileSync(path.join(dir, name + '-' + SCR + '.bad'), String(x.message)); } finally { if (!ok) await drop(); } }
++}
++const LAB = JSON.parse(fs.readFileSync(process.env.LAB, 'utf8')), TAG = process.env.TAG || 'now';
++async function begin(key, name, errs) { let from = '';
++    const { p, again } = await page(key, name, errs); if (name !== 'intro') { if (!again) await play(p);
++      if (/^end[A-D]$/.test(name)) { const ph = END[key]; if (ph) { from = ph; const s = await phase(p, ph); if (s === 'cine') await p.evaluate(() => window.__enc.cine.skip()); }
++        else await p.evaluate(() => { const E = window.__enc, Y = E.yaw, S = E.chapter && (E.chapter.shrine || (E.chapter.data && E.chapter.data.shrine)); if (S) { const dx = Y.position.x - S.x, dz = Y.position.z - S.z, d = Math.hypot(dx, dz) || 1, r = Math.min(d, 1.5); Y.position.x = S.x + dx / d * r; Y.position.z = S.z + dz / d * r; Y.rotation.y = Math.atan2(dx, dz); } });
++        const open = await p.evaluate(async (i) => { const E = window.__enc; let own = await window.__fast(45, () => E.getState() === 'decide' || E.cine.active()); if (E.cine.active()) { E.cine.skip(); own = await window.__fast(45, () => E.getState() === 'decide'); } if (E.getState() !== 'decide') { E.decide(); await window.__fast(1); } if (E.getState() !== 'decide') return 'the question did not open: ' + E.getState(); await window.__fast(2); await window.__landed(); const b = [...document.querySelectorAll('#choices button.choice')][i]; if (!b) return 'no such choice'; b.click(); const ok = await window.__fast(8, () => E.cine.active()); return ok ? (own ? '' : 'opened by hand') : 'its scene did not begin: ' + E.getState(); }, 'ABCD'.indexOf(name[3]));
++        if (/did not|no such/.test(open)) throw new Error(open); from += open ? ' (' + open + ')' : ''; }
++      else { const ph = (WAY[key] || {})[name]; from = ph || 'play'; if (ph) await phase(p, ph); const ok = await p.evaluate(async (n) => { const E = window.__enc; if (E.cine.active()) return 'began by itself'; for (let i = 0; i < 40; i++) { if (E.kit.film(n, { layFirst: true, onDone() {} })) return ''; await window.__fast(0.25); if (E.cine.active()) return 'began by itself'; } return 'NO'; }, name); if (ok === 'NO') throw new Error('kit.film refused ' + name + ' in ' + from); if (ok) from += ' (' + ok + ')'; } }
++    await p.evaluate((h) => { window.__hand.how = h; window.__hand.said = []; }, HAND[key + ':' + name] || 'hold'); return p; }
++async function lab(key, J) { const errs = [], dir = path.join(OUT, key); fs.mkdirSync(dir, { recursive: true }); const t0 = Date.now(), notes = [];
++  try { const p = J.play === undefined ? await begin(key, J.film, errs) : await (async () => { const { p, again } = await page(key, 'play', errs); if (!again) await play(p); if (J.play) await phase(p, J.play); await p.evaluate(async () => { const E = window.__enc; if (E.cine.active()) { E.cine.skip(); await window.__fast(6, () => E.getState() === 'play'); } await window.__fast(2); await window.__landed(); }); return p; })();
++    if (J.js) notes.push(await p.evaluate(async (c) => { try { return await (0, eval)(c); } catch (e) { return 'JS ' + e.message; } }, J.js));
++    for (const t of J.t || [0]) { const at = J.play === undefined ? (await p.evaluate(([a, f, m]) => window.__rec.skip(a, f, m), [t, FPS, J.settle || 6])).t : 0;
++      for (const S of J.sets || [{ n: '' }]) { const v = await p.evaluate(async (c) => { let v = null; window.__blind = false; if (c) try { v = await (0, eval)(c); } catch (e) { v = 'JS ' + e.message; } await window.__fast(1e-6, null, 1e-6); return v; }, S.js || ''); if (S.nopic !== true) await p.screenshot({ path: path.join(dir, [key, J.film || 'play_' + String(J.play || 'start').replace(/[^a-zA-Z0-9]+/g, '_'), SCR, String(t.toFixed(2)).padStart(6, '0'), TAG + (S.n ? '_' + S.n : '')].join('-') + '.jpg'), type: 'jpeg', quality: 90, scale: 'device', animations: 'allow', caret: 'initial', timeout: 40000 }); if (v !== null && v !== undefined) notes.push([J.film, t, S.n, v]); } if (Math.abs(at - t) > 0.12 && J.play === undefined) notes.push('ASKED ' + t + ' GOT ' + at); }
++    log(key, J.film || J.play, 'done in', ((Date.now() - t0) / 1000).toFixed(0) + ' s', errs.length ? 'ERRORS ' + errs.length + ': ' + errs[0] : ''); }
++  catch (x) { log(key, J.film || J.play, 'DID NOT FINISH:', String(x.message).split('\n')[0].slice(0, 260), errs[0] || ''); await drop(); }
++  if (notes.length) console.log('NOTES ' + JSON.stringify(notes)); }
++for (const w of WANT) { const key = w.split(':')[0]; for (const J of LAB) await lab(key, J); await drop(); }
++await ctx.close().catch(() => {}); log('ALL DONE'); process.exit(0);
+diff --git a/farm-with/e4c4.lightT.diff b/farm-with/e4c4.lightT.diff
+new file mode 100644
+--- /dev/null
++++ b/farm-with/e4c4.lightT.diff
+@@ -0,0 +1,46 @@
++5497a5498
++>     const FAMC = { lamp: [2.6, 1.72, 1.02], edge: [0.10, 0.125, 0.17] };      // (the altar's lamps on her family, and the corridor's tubes along their edge: famLit, below)
++5581a5583,5611
++>     /* THE ALTAR'S LAMPS ON HER FAMILY (v35.0, R240: "clearly superior and better to what currently exists"). Once the tube has died the room is lit by her altar alone, and nobody in it was lit by it: the look's own key is one even breath of warm light for the
++>        whole flat, so in all four endings Amma, Mala and Ravi stood almost black (22 of 255 in the middle of the picture) beside Grandmaster Pho, whom Chad had drawn unlit, at 52 and his robe at 197. HE IS NOT TOUCHED (look D is his). The three are brought up to him, by the lamps one can see:
++>        the altar's, taken where they burn (`at`), weaker with every step from them, on the side of a face that is turned to them, the other side left as dark as it was; and a thin cold edge from the corridor's white tubes through the front grille behind them. Only in the dark look (`k`, come and gone as the
++>        room's own light comes and goes), and never in what Spirit Vision has turned (`uFamR`, its wave from his eyes): the negative is his, to the pixel. No light is added to the scene (v15.1): it is laid in the three people's own programs */
++>     const FAM = { k: 0, to: 0, secs: 1.6, on: { value: new THREE.Vector4(-0.10, 1.85, 5.00, 0) }, r: { value: 0 }, lamp: { value: new THREE.Color(FAMC.lamp[0], FAMC.lamp[1], FAMC.lamp[2]) }, edge: { value: new THREE.Color(FAMC.edge[0], FAMC.edge[1], FAMC.edge[2]) } };
++>     window.__FAM = FAM;
++>     function famLook(name, secs) { FAM.to = name === 'DARK' ? 1 : 0; FAM.secs = secs || 1.6; if (!secs) FAM.k = FAM.to; }
++>     function famTick(wdt) {
++>       const d = FAM.to - FAM.k; if (d) FAM.k += Math.sign(d) * Math.min(Math.abs(d), wdt / FAM.secs);
++>       const v = kit && kit.vision ? kit.vision() : null; FAM.on.value.w = FAM.k; FAM.r.value = v ? v.r : 0;
++>     }
++>     const FAMDONE = new Set();
++>     function famLit(mt) {
++>       if (!mt || FAMDONE.has(mt)) return; FAMDONE.add(mt); const was = mt.onBeforeCompile;
++>       mt.onBeforeCompile = function (sh, r) { if (was) was.call(this, sh, r);
++>         sh.uniforms.uFam = FAM.on; sh.uniforms.uFamR = FAM.r; sh.uniforms.uFamL = FAM.lamp; sh.uniforms.uFamE = FAM.edge;
++>         sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vFamW;').replace('#include <project_vertex>', '#include <project_vertex>\nvFamW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
++>         sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vFamW;\nuniform vec4 uFam;\nuniform float uFamR;\nuniform vec3 uFamL;\nuniform vec3 uFamE;')
++>           .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n{ float fo = uFam.w * (uFamR > 0.01 ? smoothstep(uFamR - 0.35, uFamR + 0.35, distance(cameraPosition, vFamW)) : 1.0);\n'
++>             + '  if (fo > 0.001) { vec3 fv = uFam.xyz - vFamW, fn = inverseTransformDirection(normal, viewMatrix); float fd = length(fv); fv /= fd; float nl = dot(fn, fv);\n'
++>             + '    directLight.direction = normalize((viewMatrix * vec4(fv, 0.0)).xyz); directLight.color = uFamL * (fo / (1.0 + 0.25 * fd * fd)); directLight.visible = true;\n'
++>             + '    RE_Direct(directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight);\n'
++>             + '    vec3 fw = vec3(0.26, 0.15, 0.10); reflectedLight.directDiffuse += directLight.color * max(saturate((nl + fw) / (1.0 + fw)) - saturate(nl), vec3(0.0)) * BRDF_Lambert(material.diffuseColor);\n'      // (skin lets a little of a lamp round the edge of its shade, redder there)
++>             + '    float fe = pow(1.0 - saturate(dot(geometryNormal, geometryViewDir)), 3.0) * smoothstep(0.0, 0.7, dot(fn, normalize(vec3(1.0, 2.3, -0.5) - vFamW)));\n'
++>             + '    reflectedLight.directSpecular += uFamE * fe * fo; } }'); };
++>       mt.customProgramCacheKey = () => 'famLit'; mt.needsUpdate = true;
++>     }
++>     /* (every skin of the three: the near one, the full one and the far one are three files, each with its own sheets) */
++>     for (const k of ['p4amma', 'p4ammah', 'p4ammam', 'p4mala', 'p4malah', 'p4malam', 'p4ravi', 'p4ravih', 'p4ravim']) if (have(k)) parseOnce(k).then(({ scene: sc }) => { if (alive) sc.traverse(q => { if (q.isMesh) for (const m of [].concat(q.material)) famLit(m); }); }).catch(() => {});
++5928c5958
++<       phoLook.level.value = name === 'DARK' ? 0.55 : 1;
++---
++>       phoLook.level.value = name === 'DARK' ? 0.55 : 1; famLook(name, secs);
++6300a6331
++>       famTick(wdt);
++6319c6350
++<       phoLook.level.value = 0.55;
++---
++>       phoLook.level.value = 0.55; famLook('DARK', now ? 0 : 1.6);
++7537c7568
++<       stockLod();                                  // (the levels of detail for THIS frame's lens, never the last one's: v24.22)
++---
++>       stockLod(); peopleLevels();                  // (the levels of detail for THIS frame's lens, never the last one's: v24.22; THE PEOPLE'S TOO since v35.0: until then every film drew Amma, Mala and Ravi from their lighter bodies, however near the lens came (0.67 m), their full ones loaded and hidden, against Chad's v26.5: docs/OPEN-ITEMS.md G)
+diff --git a/farm-with/e5c1.packetT.diff b/farm-with/e5c1.packetT.diff
+new file mode 100644
+--- /dev/null
++++ b/farm-with/e5c1.packetT.diff
+@@ -0,0 +1,23 @@
++10800a10801,10814
++>     /* THE PACKET CAN BE SEEN (v35.0, R240). In the one shot that shows it, from over the plate, the candle's light lay twice on a white cloth already as bright as a cloth can be drawn: a third of a phone's picture was plain white, the plate had no rim and the thing the chapter turns on no edge. For that shot
++>        alone, from its cut to the next, the lens is stopped down as a camera's is before a flame: the cloth, the plate, the candles and the packet take less of the room's light (each its own paint, taken down and given back), and the flame's own halo is held; the candle's warmth is then what is seen on
++>        them. No light is touched, nothing else in the room, no other shot */
++>     const KDIM = { cloth: 0.36, plate: 0.42, packet: 0.66, candle: 0.55, glow: 0.42, pool: 0.75 };
++>     let kdimL = null, kdimOn = false; window.__KD = { K: KDIM, on: () => kdimOn, again() { keepDim1(false); keepDim1(true); } };
++>     function keepDim1(on) {
++>       if (on === kdimOn) return; kdimOn = on;
++>       if (on) { kdimL = []; const got = new Set(), take = (g, k) => { if (g) g.traverse(q => { if (!q.isMesh) return; for (const m of [].concat(q.material)) if (m && m.color && !m.isShaderMaterial && !got.has(m)) { got.add(m); kdimL.push([m.color, m.color.clone(), k]); } }); };
++>         take(things.keepsake, KDIM.packet); take(things.plate, KDIM.plate); take(things.candle1, KDIM.candle); take(things.candle2, KDIM.candle); take(clothG, KDIM.cloth);
++>         for (const n of ['candle1', 'candle2']) for (const [w, k] of [['Glow', KDIM.glow], ['Pool', KDIM.pool]]) { const p = pools.find(q => q === things[n + w] || q.q === things[n + w] || (things[n + w] && q.q === things[n + w].q)); if (p) kdimL.push([p, p.o0, k]); }
++>         for (const [a, b, k] of kdimL) if (a.isColor) a.copy(b).multiplyScalar(k); else a.o0 = b * k; }
++>       else if (kdimL) { for (const [a, b] of kdimL) if (a.isColor) a.copy(b); else a.o0 = b; kdimL = null; }
++>       WORLD.candleLit('candle1', F1.film === 'keepsake' ? true : null);        // (the halo and the pool laid again at their strength of now)
++>     }
++10809c10823
++<         WORLD.cloth(1); WORLD.candleLit('candle1', true);
++---
++>         WORLD.cloth(1); WORLD.candleLit('candle1', true); keepDim1(t >= T.place - 0.1 && t < T.turn);
++10818c10832
++<       end() { f1Lens(PLAYFOV1); F1.beds = null; F1.film = ''; knotGlow1.m.opacity = 0; knotGlow1.q.visible = false;
++---
++>       end() { keepDim1(false); f1Lens(PLAYFOV1); F1.beds = null; F1.film = ''; knotGlow1.m.opacity = 0; knotGlow1.q.visible = false;
+diff --git a/farm-with/e5c2.face.diff b/farm-with/e5c2.face.diff
+new file mode 100644
+--- /dev/null
++++ b/farm-with/e5c2.face.diff
+@@ -0,0 +1,29 @@
++10071a10072,10077
++>     /* A FACE STOOD WHERE A FILM STANDS IT (v35.0, R240; docs/research/V34.0-LENS.md, 306 pictures of Until Dawn's: the eyes a third of the way down, off the middle, room on the other side). The aim that puts `eyes` (a place in the room) `u` of the half-width across and `v` of the half-height up, for the
++>        lens the shot has on a phone and on a desktop ([phone, desktop] each), whatever the page's shape. The good ending's shots across this table were aimed at his phone and the table's edge: a desktop's top bar cut Darren's head off for up to fourteen seconds, a phone's took his eyes. Nothing else of
++>        them is changed: the same place in his chair, the same lens, the same phone held up at the frame's foot */
++>     const faceStand = (eye, eyes, f, u, v) => () => { const n = isNarrow() ? 0 : 1, th = Math.tan(f[n] * Math.PI / 360), dx = eyes[0] - eye[0], dz = eyes[2] - eye[2], ya = Math.atan2(-dx, -dz) + Math.atan(u[n] * th * camera.aspect), pt = Math.atan2(eyes[1] - eye[1], Math.hypot(dx, dz)) - Math.atan(v[n] * th);
++>       return [eye[0] - Math.sin(ya) * Math.cos(pt), eye[1] + Math.sin(pt), eye[2] - Math.cos(ya) * Math.cos(pt)]; };
++>     const DEYES = [DARREN_SIT.x + 0.02, 1.265, DARREN_SIT.z + 0.065];               // Darren's eyes as he sits and listens (read from his head, second by second, through both endings: it moves 1 cm)
++10141,10142c10147,10148
++<         { t: T.msg, name: 'msg', eye: TABLE_EYE, at: [TABLE.x + 0.4, 0.9, TABLE.z], fp: 50, fd: 42, cut: true },
++<         { t: T.ph52ea1 + 1.2, name: 'msg2', eye: TABLE_EYE, at: [TABLE.x + 0.42, 0.92, TABLE.z], fp: 49, fd: 41 },
++---
++>         { t: T.msg, name: 'msg', eye: TABLE_EYE, at: faceStand(TABLE_EYE, DEYES, [50, 42], [-0.10, -0.15], [0.26, 0.26]), fp: 50, fd: 42, cut: true },
++>         { t: T.ph52ea1 + 1.2, name: 'msg2', eye: TABLE_EYE, at: faceStand(TABLE_EYE, DEYES, [49, 41], [-0.10, -0.15], [0.26, 0.26]), fp: 49, fd: 41 },
++10146,10147c10152,10153
++<         { t: T.ph52ea1 + 2.2, name: 'listen', eye: [TABLE_EYE[0] + 0.05, 1.17, TABLE_EYE[2] - 0.15], at: [DARREN_SIT.x - 0.1, 0.98, DARREN_SIT.z], fp: 46, fd: 38 },
++<         { t: T.dr52ea1, name: 'listen2', eye: [TABLE_EYE[0] + 0.08, 1.17, TABLE_EYE[2] - 0.15], at: [DARREN_SIT.x - 0.1, 1.0, DARREN_SIT.z], fp: 43, fd: 36 },
++---
++>         { t: T.ph52ea1 + 2.2, name: 'listen', eye: [TABLE_EYE[0] + 0.05, 1.17, TABLE_EYE[2] - 0.15], at: faceStand([TABLE_EYE[0] + 0.05, 1.17, TABLE_EYE[2] - 0.15], DEYES, [46, 38], [-0.08, -0.13], [0.25, 0.26]), fp: 46, fd: 38 },
++>         { t: T.dr52ea1, name: 'listen2', eye: [TABLE_EYE[0] + 0.12, 1.17, TABLE_EYE[2] - 0.15], at: faceStand([TABLE_EYE[0] + 0.12, 1.17, TABLE_EYE[2] - 0.15], DEYES, [43, 34], [-0.06, -0.12], [0.24, 0.25]), fp: 43, fd: 34 },
++10151c10157
++<         { t: T.zv52ea1, name: 'table2', eye: TABLE_EYE, at: [TABLE.x + 0.45, 0.92, TABLE.z], fp: 50, fd: 42, cut: true },
++---
++>         { t: T.zv52ea1, name: 'table2', eye: TABLE_EYE, at: faceStand(TABLE_EYE, DEYES, [50, 42], [0.08, 0.14], [0.25, 0.26]), fp: 50, fd: 42, cut: true },
++10203,10204c10209,10210
++<         { t: T.pho, name: 'pho', eye: TABLE_EYE, at: [TABLE.x + 0.4, 0.92, TABLE.z], fp: 50, fd: 42, cut: true },
++<         { t: T.back, name: 'pho2', eye: TABLE_EYE, at: [TABLE.x + 0.45, 0.95, TABLE.z], fp: 48, fd: 40 },
++---
++>         { t: T.pho, name: 'pho', eye: TABLE_EYE, at: faceStand(TABLE_EYE, DEYES, [50, 42], [-0.10, -0.15], [0.26, 0.26]), fp: 50, fd: 42, cut: true },
++>         { t: T.back, name: 'pho2', eye: TABLE_EYE, at: faceStand(TABLE_EYE, DEYES, [48, 39], [-0.09, -0.14], [0.26, 0.26]), fp: 48, fd: 39 },
+diff --git a/farm-with/e5c3.allT.diff b/farm-with/e5c3.allT.diff
+new file mode 100644
+--- /dev/null
++++ b/farm-with/e5c3.allT.diff
+@@ -0,0 +1,88 @@
++8534a8535,8579
++>     /* A FACE STOOD WHERE A FILM STANDS IT (v35.0; docs/research/V34.0-LENS.md): the aim that puts `eyes` (a place in the world) `u` of the half-width across and `v` of the half-height up, for the lens a shot has on a phone and on a desktop ([phone, desktop] each) */
++>     const faceStand = (eye, eyes, f, u, v) => () => { const n = isNarrow() ? 0 : 1, th = Math.tan(f[n] * Math.PI / 360), dx = eyes[0] - eye[0], dz = eyes[2] - eye[2], ya = Math.atan2(-dx, -dz) + Math.atan(u[n] * th * camera.aspect), pt = Math.atan2(eyes[1] - eye[1], Math.hypot(dx, dz)) - Math.atan(v[n] * th);
++>       return [eye[0] - Math.sin(ya) * Math.cos(pt), eye[1] + Math.sin(pt), eye[2] - Math.cos(ya) * Math.cos(pt)]; };
++>     /* THE CAR'S SHUT DOORS GIVE BACK WHO STANDS BEFORE THEM (v35.0, R240 to R242). The ride down was 13.6 s of a bare steel door while Desmond, beside him, was heard and never seen. The doors are brushed steel, and brushed steel is a poor mirror: what stands before it is there, drawn
++>        out sideways across the grain, a shape with no face. So once they have shut, Desmond stands in them, faint, as he talks (Master Zavier does not: he is never seen, v24.56). A true reflection: the car drawn once more from behind the doors' own plane into a small picture (three's own
++>        mirror's way: its Reflector; the café's phone does the same), read through a soft sideways blur; drawn only while this film shows the doors, given back with the chapter */
++>     const STEEL = { z: FL5.z + COR.zl + COR.wall / 2 + 0.019, k: 0, busy: false, mesh: null, cam: null, rt: null };
++>     const _stE = new THREE.Vector3(), _stF = new THREE.Vector3(), _stU = new THREE.Vector3(), _stC = new THREE.Vector4(), _stQ = new THREE.Vector4(), _stN = new THREE.Plane(), _stB = new THREE.Matrix4().set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1);
++>     { const rt = STEEL.rt = new THREE.WebGLRenderTarget(384, 384, { type: THREE.HalfFloatType, depthBuffer: true, stencilBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter }); rt.texture.colorSpace = THREE.LinearSRGBColorSpace; madeTex.push(rt);
++>       STEEL.cam = new THREE.PerspectiveCamera(60, 1, 0.05, 14);
++>       const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, fog: false, toneMapped: true, uniforms: { tR: { value: rt.texture }, uM: { value: new THREE.Matrix4() }, uK: { value: 0 }, uS: { value: 0.03 }, uX: { value: FL5.x } },
++>         vertexShader: 'uniform mat4 uM; varying vec4 vR; varying vec2 vP;\nvoid main() { vec4 w = modelMatrix * vec4(position, 1.0); vR = uM * w; vP = w.xy; gl_Position = projectionMatrix * viewMatrix * w; }',
++>         fragmentShader: ['uniform sampler2D tR; uniform float uK, uS, uX; varying vec4 vR; varying vec2 vP;',
++>           'void main() {',
++>           '  vec2 u = vR.xy / vR.w; vec3 c = vec3(0.0); float n = 0.0;',
++>           '  for (int i = -7; i <= 7; i++) { float a = float(i) / 7.0, g = exp(-2.4 * a * a); c += g * textureLod(tR, u + vec2(a * uS, 0.0), 1.7).rgb; n += g; }',
++>           '  c /= n;',
++>           '#ifdef TONE_MAPPING',
++>           '  c = toneMapping(c);',
++>           '#endif',
++>           '  float x = abs(vP.x - uX), s = fract(sin(floor(vP.x * 620.0) * 12.9898) * 43758.5453);',
++>           '  gl_FragColor = vec4(c * (0.90 + 0.20 * s), uK * smoothstep(0.448, 0.430, x) * smoothstep(0.002, 0.010, x) * smoothstep(0.05, 0.5, vP.y));',
++>           '  #include <colorspace_fragment>',
++>           '}'].join('\n') });
++>       mats.push(m); const q = STEEL.mesh = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 2.08), m); q.position.set(FL5.x, 1.045, STEEL.z); q.frustumCulled = false; q.visible = false; q.renderOrder = 2; world.add(q);
++>       q.onBeforeRender = (r, sc, cam) => {
++>         if (!(STEEL.k > 0) || STEEL.busy || cam === STEEL.cam || !cam.isPerspectiveCamera) return;
++>         cam.getWorldPosition(_stE); if (_stE.z <= STEEL.z + 0.05) return; STEEL.busy = true;
++>         const V = STEEL.cam, prevT = r.getRenderTarget(), ar = r.info.autoReset, su = r.shadowMap.autoUpdate, sn = r.shadowMap.needsUpdate, mwa = sc.matrixWorldAutoUpdate, two = 2 * STEEL.z, D = cast.desmond && cast.desmond.group && cast.desmond.group.userData.__sc;
++>         cam.getWorldDirection(_stF); _stU.set(0, 1, 0).transformDirection(cam.matrixWorld);
++>         V.position.set(_stE.x, _stE.y, two - _stE.z); V.up.set(_stU.x, _stU.y, -_stU.z); V.lookAt(_stE.x + _stF.x, _stE.y + _stF.y, two - _stE.z - _stF.z); V.projectionMatrix.copy(cam.projectionMatrix); V.updateMatrixWorld(true);
++>         m.uniforms.uM.value.copy(_stB).multiply(V.projectionMatrix).multiply(V.matrixWorldInverse); m.uniforms.uK.value = STEEL.k; m.uniforms.uS.value = 0.055 / (3.9 * Math.tan(cam.fov * Math.PI / 360) * cam.aspect);
++>         /* (nothing behind the doors is in it: the near plane laid along the doors, as three's Reflector lays it) */
++>         _stN.normal.set(0, 0, 1); _stN.constant = -(STEEL.z + 0.03); _stN.applyMatrix4(V.matrixWorldInverse); _stC.set(_stN.normal.x, _stN.normal.y, _stN.normal.z, _stN.constant);
++>         const e = V.projectionMatrix.elements; _stQ.set((Math.sign(_stC.x) + e[8]) / e[0], (Math.sign(_stC.y) + e[9]) / e[5], -1, (1 + e[10]) / e[14]); _stC.multiplyScalar(2 / _stC.dot(_stQ)); e[2] = _stC.x; e[6] = _stC.y; e[10] = _stC.z + 1; e[14] = _stC.w;
++>         try {
++>           if (D && D.out && D.meshes && D.masks) D.meshes.forEach((w, i) => { w.layers.mask = D.masks[i]; });      // (he stands beside the lens, out of its picture, where the engine draws nobody: he is in this one)
++>           q.visible = false; r.info.autoReset = false; r.shadowMap.autoUpdate = false; r.shadowMap.needsUpdate = false; sc.matrixWorldAutoUpdate = false;
++>           r.setRenderTarget(STEEL.rt); r.clear(); r.render(sc, V);
++>         } catch (x) { console.warn('e5c3: the car\'s doors', x); }
++>         finally { r.setRenderTarget(prevT); q.visible = true; r.info.autoReset = ar; r.shadowMap.autoUpdate = su; r.shadowMap.needsUpdate = sn; sc.matrixWorldAutoUpdate = mwa; if (D && D.out && D.meshes) D.meshes.forEach((w) => { w.layers.mask = 0; }); STEEL.busy = false; }
++>       }; }
++>     window.__ST = STEEL;
++>     function steelAt(k) { STEEL.k = k; if (STEEL.mesh) STEEL.mesh.visible = k > 0.002; }
++> 
++8535a8581,8584
++>       /* (v35.0: Desmond is seen. While he is quiet the lens lifts from the shutting doors to the floor's number over them, his shape in the steel under it; on his own line, "Brother... what was that?", it is on his face, turned to him, and stays there through the answer, which lands on him; then he
++>          has turned back to the doors and the number falls, floor by floor, over the two of them) */
++>       const FACE = T.ds53l1 - 0.13, DZ = FL5.z + CAR.z0, EB = [FL5.x - 0.30, 1.56, DZ + 1.38], DB = { x: FL5.x + 0.36, z: DZ + 0.62 }, RB = faceTo(DB.x, DB.z, EB[0], EB[2]), HB = headAt('desmond', DB.x, DB.z, 0.01, 0.15, RB), EB2 = [EB[0] + 0.05, 1.55, EB[2] - 0.07];
++>       const EC = [FL5.x - 0.32, 1.60, DZ + 1.46];
++8541,8543c8590,8597
++<         keyAt(T.down - 0.01, 'car5', [FP.car5.eye[0] + 0.05, FP.car5.eye[1], FP.car5.eye[2] + 0.05], [FP.car5.at[0] - 0.3, 1.6, FP.car5.at[2]], { fp: 64, fd: 54 }),
++<         keyAt(T.down, 'carDown', [FP.car5.eye[0], FP.car5.eye[1], FP.car5.eye[2]], [FL5.x + 0.48, 1.49, FL5.z + CAR.z0 + 0.73], { cut: true, fp: 66, fd: 52, hold: [[FL5.x + 0.48, 1.51, FL5.z + CAR.z0 + 0.73, 0.13]] }),
++<         keyAt(T.lobby - 0.01, 'carDown', [FP.car5.eye[0] + 0.05, FP.car5.eye[1], FP.car5.eye[2]], [FL5.x + 0.48, 1.49, FL5.z + CAR.z0 + 0.73], { fp: 64, fd: 50, hold: [[FL5.x + 0.48, 1.51, FL5.z + CAR.z0 + 0.73, 0.13]] }),
++---
++>         keyAt(1.2, 'car5', [FP.car5.eye[0] + 0.01, FP.car5.eye[1], FP.car5.eye[2] + 0.01], [FP.car5.at[0] - 0.34, 1.51, FP.car5.at[2]], { fp: 66, fd: 56 }),
++>         keyAt(FACE - 0.01, 'car5', [FP.car5.eye[0] + 0.03, FP.car5.eye[1], FP.car5.eye[2] + 0.03], [FL5.x - 0.117, 1.818, DZ - 0.03], { fp: 65, fd: 55, atP: [FL5.x + 0.047, 1.79, DZ - 0.01] }),
++>         /* (R17: from the chest up, no hand) */
++>         keyAt(FACE, 'carFace', EB, faceStand(EB, HB, [46, 36], [0.06, 0.17], [0.20, 0.24]), { cut: true, fp: 46, fd: 36 }),
++>         keyAt(T.down - 0.01, 'carFace', EB2, faceStand(EB2, HB, [44, 34], [0.05, 0.15], [0.20, 0.23]), { fp: 44, fd: 34 }),
++>         /* (from behind his shoulder: the number counting down over the doors, his shape in them; a phone's narrow frame holds the number and the shape) */
++>         keyAt(T.down, 'carDown', EC, [FL5.x + 0.201, 1.767, DZ + 0.392], { cut: true, fp: 66, fd: 56, atP: [FL5.x - 0.032, 1.746, DZ + 0.304] }),
++>         keyAt(T.lobby - 0.01, 'carDown', [EC[0] + 0.03, EC[1], EC[2] - 0.05], [FL5.x + 0.19, 1.80, DZ + 0.392], { fp: 65, fd: 55, atP: [FL5.x - 0.03, 1.77, DZ + 0.304] }),
++8548c8602,8603
++<         if (t < T.lobby) { standF(cast.desmond, FL5.x + 0.42, FL5.z + CAR.z0 + 0.65, Math.PI, t); hideF(cast.pim); WORLD.liftDoors(5, 1 - smo(c01(t / 1.2))); }
++---
++>         if (t >= FACE && t < T.down) { talkF(cast.desmond, DB.x, DB.z, RB, t, T, ['ds53l1'], { talk: null }); hideF(cast.pim); WORLD.liftDoors(5, 0); }
++>         else if (t < T.lobby) { standF(cast.desmond, FL5.x + 0.42, FL5.z + CAR.z0 + 0.65, Math.PI, t); hideF(cast.pim); WORLD.liftDoors(5, 1 - smo(c01(t / 1.2))); }
++8552c8607
++<         hideF(cast.lily);
++---
++>         hideF(cast.lily); steelAt(t < T.lobby ? 0.46 * smo(c01((t - 1.15) / 0.9)) : 0);
++8556c8611
++<       });
++---
++>       }, null, () => steelAt(0));
++8951c9006,9008
++<         keyAt(T.dawn, 'lily', [DAWN[0] + 0.35, DAWN[1], DAWN[2] + 0.06], headAt('lily', LYd.x, LYd.z, -0.02), { cut: true, fp: 36, fd: 28, hold: [headAt('lily', LYd.x, LYd.z, 0, 0.15)] }),
++---
++>         /* (v35.0: a desktop's wide frame took in Desmond beside her without his head: it holds the two of them now, both whole; a phone's holds her alone, as it was) */
++>         keyAt(T.dawn, 'lily', [DAWN[0] + 0.35, DAWN[1], DAWN[2] + 0.06], [X + 1.222, 1.339, Z + 4.337], { cut: true, fp: 36, fd: 36, hold: [headAt('lily', LYd.x, LYd.z, 0, 0.15), headAt('desmond', DSd.x, DSd.z, 0.02, 0.15, faceTo(DSd.x, DSd.z, DAWN[0], DAWN[2]))],
++>           atP: headAt('lily', LYd.x, LYd.z, -0.02), holdP: [headAt('lily', LYd.x, LYd.z, 0, 0.15)] }),
++9107c9164,9165
++<         keyAt(T.end, 'liftL', [LIFTEYE[0] - 0.1, EYE - 0.02, LIFTEYE[2] - 1.1], LIFTAT, { fp: 52, fd: 44, flow: true })
++---
++>         /* (v35.0: his eyes go up with the number as it climbs: level to the end, a desktop's top bar cut the 5 the whole ending goes to, a phone's its top: Chad's R10 of the car's own, "the floor number display is clipped") */
++>         keyAt(T.end, 'liftL', [LIFTEYE[0] - 0.1, EYE - 0.02, LIFTEYE[2] - 1.1], [LIFTAT[0] + 0.12, 1.86, LIFTAT[2]], { fp: 52, fd: 44, flow: true })
+diff --git a/farm-with/e4c1.roof.diff b/farm-with/e4c1.roof.diff
+new file mode 100644
+--- /dev/null
++++ b/farm-with/e4c1.roof.diff
+@@ -0,0 +1,25 @@
++2430a2431,2450
++>           /* THE SKY IN THE GLASS ROOF (v35.0, R240). Chad's truck has a roof of dark glass from the sun visors to the back seats; its file gives it as a black shell with a thin clear pane 3 cm under it, so in every shot of Pong at the wheel (the opening, endings A, B and C) nearly half of a phone's picture was a pure
++>              black hole over a golden evening. His file is not touched: a pane of our own is laid 4 mm under that clear one, on its own curve (read off the file, point by point), and shows what such a glass shows from inside: the yard's own sky where the eye looks through it, the same photograph and the
++>              same tint as the dome's, taken down as tinted glass takes it, a little of the cab's light on it where it is seen aslant, and the black band baked round its edge, breaking into dots. Shown from inside alone (cabSync); no light is added */
++>           { const nx = 12, nz = 14, x0 = -0.565, x1 = 0.565, z0 = -0.375, z1 = 0.885, g = new THREE.PlaneGeometry(1, 1, nx, nz), p = g.attributes.position;
++>             for (let i = 0; i <= nz; i++) for (let j = 0; j <= nx; j++) { const x = x0 + (x1 - x0) * j / nx, z = z0 + (z1 - z0) * i / nz; p.setXYZ(i * (nx + 1) + j, x, Math.max(1.830, 1.8445 - 0.0173 * z - 0.030 * Math.abs(x)) - 0.004, z); }
++>             const rm = new THREE.ShaderMaterial({ side: THREE.DoubleSide, fog: false, toneMapped: false, uniforms: { tS: { value: null }, uT: { value: domeLive.tint }, uR: { value: new THREE.Vector4(x0, x1, z0, z1) } },
++>               vertexShader: 'varying vec3 vP; varying vec3 vD;\nvoid main() { vP = position; vec4 w = modelMatrix * vec4(position, 1.0); vD = w.xyz - cameraPosition; gl_Position = projectionMatrix * viewMatrix * w; }',
++>               fragmentShader: ['uniform sampler2D tS; uniform vec3 uT; uniform vec4 uR; varying vec3 vP; varying vec3 vD;',
++>                 'void main() {',
++>                 '  vec3 d = normalize(vD); float th = acos(clamp(d.y, -1.0, 1.0)) / ' + DOME_THETA.toFixed(6) + ';',
++>                 '  vec3 sky = textureLod(tS, vec2(fract(atan(d.z, -d.x) / 6.2831853 + 1.0), clamp(th, 0.0, 1.0)), 1.0).rgb * uT;',
++>                 '  float f = pow(1.0 - clamp(d.y, 0.0, 1.0), 4.0);',
++>                 '  vec3 c = sky * vec3(0.40, 0.44, 0.47) * (1.0 - 0.55 * f) + vec3(0.040, 0.037, 0.034) * f;',
++>                 '  vec2 q = min(vP.xz - uR.xz, uR.yw - vP.xz) - vec2(0.045, 0.035); float e = min(q.x, q.y);',      // (metres in from the black band's edge)
++>                 '  vec2 h = fract(vP.xz * 90.0) - 0.5; float dot_ = smoothstep(0.0, 0.10, length(h) - 0.42 * clamp(1.0 - (e - 0.012) / 0.045, 0.0, 1.0));',
++>                 '  c *= smoothstep(0.004, 0.014, e) * mix(1.0, 0.25 + 0.75 * dot_, step(e, 0.057));',
++>                 '  gl_FragColor = vec4(c + vec3(0.0035), 1.0);',
++>                 '  #include <colorspace_fragment>',
++>                 '}'].join('\n') });
++>             mats.push(rm); const rp = yard.roofPane = new THREE.Mesh(g, rm); rp.visible = false; rp.castShadow = rp.receiveShadow = false; rp.onBeforeRender = () => { rm.uniforms.tS.value = domeLive.mat && domeLive.mat.map; }; m.add(rp); }
++4436c4456
++<         for (const g of yard.pickupGlass || []) g.visible = !on;
++---
++>         for (const g of yard.pickupGlass || []) g.visible = !on; if (yard.roofPane) yard.roofPane.visible = on && !!(domeLive.mat && domeLive.mat.map);
+diff --git a/farm-with/j-e4c4-1.json b/farm-with/j-e4c4-1.json
+new file mode 100644
+--- /dev/null
++++ b/farm-with/j-e4c4-1.json
+@@ -0,0 +1,1 @@
++[{"film": "endD", "t": [6, 12], "sets": [{"n": "0", "js": "(()=>{const F=window.__FAM;F.lamp.value.setRGB(0,0,0);F.edge.value.setRGB(0,0,0)})()"}, {"n": "b", "js": "(()=>{const F=window.__FAM;F.lamp.value.setRGB(2.6,1.72,1.02);F.edge.value.setRGB(0.1,0.125,0.17)})()"}]}, {"film": "endD", "t": [19, 24], "sets": [{"n": "0", "js": "(()=>{const F=window.__FAM;F.lamp.value.setRGB(0,0,0);F.edge.value.setRGB(0,0,0)})()"}, {"n": "a", "js": "(()=>{const F=window.__FAM;F.lamp.value.setRGB(1.5,1.0,0.6);F.edge.value.setRGB(0.1,0.125,0.17)})()"}, {"n": "b", "js": "(()=>{const F=window.__FAM;F.lamp.value.setRGB(2.6,1.72,1.02);F.edge.value.setRGB(0.1,0.125,0.17)})()"}, {"n": "c", "js": "(()=>{const F=window.__FAM;F.lamp.value.setRGB(4.2,2.8,1.65);F.edge.value.setRGB(0.1,0.125,0.17)})()"}]}, {"film": "endD", "t": [28, 36], "sets": [{"n": "0", "js": "(()=>{const F=window.__FAM;F.lamp.value.setRGB(0,0,0);F.edge.value.setRGB(0,0,0)})()"}, {"n": "b", "js": "(()=>{const F=window.__FAM;F.lamp.value.setRGB(2.6,1.72,1.02);F.edge.value.setRGB(0.1,0.125,0.17)})()"}]}, {"film": "endC", "t": [8, 14, 19], "sets": [{"n": "0", "js": "(()=>{const F=window.__FAM;F.lamp.value.setRGB(0,0,0);F.edge.value.setRGB(0,0,0)})()"}, {"n": "b", "js": "(()=>{const F=window.__FAM;F.lamp.value.setRGB(2.6,1.72,1.02);F.edge.value.setRGB(0.1,0.125,0.17)})()"}]}, {"film": "endC", "t": [24], "sets": [{"n": "0", "js": "(()=>{const F=window.__FAM;F.lamp.value.setRGB(0,0,0);F.edge.value.setRGB(0,0,0)})()"}, {"n": "a", "js": "(()=>{const F=window.__FAM;F.lamp.value.setRGB(1.5,1.0,0.6);F.edge.value.setRGB(0.1,0.125,0.17)})()"}, {"n": "b", "js": "(()=>{const F=window.__FAM;F.lamp.value.setRGB(2.6,1.72,1.02);F.edge.value.setRGB(0.1,0.125,0.17)})()"}, {"n": "c", "js": "(()=>{const F=window.__FAM;F.lamp.value.setRGB(4.2,2.8,1.65);F.edge.value.setRGB(0.1,0.125,0.17)})()"}]}, {"film": "endC", "t": [32, 40], "sets": [{"n": "0", "js": "(()=>{const F=window.__FAM;F.lamp.value.setRGB(0,0,0);F.edge.value.setRGB(0,0,0)})()"}, {"n": "b", "js": "(()=>{const F=window.__FAM;F.lamp.value.setRGB(2.6,1.72,1.02);F.edge.value.setRGB(0.1,0.125,0.17)})()"}]}]
+\ No newline at end of file
+diff --git a/farm-with/j-e4c4-2.json b/farm-with/j-e4c4-2.json
+new file mode 100644
+--- /dev/null
++++ b/farm-with/j-e4c4-2.json
+@@ -0,0 +1,1 @@
++[{"film": "endA", "t": [3, 9, 13], "sets": [{"n": "0", "js": "(()=>{const F=window.__FAM;F.lamp.value.setRGB(0,0,0);F.edge.value.setRGB(0,0,0)})()"}, {"n": "b", "js": "(()=>{const F=window.__FAM;F.lamp.value.setRGB(2.6,1.72,1.02);F.edge.value.setRGB(0.1,0.125,0.17)})()"}]}, {"film": "endA", "t": [17], "sets": [{"n": "0", "js": "(()=>{const F=window.__FAM;F.lamp.value.setRGB(0,0,0);F.edge.value.setRGB(0,0,0)})()"}, {"n": "a", "js": "(()=>{const F=window.__FAM;F.lamp.value.setRGB(1.5,1.0,0.6);F.edge.value.setRGB(0.1,0.125,0.17)})()"}, {"n": "b", "js": "(()=>{const F=window.__FAM;F.lamp.value.setRGB(2.6,1.72,1.02);F.edge.value.setRGB(0.1,0.125,0.17)})()"}, {"n": "c", "js": "(()=>{const F=window.__FAM;F.lamp.value.setRGB(4.2,2.8,1.65);F.edge.value.setRGB(0.1,0.125,0.17)})()"}]}, {"film": "endA", "t": [21, 28, 38], "sets": [{"n": "0", "js": "(()=>{const F=window.__FAM;F.lamp.value.setRGB(0,0,0);F.edge.value.setRGB(0,0,0)})()"}, {"n": "b", "js": "(()=>{const F=window.__FAM;F.lamp.value.setRGB(2.6,1.72,1.02);F.edge.value.setRGB(0.1,0.125,0.17)})()"}]}, {"film": "endB", "t": [4, 12, 20, 24, 28, 33, 40], "sets": [{"n": "0", "js": "(()=>{const F=window.__FAM;F.lamp.value.setRGB(0,0,0);F.edge.value.setRGB(0,0,0)})()"}, {"n": "b", "js": "(()=>{const F=window.__FAM;F.lamp.value.setRGB(2.6,1.72,1.02);F.edge.value.setRGB(0.1,0.125,0.17)})()"}]}, {"film": "trance", "t": [2, 5, 10, 15], "sets": [{"n": "0", "js": "(()=>{const F=window.__FAM;F.lamp.value.setRGB(0,0,0);F.edge.value.setRGB(0,0,0)})()"}, {"n": "b", "js": "(()=>{const F=window.__FAM;F.lamp.value.setRGB(2.6,1.72,1.02);F.edge.value.setRGB(0.1,0.125,0.17)})()"}]}]
+\ No newline at end of file
+diff --git a/farm-with/j-e5c1.json b/farm-with/j-e5c1.json
+new file mode 100644
+--- /dev/null
++++ b/farm-with/j-e5c1.json
+@@ -0,0 +1,1 @@
++[{"film": "keepsake", "t": [4, 5.4, 6, 8, 10], "sets": [{"n": "0", "js": "(()=>{const D=window.__KD;Object.assign(D.K,{cloth: 1, plate: 1, packet: 1, candle: 1, glow: 1, pool: 1});if(D.on())D.again()})()"}, {"n": "a", "js": "(()=>{const D=window.__KD;Object.assign(D.K,{cloth: 0.36, plate: 0.42, packet: 0.66, candle: 0.55, glow: 0.42, pool: 0.75});if(D.on())D.again()})()"}, {"n": "b", "js": "(()=>{const D=window.__KD;Object.assign(D.K,{cloth: 0.5, plate: 0.58, packet: 0.8, candle: 0.7, glow: 0.55, pool: 0.8});if(D.on())D.again()})()"}]}, {"film": "keepsake", "t": [12, 15], "sets": [{"n": "a", "js": "(()=>{const D=window.__KD;Object.assign(D.K,{cloth: 0.36, plate: 0.42, packet: 0.66, candle: 0.55, glow: 0.42, pool: 0.75});if(D.on())D.again()})()"}]}]
+\ No newline at end of file
+diff --git a/farm-with/j-e5c2.json b/farm-with/j-e5c2.json
+new file mode 100644
+--- /dev/null
++++ b/farm-with/j-e5c2.json
+@@ -0,0 +1,1 @@
++[{"film": "endA", "t": [5, 7, 10, 13, 17, 20, 22, 25, 28, 30]}, {"film": "endB", "t": [12, 15, 17, 21, 25, 27, 29]}]
+\ No newline at end of file
+diff --git a/farm-with/j-e5c3.json b/farm-with/j-e5c3.json
+new file mode 100644
+--- /dev/null
++++ b/farm-with/j-e5c3.json
+@@ -0,0 +1,1 @@
++[{"film": "lift", "t": [1, 3, 4.6, 5.3, 6.5, 7.6, 8.5, 9.5, 11, 13, 14.5, 16, 17.5, 18.8]}, {"film": "endB", "t": [44, 47, 51]}, {"film": "endC", "t": [55, 58, 60, 62, 63.5]}]
+\ No newline at end of file
+diff --git a/farm-with/j-e4c1.json b/farm-with/j-e4c1.json
+new file mode 100644
+--- /dev/null
++++ b/farm-with/j-e4c1.json
+@@ -0,0 +1,1 @@
++[{"film": "intro", "t": [53, 55, 57, 59.5]}, {"film": "endA", "t": [60]}, {"film": "endB", "t": [62.5, 63.5, 66, 72]}, {"film": "endC", "t": [36]}]
+\ No newline at end of file
