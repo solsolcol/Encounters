@@ -1,0 +1,38 @@
+{
+ "id": "24210243-PLANC4",
+ "by": "PLAN-C4",
+ "commit": "8c244a8ec3e8ee19ad493de2aa913a7ecb306d0c",
+ "jobs": [
+  {
+   "name": "frames a",
+   "run": "node farm-with/frames.mjs e3c5",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "frames b",
+   "run": "node farm-with/frames.mjs e3c4 e3c2",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "frames c",
+   "run": "node farm-with/frames.mjs e3c3 e3c1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "frames d",
+   "run": "node farm-with/frames.mjs e2c5 e2c4 e2c3 e2c2 e2c1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "frames e",
+   "run": "node farm-with/frames.mjs ch5 ch4 ch3 ch2 ch1",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "24210243-PLANC4.patch"
+}
