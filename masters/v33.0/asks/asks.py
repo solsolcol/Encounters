@@ -4,7 +4,7 @@
 # Writes docs/V33.0-E5C5-ASKS.md, and the page he opens on his phone.
 import re, sys, json, html
 R = '/home/user/Encounters/'
-NOW = '191'
+NOW = '194'
 A = {
  10: [('The street built in code, no flat picture', 'live', '122 on; its buildings themselves: R156')],
  11: [('The shops\' insides sharp', 'live', 'redrawn at twice the size; too bright on the street, brought down with 168')],
@@ -235,7 +235,7 @@ A = {
  229: [('Can the rented machine have more cores and memory', 'said', 'yes, when renting, not on a machine that runs. Memory is not needed (30 of 902 GB used); cores are what runs out first (10 to 17 of 20 busy)')],
  230: [("Say what happened to the corridor's light", 'live', ''), ('Mend what is wrong with it', 'live', '')],
  231: [('Say why the visions are black and white', 'live', ''), ('The visions in colour, told from the real corridor by a cold, wrong light', 'live', '')],
- 232: [('Say what is still not done', 'doing', ''), ('Speed it up, split the work wider', 'doing', '')],
+ 232: [('Say what is still not done', 'live', ''), ('Speed it up, split the work wider', 'doing', '')],
  233: [('No check, picture or model made less for speed', 'rule', '')],
 }
 LEFT = [("The bodies moving with their voices, from the same recorded people as the faces", "being made now", 'open'),
