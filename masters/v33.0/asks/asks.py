@@ -210,6 +210,7 @@ A = {
  204: [('No more asking for permission: the work is simply done', 'rule', '')],
  205: [("The app's own permission prompts: how to switch them off told; as few calls that raise one as can be", 'open', '')],
  206: [("What the research came to, what new method is used, and it in the game: a real actor's recorded face on every line", 'open', '')],
+ 207: [("Cheryl's walk: no limp, an ordinary pace", 'open', ''), ('Where she says to hurry, she hurries', 'open', '')],
 }
 LEFT = [("Moving faces in the other chapters", "paused at your word until the finale’s are right (build 175 is live for you to look at). Darren nearly ready; Ryan and Auntie Lily have their new heads; Desmond is held up by his glasses; nobody else begun", 'open'),
         ("The whole night played right through by real taps, to endings B, C and D", "ending A done; the other three are being played now", 'open'),
