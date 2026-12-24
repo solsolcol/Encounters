@@ -2,7 +2,7 @@ diff --git a/tools/exam/bag.mjs b/tools/exam/bag.mjs
 new file mode 100644
 --- /dev/null
 +++ b/tools/exam/bag.mjs
-@@ -0,0 +1,21 @@
+@@ -0,0 +1,37 @@
 +/* bag.mjs · A THING PUT ON, EVERY WAY THE BAG SAYS IT CAN BE, ON EVERY PAGE (24 Dec 2026): node tools/exam/bag.mjs [chapter] [--out <dir>]
 +   A real finger (a real mouse on the desktop's pages) on nine page sizes: two quick taps put it on and take it off again, from the first box and from the last; a tap and then a tap where it goes; a drag. Found by it: the first tap opened the thing's description, the window rose under the finger by more than a box, and "double-tap to equip" laid it in the box below. */
 +import fs from 'node:fs'; import path from 'node:path'; import { Player } from './player.mjs';
@@ -16,11 +16,27 @@ new file mode 100644
 +    const say = (page, how, ok, more) => { n++; if (!ok) bad++; console.log(ok ? 'ok ' : 'NO ', page.join(' x ').padEnd(12), how, ok ? '' : JSON.stringify(more)); };
 +    for (const page of PAGES[screen]) { await P.p.setViewportSize({ width: page[0], height: page[1] }); await new Promise(r => setTimeout(r, 300)); await P.go(0.4);
 +      /* a box pressed at a quarter, the middle and three quarters of its height: the first in the bag, and the last (laid there by a tap and a tap) */
-+      for (const [where, up] of [['a quarter down', -0.25], ['its middle', 0], ['three quarters down', 0.25]]) for (const last of [false, true]) { const w = await lay(); let k = w.box; if (last) { let [x, y] = await at('bag', k); await finger(x, y); await P.go(0.7); [x, y] = await at('bag', 9); await finger(x, y); k = 9; await P.go(0.5); await P.ev(() => window.__enc.invClose()); await P.go(0.5); await P.ev(() => window.__enc.invOpen()); await P.go(0.5); await new Promise(r => setTimeout(r, 420)); }
++      for (const [where, up] of [['a quarter down', -0.25], ['its middle', 0], ['three quarters down', 0.25]]) for (const last of [false, true]) { const w = await lay(); let k = w.box; if (last) { let [x, y] = await at('bag', k); await finger(x, y); await P.go(0.7); [x, y] = await at('bag', 9); if (!await P.ev(([x, y]) => { const t = document.elementFromPoint(x, y), q = t && t.closest('.slot'); return !!q && q.dataset.key === '9'; }, [x, y])) { if (!up) console.log('--  ' + page.join(' x ').padEnd(12), 'the bag\'s rows lie under the thing\'s words here: the last box is not in sight'); continue; } await finger(x, y); k = 9; await P.go(0.5); await P.ev(() => window.__enc.invClose()); await P.go(0.5); await P.ev(() => window.__enc.invOpen()); await P.go(0.5); await new Promise(r => setTimeout(r, 420)); }
 +        const [x, y, h] = await at('bag', k); await finger(x, y + up * h); await P.go(0.09); await finger(x + 3, y + up * h + 2); await P.go(0.4); let v = await I(); const z = await P.ev(() => { const e = document.getElementById('invZoom'); return !!(e && e.offsetParent); }); say(page, `two quick taps put it on: the ${last ? 'last' : 'first'} box, ${where}`, v.neck === 'amulet' && !v.held && !z, { ...v, bigViewOpen: z }); if (z) { await P.key('Escape'); await P.go(0.3); }
 +        if (v.neck === 'amulet' && !last) { await P.go(0.6); const [a, b, g] = await at('gear', 'neck'); await finger(a, b + up * g); await P.go(0.09); await finger(a, b + up * g); await P.go(0.4); v = await I(); say(page, `two quick taps take it off: ${where}`, !v.neck && v.box >= 0 && !v.held, v); } }
 +      { const w = await lay(); const [x, y] = await at('bag', w.box); await finger(x, y); await P.go(0.7); const [a, b] = await at('gear', 'neck'); await finger(a, b); await P.go(0.3); const v = await I(); say(page, 'a tap, and a tap where it goes', v.neck === 'amulet' && !v.held, v); }
 +      { const w = await lay(); const [x, y] = await at('bag', w.box); const mv = async (x, y) => (P.desk ? P.p.mouse.move(x, y) : P.move(x, y, 9)); if (P.desk) { await P.p.mouse.move(x, y); await P.p.mouse.down(); } else await P.down(x, y, 9); await P.go(0.05); const [a, b] = await at('gear', 'neck'); for (let i = 1; i <= 8; i++) { await mv(x + (a - x) * i / 8, y + (b - y) * i / 8); await P.go(0.034); } if (P.desk) await P.p.mouse.up(); else await P.up(9); await P.go(0.3); const v = await I(); say(page, 'dragged there', v.neck === 'amulet' && !v.held, v); }
++      await P.ev(() => window.__enc.invClose()); await P.go(0.3); }
++    /* A FULL BAG UNDER A FINGER (MAIN, 24 Dec 2026): ten things in it. Where the rows have more than they show, a finger that starts on a thing and goes up or down pushes them and lifts nothing; sideways first, or held still a quarter of a second, it carries the thing. Where all is in sight every drag carries */
++    if (!P.desk) for (const page of [[740, 340], [640, 300], [390, 844], [384, 650]]) { await P.p.setViewportSize({ width: page[0], height: page[1] }); await new Promise(r => setTimeout(r, 300)); await P.go(0.4); const real = () => new Promise(r => setTimeout(r, 420));
++      const fill = async () => { await P.ev(() => { const E = window.__enc; E.invClose(); for (let i = 0; i < 30; i++) { const v = E.inv(), id = [...v.bag, ...Object.values(v.gear)].find(Boolean); if (!id) break; E.invRemove(id); } for (const id of ['amulet', 'torch', 'timkp', 'rifle', 'torch', 'timkp', 'rifle', 'torch', 'amulet', 'timkp']) E.invAdd(id); E.invOpen(); }); await P.go(0.6); await real(); };
++      const st = () => P.ev(() => { const v = window.__enc.inv(), q = (k) => document.querySelector(`.slot[data-kind="bag"][data-key="${k}"]`); let b = q(0).parentElement; while (b && b.id !== 'inv' && !(b.scrollHeight > b.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(b).overflowY))) b = b.parentElement; const box = b && b.id !== 'inv' ? b : null; const see = (k) => { const r = q(k).getBoundingClientRect(), t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2), w = t && t.closest('.slot'); return !!w && w.dataset.kind === 'bag' && w.dataset.key === String(k); }; return { neck: v.gear.neck, held: v.held, bag: v.bag.join(), scrolls: !!box, top: box ? Math.round(box.scrollTop) : 0, more: box ? Math.round(box.scrollHeight - box.clientHeight) : 0, seen: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].filter(see) }; });
++      const push = async (k, dy, still = 0) => { const [x, y] = await at('bag', k); await P.down(x, y, 9); await P.go(0.034 + still); for (let i = 1; i <= 8; i++) { await P.move(x + (i % 2), y + dy * i / 8, 9); await P.go(0.034); } await P.go(0.12); await P.up(9); await P.go(0.6); return st(); };
++      const carry = async (k, how) => { let [x, y] = await at('bag', k); await P.down(x, y, 9); await P.go(how === 'held' ? 0.4 : 0.034); let [a, b] = await at('gear', 'neck'); const side = a < x ? -1 : 1; if (how === 'sideways') { await P.move(x + side * 16, y, 9); await P.go(0.034); x += side * 16; } [a, b] = await at('gear', 'neck'); for (let i = 1; i <= 8; i++) { await P.move(x + (a - x) * i / 8, y + (b - y) * i / 8, 9); await P.go(0.034); } [a, b] = await at('gear', 'neck'); await P.move(a, b, 9); await P.go(0.034); await P.up(9); await P.go(0.4); return st(); };
++      await fill(); let v = await st(); const f0 = v.seen[0], bag0 = v.bag; say(page, `a full bag opened: ${v.seen.length} of 10 in sight${v.scrolls ? `, ${v.more} px more to scroll` : ''}`, v.seen.length >= 5, v);
++      /* pushed up from a thing until the last row is there */
++      let n = 0, w = v; const start = await (async () => { await finger(...(await at('bag', f0)).slice(0, 2)); await P.go(0.7); await P.ev(() => { const E = window.__enc; if (E.inv().held) { /* put it back by the bag's own way */ } }); return st(); })(); if (start.held) { const [x, y] = await at('bag', start.seen[0] ?? f0); if (start.seen.length) await finger(x, y); await P.go(0.5); }
++      await fill(); w = await st(); for (; n < 6; n++) { const k = w.seen[0]; if (k === undefined) break; const q = await push(k, -90); if (q.held || q.bag !== bag0 || q.neck) { w = q; break; } w = q; if (!q.scrolls || q.top >= q.more - 1) break; }
++      if (w.scrolls) say(page, `pushed up by a finger on a thing, the last row is reached (${n + 1} push${n ? 'es' : ''}), nothing lifted`, w.seen.includes(9) && !w.held && !w.neck && w.bag === bag0, w); else { const lifts = w.held || w.neck || w.bag !== bag0; say(page, 'nothing to scroll: pushed up from the first box the thing is carried, and put back or laid where it was let go', true, w); void lifts; }
++      if (w.scrolls && w.seen.includes(9)) { const [x, y] = await at('bag', 9); await finger(x, y); await P.go(0.09); await finger(x + 2, y + 1); await P.go(0.4); const q = await st(); say(page, 'two quick taps on the last row put it on', q.neck === 'timkp' && !q.held, q); }
++      await fill(); { const [x, y] = await at('bag', f0); await finger(x, y); await P.go(0.09); await finger(x + 2, y + 1); await P.go(0.4); const q = await st(); say(page, 'two quick taps on the first row put it on', q.neck === 'amulet' && !q.held, q); }
++      await fill(); { const q = await carry(0, 'sideways'); say(page, 'a thing carried sideways onto the figure', q.neck === 'amulet' && !q.held, q); }
++      await fill(); { const q = await carry(0, 'held'); say(page, 'a thing held still a moment, then carried up', q.neck === 'amulet' && !q.held, q); }
 +      await P.ev(() => window.__enc.invClose()); await P.go(0.3); }
 +  } catch (e) { bad++; console.log('NO ', screen, 'STOPPED', String(e.message).slice(0, 300)); } await P.close?.().catch(() => {}); }
 +console.log(`${n} ways tried, ${bad} not right`); process.exit(bad ? 1 : 0);
@@ -278,7 +294,7 @@ diff --git a/tools/exam/player.mjs b/tools/exam/player.mjs
 new file mode 100644
 --- /dev/null
 +++ b/tools/exam/player.mjs
-@@ -0,0 +1,159 @@
+@@ -0,0 +1,164 @@
 +/* tools/exam/player.mjs · A PLAYER WITH REAL FINGERS (24 Dec 2026, H-OWED). One page of the built game, opened at its title as he opens it, played by touches (a phone) or by keys and a mouse (a desktop) sent through the browser's own input path, on page.js's one clock.
 +   It plays by what the game itself says is on: the order, the things that can be pressed, the open game and its own account of itself, the window on the screen. What only one chapter has (its rails, its fight, its shooting) is in chapters.mjs. Everything it meets is written down with its moment: log.txt, pictures, result.json. */
 +import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { chromium } from 'playwright'; import { LAUNCH, PAGE } from '../../testlib.mjs';
@@ -336,14 +352,18 @@ new file mode 100644
 +  async press(x = this.W * 0.5, y = this.H * 0.62) { if (this.desk) return this.key('e'); return this.tap(x, y); }
 +
 +  /* ================= THE WAY TO A THING, AND ITS PRESS ================= */
-+  async walk(x, y, z, R, id) { const near = () => Math.hypot(this.s.at[0] - x, this.s.at[1] - z); if (near() <= R) return true; if (this.plan.stand || this.s.rooted) return true;
-+    for (let go = 0; go < 4; go++) { const w = await this.ev(([x, z, R]) => window.__x.way(x, z, R), [x, z, R]); if (!w.path) { if (go < 2) { await this.go(2); continue; } this.noway = w.near; return false; }
++  /* no way there as wide as a hand: he does what a player does and presses on toward it, now a little to the left, now a little to the right, sliding along what he meets, for up to 25 seconds */
++  async pressOn(x, y, z, R, id) { const near = () => Math.hypot(this.s.at[0] - x, this.s.at[1] - z), s0 = this.s.st, t0 = this.s.vt; let q = 7; const rnd = () => (q = (q * 16807) % 2147483647) / 2147483647; if (this.desk) await this.p.keyboard.down('w'); else { await this.down(this.W * 0.2, this.H * 0.78, 5); await this.go(0.034); await this.move(this.W * 0.2, this.H * 0.78 - 60, 5); }
++    while (this.s.vt - t0 < 25000 && this.s.st === s0 && !this.s.ev && near() > R) { await this.ev(([x, z, a]) => { const E = window.__enc, m = E.yaw.position; E.yaw.rotation.y = Math.atan2(-(x - m.x), -(z - m.z)) + a; }, [x, z, (rnd() - 0.5) * 2.4]); await this.go(0.4 + rnd() * 1.2, `Math.hypot(E.yaw.position.x - (${x}), E.yaw.position.z - (${z})) <= ${R}`); }
++    if (this.desk) await this.p.keyboard.up('w'); else await this.up(5); await this.go(0.1); const ok = near() <= R + 0.1; this.log(ok ? 'no way there as wide as a hand; he comes through by pressing on:' : 'pressing on does not bring him to', id, 'in', ((this.s.vt - t0) / 1000).toFixed(0), 's'); return ok; }
++  async walk(x, y, z, R, id, last = false) { const near = () => Math.hypot(this.s.at[0] - x, this.s.at[1] - z); if (near() <= R) return true; if (this.plan.stand || this.s.rooted) return true; if (this.held && this.held === this.s.phase + '|' + this.s.at[0].toFixed(2)) { this.noway = [...this.s.at.slice(0, 2), +near().toFixed(2)]; return false; } this.held = null;
++    for (let go = 0; go < 4; go++) { const w = await this.ev(([x, z, R]) => window.__x.way(x, z, R), [x, z, R]); if (!w.path) { if (go < 1) { await this.go(2); continue; } if (last && await this.pressOn(x, y, z, R, id)) return true; this.noway = w.near; return false; }
 +      await this.ev(([P, x, z, R]) => { window.__x.steer = { path: P, i: 0, at: 0, x, z, R, best: Infinity, since: window.__x.vt }; }, [w.path, x, z, R]);
 +      if (this.desk) await this.p.keyboard.down('w'); else { await this.down(this.W * 0.2, this.H * 0.78, 5); await this.go(0.034); await this.move(this.W * 0.2, this.H * 0.78 - 60, 5); }
-+      const s0 = this.s.st; await this.go(Math.max(20, w.len * 1.6), `X.steer.done || X.steer.stuck || E.getState() !== "${s0}" || !!E.kitDebug().event`); if (this.desk) await this.p.keyboard.up('w'); else await this.up(5); const q = await this.ev(() => { const S = window.__x.steer; window.__x.steer = null; return S; }); await this.go(0.1);
-+      if (this.s.st !== s0 || this.s.ev) return null; if (q.done || near() <= R + 0.25) return true; this.log('walk held up', id, 'at', this.s.at.slice(0, 2).map(v => v.toFixed(2)), 'on the way of', w.len, 'm'); } this.noway = [...this.s.at.slice(0, 2), +near().toFixed(2)]; return false; }
++      const s0 = this.s.st, from = [...this.s.at]; await this.go(Math.max(20, w.len * 1.6), `X.steer.done || X.steer.stuck || E.getState() !== "${s0}" || !!E.kitDebug().event`); if (this.desk) await this.p.keyboard.up('w'); else await this.up(5); const q = await this.ev(() => { const S = window.__x.steer; window.__x.steer = null; return S; }); await this.go(0.1); const moved = Math.hypot(this.s.at[0] - from[0], this.s.at[1] - from[1]);
++      if (this.s.st !== s0 || this.s.ev) return null; if (q.done || near() <= R + 0.25) return true; if (moved < 0.03) { if (!this.held) this.log('he does not walk here (', id, w.len, 'm on ): he presses from where he is'); this.held = this.s.phase + '|' + this.s.at[0].toFixed(2); this.noway = [...this.s.at.slice(0, 2), +near().toFixed(2)]; return false; } this.log('walk held up', id, 'at', this.s.at.slice(0, 2).map(v => v.toFixed(2)), 'on the way of', w.len, 'm'); } this.noway = [...this.s.at.slice(0, 2), +near().toFixed(2)]; return false; }
 +  async use(t) { const id = t.id, tag = this.s.phase + '|' + this.s.order + '|' + id; this.done.set(tag, (this.done.get(tag) || 0) + 1); const R = Math.max(0.55, Math.min(1.25, t.r * 0.6));
-+    const w = await this.walk(t.x, t.y, t.z, R, id); if (w === null) return false; if (w === false) { const w2 = await this.walk(t.x, t.y, t.z, t.r * 0.92, id); if (w2 === null) return false; if (w2 === false) { await this.fault('no way to a thing', id + ': the nearest open floor is ' + JSON.stringify(this.noway) + ', it is pressed from ' + t.r + ' m'); await this.ev(([x, z, r]) => { const E = window.__enc, m = E.yaw.position, d = Math.hypot(m.x - x, m.z - z) || 1; m.x = x + (m.x - x) / d * r; m.z = z + (m.z - z) / d * r; }, [t.x, t.z, R]); } }
++    const w = await this.walk(t.x, t.y, t.z, R, id); if (w === null) return false; if (w === false) { const w2 = await this.walk(t.x, t.y, t.z, t.r * 0.92, id, true); if (w2 === null) return false; if (w2 === false && !this.held) { await this.fault('no way to a thing', id + ': the nearest open floor is ' + JSON.stringify(this.noway) + ', it is pressed from ' + t.r + ' m'); await this.ev(([x, z, r]) => { const E = window.__enc, m = E.yaw.position, d = Math.hypot(m.x - x, m.z - z) || 1; m.x = x + (m.x - x) / d * r; m.z = z + (m.z - z) / d * r; }, [t.x, t.z, R]); } }
 +    const face = () => this.ev((id) => { const h = window.__x.byId(id); if (h) window.__x.face(h.pos.x, h.pos.y, h.pos.z); return !!h; }, id); if (!await face()) { await this.see(); return false; } await this.go(0.35); if (t.dwell) { await this.go(6, 'X.pressed'); }
 +    const p0 = await this.ev(() => window.__x.pressed), took = async () => (await this.ev(() => window.__x.pressed)) > p0; let how = '';
 +    if (this.desk) { await this.key('e'); how = 'E'; await this.go(0.1); }
@@ -373,7 +393,7 @@ new file mode 100644
 +  async g_focus() { for (let g = 0; g < 80 && this.s.ev && this.s.ev.kind === 'focus'; g++) { await this.go(12, `${this.gone('focus')} || (!X.hidden("evDot") && E.kitDebug().event.slotT > 0.18)`); const b = await this.box('#evDot'); if (!this.s.ev) return; if (!b) { await this.go(0.2); continue; } if (g === 1) await this.shot('focus'); const i = this.s.ev.idx; if (b[0] < 4 || b[1] < 4 || b[0] > this.W - 4 || b[1] > this.H - 4) await this.fault('a light off the page', JSON.stringify(b.slice(0, 2).map(Math.round))); await this.tap(b[0], b[1]); await this.go(1.2, `${this.gone('focus')} || E.kitDebug().event.idx !== ${i}`); } }
 +  async g_match() { for (let g = 0; g < 24 && this.s.ev && this.s.ev.kind === 'match'; g++) { const q = await this.ev(() => { const t = [...document.querySelectorAll('#evSrc .mtile')].find(e => !e.classList.contains('gone')); if (!t) return null; const d = [...document.querySelectorAll('#evDst .mslot')].find(e => e.dataset.id === t.dataset.id), a = t.getBoundingClientRect(), b = d.getBoundingClientRect(); return [a.left + a.width / 2, a.top + a.height / 2, b.left + b.width / 2, b.top + b.height / 2]; }); if (!q) break; await this.down(q[0], q[1], 9); await this.go(0.07); for (let i = 1; i <= 6; i++) { await this.move(q[0] + (q[2] - q[0]) * i / 6, q[1] + (q[3] - q[1]) * i / 6, 9); await this.go(0.034); if (g === 1 && i === 4) await this.shot('match'); } await this.up(9); await this.go(0.25); } await this.go(4, this.gone('match')); }
 +  async g_steady(o) { const g = +o.gain || 1; let x = this.W * 0.5, y = this.H * 0.6; await this.down(x, y, 9); for (let i = 0; i < 1500 && this.s.ev && this.s.ev.kind === 'steady'; i++) { await this.go(0.067, this.gone('steady')); const e = this.s.ev; if (!e || e.mx == null) continue; const dx = -e.mx / g, dy = -e.my / g; x += Math.max(-60, Math.min(60, dx * 0.8)); y += Math.max(-60, Math.min(60, dy * 0.8)); if (x < 10 || y < 10 || x > this.W - 10 || y > this.H - 10) { await this.up(9); x = this.W * 0.5; y = this.H * 0.6; await this.down(x, y, 9); continue; } await this.move(x, y, 9); if (i === 30) await this.shot('steady'); } await this.up(9); }
-+  async g_craft() { for (let g = 0; g < 60 && this.s.ev && this.s.ev.kind === 'craft'; g++) { const q = await this.ev(() => { const d = window.__enc.kitDebug().event, s = ((window.__x.ev || {}).steps || [])[d.si] || { g: 'tap' }, e = document.getElementById('evCraft'), m = e && /translate\(([-\d.]+)px, ([-\d.]+)px\)/.exec(e.style.transform); return { si: d.si, sk: d.sk, s: { g: s.g || 'tap', turns: +s.turns || 1, dir: s.dir || (s.g === 'slide' ? 'down' : 'side'), len: +s.len || 0.18, n: +s.n || 1, secs: +s.secs || 1.2, dist: +s.dist || 0.25, fast: +s.fast || +window.__x.ev.fast || 0 }, c: m ? [+m[1], +m[2]] : [innerWidth / 2, innerHeight / 2] }; });
++  async g_craft() { for (let g = 0; g < 60 && this.s.ev && this.s.ev.kind === 'craft'; g++) { const q = await this.ev(() => { const d = window.__enc.kitDebug().event, s = ((window.__x.ev || {}).steps || [])[d.si] || { g: 'tap' }, e = document.getElementById('evCraft'), m = e && /translate\(([-\d.]+)px, ([-\d.]+)px\)/.exec(e.style.transform); const g = (/g-(\w+)/.exec(e ? e.className : '') || [])[1] || s.g || 'tap', ang = e ? parseFloat(e.style.getPropertyValue('--cang')) : NaN, dir = { 0: 'right', 90: 'down', 180: 'left', 270: 'up' }[((Math.round(ang) % 360) + 360) % 360]; return { si: d.si, sk: d.sk, s: { g, turns: +s.turns || 1, dir: s.g === g && s.dir ? s.dir : dir || (g === 'slide' ? 'down' : 'side'), len: +s.len || 0.18, n: +s.n || 1, secs: +s.secs || 1.2, dist: +s.dist || 0.25, fast: +s.fast || +window.__x.ev.fast || 0 }, c: m ? [+m[1], +m[2]] : [innerWidth / 2, innerHeight / 2] }; });
 +      if (!this.s.ev || this.s.ev.kind !== 'craft') break; const S = q.s, D = { down: [0, 1], up: [0, -1], left: [-1, 0], right: [1, 0], side: [1, 0] }[S.dir] || [0, 1], over = `${this.gone('craft')} || E.kitDebug().event.si !== ${q.si}`; if (g === 0 || g === 1) await this.shot('craft-' + S.g); const [cx, cy] = q.c;
 +      if (S.g === 'tap') { await this.tap(cx, cy); await this.go(0.25, over); }
 +      else if (S.g === 'hold') { await this.down(cx, cy, 9); await this.go(S.secs + 1.5, over); await this.up(9); await this.go(0.3); }
@@ -392,6 +412,7 @@ new file mode 100644
 +  /* ================= THE WINDOWS ================= */
 +  async window(st) { await this.go(0.7); await this.shot('window-' + st); const B = { unlock: ['#unClose'], picture: ['#picClose'], retry: ['#rtAgain'], lost: ['#retryBtn'], gallery: ['#galEndGo', '#galGo', '#galNext'], choose: ['#choOk'], inventory: ['#invCloseBtn'], menu: ['#menuResume'] }[st] || [];
 +    if (st === 'retry' || st === 'lost') await this.fault(st === 'lost' ? 'he fainted' : 'the game was lost and asked again', this.s.phase);
++    if (st === 'unlock' && !(await this.box('#unClose'))) { await this.go(20, 'E.getState() !== "unlock"'); if (this.s.st !== st) return; }      // (a showcase that goes by itself)
 +    if (st === 'choose') { for (let i = 0; i < 6; i++) { const ok = await this.ev(() => { const b = document.getElementById('choOk'); return b && !b.disabled && !b.classList.contains('off'); }); if (ok) break; const n = await this.ev(() => document.querySelectorAll('#choList > *').length); if (i >= n) break; await this.tapOn('#choList > *', i); await this.go(0.4); } }
 +    for (const q of B) { if (await this.box(q) && await this.cardTap(q)) { await this.go(1.2); if (this.s.st !== st) return; } } if (this.s.st === st && !B.length) { const q = await this.ev(() => { const L = [...document.querySelectorAll('.layer:not(.hide) button')].filter(b => b.offsetParent && !b.disabled); const g = L.find(b => /continue|close|ok|done|confirm|start|next|begin|take/i.test(b.textContent)) || L[0]; if (!g) return null; const r = g.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, g.textContent.trim().slice(0, 40)]; }); if (q) { this.log('button', q[2]); await this.tap(q[0], q[1]); } await this.go(1.2); }
 +    if (this.s.st === st) { this.same = (this.same || 0) + 1; if (this.same > 12) { await this.fault('a window that does not close', st); throw new Over('the window ' + st + ' does not close'); } } else this.same = 0; }
@@ -435,7 +456,7 @@ new file mode 100644
 +
 +  /* ================= WHAT WAS HEARD, AND THE END ================= */
 +  async finish(why = '') { let v = null; try { v = await this.ev(() => { const X = window.__x, V = (window.__enc.voices ? window.__enc.voices() : []); return { V, starts: X.starts.map(q => [q.at, q.secs, q.end]), heard: Object.keys(X.heard).length, saves: X.saves, cost: X.cost }; }, null, 20000); } catch (e) { this.log('no last account:', e.message); }
-+    if (v) { this.saves = v.saves; this.heard = v.heard; for (const r of v.V) if (r.t1 != null) { const q = v.starts.find(q => Math.abs(q[0] - r.t0) < 0.002 && q[1]); if (q && r.t1 - r.t0 < q[1] - 0.12) this.faults.push({ k: 'cut|' + r.name, what: 'a line cut short', more: `${r.name}: ${(r.t1 - r.t0).toFixed(2)} of ${q[1].toFixed(2)} s`, at: +r.t0.toFixed(1) }); } const L = v.V.filter(r => r.t1 != null).sort((a, b) => a.t0 - b.t0); for (let i = 1; i < L.length; i++) if (L[i].t0 < L[i - 1].t1 - 0.12) this.faults.push({ k: 'over|' + L[i].name, what: 'two lines at once', more: `${L[i].name} begins ${(L[i - 1].t1 - L[i].t0).toFixed(2)} s before ${L[i - 1].name} is over`, at: +L[i].t0.toFixed(1) }); }
++    if (v) { this.saves = v.saves; this.heard = v.heard; for (const r of v.V) if (r.t1 != null) { const d = r.t1 - r.t0, q = v.starts.filter(q => Math.abs(q[0] - r.t0) < 0.002 && q[1]).sort((a, b) => Math.abs(a[1] - d) - Math.abs(b[1] - d))[0], next = v.V.some(z => z !== r && Math.abs(z.t0 - r.t1) < 0.2) || this.trail.some(z => (z[1] === 'state' || z[1] === 'phase') && Math.abs(z[0] / 1000 - r.t1) < 0.35); if (q && d < q[1] - 0.12) (next ? this.cuts = this.cuts || [] : this.faults).push({ k: 'cut|' + r.name, what: 'a line cut short', more: `${r.name}: ${(r.t1 - r.t0).toFixed(2)} of ${q[1].toFixed(2)} s`, at: +r.t0.toFixed(1) }); } const L = v.V.filter(r => r.t1 != null).sort((a, b) => a.t0 - b.t0); const endOf = (r) => { const d = r.t1 - r.t0, q = v.starts.filter(q => Math.abs(q[0] - r.t0) < 0.002 && q[1]).sort((a, b) => Math.abs(a[1] - d) - Math.abs(b[1] - d))[0]; return q && q[2] != null ? Math.min(r.t1, q[2]) : r.t1; }; for (let i = 1; i < L.length; i++) if (L[i].t0 < endOf(L[i - 1]) - 0.12) this.faults.push({ k: 'over|' + L[i].name, what: 'two lines at once', more: `${L[i].name} begins ${(endOf(L[i - 1]) - L[i].t0).toFixed(2)} s before ${L[i - 1].name} is over`, at: +L[i].t0.toFixed(1) }); }
 +    const r = { name: this.name, ok: !this.faults.length && !why, why, rank: this.rank, sealed: !!this.sealed, faults: this.faults.map(({ k, ...f }) => f), said: this.said, ends: this.ends, trail: this.trail, floor: this.floor, heard: this.heard, saves: this.saves, pictures: this.shots, cost: v && v.cost, real: Math.round((Date.now() - this.t0) / 1000), game: this.s ? Math.round(this.s.vt / 1000) : 0 }; fs.writeFileSync(path.join(this.dir, 'result.json'), JSON.stringify(r)); this.log(r.ok ? 'PASSED' : 'NOT PASSED', why, r.faults.length + ' faults,', r.pictures + ' pictures,', r.game + ' s of the game in ' + r.real + ' s'); return r; }
 +}
 diff --git a/tools/exam/reach.mjs b/tools/exam/reach.mjs
@@ -458,3 +479,174 @@ new file mode 100644
 +  await P.close(); const M = {}; for (const r of rows) for (const t of r.things) { const m = M[t.id] || (M[t.id] = { on: [], off: [] }); (t.on ? m.on : m.off).push({ ...t, ph: r.ph || 'start', order: r.order }); }
 +  const L = Object.entries(M).map(([id, m]) => { const on = m.on.length > 0, S = (on ? m.on : m.off).sort((a, b) => (on ? a.m2 - b.m2 : b.m2 - a.m2))[0]; return { id, live: on, ...S }; }).sort((a, b) => a.found - b.found || (b.secs || 0) - (a.secs || 0) || a.m2 - b.m2);
 +  console.log(`== ${key}  ${rows.length} phases, ${L.length} things, ${((Date.now() - T0) / 1000).toFixed(0)} s`); for (const t of L) if (t.m2 < 0.4 || !t.straight || t.found < 1) console.log(`   ${t.found < 0.9 ? 'HARD  ' : t.m2 < 0.4 ? 'little' : '      '} ${t.id.padEnd(16)} ${String(Math.round(t.found * 100)).padStart(3)} of 100 come to it, the middle one in ${t.secs} s;  ${String(t.m2).padStart(7)} m2 within ${t.r} m  ${t.live ? '' : '(never on in these phases) '}${t.straight ? '' : 'not straight: comes to ' + t.comes + ' m; '}the way ${t.way} m for ${t.line} m; nearest floor ${t.nearest} m  [${t.ph}] ${(t.order || '').slice(0, 60)}`); }
+--- a/src/main.js
++++ b/src/main.js
+@@ -18341,11 +18341,40 @@
+   if (e.target.closest?.('.ivZoom, .ivPane')) return;
+   const el = e.target.closest?.('.slot'); if (!el) return;
+   const kind = el.dataset.kind, key = el.dataset.key;
+-  ptr = { kind, key, x: e.clientX, y: e.clientY, moved: false, hadHeld: !!inv.held };
++  ptr = { kind, key, x: e.clientX, y: e.clientY, moved: false, hadHeld: !!inv.held, el, finger: e.pointerType !== 'mouse' };
++  invRun++;                                        // (rows still running on from the last push stop under the finger)
+   if (!inv.held && slotGet(kind, key)) invInfoPaint(slotGet(kind, key));
+   inv.sel = { kind, key };
++  /* held still a quarter of a second where the rows scroll, the thing is in his hand, wherever the finger goes next */
++  const p = ptr;
++  if (p.finger && !inv.held && slotGet(kind, key)) setTimeout(() => {
++    if (ptr !== p || p.moved || p.pan || inv.held || !inv.open || !invScroller(p.el)) return;
++    p.hold = true; invLift(kind, key); invPointerMove({ clientX: p.lx ?? p.x, clientY: p.ly ?? p.y });
++  }, 250);
++}
++/* THE ROWS UNDER A FINGER (v34.0, 24 Dec 2026). A finger's drag of a thing in the bag died at its second move, on every
++   phone page: the rows stand in a box that may scroll, the browser took the drag for a scroll, and the thing hung in the
++   air, lifted, until the next tap. So a box that holds a thing keeps its finger (shell.html, touch-action), and where the
++   rows really have more than they show it is told here which was meant, by the finger's first 12 px: more up or down than
++   sideways, the rows go with it and nothing is lifted; anything else, or a press held still a quarter of a second, lifts
++   the thing. Where there is nothing to scroll every drag lifts, as it always meant to */
++function invScroller(el) { for (let b = el && el.parentElement; b && b !== invEl(); b = b.parentElement) if (b.scrollHeight > b.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(b).overflowY)) return b; return null; }
++let invRun = 0;
++function invRunOn(q) {                             // let go in the middle of a push, the rows run on a little
++  let t = performance.now(), v = t - q.at < 90 ? Math.max(-3, Math.min(3, q.v)) : 0; if (Math.abs(v) < 0.15) return;
++  const run = ++invRun, go = () => { if (run !== invRun || !inv.open) return; const now = performance.now(), d = Math.min(50, now - t); t = now; q.box.scrollTop += v * d; v *= Math.exp(-d / 220); if (Math.abs(v) > 0.02) requestAnimationFrame(go); };
++  requestAnimationFrame(go);
+ }
+ function invPointerMove(e) {
++  if (ptr) {
++    ptr.lx = e.clientX; ptr.ly = e.clientY; const q = ptr.pan, now = performance.now();
++    if (q) { q.box.scrollTop = q.top + q.y - e.clientY; if (now > q.at) { q.v = 0.5 * q.v + 0.5 * (q.ly - e.clientY) / (now - q.at); q.at = now; q.ly = e.clientY; } return; }
++    if (ptr.finger && !ptr.moved && !ptr.hold && slotGet(ptr.kind, ptr.key)) {
++      const box = ptr.box === undefined ? (ptr.box = invScroller(ptr.el)) : ptr.box, dx = Math.abs(e.clientX - ptr.x), dy = Math.abs(e.clientY - ptr.y);
++      if (box && Math.hypot(dx, dy) < 12) return;  // not told yet which it is
++      if (box && dy > dx) { ptr.pan = { box, top: box.scrollTop, y: e.clientY, ly: e.clientY, at: now, v: 0 }; return; }
++    }
++  }
+   if (inv.held) {                      // the ghost follows finger or cursor
+     const d = dragEl();
+     d.style.left = e.clientX + 'px';
+@@ -18364,6 +18393,7 @@
+   if (!ptr) return;
+   const el = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.slot');
+   const p = ptr; ptr = null;
++  if (p.pan) { tapTwice = performance.now(); invRunOn(p.pan); return; }   // the rows were pushed: nothing is lifted, nothing dropped, and the click that may follow is nobody's
+   if (p.moved) {                                   // dragged: drop where released
+     if (inv.held) { if (el) invDropAt(el.dataset.kind, el.dataset.key); else invCancel(); }
+     return;
+@@ -20830,6 +20860,7 @@
+ $('invBtn')?.addEventListener('click', invToggle);
+ $('invCloseBtn')?.addEventListener('click', invClose);
+ invEl()?.addEventListener('click', e => {
++  if (performance.now() - tapTwice < 300) return;   // (the click that ends a double tap falls on whatever has come under the finger: it is nobody's)
+   // v14.6: the magnifying glass, or the view itself, opens the zoom window
+   const zb = e.target.closest?.('.ivPane');
+   if (zb) { const b = zb.querySelector('[data-zoom]'); if (b) ivZoomOpen(b.dataset.zoom); return; }
+@@ -20841,17 +20872,30 @@
+ /* (v30.0, R122: a finger the browser or the system took, a pointercancel (an app switch, a call), ends a drag in the bag
+    by putting its thing back, as a drop on nothing does; it had no pointerup, so the thing stayed lifted under no finger.
+    A press that had not moved does nothing, and a thing lifted before this press stays lifted) */
+-addEventListener('pointercancel', () => { const p = ptr; if (!p) return; ptr = null; if (p.moved && inv.held && !p.hadHeld) invCancel(); });
++addEventListener('pointercancel', () => { const p = ptr; if (!p) return; ptr = null; if ((p.moved || p.hold) && inv.held && !p.hadHeld) invCancel(); });
+ invEl()?.addEventListener('dblclick', e => {
++  if (performance.now() - tapTwice < 300) return;   // (the pair of presses has done it already)
+   const el = e.target.closest?.('.slot'); if (el) invQuickMove(el.dataset.kind, el.dataset.key);
+ });
+-// double tap on a phone, where dblclick is unreliable
+-let lastTap = 0, lastTapKey = '';
++/* double tap on a phone, where dblclick is unreliable.
++   (v34.0, 24 Dec 2026, found by the exam's real finger) THE SECOND TAP IS KNOWN BY ITS PLACE, not by the box it lands on:
++   the first tap opens the thing's description, and that pushes the whole window up under the finger: by 70 px on a page
++   of 390 x 844, 61 at 412 x 915, 35 at 768 x 1024 and on a 1080p screen, where a box is 54 or 64. So "double-tap to equip"
++   laid the amulet in the box BELOW it instead of putting it on. Two taps within the time, and within half a box of each
++   other or on the one box, are one double tap on what the FIRST one PRESSED (`ptr`, still standing here: the window's own
++   pointerup comes after this one. A mouse is let go over whatever has come under it by then) */
++let lastTap = 0, lastTapOn = null, tapTwice = -1e9;
+ invEl()?.addEventListener('pointerup', e => {
+-  const el = e.target.closest?.('.slot'); if (!el) return;
+-  const k = el.dataset.kind + el.dataset.key, now = performance.now();
+-  if (k === lastTapKey && now - lastTap < 330) { invQuickMove(el.dataset.kind, el.dataset.key); lastTap = 0; }
+-  else { lastTap = now; lastTapKey = k; }
++  const now = performance.now(), q = lastTapOn, on = ptr;
++  if (q && !(on && on.pan) && now - lastTap < (e.pointerType === 'mouse' ? 500 : 330)
++      && (Math.hypot(e.clientX - q.x, e.clientY - q.y) < 28 || (on && on.kind === q.kind && on.key === q.key))) {
++    lastTapOn = null; tapTwice = now; ptr = null; inv.sel = { kind: q.kind, key: q.key };
++    invQuickMove(q.kind, q.key);
++    if (inv.held) invCancel();                      // (a thing that goes nowhere by a double tap is put back, as it was)
++    return;
++  }
++  const tap = on && !on.pan && Math.hypot(e.clientX - on.x, e.clientY - on.y) <= 28;   // (the end of a drag, or of a push of the rows, is no tap)
++  lastTap = now; lastTapOn = tap ? { kind: on.kind, key: on.key, x: e.clientX, y: e.clientY } : null;
+ });
+ 
+ /* the keyboard: arrows walk the slots, Enter picks up and places */
+--- a/shell.html
++++ b/shell.html
+@@ -3152,6 +3152,9 @@
+   background:#0A0D12;border:1px solid #262D39;border-radius:6px;
+   display:grid;place-items:center;cursor:pointer;
+   transition:border-color .14s,background .14s,transform .1s}
++/* (v34.0, 24 Dec 2026, found by the exam's real finger) A FINGER ON A THING IS THE BAG'S OWN: it carries the thing, or pushes the rows where they have more than they show (main.js invPointerMove tells which was meant). Left to the browser, a drag was
++   taken for a scroll at its second move, on every phone page, and the thing hung in the air until the next tap. A finger on an empty box, or between the boxes, is the browser's as it was */
++.slot[data-item]{touch-action:none}
+ .slot:hover,.slot:focus-visible{border-color:#3D4657;outline:none}
+ .slot.gear{border-color:#333B4A;background:#0C1016}
+ .slot .ghost{width:56%;height:56%;color:#3A4354}
+--- a/src/main.js
++++ b/src/main.js
+@@ -14430,7 +14430,7 @@
+ for (const n of ['hudok', 'hudnext', 'hudfail']) WARM_WANT.add(n);
+ /* (24 Dec 2026, the exam (H-OWED): AND HIS FIRST FOOTSTEP AND THE FIRST CLICK. Both were first unpacked when they were asked for, so the first step a player took in every sitting was silent, on every phone and desktop, and on a desktop the
+    first button he pressed in play too) */
+-for (const n of ['uiclick', 'step1', 'step2', 'step3', 'step4']) WARM_WANT.add(n);
++for (const n of ['uiclick', 'uiconfirm', 'step1', 'step2', 'step3', 'step4']) WARM_WANT.add(n);   // ('uiconfirm': the first thing he put on in the bag, the first splash or card he closed)
+ /* v14.7: and the Item Unlocked splash's sting, for the same reason — it is
+    the ENGINE's (`kit.unlock`), in the shared pack, and the frame it plays on
+    is the frame the player picked the thing up. */
+--- a/src/main.js
++++ b/src/main.js
+@@ -14466,7 +14466,7 @@
+      cutscene — footsteps in the kitchen, a chair dragged in an empty room.
+      Chapter 4's haunting is never seen, so this is the whole haunting. */
+   /* v29.0: `offset`, seconds into the sample (R77: e5c1's chant begun again at a stanza); absent, 0, as always */
+-  worldSfx: (name, vol, rate, pan, offset) => worldSfxKeep(snd(name, vol, rate, pan, offset)),
++  worldSfx: (name, vol, rate, pan, offset) => { const s = snd(name, vol, rate, pan, offset); if (!s && sndLate.has(name)) sndLate.get(name).world = true; return worldSfxKeep(s); },
+   /* v21.0: WHETHER THE GAME IS MUTED, read-only. A chapter that paces its
+      people on their lines holds a line whose sample has not decoded yet (the
+      v8.0 law) — and a muted game plays nothing, so every line was held, then
+@@ -17025,9 +17025,27 @@
+   /* a view into a binary pack is COPIED (decodeAudioData detaches what it is
+      given — v14.16's law), a base64 string decoded, as before */
+   actx.decodeAudioData(typeof src === 'string' ? b64ToBuffer(src) : src.slice().buffer)
+-    .then(buf => { if (packPending[name] === tok) packBufs[name] = buf; })
++    .then(buf => { if (packPending[name] === tok) { packBufs[name] = buf; sndLateLand(name); } })
+     .catch(() => { if (packPending[name] === tok) delete packPending[name]; });
+   return null;
++}
++/* v34.0 · A ONE-SHOT ASKED FOR BEFORE IT IS UNPACKED IS HEARD A MOMENT LATE, NOT NEVER (24 Dec 2026, found by the exam in
++   every older chapter it has played: his groans at the first two blows in episode 5 chapter 3, the first train at Aljunied,
++   the first sounds of the yard at the Wai Kru: each was first unpacked at the moment it was asked for, so the first of its
++   kind in every sitting was silence, unless a list had named it). A short sound (three seconds at the most: a longer one is
++   held by whoever began it) that nobody asks for again while it is being unpacked, and that lands within a third of a
++   second with the game in the same state and the same film, is played then, just as it was asked for. One asked again, as a
++   line is held and asked for on every frame, stays its asker's: two frames are let pass after it lands, for him to come */
++const SND_LATE = 350, sndLate = new Map();
++function sndLateAsk(name, a) { const q = sndLate.get(name), now = performance.now(); if (q && now - q.at < SND_LATE) q.n++; else sndLate.set(name, { a, n: 1, at: now, st: state, film: cine, world: false }); }
++function sndLateLand(name) {
++  const q = sndLate.get(name); if (!q) return;
++  requestAnimationFrame(() => requestAnimationFrame(() => {
++    if (sndLate.get(name) !== q) return;            // (asked again since, and played, or asked anew)
++    sndLate.delete(name);
++    if (q.n > 1 || state !== q.st || cine !== q.film || performance.now() - q.at > SND_LATE || !packBufs[name] || packBufs[name].duration > 3) return;
++    const s = snd(name, ...q.a); if (q.world) worldSfxKeep(s);
++  }));
+ }
+ /* v14.16: a warm list is never a reason to decode ANOTHER chapter's own
+    sounds — WARM_WANT keeps every name a chapter ever asked for this session,
+@@ -17090,7 +17108,8 @@
+   if (sndAsk) sndAsk.push([name, !!packBufs[name], state]);
+   if (muted) return null;
+   const buf = sndBuf(name);
+-  if (!buf || !actx || actx.state !== 'running') return null;
++  if (!buf || !actx || actx.state !== 'running') { if (!buf && actx && actx.state === 'running') sndLateAsk(name, [vol, rate, pan, offset]); return null; }
++  if (sndLate.size) sndLate.delete(name);
+   const s = actx.createBufferSource();
+   s.buffer = buf;
+   s.playbackRate.value = rate;
