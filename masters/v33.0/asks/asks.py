@@ -202,6 +202,7 @@ A = {
  196: [('Faces and facial animation of real AAA quality: everything researched to make it possible', 'open', '')],
  197: [('Faces that really act, on properly built heads: not a 25 year old game', 'open', '')],
  198: [("Everything up to Until Dawn's standard, faces first", 'open', '')],
+ 199: [('What the level needs is found out by me, whole, without your having to say it', 'open', '')],
 }
 LEFT = [("Moving faces in the other chapters", "paused at your word until the finale’s are right (build 175 is live for you to look at). Darren nearly ready; Ryan and Auntie Lily have their new heads; Desmond is held up by his glasses; nobody else begun", 'open'),
         ("The whole night played right through by real taps, to endings B, C and D", "ending A done; the other three are being played now", 'open'),
