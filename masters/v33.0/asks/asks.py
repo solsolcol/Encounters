@@ -236,6 +236,7 @@ A = {
  230: [("Say what happened to the corridor's light", 'live', ''), ('Mend what is wrong with it', 'live', '')],
  231: [('Say why the visions are black and white', 'live', ''), ('The visions in colour, told from the real corridor by a cold, wrong light', 'live', '')],
  232: [('Say what is still not done', 'doing', ''), ('Speed it up, split the work wider', 'doing', '')],
+ 233: [('No check, picture or model made less for speed', 'rule', '')],
 }
 LEFT = [("The bodies moving with their voices, from the same recorded people as the faces", "being made now", 'open'),
         ("Real room light on the people in the taxi, the lift, rooms 1203 and 1205 and the morning; true reflections; a soft shadow on the floor under each of them", "being made now", 'open'),
