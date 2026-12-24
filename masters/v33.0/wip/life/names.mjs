@@ -1,3 +1,0 @@
-import { NodeIO } from '@gltf-transform/core'; import { ALL_EXTENSIONS } from '@gltf-transform/extensions'; import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
-await MeshoptDecoder.ready; const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder':MeshoptDecoder,'meshopt.encoder':MeshoptEncoder});
-for(const f of process.argv.slice(2)){ const d=await io.read('/home/user/Encounters/assets/'+f+'.glb'),r=d.getRoot(); const J=(r.listSkins()[0]||{listJoints:()=>[]}).listJoints().map(j=>j.getName()); console.log(f,J.length,J.filter(n=>!/Hand(Thumb|Index|Middle|Ring|Pinky)/.test(n)).join(' ').slice(0,330),'| takes:',r.listAnimations().map(a=>a.getName()).join(',').slice(0,240)); }

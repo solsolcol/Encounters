@@ -1,8 +1,0 @@
-import fs from 'node:fs'; import { NodeIO } from '@gltf-transform/core'; import { ALL_EXTENSIONS } from '@gltf-transform/extensions'; import { MeshoptDecoder } from 'meshoptimizer';
-await MeshoptDecoder.ready; const [,, f, out] = process.argv; const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder }); const d = await io.read(f); const man = {};
-const fl = (a) => { const n = a.getCount(), k = a.getElementSize(), o = new Float32Array(n * k), e = []; for (let i = 0; i < n; i++) { a.getElement(i, e); for (let j = 0; j < k; j++) o[i * k + j] = e[j]; } return o; };
-for (const n of d.getRoot().listNodes()) { const m = n.getMesh(); if (!m) continue; m.listPrimitives().forEach((p, i) => { const nm = n.getName().replace(/\W/g, '_') + (i || ''); const w = (k, a) => fs.writeFileSync(out + '/' + nm + '.' + k, Buffer.from(a.buffer, a.byteOffset, a.byteLength)); const M = n.getMatrix();
-  w('pos', fl(p.getAttribute('POSITION'))); w('nor', fl(p.getAttribute('NORMAL'))); w('ix', Uint32Array.from(p.getIndices().getArray())); const c = p.getAttribute('COLOR_0'); if (c) w('col', fl(c)); const u = p.getAttribute('TEXCOORD_0'); if (u) w('uv', fl(u));
-  const T = p.listTargets(); if (T.length) w('m', (() => { const a = T.map(t => fl(t.getAttribute('POSITION'))), o = new Float32Array(a.length * a[0].length); a.forEach((q, j) => o.set(q, j * q.length)); return o; })());
-  man[nm] = { v: p.getAttribute('POSITION').getCount(), t: p.getIndices().getCount() / 3, targets: (m.getExtras() || {}).targetNames || [], matrix: M, mat: p.getMaterial().getName() }; }); }
-fs.writeFileSync(out + '/man.json', JSON.stringify(man)); console.log(JSON.stringify(man).slice(0, 900));

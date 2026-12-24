@@ -1,2 +1,0 @@
-#!/bin/sh
-while :; do for k in 1 2 3; do exec 9>"/tmp/encounters-lab-slot-$k.lock"; if flock -n 9; then m=$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo); if [ "$m" -gt 1300 ]; then "$@" > /tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/ag/bridge/mini/log.txt 2>&1; echo EXIT $? >> /tmp/claude-0/-home-user-Encounters/7a676c15-af23-5057-b4f6-0a306516eed9/scratchpad/ag/bridge/mini/log.txt; exit; fi; fi; done; sleep 2; done
