@@ -2,7 +2,7 @@
 import sys,cv2,numpy as np
 out,w,per=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]); P=[]
 for q in sys.argv[4:]:
-    f,a,s,n=q.rsplit(':',3); c=cv2.VideoCapture(f); fps=c.get(5); b=f.rsplit('/',1)[1][:-4].split('-'); T0=float(b[1].replace('_','.')) if len(b)>1 else 0.0
+    f,a,s,n=q.rsplit(':',3); c=cv2.VideoCapture(f); fps=c.get(5); b=f.rsplit('/',1)[-1][:-4].split('-'); T0=float(b[1].replace('_','.')) if len(b)>1 else 0.0
     for i in range(int(n)):
         t=float(a)+i*float(s); c.set(1,int(round((t-T0)*fps))); ok,im=c.read()
         if not ok: continue

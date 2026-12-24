@@ -37,4 +37,4 @@
       who: { cheryl: { P: () => cast.cheryl, self: SELF55.cheryl, re: /^ch55/, mute: MUTE55, play: true }, zavier: { P: () => cast.zavier, self: SELF55.zavier, re: /^zv55/, mute: /^zv55(t1|A|B|C|D|o1|o5|r1|r2|r4|k4|m1|m2|l1|l2|l3|q1|q2|a2|b3|c3|d3|e1|e2)$/ }, clerk: { P: () => cast.clerk, self: SELF55.clerk, re: /^ck55/, mute: /^$/ } },
       gaze: (who, name, T, t) => name === 'open' && t < (T.porch || 0) ? 0 : 0.9, onFilm: (X) => { F1.curFilm = X; } });      // (`curFilm`: the film being played, for the checks: tools/lab/door.mjs)
     const faceOf = FC55.of, faceClock = FC55.clock, faceFull = FC55.full, faceSay = FC55.say, facePlay = FC55.play;
-    FC55.wrap(FILMSAPI.films, ['open', 'knock', 'knockB', 'mirror', 'mirrorB', 'glimpse'], FILMSAPI); lateWrap(FILMSAPI.films, FILMSAPI);      /* FILMS-DOOR */
+    FC55.wrap(FILMSAPI.films, ['open', 'knock', 'knockB', 'mirror', 'mirrorB', 'glimpse'], FILMSAPI);      /* FILMS-DOOR */
