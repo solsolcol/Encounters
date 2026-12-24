@@ -21272,7 +21272,7 @@ function showEpisodeCard(n) {
   $('epNext').textContent = after !== undefined ? after : !nextN ? T('episode.allDone')
     : (nextBuilt ? T('episode.next') : T('episode.nextUnwritten')).replace('{episode}', epName);
   const btn = $('epBtn');
-  btn.textContent = nextBuilt ? T('episode.continue') : T('episode.toTitle');
+  btn.textContent = nextBuilt || typeof CH.closing === 'function' ? T('episode.continue') : T('episode.toTitle');      // (a chapter that closes a season goes on from here into its closing film, never straight to the title: v14.2, no line lies; the finale's said "Back to the title screen" over the bridge into Season 2 from build 172 to 180)
   btn.classList.remove('in'); btn.disabled = true;
   ui.complete.classList.add('hide');
   ui.hud.classList.add('hide');

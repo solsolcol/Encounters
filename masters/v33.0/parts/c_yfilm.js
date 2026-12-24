@@ -2215,7 +2215,7 @@
          filmLightHook, which the films' tick otherwise lays the first frame a body is drawn: in the opening, on screen) */
       feetWarm,
       lampWarm: () => { if (cast.cheryl && cast.cheryl.ready) phoneLight(cast.cheryl, 0);
-        for (const P of people) if (P.ready && P.group) filmLightHook(P); },
+        for (const P of people) if (P.ready && P.group) { filmLightHook(P); if (P.plU) plFloor(P, P.plU, false, 0, true); } },
       end: endPic, ex: EX, exReset, rec: REC, recReset, quickOpen, quickShut, QUICKSLOW, markAt,
       /* (R33's C4) a glimpse coming true: the vision's own look laid over the place's for a moment (y_endings.js glimFlash) */
       visionLook: (on, secs = 0, day = false) => { if (WORLD.gradeOver) WORLD.gradeOver(on ? (day ? GRADES.VISIONDAY : GRADES.VISION) : null, secs); },

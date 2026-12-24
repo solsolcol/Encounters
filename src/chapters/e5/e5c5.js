@@ -601,6 +601,34 @@
     'u55buspass', 'u55tukpass', 'u55carfar', 'u55grill', 'u55stall'
   ];
   const SND55 = new Set(U55_SOUNDS);
+    /* ================================================================ THE SEAMS' TWINS, FOUND ONCE WHEN A BODY'S FILE IS MADE (24 Dec 2026, R222 and R223 of docs/V33.0-E5C5-PLAN.md: the loading measured function by function)
+       mendTwins (the copied people's machinery: a seam's copies of one point must move as one) searched every point of every body for its twins at every loading, on every phone: 1.6 of the 8 seconds of this chapter's opening on a fast machine, 5.9 of
+       25 on a slow one; and in this chapter it finds nothing to mend. Here is what it found, written by tools/twins.mjs: for each body's file, for each of its skins in the file's own order, a print of the very numbers the search reads (places, the
+       shapes of its feelings, bones, weights, whose bone is whose), the box round it (the search measured it first, and it is left as it was), and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the
+       print again (a few thousandths of a second a body) and believes the row only where it is the same: a file made again without this table made again is searched as it always was, never wrong, only slower.
+       MADE AGAIN whenever a body's file is: node tools/twins.mjs --write */
+    const TWINS55 = {
+      e4devaf: { 0: [230894958, [-0.5126499221778008, -1, -0.19812616351817378, 0.5126499221778008, 1, 0.19812616351817378]] },
+      e4devam: { 0: [3419466860, [-0.5122837000640889, -1, -0.19885860774559772, 0.5122837000640889, 1, 0.19885860774559772]] },
+      e4devbf: { 0: [1721735501, [-0.5677053132724997, -1, -0.19507431257057406, 0.5677053132724997, 1, 0.19507431257057406]] },
+      e4devbm: { 0: [737721658, [-0.5688039796136357, -1, -0.19519638660847805, 0.5688039796136357, 1, 0.19519638660847805]] },
+      e4devcf: { 0: [2985566776, [-0.5006866664632099, -1, -0.19971312601092564, 0.5006866664632099, 1, 0.19971312601092564]] },
+      e4devcm: { 0: [2815317417, [-0.500442518387402, -1, -0.20142216254158146, 0.500442518387402, 1, 0.20142216254158146]] },
+      e4devdf: { 0: [959625307, [-0.554521317178869, -1, -0.2218085268715476, 0.554521317178869, 1, 0.2218085268715476]] },
+      e4devdm: { 0: [1677283765, [-0.5557420575579088, -1, -0.2218085268715476, 0.5557420575579088, 1, 0.2218085268715476]] },
+      e4devef: { 0: [3021568892, [-0.8334910122989593, -1, -0.23902096621601002, 0.8334910122989593, 1, 0.23902096621601002]] },
+      e4devem: { 0: [3840831221, [-0.8344676046021913, -1, -0.239265114291818, 0.8344676046021913, 1, 0.239265114291818]] },
+      e4devff: { 0: [2994559196, [-0.48771629993591115, -1, -0.23743400372325815, 0.48771629993591115, 1, 0.23743400372325815]] },
+      e4devfm: { 0: [3305269903, [-0.4882045960875271, -1, -0.23877681814020205, 0.4882045960875271, 1, 0.23877681814020205]] },
+      e4devgf: { 0: [18908435, [-0.4902798547318949, -1, -0.17297891170995208, 0.4902798547318949, 1, 0.17297891170995208]] },
+      e4devgm: { 0: [809788350, [-0.49052400280770286, -1, -0.1728568376720481, 0.49052400280770286, 1, 0.1728568376720481]] },
+      p55cheryl: { 0: [4270219838, [-0.456709494308298, -1, -0.16846217230750452, 0.456709494308298, 1, 0.16846217230750452]] },
+      p55cherylh: { 0: [2903551060, [-0.456587420270394, -1, -0.1683400982696005, 0.456587420270394, 1, 0.1683400982696005]], 1: [2324780167, [-0.2211066011535997, 0.47544785912656096, -0.1951963866084779, 0.23963133640552992, 1.1982177190466026, 0.3617358928189946]], 2: [742781479, [-0.10852381969664604, 0.6377758110293896, -1.1150547807245086, 0.1297647022919401, 0.9594409009063994, 0.24729148228400524]], 3: [2524059142, [-0.043824579607531965, 0.8213141270180365, 0.08374279000213629, 0.06164738914151433, 0.8570207831049532, 0.10928678243354595]] },
+      p55clerk: { 0: [3757976376, [-0.49052400280770286, -1, -0.17297891170995208, 0.49052400280770286, 1, 0.17297891170995208]], 1: [1831681771, [-0.24161503952146968, 0.4969023712881868, -0.22574541459395117, 0.22519608142338327, 1.219367046113468, 0.33436078981902484]], 2: [2796076474, [-0.12063966795861689, 0.665334025086215, -0.8694418164616832, 0.10943937498092593, 0.9768669698171941, 0.22965178380687895]], 3: [2753459420, [-0.06018250068666646, 0.8419141209143346, 0.06869716483046968, 0.04739524521622364, 0.8744163335062716, 0.09622486037781916]] },
+      p55drv: { 0: [1160346555, [-0.5517136143070772, -1, -0.22644734031189917, 0.5517136143070772, 1, 0.22644734031189917]] },
+      p55zav: { 0: [3955371130, [-0.4938200018311106, -0.968016602069155, -0.16809595019379253, 0.4938200018311106, 1, 0.16809595019379253]], 1: [2754578222, [-0.2574541459395123, -1, -0.13870662556840724, 0.25952940458388013, -0.858729819635609, 0.17542039246803187]] },
+      p55zavh: { 0: [3871227845, [-0.4938200018311106, -0.9581286049989318, -0.16809595019379253, 0.4938200018311106, 1, 0.16809595019379253]], 1: [283149688, [-0.2157963805047761, 0.4667806024353774, -0.14554277169103055, 0.20456556901760908, 1.126895962401196, 0.354136783959471]], 2: [4213639504, [-0.11087374492629778, 0.6212042603839231, -0.9646595660267944, 0.1020538956877346, 0.9071016571550645, 0.2527848139896847]], 3: [1803478799, [-0.055482650227362894, 0.7916501358073672, 0.09765923032319102, 0.04333628345591601, 0.8236945707571641, 0.1218604083376568]], 4: [2245091711, [-0.2554094058046205, -1, -0.13855403302102726, 0.25946836756492814, -0.8571733756523331, 0.17551194799645986]] }
+    };
   /* ================================================================ THE WORLD'S PLAN (the tracker's M4; the plan's 6). Read
      before build(): the numbers the chapter's data and every other part take from the places. Units metres, y up; a
      Mixamo body at a turn of 0 faces +z; the lens at a yaw of 0 looks -z.
@@ -955,20 +983,24 @@
        knee carries it a metre off and three triangles of a 2 cm cap stretch into a needle across the floor. Twins at one
        place must deform as one: a vertex whose twins agree on a bone it carries no weight on at all takes their weights.
        Once a file, on the parse every clone shares; how many each file needed is kept (`stage.mends`) */
-    const twinMends = {};
+    const twinMends = {}, twinFound = {}; let twinLog = null;      // (twinFound: what the search had to find in this session, for tools/twins.mjs: nothing, while the table holds every file)
+    const twinPrint = (m, ...L) => { let h = 2166136261; const on = (x) => { h = Math.imul(h ^ x, 16777619); }; for (const a of L) { const A = a.array, b = new Uint8Array(A.buffer, A.byteOffset, A.byteLength), N = b.length & ~3; if (A.byteOffset & 3) for (let i = 0; i < N; i += 4) on(b[i] | b[i + 1] << 8 | b[i + 2] << 16 | b[i + 3] << 24); else { const w = new Uint32Array(A.buffer, A.byteOffset, N >> 2); for (let i = 0; i < w.length; i++) h = Math.imul(h ^ w[i], 16777619); } for (let i = N; i < b.length; i++) on(b[i]); on(a.count); } const B = m.skeleton ? m.skeleton.bones : []; for (const o of B) on(B.indexOf(o && o.parent)); return h >>> 0; };
     function mendTwins(key, root) {
-      let n = 0;
+      let n = 0, mk = -1;
       root.traverse(m => {
-        if (!m.isSkinnedMesh) return;
+        if (!m.isSkinnedMesh) return; mk++;
         const g = m.geometry, pa = g.attributes.position, si = g.attributes.skinIndex, sw = g.attributes.skinWeight;
         if (!pa || !si || !sw) return;
         let mine = 0;
+        const print = FASTTWINS ? twinPrint(m, pa, si, sw, ...(g.morphAttributes.position || [])) : 0, row = FASTTWINS && TWINS55[key] && TWINS55[key][mk];
+        if (row && row[0] === print) { const b = row[1]; if (g.boundingBox === null) g.boundingBox = new THREE.Box3(); g.boundingBox.min.set(b[0], b[1], b[2]); g.boundingBox.max.set(b[3], b[4], b[5]);
+          for (let a = 2; a < row.length; a += 2) for (let q = 0; q < 4; q++) { si.setComponent(row[a], q, si.getComponent(row[a + 1], q)); sw.setComponent(row[a], q, sw.getComponent(row[a + 1], q)); } const k = (row.length - 2) / 2; n += k; if (k) { si.needsUpdate = true; sw.needsUpdate = true; } return; }
         g.computeBoundingBox(); const bb = g.boundingBox;
         const tol = 1.5e-3 * Math.max(bb.max.x - bb.min.x, bb.max.y - bb.min.y, bb.max.z - bb.min.z);   // ~2.5 mm on a body
         const bones = m.skeleton ? m.skeleton.bones : [], near = (a, b2) => { const A = bones[a], B = bones[b2];
           return !A || !B || A === B || A.parent === B || B.parent === A; };   // a joint's own boundary is never mended
         if (!(tol > 0)) return;
-        const fast = FASTTWINS ? twinsFast(pa, si, sw, tol, near) : -1;
+        twinLog = [print, [bb.min.x, bb.min.y, bb.min.z, bb.max.x, bb.max.y, bb.max.z]]; const fast = FASTTWINS ? twinsFast(pa, si, sw, tol, near) : -1; if (fast >= 0) (twinFound[key] = twinFound[key] || {})[mk] = twinLog;
         if (fast >= 0) { n += fast; mine += fast; }
         else {
           const cell = (v) => Math.floor(v / tol), cells = new Map(), K = (a, b2, c) => a + ',' + b2 + ',' + c;
@@ -1040,7 +1072,7 @@
         const d0 = dom(tw[0]);
         if (!tw.every(j => dom(j) === d0) || weightOn(i, d0) > 0 || near(dom(i), d0)) continue;
         for (let q = 0; q < 4; q++) { si.setComponent(i, q, si.getComponent(tw[0], q)); sw.setComponent(i, q, sw.getComponent(tw[0], q)); }
-        mine++;
+        twinLog.push(i, tw[0]); mine++;
       }
       return mine;
     }
@@ -8709,13 +8741,13 @@
         + 'void main() { float f = length(vP) / uC.w; if (f >= 1.0) discard; float ao = plAo(uJ[0], uJ[1]) * plAo(uJ[2], uJ[3]) * plAo(uJ[1], uJ[4]) * plAo(uJ[3], uJ[4]) * plAo(uJ[4], uJ[5]); ao *= ao; float sh = min(min(plSh(uJ[0], uJ[1]), plSh(uJ[2], uJ[3])), min(min(plSh(uJ[1], uJ[4]), plSh(uJ[3], uJ[4])), min(plSh(uJ[4], uJ[5]), plSh(uJ[5], uJ[6]))));\n'
         + '  gl_FragColor = vec4(vec3(mix(1.0, ao * (1.0 - uL.w * (1.0 - sh)), uS * (1.0 - smoothstep(0.62, 1.0, f)))), 1.0); }' };
     const PLFJ = [['LeftFoot', 0.055], ['LeftLeg', 0.065], ['RightFoot', 0.055], ['RightLeg', 0.065], ['Hips', 0.15], ['neck', 0.13], ['Head', 0.10]], _plj = new THREE.Vector3();
-    function plFloor(P, U, cab, on) {
+    function plFloor(P, U, cab, on, only) {      // (`only`: made and no more, under the curtain, so its program is never made on screen: c_yfilm.js lampWarm; H-REVIEW, 24 Dec 2026: on a Continue into his own room nobody is drawn, and it was made as the knock's film began)
       if (!P.blob || !P.bone) return; let F = P.plF; if (!F) { const J = PLFJ.map(([n]) => { const re = new RegExp('^(mixamorig:?)?' + n + '$', 'i'); for (const k in P.bone) if (re.test(k)) return P.bone[k]; return null; }); if (J.some(b => !b)) { P.plF = { no: true }; return; }
         if (!PLFLOOR.geo) { PLFLOOR.geo = new THREE.PlaneGeometry(1, 1); PLFLOOR.geo.rotateX(-Math.PI / 2); owned.push(PLFLOOR.geo); }
         const m = new THREE.ShaderMaterial({ vertexShader: PLFLOOR.vs, fragmentShader: PLFLOOR.fs, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, toneMapped: false, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.ZeroFactor, blendDst: THREE.SrcColorFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor,
           uniforms: { uC: { value: new THREE.Vector4(0, 0, 0, 1.3) }, uJ: { value: PLFJ.map(() => new THREE.Vector4()) }, uL: { value: new THREE.Vector4(0, 1, 0, 0) }, uS: { value: 0 } } }); mats.push(m);
         const q = new THREE.Mesh(PLFLOOR.geo, m); q.name = 'the shade under ' + P.key; q.frustumCulled = false; q.renderOrder = 2; P.group.add(q); F = P.plF = { J, q, u: m.uniforms }; }
-      if (F.no) return; P.blob.visible = false; const u = F.u, C = u.uC.value; F.q.visible = !cab; if (cab) return;
+      if (F.no || only) return; P.blob.visible = false; const u = F.u, C = u.uC.value; F.q.visible = !cab; if (cab) return;
       const V = u.uJ.value; let x = 0, z = 0; for (let i = 0; i < 7; i++) { F.J[i].updateWorldMatrix(true, false); F.J[i].getWorldPosition(_plj); V[i].set(_plj.x, _plj.y, _plj.z, PLFJ[i][1]); if (i === 0 || i === 2 || i === 4) { x += _plj.x / 3; z += _plj.z / 3; } }
       const y = flatGround(x, z); C.set(x, y + 0.014, z, 1.3); for (const v of V) { v.x -= x; v.y = Math.max(0.03, v.y - y - (v === V[0] || v === V[2] ? 0.045 : 0)); v.z -= z; }      // (an ankle stands 9 cm over its sole: the shade is the foot's)
       const d = U.d.value, up = U.c.value[2], fl = up.x * 0.2126 + up.y * 0.7152 + up.z * 0.0722, l = U.l.value, kl = (l.x * 0.2126 + l.y * 0.7152 + l.z * 0.0722) * Math.max(0.05, d.y) / PL.lamp; const e = Math.max(d.y, 0.5), c = d.y >= 0.5 ? 1 : Math.sqrt(0.75) / Math.hypot(d.x, d.z);      // (a lamp lower than thirty degrees would draw a shade longer than the square: it is taken from there; one right overhead throws it straight down, to no side)
@@ -13968,7 +14000,7 @@
          filmLightHook, which the films' tick otherwise lays the first frame a body is drawn: in the opening, on screen) */
       feetWarm,
       lampWarm: () => { if (cast.cheryl && cast.cheryl.ready) phoneLight(cast.cheryl, 0);
-        for (const P of people) if (P.ready && P.group) filmLightHook(P); },
+        for (const P of people) if (P.ready && P.group) { filmLightHook(P); if (P.plU) plFloor(P, P.plU, false, 0, true); } },
       end: endPic, ex: EX, exReset, rec: REC, recReset, quickOpen, quickShut, QUICKSLOW, markAt,
       /* (R33's C4) a glimpse coming true: the vision's own look laid over the place's for a moment (y_endings.js glimFlash) */
       visionLook: (on, secs = 0, day = false) => { if (WORLD.gradeOver) WORLD.gradeOver(on ? (day ? GRADES.VISIONDAY : GRADES.VISION) : null, secs); },
