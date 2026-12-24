@@ -4,7 +4,7 @@
 # Writes docs/V33.0-E5C5-ASKS.md, and the page he opens on his phone.
 import re, sys, json, html
 R = '/home/user/Encounters/'
-NOW = '175'
+NOW = '176'
 A = {
  10: [('The street built in code, no flat picture', 'live', '122 on; its buildings themselves: R156')],
  11: [('The shops\' insides sharp', 'live', 'redrawn at twice the size; too bright on the street, brought down with 168')],
@@ -183,13 +183,12 @@ A = {
  177: [('What is special, memorable, iconic in each chapter', 'live', 'a line a chapter, sent to him; the pictures were taken from it')],
  178: [('Learn the faces from others: a library, or the values developers and animators use', 'live', 'build 173: every feeling as strong as actors were measured to make it, and a real person’s brows, lids and cheeks under every line, from an open library of thirty recorded people')],
  179: [('Master Zavier’s brows never joined: only slightly longer, as he asked', 'live', 'build 174: plain skin between the two, at rest and in his deepest frown, each brow ending in its own hairs and still a little longer than it was painted')],
- 180: [('The finale’s faces first, before any other chapter: more polished, more expressive, more nuanced', 'now', 'the other chapters’ faces wait; what the finale’s faces still lack is being listed from the pictures themselves and mended, one thing after another')],
+ 180: [('The finale’s faces first, before any other chapter: more polished, more expressive, more nuanced', 'live', 'build 175: fear reads as fear, tears as tears, and a silent face goes on living; lines, colour and wet eyes on the skin; the heads cleaned of every dark dot. The other chapters’ faces wait for your word on these')],
  181: [('What of the past four days is not done, missed, dropped or left halfway', 'said', 'every message from 20 December on read again, one by one; what is left is at the foot of this page')],
  182: [('No more questions he has to type answers to: a tap, one at a time, and only what nothing else can settle', 'rule', '')],
  183: [('Season 2: not yet', 'rule', 'the faces and everything else first; I will not bring it up again until you do')],
 }
-LEFT = [("The finale’s faces more polished, more expressive, more nuanced", "being made now: brows that really slant in fear, faces that live while they listen, lines and colour in the skin, every line acted again", 'now'),
-        ("Moving faces in the other chapters", "paused at your word until the finale’s are right. Darren nearly ready; Ryan and Auntie Lily have their new heads; Desmond is held up by his glasses; nobody else begun", 'open'),
+LEFT = [("Moving faces in the other chapters", "paused at your word until the finale’s are right (build 175 is live for you to look at). Darren nearly ready; Ryan and Auntie Lily have their new heads; Desmond is held up by his glasses; nobody else begun", 'open'),
         ("Real light in the lobby, the corridors and room 1203", "part of the upgrades you said yes to: I tried it, it looked worse, so they keep the older painted light; only the two bedrooms have the real one", 'open'),
         ("The whole night played right through by real taps, to endings B, C and D", "ending A done; the other three are being played now", 'open'),
         ("The opening’s pause and stutter", "five fixes are in; I cannot make it happen here, so only your phone can say", 'you'),
