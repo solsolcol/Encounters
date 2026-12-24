@@ -41,11 +41,11 @@
 #   The takes of the file as it ships now are kept (tools/face/takesfrom.mjs): a take added to it since its sources were kept here is not lost by making its face again.
 set -e
 cd "$(dirname "$0")/../../.."; ROOT=$(pwd); T=$ROOT/tools/face; MP=/home/user/mpenv/bin/python; BP=/home/user/bpyenv/bin/python; ND=/home/user/deps
-DEL=0; FLAT=0; LOW=0; FAR=; TALL=; LASHX=; TALLX=; BROWX=; FIX=; EYE=; EYEOPT=; FARFIX=
+DEL=0; FLAT=0; LOW=0; FAR=; TALL=; LASHX=; TALLX=; BROWX=; FIX=; EYE=; EYEOPT=; FARFIX=; GAP=; FARGAP=
 case "$1" in
   clerk)  exec sh "$ROOT/masters/v33.0/people/clerk.sh";;
   cheryl) OUT=assets/p55cherylh.glb; SC=0.81; LASH=1; FLAT=0.75; LOW=1; LASHX="LASHN=2.1 LASHW=1.15 LASHA=0.60 LASHLINE=1.3 LASHLA=0.7 LASHENDS=0.04 LASHSPAN=0.03,1.03 LASHTAPER=0.7 LASHFADE=0.75"; FIX=corners,fan=0.35,under=0.80; EYE=1; EYEOPT=fwd=0.0024,back_out=0.0014,tu=0.0010,tl=0.0009,fold=1,lcap=0.0002,lslope=0.12;;
-  zavier) OUT=assets/p55zavh.glb;    SC=0.87; LASH=0.9; DEL=1.0; FLAT=0.8; FAR=assets/p55zav.glb; TALL=1.8; LASHX="LASHN=2.6 LASHW=1.5 LASHA=0.58 LASHLINE=1.9 LASHLA=0.6 LASHENDS=0.04 LASHSPAN=0.03,1.05 LASHTAPER=0.75 LASHFADE=0.75"; TALLX="TALLLID=0.70 TALLLIDR=1.8 TALLSHADE=0.58 TALLREACH=1.1 TALLLOW=0.32 TALLWIDE=2.3 TALLWIDEIN=2.1 TALLALMOND=1 TALLALMPEAK=0.46 TALLALMQ=1.0"; BROWX="BROWIN=2.5"; FIX=nostrils,collar,fan; EYE=1; FARFIX=nostrils,collar,fan;;
+  zavier) OUT=assets/p55zavh.glb;    SC=0.87; LASH=0.9; DEL=1.0; FLAT=0.8; FAR=assets/p55zav.glb; TALL=1.8; LASHX="LASHN=2.6 LASHW=1.5 LASHA=0.58 LASHLINE=1.9 LASHLA=0.6 LASHENDS=0.04 LASHSPAN=0.03,1.05 LASHTAPER=0.75 LASHFADE=0.75"; TALLX="TALLLID=0.70 TALLLIDR=1.8 TALLSHADE=0.58 TALLREACH=1.1 TALLLOW=0.32 TALLWIDE=2.3 TALLWIDEIN=2.1 TALLALMOND=1 TALLALMPEAK=0.46 TALLALMQ=1.0"; BROWX="BROWIN=2.5"; FIX=nostrils,collar,fan; EYE=1; FARFIX=nostrils,collar,fan; GAP="GAPMORE=1.0"; FARGAP="GAPMORE=2.0";;
   *) echo "who? (clerk, cheryl, zavier)"; exit 1;; esac
 F=$ROOT/masters/v33.0/src/people/face-$1; mkdir -p "$F"; cp tools/glbplain.mjs "$T/facepack.mjs" "$T/glbset.mjs" "$T/takesfrom.mjs" "$ND/"
 if [ -f "$F/body.glb" ]; then BODY=$F/body.glb; else BODY=$F/plain.glb; fi
@@ -79,6 +79,8 @@ if [ -n "$TALL" ]; then
   fi
 fi
 if [ -n "$FIX" ]; then $MP "$T/facefix.py" "$MESH" "$LMS" "$SHEET" "$F/tex6.png" $SC $FIX "$F/fix"; SHEET=$F/tex6.png; fi
+# (R179, 24 Dec 2026: "I didnt ask for zavier's brows to be connected, i only asked for it to be slightly longer") plain skin between the two brows, each brow ending in its own hairs: tools/face/browgap.py, last of all that touches the paint there
+if [ -n "$GAP" ]; then env $GAP $MP "$T/browgap.py" "$MESH" "$LMS" "$SHEET" "$F/tex7.png" $SC "$F/gap-"; SHEET=$F/tex7.png; fi
 env LASH=$LASH $LASHX BANDFLAT=$FLAT BANDLOW=$LOW EYESHAPE=${EYE:-0} EYEOPT=$EYEOPT EYEOUT=$F/eyes.npz EDGETEX=$EDGE LASHTEX=$SHEET LIDSHEET=$F/lids-paint.png LIDDATA=$F/lids-data.png LIDPREVIEW=$F/lids-flat.png $MP "$T/facerig.py" "$MESH" "$LMS" "$F/rig.npz" $SC "$F/tex.png"
 rm -rf "$F/pack"; $MP "$T/facepack.py" "$F/rig.npz" "$F/pack"
 (cd "$ND" && node facepack.mjs "$BODY" "$F/pack" "$SHEET" "$F/out.glb" "$F/lids-paint.png" "$F/lids-data.png")
@@ -102,6 +104,7 @@ PY
   FSH=$F/far/tex-delit.png; FME=$F/far/full.npz; PLACES=
   if [ -n "$FARFIX" ]; then $MP "$T/facefix.py" "$FME" "$F/lm3d.npy" "$FSH" "$F/far/tex-fix.png" $SC $FARFIX "$F/far/fix"; FSH=$F/far/tex-fix.png; fi
   if [ -n "$EYE" ]; then $MP "$T/eyefar.py" "$FME" "$F/eyes.npz" $SC "$F/far/full-eye.npz" "$F/far/places.npy" "$EYEOPT"; FME=$F/far/full-eye.npz; PLACES=$F/far/places.npy; fi
+  if [ -n "$FARGAP" ]; then env $FARGAP $MP "$T/browgap.py" "$FME" "$F/lm3d.npy" "$FSH" "$F/far/tex-gap.png" $SC "$F/far/gap-"; FSH=$F/far/tex-gap.png; fi
   $MP "$T/bandsoft.py" "$FME" "$F/lm3d.npy" $SC $FLAT "$F/far/nor.npy" "$FSH"
   (cd "$ND" && node glbset.mjs "$F/far-before.glb" "$F/far.glb" "$FSH" "$F/far/nor.npy" $PLACES && node takesfrom.mjs "$F/far.glb" "$ROOT/$FAR" "$F/far-takes.glb") && mv "$F/far-takes.glb" "$F/far.glb"
   echo "made $F/far.glb: look at it in the game beside the near one, then: cp $F/far.glb $F/new.glb && mv $F/new.glb $FAR"
