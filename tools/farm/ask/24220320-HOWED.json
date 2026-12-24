@@ -1,0 +1,68 @@
+{
+ "id": "24220320-HOWED",
+ "by": "H-OWED",
+ "commit": "29ce5c0be6625ad0bf56195a43ea53990ab1d047",
+ "jobs": [
+  {
+   "name": "reach e5c5",
+   "run": "node tools/exam/reach.mjs e5c5 --out $FARM_OUT",
+   "mins": 50,
+   "want": "build browser"
+  },
+  {
+   "name": "reach e5c4 e5c3",
+   "run": "node tools/exam/reach.mjs e5c4 e5c3 --out $FARM_OUT",
+   "mins": 50,
+   "want": "build browser"
+  },
+  {
+   "name": "reach e5c2 e5c1",
+   "run": "node tools/exam/reach.mjs e5c2 e5c1 --out $FARM_OUT",
+   "mins": 50,
+   "want": "build browser"
+  },
+  {
+   "name": "reach e4c5 e4c4",
+   "run": "node tools/exam/reach.mjs e4c5 e4c4 --out $FARM_OUT",
+   "mins": 50,
+   "want": "build browser"
+  },
+  {
+   "name": "reach e4c3 e4c2",
+   "run": "node tools/exam/reach.mjs e4c3 e4c2 --out $FARM_OUT",
+   "mins": 50,
+   "want": "build browser"
+  },
+  {
+   "name": "reach e4c1 e3c5",
+   "run": "node tools/exam/reach.mjs e4c1 e3c5 --out $FARM_OUT",
+   "mins": 50,
+   "want": "build browser"
+  },
+  {
+   "name": "reach e3c4 e3c3",
+   "run": "node tools/exam/reach.mjs e3c4 e3c3 --out $FARM_OUT",
+   "mins": 50,
+   "want": "build browser"
+  },
+  {
+   "name": "reach e3c2 e3c1",
+   "run": "node tools/exam/reach.mjs e3c2 e3c1 --out $FARM_OUT",
+   "mins": 50,
+   "want": "build browser"
+  },
+  {
+   "name": "reach e2c5 e2c4 e2c3",
+   "run": "node tools/exam/reach.mjs e2c5 e2c4 e2c3 --out $FARM_OUT",
+   "mins": 50,
+   "want": "build browser"
+  },
+  {
+   "name": "reach e2c2 e2c1 ch5 ch4 ch3 ch2 ch1",
+   "run": "node tools/exam/reach.mjs e2c2 e2c1 ch5 ch4 ch3 ch2 ch1 --out $FARM_OUT",
+   "mins": 50,
+   "want": "build browser"
+  }
+ ],
+ "patch": "24220320-HOWED.patch"
+}
