@@ -4,7 +4,7 @@
 # Writes docs/V33.0-E5C5-ASKS.md, and the page he opens on his phone.
 import re, sys, json, html
 R = '/home/user/Encounters/'
-NOW = '194'
+NOW = '199'
 A = {
  10: [('The street built in code, no flat picture', 'live', '122 on; its buildings themselves: R156')],
  11: [('The shops\' insides sharp', 'live', 'redrawn at twice the size; too bright on the street, brought down with 168')],
@@ -239,20 +239,19 @@ A = {
  233: [('No check, picture or model made less for speed', 'rule', '')],
  234: [('The bag worn properly, its straps over his shoulders and never into his body', 'doing', '')],
  235: [("Zavier's body in the taxi sits as a real man sits, elbows in, in every shot of the ride", 'live', 'build 198')],
- 236: [('More hands on the narrow place: two merging desks at once', 'doing', ''), ('How else it can be faster, by measure', 'doing', '')],
- 237: [('His shoulders open and level, standing, walking and sitting, in every take he wears', 'doing', '')],
+ 236: [('More hands on the narrow place: two merging desks at once', 'live', 'two merging desks at work since 20:32'), ('How else it can be faster, by measure', 'doing', '')],
+ 237: [('His shoulders open and level, standing, walking and sitting, in every take he wears', 'live', 'build 199')],
  238: [('This chapter finished first, to the most stringent quality', 'doing', ''), ('The plan for all twenty-four older chapters, with its tracker', 'doing', ''), ('Every older chapter brought to this level, working backwards', 'open', '')],
  239: [('The machines for the older chapters chosen by measure, and rented when the work is ready for them', 'doing', '')],
 }
-LEFT = [("Light on faces from the lamps you can see, as strong against the shaded side as Until Dawn’s", "being made now, the corridor first", 'open'),
-        ("Bodies that act: shoulders that turn with the head, breath you can see, a listener who answers", "being made now", 'open'),
-        ("A camera that moves for a reason", "the opening is live (build 194); the knock, the mirror and the four endings are being directed now, by four agents side by side", 'open'),
-        ("Fear in Cheryl’s hurry", "her walks are even and faster since build 180; the fear is being made now", 'open'),
+LEFT = [("Zavier’s backpack worn properly, its straps over his shoulders", "being made now: real padded straps that lie on his cardigan and move with him; live the moment it is right", 'now'),
+        ("A camera that moves for a reason", "live: the opening, endings A and D. Next out: the knock, then the mirror, endings B and C", 'open'),
+        ("Light on faces from the lamps you can see", "live in both corridors (chosen eight times of eight by a judge who did not know which was new); the bedrooms, the lobby and the lift are next", 'open'),
+        ("Bodies that act", "live: shoulders and chest that turn with the head. Next: breath you can see, a listener who answers, fear below the neck", 'open'),
+        ("Small things seen on the way", "spikes at the corner of her shirt’s hem, a rough collar edge, pale shut eyelids, orange streaks between his hair: all being mended", 'open'),
         ("The wait from Start to the opening’s first picture", "about 50 seconds at a middling phone’s speed; being cut now", 'open'),
-        ("Two small things seen on the way", "a torn-looking edge on her trouser leg in the third vision; an item’s last line cut in the bag on some small screens; both being mended", 'open'),
-        ("Catching the falling mirror in endings B and D by a real tap, and the engine’s own test on the newest build", "running", 'open'),
-        ("Moving faces in the other chapters", "paused at your word until the finale’s are right. Darren nearly ready; Ryan and Auntie Lily have their new heads; Desmond is held up by his glasses; nobody else begun", 'open'),
-        ("The new footsteps and breaths, by ear", "checked by their numbers; nobody has listened to them: I cannot hear", 'you'),
+        ("All twenty-four older chapters brought to this level", "after this chapter is done, working backwards from the tree near Old Changi Hospital; three planners are writing the plan now", 'open'),
+        ("The new footsteps and breaths, by ear", "they had not reached the live game until build 197 (a packing fault of mine, mended and guarded); nobody has listened to them: I cannot hear", 'you'),
         ("The opening’s pause and stutter", "every cause found is mended; I cannot make it happen here, so only your phone can say", 'you'),
         ("DON’T MOVE by holding the phone itself still", "live since 131, never tried on a real phone: nothing here has that sensor", 'you'),
         ("The music by your ear", "two takes of each piece are on a page; mine were picked by measure until you say", 'you')]
