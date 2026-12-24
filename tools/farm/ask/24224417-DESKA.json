@@ -1,0 +1,20 @@
+{
+ "id": "24224417-DESKA",
+ "by": "DESK-A",
+ "commit": "49f119adf3045ab4b9a6685517ed87b3e7f1218f",
+ "jobs": [
+  {
+   "name": "phone frame",
+   "run": "FRAME=phone QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "desk frame",
+   "run": "QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "24224417-DESKA.patch"
+}
