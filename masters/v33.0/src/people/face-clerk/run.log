@@ -1,0 +1,45 @@
+eye 0 triangles 113 lash pixels 74441
+eye 1 triangles 110 lash pixels 73795
+texels touched 1501
+finer pass 0 triangles split 742 now 26951 verts 23869
+finer pass 1 triangles split 2024 now 31591 verts 26385
+finer pass 2 triangles split 4196 now 40227 verts 30841
+finer pass 3 triangles split 5812 now 51069 verts 36357
+finer pass 4 triangles split 5182 now 56969 verts 39323
+lips: triangles cut 88 twins 93
+the jaw: holes filled 0 points
+hinge [-0.005  1.576 -0.01 ] corners [-0.03   1.531  0.079] [0.02  1.531 0.078]
+lids smoothed: most 1.6 mm
+eye iris radius mm 5.76 opening 7.31 lid skin 1182 ball 759
+eye iris radius mm 5.72 opening 7.15 lid skin 1399 ball 864
+eye edge by the paint: under the tool's line by 1.13 mm (most 1.67 ); the painted eye 19.4 mm of 25.9
+   its lower edge by the paint: under the tool's lower line by -0.61 mm; the painted eye is 6.0 mm high
+eye edge by the paint: under the tool's line by 1.0 mm (most 1.25 ); the painted eye 18.6 mm of 25.7
+   its lower edge by the paint: under the tool's lower line by -0.87 mm; the painted eye is 5.5 mm high
+lid lift: the eye's hollow comes forward by 2.14 mm at the most, 0.56 on average, over 1749 points
+lid lift: the eye's hollow comes forward by 2.42 mm at the most, 0.8 on average, over 1604 points
+lid lift: the light's normals turned on 3141 points, by 31.0 degrees at the most
+lids as paint: the eyes [19.4, 18.6] mm wide; the lid travels [6.5, 6.0] mm at the most; the sheet 1024 x 320 = 8.9 x 9.4 px a mm
+the lids as paint: /home/user/Encounters/masters/v33.0/src/people/face-clerk/lids-paint.png 1024 x 520 and /home/user/Encounters/masters/v33.0/src/people/face-clerk/lids-data.png 512 x 160
+   seen straight on, without light (open, 14 %, 40 %, 70 %, shut): /home/user/Encounters/masters/v33.0/src/people/face-clerk/lids-flat.png
+bridges between the lips taken away: 0
+face 17843 verts 33053 tris; the rest 21774 verts 24072 tris; mouth and lashes 1371 verts 2232 tris
+   blink moves 3363 points, at most 2.42 mm
+   jaw moves 5265 points, at most 20.57 mm
+   wide moves 17440 points, at most 5.65 mm
+   round moves 17468 points, at most 7.0 mm
+   press moves 17236 points, at most 1.7 mm
+   smile moves 17467 points, at most 6.08 mm
+   browUp moves 17148 points, at most 5.48 mm
+   worry moves 17082 points, at most 5.81 mm
+   lookX moves 1636 points, at most 4.21 mm
+   lookY moves 1636 points, at most 2.58 mm
+   lidUp moves 2839 points, at most 1.5 mm
+the lashes: 406 verts 294 tris
+{'f': 17843, 'b': 21774, 'm': 1371, 'l': 406}
+prune: Removed types... Primitive (1), Accessor (6)
+prune: Removed types... Accessor (60)
+prune: Removed types... Skin (1), Accessor (53)
+wrote /home/user/Encounters/masters/v33.0/src/people/face-clerk/out.glb 2.02 MB {"b":21774,"f":17843,"m":1371,"l":406} sheet 0.21 MB
+made /home/user/Encounters/masters/v33.0/src/people/face-clerk/out.glb (the lids straight on, without light: /home/user/Encounters/masters/v33.0/src/people/face-clerk/lids-flat.png): look at it in the game, then: cp /home/user/Encounters/masters/v33.0/src/people/face-clerk/out.glb /home/user/Encounters/masters/v33.0/src/people/face-clerk/new.glb && mv /home/user/Encounters/masters/v33.0/src/people/face-clerk/new.glb assets/p55clerk.glb
+FACES_EXIT 0

@@ -1,0 +1,73 @@
+eye 0 triangles 793 lash pixels 71578
+eye 1 triangles 823 lash pixels 72342
+texels touched 5606
+delight: the cheeks' paint, as light: 0.333 ; the eye open 8.2 mm, so things up to 10.2 mm tall closed over; strength 1.0 ; the lift at most 1.63
+   over the eyes (7 to 10 mm)   0.54 of the cheeks' before, 0.80 after
+   under the eyes (6 to 10 mm)  0.60 of the cheeks' before, 0.75 after
+   between the brows            0.85 of the cheeks' before, 0.86 after
+   the temples                  0.84 of the cheeks' before, 0.87 after
+   texels lifted: 47467 of 4194304 ( /home/user/Encounters/masters/v33.0/src/people/face-zavier/tex3.png )
+finer pass 0 triangles split 2934 now 319300 verts 254545
+finer pass 1 triangles split 5895 now 330850 verts 260635
+finer pass 2 triangles split 7248 now 341716 verts 266185
+finer pass 3 triangles split 2534 now 344658 verts 267656
+finer pass 4 triangles split 188 now 344846 verts 267750
+lips: triangles cut 99 twins 142
+the jaw: holes filled 0 points
+hinge [-0.002  1.556  0.033] corners [-0.026  1.504  0.1  ] [0.022 1.506 0.1  ]
+lids smoothed: most 1.21 mm
+eye iris radius mm 5.84 opening 8.21 lid skin 1509 ball 1039
+eye iris radius mm 5.86 opening 8.12 lid skin 1272 ball 1069
+lidatlas: not covered by the face's own skin: 23384 of 122019
+the eyes' band lit softer: the normals of 15585 points turned toward the face's smoothed over 14.0 mm, by 46.0 degrees at the most (share 0.8 )
+   through the eyes       2 to 14 mm over the eyes, degrees up (+) or down (-): before   -2  -30  -46  -38  -32  -24  -28 | after   -6  -14  -18  -16  -15  -13  -15
+   halfway to the middle  2 to 14 mm over the eyes, degrees up (+) or down (-): before  -24  -33  -34  -38  -44  -45  -44 | after   -8  -11  -12  -13  -15  -16  -16
+   down the middle        2 to 14 mm over the eyes, degrees up (+) or down (-): before    8   -3  -15  -26  -30  -29  -31 | after    1   -3   -7  -10  -11  -11  -12
+eye edge by the paint: under the tool's line by 1.13 mm (most 1.82 ); the painted eye 18.7 mm of 24.9
+   its lower edge by the paint: under the tool's lower line by -0.19 mm; the painted eye is 7.3 mm high
+eye edge by the paint: under the tool's line by 1.07 mm (most 1.54 ); the painted eye 18.9 mm of 25.1
+   its lower edge by the paint: under the tool's lower line by -0.43 mm; the painted eye is 7.1 mm high
+lid lift: the eye's hollow comes forward by 3.21 mm at the most, 0.91 on average, over 2023 points
+lid lift: the eye's hollow comes forward by 2.25 mm at the most, 0.79 on average, over 1845 points
+lid lift: the light's normals turned on 3583 points, by 8.0 degrees at the most
+lids as paint: the eyes [18.7, 18.9] mm wide; the lid travels [7.8, 7.6] mm at the most; the sheet 1024 x 320 = 9.3 x 9.4 px a mm
+the lids as paint: /home/user/Encounters/masters/v33.0/src/people/face-zavier/lids-paint.png 1024 x 520 and /home/user/Encounters/masters/v33.0/src/people/face-zavier/lids-data.png 512 x 160
+   seen straight on, without light (open, 14 %, 40 %, 70 %, shut): /home/user/Encounters/masters/v33.0/src/people/face-zavier/lids-flat.png
+bridges between the lips taken away: 8
+face 23024 verts 39666 tris; the rest 245199 verts 305334 tris; mouth and lashes 1311 verts 2132 tris
+   blink moves 4084 points, at most 3.21 mm
+   jaw moves 6585 points, at most 18.69 mm
+   wide moves 22003 points, at most 5.74 mm
+   round moves 22097 points, at most 7.07 mm
+   press moves 21090 points, at most 1.7 mm
+   smile moves 22134 points, at most 6.23 mm
+   browUp moves 22210 points, at most 5.65 mm
+   worry moves 21852 points, at most 5.49 mm
+   lookX moves 2283 points, at most 4.13 mm
+   lookY moves 2283 points, at most 4.03 mm
+   lidUp moves 3367 points, at most 1.5 mm
+the lashes: 426 verts 306 tris
+{'f': 23024, 'b': 245199, 'm': 1311, 'l': 426}
+prune: Removed types... Primitive (1), Accessor (6)
+prune: Removed types... Accessor (60)
+prune: Removed types... Skin (1), Accessor (53)
+wrote /home/user/Encounters/masters/v33.0/src/people/face-zavier/out.glb 6.01 MB {"b":245199,"f":23024,"m":1311,"l":426} sheet 1.27 MB
+made /home/user/Encounters/masters/v33.0/src/people/face-zavier/out.glb (the lids straight on, without light: /home/user/Encounters/masters/v33.0/src/people/face-zavier/lids-flat.png): look at it in the game, then: cp /home/user/Encounters/masters/v33.0/src/people/face-zavier/out.glb /home/user/Encounters/masters/v33.0/src/people/face-zavier/new.glb && mv /home/user/Encounters/masters/v33.0/src/people/face-zavier/new.glb assets/p55zavh.glb
+wrote /home/user/Encounters/masters/v33.0/src/people/face-zavier/far/plain.glb extensions left: none
+delight: the cheeks' paint, as light: 0.333 ; the eye open 8.2 mm, so things up to 10.2 mm tall closed over; strength 1.0 ; the lift at most 1.59
+   over the eyes (7 to 10 mm)   0.55 of the cheeks' before, 0.73 after
+   under the eyes (6 to 10 mm)  0.61 of the cheeks' before, 0.76 after
+   between the brows            0.85 of the cheeks' before, 0.86 after
+   the temples                  0.84 of the cheeks' before, 0.88 after
+   texels lifted: 40913 of 4194304 ( /home/user/Encounters/masters/v33.0/src/people/face-zavier/far/tex-delit.png )
+lidatlas: not covered by the face's own skin: 60833 of 122019
+the eyes' band lit softer: 544 of 47147 points' normals turned toward the face's smoothed over 14.0 mm, by 36.0 degrees at the most (share 0.8 )
+   through the eyes       2 to 14 mm over the eyes, degrees up (+) or down (-): before  nan  nan  nan  -32  -33  -40  nan | after  nan  nan  nan  -14  -14  -17  nan
+   halfway to the middle  2 to 14 mm over the eyes, degrees up (+) or down (-): before  -23  -36  nan  -39  -43  -46  nan | after   -8  -11  nan  -14  -15  -17  nan
+   down the middle        2 to 14 mm over the eyes, degrees up (+) or down (-): before    8  -10  nan  -27  -29  nan  nan | after    2   -5  nan  -11  -12  nan  nan
+   normals: /home/user/Encounters/masters/v33.0/src/people/face-zavier/far/nor.npy
+normals: 47147 points, kept as Int16Array (whole numbers to 32767) ; turned by 36 degrees at the most
+sheet: 2048 x 2048 1.16 MB
+wrote /home/user/Encounters/masters/v33.0/src/people/face-zavier/far.glb 2.68 MB (was 2.60 )
+made /home/user/Encounters/masters/v33.0/src/people/face-zavier/far.glb: look at it in the game beside the near one, then: cp /home/user/Encounters/masters/v33.0/src/people/face-zavier/far.glb /home/user/Encounters/masters/v33.0/src/people/face-zavier/new.glb && mv /home/user/Encounters/masters/v33.0/src/people/face-zavier/new.glb assets/p55zav.glb
+FACES_EXIT 0

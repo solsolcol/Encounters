@@ -1,0 +1,45 @@
+eye 0 triangles 1202 lash pixels 75187
+eye 1 triangles 1132 lash pixels 76113
+texels touched 8245
+finer pass 0 triangles split 3344 now 307894 verts 217901
+finer pass 1 triangles split 5514 now 318494 verts 223490
+finer pass 2 triangles split 3299 now 323234 verts 225920
+finer pass 3 triangles split 402 now 323662 verts 226134
+finer pass 4 triangles split 5 now 323668 verts 226137
+lips: triangles cut 115 twins 119
+the jaw: holes filled 24 points
+hinge [0.009 1.472 0.   ] corners [-0.016  1.427  0.078] [0.033 1.427 0.077]
+lids smoothed: most 1.44 mm
+eye iris radius mm 6.03 opening 9.63 lid skin 1297 ball 1113
+eye iris radius mm 6.04 opening 9.75 lid skin 1195 ball 1137
+eye edge by the paint: under the tool's line by 0.92 mm (most 1.14 ); the painted eye 22.2 mm of 26.1
+   its lower edge by the paint: under the tool's lower line by 1.23 mm; the painted eye is 10.5 mm high
+eye edge by the paint: under the tool's line by 0.91 mm (most 1.15 ); the painted eye 20.5 mm of 26.5
+   its lower edge by the paint: under the tool's lower line by 0.95 mm; the painted eye is 10.4 mm high
+lid lift: the eye's hollow comes forward by 3.35 mm at the most, 1.46 on average, over 2013 points
+lid lift: the eye's hollow comes forward by 3.11 mm at the most, 1.18 on average, over 2151 points
+lid lift: the light's normals turned on 5730 points, by 61.0 degrees at the most
+lids as paint: the eyes [22.2, 20.5] mm wide; the lid travels [11.0, 10.9] mm at the most; the sheet 1024 x 320 = 9.0 x 9.4 px a mm
+the lids as paint: /home/user/Encounters/masters/v33.0/src/people/face-cheryl/lids-paint.png 1024 x 520 and /home/user/Encounters/masters/v33.0/src/people/face-cheryl/lids-data.png 512 x 160
+   seen straight on, without light (open, 14 %, 40 %, 70 %, shut): /home/user/Encounters/masters/v33.0/src/people/face-cheryl/lids-flat.png
+bridges between the lips taken away: 0
+face 17994 verts 30606 tris; the rest 208550 verts 293254 tris; mouth and lashes 1407 verts 2292 tris
+   blink moves 4637 points, at most 3.35 mm
+   jaw moves 4765 points, at most 19.2 mm
+   wide moves 17602 points, at most 5.65 mm
+   round moves 17619 points, at most 7.0 mm
+   press moves 17257 points, at most 1.7 mm
+   smile moves 17640 points, at most 6.08 mm
+   browUp moves 17470 points, at most 5.69 mm
+   worry moves 17338 points, at most 5.61 mm
+   lookX moves 2421 points, at most 4.16 mm
+   lookY moves 2421 points, at most 3.62 mm
+   lidUp moves 3175 points, at most 1.5 mm
+the lashes: 536 verts 372 tris
+{'f': 17994, 'b': 208550, 'm': 1407, 'l': 536}
+prune: Removed types... Primitive (1), Accessor (6)
+prune: Removed types... Accessor (60)
+prune: Removed types... Skin (1), Accessor (53)
+wrote /home/user/Encounters/masters/v33.0/src/people/face-cheryl/out.glb 5.12 MB {"b":208550,"f":17994,"m":1407,"l":536} sheet 1.06 MB
+made /home/user/Encounters/masters/v33.0/src/people/face-cheryl/out.glb (the lids straight on, without light: /home/user/Encounters/masters/v33.0/src/people/face-cheryl/lids-flat.png): look at it in the game, then: cp /home/user/Encounters/masters/v33.0/src/people/face-cheryl/out.glb /home/user/Encounters/masters/v33.0/src/people/face-cheryl/new.glb && mv /home/user/Encounters/masters/v33.0/src/people/face-cheryl/new.glb assets/p55cherylh.glb
+FACES_EXIT 0

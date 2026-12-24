@@ -1,0 +1,7 @@
+metres a unit: wearer 0.87500 donor 0.86000
+Left his foot 0.251 x 0.094 m, the shoe 0.254 x 0.101 sized 1.087 and 1.087 across
+Right his foot 0.250 x 0.098 m, the shoe 0.253 x 0.108 sized 1.095 and 1.095 across
+prune: Removed types... Primitive (1), TextureInfo (5), Material (1), Accessor (5)
+prune: Removed types... Accessor (75)
+prune: Removed types... Skin (1), Accessor (24)
+wrote /home/user/Encounters/masters/v33.0/src/people/face-zavier/shoed.glb 6.14 MB; the shoes 14000 triangles, his own feet 11232
