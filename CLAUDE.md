@@ -1034,7 +1034,8 @@ then, and the checks still to run ran on the live build: his word on a deploy st
   (text-to-motion) is not a loop: one heel-to-heel cycle is cut and its end eased onto its start (tools/probes/gait.mjs
   reads strikes, pace, heading and each toe's creep; c_cast.js `loopOf`). (v26.0)
 - A WALK IS MEASURED LEFT AGAINST RIGHT BEFORE IT IS CAST (R207: "I dont know why cheryl walks as though she has a limp"): node tools/gaitsym.mjs reads both knees as the feet land, both steps, pushes and standing times; a left step unlike the right one is a limp (Meshy's Casual_Walk is one), and no still picture shows it. A line that says to hurry is walked
-  in a hurry. (v34.0, R207)
+  in a hurry. (v34.0, R207) AND A STAND IS MEASURED TOO: node tools/stance.mjs <file> <take> (knees under 20 degrees, the head over the hips): her bought "Tremble" crouched her at both knees for two seconds in the mirror's film, live for days, passed by every
+  judge, because they were asked which picture is better and never whether a person stands like that. Every judge is asked that first. (v34.0, build 203)
 - Measure a model's up axis, facing and ends, never assume them; the render settles the facing with the measures as its
   guard; the prep tool asserts its contract before quantize() and refuses to write a wrong bake. (v12.1)
 - The material decides foliage and alpha, never the texture's name; keep an alpha sheet's alpha, do not simplify leaf

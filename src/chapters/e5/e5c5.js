@@ -11279,7 +11279,10 @@
        quiet, and then the first blow inside the wall. The banging comes again as he walks, panned truly, loudest at the
        mirror's left side; within a metre of it it stops. Three knocks at his door, small and human */
     const room = { banging: false, next: 0, blows: 0, knockAt: 0, blowAt: 0, shakeAt: 0 };
-    const BANG = { first: 2.2, gap: [2.6, 4.2], near: 1.1 };
+    /* (`near`, H-OWED's exam, 24 Dec 2026: 1.1 until then, and of all the floor in his room only a slot two centimetres wide, between the stool and the curtains, lay within it: who walked straight up to the mirror was stopped by the stool 1.19 to
+       1.30 m from its left side, and the banging went on with nothing left to do (Chad, 21 Dec: "the objective cant be cleared?"). Before the stool, and in the corner on its other side, count now; the bed's foot, 2 m off, does not.
+       `far`: and nobody is left with it: from the sixth blow on the reach grows, to 2.3 m by the ninth, whoever stands listening in the room's middle) */
+    const BANG = { first: 2.2, gap: [2.6, 4.2], near: 1.45, far: 2.3 };
     function roomBegin(found) {
       lookAt0(found.includes('l') ? 'LAMPS' : 'ROOM');
       WORLD.curtainsAt('r914', found.includes('c') ? 1 : 0);
@@ -11323,7 +11326,7 @@
     /* the banging's own clock: a blow every few seconds while he looks for it; within a metre of its side it stops */
     function bangTick() {
       if (phase !== 'room' || !room.banging || play.busy) return;
-      if (distTo(SPOT.bang.x, SPOT.bang.z) < BANG.near && room.blows > 0) {
+      if (distTo(SPOT.bang.x, SPOT.bang.z) < BANG.near + (BANG.far - BANG.near) * c01((room.blows - 5) / 4) && room.blows > 0) {
         room.banging = false; objectiveFor({ complete: true });
         say('zv55r2');
         andThen(() => chooseHello());
