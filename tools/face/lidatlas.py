@@ -153,7 +153,12 @@ def compose(P8, D8, base, b, qx, qy):                  # THE GAME'S SHADER, line
     out = base * (1 - on) + (lid * (1 - up) + over * up) * on
     d = (v - b) * hm; inl = (v > -0.95) & (v < 2.9) & (hm > 0.0007)
     wx = smo((dt[..., 2] - 0.02) / 0.10) * smo((0.98 - dt[..., 2]) / 0.10)          # (under the lid's edge its shade, and close under it a soft dark line; neither at a corner, where nothing comes down)
-    sh = (0.20 * wc * np.exp(-np.maximum(d, 0) / 0.0009) + 0.38 * wx * np.exp(-(d / 0.00050) ** 2)) * (d > 0) * (v < 1.0) * (1 - smo((b - 0.75) / 0.25)) * smo(b / 0.06) * pt[..., 3]; return out * (1 - (sh * inl)[..., None])
+    sh = (0.20 * wc * np.exp(-np.maximum(d, 0) / 0.0009) + 0.38 * wx * np.exp(-(d / 0.00050) ** 2)) * (d > 0) * (v < 1.0) * (1 - smo((b - 0.75) / 0.25)) * smo(b / 0.06) * pt[..., 3]; out = out * (1 - (sh * inl)[..., None])
+    # a shut eye's line, fold and colour (24 Dec 2026, lids.mjs SHUTGLSL, term for term; the game lays them on light, this on the paint as it is stored: so each share to the power of 1 / 2.2)
+    st = smo((b - 0.70) / 0.30) * pt[..., 3] * on; fo = (v - 0.25) * hm; ln = np.exp(-(d * d) / np.where(d >= 0, 3.4e-7, 9.0e-7)) * wx * smo((b - 0.30) / 0.50) * pt[..., 3] * on
+    out = out * (1 + (np.array([0.97, 0.90, 0.88], np.float32) ** (1 / 2.2) - 1) * (st * wx * smo((v + 0.45) / 0.65) * (1 - smo((v - 0.97) / 0.06)))[..., None])
+    out = out * ((1 - st * wx * smo((hm - 0.0022) / 0.0028) * (0.17 * np.exp(-(fo * fo) / 5.0e-7) + 0.07 * np.exp(-np.maximum(-fo, 0) / 0.0016) * (fo <= 0))) ** (1 / 2.2))[..., None]
+    return out * (1 + (np.array([0.24, 0.18, 0.17], np.float32) - 1) * (0.82 * ln)[..., None]) ** (1 / 2.2)
 if __name__ == '__main__':
     D = dict(np.load(sys.argv[1], allow_pickle=True)); T = np.asarray(Image.open(sys.argv[2]).convert('RGB'), np.float32) / 255; S = build(D, T); P8, D8 = sheets(S)
     Image.fromarray(P8, 'RGBA').save(sys.argv[3]); Image.fromarray(D8, 'RGBA').save(sys.argv[4]); print('wrote', sys.argv[3], P8.shape[1], 'x', P8.shape[0], 'and', sys.argv[4], D8.shape[1], 'x', D8.shape[0])
