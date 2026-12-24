@@ -529,11 +529,23 @@
       const size = FACE55 / (2 * zz * th * SEEN55), w = smo(c01((size - 0.035) / 0.05)) * (A.lift != null ? A.lift : 1); if (w < 1e-3) return;
       const yw = SEEN55 * (1 - 2 * onBend(EYEAT, size)) * th; let turn = 0, tip = Math.atan(sy) - Math.atan(yw);
       if (one) { const g = Math.min(1, Math.abs(F.g[1])), nar = isNarrow(), u = 1 / (zz * tw), sd = Array.isArray(A.side) ? A.side[nar ? 0 : 1] : A.side,
-          room = Math.max(0, Math.min(0.96 - 0.078 * Math.sqrt(1 - g * g) * u, 0.78 - 0.032 * u)),      /* (the face whole, and both eyes well inside: never the far one against the edge) */
+          /* (24 Dec 2026, the judge of the opening: the room given to a look "slices off the back of her head at the left edge". A head goes 0.2 m back from its eyes) THE HEAD WHOLE, OR CUT BOLDLY: where the room before a face
+             would push the back of its head past the edge, the room gives way (and where it still does not fit, its size is written too large: a phone holds a profile whole to 0.26, a head half turned to 0.33); a face that fills
+             the picture, from 0.40 up, is cut, both its eyes well inside */
+          back = (0.085 * g + Math.hypot(0.115 * g, 0.09 * Math.sqrt(1 - g * g))) * u, room = lp(Math.max(-0.2, 0.95 - back), Math.max(0, 0.78 - 0.032 * u), smo(c01((size - 0.36) / 0.08))),
           xw = sd != null ? sd : -Math.sign(F.g[1]) * Math.min(g * (nar ? 0.42 : 0.30), nar ? 0.28 : 0.24, room), f = onBend(FOLLOW, size);
         turn = Math.atan(sx) - Math.atan(xw * tw) + f * F.d[0]; tip += f * 0.8 * F.d[1]; }
       yaw.rotation.y -= turn * w; pitch.rotation.x += tip * w; yaw.updateMatrixWorld(true);
     }
+    /* (24 Dec 2026, read off the film: at her nearest, "Nobody's touching it", one of her eyes stood past the picture's edge) THE FACE IS PLACED AFTER EVERYTHING THAT MOVES IT: the acting body (src/faces/body.mjs: a chest's lean, the
+       hips' sway) is laid after a film's own frame, and the lens had read her head before it, up to six centimetres short. So the turn is worked out last, from the look the shot had before the hand and a blow were laid on it, and added to
+       the look as it stands: a start at a knock is never taken back out of the picture */
+    const LATE55 = { A: null, name: '', keys: null, t: 0, r: [0, 0, 0] };
+    function frameLate(t) {
+      const Q = LATE55, A = Q.A; if (!A || Q.t !== t) return; Q.A = null; const y1 = yaw.rotation.y, p1 = pitch.rotation.x, r1 = camera.rotation.z, c1 = camera.rotation.y; yaw.rotation.y = Q.r[0]; pitch.rotation.x = Q.r[1]; camera.rotation.z = Q.r[2]; camera.rotation.y = 0;
+      frameFace(Q.name, A, t, Q.keys); yaw.rotation.y = y1 + yaw.rotation.y - Q.r[0]; pitch.rotation.x = p1 + pitch.rotation.x - Q.r[1]; camera.rotation.z = r1; camera.rotation.y = c1; yaw.updateMatrixWorld(true);
+    }
+    const lateWrap = (films, end) => { const put = (f) => (...a) => { const X = f(...a); if (X && X.late && X.frame) { const g = X.frame; X.frame = (t) => { const r = g.call(X, t); X.late(t); return r; }; } return X; }; for (const n in films) if (typeof films[n] === 'function') films[n] = put(films[n]); if (end && end.end) end.end = put(end.end); };
     /* A PERSON ON THE MOVE, for a shot's aim: where they are now, a tenth of a second behind them (walkLag, kept every frame): `goWith('cheryl', 1.25)`, [aside] more by dx, dz; between two of them, a list */
     const LAG55 = { id: '', t: 0, p: {} };
     function walkLag(name, t, cut) { const G = LAG55, dt = t - G.t, whole = G.id !== name || cut || dt < -1e-3 || dt > 0.35; G.id = name; G.t = t; const k = whole ? 1 : 1 - Math.exp(-Math.max(0, dt) / 0.055);
@@ -574,7 +586,7 @@
       }
       /* the lens breathing */
       /* (R198: the breath stays in his own eyes; every other shot is held by a hand) */
-      frameFace(name, A, t, keys);
+      if (!FRAMED.has(name)) keepFace(A); else { LATE55.A = A; LATE55.name = name; LATE55.keys = keys; LATE55.t = t; LATE55.r = [yaw.rotation.y, pitch.rotation.x, camera.rotation.z]; }      // (a film directed so has its face placed last of all: frameLate)
       if (!handOn(name, t, keys, A, at)) {
         const L = LIFE[name] != null ? LIFE[name] : 0.6;
         yaw.rotation.y += 0.0032 * L * lifeN(t, 0.41, 0.93, 1.71);
@@ -753,6 +765,7 @@
           if (post) post(t);
           f1Levels(); stepsSound();
         },
+        late: frameLate,
         /* (the lens's own turn, which only an ending's knock aside writes, given back however the film ends: a skip in the
            middle of a knock leaves no frame after it to take it back) */
         end() { F1.film = ''; camera.rotation.y = 0; camera.position.set(0, 0, 0); if (kit && kit.press) kit.press(0); if (kit && kit.hush) kit.hush(0, { secs: 0 }); for (const n of Object.keys(WORLD.ROOMS)) { WORLD.mirrorPose(n, 'hang'); WORLD.mirrorAt(n, 0); if (WORLD.mirrorMarks) WORLD.mirrorMarks(n, null); } exRoomOff(); exReset(); if (onEnd) onEnd(); }
@@ -1473,24 +1486,28 @@
       k(W.open + 0.9, 'open', [W.IN[0] - 0.15, EYE, W.IN[1]], herLive, 56, 46);
       k(T.her, 'her', [D.at.x + 0.1, EYE, dz], herLive, 52, 42);
       k(cA - 0.02, 'her', [D.at.x, EYE, dz], herLive, 50, 40);
-      const SH = shotF, BH = [FL9.x + 2.12, 1.60, dz - 0.20], TH = headAt('cheryl', -0.07), BC = [HX - 0.60, 1.52, HZ - 0.62], TZ = headAt('zavier', -0.12);
+      const SH = shotF, BH = [FL9.x + 2.16, 1.60, dz - 0.35], PH = [FL9.x + 0.98, 1.52, dz - 0.36], BC = [HX - 0.60, 1.52, HZ - 0.62], BZ = [HX - 0.05, 1.54, dz + 0.42], in4 = (L => Number.isFinite(L) ? L : T.zv55k1)(T.ch55k0) - 0.15;
       keys = keys.concat(
-        SH(cA, (L => Number.isFinite(L) ? L : T.zv55k1)(T.ch55k0) - 0.15, 'two', [FL9.x - 0.42, 1.36, dz - 2.7], [FL9.x + 0.40, 1.30, dz], [54, 42], [FL9.x - 0.42, 1.36, dz - 2.45], [FL9.x + 0.40, 1.31, dz], [52, 40], { p: [[FL9.x - 0.42, 1.36, dz - 3.9], [FL9.x + 0.38, 1.30, dz], [FL9.x - 0.42, 1.36, dz - 3.7], [FL9.x + 0.38, 1.31, dz]] }),
-        Number.isFinite(T.ch55k0) ? SH(T.ch55k0 - 0.15, T.zv55k1 - 0.15, 'toHer', BH, TH, [44, 34], [BH[0] - 0.08, BH[1], BH[2]], TH, [42, 32], {}) : [],
-        SH(T.zv55k1 - 0.15, T.ch55k7 - 0.15, 'toHim', BC, TZ, [43, 40], [BC[0] + 0.04, BC[1], BC[2] + 0.03], TZ, [41, 38], {}),
-        SH(T.ch55k7 - 0.15, k7b, 'toHer', BH, TH, [42, 32], [BH[0] - 0.14, BH[1], BH[2] + 0.02], TH, [39, 29], {}),
+        /* FROM THE DARK OF HIS OWN ROOM: her face in the lit gap between the door's edge and his back, small and a long way off, as if the room were looking at them (it was two people standing in a
+           corridor, seen from the side). Then each of them, over the other's shoulder where a picture has room for the listener's whole head and shoulder (`BH`, `BC`: a desktop), alone where it has not (`PH`, a phone) */
+        heldF(cA, in4, 'dark4', [R9.X(2.90), 1.47, dz - 0.56], [HX + 0.42, 1.36, HZ + 0.03], [35, 30], { focus: false, eyes: ['cheryl'], p: [null, [HX + 0.42, 1.36, HZ + 0.07]] }),
+        Number.isFinite(T.ch55k0) ? faceF(T.ch55k0 - 0.15, T.zv55k1 - 0.15, 'toHer', 'cheryl', BH, [0.18, 0.28], null, { pe: [PH], side: [null, 0.32] }) : [],
+        faceF(T.zv55k1 - 0.15, T.ch55k7 - 0.15, 'toHim', 'zavier', BC, [0.18, 0.26], null, { side: [null, -0.18] }),
+        faceF(T.ch55k7 - 0.15, k7b, 'toHer', 'cheryl', BH, [0.21, 0.31], null, { pe: [PH], side: [null, 0.33] }),
         /* "and there was nobody outside." */
         SH(k7b, T.zv55k5 - 0.15, 'empty', [FL9.x + 0.02, 1.02, FL9.z + 2.6], [FL9.x, 1.12, dz - 2], [24, 20], [FL9.x + 0.02, 1.02, FL9.z + 2.1], [FL9.x, 1.12, dz - 2], [23, 19], { focus: false }),
-        SH(T.zv55k5 - 0.15, T.ch55k2 - 0.15, 'toHim', [BC[0] + 0.10, BC[1], BC[2] + 0.08], TZ, [40, 34], [BC[0] + 0.16, BC[1], BC[2] + 0.13], TZ, [38, 32], {}),
-        SH(T.ch55k2 - 0.15, k2b, 'close', [FL9.x + 0.98, 1.50, dz - 0.36], headAt('cheryl', -0.03), [40, 32], [FL9.x + 0.80, 1.49, dz - 0.35], headAt('cheryl', -0.03), [37, 29], {}),
-        /* "who was knocking?" from beside her own open door, and it goes on a moment after her */
-        SH(k2b, bk, 'behind6', FAR9(-0.52, 1.18, -1.22), [FL9.x + 0.40, 1.24, dz], [44, 34], FAR9(-0.34, 1.12, -1.10), [FL9.x + 0.46, 1.24, dz], [42, 32], { focus: false }),
+        faceF(T.zv55k5 - 0.15, T.ch55k2 - 0.15, 'toHim', 'zavier', BZ, [0.24, 0.35]),
+        /* THE NEAREST PICTURE OF THIS FILM: her face as she works it out. It stands while she is only unpacking; from "so if it wasn't you" it goes in, and is there on "and it wasn't me" */
+        faceF(T.ch55k2 - 0.15, k2b, 'close', 'cheryl', [FL9.x + 0.98, 1.50, dz - 0.36], [0.36, 0.48], { on: [T.ch55k2 + 2.6, T.ch55k2 + 5.6], s: [0.47, 0.63], e: [FL9.x + 0.84, 1.50, dz - 0.35] }),
+        /* "who was knocking?": as far off as the corridor goes, low, from beside her own open door: the black of her room at the picture's edge, and she a small figure at the other end */
+        SH(k2b, bk, 'behind6', FAR9(0.70, 1.02, -1.16), [FL9.x + 0.66, 1.20, dz], [50, 32], FAR9(0.70, 1.02, -0.86), [FL9.x + 0.66, 1.20, dz], [45, 29], { go: 1, focus: false, p: [null, [FL9.x + 0.74, 1.20, dz], null, [FL9.x + 0.70, 1.20, dz]] }),
         [Object.assign(keyAt(bk, 'her', [D.at.x, EYE, D.at.z], herLive, { cut: true, fp: 58, fd: 50 }), {}),
          /* (onto play's own look from the door station: yaw a quarter turn, the pitch a little down) */
          keyAt(T.end, 'her', [D.at.x, EYE, D.at.z], [D.at.x - 4, EYE - 0.2, D.at.z], { fp: 72, fd: 72 })]);
       const PT = { ch: headAt('cheryl'), zv: headAt('zavier'), lens: () => [D.at.x, EYE, D.at.z], hall: () => [FL9.x, 1.3, dz - 6], lift: () => [FL9.x - 0.2, 1.4, dz + 8], room: () => [FL9.x + 0.2, 0.9, dz - 1.5], floor: () => [FL9.x + 0.4, 0.4, dz], door6: () => [FL9.x + 0.9, 1.4, FL9.z + doorZ(B916)] };
       const LKH = [[-9, 'zv'], [T.ch55k7 + 2.3, 'hall'], [T.ch55k7 + 3.4, 'zv'], [T.ch55k7 + 4.9, 'lift'], [T.zv55k5 + 0.6, 'zv'], [T.ch55k2 + 1.5, 'room'], [T.ch55k2 + 3.1, 'zv'], [T.ch55k2 + 6.0, 'door6'], [T.hold + 0.2, 'zv']];
       const LKZ = [[-9, 'ch'], [T.ch55k7 + 5.0, 'lift'], [T.zv55k5 - 0.2, 'ch'], [T.zv55k5 + 2.5, 'floor'], [T.ch55k2 - 0.2, 'ch'], [T.ch55k2 + 6.3, 'door6']];
+      FRAMED.add('knock');      // (directed as frameFace reads it: each face by its size and its eyes)
       return stubFilm('knock', keys, [[0, 'LAMPS'], [T.her, 'HALL']], (t) => {
         FT55 = t; const C = cast.cheryl, Z = cast.zavier, out = t >= cA && t < bk;
         /* (M8) his room's air, the corridor coming in as his door opens, his room's music under the knock's own (z_tail.js) */
@@ -1522,7 +1539,7 @@
     function picKnockB(T) {
       const dz = FL9.z + doorZ(B914), dz6 = FL9.z + doorZ(B916), D = STATION.door, HS = STATION.hers, HX = D.cheryl.x, HZ = D.cheryl.z, SH = shotF;
       const ans = Number.isFinite(T.zv55k3) ? 'zv55k3' : 'zv55k2', rep = Number.isFinite(T.ch55k4) ? 'ch55k4' : 'ch55k3';
-      const BC = [HX - 0.52, 1.52, HZ - 0.55], TZ = headAt('zavier', -0.10), blow = T.turn - 0.37, in6 = T.follow + 2.5;
+      const BZ = [HX - 0.05, 1.54, dz + 0.42], blow = T.turn - 0.37, in6 = T.follow + 2.5;
       /* (corners a walker takes: out of the doorway, down the corridor, in at her door's middle, past the bed's foot) */
       const HERK = [[HX, HZ], [FL9.x + 0.16, dz - 2.4], [FL9.x + 0.22, dz6 + 1.0], [FL9.x + 0.55, dz6 + 0.1]], HISK = [[KNK.z.x - 0.10, KNK.z.z], [FL9.x + 0.30, dz - 0.5], [FL9.x - 0.22, dz - 2.6], [FL9.x - 0.15, dz6 + 1.0], [FL9.x + 0.5, dz6 + 0.1]];
       /* (R118, 22 Dec 2026: "When cheryl exits the room, she clips into her room's cupboard") THE WAY THROUGH HER ROOM'S ENTRY. The wardrobe's front stands 3.46 m from the shared
@@ -1531,17 +1548,20 @@
       const HERI = [[FL9.x + 0.30, dz6 + 0.25], [R6.X(0.5), dz6 + 0.02], [R6.X(1.2), R6.Z(2.98)], [R6.X(2.2), R6.Z(2.80)], [R6.X(4.7), R6.Z(2.75)], [HS.cheryl.x, HS.cheryl.z]], HISI = [[FL9.x - 0.05, dz6 + 2.2], [FL9.x + 0.55, dz6 + 0.08], [R6.X(0.6), dz6 + 0.02], [R6.X(1.05), R6.Z(2.98)]];
       const h0 = T.follow - 0.1, hv = 1.3, vh6 = 1.35, h6 = in6 - 1.2;                    // (his walk's pace; `h6`: she is coming through her door as the picture finds the empty room, and has the length of it to cross at her own pace, R93)
       const keys = [].concat(
-        SH(0, T[rep] - 0.15, 'toHim', BC, TZ, [42, 35], [BC[0] + 0.14, BC[1], BC[2] + 0.11], TZ, [39, 32], {}),
-        SH(T[rep] - 0.15, blow, 'close', [FL9.x + 0.90, 1.50, dz - 0.36], headAt('cheryl', -0.03), [40, 31], [FL9.x + 0.76, 1.49, dz - 0.35], headAt('cheryl', -0.03), [37, 28.5], {}),
+        /* (it goes in as he gives up the easy answer, and is there on "that wall") */
+        faceF(0, T[rep] - 0.15, 'toHim', 'zavier', BZ, [0.23, 0.33], { on: [T[ans] + 1.9, T[ans] + 4.9], s: [0.32, 0.45], e: [BZ[0] + 0.14, BZ[1], BZ[2] - 0.05] }),
+        /* THE NEAREST of this one: "please don't tell me things like that"; and the blow, from as far away as the corridor goes */
+        faceF(T[rep] - 0.15, blow, 'close', 'cheryl', [FL9.x + 0.90, 1.50, dz - 0.36], [0.37, 0.50], { on: [T[rep] + 1.4, T[rep] + 4.4], s: [0.48, 0.64], e: [FL9.x + 0.78, 1.50, dz - 0.35] }),
         /* the blow */
-        SH(blow, T.ch55k6 - 0.12, 'behind6', FAR9(-0.46, 1.16, -1.05), [FL9.x + 0.42, 1.28, dz], [42, 32], FAR9(-0.40, 1.15, -0.98), [FL9.x + 0.42, 1.28, dz], [41, 31], { focus: false }),
-        SH(T.ch55k6 - 0.12, T.follow, 'strange', [FL9.x - 0.40, 1.44, dz - 2.35], [HX + 0.18, 1.42, HZ], [42, 33], [FL9.x - 0.36, 1.44, dz - 2.12], [HX + 0.18, 1.425, HZ], [40, 31.5], { p: [null, headAt('cheryl', -0.05)] }),
-        SH(T.follow, in6, 'down', FAR9(-0.55, 0.86, -1.35), [FL9.x + 0.02, 1.14, dz - 1.4], [54, 42], FAR9(-0.55, 0.92, -1.45), [FL9.x + 0.05, 1.20, dz6 + 2.2], [56, 44], { focus: false }),
+        heldF(blow, T.ch55k6 - 0.12, 'behind6', FAR9(0.70, 1.02, -1.16), [FL9.x + 0.66, 1.20, dz], [50, 32], { focus: false, p: [null, [FL9.x + 0.74, 1.20, dz]] }),
+        faceF(T.ch55k6 - 0.12, T.follow, 'strange', 'cheryl', [FL9.x - 0.40, 1.44, dz - 2.35], [0.22, 0.24], null, { side: [null, 0.16] }),
+        SH(T.follow, in6, 'down', FAR9(-0.55, 0.86, -1.35), goWith('cheryl', 1.14, 0, 0, [FL9.x + 0.02, 1.14, dz - 1.4]), [54, 42], FAR9(-0.55, 0.92, -1.45), goWith('cheryl', 1.20, 0, 0, [FL9.x + 0.05, 1.20, dz6 + 2.2]), [54, 42], { focus: false }),
         SH(in6, T.end, 'in6', [R6.X(6.25), 1.62, R6.Z(2.95)], [R6.X(0.2), 1.12, R6.Z(2.75)], [60, 46], [R6.X(6.05), 1.58, R6.Z(2.90)], [R6.X(0.2), 1.12, R6.Z(2.75)], [58, 44], { focus: false }));
       const PT = { ch: headAt('cheryl'), zv: headAt('zavier'), door6: () => [FL9.x + 0.9, 1.4, dz6], floor: () => [FL9.x + 0.4, 0.4, dz], wall: () => [FL9.x + 0.95, 1.5, dz - 3], glass: () => [R6.mirror.at[0], 1.4, R6.mirror.at[2]], in: () => [R6.X(2.5), 1.3, R6.Z(2.6)] };
       const LKH = [[-9, 'zv'], [T[rep] + 0.1, 'zv'], [T.turn - 0.28, 'door6'], [T.ch55k6 + 1.7, 'zv'], [T.ch55k6 + 3.1, 'door6'], [in6, 'in'], [in6 + 1.2, 'glass']];
       const LKZ = [[-9, 'ch'], [T[ans] + 2.4, 'wall'], [T[ans] + 3.9, 'ch'], [T.turn - 0.2, 'door6'], [T.ch55k6 + 0.4, 'ch'], [T.follow, 'door6'], [in6 + 0.6, 'glass']];
       keys.blows = [[T.turn - 0.35, 1]];
+      FRAMED.add('knockB');      // (directed as frameFace reads it: each face by its size and its eyes)
       return stubFilm('knockB', keys, [[0, 'HALL'], [in6, 'LAMPS']], (t) => {
         FT55 = t; const C = cast.cheryl, Z = cast.zavier;
         /* (M8) the corridor, then her room's air as he follows her in; his room's music on under it all */
