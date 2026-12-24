@@ -114,7 +114,7 @@
   u55zsettle: ['u55zsettle', 1],    // fx, 2.07 s, cue ~0.36: he steadies himself: in by the nose, a long breath out (R198)
   u55ztake: ['u55ztake', 1],        // fx, 0.59 s, cue ~0.5: the breath the connection takes (R198)
   u55zlet: ['u55zlet', 1],          // fx, 0.82 s, cue ~0.42: the breath he held for the mirror, let go (R198)
-  u55zrecover: ['u55zrecover', 1],  // fx, 2.82 s, cue ~0.38: himself again: out, in, out (R198)
+  u55zrecover: ['u55zrecover', 1],  // fx, 0.94 s, cue ~0.38: himself again: one breath let go (R198)
   u55ztired: ['u55ztired', 1],      // fx, 1.23 s, cue ~0.34/0.36: a tired breath out in the new room (R198)
   u55zguilt: ['u55zguilt', 1],      // fx, 1.01 s, cue ~0.36: a heavy breath out (R198)
   u55zend: ['u55zend', 1],          // fx, 0.92 s, cue ~0.3/0.32: the night's last breath (R198)

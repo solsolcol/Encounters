@@ -4269,6 +4269,8 @@
     }
     /* a moment's own look over the place's (a glimpse, the connection's white): null gives the place's back */
     function worldGradeOver(o, secs = 0.6) { gradeOver = o || null; worldGrade(secs); }
+    /* how much of its own strength a light has while a film dips it (1: as its look has it) */
+    function lightDip(what) { const v = lookOver[what]; if (v == null) return 1; const L = LOOKS_ON[lookNameW] || {}, b = L[what] != null ? L[what] : 1; return b > 0.01 ? Math.min(1, Math.max(0.05, v / b)) : 1; }
     function worldLight(what, k) { if (k == null) delete lookOver[what]; else lookOver[what] = k; worldLook(lookNameW); }
     const BG_OF = Object.fromEntries(Object.entries(PRESETS).map(([n, P]) => [P.bg, n]));
 

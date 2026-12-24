@@ -37,7 +37,7 @@ PIECES = {
     'u55zsettle': [['settle2_c', 0.19, 0.84, -5, 0.24], ['u55zguilt_a', 0.07, 1.25, 0, 0]],             # steadying himself, alone with it
     'u55ztake': [['u55zwake_b', 0.03, 0.62, 0, 0]],                                                     # the breath the connection takes
     'u55zlet': [['u55zlet_c', 0.04, 0.86, 0, 0]],                                                       # the held breath let go
-    'u55zrecover': [['u55zlet_b', 0.06, 1.0, 0, 0.10], ['settle2_c', 0.19, 0.84, -7, 0.10], ['u55ztired_b', 0.07, 1.10, -2, 0]],      # himself again
+    'u55zrecover': [['u55zlet_b', 0.06, 1.0, 0, 0]],                                                     # himself again: one breath let go (it was three: a breath heard several times over is not used, his either: R37)
     'u55ztired': [['u55ztired_b', 0.07, 1.30, 0, 0]],                                                   # the new room, quiet
     'u55zguilt': [['u55zlet_b', 0.06, 1.07, 0, 0]],                                                     # what she said, taken
     'u55zend': [['u55zstep_c', 0.05, 0.97, 0, 0]],                                                      # the night's last breath
