@@ -20,7 +20,9 @@ def take(u):
         with tarfile.open(f) as t:
             for m in t.getmembers():
                 if m.isfile() and '/films/' in m.name: m.name = os.path.basename(m.name); t.extract(m, o, filter='data')
-        tell('FILMS of build', n, 'in', o, '(%d)' % len([x for x in os.listdir(o) if x.endswith('.mp4')]))
+                elif m.isfile() and '/pairs/' in m.name: m.name = os.path.basename(m.name); os.makedirs(os.path.join(D, 'pairs-' + n), exist_ok=True); t.extract(m, os.path.join(D, 'pairs-' + n), filter='data')
+                elif m.isfile() and m.name.endswith('pairs.key.json'): m.name = 'pairs-' + n + '.key.json'; t.extract(m, D, filter='data')
+        tell('FILMS of build', n, 'in', o, '(%d)' % len([x for x in os.listdir(o) if x.endswith('.mp4')]), '· pairs for a judge:', len(os.listdir(os.path.join(D, 'pairs-' + n))) if os.path.isdir(os.path.join(D, 'pairs-' + n)) else 0)
     os.remove(f)
 W = []; busy = lambda: any(w.is_alive() for w in W)
 while time.time() - T0 < 27 * 60:

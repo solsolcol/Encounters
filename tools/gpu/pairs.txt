@@ -1,0 +1,19 @@
+# pairs.txt · the moments of every build laid beside the build before it, in shuffled pairs, by the rented machine itself (all.sh, after the films; tools/gpu/pairs.py): <film>:<from>:<step>:<pictures>. A blind judge can begin the minute they are home (SHIPDIR/pairs-<build>, its key beside it, never inside).
+open:9.0:0.4:7
+open:20.2:0.4:7
+open:40.0:0.6:7
+open:52.0:0.4:7
+open:62.0:0.4:7
+open:92.0:0.5:7
+knock:7.2:0.45:7
+knock:22.6:0.45:7
+mirror:3.0:0.6:7
+mirror:25.0:0.5:7
+mirrorB:8.0:0.5:7
+endA:86.0:0.5:7
+endA:98.0:0.5:7
+endB:6.0:0.4:7
+endB:9.0:0.4:7
+endC:92.0:0.6:7
+endD:104.0:0.5:7
+endD:124.0:0.5:7

@@ -47,6 +47,8 @@ CLAUDE.md's first section is the one-screen law. This is the manual behind it: e
 
 **While they run** I do the work only I can do: his words, direction, reading patches, merging, shipping. A message to a running agent costs it nothing: steer early.
 
+**What it hands over** (H-MOVE's way, the best of the day): a folder with `patch.diff`, the files it adds, and `lay.sh`, which checks, applies and copies them onto the tree in one go; the finished chapter's sha1, so what was laid can be held against what was tested; and ten lines: what it brings, its checks with their numbers, what it did NOT check.
+
 **When one hands in**: section 6. A finished agent is told what became of its piece only if it must go on.
 
 **An agent stops at 200 turns** with a half-sentence for a report: it is not finished. Send it one message with what is left, numbered, and it goes on where it stood.
