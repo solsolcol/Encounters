@@ -2156,9 +2156,10 @@
     /* (24 Dec 2026, HUNT-GONE) HIS DOOR, SEEN FROM INSIDE. Since the rooms have their real light (build 170) the lamps by the bed hardly reach it, and with the deep blacks (186) the door he goes to as she knocks was 94 to 99 % black on a phone,
        its lever and its peephole with it. The lamps' light laid on the leaf's own wood, as every lamp's light is (v9.4: 0.36, of three strengths looked at on a phone's page); and what tells of a lit corridor behind a shut door: the line of light under it with its spill on the floor, the bright
        point in its peephole. Those three burn with the wall lamp outside and are gone as the door opens (doorOpen) */
-    { const D = FLOORS[9].doors['914'], w = DOOR_W - 0.012, h = DOOR_H - 0.012, S = D.sill = new THREE.Group(); D.piv.add(S);
+    /* (and hers, the same evening: as she runs for it in ending B her black hair was gone against it, a woman without a head) */
+    for (const no of ['914', '916']) { const D = FLOORS[9].doors[no], w = DOOR_W - 0.012, h = DOOR_H - 0.012, S = D.sill = new THREE.Group(); D.piv.add(S);
       const L = FLOORS[9].lamps.reduce((a, b) => (b.z != null && (!a || Math.abs(b.z - D.zc) < Math.abs(a.z - D.zc)) ? b : a), null);
-      const wood = pool(0.0236, h / 2 + 0.006, w / 2, w, h, 0xffffff, 0.36, { map: mDoorWood.map, parent: D.piv, rx: 0, ry: Math.PI / 2, look: 'r914Lamp' }); wood.rlIn = null;      // (whole: the real light takes nothing off it)
+      const wood = pool(0.0236, h / 2 + 0.006, w / 2, w, h, 0xffffff, 0.36, { map: mDoorWood.map, parent: D.piv, rx: 0, ry: Math.PI / 2, look: 'r' + no + 'Lamp' }); wood.rlIn = null;      // (whole: the real light takes nothing off it)
       const line = pool(0.0245, 0.008, w / 2, w - 0.02, 0.016, 0xffd49a, 0.8, { parent: S, rx: 0, ry: Math.PI / 2 }), spill = pool(0.27, 0.006, w / 2, 0.50, w + 0.16, 0xffd49a, 0.16, { parent: S }), eye = pool(0.035, 1.42, w / 2, 0.016, 0.016, 0xffe2b0, 0.8, { parent: S, rx: 0, ry: Math.PI / 2 });
       const uw = wood.q.geometry.attributes.uv, us = spill.q.geometry.attributes.uv; for (let i = 0; i < 4; i++) { uw.setXY(i, uw.getY(i) * h, uw.getX(i) * w); us.setX(i, 0.5 + 0.5 * us.getX(i)); }      // (the grain up the door, at its real size; the spill brightest at the gap)
       L.pools.push(line, spill, eye); }
