@@ -138,7 +138,7 @@ def builds(watch=False):
         for h in H:
             for b in order(): last[h] = (b, D[b][h]) if h in D[b] else last.get(h)
         red = [f'`{h}` (build {last[h][0]}): {last[h][1]["last"]}' for h in H if not last[h][1]['ok']]; cell = lambda x: '' if not x else (f'{x["secs"]} s' if x['ok'] else '**RED**')
-        s = '# The harnesses, build by build\n\nWritten by `python3 -I tools/farm/farm.py builds` (docs/WORKFLOW.md, "The farm"): every push with a new BUILD number runs them on GitHub\'s machines by itself. A gap: the run for the build before was still at work. A number: green, in so many seconds, drawn in software. `step` and `cine` are not here: they need the rented card.\n\n**Red as they stand:** ' + ('none' if not red else '\n- ' + '\n- '.join(red)) + '\n\n| | ' + ' | '.join(B) + ' |\n|---|' + '---|' * len(B) + '\n' + ''.join(f'| {h} | ' + ' | '.join(cell(D[b].get(h)) for b in B) + ' |\n' for h in H)
+        s = '# The harnesses, build by build\n\nWritten by `python3 -I tools/farm/farm.py builds` (docs/WORKFLOW.md, "The farm"): every push with a new BUILD number runs them on GitHub\'s machines by itself. A gap: the run for the build before was still at work. A number: green, in so many seconds, drawn in software. `step`, `cine` and `leak` are not here: they need the rented card.\n\n**Red as they stand:** ' + ('none' if not red else '\n- ' + '\n- '.join(red)) + '\n\n| | ' + ' | '.join(B) + ' |\n|---|' + '---|' * len(B) + '\n' + ''.join(f'| {h} | ' + ' | '.join(cell(D[b].get(h)) for b in B) + ' |\n' for h in H)
         p = R / 'docs/FARM.md'; was = p.read_text(encoding='utf-8') if p.exists() else ''; p.write_text(s, encoding='utf-8'); return s != was
     while True:
         for r in api('actions/workflows/farm.yml/runs?per_page=25&event=push').get('workflow_runs', []):
@@ -162,18 +162,20 @@ def builds(watch=False):
 HARD = {'hud': 120, 'final': 60, 'walk': 60, 'fixture': 120, 'leak': 60}
 # the longest begin first (their seconds there, 24 Dec 2026), so that all end about together
 LONG = ['fixture', 'hud', 'walk', 'leak', 'resume', 'final', 'restart', 'inv', 'menu', 'sound', 'tick', 'perf', 'sanity', 'pile', 'state']
-# RED THERE, GREEN ON THE CARD, twice each: they read a moment after a fixed wait, and a machine that draws in software is not there yet. They stay on the rented machine (REAL_GPU=1); asked by name they run here all the same
-CARD = {'step': 'the decision has not opened again 4 s after the key', 'cine': "a scene's fade and the prologue's black are read a drawn frame too soon"}
+# RED THERE, GREEN ON THE CARD, the same day: they read a moment after a fixed wait, and a machine that draws in software is not there yet. They stay on the rented machine (REAL_GPU=1); asked by name they run here all the same
+CARD = {'step': 'the decision has not opened again 4 s after the key', 'cine': "a scene's fade and the prologue's black are read a drawn frame too soon", 'leak': 'pieces are counted after a fixed wait: green there on 195, red on 197, green on the card'}
 def harness(names, o):
     t = (R / 'runtests.mjs').read_text(encoding='utf-8'); L = re.findall(r"name: '(\w+)',\s*file: '([\w.]+)'.*?group: '(\w+)'", t)
     if len(L) < 20: sys.exit('runtests.mjs is not written as it was: its list cannot be read')
     pick = [n for n, f, g in L if n in names or ((not names or 'all' in names or '@' + g in names) and n not in CARD)]; pick.sort(key=lambda n: LONG.index(n) if n in LONG else 99)
-    if (not names or 'all' in names) and not o.get('quiet'): say('these two stay on the rented card: ' + '; '.join(f'{k} ({v})' for k, v in CARD.items()))
+    if (not names or 'all' in names) and not o.get('quiet'): say('these stay on the rented card: ' + '; '.join(f'{k} ({v})' for k, v in CARD.items()))
     if not pick: sys.exit('no such harness: ' + ' '.join(n for n, _, _ in L))
     out = [(n, f'node runtests.mjs {n}', HARD.get(n, o['mins'])) for n in pick if n != 'walk']
     if 'walk' in pick:      # (one chapter a machine, by the test's own list, so a chapter added to it is walked here too; three heavy ones in one browser took all of a machine's memory)
         K = re.findall(r"'(\w+)'", re.search(r'const KEYS = \[([^\]]*)\]', (R / 'walktest.mjs').read_text(encoding='utf-8'))[1]); at = min(len(out), sum(LONG.index(n) < 2 for n in pick if n in LONG and n != 'walk'))
         out[at:at] = [('walk ' + k, f'WALK_ONLY={k} node runtests.mjs walk', HARD['walk']) for k in K]
+    if 'hud' in pick and 'HUD_ONLY' in (R / 'hudtest.mjs').read_text(encoding='utf-8'):      # (its eight checks, a machine each)
+        P = re.findall(r"'(\w+)'", re.search(r'const PARTS = \[([^\]]*)\]', (R / 'hudtest.mjs').read_text(encoding='utf-8'))[1]); at = next(i for i, j in enumerate(out) if j[0] == 'hud'); out[at:at + 1] = [('hud ' + k, f'HUD_ONLY={k} node runtests.mjs hud', HARD['hud']) for k in P]
     return out      # (through runtests.mjs: a harness that prints a fault and still ends well is red there)
 
 if __name__ == '__main__':
