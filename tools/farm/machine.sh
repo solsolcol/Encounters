@@ -15,10 +15,10 @@ git sparse-checkout init --no-cone && { echo '/*'; for e in mp3 wav jpg png webp
 for i in 1 2 3; do git fetch -q --depth 1 --filter=blob:none origin "$FARM_COMMIT" 2>> "$OUT/machine.txt" && break; sleep 4; done
 git -c advice.detachedHead=false checkout -q -f FETCH_HEAD 2>> "$OUT/machine.txt" || tell "NOT RUN: the commit $FARM_COMMIT could not be fetched" 0
 say "the project: $(git log -1 --format='%h %s' | cut -c1-90) ($(du -sm --exclude=.git . | cut -f1) MB)"
-if [ -n "${FARM_PATCH:-}" ]; then git apply --whitespace=nowarn "$FARM/$FARM_PATCH" 2>> "$OUT/machine.txt" && say "the patch is on it" || tell "NOT RUN: the patch does not apply to ${FARM_COMMIT:0:8}" 0
-  # (a patch of a chapter's parts: the chapter is put together from them, as at home)
-  for v in $(git status --porcelain | cut -c4- | sed -n 's#^\(masters/[^/]*\)/parts/.*#\1#p' | sort -u); do python3 -I "$v/assemble.py" > "$OUT/assemble.txt" 2>&1 && say "$(tail -n 1 "$OUT/assemble.txt" | cut -c1-160)" || { cat "$OUT/assemble.txt" >> "$WORDS"; tell "NOT RUN: $v does not assemble" 0; }; done; fi
+if [ -n "${FARM_PATCH:-}" ]; then git apply --whitespace=nowarn "$FARM/$FARM_PATCH" 2>> "$OUT/machine.txt" && say "the patch is on it" || tell "NOT RUN: the patch does not apply to ${FARM_COMMIT:0:8}" 0; fi
 PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci --ignore-scripts --no-audit --no-fund > "$OUT/npm.txt" 2>&1 || PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci --ignore-scripts --no-audit --no-fund > "$OUT/npm.txt" 2>&1 || tell "NOT RUN: the packages did not install" 0; say "packages"
+# (a patch of a chapter's parts: the chapter is put together from them, as at home)
+if [ -n "${FARM_PATCH:-}" ]; then for v in $(git status --porcelain | cut -c4- | sed -n 's#^\(masters/[^/]*\)/parts/.*#\1#p' | sort -u); do python3 -I "$v/assemble.py" > "$OUT/assemble.txt" 2>&1 && say "$(tail -n 1 "$OUT/assemble.txt" | cut -c1-160)" || { cat "$OUT/assemble.txt" >> "$WORDS"; tell "NOT RUN: $v does not assemble" 0; }; done; fi
 mkdir -p node_modules/.cache "$HOME/.enc-kept"; cp -r "$HOME/.enc-kept/." node_modules/.cache/ 2> /dev/null
 if want build; then ENC_DISTLINK=1 ENC_NOZIP=1 npm run build > "$OUT/build.txt" 2>&1; x=$?; say "built: $x"; [ -f dist/index.html ] || { cat "$OUT/build.txt" >> "$WORDS"; tell "NOT RUN: it does not build" 0; }; rm -rf "$HOME/.enc-kept"; cp -r node_modules/.cache "$HOME/.enc-kept"; fi
 wait; want browser && { npx playwright install chromium >> "$OUT/browser.txt" 2>&1 || tell "NOT RUN: no browser" 0; say "browser"; }      # (the project's own version of it: a word and done where it is there already)
