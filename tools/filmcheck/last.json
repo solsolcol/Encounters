@@ -1,16 +1,18 @@
 {
  "chapter": "e5c5",
- "asset": "e5c5.d1f0dbf7ba.js",
- "sha1": "dcd28cd9a80c2bdf042a9f7d74af2a32b3464be0",
- "at": "2026-12-24T16:52:23.536Z",
+ "asset": "e5c5.e1007538e8.js",
+ "sha1": "59d1355dd98e2f3b4010b26b698dd31be07259f7",
+ "at": "2026-12-24T22:58:50.424Z",
  "films": {
-  "endB": {
-   "error": "page.evaluate: Target page, context or browser has been closed"
+  "open": {
+   "secs": 113.6,
+   "frames": 3408,
+   "faults": []
   }
  },
  "new": 0,
  "known": 0,
  "meant": 0,
- "dnf": 1,
+ "dnf": 0,
  "errors": 0
 }
