@@ -182,6 +182,7 @@ A = {
  176: [('The most memorable scene, not just the peak', 'live', 'what a player would tell a friend about each chapter')],
  177: [('What is special, memorable, iconic in each chapter', 'live', 'a line a chapter, sent to him; the pictures were taken from it')],
  178: [('Learn the faces from others: a library, or the values developers and animators use', 'live', 'build 173: every feeling as strong as actors were measured to make it, and a real person’s brows, lids and cheeks under every line, from an open library of thirty recorded people')],
+ 179: [('Master Zavier’s brows never joined: only slightly longer, as he asked', 'now', 'He is right: since build 173 a frown drew the two together until they met, over faint hair that lay between them before. A clear gap of plain skin at rest and in his deepest frown, each brow still the little longer he asked for')],
 }
 LEFT = [('The faces far more expressive, in every chapter', 'live in the finale (build 173), one line sent to you four ways; next, the other chapters, one at a time', 'open'),
         ('Season 2', 'your answers on its first episode', 'you'), ('The opening\'s pause and stutter', 'one more cause found and taken out in 171: your word on your phone', 'you')]
