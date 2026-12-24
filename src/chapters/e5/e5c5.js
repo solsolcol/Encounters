@@ -7053,8 +7053,8 @@
          the jam and goes past the cab's right windows (`by`: the second it is beside the cab, and its speed over the cab's), as every Bangkok jam has; a delivery rider with his box and
          another come the other way */
       { key: 'e4moto', tint: [1, 1, 1], lane: 'A', dz: 1.86, dir: 1, by: [16.5, 3.6], half: 0.96, lamp: 0.86, lw: 0.001, tw: 0.001, turn: Math.PI, rider: { who: 'devg', near: true, s: [0.03, 0.035, 0.045], t: [0.09, 0.13, 0.26], helmet: 0xc8201a } },
-      { key: 'e4moto', tint: [1, 1, 1], lane: 'D', dz: 1.1, dir: -1, v: 13.5, x0: 238.0, half: 0.96, lamp: 0.86, lw: 0.001, tw: 0.001, turn: Math.PI, name: 'delivery', rider: { who: 'devd', s: [0.03, 0.30, 0.13], t: [0.05, 0.05, 0.055], helmet: 0x1b8a48, box: 0x128a44 } },
-      { key: 'e4moto', tint: [1, 1, 1], lane: 'C', dz: -1.0, dir: -1, v: 12.0, x0: 352.0, half: 0.96, lamp: 0.86, lw: 0.001, tw: 0.001, turn: Math.PI, name: 'rider2', rider: { who: 'devf', s: [0.55, 0.12, 0.2], t: [0.08, 0.1, 0.18], helmet: 0xe8e4da } }
+      { key: 'e4moto', tint: [1, 1, 1], lane: 'D', dz: 1.6, dir: -1, v: 13.5, x0: 238.0, half: 0.96, lamp: 0.86, lw: 0.001, tw: 0.001, turn: Math.PI, name: 'delivery', rider: { who: 'devd', s: [0.03, 0.30, 0.13], t: [0.05, 0.05, 0.055], helmet: 0x1b8a48, box: 0x128a44 } },
+      { key: 'e4moto', tint: [1, 1, 1], lane: 'C', dz: 2.0, dir: -1, v: 12.0, x0: 352.0, half: 0.96, lamp: 0.86, lw: 0.001, tw: 0.001, turn: Math.PI, name: 'rider2', rider: { who: 'devf', s: [0.55, 0.12, 0.2], t: [0.08, 0.1, 0.18], helmet: 0xe8e4da } }
     ];
     { const mH = new THREE.PointsMaterial({ map: glowTex, color: 0xfff4e4, size: 1.5, sizeAttenuation: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
       const mT = new THREE.PointsMaterial({ map: glowTex, color: 0xff3424, size: 0.85, sizeAttenuation: true, transparent: true, opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending });
@@ -8407,7 +8407,7 @@
       add('deve', -5, F + 0.6, Math.PI - 0.8, I, forest, grey); add('devc', -92.6, F + 1.05, Math.PI + 0.25, I, black, khaki); add('deve', -94.9, F + 1.2, Math.PI - 0.2, I, teal, brown);
       /* the walkers: an old man walking the way the cab goes, a couple after him; a woman coming the other way past the hotel, a couple after her; a young man along the near fronts */
       walk('devd', -150, -86, F + 2.75, black, ink, 14.4); walk('devf', -80, -14, F + 2.42, brick, khaki); walk('devd', -80.1, -14.1, F + 2.86, mustard, khaki, 0.12);
-      walk('devb', 45, -21, F + 2.75, navy, khaki, 2.7); walk('devg', 112, 46, F + 2.42, maroon, grey); walk('deva', 112.3, 46.3, F + 2.86, cream, denim, 0.1);
+      walk('devb', 45, -27, F + 3.45, navy, khaki, 2.7); walk('devg', 112, 46, F + 2.42, maroon, grey); walk('deva', 112.3, 46.3, F + 2.86, cream, denim, 0.1);
       walk('devc', -124, -84, N - 2.8, brick, grey);
       return R;
     }

@@ -13,4 +13,4 @@ ln -sfn /root/enc/tools/gpu/env.sh /root/env.sh; source /root/env.sh
 [ -d /root/dist ] || { cp -r /workspace/site /root/dist 2>/dev/null; }
 [ -x /root/mp/bin/python ] || { python3 -m venv /root/mp && /root/mp/bin/pip install -q opencv-python-headless numpy scipy pillow > /root/mp.log 2>&1; }; say "python with opencv, numpy, scipy"
 nvidia-smi --query-gpu=name,utilization.gpu,memory.used --format=csv,noheader
-for l in 1 2 3 4 5 6; do pgrep -f "queue.sh $l\$" > /dev/null || (setsid nohup bash /root/enc/tools/gpu/queue.sh $l > /dev/null 2>&1 &); done; sleep 1; say "lanes working: $(pgrep -fc 'tools/gpu/queue.sh [1-6]$')"; echo UP_READY
+for l in 1 2 3 4 5 6; do pgrep -f "queue.sh $l\$" > /dev/null || (setsid nohup bash /root/enc/tools/gpu/queue.sh $l > /dev/null 2>&1 &); done; pgrep -f "gpu/watch.sh" > /dev/null || (setsid nohup bash /root/enc/tools/gpu/watch.sh "$B" > /dev/null 2>&1 &); sleep 1; say "lanes working: $(pgrep -fc 'tools/gpu/queue.sh [1-6]$')"; echo UP_READY

@@ -1,0 +1,11 @@
+# films.txt · what every build is filmed in by the rented card, without asking (watch.sh, all.sh), so that before and after can be laid side by side the minute a build is live: <film>=<from>-<to> in seconds. Longest first.
+endA=20-130
+endC=20-122
+endD=60-150
+open=5-60
+open=60-110
+knock=0-32
+mirror=0-32
+endB=0-40
+mirrorB=5-31
+knockB=0-20
