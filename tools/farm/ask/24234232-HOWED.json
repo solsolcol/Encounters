@@ -1,0 +1,26 @@
+{
+ "id": "24234232-HOWED",
+ "by": "H-OWED",
+ "commit": "0ee587819976d73d1eff2c0b5c2521eaeedb488f",
+ "jobs": [
+  {
+   "name": "late e5c3 e5c2",
+   "run": "for k in e5c3 e5c2; do NODRAW=1 timeout 1500 node tools/exam/exam.mjs $k --screens phone --only play-phone-A --out $FARM_OUT; grep 'late \\|silent' $FARM_OUT/$k/play-phone-A/log.txt | cut -c1-120; done",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "late e4c3 e4c2",
+   "run": "for k in e4c3 e4c2; do NODRAW=1 timeout 1500 node tools/exam/exam.mjs $k --screens phone --only play-phone-A --out $FARM_OUT; grep 'late \\|silent' $FARM_OUT/$k/play-phone-A/log.txt | cut -c1-120; done",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "late e5c4 e5c1",
+   "run": "for k in e5c4 e5c1; do NODRAW=1 timeout 1500 node tools/exam/exam.mjs $k --screens phone --only play-phone-A --out $FARM_OUT; grep 'late \\|silent' $FARM_OUT/$k/play-phone-A/log.txt | cut -c1-120; done",
+   "mins": 45,
+   "want": "build browser"
+  }
+ ],
+ "patch": "24234232-HOWED.patch"
+}
