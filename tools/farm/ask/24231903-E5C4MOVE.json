@@ -1,0 +1,21 @@
+{
+ "id": "24231903-E5C4MOVE",
+ "by": "E5C4-MOVE",
+ "commit": "79311b88aebc4ce6a989e45a805f23eb9c240b5d",
+ "most": 18,
+ "jobs": [
+  {
+   "name": "e5c4 as it is, phone 1",
+   "run": "bash farm-with/filmjob.sh e5c4 phone 1 intro=14.5-18#1 endA=15.5-19#1 fence=15.5-20#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c4 as it is, desk 1",
+   "run": "bash farm-with/filmjob.sh e5c4 desk 1 intro=14.5-18#1 endA=15.5-19#1 fence=15.5-20#1",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "24231903-E5C4MOVE.patch"
+}
