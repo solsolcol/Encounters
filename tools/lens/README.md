@@ -1,0 +1,8 @@
+# tools/lens · how a lens moves, theirs and ours (24 Dec 2026, R198)
+Written for the finale (docs/research/V34.0-LENS.md: what was measured, and what was built from it).
+- `python cam.py <video or address> <from s> <secs> <width> <out.npz>` any film's lens read off its picture: cuts, the background's own movement (people masked out), the largest face, how sharp it is against its room. Needs mediapipe's three models in /home/user/mpmodels (face_landmarker.task, selfie_multiclass.tflite, deeplab_v3.tflite). Nothing of a picture is kept.
+- `python cmp.py <name>=<npz>[,<npz>]` that reading in numbers, one film beside another: shot lengths, the hand in five bands of pace, the slow part, the pushes, the faces.
+- `CHFILE=<assembled chapter> ENC_DIST=<a build> node tools/lens/track.mjs <folder> [film ...]` every film's lens as it is, thirty times a second, on a phone's frame and a desktop's, nothing drawn (two minutes).
+- `node tools/lens/track.mjs - tools/lens/sight.js` whether anything stands between the lens and the face it looks at, every shot, both frames.
+- `python vad.py <video or address> <from s> <secs> <out.npy> <silero_vad.onnx>` where somebody speaks in a film (for cuts.py); `python shock.py <npz ...>` its blows, how far and how fast.
+- `python3 shots.py <folder> phone` every shot: how long, what the lens does, who speaks, how big the faces are. `hand.py`, `push.py`, `cuts.py` its hand, its pushes, where its cuts land against the lines. `heads.py <before> <after>` a face cut by the picture's edge, a phone and a desktop. `room.py` how much nearer each face could come. `jolt.py` the motion check's own limits, on a phone's frame too (the check itself reads one wide frame).

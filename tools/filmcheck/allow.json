@@ -78,5 +78,85 @@
   "t1": 11.4,
   "worst": 2.4,
   "why": "she starts at the bang (11.18 s): her brows go up in two frames, as a start does (the engine's reaction, laid over the performance)"
+ },
+ {
+  "film": "knockB",
+  "kind": "lens",
+  "who": "the camera",
+  "note": "its look, degrees/s changed in a frame",
+  "t0": 11.23,
+  "t1": 11.23,
+  "worst": 9.5,
+  "why": "the bang on her wall: a blow lands and the camera is struck with it (the bang on the wall; Until Dawn's own blows measured: docs/research/V34.0-LENS.md), then it settles over a second"
+ },
+ {
+  "film": "knockBP",
+  "kind": "lens",
+  "who": "the camera",
+  "note": "its look, degrees/s changed in a frame",
+  "t0": 10.97,
+  "t1": 10.97,
+  "worst": 9.6,
+  "why": "the bang on her wall: a blow lands and the camera is struck with it (the bang on the wall; Until Dawn's own blows measured: docs/research/V34.0-LENS.md), then it settles over a second"
+ },
+ {
+  "film": "mirror",
+  "kind": "lens",
+  "who": "the camera",
+  "note": "its look, degrees/s changed in a frame",
+  "t0": 13.03,
+  "t1": 13.03,
+  "worst": 12.9,
+  "why": "the first bang on her mirror: a blow lands and the camera is struck with it (the bang on the wall; Until Dawn's own blows measured: docs/research/V34.0-LENS.md), then it settles over a second"
+ },
+ {
+  "film": "mirror",
+  "kind": "lens",
+  "who": "the camera",
+  "note": "its look, degrees/s changed in a frame",
+  "t0": 14.3,
+  "t1": 14.4,
+  "worst": 10.1,
+  "why": "the second bang on her mirror: a blow lands and the camera is struck with it (the bang on the wall; Until Dawn's own blows measured: docs/research/V34.0-LENS.md), then it settles over a second"
+ },
+ {
+  "film": "mirror",
+  "kind": "lens",
+  "who": "the camera",
+  "note": "its look, degrees/s changed in a frame",
+  "t0": 15.63,
+  "t1": 15.63,
+  "worst": 15.3,
+  "why": "the third bang on her mirror, the hardest: a blow lands and the camera is struck with it (the bang on the wall; Until Dawn's own blows measured: docs/research/V34.0-LENS.md), then it settles over a second"
+ },
+ {
+  "film": "mirrorHeld",
+  "kind": "lens",
+  "who": "the camera",
+  "note": "its look, degrees/s changed in a frame",
+  "t0": 13.03,
+  "t1": 13.03,
+  "worst": 12.9,
+  "why": "the first bang on her mirror: a blow lands and the camera is struck with it (the bang on the wall; Until Dawn's own blows measured: docs/research/V34.0-LENS.md), then it settles over a second"
+ },
+ {
+  "film": "mirrorHeld",
+  "kind": "lens",
+  "who": "the camera",
+  "note": "its look, degrees/s changed in a frame",
+  "t0": 14.3,
+  "t1": 14.4,
+  "worst": 10.1,
+  "why": "the second bang on her mirror: a blow lands and the camera is struck with it (the bang on the wall; Until Dawn's own blows measured: docs/research/V34.0-LENS.md), then it settles over a second"
+ },
+ {
+  "film": "mirrorHeld",
+  "kind": "lens",
+  "who": "the camera",
+  "note": "its look, degrees/s changed in a frame",
+  "t0": 15.63,
+  "t1": 15.63,
+  "worst": 15.3,
+  "why": "the third bang on her mirror, the hardest: a blow lands and the camera is struck with it (the bang on the wall; Until Dawn's own blows measured: docs/research/V34.0-LENS.md), then it settles over a second"
  }
 ]
