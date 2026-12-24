@@ -425,7 +425,7 @@
     function decTick(wdt, st) {
       const P = cast.cheryl;
       if (st === 'decide' && decOpen) {
-        if (!DEC55.on) { DEC55.on = true; DEC55.t = 0; DEC55.y0 = yaw.rotation.y; DEC55.p0 = pitch.rotation.x; if (kit && kit.lens) kit.lens(50, { secs: 24 }); }
+        if (!DEC55.on) { DEC55.on = true; DEC55.t = 0; DEC55.y0 = yaw.rotation.y; DEC55.p0 = pitch.rotation.x; DEC55.f = DEC55.cx = undefined; DEC55.l0 = camera.fov; }
         DEC55.t += Math.max(0, Math.min(0.1, wdt || 0));
         if (P && P.ready && P.group.visible) {
           /* (her head itself, read from its bone each frame: where she stands left her face at the frame's left edge, her take
@@ -436,12 +436,20 @@
           /* (her face held in the picture's upper part, above the window: the look aimed below it by the angle that puts it
              0.42 of the half-height above the middle at the lens of this moment, so it stays there as the lens closes;
              aimed at her face, it stood behind the question on a phone, build 131's first pictures) */
-          /* (24 Dec 2026: the window over the picture is as tall as its words, and on a short page it left her nothing but her eyes) in the middle of what the window leaves of the page, read off
-             the window itself: 0.42 on a tall phone, as before, higher where the window reaches higher */
-          const pn = typeof document !== 'undefined' && document.querySelector ? document.querySelector('#decide .panel') : null, pr = pn && pn.getBoundingClientRect ? pn.getBoundingClientRect() : null, H = typeof innerHeight === 'number' ? innerHeight : 0;
-          const free = pr && H > 0 && pr.height > 0 ? Math.max(0.16, Math.min(0.62, pr.top / H)) : 0.44; DEC55.f = DEC55.f === undefined || DEC55.t < 0.1 ? free : DEC55.f + (free - DEC55.f) * Math.min(1, (wdt || 0) * 3);
-          const up = Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * Math.max(0.3, Math.min(0.78, 1 - (0.14 + DEC55.f))));
-          const ty = Math.atan2(-dx, -dz), tp = Math.atan2(dy, Math.hypot(dx, dz)) - up, u = smo(c01(DEC55.t / 1.4));
+          /* (24 Dec 2026: the window over the picture is as tall as its words, and on a short page, his own, it covered her mouth and chin and the stat rows crossed her forehead) HER WHOLE FACE, FROM HER
+             HAIR TO HER CHIN, IN WHAT THE WINDOW LEAVES OF THE PAGE, all of it read off the page itself: her chin clear of the window's top and of the dark that falls above it; the lens closes only as far as
+             her face still fits (50 degrees wherever it does, a tall phone and a desktop as before); and where the stat rows would cross her face she stands between them and the round buttons */
+          const box = (q) => { const e = typeof document !== 'undefined' && document.querySelector ? document.querySelector(q) : null; return e && e.getBoundingClientRect ? e.getBoundingClientRect() : null; };
+          const pr = box('#decide .panel'), H = typeof innerHeight === 'number' ? innerHeight : 0, W1 = typeof innerWidth === 'number' ? innerWidth : 0, ez = (k, to) => DEC55[k] === undefined || DEC55.t < 0.1 ? to : DEC55[k] + (to - DEC55[k]) * Math.min(1, (wdt || 0) * 3);
+          const f = DEC55.f = ez('f', pr && H > 0 && pr.height > 0 ? Math.max(0.16, Math.min(0.62, pr.top / H)) : 0.44);      // the share of the page's height the window leaves
+          const d = Math.max(0.3, Math.hypot(dx, dz)), TOP = 0.11, CHIN = 0.12, lens = Math.max(50, Math.min(DEC55.l0, 2 * THREE.MathUtils.radToDeg(Math.atan(1 / (2 * d * Math.max(0.2, (f - 0.055) / (TOP + CHIN)))))));
+          if (kit && kit.lens) kit.lens(DEC55.l0 + (lens - DEC55.l0) * smo(c01(DEC55.t / 24)), { secs: 0 });
+          const th = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2), m = 1 / (2 * d * th), eye = Math.min((0.14 + f) / 2, f - 0.045 - CHIN * m);      // m: the share of the page a metre takes where she stands; eye: where her eyes stand, from the page's top
+          const mE = 1 / (2 * d * Math.tan(THREE.MathUtils.degToRad(lens) / 2)), eyeE = Math.min((0.14 + f) / 2, f - 0.045 - CHIN * mE);      // the same at the lens's end: which side she stands is settled as the question opens, never on the way
+          const sr = box('#stats'), br = box('#mute'), face = 0.1 * mE * H, crossed = sr && br && sr.width > 0 && br.width > 0 && W1 > 0 && (eyeE - TOP * mE) * H < sr.bottom && W1 / 2 - face < sr.right && br.left - sr.right > face * 1.4;
+          const cx = DEC55.cx = ez('cx', crossed ? (sr.right * 0.57 + br.left * 0.43) / W1 : 0.5), side = Math.atan((2 * cx - 1) * th * (H > 0 ? W1 / H : 1));
+          const up = Math.atan(th * Math.max(0.1, Math.min(0.9, 1 - 2 * eye)));
+          const ty = Math.atan2(-dx, -dz) + side, tp = Math.atan2(dy, d) - up, u = smo(c01(DEC55.t / 1.4));
           yaw.rotation.y = DEC55.y0 + wrapPI(ty - DEC55.y0) * u; pitch.rotation.x = DEC55.p0 + (tp - DEC55.p0) * u;
         }
       } else if (DEC55.on) { DEC55.on = false; if (st === 'play' && kit && kit.lens) kit.lens(null, { secs: 0.6 }); }

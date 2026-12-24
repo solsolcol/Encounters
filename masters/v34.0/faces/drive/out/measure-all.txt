@@ -1,0 +1,93 @@
+our head c edge points 234 75 region 2514 rest gap mm -0.70 jaw at 1 opens 19.0 mm press at 1: -2.23 range of jaw 0.8*
+our head z edge points 417 108 region 3684 rest gap mm -0.95 jaw at 1 opens 14.5 mm press at 1: -2.35 range of jaw 0.8*
+nvidia Claire 96 49 530 rest gap 0.54 jawOpen 1 opens 27.9
+nvidia James 104 86 830 rest gap -2.68 jawOpen 1 opens 26.0
+ch55k3 4.96
+  LIP55 now    opens to   7.5 mm  shut on p b m: 3/3  worst -0.7 mm  loudness r=0.52 at +0 ms  (voiced 0.36; open in the pauses  2.0 mm)  speed 95th    51 mm/s  share of its movement 5-12 Hz  11%, over 12 Hz  0.2%  path 1.154 (6)
+  v23n shapes  opens to  20.6 mm  shut on p b m: 0/3  worst  5.3 mm  loudness r=0.35 at -67 ms  (voiced 0.14; open in the pauses 14.5 mm)  speed 95th   150 mm/s  share of its movement 5-12 Hz  13%, over 12 Hz  1.8%  path 1.428 (6)
+  v23n skin    opens to  15.4 mm  shut on p b m: 3/3  worst -2.8 mm  loudness r=0.15 at -50 ms  (voiced 0.01; open in the pauses 11.3 mm)  speed 95th   132 mm/s  share of its movement 5-12 Hz  12%, over 12 Hz  1.8%  path 1.428 (6)
+  v3n shapes   opens to  17.8 mm  shut on p b m: 2/3  worst  2.6 mm  loudness r=0.05 at -67 ms  (voiced -0.12; open in the pauses 14.9 mm)  speed 95th   118 mm/s  share of its movement 5-12 Hz  12%, over 12 Hz  0.1%  path 1.367 (6)
+  v3n skin     opens to  16.5 mm  shut on p b m: 3/3  worst  0.1 mm  loudness r=0.07 at -67 ms  (voiced -0.09; open in the pauses 13.8 mm)  speed 95th   129 mm/s  share of its movement 5-12 Hz  13%, over 12 Hz  0.2%  path 1.367 (6)
+  v3e shapes   opens to  17.3 mm  shut on p b m: 2/3  worst  2.4 mm  loudness r=0.07 at -67 ms  (voiced -0.13; open in the pauses 13.9 mm)  speed 95th   126 mm/s  share of its movement 5-12 Hz  12%, over 12 Hz  0.1%  path 1.375 (6)
+  v3e skin     opens to  16.2 mm  shut on p b m: 3/3  worst  0.3 mm  loudness r=0.06 at -67 ms  (voiced -0.13; open in the pauses 13.2 mm)  speed 95th   124 mm/s  share of its movement 5-12 Hz  12%, over 12 Hz  0.3%  path 1.375 (6)
+  lam shapes   opens to  13.4 mm  shut on p b m: 0/3  worst  4.1 mm  loudness r=0.08 at -100 ms  (voiced -0.17; open in the pauses 11.7 mm)  speed 95th    78 mm/s  share of its movement 5-12 Hz   7%, over 12 Hz  0.2%  path 1.145 (6)
+  rule shapes  opens to  13.3 mm  shut on p b m: 3/3  worst  0.0 mm  loudness r=0.38 at +0 ms  (voiced 0.15; open in the pauses  6.6 mm)  speed 95th   101 mm/s  share of its movement 5-12 Hz  41%, over 12 Hz  3.2%  path 1.106 (6)
+  lock shapes  opens to  16.8 mm  shut on p b m: 3/3  worst  0.7 mm  loudness r=0.07 at -67 ms  (voiced -0.10; open in the pauses 14.1 mm)  speed 95th   126 mm/s  share of its movement 5-12 Hz  14%, over 12 Hz  0.2%  path 1.323 (6)
+  lock skin    opens to  16.5 mm  shut on p b m: 3/3  worst  0.1 mm  loudness r=0.07 at -67 ms  (voiced -0.09; open in the pauses 13.8 mm)  speed 95th   129 mm/s  share of its movement 5-12 Hz  13%, over 12 Hz  0.2%  path 1.323 (6)
+ch55m3 3.873125
+  LIP55 now    opens to   6.8 mm  shut on p b m: 2/2  worst  0.3 mm  loudness r=0.48 at -200 ms  (voiced 0.08; open in the pauses  2.0 mm)  speed 95th    53 mm/s  share of its movement 5-12 Hz  17%, over 12 Hz  0.1%  path 1.542 (4)
+  v3n shapes   opens to  21.9 mm  shut on p b m: 1/2  worst  2.6 mm  loudness r=0.15 at -50 ms  (voiced 0.40; open in the pauses 21.8 mm)  speed 95th   121 mm/s  share of its movement 5-12 Hz   9%, over 12 Hz  0.2%  path 2.221 (4)
+  v3n skin     opens to  20.4 mm  shut on p b m: 2/2  worst  0.2 mm  loudness r=0.17 at -67 ms  (voiced 0.39; open in the pauses 20.3 mm)  speed 95th   115 mm/s  share of its movement 5-12 Hz  12%, over 12 Hz  0.3%  path 2.221 (4)
+  v3e shapes   opens to  21.6 mm  shut on p b m: 2/2  worst  1.2 mm  loudness r=0.11 at -50 ms  (voiced 0.36; open in the pauses 22.0 mm)  speed 95th   118 mm/s  share of its movement 5-12 Hz  11%, over 12 Hz  0.3%  path 2.170 (4)
+  v3e skin     opens to  19.7 mm  shut on p b m: 2/2  worst  0.2 mm  loudness r=0.07 at -50 ms  (voiced 0.29; open in the pauses 20.1 mm)  speed 95th   113 mm/s  share of its movement 5-12 Hz  12%, over 12 Hz  0.5%  path 2.170 (4)
+  lam shapes   opens to  15.0 mm  shut on p b m: 0/2  worst  3.6 mm  loudness r=0.38 at -17 ms  (voiced 0.35; open in the pauses 10.2 mm)  speed 95th    90 mm/s  share of its movement 5-12 Hz  12%, over 12 Hz  0.4%  path 1.728 (4)
+  rule shapes  opens to  12.7 mm  shut on p b m: 2/2  worst  0.1 mm  loudness r=0.36 at +0 ms  (voiced 0.05; open in the pauses  7.3 mm)  speed 95th   105 mm/s  share of its movement 5-12 Hz  34%, over 12 Hz  2.5%  path 1.472 (4)
+  lock shapes  opens to  20.8 mm  shut on p b m: 2/2  worst  0.5 mm  loudness r=0.16 at -67 ms  (voiced 0.39; open in the pauses 20.7 mm)  speed 95th   117 mm/s  share of its movement 5-12 Hz  12%, over 12 Hz  0.3%  path 2.181 (4)
+  lock skin    opens to  20.4 mm  shut on p b m: 2/2  worst  0.2 mm  loudness r=0.17 at -67 ms  (voiced 0.39; open in the pauses 20.3 mm)  speed 95th   115 mm/s  share of its movement 5-12 Hz  12%, over 12 Hz  0.3%  path 2.181 (4)
+ch55d5 3.6
+  LIP55 now    opens to   6.9 mm  shut on p b m: 2/2  worst -1.2 mm  loudness r=0.68 at +0 ms  (voiced 0.59; open in the pauses  1.4 mm)  speed 95th    48 mm/s  share of its movement 5-12 Hz  13%, over 12 Hz  0.2%  path 1.012 (4)
+  v3n shapes   opens to  15.6 mm  shut on p b m: 0/2  worst  3.6 mm  loudness r=0.29 at -100 ms  (voiced 0.15; open in the pauses 11.5 mm)  speed 95th    91 mm/s  share of its movement 5-12 Hz  16%, over 12 Hz  0.3%  path 1.168 (4)
+  v3n skin     opens to  14.9 mm  shut on p b m: 1/2  worst  3.0 mm  loudness r=0.35 at -100 ms  (voiced 0.22; open in the pauses 11.5 mm)  speed 95th    91 mm/s  share of its movement 5-12 Hz  17%, over 12 Hz  0.4%  path 1.168 (4)
+  lam shapes   opens to  13.5 mm  shut on p b m: 1/2  worst  4.6 mm  loudness r=0.29 at -100 ms  (voiced 0.39; open in the pauses 13.8 mm)  speed 95th    82 mm/s  share of its movement 5-12 Hz   9%, over 12 Hz  0.2%  path 1.101 (4)
+  rule shapes  opens to  13.3 mm  shut on p b m: 2/2  worst  1.0 mm  loudness r=0.52 at +0 ms  (voiced 0.41; open in the pauses  8.1 mm)  speed 95th    82 mm/s  share of its movement 5-12 Hz  28%, over 12 Hz  4.1%  path 1.068 (4)
+  lock shapes  opens to  15.0 mm  shut on p b m: 2/2  worst  0.7 mm  loudness r=0.31 at -100 ms  (voiced 0.23; open in the pauses 11.5 mm)  speed 95th    91 mm/s  share of its movement 5-12 Hz  23%, over 12 Hz  0.7%  path 1.172 (4)
+  lock skin    opens to  14.9 mm  shut on p b m: 2/2  worst -0.2 mm  loudness r=0.31 at -100 ms  (voiced 0.24; open in the pauses 11.5 mm)  speed 95th    92 mm/s  share of its movement 5-12 Hz  26%, over 12 Hz  0.8%  path 1.172 (4)
+ch55c3 10.9596875
+  LIP55 now    opens to   6.1 mm  shut on p b m: 4/4  worst -0.5 mm  loudness r=0.81 at +0 ms  (voiced 0.71; open in the pauses  2.2 mm)  speed 95th    47 mm/s  share of its movement 5-12 Hz  13%, over 12 Hz  0.2%  path 1.093 (19)
+  v3n shapes   opens to  19.4 mm  shut on p b m: 4/4  worst  0.7 mm  loudness r=0.07 at -50 ms  (voiced 0.01; open in the pauses 16.6 mm)  speed 95th   100 mm/s  share of its movement 5-12 Hz   5%, over 12 Hz  0.1%  path 1.102 (19)
+  v3n skin     opens to  19.5 mm  shut on p b m: 4/4  worst  0.3 mm  loudness r=0.10 at -50 ms  (voiced 0.03; open in the pauses 16.7 mm)  speed 95th   100 mm/s  share of its movement 5-12 Hz   7%, over 12 Hz  0.2%  path 1.102 (19)
+  v3e shapes   opens to  17.4 mm  shut on p b m: 4/4  worst  1.0 mm  loudness r=0.13 at -50 ms  (voiced 0.04; open in the pauses 14.2 mm)  speed 95th    91 mm/s  share of its movement 5-12 Hz   5%, over 12 Hz  0.2%  path 1.126 (19)
+  v3e skin     opens to  17.3 mm  shut on p b m: 4/4  worst  0.9 mm  loudness r=0.16 at -50 ms  (voiced 0.05; open in the pauses 14.5 mm)  speed 95th    90 mm/s  share of its movement 5-12 Hz   7%, over 12 Hz  0.2%  path 1.126 (19)
+  lam shapes   opens to  15.0 mm  shut on p b m: 1/4  worst  6.3 mm  loudness r=0.32 at -150 ms  (voiced -0.03; open in the pauses 12.9 mm)  speed 95th    75 mm/s  share of its movement 5-12 Hz   4%, over 12 Hz  0.2%  path 1.251 (19)
+  rule shapes  opens to  14.4 mm  shut on p b m: 4/4  worst  0.5 mm  loudness r=0.65 at -17 ms  (voiced 0.52; open in the pauses  8.2 mm)  speed 95th   111 mm/s  share of its movement 5-12 Hz  29%, over 12 Hz  2.5%  path 1.118 (19)
+  lock shapes  opens to  19.7 mm  shut on p b m: 4/4  worst  0.2 mm  loudness r=0.10 at -50 ms  (voiced 0.03; open in the pauses 16.6 mm)  speed 95th   100 mm/s  share of its movement 5-12 Hz   8%, over 12 Hz  0.2%  path 1.116 (19)
+  lock skin    opens to  19.5 mm  shut on p b m: 4/4  worst  0.2 mm  loudness r=0.11 at -50 ms  (voiced 0.03; open in the pauses 16.7 mm)  speed 95th   100 mm/s  share of its movement 5-12 Hz   8%, over 12 Hz  0.3%  path 1.116 (19)
+zv55m1 6.32
+  LIP55 now    opens to   5.2 mm  shut on p b m: 2/2  worst -0.7 mm  loudness r=0.74 at +0 ms  (voiced 0.38; open in the pauses  1.1 mm)  speed 95th    41 mm/s  share of its movement 5-12 Hz  17%, over 12 Hz  0.1%  path 1.113 (17)
+  v23n shapes  opens to  19.9 mm  shut on p b m: 0/2  worst  5.2 mm  loudness r=0.59 at -17 ms  (voiced 0.25; open in the pauses  9.0 mm)  speed 95th   144 mm/s  share of its movement 5-12 Hz   9%, over 12 Hz  1.6%  path 1.088 (17)
+  v23n skin    opens to  12.8 mm  shut on p b m: 2/2  worst -2.5 mm  loudness r=0.37 at +0 ms  (voiced -0.01; open in the pauses  4.4 mm)  speed 95th   118 mm/s  share of its movement 5-12 Hz   8%, over 12 Hz  1.5%  path 1.088 (17)
+  v3n shapes   opens to  14.8 mm  shut on p b m: 2/2  worst  1.4 mm  loudness r=-0.27 at +0 ms  (voiced -0.16; open in the pauses 14.6 mm)  speed 95th    81 mm/s  share of its movement 5-12 Hz  16%, over 12 Hz  0.6%  path 1.063 (17)
+  v3n skin     opens to  12.9 mm  shut on p b m: 2/2  worst -1.1 mm  loudness r=-0.28 at +0 ms  (voiced -0.14; open in the pauses 12.1 mm)  speed 95th    85 mm/s  share of its movement 5-12 Hz  13%, over 12 Hz  0.5%  path 1.063 (17)
+  lam shapes   opens to  14.1 mm  shut on p b m: 0/2  worst  7.6 mm  loudness r=0.64 at +50 ms  (voiced -0.12; open in the pauses  6.6 mm)  speed 95th    75 mm/s  share of its movement 5-12 Hz   6%, over 12 Hz  0.2%  path 1.070 (17)
+  rule shapes  opens to  13.4 mm  shut on p b m: 2/2  worst  0.0 mm  loudness r=0.68 at +0 ms  (voiced 0.25; open in the pauses  5.7 mm)  speed 95th   109 mm/s  share of its movement 5-12 Hz  25%, over 12 Hz  2.7%  path 1.099 (17)
+  lock shapes  opens to  13.6 mm  shut on p b m: 2/2  worst  0.3 mm  loudness r=-0.29 at +0 ms  (voiced -0.16; open in the pauses 12.9 mm)  speed 95th    81 mm/s  share of its movement 5-12 Hz  16%, over 12 Hz  0.7%  path 1.061 (17)
+  lock skin    opens to  12.9 mm  shut on p b m: 2/2  worst -1.1 mm  loudness r=-0.28 at +0 ms  (voiced -0.14; open in the pauses 12.1 mm)  speed 95th    85 mm/s  share of its movement 5-12 Hz  13%, over 12 Hz  0.5%  path 1.061 (17)
+pg1eyes 3.7163125
+  v23n shapes  opens to  28.0 mm  shut on p b m: 0/0  worst  0.0 mm  loudness r=0.75 at -17 ms  (voiced 0.58; open in the pauses 10.9 mm)  speed 95th   162 mm/s  share of its movement 5-12 Hz   5%, over 12 Hz  0.4%  path 1.197 (4)
+  v23n skin    opens to  20.6 mm  shut on p b m: 0/0  worst  0.0 mm  loudness r=0.72 at +0 ms  (voiced 0.50; open in the pauses  4.6 mm)  speed 95th   132 mm/s  share of its movement 5-12 Hz   3%, over 12 Hz  0.5%  path 1.197 (4)
+  v3n shapes   opens to  20.0 mm  shut on p b m: 0/0  worst  0.0 mm  loudness r=0.61 at -17 ms  (voiced 0.26; open in the pauses  9.9 mm)  speed 95th    99 mm/s  share of its movement 5-12 Hz   5%, over 12 Hz  0.4%  path 1.458 (4)
+  v3n skin     opens to  17.1 mm  shut on p b m: 0/0  worst  0.0 mm  loudness r=0.58 at +0 ms  (voiced 0.24; open in the pauses  7.5 mm)  speed 95th    96 mm/s  share of its movement 5-12 Hz   4%, over 12 Hz  0.1%  path 1.458 (4)
+  v3e shapes   opens to  20.4 mm  shut on p b m: 0/0  worst  0.0 mm  loudness r=0.61 at -17 ms  (voiced 0.26; open in the pauses 10.2 mm)  speed 95th   100 mm/s  share of its movement 5-12 Hz   6%, over 12 Hz  0.4%  path 1.466 (4)
+  v3e skin     opens to  17.4 mm  shut on p b m: 0/0  worst  0.0 mm  loudness r=0.57 at +0 ms  (voiced 0.24; open in the pauses  7.6 mm)  speed 95th    99 mm/s  share of its movement 5-12 Hz   5%, over 12 Hz  0.0%  path 1.466 (4)
+  lam shapes   opens to  18.8 mm  shut on p b m: 0/0  worst  0.0 mm  loudness r=0.77 at +0 ms  (voiced 0.46; open in the pauses  7.8 mm)  speed 95th   109 mm/s  share of its movement 5-12 Hz   3%, over 12 Hz  0.2%  path 1.212 (4)
+  rule shapes  opens to  12.6 mm  shut on p b m: 0/0  worst  0.0 mm  loudness r=0.82 at +0 ms  (voiced 0.67; open in the pauses  9.0 mm)  speed 95th   101 mm/s  share of its movement 5-12 Hz  29%, over 12 Hz  1.4%  path 1.213 (4)
+  lock shapes  opens to  17.8 mm  shut on p b m: 0/0  worst  0.0 mm  loudness r=0.59 at -17 ms  (voiced 0.26; open in the pauses  8.1 mm)  speed 95th    97 mm/s  share of its movement 5-12 Hz   4%, over 12 Hz  0.1%  path 1.444 (4)
+  lock skin    opens to  17.1 mm  shut on p b m: 0/0  worst  0.0 mm  loudness r=0.58 at +0 ms  (voiced 0.24; open in the pauses  7.5 mm)  speed 95th    96 mm/s  share of its movement 5-12 Hz   4%, over 12 Hz  0.1%  path 1.444 (4)
+ck55o1 3.2
+  LIP55 now    opens to   4.3 mm  shut on p b m: 3/3  worst  0.4 mm  loudness r=0.81 at -17 ms  (voiced 0.69; open in the pauses  1.2 mm)  speed 95th    52 mm/s  share of its movement 5-12 Hz  11%, over 12 Hz  0.0%  path 1.133 (3)
+  v23n shapes  opens to  17.8 mm  shut on p b m: 0/3  worst  4.4 mm  loudness r=0.41 at -33 ms  (voiced 0.35; open in the pauses 13.6 mm)  speed 95th   161 mm/s  share of its movement 5-12 Hz  19%, over 12 Hz  0.9%  path 1.372 (3)
+  v23n skin    opens to  10.2 mm  shut on p b m: 3/3  worst -2.9 mm  loudness r=0.23 at -33 ms  (voiced 0.18; open in the pauses  8.6 mm)  speed 95th   141 mm/s  share of its movement 5-12 Hz  25%, over 12 Hz  2.4%  path 1.372 (3)
+  v3n shapes   opens to  12.2 mm  shut on p b m: 2/3  worst  1.9 mm  loudness r=0.20 at -50 ms  (voiced 0.22; open in the pauses 10.8 mm)  speed 95th   104 mm/s  share of its movement 5-12 Hz  33%, over 12 Hz  0.9%  path 1.187 (3)
+  v3n skin     opens to   9.5 mm  shut on p b m: 3/3  worst -0.8 mm  loudness r=0.22 at -50 ms  (voiced 0.22; open in the pauses  8.2 mm)  speed 95th   113 mm/s  share of its movement 5-12 Hz  31%, over 12 Hz  0.4%  path 1.187 (3)
+  v3e shapes   opens to  13.3 mm  shut on p b m: 1/3  worst  2.4 mm  loudness r=0.14 at -50 ms  (voiced 0.18; open in the pauses 12.3 mm)  speed 95th   105 mm/s  share of its movement 5-12 Hz  34%, over 12 Hz  0.9%  path 1.200 (3)
+  v3e skin     opens to  10.3 mm  shut on p b m: 3/3  worst -1.1 mm  loudness r=0.19 at -50 ms  (voiced 0.19; open in the pauses  8.9 mm)  speed 95th   114 mm/s  share of its movement 5-12 Hz  30%, over 12 Hz  0.5%  path 1.200 (3)
+  lam shapes   opens to  13.5 mm  shut on p b m: 0/3  worst  5.0 mm  loudness r=0.10 at -200 ms  (voiced -0.19; open in the pauses 12.8 mm)  speed 95th    88 mm/s  share of its movement 5-12 Hz   9%, over 12 Hz  0.3%  path 1.206 (3)
+  rule shapes  opens to  12.5 mm  shut on p b m: 3/3  worst  0.1 mm  loudness r=0.67 at -50 ms  (voiced 0.45; open in the pauses  7.5 mm)  speed 95th   139 mm/s  share of its movement 5-12 Hz  24%, over 12 Hz  1.9%  path 1.196 (3)
+  lock shapes  opens to  10.1 mm  shut on p b m: 3/3  worst  0.5 mm  loudness r=0.20 at -50 ms  (voiced 0.21; open in the pauses  8.9 mm)  speed 95th   101 mm/s  share of its movement 5-12 Hz  34%, over 12 Hz  1.0%  path 1.184 (3)
+  lock skin    opens to   9.5 mm  shut on p b m: 3/3  worst -0.8 mm  loudness r=0.22 at -50 ms  (voiced 0.22; open in the pauses  8.2 mm)  speed 95th   113 mm/s  share of its movement 5-12 Hz  31%, over 12 Hz  0.4%  path 1.184 (3)
+zv55l1 15.36
+  LIP55 now    opens to   5.6 mm  shut on p b m: 8/8  worst -0.2 mm  loudness r=0.70 at +0 ms  (voiced 0.45; open in the pauses  1.6 mm)  speed 95th    45 mm/s  share of its movement 5-12 Hz   9%, over 12 Hz  0.1%  path 1.047 (21)
+  v3n shapes   opens to  15.0 mm  shut on p b m: 5/8  worst  2.9 mm  loudness r=0.17 at -33 ms  (voiced 0.12; open in the pauses 13.8 mm)  speed 95th    97 mm/s  share of its movement 5-12 Hz  19%, over 12 Hz  0.4%  path 1.096 (21)
+  v3n skin     opens to  12.7 mm  shut on p b m: 8/8  worst -0.1 mm  loudness r=0.20 at -33 ms  (voiced 0.09; open in the pauses 11.3 mm)  speed 95th   100 mm/s  share of its movement 5-12 Hz  17%, over 12 Hz  0.3%  path 1.096 (21)
+  lam shapes   opens to  13.9 mm  shut on p b m: 1/8  worst 11.5 mm  loudness r=0.73 at -67 ms  (voiced 0.22; open in the pauses  7.5 mm)  speed 95th    82 mm/s  share of its movement 5-12 Hz  11%, over 12 Hz  0.4%  path 1.143 (21)
+  rule shapes  opens to  14.7 mm  shut on p b m: 8/8  worst  0.4 mm  loudness r=0.69 at +0 ms  (voiced 0.41; open in the pauses  6.0 mm)  speed 95th   119 mm/s  share of its movement 5-12 Hz  30%, over 12 Hz  3.3%  path 1.126 (21)
+  lock shapes  opens to  13.3 mm  shut on p b m: 8/8  worst  0.6 mm  loudness r=0.18 at -33 ms  (voiced 0.11; open in the pauses 12.0 mm)  speed 95th    96 mm/s  share of its movement 5-12 Hz  19%, over 12 Hz  0.6%  path 1.087 (21)
+  lock skin    opens to  12.7 mm  shut on p b m: 8/8  worst -0.1 mm  loudness r=0.20 at -33 ms  (voiced 0.09; open in the pauses 11.3 mm)  speed 95th   100 mm/s  share of its movement 5-12 Hz  17%, over 12 Hz  0.3%  path 1.087 (21)
+ALL
+  LIP55 now    shut 24/24  path median 1.084 over 74  mean loudness r 0.68  over 12 Hz 0.2%  5-12 Hz 13%
+  v23n shapes  shut 0/8  path median 1.160 over 30  mean loudness r 0.53  over 12 Hz 1.2%  5-12 Hz 11%
+  v3n shapes   shut 16/24  path median 1.103 over 78  mean loudness r 0.16  over 12 Hz 0.4%  5-12 Hz 15%
+  v3e shapes   shut 9/12  path median 1.144 over 36  mean loudness r 0.21  over 12 Hz 0.4%  5-12 Hz 14%
+  lam shapes   shut 3/24  path median 1.140 over 78  mean loudness r 0.41  over 12 Hz 0.3%  5-12 Hz 8%
+  rule shapes  shut 24/24  path median 1.119 over 78  mean loudness r 0.60  over 12 Hz 2.7%  5-12 Hz 30%
+  lock shapes  shut 24/24  path median 1.118 over 78  mean loudness r 0.17  over 12 Hz 0.5%  5-12 Hz 16%
