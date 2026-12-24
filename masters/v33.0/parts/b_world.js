@@ -2261,7 +2261,7 @@
     /* every frame (the world's tick): the lamps' blink, the train's run (on the wall clock: the city goes on under a film) */
     /* (build 17) the street's train with its head at x (the deck runs -200 to 200 since build 21: drawn only while any of it is on it) */
     function skyTrainAt(x) { const T = SKYTRAIN; if (!T.g) return; T.g.position.x = x; T.g.visible = x > -202 && x - T.len < 202; }
-    function cityTick() {
+    function cityTick() { if (!CITYK.found) { const s = skyFind(); if (s) { CITYK.skyU.value = s; CITYK.found = true; } }
       const t = performance.now() / 1000;
       for (const L of CITYS.lamps) { const f = ((t / L.per) + L.ph) % 1; L.m.opacity = f < 0.42 ? 0.85 : 0.1; }
       /* (R125) the city round the street: its clock, and its haze the fog's own as it stands this frame */
@@ -2561,13 +2561,16 @@
        mapping, so what they fade into is the fog's colour exactly, in the picture and in a mirror alike. */
     const ABOVE55 = { g: null, m: null, lamps: [], pools: [], standing: [], houses: 0 };                          // (what is drawn from a room only: b_worldu_above.js)
     const CARS55 = { sets: [], c: new THREE.Color(), m: new THREE.Matrix4() };            // (R153: the bodies of the cars seen from a room, each set an instanced mesh and its cars)
-    const CITYK = { haze: new THREE.Color(0x5a4842), k: new THREE.Vector4(0.0125, 0.0016, 0, 1), g: new THREE.Vector4(GY_ROAD, 1, 0, 0), pts: [], v2: new THREE.Vector2(), sky: null, hz: new THREE.Vector4(0, 0, 0, 0) };
+    const CITYK = { haze: new THREE.Color(0x5a4842), k: new THREE.Vector4(0.0125, 0.0016, 0, 1), g: new THREE.Vector4(GY_ROAD, 1, 0, 0), pts: [], v2: new THREE.Vector2(), skyU: null, found: false, hz: new THREE.Vector4(0, 0, 0, 0) };
     /* THE SKY BEHIND THEM (the second cut: faded into the fog's one colour, every tower stood paler than the dark sky over it, a
        cardboard cut-out): each fades into the sky's own colour in its own direction, read from the engine's sky picture (the
        dome's: found here by its shape) and drawn through the same tone mapping, so a far tower is the sky's colour exactly and
        only its lights are left; where no sky is found, the fog's colour */
-    CITYK.sky = (() => { let t = null; scene.traverse(o => { if (!t && o.isMesh && o.geometry && o.geometry.parameters && o.geometry.parameters.radius === 150 && o.material && o.material.side === THREE.BackSide && o.material.map) t = o.material.map; });
-      if (t) return t; const d = tex(new THREE.DataTexture(new Uint8Array([0x5a, 0x48, 0x42, 255]), 1, 1)); d.colorSpace = THREE.SRGBColorSpace; d.needsUpdate = true; return d; })();
+    /* (24 Dec 2026, found by laying a chapter's page against a fresh one: on a page that opens straight on this chapter the world is built before the engine's sky stands in the scene, so the one colour was taken for good, and the towers were that cardboard again; whoever came in from
+       another chapter had the sky's own. It is looked for again at each drawing until it is found) */
+    const skyFind = () => { let t = null, top = scene; while (top.parent) top = top.parent; top.traverse(o => { if (!t && o.isMesh && o.geometry && o.geometry.parameters && o.geometry.parameters.radius === 150 && o.material && o.material.side === THREE.BackSide && o.material.map) t = o.material.map; }); return t; };
+    CITYK.skyU = { value: skyFind() }; CITYK.found = !!CITYK.skyU.value;
+    if (!CITYK.found) { const d = tex(new THREE.DataTexture(new Uint8Array([0x5a, 0x48, 0x42, 255]), 1, 1)); d.colorSpace = THREE.SRGBColorSpace; d.needsUpdate = true; CITYK.skyU.value = d; }
     /* (R125) FROM A ROOM the haze is the far picture's own (CITYK.hz: its colour, and 1; from the street 0 and the sky's as above): the street's far end, the blocks
        behind it and the mist all dissolve into the colour the picture's foot is */
     const CITYSKY = 'uniform sampler2D uCitySky; uniform vec4 uCityHaze;\nvec3 citySky(vec3 w) { vec3 dir = normalize(w - cameraPosition); return mix(texture2D(uCitySky, vec2(0.5, 0.5 + asin(clamp(dir.y, -1.0, 1.0)) / 3.14159265)).rgb, uCityHaze.rgb, uCityHaze.a); }';
@@ -2820,7 +2823,7 @@
     function cityMat() {
       const m = B({ color: 0xffffff, fog: false });
       m.onBeforeCompile = (sh) => {
-        sh.uniforms.uCityK = { value: CITYK.k }; sh.uniforms.uCityG = { value: CITYK.g }; sh.uniforms.uCitySky = { value: CITYK.sky }; sh.uniforms.uCityHaze = { value: CITYK.hz };
+        sh.uniforms.uCityK = { value: CITYK.k }; sh.uniforms.uCityG = { value: CITYK.g }; sh.uniforms.uCitySky = CITYK.skyU; sh.uniforms.uCityHaze = { value: CITYK.hz };
         sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aCity; attribute vec4 aCity2;\nvarying vec3 vCityW; varying vec3 vCityL; varying vec3 vCityN; varying vec3 vCityS; varying vec4 vCityI; varying vec4 vCityJ;')
           .replace('#include <fog_vertex>', '#include <fog_vertex>\n{ vec4 wq = vec4(transformed, 1.0); vec3 sz = vec3(1.0);\n#ifdef USE_INSTANCING\n sz = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz)); wq = instanceMatrix * wq;\n#endif\n vCityW = (modelMatrix * wq).xyz; vCityL = position * sz; vCityN = normal; vCityS = sz; vCityI = aCity; vCityJ = aCity2; }');
         sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + CITYGLSL)
@@ -2897,7 +2900,7 @@
       const g = new THREE.PlaneGeometry(size, size, 48, 48); g.rotateX(-Math.PI / 2); owned.push(g);   // in cells: one piece 3.4 km across has no true depth (runX)
       /* (R125) from a room it is gone between 230 and 430 m (seen through: the far picture stands behind it there); from the street whole, as it was */
       const m = new THREE.ShaderMaterial({ fog: false, transparent: true,
-        uniforms: { uCitySky: { value: CITYK.sky }, uCityHaze: { value: CITYK.hz }, uCityK: { value: CITYK.k }, uRoad: { value: new THREE.Vector2(road[0] - z, road[1]) } },
+        uniforms: { uCitySky: CITYK.skyU, uCityHaze: { value: CITYK.hz }, uCityK: { value: CITYK.k }, uRoad: { value: new THREE.Vector2(road[0] - z, road[1]) } },
         vertexShader: 'varying vec3 vW; varying vec2 vP; void main() { vec4 wp = modelMatrix * vec4(position, 1.0); vW = wp.xyz; vP = position.xz; gl_Position = projectionMatrix * viewMatrix * wp; }',
         fragmentShader: ['varying vec3 vW; varying vec2 vP; uniform vec4 uCityK; uniform vec2 uRoad;', CITYSKY,
           'float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
@@ -2969,7 +2972,7 @@
     function cityMist(parent, x, y, z, w, h, seed, alpha, name) {
       const g = new THREE.PlaneGeometry(w, h); owned.push(g);
       const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, fog: false, side: THREE.DoubleSide,
-        uniforms: { uCitySky: { value: CITYK.sky }, uCityHaze: { value: CITYK.hz }, uCityK: { value: CITYK.k }, uM: { value: new THREE.Vector4(w / 110, h / 46, seed, alpha) } },
+        uniforms: { uCitySky: CITYK.skyU, uCityHaze: { value: CITYK.hz }, uCityK: { value: CITYK.k }, uM: { value: new THREE.Vector4(w / 110, h / 46, seed, alpha) } },
         vertexShader: 'varying vec2 vUv; varying vec3 vW; void main() { vUv = uv; vec4 wp = modelMatrix * vec4(position, 1.0); vW = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }',
         fragmentShader: ['varying vec2 vUv; varying vec3 vW; uniform vec4 uCityK; uniform vec4 uM;', CITYSKY,
           /* (24 Dec 2026, HUNT-GONE) not the sine's fraction: two neighbours must read one and the same corner, and a card gives the sine of so large a number another last digit by the way it got there, so pale shapes with ruled straight edges lay in the night sky over the towers. (36, 3): where this noise lays the four sheets as thick as the old one did, each within 3 in a hundred */
