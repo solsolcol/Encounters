@@ -48,6 +48,7 @@ fit() { k=$1; shift; node tools/texfit.mjs ${FULL:-assets}/$k.glb /tmp/$k.fit.gl
 for k in w55trolley w55taxi w55sofa w55chair w55bed; do fit $k c=2048 n=1024 mr=512; done
 fit w55plant c=1024 n=1024 mr=256; fit w55foodcart c=1024 n=1024 mr=512
 for k in w55slip w55mbag w55kettle w55case w55bag; do fit $k c=1024 n=512 mr=256; done
+# (24 Dec 2026, R234) the same backpack WORN, assets/w55worn.glb: its own straps laid over his coat and bound to his bones, a recipe of its own: sh masters/v33.0/props/worn/make.sh <a scratch folder>. Made again whenever his body (p55zavh, p55zav) or w55bag changes shape
 
 # ---- THE STREET FILLED, ITS FIRST WAVE (23 Dec 2026, R153: "The streets is still too empty looking"): props/PROMPTS.txt 18, the seven pictures to Meshy's image-to-3D
 # (props/jobs-street2.json, jobs-street3.json), then Meshy's own lighter remesh, kept in $SRC as remeshed-f55<name>-<triangles>.glb (never the original thinned here).

@@ -3583,14 +3583,16 @@
        WY, WZ the axle of the two wheels it rolls on; GY, GZ the grip's middle; all in the model's own metres */
     flush(gLs);
     const CASE55 = { g: new THREE.Group(), t: new THREE.Group(), m: new THREE.Group(), WY: 0.025, WZ: 0.096, GY: 0.984, GZ: 0.080 }, PACK55 = new THREE.Group();
-    CASE55.g.name = 'her suitcase on the way in'; PACK55.name = 'his backpack on his back'; CASE55.g.visible = PACK55.visible = false; CASE55.g.add(CASE55.t); CASE55.t.add(CASE55.m); CASE55.m.position.set(0, -CASE55.WY, -CASE55.WZ); world.add(CASE55.g, PACK55);
+    CASE55.g.name = 'her suitcase on the way in'; PACK55.name = 'his backpack on his back (only where the worn one never landed: c_cast.js WORN55)'; CASE55.g.visible = PACK55.visible = false; CASE55.g.add(CASE55.t); CASE55.t.add(CASE55.m); CASE55.m.position.set(0, -CASE55.WY, -CASE55.WZ); world.add(CASE55.g, PACK55);
     if (have(WK.case)) { place('caseOnTheWay', WK.case, 0, 0, 0, 0, { parent: CASE55.m, h: 0.58 });
       const z = CASE55.GZ, blk = M({ color: 0x17181b, roughness: 0.5, emissive: 0x030304 }), alu = M({ color: 0xaeb2b7, roughness: 0.38, metalness: 0.35, emissive: 0x0c0d0e }), btn = M({ color: 0x5a5d62, roughness: 0.45 });
       rbox(blk, 0, 0.5385, z, 0.196, 0.022, 0.038, 0.006);
       for (const x of [-0.066, 0.066]) { rbox(blk, x, 0.553, z, 0.030, 0.014, 0.024, 0.004); rbox(alu, x, 0.640, z, 0.0170, 0.180, 0.0110, 0.0025); rbox(blk, x, 0.734, z, 0.0205, 0.018, 0.0145, 0.003);
         rbox(alu, x, 0.850, z, 0.0125, 0.230, 0.0080, 0.002); rbox(blk, x, 0.962, z, 0.022, 0.030, 0.020, 0.005); }
       rbox(blk, 0, CASE55.GY, z, 0.170, 0.030, 0.027, 0.011); rbox(btn, 0, CASE55.GY + 0.0165, z, 0.034, 0.005, 0.014, 0.002); flush(CASE55.m); }
-    if (have(WK.bag)) place('packOnHisBack', WK.bag, 0, 0, 0, Math.PI, { parent: PACK55, h: 0.46 });
+    /* (its paint, as every bag of his wears it, is what the one he wears is dressed in: `packPaint(f)` calls f with it once it has landed) */
+    let packMat = null; const packAsk = []; const packPaint = (f) => { if (packMat) f(packMat); else packAsk.push(f); };
+    if (have(WK.bag)) place('packOnHisBack', WK.bag, 0, 0, 0, Math.PI, { parent: PACK55, h: 0.46, done: (m) => { m.traverse(q => { if (q.isMesh && !packMat) packMat = q.material; }); if (packMat) for (const f of packAsk.splice(0)) f(packMat); } });
     /* (24 Dec 2026, H-REVIEW: in the hotel's own shot she stood with it at her left, and the picture she set off in it stood at her right, 94 cm away: live from build 155) TAKEN UP, never swapped: `q` where it stands (as caseStand has it), `k` how far it has been drawn from there to her hand */
     function caseRoll(grip, ry, y0 = 0, q = null, k = 1) { const C = CASE55; if (!grip) { C.g.visible = false; return; }
       const gy = C.GY - C.WY, gz = C.GZ - C.WZ, L = Math.hypot(gy, gz), h = Math.max(0.35, Math.min(L * 0.9995, grip.y - y0 - C.WY)), d = Math.sqrt(Math.max(0, L * L - h * h));
@@ -4437,7 +4439,7 @@
     /* (build 7) his backpack on 914's rack, from the moment he puts it down (the play derives it from its ledger every frame) */
     function bagOn(on) { const g = ROOMS.r914 && ROOMS.r914.bagG; if (g && g.visible !== !!on) g.visible = !!on; }
     const WORLD = { things, look: worldLook, lookName: () => lookNameW, light: worldLight, gradeOver: worldGradeOver, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, lobbyDoors, liftCall, liftNum, lampK, lampsAll,
-                    curtainsAt, mirrorAt, mirrorPose, mirrorFx, rlHold, FLOORS, ROOMS, LOBCHAIR, bagOn, taxi: taxiG, bkScreen, taxiAt, cabAt, cabWorld, cabEye, CAB, CABGLSL, roadMirror, TAXI_REST, streetTraffic, TRAF55, streetPeople, streetPeopleRead, mirrorMarks, keyCardsOn, caseRoll, caseStand, packAt, tvStatic, glimmer, RL: { P: RLP, U: RLU, G: RLG, V: RLVOL, tag: () => rlAt },
+                    curtainsAt, mirrorAt, mirrorPose, mirrorFx, rlHold, FLOORS, ROOMS, LOBCHAIR, bagOn, taxi: taxiG, bkScreen, taxiAt, cabAt, cabWorld, cabEye, CAB, CABGLSL, roadMirror, TAXI_REST, streetTraffic, TRAF55, streetPeople, streetPeopleRead, mirrorMarks, keyCardsOn, caseRoll, caseStand, packAt, packPaint, tvStatic, glimmer, RL: { P: RLP, U: RLU, G: RLG, V: RLVOL, tag: () => rlAt },
                     skyTrain: (x) => { SKYTRAIN.auto = x == null; if (x != null) skyTrainAt(x); },
                     /* (R33's F2) the train in the city through the ninth floor's windows: its crossing held at u (0 its head entering
                        at the band's right end, 1 gone at the left), null back to its own clock */

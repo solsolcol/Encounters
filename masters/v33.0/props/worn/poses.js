@@ -1,0 +1,7 @@
+// poses.js : HOW HIS UPPER BODY REALLY STANDS THROUGH THE OPENING, asked of the game itself (tools/gpu/ask.mjs, with the build's own chapter): his fourteen bones in his own frame, where he stands and the lens, fifteen times a second from the taxi's door to his own. poses.json keeps 96 of the 997 moments: ninety for the webbing's fit, six for the shade
+const [film, T] = FILM('open'), Z = cast.zavier, N = ['Hips','Spine02','Spine01','Spine','neck','Head','LeftShoulder','LeftArm','LeftForeArm','LeftHand','RightShoulder','RightArm','RightForeArm','RightHand'];
+const G = new THREE.Matrix4(), M = new THREE.Matrix4(), out = { bones: N, at: [], m: [], cam: [], grp: [] };
+for (let t = Math.max(0, T.out - 0.5); t <= T.end - 0.02; t += 1 / 15) { film.frame(t); Z.group.updateWorldMatrix(true, true); if (!Z.group.visible) continue; G.copy(Z.group.matrixWorld).invert(); const r = [];
+  for (const n of N) { const b = Z.bone[n]; M.multiplyMatrices(G, b.matrixWorld); const e = M.elements; for (const i of [0,1,2,4,5,6,8,9,10,12,13,14]) r.push(+e[i].toFixed(5)); }
+  out.at.push(+t.toFixed(4)); out.m.push(r); const g = Z.group; out.grp.push([+g.position.x.toFixed(3), +g.position.y.toFixed(3), +g.position.z.toFixed(3), +g.rotation.y.toFixed(3), +g.scale.x.toFixed(5)]); camera.updateMatrixWorld(true); const c = camera.matrixWorld.elements; out.cam.push([c[12], c[13], c[14], -c[8], -c[9], -c[10], camera.fov].map(v => +v.toFixed(3))); }
+return JSON.stringify(out);

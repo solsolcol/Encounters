@@ -727,7 +727,7 @@
       let lastT = null; landCuts(name, keys);
       (F1.keysOf = F1.keysOf || {})[name] = keys;     // (a film's shots, for the lab: tools/probes/lab.mjs)
       return {
-        begin(api, s) { F1.s = s; F1.film = name; F1.lit = ''; F1.api = api; F1.looks = null; F1.starts = null; noHands(); },
+        begin(api, s) { F1.s = s; F1.film = name; F1.lit = ''; F1.api = api; F1.looks = null; F1.starts = null; noHands(); packOn(null, false); },      // (his backpack is on him only where a film puts it on him)
         frame(t) {
           /* (an ending's knock aside is laid on the lens's own turn after the shot; taken off before the shot is solved, or the
              hold measured the knocked view and threw its lens 4.6 degrees as she shook him in C, filmpace LENS=1) */
@@ -1177,9 +1177,10 @@
       P.group.updateWorldMatrix(true, true); PULL.B[3].getWorldPosition(PULL.v); PULL.B[3].getWorldQuaternion(PKQ); PULL.g.set(0.186, 0.981, -0.063).multiplyScalar(0.085).add(PULL.w.set(0.711, -0.090, 0.697).multiplyScalar(-0.026)).applyQuaternion(PKQ).add(PULL.v);
       WORLD.caseRoll(PULL.g, P.group.rotation.y, y0, q, k);
     }
-    /* his backpack where his back is: his upper spine's own place and turn since its bind */
+    /* his backpack on him, in the opening from the porch to his door: the worn one (c_cast.js WORN55), which goes with his bones by itself; where it never landed, the rack's own at his upper spine's place and turn since its bind */
     const PKQ = new THREE.Quaternion(), PKV = new THREE.Vector3(), PKO = new THREE.Vector3();
     function packOn(P, on) {
+      if (WORN55.q) { for (const q of WORN55.q) q.visible = !!(on && P); if (WORLD.packAt) WORLD.packAt(null); return; }
       if (!WORLD.packAt) return; const b = on && P && P.ready && P.group.visible ? slBone(P, 'Spine') : null, r = b && boneRest(P, b); if (!b || !r) { WORLD.packAt(null); return; }
       P.group.updateWorldMatrix(true, true); b.getWorldQuaternion(PKQ).multiply(r); b.getWorldPosition(PKV); PKO.set(0, -0.385, -0.115).applyQuaternion(PKQ).add(PKV); WORLD.packAt(PKO, PKQ);
     }
@@ -1352,9 +1353,9 @@
         if (EXT(t)) {
           /* (R33, B1; R96) the taxi seen from outside on its way, its back seat not drawn, nobody in it seen */
           WORLD.roadMirror(true); WORLD.cabAt(null); WORLD.taxiAt(cabX(t), CAB.z, 0, GY_ROAD, jamK(t) * 0.7); WORLD.skyTrain(t < T.zv55o8 ? -400 : cabX(t) + 96 - 34 * (t - T.zv55o8));
-          phoneLight(C, 0); hideF(C); hideF(cast.driver); hideF(Z); cabPeople(null); filmLightSet(null); WORLD.caseRoll(null); WORLD.packAt(null);
+          phoneLight(C, 0); hideF(C); hideF(cast.driver); hideF(Z); cabPeople(null); filmLightSet(null); WORLD.caseRoll(null); packOn(null, false);
         } else if (t < T.out) {
-          WORLD.caseRoll(null); WORLD.packAt(null);
+          WORLD.caseRoll(null); packOn(null, false);
           WORLD.roadMirror(false);
           CAB.lampK = 1 - 0.72 * jamK(t);                                                    // (crawling under them, a lamp's patch stands on a face for seconds: a quarter of its light)
           WORLD.taxiAt(null); WORLD.skyTrain(t < T.zv55o8 ? -400 : t < T.porch ? cabX(t) + 96 - 34 * (t - T.zv55o8) : LOB.x - 40 + 16 * (t - T.porch));     // (R69: a train over the road the other way, as he says it)
@@ -1424,7 +1425,7 @@
         WORLD.doorLed(9, 914, t >= T.shut - 1.35 && t < T.shut + 3.0);
         /* (the lamp by that wall dips once, as if something had leaned on it, before the black) */
         { const L9 = WORLD.FLOORS['9'].lamps; if (LAMPW.i == null) LAMPW.i = lampBy(L9, FL9.z + ZSHARE0); if (LAMPW.i >= 0) { const d = t - (T.end - 3.1); WORLD.lampK(9, LAMPW.i, d > 0 && d < 0.9 ? 1 - 0.75 * Math.pow(Math.sin(Math.PI * d / 0.9), 2) * (0.6 + 0.4 * Math.sin(d * 46)) : 1); } }
-      }, () => { WORLD.cabEye(); }, () => { WORLD.roadMirror(false); cabPeople(null); filmLightSet(null); F1.eyesOn = null; hideF(cast.zavier); hideF(cast.cheryl); for (const P of [cast.cheryl, cast.zavier]) if (P) { P.faceGaze = null; P.force = null; } WORLD.cabAt(null); WORLD.taxiAt(null); WORLD.skyTrain(null); WORLD.caseRoll(null); WORLD.packAt(null); pullOff(); if (WORLD.streetTraffic) WORLD.streetTraffic(null); if (WORLD.streetPeople) WORLD.streetPeople(null); if (WORLD.keyCardsOn) WORLD.keyCardsOn(false); if (WORLD.lobbyDoors) WORLD.lobbyDoors(0); WORLD.liftDoors('L', 0); WORLD.liftDoors(9, 1); WORLD.doorOpen(9, 914, 0); WORLD.doorOpen(9, 916, 0); if (LAMPW.i >= 0) WORLD.lampK(9, LAMPW.i, 1); phoneLight(cast.cheryl, 0); hideF(cast.driver); hideF(cast.clerk); });
+      }, () => { WORLD.cabEye(); }, () => { WORLD.roadMirror(false); cabPeople(null); filmLightSet(null); F1.eyesOn = null; hideF(cast.zavier); hideF(cast.cheryl); for (const P of [cast.cheryl, cast.zavier]) if (P) { P.faceGaze = null; P.force = null; } WORLD.cabAt(null); WORLD.taxiAt(null); WORLD.skyTrain(null); WORLD.caseRoll(null); packOn(null, false); pullOff(); if (WORLD.streetTraffic) WORLD.streetTraffic(null); if (WORLD.streetPeople) WORLD.streetPeople(null); if (WORLD.keyCardsOn) WORLD.keyCardsOn(false); if (WORLD.lobbyDoors) WORLD.lobbyDoors(0); WORLD.liftDoors('L', 0); WORLD.liftDoors(9, 1); WORLD.doorOpen(9, 914, 0); WORLD.doorOpen(9, 916, 0); if (LAMPW.i >= 0) WORLD.lampK(9, LAMPW.i, 1); phoneLight(cast.cheryl, 0); hideF(cast.driver); hideF(cast.clerk); });
     }
 
     /* ================================================================ F1 · THE KNOCK (the plan's 8; its clock KN55): his door

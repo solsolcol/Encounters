@@ -22,7 +22,7 @@ VERSION = "33.0"
 # shown beside the version on the title screen and on ?diag, so the build on a phone can be told at a glance and held
 # against a report. BUMPED WITH EVERY BUILD THAT GOES LIVE, in the commit that makes it; a new chapter's run starts
 # again at 1 with its own version above.
-BUILD = "199"
+BUILD = "200"
 
 d = pathlib.Path(__file__).resolve().parent
 # (24 Dec 2026, R225 and R228) WHAT HAS NOT CHANGED IS NOT DONE AGAIN: the name each asset's bytes give it, and what went into each sound pack, are kept from one build to the next in node_modules/.cache/enc-files.json, each
@@ -1174,6 +1174,7 @@ ASSETS = {
     'w55chair':     ('assets/w55chair.glb', True, False),     # the armchair by the window (both rooms), Meshy 40,000
     'w55case':      ('assets/w55case.glb', True, False),     # her suitcase on her rack (916), Meshy 20,000
     'w55bag':       ('assets/w55bag.glb', True, False),     # his backpack on his rack once put down (914), Meshy 20,000
+    'w55worn':      ('assets/w55worn.glb', True, False),     # the same backpack WORN (R234): its own straps laid over his coat and bound to his bones by name (masters/v33.0/props/worn); it wears w55bag's paint, so no picture of its own
     'w55slip':      ('assets/w55slip.glb', True, False),     # the hotel slippers by each bed (glimpse 1), Meshy 12,000
     'w55mbag':      ('assets/w55mbag.glb', True, False),     # her make-up pouch on her dressing table (glimpse 3), Meshy 10,000
     'w55kettle':    ('assets/w55kettle.glb', True, False),     # the kettle on each room's tray, Meshy 10,000
@@ -1435,7 +1436,7 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            # >>> e5c5 keys (masters/v33.0/keys.py) >>>
            'p55cheryl', 'p55cherylh', 'p55clerk', 'p55zav', 'p55zavh', 'p55drv', 'p55sta', 'p55stb', 'p55stc',
            'p55std', 'p55ste', 'p55stf', 'p55stg', 'p55faces', 'p55cherylsk', 'p55zavsk', 'p55clerksk', 'p55sky',
-           'w55bed', 'w55chair', 'w55case', 'w55bag', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9', 'w55city12',
+           'w55bed', 'w55chair', 'w55case', 'w55bag', 'w55worn', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9', 'w55city12',
            'w55signs', 'w55trolley', 'w55plant', 'w55painting', 'w55sofa', 'w55foodcart', 'w55taxi', 'w55shopfronts',
            'w55shopsigns', 'w55neon', 'w55plate', 'w55cab', 'w55tuk', 'w55bus', 'w55grill', 'w55fruit', 'w55wires',
            'w55trash', 'w55mstand', 'w55carup', 'w55suvup', 'w55cuts', 'w55road', 'w55shrine', 'w55busstop',

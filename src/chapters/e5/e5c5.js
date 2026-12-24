@@ -446,7 +446,7 @@
       /* >>> this chapter's own keys: written by masters/v33.0/keys.py (edit its table, not this list) >>> */
       'p55cheryl', 'p55cherylh', 'p55clerk', 'p55zav', 'p55zavh', 'p55drv', 'p55sta', 'p55stb', 'p55stc', 'p55std',
       'p55ste', 'p55stf', 'p55stg', 'p55faces', 'p55cherylsk', 'p55zavsk', 'p55clerksk', 'p55sky', 'w55bed',
-      'w55chair', 'w55case', 'w55bag', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9', 'w55city12', 'w55signs',
+      'w55chair', 'w55case', 'w55bag', 'w55worn', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9', 'w55city12', 'w55signs',
       'w55trolley', 'w55plant', 'w55painting', 'w55sofa', 'w55foodcart', 'w55taxi', 'w55shopfronts', 'w55shopsigns',
       'w55neon', 'w55plate', 'w55cab', 'w55tuk', 'w55bus', 'w55grill', 'w55fruit', 'w55wires', 'w55trash',
       'w55mstand', 'w55carup', 'w55suvup', 'w55cuts', 'w55road', 'w55shrine', 'w55busstop', 'w55bin', 'w55cartup',
@@ -6871,14 +6871,16 @@
        WY, WZ the axle of the two wheels it rolls on; GY, GZ the grip's middle; all in the model's own metres */
     flush(gLs);
     const CASE55 = { g: new THREE.Group(), t: new THREE.Group(), m: new THREE.Group(), WY: 0.025, WZ: 0.096, GY: 0.984, GZ: 0.080 }, PACK55 = new THREE.Group();
-    CASE55.g.name = 'her suitcase on the way in'; PACK55.name = 'his backpack on his back'; CASE55.g.visible = PACK55.visible = false; CASE55.g.add(CASE55.t); CASE55.t.add(CASE55.m); CASE55.m.position.set(0, -CASE55.WY, -CASE55.WZ); world.add(CASE55.g, PACK55);
+    CASE55.g.name = 'her suitcase on the way in'; PACK55.name = 'his backpack on his back (only where the worn one never landed: c_cast.js WORN55)'; CASE55.g.visible = PACK55.visible = false; CASE55.g.add(CASE55.t); CASE55.t.add(CASE55.m); CASE55.m.position.set(0, -CASE55.WY, -CASE55.WZ); world.add(CASE55.g, PACK55);
     if (have(WK.case)) { place('caseOnTheWay', WK.case, 0, 0, 0, 0, { parent: CASE55.m, h: 0.58 });
       const z = CASE55.GZ, blk = M({ color: 0x17181b, roughness: 0.5, emissive: 0x030304 }), alu = M({ color: 0xaeb2b7, roughness: 0.38, metalness: 0.35, emissive: 0x0c0d0e }), btn = M({ color: 0x5a5d62, roughness: 0.45 });
       rbox(blk, 0, 0.5385, z, 0.196, 0.022, 0.038, 0.006);
       for (const x of [-0.066, 0.066]) { rbox(blk, x, 0.553, z, 0.030, 0.014, 0.024, 0.004); rbox(alu, x, 0.640, z, 0.0170, 0.180, 0.0110, 0.0025); rbox(blk, x, 0.734, z, 0.0205, 0.018, 0.0145, 0.003);
         rbox(alu, x, 0.850, z, 0.0125, 0.230, 0.0080, 0.002); rbox(blk, x, 0.962, z, 0.022, 0.030, 0.020, 0.005); }
       rbox(blk, 0, CASE55.GY, z, 0.170, 0.030, 0.027, 0.011); rbox(btn, 0, CASE55.GY + 0.0165, z, 0.034, 0.005, 0.014, 0.002); flush(CASE55.m); }
-    if (have(WK.bag)) place('packOnHisBack', WK.bag, 0, 0, 0, Math.PI, { parent: PACK55, h: 0.46 });
+    /* (its paint, as every bag of his wears it, is what the one he wears is dressed in: `packPaint(f)` calls f with it once it has landed) */
+    let packMat = null; const packAsk = []; const packPaint = (f) => { if (packMat) f(packMat); else packAsk.push(f); };
+    if (have(WK.bag)) place('packOnHisBack', WK.bag, 0, 0, 0, Math.PI, { parent: PACK55, h: 0.46, done: (m) => { m.traverse(q => { if (q.isMesh && !packMat) packMat = q.material; }); if (packMat) for (const f of packAsk.splice(0)) f(packMat); } });
     /* (24 Dec 2026, H-REVIEW: in the hotel's own shot she stood with it at her left, and the picture she set off in it stood at her right, 94 cm away: live from build 155) TAKEN UP, never swapped: `q` where it stands (as caseStand has it), `k` how far it has been drawn from there to her hand */
     function caseRoll(grip, ry, y0 = 0, q = null, k = 1) { const C = CASE55; if (!grip) { C.g.visible = false; return; }
       const gy = C.GY - C.WY, gz = C.GZ - C.WZ, L = Math.hypot(gy, gz), h = Math.max(0.35, Math.min(L * 0.9995, grip.y - y0 - C.WY)), d = Math.sqrt(Math.max(0, L * L - h * h));
@@ -7725,7 +7727,7 @@
     /* (build 7) his backpack on 914's rack, from the moment he puts it down (the play derives it from its ledger every frame) */
     function bagOn(on) { const g = ROOMS.r914 && ROOMS.r914.bagG; if (g && g.visible !== !!on) g.visible = !!on; }
     const WORLD = { things, look: worldLook, lookName: () => lookNameW, light: worldLight, gradeOver: worldGradeOver, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, lobbyDoors, liftCall, liftNum, lampK, lampsAll,
-                    curtainsAt, mirrorAt, mirrorPose, mirrorFx, rlHold, FLOORS, ROOMS, LOBCHAIR, bagOn, taxi: taxiG, bkScreen, taxiAt, cabAt, cabWorld, cabEye, CAB, CABGLSL, roadMirror, TAXI_REST, streetTraffic, TRAF55, streetPeople, streetPeopleRead, mirrorMarks, keyCardsOn, caseRoll, caseStand, packAt, tvStatic, glimmer, RL: { P: RLP, U: RLU, G: RLG, V: RLVOL, tag: () => rlAt },
+                    curtainsAt, mirrorAt, mirrorPose, mirrorFx, rlHold, FLOORS, ROOMS, LOBCHAIR, bagOn, taxi: taxiG, bkScreen, taxiAt, cabAt, cabWorld, cabEye, CAB, CABGLSL, roadMirror, TAXI_REST, streetTraffic, TRAF55, streetPeople, streetPeopleRead, mirrorMarks, keyCardsOn, caseRoll, caseStand, packAt, packPaint, tvStatic, glimmer, RL: { P: RLP, U: RLU, G: RLG, V: RLVOL, tag: () => rlAt },
                     skyTrain: (x) => { SKYTRAIN.auto = x == null; if (x != null) skyTrainAt(x); },
                     /* (R33's F2) the train in the city through the ninth floor's windows: its crossing held at u (0 its head entering
                        at the band's right end, 1 gone at the left), null back to its own clock */
@@ -10786,6 +10788,24 @@
     cast.clerk = castOne('clerk', 'p55clerk', null);
     cast.driver = castOne('driver', 'p55drv', null);
     cast.zavier = castOne('zavier', 'p55zav', null);
+    /* HIS BACKPACK, WORN (24 Dec 2026, R234, with his picture of the corridor: "Zavier's backpack bag straps clips into his body and is not properly worn"). From R89 to build 197 the bag of his rack was hung whole at his
+       spine, its two straps in the loops they stand in on a table: both ran into his coat, its back panel stood 4 cm deep in him, and from the front no strap was on him at all. assets/w55worn.glb (masters/v33.0/props/worn)
+       is that very bag, every triangle of it, with its own straps laid over his coat as a man wears them: from the bag's top seam over both shoulders outside his collar, down the chest to the buckle, and the webbing under
+       the arm to the bag's lower corner. Each of their points goes with the coat under it (his bones, by name), the bag with his upper back, so they turn, breathe and swing with him in every take. It wears the rack bag's
+       own paint (`packPaint`), kept as it is: the people's light lifts dark cloth (PLM) and made a flat grey thing of it. It is lit with him as his coat is, being in his group (filmLightHook), by a soft shade of its own
+       (`_SKY`, as the bodies'). `wornshade` is what the bag and its straps take of the light on his coat: the coat's own triangles next to them, black by how much is shut, drawn 3.5 mm nearer the lens. packOn (c_yfilm.js) says when */
+    const WORN55 = { q: null };      // (each piece shown and hidden by itself, not by a group round it: what reads his skin, the motion check, asks each mesh whether it is drawn)
+    if (!have('w55worn')) waiting.add('w55worn');
+    else if (cast.zavier) parseOnce('w55worn').then(({ scene: src }) => WORLD.packPaint((paint) => whenReady(cast.zavier, () => { if (!alive || WORN55.q) return; const P = cast.zavier, S = {}; let coat = null;
+      src.traverse(o => { if (o.isSkinnedMesh) S[o.name] = o; }); P.model.traverse(o => { if (!coat && o.isSkinnedMesh) coat = [].concat(o.material)[0]; });
+      const m = paint.clone(), k = new THREE.MeshBasicMaterial({ color: 0x000000, vertexColors: true, transparent: true, depthWrite: false, fog: false }), Q = []; m.userData = {}; if (coat && 'envMapIntensity' in coat) m.envMapIntensity = coat.envMapIntensity;
+      m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', 'vec3 wnC = diffuseColor.rgb;\n#include <emissivemap_fragment>\ndiffuseColor.rgb = wnC;'); }; m.customProgramCacheKey = () => 'worn55';
+      k.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nmvPosition.xyz *= 1.0 - 0.0035 / max(0.05, length(mvPosition.xyz)); gl_Position = projectionMatrix * mvPosition;'); }; k.customProgramCacheKey = () => 'worn55shade';
+      mats.push(m, k);
+      for (const [n, mt] of [['worn', m], ['wornshade', k]]) { const s = S[n], bones = s ? s.skeleton.bones.map(b => P.bone[b.name]) : [null]; if (bones.some(b => !b)) { console.warn('w55worn: a bone of ' + n + ' is not on ' + P.key); return; }
+        const sky = s.geometry.attributes._sky; if (sky) { s.geometry.setAttribute('aSky', sky); s.geometry.deleteAttribute('_sky'); }
+        const q = new THREE.SkinnedMesh(s.geometry, mt); q.name = n === 'worn' ? 'his backpack, worn' : 'its shade on his coat'; q.castShadow = q.receiveShadow = false; q.frustumCulled = false; q.visible = false; P.model.add(q); Q.push(q); q.bind(new THREE.Skeleton(bones, s.skeleton.boneInverses), s.bindMatrix); }
+      WORN55.q = Q; }))).catch(e => { console.warn('w55worn failed to load', e); if (ctx.loadFail) ctx.loadFail('w55worn', e); });
 
     /* ================================================================ THE WORLD'S PHASES (the hooks: c_play.js book() and
        applyPhase() call worldPhase, d_play.js's frame calls worldFrame, its reset worldReset). Each person at the station of
@@ -12643,7 +12663,7 @@
       let lastT = null; landCuts(name, keys);
       (F1.keysOf = F1.keysOf || {})[name] = keys;     // (a film's shots, for the lab: tools/probes/lab.mjs)
       return {
-        begin(api, s) { F1.s = s; F1.film = name; F1.lit = ''; F1.api = api; F1.looks = null; F1.starts = null; noHands(); },
+        begin(api, s) { F1.s = s; F1.film = name; F1.lit = ''; F1.api = api; F1.looks = null; F1.starts = null; noHands(); packOn(null, false); },      // (his backpack is on him only where a film puts it on him)
         frame(t) {
           /* (an ending's knock aside is laid on the lens's own turn after the shot; taken off before the shot is solved, or the
              hold measured the knocked view and threw its lens 4.6 degrees as she shook him in C, filmpace LENS=1) */
@@ -13093,9 +13113,10 @@
       P.group.updateWorldMatrix(true, true); PULL.B[3].getWorldPosition(PULL.v); PULL.B[3].getWorldQuaternion(PKQ); PULL.g.set(0.186, 0.981, -0.063).multiplyScalar(0.085).add(PULL.w.set(0.711, -0.090, 0.697).multiplyScalar(-0.026)).applyQuaternion(PKQ).add(PULL.v);
       WORLD.caseRoll(PULL.g, P.group.rotation.y, y0, q, k);
     }
-    /* his backpack where his back is: his upper spine's own place and turn since its bind */
+    /* his backpack on him, in the opening from the porch to his door: the worn one (c_cast.js WORN55), which goes with his bones by itself; where it never landed, the rack's own at his upper spine's place and turn since its bind */
     const PKQ = new THREE.Quaternion(), PKV = new THREE.Vector3(), PKO = new THREE.Vector3();
     function packOn(P, on) {
+      if (WORN55.q) { for (const q of WORN55.q) q.visible = !!(on && P); if (WORLD.packAt) WORLD.packAt(null); return; }
       if (!WORLD.packAt) return; const b = on && P && P.ready && P.group.visible ? slBone(P, 'Spine') : null, r = b && boneRest(P, b); if (!b || !r) { WORLD.packAt(null); return; }
       P.group.updateWorldMatrix(true, true); b.getWorldQuaternion(PKQ).multiply(r); b.getWorldPosition(PKV); PKO.set(0, -0.385, -0.115).applyQuaternion(PKQ).add(PKV); WORLD.packAt(PKO, PKQ);
     }
@@ -13268,9 +13289,9 @@
         if (EXT(t)) {
           /* (R33, B1; R96) the taxi seen from outside on its way, its back seat not drawn, nobody in it seen */
           WORLD.roadMirror(true); WORLD.cabAt(null); WORLD.taxiAt(cabX(t), CAB.z, 0, GY_ROAD, jamK(t) * 0.7); WORLD.skyTrain(t < T.zv55o8 ? -400 : cabX(t) + 96 - 34 * (t - T.zv55o8));
-          phoneLight(C, 0); hideF(C); hideF(cast.driver); hideF(Z); cabPeople(null); filmLightSet(null); WORLD.caseRoll(null); WORLD.packAt(null);
+          phoneLight(C, 0); hideF(C); hideF(cast.driver); hideF(Z); cabPeople(null); filmLightSet(null); WORLD.caseRoll(null); packOn(null, false);
         } else if (t < T.out) {
-          WORLD.caseRoll(null); WORLD.packAt(null);
+          WORLD.caseRoll(null); packOn(null, false);
           WORLD.roadMirror(false);
           CAB.lampK = 1 - 0.72 * jamK(t);                                                    // (crawling under them, a lamp's patch stands on a face for seconds: a quarter of its light)
           WORLD.taxiAt(null); WORLD.skyTrain(t < T.zv55o8 ? -400 : t < T.porch ? cabX(t) + 96 - 34 * (t - T.zv55o8) : LOB.x - 40 + 16 * (t - T.porch));     // (R69: a train over the road the other way, as he says it)
@@ -13340,7 +13361,7 @@
         WORLD.doorLed(9, 914, t >= T.shut - 1.35 && t < T.shut + 3.0);
         /* (the lamp by that wall dips once, as if something had leaned on it, before the black) */
         { const L9 = WORLD.FLOORS['9'].lamps; if (LAMPW.i == null) LAMPW.i = lampBy(L9, FL9.z + ZSHARE0); if (LAMPW.i >= 0) { const d = t - (T.end - 3.1); WORLD.lampK(9, LAMPW.i, d > 0 && d < 0.9 ? 1 - 0.75 * Math.pow(Math.sin(Math.PI * d / 0.9), 2) * (0.6 + 0.4 * Math.sin(d * 46)) : 1); } }
-      }, () => { WORLD.cabEye(); }, () => { WORLD.roadMirror(false); cabPeople(null); filmLightSet(null); F1.eyesOn = null; hideF(cast.zavier); hideF(cast.cheryl); for (const P of [cast.cheryl, cast.zavier]) if (P) { P.faceGaze = null; P.force = null; } WORLD.cabAt(null); WORLD.taxiAt(null); WORLD.skyTrain(null); WORLD.caseRoll(null); WORLD.packAt(null); pullOff(); if (WORLD.streetTraffic) WORLD.streetTraffic(null); if (WORLD.streetPeople) WORLD.streetPeople(null); if (WORLD.keyCardsOn) WORLD.keyCardsOn(false); if (WORLD.lobbyDoors) WORLD.lobbyDoors(0); WORLD.liftDoors('L', 0); WORLD.liftDoors(9, 1); WORLD.doorOpen(9, 914, 0); WORLD.doorOpen(9, 916, 0); if (LAMPW.i >= 0) WORLD.lampK(9, LAMPW.i, 1); phoneLight(cast.cheryl, 0); hideF(cast.driver); hideF(cast.clerk); });
+      }, () => { WORLD.cabEye(); }, () => { WORLD.roadMirror(false); cabPeople(null); filmLightSet(null); F1.eyesOn = null; hideF(cast.zavier); hideF(cast.cheryl); for (const P of [cast.cheryl, cast.zavier]) if (P) { P.faceGaze = null; P.force = null; } WORLD.cabAt(null); WORLD.taxiAt(null); WORLD.skyTrain(null); WORLD.caseRoll(null); packOn(null, false); pullOff(); if (WORLD.streetTraffic) WORLD.streetTraffic(null); if (WORLD.streetPeople) WORLD.streetPeople(null); if (WORLD.keyCardsOn) WORLD.keyCardsOn(false); if (WORLD.lobbyDoors) WORLD.lobbyDoors(0); WORLD.liftDoors('L', 0); WORLD.liftDoors(9, 1); WORLD.doorOpen(9, 914, 0); WORLD.doorOpen(9, 916, 0); if (LAMPW.i >= 0) WORLD.lampK(9, LAMPW.i, 1); phoneLight(cast.cheryl, 0); hideF(cast.driver); hideF(cast.clerk); });
     }
 
     /* ================================================================ F1 · THE KNOCK (the plan's 8; its clock KN55): his door

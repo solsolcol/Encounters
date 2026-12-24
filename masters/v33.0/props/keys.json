@@ -25,6 +25,12 @@
  },
  {
   "group": "the rooms' things, made his way (18 Dec 2026)",
+  "key": "w55worn",
+  "file": "w55worn.glb",
+  "note": "his backpack worn (R234): w55bag itself, its own straps laid over his coat and bound to his bones by name (props/worn); no picture of its own, it wears w55bag's paint"
+ },
+ {
+  "group": "the rooms' things, made his way (18 Dec 2026)",
   "key": "w55slip",
   "file": "w55slip.glb",
   "note": "the hotel slippers by each bed (glimpse 1), Meshy 12,000"

@@ -97,6 +97,24 @@
     cast.clerk = castOne('clerk', 'p55clerk', null);
     cast.driver = castOne('driver', 'p55drv', null);
     cast.zavier = castOne('zavier', 'p55zav', null);
+    /* HIS BACKPACK, WORN (24 Dec 2026, R234, with his picture of the corridor: "Zavier's backpack bag straps clips into his body and is not properly worn"). From R89 to build 197 the bag of his rack was hung whole at his
+       spine, its two straps in the loops they stand in on a table: both ran into his coat, its back panel stood 4 cm deep in him, and from the front no strap was on him at all. assets/w55worn.glb (masters/v33.0/props/worn)
+       is that very bag, every triangle of it, with its own straps laid over his coat as a man wears them: from the bag's top seam over both shoulders outside his collar, down the chest to the buckle, and the webbing under
+       the arm to the bag's lower corner. Each of their points goes with the coat under it (his bones, by name), the bag with his upper back, so they turn, breathe and swing with him in every take. It wears the rack bag's
+       own paint (`packPaint`), kept as it is: the people's light lifts dark cloth (PLM) and made a flat grey thing of it. It is lit with him as his coat is, being in his group (filmLightHook), by a soft shade of its own
+       (`_SKY`, as the bodies'). `wornshade` is what the bag and its straps take of the light on his coat: the coat's own triangles next to them, black by how much is shut, drawn 3.5 mm nearer the lens. packOn (c_yfilm.js) says when */
+    const WORN55 = { q: null };      // (each piece shown and hidden by itself, not by a group round it: what reads his skin, the motion check, asks each mesh whether it is drawn)
+    if (!have('w55worn')) waiting.add('w55worn');
+    else if (cast.zavier) parseOnce('w55worn').then(({ scene: src }) => WORLD.packPaint((paint) => whenReady(cast.zavier, () => { if (!alive || WORN55.q) return; const P = cast.zavier, S = {}; let coat = null;
+      src.traverse(o => { if (o.isSkinnedMesh) S[o.name] = o; }); P.model.traverse(o => { if (!coat && o.isSkinnedMesh) coat = [].concat(o.material)[0]; });
+      const m = paint.clone(), k = new THREE.MeshBasicMaterial({ color: 0x000000, vertexColors: true, transparent: true, depthWrite: false, fog: false }), Q = []; m.userData = {}; if (coat && 'envMapIntensity' in coat) m.envMapIntensity = coat.envMapIntensity;
+      m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', 'vec3 wnC = diffuseColor.rgb;\n#include <emissivemap_fragment>\ndiffuseColor.rgb = wnC;'); }; m.customProgramCacheKey = () => 'worn55';
+      k.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nmvPosition.xyz *= 1.0 - 0.0035 / max(0.05, length(mvPosition.xyz)); gl_Position = projectionMatrix * mvPosition;'); }; k.customProgramCacheKey = () => 'worn55shade';
+      mats.push(m, k);
+      for (const [n, mt] of [['worn', m], ['wornshade', k]]) { const s = S[n], bones = s ? s.skeleton.bones.map(b => P.bone[b.name]) : [null]; if (bones.some(b => !b)) { console.warn('w55worn: a bone of ' + n + ' is not on ' + P.key); return; }
+        const sky = s.geometry.attributes._sky; if (sky) { s.geometry.setAttribute('aSky', sky); s.geometry.deleteAttribute('_sky'); }
+        const q = new THREE.SkinnedMesh(s.geometry, mt); q.name = n === 'worn' ? 'his backpack, worn' : 'its shade on his coat'; q.castShadow = q.receiveShadow = false; q.frustumCulled = false; q.visible = false; P.model.add(q); Q.push(q); q.bind(new THREE.Skeleton(bones, s.skeleton.boneInverses), s.bindMatrix); }
+      WORN55.q = Q; }))).catch(e => { console.warn('w55worn failed to load', e); if (ctx.loadFail) ctx.loadFail('w55worn', e); });
 
     /* ================================================================ THE WORLD'S PHASES (the hooks: c_play.js book() and
        applyPhase() call worldPhase, d_play.js's frame calls worldFrame, its reset worldReset). Each person at the station of
