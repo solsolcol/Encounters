@@ -7536,12 +7536,12 @@
         const fg = up ? CITYFAR.g[at === '9' ? 'w55city9' : 'w55city12'] : null; if (fg) { fg.position.copy(_camW); fg.updateMatrixWorld(true); } }
       const bg = scene.background && scene.background.isColor ? scene.background.getHex() : null;
       if (bg != null && BG_OF[bg] && BG_OF[bg] !== lookNameW) worldLook(BG_OF[bg]);
-      filmLightTick(cam);                                                  // (R33, the AAA pass's A3: c_cast.js)
       /* the streaks are laid from where the PICTURE's lens stands: the wet road's mirror draws the street again from under the road as it is itself drawn, and that
          pass, laying them from its own lens down there, left none for whatever of the picture came after it (found 23 Dec 2026: at a man's height they were
          there or gone by the order two things happened to be drawn in) */
       if (at === 'L') { const sn = CUT55.off || lobbySeen(_camW); if (gLin.visible !== sn) gLin.visible = sn; if (!MIR.busy) wetTick(_camW); trafficFacing(_camW); }
       rlTick(at);                                                         // (R69: the hotel's real light: after it is known whether the lobby is in the picture)
+      filmLightTick(cam);                                                  // (R33, the AAA pass's A3: c_cast.js. After the place's light, 24 Dec 2026: the people read it, and read it before it was mixed they stood in the light of the picture before, at a cut the last shot's)
       cutTick(r, cam, _camW);                                              // (R157: each thing's level, for this drawing's own lens)
     }
     /* (R82, 22 Dec 2026: "the street image clips into the bed and covers half the room") ONE PLACE SHOWN, MADE SURE OF EVERY FRAME,
