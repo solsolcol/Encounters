@@ -1,0 +1,19 @@
+{
+ "id": "24204816-HFARM",
+ "by": "H-FARM",
+ "commit": "b0be94a9fe49b77bfb99a0174d2fec8941d73505",
+ "jobs": [
+  {
+   "name": "night A",
+   "run": "END=A CH1=0 CH2=1 G=1 PHONE=1 DPR=1 VIRT=50 OUT=$FARM_OUT/night node tools/probes/e5c5whole.mjs",
+   "mins": 70,
+   "want": "build browser"
+  },
+  {
+   "name": "night D",
+   "run": "END=D CH1=0 CH2=1 G=1 PHONE=1 DPR=1 VIRT=50 OUT=$FARM_OUT/night node tools/probes/e5c5whole.mjs",
+   "mins": 70,
+   "want": "build browser"
+  }
+ ]
+}
