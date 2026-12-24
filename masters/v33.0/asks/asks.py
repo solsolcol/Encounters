@@ -233,8 +233,9 @@ A = {
  227: [('Say what is used on the rented machine', 'said', 'Google’s own Chrome driven by Playwright, drawing on the card through Vulkan'), ('Make it better still, by measure', 'live', 'moved to Vulkan (the other way dropped a wall or a face from 1 picture in 100); next: pages kept open, ready')],
  228: [('Say how else the workflow gets faster', 'said', 'the slow part left is opening the game’s page, 12 to 25 seconds each time'), ('Each of those improvements made', 'live', 'done: a push is built, checked, sent live and filmed by itself, laid beside the build before it for a judge; and pages of the game stand open, ready')],
  229: [('Can the rented machine have more cores and memory', 'said', 'yes, when renting, not on a machine that runs. Memory is not needed (30 of 902 GB used); cores are what runs out first (10 to 17 of 20 busy)')],
- 230: [("Say what happened to the corridor's light", 'doing', ''), ('Mend what is wrong with it', 'doing', '')],
- 231: [('Say why the visions are black and white', 'doing', ''), ('The visions in colour, told from the real corridor by a cold, wrong light', 'doing', '')],
+ 230: [("Say what happened to the corridor's light", 'live', ''), ('Mend what is wrong with it', 'live', '')],
+ 231: [('Say why the visions are black and white', 'live', ''), ('The visions in colour, told from the real corridor by a cold, wrong light', 'live', '')],
+ 232: [('Say what is still not done', 'doing', ''), ('Speed it up, split the work wider', 'doing', '')],
 }
 LEFT = [("The bodies moving with their voices, from the same recorded people as the faces", "being made now", 'open'),
         ("Real room light on the people in the taxi, the lift, rooms 1203 and 1205 and the morning; true reflections; a soft shadow on the floor under each of them", "being made now", 'open'),
