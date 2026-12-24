@@ -1226,17 +1226,18 @@
         /* 2 · between the front seats, looking back at the two of them, the car behind them in the rear glass (a phone's narrow picture turns from her to him as he answers) */
         SH(c1, T.ch55o8 - 0.35, 'two', CW([0.0, 1.25, -0.34]), CW([0.0, 1.215, 0.9]), [42, 34], CW([0.0, 1.25, -0.27]), CW([0.0, 1.215, 0.9]), [40, 33], { eyes: ['cheryl', 'zavier'], lift: 0.8, p: [null, PANP], focus: false }),
         /* 3 · hers alone, turned to her window and the wet lights in it, room in the picture where she looks */
-        /* (she looks ahead for it as she asks: the lens goes in with her look and lands on the last word) */
-        SH(T.ch55o8 - 0.35, T.zv55o8 - 0.2, 'hers', CW([0.17, 1.275, 0.22]), CWF('cheryl', [-0.45, 1.235, 0.80]), [54, 37], CW([0.11, 1.275, 0.27]), CWF('cheryl', [-0.455, 1.24, 0.80]), [49, 32.5], { on: [T.ch55o8 + 0.1, T.ch55o8 + 1.9] }),
+        /* (she looks ahead for it as she asks: the lens goes in with her look and lands on the last word. THE FOUR IN THE TAXI, on a phone: a quarter smaller than the first cut of 194, whose judge had to choose between
+           "the back of her head" and the street she looks at: whole heads, and the wet street in front of them) */
+        SH(T.ch55o8 - 0.35, T.zv55o8 - 0.2, 'hers', CW([0.17, 1.275, 0.22]), CWF('cheryl', [-0.45, 1.235, 0.80]), [68, 37], CW([0.11, 1.275, 0.27]), CWF('cheryl', [-0.455, 1.24, 0.80]), [62, 32.5], { on: [T.ch55o8 + 0.1, T.ch55o8 + 1.9] }),
         /* 4 · his: "Not far now.", his eyes going up; and what he sees, from the road: the train over them, the taxi small in the jam under it */
-        heldF(T.zv55o8 - 0.2, tr0, 'his', CW([-0.22, 1.255, 0.24]), CWF('zavier', [0.45, 1.255, 0.76]), [50, 35]),
+        heldF(T.zv55o8 - 0.2, tr0, 'his', CW([-0.22, 1.255, 0.24]), CWF('zavier', [0.45, 1.255, 0.76]), [63, 35]),
         SH(tr0, tr1, 'train', [LX0, 0.72, CAB.z - 2.9], [LX0 - 17, 7.2, CAB.z + 5.1], [76, 65], [LX0 + 0.25, 0.78, CAB.z - 2.9], [LX0 - 17, 7.7, CAB.z + 5.1], [75, 64], { focus: false }),
-        heldF(tr1, T.porch, 'his', CW([-0.17, 1.255, 0.285]), CWF('zavier', [0.453, 1.258, 0.767]), [51, 34]),
+        heldF(tr1, T.porch, 'his', CW([-0.17, 1.255, 0.285]), CWF('zavier', [0.453, 1.258, 0.767]), [64, 34]),
         /* 5 · from behind them both, on the shelf under the rear glass: their heads dark at the picture's sides, the garland swinging; the cab turns in, the lobby's lit glass swinging into the windscreen */
         SH(T.porch, T.dr55o1 - 0.2, 'behind', CW([0.0, 1.25, 1.46]), CW([-0.02, 1.13, -2.4]), [66, 50], CW([0.0, 1.27, 1.06]), CW([-0.10, 1.13, -2.4]), [62, 47], { focus: false }),
         /* and past her, dark against it: the lobby's lit glass drawing up at her window: "This is your hotel." */
         SH(T.dr55o1 - 0.2, T.zv55o10 - 0.12, 'arrive', CW([0.50, 1.27, 0.62]), CW([-1.2, 1.17, 0.86]), [52, 40], CW([0.46, 1.27, 0.64]), CW([-1.2, 1.17, 0.86]), [51, 38.5], { focus: false, p: [null, CW([-1.2, 1.17, 0.99]), null, CW([-1.2, 1.17, 1.02])] }),
-        heldF(T.zv55o10 - 0.12, T.out, 'thanks', CW([-0.20, 1.26, 0.20]), CWF('zavier', [0.44, 1.255, 0.78]), [52, 37]),
+        heldF(T.zv55o10 - 0.12, T.out, 'thanks', CW([-0.20, 1.26, 0.20]), CWF('zavier', [0.44, 1.255, 0.78]), [64, 37]),
         /* THE HOTEL: low on the wet road, square before the doors, no column between the lens and anyone; the taxi pulls away and there they are, small before the lit doors, he ahead, she
            some way after him with her case; the lens climbs the tower over them */
         [keyAt(T.out, 'hotel', [LOB.x - 1.2, GY_ROAD + 0.62, LOB.z + 18.6], [LOB.x + 0.05, 1.42, PO + 1], { cut: true, fp: 50, fd: 40, focus: false }),
@@ -1263,7 +1264,7 @@
         SH(T.lift, T.ride, 'liftL', [LOB.x + 2.7, 1.05, LOB.z + 1.6], [LOB.x - 1.5, 1.2, PL.LB.z0 + 1.6], [50, 40], [LOB.x + 2.3, 1.1, LOB.z + 0.6], [LOB.x - 0.4, 1.22, PL.LB.z0 + 0.6], [47, 38], { focus: false, p: [null, () => { const a = cast.zavier.group.position, b = cast.cheryl.group.position; return [(a.x + b.x) / 2, 1.2, (a.z + b.z) / 2]; }] }),
         /* THE LIFT, nobody speaking: between the busy lobby and the empty corridor, her alone at the back of the car: the nearest the film comes to anybody. (24 Dec 2026, a judge who did not know which was which,
            of the shot that stood still here: it "lost the slow push that landed as she lowers her eyes".) The lens goes in as her eyes go down, and is there when they are */
-        faceF(T.ride, T.hall - 0.35, 'car', 'cheryl', [FL9.x + 0.02, 1.50, FL9.z + 3.50], [0.35, 0.44], { on: [T.ride + 0.05, T.ride + 2.1], s: [0.43, 0.56], e: [FL9.x + 0.045, 1.50, FL9.z + 3.565] }, { focus: false }),
+        faceF(T.ride, T.hall - 0.35, 'car', 'cheryl', [FL9.x + 0.02, 1.50, FL9.z + 3.50], [0.35, 0.44], { on: [T.ride + 0.05, T.ride + 2.1], s: [0.43, 0.56], e: [FL9.x + 0.045, 1.50, FL9.z + 3.565] }, { focus: false, side: 0 }),      // (in the middle: beside her there is only the dark of the car)
         /* from the corridor: the doors open on him, she behind him at the back of the car; he comes out first */
         SH(T.hall - 0.35, T.hall + 1.9, 'out9', [FL9.x + 0.30, 1.40, FL9.z + 0.85], [FL9.x - 0.22, 1.42, FL9.z + 3.9], [44, 36], [FL9.x + 0.32, 1.40, FL9.z + 0.70], [FL9.x - 0.20, 1.42, FL9.z + 3.9], [43, 35], { focus: false, eyes: ['zavier'], lift: 0.8, p: [null, goWith('zavier', 1.50, 0.02, 0, [FL9.x - 0.40, 1.50, FL9.z + 3.7])] }),
         /* the whole of it from the far end, the two of them tiny in it */
@@ -1271,7 +1272,7 @@
         SH(tk0, T.doors, 'before', () => [FL9.x + 0.02, 1.36, trackZ() - 2.65], () => [FL9.x - 0.12, 1.38, trackZ()], [48, 38], () => [FL9.x + 0.02, 1.37, trackZ() - 2.40], () => [FL9.x - 0.12, 1.39, trackZ()], [47, 37], { focus: false, eyes: ['zavier'], lift: 0.8 }),
         /* AT THEIR DOORS, seven metres apart: over his shoulder at her; over hers at him; her; him, and the corridor he looks down */
         SH(T.doors, T.zv55o4 - 0.18, 'toHer', [FL9.x - 0.56, 1.52, dz + 1.75], [FL9.x + 0.10, 1.40, dz6], [38, 30], [FL9.x - 0.56, 1.52, dz + 1.60], [FL9.x + 0.10, 1.41, dz6], [37, 29], { focus: false, p: [[FL9.x - 0.56, 1.54, dz + 2.62], [FL9.x + 0.92, 1.36, dz6], [FL9.x - 0.56, 1.54, dz + 2.50], [FL9.x + 0.92, 1.37, dz6]] }),
-        SH(T.zv55o4 - 0.18, T.ch55o10 - 0.18, 'toHim', [FL9.x + 0.74, 1.52, dz6 - 1.28], [FL9.x - 0.11, 1.40, dz], [36, 30], [FL9.x + 0.74, 1.52, dz6 - 1.20], [FL9.x - 0.11, 1.41, dz], [35.5, 29.5], { focus: false, p: [null, [FL9.x - 0.62, 1.38, dz]] }),
+        SH(T.zv55o4 - 0.18, T.ch55o10 - 0.18, 'toHim', [FL9.x + 0.74, 1.52, dz6 - 1.28], [FL9.x - 0.11, 1.40, dz], [36, 30], [FL9.x + 0.74, 1.52, dz6 - 1.20], [FL9.x - 0.11, 1.41, dz], [35.5, 29.5], { focus: false, p: [[FL9.x - 0.56, 1.50, dz6 - 1.35], [FL9.x + 0.12, 1.45, dz], [FL9.x - 0.56, 1.50, dz6 - 1.22], [FL9.x + 0.12, 1.46, dz]] }),      // (a phone: him alone in the long corridor, as it was: past her shoulder there was no room for her head, and a shoulder without one was the largest thing in the picture)
         faceF(T.ch55o10 - 0.18, T.zv55o9 - 0.18, 'her', 'cheryl', [FL9.x - 0.42, 1.50, dz6 + 2.35], [0.21, 0.30]),
         /* (as she goes in he looks away down the corridor: the picture gives him room to) */
         faceF(T.zv55o9 - 0.18, T.shut, 'him', 'zavier', [FL9.x - 0.46, 1.55, dz - 2.25], [0.24, 0.34]),
