@@ -22,7 +22,7 @@ VERSION = "33.0"
 # shown beside the version on the title screen and on ?diag, so the build on a phone can be told at a glance and held
 # against a report. BUMPED WITH EVERY BUILD THAT GOES LIVE, in the commit that makes it; a new chapter's run starts
 # again at 1 with its own version above.
-BUILD = "195"
+BUILD = "196"
 
 d = pathlib.Path(__file__).resolve().parent
 # (24 Dec 2026, R225 and R228) WHAT HAS NOT CHANGED IS NOT DONE AGAIN: the name each asset's bytes give it, and what went into each sound pack, are kept from one build to the next in node_modules/.cache/enc-files.json, each
@@ -33,6 +33,8 @@ try: KEPT = {} if os.environ.get('ENC_FRESH') else json.loads(KEPT_AT.read_text(
 except Exception: KEPT = {}
 def print_of(p):
     st = os.stat(p); return [st.st_size, st.st_mtime_ns, st.st_ino]
+def put(p, text):      # (a file of its own put in the old one's place, never written INTO it: a copy of the project made of hard links shares every file with its fellows, and what one of them wrote into this memory the others believed)
+    new = p.with_name(p.name + '.new'); new.write_text(text); os.replace(new, p)
 def md5_of(p):
     k = 'md5|' + str(p.relative_to(d)); now = print_of(p); was = KEPT.get(k)
     if not was or was[:3] != now: was = KEPT[k] = now + [hashlib.md5(p.read_bytes()).hexdigest()]
@@ -226,7 +228,7 @@ def write_pack(stem, names, folder, ext, text=False):
     if text:
         body = {n: base64.b64encode((folder / f'{n}{ext}').read_bytes()).decode()
                 for n in names}
-        (d / 'assets' / f'{stem}.json').write_text(json.dumps(body))
+        put(d / 'assets' / f'{stem}.json', json.dumps(body))
     else: (d / 'assets' / f'{stem}.json').unlink(missing_ok=True)
     return write_pack_bin(stem, names, folder, ext)
 
@@ -241,10 +243,22 @@ def write_pack(stem, names, folder, ext, text=False):
 #   'MZP1' | uint32 LE index length | index JSON {name: [offset, length]} | bytes
 # The single-file build keeps the JSON pack (it is base64 inside the HTML
 # anyway), and the engine reads either.
+# (24 Dec 2026, H-OWED's catch: FROM BUILD 187 TO 195 THE LIVE FINALE HAD NO FOOTSTEP AND NO BREATH. The memory of what was packed was one file shared by every copy of the project: an agent's build in its own copy wrote "packed" into it, and
+# the next build here believed it and kept a pack 28 sounds short; the game asks for a sound that is not there and says nothing.) So the memory speaks of THIS pack only (its own size, moment and place are part of it), and every pack, kept or
+# new, is read again at every build and must hold exactly the sounds it is for, each at its full length, or the build stops
+def pack_holds(out, names, folder, ext):
+    with open(out, 'rb') as f:
+        assert f.read(4) == b'MZP1', f'{out.name} is no pack'
+        idx = json.loads(f.read(int.from_bytes(f.read(4), 'little')))
+    short = [n for n in names if n not in idx or idx[n][1] != os.stat(folder / f'{n}{ext}').st_size]; over = [n for n in idx if n not in set(names)]
+    assert not short and not over, f'{out.name}: sounds missing or not as they are: {short[:12]}; sounds nobody asks for: {over[:12]}'
+    return out.stat().st_size
+
+
 def write_pack_bin(stem, names, folder, ext):
     out = d / 'assets' / f'{stem}.bin'; key = 'pack|' + stem      # (written again only when one of its sounds has changed, come or gone)
     now = hashlib.sha1(json.dumps([[n] + print_of(folder / f'{n}{ext}') for n in names]).encode()).hexdigest()
-    if KEPT.get(key) == now and out.exists(): return out.stat().st_size
+    if out.exists() and KEPT.get(key) == [now] + print_of(out): return pack_holds(out, names, folder, ext)
     blobs, index, off = [], {}, 0
     for n in names:
         b = (folder / f'{n}{ext}').read_bytes()
@@ -254,8 +268,8 @@ def write_pack_bin(stem, names, folder, ext):
     idx = json.dumps(index, separators=(',', ':')).encode()
     # a file of its own, put in the old one's place: written INTO the old one, it changed every kept build that shares the disk with it by a hard link (ENC_DISTLINK), under the old name
     new = out.with_suffix('.new'); new.write_bytes(b'MZP1' + len(idx).to_bytes(4, 'little') + idx + b''.join(blobs)); os.replace(new, out)
-    KEPT[key] = now
-    return out.stat().st_size
+    KEPT[key] = [now] + print_of(out)
+    return pack_holds(out, names, folder, ext)
 
 
 # the embedded single-file build keeps ONE pack of every mp3: it is the
@@ -1697,7 +1711,7 @@ if _udecls:
 (dist / '_headers').write_text(
     '/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n')
 
-KEPT_AT.parent.mkdir(parents=True, exist_ok=True); KEPT_AT.write_text(json.dumps(KEPT))
+KEPT_AT.parent.mkdir(parents=True, exist_ok=True); put(KEPT_AT, json.dumps(KEPT))
 
 zip_path = d / f'masterz-encounters-v{VERSION}.zip'
 zip_path.unlink(missing_ok=True)
