@@ -22,7 +22,7 @@ VERSION = "33.0"
 # shown beside the version on the title screen and on ?diag, so the build on a phone can be told at a glance and held
 # against a report. BUMPED WITH EVERY BUILD THAT GOES LIVE, in the commit that makes it; a new chapter's run starts
 # again at 1 with its own version above.
-BUILD = "178"
+BUILD = "179"
 
 d = pathlib.Path(__file__).resolve().parent
 shell = (d / 'shell.html').read_text()
@@ -1126,6 +1126,7 @@ ASSETS = {
     'p55cherylsk':  ('assets/p55cherylsk.webp', True, False),     # Cheryl's skin (R180): the lines his or her face has when its muscles work, as numbers (how the skin leans, how deep it lies), drawn from the head's own landmarks by masters/v34.0/faces/surface/skinsheet.py (people/skins.sh)
     'p55zavsk':     ('assets/p55zavsk.webp', True, False),     # Zavier's skin (R180): the lines his or her face has when its muscles work, as numbers (how the skin leans, how deep it lies), drawn from the head's own landmarks by masters/v34.0/faces/surface/skinsheet.py (people/skins.sh)
     'p55clerksk':   ('assets/p55clerksk.webp', True, False),     # the night clerk's skin (R180): the lines his or her face has when its muscles work, as numbers (how the skin leans, how deep it lies), drawn from the head's own landmarks by masters/v34.0/faces/surface/skinsheet.py (people/skins.sh)
+    'p55sky':       ('assets/p55sky.glb', True, False),     # everybody's own soft shade: at each point of the six bodies how open the air over it is and which way (four small numbers a point, beside the shipped files, which stay byte for byte as they are), traced once by masters/v34.0/light/make.sh; laid on their geometry by b_worldz_people.js
     # e5c5 (props): the rooms' things, made his way (18 Dec 2026)
     'w55bed':       ('assets/w55bed.glb', True, False),     # the hotel's double bed (both rooms), Meshy 60,000
     'w55chair':     ('assets/w55chair.glb', True, False),     # the armchair by the window (both rooms), Meshy 40,000
@@ -1180,9 +1181,6 @@ ASSETS = {
     # e5c5 (props): the two bedrooms' real light, traced (R69, R72; judged and turned on 23 Dec 2026)
     'w55ltr914':    ('assets/w55ltr914.glb', True, False),     # his room: what every lamp, the window and the door give at each point of the room, each apart, from six sides (masters/v33.0/light)
     'w55ltr916':    ('assets/w55ltr916.glb', True, False),     # her room: what every lamp, the window and the door give at each point of the room, each apart, from six sides (masters/v33.0/light)
-    'w55ltc9':      ('assets/w55ltc9.glb', True, False),       # the ninth floor's corridor: every bay's pair of lamps, the downlights, each open door and the lift, each apart (build 176)
-    'w55ltc12':     ('assets/w55ltc12.glb', True, False),      # the twelfth floor's corridor, the same
-    'w55ltlobby':   ('assets/w55ltlobby.glb', True, False),    # the lobby: its cove, downlights, wall lamps, desk and what comes in through its glass, each apart
     # e5c5 (props): the bridge into Season 2
     'w55season':    ('assets/w55season.webp', True, False),     # the season's twenty-five chapters, a picture and its depth each (bridge/season.py)
     # <<< e5c5 keys: the rows end <<<
@@ -1387,13 +1385,13 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            # <<< e5c4 keys <<<
            # >>> e5c5 keys (masters/v33.0/keys.py) >>>
            'p55cheryl', 'p55cherylh', 'p55clerk', 'p55zav', 'p55zavh', 'p55drv', 'p55sta', 'p55stb', 'p55stc',
-           'p55std', 'p55ste', 'p55stf', 'p55stg', 'p55faces', 'p55cherylsk', 'p55zavsk', 'p55clerksk', 'w55bed',
-           'w55chair', 'w55case', 'w55bag', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9', 'w55city12', 'w55signs',
-           'w55trolley', 'w55plant', 'w55painting', 'w55sofa', 'w55foodcart', 'w55taxi', 'w55shopfronts',
+           'p55std', 'p55ste', 'p55stf', 'p55stg', 'p55faces', 'p55cherylsk', 'p55zavsk', 'p55clerksk', 'p55sky',
+           'w55bed', 'w55chair', 'w55case', 'w55bag', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9', 'w55city12',
+           'w55signs', 'w55trolley', 'w55plant', 'w55painting', 'w55sofa', 'w55foodcart', 'w55taxi', 'w55shopfronts',
            'w55shopsigns', 'w55neon', 'w55plate', 'w55cab', 'w55tuk', 'w55bus', 'w55grill', 'w55fruit', 'w55wires',
            'w55trash', 'w55mstand', 'w55carup', 'w55suvup', 'w55cuts', 'w55road', 'w55shrine', 'w55busstop',
            'w55bin', 'w55cartup', 'w55motoup', 'w55bistro', 'w55dish', 'w55saucer', 'w55kopi', 'w55napkin',
-           'w55handset', 'w55ltr914', 'w55ltr916', 'w55ltc9', 'w55ltc12', 'w55ltlobby', 'w55season',
+           'w55handset', 'w55ltr914', 'w55ltr916', 'w55season',
            # <<< e5c5 keys <<<
            }   # v16.6: episode 3's too — the single-file build carries episode 1 alone (and v24.0: episode 4's)
 HOSTED_ONLY |= E2_ONLY

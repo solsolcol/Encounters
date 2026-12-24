@@ -783,8 +783,8 @@
        that stays where it is, a planted toe goes back at the pace the body would go forward; the ankle, which the cast's own measure reads, rolls forward over the toe and reads
        slow: 1.20 for 1.35). Her Casual_Walk was never measured at all (the cast measures only takes named Walking) and was played as if it went 1.1 m a second: it goes 0.69,
        so over every metre her feet walked 0.63 and slid the rest. Her stroll where she strolls, her brisker walk where she hurries (over 0.98 m/s) */
-    const PACE55 = { cheryl: { Casual_Walk: 0.69, Walking: 1.35 }, zavier: { Walking: 1.39 } };
-    const VHER = 0.92;                                             // (m/s: her walk everywhere in the films; the tired stroll of the opening and the lobby is slower still, 0.82)
+    const PACE55 = { cheryl: { Quick_Walk: 1.41, Walking: 1.35 }, zavier: { Walking: 1.39 } };
+    const VHER = 1.15, VHURRY = 1.75;                              // (m/s. R207, 24 Dec 2026: "she walks slowly. Even during the option when she say lets hurry and leave the room, she still walks slow": it was 0.92 everywhere. An easy indoor walk; and where the story hurries, a hurry. In the opening, with her case behind her, 1.0)
     const paceOf = (P, take) => { const M = P === cast.cheryl ? PACE55.cheryl : P === cast.zavier ? PACE55.zavier : null; return (M && M[take]) || (P.pace && P.pace[take]) || 1.1; };
     function walkP(P, pts, t0, t1, t, ryEnd, ry0, take = TAKES.cheryl.walk, rest = TAKES.cheryl.rest) {
       if (!P) return;
@@ -955,7 +955,7 @@
          the ninth floor. At the desk he checks in while she waits behind; then she steps up to the counter, 1.7 m along from him, for her own room; in the lift he stands at the doors,
          she at the back. `walkA`: each on their own way, from their own moment */
       const HER = TAKES.cheryl.talk, walkZ = TAKES.zavier.walk, restZ = TAKES.zavier.rest;
-      const VZ = 1.08, VH = 0.82;                                                  // (his walk a calm one, hers a tired stroll with a case behind her: she falls a little further back all the way)
+      const VZ = 1.08, VH = 1.0;                                                  // (his walk a calm one, hers a tired stroll with a case behind her: she falls a little further back all the way)
       const walkA = (P, way, t0, v, t, ry0, ryE) => { if (P === cast.zavier) walkP(P, way, t0, t0 + walkSecs(way, v), t, ryE, ry0, walkZ, restZ); else walkP(P, way, t0, t0 + walkSecs(way, v), t, ryE, ry0); };
       const ZO = [[LOB.x + 0.40, PO + 3.1], [LOB.x + 0.30, PO + 1.0], [LOB.x + 0.28, PO - 1.8]], HO = [[LOB.x - 1.15, PO + 3.75], [LOB.x - 0.35, PO + 1.4], [LOB.x - 0.25, PO - 1.8]], zo0 = T.out + 0.7, ho0 = T.out + 1.9;
       const DSK = { z: [HER_DESK.x + 0.02, LOB.z - 2.62], w: [LOB.x - 2.05, LOB.z - 3.75], h: [HER_DESK.x, LOB.z - 4.32] }, CASEW = [DSK.w[0] + 0.46, DSK.w[1] - 0.34];
@@ -1779,7 +1779,7 @@
           leaves(T.ch55a2 + 1.5, shut0); shuts(shut0, shut1); alone(shut1, T.link - 0.05); }
       } else if (isB) {
         two6(0, T.zv55b0 + 1.9); toHim(T.zv55b0 + 1.9, T.ch55b1 - 0.15, 1); toHer(T.ch55b1 - 0.15, T.ch55b1 + 1.75);
-        her0 = T.ch55b1 + 1.2; shot(T.ch55b1 + 1.75, T.ch55b2 - 0.35, 'goes', E6(6.42, 1.42, 1.25), E6(3.0, 1.12, 2.5), [58, 43], E6(6.34, 1.42, 1.28), E6(3.0, 1.12, 2.5), [57, 42], { focus: false });
+        her0 = T.ch55b1 + 0.9; shot(T.ch55b1 + 1.75, T.ch55b2 - 0.35, 'goes', E6(6.42, 1.42, 1.25), E6(3.0, 1.12, 2.5), [58, 43], E6(6.34, 1.42, 1.28), E6(3.0, 1.12, 2.5), [57, 42], { focus: false });
         /* at the door: he has stopped. His face, and her behind him, calling */
         /* (build 158, measured in the lab: from this lens his head, 1.41 m off, stands 8.5 degrees to one side of a phone's aim and hers, 2.37 m off at the door's sill, 5.2 to the
            other; with each head's own half-width they span 20 degrees, and a phone's picture at 43 was 20.6 wide in all, its aim off their middle: his face stood against its right
@@ -1789,7 +1789,7 @@
         /* (R115 and tools/filmcheck: he walked 0.55 s behind her and stopped 0.26 m from where she stood by the wardrobe, 18 cm from its doors. She goes on to the door's sill and
            turns there (from the nook beside the door, once it has opened: tools/filmcheck's door test caught her in the leaf's swing when she went straight to the sill); he sets off 2 s
            after her and stops where he did, a metre from the sill and from the nook) */
-        const HB2 = [[HIM6.x, HIM6.z], ...ZARC6, BSTOP6]; zw = [HB2, her0 + 3.35, null];                   // (R93: at her own pace she is longer about it, and he the longer in setting off)
+        const HB2 = [[HIM6.x, HIM6.z], ...ZARC6, BSTOP6]; zw = [HB2, her0 + 1.95, null];                   // (R93: at her own pace she is longer about it, and he the longer in setting off)
       } else if (k === 'C') {
         two6(0, T.zv55c0 + 2.2); toHim(T.zv55c0 + 2.2, T.ch55c1 - 0.15); toHer(T.ch55c1 - 0.15, T.zv55c1 - 0.15); toHim(T.zv55c1 - 0.15, T.zv55c1 + 2.0, 1); toHer(T.zv55c1 + 2.0, T.link - 0.05, 1);
       } else {
@@ -2059,8 +2059,8 @@
           else if (k === 'D') { if (t < T.out - 0.3) hideF(C); else { const C4 = [[FL9.x + 0.55, dz4], [FL9.x - 0.12, dz4 - 0.7], [FL9.x - 0.24, dz6 + 2.6], [SC.x, SC.z]], c0 = T.out - 0.1; walkP(C, C4, c0, c0 + walkSecs(C4, VHER), t, SCr, -Math.PI / 2); } }      // (R93: his door is opening as the picture comes to the corridor, and she comes out of it)
           /* (she waits in the nook beside the door, on the bathroom's side, clear of the leaf as it opens and a metre from where he stops; then to the sill, calling) */
           else if (isB) { const HBW = [[HB.x, HB.z], [R6.X(4.75), R6.Z(2.75)], [R6.X(1.6), R6.Z(2.70)], ENTRY6.nook], HBX = [ENTRY6.nook, [R6.X(0.42), dz6]];
-            if (t < T.ch55b2 - 0.46) walkP(C, HBW, her0, her0 + walkSecs(HBW, VHER), t, -Math.PI / 2, ryHB);
-            else if (t < T.change + 0.3) walkP(C, HBX, T.ch55b2 - 0.46, T.ch55b2 - 0.46 + walkSecs(HBX, VHER), t, toward({ x: R6.X(0.42), z: dz6 }, OWNZ), -Math.PI / 2);
+            if (t < T.ch55b2 - 0.46) walkP(C, HBW, her0, her0 + walkSecs(HBW, VHURRY), t, -Math.PI / 2, ryHB);
+            else if (t < T.change + 0.3) walkP(C, HBX, T.ch55b2 - 0.46, T.ch55b2 - 0.46 + walkSecs(HBX, VHURRY), t, toward({ x: R6.X(0.42), z: dz6 }, OWNZ), -Math.PI / 2);
             else walkP(C, [[R6.X(0.42), dz6], [SB.x, SB.z]], T.change + 1.6, T.change + 1.6 + walkSecs([[R6.X(0.42), dz6], [SB.x, SB.z]], VHER), t, toward(SB, ZB), toward({ x: R6.X(0.42), z: dz6 }, OWNZ)); }
           else standF(C, HB.x, HB.z, ryHB, t, t >= T.quiet && t < T.ch55c3 - 0.2 ? 'Tremble' : null);
           /* him: where he stands as it takes him; to the glass (B); to her */
@@ -2095,7 +2095,7 @@
         } else if (t < T.after) {
           clerkAt(t);
           if (k === 'C') { standF(C, LCH.h.x, LCH.h.z, toward(LCH.h, LCH.z), t); standF(Z, LCH.z.x, LCH.z.z, toward(LCH.z, LCH.h), t + 1.7); }
-          else if (WL) { const [HL, ZL, w0] = WL, hw = w0 + (ZL ? 2.4 : 1.5); /* (R110, R115: he goes first, she after him and well behind) */ walkP(C, HL, hw, hw + walkSecs(HL, 0.82), t, Math.PI, ryDesk); if (ZL) walkP(Z, ZL, w0, w0 + walkSecs(ZL, 1.08), t, Math.PI, ryDesk, TAKES.zavier.walk, TAKES.zavier.rest); else standF(Z, LX + 0.55, LZ - 1.3, toward({ x: LX + 0.55, z: LZ - 1.3 }, { x: LX - 1.5, z: LBZ }), t + 1.7); }
+          else if (WL) { const [HL, ZL, w0] = WL, hw = w0 + (ZL ? 2.4 : 1.5); /* (R110, R115: he goes first, she after him and well behind) */ walkP(C, HL, hw, hw + walkSecs(HL, 1.0), t, Math.PI, ryDesk); if (ZL) walkP(Z, ZL, w0, w0 + walkSecs(ZL, 1.08), t, Math.PI, ryDesk, TAKES.zavier.walk, TAKES.zavier.rest); else standF(Z, LX + 0.55, LZ - 1.3, toward({ x: LX + 0.55, z: LZ - 1.3 }, { x: LX - 1.5, z: LBZ }), t + 1.7); }
           eyesF('cheryl', LKH, PT, t); eyesF('zavier', LKZ, PT, t);
         } else if (k === 'C') { hideF(Z); F1.eyesOn = null; dozeF(WORLD.LOBCHAIR.at, WORLD.LOBCHAIR.ry, t); clerkAt(t); filmLightSet(AFL55); }
         else if (k === 'D') { hideF(C); hideF(Z); F1.eyesOn = null; }

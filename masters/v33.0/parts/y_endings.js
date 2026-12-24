@@ -65,12 +65,12 @@
     let list;
     /* (R96 and R97, 22 Dec 2026: "Overall the dialogues seem too cut and short ... it seems to jump through alot of missing context") each conversation whole, in the order it would be had.
        (M7: the gaps are the staging's: her walk out of the room, his to the door and back with the pipes, his across the room to the glass in B, his out to her: c_yfilm.js endPic)
-       (R93, 23 Dec 2026: each of her walks at her own pace, 0.92 m/s: 2 s more for her way out in A, 1.5 at the door with the pipes, 1.4 to the door in B, 1.5 out and 0.8 up the corridor in D) */
+       (R93, 23 Dec 2026: each of her walks at her own pace, 0.92 m/s then, 1.15 since R207 and a hurry in B, whose gap is 2.4 s shorter for it: 2 s more for her way out in A, 1.5 at the door with the pipes, 1.4 to the door in B, 1.5 out and 0.8 up the corridor in D) */
     if (k === 'A') list = [['zv55a0', 0.3]].concat(P ? [['ch55a9', 0.3], ['zv55a9', 0.35], ['ch55a2', 4.4], ['@door'], [3.7]] : [['ch55a1', 0.3], ['zv55a1', 0.35], ['ch55a2', 6.0]])
       .concat([['zv55a2', 0.9]], P ? [[0.9]] : [], link, [['@out'], [5.0], ['ch55a3', 0.35], ['zv55a3', 0.35], ['ch55a4', 0.25], ['ch55a10', 0.4], ['zv55a7', 0.45], ['zv55a4', 0.35],
                                           ['ch55a11', 0.3], ['zv55a8', 0.9], ['@lobby'], [1.0], ['ck55a1', 0.35]],
               X ? [['ck55a2', 0.3]] : [], [['ch55a5', 1.0], ['@after'], [7.2], ['ch55a6', 0.5], ['zv55a5', 0.6], ['ch55a7', 0.5], ['zv55a6', 2.2], ['@black']]);
-    else if (k === 'B') list = [['zv55b0', 0.25], ['ch55b1', 6.0], ['ch55b2', 0.7]].concat(link, [['@out'], [3.6], ['ch55b4', 0.35], ['zv55b1', 0.35], ['ch55b5', 0.4], ['zv55b2', 0.5], ['ch55b7', 0.35], ['zv55b4', 1.0],
+    else if (k === 'B') list = [['zv55b0', 0.25], ['ch55b1', 3.6], ['ch55b2', 0.7]].concat(link, [['@out'], [3.6], ['ch55b4', 0.35], ['zv55b1', 0.35], ['ch55b5', 0.4], ['zv55b2', 0.5], ['ch55b7', 0.35], ['zv55b4', 1.0],
                                           ['@lobby'], [1.0], ['ck55b1', 0.35]],
               X ? [['ck55b2', 0.3]] : [], [[4.6], ['@after'], [6.2], ['zv55b3', 1.2], ['ch55b6', 2.0], ['@black']]);
     /* (C: R37, 21 Dec 2026: the two of them in the lobby with the night clerk till the morning, never in his room) */

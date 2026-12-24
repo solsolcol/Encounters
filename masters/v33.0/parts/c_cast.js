@@ -46,6 +46,9 @@
          (1.35), is played where she hurries (c_yfilm.js walkP, PACE55). HER BRISK WALK'S OWN SEAM (22 Dec 2026, tools/filmcheck: her hips stopped for one frame in every stride of it): Meshy's
          Walking on her rig has its first key a thirtieth of a second in and its last the same pose, so played round it held that pose for a frame each time it came round: the loop is
          the keys themselves, 0.0333 to 1.0667, nothing eased */
+      /* (R207, 24 Dec 2026: "I dont know why cheryl walks as though she has a limp, and she walks slowly") SHE DID LIMP: Meshy's Casual_Walk sets its left foot down with the knee straight (3 to 9 degrees) and its right with the knee bent (18 to 21), pushes
+         off 3 cm shorter on the right and stands on it 4 % less, stride after stride: what a limp is (measured left against right, tools/gaitsym.mjs, which every walk passes now before it is cast). Her walk is Meshy's Quick_Walk on her own rig: 6 and 10
+         degrees, both steps 29 cm, the two sides 1 to 6 % apart, 120 steps a minute as made at 1.41 m a second; one take for an easy pace and for a hurry (c_yfilm.js VHER, VHURRY) */
       /* THEIR REST, `Rest` (22 Dec 2026, every shot of the endings looked at full length: both stood with their knees bent, half crouched. Measured, tools/probes/kneebend.mjs: Meshy's Idle_3
          bends them 16 to 35 degrees; a person at ease stands at 2 to 8): Idle_3 above the waist, its arms already clear of their clothes, on the hips and legs of the library's calm Idle (Marcus's
          and Grace's, laid on their own rigs), held: knees 2 and 6, the head over the feet, 2 degrees off the hips. Made as their file lands (mkPerson's `mix`) */
@@ -54,7 +57,7 @@
          wrist; her talk the same; the library's calm Idle hangs them straight down through her loose shirt, 7 cm inside it, the wrists bent the other way. Between the two is how a person
          stands: `Idle_Calm` and `Talk_Calm`, Idle_3 and Listening_Gesture with the arms leaned 0.45 of the way to Idle, both playing (written into her file by tools/takeblend.mjs,
          people/calm.sh): 6 to 13 degrees, her hands 2 cm from her trousers, no wrist bent more than 7, nothing inside her) */
-      cheryl: { rest: 'Rest', mix: [['Rest', 'Idle_Calm', 'Idle', 0]], walk: 'Casual_Walk', run: 'Walking', loops: { Casual_Walk: [1.067, 3.833, 0.3], Walking: [0.0333, 1.0667, 0] }, talk: 'Talk_Calm', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', doze: 'Sit_and_Doze_Off', full: 'p55cherylh' },
+      cheryl: { rest: 'Rest', mix: [['Rest', 'Idle_Calm', 'Idle', 0]], walk: 'Quick_Walk', run: 'Quick_Walk', loops: { Quick_Walk: [0, 3, 0], Walking: [0.0333, 1.0667, 0] }, talk: 'Talk_Calm', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', doze: 'Sit_and_Doze_Off', full: 'p55cherylh' },
       /* THE NIGHT CLERK (CP3.4): a body the game has, in the hotel's uniform (people/clerk.sh); his file's own takes (Idle_3,
          seiza, prostrate, offer, sway: Meshy's, on his rig), standing behind the desk in his rest and speaking in it (no
          talking gesture: P.stillTalk); his near body at every distance (`skins` empty: the desk's shot is 1.75 m) */
@@ -167,7 +170,7 @@
       sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nif (!gl_FrontFacing && dot(nonPerturbedNormal, normalize(vViewPosition)) < 0.0) { normal = -normal; nonPerturbedNormal = -nonPerturbedNormal; }');
       sh.uniforms.uFlRC = FLU.rc; sh.uniforms.uFlRD = FLU.rd; sh.uniforms.uFlRP = FLU.rp; sh.uniforms.uFlKC = FLU.kc; sh.uniforms.uFlKD = FLU.kd;
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uFlRC;\nuniform vec3 uFlRD;\nuniform float uFlRP;\nuniform vec3 uFlKC;\nuniform vec3 uFlKD;')
-        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ vec3 nFl = inverseTransformDirection(normal, viewMatrix); float fFl = pow(1.0 - clamp(dot(nonPerturbedNormal, normalize(vViewPosition)), 0.0, 1.0), uFlRP); totalEmissiveRadiance += uFlRC * fFl * max(dot(nFl, uFlRD), 0.0) * smoothstep(-0.45, 0.05, nFl.y) * (0.3 + 0.7 * diffuseColor.rgb); totalEmissiveRadiance += uFlKC * diffuseColor.rgb * max(dot(nFl, uFlKD), 0.0); }');
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ vec3 nFl = inverseTransformDirection(normal, viewMatrix), plf = plFilm(); float fFl = pow(1.0 - clamp(dot(nonPerturbedNormal, normalize(vViewPosition)), 0.0, 1.0), uFlRP); totalEmissiveRadiance += uFlRC * plf.z * fFl * max(dot(nFl, uFlRD), 0.0) * plPass(uFlRD) * smoothstep(-0.45, 0.05, nFl.y) * (0.3 + 0.7 * diffuseColor.rgb); totalEmissiveRadiance += uFlKC * plf.y * diffuseColor.rgb * max(dot(nFl, uFlKD), 0.0) * plPass(uFlKD); }');      // (plPass: what of a lamp the body itself lets by, b_worldz_people.js)
     };
     /* A LIGHT ON EACH FACE, AND A SPARK IN EACH EYE (22 Dec 2026: every shot of the endings laid side by side: in the lamps' low light her shirt was the brightest thing in the picture and
        both faces the darkest, his a silhouette in the room's entry and in the glass). What a film crew does: a small soft light that goes with a face and falls off at the throat (reaching the collar it lay on her shirt as a warm stain), from the
@@ -187,8 +190,8 @@
       sh.uniforms.uFcP = U.p; sh.uniforms.uFcC = U.c; sh.uniforms.uFcE = U.e; sh.uniforms.uFcK = U.k; sh.uniforms.uFcD = U.d; sh.uniforms.uFcS = FLU.sp;      // (`d`: where this face's own light comes from: filmLightAim. `uFcS`: the spark's softness and strength, FLU.sp)
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vFcW;').replace('#include <project_vertex>', '#include <project_vertex>\nvFcW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uFcP;\nuniform vec3 uFcC;\nuniform vec3 uFcE[2];\nuniform float uFcK;\nuniform vec3 uFcD;\nuniform vec2 uFcS;\nvarying vec3 vFcW;\nfloat fcLidK = 0.0;')
-        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ float dFc = distance(vFcW, uFcP); if (dFc < 0.26) { float wFc = clamp((dot(inverseTransformDirection(normal, viewMatrix), uFcD) + 0.42) / 1.42, 0.0, 1.0); totalEmissiveRadiance += uFcC * diffuseColor.rgb * wFc * (0.4 + 0.6 * wFc) * (1.0 - smoothstep(0.105, 0.25, dFc));\n'
-          + (noSpark ? ' } }' : ' if (uFcK > 0.01) { float eFc = min(distance(vFcW, uFcE[0]), distance(vFcW, uFcE[1])) / uFcS.x; if (eFc < 3.2) { totalEmissiveRadiance += vec3(1.0, 0.94, 0.86) * uFcK * uFcS.y * exp(-eFc * eFc) * smoothstep(0.05, 0.45, wFc) * (1.0 - fcLidK); } } } }'));      // (soft-edged: a hard white disc as close as the exchange's last picture of him was a lamp in his eye, and only in the one of them that lay square to it. And only in an eye the face's light reaches, R120: exactly 1 wherever that light falls at 0.45 of itself or more, so every lit eye is as it was)
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ float dFc = distance(vFcW, uFcP); if (dFc < 0.26) { float wFc = clamp((dot(inverseTransformDirection(normal, viewMatrix), uFcD) + 0.42) / 1.42, 0.0, 1.0); totalEmissiveRadiance += mix(uFcC, dot(uFcC, vec3(0.2126, 0.7152, 0.0722)) * vec3(1.04, 1.0, 0.94), 0.4 * uPlK.x) * plFilm().x * diffuseColor.rgb * mix(1.0, plPass(uFcD), 0.8) * mix(vec3(1.0), plShade(diffuseColor.rgb), 0.5) * wFc * (0.4 + 0.6 * wFc) * (1.0 - smoothstep(0.105, 0.25, dFc));\n'
+          + (noSpark ? ' } }' : ' if (uFcK > 0.01) { float eFc = min(distance(vFcW, uFcE[0]), distance(vFcW, uFcE[1])) / uFcS.x; if (eFc < 3.2) { totalEmissiveRadiance += vec3(1.0, 0.94, 0.86) * uFcK * mix(1.0, 0.6, uPlK.x) * uFcS.y * exp(-eFc * eFc) * smoothstep(0.05, 0.45, wFc) * (1.0 - fcLidK); } } } }'));      // (soft-edged: a hard white disc as close as the exchange's last picture of him was a lamp in his eye, and only in the one of them that lay square to it. And only in an eye the face's light reaches, R120: exactly 1 wherever that light falls at 0.45 of itself or more, so every lit eye is as it was)
     };
     /* THE INSIDE OF A MOUTH takes a share of the light the face takes (its own soft light and the key; no rim, no spark): MOUTHK of it, on paint already at half */
     const MOUTHK = 0.8;
@@ -214,9 +217,9 @@
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uCabOn;\nuniform vec3 uA0[6];\nuniform vec3 uA1[6];\nuniform mat4 uCabInv;\nvarying vec3 vCabP;\n' + WORLD.CABGLSL)
         .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\nreflectedLight.directDiffuse *= 1.0 - uCabOn; reflectedLight.indirectDiffuse *= 1.0 - uCabOn; reflectedLight.directSpecular *= 1.0 - uCabOn; reflectedLight.indirectSpecular *= 1.0 - uCabOn;\n'
           + 'if (uCabOn > 0.001) { vec3 n = normalize((uCabInv * vec4(inverseTransformDirection(normal, viewMatrix), 0.0)).xyz), v = normalize((uCabInv * vec4(inverseTransformDirection(normalize(vViewPosition), viewMatrix), 0.0)).xyz), q = n * n; float h = smoothstep(0.86, 1.16, vCabP.y);\n'
-          + '  vec3 e0 = q.x * (n.x < 0.0 ? uA0[0] : uA0[1]) + q.y * (n.y < 0.0 ? uA0[2] : uA0[3]) + q.z * (n.z < 0.0 ? uA0[4] : uA0[5]), e1 = q.x * (n.x < 0.0 ? uA1[0] : uA1[1]) + q.y * (n.y < 0.0 ? uA1[2] : uA1[3]) + q.z * (n.z < 0.0 ? uA1[4] : uA1[5]), E = mix(e1, e0, h), S = vec3(0.0);\n'
+          + '  vec3 e0 = q.x * (n.x < 0.0 ? uA0[0] : uA0[1]) + q.y * (n.y < 0.0 ? uA0[2] : uA0[3]) + q.z * (n.z < 0.0 ? uA0[4] : uA0[5]), e1 = q.x * (n.x < 0.0 ? uA1[0] : uA1[1]) + q.y * (n.y < 0.0 ? uA1[2] : uA1[3]) + q.z * (n.z < 0.0 ? uA1[4] : uA1[5]), E = mix(e1, e0, h), S = vec3(0.0);\n#ifdef PL_ON\nE *= plShade(diffuseColor.rgb);\n#endif\n'
           + '  float rim = pow(1.0 - max(dot(n, v), 0.0), 4.0); S += E * rim * 0.35;\n'
-          + '  for (int i = 0; i < 2; i++) { vec3 l = uLP[i] - vCabP; float d2 = dot(l, l); l *= inversesqrt(d2); float nl = dot(n, l); vec3 w = clamp((vec3(nl) + vec3(0.34, 0.20, 0.14)) / vec3(1.34, 1.20, 1.14), 0.0, 1.0); float o = cabOpen(vCabP, l) * 60.0 / d2; E += uLC[i] * w * o; S += uLC[i] * o * (0.05 * pow(max(dot(n, normalize(l + v)), 0.0), 26.0) + rim * max(nl + 0.25, 0.0) * 0.22); }\n'
+          + '  for (int i = 0; i < 2; i++) { vec3 l = uLP[i] - vCabP; float d2 = dot(l, l); l *= inversesqrt(d2); float nl = dot(n, l); vec3 w = clamp((vec3(nl) + vec3(0.34, 0.20, 0.14)) / vec3(1.34, 1.20, 1.14), 0.0, 1.0); float o = cabOpen(vCabP, l) * 60.0 / d2;\n#ifdef PL_ON\no *= plPass(l * mat3(uCabInv));\n#endif\nE += uLC[i] * w * o; S += uLC[i] * o * (0.05 * pow(max(dot(n, normalize(l + v)), 0.0), 26.0) + rim * max(nl + 0.25, 0.0) * 0.22); }\n'
           + '  reflectedLight.indirectDiffuse += diffuseColor.rgb * E * uCabOn; reflectedLight.indirectSpecular += S * uCabOn; }'); };
     /* a thing lying in the cabin (her bag on the seat between them), lit there as the people are: by the lap's light of the seat named */
     const cabProps = [];
@@ -231,10 +234,10 @@
     /* each place's rim (its colour from behind) and key (the lamp's warmth), as the plan's 4.4 colours them: warm rooms and
        corridors, the city's blue through the glass, the street's teal and sodium, the morning's daylight */
     const FILMLIGHT = {
-      ROOM:    { rim: [0.26, 0.32, 0.46], key: [0.16, 0.12, 0.08], face: [0.15, 0.13, 0.11], side: 1 },
-      LAMPS:   { rim: [0.30, 0.40, 0.60], key: [0.13, 0.11, 0.095], face: [0.32, 0.28, 0.24], side: 1 },            // (raised to 0.52 at R85 and back again: the lab still held the taxi's own light over every room, so in the game his face came out orange and her white shirt cream)
+      ROOM:    { rim: [0.31, 0.33, 0.39], key: [0.16, 0.12, 0.08], face: [0.15, 0.13, 0.11], side: 1 },
+      LAMPS:   { rim: [0.36, 0.40, 0.48], key: [0.13, 0.11, 0.095], face: [0.32, 0.28, 0.24], side: 1 },            // (raised to 0.52 at R85 and back again: the lab still held the taxi's own light over every room, so in the game his face came out orange and her white shirt cream)
       HALL:    { rim: [0.44, 0.31, 0.18], key: [0.15, 0.125, 0.095], face: [0.30, 0.26, 0.215], side: -1 },
-      HALL12:  { rim: [0.34, 0.37, 0.44], key: [0.14, 0.14, 0.15], face: [0.23, 0.22, 0.21], side: -1 },
+      HALL12:  { rim: [0.36, 0.37, 0.40], key: [0.14, 0.14, 0.15], face: [0.23, 0.22, 0.21], side: -1 },
       LOBBY:   { rim: [0.38, 0.29, 0.18], key: [0.15, 0.125, 0.095], face: [0.25, 0.215, 0.18], side: 1 },
       STREET:  { rim: [0.2, 0.36, 0.46], key: [0.24, 0.16, 0.09], face: [0.20, 0.175, 0.15], side: 1 },
       TAXI:    { rim: [0.16, 0.22, 0.34], key: [0.08, 0.07, 0.06], face: [0, 0, 0], side: -1 },
@@ -246,12 +249,13 @@
     /* a shot's own light (null gives the place's back): { rim: [r, g, b], key: [r, g, b], side: 1 or -1 } */
     function filmLightSet(o) { flShot = o || null; }
     function filmLightHook(P) {
+      if (!PLSKY.ready) return;                                      // (the bodies' own shade lands with them, under the curtain: a program is made once, with it)
       P.group.traverse(o => { if (!o.isMesh || !o.material) return; for (const m of (Array.isArray(o.material) ? o.material : [o.material])) {
         if (!m.isMeshStandardMaterial || m.userData.flHook) continue;
         const prev = m.onBeforeCompile, pk = prev ? String(prev) : '', pkey = m.customProgramCacheKey ? m.customProgramCacheKey() : '';
-        const cu = P.cabU || (P.cabU = cabU()), fu = P.faceU || (P.faceU = faceU()), D = FC55.dress(P, o, m, (t) => madeTex.push(t)), mouth = D.mouth, lid = D.lid, lids = D.lids;      // (what a face lays in its own materials: src/faces/cast.mjs)
-        m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); if (mouth) { mouthHook.call(this, sh, fu); D.before.call(this, sh); } else { filmHook.call(this, sh); faceHook.call(this, sh, fu, lid); D.before.call(this, sh); } cabSkin.call(this, sh, cu); D.after(sh); };
-        m.customProgramCacheKey = () => D.key + (mouth ? 'filmMouth:' : lid ? 'filmLash:' : lids ? 'filmLids:' : 'filmLight:') + pkey + '|' + pk;
+        const pu = P.plU || (P.plU = plU()); plSky(P.key, o); const cu = P.cabU || (P.cabU = cabU()), fu = P.faceU || (P.faceU = faceU()), D = FC55.dress(P, o, m, (t) => madeTex.push(t)), mouth = D.mouth, lid = D.lid, lids = D.lids;      // (what a face lays in its own materials: src/faces/cast.mjs)
+        m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); plHook(sh, pu, !(mouth || lid || lids)); if (mouth) { mouthHook.call(this, sh, fu); D.before.call(this, sh); } else { filmHook.call(this, sh); faceHook.call(this, sh, fu, lid); D.before.call(this, sh); } cabSkin.call(this, sh, cu); D.after(sh); };
+        m.customProgramCacheKey = () => 'pl|' + D.key + (mouth ? 'filmMouth:' : lid ? 'filmLash:' : lids ? 'filmLids:' : 'filmLight:') + pkey + '|' + pk;
         /* (build 129's pictures: a hairline gap along her jaw, where two pieces of the generated skin meet, let the lit shop
            behind her through as a broken white line once the street was lit behind her. Both faces of every surface drawn:
            the gap shows the inside of her own head, dark) */
@@ -267,11 +271,11 @@
       flRim.setRGB(flRim.r + (L.rim[0] - flRim.r) * e, flRim.g + (L.rim[1] - flRim.g) * e, flRim.b + (L.rim[2] - flRim.b) * e);
       flKey.setRGB(flKey.r + (L.key[0] - flKey.r) * e, flKey.g + (L.key[1] - flKey.g) * e, flKey.b + (L.key[2] - flKey.b) * e);
       const fc = L.face || [0, 0, 0]; flFace.setRGB(flFace.r + (fc[0] - flFace.r) * e, flFace.g + (fc[1] - flFace.g) * e, flFace.b + (fc[2] - flFace.b) * e);
-      FLU.rc.value.copy(flRim); flSide = L.side || 1; for (const P of people) if (P.faceU && P.ready && P.group && P.group.visible) facePlace(P); filmLightAim(cam);
+      FLU.rc.value.copy(flRim); flSide = L.side || 1; for (const P of people) if (P.faceU && P.ready && P.group && P.group.visible) facePlace(P); filmLightAim(cam); for (const P of people) if (P.plU && P.ready && P.group && P.group.visible) plTick(P);      // (the place's light on each of them: b_worldz_people.js, after the film's own key has its side)
     }
     /* where a face and its two irises are at this drawing: by the face's own points, through its head's bone (P.face: c_zface.js faceOf); a body with no moving face, by its head's bone alone.
-       `FACEK` a person's own share of it, colour by colour: his paint runs orange, so his light is a little cooler than the lamp */
-    const FACEK = { p55zav: [0.88, 1.12, 1.30] }, FACE1 = [1, 1, 1], _fpM = new THREE.Matrix4(), _fpV = new THREE.Vector3(), flFace = new THREE.Color(), _flH = new THREE.Vector3(), _flO = new THREE.Vector3();
+       `FACEK` a person's own share of it, colour by colour: his paint runs orange, so his light is a breath cooler than the lamp (24 Dec 2026: it was 0.88, 1.12, 1.30, and in 1205 and in his own room, whose light is white already, his face went lilac and his lips purple) */
+    const FACEK = { p55zav: [0.96, 1.04, 1.06] }, FACE1 = [1, 1, 1], _fpM = new THREE.Matrix4(), _fpV = new THREE.Vector3(), flFace = new THREE.Color(), _flH = new THREE.Vector3(), _flO = new THREE.Vector3();
     function facePlace(P) {
       const U = P.faceU, F = P.face && P.face.ms ? P.face : null; if (!P.head) return; P.head.updateWorldMatrix(true, false);
       if (F) { _fpM.multiplyMatrices(P.head.matrixWorld, F.q.skeleton.boneInverses[F.hi]).multiply(F.q.bindMatrix); U.p.value.copy(F.eye).applyMatrix4(_fpM); }
@@ -310,7 +314,7 @@
          light wherever that reaches its front; where it does not, and the face is turned to the lens, its light comes from the lens's own side of IT, as the small light a crew
          carries beside the camera does. `m` by how much of the shared light the front of the face gets (all of its own from 0.2 down, none from 0.45 up) and by how much more its
          own would give (none under 0.1 more): 0 in every shot that was lit, where the direction stays the shared one bit for bit; smooth in between, so nothing steps in a shot */
-      for (const P of people) { const U = P.faceU; if (!U) continue; U.d.value.copy(FLU.fd.value); P.faceOwn = 0;
+      for (const P of people) { const U = P.faceU; if (!U) continue; U.d.value.copy(FLU.fd.value); P.faceOwn = 0; if (P.plU && P.plU.k.value.x > 0) { U.d.value.y += 0.2 * P.plU.k.value.x; U.d.value.normalize(); }      // (where the place does the lighting this light only fills: a little higher, so a brow gets it as a cheek does)
         if (!P.ready || !P.group.visible || !P.head || !(P.face && P.face.ms) || U.p.value.y < -900) continue;
         P.head.getWorldPosition(_flH); let fx = U.p.value.x - _flH.x, fz = U.p.value.z - _flH.z; const fl = Math.hypot(fx, fz); if (fl < 0.02) continue; fx /= fl; fz /= fl;      // (the way the face looks, level: from its head's bone to its middle. Proved against the line across its two irises, 2 degrees apart)
         let vx = U.p.value.x - _flC.x, vz = U.p.value.z - _flC.z; const vl = Math.hypot(vx, vz); if (vl < 0.05) continue; vx /= vl; vz /= vl;

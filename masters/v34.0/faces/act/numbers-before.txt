@@ -1,0 +1,32 @@
+cheryl calm: 29, 143 s
+  how far, middle / 95th mm (Until Dawn 95th): brows 0.6 / 1.1 (1.4), lower lids 0.2 / 0.3 (1.2), cheeks 0.4 / 0.8 (1.8), wings 0.3 / 0.5 (2.1), upper lip 0.5 / 1.5 (3.4), lower lip 2.5 / 6.7 (4.6), corners 1.2 / 2.8 (5.1)
+  moves in ten seconds: inner brow 0.1 (5.5), outer 0.6 (5.7), knit 0.1 (5.2), cheeks 0.0 (9.8), corners 15.3 (12.6); on the move brows 17 %, cheeks 49, corners 83 (68, 71, 87)
+  eyes open: middle 95 %, a twentieth under 91 %, under 80 % for 0.2 % of the time | corners over her rest: 5th -2.4 middle -0.7 95th +0.6 mm, one side alone 95th 0.7 | lips apart: middle 3.4 widest twentieth 8.6 (10.8) | blinks 21 a minute | head 95th: nod 2.7 turn 1.2 tilt 2.8
+cheryl upset: 26, 134 s
+  how far, middle / 95th mm (Until Dawn 95th): brows 0.8 / 1.1 (1.7), lower lids 0.2 / 0.4 (1.4), cheeks 0.4 / 0.7 (2.3), wings 0.3 / 0.5 (2.4), upper lip 0.4 / 1.4 (4.2), lower lip 2.6 / 6.6 (8.0), corners 1.4 / 3.0 (5.1)
+  moves in ten seconds: inner brow 0.0 (14.4), outer 0.1 (14.4), knit 0.1 (10.5), cheeks 0.1 (14.2), corners 15.6 (21); on the move brows 7 %, cheeks 50, corners 81 (68, 71, 87)
+  eyes open: middle 99 %, a twentieth under 90 %, under 80 % for 0.3 % of the time | corners over her rest: 5th -2.8 middle -1.1 95th +0.0 mm, one side alone 95th 0.6 | lips apart: middle 3.6 widest twentieth 8.6 (18.2) | blinks 20 a minute | head 95th: nod 3.4 turn 2.8 tilt 2.6
+zavier calm: 37, 160 s
+  how far, middle / 95th mm (Until Dawn 95th): brows 0.4 / 0.6 (1.4), lower lids 0.1 / 0.2 (1.2), cheeks 0.2 / 0.4 (1.8), wings 0.1 / 0.2 (2.1), upper lip 0.2 / 1.0 (3.4), lower lip 1.8 / 5.4 (4.6), corners 1.0 / 2.5 (5.1)
+  moves in ten seconds: inner brow 0.0 (5.5), outer 0.0 (5.7), knit 0.0 (5.2), cheeks 0.0 (9.8), corners 9.0 (12.6); on the move brows 0 %, cheeks 29, corners 68 (68, 71, 87)
+  eyes open: middle 96 %, a twentieth under 94 %, under 80 % for 0.1 % of the time | corners over her rest: 5th -2.1 middle -0.8 95th -0.0 mm, one side alone 95th 0.2 | lips apart: middle 2.4 widest twentieth 6.9 (10.8) | blinks 23 a minute | head 95th: nod 2.8 turn 1.8 tilt 1.8
+zavier upset: 1, 8 s
+  how far, middle / 95th mm (Until Dawn 95th): brows 0.4 / 0.5 (1.7), lower lids 0.0 / 0.1 (1.4), cheeks 0.1 / 0.4 (2.3), wings 0.1 / 0.2 (2.4), upper lip 0.1 / 1.2 (4.2), lower lip 0.1 / 5.4 (8.0), corners 0.3 / 2.7 (5.1)
+  moves in ten seconds: inner brow 0.0 (14.4), outer 0.0 (14.4), knit 0.0 (10.5), cheeks 0.0 (14.2), corners 7.4 (21); on the move brows 0 %, cheeks 17, corners 46 (68, 71, 87)
+  eyes open: middle 96 %, a twentieth under 94 %, under 80 % for 0.0 % of the time | corners over her rest: 5th -2.0 middle -0.3 95th -0.2 mm, one side alone 95th 0.2 | lips apart: middle 0.1 widest twentieth 6.7 (18.2) | blinks 22 a minute | head 95th: nod 1.0 turn 0.7 tilt 0.0
+clerk calm: 8, 33 s
+  how far, middle / 95th mm (Until Dawn 95th): brows 0.5 / 0.8 (1.4), lower lids 0.2 / 0.3 (1.2), cheeks 0.7 / 1.2 (1.8), wings 0.3 / 0.6 (2.1), upper lip 0.6 / 1.7 (3.4), lower lip 2.1 / 5.6 (4.6), corners 1.1 / 2.3 (5.1)
+  moves in ten seconds: inner brow 0.0 (5.5), outer 0.0 (5.7), knit 0.0 (5.2), cheeks 0.3 (9.8), corners 17.6 (12.6); on the move brows 11 %, cheeks 58, corners 86 (68, 71, 87)
+  eyes open: middle 97 %, a twentieth under 94 %, under 80 % for 0.2 % of the time | corners over her rest: 5th -1.8 middle -0.3 95th +1.2 mm, one side alone 95th 0.5 | lips apart: middle 3.1 widest twentieth 7.5 (10.8) | blinks 27 a minute | head 95th: nod 1.6 turn 0.0 tilt 2.0
+cheryl heard: 34, 171 s
+  how far, middle / 95th mm (Until Dawn 95th): brows 0.6 / 1.2 (1.4), lower lids 0.1 / 0.2 (1.2), cheeks 0.2 / 0.7 (1.8), wings 0.2 / 0.4 (2.1), upper lip 0.2 / 0.8 (3.4), lower lip 0.7 / 5.8 (4.6), corners 0.5 / 3.8 (5.1)
+  moves in ten seconds: inner brow 0.1 (3.6), outer 0.3 (3.6), knit 0.2 (2.2), cheeks 0.0 (1.6), corners 0.0 (4.0); on the move brows 9 %, cheeks 0, corners 11 (40, 37, 61)
+  eyes open: middle 98 %, a twentieth under 93 %, under 80 % for 0.0 % of the time | corners over her rest: 5th -3.4 middle -0.2 95th +0.8 mm, one side alone 95th 0.6 | lips apart: middle 0.8 widest twentieth 6.9 (10.8) | blinks 7 a minute | head 95th: nod 2.8 turn 0.0 tilt 2.8
+zavier heard: 42, 229 s
+  how far, middle / 95th mm (Until Dawn 95th): brows 0.2 / 0.6 (1.4), lower lids 0.1 / 0.2 (1.2), cheeks 0.1 / 0.2 (1.8), wings 0.0 / 0.1 (2.1), upper lip 0.1 / 0.2 (3.4), lower lip 0.3 / 1.0 (4.6), corners 0.3 / 0.5 (5.1)
+  moves in ten seconds: inner brow 0.0 (3.6), outer 0.0 (3.6), knit 0.0 (2.2), cheeks 0.0 (1.6), corners 0.0 (4.0); on the move brows 0 %, cheeks 0, corners 1 (40, 37, 61)
+  eyes open: middle 97 %, a twentieth under 94 %, under 80 % for 0.0 % of the time | corners over her rest: 5th -0.5 middle -0.2 95th -0.0 mm, one side alone 95th 0.1 | lips apart: middle 0.2 widest twentieth 0.7 (10.8) | blinks 9 a minute | head 95th: nod 2.2 turn 1.6 tilt 1.4
+clerk heard: 4, 14 s
+  how far, middle / 95th mm (Until Dawn 95th): brows 0.4 / 0.8 (1.4), lower lids 0.2 / 0.2 (1.2), cheeks 0.9 / 1.5 (1.8), wings 0.5 / 0.7 (2.1), upper lip 0.7 / 1.0 (3.4), lower lip 0.3 / 0.6 (4.6), corners 1.5 / 2.3 (5.1)
+  moves in ten seconds: inner brow 0.0 (3.6), outer 0.0 (3.6), knit 0.0 (2.2), cheeks 0.0 (1.6), corners 0.0 (4.0); on the move brows 5 %, cheeks 9, corners 17 (40, 37, 61)
+  eyes open: middle 98 %, a twentieth under 97 %, under 80 % for 0.0 % of the time | corners over her rest: 5th +0.2 middle +1.2 95th +1.9 mm, one side alone 95th 0.2 | lips apart: middle 0.6 widest twentieth 0.9 (10.8) | blinks 9 a minute | head 95th: nod 1.1 turn 0.0 tilt 0.0

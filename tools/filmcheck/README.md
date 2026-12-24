@@ -41,3 +41,6 @@ What it found the first day (22 Dec 2026, build 154 live): the first glimpse's r
 build 121); a twitch as the fall's ring closed; his body through room 1203's open door; the two bodies in one another for the mirror film's first half second; twenty small pops
 in the opening wherever a person changed from resting to talking. And three faults of the checker's own author the same day, each caught by the check on the next run: a rule
 that froze her for a frame in mid step, a rule that read a travelling take as a jump, and five runs that skipped whole films because the taxi's cabin was merely drawn.
+
+**24 Dec 2026, a real performer on every line (R196 to R206):** the limits of kind `face` that were drawn from my own rules are drawn from people now. Turns of brow, lid, cheek and corner: 36 in ten seconds (it was 30; the build Chad called twitchy made about fifty, the filmed people themselves 48, our lines with their acting 20 to 32). A
+corner of the mouth may go 2.3 of its whole way a second and a brow 1.7 (both were 1.5): the performers' own quickest, once in several lines. The rest stand: eyes over four fifths open, nothing one-sided, no eye thrown or let go.

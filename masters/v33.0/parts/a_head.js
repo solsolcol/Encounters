@@ -114,19 +114,19 @@
      round what shines (`glow` from `knee`: the lamps, the windows, the neon, the Thevada's white), fine grain, a soft dark edge
      and the colour split at the corners. Each place its own, eased as the place changes (b_world.js worldLook); a moment's own
      (the connection's white, a glimpse) laid over it by the films. Numbers set from pictures, phone and desktop */
-  const GR = (o) => Object.assign({ black: 0.02, contrast: 0.32, sat: 1.0, glow: 0.4, knee: 0.66, grain: 0.035, vignette: 0.38, split: 0.7,
+  const GR = (o) => Object.assign({ black: 0.02, contrast: 0.32, sat: 1.0, glow: 0.4, knee: 0.66, grain: 0.035, vignette: 0.38, split: 0.7, foot: 0,
                                     shadow: [0.93, 0.97, 1.07], high: [1.06, 1.0, 0.92] }, o);
   const GRADES = {
-    ROOM: GR({}),
-    LAMPS: GR({ black: 0.02, contrast: 0.34, glow: 0.55, knee: 0.6, vignette: 0.46, shadow: [0.86, 0.95, 1.12], high: [1.1, 1.0, 0.86] }),
-    HALL: GR({ black: 0.025, contrast: 0.36, glow: 0.5, knee: 0.62, vignette: 0.46, shadow: [0.92, 0.96, 1.05], high: [1.08, 1.0, 0.88] }),
-    HALL12: GR({ black: 0.02, contrast: 0.32, glow: 0.42, vignette: 0.42, shadow: [0.92, 0.98, 1.08], high: [1.0, 1.0, 1.0] }),
-    LOBBY: GR({ black: 0.02, contrast: 0.3, glow: 0.48, knee: 0.64, vignette: 0.36 }),
-    STREET: GR({ black: 0.035, contrast: 0.4, sat: 1.1, glow: 0.75, knee: 0.55, vignette: 0.42, shadow: [0.84, 1.0, 1.12], high: [1.12, 1.0, 0.84] }),
-    TAXI: GR({ black: 0.02, contrast: 0.36, glow: 0.7, knee: 0.55, vignette: 0.52, shadow: [0.86, 0.98, 1.12], high: [1.1, 1.0, 0.86] }),
-    MORNING: GR({ black: 0.01, contrast: 0.2, glow: 0.25, knee: 0.8, grain: 0.02, vignette: 0.2, sat: 0.96, shadow: [0.98, 1.0, 1.03], high: [1.04, 1.0, 0.96] }),
+    ROOM: GR({ black: 0.008, contrast: 0.294, foot: 2 }),
+    LAMPS: GR({ black: 0.008, contrast: 0.313, foot: 2, glow: 0.55, knee: 0.6, vignette: 0.46, shadow: [0.86, 0.95, 1.12], high: [1.1, 1.0, 0.86] }),
+    HALL: GR({ black: 0.01, contrast: 0.331, foot: 2.1, glow: 0.5, knee: 0.62, vignette: 0.46, shadow: [0.92, 0.96, 1.05], high: [1.08, 1.0, 0.88] }),
+    HALL12: GR({ black: 0.008, contrast: 0.294, foot: 2, glow: 0.42, vignette: 0.42, shadow: [0.92, 0.98, 1.08], high: [1.0, 1.0, 1.0] }),
+    LOBBY: GR({ black: 0.008, contrast: 0.276, foot: 1.8, glow: 0.48, knee: 0.64, vignette: 0.36 }),
+    STREET: GR({ black: 0.014, contrast: 0.368, foot: 1.7, sat: 1.1, glow: 0.75, knee: 0.55, vignette: 0.42, shadow: [0.84, 1.0, 1.12], high: [1.12, 1.0, 0.84] }),
+    TAXI: GR({ black: 0.008, contrast: 0.331, foot: 1.6, glow: 0.7, knee: 0.55, vignette: 0.52, shadow: [0.86, 0.98, 1.12], high: [1.1, 1.0, 0.86] }),
+    MORNING: GR({ black: 0.004, contrast: 0.184, foot: 1, glow: 0.25, knee: 0.8, grain: 0.02, vignette: 0.2, sat: 0.96, shadow: [0.98, 1.0, 1.03], high: [1.04, 1.0, 0.96] }),
     /* (R33's F4) the dawn: warm and soft, the light blooming a little, the shadows cool */
-    DAWN: GR({ black: 0.015, contrast: 0.26, glow: 0.55, knee: 0.66, grain: 0.03, vignette: 0.34, sat: 1.05, shadow: [0.9, 0.96, 1.1], high: [1.1, 1.0, 0.88] }),
+    DAWN: GR({ black: 0.006, contrast: 0.239, foot: 1.2, glow: 0.55, knee: 0.66, grain: 0.03, vignette: 0.34, sat: 1.05, shadow: [0.9, 0.96, 1.1], high: [1.1, 1.0, 0.88] }),
     /* (R33, the AAA pass's C4: "play as visions") A GLIMPSE'S OWN LOOK, laid over the place's while the vision shows and for a
        moment when what it showed comes true: drained and cold, its blacks crushed, its light blooming, a heavy dark edge and
        coarse grain, so a vision is never read as the room as it is (build 129's glimpses read as "a foggy picture of a
@@ -224,13 +224,13 @@
     assets: [
       /* >>> this chapter's own keys: written by masters/v33.0/keys.py (edit its table, not this list) >>> */
       'p55cheryl', 'p55cherylh', 'p55clerk', 'p55zav', 'p55zavh', 'p55drv', 'p55sta', 'p55stb', 'p55stc', 'p55std',
-      'p55ste', 'p55stf', 'p55stg', 'p55faces', 'p55cherylsk', 'p55zavsk', 'p55clerksk', 'w55bed', 'w55chair',
-      'w55case', 'w55bag', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9', 'w55city12', 'w55signs', 'w55trolley',
-      'w55plant', 'w55painting', 'w55sofa', 'w55foodcart', 'w55taxi', 'w55shopfronts', 'w55shopsigns', 'w55neon',
-      'w55plate', 'w55cab', 'w55tuk', 'w55bus', 'w55grill', 'w55fruit', 'w55wires', 'w55trash', 'w55mstand',
-      'w55carup', 'w55suvup', 'w55cuts', 'w55road', 'w55shrine', 'w55busstop', 'w55bin', 'w55cartup', 'w55motoup',
-      'w55bistro', 'w55dish', 'w55saucer', 'w55kopi', 'w55napkin', 'w55handset', 'w55ltr914', 'w55ltr916', 'w55ltc9', 'w55ltc12', 'w55ltlobby',
-      'w55season',
+      'p55ste', 'p55stf', 'p55stg', 'p55faces', 'p55cherylsk', 'p55zavsk', 'p55clerksk', 'p55sky', 'w55bed',
+      'w55chair', 'w55case', 'w55bag', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9', 'w55city12', 'w55signs',
+      'w55trolley', 'w55plant', 'w55painting', 'w55sofa', 'w55foodcart', 'w55taxi', 'w55shopfronts', 'w55shopsigns',
+      'w55neon', 'w55plate', 'w55cab', 'w55tuk', 'w55bus', 'w55grill', 'w55fruit', 'w55wires', 'w55trash',
+      'w55mstand', 'w55carup', 'w55suvup', 'w55cuts', 'w55road', 'w55shrine', 'w55busstop', 'w55bin', 'w55cartup',
+      'w55motoup', 'w55bistro', 'w55dish', 'w55saucer', 'w55kopi', 'w55napkin', 'w55handset', 'w55ltr914',
+      'w55ltr916', 'w55season',
       /* <<< this chapter's own keys <<< */
     ],
     /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */

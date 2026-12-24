@@ -1,0 +1,4 @@
+// drive.mjs <in.json {who:{case:{shape:0..1}}}> <out.json>: single faces through the game's own drive
+import fs from 'node:fs'; import { hdOf, hdDrive } from './eng/head.mjs'; import { NAMES, I } from './eng/mix.mjs'; const HD = JSON.parse(fs.readFileSync('heads.json', 'utf8')), Q = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')), out = {};
+for (const w in Q) { const E = HD[w], H = hdOf({ morphTargetDictionary: Object.fromEntries(E.names.map((k, i) => [k, i])), userData: E.extras }); out[w] = {}; for (const c in Q[w]) { const o = new Float64Array(NAMES.length); for (const k in Q[w][c]) { const v = Q[w][c][k], n = k in I && !(k === 'browInnerUp') ? [k] : [k + 'Left', k + 'Right']; for (const q of n) { if (I[q] === undefined) throw new Error(q); o[I[q]] = v; } } o[I.browInnerUp] = Math.max(o[I.browInnerUp], .5 * (o[I.browInnerUpLeft] + o[I.browInnerUpRight])); out[w][c] = Array.from(hdDrive(H, o)); } }
+fs.writeFileSync(process.argv[3], JSON.stringify(out));

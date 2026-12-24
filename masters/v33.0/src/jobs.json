@@ -787,6 +787,17 @@
     "credits": 27,
     "size": 40947392,
     "task": "01a299ca-6974-72dd-8b25-ba3174bbb3a4"
+   },
+   "walks4": {
+    "actions": [
+     1,
+     106,
+     115,
+     566
+    ],
+    "credits": 12,
+    "size": 40454280,
+    "task": "01a2a8de-6418-74e9-ab1c-f929a8fc97f5"
    }
   }
  }

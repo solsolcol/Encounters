@@ -114,19 +114,19 @@
      round what shines (`glow` from `knee`: the lamps, the windows, the neon, the Thevada's white), fine grain, a soft dark edge
      and the colour split at the corners. Each place its own, eased as the place changes (b_world.js worldLook); a moment's own
      (the connection's white, a glimpse) laid over it by the films. Numbers set from pictures, phone and desktop */
-  const GR = (o) => Object.assign({ black: 0.02, contrast: 0.32, sat: 1.0, glow: 0.4, knee: 0.66, grain: 0.035, vignette: 0.38, split: 0.7,
+  const GR = (o) => Object.assign({ black: 0.02, contrast: 0.32, sat: 1.0, glow: 0.4, knee: 0.66, grain: 0.035, vignette: 0.38, split: 0.7, foot: 0,
                                     shadow: [0.93, 0.97, 1.07], high: [1.06, 1.0, 0.92] }, o);
   const GRADES = {
-    ROOM: GR({}),
-    LAMPS: GR({ black: 0.02, contrast: 0.34, glow: 0.55, knee: 0.6, vignette: 0.46, shadow: [0.86, 0.95, 1.12], high: [1.1, 1.0, 0.86] }),
-    HALL: GR({ black: 0.025, contrast: 0.36, glow: 0.5, knee: 0.62, vignette: 0.46, shadow: [0.92, 0.96, 1.05], high: [1.08, 1.0, 0.88] }),
-    HALL12: GR({ black: 0.02, contrast: 0.32, glow: 0.42, vignette: 0.42, shadow: [0.92, 0.98, 1.08], high: [1.0, 1.0, 1.0] }),
-    LOBBY: GR({ black: 0.02, contrast: 0.3, glow: 0.48, knee: 0.64, vignette: 0.36 }),
-    STREET: GR({ black: 0.035, contrast: 0.4, sat: 1.1, glow: 0.75, knee: 0.55, vignette: 0.42, shadow: [0.84, 1.0, 1.12], high: [1.12, 1.0, 0.84] }),
-    TAXI: GR({ black: 0.02, contrast: 0.36, glow: 0.7, knee: 0.55, vignette: 0.52, shadow: [0.86, 0.98, 1.12], high: [1.1, 1.0, 0.86] }),
-    MORNING: GR({ black: 0.01, contrast: 0.2, glow: 0.25, knee: 0.8, grain: 0.02, vignette: 0.2, sat: 0.96, shadow: [0.98, 1.0, 1.03], high: [1.04, 1.0, 0.96] }),
+    ROOM: GR({ black: 0.008, contrast: 0.294, foot: 2 }),
+    LAMPS: GR({ black: 0.008, contrast: 0.313, foot: 2, glow: 0.55, knee: 0.6, vignette: 0.46, shadow: [0.86, 0.95, 1.12], high: [1.1, 1.0, 0.86] }),
+    HALL: GR({ black: 0.01, contrast: 0.331, foot: 2.1, glow: 0.5, knee: 0.62, vignette: 0.46, shadow: [0.92, 0.96, 1.05], high: [1.08, 1.0, 0.88] }),
+    HALL12: GR({ black: 0.008, contrast: 0.294, foot: 2, glow: 0.42, vignette: 0.42, shadow: [0.92, 0.98, 1.08], high: [1.0, 1.0, 1.0] }),
+    LOBBY: GR({ black: 0.008, contrast: 0.276, foot: 1.8, glow: 0.48, knee: 0.64, vignette: 0.36 }),
+    STREET: GR({ black: 0.014, contrast: 0.368, foot: 1.7, sat: 1.1, glow: 0.75, knee: 0.55, vignette: 0.42, shadow: [0.84, 1.0, 1.12], high: [1.12, 1.0, 0.84] }),
+    TAXI: GR({ black: 0.008, contrast: 0.331, foot: 1.6, glow: 0.7, knee: 0.55, vignette: 0.52, shadow: [0.86, 0.98, 1.12], high: [1.1, 1.0, 0.86] }),
+    MORNING: GR({ black: 0.004, contrast: 0.184, foot: 1, glow: 0.25, knee: 0.8, grain: 0.02, vignette: 0.2, sat: 0.96, shadow: [0.98, 1.0, 1.03], high: [1.04, 1.0, 0.96] }),
     /* (R33's F4) the dawn: warm and soft, the light blooming a little, the shadows cool */
-    DAWN: GR({ black: 0.015, contrast: 0.26, glow: 0.55, knee: 0.66, grain: 0.03, vignette: 0.34, sat: 1.05, shadow: [0.9, 0.96, 1.1], high: [1.1, 1.0, 0.88] }),
+    DAWN: GR({ black: 0.006, contrast: 0.239, foot: 1.2, glow: 0.55, knee: 0.66, grain: 0.03, vignette: 0.34, sat: 1.05, shadow: [0.9, 0.96, 1.1], high: [1.1, 1.0, 0.88] }),
     /* (R33, the AAA pass's C4: "play as visions") A GLIMPSE'S OWN LOOK, laid over the place's while the vision shows and for a
        moment when what it showed comes true: drained and cold, its blacks crushed, its light blooming, a heavy dark edge and
        coarse grain, so a vision is never read as the room as it is (build 129's glimpses read as "a foggy picture of a
@@ -441,13 +441,13 @@
     assets: [
       /* >>> this chapter's own keys: written by masters/v33.0/keys.py (edit its table, not this list) >>> */
       'p55cheryl', 'p55cherylh', 'p55clerk', 'p55zav', 'p55zavh', 'p55drv', 'p55sta', 'p55stb', 'p55stc', 'p55std',
-      'p55ste', 'p55stf', 'p55stg', 'p55faces', 'p55cherylsk', 'p55zavsk', 'p55clerksk', 'w55bed', 'w55chair',
-      'w55case', 'w55bag', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9', 'w55city12', 'w55signs', 'w55trolley',
-      'w55plant', 'w55painting', 'w55sofa', 'w55foodcart', 'w55taxi', 'w55shopfronts', 'w55shopsigns', 'w55neon',
-      'w55plate', 'w55cab', 'w55tuk', 'w55bus', 'w55grill', 'w55fruit', 'w55wires', 'w55trash', 'w55mstand',
-      'w55carup', 'w55suvup', 'w55cuts', 'w55road', 'w55shrine', 'w55busstop', 'w55bin', 'w55cartup', 'w55motoup',
-      'w55bistro', 'w55dish', 'w55saucer', 'w55kopi', 'w55napkin', 'w55handset', 'w55ltr914', 'w55ltr916', 'w55ltc9', 'w55ltc12', 'w55ltlobby',
-      'w55season',
+      'p55ste', 'p55stf', 'p55stg', 'p55faces', 'p55cherylsk', 'p55zavsk', 'p55clerksk', 'p55sky', 'w55bed',
+      'w55chair', 'w55case', 'w55bag', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9', 'w55city12', 'w55signs',
+      'w55trolley', 'w55plant', 'w55painting', 'w55sofa', 'w55foodcart', 'w55taxi', 'w55shopfronts', 'w55shopsigns',
+      'w55neon', 'w55plate', 'w55cab', 'w55tuk', 'w55bus', 'w55grill', 'w55fruit', 'w55wires', 'w55trash',
+      'w55mstand', 'w55carup', 'w55suvup', 'w55cuts', 'w55road', 'w55shrine', 'w55busstop', 'w55bin', 'w55cartup',
+      'w55motoup', 'w55bistro', 'w55dish', 'w55saucer', 'w55kopi', 'w55napkin', 'w55handset', 'w55ltr914',
+      'w55ltr916', 'w55season',
       /* <<< this chapter's own keys <<< */
     ],
     /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
@@ -8544,6 +8544,108 @@
       { const g = new THREE.Group(); g.position.set(LOB.x + 29.5, y, N - 1.05); g.rotation.y = -0.35; g.name = 'a motorbike taxi man on his bike'; gL.add(g); const k = 1.17 / 1.25; lifeRider(g, { who: 'devg', s: [0.95, 0.27, 0.03], t: [0.04, 0.04, 0.045], turn: 0, rest: true, lean: 0.04, seat: [0.815 * k, -0.2 * k] }); }
       flush(gLs);
     }
+    /* ================================================================ THE PLACE'S LIGHT ON ITS PEOPLE (24 Dec 2026, R195 to R198: "simply not aaa game quality", "it looks like a 25 year old game",
+       "bring everything up to until dawn's standard"; docs/research/V34.0-HIGGSFIELD-BLENDER.md sections 3 and 4.1). The knock's close shot of her was drawn truly (Blender's path tracer, this very model,
+       paint, corridor and lamps) and laid beside the game's: what parts them first is not the head but the LIGHT. The hotel's walls have been lit by their own lamps since 23 Dec; the people were not:
+       an even light from above and one from the side on every one of them, wherever they stood, and nothing of a body ever shaded another part of it (her neck was BRIGHTER than her cheek, 1.31 to 1; the
+       true light gives 0.71). Two things, laid in every person's own program (no light added, no shadow pass, v15.1):
+         THE PLACE'S LIGHT: the same grid the walls take (RLVOL), read where the person stands, at the head, the hips and the shoes, from each of six sides (plTick), and taken by each point by the way it
+           faces (plE). Where a place has no grid (1203, 1205, the street, the porch) the stage's own lights stay; in the taxi the cabin's own (cabSkin).
+         THE BODY'S OWN SHADE: how much of the open air over each point of a body is really open, and which way (`aSky`, four small bytes a point (the open way x 15, how open x 31), traced once per file: masters/v34.0/light), so a chin shades a
+           neck, a brow its eyes, hair a cheek, a sleeve an arm, one leg the other; for the place's light by how open a point is (plShade), for a lamp or a film's own light by whether it comes in through
+           the open part (plPass).
+       One system for every head, the shipped ones and the new (H-SKIN and H-HAIR call these same functions) */
+    const PL = { k: 1, keep: 0.0, gain: 1.0, bend: 0.5, spec: 1.0, film: [0.36, 0.5, 0.6], key: 0.9, sheen: 0.28, level: 1.15, hold: [0.73, 1.25], steep: 0.70, white: 0.5, fill: 0.85, lamp: 1.45, top: 0.5, place: { lobby: 1.3 } };      // (`film`: what stays of the film's own hand-held lights, the face's, the key, the rim, where the place lights a person)
+    const PLTINT = { p55zav: [0.90, 1.05, 1.22] };
+    const plV3 = (n) => Array.from({ length: n }, () => new THREE.Vector3());
+    const plU = () => ({ a: { value: plV3(6) }, b: { value: plV3(6) }, c: { value: plV3(6) }, y: { value: new THREE.Vector3(1.5, 0.95, 0.12) }, k: { value: new THREE.Vector4(0, PL.keep, PL.gain, RLP.knee) }, f: { value: new THREE.Vector4(...PL.film, PL.sheen) }, d: { value: new THREE.Vector3(0, 1, 0) }, l: { value: new THREE.Vector3() }, h: { value: new THREE.Vector4(0, -999, 0, 0) }, fw: new THREE.Vector3(0, 0, 1), t: { value: new THREE.Vector3(1, 1, 1) } });
+    const PLGLSL = '#define PL_ON\nvarying vec4 vSky;\nvarying vec3 vPlW;\nuniform vec3 uPlA[6];\nuniform vec3 uPlB[6];\nuniform vec3 uPlC[6];\nuniform vec3 uPlY;\nuniform vec4 uPlK;\nuniform vec4 uPlF;\nuniform vec3 uPlD;\nuniform vec3 uPlL;\nuniform vec4 uPlH;\nuniform vec3 uPlT;\nfloat plO = 1.0;\nvec3 plN = vec3(0.0, 1.0, 0.0), plD = vec3(0.0, 1.0, 0.0);\n'
+      + 'vec3 plAt(int i) { return vPlW.y > uPlY.y ? mix(uPlB[i], uPlA[i], clamp((vPlW.y - uPlY.y) / max(uPlY.x - uPlY.y, 0.05), 0.0, 1.0)) : mix(uPlC[i], uPlB[i], clamp((vPlW.y - uPlY.z) / max(uPlY.y - uPlY.z, 0.05), 0.0, 1.0)); }\n'
+      + 'vec3 plE(vec3 n) { vec3 q = n * n; return q.x * plAt(n.x >= 0.0 ? 0 : 1) + q.y * plAt(n.y >= 0.0 ? 2 : 3) + q.z * plAt(n.z >= 0.0 ? 4 : 5); }\n'
+      + 'float plPass(vec3 l) { float c = sqrt(max(0.0, 1.0 - plO)); return mix(1.0, smoothstep(c - 0.36, c + 0.24, dot(plD, l)), clamp((1.0 - plO) * 3.2 - 0.12, 0.0, 1.0)); }\n'
+      + 'vec3 plFilm() { return mix(vec3(1.0), uPlF.xyz, uPlK.x); }\n'
+      + 'vec3 plShade(vec3 a) { a = clamp(a, 0.0, 0.9); return max(vec3(plO), ((plO * (2.0404 * a - 0.3324) + (-4.7951 * a + 0.6417)) * plO + (2.7552 * a + 0.6903)) * plO); }\n';
+    const PLDIR = 'getDirectionalLightInfo( directionalLight, directLight );', PLBEGIN = THREE.ShaderChunk.lights_fragment_begin.replace(PLDIR, PLDIR + '\n directLight.color *= plPass(inverseTransformDirection(directLight.direction, viewMatrix));');
+    if (PLBEGIN === THREE.ShaderChunk.lights_fragment_begin) console.warn("the people's own shade: three.js's directional light line has moved");
+    /* HAIR'S OWN SHINE. A strand is a thin cylinder: what it mirrors comes from a whole ring of directions round it, so hair shines in soft bands across its fall wherever a room is bright, however black its colour; a head shaded as cloth is a black lump
+       (her hair, at every distance, until 24 Dec 2026). The strands' way is the fall of the hair over the head (down, along the surface); the six sides' light each weighed by how near it stands to that ring; a second, deeper and fainter one. Its paint takes half of the light a skin would (hair stands in its own shade, strand by strand), so black hair stays black. Hair is the dark paint within reach of the skull's middle (`uPlH`: its place, and how far), its streaks the paint's own */
+    const PLHAIR = '  { float lu = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)), hk = smoothstep(0.10, 0.035, lu) * smoothstep(uPlH.w, uPlH.w * 0.82, distance(vPlW, uPlH.xyz)); if (hk > 0.003) { irradiance *= 1.0 - 0.5 * hk; vec3 T = normalize(vec3(0.0, -1.0, 0.0) + plN * plN.y + 1e-4), V = inverseTransformDirection(geometryViewDir, viewMatrix), a1 = vec3(0.0), a2 = vec3(0.0); float vt = dot(V, T), str = 0.45 + 1.1 * smoothstep(0.004, 0.03, lu);\n'
+      + '    for (int i = 0; i < 7; i++) { vec3 q = i == 6 ? uPlD : vec3(i == 0 ? 1.0 : i == 1 ? -1.0 : 0.0, i == 2 ? 1.0 : i == 3 ? -1.0 : 0.0, i == 4 ? 1.0 : i == 5 ? -1.0 : 0.0), c = i == 6 ? uPlL * plPass(uPlD) : plAt(i) * plO; float u = dot(q, T) + vt, w = clamp(dot(q, plN) * 0.7 + 0.35, 0.0, 1.0); a1 += c * w * exp(-pow2(u - 0.10) * 9.0); a2 += c * w * exp(-pow2(u + 0.16) * 5.0); }\n'
+      + '    float fr = 0.046 + 0.6 * pow(1.0 - saturate(dot(plN, V)), 5.0); reflectedLight.directSpecular += hk * uPlK.z * RECIPROCAL_PI * uPlF.w * (a1 * fr * 1.6 * str + a2 * (0.35 * diffuseColor.rgb + 0.65 * lu + 0.004) * str); } }\n';
+    /* laid in a person's program: `sh` as onBeforeCompile gives it, `U` that person's (plU()). It stands FIRST in the chain, so the film's lights after it may ask plPass */
+    function plHook(sh, U, hair) {
+      sh.uniforms.uPlA = U.a; sh.uniforms.uPlB = U.b; sh.uniforms.uPlC = U.c; sh.uniforms.uPlY = U.y; sh.uniforms.uPlK = U.k; sh.uniforms.uPlF = U.f; sh.uniforms.uPlD = U.d; sh.uniforms.uPlL = U.l; sh.uniforms.uPlH = U.h; sh.uniforms.uPlT = U.t;
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aSky;\nvarying vec4 vSky;\nvarying vec3 vPlW;')
+        .replace('#include <skinnormal_vertex>', '#include <skinnormal_vertex>\n{ vec3 plb = aSky.xyz / 15.0;\n#ifdef USE_SKINNING\nplb = (skinMatrix * vec4(plb, 0.0)).xyz;\n#endif\nvSky = vec4((modelMatrix * vec4(plb, 0.0)).xyz, aSky.w / 31.0); }')
+        .replace('#include <project_vertex>', '#include <project_vertex>\nvPlW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + PLGLSL)
+        .replace('#include <emissivemap_fragment>', '{ plN = inverseTransformDirection(normal, viewMatrix); plO = clamp(vSky.w, 0.0, 1.0); plD = dot(vSky.xyz, vSky.xyz) > 0.04 ? normalize(vSky.xyz) : plN; }\n#include <emissivemap_fragment>')
+        .replace('#include <lights_fragment_begin>', PLBEGIN)
+        .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n{ vec3 plS = plShade(diffuseColor.rgb), plq = vec3(0.0); float on = uPlK.x, kp = mix(1.0, uPlK.y, on), nv = saturate(dot(normal, geometryViewDir));\n'
+          + '  vec3 plt = mix(vec3(1.0), uPlT, smoothstep(0.30, 0.20, distance(vPlW, uPlH.xyz)));\n'
+          + '  if (on > 0.001) { plq = plt * plE(normalize(mix(plN, plD, ' + PL.bend.toFixed(2) + '))) * uPlK.z; plq /= 1.0 + max(plq.r, max(plq.g, plq.b)) * uPlK.w; }\n'
+          + '  reflectedLight.directDiffuse *= kp; reflectedLight.directSpecular *= kp; irradiance = (irradiance * kp + plq * on) * plS; iblIrradiance *= kp * plS;\n'
+          + '  float plso = clamp(pow(nv + plO, exp2(-16.0 * material.roughness - 1.0)) - 1.0 + plO, 0.0, 1.0); radiance *= kp * plso;\n'
+          + '  if (on > 0.001) { directLight.direction = normalize((viewMatrix * vec4(uPlD, 0.0)).xyz); directLight.color = plt * uPlL * uPlK.z * on * plPass(uPlD); directLight.visible = true; RE_Direct(directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight); }\n'
+          + (hair ? PLHAIR : '')
+          + '  if (on > 0.001) radiance += plE(inverseTransformDirection(reflect(-geometryViewDir, normal), viewMatrix)) * uPlK.z * RECIPROCAL_PI * on * plso * ' + PL.spec.toFixed(2) + '; }');
+    }
+    /* the grid read at one place: eighteen numbers (from +x, -x, +y, -y, +z, -z; r, g, b) laid in `out`, each place's own white and strength in them, exactly as the walls beside take them (RLGLSL rlAll). Answers how much of it holds there (0 where no grid is) */
+    const _plq = new Float32Array(18), plSS = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    function plRead(x, y, z, out) {
+      out.fill(0); if (rlHeld || !RLP.on) return 0; let sw = 0;
+      for (const p of (RLPLACE[pocketW] || [])) { const V = RLVOL[p]; if (!V || !V.ready) continue; const b = V.box, x0 = Math.min(b[0], b[3]), x1 = Math.max(b[0], b[3]), y0 = b[1], y1 = b[4], z0 = Math.min(b[2], b[5]), z1 = Math.max(b[2], b[5]);
+        const w = plSS(-0.23, -0.07, Math.min(x - x0, x1 - x)) * plSS(-0.6, -0.3, Math.min(y - y0, y1 - y)) * plSS(-0.23, -0.07, Math.min(z - z0, z1 - z)); if (w <= 0.001) continue; sw += w;
+        const [nx, ny, nz] = V.n, u = Math.min(1, Math.max(0, (x - x0) / (x1 - x0))) * (nx - 1), v = Math.min(1, Math.max(0, (y - y0) / (y1 - y0))) * (ny - 1), t = Math.min(1, Math.max(0, (z - z0) / (z1 - z0))) * (nz - 1);
+        const i = Math.min(nx - 2, u | 0), j = Math.min(ny - 2, v | 0), k = Math.min(nz - 2, t | 0), fu = u - i, fv = v - j, ft = t - k, A = V.acc, q = RLW[p], g = w * q[4] * RLP.gain;
+        for (let d = 0; d < 6; d++) { let r = 0, gr = 0, bl = 0; for (let c = 0; c < 8; c++) { const a = c & 1, e = (c >> 1) & 1, f = c >> 2, kk = (a ? fu : 1 - fu) * (e ? fv : 1 - fv) * (f ? ft : 1 - ft); if (!kk) continue; const n = (((d * nz + k + f) * ny + j + e) * nx + i + a) * 3; r += A[n] * kk; gr += A[n + 1] * kk; bl += A[n + 2] * kk; }
+          /* (a wall under a yellow lamp is a yellow wall; a face under it is still a face: the eye takes half of the lamp's colour out of skin, and so does a film's own white) */
+          const l = r * 0.2126 + gr * 0.7152 + bl * 0.0722, a = q[3] * (p === 'lobby' ? 1 : PL.white), m = 1 - a; out[d * 3] += (l * Math.max(q[0], 1.04) * m + r * a) * g; out[d * 3 + 1] += (l * q[1] * m + gr * a) * g; out[d * 3 + 2] += (l * Math.min(q[2], 0.94) * m + bl * a) * g; } }
+      if (sw > 0) for (let i = 0; i < 18; i++) out[i] /= sw; return Math.min(1, sw);
+    }
+    /* each person's three readings, before each drawing: at the head's joint, the hips' and a hand over the floor under them */
+    const _plh = new THREE.Vector3(), _plp = new THREE.Vector3(), plLay = (A, q) => { for (let d = 0; d < 6; d++) A[d].set(q[d * 3], q[d * 3 + 1], q[d * 3 + 2]); };
+    /* THE PLACE'S OWN KEY. Six soft sides blur a lamp into a glow: a face lit by them alone has no lit cheek and no dark one. What is strongest in them, the way it comes from and how much of it, is taken out of the six (for one lamp alone it is that
+       lamp exactly) and laid as a lamp of its own, which the brow, the nose and the chin can stand in the way of; the rest stays round the person as it was */
+    const _pld = new THREE.Vector3();
+    function plKey(U, A, B) {
+      _pld.set(0, 0, 0); for (let x = 0; x < 3; x++) { const p = A[x * 2], m = A[x * 2 + 1], v = (p.x - m.x) * 0.2126 + (p.y - m.y) * 0.7152 + (p.z - m.z) * 0.0722; if (x === 0) _pld.x = v; else if (x === 1) _pld.y = v * PL.top; else _pld.z = v; }      // (`top`: a ceiling gives its light from all over it, not from one lamp: half of what comes down stays round the person, so a brow is lit even with the lamp behind)
+      const n = _pld.length(); if (n < 1e-4) { U.l.value.set(0, 0, 0); return; } _pld.multiplyScalar(1 / n); const q = [_pld.x, _pld.y, _pld.z], L = U.l.value.set(0, 0, 0);
+      for (let x = 0; x < 3; x++) { const g = q[x] * (x === 1 ? PL.top : 1); L.x += (A[x * 2].x - A[x * 2 + 1].x) * g; L.y += (A[x * 2].y - A[x * 2 + 1].y) * g; L.z += (A[x * 2].z - A[x * 2 + 1].z) * g; } L.x = Math.max(0, L.x); L.y = Math.max(0, L.y); L.z = Math.max(0, L.z); L.multiplyScalar(PL.key);
+      for (const C of [A, B]) for (let x = 0; x < 3; x++) { const e = C[x * 2 + (q[x] >= 0 ? 0 : 1)], w = Math.abs(q[x]); e.x = Math.max(e.x * 0.12, e.x - L.x * w); e.y = Math.max(e.y * 0.12, e.y - L.y * w); e.z = Math.max(e.z * 0.12, e.z - L.z * w); }
+      L.multiplyScalar(PL.lamp); for (const C of [A, B]) for (const e of C) e.multiplyScalar(PL.fill);      // (what a picture asks for: a little more between the lit side and the other than a room gives by itself)
+      /* (a lamp right overhead makes two black pits of anybody's eyes; what a crew does about it: it comes down to half way, on the side it leans to already, and where it leans to none on the side the film's own key stands) */
+      if (q[1] > PL.steep) { const h = Math.hypot(q[0], q[2]), w = plSS(0.1, 0.5, h), k = FLU.kd.value, kh = Math.hypot(k.x, k.z) || 1; let x = (h > 1e-3 ? q[0] / h : 0) * w + k.x / kh * (1 - w), z = (h > 1e-3 ? q[2] / h : 0) * w + k.z / kh * (1 - w); const n2 = Math.hypot(x, z) || 1, c = Math.sqrt(1 - PL.steep * PL.steep); _pld.set(x / n2 * c, PL.steep, z / n2 * c); }
+      U.d.value.copy(_pld); }
+    /* where a place has no grid of its own: the same six sides made from what does light the person there, for the hair's shine alone (`on` stays 0: the skin and the cloth keep the stage's own lights): the cabin's light in the taxi, the stage's three elsewhere */
+    let PLL = null; const _plv = new THREE.Vector3();
+    function plStage(P, out) {
+      out.fill(0); const C = P.cabU, put = (d, r, g, b, k) => { out[d * 3] += r * k; out[d * 3 + 1] += g * k; out[d * 3 + 2] += b * k; };
+      if (C && C.on.value > 0.5) { const m = WORLD.CAB.inv.value; for (let d = 0; d < 6; d++) { _plv.set(d === 0 ? 1 : d === 1 ? -1 : 0, d === 2 ? 1 : d === 3 ? -1 : 0, d === 4 ? 1 : d === 5 ? -1 : 0).transformDirection(m); const v = [_plv.x, _plv.y, _plv.z]; for (let i = 0; i < 3; i++) { const a = C.a0.value[i * 2 + (v[i] < 0 ? 0 : 1)]; put(d, a.x, a.y, a.z, v[i] * v[i]); } } return; }
+      if (!PLL) { PLL = []; scene.traverse(o => { if (o.isHemisphereLight || o.isDirectionalLight || o.isAmbientLight) PLL.push(o); }); }
+      for (const L of PLL) { if (!L.visible || !L.intensity) continue; const c = L.color, k = L.intensity; if (L.isDirectionalLight) { _plv.setFromMatrixPosition(L.matrixWorld); if (L.target) { _plv.x -= L.target.matrixWorld.elements[12]; _plv.y -= L.target.matrixWorld.elements[13]; _plv.z -= L.target.matrixWorld.elements[14]; } _plv.normalize(); const v = [_plv.x, _plv.y, _plv.z]; for (let i = 0; i < 3; i++) put(i * 2 + (v[i] >= 0 ? 0 : 1), c.r, c.g, c.b, k * Math.abs(v[i])); }
+        else for (let d = 0; d < 6; d++) { const w = L.isHemisphereLight ? (d === 2 ? 1 : d === 3 ? 0 : 0.5) : 1; put(d, c.r, c.g, c.b, k * w); if (w < 1) put(d, L.groundColor.r, L.groundColor.g, L.groundColor.b, k * (1 - w)); } }
+    }
+    function plTick(P) {
+      const U = P.plU; if (!U || !P.head || !P.hips) return; P.head.getWorldPosition(_plh); P.hips.updateWorldMatrix(true, false); P.hips.getWorldPosition(_plp); const g = P.group.position.y || 0;
+      const on = plRead(_plh.x, _plh.y + 0.06, _plh.z, _plq); plLay(U.a.value, _plq); const o2 = plRead(_plp.x, _plp.y, _plp.z, _plq); plLay(U.b.value, _plq); const fy = Math.min(_plp.y - 0.05, g + 0.12); plRead(_plp.x, fy, _plp.z, _plq); plLay(U.c.value, _plq); if (on < 0.02) { plStage(P, _plq); plLay(U.a.value, _plq); plLay(U.b.value, _plq); plLay(U.c.value, _plq); }
+      /* HOW MUCH OF IT. The place says where the light comes from, its colour and how it falls; a film's exposure is set for the people: between two lamps a face would sink out of the picture, under one it would burn. So a person's light is brought half way
+         (the root) to one level, read where the face looks: who walks from lamp to lamp still goes from light to less light, and a room whose lamps go out still goes dark. And the film's small light on a face gives back only what is still wanting there:
+         a third of itself where a lamp has the face, more where somebody stands with the lamp behind them */
+      const fw = U.fw; if (P.faceU && P.face && P.face.ms && P.faceU.p.value.y > -900) fw.set(P.faceU.p.value.x - _plh.x, 0, P.faceU.p.value.z - _plh.z); else P.group.getWorldDirection(fw); fw.y = 0; if (fw.lengthSq() < 1e-6) fw.set(0, 0, 1); fw.normalize(); const A6 = U.a.value, lm = (v) => v.x * 0.2126 + v.y * 0.7152 + v.z * 0.0722;
+      const ef = Math.max(0.02, fw.x * fw.x * lm(A6[fw.x >= 0 ? 0 : 1]) + fw.z * fw.z * lm(A6[fw.z >= 0 ? 4 : 5])), gn = on < 0.02 ? 1 : Math.min(2.8, Math.max(0.8, Math.sqrt(PL.level * (pocketW === 'L' ? PL.place.lobby : 1) / ef)));
+      plKey(U, U.a.value, U.b.value); U.y.value.set(Math.max(_plh.y + 0.06, _plp.y + 0.05), _plp.y, fy); U.k.value.set(Math.min(on, o2) * PL.k, PL.keep, PL.gain * gn, RLP.knee); U.f.value.set(Math.min(0.9, Math.max(PL.film[0] * 0.85, PL.film[0] + (PL.hold[0] * (pocketW === 'L' ? PL.place.lobby : 1) - ef * gn) * PL.hold[1])), PL.film[1], PL.film[2], PL.sheen * (/^p55zav/.test(P.key) ? 0.6 : 1));
+      { const t = PLTINT[P.key]; if (t) U.t.value.set(t[0], t[1], t[2]); }      // (his skin's paint runs orange: the place's lamp a little less so on his head and neck, as the film's own light always was)
+      U.h.value.set(_plh.x, _plh.y + 0.08, _plh.z, P.key === 'p55cheryl' ? 0.32 : 0.24);
+    }
+    /* THE BODIES' OWN SHADE, traced once per file (masters/v34.0/light): one small file for all of them, each mesh's four bytes a point named `<the body's file>|<the mesh>`. Laid on the geometry as `aSky` before that person's
+       program is made. A body it has nothing for (the street's crowd) counts as open: a constant attribute costs nothing */
+    const PLSKY = { by: null, ready: !have('p55sky') };
+    if (!PLSKY.ready) parseOnce('p55sky').then(({ scene: sc }) => { if (!alive) return; PLSKY.by = {}; sc.traverse(o => { if (o.geometry && o.geometry.attributes._sky) { const a = o.geometry.attributes._sky; PLSKY.by[o.name.replace(/__/g, '|')] = a; } }); PLSKY.ready = true; }).catch(e => { PLSKY.ready = true; console.warn('p55sky failed to load', e); });
+    function plSky(key, mesh) {                                                          // (a body's near and full files share its key's beginning; which mesh it is, by its own count of points)
+      const g = mesh.geometry, n = g.attributes.position.count; if (g.attributes.aSky) return;
+      for (const k in PLSKY.by || {}) if (k.startsWith(key) && PLSKY.by[k].count === n) { g.setAttribute('aSky', PLSKY.by[k]); return; }
+      const z = new Int8Array(n * 4); for (let i = 3; i < z.length; i += 4) z[i] = 31; g.setAttribute('aSky', new THREE.BufferAttribute(z, 4)); }
     /* ================================================================ THE CHAPTER'S SHARED CAST (masters/v33.0/parts/c_cast.js)
          cast.cheryl  CHERYL, his friend on the trip (the plan's 7): made here end to end his way (a reference in his A pose,
                       measured; Meshy's model with no pose setting; rigged at Meshy with NO finger bones; Meshy's own takes on
@@ -10398,6 +10500,9 @@
          (1.35), is played where she hurries (c_yfilm.js walkP, PACE55). HER BRISK WALK'S OWN SEAM (22 Dec 2026, tools/filmcheck: her hips stopped for one frame in every stride of it): Meshy's
          Walking on her rig has its first key a thirtieth of a second in and its last the same pose, so played round it held that pose for a frame each time it came round: the loop is
          the keys themselves, 0.0333 to 1.0667, nothing eased */
+      /* (R207, 24 Dec 2026: "I dont know why cheryl walks as though she has a limp, and she walks slowly") SHE DID LIMP: Meshy's Casual_Walk sets its left foot down with the knee straight (3 to 9 degrees) and its right with the knee bent (18 to 21), pushes
+         off 3 cm shorter on the right and stands on it 4 % less, stride after stride: what a limp is (measured left against right, tools/gaitsym.mjs, which every walk passes now before it is cast). Her walk is Meshy's Quick_Walk on her own rig: 6 and 10
+         degrees, both steps 29 cm, the two sides 1 to 6 % apart, 120 steps a minute as made at 1.41 m a second; one take for an easy pace and for a hurry (c_yfilm.js VHER, VHURRY) */
       /* THEIR REST, `Rest` (22 Dec 2026, every shot of the endings looked at full length: both stood with their knees bent, half crouched. Measured, tools/probes/kneebend.mjs: Meshy's Idle_3
          bends them 16 to 35 degrees; a person at ease stands at 2 to 8): Idle_3 above the waist, its arms already clear of their clothes, on the hips and legs of the library's calm Idle (Marcus's
          and Grace's, laid on their own rigs), held: knees 2 and 6, the head over the feet, 2 degrees off the hips. Made as their file lands (mkPerson's `mix`) */
@@ -10406,7 +10511,7 @@
          wrist; her talk the same; the library's calm Idle hangs them straight down through her loose shirt, 7 cm inside it, the wrists bent the other way. Between the two is how a person
          stands: `Idle_Calm` and `Talk_Calm`, Idle_3 and Listening_Gesture with the arms leaned 0.45 of the way to Idle, both playing (written into her file by tools/takeblend.mjs,
          people/calm.sh): 6 to 13 degrees, her hands 2 cm from her trousers, no wrist bent more than 7, nothing inside her) */
-      cheryl: { rest: 'Rest', mix: [['Rest', 'Idle_Calm', 'Idle', 0]], walk: 'Casual_Walk', run: 'Walking', loops: { Casual_Walk: [1.067, 3.833, 0.3], Walking: [0.0333, 1.0667, 0] }, talk: 'Talk_Calm', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', doze: 'Sit_and_Doze_Off', full: 'p55cherylh' },
+      cheryl: { rest: 'Rest', mix: [['Rest', 'Idle_Calm', 'Idle', 0]], walk: 'Quick_Walk', run: 'Quick_Walk', loops: { Quick_Walk: [0, 3, 0], Walking: [0.0333, 1.0667, 0] }, talk: 'Talk_Calm', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', doze: 'Sit_and_Doze_Off', full: 'p55cherylh' },
       /* THE NIGHT CLERK (CP3.4): a body the game has, in the hotel's uniform (people/clerk.sh); his file's own takes (Idle_3,
          seiza, prostrate, offer, sway: Meshy's, on his rig), standing behind the desk in his rest and speaking in it (no
          talking gesture: P.stillTalk); his near body at every distance (`skins` empty: the desk's shot is 1.75 m) */
@@ -10519,7 +10624,7 @@
       sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nif (!gl_FrontFacing && dot(nonPerturbedNormal, normalize(vViewPosition)) < 0.0) { normal = -normal; nonPerturbedNormal = -nonPerturbedNormal; }');
       sh.uniforms.uFlRC = FLU.rc; sh.uniforms.uFlRD = FLU.rd; sh.uniforms.uFlRP = FLU.rp; sh.uniforms.uFlKC = FLU.kc; sh.uniforms.uFlKD = FLU.kd;
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uFlRC;\nuniform vec3 uFlRD;\nuniform float uFlRP;\nuniform vec3 uFlKC;\nuniform vec3 uFlKD;')
-        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ vec3 nFl = inverseTransformDirection(normal, viewMatrix); float fFl = pow(1.0 - clamp(dot(nonPerturbedNormal, normalize(vViewPosition)), 0.0, 1.0), uFlRP); totalEmissiveRadiance += uFlRC * fFl * max(dot(nFl, uFlRD), 0.0) * smoothstep(-0.45, 0.05, nFl.y) * (0.3 + 0.7 * diffuseColor.rgb); totalEmissiveRadiance += uFlKC * diffuseColor.rgb * max(dot(nFl, uFlKD), 0.0); }');
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ vec3 nFl = inverseTransformDirection(normal, viewMatrix), plf = plFilm(); float fFl = pow(1.0 - clamp(dot(nonPerturbedNormal, normalize(vViewPosition)), 0.0, 1.0), uFlRP); totalEmissiveRadiance += uFlRC * plf.z * fFl * max(dot(nFl, uFlRD), 0.0) * plPass(uFlRD) * smoothstep(-0.45, 0.05, nFl.y) * (0.3 + 0.7 * diffuseColor.rgb); totalEmissiveRadiance += uFlKC * plf.y * diffuseColor.rgb * max(dot(nFl, uFlKD), 0.0) * plPass(uFlKD); }');      // (plPass: what of a lamp the body itself lets by, b_worldz_people.js)
     };
     /* A LIGHT ON EACH FACE, AND A SPARK IN EACH EYE (22 Dec 2026: every shot of the endings laid side by side: in the lamps' low light her shirt was the brightest thing in the picture and
        both faces the darkest, his a silhouette in the room's entry and in the glass). What a film crew does: a small soft light that goes with a face and falls off at the throat (reaching the collar it lay on her shirt as a warm stain), from the
@@ -10539,8 +10644,8 @@
       sh.uniforms.uFcP = U.p; sh.uniforms.uFcC = U.c; sh.uniforms.uFcE = U.e; sh.uniforms.uFcK = U.k; sh.uniforms.uFcD = U.d; sh.uniforms.uFcS = FLU.sp;      // (`d`: where this face's own light comes from: filmLightAim. `uFcS`: the spark's softness and strength, FLU.sp)
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vFcW;').replace('#include <project_vertex>', '#include <project_vertex>\nvFcW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uFcP;\nuniform vec3 uFcC;\nuniform vec3 uFcE[2];\nuniform float uFcK;\nuniform vec3 uFcD;\nuniform vec2 uFcS;\nvarying vec3 vFcW;\nfloat fcLidK = 0.0;')
-        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ float dFc = distance(vFcW, uFcP); if (dFc < 0.26) { float wFc = clamp((dot(inverseTransformDirection(normal, viewMatrix), uFcD) + 0.42) / 1.42, 0.0, 1.0); totalEmissiveRadiance += uFcC * diffuseColor.rgb * wFc * (0.4 + 0.6 * wFc) * (1.0 - smoothstep(0.105, 0.25, dFc));\n'
-          + (noSpark ? ' } }' : ' if (uFcK > 0.01) { float eFc = min(distance(vFcW, uFcE[0]), distance(vFcW, uFcE[1])) / uFcS.x; if (eFc < 3.2) { totalEmissiveRadiance += vec3(1.0, 0.94, 0.86) * uFcK * uFcS.y * exp(-eFc * eFc) * smoothstep(0.05, 0.45, wFc) * (1.0 - fcLidK); } } } }'));      // (soft-edged: a hard white disc as close as the exchange's last picture of him was a lamp in his eye, and only in the one of them that lay square to it. And only in an eye the face's light reaches, R120: exactly 1 wherever that light falls at 0.45 of itself or more, so every lit eye is as it was)
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ float dFc = distance(vFcW, uFcP); if (dFc < 0.26) { float wFc = clamp((dot(inverseTransformDirection(normal, viewMatrix), uFcD) + 0.42) / 1.42, 0.0, 1.0); totalEmissiveRadiance += mix(uFcC, dot(uFcC, vec3(0.2126, 0.7152, 0.0722)) * vec3(1.04, 1.0, 0.94), 0.4 * uPlK.x) * plFilm().x * diffuseColor.rgb * mix(1.0, plPass(uFcD), 0.8) * mix(vec3(1.0), plShade(diffuseColor.rgb), 0.5) * wFc * (0.4 + 0.6 * wFc) * (1.0 - smoothstep(0.105, 0.25, dFc));\n'
+          + (noSpark ? ' } }' : ' if (uFcK > 0.01) { float eFc = min(distance(vFcW, uFcE[0]), distance(vFcW, uFcE[1])) / uFcS.x; if (eFc < 3.2) { totalEmissiveRadiance += vec3(1.0, 0.94, 0.86) * uFcK * mix(1.0, 0.6, uPlK.x) * uFcS.y * exp(-eFc * eFc) * smoothstep(0.05, 0.45, wFc) * (1.0 - fcLidK); } } } }'));      // (soft-edged: a hard white disc as close as the exchange's last picture of him was a lamp in his eye, and only in the one of them that lay square to it. And only in an eye the face's light reaches, R120: exactly 1 wherever that light falls at 0.45 of itself or more, so every lit eye is as it was)
     };
     /* THE INSIDE OF A MOUTH takes a share of the light the face takes (its own soft light and the key; no rim, no spark): MOUTHK of it, on paint already at half */
     const MOUTHK = 0.8;
@@ -10566,9 +10671,9 @@
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uCabOn;\nuniform vec3 uA0[6];\nuniform vec3 uA1[6];\nuniform mat4 uCabInv;\nvarying vec3 vCabP;\n' + WORLD.CABGLSL)
         .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\nreflectedLight.directDiffuse *= 1.0 - uCabOn; reflectedLight.indirectDiffuse *= 1.0 - uCabOn; reflectedLight.directSpecular *= 1.0 - uCabOn; reflectedLight.indirectSpecular *= 1.0 - uCabOn;\n'
           + 'if (uCabOn > 0.001) { vec3 n = normalize((uCabInv * vec4(inverseTransformDirection(normal, viewMatrix), 0.0)).xyz), v = normalize((uCabInv * vec4(inverseTransformDirection(normalize(vViewPosition), viewMatrix), 0.0)).xyz), q = n * n; float h = smoothstep(0.86, 1.16, vCabP.y);\n'
-          + '  vec3 e0 = q.x * (n.x < 0.0 ? uA0[0] : uA0[1]) + q.y * (n.y < 0.0 ? uA0[2] : uA0[3]) + q.z * (n.z < 0.0 ? uA0[4] : uA0[5]), e1 = q.x * (n.x < 0.0 ? uA1[0] : uA1[1]) + q.y * (n.y < 0.0 ? uA1[2] : uA1[3]) + q.z * (n.z < 0.0 ? uA1[4] : uA1[5]), E = mix(e1, e0, h), S = vec3(0.0);\n'
+          + '  vec3 e0 = q.x * (n.x < 0.0 ? uA0[0] : uA0[1]) + q.y * (n.y < 0.0 ? uA0[2] : uA0[3]) + q.z * (n.z < 0.0 ? uA0[4] : uA0[5]), e1 = q.x * (n.x < 0.0 ? uA1[0] : uA1[1]) + q.y * (n.y < 0.0 ? uA1[2] : uA1[3]) + q.z * (n.z < 0.0 ? uA1[4] : uA1[5]), E = mix(e1, e0, h), S = vec3(0.0);\n#ifdef PL_ON\nE *= plShade(diffuseColor.rgb);\n#endif\n'
           + '  float rim = pow(1.0 - max(dot(n, v), 0.0), 4.0); S += E * rim * 0.35;\n'
-          + '  for (int i = 0; i < 2; i++) { vec3 l = uLP[i] - vCabP; float d2 = dot(l, l); l *= inversesqrt(d2); float nl = dot(n, l); vec3 w = clamp((vec3(nl) + vec3(0.34, 0.20, 0.14)) / vec3(1.34, 1.20, 1.14), 0.0, 1.0); float o = cabOpen(vCabP, l) * 60.0 / d2; E += uLC[i] * w * o; S += uLC[i] * o * (0.05 * pow(max(dot(n, normalize(l + v)), 0.0), 26.0) + rim * max(nl + 0.25, 0.0) * 0.22); }\n'
+          + '  for (int i = 0; i < 2; i++) { vec3 l = uLP[i] - vCabP; float d2 = dot(l, l); l *= inversesqrt(d2); float nl = dot(n, l); vec3 w = clamp((vec3(nl) + vec3(0.34, 0.20, 0.14)) / vec3(1.34, 1.20, 1.14), 0.0, 1.0); float o = cabOpen(vCabP, l) * 60.0 / d2;\n#ifdef PL_ON\no *= plPass(l * mat3(uCabInv));\n#endif\nE += uLC[i] * w * o; S += uLC[i] * o * (0.05 * pow(max(dot(n, normalize(l + v)), 0.0), 26.0) + rim * max(nl + 0.25, 0.0) * 0.22); }\n'
           + '  reflectedLight.indirectDiffuse += diffuseColor.rgb * E * uCabOn; reflectedLight.indirectSpecular += S * uCabOn; }'); };
     /* a thing lying in the cabin (her bag on the seat between them), lit there as the people are: by the lap's light of the seat named */
     const cabProps = [];
@@ -10583,10 +10688,10 @@
     /* each place's rim (its colour from behind) and key (the lamp's warmth), as the plan's 4.4 colours them: warm rooms and
        corridors, the city's blue through the glass, the street's teal and sodium, the morning's daylight */
     const FILMLIGHT = {
-      ROOM:    { rim: [0.26, 0.32, 0.46], key: [0.16, 0.12, 0.08], face: [0.15, 0.13, 0.11], side: 1 },
-      LAMPS:   { rim: [0.30, 0.40, 0.60], key: [0.13, 0.11, 0.095], face: [0.32, 0.28, 0.24], side: 1 },            // (raised to 0.52 at R85 and back again: the lab still held the taxi's own light over every room, so in the game his face came out orange and her white shirt cream)
+      ROOM:    { rim: [0.31, 0.33, 0.39], key: [0.16, 0.12, 0.08], face: [0.15, 0.13, 0.11], side: 1 },
+      LAMPS:   { rim: [0.36, 0.40, 0.48], key: [0.13, 0.11, 0.095], face: [0.32, 0.28, 0.24], side: 1 },            // (raised to 0.52 at R85 and back again: the lab still held the taxi's own light over every room, so in the game his face came out orange and her white shirt cream)
       HALL:    { rim: [0.44, 0.31, 0.18], key: [0.15, 0.125, 0.095], face: [0.30, 0.26, 0.215], side: -1 },
-      HALL12:  { rim: [0.34, 0.37, 0.44], key: [0.14, 0.14, 0.15], face: [0.23, 0.22, 0.21], side: -1 },
+      HALL12:  { rim: [0.36, 0.37, 0.40], key: [0.14, 0.14, 0.15], face: [0.23, 0.22, 0.21], side: -1 },
       LOBBY:   { rim: [0.38, 0.29, 0.18], key: [0.15, 0.125, 0.095], face: [0.25, 0.215, 0.18], side: 1 },
       STREET:  { rim: [0.2, 0.36, 0.46], key: [0.24, 0.16, 0.09], face: [0.20, 0.175, 0.15], side: 1 },
       TAXI:    { rim: [0.16, 0.22, 0.34], key: [0.08, 0.07, 0.06], face: [0, 0, 0], side: -1 },
@@ -10598,12 +10703,13 @@
     /* a shot's own light (null gives the place's back): { rim: [r, g, b], key: [r, g, b], side: 1 or -1 } */
     function filmLightSet(o) { flShot = o || null; }
     function filmLightHook(P) {
+      if (!PLSKY.ready) return;                                      // (the bodies' own shade lands with them, under the curtain: a program is made once, with it)
       P.group.traverse(o => { if (!o.isMesh || !o.material) return; for (const m of (Array.isArray(o.material) ? o.material : [o.material])) {
         if (!m.isMeshStandardMaterial || m.userData.flHook) continue;
         const prev = m.onBeforeCompile, pk = prev ? String(prev) : '', pkey = m.customProgramCacheKey ? m.customProgramCacheKey() : '';
-        const cu = P.cabU || (P.cabU = cabU()), fu = P.faceU || (P.faceU = faceU()), D = FC55.dress(P, o, m, (t) => madeTex.push(t)), mouth = D.mouth, lid = D.lid, lids = D.lids;      // (what a face lays in its own materials: src/faces/cast.mjs)
-        m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); if (mouth) { mouthHook.call(this, sh, fu); D.before.call(this, sh); } else { filmHook.call(this, sh); faceHook.call(this, sh, fu, lid); D.before.call(this, sh); } cabSkin.call(this, sh, cu); D.after(sh); };
-        m.customProgramCacheKey = () => D.key + (mouth ? 'filmMouth:' : lid ? 'filmLash:' : lids ? 'filmLids:' : 'filmLight:') + pkey + '|' + pk;
+        const pu = P.plU || (P.plU = plU()); plSky(P.key, o); const cu = P.cabU || (P.cabU = cabU()), fu = P.faceU || (P.faceU = faceU()), D = FC55.dress(P, o, m, (t) => madeTex.push(t)), mouth = D.mouth, lid = D.lid, lids = D.lids;      // (what a face lays in its own materials: src/faces/cast.mjs)
+        m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); plHook(sh, pu, !(mouth || lid || lids)); if (mouth) { mouthHook.call(this, sh, fu); D.before.call(this, sh); } else { filmHook.call(this, sh); faceHook.call(this, sh, fu, lid); D.before.call(this, sh); } cabSkin.call(this, sh, cu); D.after(sh); };
+        m.customProgramCacheKey = () => 'pl|' + D.key + (mouth ? 'filmMouth:' : lid ? 'filmLash:' : lids ? 'filmLids:' : 'filmLight:') + pkey + '|' + pk;
         /* (build 129's pictures: a hairline gap along her jaw, where two pieces of the generated skin meet, let the lit shop
            behind her through as a broken white line once the street was lit behind her. Both faces of every surface drawn:
            the gap shows the inside of her own head, dark) */
@@ -10619,11 +10725,11 @@
       flRim.setRGB(flRim.r + (L.rim[0] - flRim.r) * e, flRim.g + (L.rim[1] - flRim.g) * e, flRim.b + (L.rim[2] - flRim.b) * e);
       flKey.setRGB(flKey.r + (L.key[0] - flKey.r) * e, flKey.g + (L.key[1] - flKey.g) * e, flKey.b + (L.key[2] - flKey.b) * e);
       const fc = L.face || [0, 0, 0]; flFace.setRGB(flFace.r + (fc[0] - flFace.r) * e, flFace.g + (fc[1] - flFace.g) * e, flFace.b + (fc[2] - flFace.b) * e);
-      FLU.rc.value.copy(flRim); flSide = L.side || 1; for (const P of people) if (P.faceU && P.ready && P.group && P.group.visible) facePlace(P); filmLightAim(cam);
+      FLU.rc.value.copy(flRim); flSide = L.side || 1; for (const P of people) if (P.faceU && P.ready && P.group && P.group.visible) facePlace(P); filmLightAim(cam); for (const P of people) if (P.plU && P.ready && P.group && P.group.visible) plTick(P);      // (the place's light on each of them: b_worldz_people.js, after the film's own key has its side)
     }
     /* where a face and its two irises are at this drawing: by the face's own points, through its head's bone (P.face: c_zface.js faceOf); a body with no moving face, by its head's bone alone.
-       `FACEK` a person's own share of it, colour by colour: his paint runs orange, so his light is a little cooler than the lamp */
-    const FACEK = { p55zav: [0.88, 1.12, 1.30] }, FACE1 = [1, 1, 1], _fpM = new THREE.Matrix4(), _fpV = new THREE.Vector3(), flFace = new THREE.Color(), _flH = new THREE.Vector3(), _flO = new THREE.Vector3();
+       `FACEK` a person's own share of it, colour by colour: his paint runs orange, so his light is a breath cooler than the lamp (24 Dec 2026: it was 0.88, 1.12, 1.30, and in 1205 and in his own room, whose light is white already, his face went lilac and his lips purple) */
+    const FACEK = { p55zav: [0.96, 1.04, 1.06] }, FACE1 = [1, 1, 1], _fpM = new THREE.Matrix4(), _fpV = new THREE.Vector3(), flFace = new THREE.Color(), _flH = new THREE.Vector3(), _flO = new THREE.Vector3();
     function facePlace(P) {
       const U = P.faceU, F = P.face && P.face.ms ? P.face : null; if (!P.head) return; P.head.updateWorldMatrix(true, false);
       if (F) { _fpM.multiplyMatrices(P.head.matrixWorld, F.q.skeleton.boneInverses[F.hi]).multiply(F.q.bindMatrix); U.p.value.copy(F.eye).applyMatrix4(_fpM); }
@@ -10662,7 +10768,7 @@
          light wherever that reaches its front; where it does not, and the face is turned to the lens, its light comes from the lens's own side of IT, as the small light a crew
          carries beside the camera does. `m` by how much of the shared light the front of the face gets (all of its own from 0.2 down, none from 0.45 up) and by how much more its
          own would give (none under 0.1 more): 0 in every shot that was lit, where the direction stays the shared one bit for bit; smooth in between, so nothing steps in a shot */
-      for (const P of people) { const U = P.faceU; if (!U) continue; U.d.value.copy(FLU.fd.value); P.faceOwn = 0;
+      for (const P of people) { const U = P.faceU; if (!U) continue; U.d.value.copy(FLU.fd.value); P.faceOwn = 0; if (P.plU && P.plU.k.value.x > 0) { U.d.value.y += 0.2 * P.plU.k.value.x; U.d.value.normalize(); }      // (where the place does the lighting this light only fills: a little higher, so a brow gets it as a cheek does)
         if (!P.ready || !P.group.visible || !P.head || !(P.face && P.face.ms) || U.p.value.y < -900) continue;
         P.head.getWorldPosition(_flH); let fx = U.p.value.x - _flH.x, fz = U.p.value.z - _flH.z; const fl = Math.hypot(fx, fz); if (fl < 0.02) continue; fx /= fl; fz /= fl;      // (the way the face looks, level: from its head's bone to its middle. Proved against the line across its two irises, 2 degrees apart)
         let vx = U.p.value.x - _flC.x, vz = U.p.value.z - _flC.z; const vl = Math.hypot(vx, vz); if (vl < 0.05) continue; vx /= vl; vz /= vl;
@@ -12356,8 +12462,8 @@
        that stays where it is, a planted toe goes back at the pace the body would go forward; the ankle, which the cast's own measure reads, rolls forward over the toe and reads
        slow: 1.20 for 1.35). Her Casual_Walk was never measured at all (the cast measures only takes named Walking) and was played as if it went 1.1 m a second: it goes 0.69,
        so over every metre her feet walked 0.63 and slid the rest. Her stroll where she strolls, her brisker walk where she hurries (over 0.98 m/s) */
-    const PACE55 = { cheryl: { Casual_Walk: 0.69, Walking: 1.35 }, zavier: { Walking: 1.39 } };
-    const VHER = 0.92;                                             // (m/s: her walk everywhere in the films; the tired stroll of the opening and the lobby is slower still, 0.82)
+    const PACE55 = { cheryl: { Quick_Walk: 1.41, Walking: 1.35 }, zavier: { Walking: 1.39 } };
+    const VHER = 1.15, VHURRY = 1.75;                              // (m/s. R207, 24 Dec 2026: "she walks slowly. Even during the option when she say lets hurry and leave the room, she still walks slow": it was 0.92 everywhere. An easy indoor walk; and where the story hurries, a hurry. In the opening, with her case behind her, 1.0)
     const paceOf = (P, take) => { const M = P === cast.cheryl ? PACE55.cheryl : P === cast.zavier ? PACE55.zavier : null; return (M && M[take]) || (P.pace && P.pace[take]) || 1.1; };
     function walkP(P, pts, t0, t1, t, ryEnd, ry0, take = TAKES.cheryl.walk, rest = TAKES.cheryl.rest) {
       if (!P) return;
@@ -12528,7 +12634,7 @@
          the ninth floor. At the desk he checks in while she waits behind; then she steps up to the counter, 1.7 m along from him, for her own room; in the lift he stands at the doors,
          she at the back. `walkA`: each on their own way, from their own moment */
       const HER = TAKES.cheryl.talk, walkZ = TAKES.zavier.walk, restZ = TAKES.zavier.rest;
-      const VZ = 1.08, VH = 0.82;                                                  // (his walk a calm one, hers a tired stroll with a case behind her: she falls a little further back all the way)
+      const VZ = 1.08, VH = 1.0;                                                  // (his walk a calm one, hers a tired stroll with a case behind her: she falls a little further back all the way)
       const walkA = (P, way, t0, v, t, ry0, ryE) => { if (P === cast.zavier) walkP(P, way, t0, t0 + walkSecs(way, v), t, ryE, ry0, walkZ, restZ); else walkP(P, way, t0, t0 + walkSecs(way, v), t, ryE, ry0); };
       const ZO = [[LOB.x + 0.40, PO + 3.1], [LOB.x + 0.30, PO + 1.0], [LOB.x + 0.28, PO - 1.8]], HO = [[LOB.x - 1.15, PO + 3.75], [LOB.x - 0.35, PO + 1.4], [LOB.x - 0.25, PO - 1.8]], zo0 = T.out + 0.7, ho0 = T.out + 1.9;
       const DSK = { z: [HER_DESK.x + 0.02, LOB.z - 2.62], w: [LOB.x - 2.05, LOB.z - 3.75], h: [HER_DESK.x, LOB.z - 4.32] }, CASEW = [DSK.w[0] + 0.46, DSK.w[1] - 0.34];
@@ -13352,7 +13458,7 @@
           leaves(T.ch55a2 + 1.5, shut0); shuts(shut0, shut1); alone(shut1, T.link - 0.05); }
       } else if (isB) {
         two6(0, T.zv55b0 + 1.9); toHim(T.zv55b0 + 1.9, T.ch55b1 - 0.15, 1); toHer(T.ch55b1 - 0.15, T.ch55b1 + 1.75);
-        her0 = T.ch55b1 + 1.2; shot(T.ch55b1 + 1.75, T.ch55b2 - 0.35, 'goes', E6(6.42, 1.42, 1.25), E6(3.0, 1.12, 2.5), [58, 43], E6(6.34, 1.42, 1.28), E6(3.0, 1.12, 2.5), [57, 42], { focus: false });
+        her0 = T.ch55b1 + 0.9; shot(T.ch55b1 + 1.75, T.ch55b2 - 0.35, 'goes', E6(6.42, 1.42, 1.25), E6(3.0, 1.12, 2.5), [58, 43], E6(6.34, 1.42, 1.28), E6(3.0, 1.12, 2.5), [57, 42], { focus: false });
         /* at the door: he has stopped. His face, and her behind him, calling */
         /* (build 158, measured in the lab: from this lens his head, 1.41 m off, stands 8.5 degrees to one side of a phone's aim and hers, 2.37 m off at the door's sill, 5.2 to the
            other; with each head's own half-width they span 20 degrees, and a phone's picture at 43 was 20.6 wide in all, its aim off their middle: his face stood against its right
@@ -13362,7 +13468,7 @@
         /* (R115 and tools/filmcheck: he walked 0.55 s behind her and stopped 0.26 m from where she stood by the wardrobe, 18 cm from its doors. She goes on to the door's sill and
            turns there (from the nook beside the door, once it has opened: tools/filmcheck's door test caught her in the leaf's swing when she went straight to the sill); he sets off 2 s
            after her and stops where he did, a metre from the sill and from the nook) */
-        const HB2 = [[HIM6.x, HIM6.z], ...ZARC6, BSTOP6]; zw = [HB2, her0 + 3.35, null];                   // (R93: at her own pace she is longer about it, and he the longer in setting off)
+        const HB2 = [[HIM6.x, HIM6.z], ...ZARC6, BSTOP6]; zw = [HB2, her0 + 1.95, null];                   // (R93: at her own pace she is longer about it, and he the longer in setting off)
       } else if (k === 'C') {
         two6(0, T.zv55c0 + 2.2); toHim(T.zv55c0 + 2.2, T.ch55c1 - 0.15); toHer(T.ch55c1 - 0.15, T.zv55c1 - 0.15); toHim(T.zv55c1 - 0.15, T.zv55c1 + 2.0, 1); toHer(T.zv55c1 + 2.0, T.link - 0.05, 1);
       } else {
@@ -13632,8 +13738,8 @@
           else if (k === 'D') { if (t < T.out - 0.3) hideF(C); else { const C4 = [[FL9.x + 0.55, dz4], [FL9.x - 0.12, dz4 - 0.7], [FL9.x - 0.24, dz6 + 2.6], [SC.x, SC.z]], c0 = T.out - 0.1; walkP(C, C4, c0, c0 + walkSecs(C4, VHER), t, SCr, -Math.PI / 2); } }      // (R93: his door is opening as the picture comes to the corridor, and she comes out of it)
           /* (she waits in the nook beside the door, on the bathroom's side, clear of the leaf as it opens and a metre from where he stops; then to the sill, calling) */
           else if (isB) { const HBW = [[HB.x, HB.z], [R6.X(4.75), R6.Z(2.75)], [R6.X(1.6), R6.Z(2.70)], ENTRY6.nook], HBX = [ENTRY6.nook, [R6.X(0.42), dz6]];
-            if (t < T.ch55b2 - 0.46) walkP(C, HBW, her0, her0 + walkSecs(HBW, VHER), t, -Math.PI / 2, ryHB);
-            else if (t < T.change + 0.3) walkP(C, HBX, T.ch55b2 - 0.46, T.ch55b2 - 0.46 + walkSecs(HBX, VHER), t, toward({ x: R6.X(0.42), z: dz6 }, OWNZ), -Math.PI / 2);
+            if (t < T.ch55b2 - 0.46) walkP(C, HBW, her0, her0 + walkSecs(HBW, VHURRY), t, -Math.PI / 2, ryHB);
+            else if (t < T.change + 0.3) walkP(C, HBX, T.ch55b2 - 0.46, T.ch55b2 - 0.46 + walkSecs(HBX, VHURRY), t, toward({ x: R6.X(0.42), z: dz6 }, OWNZ), -Math.PI / 2);
             else walkP(C, [[R6.X(0.42), dz6], [SB.x, SB.z]], T.change + 1.6, T.change + 1.6 + walkSecs([[R6.X(0.42), dz6], [SB.x, SB.z]], VHER), t, toward(SB, ZB), toward({ x: R6.X(0.42), z: dz6 }, OWNZ)); }
           else standF(C, HB.x, HB.z, ryHB, t, t >= T.quiet && t < T.ch55c3 - 0.2 ? 'Tremble' : null);
           /* him: where he stands as it takes him; to the glass (B); to her */
@@ -13668,7 +13774,7 @@
         } else if (t < T.after) {
           clerkAt(t);
           if (k === 'C') { standF(C, LCH.h.x, LCH.h.z, toward(LCH.h, LCH.z), t); standF(Z, LCH.z.x, LCH.z.z, toward(LCH.z, LCH.h), t + 1.7); }
-          else if (WL) { const [HL, ZL, w0] = WL, hw = w0 + (ZL ? 2.4 : 1.5); /* (R110, R115: he goes first, she after him and well behind) */ walkP(C, HL, hw, hw + walkSecs(HL, 0.82), t, Math.PI, ryDesk); if (ZL) walkP(Z, ZL, w0, w0 + walkSecs(ZL, 1.08), t, Math.PI, ryDesk, TAKES.zavier.walk, TAKES.zavier.rest); else standF(Z, LX + 0.55, LZ - 1.3, toward({ x: LX + 0.55, z: LZ - 1.3 }, { x: LX - 1.5, z: LBZ }), t + 1.7); }
+          else if (WL) { const [HL, ZL, w0] = WL, hw = w0 + (ZL ? 2.4 : 1.5); /* (R110, R115: he goes first, she after him and well behind) */ walkP(C, HL, hw, hw + walkSecs(HL, 1.0), t, Math.PI, ryDesk); if (ZL) walkP(Z, ZL, w0, w0 + walkSecs(ZL, 1.08), t, Math.PI, ryDesk, TAKES.zavier.walk, TAKES.zavier.rest); else standF(Z, LX + 0.55, LZ - 1.3, toward({ x: LX + 0.55, z: LZ - 1.3 }, { x: LX - 1.5, z: LBZ }), t + 1.7); }
           eyesF('cheryl', LKH, PT, t); eyesF('zavier', LKZ, PT, t);
         } else if (k === 'C') { hideF(Z); F1.eyesOn = null; dozeF(WORLD.LOBCHAIR.at, WORLD.LOBCHAIR.ry, t); clerkAt(t); filmLightSet(AFL55); }
         else if (k === 'D') { hideF(C); hideF(Z); F1.eyesOn = null; }
@@ -14396,12 +14502,12 @@
     let list;
     /* (R96 and R97, 22 Dec 2026: "Overall the dialogues seem too cut and short ... it seems to jump through alot of missing context") each conversation whole, in the order it would be had.
        (M7: the gaps are the staging's: her walk out of the room, his to the door and back with the pipes, his across the room to the glass in B, his out to her: c_yfilm.js endPic)
-       (R93, 23 Dec 2026: each of her walks at her own pace, 0.92 m/s: 2 s more for her way out in A, 1.5 at the door with the pipes, 1.4 to the door in B, 1.5 out and 0.8 up the corridor in D) */
+       (R93, 23 Dec 2026: each of her walks at her own pace, 0.92 m/s then, 1.15 since R207 and a hurry in B, whose gap is 2.4 s shorter for it: 2 s more for her way out in A, 1.5 at the door with the pipes, 1.4 to the door in B, 1.5 out and 0.8 up the corridor in D) */
     if (k === 'A') list = [['zv55a0', 0.3]].concat(P ? [['ch55a9', 0.3], ['zv55a9', 0.35], ['ch55a2', 4.4], ['@door'], [3.7]] : [['ch55a1', 0.3], ['zv55a1', 0.35], ['ch55a2', 6.0]])
       .concat([['zv55a2', 0.9]], P ? [[0.9]] : [], link, [['@out'], [5.0], ['ch55a3', 0.35], ['zv55a3', 0.35], ['ch55a4', 0.25], ['ch55a10', 0.4], ['zv55a7', 0.45], ['zv55a4', 0.35],
                                           ['ch55a11', 0.3], ['zv55a8', 0.9], ['@lobby'], [1.0], ['ck55a1', 0.35]],
               X ? [['ck55a2', 0.3]] : [], [['ch55a5', 1.0], ['@after'], [7.2], ['ch55a6', 0.5], ['zv55a5', 0.6], ['ch55a7', 0.5], ['zv55a6', 2.2], ['@black']]);
-    else if (k === 'B') list = [['zv55b0', 0.25], ['ch55b1', 6.0], ['ch55b2', 0.7]].concat(link, [['@out'], [3.6], ['ch55b4', 0.35], ['zv55b1', 0.35], ['ch55b5', 0.4], ['zv55b2', 0.5], ['ch55b7', 0.35], ['zv55b4', 1.0],
+    else if (k === 'B') list = [['zv55b0', 0.25], ['ch55b1', 3.6], ['ch55b2', 0.7]].concat(link, [['@out'], [3.6], ['ch55b4', 0.35], ['zv55b1', 0.35], ['ch55b5', 0.4], ['zv55b2', 0.5], ['ch55b7', 0.35], ['zv55b4', 1.0],
                                           ['@lobby'], [1.0], ['ck55b1', 0.35]],
               X ? [['ck55b2', 0.3]] : [], [[4.6], ['@after'], [6.2], ['zv55b3', 1.2], ['ch55b6', 2.0], ['@black']]);
     /* (C: R37, 21 Dec 2026: the two of them in the lobby with the night clerk till the morning, never in his room) */

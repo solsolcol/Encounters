@@ -100,5 +100,11 @@
   "key": "p55clerksk",
   "file": "p55clerksk.webp",
   "note": "the night clerk's skin (R180): the lines his or her face has when its muscles work, as numbers (how the skin leans, how deep it lies), drawn from the head's own landmarks by masters/v34.0/faces/surface/skinsheet.py (people/skins.sh)"
+ },
+ {
+  "group": "people",
+  "key": "p55sky",
+  "file": "p55sky.glb",
+  "note": "everybody's own soft shade: at each point of the six bodies how open the air over it is and which way (four small numbers a point, beside the shipped files, which stay byte for byte as they are), traced once by masters/v34.0/light/make.sh; laid on their geometry by b_worldz_people.js"
  }
 ]

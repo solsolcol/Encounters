@@ -2817,7 +2817,9 @@ function pressOff() { press.k = press.to = 0; press.beat = 0; press.last = 0; pr
    an S-curve's share), the colour pulled into its shadows and highlights (`shadow`, `high`: [r, g, b] about 1), `sat`, a soft
    glow round whatever shines (`glow` its strength, `knee` the brightness it starts from, read from the frame's own mip chain at
    a size fixed to the screen's height, so a phone and a desktop glow alike), fine moving grain (`grain`), a soft dark edge
-   (`vignette`) and the colour split at the edges (`split`, CSS pixels at the corners). `kit.grade(o, { secs })` eases any of
+   (`vignette`) and the colour split at the edges (`split`, CSS pixels at the corners); and (24 Dec 2026, R198: "bring everything up to until dawn's standard") the FOOT of the curve lifted (`foot`): what is nearly black is brought up,
+   the darker the more, by a share of itself (so true black stays black, and it is never a grey veil laid over the picture) and with a little less colour in it, so a dark door behind somebody is still a door; 0, the default, is the
+   curve as it was, bit for bit. `kit.grade(o, { secs })` eases any of
    them from play or a film (a moment's own colour: warm rooms, a cold mirror, the white of the connection); `kit.grade(null,
    { secs })` eases back to the declaration; kitReset puts the declaration back at once. HOW IT IS DRAWN, and what it costs:
    one copy of the drawn frame into a texture whose smaller levels the chip makes from it (generateMipmap: three of them are the
@@ -2826,9 +2828,9 @@ function pressOff() { press.k = press.to = 0; press.beat = 0; press.last = 0; pr
    copied or drawn: every chapter that does not declare it, bit for bit as before (the fixture: gradeAbsent). In a film's
    letterbox only the band is graded (the scissor stands); the title screen and the cards cover the world and are never
    graded. A browser whose drawing buffer cannot be copied turns it off for the session (one getError on the first copy). */
-const GRADE_NUM = ['black', 'contrast', 'sat', 'glow', 'knee', 'grain', 'vignette', 'split'];
+const GRADE_NUM = ['black', 'contrast', 'sat', 'glow', 'knee', 'grain', 'vignette', 'split', 'foot'];
 const GRADE_VEC = ['shadow', 'high'];
-const GRADE_NONE = { black: 0, contrast: 0, sat: 1, glow: 0, knee: 0.7, grain: 0, vignette: 0, split: 0, shadow: [1, 1, 1], high: [1, 1, 1] };
+const GRADE_NONE = { black: 0, contrast: 0, sat: 1, glow: 0, knee: 0.7, grain: 0, vignette: 0, split: 0, foot: 0, shadow: [1, 1, 1], high: [1, 1, 1] };
 /* v33.0 · THE HUNDRED-AND-SEVENTH SEAM, a stage's `preroll()`: A FILM'S SHOTS DRAWN ONCE UNDER THE CURTAIN (R109 of episode 5 chapter 5, 22 Dec 2026: "There are still so many
    problems with the opening cutscene, and the pause and stutter is still there", on his Samsung phone, at one moment of the opening, the fourth time he had said it; before it R40,
    R66 and R77, each answered by something measured here and mended: programs made on screen, a body's skin read by the processor in the middle of a shot). What was left no count
@@ -2921,11 +2923,11 @@ function gradeOf(o, base) {
   for (const k of GRADE_VEC) g[k] = o && Array.isArray(o[k]) && o[k].length === 3 ? o[k].map(v => Math.max(0, Math.min(2, +v || 0))) : base[k].slice();
   g.black = Math.max(0, Math.min(0.5, g.black)); g.contrast = Math.max(0, Math.min(1, g.contrast)); g.sat = Math.max(0, Math.min(2, g.sat));
   g.glow = Math.max(0, Math.min(3, g.glow)); g.knee = Math.max(0, Math.min(0.98, g.knee)); g.grain = Math.max(0, Math.min(0.3, g.grain));
-  g.vignette = Math.max(0, Math.min(1, g.vignette)); g.split = Math.max(0, Math.min(12, g.split));
+  g.vignette = Math.max(0, Math.min(1, g.vignette)); g.split = Math.max(0, Math.min(12, g.split)); g.foot = Math.max(0, Math.min(4, g.foot));
   return g;
 }
 const GRADE_FRAG = `
-uniform sampler2D map; uniform vec2 res; uniform vec4 box; uniform float black; uniform float contrast; uniform float sat;
+uniform sampler2D map; uniform vec2 res; uniform vec4 box; uniform float black; uniform float foot; uniform float contrast; uniform float sat;
 uniform float glow; uniform float knee; uniform float grain; uniform float vig; uniform float split; uniform float lod; uniform float seed;
 uniform vec3 shadowC; uniform vec3 highC;
 uniform sampler2D depthTex; uniform float focusOn; uniform float fDist; uniform float fRange; uniform float fBlur; uniform float cNear; uniform float cFar;
@@ -2977,6 +2979,7 @@ void main() {
   }
   col = max(col - black, 0.0) / (1.0 - black);
   col = clamp(col, 0.0, 1.0);
+  if (foot > 0.0) { float e = exp(-dot(col, vec3(0.2126, 0.7152, 0.0722)) * 11.0); col = clamp(col * (1.0 + foot * e), 0.0, 1.0); col = mix(col, vec3(dot(col, vec3(0.2126, 0.7152, 0.0722))), 0.3 * min(foot, 1.0) * e); }
   col = mix(col, col * col * (3.0 - 2.0 * col), contrast);
   float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
   col *= mix(shadowC, highC, smoothstep(0.0, 0.85, lum));
@@ -2993,7 +2996,7 @@ function gradeBuild() {
   const mat = new THREE.ShaderMaterial({
     uniforms: { map: { value: null }, res: { value: new THREE.Vector2(1, 1) }, box: { value: new THREE.Vector4(0, 0, 1, 1) },
                 black: { value: 0 }, contrast: { value: 0 }, sat: { value: 1 }, glow: { value: 0 }, knee: { value: 0.7 }, grain: { value: 0 },
-                vig: { value: 0 }, split: { value: 0 }, lod: { value: 3 }, seed: { value: 0 },
+                vig: { value: 0 }, split: { value: 0 }, foot: { value: 0 }, lod: { value: 3 }, seed: { value: 0 },
                 shadowC: { value: new THREE.Vector3(1, 1, 1) }, highC: { value: new THREE.Vector3(1, 1, 1) },
                 depthTex: { value: null }, focusOn: { value: 0 }, fDist: { value: 2 }, fRange: { value: 0.4 }, fBlur: { value: 3 },
                 cNear: { value: 0.08 }, cFar: { value: 160 } },
@@ -3217,7 +3220,7 @@ function gradePass(band) {
     if (band && letterbox) { renderer.getSize(_grs); const sy = h / Math.max(1, _grs.y); y0 = letterbox.y * sy; y1 = Math.min(h, (letterbox.y + letterbox.h) * sy); }
     U.map.value = grade.tex; U.res.value.set(w, h); U.box.value.set(0, y0, w, y1);
     U.black.value = G.black; U.contrast.value = G.contrast; U.sat.value = G.sat; U.glow.value = G.glow; U.knee.value = G.knee;
-    U.grain.value = G.grain; U.vig.value = G.vignette; U.split.value = G.split * pr;
+    U.grain.value = G.grain; U.vig.value = G.vignette; U.split.value = G.split * pr; U.foot.value = G.foot;
     U.lod.value = Math.max(1, Math.log2(Math.max(2, y1 - y0) / 90));
     U.seed.value = (grade.seed = (grade.seed + 37.31) % 1000);
     U.shadowC.value.set(G.shadow[0], G.shadow[1], G.shadow[2]); U.highC.value.set(G.high[0], G.high[1], G.high[2]);
