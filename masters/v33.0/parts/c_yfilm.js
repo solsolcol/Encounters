@@ -300,8 +300,8 @@
     }
     function cabSeat(P, nm, t, look, reach, take, up) {
       if (!P) return; const K = WORLD.CAB, q = K.seats[nm]; P.carried = true; seatLiftOff(P); const w = WORLD.cabWorld(q), ry = Math.PI / 2 - K.th;
-      P.hidden = false; put(P, w.x, w.z, ry, w.y); if (q[3]) { P.group.rotation.order = 'YXZ'; P.group.rotation.x = -q[3]; }      // (a seat's fourth number: its sitter tipped back about his own left-to-right line, R155)
-      if (nm === 'driver') drvFit(P, K.drvFit); if (nm === 'zavier') P.sliftTo = K.zavArms;      // (R235: his arms in this seat; the seat's alone, as cabSeat is the only one that sits him)
+      P.hidden = false; put(P, w.x, w.z, ry, w.y); if (q[3]) { P.group.rotation.order = 'YXZ'; P.group.rotation.x = -q[3]; P.tipped = true; }      // (a seat's fourth number: its sitter tipped back about his own left-to-right line, R155)
+      if (nm === 'driver') drvFit(P, K.drvFit); if (nm === 'zavier') P.sliftTo = K.zavArms; if (nm === 'cheryl') P.sliftTo = K.herArms;      // (R235: his arms in this seat; the seat's alone, as cabSeat is the only one that sits him)
       if (P.ready) P.group.visible = true; if (P.acts && P.acts[take]) pose(P, take, t, true); else takeOf(P, take);
       P.group.updateWorldMatrix(true, true); seatLiftAt(P, take, t); if (look) lookNow(P, look, 1, reach, 0); headUp(P, up || 0, up ? [0.012 * Math.sin(t * 0.83 + q[0] * 9), 0.008 * Math.sin(t * 0.97 + q[0] * 5), 0.012 * Math.sin(t * 1.13 + q[0] * 7)] : null);      // (R79: "cheryl head was vibrating in the car": a nod at 1.4 a second stood here for the road's shake)
     }
@@ -340,7 +340,7 @@
        apart, so the shots that look at her stand behind her chair: her bowed head and hair, never her face or her hands
        (R17) */
     function dozeF(C, ry, t) {
-      const df = SEAT55.dozeDf, P = cast.cheryl; if (P) P.faceDoze = true;            // (R69: her eyes shut, c_zface.js)
+      const df = SEAT55.dozeDf, P = cast.cheryl; if (P) { P.faceDoze = true; P.sliftTo = WORLD.CAB.herLap; }            // (R69: her eyes shut, c_zface.js; her hands on her lap, b_world.js)
       standF(P, C[0] + Math.sin(ry) * df, C[2] + Math.cos(ry) * df, ry, dozeT(t), TAKES.cheryl.doze, SEAT55.dozeDy);
       const L = SEAT55.dozeLook;
       if (L && P && P.ready && P.head) { P.group.updateWorldMatrix(true, true); P.head.getWorldPosition(_seV);
@@ -661,6 +661,7 @@
         root: (() => { const h = B.find(b => /hips$/i.test(b.name)), r = h && h.parent && h.parent.parent; return r && r !== P.group ? r : null; })(), rS: new THREE.Vector3(), rD: new THREE.Vector3(), rO: new THREE.Vector3() };
     }
     function blendBack(P) {
+      if (P && P.tipped) { P.tipped = false; P.group.rotation.x = 0; }      // (whoever a seat leaned back stands upright the moment the seat no longer holds them: every frame of a film and of play begins here)
       if (P) P.gl55 = P.hold55 = null;      // (a look back, her hands at the door: a film asks for them on every frame it wants them)
       if (P && P.trunk) FC55.bodyBack(P);      // (the body of a line's own moment, src/faces/body.mjs: laid last of all with the face, so off before anything else)
       const E = P && P.eb; if (!E || !E.on) { feetBack(P); return; } lookBack(P);

@@ -4105,12 +4105,19 @@
          eight fitting rounds had left 15 degrees of turn on a foot) and read back through this code at seven moments of the ride (b167/drvcheck.js). What is left, said plainly: the
          seat's foam where he sits in it (his buttocks and the backs of his thighs 4.5 cm into the cushion, his left thigh 2.5 cm into its side bolster, his lower back 2 to 2.7 cm
          into the seat back: as a body presses a seat, hidden by himself); nothing hard is touched (the wheel, the door, the console, the floor, the roof) */
-      seats: { cheryl: [-0.39, 0.129, 0.978], zavier: [0.39, 0.010, 0.907], driver: [0.42, 0.06, -0.39, 14 * Math.PI / 180] },
+      /* (24 Dec 2026: THE TWO OF THEM LEAN BACK IN THEIR SEATS, 8 degrees, as people do after a flight. The judge: "she sits bolt upright, off the seat back", "he sits to attention, chest out". Their takes hold a back 6 degrees back (his) and 2 forward (hers); a taxi's seat back leans twenty-odd. Each is tipped about the hips' own
+         line and moved toward the front by as much as their head would have gone back, so every face stands where the taxi's shots were made for it) */
+      seats: { cheryl: [-0.39, 0.1395, 0.8277, 8 * Math.PI / 180], zavier: [0.39, 0.0216, 0.7414, 8 * Math.PI / 180], driver: [0.42, 0.06, -0.39, 14 * Math.PI / 180] },
       /* (R235, 24 Dec 2026: "Look at how strange zavier's body pose is in the taxi", both his elbows ringed) HE SITS AS A MAN SITS IN THE BACK OF A CAR. The lift that keeps a seated body's hands on its legs (c_yfilm.js seatLift) had
          read the hem of his cardigan on his lap as his leg, and raised both his elbows by its very limit, 16 cm: his upper arms stood 60 degrees up from hanging, the elbows 11 and 13 cm out from his shoulders, the cardigan's
          hem floating in the hoop between. Now his arms have places of their own, as the driver's have: each wrist over its own thigh, the left further to the knee than the right, no two alike; each elbow by his side (5 and 3 cm
          out). Found in the lab on the film's own frames at 27.5 and 38.6 s: his palms on his jeans (0 to 5 mm clear), his sleeves pressed 1.2 to 1.5 cm into them as a sleeve lies, both clear of his own sides */
       zavArms: { Left: { at: [-0.015, 0.150, -0.142], pole: [0.90, 0.6, -0.75] }, Right: { at: [0.015, 0.130, -0.140], pole: [-0.90, 0.6, -0.75] } },      // (R237: found again for his open shoulders and his straight back, tools/shoulders.mjs: higher and further from his knees, his hands lie on the middle of his thighs, both elbows bent 35 to 48 degrees, by his sides)
+      /* HER ARMS IN THE TAXI, AND ASLEEP IN HER CHAIR (24 Dec 2026, a judge asked for the first time what a real person would not do: "she sits bolt upright ... elbows spread as if holding a steering wheel"). The same rule that had raised his: it read the hem of her shirt on her lap as her leg. Measured on her posed skin: her hands
+         hung 5 and 6 cm over her thighs, her elbows 12 cm outside her shoulders (28 and 30 degrees; a person at rest 10 to 20); asleep, 9 and 10 cm over them. Each hand on its own thigh now, the right further to the knee than the left, 0.1 to 0.6 cm off her trousers the whole ride, her elbows 9 to 17 degrees out. (In her thigh's own
+         frame, which is in centimetres on her rig) */
+      herArms: { Left: { at: [-3.0, 17.6, -10.3], pole: [0.50, 0.30, -0.55] }, Right: { at: [3.6, 19.2, -11.2], pole: [-0.50, 0.30, -0.55] } },
+      herLap: { Left: { at: [-3.2, 15.4, -16.0], pole: [0.48, 0.30, -0.45] }, Right: { at: [3.4, 16.8, -13.6], pole: [-0.48, 0.30, -0.45] } },
       drvFit: { legs: { Left: { ank: [0.0894, 0.1771, 0.4976], pole: [0.1785, 0.986, 0.1713], footQ: [0.88086, 0.18022, 0.07788, 0.43075] }, Right: { ank: [-0.0606, 0.1768, 0.4975], pole: [-0.2534, 0.9813, 0.1691], footQ: [-0.83315, 0.27829, 0.07671, -0.47174] } },
                 arms: { Left: { at: [0.0372, 0.0125, -0.1856], pole: [0.2691, 0.5122, -0.1506] }, Right: { at: [-0.1099, 0.0341, -0.1746], pole: [-0.2259, 0.5112, -0.1508] } } },
       g: { amb: 2.0, side: 1.15, lamp: 0.28, dash: 1.0, meter: 0.45, phone: 0.72 } };
