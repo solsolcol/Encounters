@@ -1871,7 +1871,7 @@ never the chapter file. Each has a tracker, read first, and a plan whose section
 
 THE FINALE NOW: the night played as a horror drama (choices with a moth, quick moments, DON'T MOVE, ANSWER IT, glimpses); its people lit by the place they stand in, acted by a real performer's
 recorded face and body on every line, walking evenly, shot with an operator's hand; the bridge into Season 2 after the season's last card.
-   LIVE NOW: build 184, deploy `6b2d6362d9d14358c905cee8`, 897 files identical; snapshot /home/user/e55-s184a; chapter sha1 4b7d833caab9; from 3ed25e2f (24 Dec 2026, 18:25 UTC).
+   LIVE NOW: build 185, deploy `6b2d65581bef55b822379ed1`, 897 files identical; snapshot /home/user/e55-s185b; chapter sha1 9e407cd8d6ab; from 3670681a (24 Dec 2026, 18:33 UTC).
    STILL OWED: his word on the opening's stutter (R109: his phone, or its ?diag). SEASON 2: "Not yet", his tap of 24 Dec 2026 (R183): never raised again until he does (its plan: docs/V34.0-SEASON2-PLAN.md).
    HIS ASKS, EACH WITH ITS STATE: docs/V33.0-E5C5-ASKS.md and his page https://claude.ai/artifact/GvGJDFm1WfqdpoXTfJuq9e, both written by masters/v33.0/asks/asks.py (a new message is a row there: tools/rec.py).
 

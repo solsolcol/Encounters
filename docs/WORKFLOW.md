@@ -49,6 +49,8 @@ CLAUDE.md's first section is the one-screen law. This is the manual behind it: e
 
 **When one hands in**: section 6. A finished agent is told what became of its piece only if it must go on.
 
+**An agent stops at 200 turns** with a half-sentence for a report: it is not finished. Send it one message with what is left, numbered, and it goes on where it stood.
+
 **What went wrong with agents**: two put their long jobs outside the queue and choked the machine for everybody; one ran a tool of the main tree and overwrote its record; one fixed a thing three hours old while the main tree had moved on (anchors, not line numbers, saved it); two found the same fault. So: own copies, the queue, anchors, pieces that do not overlap.
 
 ---
@@ -67,11 +69,13 @@ CLAUDE.md's first section is the one-screen law. This is the manual behind it: e
 **Work goes through the queue** (`tools/gpu/queue.sh`, six lanes): write `/root/jobs/<NN>-<name>.sh`, the lowest number first; its words are in `/root/done/<name>.log`, starts and ends in `/root/runner.log`. A release goes first (`/root/release.on`). Every lane but the first waits while 16 browser pages live. Jobs numbered 50 and over want quiet (real taps, a picture against its own noise) and go two at a time. Jobs are two or three minutes; a long sweep is cut into many.
 
 **What we learned of it, measured:**
-- `nproc` says 4 and lies: about **18 cores** work at full speed (16 processes together ran at 16 times one). Its memory is 900 GB. Count browser PAGES, not lanes: 45 pages at once made everybody ten times slower.
+- `nproc` says 4 and lies: about **18 cores** work at full speed (16 processes together ran at 16 times one). Its memory is 900 GB. Count browser PAGES, not lanes (the check is quickest at PAGES=8): 45 pages at once made everybody ten times slower.
 - It is a sandbox (gVisor): its inner network is very slow (5 MB through localhost took 550 ms). Hand big things over by files in memory (`/dev/shm`), never by fetch.
 - A command through the connector is cut at 60 to 90 seconds: long work is started detached (`setsid nohup ... &`) and looked at.
-- A `pkill -f` whose pattern stands in my own command kills my own shell: write the script in one call, run it in the next.
-- About one stepped picture in ten there misses ONE thing (a face, a carpet), never in live play: a single missing thing in one picture is looked at again before it is believed.
+- A `pkill -f` or a `ps | grep` whose words stand in my own command finds my own shell (it killed two of mine, and started a second watcher): a long worker writes its number into a file (`/root/watch.pid`) and refuses to start twice.
+- A picture that misses ONE thing (a face, a carpet) was the card's OpenGL driver, 1 or 2 in 100, never the game: Vulkan since 18:19 UTC of 24 Dec 2026 (env.sh). Films older than that carry such blinks: do not mend the game for them.
+- MORE CORES AND MEMORY are chosen when RENTING (`gpu_rent` cpu, memory_gib), never on a machine that runs (his R229). Memory: 30 of 902 GB used, no need. Cores: it reserves 4 and lends 16 more for nothing; 10 to 17 of the 20 were busy with six lanes while the card stood at 22 to 38 %, so cores are what runs out first. Extra reserved cores are paid by the hour at a price only Higgsfield's own picker shows.
+- Its home folder is a network disk: what is read and written all the time (a browser's profile, its store of drawing programs, builds) belongs in `/root` or `/dev/shm`.
 - Pictures drawn in software (no `REAL_GPU=1 GPU_ARGS=...`) take seconds each and block everybody.
 
 **Files there and home.** Code goes by git (push, pull). Everything else by `media_upload` addresses: ask six at once (`r1.tar` to `r6.tar`), then `python3 -I tools/gpu/slots.py <the six ids>` hands them to the machine by one short command (r2 to r6). Each address takes one upload (`If-None-Match: *`). A file sent that way is open to anyone with its link: nothing private, no photograph of anybody, nothing of Zavier's reference, no key.
@@ -89,13 +93,15 @@ CLAUDE.md's first section is the one-screen law. This is the manual behind it: e
 | a question to the running game | `node tools/gpu/ask.mjs <file.js>` (examples in tools/gpu/q) | seconds after the page opens |
 | strips and pairs from films | `row.py`, `pairs.py` (section 7) | |
 
-**The browser.** Playwright's own Chromium in the NEW headless mode on ANGLE's EGL (`--headless=new --use-gl=angle --use-angle=gl-egl --ignore-gpu-blocklist --enable-gpu`) is the fastest thing that really draws this game: tried against headless-shell, plain Chromium over CDP, other drivers and the lean browsers of GitHub (docs/research/V34.0-GPU-TOOLS.md when it lands). Lightpanda and its kind have no WebGL at all: they cannot open the game. The gains came from what was taken OUT of the page, not from another browser: no picture sent back through the driver, no texture decoded for a check that reads numbers, no call that waits on the graphics process. `nvidia-smi` must show the work, or it is being drawn in software.
+**The browser** (his R221 to R223 and R227: "what kind of chromium or playwright or tools are you using ... Can it be even better?"). Google's own Chrome for Testing in the new headless mode, driven by Playwright, drawing on the card through ANGLE's VULKAN path. Its switches stand in ONE file, `tools/gpu/env.sh`, which every script and the queue read; change them there and nowhere else. Why these and no other, measured on 24 Dec 2026 (docs/research/V34.0-GPU-TOOLS.md): the lean browsers of GitHub (Lightpanda, Obscura, Moli) have no 3D at all, by their own word; the lean Chromes (headless shell, sparticuz) draw this game no faster; the card's OpenGL path leaves a whole wall or a face out of 1 or 2 pictures of every 100 without a word, Vulkan none in 1,060. What made filming 4 to 5 times faster was how a picture LEAVES the browser (raw, through memory, packed by the card's own video encoder), and what is still slow is OPENING a page, not drawing it.
 
 **Where time hides** (each was found by measuring, never by guessing): the build made 188,000 searches in python (49 s, now 1 s: one table read once); the deploy asked the live site 895 questions one after another (90 s, now 3) and laid the files one by one inside Netlify (290 s in all, now 75); the finale searched 31 bodies at every loading for a fault that is not there (8.8 s of work, now 0.26). When something is slow: time its parts first, then mend the largest.
 
 ---
 
 ## 6. From an agent's folder to the live site
+
+**THE CONVEYOR (R228): a push is a build.** `tools/gpu/watch.sh` runs on the rented machine (up.sh starts it): a push that brings a new `BUILD` number in build.py is built, checked, sent home to the next free address, then filmed (tools/gpu/films.txt) and the films sent to the address after it. `tools/conveyor.py <fresh deploy address> <the addresses' links in order>` runs at home under the Monitor tool and puts each build live as it lands (LIVE, REFUSED, FILMS: one line each). So steps 6 and 7 below are one act: raise BUILD, commit, push. Its price: two addresses a build (`slots.py`), and a fresh deploy address every 27 minutes. A build that takes something away on purpose says so in its commit, a line `Gone, meant: a, b`. The working tree may go on to the next build at once: the gate reads the build's own commit.
 
 1. **Read the patch, every line, what it removes too.** `git apply --check` first. A thing I do not understand is asked, not merged.
 2. **A second reader** (the fork H-REVIEW) reads every patch against its neighbours: who else writes this bone, this number, this file; seeks, cuts, skips, replays, Continue; a file that never lands; a lost graphics context; phones' limits; other chapters.

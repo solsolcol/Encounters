@@ -63,7 +63,7 @@ def _gate():
     import subprocess
     try: J = json.load(open(_lj))
     except Exception: return 'tools/live.json does not say which commit is live: write {"ref": "<commit>"} there'
-    g = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--gone=')), ''); r = subprocess.run([sys.executable, '-I', os.path.join(os.path.dirname(_lj), 'mergegate.py'), J['ref']] + (['--gone', g] if g else []) + ['--built', DIST], capture_output=True, text=True); print('\n'.join('  ' + l for l in r.stdout.split('\n') if 'STOP' in l or 'GATE' in l or 'GONE' in l), flush=True)
+    g = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--gone=')), ''); r = subprocess.run([sys.executable, '-I', os.path.join(os.path.dirname(_lj), 'mergegate.py'), J['ref']] + (['--gone', g] if g else []) + next((['--to', a.split('=', 1)[1]] for a in sys.argv if a.startswith('--ref=')), []) + ['--built', DIST], capture_output=True, text=True); print('\n'.join('  ' + l for l in r.stdout.split('\n') if 'STOP' in l or 'GATE' in l or 'GONE' in l), flush=True)
     return None if r.returncode == 0 else 'the merge gate found something gone since build ' + str(J.get('build')) + ' (python3 -I tools/mergegate.py ' + J['ref'] + '): put it back, or name it with --gone='
 _mg = _gate()
 if _mg: print('NOT SENT: ' + _mg, flush=True); sys.exit(4)

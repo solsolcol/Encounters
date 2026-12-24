@@ -9,6 +9,8 @@
 // stage starts itself are not cues, so a stretch held only by the room reads as bare here: read the film's bed before
 // calling a stretch silent (musiccensus.mjs has the same note).
 //   CH=e4c2 [GAP=1.5] [MUSIC=x2open,...] [OUT=cues.json] node tools/probes/voicescan.mjs     (exit 1 on any overlap)
+// (v34.0) FEET=<the file tools/filmcheck/walks.mjs wrote> lays in the one kind of sound a film's people start themselves and that probe can read: every step of
+// theirs that is heard (episode 5 chapter 5's, sounded by the foot as it lands: c_yfilm.js footFall), as cues of its film.
 // (v26.0) OUT=<file.json> also writes what was walked: per film its length, every cue (at, kind, vol) in time order and
 // every fade. It is the list of what SHOULD sound, which a browser probe then holds against what did (e4c3sound.mjs).
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -53,6 +55,7 @@ for (const [k, fn] of Object.entries(ch.films || {})) if (typeof fn === 'functio
 const fmt = x => x.toFixed(2);
 let fails = 0;
 const dump = {};
+const FEET = process.env.FEET ? (j => j.films || j)(JSON.parse(readFileSync(process.env.FEET, 'utf8'))) : {}, feetOf = label => (FEET[label === 'opening film' ? 'open' : label.replace(/^film /, '').replace(/^ending /, 'end')] || {}).H || [];
 for (const [label, fn] of list) {
   const tracks = [], cues = [], fades = [];
   const T = (t0, t1) => { tracks.push(Math.max(+t0 || 0, (t1 === undefined ? +t0 : +t1) || 0)); };
@@ -70,14 +73,14 @@ for (const [label, fn] of list) {
   for (const k of ['THREE', 'SHRINE', 'stage', 'camera', 'yaw', 'pitch', 'ghost', 'ghostLight', 'kit', 'handsRoot', 'armR', 'armL',
                    'rightHandModel', 'prayerArmL', 'PRAYER_R', 'PRAYER_L']) api[k] = anyProxy();
   try { fn(anyProxy(), anyProxy(), api); } catch (e) { console.log(label, 'could not be walked:', e.message); continue; }
-  const dur = Math.max(1, ...tracks);
+  const dur = Math.max(1, ...tracks); for (const h of feetOf(label)) if (h[4]) cues.push({ at: h[0], kind: h[4], vol: h[5], foot: true });
   dump[label] = { dur, cues: cues.slice().sort((a, b) => a.at - b.at), fades };
   const span = q => {
     const f = fades.filter(x => x.kind === q.kind && x.t0 >= q.at - 1e-6).sort((a, b) => a.t0 - b.t0)[0];
     return { kind: q.kind, a: q.at, b: Math.min(dur, q.at + lenOf(q.kind), f ? f.t1 : Infinity) };
   };
   const voices = cues.filter(q => isVoice(q.kind)).map(span).sort((x, y) => x.a - y.a);
-  const others = cues.filter(q => !isVoice(q.kind)).map(span);
+  const others = cues.filter(q => !isVoice(q.kind) && !q.foot).map(span), steps = cues.filter(q => q.foot).map(span);
   console.log(`\n${label}: ${fmt(dur)} s, ${voices.length} voices`);
   /* one voice at a time */
   for (let i = 1; i < voices.length; i++) {
@@ -90,6 +93,7 @@ for (const [label, fn] of list) {
   if (dur - at >= GAP) gaps.push([at, dur]);
   for (const [a, b] of gaps) {
     const held = others.filter(o => o.a < b && o.b > a).map(o => `${o.kind}${MUSIC.has(o.kind) ? '(music)' : ''} ${fmt(Math.max(a, o.a))}–${fmt(Math.min(b, o.b))}`);
+    const st = steps.filter(o => o.a < b && o.b > a); if (st.length) held.push(`${st.length} step${st.length > 1 ? 's' : ''} ${fmt(Math.max(a, st[0].a))}–${fmt(Math.min(b, st[st.length - 1].b))}`);
     console.log(`  no voice ${fmt(a).padStart(6)} → ${fmt(b).padStart(6)} (${fmt(b - a)} s): ${held.length ? held.join(', ') : 'NO CUE (the beds only)'}`);
   }
 }

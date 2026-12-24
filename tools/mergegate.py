@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
 """mergegate.py · WHAT THE GAME HAD AGAINST WHAT IT HAS (R218, 24 Dec 2026: "With the heavy parallel work, it becomes even more important to check for clashes, regression, bugs, code review, merge problems"; that hour a
 list-making step had dropped five rooms' light from the build with not a word). Run after every merge, before its build is sent.
-    python3 -I tools/mergegate.py <git ref of the last build that went live> [--chapters e5c5] [--gone name,name] [--dist <new build> <live build>]
+    python3 -I tools/mergegate.py <git ref of the last build that went live> [--chapters e5c5] [--gone name,name] [--to <the git ref the build was made from>] [--dist <new build> <live build>]
 Reads both trees from their own lists: the asset table, every chapter's asset list, the sounds, the voice lines, the words, the engine's verbs, the page's elements, every function and every named moment of the chapter; every other chapter byte for byte;
-every shipped file. Anything GONE stops it (exit 1) unless named in --gone; what is new or changed is listed to be read."""
+every shipped file. Without --to the new side is the working tree; a build is always judged by --to, its own commit (the tree here has gone on to the next one: build 185 was refused for 186's work). Anything GONE stops it (exit 1) unless named in --gone; what is new or changed is listed to be read."""
 import re, subprocess, sys, os, hashlib, json
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); A = sys.argv[1:]; ref = A[0]; opt = lambda k, d='': A[A.index(k) + 1] if k in A else d; okch = set(opt('--chapters', 'e5c5').split(',')); named = set(x for x in opt('--gone').split(',') if x); bad = 0
 def old(p):
     r = subprocess.run(['git', '-C', R, 'show', f'{ref}:{p}'], capture_output=True); return r.stdout.decode('utf-8', 'replace') if r.returncode == 0 else ''
-def new(p):
+TO = opt('--to')
+def disk(p):
     try: return open(os.path.join(R, p), encoding='utf-8', errors='replace').read()
     except FileNotFoundError: return ''
+def new(p):
+    if not TO: return disk(p)
+    r = subprocess.run(['git', '-C', R, 'show', f'{TO}:{p}'], capture_output=True); return r.stdout.decode('utf-8', 'replace') if r.returncode == 0 else ''
 def cmp(what, a, b, show=14):
     global bad; a, b = set(a), set(b); gone = sorted(a - b); add = sorted(b - a); stop = [g for g in gone if g not in named and g.split('.')[-1] not in named]
     if stop or not a: bad += 1      # (a list that reads nothing checks nothing: it stops the gate too)
@@ -33,10 +37,10 @@ for p in chf:
         continue
     fn = lambda s: rx(r'^\s*(?:async )?function ([A-Za-z0-9_$]+)\(', s); ct = lambda s: rx(r'^    (?:const|let|var) ([A-Za-z0-9_$]+) =', s); cmp(f'{k}: functions', fn(a), fn(b)); cmp(f'{k}: constants', ct(a), ct(b)); cmp(f'{k}: spoken lines asked for', rx(r"\b((?:zv|ch|ck|dr)55[a-z0-9]+)\b", a), rx(r"\b((?:zv|ch|ck|dr)55[a-z0-9]+)\b", b))
     cmp(f'{k}: sounds asked for', rx(r"'(u55[a-z0-9]+|z5[a-z0-9]+)'", a), rx(r"'(u55[a-z0-9]+|z5[a-z0-9]+)'", b)); cmp(f'{k}: assets asked for', rx(r"'([pw]5[0-9][a-z0-9]+)'", a), rx(r"'([pw]5[0-9][a-z0-9]+)'", b)); print(f'     {k}: lines {a.count(chr(10))} -> {b.count(chr(10))}')
-gone = [p for p in ls if p and not os.path.exists(os.path.join(R, p))]; cmp('source and asset files', [p for p in ls if p], [p for p in ls if p and p not in gone] + [p for p in subprocess.run(['git', '-C', R, 'ls-files', 'src', 'assets', 'shell.html', 'build.py', 'wrap.py'], capture_output=True, text=True).stdout.split('\n') if p])
-ch = subprocess.run(['git', '-C', R, 'diff', '--name-only', ref, '--', 'src', 'assets', 'shell.html', 'build.py', 'wrap.py'], capture_output=True, text=True).stdout.split(); print('     changed since: ' + ', '.join(ch))
+have = subprocess.run(['git', '-C', R] + (['ls-tree', '-r', '--name-only', TO] if TO else ['ls-files']) + ['src', 'assets', 'shell.html', 'build.py', 'wrap.py'], capture_output=True, text=True).stdout.split('\n'); gone = [p for p in ls if p and (p not in have if TO else not os.path.exists(os.path.join(R, p)))]; cmp('source and asset files', [p for p in ls if p], [p for p in ls if p and p not in gone] + [p for p in have if p])
+ch = subprocess.run(['git', '-C', R, 'diff', '--name-only', ref] + ([TO] if TO else []) + ['--', 'src', 'assets', 'shell.html', 'build.py', 'wrap.py'], capture_output=True, text=True).stdout.split(); print('     changed since: ' + ', '.join(ch))
 if '--built' in A:                                                            # (the build itself against the list of what is live: tools/gpu/list.txt, names without their hashes)
-    un = lambda n: re.sub(r'\.[0-9a-f]{10}(?=\.)', '', n); nd = A[A.index('--built') + 1]; cmp("the build's files, against the live", {un(l.strip()) for l in new('tools/gpu/list.txt').split('\n') if l.strip()}, {un(os.path.relpath(os.path.join(r, f), nd)) for r, _, fs in os.walk(nd) for f in fs})
+    un = lambda n: re.sub(r'\.[0-9a-f]{10}(?=\.)', '', n); nd = A[A.index('--built') + 1]; cmp("the build's files, against the live", {un(l.strip()) for l in disk('tools/gpu/list.txt').split('\n') if l.strip()}, {un(os.path.relpath(os.path.join(r, f), nd)) for r, _, fs in os.walk(nd) for f in fs})
 if '--dist' in A:
     i = A.index('--dist'); nd, od = A[i + 1], A[i + 2]; base = lambda d: {re.sub(r'\.[0-9a-f]{10}(?=\.)', '', os.path.relpath(os.path.join(r, f), d)): os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(d) for f in fs}; o, n = base(od), base(nd); cmp("the build's files", o, n)
     for k in sorted(set(o) & set(n)):

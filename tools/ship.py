@@ -15,7 +15,10 @@ for i in range(900):
 else: say('NO RESULTS CAME'); sys.exit(1)
 say('the results are here', os.path.getsize(f) >> 20, 'MB'); tarfile.open(f).extractall(W, filter='data'); os.remove(f); Q = W + '/res'; fc = open(Q + '/filmcheck.txt').read()
 if 'PASSED:' not in fc.split('\n')[-2] + fc.split('\n')[-3] or not os.path.exists(Q + '/pass.json') or 'NOT PASSED' in fc: say('NOT SENT: the motion check did not pass'); print('\n'.join(l for l in fc.split('\n') if ' NEW ' in l or 'PASSED' in l)); sys.exit(2)
+L = open(Q + '/lates.txt').read() if os.path.exists(Q + '/lates.txt') else ''
+if L and 'LATES_EXIT 0' not in L: say('NOT SENT: a face goes against its own line (tools/face/lates.mjs)'); print('\n'.join('NEW ' + l for l in L.split('\n') if l and not l.startswith('ok'))); sys.exit(2)      # (every feeling, blink, look and lip of every spoken line, held to the line's own clock)
 REF = open(Q + '/commit.txt').read().strip() if os.path.exists(Q + '/commit.txt') else 'HEAD'; WORDS = opt('say') or re.sub(r'^v[\d.]+: *(build \d+: *)?', '', run('git', '-C', R, 'log', '-1', '--format=%s', REF).stdout.strip())      # (no --say: the commit's own first line)
+GONE = opt('gone') or ','.join(x.strip() for l in re.findall(r'(?mi)^gone, meant: *(.+)$', run('git', '-C', R, 'log', '-1', '--format=%B', REF).stdout) for x in l.split(','))      # (what a build takes away on purpose is named in its commit: a line "Gone, meant: a, b")
 N = re.search(r'BUILD = "(\d+)"', run('git', '-C', R, 'show', (open(Q + '/commit.txt').read().strip() if os.path.exists(Q + '/commit.txt') else 'HEAD') + ':build.py').stdout)[1];      # (the number the build itself carries: the tree here may have gone on)
 J = json.load(open(R + '/tools/live.json')); live = J.get('snap') or max(glob.glob(HOME + '/e55-s*'), key=os.path.getmtime); snap = next(p for p in (f'{HOME}/e55-s{N}{c}' for c in 'abcdefghij') if not os.path.exists(p))
 subprocess.run(['cp', '-al', live, snap], check=True); subprocess.run(['tar', 'xzf', Q + '/over.tgz', '-C', snap, '--unlink-first'], check=True); want = dict(reversed(l.split(None, 1)) for l in open(Q + '/sha1.txt').read().strip().split('\n')); bad = 0
@@ -26,7 +29,7 @@ for r, _, fs in os.walk(snap):
         bad += hashlib.sha1(open(p, 'rb').read()).hexdigest() != want.pop(k)
 if bad or want: say('NOT SENT: the build laid here is not the one the machine made:', bad, 'differ,', len(want), 'missing', list(want)[:5]); sys.exit(3)
 say('laid and proved:', snap); shutil.copy(Q + '/pass.json', R + '/tools/filmcheck/pass.json'); ref = open(Q + '/commit.txt').read().strip() if os.path.exists(Q + '/commit.txt') else ''
-d = run(sys.executable, '-I', R + '/tools/netlifydeploy.py', snap, PROXY, SITE, *(['--ref=' + ref] if ref else []), *(['--gone=' + opt('gone')] if opt('gone') else [])); print('\n'.join(l for l in (d.stdout + d.stderr).split('\n') if re.search(r'NOT SENT|STOP|GATE|VERIFY|FAILED|error|DONE|Traceback|Error', l)), flush=True)
+d = run(sys.executable, '-I', R + '/tools/netlifydeploy.py', snap, PROXY, SITE, *(['--ref=' + ref] if ref else []), *(['--gone=' + GONE] if GONE else [])); print('\n'.join(l for l in (d.stdout + d.stderr).split('\n') if re.search(r'NOT SENT|STOP|GATE|VERIFY|FAILED|error|DONE|Traceback|Error', l)), flush=True)
 if d.returncode: say('DEPLOY FAILED', d.returncode); print(d.stdout[-1500:], d.stderr[-1500:]); sys.exit(4)
 J = json.load(open(R + '/tools/live.json')); J['snap'] = snap; J['build'] = N; json.dump(J, open(R + '/tools/live.json', 'w'), indent=1); ch = json.load(open(Q + '/pass.json'))['sha1'][:12]; day = time.strftime('%d %b %Y, %H:%M UTC', time.gmtime())
 line = f"build {N}, deploy `{J['deploy']}`, {J['files']} files identical; snapshot {snap}; chapter sha1 {ch}; from {ref or J['ref']}"; p = R + '/docs/V33.0-E5C5-BUILD.md'; s = open(p, encoding='utf-8').read().rstrip('\n'); open(p, 'w', encoding='utf-8').write(s + f"\n- **Build {N}, LIVE {day}** ({line}) · {WORDS}\n")
