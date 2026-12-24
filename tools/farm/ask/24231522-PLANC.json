@@ -1,0 +1,21 @@
+{
+ "id": "24231522-PLANC",
+ "by": "PLAN-C",
+ "commit": "a34a71f184d7cf99397ea363a63b0cad1eaa8a49",
+ "most": 18,
+ "jobs": [
+  {
+   "name": "ch2 as it is, phone 1",
+   "run": "bash farm-with/filmjob.sh ch2 phone 1 endA=1.5-8#1 endD=0-6#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "ch2 as it is, desk 1",
+   "run": "bash farm-with/filmjob.sh ch2 desk 1 endA=1.5-8#1 endD=0-6#1",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "24231522-PLANC.patch"
+}
