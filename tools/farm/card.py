@@ -11,7 +11,7 @@
    card.py builds                  EVERY NEW BUILD NUMBER runs here, by itself, the tests that need a card (farm.py list @card), as GitHub's machines run all the others: what each said, build by build, and a red's own words
 AN ASK'S COPY IS ITS OWN: only what nobody writes is shared by hard links (the assets, the packages, git's objects). Everything else is copied: the motion check writes its pass into the tree, an assembled chapter is written over the old one, and a linked file written in place is changed in every copy at once."""
 import sys, os, json, re, subprocess, time, pathlib, fcntl, shutil, signal, threading
-LANES, FREE = int(os.environ.get('FARM_LANES') or 10), 3.0      # (PAGES say little of a machine: 79 of them, films being taken, used 22 of 32 cores. So its cores are asked)
+LANES, FREE, BROWSERS = int(os.environ.get('FARM_LANES') or 10), 3.0, 12      # (NO MORE THAN A DOZEN BROWSERS ON THE WHOLE MACHINE, whoever opened them; measured 24 Dec 2026: with 38 open its 32 cores did 2 to 4 cores of real work, the rest was the sandbox's own kernel; with 8 they did 12, and a walk that had taken 200 s took 20. `echo 16 > /root/farm/browsers` to try another number)
 F = pathlib.Path('/root/farm'); BASE = F / 'base'; JOBS = F / 'jobs'; URL = 'https://github.com/solsolcol/encounters'; B = 'claude/vigilant-maxwell-frsy11'
 def sh(c, cwd=None, **k): return subprocess.run(['bash', '-c', c], cwd=cwd, capture_output=True, text=True, **k)
 def say(*a): print(time.strftime('%H:%M:%S', time.gmtime()), *a, flush=True)
@@ -104,34 +104,56 @@ def fetch(push, folder, names=None):
         (d / 'ask.json').write_text(json.dumps(a)); new.append(id_)
     return new
 
+SEEN = {}
 def used(was):
     """the cores at work since it was last asked, by every process's own clock (this machine's load reads 0 whatever it does)"""
     D = {}
     for p in os.listdir('/proc'):
         if p.isdigit():
-            try: r = open(f'/proc/{p}/stat').read().rsplit(')', 1)[1].split(); D[p] = int(r[11]) + int(r[12])
+            try:
+                r = open(f'/proc/{p}/stat').read().rsplit(')', 1)[1].split()
+                if r[0] == 'Z': continue
+                D[p] = int(r[11]) + int(r[12]); k = SEEN.get(p, [0, False])
+                if k[0] < 3: k = [k[0] + 1, '--type=gpu-process' in open(f'/proc/{p}/cmdline').read()]      # (a process just born has not yet its own words: looked at three times)
+                SEEN[p] = k
             except OSError: pass
+    for p in [p for p in SEEN if p not in D]: del SEEN[p]
     t = time.time(); return D, t, sum(c - was[0].get(p, c) for p, c in D.items()) / os.sysconf('SC_CLK_TCK') / max(.1, t - was[1]) if was else 99.0
 
+class Old:
+    """a job begun by the feed that stood here before this one"""
+    def __init__(s, p): s.p = p
+    def poll(s): return None if pathlib.Path('/proc/' + s.p).exists() else 0
+def olds():
+    L = []
+    for p in os.listdir('/proc'):
+        try: L += [(Old(p), 0.)] if p.isdigit() and re.search(r'card\.py\0job\0', open(f'/proc/{p}/cmdline').read()) and 'bash' not in open(f'/proc/{p}/cmdline').read()[:9] else []
+        except OSError: pass
+    return L
+
 def lanes():
-    run, was, n = [], None, os.cpu_count(); here = pathlib.Path(__file__).resolve(); D, t, u = used(None); was = (D, t)
+    run, was, n = olds(), None, os.cpu_count(); here = pathlib.Path(__file__).resolve(); D, t, u = used(None); was = (D, t)
     while True:
-        time.sleep(2); D, t, u = used(was); was = (D, t); run = [(q, s) for q, s in run if q.poll() is None]; young = sum(t - s < 14 for _, s in run); (F / 'state').write_text(f'{len(run)} {u:.1f} {n}')
+        time.sleep(2); D, t, u = used(was); was = (D, t); run = [(q, s) for q, s in run if q.poll() is None]; young = sum(t - s < 14 for _, s in run); B_ = sum(k[1] for k in SEEN.values()); (F / 'state').write_text(f'{len(run)} {u:.1f} {n} {B_}')
         on = pathlib.Path('/root/release.on')
         if (on.exists() and time.time() - on.stat().st_mtime < 480) or (F / 'hold').exists(): continue      # (touch /root/farm/hold: nothing new begins)
         most = int((F / 'lanes').read_text()) if (F / 'lanes').exists() else LANES      # (echo 4 > /root/farm/lanes)
-        J = sorted(p.name for p in JOBS.iterdir())
-        while J and len(run) < most and n - u - 2 * young > FREE:      # (one just begun has not yet taken what it will: it is counted as two cores)
+        J = sorted(p.name for p in JOBS.iterdir()); full = int((F / 'browsers').read_text()) if (F / 'browsers').exists() else BROWSERS
+        while J and len(run) < most and n - u - 2 * young > FREE and B_ + young < full:      # (one just begun has not yet taken what it will: it is counted as two cores)
             k, id_, i = J.pop(0).split('_'); (JOBS / f'{k}_{id_}_{i}').unlink(); young += 1
             run.append((subprocess.Popen(['bash', '-c', f'. /root/env.sh; exec python3 -I {here} job {id_} {int(i)}'], stdout=open(F / 'jobs.log', 'a'), stderr=subprocess.STDOUT, start_new_session=True), time.time()))
 
 def suite(h, n):
-    """a new build's own tests that stay on a card; one still at work, or waiting, for the build before is not begun again"""
+    """a new build's own tests that stay on a card. One still AT WORK for a build before is not begun again; one that only WAITED for it is taken over: it is the newest build that has to be told"""
     R = F / 'repo'; r = sh(f"git sparse-checkout set --no-cone /tools/farm/ /build.py /runtests.mjs /walktest.mjs /hudtest.mjs && git -c advice.detachedHead=false checkout -q -f {h} && python3 -I tools/farm/farm.py list @card", R)
     if r.returncode: say(f'build {n}: its list could not be read: ' + r.stderr.strip()[-200:]); return
     at = set()
     for d in (F / 'asks').glob('build-*'):
-        a = json.loads((d / 'ask.json').read_text()); at |= {a['jobs'][i - 1]['name'] for i in a.get('take') or [] if not (F / 'out' / d.name / f'{i:02d}' / 'verdict.json').exists()}
+        a = json.loads((d / 'ask.json').read_text())
+        for i in a.get('take') or []:
+            w = next(iter(JOBS.glob(f'*_{d.name}_{i:02d}')), None)
+            if w: w.unlink(missing_ok=True); o = F / 'out' / d.name / f'{i:02d}'; o.mkdir(parents=True, exist_ok=True); (o / 'words.txt').write_text(''); (o / 'verdict.json').write_text(json.dumps({'verdict': f'left to build {n}', 'secs': 0, 'all': 0, 'name': a['jobs'][i - 1]['name'], 'last': ''}))
+        at |= {a['jobs'][i - 1]['name'] for i in a.get('take') or [] if not (F / 'out' / d.name / f'{i:02d}' / 'verdict.json').exists()}
     J = [j for j in json.loads(r.stdout) if j['name'] not in at]; d = F / 'asks' / f'build-{n}'
     if not J or d.exists(): return
     d.mkdir(parents=True); (d / 'ask.json').write_text(json.dumps({'id': d.name, 'by': 'the build itself', 'commit': h, 'jobs': [dict(j, want='build browser') for j in J]})); queue(d.name)
@@ -140,11 +162,11 @@ def builds():
     for d in sorted((F / 'asks').glob('build-*'), key=lambda p: int(p.name[6:]))[-6:]:
         a = json.loads((d / 'ask.json').read_text()); out = []
         for i in a.get('take') or []:
-            v = F / 'out' / d.name / f'{i:02d}' / 'verdict.json'; V = json.loads(v.read_text()) if v.exists() else None; out.append(f'{a["jobs"][i - 1]["name"]} ' + ('at work or waiting' if not V else f'{V["secs"]} s' if V['verdict'] == 'ok' else V['verdict'].upper()))
+            v = F / 'out' / d.name / f'{i:02d}' / 'verdict.json'; V = json.loads(v.read_text()) if v.exists() else None; out.append(f'{a["jobs"][i - 1]["name"]} ' + ('at work or waiting' if not V else f'{V["secs"]} s' if V['verdict'] == 'ok' else V['verdict'] if V['verdict'].startswith('left') else V['verdict'].upper()))
         print(d.name + ': ' + ' | '.join(out))
         for i in a.get('take') or []:
             v = F / 'out' / d.name / f'{i:02d}' / 'verdict.json'
-            if v.exists() and json.loads(v.read_text())['verdict'] != 'ok': print(f'   {a["jobs"][i - 1]["name"]}: ' + ' / '.join(l.strip()[:200] for l in (v.parent / 'words.txt').read_text(errors='replace').split('\n') if re.search(r'ERR |broken|FAIL|Error|\bfalse\b', l))[:700])
+            if v.exists() and json.loads(v.read_text())['verdict'] != 'ok' and not json.loads(v.read_text())['verdict'].startswith('left'): print(f'   {a["jobs"][i - 1]["name"]}: ' + ' / '.join(l.strip()[:200] for l in (v.parent / 'words.txt').read_text(errors='replace').split('\n') if re.search(r'ERR |broken|FAIL|Error|\bfalse\b', l))[:700])
 
 def feed():
     p = F / 'feed.pid'
@@ -173,7 +195,7 @@ def show(id_, name=None):
     print(f'{sum(V["verdict"] == "ok" for V in D.values())} ok, {sum(V["verdict"] != "ok" for V in D.values())} not, {len(T) - len(D)} still at work or waiting; its files: {O}/<nn>/')
 
 def busy():
-    r, u, n = (F / 'state').read_text().split(); q = len(list(JOBS.iterdir())); d = len(list((F / 'out').glob('*/*/verdict.json'))); print(f'{r} of the farm\'s jobs run here, {q} wait, {d} have ended; {u} of {n} cores at work')
+    r, u, n, *b = (F / 'state').read_text().split(); q = len(list(JOBS.iterdir())); d = len(list((F / 'out').glob('*/*/verdict.json'))); print(f'{r} of the farm\'s jobs run here, {q} wait, {d} have ended; {u} of {n} cores at work' + (f', {b[0]} browsers open on the whole machine' if b else ''))
 
 if __name__ == '__main__':
     A = sys.argv[1:] or ['']
