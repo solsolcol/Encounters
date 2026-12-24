@@ -44,7 +44,8 @@ const EYEGO = 0.12, EYEDEG = 0.014, EYEJUMP = 4, mj = (u) => u * u * u * (10 + u
 export function eyesGo(P, gx, gy, t, seg, cue, was) {
   const G = P.eyeG || (P.eyeG = { x: 0, y: 0, ax: 0, ay: 0, ox: 0, oy: 0, t0: -9, d: 1, cue: null, tc: -9, near: 9, t: -1e9, seg: null, went: false }), d = t - G.t; G.went = false;
   if (d < -1e-4 || d > 0.35 || seg !== G.seg) { G.ox = G.oy = 0; G.t0 = G.tc = -9; G.cue = cue; G.near = 9; }
-  else if (d > 1e-5 && (cue !== G.cue || Math.hypot(gx - (was ? was[0] : G.ax), gy - (was ? was[1] : G.ay)) > EYEJUMP * d + 0.01)) { G.ox = gx - G.x; G.oy = gy - G.y; G.t0 = G.t; G.d = EYEGO + EYEDEG * 18 * Math.hypot(G.ox, 0.75 * G.oy); G.went = cue !== G.cue; if (G.went) { G.tc = t; G.near = 9; } G.cue = cue; }
+  else if (d > 1e-5 && (cue !== G.cue || Math.hypot(gx - (was ? was[0] : G.ax), gy - (was ? was[1] : G.ay)) > EYEJUMP * d + 0.01 || Math.hypot(gx - G.ax, gy - G.ay) > 0.28)) { G.ox = gx - G.x; G.oy = gy - G.y; G.t0 = G.t; G.d = Math.max(EYEGO + EYEDEG * 18 * Math.hypot(G.ox, 0.75 * G.oy), Math.hypot(gx, gy) < 0.08 && Math.hypot(G.x, G.y) > 0.2 ? 0.32 : 0);      /* (24 Dec 2026: five degrees asked in one picture is a new look whatever asked it: a thing walked past swings from before them to behind in a picture or two, and the eyes went with it. And a look is LET GO of slowly, a third of a second, where it is taken up at once) */
+    G.went = cue !== G.cue; if (G.went) { G.tc = t; G.near = 9; } G.cue = cue; }
   const w = 1 - mj(c01((t - G.t0) / G.d)); G.ax = gx; G.ay = gy; G.x = gx - G.ox * w; G.y = gy - G.oy * w; G.t = t; G.seg = seg; return G;
 }
 /* A FACE LARGE ENOUGH TO BE READ IS ALWAYS THE FULL ONE (R167): it gives way to the lighter body at 7 m through play's lens, a boundary crossed only 7 % past it */
