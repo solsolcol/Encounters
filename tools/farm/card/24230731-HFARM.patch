@@ -1,0 +1,125 @@
+diff --git a/tools/gpu/seat.sh b/tools/gpu/seat.sh
+new file mode 100755
+--- /dev/null
++++ b/tools/gpu/seat.sh
+@@ -0,0 +1,13 @@
++#!/bin/bash
++# seat.sh · THE DOOR EVERY BROWSER ON A RENTED MACHINE GOES THROUGH (24 Dec 2026, H-FARM, MAIN's word: "make the limit the machine's own, not a request"). env.sh gives this file as the browser's own path (CHROMIUM_PATH): whoever starts a browser, by whatever tool, waits here until the machine has a place, and then BECOMES the browser.
++#   WHY: these machines are sandboxes with a kernel of their own, and it is that kernel a crowd wears out. Measured on the 32-core one: 38 browsers open did 2 to 4 cores of real work, 8 did 12; the same chapter's walk took 200 s in the crowd and 20 s after it.
++#   A PLACE IS A LOCK the browser itself holds (file handle 9), so it is given back the moment the browser ends, is stopped or dies: nothing to clear, nothing left behind. TWELVE places on 32 cores, eight on 20 (`echo 10 > /root/seats` for another number). One waits at the door at a time, the others behind it.
++#   NOBODY WAITS WHO: is the release's own check (ENC_FIRST=1, all.sh), or a page of the pool (pool.mjs: it stands still until it is lent; whoever borrows it takes a place then, open.mjs: `seat.sh --hold`). While a release is on (/root/release.on, eight minutes at the most) nobody else is let in. After 25 minutes at the door one goes in all the
++#   same: a crowd is slow, two scripts that wait for each other are dead. /dev/shm/enc-seats/log says who waited, and how long.
++D=/dev/shm/enc-seats; [ "$1" = --hold ] && HOLD=1; [ -n "$HOLD" ] || REAL=${CHROME_REAL:-$(cat /workspace/chrome.path)}
++go() { if [ -n "$HOLD" ]; then echo in; exec cat > /dev/null; fi; exec "$REAL" "$@"; }
++[ -n "$ENC_FIRST" ] && go "$@"; case " $* " in *enc-pool-*) go "$@";; esac
++N=$(cat /root/seats 2> /dev/null); [ -n "$N" ] || { C=$(grep -c "^processor" /proc/cpuinfo); N=$(( C * 3 / 8 )); [ "$N" -ge 8 ] || N=8; }
++mkdir -p $D; exec 8>> $D/door; flock 8; while :; do
++  if [ -z "$(find /root/release.on -mmin -8 2> /dev/null)" ]; then for (( i = 1; i <= N; i++ )); do exec 9>> $D/$i; if flock -n 9; then exec 8>&-; [ $SECONDS -gt 1 ] && echo "$(date -u +%H:%M:%S) $$ place $i after $SECONDS s: $(tr '\0' ' ' < /proc/$PPID/cmdline | cut -c1-140)" >> $D/log; go "$@"; fi; done; fi
++  if [ $SECONDS -gt 1500 ]; then exec 8>&- 9>&-; echo "$(date -u +%H:%M:%S) $$ no place in 25 minutes: in all the same" >> $D/log; go "$@"; fi; sleep 0.4; done
+diff --git a/tools/gpu/env.sh b/tools/gpu/env.sh
+--- a/tools/gpu/env.sh
++++ b/tools/gpu/env.sh
+@@ -4,6 +4,8 @@
+ # on Vulkan between 18:19 and 18:37 UTC of 24 Dec 2026 whose walls are black is thrown away. A quick test of a page: read one pixel of each map that is a canvas.
+ export PATH=/workspace/node/bin:$PATH REAL_GPU=1
+ [ -f /workspace/chrome.path ] && export CHROMIUM_PATH=$(cat /workspace/chrome.path)
++# EVERY BROWSER GOES THROUGH THE MACHINE'S DOOR (seat.sh: so many places and no more, whoever opens them)
++[ -f /workspace/chrome.path ] && [ -x /root/enc/tools/gpu/seat.sh ] && export CHROME_REAL=$CHROMIUM_PATH CHROMIUM_PATH=/root/enc/tools/gpu/seat.sh
+ export GPU_ARGS="--headless=new --ignore-gpu-blocklist --enable-gpu --use-gl=angle --use-angle=vulkan --enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan --disable-vulkan-surface --disable-accelerated-2d-canvas"
+ # the build every tool reads unless told another (a tool without it looks for ./dist and finds nothing: three agents lost a run to that in one evening)
+ export ENC_DIST=${ENC_DIST:-/root/dist}
+diff --git a/testlib.mjs b/testlib.mjs
+--- a/testlib.mjs
++++ b/testlib.mjs
+@@ -16,6 +16,7 @@
+ export const LAUNCH = {
+   ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH }
+       : existsSync(CLOUD) ? { executablePath: CLOUD } : {}),
++  ...(process.env.CHROME_REAL ? { timeout: 1800000 } : {}),      // (a rented machine's browser may have to wait for a place: tools/gpu/seat.sh)
+   args: [
+     ...(process.env.REAL_GPU ? [] :
+       ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']),
+diff --git a/tools/filmcheck/filmcheck.mjs b/tools/filmcheck/filmcheck.mjs
+--- a/tools/filmcheck/filmcheck.mjs
++++ b/tools/filmcheck/filmcheck.mjs
+@@ -31,7 +31,7 @@
+ const LEAN = QUICK && process.env.LEAN, bare = async (_, i) => { const port = 9500 + (process.pid % 400) * 16 + i, q = spawn(LEAN, ['serve', '--host', '127.0.0.1', '--port', String(port), '--http-max-host-open', '32', '--http-max-concurrent', '256', '--disable-metrics', '--log-level', 'error'], { env: { ...process.env, LIGHTPANDA_DISABLE_TELEMETRY: 'true' }, stdio: 'ignore' }); let gone = false; q.on('error', () => { gone = true; }); q.on('exit', () => { gone = true; }); process.on('exit', () => q.kill());
+   for (let n = 0; ; n++) { try { return await chromium.connectOverCDP('ws://127.0.0.1:' + port); } catch (x) { if (gone || n > 100) throw x; await new Promise(o => setTimeout(o, 50)); } } };
+ let BARE1 = null; if (LEAN) try { BARE1 = await Promise.all(Array.from({ length: PAGES }, bare)); } catch (x) { console.log('the lean browser did not answer (' + String(x.message).split('\n')[0].slice(0, 100) + '): Chrome does it'); }
+-const BS = BARE1 || await Promise.all(Array.from({ length: BROWSERS }, () => chromium.launch(QUICK ? { executablePath: LAUNCH.executablePath, args: ['--no-sandbox', '--disable-gpu', '--disable-gpu-compositing', '--disable-accelerated-2d-canvas', '--disable-software-rasterizer'] } : LAUNCH))); let errs = 0, tell = true; const told = new Set();
++const BS = BARE1 || await Promise.all(Array.from({ length: BROWSERS }, () => chromium.launch(QUICK ? { executablePath: LAUNCH.executablePath, timeout: LAUNCH.timeout, args: ['--no-sandbox', '--disable-gpu', '--disable-gpu-compositing', '--disable-accelerated-2d-canvas', '--disable-software-rasterizer'] } : LAUNCH))); let errs = 0, tell = true; const told = new Set();
+ const open1 = async (_, i) => { const ctx = BARE1 ? BS[i].contexts()[0] || await BS[i].newContext() : await BS[i % BROWSERS].newContext(PHONE ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true } : { viewport: { width: 960, height: 540 }, deviceScaleFactor: 1 }), p = await ctx.newPage(), first = tell; tell = false;
+ p.on('pageerror', e => { errs++; log('PAGEERROR', e.message.slice(0, 200)); });
+ /* (24 Dec 2026, HUNT-WORLD) a take asked of a body that has not got it lays no pose at all: the person stands dead still in the last one, which no reading of a snap or a tremble can see. The chapter says so on the console, once a take (c_yfilm.js takeOf); it stops the build */
+diff --git a/tools/gpu/all.sh b/tools/gpu/all.sh
+--- a/tools/gpu/all.sh
++++ b/tools/gpu/all.sh
+@@ -10,7 +10,7 @@
+ rm -rf /root/res; mkdir -p /root/res/films; echo "$C0" > /root/res/commit.txt; ENC_DISTLINK=1 ENC_NOZIP=1 npm run build > /root/res/build.txt 2>&1; echo BUILD_EXIT $? >> /root/res/build.txt; say "built: $(tail -n 1 /root/res/build.txt)"; grep -q "BUILD_EXIT 0" /root/res/build.txt || { tail -n 12 /root/res/build.txt; [ -n "$FILMS" ] && { tar cf /root/res.tar -C /root res; put /root/res.tar "$UP"; tar cf /root/films.tar -C /root res/commit.txt; put /root/films.tar "$FILMS"; }; exit 1; }      # (a build that would not build says why at home, tools/ship.py, and leaves no address waiting: the conveyor looks at the first three still empty)
+ rm -rf /root/dist; mv dist /root/dist; cd /root/dist; find . -type f | sed 's#^\./##' | sort > /root/new.txt; xargs -a /root/new.txt sha1sum > /root/res/sha1.txt; cp /root/enc/tools/gpu/list.txt /workspace/list.txt; grep -v -x -F -f /workspace/list.txt /root/new.txt > /root/over.txt; for f in $(grep -v -E '\.[0-9a-f]{10}\.' /root/new.txt); do grep -qx "$f" /root/over.txt || echo $f >> /root/over.txt; done; tar czf /root/res/over.tgz -T /root/over.txt; say "$(wc -l < /root/over.txt) files changed, $(du -m /root/res/over.tgz | cut -f1) MB"; cd /root/enc
+ source /root/enc/tools/gpu/env.sh; export ENC_DIST=/root/dist OUTW=624
+-check() { (cd /root/enc && timeout 90 node tools/face/lates.mjs > /root/res/lates.txt 2>&1; echo LATES_EXIT $? >> /root/res/lates.txt) & local L=$!; (cd /root/enc && timeout 90 node tools/askscan.mjs > /root/res/askscan.txt 2>&1; echo ASKSCAN_EXIT $? >> /root/res/askscan.txt) & local K=$!; AT=9 PAGES=${PAGES2:-5} bash tools/filmcheck/gate.sh /root/over.txt /root/res > /root/res/gate.txt 2>&1 & local G=$!; PAGES=${PAGES:-8} QUICK=1 node tools/filmcheck/filmcheck.mjs > /root/res/filmcheck.txt 2>&1; echo CHECK_EXIT $? >> /root/res/filmcheck.txt; cp tools/filmcheck/pass.json tools/filmcheck/last.json /root/res/ 2>/dev/null; wait $L $K $G; say "faces on the lines: $(tail -n 2 /root/res/lates.txt | tr "\n" " ")"; say "asked for and not there: $(tail -n 2 /root/res/askscan.txt | tr "\n" " ")"; say "check: $(tail -n 2 /root/res/filmcheck.txt | head -1)"; say "check, the phone's frame and every older chapter this build changes: $(tr "\n" " " < /root/res/gate.txt)"; }      # (gate.sh: v35.0)
++check() { local -x ENC_FIRST=1; (cd /root/enc && timeout 90 node tools/face/lates.mjs > /root/res/lates.txt 2>&1; echo LATES_EXIT $? >> /root/res/lates.txt) & local L=$!; (cd /root/enc && timeout 90 node tools/askscan.mjs > /root/res/askscan.txt 2>&1; echo ASKSCAN_EXIT $? >> /root/res/askscan.txt) & local K=$!; AT=9 PAGES=${PAGES2:-5} bash tools/filmcheck/gate.sh /root/over.txt /root/res > /root/res/gate.txt 2>&1 & local G=$!; PAGES=${PAGES:-8} QUICK=1 node tools/filmcheck/filmcheck.mjs > /root/res/filmcheck.txt 2>&1; echo CHECK_EXIT $? >> /root/res/filmcheck.txt; cp tools/filmcheck/pass.json tools/filmcheck/last.json /root/res/ 2>/dev/null; wait $L $K $G; say "faces on the lines: $(tail -n 2 /root/res/lates.txt | tr "\n" " ")"; say "asked for and not there: $(tail -n 2 /root/res/askscan.txt | tr "\n" " ")"; say "check: $(tail -n 2 /root/res/filmcheck.txt | head -1)"; say "check, the phone's frame and every older chapter this build changes: $(tr "\n" " " < /root/res/gate.txt)"; }      # (gate.sh: v35.0)
+ films() { [ $# -gt 0 ] || return 0; printf '%s\n' "$@" | tr ',' '\n' > /root/res/films.todo; local P="" i; for i in 1 2 3 4 5 6; do node tools/gpu/rec.mjs /root/res/films @/root/res/films.todo > /root/res/rec-$i.txt 2>&1 & P="$P $!"; done; wait $P; say filmed; }      # (six pages, each taking the next film off one list)
+ if [ -n "$FILMS" ]; then check; tar cf /root/res.tar -C /root --exclude=res/films res; put /root/res.tar "$UP"; say "the build is on its way home"; rm -f /root/release.on
+   # (24 Dec 2026: A REFUSED BUILD IS NOT FILMED. 196 was refused by one picture of one door, and its mended 197 waited four minutes behind 196's films, which nobody would ever look at; and the films kept for the next comparison stay those of the last build that is live)
+diff --git a/tools/gpu/open.mjs b/tools/gpu/open.mjs
+--- a/tools/gpu/open.mjs
++++ b/tools/gpu/open.mjs
+@@ -7,7 +7,7 @@
+    A PAGE IS LENT ONCE. Whatever its borrower did to it, nobody is given it again: his close(), his end or his death shuts it, and the pool opens another.
+    A PAGE WHOSE PAINTED PICTURES CAME OUT EMPTY IS NEVER GIVEN TO ANYBODY (HUNT-GONE, 24 Dec 2026: walls, ceilings, carpets and curtains black for the page's whole life, without an error): read as it opens and again as it is lent (more than half of them empty, the engine's own test);
+    such a page is shut and another opened, three times at the most. */
+-import { chromium } from 'playwright'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import crypto from 'node:crypto'; import { LAUNCH, PAGE } from '../../testlib.mjs'; import { openDoor } from '../lab/door.mjs'; import { swapAssets } from '../probes/swap.mjs';
++import { chromium } from 'playwright'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import crypto from 'node:crypto'; import { spawn } from 'node:child_process'; import { LAUNCH, PAGE } from '../../testlib.mjs'; import { openDoor } from '../lab/door.mjs'; import { swapAssets } from '../probes/swap.mjs';
+ export const POOL = '/root/pool', assetOf = (dist, ch) => fs.readdirSync(path.join(dist, 'assets')).find(f => new RegExp('^' + ch + '\\.[0-9a-f]+\\.js$').test(f)), buildOf = (dist) => crypto.createHash('sha1').update(fs.readdirSync(path.join(dist, 'assets')).sort().join('\n') + fs.readFileSync(path.join(dist, 'index.html'))).digest('hex').slice(0, 16);      // (every file's name carries its own hash)
+ export const stampOf = () => crypto.createHash('sha1').update(['./open.mjs', '../lab/door.mjs', '../../testlib.mjs'].map(f => fs.readFileSync(new URL(f, import.meta.url), 'utf8')).join() + JSON.stringify([LAUNCH.executablePath, LAUNCH.args])).digest('hex').slice(0, 12), STAMP = stampOf();      // (how it is opened: a page opened by yesterday's tools or flags is not lent to today's)
+ export const lookOf = (E = process.env) => { const DESK = !!E.DESK, W = +(E.W || (DESK ? 1280 : 390)), H = +(E.H || (DESK ? 720 : 844)), DPR = +(E.DPR || (DESK ? 1 : 2)); return { viewport: { width: W, height: H }, deviceScaleFactor: DPR, ...(DESK ? {} : { isMobile: true, hasTouch: true }) }; };
+@@ -53,13 +53,15 @@
+ }
+ /* what a page is asked for by, and lent by: the same words on both sides or it is not lent */
+ export const wantOf = ({ CH = process.env.CH || 'e5c5', DIST = process.env.ENC_DIST || 'dist', look = lookOf() } = {}) => JSON.stringify([path.resolve(DIST), buildOf(DIST), CH, look, STAMP]);
++/* a page of the pool stood still and took no place at the machine's door (seat.sh); whoever borrows it takes one, given back with the page or with the borrower's own end */
++const place = () => new Promise(ok => { if (!process.env.CHROME_REAL || process.env.ENC_FIRST) return ok(null); const c = spawn(new URL('./seat.sh', import.meta.url).pathname, ['--hold'], { stdio: ['pipe', 'pipe', 'ignore'] }); c.stdout.once('data', () => { c.unref(); c.stdin.unref(); c.stdout.unref(); ok(c); }); c.on('error', () => ok(null)); c.on('exit', () => ok(null)); });
+ /* one that stands open, or null */
+ export async function borrow(o = {}) {
+   if (process.env.POOL === '0' || process.env.CHFILE || process.env.SWAP || !fs.existsSync(POOL + '/free')) return null; const log = o.log || (() => {}), want = wantOf(o);
+   for (const f of fs.readdirSync(POOL + '/free').sort()) { let e; const mine = POOL + '/lent/' + f; try { e = JSON.parse(fs.readFileSync(POOL + '/free/' + f, 'utf8')); if (e.want !== want) continue; fs.renameSync(POOL + '/free/' + f, mine); } catch { continue; }      // (somebody was quicker)
+     fs.writeFileSync(mine, JSON.stringify({ ...e, by: process.pid })); const back = () => { goings.delete(back); fs.rmSync(mine, { force: true }); }, errs = { n: 0 }; goings.add(back);
+     try { const b = await chromium.connectOverCDP(e.cdp, { noDefaults: true, timeout: 8000 }), ctx = b.contexts()[0], p = ctx.pages().find(q => q.url().includes('ch=')), s = p && await p.evaluate(() => { if (!window.X00) return null; window.__still(false); return [window.__enc.renderer.getContext().isContextLost(), window.__blank()]; }); if (!s || s[0] || empty(s[1])) throw new Error(!s ? 'not the page it was' : s[0] ? 'its graphics are gone' : 'its painted pictures are empty');
+-      hears(p, log, errs); log('a page that stood open, lent by the pool:', f.replace(/\.json$/, '')); return { p, ctx, prof: e.prof, asset: e.asset, errs, lent: true, close: async () => { back(); await b.close().catch(() => {}); } }; } catch (x) { log('the pool\'s page', f.replace(/\.json$/, ''), 'is no good:', String(x.message).split('\n')[0].slice(0, 120)); back(); } }
++      const sits = await place(); hears(p, log, errs); log('a page that stood open, lent by the pool:', f.replace(/\.json$/, '')); return { p, ctx, prof: e.prof, asset: e.asset, errs, lent: true, close: async () => { back(); if (sits) sits.kill(); await b.close().catch(() => {}); } }; } catch (x) { log('the pool\'s page', f.replace(/\.json$/, ''), 'is no good:', String(x.message).split('\n')[0].slice(0, 120)); back(); } }
+   return null;
+ }
+ export async function openChapter(o = {}) { return (o.shm === false ? null : await borrow(o)) || openOwn(o); }
+diff --git a/docs/WORKFLOW.md b/docs/WORKFLOW.md
+--- a/docs/WORKFLOW.md
++++ b/docs/WORKFLOW.md
+@@ -80,6 +80,8 @@
+ - `nproc` says 4 and lies: about **18 cores** work at full speed (16 processes together ran at 16 times one). Its memory is 900 GB. Count browser PAGES, not lanes (the check is quickest at PAGES=8): 45 pages at once made everybody ten times slower.
+ - **A FILE IS NEVER WRITTEN INTO IN A COPY MADE WITH `cp -al`** (24 Dec 2026, evening; two faults, one of them live for nine builds): such a copy shares every file with its fellows until a new file is put in its place. An agent's build wrote the memory of what it had packed into the one all copies share, the next real build believed it, and from 187 to 195 the finale had none of its new footsteps and breaths: 28 sounds, silent for every player, and every check green, for no check reads a pack. So: write beside and move over (`put` in build.py, `os.replace`, `mv`; python's `open(p, 'w')` and a shell's `>` write INTO the file), and WHAT A BUILD CARRIES IS READ BACK OUT OF IT (build.py's pack_holds: a pack that does not hold exactly its sounds stops the build). When something new is "live", ask the live file for it, not the build's word.
+ - It is a sandbox (gVisor): its inner network is very slow (5 MB through localhost took 550 ms). Hand big things over by files in memory (`/dev/shm`), never by fetch.
++- **THE MACHINE HAS SO MANY PLACES FOR BROWSERS AND NO MORE: twelve on 32 cores, eight on 20, whoever opens them** (`tools/gpu/seat.sh`, 24 Dec 2026). It is the sandbox's kernel that a crowd wears out, not the cores: 38 browsers open did 2 to 4 cores of real work, 8 did 12; the same chapter's walk took 200 s in the crowd and 20 s after it. env.sh gives seat.sh as the browser's own path, so every script waits at the door by itself, and a place comes back when its browser ends or dies (thirty asked for at once: twelve together at the most, six killed in the middle, none lost, 24 s). A release's check never waits. `/dev/shm/enc-seats/log`: who waited, how long.
++- **STILLS: GITHUB, FOR NOTHING. MOTION: THE CARD.** `farm.py film <chapter> [<film>=<from>-<to> ...] --patch x.diff --by H-X` (section 5b, `tools/farm/film.py`): a still of the whole page every three seconds, phone and desktop at full size, as it is and as it would be, and the pairs for a blind judge. The card's own picture (43.9 dB, not to be told apart by eye); 1.4 s a still on a phone's shape, 4.4 on a desktop's, everything between two stills played undrawn. How a thing MOVES is judged from the card's films, only the seconds that changed.
+ - A command through the connector is cut at 60 to 90 seconds: long work is started detached (`setsid nohup ... &`) and looked at.
+ - A `pkill -f` or a `ps | grep` whose words stand in my own command finds my own shell (it killed two of mine, and started a second watcher): a long worker writes its number into a file (`/root/watch.pid`) and refuses to start twice.
+ - THE MACHINE'S COPY OF THE PROJECT IS LAID LEVEL, NEVER PULLED (`git fetch origin +refs/heads/B:refs/remotes/origin/B && git reset --hard refs/remotes/origin/B`): copies made by hard link share its history files, and at build 201 a `git pull` "would not reconcile" and stopped the build before it began, while the watcher, reading the answers of the build
+diff --git a/farm-with/seattry.sh b/farm-with/seattry.sh
+new file mode 100644
+--- /dev/null
++++ b/farm-with/seattry.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++# the patched tools, on this machine, through the door
++K=/root/enc/tools/gpu/seat.sh; [ -e $K ] && WAS=1 || cp tools/gpu/seat.sh $K; D=$ENC_DIST; . tools/gpu/env.sh; export ENC_DIST=$D; echo "the browser's path: $CHROMIUM_PATH (the real one: $CHROME_REAL)"; T=$(date +%H:%M:%S -u)
++HOLDER=$K node farm-with/hold.mjs; (node runtests.mjs census state motion 2>&1 | tail -n 5) & (QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs 2>&1 | tail -n 1 | cut -c1-200) & (node tools/face/lates.mjs 2>&1 | tail -n 1 | cut -c1-200) & wait
++echo "at the door meanwhile:"; tail -n 6 /dev/shm/enc-seats/log | cut -c1-160; [ -n "$WAS" ] || rm -f /root/enc/tools/gpu/seat.sh
+diff --git a/farm-with/hold.mjs b/farm-with/hold.mjs
+new file mode 100644
+--- /dev/null
++++ b/farm-with/hold.mjs
+@@ -0,0 +1,4 @@
++// a borrowed page's place (seat.sh --hold): taken, given back when it is let go, and when its owner is killed outright
++import { spawn, execSync } from 'node:child_process'; const f = process.env.HOLDER, held = () => +execSync('n=0; for i in $(seq 1 12); do exec 9>>/dev/shm/enc-seats/$i; flock -n 9 || n=$((n+1)); exec 9>&-; done; echo $n', { shell: '/bin/bash' }).toString(), wait = (ms) => new Promise(r => setTimeout(r, ms));
++const take = () => new Promise(ok => { const c = spawn(f, ['--hold'], { stdio: ['pipe', 'pipe', 'ignore'] }); c.stdout.once('data', () => { c.unref(); c.stdin.unref(); c.stdout.unref(); ok(c); }); });
++if (process.env.CHILD) { await take(); console.log('held'); setInterval(() => {}, 1000); } else { const a = held(), c = await take(), b = held(); c.kill(); await wait(400); const d = held(); const k = spawn(process.execPath, [process.argv[1]], { env: { ...process.env, CHILD: '1' }, stdio: ['ignore', 'pipe', 'inherit'] }); await new Promise(r => k.stdout.once('data', r)); const e = held(); k.kill('SIGKILL'); await wait(600); console.log('places taken: before', a, '· one held', b, '· let go', d, '· held by a script', e, '· the script killed outright', held()); process.exit(0); }
