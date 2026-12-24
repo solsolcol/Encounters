@@ -1,0 +1,293 @@
+diff --git a/farm-with/hsfarm.sh b/farm-with/hsfarm.sh
+new file mode 100644
+--- /dev/null
++++ b/farm-with/hsfarm.sh
+@@ -0,0 +1,36 @@
++#!/bin/bash
++# hsfarm.sh <time|prof> [slow] : on one of GitHub's machines, alone there: the pushed commit and the same with my change, built both, then each of their frames measured in turn (tools/gpu/hsprof.mjs, nothing drawn)
++set -u; [ -z "${INNER:-}" ] && { INNER=1 bash "$0" "$@" 2>&1 | tee -a $FARM_OUT/frames.txt | cut -c1-230 | head -n 60; exit ${PIPESTATUS[0]}; }; M=$1; S=${2:-1}; C=${CH:-e5c5}; H=$PWD; cp farm-with/hsprof.mjs tools/gpu/hsprof.mjs; T0=$SECONDS; say() { echo "$((SECONDS - T0))s $*"; }
++[ $M = prof ] && { sed -i "s/'--minify', //" tools/build.mjs; ENC_DISTLINK=1 ENC_NOZIP=1 npm run build > /tmp/a.txt 2>&1; say "before, names kept: $(tail -n 1 /tmp/a.txt)"; }
++mv dist distA; git apply --whitespace=nowarn farm-with/ab.diff || { echo "the change does not lie on this commit"; exit 1; }
++ENC_DISTLINK=1 ENC_NOZIP=1 npm run build > /tmp/b.txt 2>&1; say "after: $(tail -n 1 /tmp/b.txt)"; [ -f dist/index.html ] || { tail -n 20 /tmp/b.txt; exit 1; }; mv dist distB
++if [ $M = paint ]; then      # (how long the whole picture takes where painting is all the work: no card here, software paints it)
++  cp farm-with/hsame.mjs tools/gpu/hsame.mjs; for b in A B; do env CH=$C LEAD=${LEAD:-4} ENC_DIST=$H/dist$b OUT=/tmp/p$b EVAL=$H/farm-with/paint.js $([ $b = B ] && [ -n "${FRONT:-}" ] && echo FIRST=$H/farm-with/front.js) node tools/gpu/hsame.mjs $Q > /tmp/p$b.txt 2>&1 & [ $b = A ] && wait; done; wait; tail -n 2 /tmp/pA.txt /tmp/pB.txt | cut -c1-200
++  python3 -I - <<'P'
++import re
++R={}
++for b in 'AB':
++    k=None
++    for l in open(f'/tmp/p{b}.txt'):
++        m=re.match(r' *\d+s ([a-zA-Z]+) ([\d.]+) *$',l)
++        if m: k=m[1]+' '+m[2]
++        m=re.search(r'PAINT (\d+) (\d+)',l)
++        if m and k: R.setdefault(k,{})[b]=int(m[1])
++a=b=0
++for k,v in R.items():
++    if v.get('A') and v.get('B'): a+=v['A']; b+=v['B']; print(f"  {k:12s} {v['A']:6d} ms -> {v['B']:6d} ms  {100*(v['B']/v['A']-1):+.0f}%")
++print(f"  ALL {a} -> {b} ms, {100*(b/max(a,1)-1):+.1f}%")
++P
++  exit 0; fi
++Q="${Q:-open=5-60 knock=0-30 mirror=0-36 endA=0-30 play=0-30}"; N=${N:-2}
++for i in $(seq $N); do for b in A B; do env CH=$C SLOW=$S ENC_DIST=$H/dist$b OUT=$FARM_OUT/$b$i.json $([ $M = prof ] && echo PROF=1) node tools/gpu/hsprof.mjs $Q > /tmp/$b$i.txt 2>&1; say "$b $i: $(tail -n 1 /tmp/$b$i.txt)"; grep "PAGEERROR\|FAILED\|CONSOLE" /tmp/$b$i.txt | head -4 | cut -c1-200; done; done
++ls $FARM_OUT/A1.json $FARM_OUT/B1.json > /dev/null || { tail -n 12 /tmp/A1.txt /tmp/B1.txt; exit 1; }; A=$(ls $FARM_OUT/A*.json | paste -sd,); B=$(ls $FARM_OUT/B*.json | paste -sd,); python3 -I farm-with/hstime.py $A $B $C
++if [ $M = prof ]; then python3 -I - <<'P'
++import json,os
++O=os.environ['FARM_OUT']+'/'
++for b,w in (('A1','BEFORE'),('B1','AFTER')):
++    for r in json.load(open(O+b+'.json'))['runs']:
++        print(f"== {w} {r['film']} {r['from']}-{r['to']}"); print('\n'.join(f"  {s:7.3f} {t:7.3f} {f}" for f,s,t in r.get('fn',[])[:26]))
++P
++fi
++rm -f $FARM_OUT/*.json
+diff --git a/farm-with/hsprof.mjs b/farm-with/hsprof.mjs
+new file mode 100644
+--- /dev/null
++++ b/farm-with/hsprof.mjs
+@@ -0,0 +1,46 @@
++/* hsprof.mjs · WHAT EACH FRAME OF THE FINALE COSTS THE PAGE'S OWN THREAD (H-SPEED, 24 Dec 2026; R157: "make sure these additional props and objects are preloaded and do not cause sudden stutter, pauses or performance drops").
++     source tools/gpu/env.sh; ENC_DIST=<a build made without --minify, so the names are kept> [SLOW=4] [DRAW=1] [PROF=1] [ALLOC=1] [FPS=60] OUT=<file.json> node tools/gpu/hsprof.mjs open=5-110 knock=0-32 play=0-60 ...
++   The film runs on by itself, never sought: every frame the page's clock is moved 1/FPS on and the game's own frame let through once, so a film second is always FPS frames and two builds are asked for exactly the same work. For each frame its own milliseconds (wall and the thread's own processor time over the
++   whole range), and with PROF=1 the time by function, self and with what it calls. DRAW=1: really drawn on the card; else nothing is drawn and what is left is the page's own work alone.
++   A film that is not the opening plays in the opening's place (its frames under the opening's clock from second 43). play: the opening skipped, the room walked with the eyes. */
++import { chromium } from 'playwright'; import fs from 'node:fs'; import path from 'node:path'; import { LAUNCH, PAGE } from '../../testlib.mjs'; import { openDoor } from '../lab/door.mjs'; import { noDraw } from '../probes/nodraw.mjs';
++const CH = process.env.CH || 'e5c5', DIST = process.env.ENC_DIST || 'dist', FPS = +(process.env.FPS || 60), SLOW = +(process.env.SLOW || 1), DRAW = !!process.env.DRAW, PROF = !!process.env.PROF, ALLOC = !!process.env.ALLOC, OUT = process.env.OUT || '/tmp/hsprof.json', T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0).padStart(4) + 's', ...a);
++const asset = fs.readdirSync(path.join(DIST, 'assets')).find(f => new RegExp('^' + CH + '\\.[0-9a-f]+\\.js$').test(f)); let src = fs.readFileSync(process.env.CHFILE || path.join(DIST, 'assets', asset), 'utf8'); try { src = openDoor(src); } catch (e) { log('no door:', e.message); }
++const b = await chromium.launch(LAUNCH), ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }), p = await ctx.newPage(); let errs = 0; p.on('pageerror', e => { errs++; log('PAGEERROR', e.message.slice(0, 300)); }); p.on('console', m => { if (m.type() === 'error' && !/preload|AudioContext|404/.test(m.text())) log('CONSOLE', m.text().slice(0, 200)); });
++if (!DRAW) await noDraw(p);
++await p.addInitScript(() => { const raf = window.requestAnimationFrame.bind(window); let gate = false, held = []; window.requestAnimationFrame = (f) => { if (!gate) return raf(f); held.push(f); return 0; }; window.__gate = (on) => { gate = on; if (!on) { const h = held; held = []; for (const f of h) raf(f); } }; window.__run = (t) => { const h = held; held = []; for (const f of h) f(t); return h.length; };
++  const now0 = performance.now.bind(performance); window.__now0 = now0; let vt = 0, on = false; window.__clock = (go) => { if (go && !on) { vt = now0(); performance.now = () => vt; on = true; } }; window.__step = (ms) => { vt += ms; return vt; };
++  /* (a frame is let through whole; between frames a message's worth of rest, so promises and timers of the page run where they would) */
++  window.__roll = async (o) => { const E = window.__enc, own = new Float32Array(o.n), tick = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => r(); c.port2.postMessage(0); }), gl = E.renderer.getContext(), px = new Uint8Array(4); const w0 = now0();
++    for (let i = 0; i < o.n; i++) { const t = window.__step(1000 / o.fps); if (o.look && window.__look) window.__look(i / o.fps); const a = now0(); window.__run(t); own[i] = now0() - a; if (o.draw && (i % 3) === 2) { gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); } if ((i & 3) === 3) await tick(); }
++    return { own: Array.from(own, v => +v.toFixed(3)), all: now0() - w0, t: E.cine && E.cine.t ? +E.cine.t().toFixed(2) : null, state: E.getState() }; }; });
++if (process.env.CHAPTER !== 'plain') await p.route(new RegExp('/assets/' + CH + '\\.[0-9a-f]+\\.js$'), r => r.fulfill({ status: 200, contentType: 'text/javascript', body: src }));
++if (process.env.GAMEFILE) await p.route(/\/assets\/game\.[0-9a-f]+\.js$/, r => r.fulfill({ status: 200, contentType: 'text/javascript', body: fs.readFileSync(process.env.GAMEFILE, 'utf8') }));
++await p.route(/\/assets\/(opuspack|audiopack)[^/]*\.bin$/, r => r.fulfill({ status: 200, contentType: 'application/octet-stream', body: Buffer.from([0x4D, 0x5A, 0x50, 0x31, 2, 0, 0, 0, 0x7B, 0x7D]) }));
++await p.goto(PAGE + '?ch=' + CH + (DRAW ? '' : '&opt=lightWarm:0'), { waitUntil: 'load', timeout: 180000 }); await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000 });
++await p.evaluate(() => { const E = window.__enc; if (E.setMuted) E.setMuted(true); document.getElementById('startBtn').click(); }); await p.waitForFunction(() => window.__enc.getState() === 'cine', null, { timeout: 900000, polling: 100 }); log('the film has begun', asset);
++const cdp = await ctx.newCDPSession(p); await cdp.send('Performance.enable', { timeDomain: 'threadTicks' }).catch(() => cdp.send('Performance.enable')); const M = async () => Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(m => [m.name, m.value]));
++const FILMS = /const FILMS = `([\s\S]*?)`;/.exec(fs.readFileSync(new URL('./rec.mjs', import.meta.url), 'utf8'))[1], ev = (js) => p.evaluate((js) => window.__labEval(js), js), out = { asset, fps: FPS, slow: SLOW, draw: DRAW, runs: [] };
++await p.waitForTimeout(700); await p.evaluate(() => { window.__gate(true); window.__clock(true); }); if (SLOW > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: SLOW });
++let opened = false; const urlOf = (c) => (c.url || '').split('/').pop().replace(/\.[0-9a-f]{8,}\./, '.');
++for (const q of process.argv.slice(2)) { const [k, r] = q.split('='), [A, B] = (r || '0-20').split('-').map(Number), n = Math.round((B - A) * FPS); let pieces = [];
++  try {
++    if (k === 'open') { await p.evaluate(t => { window.__enc.cine.seek(t); window.__enc.cine.resume(); }, Math.max(0, A - 0.2)); pieces = [n]; }
++    else if (k === 'play') { await p.evaluate(() => { const E = window.__enc; if (E.getState() === 'cine') { E.cine.seek(20); E.cine.resume(); window.__run(window.__step(16)); E.cine.skip(); } }); for (let i = 0; i < 300; i++) { await p.evaluate(() => window.__roll({ n: 12, fps: 60 })); if (await p.evaluate(() => window.__enc.getState()) === "play") break; await p.waitForTimeout(100); } await p.evaluate(() => { const E = window.__enc, y0 = E.yaw.rotation.y; window.__look = (t) => { E.yaw.rotation.y = y0 + t * 0.35; E.pitch.rotation.x = 0.12 * Math.sin(t * 0.7); }; }); pieces = [n]; }
++    else { if (!opened) { await ev('window.X00 = F1.curFilm, 1'); opened = true; } await p.evaluate(() => { window.__enc.cine.seek(43); window.__enc.cine.resume(); });
++      await ev(`(() => { const Z = window.RECX; if (Z && Z.end) { try { Z.end(); } catch (e) { /* the last film's own end */ } } const K = ${FILMS}, [X, T] = K.of(${JSON.stringify(k)}); window.RECX = X; try { filmLightSet(null); if (typeof cabPeople === 'function') cabPeople(null); if (WORLD.cabAt) WORLD.cabAt(null); } catch (e) { /* none */ } if (X.begin) X.begin(F1.api, F1.s); window.RECO = ${A} - 43; const C = window.X00; C.frame = (t) => window.RECX.frame(t + window.RECO); C.begin = null; F1.keysX = 1; flLast = 0; return 1; })()`);
++      for (let left = n; left > 0; left -= 60 * FPS) pieces.push(Math.min(left, 60 * FPS)); }
++    await p.evaluate(o => window.__roll(o), { n: 12, fps: FPS, draw: DRAW }); await p.evaluate(() => { if (window.__C) { window.__C = {}; window.__V = {}; } });      // (a few unread, so that what a film lays once is laid)
++    const own = []; if (PROF) { await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: +(process.env.EVERY || 200) }); await cdp.send('Profiler.start'); } if (ALLOC) await cdp.send('HeapProfiler.startSampling', { samplingInterval: 2048, includeObjectsCollectedByMajorGC: true, includeObjectsCollectedByMinorGC: true });
++    if (process.env.GC) await b.startTracing(p, { categories: ['devtools.timeline', 'v8'] }); const m0 = await M(); let last = null; for (let i = 0; i < pieces.length; i++) { if (i) { await p.evaluate((d) => { window.RECO += d; window.__enc.cine.seek(43); window.__enc.cine.resume(); }, 60); } last = await p.evaluate(o => window.__roll(o), { n: pieces[i], fps: FPS, draw: DRAW, look: k === 'play' }); own.push(...last.own); }
++    const m1 = await M(), run = { film: k, from: A, to: B, n: own.length, own, end: last.t, state: last.state, script: +((m1.ScriptDuration - m0.ScriptDuration) * 1000 / own.length).toFixed(3), task: +((m1.TaskDuration - m0.TaskDuration) * 1000 / own.length).toFixed(3), heap: +(m1.JSHeapUsedSize / 1048576).toFixed(1) };
++    if (PROF) { const { profile } = await cdp.send('Profiler.stop'), byId = new Map(profile.nodes.map(x => [x.id, x])), dt = profile.timeDeltas, self = new Map(); profile.samples.forEach((id, i) => self.set(id, (self.get(id) || 0) + dt[i])); const F = new Map(), key = (c) => (c.functionName || '(anonymous)') + ' ' + urlOf(c) + ':' + (c.lineNumber + 1); const kids = new Map(profile.nodes.map(x => [x.id, x.children || []]));
++      const tot = new Map(), walk = (id, seen) => { const x = byId.get(id), kk = key(x.callFrame), mine = self.get(id) || 0; let s = mine; const first = !seen.has(kk); if (first) seen.add(kk); for (const c of kids.get(id)) s += walk(c, seen); if (first) { seen.delete(kk); const o = F.get(kk) || { self: 0, total: 0 }; o.total += s; F.set(kk, o); } const o = F.get(kk) || { self: 0, total: 0 }; o.self += mine; F.set(kk, o); return s; }; walk(profile.nodes[0].id, new Set());
++      run.fn = [...F].map(([f, o]) => [f, +(o.self / 1000 / own.length).toFixed(4), +(o.total / 1000 / own.length).toFixed(4)]).filter(x => x[2] > 0.004).sort((a, b) => b[1] - a[1]); if (process.env.TREE) { const T = []; const w2 = (id, d, path) => { const x = byId.get(id), kk = key(x.callFrame); let s = self.get(id) || 0; const ch = []; for (const c of kids.get(id)) { const r = w2(c, d + 1); s += r.s; ch.push(r); } return { k: kk, s, ch }; }; const rt = w2(profile.nodes[0].id, 0); const merge = (n) => { const m = new Map(); for (const c of n.ch) { const e = m.get(c.k); if (e) { e.s += c.s; e.ch.push(...c.ch); } else m.set(c.k, { k: c.k, s: c.s, ch: [...c.ch] }); } n.ch = [...m.values()].sort((a, b) => b.s - a.s); for (const c of n.ch) merge(c); return n; }; merge(rt); const pr = (n, d) => { const ms = n.s / 1000 / own.length; if (ms < +(process.env.TREE) || d > 26) return; T.push(' '.repeat(d) + ms.toFixed(3) + ' ' + n.k); for (const c of n.ch) pr(c, d + 1); }; pr(rt, 0); run.tree = T; } }
++    if (process.env.GC) { const T = JSON.parse((await b.stopTracing()).toString()).traceEvents.filter(e => e.ph === 'X' && /^(MinorGC|MajorGC)$/.test(e.name)); const g = (n) => T.filter(e => e.name === n).map(e => e.dur / 1000); run.gc = { minor: g('MinorGC'), major: g('MajorGC') }; for (const n of ['minor', 'major']) { const v = run.gc[n]; log('   the collector,', n + ':', v.length, 'times in', own.length, 'frames,', (v.reduce((x, y) => x + y, 0) / own.length).toFixed(3), 'ms a frame, the longest', v.length ? Math.max(...v).toFixed(2) : 0, 'ms'); } }
++    if (ALLOC) { const { profile: hp } = await cdp.send('HeapProfiler.stopSampling'), A2 = new Map(); const w = (n) => { const kk = (n.callFrame.functionName || '(anonymous)') + ' ' + urlOf(n.callFrame) + ':' + (n.callFrame.lineNumber + 1); A2.set(kk, (A2.get(kk) || 0) + n.selfSize); for (const c of n.children) w(c); }; w(hp.head); run.alloc = [...A2].map(([f, s]) => [f, Math.round(s / own.length)]).filter(x => x[1] > 20).sort((a, b) => b[1] - a[1]).slice(0, 60); }
++    const CC = await p.evaluate(() => { const c = window.__C || null, v = window.__V || null; window.__C = {}; window.__V = {}; return [c, v]; }); if (CC[0] && Object.keys(CC[0]).length) { log('   a frame:', Object.entries(CC[0]).map(([k, n]) => k + ' ' + (n / own.length).toFixed(1)).join(' · ')); if (CC[1]) log('   by version:', Object.entries(CC[1]).sort((a, b) => b[1] - a[1]).slice(0, 14).map(([k, n]) => k + ' ' + (n / own.length).toFixed(1)).join(' · ')); }
++    const s = own.slice().sort((a, b) => a - b), at = (x) => s[Math.floor(s.length * x)]; log(k, A + '-' + B, 'frames', own.length, '| own ms: mean', (own.reduce((a, b) => a + b, 0) / own.length).toFixed(2), 'middle', at(0.5).toFixed(2), '90th', at(0.9).toFixed(2), '99th', at(0.99).toFixed(2), 'longest', s[s.length - 1].toFixed(1), '| processor time a frame: script', run.script, 'task', run.task, '| heap', run.heap, 'MB', last.state, last.t); out.runs.push(run);
++  } catch (e) { log(k, 'FAILED', String(e && e.message || e).slice(0, 300)); }
++}
++fs.writeFileSync(OUT, JSON.stringify(out)); log('DONE, page errors', errs, OUT); await b.close(); process.exit(0);
+diff --git a/farm-with/hstime.py b/farm-with/hstime.py
+new file mode 100644
+--- /dev/null
++++ b/farm-with/hstime.py
+@@ -0,0 +1,14 @@
++# hstime.py <before.json,before2.json,...> <after.json,...> [words] : two builds' runs of hsprof.mjs side by side. At each frame the quickest of a build's runs is taken (what other programs or the collector took of one run is left out); then the mean, the middle, the 90th and 99th in a hundred, the longest,
++# the thread's own processor time a frame, and the memory held at the end. Below each film: the frames that are long in EVERY run of a build (over 2.5 times its middle): those are the game's own; the rest wander
++import json,sys
++A,B=[[json.load(open(f))['runs'] for f in x.split(',')] for x in sys.argv[1:3]]; W=' '.join(sys.argv[3:])
++q=lambda v,x: sorted(v)[int(len(v)*x)]
++def one(R,k):
++    F=[r[k] for r in R if k<len(r)]; n=min(len(f['own']) for f in F); v=[min(f['own'][i] for f in F) for i in range(n)]; m=q(v,.5); L=[i for i in range(n) if v[i]>2.5*m]; g=[]
++    for i in L:
++        if g and i-g[-1][1]<=2: g[-1][1]=i; g[-1][2]=max(g[-1][2],v[i])
++        else: g.append([i,i,v[i]])
++    return dict(f=F[0],mean=sum(v)/n,mid=m,p90=q(v,.9),p99=q(v,.99),max=max(v),cpu=min(f['task'] for f in F),heap=F[0]['heap'],long=len(L),at=g)
++for k in range(min(len(A[0]),len(B[0]))):
++    a,b=one(A,k),one(B,k); f=a['f']; p=lambda i: f"{100*(b[i]/a[i]-1):+.0f}%" if a[i] else '-'
++    print(f"{W} {f['film']} {f['from']}-{f['to']} s, {f['n']} frames at speed {A and json.load(open(sys.argv[1].split(',')[0]))['slow']}\n"+'\n'.join(f"   {n:7s} mean {x['mean']:.2f} middle {x['mid']:.2f} 90th {x['p90']:.2f} 99th {x['p99']:.1f} longest {x['max']:.0f} ms | processor {x['cpu']:.2f} ms | heap {x['heap']:.0f} MB | long in every run: {x['long']} frames {' '.join(f'{f0:.1f}s:{m:.0f}' for f0,m in [(f['from']+g[0]/60,g[2]) for g in x['at'][:16]])}" for n,x in (('before',a),('after',b)))+f"\n   {'':7s} mean {p('mean')} middle {p('mid')} 90th {p('p90')} 99th {p('p99')} processor {p('cpu')}")
+diff --git a/farm-with/ab.diff b/farm-with/ab.diff
+new file mode 100644
+--- /dev/null
++++ b/farm-with/ab.diff
+@@ -0,0 +1,177 @@
++diff --git a/masters/v26.0/parts/c_cast.js b/masters/v26.0/parts/c_cast.js
++index 389ae2dd..9aeec389 100644
++--- a/masters/v26.0/parts/c_cast.js
+++++ b/masters/v26.0/parts/c_cast.js
++@@ -732,6 +732,7 @@
++       if (!P) return false;
++       if (!P.ready) { P.cur = name; P.then.push(() => take(P, name, 0, restart)); return true; }
++       if (!P.acts[name]) { console.warn(P.key + ' has no take ' + name); return false; }
+++      if (P.owed > 0) poseOwed(P);                                              // (time still owed to a crowd's driver belongs to the takes as they were: poseOwed)
++       if (restart || P.cur !== name) { if (restart || P.w[name] < 0.01) P.acts[name].time = 0; }
++       if (P.span && P.span.name !== name) P.span = null;
++       if (!(P.win && P.win[name]) && !(P.span && P.span.name === name)) P.acts[name].timeScale = 1;       // (a take once windowed runs again when its window is gone)
++@@ -751,6 +752,7 @@
++     function pose(P, name, t, loop = false, name2 = null, k2 = 0, t2 = 0, name3 = null, k3 = 0, t3 = 0) {
++       if (!P || !P.ready) return;
++       if (!P.acts[name]) { noTake(P, name); return; }
+++      if (P.owed > 0) poseOwed(P);
++       if (name2 && !P.acts[name2]) noTake(P, name2);
++       if (name3 && !P.acts[name3]) noTake(P, name3);
++       for (const k in P.acts) { const w = k === name ? 1 - (name2 ? k2 : 0) - (name3 ? k3 : 0) : (k === name2 ? k2 : (k === name3 ? k3 : 0)); P.w[k] = w; P.acts[k].setEffectiveWeight(w); }
++@@ -781,6 +783,15 @@
++         P.clock += wdt * P.rate; windowTime(P);
++         if (P.span) spanTick(P, wdt);
++         if (P.rise) personSettle(P);
+++        /* (v34.0, 24 Dec 2026, H-SPEED) A CROWD'S DRIVER IS POSED ONLY FOR SOMEBODY IN THE PICTURE. Its clock, its takes' weights and its place in a bow go on as ever; the bones themselves, the dearest thing in this chapter's frame (two dozen bodies, a tenth of a millisecond each on a fast machine), wait until the
+++           engine finds one of its members in the picture of the drawing about to be made (memberSkin: cullBySphere's `seen`), and are then laid for that very moment, with all the time that has gone by since the last. Nobody else reads a driver's bones: it stands at the world's origin and is never drawn */
+++        if (P.lazy) { P.owed += wdt; continue; }
+++        poseNow(P, wdt);
+++      }
+++    }
+++    function poseOwed(P) { if (!(P.owed > 0) || !P.ready || P.filmT != null) return; const w = P.owed; P.owed = 0; poseNow(P, w); }
+++    /* a body laid for this moment, `wdt` seconds after it was last */
+++    function poseNow(P, wdt) {
++         armsBack(P);
++         P.mixer.update(wdt * P.rate);
++         if (P.hd) headDampLay(P);
++@@ -790,7 +801,6 @@
++         if (P.restLegs) seatLegsLay(P);
++         if (P.restHands && !(P.layK > 0)) restHandsLay(P);
++         if (!P.htLate) handsTrue(P);
++-      }
++     }
++     /* A TAKE PLAYED ONCE between two of its own moments, over `secs` seconds, eased at both ends (t1 may be before t0:
++        a rise played backwards is a sitting down), then HELD on a small window at its end (o.hold: seconds of the take,
++@@ -1752,7 +1762,7 @@
++       M0.lv[i] = src.map(sm => { const c = sm.clone(); c.bindMode = 'detached'; c.bindMatrix.identity(); c.bindMatrixInverse.identity();
++         c.frustumCulled = false; c.visible = false; M0.group.add(c); return c; });
++       M0.lvNow = -1;
++-      if (ctx.cullBySphere) ctx.cullBySphere(M0.group, 0, 0.75, 0, 1.6);         // a sitter or a stander, and room for a bow
+++      if (ctx.cullBySphere) { ctx.cullBySphere(M0.group, 0, 0.75, 0, 1.6, () => poseOwed(M0.D)); M0.D.lazy = !!M0.D.o.lazy; M0.D.owed = M0.D.owed || 0; }         // a sitter or a stander, and room for a bow
++     }
++ 
++     /* WHICH SKIN IS DRAWN, every frame, from the lens. b: a boundary is crossed only 7 % past it (no flicker). A missing
++diff --git a/masters/v26.0/parts/c_crowd.js b/masters/v26.0/parts/c_crowd.js
++index a1c5480e..4194fa01 100644
++--- a/masters/v26.0/parts/c_crowd.js
+++++ b/masters/v26.0/parts/c_crowd.js
++@@ -146,9 +146,9 @@
++     function buildCrowd() {
++       planCrowd();
++       for (const key of DEVOTEES) crowdDrivers[key] = {
++-        A: mkDriver(key, { take: 'seiza', centre: true, win: SIT, headDamp: SEIZA_LOOK, handsOn: KNEEL_HANDS, shoulders: KNEEL_SH, phase: (0.07 + 0.11 * DEVOTEES.indexOf(key)) * SITSPREAD }),
++-        B: mkDriver(key, { take: 'seiza', centre: true, win: SIT, headDamp: SEIZA_LOOK, handsOn: KNEEL_HANDS, shoulders: KNEEL_SH, phase: (0.55 + 0.09 * DEVOTEES.indexOf(key)) * SITSPREAD, rate: 0.86 }),
++-        S: mkDriver(key, { take: 'Idle_3', centre: true, phase: 0.13 * DEVOTEES.indexOf(key) }) };
+++        A: mkDriver(key, { take: 'seiza', centre: true, win: SIT, headDamp: SEIZA_LOOK, handsOn: KNEEL_HANDS, shoulders: KNEEL_SH, lazy: true, phase: (0.07 + 0.11 * DEVOTEES.indexOf(key)) * SITSPREAD }),
+++        B: mkDriver(key, { take: 'seiza', centre: true, win: SIT, headDamp: SEIZA_LOOK, handsOn: KNEEL_HANDS, shoulders: KNEEL_SH, lazy: true, phase: (0.55 + 0.09 * DEVOTEES.indexOf(key)) * SITSPREAD, rate: 0.86 }),
+++        S: mkDriver(key, { take: 'Idle_3', centre: true, lazy: true, phase: 0.13 * DEVOTEES.indexOf(key) }) };
++       for (const s of crowdSeats) { const D = crowdDrivers[DEVOTEES[s.body]][s.kind === 'stand' ? 'S' : s.half], p = s.at.arrive;
++         s.member = mkMember(D, p.x, p.z, p.ry, { s: s.s, mirror: s.mirror, parent: dayOne, blobW: s.kind === 'stand' ? 0.8 : 0.95, blobD: s.kind === 'stand' ? 0.7 : 1.0 });
++         /* a person is a thing he walks round: a column from the ground (collide() samples at a metre). (v26.2 debug: 0.3 m
++diff --git a/src/chapters/e4/e4c3.js b/src/chapters/e4/e4c3.js
++index 6fe6e7f0..58860961 100644
++--- a/src/chapters/e4/e4c3.js
+++++ b/src/chapters/e4/e4c3.js
++@@ -3505,6 +3505,7 @@
++       if (!P) return false;
++       if (!P.ready) { P.cur = name; P.then.push(() => take(P, name, 0, restart)); return true; }
++       if (!P.acts[name]) { console.warn(P.key + ' has no take ' + name); return false; }
+++      if (P.owed > 0) poseOwed(P);                                              // (time still owed to a crowd's driver belongs to the takes as they were: poseOwed)
++       if (restart || P.cur !== name) { if (restart || P.w[name] < 0.01) P.acts[name].time = 0; }
++       if (P.span && P.span.name !== name) P.span = null;
++       if (!(P.win && P.win[name]) && !(P.span && P.span.name === name)) P.acts[name].timeScale = 1;       // (a take once windowed runs again when its window is gone)
++@@ -3524,6 +3525,7 @@
++     function pose(P, name, t, loop = false, name2 = null, k2 = 0, t2 = 0, name3 = null, k3 = 0, t3 = 0) {
++       if (!P || !P.ready) return;
++       if (!P.acts[name]) { noTake(P, name); return; }
+++      if (P.owed > 0) poseOwed(P);
++       if (name2 && !P.acts[name2]) noTake(P, name2);
++       if (name3 && !P.acts[name3]) noTake(P, name3);
++       for (const k in P.acts) { const w = k === name ? 1 - (name2 ? k2 : 0) - (name3 ? k3 : 0) : (k === name2 ? k2 : (k === name3 ? k3 : 0)); P.w[k] = w; P.acts[k].setEffectiveWeight(w); }
++@@ -3554,6 +3556,15 @@
++         P.clock += wdt * P.rate; windowTime(P);
++         if (P.span) spanTick(P, wdt);
++         if (P.rise) personSettle(P);
+++        /* (v34.0, 24 Dec 2026, H-SPEED) A CROWD'S DRIVER IS POSED ONLY FOR SOMEBODY IN THE PICTURE. Its clock, its takes' weights and its place in a bow go on as ever; the bones themselves, the dearest thing in this chapter's frame (two dozen bodies, a tenth of a millisecond each on a fast machine), wait until the
+++           engine finds one of its members in the picture of the drawing about to be made (memberSkin: cullBySphere's `seen`), and are then laid for that very moment, with all the time that has gone by since the last. Nobody else reads a driver's bones: it stands at the world's origin and is never drawn */
+++        if (P.lazy) { P.owed += wdt; continue; }
+++        poseNow(P, wdt);
+++      }
+++    }
+++    function poseOwed(P) { if (!(P.owed > 0) || !P.ready || P.filmT != null) return; const w = P.owed; P.owed = 0; poseNow(P, w); }
+++    /* a body laid for this moment, `wdt` seconds after it was last */
+++    function poseNow(P, wdt) {
++         armsBack(P);
++         P.mixer.update(wdt * P.rate);
++         if (P.hd) headDampLay(P);
++@@ -3563,7 +3574,6 @@
++         if (P.restLegs) seatLegsLay(P);
++         if (P.restHands && !(P.layK > 0)) restHandsLay(P);
++         if (!P.htLate) handsTrue(P);
++-      }
++     }
++     /* A TAKE PLAYED ONCE between two of its own moments, over `secs` seconds, eased at both ends (t1 may be before t0:
++        a rise played backwards is a sitting down), then HELD on a small window at its end (o.hold: seconds of the take,
++@@ -4546,7 +4556,7 @@
++       M0.lv[i] = src.map(sm => { const c = sm.clone(); c.bindMode = 'detached'; c.bindMatrix.identity(); c.bindMatrixInverse.identity();
++         c.frustumCulled = false; c.visible = false; M0.group.add(c); return c; });
++       M0.lvNow = -1;
++-      if (ctx.cullBySphere) ctx.cullBySphere(M0.group, 0, 0.75, 0, 1.6);         // a sitter or a stander, and room for a bow
+++      if (ctx.cullBySphere) { ctx.cullBySphere(M0.group, 0, 0.75, 0, 1.6, () => poseOwed(M0.D)); M0.D.lazy = !!M0.D.o.lazy; M0.D.owed = M0.D.owed || 0; }         // a sitter or a stander, and room for a bow
++     }
++ 
++     /* WHICH SKIN IS DRAWN, every frame, from the lens. b: a boundary is crossed only 7 % past it (no flicker). A missing
++@@ -5039,9 +5049,9 @@
++     function buildCrowd() {
++       planCrowd();
++       for (const key of DEVOTEES) crowdDrivers[key] = {
++-        A: mkDriver(key, { take: 'seiza', centre: true, win: SIT, headDamp: SEIZA_LOOK, handsOn: KNEEL_HANDS, shoulders: KNEEL_SH, phase: (0.07 + 0.11 * DEVOTEES.indexOf(key)) * SITSPREAD }),
++-        B: mkDriver(key, { take: 'seiza', centre: true, win: SIT, headDamp: SEIZA_LOOK, handsOn: KNEEL_HANDS, shoulders: KNEEL_SH, phase: (0.55 + 0.09 * DEVOTEES.indexOf(key)) * SITSPREAD, rate: 0.86 }),
++-        S: mkDriver(key, { take: 'Idle_3', centre: true, phase: 0.13 * DEVOTEES.indexOf(key) }) };
+++        A: mkDriver(key, { take: 'seiza', centre: true, win: SIT, headDamp: SEIZA_LOOK, handsOn: KNEEL_HANDS, shoulders: KNEEL_SH, lazy: true, phase: (0.07 + 0.11 * DEVOTEES.indexOf(key)) * SITSPREAD }),
+++        B: mkDriver(key, { take: 'seiza', centre: true, win: SIT, headDamp: SEIZA_LOOK, handsOn: KNEEL_HANDS, shoulders: KNEEL_SH, lazy: true, phase: (0.55 + 0.09 * DEVOTEES.indexOf(key)) * SITSPREAD, rate: 0.86 }),
+++        S: mkDriver(key, { take: 'Idle_3', centre: true, lazy: true, phase: 0.13 * DEVOTEES.indexOf(key) }) };
++       for (const s of crowdSeats) { const D = crowdDrivers[DEVOTEES[s.body]][s.kind === 'stand' ? 'S' : s.half], p = s.at.arrive;
++         s.member = mkMember(D, p.x, p.z, p.ry, { s: s.s, mirror: s.mirror, parent: dayOne, blobW: s.kind === 'stand' ? 0.8 : 0.95, blobD: s.kind === 'stand' ? 0.7 : 1.0 });
++         /* a person is a thing he walks round: a column from the ground (collide() samples at a metre). (v26.2 debug: 0.3 m
++diff --git a/src/main.js b/src/main.js
++index 372960a5..ff25e07d 100644
++--- a/src/main.js
+++++ b/src/main.js
++@@ -1340,7 +1340,7 @@ function treeKit() {
++ /* v15: every engine optimization has a switch, ON by default, so a probe can
++    draw the SAME frozen frame with it off and on and compare every pixel —
++    the proof that an optimization changed nothing on screen. */
++-const OPT = { bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true };
+++const OPT = { poseSeen: true, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true };
++ /* a probe may switch any of them off from the address (`?opt=boneSkip:0,warmTiny:0`),
++    so a switch that acts at LOAD time can be compared build against itself */
++ { const m = /[?&]opt=([^&]*)/.exec(location.search);
++@@ -2020,7 +2020,9 @@ function cullEachInstance(im) {
++    frames and the loading warm-up restore everything. */
++ const sphereCull = new Set();
++ const _scV = new THREE.Vector3();
++-function cullBySphere(root, cx, cy, cz, radius) {
+++/* v34.0 (24 Dec 2026, H-SPEED) `seen`: called for this root on every drawing it stands in the picture of, after everything that moves has moved and before anything is drawn (cullSpheres: the lens is the one the drawing will be made from). Who poses a body there instead of in his own tick poses it only while
+++   somebody can see it, and never a drawing late: `kit`'s own first user is episode 4 chapter 3's crowd, two dozen mixers for people behind the lens (`?opt=poseSeen:0` asks for every root, seen or not) */
+++function cullBySphere(root, cx, cy, cz, radius, seen) {
++   /* v26.8: a root registered AGAIN while it is culled (a chapter adding a body's level later) has its meshes' own masks
++      given back first: read while culled, the cull's 0 was taken as theirs, and they were never drawn again (episode 4
++      chapter 3's man in trance: his near body dark from the festival film's first frame, measured layers.mask 0 under
++@@ -2029,7 +2031,7 @@ function cullBySphere(root, cx, cy, cz, radius) {
++   const meshes = [];
++   root.traverse(o => { if (o.isMesh || o.isPoints || o.isLine || o.isSprite) meshes.push(o); });
++   if (!meshes.length || !(radius > 0)) return;
++-  root.userData.__sc = { c: new THREE.Vector3(cx, cy, cz), r: radius, meshes, masks: meshes.map(m => m.layers.mask), out: false,
+++  root.userData.__sc = { c: new THREE.Vector3(cx, cy, cz), r: radius, meshes, masks: meshes.map(m => m.layers.mask), out: false, seen: typeof seen === 'function' ? seen : null,
++                          casts: meshes.some(m => m.castShadow) };
++   sphereCull.add(root);
++ }
++@@ -2050,6 +2052,7 @@ function cullSpheres(cam, shadowFrame, frustum) {
++       const r = u.r * root.matrixWorld.getMaxScaleOnAxis();
++       for (const pl of frustum.planes) if (pl.distanceToPoint(_scV) < -r) { inside = false; break; }
++     }
+++    if (u.seen !== null && (inside || !OPT.poseSeen)) u.seen();
++     if (inside) { if (u.out) sphereCullShow(root); }
++     else if (!u.out) {
++       u.meshes.forEach((m, i) => { u.masks[i] = m.layers.mask; m.layers.mask = 0; });   // remember whatever it had
