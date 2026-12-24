@@ -117,16 +117,17 @@
   const GR = (o) => Object.assign({ black: 0.02, contrast: 0.32, sat: 1.0, glow: 0.4, knee: 0.66, grain: 0.035, vignette: 0.38, split: 0.7, foot: 0,
                                     shadow: [0.93, 0.97, 1.07], high: [1.06, 1.0, 0.92] }, o);
   const GRADES = {
-    ROOM: GR({ black: 0.008, contrast: 0.294, foot: 2 }),
-    LAMPS: GR({ black: 0.008, contrast: 0.313, foot: 2, glow: 0.55, knee: 0.6, vignette: 0.46, shadow: [0.86, 0.95, 1.12], high: [1.1, 1.0, 0.86] }),
-    HALL: GR({ black: 0.01, contrast: 0.331, foot: 2.1, glow: 0.5, knee: 0.62, vignette: 0.46, shadow: [0.92, 0.96, 1.05], high: [1.08, 1.0, 0.88] }),
-    HALL12: GR({ black: 0.008, contrast: 0.294, foot: 2, glow: 0.42, vignette: 0.42, shadow: [0.92, 0.98, 1.08], high: [1.0, 1.0, 1.0] }),
-    LOBBY: GR({ black: 0.008, contrast: 0.276, foot: 1.8, glow: 0.48, knee: 0.64, vignette: 0.36 }),
-    STREET: GR({ black: 0.014, contrast: 0.368, foot: 1.7, sat: 1.1, glow: 0.75, knee: 0.55, vignette: 0.42, shadow: [0.84, 1.0, 1.12], high: [1.12, 1.0, 0.84] }),
-    TAXI: GR({ black: 0.008, contrast: 0.331, foot: 1.6, glow: 0.7, knee: 0.55, vignette: 0.52, shadow: [0.86, 0.98, 1.12], high: [1.1, 1.0, 0.86] }),
-    MORNING: GR({ black: 0.004, contrast: 0.184, foot: 1, glow: 0.25, knee: 0.8, grain: 0.02, vignette: 0.2, sat: 0.96, shadow: [0.98, 1.0, 1.03], high: [1.04, 1.0, 0.96] }),
+    /* (24 Dec 2026: build 179 had lifted every dark by `foot`, because deep shadows had closed up; a blind judge saw fourteen moments in three ways: the lightest was last six times, the old deepest best in the taxi and the street, half way best or second everywhere else) */
+    ROOM: GR({ black: 0.014, contrast: 0.307, foot: 1 }),
+    LAMPS: GR({ black: 0.014, contrast: 0.3265, foot: 1, glow: 0.55, knee: 0.6, vignette: 0.46, shadow: [0.86, 0.95, 1.12], high: [1.1, 1.0, 0.86] }),
+    HALL: GR({ black: 0.0175, contrast: 0.3455, foot: 1.05, glow: 0.5, knee: 0.62, vignette: 0.46, shadow: [0.92, 0.96, 1.05], high: [1.08, 1.0, 0.88] }),
+    HALL12: GR({ black: 0.014, contrast: 0.307, foot: 1, glow: 0.42, vignette: 0.42, shadow: [0.92, 0.98, 1.08], high: [1.0, 1.0, 1.0] }),
+    LOBBY: GR({ black: 0.014, contrast: 0.288, foot: 0.9, glow: 0.48, knee: 0.64, vignette: 0.36 }),
+    STREET: GR({ black: 0.035, contrast: 0.4, sat: 1.1, glow: 0.75, knee: 0.55, vignette: 0.42, shadow: [0.84, 1.0, 1.12], high: [1.12, 1.0, 0.84] }),
+    TAXI: GR({ black: 0.02, contrast: 0.36, glow: 0.7, knee: 0.55, vignette: 0.52, shadow: [0.86, 0.98, 1.12], high: [1.1, 1.0, 0.86] }),
+    MORNING: GR({ black: 0.007, contrast: 0.192, foot: 0.5, glow: 0.25, knee: 0.8, grain: 0.02, vignette: 0.2, sat: 0.96, shadow: [0.98, 1.0, 1.03], high: [1.04, 1.0, 0.96] }),
     /* (R33's F4) the dawn: warm and soft, the light blooming a little, the shadows cool */
-    DAWN: GR({ black: 0.006, contrast: 0.239, foot: 1.2, glow: 0.55, knee: 0.66, grain: 0.03, vignette: 0.34, sat: 1.05, shadow: [0.9, 0.96, 1.1], high: [1.1, 1.0, 0.88] }),
+    DAWN: GR({ black: 0.0105, contrast: 0.2495, foot: 0.6, glow: 0.55, knee: 0.66, grain: 0.03, vignette: 0.34, sat: 1.05, shadow: [0.9, 0.96, 1.1], high: [1.1, 1.0, 0.88] }),
     /* (R33, the AAA pass's C4: "play as visions") A GLIMPSE'S OWN LOOK, laid over the place's while the vision shows and for a
        moment when what it showed comes true: drained and cold, its blacks crushed, its light blooming, a heavy dark edge and
        coarse grain, so a vision is never read as the room as it is (build 129's glimpses read as "a foggy picture of a
@@ -256,7 +257,7 @@
        window, the lobby, the street, the taxi) and the music that is always under the picture (R56 of e5c3): his room's,
        THE EXCHANGE's three layers, the cards', the season's close */
     /* (R109: the opening's own loops, unpacked before it begins: main.js introSamples) */
-    introBeds: ['u55bstreet', 'u55btaxi', 'u55blobby', 'u55bcor'],
+    introBeds: ['u55bstreet', 'u55btaxi', 'u55blobby', 'u55bcor', 'u55carp1', 'u55carp2', 'u55carp3', 'u55carp4', 'u55carp5', 'u55tile1', 'u55tile2', 'u55tile3', 'u55tile4'],      // (and the steps its people take: played by their feet, no cue of the film's)
     ambience: { beds: [['u55bac', 0], ['u55bcor', 0], ['u55bcity', 0], ['u55blobby', 0], ['u55bstreet', 0], ['u55btaxi', 0],
                        ['u55mroom', 0], ['u55chant', 0], ['u55mxhigh', 0], ['u55mxheld', 0], ['u55mcard', 0], ['u55mclose', 0],
                        ['u55glimhum', 0],      // (R33's C4: a glimpse's hum in Spirit Vision, louder the nearer he stands: c_play.js glimTick)

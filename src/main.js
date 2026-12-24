@@ -16211,7 +16211,7 @@ function voiceDecode() {
    narration lines must find their buffers ready (see LEARNINGS on the
    fire-once decode race).                                                 */
 function warmPlaySet() {
-  packWarm(['strings', 'whisper', 'boom', 'dread', 'swoosh', 'sobbing',
+  packWarm(['strings', 'whisper', 'boom', 'dread', 'swoosh', 'sobbing', 'paper',      // ('paper', the question's own rustle: HUNT-OLD, 24 Dec 2026: after a Continue it was asked for before it was ready, so the first question of a sitting opened in silence)
             'gscream', 'breath', 'ghostloop', 'heart', 'kick', 'ulost',
             'vghost', 'vfaint', 'vlow', 'vlost',
             'vscare1', 'vscare2', 'vscare3', 'vscare4']);
@@ -22613,7 +22613,9 @@ const STING_SAMPLE = {
   u55glimhum: ['u55glimhum', 1],    // loop, 7.63 s, cue ~0.7: a glimpse's thing in Spirit Vision: a faint hum, louder nearer, to be found by (R33's C4) (a loop)
   u55heart: ['u55heart', 1],        // loop, 1.23 s, cue ~0.7: DON'T MOVE: his heartbeat (a loop)
   u55herbreath: ['u55herbreath', 1],// loop, 7.63 s, cue ~0.7: Cheryl's fear heard (R33's E3): her breathing, close, while she is frightened beside him (a loop)
-  u55herwalk: ['u55herwalk', 1],    // fx, 3.27 s, cue ~0.8: Cheryl's footsteps on the carpet as she hurries (R33's E3); its hit at 2.19 s
+  /* one step each, 0.30 s, its foot down at 0.02 s: every footfall of hers and his in the films, on the hotel's carpet (carp) and on the porch's stone and the lobby's floor (tile): c_yfilm.js footFall; masters/v33.0/sound/steps/make.py */
+  u55carp1: ['u55carp1', 1], u55carp2: ['u55carp2', 1], u55carp3: ['u55carp3', 1], u55carp4: ['u55carp4', 1], u55carp5: ['u55carp5', 1],
+  u55tile1: ['u55tile1', 1], u55tile2: ['u55tile2', 1], u55tile3: ['u55tile3', 1], u55tile4: ['u55tile4', 1],
   u55case: ['u55case', 1],          // fx, 3.48 s, cue ~0.3: her suitcase rolling behind her on its wheels (R108, R113), a steady low rumble with a click at each tile joint; cued once a walk of hers, under her steps
   u55ice: ['u55ice', 1],            // fx, 2.89 s, cue ~0.8: the ice machine down the corridor (the chapter clock); its hit at 0.04 s
   u55inhale: ['u55inhale', 1],      // fx, 1.01 s, cue ~0.8: HOLD YOUR BREATH: the breath taken; its hit at 0.24 s

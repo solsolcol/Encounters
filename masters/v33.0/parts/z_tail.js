@@ -77,8 +77,6 @@
       sfx(T.lift + 0.75, 'u55liftdoor', 0.45);
       sfx(T.hall - 0.35, 'u55ding', 0.55);
       sfx(T.hall + 0.0, 'u55liftdoor', 0.6);
-      sfx(T.hall + 0.95, 'u55herwalk', 0.34);
-      sfx(T.hall + 4.2, 'u55herwalk', 0.42);
       sfx(T.ch55o10 + 3.25, 'u55card', 0.5);
       sfx(T.zv55o9 - 0.65, 'u55door', 0.42);
       sfx(T.shut - 1.4, 'u55card', 0.55);
@@ -121,7 +119,7 @@
 //@@CUE knockB
     }
     /* (M8) a blow through her open door as she turns to look; her room's air as he follows her in (c_yfilm.js) */
-    { const sfx = api.sfx; sfx(T.turn - 0.35, 'u55bang2', 0.95); sfx(T.follow + 0.1, 'u55herwalk', 0.42); sfx(T.follow + 3.5, 'u55herwalk', 0.32); }
+    { const sfx = api.sfx; sfx(T.turn - 0.35, 'u55bang2', 0.95); }
     step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
   }
   function filmKnock(c, s, api) {
@@ -257,7 +255,7 @@
         /* (what each picture shows is heard, far off: his door; the bell on the desk; the hook straining until it gives, the mirror sliding, the suitcase) */
         if (n === 1) { sfx(T.vis + 0.1, 'u55zbreath', 0.5); sfx(T.m1 + 0.02, 'u55door', 0.7); }
         if (n === 2) sfx(T.m1 + 0.05, 'u55deskbell', 0.22);
-        if (n === 3) { sfx(T.m1 - 1.91, 'u55creak', 0.8); sfx(T.m1 - 0.1, 'u55rattle', 0.55); sfx(T.m2 - 1.22, 'u55slide', 0.5); sfx(T.m2 + 0.1, 'u55herwalk', 0.45); } }
+        if (n === 3) { sfx(T.m1 - 1.91, 'u55creak', 0.8); sfx(T.m1 - 0.1, 'u55rattle', 0.55); sfx(T.m2 - 1.22, 'u55slide', 0.5); } }
       step(T.end, () => { if (K && K.chill) K.chill(0, { secs: 0 }); F.end(); });
     };
   }

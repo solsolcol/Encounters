@@ -19,7 +19,9 @@
     'u55wallsnarl',
     /* (R33, 21 Dec 2026: the AAA pass's sound and story: the finale's theme, the exchange's rising layer, the hotel at one in the
        morning (two guests passing his door, the lift far off), her breath, her steps and a swallowed sob, his held breath) */
-    'u55theme', 'u55mrise', 'u55passby', 'u55dingfar', 'u55herbreath', 'u55herwalk', 'u55case', 'u55sob', 'u55zbreath',
+    'u55theme', 'u55mrise', 'u55passby', 'u55dingfar', 'u55herbreath', 'u55case', 'u55sob', 'u55zbreath',
+    /* (R207, 24 Dec 2026) one step each: a footfall of hers or his on the carpet, and on the porch's stone and the lobby's floor (c_yfilm.js footFall; in place of one recording of a hurried walk) */
+    'u55carp1', 'u55carp2', 'u55carp3', 'u55carp4', 'u55carp5', 'u55tile1', 'u55tile2', 'u55tile3', 'u55tile4',
     /* (R48, R50, 21 Dec 2026) his mirror's glass and frame rattling on its hooks at each blow */
     'u55rattle',
     /* (R52, 21 Dec 2026) her landing on the carpet when her fall is not caught */

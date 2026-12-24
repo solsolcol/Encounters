@@ -701,7 +701,7 @@
           F1.seg = seg;
           filmLife(name, t, keys);
           if (post) post(t);
-          f1Levels();
+          f1Levels(); stepsSound();
         },
         /* (the lens's own turn, which only an ending's knock aside writes, given back however the film ends: a skip in the
            middle of a knock leaves no frame after it to take it back) */
@@ -861,7 +861,7 @@
     const GAIT55 = { cheryl: { Quick_Walk: [0.183, 0.5], Walk_Hurry: [0.183, 0.5] }, zavier: { Walk_Even: [0.017, 0.51667], Walk_Hurry: [0.017, 0.51667] } };
     function stepClock(t, t0, t1, L, pace, G, ta = 0.55, td = 0.75) {
       const D = Math.max(1e-3, t1 - t0), a = Math.min(ta, D * 0.35), d = Math.min(td, D * 0.4), V = L / (D - a / 2 - d / 2), x = Math.min(D, Math.max(0, t - t0)), A = 2 * a / 3, C = D - a - d, E = 2 * d / 3;
-      const F = x < a ? A * Math.pow(x / a, 1.5) : x > D - d ? A + C + E * (1 - Math.pow((D - x) / d, 1.5)) : A + x - a, S = (A + C + E) * V / pace, n = G ? Math.max(1, Math.ceil(S / G[1] - 0.12)) : 0, s = G ? n * G[1] / S : 1;
+      const F = x < a ? A * Math.pow(x / a, 1.5) : x > D - d ? A + C + E * (1 - Math.pow((D - x) / d, 1.5)) : A + x - a, S = Math.max(1e-4, (A + C + E) * V / pace), n = G ? Math.max(1, Math.ceil(S / G[1] - 0.12)) : 0, s = G ? n * G[1] / S : 1;
       const v = x < a ? x / a : x > D - d ? (D - x) / d : 1; return { ph: (G ? G[0] : 0) + s * F * V / pace, w: Math.min(1, 1 / s) * Math.sqrt(v) * smo(c01(v / 0.35)), n };
     }
     const TSTEP = 0.36, turnSteps = (a) => Math.abs(a) < 0.25 ? 0 : Math.max(1, Math.round(Math.abs(a) / 1.05));
@@ -882,21 +882,28 @@
        they slid 5 to 30 cm. So a walk has its footprints: where each foot stands before it, under the body at the middle of each of its steps, and where it stands at the end; between two prints the foot goes as the take's own foot goes (`q`, how much
        of its way to the next print it has done at each moment of a stride, read once from the body itself), lifted as the pose lifts it and a little more where the steps are small; the leg is laid to it (armTo) and the foot keeps the way it pointed.
        All of it a function of the film's clock. Taken off before anything poses them again (feetBack) */
-    const _ftA = new THREE.Vector3(), _ftB = new THREE.Vector3(), _ftQ = new THREE.Quaternion(), _ftP = new THREE.Quaternion(), _ftY = new THREE.Quaternion(), _ftU = new THREE.Vector3(0, 1, 0);
+    const _ftA = new THREE.Vector3(), _ftB = new THREE.Vector3(), _ftQ = new THREE.Quaternion(), _ftP = new THREE.Quaternion(), _ftY = new THREE.Quaternion(), _ftU = new THREE.Vector3(0, 1, 0), _ftE = new THREE.Vector3();
     function feetBack(P) { const F = P && P.ft; if (!F || !F.on) return; for (const r of F.R) { r.up.quaternion.copy(r.sUp); r.fore.quaternion.copy(r.sFore); r.foot.quaternion.copy(r.sFoot); } F.on = false; }
     function feetOf(P, take, rest, G) {
-      const F = P.ft || (P.ft = { on: false, T: {}, S: {}, R: ['Left', 'Right'].map(s => { const b = (n) => slBone(P, s + n), up = b('UpLeg'), fore = b('Leg'), foot = b('Foot'); return up && fore && foot ? { up, fore, foot, sUp: new THREE.Quaternion(), sFore: new THREE.Quaternion(), sFoot: new THREE.Quaternion() } : null; }) }); if (F.R.some(r => !r)) return null;
+      const F = P.ft || (P.ft = { on: false, T: {}, S: {}, R: ['Left', 'Right'].map(s => { const b = (n) => slBone(P, s + n), up = b('UpLeg'), fore = b('Leg'), foot = b('Foot'); return up && fore && foot ? { up, fore, foot, sUp: new THREE.Quaternion(), sFore: new THREE.Quaternion(), sFoot: new THREE.Quaternion(), tip: (b('ToeBase') || foot.children[0] || { position: _ftU }).position.clone().normalize() } : null; }) }); if (F.R.some(r => !r)) return null;
       const read = () => { P.group.updateWorldMatrix(true, true); return F.R.map(r => { r.foot.getWorldPosition(_ftA); P.group.worldToLocal(_ftA); return [_ftA.x, _ftA.y, _ftA.z]; }); };
       if (!F.S[rest]) { pose(P, rest, 0, true); F.S[rest] = read(); }
       if (!F.T[take]) { const M = 24, X = []; for (let k = 0; k <= M; k++) { pose(P, take, G[0] + 2 * G[1] * k / M, true); X.push(read()); } const st = X[0][0][1] <= X[0][1][1] ? 0 : 1, pc = paceOf(P, take) * 2 * G[1];      // (`st`: the foot that stands as the other swings by it)
         /* (each foot from the middle of its own time on the ground: the standing one from here, the other from half a stride on) */
         const q = [0, 1].map(i => { const o = i === st ? 0 : M / 2, f = (k) => X[(k + o) % M][i][2] + pc * k / M, a = f(0), Q = []; let m = 0; for (let k = 0; k <= M; k++) { m = Math.max(m, Math.min(1, (f(k) - a) / pc)); Q.push(m); } Q[M] = 1; return Q; });
-        F.T[take] = { st, q, off: [0, 1].map(i => { const p = X[i === st ? 0 : M / 2][i]; return [p[0], p[2]]; }) }; }
+        F.T[take] = { st, q, land: q.map(Q => Q.findIndex(v => v > 0.97) / M), off: [0, 1].map(i => { const p = X[i === st ? 0 : M / 2][i]; return [p[0], p[2]]; }) }; }
       return F;
     }
     /* (all of it read once, under the curtain, as the two of them have landed: d_play.js ready) */
     function feetWarm() { for (const P of [cast.cheryl, cast.zavier]) { if (!P || !P.ready || P.ftWarm) continue; P.ftWarm = true; const GG = GAIT55[nameOf(P)], cur = P.cur; feetBack(P);
       for (const k in GG) if (P.acts[k]) for (const r of ['Rest', 'Tremble']) if (P.acts[r]) feetOf(P, k, r, GG[k]); if (cur && P.acts[cur]) pose(P, cur, P.acts[cur].time, true); P.filmT = null; } }
+    /* AN ANKLE OPENS ONLY SO FAR (24 Dec 2026, H-REVIEW: at her turn from the desk one foot pointed along its own shin). A leg sent back to its print, the foot kept at the take's own pitch, could straighten the ankle to 178 degrees where a stride's toe-off
+       opens it to 162. Past 148 it gives, softly, and never passes 164: the foot turned about the line across it, the toe drawn up by no more than that takes, nothing else of the body touched. (Laid flat by how far its print was, it moved the foot so fast
+       that the rule that eases a snapped body took hold of the whole of it) */
+    function ankleHeld(r, yw, hold) {
+      r.foot.getWorldPosition(_ftA); r.fore.getWorldPosition(_ftB); _ftB.subVectors(_ftA, _ftB).normalize(); _ftA.copy(r.tip).applyQuaternion(_ftQ); _ftE.set(-Math.cos(yw), 0, Math.sin(yw));      // down the shin, along the foot, across it
+      const along = _ftB.dot(_ftA) - _ftB.dot(_ftE) * _ftA.dot(_ftE), x = Math.atan2(_ftB.cross(_ftA).dot(_ftE), along), soft = 0.56, room = 0.28; if (x < soft) { _ftY.setFromAxisAngle(_ftE, (soft - x - room * Math.tanh((soft - x) / room)) * hold); _ftQ.premultiply(_ftY); }
+    }
     function feetLay(P, W, t, rest) {
       const G = W.G, F = P.ft, T = F.T[W.take], S = F.S[rest], N = W.N, kap = (u) => (W.step(u).ph - G[0]) / G[1] + W.n0, K = kap(t), hold = smo(c01((t - W.tb) / 0.2)) * smo(c01((W.te - t) / 0.2)); if (!(hold > 0) || !(N > 0)) return;
       const when = (k) => { if (k <= 0) return W.tb; if (k >= N) return W.te; let a = W.tb, b = W.te; for (let i = 0; i < 26; i++) { const m = (a + b) / 2; if (kap(m) < k) a = m; else b = m; } return (a + b) / 2; };
@@ -910,9 +917,31 @@
         r.sUp.copy(r.up.quaternion); r.sFore.copy(r.fore.quaternion); r.sFoot.copy(r.foot.quaternion); r.foot.getWorldPosition(_ftA); r.foot.getWorldQuaternion(_ftQ);
         _ftB.set(lp(_ftA.x, lp(p0[0], p1[0], q), hold), _ftA.y + (0.03 + 0.03 * Math.min(1, far / 0.3)) * 4 * q * (1 - q) * Math.max(1 - w, first || last ? 0.8 : 0) * Math.min(1, far / 0.06), lp(_ftA.z, lp(p0[1], p1[1], q), hold));
         r.fore.getWorldPosition(_ftA); _ftA.x += Math.sin(B.ry) * 0.6; _ftA.z += Math.cos(B.ry) * 0.6; armTo({ up: r.up, fore: r.fore, hand: r.foot }, _ftB, _ftA);
-        _ftY.setFromAxisAngle(_ftU, angTo(B.ry, yw) * hold); _ftQ.premultiply(_ftY); r.foot.parent.getWorldQuaternion(_ftP); r.foot.quaternion.copy(_ftP.invert().multiply(_ftQ)); r.foot.updateWorldMatrix(false, true); }
+        _ftY.setFromAxisAngle(_ftU, angTo(B.ry, yw) * hold); _ftQ.premultiply(_ftY); ankleHeld(r, yw, hold); r.foot.parent.getWorldQuaternion(_ftP); r.foot.quaternion.copy(_ftP.invert().multiply(_ftQ)); r.foot.updateWorldMatrix(false, true); }
       F.on = true;
     }
+    /* EVERY FOOTFALL HEARD AS IT IS SEEN (R207, 24 Dec 2026). Her steps were one recording of a hurried walk, 171 steps a minute, laid under walks of 98 to 149, twice a walk or not at all: the feet heard went nearly twice as fast as the feet seen, and
+       his made no sound. The recording is cut into its own single steps (masters/v33.0/sound/steps/make.py), and the foot itself plays them: as the print it is going to is reached (feetLay's own moments), one step, never the same twice running and in no order, a little
+       uneven, his lower than hers, softer where someone only turns on the spot, as loud as the picture has them near and on their side of it. One at a time: a step begun ends the one before it, and of two at the same instant the nearer is heard.
+       On the hotel's carpet, and on the porch's stone and the lobby's floor (its corridor and its rooms lie 40 m and more from there) */
+    const STEPS55 = { carpet: ['u55carp1', 'u55carp2', 'u55carp3', 'u55carp4', 'u55carp5'], tile: ['u55tile1', 'u55tile2', 'u55tile3', 'u55tile4'] }, STEPV = { s: null, at: -1e9, vol: 0, P: null, n: 0, i: 0, due: [] }, _ftV = new THREE.Vector3();
+    function footFall(P, k, share) {
+      if (getState() !== 'cine') return; const g = P.group.position, his = P === cast.zavier, tile = g.z > LOB.z - 40, set = tile ? STEPS55.tile : STEPS55.carpet, E = camera.matrixWorld.elements, f = Math.tan(camera.fov * Math.PI / 360);
+      const size = 1.7 / (2 * f * Math.max(0.5, Math.hypot(E[12] - g.x, E[13] - g.y - 0.9, E[14] - g.z))), odd = (m) => { const s = Math.sin((STEPV.n + 1) * m + k * 7.13) * 43758.5453; return s - Math.floor(s); };
+      const vol = (tile ? 0.34 : 0.46) * Math.max(0.22, Math.pow(c01(size / 0.85), 0.45)) * share * (0.8 + 0.3 * odd(12.9898)) * (his ? 1.05 : 1), now = performance.now(); if (now - STEPV.at < 70 && STEPV.P !== P && STEPV.vol >= vol) return;
+      _ftV.set(g.x, g.y + 0.5, g.z).applyMatrix4(camera.matrixWorldInverse); const pan = Math.max(-1, Math.min(1, _ftV.x / (f * camera.aspect * Math.max(0.5, Math.abs(_ftV.z))))) * 0.4;
+      if (STEPV.s && STEPV.s.__g && now - STEPV.at < 360) STEPV.s.__g.gain.setTargetAtTime(0, STEPV.s.context.currentTime, 0.012);
+      STEPV.i = (STEPV.i + 1 + Math.floor(odd(39.4251) * (set.length - 1))) % set.length; STEPV.s = sfx55(set[STEPV.i], vol, pan, (his ? 0.86 : 1) * (0.96 + 0.08 * odd(78.233)) * (tile && g.z > WORLD.place.ST.porch ? 0.94 : 1)); STEPV.n++; STEPV.at = now; STEPV.vol = vol; STEPV.P = P;
+    }
+    /* where this person's steps stood a picture ago (null where there was none: a film begun, a cut into the middle of a walk, a long wait), kept for the next */
+    function heardAt(P, id, t, u) { const H = P.heard55 || (P.heard55 = { id: null, t: 0, u: 0 }), p = H.id === id && t > H.t && t - H.t < 0.4 ? H.u : null; H.id = id; H.t = t; H.u = u; return p; }
+    function walkHeard(P, W, t) {
+      const G = W.G, T = P.ft && P.ft.T[W.take]; if (!T || !(W.N > 0)) return; const s = W.step(t), K = (s.ph - G[0]) / G[1] + W.n0, p = heardAt(P, W.tb * 100 + W.N, t, K); if (p === null) return;
+      for (const i of [0, 1]) for (let b = (W.n0 + (i === T.st ? 0 : 1)) % 2; b < W.N + 2; b += 2) { const a = b - 2, first = a < 0, last = b > W.N; if (b <= 0 || (last && a >= W.N)) continue;
+        const k = first && last ? 0.9 * W.N : first ? 0.56 * b : last ? a + 0.92 * (W.N - a) : a + 2 * (T.land[i] > 0 ? T.land[i] : 0.74); if (k > p && k <= K) STEPV.due.push([P, k, W.turn || k < W.n0 || k > W.nw ? 0.55 : (0.65 + 0.35 * c01(s.w)) * (W.take === 'Walk_Hurry' ? 1.2 : 1)]); }
+    }
+    /* sounded when the picture is whole (a film's frame, last of all): from where the lens has come to rest, and only for someone who is still in the scene (a film may pose a body and then take it away, behind a shut door) */
+    function stepsSound() { for (const [P, k, share] of STEPV.due.splice(0)) if (P.group.visible && !P.hidden) footFall(P, k, share); }
     function walkP(P, pts, t0, t1, t, ryEnd, ry0, take = TAKES.cheryl.walk, rest = TAKES.cheryl.rest, lead = 0) {
       if (!P) return; feetBack(P);
       /* (23 Dec 2026, R93 again: "cheryl's walking animations is very robotic and fast , can you make it more natural and eased?". A rule stood here that put her on the very take he had
@@ -926,7 +955,7 @@
       P.hidden = false; put(P, B.x, B.z, B.ry, 0); if (P.ready) P.group.visible = true;
       if (P.acts && P.acts[W.take] && P.acts[rest] && w > 0.001) pose(P, W.take, ph, true, rest, 1 - w, ((tr % dR) + dR) % dR);
       else if (P.acts && P.acts[rest]) pose(P, rest, tr, true);
-      if (legs) feetLay(P, W, t, rest);
+      if (legs) { feetLay(P, W, t, rest); walkHeard(P, W, t); }
     }
     /* A TURN WHERE SOMEONE STANDS, with no walk in it (she comes round to the noise at his door, he to the way out of her room): stood through it they went round like something on a turntable, their feet with them. Stepped, as the turns a walk begins
        and ends with; before it and after it the plain stand. `from` and `to`: where it is made, and where it ends if it shifts a little; `tt`: the moment of the rest it stands in */
@@ -1651,6 +1680,7 @@
       if (!P.acts || !P.acts[B] || !P.acts[R]) { herAt(HER_GLASS.x, HER_GLASS.z, ry, t); return; }
       const dR = P.acts[R].getClip().duration || 1;
       pose(P, B, Math.min(STEP_SECS, tb), false, R, 1 - smo(c01(tb / 0.25)), ((t % dR) + dR) % dR);
+      const p = heardAt(P, 'back', t, tb); if (p !== null) for (const k of [0.44, 0.84]) if (k > p && k <= tb) STEPV.due.push([P, k, 0.9]);      // (that take's two feet down, read from its bones)
     }
     /* the step's last pose given up to the fall over its first 0.3 s of the fall's own time, her group moved back toward the
        glass by the same share of the difference, so her hips stay where they are */
@@ -2196,10 +2226,6 @@
         bedsFilm(endBeds(t));
         if (door0 >= 0) { doorAt('o', t, door0, 'u55door', 0.6, 0.2); doorAt('s', t, door1 + 0.5, 'u55doorshut', 0.6, 0.2); }
         if (isB) doorAt('b', t, T.ch55b2 - 2.5, 'u55door', 0.6, 0);
-        if ((k === 'A' || k === 'D' || isB) && her0 > 0) { doorAt('hw', t, her0, 'u55herwalk', 0.5, 0.15); doorAt('hw2', t, her0 + 3.2, 'u55herwalk', 0.38, 0.2); }
-        /* (her slippers on the two ways that had no sound: out through the door he holds for her, and up the corridor from his room) */
-        if (k === 'A' && P) doorAt('hw3', t, T.door + 0.75, 'u55herwalk', 0.45, 0);
-        if (k === 'D') { doorAt('hw4', t, T.out - 0.1, 'u55herwalk', 0.4, 0); doorAt('hw5', t, T.out + 3.1, 'u55herwalk', 0.5, 0.05); }
         if ((k === 'A' || k === 'D') && Number.isFinite(T.out)) { doorAt('x', t, T.out + (k === 'D' ? 2.6 : 3.0), 'u55door', 0.55, 0); if (k === 'D') doorAt('d', t, T.out - 0.7, 'u55door', 0.45, 0.4); }
         if (k === 'D') WORLD.bkScreen(t >= T.after && Number.isFinite(T.ch55d6) ? smo(c01((t - T.ch55d6 + 0.25) / 0.2)) : 0);
         const said = (n) => Number.isFinite(T[n]) && t >= T[n] - 0.25 && t < T[n] + (SECS[n] || 2.5) - 0.2;

@@ -491,7 +491,7 @@
 
     /* ================================================================ THE PLAY'S SOUND (the plan's 14). Every sound is named
        once in a_sounds.js (U55_SOUNDS); a sound not made yet plays nothing (SND55). The beds eased by place and beat (M8) */
-    function sfx55(name, vol, pan = 0, rate = 1) { if (SND55.has(name) && worldSfx && !(soundOff && soundOff())) worldSfx(name, vol, rate, pan); }
+    function sfx55(name, vol, pan = 0, rate = 1) { return SND55.has(name) && worldSfx && !(soundOff && soundOff()) ? worldSfx(name, vol, rate, pan) : null; }
     /* THE THEVADA'S VOICE (M8, CP8.2): a line of words of no language played as his voice (his bus, the music ducked under it:
        main.js isVoice holds every line of his), never captioned; a line with no take yet passes without a sound */
     function tv55(name, vol = 1) { return VOICED.has(name) && worldSfx && !(soundOff && soundOff()) ? worldSfx(name, vol, 1, 0) : null; }   // (its source handed back: a skipped ending stops it, y_endings.js)

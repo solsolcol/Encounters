@@ -444,7 +444,9 @@
   "af": "atrim=start=0.22,asetpts=PTS-STARTPTS,afade=t=in:d=0.01",
   "headcut": 0.22,
   "hit": 2.19,
-  "why": "b: 97 % where a phone plays, loudest 50 ms -24.1 dBFS (others, phone/loudest: a 0.98/-31.5); its 0.25 s silent head cut"
+  "why": "b: 97 % where a phone plays, loudest 50 ms -24.1 dBFS (others, phone/loudest: a 0.98/-31.5); its 0.25 s silent head cut",
+  "retired": true,
+  "retired_why": "24 Dec 2026 (R207): seven hurried steps in one, 171 a minute, under walks of 98 to 149; cut into its own single steps (steps/make.py), one a footfall"
  },
  "u55bang2": {
   "kind": "fx",
