@@ -1,7 +1,7 @@
 {
- "id": "24231005-HLIGHT",
- "by": "H-LIGHT",
- "commit": "54a0f2a3297fc7441ef025fb42807c9c3ca2dab3",
+ "id": "24232703-PLANA",
+ "by": "PLAN-A",
+ "commit": "d63dbb456c7780fe71d10bdb4ab2737d6b9678cc",
  "jobs": [
   {
    "name": "motion check",
@@ -28,5 +28,5 @@
    "want": "build browser"
   }
  ],
- "patch": "24231005-HLIGHT.patch"
+ "patch": "24232703-PLANA.patch"
 }
