@@ -16,7 +16,7 @@ def new(p):
     if not TO: return disk(p)
     r = subprocess.run(['git', '-C', R, 'show', f'{TO}:{p}'], capture_output=True); return r.stdout.decode('utf-8', 'replace') if r.returncode == 0 else ''
 def cmp(what, a, b, show=14):
-    global bad; a, b = set(a), set(b); gone = sorted(a - b); add = sorted(b - a); stop = [g for g in gone if g not in named and g.split('.')[-1] not in named]
+    global bad; a, b = set(a), set(b); gone = sorted(a - b); add = sorted(b - a); stop = [g for g in gone if g not in named and g.split('.')[-1] not in named and os.path.splitext(os.path.basename(g))[0] not in named]      # (a sound named as going takes its files with it)
     if stop or not a: bad += 1      # (a list that reads nothing checks nothing: it stops the gate too)
     print(('STOP ' if stop or not a else 'ok   ') + what.ljust(34) + f'{len(a):5d} -> {len(b):5d}' + (f'   GONE: {", ".join(gone[:show])}' + (' ...' if len(gone) > show else '') if gone else '') + (f'   new: {", ".join(add[:show])}' + (' ...' if len(add) > show else '') if add else ''))
 rx = lambda pat, s, f=re.M: re.findall(pat, s, f)
