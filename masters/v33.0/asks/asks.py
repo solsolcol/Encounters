@@ -184,6 +184,7 @@ A = {
  178: [('Learn the faces from others: a library, or the values developers and animators use', 'live', 'build 173: every feeling as strong as actors were measured to make it, and a real person’s brows, lids and cheeks under every line, from an open library of thirty recorded people')],
  179: [('Master Zavier’s brows never joined: only slightly longer, as he asked', 'live', 'build 174: plain skin between the two, at rest and in his deepest frown, each brow ending in its own hairs and still a little longer than it was painted')],
  180: [('The finale’s faces first, before any other chapter: more polished, more expressive, more nuanced', 'now', 'the other chapters’ faces wait; what the finale’s faces still lack is being listed from the pictures themselves and mended, one thing after another')],
+ 181: [('What of the past four days is not done, missed, dropped or left halfway', 'said', 'every message from 20 December on read again, one by one; what is left is at the foot of this page')],
 }
 LEFT = [('The faces far more expressive, in every chapter', 'live in the finale (build 173), one line sent to you four ways; next, the other chapters, one at a time', 'open'),
         ('Season 2', 'your answers on its first episode', 'you'), ('The opening\'s pause and stutter', 'one more cause found and taken out in 171: your word on your phone', 'you')]
