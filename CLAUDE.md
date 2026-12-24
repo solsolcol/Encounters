@@ -659,7 +659,8 @@ the list that fits it, with its version.
   options to press here", 7 Dec 2026, R90, of thirteen lesson-card drafts sent as a page with "reply with the numbers"):
   what is his to choose goes to him in the conversation as options he can press (the question tool), each one short: the
   thing and why in a line; a first question that lets him take the lot in one tap, and a tick list only if he asks to go
-  through them. The page of detail may exist beside it; it is never the way he answers. (v30.0, R90)
+  through them. The page of detail may exist beside it; it is never the way he answers. (v30.0, R90) AND NO REPORT ENDS IN QUESTIONS HE HAS TO TYPE ANSWERS TO ("You expect me to type my reply to so many questions from you?", 24 Dec 2026,
+  R182 of docs/V33.0-E5C5-PLAN.md): what I can decide I decide and say; what only he can settle is one tap, one at a time. (v34.0, R182)
 - THE THREE STAT BARS ARE COMPACT ON EVERY PHONE ("I think for all phones across all mobile browsers across all mobile OS,
   can all use the compact version of 'sanity, awareness, wisdom' hud layout across both landscape and portrait
   orientation. Rationale is all phones are space constraint.", 9 Dec 2026, R100 of docs/V30.0-E5C2-PLAN.md): one line a
@@ -2298,10 +2299,12 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
    the casebook's next words over it. Its kit, tools and README: masters/v33.0/bridge-s2 (its two parts are the game's now: edit masters/v33.0/parts/c_zzbridge.js and y_zbridge.js).
    Build 173 (24 Dec 2026, R170, R178; LIVE, deploy 6b2cdd01935e601d95b6bed2; snapshot /home/user/e55-s173e, chapter sha1 2bc04d1ab8d3): THE FACES OF THE FINALE PLAYED BY AN ENGINE OF THEIR OWN (src/faces, `ctx.faces`): sixty-nine
    movements a head, real teeth and a tongue, every line's lips from its own voice, an acting note, the listener's face, and a real person's brows, lids and cheeks under it; the strength of every feeling taken from
-   actors measured and open libraries, never a guess. docs/V34.0-FACES-PLAN.md (section 8.1 where it stands, 8.2 what its first pictures taught), docs/research/V34.0-FACES-LEARNT.md. NEXT: his tap on the strength
-   (the four-way video, C or D), then the other chapters' faces in the plan's order.
-   STILL OWED: his word on the opening's stutter (R109: his phone, or its ?diag) and Season 2's taps
-   (docs/V34.0-SEASON2-PLAN.md §29).
+   actors measured and open libraries, never a guess. docs/V34.0-FACES-PLAN.md (section 8.1 where it stands, 8.2 what its first pictures taught), docs/research/V34.0-FACES-LEARNT.md. His answer
+   to the four-way video was R180: build 175.
+   Build 174 (24 Dec 2026, R179; LIVE, deploy 6b2cebf57dc52f69f43b1ef0): Zavier's brows two again, plain skin between.
+   Build 175 (24 Dec 2026, R180; LIVE, deploy 6b2d10429c33158d26d69ce6; snapshot /home/user/e55-s175b, chapter sha1 33e4fd7f98dd): THE FINALE'S FACES A SECOND TIME, judged by what each face is TAKEN FOR and not by its millimetres alone: every head its own recipe of every feeling, another for the brows while the mouth
+   talks, a real person's listening face under whoever is silent, lines, blood and wet lids on the skin, the heads cleaned, 110 lines acted again. docs/V34.0-FACES-PLAN.md section 8.3 (what was wrong, thirteen points), docs/FACE-STANDARD.md section 5 (what every new person gets, in order). The other chapters' faces come after his word on these.
+   STILL OWED: his word on the opening's stutter (R109: his phone, or its ?diag). SEASON 2: "Not yet", his tap of 24 Dec 2026 (R183): never raised again until he does (its plan: docs/V34.0-SEASON2-PLAN.md).
   HIS ASKS OF THREE DAYS, EACH WITH ITS STATE: docs/V33.0-E5C5-ASKS.md and his
    page https://claude.ai/artifact/GvGJDFm1WfqdpoXTfJuq9e, both written by masters/v33.0/asks/asks.py (a new message is a row there too).
    HIS R41 TO R47 AND R51 TO R54 (the films shot as one connected movie, an auteur's framing; the

@@ -6,6 +6,7 @@ END=lambda k,l='': "()=>{ const L=new Set([%s]),T=endClock('%s',L); return FILMS
 MK={'A':END('A'),'Ap':END('A',"'P'"),'B':END('B'),'C':END('C'),'D':END('D'),'K':"()=>{ "+AT+"const T=knockClock(new Set(), FILMSAPI.films.knockLead()); return FILMSAPI.films.knock(T); }",'KB':"()=>{ const T=knockClockB(new Set()); return FILMSAPI.films.knockB(T); }",
  'M':"()=>FILMSAPI.films.mirror(MR55)",'MB':"()=>{ const T=mirrorClockB(new Set()); return FILMSAPI.films.mirrorB(T,false); }",'MX':"()=>{ const L=new Set(['X']),T=mirrorClockB(L); return FILMSAPI.films.mirrorB(T,true); }"}
 for i in (1,2,3): MK['G%d'%i]="()=>{ "+AT+"return FILMSAPI.films.glimpse(%d,GL55); }"%i
+MK['O']="()=>FILMSAPI.films.open(OP55)"      # (the opening)
 n=0
 for a in sys.argv[3:]:
     k,ts=a.split('=')
