@@ -1,0 +1,143 @@
+diff --git a/farm-with/titletrace.mjs b/farm-with/titletrace.mjs
+new file mode 100644
+--- /dev/null
++++ b/farm-with/titletrace.mjs
+@@ -0,0 +1,12 @@
++/* titletrace.mjs · THE TITLE'S LONGEST STRETCHES IN THE PAGE'S OWN PROCESSOR TIME (H-LOAD, 24 Dec 2026): on a machine many work on, the clock on the wall says how busy the others are; the thread's own clock says what the page did. The browser's own trace, every task of the page's one thread, with its samples.
++     ENC_DIST=<build> SLOW=4 [WAIT=done|<ms>] [START=1: START pressed after it, traced to the film] OUT=<dir> node titletrace.mjs ; then python3 -I titleread.py <dir> [least ms] */
++import { chromium } from 'playwright'; import fs from 'node:fs'; import { LAUNCH, PAGE } from './testlib.mjs';
++const OUT = process.env.OUT, SLOW = +(process.env.SLOW || 1), CH = process.env.CH || 'e5c5', WAIT = process.env.WAIT || 'done'; fs.mkdirSync(OUT, { recursive: true });
++const b = await chromium.launch(LAUNCH), ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }), p = await ctx.newPage(), cdp = await ctx.newCDPSession(p); if (SLOW > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: SLOW });
++p.on('pageerror', e => console.log('PAGEERROR', e.message.slice(0, 200)));
++const bs = await b.newBrowserCDPSession(), cats = ['toplevel', 'blink.user_timing', 'disabled-by-default-v8.cpu_profiler', 'disabled-by-default-v8.gc']; const done = new Promise(r => bs.on('Tracing.tracingComplete', r)); await bs.send('Tracing.start', { transferMode: 'ReturnAsStream', traceConfig: { recordMode: 'recordUntilFull', traceBufferSizeInKb: 1500000, includedCategories: cats, excludedCategories: ['*'] } });
++await p.goto(PAGE + '?ch=' + CH + (process.env.OPT ? '&opt=' + process.env.OPT : ''), { waitUntil: 'commit', timeout: 300000 }); await p.waitForFunction(() => !!window.__enc, null, { timeout: 300000, polling: 50 }); await p.evaluate(() => performance.mark('hl-up')); const T0 = Date.now();
++if (WAIT === 'done') { for (;;) { const w = await p.evaluate(() => { const E = window.__enc, k = E.warm && E.warm(); return { d: !k || k.done, r: k && k.run ? k.run.k : null, l: E.loads().pending }; }); if (w.r !== null || w.d) await p.evaluate(() => { if (!window.__hlw) { window.__hlw = 1; performance.mark('hl-work'); } }); if (w.d === true || Date.now() - T0 > +(process.env.MOST || 200000)) break; await p.waitForTimeout(500); } } else await p.waitForTimeout(+WAIT);
++await p.evaluate(() => performance.mark('hl-done')); console.log('title done after', ((Date.now() - T0) / 1000).toFixed(1));
++if (process.env.START) { await p.evaluate(() => { const E = window.__enc; if (E.setMuted) E.setMuted(true); performance.mark('hl-start'); document.getElementById('startBtn').click(); }); await p.waitForFunction(() => window.__enc.getState() === 'cine', null, { timeout: 600000, polling: 20 }); await p.evaluate(() => performance.mark('hl-film')); await new Promise(r => setTimeout(r, 200)); }
++await bs.send('Tracing.end'); const { stream } = await done; const fd = fs.openSync(OUT + '/trace.json', 'w'); for (;;) { const r = await bs.send('IO.read', { handle: stream, size: 4 << 20 }); fs.writeSync(fd, r.base64Encoded ? Buffer.from(r.data, 'base64') : r.data); if (r.eof) break; } fs.closeSync(fd); await b.close(); console.log('trace written', (fs.statSync(OUT + '/trace.json').size / 1e6).toFixed(0), 'MB'); process.exit(0);
+diff --git a/farm-with/titleread.py b/farm-with/titleread.py
+new file mode 100644
+--- /dev/null
++++ b/farm-with/titleread.py
+@@ -0,0 +1,49 @@
++# titleread.py <dir> [least ms of processor time] [how many] : the page's own tasks between the title's coming up and its work's end, by the thread's own clock, with what each was made of; and, where START was pressed, what every thread of the browser worked from the press to the film
++import json,sys,collections,bisect
++D=sys.argv[1]; least=float(sys.argv[2]) if len(sys.argv)>2 else 50; many=int(sys.argv[3]) if len(sys.argv)>3 else 40
++T=json.load(open(D+'/trace.json')); E=T['traceEvents'] if isinstance(T,dict) else T
++marks={}; pn={}; tn={}
++for e in E:
++    if 'user_timing' in e.get('cat','') and e['name'].startswith('hl-'): marks.setdefault(e['name'],(e['ts'],e['pid'],e['tid']))
++    if e.get('ph')=='M' and e['name']=='process_name': pn[e['pid']]=e['args']['name']
++    if e.get('ph')=='M' and e['name']=='thread_name': tn[(e['pid'],e['tid'])]=e['args']['name']
++up,pid,tid=marks['hl-up']; end=marks.get('hl-done',(9e18,))[0]; work=marks.get('hl-work',(end,))[0]
++def tops(p,t,lo,hi):
++    R=[e for e in E if e.get('ph')=='X' and e.get('pid')==p and e.get('tid')==t and lo<=e['ts']<hi and 'toplevel' in e.get('cat','')]; R.sort(key=lambda e:(e['ts'],-e.get('dur',0))); o=[]; last=-1
++    for e in R:
++        if e['ts']>=last: o.append(e); last=e['ts']+e.get('dur',0)
++    return o
++top=tops(pid,tid,up,end)
++N={}; S=[]; base={}
++for e in sorted([e for e in E if e['name'] in('Profile','ProfileChunk') and e.get('pid')==pid],key=lambda e:e['ts']):
++    d=e['args']['data']; k=e.get('id')
++    if e['name']=='Profile': base[k]=d.get('startTime',e['ts']); continue
++    cp=d.get('cpuProfile',{})
++    for n in cp.get('nodes',[]): N[(k,n['id'])]=(n['callFrame'].get('functionName') or '(%s:%d)'%(n['callFrame'].get('url','').split('/')[-1][:10],n['callFrame'].get('lineNumber',-1)+1),n.get('parent'))
++    for s,dt in zip(cp.get('samples',[]),d.get('timeDeltas',[])): base[k]=base.get(k,e['ts'])+dt; S.append((base[k],k,s))
++S.sort(); TS=[q[0] for q in S]; SKIP=('(root)','(program)','(idle)')
++def names(a,b):
++    C=collections.Counter(); O=collections.Counter(); i=bisect.bisect_left(TS,a); j=bisect.bisect_left(TS,b)
++    for x in range(i,j):
++        _,k,s=S[x]; seen=set(); c=(k,s); first=True
++        while c in N:
++            f,p=N[c]
++            if first: O[f]+=1; first=False
++            if f not in seen: seen.add(f); C[f]+=1
++            c=(k,p) if p is not None else None
++    n=sum(v for f,v in O.items() if f!='(idle)') or 1
++    return n,C,O
++cpu=lambda e:e.get('tdur',e.get('dur',0))/1000
++print('the thread clock is there:',any('tdur' in e for e in top),'tasks',len(top))
++for nm,lo,hi in (('the files landing',up,work),('the title at its work',work,end)):
++    L=[e for e in top if lo<=e['ts']<hi]; c=sorted([cpu(e) for e in L],reverse=True); print('%s: %.1f s, %d tasks, %.1f s of the page\'s own time; over 50 ms: %d, over 30: %d; the longest %s'%(nm,(hi-lo)/1e6,len(L),sum(c)/1000,sum(1 for x in c if x>50),sum(1 for x in c if x>30),' '.join('%.0f'%x for x in c[:14])))
++    for e in sorted(L,key=lambda e:-cpu(e))[:many]:
++        if cpu(e)<least: break
++        n,C,O=names(e['ts'],e['ts']+e.get('dur',0)); print('  %7.2f s cpu %4.0f wall %4.0f n %3d |'%((e['ts']-up)/1e6,cpu(e),e.get('dur',0)/1000,n),' '.join('%s %d'%(f,100*w/n) for f,w in C.most_common(16) if f not in SKIP and w>n*0.12)[:260],'| own',' '.join('%s %d'%(f,100*w/n) for f,w in O.most_common(5) if f!='(idle)')[:150])
++if 'hl-film' in marks:
++    a,b=marks['hl-start'][0],marks['hl-film'][0]; print('START to the film: %.2f s on the clock; what each thread worked of it:'%((b-a)/1e6)); W=[]
++    for (p,t),n in tn.items():
++        L=tops(p,t,a,b); s=sum(cpu(e) for e in L)/1000
++        if s>0.05: W.append((s,pn.get(p,'?'),n,max(cpu(e) for e in L)))
++    for s,p,n,m in sorted(W,reverse=True)[:12]: print('   %6.2f s  %s · %s  (its longest %.0f ms)'%(s,p,n,m))
++    C=collections.Counter(); O=collections.Counter(); n,C,O=names(a,b); print('   the page\'s functions:',' '.join('%s %d%%'%(f,100*w/n) for f,w in C.most_common(40) if f not in SKIP)[:900])
+diff --git a/farm-with/startwait.mjs b/farm-with/startwait.mjs
+new file mode 100644
+--- /dev/null
++++ b/farm-with/startwait.mjs
+@@ -0,0 +1,36 @@
++/* startwait.mjs · HOW LONG A PLAYER WAITS FOR A CHAPTER'S FIRST PICTURE, and what the page does meanwhile (24 Dec 2026, the wait before the finale's opening film: 51 s at a mid phone's speed). A phone's page, the page's own code slowed SLOW times;
++   the chapter entered as a player enters it, three ways:
++     START      the title left standing WAIT milliseconds (or until its own work is done: WAIT=done), then START
++     CONTINUE   SAVE=<phase and receipts, as the chapter writes them: "hers:P,1">: a save of the game's own making stands in the phone's memory before the page opens, then START (which says CONTINUE)
++     ON FROM    FROM=<the chapter before>: that one started and played first (its film skipped), then this one, by the engine's own change of chapter
++   and what is read: when the page was up, the press to the first picture (the film's, or play's where there is none), the longest stretches in which the page could answer nothing (on the title, and after the press), the opening's shots drawn
++   before it, the programs and pictures on the card, every page error; SHOTS=1 photographs the title (or the wait) as it goes. One line of words, and OUT/wait.json.
++     ENC_DIST=<a build> [CH=e5c5] [SLOW=4] [WAIT=done] [SAVE=<phase>] [FROM=e5c4] [OPT=<engine switches>] [SHOTS=1] [DESK=1: a desktop's window] [BASE=<a file to keep the game's own save in>] OUT=<dir> node tools/probes/startwait.mjs */
++import { chromium } from 'playwright'; import fs from 'node:fs'; import { LAUNCH, PAGE, toPlay } from '../../testlib.mjs';
++const E = process.env, OUT = E.OUT || '/tmp/startwait', SLOW = +(E.SLOW || 1), WAIT = E.WAIT || '0', CH = E.CH || 'e5c5', OPT = E.OPT || '', SAVE = E.SAVE, FROM = E.FROM || '', KEY = 'mz.encounters.checkpoint'; fs.mkdirSync(OUT, { recursive: true });
++const T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(1) + 's', ...a), LIMIT = +(E.LIMIT || 600); setTimeout(() => { log('DID NOT FINISH in ' + LIMIT + ' s'); process.exit(2); }, LIMIT * 1000).unref();
++const b = await chromium.launch(LAUNCH), size = E.DESK ? { viewport: { width: 1280, height: 720 } } : { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }; let errs = 0, base = null;
++if (SAVE !== undefined) { const f = E.BASE || OUT + '/base.json'; if (!fs.existsSync(f)) { const c = await b.newContext(size), q = await c.newPage(); await q.goto(PAGE, { waitUntil: 'commit', timeout: 300000 }); await q.waitForFunction(() => !!window.__enc, null, { timeout: 300000 });
++    await q.evaluate(() => document.getElementById('startBtn').click()); await toPlay(q, 600000); await q.evaluate(() => window.__enc.saveCheckpoint()); fs.writeFileSync(f, await q.evaluate((k) => localStorage.getItem(k) || '', KEY)); await c.close(); }
++  base = JSON.parse(fs.readFileSync(f, 'utf8')); base.ch = CH; if (SAVE) base.phase = SAVE; else delete base.phase; }
++const ctx = await b.newContext(size), p = await ctx.newPage();
++p.on('pageerror', e => { errs++; log('PAGEERROR', e.message.slice(0, 300)); }); p.on('console', m => { if (m.type() === 'error' || /preroll|warm|programs ahead/.test(m.text())) { errs++; log('CONSOLE', m.text().slice(0, 300)); } });
++await p.addInitScript(([k, sv]) => { window.__lt = []; try { new PerformanceObserver(l => { for (const e of l.getEntries()) window.__lt.push([+e.startTime.toFixed(0), +e.duration.toFixed(0)]); }).observe({ type: 'longtask', buffered: true }); } catch (e) { /* none on this browser */ }
++  try { localStorage.setItem('mz.encounters.progress', JSON.stringify({ reached: 'e5c5', t: 1 })); if (sv && !sessionStorage.getItem('sw')) { sessionStorage.setItem('sw', '1'); localStorage.setItem(k, sv); } } catch (e) { /* none */ } }, [KEY, base ? JSON.stringify(base) : '']);
++const cdp = await ctx.newCDPSession(p), slow = (r) => cdp.send('Emulation.setCPUThrottlingRate', { rate: r }); if (SLOW > 1 && !FROM) await slow(SLOW);
++const q = [!base && !FROM ? 'ch=' + CH : '', OPT ? 'opt=' + OPT : ''].filter(Boolean).join('&');
++await p.goto(PAGE + (q ? '?' + q : ''), { waitUntil: 'commit', timeout: 300000 }); await p.waitForFunction(() => !!window.__enc, null, { timeout: 300000, polling: 30 }); const up = await p.evaluate(() => performance.now()); log('the page is up at', (up / 1000).toFixed(2));
++let shot = 0; const look = async () => { if (E.SHOTS) await p.screenshot({ path: `${OUT}/${String(shot++).padStart(3, '0')}.jpg`, type: 'jpeg', quality: 85 }).catch(() => {}); };
++if (FROM) { if (!await p.evaluate((c) => window.__enc.startChapter(c), FROM)) throw new Error('startChapter refused ' + FROM); await p.waitForFunction(() => ['cine', 'play', 'chapter'].includes(window.__enc.getState()), null, { timeout: 600000, polling: 200 }); await toPlay(p, 600000);
++  await p.waitForFunction((c) => { const X = window.__enc; return X.chapterKey() === c && X.getState() === 'play' && (!X.stage.ready || X.stage.ready()); }, FROM, { timeout: 600000, polling: 200 }); await p.waitForTimeout(3000); if (SLOW > 1) await slow(SLOW); log('playing', FROM); }
++else if (WAIT === 'done') { for (let last = '', since = Date.now(); ;) { const w = await p.evaluate(() => { const X = window.__enc; return { d: X.warm ? X.warm().done : true, s: JSON.stringify([X.warm && X.warm(), X.loads().pending, X.renderer.info.programs.length]) }; }); if (w.s !== last) { last = w.s; since = Date.now(); } await look();
++    if (w.d === true && Date.now() - since > 2500) break; if (Date.now() - since > 60000) { log('the title does nothing more', w.s.slice(0, 200)); break; } await p.waitForTimeout(400); } log('THE TITLE HAS DONE ITS WORK', ((await p.evaluate(() => performance.now()) - up) / 1000 - 2.5).toFixed(1), 's after it was up'); }
++else if (+WAIT) await p.waitForTimeout(+WAIT);
++const before = await p.evaluate(([f, c]) => { const X = window.__enc; if (X.setMuted) X.setMuted(true); const r = { warm: X.warm ? X.warm() : null, stood: X.chapterKey(), programs: X.renderer.info.programs.length, at: performance.now(), says: (document.getElementById('startBtn').textContent || '').trim() };
++  window.__pressed = performance.now(); if (f) window.__enc.startChapter(c); else document.getElementById('startBtn').click(); return r; }, [FROM, CH]);
++const there = (c) => { const X = window.__enc, s = X.getState(); return X.chapterKey() === c && (s === 'cine' && X.cine && X.cine.t && X.cine.t() > 0.02 || s === 'play' || s === 'decide' || !!(X.kit && X.kit.eventActive && X.kit.eventActive() && s !== 'title')); };
++if (E.SHOTS) { const t = setInterval(look, 700); await p.waitForFunction(there, CH, { timeout: 600000, polling: 20 }); clearInterval(t); } else await p.waitForFunction(there, CH, { timeout: 600000, polling: 20 });
++const r = await p.evaluate(() => { const X = window.__enc; return { at: performance.now(), pressed: window.__pressed, state: X.getState(), lt: window.__lt, warm: X.warm ? X.warm() : null, preroll: X.preroll ? X.preroll() : null, programs: X.renderer.info.programs.length, textures: X.renderer.info.memory.textures, shapes: X.renderer.info.memory.geometries }; });
++const long = (a, z) => r.lt.filter(t => t[0] >= a && t[0] < z).map(t => t[1]).sort((x, y) => y - x).slice(0, 5).join(' ');
++log(`${FROM ? 'ON FROM ' + FROM : base ? 'CONTINUE at ' + (SAVE || 'the start') : 'START'} · ${CH} · 1/${SLOW}${WAIT !== '0' ? ' · the title stood ' + WAIT : ''}: ${r.state === 'cine' ? 'the film' : 'play'} ${((r.at - r.pressed) / 1000).toFixed(2)} s after the press (the title stood in ${before.stood}, "${before.says}", up at ${(up / 1000).toFixed(1)}) · longest stretches: title ${long(up, before.at) || 'none'}, after ${long(before.at, r.at) || 'none'} ms · shots drawn ${r.preroll ? r.preroll.n : 0} · programs ${before.programs} then ${r.programs} · pictures ${r.textures} · errors ${errs}`);
++await p.waitForTimeout(+(E.AFTER || 1500)); await look(); fs.writeFileSync(OUT + '/wait.json', JSON.stringify({ up, before, r, errs })); await b.close(); process.exit(0);
+diff --git a/farm-with/worldprint.mjs b/farm-with/worldprint.mjs
+new file mode 100644
+--- /dev/null
++++ b/farm-with/worldprint.mjs
+@@ -0,0 +1,26 @@
++/* worldprint.mjs · TWO BUILDS' WORLDS HELD AGAINST EACH OTHER, BYTE FOR BYTE (24 Dec 2026, made for the cuts of the wait before the first picture): every shape the page holds as its film (or its play) begins, each of its numbers, and every picture as it lies on the graphics chip, each written
++   down as one short print beside the name of what wears it. A change that only makes loading quicker leaves every print as it was.
++     source tools/gpu/env.sh; ENC_DIST=<a build> OUT=<file.json> [CH=e5c5] [PLAY=1] [LATER=1500: read so long after] [TITLE=done: the title left until its own work is done, then START] node tools/probes/worldprint.mjs ; then   A=<file> B=<file> node tools/probes/worldprint.mjs   says what differs */
++import fs from 'node:fs';
++if (process.env.A) { const a = JSON.parse(fs.readFileSync(process.env.A)), b = JSON.parse(fs.readFileSync(process.env.B)); let bad = 0;
++  /* (things stand under their parents in the order their files landed: so one thing's print is looked for under its own name wherever it stands, as often as it is there) */
++  const by = (d, pic) => { const M = new Map(); for (const [k, v] of Object.entries(d)) { const n = k.replace(/ #\d+$/, ''), w = n.split(' < ')[0] + (pic ? ' ' + n.split(' ').pop() : ''); if (!M.has(w)) M.set(w, new Map()); const Q = M.get(w); Q.set(v, (Q.get(v) || 0) + 1); } return M; };
++  for (const kind of ['shapes', 'pictures', 'bodies']) { const x = by(a[kind], kind === 'pictures'), y = by(b[kind], kind === 'pictures'), out = []; for (const w of new Set([...x.keys(), ...y.keys()])) { const p = x.get(w) || new Map(), q = y.get(w) || new Map(); let only = 0, more = 0; const eg = []; for (const v of new Set([...p.keys(), ...q.keys()])) { const d = (p.get(v) || 0) - (q.get(v) || 0); if (d > 0) only += d; else more -= d; if (d) eg.push((d > 0 ? 'A ' : 'B ') + v.slice(0, 90)); } if (only || more) out.push([w, Math.max(only, more), eg.slice(0, 2).join(' | ')]); }
++    const n = out.reduce((s, q) => s + q[1], 0); bad += n; console.log(kind, Object.keys(a[kind]).length, 'and', Object.keys(b[kind]).length, '·', n, 'DIFFERENT'); for (const q of out.slice(0, 12)) console.log('   ', q[0].slice(0, 90), '·', q[1], '·', q[2]); }
++  process.exit(bad ? 1 : 0); }
++const { chromium } = await import('playwright'), { LAUNCH, PAGE, toPlay } = await import('../../testlib.mjs');
++const CH = process.env.CH || 'e5c5', b = await chromium.launch(LAUNCH), p = await (await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true })).newPage(); let errs = 0; p.on('pageerror', e => { errs++; console.log('PAGEERROR', e.message.slice(0, 200)); });
++await p.goto(PAGE + '?ch=' + CH + (process.env.OPT ? '&opt=' + process.env.OPT : ''), { waitUntil: 'load', timeout: 180000 }); await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000 }); if (process.env.TITLE === 'done') await p.waitForFunction(() => window.__enc.warm && window.__enc.warm().done && !window.__enc.loads().pending, null, { timeout: 400000, polling: 300 }); await p.evaluate(() => { window.__enc.setMuted(true); document.getElementById('startBtn').click(); });
++await p.waitForFunction(() => ['cine', 'play'].includes(window.__enc.getState()), null, { timeout: 400000, polling: 50 }); if (process.env.PLAY) await toPlay(p, 400000);
++await p.waitForTimeout(+(process.env.LATER || 0));
++const r = await p.evaluate(() => { const E = window.__enc, R = E.renderer, gl = R.getContext(), O = { shapes: {}, pictures: {}, bodies: {} };
++  const h = (u8) => { let a = 0x811C9DC5, b = 0x01000193; const n = u8.length, w = new Uint32Array(u8.buffer.slice(u8.byteOffset, u8.byteOffset + (n & ~3))); for (let i = 0; i < w.length; i++) { a = Math.imul(a ^ w[i], 0x01000193); b = Math.imul(b ^ a ^ (w[i] >>> 13), 0x9E3779B1); a = (a << 5 | a >>> 27) >>> 0; } for (let i = n & ~3; i < n; i++) a = Math.imul(a ^ u8[i], 0x01000193); return n + ':' + (a >>> 0).toString(16) + (b >>> 0).toString(16); };
++  const bytes = (a) => { const x = a.isInterleavedBufferAttribute ? a.data.array : a.array; return new Uint8Array(x.buffer, x.byteOffset, x.byteLength); }, seen = {}, name = (s) => { const k = seen[s] = (seen[s] || 0) + 1; return k > 1 ? s + ' #' + k : s; }, geo = new Map(), tex = new Map();
++  const path = (o) => { const L = []; for (let q = o; q && L.length < 4; q = q.parent) L.push(q.name || q.type); return L.join(' < '); };
++  const fb = gl.createFramebuffer(), pict = (t) => { if (tex.has(t.source)) return tex.get(t.source); let v = 'none'; const P = R.properties.get(t), W = P && P.__webglTexture, im = t.image; if (W && im && (im.width || t.__picsW)) { const w = im.width || t.__picsW, H = im.height || t.__picsH, was = gl.getParameter(gl.FRAMEBUFFER_BINDING); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, W, 0);
++      if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE) { const u = new Uint8Array(w * H * 4); gl.readPixels(0, 0, w, H, gl.RGBA, gl.UNSIGNED_BYTE, u); while (gl.getError()) { /* read out */ } v = w + 'x' + H + ' ' + h(u); } else v = w + 'x' + H + ' unread'; gl.bindFramebuffer(gl.FRAMEBUFFER, was); } tex.set(t.source, v); return v; };
++  E.scene.traverse(o => { if (o.isBone) return; const g = o.geometry; if (g) { let v = geo.get(g); if (!v) { v = Object.keys(g.attributes).sort().map(k => k + ' ' + g.attributes[k].itemSize + (g.attributes[k].normalized ? 'n' : '') + ' ' + h(bytes(g.attributes[k]))).join(' ') + (g.index ? ' i ' + h(bytes(g.index)) : '') + ' g' + g.groups.length + Object.keys(g.morphAttributes).map(k => ' m' + k + g.morphAttributes[k].map(q => h(bytes(q))).join(',')).join(''); geo.set(g, v); } O.shapes[name('S ' + path(o))] = v; }
++    if (o.isSkinnedMesh) O.bodies[name('B ' + path(o))] = o.skeleton.bones.length + ' ' + h(new Uint8Array(new Float32Array(o.skeleton.boneInverses.flatMap(m => m.elements)).buffer));
++    for (const m of o.material ? [].concat(o.material) : []) for (const k in m) { const t = m[k]; if (t && t.isTexture && !t.isRenderTargetTexture && t.image) O.pictures[name('T ' + path(o) + ' ' + k)] = pict(t) + ' ' + [t.wrapS, t.wrapT, t.magFilter, t.minFilter, t.anisotropy, t.flipY ? 1 : 0, t.premultiplyAlpha ? 1 : 0, t.generateMipmaps ? 1 : 0, t.colorSpace].join(' '); } });
++  gl.deleteFramebuffer(fb); R.resetState(); return O; });
++fs.writeFileSync(process.env.OUT, JSON.stringify(r)); console.log('shapes', Object.keys(r.shapes).length, 'pictures', Object.keys(r.pictures).length, 'bodies', Object.keys(r.bodies).length, 'errors', errs); await b.close(); process.exit(errs ? 1 : 0);
