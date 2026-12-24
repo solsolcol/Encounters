@@ -1,7 +1,7 @@
 # The faces (R170): the research and its proofs
 
 The eight pieces of the research of 24 December 2026, each with its report in docs/research (V34.0-FACES-*.md) and its own code here. Nothing here is in the game: study pieces,
-measures and proofs, kept so that the build that follows starts from them. No video, no photograph and no name of a real person is kept (the measures of real people are numbers).
+measures and proofs. SINCE BUILD 173 (24 Dec 2026) THE ENGINE IS THE GAME'S OWN: src/faces; engine/ here keeps what makes a chapter's file (score, facetrack, pack) and the tests; rig/ the heads (heads.sh); learn/ where the strengths and the real upper faces come from (R178). No video, no photograph and no name of a real person is kept (the measures of real people are numbers).
 
 - engine/ : the mixer and the track decoder as a small module with its tests (`node test.mjs`, `node test.mjs --prove`), the vertex step (written, not compiled), the measures of three.js's shapes
 - surface/ : the sheet of lines and blood drawn from a head's landmarks (sheet.py), the shader's arithmetic, the pictures of what is recommended (t9_her.jpg, t9_zav.jpg)
@@ -16,3 +16,5 @@ measures and proofs, kept so that the build that follows starts from them. No vi
 - trial/ (24 Dec 2026) : THE FINALE WITH THE ENGINE IN IT, as a copy: `node trial/make.mjs <faces.json> <out.js>` puts the engine, trial/c_zface.js and six small joins into a copy of the chapter's parts and assembles it; `trial/node.mjs`
   steps every film of that copy in plain Node with the motion check's own page.js (the whole finale in about eight minutes on a busy machine, no browser) and writes every face at every step; `trial/read.mjs` says how much each does, in
   millimetres. Nothing of the game is touched. The eyes are the finale's own (eyesGo, R169), fed to the engine
+- learn/ (24 Dec 2026, R178) : what others do, read into numbers: actors_aus.py, actors_mm.py (twenty-four actors tracked in 3D), actress.py (a filmed actress on our own line), beat_get.py and beds.py (BEAT: thirty people's recorded faces, and the stretch of one of them laid under each of our lines by the voice's rhythm)
+- rig/ : heads.sh (a head of sixty-nine movements from the file with the first eleven), shapes.py, teeth.py, tables.py, toglb.mjs

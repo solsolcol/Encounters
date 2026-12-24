@@ -177,3 +177,5 @@ masters/v33.0/src/**
 !masters/v33.0/src/*/jobs.json
 masters/v33.0/src/**/*.lock
 masters/v33.0/ref/
+# v34.0 (24 Dec 2026): what fits the shared face to each head (masters/v34.0/faces/rig/run.sh makes it again in some hours) stays on this machine, backed up to the sources branch
+masters/v34.0/src/**

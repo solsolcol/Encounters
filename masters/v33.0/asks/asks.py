@@ -4,7 +4,7 @@
 # Writes docs/V33.0-E5C5-ASKS.md, and the page he opens on his phone.
 import re, sys, json, html
 R = '/home/user/Encounters/'
-NOW = '172'
+NOW = '173'
 A = {
  10: [('The street built in code, no flat picture', 'live', '122 on; its buildings themselves: R156')],
  11: [('The shops\' insides sharp', 'live', 'redrawn at twice the size; too bright on the street, brought down with 168')],
@@ -173,7 +173,7 @@ A = {
  167: [('The new eyes, lashes and blinks on in every cutscene and in play, never dropping', 'live', '168: nine drops found by reading the code and closed; every build is now checked for it, frame by frame')],
  168: [('Answer from the code, not from photographs: are the eyes always on', 'said', 'yes, with one gap in wide shots, closed in 168')],
  169: [('Why the eyes and the white glint twitch from side to side', 'said', 'my own code: a random jump of the eyes every second or so, put in to make them look alive'), ('The eyes steady, in every scene and in later chapters', 'live', 'one rule in the one function every face uses: they move once, eased, when the person looks elsewhere, then rest; every build is checked for it')],
- 170: [('Does it need its own expression engine, built into the game\'s engine? The best approach? The state of the art? How sure am I?', 'said', 'answered in full on 24 Dec, from the research (the plan is written)'), ('An exhaustive research on how it is really done, before anything is built', 'open', 'seven of its eight pieces are written down with their sources; the last, fifty movements on your own heads, works and is being written up'), ('Every face far more refined, reactive and expressive: brows, muscles, cheeks, lips, eyes, iris', 'open', 'after the research'), ('The same across every chapter and episode', 'open', 'part of the same work')],
+ 170: [('Does it need its own expression engine, built into the game\'s engine? The best approach? The state of the art? How sure am I?', 'said', 'answered in full on 24 Dec, from the research (the plan is written)'), ('An exhaustive research on how it is really done, before anything is built', 'said', 'done, eight pieces with their sources, then what others use, measured'), ('Every face far more refined, reactive and expressive: brows, muscles, cheeks, lips, eyes, iris', 'live', 'the finale, build 173: Cheryl, Zavier and the clerk'), ('The same across every chapter and episode', 'open', 'the engine is the game’s own now; the other chapters’ people next, one chapter at a time')],
  171: [('Build 171 on the live site', 'live', 'since 24 Dec, 11:32 your time; every file on the site checked the same'), ('A checked build goes live by itself from now on, never asked', 'rule', '')],
  172: [('What else is waiting on you?', 'said', 'answered 24 Dec')],
  173: [('The bridge into season 2: liked', 'live', 'in the game after the season\'s last card, build 172'), ('Each chapter\'s picture in it its most memorable moment', 'live', 'twenty-four taken again; the nine Prai: the fight; the wheelchair one as it was'), ('What is on the phone at its end, plain to anyone', 'live', 'it opens on My mobile number, and he says so')],
@@ -181,9 +181,9 @@ A = {
  175: [('His anger at it', 'said', '')],
  176: [('The most memorable scene, not just the peak', 'live', 'what a player would tell a friend about each chapter')],
  177: [('What is special, memorable, iconic in each chapter', 'live', 'a line a chapter, sent to him; the pictures were taken from it')],
- 178: [('Learn the faces from others: a library, or the values developers and animators use', 'now', 'each feeling taken from actors measured and from open libraries, never from a guess')],
+ 178: [('Learn the faces from others: a library, or the values developers and animators use', 'live', 'build 173: every feeling as strong as actors were measured to make it, and a real person’s brows, lids and cheeks under every line, from an open library of thirty recorded people')],
 }
-LEFT = [('The faces far more expressive, in every chapter', 'the engine, the voices\' lips and the acting notes for the whole finale are made as a trial; next, one line shown to you four ways, to pick from', 'open'),
+LEFT = [('The faces far more expressive, in every chapter', 'live in the finale (build 173), one line sent to you four ways; next, the other chapters, one at a time', 'open'),
         ('Season 2', 'your answers on its first episode', 'you'), ('The opening\'s pause and stutter', 'one more cause found and taken out in 171: your word on your phone', 'you')]
 WHEN = {13: '20 Dec', 32: '21 Dec', 69: '22 Dec', 136: '23 Dec'}
 plan = open(R + 'docs/V33.0-E5C5-PLAN.md', encoding='utf-8').read(); W = {}

@@ -26,7 +26,7 @@ sh tools/face/facecheck <file.glb> [--sheet <picture.png>]
 ```
 
 It draws the finished file as the game does, without a browser: five states of the lid from 0, 45, 70 and 90 degrees, and the mouth as
-the finale's 133 spoken lines open it. 37 numbers are held to their limits, in half a minute (a minute and a half with the sheet). A
+the finale's 133 spoken lines open it. 38 numbers are held to their limits, in half a minute (a minute and a half with the sheet). A
 pass is written to `tools/face/pass.json` by the file's sha256, and `chaptertest` fails any file that carries a face without one.
 `--code <parts folder or chapter .js>` reads the chapter's own code; `--prove <a file that passes>` plants 33 faults, each to be caught
 by its own limit. The numbers never replace the eye: the sheet is opened full size, and the person seen in the game, before it goes to him.
@@ -58,16 +58,24 @@ by its own limit. The numbers never replace the eye: the sheet is opened full si
 | a nostril painted as skin; brows far out (R152) | 0.45 of the cheek; 1.0 short of the inner corner |
 | teeth a white line, a mouth not shut, a hole behind the lips | 0.6 of white; 0.9 and 6 sq mm |
 | a crack round the face; a shape missing or out of order | 0.02; none |
+| a hard grey band over each eye in a mixed feeling, a second eyebrow (her fear, 24 Dec 2026) | `light`: in six strong feelings the hundredth worst point is lit within 12 degrees of the skin's own direction |
 | eyes that twitch (R169), a blink that snaps, lips too fast (R74) | `--code`; and as it plays, on every build, the motion check's kind `face` |
 
 ## 5 · What a new chapter carries
 
-GENERAL, copied whole from `masters/v33.0/parts`: in `c_cast.js` `faceU`, `LIDGLSL`, `LIDVERT`, `lidHook`, `lashHook`, `mouthHook`,
+SINCE BUILD 173 (24 Dec 2026, R170, R178) THE MOVING FACE IS THE GAME'S OWN ENGINE (`src/faces`, handed to a chapter as `ctx.faces`), and a new person's head carries fifty-seven movements with real teeth, gums and a tongue
+(`masters/v34.0/faces/rig/run.sh`, then `heads.sh`, after `newface.sh`). A chapter carries only how a face is laid on its bodies: from `masters/v33.0/parts`, whole, in `c_cast.js` `faceU`, `LIDGLSL`, `LIDVERT`, `lidHook`, `lashHook`,
+`mouthHook`, `lidLine`, `filmLightHook`, `facePlace`; in `c_zface.js` `eyesGo`, `faceOf`, `faceWrite`, `faceDo`, `faceFilm`, `facePlay`, `faceFull`. ITS OWN: who its people are and how much each shows (`SELF55`), the scenes' moods
+(`MOOD55`), whose lines they are (`WHO55`), and one file of its lines, `assets/faces-<chapter>.json`, made from the acting notes (`masters/v34.0/faces/notes`), the lips read from each voice (`tools/face/voice/speak.py`) and a real person's
+upper face under each line (`masters/v34.0/faces/learn/beds.py`) by `masters/v34.0/faces/engine/pack.mjs`; `chaptertest` fails a line of a person with a face that has none, or one as long as an older take. HOW STRONG A FEELING IS comes
+from people measured, never from a guess (`docs/research/V34.0-FACES-LEARNT.md`, `mind/feelings.json`). `facecheck --code` reads both halves.
+
+BEFORE IT (a chapter on a head of eleven movements), GENERAL, copied whole from `masters/v33.0/parts`: in `c_cast.js` `faceU`, `LIDGLSL`, `LIDVERT`, `lidHook`, `lashHook`, `mouthHook`,
 `lidLine`, `filmLightHook`, `facePlace`; in `c_zface.js` `FM`, `lipsAt`, `lidK`, `blinkAt`, `eyesGo`, `faceOf`, `faceLay`, `feelW`,
 `faceFilm`, `faceFull`; in `assemble.py` the edit that lets `faceFull` choose the body. ITS OWN tables: `LIP55` (`tools/face/liplay.py`,
 from its takes), `FEEL55`, the moods, `WHO55`, `FACEK`.
 
-What they hold: a blink down in 0.10 s, up in 0.22, one within 6.5 s. THE EYES REST on what the person looks at (`eyesGo`, the one place
+What they hold: a blink down in 0.07 to 0.10 s, most of the way up in 0.2 and the rest slowly, one within 6.5 s. THE EYES REST on what the person looks at (`eyesGo`, the one place
 that lays them): they GO once when it is really elsewhere (over 5 degrees, for 0.3 s), on a spring that never swings past, 45 degrees a
 second at the most, and not again until 1.3 s after they set off; else they creep after it, over 0.6 s, 8 degrees a second at the most;
 set at once only on a cut or a seek. NO RANDOM DARTS, ever: they were the twitch of R169. The point of light goes half as far as the

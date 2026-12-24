@@ -11337,6 +11337,10 @@ What the baseline contains, by release:
 
 ## The sheet, version by version
 
+**v196, PUBLISHED 24 Dec 2026** (`masters/v34.0/masterz-text-v196.xlsx`, sha256 23144858...0f4988dc846; id
+`1wPQIr_io5bYPnoOuM_yz4d_jvwrK8aipsWWLsrsEvEQ`): made for build 173 (R170, R178): against v195 UI TEXT 6 added (`credits.ict`, `credits.ictWho`,
+`credits.ictLink`, `credits.beat`, `credits.beatWho`, `credits.beatLink`); nothing changed or gone. The new rows and each tab's end read back.
+
 **v195, PUBLISHED 24 Dec 2026** (`masters/v33.0/masterz-text-v195.xlsx`, sha256 f08c4c29...4ebd7f38a78; id
 `1u21LX-eNgYXqlL2PcxrR_qknsT7Ztq-qqnxnCX5v6aQ`): made for episode 5 chapter 5's build 172 (R173 to R177, the bridge into Season 2): against v194
 EPISODE 5 2 added (`e5c5.words.s2season`, `e5c5.words.s2name`), VOICE LINES 2 added (`voice.zv55s1`, `voice.zv55s2`); nothing changed or gone. The
@@ -12137,3 +12141,7 @@ being improved; `assets/pho.glb`, key `pho` (chapter 3), masters/v24.49/make.sh 
 - Waiting on his choice: his hands in the floor sit (raised onto the robe, his saved file's robe for that take, or as it
   is). Each 540-picture blind review by twenty readers costs about 6 million tokens: put its cost to Chad before running
   one (he noticed v24.49's four).
+- **v33.0 build 173** (LIVE 24 Dec 2026, deploy 6b2cdd01935e601d95b6bed2, 888 of 888 files identical; his R170: "greatly improve the level of sophistication and refinement and reactivity and expressiveness of all the facial animations, considering brow movements, facial muscle movements, cheeks, lips, eyes, iris, every possible nuance across entire faces"; and R178: "Cant you research or find some sort of facial animations library or find for values that other developers or animators use to animate facial animations? Learn how others do it"): THE FACES OF THE FINALE PLAYED BY AN ENGINE OF THEIR OWN (src/faces, the hundred-and-tenth seam). Cheryl, Zavier and the night clerk each carry sixty-nine movements where they had eleven, real teeth, gums and a tongue; every line has its lips read from its own voice, an acting note (what is felt, at which word it turns, what is held back), what the one listening does, and a real person's brows, lids and cheeks under it.
+  R178 was right: the strength of each feeling had been my guess. It is now taken from people measured: twenty-four professional actors tracked in 3D (their brows come down 5.9 mm in anger where ours came 1.9), a filmed actress on our own line, what two developers ship, and BEAT, thirty people recorded for a minute in each feeling on the same shapes a phone uses: of it, each of our lines takes the upper face of the stretch whose voice rises and falls most like its own (docs/research/V34.0-FACES-LEARNT.md; credited in the game).
+  CAUGHT BEFORE IT WENT LIVE, by a picture taken in the game after every number had passed: a hard grey band over each eye in her fear (finished turns of the light do not add up: said in the skin's own area now, and a 38th limit holds it), and her lashes broken into dots (the lid had two places at once; it has one). Learned: a sheet must be drawn as the game draws; a check that reads code has to follow the code when it moves.
+  With it the last of the HUD's net (R97, R114): on a computer, episode 5 chapter 4's way back sent every click to one spot after the menu had been open (the mouse was locked over a game that is aimed), and the bag opened over it by its key; on a phone whose browser keeps its bars, an unlocked item, an amulet's bigger view and the bag stood a little taller than the page; a quick moment's ring stood under its thing there. All mended by one number for the page as it is seen (`--pvh`), never by a phone's name. Text sheet v196 (six credit lines).

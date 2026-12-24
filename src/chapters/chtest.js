@@ -690,6 +690,8 @@
       /* v28.0: the fixture's fight (seams 60 to 65), for fixturetest */
       fight: F, fightOpen, fightEnd, fightBrief, fightLose, fightBodies: { a: bodyA, b: bodyB }, fightTargets: fTargets,
       fightHome: F_HOME, pillar,
+      /* v34.0: the expression engine as a chapter is handed it (the hundred-and-tenth seam), for fixturetest's own proof; nothing here plays by it */
+      faces: ctx.faces, three: ctx.THREE,
       /* v29.0: the two briefing pictures episode 5 chapter 1 names (`demo:`), declared here so chaptertest checks they are
          drawn and fixturetest opens each: the steady kind as KEEP THE WATER STILL ('bowl'), the hands-on kind's circling
          step as CLOSE THE CIRCLE ('circle') */
