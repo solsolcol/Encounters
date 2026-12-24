@@ -1,0 +1,19 @@
+{
+ "id": "24205855-PLANC3",
+ "by": "PLAN-C3",
+ "commit": "b5a4ed376469d7c36e5e08cb137eda824a7f5687",
+ "jobs": [
+  {
+   "name": "mix a",
+   "run": "for c in e3c5 e3c4 e3c3 e3c2 e3c1; do CH=$c node tools/probes/mixrender.mjs; done",
+   "mins": 30,
+   "want": "assets browser"
+  },
+  {
+   "name": "mix b",
+   "run": "for c in e2c5 e2c4 e2c3 e2c2 e2c1 ch5 ch4 ch3 ch2 ch1 e5c5; do CH=$c node tools/probes/mixrender.mjs; done",
+   "mins": 30,
+   "want": "assets browser"
+  }
+ ]
+}
