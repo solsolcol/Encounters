@@ -51,6 +51,7 @@
     }
     function lifeW2(who) { return { deva: 0.45, devb: 0.475, devc: 0.46, devd: 0.42, deve: 0.42, devf: 0.48, devg: 0.485 }[who] || 0.46; }
     /* the far body worn on the near one's bones: the same bones by name, each body's own bind */
+    const hangOn = function (...o) { if (o.some(q => q && !q.isBone)) { let r = this; while (r.parent && r.parent.isBone) r = r.parent; r.visible = true; } return THREE.Object3D.prototype.add.apply(this, o); };      // (a bone's own `add`, attach goes through it too)
     function lifeFar(m, src) {
       const bones = {}; m.traverse(q => { if (q.isBone) bones[q.name] = q; }); let near = null; m.traverse(q => { if (q.isSkinnedMesh && !near) near = q; });
       const out = []; src.updateMatrixWorld(true); src.traverse(q => { if (!q.isSkinnedMesh) return; const bs = q.skeleton.bones.map(b => bones[b.name]); if (bs.some(b => !b)) return;
@@ -77,7 +78,8 @@
         if (!alive) return;
         const m = cloneSkinned(body.scene), dress = (q, key) => { if (q.material.map) sheetOf(key, q.material.map); q.material = pplDress(q.material, R.who, R.s, R.t, R.shoe); q.castShadow = false; q.receiveShadow = false; q.frustumCulled = false; };
         m.traverse(q => { if (q.isSkinnedMesh) { dress(q, mid); X.near.push(q); } if (q.isBone && /^(mixamorig:?)?Hips$/.test(q.name)) X.hips = q; });
-        X.far = lifeFar(m, fb.scene); for (const q of X.far) dress(q, far); g.add(m); X.model = m; X.mixer = new THREE.AnimationMixer(m);
+        X.far = lifeFar(m, fb.scene); for (const q of X.far) dress(q, far); m.traverse(q => { if (q.isBone && !q.parent.isBone) { let hung = false; q.traverse(c => { if (!c.isBone && (c.isMesh || c.isLight || c.isSprite || c.isPoints || c.isLine)) hung = true; }); if (!hung) { q.visible = false; q.traverse(c => { if (c.isBone) c.add = hangOn; }); } } });      // (v34.0: bones draw nothing, and the drawing went through all of them looking for something to draw: 66 a person, every pass. A hidden bone hides whatever hangs on it, and nothing does today; whatever is hung there later shows them again by itself: hangOn)
+        g.add(m); X.model = m; X.mixer = new THREE.AnimationMixer(m);
         const clip = clips.find(c => c.name === R.take);
         if (!clip) { console.warn('e5c5 street: ' + takes + ' has no take ' + R.take + ' (it has: ' + clips.map(c => c.name).join(', ') + ')'); return; }
         const a = X.mixer.clipAction(clip); a.play(); X.act = a; X.len = clip.duration; const pose = (t) => { a.time = t; X.mixer.update(0); X.dirty = true; g.updateMatrixWorld(true); };

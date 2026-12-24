@@ -1340,7 +1340,7 @@ function treeKit() {
 /* v15: every engine optimization has a switch, ON by default, so a probe can
    draw the SAME frozen frame with it off and on and compare every pixel —
    the proof that an optimization changed nothing on screen. */
-const OPT = { instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true };
+const OPT = { bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true };
 /* a probe may switch any of them off from the address (`?opt=boneSkip:0,warmTiny:0`),
    so a switch that acts at LOAD time can be compared build against itself */
 { const m = /[?&]opt=([^&]*)/.exec(location.search);
@@ -1717,6 +1717,7 @@ canvas.addEventListener('webglcontextlost', () => { CANV.lost = true; ctxGuard()
    lands where that save is. Asked again each time the page is shown; a context given back in time ends it */
 const CTX_GIVEUP = 12000;
 let ctxGuardT = 0;
+let treeTurn = 0;                          // v34.0: how many times anything has been hung on anything or taken down (below, with the matrices): the soft focus's list asks it
 function ctxGuard() {
   if (ctxGuardT || !OPT.ctxRestore) return;
   ctxGuardT = setTimeout(function check() {
@@ -1805,6 +1806,8 @@ canvas.addEventListener('webglcontextrestored', () => {
     t[7] = s.x; t[8] = s.y; t[9] = s.z;
     this.__mzPa = this.parent;
   };
+  /* v34.0 (24 Dec 2026, H-SPEED): how many times anything has been hung on something or taken down, anywhere: who keeps a list of the scene's things asks this number, and goes through the whole scene (4,700 things in the finale) only when it has changed */
+  for (const k of ['add', 'remove', 'attach']) { const f = O[k]; O[k] = function () { treeTurn++; return f.apply(this, arguments); }; }
   const stale = (o, pa) => pa !== null && pa.__mzW !== o.__mzPW;
   const compute = (o, pa) => {
     if (o.matrixWorldAutoUpdate === true) {
@@ -3078,7 +3081,7 @@ function gradeLive() { return !!grade.decl && grade.ok && (state !== 'title' || 
    pixel by its distance from the focus. Never in play (the depth pass is a film's cost), never under Spirit Vision's own
    drawing. ABSENT (never asked), nothing is drawn: the look's pass as before, bit for bit */
 const focus = { on: false, at: null, dist: 2, range: 0.4, blur: 3, k: 0, to: 0, secs: 0.6, last: 0, rt: null, mat: null, w: 0, h: 0,
-                hide: null, hideN: -1, drawn: 0, calls: 0, cur: 2, lod: 0 };
+                hide: null, hideN: -1, turn: -1, drawn: 0, calls: 0, cur: 2, lod: 0 };
 const _fov = new THREE.Vector3(), _fdw = new THREE.Vector2();
 function kitFocus(o, opts = {}) {
   gradeSync();
@@ -3113,7 +3116,7 @@ function focusDepthPass() {
      read as a depth that stands nowhere) */
   if (!focus.rt || focus.w !== w || focus.h !== h) { if (focus.rt) focus.rt.dispose(); focus.rt = new THREE.WebGLRenderTarget(w, h, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }); focus.w = w; focus.h = h; }
   if (!focus.mat) focus.mat = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
-  let n = 0; scene.traverse(() => { n++; });
+  let n = focus.hideN; if (!focus.hide || focus.turn !== treeTurn) { focus.turn = treeTurn; n = 0; scene.traverse(() => { n++; }); }      // (v34.0: counted again only when something was hung or taken down since: it was the whole scene, every frame)
   if (!focus.hide || focus.hideN !== n) {
     focus.hide = []; focus.hideN = n;
     scene.traverse(o => { if (!(o.isMesh || o.isSprite || o.isPoints || o.isLine)) return;
@@ -3129,15 +3132,16 @@ function focusDepthPass() {
   if (lod) { try { stage.depthLod(true); focus.lod++; } catch (err) { console.warn('depthLod', err); } }
   const was = [];
   for (const o of focus.hide) { was.push(o.visible); o.visible = false; }
-  const sBR = scene.onBeforeRender, sOv = scene.overrideMaterial, sBg = scene.background, sc = renderer.getScissorTest(), prevT = renderer.getRenderTarget();
-  scene.onBeforeRender = () => {}; scene.overrideMaterial = focus.mat; scene.background = null;
+  const sBR = scene.onBeforeRender, sOv = scene.overrideMaterial, sBg = scene.background, sc = renderer.getScissorTest(), prevT = renderer.getRenderTarget(), sMu = scene.matrixWorldAutoUpdate;
+  scene.onBeforeRender = () => {}; scene.overrideMaterial = focus.mat; scene.background = null; scene.matrixWorldAutoUpdate = false;      // (v34.0: every place in the world was worked out for the picture a moment ago and nothing has moved since: not all of them again)
+  const seen0 = camera.encSeen; if (seen0) { const m = Math.pow(2, focus.blur) / 800 + 0.015; focusSeen.y0 = Math.max(0, seen0.y0 - m); focusSeen.y1 = Math.min(1, seen0.y1 + m); camera.encSeen = focusSeen; }      // (v34.0: the farthest a pixel's softness is gathered from)
   try {
     renderer.setScissorTest(false);
     renderer.setRenderTarget(focus.rt); renderer.setClearColor(0xffffff, 1); renderer.clear(true, true, false);
     renderer.render(scene, camera);
   } finally {
-    renderer.setRenderTarget(prevT); renderer.setScissorTest(sc);
-    scene.onBeforeRender = sBR; scene.overrideMaterial = sOv; scene.background = sBg;
+    renderer.setRenderTarget(prevT); renderer.setScissorTest(sc); camera.encSeen = seen0 || null;
+    scene.onBeforeRender = sBR; scene.overrideMaterial = sOv; scene.background = sBg; scene.matrixWorldAutoUpdate = sMu;
     for (let i = 0; i < focus.hide.length; i++) focus.hide[i].visible = was[i];
     if (lod) { try { stage.depthLod(false); } catch (err) { console.warn('depthLod', err); } }
   }
@@ -17001,9 +17005,14 @@ packLoad(CH_KEY);                            // and the booting chapter's own
    pack already here or on its way answers from packLoaded at once (no fetch), so this costs nothing when nothing failed */
 setInterval(() => { if (document.visibilityState === 'visible') { packLoad(); packLoad(CH_KEY); } }, 5000);
 
+/* (24 Dec 2026) A SOUND ASKED FOR AND IN NO PACK IS SAID, once a name: every footstep and every breath of the finale, 28 sounds, were in none on the live site for hours, and every asking of them was answered with silence. Only once the
+   shared pack and the playing chapter's own are both here: until then a sound is late, not missing. (Chapter 1's opening line is a file of its own, in no pack by design: asked for here only while that file is on its way. And a page whose shared pack came EMPTY has been made deaf on purpose, the motion check's: nothing is missing there) */
+const sndGone = new Set();
+function sndMissing(name) { if (!sndGone.has(name) && packNames[''] && packNames[''].length && packNames[CH_KEY] && !(HOSTED ? ASSET_MAP[name] : EMBED[name])) { sndGone.add(name); console.warn('[sound] asked for and in no pack: ' + name); } return null; }
 function sndBuf(name) {              // AudioBuffer if ready, else kick a decode
   if (packBufs[name]) return packBufs[name];
-  if (!packJson || !packJson[name] || packPending[name]) return null;
+  if (packJson && !packJson[name]) return sndMissing(name);
+  if (!packJson || packPending[name]) return null;
   packSetup();
   if (!actx) return null;
   /* v14.16: the pending mark is a TOKEN, so a decode that lands after its
@@ -25837,6 +25846,8 @@ function tick(now = 0) {
   const visGo = state !== 'title' && (visionActive() || gwOn) && visionFx().state.ok;
   const band = !visGo && letterbox && document.body.classList.contains('cine');
   if (band) { renderer.setScissor(0, letterbox.y, letterbox.w, letterbox.h); renderer.setScissorTest(true); }
+  /* v34.0 (H-SPEED): and what stands wholly under a film's bars is not sent at all, in the world's drawing and in the soft focus's (its own reach round a pixel added there): tools/patchthree.mjs, camera.encSeen */
+  if (band && OPT.bandCull) { const H = renderer.getSize(_grs).y || 1; bandSeen.y0 = letterbox.y / H; bandSeen.y1 = (letterbox.y + letterbox.h) / H; camera.encSeen = bandSeen; } else camera.encSeen = null;
   try {
   framesDrawn++;                           // v22.0: kit.smear lays only the frame drawn just before over this one
   if (visGo) {
@@ -25884,7 +25895,7 @@ function tick(now = 0) {
   if (press.k > 0.002) pressPass(band);   // v29.0 (seam 81): kit.press — a no-op unless a chapter asked
   if (smear.k > 0.002 || smear.at >= 0) smearPass();   // v22.0: kit.smear — a no-op unless a chapter asked
   if (grade.decl) gradePass(band);       // v33.0 (seam 94): the film's look — a no-op unless the chapter declares it
-  } finally { if (band) renderer.setScissorTest(false); stallLog.drawMs = performance.now() - sD; stallLog.ownMs = performance.now() - stallLog.t0; }   // never left on, whatever a pass did
+  } finally { camera.encSeen = null; if (band) renderer.setScissorTest(false); stallLog.drawMs = performance.now() - sD; stallLog.ownMs = performance.now() - stallLog.t0; }   // never left on, whatever a pass did
 }
 /* v15: THE LETTERBOX IS NOT SHADED. Every film and scene draws two opaque
    black bars (11vh each, over the canvas) — 22 % of the frame nobody can
@@ -25897,6 +25908,7 @@ function tick(now = 0) {
    the bars start to leave only after the scissor is gone (letterboxOff runs
    before `cine` is removed). */
 let letterbox = null, letterboxTimer = 0;
+const bandSeen = { x0: 0, y0: 0, x1: 1, y1: 1 }, focusSeen = { x0: 0, y0: 0, x1: 1, y1: 1 };      // v34.0: the part of the picture between a film's bars, and that part as the soft focus reads it
 function letterboxArm(tries = 20) {
   clearTimeout(letterboxTimer); letterbox = null; letterboxTimer = 0;
   if (!OPT.letterbox) return;
@@ -26280,7 +26292,7 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
                  /* v30.0: the placing logic's own account: what gave way and where it went, how often it solved, and how
                     many things still meet after giving (0 unless the page is too small for all of it) */
                  hudFit: (again) => { if (again) { hudFit.t = -1e9; hudFit.sig = ''; hudFitFrame(); } return { on: hudFit.on, breach: hudFit.breach, solves: hudFit.solves, gave: hudFit.gave, over: hudFit.over || {}, forms: Object.keys(hudForms.on).filter((h) => hudForms.on[h]).concat(Object.keys(hudFit.shortAt).map((id) => id + ':short')), reads: hudFit.reads, ms: +hudFit.ms.toFixed(1), worst: +hudFit.worst.toFixed(2) }; },
-                 sndHas: (n) => !!packBufs[n], sndAsked: (on) => { if (on !== undefined) sndAsk = on ? [] : null; return sndAsk; },      // (R125)
+                 sndHas: (n) => !!packBufs[n], sndGone: () => [...sndGone], sndAsked: (on) => { if (on !== undefined) sndAsk = on ? [] : null; return sndAsk; },      // (R125)
                  yaw, pitch, stats, groundAt, collideAt: collide, getState: () => state,   // v8.7: pitch, so a probe can aim the lens at the floor
                  skelLab,                                  // v15.2: the merge, proven
                  chapterNext: (k) => nextChapterKey(k), chapterStops, isPreview,   // v23.0: the preview seam, for the fixture

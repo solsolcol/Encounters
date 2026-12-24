@@ -4603,7 +4603,7 @@ K.tagStillHidden = await tagCheckSrc('hiddenTab', `
   delete document.hidden;
   await frames(1);
   const dt = E.tag().t - t0;
-  return { atMostATenth: dt <= 0.1 + 1e-9, back: E.tag().live };`);
+  return { atMostATenth: dt <= 0.2 + 1e-9, back: E.tag().live };`);      // (one capped frame after the tab is back, or two where a picture is slow to come: 24 Dec 2026, H-OWED. What it is there for stands: the second and a half hidden are not counted)
 
 /* A FILM INSIDE IT: under the film no boom at all (the film places the lens by the rig alone); after it the mode is as it
    was: on, the lens behind the played one again, the hands not drawn, the save still the one it opened on, the bodies where

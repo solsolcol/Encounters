@@ -1813,7 +1813,24 @@
     /* ONE picture for every mirror (the rooms' four): a mirror's picture is drawn into it in the glass's own onBeforeRender
        and sampled by that glass's draw at once, so a second mirror drawn later in a frame may draw over it (a phone pays
        for one picture, never four) */
-    const MIR = { busy: false, n: 0, list: [], warmed: false, sz: new THREE.Vector2(),
+    /* (v34.0, H-SPEED) a picture drawn in the middle of the screen's own: every place in the world was worked out as that drawing began, so none is worked out again (the whole scene was gone through once more for every mirror in the picture) */
+    const placedDraw = (r, sc, cam) => { const mu = sc.matrixWorldAutoUpdate; sc.matrixWorldAutoUpdate = false; try { r.render(sc, cam); } finally { sc.matrixWorldAutoUpdate = mu; } };
+    /* (v34.0, 24 Dec 2026, H-SPEED) ONLY THE PART OF A MIRROR'S PICTURE THAT ITS GLASS SHOWS IS DRAWN. Its picture is the whole screen's, and the glass on the wall a quarter of it, the wet road the lower half: the rest was drawn, lit and never looked at, the dearest thing in those shots. `tm` takes a
+       point of the glass to its place in its own picture, 0 to 1 across and up; `C` its corners, four by four; `mx`, `my` how far aside its shader reads at the most. Back: that part, inside a film's bars where there are any; 0 where none of the glass is on the screen; null, all of it, where nothing can be
+       said. The lens and every pixel inside that part are the same to the bit: the rest is shut off, and what stands wholly outside it is not sent (tools/patchthree.mjs, camera.encSeen) */
+    const _sA = new THREE.Vector4(), _sB = new THREE.Vector4(), _sC = new THREE.Vector4(), _sZ = new THREE.Vector2();
+    function seenPart(r, tm, C, mx, my) {
+      let x0 = 9, y0 = 9, x1 = -9, y1 = -9; const E = 0.02, put = (x, y, w) => { x /= w; y /= w; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; };
+      for (let q = 0; q + 3 < C.length; q += 4) for (let i = 0; i < 4; i++) { const a = C[q + i], b = C[q + (i + 1) % 4]; _sA.set(a.x, a.y, a.z, 1).applyMatrix4(tm); _sB.set(b.x, b.y, b.z, 1).applyMatrix4(tm);
+        if (_sA.w > E) put(_sA.x, _sA.y, _sA.w); if (_sA.w > E !== _sB.w > E) { const k = (E - _sA.w) / (_sB.w - _sA.w); put(_sA.x + (_sB.x - _sA.x) * k, _sA.y + (_sB.y - _sA.y) * k, E); } }      // (cut off a little before the lens, where it runs past it)
+      if (!(x1 >= x0) || !Number.isFinite(x0 + x1 + y0 + y1)) return null;
+      if (r.getScissorTest()) { r.getScissor(_sC); r.getSize(_sZ); const h = _sZ.y || 1; if (_sC.w > h * 0.3) { y0 = Math.max(y0, _sC.y / h); y1 = Math.min(y1, (_sC.y + _sC.w) / h); } }      // (a film's bars: nothing under them is shown, and a mirror turns a picture side for side, never up for down)
+      if (x1 <= 0 || x0 >= 1 || y1 <= y0 || y1 <= 0 || y0 >= 1) return 0;
+      return { x0: Math.max(0, x0 - mx), y0: Math.max(0, y0 - my), x1: Math.min(1, x1 + mx), y1: Math.min(1, y1 + my) };
+    }
+    /* that part laid on the picture's target: all of it cleared first (a phone's chip, drawing in tiles, then has nothing of the last one to load back), then everything but the part shut off */
+    function partOn(r, rt, S) { r.clear(); const x = Math.max(0, Math.floor(S.x0 * rt.width) - 2), y = Math.max(0, Math.floor(S.y0 * rt.height) - 2); rt.scissor.set(x, y, Math.min(rt.width, Math.ceil(S.x1 * rt.width) + 2) - x, Math.min(rt.height, Math.ceil(S.y1 * rt.height) + 2) - y); rt.scissorTest = true; r.setRenderTarget(rt); }
+    const MIR = { busy: false, n: 0, list: [], warmed: false, whole: false, part: null, sz: new THREE.Vector2(),
                   rt: tex(new THREE.WebGLRenderTarget(256, 256, { samples: 4, type: THREE.HalfFloatType })) };
     /* (M6) THE CRACK: lines out from where it touched, each a little crooked, branching now and then, rings of short ones
        round the middle; drawn once, laid on the glass about the touch at a scale (small for a flinch, the whole glass when
@@ -1889,7 +1906,7 @@
       const K = 0.62;
       const tm = new THREE.Matrix4(), cam = new THREE.PerspectiveCamera(), pl = new THREE.Plane(), nrm = new THREE.Vector3(), at = new THREE.Vector3(),
             eye = new THREE.Vector3(), rot = new THREE.Matrix4(), look = new THREE.Vector3(), view = new THREE.Vector3(), tgt = new THREE.Vector3(),
-            clip = new THREE.Vector4(), q = new THREE.Vector4();
+            clip = new THREE.Vector4(), q = new THREE.Vector4(), corners = [0, 1].flatMap(() => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => new THREE.Vector3(x * gw / 2, y * gh / 2, 0)));      // (the glass flat, and the glass bulging: the second four come forward with `press`)
       /* (M6, the night's exchange: the plan's 9.5) the glass RIPPLES on the side that is struck as the room speaks (the
          picture in it moved like water there); A DARK SHAPE PRESSES OUT of it toward him at the fifth answer (the glass
          bulges about it, the room in it bent round it; at its middle nearly black, smoke at its edge and red there; no
@@ -2012,14 +2029,19 @@
         q.x = (Math.sign(clip.x) + P[8]) / P[0]; q.y = (Math.sign(clip.y) + P[9]) / P[5]; q.z = -1.0; q.w = (1.0 + P[10]) / P[14];
         clip.multiplyScalar(2.0 / clip.dot(q));
         P[2] = clip.x; P[6] = clip.y; P[10] = clip.z + 1.0 - 0.003; P[14] = clip.w;
+        /* (v34.0) the part of it the glass shows; the shader's own reach aside: the ripple's 0.012, a crack's 0.03, what presses out of it 0.03 */
+        const U = mat.uniforms, pz = Math.max(0, U.press.value) * 0.085, reach = 0.004 + 0.0125 * Math.abs(U.ripple.value) + (U.crack.value > 0.001 ? 0.031 : 0) + (pz > 0 ? 0.031 : 0); for (let i = 4; i < 8; i++) corners[i].z = pz;
+        const S = MIR.whole ? null : seenPart(renderer, tm, corners, reach, reach); MIR.part = S;
+        if (S === 0) { if (glass.material !== mat) glass.material = mat; return; }
         MIR.busy = true; glass.visible = false;
         const prevT = renderer.getRenderTarget(), prevAuto = renderer.shadowMap.autoUpdate, xr = renderer.xr.enabled;
         renderer.xr.enabled = false; renderer.shadowMap.autoUpdate = false;
         renderer.setRenderTarget(rt); renderer.state.buffers.depth.setMask(true);
-        if (renderer.autoClear === false) renderer.clear();
+        if (S) partOn(renderer, rt, S); else if (renderer.autoClear === false) renderer.clear();
+        cam.encSeen = S;
         filmLightAim(cam, 1.9);                                                       // (the people in the glass lit for the glass's own eye: c_cast.js)
-        renderer.render(sc, cam);
-        filmLightAim(camera);
+        try { placedDraw(renderer, sc, cam); } finally { cam.encSeen = null; rt.scissorTest = false; }
+        filmLightAim(camera); for (const P of people) if (P.plU && P.ready && P.group && P.group.visible) plTick(P);      // (24 Dec 2026, H-SPEED: and the place's light on each of them, which was left as it was worked out for the glass's eye: in the knock, at 18 s, the light on both of them stepped as a glass far back in his room came into the picture)
         renderer.xr.enabled = xr; renderer.shadowMap.autoUpdate = prevAuto;
         renderer.setRenderTarget(prevT); mirrorOut(renderer, camera);
         const vp = camera.viewport; if (vp !== undefined) renderer.state.viewport(vp);
@@ -2034,7 +2056,7 @@
         glass.updateWorldMatrix(true, false); wv.setFromMatrixPosition(glass.matrixWorld); wr.extractRotation(glass.matrixWorld); wn.set(0, 0, 1).applyMatrix4(wr);
         renderer.getDrawingBufferSize(MIR.sz); wc.aspect = MIR.sz.x / Math.max(1, MIR.sz.y); wc.updateProjectionMatrix();
         wc.position.copy(wv).addScaledVector(wn, 2.2); wc.position.y += 0.07; wc.lookAt(wv); wc.updateMatrixWorld();
-        draw(renderer, sc, wc); } });
+        MIR.whole = true; try { draw(renderer, sc, wc); } finally { MIR.whole = false; } } });
       return mat;
     }
     /* the mirrors' warm: a mesh that is never shown, so only the engine's warm passes (which show everything for one drawing,
@@ -3727,7 +3749,7 @@
        looked along. Only while a film asks (`roadMirror`), at half the picture's size; the streaks come in as the lens rises past a man's height */
     const RMIR = { on: false, k: 0, mesh: null, sz: new THREE.Vector2(), rt: tex(new THREE.WebGLRenderTarget(256, 256, { type: THREE.HalfFloatType })) };
     { const g = new THREE.PlaneGeometry(400, ST.road[1] - ST.road[0], 20, 1); g.rotateX(-Math.PI / 2); owned.push(g);   // in 20 m lengths, as the road under it (runX)
-      const tm = new THREE.Matrix4(), cam = new THREE.PerspectiveCamera(), eye = new THREE.Vector3(), lookP = new THREE.Vector3(), rot = new THREE.Matrix4(), up = new THREE.Vector3(), pl = new THREE.Plane(), clip = new THREE.Vector4(), q = new THREE.Vector4(), N = new THREE.Vector3(0, 1, 0), at = new THREE.Vector3();
+      const tm = new THREE.Matrix4(), cam = new THREE.PerspectiveCamera(), eye = new THREE.Vector3(), lookP = new THREE.Vector3(), rot = new THREE.Matrix4(), up = new THREE.Vector3(), pl = new THREE.Plane(), clip = new THREE.Vector4(), q = new THREE.Vector4(), N = new THREE.Vector3(0, 1, 0), at = new THREE.Vector3(), corners = [[-200, 0], [200, 0], [200, 1], [-200, 1]].map(([x, k]) => new THREE.Vector3(LOB.x + x, GY_ROAD + 0.009, ST.road[k]));      // (v34.0: its four corners in the world)
       const mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { tD: { value: RMIR.rt.texture }, uTM: { value: tm }, uK: { value: 1 }, uE: { value: eye } },
         vertexShader: 'uniform mat4 uTM;\nvarying vec4 vU;\nvarying vec3 vW;\nvoid main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vU = uTM * w; gl_Position = projectionMatrix * viewMatrix * w; }',
         fragmentShader: '#include <common>\nuniform sampler2D tD;\nuniform float uK;\nuniform vec3 uE;\nvarying vec4 vU;\nvarying vec3 vW;\nfloat h2(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }\nfloat vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h2(i), h2(i + vec2(1.0, 0.0)), f.x), mix(h2(i + vec2(0.0, 1.0)), h2(i + vec2(1.0, 1.0)), f.x), f.y); }\n'
@@ -3742,8 +3764,9 @@
         cam.position.set(eye.x, 2 * GY_ROAD - eye.y, eye.z); cam.up.copy(up); lookP.y = 2 * GY_ROAD - lookP.y; cam.lookAt(lookP); cam.near = camera.near; cam.far = camera.far; cam.updateMatrixWorld(); cam.projectionMatrix.copy(camera.projectionMatrix); cam.projectionMatrixInverse.copy(camera.projectionMatrixInverse);
         tm.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1).multiply(cam.projectionMatrix).multiply(cam.matrixWorldInverse);
         pl.setFromNormalAndCoplanarPoint(N, at); pl.applyMatrix4(cam.matrixWorldInverse); clip.set(pl.normal.x, pl.normal.y, pl.normal.z, pl.constant); const P = cam.projectionMatrix.elements; q.x = (Math.sign(clip.x) + P[8]) / P[0]; q.y = (Math.sign(clip.y) + P[9]) / P[5]; q.z = -1.0; q.w = (1.0 + P[10]) / P[14]; clip.multiplyScalar(2.0 / clip.dot(q)); P[2] = clip.x; P[6] = clip.y; P[10] = clip.z + 1.0 - 0.003; P[14] = clip.w;
+        const S = MIR.whole ? null : seenPart(renderer, tm, corners, 0.02, 0.13); RMIR.part = S; if (S === 0) return;      // (v34.0: the road's part of its picture; its own shader draws a light out by 0.122 of the height at the most)
         MIR.busy = true; m.visible = false; const wv = WET.mesh && WET.mesh.visible; if (WET.mesh) WET.mesh.visible = false; const prevT = renderer.getRenderTarget(), au = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false;
-        try { renderer.setRenderTarget(RMIR.rt); renderer.state.buffers.depth.setMask(true); if (renderer.autoClear === false) renderer.clear(); renderer.render(sc, cam); } finally { renderer.setRenderTarget(prevT); renderer.shadowMap.autoUpdate = au; m.visible = true; if (WET.mesh) WET.mesh.visible = wv; MIR.busy = false; const vp = camera.viewport; if (vp !== undefined) renderer.state.viewport(vp); } };
+        try { renderer.setRenderTarget(RMIR.rt); renderer.state.buffers.depth.setMask(true); if (S) partOn(renderer, RMIR.rt, S); else if (renderer.autoClear === false) renderer.clear(); cam.encSeen = S; placedDraw(renderer, sc, cam); } finally { cam.encSeen = null; RMIR.rt.scissorTest = false; renderer.setRenderTarget(prevT); renderer.shadowMap.autoUpdate = au; m.visible = true; if (WET.mesh) WET.mesh.visible = wv; MIR.busy = false; const vp = camera.viewport; if (vp !== undefined) renderer.state.viewport(vp); } };
       m.onBeforeRender = draw; }
     function roadMirror(on) { RMIR.on = !!on; if (RMIR.mesh) RMIR.mesh.visible = RMIR.on; }
     function wetTick(E) {
@@ -4276,7 +4299,9 @@
        upper floors, in the low sun while the pavement is still in the shade; `room`: a lit room; `far`: the blocks' walls */
     const DAY55 = { self: 0.38, paint: 1.55, high: 1.7, room: 0.16, far: 6.0 };
     let NIGHTLIT = null, dayW = false;
-    function nightLit() { const inS = new Set(), out = new Set(); gL.traverse(o => { if (!o.material || !(o.isMesh || o.isPoints)) return; let st = false; for (let p = o; p; p = p.parent) if (p === gLs) { st = true; break; } for (const m of [].concat(o.material)) if (m && (m.isMeshBasicMaterial || m.isMeshStandardMaterial) && m.color) (st ? inS : out).add(m); });
+    /* (24 Dec 2026, DESK B, found by every film held against the build before, second by second: ending C's morning street up to 40 levels darker, its signs lit for the night, whenever the first morning of the sitting came while the lens was in a room. The street hangs under that
+       room then, not in the lobby's world, and of its 181 paints 8 were found, once and for good: it is read wherever it hangs) */
+    function nightLit() { const inS = new Set(), out = new Set(), read = (o) => { if (!o.material || !(o.isMesh || o.isPoints)) return; let st = false; for (let p = o; p; p = p.parent) if (p === gLs) { st = true; break; } for (const m of [].concat(o.material)) if (m && (m.isMeshBasicMaterial || m.isMeshStandardMaterial) && m.color) (st ? inS : out).add(m); }; gL.traverse(read); if (gLs.parent !== gL) gLs.traverse(read);
       for (const m of [mShopIn, mSignLit, mNeon, mTube, mCross, mCrossBox, mWinLit, mSodium]) { inS.add(m); out.delete(m); }
       return [...inS].filter(m => !out.has(m)).map(m => ({ m, c: m.color.clone(), k: m.isMeshBasicMaterial ? DAY55.self : DAY55.paint })); }
     function dayOut(on) {

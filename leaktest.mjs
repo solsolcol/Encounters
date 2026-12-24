@@ -165,7 +165,11 @@ const out = await p.evaluate(async ({ CYCLES, WARM }) => {
     if (again.geometries === first.geometries && again.textures === first.textures) break;
     first = again;
   }
-  for (let i = 0; i < CYCLES; i++) { await e.rebuildStage(); await drawn(); }
+  /* (24 Dec 2026, DESK B) AND ONCE MORE HALF WAY. The race above still came through twice in one evening, on GitHub's machines (build 197) and on the rented card (198), both times with the same numbers: 23 things at the first count,
+     46 at the last, "2.88 a cycle". Whatever arrives late arrives ONCE; a leak grows in EVERY cycle. So the eight cycles are counted in two halves, each end settled as the first is, and it is a leak only where both halves grow */
+  const settled = async () => { await landed(); let c = count(); for (let tries = 0; tries < 10; tries++) { await drawn(); const again = count(); if (again.geometries === c.geometries && again.textures === c.textures) break; c = again; } return c; };
+  const HALF = CYCLES >> 1; let mid = null;
+  for (let i = 0; i < CYCLES; i++) { if (i === HALF) mid = await settled(); await e.rebuildStage(); await drawn(); }
   /* and the FINAL count is settled exactly as the baseline is, for exactly
      the same reason. The steady state of this world is fifteen geometries
      above what two frames after a rebuild have uploaded, so whichever end
@@ -193,8 +197,10 @@ const out = await p.evaluate(async ({ CYCLES, WARM }) => {
   log.warmCycles = WARM;
   // per-cycle growth after the first build; a real leak shows up as a
   // constant positive slope
-  log.geoPerCycle = +((after.geometries - first.geometries) / CYCLES).toFixed(2);
-  log.texPerCycle = +((after.textures - first.textures) / CYCLES).toFixed(2);
+  const grown = (k) => [(mid[k] - first[k]) / HALF, (after[k] - mid[k]) / (CYCLES - HALF)].map(v => +v.toFixed(2));
+  log.mid = mid; log.geoHalves = grown('geometries'); log.texHalves = grown('textures');
+  log.geoPerCycle = Math.min(...log.geoHalves);
+  log.texPerCycle = Math.min(...log.texHalves);
   log.geoFlat = log.geoPerCycle <= 0.5;
   log.texFlat = log.texPerCycle <= 0.5;
 

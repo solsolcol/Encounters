@@ -349,6 +349,10 @@ CLOSED 14 Nov 2026: items 6 to 8 below were put to him together (docs/V26.12-WHA
       sets his bai sri on the second altar (his note of 17 Nov fixed: she no longer passes through it), the black tablet
       on its stand, where his photograph 4 has it, stands between his eye and her and hides her head: moved only on his
       word.
+    - ad. (24 Dec 2026) MASTER Z'S OWN WORD ON TRANCE IS WRITTEN IN THE GAME AND SHOWN NOWHERE: a short note for the player, that at a
+      Wai Kru some people tremble, raise their arms or dance when a master blesses them, ending on "Do not imitate these states, do
+      not provoke them, and do not chase them out of curiosity." Nothing in the chapter opens it. Cost: one place that shows it, or
+      the note taken off the sheet; no credits, one build.
 
 ### C14 · Samsung Internet's forced dark recolours the game's HTML and dims its pictures (17 Nov 2026; the pictures fixed at v26.18 build 21)
 
