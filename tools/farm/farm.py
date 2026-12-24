@@ -71,7 +71,7 @@ def ask(jobs, o):
 def run_of(id_):
     """the run this ask's own push started: the push may have carried other commits after it, so every run since is looked at for its jobs' names"""
     a = json.loads((HOME / id_ / 'ask.json').read_text()); f = HOME / id_ / 'run'
-    if f.exists(): return a, f.read_text()
+    if f.exists() and f.read_text().strip(): return a, f.read_text().strip()
     want = {j['name'] for j in a['jobs']}; t = time.time()
     while time.time() - t < 420:
         for r in api('actions/workflows/farm.yml/runs?per_page=12&event=push').get('workflow_runs', []):

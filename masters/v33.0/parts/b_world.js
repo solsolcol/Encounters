@@ -2402,7 +2402,7 @@
       const down = (x, y, z, r, wall) => {
         lathe(mSodiumWarm, [[0.0, -0.002], [r - 0.01, -0.002], [r, 0.0]], x, y - 0.004, z, 20);
         lathe(mBrass, [[r, -0.001], [r + 0.025, -0.001], [r + 0.025, 0.002], [r, 0.002]], x, y - 0.004, z, 20);
-        glow(x, y - 0.06, z, 0.5, 0xfff0d8, 0.4, 'lobby', gLin);
+        glow(x, y - 0.112, z, 0.21, 0xfff0d8, 0.42, 'lobby', gLin);      // (24 Dec 2026, H-OWED: half a metre wide and 6 cm under the ceiling, the card that faces the lens went up through it and was cut along a straight line: half-moons hanging from the lobby's lamps in every wide picture. Whole under it now; the bloom round a lamp is the finishing pass's own)
         if (wall) { const [wx, wz, ry] = wall; pool(wx, 2.35, wz, 1.0, 2.0, 0xffdcb0, 0.12, { parent: gLin, ry, rx: 0, look: 'lobby' }); } };
       for (const xx of [-4.2, -2.4, 2.4, 4.2]) down(LOB.x + xx, yb, LB.z0 + BW / 2, 0.06, [LOB.x + xx, LB.z0 + 0.008, 0]);
       for (const zz of [71.8, 74.2, 77.4, 80.2]) down(LB.x0 + BW / 2, yb, LOB.z - 80 + zz, 0.06, [LB.x0 + 0.008, LOB.z - 80 + zz, Math.PI / 2]);

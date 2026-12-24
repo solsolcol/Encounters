@@ -5,3 +5,5 @@
 export PATH=/workspace/node/bin:$PATH REAL_GPU=1
 [ -f /workspace/chrome.path ] && export CHROMIUM_PATH=$(cat /workspace/chrome.path)
 export GPU_ARGS="--headless=new --ignore-gpu-blocklist --enable-gpu --use-gl=angle --use-angle=vulkan --enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan --disable-vulkan-surface --disable-accelerated-2d-canvas"
+# the build every tool reads unless told another (a tool without it looks for ./dist and finds nothing: three agents lost a run to that in one evening)
+export ENC_DIST=${ENC_DIST:-/root/dist}

@@ -1,21 +1,36 @@
-# films.txt · what every build is filmed in by the rented card, without asking (watch.sh, all.sh), so that before and after can be laid side by side the minute a build is live: <film>=<from>-<to> in seconds. Longest first, a long film in two pieces that overlap by three seconds (a strip of pictures is then whole in one of them), so that the six pages that share this list end together.
-endA=20-77
-endA=74-130
-open=5-60
-endC=20-73
-endC=70-122
-open=60-110
-endD=103-150
-endD=60-106
-endB=0-40
-knock=0-32
-mirror=0-32
-mirrorB=5-31
-knockB=0-20
-endB=98-120
-glimpse1=0-7
-glimpse2=0-7
-glimpse3=0-7
-endA=128-170
-endB=44-62
-endB=117-150
+# films.txt · EVERY FILM OF THE FINALE, FROM ITS FIRST SECOND TO ITS LAST, filmed by the rented card at every build, without asking (watch.sh, all.sh): a vision was black from build 176 to 190 because no build ever filmed it (24 Dec 2026). <film>[=<from>-<to>] in seconds, by the motion check's own names;
+# a film no player can reach is not here (close); a film's other way of going (knockH, endAx ...) only where it differs from the film itself (its lens, or anybody shown, more than 15 cm elsewhere: tools/gpu/q/variants.js). Longest first; a long film in pieces that overlap by three seconds, so that a strip
+# of pictures is whole in one of them. SIX PAGES SHARE THE LIST, and a film's clock goes by its line (rec.mjs): a new film is added at the END, or one build cannot be laid against the one before it.
+open=0-58
+endA=0-57
+endAp=73-131
+endAp=19-76
+endA=54-111
+endA=108-165
+bridge
+open=55-114
+endC=0-54
+endC=51-105
+endC=102-157
+endA=162-216
+endB=0-52
+endB=49-101
+endB=98-150
+endB=147-198
+endD=0-50
+endD=47-97
+endD=94-144
+endD=141-188
+mirror
+knock
+mirrorB
+knockB
+endAx=181-201
+endBx=165-184
+knockH=0-15
+mirrorBx=0-12
+endDp=20-28
+knockBP=16-24
+glimpse1
+glimpse2
+glimpse3
