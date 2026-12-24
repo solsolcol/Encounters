@@ -11369,6 +11369,15 @@ What the baseline contains, by release:
   A CORRECTION TO 203, by H-OWED's own second count: the banging was hard to find for about ONE PLAYER IN SIX (83 of 100 walks found it in time; 98 of 100 since), not "hardly to be cleared" by anybody, as was first written here and on his page.
   WHAT THE HOUR TAUGHT: (1) ONLY ONE PAIR OF HANDS MERGES: I had begun to let several agents carry their own judged work live, to be read afterwards; the session's own safety check stopped it, rightly (R160: "Dont u need to review each agent's code and work too"); they were all called back, and the conveyor now HOLDS any build whose commit has not
   been marked as read. (2) A list written by hand in a check is a hole with a date on it. (3) A figure given once in haste ("as good as impossible") is counted before it is told.
+- **v34.0 builds 208 and 209** (24 Dec 2026, 23:02 to 23:11 UTC). 208 (deploy 6b2da4ab46364c660c7b4565): EVERY SHOE'S SHADE LIES UNDER ITS SOLE FOR THE WHOLE NIGHT (it was measured from an ankle's height that was one number for four
+  people: now each has their own, read by tools/gpu/q/feet.js; his white shoes no longer stand over a gap); the first tap of the game and the first four footsteps are ready when they are wanted. Judged blind: 3 better, 0 worse, 3 the
+  same. 209 (deploy 6b2da64fd8dce29d92c0612f): THE CAMERA OF THE OPENING, THE KNOCK, THE MIRROR AND THE EXCHANGE: people who talk look at each other across the cut (at the two doors, at the desk, before the mirror); the lift opens on
+  the two of them whole, the 9 over its door; her face stands in the glass from the mirror's first picture, and the glass is sharp where a head is large in it; the lamp dips and the frame ticks a breath before the first blow; the
+  white of the connection is cold white, no longer orange patches; on a phone a blow comes a little slower, so the picture no longer jerks. Judged blind, phone and desktop: 21 new, 1 old, 6 the same; the four it refused were put back
+  or turned the other way and judged again. The phone's list of known motion faults is EMPTY since (its four were the second and third blow). SAID TO CHAD AND OPEN AGAIN: the backpack (R234, R243) is right from behind since build 200
+  and wrong from the front in the close picture at his door (the opening, 102 s): one strap stands off his shoulder, the other is a slab by his neck; the measure of build 200 had read the middle of each band, never its two edges.
+  THROWN AWAY: a mist over the far city's feet (HUNT-GONE): a fresh judge took the city as it is in all sixteen pairs; the cure is more houses, never haze. The gate reads the finale and every older chapter a build changes, on a
+  desktop's and a phone's frame (tools/filmcheck/gate.py), and only the main session merges and pushes, after reading the whole patch.
 
 ## The sheet, version by version
 
