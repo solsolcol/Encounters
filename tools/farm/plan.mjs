@@ -1,0 +1,11 @@
+/* plan.mjs · THE FARM'S PLAN (.github/workflows/farm.yml): the asks this push laid in tools/farm/ask/, laid out as one job a machine. An ask (farm.py writes it):
+     { "id", "commit": the full id of the commit to be tried, "patch": a file beside it to be laid on that commit, or none, "jobs": [{ "name", "run", "mins", "want": "build browser" | "browser" | "" }] }
+   What cannot be read is told in a note and left out; nothing here may fail. */
+import fs from 'node:fs'; import { execFileSync } from 'node:child_process';
+const out = (k, v) => fs.appendFileSync(process.env.GITHUB_OUTPUT || '/dev/stdout', `${k}=${v}\n`), note = (t) => console.log('::notice title=plan::' + String(t).replace(/%/g, '%25').replace(/\r/g, '').replace(/\n/g, '%0A').slice(0, 3000));
+const git = (...a) => execFileSync('git', a, { encoding: 'utf8' }), DIR = 'tools/farm/ask', jobs = [], B = process.env.BEFORE || '';
+let files = []; try { files = (B ? git('diff', '--name-only', '--diff-filter=AM', B, 'HEAD', '--', DIR) : fs.readdirSync(DIR).map(f => DIR + '/' + f).join('\n')).split('\n').filter(f => f.endsWith('.json')); } catch (e) { note('the push could not be read: ' + e.message); }
+for (const f of files) try { const A = JSON.parse(fs.readFileSync(f, 'utf8')); if (!/^[0-9a-f]{40}$/.test(A.commit || '')) throw new Error('no whole commit id');
+  A.jobs.forEach((j, i) => { const mins = Math.max(1, Math.min(330, +j.mins || 40)); jobs.push({ id: `${A.id}-${String(i + 1).padStart(2, '0')}`.replace(/[^\w.-]/g, '_'), ask: A.id, name: String(j.name || 'job ' + (i + 1)).slice(0, 80), run: String(j.run), mins: String(mins), cap: mins + 22, want: j.want == null ? 'build browser' : String(j.want), commit: A.commit, patch: A.patch ? DIR + '/' + A.patch : '' }); }); } catch (e) { note(`${f}: ${e.message}`); }
+if (jobs.length > 250) { note(`${jobs.length} jobs: the first 250 are taken`); jobs.length = 250; }
+out('any', jobs.length ? 'yes' : 'no'); out('jobs', JSON.stringify(jobs)); console.log(jobs.length + ' jobs: ' + jobs.map(j => j.name).join(', '));

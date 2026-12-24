@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""farm.py · THE FARM, ASKED FROM HERE (R232, R233, 24 Dec 2026: faster, by dividing the work, and nothing checked less). Every job on a machine of its own, up to twenty at once, 4 cores and 16 GB each, lent by GitHub to a public repository for nothing;
+NO GRAPHICS CARD there: pictures are drawn in software, as here. What needs the card, or real speed, stays on the rented machine (docs/WORKFLOW.md, "The farm").
+
+  python3 -I tools/farm/farm.py ask "<name>" "<command>" [ "<name>" "<command>" ... ] [options]     each command on a machine of its own, in the project's folder, the build in dist/ (ENC_DIST), the browser ready
+  python3 -I tools/farm/farm.py harness [all | @release | <names>] [options]                          the harnesses of runtests.mjs, one a machine
+  python3 -I tools/farm/farm.py wait <ask>            the words of an ask already pushed, a line a job as it ends
+  python3 -I tools/farm/farm.py words <ask> [<name>]  the whole words of its jobs (kept in $FARMDIR/<ask>/)
+  python3 -I tools/farm/farm.py files <ask> [<name>]  what they left in FARM_OUT and the pictures they took
+
+  options:  --build 194 | --commit <id>   what is tried (default: the branch's last pushed commit; --build: the commit that made that build)
+            --patch <file.diff>           laid on that commit there: a piece not yet in the tree is tried without touching it
+            --mins 40                     the hard limit of each command          --light   no build, no assets, no browser (a check that reads the source alone)
+            --by H-X  --no-wait
+Run it in the background: it pushes the ask at once and says one line a job as it ends:   ok 132 s walk · <its last line>.  Exit 1 if any was not ok.
+All of it is public, as the repository is: nothing private in a command, a patch or what a check prints. Only a push of this branch starts it, and no run ever ends red (a red run would send Chad a mail): the verdict is in the words."""
+import sys, os, json, re, subprocess, time, pathlib, io, zipfile
+R = pathlib.Path(__file__).resolve().parents[2]; ASK = R / 'tools/farm/ask'; REPO = 'repos/solsolcol/encounters'
+HOME = pathlib.Path(os.environ.get('FARMDIR') or '/tmp/enc-farm'); T0 = time.time()
+def sh(*a, **k): return subprocess.run(a, capture_output=True, text=True, cwd=R, **k)
+def git(*a):
+    r = sh('git', *a)
+    if r.returncode: sys.exit('git ' + ' '.join(a) + ': ' + r.stderr.strip()[:300])
+    return r.stdout.strip()
+def api(path, *a, raw=False):
+    for i in range(4):
+        r = subprocess.run(['gh', 'api', path if path.startswith('repos') else REPO + '/' + path, *a], capture_output=True, cwd=R)
+        if r.returncode == 0: return r.stdout if raw else json.loads(r.stdout or b'null')
+        if b'HTTP 40' in r.stderr or b'HTTP 41' in r.stderr: break
+        time.sleep(4 * (i + 1))
+    raise RuntimeError(r.stderr.decode(errors='replace').strip()[:200])
+def say(*a): print(*a, flush=True)
+
+def opts(A):
+    o, rest, i = {'mins': 40, 'by': ''}, [], 0
+    while i < len(A):
+        if A[i] in ('--light', '--no-wait'): o[A[i][2:]] = True
+        elif A[i].startswith('--'): o[A[i][2:]] = A[i + 1]; i += 1
+        else: rest.append(A[i])
+        i += 1
+    return o, rest
+
+def commit_of(o):
+    if o.get('build'):
+        c = git('log', '-1', '--format=%H', '-S', f'BUILD = "{o["build"]}"', '--', 'build.py')
+        if not c: sys.exit(f'no commit made build {o["build"]}')
+        if f'BUILD = "{o["build"]}"' not in git('show', c + ':build.py'): c = git('log', '-1', '--reverse', '--format=%H', '-S', f'BUILD = "{o["build"]}"', '--', 'build.py').split('\n')[0]
+    else: c = git('rev-parse', o.get('commit') or '@{u}')
+    if sh('git', 'merge-base', '--is-ancestor', c, '@{u}').returncode: sys.exit(f'{c[:8]} is not pushed yet: push it, or give its change as --patch')
+    return c
+
+def ask(jobs, o):
+    c = commit_of(o); id_ = time.strftime('%d%H%M%S', time.gmtime()) + ('-' + re.sub(r'\W', '', o['by'])[:12] if o['by'] else ''); ASK.mkdir(parents=True, exist_ok=True)
+    # what has been asked before is taken away with this push (an ask is read once, by the run its own push started)
+    old = [f for f in ASK.iterdir() if f.name != 'README.md' and time.time() - f.stat().st_mtime > 900]; [f.unlink() for f in old]
+    A = {'id': id_, 'by': o['by'], 'commit': c, 'jobs': [dict(name=n, run=r, mins=int(m or o['mins']), want='' if o.get('light') else 'build browser') for n, r, m in jobs]}; paths = [ASK / (id_ + '.json')]
+    if o.get('patch'):
+        t = pathlib.Path(o['patch']).read_text(encoding='utf-8')
+        if len(t) > 2_000_000: sys.exit('a patch over 2 MB is not sent')
+        A['patch'] = id_ + '.patch'; (ASK / A['patch']).write_text(t, encoding='utf-8'); paths.append(ASK / A['patch'])
+    paths[0].write_text(json.dumps(A, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+    r = sh('flock', '/tmp/enc-git.lock', 'env', 'ENC_COAUTHOR=Claude Opus 5.6', 'timeout', '100', 'sh', 'tools/gitsave.sh', f'farm: {len(jobs)} jobs on {c[:8]}{" with a patch" if o.get("patch") else ""}{" by " + o["by"] if o["by"] else ""} ({", ".join(n for n, _, _ in jobs)[:120]})', *[str(p.relative_to(R)) for p in paths + old])
+    if r.returncode: sys.exit('the ask was not pushed: ' + (r.stderr or r.stdout).strip()[:300])
+    d = HOME / id_; d.mkdir(parents=True, exist_ok=True)
+    (d / 'ask.json').write_text(json.dumps(dict(A, tip=git('rev-parse', 'HEAD'), t=time.time()))); say(f'ASKED {id_}: {len(jobs)} jobs on {c[:8]}'); return id_
+
+def run_of(id_):
+    """the run this ask's own push started: the push may have carried other commits after it, so every run since is looked at for its jobs' names"""
+    a = json.loads((HOME / id_ / 'ask.json').read_text()); f = HOME / id_ / 'run'
+    if f.exists(): return a, f.read_text()
+    want = {j['name'] for j in a['jobs']}; t = time.time()
+    while time.time() - t < 420:
+        for r in api('actions/workflows/farm.yml/runs?per_page=12&event=push').get('workflow_runs', []):
+            if r['head_sha'] == a['tip'] or sh('git', 'merge-base', '--is-ancestor', a['tip'], r['head_sha']).returncode == 0:
+                J = api(f'actions/runs/{r["id"]}/jobs?per_page=100')['jobs']
+                if want & {j['name'] for j in J}: f.write_text(str(r['id'])); return a, str(r['id'])
+        time.sleep(4)
+    sys.exit(f'no run of the farm has begun for {id_} in seven minutes: gh api {REPO}/actions/runs')
+
+def jobs_of(run):
+    J, p = [], 1
+    while True:
+        x = api(f'actions/runs/{run}/jobs?per_page=100&page={p}')['jobs']; J += x
+        if len(x) < 100: return [j for j in J if j['name'] != 'plan']
+        p += 1
+
+def words_of(id_, j):
+    d = HOME / id_; k = re.sub(r'[^\w.-]', '_', j['name']); f = d / (k + '.txt'); v = d / (k + '.json')
+    if v.exists(): return json.loads(v.read_text())
+    N = {n['title']: n['message'] for n in api(f'check-runs/{j["id"]}/annotations?per_page=50') if n.get('title')}
+    V = json.loads(N['verdict']) if N.get('verdict') else {'verdict': 'NOT RUN: ' + str(j.get('conclusion')), 'secs': 0, 'all': 0, 'last': '', 'machine': N.get('machine', '')}
+    f.write_text(''.join(N[t] for t in sorted((t for t in N if t.startswith('words ')), key=lambda t: int(t[6:]))) or V.get('last', '')); (d / (k + '.machine.txt')).write_text(N.get('machine', '')); v.write_text(json.dumps(V)); return V
+
+def wait(id_):
+    a, run = run_of(id_); say(f'RUN https://github.com/solsolcol/Encounters/actions/runs/{run}'); seen, bad, t = set(), 0, time.time(); n = len(a['jobs']); names = {j['name'] for j in a['jobs']}; most = max(j['mins'] for j in a['jobs']) * 60 * (1 + (n - 1) // 20) + 2400
+    while len(seen) < n and time.time() - t < most:
+        for j in jobs_of(run):
+            if j['name'] not in names or j['id'] in seen or j['status'] != 'completed': continue
+            try: V = words_of(id_, j)
+            except RuntimeError: continue
+            seen.add(j['id']); ok = V['verdict'] == 'ok'; bad += not ok; last = [l for l in V.get('last', '').split('\n') if l.strip()]
+            say(f'{"ok " if ok else V["verdict"] + " ·"} {V["secs"]} s ({V["all"]} in all) {j["name"]} · {(last[-1] if last else "")[:170]}')
+        if len(seen) < n: time.sleep(8)
+    say(f'{len(seen) - bad} ok, {bad} not, {n - len(seen)} not ended; {round(time.time() - a["t"])} s since it was asked; words in {HOME / id_}'); return 1 if bad or len(seen) < n else 0
+
+def files(id_, name=None):
+    a, run = run_of(id_); d = HOME / id_ / 'files'; ids = {f'{id_}-{i + 1:02d}': j['name'] for i, j in enumerate(a['jobs'])}
+    for x in api(f'actions/runs/{run}/artifacts?per_page=100')['artifacts']:
+        if x['name'] not in ids or (name and ids[x['name']] != name): continue
+        z = zipfile.ZipFile(io.BytesIO(api(f'actions/artifacts/{x["id"]}/zip', raw=True))); q = d / re.sub(r'[^\w.-]', '_', ids[x['name']]); q.mkdir(parents=True, exist_ok=True)
+        for m in z.infolist():
+            p = (q / m.filename).resolve()
+            if str(p).startswith(str(q.resolve())): z.extract(m, q)
+        say(f'{ids[x["name"]]}: {len(z.infolist())} files, {x["size_in_bytes"] // 1024} KB, in {q}')
+
+HARD = {'hud': 120, 'final': 60, 'walk': 90, 'fixture': 90, 'leak': 60}
+def harness(names, o):
+    t = (R / 'runtests.mjs').read_text(encoding='utf-8'); L = re.findall(r"name: '(\w+)',\s*file: '([\w.]+)'.*?group: '(\w+)'", t)
+    if len(L) < 20: sys.exit('runtests.mjs is not written as it was: its list cannot be read')
+    pick = [(n, f) for n, f, g in L if not names or 'all' in names or n in names or '@' + g in names]
+    if not pick: sys.exit('no such harness: ' + ' '.join(n for n, _, _ in L))
+    return [(n, f'node {f}', HARD.get(n, o['mins'])) for n, f in pick]
+
+if __name__ == '__main__':
+    if len(sys.argv) < 3 and sys.argv[1:2] != ['harness']: print(__doc__); sys.exit(2)
+    o, rest = opts(sys.argv[2:]); do = sys.argv[1]
+    if do == 'ask':
+        if not rest or len(rest) % 2: sys.exit('a name and a command, in pairs')
+        id_ = ask([(rest[i], rest[i + 1], None) for i in range(0, len(rest), 2)], o); sys.exit(0 if o.get('no-wait') else wait(id_))
+    elif do == 'harness': id_ = ask(harness(rest, o), o); sys.exit(0 if o.get('no-wait') else wait(id_))
+    elif do == 'wait': sys.exit(wait(rest[0]))
+    elif do == 'words':
+        a, run = run_of(rest[0]); [say(f'== {j["name"]}: {words_of(rest[0], j)["verdict"]}\n' + (HOME / rest[0] / (re.sub(r"[^\w.-]", "_", j["name"]) + ".txt")).read_text()) for j in jobs_of(run) if j['status'] == 'completed' and (len(rest) < 2 or j['name'] == rest[1])]
+    elif do == 'files': files(*rest[:2])
+    else: print(__doc__); sys.exit(2)
