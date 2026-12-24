@@ -18,6 +18,7 @@ home() { find $O/res/$J -name '*.png' -delete; tar cf $O/$J.tar -C $O/res $J; sa
 passed() { # the build in /root/dist is one whose films passed the motion check (its chapter's own sha1 in the pass), or is the one that is live
   local c h; c=$(ls /root/dist/assets/e5c5.*.js 2>/dev/null | head -1); [ -n "$c" ] && [ -f /root/dist/hud.html ] || return 1; h=$(sha1sum $c | cut -c1-40); cat /root/res/pass.json /root/enc/tools/filmcheck/pass.json 2>/dev/null | grep -q $h && return 0
   [ "$(curl -s -o /dev/null -w '%{http_code}' https://masterz-encounters-game.netlify.app/assets/$(basename $c))" = 200 ]; }
+begin() { touch $O/began-$J; ready && return 0; rm -f $O/began-$J; return 1; }                                        # (a job that has begun is never laid a second time)
 ready() { ( flock 8; ready0 ) 8> $O/ready.lock; }
 ready0() { # the build that passed, kept; the project's tests beside it, with the one package they want that the project does not carry
   [ -f $O/ready ] && return 0
@@ -32,8 +33,8 @@ VW=""; for s in 23 43 63 83 103 123 143 163 183 203 223 243 263 283; do for d in
 W1=ch3,e2c1,e2c2,e2c3,e2c4,e2c5,e3c1,e3c2,e3c3,e3c4,e3c5; W2=e4c1,e4c2,e4c3,e4c4,e4c5,e5c1,e5c2,e5c3,e5c4,e5c5
 case $J in
 watch) exec 9> $O/watch.lock; flock -n 9 || exit 0; rm -f /root/jobs/5?-owed-?.sh; echo "waiting $(date -u +%H:%M:%S)"; until passed; do sleep 10; done; echo "a build has passed $(date -u +%H:%M:%S)"; bash $K/owed.sh put;;   # (outside the queue, so that nothing waits behind a wait)
-put) mkdir -p /root/jobs; later a 50-owed-a.sh; later d 51-owed-d.sh; later e 52-owed-e.sh; ls /root/jobs;;
-a) ready || exit 0; rm -rf $R $N; mkdir -p $R $N; cp $O/build.txt $R/; touch $N/hold; night c C 1 0 1; night d D 1 1 ""; night b B 0 1 1; cd $P
+put) mkdir -p /root/jobs; for q in a:50 d:51 e:52; do [ -f $O/began-${q%:*} ] || later ${q%:*} ${q#*:}-owed-${q%:*}.sh; done; ls /root/jobs;;
+a) begin || exit 0; rm -rf $R $N; mkdir -p $R $N; cp $O/build.txt $R/; touch $N/hold; night c C 1 0 1; night d D 1 1 ""; night b B 0 1 1; cd $P
    if [ -f $O/again ]; then until [ $(ls $N/*/at 2>/dev/null | wc -l) = 3 ] || past 540 || ! pgrep -f e5c5whole-owed > /dev/null; do sleep 2; done; later b 53-owed-b.sh; say "the nights once more, at the question"; exit 0; fi
    mkdir -p $R/road-phone $R/road-desk $R/hands; (OUT=$R/road-phone HIDE=1 VIEWS=$VW run 420 road-phone node tools/probes/e5c4road.mjs) & A1=$!; (OUT=$R/road-desk DESK=1 HIDE=1 VIEWS=$VW run 420 road-desk node tools/probes/e5c4road.mjs) & A2=$!
    (OUT=$R/hands run 150 hands-pictures node tools/gpu/owedhands.mjs; CH=e5c2 PHASES=safe WHO=darren N=6 NAMES=1 OUT=$R/hands/joints.json run 150 hands-joints node tools/probes/jointscan.mjs; HANDS=1 PHASES=safe N=6 run 200 hands-skin node tools/probes/e5c2bench.mjs) & A3=$!
@@ -46,8 +47,8 @@ b) [ -f $O/ready ] || { say "nothing to go on with"; exit 0; }; mkdir -p $R; rm 
    if [ ! -f $O/again ] && grep -L '^ERRORS' $N/c.txt $N/d.txt $N/b.txt | grep -q .; then touch $O/again; mkdir -p $O/cut; cp $N/*.txt $O/cut/; later a 50-owed-a.sh; say "cut off: $(grep -L '^ERRORS' $N/*.txt | tr '\n' ' '), played once more"; exit 0; fi
    [ -d $O/cut ] && cp -r $O/cut $R/; for n in c d b; do cp $N/$n.txt $R/night-$n.txt; echo "night $n: $(grep NIGHT_EXIT $N/$n.txt || echo 'CUT OFF FROM OUTSIDE') | $(grep -h 'REAL PRESSES NOT TAKEN\|^ERRORS\|ORDERS GIVEN\|SOUNDS ASKED\|ASKED FOR AND NOT\|ANSWERS NOT DRAWN' $N/$n.txt | cut -c1-90 | tr '\n' ' ')" >> $R/summary.txt; rm -rf $R/night-$n; mkdir -p $R/night-$n; ls -tr $N/$n/*.png 2>/dev/null | awk '{printf "%s %03d\n", $0, NR}' | while read f i; do mv $f $R/night-$n/$i-$(basename $f); done; pair $R/night-$n h 3; done; home;;
 c) pgrep -f e5c5whole-owed > /dev/null && { sleep 5; later c 54-owed-c.sh; exit 0; }; ready || exit 0; mkdir -p $R; cd $P; echo "pages of other jobs open as it began: $(ps aux | grep -c '[t]ype=renderer')" >> $R/summary.txt; run $([ -f $O/fixlong ] && echo 1500 || echo 590) fixture node fixturetest.mjs; if grep -q "OUT OF TIME" $R/summary.txt && [ ! -f $O/fixlong ]; then touch $O/fixlong; mv $R/summary.txt $R/first-try.txt; later c 59-owed-c.sh; say "ten minutes were not enough: again later, with more"; exit 0; fi; home;;
-d) ready || exit 0; mkdir -p $R; cd $P; LANE=4 run 580 hud-4-motion node hudtest-owed.mjs & LANE=1,2,3p run 580 hud-1-2-3phone node hudtest-owed.mjs & LANE=3d,7 run 580 hud-3desk-7 node hudtest-owed.mjs & LANE=5,6,8 run 580 hud-5-6-8 node hudtest-owed.mjs & wait; home;;
-e) ready || exit 0; mkdir -p $R/bag; cd $P; W="node tools/hud/winsweep.mjs"; export SHOTS=1 DPR=2
+d) begin || exit 0; mkdir -p $R; cd $P; LANE=4 run 580 hud-4-motion node hudtest-owed.mjs & LANE=1,2,3p run 580 hud-1-2-3phone node hudtest-owed.mjs & LANE=3d,7 run 580 hud-3desk-7 node hudtest-owed.mjs & LANE=5,6,8 run 580 hud-5-6-8 node hudtest-owed.mjs & wait; home;;
+e) begin || exit 0; mkdir -p $R/bag; cd $P; W="node tools/hud/winsweep.mjs"; export SHOTS=1 DPR=2
    (OUT=$R/bag/up1 CTX=phone ONLY=inv SIZES=320x553,360x650,384x650 run 560 bag-upright-1 $W) & (OUT=$R/bag/up2 CTX=phone ONLY=inv SIZES=375x553,384x704,360x780 run 560 bag-upright-2 $W) & (OUT=$R/bag/up3 CTX=phone ONLY=inv SIZES=390x844,412x785,430x932 run 560 bag-upright-3 $W) & (OUT=$R/bag/side CTX=phone ONLY=inv SIZES=568x320,740x340,852x393 run 270 bag-sideways $W; for x in 104:384x650 81:390x664 56:740x304,780x304,852x337,568x264; do OUT=$R/bag/bars${x%%:*} BARS=${x%%:*} CTX=phone ONLY=inv,invZoom SIZES=${x#*:} run 270 bag-bars-${x%%:*} $W; done) &
    (OUT=$R/bag/zoom CTX=phone ONLY=invZoom run 560 bag-bigger $W) & (OUT=$R/bag/desk CTX=desk ONLY=inv,invZoom run 560 bag-desktop $W) & wait
    for f in $R/bag/*/*.jsonl; do echo "== $f"; python3 -I tools/hud/winreport.py $f --sizes; done > $R/report.txt 2>&1; find $R/bag -name '*.png' | xargs -P 4 -I{} sh -c 'ffmpeg -loglevel error -y -i "{}" -q:v 3 "{}.jpg"'; home;;

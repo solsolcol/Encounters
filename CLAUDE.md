@@ -2324,7 +2324,7 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
    Build 179 (24 Dec 2026, R195 to R209; LIVE, deploy 6b2d517670428f5bcf534d38; snapshot /home/user/e55-s179d, chapter sha1 b0a065b2d100): A REAL PERFORMER'S RECORDED FACE ON EVERY LINE, said and listened to, on Cheryl, Zavier and the clerk exactly as they are (docs/V34.0-FACES-PLAN.md section 8.5); THE PEOPLE LIT BY THE PLACE THEY STAND IN (b_worldz_people.js,
    assets/p55sky.glb made by masters/v34.0/light: again whenever a body's file is made again), Zavier's lilac face mended; Cheryl's walk without its limp, and a hurry where she hurries (R207).
    NEXT: the same performers' bodies moving with their voices, and true light where there is none yet (1203, 1205, the lift, the taxi, the morning); then before and after judged moving, blind, on the rented card (tools/gpu).
-   LIVE NOW: build 181, deploy `6b2d5d19600b4ae499ca9ca4`, 897 files identical; snapshot /home/user/e55-s181a; chapter sha1 dec25adafc4b; from 4dbb947 (24 Dec 2026, 17:58 UTC).
+   LIVE NOW: build 182, deploy `6b2d602ea614c804310b0fce`, 897 files identical; snapshot /home/user/e55-s182a; chapter sha1 60bb1a8c594b; from b88d86ba (24 Dec 2026, 18:11 UTC).
    STILL OWED: his word on the opening's stutter (R109: his phone, or its ?diag). SEASON 2: "Not yet", his tap of 24 Dec 2026 (R183): never raised again until he does (its plan: docs/V34.0-SEASON2-PLAN.md).
   HIS ASKS OF THREE DAYS, EACH WITH ITS STATE: docs/V33.0-E5C5-ASKS.md and his
    page https://claude.ai/artifact/GvGJDFm1WfqdpoXTfJuq9e, both written by masters/v33.0/asks/asks.py (a new message is a row there too).
