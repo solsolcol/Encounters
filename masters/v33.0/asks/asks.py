@@ -4,7 +4,7 @@
 # Writes docs/V33.0-E5C5-ASKS.md, and the page he opens on his phone.
 import re, sys, json, html
 R = '/home/user/Encounters/'
-NOW = '199'
+NOW = '200'
 A = {
  10: [('The street built in code, no flat picture', 'live', '122 on; its buildings themselves: R156')],
  11: [('The shops\' insides sharp', 'live', 'redrawn at twice the size; too bright on the street, brought down with 168')],
@@ -237,7 +237,7 @@ A = {
  231: [('Say why the visions are black and white', 'live', ''), ('The visions in colour, told from the real corridor by a cold, wrong light', 'live', '')],
  232: [('Say what is still not done', 'live', ''), ('Speed it up, split the work wider', 'doing', '')],
  233: [('No check, picture or model made less for speed', 'rule', '')],
- 234: [('The bag worn properly, its straps over his shoulders and never into his body', 'doing', '')],
+ 234: [('The bag worn properly, its straps over his shoulders and never into his body', 'live', 'build 200')],
  235: [("Zavier's body in the taxi sits as a real man sits, elbows in, in every shot of the ride", 'live', 'build 198')],
  236: [('More hands on the narrow place: two merging desks at once', 'live', 'two merging desks at work since 20:32'), ('How else it can be faster, by measure', 'doing', '')],
  237: [('His shoulders open and level, standing, walking and sitting, in every take he wears', 'live', 'build 199')],
@@ -246,12 +246,11 @@ A = {
  240: [('The bar written into the plan and its checks', 'doing', ''), ('Every change to an older chapter proved clearly better, phone and desktop, nothing broken', 'open', '')],
  241: [('The list of everything in each older chapter, made before it is touched and checked on every build', 'doing', '')],
  242: [('Add, improve, refine, upgrade; never delete or remove', 'rule', '')],
- 243: [("The backpack's straps right, before anything else goes out", 'doing', '')],
+ 243: [("The backpack's straps right, before anything else goes out", 'live', 'build 200')],
  244: [("The finale's camera (operator's hand, focus, moves with a reason, film look) in every older chapter", 'open', '')],
  245: [('Every core of both machines at work', 'doing', '')],
 }
-LEFT = [("Zavier’s backpack worn properly, its straps over his shoulders", "being made now: real padded straps that lie on his cardigan and move with him; live the moment it is right", 'now'),
-        ("A camera that moves for a reason", "live: the opening, endings A and D. Next out: the knock, then the mirror, endings B and C", 'open'),
+LEFT = [("A camera that moves for a reason", "live: the opening, endings A and D. Next out: the knock, then the mirror, endings B and C", 'open'),
         ("Light on faces from the lamps you can see", "live in both corridors (chosen eight times of eight by a judge who did not know which was new); the bedrooms, the lobby and the lift are next", 'open'),
         ("Bodies that act", "live: shoulders and chest that turn with the head. Next: breath you can see, a listener who answers, fear below the neck", 'open'),
         ("Small things seen on the way", "spikes at the corner of her shirt’s hem, a rough collar edge, pale shut eyelids, orange streaks between his hair: all being mended", 'open'),
