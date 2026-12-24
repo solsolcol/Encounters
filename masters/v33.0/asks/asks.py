@@ -185,7 +185,7 @@ A = {
 }
 LEFT = [('The faces far more expressive, in every chapter', 'live in the finale (build 173), one line sent to you four ways; next, the other chapters, one at a time', 'open'),
         ('Season 2', 'your answers on its first episode', 'you'), ('The opening\'s pause and stutter', 'one more cause found and taken out in 171: your word on your phone', 'you')]
-WHEN = {13: '20 Dec', 32: '21 Dec', 69: '22 Dec', 136: '23 Dec'}
+WHEN = {13: '20 Dec', 32: '21 Dec', 69: '22 Dec', 136: '23 Dec', 171: '24 Dec'}
 plan = open(R + 'docs/V33.0-E5C5-PLAN.md', encoding='utf-8').read(); W = {}
 for l in plan.split('\n'):
     m = re.match(r'\| R(\d+) \| (.*)$', l)
