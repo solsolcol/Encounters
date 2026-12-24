@@ -11,7 +11,10 @@ text comes up at all — the reply carries the full URL, not the version
 number alone. He reads these on his phone; a number he has to go hunting
 for in Drive is not a link.
 
-**THE CURRENT SHEET (23 Dec 2026): Master Z's Encounters — GAME TEXT v194 (edit here)**, id
+**THE CURRENT SHEET (24 Dec 2026): Master Z's Encounters — GAME TEXT v195 (edit here)**, id
+`1u21LX-eNgYXqlL2PcxrR_qknsT7Ztq-qqnxnCX5v6aQ`
+(<https://docs.google.com/spreadsheets/d/1u21LX-eNgYXqlL2PcxrR_qknsT7Ztq-qqnxnCX5v6aQ/edit>; v194 with build 172's four rows, the bridge into Season 2: EPISODE 5 2 added
+(`e5c5.words.s2season`, `e5c5.words.s2name`), VOICE LINES 2 added (`voice.zv55s1`, `voice.zv55s2`); nothing changed or gone). The one before it, v194, id
 `1Bf8Ig_-6EyZ64B3wcEQ5rqiuFW0XGFq8vtqPTHQvtLo`
 (<https://docs.google.com/spreadsheets/d/1Bf8Ig_-6EyZ64B3wcEQ5rqiuFW0XGFq8vtqPTHQvtLo/edit>; v193 with build 170's words, R125's debug: EPISODE 5 3 added, 9 gone, 3 changed
 (`e5c5.C.text`, `words.mapDoor`, `words.mapHelloNote`), VOICE LINES 7 changed (`voice.ch55h2` said again, the rest their

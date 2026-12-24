@@ -115,9 +115,9 @@ A = {
  119: [('What else can be done while the checks run', 'said', 'answered at once, and done: the build, the phone pictures, the records and the stutter work all went on beside the check')],
  120: [('The white glitter in Zavier\'s pupils as he says "Sure, see you tomorrow"', 'live', '158: the light first, as you preferred: his face is lit from the camera side in that shot; the spark itself made soft in 159')],
  121: [('The ending credits scene taken out and kept safe', 'live', '158: out of the game; its film, words, music and sounds kept whole in the masters folder, with how to put it back'),
-       ('The finale leads straight into season 2', 'open', 'needs the bridge and season 2\'s first chapter; until then the finale ends on its last card'),
-       ('A bridge into season 2: impressive, exciting, its own effects, sound and music', 'you', 'thought out and put to you as choices to tap'),
-       ('Start building season 2', 'open', 'its plan with the direction first, after the bridge is picked')],
+       ('The finale leads straight into season 2', 'live', 'the bridge plays after the season\'s last card, build 172; it ends on the title screen until season 2\'s first chapter is made'),
+       ('A bridge into season 2: impressive, exciting, its own effects, sound and music', 'live', 'build 172, since 24 Dec, 13:33 your time'),
+       ('Start building season 2', 'you', 'its plan is written; it starts with your answers')],
  122: [('The fourth ending: no fight and no resentment between two friends; neutral', 'live', '159: its seven lines written again as two friends would speak, said again, the ending retimed'), ('Its last card no longer says she went home', 'live', '168')],
  123: [('Zavier\'s eyelashes on the edges of his lids (not above and below them), and softer', 'live', '160: thin soft lashes on the edge of the lid itself, open and shut')],
  124: [('The points of light in Cheryl\'s and Zavier\'s eyes soft, with no distinct edge', 'live', '159: a soft glint in place of the hard white dot, in every shot of both')],
@@ -183,7 +183,7 @@ A = {
  177: [('What is special, memorable, iconic in each chapter', 'live', 'a line a chapter, sent to him; the pictures were taken from it')],
 }
 LEFT = [('The faces far more expressive, in every chapter', 'the engine, the voices\' lips and the acting notes for the whole finale are made as a trial; next, one line shown to you four ways, to pick from', 'open'),
-        ('The bridge into season 2', 'built and switched off: your yes', 'you'), ('Season 2', 'your answers on its first episode', 'you'), ('The opening\'s pause and stutter', 'one more cause found and taken out in 171: your word on your phone', 'you')]
+        ('Season 2', 'your answers on its first episode', 'you'), ('The opening\'s pause and stutter', 'one more cause found and taken out in 171: your word on your phone', 'you')]
 WHEN = {13: '20 Dec', 32: '21 Dec', 69: '22 Dec', 136: '23 Dec'}
 plan = open(R + 'docs/V33.0-E5C5-PLAN.md', encoding='utf-8').read(); W = {}
 for l in plan.split('\n'):

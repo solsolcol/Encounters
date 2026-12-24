@@ -36,15 +36,16 @@
     /* the pieces of a body's full skin that carry the shapes, and the middle of its eyes (the irises' own points: what the gaze moves most), once */
     function faceOf(P) {
       const LV = P && P.lv && (P.lv[0] || P.lv[1]); if (!LV) return null; if (P.face && P.face.of === LV) return P.face;      // (the clerk's one file carries its face: he has no fuller body)
-      const ms = LV.filter(q => q.morphTargetInfluences && q.morphTargetInfluences.length >= 11 && q.geometry.morphAttributes.position); if (!ms.length) return (P.face = { of: LV, ms: null });
-      const q = ms[0], g = q.geometry, pos = g.attributes.position, full = !!(q.morphTargetDictionary && 'mouthSmileLeft' in q.morphTargetDictionary), lx = full ? q.morphTargetDictionary.eyeLookOutLeft : FM.lookX, lx2 = full ? q.morphTargetDictionary.eyeLookOutRight : -1, A = g.morphAttributes.position, mv = (i) => Math.max(Math.abs(A[lx].getX(i)), lx2 >= 0 ? Math.abs(A[lx2].getX(i)) : 0); let top = 0; const c = [0, 0, 0]; let n = 0;
+      const all = LV.filter(q => q.morphTargetInfluences && q.geometry.morphAttributes.position), has = (k) => all.find(q => q.morphTargetDictionary && k in q.morphTargetDictionary), hm = has('foldNasoLeft'), hd = hm ? FACE.hdOf(hm) : null;      // (a head with its fifty movements: engine/head.mjs)
+      const ms = hd ? [hm] : all.filter(q => q.morphTargetInfluences.length >= 11); if (!ms.length) return (P.face = { of: LV, ms: null });
+      const q = ms[0], g = q.geometry, pos = g.attributes.position, lx = hd ? hd.J.lookX : FM.lookX, ly = hd ? hd.J.lookY : FM.lookY, A = g.morphAttributes.position, mv = (i) => Math.abs(A[lx].getX(i)); let top = 0; const c = [0, 0, 0]; let n = 0;
       for (let i = 0; i < pos.count; i++) top = Math.max(top, mv(i));
       for (let i = 0; i < pos.count; i++) if (mv(i) > top * 0.92) { c[0] += pos.getX(i); c[1] += pos.getY(i); c[2] += pos.getZ(i); n++; }
       const hi = q.skeleton.bones.indexOf(P.head); /* (the middle of each iris, the point of the skin nearest it: where the lamp's spark stands in his eye, c_cast.js facePlace) */
       const ir = [-1, 1].map((sd) => { const m = [0, 0, 0]; let k = 0; for (let i = 0; i < pos.count; i++) if (mv(i) > top * 0.92 && (pos.getX(i) - c[0] / n) * sd > 0) { m[0] += pos.getX(i); m[1] += pos.getY(i); m[2] += pos.getZ(i); k++; }
         let b = -1, bd = 1e9; if (k) for (let i = 0; i < pos.count; i++) if (mv(i) > top * 0.92) { const d = (pos.getX(i) - m[0] / k) ** 2 + (pos.getY(i) - m[1] / k) ** 2 + (pos.getZ(i) - m[2] / k) ** 2; if (d < bd) { bd = d; b = i; } } return b; });
-      const map = full ? ms.map(m => Int16Array.from(FACE.NAMES, (nm) => m.morphTargetDictionary && nm in m.morphTargetDictionary ? m.morphTargetDictionary[nm] : -1)) : null, gap = q.userData && q.userData.lipGap ? Float64Array.from(FACE.NAMES, (nm) => q.userData.lipGap[nm] || 0) : null;
-      P.face = { of: LV, ms, q, hi, full, map, gap, eye: new THREE.Vector3(c[0] / n, c[1] / n, c[2] / n), ir: ir[0] >= 0 && ir[1] >= 0 ? ir : null, irMv: ir.map(j => { if (j < 0) return [0, 0, 0, 0, 0, 0]; const D = q.morphTargetDictionary || {}, S = full ? [['eyeLookOutLeft', 'eyeLookInRight'], ['eyeLookUpLeft', 'eyeLookUpRight']] : [[FM.lookX], [FM.lookY]]; return S.flatMap(L => [0, 1, 2].map(c => L.reduce((s, k) => { const a = A[full ? D[k] : k]; return s + (a ? [a.getX(j), a.getY(j), a.getZ(j)][c] : 0); }, 0))); }), last: 0 }; return P.face;
+      const mo = hd ? all.find(m => m !== hm && 'lipMeet0' in m.morphTargetDictionary) : null, mouth = mo ? FACE.hdMouth(THREE, mo, hd) : null, lash = hd ? has('blinkHalf') : null;
+      P.face = { of: LV, ms, q, hi, hd, mouth, lash, gap: hd ? hd.mid : null, eye: new THREE.Vector3(c[0] / n, c[1] / n, c[2] / n), ir: ir[0] >= 0 && ir[1] >= 0 ? ir : null, irMv: ir.map(j => { if (j < 0) return [0, 0, 0, 0, 0, 0]; return [lx, ly].flatMap(k => [A[k].getX(j), A[k].getY(j), A[k].getZ(j)]); }), last: 0 }; return P.face;
     }
     /* the clocks: what a face does by itself never stands still, and a voice goes on, while a film waits for a choice or runs slow under a quick moment. `held`: how much longer than the film the wall has gone since the
        film began (nothing, always, where nobody tells the wall's time: a film stepped by a measure is a function of its own clock) */
@@ -65,8 +66,9 @@
     const FO55 = new Float64Array(FACE.M), FE55 = new Float64Array(11);
     /* the face laid on the body: the whole set where its file has it, the first eleven where it has not */
     function faceWrite(P, F, o, key, taken) {
-      FACE.eleven(o, FE55); F.ms.forEach((q, m) => { const I = q.morphTargetInfluences, A = F.full ? F.map[m] : null, X = q.userData.fx; if (A) { for (let i = 0; i < A.length; i++) if (A[i] >= 0) I[A[i]] = o[i]; } else for (let i = 0; i < 11; i++) I[i] = FE55[i];
-        if (X) { const h = I[4]; if (!F.full && q.material && q.material.name === 'lid') I[4] = 4 * FE55[0] * (1 - FE55[0]); FACE.fxSet(X, I); I[4] = h; } });      // (the lashes' half way: c_cast.js lashHook)
+      FACE.eleven(o, FE55); if (F.hd) { const w = FACE.hdDrive(F.hd, o), I = F.q.morphTargetInfluences, X = F.q.userData.fx; FE55[FM.blink] = w[F.hd.J.blink]; for (let i = 0; i < w.length; i++) I[i] = w[i]; if (X) FACE.fxSet(X, I); if (F.mouth) FACE.hdMouthSet(F.mouth, F.hd); if (F.lash) FACE.hdLash(F.hd, F.lash); }
+      else F.ms.forEach((q) => { const I = q.morphTargetInfluences, X = q.userData.fx; for (let i = 0; i < 11; i++) I[i] = FE55[i];
+        if (X) { const h = I[4]; if (q.material && q.material.name === 'lid') I[4] = 4 * FE55[0] * (1 - FE55[0]); FACE.fxSet(X, I); I[4] = h; } });      // (the lashes' half way: c_cast.js lashHook)
       if (P.faceU && P.faceU.b) P.faceU.b.value = FE55[FM.blink]; (P.fv = P.fv || new Float64Array(FACE.M)).set(o); F.v = F.v || new Float64Array(11); F.v.set(FE55); F.key = key; F.tk = taken;      // (what the motion check reads: tools/filmcheck/page.js, kind `face`)
     }
     function faceDo(P, F, q, t, id, at, sure) {

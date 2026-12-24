@@ -2288,7 +2288,11 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
    Build 171 (24 Dec 2026, R171; LIVE, deploy 6b2c923da9ba9908b7f6c413, and it carries 170 and 169; snapshot /home/user/e55-s171e, chapter sha1 9f5f4d4cb446): the whole night played by real taps and read picture by picture: the ring at her
    fall on her arm and in the picture on every screen (R87, called done in 153 and not so), her mouth open as she shrieks, a quick moment's mark and words whole on any page and the film look's glow without its red blotches (engine), her
    face above the question on a short page, the answers of a choice solid.
-   STILL OWED: his word on the opening's stutter (R109: his phone, or its ?diag), the bridge into Season 2 (whole, switched off, kept in masters/v33.0/bridge-s2 with its video: his yes) and Season 2's taps
+   Build 172 (24 Dec 2026, R173 to R177; LIVE, deploy 6b2cae828e8207a35161b6f6; snapshot /home/user/e55-s172a, chapter sha1 27e0cbb7d579): THE BRIDGE INTO SEASON 2 IS IN THE GAME ("The bridge is good, but the images ... can pick
+   better ones"; "I said the most memorable not just peak moment"): after the season's last card the mirror opens and the way goes back through all twenty-five chapters, each pane its most memorable scene, thought
+   about one by one (the list and why: docs/V34.0-S2-BRIDGE.md section 7; the wheelchair's kept), into her face of the first night; then his telephone, plain at last: My mobile number, its digits never still, and
+   the casebook's next words over it. Its kit, tools and README: masters/v33.0/bridge-s2 (its two parts are the game's now: edit masters/v33.0/parts/c_zzbridge.js and y_zbridge.js).
+   STILL OWED: his word on the opening's stutter (R109: his phone, or its ?diag) and Season 2's taps
    (docs/V34.0-SEASON2-PLAN.md §29).
   HIS ASKS OF THREE DAYS, EACH WITH ITS STATE: docs/V33.0-E5C5-ASKS.md and his
    page https://claude.ai/artifact/GvGJDFm1WfqdpoXTfJuq9e, both written by masters/v33.0/asks/asks.py (a new message is a row there too).
@@ -2297,8 +2301,11 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
 
 ### Docs every session uses
 
-- **THE SHEET IS v194, PUBLISHED 23 Dec 2026** (`masters/v33.0/masterz-text-v194.xlsx`: build 170's words, R125's debug: answer C's own button, two notes on the night's map, her line at the dressing
-  table; the changed rows and every tab's end read back). The link to give Chad:
+- **THE SHEET IS v195, PUBLISHED 24 Dec 2026** (`masters/v33.0/masterz-text-v195.xlsx`: build 172's four rows, the bridge into Season 2: `e5c5.words.s2season`, `e5c5.words.s2name`, `voice.zv55s1`,
+  `voice.zv55s2`; nothing changed or gone; the new rows and each tab's end read back). The link to give Chad:
+  https://docs.google.com/spreadsheets/d/1u21LX-eNgYXqlL2PcxrR_qknsT7Ztq-qqnxnCX5v6aQ/edit
+  v194 before it, 23 Dec 2026 (`masters/v33.0/masterz-text-v194.xlsx`: build 170's words, R125's debug: answer C's own button, two notes on the night's map, her line at the dressing
+  table; the changed rows and every tab's end read back):
   https://docs.google.com/spreadsheets/d/1Bf8Ig_-6EyZ64B3wcEQ5rqiuFW0XGFq8vtqPTHQvtLo/edit
   v193 before it, 23 Dec 2026 (`masters/v33.0/masterz-text-v193.xlsx`: build 168's words: `e5c5.words.titleSeries` "Encounters" (R163), and her breakfast line's take (`voice.ch55o6`);
   nothing else):

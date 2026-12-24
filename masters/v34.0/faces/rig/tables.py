@@ -17,6 +17,8 @@ pr = f.pairs; x = V[pr[:, 0], 0]; XL, XR = f.ends; cx = np.linspace(XL, XR, 7)[1
 near = np.where((np.abs(f.hv) < 0.014) & (np.abs(V[:, 2] - np.interp(V[:, 0], f.line[0], f.line[2])) < 0.012) & (V[:, 0] > XL - 0.003) & (V[:, 0] < XR + 0.003))[0]; sd = np.where(f.tw[near], np.where(f.lowtw[near], -1, 1), np.where(f.hv[near] >= 0, 1, -1)); H = hat(V[near, 0]); meet = []
 for j in range(5): d = np.zeros((n, 3)); d[near, 1] = 0.5 * 0.001 * sd * H[j] * np.exp(-(np.abs(f.hv[near]) / 0.006) ** 2); meet.append(d); tot += put('lipMeet%d' % j, d, turned(d))
 h = hat(x); h = h / np.maximum(h.sum(1, keepdims=True), 1e-9); G = {k: (h @ (r.X[r.new[k]][pr[:, 0], 1] - r.X[r.new[k]][pr[:, 1], 1])) * 1000 for k in names}; O['gap0'] = (h @ (V[pr[:, 0], 1] - V[pr[:, 1], 1])) * 1000; O['gapNames'] = np.array(names); O['gap'] = np.stack([G[k] for k in names]).astype(np.float32); O['gapX'] = cx
+# (and how far the lower lip comes to stand BEHIND the upper there: a lip rolled in passes behind the other, and is not two lips crossing)
+E = {k: (h @ (r.X[r.new[k]][pr[:, 0], 2] - r.X[r.new[k]][pr[:, 1], 2])) * 1000 for k in names}; O['dep0'] = (h @ (V[pr[:, 0], 2] - V[pr[:, 1], 2])) * 1000; O['dep'] = np.stack([E[k] for k in names]).astype(np.float32)
 # THE INNER MOUTH: worked out on the processor (it is small): each movement's own, the linings that go with lips that meet, the pairs' corrections (depth only)
 nm = len(r.P['mouth']['pos'])
 for k in names: d = r.Xm[r.new[k]] if r.new[k] < len(r.Xm) else np.zeros((nm, 3)); i = np.where(np.linalg.norm(d, axis=1) > 4e-5)[0]; O['mi_' + k] = i.astype(np.uint16); O['md_' + k] = (d[i] / SC).astype(np.float32)

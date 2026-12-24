@@ -11337,6 +11337,11 @@ What the baseline contains, by release:
 
 ## The sheet, version by version
 
+**v195, PUBLISHED 24 Dec 2026** (`masters/v33.0/masterz-text-v195.xlsx`, sha256 f08c4c29...4ebd7f38a78; id
+`1u21LX-eNgYXqlL2PcxrR_qknsT7Ztq-qqnxnCX5v6aQ`): made for episode 5 chapter 5's build 172 (R173 to R177, the bridge into Season 2): against v194
+EPISODE 5 2 added (`e5c5.words.s2season`, `e5c5.words.s2name`), VOICE LINES 2 added (`voice.zv55s1`, `voice.zv55s2`); nothing changed or gone. The
+new rows and each tab's end read back.
+
 **v194, PUBLISHED 23 Dec 2026** (`masters/v33.0/masterz-text-v194.xlsx`, sha256 a1b04281...43c02c535d; id
 `1Bf8Ig_-6EyZ64B3wcEQ5rqiuFW0XGFq8vtqPTHQvtLo`): made for episode 5 chapter 5's build 170 (R125's debug): against v193 EPISODE 5 3 added
 (`e5c5.words.herCalm`, `herShaken`, `herAfraid`), 9 gone (words nothing read), 3 changed (`e5c5.C.text`, `words.mapDoor`, `words.mapHelloNote`);
@@ -11866,6 +11871,11 @@ who gave the player his first sakyant."*): `ajarn` / `assets/ajarn.glb` are the 
 fails on any change to the key, the file or e3c1's use of it; episode 4's first master, the original Sak Yant Ajarn,
 arrives under his own key, `firstmaster`, restored from git (5124aa7) and masters/v16.8.
 
+- **v33.0 build 172** (LIVE 24 Dec 2026, deploy 6b2cae828e8207a35161b6f6, 887 of 887 files identical; his R173 to R177: "The bridge is good, but the images of each chapter shown can pick better ones, pick the real highlights from each episode ... The wheelchair one is good. I want the most memorable scenes of each chapter to be chosen, not just random meaningless shots ... Also i am not sure whats on the phone at the ending shot?"; "Choosing every peak moment is also wrong and lazy"; "I said the most memorable not just peak moment"; "What is the special part, memorable part, iconic parts of each chapter"): THE BRIDGE INTO SEASON 2, "Through the mirror" (R121), switched on: it plays from the season's last card.
+  TWENTY-FOUR OF ITS TWENTY-FIVE PICTURES TAKEN AGAIN, by hand, each chapter asked by itself what a player would tell a friend about it, never one rule over all (my first plan, each chapter's peak, was refused in a minute). The list, and why each: docs/V34.0-S2-BRIDGE.md, section 7. Taken with masters/v33.0/bridge-s2/tools/mlab.mjs, a chapter held open in play, the lens laid where the picture wants it, his hands and the game's own marks left in where they ARE the memory (the nine Prai's tiles and FIRE; Darren's streaks and PULLING). A ghost one sees through leaves no depth, so it would have lain flat on the road behind it as the lens went by: its outline cut by hand and given the depth of its feet (season.py `cut`). The last pane is her face as he stands up with the note, and the way goes into it.
+  THE TELEPHONE FOUND: it had been drawn out of focus on purpose, eight soft lights nobody could read. The lens rises over it now and it is a dial screen, My mobile number, eight dots that give way one by one to digits that never stand still, as he says S2.01's own next words, "Then Master Krukai told me my mobile number carried energy. I did not believe him." (zv55s2, eleven_v3, take c: a clean end; the film 58.5 s from 54.6). The first digit never shows 3, 6, 8 or 9: no frame of it can be anybody's number here.
+  HIS ROOM as he saw it in the video: build 170's real light held off while the film runs (WORLD.rlHold).
+  THE DOOR IS TESTED AS A PLAYER GOES THROUGH IT (tools/probes/e5c5bridge.mjs, new): the question, an ending, the three cards by real taps, the film, every one of its nine sounds decoded, its captions and its name, and the title screen by itself at its end.
 - **e4c1, The Master I Did Not Know** (v24.0). **docs/V24.0-E4C1-PLAN.md** is its full build plan and memory (27 Oct
   2026, Chad: *"Work on the full build plan for episode 4 chapter 1 now ... I don't want to see a reuse of old assets and
   environments ... Be like a creative director."*): everything in its world new and checked so by `chaptertest` (FRESH),
