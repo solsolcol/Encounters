@@ -1,25 +1,3 @@
-diff --git a/chaptertest.mjs b/chaptertest.mjs
-index 223825f..8f7963d 100644
---- a/chaptertest.mjs
-+++ b/chaptertest.mjs
-@@ -889,5 +889,17 @@ for (const [k, ch] of Object.entries(chapters)) {
-   }
-   console.log(`no chapter has the six round buttons and a weapon (row 48): ${!errs.some(e => /row 48/.test(e))} (${sets} with a weapon and the eye)`); }
- 
-+/* v34.0 (24 Dec 2026, the wait before the finale's opening): THE TABLE OF SEAMS IS THE VERY FILES' THAT SHIP. The finale does not search its people's skins for the twins of a seam at every loading: what the search found is written once a file (masters/v33.0/parts/a_twins.js, tools/twins.mjs).
-+   A body made again without the table is searched as it always was, right and slow, and nothing says so: Cheryl's two files and Zavier's new bag were, from build 199 to 205, a second and more of every phone's loading. So here: every body with bones that the chapter loads has its row, every row is whole, and each was made from the file that ships */
-+{ const P = join(DIR, 'masters/v33.0/parts/a_twins.js'), again = 'ENC_DIST=<a build> node tools/twins.mjs --write, then put the chapter together again';
-+  if (existsSync(P)) {
-+    const t = readFileSync(P, 'utf8'), T = new Function(t.slice(t.indexOf('const TWINS55 = {')) + '\nreturn TWINS55;')(), of = Object.fromEntries(((/THE FILES IT WAS MADE FROM[^:\n]*: ([^\n]*?) \*\//.exec(t) || [])[1] || '').split(', ').map(x => x.split(' ')));
-+    const file = (k) => join(DIR, 'assets', k + '.glb'), bones = (f) => { const b = readFileSync(f); return b.toString('utf8', 20, 20 + b.readUInt32LE(12)).includes('"skins":['); }, list = (/\n\s*assets:\s*\[([\s\S]*?)\]/.exec(readFileSync(join(chapDir, 'e5/e5c5.js'), 'utf8')) || [])[1] || ''; let n = 0;
-+    for (const m of list.matchAll(/'([a-z0-9_]+)'/g)) if (existsSync(file(m[1])) && bones(file(m[1])) && !T[m[1]]) errs.push(`twins: assets/${m[1]}.glb has bones and no row in the finale's table of seams, so every phone searches it at every loading: ${again}`);
-+    for (const k in T) { n++; if (!Object.values(T[k]).every(r => Number.isInteger(r[0]) && Array.isArray(r[1]) && r[1].length === 6 && r[1].every(Number.isFinite) && r.length % 2 === 0 && r.slice(2).every(x => Number.isInteger(x) && x >= 0))) errs.push(`twins: ${k}'s row in a_twins.js is not a row (a print, its box of six, then points two by two): ${again}`);
-+      if (existsSync(file(k)) && createHash('sha1').update(readFileSync(file(k))).digest('hex').slice(0, 12) !== of[k]) errs.push(`twins: assets/${k}.glb was made again after the finale's table of seams, so every phone searches it at every loading: ${again}`); }
-+    console.log(`the finale's table of seams is its bodies' own: ${!errs.some(e => /^twins:/.test(e))} (${n} bodies)`);
-+  } }
-+
- console.log('errors:', errs.length ? errs : 'none');
- if (errs.length) process.exit(1);
 diff --git a/docs/SEAMS.md b/docs/SEAMS.md
 index cf8fde5..56d9170 100644
 --- a/docs/SEAMS.md
@@ -66,37 +44,37 @@ index f425ff4..689c51c 100644
      decideScene: true,   // (R33, the AAA pass's D3: the decision drawn over the picture, the engine's ninety-eighth seam; c_play.js decTick)
      /* SPIRIT VISION (chapter 4's fiftieth seam, as episode 5's chapters tuned it): offered in his room and hers (the plan's
         8): it shows the room in the mirror darker on the banging side, and the night's three glimpses glowing faintly. Its
-diff --git a/masters/v33.0/parts/a_twins.js b/masters/v33.0/parts/a_twins.js
-index cc516c5..4322d5a 100644
---- a/masters/v33.0/parts/a_twins.js
-+++ b/masters/v33.0/parts/a_twins.js
-@@ -3,7 +3,8 @@
-        25 on a slow one; and in this chapter it finds nothing to mend. Here is what it found, written by tools/twins.mjs: for each body's file, for each of its skins in the file's own order, a print of the very numbers the search reads (places, the
-        shapes of its feelings, bones, weights, whose bone is whose), the box round it (the search measured it first, and it is left as it was), and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the
-        print again (a few thousandths of a second a body) and believes the row only where it is the same: a file made again without this table made again is searched as it always was, never wrong, only slower.
--       MADE AGAIN whenever a body's file is: node tools/twins.mjs --write */
-+       MADE AGAIN whenever a body's file is: node tools/twins.mjs --write (chaptertest.mjs holds the line below to the files that ship: from build 199 to 205 two bodies had been made again and one was new, and every phone searched them, a second and more of its loading, without a word)
-+       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4devaf 20f56cd156ac, e4devam 70a389489740, e4devbf 4a4a8a821364, e4devbm af831755058a, e4devcf 685a049d5878, e4devcm 486978c1a48b, e4devdf 60bbf17ec446, e4devdm 22208965902a, e4devef f2c951b29437, e4devem 53911484dc3b, e4devff 128959b0087a, e4devfm 495ccdf296aa, e4devgf 1ff143663cd0, e4devgm 41f0bfb66e39, p55cheryl 71662c795969, p55cherylh 0fb7d54c8b51, p55clerk 74f8508a7e38, p55drv 6593cf0f4a0c, p55zav bb5cc6973658, p55zavh 0cfaa65b0815, w55worn c2052b6dd444 */
-     const TWINS55 = {
-       e4devaf: { 0: [230894958, [-0.5126499221778008, -1, -0.19812616351817378, 0.5126499221778008, 1, 0.19812616351817378]] },
-       e4devam: { 0: [3419466860, [-0.5122837000640889, -1, -0.19885860774559772, 0.5122837000640889, 1, 0.19885860774559772]] },
-@@ -19,10 +20,11 @@
-       e4devfm: { 0: [3305269903, [-0.4882045960875271, -1, -0.23877681814020205, 0.4882045960875271, 1, 0.23877681814020205]] },
-       e4devgf: { 0: [18908435, [-0.4902798547318949, -1, -0.17297891170995208, 0.4902798547318949, 1, 0.17297891170995208]] },
-       e4devgm: { 0: [809788350, [-0.49052400280770286, -1, -0.1728568376720481, 0.49052400280770286, 1, 0.1728568376720481]] },
--      p55cheryl: { 0: [4270219838, [-0.456709494308298, -1, -0.16846217230750452, 0.456709494308298, 1, 0.16846217230750452]] },
--      p55cherylh: { 0: [2903551060, [-0.456587420270394, -1, -0.1683400982696005, 0.456587420270394, 1, 0.1683400982696005]], 1: [2324780167, [-0.2211066011535997, 0.47544785912656096, -0.1951963866084779, 0.23963133640552992, 1.1982177190466026, 0.3617358928189946]], 2: [742781479, [-0.10852381969664604, 0.6377758110293896, -1.1150547807245086, 0.1297647022919401, 0.9594409009063994, 0.24729148228400524]], 3: [2524059142, [-0.043824579607531965, 0.8213141270180365, 0.08374279000213629, 0.06164738914151433, 0.8570207831049532, 0.10928678243354595]] },
-+      p55cheryl: { 0: [943089780, [-0.456709494308298, -1, -0.16846217230750452, 0.456709494308298, 1, 0.16846217230750452]] },
-+      p55cherylh: { 0: [723562593, [-0.456587420270394, -1, -0.1683400982696005, 0.456587420270394, 1, 0.1683400982696005]], 1: [2324780167, [-0.2211066011535997, 0.47544785912656096, -0.1951963866084779, 0.23963133640552992, 1.1982177190466026, 0.3617358928189946]], 2: [742781479, [-0.10852381969664604, 0.6377758110293896, -1.1150547807245086, 0.1297647022919401, 0.9594409009063994, 0.24729148228400524]], 3: [2524059142, [-0.043824579607531965, 0.8213141270180365, 0.08374279000213629, 0.06164738914151433, 0.8570207831049532, 0.10928678243354595]] },
-       p55clerk: { 0: [3757976376, [-0.49052400280770286, -1, -0.17297891170995208, 0.49052400280770286, 1, 0.17297891170995208]], 1: [1831681771, [-0.24161503952146968, 0.4969023712881868, -0.22574541459395117, 0.22519608142338327, 1.219367046113468, 0.33436078981902484]], 2: [2796076474, [-0.12063966795861689, 0.665334025086215, -0.8694418164616832, 0.10943937498092593, 0.9768669698171941, 0.22965178380687895]], 3: [2753459420, [-0.06018250068666646, 0.8419141209143346, 0.06869716483046968, 0.04739524521622364, 0.8744163335062716, 0.09622486037781916]] },
-       p55drv: { 0: [1160346555, [-0.5517136143070772, -1, -0.22644734031189917, 0.5517136143070772, 1, 0.22644734031189917]] },
-       p55zav: { 0: [3955371130, [-0.4938200018311106, -0.968016602069155, -0.16809595019379253, 0.4938200018311106, 1, 0.16809595019379253]], 1: [2754578222, [-0.2574541459395123, -1, -0.13870662556840724, 0.25952940458388013, -0.858729819635609, 0.17542039246803187]] },
--      p55zavh: { 0: [3871227845, [-0.4938200018311106, -0.9581286049989318, -0.16809595019379253, 0.4938200018311106, 1, 0.16809595019379253]], 1: [283149688, [-0.2157963805047761, 0.4667806024353774, -0.14554277169103055, 0.20456556901760908, 1.126895962401196, 0.354136783959471]], 2: [4213639504, [-0.11087374492629778, 0.6212042603839231, -0.9646595660267944, 0.1020538956877346, 0.9071016571550645, 0.2527848139896847]], 3: [1803478799, [-0.055482650227362894, 0.7916501358073672, 0.09765923032319102, 0.04333628345591601, 0.8236945707571641, 0.1218604083376568]], 4: [2245091711, [-0.2554094058046205, -1, -0.13855403302102726, 0.25946836756492814, -0.8571733756523331, 0.17551194799645986]] }
-+      p55zavh: { 0: [3871227845, [-0.4938200018311106, -0.9581286049989318, -0.16809595019379253, 0.4938200018311106, 1, 0.16809595019379253]], 1: [283149688, [-0.2157963805047761, 0.4667806024353774, -0.14554277169103055, 0.20456556901760908, 1.126895962401196, 0.354136783959471]], 2: [4213639504, [-0.11087374492629778, 0.6212042603839231, -0.9646595660267944, 0.1020538956877346, 0.9071016571550645, 0.2527848139896847]], 3: [1803478799, [-0.055482650227362894, 0.7916501358073672, 0.09765923032319102, 0.04333628345591601, 0.8236945707571641, 0.1218604083376568]], 4: [2245091711, [-0.2554094058046205, -1, -0.13855403302102726, 0.25946836756492814, -0.8571733756523331, 0.17551194799645986]] },
-+      w55worn: { 0: [851283230, [-0.7078463087862789, -1, -0.966673787652211, 0.7078463087862789, 1, 0.966673787652211]], 1: [1558929996, [-0.859004486220893, -1, -0.3664967802972503, 0.859004486220893, 1, 0.3664967802972503]] }
-     };
+diff --git a/masters/v33.0/parts/b_worldz_people.js b/masters/v33.0/parts/b_worldz_people.js
+index f16073c..70c2769 100644
+--- a/masters/v33.0/parts/b_worldz_people.js
++++ b/masters/v33.0/parts/b_worldz_people.js
+@@ -182,7 +182,7 @@
+        `cloth` [how much is taken, from this red against blue, to that, how far from the head's middle the face ends (m)]: WHITE CLOTH UNDER A FACE, NOT OVER IT. Her white shirt stood brighter than her face in nearly every shot (measured, 1.2 to 1.6 times her cheek): its paint is half as light again as her skin's, and a film dyes such a shirt down. All her neutral paint by one share (shirt, stripes, trousers), so its pattern keeps its contrast; skin, hair, sandals, teeth and eyes never.
+        `fringe` [how dark, from this height over the eyes, to that, and at the temples from this far aside, to that (m)]: THE SKIN A FRINGE HANGS OVER stands in the hair's shade. Nothing on a phone throws a shadow, so it glowed orange between his strands, and on their tips, whose paint is skin */
+     const plVision = () => /^glimpse/.test(F1.film || '');      // (the night's three visions keep the light they were given)
+-    const PLWHO = { p55cheryl: { cloth: [0.42, 1.5, 1.9, 0.135] }, p55zav: { fringe: [0.55, 0.026, 0.050, 0.052, 0.070] } };
++    const PLWHO = { p55cheryl: { cloth: [0.42, 1.5, 1.9, 0.135], ank: 0.129 }, p55zav: { fringe: [0.55, 0.026, 0.050, 0.052, 0.070], ank: 0.178 }, p55clerk: { ank: 0.120 }, p55drv: { ank: 0.147 } };
+     function plPaintOf(P, U) {
+       const W = PLWHO[P.key.replace(/h$/, '')], c = W && W.cloth, f = W && W.fringe, F = P.face, v = plVision(); if (c) U.cl.value.set(v ? 0 : c[0], c[1], c[2], c[3]);
+       if (v || !f || !F || !F.q || !F.ms || !P.head) { U.up.value.w = 0; return; }
+@@ -261,13 +261,12 @@
+         if (!PLFLOOR.geo) { PLFLOOR.geo = new THREE.PlaneGeometry(1, 1); PLFLOOR.geo.rotateX(-Math.PI / 2); owned.push(PLFLOOR.geo); }
+         const m = new THREE.ShaderMaterial({ vertexShader: PLFLOOR.vs, fragmentShader: PLFLOOR.fs, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, toneMapped: false, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.ZeroFactor, blendDst: THREE.SrcColorFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor,
+           uniforms: { uC: { value: new THREE.Vector4(0, 0, 0, 1.3) }, uJ: { value: PLFJ.map(() => new THREE.Vector4()) }, uT: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 9, 0, 0.001)) }, uL: { value: new THREE.Vector4(0, 1, 0, 0) }, uS: { value: 0 } } }); mats.push(m);
+-        const q = new THREE.Mesh(PLFLOOR.geo, m); q.name = 'the shade under ' + P.key; q.frustumCulled = false; q.renderOrder = 2; P.group.add(q); const toe = ['LeftToeBase', 'RightToeBase'].map(n => { const re = new RegExp('^(mixamorig:?)?' + n + '$', 'i'); for (const k in P.bone) if (re.test(k)) return P.bone[k]; return null; }); F = P.plF = { J, q, u: m.uniforms, toe, ank: 0.09 }; }
++        const q = new THREE.Mesh(PLFLOOR.geo, m); q.name = 'the shade under ' + P.key; q.frustumCulled = false; q.renderOrder = 2; P.group.add(q); const toe = ['LeftToeBase', 'RightToeBase'].map(n => { const re = new RegExp('^(mixamorig:?)?' + n + '$', 'i'); for (const k in P.bone) if (re.test(k)) return P.bone[k]; return null; }); const W = PLWHO[P.key.replace(/h$/, '')]; F = P.plF = { J, q, u: m.uniforms, toe, ank: (W && W.ank) || 0.13 }; if (!W || !W.ank) console.warn('[shade] nobody has measured how high the ankle of ' + P.key + ' stands over the floor (PLWHO)'); }
+       if (F.no || only) return; P.blob.visible = false; const u = F.u, C = u.uC.value; F.q.visible = !cab; if (cab) return;
+       const V = u.uJ.value; let x = 0, z = 0; for (let i = 0; i < 7; i++) { F.J[i].updateWorldMatrix(true, false); F.J[i].getWorldPosition(_plj); V[i].set(_plj.x, _plj.y, _plj.z, PLFJ[i][1]); if (i === 0 || i === 2 || i === 4) { x += _plj.x / 3; z += _plj.z / 3; } }
+       const y = flatGround(x, z); C.set(x, y + 0.014, z, 1.3); 
+       /* A SHOE'S OWN SHADE (24 Dec 2026, build 202's mirror film read full size: in his white shoes he hung over the carpet, and his soles stood on it to the millimetre). The shade was a leg's, from the ankle's joint up: his rig holds that joint 18 cm over the sole, hers 12, so under him it was a third
+-         as deep, and nobody had any under the front of a foot. How high a person's ankle stands over the sole is read as they stand (the lower of the two, never under 7 cm); a shoe is a capsule from under the ankle to the toes, and goes up with a step */
+-      const low = Math.min(V[0].y, V[2].y) - y; if (low > 0.07 && low < 0.26) F.ank = F.seen ? Math.min(F.ank, low) : low; F.seen = true;
++         as deep, and nobody had any under the front of a foot. How high a person's ankle stands over the floor as they stand is their own number, the lower of the two (PLWHO `ank`, measured by tools/gpu/q/feet.js. It was read here, the lowest seen in the sitting so far: one deep step in an earlier film, and his white shoes had no shade under them for the rest of the night, 24 Dec 2026); a shoe is a capsule from under the ankle to the toes, and goes up with a step */
+       const sh = u.uT.value; for (let i = 0; i < 2; i++) { const a = V[i * 2], A = sh[i * 2], B = sh[i * 2 + 1], up = Math.max(0, a.y - y - F.ank); A.set(a.x - x, 0.045 + up, a.z - z, 0.046); if (F.toe[i]) { F.toe[i].updateWorldMatrix(true, false); F.toe[i].getWorldPosition(_plj); B.set(_plj.x - x, 0.04, _plj.z - z, 0.044); } else B.copy(A); }      // (the toes are what a foot stands on last)
+       for (const v of V) { v.x -= x; v.y = Math.max(0.03, v.y - y - (v === V[0] || v === V[2] ? F.ank - 0.045 : 0)); v.z -= z; }
+       const d = U.d.value, up = U.c.value[2], fl = up.x * 0.2126 + up.y * 0.7152 + up.z * 0.0722, l = U.l.value, kl = (l.x * 0.2126 + l.y * 0.7152 + l.z * 0.0722) * Math.max(0.05, d.y) / PL.lamp; const e = Math.max(d.y, 0.5), c = d.y >= 0.5 ? 1 : Math.sqrt(0.75) / Math.hypot(d.x, d.z);      // (a lamp lower than thirty degrees would draw a shade longer than the square: it is taken from there; one right overhead throws it straight down, to no side)
 diff --git a/src/chapters/e5/e5c5.js b/src/chapters/e5/e5c5.js
-index c8b2616..3b839fa 100644
+index a4cb179..46e43fe 100644
 --- a/src/chapters/e5/e5c5.js
 +++ b/src/chapters/e5/e5c5.js
 @@ -427,7 +427,7 @@
@@ -108,33 +86,31 @@ index c8b2616..3b839fa 100644
      decideScene: true,   // (R33, the AAA pass's D3: the decision drawn over the picture, the engine's ninety-eighth seam; c_play.js decTick)
      /* SPIRIT VISION (chapter 4's fiftieth seam, as episode 5's chapters tuned it): offered in his room and hers (the plan's
         8): it shows the room in the mirror darker on the banging side, and the night's three glimpses glowing faintly. Its
-@@ -616,7 +616,8 @@
-        25 on a slow one; and in this chapter it finds nothing to mend. Here is what it found, written by tools/twins.mjs: for each body's file, for each of its skins in the file's own order, a print of the very numbers the search reads (places, the
-        shapes of its feelings, bones, weights, whose bone is whose), the box round it (the search measured it first, and it is left as it was), and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the
-        print again (a few thousandths of a second a body) and believes the row only where it is the same: a file made again without this table made again is searched as it always was, never wrong, only slower.
--       MADE AGAIN whenever a body's file is: node tools/twins.mjs --write */
-+       MADE AGAIN whenever a body's file is: node tools/twins.mjs --write (chaptertest.mjs holds the line below to the files that ship: from build 199 to 205 two bodies had been made again and one was new, and every phone searched them, a second and more of its loading, without a word)
-+       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4devaf 20f56cd156ac, e4devam 70a389489740, e4devbf 4a4a8a821364, e4devbm af831755058a, e4devcf 685a049d5878, e4devcm 486978c1a48b, e4devdf 60bbf17ec446, e4devdm 22208965902a, e4devef f2c951b29437, e4devem 53911484dc3b, e4devff 128959b0087a, e4devfm 495ccdf296aa, e4devgf 1ff143663cd0, e4devgm 41f0bfb66e39, p55cheryl 71662c795969, p55cherylh 0fb7d54c8b51, p55clerk 74f8508a7e38, p55drv 6593cf0f4a0c, p55zav bb5cc6973658, p55zavh 0cfaa65b0815, w55worn c2052b6dd444 */
-     const TWINS55 = {
-       e4devaf: { 0: [230894958, [-0.5126499221778008, -1, -0.19812616351817378, 0.5126499221778008, 1, 0.19812616351817378]] },
-       e4devam: { 0: [3419466860, [-0.5122837000640889, -1, -0.19885860774559772, 0.5122837000640889, 1, 0.19885860774559772]] },
-@@ -632,12 +633,13 @@
-       e4devfm: { 0: [3305269903, [-0.4882045960875271, -1, -0.23877681814020205, 0.4882045960875271, 1, 0.23877681814020205]] },
-       e4devgf: { 0: [18908435, [-0.4902798547318949, -1, -0.17297891170995208, 0.4902798547318949, 1, 0.17297891170995208]] },
-       e4devgm: { 0: [809788350, [-0.49052400280770286, -1, -0.1728568376720481, 0.49052400280770286, 1, 0.1728568376720481]] },
--      p55cheryl: { 0: [4270219838, [-0.456709494308298, -1, -0.16846217230750452, 0.456709494308298, 1, 0.16846217230750452]] },
--      p55cherylh: { 0: [2903551060, [-0.456587420270394, -1, -0.1683400982696005, 0.456587420270394, 1, 0.1683400982696005]], 1: [2324780167, [-0.2211066011535997, 0.47544785912656096, -0.1951963866084779, 0.23963133640552992, 1.1982177190466026, 0.3617358928189946]], 2: [742781479, [-0.10852381969664604, 0.6377758110293896, -1.1150547807245086, 0.1297647022919401, 0.9594409009063994, 0.24729148228400524]], 3: [2524059142, [-0.043824579607531965, 0.8213141270180365, 0.08374279000213629, 0.06164738914151433, 0.8570207831049532, 0.10928678243354595]] },
-+      p55cheryl: { 0: [943089780, [-0.456709494308298, -1, -0.16846217230750452, 0.456709494308298, 1, 0.16846217230750452]] },
-+      p55cherylh: { 0: [723562593, [-0.456587420270394, -1, -0.1683400982696005, 0.456587420270394, 1, 0.1683400982696005]], 1: [2324780167, [-0.2211066011535997, 0.47544785912656096, -0.1951963866084779, 0.23963133640552992, 1.1982177190466026, 0.3617358928189946]], 2: [742781479, [-0.10852381969664604, 0.6377758110293896, -1.1150547807245086, 0.1297647022919401, 0.9594409009063994, 0.24729148228400524]], 3: [2524059142, [-0.043824579607531965, 0.8213141270180365, 0.08374279000213629, 0.06164738914151433, 0.8570207831049532, 0.10928678243354595]] },
-       p55clerk: { 0: [3757976376, [-0.49052400280770286, -1, -0.17297891170995208, 0.49052400280770286, 1, 0.17297891170995208]], 1: [1831681771, [-0.24161503952146968, 0.4969023712881868, -0.22574541459395117, 0.22519608142338327, 1.219367046113468, 0.33436078981902484]], 2: [2796076474, [-0.12063966795861689, 0.665334025086215, -0.8694418164616832, 0.10943937498092593, 0.9768669698171941, 0.22965178380687895]], 3: [2753459420, [-0.06018250068666646, 0.8419141209143346, 0.06869716483046968, 0.04739524521622364, 0.8744163335062716, 0.09622486037781916]] },
-       p55drv: { 0: [1160346555, [-0.5517136143070772, -1, -0.22644734031189917, 0.5517136143070772, 1, 0.22644734031189917]] },
-       p55zav: { 0: [3955371130, [-0.4938200018311106, -0.968016602069155, -0.16809595019379253, 0.4938200018311106, 1, 0.16809595019379253]], 1: [2754578222, [-0.2574541459395123, -1, -0.13870662556840724, 0.25952940458388013, -0.858729819635609, 0.17542039246803187]] },
--      p55zavh: { 0: [3871227845, [-0.4938200018311106, -0.9581286049989318, -0.16809595019379253, 0.4938200018311106, 1, 0.16809595019379253]], 1: [283149688, [-0.2157963805047761, 0.4667806024353774, -0.14554277169103055, 0.20456556901760908, 1.126895962401196, 0.354136783959471]], 2: [4213639504, [-0.11087374492629778, 0.6212042603839231, -0.9646595660267944, 0.1020538956877346, 0.9071016571550645, 0.2527848139896847]], 3: [1803478799, [-0.055482650227362894, 0.7916501358073672, 0.09765923032319102, 0.04333628345591601, 0.8236945707571641, 0.1218604083376568]], 4: [2245091711, [-0.2554094058046205, -1, -0.13855403302102726, 0.25946836756492814, -0.8571733756523331, 0.17551194799645986]] }
-+      p55zavh: { 0: [3871227845, [-0.4938200018311106, -0.9581286049989318, -0.16809595019379253, 0.4938200018311106, 1, 0.16809595019379253]], 1: [283149688, [-0.2157963805047761, 0.4667806024353774, -0.14554277169103055, 0.20456556901760908, 1.126895962401196, 0.354136783959471]], 2: [4213639504, [-0.11087374492629778, 0.6212042603839231, -0.9646595660267944, 0.1020538956877346, 0.9071016571550645, 0.2527848139896847]], 3: [1803478799, [-0.055482650227362894, 0.7916501358073672, 0.09765923032319102, 0.04333628345591601, 0.8236945707571641, 0.1218604083376568]], 4: [2245091711, [-0.2554094058046205, -1, -0.13855403302102726, 0.25946836756492814, -0.8571733756523331, 0.17551194799645986]] },
-+      w55worn: { 0: [851283230, [-0.7078463087862789, -1, -0.966673787652211, 0.7078463087862789, 1, 0.966673787652211]], 1: [1558929996, [-0.859004486220893, -1, -0.3664967802972503, 0.859004486220893, 1, 0.3664967802972503]] }
-     };
-   /* ================================================================ THE WORLD'S PLAN (the tracker's M4; the plan's 6). Read
-      before build(): the numbers the chapter's data and every other part take from the places. Units metres, y up; a
+@@ -8843,7 +8843,7 @@
+        `cloth` [how much is taken, from this red against blue, to that, how far from the head's middle the face ends (m)]: WHITE CLOTH UNDER A FACE, NOT OVER IT. Her white shirt stood brighter than her face in nearly every shot (measured, 1.2 to 1.6 times her cheek): its paint is half as light again as her skin's, and a film dyes such a shirt down. All her neutral paint by one share (shirt, stripes, trousers), so its pattern keeps its contrast; skin, hair, sandals, teeth and eyes never.
+        `fringe` [how dark, from this height over the eyes, to that, and at the temples from this far aside, to that (m)]: THE SKIN A FRINGE HANGS OVER stands in the hair's shade. Nothing on a phone throws a shadow, so it glowed orange between his strands, and on their tips, whose paint is skin */
+     const plVision = () => /^glimpse/.test(F1.film || '');      // (the night's three visions keep the light they were given)
+-    const PLWHO = { p55cheryl: { cloth: [0.42, 1.5, 1.9, 0.135] }, p55zav: { fringe: [0.55, 0.026, 0.050, 0.052, 0.070] } };
++    const PLWHO = { p55cheryl: { cloth: [0.42, 1.5, 1.9, 0.135], ank: 0.129 }, p55zav: { fringe: [0.55, 0.026, 0.050, 0.052, 0.070], ank: 0.178 }, p55clerk: { ank: 0.120 }, p55drv: { ank: 0.147 } };
+     function plPaintOf(P, U) {
+       const W = PLWHO[P.key.replace(/h$/, '')], c = W && W.cloth, f = W && W.fringe, F = P.face, v = plVision(); if (c) U.cl.value.set(v ? 0 : c[0], c[1], c[2], c[3]);
+       if (v || !f || !F || !F.q || !F.ms || !P.head) { U.up.value.w = 0; return; }
+@@ -8922,13 +8922,12 @@
+         if (!PLFLOOR.geo) { PLFLOOR.geo = new THREE.PlaneGeometry(1, 1); PLFLOOR.geo.rotateX(-Math.PI / 2); owned.push(PLFLOOR.geo); }
+         const m = new THREE.ShaderMaterial({ vertexShader: PLFLOOR.vs, fragmentShader: PLFLOOR.fs, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, toneMapped: false, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.ZeroFactor, blendDst: THREE.SrcColorFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor,
+           uniforms: { uC: { value: new THREE.Vector4(0, 0, 0, 1.3) }, uJ: { value: PLFJ.map(() => new THREE.Vector4()) }, uT: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 9, 0, 0.001)) }, uL: { value: new THREE.Vector4(0, 1, 0, 0) }, uS: { value: 0 } } }); mats.push(m);
+-        const q = new THREE.Mesh(PLFLOOR.geo, m); q.name = 'the shade under ' + P.key; q.frustumCulled = false; q.renderOrder = 2; P.group.add(q); const toe = ['LeftToeBase', 'RightToeBase'].map(n => { const re = new RegExp('^(mixamorig:?)?' + n + '$', 'i'); for (const k in P.bone) if (re.test(k)) return P.bone[k]; return null; }); F = P.plF = { J, q, u: m.uniforms, toe, ank: 0.09 }; }
++        const q = new THREE.Mesh(PLFLOOR.geo, m); q.name = 'the shade under ' + P.key; q.frustumCulled = false; q.renderOrder = 2; P.group.add(q); const toe = ['LeftToeBase', 'RightToeBase'].map(n => { const re = new RegExp('^(mixamorig:?)?' + n + '$', 'i'); for (const k in P.bone) if (re.test(k)) return P.bone[k]; return null; }); const W = PLWHO[P.key.replace(/h$/, '')]; F = P.plF = { J, q, u: m.uniforms, toe, ank: (W && W.ank) || 0.13 }; if (!W || !W.ank) console.warn('[shade] nobody has measured how high the ankle of ' + P.key + ' stands over the floor (PLWHO)'); }
+       if (F.no || only) return; P.blob.visible = false; const u = F.u, C = u.uC.value; F.q.visible = !cab; if (cab) return;
+       const V = u.uJ.value; let x = 0, z = 0; for (let i = 0; i < 7; i++) { F.J[i].updateWorldMatrix(true, false); F.J[i].getWorldPosition(_plj); V[i].set(_plj.x, _plj.y, _plj.z, PLFJ[i][1]); if (i === 0 || i === 2 || i === 4) { x += _plj.x / 3; z += _plj.z / 3; } }
+       const y = flatGround(x, z); C.set(x, y + 0.014, z, 1.3); 
+       /* A SHOE'S OWN SHADE (24 Dec 2026, build 202's mirror film read full size: in his white shoes he hung over the carpet, and his soles stood on it to the millimetre). The shade was a leg's, from the ankle's joint up: his rig holds that joint 18 cm over the sole, hers 12, so under him it was a third
+-         as deep, and nobody had any under the front of a foot. How high a person's ankle stands over the sole is read as they stand (the lower of the two, never under 7 cm); a shoe is a capsule from under the ankle to the toes, and goes up with a step */
+-      const low = Math.min(V[0].y, V[2].y) - y; if (low > 0.07 && low < 0.26) F.ank = F.seen ? Math.min(F.ank, low) : low; F.seen = true;
++         as deep, and nobody had any under the front of a foot. How high a person's ankle stands over the floor as they stand is their own number, the lower of the two (PLWHO `ank`, measured by tools/gpu/q/feet.js. It was read here, the lowest seen in the sitting so far: one deep step in an earlier film, and his white shoes had no shade under them for the rest of the night, 24 Dec 2026); a shoe is a capsule from under the ankle to the toes, and goes up with a step */
+       const sh = u.uT.value; for (let i = 0; i < 2; i++) { const a = V[i * 2], A = sh[i * 2], B = sh[i * 2 + 1], up = Math.max(0, a.y - y - F.ank); A.set(a.x - x, 0.045 + up, a.z - z, 0.046); if (F.toe[i]) { F.toe[i].updateWorldMatrix(true, false); F.toe[i].getWorldPosition(_plj); B.set(_plj.x - x, 0.04, _plj.z - z, 0.044); } else B.copy(A); }      // (the toes are what a foot stands on last)
+       for (const v of V) { v.x -= x; v.y = Math.max(0.03, v.y - y - (v === V[0] || v === V[2] ? F.ank - 0.045 : 0)); v.z -= z; }
+       const d = U.d.value, up = U.c.value[2], fl = up.x * 0.2126 + up.y * 0.7152 + up.z * 0.0722, l = U.l.value, kl = (l.x * 0.2126 + l.y * 0.7152 + l.z * 0.0722) * Math.max(0.05, d.y) / PL.lamp; const e = Math.max(d.y, 0.5), c = d.y >= 0.5 ? 1 : Math.sqrt(0.75) / Math.hypot(d.x, d.z);      // (a lamp lower than thirty degrees would draw a shade longer than the square: it is taken from there; one right overhead throws it straight down, to no side)
 diff --git a/src/lightseeds.json b/src/lightseeds.json
 index 9175f8c..1b77ce1 100644
 --- a/src/lightseeds.json
@@ -155,7 +131,7 @@ index 9175f8c..1b77ce1 100644
  }
 \ No newline at end of file
 diff --git a/src/main.js b/src/main.js
-index 8641ca8..4f176d6 100644
+index 8641ca8..8beff6d 100644
 --- a/src/main.js
 +++ b/src/main.js
 @@ -55,8 +55,33 @@ function meshoptWorkerTest() {
@@ -435,7 +411,17 @@ index 8641ca8..4f176d6 100644
      try { if (typeof it.return === 'function') it.return(); } catch (err) { console.warn('preroll', err); }
      pre.on = false; pre.ms = performance.now() - t0;
    }
-@@ -14677,14 +14778,18 @@ assetBytes('ghost').then(GHOST_BUF => new GLTFLoaderMO().parse(GHOST_BUF, '', (g
+@@ -14428,6 +14529,9 @@ const WARM_WANT = new Set();
+    in the engine's own house. These are in the SHARED pack, so they are the
+    one set that can be warmed unconditionally at boot. */
+ for (const n of ['hudok', 'hudnext', 'hudfail']) WARM_WANT.add(n);
++/* (24 Dec 2026, the exam (H-OWED): AND HIS FIRST FOOTSTEP AND THE FIRST CLICK. Both were first unpacked when they were asked for, so the first step a player took in every sitting was silent, on every phone and desktop, and on a desktop the
++   first button he pressed in play too) */
++for (const n of ['uiclick', 'step1', 'step2', 'step3', 'step4']) WARM_WANT.add(n);
+ /* v14.7: and the Item Unlocked splash's sting, for the same reason — it is
+    the ENGINE's (`kit.unlock`), in the shared pack, and the frame it plays on
+    is the frame the player picked the thing up. */
+@@ -14677,14 +14781,18 @@ assetBytes('ghost').then(GHOST_BUF => new GLTFLoaderMO().parse(GHOST_BUF, '', (g
    // upload and a fresh shader to compile for every material. Doing that at the
    // moment she fades in is exactly the stutter you would notice. Force it all
    // now, while the title card is still up, then put her away.
@@ -460,7 +446,7 @@ index 8641ca8..4f176d6 100644
  
    ghostReady = true;
  }, (err) => console.warn('ghost failed to load', err)))
-@@ -23779,6 +23884,8 @@ function warmGeometry(r, root, cam, tiny = false, shadows = false) {
+@@ -23779,6 +23887,8 @@ function warmGeometry(r, root, cam, tiny = false, shadows = false) {
     A new device pays once, and only where the rules below did not already
     cover it. */
  const LIGHTMEM_KEY = 'mz.encounters.lightsets';
@@ -469,7 +455,7 @@ index 8641ca8..4f176d6 100644
  function lightCounts() {             // [dir, point, spot, rect, hemi, dirShadow, pointShadow, spotShadow] drawn now
    const n = [0, 0, 0, 0, 0, 0, 0, 0];
    scene.traverseVisible(o => {
-@@ -23791,6 +23898,10 @@ function lightCounts() {             // [dir, point, spot, rect, hemi, dirShadow
+@@ -23791,6 +23901,10 @@ function lightCounts() {             // [dir, point, spot, rect, hemi, dirShadow
    return n;
  }
  const lightMemKey = () => CH_KEY + (LOW ? ':low' : '');
@@ -480,7 +466,7 @@ index 8641ca8..4f176d6 100644
  /* ... and the counts every film and scene of every chapter reaches, recorded
     ONCE by tools/probes/seedlights.mjs (desktop and phone) and shipped in
     src/lightseeds.json, so even a first viewing on a new device is warmed.
-@@ -23799,11 +23910,12 @@ const lightMemKey = () => CH_KEY + (LOW ? ':low' : '');
+@@ -23799,11 +23913,12 @@ const lightMemKey = () => CH_KEY + (LOW ? ':low' : '');
  function lightMemRead() {
    const out = [];
    if (OPT.lightSeeds) { const l = LIGHT_SEEDS[lightMemKey()]; if (Array.isArray(l)) out.push(...l); }
@@ -494,7 +480,7 @@ index 8641ca8..4f176d6 100644
    try {
      const all = JSON.parse(localStorage.getItem(LIGHTMEM_KEY) || '{}');
      const list = Array.isArray(all[lightMemKey()]) ? all[lightMemKey()] : [];
-@@ -23924,7 +24036,7 @@ function warmLightStates() {
+@@ -23924,7 +24039,7 @@ function warmLightStates() {
    }
    /* her, where she haunts — and where a FILM or a scene shows her in a
       chapter she cannot haunt (chapter 3's opening: her, out on the tarmac) */
@@ -503,7 +489,7 @@ index 8641ca8..4f176d6 100644
    if (torchDecl && torchLight) states.push('torch');
    if (weaponDecl && weaponFlash) states.push('flash');
    if (OPT.lightMem) for (const m of lightMemRead()) states.push({ mem: m });
-@@ -23964,6 +24076,60 @@ function warmLightStates() {
+@@ -23964,6 +24079,60 @@ function warmLightStates() {
      }
    }
  }
@@ -564,7 +550,7 @@ index 8641ca8..4f176d6 100644
  async function warmWorld(items) {
    const cap = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms))]);
    const up = (r, root) => {
-@@ -24088,6 +24254,7 @@ function whenWorldReady(then, capMs = WORLD_CAP, keepWord = false, silent = fals
+@@ -24088,6 +24257,7 @@ function whenWorldReady(then, capMs = WORLD_CAP, keepWord = false, silent = fals
       failure too (packLoad forgets a failed fetch and says so by resolving),
       so this can only wait for bytes that are actually coming. */
    let packsIn = false;
@@ -572,7 +558,7 @@ index 8641ca8..4f176d6 100644
    Promise.all([packLoad(), packLoad(CH_KEY)]).then(() => { packsIn = true; }, () => { packsIn = true; });
    setTimeout(() => { packsIn = true; }, 20000);   // and never longer than this: sound is not worth a stuck curtain
    const lift = () => {
-@@ -24113,13 +24280,14 @@ function whenWorldReady(then, capMs = WORLD_CAP, keepWord = false, silent = fals
+@@ -24113,13 +24283,14 @@ function whenWorldReady(then, capMs = WORLD_CAP, keepWord = false, silent = fals
      const settled = loadPending === 0 && extras;
      if (settled) { if (quietSince < 0) quietSince = now; } else quietSince = -1;
      const world = stage.ready() && handsReady && ghostReady;
@@ -588,7 +574,7 @@ index 8641ca8..4f176d6 100644
        return;
      }
      /* v15.3 (Chad: "The loading text should always appear and be present
-@@ -24299,7 +24467,9 @@ function enterWorld(place, opts = {}) {
+@@ -24299,7 +24470,9 @@ function enterWorld(place, opts = {}) {
    packWait.then(() => {
      warmIntroSet();
      pre.intro = true;              // v33.0 (seam 107): this curtain is the one before the opening film
@@ -599,7 +585,7 @@ index 8641ca8..4f176d6 100644
        pre.intro = false;
        /* v14.16: and again once the world is ready. The pack wait above gives
           up at 12 s, and a chapter's LINES live in its own pack now (the bus
-@@ -24315,7 +24485,7 @@ function enterWorld(place, opts = {}) {
+@@ -24315,7 +24488,7 @@ function enterWorld(place, opts = {}) {
          playCineFn(intro, card, 1);
          cine.film = true;          // v6.4: a skip by gesture may re-lock the mouse (skipFilmOrScene)
        });
@@ -608,7 +594,7 @@ index 8641ca8..4f176d6 100644
    });
  }
  /* v15.3: the loading word over the black a film waits on — plain until the
-@@ -25530,7 +25700,7 @@ let lastFrame = -1e9, slowFrame = 0, slowDt = 0;
+@@ -25530,7 +25703,7 @@ let lastFrame = -1e9, slowFrame = 0, slowDt = 0;
  function tick(now = 0) {
    requestAnimationFrame(tick);
    if (document.hidden) { stallLog.was = false; return; }   // (v33.0: a frame after the page was away is no long frame of a film)
@@ -617,7 +603,7 @@ index 8641ca8..4f176d6 100644
    if (gap && now - lastFrame < gap) return;
    /* (build 149: the gap since the frame before, for motionLive) */
    tickGapMs = Math.min(2000, Math.max(0, now - lastFrame));
-@@ -26516,7 +26686,8 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
+@@ -26516,7 +26689,8 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
                   canvState: () => ({ all: CANV.all.size, kept: CANV.kept, bytes: CANV.bytes, put: CANV.put, keep: !!CANV.keep, lost: CANV.lost }),   // (R119: the painted canvases' copies)
                   picsReset: () => { const x = renderer.getContext().getExtension('WEBGL_lose_context'); if (!x) return false; x.loseContext(); setTimeout(() => x.restoreContext(), 400); return true; },
                   worldCovered: () => worldCovered(), forceDraw: (n) => { forceDraw = n | 0; },
@@ -627,7 +613,7 @@ index 8641ca8..4f176d6 100644
                   decide: () => { if (state === 'play') startDecision(); },   // v15: probes open any chapter's decision
                   lightMem: () => lightMemRead(),
                   get shadowDirty() { return shadowDirty; },
-@@ -26690,6 +26861,7 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
+@@ -26690,6 +26864,7 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
                                  halfRateDrift: SLOW_EVERY_OTHER,
                                  pixelRatio: renderer.getPixelRatio() }) };
  tick();
@@ -635,6 +621,21 @@ index 8641ca8..4f176d6 100644
  
  addEventListener('resize', () => {
    camera.aspect = innerWidth / innerHeight;
+diff --git a/tools/gpu/q/feet.js b/tools/gpu/q/feet.js
+new file mode 100644
+index 0000000..09527ea
+--- /dev/null
++++ b/tools/gpu/q/feet.js
+@@ -0,0 +1,9 @@
++/* where a person's feet are, over the floor, in centimetres: the ankle, and the lowest skin of the heel, the middle, the ball and the tip of each shoe, at given moments of the films ([film, seconds]); `PLWHO`'s `ank` (b_worldz_people.js) is the lower ankle of who stands */
++const out = [], r = (v) => +(v * 100).toFixed(1), v = new THREE.Vector3(), a = new THREE.Vector3(), t = new THREE.Vector3();
++for (const [k, T] of [['open', 66], ['open', 110], ['knock', 18], ['mirror', 16], ['endA', 60], ['endA', 184], ['endC', 60]]) { const [X] = FILM(k); for (let s = T - 1; s <= T; s += 1 / 30) X.frame(s); scene.updateMatrixWorld(true);
++  for (const P of people) { const F = P.plF; if (!P.group.visible || !F || F.no) continue; const S = [], y = flatGround(P.group.position.x, P.group.position.z); P.group.traverse(q => { if (!q.isSkinnedMesh || !q.skeleton || !q.skeleton.bones.includes(F.J[0])) return; let on = q.visible; for (let z = q.parent; z && z !== P.group; z = z.parent) on = on && z.visible; if (on) S.push(q); });
++    for (let s = 0; s < 2; s++) { F.J[s * 2].getWorldPosition(a); F.toe[s].getWorldPosition(t); const dx = t.x - a.x, dz = t.z - a.z, L = Math.hypot(dx, dz) || 1, h = { heel: 9, middle: 9, ball: 9, tip: 9 };
++      for (const q of S) { const K = q.skeleton.bones, f1 = K.indexOf(F.J[s * 2]), f2 = K.indexOf(F.toe[s]), I = q.geometry.attributes.skinIndex, W = q.geometry.attributes.skinWeight; for (let i = 0; i < I.count; i++) { let w = 0; for (let c = 0; c < 4; c++) { const b = I.getComponent(i, c); if (b === f1 || b === f2) w += W.getComponent(i, c); } if (w < 0.6) continue;
++        q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld); if (Math.hypot(v.x - a.x, v.z - a.z) > 0.4) continue; const d = ((v.x - a.x) * dx + (v.z - a.z) * dz) / L, n = d < 0 ? 'heel' : d < L * 0.6 ? 'middle' : d < L * 1.15 ? 'ball' : 'tip'; h[n] = Math.min(h[n], v.y - y); } }
++      out.push([k, T, P.key, s ? 'right' : 'left', 'ankle', r(a.y - y), 'heel', r(h.heel), 'middle', r(h.middle), 'ball', r(h.ball), 'tip', r(h.tip)].join(' ')); } } }
++return out.join('\n');
 diff --git a/tools/probes/progcensus.mjs b/tools/probes/progcensus.mjs
 new file mode 100644
 index 0000000..5e10b86
@@ -759,26 +760,3 @@ index 0000000..73432bb
 +    for (const m of o.material ? [].concat(o.material) : []) for (const k in m) { const t = m[k]; if (t && t.isTexture && !t.isRenderTargetTexture && t.image) O.pictures[name('T ' + path(o) + ' ' + k)] = pict(t) + ' ' + [t.wrapS, t.wrapT, t.magFilter, t.minFilter, t.anisotropy, t.flipY ? 1 : 0, t.premultiplyAlpha ? 1 : 0, t.generateMipmaps ? 1 : 0, t.colorSpace].join(' '); } });
 +  gl.deleteFramebuffer(fb); R.resetState(); return O; });
 +fs.writeFileSync(process.env.OUT, JSON.stringify(r)); console.log('shapes', Object.keys(r.shapes).length, 'pictures', Object.keys(r.pictures).length, 'bodies', Object.keys(r.bodies).length, 'errors', errs); await b.close(); process.exit(errs ? 1 : 0);
-diff --git a/tools/twins.mjs b/tools/twins.mjs
-index 4123009..3fa3ff4 100644
---- a/tools/twins.mjs
-+++ b/tools/twins.mjs
-@@ -1,12 +1,14 @@
- /* twins.mjs · THE SEAMS' TWINS FOUND ONCE, WHEN A BODY'S FILE IS MADE (R222 and R223, 24 Dec 2026): the finale's own machinery (mendTwins) looked for them at every loading, a fifth of the whole of it, on every phone, every time.
-      ENC_DIST=<a build> [CHFILE=<an assembled chapter>] node tools/twins.mjs            opens the chapter with nothing drawn and says which rows of the table (masters/v33.0/parts/a_twins.js) are not there or not true any more; exit 3 if any
-      ... node tools/twins.mjs --write                                                  writes the table again: assemble and build after it
--   A row is a print of the numbers the search reads and what it found; the game believes a row only where the print is the same, and searches as it always did where it is not: an old table costs loading time, never a wrong body. */
--import { chromium } from 'playwright'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { PAGE, LAUNCH } from '../testlib.mjs'; import { openDoor } from './lab/door.mjs';
-+   A row is a print of the numbers the search reads and what it found; the game believes a row only where the print is the same, and searches as it always did where it is not: an old table costs loading time, never a wrong body.
-+   (24 Dec 2026: --write joined a row's box into the row itself, a table the game would have read as no box and points to mend that were never there; no such table ever shipped. A row is now written as it is read, and chaptertest.mjs reads every row's shape) */
-+import { chromium } from 'playwright'; import fs from 'node:fs'; import path from 'node:path'; import { createHash } from 'node:crypto'; import { fileURLToPath } from 'node:url'; import { PAGE, LAUNCH } from '../testlib.mjs'; import { openDoor } from './lab/door.mjs';
- const HERE = path.dirname(fileURLToPath(import.meta.url)), PART = path.join(HERE, '../masters/v33.0/parts/a_twins.js'), CH = 'e5c5', DIST = process.env.ENC_DIST || 'dist', asset = fs.readdirSync(path.join(DIST, 'assets')).find(f => new RegExp('^' + CH + '\\.[0-9a-f]+\\.js$').test(f)), src = openDoor(fs.readFileSync(process.env.CHFILE || path.join(DIST, 'assets', asset), 'utf8'));
- const b = await chromium.launch(LAUNCH), p = await (await b.newContext({ viewport: { width: 960, height: 540 } })).newPage(); await p.addInitScript(fs.readFileSync(path.join(HERE, 'filmcheck/glstub.js'), 'utf8')); await p.route(new RegExp('/assets/' + CH + '\\.[0-9a-f]+\\.js$'), r => r.fulfill({ status: 200, contentType: 'text/javascript', body: src }));
- await p.goto(PAGE + '?ch=' + CH + '&opt=lightWarm:0,preroll:0', { waitUntil: 'load', timeout: 180000 }); await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000 }); await p.evaluate(() => { const E = window.__enc; if (E.setMuted) E.setMuted(true); document.getElementById('startBtn').click(); }); await p.waitForFunction(() => window.__enc.getState() === 'cine' && typeof window.__labEval === 'function', null, { timeout: 600000, polling: 300 }); await p.waitForTimeout(3000);
- const { found, table } = JSON.parse(await p.evaluate(() => window.__labEval('JSON.stringify({ found: twinFound, table: TWINS55 })'))); await b.close(); const names = Object.keys(found); if (!names.length) { console.log('the table holds every body: nothing is searched at a loading'); process.exit(0); }
- console.log('searched at this loading (no row, or a file made again since):', names.map(k => k + ' (' + Object.values(found[k]).map(r => (r.length - 1) / 2).reduce((x, y) => x + y, 0) + ' points mended)').join(', ')); if (!process.argv.includes('--write')) process.exit(3);
--for (const k of names) table[k] = { ...(table[k] || {}), ...found[k] }; const t = fs.readFileSync(PART, 'utf8'), i = t.indexOf('const TWINS55 = {'), rows = Object.keys(table).sort().map(k => '      ' + k + ': { ' + Object.keys(table[k]).map(Number).sort((x, y) => x - y).map(m => m + ': [' + table[k][m].join(', ') + ']').join(', ') + ' }').join(',\n');
--fs.writeFileSync(PART, t.slice(0, i) + 'const TWINS55 = {\n' + rows + '\n    };\n'); console.log('written again:', PART, '· assemble and build now'); process.exit(0);
-+for (const k of names) table[k] = { ...(table[k] || {}), ...found[k] }; const t = fs.readFileSync(PART, 'utf8'), i = t.indexOf('const TWINS55 = {'), rows = Object.keys(table).sort().map(k => '      ' + k + ': { ' + Object.keys(table[k]).map(Number).sort((x, y) => x - y).map(m => m + ': ' + JSON.stringify(table[k][m]).replace(/,/g, ', ')).join(', ') + ' }').join(',\n');
-+const made = Object.keys(table).sort().map(k => [k, path.join(HERE, '../assets', k + '.glb')]).filter(([, f]) => fs.existsSync(f)).map(([k, f]) => k + ' ' + createHash('sha1').update(fs.readFileSync(f)).digest('hex').slice(0, 12)).join(', '), head = t.slice(0, i), line = /(THE FILES IT WAS MADE FROM[^:\n]*: )[^\n]*? \*\//; if (!line.test(head)) { console.log('the line of the files is gone from', PART); process.exit(2); }
-+fs.writeFileSync(PART, head.replace(line, (_, a) => a + made + ' */') + 'const TWINS55 = {\n' + rows + '\n    };\n'); console.log('written again:', PART, '· assemble and build now'); process.exit(0);
