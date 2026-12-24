@@ -3260,6 +3260,12 @@ c436378e2b84b4c1a4fd8ac4ed69c51678d0d6687418cd5a2ea0b169cffe118c  masters/v33.0/
 5a1b0293187d90439f9c0ecb151caea9ec6a136b5fcfec51c45bf0463ffd7234  masters/v33.0/src/people/refs/cheryl-a2.png
 9aac0c6f1d67e3beb3c8ad14dedceac1ec3ecd2d6c91278fb8cbcbd1714416a0  masters/v33.0/src/people/refs/cheryl-a2R.png
 8f64e88a340ea74f86fb481d9c119e0ac31f20d7b5d70514b4c846b180bbdcdb  masters/v33.0/src/people/refs/cheryl-a2w.png
+f7bb5d686aea8fbd85377ce476163f1aca0b421b6e83c6922b453c2b4b08ab84  masters/v33.0/src/people/remeshed-f55bus-12000.glb
+0432c2c318e28aee6c4b678f3b8ee3a46212fcc9673bba7cbb8be4602f351444  masters/v33.0/src/people/remeshed-f55cables-16000.glb
+b2be5a767a61fda42fbbcbaa08a3c6262e7afb273229a33ba6670d9b2bb53f28  masters/v33.0/src/people/remeshed-f55fruit-16000.glb
+60b05d55da6e1c1c829c45c116c89a31b51b086b4ceda720033d5c13925cd8c4  masters/v33.0/src/people/remeshed-f55grill-16000.glb
+d16b531337ac7d1c94dc8306d1ca1538af87e306a418af9070037a88efc70d21  masters/v33.0/src/people/remeshed-f55rubbish-8000.glb
+2d2d9bb6d23edc2deb137dfacd4df08f9dd7f4f42f60ac25e1cd2c23a0b8d6a1  masters/v33.0/src/people/remeshed-f55stand-14000.glb
 84be0e68931e8edcf6495e83e176e1bcdfbf498941ee619e66630a098a5d8ba5  masters/v33.0/src/people/rigged-p55cheryl.glb
 74930c9b2e0f8db5ccc956c96d0cba55887a7b6b9bcfed92c142d2910ad6fcbb  masters/v33.0/src/people/take-p55cheryl-asleep.glb
 9ad0cf76149ba244ea0cdb10bdb75810cf6d57e96b5f8c0c2cf8fdd187b3a5aa  masters/v33.0/src/people/take-p55cheryl-cry.glb
