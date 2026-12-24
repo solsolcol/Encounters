@@ -8214,9 +8214,10 @@ function winFitHeld(row, panel, layer) {
      next frame after any change inside it) */
   const cueOnly = row.only === 'cue';
   if (cueOnly) {
-    if (sc && !winFitS.watched.has(sc)) {
-      winFitS.watched.add(sc);
-      try { new MutationObserver(() => { if (winFitS.due.has(sc)) return; winFitS.due.add(sc); requestAnimationFrame(() => { winFitS.due.delete(sc); winMoreSet(sc); }); }).observe(sc, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] }); } catch (e) { /* (no observer: read when the window opens and when the page changes size) */ }
+    /* (24 Dec 2026, HUD plan row 57: EVERY box of the row that may scroll, not its first alone: in the bag's short form the slots stand still and it is the tapped item's words that scroll, written while the window is open, so nothing had ever said there was more of them) */
+    for (const wq of row.inner ? panel.querySelectorAll(row.inner) : sc ? [sc] : []) if (!winFitS.watched.has(wq)) {
+      winFitS.watched.add(wq);
+      try { new MutationObserver(() => { if (winFitS.due.has(wq)) return; winFitS.due.add(wq); requestAnimationFrame(() => { winFitS.due.delete(wq); winMoreSet(wq, panel); }); }).observe(wq, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] }); } catch (e) { /* (no observer: read when the window opens and when the page changes size) */ }
     }
     /* (v30.0, build 38: a list with a SHORT FORM (the bag on a page turned sideways) goes on to the choice of form
        below; it is still never drawn smaller) */
@@ -18166,6 +18167,7 @@ function invInfoPaint(id) {
   box.classList.add('has');
   const rar = itemRarity(showing);
   box.innerHTML = `<div class="ivPane">${view}${zoom}</div><div class="ivText"><h4>${itemName(showing)}</h4><span class="rar r-${rar}">${T('rarity.' + rar, rar)}</span>${wardLine(showing)}${powerLine(showing)}<p>${itemDesc(showing)}</p></div>`;
+  if (box.dataset.id !== showing) { box.dataset.id = showing; box.scrollTop = 0; }      // (another item's words begin at their beginning: row 57)
   paintArt(box);
   if (def.model) ivModel(showing);
 }

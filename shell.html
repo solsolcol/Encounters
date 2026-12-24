@@ -3079,7 +3079,13 @@ body.invopen .soundBtn{display:none}
 .invPanel.winCompact .invGear{grid-column:1;grid-row:3/6;height:100%;max-height:300px;min-height:0;margin-bottom:0;
   grid-template-columns:auto minmax(88px,1fr) auto}
 .invPanel.winCompact .invBag{grid-column:2;grid-row:3;margin-top:0;align-content:start}
-.invPanel.winCompact .invInfo{grid-column:2;grid-row:4;min-height:0;overflow-y:auto;margin-top:8px;padding-top:8px}
+.invPanel.winCompact .invInfo{grid-column:2;grid-row:4;min-height:0;overflow-y:auto;margin-top:8px;padding-top:8px;
+  align-items:flex-start;--winOwn:1}
+/* (24 Dec 2026, HUD plan row 57: A TAPPED ITEM'S WORDS BEGIN AT THE TOP OF THEIR BOX, which scrolls by design here. Centred, as
+   in the tall form, a box shorter than its words cut them ABOVE, where no scrolling reaches: its name was gone. And while an
+   item's words are up the hint under them gives them its line: he has just done what it says) */
+.invPanel.winCompact .invInfo.has ~ .invHint{display:none}
+.invPanel.winCompact .invInfo .ivPane{width:62px;height:62px}
 .invPanel.winCompact .invHint{grid-column:2;grid-row:5;margin-top:6px}
 .invClose{background:none;border:1px solid var(--line);color:#9AA1B0;
   font-family:var(--ui);font-size:.92rem;padding:7px 13px;cursor:pointer;

@@ -87,7 +87,7 @@
   },
   {
    "panel": "#inv .invPanel",
-   "inner": ".invGrids",
+   "inner": ".invGrids, .invInfo",
    "only": "cue",
    "compact": true,
    "count": ".slot"
