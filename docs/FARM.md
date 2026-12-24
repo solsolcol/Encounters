@@ -1,6 +1,6 @@
 # The harnesses, build by build
 
-Written by `python3 -I tools/farm/farm.py builds` (docs/WORKFLOW.md, "The farm"): every push with a new BUILD number runs them on GitHub's machines by itself. A gap: the run for the build before was still at work. A number: green, in so many seconds, drawn in software. `step` and `cine` are not here: they need the rented card.
+Written by `python3 -I tools/farm/farm.py builds` (docs/WORKFLOW.md, "The farm"): every push with a new BUILD number runs them on GitHub's machines by itself. A gap: nothing that test reads had changed since the build before, or its run for that one was still at work. A number: green, in so many seconds, drawn in software. `step`, `cine` and `leak` are not here: they need the rented card.
 
 **Red as they stand:** 
 - `leak` (build 197): RED: exit 1 · ERR leak promise broken: geoFlat (2.88 pieces a cycle stay; green on 195)
