@@ -56,7 +56,7 @@ new file mode 100644
 @@ -0,0 +1,19 @@
 +#!/bin/bash
 +# hsfarm.sh <time|prof> [slow] : on one of GitHub's machines, alone there: the pushed commit and the same with my change, built both, then each of their frames measured in turn (tools/gpu/hsprof.mjs, nothing drawn)
-+set -u; M=$1; S=${2:-1}; C=${CH:-e5c5}; H=$PWD; cp farm-with/hsprof.mjs tools/gpu/hsprof.mjs; T0=$SECONDS; say() { echo "$((SECONDS - T0))s $*"; }
++set -u; [ -z "${INNER:-}" ] && { INNER=1 bash "$0" "$@" 2>&1 | tee -a $FARM_OUT/frames.txt | cut -c1-230 | head -n 60; exit ${PIPESTATUS[0]}; }; M=$1; S=${2:-1}; C=${CH:-e5c5}; H=$PWD; cp farm-with/hsprof.mjs tools/gpu/hsprof.mjs; T0=$SECONDS; say() { echo "$((SECONDS - T0))s $*"; }
 +[ $M = prof ] && { sed -i "s/'--minify', //" tools/build.mjs; ENC_DISTLINK=1 ENC_NOZIP=1 npm run build > /tmp/a.txt 2>&1; say "before, names kept: $(tail -n 1 /tmp/a.txt)"; }
 +mv dist distA; git apply --whitespace=nowarn farm-with/ab.diff || { echo "the change does not lie on this commit"; exit 1; }
 +node tools/cutlists.mjs masters/v33.0/props/cuts.json /tmp/c.glb | tail -n 1; sha1sum /tmp/c.glb | cut -c1-12; rm -f assets/w55cuts.glb; cp /tmp/c.glb assets/w55cuts.glb
@@ -96,28 +96,37 @@ diff --git a/farm-with/ab.diff b/farm-with/ab.diff
 new file mode 100644
 --- /dev/null
 +++ b/farm-with/ab.diff
-@@ -0,0 +1,659 @@
+@@ -0,0 +1,747 @@
 +diff --git a/build.py b/build.py
-+index 6624dea..bc955fa 100644
++index 290b0a2..e86c4e3 100644
 +--- a/build.py
 ++++ b/build.py
-+@@ -1502,6 +1502,14 @@ for key in ASSETS:
++@@ -1502,6 +1502,23 @@ for key in ASSETS:
 +     assert f'__{key.upper()}_B64__' in bundle, f'__{key.upper()}_B64__ missing from bundle'
 + assert '__ASSET_MAP_B64__' in bundle, '__ASSET_MAP_B64__ missing from bundle'
 + 
 ++# THE LIGHTER LISTS ARE CUT FROM OTHER MODELS' OWN TRIANGLES (assets/w55cuts.glb: tools/cutlists.mjs). A model made again no longer fits its lists, and the game then draws it whole and says nothing: the two leads' heads were made again in builds
-++# 173 to 175 and until 197 every soft-focus frame drew 144,000 triangles more. The file keeps the sha1 of each model it was cut from: one that is another file now stops the build (24 Dec 2026, H-SPEED)
+++# 173 to 175 and until 197 every soft-focus frame drew 144,000 triangles more. The file keeps the print of each shape it was cut from (its index's and its points' own stored bytes): one that is another shape now stops the build (24 Dec 2026, H-SPEED)
+++def _shape(p, name):
+++    b = pathlib.Path(p).read_bytes(); n = int.from_bytes(b[12:16], 'little'); j = json.loads(b[20:20 + n]); h = hashlib.sha1()
+++    q = next((j['meshes'][x['mesh']]['primitives'][0] for x in j['nodes'] if 'mesh' in x and x.get('name', '') == name), None)
+++    for i in (q['indices'], q['attributes']['POSITION']) if q else ():
+++        v = j['bufferViews'][j['accessors'][i]['bufferView']]; v = (v.get('extensions') or {}).get('EXT_meshopt_compression') or v; o = 28 + n + v.get('byteOffset', 0); h.update(b[o:o + v['byteLength']])
+++    return h.hexdigest()[:16]
 ++def _lists_fresh(p='assets/w55cuts.glb'):
 ++    b = pathlib.Path(p).read_bytes(); made = (json.loads(b[20:20 + int.from_bytes(b[12:16], 'little')])['scenes'][0].get('extras') or {}).get('made') or {}
-++    old = [f for f, h in made.items() if not pathlib.Path(f).exists() or hashlib.sha1(pathlib.Path(f).read_bytes()).hexdigest() != h]
+++    old = [f'{f} ({m})' for f, L in made.items() for m, h in L.items() if not pathlib.Path(f).exists() or _shape(f, m) != h]
 ++    assert made and not old, f'{p}: ' + (f'its lists were cut from another {", ".join(old)} than the one here' if old else 'it does not say what its lists were cut from') + ', so those models would be drawn whole a second time in every soft-focus frame. Cut them again: node tools/cutlists.mjs masters/v33.0/props/cuts.json ' + p
+++    # (and a model that goes by another name now: the finale's napkin, telephone and café chair were given names of their own on 23 Dec 2026, and nobody saw that their lists still said the old ones)
+++    ch = pathlib.Path('src/chapters/e5/e5c5.js').read_text(encoding='utf-8'); gone = [f for f in made if f"'{pathlib.Path(f).stem}'" not in ch]
+++    assert not gone, f'{p}: it holds lists for {", ".join(gone)}, which the finale does not load under that name: write its name of today in masters/v33.0/props/cuts.json and cut the lists again'
 ++_lists_fresh()
 ++
 + def swap(text, old, new, where):      # (24 Dec 2026, H-REVIEW: a word-for-word change that finds nothing does nothing and says nothing; here it stops the build, by name)
 +     assert old in text, f'{where}: {old[:80]!r} is not there to be replaced'
 +     return text.replace(old, new)
 +diff --git a/masters/v33.0/parts/b_world.js b/masters/v33.0/parts/b_world.js
-+index 7fd95d5..0648e44 100644
++index 9c17521..7f2eec1 100644
 +--- a/masters/v33.0/parts/b_world.js
 ++++ b/masters/v33.0/parts/b_world.js
 +@@ -1096,7 +1096,7 @@
@@ -129,7 +138,7 @@ new file mode 100644
 +           CUT55.list.push({ m, g, at: G.at, w: G.r.w, d: G.r.d, gl: G.r.gl, i: 0, was: 0, k: G.r.k }); });
 +         CUT55.laid = true; }).catch(e => { console.warn('w55cuts could not be laid', e); CUT55.laid = true; });
 +       return false; }
-+@@ -1813,7 +1813,24 @@
++@@ -1813,7 +1813,31 @@
 +     /* ONE picture for every mirror (the rooms' four): a mirror's picture is drawn into it in the glass's own onBeforeRender
 +        and sampled by that glass's draw at once, so a second mirror drawn later in a frame may draw over it (a phone pays
 +        for one picture, never four) */
@@ -151,11 +160,18 @@ new file mode 100644
 ++    }
 ++    /* that part laid on the picture's target: all of it cleared first (a phone's chip, drawing in tiles, then has nothing of the last one to load back), then everything but the part shut off */
 ++    function partOn(r, rt, S) { r.clear(); const x = Math.max(0, Math.floor(S.x0 * rt.width) - 2), y = Math.max(0, Math.floor(S.y0 * rt.height) - 2); rt.scissor.set(x, y, Math.min(rt.width, Math.ceil(S.x1 * rt.width) + 2) - x, Math.min(rt.height, Math.ceil(S.y1 * rt.height) + 2) - y); rt.scissorTest = true; r.setRenderTarget(rt); }
+++    /* (24 Dec 2026, H-SPEED) A PICTURE INSIDE THE PICTURE IS MADE BEFORE THE FRAME IS BEGUN. A glass drew its picture when its own turn came, with half the room already on the page; the wet road, see-through, with nearly all of it. A phone's card draws in tiles: turned to another
+++       picture half way it puts the whole half-made frame away, four samples a point, and fetches it back after. So a thing of no size, hung on the glass or the road and drawn before every solid thing (encFirst, tools/patchthree.mjs), asks for the picture; the glass keeps its own place in the order */
+++    const ASK55 = { g: null, m: null };
+++    function askFirst(host, fn) {
+++      if (!ASK55.g) { ASK55.g = new THREE.BufferGeometry(); ASK55.g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(9), 3)); owned.push(ASK55.g); ASK55.m = B({ color: 0x000000, fog: false }); }
+++      const q = new THREE.Mesh(ASK55.g, ASK55.m); q.name = 'asks for the picture in it, before the frame'; q.frustumCulled = false; q.castShadow = q.receiveShadow = false; q.encFirst = -3; q.onBeforeRender = (r, sc, cam) => { if (!MIR.busy) fn(r, sc, cam); }; host.add(q); return q;
+++    }
 ++    const MIR = { busy: false, n: 0, list: [], warmed: false, whole: false, part: null, sz: new THREE.Vector2(),
 +                   rt: tex(new THREE.WebGLRenderTarget(256, 256, { samples: 4, type: THREE.HalfFloatType })) };
 +     /* (M6) THE CRACK: lines out from where it touched, each a little crooked, branching now and then, rings of short ones
 +        round the middle; drawn once, laid on the glass about the touch at a scale (small for a flinch, the whole glass when
-+@@ -1889,7 +1906,7 @@
++@@ -1889,7 +1913,7 @@
 +       const K = 0.62;
 +       const tm = new THREE.Matrix4(), cam = new THREE.PerspectiveCamera(), pl = new THREE.Plane(), nrm = new THREE.Vector3(), at = new THREE.Vector3(),
 +             eye = new THREE.Vector3(), rot = new THREE.Matrix4(), look = new THREE.Vector3(), view = new THREE.Vector3(), tgt = new THREE.Vector3(),
@@ -164,7 +180,7 @@ new file mode 100644
 +       /* (M6, the night's exchange: the plan's 9.5) the glass RIPPLES on the side that is struck as the room speaks (the
 +          picture in it moved like water there); A DARK SHAPE PRESSES OUT of it toward him at the fifth answer (the glass
 +          bulges about it, the room in it bent round it; at its middle nearly black, smoke at its edge and red there; no
-+@@ -2012,13 +2029,18 @@
++@@ -2012,13 +2036,18 @@
 +         q.x = (Math.sign(clip.x) + P[8]) / P[0]; q.y = (Math.sign(clip.y) + P[9]) / P[5]; q.z = -1.0; q.w = (1.0 + P[10]) / P[14];
 +         clip.multiplyScalar(2.0 / clip.dot(q));
 +         P[2] = clip.x; P[6] = clip.y; P[10] = clip.z + 1.0 - 0.003; P[14] = clip.w;
@@ -185,7 +201,16 @@ new file mode 100644
 +         filmLightAim(camera);
 +         renderer.xr.enabled = xr; renderer.shadowMap.autoUpdate = prevAuto;
 +         renderer.setRenderTarget(prevT); mirrorOut(renderer, camera);
-+@@ -2034,7 +2056,7 @@
++@@ -2026,7 +2055,7 @@
++         glass.visible = true; MIR.busy = false; MIR.n++;
++         if (glass.material !== mat) glass.material = mat;
++       };
++-      glass.onBeforeRender = draw;
+++      glass.onBeforeRender = () => {}; askFirst(glass, draw);      // (its own hook stays, empty: whatever has one is left out of the soft focus's depth)
++       /* under the curtain: drawn once from two metres in front of it, so every program its picture needs is built before
++          the black lifts (v14.15), as the last chapter warmed its phone's picture */
++       const wc = new THREE.PerspectiveCamera(72, 1, 0.08, 160), wv = new THREE.Vector3(), wn = new THREE.Vector3(), wr = new THREE.Matrix4();
++@@ -2034,7 +2063,7 @@
 +         glass.updateWorldMatrix(true, false); wv.setFromMatrixPosition(glass.matrixWorld); wr.extractRotation(glass.matrixWorld); wn.set(0, 0, 1).applyMatrix4(wr);
 +         renderer.getDrawingBufferSize(MIR.sz); wc.aspect = MIR.sz.x / Math.max(1, MIR.sz.y); wc.updateProjectionMatrix();
 +         wc.position.copy(wv).addScaledVector(wn, 2.2); wc.position.y += 0.07; wc.lookAt(wv); wc.updateMatrixWorld();
@@ -194,7 +219,7 @@ new file mode 100644
 +       return mat;
 +     }
 +     /* the mirrors' warm: a mesh that is never shown, so only the engine's warm passes (which show everything for one drawing,
-+@@ -3725,7 +3747,7 @@
++@@ -3725,7 +3754,7 @@
 +        looked along. Only while a film asks (`roadMirror`), at half the picture's size; the streaks come in as the lens rises past a man's height */
 +     const RMIR = { on: false, k: 0, mesh: null, sz: new THREE.Vector2(), rt: tex(new THREE.WebGLRenderTarget(256, 256, { type: THREE.HalfFloatType })) };
 +     { const g = new THREE.PlaneGeometry(400, ST.road[1] - ST.road[0], 20, 1); g.rotateX(-Math.PI / 2); owned.push(g);   // in 20 m lengths, as the road under it (runX)
@@ -203,18 +228,30 @@ new file mode 100644
 +       const mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { tD: { value: RMIR.rt.texture }, uTM: { value: tm }, uK: { value: 1 }, uE: { value: eye } },
 +         vertexShader: 'uniform mat4 uTM;\nvarying vec4 vU;\nvarying vec3 vW;\nvoid main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vU = uTM * w; gl_Position = projectionMatrix * viewMatrix * w; }',
 +         fragmentShader: '#include <common>\nuniform sampler2D tD;\nuniform float uK;\nuniform vec3 uE;\nvarying vec4 vU;\nvarying vec3 vW;\nfloat h2(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }\nfloat vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h2(i), h2(i + vec2(1.0, 0.0)), f.x), mix(h2(i + vec2(0.0, 1.0)), h2(i + vec2(1.0, 1.0)), f.x), f.y); }\n'
-+@@ -3740,8 +3762,9 @@
++@@ -3740,9 +3769,10 @@
 +         cam.position.set(eye.x, 2 * GY_ROAD - eye.y, eye.z); cam.up.copy(up); lookP.y = 2 * GY_ROAD - lookP.y; cam.lookAt(lookP); cam.near = camera.near; cam.far = camera.far; cam.updateMatrixWorld(); cam.projectionMatrix.copy(camera.projectionMatrix); cam.projectionMatrixInverse.copy(camera.projectionMatrixInverse);
 +         tm.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1).multiply(cam.projectionMatrix).multiply(cam.matrixWorldInverse);
 +         pl.setFromNormalAndCoplanarPoint(N, at); pl.applyMatrix4(cam.matrixWorldInverse); clip.set(pl.normal.x, pl.normal.y, pl.normal.z, pl.constant); const P = cam.projectionMatrix.elements; q.x = (Math.sign(clip.x) + P[8]) / P[0]; q.y = (Math.sign(clip.y) + P[9]) / P[5]; q.z = -1.0; q.w = (1.0 + P[10]) / P[14]; clip.multiplyScalar(2.0 / clip.dot(q)); P[2] = clip.x; P[6] = clip.y; P[10] = clip.z + 1.0 - 0.003; P[14] = clip.w;
 ++        const S = MIR.whole ? null : seenPart(renderer, tm, corners, 0.02, 0.13); RMIR.part = S; if (S === 0) return;      // (v34.0: the road's part of its picture; its own shader draws a light out by 0.122 of the height at the most)
 +         MIR.busy = true; m.visible = false; const wv = WET.mesh && WET.mesh.visible; if (WET.mesh) WET.mesh.visible = false; const prevT = renderer.getRenderTarget(), au = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false;
 +-        try { renderer.setRenderTarget(RMIR.rt); renderer.state.buffers.depth.setMask(true); if (renderer.autoClear === false) renderer.clear(); renderer.render(sc, cam); } finally { renderer.setRenderTarget(prevT); renderer.shadowMap.autoUpdate = au; m.visible = true; if (WET.mesh) WET.mesh.visible = wv; MIR.busy = false; const vp = camera.viewport; if (vp !== undefined) renderer.state.viewport(vp); } };
-++        try { renderer.setRenderTarget(RMIR.rt); renderer.state.buffers.depth.setMask(true); if (S) partOn(renderer, RMIR.rt, S); else if (renderer.autoClear === false) renderer.clear(); cam.encSeen = S; placedDraw(renderer, sc, cam); } finally { cam.encSeen = null; RMIR.rt.scissorTest = false; renderer.setRenderTarget(prevT); renderer.shadowMap.autoUpdate = au; m.visible = true; if (WET.mesh) WET.mesh.visible = wv; MIR.busy = false; const vp = camera.viewport; if (vp !== undefined) renderer.state.viewport(vp); } };
-+       m.onBeforeRender = draw; }
++-      m.onBeforeRender = draw; }
+++        try { renderer.setRenderTarget(RMIR.rt); renderer.state.buffers.depth.setMask(true); if (S) partOn(renderer, RMIR.rt, S); else if (renderer.autoClear === false) renderer.clear(); cam.encSeen = S; placedDraw(renderer, sc, cam); } finally { cam.encSeen = null; RMIR.rt.scissorTest = false; renderer.setRenderTarget(prevT); renderer.shadowMap.autoUpdate = au; m.visible = true; if (WET.mesh) WET.mesh.visible = wv; MIR.busy = false; const vp = camera.viewport; if (vp !== undefined) renderer.state.viewport(vp); } return true; };
+++      m.onBeforeRender = () => {}; askFirst(m, (r, sc, cam) => { if (draw(r, sc, cam)) { cityPx(r, r.getRenderTarget()); worldTick(cam, r); } }); }      // (all that the street under the road set for its own eye, put back by the same tick that set it for the picture's)
 +     function roadMirror(on) { RMIR.on = !!on; if (RMIR.mesh) RMIR.mesh.visible = RMIR.on; }
 +     function wetTick(E) {
-+@@ -4308,6 +4331,11 @@
++       const im = WET.mesh; if (!im) return;
++@@ -4184,7 +4214,8 @@
++         + '  gl_FragColor = vec4(b * E + S, 1.0);\n  #include <tonemapping_fragment>\n  #include <colorspace_fragment>\n}' });
++     /* (R76, 22 Dec 2026) his backpack (the one he puts on his rack upstairs) stood on the seat between them: two friends travelling, each at their own window */
++     if (have(WK.bag)) place('cabBag', WK.bag, 0.02, 0.53, 0.90, 0.12, { parent: cabG, h: 0.56, done: (m) => { CAB.bag = m; if (CAB.onBag) CAB.onBag(m); } });
++-    { const g = place('cab', 'w55cab', 0, 0, 0, 0, { parent: cabG, done: (m) => { const mc = cabMat(), ud = m.userData && m.userData.lamps ? m.userData : (m.children[0] && m.children[0].userData.lamps ? m.children[0].userData : null); let d = ud;
+++    { const g = place('cab', 'w55cab', 0, 0, 0, 0, { parent: cabG, done: (m) => { m.traverse(o => { if (o.isMesh) o.encFirst = -1; });      // (v34.0, H-SPEED: drawn after the people in it and before the street: tools/patchthree.mjs, who stands in front is drawn first)
+++      const mc = cabMat(), ud = m.userData && m.userData.lamps ? m.userData : (m.children[0] && m.children[0].userData.lamps ? m.children[0].userData : null); let d = ud;
++         m.traverse(o => { if (!d && o.userData && o.userData.lamps) d = o.userData; });
++         m.traverse(o => { if (!o.isMesh) return; const s = o.material, nm = (s && s.name) || o.name; o.castShadow = o.receiveShadow = false; o.frustumCulled = false;
++           if (nm === 'win') { CAB.win.value = s.map; s.map.colorSpace = THREE.NoColorSpace; s.map.generateMipmaps = false; s.map.minFilter = THREE.LinearFilter; s.map.wrapS = s.map.wrapT = THREE.ClampToEdgeWrapping; s.map.needsUpdate = true; o.visible = false; return; }
++@@ -4308,6 +4339,11 @@
 +     /* what is drawn only from a room and only from the street, put right (said again every drawing and in the chapter's own frame: a warm pass flips what it finds) */
 +     function upRight(up) { if (gUp.visible !== up) gUp.visible = up; if (gDn.visible === up) gDn.visible = !up; for (const o of UPONLY) if (o.visible !== up) o.visible = up; }
 +     for (const L of Object.values(RLPLACE)) for (const p of L) rlLoad(p);      // (the hotel's real light, every place: with the chapter's other files, under the curtain)
@@ -226,7 +263,7 @@ new file mode 100644
 +     function worldTick(cam, r) {
 +       cityTick();
 +       cam.getWorldPosition(_camW); pplShow(cam);
-+@@ -4315,7 +4343,8 @@
++@@ -4315,7 +4351,8 @@
 +       /* (e5c3's build 15: the engine's warm-up shows every hidden thing for one frame and turns each back after it; the place
 +          the lens stands in is never rightly hidden: when it is, every place is put right again) */
 +       const own = at === 'L' ? gL : at === '12' ? g12 : g9;
@@ -236,7 +273,7 @@ new file mode 100644
 +       /* (R125) the street itself under the room the lens is in, back with the street when it is there */
 +       { const up = at === '9' ? UP55[9] : at === '12' ? UP55[12] : null;
 +         if (up !== upW) { upW = up;
-+@@ -4329,7 +4358,7 @@
++@@ -4329,7 +4366,7 @@
 +       /* the streaks are laid from where the PICTURE's lens stands: the wet road's mirror draws the street again from under the road as it is itself drawn, and that
 +          pass, laying them from its own lens down there, left none for whatever of the picture came after it (found 23 Dec 2026: at a man's height they were
 +          there or gone by the order two things happened to be drawn in) */
@@ -260,15 +297,21 @@ new file mode 100644
 +         if (!clip) { console.warn('e5c5 street: ' + takes + ' has no take ' + R.take + ' (it has: ' + clips.map(c => c.name).join(', ') + ')'); return; }
 +         const a = X.mixer.clipAction(clip); a.play(); X.act = a; X.len = clip.duration; const pose = (t) => { a.time = t; X.mixer.update(0); X.dirty = true; g.updateMatrixWorld(true); };
 +diff --git a/masters/v33.0/props/cuts.json b/masters/v33.0/props/cuts.json
-+index 4dc70af..f9655b6 100644
++index 4dc70af..b551c3e 100644
 +--- a/masters/v33.0/props/cuts.json
 ++++ b/masters/v33.0/props/cuts.json
-+@@ -10,8 +10,8 @@
-+  {"key": "w52chair", "file": "assets/w52chair.glb", "shares": [0.25, 0.08], "min": 1000, "gloss": 2},
-+  {"key": "w52napkin", "file": "assets/w52napkin.glb", "shares": [0.12, 0.04], "min": 1000, "gloss": 2},
-+  {"key": "e4phone", "file": "assets/e4phone.glb", "shares": [0.12, 0.04], "min": 1000, "gloss": 2},
++@@ -7,11 +7,11 @@
++  {"key": "w55sofa", "file": "assets/w55sofa.glb", "shares": [0.25, 0.08], "gloss": 2},
++  {"key": "w55chair", "file": "assets/w55chair.glb", "shares": [0.25, 0.06], "gloss": 2},
++  {"key": "w55taxi", "file": "assets/w55taxi.glb", "shares": [0.5, 0.25, 0.12, 0.06], "gloss": 6},
++- {"key": "w52chair", "file": "assets/w52chair.glb", "shares": [0.25, 0.08], "min": 1000, "gloss": 2},
++- {"key": "w52napkin", "file": "assets/w52napkin.glb", "shares": [0.12, 0.04], "min": 1000, "gloss": 2},
++- {"key": "e4phone", "file": "assets/e4phone.glb", "shares": [0.12, 0.04], "min": 1000, "gloss": 2},
 +- {"key": "p55zavh", "file": "assets/p55zavh.glb", "shares": [0.25, 0.1, 0.04], "shape": true, "tall": 1.75, "min": 10000},
 +- {"key": "p55cherylh", "file": "assets/p55cherylh.glb", "shares": [0.25, 0.1, 0.04], "shape": true, "tall": 1.65, "min": 10000},
+++ {"key": "w55bistro", "file": "assets/w55bistro.glb", "shares": [0.25, 0.08], "min": 1000, "gloss": 2},
+++ {"key": "w55napkin", "file": "assets/w55napkin.glb", "shares": [0.12, 0.04], "min": 1000, "gloss": 2},
+++ {"key": "w55handset", "file": "assets/w55handset.glb", "shares": [0.12, 0.04], "min": 1000, "gloss": 2},
 ++ {"key": "p55zavh", "file": "assets/p55zavh.glb", "shares": [0.25, 0.1, 0.04], "of": {"face": [0.25, 0.1]}, "shape": true, "tall": 1.75, "min": 10000},
 ++ {"key": "p55cherylh", "file": "assets/p55cherylh.glb", "shares": [0.25, 0.1, 0.04], "of": {"face": [0.25, 0.1]}, "shape": true, "tall": 1.65, "min": 10000},
 +  {"key": "w55wires", "file": "assets/w55wires.glb", "shares": [0.5, 0.22], "only": ["w55wires_near"], "min": 3000, "gloss": 2},
@@ -456,33 +499,36 @@ new file mode 100644
 +   clearTimeout(letterboxTimer); letterbox = null; letterboxTimer = 0;
 +   if (!OPT.letterbox) return;
 +diff --git a/tools/cutlists.mjs b/tools/cutlists.mjs
-+index 8d0451f..fd978ec 100644
++index 8d0451f..dd5847e 100644
 +--- a/tools/cutlists.mjs
 ++++ b/tools/cutlists.mjs
-+@@ -4,16 +4,17 @@
++@@ -4,16 +4,20 @@
 +    are, and one small file holds every list), and carries how far it strays from the whole model: its shape and its picture together (a picture slid over the surface counts as metres slid).
 +    The chapter lays the lists behind the model's own index and draws, by one draw range, the lightest level whose straying is under a stated part of a pixel from where the lens stands
 +    (b_world.js CUT55): no switch can be seen by its measure, no new buffer layout or state is made, nothing is uploaded on screen. A list is used only on the very mesh it was cut from
 +-   (its vertices, its index count and the index's own sum are checked), so a model remade later simply draws whole until this is run again.
 +-     node tools/cutlists.mjs <spec.json> <out.glb>      spec: [{ "key": "e4sedanfar", "file": "assets/e4sedanfar.glb", "shares": [0.5, 0.25, 0.12, 0.06], "min": 2000, "tall": <metres, a skinned body's>, "gloss": <how many times stricter the picture is> }]
 ++   (its vertices, its index count and the index's own sum are checked), so a model remade later simply draws whole until this is run again: which nobody saw for five builds (24 Dec 2026: the two leads' heads made again in 173 to 175, 144,000
-++   triangles more in every soft-focus frame). So the file keeps the sha1 of every model it was cut from, and build.py STOPS while one of them is another file now.
+++   triangles more in every soft-focus frame). So the file keeps the print of every shape it was cut from (its index's and its points' own stored bytes: a skin's weights, its paint or a take may change and the lists still lie on it), and build.py STOPS while one of them is another shape now.
 ++     node tools/cutlists.mjs <spec.json> <out.glb>      spec: [{ "key": "e4sedanfar", "file": "assets/e4sedanfar.glb", "shares": [0.5, 0.25, 0.12, 0.06], "min": 2000, "tall": <metres, a skinned body's>, "gloss": <how many times stricter the picture is>, "of": { "face": [0.25, 0.1] } (a mesh by name with shares of its own) }]
 +    (GLOSS, found by the first proof, tools/probes/e5c5same.mjs: a car's paint mirrors the street, and a cut that strayed under a third of a pixel still turned its surface by a degree or two, enough to
 +    move the lights in its rear window. So a shining thing asks for its lighter level only that many times farther off; the soft focus's depth has no shine and takes it at once.) */
 +-import fs from 'node:fs'; import { NodeIO, Document } from '@gltf-transform/core'; import { ALL_EXTENSIONS, EXTMeshoptCompression } from '@gltf-transform/extensions';
 ++import fs from 'node:fs'; import crypto from 'node:crypto'; import { NodeIO, Document } from '@gltf-transform/core'; import { ALL_EXTENSIONS, EXTMeshoptCompression } from '@gltf-transform/extensions';
 + import { MeshoptSimplifier as MS, MeshoptEncoder, MeshoptDecoder } from 'meshoptimizer';
+++/* a mesh's own shape as its file keeps it (build.py `_shape` reads it the same way) */
+++const shapeOf = (file) => { const b = fs.readFileSync(file), n = b.readUInt32LE(12), j = JSON.parse(b.subarray(20, 20 + n)), at = (i) => { const v = j.bufferViews[j.accessors[i].bufferView], m = v.extensions?.EXT_meshopt_compression || v, o = 28 + n + (m.byteOffset || 0); return b.subarray(o, o + m.byteLength); };
+++  return (name) => { const q = j.meshes[j.nodes.find(x => x.mesh !== undefined && (x.name || '') === name).mesh].primitives[0]; return crypto.createHash('sha1').update(at(q.indices)).update(at(q.attributes.POSITION)).digest('hex').slice(0, 16); }; };
 + await Promise.all([MS.ready, MeshoptEncoder.ready, MeshoptDecoder.ready]);
 + const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder, 'meshopt.decoder': MeshoptDecoder });
 +-const [SPEC, OUT] = process.argv.slice(2), spec = JSON.parse(fs.readFileSync(SPEC, 'utf8')), D = new Document(), buf = D.createBuffer(), scene = D.createScene('cuts'); let total = 0;
 +-for (const S of spec) { const d = await io.read(S.file), rep = [];
 ++const [SPEC, OUT] = process.argv.slice(2), spec = JSON.parse(fs.readFileSync(SPEC, 'utf8')), D = new Document(), buf = D.createBuffer(), scene = D.createScene('cuts'), made = {}; let total = 0;
-++for (const S of spec) { const d = await io.read(S.file), rep = []; made[S.file] = crypto.createHash('sha1').update(fs.readFileSync(S.file)).digest('hex');
+++for (const S of spec) { const d = await io.read(S.file), rep = [], shape = shapeOf(S.file); made[S.file] = {};
 +   let big = 0, tallIn = 1; if (S.tall) for (const n of d.getRoot().listNodes()) { const m = n.getMesh(); if (!m) continue; for (const q of m.listPrimitives()) { const a = q.getAttribute('POSITION'), c = q.getIndices(); if (!c || c.getCount() <= big) continue; big = c.getCount(); let lo = 1e9, hi = -1e9; const v = [0, 0, 0]; for (let i = 0; i < a.getCount(); i++) { a.getElement(i, v); for (const t of [v[1]]) { if (t < lo) lo = t; if (t > hi) hi = t; } } tallIn = hi - lo; } }
 +   for (const node of d.getRoot().listNodes()) { const me = node.getMesh(); if (!me) continue; const prims = me.listPrimitives(); if (prims.length !== 1) { rep.push(node.getName() + ': ' + prims.length + ' parts, left'); continue; }
 +     const p = prims[0], ia = p.getIndices(), pos = p.getAttribute('POSITION'); if (!ia || p.getMode() !== 4) continue; const I = new Uint32Array(ia.getArray()), T0 = I.length / 3; if (T0 < (S.min || 2000)) continue; if (S.only && !S.only.includes(node.getName())) continue;
-+@@ -24,11 +25,11 @@ for (const S of spec) { const d = await io.read(S.file), rep = [];
++@@ -24,11 +28,11 @@ for (const S of spec) { const d = await io.read(S.file), rep = [];
 +     /* (a list for the depth alone, `shape`: only the shape counts, no picture and no light on it) */
 +     const span = MS.getScale(P, 3), mpu = a2 > 1e-9 ? Math.sqrt(a3 / a2) : 0, WU = S.shape ? 0 : mpu / span, WN = S.shape ? 0 : 0.02; for (let i = 0; i < N; i++) { A[5 * i] = U[2 * i]; A[5 * i + 1] = U[2 * i + 1]; if (nor) { nor.getElement(i, n3); A.set(n3, 5 * i + 2); } }
 +     const toM = S.tall ? S.tall / tallIn : 0; let prev = T0; const line = [];
@@ -492,15 +538,16 @@ new file mode 100644
 +       const e = err * span, q = D.createPrimitive().setIndices(D.createAccessor().setType('SCALAR').setArray(N > 65535 ? new Uint32Array(idx) : new Uint16Array(idx)).setBuffer(buf));
 +       scene.addChild(D.createNode('c' + total).setMesh(D.createMesh('c' + total).addPrimitive(q)).setExtras(Object.assign({ k: S.key, m: node.getName(), e: +e.toPrecision(4), v: N, c: I.length, s: sum, d: S.shape ? 1 : 0, g: S.gloss || 1 }, toM ? { w: +toM.toPrecision(5) } : {})));
 +       line.push(`${n} strays ${toM ? (e * toM * 1000).toFixed(2) + ' mm' : (e * Math.max(...node.getWorldScale()) * 1000).toFixed(1) + ' mm'}`); }
-+     rep.push(`${node.getName()} ${T0}: ${line.join(', ')}`); }
++-    rep.push(`${node.getName()} ${T0}: ${line.join(', ')}`); }
+++    if (line.length) made[S.file][node.getName()] = shape(node.getName()); rep.push(`${node.getName()} ${T0}: ${line.join(', ')}`); }
 +   console.log(S.key + (S.shape ? ' (depth)' : '') + ' · ' + rep.join(' · ')); }
 +-D.createExtension(EXTMeshoptCompression).setRequired(true); fs.writeFileSync(OUT, await io.writeBinary(D)); console.log(`${OUT}: ${(fs.statSync(OUT).size / 1024).toFixed(0)} KB, ${total} triangles in lists`);
 ++scene.setExtras({ made }); D.createExtension(EXTMeshoptCompression).setRequired(true); fs.writeFileSync(OUT, await io.writeBinary(D)); console.log(`${OUT}: ${(fs.statSync(OUT).size / 1024).toFixed(0)} KB, ${total} triangles in lists`);
 +diff --git a/tools/patchthree.mjs b/tools/patchthree.mjs
-+index 4b4bf4f..0a8a300 100644
++index 4b4bf4f..89b9add 100644
 +--- a/tools/patchthree.mjs
 ++++ b/tools/patchthree.mjs
-+@@ -14,8 +14,16 @@
++@@ -14,8 +14,22 @@
 +    before, bit for bit; a material with its own envMap (episode 3's statues and trays) is not touched by this line at
 +    all and keeps its absolute value.
 + 
@@ -512,13 +559,19 @@ new file mode 100644
 ++     Now a material keeps the last few answers beside everything they were made from: the same version, the same counts of lights and shadows, the same target, fog, sky, kind of body, and the same of its own switches and maps; where every one of them is
 ++     the same the answer is the same, and only the wiring to this drawing's own lights is done, as three does it. Anything else goes three's own way. And a see-through thing with two sides, drawn back then front, no longer counts as a new material twice a drawing.
 ++
+++   WHO STANDS IN FRONT IS DRAWN FIRST. three draws the solid things in the order their materials were made: the room before the person in it, for a person lands last. So every point a person covers was first painted as wall, glass and street, and then painted
+++     over: in the finale's close shots 1.5 to 3.4 times over for each point seen, 1.2 where the people are drawn first (counted, tools/gpu/q/overdraw.js). Now a body with bones is drawn before the rest, and a thing may say its own place: `encFirst` on it, lower is
+++     sooner (a body is -2, everything else 0; -3 for a glass that draws a picture of its own, so that picture is made before the frame is begun and not in the middle of it, which a phone's card pays for with the whole frame stored and fetched again). The picture is
+++     the same to the point: solid things hide one another by their depth, never by their turn. Where that does not hold (a solid thing in the same list that takes no depth, keeps none, or adds itself to what is there), that whole drawing keeps three's own order.
+++     A phone or a card that leaves out what stands behind (all but Apple's do it only for what is drawn after) is spared the rest
+++
 +    `npm run build` runs it before esbuild bundles three. It is idempotent (an already-patched file is left as it is),
 +-   and it STOPS THE BUILD if three's line is not there — an upgrade that moves it must have the patch redone, never
 ++   and it STOPS THE BUILD if one of three's lines is not there — an upgrade that moves it must have the patch redone, never
 +    dropped in silence (proven at v24.29 on a copy with the line changed).
 +      node tools/patchthree.mjs [three.module.js]   (default: the one esbuild bundles, beside require.resolve('three')) */
 + import { createRequire } from 'node:module';
-+@@ -23,20 +31,221 @@ import path from 'node:path';
++@@ -23,20 +37,256 @@ import path from 'node:path';
 + import fs from 'node:fs';
 + 
 + const file = process.argv[2] || path.join(path.dirname(createRequire(import.meta.url).resolve('three')), 'three.module.js');
@@ -739,6 +792,41 @@ new file mode 100644
 ++  { what: 'what stands wholly outside the part of a picture that will be looked at is not sent',
 ++    orig: '\t\t\t_frustum.setFromProjectionMatrix( _projScreenMatrix, WebGLCoordinateSystem, camera.reversedDepth );\n',
 ++    ours: '\t\t\t_frustum.setFromProjectionMatrix( camera.encSeen ? seenPartOf( camera.encSeen, _projScreenMatrix ) : _projScreenMatrix, WebGLCoordinateSystem, camera.reversedDepth );      // encounters v34.0 (tools/patchthree.mjs)\n' },
+++  { what: 'who stands in front is drawn first: the list begun',
+++    orig: '\t\trenderItemsIndex = 0;\n\n\t\topaque.length = 0;\n',
+++    ours: '\t\trenderItemsIndex = 0;\n\t\tranked = plain = false;      // encounters v34.0 (tools/patchthree.mjs)\n\n\t\topaque.length = 0;\n' },
+++  { what: 'its place in the list',
+++    orig: '\tconst opaque = [];\n\tconst transmissive = [];\n\tconst transparent = [];\n',
+++    ours: `\tconst opaque = [];
+++\tconst transmissive = [];
+++\tconst transparent = [];
+++
+++\t/* encounters v34.0 (tools/patchthree.mjs): WHO STANDS IN FRONT IS DRAWN FIRST: each solid thing's own place among those of one renderOrder. \`plain\`: something here is painted by its turn and not by its depth, so the whole drawing keeps three's order */
+++\tlet ranked = false, plain = false;
+++
+++\tfunction placeOf( item, object, material ) {
+++
+++\t\titem.first = 0;
+++\t\tif ( object.renderOrder !== 0 ) return;
+++\t\tif ( material.depthTest !== true || material.depthWrite !== true || material.colorWrite !== true || material.blending > 1 || material.stencilWrite === true || material.depthFunc !== 3 ) { plain = true; return; }      // (blending 0, 1: none, the plain one. depthFunc 3: LessEqualDepth)
+++\t\tconst own = object.encFirst;
+++\t\titem.first = own !== undefined ? own : object.isSkinnedMesh === true ? - 2 : 0;
+++\t\tif ( item.first !== 0 ) ranked = true;
+++
+++\t}
+++
+++\tfunction painterFirst( a, b ) {
+++
+++\t\treturn a.groupOrder - b.groupOrder || a.renderOrder - b.renderOrder || a.first - b.first || a.material.id - b.material.id || a.materialVariant - b.materialVariant || a.z - b.z || a.id - b.id;
+++
+++\t}
+++` },
+++  { what: 'each solid thing given it',
+++    orig: '\t\t\topaque.push( renderItem );\n',
+++    ours: '\t\t\tplaceOf( renderItem, object, material );      // encounters v34.0 (tools/patchthree.mjs)\n\t\t\topaque.push( renderItem );\n' },
+++  { what: 'and the list laid by it',
+++    orig: '\t\tif ( opaque.length > 1 ) opaque.sort( customOpaqueSort || painterSortStable );\n',
+++    ours: '\t\tif ( opaque.length > 1 ) opaque.sort( customOpaqueSort || ( ranked === true && plain === false ? painterFirst : painterSortStable ) );      // encounters v34.0 (tools/patchthree.mjs)\n' },
 ++  { what: 'a two-sided see-through thing turned over is not a new material',
 ++    orig: '\t\t\t\tmaterial.side = BackSide;\n\t\t\t\tmaterial.needsUpdate = true;\n\t\t\t\t_this.renderBufferDirect( camera, scene, geometry, material, object, group );\n\n\t\t\t\tmaterial.side = FrontSide;\n\t\t\t\tmaterial.needsUpdate = true;\n',
 ++    ours: '\t\t\t\tmaterial.side = BackSide;\n\t\t\t\tsideTurned( material );      // encounters v34.0 (tools/patchthree.mjs)\n\t\t\t\t_this.renderBufferDirect( camera, scene, geometry, material, object, group );\n\n\t\t\t\tmaterial.side = FrontSide;\n\t\t\t\tsideTurned( material );\n' },
