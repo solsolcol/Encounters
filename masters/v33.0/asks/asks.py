@@ -237,7 +237,7 @@ A = {
  231: [('Say why the visions are black and white', 'live', ''), ('The visions in colour, told from the real corridor by a cold, wrong light', 'live', '')],
  232: [('Say what is still not done', 'live', ''), ('Speed it up, split the work wider', 'doing', '')],
  233: [('No check, picture or model made less for speed', 'rule', '')],
- 234: [('The bag worn properly, its straps over his shoulders and never into his body', 'live', 'build 200')],
+ 234: [('The bag worn properly, its straps over his shoulders and never into his body', 'doing', 'right from behind since build 200; close up from the front one strap still stands off his shoulder: being mended')],
  235: [("Zavier's body in the taxi sits as a real man sits, elbows in, in every shot of the ride", 'live', 'build 198')],
  236: [('More hands on the narrow place: two merging desks at once', 'live', 'two merging desks at work since 20:32'), ('How else it can be faster, by measure', 'doing', '')],
  237: [('His shoulders open and level, standing, walking and sitting, in every take he wears', 'live', 'build 199')],
@@ -246,7 +246,7 @@ A = {
  240: [('The bar written into the plan and its checks', 'live', 'a judge who does not know which is new, phone and desktop; a tie keeps yours'), ('Every change to an older chapter proved clearly better, phone and desktop, nothing broken', 'open', '')],
  241: [('The list of everything in each older chapter, made before it is touched and checked on every build', 'live', 'all 24 lists made; every build is stopped if anything is missing')],
  242: [('Add, improve, refine, upgrade; never delete or remove', 'rule', '')],
- 243: [("The backpack's straps right, before anything else goes out", 'live', 'build 200')],
+ 243: [("The backpack's straps right, before anything else goes out", 'doing', 'live since build 200, not yet right close up from the front: being mended first')],
  244: [("The finale's camera (operator's hand, focus, moves with a reason, film look) in every older chapter", 'open', '')],
  245: [('Every core of both machines at work', 'doing', '')],
 }
