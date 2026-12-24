@@ -1,0 +1,32 @@
+{
+ "id": "24203113-HFARM",
+ "by": "H-FARM",
+ "commit": "ffff4253e5f617dfe9ddb510308199c1da94ad09",
+ "jobs": [
+  {
+   "name": "motion check",
+   "run": "QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "faces on the lines",
+   "run": "node tools/face/lates.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "every chapter",
+   "run": "node runtests.mjs chapter && node tools/namescan.mjs | tail -n 3",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "text",
+   "run": "node runtests.mjs text",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "24203113-HFARM.patch"
+}
