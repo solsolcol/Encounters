@@ -22,7 +22,7 @@ VERSION = "33.0"
 # shown beside the version on the title screen and on ?diag, so the build on a phone can be told at a glance and held
 # against a report. BUMPED WITH EVERY BUILD THAT GOES LIVE, in the commit that makes it; a new chapter's run starts
 # again at 1 with its own version above.
-BUILD = "180"
+BUILD = "181"
 
 d = pathlib.Path(__file__).resolve().parent
 shell = (d / 'shell.html').read_text()
@@ -1194,6 +1194,9 @@ ASSETS = {
     'w55ltc9':      ('assets/w55ltc9.glb', True, False),     # the ninth floor's corridor: every bay's pair of lamps, the downlights, each open door and the lift, each apart (build 176)
     'w55ltc12':     ('assets/w55ltc12.glb', True, False),     # the twelfth floor's corridor, the same
     'w55ltlobby':   ('assets/w55ltlobby.glb', True, False),     # the lobby: its cove, downlights, wall lamps, desk and what comes in through its glass, each apart
+    # e5c5 (props): the light on people where the walls keep their own, and what each place gives back to whatever shines in it (24 Dec 2026, masters/v34.0/light)
+    'w55ltp':       ('assets/w55ltp.glb', True, False),     # the lift's car, room 1203, the porch and the street before it: what falls on a person there from six sides, each lamp group apart, coarse
+    'w55env':       ('assets/w55env.glb', True, False),     # eight places seen all round from their middle, true light, laid by as what a surface of four roughnesses gives back: stone, brass, eyes, lips, hair
     # e5c5 (props): the bridge into Season 2
     'w55season':    ('assets/w55season.webp', True, False),     # the season's twenty-five chapters, a picture and its depth each (bridge/season.py)
     # <<< e5c5 keys: the rows end <<<
@@ -1404,7 +1407,8 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            'w55shopsigns', 'w55neon', 'w55plate', 'w55cab', 'w55tuk', 'w55bus', 'w55grill', 'w55fruit', 'w55wires',
            'w55trash', 'w55mstand', 'w55carup', 'w55suvup', 'w55cuts', 'w55road', 'w55shrine', 'w55busstop',
            'w55bin', 'w55cartup', 'w55motoup', 'w55bistro', 'w55dish', 'w55saucer', 'w55kopi', 'w55napkin',
-           'w55handset', 'w55ltr914', 'w55ltr916', 'w55ltc9', 'w55ltc12', 'w55ltlobby', 'w55season',
+           'w55handset', 'w55ltr914', 'w55ltr916', 'w55ltc9', 'w55ltc12', 'w55ltlobby', 'w55ltp', 'w55env',
+           'w55season',
            # <<< e5c5 keys <<<
            }   # v16.6: episode 3's too — the single-file build carries episode 1 alone (and v24.0: episode 4's)
 HOSTED_ONLY |= E2_ONLY

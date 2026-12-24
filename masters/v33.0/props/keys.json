@@ -288,6 +288,18 @@
   "note": "the lobby: its cove, downlights, wall lamps, desk and what comes in through its glass, each apart"
  },
  {
+  "group": "the light on people where the walls keep their own, and what each place gives back to whatever shines in it (24 Dec 2026, masters/v34.0/light)",
+  "key": "w55ltp",
+  "file": "w55ltp.glb",
+  "note": "the lift's car, room 1203, the porch and the street before it: what falls on a person there from six sides, each lamp group apart, coarse"
+ },
+ {
+  "group": "the light on people where the walls keep their own, and what each place gives back to whatever shines in it (24 Dec 2026, masters/v34.0/light)",
+  "key": "w55env",
+  "file": "w55env.glb",
+  "note": "eight places seen all round from their middle, true light, laid by as what a surface of four roughnesses gives back: stone, brass, eyes, lips, hair"
+ },
+ {
   "group": "the bridge into Season 2",
   "key": "w55season",
   "file": "w55season.webp",
