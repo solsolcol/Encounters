@@ -38,12 +38,31 @@ def git(*a):
     r = sh('git', *a)
     if r.returncode: sys.exit('git ' + ' '.join(a) + ': ' + r.stderr.strip()[:300])
     return r.stdout.strip()
-def api(path, *a, raw=False):
-    for i in range(4):
+def api(path, *a, raw=False, fresh=0):
+    """one question to GitHub. ALL OF US TOGETHER MAY ASK 5,000 AN HOUR (24 Dec 2026, 23:35: thirty programs, each asking after its own run every eight seconds, had used them up, and every one of them stopped). So with `fresh` an answer younger than so many seconds, whoever asked, is taken; a finished run's is kept for good; and a refusal for the limit is waited out, never raised"""
+    import hashlib, fcntl
+    f = pathlib.Path('/tmp/enc-farm/api') / hashlib.sha1(path.encode()).hexdigest()[:24]
+    def kept(): return f.exists() and (time.time() - f.stat().st_mtime < fresh or f.read_bytes()[:1] == b'!')
+    l = None
+    if fresh:
+        f.parent.mkdir(parents=True, exist_ok=True)
+        if kept(): return json.loads(f.read_bytes().lstrip(b'!'))
+        l = open(str(f) + '.lock', 'w'); fcntl.flock(l, fcntl.LOCK_EX)      # (one asks, the others wait for his answer)
+        if kept(): return json.loads(f.read_bytes().lstrip(b'!'))
+    i = t = 0
+    while i < 4:
         r = subprocess.run(['gh', 'api', path if path.startswith('repos') else REPO + '/' + path, *a], capture_output=True, cwd=R)
-        if r.returncode == 0: return r.stdout if raw else json.loads(r.stdout or b'null')
+        if r.returncode == 0:
+            if raw: return r.stdout
+            x = json.loads(r.stdout or b'null')
+            if fresh: g = pathlib.Path(str(f) + f'.{os.getpid()}'); g.write_bytes((b'!' if isinstance(x, dict) and x.get('jobs') and len(x['jobs']) == x.get('total_count') and all(j['status'] == 'completed' for j in x['jobs']) else b'') + r.stdout); g.replace(f)
+            return x
+        if b'rate limit' in r.stderr:
+            if not t: t = time.time(); print('GitHub takes no more questions from us this hour: waiting (nothing is lost, the machines go on)', file=sys.stderr, flush=True)
+            if time.time() - t > 4000: break
+            time.sleep(60); continue
         if b'HTTP 40' in r.stderr or b'HTTP 41' in r.stderr: break
-        time.sleep(4 * (i + 1))
+        i += 1; time.sleep(4 * i)
     raise RuntimeError(r.stderr.decode(errors='replace').strip()[:200])
 def say(*a): print(*a, flush=True)
 
@@ -59,8 +78,8 @@ def opts(A):
 def waiting():
     """every job on GitHub that has not ended: (its run, its name, begun or not, when it was asked, the run's own words)"""
     import concurrent.futures as fu
-    L = [r for r in api('actions/workflows/farm.yml/runs?per_page=100').get('workflow_runs', []) if r['status'] != 'completed']
-    with fu.ThreadPoolExecutor(8) as P: Q = list(P.map(lambda r: jobs_of(r['id']), L))
+    L = [r for r in api('actions/workflows/farm.yml/runs?per_page=100', fresh=60).get('workflow_runs', []) if r['status'] != 'completed']
+    with fu.ThreadPoolExecutor(4) as P: Q = list(P.map(lambda r: jobs_of(r['id'], 120), L))
     return [dict(run=str(r['id']), name=j['name'], on=j['status'] == 'in_progress', t=r['created_at'], since=j.get('started_at'), what=r['head_commit']['message'].splitlines()[0]) for r, J in zip(L, Q) for j in J if j['status'] != 'completed']
 
 # ---- THE LEDGER (MAIN, 24 Dec 2026: "what is ASKED TWICE is done once ... an older ask of the same agent for the same thing, overtaken by a newer patch, is dropped before it begins"): every job asked by anybody on this machine of ours, by what it would try
@@ -136,9 +155,18 @@ def overtaken(jobs, o, KEYS):
     if out: p = R / 'tools/farm/dropped.txt'; Q = [l for l in (p.read_text().split('\n') if p.exists() else []) if l][-80:]; p.write_text('\n'.join(Q + [x for x in out if x not in Q]) + '\n'); say(f'your older ask{"s" if len(out) > 1 else ""} of the same, overtaken by this patch, {"are" if len(out) > 1 else "is"} taken back: {", ".join(out)} (--keep to keep both)')
     return out
 
+def sent(o):
+    """the patch as it goes there: the change, and the files of one's own written as the diffs that make them"""
+    t = pathlib.Path(o['patch']).read_text(encoding='utf-8') if o.get('patch') else ''
+    if t and not t.endswith('\n'): t += '\n'
+    for f in filter(None, str(o.get('with') or '').split(',')):
+        L = pathlib.Path(f).read_text(encoding='utf-8').split('\n'); end = L[-1] == ''; L = L[:-1] if end else L; q = 'farm-with/' + pathlib.Path(f).name
+        t += f'diff --git a/{q} b/{q}\nnew file mode 100644\n--- /dev/null\n+++ b/{q}\n@@ -0,0 +1,{len(L)} @@\n' + ''.join('+' + l + '\n' for l in L) + ('' if end else '\\ No newline at end of file\n')
+    return t
+
 def ask(jobs, o):
     ASK = R / ('tools/farm/card' if place(o, jobs) == 'card2' else 'tools/farm/ask'); on2 = ASK.name == 'card'
-    c = commit_of(o); ptext = (pathlib.Path(o['patch']).read_text(encoding='utf-8') if o.get('patch') else '') + ''.join('\0' + pathlib.Path(f).read_text(encoding='utf-8') for f in filter(None, str(o.get('with') or '').split(','))); KEYS = keys_of(jobs, o, c, ptext)
+    c = commit_of(o); t = sent(o); KEYS = keys_of(jobs, o, c, t)
     twin = None if o.get('twice') else already(KEYS, on2, o)
     if twin: return twin
     id_ = time.strftime('%d%H%M%S', time.gmtime()) + ('-' + re.sub(r'\W', '', o['by'])[:12] if o['by'] else ''); ASK.mkdir(parents=True, exist_ok=True)
@@ -146,12 +174,7 @@ def ask(jobs, o):
     old = [f for f in ASK.iterdir() if f.name != 'README.md' and time.time() - f.stat().st_mtime > 900]; [f.unlink() for f in old]
     over = [] if o.get('keep') else overtaken(jobs, o, KEYS)
     A = {'id': id_, 'by': o['by'], 'commit': c, **({'most': int(o['most'])} if o.get('most') else {}), 'jobs': [dict(name=n, run=r, mins=int(m or o['mins']), want='' if o.get('light') else o.get('want') or 'build browser') for n, r, m in jobs]}; paths = [ASK / (id_ + '.json')]
-    if o.get('patch') or o.get('with'):
-        t = pathlib.Path(o['patch']).read_text(encoding='utf-8') if o.get('patch') else ''
-        if t and not t.endswith('\n'): t += '\n'
-        for f in filter(None, str(o.get('with') or '').split(',')):      # (a new file, written as the diff that makes it)
-            L = pathlib.Path(f).read_text(encoding='utf-8').split('\n'); end = L[-1] == ''; L = L[:-1] if end else L; q = 'farm-with/' + pathlib.Path(f).name
-            t += f'diff --git a/{q} b/{q}\nnew file mode 100644\n--- /dev/null\n+++ b/{q}\n@@ -0,0 +1,{len(L)} @@\n' + ''.join('+' + l + '\n' for l in L) + ('' if end else '\\ No newline at end of file\n')
+    if t:
         if len(t) > 2_000_000: sys.exit('a patch over 2 MB is not sent')
         A['patch'] = id_ + '.patch'; (ASK / A['patch']).write_text(t, encoding='utf-8'); paths.append(ASK / A['patch'])
     paths[0].write_text(json.dumps(A, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
@@ -169,19 +192,19 @@ def run_of(id_):
     if f.exists() and f.read_text().strip(): return a, f.read_text().strip()
     want = {j['name'] for j in a['jobs']}; t = time.time()
     while time.time() - t < 420:
-        for r in api('actions/workflows/farm.yml/runs?per_page=30&event=push').get('workflow_runs', []):
+        for r in api('actions/workflows/farm.yml/runs?per_page=30&event=push', fresh=15).get('workflow_runs', []):
             if r['head_sha'] == a['tip'] and r['status'] != 'completed': t = time.time()      # (it is there, and its plan waits for a machine like everything else)
             if r['head_sha'] == a['tip'] or sh('git', 'merge-base', '--is-ancestor', a['tip'], r['head_sha']).returncode == 0:
-                J = api(f'actions/runs/{r["id"]}/jobs?per_page=100')['jobs']
+                J = api(f'actions/runs/{r["id"]}/jobs?per_page=100&page=1', fresh=20)['jobs']
                 if want & {j['name'] for j in J}: f.write_text(str(r['id'])); return a, str(r['id'])
                 if r['head_sha'] == a['tip'] and r['status'] == 'completed': sys.exit(f'the run of {id_} ended with no machine: its plan read no ask (https://github.com/solsolcol/Encounters/actions/runs/{r["id"]})')
         time.sleep(4)
     sys.exit(f'no run of the farm has begun for {id_} in seven minutes: gh api {REPO}/actions/runs')
 
-def jobs_of(run):
+def jobs_of(run, fresh=20):
     J, p = [], 1
     while True:
-        x = api(f'actions/runs/{run}/jobs?per_page=100&page={p}')['jobs']; J += x
+        x = api(f'actions/runs/{run}/jobs?per_page=100&page={p}', fresh=fresh)['jobs']; J += x
         if len(x) < 100: return [j for j in J if j['name'] != 'plan']
         p += 1
 
@@ -210,7 +233,7 @@ def wait(id_):
             except RuntimeError: continue
             seen.add(j['id']); ok = V['verdict'] == 'ok'; bad += not ok; last = [l for l in V.get('last', '').split('\n') if l.strip()]
             say(f'{"ok " if ok else V["verdict"] + " ·"} {V["secs"]} s ({V["all"]} in all) {j["name"]} · {((last[-1] if last else "") if ok else why(id_, j, V))[:200]}')
-        if len(seen) < n: time.sleep(8)
+        if len(seen) < n: time.sleep(10 if any(j['status'] == 'in_progress' for j in jobs_of(run)) else 40)      # (while all of it only waits for a machine it is looked at less often)
     say(f'{len(seen) - bad} ok, {bad} not, {n - len(seen)} not ended; {round(time.time() - a["t"])} s since it was asked; words in {HOME / id_}'); return 1 if bad or len(seen) < n else 0
 
 def files(id_, name=None):

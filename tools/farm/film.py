@@ -1,5 +1,6 @@
 """film.py · A CHAPTER'S FILMS WITHOUT A CARD, AND BEFORE AND AFTER BESIDE EACH OTHER (MAIN's ask of 24 Dec 2026: "Prove that GitHub's free machines can FILM"). Called by farm.py:
      farm.py film <chapter> [<film>[=<from>-<to>] ...] [--patch <diff>] [--build N] [--vs <build>] [--pages phone,desk] [--every 3] [--pairs 24] [--out <folder>] [--moving] [--by H-X]
+     the same words with --asked <as-it-is ask>,<new ask> (or --asked <new ask> where "as it is" was kept): goes on waiting for a film asked before
    STILLS: the whole page as the player sees it (picture, bars, captions, buttons), every three seconds of the film, at the screen's own full size (780 x 1688, 1280 x 720), by H-BASE's recorder (tools/gpu/recany.mjs) with everything between two stills played UNDRAWN: 0.8 ms a step, where a picture drawn in software takes 1.4 s on a phone's
    shape and 4.4 s on a desktop's, whatever its size. The same picture as the card's: 43.9 dB, 0.990 alike at the same second, not to be told apart by eye. Every film of a chapter, or the ones named, or only some seconds of them.
    WITH A PATCH (or --vs) both are filmed, as it is and as it would be, on the same commit. "As it is" is kept at home and not filmed again while nothing the chapter is made of has changed. In <folder>: new/ and old/ (page/: every still; sheets), pairs/ (old on the left or above, new on the right or below, only where something changed: for whoever
@@ -93,12 +94,14 @@ def main(rest, o, K):
     if o.get('moving'): return moving(key, L, want, S, o, K)
     two = bool(o.get('patch') or o.get('vs')); c = K['commit_of'](o); cb = K['commit_of']({'build': o['vs']}) if o.get('vs') else c; t0 = time.time(); IDS = {}; miss = []; most = 18
     # as it is: from what is kept, or filmed beside the new one
-    if two:
+    if o.get('asked'):      # (a film asked before whose waiting program stopped: gone on with, nothing asked again)
+        q = o['asked'].split(','); IDS = dict(old=q[0], new=q[1]) if len(q) > 1 else dict(new=q[0]); two = two or len(q) > 1; keep = HOME / 'stills' / key / made_of(R, cb, key)
+    elif two:
         keep = HOME / 'stills' / key / made_of(R, cb, key); T = {s: [f'{f}-{s}-{t:05.1f}.jpg' for f, (a, b) in want.items() for t in seconds(L, f, a, b, every)] for s in S}; miss = [s for s in S if not all((keep / 'page' / n).exists() for n in T[s])]
         most = 9 if miss else 18
         if miss: J, w = jobs(key, L, want, miss, every, most, 'as it is, '); say(f'as it is: {len(J)} machines, about {w / 60:.1f} minutes'); IDS['old'] = K['ask'](J, {**{k: v for k, v in o.items() if k not in ('patch', 'build')}, 'commit': cb, 'most': 18})
         else: say(f'as it is: kept from before ({keep.name}), nothing of the chapter has changed since')
-    if two or not o.get('kept'):
+    if not o.get('asked'):
         J, w = jobs(key, L, want, S, every, most, 'new, ' if two else ''); say(f'{"new" if two else "the films"}: {len(J)} machines, about {w / 60:.1f} minutes'); IDS['new'] = K['ask'](J, {**{k: v for k, v in o.items() if k != 'build'}, 'commit': c, 'most': 18})
     bad = 0
     for i in IDS.values(): bad += bool(K['wait'](i)); K['files'](i)

@@ -73,8 +73,20 @@ def job(id_, n):
           V['again'] = 1; print('once more:', j['name']); shutil.copy(o / 'words.txt', o / 'words-first.txt')
         V['secs'] = round(time.time() - t1)
     L = [l for l in (o / 'words.txt').read_text(errors='replace').split('\n') if l.strip()]; V.update(name=j['name'], all=round(time.time() - t0), last='\n'.join(L[-12:])[-1500:]); (o / 'verdict.json').write_text(json.dumps(V)); print(V['verdict'], V['secs'], j['name'])
+    if V['verdict'].startswith('RED'): since_when(id_, j)
     with Lock(F / 'w' / (id_ + '.lock')):
         if not [i for i in a.get('take') or range(1, len(a['jobs']) + 1) if not (F / 'out' / id_ / f'{i:02d}' / 'verdict.json').exists()]: shutil.rmtree(w, ignore_errors=True)
+
+def since_when(id_, j):
+    """MAIN, 24 Dec 2026: "if something is red, and only then, the one harness that is red is asked of the builds before it, to find since when": the nearest build before this one that knows the harness and has not said is asked (a red of its own asks the next)"""
+    m = re.match(r'build-(\d+)$', id_)
+    for d in sorted((F / 'asks').glob('build-*'), key=lambda p: -int(p.name[6:])) if m else []:
+        if int(d.name[6:]) >= int(m[1]): continue
+        a = json.loads((d / 'ask.json').read_text()); i = next((i for i, x in enumerate(a['jobs'], 1) if x['name'] == j['name']), 0)
+        if not i: continue
+        v = F / 'out' / d.name / f'{i:02d}' / 'verdict.json'
+        if v.exists() and not json.loads(v.read_text())['verdict'].startswith('left'): return      # (it has said)
+        v.unlink(missing_ok=True); (JOBS / f'1_{d.name}_{i:02d}').write_text(''); say(f'{j["name"]} is red on {id_[6:]}: asked of {d.name[6:]}, to find since when'); return
 
 def queue(id_, take=None):
     a = json.loads((F / 'asks' / id_ / 'ask.json').read_text()); a['take'] = take or list(range(1, len(a['jobs']) + 1)); (F / 'asks' / id_ / 'ask.json').write_text(json.dumps(a)); JOBS.mkdir(exist_ok=True)
