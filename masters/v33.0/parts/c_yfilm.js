@@ -1532,9 +1532,10 @@
       const post0 = post, visGr = { on: false };
       post = (t) => { if (post0) post0(t);
         const v = t >= T.vis && t < T.back;
-        if (v !== visGr.on && WORLD.gradeOver) { visGr.on = v; WORLD.gradeOver(v ? (day ? GRADES.VISIONDAY : GRADES.VISION) : null, 0); } };
+        /* (HUNT-GONE, 24 Dec 2026: the FIRST vision puts out every lamp but the pair at his door, and since the corridor has its real light, build 176, a lamp that dies takes its ceiling, wall and carpet with it: the door that opens by itself was a black shape on black for a second and a half. While the vision shows, the hall keeps the even light it was directed under) */
+        if (v !== visGr.on && WORLD.gradeOver) { visGr.on = v; if (n === 1 && WORLD.rlHold) WORLD.rlHold(v); WORLD.gradeOver(v ? (day ? GRADES.VISIONDAY : GRADES.VISION) : null, 0); } };
       return stubFilm('glimpse' + n, keys, [[0, was], [T.vis, look], [T.back, was]], onFrame, post, () => { WORLD.mirrorAt('r916', 0); hideF(cast.cheryl); if (hcAt) standAt(HC, hcAt); if (n === 1) { WORLD.lampsAll(9, 1); WORLD.doorOpen(9, 914, 0); } if (n === 2) hideF(cast.clerk);
-        if (visGr.on && WORLD.gradeOver) { visGr.on = false; WORLD.gradeOver(null, 0); } });
+        if (visGr.on && WORLD.gradeOver) { visGr.on = false; if (n === 1 && WORLD.rlHold) WORLD.rlHold(false); WORLD.gradeOver(null, 0); } });
     }
 
     /* ================================================================ F2 · THE MIRROR (the plan's 8; its clock MR55): his look

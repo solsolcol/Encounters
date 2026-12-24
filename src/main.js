@@ -1732,9 +1732,11 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 canvas.addEventListener('webglcontextrestored', () => {
   /* (24 Dec 2026, HUNT-GONE) LOST WITH THE PAGE IN SIGHT there is no copy to lay back (they are taken as the page hides): the context came back and every painted wall, ceiling, carpet and curtain stayed black for good, in any chapter. Told by the
      pictures themselves (more than half of them empty), the run is saved and the page loads again: its Continue lands where he stood */
+  /* never twice in a row: a browser that gives them back empty again within two minutes is left alone; no storage to remember it by, no loading again: it can never loop (HUNT-GONE, proved on build 188) */
+  const once = () => { try { const k = 'mz.ctxReload', t = +sessionStorage.getItem(k) || 0; if (Date.now() - t < 120000) return false; sessionStorage.setItem(k, String(Date.now())); return true; } catch { return false; } };
   if (!CANV.keep) { CANV.lost = false;
     let n = 0, blank = 0; for (const r of CANV.all) { const c = r.deref(); if (!c || c.isConnected || !(c.width > 1 && c.height > 1)) continue; n++; try { const d = c.getContext('2d').getImageData(0, 0, Math.min(16, c.width), Math.min(16, c.height)).data; let z = 0; for (let i = 0; i < d.length; i++) z += d[i]; if (!z) blank++; } catch { /* not to be read */ } }
-    if (OPT.ctxRestore && n > 8 && blank > n / 2) { try { autosave(true); } catch (e) { /* the last save stands */ } location.reload(); }
+    if (OPT.ctxRestore && n > 8 && blank > n / 2 && once()) { try { autosave(true); } catch (e) { /* the last save stands */ } location.reload(); }
     return; }
   canvBack();
   /* (again a moment later, and once more: a browser that gives a 2D canvas back after the WebGL context clears it then) */
@@ -2938,7 +2940,9 @@ uniform vec3 shadowC; uniform vec3 highC;
 uniform sampler2D depthTex; uniform float focusOn; uniform float fDist; uniform float fRange; uniform float fBlur; uniform float cNear; uniform float cFar;
 varying vec2 vUv;
 #include <packing>
-float gh(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+/* the grain, and the turn of the soft focus's gathering: one number a pixel. (24 Dec 2026, evening: two judges saw a faint WOVEN pattern in the darkest parts. The old number was made of the pixel's place times 123.34 and 456.21, so it came back every
+   50 pixels across and every 100 down, 0.66 alike: the same small tile laid over the whole picture. This one, whole numbers stirred by MurmurHash3's own last step, which is in the public domain, never comes back) */
+float gh(vec2 p, float s) { uint h = uint(int(p.x)) * 0x9E3779B1u + uint(int(p.y)) * 0x85EBCA77u + uint(int(s)) * 0xC2B2AE3Du; h ^= h >> 16u; h *= 0x85EBCA6Bu; h ^= h >> 13u; h *= 0xC2B2AE35u; h ^= h >> 16u; return float(h & 0xFFFFFFu) / 16777216.0; }
 /* (R36 of episode 5 chapter 5: "more natural and distance based like a real AAA game") a lens's own blur: the depth at a point, and
    the circle a point at that depth makes on the picture, as a thin lens makes it, by how far its distance is from the focus in
    1/metres (so the room behind softens a little at a step and more at ten, and what is nearer than the focus softens too), less
@@ -2950,9 +2954,9 @@ void main() {
   vec2 c = 0.5 * (box.xy + box.zw), hs = max(vec2(1.0), 0.5 * (box.zw - box.xy));
   vec2 q = (p - c) / hs;
   float r2 = 0.5 * dot(q, q);
-  vec2 uv = p / res;
+  vec2 uv = p / res, lo = (box.xy + 0.5) / res, hi = (box.zw - 0.5) / res;      // (24 Dec 2026: nothing is read from beyond the picture. The colour split takes its red a little further out, and at a film's black bars it read the bar: a green line two pixels high along both)
   vec3 col;
-  if (split > 0.0) { vec2 o = q * (split * r2) / res; col = vec3(textureLod(map, uv + o, 0.0).r, textureLod(map, uv, 0.0).g, textureLod(map, uv - o, 0.0).b); }
+  if (split > 0.0) { vec2 o = q * (split * r2) / res; col = vec3(textureLod(map, clamp(uv + o, lo, hi), 0.0).r, textureLod(map, uv, 0.0).g, textureLod(map, clamp(uv - o, lo, hi), 0.0).b); }
   else col = textureLod(map, uv, 0.0).rgb;
   if (focusOn > 0.5) {
     /* (R36) the circle gathered as a lens's is: twelve points on a golden-angle spiral filling this pixel's own circle, each read
@@ -2962,11 +2966,11 @@ void main() {
        a point behind is, so a blurred thing in front lets what is behind it show through its soft edge, as a lens does */
     float zc = fViewZ(uv), rc = fCoc(zc);
     if (rc > 0.5) {
-      float L = max(0.0, log2(rc / 2.5)), sp = gh(floor(p) * 0.37 + 11.0) * 6.2831853;
+      float L = max(0.0, log2(rc / 2.5)), sp = gh(floor(p), 11.0) * 6.2831853;
       vec3 acc = textureLod(map, uv, L).rgb; float wsum = 1.0;
       for (int i = 0; i < 12; i++) {
         float fi = float(i), rr = rc * sqrt((fi + 0.5) / 12.0), aa = fi * 2.39996323 + sp;
-        vec2 su = uv + vec2(cos(aa), sin(aa)) * rr / res;
+        vec2 su = clamp(uv + vec2(cos(aa), sin(aa)) * rr / res, lo, hi);
         float zs = fViewZ(su);
         float w = zs >= zc - 0.03 ? 1.0 : smoothstep(rr - 1.0, rr + 1.0, fCoc(zs));
         acc += textureLod(map, su, L).rgb * w; wsum += w;
@@ -2991,7 +2995,7 @@ void main() {
   lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
   col = mix(vec3(lum), col, sat);
   col *= 1.0 - vig * smoothstep(0.12, 1.0, r2);
-  col += (gh(floor(p) + seed) - 0.5) * grain * (1.0 - 0.6 * lum);
+  col += (gh(floor(p), seed) - 0.5) * grain * (1.0 - 0.6 * lum);
   gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
 }`;
 const GRADE_DEAD = [0x1801, 0x1802], _grc = new THREE.Color();   // the default framebuffer's DEPTH and STENCIL (gradePass)
