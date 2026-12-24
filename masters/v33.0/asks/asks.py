@@ -229,6 +229,7 @@ A = {
  223: [('The lean browsers on GitHub searched, tested on the card, the fastest used', 'said', 'tested: the leanest ones on GitHub cannot draw a 3D game at all; ours made lean is the fastest')],
  224: [('Everything merged yesterday and today read again by five bug hunters, every fault proved and mended', 'open', '')],
  225: [('The whole way of working made as fast as it can be', 'open', ''), ('Every change of yesterday and today checked, each with its own verdict: nothing skipped', 'open', ''), ('Anything missing, replaced or gone found by comparing the scenes object by object', 'open', '')],
+ 226: [("The whole workflow written into the project's rules, for every future session", 'open', ''), ("Today's research and every lesson indexed and kept in the project", 'open', '')],
 }
 LEFT = [("The bodies moving with their voices, from the same recorded people as the faces", "being made now", 'open'),
         ("Real room light on the people in the taxi, the lift, rooms 1203 and 1205 and the morning; true reflections; a soft shadow on the floor under each of them", "being made now", 'open'),
