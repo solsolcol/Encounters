@@ -1,0 +1,26 @@
+/* The face's own vertex step in place of three.js's shapes: A STUDY, WRITTEN AND READ, NOT YET COMPILED OR DRAWN.
+   Two laws from Apple's own bug list are kept: no use of gl_VertexID in a texture read (WebKit bug 244152: "call to _ureadFromTexture is ambiguous"), and no whole-number sum
+   of one number with a vector (bug 283576, Safari 18.1). */
+precision highp usampler2D;
+#define FX_V 26                       /* half the number of shapes: two shapes to a vector, so 52 shapes take 26 of a phone's 256 */
+#define FX_BL 8                       /* the two blinks: each point takes its own share of them (the lids come down over the eye, c_cast.js lidW) */
+#define FX_BR 9
+in uint aFx;                          /* a point's place in the list (24 bits) and how many entries are its own (8) */
+uniform highp usampler2D uFxT;        /* the list: RG32UI, 1,024 across */
+uniform vec4 uFxW[FX_V];              /* for each shape: how far one step of its places goes now, how far one step of its normals (weight x the shape's own scale) */
+uniform vec2 uLid;                    /* how far each lid is down */
+vec3 fxP, fxN;
+void fxSum(vec3 rest) {
+  fxP = vec3(0.0); fxN = vec3(0.0);
+  int e = int(aFx >> 8u), n = int(aFx & 255u);
+  for (int i = 0; i < n; i++) {
+    int at = e + i; uvec2 d = texelFetch(uFxT, ivec2(at & 1023, at >> 10), 0).rg;
+    int a = int(d.x), b = int(d.y), s = int(d.y >> 24u);
+    vec4 w4 = uFxW[s >> 1]; vec2 w = (s & 1) == 0 ? w4.xy : w4.zw;
+    if (s == FX_BL) w *= lidShare(rest.xy, uLid.x); else if (s == FX_BR) w *= lidShare(rest.xy, uLid.y);
+    fxP += vec3(float((a << 21) >> 21), float((a << 10) >> 21), float(a >> 22) * 2.0) * w.x;      /* 11, 11 and 10 bits, signed */
+    fxN += vec3(float((b << 24) >> 24), float((b << 16) >> 24), float((b << 8) >> 24)) * w.y;     /* 8, 8 and 8 */
+  }
+}
+/* called once, where three.js has <morphnormal_vertex>:   fxSum(position); objectNormal += fxN;
+   and where it has <morphtarget_vertex>:                   transformed += fxP;                      the bones come after both, as ever */

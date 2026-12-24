@@ -1,0 +1,29 @@
+ok   a track is small  1038 letters a second, 337 bytes a second as the server sends it
+ok   a track is true  typical error 0.068 mm of skin, worst 2.4 (jawOpen, the most it moves is 60)
+ok   the same moment is the same face, in any order  4000 moments, 0 differ by a bit or more
+ok   no jump, ever  624200 moments; the fastest of each kind, full strengths a second: brow 12.3/14, lid 17.3/19, eye 4.0/4.2, cheek 8.1/10, nose 5.3/8, jaw 14.0/15, lips 18.6/20, corner 14.9/16
+ok   nothing past its end  0 over 1, 0 under 0
+ok   an eye goes once, eased, and rests  fastest 50.3 degrees a second, 579 moves, 0 within 0.9 s of the one before
+ok   an m is shut whatever is felt  jaw at most 0.01 (afraid), lips parted at most 0.03
+ok   two feelings share a face  smile 0.19, its opposite 0.11
+ok   one script gives way to another with no join  most at the join 1.1102230246251565e-16
+ok   a face with nothing written blinks and rests  shut in 50 of 1,800 frames; nothing else moves
+ok   the first eleven shapes take the same script  none out of range; the most one goes between two frames 0.27
+ok   the lips go with the voice while a film stands still  lips behind the voice by at most 0.00, fastest 13.4 a second, shut in a blink in 11 frames of the six seconds it stood still
+ok   six faces cost next to nothing  132 microseconds a frame for all six here (2.1 GHz, busy); a frame is 16,667
+ALL PASSED
+caught a blink left to chance: the same moment is the same face, in any order; no jump, ever
+caught something remembered from the frame before: the same moment is the same face, in any order; no jump, ever; an eye goes once, eased, and rests
+caught a feeling that comes at once: no jump, ever; an eye goes once, eased, and rests
+caught a layer switched on as a line begins (this piece's own first fault): no jump, ever
+caught two looks on their way at once: no jump, ever; an eye goes once, eased, and rests
+caught lips on the film's clock while the voice goes on: the lips go with the voice while a film stands still
+caught a living clock that stops with the film: the lips go with the voice while a film stands still
+caught two feelings simply added: two feelings share a face
+caught no top: no jump, ever; nothing past its end
+caught the eyes thrown: no jump, ever; an eye goes once, eased, and rests
+caught the eyes never resting: no jump, ever; an eye goes once, eased, and rests
+caught speech with no claim on the lips: an m is shut whatever is felt
+caught a join with nothing handed over: one script gives way to another with no join
+caught a track of too few steps: a track is true
+14 of 14 planted faults caught

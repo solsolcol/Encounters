@@ -1,0 +1,38 @@
+# ch55o11 | Cheryl, to the night clerk, before she leaves the desk
+Feels: polite, clearly; tired, a little.
+On "thank": nods.
+Looks: at the clerk; at her key card from "good".
+After: 1 second.
+Listening: Clerk, polite, a little, from "thank".
+
+# ch55k2 | Cheryl, at his door: the joke runs out while she is still saying it
+Feels: amused, a little.
+On "so": the smile goes.
+Then, from "so": uneasy, clearly.
+Looks: at him; at the wall from "wasn't" (3); at him from "who".
+On "who": lifts her brows.
+After: 2 seconds, goes still.
+Listening: Zavier, concerned, a little, from "who".
+
+# ch55m1 | Cheryl, in her room: she has seen it move and he has not
+Feels: frightened, strongly.
+Hides: some of it.
+On "zavier": breathes in.
+On "mirror": flash.
+Looks: at the mirror.
+After: 2.5 seconds, swallows.
+Listening: Zavier, frightened, a trace, from "mirror".
+
+# zv55v11 | the calm voice through Zavier's mouth, close to the shape in the glass
+Feels: possessed.
+Looks: nowhere.
+After: 3 seconds.
+Listening: Cheryl, terrified, a little, from "ovaro".
+
+# zv55d2 | Zavier, by the lift: he lied to her about the pipes, and says so
+Feels: ashamed, clearly.
+Hides: some of it.
+On "yes": nods.
+Looks: at her; at the floor from "knew"; at her from "sorry".
+After: 2 seconds, swallows.
+Listening: Cheryl, hurt, a little, from "knew".

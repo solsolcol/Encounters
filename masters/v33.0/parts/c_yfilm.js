@@ -1464,7 +1464,7 @@
        mirrorB's floor takes go on (measured on her own posed bones, once) */
     /* (R87, 22 Dec 2026: "when she falls the slow motion needs to look more dramatic and slower with constant movement but at a very low speed") ONE PACE for the whole of it, the
        ring open or not: FSLOW of a second a second from her heel catching until she is held or lands (`ue` how far into the fall the first film left her, where the second goes on) */
-    const FALL55 = { res: null, at: null, off: null, thud: false, ue: 0.8, T: null }, FSLOW = 0.24, LIFTS = 1.5;
+    const FALL55 = { res: null, at: null, off: null, thud: false, ue: 0.8, T: null, now: 0 }, FSLOW = 0.24, LIFTS = 1.5;
     /* (R105, 22 Dec 2026: "Why not have some motion blur when she falls") A LONG EXPOSURE from the moment her heel goes until she is held or down: what moves in the picture is seen
        behind itself for a third of a second (the engine's kit.smear in a film, its hundred-and-sixth seam), so her arms, her hair and the room going by draw soft trails while her face,
        which the lens keeps with, stays the sharpest thing in it; strongest as her heel catches, and gone half a second after it is over */
@@ -1512,7 +1512,7 @@
     }
     function tripMark(P) { const a = slBone(P, 'RightForeArm'), b = slBone(P, 'RightHand'); if (!a || !b) return; P.group.updateWorldMatrix(true, true); a.getWorldPosition(_tmA); b.getWorldPosition(_tmB); TRIPAT.x = _tmA.x + (_tmB.x - _tmA.x) * 0.1; TRIPAT.y = _tmA.y + (_tmB.y - _tmA.y) * 0.1; TRIPAT.z = _tmA.z + (_tmB.z - _tmA.z) * 0.1; }
     function fallAt(u, ry, t) {
-      const P = cast.cheryl; if (!P) return;
+      const P = cast.cheryl; FALL55.now = t; if (!P) return;
       /* (22 Dec 2026, tools/filmcheck, the fall stepped as the game plays it: the ring's answer comes between two frames, and the first frame after it took the whole of that frame's
          time at the fall's full pace where every frame before and after takes a quarter of it: her head went 6 cm in that one frame for 1.5 in the others, a twitch as the ring
          closed, live since build 153) THE ANSWER IS TAKEN FROM THE LAST FRAME DRAWN BEFORE IT (`tl`): the fall goes on from there at its own slow pace */
@@ -1565,13 +1565,22 @@
          her face; his; her heel and the case behind it; and HIS OWN EYES for the fall */
     const E6 = (e, y, n) => [R6.X(e), y, R6.Z(n)];
     /* where his eyes go as he reaches for her: never still, a little lower as she goes, and with her */
-    const fallEye = (T0) => () => { const A = lungeEye(), u = Math.max(0, FT55 - T0), k = smo(c01(u / 0.75)); return [A[0] + 0.10 * k, A[1] - 0.16 * k, A[2] - 0.06 * k]; };
+    const REACH = [0.07, -0.10, -0.04];      // (how far his eyes go with her as she goes; the second film begins where the first leaves them)
+    const fallEye = (T0) => () => { const A = lungeEye(), u = Math.max(0, FT55 - T0), k = smo(c01(u / 0.75)); return [A[0] + REACH[0] * k, A[1] + REACH[1] * k, A[2] + REACH[2] * k]; };
     /* (as she steps back from the glass his eyes go with her, half as far as her head goes and no faster: they rode her living head, and were swung 40 degrees a second by the step) */
     const herBack = () => { const h = herMid(), g = headAt('cheryl', -0.1)(); return [0, 1, 2].map(i => g[i] + (h[i] - g[i]) * 0.45); };
     const herMid = () => { const h = headLive(cast.cheryl, [HER_TRIP.x, 1.4, HER_TRIP.z]), P = cast.cheryl, b = P && slBone(P, 'Hips'); if (!b) return h; b.updateWorldMatrix(true, false); b.getWorldPosition(_hlV); return [h[0] * 0.88 + _hlV.x * 0.12, h[1] * 0.88 + _hlV.y * 0.12, h[2] * 0.88 + _hlV.z * 0.12]; };
     /* her face and the arm he reaches for, both, for as long as it is to be caught; once he has it his eyes go up to her face again */
-    const herFall = () => { const h = herMid(), P = cast.cheryl, b = P && slBone(P, 'RightForeArm'); if (!b) return h; b.updateWorldMatrix(true, false); b.getWorldPosition(_hlV);
-      const k = 0.35 * (FALL55.res === true && FALL55.at !== null ? 1 - smo(c01((FT55 - FALL55.at) / 0.6)) : 1); return [h[0] + (_hlV.x - h[0]) * k, h[1] + (_hlV.y - h[1]) * k, h[2] + (_hlV.z - h[2]) * k]; };
+    /* (tools/filmcheck, 24 Dec 2026: as his hand has her the film goes from a quarter of the world's pace to all of it and her arm is snatched up, and his eyes were snatched with it, 44 degrees a second
+       more from one frame to the next: from the answer on it is where her arm WAS that they leave, that place itself running down over a fifth of a second as the fall does (`v`: how fast it went)) */
+    const ARMWAS = [0, 0, 0], ARMV = { t: null, p: [0, 0, 0], v: [0, 0, 0] };
+    const herFall = () => { const h = herMid(), P = cast.cheryl, held = FALL55.res === true && FALL55.at !== null, b = P && slBone(P, 'RightForeArm'); if (!b) return h;
+      if (!held) { b.updateWorldMatrix(true, false); b.getWorldPosition(_hlV); ARMWAS[0] = _hlV.x; ARMWAS[1] = _hlV.y; ARMWAS[2] = _hlV.z;
+        if (ARMV.t !== FALL55.now) { const d = ARMV.t === null ? 0 : FALL55.now - ARMV.t; for (let i = 0; i < 3; i++) { ARMV.v[i] = d > 1e-4 && d < 0.1 ? (ARMWAS[i] - ARMV.p[i]) / d : 0; ARMV.p[i] = ARMWAS[i]; } ARMV.t = FALL55.now; } }
+      const run = held ? FSLOW * 0.2 * (1 - Math.exp(-Math.max(0, FALL55.now - FALL55.at) / 0.2)) : 0;
+      /* (on the film's own moment, `now`, never on FT55: the eased lens reads this 0.6 s to either side of the frame it draws, and read ahead of the answer his eyes had left her arm by a quarter in the
+         very frame it came) */
+      const k = 0.35 * (held ? 1 - smo(c01((FALL55.now - FALL55.at) / 0.6)) : 1); return [0, 1, 2].map(i => h[i] + (ARMWAS[i] + ARMV.v[i] * run - h[i]) * k); };
     /* (R37 and R76: where he stands beside her at the glass, a full metre from her) */
     const HIM6 = { x: R6.X(4.74), z: R6.Z(1.50) };
     function picMirror(T) {
@@ -1639,7 +1648,7 @@
                   ...SH(T.zv55m4 - 0.15, T.rhythm - 0.05, 'up', E6(5.30, 0.30, 3.18), headAt('zavier', -0.12), [54, 42], E6(5.27, 0.33, 3.10), headAt('zavier', -0.10), [50, 39], {}));   // (from the floor beside her head: nothing of her across it)
       } else {
         const cH = T.ch55m2 + 1.15;
-        keys.push(keyAt(0, 'fall', () => { const A = LEAN(1); return [A[0] + 0.10, A[1] - 0.16, A[2] - 0.06]; }, herMid, { cut: true, fp: 56, fd: 48 }), keyAt(cH - 0.01, 'fall', () => { const A = lungeEye(); return [A[0], A[1] - 0.02, A[2]]; }, herMid, { fp: 52, fd: 43 }),
+        keys.push(keyAt(0, 'fall', () => { const A = LEAN(1); return [A[0] + REACH[0], A[1] + REACH[1], A[2] + REACH[2]]; }, herMid, { cut: true, fp: 56, fd: 48 }), keyAt(cH - 0.01, 'fall', () => { const A = lungeEye(); return [A[0], A[1] - 0.02, A[2]]; }, herMid, { fp: 52, fd: 43 }),
                   ...SH(cH, T.zv55m6 - 0.15, 'two', E6(6.45, 1.18, 3.72), E6(5.42, 1.10, 1.60), [63, 42], E6(6.40, 1.18, 3.64), E6(5.42, 1.11, 1.60), [61, 40], { focus: false }),
                   ...SH(T.zv55m6 - 0.15, T.ch55m6 - 0.15, 'him', E6(6.19, 1.57, 2.16), E6(4.86, 1.50, 1.50), [47, 34], E6(6.12, 1.57, 2.12), E6(4.86, 1.51, 1.50), [44, 32], { p: [null, E6(4.80, 1.49, 1.42), null, E6(4.80, 1.50, 1.42)] }),
                   ...SH(T.ch55m6 - 0.15, T.rhythm - 0.05, 'her', E6(4.72, 1.55, 0.92), herF, [36, 27], E6(4.80, 1.55, 0.97), herF, [32, 24], {}));
