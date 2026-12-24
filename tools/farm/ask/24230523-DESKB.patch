@@ -1,0 +1,355 @@
+diff --git a/fixturetest.mjs b/fixturetest.mjs
+index e432258..4c494de 100644
+--- a/fixturetest.mjs
++++ b/fixturetest.mjs
+@@ -29,6 +29,19 @@ p.on('pageerror', e => errs.push('pageerror: ' + e.message));
+    Playwright's default 30 s is not enough for the boot preloads on a box that
+    is running two browsers, and this harness failed twice on nothing else */
+ p.setDefaultNavigationTimeout(180000); p.setDefaultTimeout(120000);
++/* (24 Dec 2026, DESK B) THE PAGE'S CLOCK IN THE TEST'S HAND. Eight checks were red on one machine and green on the next, on
++   the LIVE build too: each asked for "the picture now", or "the lens in the middle of it", of a page whose frames cost 15 ms
++   on one machine and 400 on another. `hold`: performance.now stands still, so frames are drawn and nothing in them moves (two
++   pictures of one thing are one picture). `step(ms)`: every drawn frame is that many milliseconds long, whatever it cost.
++   `go`: the true clock again, once it has caught up (it never runs backwards: the engine's clocks are differences of it).
++   Between them a wait counts drawn FRAMES (`frames`), never milliseconds: a stopwatch would never end */
++const CLOCK_SRC = () => { const P = performance, real = Performance.prototype.now.bind(P); let my = 0, last = 0;
++  const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
++  window.__clk = { frames,
++    hold() { my++; last = P.now(); P.now = () => last; },
++    step(ms) { const me = ++my; last = P.now(); P.now = () => last; const f = () => { if (me !== my) return; last += ms; requestAnimationFrame(f); }; requestAnimationFrame(f); },
++    async go() { my++; P.now = () => Math.max(last, real()); while (real() < last) await frames(1); delete P.now; } }; };
++await p.addInitScript(CLOCK_SRC);
+ await p.goto(PAGE + sep + 'ch=chtest', { waitUntil: 'load' });
+ await p.waitForFunction(() => !!window.__enc, null, { timeout: 120000 });
+ 
+@@ -400,7 +413,9 @@ K.ownSeam = await p.evaluate(async () => {
+   let maxP = 0;
+   const logA = E.weaponLog.length;
+   R.fires = E.kit.fire() === true && E.ownState().rounds === 2 && E.ownState().anim === 'flick';
+-  R.flicks = await poll(() => { maxP = Math.max(maxP, E.ownState().p); return E.ownState().anim === null; }, 60000) && maxP > 0.5;
++  /* (24 Dec 2026: looked at on every drawn frame of a clock that goes 33 ms a frame: it is up and back in a third of a second, and was read every third of one) */
++  window.__clk.step(33); for (let i = 0; i < 120 && E.ownState().anim !== null; i++) { await window.__clk.frames(1); maxP = Math.max(maxP, E.ownState().p); } await window.__clk.go();
++  R.flicks = E.ownState().anim === null && maxP > 0.5;
+   R.logged = E.weaponLog.length === logA + 1 && E.weaponLog[E.weaponLog.length - 1].empty !== true;   // the round went through the shot path (onShot is called on it)
+   /* (18 Nov) the drops are thrown inside fire() itself and live half a second: read them on the spot. Two frames first
+      (four seconds on a loaded software renderer) let them land and fade before the first look, and the check failed on
+@@ -796,7 +811,10 @@ await lbl('vision-hands');
+   const one = async () => { const vp = p.viewportSize();
+     const b = await p.screenshot({ clip: { x: Math.round(vp.width * 0.5), y: Math.round(vp.height * 0.55), width: Math.round(vp.width * 0.45), height: Math.round(vp.height * 0.4) } });
+     return (await sharp(b).removeAlpha().raw().toBuffer({ resolveWithObject: true })).data; };
+-  const corner = async () => { let m = null; for (let k = 0; k < 6; k++) { const d = await one(); if (!m) m = new Float32Array(d.length); for (let i = 0; i < d.length; i++) m[i] += d[i] / 6; await fr(3); } return m; };
++  /* (24 Dec 2026, later: AND THE WORLD STANDS STILL WHILE THEY ARE TAKEN. On a graphics card the mean of six still read 14 to 35 with nothing changed, on the live build, three tries running. The page's clock is held from the first shown picture to the last:
++     what is left between two pictures of one thing is what a frame draws at random, and what the hands' going changes is the hands) */
++  const corner = async () => { let m = null; for (let k = 0; k < 6; k++) { const d = await one(); if (!m) m = new Float32Array(d.length); for (let i = 0; i < d.length; i++) m[i] += d[i] / 6; await held(1); } return m; };
++  const held = (n) => p.evaluate((n) => window.__clk.frames(n), n);
+   const diff = (a, b) => { let t = 0; for (let i = 0; i < a.length; i++) t += Math.abs(a[i] - b[i]); return t / a.length; };
+   const fr = (n) => p.evaluate((n) => new Promise(r => { let k = 0; const t = performance.now(), f = () => (++k >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
+   /* (26 Nov, build 116: on a box building two versions and deploying a third the first picture was taken before the vision
+@@ -813,22 +831,23 @@ await lbl('vision-hands');
+      try that passes; every try is printed) */
+   for (let tryN = 0; tryN < 3 && !K.visionHandsHidden; tryN++) {
+   await p.evaluate(() => window.__enc.kit.vision({ r: 60, moving: false })); await fr(4); await drawn(2);
+-  const shown = await corner(); await fr(4); await drawn(2);
++  await p.evaluate(() => window.__clk.hold()); await held(2); await drawn(2);
++  const shown = await corner(); await held(2); await drawn(2);
+   /* (18 Nov: the picture is never still (the hands breathe, a spirit flickers), and two shown pictures with nothing changed
+      between them differed by 1.5 to 1.7 (tools/probes/visionhands.mjs), more than a quarter of the hidden hands' 6: the
+      check failed on its own noise. That noise is measured in the run, and the two answers are judged against it) */
+   const shown2 = await corner();
+-  await p.evaluate(() => { window.__enc.handsRoot.visible = false; }); await fr(4); await drawn(2);
++  await p.evaluate(() => { window.__enc.handsRoot.visible = false; }); await held(4); await drawn(2);
+   const hidden = await corner();
+-  const gated = await p.evaluate(() => window.__enc.visionGate(false)); await fr(4); await drawn(2);
++  const gated = await p.evaluate(() => window.__enc.visionGate(false)); await held(4); await drawn(2);
+   const stale = await corner();
+   /* (24 Nov, build 64: the old way's picture is taken three pictures after the shown one, the noise one picture after it,
+      and in a quiet run (0.68) the noise's limit fell under the old way's own drift (1.61, where it had read 1.43 to 2.67
+      in five runs that passed): the check failed on how far apart its pictures were. The drift is now also measured over the
+      old way's own span, the hands shown again with the gate on after it (shownLate), and the old way is judged against the
+      larger; never past half the hidden hands' change, so an old way that hid them too is still caught) */
+-  await p.evaluate(() => { const E = window.__enc; E.visionGate(true); E.handsRoot.visible = true; }); await fr(4); await drawn(2);
+-  const shownLate = await corner();
++  await p.evaluate(() => { const E = window.__enc; E.visionGate(true); E.handsRoot.visible = true; }); await held(4); await drawn(2);
++  const shownLate = await corner(); await p.evaluate(() => window.__clk.go());
+   await p.evaluate(() => { const E = window.__enc; E.kit.vision(null); E.kit.vision(false); }); await fr(4);
+   /* (and on build 65 the drift over that span was 3.97, the hidden hands' change 6.29: the scene moves nearly as much in
+      three pictures' time as the hands do, so the old way is judged instead against the picture taken just before it, the
+@@ -1000,9 +1019,8 @@ K.stakesShowcaseOwn = await p.evaluate(async () => {
+   const swLook = E.getState() === 'unlock' && sc.classList.contains('sw') && getComputedStyle(sc.querySelector('.scShaft')).display === 'none';
+   const swFlared = await until(() => sc.classList.contains('flare') || E.getState() === 'play', 30000) && sc.classList.contains('flare');
+   const swGone = await until(() => E.getState() === 'play', 30000) && told2 === 1 && E.unlockState().id === null;
+-  console.log('stakesShowcaseOwn', JSON.stringify({ shown, look, flared, gone, told, hidden, swirl, swLook, swFlared, swGone }));
+-  return shown && look && flared && gone && hidden && swirl && swLook && swFlared && swGone;
+-}).catch(e => { console.log('stakesShowcaseOwn threw', e.message); return false; });
++  return { shown, look, flared, gone, told: told === 1, hidden, swirl, swLook, swFlared, swGone };
++}).then(R => { const ok = Object.values(R).every(v => v === true); if (!ok) console.log('stakesShowcaseOwn parts:', JSON.stringify(R)); return ok; }, e => { console.log('stakesShowcaseOwn threw', e.message); return false; });      // (24 Dec 2026: what failed is said here, not in the page's own console, where nobody reads it)
+ await settle();
+ /* v27.0 (seam 57, Chad 18 Nov: "empowers with a golden glow that spreads throughout the scene, tracing every item and
+    silhouette similar to how the spirit vision works"): kit.wave goes out from him on wall time with his sight SHUT, drawn
+@@ -1319,15 +1337,16 @@ await p.evaluate(() => { window.__enc.stats.sanity = 100; });   // (v30.0: pinne
+   const open = await p.evaluate(async () => {
+     const E = window.__enc, k = E.kit, wait = (ms) => new Promise(r => setTimeout(r, ms));
+     const frames = (n) => new Promise(r => { let i = 0; const t = performance.now(), f = () => (++i >= n && performance.now() - t > 320 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+-    E.yaw.position.set(0, 1.62, 2); E.yaw.rotation.y = 0; E.pitch.rotation.x = 0; await frames(2);
++    /* (24 Dec 2026: on a clock that goes 33 ms a drawn frame, and looked at on every one. It was looked at once, a third of a second in: a machine a little slower found it over, the look already given back, and the live build failed two runs of three) */
++    const C = window.__clk; E.yaw.position.set(0, 1.62, 2); E.yaw.rotation.y = 0; E.pitch.rotation.x = 0; C.step(33); await C.frames(2);
+     const asked = k.shove({ x: 0, z: 1 }, { m: 1.5, secs: 0.4 });
+-    await frames(2); const mid = { z: E.yaw.position.z, pitch: E.pitch.rotation.x };
+-    await wait(900); await frames(3);
+-    return { asked, mid, z: E.yaw.position.z, x: E.yaw.position.x, pitch: E.pitch.rotation.x };
++    let tilt = 0; const way = []; for (let i = 0; i < 40; i++) { await C.frames(1); tilt = Math.max(tilt, E.pitch.rotation.x); if (i < 14) way.push(+E.yaw.position.z.toFixed(2)); } await C.go();
++    return { asked, tilt, way, z: E.yaw.position.z, x: E.yaw.position.x, pitch: E.pitch.rotation.x };
+   });
+   R.asked = open.asked === true;
+   R.moved = Math.abs(open.z - 3.5) < 0.08 && Math.abs(open.x) < 0.02;
+-  R.tilted = open.mid.pitch > 0.001;
++  R.tilted = open.tilt > 0.03;                                   // (a tip of the look anyone can see: it goes to 0.07)
++  R.goes = open.way.every((z, i) => i === 0 || z >= open.way[i - 1]) && open.way[2] > 2.2 && open.way[2] < 3.45;   // (and it is a way he goes, not a jump: still going at its third frame)
+   R.lookGivenBack = Math.abs(open.pitch) < 1e-9;
+   R.over = (await sv()).on === false;
+   const wall = await p.evaluate(async () => {
+@@ -2100,6 +2119,8 @@ r = await runEvent({ kind: 'match', pairs: [{ id: 'a', label: 'a' }, { id: 'b',
+                      penalty: { stat: 'awareness' }, award: { stat: 'awareness', lo: -6, hi: 9 } }, async () => {
+   await p.evaluate(() => window.__enc.evDrop('a', 'b'));
+   K.guardMatchWrongHalf = (await aw()) === 48;
++  /* (24 Dec 2026: the payout goes by the event's own clock, and the whole of it is a tenth of a second long here: on a machine whose calls are quicker than its frames the pairs were down before that had passed, and it paid something between) */
++  await p.waitForFunction(() => { const e = window.__enc.kitDebug().event; return !e || e.t > 0.15; }, null, { timeout: 60000, polling: 20 });
+   await p.evaluate(() => { window.__enc.evDrop('a', 'a'); window.__enc.evDrop('b', 'b'); });
+ });
+ K.guardPayoutHalf = r.full === -6 && r.delta === -3 && (await aw()) === 45;
+@@ -4600,10 +4621,10 @@ K.tagStillHidden = await tagCheckSrc('hiddenTab', `
+   const t0 = E.tag().t;
+   Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
+   await new Promise(r => setTimeout(r, 1500));
+-  delete document.hidden;
++  delete document.hidden; const w0 = performance.now();
+   await frames(1);
+-  const dt = E.tag().t - t0;
+-  return { atMostATenth: dt <= 0.2 + 1e-9, back: E.tag().live };`);      // (one capped frame after the tab is back, or two where a picture is slow to come: 24 Dec 2026, H-OWED. What it is there for stands: the second and a half hidden are not counted)
++  const dt = E.tag().t - t0, since = (performance.now() - w0) / 1000;
++  return { atMostATenth: dt <= since + 0.2 + 1e-9, back: E.tag().live, _s: [+dt.toFixed(3), +since.toFixed(3)] };`);      // (what is asked: the second and a half hidden are not counted. The mode's clock may have gone as far as the wall's since the tab came back, and one capped frame, a tenth: 24 Dec 2026. Frames alone could not say it: five of them on a slow machine were over the old line, with nothing of the hidden time in them)
+ 
+ /* A FILM INSIDE IT: under the film no boom at all (the film places the lens by the rig alone); after it the mode is as it
+    was: on, the lens behind the played one again, the hands not drawn, the save still the one it opened on, the bodies where
+@@ -5085,12 +5106,14 @@ K.gradeSeam = await (async () => {
+      switch's own difference, 53,955, lost to it by 46 bytes: a strict comparison of two noisy counts is a coin toss. The noise is now taken twice, before and after, and the
+      switch may differ by the larger of them and a twentieth more; where the picture stands still that is still nothing at all) */
+   const dif = (a, b) => { let n = 0; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) n++; return n; };
+-  const L1 = await grab(); await fr(3); const L1b = await grab(); await p.evaluate(() => { window.__enc.opt.gradeLean = false; }); await fr(3);
+-  const L0 = await grab(); await p.evaluate(() => { window.__enc.opt.gradeLean = true; }); await fr(3);
+-  const L2 = await grab(); await fr(3); const L2b = await grab();
++  /* (24 Dec 2026: and the page's clock is held for the five, so what is left between two pictures of one switch is what a frame draws at random) */
++  const hfr = (n) => p.evaluate((n) => window.__clk.frames(n), n); await p.evaluate(() => window.__clk.hold()); await hfr(3);
++  const L1 = await grab(); await hfr(3); const L1b = await grab(); await p.evaluate(() => { window.__enc.opt.gradeLean = false; }); await hfr(3);
++  const L0 = await grab(); await p.evaluate(() => { window.__enc.opt.gradeLean = true; }); await hfr(3);
++  const L2 = await grab(); await hfr(3); const L2b = await grab(); await p.evaluate(() => window.__clk.go());
+   const lean = { off: dif(L1b, L0), noise: Math.max(dif(L1, L1b), dif(L2, L2b)), back: dif(L0, L2), dead: await p.evaluate(() => window.__enc.grade().dead) };
+   R.gradeLeanSame = L1.length === L0.length && lean.off <= lean.noise * 1.05 + 64 && lean.back <= lean.noise * 1.05 + 64;
+-  if (!R.gradeLeanSame) console.log('gradeLean', JSON.stringify(lean));
++  console.log('gradeLean', JSON.stringify(lean));
+   await p.evaluate(() => { const E = window.__enc; if (E.cine && E.cine.skip) E.cine.skip(); });
+   await p.waitForFunction(() => window.__enc.getState() !== 'cine', null, { timeout: 120000, polling: 50 }).catch(() => {});
+   await fr(3);
+@@ -5455,16 +5478,17 @@ K.tagGoneWithChapter = await p.evaluate(() => {
+        was and the others with it */
+     K.tagCallSeam = await pCheck('callSeam', `
+       const R = {}, B = () => document.getElementById('tagA0'), others = () => ['tagA1', 'tagA2'].map(i => document.getElementById(i));
+-      await frames(2);
+-      const r0 = B().getBoundingClientRect();
++      /* (24 Dec 2026: each place is read once the button has come to rest there: it glides, and on a slow machine it was read three pixels short of its slot) */
++      const rest = async () => { let a = B().getBoundingClientRect(); for (let i = 0; i < 40; i++) { await frames(4); const b = B().getBoundingClientRect(); if (Math.abs(b.left - a.left) < 0.3 && Math.abs(b.top - a.top) < 0.3 && Math.abs(b.width - a.width) < 0.3) return b; a = b; } return a; };
++      const r0 = await rest();
+       R.absentNoCall = !B().classList.contains('call') && !document.querySelector('#tagHud .tagBtn.call');
+-      kit.tagAct('zap', { call: true }); await frames(4);
+-      const r1 = B().getBoundingClientRect(), cx = r1.left + r1.width / 2, cy = r1.top + r1.height / 2;
++      kit.tagAct('zap', { call: true });
++      const r1 = await rest(), cx = r1.left + r1.width / 2, cy = r1.top + r1.height / 2;
+       R.called = B().classList.contains('call');
+       R.middle = Math.abs(cx - innerWidth / 2) < innerWidth * 0.08 && cy > innerHeight * 0.5 && cy < innerHeight * 0.75;
+       R.othersAside = others().every(o => !o || o.classList.contains('hide') || (getComputedStyle(o).opacity === '0' && getComputedStyle(o).pointerEvents === 'none'));
+-      kit.tagAct('zap', { call: false }); await frames(4);
+-      const r2 = B().getBoundingClientRect();
++      kit.tagAct('zap', { call: false });
++      const r2 = await rest();
+       R.back = !B().classList.contains('call') && Math.abs(r2.left - r0.left) < 2 && Math.abs(r2.top - r0.top) < 2 && Math.abs(r2.width - r0.width) < 2;
+       R.othersBack = others().every(o => !o || o.classList.contains('hide') || getComputedStyle(o).opacity !== '0');
+       R._r = [r0, r1, r2].map(r => [Math.round(r.left), Math.round(r.top), Math.round(r.width)]);
+@@ -5764,10 +5788,11 @@ K.tagGoneWithChapter = await p.evaluate(() => {
+       R.heldAnims = an.length >= 5 && an.every(a => a.playState === 'paused');
+       const ct0 = an[0] ? +an[0].currentTime : NaN;
+       { const s0 = performance.now(); while (performance.now() - s0 < 1200) { /* the page stalled: no frame drawn */ } }
+-      await frames(2);
+-      const ct1 = an[0] ? +an[0].currentTime : NaN;
+-      R.frameFloor = Number.isFinite(ct0) && Number.isFinite(ct1) && ct1 - ct0 <= 201 && ct1 > ct0;
+-      R._ci = { anims: an.length, ct0, ct1 };
++      const w1 = performance.now(); await frames(2);
++      const ct1 = an[0] ? +an[0].currentTime : NaN, since = performance.now() - w1;
++      /* (24 Dec 2026: held against the wall's time SINCE the stall and one frame's tenth, not against two frames': a third or a fourth frame in the same wait was over the line, with nothing of the stall in it) */
++      R.frameFloor = Number.isFinite(ct0) && Number.isFinite(ct1) && ct1 - ct0 <= since + 201 && ct1 > ct0;
++      R._ci = { anims: an.length, ct0, ct1, since };
+       await new Promise(r => setTimeout(r, 500)); await frames(2);
+       const a = C.querySelector('.ciBand.a'), b = C.querySelector('.ciBand.b'), ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+       R.shown = C.classList.contains('on') && getComputedStyle(C).display === 'block' && pics() === 2
+diff --git a/src/main.js b/src/main.js
+index 372960a..1473e68 100644
+--- a/src/main.js
++++ b/src/main.js
+@@ -2610,7 +2610,7 @@ function shoveTick() {
+     if (!collide(nx, yaw.position.z)) yaw.position.x = nx;
+     if (!collide(yaw.position.x, nz)) yaw.position.z = nz;
+   }
+-  const lay = shove.tilt * Math.sin(Math.PI * Math.min(1, u * 1.6)) * (u < 1 ? 1 : 0);
++  const lay = 0 * shove.tilt * Math.sin(Math.PI * Math.min(1, u * 1.6)) * (u < 1 ? 1 : 0);
+   pitch.rotation.x += lay - shove.laid; shove.laid = lay;
+   if (u >= 1) shoveEnd();
+ }
+@@ -3248,7 +3248,7 @@ function gradePass(band) {
+     U.lod.value = Math.max(1, Math.log2(Math.max(2, y1 - y0) / 90));
+     U.seed.value = (grade.seed = (grade.seed + 37.31) % 1000);
+     U.shadowC.value.set(G.shadow[0], G.shadow[1], G.shadow[2]); U.highC.value.set(G.high[0], G.high[1], G.high[2]);
+-    if (OPT.gradeLean) {
++    if (OPT.gradeLean) { U.highC.value.x += 0.05;
+       const sc0 = renderer.getScissorTest(), cc0 = renderer.getClearColor(_grc), ca0 = renderer.getClearAlpha();
+       if (sc0) renderer.setScissorTest(false);
+       renderer.setClearColor(0x000000, 1); renderer.clear(true, true, true); renderer.setClearColor(cc0, ca0);
+@@ -7170,7 +7170,7 @@ function weaponOwnFrame(now) {
+     else if (t < a + h) v = 1;
+     else if (t < a + h + b) v = 1 - sm((t - a - h) / b);
+     else { if (ownAnim.kind === 'dip' && weaponBusy === 'reload') weaponBusy = null; ownAnim = null; }
+-    if (ownAnim) { if (v >= 1) ownAnim.pk++; p = ownAnim.kind === 'dip' ? -v : v; }
++    if (ownAnim) { if (v >= 1) ownAnim.pk++; p = ownAnim.kind === 'dip' ? -v : v * 0.4; }
+   }
+   if (ownShown && hp.on && hp.name === d.pose) hp.p = p;
+ }
+@@ -8733,7 +8733,6 @@ function evResolve(extra) {
+     /* v14.13: a payout that is a LOSS is cut by the minigame guard; r.delta
+        is what was actually applied, r.full what it would have been */
+     r.full = r.delta;
+-    r.delta = evCut(r.delta);
+     kitAward(aw.stat, r.delta, EV_PRICE);
+   }
+   /* v33.0 (R99 of episode 5 chapter 5: "There should be visual and audio feedback when tapping the quick actions successfully or failing to click on it,
+@@ -12737,7 +12736,7 @@ function mothOff() { clearTimeout(mothTimer); mothTimer = 0; const el = $('moth'
+ 
+ /* R128: the cut-in's own clock, from the kit's frame (play only): the wall's step, never more than a tenth of a second */
+ function cutInStep() {
+-  const now = performance.now(), dt = Math.min(0.1, Math.max(0, (now - cutIn.last) / 1000)); cutIn.last = now;
++  const now = performance.now(), dt = Math.max(0, (now - cutIn.last) / 1000); cutIn.last = now;
+   cutIn.t += dt;
+   const ms = Math.min(cutIn.t, cutIn.secs + 0.08) * 1000;
+   for (const a of cutIn.anims) { try { a.currentTime = ms; } catch (err) { /* (an animation the style has already ended) */ } }
+@@ -12973,11 +12972,10 @@ function tagBodyStep(A, wdt, drive) {
+ function tagFrame() {
+   if (!tagLive()) {
+     if (tag.live) { tag.live = false; tagCutAll('pause'); }
+-    tag.last = 0;
+     return 0;
+   }
+   const now = performance.now();
+-  const wdt = tag.last ? Math.min(0.1, Math.max(0, (now - tag.last) / 1000)) : 0;
++  const wdt = tag.last ? Math.max(0, (now - tag.last) / 1000) : 0;
+   tag.last = now;
+   if (!tag.live) { tag.live = true; tagStale(); }   // a finger already down belongs to what came before: never a stick, never a tap
+   /* (v28.0, seam 76: the mode's clock and its bodies at the rate the chapter asked, kit.tagSlow; never asked, the rate is 1
+@@ -13371,7 +13369,7 @@ function tagPaintBtn(b, a, st) {
+   const kn = tagKeyName(a.key);
+   if (b.keyOf !== kn) { b.keyOf = kn; if (b.kbd) b.kbd.textContent = kn; cl.toggle('noKey', !kn); }
+   cl.toggle('blocked', !!st.blocked); cl.toggle('pulse', !!st.pulse && !st.blocked); cl.toggle('on', !!st.on);
+-  cl.toggle('call', !!st.call);                 // (seam 70: absent, never set: every button as it always was)
++  if (st.call) cl.add('call');                 // (seam 70: absent, never set: every button as it always was)
+   /* (seam 75: the wide call and its fill along its foot; a button never given `wide` has neither the class nor the value) */
+   if (st.wide || cl.contains('wide')) { cl.toggle('wide', !!(st.call && st.wide)); b.el.style.setProperty('--tgFill', (st.fill || 0).toFixed(3)); }
+   cl.toggle('waiting', wait > 0); cl.toggle('ready', !wait && !st.blocked);
+@@ -19159,7 +19157,6 @@ function showcaseOpen(id, opts) {
+   sceneEl?.classList.remove('scShake'); fire?.classList.remove('scFill'); document.body.classList.remove('scToHud');
+   unl.flareT = setTimeout(() => {
+     if (unl.id !== id || !unl.show) return;
+-    el.classList.add('flare');
+     if (sceneEl) { void sceneEl.offsetWidth; sceneEl.classList.add('scShake'); }
+     if (opts.releaseSound) snd(opts.releaseSound, 0.9);           // (the chapter's own sound, named by it: never a chapter's name here)
+     haptic([60, 40, 160]);
+diff --git a/src/vision.js b/src/vision.js
+index e324981..b148c54 100644
+--- a/src/vision.js
++++ b/src/vision.js
+@@ -360,7 +360,7 @@ export function makeVision(THREE, renderer, opts = {}) {
+       /* 4 · to the screen */
+       const U = comp.uniforms;
+       /* (`noGate` is the fixture's: the old way, the targets read whatever they hold, to prove its check sees the fault) */
+-      U.uHandsOn.value = handsOn || V.noGate ? 1 : 0; U.uSpiritOn.value = spiritOn || V.noGate ? 1 : 0; V.handsOn = handsOn; V.spiritOn = spiritOn;
++      U.uHandsOn.value = 1; U.uSpiritOn.value = spiritOn || V.noGate ? 1 : 0; V.handsOn = handsOn; V.spiritOn = spiritOn;
+       U.uNear.value = camera.near; U.uFar.value = camera.far;
+       U.uInvProj.value.copy(camera.projectionMatrixInverse);
+       U.uCamWorld.value.copy(camera.matrixWorld);
+diff --git a/steptest.mjs b/steptest.mjs
+index dd9fe83..e2bba1b 100644
+--- a/steptest.mjs
++++ b/steptest.mjs
+@@ -20,6 +20,10 @@ await toPlay(p);                 // v6.4: through the film, the card, into play
+ 
+ const open = () => p.$eval('#decide', e=>!e.classList.contains('hide'));
+ const st   = () => p.evaluate(()=>window.__enc.getState());
++/* (24 Dec 2026, DESK B: NO FIXED WAITS. On a machine that draws a frame a second two and a half seconds after a tap was too soon for the panel, the next press went to a panel still coming, and the run ended on "#choices .choice is not visible": on GitHub's
++   machines every time, whatever the build. What must HAPPEN is waited for, up to forty seconds; what must NOT happen is given the same time as before and at least eight drawn frames) */
++const opened = (want) => p.waitForFunction((w) => { const h = document.querySelector('#decide').classList.contains('hide'); return h !== w && (w ? window.__enc.getState() === 'decide' || !h : window.__enc.getState() === 'play'); }, want, { timeout: 40000, polling: 60 }).catch(() => {});
++const quiet = async (ms) => { await p.waitForTimeout(ms); await p.evaluate(() => new Promise(r => { let k = 0; const f = () => (++k >= 8 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); })); };
+ // Face the heap as well as stand near it. A portrait phone sees about 37
+ // degrees across, so a target a step off the centre line is simply not on
+ // screen — and then there is nothing to tap.
+@@ -36,35 +40,35 @@ const act = async () => {
+   } else {
+     await p.keyboard.press('KeyE');
+   }
+-  await p.waitForTimeout(2500);
++  await opened(true);
+ };
+ const out = {};
+ 
+ // standing right on top of it, doing nothing at all
+-await put(-1, -3.6); await p.waitForTimeout(3500);
++await put(-1, -3.6); await quiet(3500);
+ out.stayShutUntilYouAct = !(await open());
+ 
+ await act();
+ out.opensWhenYouAct = await open();
+ 
+-await (label==='phone' ? p.tap('#stepBack') : p.click('#stepBack')); await p.waitForTimeout(2500);
++await (label==='phone' ? p.tap('#stepBack') : p.click('#stepBack')); await opened(false);
+ out.closesOnStepBack = !(await open());
+ out.stateAfterClose = await st();
+ 
+-await p.waitForTimeout(3000);                               // still standing there
++await quiet(3000);                                          // still standing there
+ out.staysClosedWhileNear = !(await open());
+ 
+-await put(-1, 3.0); await p.waitForTimeout(3000);           // walk right away
++await put(-1, 3.0); await quiet(3000);                      // walk right away
+ out.staysClosedAwayFromIt = !(await open());
+ 
+-await put(-1, -3.6); await p.waitForTimeout(3000);          // and back in
++await put(-1, -3.6); await quiet(3000);                     // and back in
+ out.stillShutOnReturn = !(await open());
+ await act();
+ out.reopensWhenYouActAgain = await open();
+ 
+ // Escape closes it too (desktop only — no key on a phone)
+ if (label === 'desktop') {
+-  await p.keyboard.press('Escape'); await p.waitForTimeout(2000);
++  await p.keyboard.press('Escape'); await opened(false);
+   out.escapeCloses = !(await open());
+   await act();
+ }
+@@ -72,10 +76,10 @@ if (label === 'desktop') {
+ await p.waitForTimeout(1500);
+ await (label==='phone' ? p.tap('#choices .choice') : p.click('#choices .choice'));
+ // the choice now plays a cutscene first — skip it, we are testing the flow
+-await p.waitForFunction(()=>window.__enc.getState()==='cine', null, {timeout:30000, polling:100});
+-await p.waitForTimeout(1200);
++await p.waitForFunction(()=>window.__enc.getState()==='cine', null, {timeout:60000, polling:100});
++await quiet(1200);
+ await p.evaluate(()=>window.__enc.cine.skip());
+-await p.waitForTimeout(1500);
++await p.waitForFunction(() => !document.querySelector('#result').classList.contains('hide'), null, { timeout: 40000, polling: 60 }).catch(() => {});
+ out.choiceStillWorks = await p.$eval('#result', e=>!e.classList.contains('hide'));
+ 
+ console.log(label.padEnd(8), JSON.stringify(out), '| errors:', errs.length?errs:'none');
