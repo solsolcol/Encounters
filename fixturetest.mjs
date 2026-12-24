@@ -5054,9 +5054,12 @@ K.gradeSeam = await (async () => {
   R.focusInFilm = filmOn && f2.live === true && f2.rt === true && f2.drawn >= fr0 + 2 && hf(S1) < 0.7 * hf(S0);
   /* (seam 108, R109) THE DEPTH PASS'S LIGHTER BODIES: a stage with a depthLod(on) is told on before every depth pass draws and off after it; with it taken away the pass
      draws on and tells nobody */
-  const dl = await p.evaluate(async () => { const E = window.__enc, S = E.stage, c = S.dlodCount; if (!c) return { err: 'the stage has no dlodCount', ch: E.chapter && (E.chapter.key || E.chapter.id), state: E.getState(), keys: Object.keys(S || {}).join(' ').slice(0, 700) }; const a = { n: E.depthLod(), on: c.on, off: c.off, drawn: E.focus().drawn };
-    const keep = S.depthLod; delete S.depthLod; const frs = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
-    await frs(3); const b = { n: E.depthLod(), on: c.on, off: c.off, drawn: E.focus().drawn }; S.depthLod = keep; return { a, b }; })
+  const dl = await p.evaluate(async () => { const E = window.__enc, S = E.stage, own = !S.dlodCount, frs = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+    /* (24 Dec 2026, read at last on build 175's run alone: by here the world is chapter 1's, swapped in on purpose a while above, and it has no counter of the fixture's. The seam is ANY stage's: one that has none is given its own for this step, and gives it back) */
+    const c = S.dlodCount || { on: 0, off: 0 }, n0 = own ? E.depthLod() : 0; if (own) { S.depthLod = (on) => { if (on) c.on++; else c.off++; }; await frs(4); }
+    const a = { n: E.depthLod() - n0, on: c.on, off: c.off, drawn: E.focus().drawn };
+    const keep = S.depthLod; delete S.depthLod;
+    await frs(3); const b = { n: E.depthLod() - n0, on: c.on, off: c.off, drawn: E.focus().drawn }; if (!own) S.depthLod = keep; return { a, b, own }; })
     /* (22 Dec 2026, build 157's run alone: this step came back unread, a bare null, and the two checks failed with nothing to say why; the same block run by itself on the same
        build read 14 passes, 14 told on, 14 off, and 3 more passes with nobody told. What the step threw is kept and printed from now on) */
     .catch((e) => ({ err: String((e && e.message) || e).slice(0, 400) }));
