@@ -81,6 +81,7 @@
     function filmScript(who, T, name, L) {
       let m = SCR55.get(T); if (!m) SCR55.set(T, m = new Map()); const id = who + name, a = m.get(id) || []; if (!a.length) m.set(id, a); const old = a.find(s => s.seq === (L ? L.seq : null)); if (old) return old.q;
       const W = WHO55[who], say = [], hear = []; for (const n in T) { const F = FACES55.lines[n]; if (!F || !F.s || !Number.isFinite(T[n])) continue; if (n.charCodeAt(0) === W.c && W.re.test(n)) say.push({ t: T[n], key: n, score: F.s, track: W.mute.test(n) ? null : trackOf(n) }); else if (F.s.hear && F.s.hear[who]) hear.push({ t: T[n], score: F.s.hear[who] }); }
+      for (const b of FACES55.beats || []) if (b.w === who && b.f === name && Number.isFinite(T[b.at])) say.push({ t: T[b.at] + b.dt, key: null, score: b.s, track: null });
       const M = (MOOD55[name] || {})[who] || ['calm', 0.4], q = FACE.ready({ say, hear, mood: [{ t: -1e4, name: M[0], k: M[1] }], looks: false, look: L ? L.seq.map(([t, at]) => ({ t: t - 0.16, at, now: true })) : [{ t: -1e4, at: 'lens', now: true }], react: (F1.starts || []).map(t => ({ t, name: 'startle', k: who === 'zavier' ? 0.55 : 0.9 })) }, FACE.FEEL); a.push({ seq: L ? L.seq : null, q }); return q;
     }
     function faceFilm(who, T, t, name) {
