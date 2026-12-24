@@ -2276,16 +2276,16 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
    (b_worldu_above.js); the three visions and every phone picture's mends; EYES AS SHAPES, right from the side, ONE set of lashes from open to shut (R162, R165: tools/face/eyeform.py); a face large enough to be read
    is ALWAYS the full one (R167: c_zface.js FACEFAR; the motion check's kind `face`); "Encounters" alone over the chapter's title (R163, R164); the opening's worst moment a third lighter than build 167's
    for a phone, each new thing's pictures at the size they are seen at, proved the same (R157: tools/texfit.mjs, texsame.mjs; e5c5price.mjs LIST=1).
-   Build 169 (23 Dec 2026, R169: the eyes twitching from side to side; BUILT, NOT LIVE YET; snapshot /home/user/e55-s169d): one place lays every eye in every film and in play (c_zface.js eyesGo: it goes once for a
+   Build 169 (23 Dec 2026, R169: the eyes twitching from side to side; never sent by itself, live inside build 171; snapshot /home/user/e55-s169d): one place lays every eye in every film and in play (c_zface.js eyesGo: it goes once for a
    real change of look, eased, then rests; the random darts gone), the glint half as far as the iris; held on every build by the motion check (kind `face`: 95 stretches in four films of build 168, none now).
-   Build 170 (23 Dec 2026, R125, R166 and R69's light; BUILT, NOT LIVE YET, and it carries 169, never sent by itself; snapshot /home/user/e55-s170d, chapter sha1 a5186827249e): THE COMPREHENSIVE DEBUG, every line of the
+   Build 170 (23 Dec 2026, R125, R166 and R69's light; never sent by itself, live inside build 171, and it carries 169; snapshot /home/user/e55-s170d, chapter sha1 a5186827249e): THE COMPREHENSIVE DEBUG, every line of the
    finale and of the engine since 16 Dec read by five forks, each fault proved, mended and read again (docs/V33.0-E5C5-CODEREVIEW.md: who met each one). The worst: the Thevada's voice was SILENT for
    everyone who played from the start (its takes were never decoded; every probe had begun by a Continue, where they are: tools/probes/e5c5whole.mjs plays the whole night in one sitting and
    `__enc.sndAsked` says whether each sound asked for could be heard); a quick moment's "Got it" and "Too late" never once drawn since 152 (R99); Cheryl gone from her room after a vision; the finale
    not loading on a phone without canvas roundRect (every new canvas call is guarded: Safari before 16, Samsung Internet before 18); a desktop stuck after "Step back". THE FACE STANDARD (R166:
    docs/FACE-STANDARD.md; the night clerk's face made by it, nobody excused). THE REAL LIGHT in the two ninth-floor bedrooms (b_world.js RLP, RLPLACE; masters/v33.0/light); the lobby, the corridors and
    1203 looked worse with it and keep theirs. The hundred-and-ninth seam, `introBeds` (an opening's own loops unpacked before it begins: R109's last lead).
-   Build 171 (24 Dec 2026; BUILT AND CHECKED, NOT LIVE YET, and it carries 170 and 169; snapshot /home/user/e55-s171e, chapter sha1 9f5f4d4cb446): the whole night played by real taps and read picture by picture: the ring at her
+   Build 171 (24 Dec 2026, R171; LIVE, deploy 6b2c923da9ba9908b7f6c413, and it carries 170 and 169; snapshot /home/user/e55-s171e, chapter sha1 9f5f4d4cb446): the whole night played by real taps and read picture by picture: the ring at her
    fall on her arm and in the picture on every screen (R87, called done in 153 and not so), her mouth open as she shrieks, a quick moment's mark and words whole on any page and the film look's glow without its red blotches (engine), her
    face above the question on a short page, the answers of a choice solid.
    STILL OWED: his word on the opening's stutter (R109: his phone, or its ?diag), the bridge into Season 2 (whole, switched off, kept in masters/v33.0/bridge-s2 with its video: his yes) and Season 2's taps
