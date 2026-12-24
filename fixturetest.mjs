@@ -5083,11 +5083,11 @@ K.gradeSeam = await (async () => {
   await p.waitForFunction(() => window.__enc.getState() !== 'cine', null, { timeout: 120000, polling: 50 }).catch(() => {});
   await fr(3);
   const f3 = await p.evaluate(() => window.__enc.focus());
-  R.focusGoneWithFilm = f3.on === false && f3.rt === false && f3.live === false;
+  R.focusGoneWithFilm = f3.on === false && f3.live === false;      // (its small picture may stand: since build 190 it is kept between two shots and let go with the look itself: focusFreed below)
   console.log('focusSeam', JSON.stringify({ hf: [hf(S0), hf(S1)].map(v => +v.toFixed(2)), f2, f3 }));
   await p.evaluate(() => { const E = window.__enc, C = window.__CHAPTERS__.chtest; if (window.__gradeHad === undefined) delete C.render; else C.render = window.__gradeHad; E.kitReset(); });
   await fr(3);
-  const g2 = await gs(); await fr(4); const g3 = await gs();
+  const g2 = await gs(); R.focusFreed = await p.evaluate(() => window.__enc.focus().rt === false); await fr(4); const g3 = await gs();
   R.gone = g2.decl === false && g2.tex === false && g3.drawn === g2.drawn && g3.copied === g2.copied;
   if (!R.gone) console.log('gradeSeam gone parts', JSON.stringify({ g2, g3 }));
   const D = await grab();

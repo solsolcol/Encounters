@@ -3086,8 +3086,8 @@ function kitFocus(o, opts = {}) {
 }
 /* (24 Dec 2026, evening, the opening measured as a phone meets it: since a film lets the focus go between two shots and asks for it again at the next, its small picture was thrown away and made again eight times in the opening, 1.3 MB at a time, in the very
    frame a new shot begins. It is kept now until the chapter's look goes (gradeSync), or the page changes its size) */
-function focusOff() { focus.on = false; focus.at = null; focus.k = focus.to = 0; }
-function focusFree() { focusOff(); focus.hide = null; focus.hideN = -1; if (focus.rt) { focus.rt.dispose(); focus.rt = null; } focus.w = focus.h = 0; }
+function focusOff() { focus.on = false; focus.at = null; focus.k = focus.to = 0; focus.hide = null; focus.hideN = -1; }
+function focusFree() { focusOff(); if (focus.rt) { focus.rt.dispose(); focus.rt = null; } focus.w = focus.h = 0; }
 function focusTick() {
   if (!focus.on) return;
   const now = performance.now(), dt = focus.last ? Math.min(0.25, (now - focus.last) / 1000) : 0; focus.last = now;

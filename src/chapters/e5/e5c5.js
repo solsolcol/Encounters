@@ -8641,6 +8641,9 @@
       + '      if (vSkW.w > 0.02) reflectedLight.directSpecular += vSkW.w * uPlEk.z * (0.03 + 0.16 * pow(1.0 - nv, 5.0)) * plso * plGrey(plEnv(r_, 0.34), 0.35) * uPlK.z * on; }\n';
     /* BLACK HAIR IS BLACK (24 Dec 2026, HUNT-GONE: since build 179 the place's own light on a paint that is dark brown made her hair grey-brown at the desk, 4,1,1 of 22 Dec to 42,32,26, an older woman's; his and the clerk's too): the paint darker only where it is dark already and inside the hair's own ball, so skin, cloth and the rest of the picture stay as they are */
     const PLBLACK = 'float hl_ = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)), hh_ = smoothstep(0.10, 0.035, hl_) * smoothstep(uPlH.w, uPlH.w * 0.82, distance(vPlW, uPlH.xyz)); diffuseColor.rgb *= 1.0 - 0.6 * hh_; ';
+    /* THE INSIDE OF A CLOTH THAT COMES OUT IS LIT AS THE CLOTH IS (24 Dec 2026, HUNT-WORLD): the lining of her trouser leg stands 4 mm out through the hem as her ankle bends, and its own shade is the dark of the inside, traced standing: a black tear down the cream hem in the mirror's low shot (34 to 36 s)
+       and in the third vision. A face seen from behind takes the shade of an outside, further than 34 cm from the head's middle (all of it from 44): the hair's own backs stay dark. A shade file traced again over every movement did not mend it: the ankle's bend there is the film's, in none of her takes */
+    const PLBACK = ' if (!gl_FrontFacing) { float q_ = smoothstep(0.34, 0.44, distance(vPlW, uPlH.xyz)); plO = mix(plO, max(plO, 0.85), q_); if (q_ > 0.5) plD = plN; }';
     /* laid in a person's program: `sh` as onBeforeCompile gives it, `U` that person's (plU()). It stands FIRST in the chain, so the film's lights after it may ask plPass */
     function plHook(sh, U, hair, wet) {
       sh.uniforms.uEv = RLU.uEv; sh.uniforms.uPlE = U.e; sh.uniforms.uPlEk = U.ek; sh.uniforms.uPlEb = U.eb;
@@ -8649,7 +8652,7 @@
         .replace('#include <skinnormal_vertex>', '#include <skinnormal_vertex>\n{ vec3 plb = aSky.xyz / 15.0;\n#ifdef USE_SKINNING\nplb = (skinMatrix * vec4(plb, 0.0)).xyz;\n#endif\nvSky = vec4((modelMatrix * vec4(plb, 0.0)).xyz, aSky.w / 31.0); }')
         .replace('#include <project_vertex>', '#include <project_vertex>\nvPlW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + PLGLSL)
-        .replace('#include <emissivemap_fragment>', '{ ' + (hair ? PLBLACK : '') + 'plN = inverseTransformDirection(normal, viewMatrix); plO = clamp(vSky.w, 0.0, 1.0); plD = dot(vSky.xyz, vSky.xyz) > 0.04 ? normalize(vSky.xyz) : plN; ' + (wet ? 'diffuseColor.rgb *= mix(vec3(1.0), uPlLp, clamp(vSkW.w, 0.0, 1.0)); { float rg = diffuseColor.r / max(diffuseColor.g, 1e-3); diffuseColor.r -= diffuseColor.g * max(0.0, rg - uPlRd.x) * uPlRd.y * (1.0 - smoothstep(2.9, 3.5, rg)) * (1.0 - clamp(vSkW.w * 2.0, 0.0, 1.0)); } ' : '') + '{ float cf = uPlM.x * smoothstep(uPlH.w * 0.9, uPlH.w * 1.1, distance(vPlW, uPlH.xyz)); diffuseColor.rgb = sqrt(diffuseColor.rgb * diffuseColor.rgb + cf * cf); } }\n#include <emissivemap_fragment>')
+        .replace('#include <emissivemap_fragment>', '{ ' + (hair ? PLBLACK : '') + 'plN = inverseTransformDirection(normal, viewMatrix); plO = clamp(vSky.w, 0.0, 1.0); plD = dot(vSky.xyz, vSky.xyz) > 0.04 ? normalize(vSky.xyz) : plN;' + PLBACK + ' ' + (wet ? 'diffuseColor.rgb *= mix(vec3(1.0), uPlLp, clamp(vSkW.w, 0.0, 1.0)); { float rg = diffuseColor.r / max(diffuseColor.g, 1e-3); diffuseColor.r -= diffuseColor.g * max(0.0, rg - uPlRd.x) * uPlRd.y * (1.0 - smoothstep(2.9, 3.5, rg)) * (1.0 - clamp(vSkW.w * 2.0, 0.0, 1.0)); } ' : '') + '{ float cf = uPlM.x * smoothstep(uPlH.w * 0.9, uPlH.w * 1.1, distance(vPlW, uPlH.xyz)); diffuseColor.rgb = sqrt(diffuseColor.rgb * diffuseColor.rgb + cf * cf); } }\n#include <emissivemap_fragment>')
         .replace('#include <lights_fragment_begin>', PLBEGIN)
         .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n{ vec3 plS = plShade(diffuseColor.rgb), plq = vec3(0.0); float on = uPlK.x, kp = mix(1.0, uPlK.y, on), nv = saturate(dot(normal, geometryViewDir));\n'
           + '  vec3 plt = mix(vec3(1.0), uPlT, smoothstep(0.30, 0.20, distance(vPlW, uPlH.xyz)));\n'
@@ -12056,11 +12059,13 @@
       P.group.updateWorldMatrix(true, true); seatLift(P, T);
     }
     /* the people by a film's clock: each where the shot puts them, in their rest take at the film's moment */
+    /* (24 Dec 2026, HUNT-WORLD) THE TAKE ASKED FOR, OR THEIR REST WHERE THEIR BODY HAS NOT GOT IT, and said on the console once (noTake), which stops the motion check: standF passed a missing take over without a word and the body stood dead still in whatever it was last laid in */
+    const takeOf = (P, take) => { const R = (P.rest && P.rest.take) || 'Idle_3'; if (!take || !P.ready || !P.acts || P.acts[take]) return take || R; noTake(P, take); return R; };
     function standF(P, x, z, ry, t, take, y = 0) {
       if (!P) return;
       seatLiftOff(P);
       P.hidden = false; put(P, x, z, ry, y); if (P.ready) P.group.visible = true;
-      const T = take || (P.rest && P.rest.take) || 'Idle_3';
+      const T = takeOf(P, take);
       /* (22 Dec 2026, tools/filmcheck: he stands in his rest 1.7 s out of step with her, so the two never breathe as one, and a walk blended its start and its stop with the rest at
          the film's bare clock: every walk of his began and ended with his head 2 cm and his hand 6 cm somewhere else in one frame. What a standing pose adds to the film's clock is
          kept on the person, and his walks blend with the rest at that same moment) */
@@ -12080,7 +12085,7 @@
       seatLiftOff(P);
       const ry = Math.PI / 2 - WORLD.CAB.th, w = WORLD.cabWorld([pl[0], 0, pl[2]]), wx = w.x + Math.sin(ry) * fwd, wz = w.z + Math.cos(ry) * fwd;
       P.hidden = false; put(P, wx, wz, ry, 0); if (P.ready) P.group.visible = true;
-      const T0 = (take && P.acts && P.acts[take]) ? take : ((P.rest && P.rest.take) || 'Idle_3'); if (P.acts && P.acts[T0]) pose(P, T0, t, true);
+      const T0 = takeOf(P, take); if (P.acts && P.acts[T0]) pose(P, T0, t, true);
       if (P.ready && P.head) { P.group.updateWorldMatrix(true, true); P.head.getWorldPosition(_seV);
         const hy = WORLD.cabWorld(pl).y; P.group.position.y += hy - _seV.y; P.group.updateWorldMatrix(true, true); }
       seatLiftAt(P, T0, t);
@@ -12116,7 +12121,7 @@
       if (!P) return; const K = WORLD.CAB, q = K.seats[nm]; P.carried = true; seatLiftOff(P); const w = WORLD.cabWorld(q), ry = Math.PI / 2 - K.th;
       P.hidden = false; put(P, w.x, w.z, ry, w.y); if (q[3]) { P.group.rotation.order = 'YXZ'; P.group.rotation.x = -q[3]; }      // (a seat's fourth number: its sitter tipped back about his own left-to-right line, R155)
       if (nm === 'driver') drvFit(P, K.drvFit);
-      if (P.ready) P.group.visible = true; if (P.acts && P.acts[take]) pose(P, take, t, true);
+      if (P.ready) P.group.visible = true; if (P.acts && P.acts[take]) pose(P, take, t, true); else takeOf(P, take);
       P.group.updateWorldMatrix(true, true); seatLiftAt(P, take, t); if (look) lookNow(P, look, 1, reach, 0); headUp(P, up || 0, up ? [0.012 * Math.sin(t * 0.83 + q[0] * 9), 0.008 * Math.sin(t * 0.97 + q[0] * 5), 0.012 * Math.sin(t * 1.13 + q[0] * 7)] : null);      // (R79: "cheryl head was vibrating in the car": a nod at 1.4 a second stood here for the road's shake)
     }
     /* (R12) THE SEATS' OWN NUMBERS, measured: `cabF` how far along the way she faces her seated take (Sit_Cab) sits in the
@@ -13080,7 +13085,8 @@
           if (t < T.in) { walkA(Z, ZO, zo0, VZ, t, Math.PI, null); walkA(C, HO, ho0, VH, t, Math.PI + 0.35, null); }
           else if (t < T.desk) { walkA(Z, ZI, zi0a, VZ, t, Math.PI, -Math.PI / 2); walkA(C, HI, hi0a, VH, t, Math.PI, -Math.PI / 2); }
           else if (t < T.lift) {
-            standF(Z, DSK.z[0], DSK.z[1], -Math.PI / 2 - 0.16, t, t >= T.zv55o12 - 0.3 && t < T.zv55o12 + 3.2 ? HER : null);
+            /* (24 Dec 2026, HUNT-WORLD: he was asked for HER talking take as he speaks, which his body has not had since her talk became one of her own on 23 Dec: no pose was laid from 48.1 to 51.6 s, so he stood dead still through his line, and on a phone slow enough to skip the one picture before it, in the middle of his last step with a heel 13 cm up) */
+            standF(Z, DSK.z[0], DSK.z[1], -Math.PI / 2 - 0.16, t);
             if (t < hs0) standF(C, DSK.w[0], DSK.w[1], -Math.PI / 2 + 0.05, t); else if (t < T.ch55o14 - 0.05) walkA(C, HSTEP, hs0, VH, t, -Math.PI / 2 + 0.05, -Math.PI / 2 + 0.2);
             else standF(C, DSK.h[0], DSK.h[1], -Math.PI / 2 + 0.2, t, t < T.ch55o11 + 3.0 ? HER : null); }
           else if (t < T.ride) { walkA(Z, ZL, zl0a, VZ, t, null, Math.PI); walkA(C, HL, hl0a, VH, t, null, Math.PI); }

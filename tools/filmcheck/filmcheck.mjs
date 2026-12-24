@@ -22,6 +22,8 @@ const QUICK = !!process.env.QUICK, PAGES = Math.max(1, +process.env.PAGES || 1),
 const BS = await Promise.all(Array.from({ length: BROWSERS }, () => chromium.launch(QUICK ? { executablePath: LAUNCH.executablePath, args: ['--no-sandbox', '--disable-gpu', '--disable-gpu-compositing', '--disable-accelerated-2d-canvas', '--disable-software-rasterizer'] } : LAUNCH))); let errs = 0, tell = true;
 const open1 = async (_, i) => { const ctx = await BS[i % BROWSERS].newContext({ viewport: { width: 960, height: 540 }, deviceScaleFactor: 1 }), p = await ctx.newPage(), first = tell; tell = false;
 p.on('pageerror', e => { errs++; log('PAGEERROR', e.message.slice(0, 200)); });
+/* (24 Dec 2026, HUNT-WORLD) a take asked of a body that has not got it lays no pose at all: the person stands dead still in the last one, which no reading of a snap or a tremble can see. The chapter says so on the console, once a take (c_yfilm.js takeOf); it stops the build */
+p.on('console', m => { const t = m.text(); if (/ has no take /.test(t)) { errs++; log('NO SUCH TAKE', t.slice(0, 160)); } });
 /* (23 Dec 2026) THE CHECK DRAWS NOTHING, SO NOTHING IS SENT TO BE DRAWN: no picture decoded, no texture, shape or draw handed to the graphics, no sound decoded. What is measured
    (the lens, the bones, the skin, the solids) is all in the page's own numbers. A boot that took the memory of a whole game (2.6 GB, killed on a shared machine) and minutes of
    software drawing takes a third of it. FULL=1 opens it as a player's */
