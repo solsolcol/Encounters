@@ -39,7 +39,8 @@
 #   sha256sum -c M.txt
 import hashlib, json, os, re, subprocess, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GENERATED = ['v24.19', 'v24.20', 'v24.22', 'v24.36', 'v25.0', 'v25.2', 'v25.5', 'v26.0', 'v27.0', 'v28.0', 'v29.0', 'v30.0', 'v31.0', 'v32.0', 'v33.0', 'v34.0']
+GENERATED = ['v24.19', 'v24.20', 'v24.22', 'v24.36', 'v25.0', 'v25.2', 'v25.5', 'v26.0', 'v27.0', 'v28.0', 'v29.0', 'v29.1', 'v30.0', 'v31.0', 'v32.0', 'v33.0', 'v34.0']
+# (v29.1, listed file by file 24 Dec 2026, three weeks after it was made: it had never been named here, so its only copy stood on this machine) the first master's Phra Ngan: four reference pictures made here, Meshy's model and remesh, its thumbnails, two icons. No photograph.
 # (v34.0, 24 Dec 2026) the expression engine's heads: how the shared face (ICT-FaceKit, MIT, fetched again by rig/ict/fetch.py, not kept here) lies on each head made here, and its movements on it: numbers, no picture.
 # (v33.0, 18 Dec 2026) episode 5 chapter 5's people and things, all made here: Cheryl, a made-up woman (her reference
 # pictures, Meshy's model, rig and takes, her paint as mended); the night clerk's hotel uniform laid on e4devgm's sheet (a
