@@ -185,6 +185,7 @@ A = {
  179: [('Master Zavier’s brows never joined: only slightly longer, as he asked', 'live', 'build 174: plain skin between the two, at rest and in his deepest frown, each brow ending in its own hairs and still a little longer than it was painted')],
  180: [('The finale’s faces first, before any other chapter: more polished, more expressive, more nuanced', 'now', 'the other chapters’ faces wait; what the finale’s faces still lack is being listed from the pictures themselves and mended, one thing after another')],
  181: [('What of the past four days is not done, missed, dropped or left halfway', 'said', 'every message from 20 December on read again, one by one; what is left is at the foot of this page')],
+ 182: [('No more questions he has to type answers to: a tap, one at a time, and only what nothing else can settle', 'rule', '')],
 }
 LEFT = [("The finale’s faces more polished, more expressive, more nuanced", "being made now: brows that really slant in fear, faces that live while they listen, lines and colour in the skin, every line acted again", 'now'),
         ("Moving faces in the other chapters", "paused at your word until the finale’s are right. Darren nearly ready; Ryan and Auntie Lily have their new heads; Desmond is held up by his glasses; nobody else begun", 'open'),
