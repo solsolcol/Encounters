@@ -189,6 +189,7 @@ A = {
  183: [('Season 2: not yet', 'rule', 'the faces and everything else first; I will not bring it up again until you do')],
  184: [('Zavier’s face more neutral, calm and pensive, not too expressive, still answering in small ways', 'now', '')],
  185: [('Eyes open, never half closed: Cheryl and Zavier', 'now', ''), ('No twitching', 'now', ''), ('Cheryl less dramatic', 'now', ''), ('Zavier: no smirk, no feeling with nothing to answer', 'now', '')],
+ 186: [('Every expression eased: never rigid or stiff', 'now', '')],
 }
 LEFT = [("Moving faces in the other chapters", "paused at your word until the finale’s are right (build 175 is live for you to look at). Darren nearly ready; Ryan and Auntie Lily have their new heads; Desmond is held up by his glasses; nobody else begun", 'open'),
         ("The whole night played right through by real taps, to endings B, C and D", "ending A done; the other three are being played now", 'open'),
