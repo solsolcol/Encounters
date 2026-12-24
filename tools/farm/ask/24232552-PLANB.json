@@ -1,0 +1,45 @@
+{
+ "id": "24232552-PLANB",
+ "by": "PLAN-B",
+ "commit": "ffa68b1bc2e42b9aa462d5f883f5f5c0b874615a",
+ "most": 18,
+ "jobs": [
+  {
+   "name": "e4c5 new, phone 1",
+   "run": "bash farm-with/filmjob.sh e4c5 phone 2 bagtied=29-80#1 collector=0-#1 endB=0-14#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e4c5 new, phone 2",
+   "run": "bash farm-with/filmjob.sh e4c5 phone 2 endA=0-42#1 endD=0-40#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e4c5 new, desk 1",
+   "run": "bash farm-with/filmjob.sh e4c5 desk 2 endA=0-42#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e4c5 new, desk 2",
+   "run": "bash farm-with/filmjob.sh e4c5 desk 2 endD=0-40#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e4c5 new, desk 3",
+   "run": "bash farm-with/filmjob.sh e4c5 desk 2 bagtied=53-80#2 endB=0-14#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e4c5 new, desk 4",
+   "run": "bash farm-with/filmjob.sh e4c5 desk 2 bagtied=29-53#1 collector=0-#1",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "24232552-PLANB.patch"
+}
