@@ -16,7 +16,7 @@ else: say('NO RESULTS CAME'); sys.exit(1)
 say('the results are here', os.path.getsize(f) >> 20, 'MB'); tarfile.open(f).extractall(W, filter='data'); os.remove(f); Q = W + '/res'; fc = open(Q + '/filmcheck.txt').read()
 if 'PASSED:' not in fc.split('\n')[-2] + fc.split('\n')[-3] or not os.path.exists(Q + '/pass.json') or 'NOT PASSED' in fc: say('NOT SENT: the motion check did not pass'); print('\n'.join(l for l in fc.split('\n') if ' NEW ' in l or 'PASSED' in l)); sys.exit(2)
 N = re.search(r'BUILD = "(\d+)"', run('git', '-C', R, 'show', (open(Q + '/commit.txt').read().strip() if os.path.exists(Q + '/commit.txt') else 'HEAD') + ':build.py').stdout)[1];      # (the number the build itself carries: the tree here may have gone on)
- J = json.load(open(R + '/tools/live.json')); live = J.get('snap') or max(glob.glob(HOME + '/e55-s*'), key=os.path.getmtime); snap = next(p for p in (f'{HOME}/e55-s{N}{c}' for c in 'abcdefghij') if not os.path.exists(p))
+J = json.load(open(R + '/tools/live.json')); live = J.get('snap') or max(glob.glob(HOME + '/e55-s*'), key=os.path.getmtime); snap = next(p for p in (f'{HOME}/e55-s{N}{c}' for c in 'abcdefghij') if not os.path.exists(p))
 subprocess.run(['cp', '-al', live, snap], check=True); subprocess.run(['tar', 'xzf', Q + '/over.tgz', '-C', snap, '--unlink-first'], check=True); want = dict(reversed(l.split(None, 1)) for l in open(Q + '/sha1.txt').read().strip().split('\n')); bad = 0
 for r, _, fs in os.walk(snap):
     for n in fs:
