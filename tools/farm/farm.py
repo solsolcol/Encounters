@@ -13,6 +13,7 @@ NO GRAPHICS CARD there: pictures are drawn in software, as here. What needs the 
             --patch <file.diff>           laid on that commit there: a piece not yet in the tree is tried without touching it
             --with <a.mjs,b.json,...>     files of one's own, laid there in farm-with/ (text): node farm-with/a.mjs
             --mins 40                     the hard limit of each command          --light   no build, no assets, no browser (a check that reads the source alone)
+            --want "assets browser"       what is laid out before the command (build: the assets and the build; the default is "build browser")
             --by H-X  --no-wait
 Run it in the background: it pushes the ask at once and says one line a job as it ends:   ok 132 s walk · <its last line>.  Exit 1 if any was not ok.
 All of it is public, as the repository is: nothing private in a command, a patch or what a check prints. Only a push of this branch starts it, and no run ever ends red (a red run would send Chad a mail): the verdict is in the words."""
@@ -54,7 +55,7 @@ def ask(jobs, o):
     c = commit_of(o); id_ = time.strftime('%d%H%M%S', time.gmtime()) + ('-' + re.sub(r'\W', '', o['by'])[:12] if o['by'] else ''); ASK.mkdir(parents=True, exist_ok=True)
     # what has been asked before is taken away with this push (an ask is read once, by the run its own push started)
     old = [f for f in ASK.iterdir() if f.name != 'README.md' and time.time() - f.stat().st_mtime > 900]; [f.unlink() for f in old]
-    A = {'id': id_, 'by': o['by'], 'commit': c, 'jobs': [dict(name=n, run=r, mins=int(m or o['mins']), want='' if o.get('light') else 'build browser') for n, r, m in jobs]}; paths = [ASK / (id_ + '.json')]
+    A = {'id': id_, 'by': o['by'], 'commit': c, 'jobs': [dict(name=n, run=r, mins=int(m or o['mins']), want='' if o.get('light') else o.get('want') or 'build browser') for n, r, m in jobs]}; paths = [ASK / (id_ + '.json')]
     if o.get('patch') or o.get('with'):
         t = pathlib.Path(o['patch']).read_text(encoding='utf-8') if o.get('patch') else ''
         if t and not t.endswith('\n'): t += '\n'
