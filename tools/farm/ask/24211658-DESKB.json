@@ -1,7 +1,7 @@
 {
- "id": "24210151-HLENSBC",
- "by": "H-LENS-BC",
- "commit": "8e3f8cf88a12258ce3f8454befe8cee23a1bc614",
+ "id": "24211658-DESKB",
+ "by": "DESK-B",
+ "commit": "0089365b6db0c49d842ad3c906f9e9010af3aa91",
  "jobs": [
   {
    "name": "motion check",
@@ -28,5 +28,5 @@
    "want": "build browser"
   }
  ],
- "patch": "24210151-HLENSBC.patch"
+ "patch": "24211658-DESKB.patch"
 }
