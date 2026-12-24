@@ -9,6 +9,6 @@ ed(V+'pt/y_zbridge.js','const BRIDGE55 = false;','const BRIDGE55 = true;'); a='.
 EOP
 cp $B/parts/y_zbridge.js $B/tree/masters/v33.0/parts/; cd $B/tree && ENC_PARTS=$V/pt python3 -I masters/v33.0/assemble.py --out $1 > /dev/null 2>&1; rm -rf $V/pt; python3 - "$1" <<'EOP'
 import sys
-p=sys.argv[1]; s=open(p,encoding='utf-8').read(); a="FILMSAPI.end = wrap(FILMSAPI.end, 'end'); }"; assert s.count(a)==1; open(p,'w',encoding='utf-8').write(s.replace(a,a+"\n      window.__br = () => (typeof BRG !== 'undefined' ? BRG.made : null);\n"))
+p=sys.argv[1]; s=open(p,encoding='utf-8').read(); a=next(q for q in ('/* FILMS-DOOR */',"FILMSAPI.end = wrap(FILMSAPI.end, 'end'); }") if s.count(q)==1); open(p,'w',encoding='utf-8').write(s.replace(a,a+"\n      window.__br = () => (typeof BRG !== 'undefined' ? BRG.made : null);\n"))
 EOP
 node --check $1 && echo "made $(basename $1)"

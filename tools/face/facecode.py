@@ -5,7 +5,9 @@ def row(what, ok, got): rows.append(bool(ok)); print('%s %s: %s' % ('  ok ' if o
 # (R170, 24 Dec 2026) a chapter whose faces are the expression engine's (src/faces, handed over as ctx.faces) holds only its own half: how a face is laid on its bodies, where the eyes go. The blink and the voice's lips are the engine's,
 # read there, held to the same limits
 ENG = 'ctx.faces' in bare; EJ = re.sub(r'/\*.*?\*/', '', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../src/faces/mix.mjs'), encoding='utf-8').read(), flags=re.S) if ENG else ''
-need = ['eyesGo', 'faceWrite', 'faceDo', 'faceFull', 'facePlace', 'lidHook', 'lashHook', 'mouthHook'] if ENG else ['blinkAt', 'lipsAt', 'eyesGo', 'faceLay', 'faceFull', 'facePlace', 'lidHook', 'lashHook', 'mouthHook']
+SHARED = ENG and 'FACE.cast(' in bare      # (since the finale moved onto it, a chapter hands its people to the engine's own cast module and holds almost nothing: what it held is read there)
+if SHARED: bare += '\n' + '\n'.join(re.sub(r'/\*.*?\*/', '', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../src/faces', f_), encoding='utf-8').read(), flags=re.S) for f_ in ('cast.mjs', 'lids.mjs'))
+need = ['eyesGo', 'write', 'drive', 'full', 'lidHook', 'lashHook'] if SHARED else ['eyesGo', 'faceWrite', 'faceDo', 'faceFull', 'facePlace', 'lidHook', 'lashHook', 'mouthHook'] if ENG else ['blinkAt', 'lipsAt', 'eyesGo', 'faceLay', 'faceFull', 'facePlace', 'lidHook', 'lashHook', 'mouthHook']
 miss = [n for n in need if not re.search(r'(function %s\(|%s\s*=\s*(\(|function|[a-z]+\s*=>))' % (n, n), bare)]; row('the shared pieces are there', not miss, 'all %d' % len(need) if not miss else 'missing ' + ', '.join(miss))
 class G_(list):
     def group(s, k): return s[k - 1]

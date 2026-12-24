@@ -10516,50 +10516,8 @@
        side: a round patch lifted about each eye (two glowing rounds on the cheeks, the dark over them left); a light of its own on the skin that faces down (a pale smear
        between his brows); each pixel of the band lifted to the skin's own tone (every pore and line lifted with it: a flat ashen band with an edge, a mask)) */
     const faceU = () => ({ p: { value: new THREE.Vector3(0, -999, 0) }, c: { value: new THREE.Color(0, 0, 0) }, e: { value: [new THREE.Vector3(0, -999, 0), new THREE.Vector3(0, -999, 0)] }, k: { value: 0 }, d: { value: new THREE.Vector3(0, 0, 1) },
-      lp: { value: null }, ld: { value: null }, lr: { value: new THREE.Vector4(0, 0, -9, -9) }, ll: { value: new THREE.Vector4(0.8163, 0.8265, 0.838, 0.0791) }, b: { value: 0 } });      // (the lids as paint: lidHook below)
-    /* THE LIDS ARE PAINT ON THE FACE'S OWN SKIN (22 Dec 2026, R128 to R135; how it is done where an eye is paint, and where that comes from: docs/research/V33.0-EYELIDS.md; the two
-       sheets and every number here: tools/face/lidatlas.py, whose `composite` is this shader line for line). Nothing is laid over the face and no skin is pulled: the face's own
-       material (`face` in a file made by tools/face) paints the closed lid onto itself, down to the lid's edge for the blink it is told (`b`).
-       A place on the skin finds itself in the sheets by where it is, straight on, in the face's own unposed frame AFTER its shapes are laid (`transformed`: so a lid stays where
-       it is while the painted eye slides under it for a look aside); `lr` is that frame's line into the sheets, read once from the file (lidLine). All five reads are made
-       before any choice is, so no read stands in a branch, and none within half a point of a sheet's edge: a sheet repeats, and the
-       first row read with the last gave a place at the top of his brow the lid's own numbers, a row of white dots across it whenever the eye was not open (R165, seen in the game from the side). The shade painted on his open lid's skin comes down with the lid's edge (R165): taken off where the sheet has it, laid on over the
-       edge where it now is, narrower and fainter as the eye shuts; with none painted, both are 1. What it covers takes none of the eye's spark (fcLidK) */
-    const LIDGLSL = '{ vec2 qL = vLdO * uLdR.xy + uLdR.zw; vec2 qc = clamp(qL, vec2(0.002, 0.004), vec2(0.998, 0.996)); float inL = step(0.0, qL.x) * step(qL.x, 1.0) * step(0.0, qL.y) * step(qL.y, 1.0) * step(0.004, uLdB); vec4 ptL = texture2D(uLdP, vec2(qc.x, qc.y * uLdL.x)); vec4 dtL = texture2D(uLdD, qc); vec3 tsL = texture2D(uLdP, vec2(qc.x, uLdL.y)).rgb; float vL = dtL.r * 4.0 - 1.0; float hL = dtL.g * 0.016; float wxL = smoothstep(0.02, 0.12, dtL.b) * smoothstep(0.02, 0.12, 1.0 - dtL.b); float dL = (vL - uLdB) * hL; float nrL = smoothstep(0.0, 0.25, vL + 1.0); vec3 s0L = texture2D(uLdP, vec2(qc.x, uLdL.z + clamp(max(-vL, 0.0) * hL / 0.008, 0.0, 1.0) * uLdL.w)).rgb; vec3 s1L = texture2D(uLdP, vec2(qc.x, uLdL.z + clamp(-dL * (1.0 + uLdB) / 0.008, 0.0, 1.0) * uLdL.w)).rgb; s0L = mix(vec3(1.0), s0L, nrL); s1L = pow(mix(vec3(1.0), s1L, nrL), vec3(1.0 - 0.45 * uLdB)); float tL = smoothstep(0.08, 0.70, uLdB); float eL = 0.00014 / max(hL, 0.0006); float revL = 1.0 - smoothstep(uLdB - eL, uLdB + eL, vL); float upL = smoothstep(-0.03, 0.03, -vL); float wcL = smoothstep(0.0, 0.04, dtL.b) * smoothstep(0.0, 0.04, 1.0 - dtL.b); float kUL = ptL.a * mix(smoothstep(0.62, 1.0, uLdB), mix(tL, smoothstep(0.02, 0.30, uLdB), smoothstep(-0.30, -0.02, vL)), wcL); float kDL = ptL.a * revL * mix(wcL, 1.0, smoothstep(0.80, 1.0, uLdB)); vec3 ovL = mix(diffuseColor.rgb / max(s0L, vec3(0.01)), ptL.rgb, kUL) * s1L; vec3 ldL = mix(diffuseColor.rgb, mix(tsL, ptL.rgb, tL) * s1L, kDL); diffuseColor.rgb = mix(diffuseColor.rgb, mix(ldL, ovL, upL), inL); diffuseColor.rgb *= 1.0 - (0.20 * wcL * exp(-max(dL, 0.0) / 0.0009) + 0.38 * wxL * exp(-(dL * dL) / 2.5e-7)) * step(0.0, dL) * step(vL, 1.0) * (1.0 - smoothstep(0.75, 1.0, uLdB)) * smoothstep(0.0, 0.06, uLdB) * ptL.a * inL; fcLidK = mix(kDL, kUL, upL) * inL; }';
-    /* A LID THAT COMES DOWN OVER THE EYE (23 Dec 2026, R165). The blink shape brings the whole eye forward to the shut lid's surface, all at once: half shut, eye and lid stood together half way,
-       with the open lid's edge a notch over them. So each point takes its own share of it: the shut lid's height once the lid's edge has passed it (`v` of the lids' numbers: how far down the
-       eye a place lies), the eye's own until then, over a rounded edge a millimetre deep; what lies over the open edge goes with the edge; at the corners, where the lid travels no more than
-       a few millimetres and lies close on the eye, all of it comes together and late (coming early it stood there in teeth, pale at both ends of a lid half way down); shut, all of it is the shape as the file has it. Its normals the same. (lidW: the share at a place; getMorph 0 is the blink shape, tools/face/facerig.py MORPHS) */
-    const LIDVERT = '\nuniform highp sampler2D uLdD;\nuniform vec4 uLdR;\nuniform float uLdB;\nfloat lidW(vec2 p) { vec2 q = p * uLdR.xy + uLdR.zw; if (uLdB < 0.004 || uLdB > 0.996 || q.x < 0.0 || q.x > 1.0 || q.y < 0.0 || q.y > 1.0) return uLdB; vec4 d = texture2D(uLdD, clamp(q, vec2(0.002, 0.004), vec2(0.998, 0.996))); float v = d.r * 4.0 - 1.0, e = 0.00045 / max(d.g * 0.016, 0.0006), on = smoothstep(0.0, 0.08, uLdB), end = smoothstep(0.84, 1.0, uLdB); float lid = max(smoothstep(v - e, v + e, uLdB) * on, end), over = mix(uLdB, on, smoothstep(-0.35, 0.0, v)); return mix(smoothstep(0.45, 1.0, uLdB), mix(over, lid, smoothstep(-0.02, 0.02, v)), smoothstep(0.0030, 0.0062, d.g * 0.016)); }';
-    const lidHook = function (sh, U) {
-      sh.uniforms.uLdP = U.lp; sh.uniforms.uLdD = U.ld; sh.uniforms.uLdR = U.lr; sh.uniforms.uLdL = U.ll; sh.uniforms.uLdB = U.b;
-      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vLdO;' + LIDVERT)
-        .replace('#include <morphnormal_vertex>', '#include <morphnormal_vertex>\n#ifdef USE_MORPHNORMALS\nobjectNormal += getMorph(gl_VertexID, 0, 1).xyz * (lidW(position.xy) - morphTargetInfluences[0]);\n#endif')
-        .replace('#include <morphtarget_vertex>', '#include <morphtarget_vertex>\nvLdO = transformed.xy;\n#ifdef USE_MORPHTARGETS\ntransformed += getMorph(gl_VertexID, 0, 0).xyz * (lidW(transformed.xy) - morphTargetInfluences[0]);\n#endif');
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uLdP;\nuniform highp sampler2D uLdD;\nuniform vec4 uLdR;\nuniform vec4 uLdL;\nuniform float uLdB;\nvarying vec2 vLdO;')
-        .replace('#include <map_fragment>', '#include <map_fragment>\n' + LIDGLSL);
-    };
-    /* THE LASHES (the cards of the file's `lid` piece) ARE ONE SET, FROM OPEN TO SHUT (R165: "Why as he blinks the lashes go missing?"): their blink shape carries them down with the lid's edge,
-       and what a turn needs half way over a straight line lies in the slot of the lips' `press` shape, which is nothing to a lid: laid here by 4 b (1 - b) (tools/face/facerig.py lashes).
-       A hair is soft, and what is behind it shows through: over skin it is brown, over the white of the eye, half shut, it came out grey. So where the eye is still open behind it the
-       same hair covers a little more and is a step browner, by as much as makes it the brown it is over skin (what lies behind is read by place, from the lids' numbers); open and shut, nothing */
-    const lashHook = function (sh, U, half = 4) {
-      sh.uniforms.uLdB = U.b; sh.uniforms.uLdD = U.ld; sh.uniforms.uLdR = U.lr;
-      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uLdB;\nvarying vec2 vLdO;')
-        .replace('#include <morphtarget_vertex>', '#include <morphtarget_vertex>\n#ifdef USE_MORPHTARGETS\ntransformed += getMorph(gl_VertexID, ' + half + ', 0).xyz * (4.0 * uLdB * (1.0 - uLdB) - morphTargetInfluences[' + half + ']);\n#endif\nvLdO = transformed.xy;');
-      sh.fragmentShader = sh.fragmentShader.replace('totalEmissiveRadiance += uFlRC * fFl', 'totalEmissiveRadiance += 0.0 * uFlRC * fFl')      // (no light from behind on a hair: a card's edge takes it whole, and from the side his lashes stood blue: seen in the game, 23 Dec 2026)
-        .replace('#include <common>', '#include <common>\nuniform highp sampler2D uLdD;\nuniform vec4 uLdR;\nuniform float uLdB;\nvarying vec2 vLdO;')
-        .replace('#include <map_fragment>', '#include <map_fragment>\n{ vec4 dH = texture2D(uLdD, clamp(vLdO * uLdR.xy + uLdR.zw, vec2(0.002, 0.004), vec2(0.998, 0.996))); float vH = dH.r * 4.0 - 1.0; float oH = smoothstep(uLdB - 0.02, uLdB + 0.05, vH) * (1.0 - smoothstep(0.95, 1.15, vH)) * smoothstep(0.0, 0.06, dH.b) * smoothstep(0.0, 0.06, 1.0 - dH.b) * smoothstep(0.02, 0.25, uLdB); diffuseColor.a = 1.0 - pow(1.0 - diffuseColor.a, 1.0 + 0.6 * oH); diffuseColor.rgb *= mix(vec3(1.0), vec3(0.90, 0.76, 0.68), oH); }');
-    };
-    /* the line from a face's own frame into the lids' sheets: every point of the face carries its place in them (the file's second texture coordinates, held to 0..1), so the
-       line through the points inside is the frame's, whatever the file's own units are */
-    function lidLine(g, out) {
-      const p = g.attributes.position, q = g.attributes.uv1; if (!p || !q) return false; const s = [[0, 0, 0, 0], [0, 0, 0, 0]]; let n = 0;
-      for (let i = 0; i < p.count; i++) { const u = q.getX(i), v = q.getY(i); if (u < 0.02 || u > 0.98 || v < 0.02 || v > 0.98) continue; const x = p.getX(i), y = p.getY(i); n++;
-        s[0][0] += x; s[0][1] += u; s[0][2] += x * x; s[0][3] += x * u; s[1][0] += y; s[1][1] += v; s[1][2] += y * y; s[1][3] += y * v; }
-      if (n < 50) return false; const L = s.map(([a, b, aa, ab]) => { const k = (n * ab - a * b) / (n * aa - a * a); return [k, (b - k * a) / n]; });
-      out.set(L[0][0], L[1][0], L[0][1], L[1][1]); return true;
-    }
+      ...FC55.lidU() });      // (the lids as paint: src/faces/lids.mjs)
+    /* (the lids as paint, the lashes, and the line into their sheets: the engine's own since 24 Dec 2026, src/faces/lids.mjs, moved there word for word; FC55, c_zface.js) */
     const faceHook = function (sh, U, noSpark) {                 // (`noSpark`: the lashes' cards: lit as the skin, but the lamp's point of light is the eye's)
       sh.uniforms.uFcP = U.p; sh.uniforms.uFcC = U.c; sh.uniforms.uFcE = U.e; sh.uniforms.uFcK = U.k; sh.uniforms.uFcD = U.d; sh.uniforms.uFcS = FLU.sp;      // (`d`: where this face's own light comes from: filmLightAim. `uFcS`: the spark's softness and strength, FLU.sp)
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vFcW;').replace('#include <project_vertex>', '#include <project_vertex>\nvFcW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
@@ -10626,15 +10584,9 @@
       P.group.traverse(o => { if (!o.isMesh || !o.material) return; for (const m of (Array.isArray(o.material) ? o.material : [o.material])) {
         if (!m.isMeshStandardMaterial || m.userData.flHook) continue;
         const prev = m.onBeforeCompile, pk = prev ? String(prev) : '', pkey = m.customProgramCacheKey ? m.customProgramCacheKey() : '';
-        const cu = P.cabU || (P.cabU = cabU()), fu = P.faceU || (P.faceU = faceU()), mouth = m.name === 'mouth', lid = m.name === 'lid', face = m.name === 'face' && !!(o.geometry && o.geometry.attributes.uv1);
-        if (lid) { o.renderOrder = -1;                   // (the lashes' cards blend: drawn first of everything that does, right on the skin they lie on)
-          fu.lp.value = m.map; fu.ld.value = m.aoMap; if (m.aoMap) madeTex.push(m.aoMap); m.aoMap = null; if (m.userData && Array.isArray(m.userData.lid)) fu.ll.value.fromArray(m.userData.lid); }      // (the lids' two sheets ride on this material: its colour map the paint, its occlusion slot the numbers)
-        const lids = face && lidLine(o.geometry, fu.lr.value), half = lid && o.morphTargetDictionary && 'blinkHalf' in o.morphTargetDictionary ? o.morphTargetDictionary.blinkHalf : 4; let fx = null; const hq = o.morphTargetInfluences ? faceOf(P) : null; if (o.morphTargetInfluences && o.geometry.morphAttributes.position && !(hq && hq.hd && o !== hq.q)) { fx = FACE.fxLay(THREE, o, { share: lids, blink: ['eyeBlinkLeft' in (o.morphTargetDictionary || {}) ? 'eyeBlinkLeft' : 'blink', 'eyeBlinkRight'] }); madeTex.push(fx.U.t.value); }
-        /* (the teeth stand in the lips' shade: lit as the face is, with nothing here to shade them, parted lips showed a white line. Their paint at half; and, 23 Dec 2026, a share of the
-           face's own light (mouthHook): with none at all an open mouth in a dim room was a black hole in a lit face. The shade is in the mouth's own colours now: facerig.py teeth2) */
-        if (mouth) m.color.setScalar(o.userData && o.userData.real ? 0.62 : 0.46);
-        m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); if (mouth) mouthHook.call(this, sh, fu); else { filmHook.call(this, sh); faceHook.call(this, sh, fu, lid); if (lids) lidHook.call(this, sh, fu); if (lid) lashHook.call(this, sh, fu, half); } cabSkin.call(this, sh, cu); if (fx) FACE.fxHook(sh, fx, { lids }); };
-        m.customProgramCacheKey = () => (fx ? fx.area ? 'fxa' : 'fx' : '') + (half !== 4 ? 'half' + half : '') + (mouth ? 'filmMouth:' : lid ? 'filmLash:' : lids ? 'filmLids:' : 'filmLight:') + pkey + '|' + pk;
+        const cu = P.cabU || (P.cabU = cabU()), fu = P.faceU || (P.faceU = faceU()), D = FC55.dress(P, o, m, (t) => madeTex.push(t)), mouth = D.mouth, lid = D.lid, lids = D.lids;      // (what a face lays in its own materials: src/faces/cast.mjs)
+        m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); if (mouth) mouthHook.call(this, sh, fu); else { filmHook.call(this, sh); faceHook.call(this, sh, fu, lid); D.before.call(this, sh); } cabSkin.call(this, sh, cu); D.after(sh); };
+        m.customProgramCacheKey = () => D.key + (mouth ? 'filmMouth:' : lid ? 'filmLash:' : lids ? 'filmLids:' : 'filmLight:') + pkey + '|' + pk;
         /* (build 129's pictures: a hairline gap along her jaw, where two pieces of the generated skin meet, let the lit shop
            behind her through as a broken white line once the street was lit behind her. Both faces of every surface drawn:
            the gap shows the inside of her own head, dark) */
@@ -13763,112 +13715,20 @@
        A person's face at a moment is worked out from who says what and when (the film's own times, or play's clock), each line's score and its voice's own track (FB55, c_cast.js), the scene's mood, whom the film has them
        look at, and what happens to them: FACE.face (src/faces/mix.mjs), a function of the clock and nothing else. What is said here is only the chapter's own: who is who, the moods, how a face is laid on this
        chapter's bodies. A body whose file still has the first eleven shapes takes the same script, said in those */
-    const FM = { blink: 0, jaw: 1, wide: 2, round: 3, press: 4, smile: 5, browUp: 6, worry: 7, lookX: 8, lookY: 9, lidUp: 10 };
     const SELF55 = { cheryl: FACE.person({ seed: 5, lead: 'right', shows: 1, blink: 3.2, head: 0.8 }), zavier: FACE.person({ seed: 9, lead: 'left', shows: 0.8, blink: 3.2, head: 0.7 }), clerk: FACE.person({ seed: 14, lead: 'left', shows: 0.9, blink: 3.2, head: 0.8 }) };
     /* what a scene is to them between the lines */
     const MOOD55 = { open: { cheryl: ['tired', 0.6], zavier: ['tired', 0.45], clerk: ['polite', 0.4] }, knock: { cheryl: ['uneasy', 0.5], zavier: ['concerned', 0.4] }, knockB: { cheryl: ['uneasy', 0.6], zavier: ['uneasy', 0.4] }, mirror: { cheryl: ['uneasy', 0.7], zavier: ['uneasy', 0.5] }, mirrorB: { cheryl: ['frightened', 0.55], zavier: ['concerned', 0.5] },
       A: { cheryl: ['concerned', 0.45], zavier: ['concerned', 0.35], clerk: ['polite', 0.35] }, B: { cheryl: ['uneasy', 0.6], zavier: ['concerned', 0.45], clerk: ['polite', 0.35] }, C: { cheryl: ['uneasy', 0.55], zavier: ['concerned', 0.4], clerk: ['tired', 0.4] }, D: { cheryl: ['concerned', 0.5], zavier: ['concerned', 0.35], clerk: ['polite', 0.35] }, play: { cheryl: ['uneasy', 0.45] } };
     /* a cry: her whole face (c_yfilm.js faceCry: how much of it, from the fall's own clock) */
     const CRY55 = Object.entries({ jawOpen: 0.80, mouthStretchLeft: 0.60, mouthStretchRight: 0.52, mouthUpperUpLeft: 0.40, mouthUpperUpRight: 0.40, mouthLowerDownLeft: 0.55, mouthLowerDownRight: 0.55, mouthClose: 0, browInnerUpLeft: 0.95, browInnerUpRight: 0.88, browOuterUpLeft: 0.70, browOuterUpRight: 0.62, browDownLeft: 0.40, browDownRight: 0.40, eyeWideLeft: 1, eyeWideRight: 1, nostrilWideLeft: 0.6, nostrilWideRight: 0.6 }).map(([n, v]) => [FACE.I[n], v]);
-    const _fcV = new THREE.Vector3(), _fcD = new THREE.Vector3(), _fcM = new THREE.Matrix4(), _fcQ = new THREE.Quaternion(), _fcS = new THREE.Vector3(), _fcP = new THREE.Vector3(), _fnE = new THREE.Euler(), _fnQ = new THREE.Quaternion(), _fnR = new THREE.Quaternion(), D2R = Math.PI / 180;
-    /* WHERE THE EYES ARE, against where they are asked to be (R169, 23 Dec 2026: "Sonetimes the eyes and iris and the white glitter in the eyes of both characters seem to randomly twitch
-       and move rapidly left to right or right to left that is very distracting, why does this happen? How to fix it in a way that works across all scenes automatically and in future
-       chapters?"). What threw them, all measured (tools/filmcheck EYES=): random darts laid here on purpose, a new small place every second or so in 45 thousandths of a second; a change of whom they
-       look at, 30 degrees across in half a second, by the longer way round for someone facing the back of a room (c_yfilm.js headTo); what stands far to the side looked for, let go and looked for
-       again as the head came round to it. So nothing lays an eye but this one place, for everyone, in every film and in play, and an eye does two things only:
-         it GOES, once, when what the person looks at is really elsewhere (over 5 degrees from where the eyes rest, and for three tenths of a second: a person's own time to see a thing and look): a spring that never swings past, 45 degrees a second at most, and then not
-         again until a second and a third after it set off;
-         else it RESTS, and only creeps after what it looks at (over six tenths of a second, eight degrees a second at most), so a nodding head does not set the eyes swinging in it.
-       After a cut or a seek they are there already. A turn of 1 here is 18 degrees. The motion check reads them in every film of every build (its kind `face`) */
-    const EYEW = 8, EYEV = 2.5, EYESTIR = 0.28, EYEREST = 1.3, EYECREEP = 0.6, EYEWAIT = 0.3;
-    function eyesGo(P, gx, gy, t) {
-      const G = P.eyeG || (P.eyeG = { x: 0, y: 0, vx: 0, vy: 0, hx: 0, hy: 0, on: false, tm: -9, fs: -1, dx: 0, t: -1e9, seg: null }), d = t - G.t, seg = F1.film ? F1.seg : 'play';
-      if (d < -1e-4 || d > 0.35 || seg !== G.seg) { G.x = G.hx = gx; G.y = G.hy = gy; G.vx = G.vy = G.dx = 0; G.on = false; G.tm = -9; G.fs = -1; }
-      else if (d > 1e-5) {
-        G.fs = Math.max(Math.abs(gx - G.hx), Math.abs(gy - G.hy)) > EYESTIR ? (G.fs < 0 ? t : G.fs) : -1;
-        if (!G.on && G.fs >= 0 && t - G.fs >= EYEWAIT && t - G.tm > EYEREST) { G.on = true; G.tm = t; G.dx = Math.sign(gx - G.x); }
-        if (G.on && (gx - G.x) * G.dx < -0.02) G.on = false;                                                  // (what it went for has come back past it: rest, and creep after it)
-        if (G.on) { G.hx = gx; G.hy = gy; if (Math.hypot(gx - G.x, gy - G.y) < 0.05) G.on = false; }
-        else { const c = 1 - Math.exp(-d / EYECREEP), m = 0.42 * d, k = (q) => Math.max(-m, Math.min(m, q * c)); G.hx += k(gx - G.hx); G.hy += k(gy - G.hy); }      // (eight degrees a second at most: a settle, never a second move)
-        const n = Math.ceil(d / 0.017), h = d / n; for (let i = 0; i < n; i++) { G.vx += (EYEW * EYEW * (G.hx - G.x) - 2 * EYEW * G.vx) * h; G.vy += (EYEW * EYEW * (G.hy - G.y) - 2 * EYEW * G.vy) * h; const v = Math.hypot(G.vx, G.vy); if (v > EYEV) { G.vx *= EYEV / v; G.vy *= EYEV / v; } G.x += G.vx * h; G.y += G.vy * h; } }
-      G.t = t; G.seg = seg; return G;
-    }
-    /* the pieces of a body's full skin that carry the shapes, and the middle of its eyes (the irises' own points: what the gaze moves most), once */
-    function faceOf(P) {
-      const LV = P && P.lv && (P.lv[0] || P.lv[1]); if (!LV) return null; if (P.face && P.face.of === LV) return P.face;      // (the clerk's one file carries its face: he has no fuller body)
-      const all = LV.filter(q => q.morphTargetInfluences && q.geometry.morphAttributes.position), has = (k) => all.find(q => q.morphTargetDictionary && k in q.morphTargetDictionary), hm = has('foldNasoLeft'), hd = hm ? FACE.hdOf(hm) : null;      // (a head with its fifty movements: src/faces/head.mjs)
-      const ms = hd ? [hm] : all.filter(q => q.morphTargetInfluences.length >= 11); if (!ms.length) return (P.face = { of: LV, ms: null });
-      const q = ms[0], g = q.geometry, pos = g.attributes.position, lx = hd ? hd.J.lookX : FM.lookX, ly = hd ? hd.J.lookY : FM.lookY, A = g.morphAttributes.position, mv = (i) => Math.abs(A[lx].getX(i)); let top = 0; const c = [0, 0, 0]; let n = 0;
-      for (let i = 0; i < pos.count; i++) top = Math.max(top, mv(i));
-      for (let i = 0; i < pos.count; i++) if (mv(i) > top * 0.92) { c[0] += pos.getX(i); c[1] += pos.getY(i); c[2] += pos.getZ(i); n++; }
-      const hi = q.skeleton.bones.indexOf(P.head); /* (the middle of each iris, the point of the skin nearest it: where the lamp's spark stands in his eye, c_cast.js facePlace) */
-      const ir = [-1, 1].map((sd) => { const m = [0, 0, 0]; let k = 0; for (let i = 0; i < pos.count; i++) if (mv(i) > top * 0.92 && (pos.getX(i) - c[0] / n) * sd > 0) { m[0] += pos.getX(i); m[1] += pos.getY(i); m[2] += pos.getZ(i); k++; }
-        let b = -1, bd = 1e9; if (k) for (let i = 0; i < pos.count; i++) if (mv(i) > top * 0.92) { const d = (pos.getX(i) - m[0] / k) ** 2 + (pos.getY(i) - m[1] / k) ** 2 + (pos.getZ(i) - m[2] / k) ** 2; if (d < bd) { bd = d; b = i; } } return b; });
-      const mo = hd ? all.find(m => m !== hm && 'lipMeet0' in m.morphTargetDictionary) : null, mouth = mo ? FACE.hdMouth(THREE, mo, hd) : null, lash = hd ? has('blinkHalf') : null;
-      P.face = { of: LV, ms, q, hi, hd, mouth, lash, gap: hd ? hd.mid : null, eye: new THREE.Vector3(c[0] / n, c[1] / n, c[2] / n), ir: ir[0] >= 0 && ir[1] >= 0 ? ir : null, irMv: ir.map(j => { if (j < 0) return [0, 0, 0, 0, 0, 0]; return [lx, ly].flatMap(k => [A[k].getX(j), A[k].getY(j), A[k].getZ(j)]); }), last: 0 }; return P.face;
-    }
-    /* the clocks: what a face does by itself never stands still, and a voice goes on, while a film waits for a choice or runs slow under a quick moment. `held`: how much longer than the film the wall has gone since the
-       film began (nothing, always, where nobody tells the wall's time: a film stepped by a measure is a function of its own clock) */
-    let WCLK55 = 0; const HELD55 = { id: null, t: 0, w: 0, h: 0, at: new Map() };
-    const faceClock = (wdt) => { WCLK55 += Math.max(0, Math.min(0.5, wdt || 0)); };
-    function heldAt(id, t, say) { const K = HELD55, d = t - K.t; if (K.id !== id || d < -1e-4 || d > 0.6) { K.id = id; K.h = 0; K.at.clear(); } else K.h += Math.max(0, WCLK55 - K.w - Math.max(0, d)); K.t = t; K.w = WCLK55; for (const l of say) if (t >= l.t && !K.at.has(l)) K.at.set(l, K.h); return K; }
-    /* a small turn of the head over whatever the pose and the look have made of it, in the face's own axes; given back with the look before the next pose (lookBack) */
-    function headBeat(P, h) {
-      if (!P.head || !P.headRest || Math.abs(h[0]) + Math.abs(h[1]) + Math.abs(h[2]) < 0.02) return; if (!P.lkSave || !P.lkSave.on) lookSave(P);
-      _fnQ.setFromEuler(_fnE.set(h[0] * D2R, h[1] * D2R, h[2] * D2R, 'YXZ')); _fnR.copy(P.headRest); P.head.quaternion.multiply(_fnR).multiply(_fnQ).multiply(_fnR.invert()); P.head.updateWorldMatrix(false, true);
-    }
-    /* where a point of the world stands against their face, from the head as it now stands, in the eyes' own turns (1: 18 degrees across, 14 up and down): what is far to the side is looked for with three fifths of the
-       turn, what is behind not at all (R169's own reading, unchanged) */
-    function eyesAsk(P, F, p, sure) {
-      if (!p || F.hi < 0 || !(sure > 1e-3)) return [0, 0];
-      _fcM.multiplyMatrices(P.head.matrixWorld, F.q.skeleton.boneInverses[F.hi]).multiply(F.q.bindMatrix); _fcV.copy(F.eye).applyMatrix4(_fcM); _fcM.decompose(_fcP, _fcQ, _fcS); _fcD.set(p[0], p[1], p[2]).sub(_fcV).normalize().applyQuaternion(_fcQ.invert());
-      const yw = Math.atan2(_fcD.x, _fcD.z), pt = Math.atan2(_fcD.y, Math.hypot(_fcD.x, _fcD.z)), aw = Math.abs(yw), k = sure * (1 - smo(c01((aw - 1.75) / 0.55))); F.yw = yw; return [Math.max(-1, Math.min(1, yw / 0.32)) * (1 - 0.4 * smo(c01((aw - 0.9) / 0.6))) * k, Math.max(-1, Math.min(1, pt / 0.24)) * k]; }
-    const FO55 = new Float64Array(FACE.M), FE55 = new Float64Array(11);
-    /* the face laid on the body: the whole set where its file has it, the first eleven where it has not */
-    function faceWrite(P, F, o, key, taken) {
-      FACE.eleven(o, FE55); if (F.hd) { const w = FACE.hdDrive(F.hd, o), I = F.q.morphTargetInfluences, X = F.q.userData.fx; FE55[FM.blink] = w[F.hd.J.blink]; for (let i = 0; i < w.length; i++) I[i] = w[i]; if (X) FACE.fxSet(X, I); if (F.mouth) FACE.hdMouthSet(F.mouth, F.hd); if (F.lash) FACE.hdLash(F.hd, F.lash); }
-      else F.ms.forEach((q) => { const I = q.morphTargetInfluences, X = q.userData.fx; for (let i = 0; i < 11; i++) I[i] = FE55[i];
-        if (X) { const h = I[4]; if (q.material && q.material.name === 'lid') I[4] = 4 * FE55[0] * (1 - FE55[0]); FACE.fxSet(X, I); I[4] = h; } });      // (the lashes' half way: c_cast.js lashHook)
-      if (P.faceU && P.faceU.b) P.faceU.b.value = FE55[FM.blink]; (P.fv = P.fv || new Float64Array(FACE.M)).set(o); F.v = F.v || new Float64Array(11); F.v.set(FE55); F.key = key; F.tk = taken;      // (what the motion check reads: tools/filmcheck/page.js, kind `face`)
-    }
-    function faceDo(P, F, q, t, id, at, sure) {
-      const K = heldAt(id + P.key, t, q.say), live = t + K.h, cry = P.faceCry || 0, doze = P.faceDoze === true; P.faceCry = 0; P.faceDoze = false; P.group.updateWorldMatrix(true, true); if (!doze) headBeat(P, FACE.headAt(P.self, q, t));
-      const E = doze ? null : (() => { const g = eyesAsk(P, F, at, sure), e = eyesGo(P, g[0], g[1], t); return { x: (e.x + 0.018 * Math.sin(live * 0.83 + F.hi)) * 18, y: (e.y + 0.010 * Math.sin(live * 1.27 + F.hi)) * 12 }; })();
-      FACE.face(P.self, q, t, { eyes: E || { x: 0, y: 0 }, heard: (l, u) => u + K.h - (K.at.has(l) ? K.at.get(l) : K.h), live, gap: F.gap, over: cry > 0 ? { w: cry, v: CRY55 } : null, asleep: doze ? 1 : 0 }, FO55);
-      let key = null, taken = 0; for (const l of q.say) if (t >= l.t && t < l.t + (l.score ? l.score.secs : 2.5) + 0.25 && l.track) key = l.key; for (const l of q.say) if (l.score && l.score.blank && t > l.t - 1.4 && t < l.t + l.score.end + 1.6) taken = 1; faceWrite(P, F, FO55, key, taken);
-    }
-    /* a film's own: the script made once for each of its stretches (a list of looks is a stretch's own), from the film's times */
     const MUTE55 = /^ch55(t1|a6|a7|b6|d6)$/;                                              // (her messages and her call through the wall: never her lips)
-    const WHO55 = { cheryl: { re: /^ch55/, c: 99, mute: MUTE55 }, zavier: { re: /^zv55/, c: 122, mute: /^zv55(t1|A|B|C|D|o1|o5|r1|r2|r4|k4|m1|m2|l1|l2|l3|q1|q2|a2|b3|c3|d3|e1|e2)$/ }, clerk: { re: /^ck55/, c: 99, mute: /^$/ } }, SCR55 = new WeakMap();
-    const moodOf = (M) => FB55.feel[M[0]] ? [{ t: -1e4, name: M[0], k: M[1] }] : [];      // (the lines' file never came: a face with no mood, never a film that stops)
-    function filmScript(who, T, name, L) {
-      let m = SCR55.get(T); if (!m) SCR55.set(T, m = new Map()); const id = who + name, a = m.get(id) || []; if (!a.length) m.set(id, a); const old = a.find(s => s.seq === (L ? L.seq : null)); if (old) return old.q;
-      const W = WHO55[who], say = [], hear = []; for (const n in T) { const S = FB55.line(n); if (!S || !Number.isFinite(T[n])) continue; if (n.charCodeAt(0) === W.c && W.re.test(n)) say.push({ t: T[n], key: n, score: S, track: W.mute.test(n) ? null : FB55.track(n) }); else if (S.hear && S.hear[who]) hear.push({ t: T[n], score: S.hear[who] }); }
-      for (const b of FB55.beats) if (b.w === who && b.f === name && Number.isFinite(T[b.at])) say.push({ t: T[b.at] + b.dt, key: null, score: b.s, track: null });
-      const M = (MOOD55[name] || {})[who] || ['calm', 0.4], q = FACE.ready({ say, hear, mood: moodOf(M), looks: false, look: L ? L.seq.map(([t, at]) => ({ t: t - 0.16, at, now: true })) : [{ t: -1e4, at: 'lens', now: true }], react: (F1.starts || []).map(t => ({ t, name: 'startle', k: who === 'zavier' ? 0.55 : 0.9 })) }, FB55.feel); a.push({ seq: L ? L.seq : null, q }); return q;
-    }
-    function faceFilm(who, T, t, name) {
-      const P = cast[who]; if (!P || !P.ready || P.hidden || !P.group.visible) return; const F = faceOf(P); if (!F || !F.ms) return; P.self = SELF55[who]; const L = F1.eyesOn && F1.eyesOn[who] && F1.looks && F1.looks[who] || null;
-      const E = camera.matrixWorld.elements; faceDo(P, F, filmScript(who, T, name, L), t, name, F1.eyesOn && F1.eyesOn[who] ? F1.eyesOn[who]() : [E[12], E[13], E[14]], P.faceGaze != null ? P.faceGaze : name === 'open' && t < (T.porch || 0) ? 0 : 0.9); FPL.film = true;
-    }
-    { const FMS = FILMSAPI.films, wrap = (fn, nm) => (...a) => { const T = a.find(q => q && typeof q === 'object' && !(q instanceof Set) && !Array.isArray(q)) || {}, X = fn(...a); if (!X || !X.frame) return X;
-        const f0 = X.frame, who = nm === 'end' ? a[0] : nm; X.frame = (t) => { const r = f0.call(X, t); for (const w of ['cheryl', 'zavier', 'clerk']) faceFilm(w, T, t, who); return r; }; return X; };
-      for (const n of ['open', 'knock', 'knockB', 'mirror', 'mirrorB', 'glimpse']) FMS[n] = wrap(FMS[n], n);
-      FILMSAPI.end = wrap(FILMSAPI.end, 'end'); }
-    /* A FACE LARGE ENOUGH TO BE READ IS ALWAYS THE FULL ONE (R167): it gives way to the lighter body at 7 m through play's lens, a boundary crossed only 7 % past it */
-    const FACEFAR = 7.0;
-    const faceFull = (P, d) => !!(P.lv[0] && P.lv[0].length) && d < (P.lvShown === 0 ? FACEFAR * 1.07 : FACEFAR);
-    /* in play: every line heard, hers or another's, on the chapter's clock (c_play.js speakerStarts), and what she looks at; each change a new script the face she has gives way to, eased */
-    const FPL = { say: [], hear: [], look: [{ t: -1e4, at: 'lens', now: true }], tg: 'lens', q: null, film: true, n: 0 };
-    function faceSay(name) { const S = FB55.line(name), t = dayClock.t; if (!S) return; if (/^ch55/.test(name)) FPL.say.push({ t, key: name, score: S, track: MUTE55.test(name) ? null : FB55.track(name) }); else if (S.hear && S.hear.cheryl) FPL.hear.push({ t, score: S.hear.cheryl }); else return; FPL.q = null; }
-    function facePlay(wdt) {
-      const P = cast.cheryl; if (!P || !P.ready) return; const E = camera.matrixWorld.elements, near = !P.hidden && P.lv[0] && Math.hypot(P.group.position.x - E[12], P.group.position.z - E[14]) < (P.faceNear ? FACEFAR * 1.07 : FACEFAR);
-      if (near && P.force == null) { P.force = 0; P.faceNear = true; } else if (!near && P.faceNear) { P.force = null; P.faceNear = false; }
-      if (!near) return; const F = faceOf(P); if (!F || !F.ms) return; P.self = SELF55.cheryl; const t = dayClock.t, g = P.gaze && P.gaze.target, tg = g && g !== 'lens' ? g : 'lens';
-      if (tg !== FPL.tg) { FPL.tg = tg; const at = tg === 'lens' ? 'lens' : 'spot' + FPL.n++; FPL.look.push({ t, at, now: true }); if (FPL.look.length > 6) FPL.look.shift(); FPL.q = null; }
-      if (!FPL.q || FPL.film) { const old = (l) => t - l.t < 14; FPL.say = FPL.say.filter(old); FPL.hear = FPL.hear.filter(old); FPL.q = FACE.ready({ say: FPL.say, hear: FPL.hear, mood: moodOf(MOOD55.play.cheryl), looks: false, look: FPL.look, enter: P.fv ? { t, v: Float64Array.from(P.fv), secs: FPL.film ? 0.6 : 0.35 } : null }, FB55.feel); FPL.film = false; }
-      faceDo(P, F, FPL.q, t, 'play', tg === 'lens' ? [E[12], E[13], E[14]] : tg, 0.92);
-    }
+    /* everything else is the engine's (src/faces/cast.mjs, 24 Dec 2026: this part's own functions, moved there whole for every chapter): who has a face, whose lines are whose, which of them are heard and never on their lips (a thought,
+       a message, a voice through a wall), and whom the taxi's film has them look at */
+    const FC55 = FACE.cast(THREE, { camera, lookSave: (P) => lookSave(P), book: () => FB55, clock: () => dayClock.t, film: () => ({ on: F1.film, seg: F1.seg, looks: F1.looks, eyesOn: F1.eyesOn, starts: F1.starts }), moods: MOOD55, cry: CRY55, startle: { cheryl: 0.9, zavier: 0.55, clerk: 0.9 },
+      who: { cheryl: { P: () => cast.cheryl, self: SELF55.cheryl, re: /^ch55/, mute: MUTE55, play: true }, zavier: { P: () => cast.zavier, self: SELF55.zavier, re: /^zv55/, mute: /^zv55(t1|A|B|C|D|o1|o5|r1|r2|r4|k4|m1|m2|l1|l2|l3|q1|q2|a2|b3|c3|d3|e1|e2)$/ }, clerk: { P: () => cast.clerk, self: SELF55.clerk, re: /^ck55/, mute: /^$/ } },
+      gaze: (who, name, T, t) => name === 'open' && t < (T.porch || 0) ? 0 : 0.9, onFilm: (X) => { F1.curFilm = X; } });      // (`curFilm`: the film being played, for the checks: tools/lab/door.mjs)
+    const faceOf = FC55.of, faceClock = FC55.clock, faceFull = FC55.full, faceSay = FC55.say, facePlay = FC55.play;
+    FC55.wrap(FILMSAPI.films, ['open', 'knock', 'knockB', 'mirror', 'mirrorB', 'glimpse'], FILMSAPI);      /* FILMS-DOOR */
     /* ================================================================ THE BRIDGE INTO SEASON 2, ITS PICTURE: "THROUGH THE MIRROR" (masters/v33.0/parts/c_zzbridge.js; its clock, its
        cues and THE SWITCH THAT IS OFF: y_zbridge.js). Chad, 22 Dec 2026 (R121 of docs/V33.0-E5C5-PLAN.md): "I want the player to go straight into season 2 ... Think about a cool way to
        bridge into season 2 that is impressive and exciting with cool effects and sound effects and music." The design: docs/V34.0-S2-BRIDGE.md.

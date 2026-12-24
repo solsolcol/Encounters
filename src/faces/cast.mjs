@@ -1,0 +1,162 @@
+/* cast.mjs · A CHAPTER'S PEOPLE AND THEIR FACES (R170, 24 Dec 2026: "How do you ensure this can be applied across the entire game across all chapters and episodes?"). What the finale's own part did for its three people, made
+   one thing any chapter asks for: who has a face, the scenes' moods, whose lines they are; and the lips, the brows, the listening, the eyes that rest and go, the lids, the lashes and the inside of the mouth come by themselves.
+     const FC = FACE.cast(THREE, {
+       camera, lookSave,                             the chapter's lens; its own way of keeping a head's bones before they are turned
+       book: () => the chapter's lines (FACE.book),  clock: () => play's clock,
+       film: () => ({ on, seg, looks, eyesOn, starts }),   where a film stands: playing or not, which stretch (a cut makes a new one), whom each looks at and when, what startles them
+       who: { darren: { P: () => cast.darren, self: FACE.person({..}), re: /^dr52/, mute: /^dr52x$/, play: true } },      (`play`: plays by it outside films too; `mute`: heard, never on his lips)
+       moods: { open: { darren: ['tired', 0.5] }, ..., play: { .. } }, startle: { darren: 0.9 }, cry: [[index, strength], ..],
+                                                     a mood may change inside a film: { darren: [['tired', 0.5], ['lift', 0.4, 'puzzled', 0.6]] } (a mark of its times, seconds after it, the mood); `play` may be a function of who
+       place: (what, who) => [x, y, z] | null,       where the things the notes' `Looks` name stand (given: the notes' own looks move the eyes, where the film does not; null: the lens)
+       says: { turn: [['phi', 0, 'u52phi1'], ..] },  what comes out of a mouth at a mark and not under its own name: [mark, seconds after it, the line, until this mark]
+       times: { open: () => OP52, .. },              the clocks of films that are objects and not functions
+       glint: () => 0..1,                            how much light there is to stand in an eye, where the places lay none of their own on faces: join and light then
+     })
+     FC.dress(P, mesh, material)   the skin, the lashes or the mouth of a face made by the game's own recipe: { lids, lid, mouth, before(sh), after(sh), key }: what the material's onBeforeCompile lays, before and after the chapter's own light
+     FC.join(P, made)              or: the whole of it laid on every material a landed body's face has, for a chapter with no light hooks of its own (called every frame: it does each once)
+     FC.light(camera)              the point of light in each eye, for this drawing
+     P.faceTaken = 0..1            something else holds them;  P.faceShut = 0..1  their lids closed by the scene;  P.faceDoze = true  asleep;  P.faceCry = 0..1: each said every frame, by whatever poses them
+     FC.wrap(films, names, end)    every film of the chapter drives its people's faces after its own frame
+     onFilm(X, name)               told of each film as it is made, if asked for
+     FC.clock(wdt), FC.play(wdt)   once a frame, before and after the bodies;  FC.say(line) as a line is spoken in play;  FC.full(P, d) whether the fuller body is to be drawn at d metres;  FC.of(P) a body's face, or null
+   Nothing here decides by chance and nothing but the eyes' own spring and a held breath of the clock is remembered from frame to frame. */
+import { M, I, ready, face, headAt, eleven } from './mix.mjs';
+import { fxLay, fxHook, fxSet } from './skin.mjs';
+import { hdOf, hdDrive, hdMouth, hdMouthSet, hdLash } from './head.mjs';
+import { lidU, lidLine, lidHook, lashHook, glintU, glintHook } from './lids.mjs';
+const c01 = (x) => x < 0 ? 0 : x > 1 ? 1 : x, smo = (x) => x * x * (3 - 2 * x);
+export const FM = { blink: 0, jaw: 1, wide: 2, round: 3, press: 4, smile: 5, browUp: 6, worry: 7, lookX: 8, lookY: 9, lidUp: 10 };
+/* WHERE THE EYES ARE, against where they are asked to be (R169, 23 Dec 2026: "Sonetimes the eyes and iris and the white glitter in the eyes of both characters seem to randomly twitch
+   and move rapidly left to right or right to left that is very distracting, why does this happen? How to fix it in a way that works across all scenes automatically and in future
+   chapters?"). What threw them, all measured (tools/filmcheck EYES=): random darts laid on purpose, a new small place every second or so in 45 thousandths of a second; a change of whom they
+   look at, 30 degrees across in half a second, by the longer way round for someone facing the back of a room; what stands far to the side looked for, let go and looked for
+   again as the head came round to it. So nothing lays an eye but this one place, for everyone, in every film and in play, and an eye does two things only:
+     it GOES, once, when what the person looks at is really elsewhere (over 5 degrees from where the eyes rest, and for three tenths of a second: a person's own time to see a thing and look): a spring that never swings past, 45 degrees a second at most, and then not
+     again until a second and a third after it set off;
+     else it RESTS, and only creeps after what it looks at (over six tenths of a second, eight degrees a second at most), so a nodding head does not set the eyes swinging in it.
+   After a cut or a seek they are there already. A turn of 1 here is 18 degrees. The motion check reads them in every film of every build (its kind `face`) */
+const EYEW = 8, EYEV = 2.5, EYESTIR = 0.28, EYEREST = 1.3, EYECREEP = 0.6, EYEWAIT = 0.3;
+export function eyesGo(P, gx, gy, t, seg) {
+  const G = P.eyeG || (P.eyeG = { x: 0, y: 0, vx: 0, vy: 0, hx: 0, hy: 0, on: false, tm: -9, fs: -1, dx: 0, t: -1e9, seg: null }), d = t - G.t;
+  if (d < -1e-4 || d > 0.35 || seg !== G.seg) { G.x = G.hx = gx; G.y = G.hy = gy; G.vx = G.vy = G.dx = 0; G.on = false; G.tm = -9; G.fs = -1; }
+  else if (d > 1e-5) {
+    G.fs = Math.max(Math.abs(gx - G.hx), Math.abs(gy - G.hy)) > EYESTIR ? (G.fs < 0 ? t : G.fs) : -1;
+    if (!G.on && G.fs >= 0 && t - G.fs >= EYEWAIT && t - G.tm > EYEREST) { G.on = true; G.tm = t; G.dx = Math.sign(gx - G.x); }
+    if (G.on && (gx - G.x) * G.dx < -0.02) G.on = false;                                                  // (what it went for has come back past it: rest, and creep after it)
+    if (G.on) { G.hx = gx; G.hy = gy; if (Math.hypot(gx - G.x, gy - G.y) < 0.05) G.on = false; }
+    else { const c = 1 - Math.exp(-d / EYECREEP), m = 0.42 * d, k = (q) => Math.max(-m, Math.min(m, q * c)); G.hx += k(gx - G.hx); G.hy += k(gy - G.hy); }      // (eight degrees a second at most: a settle, never a second move)
+    const n = Math.ceil(d / 0.017), h = d / n; for (let i = 0; i < n; i++) { G.vx += (EYEW * EYEW * (G.hx - G.x) - 2 * EYEW * G.vx) * h; G.vy += (EYEW * EYEW * (G.hy - G.y) - 2 * EYEW * G.vy) * h; const v = Math.hypot(G.vx, G.vy); if (v > EYEV) { G.vx *= EYEV / v; G.vy *= EYEV / v; } G.x += G.vx * h; G.y += G.vy * h; } }
+  G.t = t; G.seg = seg; return G;
+}
+/* A FACE LARGE ENOUGH TO BE READ IS ALWAYS THE FULL ONE (R167): it gives way to the lighter body at 7 m through play's lens, a boundary crossed only 7 % past it */
+export const FACEFAR = 7.0;
+export function castOf(THREE, K) {
+  const V3 = () => new THREE.Vector3(), _fcV = V3(), _fcD = V3(), _fcM = new THREE.Matrix4(), _fcQ = new THREE.Quaternion(), _fcS = V3(), _fcP = V3(), _fnE = new THREE.Euler(), _fnQ = new THREE.Quaternion(), _fnR = new THREE.Quaternion(), D2R = Math.PI / 180, WHO = K.who, FAR = K.far || FACEFAR;
+  /* the pieces of a body's full skin that carry the shapes, and the middle of its eyes (the irises' own points: what the gaze moves most), once */
+  function of(P) {
+    const LV = P && P.lv && (P.lv[0] || P.lv[1]); if (!LV) return null; if (P.face && P.face.of === LV) return P.face;      // (a body of one file carries its face in it: it has no fuller one)
+    const all = LV.filter(q => q.morphTargetInfluences && q.geometry.morphAttributes.position), has = (k) => all.find(q => q.morphTargetDictionary && k in q.morphTargetDictionary), hm = has('foldNasoLeft'), hd = hm ? hdOf(hm) : null;      // (a head with its fifty movements: head.mjs)
+    const ms = hd ? [hm] : all.filter(q => q.morphTargetInfluences.length >= 11); if (!ms.length) return (P.face = { of: LV, ms: null });
+    const q = ms[0], g = q.geometry, pos = g.attributes.position, lx = hd ? hd.J.lookX : FM.lookX, ly = hd ? hd.J.lookY : FM.lookY, A = g.morphAttributes.position, mv = (i) => Math.abs(A[lx].getX(i)); let top = 0; const c = [0, 0, 0]; let n = 0;
+    for (let i = 0; i < pos.count; i++) top = Math.max(top, mv(i));
+    for (let i = 0; i < pos.count; i++) if (mv(i) > top * 0.92) { c[0] += pos.getX(i); c[1] += pos.getY(i); c[2] += pos.getZ(i); n++; }
+    const hi = q.skeleton.bones.indexOf(P.head); /* (the middle of each iris, the point of the skin nearest it: where the lamp's spark stands in the eye) */
+    const ir = [-1, 1].map((sd) => { const m = [0, 0, 0]; let k = 0; for (let i = 0; i < pos.count; i++) if (mv(i) > top * 0.92 && (pos.getX(i) - c[0] / n) * sd > 0) { m[0] += pos.getX(i); m[1] += pos.getY(i); m[2] += pos.getZ(i); k++; }
+      let b = -1, bd = 1e9; if (k) for (let i = 0; i < pos.count; i++) if (mv(i) > top * 0.92) { const d = (pos.getX(i) - m[0] / k) ** 2 + (pos.getY(i) - m[1] / k) ** 2 + (pos.getZ(i) - m[2] / k) ** 2; if (d < bd) { bd = d; b = i; } } return b; });
+    const mo = hd ? all.find(m => m !== hm && 'lipMeet0' in m.morphTargetDictionary) : null, mouth = mo ? hdMouth(THREE, mo, hd) : null, lash = hd ? has('blinkHalf') : null;
+    P.face = { of: LV, ms, q, hi, hd, mouth, lash, gap: hd ? hd.mid : null, eye: new THREE.Vector3(c[0] / n, c[1] / n, c[2] / n), ir: ir[0] >= 0 && ir[1] >= 0 ? ir : null, irMv: ir.map(j => { if (j < 0) return [0, 0, 0, 0, 0, 0]; return [lx, ly].flatMap(k => [A[k].getX(j), A[k].getY(j), A[k].getZ(j)]); }), last: 0 }; return P.face;
+  }
+  /* what a face's own materials lay in their shader, round the chapter's own light: `before` where the lids and the lashes stand, `after` the shapes themselves, last of all */
+  function dress(P, o, m, made) {
+    const fu = P.faceU || (P.faceU = lidU(THREE)), mouth = m.name === 'mouth', lid = m.name === 'lid', skin = m.name === 'face' && !!(o.geometry && o.geometry.attributes.uv1);
+    if (lid) { o.renderOrder = -1;                   // (the lashes' cards blend: drawn first of everything that does, right on the skin they lie on)
+      fu.lp.value = m.map; fu.ld.value = m.aoMap; if (m.aoMap && made) made(m.aoMap); m.aoMap = null; if (m.userData && Array.isArray(m.userData.lid)) fu.ll.value.fromArray(m.userData.lid); }      // (the lids' two sheets ride on this material: its colour map the paint, its occlusion slot the numbers)
+    const lids = skin && lidLine(o.geometry, fu.lr.value), half = lid && o.morphTargetDictionary && 'blinkHalf' in o.morphTargetDictionary ? o.morphTargetDictionary.blinkHalf : 4; let fx = null; const hq = o.morphTargetInfluences ? of(P) : null;
+    if (o.morphTargetInfluences && o.geometry.morphAttributes.position && !(hq && hq.hd && o !== hq.q)) { fx = fxLay(THREE, o, { share: lids, blink: ['eyeBlinkLeft' in (o.morphTargetDictionary || {}) ? 'eyeBlinkLeft' : 'blink', 'eyeBlinkRight'] }); if (made) made(fx.U.t.value); }
+    /* (the teeth stand in the lips' shade: lit as the face is, with nothing here to shade them, parted lips showed a white line. Their paint at half) */
+    if (mouth) m.color.setScalar(o.userData && o.userData.real ? 0.62 : 0.46);
+    return { fu, mouth, lid, lids, fx, key: (fx ? fx.area ? 'fxa' : 'fx' : '') + (half !== 4 ? 'half' + half : ''), before(sh) { if (lids) lidHook.call(this, sh, fu); if (lid) lashHook.call(this, sh, fu, half); }, after(sh) { if (fx) fxHook(sh, fx, { lids }); } };
+  }
+  /* the whole of it on a landed body, for a chapter that lays nothing of its own on its people's materials */
+  function join(P, made) {
+    if (!P || !P.ready || !P.lv || !P.lv[0] || P.lv[0].joined) return; P.lv[0].joined = true; const G = P.glintU || (P.glintU = glintU(THREE));
+    for (const o of P.lv[0]) for (const m of [].concat(o.material)) { if (!m || !m.isMeshStandardMaterial || m.userData.fcHook) continue; const prev = m.onBeforeCompile, pkey = m.customProgramCacheKey ? m.customProgramCacheKey() : '', D = dress(P, o, m, made), eye = !D.mouth && !D.lid && !!(o.morphTargetDictionary || D.lids);
+      m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); if (eye) glintHook(sh, G); D.before.call(this, sh); D.after(sh); }; m.customProgramCacheKey = () => 'fc' + D.key + (D.mouth ? 'M' : D.lid ? 'A' : D.lids ? 'L' : '') + (eye ? 'g' : '') + ':' + pkey; m.userData.fcHook = true; m.needsUpdate = true; }
+  }
+  /* where the lamp's point stands in each eye for this drawing: from the iris as it looks straight ahead and half of what the look has moved it since, a little aside and up AS THE LENS SEES IT (a man on his back has no other up) */
+  const _lgA = V3(), _lgB = V3(), _lgM = new THREE.Matrix4();
+  function light(cam) {
+    const k = K.glint(), R = cam.matrixWorld.elements; for (const w in WHO) { const P = WHO[w].P(), F = P && P.face, G = P && P.glintU; if (!G) continue; G.k.value = 0; if (!P.ready || P.hidden || !P.group.visible || !F || !F.ir || !F.v || !P.head) continue;
+      _lgM.multiplyMatrices(P.head.matrixWorld, F.q.skeleton.boneInverses[F.hi]).multiply(F.q.bindMatrix); const p = F.q.geometry.attributes.position, a = 0.5 * F.v[FM.lookX], b = 0.5 * F.v[FM.lookY];
+      for (let i = 0; i < 2; i++) { const j = F.ir[i], q = F.irMv[i]; _lgA.set(p.getX(j) + q[0] * a + q[3] * b, p.getY(j) + q[1] * a + q[4] * b, p.getZ(j) + q[2] * a + q[5] * b).applyMatrix4(_lgM); G.e.value[i].copy(_lgA).addScaledVector(_lgB.set(R[0], R[1], R[2]), 0.0019 * (K.glintSide || 1)).addScaledVector(_lgB.set(R[4], R[5], R[6]), 0.0013); }
+      G.k.value = 0.315 * k * Math.max(0, 1 - 1.7 * F.v[FM.blink]); } }
+  /* the clocks: what a face does by itself never stands still, and a voice goes on, while a film waits for a choice or runs slow under a quick moment. `h`: how much longer than the film the wall has gone since the
+     film began (nothing, always, where nobody tells the wall's time: a film stepped by a measure is a function of its own clock) */
+  let WCLK = 0; const HELD = { id: null, t: 0, w: 0, h: 0, at: new Map() };
+  const clock = (wdt) => { WCLK += Math.max(0, Math.min(0.5, wdt || 0)); };
+  function heldAt(id, t, say) { const H = HELD, d = t - H.t; if (H.id !== id || d < -1e-4 || d > 0.6) { H.id = id; H.h = 0; H.at.clear(); } else H.h += Math.max(0, WCLK - H.w - Math.max(0, d)); H.t = t; H.w = WCLK; for (const l of say) if (t >= l.t && !H.at.has(l)) H.at.set(l, H.h); return H; }
+  /* a small turn of the head over whatever the pose and the look have made of it, in the face's own axes; given back with the look before the next pose (the chapter's lookBack) */
+  function headBeat(P, h) {
+    if (!P.head || !P.headRest || Math.abs(h[0]) + Math.abs(h[1]) + Math.abs(h[2]) < 0.02) return; if (!P.lkSave || !P.lkSave.on) K.lookSave(P);
+    _fnQ.setFromEuler(_fnE.set(h[0] * D2R, h[1] * D2R, h[2] * D2R, 'YXZ')); _fnR.copy(P.headRest); P.head.quaternion.multiply(_fnR).multiply(_fnQ).multiply(_fnR.invert()); P.head.updateWorldMatrix(false, true);
+  }
+  /* where a point of the world stands against their face, from the head as it now stands, in the eyes' own turns (1: 18 degrees across, 14 up and down): what is far to the side is looked for with three fifths of the
+     turn, what is behind not at all (R169's own reading) */
+  function eyesAsk(P, F, p, sure) {
+    if (!p || F.hi < 0 || !(sure > 1e-3)) return [0, 0];
+    _fcM.multiplyMatrices(P.head.matrixWorld, F.q.skeleton.boneInverses[F.hi]).multiply(F.q.bindMatrix); _fcV.copy(F.eye).applyMatrix4(_fcM); _fcM.decompose(_fcP, _fcQ, _fcS); _fcD.set(p[0], p[1], p[2]).sub(_fcV).normalize().applyQuaternion(_fcQ.invert());
+    const yw = Math.atan2(_fcD.x, _fcD.z), pt = Math.atan2(_fcD.y, Math.hypot(_fcD.x, _fcD.z)), aw = Math.abs(yw), k = sure * (1 - smo(c01((aw - 1.75) / 0.55))); F.yw = yw; return [Math.max(-1, Math.min(1, yw / 0.32)) * (1 - 0.4 * smo(c01((aw - 0.9) / 0.6))) * k, Math.max(-1, Math.min(1, pt / 0.24)) * k]; }
+  const FO = new Float64Array(M), FE = new Float64Array(11);
+  /* the face laid on the body: the whole set where its file has it, the first eleven where it has not */
+  function write(P, F, o, key, taken) {
+    eleven(o, FE); if (F.hd) { const w = hdDrive(F.hd, o), J = F.q.morphTargetInfluences, X = F.q.userData.fx; FE[FM.blink] = w[F.hd.J.blink]; for (let i = 0; i < w.length; i++) J[i] = w[i]; if (X) fxSet(X, J); if (F.mouth) hdMouthSet(F.mouth, F.hd); if (F.lash) hdLash(F.hd, F.lash); }
+    else F.ms.forEach((q) => { const J = q.morphTargetInfluences, X = q.userData.fx; for (let i = 0; i < 11; i++) J[i] = FE[i];
+      if (X) { const h = J[4]; if (q.material && q.material.name === 'lid') J[4] = 4 * FE[0] * (1 - FE[0]); fxSet(X, J); J[4] = h; } });      // (the lashes' half way: lids.mjs lashHook)
+    if (P.faceU && P.faceU.b) P.faceU.b.value = FE[FM.blink]; (P.fv = P.fv || new Float64Array(M)).set(o); F.v = F.v || new Float64Array(11); F.v.set(FE); F.key = key; F.tk = taken; if (API.tap) API.tap(P, F, o, key, taken);      // (what the motion check reads: tools/filmcheck/page.js, kind `face`; `tap`: a measure's own ear, nothing in the game sets it)
+  }
+  function drive(P, F, q, t, id, at, sure) {
+    const H = heldAt(id + P.key, t, q.say), live = t + H.h, cry = P.faceCry || 0, doze = P.faceDoze === true, taken = P.faceTaken || 0, shut = P.faceShut || 0, S = K.film(); P.faceCry = P.faceTaken = P.faceShut = 0; P.faceDoze = false; P.group.updateWorldMatrix(true, true); if (!doze) headBeat(P, headAt(P.self, q, t));
+    const E = doze ? null : (() => { const g = eyesAsk(P, F, at, sure), e = eyesGo(P, g[0], g[1], t, S.on ? S.seg : 'play'); return { x: (e.x + 0.018 * Math.sin(live * 0.83 + F.hi)) * 18, y: (e.y + 0.010 * Math.sin(live * 1.27 + F.hi)) * 12 }; })();
+    face(P.self, q, t, { eyes: E || { x: 0, y: 0 }, heard: (l, u) => u + H.h - (H.at.has(l) ? H.at.get(l) : H.h), live, gap: F.gap, over: cry > 0 && K.cry ? { w: cry, v: K.cry } : null, asleep: doze ? 1 : shut, taken, under: taken > 0 && F.murmur ? murmur(F.murmur, q, t, live, taken) : null }, FO);
+    let key = null, held = 0; for (const l of q.say) if (t >= l.t && t < l.t + (l.score ? l.score.secs : 2.5) + 0.25 && l.track) key = l.key; for (const l of q.say) if (l.score && l.score.blank && t > l.t - 1.4 && t < l.t + l.score.end + 1.6) held = 1; write(P, F, FO, key, held);
+  }
+  /* a murmur that goes round for as long as they are held, giving way to whatever is said through them */
+  function murmur(key, q, t, live, k) { const T = K.book().track(key); if (!T) return null; let m = 1; for (const l of q.say) if (l.track) { const u = t - l.t, s = l.track.secs; m = Math.min(m, u < -0.3 || u > s + 0.5 ? 1 : u < 0 ? -u / 0.3 : u > s ? (u - s) / 0.5 : 0); } const n = Math.max(1, T.secs - 0.4); return { track: T, u: ((live % n) + n) % n, k: 0.8 * k * m }; }
+  const SCR = new WeakMap(), moodOf = (B, Q, T) => (Array.isArray(Q[0]) ? Q : [Q]).map(m => m.length > 2 ? { t: (T ? T[m[0]] : 0) + m[1], name: m[2], k: m[3], secs: m[4] || 0.9 } : { t: -1e4, name: m[0], k: m[1] }).filter(m => B.feel[m.name] && Number.isFinite(m.t));      // (the lines' file never came: a face with no mood, never a film that stops)
+  /* a film's own: the script made once for each of its stretches (a list of looks is a stretch's own), from the film's times */
+  function filmScript(who, T, name, L) {
+    let m = SCR.get(T); if (!m) SCR.set(T, m = new Map()); const id = who + name, a = m.get(id) || []; if (!a.length) m.set(id, a); const old = a.find(s => s.seq === (L ? L.seq : null)); if (old) return old.q;
+    const W = WHO[who], B = K.book(), say = [], hear = []; for (const n in T) { const S = B.line(n); if (!S || !Number.isFinite(T[n])) continue; if (W.re.test(n)) say.push({ t: T[n], key: n, score: S, track: W.mute && W.mute.test(n) ? null : B.track(n) }); else if (S.hear && S.hear[who]) hear.push({ t: T[n], score: S.hear[who] }); }
+    for (const [at, dt, n, till] of ((K.says || {})[name] || [])) if (W.re.test(n) && Number.isFinite(T[at])) { const k = B.track(n); say.push({ t: T[at] + dt, key: n, score: B.line(n), track: till && k ? { ...k, secs: Math.min(k.secs, T[till] - T[at] - dt) } : k }); }
+    for (const b of B.beats) if (b.w === who && b.f === name && Number.isFinite(T[b.at])) say.push({ t: T[b.at] + b.dt, key: null, score: b.s, track: null });
+    const Q = ((K.moods || {})[name] || {})[who] || ['calm', 0.4], q = ready({ say, hear, mood: moodOf(B, Q, T), looks: K.place && !L ? undefined : false, look: L ? L.seq.map(([t, at]) => ({ t: t - 0.16, at, now: true })) : [{ t: -1e4, at: 'lens', now: true }], react: (K.film().starts || []).map(t => ({ t, name: 'startle', k: (K.startle || {})[who] == null ? 0.9 : K.startle[who] })) }, B.feel); a.push({ seq: L ? L.seq : null, q }); return q;
+  }
+  const PL = {};      // (each person's own play: what they said and heard, whom they look at, the script it makes)
+  const lens = () => { const E = K.camera.matrixWorld.elements; return [E[12], E[13], E[14]]; };
+  /* the thing a line's own note has them look at now, where the chapter says where it stands */
+  function spot(who, q, t) { if (!K.place) return null; let a = null; for (const l of q.look) { if (l.t > t) break; a = l.at; } return a && a !== 'lens' ? K.place(a, who) : null; }
+  function film(who, T, t, name) {
+    const W = WHO[who], P = W.P(); if (!P || !P.ready || P.hidden || !P.group.visible) return; const F = of(P); if (!F || !F.ms) return; P.self = W.self; const S = K.film(), L = S.eyesOn && S.eyesOn[who] && S.looks && S.looks[who] || null;
+    const q = filmScript(who, T, name, L); F.murmur = W.murmur; drive(P, F, q, t, name, S.eyesOn && S.eyesOn[who] ? S.eyesOn[who]() : spot(who, q, t) || lens(), P.faceGaze != null ? P.faceGaze : K.gaze ? K.gaze(who, name, T, t) : 0.9); for (const w in PL) PL[w].film = true;
+  }
+  function wrap(films, names, end) {
+    const put = (X, id, T) => { if (!X || !X.frame) return X; const f0 = X.frame; if (K.onFilm) K.onFilm(X, id); X.frame = (t) => { const r = f0.call(X, t); for (const w in WHO) film(w, T(), t, id); if (K.glint) light(K.camera); return r; }; return X; };
+    const lay = (fn, nm) => (...a) => { const T = a.find(q => q && typeof q === 'object' && !(q instanceof Set) && !Array.isArray(q)) || {}; return put(fn(...a), nm === 'end' ? a[0] : nm, () => T); };
+    for (const n of names) if (films[n]) { if (typeof films[n] === 'function') films[n] = lay(films[n], n); else put(films[n], n, K.times[n]); } if (end) end.end = lay(end.end, 'end');
+  }
+  const full = (P, d) => !!(P.lv[0] && P.lv[0].length) && d < (P.lvShown === 0 ? FAR * 1.07 : FAR);
+  /* in play: every line heard, their own or another's, on the chapter's clock, and what they look at; each change a new script the face they have gives way to, eased */
+  const pl = (who) => PL[who] || (PL[who] = { say: [], hear: [], look: [{ t: -1e4, at: 'lens', now: true }], tg: 'lens', q: null, film: true, n: 0 });
+  function say(name) { const S = K.book().line(name), t = K.clock(); if (!S) return; for (const who in WHO) { const W = WHO[who]; if (!W.play) continue; const L = pl(who); if (W.re.test(name)) L.say.push({ t, key: name, score: S, track: W.mute && W.mute.test(name) ? null : K.book().track(name) }); else if (S.hear && S.hear[who]) L.hear.push({ t, score: S.hear[who] }); else continue; L.q = null; } }
+  function play() { for (const who in WHO) if (WHO[who].play) playOne(who); if (K.glint) light(K.camera); }
+  function playOne(who) {
+    const W = WHO[who], P = W.P(), L = pl(who); if (!P || !P.ready) return; const E = lens(), near = !P.hidden && P.lv[0] && Math.hypot(P.group.position.x - E[0], P.group.position.z - E[2]) < (P.faceNear ? FAR * 1.07 : FAR);
+    if (near && P.force == null) { P.force = 0; P.faceNear = true; } else if (!near && P.faceNear) { P.force = null; P.faceNear = false; }
+    if (!near) return; const F = of(P); if (!F || !F.ms) return; P.self = W.self; const t = K.clock(), g = P.gaze && P.gaze.target, tg = g && g !== 'lens' ? g : 'lens', B = K.book();
+    { const M0 = (K.moods || {}).play || {}, Q = typeof M0 === 'function' ? M0(who) : M0[who]; if (Q && Q !== L.Q && String(Q) !== String(L.Q)) { if (L.Q) { L.mood = [...(L.mood || moodOf(B, L.Q)).slice(-1), { t, name: Q[0], k: Q[1], secs: 1.4 }].filter(m => B.feel[m.name]); L.q = null; } L.Q = Q; } }
+    if (tg !== L.tg) { L.tg = tg; const at = tg === 'lens' ? 'lens' : 'spot' + L.n++; L.look.push({ t, at, now: true }); if (L.look.length > 6) L.look.shift(); L.q = null; }
+    if (!L.q || L.film) { const old = (l) => t - l.t < 14; L.say = L.say.filter(old); L.hear = L.hear.filter(old); L.q = ready({ say: L.say, hear: L.hear, mood: L.mood || moodOf(B, L.Q || ['calm', 0.4]), looks: K.place ? undefined : false, look: L.look, enter: P.fv ? { t, v: Float64Array.from(P.fv), secs: L.film ? 0.6 : 0.35 } : null }, B.feel); L.film = false; }
+    F.murmur = W.murmur; drive(P, F, L.q, t, 'play', tg === 'lens' ? spot(who, L.q, t) || E : tg, 0.92);
+  }
+  const API = { of, dress, join, light, clock, film, wrap, full, say, play, write, drive, eyesAsk, lidU: () => lidU(THREE), tap: null }; return API;
+}

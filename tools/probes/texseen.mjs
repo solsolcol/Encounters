@@ -6,7 +6,7 @@
 import { chromium } from 'playwright'; import fs from 'node:fs'; import path from 'node:path'; import { LAUNCH, PAGE, DIR } from '../../testlib.mjs'; import { newAssets } from './newassets.mjs'; import { swapAssets } from './swap.mjs';
 const DIST = process.env.ENC_DIST || 'dist', CH = process.env.CH || 'e5c5', PHONE = !!process.env.PHONE, H = PHONE ? 1688 : 1440, ONLY = process.argv.slice(2);
 const asset = fs.readdirSync(path.join(DIST, 'assets')).find(f => new RegExp('^' + CH + '\\.[0-9a-f]+\\.js$').test(f)), raw = fs.readFileSync(process.env.CHFILE || path.join(DIST, 'assets', asset), 'utf8');
-const anchor = "FILMSAPI.end = wrap(FILMSAPI.end, 'end'); }"; if (raw.split(anchor).length !== 2) throw new Error('no door'); const hooked = raw.replace(anchor, anchor + '\n    window.__labEval = (s) => eval(s);\n');
+const hooked = (await import('../lab/door.mjs')).openDoor(raw);
 const page = fs.readFileSync(path.join(DIR, 'tools/filmcheck/page.js'), 'utf8'), head = page.slice(page.indexOf('(NAME'), page.indexOf("  const bone = (P, re) =>"));
 const BODY = head + `
   const pm = window.__texKeys, G = window.__texGeo || (window.__texGeo = new Map()), best = {}, b3 = new THREE.Box3(), M = new THREE.Matrix4(), eye = V(), FR = new THREE.Frustum(), PV = new THREE.Matrix4(), sc = V();

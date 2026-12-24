@@ -6,13 +6,13 @@
    A fault is NEW unless allow.json names it (something meant, with its reason: one moment of one film, never a kind) or baseline.json holds it (known when the check was first
    laid on this chapter, each to be mended: the list may only shrink; --rebase writes it again and says so). No NEW fault and every film finished: pass.json is written with the
    built chapter's own sha1, which is what the deploy reads. Exit 1 on a NEW fault, 2 where it could not run. */
-import { chromium } from 'playwright'; import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { fileURLToPath } from 'node:url'; import { LAUNCH, PAGE } from '../../testlib.mjs';
+import { chromium } from 'playwright'; import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { fileURLToPath } from 'node:url'; import { LAUNCH, PAGE } from '../../testlib.mjs'; import { openDoor } from '../lab/door.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), DIST = process.env.ENC_DIST || 'dist', CH = process.env.CH || 'e5c5', REBASE = process.argv.includes('--rebase'), ONLY = process.argv.slice(2).filter(a => !a.startsWith('--'));
 const J = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(HERE, f), 'utf8')); } catch { return d; } };
 const asset = fs.readdirSync(path.join(DIST, 'assets')).find(f => new RegExp('^' + CH + '\\.[0-9a-f]+\\.js$').test(f)); if (!asset) { console.error('no ' + CH + ' in ' + DIST); process.exit(2); }
 const raw = fs.readFileSync(process.env.CHFILE || path.join(DIST, 'assets', asset), 'utf8'), sha = crypto.createHash('sha1').update(raw).digest('hex');
-const anchor = "FILMSAPI.end = wrap(FILMSAPI.end, 'end'); }"; if (raw.split(anchor).length !== 2) { console.error('the built chapter has no place for the check\'s door (' + anchor + ')'); process.exit(2); }
-const hooked = raw.replace(anchor, anchor + '\n    window.__labEval = (s) => eval(s);\n'), page = fs.readFileSync(path.join(HERE, 'page.js'), 'utf8'), fn = page.slice(page.indexOf('(NAME'));
+let hooked; try { hooked = openDoor(raw); } catch { console.error('the built chapter has no place for the check\'s door (tools/lab/door.mjs)'); process.exit(2); }
+const page = fs.readFileSync(path.join(HERE, 'page.js'), 'utf8'), fn = page.slice(page.indexOf('(NAME'));
 const ALLOW = J('allow.json', []), BASE = J('baseline.json', { faults: [] }).faults, norm = (s) => String(s || '').replace(/-?\d+(\.\d+)?/g, '#');
 const covers = (e, film, f) => e.film === film && e.kind === f.kind && e.who === f.who && norm(e.note) === norm(f.note) && f.t0 >= e.t0 - 0.6 && f.t1 <= e.t1 + 0.6 && (f.kind === 'apart' ? f.worst >= e.worst - 0.05 : f.worst <= e.worst * 1.3 + 1);
 const T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0).padStart(4) + 's', ...a);

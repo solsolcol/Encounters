@@ -77,6 +77,9 @@ export function blinkAt(P, q, t, live = t) {
   let k = 0; for (const b of q.blink) { if (b[0] > t) break; if (t - b[0] < 1.4) k = Math.max(k, lid(t - b[0], b[1])); }
   const n = Math.floor(live / P.blink), off = live - t; for (let i = n - 1; i <= n; i++) { const at = i * P.blink + 0.2 + chance(i, P.seed) * (P.blink - 0.9), a = at - off; if (q.lines.some(l => a > l[0] - 0.5 && a < l[1] + 0.4) && q.blink.some(b => Math.abs(b[0] - a) < BLINKBY)) continue; k = Math.max(k, lid(live - at)); if (chance(i, P.seed + 31) < 0.17) k = Math.max(k, lid(live - at - 0.44)); } return k; }
 
+/* the lids of someone taken over: a third of the way down over eyes that have rolled up (the eye-roll sign of a trance, Spiegel 1972: the white left showing between the iris gone up and a lid come half down), and trembling in short bouts, five or six small beats
+   a second (eyelid flutter as seizures and trances have it, 3 to 6 a second), never at rest for long; how far down is mine */
+export const hang = (u) => { const b = wave(u / 2.9 + 0.2) * wave(u / 1.7 + 0.61); return 0.30 + 0.05 * wave(u / 4.1) + 0.11 * b * (0.5 + 0.5 * Math.sin(u * 34.0 + 2.0 * Math.sin(u * 5.1))); };
 /* THE HEAD: what the feeling holds, and the small beats on the words that matter: [nod, turn, tilt] in degrees, laid over the body's own take by whoever draws it, before the eyes are aimed from it */
 export function headAt(P, q, t) {
   const head = [0, 0, 0]; for (const p of q.pose) { if (t < p[0] || t > p[1] + 1.5) continue; const w = window1(t, p[0], p[1], 1.1, 1.5); head[0] += p[2] * w; head[1] += p[3] * w; head[2] += p[4] * w; }
@@ -84,13 +87,13 @@ export function headAt(P, q, t) {
   for (let i = 0; i < 3; i++) head[i] *= P.head; return head; }
 /* THE FACE AT A MOMENT. `env` is what only the engine knows: `aim(at)` where a thing it looks at stands now, against the face, { x, y } in degrees (null: straight ahead); `heard(line, u)` how far into a line the VOICE
    is (a film may stand still for a choice while the voice goes on: the lips go with the voice, never with the film); `live` the clock of what a living face does by itself, which goes on while a film stands still;
-   `gap` this head's own lips: how many millimetres each shape parts them, so that an m shuts on every head; `over` the shot's own word worked out by the shot itself, { w, v: [[shape, 0..1], ...] } (a cry); `asleep` 0 to 1; `eyes` where they are, { x, y } in degrees against the face, where the host keeps them itself (a body that walks and turns: the finale's eyesGo, R169). `out`: the shapes; answers { head: [nod, turn, tilt] in degrees, eyes: [x, y] } */
+   `gap` this head's own lips: how many millimetres each shape parts them, so that an m shuts on every head; `over` the shot's own word worked out by the shot itself, { w, v: [[shape, 0..1], ...] } (a cry); `asleep` 0 to 1; `taken` 0 to 1, something else holds him (episode 5 chapter 2's friend: his eyes gone up under lids that hang and tremble; what speaks through him has his lips as any voice does); `under` a murmur that never stops, { track, u, k }: his lips on it where no line is being said; `eyes` where they are, { x, y } in degrees against the face, where the host keeps them itself (a body that walks and turns: the finale's eyesGo, R169). `out`: the shapes; answers { head: [nod, turn, tilt] in degrees, eyes: [x, y] } */
 const V = new Float64Array(M), C = new Float64Array(M), S0 = new Float64Array(M), TV = new Float64Array(M + 1), X = [new Float64Array(NA), new Float64Array(NA)], T = [new Float64Array(NA), new Float64Array(NA)];
 const lay = (out) => { for (let i = 0; i < M; i++) out[i] = out[i] * (1 - C[i]) + V[i]; }, clear = () => { V.fill(0); C.fill(0); };
 const spread = (take) => { for (let a = 0; a < NA; a++) for (const [i, k, s] of AU[AUS[a]]) { const x = s === 2 ? 0.5 * (X[0][a] + X[1][a]) : X[s][a], w = s === 2 ? 0.5 * (T[0][a] + T[1][a]) : T[s][a]; V[i] += x * k; if (take) C[i] = Math.max(C[i], take * w * Math.min(1, k * 2)); } };
 const zero = () => { for (const s of [0, 1]) { X[s].fill(0); T[s].fill(0); } };
 export function face(P, q, t, env, out) {
-  const { aim, heard, gap, over, eyes, asleep = 0 } = env || {}, live = env && env.live !== undefined ? env.live : t; out.fill(0); for (const [i, v] of P.rest) out[i] = v;
+  const { aim, heard, gap, over, eyes, asleep = 0, taken = 0, under = null } = env || {}, live = env && env.live !== undefined ? env.live : t; out.fill(0); for (const [i, v] of P.rest) out[i] = v;
   let hush = 0; for (const [a, b] of q.still) hush = Math.max(hush, window1(t, a, b, 0.35, 0.45));      // (gone still: no blink, hardly a breath)
   /* THE SCENE'S MOOD: a slow ground, one passing into the next, breathing a third of itself; and the little that never stops in a living face */
   clear(); zero(); let from = 0; for (let j = q.mood.length - 1; j >= 0; j--) if (t - q.mood[j].t >= (q.mood[j].secs || 2)) { from = j; break; }
@@ -102,7 +105,8 @@ export function face(P, q, t, env, out) {
   for (const l of q.say) { const B = l.track && l.track.bed; if (!B || (l.score && l.score.blank)) continue; const u = heard ? heard(l, t - l.t) : t - l.t; if (u < -0.2 || u > B.secs + 0.2) continue;
     for (const s of [0, 1]) { BV.fill(0); read(B, u - P.late[s], BV); for (let j = 0; j < BV.length; j++) { const i = BEDI[j][s]; out[i] = 1 - (1 - Math.min(1, out[i])) * (1 - Math.min(0.9, BV[j] * BEDK * P.shows * (1 - 0.8 * hush))); } } }
   /* THE VOICE: the line's own recorded face, and what speech keeps for itself while it speaks (a feeling colours the words; it cannot open an m) */
-  const meet = []; for (const l of q.say) { const K = l.track; if (!K) continue; const u = (heard ? heard(l, t - l.t) : t - l.t) + K.pre; if (u < 0 || u > K.secs) continue; const w = window1(u, 0, K.secs - 0.2, 0.16, 0.2); TV.fill(0); read(K, u, TV); clear(); const cut = l.cut === undefined ? 1 : 1 - step((t - l.cut + 0.05) / 0.2); if (K.gap) meet.push([w * cut, TV[M] * K.gap]); for (let i = 0; i < M; i++) { V[i] = TV[i] * cut; C[i] = CLAIM[i] * w * cut; } lay(out); }
+  const meet = []; if (under && under.k > 0.002) { const K = under.track; TV.fill(0); read(K, under.u + K.pre, TV); clear(); if (K.gap) meet.push([under.k, TV[M] * K.gap]); for (let i = 0; i < M; i++) { V[i] = TV[i] * under.k; C[i] = CLAIM[i] * under.k; } lay(out); }
+  for (const l of q.say) { const K = l.track; if (!K) continue; const u = (heard ? heard(l, t - l.t) : t - l.t) + K.pre; if (u < 0 || u > K.secs) continue; const w = window1(u, 0, K.secs - 0.2, 0.16, 0.2); TV.fill(0); read(K, u, TV); clear(); const cut = l.cut === undefined ? 1 : 1 - step((t - l.cut + 0.05) / 0.2); if (K.gap) meet.push([w * cut, TV[M] * K.gap]); for (let i = 0; i < M; i++) { V[i] = TV[i] * cut; C[i] = CLAIM[i] * w * cut; } lay(out); }
   /* THE SHOT'S OWN WORD: over everything but the eyes and the blink */
   for (const k of q.keep) { if (t < k.t || t > k.to + k.b) continue; const w = window1(t, k.t, k.to, k.a, k.b); clear(); for (const [i, v] of k.v) { V[i] = v * w; C[i] = w; } lay(out); }
   if (over && over.w > 0) { clear(); for (const [i, v] of over.v) { V[i] = v * over.w; C[i] = over.w; } lay(out); }
@@ -117,10 +121,11 @@ export function face(P, q, t, env, out) {
   /* THE EYES: on what they last went to, on their way for as long as the way is; the lids with them; the blink over all of it */
   let gx = 0, gy = 0, on = 0; if (eyes) { gx = eyes.x; gy = eyes.y; } else { for (let j = q.look.length - 1; j >= 0; j--) if (t - q.look[j].t > EYE.rest) { on = j; break; }
   for (let j = on; j < q.look.length; j++) { const l = q.look[j]; if (t < l.t) break; const a = aim ? aim(l.at) : null, x = a ? held(a.x, EYE.x) : 0, y = a ? held(a.y, EYE.y) : 0, d = Math.max(EYE.least, Math.min(EYE.most, 1.875 * Math.hypot(x - gx, y - gy) / P.eye)), w = step((t - l.t) / d); gx += (x - gx) * w; gy += (y - gy) * w; }
-  gx += 0.30 * (wave(live / 7.3 + P.seed) - 0.5); gy += 0.18 * (wave(live / 5.1 + P.seed * 0.7) - 0.5); } const ex = Math.max(-1, Math.min(1, gx / EYE.x)), ey = Math.max(-1, Math.min(1, gy / EYE.y));
+  gx += 0.30 * (wave(live / 7.3 + P.seed) - 0.5); gy += 0.18 * (wave(live / 5.1 + P.seed * 0.7) - 0.5); } if (taken > 0) { gx *= 1 - taken; gy += (EYE.y - gy) * taken; } const ex = Math.max(-1, Math.min(1, gx / EYE.x)), ey = Math.max(-1, Math.min(1, gy / EYE.y));
   out[I.eyeLookOutLeft] = out[I.eyeLookInRight] = Math.max(0, ex); out[I.eyeLookInLeft] = out[I.eyeLookOutRight] = Math.max(0, -ex); out[I.eyeLookUpLeft] = out[I.eyeLookUpRight] = Math.max(0, ey); out[I.eyeLookDownLeft] = out[I.eyeLookDownRight] = Math.max(0, -ey);
-  let open = 1; for (const [a, b] of q.still) open *= 1 - window1(t, a, b, 0.2, 0.2);
+  let open = 1 - taken; for (const [a, b] of q.still) open *= 1 - window1(t, a, b, 0.2, 0.2);
   for (const [B, W, b] of [[I.eyeBlinkLeft, I.eyeWideLeft, blinkAt(P, q, t - 0.008, live - 0.008)], [I.eyeBlinkRight, I.eyeWideRight, blinkAt(P, q, t, live)]]) { const low = out[B] + (1 - out[B]) * 0.30 * Math.max(0, -ey), v = low + (1 - low) * b * open; out[B] = v + (1 - v) * asleep; out[W] *= 1 - out[B]; }
+  if (taken > 0) for (const [B, W, s] of [[I.eyeBlinkLeft, I.eyeWideLeft, 0], [I.eyeBlinkRight, I.eyeWideRight, 1]]) { const h = taken * hang(live - P.late[s]); out[B] = 1 - (1 - out[B]) * (1 - h); out[W] *= 1 - h; }
   /* and where they came from: a face handed over (a film to play, play to a film) gives way over `secs` */
   if (q.enter && t < q.enter.t + q.enter.secs) { const w = 1 - step((t - q.enter.t) / q.enter.secs); for (let i = 0; i < M; i++) out[i] += (q.enter.v[i] - out[i]) * w; }
   return { head: headAt(P, q, t), eyes: [gx, gy] };

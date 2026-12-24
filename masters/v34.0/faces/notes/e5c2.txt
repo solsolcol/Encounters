@@ -1,0 +1,240 @@
+# EPISODE 5 CHAPTER 2, LINE BY LINE: what Darren's face does (R170; docs/V34.0-FACES-PLAN.md). Written 24 Dec 2026 from the scenes themselves. One block a line: `# key | who | what is going on in them`, then the note in
+# the words tools/face/voice reads (Feels, Hides, On, Then, Looks, After, Listening). `Heard.`: a voice whose own face is not there (Master Zavier behind the lens, Grandmaster Pho and the maker on a phone): Darren listens.
+# WHO HE IS: Darren, late thirties, his own small café. An easy man with his friends, he jokes past what bothers him, and he is worn out. For three years he has known what he left undone, and what slips out is in his lids and at
+# the corners of his mouth, not in his words. After it lets him go he is emptied and thirsty, then ashamed, then frightened for the first time.
+# WHAT SPEAKS THROUGH HIM (the u52 lines) is not him: his eyes are rolled up, his lids hang and tremble, and his mouth is pulled by something that has not used one for a long time.
+
+## open
+# dr52o1 | Darren | glad he came, and sorry to have asked
+Feels: amused, a little; tired, a little.
+Looks: at him.
+On "coming": nods.
+On "late": lifts his brows.
+After: 1 second.
+
+# zv52o3 | Zavier | he asks what it is
+Heard.
+Listening: Darren, uneasy, a little, from "what's".
+
+# dr52o4 | Darren | not here at the door; he keeps it light
+Feels: polite, a little; tired, a trace.
+Hides: some of it.
+Looks: at the café from "come"; at him from "then".
+On "help": nods.
+Then from "then": uneasy, a little.
+After: 1 second.
+
+## close
+# zv52o4 | Zavier | a friend's teasing
+Heard.
+Listening: Darren, amused, a little, from "better".
+
+# dr52o5 | Darren | he says it as a joke, and it was not one
+Feels: amused, a little.
+Then from "almost": tired, a little; ashamed, a trace.
+Looks: at him; at the counter from "almost".
+On "three": lifts his brows.
+After: 1 second.
+
+# zv52o5 | Zavier | he has noticed the amulet
+Heard.
+Listening: Darren, uneasy, a little, from "amulet".
+
+# dr52o6 | Darren | he would rather not
+Feels: uneasy, a little; amused, a trace.
+Hides: some of it.
+Looks: at the amulet; at him from "long".
+On "long": the smile comes.
+After: 1 second.
+
+# zv52o6 | Zavier | his own thought: Darren hears nothing
+Heard.
+
+# dr52o7 | Darren | glad to sit at last
+Feels: polite, clearly; tired, a trace.
+Looks: at the cups; at him from "sit".
+On "sit": nods.
+After: 1 second.
+
+## turn
+# dr52o3 | Darren | he starts it as a joke against himself; saying it aloud frightens him; then he hears how he sounds
+Feels: uneasy, a little; amused, a trace.
+Looks: at him; at his cup from "sometimes"; at him from "like"; at his cup from "lose"; at him from "mum"; at his cup from "someone"; at him from "you" (2).
+On "weird": the smile comes.
+Then from "sometimes": uneasy, clearly.
+Then from "lose": frightened, a little.
+On "fifteen": lifts his brows.
+Then from "mum": amused, a little; ashamed, a trace.
+Then from "you" (2): concerned, a little; uneasy, a little.
+After: 1.5 seconds.
+
+# zv52o7 | Zavier | he does not laugh
+Heard.
+Listening: Darren, uneasy, clearly, from "long".
+
+# dr52o8 | Darren | he counts back, and something stops him in the middle of the word
+Feels: uneasy, clearly.
+Looks: at his cup.
+On "since": goes still.
+After: 2 seconds.
+
+# u52phi1 | Darren | not him. It says the thing it always says
+Feels: taken, clearly.
+
+# u52phi2 | Darren | not him. It is owed
+Feels: taken, clearly.
+
+# u52phi3 | Darren | not him. It pushes back
+Feels: taken, strongly.
+
+# u52phi4 | Darren | not him. It has noticed him
+Feels: taken, clearly.
+
+# u52phi6 | Darren | not him, and letting go
+Feels: taken, a little.
+
+# zv52o8 | Zavier | he calls to him, and there is nobody to hear
+Heard.
+
+## call
+# dr52c1 | Darren | he comes back to a ceiling, and a face over him
+Feels: puzzled, clearly; tired, clearly.
+Looks: at the ceiling; at him from "happened".
+On "happened": frowns.
+After: 1.5 seconds.
+
+# ph52c2 | Pho | it is gone, and something is owed
+Heard.
+Listening: Darren, puzzled, a little, from "told".
+
+## teach
+# ph52t2 | Pho | he teaches the other one
+Heard.
+Listening: Darren, tired, a little, from "heard".
+
+# zv52t2 | Zavier | forty-five minutes of it
+Heard.
+Listening: Darren, uneasy, a little, from "pulling".
+
+# ph52t6 | Pho | the words it kept saying, in a language Darren can understand at last
+Heard.
+Listening: Darren, ashamed, clearly, from "promised".
+
+## sit
+# zv52s1 | Zavier | he looks him over
+Heard.
+Listening: Darren, tired, a little, from "okay".
+
+# dr52s2 | Darren | emptied, and trying to be all right
+Feels: tired, clearly.
+Looks: at him; at the glass from "thirsty".
+On "okay": nods.
+On "thirsty": swallows.
+After: 1.5 seconds.
+
+# dr52s3 | Darren | the glass in his hands
+Feels: relieved, a little; tired, a little.
+Looks: at the glass; at him from "bro".
+After: 1 second.
+
+# zv52s2 | Zavier | he has to ask it
+Heard.
+Listening: Darren, ashamed, clearly, from "promised".
+
+# dr52s1 | Darren | the confession: he cannot look up for most of it, and says the last three words to his friend's face
+Feels: ashamed, clearly.
+Looks: at the table; at him from "tell"; at the table from "shop"; at the amulet from "made"; at the table from "asked"; at him from "business"; at the table from "thank"; at him from "never".
+On "friend": lifts his brows.
+Then from "business": relieved, a trace; ashamed, a little.
+Then from "thank": ashamed, clearly.
+On "never": presses his lips.
+After: 2 seconds, breathes out.
+
+# zv52s3 | Zavier | he asks before he touches it
+Heard.
+Listening: Darren, uneasy, a little, from "look".
+
+# zv52s4 | Zavier | what he sees with his sight
+Heard.
+Listening: Darren, frightened, a little, from "tied".
+
+# dr52s4 | Darren | he is asking for real
+Feels: frightened, a little; concerned, a little.
+Looks: at him.
+On "now": lifts his brows.
+After: 2 seconds.
+
+## endA
+# dr52ea1 | Darren | it is easier to say now that it is on the shelf
+Feels: ashamed, a little; tired, a little.
+Looks: at the shelf; at him from "wasn't".
+On "pretended": breathes out.
+After: 1.5 seconds.
+
+# dr52ea2 | Darren | he means it
+Feels: ashamed, a little; polite, a little.
+Looks: at him.
+On "sorry": nods.
+After: 1 second.
+
+# zv52ea1 | Zavier | a friend's answer
+Heard.
+Listening: Darren, relieved, clearly, from "sorry".
+
+## endB
+# am52eb1 | maker | an old man woken up, and kind about it
+Heard.
+Listening: Darren, uneasy, a little, from "hello"; relieved, a little, from "okay".
+
+# dr52eb1 | Darren | embarrassed twice over
+Feels: polite, clearly; ashamed, a little.
+Looks: at the phone; at him from "friend's"; at the phone from "help".
+On "sorry": nods.
+On "later": lifts his brows.
+After: 1.5 seconds.
+
+# am52eb2 | maker | no fuss
+Heard.
+Listening: Darren, relieved, clearly, from "problem".
+
+## endC
+# dr52ec1 | Darren | he wants it gone, and is a little afraid of it
+Feels: angry, a little; uneasy, a little.
+Looks: at the bin; at him from "don't"; at the bin from "anymore".
+On "okay": nods.
+On "don't": frowns.
+After: 1.2 seconds.
+
+# dr52ec2 | Darren | it comes up on him all at once
+Feels: sick, clearly.
+Looks: at the ground; at him from "bro"; at the ground from "vomiting".
+On "feel": swallows.
+After: 2 seconds.
+
+# zv52ec2 | Zavier | alarmed
+Heard.
+Listening: Darren, sick, clearly, from "darren".
+
+# dr52ec3 | Darren | he looks at his own hands as if they were someone else's
+Feels: frightened, a little; tired, clearly.
+Looks: at his hands; at him from "stop".
+After: 1.5 seconds.
+
+# zv52ec5 | Zavier | he stays
+Heard.
+Listening: Darren, relieved, a little, from "here".
+
+## endD
+# dr52ed1 | Darren | he does not dare believe it, and then he does
+Feels: puzzled, a little; uneasy, a little.
+Looks: at the amulet; at him from "gone"; at the amulet from "feels".
+On "gone": lifts his brows.
+Then from "lighter": relieved, a little.
+After: 1.5 seconds.
+
+# dr52ed2 | Darren | down a phone line: his face is not seen
+Behind the card.
+
+# ph52ed1 | Pho | it was only waiting for what he promised
+Heard.
+Listening: Darren, ashamed, a little, from "promised".

@@ -21,7 +21,7 @@ def dense(p,n=9):
 FOLD={'cheryl':0.65,'grace':0.65}      # (how deep a person's folds go: a young woman's skin folds softer; an old man's would be over 1)
 class Full(Rig):
     def __init__(s,who,f=None,fold=None,**q):
-        s.foldk=FOLD.get(who,0.9) if fold is None else fold
+        s.foldk=(FOLD.get(who) or WHO.get(who,{}).get('fold',0.9)) if fold is None else fold
         Rig.__init__(s,who,f,**q); z=np.load(F+'/move-%s.npz'%who); s.W=z['W']; s.who=who; s.names2=list(ENAME); s.auto=False; s.cm={}; s.actorBrow(); s.makeLids(); s.makeFolds(); s.auto=True; s.makeInner()
     def add(s,name,X,Xm=None):
         if name in s.new: s.X[s.new[name]]=X; 

@@ -5,7 +5,7 @@
 #   as they are. Run in a folder holding beat/ (beat_get.py). The recordings' sound is fetched for the chosen people, read once for its loudness and thrown away.
 import sys,json,re,os,glob,subprocess,time,numpy as np
 ROWS,NOTES,OUT=sys.argv[1:4]; REPO=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../..'))+'/'; FPS=30; UP=['browInnerUp','browDown','browOuterUp','eyeSquint','eyeWide','cheekSquint','noseSneer']
-FEEL={'frightened':'fear','terrified':'fear','uneasy':'fear','near tears':'sadness','hurt':'sadness','concerned':'sadness','ashamed':'sadness','tired':'neutral','relieved':'joy','polite':'joy','amused':'joy','disbelieving':'surprise','puzzled':'surprise','doubtful':'contempt','angry':'anger','calm':'neutral','reverent':'neutral'}      # (possessed: nobody's)
+FEEL={'frightened':'fear','terrified':'fear','uneasy':'fear','near tears':'sadness','hurt':'sadness','concerned':'sadness','ashamed':'sadness','tired':'neutral','relieved':'joy','polite':'joy','amused':'joy','disbelieving':'surprise','puzzled':'surprise','doubtful':'contempt','angry':'anger','calm':'neutral','reverent':'neutral','sick':'disgust'}      # (possessed, taken: nobody's)
 num=lambda n:'neutral' if n<65 else 'joy' if n<73 else 'anger' if n<81 else 'sadness' if n<87 else 'contempt' if n<95 else 'surprise' if n<103 else 'fear' if n<111 else 'disgust'
 def loud(x,sr): h=sr//FPS; n=len(x)//h; e=np.sqrt((x[:n*h].reshape(n,h)**2).mean(1)); e=np.log(np.maximum(e,1e-4)); k=np.array([.06,.24,.4,.24,.06]); return np.convolve(np.pad(e,2,mode='edge'),k,mode='valid')
 def wav(f,sr=16000): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(sr),'-f','f32le','-'],capture_output=True).stdout,np.float32)
