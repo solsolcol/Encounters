@@ -1,7 +1,8 @@
-# facelight.py <name=picture> ... [--json out.json] [--draw folder] : HOW A FACE IS LIT, AS NUMBERS, the same for another game's frame and ours (24 Dec 2026, H-LIGHT; docs/research/V34.0-LIGHT-MEASURED.md). Everything in LINEAR light: a picture's values taken back through the screen's curve.
+# facelight.py <name=picture> ... [--json out.json] [--draw folder] [--ring 0.8] : HOW A FACE IS LIT, AS NUMBERS, the same for another game's frame and ours (24 Dec 2026, H-LIGHT; docs/research/V34.0-LIGHT-MEASURED.md). Everything in LINEAR light: a picture's values taken back through the screen's curve.
 #   lit        how bright the lit skin is (the 85th of a hundred of the skin: eyes, brows, mouth and hair left out)       ratio   that against the shaded skin (the 15th)      cheeks  the brighter cheek against the darker
 #   dark4, dark10   the share of the face under a quarter and under a tenth of the lit skin        socket, socketLit, jaw   the darker and the lighter eye's socket, the throat under the chin, against the lit skin
 #   hairEdge, clothEdge   the brightest fifth of the outline of hair and of cloth against the lit skin; ..Rim against what is just inside it; ..Wall against what stands beside it
+#   ring       the skin right round an eye (1.7 to 2.6 cm from its middle) against the cheek under it (3.6 to 5 cm), the darker of the two eyes: read on seven pictures with the fault and the same seven mended (24 Dec 2026: the edge light's two discs, "a black eye", in the live game unseen by every check): 0.48 to 0.67 with it, 0.95 to 1.08 without, 1.1 to 1.3 with a lamp at one side. `--ring 0.8` refuses the picture (exit 1)
 #   glint      the skin's shine: the brightest half of a hundredth against the middle of the lit half      fine, spark   the light and dark finer than a fortieth of the face
 # Python with mediapipe, opencv, numpy; the models face_landmarker.task and selfie_multiclass.tflite in MPM (/home/user/mpmodels). It cannot read a face turned past some seventy degrees or smaller than about 150 pixels. LOOK AT --draw BEFORE BELIEVING A NUMBER.
 import cv2,sys,json,os,numpy as np,mediapipe as mp
@@ -21,6 +22,16 @@ def patch(Y,p,d):
     x,y=int(round(p[0])),int(round(p[1])); c=Y[max(0,y-d):y+d+1,max(0,x-d):x+d+1].ravel()
     if len(c)<4: return np.nan
     c=np.sort(c); return float(c[len(c)//4:len(c)-len(c)//4].mean())
+def ringOf(Y,P,K,fs):
+    # one eye at a time: the skin beside and under it, a narrow band, against its own cheek; both on the same side of the face, so a lamp at one side changes neither against the other. The nose's side is left out (its shadow is honest)
+    s=fs/14.0; o=[]; dn=(P[152]-P[10]); dn=dn/max(1e-6,np.linalg.norm(dn)); mid=(P[33]+P[133]+P[362]+P[263])/4
+    for a,b in ((33,133),(263,362)):
+        c=(P[a]+P[b])/2; out=c-mid; out=out/max(1e-6,np.linalg.norm(out)); y0,y1=int(max(0,c[1]-6*s)),int(min(Y.shape[0],c[1]+6*s)); x0,x1=int(max(0,c[0]-6*s)),int(min(Y.shape[1],c[0]+6*s))
+        if y1-y0<8 or x1-x0<8: continue
+        gy,gx=np.mgrid[y0:y1,x0:x1]; dx,dy=gx-c[0],gy-c[1]; d=np.hypot(dx,dy)/s; ang=np.degrees(np.arctan2(dx*out[0]+dy*out[1],dx*dn[0]+dy*dn[1])); k=K[y0:y1,x0:x1]; v=Y[y0:y1,x0:x1]      # (0 straight down, 90 outward to the temple)
+        w=(ang>-25)&(ang<75)&k; i=v[w&(d>1.7)&(d<2.6)]; j=v[w&(d>3.6)&(d<5.0)]
+        if len(i)>=30 and len(j)>=30: o.append(float(np.median(i)/max(5e-4,np.median(j))))
+    return min(o) if o else float('nan')
 def bars(im):
     g=im.max(2); r=np.where(np.percentile(g,99,axis=1)>14)[0]; c=np.where(np.percentile(g,99,axis=0)>14)[0]
     return (r[0]+3,r[-1]-2,c[0],c[-1]+1) if len(r)>50 and (r[0]>4 or r[-1]<im.shape[0]-6) else (0,im.shape[0],0,im.shape[1])
@@ -39,7 +50,7 @@ def read(im,fi=0):
     ins=lambda p:0<=p[0]<w and 0<=p[1]<h and M[int(p[1]),int(p[0])]>0
     g=lambda ix:(lambda z:float(np.nanmedian(z)) if len(z)>=max(2,len(ix)//3) else np.nan)([patch(Y,P[i],d) for i in ix if ins(P[i])])
     cr,cl=g(R),g(L); o['cheeks']=max(cr,cl)/max(T,min(cr,cl)) if cr==cr and cl==cl else np.nan; e=[x for x in (g(SR),g(SL)) if x==x]; o['socket']=min(e)/lit if e else np.nan; o['socketLit']=max(e)/lit if e else np.nan
-    up=(P[10]-P[152])/max(1,fh); jp=P[152]-up*fh*0.15; o['jaw']=patch(Y,jp,d*2)/lit if 0<=jp[0]<w and 0<=jp[1]<h-4 else np.nan
+    up=(P[10]-P[152])/max(1,fh); jp=P[152]-up*fh*0.15; o['jaw']=patch(Y,jp,d*2)/lit if 0<=jp[0]<w and 0<=jp[1]<h-4 else np.nan; o['ring']=ringOf(Y,P,K,fs)
     # the outline: the brightest line in it against what is just inside, the lit skin and the wall
     m=(cv2.GaussianBlur(per,(0,0),max(1,fs*0.006))>0.5).astype(np.uint8); n,lb,st,_=cv2.connectedComponentsWithStats(m); c=P[1]
     if 0<=int(c[1])<h and 0<=int(c[0])<w and lb[int(c[1]),int(c[0])]>0: m=(lb==lb[int(c[1]),int(c[0])]).astype(np.uint8)
@@ -62,8 +73,10 @@ def read(im,fi=0):
 if __name__=='__main__':
     A=sys.argv[1:]; J=None; Dr=None
     if '--json' in A: i=A.index('--json'); J=A[i+1]; A=A[:i]+A[i+2:]
+    RG=None
+    if '--ring' in A: i=A.index('--ring'); RG=float(A[i+1]); A=A[:i]+A[i+2:]
     if '--draw' in A: i=A.index('--draw'); Dr=A[i+1]; A=A[:i]+A[i+2:]; os.makedirs(Dr,exist_ok=True)
-    out={}; C=['faceW','lit','ratio','cheeks','dark4','dark10','socket','socketLit','jaw','hairEdge','hairRim','hairWall','clothEdge','clothRim','clothWall','glint','fine','spark']; print('moment'.ljust(14),' '.join(c.rjust(8) for c in C))
+    out={}; C=['faceW','lit','ratio','cheeks','dark4','dark10','socket','socketLit','ring','jaw','hairEdge','hairRim','hairWall','clothEdge','clothRim','clothWall','glint','fine','spark']; print('moment'.ljust(14),' '.join(c.rjust(8) for c in C))
     for a in A:
         n,f=a.split('=',1); fi=0
         if '#' in n: n,fi=n.split('#')[0],int(n.split('#')[1])
@@ -76,3 +89,5 @@ if __name__=='__main__':
             cv2.imwrite(Dr+'/'+n.replace(':','-')+'.jpg',z,[1,88])
         out[n]={k:v for k,v in o.items() if k[0]!='_'}; print(n.ljust(14),' '.join(('%8.3f'%o[c] if isinstance(o.get(c),float) else str(o.get(c,'-')).rjust(8)) for c in C),flush=True)
     if J: json.dump(out,open(J,'w'),indent=0)
+    if RG is not None:
+        bad=[n for n,o in out.items() if isinstance(o.get('ring'),float) and o['ring']<RG]; read_=sum(1 for o in out.values() if isinstance(o.get('ring'),float) and o['ring']==o['ring']); print('RING:',(f'{len(bad)} REFUSED under {RG}: '+', '.join(bad)) if bad else 'none refused','of',read_,'read'); sys.exit(1 if bad or not read_ else 0)
