@@ -30,7 +30,7 @@ def plant(name, h):
     elif name == 'lashes painted on the lid as well': h.ride = False
     elif name == 'eyes a fifth lower': d8[..., 0] = np.clip((0.5 + (d8[..., 0] * 4 - 1 - 0.5) / 0.78 + 1) / 4, 0, 1)
     elif name == 'one eye lower than the other': n = d8.shape[1] // 2; d8[:, :n, 0] = np.clip((0.5 + (d8[:, :n, 0] * 4 - 1 - 0.5) / 0.86 + 1) / 4, 0, 1)
-    elif name == 'eyes narrower': d8[..., 2] = np.clip(0.5 + (d8[..., 2] - 0.5) / 0.85, 0, 1)
+    elif name == 'eyes narrower': d8[..., 2] = np.clip(0.5 + (d8[..., 2] - 0.5) / 0.75, 0, 1)      # (a quarter, not 0.15: the clerk's eyes are 25 mm wide, and 0.15 off them is 21.4, still a good eye by the limit of 20: her proof read MISSED)
     elif name == 'an eye flat on the face':
         o = (v > 0) & (v < 1) & (u > 0) & (u < 1); f['pos'][o, 2] -= ((np.clip(1 - ((v[o] - .5) / .5) ** 2, 0, 1) * np.clip(1 - ((u[o] - .5) / .5) ** 2, 0, 1)) ** .6 * 3.2 / 1000 / SC)
     elif name == 'an eye sunk behind its lids': o = (v > 0.02) & (v < 0.98) & (u > 0.02) & (u < 0.98); f['pos'][o, 2] -= 4.0 / 1000 / SC
@@ -58,6 +58,7 @@ def plant(name, h):
     elif name == 'a nostril painted as skin': c = E0[0]['C'] * 0.5 + E0[1]['C'] * 0.5; paint(h, lambda h_, p: (lambda q: (q[:, 0] > c[0] - 0.013) & (q[:, 0] < c[0] - 0.002) & (q[:, 1] < c[1] - 0.034) & (q[:, 1] > c[1] - 0.056) & (q[:, 2] > c[2] - 0.004))(h_.P[p]['pos'] * SC), lambda c_: c_ * 0 + [0.72, 0.52, 0.42])
     elif name == 'brows that end far out': paint(h, near(2, 22, 8, 26), lambda c: c * 0 + np.median(H0.T[::4, ::4][H0.T[::4, ::4].sum(2) > 306], 0) / 255.0)
     elif name == 'two brows that read as one': paint(h, near(15, 33, 12, 17), lambda c: c * 0.45)
+    elif name == 'one solid brow across the face': paint(h, near(-14, 33, 11, 17), lambda c: c * 0 + [0.12, 0.09, 0.08])
     elif name in CHIP: pass
     elif name == 'teeth showing with the mouth shut': m['pos'][:, 2] += 9.0 / 1000 / SC
     elif name == 'teeth like a white line': m['col'][:] = np.clip(m['col'] * 3.2, 0, 3)
@@ -66,7 +67,7 @@ def plant(name, h):
     else: raise SystemExit('no such fault: ' + name)
     h.P8 = np.clip(s8, 0, 255).astype(np.uint8); h.D8 = np.clip(d8 * 255 + .5, 0, 255).astype(np.uint8); return h
 FAULTS = [('two shapes changed places', 'shapes'), ('a shape missing on the lashes', 'shapes'), ('lashes painted on the lid as well', 'two_sets'), ('eyes a fifth lower', 'eye_high'), ('one eye lower than the other', 'eyes_alike'), ('eyes narrower', 'eye_wide'), ('an eye flat on the face', 'ball'), ('an eye sunk behind its lids', 'foremost'), ('a fold that hangs like a peak', 'hood'), ('a hole in the lid', 'inside hole'), ('lashes two millimetres too high', 'lash_root'), ('a lash line in waves as the eye shuts', 'lash_even'), ('lashes standing off the skin', 'lash_off'), ('lashes sunk in the skin', 'lash_sunk'), ('lashes gone half way through the blink', 'lash_kept lash_sunk'), ('hardly any lashes', 'lash_much'), ('lashes cut off short of the corner', 'lash_reach'), ('blue lashes', 'lash_brown'), ('pale lashes', 'lash_dark'),
-          ('a dotted line on the closing lid', 'dots'), ('a black outline on the closing lid', 'outline'), ('a shut lid as dark as a bruise', 'lid_tone'), ('a shut lid like a pale patch', 'lid_tone_high'), ('a crumpled lid', 'lid_rough'), ('eyes that look punched', 'over_eyes'), ('dark under the eyes', 'under_eyes'), ('a brown crack on the white', 'white'), ('a nostril painted as skin', 'nostril'), ('brows that end far out', 'brow_gap'), ('teeth showing with the mouth shut', 'mouth_shut'), ('teeth like a white line', 'teeth'), ('no lining behind the lips', 'mouth_hole'), ('two brows that read as one', 'between'), ('a face cracked where two points stand as one', 'pinholes'), ('the two lips sewn together', 'threads'), ("the face's rim moving off the body", 'seam')]
+          ('a dotted line on the closing lid', 'dots'), ('a black outline on the closing lid', 'outline'), ('a shut lid as dark as a bruise', 'lid_tone'), ('a shut lid like a pale patch', 'lid_tone_high'), ('a crumpled lid', 'lid_rough'), ('eyes that look punched', 'over_eyes'), ('dark under the eyes', 'under_eyes'), ('a brown crack on the white', 'white'), ('a nostril painted as skin', 'nostril'), ('brows that end far out', 'brow_gap'), ('teeth showing with the mouth shut', 'mouth_shut'), ('teeth like a white line', 'teeth'), ('no lining behind the lips', 'mouth_hole'), ('two brows that read as one', 'between'), ('one solid brow across the face', 'between brow_gap'), ('a face cracked where two points stand as one', 'pinholes'), ('the two lips sewn together', 'threads'), ("the face's rim moving off the body", 'seam')]
 sides = {'a hole in the lid'}; lips = {'no lining behind the lips', 'teeth showing with the mouth shut'}; caught = 0; n = 0; R0 = None
 for name, want in FAULTS:
     if ONLY and not any(o in name for o in ONLY): continue

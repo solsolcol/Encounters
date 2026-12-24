@@ -6,7 +6,7 @@ T=$(cd "$(dirname "$0")" && pwd); MP=${FACE_PY:-/home/user/mpenv/bin/python}; ND
 [ "$1" = --code ] && exec python3 -I "$T/facecode.py" "$2" "$T/standard.json"
 PROVE=; [ "$1" = --prove ] && { PROVE=1; shift; }; F=$1; shift; [ -f "$F" ] || { sed -n 2,4p "$0"; exit 2; }; F=$(realpath "$F"); SHEET=; KEEP=1
 while [ $# -gt 0 ]; do case "$1" in --sheet) SHEET=$2; shift;; --no-pass) KEEP=;; --man|--woman) ;; esac; shift; done
-D=$(mktemp -d); trap 'rm -rf "$D"' EXIT; cp "$T/facedump.mjs" "$ND/"; (cd "$ND" && node facedump.mjs "$F" "$D") > "$D/dump.log" 2>&1 || { cat "$D/dump.log"; exit 2; }
+D=$(mktemp -d); trap 'rm -rf "$D"' EXIT; trap 'exit 143' TERM INT HUP; cp "$T/facedump.mjs" "$ND/"; (cd "$ND" && node facedump.mjs "$F" "$D") > "$D/dump.log" 2>&1 || { cat "$D/dump.log"; exit 2; }
 SCALE=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]+'/index.json')).get('scale') or 0.876)" "$D") node "$T/faceraw.mjs" "$F" "$D" >> "$D/dump.log" 2>&1 || { tail -n 5 "$D/dump.log"; exit 2; }
 [ -n "$PROVE" ] && { "$MP" "$T/faceprove.py" "$D" "$T/standard.json"; exit $?; }
 echo "== $(basename "$F")"; "$MP" "$T/facecheck.py" "$D" "$T/standard.json" ${SHEET:+--sheet "$SHEET"} --json "$D/out.json" --sha "$(sha256sum "$F" | cut -d" " -f1)"; R=$?

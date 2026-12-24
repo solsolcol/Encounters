@@ -28,7 +28,7 @@ sh tools/face/facecheck <file.glb> [--sheet <picture.png>]
 It draws the finished file as the game does, without a browser: five states of the lid from 0, 45, 70 and 90 degrees, and the mouth as
 the finale's 133 spoken lines open it; and since 24 Dec 2026 it draws a MOVING face as a graphics chip does, triangle by triangle (`facedots.py`). 41 numbers are held to their limits, in three quarters of a minute (two minutes with the sheet). A
 pass is written to `tools/face/pass.json` by the file's sha256, and `chaptertest` fails any file that carries a face without one.
-`--code <parts folder or chapter .js>` reads the chapter's own code; `--prove <a file that passes>` plants 36 faults, each to be caught
+`--code <parts folder or chapter .js>` reads the chapter's own code; `--prove <a file that passes>` plants 37 faults, each to be caught
 by its own limit. The numbers never replace the eye: the sheet is opened full size, and the person seen in the game, before it goes to him.
 
 ## 3 · What a face is brought to (mm on the person's own scale)
