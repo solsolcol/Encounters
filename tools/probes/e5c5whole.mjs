@@ -3,6 +3,7 @@
    them) and passed them for five days, while in every normal sitting they were silent. So here, at every moment, what is ASKED FOR is read with whether it could be HEARD (E.sndHas):
      - each of the voice's takes as the stage is asked to say it; every line of play as it begins; every cue of every film (window.__sndMiss: asked for and not decoded);
      - Cheryl there in her room before, in and after each vision; the quick moment's answer DRAWN; each ending's music alive at the black; the card's bed up;
+     - each quick moment's ring and words whole on the page; a press in time counted by the game itself (the mirror caught);
    Passes (exit 0) only with no page error, every real press taken, nothing asked for in silence.
    (DPR=1 VIRT=50 plays the exchange in about a quarter of an hour on this box; at two pixels a point, an hour.)
      ENC_DIST=<snapshot> CHROMIUM_PATH=/opt/pw-browsers/chromium END=A CH1=0 CH2=1 G=1 PHONE=1 [DPR=1] VIRT=50 [MISS=...] [SLOWCHANGE=30] OUT=<dir> sh tools/bslot.sh node tools/probes/e5c5whole.mjs */
@@ -191,6 +192,10 @@ const read = () => p.evaluate(() => { const E = window.__enc, d = E.kitDebug(), 
   return { st: E.getState(), kind: ev ? ev.kind : null, started: ev ? ev.started : null, briefing: ev ? ev.briefing : null, down: ev ? ev.down : null,
            ring: br && !br.classList.contains('hide') ? ['live', 'held', 'band', 'near', 'shut'].filter(c => br.classList.contains(c)).join('+') : '',
            sanity: Math.round(E.kit.stat('sanity')), rec: Object.assign({}, F.rec), ex: { on: F.ex.on, press: +F.ex.press.toFixed(2), shake: +F.ex.shake.toFixed(2), crack: F.ex.crack, pose: F.ex.pose, tilt: +F.ex.tilt.toFixed(2) } }; });
+/* EVERY QUICK MOMENT'S RING AND ITS WORDS, WHOLE ON THE PAGE: their boxes read on every frame they are up, and the most either is ever past an edge kept (24 Dec 2026: the falling mirror's mark stood at a phone's upper left corner, half its ring off the page) */
+await p.evaluate(() => { const L = window.__rings = [], q = document.getElementById('evQuick'), ring = q && q.querySelector('.qring'), word = q && q.querySelector('.qword'); let on = null; if (!ring) return;
+  const past = (r) => r.width ? Math.max(0, -r.left, -r.top, r.right - innerWidth, r.bottom - innerHeight) : 0, see = () => { if (q.classList.contains('hide') || document.getElementById('event').classList.contains('hide')) on = null; else { const r = ring.getBoundingClientRect(), w = word.getBoundingClientRect();
+    if (r.width) { if (!on) L.push(on = { word: word.textContent.trim(), at: [Math.round(r.left + r.width / 2), Math.round(r.top + r.height / 2)], ring: 0, words: 0, n: 0 }); on.n++; on.ring = Math.max(on.ring, +past(r).toFixed(1)); on.words = Math.max(on.words, +past(w).toFixed(1)); } } requestAnimationFrame(see); }; requestAnimationFrame(see); });
 let rounds = 0, dms = 0, quicks = 0, lastKind = null, took = {}, t0 = Date.now();
 while (Date.now() - t0 < 1000 * 60 * (VIRT ? 90 : 20)) {   // (VIRT: a page clock stepped a frame at a time on this box plays the night ten times slower: build 125's runs stopped at the fourth round at 20 minutes)
   const r = await read();
@@ -250,19 +255,20 @@ while (Date.now() - t0 < 1000 * 60 * (VIRT ? 90 : 20)) {   // (VIRT: a page cloc
       const isDoor = K === 'A' && /P/.test(LEDGER) && quicks === 1, miss = isDoor ? MISS.has('door') : MISS.has('catch');
       /* (pressed first, then photographed: the ring closes in a second of the game's clock, and a picture taken first on
          this box took longer than that) */
-      /* (two drawn frames first: a press inside the ring's first 0.15 s is not a press, by design, and this box's first
-         frame after the ring opens can come inside it: build 34's C read a miss for a press made too soon) */
-      if (!miss) { if (VIRT) await untilMs((await nowMs()) + 380); else await frames(2);
+      /* (0.38 s of the ring's OWN clock first: a press inside its first 0.15 s is not a press, by design. It was two drawn frames, 33 ms on a real graphics card: on 24 Dec 2026 three nights read "Too late" for a press the game had rightly not
+         taken. Build 34's C had read the same in software, from its side) */
+      if (!miss) { await p.waitForFunction(() => { const d = window.__enc.kitDebug().event; return !d || d.kind !== 'timed' || d.t >= 0.38; }, null, { polling: 'raf', timeout: 60000 });
         if (PHONE) await tapAt(FX, FY); else await p.keyboard.press('e'); log('QUICK pressed', isDoor ? 'door' : 'catch');
         await shot(isDoor ? 'quick-door-pressed' : 'quick-catch-pressed'); }
       else { await sleep(250); await shot(isDoor ? 'quick-door' : 'quick-catch'); log('QUICK let run out', isDoor ? 'door' : 'catch'); }
       Q.done = true;
     }
   } else if (r.kind === 'guard') {
-    /* THE NIGHT's card at the ending's last picture: read, photographed, CONTINUE pressed */
-    if (!took.card) { took.card = true; await sleep(900);
-      const words = await p.evaluate(() => { const b = document.getElementById('evPrompt'); return b ? b.innerText : ''; });
-      log('THE NIGHT card:', JSON.stringify(words)); await shot('night-card'); await tapEl('evBtn'); log('CONTINUE pressed'); }
+    /* A CARD OF THE NIGHT'S, KNOWN BY ITS WORDS: each is read, photographed and its CONTINUE pressed once. (24 Dec 2026: "one card a night" was the rule here, and DON'T MOVE is told on such a card too since it has two of them:
+       the probe pressed that one and stood at the ending's last card of three nights for eight minutes.) A card still up three seconds after its press is pressed again */
+    const words = await p.evaluate(() => { const b = document.getElementById('evPrompt'); return b ? b.innerText.trim() : ''; }), C = took.cards || (took.cards = {});
+    if (words && (!C[words] || Date.now() - C[words] > 3000)) { if (!C[words]) { await sleep(900); log('THE NIGHT card:', JSON.stringify(words)); await shot(/^Your night/.test(words) ? 'night-card' : 'night-card-' + (Object.keys(C).length + 1)); }
+      C[words] = Date.now(); await tapEl('evBtn'); log('CONTINUE pressed'); }
   } else if (r.kind === 'tap') {
     if (!took.change) { took.change = true; await sleep(600 + 1000 * SLOWCHANGE); await shot('change-the-room'); await tapEl('evBtn'); log('CHANGE THE ROOM pressed'); }
   } else {
@@ -274,6 +280,8 @@ while (Date.now() - t0 < 1000 * 60 * (VIRT ? 90 : 20)) {   // (VIRT: a page cloc
 }
 await up();
 const fin = await read(); log('after the exchange', JSON.stringify(fin.rec), 'sanity', fin.sanity, 'state', fin.st);
+/* (a press in time is worth what the GAME made of it: the mirror caught, A's door held shut, by its own record of the night) */
+if (!MISS.has('catch') && fin.rec.mirror !== true) fails.push('catch-not-counted'); if (K === 'A' && /P/.test(LEDGER) && !MISS.has('door') && fin.rec.door !== true) fails.push('door-not-counted');
 await p.waitForFunction(() => window.__enc.getState() !== 'cine', null, { timeout: 600000, polling: 500 }).catch(() => {});
 await sleep(2000); await shot('card');
 log('end', await p.evaluate(() => window.__enc.getState()));
@@ -283,6 +291,7 @@ console.log('THEVADA', JSON.stringify(await p.evaluate(() => window.__tvlog || n
 console.log('ASKED FOR AND NOT DECODED', JSON.stringify(await p.evaluate(() => window.__sndMiss)));
 console.log('THE QUICK ANSWERS DRAWN', JSON.stringify(await p.evaluate(() => window.__qfx)));
 console.log('CHERYL IN HER ROOM (state, + there, - gone)', JSON.stringify(await p.evaluate(() => window.__her)));
+const rings = await p.evaluate(() => window.__rings || []); console.log('THE RINGS (where, and the most the ring and its words were ever past the page, in pixels)', JSON.stringify(rings)); if (rings.some(r => r.ring > 1 || r.words > 1)) fails.push('ring-off-the-page');
 console.log('SOUNDS ASKED FOR', await p.evaluate(() => Object.keys(window.__sndSeen).length)); const deaf = await p.evaluate(() => window.__sndMiss.length);
 const mute = await p.evaluate(() => (window.__tvlog || []).filter(q => !q[3]).map(q => q[0])), gone = await p.evaluate(() => window.__her.some(q => q[0] === 'play-')), undrawn = await p.evaluate(() => window.__qfx.filter(q => !q[2]).length);
 console.log('THE VOICE NOT DECODED', JSON.stringify(mute)); console.log('SHE WAS GONE IN PLAY', gone); console.log('ANSWERS NOT DRAWN', undrawn);

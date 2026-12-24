@@ -2,7 +2,7 @@
    at a time until every item the game has was in it; each is lifted by a real click (a real tap on a phone), read, and put down again by a second one, as a player looks through it. A picture of the whole window with nothing picked, with the item of the fewest words and with the item of the most; and of every item the words' own box with the hint
    under it, at the page's own pixels, to be laid side by side. One line an item: its picture's size, the hint shown or not, how much of its words is out of sight and whether the page says so, its name whole or cut, its smallest letters, and anything of the window that
    moved or left the page when it was picked.
-     ENC_DIST=<build> CHROMIUM_PATH=... SIZE=1280x720 [PHONE=1 BARS=56] OUT=<folder> node tools/gpu/owedbag.mjs */
+     ENC_DIST=<build> CHROMIUM_PATH=... SIZE=1280x720 [PHONE=1 BARS=56] [TURN=1] OUT=<folder> node tools/gpu/owedbag.mjs */
 import { chromium } from 'playwright'; import fs from 'node:fs'; import { fileURLToPath } from 'node:url'; import { LAUNCH } from '../../testlib.mjs'; import { openPlay, run, steady } from '../hud/states.mjs';
 const [W, H] = process.env.SIZE.split('x').map(Number), PHONE = !!process.env.PHONE, OUT = process.env.OUT; fs.mkdirSync(OUT, { recursive: true });
 const M = fs.readFileSync(fileURLToPath(new URL('../../src/main.js', import.meta.url)), 'utf8'), from = M.indexOf('const ITEM_DEFS = {'), body = M.slice(from, M.indexOf('\n};', from)), ITEMS = [...body.matchAll(/^  (\w+): \{/gm)].map(m => m[1]);
@@ -16,6 +16,14 @@ const read = () => p.evaluate(() => { const $ = (s) => document.querySelector(s)
   if (info) { out.unseen = info.scrollHeight - info.clientHeight; const words = [...info.querySelectorAll('h4, p, .rar')].filter(e => e.textContent.trim() && getComputedStyle(e).display !== 'none'); out.small = words.length ? Math.min(...words.map(e => parseFloat(getComputedStyle(e).fontSize))) : null; out.letters = words.reduce((n, e) => n + e.textContent.trim().length, 0);
     const low = Math.max(0, ...words.map(e => e.getBoundingClientRect().bottom)); out.under = I ? +(low - I[3]).toFixed(1) : null; out.more = !!document.querySelector('#inv .winCue.on'); out.cls = $('#inv .invPanel').className; }
   return out; });
+if (process.env.TURN) { /* TURN=1: every item with a model, drawn as its small picture draws it (256 pixels a side, the same tilt), at 48 places of its turn, as it was framed (`whole` not asked) and as it is: the pixels of it that lie on each edge of the picture, and the share of the picture's height it fills. A thing on the edge is a thing cut */
+  const turn = await p.evaluate(async (ids) => { const E = window.__enc, out = {}, c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d', { willReadFrequently: true });
+    for (const id of ids) { let r = null; for (let k = 0; k < 60 && !r; k++) { try { r = E.ivShot(id, 256, 256, 0, 0.34, true); } catch { r = null; } if (!r) await new Promise(q => setTimeout(q, 100)); } if (!r) continue; const o = out[id] = {};
+      for (const [n, w] of [['was', false], ['is', true]]) { const m = { top: 0, foot: 0, left: 0, right: 0, tall: 0 }; for (let i = 0; i < 48; i++) { const q = E.ivShot(id, 256, 256, i / 48 * Math.PI * 2, 0.34, w), im = new Image(); im.src = q.url; await im.decode(); g.clearRect(0, 0, 256, 256); g.drawImage(im, 0, q.bh - 256, 256, 256, 0, 0, 256, 256);
+          const d = g.getImageData(0, 0, 256, 256).data, on = (x, y) => d[(y * 256 + x) * 4 + 3] > 24; let t = 0, f = 0, l = 0, rr = 0, y0 = 256, y1 = -1; for (let j = 0; j < 256; j++) { t += on(j, 0); f += on(j, 255); l += on(0, j); rr += on(255, j); } for (let y = 0; y < 256; y++) for (let x = 0; x < 256; x += 2) if (on(x, y)) { y0 = Math.min(y0, y); y1 = Math.max(y1, y); break; }
+          m.top = Math.max(m.top, t); m.foot = Math.max(m.foot, f); m.left = Math.max(m.left, l); m.right = Math.max(m.right, rr); m.tall = Math.max(m.tall, y1 - y0 + 1); } o[n] = m; } }
+    return out; }, ITEMS);
+  for (const [id, o] of Object.entries(turn)) console.log(JSON.stringify({ turned: id, was: o.was, is: o.is })); }
 const rest = await read(); await p.screenshot({ path: `${OUT}/0-nothing-picked.png` }); console.log(JSON.stringify({ size: W + 'x' + H, items: ITEMS.length, rest })); const rows = [];
 const tap = async (id) => { const at = await p.evaluate((id) => { const el = document.querySelector('#inv .slot[data-item="' + id + '"]'); el.scrollIntoView({ block: 'nearest' }); const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, id); if (PHONE) await p.touchscreen.tap(...at); else await p.mouse.click(...at); await p.waitForTimeout(800); };
 const gone = (a, b) => a && b && a.some((v, i) => Math.abs(v - b[i]) > 1.5);
