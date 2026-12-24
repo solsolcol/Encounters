@@ -104,7 +104,8 @@ def run_of(id_):
     if f.exists() and f.read_text().strip(): return a, f.read_text().strip()
     want = {j['name'] for j in a['jobs']}; t = time.time()
     while time.time() - t < 420:
-        for r in api('actions/workflows/farm.yml/runs?per_page=12&event=push').get('workflow_runs', []):
+        for r in api('actions/workflows/farm.yml/runs?per_page=30&event=push').get('workflow_runs', []):
+            if r['head_sha'] == a['tip'] and r['status'] != 'completed': t = time.time()      # (it is there, and its plan waits for a machine like everything else)
             if r['head_sha'] == a['tip'] or sh('git', 'merge-base', '--is-ancestor', a['tip'], r['head_sha']).returncode == 0:
                 J = api(f'actions/runs/{r["id"]}/jobs?per_page=100')['jobs']
                 if want & {j['name'] for j in J}: f.write_text(str(r['id'])); return a, str(r['id'])
@@ -217,7 +218,7 @@ HARD = {'hud': 120, 'final': 60, 'walk': 60, 'fixture': 120, 'leak': 60}
 # the longest begin first (their seconds there, 24 Dec 2026), so that all end about together
 LONG = ['fixture', 'hud', 'walk', 'leak', 'resume', 'final', 'restart', 'inv', 'menu', 'sound', 'tick', 'perf', 'sanity', 'pile', 'state']
 # RED THERE, GREEN ON THE CARD, the same day: they read a moment after a fixed wait, and a machine that draws in software is not there yet. They stay on the rented machine (REAL_GPU=1); asked by name they run here all the same
-CARD = {'step': 'the decision has not opened again 4 s after the key', 'cine': "a scene's fade and the prologue's black are read a drawn frame too soon", 'leak': 'pieces are counted after a fixed wait: green there on 195, red on 197, green on the card', 'hud motion': 'three cases of 192 had not come to rest in time; its other seven checks are green there'}
+CARD = {'fixture': 'an hour and more there, 14 minutes on the card; its shove and its hidden tab are read by the clock', 'step': 'the decision has not opened again 4 s after the key', 'cine': "a scene's fade and the prologue's black are read a drawn frame too soon", 'leak': 'pieces are counted after a fixed wait: green there on 195, red on 197, green on the card', 'hud motion': 'three cases of 192 had not come to rest in time; its other seven checks are green there'}
 def harness(names, o):
     t = (R / 'runtests.mjs').read_text(encoding='utf-8'); L = re.findall(r"name: '(\w+)',\s*file: '([\w.]+)'.*?group: '(\w+)'", t)
     if len(L) < 20: sys.exit('runtests.mjs is not written as it was: its list cannot be read')
