@@ -21,3 +21,9 @@
   for (const A of [window.BaseAudioContext, window.AudioContext, window.OfflineAudioContext]) if (A && A.prototype.decodeAudioData) A.prototype.decodeAudioData = function (d, ok) { const B = this.createBuffer(1, 441, 44100); if (ok) ok(B); return Promise.resolve(B); };
   window.__glStub = true;
 })();
+/* THE REST OF WHAT A CHECK NEVER LOOKS AT: a canvas painted by code (signs, labels, the painted textures) is painted with nothing; and once the engine is up, its renderer does only what the numbers need of it (every place in the world brought up to date, as
+   a drawing would), never the walk through everything there is to draw */
+(() => {
+  const nil = function () {}; for (const C of [window.CanvasRenderingContext2D, window.OffscreenCanvasRenderingContext2D]) if (C) for (const n of ['fillRect', 'strokeRect', 'clearRect', 'fill', 'stroke', 'drawImage', 'fillText', 'strokeText', 'putImageData']) if (C.prototype[n]) C.prototype[n] = nil;
+  let e; Object.defineProperty(window, '__enc', { configurable: true, get: () => e, set: (v) => { e = v; const R = v && v.renderer; if (!R || R.__quiet) return; R.__quiet = true; const seen = R.render; R.render = (scene, camera) => { if (scene.matrixWorldAutoUpdate === true) scene.updateMatrixWorld(); if (camera.parent === null && camera.matrixWorldAutoUpdate === true) camera.updateMatrixWorld(); }; R.__render = seen; R.compile = () => new Set(); R.initTexture = nil; } });
+})();
