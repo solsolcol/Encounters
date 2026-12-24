@@ -81,6 +81,8 @@ SINCE BUILD 175 (24 Dec 2026, R180: "this current state is still not good enough
    terror said out loud is read as wonder). Read back by `mind/readable.py`, which is right on 63 % of real photographs: a lead; the drawn face is looked at.
 4. THE LISTENING FACES (`learn/life.py`, `data/life-rows.json.gz`): the packer lays a real person's silent face under everyone who is not speaking, in the kind that fits the scene's mood. A face is silent seven tenths of the time.
 5. ITS SKIN (`masters/v33.0/people/skins.sh`, `surface/skinsheet.py`; `SKIN55` in `c_zface.js` is the shape): lines that come with the muscles, the blood's colour, wet lids, a mouth lit through its lips. A face that asks for none is drawn as before, letter for letter.
+6. THE QUIET FACE (build 177, 24 Dec 2026, R184 to R187; docs/V34.0-FACES-PLAN.md section 8.4): `ease`, `hold`, `lids`, `bed`, `smile`, `blood` in `FACE.person`, a person's own; eyes open, both sides of the mouth the same, nothing that the story did not move; lips made
+   from the words (`tools/face/voice/lips.py`), timed by the sound's own clock. The motion check refuses a face that is not still.
 
 BEFORE IT (a chapter on a head of eleven movements), GENERAL, copied whole from `masters/v33.0/parts`: in `c_cast.js` `faceU`, `LIDGLSL`, `LIDVERT`, `lidHook`, `lashHook`, `mouthHook`,
 `lidLine`, `filmLightHook`, `facePlace`; in `c_zface.js` `FM`, `lipsAt`, `lidK`, `blinkAt`, `eyesGo`, `faceOf`, `faceLay`, `feelW`,

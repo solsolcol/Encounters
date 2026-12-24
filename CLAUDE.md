@@ -2312,6 +2312,8 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
    talks, a real person's listening face under whoever is silent, lines, blood and wet lids on the skin, the heads cleaned, 110 lines acted again. docs/V34.0-FACES-PLAN.md section 8.3 (what was wrong, thirteen points), docs/FACE-STANDARD.md section 5 (what every new person gets, in order). The other chapters' faces come after his word on these.
    Build 176 (24 Dec 2026, R181's list; LIVE, deploy 6b2d20aa73da7b188e1b8325; snapshot /home/user/e55-s176a, chapter sha1 c0f78c4c1c43): the real light in the two corridors and the lobby, each place in its own white (b_world.js RLW; 1203 and 1205 keep their blue, judged twice);
    Cheryl's face in her fall; a tapped item's words in the bag on a phone turned sideways.
+   Build 177 (24 Dec 2026, R184 to R187; LIVE, deploy 6b2d28ada0900c95e402576c; snapshot /home/user/e55-s177a, chapter sha1 9773f6732a88): THE QUIET FACE: eyes open, everything felt small, slow and even, Zavier calm in every scene; the lips made from every sound of
+   every word and timed by the sound's own clock. docs/V34.0-FACES-PLAN.md section 8.4; the motion check refuses a face that is not still.
    STILL OWED: his word on the opening's stutter (R109: his phone, or its ?diag). SEASON 2: "Not yet", his tap of 24 Dec 2026 (R183): never raised again until he does (its plan: docs/V34.0-SEASON2-PLAN.md).
   HIS ASKS OF THREE DAYS, EACH WITH ITS STATE: docs/V33.0-E5C5-ASKS.md and his
    page https://claude.ai/artifact/GvGJDFm1WfqdpoXTfJuq9e, both written by masters/v33.0/asks/asks.py (a new message is a row there too).
