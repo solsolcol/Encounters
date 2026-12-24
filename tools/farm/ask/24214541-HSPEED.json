@@ -1,0 +1,14 @@
+{
+ "id": "24214541-HSPEED",
+ "by": "H-SPEED",
+ "commit": "acca14b99ae0f466a9cb063b786ce60d132c2765",
+ "jobs": [
+  {
+   "name": "fixture",
+   "run": "node runtests.mjs fixture",
+   "mins": 120,
+   "want": "build browser"
+  }
+ ],
+ "patch": "24214541-HSPEED.patch"
+}
