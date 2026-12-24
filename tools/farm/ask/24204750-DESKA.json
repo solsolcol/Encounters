@@ -1,0 +1,32 @@
+{
+ "id": "24204750-DESKA",
+ "by": "DESK-A",
+ "commit": "c18ac127c4e84ae609e0ed18c1e9bfaa30de747a",
+ "jobs": [
+  {
+   "name": "motion check",
+   "run": "QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "faces on the lines",
+   "run": "node tools/face/lates.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "every chapter",
+   "run": "node runtests.mjs chapter && node tools/namescan.mjs | tail -n 3",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "text",
+   "run": "node runtests.mjs text",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "24204750-DESKA.patch"
+}
