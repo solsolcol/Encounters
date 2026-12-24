@@ -81,7 +81,9 @@ def waiting(fresh=60):
     import concurrent.futures as fu
     L = [r for r in api('actions/workflows/farm.yml/runs?per_page=100', fresh=fresh).get('workflow_runs', []) if r['status'] != 'completed']
     with fu.ThreadPoolExecutor(4) as P: Q = list(P.map(lambda r: jobs_of(r['id'], 2 * fresh), L))
-    return [dict(run=str(r['id']), name=j['name'], on=j['status'] == 'in_progress', t=r['created_at'], since=j.get('started_at'), what=r['head_commit']['message'].splitlines()[0]) for r, J in zip(L, Q) for j in J if j['status'] != 'completed']
+    dead = set((R / 'tools/farm/dropped.txt').read_text().split('\n')) if (R / 'tools/farm/dropped.txt').exists() else set(); of = {f.read_text().strip(): f.parent.name for f in HOME.glob('*/run')}
+    def gone(r, j): m = re.match(r'(\d+) · ', j['name']); return of.get(str(r['id'])) in dead or bool(m and 'build ' + m[1] in dead)      # (taken back: 15 seconds each when its turn comes)
+    return [dict(gone=gone(r, j), run=str(r['id']), name=j['name'], on=j['status'] == 'in_progress', t=r['created_at'], since=j.get('started_at'), what=r['head_commit']['message'].splitlines()[0]) for r, J in zip(L, Q) for j in J if j['status'] != 'completed']
 
 # ---- THE LEDGER (MAIN, 24 Dec 2026: "what is ASKED TWICE is done once ... an older ask of the same agent for the same thing, overtaken by a newer patch, is dropped before it begins"): every job asked by anybody on this machine of ours, by what it would try
 LEDGER = pathlib.Path('/tmp/enc-farm/ledger.json')
@@ -107,7 +109,7 @@ def secs_of(name, on2):
     return T.get(n, (240, 45) if n.startswith('walk') else (260, 120))[1 if on2 else 0]
 def when():
     """how long an ask of now would wait, in seconds: (at GitHub, at the second machine). GitHub's by what waits there over its twenty; the other's by what was asked of it over seven lanes (it cannot answer us from there: farm.py now)"""
-    try: W = waiting(); g = sum(secs_of(j['name'], 0) + 35 for j in W if not j['on']) / 20
+    try: W = waiting(); g = sum(35 if j['gone'] else secs_of(j['name'], 0) + 35 for j in W if not j['on']) / 20
     except RuntimeError: g = 0
     with Ledger() as L: J = sorted((x['t'], x['secs']) for x in L if x['at'] == 'card2' and not x.get('gone'))
     f = 0
@@ -333,9 +335,10 @@ def reach(J, patch):
 def now():
     """one glance: what waits, what runs, where, since when, for whom"""
     W = waiting(); age = lambda j: (time.time() - __import__('calendar').timegm(time.strptime(j['t'], '%Y-%m-%dT%H:%M:%SZ'))) / 60; Q = [j for j in W if not j['on']]; who = {}
+    back = sum(j['gone'] for j in Q); Q = [j for j in Q if not j['gone']]
     for j in Q: m = re.search(r' by ([\w-]+)', j['what']) or re.search(r'(build \d+)', j['what']); k = m[1] if m else '?'; who[k] = who.get(k, 0) + 1
     o = max(Q, key=age) if Q else None; g, c = when(); film = sum(bool(re.search(r'(phone|desk) \d+$', j['name'])) for j in Q)
-    say(f'GITHUB: {len(W) - len(Q)} of 20 machines at work, {len(Q)} jobs wait ({film} of them films)' + (f', the oldest {age(o):.0f} min ({o["name"][:40]}); whose: ' + ', '.join(f'{k} {n}' for k, n in sorted(who.items(), key=lambda x: -x[1])[:8]) if o else '') + f'; about {g / 60:.0f} min for a new one')
+    say(f'GITHUB: {sum(j["on"] for j in W)} of 20 machines at work, {len(Q)} jobs wait ({film} of them films' + (f'; {back} more are taken back already' if back else '') + ')' + (f', the oldest {age(o):.0f} min ({o["name"][:40]}); whose: ' + ', '.join(f'{k} {n}' for k, n in sorted(who.items(), key=lambda x: -x[1])[:8]) if o else '') + f'; about {g / 60:.0f} min for a new one')
     if CARD2.exists():
         d = json.loads(CARD2.read_text()); say(f'THE SECOND MACHINE: about {c / 60:.0f} min for a new one by what was asked of it' + (f'; HELD: {d["held"]}' if d.get('held') else '') + f'. Its own words, measured: mcp__Higgsfield__gpu_rental_exec, session_id {d["session"]}, command: python3 -I /root/farm/card.py now')
     else: say('THE SECOND MACHINE: off')
