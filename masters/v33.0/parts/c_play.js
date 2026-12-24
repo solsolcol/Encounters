@@ -72,9 +72,8 @@
     /* WHO SAYS IT TALKS FROM THE LINE'S OWN START and rests after (v11.4), and looks at the lens */
     const SPEAKER = { ch: () => cast.cheryl };
     function speakerStarts(name) {
-      const L = LINES[name], f = L && SPEAKER[L[0]]; if (!f) return;
-      const P = f(); if (!P || !P.ready || P.hidden) return;
-      faceSay(name);                                                // (R69: her lips on the line's own sounds, c_zface.js)
+      faceSay(name); const L = LINES[name], f = L && SPEAKER[L[0]]; if (!f) return;
+      const P = f(); if (!P || !P.ready || P.hidden) return;      // (R69, R170: `faceSay`: her lips on the line's own sounds, or how she takes another's line: c_zface.js)
       if (P.talkTake && !P.stillTalk) talk(P, SECS[name] || 2.5);
       gaze(P, 'lens', { secs: 0.7, reach: 0.7 });
       after((SECS[name] || 2.5) + 0.6, () => { if (P.gaze && P.gaze.target === 'lens') gaze(P, null, { secs: 1.0 }); });

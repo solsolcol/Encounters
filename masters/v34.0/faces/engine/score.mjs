@@ -1,6 +1,6 @@
 /* score.mjs · FROM A LINE'S NOTE TO ITS SCORE (R170; an offline tool's: nothing of this runs on a phone). A line's acting note, in plain words (masters/v34.0/faces/notes/<chapter>.txt), and the
    moment each word is said (tools/face/voice/say.py) become the line's SCORE: a short list of what each muscle does and when, where the eyes go, the head's beats, the blinks, and the same for
-   whoever is listening. The phone only plays it (mix.mjs). The words a note may use, and the sixteen feelings, are docs/research/V34.0-FACES-MIND.md's (../mind/feelings.json).
+   whoever is listening. The phone only plays it (mix.mjs). The words a note may use, and the eighteen feelings, are docs/research/V34.0-FACES-MIND.md's (../mind/feelings.json).
      score(key, note, L, seed) -> { secs, ev, look, beat, blink, pose, quiet, blank, mute, hear: { <who>: { ev, pose } } }
    ev: [muscle, strength, starts, rises over, begins to go, goes over, settles after, settles to, breathes every, by how much]; every time in seconds from the voice's own start. */
 import fs from 'node:fs';
@@ -8,7 +8,7 @@ const HERE = new URL('.', import.meta.url).pathname; export const FEEL = JSON.pa
 export const SWALLOW = 90, BREATH = 91;                                            // two that are no face muscle by themselves: mix.mjs AU lays each on several
 const UPPER = new Set([1, 2, 4, 5, 6, 7, 43]);
 export const MUCH = { 'a trace': 0.25, 'a little': 0.5, clearly: 1, strongly: 1.35, fully: 1.8 }, HIDE = { 'none of it': 1, 'some of it': 0.7, 'most of it': 0.35, 'all of it': 0.12 };
-export const WORDS = { frightened: 'fear', terrified: 'terror', uneasy: 'dread', relieved: 'relief', polite: 'polite', amused: 'smile', concerned: 'concern', doubtful: 'doubt', puzzled: 'doubt', ashamed: 'shame', 'near tears': 'grief', hurt: 'grief', tired: 'tired', reverent: 'reverence', calm: 'authority', angry: 'anger', disbelieving: 'disbelief', possessed: 'possessed' };
+export const WORDS = { frightened: 'fear', terrified: 'terror', uneasy: 'dread', relieved: 'relief', polite: 'polite', amused: 'smile', concerned: 'concern', doubtful: 'doubt', puzzled: 'puzzled', ashamed: 'shame', 'near tears': 'grief', hurt: 'hurt', tired: 'tired', reverent: 'reverence', calm: 'authority', angry: 'anger', disbelieving: 'disbelief', possessed: 'possessed' };
 const ACTS = ['nods', 'shakes her head', 'shakes his head', 'lifts her brows', 'lifts his brows', 'frowns', 'blinks', 'breathes in', 'breathes out', 'swallows', 'presses her lips', 'presses his lips', 'goes still', 'flash', 'the smile goes', 'the smile comes'];
 const near = (w, L) => { const d = (a, b) => { const m = [...Array(a.length + 1)].map((_, i) => [i]); for (let j = 1; j <= b.length; j++) m[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) m[i][j] = Math.min(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return m[a.length][b.length]; }; return [...L].sort((a, b) => d(w, a) - d(w, b))[0]; };
 export const chance = (n, seed) => { let h = Math.imul(n | 0, 0x9E3779B1) ^ Math.imul((seed | 0) + 0x7F4A7C15, 0x85EBCA6B); h = Math.imul(h ^ (h >>> 15), 0x2C1B3C6D); h = Math.imul(h ^ (h >>> 12), 0x297A2D39); return ((h ^ (h >>> 15)) >>> 0) / 4294967296; };

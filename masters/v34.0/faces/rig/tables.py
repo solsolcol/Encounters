@@ -27,4 +27,6 @@ for j in range(5): d = r.mlink[1][:, None] * meet[j][r.mlink[0]]; i = np.where(n
 for (a, b), c in r.cm.items(): i = np.where(c < -3e-5)[0]; O['ci_%s+%s' % (a, b)] = i.astype(np.uint16); O['cd_%s+%s' % (a, b)] = (c[i] / SC).astype(np.float32)
 # WHERE EACH POINT STANDS AMONG THE SHIPPED FILE'S: its own point, or the two or three round it
 P0 = f.h.P['face']['pos'].astype(float); D, I = cKDTree(P0).query(V / SC, k=3); W = 1 / np.maximum(D, 1e-7); W[D[:, 0] < 2e-6] = [1, 0, 0]; W /= W.sum(1, keepdims=True); O['src'] = I.astype(np.uint32); O['srcw'] = W.astype(np.float32); O['shipped'] = P0.astype(np.float32)
+
+if getattr(r, 'lashup', None) is not None: O['lashUp'] = r.lashup.astype(np.float32)
 O['names'] = np.array(['blink', 'lookX', 'lookY'] + names + ['lipMeet%d' % j for j in range(5)]); np.savez_compressed(out, **O); print('%s: %d points, %d triangles, %d shapes, %.1f entries a point, %d corrections; %.2f MB' % (who, n, len(f.T), len(O['names']), tot / n, len(r.cm), os.path.getsize(out) / 1e6))

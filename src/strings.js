@@ -253,6 +253,10 @@ Object.assign(window.__TEXT__, {
   'credits.osm':            'The streets and buildings round Aljunied station',
   'credits.osmWho':         'Map data © OpenStreetMap contributors · Open Database Licence (ODbL)',
   'credits.osmLink':        'openstreetmap.org/copyright',
+  // v34.0 · the shared face every head's fifty movements are taken from (R170: masters/v34.0/faces/rig; its licence kept there)
+  'credits.ict':            'How a face moves: the movements of the people’s faces, their teeth and tongues',
+  'credits.ictWho':         'ICT-FaceKit · USC Institute for Creative Technologies · MIT Licence',
+  'credits.ictLink':        'github.com/USC-ICT/ICT-FaceKit',
   'credits.anim':        'Animation, two of the crowd, and the soldiers’ takes',
   'credits.animWho':     'The mother’s takes, two seated characters, and the recruits’ takes · Mixamo',
   'credits.animLink':    'mixamo.com',

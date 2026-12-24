@@ -5,6 +5,7 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import { clone as skeletonClone } from 'three/examples/jsm/utils/SkeletonUtils.js';   // v15.2: wrapped by cloneSkinned() below
 import LIGHT_SEEDS from './lightseeds.json';
 import HUD_LAYOUT from './hudlayout.json';   // v30.0: the HUD's one registry (docs/HUD-LAYOUT-PLAN.md §8): what stays, what gives way and how
+import { FACES } from './faces/index.mjs';      // v34.0: THE EXPRESSION ENGINE (the hundred-and-tenth seam)
 import { makeVision, VIS_LAYER } from './vision.js';   // v27.0: SPIRIT VISION's picture (the fiftieth seam)   // v15.1: the light counts each chapter's films and scenes reach (THE LIGHT COUNTS)
 /* v14.14: every loader the engine hands out READS MESHOPT. Chad's amulets
    ship at full detail (every triangle of the scan, "ALL amulets must always
@@ -14400,6 +14401,12 @@ const CHCTX = {
   kit: KIT,                        // v7.0: the play kit — declared by a chapter, absent for chapters 1–5
   plantTrees,                      // v6.15: a stand of Chad's trees, mixed and dealt from a seed
   assetBytes, rescueTextures, redoShadows, loadImageTexture,
+  /* v34.0 · THE HUNDRED-AND-TENTH SEAM: THE EXPRESSION ENGINE (R170; src/faces, docs/V34.0-FACES-PLAN.md). One engine for every
+     face in the game: a chapter says who has a face, its scenes' moods and when each line is said; the lips, brows, cheeks, lids,
+     blinks and the listening are worked out from the script and the clock. `load(key)` fetches a chapter's lines (assets/faces-<chapter>.json,
+     an asset key like any other, so the curtain waits for it), asked for three times before it is given up; a chapter that never
+     asks fetches nothing and runs nothing of it */
+  faces: { ...FACES, load: (key) => { const go = (n) => assetBytes(key).then(b => FACES.book(JSON.parse(new TextDecoder().decode(b)))).catch(e => { if (n < 3) return new Promise(r => setTimeout(r, 900 * n)).then(() => go(n + 1)); console.error('[faces] ' + key + ': ' + ((e && e.message) || e)); throw e; }); return go(1); } },
   cnv, makeSoftDot, makeGround, makeGrass, makeConcrete, makeLacquer, makeHellNote,
   getState: () => state,           // `state` is declared below; read at call time
   startDecision,                   // a hoisted declaration, so naming it here is safe

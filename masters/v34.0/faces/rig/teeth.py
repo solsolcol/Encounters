@@ -56,11 +56,32 @@ def lay(r, who):
     faceT = f.T; ring = np.where((np.abs(f.V[:, 0] - XM) < 0.045) & (np.abs(f.V[:, 1] - yl) < 0.050) & (f.V[:, 2] > zl - 0.060))[0]; mk = np.zeros(len(f.V), bool); mk[ring] = True; ST = faceT[mk[faceT].all(1)]; jo = r.X[r.new['jawOpen']]; sm = r.X[r.new['mouthSmile_L']] + r.X[r.new['mouthSmile_R']] + 0.8 * (r.X[r.new['mouthUpperUp_L']] + r.X[r.new['mouthUpperUp_R']]); full = E; lit = np.zeros(len(use)); sh = np.where(of == 0, 0.0, 1.0)
     for w, (a, b) in ((0.5, (0.22, 0.45)), (0.5, (0.62, 0.15))): S_ = f.V + jo * a + sm * b; M_ = A + full * a; NN = normals(M_, Tn); tri = np.concatenate([S_[ST].reshape(-1, 9), M_[Tn].reshape(-1, 9)]).astype(np.float32); D = rays(NN); out = np.zeros(len(M_), np.float32); FD.L_.shut(len(M_), np.ascontiguousarray((M_ + NN * 0.0002).astype(np.float32)), np.ascontiguousarray(D.reshape(-1, 3)), D.shape[1], len(tri), np.ascontiguousarray(tri), 0.05, out); lit += w * (1 - out)
     lit = lit / np.percentile(lit[cen], 90); lit = np.clip(lit, 0, 1.05); hw_ = 0.5 * (f.ends[1] - f.ends[0]); lit = lit * (1 - 0.72 * smo_(0.50, 1.05, np.abs(A[:, 0] - XM) / hw_)) * (1 - 0.70 * smo_(0.010, 0.034, A[cen][:, 2].max() - A[:, 2]))      # (and it goes into the mouth's own shade toward the corners and the throat)
-    lit[of == 1] = np.minimum(lit[of == 1] * 1.35, 0.95); C = C * (0.08 + 0.92 * lit ** 0.85)[:, None]
+    lit[of == 1] = np.minimum(lit[of == 1] * 1.6, 1.0)
+    # (enamel lets light through it: the side a tooth turns to the next one takes two thirds of its own face's light, never a crack's black)
+    for k in range(20):
+        i = np.where(toot == k)[0]
+        if len(i) < 8: continue
+        fr_ = i[A[i, 2] > np.percentile(A[i, 2], 70)]; own_ = float(np.median(lit[fr_])); back = smo_(0.0, 0.0050, A[fr_][:, 2].max() - A[i, 2]); lit[i] = np.maximum(lit[i], own_ * (0.70 - 0.45 * back))
+    C = C * (0.08 + 0.92 * lit ** 0.85)[:, None]; C[toot >= 0] *= 0.885      # (the face standard's own limit: no whiter than three fifths of white)
     # how much of the jaw's own turn each new point takes, by the shared face; said in the old rows' own measure of an open jaw, which is what the linings' shares are read against (rig.py mouth)
     Rn, tn = rigid(A[of == 1], (A + E)[of == 1]); own = A @ Rn.T + tn - A; part_ = np.clip((E * own).sum(1) / np.maximum((own * own).sum(1), 1e-12), 0, 1); part_[of == 0] = 0; part_[of == 1] = 1; ol = np.where(lb == [c for c in old if old[c] == 'lower teeth'][0])[0]; Ro, to = rigid(V0[ol], V0[ol] + J0[ol]); J1 = part_[:, None] * (A @ Ro.T + to - A)
+    N[toot >= 0] += np.array([0, 0, 1.15]); N /= np.linalg.norm(N, axis=1, keepdims=True)      # (and light goes round in enamel: a tooth's side, turned from every lamp, was drawn black; its own shade is a third less than its face)
+    # AND BEHIND THE GAPS BETWEEN THE TEETH, A BAND OF THEIR OWN COLOUR: a line of night between two teeth read as grout (his "Don't say that", nine seconds in)
+    bA, bC, bT, bO = [], [], [], []
+    for row, dr in ((range(10), 1), (range(10, 20), -1)):
+        c_ = []
+        for k in row:
+            i = np.where(toot == k)[0]
+            if len(i) < 8: continue
+            p = A[i]; tip = p[:, 1].min() if dr > 0 else p[:, 1].max(); fz = p[:, 2].max(); hi_ = np.percentile(lit[i], 80); c_.append((0.5 * (p[:, 0].min() + p[:, 0].max()), tip, fz, C[i][lit[i] >= np.percentile(lit[i], 60)].mean(0)))
+        c_.sort(key=lambda q: q[0]); base_ = len(bA)
+        for n_, (x_, tip, fz, col_) in enumerate(c_):
+            for up_, k_ in ((0.0016, 0.62), (0.0048, 0.58), (0.0082, 0.50)): bA.append([x_, tip + dr * up_, fz - 0.0021]); bC.append(col_ * k_); bO.append(0 if dr > 0 else 1)
+            if n_:
+                for j in range(2): a_, b_ = base_ + (n_ - 1) * 3 + j, base_ + n_ * 3 + j; bT += [[a_, b_, a_ + 1], [b_, b_ + 1, a_ + 1]] if dr > 0 else [[a_, a_ + 1, b_], [b_, a_ + 1, b_ + 1]]
+    nb = len(A); bA = np.array(bA); pb = np.array(bO, float); A = np.vstack([A, bA]); Tn = np.vstack([Tn, np.array(bT) + nb]); C = np.vstack([C, np.array(bC)]); N = np.vstack([N, np.tile([0.0, 0.0, 1.0], (len(bA), 1))]); of = np.concatenate([of, np.array(bO)]); part_ = np.concatenate([part_, pb]); J1 = np.vstack([J1, pb[:, None] * (bA @ Ro.T + to - bA)]); lit = np.concatenate([lit, np.full(len(bA), 0.6)])
     # AND A DARK ROOM BEHIND IT ALL: from low at the side one looked past the gum's end, over the linings' own, at the inside of a cheek
-    front = A[cen][:, 2].max() - 0.016; ang = np.linspace(0, 2 * np.pi, 18, endpoint=False); rows = [(0.0, 0.0250, 0.0135, 0.0150), (0.010, 0.0235, 0.0130, 0.0150), (0.020, 0.0200, 0.0115, 0.0140), (0.030, 0.0140, 0.0075, 0.0100), (0.034, 0.0, 0.0, 0.0)]; B = np.concatenate([np.stack([XM + rx * np.cos(ang), yl + np.where(np.sin(ang) > 0, up_r, dn_r) * np.sin(ang), np.full(18, front - dz)], 1) for dz, rx, up_r, dn_r in rows]); bt = []
+    front = A[:len(cen)][cen][:, 2].max() - 0.016; ang = np.linspace(0, 2 * np.pi, 18, endpoint=False); rows = [(0.0, 0.0250, 0.0135, 0.0150), (0.010, 0.0235, 0.0130, 0.0150), (0.020, 0.0200, 0.0115, 0.0140), (0.030, 0.0140, 0.0075, 0.0100), (0.034, 0.0, 0.0, 0.0)]; B = np.concatenate([np.stack([XM + rx * np.cos(ang), yl + np.where(np.sin(ang) > 0, up_r, dn_r) * np.sin(ang), np.full(18, front - dz)], 1) for dz, rx, up_r, dn_r in rows]); bt = []
     for i in range(len(rows) - 1):
         for k in range(18): a_, b_, c_, d_ = i * 18 + k, i * 18 + (k + 1) % 18, (i + 1) * 18 + k, (i + 1) * 18 + (k + 1) % 18; bt += [[a_, b_, c_], [b_, d_, c_]]
     sb = smo_(0.0, 1.0, (yl - B[:, 1]) / 0.0150) * (1 - 0.4 * (front - B[:, 2]) / 0.034); nb = len(A); A = np.vstack([A, B]); Tn = np.vstack([Tn, np.array(bt) + nb]); C = np.vstack([C, np.tile(np.array([0.030, 0.009, 0.008]) / MATT, (len(B), 1))]); N = np.vstack([N, np.stack([(XM - B[:, 0]) * 20, (yl - B[:, 1]) * 20, np.full(len(B), 0.6)], 1)]); N /= np.linalg.norm(N, axis=1, keepdims=True); of = np.concatenate([of, np.full(len(B), 4)]); part_ = np.concatenate([part_, sb]); J1 = np.vstack([J1, sb[:, None] * (B @ Ro.T + to - B)]); use = np.arange(len(A)); lit = np.concatenate([lit, np.zeros(len(B))])

@@ -611,7 +611,7 @@
       let lastT = null;
       (F1.keysOf = F1.keysOf || {})[name] = keys;     // (a film's shots, for the lab: tools/probes/lab.mjs)
       return {
-        begin(api, s) { F1.s = s; F1.film = name; F1.lit = ''; F1.api = api; noHands(); },
+        begin(api, s) { F1.s = s; F1.film = name; F1.lit = ''; F1.api = api; F1.looks = null; F1.starts = null; noHands(); },
         frame(t) {
           /* (an ending's knock aside is laid on the lens's own turn after the shot; taken off before the shot is solved, or the
              hold measured the knocked view and threw its lens 4.6 degrees as she shook him in C, filmpace LENS=1) */
@@ -865,7 +865,7 @@
     function eyesF(who, seq, places, t, o = {}) {
       const P = cast[who]; if (!P || !P.ready || P.hidden || !P.group.visible) return; const g = P.group.position, ry = P.group.rotation.y, H = () => { const q = headAt(who)(); return { x: q[0], y: q[1], z: q[2] }; };
       lookNow(P, headTo(P, seq, places, t, o.s || 1.1, o.lim || 0.95, ry, H), 1, o.reach || 1.0, 0); headUp(P, o.up != null ? o.up : 0.75, null);
-      P.faceGaze = 0.92; (F1.eyesOn = F1.eyesOn || {})[who] = () => headTo(P, seq, places, t + 0.16, 0.32, null, 0, H);
+      P.faceGaze = 0.92; (F1.eyesOn = F1.eyesOn || {})[who] = () => headTo(P, seq, places, t + 0.16, 0.32, null, 0, H); (F1.looks = F1.looks || {})[who] = { seq, places };
     }
     /* HER RIGHT ARM DRAWN BACK, as an arm that pulls a case: one moment of her own walk (Meshy's take, where its right hand is furthest behind her), held over the walk, and
        taken off before anything poses her again; and the case's grip in that hand. Read once, from the take itself */
@@ -1075,7 +1075,7 @@
           const HH = () => WORLD.cabWorld(CAB.her), HZ = () => WORLD.cabWorld(CAB.him);
           cabSeat(C, 'cheryl', seatT(t), headTo(C, HERL55, CL, t, 1.8, 0.50, Math.PI / 2 - CAB.th, HH), 0.95, TAKES.cheryl.seat, 0.92);
           cabSeat(Z, 'zavier', seatT(t + 3.1), headTo(Z, HISL55, CL, t, 1.8, 0.50, Math.PI / 2 - CAB.th, HZ), 0.95, TAKES.zavier.seat, 0.95);
-          for (const [P, q] of [[C, HERL55], [Z, HISL55]]) if (P) { P.force = 0; P.faceGaze = 0.92; F1.eyesOn = F1.eyesOn || {}; F1.eyesOn[P === C ? 'cheryl' : 'zavier'] = () => headTo(P, q, CL, t + 0.18, 0.34, null, 0, P === C ? HH : HZ); }
+          for (const [P, q] of [[C, HERL55], [Z, HISL55]]) if (P) { P.force = 0; P.faceGaze = 0.92; F1.eyesOn = F1.eyesOn || {}; F1.eyesOn[P === C ? 'cheryl' : 'zavier'] = () => headTo(P, q, CL, t + 0.18, 0.34, null, 0, P === C ? HH : HZ); (F1.looks = F1.looks || {})[P === C ? 'cheryl' : 'zavier'] = { seq: q, places: CL }; }
           phoneLight(C, 0);                                                                  // (since R69 the cabin's own lamps light her: cabPeople)
           /* (R155) the driver breathes through 0.25 s to 0.79 s of his sitting take (it was 0.25 to 1.25): from 1.0 s on the take's own hands begin to turn at the wrist, toward the
              chin they go to at 1.5 s, and the hand's skin came down to 2 mm off his thigh (read through the ride: 1.0 to 1.5 cm in this stretch) */
@@ -1451,7 +1451,7 @@
     /* (R54 and R57: "the camera should track her ... a seamless connected movie") A FLINCH AT A BLOW, laid on the shot after it
        is solved (a film's `post`): his head jerks a little back and away from the wall as it is struck and comes back over
        half a second, a damped kick, nothing the shot itself owns */
-    function flinch(t, times, k = 1) {
+    function flinch(t, times, k = 1) { F1.starts = times;
       /* (23 Dec 2026, the motion check: it began at its full speed, 26 degrees a second out of stillness in one frame, and rang four times a second: a knock on the camera, not a man's
          start. As far as before, over a sixth of a second, and back once) */
       let e = 0; for (const tb of times) { const d = t - tb; if (d >= 0 && d < 1.1) e += smo(c01(d / 0.16)) * Math.exp(-d * 4.5) * Math.sin(d * 12); }

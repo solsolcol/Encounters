@@ -1,0 +1,18 @@
+/* index.mjs · THE EXPRESSION ENGINE, as main.js hands it to a chapter (`ctx.faces`; R170, 24 Dec 2026: "i want you to greatly improve the level of sophistication and refinement and reactivity and expressiveness of
+   all the facial animations ... How do you ensure this can be applied across the entire game across all chapters and episodes?"). One engine for every person in the game, one place: a chapter says who has a face, the
+   scenes' moods and when each line is said, and the lips, the brows, the cheeks, the lids, the blinks and the listening come by themselves.
+     mix.mjs    a face at a moment, worked out from the script, the clock and the place alone (nothing remembered from the frame before: a seek, a skip and a slow phone land on the same face)
+     track.mjs  a voice line's own lips and face, read from the text it is kept as (made here, before the build, from the recording itself: tools/face/voice)
+     head.mjs   the engine's fifty-seven movements said in a head's own shapes: folds that come by themselves, lids that follow a squint, lips that never pass through one another
+     skin.mjs   the shapes drawn from a list a point, so fifty movements cost a phone less than eleven did
+   A chapter's lines are one small file (assets/faces-<chapter>.json, made by masters/v34.0/faces/engine/pack.mjs from the acting notes and the finished lips): `book` opens it.
+   A chapter that asks for none of this is exactly as it was: nothing here runs, and nothing is fetched. */
+import { NAMES, M, I, person, ready, face, headAt, eleven } from './mix.mjs';
+import { open } from './track.mjs';
+import { fxLay, fxHook, fxSet } from './skin.mjs';
+import { hdOf, hdDrive, hdMouth, hdMouthSet, hdLash } from './head.mjs';
+const NG = [...NAMES, 'lipGap'];
+/* a chapter's lines: `line(key)` its score ({ secs, ev, look, beat, blink, pose, hear ... }, null for a line nobody's face says), `track(key)` its lips, opened once; `beats` what a face does with nothing to say; `feel` the feelings by their plain words */
+export function book(J) { const TR = new Map(), L = J.lines || {}; return { gap: J.gap || 25, beats: J.beats || [], feel: J.feel || {}, line: (k) => (Object.prototype.hasOwnProperty.call(L, k) && L[k].s) || null, has: (k) => Object.prototype.hasOwnProperty.call(L, k), names: () => Object.keys(L),
+  track(k) { if (!TR.has(k)) { const q = Object.prototype.hasOwnProperty.call(L, k) ? L[k] : null, T = q && q.t ? open(q.t, NG) : null; if (T) T.gap = J.gap || 25; TR.set(k, T); } return TR.get(k); } }; }
+export const FACES = { NAMES, M, I, person, ready, face, headAt, eleven, fxLay, fxHook, fxSet, hdOf, hdDrive, hdMouth, hdMouthSet, hdLash, book };

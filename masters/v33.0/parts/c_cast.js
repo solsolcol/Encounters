@@ -137,7 +137,7 @@
         if (Q.back > 0) { const n = play.run; after(Q.back, () => { if (play.run === n && !P.turnTo && P.group.visible && getState() === 'play') { camera.getWorldPosition(_fcE); faceAt(P, _fcE.x, _fcE.z, 1.5, { lens: true, short: 0.25, lead: 0.1 }); } }); } }
     }
     function worldFrame(wdt, st) {
-      placesRight();                                            // (R82: b_world.js)
+      placesRight(); faceClock(wdt);
       if (st !== 'cine') for (const P of people) blendBack(P);  // (R87, R91: c_yfilm.js easePeople; a film does its own)
       peopleTick(wdt, st !== 'cine');
       if (st === 'play') turnTick(cast.cheryl, wdt); else if (st === 'cine' && cast.cheryl) cast.cheryl.turnTo = null;
@@ -208,10 +208,10 @@
        and what a turn needs half way over a straight line lies in the slot of the lips' `press` shape, which is nothing to a lid: laid here by 4 b (1 - b) (tools/face/facerig.py lashes).
        A hair is soft, and what is behind it shows through: over skin it is brown, over the white of the eye, half shut, it came out grey. So where the eye is still open behind it the
        same hair covers a little more and is a step browner, by as much as makes it the brown it is over skin (what lies behind is read by place, from the lids' numbers); open and shut, nothing */
-    const lashHook = function (sh, U) {
+    const lashHook = function (sh, U, half = 4) {
       sh.uniforms.uLdB = U.b; sh.uniforms.uLdD = U.ld; sh.uniforms.uLdR = U.lr;
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uLdB;\nvarying vec2 vLdO;')
-        .replace('#include <morphtarget_vertex>', '#include <morphtarget_vertex>\n#ifdef USE_MORPHTARGETS\ntransformed += getMorph(gl_VertexID, 4, 0).xyz * (4.0 * uLdB * (1.0 - uLdB) - morphTargetInfluences[4]);\n#endif\nvLdO = transformed.xy;');
+        .replace('#include <morphtarget_vertex>', '#include <morphtarget_vertex>\n#ifdef USE_MORPHTARGETS\ntransformed += getMorph(gl_VertexID, ' + half + ', 0).xyz * (4.0 * uLdB * (1.0 - uLdB) - morphTargetInfluences[' + half + ']);\n#endif\nvLdO = transformed.xy;');
       sh.fragmentShader = sh.fragmentShader.replace('totalEmissiveRadiance += uFlRC * fFl', 'totalEmissiveRadiance += 0.0 * uFlRC * fFl')      // (no light from behind on a hair: a card's edge takes it whole, and from the side his lashes stood blue: seen in the game, 23 Dec 2026)
         .replace('#include <common>', '#include <common>\nuniform highp sampler2D uLdD;\nuniform vec4 uLdR;\nuniform float uLdB;\nvarying vec2 vLdO;')
         .replace('#include <map_fragment>', '#include <map_fragment>\n{ vec4 dH = texture2D(uLdD, clamp(vLdO * uLdR.xy + uLdR.zw, vec2(0.002, 0.004), vec2(0.998, 0.996))); float vH = dH.r * 4.0 - 1.0; float oH = smoothstep(uLdB - 0.02, uLdB + 0.05, vH) * (1.0 - smoothstep(0.95, 1.15, vH)) * smoothstep(0.0, 0.06, dH.b) * smoothstep(0.0, 0.06, 1.0 - dH.b) * smoothstep(0.02, 0.25, uLdB); diffuseColor.a = 1.0 - pow(1.0 - diffuseColor.a, 1.0 + 0.6 * oH); diffuseColor.rgb *= mix(vec3(1.0), vec3(0.90, 0.76, 0.68), oH); }');
@@ -238,7 +238,7 @@
       sh.uniforms.uFcP = U.p; sh.uniforms.uFcC = U.c; sh.uniforms.uFcD = U.d; sh.uniforms.uFlKC = FLU.kc; sh.uniforms.uFlKD = FLU.kd;
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vFcW;').replace('#include <project_vertex>', '#include <project_vertex>\nvFcW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uFcP;\nuniform vec3 uFcC;\nuniform vec3 uFcD;\nuniform vec3 uFlKC;\nuniform vec3 uFlKD;\nvarying vec3 vFcW;')
-        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ vec3 nMo = inverseTransformDirection(normal, viewMatrix); float wMo = clamp((dot(nMo, uFcD) + 0.42) / 1.42, 0.0, 1.0); totalEmissiveRadiance += (uFcC * wMo * (0.4 + 0.6 * wMo) * (1.0 - smoothstep(0.105, 0.25, distance(vFcW, uFcP))) + uFlKC * max(dot(nMo, uFlKD), 0.0)) * diffuseColor.rgb * ' + MOUTHK.toFixed(2) + '; }');
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ vec3 nMo = inverseTransformDirection(normal, viewMatrix); float wMo = clamp((dot(nMo, uFcD) + 0.42) / 1.42, 0.0, 1.0); totalEmissiveRadiance += (uFcC * wMo * (0.4 + 0.6 * wMo) * (1.0 - smoothstep(0.105, 0.25, distance(vFcW, uFcP))) + uFlKC * max(dot(nMo, uFlKD), 0.0)) * diffuseColor.rgb * ' + MOUTHK.toFixed(2) + '; vec3 vMo = inverseTransformDirection(normalize(vViewPosition), viewMatrix); totalEmissiveRadiance += (uFlKC * pow(max(dot(nMo, normalize(vMo + uFlKD)), 0.0), 70.0) * 0.55 + uFcC * pow(max(dot(nMo, normalize(vMo + uFcD)), 0.0), 40.0) * 0.30) * smoothstep(0.03, 0.40, diffuseColor.g); }');
     };
     /* (21 Dec 2026, build 129's pictures: the rim read off the normal as its map bends it drew a thin broken white line along
        her jaw in the taxi, the line where the map's two sides meet: the rim reads the surface's own normal, before its map) */
@@ -294,12 +294,12 @@
         const cu = P.cabU || (P.cabU = cabU()), fu = P.faceU || (P.faceU = faceU()), mouth = m.name === 'mouth', lid = m.name === 'lid', face = m.name === 'face' && !!(o.geometry && o.geometry.attributes.uv1);
         if (lid) { o.renderOrder = -1;                   // (the lashes' cards blend: drawn first of everything that does, right on the skin they lie on)
           fu.lp.value = m.map; fu.ld.value = m.aoMap; if (m.aoMap) madeTex.push(m.aoMap); m.aoMap = null; if (m.userData && Array.isArray(m.userData.lid)) fu.ll.value.fromArray(m.userData.lid); }      // (the lids' two sheets ride on this material: its colour map the paint, its occlusion slot the numbers)
-        const lids = face && lidLine(o.geometry, fu.lr.value);
+        const lids = face && lidLine(o.geometry, fu.lr.value), half = lid && o.morphTargetDictionary && 'blinkHalf' in o.morphTargetDictionary ? o.morphTargetDictionary.blinkHalf : 4; let fx = null; const hq = o.morphTargetInfluences ? faceOf(P) : null; if (o.morphTargetInfluences && o.geometry.morphAttributes.position && !(hq && hq.hd && o !== hq.q)) { fx = FACE.fxLay(THREE, o, { share: lids, blink: ['eyeBlinkLeft' in (o.morphTargetDictionary || {}) ? 'eyeBlinkLeft' : 'blink', 'eyeBlinkRight'] }); madeTex.push(fx.U.t.value); }
         /* (the teeth stand in the lips' shade: lit as the face is, with nothing here to shade them, parted lips showed a white line. Their paint at half; and, 23 Dec 2026, a share of the
            face's own light (mouthHook): with none at all an open mouth in a dim room was a black hole in a lit face. The shade is in the mouth's own colours now: facerig.py teeth2) */
-        if (mouth) m.color.setScalar(0.46);
-        m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); if (mouth) mouthHook.call(this, sh, fu); else { filmHook.call(this, sh); faceHook.call(this, sh, fu, lid); if (lids) lidHook.call(this, sh, fu); if (lid) lashHook.call(this, sh, fu); } cabSkin.call(this, sh, cu); };
-        m.customProgramCacheKey = () => (mouth ? 'filmMouth:' : lid ? 'filmLash:' : lids ? 'filmLids:' : 'filmLight:') + pkey + '|' + pk;
+        if (mouth) m.color.setScalar(o.userData && o.userData.real ? 0.62 : 0.46);
+        m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); if (mouth) mouthHook.call(this, sh, fu); else { filmHook.call(this, sh); faceHook.call(this, sh, fu, lid); if (lids) lidHook.call(this, sh, fu); if (lid) lashHook.call(this, sh, fu, half); } cabSkin.call(this, sh, cu); if (fx) FACE.fxHook(sh, fx, { lids }); };
+        m.customProgramCacheKey = () => (fx ? 'fx' : '') + (half !== 4 ? 'half' + half : '') + (mouth ? 'filmMouth:' : lid ? 'filmLash:' : lids ? 'filmLids:' : 'filmLight:') + pkey + '|' + pk;
         /* (build 129's pictures: a hairline gap along her jaw, where two pieces of the generated skin meet, let the lit shop
            behind her through as a broken white line once the street was lit behind her. Both faces of every surface drawn:
            the gap shows the inside of her own head, dark) */
@@ -328,8 +328,8 @@
       if (F && F.ir) { const v = F.v, open = v ? Math.max(0, 1 - 1.7 * (v[0] || 0)) : 1; F.q.updateWorldMatrix(false, false);
         /* (R169, 23 Dec 2026: "the white glitter in the eyes of both characters seem to randomly twitch and move rapidly left to right") THE POINT OF LIGHT rides the front of a ball, not the iris: as an eye turns it goes
            about half as far as the iris does. So it is placed from the iris as the eye looks straight ahead, and half of what the look has moved it since */
-        const g = F.q.geometry, pa = g.attributes.position, mp = g.morphAttributes.position, lx = mp && mp[8], ly = mp && mp[9]; P.irisW = P.irisW || [new THREE.Vector3(), new THREE.Vector3()];
-        for (let i = 0; i < 2; i++) { const j = F.ir[i]; _fpV.set(pa.getX(j), pa.getY(j), pa.getZ(j)); if (v && lx && ly) { const a = 0.5 * (v[8] || 0), b = 0.5 * (v[9] || 0); _fpV.x += lx.getX(j) * a + ly.getX(j) * b; _fpV.y += lx.getY(j) * a + ly.getY(j) * b; _fpV.z += lx.getZ(j) * a + ly.getZ(j) * b; } P.irisW[i].copy(_fpV).applyMatrix4(_fpM); } U.k.value = 0.85 * open * Math.min(1, 2.2 * (flFace.r + flKey.r)); }
+        const g = F.q.geometry, pa = g.attributes.position, mp = F.irMv, lx = mp, ly = mp; P.irisW = P.irisW || [new THREE.Vector3(), new THREE.Vector3()];
+        for (let i = 0; i < 2; i++) { const j = F.ir[i]; _fpV.set(pa.getX(j), pa.getY(j), pa.getZ(j)); if (v && lx && ly) { const a = 0.5 * (v[8] || 0), b = 0.5 * (v[9] || 0); const q = mp[i]; _fpV.x += q[0] * a + q[3] * b; _fpV.y += q[1] * a + q[4] * b; _fpV.z += q[2] * a + q[5] * b; } P.irisW[i].copy(_fpV).applyMatrix4(_fpM); } U.k.value = 0.85 * open * Math.min(1, 2.2 * (flFace.r + flKey.r)); }
     }
     /* the two lights turned for one lens: the picture's own, and each mirror's (b_world.js: its room is drawn from behind the glass, so a face looking into it was lit from
        behind by the picture's key, and his reflection spoke out of the dark). `k`: the key's strength in it (a mirror's glass takes some of the light away) */
@@ -369,6 +369,10 @@
       for (const P of people) if (P.faceU && P.irisW) { const sx = P.faceOwn ? P.faceV[0] : _flV.x, sz = P.faceOwn ? P.faceV[1] : _flV.z; for (let i = 0; i < 2; i++) { const q = P.irisW[i]; P.faceU.e.value[i].set(q.x - flSide * sz * FLU.so[0], q.y + FLU.so[1], q.z + flSide * sx * FLU.so[0]); } }      // (the lamp's spark on the key's side of the iris, high: FLU.so, metres aside and up from the iris's middle)
     }
 
+    /* (R170) the expression engine, and this chapter's lines for it: what each voice's lips do, what each speaker feels and hides, who listens and how (assets/faces-e5c5.json, made from masters/v34.0/faces/notes/e5c5.txt and the
+       recordings). Fetched under the curtain like a model; lost for good after three tries, faces keep their moods, looks and blinks and only their lips are still */
+    const FACE = ctx.faces; let FB55 = FACE.book({}), faceIn = false; FACE.load('p55faces').then(b => { FB55 = b; faceIn = true; }, () => { faceIn = true; });
+
     /* ready only once every model is unpacked and every body that has landed is set up: all of it under the curtain
        (episode 4 chapter 4's R51; v14.15) */
-    function worldReady() { return parsePend === 0 && people.every(P => P.ready || P.lost || !have(P.key)); }
+    function worldReady() { return faceIn && parsePend === 0 && people.every(P => P.ready || P.lost || !have(P.key)); }

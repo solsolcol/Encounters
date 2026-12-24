@@ -76,5 +76,11 @@
   "key": "p55stg",
   "file": "p55stg.glb",
   "note": "the takes alone (no body: tools/takesonly.mjs) laid on the Wai Kru crowd's e4devg for the Bangkok street (people/street.sh): standing, walking, talking, selling, sitting"
+ },
+ {
+  "group": "people",
+  "key": "p55faces",
+  "file": "faces-e5c5.json",
+  "note": "every line's face (R170): what each voice's lips do, what each speaker feels, hides and looks at, who listens and how; made by masters/v34.0/faces/engine/pack.mjs from the acting notes and the recordings, played by src/faces"
  }
 ]

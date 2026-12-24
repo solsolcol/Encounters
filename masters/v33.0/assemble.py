@@ -73,6 +73,10 @@ COPY_FROM = {
 
 # (old, new): each `old` must occur exactly once in the assembled text
 EDITS = [
+    # (R170, 24 Dec 2026) a fuller body's pieces are bound afresh to the lighter one's bones: their movements keep their names, and what the file says of the head (its lips' measures, whether its teeth are real)
+    # goes with them, or the expression engine finds a head of shapes called 0, 1, 2
+    ("const mesh = new THREE.SkinnedMesh(sm.geometry, mat);",
+     "const mesh = new THREE.SkinnedMesh(sm.geometry, mat); if (sm.morphTargetDictionary) { mesh.morphTargetDictionary = { ...sm.morphTargetDictionary }; Object.assign(mesh.userData, sm.userData); }"),
     # (R167, 23 Dec 2026: "Are the eyeball and lashes fixes always on and consistent throughout the entire chapter and every cutscene?") a face large enough to be read is always the
     # full body's (c_zface.js faceFull, which says why): the lighter body has no blink and no lips
     ("showLevel(P, P.force != null ? P.force : levelFor(P.lvNow < 0 ? 3 : P.lvNow, d, P.lv[0] ? 0 : 1)); }",
