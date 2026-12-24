@@ -1,0 +1,80 @@
+{
+ "id": "24234046-HOWED",
+ "by": "H-OWED",
+ "commit": "7e10dd12c66adb446960f1e9b08c6eecf518b027",
+ "jobs": [
+  {
+   "name": "play e5c4 e5c3",
+   "run": "for k in e5c4 e5c3; do NODRAW=1 timeout 1500 node tools/exam/exam.mjs $k --screens phone --only play-phone-A --out $FARM_OUT; tail -n 60 $FARM_OUT/$k/play-phone-A/log.txt | cut -c1-240; done",
+   "mins": 55,
+   "want": "build browser"
+  },
+  {
+   "name": "play e5c2 e5c1",
+   "run": "for k in e5c2 e5c1; do NODRAW=1 timeout 1500 node tools/exam/exam.mjs $k --screens phone --only play-phone-A --out $FARM_OUT; tail -n 60 $FARM_OUT/$k/play-phone-A/log.txt | cut -c1-240; done",
+   "mins": 55,
+   "want": "build browser"
+  },
+  {
+   "name": "play e4c5 e4c4",
+   "run": "for k in e4c5 e4c4; do NODRAW=1 timeout 1500 node tools/exam/exam.mjs $k --screens phone --only play-phone-A --out $FARM_OUT; tail -n 60 $FARM_OUT/$k/play-phone-A/log.txt | cut -c1-240; done",
+   "mins": 55,
+   "want": "build browser"
+  },
+  {
+   "name": "play e4c3 e4c2",
+   "run": "for k in e4c3 e4c2; do NODRAW=1 timeout 1500 node tools/exam/exam.mjs $k --screens phone --only play-phone-A --out $FARM_OUT; tail -n 60 $FARM_OUT/$k/play-phone-A/log.txt | cut -c1-240; done",
+   "mins": 55,
+   "want": "build browser"
+  },
+  {
+   "name": "play e4c1 e3c5",
+   "run": "for k in e4c1 e3c5; do NODRAW=1 timeout 1500 node tools/exam/exam.mjs $k --screens phone --only play-phone-A --out $FARM_OUT; tail -n 60 $FARM_OUT/$k/play-phone-A/log.txt | cut -c1-240; done",
+   "mins": 55,
+   "want": "build browser"
+  },
+  {
+   "name": "play e3c4 e3c3",
+   "run": "for k in e3c4 e3c3; do NODRAW=1 timeout 1500 node tools/exam/exam.mjs $k --screens phone --only play-phone-A --out $FARM_OUT; tail -n 60 $FARM_OUT/$k/play-phone-A/log.txt | cut -c1-240; done",
+   "mins": 55,
+   "want": "build browser"
+  },
+  {
+   "name": "play e3c2 e3c1",
+   "run": "for k in e3c2 e3c1; do NODRAW=1 timeout 1500 node tools/exam/exam.mjs $k --screens phone --only play-phone-A --out $FARM_OUT; tail -n 60 $FARM_OUT/$k/play-phone-A/log.txt | cut -c1-240; done",
+   "mins": 55,
+   "want": "build browser"
+  },
+  {
+   "name": "play e2c5 e2c4",
+   "run": "for k in e2c5 e2c4; do NODRAW=1 timeout 1500 node tools/exam/exam.mjs $k --screens phone --only play-phone-A --out $FARM_OUT; tail -n 60 $FARM_OUT/$k/play-phone-A/log.txt | cut -c1-240; done",
+   "mins": 55,
+   "want": "build browser"
+  },
+  {
+   "name": "play e2c3 e2c2",
+   "run": "for k in e2c3 e2c2; do NODRAW=1 timeout 1500 node tools/exam/exam.mjs $k --screens phone --only play-phone-A --out $FARM_OUT; tail -n 60 $FARM_OUT/$k/play-phone-A/log.txt | cut -c1-240; done",
+   "mins": 55,
+   "want": "build browser"
+  },
+  {
+   "name": "play e2c1 ch5",
+   "run": "for k in e2c1 ch5; do NODRAW=1 timeout 1500 node tools/exam/exam.mjs $k --screens phone --only play-phone-A --out $FARM_OUT; tail -n 60 $FARM_OUT/$k/play-phone-A/log.txt | cut -c1-240; done",
+   "mins": 55,
+   "want": "build browser"
+  },
+  {
+   "name": "play ch4 ch3",
+   "run": "for k in ch4 ch3; do NODRAW=1 timeout 1500 node tools/exam/exam.mjs $k --screens phone --only play-phone-A --out $FARM_OUT; tail -n 60 $FARM_OUT/$k/play-phone-A/log.txt | cut -c1-240; done",
+   "mins": 55,
+   "want": "build browser"
+  },
+  {
+   "name": "play ch2 ch1",
+   "run": "for k in ch2 ch1; do NODRAW=1 timeout 1500 node tools/exam/exam.mjs $k --screens phone --only play-phone-A --out $FARM_OUT; tail -n 60 $FARM_OUT/$k/play-phone-A/log.txt | cut -c1-240; done",
+   "mins": 55,
+   "want": "build browser"
+  }
+ ],
+ "patch": "24234046-HOWED.patch"
+}
