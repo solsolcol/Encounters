@@ -42,9 +42,8 @@ def opts(A):
 
 def commit_of(o):
     if o.get('build'):
-        c = git('log', '-1', '--format=%H', '-S', f'BUILD = "{o["build"]}"', '--', 'build.py')
+        w = f'BUILD = "{o["build"]}"'; c = next((c for c in git('log', '--format=%H', '-S', w, '--', 'build.py').split('\n') if c and w in git('show', c + ':build.py')), None)      # (the words' coming and their going are both found: the commit that has them)
         if not c: sys.exit(f'no commit made build {o["build"]}')
-        if f'BUILD = "{o["build"]}"' not in git('show', c + ':build.py'): c = git('log', '-1', '--reverse', '--format=%H', '-S', f'BUILD = "{o["build"]}"', '--', 'build.py').split('\n')[0]
     else: c = git('rev-parse', o.get('commit') or '@{u}')
     if sh('git', 'merge-base', '--is-ancestor', c, '@{u}').returncode: sys.exit(f'{c[:8]} is not pushed yet: push it, or give its change as --patch')
     return c
