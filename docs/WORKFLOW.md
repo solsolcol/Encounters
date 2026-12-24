@@ -1,0 +1,182 @@
+# THE WORKFLOW · how all work on this game runs
+
+Written 24 Dec 2026 at Chad's word (R226 of docs/V33.0-E5C5-PLAN.md): *"With everything you know now and learnt, i think you need to update the entire project rules so that what you learnt today is never lost ... You must ensure the entire most efficient workflow is remembered for all future sessions, all the best practices"*. He had taught it piece by piece for months and was tired of it: *"Parallelize your work, this is the fucking 99999th time im saying it"*; *"Fucking hell you should have known how to maximize your resources instead of me teaching you"*; *"You don't think you need to go back and check on everything before i asked for it?"*.
+
+CLAUDE.md's first section is the one-screen law. This is the manual behind it: every command, number and trap. **Read it whole at the start of a session, and again after a memory loss. When something here is found wrong or a faster way is found, mend it here the same hour.**
+
+---
+
+## 1. The law
+
+1. **A checked build is live at once.** *"Put it live automatically, you should not need my permission for it."* Nothing he asked for waits for a second opinion, a photograph or a tidy record. The one thing that may stop a build is the motion check or the merge gate refusing it.
+2. **Nothing slow is ever waited on.** Not a deploy, a photograph, a probe, a check, a generation, an agent. It goes in the background and the next piece is begun in the same step. *"Dont get bottlenecked by waiting for photos and probes."* If I catch myself with a `sleep` and nothing else running, I have done it wrong.
+3. **As many agents as the work divides into, each different, all at once, each with everything I have.** *"Spawn as many agents as possible working in parallel ... with proper full context and all md and rules provided to them just like what you have access to."* So they are FORKS of the session (section 3): the whole conversation, this file, CLAUDE.md, the repository, every tool and connector, the rented machine.
+4. **What was made side by side is merged as if it were hostile.** Read line by line, reviewed by a second reader, gated against loss, checked in motion, judged blind (section 6). *"With the heavy parallel work, it becomes even more important to check for clashes, regression, bugs, code review, merge problems."*
+5. **Everything heavy runs on the one rented graphics card**, for me and for every agent; never a second one; never idle while it is billed; stopped the moment nothing is ready for it (section 4). *"Everything runs on the gpu, it is charged by hour, maximize it."* *"Allow all subagents and parallel tasks to all run on gpu."*
+6. **Every service he connected is used, side by side, each for what it is best at** (section 8).
+7. **I find out what is needed; he does not teach it.** *"It should have been your job to find out what you need to make things at that level."* A guard, a check, a faster tool, a look back over old work: before he asks.
+8. **His words first.** Each message goes word for word into the plan's section 0 and the checklist, and is pushed, before any work on it (`tools/rec.py`, section 10).
+
+---
+
+## 2. The first ten minutes of a session
+
+1. `git status`, `git log -5`, the plan's last rows (docs/V33.0-E5C5-PLAN.md section 0), `cat tools/live.json` (what is live), docs/V34.0-MERGE-AUDIT.md's last rows, the task list.
+2. Anything half done is picked up first; every message of his since the last record is recorded.
+3. If the work needs a browser, films, checks, light, a build or agents (nearly always): rent the machine and run `tools/gpu/up.sh` (section 4). It takes three minutes while the next steps go on.
+4. Split the work (section 3) and start the agents in ONE message.
+5. Build, check, ship the first thing that is ready. Then the next.
+
+---
+
+## 3. Agents
+
+**How many.** As many as there are pieces that do not touch each other: ten to thirteen ran at once on 24 Dec 2026. Never one agent for a list of small things that one script does; never two agents in the same file at the same time.
+
+**What kind.** `Agent` with `subagent_type: "fork"`: it inherits the whole conversation and runs on the session's own model and effort. A fresh `general-purpose` agent is only for somebody who must NOT know (a blind judge, section 7).
+
+**The brief** (every line of it, each time):
+- its name and its folder (`$S/ag/<name>`, `$S` the scratchpad) and what it hands back there: `patch.diff` against HEAD, notes in `$S/hero/<name>.md`, and what it did NOT check;
+- the goal in his words, what is already known, what was ruled out;
+- which files are its own; a shared file is never edited in the main tree: it works on its own copy (`ENC_PARTS=<its parts> python3 -I masters/v33.0/assemble.py --out <its chapter>`), and lays its patch by text anchors that must match exactly once or stop;
+- the rented machine is its workshop: `$S/gpu/HOWTO.md` (copy this file's section 4), jobs of two or three minutes in the queue; it never rents and never stops a machine;
+- room: under 300 MB on the working machine; nothing heavy runs there;
+- no questions, no agents of its own, no commits, no pushes, no deploys, no paid generation without saying the price first;
+- a finding is sent the moment it is proved, one message each: cause (file:line), how a player meets it, since which build, the smallest mend;
+- it finishes with one short report.
+
+**While they run** I do the work only I can do: his words, direction, reading patches, merging, shipping. A message to a running agent costs it nothing: steer early.
+
+**When one hands in**: section 6. A finished agent is told what became of its piece only if it must go on.
+
+**What went wrong with agents**: two put their long jobs outside the queue and choked the machine for everybody; one ran a tool of the main tree and overwrote its record; one fixed a thing three hours old while the main tree had moved on (anchors, not line numbers, saved it); two found the same fault. So: own copies, the queue, anchors, pieces that do not overlap.
+
+---
+
+## 4. The rented machine
+
+**One only, the cheapest:** Higgsfield's L40S, 71 credits an hour, billed by the second. *"Rent the cheapest gpu"* (R203); *"Is it necessary to rent a second one? I didnt say that"* (R216). Its cost goes in docs/V34.0-GPU-LOG.md and in the report.
+
+**Start.** Tools by ToolSearch: `mcp__Higgsfield__gpu_rent`, `gpu_rental`, `gpu_rental_exec`, `gpu_rental_stop`, `media_upload`.
+1. `gpu_rent` { gpu_type: "L40S", gpu_count: 1, kind: "compute", max_credits_per_hour: 71, auto_pause_minutes: 10, idempotency_key: <new> }, then `gpu_rental` until it is working.
+2. `gpu_rental_exec`: `cd /workspace; B=<branch>; curl -sSf -o up.sh https://raw.githubusercontent.com/solsolcol/encounters/$B/tools/gpu/up.sh && (setsid nohup bash up.sh $B > /root/up.log 2>&1 &); sleep 20; tail -n 3 /root/up.log` and again until `UP_READY`. Six lanes then wait for work.
+3. `gpu_rental_stop` by hand the moment nothing is ready for it. It also stops itself after ten idle minutes.
+
+**What stands on it.** `/root/enc` the project (a clean clone; `git pull` there, never edit), `/root/dist` the newest build, `/root/me` mine, `/root/<agent>` each agent's; `/root/env.sh` (node, the browser, the card's switches: `source` it before any direct call); python with opencv `/root/mp/bin/python`; `/workspace` outlives the machine, everything else dies with it.
+
+**Work goes through the queue** (`tools/gpu/queue.sh`, six lanes): write `/root/jobs/<NN>-<name>.sh`, the lowest number first; its words are in `/root/done/<name>.log`, starts and ends in `/root/runner.log`. A release goes first (`/root/release.on`). Every lane but the first waits while 16 browser pages live. Jobs numbered 50 and over want quiet (real taps, a picture against its own noise) and go two at a time. Jobs are two or three minutes; a long sweep is cut into many.
+
+**What we learned of it, measured:**
+- `nproc` says 4 and lies: about **18 cores** work at full speed (16 processes together ran at 16 times one). Its memory is 900 GB. Count browser PAGES, not lanes: 45 pages at once made everybody ten times slower.
+- It is a sandbox (gVisor): its inner network is very slow (5 MB through localhost took 550 ms). Hand big things over by files in memory (`/dev/shm`), never by fetch.
+- A command through the connector is cut at 60 to 90 seconds: long work is started detached (`setsid nohup ... &`) and looked at.
+- A `pkill -f` whose pattern stands in my own command kills my own shell: write the script in one call, run it in the next.
+- About one stepped picture in ten there misses ONE thing (a face, a carpet), never in live play: a single missing thing in one picture is looked at again before it is believed.
+- Pictures drawn in software (no `REAL_GPU=1 GPU_ARGS=...`) take seconds each and block everybody.
+
+**Files there and home.** Code goes by git (push, pull). Everything else by `media_upload` addresses: ask six at once (`r1.tar` to `r6.tar`), then `python3 -I tools/gpu/slots.py <the six ids>` hands them to the machine by one short command (r2 to r6). Each address takes one upload (`If-None-Match: *`). A file sent that way is open to anyone with its link: nothing private, no photograph of anybody, nothing of Zavier's reference, no key.
+
+---
+
+## 5. The fast tools
+
+| For | Tool | How fast (24 Dec 2026) |
+|---|---|---|
+| a whole build, its check and its films | `tools/gpu/all.sh "<PUT address>" "film=from-to" ...` | build 36 s, check 25 to 50 s, films beside it |
+| the motion check, 26 films | `QUICK=1 PAGES=8 node tools/filmcheck/filmcheck.mjs` (`feed.mjs`, `glstub.js`: several browsers, the graphics answered in the page, nothing fetched it never reads) | was 142 s and more; the same numbers to the last bit |
+| the check again on a build that stands | `tools/gpu/recheck.sh "<PUT address>"` | no new build |
+| a film, every picture | `node tools/gpu/rec.mjs <out> <film> <from> <to>` (`CAP=shm`, the default: the browser writes each raw picture into memory, ffmpeg's NVENC packs it) | 9 to 12 ms a picture: 4 to 5 times the old way; this working machine: 2,000 ms |
+| a question to the running game | `node tools/gpu/ask.mjs <file.js>` (examples in tools/gpu/q) | seconds after the page opens |
+| strips and pairs from films | `row.py`, `pairs.py` (section 7) | |
+
+**The browser.** Playwright's own Chromium in the NEW headless mode on ANGLE's EGL (`--headless=new --use-gl=angle --use-angle=gl-egl --ignore-gpu-blocklist --enable-gpu`) is the fastest thing that really draws this game: tried against headless-shell, plain Chromium over CDP, other drivers and the lean browsers of GitHub (docs/research/V34.0-GPU-TOOLS.md when it lands). Lightpanda and its kind have no WebGL at all: they cannot open the game. The gains came from what was taken OUT of the page, not from another browser: no picture sent back through the driver, no texture decoded for a check that reads numbers, no call that waits on the graphics process. `nvidia-smi` must show the work, or it is being drawn in software.
+
+**Where time hides** (each was found by measuring, never by guessing): the build made 188,000 searches in python (49 s, now 1 s: one table read once); the deploy asked the live site 895 questions one after another (90 s, now 3) and laid the files one by one inside Netlify (290 s in all, now 75); the finale searched 31 bodies at every loading for a fault that is not there (8.8 s of work, now 0.26). When something is slow: time its parts first, then mend the largest.
+
+---
+
+## 6. From an agent's folder to the live site
+
+1. **Read the patch, every line, what it removes too.** `git apply --check` first. A thing I do not understand is asked, not merged.
+2. **A second reader** (the fork H-REVIEW) reads every patch against its neighbours: who else writes this bone, this number, this file; seeks, cuts, skips, replays, Continue; a file that never lands; a lost graphics context; phones' limits; other chapters.
+3. **Merge one piece at a time** into the parts, `python3 -I masters/v33.0/assemble.py`, `node --check`, the piece's own tests.
+4. **The gate:** `python3 -I tools/mergegate.py <the live build's ref>`: every function, constant, film, spoken line, sound, word, asset, engine verb, harness and doc the game had against what it has. It must say `THE GATE: nothing lost`; a thing meant to go is named (`--gone=a,b`). It stands inside the deploy too: a build that lost something is not sent.
+5. **Commit and push** (several agents share the tree): `(flock /tmp/enc-git.lock env ENC_COAUTHOR="<this session's name>" timeout 280 sh tools/gitsave.sh "vNN.0: <what>" <only the paths meant>)`. `build.py` BUILD goes up with every build that goes live.
+6. **On the machine:** `cd /root/enc && git checkout -q -- . && git pull -q; bash tools/gpu/all.sh "$(cat /root/u/r2)" "open=5-60" ...`
+7. **At home, started at the same moment, in the background:** a fresh deploy address from the Netlify connector (`deploy-site`, 30 minutes; a command argument only, never a file), then `SHIPDIR=$S/gpu python3 -I tools/ship.py <the results' link> "<deploy address>" --say "<what is new, one line>"`. It waits for the results, refuses if the motion check did not pass, proves every file, deploys, compares every served file with the build, writes the records (tracker, CLAUDE.md's LIVE NOW, tools/live.json), clears old snapshots, commits, pushes. Push to live: about five minutes, none of them mine.
+8. **A pass belongs to a whole build** (every file's name carries its hash), never to a chapter alone.
+9. **Refused?** Read the NEW lines. The game's fault: mend, push, again. The check's own fault: mend the tool, `recheck.sh`.
+10. **While it ships**, look at the films and send them to a judge; what loses is taken out in the next build.
+
+Two or three pieces go into one build when they are ready together; nothing waits for a third.
+
+---
+
+## 7. Finding what is wrong
+
+**Judges who do not know.** I never score my own pictures (from the video he sent: docs/research/V34.0-VIDEO-BayOupeBCAU.md). `pairs.py <out> <seed> <films before> <films after> open:15:1.2:4 ...` lays the same moments of two builds one over the other in an order drawn by lot, the key kept aside; a FRESH general-purpose agent (never a fork) judges each pair and names the faults with their place; then the key is opened. **What loses is thrown away**, place by place. On its first day the judge refused a light I had looked at and liked: violet edges on every wooden frame. Its report is read for the faults in both rows as well. It costs some 300,000 tokens for ten pairs: six to ten pairs that matter, each opened once; the seconds are the FILM's, checked before the strips are made (three of mine once showed a taxi instead of a walk).
+
+**Hunters.** After a day of merges, forks that only read and prove: the faces, the flow (endings, saves, sound), the world and light, the older chapters against two days ago, what is missing (every thing in every scene, counted), the recipes, the merges. On 24 Dec 2026 they found 25 faults that every test had passed, several plain to see: black shoes, wounds on a neck, a button that said the opposite of what it did.
+
+**Every change gets a verdict.** `python3 -I tools/hunkledger.py make <ref> <folder>` numbers every changed piece since a ref and deals them to readers; each writes sound, meant or FAULT with a reason; `check <folder>` says what nobody has read. *"Checking every changes, updates, code, merges."*
+
+**Looking back.** `python3 -I tools/mergepast.py --patches <folder>`: every line agents ever handed in, looked for in the game today.
+
+**The motion check** (tools/filmcheck, its README): 26 films stepped 30 times a second: lens, snaps, trembling, gliding, pace, walls, doors, the car, seats, distance, faces, eyes, no smile on Zavier, every body's shade. A fault of a kind he has named goes into it the same day.
+
+**A real performance is checked with its sound on**: a face timed on a lab machine twitched at the first word on every real phone (tools/face/lates.mjs holds it now).
+
+**A mend is a change**: it goes through the same road. Several of that day's faults were made by the mend of another.
+
+---
+
+## 8. Which service for what, all at once
+
+| Service | Best for | Notes |
+|---|---|---|
+| **Higgsfield, the rented card** | everything heavy: builds, checks, films, light bakes, Blender Cycles on OptiX, any model that must be run | section 4 |
+| **Higgsfield, generating** | reference pictures (GPT Image), material maps (0.12 credit a picture), pictures made larger, a finished body cut into parts, bodies from several views | prices and catches: docs/research/V34.0-HIGGSFIELD-TOOLS.md. **Never a video for the game** (R192 to R194) |
+| **Meshy** | a person: picture to body, its rig, its animations; props; text to motion | docs/ANIMATION-LIBRARY.md first; the standing rules on bodies and hands; a job's files live three days |
+| **Blender** (bpy 5 in a venv) | meshes, light baked for a place or a body, paint laid out again, simplifying | never faces' acting (docs/research/V34.0-HIGGSFIELD-BLENDER.md) |
+| **ElevenLabs** | voices, music, effects; several takes side by side | the Audio pipeline in CLAUDE.md; check the balance, never estimate |
+| **Netlify** | the live site | `ship.py` alone deploys |
+| **GitHub** | the code, and the road to the rented machine; `gh api` | public: no secret, no photograph of anybody |
+| **Google Drive, Sheets** | the text sheet | docs/EDITING-TEXT.md |
+| **Web search, public projects** | how others do it, before a second try at anything (R134, R178) | written down with source and licence |
+
+Work that waits on a service (a generation, a rig, a bake) is started first and picked up when it lands; its place in the queue costs nothing.
+
+**What each study found** is in section 11: read the one that fits before starting a craft again.
+
+---
+
+## 9. What to do while something runs
+
+There is always one of these: the next message of his; the next patch to read; the next piece to split off; a judge to send; the films of the last build to look at; the records; the checklist; the old chapters' list; the room on the disk (`df -h /`: under 2 GB free, clear finished agents' films and snapshots; never a source, his files or a tool).
+
+---
+
+## 10. Records, one command each
+
+- His message: `python3 -I tools/rec.py "<his words>" "<what is done with it>" "<ask>=<state>" ...` (plan section 0, checklist, push). Later: `tools/rec.py --state <R> <n> <state> "<note>"`. States: live, said, rule, you, open, now.
+- The checklist page: `python3 -I masters/v33.0/asks/asks.py <out.html>`, then republished.
+- The release's own records: `ship.py`. What a release was: docs/HISTORY.md at its end. A lesson: docs/LEARNINGS.md. A fault of a merge: docs/V34.0-MERGE-AUDIT.md. A standing rule of his: CLAUDE.md. A better way to work: this file.
+- The rented minutes: docs/V34.0-GPU-LOG.md.
+
+---
+
+## 11. What was studied, and where it is
+
+| Question | Read |
+|---|---|
+| What can Higgsfield do for a 3D game, at what price | docs/research/V34.0-HIGGSFIELD-TOOLS.md; the whole site read (2,776 pages): V34.0-HIGGSFIELD-SITE.md |
+| Its Blender page and add-on; Blender and a rented card in our 3D | V34.0-HIGGSFIELD-BLENDER-PAGE.md, V34.0-HIGGSFIELD-BLENDER.md |
+| Games others made with an agent, Blender and Higgsfield, and how | V34.0-HIGGSFIELD-CASES.md, V34.0-VIDEO-BayOupeBCAU.md |
+| How a face acts like a real one | V34.0-FACES-LEARNT.md first (the numbers), then -MIND (how a face behaves), -DRIVE (from a voice to a face), -CAPTURE (a performance without a studio), -STATE (the state of the art), -HIGGSFIELD-FACES, -AAA-HEADS |
+| How our expression engine is built, and every new person's face | docs/FACE-STANDARD.md, docs/V34.0-FACES-PLAN.md; -FACES-ENGINE, -FACES-RIG, -FACES-SURFACE, -FACES-CAST |
+| How a film is shot | V34.0-LENS.md (Until Dawn's camera measured), V33.0-CINEMATOGRAPHY.md, V33.0-UNTILDAWN.md, docs/V33.0-E5C5-SHOTS.md |
+| Light on people and rooms | masters/v34.0/light/README.md, masters/v33.0/light |
+| Walks | tools/gaitsym.mjs, docs/ANIMATION-LIBRARY.md, masters/v34.0 notes in docs/v34-notes/ |
+| What the agents of 24 Dec 2026 wrote as they worked | docs/v34-notes/ |
+
+**The conclusions, in one breath.** Nothing on sale makes a 3D face act: the best faces are recorded from real people, so ours wear a real performer's recorded brows, lids, cheeks, head and body, second by second, under our own voices, small and slow for Zavier. A picture reads as real when a person is lit by the place they stand in, has a shade under them and hair with strands, and when the camera is held by somebody: it breathes, stands still unless a push means something, and lets a cut land where the eye does not expect it. A walk is even left and right, its feet hold the ground, its pace is the moment's. And what tells good from bad is a stranger with two pictures, not the one who made them.
