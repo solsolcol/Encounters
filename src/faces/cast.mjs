@@ -25,7 +25,6 @@
 import { M, I, ready, face, headAt, eleven, blinkNear, chance } from './mix.mjs';
 import { fxLay, fxHook, fxSet, edgeHook, edgeKey } from './skin.mjs';
 import { hdOf, hdDrive, hdMouth, hdMouthSet, hdLash } from './head.mjs';
-import { heroOf, heroSet } from './hero.mjs';
 import { lidU, lidLine, lidHook, lashHook, glintU, glintHook } from './lids.mjs';
 import { skinU, skinLay, skinHook, skinSet, skinTurn, skMouthU, skMouthHook, skMouthSet, tintAt } from './surface.mjs';
 const c01 = (x) => x < 0 ? 0 : x > 1 ? 1 : x, smo = (x) => x * x * (3 - 2 * x);
@@ -55,9 +54,6 @@ export function castOf(THREE, K) {
   /* the pieces of a body's full skin that carry the shapes, and the middle of its eyes (the irises' own points: what the gaze moves most), once */
   function of(P) {
     const LV = P && P.lv && (P.lv[0] || P.lv[1]); if (!LV) return null; if (P.face && P.face.of === LV) return P.face;      // (a body of one file carries its face in it: it has no fuller one)
-    /* (a head built for acting, v34.0: hero.mjs. Its eyes are two balls, each with its own middle: what a look is measured from is a point between their fronts) */
-    const hero = LV.some(q => [].concat(q.material).some(m => m && m.name === 'hero_skin')) ? heroOf(THREE, LV) : null;
-    if (hero) { const q = hero.P.skin, e = hero.eyes; if (!e) throw new Error('hero: a head that does not say where its eyes stand'); return (P.face = { of: LV, hero, ms: hero.L.map(l => l.m), q, hi: q.skeleton.bones.indexOf(P.head), hd: null, mouth: null, lash: null, gap: hero.mid, eye: new THREE.Vector3(0.5 * (e[0].c[0] + e[1].c[0]), 0.5 * (e[0].c[1] + e[1].c[1]), 0.5 * (e[0].c[2] + e[1].c[2]) + e[0].r), ir: null, irMv: null, last: 0 }); }
     const all = LV.filter(q => q.morphTargetInfluences && q.geometry.morphAttributes.position), has = (k) => all.find(q => q.morphTargetDictionary && k in q.morphTargetDictionary), hm = has('foldNasoLeft'), hd = hm ? hdOf(hm) : null;      // (a head with its fifty movements: head.mjs)
     const ms = hd ? [hm] : all.filter(q => q.morphTargetInfluences.length >= 11); if (!ms.length) return (P.face = { of: LV, ms: null });
     const q = ms[0], g = q.geometry, pos = g.attributes.position, lx = hd ? hd.J.lookX : FM.lookX, ly = hd ? hd.J.lookY : FM.lookY, A = g.morphAttributes.position, mv = (i) => Math.abs(A[lx].getX(i)); let top = 0; const c = [0, 0, 0]; let n = 0;
@@ -129,11 +125,10 @@ export function castOf(THREE, K) {
   const FO = new Float64Array(M), FE = new Float64Array(11);
   /* the face laid on the body: the whole set where its file has it, the first eleven where it has not */
   function write(P, F, o, key, taken) {
-    eleven(o, FE); if (F.hero) { heroSet(F.hero, o); if (K.hero) K.hero.set(P, F.hero, o); }
-    else if (F.hd) { const w = hdDrive(F.hd, o), J = F.q.morphTargetInfluences, X = F.q.userData.fx; FE[FM.blink] = w[F.hd.J.blink]; for (let i = 0; i < w.length; i++) J[i] = w[i]; if (X) fxSet(X, J); if (F.mouth) hdMouthSet(F.mouth, F.hd); if (P.skinMo) skMouthSet(P.skinMo, F.hd); if (F.lash) hdLash(F.hd, F.lash); }
+    eleven(o, FE); if (F.hd) { const w = hdDrive(F.hd, o), J = F.q.morphTargetInfluences, X = F.q.userData.fx; FE[FM.blink] = w[F.hd.J.blink]; for (let i = 0; i < w.length; i++) J[i] = w[i]; if (X) fxSet(X, J); if (F.mouth) hdMouthSet(F.mouth, F.hd); if (P.skinMo) skMouthSet(P.skinMo, F.hd); if (F.lash) hdLash(F.hd, F.lash); }
     else F.ms.forEach((q) => { const J = q.morphTargetInfluences, X = q.userData.fx; for (let i = 0; i < 11; i++) J[i] = FE[i];
       if (X) { const h = J[4]; if (q.material && q.material.name === 'lid') J[4] = 4 * FE[0] * (1 - FE[0]); fxSet(X, J); J[4] = h; } });      // (the lashes' half way: lids.mjs lashHook)
-    if (P.skinU && !F.hero) { const U = P.skinU; skinSheet(U); if (F.hi >= 0) skinTurn(U, P.head, F.q.skeleton.boneInverses[F.hi], F.q.bindMatrix, _skM); skinSet(U, o, P.skinC || [0, 0, 0, 0]); }
+    if (P.skinU) { const U = P.skinU; skinSheet(U); if (F.hi >= 0) skinTurn(U, P.head, F.q.skeleton.boneInverses[F.hi], F.q.bindMatrix, _skM); skinSet(U, o, P.skinC || [0, 0, 0, 0]); }
     if (P.faceU && P.faceU.b) P.faceU.b.value = FE[FM.blink]; (P.fv = P.fv || new Float64Array(M)).set(o); F.v = F.v || new Float64Array(11); F.v.set(FE); F.key = key; F.tk = taken; if (API.tap) API.tap(P, F, o, key, taken);      // (what the motion check reads: tools/filmcheck/page.js, kind `face`; `tap`: a measure's own ear, nothing in the game sets it)
   }
   function drive(P, F, q, t, id, at, sure, cue) {
