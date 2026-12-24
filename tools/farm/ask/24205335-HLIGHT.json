@@ -1,7 +1,7 @@
 {
- "id": "24203835-DESKA",
- "by": "DESK-A",
- "commit": "78b93bc79eeb65232e7986739362c912b3ddf64f",
+ "id": "24205335-HLIGHT",
+ "by": "H-LIGHT",
+ "commit": "d96676743b7e0f5bdee7a215dc6ed527b42b5b38",
  "jobs": [
   {
    "name": "motion check",
@@ -28,5 +28,5 @@
    "want": "build browser"
   }
  ],
- "patch": "24203835-DESKA.patch"
+ "patch": "24205335-HLIGHT.patch"
 }
