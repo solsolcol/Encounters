@@ -6,6 +6,7 @@ NO GRAPHICS CARD there: pictures are drawn in software, as here. What needs the 
   python3 -I tools/farm/farm.py check --patch <file.diff>     a piece that is not in the tree yet: the finale's motion check, the faces on their lines, every chapter's data and names, four machines, about two minutes (a patch of parts is put together there)
   python3 -I tools/farm/farm.py harness [all | @release | <names>] [options]                          the harnesses of runtests.mjs, one a machine
   python3 -I tools/farm/farm.py builds [--watch]      every new build number runs its harnesses there by itself: what is red now and was green for the build before it, a line each, and the table in docs/FARM.md. --watch: goes on looking for 28 minutes (under Monitor)
+  python3 -I tools/farm/farm.py busy                  how many machines are at work now, whose, and how many jobs wait
   python3 -I tools/farm/farm.py wait <ask>            the words of an ask already pushed, a line a job as it ends
   python3 -I tools/farm/farm.py words <ask> [<name>]  the whole words of its jobs (kept in $FARMDIR/<ask>/)
   python3 -I tools/farm/farm.py files <ask> [<name>]  what they left in FARM_OUT and the pictures they took
@@ -17,6 +18,8 @@ NO GRAPHICS CARD there: pictures are drawn in software, as here. What needs the 
             --want "assets browser"       what is laid out before the command (build: the assets and the build; the default is "build browser")
             --suite                       (harness) told as a build's own suite, so that `builds` reads it into the table
             --by H-X  --no-wait
+NEVER STOP A RUN on GitHub, one's own or another's (no .../cancel): a stopped run may send Chad a mail as a red one does. An ask no longer wanted is left to end; stopping this program here is harmless.
+TWENTY MACHINES ARE LENT TO ALL OF US TOGETHER: a piece is checked by `check` and the harnesses it can break; every harness runs by itself on every build. With --patch, `harness all` leaves out what the patch cannot reach, and says so.
 Run it in the background: it pushes the ask at once and says one line a job as it ends:   ok 132 s walk · <its last line>.  Exit 1 if any was not ok.
 All of it is public, as the repository is: nothing private in a command, a patch or what a check prints. Only a push of this branch starts it, and no run ever ends red (a red run would send Chad a mail): the verdict is in the words."""
 import sys, os, json, re, subprocess, time, pathlib, io, zipfile
@@ -160,6 +163,32 @@ def builds(watch=False):
         if not watch or time.time() - t > 28 * 60: return
         time.sleep(25)
 
+def whose(files):
+    """of each changed file, the one chapter it is the own of: its source, its parts, or an asset whose key stands in that chapter's source and in no other's, nor in the engine's; '' for anything else (plan.mjs asks this too, on GitHub's machine)"""
+    ch = lambda p: (re.match(r'src/chapters/(?:[^/]+/)?([^/]+)\.js$', p) or ['', ''])[1]; bp = (R / 'build.py').read_text(encoding='utf-8'); S = [(str(p.relative_to(R)), p.read_text(encoding='utf-8')) for p in [*(R / 'src').rglob('*.js'), *(R / 'src').rglob('*.mjs'), R / 'shell.html']]
+    def one(f):
+        m = re.match(r'(masters/v[\d.]+)/(?:parts|pinned)/', f)
+        if m: m = re.search(r"OUT = os\.path\.join\(ROOT, '([^']+)'\)", (R / m[1] / 'assemble.py').read_text(encoding='utf-8')); return ch(m[1]) if m else ''
+        if ch(f) or not re.match(r'assets/[^/]+$', f): return ch(f)
+        K = re.findall(r"'(\w+)':\s*\('" + re.escape(f) + "'", bp); at = [ch(p) for p, t in S if any(re.search('[\'"`]' + k + '[\'"`]', t) for k in K)]; return at[0] if len(at) == 1 else ''
+    return [one(f) for f in files]
+
+def reach(J, patch):
+    """of a list of harnesses, those a patch can reach: one that changes nothing but chapters' own files is walked in those chapters alone, and the two longest, which load no chapter but the fixture, are left to the build's own suite"""
+    t = pathlib.Path(patch).read_text(encoding='utf-8'); F = sorted({f for f in re.findall(r'^(?:\+\+\+ b|--- a)/([^\t\n]+)', t, re.M) + re.findall(r'^diff --git a/(\S+) b/', t, re.M)}); F = [f for f in F if not re.match(r'(?:docs|masters(?!/v[\d.]+/(?:parts|pinned)/)|tools(?!/hud/)|\.github|\.claude)/|[^/]+\.(?:md|csv)$', f)]; own = whose(F)
+    if not F or not all(own): return J
+    keep = [j for j in J if not (j[0].startswith('walk ') and j[0][5:] not in own) and j[0].split()[0] not in ('fixture', 'hud')]
+    if len(keep) < len(J): say(f'this patch changes nothing but {", ".join(sorted(set(own)))}: {len(keep)} of {len(J)} harnesses can be reached by it (the other chapters\' walks, the engine\'s test and the HUD\'s are left to the build\'s own suite; ask one by its name to have it all the same)')
+    return keep
+
+def busy():
+    n = w = 0; L = []
+    for r in api('actions/workflows/farm.yml/runs?per_page=60').get('workflow_runs', []):
+        if r['status'] == 'completed': continue
+        J = api(f'actions/runs/{r["id"]}/jobs?per_page=100')['jobs']; a = [j for j in J if j['status'] == 'in_progress']; q = [j for j in J if j['status'] not in ('in_progress', 'completed')]; n += len(a); w += len(q)
+        L.append(f'  {len(a)} at work, {len(q)} wait · {r["created_at"][11:19]} · {r["head_commit"]["message"].splitlines()[0][:80]}' + (f' · longest: {min(a, key=lambda j: j["started_at"])["name"][:30]} since {min(j["started_at"] for j in a)[11:19]}' if a else ''))
+    say(f'{n} machines at work, {w} jobs wait'); [say(l) for l in L]
+
 HARD = {'hud': 120, 'final': 60, 'walk': 60, 'fixture': 120, 'leak': 60}
 # the longest begin first (their seconds there, 24 Dec 2026), so that all end about together
 LONG = ['fixture', 'hud', 'walk', 'leak', 'resume', 'final', 'restart', 'inv', 'menu', 'sound', 'tick', 'perf', 'sanity', 'pile', 'state']
@@ -180,16 +209,18 @@ def harness(names, o):
     return out      # (through runtests.mjs: a harness that prints a fault and still ends well is red there)
 
 if __name__ == '__main__':
-    if len(sys.argv) < 3 and sys.argv[1:2] not in (['harness'], ['check'], ['builds']): print(__doc__); sys.exit(2)
+    if len(sys.argv) < 3 and sys.argv[1:2] not in (['harness'], ['check'], ['builds'], ['busy']): print(__doc__); sys.exit(2)
     o, rest = opts(sys.argv[2:]); do = sys.argv[1]
     if do == 'ask':
         if not rest or len(rest) % 2: sys.exit('a name and a command, in pairs')
         id_ = ask([(rest[i], rest[i + 1], None) for i in range(0, len(rest), 2)], o); sys.exit(0 if o.get('no-wait') else wait(id_))
     elif do == 'builds': builds(o.get('watch'))
+    elif do == 'busy': busy()
+    elif do == 'whose': print(json.dumps(whose(rest)))
     elif do == 'list': print(json.dumps([dict(name=n, run=r, mins=int(m)) for n, r, m in harness(rest, dict(o, quiet=1))], ensure_ascii=False))      # (plan.mjs reads it on GitHub's machine: one list, here)
     elif do == 'check': id_ = ask([('motion check', 'QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs', None), ('faces on the lines', 'node tools/face/lates.mjs', None), ('every chapter', 'node runtests.mjs chapter && node tools/namescan.mjs | tail -n 3', None), ('text', 'node runtests.mjs text', None)], o); sys.exit(0 if o.get('no-wait') else wait(id_))
     elif do == 'harness':
-        J = harness(rest, o); n = re.search(r'BUILD = "(\d+)"', git('show', commit_of(o) + ':build.py'))[1] if o.get('suite') else ''; id_ = ask([(f'{n} · {a}' if n else a, r, m) for a, r, m in J], o); sys.exit(0 if o.get('no-wait') else wait(id_))
+        J = harness(rest, o); J = reach(J, o['patch']) if o.get('patch') and (not rest or 'all' in rest or any(x.startswith('@') for x in rest)) else J; n = re.search(r'BUILD = "(\d+)"', git('show', commit_of(o) + ':build.py'))[1] if o.get('suite') else ''; id_ = ask([(f'{n} · {a}' if n else a, r, m) for a, r, m in J], o); sys.exit(0 if o.get('no-wait') else wait(id_))
     elif do == 'wait': sys.exit(wait(rest[0]))
     elif do == 'words':
         a, run = run_of(rest[0]); [say(f'== {j["name"]}: {words_of(rest[0], j)["verdict"]}\n' + (HOME / rest[0] / (re.sub(r"[^\w.-]", "_", j["name"]) + ".txt")).read_text()) for j in jobs_of(run) if j['status'] == 'completed' and (len(rest) < 2 or j['name'] == rest[1])]
