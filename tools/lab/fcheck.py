@@ -1,6 +1,7 @@
-# fcheck.py <lab> [film ...]: the standing check's measuring half run in an open lab
-import sys,json,re,time; from hot import *
-lab=sys.argv[1]; src=open('/home/user/Encounters/tools/filmcheck/page.js',encoding='utf-8').read(); src=src[src.index('(NAME'):]
+# [CH=e5c4] fcheck.py <lab> [film ...]: the standing check's measuring half run in an open lab (CH: the chapter that lab has open; its films are told in tools/filmcheck/films/)
+import os,sys,json,re,time; from hot import *
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../filmcheck')); from pagefn import pagefn
+lab=sys.argv[1]; src=pagefn(os.environ.get('CH','e5c5'))
 def call(name,opt='{}'):
     r=put(lab,"((%s)(%s,%s))"%(src,json.dumps(name),opt),900); m=re.search(r's "(.*)"\s*$',r,re.S)
     return json.loads(json.loads('"'+m.group(1)+'"')) if m else r[:900]

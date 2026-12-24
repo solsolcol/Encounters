@@ -1,6 +1,7 @@
 # flaim.py <lab> [film ...]: WHO THE FILM'S LIGHT IS AIMED BY, through every film: the stretches where the person it is aimed by is not in the picture while someone else's head is
-import sys,json,re,time; from hot import *
-lab=sys.argv[1]; src=open('/home/user/Encounters/tools/filmcheck/page.js',encoding='utf-8').read(); src=src[src.index('(NAME'):]
+import os,sys,json,re,time; from hot import *
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../filmcheck')); from pagefn import pagefn
+lab=sys.argv[1]; src=pagefn('e5c5')
 head=src[:src.index("if (!NAME) return JSON.stringify(Object.keys(FILMS));")]
 body=r"""
   if (!NAME) return JSON.stringify(Object.keys(FILMS));

@@ -6259,7 +6259,8 @@
         uniforms: { uCitySky: { value: CITYK.sky }, uCityHaze: { value: CITYK.hz }, uCityK: { value: CITYK.k }, uM: { value: new THREE.Vector4(w / 110, h / 46, seed, alpha) } },
         vertexShader: 'varying vec2 vUv; varying vec3 vW; void main() { vUv = uv; vec4 wp = modelMatrix * vec4(position, 1.0); vW = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }',
         fragmentShader: ['varying vec2 vUv; varying vec3 vW; uniform vec4 uCityK; uniform vec4 uM;', CITYSKY,
-          'float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+          /* (24 Dec 2026, HUNT-GONE) not the sine's fraction: two neighbours must read one and the same corner, and a card gives the sine of so large a number another last digit by the way it got there, so pale shapes with ruled straight edges lay in the night sky over the towers. (36, 3): where this noise lays the four sheets as thick as the old one did, each within 3 in a hundred */
+          'float h1(vec2 p) { vec3 q = fract((p.xyx + vec3(36.0, 3.0, 36.0)) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }',
           'float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h1(i), h1(i + vec2(1.0, 0.0)), f.x), mix(h1(i + vec2(0.0, 1.0)), h1(i + vec2(1.0, 1.0)), f.x), f.y); }',
           'float fbm(vec2 p) { float s = 0.0, a = 0.5; for (int i = 0; i < 4; i++) { s += a * n2(p); p = p * 2.03 + vec2(17.1, 9.2); a *= 0.5; } return s; }',
           'void main() {',
@@ -6428,7 +6429,7 @@
        or only a television's blue, a wardrobe and a picture on its back wall, a curtain part drawn or a blind at the glass, the frame and its bars dark against the light. Each room
        is its own from two numbers carried in its picture's coordinates (the whole part of u: its seed; of v: its width and height in eighths of a metre), nothing else stored. Far
        off, where a room is a few pixels, it is its own average light, so nothing sparkles. ROOM55.k: its strength. */
-    const ROOM55 = { k: { value: 1.0 } };
+    const ROOM55 = { k: { value: 1.0 }, up: 3.0 };      // (up: from a room, ninth floor or twelfth, where the lens is set for the room's own dim light: at 1 a lit window across the road read as dark as its wall, 5 bright points in the near block where 1,987 had been before the windows became rooms: HUNT-GONE, 24 Dec 2026)
     const ROOMGLSL = ['varying vec3 vRmW; varying vec3 vRmN; varying vec2 vRmUv; uniform float uRmK;',
       'float rmH(float n) { return fract(sin(n * 12.9898 + 4.1414) * 43758.5453); }',
       'vec3 room55() {',
@@ -7595,7 +7596,7 @@
     function dayOut(on) {
       if (on === dayW) return; dayW = on; if (!NIGHTLIT) NIGHTLIT = nightLit();
       for (const q of NIGHTLIT) { q.m.color.copy(q.c); if (on) q.m.color.multiplyScalar(q.k); }
-      ROOM55.k.value = on ? DAY55.room : 1; WALL55.k.set(1.0, on ? 0 : 1.0, on ? DAY55.high : 0.5, on ? 0.06 : 1.0); CITYK.k.w = on ? 0.06 : 1; CITYK.g.y = on ? DAY55.far : 1;
+      ROOM55.k.value = on ? DAY55.room : upW ? ROOM55.up : 1; WALL55.k.set(1.0, on ? 0 : 1.0, on ? DAY55.high : 0.5, on ? 0.06 : 1.0); CITYK.k.w = on ? 0.06 : 1; CITYK.g.y = on ? DAY55.far : 1;
     }
     const lookOver = {};
     /* (R33, the AAA pass's A2: with less of the flat light where only lamps light the room (LAMPS) and in the corridor (HALL),
@@ -7640,7 +7641,7 @@
       if (at !== pocketW || !own.visible) { pocketW = at; gL.visible = at === 'L'; g12.visible = at === '12'; g9.visible = at === '9'; }
       /* (R125) the street itself under the room the lens is in, back with the street when it is there */
       { const up = at === '9' ? UP55[9] : at === '12' ? UP55[12] : null;
-        if (up !== upW) { upW = up;
+        if (up !== upW) { upW = up; if (!dayW) ROOM55.k.value = up ? ROOM55.up : 1;
           if (up) { gUp.position.set(up.x, up.y, up.z); gUp.rotation.y = up.ry; gUp.add(gLs); } else gL.add(gLs);
           CITYK.g.x = GY_ROAD + (up ? up.y : 0); if (up) CITYK.hz.set(up.haze[0], up.haze[1], up.haze[2], 1); else CITYK.hz.w = 0; (up ? gUp : gLs).updateMatrixWorld(true); }
         upRight(!!up);

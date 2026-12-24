@@ -183,3 +183,6 @@ masters/v34.0/src/**
 
 # a build its own checks refused (tools/build.mjs takes it out of dist/)
 dist.refused/
+# the motion check's last run on a phone's frame and of an older chapter (its known list and its pass are kept)
+tools/filmcheck/last-phone.json
+tools/filmcheck/*/last*.json

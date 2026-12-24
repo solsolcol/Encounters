@@ -3,9 +3,17 @@
 Chad, 22 Dec 2026 (R112 of docs/V33.0-E5C5-PLAN.md): "Im tired of repeating the same shit again and again, why cant you fucking make it a sop to check for these sort of jerking
 problems?" This is that check. It runs on EVERY build before the build is sent, and the deploy tool refuses a build it has not passed.
 
+SINCE V35.0 IT READS ANY CHAPTER THAT HAS A TABLE (`films/<key>.js`; every word of one: films/README.md): `CH=e5c4` before the same command. Without `CH` it is the finale, its lists here in this folder as they always were; every other chapter's stand in a folder of its
+own (`tools/filmcheck/e5c4/`). A chapter without a table is refused by name, never passed.
+
     ENC_DIST=<the build> CHROMIUM_PATH=/opt/pw-browsers/chromium sh tools/bslot.sh node tools/filmcheck/filmcheck.mjs            every film, about three minutes
     ENC_DIST=<the build> ... node tools/filmcheck/filmcheck.mjs open mirror                                                      some films (never passes a build)
     ENC_DIST=<the build> ... node tools/filmcheck/filmcheck.mjs --rebase                                                         write the known list again, and say so
+    CH=e5c4 ...                                                                                                                  another chapter's films
+    FRAME=phone ...                                                                                                              as an upright phone frames them (390 x 844): lists of their own, baseline-phone.json, pass-phone.json, last-phone.json. A phone's lens is another lens: it can jump where a desktop's stands still
+    STANCE=1 ...                                                                                                                 after the films, how everybody who stands, stands: each person and take, the head's height, the knees, the leg they stand on
+    OUT=<file> ...                                                                                                               what was found written there, and not into last.json
+    AT=8 QUICK=1 ... node tools/filmcheck/plant.mjs [chapter ...]                                                                THE CHECK'S OWN STRENGTH: twelve faults put into a chapter's films on purpose, each of which must be found
 
 What it does: opens the built chapter once, and steps every film of it thirty times a second with nothing drawn, as the game plays it (a quick moment's slowed clock included).
 (23 Dec 2026: nothing is even handed to the graphics or decoded, neither pictures nor sounds: a third of the memory, 1.4 GB, and a quicker boot, the same faults to the hundredth on nine films read both ways. `FULL=1` opens it as a player's page.)
@@ -17,6 +25,7 @@ At every step it reads the lens, every person's head, hips, hands and feet, the 
 | snap | a head or hips thrown out of their way in one frame; a hand or a foot thrown further than a step throws it (more is allowed the faster the body goes) |
 | buzz | a head, hips or hand trembling back and forth, frame after frame |
 | glide | someone going over the ground with their feet not going |
+| stoop | someone who is standing (no walk, fall, kneel, seat or getting up among the takes that play, their hips over their feet, going nowhere) with a knee bent more than 40 degrees or their head under 0.93 of their own standing height, for half a second or more, in the picture (24 Dec 2026: the finale's mirror film was live until build 202 with Cheryl standing two seconds on knees bent by 50 degrees, the take's own way of trembling; no reading of a jump or a slide asks how anybody stands). One knee bent and the other leg straight under a body at its full height is weight on one leg, and no stoop. tools/stance.mjs reads the same of a take in its file, before it is cast |
 | pace | someone going over the ground faster than they walk: her 1.0 m/s, him 1.55, over a second with no cut in it (23 Dec 2026: R93's calm walk, mended in build 153, was undone by a rule of build 155 in nine of her eleven walks after the opening, and nothing was reading how fast anyone goes; a moment that means her to hurry is named in allow.json) |
 | spin | a body turning faster than a body turns |
 | wall | someone's middle inside a wall, a desk, a wardrobe, a plant |
@@ -31,13 +40,14 @@ At every step it reads the lens, every person's head, hips, hands and feet, the 
 | `said` | anything the game itself says on the browser's console, a warning or an error, while the chapter opens and its films are stepped: a file that failed to load, a light whose words have moved. In a clean run it says nothing |
 | `gone` | someone who stood in play before a vision (a film that gives play back to the same place) is not there after it, or stands more than 3 cm off: Cheryl vanished from her own room from build 121 to 169 (R125) |
 
-Three lists decide what a finding is:
+Three lists decide what a finding is (each chapter's own):
 - `allow.json`: MEANT. One moment of one film, each with its reason. Never a whole kind, never a whole film.
-- `baseline.json`: KNOWN when the check was first laid on the chapter, each still to be mended. It may only shrink. `--rebase` writes it again and prints that it did.
+- `baseline.json`: KNOWN when the check was first laid on the chapter, each still to be mended. It may only shrink. `--rebase` writes it again and prints that it did. (`other` in it: what is said of a whole run and of no film: kinds `words`, `said`, `shade`.) Episode 5's first four chapters came to the check on 24 Dec 2026 with 33 to some 780 of them: docs/V35.0-MOTION-FIRST.md says what they are and what to mend first
 - anything else is NEW: the run fails, no `pass.json` is written, and `tools/netlifydeploy.py` will not send the build (`--no-filmcheck` sends it anyway and says so: for his own
   "deploy now", never for hurry).
 
-`page.js` is the measuring half (evaluated inside the chapter's own closure); `tools/lab/fcheck.py <lab>` runs the same code in an open lab while a film is being worked on.
+`page.js` is the measuring half and nobody's: the chapter's table is laid into it by `chapter.mjs` (`pagefn.py` for the Python tools) and the whole is evaluated inside the chapter's own closure, which `tools/lab/door.mjs` opens. `tools/lab/fcheck.py <lab>` runs the same code in an open lab while a film is being worked on.
+THE DEPLOY READS THE FINALE'S pass.json ALONE (tools/netlifydeploy.py, tools/ship.py). A build that touches another chapter is held to that chapter's lists by whoever runs it with `CH=<key>`.
 
 What it found the first day (22 Dec 2026, build 154 live): the first glimpse's running camera left the lens up to 1.3 m above its mount for the rest of the sitting (live since
 build 121); a twitch as the fall's ring closed; his body through room 1203's open door; the two bodies in one another for the mirror film's first half second; twenty small pops

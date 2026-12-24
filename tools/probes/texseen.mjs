@@ -7,7 +7,7 @@ import { chromium } from 'playwright'; import fs from 'node:fs'; import path fro
 const DIST = process.env.ENC_DIST || 'dist', CH = process.env.CH || 'e5c5', PHONE = !!process.env.PHONE, H = PHONE ? 1688 : 1440, ONLY = process.argv.slice(2);
 const asset = fs.readdirSync(path.join(DIST, 'assets')).find(f => new RegExp('^' + CH + '\\.[0-9a-f]+\\.js$').test(f)), raw = fs.readFileSync(process.env.CHFILE || path.join(DIST, 'assets', asset), 'utf8');
 const hooked = (await import('../lab/door.mjs')).openDoor(raw);
-const page = fs.readFileSync(path.join(DIR, 'tools/filmcheck/page.js'), 'utf8'), head = page.slice(page.indexOf('(NAME'), page.indexOf("  const bone = (P, re) =>"));
+const page = (await import('../filmcheck/chapter.mjs')).pageFn(CH), head = page.slice(0, page.indexOf("  const bone = (P, re) =>"));
 const BODY = head + `
   const pm = window.__texKeys, G = window.__texGeo || (window.__texGeo = new Map()), best = {}, b3 = new THREE.Box3(), M = new THREE.Matrix4(), eye = V(), FR = new THREE.Frustum(), PV = new THREE.Matrix4(), sc = V();
   let top = WORLD.taxi; while (top.parent) top = top.parent; let X, T, CL; if (NAME !== 'open') { try { WORLD.cabAt(null); WORLD.taxiAt(null); } catch (e) {} } [X, T, CL] = FILMS[NAME](); X.begin(F1.api, F1.s); const END = T.end || T.black || 60; let seg = null;
