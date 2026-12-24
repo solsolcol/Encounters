@@ -4,7 +4,7 @@
 # Writes docs/V33.0-E5C5-ASKS.md, and the page he opens on his phone.
 import re, sys, json, html
 R = '/home/user/Encounters/'
-NOW = '176'
+NOW = '177'
 A = {
  10: [('The street built in code, no flat picture', 'live', '122 on; its buildings themselves: R156')],
  11: [('The shops\' insides sharp', 'live', 'redrawn at twice the size; too bright on the street, brought down with 168')],
@@ -187,6 +187,7 @@ A = {
  181: [('What of the past four days is not done, missed, dropped or left halfway', 'said', 'every message from 20 December on read again, one by one; what is left is at the foot of this page')],
  182: [('No more questions he has to type answers to: a tap, one at a time, and only what nothing else can settle', 'rule', '')],
  183: [('Season 2: not yet', 'rule', 'the faces and everything else first; I will not bring it up again until you do')],
+ 184: [('Zavier’s face more neutral, calm and pensive, not too expressive, still answering in small ways', 'now', '')],
 }
 LEFT = [("Moving faces in the other chapters", "paused at your word until the finale’s are right (build 175 is live for you to look at). Darren nearly ready; Ryan and Auntie Lily have their new heads; Desmond is held up by his glasses; nobody else begun", 'open'),
         ("The whole night played right through by real taps, to endings B, C and D", "ending A done; the other three are being played now", 'open'),
