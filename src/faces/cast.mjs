@@ -120,7 +120,7 @@ export function castOf(THREE, K) {
   function drive(P, F, q, t, id, at, sure) {
     const H = heldAt(id + P.key, t, q.say), live = t + H.h, cry = P.faceCry || 0, doze = P.faceDoze === true, taken = P.faceTaken || 0, shut = P.faceShut || 0, S = K.film(); P.faceCry = P.faceTaken = P.faceShut = 0; P.faceDoze = false; P.group.updateWorldMatrix(true, true); if (!doze) headBeat(P, headAt(P.self, q, t));
     const E = doze ? null : (() => { const g = eyesAsk(P, F, at, sure), e = eyesGo(P, g[0], g[1], t, S.on ? S.seg : 'play'); return { x: (e.x + 0.018 * Math.sin(live * 0.83 + F.hi)) * 18, y: (e.y + 0.010 * Math.sin(live * 1.27 + F.hi)) * 12 }; })();
-    face(P.self, q, t, { gain: reach(P), eyes: E || { x: 0, y: 0 }, heard: (l, u) => u + H.h - (H.at.has(l) ? H.at.get(l) : H.h), live, gap: F.gap, over: cry > 0 && K.cry ? { w: cry, v: K.cry } : null, asleep: doze ? 1 : shut, taken, under: taken > 0 && F.murmur ? murmur(F.murmur, q, t, live, taken) : null }, FO);
+    face(P.self, q, t, { gain: reach(P), life: K.book().life || null, eyes: E || { x: 0, y: 0 }, heard: (l, u) => u + H.h - (H.at.has(l) ? H.at.get(l) : H.h), live, gap: F.gap, over: cry > 0 && K.cry ? { w: cry, v: K.cry } : null, asleep: doze ? 1 : shut, taken, under: taken > 0 && F.murmur ? murmur(F.murmur, q, t, live, taken) : null }, FO);
     let key = null, held = 0; for (const l of q.say) if (t >= l.t && t < l.t + (l.score ? l.score.secs : 2.5) + 0.25 && l.track) key = l.key; for (const l of q.say) if (l.score && l.score.blank && t > l.t - 1.4 && t < l.t + l.score.end + 1.6) held = 1; write(P, F, FO, key, held);
   }
   /* a murmur that goes round for as long as they are held, giving way to whatever is said through them */
@@ -132,7 +132,7 @@ export function castOf(THREE, K) {
     const W = WHO[who], B = K.book(), say = [], hear = []; for (const n in T) { const S = B.line(n); if (!S || !Number.isFinite(T[n])) continue; if (W.re.test(n)) say.push({ t: T[n], key: n, score: S, track: W.mute && W.mute.test(n) ? null : B.track(n) }); else if (S.hear && S.hear[who]) hear.push({ t: T[n], score: S.hear[who] }); }
     for (const [at, dt, n, till] of ((K.says || {})[name] || [])) if (W.re.test(n) && Number.isFinite(T[at])) { const k = B.track(n); say.push({ t: T[at] + dt, key: n, score: B.line(n), track: till && k ? { ...k, secs: Math.min(k.secs, T[till] - T[at] - dt) } : k }); }
     for (const b of B.beats) if (b.w === who && b.f === name && Number.isFinite(T[b.at])) say.push({ t: T[b.at] + b.dt, key: null, score: b.s, track: null });
-    const Q = ((K.moods || {})[name] || {})[who] || ['calm', 0.4], q = ready({ say, hear, mood: moodOf(B, Q, T), looks: K.place && !L ? undefined : false, look: L ? L.seq.map(([t, at]) => ({ t: t - 0.16, at, now: true })) : [{ t: -1e4, at: 'lens', now: true }], react: (K.film().starts || []).map(t => ({ t, name: 'startle', k: (K.startle || {})[who] == null ? 0.9 : K.startle[who] })) }, B.feel); a.push({ seq: L ? L.seq : null, q }); return q;
+    const Q = ((K.moods || {})[name] || {})[who] || ['calm', 0.4], q = ready({ say, hear, mood: moodOf(B, Q, T), looks: K.place && !L ? undefined : false, look: L ? L.seq.map(([t, at]) => ({ t: t - 0.16, at, now: true })) : [{ t: -1e4, at: 'lens', now: true }], react: (K.film().starts || []).map(t => ({ t, name: 'startle', k: (K.startle || {})[who] == null ? 0.9 : K.startle[who] })) }, B.feels(who)); a.push({ seq: L ? L.seq : null, q }); return q;
   }
   const PL = {};      // (each person's own play: what they said and heard, whom they look at, the script it makes)
   const lens = () => { const E = K.camera.matrixWorld.elements; return [E[12], E[13], E[14]]; };
@@ -158,7 +158,7 @@ export function castOf(THREE, K) {
     if (!near) return; const F = of(P); if (!F || !F.ms) return; P.self = W.self; const t = K.clock(), g = P.gaze && P.gaze.target, tg = g && g !== 'lens' ? g : 'lens', B = K.book();
     { const M0 = (K.moods || {}).play || {}, Q = typeof M0 === 'function' ? M0(who) : M0[who]; if (Q && Q !== L.Q && String(Q) !== String(L.Q)) { if (L.Q) { L.mood = [...(L.mood || moodOf(B, L.Q)).slice(-1), { t, name: Q[0], k: Q[1], secs: 1.4 }].filter(m => B.feel[m.name]); L.q = null; } L.Q = Q; } }
     if (tg !== L.tg) { L.tg = tg; const at = tg === 'lens' ? 'lens' : 'spot' + L.n++; L.look.push({ t, at, now: true }); if (L.look.length > 6) L.look.shift(); L.q = null; }
-    if (!L.q || L.film) { const old = (l) => t - l.t < 14; L.say = L.say.filter(old); L.hear = L.hear.filter(old); L.q = ready({ say: L.say, hear: L.hear, mood: L.mood || moodOf(B, L.Q || ['calm', 0.4]), looks: K.place ? undefined : false, look: L.look, enter: P.fv ? { t, v: Float64Array.from(P.fv), secs: L.film ? 0.6 : 0.35 } : null }, B.feel); L.film = false; }
+    if (!L.q || L.film) { const old = (l) => t - l.t < 14; L.say = L.say.filter(old); L.hear = L.hear.filter(old); L.q = ready({ say: L.say, hear: L.hear, mood: L.mood || moodOf(B, L.Q || ['calm', 0.4]), looks: K.place ? undefined : false, look: L.look, enter: P.fv ? { t, v: Float64Array.from(P.fv), secs: L.film ? 0.6 : 0.35 } : null }, B.feels(who)); L.film = false; }
     F.murmur = W.murmur; drive(P, F, L.q, t, 'play', tg === 'lens' ? spot(who, L.q, t) || E : tg, 0.92);
   }
   const API = { of, dress, join, light, clock, film, wrap, full, say, play, write, drive, eyesAsk, lidU: () => lidU(THREE), tap: null }; return API;

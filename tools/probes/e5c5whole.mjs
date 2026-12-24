@@ -18,7 +18,7 @@ p.on('pageerror', e => errs.push('PAGEERROR ' + e.message));
 p.on('console', m => { if (m.type() === 'error' || /e5c5/.test(m.text())) errs.push('CONSOLE ' + m.type() + ' ' + m.text().slice(0, 240)); });
 const T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0) + 's', ...a);
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
-const shot = async (n) => { await p.screenshot({ path: OUT + '/' + n + '.png' }); log('shot', n); };
+const shot = async (n) => { try { await p.screenshot({ path: OUT + '/' + n + '.png', timeout: 120000 }); log('shot', n); } catch (e) { log('shot', n, 'NOT TAKEN:', String(e.message).split('\n')[0]); } };      // (24 Dec 2026: a busy machine took over half a minute for one picture and the night's whole play stopped on it: a picture is never the play's own result)
 const info = () => p.evaluate(() => { const S = window.__enc.stage; return { st: window.__enc.getState(), ...S.info().story }; });
 await p.goto(PAGE + '?ch=e5c5', { waitUntil: 'load', timeout: 2400000 });
 await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000 });

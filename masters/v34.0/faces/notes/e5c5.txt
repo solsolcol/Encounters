@@ -540,11 +540,21 @@ Listening: Zavier, calm, clearly, from "completely".
 Thought.
 Feels: possessed.
 Looks: nowhere.
+On "conscious": eyes widen.
+On "see": bows his brows, a little.
+On "hear": eyes narrow, a little.
+On "knew": eyes widen, a little.
+On "longer": pleads.
+On "mouth": jaw tightens.
 
 # zv55l2 | Zavier | Thought: the same
 Thought.
 Feels: possessed.
 Looks: nowhere.
+On "exchange": eyes widen, a little.
+On "speak": bows his brows, a little.
+On "pause": eyes widen.
+On "answer": jaw tightens.
 
 # zv55l3 | Zavier | Thought: his own will, and nothing of it shows
 Thought.
@@ -574,41 +584,80 @@ On "room": nods.
 On "argue": presses his lips.
 
 ## thevada
-# zv55v1 | Zavier | something calm, speaking to something behind the glass
+# zv55v1 | Zavier | the mouth is another's, calm and sure; the eyes are his own, awake behind it
 Feels: possessed.
 Looks: nowhere.
-# zv55v2 | Zavier | the same
+On "ovaro": lifts his brows, a little.
+On "esseth": eyes widen.
+On "imaral": bows his brows.
+# zv55v2 | Zavier | the voice goes on; it does not hurry
 Feels: possessed.
 Looks: nowhere.
-# zv55v3 | Zavier | the same
+On "lareth": eyes narrow, a little.
+On "sovaru": eyes widen, a little.
+On "melith": tilts his head.
+# zv55v3 | Zavier | it asks something of the glass, and asks again
 Feels: possessed.
 Looks: nowhere.
-# zv55v4 | Zavier | the same
+On "evrid": eyes widen.
+On "evrid" (2): bows his brows.
+On "tavrel": jaw tightens.
+# zv55v4 | Zavier | it answers what it was told
 Feels: possessed.
 Looks: nowhere.
-# zv55v5 | Zavier | the same
+On "dovaen": frowns.
+On "ovaro": eyes widen, a little.
+On "sovaru": nods.
+# zv55v5 | Zavier | patient
 Feels: possessed.
 Looks: nowhere.
-# zv55v6 | Zavier | the same
+On "melith": tilts his head.
+On "lareth": eyes widen, a little.
+On "evrid": nods.
+# zv55v6 | Zavier | the hardest answer: it will not be argued with, and he is there behind it, hearing himself say it
 Feels: possessed.
 Looks: nowhere.
-# zv55v7 | Zavier | the same
+On "tavrel": eyes widen.
+On "ovaro": frowns, a little.
+On "imaral": bows his brows.
+On "ilvaen": jaw tightens.
+# zv55v7 | Zavier | it lets the glass have its say, then answers
 Feels: possessed.
 Looks: nowhere.
-# zv55v9 | Zavier | the same
+On "sovaru": lifts his brows, a little.
+On "melith": eyes narrow, a little.
+On "esseth": nods.
+# zv55v9 | Zavier | quiet; a door being shut
 Feels: possessed.
 Looks: nowhere.
-# zv55v10 | Zavier | the same
+On "lareth": eyes widen, a little.
+On "imaral": frowns, a little.
+On "ovaro": nods.
+# zv55v10 | Zavier | the last word on it
 Feels: possessed.
 Looks: nowhere.
+On "dovaen": frowns.
+On "sovaru": eyes widen, a little.
+On "tavrel": nods.
 # zv55v11 | Zavier | it says its piece to the shape itself; not angry, not afraid
 Feels: possessed.
 Looks: nowhere.
+On "ovaro" (2): tilts his head.
+On "imaral": eyes widen.
+On "dovaen": frowns, a little.
+On "lareth": lifts his brows, a little.
+On "melith": leans in, a little.
+On "tavrel": nods.
 After: 3 seconds.
 Listening: Cheryl, terrified, clearly, from "ovaro"; eyes widen on "imaral"; lips tremble on "lareth".
 # zv55v12 | Zavier | patient with it, as with a child
 Feels: possessed.
 Looks: nowhere.
+On "esseth" (2): shakes his head.
+On "evrid": eyes widen.
+On "ovaro": bows his brows, a little.
+On "tavrel": tilts his head.
+On "imaral": nods.
 After: 3 seconds.
 Listening: Cheryl, terrified, clearly, from "esseth"; swallows on "evrid"; chin trembles on "tavrel".
 

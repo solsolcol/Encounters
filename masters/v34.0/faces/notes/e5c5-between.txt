@@ -1,122 +1,192 @@
-# THE FINALE BETWEEN THE LINES: what a face does while it has nothing to say (R170). Only where a face is really seen, large enough to be read on a phone, with no line of its own (found by stepping every film:
+# THE FINALE BETWEEN THE LINES: what a face does while it has nothing to say (R170; written again for R180). Only where a face is really seen, large enough to be read on a phone, with no line of its own (found by stepping every film:
 # masters/v34.0/faces/cast/run/scanch.mjs). One block a moment: `# film | who | <a line's key or the film's own mark> <+ or - seconds> for <seconds> | what is going on in them`, then the same plain words as a line's note,
-# with "At 0.6: swallows." for a thing done that many seconds in. A bang's own start (lids, mouth, brows) is the engine's and is not written here; what it LEAVES is.
-# HIS RULINGS HELD HERE TOO: two friends, never more (R37, R76, R110); nothing large, nothing without a reason.
+# with "At 0.6: swallows." for a thing done that many seconds in. A bang's own start (lids, mouth, brows) is the engine's and is not written here; what it LEAVES is. Under all of it a real person's listening face goes on by itself.
+# HIS RULINGS HELD HERE TOO: two friends, never more (R37, R76, R110); nothing without a reason.
 
 ## open
+# open | Cheryl | zv55o1 + 1.6 for 2.5 | the first we see of her: a long day behind her, the city going by the glass
+Feels: tired, strongly.
+At 0.5: blinks.
+At 1.3: sighs.
+
 # open | Cheryl | ride + 0.2 for 2.6 | in the lift nobody is looking, and she lets her face go: the day is over
-Feels: tired, clearly.
-At 0.4: blinks.
-At 1.2: breathes out.
+Feels: tired, strongly.
+At 0.3: shuts her eyes.
+At 1.3: sighs.
 
 # open | Zavier | hall + 0.3 for 3 | out on nine: a corridor like any other, and something in it he would rather not name
-Feels: uneasy, a little.
+Feels: uneasy, clearly.
 Hides: some of it.
-At 0.9: frowns.
+At 0.5: eyes narrow.
+At 1.5: jaw tightens.
+At 2.3: breathes in.
 
 # open | Zavier | hall + 4.6 for 2.6 | their doors ahead: he puts it away
-Feels: tired, a little.
-At 0.8: breathes out.
-At 1.9: blinks.
+Feels: tired, clearly.
+At 0.3: presses his lips.
+At 1.2: sighs.
 
 # open | Zavier | zv55o9 + 1.9 for 2.4 | she has gone in; the smile is not needed any more, and the corridor is
 Feels: tired, clearly.
-Then, from 0.6: uneasy, a little.
-At 0.9: presses his lips.
+Then, from 0.6: uneasy, clearly.
+At 0.3: lets go.
+At 1.1: bows his brows.
+At 1.7: jaw tightens.
 
 ## knock
 # knock | Cheryl | ch55k1 - 4.6 for 2.4 | outside his door: she has knocked, and is half sorry she did
-Feels: uneasy, a little; puzzled, a little.
-At 0.7: presses her lips.
-At 1.6: blinks.
+Feels: uneasy, clearly; ashamed, a little.
+At 0.3: bites her lip.
+At 1.6: breathes in.
 
 # knock | Cheryl | ch55k1 - 1.9 for 1.8 | it opens: it is him, and he is awake
-Feels: relieved, a little.
-At 0.8: lifts her brows.
+Feels: relieved, clearly.
+At 0.2: eyes widen.
+At 0.9: lets go.
 
 # knock | Cheryl | hold + 0.3 for 1.8 | she waits for him to say it was him after all
-Feels: uneasy, clearly.
-At 0.6: swallows.
+Feels: uneasy, strongly.
+At 0.2: pleads, a little.
+At 1.0: swallows.
 
 ## knockB
 # knockB | Zavier | turn + 0.4 for 1.8 | the blow: he was half waiting for it
-Feels: concerned, clearly.
+Feels: concerned, strongly.
 Hides: some of it.
-At 0.5: frowns.
+At 0.2: eyes narrow.
+At 0.8: jaw tightens.
 
-# knockB | Cheryl | zv55k4 + 3.6 for 2.6 | her own room, and she comes into it as if it were somebody else's
-Feels: uneasy, clearly.
-At 0.9: breathes in.
+# knockB | Cheryl | zv55k4 + 3.4 for 2.8 | her own room, and she comes into it as if it were somebody else's
+Feels: frightened, clearly.
+At 0.4: lips part.
+At 1.2: swallows.
+At 1.9: breathes in.
 
 ## mirror
 # mirror | Cheryl | b1 + 0.8 for 2.2 | it was loud, and it was beside her
-Feels: frightened, clearly.
-At 0.7: breathes in.
+Feels: frightened, strongly.
+At 0.3: sucks in a breath.
+At 1.1: lips tremble.
 
 # mirror | Zavier | b1 + 0.6 for 2.2 | he does not take his eyes off the glass
-Feels: concerned, clearly.
+Feels: concerned, strongly.
 Hides: some of it.
-At 0.5: frowns.
+At 0.4: eyes narrow.
+At 1.1: jaw tightens.
 
 ## mirrorB
-# mirrorB | Cheryl | ch55m4 + 5.7 for 1.8 | he has not answered her
-Feels: frightened, clearly; concerned, a little.
-At 0.7: swallows.
+# mirrorB | Cheryl | ch55m4 + 5.6 for 1.9 | he has not answered her
+Feels: frightened, strongly; concerned, clearly.
+At 0.2: pleads.
+At 1.0: swallows.
 
 ## the endings
 # A | Cheryl | ch55a3 - 3.2 for 3 | outside the door: she heard all of it
-Feels: frightened, a little; uneasy, clearly.
-At 1.4: presses her lips.
-At 2.2: blinks.
+Feels: frightened, clearly; uneasy, clearly.
+At 0.7: breathes in.
+At 1.5: bites her lip.
+
+# A | Zavier | ch55a5 + 9.1 for 2.4 | up again, a new corridor, and it is only a corridor
+Feels: tired, clearly; relieved, a little.
+At 0.5: eyes narrow, a little.
+At 1.3: sighs.
 
 # A | Zavier | ch55a6 + 0.3 for 3.8 | he reads what she has sent him, alone on the bed
 Feels: tired, clearly.
-At 1.2: lifts his brows.
-At 2.6: breathes out.
+At 0.7: one brow goes up, a little.
+At 1.9: bows his brows, a little.
+At 2.8: sighs.
 
 # A | Zavier | ch55a7 + 0.6 for 4 | and this: it makes him smile a little
-Feels: amused, a little; tired, a little.
-At 1.4: blinks.
+Feels: amused, a little; tired, clearly.
+At 0.5: half a smile.
+At 2.0: lets go.
+At 2.9: blinks.
+
+# B | Cheryl | zv55l1 + 8.1 for 3 | she is pulling at his arm and it is like pulling at a wall
+Feels: frightened, strongly.
+At 0.3: pleads.
+At 1.5: shakes her head.
+
+# B | Cheryl | zv55v3 + 5.6 for 5 | the voice that comes out of him is not his
+Feels: terrified, clearly.
+At 0.4: eyes widen.
+At 1.6: lips tremble.
+At 3.2: shakes her head.
+At 4.1: swallows.
+
+# B | Cheryl | zv55v7 + 0.5 for 2.9 | she has run out of things to say to him
+Feels: near tears, clearly; frightened, clearly.
+At 0.4: chin trembles.
+At 1.7: pleads.
+
+# B | Cheryl | zv55v9 + 4.3 for 4.5 | it has stopped, and she does not trust it
+Feels: frightened, clearly.
+Then, from 2.0: relieved, a little; near tears, clearly.
+At 0.4: sucks in a breath.
+At 1.6: bows her brows.
+At 3.2: swallows.
 
 # B | Zavier | walkin + 0.3 for 4 | across the room to the glass on legs that are only just his again
 Feels: tired, strongly.
-At 1.2: breathes out.
-At 2.8: frowns.
+At 0.4: blinks hard.
+At 1.3: breathes out.
+At 2.6: bows his brows.
 
 # B | Cheryl | zv55b4 + 5.4 for 1.8 | going down in the lift with it
-Feels: uneasy, a little.
-At 0.7: swallows.
+Feels: uneasy, clearly.
+At 0.3: bites her lip.
+At 1.2: swallows.
 
-# B | Zavier | ck55b1 + 8 for 2.4 | the two of them at the desk in the small hours, waiting for keys
-Feels: tired, clearly.
-At 0.6: blinks.
-At 1.5: presses his lips.
+# B | Zavier | ck55b1 + 7.3 for 2.8 | the two of them at the desk in the small hours, waiting for keys
+Feels: tired, strongly.
+At 0.4: shuts his eyes, clearly.
+At 1.5: jaw tightens.
+
+# B | Zavier | ck55b1 + 12.6 for 2.4 | up again; he listens to the corridor before he walks into it
+Feels: tired, clearly; uneasy, a little.
+At 0.5: eyes narrow.
+At 1.4: breathes out.
 
 # B | Zavier | zv55b3 + 6.8 for 2.6 | nothing left to say to himself
-Feels: ashamed, clearly; tired, a little.
+Feels: ashamed, strongly; tired, a little.
 Hides: some of it.
-At 0.5: swallows.
-At 1.6: breathes out.
+At 0.4: swallows.
+At 1.3: shuts his eyes.
+
+# C | Cheryl | zv55q2 + 0.2 for 7 | he is looking at her again, and she does not know yet that it is him
+Feels: frightened, strongly.
+Then, from 2.8: near tears, clearly; relieved, a little.
+At 0.5: mouth falls open, a little.
+At 1.9: bows her brows.
+At 3.4: sucks in a breath.
+At 4.6: chin trembles.
+At 5.9: swallows.
 
 # C | Cheryl | ch55c3 - 2 for 2 | he is back; she has been holding it in all this time
-Feels: near tears, clearly.
-At 0.4: presses her lips.
-At 1.2: breathes in.
+Feels: near tears, strongly.
+At 0.2: lips tremble.
+At 1.1: breathes in.
 
 # C | Cheryl | zv55c4 + 2.4 for 2 | the lobby, getting light: it is nearly over
-Feels: tired, clearly; relieved, a little.
-At 0.6: blinks.
+Feels: tired, strongly; relieved, a little.
+At 0.5: shuts her eyes, clearly.
+At 1.3: lets go.
 
 # D | Cheryl | ch55d2 + 5.4 for 3.4 | his key card in her hand, and she still does not believe it was the pipes
 Feels: doubtful, clearly.
-At 0.9: frowns.
-At 2.2: blinks.
+At 0.4: eyes narrow.
+At 1.4: one brow goes up, a little.
+At 2.3: presses her lips.
 
-# D | Cheryl | ch55d3 - 2.4 for 2.4 | the corridor again; she has come out because of the voices
-Feels: frightened, clearly.
-At 0.9: swallows.
+# D | Cheryl | ch55d3 - 3.3 for 3.2 | the corridor again; she has come out because of the voices
+Feels: frightened, strongly.
+At 0.5: sucks in a breath.
+At 1.6: lips tremble.
+At 2.5: swallows.
 
 # D | Zavier | zv55d3 + 7.3 for 2.6 | what the kind lie did
 Feels: ashamed, strongly.
-At 0.5: presses his lips.
-At 1.4: breathes out.
+At 0.3: jaw tightens.
+At 1.1: shuts his eyes, clearly.
+At 1.8: breathes out.
