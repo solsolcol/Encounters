@@ -1,0 +1,134 @@
+{
+ "id": "24212821-HFARM",
+ "by": "H-FARM",
+ "commit": "58d2604b0dcb81c49f9b8a22f530f84965d37d03",
+ "jobs": [
+  {
+   "name": "leak both ways",
+   "run": "WALK_ONLY=ch3,e2c5,e4c3 bash farm-with/nd.sh leak",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "resume both ways",
+   "run": "WALK_ONLY=ch3,e2c5,e4c3 bash farm-with/nd.sh resume",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "cine both ways",
+   "run": "WALK_ONLY=ch3,e2c5,e4c3 bash farm-with/nd.sh cine",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "step both ways",
+   "run": "WALK_ONLY=ch3,e2c5,e4c3 bash farm-with/nd.sh step",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "restart both ways",
+   "run": "WALK_ONLY=ch3,e2c5,e4c3 bash farm-with/nd.sh restart",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "final both ways",
+   "run": "WALK_ONLY=ch3,e2c5,e4c3 bash farm-with/nd.sh final",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "inv both ways",
+   "run": "WALK_ONLY=ch3,e2c5,e4c3 bash farm-with/nd.sh inv",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "menu both ways",
+   "run": "WALK_ONLY=ch3,e2c5,e4c3 bash farm-with/nd.sh menu",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "sound both ways",
+   "run": "WALK_ONLY=ch3,e2c5,e4c3 bash farm-with/nd.sh sound",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "tick both ways",
+   "run": "WALK_ONLY=ch3,e2c5,e4c3 bash farm-with/nd.sh tick",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "perf both ways",
+   "run": "WALK_ONLY=ch3,e2c5,e4c3 bash farm-with/nd.sh perf",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "sanity both ways",
+   "run": "WALK_ONLY=ch3,e2c5,e4c3 bash farm-with/nd.sh sanity",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "pile both ways",
+   "run": "WALK_ONLY=ch3,e2c5,e4c3 bash farm-with/nd.sh pile",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "state both ways",
+   "run": "WALK_ONLY=ch3,e2c5,e4c3 bash farm-with/nd.sh state",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "census both ways",
+   "run": "WALK_ONLY=ch3,e2c5,e4c3 bash farm-with/nd.sh census",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "ghost both ways",
+   "run": "WALK_ONLY=ch3,e2c5,e4c3 bash farm-with/nd.sh ghost",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "motion both ways",
+   "run": "WALK_ONLY=ch3,e2c5,e4c3 bash farm-with/nd.sh motion",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "title both ways",
+   "run": "WALK_ONLY=ch3,e2c5,e4c3 bash farm-with/nd.sh title",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "hosted both ways",
+   "run": "WALK_ONLY=ch3,e2c5,e4c3 bash farm-with/nd.sh hosted",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "walk both ways",
+   "run": "WALK_ONLY=ch3,e2c5,e4c3 bash farm-with/nd.sh walk",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "hud both ways",
+   "run": "WALK_ONLY=ch3,e2c5,e4c3 bash farm-with/nd.sh hud",
+   "mins": 60,
+   "want": "build browser"
+  }
+ ],
+ "patch": "24212821-HFARM.patch"
+}
