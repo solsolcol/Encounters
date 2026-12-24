@@ -84,7 +84,7 @@ jobs:
           BEFORE: ${{ github.event.before }}
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          git init -q . && git remote add origin "https://github.com/$GITHUB_REPOSITORY" && git sparse-checkout set --no-cone '/tools/farm/' '/build.py' '/runtests.mjs' '/walktest.mjs'
+          git init -q . && git remote add origin "https://github.com/$GITHUB_REPOSITORY" && git sparse-checkout set --no-cone '/tools/farm/' '/build.py' '/runtests.mjs' '/walktest.mjs' '/hudtest.mjs'
           for i in 1 2 3; do git fetch -q --depth 1 --filter=blob:none origin "$GITHUB_SHA" && break; sleep 3; done
           git fetch -q --depth 1 --filter=blob:none origin "$BEFORE" || BEFORE=
           git checkout -q "$GITHUB_SHA" && BEFORE="$BEFORE" node tools/farm/plan.mjs

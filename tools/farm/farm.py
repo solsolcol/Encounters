@@ -15,6 +15,7 @@ NO GRAPHICS CARD there: pictures are drawn in software, as here. What needs the 
             --with <a.mjs,b.json,...>     files of one's own, laid there in farm-with/ (text): node farm-with/a.mjs
             --mins 40                     the hard limit of each command          --light   no build, no assets, no browser (a check that reads the source alone)
             --want "assets browser"       what is laid out before the command (build: the assets and the build; the default is "build browser")
+            --suite                       (harness) told as a build's own suite, so that `builds` reads it into the table
             --by H-X  --no-wait
 Run it in the background: it pushes the ask at once and says one line a job as it ends:   ok 132 s walk · <its last line>.  Exit 1 if any was not ok.
 All of it is public, as the repository is: nothing private in a command, a patch or what a check prints. Only a push of this branch starts it, and no run ever ends red (a red run would send Chad a mail): the verdict is in the words."""
@@ -38,7 +39,7 @@ def say(*a): print(*a, flush=True)
 def opts(A):
     o, rest, i = {'mins': 40, 'by': ''}, [], 0
     while i < len(A):
-        if A[i] in ('--light', '--no-wait', '--watch'): o[A[i][2:]] = True
+        if A[i] in ('--light', '--no-wait', '--watch', '--suite'): o[A[i][2:]] = True
         elif A[i].startswith('--'): o[A[i][2:]] = A[i + 1]; i += 1
         else: rest.append(A[i])
         i += 1
@@ -187,7 +188,8 @@ if __name__ == '__main__':
     elif do == 'builds': builds(o.get('watch'))
     elif do == 'list': print(json.dumps([dict(name=n, run=r, mins=int(m)) for n, r, m in harness(rest, dict(o, quiet=1))], ensure_ascii=False))      # (plan.mjs reads it on GitHub's machine: one list, here)
     elif do == 'check': id_ = ask([('motion check', 'QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs', None), ('faces on the lines', 'node tools/face/lates.mjs', None), ('every chapter', 'node runtests.mjs chapter && node tools/namescan.mjs | tail -n 3', None), ('text', 'node runtests.mjs text', None)], o); sys.exit(0 if o.get('no-wait') else wait(id_))
-    elif do == 'harness': id_ = ask(harness(rest, o), o); sys.exit(0 if o.get('no-wait') else wait(id_))
+    elif do == 'harness':
+        J = harness(rest, o); n = re.search(r'BUILD = "(\d+)"', git('show', commit_of(o) + ':build.py'))[1] if o.get('suite') else ''; id_ = ask([(f'{n} · {a}' if n else a, r, m) for a, r, m in J], o); sys.exit(0 if o.get('no-wait') else wait(id_))
     elif do == 'wait': sys.exit(wait(rest[0]))
     elif do == 'words':
         a, run = run_of(rest[0]); [say(f'== {j["name"]}: {words_of(rest[0], j)["verdict"]}\n' + (HOME / rest[0] / (re.sub(r"[^\w.-]", "_", j["name"]) + ".txt")).read_text()) for j in jobs_of(run) if j['status'] == 'completed' and (len(rest) < 2 or j['name'] == rest[1])]
