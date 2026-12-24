@@ -5,6 +5,7 @@
    card.py take <push> <ask> [n ...]   an ask that lies in tools/farm/ask/ (GitHub's) at that push, or some of its jobs, taken here
    card.py job <ask> <n>           one job, called by a lane: the ask's own copy of the project (made by the first of its jobs to come), the command, its verdict
    card.py again <ask> <n ...>     those of its jobs once more
+   card.py drop <ask>              its jobs that have not begun are taken out (farm.py drop, from home, does this too, by the next push it sees)
    card.py show <ask> [name]       what has ended, a line a job, waiting up to 40 seconds for something new (a call to this machine may not last a minute); with a name, that job's whole words
    card.py busy                    how many of these jobs run, wait and have ended
 AN ASK'S COPY IS ITS OWN: only what nobody writes is shared by hard links (the assets, the packages, git's objects). Everything else is copied: the motion check writes its pass into the tree, an assembled chapter is written over the old one, and a linked file written in place is changed in every copy at once."""
@@ -78,6 +79,16 @@ def queue(id_, take=None):
     for n in a['take']: (JOBS / f'{1 if len(a["take"]) <= 6 else 2}_{id_}_{n:02d}').write_text('')      # (a short ask goes before a long one)
     say(f'{id_}: {len(a["take"])} jobs queued ({a.get("by")})')
 
+def drop(id_):
+    f = F / 'asks' / id_ / 'ask.json'; n = 0
+    if not f.exists(): return
+    a = json.loads(f.read_text())
+    for p in list(JOBS.glob(f'?_{id_}_*')):
+        i = int(p.name.rsplit('_', 1)[1]); p.unlink(missing_ok=True); n += 1; a['take'] = [x for x in a.get('take') or [] if x != i]
+    if n: f.write_text(json.dumps(a)); say(f'{id_}: {n} jobs taken out')
+    with Lock(F / 'w' / (id_ + '.lock')):
+        if not [i for i in a.get('take') or [] if not (F / 'out' / id_ / f'{i:02d}' / 'verdict.json').exists()]: shutil.rmtree(F / 'w' / id_, ignore_errors=True)
+
 def fetch(push, folder, names=None):
     R = F / 'repo'
     if not (R / '.git').exists(): sh(f'git init -q {R} && cd {R} && git remote add origin {URL} && git config gc.auto 0')
@@ -121,6 +132,7 @@ def feed():
         if h and h != last:
             try:
                 for id_ in fetch(h, 'tools/farm/card'): queue(id_)
+                for id_ in sh(f'git show {h}:tools/farm/dropped.txt', F / 'repo').stdout.split(): drop(id_)
                 last = h
             except Exception as e: say('the push could not be read:', e)
         time.sleep(3)
@@ -143,6 +155,7 @@ if __name__ == '__main__':
     elif A[0] == 'feed': feed()
     elif A[0] == 'take':
         fetch(A[1], 'tools/farm/ask', [A[2]]); queue(A[2], [int(x) for x in A[3:]] or None)
+    elif A[0] == 'drop': [drop(x) for x in A[1:]]
     elif A[0] == 'again':
         for n in A[2:]: (F / 'out' / A[1] / f'{int(n):02d}' / 'verdict.json').unlink(missing_ok=True); (JOBS / f'1_{A[1]}_{int(n):02d}').write_text('')
     elif A[0] == 'show': show(*A[1:3])
