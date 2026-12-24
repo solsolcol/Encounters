@@ -119,7 +119,7 @@ def harness(names, o):
     if len(L) < 20: sys.exit('runtests.mjs is not written as it was: its list cannot be read')
     pick = [(n, f) for n, f, g in L if not names or 'all' in names or n in names or '@' + g in names]
     if not pick: sys.exit('no such harness: ' + ' '.join(n for n, _, _ in L))
-    return [(n, f'node {f}', HARD.get(n, o['mins'])) for n, f in pick]
+    return [(n, f'node runtests.mjs {n}', HARD.get(n, o['mins'])) for n, f in pick]      # (through runtests.mjs: a harness that prints a fault and still ends well is red there)
 
 if __name__ == '__main__':
     if len(sys.argv) < 3 and sys.argv[1:2] != ['harness']: print(__doc__); sys.exit(2)
