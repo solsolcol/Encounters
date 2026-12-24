@@ -3,12 +3,10 @@
 Written by `python3 -I tools/farm/farm.py builds` (docs/WORKFLOW.md, "The farm"): every push with a new BUILD number runs them on GitHub's machines by itself. A gap: the run for the build before was still at work. A number: green, in so many seconds, drawn in software. `step` and `cine` are not here: they need the rented card.
 
 **Red as they stand:** 
-- `fixture` (build 195): RED: exit 1 · 0/1 passed in 0s
-- `leak` (build 197): RED: exit 1 · 0/1 passed in 651s
+- `leak` (build 197): RED: exit 1 · ERR leak promise broken: geoFlat (2.88 pieces a cycle stay; green on 195)
 
 | | 195 | 197 |
 |---|---|---|
-| fixture | **RED** |  |
 | walk ch3 |  | 154 s |
 | walk e2c1 |  | 154 s |
 | walk e2c2 |  | 154 s |
