@@ -1,0 +1,380 @@
+{
+ "about": "v34.0 · THEY BREATHE (R198, 24 Dec 2026). Every breath, caught breath and small sound of fear between their lines, one row a place, read by assemble.py: at each film's //@@CUE it becomes a literal cue in that film's own source; at //@@AIR (parts/c_zface.js) the table their lips (cast.mjs keeps) and the looped breaths' rests (c_yfilm.js airRest) are read from. `at` a mark or a line of the film's own clock, `end` true: from that line's end; `dt` seconds after it; `vol` the cue's; `how` what the lips do (catch: parted quickly; out: let go; in: drawn by the mouth; nose: by the nose; noseout: in by the nose and out by the mouth; pant: parted as long as it lasts). The rule: never over a voice, never in calm talk, nothing that could read as other than fear, effort or relief (R37). The sounds: masters/v33.0/sound/breath/make.py; their lengths: its MADE.json.",
+ "places": [
+  {
+   "film": "knock",
+   "who": "cheryl",
+   "at": "hold",
+   "dt": 0.35,
+   "snd": "u55chshaky",
+   "vol": 0.42,
+   "how": "out",
+   "why": "she has asked who was knocking, and waits for him to say"
+  },
+  {
+   "film": "knockB",
+   "who": "cheryl",
+   "at": "turn",
+   "dt": -0.04,
+   "snd": "u55chcatch",
+   "vol": 0.5,
+   "how": "catch",
+   "why": "the wall is struck behind her: a quarter of a second after the blow"
+  },
+  {
+   "film": "knockB",
+   "who": "zavier",
+   "at": "follow",
+   "dt": 0.45,
+   "snd": "u55zstep",
+   "vol": 0.34,
+   "how": "out",
+   "why": "he goes in after her"
+  },
+  {
+   "film": "mirror",
+   "who": "cheryl",
+   "at": "b1",
+   "dt": 0.24,
+   "snd": "u55chstart",
+   "vol": 0.8,
+   "how": "catch",
+   "why": "the first blow: caught, held, let go"
+  },
+  {
+   "film": "mirror",
+   "who": "cheryl",
+   "at": "b2",
+   "dt": 0.24,
+   "snd": "u55chstut",
+   "vol": 0.85,
+   "how": "pant",
+   "why": "the second: her voice catches in it"
+  },
+  {
+   "film": "mirror",
+   "who": "cheryl",
+   "at": "b3",
+   "dt": 0.24,
+   "snd": "u55chcatchb",
+   "vol": 0.85,
+   "how": "catch",
+   "why": "the third, before she sees the mirror"
+  },
+  {
+   "film": "mirrorB",
+   "who": "cheryl",
+   "at": "ch55m6",
+   "end": true,
+   "dt": 0.22,
+   "snd": "u55chhh",
+   "vol": 0.38,
+   "how": "out",
+   "why": "her legs went weak: let out in two"
+  },
+  {
+   "film": "mirrorB",
+   "who": "cheryl",
+   "at": "zv55m4",
+   "end": true,
+   "dt": 0.22,
+   "snd": "u55chhh",
+   "vol": 0.38,
+   "how": "out",
+   "why": "(not caught) getting up, her wrist hurt: let out in two"
+  },
+  {
+   "film": "mirrorB",
+   "who": "zavier",
+   "at": "zv55m2",
+   "dt": -0.95,
+   "snd": "u55zfeel",
+   "vol": 0.36,
+   "how": "nose",
+   "why": "the familiar feeling comes"
+  },
+  {
+   "film": "glimpse",
+   "who": "zavier",
+   "at": "back",
+   "dt": 0.06,
+   "snd": "u55zwake",
+   "vol": 0.6,
+   "how": "catch",
+   "why": "his own sight again"
+  },
+  {
+   "film": "endA",
+   "who": "zavier",
+   "at": "zv55a2",
+   "dt": -2.6,
+   "snd": "u55zsettle",
+   "vol": 0.36,
+   "how": "noseout",
+   "why": "she has gone out; he steadies himself, alone with it"
+  },
+  {
+   "film": "endA",
+   "who": "zavier",
+   "at": "link",
+   "dt": -0.28,
+   "snd": "u55ztake",
+   "vol": 0.5,
+   "how": "catch",
+   "why": "the breath the connection takes"
+  },
+  {
+   "film": "endA",
+   "who": "zavier",
+   "at": "catch",
+   "dt": 0.55,
+   "snd": "u55zlet",
+   "vol": 0.42,
+   "how": "out",
+   "why": "the breath he held for the mirror, let go"
+  },
+  {
+   "film": "endA",
+   "who": "cheryl",
+   "at": "out",
+   "dt": 3.75,
+   "snd": "u55chrelief",
+   "vol": 0.36,
+   "how": "out",
+   "why": "the door opens and he is himself"
+  },
+  {
+   "film": "endA",
+   "who": "zavier",
+   "at": "after",
+   "dt": 3.0,
+   "snd": "u55ztired",
+   "vol": 0.34,
+   "how": "out",
+   "why": "another room, and nothing in it"
+  },
+  {
+   "film": "endA",
+   "who": "zavier",
+   "at": "zv55a6",
+   "end": true,
+   "dt": 0.55,
+   "snd": "u55zend",
+   "vol": 0.32,
+   "how": "out",
+   "why": "the night's last breath"
+  },
+  {
+   "film": "endB",
+   "who": "zavier",
+   "at": "link",
+   "dt": -0.28,
+   "snd": "u55ztake",
+   "vol": 0.5,
+   "how": "catch",
+   "why": "it takes him at the door"
+  },
+  {
+   "film": "endB",
+   "who": "zavier",
+   "at": "walkin",
+   "dt": 0.3,
+   "snd": "u55zrecover",
+   "vol": 0.38,
+   "how": "pant",
+   "why": "himself again, walking back in"
+  },
+  {
+   "film": "endB",
+   "who": "zavier",
+   "at": "catch",
+   "dt": 0.55,
+   "snd": "u55zlet",
+   "vol": 0.42,
+   "how": "out",
+   "why": "the breath he held for the mirror, let go"
+  },
+  {
+   "film": "endB",
+   "who": "zavier",
+   "at": "after",
+   "dt": 3.0,
+   "snd": "u55ztired",
+   "vol": 0.36,
+   "how": "out",
+   "why": "his new room, her voice through the wall"
+  },
+  {
+   "film": "endC",
+   "who": "zavier",
+   "at": "link",
+   "dt": -0.28,
+   "snd": "u55ztake",
+   "vol": 0.5,
+   "how": "catch",
+   "why": "the breath the connection takes"
+  },
+  {
+   "film": "endC",
+   "who": "cheryl",
+   "at": "dm",
+   "dt": 1.15,
+   "snd": "u55chstut",
+   "vol": 0.9,
+   "how": "pant",
+   "why": "she sees it press out of the glass"
+  },
+  {
+   "film": "endC",
+   "who": "cheryl",
+   "at": "change",
+   "dt": 0.45,
+   "snd": "u55chin",
+   "vol": 0.38,
+   "how": "in",
+   "why": "a breath drawn to say what she saw"
+  },
+  {
+   "film": "endC",
+   "who": "cheryl",
+   "at": "zv55c2",
+   "end": true,
+   "dt": 0.1,
+   "snd": "u55chsniff",
+   "vol": 0.42,
+   "how": "noseout",
+   "why": "a sniff, and the breath after tears"
+  },
+  {
+   "film": "endC",
+   "who": "zavier",
+   "at": "zv55c3",
+   "end": true,
+   "dt": 0.4,
+   "snd": "u55zend",
+   "vol": 0.3,
+   "how": "out",
+   "why": "the night's last breath"
+  },
+  {
+   "film": "endD",
+   "who": "zavier",
+   "at": "link",
+   "dt": -3.6,
+   "snd": "u55zsettle",
+   "vol": 0.36,
+   "how": "noseout",
+   "why": "he has sent her away; he steadies himself, alone with it"
+  },
+  {
+   "film": "endD",
+   "who": "zavier",
+   "at": "link",
+   "dt": -0.28,
+   "snd": "u55ztake",
+   "vol": 0.5,
+   "how": "catch",
+   "why": "the breath the connection takes"
+  },
+  {
+   "film": "endD",
+   "who": "zavier",
+   "at": "catch",
+   "dt": 0.55,
+   "snd": "u55zlet",
+   "vol": 0.42,
+   "how": "out",
+   "why": "the breath he held for the mirror, let go"
+  },
+  {
+   "film": "endD",
+   "who": "cheryl",
+   "at": "ch55d3",
+   "dt": -1.55,
+   "snd": "u55chshaky",
+   "vol": 0.36,
+   "how": "out",
+   "why": "before she can tell him"
+  },
+  {
+   "film": "endD",
+   "who": "zavier",
+   "at": "ch55d10",
+   "end": true,
+   "dt": 0.2,
+   "snd": "u55zguilt",
+   "vol": 0.36,
+   "how": "out",
+   "why": "next time, just tell me: taken"
+  },
+  {
+   "film": "endD",
+   "who": "zavier",
+   "at": "ch55d6",
+   "end": true,
+   "dt": 0.35,
+   "snd": "u55zend",
+   "vol": 0.32,
+   "how": "out",
+   "why": "the night's last breath"
+  }
+ ],
+ "left_out": {
+  "why": "24 Dec 2026, R37 and R110 (kept strictly platonic, with no room for any other reading): a machine that only hears wrote 'Ah, ah, ah, ah, ah.' for u55chran, 'Huh, huh, huh, huh...' for u55chpanic, 'A h...' for u55chhurry and 'heh heh' for u55chweak: a woman's breath heard more than once over is not used, however frightened the picture. Their takes stay in sound/breath/raw.",
+  "places": [
+   {
+    "film": "knockB",
+    "who": "cheryl",
+    "at": "zv55k4",
+    "end": true,
+    "dt": 0.5,
+    "snd": "u55chweak",
+    "vol": 0.36,
+    "how": "out",
+    "why": "in her own room, facing that wall"
+   },
+   {
+    "film": "endB",
+    "who": "cheryl",
+    "at": "ch55b1",
+    "end": true,
+    "dt": 0.25,
+    "snd": "u55chhurry",
+    "vol": 0.38,
+    "how": "pant",
+    "why": "hurrying for the door"
+   },
+   {
+    "film": "endB",
+    "who": "cheryl",
+    "at": "out",
+    "dt": 0.35,
+    "snd": "u55chran",
+    "vol": 0.42,
+    "how": "pant",
+    "why": "out in the corridor, frightened of the room and for him"
+   },
+   {
+    "film": "endC",
+    "who": "cheryl",
+    "at": "ch55c2",
+    "end": true,
+    "dt": 0.25,
+    "snd": "u55chpanic",
+    "vol": 0.6,
+    "how": "pant",
+    "why": "shaking him, and he does not wake"
+   },
+   {
+    "film": "endD",
+    "who": "cheryl",
+    "at": "out",
+    "dt": 0.45,
+    "snd": "u55chhurry",
+    "vol": 0.42,
+    "how": "pant",
+    "why": "she comes down the corridor from what stood behind her"
+   }
+  ]
+ }
+}

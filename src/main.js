@@ -22690,6 +22690,26 @@ const STING_SAMPLE = {
   u55wallback: ['u55wallback', 1],  // echo, 1.54 s, cue ~0.8: ANSWER IT: the wall recoiling as a round is answered
   u55wallsnarl: ['u55wallsnarl', 1],// echo, 1.70 s, cue ~0.8: ANSWER IT: the wall snarling as a round is not answered
   u55zbreath: ['u55zbreath', 1],    // loop, 7.63 s, cue ~0.7: his own breath in the tense moments (R33's E3): DON'T MOVE, the quiet before a quick moment (a loop)
+  /* (R198, 24 Dec 2026) THEY BREATHE: Cheryl's and Zavier's own small sounds between their lines (masters/v33.0/sound/breath/make.py; where each falls: masters/v33.0/script/breaths.json) */
+  u55chcatch: ['u55chcatch', 1],    // fx, 0.28 s, cue ~0.5: Cheryl's breath caught as the wall is struck (R198)
+  u55chcatchb: ['u55chcatchb', 1],  // fx, 0.26 s, cue ~0.85: another, nearer her voice (R198)
+  u55chshaky: ['u55chshaky', 1],    // fx, 0.98 s, cue ~0.36/0.42: her breath out, shaking, and in again (R198)
+  u55chstart: ['u55chstart', 1],    // fx, 0.87 s, cue ~0.8: a start: caught, held, let go (R198)
+  u55chstut: ['u55chstut', 1],      // fx, 0.80 s, cue ~0.85/0.9: a small frightened sound, her voice catching in it once (R198)
+  u55chhh: ['u55chhh', 1],          // fx, 0.66 s, cue ~0.38: let out in two, her legs gone weak (R198)
+  u55chrelief: ['u55chrelief', 1],  // fx, 0.95 s, cue ~0.36: let go at last (R198)
+  u55chin: ['u55chin', 1],          // fx, 0.84 s, cue ~0.38: a breath drawn to speak (R198)
+  u55chsniff: ['u55chsniff', 1],    // fx, 0.88 s, cue ~0.42: a sniff, and the breath after tears (R198)
+  u55zwake: ['u55zwake', 1],        // fx, 0.35 s, cue ~0.6: Zavier's own sight again: caught (R198)
+  u55zstep: ['u55zstep', 1],        // fx, 0.92 s, cue ~0.34: his breath as he follows her in (R198)
+  u55zfeel: ['u55zfeel', 1],        // fx, 0.74 s, cue ~0.36: a slow breath in by the nose as the feeling comes (R198)
+  u55zsettle: ['u55zsettle', 1],    // fx, 2.07 s, cue ~0.36: he steadies himself: in by the nose, a long breath out (R198)
+  u55ztake: ['u55ztake', 1],        // fx, 0.59 s, cue ~0.5: the breath the connection takes (R198)
+  u55zlet: ['u55zlet', 1],          // fx, 0.82 s, cue ~0.42: the breath he held for the mirror, let go (R198)
+  u55zrecover: ['u55zrecover', 1],  // fx, 2.82 s, cue ~0.38: himself again: out, in, out (R198)
+  u55ztired: ['u55ztired', 1],      // fx, 1.23 s, cue ~0.34/0.36: a tired breath out in the new room (R198)
+  u55zguilt: ['u55zguilt', 1],      // fx, 1.01 s, cue ~0.36: a heavy breath out (R198)
+  u55zend: ['u55zend', 1],          // fx, 0.92 s, cue ~0.3/0.32: the night's last breath (R198)
   /* E5C5 FX END */
   /* E5C4 VOICES BEGIN: v32.0, episode 5 chapter 4's voices (masters/v32.0/voices/install.py) */
   zv54o1: ['zv54o1', 1], bn54o1: ['bn54o1', 1], rs54o1: ['rs54o1', 1], ly54o1: ['ly54o1', 1], ry54o1: ['ry54o1', 1],

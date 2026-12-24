@@ -1375,7 +1375,7 @@
       return stubFilm('knock', keys, [[0, 'LAMPS'], [T.her, 'HALL']], (t) => {
         FT55 = t; const C = cast.cheryl, Z = cast.zavier, out = t >= cA && t < bk;
         /* (M8) his room's air, the corridor coming in as his door opens, his room's music under the knock's own (z_tail.js) */
-        bedsFilm({ ac: 0.3, cor: 0.45 * smo(c01((t - W.open) / 1.1)), room: 0.55, herb: 0.4 * smo(c01((t - W.open - 0.6) / 0.8)) });   // (R33's E3: her breath, frightened, at his door)
+        bedsFilm({ ac: 0.3, cor: 0.45 * smo(c01((t - W.open) / 1.1)), room: 0.55, herb: 0.4 * smo(c01((t - W.open - 0.6) / 0.8)) * airRest('knock', 'cheryl', T, t) });   // (R33's E3: her breath, frightened, at his door)
         WORLD.doorOpen(9, 914, smo(c01((t - W.open) / 1.1)));
         WORLD.doorOpen(9, 916, 1);
         standF(C, D.cheryl.x, D.cheryl.z, D.cheryl.ry, t, null);                       // (her standing take while she speaks: her talking take leans 10 to 20 cm, out of a phone's close shot)
@@ -1426,7 +1426,7 @@
       return stubFilm('knockB', keys, [[0, 'HALL'], [in6, 'LAMPS']], (t) => {
         FT55 = t; const C = cast.cheryl, Z = cast.zavier;
         /* (M8) the corridor, then her room's air as he follows her in; his room's music on under it all */
-        { const inn = smo(c01((t - T.follow) / 2.0)); bedsFilm({ cor: 0.45 * (1 - inn), ac: 0.5 * inn, room: 0.9, herb: 0.32 * (1 - inn) }); }
+        { const inn = smo(c01((t - T.follow) / 2.0)); bedsFilm({ cor: 0.45 * (1 - inn), ac: 0.5 * inn, room: 0.9, herb: 0.32 * (1 - inn) * airRest('knockB', 'cheryl', T, t) }); }
         WORLD.doorOpen(9, 914, 1);
         WORLD.doorOpen(9, 916, 1);
         const tn = smo(c01((t - T.turn + 0.22) / 0.75));
@@ -1629,6 +1629,9 @@
     /* (R54 and R57: "the camera should track her ... a seamless connected movie") A FLINCH AT A BLOW, laid on the shot after it
        is solved (a film's `post`): his head jerks a little back and away from the wall as it is struck and comes back over
        half a second, a damped kick, nothing the shot itself owns */
+    /* (R198, 24 Dec 2026) A LOOPED BREATH RESTS ROUND A BREATH OF ITS OWN: while one of theirs is heard by itself (AIR55, c_zface.js), the same person's loop goes down before it and comes back after, so nobody breathes twice at once
+       (hers from six tenths of a second before; his from a quarter: it is the breath he is holding) */
+    function airRest(name, who, T, t) { let k = 1; for (const a of AIR55[name] || []) { if (a[0] !== who || !Number.isFinite(T[a[1]])) continue; const at = airAt(T, a), pre = who === 'zavier' ? 0.25 : 0.6; if (t > at - pre && t < at + a[4] + 0.15) k = 0; } return k; }
     function flinch(t, times, k = 1) { F1.starts = times;
       /* (23 Dec 2026, the motion check: it began at its full speed, 26 degrees a second out of stillness in one frame, and rang four times a second: a knock on the camera, not a man's
          start. As far as before, over a sixth of a second, and back once) */
@@ -1800,7 +1803,7 @@
         /* (M8) her room's air; his room's music giving way to the room's turn (THE EXCHANGE's low, struck layer) as the blows begin: the night's motif heard first here */
         /* (23 Dec 2026, R125's audit: that struck layer became his whispered chant at R28, and this film went on asking for it: he whispered under his own four lines, before anything had taken him, and the
            room's music lay at 0.3 for half a minute, about -29 dBFS. The room's music stays now, the exchange's rising layer coming in under it with the blows) */
-        { const kk = smo(c01((t - T.b1) / 1.4)); bedsFilm({ ac: 0.4, city: 0.1, room: 1 - 0.25 * kk, rise: 0.4 * kk, herb: 0.42 * kk }); }
+        { const kk = smo(c01((t - T.b1) / 1.4)); bedsFilm({ ac: 0.4, city: 0.1, room: 1 - 0.25 * kk, rise: 0.4 * kk, herb: 0.42 * kk * airRest('mirror', 'cheryl', T, t) }); }
         WORLD.doorOpen(9, 916, 0);
         const said = (n, a = 0.25, b = 0.2) => Number.isFinite(T[n]) && t >= T[n] - a && t < T[n] + (SECS[n] || 2.5) - b;
         if (t < hg1) walkP(C, HERW, hg0, hg1, t, ryG, HS.ry);
@@ -1853,7 +1856,7 @@
         FT55 = t; const C = cast.cheryl, Z = cast.zavier, inn = t >= say || (!missed && t < T.ch55m2 + 1.15) || (missed && t >= T.ch55m3 - 0.25 && t < T.zv55m4 - 0.15);
         /* (M8, and the case's "familiar sensation": the room's struck layer thinning as the high white pad comes in under his thought) */
         /* (23 Dec 2026, R125's audit: as the film before it: no whisper; the room's music and the rising layer hold until the mirror's own music comes in with the rhythm) */
-        { const kk = smo(c01((t - T.close) / 3)), mm = 1 - smo(c01((t - T.rhythm + 0.4) / 1.8)); bedsFilm({ ac: 0.4 * (1 - 0.6 * kk), city: 0.1 * (1 - kk), room: 0.75 * mm, rise: 0.4 * mm, xhigh: 0.55 * kk, herb: 0.42 }); }
+        { const kk = smo(c01((t - T.close) / 3)), mm = 1 - smo(c01((t - T.rhythm + 0.4) / 1.8)); bedsFilm({ ac: 0.4 * (1 - 0.6 * kk), city: 0.1 * (1 - kk), room: 0.75 * mm, rise: 0.4 * mm, xhigh: 0.55 * kk, herb: 0.42 * airRest('mirrorB', 'cheryl', T, t) }); }
         WORLD.doorOpen(9, 916, 0);
         const said = (n) => Number.isFinite(T[n]) && t >= T[n] - 0.25 && t < T[n] + (SECS[n] || 2.5) - 0.2, there = t < T.rhythm - 0.05;                        // (on the picture's own cut: she was put to her new place a frame or two after it, and slid there)
         fallBlur(missed ? (t < FALL_LEFT() + 0.16 ? 1 : 0) : (t < 0.4 ? 0.6 : 0), missed ? 0.55 : 0.6);
@@ -2195,8 +2198,8 @@
         /* (E3: fear heard) her breath close by while she is in the room with it (B at his arm, C beside him), frightened, under
            everything; his own held breath through DON'T MOVE and the moment before the mirror's hook gives (EX.zbT, laid by
            y_endings.js's exchange) */
-        if ((k === 'B' || k === 'C') && Number.isFinite(T.link) && Number.isFinite(T.quiet)) w.herb = 0.42 * into(T.link + 0.5, 1.5) * (1 - into(T.quiet + 1.0, 2.0));
-        w.zb = EX.zbT || 0;
+        if ((k === 'B' || k === 'C') && Number.isFinite(T.link) && Number.isFinite(T.quiet)) w.herb = 0.42 * into(T.link + 0.5, 1.5) * (1 - into(T.quiet + 1.0, 2.0)) * airRest(k, 'cheryl', T, t);
+        w.zb = (EX.zbT || 0) * airRest(k, 'zavier', T, t);
         return w;
       };
       /* (M8) the doors heard as the picture opens and shuts them: hers as she goes out (A, D) and as they leave (B), hers again as

@@ -51,6 +51,7 @@ KEY = 'e5c5'
 OUT = os.path.join(ROOT, 'src/chapters/e5/e5c5.js')
 PARTS_DIR = os.environ.get('ENC_PARTS') or os.path.join(HERE, 'parts')   # (ENC_PARTS: a private copy of the parts, R159: several at work at once; with --out)
 SCRIPT = os.path.join(HERE, 'script', 'lines.json')
+BREATHS = os.path.join(HERE, 'script', 'breaths.json')   # (v34.0, R198: their breaths between the lines, one row a place; their lengths, sound/breath/MADE.json)
 AUDIO = os.path.join(ROOT, 'assets', 'audio')
 OWN_FX = 'u55'                                       # this chapter's effects, beds and music are named u55... (the build tracker's 3)
 NUM = '55'                                           # its voice lines: <speaker>55<id>
@@ -312,6 +313,32 @@ def signatures(text, copied):
     if bad: die('copied lines call a helper this chapter defines with other inputs (copy it under a name of its own and point the calls at it, or turn the calls round by EDITS and name it in SIGNED):\n  ' + '\n  '.join(sorted(set(bad))))
 
 
+def read_breaths(rows):
+    """(v34.0, R198) their breaths: every row a place of a film, a sound of this chapter's own that is made, and an anchor said by name"""
+    P = json.load(open(BREATHS, encoding='utf-8'))['places']; M = json.load(open(os.path.join(HERE, 'sound', 'breath', 'MADE.json'), encoding='utf-8')); keys = {r['key'] for r in rows}
+    for b in P:
+        if b['film'] not in AT and b['film'] != 'glimpse': die('breaths.json: no such film: %s' % b['film'])
+        if b['who'] not in ('cheryl', 'zavier') or b['how'] not in ('catch', 'out', 'in', 'nose', 'pant', 'noseout'): die('breaths.json: %s' % b)
+        if b['snd'] not in M: die('breaths.json: %s is not made (sound/breath/make.py)' % b['snd'])
+        if b.get('end') and b['at'] not in keys: die('breaths.json: %s has no end: it is no line' % b['at'])
+        b['len'] = M[b['snd']]['secs']
+    return P
+
+
+def breath_cues(P, film):
+    """(a film's breaths as LITERAL cues, as its lines are: the engine warms what a film's own source names)"""
+    return ["        if (T.%s != null) sfx(T.%s%s %s %s, '%s', %s);" % (b['at'], b['at'], ' + SECS.%s' % b['at'] if b.get('end') else '', '-' if b['dt'] < 0 else '+', ('%.2f' % abs(b['dt'])).rstrip('0').rstrip('.'), b['snd'], b['vol']) for b in P if b['film'] == film]
+
+
+def air_block(P):
+    """(the same rows for their lips and for the loops' rests: [who, mark, from its line's end, seconds after it, how long, how])"""
+    out = ['    /* THEIR BREATHS (R198: masters/v33.0/script/breaths.json, written here by assemble.py): film: [who, the mark, 1 from its line\'s end, seconds after it, how long, what the lips do] */', '    const AIR55 = {']; films = []
+    for b in P:
+        if b['film'] not in films: films.append(b['film'])
+    for f in films: out.append('      %s: [%s],' % (re.sub(r'^end', '', f), ', '.join("['%s', '%s', %d, %g, %g, '%s']" % (b['who'], b['at'], 1 if b.get('end') else 0, b['dt'], b['len'], b['how']) for b in P if b['film'] == f)))
+    return out + ['    };']
+
+
 def assets_used(text):
     """(15 Dec 2026: the morning's view and the shelter's poster were added to build.py by hand between keys.py's markers, and
     the next `keys.py --write` wrote them away; the chapter only WAITS for a key the build lacks (have() is false, nothing is
@@ -355,21 +382,23 @@ def assemble(skip):
         return srcs[kind]
 
     parts = sorted(f for f in os.listdir(PARTS_DIR) if f.endswith('.js') and f not in skip)
-    out, lined, copied = [], 0, []
+    out, lined, copied, air, aired = [], 0, [], read_breaths(rows), 0
     for name in parts:
         for ln in open(os.path.join(PARTS_DIR, name), encoding='utf-8').read().split('\n'):
             if ln == '//@@LINES':
                 out.extend(lines_block(pace, speakers, rows)); lined += 1; continue
+            if ln == '//@@AIR':
+                out.extend(air_block(air)); aired += 1; continue
             mc = re.match(r'^//@@CUE (\w+)$', ln)
             if mc:
                 # (15 Dec 2026: a film's voiced lines as LITERAL cues in the film's own source, at each line's own start: the engine
                 #  warms what a film cues by reading the film's source, so a cue made in a helper stays silent; v10.2)
                 at = mc.group(1)
-                if at not in AT: die('%s: //@@CUE names no place: %s' % (name, at))
+                if at not in AT and at != 'glimpse': die('%s: //@@CUE names no place: %s' % (name, at))
                 for r in rows:
                     if r['at'] == at and 'secs' in r:
                         out.append("        if (T.%s != null) sfx(T.%s, '%s', 1);" % (r['key'], r['key'], r['key']))
-                continue
+                out.extend(breath_cues(air, at)); continue
             m = re.match(r'^//@@(COPY) (\d+)-(\d+) :: (.+)$', ln)
             if not m:
                 if ln.startswith('//@@'): die('%s: a marker that is not understood: %s' % (name, ln))
@@ -382,6 +411,7 @@ def assemble(skip):
             out.extend(lines[a - 1:b]); copied.append((rel, lines, a, b))
         if out and out[-1] == '': out.pop()            # a part's own last newline
     if lined != 1: die('the //@@LINES marker must stand exactly once in the parts (found %d)' % lined)
+    if aired != 1: die('the //@@AIR marker must stand exactly once in the parts (found %d)' % aired)
     text = '\n'.join(out) + '\n'
     for old, new in EDITS:
         n = text.count(old)

@@ -30,6 +30,10 @@
     'u55carby',
     /* (R153 and R159, 23 Dec 2026) the opening's street heard as it is now seen: a city bus and a tuk-tuk down the cab's right side, a car across behind the lens, a grill's sizzle and
        the noodle tables' low talk as the lens goes by them (masters/v33.0/sound/street/make.py) */
-    'u55buspass', 'u55tukpass', 'u55carfar', 'u55grill', 'u55stall'
+    'u55buspass', 'u55tukpass', 'u55carfar', 'u55grill', 'u55stall',
+    /* (R198, 24 Dec 2026: "bring everything up to until dawn's standard") THEY BREATHE: Cheryl's and Zavier's own small sounds between their lines, made in their own voices (masters/v33.0/sound/breath/make.py), laid by
+       masters/v33.0/script/breaths.json */
+    'u55chcatch', 'u55chcatchb', 'u55chshaky', 'u55chstart', 'u55chstut', 'u55chhh', 'u55chrelief', 'u55chin', 'u55chsniff',
+    'u55zwake', 'u55zstep', 'u55zfeel', 'u55zsettle', 'u55ztake', 'u55zlet', 'u55zrecover', 'u55ztired', 'u55zguilt', 'u55zend'
   ];
   const SND55 = new Set(U55_SOUNDS);

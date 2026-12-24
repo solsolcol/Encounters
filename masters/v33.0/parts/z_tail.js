@@ -255,7 +255,11 @@
         /* (what each picture shows is heard, far off: his door; the bell on the desk; the hook straining until it gives, the mirror sliding, the suitcase) */
         if (n === 1) { sfx(T.vis + 0.1, 'u55zbreath', 0.5); sfx(T.m1 + 0.02, 'u55door', 0.7); }
         if (n === 2) sfx(T.m1 + 0.05, 'u55deskbell', 0.22);
-        if (n === 3) { sfx(T.m1 - 1.91, 'u55creak', 0.8); sfx(T.m1 - 0.1, 'u55rattle', 0.55); sfx(T.m2 - 1.22, 'u55slide', 0.5); } }
+        if (n === 3) { sfx(T.m1 - 1.91, 'u55creak', 0.8); sfx(T.m1 - 0.1, 'u55rattle', 0.55); sfx(T.m2 - 1.22, 'u55slide', 0.5); }
+        if (n !== 1) {      // (R198: his breath as he comes back; in the first of them his own breath is heard all through already)
+//@@CUE glimpse
+        }
+      }
       step(T.end, () => { if (K && K.chill) K.chill(0, { secs: 0 }); F.end(); });
     };
   }

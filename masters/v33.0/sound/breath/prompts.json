@@ -1,0 +1,369 @@
+{
+ "about": "v34.0, R198: the breaths, as they were asked of eleven_v3 in the ElevenLabs flow of the finale's voices (UOi3jhTImG2eP7FKHn0q), three takes each. Round one breathes on voiceable text (\"Hhh\"): much of it came back voiced, and is not used where it did. Round two puts a breath before a word and the word is cut off. 1,089 credits in all.",
+ "takes": {
+  "u55chcatch": {
+   "round": 1,
+   "who": "ch",
+   "voice": "2OnsxUxIkaYycmpSRm1E",
+   "model": "eleven_v3",
+   "prompt": "[gasps] Hh!",
+   "credits": 15,
+   "sessions": [
+    "K3GUBxwinoJiAuKdHcuN",
+    "nQOGkxL4IauwEyjH2Dl8",
+    "oP8dc6T9bEcEmJF2uy2A"
+   ]
+  },
+  "u55chshaky": {
+   "round": 1,
+   "who": "ch",
+   "voice": "2OnsxUxIkaYycmpSRm1E",
+   "model": "eleven_v3",
+   "prompt": "[exhales shakily] Hhhh... hhh...",
+   "credits": 48,
+   "sessions": [
+    "dR89LSvZqO2dqozqhKPO",
+    "uCuqwxHH6DSdH91asYAO",
+    "bZfLdyuu2QdLWXcf8nUC"
+   ]
+  },
+  "u55chstart": {
+   "round": 1,
+   "who": "ch",
+   "voice": "2OnsxUxIkaYycmpSRm1E",
+   "model": "eleven_v3",
+   "prompt": "[frightened gasp] Hhh! Hhh...",
+   "credits": 42,
+   "sessions": [
+    "zg6pQQNV9mbWVZlaz0S4",
+    "a7YnS3v1ziwlnBrXB9K8",
+    "A1IeOJ5xFvSXtV4qQkAU"
+   ]
+  },
+  "u55chstut": {
+   "round": 1,
+   "who": "ch",
+   "voice": "2OnsxUxIkaYycmpSRm1E",
+   "model": "eleven_v3",
+   "prompt": "[stuttering inhale] Hh, hh, hhh...",
+   "credits": 51,
+   "sessions": [
+    "xrC3zd1E8B8D9XjDiFAj",
+    "QJezGajwBOaDqEi8mLzv",
+    "yEfRugfVKrGx9yLwB6F2"
+   ]
+  },
+  "u55chweak": {
+   "round": 1,
+   "who": "ch",
+   "voice": "2OnsxUxIkaYycmpSRm1E",
+   "model": "eleven_v3",
+   "prompt": "[trembling exhale] Hhhhh... hhh...",
+   "credits": 51,
+   "sessions": [
+    "w28GmnK6UDUyGYNKN9Hy",
+    "Eq3lBwsjDZpNxn3bdiST",
+    "UTarRUcuWmgjUiV69P28"
+   ]
+  },
+  "u55chhurry": {
+   "round": 1,
+   "who": "ch",
+   "voice": "2OnsxUxIkaYycmpSRm1E",
+   "model": "eleven_v3",
+   "prompt": "[out of breath] Hhh... hhh... hhh... hhh...",
+   "credits": 63,
+   "sessions": [
+    "uIPYlnG9OBDoB2J9KH6V",
+    "zlvcsYLAj2hx4zCHE4Cj",
+    "VTrYfnS9YU5r7EQERxXJ"
+   ]
+  },
+  "u55chrelief": {
+   "round": 1,
+   "who": "ch",
+   "voice": "2OnsxUxIkaYycmpSRm1E",
+   "model": "eleven_v3",
+   "prompt": "[exhales in relief] Hhhhh...",
+   "credits": 42,
+   "sessions": [
+    "rhiaK65PWrc9OiKYlHu0",
+    "jxZgzlkCxWOOdoDEewdx",
+    "V0zhvlcSJ9B0UhhJWuoF"
+   ]
+  },
+  "u55chran": {
+   "round": 1,
+   "who": "ch",
+   "voice": "2OnsxUxIkaYycmpSRm1E",
+   "model": "eleven_v3",
+   "prompt": "[terrified breathing] Hhh, hhh, hhh... hhh...",
+   "credits": 66,
+   "sessions": [
+    "LIIOv3Coff8i1uJAgaBr",
+    "nAsvKf9szLR1VTPH1c5w",
+    "7pQmiqqTvEXZby6ZpWw9"
+   ]
+  },
+  "u55chpanic": {
+   "round": 1,
+   "who": "ch",
+   "voice": "2OnsxUxIkaYycmpSRm1E",
+   "model": "eleven_v3",
+   "prompt": "[panicked breathing] Hh, hh, hhh, hh...",
+   "credits": 57,
+   "sessions": [
+    "pdWur3hLQ2xPXXBa6iNB",
+    "1ExYdPPw4XZ0XGWx4hHu",
+    "KvvWh0MVzyiwvTWHZdCr"
+   ]
+  },
+  "u55chhide": {
+   "round": 1,
+   "who": "ch",
+   "voice": "2OnsxUxIkaYycmpSRm1E",
+   "model": "eleven_v3",
+   "prompt": "[swallows] Hhh... hhh.",
+   "credits": 33,
+   "sessions": [
+    "IzPP2riGhUHzEiPhHUou",
+    "xvbDes7q4APi0xQy12SR",
+    "UpSH80LBCJPpxzmh8soO"
+   ]
+  },
+  "u55zsettle": {
+   "round": 1,
+   "who": "zv",
+   "voice": "bP8FJDHmWVEgXJDitdQd",
+   "model": "eleven_v3",
+   "prompt": "[deep breath] Hhhh... hhhhh...",
+   "credits": 45,
+   "sessions": [
+    "AMnCa4c99CdIZVTQao18",
+    "7NEZRiN5CJyRaiN8J3Nf",
+    "iF8k6se7w8F3TyapcVzM"
+   ]
+  },
+  "u55ztake": {
+   "round": 1,
+   "who": "zv",
+   "voice": "bP8FJDHmWVEgXJDitdQd",
+   "model": "eleven_v3",
+   "prompt": "[gasps] Hhhh!",
+   "credits": 18,
+   "sessions": [
+    "Rh39QhwpBfysbw60DnOK",
+    "acNAbA3PI7lW5ABW09MK",
+    "bIHCt6d4HQmkR3yu3AOU"
+   ]
+  },
+  "u55zlet": {
+   "round": 1,
+   "who": "zv",
+   "voice": "bP8FJDHmWVEgXJDitdQd",
+   "model": "eleven_v3",
+   "prompt": "[exhales] Hhhh...",
+   "credits": 24,
+   "sessions": [
+    "7NwAZAcBCI7HzukIrtot",
+    "m1J66Mwhjvy7KEo3zcWC",
+    "EXWUinSKDmyH6TEVNoqT"
+   ]
+  },
+  "u55zrecover": {
+   "round": 1,
+   "who": "zv",
+   "voice": "bP8FJDHmWVEgXJDitdQd",
+   "model": "eleven_v3",
+   "prompt": "[breathing heavily] Hhhh... hhhh... hhhh...",
+   "credits": 63,
+   "sessions": [
+    "3MgnP5wL4x43pNCsD4Le",
+    "J8Keh23sWrKUdggJJy3E",
+    "m2WJujhRY6AaDjXLeXnb"
+   ]
+  },
+  "u55zwake": {
+   "round": 1,
+   "who": "zv",
+   "voice": "bP8FJDHmWVEgXJDitdQd",
+   "model": "eleven_v3",
+   "prompt": "[sharp inhale] Hhh!",
+   "credits": 27,
+   "sessions": [
+    "J6OupUnyDFyc0Ry5Q30v",
+    "4L3N1KBm9Ie4sZ17a0e1",
+    "F2If64NPvQUxRszsa4Ir"
+   ]
+  },
+  "u55ztired": {
+   "round": 1,
+   "who": "zv",
+   "voice": "bP8FJDHmWVEgXJDitdQd",
+   "model": "eleven_v3",
+   "prompt": "[tired exhale] Hhhhh...",
+   "credits": 33,
+   "sessions": [
+    "jSIVEQ9MiGBPornXZRYS",
+    "TOPK6fhcQBXsdgVJ5fmc",
+    "KkqN7hEHh5b92lWCulUh"
+   ]
+  },
+  "u55zend": {
+   "round": 1,
+   "who": "zv",
+   "voice": "bP8FJDHmWVEgXJDitdQd",
+   "model": "eleven_v3",
+   "prompt": "[long slow exhale] Hhhhhhh...",
+   "credits": 42,
+   "sessions": [
+    "tsDnPlyES4IfxBLbKzOM",
+    "9mNAzKNegTIS7ZqE4K6s",
+    "EdQBwpvQB5XyNQhvkKpW"
+   ]
+  },
+  "u55zguilt": {
+   "round": 1,
+   "who": "zv",
+   "voice": "bP8FJDHmWVEgXJDitdQd",
+   "model": "eleven_v3",
+   "prompt": "[heavy sigh] Hhhhh...",
+   "credits": 30,
+   "sessions": [
+    "O34sOU67pHfxHipTnQlg",
+    "TVvXmXDnYUsABrqhvIP8",
+    "D7j2qlHLe8ZnqZx7Wf1Y"
+   ]
+  },
+  "u55zstep": {
+   "round": 1,
+   "who": "zv",
+   "voice": "bP8FJDHmWVEgXJDitdQd",
+   "model": "eleven_v3",
+   "prompt": "[nervous exhale] Hhh...",
+   "credits": 33,
+   "sessions": [
+    "EiCk77df6p7IDrpApdVp",
+    "OovBwP4yjmAnT073id8d",
+    "cIX3fI6DarnkSUDB9NG0"
+   ]
+  },
+  "u55zfeel": {
+   "round": 1,
+   "who": "zv",
+   "voice": "bP8FJDHmWVEgXJDitdQd",
+   "model": "eleven_v3",
+   "prompt": "[slow deep inhale] Hhhhh...",
+   "credits": 39,
+   "sessions": [
+    "SkZ5Ydlvv76IX1PAgSWp",
+    "5zqU3ThrYNmAVtSe6FJp",
+    "1PcdHL0Xj6pFnhHQDcTz"
+   ]
+  },
+  "feel2": {
+   "round": 2,
+   "who": "zv",
+   "voice": "bP8FJDHmWVEgXJDitdQd",
+   "model": "eleven_v3",
+   "prompt": "[inhales slowly] Okay.",
+   "credits": 33,
+   "sessions": [
+    "M48aiv0PsdUJWmTQFc8N",
+    "hrh1SpRTJ1VSNRoUJR4z",
+    "oXatShsds1ipmIiTreOf"
+   ]
+  },
+  "settle2": {
+   "round": 2,
+   "who": "zv",
+   "voice": "bP8FJDHmWVEgXJDitdQd",
+   "model": "eleven_v3",
+   "prompt": "[takes a slow deep breath] Okay.",
+   "credits": 48,
+   "sessions": [
+    "72xi8B3sFwf0GccOYR0j",
+    "sBu5NWaxMAa9IbrYSHp0",
+    "3hq0N8B1pQwaI3kjEfNj"
+   ]
+  },
+  "recover2": {
+   "round": 2,
+   "who": "zv",
+   "voice": "bP8FJDHmWVEgXJDitdQd",
+   "model": "eleven_v3",
+   "prompt": "[catching his breath] Okay.",
+   "credits": 39,
+   "sessions": [
+    "2LzUuKmN5dUzznFByGGy",
+    "bgcbF5ASzZEWGxxDd91T",
+    "J9J2dWNd26wB2FOKf4m7"
+   ]
+  },
+  "zend2": {
+   "round": 2,
+   "who": "zv",
+   "voice": "bP8FJDHmWVEgXJDitdQd",
+   "model": "eleven_v3",
+   "prompt": "[long relieved exhale] Okay.",
+   "credits": 42,
+   "sessions": [
+    "qW58ehtBtyPmlQ4HW4n8",
+    "MyAnJPlZy0LTHBCqnWls",
+    "eTaRQYoRVzT4qcna9pXH"
+   ]
+  },
+  "gulp2": {
+   "round": 2,
+   "who": "ch",
+   "voice": "2OnsxUxIkaYycmpSRm1E",
+   "model": "eleven_v3",
+   "prompt": "[gulps] Okay.",
+   "credits": 18,
+   "sessions": [
+    "A1zgvtr5abEklAeeiwZX",
+    "9F3IbvAmDFugfJwHvyuv",
+    "tAfMtyExUeT4NmzgHD1g"
+   ]
+  },
+  "weak2": {
+   "round": 2,
+   "who": "ch",
+   "voice": "2OnsxUxIkaYycmpSRm1E",
+   "model": "eleven_v3",
+   "prompt": "[exhales shakily] Okay.",
+   "credits": 33,
+   "sessions": [
+    "OlY3OTuw66Z8SwBZIEVe",
+    "vnnIA3iZQsp7gg7ni9x0",
+    "vHYrBWYQR1PE6hJzGvpe"
+   ]
+  },
+  "chin2": {
+   "round": 2,
+   "who": "ch",
+   "voice": "2OnsxUxIkaYycmpSRm1E",
+   "model": "eleven_v3",
+   "prompt": "[shaky inhale] Okay.",
+   "credits": 30,
+   "sessions": [
+    "AHTNQc6O6POhUydsCkqK",
+    "XyBs825dBgg5TAsZyTfF",
+    "m3taLc6IOTYh1fsDXxaN"
+   ]
+  },
+  "sniff2": {
+   "round": 2,
+   "who": "ch",
+   "voice": "2OnsxUxIkaYycmpSRm1E",
+   "model": "eleven_v3",
+   "prompt": "[sniffles] Okay.",
+   "credits": 24,
+   "sessions": [
+    "Lrx4P5tXIlZGCirDSkRK",
+    "dwfVXcq6HjkJWhEP0ufc",
+    "8M94TTKJBnCEStPkMsVt"
+   ]
+  }
+ }
+}

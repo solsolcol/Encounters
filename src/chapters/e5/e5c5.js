@@ -601,7 +601,11 @@
     'u55carby',
     /* (R153 and R159, 23 Dec 2026) the opening's street heard as it is now seen: a city bus and a tuk-tuk down the cab's right side, a car across behind the lens, a grill's sizzle and
        the noodle tables' low talk as the lens goes by them (masters/v33.0/sound/street/make.py) */
-    'u55buspass', 'u55tukpass', 'u55carfar', 'u55grill', 'u55stall'
+    'u55buspass', 'u55tukpass', 'u55carfar', 'u55grill', 'u55stall',
+    /* (R198, 24 Dec 2026: "bring everything up to until dawn's standard") THEY BREATHE: Cheryl's and Zavier's own small sounds between their lines, made in their own voices (masters/v33.0/sound/breath/make.py), laid by
+       masters/v33.0/script/breaths.json */
+    'u55chcatch', 'u55chcatchb', 'u55chshaky', 'u55chstart', 'u55chstut', 'u55chhh', 'u55chrelief', 'u55chin', 'u55chsniff',
+    'u55zwake', 'u55zstep', 'u55zfeel', 'u55zsettle', 'u55ztake', 'u55zlet', 'u55zrecover', 'u55ztired', 'u55zguilt', 'u55zend'
   ];
   const SND55 = new Set(U55_SOUNDS);
     /* ================================================================ THE SEAMS' TWINS, FOUND ONCE WHEN A BODY'S FILE IS MADE (24 Dec 2026, R222 and R223 of docs/V33.0-E5C5-PLAN.md: the loading measured function by function)
@@ -13173,7 +13177,7 @@
       return stubFilm('knock', keys, [[0, 'LAMPS'], [T.her, 'HALL']], (t) => {
         FT55 = t; const C = cast.cheryl, Z = cast.zavier, out = t >= cA && t < bk;
         /* (M8) his room's air, the corridor coming in as his door opens, his room's music under the knock's own (z_tail.js) */
-        bedsFilm({ ac: 0.3, cor: 0.45 * smo(c01((t - W.open) / 1.1)), room: 0.55, herb: 0.4 * smo(c01((t - W.open - 0.6) / 0.8)) });   // (R33's E3: her breath, frightened, at his door)
+        bedsFilm({ ac: 0.3, cor: 0.45 * smo(c01((t - W.open) / 1.1)), room: 0.55, herb: 0.4 * smo(c01((t - W.open - 0.6) / 0.8)) * airRest('knock', 'cheryl', T, t) });   // (R33's E3: her breath, frightened, at his door)
         WORLD.doorOpen(9, 914, smo(c01((t - W.open) / 1.1)));
         WORLD.doorOpen(9, 916, 1);
         standF(C, D.cheryl.x, D.cheryl.z, D.cheryl.ry, t, null);                       // (her standing take while she speaks: her talking take leans 10 to 20 cm, out of a phone's close shot)
@@ -13224,7 +13228,7 @@
       return stubFilm('knockB', keys, [[0, 'HALL'], [in6, 'LAMPS']], (t) => {
         FT55 = t; const C = cast.cheryl, Z = cast.zavier;
         /* (M8) the corridor, then her room's air as he follows her in; his room's music on under it all */
-        { const inn = smo(c01((t - T.follow) / 2.0)); bedsFilm({ cor: 0.45 * (1 - inn), ac: 0.5 * inn, room: 0.9, herb: 0.32 * (1 - inn) }); }
+        { const inn = smo(c01((t - T.follow) / 2.0)); bedsFilm({ cor: 0.45 * (1 - inn), ac: 0.5 * inn, room: 0.9, herb: 0.32 * (1 - inn) * airRest('knockB', 'cheryl', T, t) }); }
         WORLD.doorOpen(9, 914, 1);
         WORLD.doorOpen(9, 916, 1);
         const tn = smo(c01((t - T.turn + 0.22) / 0.75));
@@ -13427,6 +13431,9 @@
     /* (R54 and R57: "the camera should track her ... a seamless connected movie") A FLINCH AT A BLOW, laid on the shot after it
        is solved (a film's `post`): his head jerks a little back and away from the wall as it is struck and comes back over
        half a second, a damped kick, nothing the shot itself owns */
+    /* (R198, 24 Dec 2026) A LOOPED BREATH RESTS ROUND A BREATH OF ITS OWN: while one of theirs is heard by itself (AIR55, c_zface.js), the same person's loop goes down before it and comes back after, so nobody breathes twice at once
+       (hers from six tenths of a second before; his from a quarter: it is the breath he is holding) */
+    function airRest(name, who, T, t) { let k = 1; for (const a of AIR55[name] || []) { if (a[0] !== who || !Number.isFinite(T[a[1]])) continue; const at = airAt(T, a), pre = who === 'zavier' ? 0.25 : 0.6; if (t > at - pre && t < at + a[4] + 0.15) k = 0; } return k; }
     function flinch(t, times, k = 1) { F1.starts = times;
       /* (23 Dec 2026, the motion check: it began at its full speed, 26 degrees a second out of stillness in one frame, and rang four times a second: a knock on the camera, not a man's
          start. As far as before, over a sixth of a second, and back once) */
@@ -13598,7 +13605,7 @@
         /* (M8) her room's air; his room's music giving way to the room's turn (THE EXCHANGE's low, struck layer) as the blows begin: the night's motif heard first here */
         /* (23 Dec 2026, R125's audit: that struck layer became his whispered chant at R28, and this film went on asking for it: he whispered under his own four lines, before anything had taken him, and the
            room's music lay at 0.3 for half a minute, about -29 dBFS. The room's music stays now, the exchange's rising layer coming in under it with the blows) */
-        { const kk = smo(c01((t - T.b1) / 1.4)); bedsFilm({ ac: 0.4, city: 0.1, room: 1 - 0.25 * kk, rise: 0.4 * kk, herb: 0.42 * kk }); }
+        { const kk = smo(c01((t - T.b1) / 1.4)); bedsFilm({ ac: 0.4, city: 0.1, room: 1 - 0.25 * kk, rise: 0.4 * kk, herb: 0.42 * kk * airRest('mirror', 'cheryl', T, t) }); }
         WORLD.doorOpen(9, 916, 0);
         const said = (n, a = 0.25, b = 0.2) => Number.isFinite(T[n]) && t >= T[n] - a && t < T[n] + (SECS[n] || 2.5) - b;
         if (t < hg1) walkP(C, HERW, hg0, hg1, t, ryG, HS.ry);
@@ -13651,7 +13658,7 @@
         FT55 = t; const C = cast.cheryl, Z = cast.zavier, inn = t >= say || (!missed && t < T.ch55m2 + 1.15) || (missed && t >= T.ch55m3 - 0.25 && t < T.zv55m4 - 0.15);
         /* (M8, and the case's "familiar sensation": the room's struck layer thinning as the high white pad comes in under his thought) */
         /* (23 Dec 2026, R125's audit: as the film before it: no whisper; the room's music and the rising layer hold until the mirror's own music comes in with the rhythm) */
-        { const kk = smo(c01((t - T.close) / 3)), mm = 1 - smo(c01((t - T.rhythm + 0.4) / 1.8)); bedsFilm({ ac: 0.4 * (1 - 0.6 * kk), city: 0.1 * (1 - kk), room: 0.75 * mm, rise: 0.4 * mm, xhigh: 0.55 * kk, herb: 0.42 }); }
+        { const kk = smo(c01((t - T.close) / 3)), mm = 1 - smo(c01((t - T.rhythm + 0.4) / 1.8)); bedsFilm({ ac: 0.4 * (1 - 0.6 * kk), city: 0.1 * (1 - kk), room: 0.75 * mm, rise: 0.4 * mm, xhigh: 0.55 * kk, herb: 0.42 * airRest('mirrorB', 'cheryl', T, t) }); }
         WORLD.doorOpen(9, 916, 0);
         const said = (n) => Number.isFinite(T[n]) && t >= T[n] - 0.25 && t < T[n] + (SECS[n] || 2.5) - 0.2, there = t < T.rhythm - 0.05;                        // (on the picture's own cut: she was put to her new place a frame or two after it, and slid there)
         fallBlur(missed ? (t < FALL_LEFT() + 0.16 ? 1 : 0) : (t < 0.4 ? 0.6 : 0), missed ? 0.55 : 0.6);
@@ -13993,8 +14000,8 @@
         /* (E3: fear heard) her breath close by while she is in the room with it (B at his arm, C beside him), frightened, under
            everything; his own held breath through DON'T MOVE and the moment before the mirror's hook gives (EX.zbT, laid by
            y_endings.js's exchange) */
-        if ((k === 'B' || k === 'C') && Number.isFinite(T.link) && Number.isFinite(T.quiet)) w.herb = 0.42 * into(T.link + 0.5, 1.5) * (1 - into(T.quiet + 1.0, 2.0));
-        w.zb = EX.zbT || 0;
+        if ((k === 'B' || k === 'C') && Number.isFinite(T.link) && Number.isFinite(T.quiet)) w.herb = 0.42 * into(T.link + 0.5, 1.5) * (1 - into(T.quiet + 1.0, 2.0)) * airRest(k, 'cheryl', T, t);
+        w.zb = (EX.zbT || 0) * airRest(k, 'zavier', T, t);
         return w;
       };
       /* (M8) the doors heard as the picture opens and shuts them: hers as she goes out (A, D) and as they leave (B), hers again as
@@ -14164,7 +14171,27 @@
       clerk: { key: 'p55clerksk', sheen: 0.45, at: [5.41604, 0.02753, 0.51155, 0.02395, -4.71118, 4.40196], mm: [158.79, 182.54], x0: -79.39, y1: 62.53, k: 1.0586, ex: [0.99999, 0.00508], y: [17.3, -39, -69.2], e: [[-0.5, 36.4, 25.4, 13.8, 0.75, 0.1], [-0.4, 16.4, 9.5, 9.5, 0.35, 0.16], [-0.3, -6.6, 5.3, 11.6, 0.85, 0.1], [-0.7, -32, 9, 7.9, 1, 0.85], [-47.4, -33.8, 13.8, 8.5, 0.45, 0], [46.7, -33.6, 13.8, 8.5, 0.45, 0], [-40.6, -36.8, 15.9, 12.7, 0.1, 0.5], [40.2, -36.7, 15.9, 12.7, 0.1, 0.5], [-0.3, -56.9, 10.6, 4.2, 0.3, 0.15], [0.2, -102.4, 9.5, 6.4, 0.4, 0.1], [-36.2, 10.6, 11.6, 4.2, 0.35, 0], [35.2, 10.7, 11.6, 4.2, 0.35, 0]], lips: [[-25, -69.2], [-22.5, -67.4], [-19.2, -65.3], [-14.5, -62.9], [-7.5, -60.6], [-0.3, -62.2], [7, -60.7], [14.1, -63.2], [19.2, -65.6], [22.6, -67.8], [25.1, -69.7], [22.7, -71.8], [19.1, -73.9], [13.9, -76.3], [7.3, -78], [-0.1, -78.5], [-7.3, -77.9], [-13.6, -76.1], [-18.6, -73.4], [-22.2, -71.4]], brows: [[-60, 12], [-53.7, 17.4], [-43.8, 20.3], [-30.6, 19.5], [-15.5, 17.2], [14.5, 17.3], [29.4, 19.7], [42.5, 20.7], [52.4, 17.7], [58.5, 12.3]] } };
     /* HOW EACH ONE STANDS, for the body of a line's own moment (src/faces/body.mjs): on their feet, seated (their hands stay where the take laid them) or walking, by the weight each take has at this moment; none of it in a fall, getting up, lying down */
     const stance55 = (P) => { const o = { stand: 0, sit: 0, walk: 0 }; let all = 0; if (P.carried) { o.sit = 1; o.head = 0.5; return o; } for (const n in P.w) { const w = P.w[n] || 0; if (!(w > 0)) continue; all += w; if (!/Fall|Stand_Up|Lying|Catch|prostrate|seiza/i.test(n)) o[/Sit|Doze|Cry_Seated/i.test(n) ? 'sit' : /Walk|Step_Back/i.test(n) ? 'walk' : 'stand'] += w; } if (all < 1e-3) o.stand = 1; else for (const n in o) o[n] /= all; return o; };
-    const FC55 = FACE.cast(THREE, { stance: stance55, skin: { of: SKIN55, sheet: (k) => SKT55[k] || null, lights: [['uFcD', 'uFcC * (1.0 - smoothstep(0.105, 0.25, distance(vFcW, uFcP)))'], ['uFlKD', 'uFlKC']] },
+    /* THEIR BREATHS (R198: masters/v33.0/script/breaths.json, written here by assemble.py): film: [who, the mark, 1 from its line's end, seconds after it, how long, what the lips do] */
+    const AIR55 = {
+      knock: [['cheryl', 'hold', 0, 0.35, 0.98, 'out']],
+      knockB: [['cheryl', 'turn', 0, -0.04, 0.28, 'catch'], ['zavier', 'follow', 0, 0.45, 0.92, 'out']],
+      mirror: [['cheryl', 'b1', 0, 0.24, 0.87, 'catch'], ['cheryl', 'b2', 0, 0.24, 0.8, 'pant'], ['cheryl', 'b3', 0, 0.24, 0.26, 'catch']],
+      mirrorB: [['cheryl', 'ch55m6', 1, 0.22, 0.66, 'out'], ['cheryl', 'zv55m4', 1, 0.22, 0.66, 'out'], ['zavier', 'zv55m2', 0, -0.95, 0.74, 'nose']],
+      glimpse: [['zavier', 'back', 0, 0.06, 0.35, 'catch']],
+      A: [['zavier', 'zv55a2', 0, -2.6, 2.07, 'noseout'], ['zavier', 'link', 0, -0.28, 0.59, 'catch'], ['zavier', 'catch', 0, 0.55, 0.82, 'out'], ['cheryl', 'out', 0, 3.75, 0.95, 'out'], ['zavier', 'after', 0, 3, 1.23, 'out'], ['zavier', 'zv55a6', 1, 0.55, 0.92, 'out']],
+      B: [['zavier', 'link', 0, -0.28, 0.59, 'catch'], ['zavier', 'walkin', 0, 0.3, 2.82, 'pant'], ['zavier', 'catch', 0, 0.55, 0.82, 'out'], ['zavier', 'after', 0, 3, 1.23, 'out']],
+      C: [['zavier', 'link', 0, -0.28, 0.59, 'catch'], ['cheryl', 'dm', 0, 1.15, 0.8, 'pant'], ['cheryl', 'change', 0, 0.45, 0.84, 'in'], ['cheryl', 'zv55c2', 1, 0.1, 0.88, 'noseout'], ['zavier', 'zv55c3', 1, 0.4, 0.92, 'out']],
+      D: [['zavier', 'link', 0, -3.6, 2.07, 'noseout'], ['zavier', 'link', 0, -0.28, 0.59, 'catch'], ['zavier', 'catch', 0, 0.55, 0.82, 'out'], ['cheryl', 'ch55d3', 0, -1.55, 0.98, 'out'], ['zavier', 'ch55d10', 1, 0.2, 1.01, 'out'], ['zavier', 'ch55d6', 1, 0.35, 0.92, 'out']],
+    };
+    /* (R198) when each of them falls in a film, by its own clock */
+    const airAt = (T, a) => T[a[1]] + (a[2] ? SECS[a[1]] || 0 : 0) + a[3];
+    /* THE LIPS OF A BREATH: a mouth a little open as the air goes, eased in and out, small (R184 to R187: the quiet face), his smaller than hers; a breath by the nose moves the nostrils alone, and what follows it parts the lips (`noseout`: in by the nose, out by the mouth) */
+    const LIPS55 = { catch: [{ jawOpen: 0.15, mouthLowerDownLeft: 0.11, mouthLowerDownRight: 0.11, mouthUpperUpLeft: 0.05, mouthUpperUpRight: 0.05, nostrilWideLeft: 0.35, nostrilWideRight: 0.35 }, -0.08, 0.18, 0.55],
+      out: [{ jawOpen: 0.10, mouthLowerDownLeft: 0.09, mouthLowerDownRight: 0.09, mouthFunnel: 0.05 }, -0.16, 0.30, 0.55], in: [{ jawOpen: 0.09, mouthLowerDownLeft: 0.09, mouthLowerDownRight: 0.09, nostrilWideLeft: 0.4, nostrilWideRight: 0.4 }, -0.10, 0.25, 0.35],
+      nose: [{ nostrilWideLeft: 0.5, nostrilWideRight: 0.5 }, -0.10, 0.22, 0.40], pant: [{ jawOpen: 0.13, mouthLowerDownLeft: 0.11, mouthLowerDownRight: 0.11, mouthStretchLeft: 0.06, mouthStretchRight: 0.06 }, -0.16, 0.28, 0.55] };
+    const lipsOf = (how, t, len, k) => { const [v, e, ina, outb] = LIPS55[how]; return { t: t + e, to: Math.max(t + e + ina, t + len - 0.12), a: ina, b: outb, v: Object.fromEntries(Object.entries(v).map(([n, x]) => [n, x * k])) }; };
+    const airKeeps = (name, who, T) => (AIR55[name] || []).filter((a) => a[0] === who && Number.isFinite(T[a[1]])).flatMap((a) => { const t = airAt(T, a), k = who === 'zavier' ? 0.7 : 1, L = a[4]; return a[5] === 'noseout' ? [lipsOf('nose', t, 0.38 * L, k), lipsOf('out', t + 0.44 * L, 0.56 * L, k)] : [lipsOf(a[5], t, L, k)]; });
+    const FC55 = FACE.cast(THREE, { keeps: airKeeps, stance: stance55, skin: { of: SKIN55, sheet: (k) => SKT55[k] || null, lights: [['uFcD', 'uFcC * (1.0 - smoothstep(0.105, 0.25, distance(vFcW, uFcP)))'], ['uFlKD', 'uFlKC']] },
        camera, lookSave: (P) => lookSave(P), book: () => FB55, clock: () => dayClock.t, film: () => ({ on: F1.film, seg: F1.seg, looks: F1.looks, eyesOn: F1.eyesOn, starts: F1.starts }), moods: MOOD55, cry: CRY55, startle: { cheryl: 0.9, zavier: 0.45, clerk: 0.9 },
       who: { cheryl: { P: () => cast.cheryl, self: SELF55.cheryl, re: /^ch55/, mute: MUTE55, play: true }, zavier: { P: () => cast.zavier, self: SELF55.zavier, re: /^zv55/, mute: /^zv55(t1|A|B|C|D|o1|o5|r1|r2|r4|k4|m1|m2|l1|l2|l3|q1|q2|a2|b3|c3|d3|e1|e2)$/ }, clerk: { P: () => cast.clerk, self: SELF55.clerk, re: /^ck55/, mute: /^$/ } },
       gaze: (who, name, T, t) => name === 'open' && t < (T.porch || 0) ? 0 : 0.9, onFilm: (X) => { F1.curFilm = X; } });      // (`curFilm`: the film being played, for the checks: tools/lab/door.mjs)
@@ -15231,6 +15258,12 @@
         if (T.zv55a5 != null) sfx(T.zv55a5, 'zv55a5', 1);
         if (T.ch55a7 != null) sfx(T.ch55a7, 'ch55a7', 1);
         if (T.zv55a6 != null) sfx(T.zv55a6, 'zv55a6', 1);
+        if (T.zv55a2 != null) sfx(T.zv55a2 - 2.6, 'u55zsettle', 0.36);
+        if (T.link != null) sfx(T.link - 0.28, 'u55ztake', 0.5);
+        if (T.catch != null) sfx(T.catch + 0.55, 'u55zlet', 0.42);
+        if (T.out != null) sfx(T.out + 3.75, 'u55chrelief', 0.36);
+        if (T.after != null) sfx(T.after + 3, 'u55ztired', 0.34);
+        if (T.zv55a6 != null) sfx(T.zv55a6 + SECS.zv55a6 + 0.55, 'u55zend', 0.32);
         if (T.zv55l1 != null) sfx(T.zv55l1, 'zv55l1', 1);
         if (T.zv55l2 != null) sfx(T.zv55l2, 'zv55l2', 1);
         if (T.zv55l3 != null) sfx(T.zv55l3, 'zv55l3', 1);
@@ -15268,6 +15301,10 @@
         if (T.ck55b2 != null) sfx(T.ck55b2, 'ck55b2', 1);
         if (T.zv55b3 != null) sfx(T.zv55b3, 'zv55b3', 1);
         if (T.ch55b6 != null) sfx(T.ch55b6, 'ch55b6', 1);
+        if (T.link != null) sfx(T.link - 0.28, 'u55ztake', 0.5);
+        if (T.walkin != null) sfx(T.walkin + 0.3, 'u55zrecover', 0.38);
+        if (T.catch != null) sfx(T.catch + 0.55, 'u55zlet', 0.42);
+        if (T.after != null) sfx(T.after + 3, 'u55ztired', 0.36);
         if (T.zv55l1 != null) sfx(T.zv55l1, 'zv55l1', 1);
         if (T.zv55l2 != null) sfx(T.zv55l2, 'zv55l2', 1);
         if (T.zv55l3 != null) sfx(T.zv55l3, 'zv55l3', 1);
@@ -15299,6 +15336,11 @@
         if (T.ch55c5 != null) sfx(T.ch55c5, 'ch55c5', 1);
         if (T.zv55c4 != null) sfx(T.zv55c4, 'zv55c4', 1);
         if (T.zv55c3 != null) sfx(T.zv55c3, 'zv55c3', 1);
+        if (T.link != null) sfx(T.link - 0.28, 'u55ztake', 0.5);
+        if (T.dm != null) sfx(T.dm + 1.15, 'u55chstut', 0.9);
+        if (T.change != null) sfx(T.change + 0.45, 'u55chin', 0.38);
+        if (T.zv55c2 != null) sfx(T.zv55c2 + SECS.zv55c2 + 0.1, 'u55chsniff', 0.42);
+        if (T.zv55c3 != null) sfx(T.zv55c3 + SECS.zv55c3 + 0.4, 'u55zend', 0.3);
         if (T.zv55l1 != null) sfx(T.zv55l1, 'zv55l1', 1);
         if (T.zv55l2 != null) sfx(T.zv55l2, 'zv55l2', 1);
         if (T.zv55l3 != null) sfx(T.zv55l3, 'zv55l3', 1);
@@ -15334,6 +15376,12 @@
         if (T.ck55d1 != null) sfx(T.ck55d1, 'ck55d1', 1);
         if (T.zv55d3 != null) sfx(T.zv55d3, 'zv55d3', 1);
         if (T.ch55d6 != null) sfx(T.ch55d6, 'ch55d6', 1);
+        if (T.link != null) sfx(T.link - 3.6, 'u55zsettle', 0.36);
+        if (T.link != null) sfx(T.link - 0.28, 'u55ztake', 0.5);
+        if (T.catch != null) sfx(T.catch + 0.55, 'u55zlet', 0.42);
+        if (T.ch55d3 != null) sfx(T.ch55d3 - 1.55, 'u55chshaky', 0.36);
+        if (T.ch55d10 != null) sfx(T.ch55d10 + SECS.ch55d10 + 0.2, 'u55zguilt', 0.36);
+        if (T.ch55d6 != null) sfx(T.ch55d6 + SECS.ch55d6 + 0.35, 'u55zend', 0.32);
         if (T.zv55l1 != null) sfx(T.zv55l1, 'zv55l1', 1);
         if (T.zv55l2 != null) sfx(T.zv55l2, 'zv55l2', 1);
         if (T.zv55l3 != null) sfx(T.zv55l3, 'zv55l3', 1);
@@ -15549,6 +15597,8 @@
         if (T.ch55k4 != null) sfx(T.ch55k4, 'ch55k4', 1);
         if (T.ch55k6 != null) sfx(T.ch55k6, 'ch55k6', 1);
         if (T.zv55k4 != null) sfx(T.zv55k4, 'zv55k4', 1);
+        if (T.turn != null) sfx(T.turn - 0.04, 'u55chcatch', 0.5);
+        if (T.follow != null) sfx(T.follow + 0.45, 'u55zstep', 0.34);
     }
     /* (M8) a blow through her open door as she turns to look; her room's air as he follows her in (c_yfilm.js) */
     { const sfx = api.sfx; sfx(T.turn - 0.35, 'u55bang2', 0.95); }
@@ -15567,6 +15617,7 @@
         if (T.ch55k7 != null) sfx(T.ch55k7, 'ch55k7', 1);
         if (T.zv55k5 != null) sfx(T.zv55k5, 'zv55k5', 1);
         if (T.ch55k2 != null) sfx(T.ch55k2, 'ch55k2', 1);
+        if (T.hold != null) sfx(T.hold + 0.35, 'u55chshaky', 0.42);
     }
     /* (M8) his door opening on her; the knock's own music under her questions, taken down as the film hands to the choice */
     { const sfx = api.sfx, op = Math.max(0.05, T.her - 1.25); sfx(op, 'u55door', 0.65); sfx(0.0, 'u55mknock', 0.75); api.sfxFade(T.end - 1.2, T.end - 0.05, 'u55mknock'); }
@@ -15605,6 +15656,9 @@
         if (T.ch55m5 != null) sfx(T.ch55m5, 'ch55m5', 1);
         if (T.ch55m8 != null) sfx(T.ch55m8, 'ch55m8', 1);
         if (T.zv55m3 != null) sfx(T.zv55m3, 'zv55m3', 1);
+        if (T.b1 != null) sfx(T.b1 + 0.24, 'u55chstart', 0.8);
+        if (T.b2 != null) sfx(T.b2 + 0.24, 'u55chstut', 0.85);
+        if (T.b3 != null) sfx(T.b3 + 0.24, 'u55chcatchb', 0.85);
     }
     /* (M8) three blows, one side of her mirror shaking in its frame with each, the glass buzzing; the mark as her heel catches */
     { const sfx = api.sfx;
@@ -15644,6 +15698,9 @@
         if (T.zv55m4 != null) sfx(T.zv55m4, 'zv55m4', 1);
         if (T.zv55m2 != null) sfx(T.zv55m2, 'zv55m2', 1);
         if (T.ch55m4 != null) sfx(T.ch55m4, 'ch55m4', 1);
+        if (T.ch55m6 != null) sfx(T.ch55m6 + SECS.ch55m6 + 0.22, 'u55chhh', 0.38);
+        if (T.zv55m4 != null) sfx(T.zv55m4 + SECS.zv55m4 + 0.22, 'u55chhh', 0.38);
+        if (T.zv55m2 != null) sfx(T.zv55m2 - 0.95, 'u55zfeel', 0.36);
     }
     /* (M8) the blows settled into a rhythm, on the shake's own beats (c_yfilm.js picMirrorB: a beat every 1.43 s from 0.36 s
        after it begins), the banging's three voices in turn; the mirror's music rising under the familiar feeling into its high
@@ -15704,7 +15761,11 @@
         /* (what each picture shows is heard, far off: his door; the bell on the desk; the hook straining until it gives, the mirror sliding, the suitcase) */
         if (n === 1) { sfx(T.vis + 0.1, 'u55zbreath', 0.5); sfx(T.m1 + 0.02, 'u55door', 0.7); }
         if (n === 2) sfx(T.m1 + 0.05, 'u55deskbell', 0.22);
-        if (n === 3) { sfx(T.m1 - 1.91, 'u55creak', 0.8); sfx(T.m1 - 0.1, 'u55rattle', 0.55); sfx(T.m2 - 1.22, 'u55slide', 0.5); } }
+        if (n === 3) { sfx(T.m1 - 1.91, 'u55creak', 0.8); sfx(T.m1 - 0.1, 'u55rattle', 0.55); sfx(T.m2 - 1.22, 'u55slide', 0.5); }
+        if (n !== 1) {      // (R198: his breath as he comes back; in the first of them his own breath is heard all through already)
+        if (T.back != null) sfx(T.back + 0.06, 'u55zwake', 0.6);
+        }
+      }
       step(T.end, () => { if (K && K.chill) K.chill(0, { secs: 0 }); F.end(); });
     };
   }
