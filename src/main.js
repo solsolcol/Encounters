@@ -2968,7 +2968,9 @@ void main() {
   }
   if (glow > 0.0) {
     vec3 g = 0.5 * textureLod(map, uv, lod).rgb + 0.3 * textureLod(map, uv, lod + 1.0).rgb + 0.2 * textureLod(map, uv, lod + 2.0).rgb;
-    col += glow * max(g - knee, 0.0) / max(0.02, 1.0 - knee);
+    /* (24 Dec 2026, the finale's pictures: red blotches on a cream shirt under a warm lamp) each colour passes the knee by itself, so a place that only just reaches it passed
+       in red alone and was stained with it: what glows comes in softly over the first sixth past the knee; a lamp, a sign, a lit face are far past it and glow as they did */
+    col += glow * max(g - knee, 0.0) / max(0.02, 1.0 - knee) * smoothstep(0.0, 0.16, max(g.r, max(g.g, g.b)) - knee);
   }
   col = max(col - black, 0.0) / (1.0 - black);
   col = clamp(col, 0.0, 1.0);

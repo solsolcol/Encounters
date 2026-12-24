@@ -698,3 +698,5 @@ SINCE BUILD 170 (23 Dec 2026, R125's debug, docs/V33.0-E5C5-CODEREVIEW.md). LIST
   `//` comment** (src/chapters/e3/e3c1.js, the line ending "where the model's own cheek walls were cut sh.closePath();"). An
   extruded shape closes its own outline, so nothing drawn differs; an old chapter's finding, listed for Chad and left (v26.12).
   chaptertest's new check (no code swallowed by a comment) names it as a reminder on every run instead of failing.
+- **F (24 Dec 2026, found while playing the finale whole): the paper's rustle as a question opens is silent the first time in every chapter** (main.js startDecision plays `paper` before it asks for it to be unpacked). One line
+  in the engine; it touches every chapter, so it is listed and left (v19.2). The finale unpacks it ahead for itself since build 171.

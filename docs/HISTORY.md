@@ -11329,6 +11329,11 @@ What the baseline contains, by release:
   CHANGE THE ROOM. With it R166, THE FACE STANDARD (one command makes a new face, one check refuses a bad one, the night clerk's made by it), and the real light in the two bedrooms of the
   ninth floor. WHAT THE DAY TAUGHT: a sound ASKED FOR is not a sound HEARD, and a probe that begins by a Continue has not played the night: tools/probes/e5c5whole.mjs plays it whole, by
   real presses, and reads of every sound whether it could be heard.
+- **v33.0 build 171** (24 Dec 2026; built and checked, its send waiting on his go-ahead as this is written; it carries 170 and 169). THE WHOLE NIGHT PLAYED BY REAL TAPS AND READ PICTURE BY PICTURE. The ring at her fall, which I
+  had called done in 153 (R87), stood half off a phone's corner: her arm was under the picture for nearly the whole of its time on every screen, his eyes 80 cm from her. He stands further back, the lens holds her face and the
+  arm, the ring is on her elbow; her mouth is open as she shrieks (it had been shut: the film runs at a quarter of her voice's pace). A quick moment's mark and words whole on any page (engine). Red blotches on her shirt in warm
+  light were the film look's glow letting red alone over its knee (engine). Her face above the question on a short page too; the answers of a choice solid; the first crack without its faint square; two small sounds heard the
+  first time. Measured, then tried in the open lab, then stepped by the motion check, which refused my first two cuts of the camera's move.
 
 ## The sheet, version by version
 

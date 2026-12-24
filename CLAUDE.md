@@ -2284,6 +2284,9 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
    not loading on a phone without canvas roundRect (every new canvas call is guarded: Safari before 16, Samsung Internet before 18); a desktop stuck after "Step back". THE FACE STANDARD (R166:
    docs/FACE-STANDARD.md; the night clerk's face made by it, nobody excused). THE REAL LIGHT in the two ninth-floor bedrooms (b_world.js RLP, RLPLACE; masters/v33.0/light); the lobby, the corridors and
    1203 looked worse with it and keep theirs. The hundred-and-ninth seam, `introBeds` (an opening's own loops unpacked before it begins: R109's last lead).
+   Build 171 (24 Dec 2026; BUILT AND CHECKED, NOT LIVE YET, and it carries 170 and 169; snapshot /home/user/e55-s171e, chapter sha1 9f5f4d4cb446): the whole night played by real taps and read picture by picture: the ring at her
+   fall on her arm and in the picture on every screen (R87, called done in 153 and not so), her mouth open as she shrieks, a quick moment's mark and words whole on any page and the film look's glow without its red blotches (engine), her
+   face above the question on a short page, the answers of a choice solid.
    STILL OWED: his word on the opening's stutter (R109: his phone, or its ?diag), the bridge into Season 2 (whole, switched off, kept in masters/v33.0/bridge-s2 with its video: his yes) and Season 2's taps
    (docs/V34.0-SEASON2-PLAN.md §29).
   HIS ASKS OF THREE DAYS, EACH WITH ITS STATE: docs/V33.0-E5C5-ASKS.md and his

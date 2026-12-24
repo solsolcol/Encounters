@@ -4,7 +4,7 @@
 # Writes docs/V33.0-E5C5-ASKS.md, and the page he opens on his phone.
 import re, sys, json, html
 R = '/home/user/Encounters/'
-NOW = '170'
+NOW = '171'
 A = {
  10: [('The street built in code, no flat picture', 'live', '122 on; its buildings themselves: R156')],
  11: [('The shops\' insides sharp', 'live', 'redrawn at twice the size; too bright on the street, brought down with 168')],
@@ -80,7 +80,7 @@ A = {
  84: [('The "room 916" label gone', 'live', '152')],
  85: [('Wide shots, close-ups, both of them from a distance', 'live', 'every film (153)')],
  86: [('Real cinematography learned', 'live', 'studied, and used shot by shot (153)')],
- 87: [('The pillar through the taxi', 'live', '155: it was a street lamp post on the kerb, not the porch columns; the taxi drives clear of it'), ('The door through her body', 'live', '153'), ('Her body no longer snaps between poses', 'live', '168: the last three snaps gone in 168'), ('The fall slower, at one constant speed', 'live', '153'), ('Her shriek as she falls', 'live', '153'), ('The circle on her arm, not her face', 'live', '153'), ('Zoomed out a little', 'live', '153'), ('The moment refined further', 'live', 'her heel and the suitcase, the floor\'s view, the thud (153)')],
+ 87: [('The pillar through the taxi', 'live', '155: it was a street lamp post on the kerb, not the porch columns; the taxi drives clear of it'), ('The door through her body', 'live', '153'), ('Her body no longer snaps between poses', 'live', '168: the last three snaps gone in 168'), ('The fall slower, at one constant speed', 'live', '153'), ('Her shriek as she falls', 'live', '153'), ('The circle on her arm, not her face', 'now', 'I called this done in 153 and it was not: her arm hung under the picture, the circle in the corner of a phone. Mended in 171'), ('Zoomed out a little', 'now', '171: he stands further back, her face and arm both in the picture'), ('The moment refined further', 'live', 'her heel and the suitcase, the floor\'s view, the thud (153)')],
  88: [('The reflection stays when the mirror drops', 'live', '153')],
  89: [('Slow zooms, like on the mirror as it drops', 'live', '153'), ('Everything reviewed again by me', 'live', '153')],
  90: [('Spam tapping cannot win', 'live', '153'), ('Hits and misses, with timing accuracy', 'live', '153'), ('Seen on screen: PERFECT, GREAT, GOOD, TOO EARLY, MISSED', 'live', '153'), ('Screen shake', 'live', '153'), ('A sound for each hit and miss', 'live', '153')],
