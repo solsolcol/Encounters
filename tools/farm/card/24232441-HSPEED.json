@@ -1,0 +1,14 @@
+{
+ "id": "24232441-HSPEED",
+ "by": "H-SPEED",
+ "commit": "c8a114af3205665448321f66a679821dc991ce22",
+ "jobs": [
+  {
+   "name": "base only laid",
+   "run": "true",
+   "mins": 3,
+   "want": ""
+  }
+ ],
+ "patch": "24232441-HSPEED.patch"
+}
