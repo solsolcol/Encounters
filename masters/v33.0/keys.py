@@ -96,6 +96,10 @@ def main():
     hp = os.path.join(HERE, 'parts', 'a_head.js'); h = open(hp).read()
     h2 = between(h, H0, H1, wrap(have, '      '), 'the head part')
     print('%d keys in assets/; %d of the table not there yet: %s' % (len(have), len(missing), ' '.join(missing) or 'none'))
+    # (24 Dec 2026: three files written into build.py by hand, without a row in props/keys.json, were dropped by a run of this tool with not a word, and a build went to its checks without the corridors' and the lobby's light) NOTHING IS DROPPED IN SILENCE
+    import re as _re
+    keysin = lambda t: set(_re.findall(r"^    '([a-z0-9]+)':\s+\('assets/", t, _re.M)); lost = sorted(keysin(b) - keysin(b2)); lost = [k for k in lost if ('--drop=' + k) not in sys.argv]
+    if lost: print('REFUSED: these are in build.py and would vanish from it: ' + ', '.join(lost) + '. Give each its row in masters/v33.0/props/keys.json (or --drop=<key> if it really goes)'); sys.exit(1)
     if '--write' in sys.argv:
         if b2 != b: open(bp, 'w').write(b2)
         if h2 != h: open(hp, 'w').write(h2)

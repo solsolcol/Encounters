@@ -76,3 +76,7 @@ $M anim p55cheryl phone 312               # Phone_Conversation (B, through the w
 # its neutral where the edge for an arm that low is 14 to 18 (said to him). It went into her file:
 #   node tools/borrowclips.mjs <her file before the fall: git show f3eaac3e^:assets/p55cheryl.glb> $SRC/take-p55cheryl2-falls2.glb \
 #        assets/p55cheryl.glb "Shot_and_Slow_Fall_Backward" auto     # hips x1 (one unit); 25 channels, no bone absent
+# 24 Dec 2026 (R207, her limp): four walks more on her second rig, 12 credits, kept here as a record and not to be run again:
+#   $M anim p55cheryl2 walks4 1,106,115,566   # Walking_Woman, Confident_Walk, Quick_Walk (taken: calm.sh), walking_2
+# Two of the four, Walking_Woman and Quick_Walk, had been bought already on 18 Dec (the first line above: take-p55cheryl-walk.glb): 6 credits that need not have been spent. Read what
+# masters/v33.0/src/people holds, and docs/ANIMATION-LIBRARY.md's last table, before a take is bought.

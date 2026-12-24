@@ -9,7 +9,10 @@ another body by `node tools/retarget.mjs <take file> <target file> <out> <take> 
 the hips scaled by the two rigs' measured hip heights), measured and photographed like any take; a new one is
 generated only where nothing here fits. Run the tool again whenever a person or a take is added.
 
-112 rigged files, 586 takes. Rig families: meshy 46, mixamo 64, other 2.
+**EVERY WALK PASSES `node tools/gaitsym.mjs <file> <take>` BEFORE IT IS CAST** (R207, 24 Dec 2026: "I dont know why cheryl walks as though she has a limp"): its left step against its right,
+the knees as the feet land, the push, the time each foot is down. A left step unlike the right one is a limp, and no still picture shows it.
+
+112 rigged files, 589 takes. Rig families: meshy 46, mixamo 64, other 2.
 
 ## Seated, kneeling, lying (107)
 
@@ -123,7 +126,7 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 | Walk_to_Sit | owner | mixamo | 8.33 | e3c3 e3c4 e3c5 e4c1 |  |
 | wsit | p4amma | mixamo | 7.97 | e4c4 | A wheelchair sit: hands in the lap, the back reclined 27 cm behind the hips (needs a seat back that takes it). |
 
-## Standing and resting (83)
+## Standing and resting (84)
 
 | take | body (file) | rig | secs | chapters | judged |
 |---|---|---|---|---|---|
@@ -146,12 +149,12 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 | Idle_3 | e4dancera | mixamo | 9.97 | e4c3 |  |
 | Idle_3 | e4dancerb | mixamo | 9.97 | e4c3 |  |
 | Idle_3 | e4deva | mixamo | 9.97 | e4c3 e5c2 |  |
-| Idle_3 | e4devb | meshy | 9.97 | e4c3 e5c2 e5c5 |  |
+| Idle_3 | e4devb | meshy | 9.97 | e4c3 e5c2 |  |
 | Idle_3 | e4devc | mixamo | 9.97 | e4c3 e5c2 |  |
-| Idle_3 | e4devd | mixamo | 9.97 | e4c3 e5c2 e5c5 |  |
-| Idle_3 | e4deve | mixamo | 9.97 | e4c3 e5c2 e5c5 |  |
+| Idle_3 | e4devd | mixamo | 9.97 | e4c3 e5c2 |  |
+| Idle_3 | e4deve | mixamo | 9.97 | e4c3 e5c2 |  |
 | Idle_3 | e4devf | mixamo | 9.97 | e4c3 e5c2 |  |
-| Idle_3 | e4devg | mixamo | 9.97 | e4c3 e5c2 e5c5 |  |
+| Idle_3 | e4devg | mixamo | 9.97 | e4c3 e5c2 |  |
 | Idle_3 | e4devh | mixamo | 9.97 | e4c3 e5c2 |  |
 | Idle_3 | e4girl | mixamo | 9.97 | e4c3 |  |
 | Idle_3 | e4hermita | mixamo | 9.97 | e4c3 |  |
@@ -175,8 +178,8 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 | Idle_3 | p54rose | meshy, no fingers | 9.97 | e5c4 |  |
 | Idle_3 | p55cheryl | meshy, no fingers | 9.97 | e5c5 |  |
 | Idle_3 | p55clerk | mixamo | 9.97 | e5c5 |  |
-| Idle_3 | p55walkc | mixamo | 9.97 | e5c5 |  |
-| Idle_3 | p55walkf | mixamo | 9.97 | e5c5 |  |
+| Idle_3 | p55walkc | mixamo | 9.97 | - |  |
+| Idle_3 | p55walkf | mixamo | 9.97 | - |  |
 | Idle_3 | p55zav | mixamo | 9.97 | e5c5 |  |
 | Idle_3 | p5collector | meshy, no fingers | 9.97 | e4c5 |  |
 | Idle_3 | p5jun | mixamo | 9.97 | e4c5 e5c2 |  |
@@ -197,6 +200,7 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 | Idle_9 | staffman | mixamo | 2.07 | e3c3 e3c4 e4c1 e4c2 |  |
 | Idle_9 | towkay | meshy, no fingers | 2.07 | e3c4 |  |
 | Idle_9 | yinkeeper | mixamo | 2.07 | e3c4 |  |
+| Idle_Calm | p55cheryl | meshy, no fingers | 9.97 | e5c5 |  |
 | Idle_Turn_Right | e4stall | mixamo | 1.10 | e4c1 e4c2 |  |
 | Long_Breathe_and_Look_Around | p54jason | meshy, no fingers | 11.27 | e5c4 |  |
 | Long_Breathe_and_Look_Around | p55zav | mixamo | 11.27 | e5c5 |  |
@@ -211,15 +215,16 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 | restpose | encik2 | mixamo | 0.08 | e2c1 e2c2 e2c5 |  |
 | stand | e4dog | other | 12.00 | e4c1 e5c3 |  |
 
-## Walking and running (105)
+## Walking and running (106)
 
 | take | body (file) | rig | secs | chapters | judged |
 |---|---|---|---|---|---|
 | Carry_Heavy_Object_Walk_inplace | e4noi | mixamo | 6.50 | e4c1 |  |
-| Casual_Walk | p55cheryl | meshy, no fingers | 4.17 | e5c5 | Meshy's own, on her rig (R93, R108). An unhurried woman's walk of three strides, no two alike; 0.69 m/s on the ground. NOT a loop as it comes: loop 1.067 to 3.833 s with a 0.3 s join, else her feet jump at the wrap. Her natural walk in every film of the finale. |
+| Casual_Walk | p55cheryl | meshy, no fingers | 4.17 | e5c5 | IT LIMPS: never cast again (R207, 24 Dec 2026: "I dont know why cheryl walks as though she has a limp"). Its left foot lands with the knee straight (3 to 9 degrees), its right with the knee bent (18 to 21), the right pushes off 3 cm shorter and stands 4 % less, stride after stride (tools/gaitsym.mjs). A stroll of 0.69 m/s, 87 steps a minute; not a loop as it comes. Her walk in the finale from build 152 to 178. |
 | Female_Walk_Pick_Put_In_Pocket | young | mixamo, no fingers | 9.58 | ch1 |  |
 | March | p54gsoldier | meshy, no fingers | 3.97 | e5c4 |  |
 | March | p54gsoldierfar | meshy, no fingers | 3.97 | e5c4 |  |
+| Quick_Walk | p55cheryl | meshy, no fingers | 3.00 | e5c5 | HER WALK from build 179 (R207), for an easy pace (1.15 m/s; 1.0 with her case) and for a hurry (1.75). Meshy's action 115 on her own rig. Even: knees 6 and 10 degrees as the feet land, both steps 29 cm, push 34.5 and 36.8, foot down 48 and 46 % of the time, feet 1.5 cm from the middle line; 1.41 m/s and 120 steps a minute as made; an exact loop (one 1.0 s stride three times over, the seam 0.0 cm). Its wrists held as in Idle_Calm (people/calm.sh). |
 | Run_02 | e4girl | mixamo | 0.70 | e4c3 |  |
 | Run_02 | p53desmond | meshy, no fingers | 0.70 | e5c3 |  |
 | Run_02 | p54desmond | meshy, no fingers | 0.70 | e5c4 |  |
@@ -303,10 +308,10 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 | Walking | p54ravi | mixamo | 1.03 | e5c4 |  |
 | Walking | p54rose | meshy, no fingers | 1.07 | e5c4 |  |
 | Walking | p54ryan | meshy, no fingers | 1.07 | e5c4 |  |
-| Walking | p55cheryl | meshy, no fingers | 1.07 | e5c5 | The library walk on her rig: 1.35 m/s, loop 0.033 to 1.067 s. Read as robotic at a slow pace (R93): used only for her brisk walk; never slowed under about 1.1 m/s. |
-| Walking | p55walkc | mixamo | 1.03 | e5c5 |  |
-| Walking | p55walkf | mixamo | 1.07 | e5c5 |  |
-| Walking | p55zav | mixamo | 1.03 | e5c5 | 1.39 m/s on the ground; started and stopped by easing (build 156: a held first frame showed as a hitch). |
+| Walking | p55cheryl | meshy, no fingers | 1.07 | e5c5 | The library walk on her rig: 1.35 m/s, loop 0.033 to 1.067 s, knees 12 and 9 degrees as the feet land, the left step 10 % longer. Read as robotic (R93). In no film since build 179: Quick_Walk does both her paces. |
+| Walking | p55walkc | mixamo | 1.03 | - |  |
+| Walking | p55walkf | mixamo | 1.07 | - |  |
+| Walking | p55zav | mixamo | 1.03 | e5c5 | 1.39 m/s on the ground; started and stopped by easing (build 156: a held first frame showed as a hitch). Left against right (tools/gaitsym.mjs): knees 12 and 9 degrees as the feet land, the left step 12 % longer (39.0 against 34.7 cm), the rest within 7 %. |
 | Walking | p5collector | meshy, no fingers | 1.03 | e4c5 |  |
 | Walking | p5jun | mixamo | 1.03 | e4c5 e5c2 |  |
 | Walking | p5koh | mixamo | 1.03 | e4c5 e5c2 |  |
@@ -319,9 +324,9 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 | Walking | staffman | mixamo | 1.03 | e3c3 e3c4 e4c1 e4c2 |  |
 | Walking | yinkeeper | mixamo | 1.03 | e3c4 |  |
 | Walking | young | mixamo, no fingers | 1.08 | ch1 |  |
-| Walking_Woman | e4noi | mixamo | 0.97 | e4c1 |  |
+| Walking_Woman | e4noi | mixamo | 0.97 | e4c1 | Meshy's action 1. Both knees stay bent as the feet land (22 and 24 degrees) and it swings a hand to the waist (v25.5); the two sides 5 to 10 % apart. Measured on Cheryl on 24 Dec 2026 and not taken. |
 
-## Talking, listening, gestures (86)
+## Talking, listening, gestures (87)
 
 | take | body (file) | rig | secs | chapters | judged |
 |---|---|---|---|---|---|
@@ -365,6 +370,7 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 | Stand_Talking_Angry | lersichin | mixamo | 20.80 | e4c2 |  |
 | Stand_Talking_Angry | medium | mixamo | 20.80 | e3c3 |  |
 | Stand_Talking_Angry | owner | mixamo | 20.80 | e3c3 e3c4 e3c5 e4c1 |  |
+| Talk_Calm | p55cheryl | meshy, no fingers | 9.33 | e5c5 |  |
 | Talk_Passionately | granny | meshy, no fingers | 10.30 | ch3 e3c4 |  |
 | Talk_Passionately | lersichin | mixamo | 10.27 | e4c2 |  |
 | Talk_Passionately | medium | mixamo | 10.27 | e3c3 |  |
@@ -487,7 +493,7 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 | Armature|clip0|baselayer | p5praiheavy | meshy, no fingers | 0.03 | e4c5 |  |
 | Armature|clip0|baselayer | p5praihide | meshy, no fingers | 0.03 | e4c5 |  |
 | armsopen | e4devc | mixamo | 8.97 | e4c3 e5c2 |  |
-| armsopen | p55walkc | mixamo | 8.97 | e5c5 |  |
+| armsopen | p55walkc | mixamo | 8.97 | - |  |
 | aturn | p4appa | mixamo | 4.97 | e4c4 |  |
 | Charged_Spell_Cast | p54gpontianak | meshy, no fingers | 2.67 | e5c4 |  |
 | Charged_Spell_Cast | p5pho | mixamo | 2.67 | e4c5 e5c1 |  |
@@ -557,7 +563,7 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 | mixamo.com | sitclap | mixamo | 4.50 | ch3 e3c1 e3c3 e4c1 |  |
 | mixamo.com | staffman | mixamo | 3.00 | e3c3 e3c4 e4c1 e4c2 |  |
 | mixamo.com | standman | mixamo | 3.00 | ch3 e3c1 |  |
-| offer | e4devg | mixamo | 6.97 | e4c3 e5c2 e5c5 |  |
+| offer | e4devg | mixamo | 6.97 | e4c3 e5c2 |  |
 | offer | p55clerk | mixamo | 6.97 | e5c5 |  |
 | oturn | p4oppress | mixamo | 4.97 | e4c4 |  |
 | palmover | e4hermita | mixamo | 5.97 | e4c3 |  |
@@ -574,17 +580,17 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 | pray | cg_woman2hd | meshy, no fingers | 2.83 | e3c2 e3c3 |  |
 | prostrate | e4bench | mixamo | 6.97 | e4c3 |  |
 | prostrate | e4deva | mixamo | 6.97 | e4c3 e5c2 |  |
-| prostrate | e4devb | meshy | 6.97 | e4c3 e5c2 e5c5 |  |
+| prostrate | e4devb | meshy | 6.97 | e4c3 e5c2 |  |
 | prostrate | e4devc | mixamo | 6.97 | e4c3 e5c2 |  |
-| prostrate | e4devd | mixamo | 6.97 | e4c3 e5c2 e5c5 |  |
-| prostrate | e4deve | mixamo | 6.97 | e4c3 e5c2 e5c5 |  |
+| prostrate | e4devd | mixamo | 6.97 | e4c3 e5c2 |  |
+| prostrate | e4deve | mixamo | 6.97 | e4c3 e5c2 |  |
 | prostrate | e4devf | mixamo | 6.97 | e4c3 e5c2 |  |
-| prostrate | e4devg | mixamo | 6.97 | e4c3 e5c2 e5c5 |  |
+| prostrate | e4devg | mixamo | 6.97 | e4c3 e5c2 |  |
 | prostrate | e4devh | mixamo | 6.97 | e4c3 e5c2 |  |
 | prostrate | e4ton | mixamo | 6.97 | e4c3 e4c5 |  |
 | prostrate | p55clerk | mixamo | 6.97 | e5c5 |  |
-| prostrate | p55walkc | mixamo | 6.97 | e5c5 |  |
-| prostrate | p55walkf | mixamo | 6.97 | e5c5 |  |
+| prostrate | p55walkc | mixamo | 6.97 | - |  |
+| prostrate | p55walkf | mixamo | 6.97 | - |  |
 | Reload | rifle | other | 3.33 | e2c4 e2c5 |  |
 | Rifle_Charge_inplace | fbonosling | mixamo | 0.58 | - |  |
 | Rifle_Charge_inplace | fbosling | mixamo | 0.58 | e2c1 e2c2 e2c3 e2c4 |  |
@@ -598,17 +604,17 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 | scream | p54mala | mixamo | 3.97 | e5c4 |  |
 | seiza | e4bench | mixamo | 7.97 | e4c3 |  |
 | seiza | e4deva | mixamo | 7.97 | e4c3 e5c2 |  |
-| seiza | e4devb | meshy | 7.97 | e4c3 e5c2 e5c5 |  |
+| seiza | e4devb | meshy | 7.97 | e4c3 e5c2 |  |
 | seiza | e4devc | mixamo | 7.97 | e4c3 e5c2 |  |
-| seiza | e4devd | mixamo | 7.97 | e4c3 e5c2 e5c5 |  |
-| seiza | e4deve | mixamo | 7.97 | e4c3 e5c2 e5c5 |  |
+| seiza | e4devd | mixamo | 7.97 | e4c3 e5c2 |  |
+| seiza | e4deve | mixamo | 7.97 | e4c3 e5c2 |  |
 | seiza | e4devf | mixamo | 7.97 | e4c3 e5c2 |  |
-| seiza | e4devg | mixamo | 7.97 | e4c3 e5c2 e5c5 |  |
+| seiza | e4devg | mixamo | 7.97 | e4c3 e5c2 |  |
 | seiza | e4devh | mixamo | 7.97 | e4c3 e5c2 |  |
 | seiza | e4ton | mixamo | 7.97 | e4c3 e4c5 |  |
 | seiza | p55clerk | mixamo | 7.97 | e5c5 |  |
-| seiza | p55walkc | mixamo | 7.97 | e5c5 |  |
-| seiza | p55walkf | mixamo | 7.97 | e5c5 |  |
+| seiza | p55walkc | mixamo | 7.97 | - |  |
+| seiza | p55walkf | mixamo | 7.97 | - |  |
 | Shoot | rifle | other | 3.57 | e2c4 e2c5 |  |
 | Step_Back | p55cheryl | meshy, no fingers | 0.87 | e5c5 |  |
 | Step_Back | p55zav | mixamo | 0.87 | e5c5 |  |
@@ -616,7 +622,7 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 | struggle | p4ravi | mixamo | 5.97 | e4c4 e5c2 |  |
 | struggle | p54ravi | mixamo | 5.97 | e5c4 |  |
 | sway | e4deva | mixamo | 9.97 | e4c3 e5c2 |  |
-| sway | e4devg | mixamo | 9.97 | e4c3 e5c2 e5c5 |  |
+| sway | e4devg | mixamo | 9.97 | e4c3 e5c2 |  |
 | sway | p55clerk | mixamo | 9.97 | e5c5 |  |
 | Taken | p52darren | meshy, no fingers | 9.97 | e5c2 e5c4 |  |
 | Taken2 | p52darren | meshy, no fingers | 9.97 | e5c2 e5c4 |  |
@@ -626,4 +632,14 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 | wturn | p4amma | mixamo | 3.97 | e4c4 |  |
 | Zombie_Scream | p54gpontianak | meshy, no fingers | 2.80 | e5c4 |  |
 | Zombie_Scream | p54gredlady | meshy, no fingers | 2.80 | e5c4 |  |
+
+## Bought, measured and not taken (3)
+
+No shipped file wears these; their files are in the masters. Read before buying a take again.
+
+| take | what it was measured to do |
+|---|---|
+| Walking_Woman (Meshy 1), 0.97 s | on Cheryl: steps 30.4 and 32.3 cm, push 33.3 and 36.3, knees 22 and 24 degrees as the feet land: a soft-kneed walk. In masters/v33.0/src/people/take-p55cheryl-walk.glb and take-p55cheryl2-walks4.glb |
+| Confident_Walk (Meshy 106), 5.73 s | on Cheryl: the left knee 2, 2, 2, 10 degrees as the foot lands, the right 7, 12, 18, 17; the left ankle lifted 15 cm, the right 12 (22 % apart); the head 5.5 cm to each side: uneven too. In take-p55cheryl2-walks4.glb |
+| walking_2 (Meshy 566), 1.17 s | on Cheryl: steps 28.0 and 25.3 cm (10 % apart), the left knee 21 degrees as the foot lands, the head 5 cm to each side. In take-p55cheryl2-walks4.glb |
 

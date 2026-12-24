@@ -1,8 +1,8 @@
 {
  "chapter": "e5c5",
- "asset": "e5c5.fbffdec41e.js",
- "sha1": "95167ec1ef7b8bc62aff1eafe630a719920d4ae2",
- "at": "2026-12-24T16:25:03.378Z",
+ "asset": "e5c5.4d76296b5d.js",
+ "sha1": "35f38230faff85b3baf23fe2f1bb1fcad9893fd5",
+ "at": "2026-12-24T16:31:25.518Z",
  "films": {
   "open": {
    "secs": 113.6,
@@ -11,62 +11,62 @@
     {
      "state": "NEW",
      "kind": "face",
-     "who": "cheryl",
-     "t0": 18.13,
-     "t1": 18.3,
-     "n": 6,
-     "worst": 31,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
-    },
-    {
-     "state": "NEW",
-     "kind": "face",
-     "who": "cheryl",
-     "t0": 19.83,
-     "t1": 22.87,
-     "n": 92,
-     "worst": 37,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
-    },
-    {
-     "state": "NEW",
-     "kind": "face",
      "who": "zavier",
-     "t0": 49.23,
-     "t1": 49.6,
-     "n": 5,
-     "worst": 2.31,
-     "note": "of its whole way a second: mouthFrown thrown, not eased"
-    },
-    {
-     "state": "NEW",
-     "kind": "face",
-     "who": "cheryl",
-     "t0": 58.37,
-     "t1": 58.47,
-     "n": 4,
-     "worst": 1.58,
-     "note": "of its whole way a second: browDown thrown, not eased"
-    },
-    {
-     "state": "NEW",
-     "kind": "face",
-     "who": "zavier",
-     "t0": 91.73,
-     "t1": 91.73,
+     "t0": 49.57,
+     "t1": 49.57,
      "n": 1,
-     "worst": 1.55,
+     "worst": 2.34,
      "note": "of its whole way a second: mouthFrown thrown, not eased"
     },
     {
      "state": "NEW",
-     "kind": "face",
-     "who": "zavier",
-     "t0": 94.33,
-     "t1": 94.37,
-     "n": 2,
-     "worst": 31,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
+     "kind": "apart",
+     "who": "the two of them",
+     "t0": 72.23,
+     "t1": 73.97,
+     "n": 53,
+     "worst": 1.38,
+     "note": "both walking"
+    },
+    {
+     "state": "NEW",
+     "kind": "pace",
+     "who": "cheryl",
+     "t0": 42.17,
+     "t1": 42.63,
+     "n": 8,
+     "worst": 1,
+     "note": "m/s, faster than their own walk"
+    },
+    {
+     "state": "NEW",
+     "kind": "pace",
+     "who": "cheryl",
+     "t0": 44.73,
+     "t1": 47.23,
+     "n": 44,
+     "worst": 1,
+     "note": "m/s, faster than their own walk"
+    },
+    {
+     "state": "NEW",
+     "kind": "pace",
+     "who": "cheryl",
+     "t0": 74.4,
+     "t1": 74.87,
+     "n": 4,
+     "worst": 1,
+     "note": "m/s, faster than their own walk"
+    },
+    {
+     "state": "NEW",
+     "kind": "pace",
+     "who": "cheryl",
+     "t0": 83.13,
+     "t1": 83.83,
+     "n": 21,
+     "worst": 1,
+     "note": "m/s, faster than their own walk"
     }
    ]
   },
@@ -77,32 +77,12 @@
     {
      "state": "NEW",
      "kind": "face",
-     "who": "cheryl",
-     "t0": 10.93,
-     "t1": 15.37,
-     "n": 134,
-     "worst": 35,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
-    },
-    {
-     "state": "NEW",
-     "kind": "face",
      "who": "zavier",
      "t0": 20.53,
      "t1": 20.53,
      "n": 1,
      "worst": 11.75,
      "note": "degrees: the eyes there and back"
-    },
-    {
-     "state": "NEW",
-     "kind": "face",
-     "who": "cheryl",
-     "t0": 29.07,
-     "t1": 32.33,
-     "n": 99,
-     "worst": 36,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
     }
    ]
   },
@@ -113,42 +93,12 @@
     {
      "state": "NEW",
      "kind": "face",
-     "who": "cheryl",
-     "t0": 21.2,
-     "t1": 21.2,
-     "n": 1,
-     "worst": 31,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
-    },
-    {
-     "state": "NEW",
-     "kind": "face",
-     "who": "cheryl",
-     "t0": 21.83,
-     "t1": 22.57,
-     "n": 21,
-     "worst": 32,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
-    },
-    {
-     "state": "NEW",
-     "kind": "face",
      "who": "zavier",
      "t0": 28.23,
      "t1": 28.23,
      "n": 1,
      "worst": 12.07,
      "note": "degrees: the eyes there and back"
-    },
-    {
-     "state": "NEW",
-     "kind": "face",
-     "who": "cheryl",
-     "t0": 36.77,
-     "t1": 40.03,
-     "n": 99,
-     "worst": 37,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
     }
    ]
   },
@@ -158,23 +108,43 @@
    "faults": [
     {
      "state": "NEW",
-     "kind": "face",
+     "kind": "buzz",
      "who": "cheryl",
-     "t0": 11.53,
-     "t1": 11.57,
-     "n": 2,
-     "worst": 1.64,
-     "note": "of its whole way a second: browOuterUp thrown, not eased"
+     "t0": 20.37,
+     "t1": 20.63,
+     "n": 9,
+     "worst": 13.95,
+     "note": "handL"
     },
     {
      "state": "NEW",
-     "kind": "face",
+     "kind": "pace",
      "who": "cheryl",
-     "t0": 12,
-     "t1": 16.6,
-     "n": 127,
-     "worst": 34,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
+     "t0": 17.7,
+     "t1": 19.1,
+     "n": 43,
+     "worst": 1.15,
+     "note": "m/s, faster than their own walk"
+    },
+    {
+     "state": "NEW",
+     "kind": "pace",
+     "who": "cheryl",
+     "t0": 20.13,
+     "t1": 23.17,
+     "n": 92,
+     "worst": 1.15,
+     "note": "m/s, faster than their own walk"
+    },
+    {
+     "state": "NEW",
+     "kind": "pace",
+     "who": "cheryl",
+     "t0": 23.93,
+     "t1": 24.37,
+     "n": 14,
+     "worst": 1.07,
+     "note": "m/s, faster than their own walk"
     }
    ]
   },
@@ -186,11 +156,11 @@
      "state": "NEW",
      "kind": "face",
      "who": "cheryl",
-     "t0": 11.23,
-     "t1": 11.33,
-     "n": 4,
-     "worst": 2.32,
-     "note": "of its whole way a second: browOuterUp thrown, not eased"
+     "t0": 11.27,
+     "t1": 11.3,
+     "n": 2,
+     "worst": 2.14,
+     "note": "of its whole way a second: browInnerUp thrown, not eased"
     },
     {
      "state": "NEW",
@@ -199,8 +169,48 @@
      "t0": 11.27,
      "t1": 11.3,
      "n": 2,
-     "worst": 2.06,
-     "note": "of its whole way a second: browInnerUp thrown, not eased"
+     "worst": 2.32,
+     "note": "of its whole way a second: browOuterUp thrown, not eased"
+    },
+    {
+     "state": "NEW",
+     "kind": "buzz",
+     "who": "cheryl",
+     "t0": 20.1,
+     "t1": 20.37,
+     "n": 9,
+     "worst": 13.93,
+     "note": "handL"
+    },
+    {
+     "state": "NEW",
+     "kind": "pace",
+     "who": "cheryl",
+     "t0": 17.43,
+     "t1": 18.83,
+     "n": 43,
+     "worst": 1.15,
+     "note": "m/s, faster than their own walk"
+    },
+    {
+     "state": "NEW",
+     "kind": "pace",
+     "who": "cheryl",
+     "t0": 19.87,
+     "t1": 22.9,
+     "n": 92,
+     "worst": 1.15,
+     "note": "m/s, faster than their own walk"
+    },
+    {
+     "state": "NEW",
+     "kind": "pace",
+     "who": "cheryl",
+     "t0": 23.67,
+     "t1": 24.1,
+     "n": 14,
+     "worst": 1.07,
+     "note": "m/s, faster than their own walk"
     }
    ]
   },
@@ -223,36 +233,6 @@
    "secs": 36.4,
    "frames": 1144,
    "faults": [
-    {
-     "state": "NEW",
-     "kind": "face",
-     "who": "cheryl",
-     "t0": 25.53,
-     "t1": 26.63,
-     "n": 34,
-     "worst": 33,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
-    },
-    {
-     "state": "NEW",
-     "kind": "face",
-     "who": "zavier",
-     "t0": 31.13,
-     "t1": 31.43,
-     "n": 4,
-     "worst": 2.07,
-     "note": "of its whole way a second: mouthFrown thrown, not eased"
-    },
-    {
-     "state": "NEW",
-     "kind": "face",
-     "who": "zavier",
-     "t0": 32.9,
-     "t1": 33.1,
-     "n": 4,
-     "worst": 1.87,
-     "note": "of its whole way a second: mouthFrown thrown, not eased"
-    },
     {
      "state": "meant",
      "kind": "snap",
@@ -279,36 +259,6 @@
    "secs": 36.4,
    "frames": 1144,
    "faults": [
-    {
-     "state": "NEW",
-     "kind": "face",
-     "who": "cheryl",
-     "t0": 25.53,
-     "t1": 26.63,
-     "n": 34,
-     "worst": 33,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
-    },
-    {
-     "state": "NEW",
-     "kind": "face",
-     "who": "zavier",
-     "t0": 31.13,
-     "t1": 31.43,
-     "n": 4,
-     "worst": 2.07,
-     "note": "of its whole way a second: mouthFrown thrown, not eased"
-    },
-    {
-     "state": "NEW",
-     "kind": "face",
-     "who": "zavier",
-     "t0": 32.9,
-     "t1": 33.1,
-     "n": 4,
-     "worst": 1.87,
-     "note": "of its whole way a second: mouthFrown thrown, not eased"
-    },
     {
      "state": "meant",
      "kind": "snap",
@@ -339,28 +289,7 @@
   "mirrorBx": {
    "secs": 32.1,
    "frames": 962,
-   "faults": [
-    {
-     "state": "NEW",
-     "kind": "face",
-     "who": "cheryl",
-     "t0": 4.33,
-     "t1": 4.33,
-     "n": 1,
-     "worst": 1.68,
-     "note": "of its whole way a second: mouthFrown thrown, not eased"
-    },
-    {
-     "state": "NEW",
-     "kind": "face",
-     "who": "zavier",
-     "t0": 6.67,
-     "t1": 6.73,
-     "n": 3,
-     "worst": 1.69,
-     "note": "of its whole way a second: mouthFrown thrown, not eased"
-    }
-   ]
+   "faults": []
   },
   "bridge": {
    "secs": 58.5,
@@ -378,73 +307,53 @@
    "faults": [
     {
      "state": "NEW",
-     "kind": "face",
-     "who": "zavier",
-     "t0": 10.17,
-     "t1": 11.37,
-     "n": 37,
-     "worst": 32,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
+     "kind": "apart",
+     "who": "the two of them",
+     "t0": 184.63,
+     "t1": 186.97,
+     "n": 71,
+     "worst": 1.36,
+     "note": "both walking"
     },
     {
      "state": "NEW",
-     "kind": "face",
-     "who": "zavier",
-     "t0": 11.97,
-     "t1": 12.4,
-     "n": 14,
-     "worst": 32,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
-    },
-    {
-     "state": "NEW",
-     "kind": "face",
+     "kind": "pace",
      "who": "cheryl",
-     "t0": 148.87,
-     "t1": 149.1,
-     "n": 3,
-     "worst": 1.83,
-     "note": "of its whole way a second: mouthFrown thrown, not eased"
+     "t0": 19.6,
+     "t1": 20.4,
+     "n": 25,
+     "worst": 1.15,
+     "note": "m/s, faster than their own walk"
     },
     {
      "state": "NEW",
-     "kind": "face",
+     "kind": "pace",
      "who": "cheryl",
-     "t0": 151.47,
-     "t1": 151.87,
-     "n": 12,
-     "worst": 32,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
+     "t0": 21.43,
+     "t1": 24.13,
+     "n": 82,
+     "worst": 1.15,
+     "note": "m/s, faster than their own walk"
     },
     {
      "state": "NEW",
-     "kind": "face",
-     "who": "zavier",
-     "t0": 161.13,
-     "t1": 165.83,
-     "n": 138,
-     "worst": 38,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
+     "kind": "pace",
+     "who": "cheryl",
+     "t0": 185.57,
+     "t1": 186.37,
+     "n": 16,
+     "worst": 1,
+     "note": "m/s, faster than their own walk"
     },
     {
      "state": "NEW",
-     "kind": "face",
-     "who": "zavier",
-     "t0": 166.37,
-     "t1": 167.63,
-     "n": 39,
-     "worst": 32,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
-    },
-    {
-     "state": "NEW",
-     "kind": "face",
-     "who": "zavier",
-     "t0": 170.9,
-     "t1": 170.93,
-     "n": 2,
-     "worst": 31,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
+     "kind": "pace",
+     "who": "cheryl",
+     "t0": 188.4,
+     "t1": 189.57,
+     "n": 24,
+     "worst": 1,
+     "note": "m/s, faster than their own walk"
     }
    ]
   },
@@ -454,93 +363,53 @@
    "faults": [
     {
      "state": "NEW",
-     "kind": "face",
-     "who": "zavier",
-     "t0": 10.17,
-     "t1": 11.37,
-     "n": 37,
-     "worst": 32,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
+     "kind": "apart",
+     "who": "the two of them",
+     "t0": 188.37,
+     "t1": 190.73,
+     "n": 72,
+     "worst": 1.36,
+     "note": "both walking"
     },
     {
      "state": "NEW",
-     "kind": "face",
-     "who": "zavier",
-     "t0": 11.97,
-     "t1": 12.4,
-     "n": 14,
-     "worst": 32,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
-    },
-    {
-     "state": "NEW",
-     "kind": "face",
+     "kind": "pace",
      "who": "cheryl",
-     "t0": 148.87,
-     "t1": 149.1,
-     "n": 3,
-     "worst": 1.83,
-     "note": "of its whole way a second: mouthFrown thrown, not eased"
+     "t0": 19.6,
+     "t1": 20.4,
+     "n": 25,
+     "worst": 1.15,
+     "note": "m/s, faster than their own walk"
     },
     {
      "state": "NEW",
-     "kind": "face",
+     "kind": "pace",
      "who": "cheryl",
-     "t0": 151.47,
-     "t1": 151.87,
-     "n": 12,
-     "worst": 32,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
+     "t0": 21.43,
+     "t1": 24.13,
+     "n": 82,
+     "worst": 1.15,
+     "note": "m/s, faster than their own walk"
     },
     {
      "state": "NEW",
-     "kind": "face",
-     "who": "zavier",
-     "t0": 161.13,
-     "t1": 165.83,
-     "n": 138,
-     "worst": 38,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
+     "kind": "pace",
+     "who": "cheryl",
+     "t0": 189.2,
+     "t1": 190.07,
+     "n": 21,
+     "worst": 1,
+     "note": "m/s, faster than their own walk"
     },
     {
      "state": "NEW",
-     "kind": "face",
-     "who": "zavier",
-     "t0": 166.37,
-     "t1": 167.63,
-     "n": 39,
-     "worst": 32,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
-    },
-    {
-     "state": "NEW",
-     "kind": "face",
-     "who": "zavier",
-     "t0": 170.9,
-     "t1": 170.93,
-     "n": 2,
-     "worst": 31,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
-    },
-    {
-     "state": "NEW",
-     "kind": "face",
-     "who": "zavier",
-     "t0": 193.13,
-     "t1": 193.13,
-     "n": 1,
-     "worst": 31,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
-    },
-    {
-     "state": "NEW",
-     "kind": "face",
-     "who": "zavier",
-     "t0": 194.57,
-     "t1": 195.5,
-     "n": 29,
-     "worst": 32,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
+     "kind": "pace",
+     "who": "cheryl",
+     "t0": 192.13,
+     "t1": 193.33,
+     "n": 25,
+     "worst": 1,
+     "note": "m/s, faster than their own walk"
     }
    ]
   },
@@ -550,291 +419,218 @@
    "faults": [
     {
      "state": "NEW",
-     "kind": "face",
-     "who": "zavier",
-     "t0": 10.43,
-     "t1": 13.83,
-     "n": 85,
-     "worst": 33,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
+     "kind": "apart",
+     "who": "the two of them",
+     "t0": 188.87,
+     "t1": 191.2,
+     "n": 71,
+     "worst": 1.36,
+     "note": "both walking"
     },
     {
      "state": "NEW",
-     "kind": "face",
-     "who": "zavier",
-     "t0": 17.13,
-     "t1": 17.33,
-     "n": 4,
-     "worst": 1.94,
-     "note": "of its whole way a second: mouthFrown thrown, not eased"
-    },
-    {
-     "state": "NEW",
-     "kind": "face",
+     "kind": "pace",
      "who": "cheryl",
-     "t0": 153.1,
-     "t1": 153.33,
-     "n": 3,
-     "worst": 1.88,
-     "note": "of its whole way a second: mouthFrown thrown, not eased"
+     "t0": 20.83,
+     "t1": 23.9,
+     "n": 93,
+     "worst": 1.15,
+     "note": "m/s, faster than their own walk"
     },
     {
      "state": "NEW",
-     "kind": "face",
+     "kind": "pace",
      "who": "cheryl",
-     "t0": 155.77,
-     "t1": 156.1,
-     "n": 11,
-     "worst": 31,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
+     "t0": 30.33,
+     "t1": 30.73,
+     "n": 13,
+     "worst": 1.1,
+     "note": "m/s, faster than their own walk"
     },
     {
      "state": "NEW",
-     "kind": "face",
-     "who": "zavier",
-     "t0": 165.37,
-     "t1": 170.03,
-     "n": 136,
-     "worst": 38,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
-    },
-    {
-     "state": "NEW",
-     "kind": "face",
-     "who": "zavier",
-     "t0": 170.57,
-     "t1": 171.87,
-     "n": 40,
-     "worst": 32,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
-    },
-    {
-     "state": "NEW",
-     "kind": "face",
-     "who": "zavier",
-     "t0": 175.13,
-     "t1": 175.17,
+     "kind": "pace",
+     "who": "cheryl",
+     "t0": 31.77,
+     "t1": 31.8,
      "n": 2,
-     "worst": 31,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
+     "worst": 1.04,
+     "note": "m/s, faster than their own walk"
+    },
+    {
+     "state": "NEW",
+     "kind": "pace",
+     "who": "cheryl",
+     "t0": 189.67,
+     "t1": 190.6,
+     "n": 8,
+     "worst": 1,
+     "note": "m/s, faster than their own walk"
+    },
+    {
+     "state": "NEW",
+     "kind": "pace",
+     "who": "cheryl",
+     "t0": 192.7,
+     "t1": 193.83,
+     "n": 21,
+     "worst": 1,
+     "note": "m/s, faster than their own walk"
     }
    ]
   },
   "endB": {
-   "secs": 195.6,
-   "frames": 5869,
+   "secs": 193.2,
+   "frames": 5797,
    "faults": [
     {
      "state": "NEW",
-     "kind": "face",
-     "who": "cheryl",
-     "t0": 15.3,
-     "t1": 15.73,
-     "n": 14,
-     "worst": 31,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
+     "kind": "apart",
+     "who": "the two of them",
+     "t0": 12.03,
+     "t1": 12.3,
+     "n": 9,
+     "worst": 1.01,
+     "note": "both walking"
     },
     {
      "state": "NEW",
-     "kind": "face",
-     "who": "cheryl",
-     "t0": 19.9,
-     "t1": 19.9,
-     "n": 1,
-     "worst": 31,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
+     "kind": "apart",
+     "who": "the two of them",
+     "t0": 164.4,
+     "t1": 166.73,
+     "n": 71,
+     "worst": 1.36,
+     "note": "both walking"
     },
     {
      "state": "NEW",
-     "kind": "face",
+     "kind": "pace",
      "who": "cheryl",
-     "t0": 145.77,
-     "t1": 146.2,
-     "n": 3,
-     "worst": 1.61,
-     "note": "of its whole way a second: mouthFrown thrown, not eased"
+     "t0": 8.2,
+     "t1": 10,
+     "n": 55,
+     "worst": 1.75,
+     "note": "m/s, faster than their own walk"
     },
     {
      "state": "NEW",
-     "kind": "face",
+     "kind": "pace",
      "who": "cheryl",
-     "t0": 152.13,
-     "t1": 155.5,
-     "n": 102,
-     "worst": 35,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
+     "t0": 165.17,
+     "t1": 166.1,
+     "n": 24,
+     "worst": 1,
+     "note": "m/s, faster than their own walk"
     }
    ]
   },
   "endBx": {
-   "secs": 199.3,
-   "frames": 5978,
+   "secs": 196.9,
+   "frames": 5906,
    "faults": [
     {
      "state": "NEW",
-     "kind": "face",
-     "who": "cheryl",
-     "t0": 15.3,
-     "t1": 15.73,
-     "n": 14,
-     "worst": 31,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
+     "kind": "apart",
+     "who": "the two of them",
+     "t0": 12.03,
+     "t1": 12.3,
+     "n": 9,
+     "worst": 1.01,
+     "note": "both walking"
     },
     {
      "state": "NEW",
-     "kind": "face",
-     "who": "cheryl",
-     "t0": 19.9,
-     "t1": 19.9,
-     "n": 1,
-     "worst": 31,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
+     "kind": "apart",
+     "who": "the two of them",
+     "t0": 168.03,
+     "t1": 170.37,
+     "n": 71,
+     "worst": 1.36,
+     "note": "both walking"
     },
     {
      "state": "NEW",
-     "kind": "face",
+     "kind": "pace",
      "who": "cheryl",
-     "t0": 145.77,
-     "t1": 146.2,
-     "n": 3,
-     "worst": 1.61,
-     "note": "of its whole way a second: mouthFrown thrown, not eased"
+     "t0": 8.2,
+     "t1": 10,
+     "n": 55,
+     "worst": 1.75,
+     "note": "m/s, faster than their own walk"
     },
     {
      "state": "NEW",
-     "kind": "face",
+     "kind": "pace",
      "who": "cheryl",
-     "t0": 152.13,
-     "t1": 155.5,
-     "n": 102,
-     "worst": 35,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
+     "t0": 168.83,
+     "t1": 169.73,
+     "n": 21,
+     "worst": 1,
+     "note": "m/s, faster than their own walk"
     }
    ]
   },
   "endBp": {
-   "secs": 195.6,
-   "frames": 5869,
+   "secs": 193.2,
+   "frames": 5797,
    "faults": [
     {
      "state": "NEW",
-     "kind": "face",
-     "who": "cheryl",
-     "t0": 15.3,
-     "t1": 15.73,
-     "n": 14,
-     "worst": 31,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
+     "kind": "apart",
+     "who": "the two of them",
+     "t0": 12.03,
+     "t1": 12.3,
+     "n": 9,
+     "worst": 1.01,
+     "note": "both walking"
     },
     {
      "state": "NEW",
-     "kind": "face",
-     "who": "cheryl",
-     "t0": 19.9,
-     "t1": 19.9,
-     "n": 1,
-     "worst": 31,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
+     "kind": "apart",
+     "who": "the two of them",
+     "t0": 164.4,
+     "t1": 166.73,
+     "n": 71,
+     "worst": 1.36,
+     "note": "both walking"
     },
     {
      "state": "NEW",
-     "kind": "face",
+     "kind": "pace",
      "who": "cheryl",
-     "t0": 145.77,
-     "t1": 146.2,
-     "n": 3,
-     "worst": 1.61,
-     "note": "of its whole way a second: mouthFrown thrown, not eased"
+     "t0": 8.2,
+     "t1": 10,
+     "n": 55,
+     "worst": 1.75,
+     "note": "m/s, faster than their own walk"
     },
     {
      "state": "NEW",
-     "kind": "face",
+     "kind": "pace",
      "who": "cheryl",
-     "t0": 152.13,
-     "t1": 155.5,
-     "n": 102,
-     "worst": 35,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
+     "t0": 165.17,
+     "t1": 166.1,
+     "n": 24,
+     "worst": 1,
+     "note": "m/s, faster than their own walk"
     }
    ]
   },
   "endC": {
    "secs": 156.3,
    "frames": 4688,
-   "faults": [
-    {
-     "state": "NEW",
-     "kind": "face",
-     "who": "zavier",
-     "t0": 105.33,
-     "t1": 105.53,
-     "n": 7,
-     "worst": 31,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
-    },
-    {
-     "state": "NEW",
-     "kind": "face",
-     "who": "zavier",
-     "t0": 110.2,
-     "t1": 110.77,
-     "n": 17,
-     "worst": 31,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
-    }
-   ]
+   "faults": []
   },
   "endCx": {
    "secs": 156.3,
    "frames": 4688,
-   "faults": [
-    {
-     "state": "NEW",
-     "kind": "face",
-     "who": "zavier",
-     "t0": 105.33,
-     "t1": 105.53,
-     "n": 7,
-     "worst": 31,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
-    },
-    {
-     "state": "NEW",
-     "kind": "face",
-     "who": "zavier",
-     "t0": 110.2,
-     "t1": 110.77,
-     "n": 17,
-     "worst": 31,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
-    }
-   ]
+   "faults": []
   },
   "endCp": {
    "secs": 156.3,
    "frames": 4688,
-   "faults": [
-    {
-     "state": "NEW",
-     "kind": "face",
-     "who": "zavier",
-     "t0": 105.33,
-     "t1": 105.53,
-     "n": 7,
-     "worst": 31,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
-    },
-    {
-     "state": "NEW",
-     "kind": "face",
-     "who": "zavier",
-     "t0": 110.2,
-     "t1": 110.77,
-     "n": 17,
-     "worst": 31,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
-    }
-   ]
+   "faults": []
   },
   "endD": {
    "secs": 189.7,
@@ -842,56 +638,172 @@
    "faults": [
     {
      "state": "NEW",
-     "kind": "face",
-     "who": "zavier",
-     "t0": 147.8,
-     "t1": 147.8,
-     "n": 1,
-     "worst": 1.6,
-     "note": "of its whole way a second: mouthFrown thrown, not eased"
+     "kind": "pace",
+     "who": "cheryl",
+     "t0": 25.43,
+     "t1": 26.23,
+     "n": 25,
+     "worst": 1.15,
+     "note": "m/s, faster than their own walk"
     },
     {
      "state": "NEW",
-     "kind": "face",
-     "who": "zavier",
-     "t0": 151.5,
-     "t1": 152.93,
-     "n": 27,
-     "worst": 32,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
+     "kind": "pace",
+     "who": "cheryl",
+     "t0": 27.27,
+     "t1": 29.8,
+     "n": 77,
+     "worst": 1.15,
+     "note": "m/s, faster than their own walk"
     },
     {
      "state": "NEW",
-     "kind": "face",
-     "who": "zavier",
-     "t0": 175.57,
-     "t1": 175.6,
-     "n": 2,
-     "worst": 1.72,
-     "note": "of its whole way a second: mouthFrown thrown, not eased"
+     "kind": "pace",
+     "who": "cheryl",
+     "t0": 131.67,
+     "t1": 135.63,
+     "n": 120,
+     "worst": 1.15,
+     "note": "m/s, faster than their own walk"
     },
     {
      "state": "NEW",
-     "kind": "face",
-     "who": "zavier",
-     "t0": 177.87,
-     "t1": 178.17,
-     "n": 10,
-     "worst": 31,
-     "note": "turns of brow, lid, cheek and corner in ten seconds: a face that fidgets"
+     "kind": "pace",
+     "who": "cheryl",
+     "t0": 171.6,
+     "t1": 172.73,
+     "n": 14,
+     "worst": 1,
+     "note": "m/s, faster than their own walk"
+    },
+    {
+     "state": "NEW",
+     "kind": "pace",
+     "who": "cheryl",
+     "t0": 174.87,
+     "t1": 176.23,
+     "n": 14,
+     "worst": 1,
+     "note": "m/s, faster than their own walk"
     }
    ]
   },
   "endDx": {
-   "error": "page.evaluate: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> /opt/pw-browsers/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-break"
+   "secs": 189.7,
+   "frames": 5690,
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "pace",
+     "who": "cheryl",
+     "t0": 25.43,
+     "t1": 26.23,
+     "n": 25,
+     "worst": 1.15,
+     "note": "m/s, faster than their own walk"
+    },
+    {
+     "state": "NEW",
+     "kind": "pace",
+     "who": "cheryl",
+     "t0": 27.27,
+     "t1": 29.8,
+     "n": 77,
+     "worst": 1.15,
+     "note": "m/s, faster than their own walk"
+    },
+    {
+     "state": "NEW",
+     "kind": "pace",
+     "who": "cheryl",
+     "t0": 131.67,
+     "t1": 135.63,
+     "n": 120,
+     "worst": 1.15,
+     "note": "m/s, faster than their own walk"
+    },
+    {
+     "state": "NEW",
+     "kind": "pace",
+     "who": "cheryl",
+     "t0": 171.6,
+     "t1": 172.73,
+     "n": 14,
+     "worst": 1,
+     "note": "m/s, faster than their own walk"
+    },
+    {
+     "state": "NEW",
+     "kind": "pace",
+     "who": "cheryl",
+     "t0": 174.87,
+     "t1": 176.23,
+     "n": 14,
+     "worst": 1,
+     "note": "m/s, faster than their own walk"
+    }
+   ]
   },
   "endDp": {
-   "error": "page.evaluate: Target page, context or browser has been closed"
+   "secs": 184.9,
+   "frames": 5546,
+   "faults": [
+    {
+     "state": "NEW",
+     "kind": "pace",
+     "who": "cheryl",
+     "t0": 21.5,
+     "t1": 22.3,
+     "n": 25,
+     "worst": 1.15,
+     "note": "m/s, faster than their own walk"
+    },
+    {
+     "state": "NEW",
+     "kind": "pace",
+     "who": "cheryl",
+     "t0": 23.33,
+     "t1": 25.83,
+     "n": 76,
+     "worst": 1.15,
+     "note": "m/s, faster than their own walk"
+    },
+    {
+     "state": "NEW",
+     "kind": "pace",
+     "who": "cheryl",
+     "t0": 126.87,
+     "t1": 130.83,
+     "n": 120,
+     "worst": 1.15,
+     "note": "m/s, faster than their own walk"
+    },
+    {
+     "state": "NEW",
+     "kind": "pace",
+     "who": "cheryl",
+     "t0": 166.97,
+     "t1": 167.93,
+     "n": 12,
+     "worst": 1,
+     "note": "m/s, faster than their own walk"
+    },
+    {
+     "state": "NEW",
+     "kind": "pace",
+     "who": "cheryl",
+     "t0": 170.07,
+     "t1": 171.37,
+     "n": 8,
+     "worst": 1,
+     "note": "m/s, faster than their own walk"
+    }
+   ]
   }
  },
- "new": 70,
+ "new": 61,
  "known": 0,
  "meant": 4,
- "dnf": 2,
+ "dnf": 0,
  "errors": 0
 }

@@ -270,6 +270,24 @@
   "note": "her room: what every lamp, the window and the door give at each point of the room, each apart, from six sides (masters/v33.0/light)"
  },
  {
+  "group": "the corridors' and the lobby's real light, each place in its own white (build 176)",
+  "key": "w55ltc9",
+  "file": "w55ltc9.glb",
+  "note": "the ninth floor's corridor: every bay's pair of lamps, the downlights, each open door and the lift, each apart (build 176)"
+ },
+ {
+  "group": "the corridors' and the lobby's real light, each place in its own white (build 176)",
+  "key": "w55ltc12",
+  "file": "w55ltc12.glb",
+  "note": "the twelfth floor's corridor, the same"
+ },
+ {
+  "group": "the corridors' and the lobby's real light, each place in its own white (build 176)",
+  "key": "w55ltlobby",
+  "file": "w55ltlobby.glb",
+  "note": "the lobby: its cove, downlights, wall lamps, desk and what comes in through its glass, each apart"
+ },
+ {
   "group": "the bridge into Season 2",
   "key": "w55season",
   "file": "w55season.webp",

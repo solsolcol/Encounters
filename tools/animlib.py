@@ -118,6 +118,9 @@ def write(rows):
     out.append('the hips scaled by the two rigs\' measured hip heights), measured and photographed like any take; a new one is')
     out.append('generated only where nothing here fits. Run the tool again whenever a person or a take is added.')
     out.append('')
+    out.append('**EVERY WALK PASSES `node tools/gaitsym.mjs <file> <take>` BEFORE IT IS CAST** (R207, 24 Dec 2026: "I dont know why cheryl walks as though she has a limp"): its left step against its right,')
+    out.append('the knees as the feet land, the push, the time each foot is down. A left step unlike the right one is a limp, and no still picture shows it.')
+    out.append('')
     out.append('%d rigged files, %d takes. Rig families: %s.' % (len(rows), n, ', '.join(
         '%s %d' % (fam, sum(1 for r in rows if r['rig'] == fam)) for fam in ('meshy', 'mixamo', 'other'))))
     out.append('')
@@ -135,6 +138,9 @@ def write(rows):
                 t['take'], r['key'], r['rig'], '' if r['fingers'] else ', no fingers', t['secs'],
                 ' '.join(r['chapters']) or '-', t['note'].replace('|', '/') or ''))
         out.append('')
+    left = (json.load(open(NOTES, encoding='utf-8')) if os.path.exists(NOTES) else {}).get('_not_taken') or {}
+    if left:
+        out += ['## Bought, measured and not taken (%d)' % len(left), '', 'No shipped file wears these; their files are in the masters. Read before buying a take again.', '', '| take | what it was measured to do |', '|---|---|'] + ['| %s | %s |' % (k, v.replace('|', '/')) for k, v in left.items()] + ['']
     with open(os.path.join(ROOT, 'docs', 'ANIMATION-LIBRARY.md'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(out) + '\n')
     return n

@@ -486,8 +486,7 @@
   "fingers": true,
   "chapters": [
    "e4c3",
-   "e5c2",
-   "e5c5"
+   "e5c2"
   ],
   "takes": [
    {
@@ -557,8 +556,7 @@
   "fingers": true,
   "chapters": [
    "e4c3",
-   "e5c2",
-   "e5c5"
+   "e5c2"
   ],
   "takes": [
    {
@@ -590,8 +588,7 @@
   "fingers": true,
   "chapters": [
    "e4c3",
-   "e5c2",
-   "e5c5"
+   "e5c2"
   ],
   "takes": [
    {
@@ -655,8 +652,7 @@
   "fingers": true,
   "chapters": [
    "e4c3",
-   "e5c2",
-   "e5c5"
+   "e5c2"
   ],
   "takes": [
    {
@@ -967,7 +963,7 @@
     "take": "Walking_Woman",
     "secs": 0.97,
     "kind": "walk",
-    "note": ""
+    "note": "Meshy's action 1. Both knees stay bent as the feet land (22 and 24 degrees) and it swings a hand to the waist (v25.5); the two sides 5 to 10 % apart. Measured on Cheryl on 24 Dec 2026 and not taken."
    },
    {
     "take": "Checkout_Gesture",
@@ -3716,7 +3712,7 @@
  {
   "key": "p55cheryl",
   "file": "assets/p55cheryl.glb",
-  "bytes": 2475384,
+  "bytes": 2562568,
   "rig": "meshy",
   "joints": 24,
   "fingers": false,
@@ -3734,7 +3730,7 @@
     "take": "Walking",
     "secs": 1.07,
     "kind": "walk",
-    "note": "The library walk on her rig: 1.35 m/s, loop 0.033 to 1.067 s. Read as robotic at a slow pace (R93): used only for her brisk walk; never slowed under about 1.1 m/s."
+    "note": "The library walk on her rig: 1.35 m/s, loop 0.033 to 1.067 s, knees 12 and 9 degrees as the feet land, the left step 10 % longer. Read as robotic (R93). In no film since build 179: Quick_Walk does both her paces."
    },
    {
     "take": "Idle_3",
@@ -3809,23 +3805,41 @@
     "note": "Her fall (R59 to R61): chosen by joints and skin over falls with the arms out wide, which fold her armpits into flaps. Played slowed (R87) with the engine's motion blur."
    },
    {
-    "take": "Casual_Walk",
-    "secs": 4.17,
-    "kind": "walk",
-    "note": "Meshy's own, on her rig (R93, R108). An unhurried woman's walk of three strides, no two alike; 0.69 m/s on the ground. NOT a loop as it comes: loop 1.067 to 3.833 s with a 0.3 s join, else her feet jump at the wrap. Her natural walk in every film of the finale."
-   },
-   {
     "take": "Idle",
     "secs": 5.97,
     "kind": "stand",
     "note": ""
+   },
+   {
+    "take": "Idle_Calm",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Talk_Calm",
+    "secs": 9.33,
+    "kind": "talk",
+    "note": ""
+   },
+   {
+    "take": "Casual_Walk",
+    "secs": 4.17,
+    "kind": "walk",
+    "note": "IT LIMPS: never cast again (R207, 24 Dec 2026: \"I dont know why cheryl walks as though she has a limp\"). Its left foot lands with the knee straight (3 to 9 degrees), its right with the knee bent (18 to 21), the right pushes off 3 cm shorter and stands 4 % less, stride after stride (tools/gaitsym.mjs). A stroll of 0.69 m/s, 87 steps a minute; not a loop as it comes. Her walk in the finale from build 152 to 178."
+   },
+   {
+    "take": "Quick_Walk",
+    "secs": 3.0,
+    "kind": "walk",
+    "note": "HER WALK from build 179 (R207), for an easy pace (1.15 m/s; 1.0 with her case) and for a hurry (1.75). Meshy's action 115 on her own rig. Even: knees 6 and 10 degrees as the feet land, both steps 29 cm, push 34.5 and 36.8, foot down 48 and 46 % of the time, feet 1.5 cm from the middle line; 1.41 m/s and 120 steps a minute as made; an exact loop (one 1.0 s stride three times over, the seam 0.0 cm). Its wrists held as in Idle_Calm (people/calm.sh)."
    }
   ]
  },
  {
   "key": "p55cherylh",
   "file": "assets/p55cherylh.glb",
-  "bytes": 5116432,
+  "bytes": 7268164,
   "rig": "meshy",
   "joints": 24,
   "fingers": false,
@@ -3844,7 +3858,7 @@
  {
   "key": "p55clerk",
   "file": "assets/p55clerk.glb",
-  "bytes": 2019936,
+  "bytes": 5485576,
   "rig": "mixamo",
   "joints": 66,
   "fingers": true,
@@ -3916,9 +3930,7 @@
   "rig": "mixamo",
   "joints": 66,
   "fingers": true,
-  "chapters": [
-   "e5c5"
-  ],
+  "chapters": [],
   "takes": [
    {
     "take": "Idle_3",
@@ -3959,9 +3971,7 @@
   "rig": "mixamo",
   "joints": 66,
   "fingers": true,
-  "chapters": [
-   "e5c5"
-  ],
+  "chapters": [],
   "takes": [
    {
     "take": "Idle_3",
@@ -3992,7 +4002,7 @@
  {
   "key": "p55zav",
   "file": "assets/p55zav.glb",
-  "bytes": 2678052,
+  "bytes": 2532316,
   "rig": "mixamo",
   "joints": 66,
   "fingers": true,
@@ -4000,18 +4010,6 @@
    "e5c5"
   ],
   "takes": [
-   {
-    "take": "Walking",
-    "secs": 1.03,
-    "kind": "walk",
-    "note": "1.39 m/s on the ground; started and stopped by easing (build 156: a held first frame showed as a hitch)."
-   },
-   {
-    "take": "Idle_3",
-    "secs": 9.97,
-    "kind": "stand",
-    "note": ""
-   },
    {
     "take": "Chair_Sit_Idle_M",
     "secs": 10.67,
@@ -4051,6 +4049,18 @@
    {
     "take": "Idle",
     "secs": 5.97,
+    "kind": "stand",
+    "note": ""
+   },
+   {
+    "take": "Walking",
+    "secs": 1.03,
+    "kind": "walk",
+    "note": "1.39 m/s on the ground; started and stopped by easing (build 156: a held first frame showed as a hitch). Left against right (tools/gaitsym.mjs): knees 12 and 9 degrees as the feet land, the left step 12 % longer (39.0 against 34.7 cm), the rest within 7 %."
+   },
+   {
+    "take": "Idle_3",
+    "secs": 9.97,
     "kind": "stand",
     "note": ""
    }

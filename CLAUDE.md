@@ -1170,6 +1170,8 @@ then, and the checks still to run ran on the live build: his word on a deploy st
   library's) is read from the planted foot, which on a slow walk reads half and leaves every foot sliding. A written take
   (text-to-motion) is not a loop: one heel-to-heel cycle is cut and its end eased onto its start (tools/probes/gait.mjs
   reads strikes, pace, heading and each toe's creep; c_cast.js `loopOf`). (v26.0)
+- A WALK IS MEASURED LEFT AGAINST RIGHT BEFORE IT IS CAST (R207: "I dont know why cheryl walks as though she has a limp"): node tools/gaitsym.mjs reads both knees as the feet land, both steps, pushes and standing times; a left step unlike the right one is a limp (Meshy's Casual_Walk is one), and no still picture shows it. A line that says to hurry is walked
+  in a hurry. (v34.0, R207)
 - Measure a model's up axis, facing and ends, never assume them; the render settles the facing with the measures as its
   guard; the prep tool asserts its contract before quantize() and refuses to write a wrong bake. (v12.1)
 - The material decides foliage and alpha, never the texture's name; keep an alpha sheet's alpha, do not simplify leaf
@@ -2319,7 +2321,9 @@ GENERATED** by masters/v32.0/assemble.py from masters/v32.0/parts/*.js: edit the
    Build 177 (24 Dec 2026, R184 to R187; LIVE, deploy 6b2d28ada0900c95e402576c; snapshot /home/user/e55-s177a, chapter sha1 9773f6732a88): THE QUIET FACE: eyes open, everything felt small, slow and even, Zavier calm in every scene; the lips made from every sound of
    every word and timed by the sound's own clock. docs/V34.0-FACES-PLAN.md section 8.4; the motion check refuses a face that is not still.
    Build 178 (24 Dec 2026; LIVE, deploy 6b2d3f1a47d5a53210405095; snapshot /home/user/e55-s178c, chapter sha1 95167ec1ef7b): the eyes go to a look first and hold it while the head follows; no two people blink at once.
-   NEXT (R195 to R205): a real performer's recorded acting laid on Cheryl, Zavier and the clerk EXACTLY AS THEY ARE (docs/V34.0-FACES-PLAN.md section 8.5), and the people lit by the place they stand in; both judged moving, on the rented card (tools/gpu), blind.
+   Build 179 (24 Dec 2026, R195 to R209; LIVE, deploy DEPLOY-ID-179; snapshot /home/user/e55-s179b, chapter sha1 SHA-179): A REAL PERFORMER'S RECORDED FACE ON EVERY LINE, said and listened to, on Cheryl, Zavier and the clerk exactly as they are (docs/V34.0-FACES-PLAN.md section 8.5); THE PEOPLE LIT BY THE PLACE THEY STAND IN (b_worldz_people.js,
+   assets/p55sky.glb made by masters/v34.0/light: again whenever a body's file is made again), Zavier's lilac face mended; Cheryl's walk without its limp, and a hurry where she hurries (R207).
+   NEXT: the same performers' bodies moving with their voices, and true light where there is none yet (1203, 1205, the lift, the taxi, the morning); then before and after judged moving, blind, on the rented card (tools/gpu).
    STILL OWED: his word on the opening's stutter (R109: his phone, or its ?diag). SEASON 2: "Not yet", his tap of 24 Dec 2026 (R183): never raised again until he does (its plan: docs/V34.0-SEASON2-PLAN.md).
   HIS ASKS OF THREE DAYS, EACH WITH ITS STATE: docs/V33.0-E5C5-ASKS.md and his
    page https://claude.ai/artifact/GvGJDFm1WfqdpoXTfJuq9e, both written by masters/v33.0/asks/asks.py (a new message is a row there too).

@@ -447,7 +447,7 @@
       'w55neon', 'w55plate', 'w55cab', 'w55tuk', 'w55bus', 'w55grill', 'w55fruit', 'w55wires', 'w55trash',
       'w55mstand', 'w55carup', 'w55suvup', 'w55cuts', 'w55road', 'w55shrine', 'w55busstop', 'w55bin', 'w55cartup',
       'w55motoup', 'w55bistro', 'w55dish', 'w55saucer', 'w55kopi', 'w55napkin', 'w55handset', 'w55ltr914',
-      'w55ltr916', 'w55season',
+      'w55ltr916', 'w55ltc9', 'w55ltc12', 'w55ltlobby', 'w55season',
       /* <<< this chapter's own keys <<< */
     ],
     /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
@@ -10511,7 +10511,7 @@
          wrist; her talk the same; the library's calm Idle hangs them straight down through her loose shirt, 7 cm inside it, the wrists bent the other way. Between the two is how a person
          stands: `Idle_Calm` and `Talk_Calm`, Idle_3 and Listening_Gesture with the arms leaned 0.45 of the way to Idle, both playing (written into her file by tools/takeblend.mjs,
          people/calm.sh): 6 to 13 degrees, her hands 2 cm from her trousers, no wrist bent more than 7, nothing inside her) */
-      cheryl: { rest: 'Rest', mix: [['Rest', 'Idle_Calm', 'Idle', 0]], walk: 'Quick_Walk', run: 'Quick_Walk', loops: { Quick_Walk: [0, 3, 0], Walking: [0.0333, 1.0667, 0] }, talk: 'Talk_Calm', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', doze: 'Sit_and_Doze_Off', full: 'p55cherylh' },
+      cheryl: { rest: 'Rest', mix: [['Rest', 'Idle_Calm', 'Idle', 0]], walk: 'Quick_Walk', run: 'Quick_Walk', loops: { Quick_Walk: [0, 3, 0], Casual_Walk: [1.067, 3.833, 0.3], Walking: [0.0333, 1.0667, 0] }, talk: 'Talk_Calm', back: 'Step_Back', seat: 'Chair_Sit_Idle_M', doze: 'Sit_and_Doze_Off', full: 'p55cherylh' },
       /* THE NIGHT CLERK (CP3.4): a body the game has, in the hotel's uniform (people/clerk.sh); his file's own takes (Idle_3,
          seiza, prostrate, offer, sway: Meshy's, on his rig), standing behind the desk in his rest and speaking in it (no
          talking gesture: P.stillTalk); his near body at every distance (`skins` empty: the desk's shot is 1.75 m) */
@@ -12064,7 +12064,7 @@
        by a different amount each frame, and the look shook by as much; and a film sought to a moment had the head of another street */
     function headTo(P, seq, places, t, s, lim, ry = 0, at0 = null) {
       if (!P || !P.ready || !P.head) return null; let H; if (at0) { const w = at0(); H = [w.x, w.y, w.z]; } else { P.head.getWorldPosition(_hsP); H = [_hsP.x, _hsP.y + 0.08, _hsP.z]; }
-      const ang = (n) => { const q = places[n](), d = [q[0] - H[0], q[1] - H[1], q[2] - H[2]], l = Math.hypot(d[0], d[1], d[2]) || 1; let y = Math.atan2(d[0], d[2]) - ry; y = Math.atan2(Math.sin(y), Math.cos(y)); let p = Math.asin(d[1] / l); if (lim) { y = lim * Math.tanh(y / lim); p = Math.max(-0.32, Math.min(0.10, p * 0.45)); } return [y, p]; };
+      const ang = (n) => { const q = places[n](), d = [q[0] - H[0], q[1] - H[1], q[2] - H[2]], l = Math.hypot(d[0], d[1], d[2]) || 1; let y = Math.atan2(d[0], d[2]) - ry; y = Math.atan2(Math.sin(y), Math.cos(y)); let p = Math.asin(d[1] / l); if (lim) { const go = smo(c01((Math.hypot(d[0], d[2]) - 0.3) / 0.45)) * (1 - smo(c01((Math.abs(y) - 1.9) / 0.8))); y = lim * Math.tanh(y / lim) * go; p = Math.max(-0.32, Math.min(0.10, p * 0.45)) * go; } return [y, p]; };      // (`go`, 24 Dec 2026, R207: she reached her own door while it was still what she looked at, walked by it, and her head was thrown 99 degrees from one shoulder to the other in a frame; and the rule that lets nobody snap held her whole body still for it. What is passed at arm's length, or has gone behind, is let go of)
       let i = 0; while (i < seq.length - 1 && t >= seq[i + 1][0]) i++; let a = ang(seq[i][1]);
       if (i > 0) { const b = ang(seq[i - 1][1]), w = lim ? Math.max(s, Math.abs(a[0] - b[0]) / 0.42) : s, k = smo(c01((t - seq[i][0]) / w)), dy = a[0] - b[0]; a = [b[0] + (lim ? dy : Math.atan2(Math.sin(dy), Math.cos(dy))) * k, b[1] + (a[1] - b[1]) * k]; }      // (the eyes' own turn, R169: by the shorter way round; the head's is held inside a neck's reach already)
       const y = a[0] + ry, c = Math.cos(a[1]); return [H[0] + Math.sin(y) * c * 4, H[1] + Math.sin(a[1]) * 4, H[2] + Math.cos(y) * c * 4];
@@ -12550,7 +12550,7 @@
        taken off before anything poses her again; and the case's grip in that hand. Read once, from the take itself */
     const PULL = { B: null, Q: null, S: null, on: false, v: new THREE.Vector3(), w: new THREE.Vector3(), g: new THREE.Vector3() };
     function pullRead(P) {
-      const W = TAKES.cheryl.walk, A = P.acts && P.acts[W]; if (!A) return false; PULL.B = ['RightShoulder', 'RightArm', 'RightForeArm', 'RightHand'].map(n => slBone(P, n)); if (PULL.B.some(b => !b)) { PULL.B = null; return false; }
+      const W = P.acts && P.acts.Casual_Walk ? 'Casual_Walk' : TAKES.cheryl.walk, A = P.acts && P.acts[W]; if (!A) return false; PULL.B = ['RightShoulder', 'RightArm', 'RightForeArm', 'RightHand'].map(n => slBone(P, n)); if (PULL.B.some(b => !b)) { PULL.B = null; return false; }
       const D = A.getClip().duration, inv = new THREE.Matrix4(); let best = 1e9;
       for (let i = 0; i < 48; i++) { pose(P, W, D * i / 48, true); P.group.updateWorldMatrix(true, true); inv.copy(P.group.matrixWorld).invert(); PULL.B[3].getWorldPosition(PULL.v).applyMatrix4(inv); PULL.B[1].getWorldPosition(PULL.w).applyMatrix4(inv);
         const z = PULL.v.z - PULL.w.z; if (z < best) { best = z; PULL.Q = PULL.B.map(b => b.quaternion.clone()); } }
@@ -12640,7 +12640,7 @@
       const DSK = { z: [HER_DESK.x + 0.02, LOB.z - 2.62], w: [LOB.x - 2.05, LOB.z - 3.75], h: [HER_DESK.x, LOB.z - 4.32] }, CASEW = [DSK.w[0] + 0.46, DSK.w[1] - 0.34];
       const ZI = [[LOB.x + 0.28, PO + 0.9], [LOB.x + 0.20, PO - 1.6], [LOB.x - 1.9, LOB.z - 0.9], DSK.z], HI = [[LOB.x - 0.25, PO + 2.9], [LOB.x - 0.2, PO - 1.4], [LOB.x - 1.2, LOB.z - 1.4], DSK.w], zi0a = T.in - 0.6, hi0a = T.in - 0.5;
       const HSTEP = [DSK.w, [LOB.x - 3.25, LOB.z - 4.45], DSK.h], hs0 = T.ck55o1 + 0.15;
-      const ZL = [[LOB.x - 2.5, LOB.z - 4.4], [LOB.x - 1.0, LOB.z - 6.4], [LOB.x - 0.25, PL.LB.z0 + 1.15]], HL = [[LOB.x - 3.6, LOB.z - 4.35], [LOB.x - 2.2, LOB.z - 5.0], [LOB.x - 0.5, LOB.z - 7.0], [LOB.x + 0.35, PL.LB.z0 + 1.2]], zl0a = T.lift - 1.1, hl0a = T.lift - 0.7;
+      const ZL = [[LOB.x - 2.5, LOB.z - 4.4], [LOB.x - 1.0, LOB.z - 6.4], [LOB.x - 0.25, PL.LB.z0 + 1.15]], HL = [[LOB.x - 3.6, LOB.z - 4.35], [LOB.x - 2.2, LOB.z - 5.0], [LOB.x - 0.5, LOB.z - 7.0], [LOB.x + 0.35, PL.LB.z0 + 1.2]], zl0a = T.lift - 1.1, hl0a = T.lift - 0.3;
       /* (the car is 1.6 m square: he by its doors on one side, she at its back on the other, 1.3 m between them, as far as it lets two people stand) */
       /* (tools/filmcheck's skin test, 22 Dec 2026: in the car, 1.6 m square inside, she stood 0.30 m from its side wall and 0.34 from its back, her arm in the wall for the whole ride;
          and each left through the 0.9 m doorway 6 cm from its jamb. Each 0.38 m from a wall, 1.1 m from the other; out through the doorway's middle) */
@@ -13468,7 +13468,7 @@
         /* (R115 and tools/filmcheck: he walked 0.55 s behind her and stopped 0.26 m from where she stood by the wardrobe, 18 cm from its doors. She goes on to the door's sill and
            turns there (from the nook beside the door, once it has opened: tools/filmcheck's door test caught her in the leaf's swing when she went straight to the sill); he sets off 2 s
            after her and stops where he did, a metre from the sill and from the nook) */
-        const HB2 = [[HIM6.x, HIM6.z], ...ZARC6, BSTOP6]; zw = [HB2, her0 + 1.95, null];                   // (R93: at her own pace she is longer about it, and he the longer in setting off)
+        const HB2 = [[HIM6.x, HIM6.z], ...ZARC6, BSTOP6]; zw = [HB2, her0 + 2.6, null];                   // (R93: at her own pace she is longer about it, and he the longer in setting off)
       } else if (k === 'C') {
         two6(0, T.zv55c0 + 2.2); toHim(T.zv55c0 + 2.2, T.ch55c1 - 0.15); toHer(T.ch55c1 - 0.15, T.zv55c1 - 0.15); toHim(T.zv55c1 - 0.15, T.zv55c1 + 2.0, 1); toHer(T.zv55c1 + 2.0, T.link - 0.05, 1);
       } else {
@@ -13774,7 +13774,7 @@
         } else if (t < T.after) {
           clerkAt(t);
           if (k === 'C') { standF(C, LCH.h.x, LCH.h.z, toward(LCH.h, LCH.z), t); standF(Z, LCH.z.x, LCH.z.z, toward(LCH.z, LCH.h), t + 1.7); }
-          else if (WL) { const [HL, ZL, w0] = WL, hw = w0 + (ZL ? 2.4 : 1.5); /* (R110, R115: he goes first, she after him and well behind) */ walkP(C, HL, hw, hw + walkSecs(HL, 1.0), t, Math.PI, ryDesk); if (ZL) walkP(Z, ZL, w0, w0 + walkSecs(ZL, 1.08), t, Math.PI, ryDesk, TAKES.zavier.walk, TAKES.zavier.rest); else standF(Z, LX + 0.55, LZ - 1.3, toward({ x: LX + 0.55, z: LZ - 1.3 }, { x: LX - 1.5, z: LBZ }), t + 1.7); }
+          else if (WL) { const [HL, ZL, w0] = WL, hw = w0 + (ZL ? 2.9 : 1.5); /* (R110, R115: he goes first, she after him and well behind) */ walkP(C, HL, hw, hw + walkSecs(HL, 1.0), t, Math.PI, ryDesk); if (ZL) walkP(Z, ZL, w0, w0 + walkSecs(ZL, 1.08), t, Math.PI, ryDesk, TAKES.zavier.walk, TAKES.zavier.rest); else standF(Z, LX + 0.55, LZ - 1.3, toward({ x: LX + 0.55, z: LZ - 1.3 }, { x: LX - 1.5, z: LBZ }), t + 1.7); }
           eyesF('cheryl', LKH, PT, t); eyesF('zavier', LKZ, PT, t);
         } else if (k === 'C') { hideF(Z); F1.eyesOn = null; dozeF(WORLD.LOBCHAIR.at, WORLD.LOBCHAIR.ry, t); clerkAt(t); filmLightSet(AFL55); }
         else if (k === 'D') { hideF(C); hideF(Z); F1.eyesOn = null; }
