@@ -147,6 +147,15 @@ SOUNDS = sorted(p.stem for p in audio_dir.glob('*.mp3'))
 assert SOUNDS, 'no sounds found in assets/audio/'
 
 
+# (24 Dec 2026, R225: every word standing in quotes, once, in place of a search of the whole text for each of 3,389 sounds in each of 26 chapters: 188,000 searches, 44 of the build's 83 seconds. The lookahead lets two
+# words share a quote, as the searches did; ENC_PROVE=1 does it both ways and compares)
+SOUNDS_SET = set(SOUNDS)
+def _quoted(t):
+    q = set(re.findall(r"'(?=([^'\n]+)')", t))
+    if __import__('os').environ.get('ENC_PROVE') == '1': assert SOUNDS_SET & q == {s for s in SOUNDS if re.search(r"'%s'" % re.escape(s), t)}, 'the quick reading of the sounds differs from the slow one'
+    return q
+
+
 def chapter_sounds(key):
     """Every sound a chapter can ask for, read out of its own source."""
     t = chapters[key]
@@ -161,11 +170,11 @@ def chapter_sounds(key):
     names |= {prefix + k for k in re.findall(r"\bk:\s*'([A-D])'", t)}
     # and the catch-all: any sound named outright — ambience beds, the two
     # proximity lines, voiceLine, anything a later chapter invents.
-    names |= {s for s in SOUNDS if re.search(r"'%s'" % re.escape(s), t)}
+    names |= SOUNDS_SET & _quoted(t)
     return names & set(SOUNDS)
 
 
-_engine_sounds = {s for s in SOUNDS if re.search(r"'%s'" % re.escape(s), _engine_src)}
+_engine_sounds = SOUNDS_SET & _quoted(_engine_src)
 _askers = {}
 for _k in chapters:
     for _n in chapter_sounds(_k):
