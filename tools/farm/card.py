@@ -67,9 +67,9 @@ def job(id_, n):
             except subprocess.TimeoutExpired: V['verdict'] = f'LATE: stopped after {j.get("mins")} minutes'
             try: os.killpg(p.pid, signal.SIGKILL)      # (whatever it left behind: a browser with no father)
             except ProcessLookupError: pass
-          # (a browser taken away from outside, as when somebody stops every browser on the machine, is no answer: once more)
-          if V['verdict'] == 'ok' or go == 2 or not re.search(rb'browser has been closed|browserType\.launch|Target closed|Browser closed', (o / 'words.txt').read_bytes()): break
-          V['again'] = 1; print('once more:', j['name'])
+          # (a browser taken away from outside, as when somebody stops every browser on the machine, is no answer: once more. Nor is a harness that only ran out of its waiting time while twenty pages were opening beside it, 24 Dec 2026, build 205's `step`)
+          if V['verdict'] == 'ok' or go == 2 or not re.search(rb'browser has been closed|browserType\.launch|Target closed|Browser closed|name: .TimeoutError', (o / 'words.txt').read_bytes()): break
+          V['again'] = 1; print('once more:', j['name']); shutil.copy(o / 'words.txt', o / 'words-first.txt')
         V['secs'] = round(time.time() - t1)
     L = [l for l in (o / 'words.txt').read_text(errors='replace').split('\n') if l.strip()]; V.update(name=j['name'], all=round(time.time() - t0), last='\n'.join(L[-12:])[-1500:]); (o / 'verdict.json').write_text(json.dumps(V)); print(V['verdict'], V['secs'], j['name'])
     with Lock(F / 'w' / (id_ + '.lock')):
