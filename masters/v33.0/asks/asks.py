@@ -248,6 +248,7 @@ A = {
  242: [('Add, improve, refine, upgrade; never delete or remove', 'rule', '')],
  243: [("The backpack's straps right, before anything else goes out", 'doing', '')],
  244: [("The finale's camera (operator's hand, focus, moves with a reason, film look) in every older chapter", 'open', '')],
+ 245: [('Every core of both machines at work', 'doing', '')],
 }
 LEFT = [("Zavier’s backpack worn properly, its straps over his shoulders", "being made now: real padded straps that lie on his cardigan and move with him; live the moment it is right", 'now'),
         ("A camera that moves for a reason", "live: the opening, endings A and D. Next out: the knock, then the mirror, endings B and C", 'open'),
