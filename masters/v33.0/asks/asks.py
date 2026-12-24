@@ -207,6 +207,7 @@ A = {
  201: [('The video you sent (youtu.be/BayOupeBCAU) watched whole, picture and words, and everything useful written down and used', 'open', '')],
  202: [("Higgsfield's graphics card really used; the conclusion of all the research said plainly", 'open', '')],
  203: [('The cheapest Higgsfield graphics card rented (L40S, 71 credits an hour), in short bursts, its cost told', 'open', '')],
+ 204: [('No more asking for permission: the work is simply done', 'done', '')],
 }
 LEFT = [("Moving faces in the other chapters", "paused at your word until the finale’s are right (build 175 is live for you to look at). Darren nearly ready; Ryan and Auntie Lily have their new heads; Desmond is held up by his glasses; nobody else begun", 'open'),
         ("The whole night played right through by real taps, to endings B, C and D", "ending A done; the other three are being played now", 'open'),
