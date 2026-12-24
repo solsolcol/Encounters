@@ -5,6 +5,8 @@
 # (a machine made from the archive, up.sh, has node, the browser and the driver's store on its own disk; one made the old way reads the first two off the network disk)
 if [ -x /root/node/bin/node ]; then export PATH=/root/node/bin:$PATH; else export PATH=/workspace/node/bin:$PATH; fi; export REAL_GPU=1
 if [ -f /root/chrome.path ]; then export CHROMIUM_PATH=$(cat /root/chrome.path); elif [ -f /workspace/chrome.path ]; then export CHROMIUM_PATH=$(cat /workspace/chrome.path); fi
+# EVERY BROWSER GOES THROUGH THE MACHINE'S DOOR (seat.sh: so many places and no more, whoever opens them)
+if [ -n "$CHROMIUM_PATH" ] && [ -x /root/enc/tools/gpu/seat.sh ]; then export CHROME_REAL=$CHROMIUM_PATH CHROMIUM_PATH=/root/enc/tools/gpu/seat.sh; fi
 export GPU_ARGS="--headless=new --ignore-gpu-blocklist --enable-gpu --use-gl=angle --use-angle=vulkan --enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan --disable-vulkan-surface --disable-accelerated-2d-canvas"
 # the build every tool reads unless told another (a tool without it looks for ./dist and finds nothing: three agents lost a run to that in one evening)
 export ENC_DIST=${ENC_DIST:-/root/dist}

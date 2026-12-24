@@ -16,6 +16,7 @@ const CLOUD = '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
 export const LAUNCH = {
   ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH }
       : existsSync(CLOUD) ? { executablePath: CLOUD } : {}),
+  ...(process.env.CHROME_REAL ? { timeout: 1800000 } : {}),      // (a rented machine's browser may have to wait for a place: tools/gpu/seat.sh)
   args: [
     ...(process.env.REAL_GPU ? [] :
       ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']),
