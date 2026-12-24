@@ -238,7 +238,7 @@ A = {
  232: [('Say what is still not done', 'live', ''), ('Speed it up, split the work wider', 'doing', '')],
  233: [('No check, picture or model made less for speed', 'rule', '')],
  234: [('The bag worn properly, its straps over his shoulders and never into his body', 'doing', '')],
- 235: [("Zavier's body in the taxi sits as a real man sits, elbows in, in every shot of the ride", 'doing', '')],
+ 235: [("Zavier's body in the taxi sits as a real man sits, elbows in, in every shot of the ride", 'live', 'build 198')],
  236: [('More hands on the narrow place: two merging desks at once', 'doing', ''), ('How else it can be faster, by measure', 'doing', '')],
 }
 LEFT = [("Light on faces from the lamps you can see, as strong against the shaded side as Until Dawn’s", "being made now, the corridor first", 'open'),

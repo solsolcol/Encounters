@@ -40,7 +40,7 @@
        numbers: a take each person has, for the near skin (1) and the full one (0): the left hand's lift and elbow's, the right's */
     const SLIFTN = {
       p55cheryl: { Chair_Sit_Idle_M: { 0: [0.1202, 0.0103, 0.1402, 0], 1: [0.1163, 0, 0.135, 0] }, Sit_and_Doze_Off: { 0: [0.1271, 0, 0.1327, 0], 1: [0.1241, 0, 0.1291, 0] } },
-      p55zav: { Chair_Sit_Idle_M: { 0: [0.0851, 0.16, 0.0575, 0.16], 1: [0.083, 0.16, 0.0548, 0.16] } },
+      p55zav: { Chair_Sit_Idle_M: { 0: [0, 0, 0, 0], 1: [0, 0, 0, 0] } },      // (R235: read, it gave 8.5 and 5.8 cm at his hands and 16 at both elbows, SLIFT.max itself: the hem of his cardigan on his lap read as his leg. His hands have places of their own: P.sliftTo, CAB.zavArms)
       /* (R155) the taxi's driver: no lift read on him (his hands have places of their own, P.sliftTo). Since R94 gave him this take he had no row here, so his lift was READ IN THE GAME
          the first frame he sat, at the cut into the car: the very read R77 took out of the game for the other two */
       p55drv: { Chair_Sit_Idle_M: { 1: [0, 0, 0, 0] } } };

@@ -721,6 +721,17 @@ if (VOICE && Array.isArray(VOICE.LINES)) {
   console.log(`pinned models: ${PINNED.map(p => p.key).join(', ')} checked`);
 }
 
+/* v34.0: A SEATED BODY'S LIFT THAT STANDS AT ITS OWN LIMIT IS A FALSE READING (Chad's R235, 24 Dec 2026: "Look at how strange zavier's body pose is in the taxi"). The numbers that keep a seated person's hands on their legs (a chapter's
+   SLIFTN) are read off the posed skin; on him the hem of his cardigan on his lap was read as his leg, and both his elbows were raised by the most the rule allows, 16 cm, which stood live for a day as two wide hoops and was told by nobody.
+   So a number at the limit (or an elbow raised more than 6 cm: no seated arm needs it) fails here: such a body gets places of its own for its hands (P.sliftTo) */
+for (const [dir, f] of [['e5', 'e5c5.js'], ['e5', 'e5c3.js']].filter(([d, f]) => existsSync(join(chapDir, d, f)))) {
+  const t = readFileSync(join(chapDir, dir, f), 'utf8'), at = t.indexOf('const SLIFTN = {'); if (at < 0) continue;
+  const max = +((/const SLIFT = \{[^}]*?max: ([0-9.]+)/.exec(t) || [])[1] || 0.16), body = t.slice(at, t.indexOf('};', at));
+  for (const m of body.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, '').matchAll(/([01]): \[([-0-9., ]+)\]/g)) { const q = m[2].split(',').map(Number);
+    if (q.some(v => v >= max - 0.002)) errs.push(`ERR seat: ${f}: a seated lift stands at its limit (${m[2]}): cloth read as a leg; give that body places of its own (P.sliftTo)`);
+    else if (q[1] > 0.06 || q[3] > 0.06) errs.push(`ERR seat: ${f}: a seated elbow is raised ${(100 * Math.max(q[1], q[3])).toFixed(0)} cm (${m[2]}): look at it, or give that body places of its own (P.sliftTo)`); }
+}
+
 /* v33.0: A FACE HAS PASSED THE FACE CHECK (R166, Chad, 23 Dec 2026: "Will these learnings apply automatically to future
    models and chapters? So that i dont have to go through the same shit everytime we do a new chapter?"). A person's file that
    carries a face (a shape named blink) stands in tools/face/pass.json by its very bytes, written there by tools/face/facecheck

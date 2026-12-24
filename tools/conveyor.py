@@ -10,7 +10,9 @@ def there(u):
     try: return urllib.request.urlopen(urllib.request.Request(u, method='HEAD'), timeout=8).status == 200
     except Exception: return False
 def take(u):
-    f = os.path.join(D, 'conv-' + re.search(r'([0-9a-f-]{36})', u)[1] + '.tar'); urllib.request.urlretrieve(u, f); names = tarfile.open(f).getnames()
+    f = os.path.join(D, 'conv-' + re.search(r'([0-9a-f-]{36})', u)[1] + '.tar'); urllib.request.urlretrieve(u, f)
+    try: names = tarfile.open(f).getnames()
+    except tarfile.ReadError: os.remove(f); return      # (a picture somebody sent home by one of these addresses)
     if any(n.endswith('over.tgz') for n in names) or any(n.endswith('build.txt') for n in names):
         with lock:
             r = subprocess.run([sys.executable, '-I', R + '/tools/ship.py', 'file://' + f, PROXY], capture_output=True, text=True, env=dict(os.environ, SHIPDIR=D)); o = (r.stdout + r.stderr).strip().split('\n')

@@ -57,6 +57,8 @@ CLAUDE.md's first section is the one-screen law. This is the manual behind it: e
 
 ---
 
+**THE NARROW PLACE IS WHOEVER MERGES: PUT MORE HANDS THERE** (24 Dec 2026, Chad's R236: "Parallelize the work further, how else to be even more efficient"). With fourteen agents at work a finished piece waited 25 to 30 minutes for the main session to read, lay, check, film and judge it; from the push to live it took 2.5. So two MERGING DESKS stand between the agents and the main session, forks of it, each with a tree of its own: **desk A takes what is seen** (reads every line, lays it on the tip, runs the checks on the farm, films before and after, looks, has it judged blind, throws out what loses), **desk B takes what must not be seen** (speed, loading, tools: reads it as somebody who wants it to be wrong, proves the pictures the same, measures the gain). Every agent hands to a desk, never to the main session. A desk hands over one parcel at a time: one diff on the tip, twelve lines (what, the judge's count, the checks, the removed lines, what is not checked). The main session reads the diff and pushes. **What stays with the main session: Chad's own asks, first and at once, outside every queue** (his taxi seat, R235: 15 minutes from his picture to live), his answers, the records, and the last reading of every line that goes in.
+
 ## 4. The rented machine
 
 **One only, the cheapest:** Higgsfield's L40S, 71 credits an hour, billed by the second. *"Rent the cheapest gpu"* (R203); *"Is it necessary to rent a second one? I didnt say that"* (R216). Its cost goes in docs/V34.0-GPU-LOG.md and in the report.
