@@ -255,7 +255,7 @@ LEFT = [("A camera that moves for a reason", "live: the opening, endings A and D
         ("Bodies that act", "live: shoulders and chest that turn with the head. Next: breath you can see, a listener who answers, fear below the neck", 'open'),
         ("Small things seen on the way", "spikes at the corner of her shirt’s hem, a rough collar edge, pale shut eyelids, orange streaks between his hair: all being mended", 'open'),
         ("The wait from Start to the opening’s first picture", "about 50 seconds at a middling phone’s speed; being cut now", 'open'),
-        ("All twenty-four older chapters brought to this level", "after this chapter is done, working backwards from the tree near Old Changi Hospital; three planners are writing the plan now", 'open'),
+        ("All twenty-four older chapters brought to this level: added to and refined, nothing removed, each change clearly better on a phone and a desktop", "begins when this chapter is done, working backwards from the tree near Old Changi Hospital; being made ready now: every film of every chapter filmed as it is, a check that stops a build if anything is missing, and the film-maker’s camera for older films", 'open'),
         ("The new footsteps and breaths, by ear", "they had not reached the live game until build 197 (a packing fault of mine, mended and guarded); nobody has listened to them: I cannot hear", 'you'),
         ("The opening’s pause and stutter", "every cause found is mended; I cannot make it happen here, so only your phone can say", 'you'),
         ("DON’T MOVE by holding the phone itself still", "live since 131, never tried on a real phone: nothing here has that sensor", 'you'),
