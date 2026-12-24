@@ -3,10 +3,10 @@
 import sys, json, os, numpy as np
 D = sys.argv[1]; FL = sys.argv[2:] or sorted({f.rsplit('.', 2)[0] for f in os.listdir(D) if f.endswith('.json')})
 for F in FL:
-    for N in ('phone', 'desk'):
+    for N in ('phone', 'low', 'desk'):
         p = f'{D}/{F}.{N}.json'
         if not os.path.exists(p) or not os.path.getsize(p): continue
-        d = json.load(open(p)); R = d['rows']; K = [k for k in d['keys'] if k[2]] if d['keys'] and d['keys'][0][2] else ([d['keys'][0]] if d['keys'] else []) + [k for k in d['keys'][1:] if k[2]]; A = 390 / 844 if N == 'phone' else 1280 / 720
+        d = json.load(open(p)); R = d['rows']; K = [k for k in d['keys'] if k[2]] if d['keys'] and d['keys'][0][2] else ([d['keys'][0]] if d['keys'] else []) + [k for k in d['keys'][1:] if k[2]]; A = {'phone': 390 / 844, 'low': 384 / 650, 'desk': 1280 / 720}[N]
         for i, k in enumerate(K):
             t0 = k[0]; t1 = K[i + 1][0] if i + 1 < len(K) else d['end']; rs = [r for r in R if t0 + 0.03 <= r[0] < t1 - 0.03]
             if len(rs) < 6: continue

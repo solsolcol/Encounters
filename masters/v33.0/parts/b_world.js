@@ -1903,7 +1903,9 @@
       /* (the picture at this share of the screen's own pixels, its edges smoothed by four samples: a phone's was 0.45 with
          none, and its glass showed every edge of the room in steps (CP5.1's pictures, 18 Dec 2026); a phone is held to the
          desktop's standard, v26.1) */
-      const K = 0.62;
+      /* (24 Dec 2026, a blind judge of the mirror films: "the woman in the mirror wears another shirt ... her eyes are smears exactly where the shot is closest": the glass's picture has six tenths of the screen's points each way, and her stripes are finer than that) IN A FILM, WHERE SOMEBODY'S HEAD
+         STANDS LARGER THAN A TWELFTH OF THE PICTURE IN THE GLASS, IT HAS ALL OF THEM. Told at a cut alone (the lens gone a hand's breadth or more between two drawings), so that its sharpness never changes in a shot and its paper is cut anew only where the picture changes anyway */
+      let K = 0.62; const kAt = new THREE.Vector3(0, -999, 0), kV = new THREE.Vector3(), glassK = (v, th) => { if (kAt.distanceToSquared(v) > 0.04 || !F1.film) { let big = 0; if (F1.film) for (const w of ['cheryl', 'zavier']) { const P = cast[w]; if (P && P.ready && P.head && P.group.visible && !P.hidden) { P.head.getWorldPosition(kV); const d = kV.distanceTo(v); if (d < 6) big = Math.max(big, 0.25 / (2 * d * th)); } } K = big > 0.083 ? 1 : 0.62; } kAt.copy(v); };
       const tm = new THREE.Matrix4(), cam = new THREE.PerspectiveCamera(), pl = new THREE.Plane(), nrm = new THREE.Vector3(), at = new THREE.Vector3(),
             eye = new THREE.Vector3(), rot = new THREE.Matrix4(), look = new THREE.Vector3(), view = new THREE.Vector3(), tgt = new THREE.Vector3(),
             clip = new THREE.Vector4(), q = new THREE.Vector4(), corners = [0, 1].flatMap(() => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => new THREE.Vector3(x * gw / 2, y * gh / 2, 0)));      // (the glass flat, and the glass bulging: the second four come forward with `press`)
@@ -2012,8 +2014,7 @@
       const draw = function (renderer, sc, camera) {
         if (MIR.busy || !camera.isPerspectiveCamera) return;
         renderer.getDrawingBufferSize(MIR.sz);
-        const w = Math.max(64, Math.round(MIR.sz.x * K)), h = Math.max(64, Math.round(MIR.sz.y * K));
-        if (rt.width !== w || rt.height !== h) rt.setSize(w, h);
+        glassK(cam.position, Math.tan((camera.fov || 60) * Math.PI / 360)); const w = Math.max(64, Math.round(MIR.sz.x * K)), h = Math.max(64, Math.round(MIR.sz.y * K)); if (rt.width !== w || rt.height !== h) rt.setSize(w, h);
         at.setFromMatrixPosition(glass.matrixWorld); eye.setFromMatrixPosition(camera.matrixWorld);
         rot.extractRotation(glass.matrixWorld); nrm.set(0, 0, 1).applyMatrix4(rot);
         view.subVectors(at, eye); if (view.dot(nrm) > 0) return;                       // (the lens behind the glass)

@@ -167,6 +167,7 @@
     { const sfx = api.sfx;
       /* (23 Dec 2026: each blow set so that its HIT falls as the glass shakes: two of the three takes hold their hit back 0.67 and 0.76 s (sound/picks.json `hit`; play has done so since R48) and were heard that
          long after the mirror had moved; and with each the mirror's own rattle, its hit 0.1 s in: R50, "with a mirror shaking sound") */
+      sfx(T.b1 - 1.6, 'u55rattle', 0.14);      // (the first sign: c_yfilm.js `omen`)
       sfx(T.b1 - 0.07, 'u55bang2', 0.95); sfx(T.b1 - 0.1, 'u55rattle', 0.7); sfx(T.b1 + 0.05, 'u55bulge', 0.45);
       sfx(T.b2 - 0.67, 'u55bang', 0.9); sfx(T.b2 - 0.1, 'u55rattle', 0.75); sfx(T.b3 - 0.76, 'u55bang3', 0.95); sfx(T.b3 - 0.1, 'u55rattle', 0.8); sfx(T.b3 + 0.05, 'u55bulge', 0.5);
       sfx(T.trip + 0.02, 'u55quick', 0.8); }
