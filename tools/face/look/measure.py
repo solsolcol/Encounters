@@ -19,13 +19,13 @@ C0 = cv2.VideoCapture(src); fps = C0.get(5); W, H = int(C0.get(3)), int(C0.get(4
 D = mk(vision.RunningMode.IMAGE, min_face_detection_confidence=0.35, min_face_presence_confidence=0.35)
 def lift(im, tgt=0.42):
     g = max(0.02, im.mean() / 255); e = max(0.35, min(1.0, math.log(tgt) / math.log(g))); return (255 * np.power(np.arange(256) / 255.0, e)).astype(np.uint8)
-X = []; small = []
+X = []; small = []; R1 = 960 / max(W, H); QF = 3 / R1                                    # the finding pass at 960 on the longer side, whatever the picture's shape (a phone's is tall)
 for im in frames(6):
-    sm = cv2.resize(im, (960, 540), interpolation=cv2.INTER_AREA); small.append(sm[::3, ::3].copy()); r = D.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=cv2.cvtColor(lift(sm)[sm], cv2.COLOR_BGR2RGB)))
+    sm = cv2.resize(im, (round(W * R1), round(H * R1)), interpolation=cv2.INTER_AREA); small.append(sm[::3, ::3].copy()); r = D.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=cv2.cvtColor(lift(sm)[sm], cv2.COLOR_BGR2RGB)))
     if r.face_landmarks: q = r.face_landmarks[0]; xs = [p.x * W for p in q]; ys = [p.y * H for p in q]; X.append((min(xs), min(ys), max(xs), max(ys)))
 if not X: print('NO FACE', src, A, B); sys.exit(1)
 X = np.array(X); x0, y0, x1, y1 = np.percentile(X[:, 0], 5), np.percentile(X[:, 1], 5), np.percentile(X[:, 2], 95), np.percentile(X[:, 3], 95); fw = float(np.median(X[:, 2] - X[:, 0])); m = fw * 0.45
-x0, y0, x1, y1 = int(max(0, x0 - m)), int(max(0, y0 - m)), int(min(W, x1 + m)), int(min(H, y1 + m)); k = 420 / fw; del D; LUT = lift(np.concatenate([f[y0 // 6:max(y0 // 6 + 2, y1 // 6), x0 // 6:max(x0 // 6 + 2, x1 // 6)].reshape(-1, 3) for f in small])[None])
+x0, y0, x1, y1 = int(max(0, x0 - m)), int(max(0, y0 - m)), int(min(W, x1 + m)), int(min(H, y1 + m)); k = 420 / fw; del D; LUT = lift(np.concatenate([f[int(y0 / QF):max(int(y0 / QF) + 2, int(y1 / QF)), int(x0 / QF):max(int(x0 / QF) + 2, int(x1 / QF))].reshape(-1, 3) for f in small])[None])
 L = mk(vision.RunningMode.IMAGE if IMG else vision.RunningMode.VIDEO, **({} if IMG else dict(min_face_detection_confidence=0.35, min_face_presence_confidence=0.35, min_tracking_confidence=0.35))); names = None; S = []; M = []; P = []; ok = []
 n = 0
 for i, im in enumerate(frames()):
