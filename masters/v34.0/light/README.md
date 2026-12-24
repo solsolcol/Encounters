@@ -5,11 +5,11 @@
 
 **Whose.** p55cheryl, p55cherylh, p55zav, p55zavh, p55clerk (each standing in Idle_3) and p55drv (in his seat).
 
-**When it is made again.** Whenever one of those six files is made again so that its POINTS change (people.sh, faces.sh, newface.sh, anything that cuts, welds, orders or re-exports the mesh): `sh masters/v34.0/light/make.sh <a scratch folder>` from the repo root, about three minutes. Not when only a take or a picture in the file changes: her walk of R207 was
+**When it is made again.** Whenever one of those six files is made again so that its POINTS change (people.sh, faces.sh, newface.sh, anything that cuts, welds, orders or re-exports the mesh): `sh masters/v34.0/light/make.sh <a scratch folder>` from the repo root, about six minutes. Not when only a take or a picture in the file changes: her walk of R207 was
 laid in p55cheryl.glb the same day and its 34,171 points are the same numbers in the same order (compared). What goes wrong otherwise: a body whose COUNT of points changed is drawn wholly open (flat, never wrong), but one whose points were only put in ANOTHER ORDER keeps its count and would be shaded in the wrong places, and nothing warns of it: so
 after any mesh work on these six, run it.
 
-**How.** `dump.mjs` writes a body posed as it stands; `sky.cpp` traces 256 ways out of every point; `packsky.mjs` packs them. Switches in the game (b_worldz_people.js `PL`): `k` 0 takes the place's light off the people, `sheen` 0 the hair's shine; `foot` 0 in a_head.js GRADES gives the old blacks back.
+**How.** `dump.mjs` writes a body posed as it stands; `sky.cpp` traces 256 ways out of every point; `skymend.mjs` lays that together with the same pose traced knowing of layers and with five more poses (what an arm, a hand or a leg touches in one pose is not black for good; nothing that was open is changed; the head keeps its plain trace: BUG 1 of HUNT-WORLD, 24 Dec 2026, the night clerk's neck); `packsky.mjs` packs them. Switches in the game (b_worldz_people.js `PL`): `k` 0 takes the place's light off the people, `sheen` 0 the hair's shine; `foot` 0 in a_head.js GRADES gives the old blacks back.
 
 # The light on people where the walls keep their own (`assets/w55ltp.glb`, key `w55ltp`) and what a place gives back (`assets/w55env.glb`, key `w55env`; the evening of 24 Dec 2026)
 
