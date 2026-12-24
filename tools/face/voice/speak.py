@@ -3,6 +3,7 @@
 #         [--notes <file>]  { "ch55k3": { "feel": { "fear": 0.6 } | [[seconds, { ... }], ...], "as": "Claire" }, ... }: what the line feels, on NVIDIA's ten names (net.py EMO); no note, nothing asked
 #         [--out <folder>]  where <line>.npz goes (A2F3_HOME/faces): w (frames x 52, 60 a second), names, lip (mm between the lips), say (every sound and word with its time)
 #         [--again]         made again though it is there: a line is otherwise made once for each take, feeling and actor, so a stop loses nothing
+#         [--words]         a thought, said over a shut mouth: only its words laid on the take, no lips made
 #   What it does with a line: its words laid on the take (say.py); the network's whole skin for that voice and feeling (net.py); the lips' own gap kept as the skin becomes shapes, and the
 #   script's own p, b and m finished where the network left them open; this person's own measure; then the numbers that refuse it (CHECK below). Nothing here ever runs on a phone.
 import os, sys, re, json, hashlib, time, subprocess, numpy as np
@@ -45,6 +46,11 @@ def check(g, P):                                          # what refuses a line:
 
 HEADS = {}
 def head(idn): return HEADS.setdefault(idn, Head(idn, sym=SYM[idn]))
+def thought(key, r, out):
+    f = take(key)
+    if not f: return print(f'{key}: no take')
+    x = wav(f); L = say.lay(r.get('text') or '', x); n = int(round(len(x) / 16000 * 60)) + 1; H = head('Claire'); np.savez_compressed(f'{out}/{key}.npz', w=np.zeros((n, H.N), np.float32), names=np.array(H.names), lip=np.zeros(n, np.float32), fps=60, actor='', take=hashlib.sha1(open(f, 'rb').read()).hexdigest()[:16], say=json.dumps(L, ensure_ascii=False))
+    print(f"{key} ({r.get('who')}) {len(x) / 16000:.2f} s: {len(L['words'])} words laid, a shut mouth" + (f"; not in the lists: {' '.join(L['miss'])}" if L['miss'] else ''), flush=True); return True
 def make(key, r, note, out, again=False):
     f = take(key)
     if not f: return print(f'{key}: no take')
@@ -62,7 +68,7 @@ def make(key, r, note, out, again=False):
     return not bad
 
 if __name__ == '__main__':
-    A = sys.argv[1:]; opt = lambda n, d=None: (A.pop(A.index(n) + 1), A.remove(n))[0] if n in A else d; notes = opt('--notes'); out = opt('--out', HOME + 'faces'); again = '--again' in A; A = [a for a in A if a != '--again']
+    A = sys.argv[1:]; opt = lambda n, d=None: (A.pop(A.index(n) + 1), A.remove(n))[0] if n in A else d; notes = opt('--notes'); out = opt('--out', HOME + 'faces'); again = '--again' in A; words = '--words' in A; A = [a for a in A if a not in ('--again', '--words')]
     V = registry(); N = json.load(open(notes)) if notes else {}; K = [k for a in A for k in ([i for i, r in V.items() if r.get('ch') == a[1:] and r.get('who')] if a.startswith('@') else [a])]
-    net.fetch(); os.makedirs(HOME + 'cache', exist_ok=True); os.makedirs(out, exist_ok=True); ok = [make(k, V.get(k, {}), N.get(k, {}), out, again) for k in K]; bad = [k for k, q in zip(K, ok) if q is False]
+    net.fetch(); os.makedirs(HOME + 'cache', exist_ok=True); os.makedirs(out, exist_ok=True); ok = [thought(k, V.get(k, {}), out) if words else make(k, V.get(k, {}), N.get(k, {}), out, again) for k in K]; bad = [k for k, q in zip(K, ok) if q is False]
     print(f'{len(K)} lines, {len(bad)} refused' + (': ' + ' '.join(bad) if bad else '')); sys.exit(1 if bad else 0)

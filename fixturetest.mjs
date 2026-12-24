@@ -4551,10 +4551,12 @@ K.tagFilmInside = await tagCheckSrc('film', `
 /* 65 · A LOSS THAT BEGINS AGAIN: the card (its own state, the chapter's words), its guard, and on BEGIN AGAIN the run as the
    mode held it; five running leave the same fight as the first (and from the third the second button) */
 const retryOnce = async (i) => {
-  await tagEval(`kit.award('sanity', -7); kit.award('awareness', -3); window.__lr = null; const pr = st.fightLose(); window.__lrOk = !!pr && typeof pr.then === 'function'; if (window.__lrOk) pr.then(r => { window.__lr = r; }); return true;`);
+  await tagEval(`kit.award('sanity', -7); kit.award('awareness', -3); window.__lr = null; const pr = st.fightLose(); window.__lrOk = !!pr && typeof pr.then === 'function'; window.__lrEarly = E.retryPress('again'); if (window.__lrOk) pr.then(r => { window.__lr = r; }); return true;`);
+  /* (the press inside the card's first 0.6 s is made in the very task that opened it: asked a call later, on a busy machine it came after the guard, was rightly taken, and
+     the card was gone before the click this waits for: 24 Dec 2026, beside another program's work) */
   await tagUntil(`return E.getState() === 'retry';`, 20000);
   const card = await tagEval(`
-    const early = E.retryPress('again');
+    const early = window.__lrEarly;
     const c = document.getElementById('retryCard');
     return { early, open: !c.classList.contains('hide') && E.retryState().open, label: document.getElementById('rtLabel').textContent,
              line: document.getElementById('rtLine').textContent, again: document.getElementById('rtAgain').textContent,
