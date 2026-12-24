@@ -1,0 +1,26 @@
+{
+ "id": "24231303-HOWED",
+ "by": "H-OWED",
+ "commit": "0cfdf3983493fe3e235f4f7d2bf18b06a72fc97a",
+ "jobs": [
+  {
+   "name": "finale phone",
+   "run": "NODRAW=1 node tools/exam/exam.mjs e5c4 --screens phone --only play-phone-A --out $FARM_OUT; NODRAW=1 node tools/exam/exam.mjs e5c5 --screens phone --out $FARM_OUT",
+   "mins": 58,
+   "want": "build browser"
+  },
+  {
+   "name": "finale small",
+   "run": "NODRAW=1 node tools/exam/exam.mjs e5c4 --screens small --only play-small-A --out $FARM_OUT; NODRAW=1 node tools/exam/exam.mjs e5c5 --screens small --out $FARM_OUT",
+   "mins": 58,
+   "want": "build browser"
+  },
+  {
+   "name": "finale desktop",
+   "run": "NODRAW=1 node tools/exam/exam.mjs e5c4 --screens desktop --only play-desktop-A --out $FARM_OUT; NODRAW=1 node tools/exam/exam.mjs e5c5 --screens desktop --out $FARM_OUT",
+   "mins": 58,
+   "want": "build browser"
+  }
+ ],
+ "patch": "24231303-HOWED.patch"
+}
