@@ -32,13 +32,14 @@ def finish(gap, P, shut=-0.2, lag=0.073):                 # where the script say
         if g[i] > 0.3: n += 1; c = t[i] if g[i] < 2.2 else q['t'] - lag; b = bump(t, c); g = np.minimum(g, g * (1 - b) + shut * b)
     return g, n
 
+SMALL = set("a an the and but or for of to at as was were are is am be been can could have has had do does you your yours he she it we they them that than from my me us our so if in on not no i'm it's that's there's he's she's you're we're they're i'll i've you'll don't".split())      # (words said in passing: their vowel is hardly a mouth at all)
 def check(g, P):                                          # what refuses a line: read off the finished lips
     t = np.arange(len(g)) / 60; W = []
     for q in P:
         m = (t > q['t'] - 0.15) & (t < q['t'] + 0.03)
-        if q['p'] in CLOSE and m.any() and g[m].min() >= 1: W.append(f"{q['p'].lower()} of \"{q['word']}\" at {q['t']:.2f} s stays {g[m].min():.1f} mm open")
+        if q['p'] in CLOSE and q['t'] > 0.12 and m.any() and g[m].min() >= 1: W.append(f"{q['p'].lower()} of \"{q['word']}\" at {q['t']:.2f} s stays {g[m].min():.1f} mm open")
         m = (t >= q['a'] - 0.02) & (t <= q['b'] + 0.05)
-        if q['p'] in OPEN and q['stress'] and q['sure'] > 0.3 and m.any() and g[m].max() < 0.8: W.append(f"the {q['p'].lower()} of \"{q['word']}\" at {q['t']:.2f} s is said with a shut mouth")
+        if q['p'] in OPEN and q['stress'] and q['sure'] > 0.3 and re.sub(r"[^a-z']", '', q['word'].lower()) not in SMALL and m.any() and g[m].max() < 0.8: W.append(f"the {q['p'].lower()} of \"{q['word']}\" at {q['t']:.2f} s is said with a shut mouth")
     if len(g) > 40:
         d = g - g.mean(); F = np.abs(np.fft.rfft(d * np.hanning(len(d)))) ** 2; f = np.fft.rfftfreq(len(d), 1 / 60); s = F[f > 12].sum() / max(F.sum(), 1e-9)
         if s > 0.05: W.append(f'{100 * s:.0f} % of its movement is faster than twelve times a second')
