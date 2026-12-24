@@ -700,3 +700,6 @@ SINCE BUILD 170 (23 Dec 2026, R125's debug, docs/V33.0-E5C5-CODEREVIEW.md). LIST
   chaptertest's new check (no code swallowed by a comment) names it as a reminder on every run instead of failing.
 - **F (24 Dec 2026, found while playing the finale whole): the paper's rustle as a question opens is silent the first time in every chapter** (main.js startDecision plays `paper` before it asks for it to be unpacked). One line
   in the engine; it touches every chapter, so it is listed and left (v19.2). The finale unpacks it ahead for itself since build 171.
+- **G (24 Dec 2026, found by the faces' research): episode 4 chapter 4's films draw Amma, Mala and Ravi from their lighter bodies however near the lens comes** (Amma at 0.74 m, Mala 0.95, Ravi 0.67; 185 s of readable faces; their full
+  bodies are loaded and hidden). Its films never call the code that chooses the body (src/chapters/e4/e4c4.js: `peopleLevels` runs only in play; every later chapter calls it in films too). Against v26.5, live since that chapter's build. An
+  old chapter's fault: listed for his word, not touched (v26.12).

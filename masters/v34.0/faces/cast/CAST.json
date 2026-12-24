@@ -1,0 +1,4704 @@
+{
+ "made": "CAST of episodes 1 to 5, build 170 (24 Dec 2026)",
+ "px": "pixels of a 780 x 1688 phone picture",
+ "score": "seconds a talking face of 120 px or more is seen in films x how large (240 px = 1, never under 0.35) + half the seconds they talk in play beside the player + 0.15 x the other seconds their face is readable in films",
+ "chapters_scanned": [
+  "ch1",
+  "ch2",
+  "ch3",
+  "ch4",
+  "ch5",
+  "e2c1",
+  "e2c2",
+  "e2c3",
+  "e2c4",
+  "e2c5",
+  "e3c1",
+  "e3c2",
+  "e3c3",
+  "e3c4",
+  "e3c5",
+  "e4c1",
+  "e4c2",
+  "e4c3",
+  "e4c4",
+  "e4c5",
+  "e5c1",
+  "e5c2",
+  "e5c3",
+  "e5c4",
+  "e5c5"
+ ],
+ "people": [
+  {
+   "key": "pho",
+   "name": "Grandmaster Pho",
+   "sex": "man",
+   "whose": "Chad's own model",
+   "chapters": [
+    "e4c3",
+    "e4c4",
+    "e4c5",
+    "e5c1",
+    "e5c2"
+   ],
+   "speaks_in": {
+    "e4c3": [
+     30,
+     126.5
+    ],
+    "e4c4": [
+     33,
+     187.9
+    ],
+    "e4c5": [
+     111,
+     380.9
+    ],
+    "e5c1": [
+     40,
+     223.5
+    ],
+    "e5c2": [
+     13,
+     96.9
+    ]
+   },
+   "files": [
+    "pho",
+    "p5pho",
+    "phof"
+   ],
+   "full": "pho",
+   "lines": 227,
+   "seconds": 1015.7,
+   "film_seconds": 665.7,
+   "talking_face_seen_s": 403.8,
+   "talking_face_readable_s": 403.8,
+   "talking_px_median": 333,
+   "play_seconds": 516.5,
+   "heard_only_s": 41.7,
+   "face_readable_s": 937.2,
+   "face_large_s": 712.3,
+   "largest_px": 819,
+   "largest_where": "e5c1 ending A 0.79 m, lens 35",
+   "nearest_in_play": {
+    "m": 0.36,
+    "px": 784,
+    "chapter": "e4c4"
+   },
+   "body_tris": 168029,
+   "head_tris": 7718,
+   "bones": 231,
+   "head_bone_names": [
+    "mixamorig:Head",
+    "mixamorig:HeadTop_End",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 8.7,
+   "eyes_mouth_hair": "painted eyes, closed lips, cropped grey hair painted on; a skin-coloured flake lies over his left iris",
+   "rest": "calm, chin lifted",
+   "rule": "His own file: \"His models as delivered: never alter his files or their paint ... a scan's own flaws stay\" (v12.4). An added face file leaves its bytes as they are; closing the eyes, a mouth's inside and any repainting change what is SEEN, so his word first, on a picture. His look D, \"unlit, except for the robe\"; \"never put lit against it again\" (v24.52).",
+   "recipe": "stops at his bones' names, and would read his robe: his file has three pieces and the tool reads the first. Through a cleaned copy it measures (iris 11.7 mm), one eye misread at the flake",
+   "needs": "an as-delivered mode; the face's own piece chosen; shapes that show WITHOUT light: his face is drawn as its own paint, so a crease made by shape alone will not be seen (outline, lids, lips and jaw will)",
+   "wave": 1,
+   "why": "404 s of talking face in films in five chapters, more than anyone, and 517 s beside the player",
+   "measured": {
+    "by": "through a cleaned copy (bone names, the face's own piece)",
+    "eye_high": [
+     5.83,
+     5.74
+    ],
+    "eye_wide": [
+     18.0,
+     14.94
+    ],
+    "iris": [
+     12.0,
+     11.38
+    ],
+    "scale": 0.84999,
+    "plan": [
+     "the iris reads 11.7 mm across: a real one is 11 to 13, so the body's height is right",
+     "skin over the eyes at 0.86 of the cheek: shade taken out 0.00",
+     "it faces -37 degrees down: left; under the eyes alone the light evened",
+     "eyes 5.8 and 5.7 high, 18.0 and 14.9 wide: raised 2.00, widened 0.97 and 2.50 at each corner, the lid's edge shaded 0.70",
+     "brows end -2.1 and -1.5 mm short of the inner corners: left",
+     "the eyes stand 3.5 and 9094.4 mm before their outer corners: forward 0.8, the corners back 3.2 and 0.6 (8.8 and 9097.0 in all); no fold over the lid",
+     "skin under the eyes at 0.86 of the cheek"
+    ],
+    "unread": false
+   },
+   "score": 742.1,
+   "rank": 1
+  },
+  {
+   "key": "zavier",
+   "name": "Master Zavier, grown (the player)",
+   "sex": "man",
+   "whose": "made here (Meshy, his way), from Chad's photograph",
+   "chapters": [
+    "e4c5",
+    "e5c5"
+   ],
+   "speaks_in": {
+    "e3c1": [
+     24,
+     110.0
+    ],
+    "e3c2": [
+     22,
+     106.3
+    ],
+    "e3c3": [
+     50,
+     291.6
+    ],
+    "e3c4": [
+     52,
+     268.5
+    ],
+    "e3c5": [
+     79,
+     371.5
+    ],
+    "e4c1": [
+     40,
+     145.4
+    ],
+    "e4c2": [
+     42,
+     176.2
+    ],
+    "e4c3": [
+     52,
+     266.5
+    ],
+    "e4c4": [
+     22,
+     90.5
+    ],
+    "e4c5": [
+     34,
+     126.9
+    ],
+    "e5c1": [
+     38,
+     111.4
+    ],
+    "e5c2": [
+     52,
+     157.7
+    ],
+    "e5c3": [
+     55,
+     167.8
+    ],
+    "e5c4": [
+     197,
+     647.9
+    ],
+    "e5c5": [
+     74,
+     351.2
+    ]
+   },
+   "files": [
+    "p55zavh",
+    "p55zav",
+    "p5zavierh",
+    "p5zavier"
+   ],
+   "full": "p55zavh",
+   "lines": 833,
+   "seconds": 3389.4,
+   "film_seconds": 2781.4,
+   "talking_face_seen_s": 264.3,
+   "talking_face_readable_s": 257.5,
+   "talking_px_median": 514,
+   "play_seconds": 1258.1,
+   "heard_only_s": 4.3,
+   "face_readable_s": 330.6,
+   "face_large_s": 284.8,
+   "largest_px": 1295,
+   "largest_where": "e5c5 ending A 0.91 m, lens 26",
+   "nearest_in_play": {
+    "m": 0.37,
+    "px": 1011,
+    "chapter": "e4c5"
+   },
+   "body_tris": 363422,
+   "head_tris": 180660,
+   "bones": 66,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 11,
+   "head_pieces": 4,
+   "sheet": "2048x2048",
+   "file_mb": 5.8,
+   "eyes_mouth_hair": "ball, lids, lashes, mouth made; hair modelled",
+   "rest": "calm",
+   "rule": "His picks, one by one (R122 to R169); play stays his eyes (v24.56, R73).",
+   "recipe": "has his face (faces.sh, not the recipe)",
+   "needs": "the new shapes on the same face; e4c5's fight still draws his older body with no face",
+   "wave": 0,
+   "why": "the player: 258 s of his talking face in the finale's films",
+   "measured": null,
+   "score": 268.5,
+   "rank": 2
+  },
+  {
+   "key": "cheryl",
+   "name": "Cheryl, his friend",
+   "sex": "woman",
+   "whose": "made here (Meshy, his way)",
+   "chapters": [
+    "e5c5"
+   ],
+   "speaks_in": {
+    "e5c5": [
+     59,
+     288.1
+    ]
+   },
+   "files": [
+    "p55cherylh",
+    "p55cheryl"
+   ],
+   "full": "p55cherylh",
+   "lines": 59,
+   "seconds": 288.1,
+   "film_seconds": 223.9,
+   "talking_face_seen_s": 161.9,
+   "talking_face_readable_s": 150.6,
+   "talking_px_median": 404,
+   "play_seconds": 64.4,
+   "heard_only_s": 0.0,
+   "face_readable_s": 224.9,
+   "face_large_s": 182.6,
+   "largest_px": 1095,
+   "largest_where": "e5c5 ending C 0.64 m, lens 36",
+   "nearest_in_play": {
+    "m": 0.38,
+    "px": 764,
+    "chapter": "e5c5"
+   },
+   "body_tris": 348698,
+   "head_tris": 141428,
+   "bones": 24,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 11,
+   "head_pieces": 4,
+   "sheet": "2048x2048",
+   "file_mb": 5.0,
+   "eyes_mouth_hair": "ball, lids, lashes, mouth made; hair modelled",
+   "rest": "calm",
+   "rule": "Her own recipe (faces.sh); strictly platonic looks (R37).",
+   "recipe": "has her face (faces.sh, not the recipe)",
+   "needs": "the new shapes on the same face",
+   "wave": 0,
+   "why": "",
+   "measured": null,
+   "score": 193.9,
+   "rank": 3
+  },
+  {
+   "key": "owner",
+   "name": "the amulet shop owner",
+   "sex": "man",
+   "whose": "Chad's own model",
+   "chapters": [
+    "e3c3",
+    "e3c4",
+    "e3c5",
+    "e4c1"
+   ],
+   "speaks_in": {
+    "e3c3": [
+     12,
+     65.3
+    ],
+    "e3c4": [
+     3,
+     14.2
+    ],
+    "e3c5": [
+     11,
+     123.8
+    ],
+    "e4c1": [
+     1,
+     1.2
+    ]
+   },
+   "files": [
+    "owner"
+   ],
+   "full": "owner",
+   "lines": 27,
+   "seconds": 204.4,
+   "film_seconds": 98.1,
+   "talking_face_seen_s": 45.8,
+   "talking_face_readable_s": 41.9,
+   "talking_px_median": 224,
+   "play_seconds": 110.0,
+   "heard_only_s": 0.0,
+   "face_readable_s": 150.6,
+   "face_large_s": 30.9,
+   "largest_px": 560,
+   "largest_where": "e3c5 card 1.28 m, lens 34",
+   "nearest_in_play": {
+    "m": 0.6,
+    "px": 503,
+    "chapter": "e3c3"
+   },
+   "body_tris": 149472,
+   "head_tris": 20284,
+   "bones": 28,
+   "head_bone_names": [
+    "mixamorig:Head",
+    "mixamorig:HeadTop_End",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 3.0,
+   "eyes_mouth_hair": "painted eyes, closed lips, side-parted hair, grey sides",
+   "rest": "stern",
+   "rule": "His own file: \"His models as delivered: never alter his files or their paint ... a scan's own flaws stay\" (v12.4). An added face file leaves its bytes as they are; closing the eyes, a mouth's inside and any repainting change what is SEEN, so his word first, on a picture.",
+   "recipe": "stops at his bones' names (\"mixamorig:Head\"); measured through a cleaned copy",
+   "needs": "an as-delivered mode; specks of stray paint near the eyes and lips will stretch",
+   "wave": 3,
+   "why": "",
+   "measured": {
+    "by": "through a cleaned copy (bone names, the face's own piece)",
+    "eye_high": [
+     7.34,
+     6.38
+    ],
+    "eye_wide": [
+     20.16,
+     19.86
+    ],
+    "iris": [
+     12.11,
+     11.82
+    ],
+    "scale": 0.85,
+    "plan": [
+     "the iris reads 12.0 mm across: a real one is 11 to 13, so the body's height is right",
+     "skin over the eyes at 0.97 of the cheek: shade taken out 0.00",
+     "it faces -5 degrees down: left; under the eyes alone the light evened",
+     "eyes 7.3 and 6.4 high, 20.2 and 19.9 wide: raised 1.54, widened 1.77 and 1.92 at each corner, the lid's edge shaded 0.70",
+     "brows end 2.9 and 3.2 mm short of the inner corners: drawn in 2.3 and 2.5",
+     "the eyes stand 4.7 and 3.9 mm before their outer corners: forward 2.0, the corners back 1.6 and 2.4 (9.6 and 9.6 in all); no fold over the lid",
+     "skin under the eyes at 0.90 of the cheek"
+    ],
+    "unread": false
+   },
+   "score": 110.4,
+   "rank": 4
+  },
+  {
+   "key": "lersichin",
+   "name": "Lersi Chin",
+   "sex": "man",
+   "whose": "Chad's own model",
+   "chapters": [
+    "e4c2"
+   ],
+   "speaks_in": {
+    "e4c2": [
+     25,
+     107.7
+    ]
+   },
+   "files": [
+    "lersichin"
+   ],
+   "full": "lersichin",
+   "lines": 25,
+   "seconds": 107.7,
+   "film_seconds": 88.2,
+   "talking_face_seen_s": 80.4,
+   "talking_face_readable_s": 80.4,
+   "talking_px_median": 417,
+   "play_seconds": 19.4,
+   "heard_only_s": 0.0,
+   "face_readable_s": 165.8,
+   "face_large_s": 159.3,
+   "largest_px": 692,
+   "largest_where": "e4c2 clear 1.22 m, lens 36",
+   "nearest_in_play": {
+    "m": 0.96,
+    "px": 396,
+    "chapter": "e4c2"
+   },
+   "body_tris": 179247,
+   "head_tris": 17585,
+   "bones": 28,
+   "head_bone_names": [
+    "mixamorig:Head",
+    "mixamorig:HeadTop_End",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "4096x4096",
+   "file_mb": 7.4,
+   "eyes_mouth_hair": "painted eyes, closed lips, a tall topknot of beads, a red mark on the brow, stubble",
+   "rest": "calm",
+   "rule": "His own file: \"His models as delivered: never alter his files or their paint ... a scan's own flaws stay\" (v12.4). An added face file leaves its bytes as they are; closing the eyes, a mouth's inside and any repainting change what is SEEN, so his word first, on a picture. His light is white only (v25.5).",
+   "recipe": "stops at his bones' names (\"mixamorig:Head\"); measured through a cleaned copy",
+   "needs": "an as-delivered mode; the red mark must ride with a raised brow (it is in the sheet: it will)",
+   "wave": 3,
+   "why": "",
+   "measured": {
+    "by": "through a cleaned copy (bone names, the face's own piece)",
+    "eye_high": [
+     5.9,
+     4.8
+    ],
+    "eye_wide": [
+     19.86,
+     21.96
+    ],
+    "iris": [
+     12.11,
+     10.92
+    ],
+    "scale": 0.85,
+    "plan": [
+     "the iris reads 11.5 mm across: a real one is 11 to 13, so the body's height is right",
+     "skin over the eyes at 0.71 of the cheek: shade taken out 0.33",
+     "it faces 9 degrees down: left; under the eyes alone the light evened",
+     "drawn 7.4 and 6.7 high with its painted lash line on: the raise may go to 2.69",
+     "eyes 5.9 and 4.8 high, 19.9 and 22.0 wide: raised 2.69, widened 1.92 and 0.87 at each corner, the lid's edge shaded 0.70",
+     "brows end -0.1 and -3.0 mm short of the inner corners: left",
+     "the eyes stand 4.5 and 3.6 mm before their outer corners: forward 0.8, the corners back 3.2 and 3.2 (9.5 and 8.6 in all); no fold over the lid",
+     "skin under the eyes at 0.69 of the cheek"
+    ],
+    "unread": false
+   },
+   "score": 102.9,
+   "rank": 5
+  },
+  {
+   "key": "pong",
+   "name": "Pong",
+   "sex": "man",
+   "whose": "Chad's own model",
+   "chapters": [
+    "e4c1",
+    "e4c2"
+   ],
+   "speaks_in": {
+    "e4c1": [
+     34,
+     141.9
+    ],
+    "e4c2": [
+     10,
+     36.3
+    ]
+   },
+   "files": [
+    "e4pong"
+   ],
+   "full": "e4pong",
+   "lines": 44,
+   "seconds": 178.2,
+   "film_seconds": 99.7,
+   "talking_face_seen_s": 52.4,
+   "talking_face_readable_s": 52.4,
+   "talking_px_median": 338,
+   "play_seconds": 78.6,
+   "heard_only_s": 0.0,
+   "face_readable_s": 101.0,
+   "face_large_s": 78.7,
+   "largest_px": 469,
+   "largest_where": "e4c1 ending B 1 m, lens 52",
+   "nearest_in_play": {
+    "m": 0.36,
+    "px": 878,
+    "chapter": "e4c1"
+   },
+   "body_tris": 89693,
+   "head_tris": 17181,
+   "bones": 28,
+   "head_bone_names": [
+    "mixamorig:Head",
+    "mixamorig:HeadTop_End",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 2.8,
+   "eyes_mouth_hair": "painted eyes, closed lips, short hair with loose locks",
+   "rest": "a slight smile",
+   "rule": "His own file: \"His models as delivered: never alter his files or their paint ... a scan's own flaws stay\" (v12.4). An added face file leaves its bytes as they are; closing the eyes, a mouth's inside and any repainting change what is SEEN, so his word first, on a picture.",
+   "recipe": "stops at his bones' names (\"mixamorig:Head\"); measured through a cleaned copy",
+   "needs": "an as-delivered mode",
+   "wave": 3,
+   "why": "",
+   "measured": {
+    "by": "through a cleaned copy (bone names, the face's own piece)",
+    "eye_high": [
+     8.74,
+     8.47
+    ],
+    "eye_wide": [
+     21.54,
+     19.92
+    ],
+    "iris": [
+     12.03,
+     12.02
+    ],
+    "scale": 0.85,
+    "plan": [
+     "the iris reads 12.0 mm across: a real one is 11 to 13, so the body's height is right",
+     "skin over the eyes at 0.63 of the cheek: shade taken out 0.83",
+     "it faces 19 degrees down: the band lit softer, 0.46",
+     "eyes 8.7 and 8.5 high, 21.5 and 19.9 wide: raised 0.00, widened 1.08 and 1.89 at each corner, the lid's edge shaded 0.67",
+     "brows end -0.5 and -1.1 mm short of the inner corners: left",
+     "the eyes stand 5.2 and 4.2 mm before their outer corners: forward 2.9, the corners back 0.6 and 1.5 (9.7 and 9.6 in all); no fold over the lid",
+     "skin under the eyes at 0.74 of the cheek"
+    ],
+    "unread": false
+   },
+   "score": 99.0,
+   "rank": 6
+  },
+  {
+   "key": "darren",
+   "name": "Darren, taken over in his café",
+   "sex": "man",
+   "whose": "made here (Meshy, his way)",
+   "chapters": [
+    "e5c2",
+    "e5c4"
+   ],
+   "speaks_in": {
+    "e5c2": [
+     21,
+     86.9
+    ]
+   },
+   "files": [
+    "p52darrenh",
+    "p52darren"
+   ],
+   "full": "p52darrenh",
+   "lines": 21,
+   "seconds": 86.9,
+   "film_seconds": 52.9,
+   "talking_face_seen_s": 45.9,
+   "talking_face_readable_s": 45.9,
+   "talking_px_median": 436,
+   "play_seconds": 34.0,
+   "heard_only_s": 0.0,
+   "face_readable_s": 238.9,
+   "face_large_s": 223.7,
+   "largest_px": 1072,
+   "largest_where": "e5c2 call 0.69 m, lens 37",
+   "nearest_in_play": {
+    "m": 0.36,
+    "px": 939,
+    "chapter": "e5c2"
+   },
+   "body_tris": 300000,
+   "head_tris": 148090,
+   "bones": 24,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 4.0,
+   "eyes_mouth_hair": "painted eyes, closed lips, short hair, light moustache",
+   "rest": "tired, blank: it suits being taken over",
+   "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+   "recipe": "takes it as it stands",
+   "needs": "nothing special; Spirit Vision's glow must take the shapes with it (R56's black smoke is on him)",
+   "wave": 1,
+   "why": "239 s readable, 223 s of it large, up to 1,057 px: the largest face in the game after the finale's two",
+   "measured": {
+    "by": "as it stands",
+    "eye_high": [
+     8.15,
+     6.8
+    ],
+    "eye_wide": [
+     21.9,
+     22.26
+    ],
+    "iris": [
+     12.19,
+     11.76
+    ],
+    "scale": 0.85713,
+    "plan": [
+     "the iris reads 12.0 mm across: a real one is 11 to 13, so the body's height is right",
+     "skin over the eyes at 0.82 of the cheek: shade taken out 0.00",
+     "it faces 16 degrees down: the band lit softer, 0.17",
+     "eyes 8.2 and 6.8 high, 21.9 and 22.3 wide: raised 0.93, widened 0.90 and 0.72 at each corner, the lid's edge shaded 0.70",
+     "brows end 4.6 and -0.3 mm short of the inner corners: drawn in 2.5 and 0.0",
+     "the eyes stand 5.1 and 5.0 mm before their outer corners: forward 0.8, the corners back 3.1 and 3.2 (9.6 and 9.6 in all); no fold over the lid",
+     "skin under the eyes at 0.60 of the cheek"
+    ],
+    "unread": false
+   },
+   "score": 91.9,
+   "rank": 7
+  },
+  {
+   "key": "desmond",
+   "name": "Desmond",
+   "sex": "man",
+   "whose": "made here (Meshy, his way)",
+   "chapters": [
+    "e5c3",
+    "e5c4"
+   ],
+   "speaks_in": {
+    "e5c3": [
+     19,
+     64.6
+    ],
+    "e5c4": [
+     17,
+     49.7
+    ]
+   },
+   "files": [
+    "p53desmondh",
+    "p53desmond",
+    "p54desmond"
+   ],
+   "full": "p53desmondh",
+   "lines": 36,
+   "seconds": 114.3,
+   "film_seconds": 41.0,
+   "talking_face_seen_s": 32.9,
+   "talking_face_readable_s": 27.6,
+   "talking_px_median": 534,
+   "play_seconds": 73.3,
+   "heard_only_s": 0.0,
+   "face_readable_s": 57.4,
+   "face_large_s": 52.8,
+   "largest_px": 624,
+   "largest_where": "e5c3 ending B 1.45 m, lens 29",
+   "nearest_in_play": {
+    "m": 0.36,
+    "px": 891,
+    "chapter": "e5c4"
+   },
+   "body_tris": 300000,
+   "head_tris": 44306,
+   "bones": 24,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 3.7,
+   "eyes_mouth_hair": "painted eyes behind thick glasses FUSED to the face (frames painted dark), closed lips, stubble, forehead lines",
+   "rest": "worried: brows already drawn up",
+   "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first. His glasses are Chad's pick, \"Paint the frames dark\" (R69), eyes and brows left untouched then.",
+   "recipe": "runs, but reads the frame as a fold of skin 22 mm in front of the lid: its numbers for him are wrong",
+   "needs": "the frame's points kept out of the face (held still as brows and cheeks move), the lids set behind it",
+   "wave": 1,
+   "why": "",
+   "measured": {
+    "by": "as it stands",
+    "eye_high": [
+     8.1,
+     7.77
+    ],
+    "eye_wide": [
+     19.92,
+     20.04
+    ],
+    "iris": [
+     12.01,
+     12.03
+    ],
+    "scale": 0.85,
+    "plan": [
+     "the iris reads 12.0 mm across: a real one is 11 to 13, so the body's height is right",
+     "skin over the eyes at 0.31 of the cheek: shade taken out 1.00",
+     "it faces 2 degrees down: left; under the eyes alone the light evened",
+     "eyes 8.1 and 7.8 high, 19.9 and 20.0 wide: raised 0.47, widened 1.89 and 1.83 at each corner, the lid's edge shaded 0.66",
+     "brows end -5.5 and 4.6 mm short of the inner corners: drawn in 0.0 and 2.5",
+     "the eyes stand 1.5 and 0.8 mm before their outer corners: forward 3.8, the corners back 3.0 and 3.2 (9.6 and 9.1 in all); the lid lies under a fold that hangs 22.2 mm before it: laid back on it",
+     "skin under the eyes at 0.70 of the cheek"
+    ],
+    "unread": false
+   },
+   "score": 68.7,
+   "rank": 8
+  },
+  {
+   "key": "firstmaster",
+   "name": "the first master, in black",
+   "sex": "man",
+   "whose": "Chad's own model",
+   "chapters": [
+    "e4c1"
+   ],
+   "speaks_in": {
+    "e4c1": [
+     19,
+     95.5
+    ]
+   },
+   "files": [
+    "firstmaster"
+   ],
+   "full": "firstmaster",
+   "lines": 19,
+   "seconds": 95.5,
+   "film_seconds": 19.7,
+   "talking_face_seen_s": 17.4,
+   "talking_face_readable_s": 17.4,
+   "talking_px_median": 235,
+   "play_seconds": 75.7,
+   "heard_only_s": 0.0,
+   "face_readable_s": 87.2,
+   "face_large_s": 52.9,
+   "largest_px": 569,
+   "largest_where": "e4c1 storm 1.01 m, lens 50",
+   "nearest_in_play": {
+    "m": 1.15,
+    "px": 321,
+    "chapter": "e4c1"
+   },
+   "body_tris": 178365,
+   "head_tris": 13763,
+   "bones": 28,
+   "head_bone_names": [
+    "mixamorig:Head",
+    "mixamorig:HeadTop_End",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 4.1,
+   "eyes_mouth_hair": "painted eyes, a moustache over the upper lip, a goatee, a topknot; soft paint with square flecks",
+   "rest": "stern",
+   "rule": "His own file: \"His models as delivered: never alter his files or their paint ... a scan's own flaws stay\" (v12.4). An added face file leaves its bytes as they are; closing the eyes, a mouth's inside and any repainting change what is SEEN, so his word first, on a picture. (his cloth was made black at Chad's ask, v24.0: his word has opened this file once).",
+   "recipe": "stops at his bones' names (\"mixamorig:Head\"); measured through a cleaned copy",
+   "needs": "the moustache and beard ride on the lips and the jaw; an as-delivered mode",
+   "wave": 3,
+   "why": "",
+   "measured": {
+    "by": "through a cleaned copy (bone names, the face's own piece)",
+    "eye_high": [
+     7.03,
+     9.41
+    ],
+    "eye_wide": [
+     21.6,
+     21.36
+    ],
+    "iris": [
+     11.45,
+     11.47
+    ],
+    "scale": 0.85,
+    "plan": [
+     "the iris reads 11.5 mm across: a real one is 11 to 13, so the body's height is right",
+     "skin over the eyes at 0.82 of the cheek: shade taken out 0.00",
+     "it faces 15 degrees down: left; under the eyes alone the light evened",
+     "eyes 7.0 and 9.4 high, 21.6 and 21.4 wide: raised 0.18, widened 1.05 and 1.17 at each corner, the lid's edge shaded 0.70",
+     "brows end 1.6 and 1.6 mm short of the inner corners: left",
+     "the eyes stand 6.8 and 5.9 mm before their outer corners: forward 1.5, the corners back 0.6 and 1.4 (9.6 and 9.6 in all); no fold over the lid",
+     "skin under the eyes at 0.94 of the cheek"
+    ],
+    "unread": false
+   },
+   "score": 65.4,
+   "rank": 9
+  },
+  {
+   "key": "monk",
+   "name": "the monk",
+   "sex": "man",
+   "whose": "Chad's own model",
+   "chapters": [
+    "e3c1",
+    "e3c2",
+    "e3c3",
+    "e3c4",
+    "e3c5",
+    "e4c3"
+   ],
+   "speaks_in": {
+    "e3c1": [
+     4,
+     57.3
+    ],
+    "e3c3": [
+     1,
+     30.4
+    ],
+    "e3c4": [
+     1,
+     12.1
+    ],
+    "e3c5": [
+     2,
+     28.2
+    ]
+   },
+   "files": [
+    "monk",
+    "monkshop",
+    "monkrow"
+   ],
+   "full": "monk",
+   "lines": 8,
+   "seconds": 128.0,
+   "film_seconds": 40.3,
+   "talking_face_seen_s": 16.8,
+   "talking_face_readable_s": 16.8,
+   "talking_px_median": 193,
+   "play_seconds": 87.7,
+   "heard_only_s": 0.0,
+   "face_readable_s": 48.7,
+   "face_large_s": 4.0,
+   "largest_px": 347,
+   "largest_where": "e3c4 merit 1.3 m, lens 46",
+   "nearest_in_play": {
+    "m": 0.78,
+    "px": 335,
+    "chapter": "e4c3"
+   },
+   "body_tris": 179224,
+   "head_tris": 12380,
+   "bones": 28,
+   "head_bone_names": [
+    "mixamorig:Head",
+    "mixamorig:HeadTop_End",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 3.0,
+   "eyes_mouth_hair": "painted eyes, closed lips, shaved head; a few orange specks",
+   "rest": "calm, grave",
+   "rule": "His own file: \"His models as delivered: never alter his files or their paint ... a scan's own flaws stay\" (v12.4). An added face file leaves its bytes as they are; closing the eyes, a mouth's inside and any repainting change what is SEEN, so his word first, on a picture.",
+   "recipe": "stops at his bones' names (\"mixamorig:Head\"); measured through a cleaned copy",
+   "needs": "an as-delivered mode",
+   "wave": 3,
+   "why": "",
+   "measured": {
+    "by": "through a cleaned copy (bone names, the face's own piece)",
+    "eye_high": [
+     8.38,
+     8.75
+    ],
+    "eye_wide": [
+     21.3,
+     22.8
+    ],
+    "iris": [
+     11.61,
+     11.18
+    ],
+    "scale": 0.85,
+    "plan": [
+     "the iris reads 11.4 mm across: a real one is 11 to 13, so the body's height is right",
+     "skin over the eyes at 0.97 of the cheek: shade taken out 0.00",
+     "it faces 8 degrees down: left; under the eyes alone the light evened",
+     "eyes 8.4 and 8.8 high, 21.3 and 22.8 wide: raised 0.00, widened 1.20 and 0.45 at each corner, the lid's edge shaded 0.70",
+     "brows end 2.0 and 1.8 mm short of the inner corners: left",
+     "the eyes stand 9.1 and 9.6 mm before their outer corners: forward 0.8, the corners back 0.6 and 0.6 (11.1 and 11.6 in all); no fold over the lid",
+     "skin under the eyes at 0.78 of the cheek"
+    ],
+    "unread": false
+   },
+   "score": 62.1,
+   "rank": 10
+  },
+  {
+   "key": "medium",
+   "name": "the medium",
+   "sex": "man",
+   "whose": "Chad's own model",
+   "chapters": [
+    "e3c3"
+   ],
+   "speaks_in": {
+    "e3c3": [
+     18,
+     77.9
+    ]
+   },
+   "files": [
+    "medium"
+   ],
+   "full": "medium",
+   "lines": 18,
+   "seconds": 77.9,
+   "film_seconds": 48.9,
+   "talking_face_seen_s": 39.2,
+   "talking_face_readable_s": 39.2,
+   "talking_px_median": 224,
+   "play_seconds": 33.3,
+   "heard_only_s": 0.0,
+   "face_readable_s": 89.5,
+   "face_large_s": 50.6,
+   "largest_px": 699,
+   "largest_where": "e3c3 ending A 1.17 m, lens 44",
+   "nearest_in_play": {
+    "m": 0.36,
+    "px": 1268,
+    "chapter": "e3c3"
+   },
+   "body_tris": 178152,
+   "head_tris": 23376,
+   "bones": 28,
+   "head_bone_names": [
+    "mixamorig:Head",
+    "mixamorig:HeadTop_End",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 4.0,
+   "eyes_mouth_hair": "a tall jewelled hat to the brows, painted eyes BROKEN in the paint (black and pink squares over them), closed lips",
+   "rest": "blank",
+   "rule": "His own file: \"His models as delivered: never alter his files or their paint ... a scan's own flaws stay\" (v12.4). An added face file leaves its bytes as they are; closing the eyes, a mouth's inside and any repainting change what is SEEN, so his word first, on a picture.",
+   "recipe": "stops at his bones' names (\"mixamorig:Head\"); measured through a cleaned copy; his eyes cannot be read and the iris reads 9.5 mm (the tool takes him for a small man)",
+   "needs": "his eyes painted again: his word, or his own large scan from his Drive",
+   "wave": 3,
+   "why": "",
+   "measured": {
+    "by": "through a cleaned copy (bone names, the face's own piece)",
+    "eye_high": [
+     7.12,
+     4.12
+    ],
+    "eye_wide": [
+     14.16,
+     13.38
+    ],
+    "iris": [
+     9.52,
+     9.54
+    ],
+    "scale": 0.85,
+    "plan": [
+     "the iris reads 9.5 mm across: NOT A REAL ONE'S (11 to 13): the height the body was rigged at is wrong, every length here with it: rig it at the person's own height",
+     "skin over the eyes at 0.82 of the cheek: shade taken out 0.00",
+     "it faces 8 degrees down: left; under the eyes alone the light evened",
+     "AN EYE COULD NOT BE READ in the paint (7.1 x 14.2, 4.1 x 13.4): height and width left as painted; look at it",
+     "brows end -0.6 and -1.1 mm short of the inner corners: left",
+     "the eyes stand 2.3 and 3.4 mm before their outer corners: forward 1.6, the corners back 3.2 and 3.2 (7.1 and 8.3 in all); no fold over the lid",
+     "skin under the eyes at 0.92 of the cheek"
+    ],
+    "unread": true
+   },
+   "score": 60.8,
+   "rank": 11
+  },
+  {
+   "key": "encik2",
+   "name": "the encik",
+   "sex": "man",
+   "whose": "Chad's own model",
+   "chapters": [
+    "e2c1",
+    "e2c2",
+    "e2c5"
+   ],
+   "speaks_in": {
+    "e2c1": [
+     5,
+     33.3
+    ],
+    "e2c2": [
+     8,
+     29.5
+    ],
+    "e2c5": [
+     16,
+     104.1
+    ]
+   },
+   "files": [
+    "encik2"
+   ],
+   "full": "encik2",
+   "lines": 29,
+   "seconds": 166.9,
+   "film_seconds": 120.0,
+   "talking_face_seen_s": 64.3,
+   "talking_face_readable_s": 47.5,
+   "talking_px_median": 158,
+   "play_seconds": 46.8,
+   "heard_only_s": 0.0,
+   "face_readable_s": 55.2,
+   "face_large_s": 3.5,
+   "largest_px": 257,
+   "largest_where": "e2c2 ending C 1.01 m, lens 72",
+   "nearest_in_play": {
+    "m": 0.36,
+    "px": 720,
+    "chapter": "e2c1"
+   },
+   "body_tris": 59591,
+   "head_tris": 4446,
+   "bones": 27,
+   "head_bone_names": [
+    "mixamorig:Head",
+    "mixamorig:HeadTop_End"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 3.1,
+   "eyes_mouth_hair": "a beret, a full moustache, painted eyes, closed lips",
+   "rest": "stern",
+   "rule": "His own file: \"His models as delivered: never alter his files or their paint ... a scan's own flaws stay\" (v12.4). An added face file leaves its bytes as they are; closing the eyes, a mouth's inside and any repainting change what is SEEN, so his word first, on a picture.",
+   "recipe": "stops at his bones' names and at a missing bone (\"headfront\")",
+   "needs": "small on screen: a jaw and a blink are enough; the moustache rides on the lip",
+   "wave": 3,
+   "why": "",
+   "measured": {
+    "by": "through a cleaned copy (bone names, the face's own piece)",
+    "eye_high": [
+     6.24,
+     8.26
+    ],
+    "eye_wide": [
+     24.06,
+     21.24
+    ],
+    "iris": [
+     11.12,
+     11.16
+    ],
+    "scale": 0.84997,
+    "plan": [
+     "the iris reads 11.1 mm across: a real one is 11 to 13, so the body's height is right",
+     "skin over the eyes at 0.87 of the cheek: shade taken out 0.00",
+     "it faces -2 degrees down: left; under the eyes alone the light evened",
+     "eyes 6.2 and 8.3 high, 24.1 and 21.2 wide: raised 1.15, widened 0.00 and 1.41 at each corner, the lid's edge shaded 0.70",
+     "brows end -1.9 and -2.9 mm short of the inner corners: left",
+     "the eyes stand 5.5 and 5.6 mm before their outer corners: forward 1.4, the corners back 2.2 and 2.1 (9.6 and 9.6 in all); no fold over the lid",
+     "skin under the eyes at 0.75 of the cheek"
+    ],
+    "unread": false
+   },
+   "score": 55.9,
+   "rank": 12
+  },
+  {
+   "key": "collector",
+   "name": "the collector",
+   "sex": "man",
+   "whose": "made here (Meshy, his way)",
+   "chapters": [
+    "e4c5"
+   ],
+   "speaks_in": {
+    "e4c5": [
+     18,
+     62.5
+    ]
+   },
+   "files": [
+    "p5collector"
+   ],
+   "full": "p5collector",
+   "lines": 18,
+   "seconds": 62.5,
+   "film_seconds": 54.6,
+   "talking_face_seen_s": 41.1,
+   "talking_face_readable_s": 41.1,
+   "talking_px_median": 500,
+   "play_seconds": 15.2,
+   "heard_only_s": 0.0,
+   "face_readable_s": 57.7,
+   "face_large_s": 55.8,
+   "largest_px": 587,
+   "largest_where": "e4c5 collector 1.02 m, lens 49",
+   "nearest_in_play": {
+    "m": 0.83,
+    "px": 453,
+    "chapter": "e4c5"
+   },
+   "body_tris": 314540,
+   "head_tris": 48948,
+   "bones": 26,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 4.0,
+   "eyes_mouth_hair": "painted eyes (the glint in one is painted oddly), closed lips, full side-parted hair",
+   "rest": "worn, a little worried",
+   "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+   "recipe": "takes it as it stands",
+   "needs": "nothing special; the painted glint covered by the new eye",
+   "wave": 2,
+   "why": "",
+   "measured": {
+    "by": "as it stands",
+    "eye_high": [
+     10.16,
+     9.26
+    ],
+    "eye_wide": [
+     27.24,
+     24.78
+    ],
+    "iris": [
+     12.47,
+     11.95
+    ],
+    "scale": 0.885,
+    "plan": [
+     "the iris reads 12.2 mm across: a real one is 11 to 13, so the body's height is right",
+     "skin over the eyes at 0.93 of the cheek: shade taken out 0.00",
+     "it faces 2 degrees down: left; under the eyes alone the light evened",
+     "eyes 10.2 and 9.3 high, 27.2 and 24.8 wide: raised 0.00, widened 0.00 and 1.23 at each corner, the lid's edge shaded 0.70",
+     "brows end -5.3 and 2.1 mm short of the inner corners: drawn in 0.0 and 1.5",
+     "the eyes stand 7.4 and 5.4 mm before their outer corners: forward 1.7, the corners back 0.6 and 2.1 (10.1 and 9.6 in all); no fold over the lid",
+     "skin under the eyes at 0.86 of the cheek"
+    ],
+    "unread": false
+   },
+   "score": 51.2,
+   "rank": 13
+  },
+  {
+   "key": "lily",
+   "name": "Auntie Lily",
+   "sex": "woman",
+   "whose": "made here (Meshy, his way)",
+   "chapters": [
+    "e5c3",
+    "e5c4"
+   ],
+   "speaks_in": {
+    "e5c3": [
+     4,
+     17.5
+    ],
+    "e5c4": [
+     26,
+     85.6
+    ]
+   },
+   "files": [
+    "p53lilyh",
+    "p53lily",
+    "p54lily"
+   ],
+   "full": "p53lilyh",
+   "lines": 30,
+   "seconds": 103.1,
+   "film_seconds": 70.2,
+   "talking_face_seen_s": 39.9,
+   "talking_face_readable_s": 26.8,
+   "talking_px_median": 249,
+   "play_seconds": 32.9,
+   "heard_only_s": 0.0,
+   "face_readable_s": 61.7,
+   "face_large_s": 47.1,
+   "largest_px": 695,
+   "largest_where": "e5c3 ending B 1.44 m, lens 28",
+   "nearest_in_play": {
+    "m": 0.44,
+    "px": 768,
+    "chapter": "e5c4"
+   },
+   "body_tris": 300000,
+   "head_tris": 151398,
+   "bones": 24,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 4.3,
+   "eyes_mouth_hair": "painted eyes, closed lips, curly grey hair, modelled curls over the forehead",
+   "rest": "firm, a little worried",
+   "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+   "recipe": "takes it as it stands",
+   "needs": "nothing special",
+   "wave": 1,
+   "why": "",
+   "measured": {
+    "by": "as it stands",
+    "eye_high": [
+     8.57,
+     7.45
+    ],
+    "eye_wide": [
+     18.96,
+     19.26
+    ],
+    "iris": [
+     11.54,
+     11.31
+    ],
+    "scale": 0.765,
+    "plan": [
+     "the iris reads 11.4 mm across: a real one is 11 to 13, so the body's height is right",
+     "skin over the eyes at 1.07 of the cheek: shade taken out 0.00",
+     "it faces 2 degrees down: left; under the eyes alone the light evened",
+     "eyes 8.6 and 7.5 high, 19.0 and 19.3 wide: raised 1.19, widened 1.52 and 1.37 at each corner, the lid's edge shaded 0.21",
+     "brows end 1.0 and 15.8 mm short of the inner corners: drawn in 0.0 and 2.5",
+     "the eyes stand 4.4 and 2.2 mm before their outer corners: forward 0.8, the corners back 3.2 and 3.2 (9.4 and 7.2 in all); no fold over the lid",
+     "skin under the eyes at 0.67 of the cheek"
+    ],
+    "unread": false
+   },
+   "score": 48.5,
+   "rank": 14
+  },
+  {
+   "key": "ryan",
+   "name": "Ryan, who sees it",
+   "sex": "man",
+   "whose": "made here (Meshy, his way)",
+   "chapters": [
+    "e5c4"
+   ],
+   "speaks_in": {
+    "e5c4": [
+     27,
+     72.4
+    ]
+   },
+   "files": [
+    "p54ryanh",
+    "p54ryan"
+   ],
+   "full": "p54ryanh",
+   "lines": 27,
+   "seconds": 72.4,
+   "film_seconds": 48.5,
+   "talking_face_seen_s": 22.9,
+   "talking_face_readable_s": 16.6,
+   "talking_px_median": 565,
+   "play_seconds": 24.0,
+   "heard_only_s": 0.0,
+   "face_readable_s": 129.9,
+   "face_large_s": 94.9,
+   "largest_px": 763,
+   "largest_where": "e5c4 ending A 0.81 m, lens 42",
+   "nearest_in_play": {
+    "m": 0.36,
+    "px": 904,
+    "chapter": "e5c4"
+   },
+   "body_tris": 300000,
+   "head_tris": 91698,
+   "bones": 24,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 3.6,
+   "eyes_mouth_hair": "painted eyes, closed lips, a fringe over the forehead",
+   "rest": "blank",
+   "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+   "recipe": "takes it as it stands",
+   "needs": "nothing special; his fear is the chapter's story",
+   "wave": 1,
+   "why": "130 s readable, mostly SILENT: dread, fever, being held",
+   "measured": {
+    "by": "as it stands",
+    "eye_high": [
+     8.2,
+     7.57
+    ],
+    "eye_wide": [
+     23.52,
+     22.68
+    ],
+    "iris": [
+     12.01,
+     11.96
+    ],
+    "scale": 0.865,
+    "plan": [
+     "the iris reads 12.0 mm across: a real one is 11 to 13, so the body's height is right",
+     "skin over the eyes at 0.77 of the cheek: shade taken out 0.00",
+     "it faces 5 degrees down: left; under the eyes alone the light evened",
+     "eyes 8.2 and 7.6 high, 23.5 and 22.7 wide: raised 0.52, widened 0.09 and 0.51 at each corner, the lid's edge shaded 0.70",
+     "brows end -0.1 and -0.5 mm short of the inner corners: left",
+     "the eyes stand 7.6 and 3.6 mm before their outer corners: forward 1.9, the corners back 0.6 and 3.2 (10.3 and 8.9 in all); the lid lies under a fold that hangs 4.4 mm before it: laid back on it",
+     "skin under the eyes at 0.69 of the cheek"
+    ],
+    "unread": false
+   },
+   "score": 45.6,
+   "rank": 15
+  },
+  {
+   "key": "mala",
+   "name": "Mala, Amma's daughter",
+   "sex": "woman",
+   "whose": "made here (Meshy, his way)",
+   "chapters": [
+    "e4c4",
+    "e5c2",
+    "e5c4"
+   ],
+   "speaks_in": {
+    "e4c4": [
+     11,
+     46.8
+    ]
+   },
+   "files": [
+    "p4malah",
+    "p4mala",
+    "p54mala",
+    "p4malam"
+   ],
+   "full": "p4malah",
+   "lines": 11,
+   "seconds": 46.8,
+   "film_seconds": 30.6,
+   "talking_face_seen_s": 18.8,
+   "talking_face_readable_s": 18.8,
+   "talking_px_median": 254,
+   "play_seconds": 31.9,
+   "heard_only_s": 0.0,
+   "face_readable_s": 83.2,
+   "face_large_s": 53.4,
+   "largest_px": 585,
+   "largest_where": "e4c4 trance 1.02 m, lens 46",
+   "nearest_in_play": {
+    "m": 0.4,
+    "px": 874,
+    "chapter": "e4c4"
+   },
+   "body_tris": 310759,
+   "head_tris": 108040,
+   "bones": 66,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 4.9,
+   "eyes_mouth_hair": "painted eyes, closed lips, a dark mark on the brow, gold earrings",
+   "rest": "calm, tired",
+   "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+   "recipe": "takes it as it stands (it would raise her eyes 2.2 mm, its cap)",
+   "needs": "nothing special",
+   "wave": 2,
+   "why": "83 s readable, 53 s of it large; frightened, then weeping",
+   "measured": {
+    "by": "as it stands",
+    "eye_high": [
+     6.74,
+     7.11
+    ],
+    "eye_wide": [
+     22.02,
+     21.0
+    ],
+    "iris": [
+     11.71,
+     11.43
+    ],
+    "scale": 0.79,
+    "plan": [
+     "the iris reads 11.6 mm across: a real one is 11 to 13, so the body's height is right",
+     "skin over the eyes at 0.55 of the cheek: shade taken out 1.00",
+     "it faces 34 degrees down: the band lit softer, 0.80",
+     "drawn 8.0 and 8.3 high with its painted lash line on: the raise may go to 2.21",
+     "eyes 6.7 and 7.1 high, 22.0 and 21.0 wide: raised 2.21, widened 0.00 and 0.51 at each corner, the lid's edge shaded 0.00",
+     "brows end 0.3 and -1.6 mm short of the inner corners: left",
+     "the eyes stand 4.8 and 2.5 mm before their outer corners: forward 3.8, the corners back 0.9 and 3.1 (9.6 and 9.6 in all); the lid lies under a fold that hangs 0.5 mm before it",
+     "skin under the eyes at 0.39 of the cheek"
+    ],
+    "unread": false
+   },
+   "score": 44.4,
+   "rank": 16
+  },
+  {
+   "key": "ton",
+   "name": "Ton",
+   "sex": "man",
+   "whose": "made here (Meshy, his way)",
+   "chapters": [
+    "e4c3",
+    "e4c5"
+   ],
+   "speaks_in": {
+    "e4c3": [
+     11,
+     37.9
+    ],
+    "e4c5": [
+     10,
+     26.4
+    ]
+   },
+   "files": [
+    "e4tonh",
+    "e4ton",
+    "e4tonm",
+    "e4tonf"
+   ],
+   "full": "e4tonh",
+   "lines": 21,
+   "seconds": 64.3,
+   "film_seconds": 17.6,
+   "talking_face_seen_s": 14.9,
+   "talking_face_readable_s": 14.9,
+   "talking_px_median": 614,
+   "play_seconds": 46.6,
+   "heard_only_s": 0.0,
+   "face_readable_s": 54.6,
+   "face_large_s": 22.9,
+   "largest_px": 671,
+   "largest_where": "e4c5 bagtied 0.95 m, lens 44",
+   "nearest_in_play": {
+    "m": 0.37,
+    "px": 961,
+    "chapter": "e4c5"
+   },
+   "body_tris": 313088,
+   "head_tris": 92872,
+   "bones": 66,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 2,
+   "sheet": "2048x2048",
+   "file_mb": 3.9,
+   "eyes_mouth_hair": "painted eyes narrowed by a smile (3.3 mm open), closed lips; his face on a sheet of its own",
+   "rest": "a warm smile",
+   "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+   "recipe": "stops: his face is in the file's second piece and the tool reads the first (as Pho's and the Wai Kru people's: 11 files of people); through a cleaned copy it runs but cannot read his eyes (a smile's eyes)",
+   "needs": "the face's own piece chosen; the smile taken out as the first shape",
+   "wave": 2,
+   "why": "",
+   "measured": {
+    "by": "through a cleaned copy (bone names, the face's own piece)",
+    "eye_high": [
+     3.3,
+     2.19
+    ],
+    "eye_wide": [
+     8.94,
+     6.42
+    ],
+    "iris": [
+     11.18,
+     11.18
+    ],
+    "scale": 0.85,
+    "plan": [
+     "the iris reads 11.2 mm across: a real one is 11 to 13, so the body's height is right",
+     "skin over the eyes at 0.82 of the cheek: shade taken out 0.00",
+     "it faces 6 degrees down: left; under the eyes alone the light evened",
+     "AN EYE COULD NOT BE READ in the paint (3.3 x 8.9, 2.2 x 6.4): height and width left as painted; look at it",
+     "brows end 0.9 and 0.0 mm short of the inner corners: left",
+     "the eyes stand 1.2 and 1.3 mm before their outer corners: forward 0.8, the corners back 3.2 and 3.2 (5.2 and 5.3 in all); no fold over the lid",
+     "skin under the eyes at 0.57 of the cheek"
+    ],
+    "unread": true
+   },
+   "score": 44.2,
+   "rank": 17
+  },
+  {
+   "key": "ajarn",
+   "name": "Ajahn Krukai",
+   "sex": "man",
+   "whose": "Chad's own model",
+   "chapters": [
+    "e3c1"
+   ],
+   "speaks_in": {
+    "e3c1": [
+     14,
+     61.3
+    ]
+   },
+   "files": [
+    "ajarn"
+   ],
+   "full": "ajarn",
+   "lines": 14,
+   "seconds": 61.3,
+   "film_seconds": 31.8,
+   "talking_face_seen_s": 23.6,
+   "talking_face_readable_s": 23.6,
+   "talking_px_median": 238,
+   "play_seconds": 29.4,
+   "heard_only_s": 0.0,
+   "face_readable_s": 48.4,
+   "face_large_s": 28.7,
+   "largest_px": 304,
+   "largest_where": "e3c1 ending C 0.91 m, lens 72",
+   "nearest_in_play": {
+    "m": 1.22,
+    "px": 226,
+    "chapter": "e3c1"
+   },
+   "body_tris": 178933,
+   "head_tris": 9702,
+   "bones": 28,
+   "head_bone_names": [
+    "mixamorig:Head",
+    "mixamorig:HeadTop_End",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 2.9,
+   "eyes_mouth_hair": "painted eyes with heavy dark lids, closed lips, thin moustache, stubble",
+   "rest": "a slight smile",
+   "rule": "PINNED: \"Make sure ajahn krukai's model in ep3 is unaffected and untouched\" (v23.5); chaptertest fails on any change to the file, its key or e3c1's use of it. His own file: \"His models as delivered: never alter his files or their paint ... a scan's own flaws stay\" (v12.4). An added face file leaves its bytes as they are; closing the eyes, a mouth's inside and any repainting change what is SEEN, so his word first, on a picture.",
+   "recipe": "stops at his bones' names (\"mixamorig:Head\"); measured through a cleaned copy; it cannot read the dark-lidded eyes",
+   "needs": "a face file of his own, asked for only by Season 2's 6.1; episode 3 stays as it is unless he says so",
+   "wave": 3,
+   "why": "Season 2's first chapter turns on his face",
+   "measured": {
+    "by": "through a cleaned copy (bone names, the face's own piece)",
+    "eye_high": [
+     7.38,
+     7.23
+    ],
+    "eye_wide": [
+     12.84,
+     15.0
+    ],
+    "iris": [
+     11.36,
+     11.94
+    ],
+    "scale": 0.84999,
+    "plan": [
+     "the iris reads 11.9 mm across: a real one is 11 to 13, so the body's height is right",
+     "skin over the eyes at 0.42 of the cheek: shade taken out 1.00",
+     "it faces 33 degrees down: the band lit softer, 0.80",
+     "AN EYE COULD NOT BE READ in the paint (7.4 x 12.8, 7.2 x 15.0): height and width left as painted; look at it",
+     "brows end 3.2 and 3.3 mm short of the inner corners: drawn in 2.5 and 2.5",
+     "the eyes stand 2.6 and 4.8 mm before their outer corners: forward 3.8, the corners back 3.1 and 1.0 (9.6 and 9.6 in all); no fold over the lid",
+     "skin under the eyes at 0.72 of the cheek"
+    ],
+    "unread": true
+   },
+   "score": 41.8,
+   "rank": 18
+  },
+  {
+   "key": "koh",
+   "name": "Mr Koh",
+   "sex": "man",
+   "whose": "made here (Meshy, his way)",
+   "chapters": [
+    "e4c5",
+    "e5c2"
+   ],
+   "speaks_in": {
+    "e4c5": [
+     8,
+     37.1
+    ]
+   },
+   "files": [
+    "p5kohh",
+    "p5koh",
+    "p5kohm"
+   ],
+   "full": "p5kohh",
+   "lines": 8,
+   "seconds": 37.1,
+   "film_seconds": 34.2,
+   "talking_face_seen_s": 34.2,
+   "talking_face_readable_s": 34.2,
+   "talking_px_median": 308,
+   "play_seconds": 2.8,
+   "heard_only_s": 0.0,
+   "face_readable_s": 65.9,
+   "face_large_s": 30.6,
+   "largest_px": 484,
+   "largest_where": "e4c5 devotee 1.54 m, lens 40",
+   "nearest_in_play": {
+    "m": 0.37,
+    "px": 1002,
+    "chapter": "e4c5"
+   },
+   "body_tris": 312941,
+   "head_tris": 39346,
+   "bones": 66,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 4.0,
+   "eyes_mouth_hair": "painted eyes with heavy bags, LIPS PARTED with a painted tooth, cropped grey hair",
+   "rest": "worn, mouth a little open",
+   "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+   "recipe": "runs, but reads the wrong height (iris 13.3 mm) and cannot read his eyes; and the recipe's mouth needs closed lips",
+   "needs": "his lips closed first (shape and paint), his height set right",
+   "wave": 2,
+   "why": "",
+   "measured": {
+    "by": "as it stands",
+    "eye_high": [
+     7.33,
+     4.69
+    ],
+    "eye_wide": [
+     15.06,
+     10.98
+    ],
+    "iris": [
+     13.31,
+     13.25
+    ],
+    "scale": 0.84,
+    "plan": [
+     "the iris reads 13.3 mm across: NOT A REAL ONE'S (11 to 13): the height the body was rigged at is wrong, every length here with it: rig it at the person's own height",
+     "skin over the eyes at 0.91 of the cheek: shade taken out 0.00",
+     "it faces -2 degrees down: left; under the eyes alone the light evened",
+     "AN EYE COULD NOT BE READ in the paint (7.3 x 15.1, 4.7 x 11.0): height and width left as painted; look at it",
+     "brows end 0.9 and 2.1 mm short of the inner corners: left",
+     "the eyes stand 3.2 and 2.2 mm before their outer corners: forward 1.9, the corners back 3.2 and 3.2 (8.3 and 7.3 in all); no fold over the lid",
+     "skin under the eyes at 0.74 of the cheek"
+    ],
+    "unread": true
+   },
+   "score": 40.3,
+   "rank": 19
+  },
+  {
+   "key": "towkay",
+   "name": "the Chinatown towkay (and the kneeling man)",
+   "sex": "man",
+   "whose": "Chad's own model (his congregation man)",
+   "chapters": [
+    "e3c2",
+    "e3c3",
+    "e3c4"
+   ],
+   "speaks_in": {
+    "e3c4": [
+     18,
+     87.1
+    ]
+   },
+   "files": [
+    "towkay",
+    "cg_man2hd",
+    "cg_man2"
+   ],
+   "full": "towkay",
+   "lines": 18,
+   "seconds": 87.1,
+   "film_seconds": 48.1,
+   "talking_face_seen_s": 20.3,
+   "talking_face_readable_s": 20.3,
+   "talking_px_median": 213,
+   "play_seconds": 38.9,
+   "heard_only_s": 0.0,
+   "face_readable_s": 21.1,
+   "face_large_s": 3.6,
+   "largest_px": 323,
+   "largest_where": "e3c4 ending D 1.22 m, lens 58",
+   "nearest_in_play": {
+    "m": 0.41,
+    "px": 731,
+    "chapter": "e3c4"
+   },
+   "body_tris": 47839,
+   "head_tris": 11653,
+   "bones": 28,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 1.5,
+   "eyes_mouth_hair": "painted eyes, one broken by grey squares, a brown stain at the mouth's corner, closed lips, side-parted hair",
+   "rest": "calm, firm",
+   "rule": "His own file: \"His models as delivered: never alter his files or their paint ... a scan's own flaws stay\" (v12.4). An added face file leaves its bytes as they are; closing the eyes, a mouth's inside and any repainting change what is SEEN, so his word first, on a picture.",
+   "recipe": "his names suit it (a plain rig), but the measuring stops: an eye's paint is broken",
+   "needs": "his eye and mouth corner painted again: his word (he is also a STAND-IN for the Chinatown towkay until Chad's model, docs/E3-MODELS.md)",
+   "wave": "no",
+   "why": "a stand-in: a face made for him is thrown away when his own model comes",
+   "measured": {
+    "stopped": "towkay STOPPED at the measuring: IndexError: index 0 is out of bounds for axis 0 with size 0"
+   },
+   "score": 37.6,
+   "rank": 20
+  },
+  {
+   "key": "rose",
+   "name": "Auntie Rose",
+   "sex": "woman",
+   "whose": "made here (Meshy, his way)",
+   "chapters": [
+    "e5c4"
+   ],
+   "speaks_in": {
+    "e5c4": [
+     25,
+     67.2
+    ]
+   },
+   "files": [
+    "p54roseh",
+    "p54rose"
+   ],
+   "full": "p54roseh",
+   "lines": 25,
+   "seconds": 67.2,
+   "film_seconds": 19.8,
+   "talking_face_seen_s": 12.9,
+   "talking_face_readable_s": 9.5,
+   "talking_px_median": 186,
+   "play_seconds": 47.3,
+   "heard_only_s": 0.0,
+   "face_readable_s": 45.6,
+   "face_large_s": 1.8,
+   "largest_px": 290,
+   "largest_where": "e5c4 ending B 2.33 m, lens 40",
+   "nearest_in_play": {
+    "m": 0.43,
+    "px": 789,
+    "chapter": "e5c4"
+   },
+   "body_tris": 300000,
+   "head_tris": 89268,
+   "bones": 24,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 3.7,
+   "eyes_mouth_hair": "painted eyes, closed lips, curly dark hair",
+   "rest": "a small smile",
+   "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+   "recipe": "takes it as it stands (it would raise her eyes 2.3 mm, its cap)",
+   "needs": "the smile taken out as the first shape",
+   "wave": 2,
+   "why": "",
+   "measured": {
+    "by": "as it stands",
+    "eye_high": [
+     6.01,
+     4.94
+    ],
+    "eye_wide": [
+     19.5,
+     15.3
+    ],
+    "iris": [
+     11.49,
+     11.33
+    ],
+    "scale": 0.775,
+    "plan": [
+     "the iris reads 11.4 mm across: a real one is 11 to 13, so the body's height is right",
+     "skin over the eyes at 0.95 of the cheek: shade taken out 0.00",
+     "it faces -10 degrees down: left; under the eyes alone the light evened",
+     "drawn 6.9 and 6.7 high with its painted lash line on: the raise may go to 2.29",
+     "eyes 6.0 and 4.9 high, 19.5 and 15.3 wide: raised 2.29, widened 0.40 and 2.50 at each corner, the lid's edge shaded 0.16",
+     "brows end 2.8 and -3.5 mm short of the inner corners: drawn in 2.2 and 0.0",
+     "the eyes stand 0.6 and 1.1 mm before their outer corners: forward 3.8, the corners back 3.2 and 3.2 (8.6 and 9.1 in all); the lid lies under a fold that hangs 4.7 mm before it: laid back on it",
+     "skin under the eyes at 0.76 of the cheek"
+    ],
+    "unread": false
+   },
+   "score": 36.4,
+   "rank": 21
+  },
+  {
+   "key": "admintee",
+   "name": "the buddy and bunkmates in the admin tee",
+   "sex": "man",
+   "whose": "Chad's own model",
+   "chapters": [
+    "e2c1",
+    "e2c2",
+    "e2c5",
+    "e3c4"
+   ],
+   "speaks_in": {
+    "e2c1": [
+     15,
+     25.2
+    ],
+    "e2c2": [
+     4,
+     19.4
+    ],
+    "e2c3": [
+     1,
+     5.5
+    ],
+    "e2c4": [
+     4,
+     13.3
+    ],
+    "e2c5": [
+     3,
+     10.5
+    ]
+   },
+   "files": [
+    "admintee",
+    "sleepanim"
+   ],
+   "full": "admintee",
+   "lines": 27,
+   "seconds": 73.9,
+   "film_seconds": 6.9,
+   "talking_face_seen_s": 0.0,
+   "talking_face_readable_s": 0.0,
+   "talking_px_median": 0,
+   "play_seconds": 67.0,
+   "heard_only_s": 0.0,
+   "face_readable_s": 0.4,
+   "face_large_s": 0.0,
+   "largest_px": 149,
+   "largest_where": "e3c4 runout 1.94 m, lens 72",
+   "nearest_in_play": {
+    "m": 0.36,
+    "px": 800,
+    "chapter": "e2c1"
+   },
+   "body_tris": 44539,
+   "head_tris": 7351,
+   "bones": 27,
+   "head_bone_names": [
+    "mixamorig:Head",
+    "mixamorig:HeadTop_End"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 2.4,
+   "eyes_mouth_hair": "painted eyes, closed lips, crew cut with a fringe",
+   "rest": "blank",
+   "rule": "Chad's own; \"I dont want the admin green tshirt guy, he is overused\" (v24.37): never cast again.",
+   "recipe": "stops at his bones' names (\"mixamorig:Head\"); measured through a cleaned copy",
+   "needs": "nothing worth doing",
+   "wave": "no",
+   "why": "never nearer than 149 px in a film",
+   "measured": {
+    "by": "through a cleaned copy (bone names, the face's own piece)",
+    "eye_high": [
+     7.08,
+     6.68
+    ],
+    "eye_wide": [
+     16.98,
+     17.4
+    ],
+    "iris": [
+     11.2,
+     11.34
+    ],
+    "scale": 0.84983,
+    "plan": [
+     "the iris reads 11.3 mm across: a real one is 11 to 13, so the body's height is right",
+     "skin over the eyes at 0.80 of the cheek: shade taken out 0.00",
+     "it faces 3 degrees down: left; under the eyes alone the light evened",
+     "eyes 7.1 and 6.7 high, 17.0 and 17.4 wide: raised 1.52, widened 2.50 and 2.29 at each corner, the lid's edge shaded 0.70",
+     "brows end 1.3 and -1.8 mm short of the inner corners: left",
+     "the eyes stand 1.6 and 3.4 mm before their outer corners: forward 0.8, the corners back 3.2 and 3.2 (7.2 and 9.1 in all); no fold over the lid",
+     "skin under the eyes at 0.69 of the cheek"
+    ],
+    "unread": false
+   },
+   "score": 33.6,
+   "rank": 22
+  },
+  {
+   "key": "meiling",
+   "name": "Mei Ling",
+   "sex": "woman",
+   "whose": "made here (Meshy, his way)",
+   "chapters": [
+    "e5c4"
+   ],
+   "speaks_in": {
+    "e5c4": [
+     21,
+     52.1
+    ]
+   },
+   "files": [
+    "p54meilingh",
+    "p54meiling"
+   ],
+   "full": "p54meilingh",
+   "lines": 21,
+   "seconds": 52.1,
+   "film_seconds": 8.7,
+   "talking_face_seen_s": 6.0,
+   "talking_face_readable_s": 3.8,
+   "talking_px_median": 342,
+   "play_seconds": 43.5,
+   "heard_only_s": 0.0,
+   "face_readable_s": 38.1,
+   "face_large_s": 32.5,
+   "largest_px": 369,
+   "largest_where": "e5c4 fence 0.99 m, lens 62",
+   "nearest_in_play": {
+    "m": 0.38,
+    "px": 795,
+    "chapter": "e5c4"
+   },
+   "body_tris": 300000,
+   "head_tris": 73460,
+   "bones": 24,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 3.7,
+   "eyes_mouth_hair": "painted eyes, closed lips, dark hair tied back",
+   "rest": "a closed smile",
+   "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+   "recipe": "takes it as it stands",
+   "needs": "the smile taken out as the first shape",
+   "wave": 2,
+   "why": "one of the four who smile through the frightened scenes",
+   "measured": {
+    "by": "as it stands",
+    "eye_high": [
+     9.11,
+     8.39
+    ],
+    "eye_wide": [
+     24.3,
+     23.04
+    ],
+    "iris": [
+     12.22,
+     11.99
+    ],
+    "scale": 0.81,
+    "plan": [
+     "the iris reads 12.1 mm across: a real one is 11 to 13, so the body's height is right",
+     "skin over the eyes at 0.98 of the cheek: shade taken out 0.00",
+     "it faces 6 degrees down: left; under the eyes alone the light evened",
+     "eyes 9.1 and 8.4 high, 24.3 and 23.0 wide: raised 0.45, widened 0.00 and 0.63 at each corner, the lid's edge shaded 0.18",
+     "brows end -1.4 and -2.6 mm short of the inner corners: left",
+     "the eyes stand 7.8 and 6.0 mm before their outer corners: forward 1.0, the corners back 0.6 and 2.4 (9.6 and 9.6 in all); no fold over the lid",
+     "skin under the eyes at 0.77 of the cheek"
+    ],
+    "unread": false
+   },
+   "score": 30.7,
+   "rank": 23
+  },
+  {
+   "key": "pim",
+   "name": "Pim, the hotel's receptionist",
+   "sex": "woman",
+   "whose": "made here (Meshy, his way)",
+   "chapters": [
+    "e5c3"
+   ],
+   "speaks_in": {
+    "e5c3": [
+     5,
+     21.2
+    ]
+   },
+   "files": [
+    "p53pimh",
+    "p53pim"
+   ],
+   "full": "p53pimh",
+   "lines": 5,
+   "seconds": 21.2,
+   "film_seconds": 24.4,
+   "talking_face_seen_s": 24.4,
+   "talking_face_readable_s": 24.4,
+   "talking_px_median": 384,
+   "play_seconds": 0.0,
+   "heard_only_s": 0.0,
+   "face_readable_s": 41.3,
+   "face_large_s": 41.3,
+   "largest_px": 455,
+   "largest_where": "e5c3 ending B 0.97 m, lens 50",
+   "nearest_in_play": {
+    "m": 0.39,
+    "px": 721,
+    "chapter": "e5c3"
+   },
+   "body_tris": 300000,
+   "head_tris": 120150,
+   "bones": 24,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 3.8,
+   "eyes_mouth_hair": "painted eyes, closed lips, long loose locks",
+   "rest": "a small smile",
+   "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+   "recipe": "takes it as it stands",
+   "needs": "the loose locks kept still",
+   "wave": 2,
+   "why": "every second of her talk is with her face in the picture",
+   "measured": {
+    "by": "as it stands",
+    "eye_high": [
+     8.07,
+     7.97
+    ],
+    "eye_wide": [
+     22.14,
+     21.12
+    ],
+    "iris": [
+     12.68,
+     12.79
+    ],
+    "scale": 0.79,
+    "plan": [
+     "the iris reads 12.7 mm across: a real one is 11 to 13, so the body's height is right",
+     "skin over the eyes at 0.69 of the cheek: shade taken out 0.46",
+     "it faces 26 degrees down: the band lit softer, 0.80",
+     "eyes 8.1 and 8.0 high, 22.1 and 21.1 wide: raised 1.18, widened 0.00 and 0.51 at each corner, the lid's edge shaded 0.00",
+     "brows end -1.4 and -3.4 mm short of the inner corners: left",
+     "the eyes stand 6.8 and 4.8 mm before their outer corners: forward 2.2, the corners back 0.6 and 2.4 (9.8 and 9.6 in all); no fold over the lid",
+     "skin under the eyes at 0.57 of the cheek"
+    ],
+    "unread": false
+   },
+   "score": 26.9,
+   "rank": 24
+  },
+  {
+   "key": "benny",
+   "name": "Uncle Benny",
+   "sex": "man",
+   "whose": "made here (Meshy, his way)",
+   "chapters": [
+    "e5c4"
+   ],
+   "speaks_in": {
+    "e5c4": [
+     21,
+     66.5
+    ]
+   },
+   "files": [
+    "p54bennyh",
+    "p54benny"
+   ],
+   "full": "p54bennyh",
+   "lines": 21,
+   "seconds": 66.5,
+   "film_seconds": 15.1,
+   "talking_face_seen_s": 5.2,
+   "talking_face_readable_s": 0.0,
+   "talking_px_median": 105,
+   "play_seconds": 51.4,
+   "heard_only_s": 0.0,
+   "face_readable_s": 5.9,
+   "face_large_s": 0.3,
+   "largest_px": 264,
+   "largest_where": "e5c4 ending D 1.78 m, lens 53",
+   "nearest_in_play": {
+    "m": 0.37,
+    "px": 860,
+    "chapter": "e5c4"
+   },
+   "body_tris": 300000,
+   "head_tris": 48866,
+   "bones": 24,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 3.9,
+   "eyes_mouth_hair": "painted eyes narrowed by a smile (4 to 5.6 mm open), closed lips, thin grey hair",
+   "rest": "a warm closed smile",
+   "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+   "recipe": "runs, but cannot read his eyes (a smile's eyes)",
+   "needs": "the smile taken out as the first shape",
+   "wave": 2,
+   "why": "one of the four who smile through the frightened scenes (e5c4 item 13)",
+   "measured": {
+    "by": "as it stands",
+    "eye_high": [
+     4.14,
+     5.56
+    ],
+    "eye_wide": [
+     12.72,
+     12.42
+    ],
+    "iris": [
+     12.17,
+     12.27
+    ],
+    "scale": 0.83,
+    "plan": [
+     "the iris reads 12.2 mm across: a real one is 11 to 13, so the body's height is right",
+     "skin over the eyes at 1.00 of the cheek: shade taken out 0.00",
+     "it faces -7 degrees down: left; under the eyes alone the light evened",
+     "AN EYE COULD NOT BE READ in the paint (4.1 x 12.7, 5.6 x 12.4): height and width left as painted; look at it",
+     "brows end 2.9 and -1.6 mm short of the inner corners: drawn in 2.3 and 0.0",
+     "the eyes stand 1.9 and 1.7 mm before their outer corners: forward 3.2, the corners back 3.2 and 3.2 (8.3 and 8.1 in all); the lid lies under a fold that hangs 1.3 mm before it",
+     "skin under the eyes at 0.83 of the cheek"
+    ],
+    "unread": true
+   },
+   "score": 26.6,
+   "rank": 25
+  },
+  {
+   "key": "tangki",
+   "name": "the tang-ki",
+   "sex": "man",
+   "whose": "Sketchfab, CC BY 4.0",
+   "chapters": [
+    "ch3",
+    "ch5"
+   ],
+   "speaks_in": {
+    "ch5": [
+     7,
+     41.0
+    ]
+   },
+   "files": [
+    "tangki"
+   ],
+   "full": "tangki",
+   "lines": 7,
+   "seconds": 41.0,
+   "film_seconds": 41.1,
+   "talking_face_seen_s": 19.9,
+   "talking_face_readable_s": 19.9,
+   "talking_px_median": 202,
+   "play_seconds": 0.0,
+   "heard_only_s": 0.0,
+   "face_readable_s": 85.4,
+   "face_large_s": 11.4,
+   "largest_px": 985,
+   "largest_where": "ch3 ending B 0.29 m, lens 72",
+   "nearest_in_play": {
+    "m": 0.98,
+    "px": 296,
+    "chapter": "ch3"
+   },
+   "body_tris": 1000,
+   "head_tris": 466,
+   "bones": 34,
+   "head_bone_names": [
+    "mixamorig:Head"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 2,
+   "sheet": "512x512",
+   "file_mb": 0.6,
+   "eyes_mouth_hair": "a drawn, stylised figure: 410 triangles, a 512 px sheet",
+   "rest": "a painted stare",
+   "rule": "Bought, CC BY 4.0: may be changed with the author named (the credits already do). Episode 1 is the base game: \"base-game feel is its own decision, put to Chad apart\" (v6.17).",
+   "recipe": "stops: no face the tool can find",
+   "needs": "a painted set of faces (three or four sheets) is the only honest way",
+   "wave": 4,
+   "why": "85 s readable, up to 985 px: worth asking him what he wants of this one",
+   "measured": {
+    "stopped": "tangki-n STOPPED at the face on the body (3: 1 the file, 2 the skin, 3 the picture, 4 no face found, 5 the points on the skin): mesh node {'name': 'ElementClient-1bbef4e0obj', 'mesh': 0, 'skin': 0}"
+   },
+   "score": 26.6,
+   "rank": 26
+  },
+  {
+   "key": "jason",
+   "name": "Jason",
+   "sex": "man",
+   "whose": "made here (Meshy, his way)",
+   "chapters": [
+    "e5c4"
+   ],
+   "speaks_in": {
+    "e5c4": [
+     26,
+     69.8
+    ]
+   },
+   "files": [
+    "p54jasonh",
+    "p54jason"
+   ],
+   "full": "p54jasonh",
+   "lines": 26,
+   "seconds": 69.8,
+   "film_seconds": 32.6,
+   "talking_face_seen_s": 23.1,
+   "talking_face_readable_s": 7.5,
+   "talking_px_median": 73,
+   "play_seconds": 37.3,
+   "heard_only_s": 0.0,
+   "face_readable_s": 23.4,
+   "face_large_s": 0.7,
+   "largest_px": 252,
+   "largest_where": "e5c4 ending B 2.56 m, lens 40",
+   "nearest_in_play": {
+    "m": 0.37,
+    "px": 857,
+    "chapter": "e5c4"
+   },
+   "body_tris": 300000,
+   "head_tris": 66282,
+   "bones": 24,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 4.1,
+   "eyes_mouth_hair": "painted eyes narrowed by a smile (4 mm open), closed lips",
+   "rest": "A BROAD SMILE",
+   "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+   "recipe": "runs, but cannot read his eyes (4.0 mm high: a smile's eyes)",
+   "needs": "a neutral made first: the smile taken out as the first shape; then the rest",
+   "wave": 2,
+   "why": "his smile in frightened scenes is on the open list (e5c4 item 9); shapes cure it at no credits, remaking costs about 60",
+   "measured": {
+    "by": "as it stands",
+    "eye_high": [
+     4.05,
+     3.96
+    ],
+    "eye_wide": [
+     15.96,
+     18.42
+    ],
+    "iris": [
+     11.5,
+     11.19
+    ],
+    "scale": 0.845,
+    "plan": [
+     "the iris reads 11.5 mm across: a real one is 11 to 13, so the body's height is right",
+     "skin over the eyes at 0.87 of the cheek: shade taken out 0.00",
+     "it faces 3 degrees down: left; under the eyes alone the light evened",
+     "AN EYE COULD NOT BE READ in the paint (4.0 x 16.0, 4.0 x 18.4): height and width left as painted; look at it",
+     "brows end 1.1 and 1.7 mm short of the inner corners: left",
+     "the eyes stand -0.3 and 1.2 mm before their outer corners: forward 3.8, the corners back 3.2 and 3.2 (6.7 and 8.2 in all); the lid lies under a fold that hangs 1.1 mm before it",
+     "skin under the eyes at 0.71 of the cheek"
+    ],
+    "unread": true
+   },
+   "score": 23.7,
+   "rank": 27
+  },
+  {
+   "key": "clerk",
+   "name": "the night clerk",
+   "sex": "man",
+   "whose": "made here (Meshy, his way) (the Wai Kru crowd's G, dressed again)",
+   "chapters": [
+    "e5c5"
+   ],
+   "speaks_in": {
+    "e5c5": [
+     8,
+     31.4
+    ]
+   },
+   "files": [
+    "p55clerk"
+   ],
+   "full": "p55clerk",
+   "lines": 8,
+   "seconds": 31.4,
+   "film_seconds": 24.6,
+   "talking_face_seen_s": 19.5,
+   "talking_face_readable_s": 19.5,
+   "talking_px_median": 215,
+   "play_seconds": 6.8,
+   "heard_only_s": 0.0,
+   "face_readable_s": 21.0,
+   "face_large_s": 0.0,
+   "largest_px": 238,
+   "largest_where": "e5c5 opening 2.82 m, lens 40",
+   "nearest_in_play": null,
+   "body_tris": 76985,
+   "head_tris": 48432,
+   "bones": 66,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 11,
+   "head_pieces": 4,
+   "sheet": "1024x1024",
+   "file_mb": 2.2,
+   "eyes_mouth_hair": "ball, lids, lashes, mouth made; hair modelled",
+   "rest": "calm",
+   "rule": "Made by the recipe (clerk.sh).",
+   "recipe": "has his face",
+   "needs": "the new shapes on the same face",
+   "wave": 0,
+   "why": "",
+   "measured": null,
+   "score": 21.1,
+   "rank": 28
+  },
+  {
+   "key": "sitters",
+   "name": "the tentage's audience (episode 3's wife, auntie, assistant)",
+   "sex": "both",
+   "whose": "Chad's own model and Sketchfab, CC BY 4.0",
+   "chapters": [
+    "ch3",
+    "e2c2",
+    "e3c1",
+    "e3c3",
+    "e3c4",
+    "e3c5",
+    "e4c1",
+    "e4c2"
+   ],
+   "speaks_in": {
+    "e3c1": [
+     3,
+     19.7
+    ],
+    "e3c3": [
+     9,
+     35.0
+    ]
+   },
+   "files": [
+    "sitman",
+    "sitwoman",
+    "sitclap",
+    "sitangry",
+    "sitshout",
+    "encik"
+   ],
+   "full": "sitman",
+   "lines": 12,
+   "seconds": 54.7,
+   "film_seconds": 21.1,
+   "talking_face_seen_s": 10.4,
+   "talking_face_readable_s": 2.4,
+   "talking_px_median": 69,
+   "play_seconds": 33.6,
+   "heard_only_s": 0.0,
+   "face_readable_s": 13.7,
+   "face_large_s": 0.1,
+   "largest_px": 379,
+   "largest_where": "ch3 ending B 0.8 m, lens 72",
+   "nearest_in_play": {
+    "m": 0.36,
+    "px": 855,
+    "chapter": "e4c2"
+   },
+   "body_tris": 14974,
+   "head_tris": 2384,
+   "bones": 24,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "512x512",
+   "file_mb": 0.6,
+   "eyes_mouth_hair": "small painted faces, 512 px sheets, one of them seven pieces",
+   "rest": "various",
+   "rule": "Bought, CC BY 4.0: may be changed with the author named (the credits already do). Episode 1 is the base game: \"base-game feel is its own decision, put to Chad apart\" (v6.17).",
+   "recipe": "mixed rigs and sheets too coarse",
+   "needs": "",
+   "wave": "no",
+   "why": "an audience",
+   "measured": null,
+   "score": 19.4,
+   "rank": 29
+  },
+  {
+   "key": "panoi",
+   "name": "Pa Noi",
+   "sex": "woman",
+   "whose": "Chad's own model",
+   "chapters": [
+    "e4c1"
+   ],
+   "speaks_in": {
+    "e4c1": [
+     6,
+     28.8
+    ]
+   },
+   "files": [
+    "e4noi"
+   ],
+   "full": "e4noi",
+   "lines": 6,
+   "seconds": 28.8,
+   "film_seconds": 17.3,
+   "talking_face_seen_s": 11.3,
+   "talking_face_readable_s": 11.3,
+   "talking_px_median": 244,
+   "play_seconds": 11.5,
+   "heard_only_s": 0.0,
+   "face_readable_s": 23.2,
+   "face_large_s": 14.5,
+   "largest_px": 256,
+   "largest_where": "e4c1 ending A 1.69 m, lens 58",
+   "nearest_in_play": {
+    "m": 0.38,
+    "px": 865,
+    "chapter": "e4c1"
+   },
+   "body_tris": 89426,
+   "head_tris": 21166,
+   "bones": 28,
+   "head_bone_names": [
+    "mixamorig:Head",
+    "mixamorig:HeadTop_End",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 3.1,
+   "eyes_mouth_hair": "painted eyes with broken squares at the lids, closed lips, a low bun",
+   "rest": "calm",
+   "rule": "His own file: \"His models as delivered: never alter his files or their paint ... a scan's own flaws stay\" (v12.4). An added face file leaves its bytes as they are; closing the eyes, a mouth's inside and any repainting change what is SEEN, so his word first, on a picture.",
+   "recipe": "stops at his bones' names (\"mixamorig:Head\"); measured through a cleaned copy; one eye cannot be read (squares of stray paint)",
+   "needs": "a small repair of the paint at one eye: his word",
+   "wave": 3,
+   "why": "",
+   "measured": {
+    "by": "through a cleaned copy (bone names, the face's own piece)",
+    "eye_high": [
+     -17.39,
+     5.86
+    ],
+    "eye_wide": [
+     16.62,
+     14.7
+    ],
+    "iris": [
+     12.52,
+     12.61
+    ],
+    "scale": 0.84994,
+    "plan": [
+     "the iris reads 12.6 mm across: a real one is 11 to 13, so the body's height is right",
+     "skin over the eyes at 0.91 of the cheek: shade taken out 0.00",
+     "it faces 5 degrees down: left; under the eyes alone the light evened",
+     "AN EYE COULD NOT BE READ in the paint (-17.4 x 16.6, 5.9 x 14.7): height and width left as painted; look at it",
+     "brows end 2.6 and 0.0 mm short of the inner corners: drawn in 2.0 and 0.0",
+     "the eyes stand nan and 1.8 mm before their outer corners: forward 1.4, the corners back nan and 3.2 (nan and 6.3 in all); no fold over the lid",
+     "skin under the eyes at 0.67 of the cheek"
+    ],
+    "unread": true
+   },
+   "score": 18.8,
+   "rank": 30
+  },
+  {
+   "key": "granny",
+   "name": "the auntie at the paper table",
+   "sex": "woman",
+   "whose": "Chad's own model",
+   "chapters": [
+    "ch3",
+    "e3c4"
+   ],
+   "speaks_in": {
+    "ch3": [
+     5,
+     24.1
+    ]
+   },
+   "files": [
+    "granny"
+   ],
+   "full": "granny",
+   "lines": 5,
+   "seconds": 24.1,
+   "film_seconds": 19.1,
+   "talking_face_seen_s": 15.1,
+   "talking_face_readable_s": 15.1,
+   "talking_px_median": 237,
+   "play_seconds": 5.0,
+   "heard_only_s": 0.0,
+   "face_readable_s": 21.7,
+   "face_large_s": 11.0,
+   "largest_px": 267,
+   "largest_where": "ch3 ending C 1.22 m, lens 72",
+   "nearest_in_play": {
+    "m": 0.41,
+    "px": 790,
+    "chapter": "e3c4"
+   },
+   "body_tris": 17919,
+   "head_tris": 5483,
+   "bones": 24,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "1024x1024",
+   "file_mb": 1.0,
+   "eyes_mouth_hair": "painted eyes on a coarse 1,024 px sheet, its seams showing across the face",
+   "rest": "calm",
+   "rule": "Chad's own; never cast again (v25.5). Episode 1 is the base game: \"base-game feel is its own decision, put to Chad apart\" (v6.17).",
+   "recipe": "takes it as it stands, but the sheet is too coarse for a near face",
+   "needs": "episode 1: his word, and a finer sheet",
+   "wave": 4,
+   "why": "",
+   "measured": {
+    "by": "as it stands",
+    "eye_high": [
+     8.05,
+     7.5
+    ],
+    "eye_wide": [
+     25.74,
+     21.96
+    ],
+    "iris": [
+     10.91,
+     11.99
+    ],
+    "scale": 0.84986,
+    "plan": [
+     "the iris reads 11.4 mm across: a real one is 11 to 13, so the body's height is right",
+     "skin over the eyes at 0.90 of the cheek: shade taken out 0.00",
+     "it faces 6 degrees down: left; under the eyes alone the light evened",
+     "eyes 8.1 and 7.5 high, 25.7 and 22.0 wide: raised 1.42, widened 0.00 and 1.89 at each corner, the lid's edge shaded 0.11",
+     "brows end -1.1 and -0.9 mm short of the inner corners: left",
+     "the eyes stand 5.5 and 5.1 mm before their outer corners: forward 2.3, the corners back 1.2 and 1.6 (9.6 and 9.6 in all); the lid lies under a fold that hangs 4.3 mm before it: laid back on it",
+     "skin under the eyes at 0.97 of the cheek"
+    ],
+    "unread": false
+   },
+   "score": 18.4,
+   "rank": 31
+  },
+  {
+   "key": "fbo",
+   "name": "the soldiers in full order (sergeant, buddy, range NCO, storeman)",
+   "sex": "man",
+   "whose": "Chad's own model",
+   "chapters": [
+    "e2c1",
+    "e2c2",
+    "e2c3",
+    "e2c4"
+   ],
+   "speaks_in": {
+    "e2c1": [
+     6,
+     18.8
+    ],
+    "e2c3": [
+     7,
+     21.8
+    ],
+    "e2c4": [
+     8,
+     25.1
+    ]
+   },
+   "files": [
+    "fbosling",
+    "fbonosling"
+   ],
+   "full": "fbosling",
+   "lines": 21,
+   "seconds": 65.7,
+   "film_seconds": 29.1,
+   "talking_face_seen_s": 4.9,
+   "talking_face_readable_s": 0.0,
+   "talking_px_median": 84,
+   "play_seconds": 36.5,
+   "heard_only_s": 0.0,
+   "face_readable_s": 0.0,
+   "face_large_s": 0.0,
+   "largest_px": 88,
+   "largest_where": "e2c3 opening 3.21 m, lens 72",
+   "nearest_in_play": {
+    "m": 0.36,
+    "px": 781,
+    "chapter": "e2c1"
+   },
+   "body_tris": 59307,
+   "head_tris": 4749,
+   "bones": 27,
+   "head_bone_names": [
+    "mixamorig:Head",
+    "mixamorig:HeadTop_End"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 3.7,
+   "eyes_mouth_hair": "a helmet and chin strap round the whole face, painted eyes, closed lips",
+   "rest": "blank",
+   "rule": "His own file: \"His models as delivered: never alter his files or their paint ... a scan's own flaws stay\" (v12.4). An added face file leaves its bytes as they are; closing the eyes, a mouth's inside and any repainting change what is SEEN, so his word first, on a picture.",
+   "recipe": "stops at his bones' names (\"mixamorig:Head\"); measured through a cleaned copy",
+   "needs": "nothing worth doing",
+   "wave": "no",
+   "why": "88 px at the largest in films",
+   "measured": {
+    "by": "through a cleaned copy (bone names, the face's own piece)",
+    "eye_high": [
+     9.75,
+     9.74
+    ],
+    "eye_wide": [
+     23.58,
+     23.46
+    ],
+    "iris": [
+     10.45,
+     10.44
+    ],
+    "scale": 0.84988,
+    "plan": [
+     "the iris reads 10.4 mm across: NOT A REAL ONE'S (11 to 13): the height the body was rigged at is wrong, every length here with it: rig it at the person's own height",
+     "skin over the eyes at 0.62 of the cheek: shade taken out 0.89",
+     "it faces 25 degrees down: the band lit softer, 0.80",
+     "eyes 9.8 and 9.7 high, 23.6 and 23.5 wide: as they are",
+     "brows end -3.0 and -4.0 mm short of the inner corners: left",
+     "the eyes stand 4.0 and 3.7 mm before their outer corners: forward 3.8, the corners back 1.8 and 2.1 (9.6 and 9.6 in all); no fold over the lid",
+     "skin under the eyes at 0.81 of the cheek"
+    ],
+    "unread": false
+   },
+   "score": 18.2,
+   "rank": 32
+  },
+  {
+   "key": "amma",
+   "name": "Amma, the lady in the wheelchair",
+   "sex": "woman",
+   "whose": "made here (Meshy, his way)",
+   "chapters": [
+    "e4c4"
+   ],
+   "speaks_in": {
+    "e4c4": [
+     4,
+     5.0
+    ]
+   },
+   "files": [
+    "p4ammah",
+    "p4amma",
+    "p4ammam"
+   ],
+   "full": "p4ammah",
+   "lines": 4,
+   "seconds": 5.0,
+   "film_seconds": 5.5,
+   "talking_face_seen_s": 1.9,
+   "talking_face_readable_s": 1.9,
+   "talking_px_median": 233,
+   "play_seconds": 1.8,
+   "heard_only_s": 0.0,
+   "face_readable_s": 96.4,
+   "face_large_s": 87.3,
+   "largest_px": 562,
+   "largest_where": "e4c4 ending D 0.74 m, lens 58",
+   "nearest_in_play": {
+    "m": 0.77,
+    "px": 413,
+    "chapter": "e4c4"
+   },
+   "body_tris": 309822,
+   "head_tris": 40948,
+   "bones": 70,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 5.1,
+   "eyes_mouth_hair": "sunken eyes, one clouded, closed lips, white hair, a red mark on the brow",
+   "rest": "ill, far away",
+   "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+   "recipe": "runs, but cannot read her eyes (sunken, clouded)",
+   "needs": "her eyes set by hand once",
+   "wave": 2,
+   "why": "96 s readable and nearly silent: a woman held by a spirit, then freed. Her face IS that chapter",
+   "measured": {
+    "by": "as it stands",
+    "eye_high": [
+     6.37,
+     7.3
+    ],
+    "eye_wide": [
+     13.98,
+     11.34
+    ],
+    "iris": [
+     11.15,
+     11.04
+    ],
+    "scale": 0.76,
+    "plan": [
+     "the iris reads 11.2 mm across: a real one is 11 to 13, so the body's height is right",
+     "skin over the eyes at 0.35 of the cheek: shade taken out 1.00",
+     "it faces 22 degrees down: the band lit softer, 0.80",
+     "AN EYE COULD NOT BE READ in the paint (6.4 x 14.0, 7.3 x 11.3): height and width left as painted; look at it",
+     "brows end 15.3 and 15.1 mm short of the inner corners: drawn in 2.5 and 2.5",
+     "the eyes stand 4.0 and 2.0 mm before their outer corners: forward 2.4, the corners back 3.2 and 3.2 (9.6 and 7.6 in all); no fold over the lid",
+     "skin under the eyes at 0.43 of the cheek"
+    ],
+    "unread": true
+   },
+   "score": 16.9,
+   "rank": 33
+  },
+  {
+   "key": "jun",
+   "name": "Jun, the second follower",
+   "sex": "man",
+   "whose": "made here (Meshy, his way)",
+   "chapters": [
+    "e4c5",
+    "e5c2"
+   ],
+   "speaks_in": {
+    "e4c5": [
+     6,
+     21.6
+    ]
+   },
+   "files": [
+    "p5junh",
+    "p5jun",
+    "p5junm"
+   ],
+   "full": "p5junh",
+   "lines": 6,
+   "seconds": 21.6,
+   "film_seconds": 10.4,
+   "talking_face_seen_s": 10.1,
+   "talking_face_readable_s": 10.1,
+   "talking_px_median": 600,
+   "play_seconds": 11.3,
+   "heard_only_s": 0.0,
+   "face_readable_s": 14.8,
+   "face_large_s": 5.6,
+   "largest_px": 639,
+   "largest_where": "e4c5 opening 0.61 m, lens 68",
+   "nearest_in_play": {
+    "m": 0.36,
+    "px": 971,
+    "chapter": "e4c5"
+   },
+   "body_tris": 298380,
+   "head_tris": 24320,
+   "bones": 66,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 2.9,
+   "eyes_mouth_hair": "painted eyes, closed lips, crew cut",
+   "rest": "calm",
+   "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+   "recipe": "takes it as it stands (it would raise his eyes 2.6 mm, its cap)",
+   "needs": "nothing special",
+   "wave": 2,
+   "why": "",
+   "measured": {
+    "by": "as it stands",
+    "eye_high": [
+     4.97,
+     5.93
+    ],
+    "eye_wide": [
+     20.64,
+     20.58
+    ],
+    "iris": [
+     12.57,
+     12.34
+    ],
+    "scale": 0.86,
+    "plan": [
+     "the iris reads 12.5 mm across: a real one is 11 to 13, so the body's height is right",
+     "skin over the eyes at 0.78 of the cheek: shade taken out 0.00",
+     "it faces 2 degrees down: left; under the eyes alone the light evened",
+     "drawn 6.6 and 7.4 high with its painted lash line on: the raise may go to 2.57",
+     "eyes 5.0 and 5.9 high, 20.6 and 20.6 wide: raised 2.57, widened 1.53 and 1.56 at each corner, the lid's edge shaded 0.70",
+     "brows end 1.2 and 0.8 mm short of the inner corners: left",
+     "the eyes stand 2.6 and 2.2 mm before their outer corners: forward 2.3, the corners back 3.2 and 3.2 (9.2 and 8.8 in all); no fold over the lid",
+     "skin under the eyes at 0.62 of the cheek"
+    ],
+    "unread": false
+   },
+   "score": 16.4,
+   "rank": 34
+  },
+  {
+   "key": "grace",
+   "name": "Grace",
+   "sex": "woman",
+   "whose": "made here (Meshy, his way)",
+   "chapters": [
+    "e5c1"
+   ],
+   "speaks_in": {
+    "e5c1": [
+     6,
+     13.4
+    ]
+   },
+   "files": [
+    "p51graceh",
+    "p51grace"
+   ],
+   "full": "p51graceh",
+   "lines": 6,
+   "seconds": 13.4,
+   "film_seconds": 7.2,
+   "talking_face_seen_s": 7.2,
+   "talking_face_readable_s": 7.2,
+   "talking_px_median": 242,
+   "play_seconds": 6.2,
+   "heard_only_s": 0.0,
+   "face_readable_s": 44.3,
+   "face_large_s": 19.0,
+   "largest_px": 253,
+   "largest_where": "e5c1 keepsake 2.32 m, lens 46",
+   "nearest_in_play": {
+    "m": 0.74,
+    "px": 455,
+    "chapter": "e5c1"
+   },
+   "body_tris": 306784,
+   "head_tris": 142000,
+   "bones": 24,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 7.6,
+   "eyes_mouth_hair": "painted eyes with small egg-shaped irises, closed lips, thin loose locks of hair in front of the ears",
+   "rest": "tired, blank",
+   "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+   "recipe": "takes it as it stands (she was one of the two it was proved on)",
+   "needs": "the loose locks kept still; her irises looked at",
+   "wave": 2,
+   "why": "",
+   "measured": {
+    "by": "as it stands",
+    "eye_high": [
+     10.46,
+     10.93
+    ],
+    "eye_wide": [
+     23.52,
+     22.98
+    ],
+    "iris": [
+     12.45,
+     12.45
+    ],
+    "scale": 0.8,
+    "plan": [
+     "the iris reads 12.4 mm across: a real one is 11 to 13, so the body's height is right",
+     "skin over the eyes at 0.83 of the cheek: shade taken out 0.00",
+     "it faces 10 degrees down: left; under the eyes alone the light evened",
+     "eyes 10.5 and 10.9 high, 23.5 and 23.0 wide: as they are",
+     "brows end 5.5 and 0.8 mm short of the inner corners: drawn in 2.5 and 0.0",
+     "the eyes stand 3.6 and 2.6 mm before their outer corners: forward 2.2, the corners back 3.2 and 3.2 (9.1 and 8.1 in all); no fold over the lid",
+     "skin under the eyes at 0.57 of the cheek"
+    ],
+    "unread": false
+   },
+   "score": 15.9,
+   "rank": 35
+  },
+  {
+   "key": "yinkeeper",
+   "name": "the Yin shop's keeper",
+   "sex": "woman",
+   "whose": "Chad's own model",
+   "chapters": [
+    "e3c4"
+   ],
+   "speaks_in": {
+    "e3c4": [
+     5,
+     29.5
+    ]
+   },
+   "files": [
+    "yinkeeper"
+   ],
+   "full": "yinkeeper",
+   "lines": 5,
+   "seconds": 29.5,
+   "film_seconds": 0.0,
+   "talking_face_seen_s": 0.0,
+   "talking_face_readable_s": 0.0,
+   "talking_px_median": 0,
+   "play_seconds": 29.5,
+   "heard_only_s": 0.0,
+   "face_readable_s": 2.1,
+   "face_large_s": 0.0,
+   "largest_px": 132,
+   "largest_where": "e3c4 opening 2.3 m, lens 72",
+   "nearest_in_play": {
+    "m": 0.38,
+    "px": 798,
+    "chapter": "e3c4"
+   },
+   "body_tris": 149628,
+   "head_tris": 25666,
+   "bones": 28,
+   "head_bone_names": [
+    "mixamorig:Head",
+    "mixamorig:HeadTop_End",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 2.7,
+   "eyes_mouth_hair": "painted eyes, closed lips, white hair drawn back",
+   "rest": "calm",
+   "rule": "His own file: \"His models as delivered: never alter his files or their paint ... a scan's own flaws stay\" (v12.4). An added face file leaves its bytes as they are; closing the eyes, a mouth's inside and any repainting change what is SEEN, so his word first, on a picture.",
+   "recipe": "stops at his bones' names (\"mixamorig:Head\"); measured through a cleaned copy",
+   "needs": "an as-delivered mode",
+   "wave": 3,
+   "why": "",
+   "measured": {
+    "by": "through a cleaned copy (bone names, the face's own piece)",
+    "eye_high": [
+     8.07,
+     7.64
+    ],
+    "eye_wide": [
+     20.94,
+     21.48
+    ],
+    "iris": [
+     12.84,
+     11.79
+    ],
+    "scale": 0.84996,
+    "plan": [
+     "the iris reads 12.3 mm across: a real one is 11 to 13, so the body's height is right",
+     "skin over the eyes at 1.01 of the cheek: shade taken out 0.00",
+     "it faces 10 degrees down: left; under the eyes alone the light evened",
+     "eyes 8.1 and 7.6 high, 20.9 and 21.5 wide: raised 1.34, widened 0.53 and 0.26 at each corner, the lid's edge shaded 0.12",
+     "brows end 2.2 and 0.9 mm short of the inner corners: drawn in 1.6 and 0.0",
+     "the eyes stand 5.2 and 5.4 mm before their outer corners: forward 2.7, the corners back 1.5 and 1.3 (9.6 and 9.6 in all); no fold over the lid",
+     "skin under the eyes at 0.51 of the cheek"
+    ],
+    "unread": false
+   },
+   "score": 15.0,
+   "rank": 36
+  },
+  {
+   "key": "ravi",
+   "name": "Ravi, Amma's son",
+   "sex": "man",
+   "whose": "made here (Meshy, his way)",
+   "chapters": [
+    "e4c4",
+    "e5c2",
+    "e5c4"
+   ],
+   "speaks_in": {
+    "e4c4": [
+     10,
+     34.6
+    ]
+   },
+   "files": [
+    "p4ravih",
+    "p4ravi",
+    "p54ravi",
+    "p4ravim"
+   ],
+   "full": "p4ravih",
+   "lines": 10,
+   "seconds": 34.6,
+   "film_seconds": 31.5,
+   "talking_face_seen_s": 4.0,
+   "talking_face_readable_s": 4.0,
+   "talking_px_median": 397,
+   "play_seconds": 17.0,
+   "heard_only_s": 0.0,
+   "face_readable_s": 19.1,
+   "face_large_s": 10.9,
+   "largest_px": 725,
+   "largest_where": "e4c4 ending C 0.67 m, lens 58",
+   "nearest_in_play": {
+    "m": 0.36,
+    "px": 1023,
+    "chapter": "e4c4"
+   },
+   "body_tris": 310487,
+   "head_tris": 76525,
+   "bones": 66,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 4.1,
+   "eyes_mouth_hair": "painted eyes, closed lips under a thick moustache, grey side-parted hair",
+   "rest": "WORRIED: brows drawn up in the middle (the tracker's list of \"smiling faces\" names him: drawn straight on, he is not smiling)",
+   "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+   "recipe": "takes it as it stands",
+   "needs": "the moustache rides on the lip",
+   "wave": 2,
+   "why": "",
+   "measured": {
+    "by": "as it stands",
+    "eye_high": [
+     7.67,
+     8.27
+    ],
+    "eye_wide": [
+     21.18,
+     23.28
+    ],
+    "iris": [
+     11.17,
+     12.31
+    ],
+    "scale": 0.85,
+    "plan": [
+     "the iris reads 11.7 mm across: a real one is 11 to 13, so the body's height is right",
+     "skin over the eyes at 0.43 of the cheek: shade taken out 1.00",
+     "it faces 4 degrees down: left; under the eyes alone the light evened",
+     "eyes 7.7 and 8.3 high, 21.2 and 23.3 wide: raised 0.43, widened 1.26 and 0.21 at each corner, the lid's edge shaded 0.53",
+     "brows end -2.5 and -2.8 mm short of the inner corners: left",
+     "the eyes stand 5.2 and 1.8 mm before their outer corners: forward 3.8, the corners back 0.6 and 3.2 (10.1 and 9.3 in all); no fold over the lid",
+     "skin under the eyes at 0.47 of the cheek"
+    ],
+    "unread": false
+   },
+   "score": 14.8,
+   "rank": 37
+  },
+  {
+   "key": "marcus",
+   "name": "Marcus",
+   "sex": "man",
+   "whose": "made here (Meshy, his way)",
+   "chapters": [
+    "e5c1",
+    "e5c4"
+   ],
+   "speaks_in": {
+    "e5c1": [
+     5,
+     12.5
+    ]
+   },
+   "files": [
+    "p51marcush",
+    "p51marcus"
+   ],
+   "full": "p51marcush",
+   "lines": 5,
+   "seconds": 12.5,
+   "film_seconds": 8.5,
+   "talking_face_seen_s": 6.3,
+   "talking_face_readable_s": 6.3,
+   "talking_px_median": 272,
+   "play_seconds": 4.0,
+   "heard_only_s": 0.0,
+   "face_readable_s": 48.0,
+   "face_large_s": 6.0,
+   "largest_px": 290,
+   "largest_where": "e5c1 opening 1.59 m, lens 60",
+   "nearest_in_play": {
+    "m": 0.78,
+    "px": 469,
+    "chapter": "e5c1"
+   },
+   "body_tris": 312450,
+   "head_tris": 119176,
+   "bones": 24,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 4.2,
+   "eyes_mouth_hair": "painted eyes, lips a little parted in the paint, forehead lines",
+   "rest": "puzzled, brows a little up",
+   "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+   "recipe": "takes it as it stands",
+   "needs": "the painted gap between his lips closed first",
+   "wave": 2,
+   "why": "",
+   "measured": {
+    "by": "as it stands",
+    "eye_high": [
+     9.61,
+     9.13
+    ],
+    "eye_wide": [
+     22.38,
+     21.78
+    ],
+    "iris": [
+     12.54,
+     11.34
+    ],
+    "scale": 0.86,
+    "plan": [
+     "the iris reads 11.9 mm across: a real one is 11 to 13, so the body's height is right",
+     "skin over the eyes at 0.97 of the cheek: shade taken out 0.00",
+     "it faces 20 degrees down: the band lit softer, 0.57",
+     "eyes 9.6 and 9.1 high, 22.4 and 21.8 wide: raised 0.00, widened 0.66 and 0.96 at each corner, the lid's edge shaded 0.70",
+     "brows end 1.0 and -2.8 mm short of the inner corners: left",
+     "the eyes stand 4.4 and 4.8 mm before their outer corners: forward 3.5, the corners back 1.2 and 0.8 (9.6 and 9.6 in all); no fold over the lid",
+     "skin under the eyes at 0.85 of the cheek"
+    ],
+    "unread": false
+   },
+   "score": 14.5,
+   "rank": 38
+  },
+  {
+   "key": "stall",
+   "name": "the woman in the green blouse",
+   "sex": "woman",
+   "whose": "Chad's own model",
+   "chapters": [
+    "e4c1",
+    "e4c2"
+   ],
+   "speaks_in": {
+    "e4c2": [
+     3,
+     10.1
+    ]
+   },
+   "files": [
+    "e4stall"
+   ],
+   "full": "e4stall",
+   "lines": 3,
+   "seconds": 10.1,
+   "film_seconds": 10.1,
+   "talking_face_seen_s": 6.3,
+   "talking_face_readable_s": 6.3,
+   "talking_px_median": 372,
+   "play_seconds": 0.0,
+   "heard_only_s": 0.0,
+   "face_readable_s": 14.9,
+   "face_large_s": 14.9,
+   "largest_px": 487,
+   "largest_where": "e4c2 ending D 1.03 m, lens 45",
+   "nearest_in_play": null,
+   "body_tris": 71555,
+   "head_tris": 12804,
+   "bones": 28,
+   "head_bone_names": [
+    "mixamorig:Head",
+    "mixamorig:HeadTop_End",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 2.2,
+   "eyes_mouth_hair": "painted eyes with square flecks on both lids, closed lips with a fleck over the upper one, loose hair",
+   "rest": "tired, calm",
+   "rule": "His own file: \"His models as delivered: never alter his files or their paint ... a scan's own flaws stay\" (v12.4). An added face file leaves its bytes as they are; closing the eyes, a mouth's inside and any repainting change what is SEEN, so his word first, on a picture.",
+   "recipe": "stops at his bones' names (\"mixamorig:Head\"); measured through a cleaned copy",
+   "needs": "the flecks over her lids and lip: his word to mend them, else they fold as she blinks",
+   "wave": 3,
+   "why": "seen once, 15 s, at 487 px",
+   "measured": {
+    "by": "through a cleaned copy (bone names, the face's own piece)",
+    "eye_high": [
+     9.07,
+     10.29
+    ],
+    "eye_wide": [
+     19.8,
+     18.78
+    ],
+    "iris": [
+     13.17,
+     12.1
+    ],
+    "scale": 0.84998,
+    "plan": [
+     "the iris reads 12.6 mm across: a real one is 11 to 13, so the body's height is right",
+     "skin over the eyes at 0.85 of the cheek: shade taken out 0.00",
+     "it faces 4 degrees down: left; under the eyes alone the light evened",
+     "eyes 9.1 and 10.3 high, 19.8 and 18.8 wide: raised 0.00, widened 1.10 and 1.61 at each corner, the lid's edge shaded 0.00",
+     "brows end -1.4 and -1.9 mm short of the inner corners: left",
+     "the eyes stand 5.4 and 3.8 mm before their outer corners: forward 1.9, the corners back 1.4 and 3.0 (9.6 and 9.6 in all); no fold over the lid",
+     "skin under the eyes at 0.70 of the cheek"
+    ],
+    "unread": false
+   },
+   "score": 7.6,
+   "rank": 39
+  },
+  {
+   "key": "mother",
+   "name": "Ma",
+   "sex": "woman",
+   "whose": "Sketchfab, CC BY 4.0",
+   "chapters": [
+    "ch2",
+    "ch5"
+   ],
+   "speaks_in": {
+    "ch2": [
+     1,
+     5.0
+    ],
+    "ch4": [
+     3,
+     18.4
+    ],
+    "ch5": [
+     2,
+     4.3
+    ],
+    "e3c5": [
+     1,
+     5.5
+    ]
+   },
+   "files": [
+    "mother"
+   ],
+   "full": "mother",
+   "lines": 7,
+   "seconds": 33.2,
+   "film_seconds": 33.2,
+   "talking_face_seen_s": 5.0,
+   "talking_face_readable_s": 5.0,
+   "talking_px_median": 216,
+   "play_seconds": 0.0,
+   "heard_only_s": 0.0,
+   "face_readable_s": 12.1,
+   "face_large_s": 0.0,
+   "largest_px": 218,
+   "largest_where": "ch2 ending B 1.56 m, lens 72",
+   "nearest_in_play": null,
+   "body_tris": 23002,
+   "head_tris": 3215,
+   "bones": 66,
+   "head_bone_names": [
+    "mixamorig:Head_06",
+    "mixamorig:HeadTop_End_07"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 3,
+   "sheet": "1024x1024",
+   "file_mb": 1.4,
+   "eyes_mouth_hair": "her hair a piece of its own, painted eyes, closed lips; 951 triangles in her face",
+   "rest": "calm",
+   "rule": "Bought, CC BY 4.0: may be changed with the author named (the credits already do). Episode 1 is the base game: \"base-game feel is its own decision, put to Chad apart\" (v6.17).",
+   "recipe": "stops: her file stands her in another pose and size than the tools expect, so they look at her back",
+   "needs": "a stand-up copy for the tools; her face made finer",
+   "wave": 4,
+   "why": "",
+   "measured": {
+    "stopped": "mother-n STOPPED at the face on the body (4: 1 the file, 2 the skin, 3 the picture, 4 no face found, 5 the points on the skin): IndexError: list index out of range"
+   },
+   "score": 5.6,
+   "rank": 40
+  },
+  {
+   "key": "staffman",
+   "name": "the shop's staff man",
+   "sex": "man",
+   "whose": "Sketchfab, CC BY 4.0",
+   "chapters": [
+    "ch3",
+    "e3c1",
+    "e3c3",
+    "e3c4",
+    "e4c1",
+    "e4c2"
+   ],
+   "speaks_in": {
+    "e3c1": [
+     1,
+     6.2
+    ],
+    "e3c3": [
+     2,
+     4.7
+    ],
+    "e3c4": [
+     1,
+     2.4
+    ]
+   },
+   "files": [
+    "staffman",
+    "standman"
+   ],
+   "full": "staffman",
+   "lines": 4,
+   "seconds": 13.3,
+   "film_seconds": 7.1,
+   "talking_face_seen_s": 2.2,
+   "talking_face_readable_s": 2.2,
+   "talking_px_median": 339,
+   "play_seconds": 6.2,
+   "heard_only_s": 0.0,
+   "face_readable_s": 3.4,
+   "face_large_s": 2.4,
+   "largest_px": 361,
+   "largest_where": "e3c3 trance 0.72 m, lens 72",
+   "nearest_in_play": {
+    "m": 0.36,
+    "px": 720,
+    "chapter": "ch3"
+   },
+   "body_tris": 18801,
+   "head_tris": 8186,
+   "bones": 66,
+   "head_bone_names": [
+    "mixamorig:Head_06",
+    "mixamorig:HeadTop_End_07"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 6,
+   "sheet": "512x512",
+   "file_mb": 1.0,
+   "eyes_mouth_hair": "the only one with separate eyeballs, teeth and lashes (10 pieces, 512 px sheets)",
+   "rest": "blank",
+   "rule": "Bought, CC BY 4.0: may be changed with the author named (the credits already do).",
+   "recipe": "stops: ten pieces, and the tool looks for a painted face",
+   "needs": "a small mapping of his own pieces: his eyes can turn and his teeth are there already",
+   "wave": 4,
+   "why": "",
+   "measured": {
+    "stopped": "staffman-n STOPPED at the face on the body (4: 1 the file, 2 the skin, 3 the picture, 4 no face found, 5 the points on the skin): IndexError: list index out of range"
+   },
+   "score": 5.5,
+   "rank": 41
+  },
+  {
+   "key": "appa",
+   "name": "Appa, Amma's late husband (a spirit)",
+   "sex": "man",
+   "whose": "made here (Meshy, his way)",
+   "chapters": [
+    "e4c4"
+   ],
+   "speaks_in": {},
+   "files": [
+    "p4appa"
+   ],
+   "full": "p4appa",
+   "lines": 0,
+   "seconds": 0.0,
+   "film_seconds": 0.0,
+   "talking_face_seen_s": 0.0,
+   "talking_face_readable_s": 0.0,
+   "talking_px_median": 0,
+   "play_seconds": 0.0,
+   "heard_only_s": 0.0,
+   "face_readable_s": 30.3,
+   "face_large_s": 0.0,
+   "largest_px": 158,
+   "largest_where": "e4c4 ending C 3.08 m, lens 58",
+   "nearest_in_play": {
+    "m": 0.38,
+    "px": 966,
+    "chapter": "e4c4"
+   },
+   "body_tris": 31096,
+   "head_tris": 5618,
+   "bones": 66,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "1024x1024",
+   "file_mb": 1.0,
+   "eyes_mouth_hair": "painted, 1,024 px sheet, light body only",
+   "rest": "grave",
+   "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+   "recipe": "the clerk's way (its paint made finer first)",
+   "needs": "",
+   "wave": "no",
+   "why": "a spirit seen far off: 158 px at the most, silent",
+   "measured": null,
+   "score": 4.5,
+   "rank": 42
+  },
+  {
+   "key": "bench",
+   "name": "the woman at Pho's bench",
+   "sex": "woman",
+   "whose": "made here (Meshy, his way)",
+   "chapters": [
+    "e4c3"
+   ],
+   "speaks_in": {
+    "e4c3": [
+     2,
+     9.4
+    ]
+   },
+   "files": [
+    "e4benchh",
+    "e4bench",
+    "e4benchm",
+    "e4benchf"
+   ],
+   "full": "e4benchh",
+   "lines": 2,
+   "seconds": 9.4,
+   "film_seconds": 2.0,
+   "talking_face_seen_s": 0.0,
+   "talking_face_readable_s": 0.0,
+   "talking_px_median": 0,
+   "play_seconds": 7.4,
+   "heard_only_s": 0.0,
+   "face_readable_s": 0.7,
+   "face_large_s": 0.6,
+   "largest_px": 297,
+   "largest_where": "e4c3 ending C 1.93 m, lens 47",
+   "nearest_in_play": {
+    "m": 0.47,
+    "px": 727,
+    "chapter": "e4c3"
+   },
+   "body_tris": 310742,
+   "head_tris": 163290,
+   "bones": 66,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 6.2,
+   "eyes_mouth_hair": "painted eyes, closed lips, grey bun",
+   "rest": "calm",
+   "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+   "recipe": "takes it as it stands",
+   "needs": "nothing special",
+   "wave": "no",
+   "why": "7 s of talk, hardly ever near",
+   "measured": null,
+   "score": 3.8,
+   "rank": 43
+  },
+  {
+   "key": "congregation",
+   "name": "the kneeling woman (Yai, the laywoman, the shop girl)",
+   "sex": "woman",
+   "whose": "Chad's own model",
+   "chapters": [
+    "e3c2",
+    "e3c3"
+   ],
+   "speaks_in": {
+    "e3c2": [
+     4,
+     8.8
+    ],
+    "e3c3": [
+     2,
+     4.9
+    ]
+   },
+   "files": [
+    "cg_woman2hd",
+    "cg_woman2"
+   ],
+   "full": "cg_woman2hd",
+   "lines": 6,
+   "seconds": 13.8,
+   "film_seconds": 10.3,
+   "talking_face_seen_s": 3.5,
+   "talking_face_readable_s": 1.8,
+   "talking_px_median": 298,
+   "play_seconds": 3.5,
+   "heard_only_s": 0.0,
+   "face_readable_s": 2.8,
+   "face_large_s": 2.8,
+   "largest_px": 404,
+   "largest_where": "e3c3 roar 0.78 m, lens 72",
+   "nearest_in_play": {
+    "m": 0.66,
+    "px": 479,
+    "chapter": "e3c3"
+   },
+   "body_tris": 47140,
+   "head_tris": 14810,
+   "bones": 28,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 1.7,
+   "eyes_mouth_hair": "painted eyes, closed lips",
+   "rest": "calm",
+   "rule": "His own file: \"His models as delivered: never alter his files or their paint ... a scan's own flaws stay\" (v12.4). An added face file leaves its bytes as they are; closing the eyes, a mouth's inside and any repainting change what is SEEN, so his word first, on a picture.",
+   "recipe": "takes it as it stands in its bones' names",
+   "needs": "",
+   "wave": "no",
+   "why": "a few seconds",
+   "measured": null,
+   "score": 3.7,
+   "rank": 44
+  },
+  {
+   "key": "botak",
+   "name": "the botak recruit (and the father)",
+   "sex": "man",
+   "whose": "Chad's own model",
+   "chapters": [
+    "e2c1",
+    "e2c5",
+    "e3c3",
+    "e3c4"
+   ],
+   "speaks_in": {
+    "e3c3": [
+     2,
+     6.1
+    ]
+   },
+   "files": [
+    "botak"
+   ],
+   "full": "botak",
+   "lines": 2,
+   "seconds": 6.1,
+   "film_seconds": 0.0,
+   "talking_face_seen_s": 0.0,
+   "talking_face_readable_s": 0.0,
+   "talking_px_median": 0,
+   "play_seconds": 6.1,
+   "heard_only_s": 0.0,
+   "face_readable_s": 0.0,
+   "face_large_s": 0.0,
+   "largest_px": 117,
+   "largest_where": "e3c3 trance 2.01 m, lens 72",
+   "nearest_in_play": {
+    "m": 0.36,
+    "px": 652,
+    "chapter": "e2c5"
+   },
+   "body_tris": 29907,
+   "head_tris": 3258,
+   "bones": 27,
+   "head_bone_names": [
+    "mixamorig:Head",
+    "mixamorig:HeadTop_End"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 1.6,
+   "eyes_mouth_hair": "painted, crew cut",
+   "rest": "blank",
+   "rule": "His own file: \"His models as delivered: never alter his files or their paint ... a scan's own flaws stay\" (v12.4). An added face file leaves its bytes as they are; closing the eyes, a mouth's inside and any repainting change what is SEEN, so his word first, on a picture.",
+   "recipe": "stops at his bones' names (\"mixamorig:Head\"); measured through a cleaned copy",
+   "needs": "",
+   "wave": "no",
+   "why": "seen small",
+   "measured": {
+    "by": "through a cleaned copy (bone names, the face's own piece)",
+    "eye_high": [
+     8.43,
+     9.0
+    ],
+    "eye_wide": [
+     21.72,
+     24.0
+    ],
+    "iris": [
+     11.36,
+     11.36
+    ],
+    "scale": 0.84997,
+    "plan": [
+     "the iris reads 11.4 mm across: a real one is 11 to 13, so the body's height is right",
+     "skin over the eyes at 0.79 of the cheek: shade taken out 0.00",
+     "it faces 14 degrees down: left; under the eyes alone the light evened",
+     "eyes 8.4 and 9.0 high, 21.7 and 24.0 wide: raised 0.00, widened 1.14 and 0.00 at each corner, the lid's edge shaded 0.70",
+     "brows end -2.8 and -1.6 mm short of the inner corners: left",
+     "the eyes stand 4.8 and 2.9 mm before their outer corners: forward 1.1, the corners back 3.2 and 3.2 (9.5 and 7.6 in all); no fold over the lid",
+     "skin under the eyes at 0.82 of the cheek"
+    ],
+    "unread": false
+   },
+   "score": 3.0,
+   "rank": 45
+  },
+  {
+   "key": "devotees",
+   "name": "the Wai Kru's devotees, dancers, children and two monks",
+   "sex": "both",
+   "whose": "made here (Meshy, his way)",
+   "chapters": [
+    "e4c3",
+    "e5c2",
+    "e5c5"
+   ],
+   "speaks_in": {},
+   "files": [
+    "e4devah",
+    "e4deva",
+    "e4devam",
+    "e4devaf",
+    "e4devb",
+    "e4devbm",
+    "e4devbf",
+    "e4devch",
+    "e4devc",
+    "e4devcm",
+    "e4devcf",
+    "e4devd",
+    "e4devdm",
+    "e4devdf",
+    "e4deve",
+    "e4devem",
+    "e4devef",
+    "e4devfh",
+    "e4devf",
+    "e4devfm",
+    "e4devff",
+    "e4devg",
+    "e4devgm",
+    "e4devgf",
+    "e4devh",
+    "e4devhm",
+    "e4devhf",
+    "e4dancera",
+    "e4danceram",
+    "e4danceraf",
+    "e4dancerb",
+    "e4dancerbm",
+    "e4dancerbf",
+    "e4boy",
+    "e4boym",
+    "e4boyf",
+    "e4girl",
+    "e4girlm",
+    "e4girlf",
+    "e4monkb",
+    "e4monkbm",
+    "e4monkbf",
+    "e4monkc",
+    "e4monkcm",
+    "e4monkcf"
+   ],
+   "full": "e4devah",
+   "lines": 0,
+   "seconds": 0.0,
+   "film_seconds": 0.0,
+   "talking_face_seen_s": 0.0,
+   "talking_face_readable_s": 0.0,
+   "talking_px_median": 0,
+   "play_seconds": 0.0,
+   "heard_only_s": 0.0,
+   "face_readable_s": 12.7,
+   "face_large_s": 0.0,
+   "largest_px": 226,
+   "largest_where": "e4c3 festival 2.32 m, lens 52",
+   "nearest_in_play": {
+    "m": 0.36,
+    "px": 887,
+    "chapter": "e4c3"
+   },
+   "body_tris": 312173,
+   "head_tris": 70057,
+   "bones": 66,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 2,
+   "sheet": "2048x2048",
+   "file_mb": 4.5,
+   "eyes_mouth_hair": "eight bodies, two dancers, two children, two monks; painted eyes",
+   "rest": "calm",
+   "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+   "recipe": "five of them need their face's own piece",
+   "needs": "a blink on the near ones at most",
+   "wave": "no",
+   "why": "a crowd: 226 px at the most, silent",
+   "measured": null,
+   "score": 1.9,
+   "rank": 46
+  },
+  {
+   "key": "young",
+   "name": "the boy (the player, episode 1's film)",
+   "sex": "man",
+   "whose": "Chad's own model",
+   "chapters": [
+    "ch1"
+   ],
+   "speaks_in": {
+    "ch1": [
+     20,
+     78.1
+    ],
+    "haunting": [
+     8,
+     21.4
+    ],
+    "ch2": [
+     10,
+     34.0
+    ],
+    "ch3": [
+     17,
+     68.7
+    ],
+    "ch4": [
+     19,
+     72.8
+    ],
+    "ch5": [
+     13,
+     44.0
+    ]
+   },
+   "files": [
+    "young"
+   ],
+   "full": "young",
+   "lines": 87,
+   "seconds": 319.0,
+   "film_seconds": 180.5,
+   "talking_face_seen_s": 1.8,
+   "talking_face_readable_s": 1.8,
+   "talking_px_median": 158,
+   "play_seconds": 152.9,
+   "heard_only_s": 0.0,
+   "face_readable_s": 4.3,
+   "face_large_s": 1.4,
+   "largest_px": 339,
+   "largest_where": "ch1 opening 0.71 m, lens 72",
+   "nearest_in_play": null,
+   "body_tris": 46790,
+   "head_tris": 10266,
+   "bones": 22,
+   "head_bone_names": [
+    "mixamorig:Head"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "1024x1024",
+   "file_mb": 2.1,
+   "eyes_mouth_hair": "painted; 1,024 px sheet",
+   "rest": "blank",
+   "rule": "Chad's own, and the player himself in episode 1. Episode 1 is the base game: \"base-game feel is its own decision, put to Chad apart\" (v6.17).",
+   "recipe": "stops: no bone at the top of the head",
+   "needs": "nothing: he is the player, his face is in the picture 4 s in all",
+   "wave": "no",
+   "why": "the player's own voice; his face is hardly ever seen",
+   "measured": {
+    "stopped": "young-n STOPPED at the face on the body (5: 1 the file, 2 the skin, 3 the picture, 4 no face found, 5 the points on the skin): ValueError: 'head_end' is not in list"
+   },
+   "score": 1.6,
+   "rank": 47
+  },
+  {
+   "key": "scold",
+   "name": "the granny at the brazier",
+   "sex": "woman",
+   "whose": "Chad's own model",
+   "chapters": [
+    "ch3"
+   ],
+   "speaks_in": {
+    "ch3": [
+     1,
+     3.2
+    ]
+   },
+   "files": [
+    "scold"
+   ],
+   "full": "scold",
+   "lines": 1,
+   "seconds": 3.2,
+   "film_seconds": 3.2,
+   "talking_face_seen_s": 3.2,
+   "talking_face_readable_s": 2.4,
+   "talking_px_median": 120,
+   "play_seconds": 0.0,
+   "heard_only_s": 0.0,
+   "face_readable_s": 5.2,
+   "face_large_s": 0.0,
+   "largest_px": 121,
+   "largest_where": "ch3 ending B 2.88 m, lens 72",
+   "nearest_in_play": {
+    "m": 0.38,
+    "px": 914,
+    "chapter": "ch3"
+   },
+   "body_tris": 38620,
+   "head_tris": 27014,
+   "bones": 24,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "1024x1024",
+   "file_mb": 1.8,
+   "eyes_mouth_hair": "painted, 1,024 px sheet",
+   "rest": "stern",
+   "rule": "Chad's own. Episode 1 is the base game: \"base-game feel is its own decision, put to Chad apart\" (v6.17).",
+   "recipe": "takes it as it stands in its bones' names",
+   "needs": "",
+   "wave": "no",
+   "why": "3 s of talk",
+   "measured": null,
+   "score": 1.6,
+   "rank": 48
+  },
+  {
+   "key": "oppress",
+   "name": "the spirit on Amma's back, and the wanderers",
+   "sex": "both",
+   "whose": "made here (Meshy, his way)",
+   "chapters": [
+    "e4c4"
+   ],
+   "speaks_in": {},
+   "files": [
+    "p4oppress",
+    "p4wander",
+    "p4large"
+   ],
+   "full": "p4oppress",
+   "lines": 0,
+   "seconds": 0.0,
+   "film_seconds": 0.0,
+   "talking_face_seen_s": 0.0,
+   "talking_face_readable_s": 0.0,
+   "talking_px_median": 0,
+   "play_seconds": 0.0,
+   "heard_only_s": 0.0,
+   "face_readable_s": 7.9,
+   "face_large_s": 6.2,
+   "largest_px": 497,
+   "largest_where": "e4c4 ending B 0.68 m, lens 71",
+   "nearest_in_play": {
+    "m": 0.57,
+    "px": 577,
+    "chapter": "e4c4"
+   },
+   "body_tris": 30975,
+   "head_tris": 1850,
+   "bones": 66,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "1024x1024",
+   "file_mb": 1.4,
+   "eyes_mouth_hair": "painted; light bodies, dark and see-through",
+   "rest": "grim",
+   "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+   "recipe": "light bodies only",
+   "needs": "",
+   "wave": "no",
+   "why": "8 s, mostly hair and shadow",
+   "measured": null,
+   "score": 1.2,
+   "rank": 49
+  },
+  {
+   "key": "ghostsoldier",
+   "name": "the tenth man",
+   "sex": "man",
+   "whose": "Chad's own model",
+   "chapters": [],
+   "speaks_in": {
+    "e2c1": [
+     1,
+     2.2
+    ]
+   },
+   "files": [
+    "ghostsoldier"
+   ],
+   "full": "ghostsoldier",
+   "lines": 1,
+   "seconds": 2.2,
+   "film_seconds": 0.0,
+   "talking_face_seen_s": 0.0,
+   "talking_face_readable_s": 0.0,
+   "talking_px_median": 0,
+   "play_seconds": 2.2,
+   "heard_only_s": 0.0,
+   "face_readable_s": 0.0,
+   "face_large_s": 0.0,
+   "largest_px": 0,
+   "largest_where": "",
+   "nearest_in_play": null,
+   "body_tris": 29965,
+   "head_tris": 3224,
+   "bones": 27,
+   "head_bone_names": [
+    "mixamorig:Head",
+    "mixamorig:HeadTop_End"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "1024x1024",
+   "file_mb": 1.7,
+   "eyes_mouth_hair": "painted",
+   "rest": "blank",
+   "rule": "His own file: \"His models as delivered: never alter his files or their paint ... a scan's own flaws stay\" (v12.4). An added face file leaves its bytes as they are; closing the eyes, a mouth's inside and any repainting change what is SEEN, so his word first, on a picture.",
+   "recipe": "stops at his bones' names (\"mixamorig:Head\"); measured through a cleaned copy",
+   "needs": "",
+   "wave": "no",
+   "why": "one line",
+   "measured": null,
+   "score": 1.1,
+   "rank": 50
+  },
+  {
+   "key": "ghost",
+   "name": "the engine's own ghost",
+   "sex": "woman",
+   "whose": "Sketchfab, CC BY 4.0",
+   "chapters": [],
+   "speaks_in": {},
+   "files": [
+    "lb"
+   ],
+   "full": "lb",
+   "lines": 0,
+   "seconds": 0.0,
+   "film_seconds": 0.0,
+   "talking_face_seen_s": 0.0,
+   "talking_face_readable_s": 0.0,
+   "talking_px_median": 0,
+   "play_seconds": 0.0,
+   "heard_only_s": 0.0,
+   "face_readable_s": 6.7,
+   "face_large_s": 4.0,
+   "largest_px": 746,
+   "largest_where": "ch1 ending A 0.39 m, lens 72",
+   "nearest_in_play": null,
+   "body_tris": 11603,
+   "head_tris": 2822,
+   "bones": 22,
+   "head_bone_names": [
+    "mixamorig:Head"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 5,
+   "sheet": "768x768",
+   "file_mb": 1.6,
+   "eyes_mouth_hair": "46 pieces, painted eyes; hair of its own",
+   "rest": "staring",
+   "rule": "Bought, CC BY 4.0: may be changed with the author named (the credits already do). The base game's own feel: \"how she behaves ... is the bar\" (v6.17).",
+   "recipe": "stops: many pieces",
+   "needs": "a jaw that drops in the two shots she comes to the lens: his word",
+   "wave": 4,
+   "why": "746 px at 0.39 m, for 4 s",
+   "measured": null,
+   "score": 1.0,
+   "rank": 51
+  },
+  {
+   "key": "prai",
+   "name": "the nine Prai",
+   "sex": "both",
+   "whose": "made here (Meshy, his way)",
+   "chapters": [
+    "e4c5"
+   ],
+   "speaks_in": {},
+   "files": [
+    "p5praicome",
+    "p5praihide",
+    "p5praiheavy"
+   ],
+   "full": "p5praicome",
+   "lines": 0,
+   "seconds": 0.0,
+   "film_seconds": 0.0,
+   "talking_face_seen_s": 0.0,
+   "talking_face_readable_s": 0.0,
+   "talking_px_median": 0,
+   "play_seconds": 0.0,
+   "heard_only_s": 0.0,
+   "face_readable_s": 6.8,
+   "face_large_s": 2.0,
+   "largest_px": 296,
+   "largest_where": "e4c5 prepare 1.86 m, lens 48",
+   "nearest_in_play": {
+    "m": 0.38,
+    "px": 795,
+    "chapter": "e4c5"
+   },
+   "body_tris": 16714,
+   "head_tris": 5222,
+   "bones": 24,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "1024x1024",
+   "file_mb": 0.6,
+   "eyes_mouth_hair": "painted, 1.2k to 5.4k triangles in the head; one covers its face",
+   "rest": "grim",
+   "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+   "recipe": "light bodies only",
+   "needs": "a jaw at most",
+   "wave": "no",
+   "why": "7 s readable",
+   "measured": null,
+   "score": 1.0,
+   "rank": 52
+  },
+  {
+   "key": "driver",
+   "name": "the taxi driver",
+   "sex": "man",
+   "whose": "made here (Meshy, his way) (the crowd's H)",
+   "chapters": [
+    "e5c5"
+   ],
+   "speaks_in": {
+    "e5c5": [
+     1,
+     2.2
+    ]
+   },
+   "files": [
+    "p55drv"
+   ],
+   "full": "p55drv",
+   "lines": 1,
+   "seconds": 2.2,
+   "film_seconds": 2.2,
+   "talking_face_seen_s": 0.0,
+   "talking_face_readable_s": 0.0,
+   "talking_px_median": 0,
+   "play_seconds": 0.0,
+   "heard_only_s": 0.0,
+   "face_readable_s": 0.0,
+   "face_large_s": 0.0,
+   "largest_px": 0,
+   "largest_where": "",
+   "nearest_in_play": null,
+   "body_tris": 24918,
+   "head_tris": 5785,
+   "bones": 64,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "1024x1024",
+   "file_mb": 0.8,
+   "eyes_mouth_hair": "painted, 1,024 px sheet, light body",
+   "rest": "calm",
+   "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+   "recipe": "the clerk's way",
+   "needs": "",
+   "wave": "no",
+   "why": "seen from the back seat; one line",
+   "measured": null,
+   "score": 0.0,
+   "rank": 53
+  },
+  {
+   "key": "hermits",
+   "name": "the two hermits of the Wai Kru",
+   "sex": "man",
+   "whose": "made here (Meshy, his way)",
+   "chapters": [
+    "e4c3"
+   ],
+   "speaks_in": {},
+   "files": [
+    "e4hermitah",
+    "e4hermita",
+    "e4hermitam",
+    "e4hermitaf",
+    "e4hermitbh",
+    "e4hermitb",
+    "e4hermitbm",
+    "e4hermitbf"
+   ],
+   "full": "e4hermitah",
+   "lines": 0,
+   "seconds": 0.0,
+   "film_seconds": 0.0,
+   "talking_face_seen_s": 0.0,
+   "talking_face_readable_s": 0.0,
+   "talking_px_median": 0,
+   "play_seconds": 0.0,
+   "heard_only_s": 0.0,
+   "face_readable_s": 0.0,
+   "face_large_s": 0.0,
+   "largest_px": 118,
+   "largest_where": "e4c3 festival 5.04 m, lens 58",
+   "nearest_in_play": {
+    "m": 0.65,
+    "px": 640,
+    "chapter": "e4c3"
+   },
+   "body_tris": 310849,
+   "head_tris": 91665,
+   "bones": 66,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 2,
+   "sheet": "2048x2048",
+   "file_mb": 7.8,
+   "eyes_mouth_hair": "beards, matted hair, headbands; painted eyes",
+   "rest": "grave",
+   "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+   "recipe": "the face's own piece first",
+   "needs": "a blink",
+   "wave": "no",
+   "why": "silent, seldom near",
+   "measured": null,
+   "score": 0.0,
+   "rank": 54
+  },
+  {
+   "key": "masters",
+   "name": "the two other seated masters",
+   "sex": "man",
+   "whose": "made here (Meshy, his way)",
+   "chapters": [
+    "e4c3"
+   ],
+   "speaks_in": {},
+   "files": [
+    "e4redh",
+    "e4red",
+    "e4redm",
+    "e4redf",
+    "e4whiteh",
+    "e4white",
+    "e4whitem",
+    "e4whitef"
+   ],
+   "full": "e4redh",
+   "lines": 0,
+   "seconds": 0.0,
+   "film_seconds": 0.0,
+   "talking_face_seen_s": 0.0,
+   "talking_face_readable_s": 0.0,
+   "talking_px_median": 0,
+   "play_seconds": 0.0,
+   "heard_only_s": 0.0,
+   "face_readable_s": 0.0,
+   "face_large_s": 0.0,
+   "largest_px": 87,
+   "largest_where": "e4c3 festival 4.96 m, lens 58",
+   "nearest_in_play": {
+    "m": 0.58,
+    "px": 579,
+    "chapter": "e4c3"
+   },
+   "body_tris": 312194,
+   "head_tris": 68604,
+   "bones": 50,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 2,
+   "sheet": "2048x2048",
+   "file_mb": 4.6,
+   "eyes_mouth_hair": "one with glasses, one heavy; painted eyes",
+   "rest": "grave",
+   "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first.",
+   "recipe": "the face's own piece first",
+   "needs": "a blink",
+   "wave": "no",
+   "why": "silent, seldom near",
+   "measured": null,
+   "score": 0.0,
+   "rank": 55
+  },
+  {
+   "key": "customer",
+   "name": "the man under the needle",
+   "sex": "man",
+   "whose": "Chad's own model",
+   "chapters": [
+    "e3c1"
+   ],
+   "speaks_in": {},
+   "files": [
+    "customer"
+   ],
+   "full": "customer",
+   "lines": 0,
+   "seconds": 0.0,
+   "film_seconds": 0.0,
+   "talking_face_seen_s": 0.0,
+   "talking_face_readable_s": 0.0,
+   "talking_px_median": 0,
+   "play_seconds": 0.0,
+   "heard_only_s": 0.0,
+   "face_readable_s": 0.0,
+   "face_large_s": 0.0,
+   "largest_px": 0,
+   "largest_where": "",
+   "nearest_in_play": {
+    "m": 0.91,
+    "px": 317,
+    "chapter": "e3c1"
+   },
+   "body_tris": 179434,
+   "head_tris": 32828,
+   "bones": 28,
+   "head_bone_names": [
+    "mixamorig:Head",
+    "mixamorig:HeadTop_End",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 2.6,
+   "eyes_mouth_hair": "painted",
+   "rest": "blank",
+   "rule": "His own file: \"His models as delivered: never alter his files or their paint ... a scan's own flaws stay\" (v12.4). An added face file leaves its bytes as they are; closing the eyes, a mouth's inside and any repainting change what is SEEN, so his word first, on a picture.",
+   "recipe": "stops at his bones' names (\"mixamorig:Head\"); measured through a cleaned copy",
+   "needs": "",
+   "wave": "no",
+   "why": "seen from behind and lying under the needle, never large",
+   "measured": {
+    "by": "through a cleaned copy (bone names, the face's own piece)",
+    "eye_high": [
+     7.09,
+     8.2
+    ],
+    "eye_wide": [
+     19.8,
+     19.92
+    ],
+    "iris": [
+     11.21,
+     11.11
+    ],
+    "scale": 0.85,
+    "plan": [
+     "the iris reads 11.2 mm across: a real one is 11 to 13, so the body's height is right",
+     "skin over the eyes at 0.91 of the cheek: shade taken out 0.00",
+     "it faces 22 degrees down: the band lit softer, 0.74",
+     "eyes 7.1 and 8.2 high, 19.8 and 19.9 wide: raised 0.76, widened 1.95 and 1.89 at each corner, the lid's edge shaded 0.70",
+     "brows end -1.1 and -0.5 mm short of the inner corners: left",
+     "the eyes stand 2.9 and 2.6 mm before their outer corners: forward 3.8, the corners back 1.5 and 1.8 (9.6 and 9.6 in all); no fold over the lid",
+     "skin under the eyes at 0.80 of the cheek"
+    ],
+    "unread": false
+   },
+   "score": 0.0,
+   "rank": 56
+  },
+  {
+   "key": "praiwoman",
+   "name": "the pontianak",
+   "sex": "woman",
+   "whose": "made here (Meshy, his way)",
+   "chapters": [
+    "e5c4"
+   ],
+   "speaks_in": {},
+   "files": [
+    "p54gpontianak"
+   ],
+   "full": "p54gpontianak",
+   "lines": 0,
+   "seconds": 0.0,
+   "film_seconds": 0.0,
+   "talking_face_seen_s": 0.0,
+   "talking_face_readable_s": 0.0,
+   "talking_px_median": 0,
+   "play_seconds": 0.0,
+   "heard_only_s": 0.0,
+   "face_readable_s": 0.0,
+   "face_large_s": 0.0,
+   "largest_px": 0,
+   "largest_where": "",
+   "nearest_in_play": null,
+   "body_tris": 30000,
+   "head_tris": 3758,
+   "bones": 24,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 1.6,
+   "eyes_mouth_hair": "bloodshot staring eyes, black hair either side, LIPS PARTED on painted teeth, veined skin",
+   "rest": "a grimace",
+   "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first. A ghost of the game's own: a scare is allowed there (R24 of e5c4).",
+   "recipe": "runs, but her eyes read 12 x 31 mm and her lips are not closed: the wrong recipe for her",
+   "needs": "three shapes of her own: the jaw dropping under the painted teeth, the eyes wider, the cheeks sinking",
+   "wave": 2,
+   "why": "she strikes at 0.5 m: a face a third of the screen tall, for a second at a time",
+   "measured": {
+    "by": "as it stands",
+    "eye_high": [
+     12.42,
+     11.06
+    ],
+    "eye_wide": [
+     30.78,
+     31.8
+    ],
+    "iris": [
+     11.24,
+     11.63
+    ],
+    "scale": 0.875,
+    "plan": [
+     "the iris reads 11.4 mm across: a real one is 11 to 13, so the body's height is right",
+     "skin over the eyes at 0.17 of the cheek: shade taken out 1.00",
+     "it faces 30 degrees down: the band lit softer, 0.80",
+     "AN EYE COULD NOT BE READ in the paint (12.4 x 30.8, 11.1 x 31.8): height and width left as painted; look at it",
+     "brows end 2.9 and 20.1 mm short of the inner corners: drawn in 2.3 and 2.5",
+     "the eyes stand 8.4 and 7.6 mm before their outer corners: forward 0.8, the corners back 0.6 and 1.2 (9.8 and 9.6 in all); no fold over the lid",
+     "skin under the eyes at 0.16 of the cheek"
+    ],
+    "unread": true
+   },
+   "score": 0.0,
+   "rank": 57
+  },
+  {
+   "key": "redlady",
+   "name": "the lady in red",
+   "sex": "woman",
+   "whose": "made here (Meshy, his way)",
+   "chapters": [
+    "e5c4"
+   ],
+   "speaks_in": {},
+   "files": [
+    "p54gredlady"
+   ],
+   "full": "p54gredlady",
+   "lines": 0,
+   "seconds": 0.0,
+   "film_seconds": 0.0,
+   "talking_face_seen_s": 0.0,
+   "talking_face_readable_s": 0.0,
+   "talking_px_median": 0,
+   "play_seconds": 0.0,
+   "heard_only_s": 0.0,
+   "face_readable_s": 0.0,
+   "face_large_s": 0.0,
+   "largest_px": 0,
+   "largest_where": "",
+   "nearest_in_play": null,
+   "body_tris": 30000,
+   "head_tris": 6540,
+   "bones": 24,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 1,
+   "sheet": "2048x2048",
+   "file_mb": 1.1,
+   "eyes_mouth_hair": "pale wide eyes with small irises, dark red closed lips, black hair either side",
+   "rest": "a cold stare",
+   "rule": "Made here: the rule for his own files (v12.4) does not bind it. \"A generated model is not made a second time without his yes\" (v28.0): shapes add to the body he has, they do not remake it; \"EVERY CHARACTER'S ANIMATIONS COME STRAIGHT FROM MESHY\" (v29.0): bodies and takes stay as they are. A changed look is shown to him first. A ghost of the game's own.",
+   "recipe": "takes it as it stands",
+   "needs": "three shapes of her own: a slow smile, the jaw, the eyes wider",
+   "wave": 2,
+   "why": "she strikes at 0.5 m",
+   "measured": {
+    "by": "as it stands",
+    "eye_high": [
+     11.81,
+     12.38
+    ],
+    "eye_wide": [
+     26.46,
+     27.72
+    ],
+    "iris": [
+     11.86,
+     12.15
+    ],
+    "scale": 0.825,
+    "plan": [
+     "the iris reads 12.0 mm across: a real one is 11 to 13, so the body's height is right",
+     "skin over the eyes at 0.34 of the cheek: shade taken out 1.00",
+     "it faces 12 degrees down: left; under the eyes alone the light evened",
+     "eyes 11.8 and 12.4 high, 26.5 and 27.7 wide: raised 0.00, widened 0.63 and 0.00 at each corner, the lid's edge shaded 0.00",
+     "brows end -1.3 and -2.1 mm short of the inner corners: left",
+     "the eyes stand 5.0 and 6.5 mm before their outer corners: forward 2.2, the corners back 2.2 and 0.6 (9.6 and 9.6 in all); no fold over the lid",
+     "skin under the eyes at 0.21 of the cheek"
+    ],
+    "unread": false
+   },
+   "score": 0.0,
+   "rank": 58
+  },
+  {
+   "key": "soldier",
+   "name": "the headless soldier",
+   "sex": "man",
+   "whose": "made here (Meshy, his way), his head taken off",
+   "chapters": [
+    "e5c4"
+   ],
+   "speaks_in": {},
+   "files": [
+    "p54gsoldier",
+    "p54gsoldierfar"
+   ],
+   "full": "p54gsoldier",
+   "lines": 0,
+   "seconds": 0.0,
+   "film_seconds": 0.0,
+   "talking_face_seen_s": 0.0,
+   "talking_face_readable_s": 0.0,
+   "talking_px_median": 0,
+   "play_seconds": 0.0,
+   "heard_only_s": 0.0,
+   "face_readable_s": 0.0,
+   "face_large_s": 0.0,
+   "largest_px": 0,
+   "largest_where": "",
+   "nearest_in_play": null,
+   "body_tris": 23708,
+   "head_tris": 0,
+   "bones": 24,
+   "head_bone_names": [
+    "Head",
+    "head_end",
+    "headfront"
+   ],
+   "face_bones": 0,
+   "shapes": 0,
+   "head_pieces": 0,
+   "sheet": null,
+   "file_mb": 1.5,
+   "eyes_mouth_hair": "no head",
+   "rest": "",
+   "rule": "",
+   "recipe": "no face",
+   "needs": "",
+   "wave": "no",
+   "why": "headless",
+   "measured": null,
+   "score": 0.0,
+   "rank": 59
+  }
+ ]
+}
