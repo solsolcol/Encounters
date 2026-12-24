@@ -2971,7 +2971,9 @@ void main() {
     vec3 g = 0.5 * textureLod(map, uv, lod).rgb + 0.3 * textureLod(map, uv, lod + 1.0).rgb + 0.2 * textureLod(map, uv, lod + 2.0).rgb;
     /* (24 Dec 2026, the finale's pictures: red blotches on a cream shirt under a warm lamp) each colour passes the knee by itself, so a place that only just reaches it passed
        in red alone and was stained with it: what glows comes in softly over the first sixth past the knee; a lamp, a sign, a lit face are far past it and glow as they did */
-    col += glow * max(g - knee, 0.0) / max(0.02, 1.0 - knee) * smoothstep(0.0, 0.16, max(g.r, max(g.g, g.b)) - knee);
+    /* (24 Dec 2026, R180: a face under a warm lamp stained salmon where it only just shone and yellow where it shone more. The skin's own colour is red first, so red alone went on passing the knee well after that sixth, and what is already
+       bright has no room for more of it) a glow lies round what shines, on what is darker than it: it gives way over whatever is itself bright, so skin, a shirt and a wall keep their own colour as they brighten */
+    col += glow * max(g - knee, 0.0) / max(0.02, 1.0 - knee) * smoothstep(0.0, 0.16, max(g.r, max(g.g, g.b)) - knee) * (1.0 - smoothstep(0.35, 0.95, max(col.r, max(col.g, col.b))));
   }
   col = max(col - black, 0.0) / (1.0 - black);
   col = clamp(col, 0.0, 1.0);

@@ -82,5 +82,23 @@
   "key": "p55faces",
   "file": "faces-e5c5.json",
   "note": "every line's face (R170): what each voice's lips do, what each speaker feels, hides and looks at, who listens and how; made by masters/v34.0/faces/engine/pack.mjs from the acting notes and the recordings, played by src/faces"
+ },
+ {
+  "group": "people",
+  "key": "p55cherylsk",
+  "file": "p55cherylsk.webp",
+  "note": "Cheryl's skin (R180): the lines his or her face has when its muscles work, as numbers (how the skin leans, how deep it lies), drawn from the head's own landmarks by masters/v34.0/faces/surface/skinsheet.py (people/skins.sh)"
+ },
+ {
+  "group": "people",
+  "key": "p55zavsk",
+  "file": "p55zavsk.webp",
+  "note": "Zavier's skin (R180): the lines his or her face has when its muscles work, as numbers (how the skin leans, how deep it lies), drawn from the head's own landmarks by masters/v34.0/faces/surface/skinsheet.py (people/skins.sh)"
+ },
+ {
+  "group": "people",
+  "key": "p55clerksk",
+  "file": "p55clerksk.webp",
+  "note": "the night clerk's skin (R180): the lines his or her face has when its muscles work, as numbers (how the skin leans, how deep it lies), drawn from the head's own landmarks by masters/v34.0/faces/surface/skinsheet.py (people/skins.sh)"
  }
 ]

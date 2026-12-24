@@ -441,12 +441,13 @@
     assets: [
       /* >>> this chapter's own keys: written by masters/v33.0/keys.py (edit its table, not this list) >>> */
       'p55cheryl', 'p55cherylh', 'p55clerk', 'p55zav', 'p55zavh', 'p55drv', 'p55sta', 'p55stb', 'p55stc', 'p55std',
-      'p55ste', 'p55stf', 'p55stg', 'p55faces', 'w55bed', 'w55chair', 'w55case', 'w55bag', 'w55slip', 'w55mbag',
-      'w55kettle', 'w55city9', 'w55city12', 'w55signs', 'w55trolley', 'w55plant', 'w55painting', 'w55sofa',
-      'w55foodcart', 'w55taxi', 'w55shopfronts', 'w55shopsigns', 'w55neon', 'w55plate', 'w55cab', 'w55tuk', 'w55bus',
-      'w55grill', 'w55fruit', 'w55wires', 'w55trash', 'w55mstand', 'w55carup', 'w55suvup', 'w55cuts', 'w55road',
-      'w55shrine', 'w55busstop', 'w55bin', 'w55cartup', 'w55motoup', 'w55bistro', 'w55dish', 'w55saucer', 'w55kopi',
-      'w55napkin', 'w55handset', 'w55ltr914', 'w55ltr916', 'w55season',
+      'p55ste', 'p55stf', 'p55stg', 'p55faces', 'p55cherylsk', 'p55zavsk', 'p55clerksk', 'w55bed', 'w55chair',
+      'w55case', 'w55bag', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9', 'w55city12', 'w55signs', 'w55trolley',
+      'w55plant', 'w55painting', 'w55sofa', 'w55foodcart', 'w55taxi', 'w55shopfronts', 'w55shopsigns', 'w55neon',
+      'w55plate', 'w55cab', 'w55tuk', 'w55bus', 'w55grill', 'w55fruit', 'w55wires', 'w55trash', 'w55mstand',
+      'w55carup', 'w55suvup', 'w55cuts', 'w55road', 'w55shrine', 'w55busstop', 'w55bin', 'w55cartup', 'w55motoup',
+      'w55bistro', 'w55dish', 'w55saucer', 'w55kopi', 'w55napkin', 'w55handset', 'w55ltr914', 'w55ltr916',
+      'w55season',
       /* <<< this chapter's own keys <<< */
     ],
     /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
@@ -10585,7 +10586,7 @@
         if (!m.isMeshStandardMaterial || m.userData.flHook) continue;
         const prev = m.onBeforeCompile, pk = prev ? String(prev) : '', pkey = m.customProgramCacheKey ? m.customProgramCacheKey() : '';
         const cu = P.cabU || (P.cabU = cabU()), fu = P.faceU || (P.faceU = faceU()), D = FC55.dress(P, o, m, (t) => madeTex.push(t)), mouth = D.mouth, lid = D.lid, lids = D.lids;      // (what a face lays in its own materials: src/faces/cast.mjs)
-        m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); if (mouth) mouthHook.call(this, sh, fu); else { filmHook.call(this, sh); faceHook.call(this, sh, fu, lid); D.before.call(this, sh); } cabSkin.call(this, sh, cu); D.after(sh); };
+        m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); if (mouth) { mouthHook.call(this, sh, fu); D.before.call(this, sh); } else { filmHook.call(this, sh); faceHook.call(this, sh, fu, lid); D.before.call(this, sh); } cabSkin.call(this, sh, cu); D.after(sh); };
         m.customProgramCacheKey = () => D.key + (mouth ? 'filmMouth:' : lid ? 'filmLash:' : lids ? 'filmLids:' : 'filmLight:') + pkey + '|' + pk;
         /* (build 129's pictures: a hairline gap along her jaw, where two pieces of the generated skin meet, let the lit shop
            behind her through as a broken white line once the street was lit behind her. Both faces of every surface drawn:
@@ -10659,10 +10660,12 @@
     /* (R170) the expression engine, and this chapter's lines for it: what each voice's lips do, what each speaker feels and hides, who listens and how (assets/faces-e5c5.json, made from masters/v34.0/faces/notes/e5c5.txt and the
        recordings). Fetched under the curtain like a model; lost for good after three tries, faces keep their moods, looks and blinks and only their lips are still */
     const FACE = ctx.faces; let FB55 = FACE.book({}), faceIn = false; FACE.load('p55faces').then(b => { FB55 = b; faceIn = true; }, () => { faceIn = true; });
+    /* (R180) and the sheet of each one's own skin lines (numbers, not pictures: no colour space, nothing of them bent), in under the curtain too; one that never lands leaves that face with no lines */
+    const SKT55 = {}; let skinOut = 0; for (const k of ['p55cherylsk', 'p55zavsk', 'p55clerksk']) if (have(k)) { skinOut++; loadImageTexture(k, 'image/webp').then(t => { skinOut--; if (!t || !alive) return; madeTex.push(t); t.colorSpace = THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.anisotropy = 2; SKT55[k] = t; }); }
 
     /* ready only once every model is unpacked and every body that has landed is set up: all of it under the curtain
        (episode 4 chapter 4's R51; v14.15) */
-    function worldReady() { return faceIn && parsePend === 0 && people.every(P => P.ready || P.lost || !have(P.key)); }
+    function worldReady() { return faceIn && skinOut === 0 && parsePend === 0 && people.every(P => P.ready || P.lost || !have(P.key)); }
     /* ================================================================ THE PLAY (masters/v33.0/parts/c_play.js: the plan's 8 and
        9, its 10)
        THE PHASES (the plan's 8: each a save): room -> hers -> ask.
@@ -13715,7 +13718,7 @@
        A person's face at a moment is worked out from who says what and when (the film's own times, or play's clock), each line's score and its voice's own track (FB55, c_cast.js), the scene's mood, whom the film has them
        look at, and what happens to them: FACE.face (src/faces/mix.mjs), a function of the clock and nothing else. What is said here is only the chapter's own: who is who, the moods, how a face is laid on this
        chapter's bodies. A body whose file still has the first eleven shapes takes the same script, said in those */
-    const SELF55 = { cheryl: FACE.person({ seed: 5, lead: 'right', uneven: 0.14, shows: 1, blink: 3.2, head: 0.8, rest: { mouthFrownLeft: 0.16, mouthFrownRight: 0.12 } }), zavier: FACE.person({ seed: 9, lead: 'left', uneven: 0.13, shows: 1, blink: 3.2, head: 0.7 }), clerk: FACE.person({ seed: 14, lead: 'left', uneven: 0.12, shows: 1, blink: 3.2, head: 0.8 }) };      // (R180: Zavier at 0.8 with most of it hidden moved a third of what a calm man does; her model was made with the corners of her mouth turned up, so she looked pleased in every fright)
+    const SELF55 = { cheryl: FACE.person({ seed: 5, lead: 'right', uneven: 0.14, shows: 1, blink: 3.2, head: 0.8, alive: 1.12, rest: { mouthFrownLeft: 0.44, mouthFrownRight: 0.40 } }), zavier: FACE.person({ seed: 9, lead: 'left', uneven: 0.13, shows: 1, blink: 3.2, head: 0.7, alive: 1.3 }), clerk: FACE.person({ seed: 14, lead: 'left', uneven: 0.12, shows: 1, blink: 3.2, head: 0.8 }) };      // (R180: Zavier at 0.8 with most of it hidden moved a third of what a calm man does; her model was made with the corners of her mouth 2.9 mm above the line of her lips, a smile that never left: "Don't say that", said in fear, half read as pleased; at rest they come down two of those three)
     /* what a scene is to them between the lines */
     const MOOD55 = { open: { cheryl: ['tired', 0.7], zavier: ['tired', 0.6], clerk: ['polite', 0.5] }, knock: { cheryl: ['uneasy', 0.6], zavier: ['concerned', 0.55] }, knockB: { cheryl: ['uneasy', 0.75], zavier: ['uneasy', 0.55] }, mirror: { cheryl: ['uneasy', 0.85], zavier: ['uneasy', 0.65] }, mirrorB: { cheryl: ['frightened', 0.65], zavier: ['concerned', 0.65] },
       A: { cheryl: ['concerned', 0.6], zavier: ['concerned', 0.5], clerk: ['polite', 0.45] }, B: { cheryl: ['uneasy', 0.7], zavier: ['concerned', 0.6], clerk: ['polite', 0.45] }, C: { cheryl: ['uneasy', 0.65], zavier: ['concerned', 0.55], clerk: ['tired', 0.5] }, D: { cheryl: ['concerned', 0.6], zavier: ['concerned', 0.5], clerk: ['polite', 0.45] }, play: { cheryl: ['uneasy', 0.6] } };
@@ -13724,7 +13727,14 @@
     const MUTE55 = /^ch55(t1|a6|a7|b6|d6)$/;                                              // (her messages and her call through the wall: never her lips)
     /* everything else is the engine's (src/faces/cast.mjs, 24 Dec 2026: this part's own functions, moved there whole for every chapter): who has a face, whose lines are whose, which of them are heard and never on their lips (a thought,
        a message, a voice through a wall), and whom the taxi's film has them look at */
-    const FC55 = FACE.cast(THREE, { camera, lookSave: (P) => lookSave(P), book: () => FB55, clock: () => dayClock.t, film: () => ({ on: F1.film, seg: F1.seg, looks: F1.looks, eyesOn: F1.eyesOn, starts: F1.starts }), moods: MOOD55, cry: CRY55, startle: { cheryl: 0.9, zavier: 0.55, clerk: 0.9 },
+    /* WHAT LIVES ON THEIR SKIN (R180, 24 Dec 2026: "still not polished enough and not expressive enough or nuanced enough"): lines that come and go with the muscles, the blood's colour, wet and reddened eyes, a little sheen (src/faces/surface.mjs).
+       Each one's sheet and these numbers are one command's (masters/v34.0/faces/surface/skinsheet.py, from the head's own landmarks; the three calls: masters/v33.0/people/skins.sh). `lights`: this chapter's own light on a face and its key (c_cast.js) */
+    const SKIN55 = {
+      cheryl: { key: 'p55cherylsk', sheen: 0.45, at: [5.486, 0.08432, 0.37742, 0.07068, -4.59817, 4.2294], mm: [147.63, 176.14], x0: -73.82, y1: 61.55, k: 0.9842, ex: [0.99988, 0.01537], y: [20.8, -39.8, -69.4], e: [[-0.8, 36.8, 23.6, 12.8, 0.75, 0.1], [-0.6, 19.3, 8.9, 8.9, 0.35, 0.16], [-0.5, -8.3, 4.9, 10.8, 0.85, 0.1], [-0.7, -34.6, 8.4, 7.4, 1, 0.85], [-47.1, -32.8, 12.8, 7.9, 0.45, 0], [47.2, -32.8, 12.8, 7.9, 0.45, 0], [-40.2, -36.5, 14.8, 11.8, 0.1, 0.5], [40.4, -36.6, 14.8, 11.8, 0.1, 0.5], [0.1, -58.2, 9.8, 3.9, 0.3, 0.15], [0.3, -99.2, 8.9, 5.9, 0.4, 0.1], [-35.6, 12.7, 10.8, 3.9, 0.35, 0], [35, 12.7, 10.8, 3.9, 0.35, 0]], lips: [[-24.5, -66.3], [-21.8, -65.4], [-18.5, -64.4], [-13.8, -63.1], [-7.1, -61.7], [0.1, -63.2], [7.3, -61.7], [13.9, -63.3], [18.8, -64.7], [22.2, -65.9], [24.9, -66.8], [22.5, -69.5], [19.1, -72.4], [14.1, -75.8], [7.7, -78.2], [0.2, -78.9], [-7.1, -78.1], [-13.5, -75.7], [-18.4, -72.1], [-21.8, -69.3]], brows: [[-59.1, 15.3], [-53.5, 20.9], [-44.5, 23.8], [-31.8, 23], [-16.6, 20.7], [15.1, 20.9], [30.4, 23.1], [43.4, 23.9], [52.8, 21], [58.8, 15.4]] },
+      zavier: { key: 'p55zavsk', sheen: 0.45, at: [5.96063, 0.15816, 0.40929, 0.12765, -4.81077, 4.2349], mm: [145.91, 180.78], x0: -72.95, y1: 59.46, k: 0.9727, ex: [0.99965, 0.02652], y: [16.9, -41.7, -72], e: [[-1.4, 34, 23.3, 12.6, 0.75, 0.1], [-1, 15.5, 8.8, 8.8, 0.35, 0.16], [-0.6, -9, 4.9, 10.7, 0.85, 0.1], [-0.7, -38, 8.3, 7.3, 1, 0.85], [-44.7, -35, 12.6, 7.8, 0.45, 0], [46, -34.1, 12.6, 7.8, 0.45, 0], [-38, -39, 14.6, 11.7, 0.1, 0.5], [39.7, -38.4, 14.6, 11.7, 0.1, 0.5], [0.6, -60.3, 9.7, 3.9, 0.3, 0.15], [2.1, -104.8, 8.8, 5.8, 0.4, 0.1], [-34.2, 10.2, 10.7, 3.9, 0.35, 0], [33.5, 10.8, 10.7, 3.9, 0.35, 0]], lips: [[-22.3, -71.6], [-20, -69.9], [-17.1, -68], [-12.9, -65.8], [-6.3, -63.7], [0.6, -65.2], [7.7, -63.6], [14.6, -65.7], [19.3, -67.9], [22.6, -69.7], [25.2, -71.2], [22.7, -73.5], [19.2, -76.1], [14.4, -79], [8.1, -81.2], [1, -81.9], [-5.9, -81.4], [-11.8, -79.3], [-16.3, -76.3], [-19.5, -74]], brows: [[-56.8, 12.3], [-51.3, 17], [-42.4, 19.4], [-30.1, 18.5], [-15.8, 16.6], [13.8, 17.3], [28.3, 19.7], [40.9, 20.9], [50.3, 18.6], [56.3, 13.8]] },
+      clerk: { key: 'p55clerksk', sheen: 0.45, at: [5.41604, 0.02753, 0.51155, 0.02395, -4.71118, 4.40196], mm: [158.79, 182.54], x0: -79.39, y1: 62.53, k: 1.0586, ex: [0.99999, 0.00508], y: [17.3, -39, -69.2], e: [[-0.5, 36.4, 25.4, 13.8, 0.75, 0.1], [-0.4, 16.4, 9.5, 9.5, 0.35, 0.16], [-0.3, -6.6, 5.3, 11.6, 0.85, 0.1], [-0.7, -32, 9, 7.9, 1, 0.85], [-47.4, -33.8, 13.8, 8.5, 0.45, 0], [46.7, -33.6, 13.8, 8.5, 0.45, 0], [-40.6, -36.8, 15.9, 12.7, 0.1, 0.5], [40.2, -36.7, 15.9, 12.7, 0.1, 0.5], [-0.3, -56.9, 10.6, 4.2, 0.3, 0.15], [0.2, -102.4, 9.5, 6.4, 0.4, 0.1], [-36.2, 10.6, 11.6, 4.2, 0.35, 0], [35.2, 10.7, 11.6, 4.2, 0.35, 0]], lips: [[-25, -69.2], [-22.5, -67.4], [-19.2, -65.3], [-14.5, -62.9], [-7.5, -60.6], [-0.3, -62.2], [7, -60.7], [14.1, -63.2], [19.2, -65.6], [22.6, -67.8], [25.1, -69.7], [22.7, -71.8], [19.1, -73.9], [13.9, -76.3], [7.3, -78], [-0.1, -78.5], [-7.3, -77.9], [-13.6, -76.1], [-18.6, -73.4], [-22.2, -71.4]], brows: [[-60, 12], [-53.7, 17.4], [-43.8, 20.3], [-30.6, 19.5], [-15.5, 17.2], [14.5, 17.3], [29.4, 19.7], [42.5, 20.7], [52.4, 17.7], [58.5, 12.3]] } };
+    const FC55 = FACE.cast(THREE, { skin: { of: SKIN55, sheet: (k) => SKT55[k] || null, lights: [['uFcD', 'uFcC * (1.0 - smoothstep(0.105, 0.25, distance(vFcW, uFcP)))'], ['uFlKD', 'uFlKC']] },
+       camera, lookSave: (P) => lookSave(P), book: () => FB55, clock: () => dayClock.t, film: () => ({ on: F1.film, seg: F1.seg, looks: F1.looks, eyesOn: F1.eyesOn, starts: F1.starts }), moods: MOOD55, cry: CRY55, startle: { cheryl: 0.9, zavier: 0.55, clerk: 0.9 },
       who: { cheryl: { P: () => cast.cheryl, self: SELF55.cheryl, re: /^ch55/, mute: MUTE55, play: true }, zavier: { P: () => cast.zavier, self: SELF55.zavier, re: /^zv55/, mute: /^zv55(t1|A|B|C|D|o1|o5|r1|r2|r4|k4|m1|m2|l1|l2|l3|q1|q2|a2|b3|c3|d3|e1|e2)$/ }, clerk: { P: () => cast.clerk, self: SELF55.clerk, re: /^ck55/, mute: /^$/ } },
       gaze: (who, name, T, t) => name === 'open' && t < (T.porch || 0) ? 0 : 0.9, onFilm: (X) => { F1.curFilm = X; } });      // (`curFilm`: the film being played, for the checks: tools/lab/door.mjs)
     const faceOf = FC55.of, faceClock = FC55.clock, faceFull = FC55.full, faceSay = FC55.say, facePlay = FC55.play;

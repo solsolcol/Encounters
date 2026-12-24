@@ -6,6 +6,7 @@
      head.mjs   the engine's fifty-seven movements said in a head's own shapes: folds that come by themselves, lids that follow a squint, lips that never pass through one another
      skin.mjs   the shapes drawn from a list a point, so fifty movements cost a phone less than eleven did
      lids.mjs   the lids as paint on the face's own skin, and the one set of lashes, from open to shut
+     surface.mjs what lives on a face besides its shape: lines that come and go, colour, tears, sheen (a chapter's `skin`)
      cast.mjs   a chapter's people and their faces: what a chapter asks for (`FACE.cast`), and all it has to do
    A chapter's lines are one small file (assets/faces-<chapter>.json, made by masters/v34.0/faces/engine/pack.mjs from the acting notes and the finished lips): `book` opens it.
    A chapter that asks for none of this is exactly as it was: nothing here runs, and nothing is fetched. */

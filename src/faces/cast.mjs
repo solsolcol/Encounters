@@ -10,12 +10,14 @@
        place: (what, who) => [x, y, z] | null,       where the things the notes' `Looks` name stand (given: the notes' own looks move the eyes, where the film does not; null: the lens)
        says: { turn: [['phi', 0, 'u52phi1'], ..] },  what comes out of a mouth at a mark and not under its own name: [mark, seconds after it, the line, until this mark]
        times: { open: () => OP52, .. },              the clocks of films that are objects and not functions
+       skin: { of: { cheryl: S, .. }, sheet: (key) => texture | null, lights: [[direction, colour], ..] },   whose skin has its lines, its colour, its sheen (surface.mjs): each one's numbers as skinsheet.py prints them with the sheet's own key, `sheen`, `lines`; the
+                                                     chapter's own painted lights on a face, as its shader names them. None: every face's shader is what it was, letter for letter
        glint: () => 0..1,                            how much light there is to stand in an eye, where the places lay none of their own on faces: join and light then
      })
      FC.dress(P, mesh, material)   the skin, the lashes or the mouth of a face made by the game's own recipe: { lids, lid, mouth, before(sh), after(sh), key }: what the material's onBeforeCompile lays, before and after the chapter's own light
      FC.join(P, made)              or: the whole of it laid on every material a landed body's face has, for a chapter with no light hooks of its own (called every frame: it does each once)
      FC.light(camera)              the point of light in each eye, for this drawing
-     P.faceTaken = 0..1            something else holds them;  P.faceShut = 0..1  their lids closed by the scene;  P.faceDoze = true  asleep;  P.faceCry = 0..1: each said every frame, by whatever poses them
+     P.faceTears = 0..1            tears standing in their eyes, over whatever the lines' own notes have there;  P.faceTaken = 0..1            something else holds them;  P.faceShut = 0..1  their lids closed by the scene;  P.faceDoze = true  asleep;  P.faceCry = 0..1: each said every frame, by whatever poses them
      FC.wrap(films, names, end)    every film of the chapter drives its people's faces after its own frame
      onFilm(X, name)               told of each film as it is made, if asked for
      FC.clock(wdt), FC.play(wdt)   once a frame, before and after the bodies;  FC.say(line) as a line is spoken in play;  FC.full(P, d) whether the fuller body is to be drawn at d metres;  FC.of(P) a body's face, or null
@@ -24,6 +26,7 @@ import { M, I, ready, face, headAt, eleven } from './mix.mjs';
 import { fxLay, fxHook, fxSet } from './skin.mjs';
 import { hdOf, hdDrive, hdMouth, hdMouthSet, hdLash } from './head.mjs';
 import { lidU, lidLine, lidHook, lashHook, glintU, glintHook } from './lids.mjs';
+import { skinU, skinLay, skinHook, skinSet, skinTurn, skMouthU, skMouthHook, skMouthSet, tintAt } from './surface.mjs';
 const c01 = (x) => x < 0 ? 0 : x > 1 ? 1 : x, smo = (x) => x * x * (3 - 2 * x);
 export const FM = { blink: 0, jaw: 1, wide: 2, round: 3, press: 4, smile: 5, browUp: 6, worry: 7, lookX: 8, lookY: 9, lidUp: 10 };
 /* WHERE THE EYES ARE, against where they are asked to be (R169, 23 Dec 2026: "Sonetimes the eyes and iris and the white glitter in the eyes of both characters seem to randomly twitch
@@ -66,16 +69,23 @@ export function castOf(THREE, K) {
     const mo = hd ? all.find(m => m !== hm && 'lipMeet0' in m.morphTargetDictionary) : null, mouth = mo ? hdMouth(THREE, mo, hd) : null, lash = hd ? has('blinkHalf') : null;
     P.face = { of: LV, ms, q, hi, hd, mouth, lash, gap: hd ? hd.mid : null, eye: new THREE.Vector3(c[0] / n, c[1] / n, c[2] / n), ir: ir[0] >= 0 && ir[1] >= 0 ? ir : null, irMv: ir.map(j => { if (j < 0) return [0, 0, 0, 0, 0, 0]; return [lx, ly].flatMap(k => [A[k].getX(j), A[k].getY(j), A[k].getZ(j)]); }), last: 0 }; return P.face;
   }
+  /* the skin of whoever the chapter gives one: its points' own numbers laid before the shapes are taken over. (The sheet's two sides are turned with the head in `write`, in the world and not the lens, so a mirror's drawing has them right too. Never from the
+     mesh's own onBeforeRender: a film's soft focus leaves out whatever has one of its own, and both leads' faces were a blur between sharp hair and a sharp shirt: seen in its first pictures) */
+  const _skM = new THREE.Matrix4(), skinSheet = (U) => { if (U.on) return; const T = K.skin.sheet(U.S.key); if (T) { U.t.value = T; U.on = true; } };
+  function skinFor(P, o) {
+    if (!K.skin) return null; const who = Object.keys(WHO).find(w => WHO[w].P() === P), S = who && K.skin.of[who]; if (!S) return null; const U = P.skinU || (P.skinU = skinU(THREE, S)); skinSheet(U); if (!o.geometry.attributes.aSk) skinLay(THREE, o, S); return U;
+  }
   /* what a face's own materials lay in their shader, round the chapter's own light: `before` where the lids and the lashes stand, `after` the shapes themselves, last of all */
   function dress(P, o, m, made) {
     const fu = P.faceU || (P.faceU = lidU(THREE)), mouth = m.name === 'mouth', lid = m.name === 'lid', skin = m.name === 'face' && !!(o.geometry && o.geometry.attributes.uv1);
     if (lid) { o.renderOrder = -1;                   // (the lashes' cards blend: drawn first of everything that does, right on the skin they lie on)
       fu.lp.value = m.map; fu.ld.value = m.aoMap; if (m.aoMap && made) made(m.aoMap); m.aoMap = null; if (m.userData && Array.isArray(m.userData.lid)) fu.ll.value.fromArray(m.userData.lid); }      // (the lids' two sheets ride on this material: its colour map the paint, its occlusion slot the numbers)
-    const lids = skin && lidLine(o.geometry, fu.lr.value), half = lid && o.morphTargetDictionary && 'blinkHalf' in o.morphTargetDictionary ? o.morphTargetDictionary.blinkHalf : 4; let fx = null; const hq = o.morphTargetInfluences ? of(P) : null;
+    const lids = skin && lidLine(o.geometry, fu.lr.value), sk = lids && o.morphTargetInfluences ? skinFor(P, o) : null, half = lid && o.morphTargetDictionary && 'blinkHalf' in o.morphTargetDictionary ? o.morphTargetDictionary.blinkHalf : 4; let fx = null; const hq = o.morphTargetInfluences ? of(P) : null;
     if (o.morphTargetInfluences && o.geometry.morphAttributes.position && !(hq && hq.hd && o !== hq.q)) { fx = fxLay(THREE, o, { share: lids, blink: ['eyeBlinkLeft' in (o.morphTargetDictionary || {}) ? 'eyeBlinkLeft' : 'blink', 'eyeBlinkRight'] }); if (made) made(fx.U.t.value); }
     /* (the teeth stand in the lips' shade: lit as the face is, with nothing here to shade them, parted lips showed a white line. Their paint at half) */
     if (mouth) m.color.setScalar(o.userData && o.userData.real ? 0.62 : 0.46);
-    return { fu, mouth, lid, lids, fx, key: (fx ? fx.area ? 'fxa' : 'fx' : '') + (half !== 4 ? 'half' + half : ''), before(sh) { if (lids) lidHook.call(this, sh, fu); if (lid) lashHook.call(this, sh, fu, half); }, after(sh) { if (fx) fxHook(sh, fx, { lids }); } };
+    const mq = mouth && K.skin ? of(P) : null, wm = mq && mq.mouth && mq.mouth.mesh === o ? Object.keys(WHO).find(w => WHO[w].P() === P) : null, mo = wm && K.skin.of[wm] ? P.skinMo || (P.skinMo = skMouthU(THREE, o, K.skin.of[wm])) : null;      // (whoever the chapter gives a skin has a mouth lit through the lips: surface.mjs)
+    return { fu, mouth, lid, lids, fx, key: (fx ? fx.area ? 'fxa' : 'fx' : '') + (half !== 4 ? 'half' + half : '') + (sk ? 'sk' : '') + (mo ? 'mo' : ''), before(sh) { if (mo) skMouthHook(sh, mo); if (lids) lidHook.call(this, sh, fu); if (lid) lashHook.call(this, sh, fu, half); if (sk) skinHook(sh, sk, { lids: true, lights: K.skin.lights || [] }); }, after(sh) { if (fx) fxHook(sh, fx, { lids }); } };
   }
   /* the whole of it on a landed body, for a chapter that lays nothing of its own on its people's materials */
   function join(P, made) {
@@ -112,15 +122,17 @@ export function castOf(THREE, K) {
   const FO = new Float64Array(M), FE = new Float64Array(11);
   /* the face laid on the body: the whole set where its file has it, the first eleven where it has not */
   function write(P, F, o, key, taken) {
-    eleven(o, FE); if (F.hd) { const w = hdDrive(F.hd, o), J = F.q.morphTargetInfluences, X = F.q.userData.fx; FE[FM.blink] = w[F.hd.J.blink]; for (let i = 0; i < w.length; i++) J[i] = w[i]; if (X) fxSet(X, J); if (F.mouth) hdMouthSet(F.mouth, F.hd); if (F.lash) hdLash(F.hd, F.lash); }
+    eleven(o, FE); if (F.hd) { const w = hdDrive(F.hd, o), J = F.q.morphTargetInfluences, X = F.q.userData.fx; FE[FM.blink] = w[F.hd.J.blink]; for (let i = 0; i < w.length; i++) J[i] = w[i]; if (X) fxSet(X, J); if (F.mouth) hdMouthSet(F.mouth, F.hd); if (P.skinMo) skMouthSet(P.skinMo, F.hd); if (F.lash) hdLash(F.hd, F.lash); }
     else F.ms.forEach((q) => { const J = q.morphTargetInfluences, X = q.userData.fx; for (let i = 0; i < 11; i++) J[i] = FE[i];
       if (X) { const h = J[4]; if (q.material && q.material.name === 'lid') J[4] = 4 * FE[0] * (1 - FE[0]); fxSet(X, J); J[4] = h; } });      // (the lashes' half way: lids.mjs lashHook)
+    if (P.skinU) { const U = P.skinU; skinSheet(U); if (F.hi >= 0) skinTurn(U, P.head, F.q.skeleton.boneInverses[F.hi], F.q.bindMatrix, _skM); skinSet(U, o, P.skinC || [0, 0, 0, 0]); }
     if (P.faceU && P.faceU.b) P.faceU.b.value = FE[FM.blink]; (P.fv = P.fv || new Float64Array(M)).set(o); F.v = F.v || new Float64Array(11); F.v.set(FE); F.key = key; F.tk = taken; if (API.tap) API.tap(P, F, o, key, taken);      // (what the motion check reads: tools/filmcheck/page.js, kind `face`; `tap`: a measure's own ear, nothing in the game sets it)
   }
   function drive(P, F, q, t, id, at, sure) {
-    const H = heldAt(id + P.key, t, q.say), live = t + H.h, cry = P.faceCry || 0, doze = P.faceDoze === true, taken = P.faceTaken || 0, shut = P.faceShut || 0, S = K.film(); P.faceCry = P.faceTaken = P.faceShut = 0; P.faceDoze = false; P.group.updateWorldMatrix(true, true); if (!doze) headBeat(P, headAt(P.self, q, t));
+    const H = heldAt(id + P.key, t, q.say), live = t + H.h, cry = P.faceCry || 0, doze = P.faceDoze === true, taken = P.faceTaken || 0, shut = P.faceShut || 0, tears = P.faceTears || 0, S = K.film(); P.faceCry = P.faceTaken = P.faceShut = P.faceTears = 0; P.faceDoze = false; P.group.updateWorldMatrix(true, true); if (!doze) headBeat(P, headAt(P.self, q, t));
     const E = doze ? null : (() => { const g = eyesAsk(P, F, at, sure), e = eyesGo(P, g[0], g[1], t, S.on ? S.seg : 'play'); return { x: (e.x + 0.018 * Math.sin(live * 0.83 + F.hi)) * 18, y: (e.y + 0.010 * Math.sin(live * 1.27 + F.hi)) * 12 }; })();
     face(P.self, q, t, { gain: reach(P), life: K.book().life || null, eyes: E || { x: 0, y: 0 }, heard: (l, u) => u + H.h - (H.at.has(l) ? H.at.get(l) : H.h), live, gap: F.gap, over: cry > 0 && K.cry ? { w: cry, v: K.cry } : null, asleep: doze ? 1 : shut, taken, under: taken > 0 && F.murmur ? murmur(F.murmur, q, t, live, taken) : null }, FO);
+    if (P.skinU) { const c = tintAt(q, t, K.book().feel, P.skinC || (P.skinC = [0, 0, 0, 0])); if (tears > 0) { c[2] = Math.max(c[2], 0.8 * tears); c[3] = Math.max(c[3], tears); } }
     let key = null, held = 0; for (const l of q.say) if (t >= l.t && t < l.t + (l.score ? l.score.secs : 2.5) + 0.25 && l.track) key = l.key; for (const l of q.say) if (l.score && l.score.blank && t > l.t - 1.4 && t < l.t + l.score.end + 1.6) held = 1; write(P, F, FO, key, held);
   }
   /* a murmur that goes round for as long as they are held, giving way to whatever is said through them */

@@ -250,7 +250,7 @@
         if (!m.isMeshStandardMaterial || m.userData.flHook) continue;
         const prev = m.onBeforeCompile, pk = prev ? String(prev) : '', pkey = m.customProgramCacheKey ? m.customProgramCacheKey() : '';
         const cu = P.cabU || (P.cabU = cabU()), fu = P.faceU || (P.faceU = faceU()), D = FC55.dress(P, o, m, (t) => madeTex.push(t)), mouth = D.mouth, lid = D.lid, lids = D.lids;      // (what a face lays in its own materials: src/faces/cast.mjs)
-        m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); if (mouth) mouthHook.call(this, sh, fu); else { filmHook.call(this, sh); faceHook.call(this, sh, fu, lid); D.before.call(this, sh); } cabSkin.call(this, sh, cu); D.after(sh); };
+        m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); if (mouth) { mouthHook.call(this, sh, fu); D.before.call(this, sh); } else { filmHook.call(this, sh); faceHook.call(this, sh, fu, lid); D.before.call(this, sh); } cabSkin.call(this, sh, cu); D.after(sh); };
         m.customProgramCacheKey = () => D.key + (mouth ? 'filmMouth:' : lid ? 'filmLash:' : lids ? 'filmLids:' : 'filmLight:') + pkey + '|' + pk;
         /* (build 129's pictures: a hairline gap along her jaw, where two pieces of the generated skin meet, let the lit shop
            behind her through as a broken white line once the street was lit behind her. Both faces of every surface drawn:
@@ -324,7 +324,9 @@
     /* (R170) the expression engine, and this chapter's lines for it: what each voice's lips do, what each speaker feels and hides, who listens and how (assets/faces-e5c5.json, made from masters/v34.0/faces/notes/e5c5.txt and the
        recordings). Fetched under the curtain like a model; lost for good after three tries, faces keep their moods, looks and blinks and only their lips are still */
     const FACE = ctx.faces; let FB55 = FACE.book({}), faceIn = false; FACE.load('p55faces').then(b => { FB55 = b; faceIn = true; }, () => { faceIn = true; });
+    /* (R180) and the sheet of each one's own skin lines (numbers, not pictures: no colour space, nothing of them bent), in under the curtain too; one that never lands leaves that face with no lines */
+    const SKT55 = {}; let skinOut = 0; for (const k of ['p55cherylsk', 'p55zavsk', 'p55clerksk']) if (have(k)) { skinOut++; loadImageTexture(k, 'image/webp').then(t => { skinOut--; if (!t || !alive) return; madeTex.push(t); t.colorSpace = THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.anisotropy = 2; SKT55[k] = t; }); }
 
     /* ready only once every model is unpacked and every body that has landed is set up: all of it under the curtain
        (episode 4 chapter 4's R51; v14.15) */
-    function worldReady() { return faceIn && parsePend === 0 && people.every(P => P.ready || P.lost || !have(P.key)); }
+    function worldReady() { return faceIn && skinOut === 0 && parsePend === 0 && people.every(P => P.ready || P.lost || !have(P.key)); }

@@ -1123,6 +1123,9 @@ ASSETS = {
     'p55stf':       ('assets/p55stf.glb', True, False),     # the takes alone (no body: tools/takesonly.mjs) laid on the Wai Kru crowd's e4devf for the Bangkok street (people/street.sh): standing, walking, talking, selling, sitting
     'p55stg':       ('assets/p55stg.glb', True, False),     # the takes alone (no body: tools/takesonly.mjs) laid on the Wai Kru crowd's e4devg for the Bangkok street (people/street.sh): standing, walking, talking, selling, sitting
     'p55faces':     ('assets/faces-e5c5.json', True, False),     # every line's face (R170): what each voice's lips do, what each speaker feels, hides and looks at, who listens and how; made by masters/v34.0/faces/engine/pack.mjs from the acting notes and the recordings, played by src/faces
+    'p55cherylsk':  ('assets/p55cherylsk.webp', True, False),     # Cheryl's skin (R180): the lines his or her face has when its muscles work, as numbers (how the skin leans, how deep it lies), drawn from the head's own landmarks by masters/v34.0/faces/surface/skinsheet.py (people/skins.sh)
+    'p55zavsk':     ('assets/p55zavsk.webp', True, False),     # Zavier's skin (R180): the lines his or her face has when its muscles work, as numbers (how the skin leans, how deep it lies), drawn from the head's own landmarks by masters/v34.0/faces/surface/skinsheet.py (people/skins.sh)
+    'p55clerksk':   ('assets/p55clerksk.webp', True, False),     # the night clerk's skin (R180): the lines his or her face has when its muscles work, as numbers (how the skin leans, how deep it lies), drawn from the head's own landmarks by masters/v34.0/faces/surface/skinsheet.py (people/skins.sh)
     # e5c5 (props): the rooms' things, made his way (18 Dec 2026)
     'w55bed':       ('assets/w55bed.glb', True, False),     # the hotel's double bed (both rooms), Meshy 60,000
     'w55chair':     ('assets/w55chair.glb', True, False),     # the armchair by the window (both rooms), Meshy 40,000
@@ -1381,12 +1384,13 @@ E2_ONLY = {'fbosling', 'fbonosling', 'admintee', 'botak', 'sleeper', 'sleepanim'
            # <<< e5c4 keys <<<
            # >>> e5c5 keys (masters/v33.0/keys.py) >>>
            'p55cheryl', 'p55cherylh', 'p55clerk', 'p55zav', 'p55zavh', 'p55drv', 'p55sta', 'p55stb', 'p55stc',
-           'p55std', 'p55ste', 'p55stf', 'p55stg', 'p55faces', 'w55bed', 'w55chair', 'w55case', 'w55bag', 'w55slip',
-           'w55mbag', 'w55kettle', 'w55city9', 'w55city12', 'w55signs', 'w55trolley', 'w55plant', 'w55painting',
-           'w55sofa', 'w55foodcart', 'w55taxi', 'w55shopfronts', 'w55shopsigns', 'w55neon', 'w55plate', 'w55cab',
-           'w55tuk', 'w55bus', 'w55grill', 'w55fruit', 'w55wires', 'w55trash', 'w55mstand', 'w55carup', 'w55suvup',
-           'w55cuts', 'w55road', 'w55shrine', 'w55busstop', 'w55bin', 'w55cartup', 'w55motoup', 'w55bistro',
-           'w55dish', 'w55saucer', 'w55kopi', 'w55napkin', 'w55handset', 'w55ltr914', 'w55ltr916', 'w55season',
+           'p55std', 'p55ste', 'p55stf', 'p55stg', 'p55faces', 'p55cherylsk', 'p55zavsk', 'p55clerksk', 'w55bed',
+           'w55chair', 'w55case', 'w55bag', 'w55slip', 'w55mbag', 'w55kettle', 'w55city9', 'w55city12', 'w55signs',
+           'w55trolley', 'w55plant', 'w55painting', 'w55sofa', 'w55foodcart', 'w55taxi', 'w55shopfronts',
+           'w55shopsigns', 'w55neon', 'w55plate', 'w55cab', 'w55tuk', 'w55bus', 'w55grill', 'w55fruit', 'w55wires',
+           'w55trash', 'w55mstand', 'w55carup', 'w55suvup', 'w55cuts', 'w55road', 'w55shrine', 'w55busstop',
+           'w55bin', 'w55cartup', 'w55motoup', 'w55bistro', 'w55dish', 'w55saucer', 'w55kopi', 'w55napkin',
+           'w55handset', 'w55ltr914', 'w55ltr916', 'w55season',
            # <<< e5c5 keys <<<
            }   # v16.6: episode 3's too — the single-file build carries episode 1 alone (and v24.0: episode 4's)
 HOSTED_ONLY |= E2_ONLY

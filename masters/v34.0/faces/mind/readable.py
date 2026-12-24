@@ -4,7 +4,10 @@ import os, sys, glob, numpy as np, cv2, onnxruntime as ort
 os.environ['GLOG_minloglevel'] = '3'
 import mediapipe as mp
 from mediapipe.tasks import python as P; from mediapipe.tasks.python import vision as V
-H = os.path.dirname(os.path.abspath(__file__)); E = ['anger', 'contempt', 'disgust', 'fear', 'happy', 'neutral', 'sad', 'surprise']
+H = os.environ.get('READER', '/home/user/reader'); os.makedirs(H, exist_ok=True)      # (the reader's two files are fetched once and never committed)
+for _f in ('enet_b2_8.onnx', 'enet_b0_8_va_mtl.onnx'):
+    if not os.path.exists(H + '/' + _f): import urllib.request; urllib.request.urlretrieve('https://raw.githubusercontent.com/HSE-asavchenko/face-emotion-recognition/main/models/affectnet_emotions/onnx/' + _f, H + '/' + _f)
+E = ['anger', 'contempt', 'disgust', 'fear', 'happy', 'neutral', 'sad', 'surprise']
 _o = ort.SessionOptions(); _o.intra_op_num_threads = 2; _o.log_severity_level = 3
 A = ort.InferenceSession(H + '/enet_b2_8.onnx', _o, providers=['CPUExecutionProvider']); B = ort.InferenceSession(H + '/enet_b0_8_va_mtl.onnx', _o, providers=['CPUExecutionProvider'])
 LM = V.FaceLandmarker.create_from_options(V.FaceLandmarkerOptions(base_options=P.BaseOptions(model_asset_path='/home/user/mpmodels/face_landmarker.task'), num_faces=1, min_face_detection_confidence=0.2, min_face_presence_confidence=0.2))
