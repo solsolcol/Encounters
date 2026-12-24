@@ -1,6 +1,6 @@
 #!/bin/bash
 # machine.sh · WHAT ONE OF THE FARM'S MACHINES DOES (.github/workflows/farm.yml): the asked commit, alone and shallow, its patch if it has one, the packages, the browser, the build, the command; and its words home. It always ends well: the verdict is in the words.
-#   For the command: FARM_OUT (what it leaves there comes home), ENC_DIST (the build), 4 cores, 16 GB, no graphics card (testlib.mjs draws in software, as on our own machine), the time FARM_MINS.
+#   For the command: FARM_OUT (what it leaves there comes home), ENC_DIST (the build), 4 cores, 16 GB, no graphics card (testlib.mjs draws in software, as on our own machine), the time FARM_MINS; NODE_OPTIONS=$NODRAW before a harness that looks at no picture runs it with nothing drawn (nodraw.mjs).
 set -u; T0=$(date +%s); say() { echo "$(( $(date +%s) - T0 ))s $*" | tee -a "$OUT/machine.txt"; }; OUT=$RUNNER_TEMP/out; mkdir -p "$OUT"; HERE=$(cd "$(dirname "$0")" && pwd); FARM=$(cd "$HERE/../.." && pwd); W=$HOME/enc; WORDS=$OUT/words.txt; : > "$WORDS"
 tell() { node "$HERE/say.mjs" "$1" "$2" "$(( $(date +%s) - T0 ))" "$OUT"; exit 0; }      # (verdict, the command's own seconds)
 want() { case " $FARM_WANT " in *" $1 "*) return 0;; *) return 1;; esac; }
@@ -25,7 +25,7 @@ if [ -n "${FARM_PATCH:-}" ]; then for v in $(git status --porcelain | cut -c4- |
 mkdir -p node_modules/.cache "$HOME/.enc-kept"; cp -r "$HOME/.enc-kept/." node_modules/.cache/ 2> /dev/null
 if want build; then ENC_DISTLINK=1 ENC_NOZIP=1 npm run build > "$OUT/build.txt" 2>&1; x=$?; say "built: $x"; [ -f dist/index.html ] || { cat "$OUT/build.txt" >> "$WORDS"; tell "NOT RUN: it does not build" 0; }; rm -rf "$HOME/.enc-kept"; cp -r node_modules/.cache "$HOME/.enc-kept"; fi
 wait; want browser && { npx playwright install chromium >> "$OUT/browser.txt" 2>&1 || tell "NOT RUN: no browser" 0; say "browser"; }      # (the project's own version of it: a word and done where it is there already)
-export FARM_OUT=$OUT ENC_DIST=${ENC_DIST:-$W/dist}; touch "$RUNNER_TEMP/mark"; T1=$(date +%s); say "$FARM_RUN"
+export FARM_OUT=$OUT ENC_DIST=${ENC_DIST:-$W/dist} NODRAW="--import=$HERE/nodraw.mjs"; touch "$RUNNER_TEMP/mark"; T1=$(date +%s); say "$FARM_RUN"
 timeout -k 20 "${FARM_MINS}m" bash -c "$FARM_RUN" >> "$WORDS" 2>&1; x=$?; S=$(( $(date +%s) - T1 )); say "ended $x after ${S}s; the most memory held: $(cat /sys/fs/cgroup/farm/memory.peak 2> /dev/null | awk '{printf "%.1f GB", $1/1073741824}'), stopped for it: $(awk '/oom_kill / {print $2}' /sys/fs/cgroup/farm/memory.events 2> /dev/null) times"
 mkdir -p "$OUT/files"; find . \( -path ./node_modules -o -path ./.git -o -path ./dist -o -path ./dist.refused \) -prune -o -type f -newer "$RUNNER_TEMP/mark" -size -25M \( -name '*.png' -o -name '*.jpg' -o -name '*.json' -o -name '*.txt' -o -name '*.csv' -o -name '*.mp4' \) -print0 2> /dev/null | head -z -n 500 | xargs -0 -r cp --parents -t "$OUT/files" 2> /dev/null; rmdir "$OUT/files" 2> /dev/null
 case $x in 0) tell ok $S;; 124|137) tell "LATE: stopped after $FARM_MINS minutes" $S;; *) tell "RED: exit $x" $S;; esac
