@@ -8156,6 +8156,13 @@ function winHold(layer) {
    layer); the mark is laid over that box's foot, on the page, by measure: it belongs to the layer, so it is in no
    window's own layout, and a press goes through it. Only a box that SCROLLS is ever given one: the first cut hung it on
    the episode card, which hides what overflows it (its turning rays), and it lay across the card's own button */
+/* (how far the lowest letters in a box that scrolls by design end under its fold; nothing for any other box) */
+function winWordsCut(sc) {
+  if (getComputedStyle(sc).getPropertyValue('--winOwn').trim() !== '1') return 0;
+  let low = -Infinity; const w = document.createTreeWalker(sc, NodeFilter.SHOW_TEXT), r = document.createRange();
+  for (let n; (n = w.nextNode());) { if (!n.data.trim()) continue; r.selectNodeContents(n); for (const q of r.getClientRects()) if (q.width > 0 && q.height > 0) low = Math.max(low, q.bottom); }      // (words not laid out have no boxes)
+  return low - sc.getBoundingClientRect().bottom + (parseFloat(getComputedStyle(sc).borderBottomWidth) || 0);
+}
 function winMoreSet(sc, panel) {
   if (!sc) return;
   const layer = sc.closest('.layer') || sc;
@@ -8178,7 +8185,10 @@ function winMoreSet(sc, panel) {
        it went live. A thing's margin is air whatever the thing is) */
     if (last) { const lc = getComputedStyle(last), box = last.childElementCount > 0 && !last.matches('button, a[href], [role="button"], input, select, textarea, img, canvas, svg'); air += (box ? (parseFloat(lc.paddingBottom) || 0) : 0) + (parseFloat(lc.marginBottom) || 0); } }
   /* (more than a line of it out of sight: a button drawn a few pixels low while it waits to come in is not "more") */
-  const more = !layer.classList.contains('hide') && sc.clientHeight > 0 && sc.scrollHeight - sc.clientHeight - air > 20 && sc.scrollTop + sc.clientHeight < sc.scrollHeight - air - 8;
+  const open = !layer.classList.contains('hide') && sc.clientHeight > 0;
+  /* (24 Dec 2026: A LINE OF WORDS HALF SEEN IS SOMETHING. Where a box scrolls by design (--winOwn: a picked item's words in the bag's short form, the choice's long words beside its cards) what is under its fold is words, and "more than a line" let the LAST
+     line be cut through its letters with nothing to say so: 7 px of the torch's on a page turned sideways, 14 of the Yant Hah Taew's in an 800 x 600 window. There the words themselves are asked: letters that end more than 3 px under the fold are more) */
+  const more = open && ((sc.scrollHeight - sc.clientHeight - air > 20 && sc.scrollTop + sc.clientHeight < sc.scrollHeight - air - 8) || (sc !== layer && winWordsCut(sc) > 3));
   let c = winFitS.cues.get(sc);
   if (more && !c) { c = document.createElement('div'); c.className = 'winCue'; c.setAttribute('aria-hidden', 'true'); layer.appendChild(c); winFitS.cues.set(sc, c); }
   if (c) {
@@ -9609,9 +9619,11 @@ function evQuickBuild(e) {
   evQuickFrame(e, o);
 }
 /* v33.0 (24 Dec 2026, the finale's whole night played on build 170: its first quick moment stood half off a phone's bottom corner, its words cut) THE MARK
-   AND ITS WORDS STAND WHOLE ON THEIR PAGE, wherever the thing is: a place in the world past the screen's edge is held inside it by the closed ring's own
-   size, and the words under the mark stand aside by as much as their length needs (`x` the mark's place, `w` their width, `W` the page's: --qw) */
-const QMARK_R = 38;
+   AND ITS WORDS STAND WHOLE ON THEIR PAGE, wherever the thing is: a place in the world past the screen's edge is held inside it by the ring's own size AS IT
+   OPENS (30 px drawn 2.8 times over, and its edge; the closed ring's 38 was the first cut, and the falling mirror's mark stood in a phone's corner with half
+   of its open ring off the page, seen in the whole nights of 24 Dec 2026), and the words under the mark stand aside by as much as their length needs (`x` the
+   mark's place, `w` their width, `W` the page's: --qw) */
+const QMARK_R = 86;
 const evQuickWord = (x, w, W) => (w + 16 >= W ? W / 2 - x : Math.max(w / 2 + 8 - x, Math.min(0, W - w / 2 - 8 - x))).toFixed(1) + 'px';
 /* v33.0 · A QUICK MOMENT ANSWERED (R99, above). The mark goes with its event the instant it is pressed or missed, so the answer is a layer of its own
    (#evQuickFx, left where the mark stood) that outlives it by under a second. IN TIME: the ring snaps shut on the mark and bursts, two rings of light run
@@ -9641,8 +9653,8 @@ function evQuickFrame(e, o) {
   else if (at && Number.isFinite(at.x)) {
     camera.updateMatrixWorld();
     _qv.set(at.x, at.y || 0, at.z || 0).project(camera);
-    const mx = Math.min(0.5, Math.max(0.06, QMARK_R / Math.max(1, innerWidth)));
-    if (_qv.z < 1) { sx = Math.max(mx, Math.min(1 - mx, _qv.x * 0.5 + 0.5)); sy = Math.max(0.08, Math.min(0.9, -_qv.y * 0.5 + 0.5)); }
+    const mx = Math.min(0.5, Math.max(0.06, QMARK_R / Math.max(1, innerWidth))), my = Math.min(0.5, Math.max(0.08, QMARK_R / Math.max(1, innerHeight)));
+    if (_qv.z < 1) { sx = Math.max(mx, Math.min(1 - mx, _qv.x * 0.5 + 0.5)); sy = Math.max(my, Math.min(1 - Math.max(0.1, my), -_qv.y * 0.5 + 0.5)); }
   }
   const k = Math.max(0, Math.min(1, (e.t - (o.open || 0)) / Math.max(0.1, (o.close || 1.2) - (o.open || 0))));
   el.style.setProperty('--qx', (sx * 100).toFixed(2) + 'vw');
@@ -18505,13 +18517,26 @@ function ivModel(id) {
     const b2 = new THREE.Box3().setFromObject(pivot);
     const s2 = b2.getSize(new THREE.Vector3());
     pivot.userData.r = Math.max(Math.hypot(s2.x, s2.z) / 2, s2.y / 2, 0.1);
+    pivot.userData.low = ivLow(pivot);
     iv.models[id] = pivot; iv.state[id] = 'ready';
     if (inv.open) invPaint();
   }, () => { iv.state[id] = 'none'; })).catch(() => { iv.state[id] = 'none'; });
   return null;
 }
-/* one frame of one item into the offscreen canvas; false when it cannot */
-function ivRender(id, W, H, yawA, pitchA, k) {
+/* (24 Dec 2026: THE WHOLE OF IT IN ITS SMALL PICTURE, THE FOOT TOO. These views look at a thing from a little above (IV_TILT), which hangs the near edge of a wide foot lower than half the thing's height, all that the radius above knows of: the Phra Ngan's foot stood
+   cut by the foot of its picture in every window. Its own points, tilted and turned all the way round, say how far up and down it reaches as the lens sees it (a point's two ends of a turn are the most and the least it ever reads). A thing that was whole
+   already keeps its place to the last bit (null); a cut one is looked at from the middle of that reach, and from no further off than the reach needs) */
+const IV_TILT = 0.34;
+function ivLow(pivot) {
+  const T = Math.tan(THREE.MathUtils.degToRad(IV_FOV / 2)), c = Math.cos(IV_TILT), s = Math.sin(IV_TILT), v = new THREE.Vector3(); let up = 0, dn = 0;
+  pivot.traverse(o => { const P = o.isMesh && o.geometry && o.geometry.attributes.position; if (!P) return;
+    for (let i = 0, st = Math.max(1, Math.floor(P.count / 40000)); i < P.count; i += st) { v.fromBufferAttribute(P, i).applyMatrix4(o.matrixWorld); const q = Math.hypot(v.x, v.z);
+      for (const e of [q, -q]) { const Y = v.y * c - e * s, Z = v.y * s + e * c; up = Math.max(up, Y + Z * T); dn = Math.max(dn, Z * T - Y); } } });
+  const stands = pivot.userData.r / Math.sin(THREE.MathUtils.degToRad(IV_FOV / 2)) * 1.02 * T;
+  return Math.max(up, dn) <= stands ? null : { y: (up - dn) / 2, d: (up + dn) / 2 / T };
+}
+/* one frame of one item into the offscreen canvas; false when it cannot. `whole`: the small views and the bigger one's opening place, whose tilt ivLow answers for (the splash of a new item looks at it nearly level, and stays as it was) */
+function ivRender(id, W, H, yawA, pitchA, k, whole) {
   const pivot = ivModel(id); if (!pivot) return false;
   for (const [key, g] of Object.entries(iv.models)) g.visible = key === id;
   if (OPT.ivSharp) {
@@ -18535,8 +18560,8 @@ function ivRender(id, W, H, yawA, pitchA, k) {
   const half = THREE.MathUtils.degToRad(IV_FOV / 2);
   const fitH = pivot.userData.r / Math.sin(half);
   const fitW = pivot.userData.r / Math.sin(Math.atan(Math.tan(half) * iv.cam.aspect));
-  const d = Math.max(fitH, fitW) * 1.02 * k;
-  iv.cam.position.set(0, 0, d); iv.cam.lookAt(0, 0, 0);
+  const L = whole ? pivot.userData.low : null, d = Math.max(fitH, fitW, L ? L.d : 0) * 1.02 * k, ly = L ? L.y : 0;
+  iv.cam.position.set(0, ly, d); iv.cam.lookAt(0, ly, 0);
   iv.cam.near = d / 50; iv.cam.far = d * 4; iv.cam.updateProjectionMatrix();
   try { iv.r.render(iv.scene, iv.cam); } catch { return false; }
   return true;
@@ -18871,7 +18896,7 @@ function showYaw(s) {
   const u = Math.min(1, s / 1.5), e = 1 - Math.pow(1 - u, 3), w = Math.min(1, Math.max(0, (s - 1.1) / 0.6));
   return Math.PI * 2 * (1 - e) + 0.32 * Math.sin((s - 1.1) * 1.7) * w * w * (3 - 2 * w);
 }
-function ivBlit(cv, id, yawA, pitchA, k, renderPx) {
+function ivBlit(cv, id, yawA, pitchA, k, renderPx, whole) {
   const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
   const dpr = ivDpr();
   const W = Math.round(w * dpr), H = Math.round(h * dpr);
@@ -18887,7 +18912,7 @@ function ivBlit(cv, id, yawA, pitchA, k, renderPx) {
   } else {
     RW = renderPx ? Math.min(renderPx, W) : W; RH = renderPx ? Math.round(RW * H / W) : H;
   }
-  if (ivRender(id, RW, RH, yawA, pitchA, k)) {
+  if (ivRender(id, RW, RH, yawA, pitchA, k, whole)) {
     g.clearRect(0, 0, W, H);
     g.imageSmoothingEnabled = true;
     g.imageSmoothingQuality = 'high';
@@ -18924,14 +18949,14 @@ function ivFrame(now) {
   if (z.id) {
     const cv = $('ivZoomCv');
     if (z.auto) { z.ramp = Math.min(1, z.ramp + 1 / 20); z.yaw += 0.006 * z.ramp; }
-    if (cv) ivBlit(cv, z.id, z.yaw, z.pitch, z.k, 0);
+    if (cv) ivBlit(cv, z.id, z.yaw, z.pitch, z.k, 0, true);
     return;
   }
   /* the small views: the worn box and the description, all at one drawing
      size so the renderer's buffer is set once, not per box */
   for (const cv of invEl().querySelectorAll('canvas[data-iv]')) {
     const spin = t * 0.55 + (cv.dataset.phase ? +cv.dataset.phase : 0);
-    ivBlit(cv, cv.dataset.iv, spin, 0.34, 1, 256);
+    ivBlit(cv, cv.dataset.iv, spin, IV_TILT, 1, 256, true);
   }
 }
 function ivStart() { if (!iv.raf) iv.raf = requestAnimationFrame(ivFrame); }
@@ -26516,7 +26541,7 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
                  pictureClose: how => pictureClose(how || 'click'),
                  /* v24.29: an item's close-up drawn at a fixed angle, and the close-ups' own scene, for probes only — the shine's
                     before-and-after (tools/probes/shine.mjs). ivShot answers null until the item's model has landed */
-                 ivShot: (id, W, H, yawA, pitchA) => (ivRender(id, W, H, yawA, pitchA, 1)
+                 ivShot: (id, W, H, yawA, pitchA, whole) => (ivRender(id, W, H, yawA, pitchA, 1, whole)
                    ? { url: iv.r.domElement.toDataURL('image/png'), bw: iv.r.domElement.width, bh: iv.r.domElement.height } : null),
                  ivScene: () => iv.scene,
                  chooseState: () => ({ ids: cho.ids, sel: cho.sel, sealing: cho.sealing, state }),        // v17.6

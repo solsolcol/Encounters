@@ -376,7 +376,14 @@ await lbl('own');
 /* (build 10: where a loss comes, named: the section's label and the page's second, read by the tag button's parts; the
    fixture's ghost drains sanity by the clock, and on this box two runs of six fainted somewhere no pin held) */
 await p.evaluate(() => { window.__lostWatch = setInterval(() => { if (!window.__lostAt && window.__enc.getState() === 'lost')
-  window.__lostAt = (window.__lbl || '') + ' at ' + Math.round(performance.now() / 1000) + ' s'; }, 250); });
+  window.__lostAt = (window.__lbl || '') + ' at ' + Math.round(performance.now() / 1000) + ' s'; }, 250);
+  /* (24 Dec 2026, the first runs on a real graphics card: this test was written for a box that draws a frame a second, whose clamped clock lets the ghost take little; at sixty frames a second she drains him in real time, and a run was lost between two pins. From here on he is never let near a faint: under 25 he is put
+     back to full, as the tug of war's own keeper does under 50; `__noPin` stands both aside, and nothing here waits for a faint that way) */
+  setInterval(() => { const E = window.__enc, s = E.stats.sanity; if (!window.__noPin && s > 0 && s < 25 && E.getState() !== 'lost') E.stats.sanity = 100; }, 250); });
+/* (and where the run stops short, WHERE and in what state, instead of a bare timeout) */
+process.on('uncaughtException', async (e) => { console.log('STOPPED:', String(e && e.message).split('\n')[0], '|', (String(e && e.stack).match(/fixturetest\.mjs:\d+/) || [''])[0]);
+  try { console.log('AS IT STOPPED', await Promise.race([p.evaluate(() => JSON.stringify({ label: window.__lbl, state: window.__enc.getState(), lostAt: window.__lostAt || null, sanity: Math.round(window.__enc.stats.sanity), last: (window.__sanTrace || []).slice(-8) })), new Promise(r => setTimeout(() => r('the page does not answer'), 5000))])); } catch (x) { console.log('AS IT STOPPED: the page is gone', String(x.message).split('\n')[0]); }
+  console.log('FALSE SO FAR', JSON.stringify(Object.entries(K).filter(([k, v]) => v !== true).map(([k]) => k))); process.exit(1); });
 K.ownSeam = await p.evaluate(async () => {
   const E = window.__enc, R = {};
   const frames = (n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); });
@@ -422,6 +429,7 @@ K.ownSeam = await p.evaluate(async () => {
   const hadHits = st.reloadHits;
   st.reloadHits = (x, y) => Math.hypot(x - 40, y - 40) < 12;
   R.noHitsBefore = typeof hadHits !== 'function';
+  await new Promise(r => setTimeout(r, 80));      // (its shots are 0.05 s apart at the least: on a real card the last one was nearer than that)
   R.tapSpent = E.kit.fire() === true && E.ownState().rounds === 2;
   R.tapMisses = E.weaponReloadTap(300, 300) === false && E.ownState().rounds === 2;
   R.tapReloads = E.weaponReloadTap(40, 40) === true && E.ownState().rounds === 3;
@@ -433,8 +441,8 @@ K.ownSeam = await p.evaluate(async () => {
     && await poll(() => E.ownState().busy === null, 60000) && E.kit.reload() === true && E.ownState().rounds === 3; })();
   /* dry: the mouse's words (this page has no touch), never the touch screen's */
   await poll(() => E.ownState().busy === null, 60000);
-  for (let i = 0; i < 3; i++) { E.kit.fire(); await new Promise(r => setTimeout(r, 80)); }
-  E.kit.fire();
+  for (let i = 0; i < 3; i++) { await new Promise(r => setTimeout(r, 80)); E.kit.fire(); }      // (80 ms BEFORE each, the first too: refused as too soon, one round was left and the bowl never read dry)
+  await new Promise(r => setTimeout(r, 80)); E.kit.fire();
   R.dryWords = (document.getElementById('nofire').textContent || '') === 'Press R to reload.';
   E.pitch.rotation.x = px0;   // (five flicks' kicks, 0.06 rad, carried into the bed's test and lifted the bed out of view)
   /* put away */
@@ -783,9 +791,11 @@ await settle();
    way (it must look as the shown one did: so the check is seen to catch the fault in the same run) */
 await lbl('vision-hands');
 {
-  const corner = async () => { const vp = p.viewportSize();
+  /* (24 Dec 2026: THE MEAN OF SIX PICTURES, NOT ONE. The scene is never still (the hands breathe, a spirit flickers, the film grain moves), and one picture against one read 1.5 to 18.6 with nothing changed (docs/OPEN-ITEMS.md C22, 10); what moves averages out, what is hidden stays hidden) */
+  const one = async () => { const vp = p.viewportSize();
     const b = await p.screenshot({ clip: { x: Math.round(vp.width * 0.5), y: Math.round(vp.height * 0.55), width: Math.round(vp.width * 0.45), height: Math.round(vp.height * 0.4) } });
-    return (await sharp(b).raw().toBuffer({ resolveWithObject: true })).data; };
+    return (await sharp(b).removeAlpha().raw().toBuffer({ resolveWithObject: true })).data; };
+  const corner = async () => { let m = null; for (let k = 0; k < 6; k++) { const d = await one(); if (!m) m = new Float32Array(d.length); for (let i = 0; i < d.length; i++) m[i] += d[i] / 6; await fr(3); } return m; };
   const diff = (a, b) => { let t = 0; for (let i = 0; i < a.length; i++) t += Math.abs(a[i] - b[i]); return t / a.length; };
   const fr = (n) => p.evaluate((n) => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
   /* (26 Nov, build 116: on a box building two versions and deploying a third the first picture was taken before the vision

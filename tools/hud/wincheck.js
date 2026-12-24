@@ -185,11 +185,16 @@
       const inside = texts.concat(press.filter((x) => !x.out), pics).filter((x) => x.el !== el && el.contains(x.el));
       return inside.length ? Math.max.apply(null, inside.map((x) => x.b - foot)) : el.scrollHeight - el.clientHeight - el.scrollTop;
     };
+    const own = (el) => getComputedStyle(el).getPropertyValue('--winOwn').trim() === '1';
+    const lettersUnder = (el, foot) => { let low = -Infinity; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), r = document.createRange(); for (let n; (n = w.nextNode());) { if (!n.data.trim()) continue; r.selectNodeContents(n); for (const b of r.getClientRects()) if (b.width > 0 && b.height > 0) low = Math.max(low, b.bottom); } return low - foot; };
     for (const sc of scrolls) {
       if (sc.hidden || !sc.el) continue;
       const q = sc.el.getBoundingClientRect(), foot = Math.min(q.bottom, H);
       sc.cue = cues.some((c) => Math.abs(c.bottom - foot) < 6 && c.left < q.right - 4 && c.right > q.left + 4);
       sc.below = Math.round(belowOf(sc.el, foot));
+      /* (24 Dec 2026: A LINE CUT THROUGH ITS LETTERS IS OUT OF SIGHT TOO. In a box that scrolls by design (--winOwn) what lies under the fold is words, and up to 20 px of them could be cut with nothing said and nothing found: 7 px of the torch's line on a sideways page, 14 of the Yant Hah Taew's at 800 x 600, seen in
+         pictures. There the letters themselves are read, and 4 px is a fault) */
+      if (own(sc.el) && !sc.cue && sc.below <= 20 && lettersUnder(sc.el, foot) > 4) faults.push({ kind: 'nocue', what: 'a line of words cut at the foot of a box that does not say so', by: Math.round(lettersUnder(sc.el, foot)), where: sc.what, box: R({ l: q.left, t: q.top, r: q.right, b: q.bottom }) });
       if (sc.below > 20 && !sc.cue && sc.el.scrollTop + sc.el.clientHeight < sc.el.scrollHeight - 8) faults.push({ kind: 'nocue', what: 'a box that scrolls and does not say so', by: Math.round(sc.more), where: sc.what, box: R({ l: q.left, t: q.top, r: q.right, b: q.bottom }) });
       delete sc.el;
     }
@@ -224,7 +229,7 @@
     for (const c of cues) {
       const mine = canScroll.filter((b) => Math.abs(c.bottom - b.foot) < 6 && c.left < b.r - 4 && c.right > b.l + 4);
       if (!mine.length) continue;
-      const real = mine.some((b) => belowOf(b.el, b.foot) > 8);
+      const real = mine.some((b) => belowOf(b.el, b.foot) > 8 || (own(b.el) && lettersUnder(b.el, b.foot) > 2));
       if (!real) faults.push({ kind: 'falsecue', what: 'a mark that says there is more, over a box with nothing more', by: Math.round(c.height), where: path(mine[0].el), box: R({ l: c.left, t: c.top, r: c.right, b: c.bottom }) });
     }
     /* words over words, words over a button that is not theirs */

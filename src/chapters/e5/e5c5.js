@@ -12752,10 +12752,11 @@
     const REC0 = () => ({ clean: 0, held: 0, missed: 0, hits: 0, taps: 0, beats: 0, best: 0, flinch: 0, mirror: null, door: null, black: false, changed: false, rank: null });
     const REC = REC0();
     function recReset() { Object.assign(REC, REC0()); }
-    /* where the exchange's quick moments are marked: the mirror's hook on its struck side (his left as he faces it), and her
-       door's handle (A, with the pipes) */
-    const _hk = new THREE.Vector3();
-    const hookAt = () => { const M = R6.mirror; M.g.updateMatrixWorld(true); M.g.localToWorld(_hk.set(-0.36, 0.5, 0.06)); return { x: _hk.x, y: _hk.y, z: _hk.z }; };
+    /* where the exchange's quick moments are marked: the middle of the falling mirror, and her door's handle (A, with the pipes). (It was the hook that gives, the mirror's upper corner: the lens goes slowly in on the glass as it drops, and that corner left the page
+       at once, on a phone and a computer both. To keep it the lens would stand 0.8 m further back on a phone, half as far again, and on a phone turned sideways no distance does. The glass's middle is what the lens looks at, so the ring is whole on every page and on the
+       thing he must catch; read where the glass IS, so it goes down with it) */
+    const _hk = new THREE.Vector3(), hkOn = () => { const M = R6.mirror; M.g.updateMatrixWorld(true); return M.g.localToWorld(_hk.set(0, 0.05, 0.06)); };
+    const hookAt = () => ({ get x() { return hkOn().x; }, get y() { return hkOn().y; }, get z() { return hkOn().z; } });
     const doorAt = () => ({ x: FL9.x + RIN.x0 + 0.3, y: 1.05, z: FL9.z + doorZ(B916) });
     /* (M7) THE NIGHT CLERK in a film: behind his desk (STATION.lobby), in his rest; and where she stands at it, on the guests'
        side, a step from the counter (the opening's draft and the endings' stood her behind it, out of sight, and he was never
@@ -14276,8 +14277,8 @@
           else if ((k === 'A' || k === 'D') && t < T.link) { if (k === 'D') C.gl55 = { t: cutGo + 0.5, at: PT.glass }; if (t < cutGo) standF(C, HB.x, HB.z, ryHB, t); else walkP(C, OUTW, her0, her1, t, k === 'A' ? SCr : Math.PI / 2, null, undefined, k === 'A' ? 'Tremble' : undefined); if (k === 'D' && t > shut1) hideF(C); }
           else if (k === 'A') standF(C, SC.x, SC.z, SCr, t, t < T.ch55a3 - 0.3 ? 'Tremble' : null);
           else if (k === 'D') { if (t < T.out - 0.3) hideF(C); else { const C4 = [[FL9.x + 0.55, dz4], [FL9.x - 0.12, dz4 - 0.7], [FL9.x - 0.24, dz6 + 2.6], [SC.x, SC.z]], c0 = T.out - 0.1; walkP(C, C4, c0, c0 + walkSecs(C4, 1.65), t, SCr, -Math.PI / 2); } }      // (R93: his door is opening as the picture comes to the corridor, and she comes out of it)
-          /* (she stops at the door itself, clear of the leaf as it opens; then through it, and calls him from the doorway) */
-          else if (isB) { const ATD = [R6.X(0.75), R6.Z(2.76)], SILL = [R6.X(-0.05), R6.Z(3.46)], HBW = [[HB.x, HB.z], [R6.X(4.75), R6.Z(2.75)], [R6.X(1.6), R6.Z(2.70)], ATD], HBX = [ATD, SILL];
+          /* (she stops at the door itself, clear of the leaf as it opens (5 cm more since her trunk goes with her head, build 197: the motion check found the leaf 7 mm in her for one picture); then through it, and calls him from the doorway) */
+          else if (isB) { const ATD = [R6.X(0.80), R6.Z(2.75)], SILL = [R6.X(-0.05), R6.Z(3.46)], HBW = [[HB.x, HB.z], [R6.X(4.75), R6.Z(2.75)], [R6.X(1.6), R6.Z(2.70)], ATD], HBX = [ATD, SILL];
             /* (24 Dec 2026, a blind judge: "the door opens with her hands at her sides"; "he closes right up behind her in the doorway". She comes to a stop AT the door, her back to the picture and the handle before her, and it opens; she goes through it and turns in the doorway itself,
                a metre and a half from where he stops (R115): it was one, on the room's side of the sill. A hand's breadth to the hinges' side, so the corridor's lamp stands clear of her head in every picture of the two) */
             C.gl55 = { t: her0 + 1.3, at: PT.glass }; const tD = her0 + walkSecs(HBW, VHURRY), tG = T.ch55b2 - 1.95; C.hold55 = (q) => q > tD - 0.6 && q < tG + 0.6 ? ['Walk_Flee', 0.958 + 0.24 * smo(c01((q - tG + 0.40) / 0.55)), smo(c01((q - tD + 0.55) / 0.45)) * (1 - smo(c01((q - tG - 0.12) / 0.45)))] : null;
