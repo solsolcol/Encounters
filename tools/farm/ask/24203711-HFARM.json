@@ -1,0 +1,13 @@
+{
+ "id": "24203711-HFARM",
+ "by": "H-FARM",
+ "commit": "da4784e3764d685f5505ada69d4c45f6f45f7ecb",
+ "jobs": [
+  {
+   "name": "conveyor try",
+   "run": "bash tools/farm/build.sh",
+   "mins": 15,
+   "want": "assets browser"
+  }
+ ]
+}
