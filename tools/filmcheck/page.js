@@ -129,7 +129,7 @@
   const EYES = OPT.eyes ? [] : null;      // (EYES=<file>, filmcheck.mjs: every step's eyes and what they are asked: [who, t, across, up, the look asked for against the face, degrees, the shot])
   const FC = {}, FV = V(), FI = new THREE.Matrix4(), FCP = 390 / 844, faces = typeof peopleLevels === 'function' && typeof faceOf === 'function';
   function facesAt(t) { if (!faces) return; camera.updateMatrixWorld(true); FI.copy(camera.matrixWorld).invert(); peopleLevels(); const tn = Math.tan(camera.fov * Math.PI / 360);
-    for (const w of who) { const P = cast[w]; if (!P.head || !P.lv || P.hidden || !P.group.visible) { delete FC[w]; continue; } const F = P.face, hasFace = (P.lv[0] || P.lv[1] || []).some(m => m.morphTargetInfluences && m.morphTargetInfluences.length >= 11); if (!hasFace) continue;
+    for (const w of who) { const P = cast[w]; if (!P.head || !P.lv || P.hidden || !P.group.visible) { delete FC[w]; continue; } const F = P.face, hasFace = !!(F && F.hero) || (P.lv[0] || P.lv[1] || []).some(m => m.morphTargetInfluences && m.morphTargetInfluences.length >= 11); if (!hasFace) continue;
       P.head.getWorldPosition(FV); FV.y += 0.09; FV.applyMatrix4(FI); const z = -FV.z, px = z > 0.05 ? 0.24 * 844 / tn / z : 0; if (px < 44 || Math.abs(FV.y / z / tn) > 1 || Math.abs(FV.x / z / tn) > Math.max(FCP, 16 / 9)) { delete FC[w]; continue; }
       const L0 = P.lv[0] && P.lv[0].length ? P.lv[0] : P.lv[1]; if (P.lv[0] && P.lv[0].length && P.lvShown !== 0) { fault('face', w, t, px, 'points of head drawn as the lighter body (no blink, no lips)'); continue; }
       const off = L0.filter(m => !m.visible).length; if (off) fault('face', w, t, off, 'pieces of the full body not shown (lashes, lids or mouth)');

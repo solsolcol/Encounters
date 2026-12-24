@@ -100,7 +100,7 @@ const BLINKBY = 0.9;
 /* `ride`: the moment of the blink a big look carries (cast.mjs), after which none comes for a while; and where the looks to come are known (a film), one that would come of itself in the half second before a look comes with the look: people hold their blink for the turn (Goettker and Hayhoe, PNAS 2026: 38,000
    blinks of 81 people, fewest from half a second before a head turn, most in it) */
 export function blinkAt(P, q, t, live = t, ride = null) {
-  const gone = (a) => ride !== null && a > ride - 0.01 && a < ride + Math.max(1.2, P.apart), wait = (a) => { if (q.known) for (const l of q.look) if (a > l.t - 0.5 && a < l.t + 0.05) return l.t + 0.05 - a; return 0; };
+  const gone = (a) => ride !== null && a > ride - 0.01 && a < ride + 1.2, wait = (a) => { if (q.known) for (const l of q.look) if (a > l.t - 0.5 && a < l.t + 0.05) return l.t + 0.05 - a; return 0; };
   let k = ride !== null ? lid(t - ride) : 0; for (const b of q.blink) { if (b[0] > t) break; if (t - b[0] < 1.4 && !gone(b[0])) k = Math.max(k, lid(t - b[0], b[1])); }
   const n = Math.floor(live / P.blink), off = live - t;
   /* (`apart`, 24 Dec 2026, R185 "overly twitchy": counted on build 177, her blinks came 21 to 25 a minute with a third of them under two seconds after the last, one in the taxi at 14.0 s and the next at 15.0: people's average over lively talk, and a flutter on a face that

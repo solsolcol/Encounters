@@ -25,6 +25,7 @@
 import { M, I, ready, face, headAt, eleven, blinkNear, chance } from './mix.mjs';
 import { fxLay, fxHook, fxSet, edgeHook, edgeKey } from './skin.mjs';
 import { hdOf, hdDrive, hdMouth, hdMouthSet, hdLash } from './head.mjs';
+import { heroOf, heroSet } from './hero.mjs';
 import { lidU, lidLine, lidHook, lashHook, glintU, glintHook } from './lids.mjs';
 import { skinU, skinLay, skinHook, skinSet, skinTurn, skMouthU, skMouthHook, skMouthSet, tintAt } from './surface.mjs';
 const c01 = (x) => x < 0 ? 0 : x > 1 ? 1 : x, smo = (x) => x * x * (3 - 2 * x);
@@ -42,9 +43,9 @@ export const FM = { blink: 0, jaw: 1, wide: 2, round: 3, press: 4, smile: 5, bro
 const EYEGO = 0.12, EYEDEG = 0.014, EYEJUMP = 4, mj = (u) => u * u * u * (10 + u * (6 * u - 15));
 /* `was`: where the thing they looked at a frame ago would stand against the head as it is now: what the head itself has done since is followed at any speed, and only what the thing did can send them off */
 export function eyesGo(P, gx, gy, t, seg, cue, was) {
-  const G = P.eyeG || (P.eyeG = { x: 0, y: 0, ax: 0, ay: 0, ox: 0, oy: 0, t0: -9, d: 1, cue: null, tc: -9, t: -1e9, seg: null, went: false }), d = t - G.t; G.went = false;
-  if (d < -1e-4 || d > 0.35 || seg !== G.seg) { G.ox = G.oy = 0; G.t0 = G.tc = -9; G.cue = cue; }
-  else if (d > 1e-5 && (cue !== G.cue || Math.hypot(gx - (was ? was[0] : G.ax), gy - (was ? was[1] : G.ay)) > EYEJUMP * d + 0.01)) { G.ox = gx - G.x; G.oy = gy - G.y; G.t0 = G.t; G.d = EYEGO + EYEDEG * 18 * Math.hypot(G.ox, 0.75 * G.oy); G.went = cue !== G.cue; if (G.went) G.tc = t; G.cue = cue; }
+  const G = P.eyeG || (P.eyeG = { x: 0, y: 0, ax: 0, ay: 0, ox: 0, oy: 0, t0: -9, d: 1, cue: null, tc: -9, near: 9, t: -1e9, seg: null, went: false }), d = t - G.t; G.went = false;
+  if (d < -1e-4 || d > 0.35 || seg !== G.seg) { G.ox = G.oy = 0; G.t0 = G.tc = -9; G.cue = cue; G.near = 9; }
+  else if (d > 1e-5 && (cue !== G.cue || Math.hypot(gx - (was ? was[0] : G.ax), gy - (was ? was[1] : G.ay)) > EYEJUMP * d + 0.01)) { G.ox = gx - G.x; G.oy = gy - G.y; G.t0 = G.t; G.d = EYEGO + EYEDEG * 18 * Math.hypot(G.ox, 0.75 * G.oy); G.went = cue !== G.cue; if (G.went) { G.tc = t; G.near = 9; } G.cue = cue; }
   const w = 1 - mj(c01((t - G.t0) / G.d)); G.ax = gx; G.ay = gy; G.x = gx - G.ox * w; G.y = gy - G.oy * w; G.t = t; G.seg = seg; return G;
 }
 /* A FACE LARGE ENOUGH TO BE READ IS ALWAYS THE FULL ONE (R167): it gives way to the lighter body at 7 m through play's lens, a boundary crossed only 7 % past it */
@@ -54,6 +55,9 @@ export function castOf(THREE, K) {
   /* the pieces of a body's full skin that carry the shapes, and the middle of its eyes (the irises' own points: what the gaze moves most), once */
   function of(P) {
     const LV = P && P.lv && (P.lv[0] || P.lv[1]); if (!LV) return null; if (P.face && P.face.of === LV) return P.face;      // (a body of one file carries its face in it: it has no fuller one)
+    /* (a head built for acting, v34.0: hero.mjs. Its eyes are two balls, each with its own middle: what a look is measured from is a point between their fronts) */
+    const hero = LV.some(q => [].concat(q.material).some(m => m && m.name === 'hero_skin')) ? heroOf(THREE, LV) : null;
+    if (hero) { const q = hero.P.skin, e = hero.eyes; if (!e) throw new Error('hero: a head that does not say where its eyes stand'); return (P.face = { of: LV, hero, ms: hero.L.map(l => l.m), q, hi: q.skeleton.bones.indexOf(P.head), hd: null, mouth: null, lash: null, gap: hero.mid, eye: new THREE.Vector3(0.5 * (e[0].c[0] + e[1].c[0]), 0.5 * (e[0].c[1] + e[1].c[1]), 0.5 * (e[0].c[2] + e[1].c[2]) + e[0].r), ir: null, irMv: null, last: 0 }); }
     const all = LV.filter(q => q.morphTargetInfluences && q.geometry.morphAttributes.position), has = (k) => all.find(q => q.morphTargetDictionary && k in q.morphTargetDictionary), hm = has('foldNasoLeft'), hd = hm ? hdOf(hm) : null;      // (a head with its fifty movements: head.mjs)
     const ms = hd ? [hm] : all.filter(q => q.morphTargetInfluences.length >= 11); if (!ms.length) return (P.face = { of: LV, ms: null });
     const q = ms[0], g = q.geometry, pos = g.attributes.position, lx = hd ? hd.J.lookX : FM.lookX, ly = hd ? hd.J.lookY : FM.lookY, A = g.morphAttributes.position, mv = (i) => Math.abs(A[lx].getX(i)); let top = 0; const c = [0, 0, 0]; let n = 0;
@@ -113,29 +117,30 @@ export function castOf(THREE, K) {
     _fnQ.setFromEuler(_fnE.set(h[0] * D2R, h[1] * D2R, h[2] * D2R, 'YXZ')); _fnR.copy(P.headRest); P.head.quaternion.multiply(_fnR).multiply(_fnQ).multiply(_fnR.invert()); P.head.updateWorldMatrix(false, true);
   }
   /* where a point of the world stands against their face, from the head as it now stands, in the eyes' own turns (1: 18 degrees across, 14 up and down): what is far to the side is looked for with three fifths of the
-     turn, what is behind not at all (R169's own reading), and in a bow, with the thing over the brow, the eyes rest. `since`: how long ago they turned to it. A thing just looked to is gone after to the end of the eyes' reach, and the head comes; one that the body's own turn has carried off to the side is let go, as people let it go
+     turn, what is behind not at all (R169's own reading), and in a bow, with the thing over the brow, the eyes rest. `since`: how long ago they turned to it; `near`: the nearest to straight ahead it has stood since. A thing to the side is looked at to the end of the eyes' reach; one that the body's own turn has carried off is let go, as people let it go
      (a man who walks in and turns to the desk does not go on looking at the doors behind his shoulder) */
-  function eyesAsk(P, F, p, sure, since = 0) {
+  function eyesAsk(P, F, p, sure, since = 0, near = 9) {
     if (!p || F.hi < 0 || !(sure > 1e-3)) return [0, 0];
     _fcM.multiplyMatrices(P.head.matrixWorld, F.q.skeleton.boneInverses[F.hi]).multiply(F.q.bindMatrix); _fcV.copy(F.eye).applyMatrix4(_fcM); _fcM.decompose(_fcP, _fcQ, _fcS); _fcD.set(p[0], p[1], p[2]).sub(_fcV); const _fcL = Math.hypot(_fcD.x, _fcD.z); _fcD.normalize().applyQuaternion(_fcQ.invert());
-    const yw = Math.atan2(_fcD.x, _fcD.z), pt = Math.atan2(_fcD.y, Math.hypot(_fcD.x, _fcD.z)), aw = Math.abs(yw), k = sure * (1 - smo(c01((pt - 0.30) / 0.35))) * (1 - smo(c01((aw - 1.75) / 0.55))) * (1 - smo(c01((since - 1.1) / 0.6)) * smo(c01((aw - 0.70) / 0.45))); F.yw = yw; return [Math.max(-1, Math.min(1, yw / 0.32)) * (1 - 0.4 * smo(c01((aw - 0.9) / 0.6))) * k, Math.max(-1, Math.min(p[1] > _fcV.y + 0.05 * _fcL ? 1 : 0.5, pt / 0.24)) * k]; }      // (what is no higher than their own eyes never rolls them up past half way: in a bow the eyes go down with the head)
+    const yw = Math.atan2(_fcD.x, _fcD.z), pt = Math.atan2(_fcD.y, Math.hypot(_fcD.x, _fcD.z)), aw = Math.abs(yw), k = sure * (1 - smo(c01((pt - 0.30) / 0.35))) * (1 - smo(c01((aw - 1.75) / 0.55))) * (1 - smo(c01((since - 0.4) / 0.6)) * smo(c01((aw - near - 0.42) / 0.45))); F.yw = yw; return [Math.max(-1, Math.min(1, yw / 0.32)) * (1 - 0.4 * smo(c01((aw - 0.9) / 0.6))) * k, Math.max(-1, Math.min(p[1] > _fcV.y + 0.05 * _fcL ? 1 : 0.5, pt / 0.24)) * k]; }      // (what is no higher than their own eyes never rolls them up past half way: in a bow the eyes go down with the head)
   /* PLAYED TO THE LENS (R180): an actor does less in a close shot and more on a stage. A real brow raise of 2.2 mm is 9 pixels of a phone where the face fills the picture and 2 where it is a fifth of its height, so a face small in the
      picture plays bigger than life, by the root of how much smaller, never more than `most`; from a third of the picture's height up it plays as it is. By the lens of the moment alone: a cut changes it with the picture, a push eases it */
   const _rcV = V3(), REACH = { full: 0.34, most: 1.45, tall: 0.23 }, reach = (P) => { const c = K.camera; if (!P.head || !c.fov) return 1; c.updateWorldMatrix(true, false); const E = c.matrixWorld.elements; _rcV.setFromMatrixPosition(P.head.matrixWorld); const d = Math.hypot(_rcV.x - E[12], _rcV.y - E[13], _rcV.z - E[14]), f = REACH.tall / Math.max(0.05, 2 * d * Math.tan(c.fov * D2R / 2)); return Math.max(1, Math.min(REACH.most, Math.sqrt(REACH.full / Math.max(1e-3, f)))); };
   const FO = new Float64Array(M), FE = new Float64Array(11);
   /* the face laid on the body: the whole set where its file has it, the first eleven where it has not */
   function write(P, F, o, key, taken) {
-    eleven(o, FE); if (F.hd) { const w = hdDrive(F.hd, o), J = F.q.morphTargetInfluences, X = F.q.userData.fx; FE[FM.blink] = w[F.hd.J.blink]; for (let i = 0; i < w.length; i++) J[i] = w[i]; if (X) fxSet(X, J); if (F.mouth) hdMouthSet(F.mouth, F.hd); if (P.skinMo) skMouthSet(P.skinMo, F.hd); if (F.lash) hdLash(F.hd, F.lash); }
+    eleven(o, FE); if (F.hero) { heroSet(F.hero, o); if (K.hero) K.hero.set(P, F.hero, o); }
+    else if (F.hd) { const w = hdDrive(F.hd, o), J = F.q.morphTargetInfluences, X = F.q.userData.fx; FE[FM.blink] = w[F.hd.J.blink]; for (let i = 0; i < w.length; i++) J[i] = w[i]; if (X) fxSet(X, J); if (F.mouth) hdMouthSet(F.mouth, F.hd); if (P.skinMo) skMouthSet(P.skinMo, F.hd); if (F.lash) hdLash(F.hd, F.lash); }
     else F.ms.forEach((q) => { const J = q.morphTargetInfluences, X = q.userData.fx; for (let i = 0; i < 11; i++) J[i] = FE[i];
       if (X) { const h = J[4]; if (q.material && q.material.name === 'lid') J[4] = 4 * FE[0] * (1 - FE[0]); fxSet(X, J); J[4] = h; } });      // (the lashes' half way: lids.mjs lashHook)
-    if (P.skinU) { const U = P.skinU; skinSheet(U); if (F.hi >= 0) skinTurn(U, P.head, F.q.skeleton.boneInverses[F.hi], F.q.bindMatrix, _skM); skinSet(U, o, P.skinC || [0, 0, 0, 0]); }
+    if (P.skinU && !F.hero) { const U = P.skinU; skinSheet(U); if (F.hi >= 0) skinTurn(U, P.head, F.q.skeleton.boneInverses[F.hi], F.q.bindMatrix, _skM); skinSet(U, o, P.skinC || [0, 0, 0, 0]); }
     if (P.faceU && P.faceU.b) P.faceU.b.value = FE[FM.blink]; (P.fv = P.fv || new Float64Array(M)).set(o); F.v = F.v || new Float64Array(11); F.v.set(FE); F.key = key; F.tk = taken; if (API.tap) API.tap(P, F, o, key, taken);      // (what the motion check reads: tools/filmcheck/page.js, kind `face`; `tap`: a measure's own ear, nothing in the game sets it)
   }
   function drive(P, F, q, t, id, at, sure, cue) {
     const H = heldAt(id + P.key, t, q.say), live = t + H.h, cry = P.faceCry || 0, doze = P.faceDoze === true, taken = P.faceTaken || 0, shut = P.faceShut || 0, tears = P.faceTears || 0, S = K.film(); P.faceCry = P.faceTaken = P.faceShut = P.faceTears = 0; P.faceDoze = false; F.as = doze ? 1 : shut; F.cr = Math.max(cry, tears); P.group.updateWorldMatrix(true, true); if (!doze) headBeat(P, headAt(P.self, q, t));
     /* (a big look has its blink on it, from a twentieth of a second into it: nearly always past 33 degrees, more often than not past 20 (Evinger 1994), never where they have just blinked or are about to) */
     if (P.ride && (P.ride.id !== id || t < P.ride.t - 0.06)) P.ride = null;
-    const E = doze ? null : (() => { const y0 = F.yw, G0 = P.eyeG, since = G0 && G0.cue === cue ? t - G0.tc : 0, was = P.eyeAt ? eyesAsk(P, F, P.eyeAt, sure, since) : null, g = eyesAsk(P, F, at, sure, since), e = eyesGo(P, g[0], g[1], t, S.on ? S.seg : 'play', cue, was); P.eyeAt = at ? [at[0], at[1], at[2]] : null; if (e.went && y0 !== undefined) { const turn = Math.abs(Math.atan2(Math.sin(F.yw - y0), Math.cos(F.yw - y0))) / D2R; if (turn > 20 && (turn > 33 || chance(Math.round(t * 10), P.self.seed) < 0.6) && !blinkNear(P.self, q, t, live, 0.9, 0.4)) P.ride = { t: t + 0.05, id }; } return { x: (e.x + 0.018 * Math.sin(live * 0.83 + F.hi)) * 18, y: (e.y + 0.010 * Math.sin(live * 1.27 + F.hi)) * 12 }; })();
+    const E = doze ? null : (() => { const y0 = F.yw, G0 = P.eyeG, seg = S.on ? S.seg : 'play', cut = !G0 || seg !== G0.seg || t < G0.t - 1e-4 || t - G0.t > 0.35, since = cut ? 99 : G0.cue === cue ? t - G0.tc : 0, near = !cut && G0.cue === cue ? G0.near : 9, was = !cut && P.eyeAt ? eyesAsk(P, F, P.eyeAt, sure, since, near) : null, g = eyesAsk(P, F, at, sure, since, near), e = eyesGo(P, g[0], g[1], t, seg, cue, was); e.near = Math.min(e.near, Math.abs(F.yw || 0)); P.eyeAt = at ? [at[0], at[1], at[2]] : null; if (e.went && y0 !== undefined) { const turn = Math.abs(Math.atan2(Math.sin(F.yw - y0), Math.cos(F.yw - y0))) / D2R; if (turn > 20 && (turn > 33 || chance(Math.round(t * 10), P.self.seed) < 0.6) && !blinkNear(P.self, q, t, live, 0.9, 0.4)) P.ride = { t: t + 0.05, id }; } return { x: (e.x + 0.018 * Math.sin(live * 0.83 + F.hi)) * 18, y: (e.y + 0.010 * Math.sin(live * 1.27 + F.hi)) * 12 }; })();
     face(P.self, q, t, { ride: P.ride ? P.ride.t : null, gain: reach(P), life: K.book().life || null, eyes: E || { x: 0, y: 0 }, heard: (l, u) => byEar(l, u + H.h - (H.at.has(l) ? H.at.get(l) : H.h)), live, gap: F.gap, over: cry > 0 && K.cry ? { w: cry, v: K.cry } : null, asleep: doze ? 1 : shut, taken, under: taken > 0 && F.murmur ? murmur(F.murmur, q, t, live, taken) : null }, FO);
     if (P.skinU) { const c = tintAt(q, t, K.book().feel, P.skinC || (P.skinC = [0, 0, 0, 0])); if (P.self.blood !== 1) for (let i = 0; i < 4; i++) c[i] *= P.self.blood; if (tears > 0) { c[2] = Math.max(c[2], 0.8 * tears); c[3] = Math.max(c[3], tears); } }
     let key = null, held = 0; for (const l of q.say) if (t >= l.t && t < l.t + (l.score ? l.score.secs : 2.5) + 0.25 && l.track) key = l.key; for (const l of q.say) if (l.score && l.score.blank && t > l.t - 1.4 && t < l.t + l.score.end + 1.6) held = 1; write(P, F, FO, key, held);
