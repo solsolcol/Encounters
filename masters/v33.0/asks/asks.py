@@ -245,6 +245,7 @@ A = {
  239: [('The machines for the older chapters chosen by measure, and rented when the work is ready for them', 'doing', '')],
  240: [('The bar written into the plan and its checks', 'doing', ''), ('Every change to an older chapter proved clearly better, phone and desktop, nothing broken', 'open', '')],
  241: [('The list of everything in each older chapter, made before it is touched and checked on every build', 'doing', '')],
+ 242: [('Add, improve, refine, upgrade; never delete or remove', 'rule', '')],
 }
 LEFT = [("Zavier’s backpack worn properly, its straps over his shoulders", "being made now: real padded straps that lie on his cardigan and move with him; live the moment it is right", 'now'),
         ("A camera that moves for a reason", "live: the opening, endings A and D. Next out: the knock, then the mirror, endings B and C", 'open'),
