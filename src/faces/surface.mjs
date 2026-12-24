@@ -88,7 +88,7 @@ export function skinSet(U, o, c) {
 /* THE LIGHT IN A MOUTH. The lips stand open by 2a millimetres, 44 wide; a point d behind them sees through that slit the share a / sqrt(a a + d d) of what stands before the face, up and down, and 22 / sqrt(22 22 + d d) across (a slit's own
    form factor, taken as a product). The front teeth stand 2 mm behind
    the lips, and depth is counted from THEM: the piece's own front is the pocket's rim, 6 mm before them (counted from there the whole mouth went black). The lips go back round the teeth
-   and close toward their corners: both by the square of how far aside. Wide open the front teeth keep four fifths, a dog tooth two thirds, the lower ones under half, the last ones an eighth; parted a little, the front ones two thirds and a dog tooth a quarter. (The 0.07: what the pocket's own pink walls hand on, or an open mouth is a black hole.) Lamp, sky and shine alike */
+   and close toward their corners: both by the square of how far aside. Wide open the front teeth keep four fifths, a dog tooth two thirds, the lower ones under half, the last ones an eighth; parted a little, the front ones two thirds and a dog tooth a quarter. (The 0.20: what the pocket's own pink walls hand on, or an open mouth is a black hole: 0.07 at first, and her open mouths were black behind the teeth.) Lamp, sky and shine alike */
 export function skMouthU(THREE, mesh, S) {
   const p = mesh.geometry.attributes.position, c = mesh.geometry.attributes.color, n = p.count, mm = S.mm[0] * Math.hypot(S.at[0], S.at[1]), tooth = (i) => !c || c.getY(i) > 0.3; let z = -1e9, x = 0, k = 0;      // (the teeth are the pale points of the piece)
   for (let i = 0; i < n; i++) if (tooth(i)) z = Math.max(z, p.getZ(i)); for (let i = 0; i < n; i++) if (tooth(i) && p.getZ(i) > z - 5 / mm) { x += p.getX(i); k++; }
@@ -97,7 +97,7 @@ export function skMouthU(THREE, mesh, S) {
 export function skMouthHook(sh, U) {
   const put = (s, a, b) => { if (!s.includes(a)) throw new Error('skMouthHook: no ' + a); return s.replace(a, b); }; sh.uniforms.uMoP = U;
   sh.vertexShader = put(put(sh.vertexShader, '#include <common>', '#include <common>\nuniform vec4 uMoP; varying float vMoV;'), '#include <begin_vertex>', `#include <begin_vertex>
-{ float x = (position.x - uMoP.x) * uMoP.z, d = 2.0 + max((uMoP.y - position.z) * uMoP.z - 0.016 * x * x, 0.0), a = uMoP.w * max(1.0 - x * x / 1130.0, 0.15); vMoV = 0.07 + 0.78 * a / sqrt(a * a + d * d) * 22.0 / sqrt(484.0 + d * d); }`);
+{ float x = (position.x - uMoP.x) * uMoP.z, d = 2.0 + max((uMoP.y - position.z) * uMoP.z - 0.016 * x * x, 0.0), a = uMoP.w * max(1.0 - x * x / 1130.0, 0.15); vMoV = 0.20 + 0.65 * a / sqrt(a * a + d * d) * 22.0 / sqrt(484.0 + d * d); }`);
   sh.fragmentShader = put(put(put(sh.fragmentShader, '#include <common>', '#include <common>\nvarying float vMoV;'), '#include <emissivemap_fragment>', 'diffuseColor.rgb *= vMoV;\n#include <emissivemap_fragment>'), '#include <aomap_fragment>', '#include <aomap_fragment>\nreflectedLight.directSpecular *= vMoV; reflectedLight.indirectSpecular *= vMoV;');
 }
 export function skMouthSet(U, H) { let g = 0; for (let j = 1; j < 4; j++) { g += H.gap0[j]; for (let i = 0; i < H.n; i++) if (H.w[i]) g += H.w[i] * H.gap[i * 5 + j]; } U.value.w = 1 + Math.max(0, g / 6); }      // (half the mean of the three middle places' own openings)
