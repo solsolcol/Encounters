@@ -23,3 +23,8 @@ if node tools/mergetakes.mjs list assets/p55zav.glb | grep -q '"Walking ('; then
   node tools/takeblend.mjs assets/p55zav.glb assets/p55zav.glb "Walking=Walking-:fingers" "Walking=Walking+Idle_3@0:hand"
 fi
 node tools/takeblend.mjs assets/p55zav.glb assets/p55zav.glb "Idle_3=Idle_3-:fingers"
+# HIS SHOULDERS (R237, 24 Dec 2026: "Zavier's default shoulders posture seems too squeezed together and slumped downwards, this is both for his sitting and standing poses"). Read in his own chest's frame, centimetres from the neck's joint: he was modelled
+# with both 7 below it, 17 out, a little behind; the library's takes, made on other bodies, held them 3 to 5 cm forward as he stands, 10 and 12 below as he walks, and 7 to 8 forward, the right one 5 cm too near, as he sits, his chest bent 20 degrees
+# forward and 13 aside. Open and level now in every take he is seen in, his elbows and hands where they were; picked from five carriages side by side (one more and he was a man in armour). Step_Back, Catching_Breath and Tremble are starts of fear: as they were.
+# Upper arm 24.1 cm as the game draws him. His hands' places in the taxi's seat go with this chest (b_world.js CAB.zavArms): change one, search the other again
+node tools/shoulders.mjs assets/p55zav.glb assets/p55zav.glb --cm 24.1 "Idle_3=17.6,-4.3,-2.6" "Walk_Even=17.6,-4.5,-2.0" "Walk_Hurry=17.6,-4.5,-2.0" "Listening_Gesture=17.6,-4.5,-2.0" "Long_Breathe_and_Look_Around=17.6,-4.3,-2.4" "Chair_Sit_Idle_M=17.2,-5.0,-1.2;chest=4,1@9.45-10.55"

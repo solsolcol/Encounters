@@ -4108,7 +4108,7 @@
          read the hem of his cardigan on his lap as his leg, and raised both his elbows by its very limit, 16 cm: his upper arms stood 60 degrees up from hanging, the elbows 11 and 13 cm out from his shoulders, the cardigan's
          hem floating in the hoop between. Now his arms have places of their own, as the driver's have: each wrist over its own thigh, the left further to the knee than the right, no two alike; each elbow by his side (5 and 3 cm
          out). Found in the lab on the film's own frames at 27.5 and 38.6 s: his palms on his jeans (0 to 5 mm clear), his sleeves pressed 1.2 to 1.5 cm into them as a sleeve lies, both clear of his own sides */
-      zavArms: { Left: { at: [-0.015, 0.272, -0.115], pole: [0.40, 0.8, -0.75] }, Right: { at: [0.040, 0.237, -0.108], pole: [-0.50, 0.8, -0.75] } },
+      zavArms: { Left: { at: [-0.015, 0.150, -0.142], pole: [0.90, 0.6, -0.75] }, Right: { at: [0.015, 0.130, -0.140], pole: [-0.90, 0.6, -0.75] } },      // (R237: found again for his open shoulders and his straight back, tools/shoulders.mjs: higher and further from his knees, his hands lie on the middle of his thighs, both elbows bent 35 to 48 degrees, by his sides)
       drvFit: { legs: { Left: { ank: [0.0894, 0.1771, 0.4976], pole: [0.1785, 0.986, 0.1713], footQ: [0.88086, 0.18022, 0.07788, 0.43075] }, Right: { ank: [-0.0606, 0.1768, 0.4975], pole: [-0.2534, 0.9813, 0.1691], footQ: [-0.83315, 0.27829, 0.07671, -0.47174] } },
                 arms: { Left: { at: [0.0372, 0.0125, -0.1856], pole: [0.2691, 0.5122, -0.1506] }, Right: { at: [-0.1099, 0.0341, -0.1746], pole: [-0.2259, 0.5112, -0.1508] } } },
       g: { amb: 2.0, side: 1.15, lamp: 0.28, dash: 1.0, meter: 0.45, phone: 0.72 } };
