@@ -223,7 +223,7 @@ LONG = ['fixture', 'hud', 'walk', 'leak', 'resume', 'final', 'restart', 'inv', '
 # RED THERE, GREEN ON THE CARD, the same day: they read a moment after a fixed wait, and a machine that draws in software is not there yet. They stay on the rented machine (REAL_GPU=1); asked by name they run here all the same
 CARD = {'fixture': 'an hour and more there, 14 minutes on the card; its shove and its hidden tab are read by the clock', 'step': 'the decision has not opened again 4 s after the key', 'cine': "a scene's fade and the prologue's black are read a drawn frame too soon", 'leak': 'pieces are counted after a fixed wait: green there on 195, red on 197, green on the card', 'hud motion': 'three cases of 192 had not come to rest in time; its other seven checks are green there'}
 # WHAT LOOKS AT NO PICTURE (nodraw.mjs): each run both ways on one build, its answers compared line by line. What it cannot hear is a shader that does not compile: a build's own suite draws every chapter, and hears that
-UNDRAWN = set()
+UNDRAWN = {'census', 'final', 'inv', 'menu', 'motion', 'pile', 'restart', 'resume', 'sanity', 'state', 'step', 'tick', 'title'}      # (compared 24 Dec 2026 on build 200. NOT the same undrawn, so drawn always: ghost, hosted, perf, sound, cine, leak)
 def harness(names, o):
     t = (R / 'runtests.mjs').read_text(encoding='utf-8'); L = re.findall(r"name: '(\w+)',\s*file: '([\w.]+)'.*?group: '(\w+)'", t)
     if len(L) < 20: sys.exit('runtests.mjs is not written as it was: its list cannot be read')
@@ -256,7 +256,7 @@ if __name__ == '__main__':
         r = sh('flock', '/tmp/enc-git.lock', 'env', 'ENC_COAUTHOR=Claude Opus 5.6', 'timeout', '100', 'sh', 'tools/gitsave.sh', 'farm: taken back: ' + ', '.join(rest)[:100], 'tools/farm/dropped.txt'); say((r.stdout or r.stderr).strip().split('\n')[-1][:160])
     elif do == 'whose': print(json.dumps(whose(rest)))
     elif do == 'list': print(json.dumps([dict(name=n, run=r, mins=int(m)) for n, r, m in harness(rest, dict(o, quiet=1))], ensure_ascii=False))      # (plan.mjs reads it on GitHub's machine: one list, here)
-    elif do == 'check': id_ = ask([('motion check', 'QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs', None), ('faces on the lines', 'node tools/face/lates.mjs', None), ('every chapter', 'node runtests.mjs chapter && node tools/namescan.mjs | tail -n 3', None), ('text', 'node runtests.mjs text', None)], o); sys.exit(0 if o.get('no-wait') else wait(id_))
+    elif do == 'check': id_ = ask([('motion check', 'QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs', None), ('faces on the lines', 'node tools/face/lates.mjs', None), ('every chapter', 'node runtests.mjs chapter && node tools/namescan.mjs | tail -n 3 && node tools/askscan.mjs | tail -n 3', None), ('text', 'node runtests.mjs text', None)], o); sys.exit(0 if o.get('no-wait') else wait(id_))
     elif do == 'harness':
         J = harness(rest, o); J = reach(J, o['patch']) if o.get('patch') and (not rest or 'all' in rest or any(x.startswith('@') for x in rest)) else J; n = re.search(r'BUILD = "(\d+)"', git('show', commit_of(o) + ':build.py'))[1] if o.get('suite') else ''; id_ = ask([(f'{n} · {a}' if n else a, r, m) for a, r, m in J], o); sys.exit(0 if o.get('no-wait') else wait(id_))
     elif do == 'wait': sys.exit(wait(rest[0]))
