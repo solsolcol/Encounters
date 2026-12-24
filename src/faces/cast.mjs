@@ -106,6 +106,11 @@ export function castOf(THREE, K) {
   let WCLK = 0; const HELD = { id: null, t: 0, w: 0, h: 0, at: new Map() };
   const clock = (wdt) => { WCLK += Math.max(0, Math.min(0.5, wdt || 0)); };
   function heldAt(id, t, say) { const H = HELD, d = t - H.t; if (H.id !== id || d < -1e-4 || d > 0.6) { H.id = id; H.h = 0; H.at.clear(); } else H.h += Math.max(0, WCLK - H.w - Math.max(0, d)); H.t = t; H.w = WCLK; for (const l of say) if (t >= l.t && !H.at.has(l)) H.at.set(l, H.h); return H; }
+  /* THE LIPS KEEP TIME WITH THE SOUND ITSELF (R187, 24 Dec 2026: "And the lips dont match and sync the voices"). A film's clock and a voice's are two clocks: the sound begins on the frame after its cue, a device lets it out a tenth of a second
+     and more after it is told to (a phone's own buffers), and a slow stretch of pictures leaves the voice ahead. So where the engine can say how far into THIS voice the ear is now (main.js voiceAt), the lips go by that: taken whole as the line
+     begins, then followed smoothly, so no lip ever jumps; with the sound off, or in a film stepped by a measure, by the film's clock as before */
+  const EAR = new WeakMap();
+  function byEar(l, u) { const a = K.voiceAt && l.key ? K.voiceAt(l.key) : null, e = EAR.get(l); if (a === null || a === undefined) return u + (e ? e.d : 0); const d = a - u; if (!e || Math.abs(d - e.d) > 0.3) { EAR.set(l, { d, w: WCLK }); return a; } e.d += (d - e.d) * Math.min(1, Math.max(0, WCLK - e.w) * 4); e.w = WCLK; return u + e.d; }
   /* a small turn of the head over whatever the pose and the look have made of it, in the face's own axes; given back with the look before the next pose (the chapter's lookBack) */
   function headBeat(P, h) {
     if (!P.head || !P.headRest || Math.abs(h[0]) + Math.abs(h[1]) + Math.abs(h[2]) < 0.02) return; if (!P.lkSave || !P.lkSave.on) K.lookSave(P);
@@ -132,8 +137,8 @@ export function castOf(THREE, K) {
   function drive(P, F, q, t, id, at, sure) {
     const H = heldAt(id + P.key, t, q.say), live = t + H.h, cry = P.faceCry || 0, doze = P.faceDoze === true, taken = P.faceTaken || 0, shut = P.faceShut || 0, tears = P.faceTears || 0, S = K.film(); P.faceCry = P.faceTaken = P.faceShut = P.faceTears = 0; P.faceDoze = false; P.group.updateWorldMatrix(true, true); if (!doze) headBeat(P, headAt(P.self, q, t));
     const E = doze ? null : (() => { const g = eyesAsk(P, F, at, sure), e = eyesGo(P, g[0], g[1], t, S.on ? S.seg : 'play'); return { x: (e.x + 0.018 * Math.sin(live * 0.83 + F.hi)) * 18, y: (e.y + 0.010 * Math.sin(live * 1.27 + F.hi)) * 12 }; })();
-    face(P.self, q, t, { gain: reach(P), life: K.book().life || null, eyes: E || { x: 0, y: 0 }, heard: (l, u) => u + H.h - (H.at.has(l) ? H.at.get(l) : H.h), live, gap: F.gap, over: cry > 0 && K.cry ? { w: cry, v: K.cry } : null, asleep: doze ? 1 : shut, taken, under: taken > 0 && F.murmur ? murmur(F.murmur, q, t, live, taken) : null }, FO);
-    if (P.skinU) { const c = tintAt(q, t, K.book().feel, P.skinC || (P.skinC = [0, 0, 0, 0])); if (tears > 0) { c[2] = Math.max(c[2], 0.8 * tears); c[3] = Math.max(c[3], tears); } }
+    face(P.self, q, t, { gain: reach(P), life: K.book().life || null, eyes: E || { x: 0, y: 0 }, heard: (l, u) => byEar(l, u + H.h - (H.at.has(l) ? H.at.get(l) : H.h)), live, gap: F.gap, over: cry > 0 && K.cry ? { w: cry, v: K.cry } : null, asleep: doze ? 1 : shut, taken, under: taken > 0 && F.murmur ? murmur(F.murmur, q, t, live, taken) : null }, FO);
+    if (P.skinU) { const c = tintAt(q, t, K.book().feel, P.skinC || (P.skinC = [0, 0, 0, 0])); if (P.self.blood !== 1) for (let i = 0; i < 4; i++) c[i] *= P.self.blood; if (tears > 0) { c[2] = Math.max(c[2], 0.8 * tears); c[3] = Math.max(c[3], tears); } }
     let key = null, held = 0; for (const l of q.say) if (t >= l.t && t < l.t + (l.score ? l.score.secs : 2.5) + 0.25 && l.track) key = l.key; for (const l of q.say) if (l.score && l.score.blank && t > l.t - 1.4 && t < l.t + l.score.end + 1.6) held = 1; write(P, F, FO, key, held);
   }
   /* a murmur that goes round for as long as they are held, giving way to whatever is said through them */

@@ -14413,7 +14413,10 @@ const CHCTX = {
      blinks and the listening are worked out from the script and the clock. `load(key)` fetches a chapter's lines (assets/faces-<chapter>.json,
      an asset key like any other, so the curtain waits for it), asked for three times before it is given up; a chapter that never
      asks fetches nothing and runs nothing of it */
-  faces: { ...FACES, load: (key) => { const go = (n) => assetBytes(key).then(b => FACES.book(JSON.parse(new TextDecoder().decode(b)))).catch(e => { if (n < 3) return new Promise(r => setTimeout(r, 900 * n)).then(() => go(n + 1)); console.error('[faces] ' + key + ': ' + ((e && e.message) || e)); throw e; }); return go(1); } },
+  faces: { ...FACES,
+    /* (R187, 24 Dec 2026) how far into this voice the EAR is now, in seconds: the sound's own clock since it began, less what the device takes to let it out; null where it is not sounding (over, never begun, the sound off) */
+    cast: (T, K) => FACES.cast(T, { voiceAt: (name) => { if (!actx || muted) return null; for (let i = voiceLog.length - 1; i >= 0 && i > voiceLog.length - 9; i--) { const r = voiceLog[i]; if (r.name === name) return r.t1 === null ? actx.currentTime - r.t0 - Math.max(0, Math.min(0.35, +(actx.outputLatency || actx.baseLatency || 0))) : null; } return null; }, ...K }),
+    load: (key) => { const go = (n) => assetBytes(key).then(b => FACES.book(JSON.parse(new TextDecoder().decode(b)))).catch(e => { if (n < 3) return new Promise(r => setTimeout(r, 900 * n)).then(() => go(n + 1)); console.error('[faces] ' + key + ': ' + ((e && e.message) || e)); throw e; }); return go(1); } },
   cnv, makeSoftDot, makeGround, makeGrass, makeConcrete, makeLacquer, makeHellNote,
   getState: () => state,           // `state` is declared below; read at call time
   startDecision,                   // a hoisted declaration, so naming it here is safe
