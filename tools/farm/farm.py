@@ -5,7 +5,7 @@ NO GRAPHICS CARD there: pictures are drawn in software, as here. What needs the 
   python3 -I tools/farm/farm.py ask "<name>" "<command>" [ "<name>" "<command>" ... ] [options]     each command on a machine of its own, in the project's folder, the build in dist/ (ENC_DIST), the browser ready
   python3 -I tools/farm/farm.py check --patch <file.diff>     a piece that is not in the tree yet: the finale's motion check, the faces on their lines, every chapter's data and names, four machines, about two minutes (a patch of parts is put together there)
   python3 -I tools/farm/farm.py harness [all | @release | <names>] [options]                          the harnesses of runtests.mjs, one a machine
-  python3 -I tools/farm/farm.py film <chapter> [<film>[=<from>-<to>] ...] [--patch <diff> | --build N] [--pages phone,desk] [--out <folder>]      its films filmed WITHOUT A CARD, cut in pieces over many machines, joined at home, with their sheets (tools/farm/film.py)
+  python3 -I tools/farm/farm.py film <chapter> [<film>[=<from>-<to>] ...] [--patch <diff>] [--build N] [--vs <build>] [--pages phone,desk]      STILLS OF ITS FILMS WITHOUT A CARD: full size, every three seconds, phone and desktop; with a patch before and after, and the pairs for a blind judge (tools/farm/film.py); its answer is opened by: ... judged <folder> 1X 2Y 3=
   python3 -I tools/farm/farm.py builds [--watch]      every new build number runs its harnesses there by itself: what is red now and was green for the build before it, a line each, and the table in docs/FARM.md. --watch: goes on looking for 28 minutes (under Monitor)
   python3 -I tools/farm/farm.py busy                  how many machines are at work now, whose, and how many jobs wait
   python3 -I tools/farm/farm.py drop <ask> [...]      AN ASK NO LONGER WANTED, TAKEN BACK CLEANLY: its jobs still waiting on GitHub end by themselves, well, seconds after their turn comes (never cancel a run: that can send Chad a mail)
@@ -46,7 +46,7 @@ def say(*a): print(*a, flush=True)
 def opts(A):
     o, rest, i = {'mins': 40, 'by': ''}, [], 0
     while i < len(A):
-        if A[i] in ('--light', '--no-wait', '--watch', '--suite', '--drawn'): o[A[i][2:]] = True
+        if A[i] in ('--light', '--no-wait', '--watch', '--suite', '--drawn', '--moving'): o[A[i][2:]] = True
         elif A[i].startswith('--'): o[A[i][2:]] = A[i + 1]; i += 1
         else: rest.append(A[i])
         i += 1
@@ -263,9 +263,9 @@ if __name__ == '__main__':
     elif do == 'check': id_ = ask([('motion check', 'QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs', None), ('faces on the lines', 'node tools/face/lates.mjs', None), ('every chapter', 'node runtests.mjs chapter && node tools/namescan.mjs | tail -n 3 && node tools/askscan.mjs | tail -n 3', None), ('text', 'node runtests.mjs text', None)], o); sys.exit(0 if o.get('no-wait') else wait(id_))
     elif do == 'harness':
         J = harness(rest, o); J = reach(J, o['patch']) if o.get('patch') and (not rest or 'all' in rest or any(x.startswith('@') for x in rest)) else J; n = re.search(r'BUILD = "(\d+)"', git('show', commit_of(o) + ':build.py'))[1] if o.get('suite') else ''; id_ = ask([(f'{n} · {a}' if n else a, r, m) for a, r, m in J], o); sys.exit(0 if o.get('no-wait') else wait(id_))
-    elif do == 'film':
+    elif do in ('film', 'judged'):
         import importlib.util as iu
-        sp = iu.spec_from_file_location('film', R / 'tools/farm/film.py'); F = iu.module_from_spec(sp); sp.loader.exec_module(F); sys.exit(F.main(rest, o, dict(ask=ask, wait=wait, files=files, say=say, HOME=HOME, R=R)))
+        sp = iu.spec_from_file_location('film', R / 'tools/farm/film.py'); F = iu.module_from_spec(sp); sp.loader.exec_module(F); sys.exit(F.main(rest, o, dict(ask=ask, wait=wait, files=files, say=say, commit_of=commit_of, HOME=HOME, R=R)) if do == 'film' else F.judged(rest))
     elif do == 'wait': sys.exit(wait(rest[0]))
     elif do == 'words':
         a, run = run_of(rest[0]); [say(f'== {j["name"]}: {words_of(rest[0], j)["verdict"]}\n' + (HOME / rest[0] / (re.sub(r"[^\w.-]", "_", j["name"]) + ".txt")).read_text()) for j in jobs_of(run) if j['status'] == 'completed' and (len(rest) < 2 or j['name'] == rest[1])]
