@@ -1,0 +1,38 @@
+{
+ "id": "24230729-DESKA5",
+ "by": "DESK-A5",
+ "commit": "5be63803061a12b3939acc50cc979bc2be7b1b01",
+ "jobs": [
+  {
+   "name": "motion desk",
+   "run": "QUICK=1 PAGES=6 node tools/filmcheck/filmcheck.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "motion phone",
+   "run": "FRAME=phone QUICK=1 PAGES=6 node tools/filmcheck/filmcheck.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "faces on the lines",
+   "run": "node tools/face/lates.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "every chapter",
+   "run": "node chaptertest.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "names",
+   "run": "node tools/namescan.mjs",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "24230729-DESKA5.patch"
+}
