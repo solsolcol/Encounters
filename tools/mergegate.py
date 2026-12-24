@@ -21,7 +21,7 @@ def hosted(s):                                                              # (t
     i = s.find('E2_ONLY = {'); return set(re.findall(r"'([a-z0-9]+)'", s[i:s.index('}', i)])) if i >= 0 else set()
 cmp('hosted-only assets (build.py)', hosted(b0), hosted(b1))
 m0, m1 = old('src/main.js'), new('src/main.js'); sec = lambda s, a: (lambda i: s[i:s.index('\n};', i)] if i >= 0 else '')(s.find(a))
-cmp('sounds (STING_SAMPLE)', rx(r"^\s*'?([A-Za-z0-9_]+)'?\s*:\s*\[", sec(m0, 'const STING_SAMPLE = {')), rx(r"^\s*'?([A-Za-z0-9_]+)'?\s*:\s*\[", sec(m1, 'const STING_SAMPLE = {')))
+SND = r"(?:^|[{,])\s*'?([A-Za-z0-9_]+)'?\s*:\s*\["; cmp('sounds (STING_SAMPLE)', rx(SND, sec(m0, 'const STING_SAMPLE = {')), rx(SND, sec(m1, 'const STING_SAMPLE = {')))      # (many stand on one line)
 cmp('engine functions (main.js)', rx(r'^(?:async )?function ([A-Za-z0-9_$]+)\(', m0), rx(r'^(?:async )?function ([A-Za-z0-9_$]+)\(', m1)); cmp('engine constants (main.js)', rx(r'^(?:const|let|var) ([A-Za-z0-9_$]+) =', m0), rx(r'^(?:const|let|var) ([A-Za-z0-9_$]+) =', m1))
 cmp('words (strings.js)', rx(r"^\s*'([A-Za-z0-9_.]+)':", old('src/strings.js')), rx(r"^\s*'([A-Za-z0-9_.]+)':", new('src/strings.js'))); cmp('voice lines (voicelines.js)', rx(r"\bid:\s*[\"']([A-Za-z0-9_]+)[\"']", old('src/voicelines.js')), rx(r"\bid:\s*[\"']([A-Za-z0-9_]+)[\"']", new('src/voicelines.js')))
 cmp("page's elements (shell.html)", rx(r'\bid="([^"]+)"', old('shell.html')), rx(r'\bid="([^"]+)"', new('shell.html'))); cmp("HUD's rows (hudlayout.json)", rx(r'"(?:id|sel)":\s*"([^"]+)"', old('src/hudlayout.json')), rx(r'"(?:id|sel)":\s*"([^"]+)"', new('src/hudlayout.json')))

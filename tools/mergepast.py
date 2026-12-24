@@ -11,7 +11,7 @@ def sec(s, a):
 def lists(blob_path):                                                       # (one version of one file: what it holds)
     sha, p = blob_path; s = g('cat-file', 'blob', sha); o = {}
     if p == 'build.py': o['asset'] = rx(r"^    '([a-z0-9]+)':\s+\('assets/", s)
-    elif p == 'src/main.js': o['sound'] = rx(r"^\s*'?([A-Za-z0-9_]+)'?\s*:\s*\[", sec(s, 'const STING_SAMPLE = {')); o['engine function'] = rx(r'^(?:async )?function ([A-Za-z0-9_$]+)\(', s); o['engine constant'] = rx(r'^(?:const|let|var) ([A-Za-z0-9_$]+) =', s)
+    elif p == 'src/main.js': o['sound'] = rx(r"(?:^|[{,])\s*'?([A-Za-z0-9_]+)'?\s*:\s*\[", sec(s, 'const STING_SAMPLE = {')); o['engine function'] = rx(r'^(?:async )?function ([A-Za-z0-9_$]+)\(', s); o['engine constant'] = rx(r'^(?:const|let|var) ([A-Za-z0-9_$]+) =', s)
     elif p == 'src/strings.js': o['word'] = rx(r"^\s*'([A-Za-z0-9_.]+)':", s)
     elif p == 'src/voicelines.js': o['voice line'] = rx(r"\bid:\s*[\"']([A-Za-z0-9_]+)[\"']", s)
     elif p == 'shell.html': o['page element'] = rx(r'\bid="([^"]+)"', s)
@@ -47,6 +47,7 @@ def patches(folder):
     for f in set(src):
         if os.path.getsize(f) < 6e6 and re.search(r'\.(m?js|py|sh|json|html|md|css)$', f):
             for l in open(f, encoding='utf-8', errors='replace'): have.add(norm(l))
+    words = {h: set(re.findall(r'[A-Za-z_][A-Za-z0-9_]{3,}', h)) for h in have if len(h) > 24} if '--show' in A else {}
     for P in sorted(glob.glob(folder + '/*/*.diff') + glob.glob(folder + '/*/*.patch'), key=os.path.getmtime):
         add = []; cur = ''
         for l in open(P, encoding='utf-8', errors='replace'):
@@ -56,8 +57,9 @@ def patches(folder):
                 if len(t) > 24: add.append((cur, t))
         if not add: continue
         lost = [(f, t) for f, t in add if t not in have]; print(f'{os.path.relpath(P, folder):44s} {len(add):5d} lines added, {len(add) - len(lost):5d} still there word for word, {len(lost):5d} not')
-        if '--show' in A and lost:
-            for f, t in lost[:int(A[A.index('--show') + 1])]: print('      ' + os.path.basename(f) + ' | ' + t[:200])
+        if '--show' in A and lost:                                             # (what stands in its place now: the nearest line, by the words they share)
+            for f, t in lost[:int(A[A.index('--show') + 1])]:
+                w = set(re.findall(r'[A-Za-z_][A-Za-z0-9_]{3,}', t)); best = max(((len(w & v) / max(1, len(w)), h) for h, v in words.items() if w & v), default=(0, '')); print(f"   {'CHANGED' if best[0] >= 0.75 else 'GONE?  '} {best[0]:.2f} {os.path.basename(f)} | {t[:170]}\n             now: {best[1][:170]}")
 if __name__ == '__main__':
     if '--patches' in A: patches(A[A.index('--patches') + 1])
     else: main()
