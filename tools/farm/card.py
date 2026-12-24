@@ -4,7 +4,8 @@
                                    the short asks first, never while a release is being built. One of these a machine: bash -c '. /root/env.sh; setsid nohup python3 -I /root/farm/card.py feed > /root/farm/feed.err 2>&1 &'
    card.py take <push> <ask> [n ...]   an ask that lies in tools/farm/ask/ (GitHub's) at that push, or some of its jobs, taken here
    card.py job <ask> <n>           one job, called by a lane: the ask's own copy of the project (made by the first of its jobs to come), the command, its verdict
-   card.py show <ask> [name]       what has ended, a line a job, waiting up to 75 seconds for something new; with a name, that job's whole words
+   card.py again <ask> <n ...>     those of its jobs once more
+   card.py show <ask> [name]       what has ended, a line a job, waiting up to 40 seconds for something new (a call to this machine may not last a minute); with a name, that job's whole words
    card.py busy                    how many of these jobs run, wait and have ended
 AN ASK'S COPY IS ITS OWN: only what nobody writes is shared by hard links (the assets, the packages, git's objects). Everything else is copied: the motion check writes its pass into the tree, an assembled chapter is written over the old one, and a linked file written in place is changed in every copy at once."""
 import sys, os, json, re, subprocess, time, pathlib, fcntl, shutil, signal, threading
@@ -53,12 +54,16 @@ def job(id_, n):
     if no.exists(): V = {'verdict': 'NOT RUN: ' + no.read_text(), 'secs': 0}; (o / 'words.txt').write_text(no.read_text())
     else:
         env = dict(os.environ, FARM_OUT=str(o), ENC_DIST=str(w / 'dist'), NODRAW='--import=' + str(w / 'tools/farm/nodraw.mjs'), FARM_NAME=j['name'])
-        with open(o / 'words.txt', 'wb') as q:
+        for go in (1, 2):
+          with open(o / 'words.txt', 'wb') as q:
             p = subprocess.Popen(['nice', '-n', '5', 'bash', '-c', j['run']], cwd=w, env=env, stdout=q, stderr=subprocess.STDOUT, start_new_session=True)
             try: x = p.wait(timeout=int(j.get('mins') or 40) * 60); V['verdict'] = 'ok' if x == 0 else f'RED: exit {x}'
             except subprocess.TimeoutExpired: V['verdict'] = f'LATE: stopped after {j.get("mins")} minutes'
             try: os.killpg(p.pid, signal.SIGKILL)      # (whatever it left behind: a browser with no father)
             except ProcessLookupError: pass
+          # (a browser taken away from outside, as when somebody stops every browser on the machine, is no answer: once more)
+          if V['verdict'] == 'ok' or go == 2 or not re.search(rb'browser has been closed|browserType\.launch|Target closed|Browser closed', (o / 'words.txt').read_bytes()): break
+          V['again'] = 1; print('once more:', j['name'])
         V['secs'] = round(time.time() - t1)
     L = [l for l in (o / 'words.txt').read_text(errors='replace').split('\n') if l.strip()]; V.update(name=j['name'], all=round(time.time() - t0), last='\n'.join(L[-12:])[-1500:]); (o / 'verdict.json').write_text(json.dumps(V)); print(V['verdict'], V['secs'], j['name'])
     with Lock(F / 'w' / (id_ + '.lock')):
@@ -120,7 +125,7 @@ def show(id_, name=None):
     a = json.loads((F / 'asks' / id_ / 'ask.json').read_text()); T = a.get('take') or range(1, len(a['jobs']) + 1); O = F / 'out' / id_; seen = lambda: {i: json.loads((O / f'{i:02d}' / 'verdict.json').read_text()) for i in T if (O / f'{i:02d}' / 'verdict.json').exists()}
     if name: i = next(i for i in T if a['jobs'][i - 1]['name'] == name); print((O / f'{i:02d}' / 'words.txt').read_text(errors='replace')); return
     was, t = len(seen()), time.time()
-    while len(seen()) < len(T) and time.time() - t < 75 and (len(seen()) == was or time.time() - t < 20): time.sleep(1)
+    while len(seen()) < len(T) and time.time() - t < 40 and (len(seen()) == was or time.time() - t < 20): time.sleep(1)
     D = seen()
     for i, V in D.items(): L = [l for l in V['last'].split('\n') if l.strip()]; print(f'{"ok " if V["verdict"] == "ok" else V["verdict"] + " ·"} {V["secs"]} s ({V["all"]} in all) {V["name"]} · {(L[-1] if L else "")[:200]}')
     print(f'{sum(V["verdict"] == "ok" for V in D.values())} ok, {sum(V["verdict"] != "ok" for V in D.values())} not, {len(T) - len(D)} still at work or waiting; its files: {O}/<nn>/')
@@ -134,6 +139,8 @@ if __name__ == '__main__':
     elif A[0] == 'feed': feed()
     elif A[0] == 'take':
         fetch(A[1], 'tools/farm/ask', [A[2]]); queue(A[2], [int(x) for x in A[3:]] or None)
+    elif A[0] == 'again':
+        for n in A[2:]: (F / 'out' / A[1] / f'{int(n):02d}' / 'verdict.json').unlink(missing_ok=True); (JOBS / f'1_{A[1]}_{int(n):02d}').write_text('')
     elif A[0] == 'show': show(*A[1:3])
     elif A[0] == 'busy': busy()
     else: print(__doc__); sys.exit(2)

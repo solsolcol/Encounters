@@ -17,6 +17,7 @@ NO GRAPHICS CARD there: pictures are drawn in software, as here. What needs the 
             --mins 40                     the hard limit of each command          --light   no build, no assets, no browser (a check that reads the source alone)
             --want "assets browser"       what is laid out before the command (build: the assets and the build; the default is "build browser")
             --suite                       (harness) told as a build's own suite, so that `builds` reads it into the table
+            --on card2 | github           where: the second rented machine (with the card, ten lanes: tools/farm/card.py), or GitHub's. Unsaid: GitHub's, and by itself the rented one when more than 25 jobs wait there. ITS WORDS ARE READ THERE, the ask says how; exit 3: asked, not answered here
             --by H-X  --no-wait
 NEVER STOP A RUN on GitHub, one's own or another's (no .../cancel): a stopped run may send Chad a mail as a red one does. An ask no longer wanted is left to end; stopping this program here is harmless.
 TWENTY MACHINES ARE LENT TO ALL OF US TOGETHER: a piece is checked by `check` and the harnesses it can break; every harness runs by itself on every build. With --patch, `harness all` leaves out what the patch cannot reach, and says so.
@@ -24,7 +25,7 @@ Run it in the background: it pushes the ask at once and says one line a job as i
 All of it is public, as the repository is: nothing private in a command, a patch or what a check prints. Only a push of this branch starts it, and no run ever ends red (a red run would send Chad a mail): the verdict is in the words."""
 import sys, os, json, re, subprocess, time, pathlib, io, zipfile
 R = pathlib.Path(__file__).resolve().parents[2]; ASK = R / 'tools/farm/ask'; REPO = 'repos/solsolcol/encounters'
-HOME = pathlib.Path(os.environ.get('FARMDIR') or '/tmp/enc-farm'); T0 = time.time()
+HOME = pathlib.Path(os.environ.get('FARMDIR') or '/tmp/enc-farm'); T0 = time.time(); CARD2 = pathlib.Path('/tmp/enc-farm/card2.json')      # ({"session": "<its id>"}, laid there while the second machine is on and taken away before it is stopped; never in the repository)
 def sh(*a, **k): return subprocess.run(a, capture_output=True, text=True, cwd=R, **k)
 def git(*a):
     r = sh('git', *a)
@@ -48,6 +49,22 @@ def opts(A):
         i += 1
     return o, rest
 
+def queued():
+    """how many jobs wait on GitHub now"""
+    import concurrent.futures as fu
+    ids = [r['id'] for r in api('actions/workflows/farm.yml/runs?per_page=60').get('workflow_runs', []) if r['status'] != 'completed']
+    with fu.ThreadPoolExecutor(8) as P: return sum(P.map(lambda i: sum(j['status'] not in ('in_progress', 'completed') for j in api(f'actions/runs/{i}/jobs?per_page=100')['jobs']), ids))
+
+def place(o):
+    """where an ask goes: where it was told to, or the rented machine when it stands ready and GitHub's queue is long"""
+    if o.get('on') in ('github', 'card2') or o.get('suite') or not CARD2.exists():
+        if o.get('on') == 'card2' and not CARD2.exists(): sys.exit('the second rented machine is not on (no /tmp/enc-farm/card2.json): ask without --on')
+        return o.get('on') or 'github'
+    try: n = queued()
+    except RuntimeError: return 'github'
+    if n > 25: say(f'{n} jobs wait on GitHub: this goes to the second rented machine (--on github to have it there all the same)'); return 'card2'
+    return 'github'
+
 def commit_of(o):
     if o.get('build'):
         w = f'BUILD = "{o["build"]}"'; c = next((c for c in git('log', '--format=%H', '-S', w, '--', 'build.py').split('\n') if c and w in git('show', c + ':build.py')), None)      # (the words' coming and their going are both found: the commit that has them)
@@ -57,6 +74,7 @@ def commit_of(o):
     return c
 
 def ask(jobs, o):
+    ASK = R / ('tools/farm/card' if place(o) == 'card2' else 'tools/farm/ask'); on2 = ASK.name == 'card'
     c = commit_of(o); id_ = time.strftime('%d%H%M%S', time.gmtime()) + ('-' + re.sub(r'\W', '', o['by'])[:12] if o['by'] else ''); ASK.mkdir(parents=True, exist_ok=True)
     # what has been asked before is taken away with this push (an ask is read once, by the run its own push started)
     old = [f for f in ASK.iterdir() if f.name != 'README.md' and time.time() - f.stat().st_mtime > 900]; [f.unlink() for f in old]
@@ -73,7 +91,9 @@ def ask(jobs, o):
     r = sh('flock', '/tmp/enc-git.lock', 'env', 'ENC_COAUTHOR=Claude Opus 5.6', 'timeout', '100', 'sh', 'tools/gitsave.sh', f'farm: {len(jobs)} jobs on {c[:8]}{" with a patch" if o.get("patch") or o.get("with") else ""}{" by " + o["by"] if o["by"] else ""} ({", ".join(n for n, _, _ in jobs)[:120]})', *[str(p.relative_to(R)) for p in paths + old])
     if r.returncode: sys.exit('the ask was not pushed: ' + (r.stderr or r.stdout).strip()[:300])
     d = HOME / id_; d.mkdir(parents=True, exist_ok=True)
-    (d / 'ask.json').write_text(json.dumps(dict(A, tip=git('rev-parse', 'HEAD'), t=time.time()))); say(f'ASKED {id_}: {len(jobs)} jobs on {c[:8]}'); return id_
+    (d / 'ask.json').write_text(json.dumps(dict(A, tip=git('rev-parse', 'HEAD'), t=time.time()))); say(f'ASKED {id_}: {len(jobs)} jobs on {c[:8]}{" · ON THE SECOND RENTED MACHINE" if on2 else ""}')
+    if on2: say(f'its words, a line a job, waiting up to 40 s for news: mcp__Higgsfield__gpu_rental_exec, session_id {json.loads(CARD2.read_text())["session"]}, timeout_s 55, command: python3 -I /root/farm/card.py show {id_}\n(a job\'s whole words: ... show {id_} "<its name>"; what it left: /root/farm/out/{id_}/<nn>/)'); sys.exit(3)
+    return id_
 
 def run_of(id_):
     """the run this ask's own push started: the push may have carried other commits after it, so every run since is looked at for its jobs' names"""
