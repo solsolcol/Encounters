@@ -1730,7 +1730,12 @@ function ctxGuard() {
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && CANV.lost) ctxGuard(); });
 canvas.addEventListener('webglcontextrestored', () => {
-  if (!CANV.keep) { CANV.lost = false; return; }
+  /* (24 Dec 2026, HUNT-GONE) LOST WITH THE PAGE IN SIGHT there is no copy to lay back (they are taken as the page hides): the context came back and every painted wall, ceiling, carpet and curtain stayed black for good, in any chapter. Told by the
+     pictures themselves (more than half of them empty), the run is saved and the page loads again: its Continue lands where he stood */
+  if (!CANV.keep) { CANV.lost = false;
+    let n = 0, blank = 0; for (const r of CANV.all) { const c = r.deref(); if (!c || c.isConnected || !(c.width > 1 && c.height > 1)) continue; n++; try { const d = c.getContext('2d').getImageData(0, 0, Math.min(16, c.width), Math.min(16, c.height)).data; let z = 0; for (let i = 0; i < d.length; i++) z += d[i]; if (!z) blank++; } catch { /* not to be read */ } }
+    if (OPT.ctxRestore && n > 8 && blank > n / 2) { try { autosave(true); } catch (e) { /* the last save stands */ } location.reload(); }
+    return; }
   canvBack();
   /* (again a moment later, and once more: a browser that gives a 2D canvas back after the WebGL context clears it then) */
   setTimeout(() => { canvBack(); }, 500);

@@ -82,7 +82,8 @@ Chad (chadsor@gmail.com): **zero game-dev experience**, often on his **phone**. 
    account for every removed line.
 2. **Test proportionately.** Only the harnesses a change can plausibly break; the full suite only before a substantial
    release. `node runtests.mjs <names>` runs picked harnesses two at a time.
-3. **Version every good build**: commit with a real message, tag `vN.N`, push the branch, hand Chad the dist zip. **THE
+3. **Version every good build**: commit with a real message, push the branch. (SINCE 24 DEC 2026 THE ROAD IS docs/WORKFLOW.md SECTION 6, and the commit comes first: the rented machine builds what is pushed, and a push with a new BUILD number goes live by itself; no zip is
+   handed over, no tag is needed. What follows is the older road, kept for a day without that machine.) **THE
    DEPLOY COMES FIRST** (v6.6, after a Drive upload held a finished build for hours: "the most important thing is making
    sure the build is live on netlify"). Release order: build → DEPLOY and byte-verify → harnesses → commit/push → the
    sheet, the docs' sheet link, any Drive tidy-up. **DEPLOY BEFORE THE TESTS** (v16.6: "always deploy first before
@@ -1510,6 +1511,8 @@ with the adult phase, and `ZAV_ADULT` is the fallback for any episode not listed
 ages is a real swap: `zavLoad()` disposes the standing figure when `zav.key` no longer matches.
 
 ## Testing
+
+(SINCE 24 DEC 2026: every build is stepped through all its films and through the faces' own test on the rented machine before it is sent, and what it had is held against what it has: docs/WORKFLOW.md sections 5 to 7. The harnesses below run there too, `REAL_GPU=1` with tools/gpu/env.sh sourced.)
 
 25 harnesses (the twenty-fifth, `hudtest.mjs`, is the HUD's net in short: v30.0, below), listed in `runtests.mjs` with one-line purposes and a group tag (`node runtests.mjs @engine` / `@release` /
 `@chapter`). **The rule that stops the suite growing with the game: adding a chapter must not add a harness, nor must
