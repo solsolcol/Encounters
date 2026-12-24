@@ -3712,7 +3712,7 @@
  {
   "key": "p55cheryl",
   "file": "assets/p55cheryl.glb",
-  "bytes": 2586272,
+  "bytes": 2568592,
   "rig": "meshy",
   "joints": 24,
   "fingers": false,
@@ -3826,13 +3826,13 @@
     "take": "Quick_Walk",
     "secs": 4.0,
     "kind": "walk",
-    "note": "HER WALK from build 179 (R207), for an easy pace (1.15 m/s; 1.0 with her case) and for a hurry (1.75). Meshy's action 115 on her own rig. Even: knees 6 and 10 degrees as the feet land, both steps 29 cm, push 34.5 and 36.8, foot down 48 and 46 % of the time, feet 1.5 cm from the middle line; 1.41 m/s and 120 steps a minute as made; an exact loop (one 1.0 s stride three times over, the seam 0.0 cm). Its wrists held as in Idle_Calm (people/calm.sh)."
+    "note": "HER WALK from build 179 (R207), for an easy pace (1.15 m/s; 1.0 with her case); her hurry is Walk_Flee. Meshy's action 115 on her own rig. Even: knees 6 and 10 degrees as the feet land, both steps 29 cm, push 34.5 and 36.8, foot down 48 and 46 % of the time, feet 1.5 cm from the middle line; 1.41 m/s and 120 steps a minute as made; an exact loop (one 1.0 s stride three times over, the seam 0.0 cm). Its wrists held as in Idle_Calm (people/calm.sh)."
    },
    {
-    "take": "Walk_Hurry",
+    "take": "Walk_Flee",
     "secs": 4.0,
     "kind": "walk",
-    "note": ""
+    "note": "HER HURRY from 24 Dec 2026 (a blind judge of the longer one, Walk_Hurry: \"no fear in her hurry: the trunk upright, arms straight\"). Quick_Walk's own legs under the trunk, shoulders and arms of Running (p54meiling's) laid on her rig, their swing drawn in (tools/fleewalk.mjs; masters/v33.0/people/walks.sh): trunk 7 degrees forward, elbows bent 70, shoulders up 4; both steps 29 cm; 1.41 m/s as made, played at 1.5 to 1.85 where she hurries (endings B and D). Its arms at 0.958 s (the right hand furthest before her) are also her hands at the door in ending B."
    }
   ]
  },

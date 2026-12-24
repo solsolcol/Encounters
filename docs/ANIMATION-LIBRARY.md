@@ -224,7 +224,7 @@ the knees as the feet land, the push, the time each foot is down. A left step un
 | Female_Walk_Pick_Put_In_Pocket | young | mixamo, no fingers | 9.58 | ch1 |  |
 | March | p54gsoldier | meshy, no fingers | 3.97 | e5c4 |  |
 | March | p54gsoldierfar | meshy, no fingers | 3.97 | e5c4 |  |
-| Quick_Walk | p55cheryl | meshy, no fingers | 4.00 | e5c5 | HER WALK from build 179 (R207), for an easy pace (1.15 m/s; 1.0 with her case) and for a hurry (1.75). Meshy's action 115 on her own rig. Even: knees 6 and 10 degrees as the feet land, both steps 29 cm, push 34.5 and 36.8, foot down 48 and 46 % of the time, feet 1.5 cm from the middle line; 1.41 m/s and 120 steps a minute as made; an exact loop (one 1.0 s stride three times over, the seam 0.0 cm). Its wrists held as in Idle_Calm (people/calm.sh). |
+| Quick_Walk | p55cheryl | meshy, no fingers | 4.00 | e5c5 | HER WALK from build 179 (R207), for an easy pace (1.15 m/s; 1.0 with her case); her hurry is Walk_Flee. Meshy's action 115 on her own rig. Even: knees 6 and 10 degrees as the feet land, both steps 29 cm, push 34.5 and 36.8, foot down 48 and 46 % of the time, feet 1.5 cm from the middle line; 1.41 m/s and 120 steps a minute as made; an exact loop (one 1.0 s stride three times over, the seam 0.0 cm). Its wrists held as in Idle_Calm (people/calm.sh). |
 | Run_02 | e4girl | mixamo | 0.70 | e4c3 |  |
 | Run_02 | p53desmond | meshy, no fingers | 0.70 | e5c3 |  |
 | Run_02 | p54desmond | meshy, no fingers | 0.70 | e5c4 |  |
@@ -269,7 +269,7 @@ the knees as the feet land, the push, the time each foot is down. A left step un
 | Unsteady_Walk | p5praihide | meshy, no fingers | 2.97 | e4c5 |  |
 | Walk_Even | p55zav | mixamo | 4.13 | e5c5 |  |
 | Walk_Fight_Forward | owner | mixamo | 1.70 | e3c3 e3c4 e3c5 e4c1 |  |
-| Walk_Hurry | p55cheryl | meshy, no fingers | 4.00 | e5c5 |  |
+| Walk_Flee | p55cheryl | meshy, no fingers | 4.00 | e5c5 | HER HURRY from 24 Dec 2026 (a blind judge of the longer one, Walk_Hurry: "no fear in her hurry: the trunk upright, arms straight"). Quick_Walk's own legs under the trunk, shoulders and arms of Running (p54meiling's) laid on her rig, their swing drawn in (tools/fleewalk.mjs; masters/v33.0/people/walks.sh): trunk 7 degrees forward, elbows bent 70, shoulders up 4; both steps 29 cm; 1.41 m/s as made, played at 1.5 to 1.85 where she hurries (endings B and D). Its arms at 0.958 s (the right hand furthest before her) are also her hands at the door in ending B. |
 | Walk_Hurry | p55zav | mixamo | 4.13 | e5c5 |  |
 | walkdance | e4dancera | mixamo | 7.97 | e4c3 |  |
 | walkdance | e4dancerb | mixamo | 7.97 | e4c3 |  |

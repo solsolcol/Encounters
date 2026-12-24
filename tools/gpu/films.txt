@@ -16,3 +16,6 @@ endB=98-120
 glimpse1=0-7
 glimpse2=0-7
 glimpse3=0-7
+endA=128-170
+endB=44-62
+endB=117-150
