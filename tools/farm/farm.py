@@ -117,13 +117,22 @@ def files(id_, name=None):
             if str(p).startswith(str(q.resolve())): z.extract(m, q)
         say(f'{ids[x["name"]]}: {len(z.infolist())} files, {x["size_in_bytes"] // 1024} KB, in {q}')
 
-HARD = {'hud': 120, 'final': 60, 'walk': 90, 'fixture': 90, 'leak': 60}
+HARD = {'hud': 120, 'final': 60, 'walk': 60, 'fixture': 120, 'leak': 60}
+# the longest begin first (their seconds there, 24 Dec 2026), so that all end about together
+LONG = ['fixture', 'hud', 'walk', 'leak', 'resume', 'final', 'restart', 'inv', 'menu', 'sound', 'tick', 'perf', 'sanity', 'pile', 'state']
+# RED THERE, GREEN ON THE CARD, twice each: they read a moment after a fixed wait, and a machine that draws in software is not there yet. They stay on the rented machine (REAL_GPU=1); asked by name they run here all the same
+CARD = {'step': 'the decision has not opened again 4 s after the key', 'cine': "a scene's fade and the prologue's black are read a drawn frame too soon"}
 def harness(names, o):
     t = (R / 'runtests.mjs').read_text(encoding='utf-8'); L = re.findall(r"name: '(\w+)',\s*file: '([\w.]+)'.*?group: '(\w+)'", t)
     if len(L) < 20: sys.exit('runtests.mjs is not written as it was: its list cannot be read')
-    pick = [(n, f) for n, f, g in L if not names or 'all' in names or n in names or '@' + g in names]
+    pick = [n for n, f, g in L if n in names or ((not names or 'all' in names or '@' + g in names) and n not in CARD)]; pick.sort(key=lambda n: LONG.index(n) if n in LONG else 99)
+    if not names or 'all' in names: say('these two stay on the rented card: ' + '; '.join(f'{k} ({v})' for k, v in CARD.items()))
     if not pick: sys.exit('no such harness: ' + ' '.join(n for n, _, _ in L))
-    return [(n, f'node runtests.mjs {n}', HARD.get(n, o['mins'])) for n, f in pick]      # (through runtests.mjs: a harness that prints a fault and still ends well is red there)
+    out = [(n, f'node runtests.mjs {n}', HARD.get(n, o['mins'])) for n in pick if n != 'walk']
+    if 'walk' in pick:      # (three chapters a machine, by the test's own list, so a chapter added to it is walked here too)
+        K = re.findall(r"'(\w+)'", re.search(r'const KEYS = \[([^\]]*)\]', (R / 'walktest.mjs').read_text(encoding='utf-8'))[1]); at = min(len(out), sum(LONG.index(n) < 2 for n in pick if n in LONG and n != 'walk'))
+        out[at:at] = [('walk ' + ' '.join(K[i:i + 3]), f'WALK_ONLY={",".join(K[i:i + 3])} node runtests.mjs walk', HARD['walk']) for i in range(0, len(K), 3)]
+    return out      # (through runtests.mjs: a harness that prints a fault and still ends well is red there)
 
 if __name__ == '__main__':
     if len(sys.argv) < 3 and sys.argv[1:2] != ['harness']: print(__doc__); sys.exit(2)
