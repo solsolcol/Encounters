@@ -36,7 +36,9 @@ const same = (a, z) => { want(z.state === a.state, `the same state (${a.state}, 
 await p.goto(PAGE, { waitUntil: 'load', timeout: 300000 }); await up(); if (!await p.evaluate(() => !!window.__enc.loadCheckpoint())) { log('THE SAVE\'S SHAPE HAS CHANGED: this probe\'s `save` is no longer one'); process.exit(1); }
 await tapEl('startBtn');
 if (HOW === 'film') { await p.waitForFunction(() => window.__enc.getState() === 'cine', null, { timeout: 400000, polling: 100 }); await p.waitForTimeout(5000); }
-else { await toPlay(p, 600000); await p.waitForTimeout(1500); await p.evaluate(() => { const y = window.__enc.yaw; y.position.x += 0.22; y.position.z += 0.18; y.rotation.y += 0.3; }); await p.waitForTimeout(1200); }
+else { await toPlay(p, 600000); await p.waitForTimeout(1500);
+  /* (with a chapter's first card or a minigame open the save holds the run as it stood when that opened (v24.0, CP13), his place too: he is not moved then, or the test would ask for what no Continue keeps) */
+  const card = await p.evaluate(() => { try { return !!window.__enc.kit.eventActive(); } catch { return false; } }); if (card) log('a card or a minigame is open: he stays where it found him'); else await p.evaluate(() => { const y = window.__enc.yaw; y.position.x += 0.22; y.position.z += 0.18; y.rotation.y += 0.3; }); await p.waitForTimeout(1200); }
 await p.evaluate(() => { window.__mark = 1; }); const A = await read('before'), l0 = loads; if (A.painted > 8 && A.empty > A.painted / 2) { log('THIS PAGE CAME UP WITH ITS PAINTED PICTURES EMPTY, before anything was lost: the browser\'s fault (see the head of this file)'); process.exit(2); }
 const gone = () => p.waitForFunction(() => !window.__mark, null, { timeout: 60000, polling: 250 }).then(() => true, () => false);
 if (HOW === 'hidden') { await vis('hidden'); await p.waitForTimeout(400); await crash(); await p.waitForTimeout(2500); await vis('visible'); await p.waitForTimeout(7000); const Z = await read('after'); want(loads === l0 && Z.mark, 'no reload'); same(A, Z); }
