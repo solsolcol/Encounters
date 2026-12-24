@@ -78,6 +78,7 @@ def run_of(id_):
             if r['head_sha'] == a['tip'] or sh('git', 'merge-base', '--is-ancestor', a['tip'], r['head_sha']).returncode == 0:
                 J = api(f'actions/runs/{r["id"]}/jobs?per_page=100')['jobs']
                 if want & {j['name'] for j in J}: f.write_text(str(r['id'])); return a, str(r['id'])
+                if r['head_sha'] == a['tip'] and r['status'] == 'completed': sys.exit(f'the run of {id_} ended with no machine: its plan read no ask (https://github.com/solsolcol/Encounters/actions/runs/{r["id"]})')
         time.sleep(4)
     sys.exit(f'no run of the farm has begun for {id_} in seven minutes: gh api {REPO}/actions/runs')
 
