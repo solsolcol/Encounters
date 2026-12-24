@@ -796,9 +796,9 @@
     const mSteelDark = M({ color: 0x3a3c40, roughness: 0.45, metalness: 0.6 });
     /* (24 Dec 2026, the blind judge of the opening: "a wall behind her so dark that nothing says she is in a lift") THE INSIDE OF THE LIFT'S CAR, as a real one is under its own ceiling panel: hairline steel, brightest under the light and
        falling away to the floor and into the corners, a soft streak of the panel down each sheet; no lamp reaches in here, so what the panel does to its walls is painted (v15.1), in the steel's own grain. The joints between the sheets are laid by the car (CAR, below) */
-    const mCar = (() => { const b = wBrushed(55007), [c, x] = wCanvas(256, 512), g = x.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, '#ffffff'); g.addColorStop(0.16, '#d2d2d2'); g.addColorStop(0.5, '#7e7e7e'); g.addColorStop(1, '#3a3a3a'); x.fillStyle = g; x.fillRect(0, 0, 256, 512);
+    const mCar = (() => { const b = wBrushed(55007), [c, x] = wCanvas(256, 512), g = x.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, '#ffffff'); g.addColorStop(0.16, '#e2e2e2'); g.addColorStop(0.5, '#b4b4b4'); g.addColorStop(1, '#565656'); x.fillStyle = g; x.fillRect(0, 0, 256, 512);
       const h = x.createLinearGradient(0, 0, 256, 0); for (const [q, v] of [[0, 0.50], [0.10, 0.16], [0.24, 0], [0.34, 0.20], [0.46, 0.05], [0.58, 0], [0.70, 0.22], [0.84, 0.04], [0.92, 0.18], [1, 0.52]]) h.addColorStop(q, `rgba(0,0,0,${v})`); x.fillStyle = h; x.fillRect(0, 0, 256, 512);
-      x.globalCompositeOperation = 'multiply'; x.drawImage(b, 0, 0, 256, 512); x.globalCompositeOperation = 'source-over'; return M({ map: wPic(b, 0.8, 1.6), roughness: 0.34, metalness: 0.45, emissive: 0x6e675c, emissiveMap: wPic(c, 1.6, CAR.h) }); })();
+      x.globalCompositeOperation = 'multiply'; x.drawImage(b, 0, 0, 256, 512); x.globalCompositeOperation = 'source-over'; return M({ map: wPic(b, 0.8, 1.6), roughness: 0.34, metalness: 0.45, emissive: 0xc0b5a2, emissiveMap: wPic(c, 1.6, CAR.h) }); })();
     const mCarJoint = M({ color: 0x0d0e10, roughness: 0.6 }), mCarLip = B({ color: 0x8d877c });
     const mReader = M({ color: 0x08090b, roughness: 0.12, metalness: 0.3, emissive: 0x020203 });
     /* (M7, the opening's close look at his lock as his card is read: the reader's glass was plain black. A real one has its
