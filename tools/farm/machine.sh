@@ -7,13 +7,16 @@ want() { case " $FARM_WANT " in *" $1 "*) return 0;; *) return 1;; esac; }
 say "$FARM_NAME · $(nproc) cores, $(free -g | awk 'NR==2 {print $2}') GB, $(lscpu | sed -n 's/^Model name: *//p' | head -1) · commit ${FARM_COMMIT:0:8}"
 # the browser is fetched beside the project
 (cd "$RUNNER_TEMP" && mkdir -p pw && cd pw && want browser && npx -y playwright@1.62.1 install chromium > "$OUT/browser.txt" 2>&1; echo $? > "$RUNNER_TEMP/browser.ok") &
-git init -q "$W" && cd "$W" && git remote add origin "https://github.com/$GITHUB_REPOSITORY" && git sparse-checkout init --no-cone && { echo '/*'; for e in mp3 wav jpg png webp glb xlsx ogg osm gz csv npz npy blend fbx zip tar mp4; do echo "!/masters/**/*.$e"; done; want build || echo '!/assets/'; } > .git/info/sparse-checkout
+# (the project's store, the browser and what the build remembers are kept between runs: farm.yml, the cache. The store is only ever added to; the files are laid out fresh)
+if [ -d "$W/.git" ]; then cd "$W" && rm -f .git/index .git/*.lock .git/shallow.lock && say "its store was kept ($(du -sm .git | cut -f1) MB)"; else git init -q "$W" && cd "$W" && git remote add origin "https://github.com/$GITHUB_REPOSITORY" && git config gc.auto 0; fi
+git sparse-checkout init --no-cone && { echo '/*'; for e in mp3 wav jpg png webp glb xlsx ogg osm gz csv npz npy blend fbx zip tar mp4; do echo "!/masters/**/*.$e"; done; want build || echo '!/assets/'; } > .git/info/sparse-checkout
 for i in 1 2 3; do git fetch -q --depth 1 --filter=blob:none origin "$FARM_COMMIT" 2>> "$OUT/machine.txt" && break; sleep 4; done
-git -c advice.detachedHead=false checkout -q FETCH_HEAD 2>> "$OUT/machine.txt" || tell "NOT RUN: the commit $FARM_COMMIT could not be fetched" 0
+git -c advice.detachedHead=false checkout -q -f FETCH_HEAD 2>> "$OUT/machine.txt" || tell "NOT RUN: the commit $FARM_COMMIT could not be fetched" 0
 say "the project: $(git log -1 --format='%h %s' | cut -c1-90) ($(du -sm --exclude=.git . | cut -f1) MB)"
 if [ -n "${FARM_PATCH:-}" ]; then git apply --whitespace=nowarn "$FARM/$FARM_PATCH" 2>> "$OUT/machine.txt" && say "the patch is on it" || tell "NOT RUN: the patch does not apply" 0; fi
 PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci --ignore-scripts --no-audit --no-fund > "$OUT/npm.txt" 2>&1 || PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci --ignore-scripts --no-audit --no-fund > "$OUT/npm.txt" 2>&1 || tell "NOT RUN: the packages did not install" 0; say "packages"
-if want build; then npm run build > "$OUT/build.txt" 2>&1; x=$?; say "built: $x"; [ -f dist/index.html ] || { cat "$OUT/build.txt" >> "$WORDS"; tell "NOT RUN: it does not build" 0; }; fi
+mkdir -p node_modules/.cache "$HOME/.enc-kept"; cp -r "$HOME/.enc-kept/." node_modules/.cache/ 2> /dev/null
+if want build; then ENC_DISTLINK=1 ENC_NOZIP=1 npm run build > "$OUT/build.txt" 2>&1; x=$?; say "built: $x"; [ -f dist/index.html ] || { cat "$OUT/build.txt" >> "$WORDS"; tell "NOT RUN: it does not build" 0; }; rm -rf "$HOME/.enc-kept"; cp -r node_modules/.cache "$HOME/.enc-kept"; fi
 wait; want browser && { [ "$(cat "$RUNNER_TEMP/browser.ok")" = 0 ] || npx playwright install chromium > "$OUT/browser.txt" 2>&1 || tell "NOT RUN: no browser" 0; say "browser"; }
 export FARM_OUT=$OUT ENC_DIST=${ENC_DIST:-$W/dist}; touch "$RUNNER_TEMP/mark"; T1=$(date +%s); say "$FARM_RUN"
 timeout -k 20 "${FARM_MINS}m" bash -c "$FARM_RUN" >> "$WORDS" 2>&1; x=$?; S=$(( $(date +%s) - T1 )); say "ended $x after ${S}s"
