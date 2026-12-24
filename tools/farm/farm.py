@@ -26,6 +26,7 @@ NO GRAPHICS CARD there: pictures are drawn in software, as here. What needs the 
             --twice                       done again though the same change, tree and command was asked before (unsaid: that answer is given)
             --keep                        your older ask of the same names with another patch stays (unsaid: what of it has not begun is taken back)
             --by H-X  --no-wait
+            --rank 0..4                   its place in the line, said by hand: 0 the finale's judge folders, 1 the finale's checks, 2 the net, 3 older chapters' stills, 4 older chapters' checks (unsaid: by who asks, and for what). What is not the finale's waits at home until GitHub's own queue is short
 NEVER STOP A RUN on GitHub, one's own or another's (no .../cancel): a stopped run may send Chad a mail as a red one does. An ask no longer wanted is taken back with `drop`; stopping this program here is harmless.
 TWENTY MACHINES ARE LENT TO ALL OF US TOGETHER: a piece is checked by `check` and the harnesses it can break; every harness runs by itself on every build. With --patch, `harness all` leaves out what the patch cannot reach, and says so.
 Run it in the background: it pushes the ask at once and says one line a job as it ends:   ok 132 s walk · <its last line>.  Exit 1 if any was not ok.
@@ -75,11 +76,11 @@ def opts(A):
         i += 1
     return o, rest
 
-def waiting():
+def waiting(fresh=60):
     """every job on GitHub that has not ended: (its run, its name, begun or not, when it was asked, the run's own words)"""
     import concurrent.futures as fu
-    L = [r for r in api('actions/workflows/farm.yml/runs?per_page=100', fresh=60).get('workflow_runs', []) if r['status'] != 'completed']
-    with fu.ThreadPoolExecutor(4) as P: Q = list(P.map(lambda r: jobs_of(r['id'], 120), L))
+    L = [r for r in api('actions/workflows/farm.yml/runs?per_page=100', fresh=fresh).get('workflow_runs', []) if r['status'] != 'completed']
+    with fu.ThreadPoolExecutor(4) as P: Q = list(P.map(lambda r: jobs_of(r['id'], 2 * fresh), L))
     return [dict(run=str(r['id']), name=j['name'], on=j['status'] == 'in_progress', t=r['created_at'], since=j.get('started_at'), what=r['head_commit']['message'].splitlines()[0]) for r, J in zip(L, Q) for j in J if j['status'] != 'completed']
 
 # ---- THE LEDGER (MAIN, 24 Dec 2026: "what is ASKED TWICE is done once ... an older ask of the same agent for the same thing, overtaken by a newer patch, is dropped before it begins"): every job asked by anybody on this machine of ours, by what it would try
@@ -155,6 +156,29 @@ def overtaken(jobs, o, KEYS):
     if out: p = R / 'tools/farm/dropped.txt'; Q = [l for l in (p.read_text().split('\n') if p.exists() else []) if l][-80:]; p.write_text('\n'.join(Q + [x for x in out if x not in Q]) + '\n'); say(f'your older ask{"s" if len(out) > 1 else ""} of the same, overtaken by this patch, {"are" if len(out) > 1 else "is"} taken back: {", ".join(out)} (--keep to keep both)')
     return out
 
+# ---- THE ORDER OF THE LINE (MAIN, 24 Dec 2026, 23:50: "a finale's piece before an older chapter's, always; a judge's folder before a check; the net before a film. And the release's own check never waits")
+OLDER = {'PLAN-A', 'PLAN-B', 'PLAN-C', 'E5-MOVE', 'E5C4-MOVE', 'L-CAM', 'L-NET', 'L-TOOLS', 'F-CAST', 'HUNT-GONE'}; RANKS = ["the finale's judge folders", "the finale's checks", 'the net', "older chapters' stills", "older chapters' checks"]
+def rank(jobs, o):
+    """0 to 4, by who asks and for what (--rank 0 to 4: said by hand)"""
+    if o.get('rank') is not None: return int(o['rank'])
+    film = all('filmjob.sh' in r for _, r, _ in jobs); net = all('tools/net/' in r for _, r, _ in jobs); old = o['by'] in OLDER or (film and not o['by'] and not any(' e5c5 ' in r for _, r, _ in jobs))
+    return 2 if net else (3 if film else 4) if old else 0 if film else 1
+def line_up(k, n):
+    """GitHub gives its machines in the order things were pushed, whoever's they are: so what is not the finale's waits HERE until fewer than six jobs wait there, and in the order of the ranks; the finale's is pushed at once. (A place in the line is a file with the number of this program: it is gone with it)"""
+    D = pathlib.Path('/tmp/enc-farm/line'); D.mkdir(parents=True, exist_ok=True); me = D / f'{k}-{time.time():.2f}-{os.getpid()}-{n}'; me.write_text(''); told = 0
+    try:
+        while k > 1:
+            L = []
+            for p in sorted(D.iterdir()):
+                if pathlib.Path('/proc/' + p.name.split('-')[2]).exists(): L.append(p.name)
+                else: p.unlink(missing_ok=True)
+            try: w = sum(not j['on'] for j in waiting(20))
+            except RuntimeError: w = 99
+            if L and L[0] == me.name and w < 6: return
+            if not told: told = 1; say(f'in the line at home: {RANKS[k]}, {L.index(me.name) if me.name in L else 0} asks before it, {w} jobs wait on GitHub; it is pushed by itself when its turn comes')
+            time.sleep(15)
+    finally: me.unlink(missing_ok=True)
+
 def sent(o):
     """the patch as it goes there: the change, and the files of one's own written as the diffs that make them"""
     t = pathlib.Path(o['patch']).read_text(encoding='utf-8') if o.get('patch') else ''
@@ -169,11 +193,15 @@ def ask(jobs, o):
     c = commit_of(o); t = sent(o); KEYS = keys_of(jobs, o, c, t)
     twin = None if o.get('twice') else already(KEYS, on2, o)
     if twin: return twin
+    k = rank(jobs, o)
+    if not on2 and not o.get('no-wait') and not o.get('suite'):
+        line_up(k, len(jobs)); twin = None if o.get('twice') else already(KEYS, on2, o)      # (somebody may have asked the same while this one stood in the line)
+        if twin: return twin
     id_ = time.strftime('%d%H%M%S', time.gmtime()) + ('-' + re.sub(r'\W', '', o['by'])[:12] if o['by'] else ''); ASK.mkdir(parents=True, exist_ok=True)
     # what has been asked before is taken away with this push (an ask is read once, by the run its own push started)
     old = [f for f in ASK.iterdir() if f.name != 'README.md' and time.time() - f.stat().st_mtime > 900]; [f.unlink() for f in old]
     over = [] if o.get('keep') else overtaken(jobs, o, KEYS)
-    A = {'id': id_, 'by': o['by'], 'commit': c, **({'most': int(o['most'])} if o.get('most') else {}), 'jobs': [dict(name=n, run=r, mins=int(m or o['mins']), want='' if o.get('light') else o.get('want') or 'build browser') for n, r, m in jobs]}; paths = [ASK / (id_ + '.json')]
+    A = {'id': id_, 'by': o['by'], 'commit': c, 'rank': k, **({'most': int(o['most'])} if o.get('most') else {}), 'jobs': [dict(name=n, run=r, mins=int(m or o['mins']), want='' if o.get('light') else o.get('want') or 'build browser') for n, r, m in jobs]}; paths = [ASK / (id_ + '.json')]
     if t:
         if len(t) > 2_000_000: sys.exit('a patch over 2 MB is not sent')
         A['patch'] = id_ + '.patch'; (ASK / A['patch']).write_text(t, encoding='utf-8'); paths.append(ASK / A['patch'])
@@ -288,6 +316,12 @@ def whose(files):
         K = re.findall(r"'(\w+)':\s*\('" + re.escape(f) + "'", bp); at = [ch(p) for p, t in S if any(re.search('[\'"`]' + k + '[\'"`]', t) for k in K)]; return at[0] if len(at) == 1 else ''
     return [one(f) for f in files]
 
+def moves(o):
+    """the motion checks a patch can break: the finale's (and its faces) unless it changes nothing but older chapters' own files, and each touched chapter's that has a table (tools/filmcheck/films/), on a desktop's frame and a phone's (24 Dec 2026: every check of an older chapter's own patch had run the finale's)"""
+    F = sorted(set(re.findall(r'^(?:\+\+\+ b|--- a)/([^\t\n]+)', sent(o), re.M))); F = [f for f in F if not re.match(r'(docs|tools|farm-with|\.github)/', f) and not re.match(r'[^/]*\.md$', f)]; own = whose(F) if F else ['']; both = lambda c: f'{c}QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs; a=$?; {c}FRAME=phone QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs; b=$?; exit $((a | b))'
+    J = [('motion check', both(''), None), ('faces on the lines', 'node tools/face/lates.mjs', None)] if not all(own) or 'e5c5' in own else []
+    return J + [(f'motion check {c}', both(f'CH={c} '), None) for c in sorted(set(own) - {'', 'e5c5'}) if (R / f'tools/filmcheck/films/{c}.js').exists()]
+
 def reach(J, patch):
     """of a list of harnesses, those a patch can reach: one that changes nothing but chapters' own files is walked in those chapters alone, and the two longest, which load no chapter but the fixture, are left to the build's own suite"""
     t = pathlib.Path(patch).read_text(encoding='utf-8'); F = sorted({f for f in re.findall(r'^(?:\+\+\+ b|--- a)/([^\t\n]+)', t, re.M) + re.findall(r'^diff --git a/(\S+) b/', t, re.M)}); F = [f for f in F if not re.match(r'(?:docs|masters(?!/(?:v[\d.]+|up/\w+)/(?:parts|pinned)/)|tools(?!/hud/)|\.github|\.claude)/|[^/]+\.(?:md|csv)$', f)]; own = whose(F)
@@ -305,6 +339,8 @@ def now():
     if CARD2.exists():
         d = json.loads(CARD2.read_text()); say(f'THE SECOND MACHINE: about {c / 60:.0f} min for a new one by what was asked of it' + (f'; HELD: {d["held"]}' if d.get('held') else '') + f'. Its own words, measured: mcp__Higgsfield__gpu_rental_exec, session_id {d["session"]}, command: python3 -I /root/farm/card.py now')
     else: say('THE SECOND MACHINE: off')
+    D = pathlib.Path('/tmp/enc-farm/line'); Q = [p.name.split('-') for p in sorted(D.iterdir()) if pathlib.Path('/proc/' + p.name.split('-')[2]).exists()] if D.exists() else []
+    if Q: say(f'IN THE LINE AT HOME (pushed when fewer than six wait on GitHub): {sum(int(q[3]) for q in Q)} jobs of {len(Q)} asks: ' + ', '.join(f'{RANKS[int(k)]} {sum(int(q[3]) for q in Q if q[0] == k)}' for k in sorted({q[0] for q in Q})))
     with Ledger() as L: h = [x for x in L if time.time() - x['t'] < 3600]; say(f'asked in the last hour: {len(h)} jobs by {len({x["by"] for x in h})} agents, {sum(x["at"] == "card2" for x in h)} of them to the second machine')
 
 def busy():
@@ -366,7 +402,7 @@ if __name__ == '__main__':
         r = sh('flock', '/tmp/enc-git.lock', 'env', 'ENC_COAUTHOR=Claude Opus 5.6', 'timeout', '100', 'sh', 'tools/gitsave.sh', 'farm: taken back: ' + ', '.join(rest)[:100], 'tools/farm/dropped.txt'); say((r.stdout or r.stderr).strip().split('\n')[-1][:160])
     elif do == 'whose': print(json.dumps(whose(rest)))
     elif do == 'list': print(json.dumps([dict(name=n, run=r, mins=int(m)) for n, r, m in harness(rest, dict(o, quiet=1))], ensure_ascii=False))      # (plan.mjs reads it on GitHub's machine: one list, here)
-    elif do == 'check': id_ = ask([('motion check', 'QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs', None), ('faces on the lines', 'node tools/face/lates.mjs', None), ('every chapter', 'node runtests.mjs chapter && node tools/namescan.mjs | tail -n 3 && node tools/askscan.mjs | tail -n 3', None), ('text', 'node runtests.mjs text', None)], o); sys.exit(0 if o.get('no-wait') else wait(id_))
+    elif do == 'check': id_ = ask([*moves(o), ('every chapter', 'node runtests.mjs chapter && node tools/namescan.mjs | tail -n 3 && node tools/askscan.mjs | tail -n 3', None), ('text', 'node runtests.mjs text', None)], o); sys.exit(0 if o.get('no-wait') else wait(id_))
     elif do == 'harness':
         J = harness(rest, o); J = reach(J, o['patch']) if o.get('patch') and (not rest or 'all' in rest or any(x.startswith('@') for x in rest)) else J; n = re.search(r'BUILD = "(\d+)"', git('show', commit_of(o) + ':build.py'))[1] if o.get('suite') else ''; id_ = ask([(f'{n} · {a}' if n else a, r, m) for a, r, m in J], o); sys.exit(0 if o.get('no-wait') else wait(id_))
     elif do in ('film', 'judged'):

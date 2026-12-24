@@ -86,11 +86,12 @@ def since_when(id_, j):
         if not i: continue
         v = F / 'out' / d.name / f'{i:02d}' / 'verdict.json'
         if v.exists() and not json.loads(v.read_text())['verdict'].startswith('left'): return      # (it has said)
-        v.unlink(missing_ok=True); (JOBS / f'1_{d.name}_{i:02d}').write_text(''); say(f'{j["name"]} is red on {id_[6:]}: asked of {d.name[6:]}, to find since when'); return
+        v.unlink(missing_ok=True); (JOBS / f'1.01_{d.name}_{i:02d}').write_text(''); say(f'{j["name"]} is red on {id_[6:]}: asked of {d.name[6:]}, to find since when'); return
 
 def queue(id_, take=None):
     a = json.loads((F / 'asks' / id_ / 'ask.json').read_text()); a['take'] = take or list(range(1, len(a['jobs']) + 1)); (F / 'asks' / id_ / 'ask.json').write_text(json.dumps(a)); JOBS.mkdir(exist_ok=True)
-    for n in a['take']: (JOBS / f'{1 if len(a["take"]) <= 6 else 2}_{id_}_{n:02d}').write_text('')      # (a short ask goes before a long one)
+    k = 2.5 if id_.startswith('build-') else a.get('rank', 4)      # (farm.py rank: 0 the finale's judge folders, 1 its checks, 2 the net, 3 older chapters' stills, 4 their checks; the newest build's own suite after the net)
+    for n in a['take']: (JOBS / f'{k:.1f}{1 if len(a["take"]) <= 6 else 2}_{id_}_{n:02d}').write_text('')      # (within a rank a short ask goes before a long one)
     say(f'{id_}: {len(a["take"])} jobs queued ({a.get("by")})')
 
 def drop(id_):
@@ -234,7 +235,7 @@ if __name__ == '__main__':
         fetch(A[1], 'tools/farm/ask', [A[2]]); queue(A[2], [int(x) for x in A[3:]] or None)
     elif A[0] == 'drop': [drop(x) for x in A[1:]]
     elif A[0] == 'again':
-        for n in A[2:]: (F / 'out' / A[1] / f'{int(n):02d}' / 'verdict.json').unlink(missing_ok=True); (JOBS / f'1_{A[1]}_{int(n):02d}').write_text('')
+        for n in A[2:]: (F / 'out' / A[1] / f'{int(n):02d}' / 'verdict.json').unlink(missing_ok=True); (JOBS / f'1.01_{A[1]}_{int(n):02d}').write_text('')
     elif A[0] == 'show': show(*A[1:3])
     elif A[0] == 'busy': busy()
     elif A[0] == 'now': now()

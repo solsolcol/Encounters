@@ -824,6 +824,15 @@
     c.endFade = 1;
   };
 
+  /* v35.0 · the hundred-and-eleventh seam, `filmLife`: a film with a shot that stands, a cut, and a shot that moves, for a hand to be laid on. The chapter itself declares none: the check does, and takes it away again */
+  const fiLife = (c, s, api) => {
+    const { camTo, yawTo, pitchTo, step } = api, A = { x: 0.4, y: 1.6, z: 1.2 }, B = { x: -1.6, y: 1.5, z: 0.4 }, D = { x: -1.0, y: 1.5, z: 0.1 };
+    camTo(0, 0.02, A, A); yawTo(0, 0.02, 0, 0); pitchTo(0, 0.02, -0.05, -0.05);
+    camTo(1.8, 1.82, B, B); yawTo(1.8, 1.82, 1.1, 1.1);
+    camTo(1.9, 3.6, B, D); yawTo(1.9, 3.6, 1.1, 0.9);
+    step(4.4, () => {});
+  };
+
   /* v29.0 · the eighty-first seam: a film that ASKS for the pressure (`cine: true`), so it is painted under the film; and
      gives it back before it ends, so play finds the picture as it was */
   const fiPress = (c, s, api) => {
@@ -859,7 +868,7 @@
 
   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).chtest = Object.assign(DATA, {
     build,
-    films: { probe: fiProbe, climb: fiClimb, choose: fiChoose, phone: fiPhone, titles: fiTitles, flash: fiFlash, keepView: fiKeepView, lay: fiLay, press: fiPress },
+    films: { probe: fiProbe, climb: fiClimb, choose: fiChoose, phone: fiPhone, titles: fiTitles, flash: fiFlash, keepView: fiKeepView, lay: fiLay, press: fiPress, life: fiLife },
     scenes: [scTake, scBreak, scLook, scLeave]
   });
 })();

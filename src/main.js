@@ -6,6 +6,7 @@ import { clone as skeletonClone } from 'three/examples/jsm/utils/SkeletonUtils.j
 import LIGHT_SEEDS from './lightseeds.json';
 import HUD_LAYOUT from './hudlayout.json';   // v30.0: the HUD's one registry (docs/HUD-LAYOUT-PLAN.md §8): what stays, what gives way and how
 import { FACES } from './faces/index.mjs';      // v34.0: THE EXPRESSION ENGINE (the hundred-and-tenth seam)
+import { filmLife } from './films/over.mjs';    // v35.0: A HAND ON EVERY FILM'S CAMERA (the hundred-and-eleventh seam)
 import { makeVision, VIS_LAYER } from './vision.js';   // v27.0: SPIRIT VISION's picture (the fiftieth seam)   // v15.1: the light counts each chapter's films and scenes reach (THE LIGHT COUNTS)
 /* v14.14: every loader the engine hands out READS MESHOPT. Chad's amulets
    ship at full detail (every triangle of the scan, "ALL amulets must always
@@ -3011,7 +3012,35 @@ void main() {
   gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
 }`;
 const GRADE_DEAD = [0x1801, 0x1802], _grc = new THREE.Color();   // the default framebuffer's DEPTH and STENCIL (gradePass)
-function gradeDeclOf(ch) { return ch && ch.render && ch.render.grade && typeof ch.render.grade === 'object' ? ch.render.grade : null; }
+function gradeDeclOf(ch) { return ch && ch.render && ch.render.grade && typeof ch.render.grade === 'object' ? ch.render.grade : ch && ch.filmLife && lifeFilm && !(vis.on || vis.r > 0) ? LIFE.lookOf(ch.filmLife, lifeFilm.name, lifeFilm.t) : null; }      // (never over Spirit Vision: that has its own white and its own red)
+/* v35.0 · THE HUNDRED-AND-ELEVENTH SEAM, `filmLife` (Chad's R244, 24 Dec 2026: "this same level of film autuer finesse and highly movie-like with a camera guy feel and natural camera shake and cinematic look should be upgraded to all the older chapters too"; R241: nothing in an older chapter is removed): THE LIFE THE FINALE'S
+   CAMERA HAS, FOR A FILM WRITTEN WITHOUT IT. A chapter says, film by film, how much of an operator's hand there is on the lens, where it is held still, whose face the focus is on, and which of the film's looks it wears (src/films/over.mjs: every word of it is written there; the arithmetic is the finale's own, src/films/hand.mjs).
+   The films keep every shot they have. The hand is laid on the lens after the whole frame has been worked out and only while its picture is drawn (lifeLay, in the frame loop), and taken off again to the last bit: no film, save, mark, minigame or chapter's frame ever sees it.
+   A film's look rides the ninety-fourth seam: while the film plays, the chapter is as one that had declared it; it comes in from the picture as it stands (at once where the film begins on black) and goes out when the film is over, and play is never graded and pays nothing. A chapter with a look of its own (`render.grade`) keeps that.
+   ABSENT, or a film not named: nothing is laid, looked for or drawn, bit for bit as before (the fixture: life*) */
+const LIFE = filmLife(THREE, { scene, camera, focus: o => kitFocus(o, { secs: 0 }), head: who => (stage && typeof stage.filmHead === 'function' ? stage.filmHead(who) : null),
+  solid: v => BLOCKERS.some(b => b.containsPoint(v)), cue: (who, how) => { if (stage && typeof stage.filmCut === 'function') try { stage.filmCut(who, how); } catch (err) { console.warn('filmCut', err); } } });
+let lifeC = null, lifeT0 = 0, lifeFilm = null;      // (lifeFilm: the film that is playing. `cine` itself is declared far below, and a stage may ask for a look while it is being built)
+function lifeLay() {
+  const now = performance.now() / 1000, L = CH.filmLife;
+  if (state === 'cine' && cine) {
+    if (lifeC !== cine) { lifeC = cine; LIFE.begin(cine.name || '', LIFE.declOf(L, cine.name)); }
+    return LIFE.lay({ t: cine.t, dur: cine.dur, event: evActive(), now, black: cine.dark });
+  }
+  if (state === 'play' && L.play && !tag.on) {      // (the breath alone, and only where a chapter asks for it: a mark and a tap are read from the lens as it is)
+    if (lifeC !== 'play') { lifeC = 'play'; lifeT0 = now; const D = LIFE.declOf(L, 'play'); LIFE.begin('play', D ? { breath: D.breath } : null); }
+    return LIFE.lay({ t: now - lifeT0, dur: Infinity, event: evActive(), now });
+  }
+  lifeC = null; return false;
+}
+/* a film's look coming (d) or going (null): grade.film 1 while it is on, 2 while it goes out */
+function gradeFilm(d) {
+  const was = gradeOf(grade.decl && grade.cur ? grade.cur : null, GRADE_NONE), within = !!d && grade.film === 1 && grade.filmOf === lifeFilm; if (d) grade.filmOf = lifeFilm;      // (within one film: its next place, at a cut)
+  grade.src = d; grade.film = d ? 1 : 2;
+  if (d) { grade.decl = gradeOf(d, GRADE_NONE); gradeBuild(); }
+  grade.cur = was; grade.from = was; grade.to = d ? gradeOf(grade.decl, GRADE_NONE) : gradeOf(null, GRADE_NONE); grade.t = 0; grade.secs = 0.9; grade.last = performance.now();
+  if (within || (d && lifeFilm && lifeFilm.dark && lifeFilm.t < 0.5)) { grade.cur = grade.to; grade.from = grade.to = null; grade.t = 1; }
+}
 function gradeBuild() {
   if (grade.mesh) return;
   const mat = new THREE.ShaderMaterial({
@@ -3035,7 +3064,9 @@ function gradeFree() { if (grade.tex) grade.tex.dispose(); grade.tex = null; gra
    kitReset puts it back at once (gradeReset) */
 function gradeSync() {
   const d = gradeDeclOf(CH);
-  if (d === grade.src) return;
+  if (d === grade.src) { if (grade.film === 2 && !grade.to) { grade.film = 0; grade.decl = grade.cur = null; gradeFree(); focusFree(); } return; }      // (seam 111: a film's look has gone out)
+  if (grade.src !== undefined && (d ? CH.filmLife && !(CH.render && CH.render.grade) : grade.film === 1)) { gradeFilm(d); return; }
+  grade.film = 0;
   grade.src = d;
   if (!d) { grade.decl = grade.cur = grade.from = grade.to = null; gradeFree(); focusFree(); return; }
   grade.decl = gradeOf(d, GRADE_NONE); grade.cur = gradeOf(grade.decl, GRADE_NONE); grade.from = grade.to = null; grade.t = 1;
@@ -3154,7 +3185,8 @@ function focusDepthPass() {
    shown and every light kept as it stands, into a target of its own: the shot that first asks for the focus has nothing
    left to make. Only for a chapter with a film look (the focus rides it); every other chapter never comes here. */
 function focusWarm() {
-  if (!gradeDeclOf(CH)) return;
+  if (CH.filmLife) { LIFE.warm(CH.filmLife); if (LIFE.asksLook(CH.filmLife)) gradeBuild(); }      // (seam 111: whoever a film may look at is read under the cover, and a film's look has its program made there)
+  if (!gradeDeclOf(CH) && !(CH.filmLife && LIFE.asksFocus(CH.filmLife))) return;
   if (!focus.mat) focus.mat = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
   const left = o => { const ms = Array.isArray(o.material) ? o.material : [o.material];
     return o.isSprite || o.isPoints || o.isLine || Object.prototype.hasOwnProperty.call(o, 'onBeforeRender') ||
@@ -12240,6 +12272,7 @@ function kitReset() {
   kitCaps = null;                   // v21.30: and no caption left up from the run before
   popClear(); cutInOff(); barsReset();   // v28.0 (seams 77 to 79): no word, cut-in or drawn-in bar left from the run before
   mothOff();                        // v33.0 (seam 92): nor a moth at its lamp
+  if (lifeC) { lifeC = null; LIFE.forget(); }   // v35.0 (seam 111): nor a hand still on the lens
   wxReset();                        // v24.0: no rain and no lightning left over from the run before (S45)
   if (led.open) ledgerFinish('force'); else if (led.root) { led.k = led.to = 0; led.root.visible = false; }   // v24.0 (S43)
   kitPose = 'standing'; eyeY = 1.62; poseFrom = poseTo = 1.62; poseT = 1; pitchLo = -1.2; pitchHi = 1.2;
@@ -12370,7 +12403,7 @@ function kitFilm(key, opts = {}) {
   }, Number.isFinite(+opts.startFade) ? +opts.startFade : kitFadeNow);
   c = cine;
   c.film = true;                 // a skip by gesture may re-lock the mouse (skipFilmOrScene): play follows
-  c.inPlay = key;
+  c.inPlay = key; c.name = key;  // (seam 111: `name`, what a film is called in `filmLife`)
   /* v23.0 · THE FORTY-FIRST SEAM: `noSkip` — a film that must be SEEN, the first time: no Skip button and its keys
      ignored for the whole film (episode 3 chapter 5 passes it only while the chapter has never been completed —
      ctx.sealedBefore — for the three possessions and the counter's two films, the purpose's own words). A
@@ -23246,7 +23279,7 @@ function playCineFn(sceneFn, onDone, startFade = 0) {
   camLens(CAM_FOV);                // v6.12: and on the chapter's own lens
   sceneFn(c, snap, sceneApi(c));
   c.dur = c.tracks.reduce((m, tr) => Math.max(m, tr.t1), 1);
-  cine = c;
+  cine = c; lifeFilm = c;
   state = 'cine';
   /* scene audio is authored: a play-state narration still talking when the
      scene starts would run straight over the scene's own first line (ch4's
@@ -23272,7 +23305,7 @@ function playCineFn(sceneFn, onDone, startFade = 0) {
   cutInOff(); popClear();                    // v28.0 (seams 77, 78): play's cut-in and words end on the film's first frame (v11.4)
   cineFadeEl.classList.remove('clearing');   // a scene owns the fade outright
   cineFadeTint('');                          // (v25.5) and it opens on the black's own colour
-  cineFadeEl.style.opacity = String(startFade);
+  cineFadeEl.style.opacity = String(startFade); c.dark = startFade >= 1;      // (seam 111: whether it begins on black)
   document.exitPointerLock?.();
 }
 /* A choice with no scene falls straight through to its outcome card rather
@@ -23287,6 +23320,7 @@ const playCine = (i, onDone) => {
     return;
   }
   playCineFn(sceneFn, onDone);
+  cine.name = 'end' + 'ABCDEFGH'[i];      // (seam 111)
 };
 
 function cineSeek(t) {
@@ -23369,7 +23403,7 @@ function clearCineFade() {
 function cineEnd() {
   const c = cine;
   if (!c) return;
-  cine = null;
+  cine = null; lifeFilm = null;
   cineDuck = null;                  // the room tone comes back up with the world
   camLens(CAM_FOV);                 // v6.12: a borrowed lens is always given back
   if (cineMusicK !== 1) { cineMusicK = 1; musicRamp(musicVolNow(), 1.5); }   // v6.6: and the music, if a film held it
@@ -24317,6 +24351,7 @@ function enterWorld(place, opts = {}) {
         worldWord(false);          // v15.3: the word stays until the film is actually starting
         playCineFn(intro, card, 1);
         cine.film = true;          // v6.4: a skip by gesture may re-lock the mouse (skipFilmOrScene)
+        cine.name = 'intro';       // (seam 111)
       });
     }, WORLD_CAP, true));
   });
@@ -24652,6 +24687,7 @@ $('epBtn')?.addEventListener('click', () => {
       if (!closingOn) return;
       playCineFn(CH.closing, () => { closingOn = false; end(); }, 1);
       cine.film = true;                  // (a skip by gesture may re-lock the mouse, as an opening's)
+      cine.name = 'closing';             // (seam 111)
     });
     return;
   }
@@ -25840,6 +25876,7 @@ function tick(now = 0) {
   const sD = performance.now();            // v33.0 (R109): the drawing's own time
   if (forceDraw > 0) forceDraw--;
   if (shadowDirty > 0) { renderer.shadowMap.needsUpdate = true; shadowDirty--; }
+  if (CH.filmLife) lifeLay();                // v35.0 (seam 111): a hand on the lens, for this one picture
   cullInstances(camera, renderer.shadowMap.needsUpdate || renderer.shadowMap.autoUpdate);   // v15: INSTANCE CULLING
   /* v27.0: SPIRIT VISION (the fiftieth seam). While its wave is out or moving, the world, his hands and the spirits are
      drawn through it (src/vision.js) and the letterbox's band is not used (the pass reads the whole picture); the
@@ -25898,7 +25935,7 @@ function tick(now = 0) {
   if (press.k > 0.002) pressPass(band);   // v29.0 (seam 81): kit.press — a no-op unless a chapter asked
   if (smear.k > 0.002 || smear.at >= 0) smearPass();   // v22.0: kit.smear — a no-op unless a chapter asked
   if (grade.decl) gradePass(band);       // v33.0 (seam 94): the film's look — a no-op unless the chapter declares it
-  } finally { camera.encSeen = null; if (band) renderer.setScissorTest(false); stallLog.drawMs = performance.now() - sD; stallLog.ownMs = performance.now() - stallLog.t0; }   // never left on, whatever a pass did
+  } finally { if (LIFE.laid) LIFE.off(); camera.encSeen = null; if (band) renderer.setScissorTest(false); stallLog.drawMs = performance.now() - sD; stallLog.ownMs = performance.now() - stallLog.t0; }   // never left on, whatever a pass did
 }
 /* v15: THE LETTERBOX IS NOT SHADED. Every film and scene draws two opaque
    black bars (11vh each, over the canvas) — 22 % of the frame nobody can
@@ -26281,6 +26318,7 @@ async function skelLab(key, o = {}) {
   return out;
 }
 window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
+  life: () => LIFE.report(),       // v35.0 (seam 111): what is laid on the lens, its cuts, whom it looks at
                  /* v33.0 (seam 103): the chapter card as an opening film hands it on, over the picture or not, for the fixture's
                     proof (cardOverAbsent, cardOverOn); nothing in the game calls it */
                  chapterCard: (then, afterFilm, over) => playChapterCard(then || (() => {}), !!afterFilm, !!over),
