@@ -1,0 +1,14 @@
+{
+ "id": "24210457-HOWED",
+ "by": "H-OWED",
+ "commit": "5f1e26b241f981f556018a90a7f726d394d64132",
+ "jobs": [
+  {
+   "name": "phonetest",
+   "run": "node tools/hud/phonetest.mjs",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "24210457-HOWED.patch"
+}
