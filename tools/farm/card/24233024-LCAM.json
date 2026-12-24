@@ -1,0 +1,32 @@
+{
+ "id": "24233024-LCAM",
+ "by": "L-CAM",
+ "commit": "24b01a1d27551131b3aa96280a45d3bcfe22a5f0",
+ "jobs": [
+  {
+   "name": "motion desk",
+   "run": "QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "motion phone",
+   "run": "FRAME=phone QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "faces",
+   "run": "node tools/face/lates.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "every chapter",
+   "run": "node runtests.mjs chapter && node tools/namescan.mjs | tail -n 3 && node tools/askscan.mjs | tail -n 3",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "24233024-LCAM.patch"
+}
