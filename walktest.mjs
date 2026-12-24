@@ -42,7 +42,7 @@ for (const key of (process.env.WALK_ONLY ? KEYS.filter(k => process.env.WALK_ONL
   where = key;
   await p.goto(PAGE + '?ch=' + key);
   await p.click('#startBtn');
-  await toPlay(p, 180000);
+  await toPlay(p, 420000);                          // (24 Dec 2026: 180 s until then; the finale's street and rooms take longer than that to come on GitHub's machines, which draw in software: its walk was red there on every build, with nothing wrong in it)
   await p.waitForTimeout(4000);
 
   /* v26.18: the flood is a function of the ground it is asked for: null is the first frame (from the spawn and every

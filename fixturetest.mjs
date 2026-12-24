@@ -2903,20 +2903,23 @@ await mark('bed.focus');
 /* the miss is priced in AWARENESS here, which nothing but a minigame guard
    touches (none is worn by now) — sanity would be soaked by the amulet's ward */
 const awG = await p.evaluate(() => { window.__enc.stats.awareness = 40; return 40; });
-r = await runEvent({ kind: 'focus', graded: true, targets: [{ sx: 0.5, sy: 0.5, label: 'here' }, { sx: 0.5, sy: 0.5 }], each: 3,
+/* (24 Dec 2026: red on the live build three runs of four on a crowded machine, for one reason in two shapes. The tap on nothing was sent before a frame had put the second light in its place, and the event lets such a press go by (it says why, main.js 'focus'): two drawn frames are waited for now. And "at once" was half a second to a
+   second and a half of the event's clock, less than four words between this file and a slow page take: it has times of its own here, ten times the game's) */
+r = await runEvent({ kind: 'focus', graded: true, targets: [{ sx: 0.5, sy: 0.5, label: 'here' }, { sx: 0.5, sy: 0.5 }], each: 30, react: [5.5, 8.5, 12, 16],
                      missCost: 3, penalty: { stat: 'awareness' }, award: { stat: 'sanity', per: 1, hi: 6 } },
                    async () => {
   await untilDot();
   K.focusLabel = await p.evaluate(() => document.querySelector('#evDot .dlab').textContent === 'here'
     && document.getElementById('evDot').classList.contains('graded'));
   await tapOnce();                                                            // at the centre, at once: a high band
-  await untilIdx(1); await untilDot();
+  await untilIdx(1); await untilDot(); await p.evaluate(() => window.__clk.frames(2));
   await p.evaluate(() => { window.__enc.evPress(5, 5); window.__enc.evRelease(); });   // the corner: nothing there
   await untilIdx(1);
   await p.evaluate(() => { window.__enc.evPress(); window.__enc.evRelease(); });
 });
 K.focusGraded = r.kind === 'focus' && r.band.length >= 2 && r.band[0] >= 1 && r.band.includes(-4);
 K.focusMissCosts = await p.evaluate((a0) => Math.abs(window.__enc.stats.awareness - (a0 - 3)) < 1e-9, awG);
+if (!K.focusGraded || !K.focusMissCosts) console.log('focus graded parts:', JSON.stringify(r), 'awareness', await p.evaluate(() => window.__enc.stats.awareness), 'from', awG);
 /* v21.1: a graded light the player never turns to still expires — out of
    sight for `lost` seconds running it is MISSED, as if its ring had closed
    (the event used to wait for ever). Both lights stand behind the lens */
@@ -5465,8 +5468,9 @@ K.tagGoneWithChapter = await p.evaluate(() => {
       R.tiles = P0.tiles.length === 2 && P0.tiles[0].id === 'a' && P0.tiles[0].on && !P0.tiles[1].on && P0.tiles[0].name === 'GOLD' && P0.tiles[1].title === 'THE SECOND';
       R.pics = P0.tiles.every(t => t.pic);
       R.shown = cs.display === 'flex' && getComputedStyle(document.getElementById('tagSw')).display === 'none';
-      const r = document.querySelector('#tagParty .tpTile[data-id="b"]').getBoundingClientRect();
-      R.atEdge = Math.abs(r.right - innerWidth) < 1 && r.top > innerHeight * 0.3 && r.bottom < innerHeight * 0.55;
+      /* (24 Dec 2026: once it has come to rest: what the page puts up as a fight opens moves it aside for a moment, and on a crowded machine it was read in that moment, on the live build too) */
+      const tb = () => document.querySelector('#tagParty .tpTile[data-id="b"]').getBoundingClientRect(), t0 = performance.now(), at = () => { const r = tb(); return Math.abs(r.right - innerWidth) < 1 && r.top > innerHeight * 0.3 && r.bottom < innerHeight * 0.55; };
+      { const r = tb(); R._first = [r.left, r.top, r.right, r.bottom].map(Math.round); } R.atEdge = await poll(at, 15000); { const r = tb(); R._b = [r.left, r.top, r.right, r.bottom].map(Math.round); R._ms = Math.round(performance.now() - t0); }
       /* (v28.0, the seventy-first seam: the played one's arrow, declared here, stands over the played body: on, his, and
          above where his body's feet are drawn) */
       { const A = document.getElementById('tagArrow'), ar = A.getBoundingClientRect(), b = kit.tagState().bodies.find(q => q.id === 'a');
