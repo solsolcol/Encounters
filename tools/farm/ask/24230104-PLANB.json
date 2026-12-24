@@ -1,0 +1,56 @@
+{
+ "id": "24230104-PLANB",
+ "by": "PLAN-B",
+ "commit": "2ed2dfb6b84e7d594db5f33df078995b71f586e5",
+ "jobs": [
+  {
+   "name": "pb e4c3 1 phone",
+   "run": "bash farm-with/ft.sh e4c3 bothT j-e4c3-1.json phone",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "pb e4c3 2 phone",
+   "run": "bash farm-with/ft.sh e4c3 bothT j-e4c3-2.json phone",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "pb e4c5 1 phone",
+   "run": "bash farm-with/ft.sh e4c5 all j-e4c5-1.json phone",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "pb e4c5 2 phone",
+   "run": "bash farm-with/ft.sh e4c5 all j-e4c5-2.json phone",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "pb e4c3 1 desk",
+   "run": "bash farm-with/ft.sh e4c3 bothT j-e4c3-1.json desk",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "pb e4c3 2 desk",
+   "run": "bash farm-with/ft.sh e4c3 bothT j-e4c3-2.json desk",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "pb e4c5 1 desk",
+   "run": "bash farm-with/ft.sh e4c5 all j-e4c5-1.json desk",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "pb e4c5 2 desk",
+   "run": "bash farm-with/ft.sh e4c5 all j-e4c5-2.json desk",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "24230104-PLANB.patch"
+}
