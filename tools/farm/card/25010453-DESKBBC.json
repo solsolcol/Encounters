@@ -1,7 +1,7 @@
 {
- "id": "25004932-DESKBBC",
+ "id": "25010453-DESKBBC",
  "by": "DESK-B-BC",
- "commit": "a04f1d84c5995ad8478c07a8a7fa0bd23c2a79dc",
+ "commit": "d2580d2729648bf49a33e0fdd23dfa2a3a9f6baf",
  "rank": 0.5,
  "jobs": [
   {
@@ -29,5 +29,5 @@
    "want": "build browser"
   }
  ],
- "patch": "25004932-DESKBBC.patch"
+ "patch": "25010453-DESKBBC.patch"
 }
