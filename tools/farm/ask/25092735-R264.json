@@ -1,0 +1,27 @@
+{
+ "id": "25092735-R264",
+ "by": "R264",
+ "commit": "bce305463db1b8ae91c94124e41f9b2f6e3e3533",
+ "rank": 0.0,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "r264 what is drawn hers",
+   "run": "TOP=40 node tools/gpu/unseen.mjs e5c5 hers | cut -c1-420",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "r264 what is drawn room",
+   "run": "TOP=24 node tools/gpu/unseen.mjs e5c5 room | cut -c1-420",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "r264 cost hers room",
+   "run": "COST=1 SLOW=4 BASE=$PWD/dist ENC_DIST=$PWD/dist OUT=$FARM_OUT node tools/gpu/hsame.mjs e5c5 phase:hers phase:room | tail -n 40 | cut -c1-300",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ]
+}
