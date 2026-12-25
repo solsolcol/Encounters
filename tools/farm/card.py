@@ -306,7 +306,8 @@ def lanes():
         J = sorted(p.name for p in JOBS.iterdir()); full = int((F / 'browsers').read_text()) if (F / 'browsers').exists() else BROWSERS
         for at in J:
             # PLACES ARE GIVEN BY WHAT THE MACHINE STILL HAS, NOT BY A NUMBER (MAIN, 25 Dec 2026, 06:23): the next begins while a plain sum still takes nearly its time at rest and the kernel answers at once; and one after another, or ten have begun before the first has weighed anything (a job is heaviest fifteen seconds after it began, when its page opens)
-            if feel > 2.2 or PULSE['ms'] > .3 or young >= (8 if feel < 1.3 else 5 if feel < 1.7 else 2): break
+            # AND NOT PAST THREE AND A HALF THOUSAND THREADS (six jobs of the farm always): the real work of all together, read half a minute a line for two hours (pulse.log): 8 cores with one to two thousand of them, 4.9 with two and a half, 3.3 to 4.6 with four to five, 1.8 with seven (a page in Chrome is 130, one of plain Node eleven)
+            if feel > 2.2 or PULSE['ms'] > .3 or young >= (8 if feel < 1.3 else 5 if feel < 1.7 else 2) or len(run) >= 6 and PULSE['threads'] + 130 * young > 3500: break
             if sum(weight(*r[5]) for r in run if r[5]) + weight(*at.split('_')[1:]) > 2.5 * n: continue
             k, id_, i = at.split('_'); lt = light(id_, i); W = [r for r in run if not r[3]]
             if rel and not lt: continue      # (behind a release only what opens no browser, on the half of the cores it leaves)
