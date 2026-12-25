@@ -11,9 +11,9 @@
    card.py busy                    how many of these jobs run, wait and have ended
    card.py builds                  EVERY NEW BUILD NUMBER runs here, by itself, the tests that need a card (farm.py list @card), as GitHub's machines run all the others: what each said, build by build, and a red's own words
 AN ASK'S COPY IS ITS OWN: only what nobody writes is shared by hard links (the assets, the packages, git's objects). Everything else is copied: the motion check writes its pass into the tree, an assembled chapter is written over the old one, and a linked file written in place is changed in every copy at once."""
-import sys, os, json, re, subprocess, time, pathlib, fcntl, shutil, signal, threading
-CARD = os.environ.get('FARM_CARD') or 'card'      # (the folder its asks lie in: card, the second machine; card1, THE FILMS' LANE ON THE FIRST: three jobs at once at the most, in its places four to six, nothing new while a build is being made or checked, no build's suite)
-LANES, FREE, BROWSERS = int(os.environ.get('FARM_LANES') or (3 if CARD == 'card1' else 10)), 3.0, 7      # (NOTHING NEW WHILE SEVEN BROWSERS ARE OPEN ON THE WHOLE MACHINE, whoever opened them; measured 24 Dec 2026 over 190 stretches of ten seconds, the real work of all pages together: 4 to 7 browsers 5.1 cores, 8 to 11 3.9, 12 to 15 1.7, 16 to 43 1.3 to 2.0, the rest is the sandbox's own kernel; a walk that had taken 200 s in the crowd took 20. `echo 16 > /root/farm/browsers` to try another number)
+import sys, os, json, re, subprocess, time, pathlib, fcntl, shutil, signal, threading, ctypes
+CARD = os.environ.get('FARM_CARD') or 'card'      # (the folder its asks lie in: card, the second machine; card1, THE FIRST, which makes every build: nothing new while one is being made or checked, and what runs stands still until it is out (hush); of films, three at once at the most. Until 25 Dec 2026, 05:45, it took films alone and stood empty while 212 of our jobs waited on GitHub. Its kernel is hardly touched by a crowd: seventeen jobs at once 11 cores of real work and 1 to 5 of kernel, a walk in 35 to 45 s where GitHub takes 105 and the second machine 330)
+LANES, FREE, BROWSERS = int(os.environ.get('FARM_LANES') or (22 if CARD == 'card1' else 10)), .15 * os.cpu_count(), 99 if CARD == 'card1' else 7      # (NOTHING NEW WHILE SEVEN BROWSERS ARE OPEN ON THE WHOLE MACHINE, whoever opened them; measured 24 Dec 2026 over 190 stretches of ten seconds, the real work of all pages together: 4 to 7 browsers 5.1 cores, 8 to 11 3.9, 12 to 15 1.7, 16 to 43 1.3 to 2.0, the rest is the sandbox's own kernel; a walk that had taken 200 s in the crowd took 20. `echo 16 > /root/farm/browsers` to try another number)
 F = pathlib.Path('/root/farm'); BASE = F / 'base'; JOBS = F / 'jobs'; URL = 'https://github.com/solsolcol/encounters'; B = 'claude/vigilant-maxwell-frsy11'
 def sh(c, cwd=None, **k): return subprocess.run(['bash', '-c', c], cwd=cwd, capture_output=True, text=True, **k)
 def say(*a): print(time.strftime('%H:%M:%S', time.gmtime()), *a, flush=True)
@@ -51,7 +51,34 @@ def lay(a, w, id_):
         if r.returncode or not (w / 'dist/index.html').exists(): return 'it does not build: ' + (w / '.build.txt').read_text()[-600:]
     (w / '.ready').write_text(f'{time.time() - t:.0f}'); return ''
 
+def family(top):
+    """whoever descends from these, by their fathers, never by a name"""
+    F_ = {}
+    for p in os.listdir('/proc'):
+        if p.isdigit():
+            try: F_.setdefault(int(open(f'/proc/{p}/stat').read().rsplit(')', 1)[1].split()[1]), []).append(int(p))
+            except (OSError, ValueError): pass
+    L, K = list(top), []
+    while L: q = F_.get(L.pop(), []); K += q; L += q
+    return K
+
+def clear(p):
+    """A JOB THAT IS OVER, OR PAST ITS TIME, TAKES WITH IT EVERYBODY IT BEGAN (25 Dec 2026, 05:15 UTC: 939 processes on the second machine, a page that did not open in 240 s). A browser stands in a group of its own, given it by the tool that opens it, and stayed behind whenever that tool was stopped.
+    Whoever loses his father comes to this process (the kernel's own rule, asked for as the job begins), so nobody gets away: its own group first, then whoever still descends from here, until there is nobody"""
+    try: os.killpg(p.pid, signal.SIGKILL)
+    except ProcessLookupError: pass
+    for _ in range(40):
+        while True:
+            try:
+                if not os.waitpid(-1, os.WNOHANG)[0]: break
+            except ChildProcessError: return
+        for q in family([os.getpid()]):
+            try: os.kill(q, signal.SIGKILL)
+            except OSError: pass
+        time.sleep(.1)
+
 def job(id_, n):
+    ctypes.CDLL(None).prctl(36, 1, 0, 0, 0)      # (PR_SET_CHILD_SUBREAPER: see clear())
     a = json.loads((F / 'asks' / id_ / 'ask.json').read_text()); j = a['jobs'][n - 1]; o = F / 'out' / id_ / f'{n:02d}'; o.mkdir(parents=True, exist_ok=True); w = F / 'w' / id_; no = F / 'out' / id_ / 'NOT_RUN'; t0 = time.time()
     with Lock(F / 'w' / (id_ + '.lock')):
         if not (w / '.ready').exists() and not no.exists():
@@ -68,8 +95,7 @@ def job(id_, n):
             p = subprocess.Popen(['nice', '-n', '5', 'bash', '-c', j['run']], cwd=w, env=env, stdout=q, stderr=subprocess.STDOUT, start_new_session=True)
             try: x = p.wait(timeout=int(j.get('mins') or 40) * 60); V['verdict'] = 'ok' if x == 0 else f'RED: exit {x}'
             except subprocess.TimeoutExpired: V['verdict'] = f'LATE: stopped after {j.get("mins")} minutes'
-            try: os.killpg(p.pid, signal.SIGKILL)      # (whatever it left behind: a browser with no father)
-            except ProcessLookupError: pass
+            clear(p)
           # (a browser taken away from outside, as when somebody stops every browser on the machine, is no answer: once more. Nor is a harness that only ran out of its waiting time while twenty pages were opening beside it, 24 Dec 2026, build 205's `step`)
           if V['verdict'] == 'ok' or go == 2 or not re.search(rb'browser has been closed|browserType\.launch|Target closed|Browser closed|name: .TimeoutError', (o / 'words.txt').read_bytes()): break
           V['again'] = 1; print('once more:', j['name']); shutil.copy(o / 'words.txt', o / 'words-first.txt')
@@ -120,30 +146,85 @@ def fetch(push, folder, names=None):
         (d / 'ask.json').write_text(json.dumps(a)); new.append(id_)
     return new
 
-SEEN = {}
+SEEN, PULSE, FATHERS = {}, {'ms': 0., 'user': 0., 'kernel': 0., 'bad': 0, 'good': 0, 'full': False}, {}
 def used(was):
-    """the cores at work since it was last asked, by every process's own clock (this machine's load reads 0 whatever it does)"""
-    D = {}
+    """the cores at work since it was last asked, by every process's own clock (this machine's load reads 0 whatever it does); and how long the kernel takes to say it (PULSE)"""
+    D, t0, n = {}, time.time(), 0; FATHERS.clear()
     for p in os.listdir('/proc'):
         if p.isdigit():
             try:
-                r = open(f'/proc/{p}/stat').read().rsplit(')', 1)[1].split()
+                t1 = time.perf_counter(); r = open(f'/proc/{p}/stat').read().rsplit(')', 1)[1].split(); n += 1; PULSE['sum'] = PULSE.get('sum', 0.) + time.perf_counter() - t1
                 if r[0] == 'Z': continue
-                D[p] = int(r[11]) + int(r[12]); k = SEEN.get(p, [0, False])
+                D[p] = (int(r[11]), int(r[12])); FATHERS[p] = (r[1], int(r[19])); k = SEEN.get(p, [0, False])
                 if k[0] < 3: k = [k[0] + 1, '--type=gpu-process' in open(f'/proc/{p}/cmdline').read()]      # (a process just born has not yet its own words: looked at three times)
                 SEEN[p] = k
             except OSError: pass
     for p in [p for p in SEEN if p not in D]: del SEEN[p]
-    t = time.time(); return D, t, sum(c - was[0].get(p, c) for p, c in D.items()) / os.sysconf('SC_CLK_TCK') / max(.1, t - was[1]) if was else 99.0
+    t = time.time(); PULSE['ms'] = 1000 * PULSE.pop('sum', 0.) / max(1, n); hz = os.sysconf('SC_CLK_TCK') * max(.1, t - was[1]) if was else 1
+    for i, w in enumerate(('user', 'kernel')): PULSE[w] = sum(c[i] - was[0].get(p, c)[i] for p, c in D.items()) / hz if was else 0.
+    return D, t, PULSE['user'] + PULSE['kernel'] if was else 99.0
+
+def crowded():
+    """THE MACHINE ITSELF SAYS WHEN IT CARRIES NO MORE, and nothing new begins until it has room again: no job here, no browser at the door (tools/gpu/seat.sh reads /root/farm/full), no page of plain Node (tools/filmcheck/plainpage.mjs). It is the sandbox's kernel that a crowd wears out, and it shows in two ways, both read every two seconds (25 Dec 2026):
+    how long it takes to say what ONE process does: 0.3 to 2 ms with eighteen pages and a hundred programs of plain Node; 6 ms at 05:16 with fifteen pages and three hundred of them, 80 ms at 05:18, when pages no longer opened; and how many cores it takes for itself: up to twice the pages' own work is a full machine, more is one that stands in its own way"""
+    P = PULSE; bad = P['ms'] > 5 or P['kernel'] > 12 and P['kernel'] > 2.2 * P['user']; good = P['ms'] < 3 and not (P['kernel'] > 10 and P['kernel'] > 1.8 * P['user']); P['bad'] = P['bad'] + 1 if bad else 0; P['good'] = P['good'] + 1 if good else 0
+    if P['bad'] >= 4 and not P['full']: P['full'] = True; say(f"FULL: nothing new begins (the kernel takes {P['ms']:.1f} ms to say what one process does, {P['kernel']:.1f} cores for itself beside {P['user']:.1f} of real work)")
+    elif P['good'] >= 3 and P['full']: P['full'] = False; say(f"room again ({P['ms']:.1f} ms, {P['kernel']:.1f} and {P['user']:.1f} cores)")
+    (F / 'full').touch() if P['full'] else (F / 'full').unlink(missing_ok=True); return P['full']
+
+JUDGED = {}
+def strays(now_):
+    """WHO WORKS FOR NOBODY IS ENDED, twice a minute: a browser whose opener is gone (its father is the machine's first process: nobody can ask it anything any more), and whatever a job of this farm began and outlived it (its surroundings say whose it was, FARM_OUT, and no such job is at work). By father and by what it is, never by a word in its command; twenty seconds old at the least"""
+    real = {x for x in (*(pathlib.Path(f).read_text().strip() for f in ('/root/chrome.path', '/workspace/chrome.path') if os.path.exists(f)), LEAN) if x}; hz = os.sysconf('SC_CLK_TCK'); up = float(open('/proc/uptime').read().split()[0]); K = []
+    for p, (father, born) in list(FATHERS.items()):
+        if father != '1' or up - born / hz < 20: continue
+        if (p, born) not in JUDGED:
+            try: J = 'browser' if os.readlink(f'/proc/{p}/exe') in real else ''
+            except OSError: J = ''
+            if not J:
+                try: m = re.search(r'(?:^|\0)FARM_OUT=' + str(F) + r'/out/([^/\0]+)/(\d+)', open(f'/proc/{p}/environ').read()); J = m[1] + ' ' + str(int(m[2])) if m else ''
+                except (OSError, ValueError): pass
+            JUDGED[p, born] = J
+        J = JUDGED[p, born]
+        if J == 'browser' or J and J not in now_: K.append(int(p))
+    for q in [k for k in JUDGED if k[0] not in FATHERS]: del JUDGED[q]
+    if K:
+        L = K + family(K); say(f'{len(K)} left behind by whoever began them, ended with their own ({len(L)} processes): ' + ', '.join(sorted({JUDGED.get((str(p), FATHERS[str(p)][1]), '?') for p in K}))[:200])
+        for p in L:
+            try: os.kill(p, signal.SIGKILL)
+            except OSError: pass
+
+def words_():
+    """every process's own command, those of this farm's jobs among them"""
+    for p in list(FATHERS):
+        try: c = open(f'/proc/{p}/cmdline').read()
+        except OSError: continue
+        if 'card.py' in c: yield c.replace('\0', ' ').split()
+
+HUSHED = {}
+def hush(stop, run):
+    """A BUILD GOES BEFORE EVERYTHING (MAIN, 25 Dec 2026): while one is made and checked here, and the cores are taken, every job in hand but a film stands still with all it began, and goes on when they are free again or the build is out. Three minutes at the most: a test's own patience is four"""
+    if stop and time.time() - HUSHED.setdefault('t', time.time()) < 180:
+        for q in family([int(r[0].p) if isinstance(r[0], Old) else r[0].pid for r in run if not (r[5] and film(*r[5]))]):
+            if q not in HUSHED.setdefault('who', set()):
+                try: os.kill(q, signal.SIGSTOP); HUSHED['who'].add(q)
+                except OSError: pass
+    elif HUSHED.get('who'):
+        for q in HUSHED['who']:
+            try: os.kill(q, signal.SIGCONT)
+            except OSError: pass
+        say(f'for a release {len(HUSHED["who"])} processes stood still {time.time() - HUSHED["t"]:.0f} s'); HUSHED['who'] = set()
+    if not stop: HUSHED.clear()
 
 class Old:
     """a job begun by the feed that stood here before this one"""
     def __init__(s, p): s.p = p
     def poll(s): return None if pathlib.Path('/proc/' + s.p).exists() else 0
 def olds():
+    """the jobs begun by the feed that stood here before this one"""
     L = []
     for p in os.listdir('/proc'):
-        try: c = open(f'/proc/{p}/cmdline').read().split('\0') if p.isdigit() else []; L += [(Old(p), 0., slow(*c[c.index('job') + 1:][:2]), (2 if named(*c[c.index('job') + 1:][:2]).startswith('motion check') else 1) if light(*c[c.index('job') + 1:][:2]) else 0, lengthy(*c[c.index('job') + 1:][:2]))] if 'job' in c and c[c.index('job') - 1].endswith('card.py') and 'bash' not in c[0] else []
+        try: c = open(f'/proc/{p}/cmdline').read().split('\0') if p.isdigit() else []; L += [(Old(p), 0., slow(*c[c.index('job') + 1:][:2]), (2 if named(*c[c.index('job') + 1:][:2]).startswith('motion check') else 1) if light(*c[c.index('job') + 1:][:2]) else 0, lengthy(*c[c.index('job') + 1:][:2]), tuple(c[c.index('job') + 1:][:2]))] if 'job' in c and c[c.index('job') - 1].endswith('card.py') and 'bash' not in c[0] else []
         except (OSError, ValueError, TypeError): pass
     return L
 SLOW, KNOWN = {'fixture', 'leak', 'hud motion', 'hud states'}, {}
@@ -160,32 +241,50 @@ QUICK = {'text', 'csp', 'ghost', 'perf', 'hosted', 'title', 'menu', 'state', 'wa
 def lengthy(id_, i):
     """one that holds its place for more than five minutes, or nobody knows how long: seven lanes are always kept for the short ones (25 Dec 2026, 03:12: a phone's HUD, a whole play of the finale and the ways in held every place for twenty to forty minutes, and a check of half a minute stood ten behind them)"""
     return not light(id_, i) and (re.sub(r'^\d+ · ', '', named(id_, i)).split() or [''])[0] not in QUICK
+FILM = re.compile(r'(?<!--check )(?:(?<=^)|(?<=[\s=;&|(]))(?:tools/gpu|farm-with)/(?:rec|recany|hsame)\.mjs\b')      # (farm.py has the same)
+def film(id_, i):
+    """a moving film, or pictures held to the last digit, on the machine that makes the builds: three at once, and never stopped in the middle"""
+    if (id_, i, 'film') not in KNOWN:
+        try: KNOWN[id_, i, 'film'] = CARD == 'card1' and bool(FILM.search(json.loads((F / 'asks' / id_ / 'ask.json').read_text())['jobs'][int(i) - 1]['run']))
+        except (OSError, ValueError, IndexError): return False
+    return KNOWN[id_, i, 'film']
 def slow(id_, i):
     """one of the five to fifteen minutes: three of them at once and no more, or they hold every lane while the short ones wait behind them (25 Dec 2026: six engine tests at once, and 9 jobs done in ten minutes where there had been 30)"""
     return named(id_, i) in SLOW
 
 def lanes():
-    run, was, n = olds(), None, os.cpu_count(); here = pathlib.Path(__file__).resolve(); D, t, u = used(None); was = (D, t)
+    run, was, n = olds(), None, os.cpu_count(); here = pathlib.Path(__file__).resolve(); D, t, u = used(None); was = (D, t); looked = 0
+    for q in family([int(r[0].p) for r in run]):      # (whatever the feed before this one had stopped for a release)
+        try: os.kill(q, signal.SIGCONT)
+        except OSError: pass
     while True:
-        time.sleep(2); D, t, u = used(was); was = (D, t); run = [r for r in run if r[0].poll() is None]; young = sum(t - r[1] < 14 for r in run); B_ = sum(k[1] for k in SEEN.values()); (F / 'state').write_text(f'{len(run)} {u:.1f} {n} {B_}')
-        on = pathlib.Path('/root/release.on')
-        if (on.exists() and time.time() - on.stat().st_mtime < 480) or (F / 'hold').exists(): continue      # (touch /root/farm/hold: nothing new begins)
+        time.sleep(2); D, t, u = used(was); was = (D, t); run = [r for r in run if r[0].poll() is None]; young = sum(t - r[1] < 14 for r in run); B_ = sum(k[1] for k in SEEN.values()); full_ = crowded(); (F / 'state').write_text(f'{len(run)} {u:.1f} {n} {B_} {PULSE["ms"]:.1f} {"full" if full_ else "open"}')
+        if t - looked > 30:
+            looked = t
+            try: strays({' '.join((c[c.index('job') + 1], str(int(c[c.index('job') + 2])))) for c in words_() if 'job' in c and len(c) > c.index('job') + 2 and any(x.endswith('card.py') for x in c)})
+            except Exception as e: say('strays:', e)
+        if full_: continue
+        on = pathlib.Path('/root/release.on'); rel = on.exists() and time.time() - on.stat().st_mtime < 480
+        if CARD == 'card1': hush(rel and u > (.6 if HUSHED.get('who') else .9) * n, run)
+        if rel and (CARD != 'card1' or u > .5 * n) or (F / 'hold').exists(): continue      # (touch /root/farm/hold: nothing new begins)
         most = int((F / 'lanes').read_text()) if (F / 'lanes').exists() else LANES      # (echo 4 > /root/farm/lanes)
         J = sorted(p.name for p in JOBS.iterdir()); full = int((F / 'browsers').read_text()) if (F / 'browsers').exists() else BROWSERS
         for at in J:
             if n - u - 2 * young <= FREE: break      # (one just begun has not yet taken what it will: it is counted as two cores)
             k, id_, i = at.split('_'); lt = light(id_, i); W = [r for r in run if not r[3]]
+            if rel and not lt: continue      # (behind a release only what opens no browser, on the half of the cores it leaves)
             if lt and named(id_, i).startswith('motion check') and sum(r[3] == 2 for r in run) >= 4: continue      # (each has four of those lean browsers at work, and they wear the sandbox's kernel as the others do: 13 of them 3.6 cores of it, 25 Dec 2026)
             new = sum(t - r[1] < 14 for r in W)      # (a job still being laid out has no browser yet: it is counted all the same)
-            if not lt and (len(W) >= most or max(B_ + new, len(W)) >= full or (slow(id_, i) and sum(r[2] for r in W) >= 3) or (most > 10 and lengthy(id_, i) and sum(r[4] for r in W) >= most - 7)): continue
+            fm = film(id_, i)
+            if not lt and (len(W) >= most or (fm and sum(film(*r[5]) for r in run if r[5]) >= 3) or max(B_ + new, len(W)) >= full or (slow(id_, i) and sum(r[2] for r in W) >= 3) or (most > 10 and lengthy(id_, i) and sum(r[4] for r in W) >= most - 7)): continue
             try: (JOBS / at).unlink()
             except FileNotFoundError: continue
             young += 1
-            run.append((subprocess.Popen(['bash', '-c', f'. /root/env.sh; export ENC_RANK={k[:3]}; {"export ENC_SEAT_FROM=4; " if CARD == "card1" else ""}exec python3 -I {here} job {id_} {int(i)}'], stdout=open(F / 'jobs.log', 'a'), stderr=subprocess.STDOUT, start_new_session=True), time.time(), slow(id_, i), 2 if lt and named(id_, i).startswith('motion check') else lt, lengthy(id_, i)))
+            run.append((subprocess.Popen(['bash', '-c', f'. /root/env.sh; export ENC_RANK={k[:3]}; {"export ENC_SEAT_FROM=4; " if CARD == "card1" else ""}exec python3 -I {here} job {id_} {int(i)}'], stdout=open(F / 'jobs.log', 'a'), stderr=subprocess.STDOUT, start_new_session=True), time.time(), slow(id_, i), 2 if lt and named(id_, i).startswith('motion check') else lt, lengthy(id_, i), (id_, i)))
 
 def suite(h, n):
-    """a new build's own tests that stay on a card. One still AT WORK for a build before is not begun again; one that only WAITED for it is taken over: it is the newest build that has to be told"""
-    R = F / 'repo'; r = sh(f"git sparse-checkout set --no-cone /tools/farm/ /tools/net/net.mjs /tools/net/stamps.json /build.py /runtests.mjs /walktest.mjs /hudtest.mjs && git -c advice.detachedHead=false checkout -q -f {h} && python3 -I tools/farm/farm.py list @card && python3 -I tools/farm/farm.py list all && if grep -q '^half' tools/farm/card/on; then echo HALF; python3 -I tools/farm/farm.py list free; fi", R)
+    """a new build's own tests: what is drawn on the second machine, what looks at no picture on the first. One still AT WORK for a build before is not begun again; one that only WAITED for it is taken over: it is the newest build that has to be told"""
+    R = F / 'repo'; r = sh(f"git sparse-checkout set --no-cone /tools/farm/ /tools/net/net.mjs /tools/net/stamps.json /build.py /runtests.mjs /walktest.mjs /hudtest.mjs && git -c advice.detachedHead=false checkout -q -f {h} && python3 -I tools/farm/farm.py list @card && python3 -I tools/farm/farm.py list all && if grep -q '^half\\|^parted' tools/farm/card/on; then echo HALF; python3 -I tools/farm/farm.py list free; fi", R)
     if r.returncode: say(f'build {n}: its list could not be read: ' + r.stderr.strip()[-200:]); return
     at = set()
     for d in (F / 'asks').glob('build-*'):
@@ -194,8 +293,8 @@ def suite(h, n):
             w = next(iter(JOBS.glob(f'*_{d.name}_{i:02d}')), None)
             if w: w.unlink(missing_ok=True); o = F / 'out' / d.name / f'{i:02d}'; o.mkdir(parents=True, exist_ok=True); (o / 'words.txt').write_text(''); (o / 'verdict.json').write_text(json.dumps({'verdict': f'left to build {n}', 'secs': 0, 'all': 0, 'name': a['jobs'][i - 1]['name'], 'last': ''}))
         at |= {a['jobs'][i - 1]['name'] for i in a.get('take') or [] if not (F / 'out' / d.name / f'{i:02d}' / 'verdict.json').exists()}
-    out, _, half = r.stdout.partition('HALF\n'); FREE_ = {j['name'] for l in half.split('\n') if l.startswith('[') for j in json.loads(l)}      # (what looks at no picture runs on GitHub: tools/farm/card/on, "half")
-    A_ = [j for l in out.strip().split('\n') if l.startswith('[') for j in json.loads(l) if j['name'] not in FREE_]; J = [j for i, j in enumerate(A_) if j['name'] not in at and j['name'] not in [k['name'] for k in A_[:i]]]      # (those that need the card first, then all the others)
+    out, _, half = r.stdout.partition('HALF\n'); FREE_ = {j['name'] for l in half.split('\n') if l.startswith('[') for j in json.loads(l)}      # (what looks at no picture: tools/farm/card/on says "parted", and the first machine does it, two to four minutes behind the release; "half", and GitHub does)
+    A_ = [j for l in out.strip().split('\n') if l.startswith('[') for j in json.loads(l) if (j['name'] in FREE_) == (CARD == 'card1')]; J = [j for i, j in enumerate(A_) if j['name'] not in at and j['name'] not in [k['name'] for k in A_[:i]]]      # (those that need the card first, then all the others)
     was = {}
     for v in (F / 'out').glob('build-*/*/verdict.json'): V = json.loads(v.read_text()); was[V['name']] = max(was.get(V['name'], 0), int(v.parent.parent.name[6:]) if V.get('secs', 0) > 5 else 0)
     J.sort(key=lambda j: was.get(j['name'], 0))      # (builds come faster than a whole suite ends: the one that has waited longest for an answer goes first, or the last of the list would never be asked at all)
@@ -223,7 +322,7 @@ def feed():
             try:
                 for id_ in fetch(h, 'tools/farm/' + CARD): queue(id_)
                 b = re.search(r'^BUILD = "(\d+)"', sh(f'git show {h}:build.py', F / 'repo').stdout, re.M); b = b[1] if b else ''
-                if b and last_b and b != last_b and CARD == 'card': suite(h, b)
+                if b and last_b and b != last_b and (CARD == 'card' or 'parted' in sh(f'git show {h}:tools/farm/card/on', F / 'repo').stdout): suite(h, b)
                 last_b = b or last_b
                 for id_ in sh(f'git show {h}:tools/farm/dropped.txt', F / 'repo').stdout.split(): drop(id_)
                 last = h
@@ -236,11 +335,15 @@ def show(id_, name=None):
     was, t = len(seen()), time.time()
     while len(seen()) < len(T) and time.time() - t < 40 and (len(seen()) == was or time.time() - t < 20): time.sleep(1)
     D = seen()
-    for i, V in D.items(): L = [l for l in V['last'].split('\n') if l.strip()]; print(f'{"ok " if V["verdict"] == "ok" else V["verdict"] + " ·"} {V["secs"]} s ({V["all"]} in all) {V["name"]} · {(L[-1] if L else "")[:200]}')
+    for i, V in D.items():
+        L = [l for l in V['last'].split('\n') if l.strip()]; w = O / f'{i:02d}' / 'words.txt'; P = re.findall(r'^=== part (\d+) (\d+) (\d+)$', w.read_text(errors='replace'), re.M) if a.get('parts') and w.exists() else []
+        for q, e, t_ in P: print(f'{"ok " if e == "0" else "RED: exit " + e + " ·"} {t_} s {a["parts"][int(q) - 1]}')
+        print(f'{"ok " if V["verdict"] == "ok" else V["verdict"] + " ·"} {V["secs"]} s ({V["all"]} in all) {V["name"]} · {(L[-1] if L else "")[:200]}')
     print(f'{sum(V["verdict"] == "ok" for V in D.values())} ok, {sum(V["verdict"] != "ok" for V in D.values())} not, {len(T) - len(D)} still at work or waiting; its files: {O}/<nn>/')
 
 def now():
-    """one glance: the cores by their own clocks over eight seconds, the pages' real work beside the kernel's, what runs, what waits and since when"""
+    """one glance: the cores by their own clocks over eight seconds, the card, the places free at the door; then the pages' real work beside the kernel's, what runs, what waits and since when, and what is red in the newest builds' own suites"""
+    n_, CARD1 = os.cpu_count(), (F / 'card1').exists()
     def snap():
         D = {}
         for p in os.listdir('/proc'):
@@ -252,7 +355,13 @@ def now():
     for p in sorted(JOBS.iterdir(), key=lambda p: (F / 'asks' / p.name.split('_')[1] / 'ask.json').stat().st_mtime): _, i, x = p.name.split('_'); A = json.loads((F / 'asks' / i / 'ask.json').read_text()); J.append((A.get('by') or '?', A['jobs'][int(x) - 1]['name'], (time.time() - (F / 'asks' / i / 'ask.json').stat().st_mtime) / 60))
     who = {}; [who.__setitem__(j[0], who.get(j[0], 0) + 1) for j in J]; q = subprocess.run(['nvidia-smi', '--query-gpu=utilization.gpu,memory.used', '--format=csv,noheader'], capture_output=True, text=True).stdout.strip(); done = sum(json.loads(v.read_text()).get('secs', 0) > 5 for v in (F / 'out').glob('*/*/verdict.json') if time.time() - v.stat().st_mtime < 600)      # (what was taken back or left to a newer build ends in a second: not work)
    
-    print(f'{"THE FIRST MACHINE, its films lane" if (F / "card1").exists() else "THE SECOND MACHINE"}: {u + k:.1f} of {n} cores busy ({u:.1f} real work, {k:.1f} the sandbox\'s kernel), {w[0] if w else "?"} browsers open, the card {q}; the farm\'s jobs: {r} run, {len(J)} wait, {done} done in the last ten minutes' + (f'; the oldest waits {J[0][2]:.0f} min ({J[0][1]}, {J[0][0]}); whose: ' + ', '.join(f'{k} {v}' for k, v in sorted(who.items(), key=lambda x: -x[1])[:8]) if J else ''))
+    N_ = int((pathlib.Path('/root/seats').read_text() if os.path.exists('/root/seats') else '').strip() or max(6, n_ // 4)); free = 0
+    for i in range(4 if CARD1 else 1, N_ + 1):      # (a place is a lock the browser itself holds: tools/gpu/seat.sh)
+        try:
+            with open(f'/dev/shm/enc-seats/{i}', 'a') as l: fcntl.flock(l, fcntl.LOCK_EX | fcntl.LOCK_NB); free += 1
+        except OSError: free += not os.path.exists(f'/dev/shm/enc-seats/{i}')
+    reds = [f'{d.name[6:]}: {V["name"]}' for d in sorted((F / 'out').glob('build-*'), key=lambda p: -int(p.name[6:]))[:3] for v in sorted(d.glob('*/verdict.json')) for V in [json.loads(v.read_text())] if V['verdict'].startswith(('RED', 'LATE', 'NOT'))]
+    print(f'{"THE FIRST MACHINE" if CARD1 else "THE SECOND MACHINE"}: {u + k:.1f} of {n} cores busy ({100 * (u + k) / n_:.0f} %), the card {q}, {free} of {N_ - 3 * CARD1} places free{"; FULL: nothing new begins until it has room (the kernel takes " + w[1] + " ms to say what one process does)" if len(w) > 2 and w[2] == "full" else ""}{"; A RELEASE IS ON: the rest stands still" if CARD1 and os.path.exists("/root/release.on") else ""} · {u:.1f} real work and {k:.1f} the sandbox\'s kernel, {w[0] if w else "?"} browsers open; the farm\'s jobs: {r} run, {len(J)} wait, {done} done in the last ten minutes' + (f'; the oldest waits {J[0][2]:.0f} min ({J[0][1]}, {J[0][0]}); whose: ' + ', '.join(f'{k} {v}' for k, v in sorted(who.items(), key=lambda x: -x[1])[:8]) if J else '') + (f'\nRED in a build\'s own suite: {"; ".join(reds)[:600]} (card.py builds)' if reds else ''))
 
 def busy():
     r, u, n, *b = (F / 'state').read_text().split(); q = len(list(JOBS.iterdir())); d = len(list((F / 'out').glob('*/*/verdict.json'))); print(f'{r} of the farm\'s jobs run here, {q} wait, {d} have ended; {u} of {n} cores at work' + (f', {b[0]} browsers open on the whole machine' if b else ''))

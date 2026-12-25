@@ -109,10 +109,10 @@ def keys_of(jobs, o, c, patch):
     import hashlib
     t = tree_of(c, patch); I = sh('git', 'rev-parse', '-q', '--verify', f'{c}:docs/inventory').stdout.strip() if any('tools/inventory' in str(r) for _, r, _ in jobs) else ''
     return [hashlib.sha1('\0'.join([t + (I if 'tools/inventory' in str(r) else ''), patch, str(r), '' if o.get('light') else o.get('want') or 'build browser']).encode()).hexdigest()[:20] for _, r, _ in jobs]
-def secs_of(name, on2):
-    """about how long a job takes there, by its name (seconds)"""
-    n = re.sub(r'^\d+ · ', '', name); T = {'fixture': (4700, 1140), 'hud': (1000, 500), 'hud motion': (1500, 720), 'hud phone': (2400, 3200), 'hud realpage': (1000, 1080), 'hud rewrite': (900, 830), 'hud windows': (900, 540), 'hud bars': (600, 500), 'hud planted': (600, 550), 'hud states': (1500, 900), 'leak': (900, 540), 'step': (400, 170), 'cine': (500, 600), 'resume': (320, 300), 'inv': (230, 280), 'restart': (200, 260), 'menu': (190, 250), 'final': (170, 250), 'pile': (170, 250), 'title': (150, 220), 'tick': (200, 260), 'ghost': (50, 510), 'hosted': (70, 300), 'perf': (130, 300), 'sound': (190, 510), 'motion check': (110, 145), 'every chapter': (30, 38), 'faces on the lines': (15, 20), 'text': (26, 180)}      # (measured, two hours of the night of 24 Dec 2026, on the second machine in its crowd)
-    return T.get(n, (105, 330) if n.startswith('walk') else (45 * n.count(' '),) * 2 if n.startswith('inventory') else (75 * n.count(' '),) * 2 if n.startswith('net ') else (110, 145) if n.startswith('motion') else (260, 300))[1 if on2 else 0]
+def secs_of(name, at):
+    """about how long a job takes there, by its name (seconds): on GitHub, on the second machine, on the first"""
+    n = re.sub(r'^\d+ · ', '', name); k = n.count(' '); T = {'fixture': (4700, 1140, 860), 'hud': (1000, 500, 400), 'hud motion': (1500, 720, 500), 'hud phone': (2400, 3200, 900), 'hud realpage': (1000, 1080, 600), 'hud rewrite': (900, 830, 400), 'hud windows': (900, 540, 400), 'hud bars': (600, 500, 300), 'hud planted': (600, 550, 300), 'hud states': (1500, 900, 600), 'leak': (900, 540, 300), 'step': (400, 170, 100), 'cine': (500, 600, 150), 'resume': (320, 300, 105), 'inv': (230, 280, 50), 'restart': (200, 260, 80), 'menu': (190, 250, 40), 'final': (170, 250, 50), 'pile': (170, 250, 70), 'title': (150, 220, 30), 'tick': (200, 260, 90), 'ghost': (50, 510, 60), 'hosted': (70, 300, 60), 'perf': (130, 300, 60), 'sound': (190, 510, 100), 'state': (105, 300, 50), 'sanity': (105, 300, 60), 'census': (105, 200, 20), 'motion': (105, 200, 15), 'motion check': (110, 145, 80), 'every chapter': (30, 38, 25), 'faces on the lines': (15, 20, 15), 'text': (26, 180, 40)}      # (measured: two hours of the night of 24 Dec 2026, the second machine in its crowd; the first, 25 Dec, 05:45, seventeen jobs at once)
+    return T.get(n, (105, 330, 42) if n.startswith('walk') else (45 * k, 45 * k, 35 * k) if n.startswith('inventory') else (75 * k, 75 * k, 80 * k) if n.startswith('net ') else (110, 145, 60) if n.startswith('motion') else (260, 300, 120))[{'card2': 1, 'card1': 2}.get(at, 0)]
 def turn():
     """how long an ask pushed now waits on GitHub before its first job begins (seconds): what the last asks really waited, or the age of one that still waits. An ask stands in GitHub's line twice, its plan and then its jobs, and no sum over what waits there told that (25 Dec 2026: the sum said one minute, the last three asks had waited six)"""
     import calendar; T = lambda s: calendar.timegm(time.strptime(s, '%Y-%m-%dT%H:%M:%SZ')); now = time.time(); seen = []; still = [0]
@@ -123,18 +123,25 @@ def turn():
         if b and now - min(b) < 900: seen.append(min(b) - a)
         elif not b and r['status'] != 'completed': still.append(now - a)
     return max(sorted(seen)[len(seen) // 2] if seen else 25, max(still))
-def when(k=1):
-    """how long an ask of now and of this rank would wait before it begins, in seconds: (at GitHub, at the second machine). The second machine's by its own lanes: ten of its sixteen places for what was asked of it and goes before this one, each job holding one for as long as such a one takes there (it cannot answer us from there: farm.py now). What opens no browser holds none"""
+LANE = {'card2': 10, 'card1': 14}      # (how many of the farm's own jobs hold a place there at once: the second machine's sixteen places are shared with whoever works on it by hand)
+def on_card(at, k=1):
+    """how long an ask of now and of this rank waits there before it begins, in seconds, by that machine's own lanes: each job asked of it that goes before this one holds one for as long as such a one takes there (the machine cannot answer us: `card.py now`). What opens no browser holds none. And the first machine makes the builds: for three minutes after a push with a new number it begins little else"""
     import heapq
+    with Ledger() as L: J = sorted((x['t'], x['secs']) for x in L if x['at'] == at and not x.get('gone') and x.get('rank', 1) <= k and time.time() - x['t'] < 4000 and not x['name'].startswith(PLAIN))
+    H = [0.] * LANE[at]
+    for t, s in J: heapq.heappush(H, max(heapq.heappop(H), t) + s)
+    w = max(0, H[0] - time.time())
+    if at == 'card1': b = int((sh('git', 'log', '-1', '--format=%ct', '-G', '^BUILD = ', '@{u}', '--', 'build.py').stdout.strip() or '0')); w = max(w, 200 - (time.time() - b))
+    return w
+def when(k=1):
+    """(at GitHub, at the second machine): seconds until an ask of now and of this rank begins"""
     try: g = turn()
     except RuntimeError: g = 0
-    with Ledger() as L: J = sorted((x['t'], x['secs']) for x in L if x['at'] == 'card2' and not x.get('gone') and x.get('rank', 1) <= k and time.time() - x['t'] < 4000 and not x['name'].startswith(PLAIN))
-    H = [0.] * 10
-    for t, s in J: heapq.heappush(H, max(heapq.heappop(H), t) + s)
-    return g, max(0, H[0] - time.time())
+    return g, on_card('card2', k)
 
+WORDS = PLAIN + ('motion check', 'text', 'walk ', 'hud ')      # (known tests, whose answer is their words: they may be done anywhere. What an agent writes himself may leave pictures, and those come home by themselves from GitHub alone)
 def place(o, jobs=()):
-    """where an ask goes, and NOBODY CHOOSES (MAIN, 25 Dec 2026): what makes a moving film or holds pictures to the last digit to the first machine's own lane, three places at the most and every build before it; the five tests that need a card to the second; EVERYTHING ELSE TO GITHUB, and to the second machine only while GitHub's twenty are all at work and it would answer sooner. (A browser's test takes three to six times as long in that machine's crowd: `text` 26 s on GitHub and 181 there, a walk 105 and 336)"""
+    """where an ask goes, and NOBODY CHOOSES (MAIN, 25 Dec 2026): what makes a moving film or holds pictures to the last digit to the first machine, three at once; the tests that need a card to the second; stills to GitHub, whose files come home by themselves; EVERYTHING ELSE TO WHICHEVER OF THE THREE ANSWERS FIRST (MAIN, 25 Dec 2026, 05:38: "Are you making full use of all the machines, cores and gpu", and the first machine stood empty while 212 of our jobs waited on GitHub)"""
     is_on = {k: json.loads(p.read_text()) for k, p in CARDS.items() if p.exists()}; takes = {k for k, d in is_on.items() if not d.get('held')}; w = o.get('on')
     if w in CARDS:
         if w not in is_on: sys.exit(f'{w} is not on (no {CARDS[w]}): ask without --on')
@@ -142,21 +149,27 @@ def place(o, jobs=()):
     if w: return w
     if 'at' not in o:
         if any(FILM.search(str(r)) for _, r, _ in jobs):
-            o['at'] = next((k for k in ('card1', 'card2') if k in takes), 'github'); o['at'] != 'github' and say(f'a moving film, or pictures held to the last digit: it needs the card, and goes to the {"first" if o["at"] == "card1" else "second"} rented machine\'s lane'); return o['at']
+            o['at'] = next((k for k in ('card1', 'card2') if k in takes), 'github'); o['at'] != 'github' and say(f'a moving film, or pictures held to the last digit: it needs the card, and goes to the {"first" if o["at"] == "card1" else "second"} rented machine'); return o['at']
         o['at'] = 'github'
-        if 'card2' in takes:
-            if jobs and all(j[0] in CARD for j in jobs): o['at'] = 'card2'; say('it needs the card: the second rented machine'); return o['at']
-            here, there, full = weigh(jobs, rank(jobs, o))
-            if full and there < here: o['at'] = 'card2'
-            say(f'GitHub\'s machines are {"all at work" if full else "not all at work"}: ' + (f'about {here / 60:.0f} minutes there, {there / 60:.0f} on the second rented one: it goes to the {"rented one" if o["at"] == "card2" else "GitHub ones"}' if full else 'it goes there') + ' (--on github | card2 to have it otherwise)')
+        if takes and not any('filmjob.sh' in str(r) for _, r, _ in jobs):
+            if jobs and 'card2' in takes and all(j[0] in CARD for j in jobs): o['at'] = 'card2'; say('it needs the card: the second rented machine'); return o['at']
+            here, best, full = weigh(jobs, rank(jobs, o)); known = all(j[0] in KNOWN_ or j[0].startswith(WORDS) for j in jobs); at = min((k for k in best if k in takes), key=best.get, default=None)
+            if at and best[at] < here - (0 if known else 60): o['at'] = at
+            say(f'about {here / 60:.0f} minutes on GitHub{" (its machines are all at work)" if full else ""}' + ''.join(f', {best[k] / 60:.0f} on the {NAME[k]}' for k in best if k in takes) + f': it goes to {"GitHub" if o["at"] == "github" else "the " + NAME[o["at"]]} (--on github | card1 | card2 to have it otherwise)')
     return o['at']
+NAME = {'card1': 'first rented machine', 'card2': 'second rented machine', 'github': 'GitHub'}
+KNOWN_ = {'fixture', 'leak', 'step', 'cine', 'resume', 'inv', 'restart', 'menu', 'final', 'pile', 'title', 'tick', 'ghost', 'hosted', 'perf', 'sound', 'state', 'sanity', 'census', 'motion', 'csp', 'bodies', 'blink'}
 
 def weigh(jobs, k, before=0):
-    """(until it is answered on GitHub, until it is answered on the second machine: seconds; whether GitHub's twenty are all at work). An ask is answered when its longest job is, or when a machine's share of all of it is done, whichever is later. `before`: machine-seconds of asks that stand before it in the line at home"""
-    g, c = when(k); a = [secs_of(j[0], 0) + 35 for j in jobs]; b = [secs_of(j[0], 1) for j in jobs]; plain = all(j[0].startswith(PLAIN) for j in jobs)
+    """(until it is answered on GitHub, until it is answered on each rented machine: seconds; whether GitHub's twenty are all at work). An ask is answered when its longest job is, or when a machine's share of all of it is done, whichever is later. `before`: machine-seconds of asks that stand before it in the line at home"""
+    try: g = turn()
+    except RuntimeError: g = 0
+    a = [secs_of(j[0], 'github') + 35 for j in jobs]; plain = all(j[0].startswith(PLAIN) for j in jobs); best = {}
+    for at in LANE: b = [secs_of(j[0], at) for j in jobs]; best[at] = (0 if plain else on_card(at, k)) + 25 + max(max(b, default=0), sum(b) / LANE[at])
     try: W = [j for j in waiting(20) if not j['gone'] and not j['held']]; full = len(W) + min(len(jobs), 4) > 20
     except RuntimeError: full = True
-    return g + before / 20 + max(max(a, default=0), sum(a) / 20), (0 if plain else c) + max(max(b, default=0), sum(b) / 10), full
+    if not full: g = min(g, 25)      # (there are machines free this moment, whatever the last asks had waited)
+    return g + before / 20 + max(max(a, default=0), sum(a) / 20), best, full
 
 def commit_of(o):
     if o.get('build'):
@@ -199,8 +212,8 @@ def rank(jobs, o):
     if re.sub(r'\W', '', o['by']).upper().startswith(('DESKA', 'DESKB', 'HBODY', 'HLENS')): return 0 if film and not old else .5
     return 2 if net else (3 if film else 4) if old else 0 if film else 1
 def line_up(k, jobs, o):
-    """GitHub gives its machines in the order things were pushed, whoever's they are: so an ask waits HERE, in the order of the ranks, until few enough jobs wait there (the finale's checks: under fourteen, whatever is older: under six); only a judge's folder of the finale's is pushed at once, and never stands behind more than those few. When the second machine would answer it sooner, it goes there ('card2'). (A place in the line is a file with the number of this program: it is gone with it)"""
-    n = len(jobs); free = not o.get('on') and CARD2.exists() and not json.loads(CARD2.read_text()).get('held'); looked = time.time()
+    """GitHub gives its machines in the order things were pushed, whoever's they are: so an ask waits HERE, in the order of the ranks, until few enough jobs wait there (the finale's checks: under fourteen, whatever is older: under six); only a judge's folder of the finale's is pushed at once, and never stands behind more than those few. When a rented machine would answer it sooner, it goes there (its name is the answer). (A place in the line is a file with the number of this program: it is gone with it)"""
+    n = len(jobs); free = not o.get('on') and any(p.exists() for p in CARDS.values()) and not any('filmjob.sh' in str(r) for _, r, _ in jobs); looked = time.time()
     D = pathlib.Path('/tmp/enc-farm/line'); D.mkdir(parents=True, exist_ok=True); me = D / f'{k}-{time.time():.2f}-{os.getpid()}-{n}'; mine = json.dumps([o['by'], sorted(j[0] for j in jobs)]); me.write_text(mine); told = 0
     try:
         while k >= 1:
@@ -212,9 +225,10 @@ def line_up(k, jobs, o):
             except RuntimeError: w = 99
             if o['by'] and not o.get('keep') and any(float(q.split('-')[1]) > float(me.name.split('-')[1]) and (D / q).exists() and (D / q).read_text() == mine for q in L): say('a newer ask of yours for the same jobs stands in the line: this one leaves it, and nothing of it is pushed'); sys.exit(4)
             if L and L[0] == me.name and w < (14 if k <= 1 else 6): return
-            if free and time.time() - looked > 45:
-                looked = time.time(); A = sum(int(q.split('-')[3]) for q in L[:L.index(me.name)]) if me.name in L else 0; here, there, full = weigh(jobs, k, A * 185)
-                if full and there < here: say(f'the second rented machine would answer it sooner now (about {there / 60:.0f} minutes, {here / 60:.0f} on GitHub): it goes there'); return 'card2'
+            if free and time.time() - looked > 30:
+                looked = time.time(); A = sum(int(q.split('-')[3]) for q in L[:L.index(me.name)]) if me.name in L else 0; here, best, full = weigh(jobs, k, A * 185)
+                at = min((c for c in best if CARDS[c].exists() and not json.loads(CARDS[c].read_text()).get('held')), key=best.get, default=None)
+                if at and best[at] < here: say(f'the {NAME[at]} would answer it sooner now (about {best[at] / 60:.0f} minutes, {here / 60:.0f} on GitHub): it goes there'); return at
             if not told: told = 1; say(f'in the line at home: {RANKS[int(k)]}, {L.index(me.name) if me.name in L else 0} asks before it, {w} jobs wait on GitHub; it is pushed by itself when its turn comes')
             time.sleep(15)
     finally: me.unlink(missing_ok=True)
@@ -272,7 +286,8 @@ def ask(jobs, o):
     if twin: return twin
     k = o['rk'] = rank(jobs, o)
     if not on2 and not o.get('no-wait') and not o.get('suite'):
-        if line_up(k, jobs, o) == 'card2': o['at'] = 'card2'; return ask(jobs, o)
+        c1 = line_up(k, jobs, o)
+        if c1: o['at'] = c1; return ask(jobs, o)
         twin = None if o.get('twice') else already(KEYS, on2, o)      # (somebody may have asked the same while this one stood in the line)
         if twin: return twin
     id_ = time.strftime('%d%H%M%S', time.gmtime()) + ('-' + re.sub(r'\W', '', o['by'])[:12] if o['by'] else ''); ASK.mkdir(parents=True, exist_ok=True)
@@ -280,7 +295,7 @@ def ask(jobs, o):
     old = [f for f in ASK.iterdir() if f.suffix in ('.json', '.patch') and time.time() - f.stat().st_mtime > 900]; [f.unlink() for f in old]
     over = [] if o.get('keep') else overtaken(jobs, o, KEYS)
     T = None if on2 else together(jobs, o)
-    A = {'id': id_, 'by': o['by'], 'commit': c, 'rank': k, **({'most': int(o['most'])} if o.get('most') else {}), **({'parts': [n for n, _, _ in jobs]} if T else {}), **({'solo': 1} if not on2 and len(T or jobs) == 1 else {}), 'jobs': [dict(name=n, run=r, mins=int(m or o['mins']), want='' if o.get('light') else o.get('want') or 'build browser') for n, r, m in T or jobs]}; paths = [ASK / (id_ + '.json')]
+    A = {'id': id_, 'by': o['by'], 'commit': c, 'rank': k, **({'most': int(o['most'])} if o.get('most') else {}), **({'stay': 1} if o.get('on') == 'github' else {}), **({'parts': [n for n, _, _ in jobs]} if T else {}), **({'solo': 1} if not on2 and len(T or jobs) == 1 else {}), 'jobs': [dict(name=n, run=r, mins=int(m or o['mins']), want='' if o.get('light') else o.get('want') or 'build browser') for n, r, m in T or jobs]}; paths = [ASK / (id_ + '.json')]
     if t:
         if len(t) > 2_000_000: sys.exit('a patch over 2 MB is not sent')
         A['patch'] = id_ + '.patch'; (ASK / A['patch']).write_text(t, encoding='utf-8'); paths.append(ASK / A['patch'])
@@ -288,10 +303,61 @@ def ask(jobs, o):
     e = send(f'farm: {len(jobs)} jobs on {c[:8]}{" with a patch" if o.get("patch") or o.get("with") else ""}{" by " + o["by"] if o["by"] else ""} ({", ".join(n for n, _, _ in jobs)[:120]})', paths, (['tools/farm/dropped.txt'] if over else []) + [str(p.relative_to(R)) for p in old])
     if e: sys.exit(f'THIS ASK DID NOT GO OUT, and nothing of it is left behind: ask it again. Three times it could not be sent: {e}')
     d = HOME / id_; d.mkdir(parents=True, exist_ok=True)
-    with Ledger() as L: L += [dict(key=k, ask=id_, n=i + 1, name=jb[0], by=o['by'], at=at, rank=o['rk'], t=time.time(), secs=secs_of(jb[0], on2), home=str(HOME), patched=bool(o.get('patch'))) for i, (k, jb) in enumerate(zip(KEYS, jobs))]
-    (d / 'ask.json').write_text(json.dumps(dict(A, tip=git('log', '-1', '--format=%H', '--', str(paths[0].relative_to(R))), t=time.time()))); say(f'ASKED {id_}: {len(jobs)} jobs on {c[:8]}{" · ON THE SECOND RENTED MACHINE" if at == "card2" else " · ON THE FIRST RENTED MACHINE, in the films' own lane" if on2 else ""}')
+    with Ledger() as L: L += [dict(key=k, ask=id_, n=i + 1, name=jb[0], by=o['by'], at=at, rank=o['rk'], t=time.time(), secs=secs_of(jb[0], at), home=str(HOME), patched=bool(o.get('patch'))) for i, (k, jb) in enumerate(zip(KEYS, jobs))]
+    (d / 'ask.json').write_text(json.dumps(dict(A, tip=git('log', '-1', '--format=%H', '--', str(paths[0].relative_to(R))), t=time.time()))); say(f'ASKED {id_}: {len(jobs)} jobs on {c[:8]}{" · ON THE SECOND RENTED MACHINE" if at == "card2" else " · ON THE FIRST RENTED MACHINE" if on2 else ""}')
     if on2: say(f'its words, a line a job, waiting up to 40 s for news: mcp__Higgsfield__gpu_rental_exec, session_id {session(at)}, timeout_s 55, command: python3 -I /root/farm/card.py show {id_}\n(a job\'s whole words: ... show {id_} "<its name>"; what it left: /root/farm/out/{id_}/<nn>/)'); sys.exit(3)
     return id_
+
+MOVED = pathlib.Path('/tmp/enc-farm/moved')
+def in_line():
+    """what of our asks has not begun on GitHub, the oldest first: (the ask as it was laid, the numbers of its jobs that wait, when it was pushed, the push)"""
+    import calendar, concurrent.futures as fu
+    dead = set((R / 'tools/farm/dropped.txt').read_text().split('\n')) if (R / 'tools/farm/dropped.txt').exists() else set(); O = []
+    L = [r for r in api('actions/workflows/farm.yml/runs?per_page=100', fresh=20).get('workflow_runs', []) if r['status'] != 'completed' and re.match(r'farm: \d+ jobs? on ', r['display_title'])]
+    with fu.ThreadPoolExecutor(4) as P: Q = list(P.map(lambda r: api(f'actions/runs/{r["id"]}/jobs?per_page=100', fresh=20)['jobs'], L))
+    for r, J in zip(L, Q):
+        plan = next((j for j in J if j['name'] == 'plan'), {}); t = calendar.timegm(time.strptime(r['created_at'], '%Y-%m-%dT%H:%M:%SZ'))
+        for f in sh('git', 'show', '--no-renames', '--diff-filter=AM', '--name-only', '--format=', r['head_sha'], '--', 'tools/farm/ask').stdout.split():
+            if not f.endswith('.json') or pathlib.Path(f).stem in dead: continue
+            try: a = json.loads(sh('git', 'show', f'{r["head_sha"]}:{f}').stdout)
+            except ValueError: continue
+            mine = [j for j in J if j['name'].endswith(' · ' + a['id'])]
+            if mine: on = {j['name'] for j in mine if j['status'] in ('in_progress', 'completed')}; todo = [i for i, j in enumerate(a['jobs'], 1) if j['name'][:80] + ' · ' + a['id'] not in on]
+            else: todo = list(range(1, len(a['jobs']) + 1)) if plan.get('status', 'queued') not in ('in_progress', 'completed') else []      # (its plan has not begun either; one that is being planned this moment is left)
+            if todo: O.append((a, todo, t, r['head_sha']))
+    return sorted(O, key=lambda x: x[2])
+def balance():
+    """NOTHING WAITS ON GITHUB WHILE A RENTED MACHINE HAS ROOM (MAIN, 25 Dec 2026: "what waits for GitHub goes to whichever machine has free cores, by itself"). Whoever stands here waiting for an ask looks to it for all of us, one at a time, twice a minute: an ask that has stood on GitHub for three quarters of a minute, and that a rented machine would begin within a minute and a half by its
+    own lanes, is taken back there and laid in that machine's folder, in one push: what of it has not begun (`<id>m`). Stills stay, and what was asked with --on github"""
+    import fcntl
+    MOVED.mkdir(parents=True, exist_ok=True); l = open(MOVED / 'lock', 'w')
+    try: fcntl.flock(l, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError: return
+    f = MOVED / 'last'
+    if f.exists() and time.time() - f.stat().st_mtime < 30: return
+    f.touch(); takes = [k for k in LANE if CARDS[k].exists() and not json.loads(CARDS[k].read_text()).get('held')]
+    if not takes: return
+    new, told, gone_ = [], [], []; room = {k: on_card(k, 4) for k in takes}
+    for a, todo, t, sha in in_line():
+        J = [a['jobs'][i - 1] for i in todo]
+        if a.get('stay') or time.time() - t < 45 or any('filmjob.sh' in j['run'] for j in J): continue
+        plain = all(j['name'].startswith(PLAIN) for j in J); at = min(takes, key=lambda k: (0 if plain else room[k]) + sum(secs_of(j['name'], k) for j in J) / LANE[k])
+        if not plain and room[at] > 90: continue
+        b = dict(a, id=a['id'] + 'm', jobs=J); b.pop('solo', None); D = R / 'tools/farm' / ROOMS[at]; D.mkdir(parents=True, exist_ok=True); g = D / (b['id'] + '.json')
+        if a.get('patch'):
+            x = sh('git', 'show', f'{sha}:tools/farm/ask/{a["patch"]}')
+            if x.returncode: continue
+            b['patch'] = b['id'] + '.patch'; (D / b['patch']).write_text(x.stdout, encoding='utf-8'); new.append(D / b['patch'])
+        g.write_text(json.dumps(b, indent=1, ensure_ascii=False) + '\n', encoding='utf-8'); new.append(g); gone_.append(a['id']); told.append((a, todo, at, b)); room[at] += sum(secs_of(j['name'], at) for j in J) / LANE[at]
+        if len(told) >= 6: break
+    if not told: return
+    p = R / 'tools/farm/dropped.txt'; Q = [x for x in (p.read_text().split('\n') if p.exists() else []) if x][-80:]; p.write_text('\n'.join(Q + [x for x in gone_ if x not in Q]) + '\n')
+    if send("farm: from GitHub's line to a rented machine with room: " + ', '.join(f'{a["id"]} ({len(todo)}, {at})' for a, todo, at, _ in told)[:140], new, ['tools/farm/dropped.txt']): return
+    with Ledger() as L:
+        for a, todo, at, b in told:
+            for x in L:
+                if x['ask'] == a['id'] and (x['n'] in todo or a.get('parts')): x.update(ask=b['id'], n=1 if a.get('parts') else todo.index(x['n']) + 1, at=at, t=time.time(), secs=secs_of(x['name'], at))
+    for a, todo, at, b in told: (MOVED / (a['id'] + '.json')).write_text(json.dumps({'at': at, 'id': b['id'], 'jobs': a.get('parts') or [j['name'] for j in b['jobs']]}))
 
 def run_of(id_):
     """the run this ask's own push started: the push may have carried other commits after it, so every run since is looked at for its jobs' names"""
@@ -311,6 +377,9 @@ def run_of(id_):
                 if mine: f.write_text(str(r['id'])); return a, str(r['id'])
                 first = False
                 if r['head_sha'] == a['tip'] and r['status'] == 'completed': sys.exit(f'the run of {id_} ended with no machine: its plan read no ask (https://github.com/solsolcol/Encounters/actions/runs/{r["id"]})')
+        if (MOVED / (id_ + '.json')).exists(): m = json.loads((MOVED / (id_ + '.json')).read_text()); say(f'MOVED before it began, as there was room: ON THE {NAME[m["at"]].upper()} now. Its words: mcp__Higgsfield__gpu_rental_exec, session_id {session(m["at"])}, timeout_s 55, command: python3 -I /root/farm/card.py show {m["id"]}'); sys.exit(3)
+        try: balance()
+        except Exception as e: print('balance:', str(e)[:160], file=sys.stderr)
         time.sleep(4)
     sys.exit(f'no run of the farm has begun for {id_} in seven minutes: gh api {REPO}/actions/runs')
 
@@ -342,18 +411,23 @@ def words_of(id_, j):
     f.write_text(''.join(N[t] for t in sorted((t for t in N if t.startswith('words ')), key=lambda t: int(t[6:]))) or V.get('last', '')); (d / (k + '.machine.txt')).write_text(N.get('machine', '')); v.write_text(json.dumps(V)); return V
 
 def wait(id_):
-    a, run = run_of(id_); say(f'RUN https://github.com/solsolcol/Encounters/actions/runs/{run}'); seen, bad, t = set(), 0, time.time(); n = len(a['jobs']); names = {j['name'] for j in a['jobs']}; whole = len(a.get('parts') or a['jobs']); done = 0; most = max(j['mins'] for j in a['jobs']) * 60 * (1 + (n - 1) // 20) + 2400
+    a, run = run_of(id_); say(f'RUN https://github.com/solsolcol/Encounters/actions/runs/{run}'); seen, bad, t, told = set(), 0, time.time(), None; n = len(a['jobs']); names = {j['name'] for j in a['jobs']}; whole = len(a.get('parts') or a['jobs']); done = 0; most = max(j['mins'] for j in a['jobs']) * 60 * (1 + (n - 1) // 20) + 2400
     while len(seen) < n and time.time() - t < most:
+        try: balance()
+        except Exception as e: print('balance:', str(e)[:160], file=sys.stderr)
+        m = MOVED / (id_ + '.json')
+        if m.exists() and not told: told = json.loads(m.read_text()); n -= len(told['jobs']) if not a.get('parts') else n; say(f'MOVED, since it still waited and there was room: {", ".join(told["jobs"])} · ON THE {NAME[told["at"]].upper()} now. Its words: mcp__Higgsfield__gpu_rental_exec, session_id {session(told["at"])}, timeout_s 55, command: python3 -I /root/farm/card.py show {told["id"]}')
         for j in jobs_of(run, a=a):
             if j['name'] not in names or j['ask'] not in (None, a['id']) or j['id'] in seen or j['status'] != 'completed': continue
             try: V = words_of(id_, j)
             except RuntimeError: continue
+            if told and V['verdict'].startswith('DROPPED'): continue
             seen.add(j['id'])
             for m, V in parts_of(id_, a, j, V, run) if a.get('parts') else [(j['name'], V)]:
                 done += 1; ok = V['verdict'] == 'ok'; bad += not ok; last = [l for l in V.get('last', '').split('\n') if l.strip()]
                 say(f'{"ok " if ok else V["verdict"] + " ·"} {V["secs"]} s ({V["all"]} in all) {m} · {((last[-1] if last else "") if ok else why(id_, dict(name=m), V))[:200]}')
         if len(seen) < n: time.sleep(10 if any(j['status'] == 'in_progress' for j in jobs_of(run, a=a)) else 40)      # (while all of it only waits for a machine it is looked at less often)
-    say(f'{done - bad} ok, {bad} not, {whole - done} not ended; {round(time.time() - a["t"])} s since it was asked; words in {HOME / id_}'); return 1 if bad or len(seen) < n else 0
+    say(f'{done - bad} ok, {bad} not, {whole - done} not ended{" here" if told else ""}; {round(time.time() - a["t"])} s since it was asked; words in {HOME / id_}'); return 1 if bad or len(seen) < n else 0
 
 def whole(id_, a, run):
     """every word of an ask's jobs, out of their own files (what a wait reads are the notes: the last 32,000 letters)"""
@@ -439,15 +513,14 @@ def now():
     W = waiting(); age = lambda j: (time.time() - __import__('calendar').timegm(time.strptime(j['t'], '%Y-%m-%dT%H:%M:%SZ'))) / 60; Q = [j for j in W if not j['on']]; who = {}
     back = sum(j['gone'] for j in Q); Q = [j for j in Q if not j['gone']]; held = sum(j['held'] for j in Q); Q = [j for j in Q if not j['held']]
     for j in Q: m = re.search(r' by ([\w-]+)', j['what']) or re.search(r'(build \d+)', j['what']); k = m[1] if m else '?'; who[k] = who.get(k, 0) + 1
-    o = max(Q, key=age) if Q else None; g, c = when(); film = sum(bool(re.search(r'(phone|desk) \d+$', j['name'])) for j in Q)
+    o = max(Q, key=age) if Q else None; g = turn() if len(Q) + sum(j['on'] for j in W) >= 19 else 25; film = sum(bool(re.search(r'(phone|desk) \d+$', j['name'])) for j in Q)
     say(f'GITHUB: {sum(j["on"] for j in W)} of 20 machines at work, {len(Q)} jobs wait ({film} of them films' + (f'; {held} more held back by their own long lists' if held else '') + (f'; {back} taken back already' if back else '') + ')' + (f', the oldest {age(o):.0f} min ({o["name"][:40]}); whose: ' + ', '.join(f'{k} {n}' for k, n in sorted(who.items(), key=lambda x: -x[1])[:8]) if o else '') + f'; about {g / 60:.0f} min for a new one')
-    if CARD2.exists():
-        d = json.loads(CARD2.read_text()); say(f'THE SECOND MACHINE: about {c / 60:.0f} min for a new one by what was asked of it' + (f'; HELD: {d["held"]}' if d.get('held') else '') + f'. Its own words, measured: mcp__Higgsfield__gpu_rental_exec, session_id {d["session"]}, command: python3 -I /root/farm/card.py now')
-    else: say('THE SECOND MACHINE: off')
-    if CARDS['card1'].exists(): d = json.loads(CARDS['card1'].read_text()); say(f'THE FIRST MACHINE\'S LANE FOR FILMS (three places, every build before it)' + (f': HELD: {d["held"]}' if d.get('held') else '') + f'. Its own words: session_id {d["session"]}, command: python3 -I /root/farm/card.py now')
+    for at in ('card1', 'card2'):
+        if CARDS[at].exists(): d = json.loads(CARDS[at].read_text()); say(f'THE {NAME[at].upper()}: about {on_card(at) / 60:.0f} min for a new one by what was asked of it' + (f'; HELD: {d["held"]}' if d.get('held') else '') + f'. Its cores, its card and its free places, measured there: mcp__Higgsfield__gpu_rental_exec, session_id {d["session"]}, command: python3 -I /root/farm/card.py now')
+        else: say(f'THE {NAME[at].upper()}: off')
     D = pathlib.Path('/tmp/enc-farm/line'); Q = [p.name.split('-') for p in sorted(D.iterdir()) if pathlib.Path('/proc/' + p.name.split('-')[2]).exists()] if D.exists() else []
     if Q: say(f'IN THE LINE AT HOME (pushed when few enough wait on GitHub): {sum(int(q[3]) for q in Q)} jobs of {len(Q)} asks: ' + ', '.join(f'{RANKS[int(float(k))]} {sum(int(q[3]) for q in Q if q[0] == k)}' for k in sorted({q[0] for q in Q})))
-    with Ledger() as L: h = [x for x in L if time.time() - x['t'] < 3600]; say(f'asked in the last hour: {len(h)} jobs by {len({x["by"] for x in h})} agents, {sum(x["at"] == "card2" for x in h)} of them to the second machine')
+    with Ledger() as L: h = [x for x in L if time.time() - x['t'] < 3600]; say(f'asked in the last hour: {len(h)} jobs by {len({x["by"] for x in h})} agents, {sum(x["at"] == "card1" for x in h)} of them to the first machine, {sum(x["at"] == "card2" for x in h)} to the second')
 
 def busy():
     n = w = 0; L = []
@@ -498,7 +571,7 @@ def harness(names, o):
     return out      # (through runtests.mjs: a harness that prints a fault and still ends well is red there)
 
 if __name__ == '__main__':
-    if len(sys.argv) < 3 and sys.argv[1:2] not in (['harness'], ['check'], ['builds'], ['busy'], ['now']): print(__doc__); sys.exit(2)
+    if len(sys.argv) < 3 and sys.argv[1:2] not in (['harness'], ['check'], ['builds'], ['busy'], ['now'], ['balance']): print(__doc__); sys.exit(2)
     o, rest = opts(sys.argv[2:]); do = sys.argv[1]
     if do == 'ask':
         if not rest or len(rest) % 2: sys.exit('a name and a command, in pairs')
@@ -506,21 +579,22 @@ if __name__ == '__main__':
     elif do == 'builds': builds(o.get('watch'))
     elif do == 'busy': busy()
     elif do == 'now': now()
+    elif do == 'balance': balance(); say('\n'.join(f'{f.stem}: {f.read_text()[:160]}' for f in sorted(MOVED.glob('*.json'), key=lambda f: f.stat().st_mtime)[-6:]))      # (by hand; whoever waits for an ask does it by itself)
     elif do == 'card1':      # (card1 on <session id> | held "<why>" | off: the films' lane on the first machine)
         p = CARDS['card1']; d = json.loads(p.read_text()) if p.exists() else {}
         if rest[0] == 'on': p.write_text(json.dumps({'session': rest[1] if len(rest) > 1 else d['session']}))
         elif rest[0] == 'held': p.write_text(json.dumps(dict(d, held=rest[1])))
         else: p.unlink(missing_ok=True)
         say(p.read_text() if p.exists() else 'off')
-    elif do == 'card2':      # (card2 on <session id> | held "<why>" | off | half: a build's tests that look at no picture run on GitHub, the drawn ones there | whole: all of them there)
+    elif do == 'card2':      # (card2 on <session id> | held "<why>" | off | parted: a build's tests that look at no picture run on the first machine, the drawn ones there | half: the former on GitHub | whole: all of them there)
         M = R / 'tools/farm/card/on'; d = json.loads(CARD2.read_text()) if CARD2.exists() else {}
-        if rest[0] in ('half', 'whole'):
-            M.write_text('while this file is here a build\'s own suite runs on the second rented machine (tools/farm/card.py), not on GitHub (tools/farm/plan.mjs)\n' + ('half: what of it looks at no picture runs on GitHub all the same, eight machines at a time (farm.py list free)\n' if rest[0] == 'half' else ''))
-            r = sh('flock', '/tmp/enc-git.lock', 'env', 'ENC_COAUTHOR=Claude Opus 5.6', 'timeout', '100', 'sh', 'tools/gitsave.sh', 'farm: a build\'s own suite: ' + ('what looks at no picture on GitHub, the rest on the second machine' if rest[0] == 'half' else 'all of it on the second machine'), 'tools/farm/card/on'); say((r.stdout or r.stderr).strip().split('\n')[-1][:160]); sys.exit(0)
+        if rest[0] in ('half', 'whole', 'parted'):
+            M.write_text('while this file is here a build\'s own suite runs on the rented machines (tools/farm/card.py), not on GitHub (tools/farm/plan.mjs)\n' + {'half': 'half: what of it looks at no picture runs on GitHub all the same, eight machines at a time (farm.py list free)\n', 'parted': 'parted: what looks at no picture on the first, behind the release; what is drawn on the second\n'}.get(rest[0], ''))
+            r = sh('flock', '/tmp/enc-git.lock', 'env', 'ENC_COAUTHOR=Claude Opus 5.6', 'timeout', '100', 'sh', 'tools/gitsave.sh', 'farm: a build\'s own suite: ' + {'half': 'what looks at no picture on GitHub, the rest on the second machine', 'parted': 'what looks at no picture on the first machine, the rest on the second'}.get(rest[0], 'all of it on the second machine'), 'tools/farm/card/on'); say((r.stdout or r.stderr).strip().split('\n')[-1][:160]); sys.exit(0)
         if rest[0] == 'on': d = {'session': rest[1] if len(rest) > 1 else d['session']}; CARD2.write_text(json.dumps(d))
         elif rest[0] == 'held': d['held'] = rest[1]; CARD2.write_text(json.dumps(d))
         else: CARD2.unlink(missing_ok=True)
-        was = M.exists(); M.write_text('while this file is here every build\'s own suite runs on the second rented machine (tools/farm/card.py), not on GitHub (tools/farm/plan.mjs)\n') if rest[0] == 'on' else M.unlink(missing_ok=True)
+        was = M.exists(); M.write_text(M.read_text() if was else 'while this file is here every build\'s own suite runs on the second rented machine (tools/farm/card.py), not on GitHub (tools/farm/plan.mjs)\n') if rest[0] == 'on' else M.unlink(missing_ok=True)
         if was != M.exists(): r = sh('flock', '/tmp/enc-git.lock', 'env', 'ENC_COAUTHOR=Claude Opus 5.6', 'timeout', '100', 'sh', 'tools/gitsave.sh', 'farm: the second machine ' + ('takes every build\'s own suite' if M.exists() else 'takes no suite now'), 'tools/farm/card/on'); say((r.stdout or r.stderr).strip().split('\n')[-1][:160])
         say(CARD2.read_text() if CARD2.exists() else 'off')
     elif do == 'drop':
