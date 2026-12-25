@@ -84,7 +84,7 @@ def waiting(fresh=60):
     """every job on GitHub that has not ended: (its run, its name, begun or not, when it was asked, the run's own words)"""
     import concurrent.futures as fu
     L = [r for r in api('actions/workflows/farm.yml/runs?per_page=100', fresh=fresh).get('workflow_runs', []) if r['status'] != 'completed']
-    with fu.ThreadPoolExecutor(4) as P: Q = list(P.map(lambda r: jobs_of(r['id'], 2 * fresh), L))
+    with fu.ThreadPoolExecutor(4) as P: Q = list(P.map(lambda r: jobs_of(r['id'], 2 * fresh, plans=True), L))
     dead = set((R / 'tools/farm/dropped.txt').read_text().split('\n')) if (R / 'tools/farm/dropped.txt').exists() else set(); of = {f.read_text().strip(): f.parent.name for f in HOME.glob('*/run')}
     def gone(r, j): m = re.match(r'(\d+) · ', j['name']); return (j['ask'] or of.get(str(r['id']))) in dead or bool(m and 'build ' + m[1] in dead)      # (taken back: 15 seconds each when its turn comes)
     # (a job GitHub is looking a machine for has the runner number 0; one that its own list still holds back, max-parallel, has none: it stands in nobody's way)
@@ -174,7 +174,7 @@ def already(KEYS, on2, o):
     if not a: return None
     D = F[a]; x = D[KEYS[0]]; old = pathlib.Path(x['home']) / a; A = json.loads((old / 'ask.json').read_text()); say(f'ASKED ALREADY: {a} ({x["by"] or "somebody"}, {round((time.time() - x["t"]) / 60)} minutes ago), the same change, tree and command: its answer is yours too (--twice to have it done again)')
     if x['at'] in CARDS: say(f'its words: mcp__Higgsfield__gpu_rental_exec, session_id {session(x["at"])}, timeout_s 55, command: python3 -I /root/farm/card.py show {a}'); sys.exit(3)
-    id_ = a + '-for-' + (re.sub(r'\W', '', o['by'])[:12] or 'me'); d = HOME / id_; d.mkdir(parents=True, exist_ok=True); J = [dict(A['jobs'][D[k]['n'] - 1], art=A['jobs'][D[k]['n'] - 1].get('art') or f'{a}-{D[k]["n"]:02d}') for k in KEYS]; (d / 'ask.json').write_text(json.dumps(dict(A, jobs=J, t=time.time())))
+    id_ = a + '-for-' + (re.sub(r'\W', '', o['by'])[:12] or 'me'); d = HOME / id_; d.mkdir(parents=True, exist_ok=True); J = A['jobs'] if A.get('parts') else [dict(A['jobs'][D[k]['n'] - 1], art=A['jobs'][D[k]['n'] - 1].get('art') or f'{a}-{D[k]["n"]:02d}') for k in KEYS]; (d / 'ask.json').write_text(json.dumps(dict(A, jobs=J, t=time.time())))
     if (old / 'run').exists(): (d / 'run').write_text((old / 'run').read_text())
     return id_
 
@@ -228,6 +228,35 @@ def sent(o):
         t += f'diff --git a/{q} b/{q}\nnew file mode 100644\n--- /dev/null\n+++ b/{q}\n@@ -0,0 +1,{len(L)} @@\n' + ''.join('+' + l + '\n' for l in L) + ('' if end else '\\ No newline at end of file\n')
     return t
 
+def send(msg, new, more=()):
+    """COMMITTED AND PUSHED, and looked up to be so (MAIN, 25 Dec 2026: two asks of DESK A lay staged and in no commit; the save had been cut off after a hundred seconds behind a long push of somebody else's, and the program had ended with half a sentence). Three times; what could not be sent is taken out of the index and off the disk again, by the one who laid it. '' when it is out, else why not"""
+    P = [str(p.relative_to(R)) for p in new]; out = lambda: all(sh('git', 'cat-file', '-e', f'@{{u}}:{p}').returncode == 0 for p in P); e = ''
+    for go in range(3):
+        gone_ = [p for p in sh('git', 'ls-files', '-d', '--', *(f'tools/farm/{x}' for x in ROOMS.values())).stdout.split('\n') if p.endswith(('.json', '.patch'))]      # (old asks swept away by a program that was cut off before it could say so)
+        t = time.time(); r = sh('flock', '/tmp/enc-git.lock', 'env', 'ENC_COAUTHOR=Claude Opus 5.6', 'timeout', '280', 'sh', 'tools/gitsave.sh', msg, *P, *dict.fromkeys([*more, *gone_]))
+        if out(): return ''
+        if all(sh('git', 'cat-file', '-e', f'HEAD:{p}').returncode == 0 for p in P):      # (committed, and the push did not come through: the next push of anybody carries it too)
+            for _ in range(4):
+                sh('flock', '/tmp/enc-git.lock', 'timeout', '120', 'git', 'push', '-q', 'origin', 'HEAD')
+                if out(): return ''
+                time.sleep(10)
+        e = ((r.stderr or r.stdout).strip().split('\n')[-1] or f'cut off after {time.time() - t:.0f} s')[:200]; say(f'it did not go out ({e}); once more'); sh('flock', '/tmp/encounters-git.lock', 'git', 'reset', '-q', '--', *P); time.sleep(3 + 5 * go)
+    [p.unlink(missing_ok=True) for p in new]; return e
+
+TOGETHER = PLAIN + ('motion check', 'text')
+def together(jobs, o):
+    """A FEW SHORT CHECKS OF ONE ASK ARE DONE ON ONE MACHINE, side by side: laid out and built once, one place in GitHub's line where each had stood in it by itself (a check's four: 40 s of work each and six minutes of waiting, 25 Dec 2026). Each part keeps its own words and its own verdict (parts_of)"""
+    import shlex
+    if o.get('suite') or o.get('light') or not 2 <= len(jobs) <= 6 or not all(n.startswith(TOGETHER) for n, _, _ in jobs) or sum(secs_of(n, 0) for n, _, _ in jobs) > 480: return None
+    run = 'd=$FARM_OUT/parts; mkdir -p $d; part() { local t=$(date +%s); bash -c "$2" > $d/$1.txt 2>&1; echo "$? $(( $(date +%s) - t ))" > $d/$1.end; }; ' + ' '.join(f'part {i} {shlex.quote(str(r))} &' for i, (_, r, _) in enumerate(jobs, 1)) + f' wait; x=0; for i in $(seq {len(jobs)}); do read e s < $d/$i.end; [ "$e" = 0 ] || x=1; echo "=== part $i $e $s"; cat $d/$i.txt; echo; done; exit $x'
+    return [(' + '.join(n for n, _, _ in jobs), run, max(int(m or o['mins']) for _, _, m in jobs))]
+def parts_of(id_, a, j, V):
+    """the parts of such a job, each as if it had been one: its words and verdict in the ask's folder, and its line"""
+    d = HOME / id_; t = (d / (re.sub(r'[^\w.-]', '_', j['name']) + '.txt')).read_text(); S = re.split(r'(?m)^=== part (\d+) (\d+) (\d+)$\n', t); out = []
+    for i, e, s, w in zip(S[1::4], S[2::4], S[3::4], S[4::4]):
+        n = a['parts'][int(i) - 1]; f = re.sub(r'[^\w.-]', '_', n); v = dict(verdict='ok' if e == '0' else f'RED: exit {e}', secs=int(s), all=V['all'], last='\n'.join(w.rstrip().split('\n')[-12:])[-2400:]); (d / (f + '.txt')).write_text(w); (d / (f + '.json')).write_text(json.dumps(v)); out.append((n, v))
+    return out or [(j['name'], V)]      # (it never came to its parts: not built, late, taken back)
+
 def ask(jobs, o):
     at = place(o, jobs); ASK = R / 'tools/farm' / ROOMS[at]; on2 = at != 'github'
     c = commit_of(o); t = sent(o); KEYS = keys_of(jobs, o, c, t)
@@ -242,16 +271,17 @@ def ask(jobs, o):
     # what has been asked before is taken away with this push (an ask is read once, by the run its own push started)
     old = [f for f in ASK.iterdir() if f.suffix in ('.json', '.patch') and time.time() - f.stat().st_mtime > 900]; [f.unlink() for f in old]
     over = [] if o.get('keep') else overtaken(jobs, o, KEYS)
-    A = {'id': id_, 'by': o['by'], 'commit': c, 'rank': k, **({'most': int(o['most'])} if o.get('most') else {}), 'jobs': [dict(name=n, run=r, mins=int(m or o['mins']), want='' if o.get('light') else o.get('want') or 'build browser') for n, r, m in jobs]}; paths = [ASK / (id_ + '.json')]
+    T = None if on2 else together(jobs, o)
+    A = {'id': id_, 'by': o['by'], 'commit': c, 'rank': k, **({'most': int(o['most'])} if o.get('most') else {}), **({'parts': [n for n, _, _ in jobs]} if T else {}), **({'solo': 1} if not on2 and len(T or jobs) == 1 else {}), 'jobs': [dict(name=n, run=r, mins=int(m or o['mins']), want='' if o.get('light') else o.get('want') or 'build browser') for n, r, m in T or jobs]}; paths = [ASK / (id_ + '.json')]
     if t:
         if len(t) > 2_000_000: sys.exit('a patch over 2 MB is not sent')
         A['patch'] = id_ + '.patch'; (ASK / A['patch']).write_text(t, encoding='utf-8'); paths.append(ASK / A['patch'])
     paths[0].write_text(json.dumps(A, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
-    r = sh('flock', '/tmp/enc-git.lock', 'env', 'ENC_COAUTHOR=Claude Opus 5.6', 'timeout', '100', 'sh', 'tools/gitsave.sh', f'farm: {len(jobs)} jobs on {c[:8]}{" with a patch" if o.get("patch") or o.get("with") else ""}{" by " + o["by"] if o["by"] else ""} ({", ".join(n for n, _, _ in jobs)[:120]})', *(['tools/farm/dropped.txt'] if over else []), *[str(p.relative_to(R)) for p in paths + old])
-    if r.returncode: sys.exit('the ask was not pushed: ' + (r.stderr or r.stdout).strip()[:300])
+    e = send(f'farm: {len(jobs)} jobs on {c[:8]}{" with a patch" if o.get("patch") or o.get("with") else ""}{" by " + o["by"] if o["by"] else ""} ({", ".join(n for n, _, _ in jobs)[:120]})', paths, (['tools/farm/dropped.txt'] if over else []) + [str(p.relative_to(R)) for p in old])
+    if e: sys.exit(f'THIS ASK DID NOT GO OUT, and nothing of it is left behind: ask it again. Three times it could not be sent: {e}')
     d = HOME / id_; d.mkdir(parents=True, exist_ok=True)
     with Ledger() as L: L += [dict(key=k, ask=id_, n=i + 1, name=jb[0], by=o['by'], at=at, rank=o['rk'], t=time.time(), secs=secs_of(jb[0], on2), home=str(HOME), patched=bool(o.get('patch'))) for i, (k, jb) in enumerate(zip(KEYS, jobs))]
-    (d / 'ask.json').write_text(json.dumps(dict(A, tip=git('rev-parse', 'HEAD'), t=time.time()))); say(f'ASKED {id_}: {len(jobs)} jobs on {c[:8]}{" · ON THE SECOND RENTED MACHINE" if at == "card2" else " · ON THE FIRST RENTED MACHINE, in the films' own lane" if on2 else ""}')
+    (d / 'ask.json').write_text(json.dumps(dict(A, tip=git('log', '-1', '--format=%H', '--', str(paths[0].relative_to(R))), t=time.time()))); say(f'ASKED {id_}: {len(jobs)} jobs on {c[:8]}{" · ON THE SECOND RENTED MACHINE" if at == "card2" else " · ON THE FIRST RENTED MACHINE, in the films' own lane" if on2 else ""}')
     if on2: say(f'its words, a line a job, waiting up to 40 s for news: mcp__Higgsfield__gpu_rental_exec, session_id {session(at)}, timeout_s 55, command: python3 -I /root/farm/card.py show {id_}\n(a job\'s whole words: ... show {id_} "<its name>"; what it left: /root/farm/out/{id_}/<nn>/)'); sys.exit(3)
     return id_
 
@@ -263,20 +293,28 @@ def run_of(id_):
     while time.time() - t < 420:
         # THE ASK'S OWN ID TELLS IT, never the names (25 Dec 2026, H-LOAD's find: every check's four jobs have the same names, and of two asks pushed within a minute the older was answered from the newer one's run: seven of a night's 112). The plan writes the id behind each name;
         # a run from before that is told by its age: the oldest whose push carried this ask
+        first = True
         for r in reversed(api('actions/workflows/farm.yml/runs?per_page=60&event=push', fresh=15).get('workflow_runs', [])):
             if r['head_sha'] == a['tip'] and r['status'] != 'completed': t = time.time()      # (it is there, and its plan waits for a machine like everything else)
             if r['head_sha'] == a['tip'] or sh('git', 'merge-base', '--is-ancestor', a['tip'], r['head_sha']).returncode == 0:
-                J = jobs_of(r['id'], 20); ids = {j['ask'] for j in J}
-                if a['id'] in ids or (ids == {None} and want & {j['name'] for j in J}): f.write_text(str(r['id'])); return a, str(r['id'])
+                J = jobs_of(r['id'], 20, a); ids = {j['ask'] for j in J}
+                if J and J[0].get('solo'): mine = r['head_sha'] == a['tip'] or (first and r['status'] == 'completed')      # (one job, done there by the plan's own machine: this ask's when the push was, or when that is the oldest push that carries it)
+                else: mine = a['id'] in ids or (ids == {None} and want & {j['name'] for j in J})
+                if mine: f.write_text(str(r['id'])); return a, str(r['id'])
+                first = False
                 if r['head_sha'] == a['tip'] and r['status'] == 'completed': sys.exit(f'the run of {id_} ended with no machine: its plan read no ask (https://github.com/solsolcol/Encounters/actions/runs/{r["id"]})')
         time.sleep(4)
     sys.exit(f'no run of the farm has begun for {id_} in seven minutes: gh api {REPO}/actions/runs')
 
-def jobs_of(run, fresh=20):
+def jobs_of(run, fresh=20, a=None, plans=False):
+    """the jobs of a run, each with the id of its ask. The one job of an ask that was done by the machine that planned it (`solo`) has the plan's own number; `a`, the ask, gives it its name"""
     J, p = [], 1
     while True:
         x = api(f'actions/runs/{run}/jobs?per_page=100&page={p}', fresh=fresh)['jobs']; J += x
-        if len(x) < 100: return [dict(j, name=m[1], ask=m[2]) for j in J if j['name'] != 'plan' for m in [re.match(r'(.*?)(?: · (\d{8}(?:-\w*)?))?$', j['name'], re.S)]]      # (the plan writes the ask's id behind the name of each of its jobs)
+        if len(x) < 100:
+            q = next((j for j in J if j['name'] == 'plan'), None); did = q and any(s['name'] == 'the job' and s['status'] in ('in_progress', 'completed') and s['conclusion'] != 'skipped' for s in q.get('steps') or [])
+            if did: return [dict(q, name=a['jobs'][0]['name'] if a else 'one job', ask=a['id'] if a else None, solo=1)]
+            return ([dict(q, ask=None)] if plans and q and q['status'] != 'completed' else []) + [dict(j, name=m[1], ask=m[2]) for j in J if j['name'] != 'plan' and j['conclusion'] != 'skipped' for m in [re.match(r'(.*?)(?: · (\d{8}(?:-\w*)?))?$', j['name'], re.S)]]      # (the plan writes the ask's id behind the name of each of its jobs)
         p += 1
 
 def why(id_, j, V):
@@ -296,19 +334,21 @@ def words_of(id_, j):
     f.write_text(''.join(N[t] for t in sorted((t for t in N if t.startswith('words ')), key=lambda t: int(t[6:]))) or V.get('last', '')); (d / (k + '.machine.txt')).write_text(N.get('machine', '')); v.write_text(json.dumps(V)); return V
 
 def wait(id_):
-    a, run = run_of(id_); say(f'RUN https://github.com/solsolcol/Encounters/actions/runs/{run}'); seen, bad, t = set(), 0, time.time(); n = len(a['jobs']); names = {j['name'] for j in a['jobs']}; most = max(j['mins'] for j in a['jobs']) * 60 * (1 + (n - 1) // 20) + 2400
+    a, run = run_of(id_); say(f'RUN https://github.com/solsolcol/Encounters/actions/runs/{run}'); seen, bad, t = set(), 0, time.time(); n = len(a['jobs']); names = {j['name'] for j in a['jobs']}; whole = len(a.get('parts') or a['jobs']); done = 0; most = max(j['mins'] for j in a['jobs']) * 60 * (1 + (n - 1) // 20) + 2400
     while len(seen) < n and time.time() - t < most:
-        for j in jobs_of(run):
+        for j in jobs_of(run, a=a):
             if j['name'] not in names or j['ask'] not in (None, a['id']) or j['id'] in seen or j['status'] != 'completed': continue
             try: V = words_of(id_, j)
             except RuntimeError: continue
-            seen.add(j['id']); ok = V['verdict'] == 'ok'; bad += not ok; last = [l for l in V.get('last', '').split('\n') if l.strip()]
-            say(f'{"ok " if ok else V["verdict"] + " ·"} {V["secs"]} s ({V["all"]} in all) {j["name"]} · {((last[-1] if last else "") if ok else why(id_, j, V))[:200]}')
-        if len(seen) < n: time.sleep(10 if any(j['status'] == 'in_progress' for j in jobs_of(run)) else 40)      # (while all of it only waits for a machine it is looked at less often)
-    say(f'{len(seen) - bad} ok, {bad} not, {n - len(seen)} not ended; {round(time.time() - a["t"])} s since it was asked; words in {HOME / id_}'); return 1 if bad or len(seen) < n else 0
+            seen.add(j['id'])
+            for m, V in parts_of(id_, a, j, V) if a.get('parts') else [(j['name'], V)]:
+                done += 1; ok = V['verdict'] == 'ok'; bad += not ok; last = [l for l in V.get('last', '').split('\n') if l.strip()]
+                say(f'{"ok " if ok else V["verdict"] + " ·"} {V["secs"]} s ({V["all"]} in all) {m} · {((last[-1] if last else "") if ok else why(id_, dict(name=m), V))[:200]}')
+        if len(seen) < n: time.sleep(10 if any(j['status'] == 'in_progress' for j in jobs_of(run, a=a)) else 40)      # (while all of it only waits for a machine it is looked at less often)
+    done = max(done, whole if len(seen) == n else done); say(f'{done - bad} ok, {bad} not, {whole - done} not ended; {round(time.time() - a["t"])} s since it was asked; words in {HOME / id_}'); return 1 if bad or len(seen) < n else 0
 
 def files(id_, name=None):
-    a, run = run_of(id_); d = HOME / id_ / 'files'; ids = {j.get('art') or f'{id_}-{i + 1:02d}': j['name'] for i, j in enumerate(a['jobs'])}
+    a, run = run_of(id_); d = HOME / id_ / 'files'; ids = {j.get('art') or f'{a["id"]}-{i + 1:02d}': j['name'] for i, j in enumerate(a['jobs'])}
     for x in api(f'actions/runs/{run}/artifacts?per_page=100')['artifacts']:
         if x['name'] not in ids or (name and ids[x['name']] != name): continue
         z = zipfile.ZipFile(io.BytesIO(api(f'actions/artifacts/{x["id"]}/zip', raw=True))); q = d / re.sub(r'[^\w.-]', '_', ids[x['name']]); q.mkdir(parents=True, exist_ok=True)
@@ -481,6 +521,8 @@ if __name__ == '__main__':
         sp = iu.spec_from_file_location('film', R / 'tools/farm/film.py'); F = iu.module_from_spec(sp); sp.loader.exec_module(F); sys.exit(F.main(rest, o, dict(ask=ask, wait=wait, files=files, say=say, commit_of=commit_of, HOME=HOME, R=R)) if do == 'film' else F.judged(rest))
     elif do == 'wait': sys.exit(wait(rest[0]))
     elif do == 'words':
-        a, run = run_of(rest[0]); [say(f'== {j["name"]}: {words_of(rest[0], j)["verdict"]}\n' + (HOME / rest[0] / (re.sub(r"[^\w.-]", "_", j["name"]) + ".txt")).read_text()) for j in jobs_of(run) if j['status'] == 'completed' and j['ask'] in (None, a['id']) and (len(rest) < 2 or j['name'] == rest[1])]
+        a, run = run_of(rest[0]); f = HOME / rest[0] / (re.sub(r'[^\w.-]', '_', rest[1]) + '.txt') if len(rest) > 1 and rest[1] in (a.get('parts') or []) else None
+        if f and f.exists(): say(f.read_text()); sys.exit(0)
+        [say(f'== {j["name"]}: {words_of(rest[0], j)["verdict"]}\n' + (HOME / rest[0] / (re.sub(r"[^\w.-]", "_", j["name"]) + ".txt")).read_text()) for j in jobs_of(run, a=a) if j['status'] == 'completed' and j['ask'] in (None, a['id']) and (len(rest) < 2 or j['name'] == rest[1])]
     elif do == 'files': files(*rest[:2])
     else: print(__doc__); sys.exit(2)

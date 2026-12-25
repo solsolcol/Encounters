@@ -67,7 +67,7 @@ jobs:
   plan:
     name: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 352      # (an ask of one job is done here, below: it has its own limit, machine.sh)
     continue-on-error: true
     permissions:
       contents: read
@@ -89,6 +89,43 @@ jobs:
           for i in 1 2 3; do git fetch -q --depth 1 --filter=blob:none origin "$GITHUB_SHA" && break; sleep 3; done
           git fetch -q --depth 1 --filter=blob:none origin "$BEFORE" || BEFORE=
           git checkout -q "$GITHUB_SHA" && BEFORE="$BEFORE" node tools/farm/plan.mjs
+      # AN ASK OF ONE JOB (or of a few short ones, done side by side: farm.py `together`) IS DONE BY THE MACHINE THAT PLANNED IT: one place in GitHub's line and not two. The same three steps as every other machine's
+      - name: what a machine kept from before
+        if: steps.plan.outputs.solo != ''
+        continue-on-error: true
+        uses: actions/cache/restore@v5
+        with:
+          path: |
+            ~/enc/.git
+            ~/.enc-kept
+            ~/.cache/ms-playwright
+          key: farm-1-${{ fromJson(steps.plan.outputs.solo || '{}').assets }}
+          restore-keys: farm-1-
+      - name: the job
+        if: steps.plan.outputs.solo != ''
+        continue-on-error: true
+        shell: bash
+        env:
+          FARM_NAME: ${{ fromJson(steps.plan.outputs.solo || '{}').name }}
+          FARM_ASK: ${{ fromJson(steps.plan.outputs.solo || '{}').ask }}
+          FARM_COMMIT: ${{ fromJson(steps.plan.outputs.solo || '{}').commit }}
+          FARM_RUN: ${{ fromJson(steps.plan.outputs.solo || '{}').run }}
+          FARM_MINS: ${{ fromJson(steps.plan.outputs.solo || '{}').mins }}
+          FARM_WANT: ${{ fromJson(steps.plan.outputs.solo || '{}').want }}
+          FARM_PATCH: ${{ fromJson(steps.plan.outputs.solo || '{}').patch }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/farm" && cd "$RUNNER_TEMP/farm" && git init -q . && git remote add origin "https://github.com/$GITHUB_REPOSITORY" && git sparse-checkout set --no-cone '/tools/farm/'
+          for i in 1 2 3; do git fetch -q --depth 1 --filter=blob:none origin "$GITHUB_SHA" && break; sleep 3; done
+          git checkout -q "$GITHUB_SHA" && bash tools/farm/machine.sh
+      - name: its words and pictures
+        if: always() && steps.plan.outputs.solo != ''
+        continue-on-error: true
+        uses: actions/upload-artifact@v5
+        with:
+          name: ${{ fromJson(steps.plan.outputs.solo || '{}').id || 'none' }}
+          path: ${{ runner.temp }}/out
+          retention-days: 3
+          if-no-files-found: ignore
   machine:
     name: ${{ matrix.job.name }}
     needs: plan
