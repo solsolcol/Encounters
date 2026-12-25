@@ -4,7 +4,7 @@
 # Writes docs/V33.0-E5C5-ASKS.md, and the page he opens on his phone.
 import re, sys, json, html
 R = '/home/user/Encounters/'
-NOW = '239'
+NOW = '241'
 A = {
  10: [('The street built in code, no flat picture', 'live', '122 on; its buildings themselves: R156')],
  11: [('The shops\' insides sharp', 'live', 'redrawn at twice the size; too bright on the street, brought down with 168')],
@@ -258,7 +258,7 @@ A = {
  252: [('Say what is left in the latest chapter', 'doing', '')],
  253: [('Unfinished work safe off this machine every five minutes', 'live', 'tools/wip.py every ten minutes; tools/back.py; WORKFLOW, When the machine restarts'), ('One command after a restart', 'live', 'tools/wip.py every ten minutes; tools/back.py; WORKFLOW, When the machine restarts')],
  254: [("Every helper's lane taken up from its last step", 'doing', ''), ('What was made and left behind, found and brought in', 'live', "905 patches since yesterday held against today's game line by line, 35 helpers' last reports and 38 judges' lists read: nothing finished for the finale was lost; three things were brought in")],
- 255: [('Say how much of the machines is used', 'said', '05:38 UTC: the first machine 62 % of its processors, its card about 36 %; the second 59 %, its card about 5 %; GitHub 17 of 20, 212 jobs waiting'), ('Fill what stands idle', 'doing', '')],
+ 255: [('Say how much of the machines is used', 'said', '05:38 UTC: the first machine 62 % of its processors, its card about 36 %; the second 59 %, its card about 5 %; GitHub 17 of 20, 212 jobs waiting'), ('Fill what stands idle', 'live', 'Since 05:55 every job goes where a place is free: nothing waits at GitHub; the two rented machines at 76 and 82 %')],
  256: [('Say why the second machine is slower', 'said', "Its processor: each core does a bit over half of what the first machine's does, and our checks never use more than about nine of its thirty-two at once; one like the first takes its place")],
 }
 LEFT = [("A camera that moves for a reason", "live: the opening, the knock, the mirror, the game on the mirror (the last of them in 209: people who talk look at each other across the cut, the lift opens on both of you), endings B and C since 214 (judged blind, 14 of 14 for the new), endings A and D since 221 (12 of 12), never the bed behind the two of them. Every film of this chapter is directed now", 'live'),
