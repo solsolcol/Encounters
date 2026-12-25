@@ -1,0 +1,45 @@
+{
+ "id": "25050412-HBAG",
+ "by": "H-BAG",
+ "commit": "60228295706064c3439b4cd9a904e802ad57670a",
+ "rank": 1.0,
+ "jobs": [
+  {
+   "name": "flash phone 1",
+   "run": "FLASH=0.18 FRAME=phone node farm-with/lightjerk.mjs knock mirror mirrorB open",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "flash phone 2",
+   "run": "FLASH=0.18 FRAME=phone node farm-with/lightjerk.mjs endA",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "flash phone 3",
+   "run": "FLASH=0.18 FRAME=phone node farm-with/lightjerk.mjs endB",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "flash phone 4",
+   "run": "FLASH=0.18 FRAME=phone node farm-with/lightjerk.mjs endC",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "flash phone 5",
+   "run": "FLASH=0.18 FRAME=phone node farm-with/lightjerk.mjs endD",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "flash phone 6",
+   "run": "FLASH=0.18 FRAME=phone node farm-with/lightjerk.mjs knockB knockH glimpse1 glimpse2 glimpse3 close",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25050412-HBAG.patch"
+}
