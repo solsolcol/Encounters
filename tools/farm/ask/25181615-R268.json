@@ -1,0 +1,75 @@
+{
+ "id": "25181615-R268",
+ "by": "R268",
+ "commit": "fba33419440393d07da604b7182956b11f097b7e",
+ "rank": 0.0,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "none: opening 1",
+   "run": "OUT=$FARM_OUT/p node tools/gpu/hsame.mjs e5c5 opening=1.0,5.0,9.0,13.0,17.0,21.0,25.0,29.0,33.0,37.0,41.0,45.0,49.0,53.0; rm -f $FARM_OUT/p/*.png",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "none: opening 2",
+   "run": "OUT=$FARM_OUT/p node tools/gpu/hsame.mjs e5c5 opening=58.0,62.0,66.0,70.0,74.0,78.0,82.0,86.0,90.0,94.0,98.0,102.0,106.0,110.0; rm -f $FARM_OUT/p/*.png",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "none: the small films",
+   "run": "OUT=$FARM_OUT/p node tools/gpu/hsame.mjs e5c5 knock=2.0,6.0,10.0,14.0,18.0,22.0,26.0,30.0 mirror=2.0,6.0,10.0,14.0,18.0,22.0,26.0,30.0,34.0 glimpse1=2,5 glimpse2=2,5 glimpse3=2,5; rm -f $FARM_OUT/p/*.png",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "none: ending A 1",
+   "run": "OUT=$FARM_OUT/p node tools/gpu/hsame.mjs e5c5 A=2.0,8.0,14.0,20.0,26.0,32.0,38.0,44.0,50.0,56.0,62.0,68.0,74.0,80.0,86.0,92.0,98.0,104.0; rm -f $FARM_OUT/p/*.png",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "none: ending A 2",
+   "run": "OUT=$FARM_OUT/p node tools/gpu/hsame.mjs e5c5 A=108.0,114.0,120.0,126.0,132.0,138.0,144.0,150.0,156.0,162.0,168.0,174.0,180.0,186.0,192.0,198.0,204.0,210.0; rm -f $FARM_OUT/p/*.png",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "none: ending B 1",
+   "run": "OUT=$FARM_OUT/p node tools/gpu/hsame.mjs e5c5 B=2.0,8.0,14.0,20.0,26.0,32.0,38.0,44.0,50.0,56.0,62.0,68.0,74.0,80.0,86.0,92.0,98.0; rm -f $FARM_OUT/p/*.png",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "none: ending B 2",
+   "run": "OUT=$FARM_OUT/p node tools/gpu/hsame.mjs e5c5 B=102.0,108.0,114.0,120.0,126.0,132.0,138.0,144.0,150.0,156.0,162.0,168.0,174.0,180.0,186.0,192.0,198.0; rm -f $FARM_OUT/p/*.png",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "none: ending C",
+   "run": "OUT=$FARM_OUT/p node tools/gpu/hsame.mjs e5c5 C=2.0,8.0,14.0,20.0,26.0,32.0,38.0,44.0,50.0,56.0,62.0,68.0,74.0,80.0,86.0,92.0,98.0,104.0,110.0,116.0,122.0,128.0,134.0,140.0,146.0,152.0; rm -f $FARM_OUT/p/*.png",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "none: ending D 1",
+   "run": "OUT=$FARM_OUT/p node tools/gpu/hsame.mjs e5c5 D=2.0,8.0,14.0,20.0,26.0,32.0,38.0,44.0,50.0,56.0,62.0,68.0,74.0,80.0,86.0,92.0; rm -f $FARM_OUT/p/*.png",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "none: ending D 2",
+   "run": "OUT=$FARM_OUT/p node tools/gpu/hsame.mjs e5c5 D=96.0,102.0,108.0,114.0,120.0,126.0,132.0,138.0,144.0,150.0,156.0,162.0,168.0,174.0,180.0; rm -f $FARM_OUT/p/*.png",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "none: play",
+   "run": "OUT=$FARM_OUT/p node tools/gpu/hsame.mjs e5c5 play=1,4; rm -f $FARM_OUT/p/*.png",
+   "mins": 45,
+   "want": "build browser"
+  }
+ ]
+}
