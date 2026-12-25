@@ -1,0 +1,33 @@
+{
+ "id": "25013056-HBODY",
+ "by": "H-BODY",
+ "commit": "8a8dad8d106e9a639f25c13a829e19644cc5fa6d",
+ "rank": 0.5,
+ "jobs": [
+  {
+   "name": "motion check desktop, body 4",
+   "run": "gzip -dc masters/v34.0/faces/data/e5c5-bodies.json.gz > b4.json && node masters/v34.0/faces/act/pack4.mjs b4.json masters/v34.0/faces/data/e5c5-answers.json assets/faces-e5c5.json f4.json && cp f4.json assets/faces-e5c5.json && cp f4.json dist/assets/$(ls dist/assets | grep '^p55faces\\.'); sha1sum src/chapters/e5/e5c5.js | cut -c1-12; QUICK=1 PAGES=3 node tools/filmcheck/filmcheck.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "motion check phone, body 4",
+   "run": "gzip -dc masters/v34.0/faces/data/e5c5-bodies.json.gz > b4.json && node masters/v34.0/faces/act/pack4.mjs b4.json masters/v34.0/faces/data/e5c5-answers.json assets/faces-e5c5.json f4.json && cp f4.json assets/faces-e5c5.json && cp f4.json dist/assets/$(ls dist/assets | grep '^p55faces\\.'); sha1sum src/chapters/e5/e5c5.js | cut -c1-12; FRAME=phone QUICK=1 PAGES=3 node tools/filmcheck/filmcheck.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "faces on the lines, body 4",
+   "run": "gzip -dc masters/v34.0/faces/data/e5c5-bodies.json.gz > b4.json && node masters/v34.0/faces/act/pack4.mjs b4.json masters/v34.0/faces/data/e5c5-answers.json assets/faces-e5c5.json f4.json && cp f4.json assets/faces-e5c5.json && cp f4.json dist/assets/$(ls dist/assets | grep '^p55faces\\.'); sha1sum src/chapters/e5/e5c5.js | cut -c1-12; node tools/face/voice/onlines.mjs || true; ls tools/face/voice | head -3",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "arms, body 4",
+   "run": "gzip -dc masters/v34.0/faces/data/e5c5-bodies.json.gz > b4.json && node masters/v34.0/faces/act/pack4.mjs b4.json masters/v34.0/faces/data/e5c5-answers.json assets/faces-e5c5.json f4.json && cp f4.json assets/faces-e5c5.json && cp f4.json dist/assets/$(ls dist/assets | grep '^p55faces\\.'); sha1sum src/chapters/e5/e5c5.js | cut -c1-12; ls tools/filmcheck; node tools/takeread.mjs --prove assets/p55cheryl.glb Quick_Walk",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25013056-HBODY.patch"
+}
