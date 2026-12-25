@@ -164,7 +164,7 @@ SEEN, PULSE, FATHERS = {}, {'ms': 0., 'user': 0., 'kernel': 0., 'bad': 0, 'good'
 def used(was):
     """the cores at work since it was last asked, from the machine's own clock of all its work (one line; this machine's load reads 0 whatever it does), how many threads there are and how many of them want to run, how long the kernel takes to say what one process does, and how long a plain sum takes (SUM).
     ONE LINE, AND NOT EVERY PROCESS'S: until 25 Dec 2026, 06:30, every two seconds each process was asked by name, and with 1,340 of them that alone was five to seven seconds of the kernel's time a round: the measure was a good part of what it measured"""
-    t = time.time(); D = [int(l.split()[1]) for l in open('/sys/fs/cgroup/cpuacct/cpuacct.stat')]; PULSE['wants'], PULSE['threads'] = (int(x) for x in open('/proc/loadavg').read().split()[3].split('/')); a = time.perf_counter()
+    t = time.time(); D = [int(l.split()[1]) for l in open('/sys/fs/cgroup/cpuacct/cpuacct.stat')]; PULSE['wants'], PULSE['threads'] = (int(x) for x in open('/proc/loadavg').read().split()[3].split('/')); y = F / 'still'; PULSE['threads'] -= int(y.read_text() or 0) if y.exists() and t - y.stat().st_mtime < 20 else 0; a = time.perf_counter()
     for _ in range(20): open('/proc/self/stat').read()
     b = time.perf_counter(); x = 0
     for i in range(800000): x += i * i % 7      # (in one go: a short one is let through at full speed by a machine that has nothing left, 3.2 ms beside 3.0, while a long one takes five times as long)
@@ -278,7 +278,7 @@ HEAVY = re.compile(r'\bPLAIN=1|\bLEAN=node|\bQUICK=1|filmcheck/gate\.sh')
 def weight(id_, i):
     """how many cores it wants: a motion check is so many pages of plain Node, each a whole chapter stepped as fast as a core goes (four of them each, below: PAGES); anything else a core and a bit. Without it sixteen checks were let in while their pages were still opening, and 132 pages stood on twenty cores (25 Dec 2026, 06:42)"""
     if (id_, i, 'w') not in KNOWN:
-        try: j = json.loads((F / 'asks' / id_ / 'ask.json').read_text())['jobs'][int(i) - 1]; KNOWN[id_, i, 'w'] = 5. if HEAVY.search(j['run']) or re.match(r'motion|lists|final (e\d|ch)|five ', j['name']) else 1.4
+        try: j = json.loads((F / 'asks' / id_ / 'ask.json').read_text())['jobs'][int(i) - 1]; KNOWN[id_, i, 'w'] = 5. if HEAVY.search(j['run']) or re.match(r'motion|lists|proof|plant |final (e\d|ch)|chapter (e\d|ch)|five ', j['name']) else 1.4
         except (OSError, ValueError, IndexError): return 1.4
     return KNOWN[id_, i, 'w']
 def slow(id_, i):
