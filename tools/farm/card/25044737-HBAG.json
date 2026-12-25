@@ -1,0 +1,57 @@
+{
+ "id": "25044737-HBAG",
+ "by": "H-BAG",
+ "commit": "60228295706064c3439b4cd9a904e802ad57670a",
+ "rank": 1.0,
+ "jobs": [
+  {
+   "name": "light phone 1",
+   "run": "FRAME=phone node farm-with/lightjerk.mjs knock mirror mirrorB",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "light phone 2",
+   "run": "FRAME=phone node farm-with/lightjerk.mjs endA endB",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "light phone 3",
+   "run": "FRAME=phone node farm-with/lightjerk.mjs endC endD",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "light phone 4",
+   "run": "FRAME=phone node farm-with/lightjerk.mjs open knockB knockH glimpse1 glimpse2 glimpse3 close",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "light desk 1",
+   "run": "node farm-with/lightjerk.mjs knock mirror mirrorB",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "light desk 2",
+   "run": "node farm-with/lightjerk.mjs endA endB",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "light desk 3",
+   "run": "node farm-with/lightjerk.mjs endC endD",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "light desk 4",
+   "run": "node farm-with/lightjerk.mjs open knockB knockH glimpse1 glimpse2 glimpse3 close",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25044737-HBAG.patch"
+}
