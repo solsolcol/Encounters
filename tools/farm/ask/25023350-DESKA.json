@@ -1,7 +1,7 @@
 {
- "id": "25021843-DESKA",
+ "id": "25023350-DESKA",
  "by": "DESK-A",
- "commit": "b69022ee479041b0ae21a51b2e1876045bb78739",
+ "commit": "9b57d5e854b41401a67310134a3dbd5a4e7d8e28",
  "rank": 0.5,
  "jobs": [
   {
@@ -29,5 +29,5 @@
    "want": "build browser"
   }
  ],
- "patch": "25021843-DESKA.patch"
+ "patch": "25023350-DESKA.patch"
 }
