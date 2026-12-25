@@ -1,0 +1,21 @@
+{
+ "id": "25013727-HOWED",
+ "by": "H-OWED",
+ "commit": "b586e43e28cd049d14b7f5274436bf4ab5620ddd",
+ "rank": 0.0,
+ "jobs": [
+  {
+   "name": "ways: e5c5, lists, phone",
+   "run": "NODRAW=1 node waystest.mjs e5c5 --nopic --at opening=3,84.5+play+A --out exam-out/ways",
+   "mins": 20,
+   "want": "build browser"
+  },
+  {
+   "name": "ways: e5c5, lists, desktop",
+   "run": "NODRAW=1 node waystest.mjs e5c5 --nopic --desk --at opening=3,84.5+play+A --out exam-out/ways",
+   "mins": 20,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25013727-HOWED.patch"
+}
