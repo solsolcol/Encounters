@@ -1,0 +1,17 @@
+{
+ "id": "25060925-HBODY",
+ "by": "H-BODY",
+ "commit": "b6d62c9b17bc1994230744f1c0a0d7992866db82",
+ "rank": 0.5,
+ "stay": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "her straight trunk, his shoulders, the clerk at his desk on trial l2",
+   "run": "ls hbkit | wc -l",
+   "mins": 40,
+   "want": ""
+  }
+ ],
+ "patch": "25060925-HBODY.patch"
+}
