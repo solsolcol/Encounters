@@ -1,0 +1,18 @@
+{
+ "id": "25074612-DESKA",
+ "by": "DESK-A",
+ "commit": "7cd8b98e659cde01af650c74adafd3fa40e6b594",
+ "rank": 0.5,
+ "most": 18,
+ "stay": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "e4c1 as it is, phone 1",
+   "run": "bash farm-with/filmjob.sh e4c1 phone 3 endA=73.5-94#1 endC=49.5-76#1",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25074612-DESKA.patch"
+}
