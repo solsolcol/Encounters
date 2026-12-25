@@ -33,7 +33,17 @@ Each segment stands alone (the stage put back, its own row of chances, its own h
 
 A difference is told as film, second, who, how much: `film door · the lens 2 cm off (most at 3.1 s)`, `p4mala, 0 to 7 s: L hand, R hand, up to 14.2 cm (R hand, 2 s)`, `the line rv4A2 is not said (3 s)`.
 
-NOT HELD: the picture itself (light as it falls, shaders, what a phone really draws): that is `tools/gpu/hsame.mjs`, `changed.py` and the blind judge. A game's course in play beyond its first seconds. What a chapter was found to do a little differently after another beginning (a flame's phase, the pitch of a footstep) is written in its file as `loose`, by name and by how much, and only that much is let pass; a film or a phase that strayed far is stepped in a page of its own (`alone`), where it always begins the same.
+NOT HELD: the picture itself (light as it falls, shaders, what a phone really draws): that is the three tools below and the blind judge. A game's course in play beyond its first seconds. What a chapter was found to do a little differently after another beginning (a flame's phase, the pitch of a footstep) is written in its file as `loose`, by name and by how much, and only that much is let pass; a film or a phase that strayed far is stepped in a page of its own (`alone`), where it always begins the same.
+
+## THE SAME PICTURE, of any chapter
+
+On a machine with the graphics card (`source /root/env.sh; export REAL_GPU=1`; `DESK=1` for the desktop's page). One build drawn twice is the same to the last level there, so whatever is told is a change:
+
+- **Which seconds of which films?** `SMALL=3 ENC_DIST=<before> OUT=a node tools/gpu/hsame.mjs e2c4`, the same for the new build into `b`, then `python3 tools/gpu/changed.py a b`. Every film and ending played through, a small picture kept of every third of a second: a whole chapter in 40 s. It ends with the very line that shows the strongest moments at full size.
+- **Is this very picture the same?** `ENC_DIST=<build> OUT=<folder> N=6 node tools/gpu/hsame.mjs e2c4 [A=12.3,20.1] [phase:line]`, then `python3 tools/gpu/hsame.py <folder A> <folder B>`: full size, pixel by pixel, bone by bone; films, endings, play as it begins, every phase. Both folders must have been asked for the same things.
+- **The page itself** (title, credits, chapter list, bag, menu, question, card, and play from places he can walk to): `KEYS=e2c4 VIEW=phone OUT=<folder> node tools/gpu/sweep.mjs`, then the same `hsame.py`.
+
+Without a card: `python3 -I tools/farm/farm.py film e2c4 --patch f.diff` (stills of films and endings, before and after, on GitHub's machines).
 
 ## How a chapter's upgrade uses it, when things ARE MEANT to change
 
@@ -49,5 +59,7 @@ NOT HELD: the picture itself (light as it falls, shaders, what a phone really dr
 4. **While it is built**: `check <key> --only "film book"` after each step. A line of the list that allows nothing any more is told, and taken out.
 5. **Before it goes live**: the whole chapter with its list: `the same, 14 allowed`. And ALL twenty-five when the engine or the shared library was touched: there one difference refuses it (`net.mjs farm --by <you> --patch f.diff`: about ten minutes when the machines are free).
 6. **Once it is live**: `write <key>`; it lays the chapter's lists in `allow/done`, each with its build's number: the record of what was meant.
+
+**Is anybody seen less than before?** `node tools/net/seen.mjs <key> --new <its file as it will be>`: how many seconds each head and each thing stands inside the picture of every film, today and after, on a phone and a desktop (his R241). It ends with 1 when somebody, or something, is seen less than half as long. What stands BEFORE a thing it cannot know, and a door that now shuts sooner hides what was behind it: each line is read against the pictures.
 
 A new chapter: a row in `ways.mjs` (from which phase each film is played, which phase opens its question, its phases in order); then `write`.
