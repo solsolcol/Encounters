@@ -47,24 +47,8 @@
        every flag waving by its own vertices. */
     const sqFlags = [], sqLampMats = [], sqPools = [];
     {
-      const SG_RED = '#ee2536';
       const flagTex = (fn) => { const t = paint(256, fn, null); madeTex.push(t); return t; };
-      const sgFlag = flagTex((cx, S) => {
-        const W = S, Hh = S * 2 / 3, y0 = (S - Hh) / 2;
-        cx.fillStyle = '#0b0b0b'; cx.fillRect(0, 0, S, S);
-        cx.fillStyle = '#ffffff'; cx.fillRect(0, y0, W, Hh);
-        cx.fillStyle = SG_RED;   cx.fillRect(0, y0, W, Hh / 2);
-        const cy = y0 + Hh / 4, k = W / 384;
-        cx.fillStyle = '#ffffff'; cx.beginPath(); cx.arc(62 * k, cy, 42 * k, 0, Math.PI * 2); cx.fill();
-        cx.fillStyle = SG_RED;    cx.beginPath(); cx.arc(80 * k, cy, 35 * k, 0, Math.PI * 2); cx.fill();
-        cx.fillStyle = '#ffffff';
-        for (let i = 0; i < 5; i++) {
-          const a = -Math.PI / 2 + i * Math.PI * 2 / 5, sx = 110 * k + Math.cos(a) * 22 * k, sy = cy + Math.sin(a) * 22 * k;
-          cx.beginPath();
-          for (let j = 0; j < 10; j++) { const r = (j % 2 ? 4.6 : 10.5) * k, t = -Math.PI / 2 + j * Math.PI / 5; const px = sx + Math.cos(t) * r, py = sy + Math.sin(t) * r; j ? cx.lineTo(px, py) : cx.moveTo(px, py); }
-          cx.closePath(); cx.fill();
-        }
-      });
+      const sgFlag = paint(512, sgFlagPaint, null); sgFlag.anisotropy = 4; madeTex.push(sgFlag);
       const unitFlag = (field) => flagTex((cx, S) => {
         const Hh = S * 2 / 3, y0 = (S - Hh) / 2;
         cx.fillStyle = '#0b0b0b'; cx.fillRect(0, 0, S, S);

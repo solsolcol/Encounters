@@ -55,31 +55,8 @@
        v8.6's freezeStatic has nothing to say about it. */
     const sqLampMats = [], sqPools = [], sqFlags = [];
     {
-      const SG_RED = '#ee2536';
       const flagTex = (fn) => { const t = paint(256, fn, null); filmTex.push(t); return t; };
-      const sgFlag = flagTex((ctx, S) => {
-        const W = S, H = S * 2 / 3, y0 = (S - H) / 2;          // 3:2 inside a square canvas
-        ctx.fillStyle = '#0b0b0b'; ctx.fillRect(0, 0, S, S);
-        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, y0, W, H);
-        ctx.fillStyle = SG_RED;   ctx.fillRect(0, y0, W, H / 2);
-        const cy = y0 + H / 4, k = W / 384;
-        ctx.fillStyle = '#ffffff';                              // the crescent: a disc...
-        ctx.beginPath(); ctx.arc(62 * k, cy, 42 * k, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = SG_RED;                                 // ...with a disc taken out of it
-        ctx.beginPath(); ctx.arc(80 * k, cy, 35 * k, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#ffffff';                              // five stars in a ring, one at the top
-        for (let i = 0; i < 5; i++) {
-          const a = -Math.PI / 2 + i * Math.PI * 2 / 5;
-          const sx = 110 * k + Math.cos(a) * 22 * k, sy = cy + Math.sin(a) * 22 * k;
-          ctx.beginPath();
-          for (let j = 0; j < 10; j++) {
-            const r = (j % 2 ? 4.6 : 10.5) * k, t = -Math.PI / 2 + j * Math.PI / 5;
-            const px = sx + Math.cos(t) * r, py = sy + Math.sin(t) * r;
-            j ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
-          }
-          ctx.closePath(); ctx.fill();
-        }
-      });
+      const sgFlag = paint(512, sgFlagPaint, null); sgFlag.anisotropy = 4; filmTex.push(sgFlag);
       /* Lighter than a real unit flag would be, on purpose: against an
          unlit block at dusk a navy field is a black rectangle. Measured by
          render — the first pass's #1d2f5c and #4a5a2e were both invisible. */
@@ -807,14 +784,7 @@
     fbox(jettyRoot, 5.2, 1.1, 0.08, matTerm, -7.6, 2.0, 29.46);
     fmesh(jettyRoot, new THREE.PlaneGeometry(5.0, 0.9), nbm({ map: termTex }), -7.6, 2.0, 29.4, 0, Math.PI, 0);
     /* two flags at the terminal's front — the Singapore flag, drawn */
-    const flagJ = paint(256, (ctx, S) => {
-      ctx.fillStyle = '#EE2536'; ctx.fillRect(0, 0, S, S / 2);
-      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, S / 2, S, S / 2);
-      ctx.beginPath(); ctx.arc(S * 0.22, S * 0.25, S * 0.15, 0, 7); ctx.fill();
-      ctx.fillStyle = '#EE2536'; ctx.beginPath(); ctx.arc(S * 0.27, S * 0.25, S * 0.13, 0, 7); ctx.fill();
-      ctx.fillStyle = '#ffffff';
-      for (const [dx, dy] of [[0.30, 0.15], [0.24, 0.22], [0.36, 0.22], [0.27, 0.32], [0.33, 0.32]]) { ctx.beginPath(); ctx.arc(S * dx, S * dy, S * 0.018, 0, 7); ctx.fill(); }
-    });
+    const flagJ = paint(512, sgFlagPaint, null); flagJ.anisotropy = 4;
     filmTex.push(flagJ);
     for (const x of [-7, 7]) {
       fmesh(jettyRoot, new THREE.CylinderGeometry(0.04, 0.06, 7.5, 8), matRail, x, 3.75, 28.6);
