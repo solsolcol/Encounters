@@ -355,6 +355,13 @@ def wait(id_):
         if len(seen) < n: time.sleep(10 if any(j['status'] == 'in_progress' for j in jobs_of(run, a=a)) else 40)      # (while all of it only waits for a machine it is looked at less often)
     say(f'{done - bad} ok, {bad} not, {whole - done} not ended; {round(time.time() - a["t"])} s since it was asked; words in {HOME / id_}'); return 1 if bad or len(seen) < n else 0
 
+def whole(id_, a, run):
+    """every word of an ask's jobs, out of their own files (what a wait reads are the notes: the last 32,000 letters)"""
+    d = HOME / id_
+    for i, j in enumerate(a['jobs'], 1):
+        x = next((x for x in api(f'actions/runs/{run}/artifacts?per_page=100')['artifacts'] if x['name'] == (j.get('art') or f'{a["id"]}-{i:02d}')), None)
+        if x: z = zipfile.ZipFile(io.BytesIO(api(f'actions/artifacts/{x["id"]}/zip', raw=True))); 'words.txt' in z.namelist() and (d / (re.sub(r'[^\w.-]', '_', j['name']) + '.txt')).write_bytes(z.read('words.txt'))
+
 def files(id_, name=None):
     a, run = run_of(id_); d = HOME / id_ / 'files'; ids = {j.get('art') or f'{a["id"]}-{i + 1:02d}': j['name'] for i, j in enumerate(a['jobs'])}
     for x in api(f'actions/runs/{run}/artifacts?per_page=100')['artifacts']:
@@ -531,6 +538,7 @@ if __name__ == '__main__':
     elif do == 'words':
         a, run = run_of(rest[0]); f = HOME / rest[0] / (re.sub(r'[^\w.-]', '_', rest[1]) + '.txt') if len(rest) > 1 and rest[1] in (a.get('parts') or []) else None
         if f and f.exists(): say(f.read_text()); sys.exit(0)
+        J = [(j, words_of(rest[0], j)) for j in jobs_of(run, a=a) if j['status'] == 'completed' and j['ask'] in (None, a['id'])]; whole(rest[0], a, run)
         [say(f'== {j["name"]}: {words_of(rest[0], j)["verdict"]}\n' + (HOME / rest[0] / (re.sub(r"[^\w.-]", "_", j["name"]) + ".txt")).read_text()) for j in jobs_of(run, a=a) if j['status'] == 'completed' and j['ask'] in (None, a['id']) and (len(rest) < 2 or j['name'] == rest[1])]
     elif do == 'files': files(*rest[:2])
     else: print(__doc__); sys.exit(2)
