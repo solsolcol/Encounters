@@ -1,0 +1,45 @@
+{
+ "id": "25095246-R264B",
+ "by": "R264-B",
+ "commit": "921bd3b3ff8da1485d2c63b438bf2d0c649d70d2",
+ "rank": 0.0,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "see rooms p1",
+   "run": "PROVE=1 FINISH=1 WALK=70  SHOTS=$FARM_OUT SHOTN=12 node tools/gpu/unseen.mjs e5c5 play room",
+   "mins": 75,
+   "want": "build browser"
+  },
+  {
+   "name": "see rooms p2",
+   "run": "PROVE=1 FINISH=1 WALK=70  SHOTS=$FARM_OUT SHOTN=12 node tools/gpu/unseen.mjs e5c5 hers hers:s,t",
+   "mins": 75,
+   "want": "build browser"
+  },
+  {
+   "name": "see rooms p3",
+   "run": "PROVE=1 FINISH=1 WALK=70  SHOTS=$FARM_OUT SHOTN=12 node tools/gpu/unseen.mjs e5c5 ask:H,P,3 room:n,b,c,l,f",
+   "mins": 75,
+   "want": "build browser"
+  },
+  {
+   "name": "see rooms p4",
+   "run": "PROVE=1 FINISH=1 WALK=70  SHOTS=$FARM_OUT SHOTN=12 node tools/gpu/unseen.mjs e5c5 lobby lift9 c9 front",
+   "mins": 75,
+   "want": "build browser"
+  },
+  {
+   "name": "see rooms d1",
+   "run": "DESK=1 PROVE=1 FINISH=1 WALK=70  SHOTS=$FARM_OUT SHOTN=12 node tools/gpu/unseen.mjs e5c5 play room hers",
+   "mins": 75,
+   "want": "build browser"
+  },
+  {
+   "name": "see rooms d2",
+   "run": "DESK=1 PROVE=1 FINISH=1 WALK=70  SHOTS=$FARM_OUT SHOTN=12 node tools/gpu/unseen.mjs e5c5 ask:H,P,3 lobby c9 front",
+   "mins": 75,
+   "want": "build browser"
+  }
+ ]
+}
