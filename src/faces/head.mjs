@@ -49,12 +49,17 @@ export function hdMouth(THREE, mesh, H) {
   const amt = (k) => k in H.D ? [H.D[k], H.D[k]] : [H.D[k + 'Left'], H.D[k + 'Right']];
   for (const k in T) { const a = A[T[k]], id = [], d = []; if (k[0] === '+') { for (let i = 0; i < n; i++) { const z = a.getZ(i); if (z < -1e-6) { id.push(i); d.push(z); } } const [x, y] = k.slice(1).split('+').map(amt); if (id.length) pr.push({ x, y, id: Uint16Array.from(id), d: Float32Array.from(d) }); continue; }
     if (!(k in H.D)) throw new Error('the mouth moves by ' + k + ', the face does not'); for (let i = 0; i < n; i++) { const x = a.getX(i), y = a.getY(i), z = a.getZ(i); if (x * x + y * y + z * z > 1e-12) { id.push(i); d.push(x, y, z); } } if (id.length) mv.push({ k: H.D[k], id: Uint16Array.from(id), d: Float32Array.from(d) }); }
-  const at = new THREE.BufferAttribute(new Float32Array(P0), 3); at.setUsage(THREE.DynamicDrawUsage); g.setAttribute('position', at); g.morphAttributes = {}; mesh.morphTargetInfluences = undefined; mesh.morphTargetDictionary = undefined; return { mesh, n, P0, at, mv, pr, dz: new Float32Array(n), last: new Float64Array(H.n).fill(NaN) };
+  const at = new THREE.BufferAttribute(new Float32Array(P0), 3); at.setUsage(THREE.DynamicDrawUsage); g.setAttribute('position', at); g.morphAttributes = {}; mesh.morphTargetInfluences = undefined; mesh.morphTargetDictionary = undefined;
+  /* (24 Dec 2026, H-SPEED: 80,000 sums a frame for two people, half of them for a mouth nobody saw.) WORKED OUT WHEN ITS POINTS ARE ASKED FOR, and three asks only for what stands in the picture it is drawing, a mirror's or the screen's; so does whoever reads them otherwise (the motion check) */
+  const Z = { mesh, n, P0, at, mv, pr, dz: new Float32Array(n), last: new Float64Array(H.n).fill(NaN), raw: at.array, due: false }; Object.defineProperty(at, 'array', { get: () => { if (Z.due) hdMouthLay(Z); return Z.raw; }, set: (a) => { Z.raw = a; } }); return Z;
 }
 export function hdMouthSet(Z, H) {
-  const w = H.w, L = Z.last; let same = true; for (let i = 0; i < H.n; i++) if (w[i] !== L[i]) { same = false; L[i] = w[i]; } if (same) return; const a = Z.at.array, dz = Z.dz; a.set(Z.P0); dz.fill(0);
+  const w = H.w, L = Z.last; let same = true; for (let i = 0; i < H.n; i++) if (w[i] !== L[i]) { same = false; L[i] = w[i]; } if (same) return; Z.due = true; Z.at.needsUpdate = true;
+}
+function hdMouthLay(Z) {
+  Z.due = false; const w = Z.last, a = Z.raw, dz = Z.dz; a.set(Z.P0); dz.fill(0);
   for (const m of Z.mv) { const k = w[m.k]; if (!k) continue; const id = m.id, d = m.d; for (let j = 0; j < id.length; j++) { const i = id[j] * 3, q = j * 3; a[i] += d[q] * k; a[i + 1] += d[q + 1] * k; a[i + 2] += d[q + 2] * k; } }
   for (const c of Z.pr) { const k = Math.min(1, 0.25 * (w[c.x[0]] + w[c.x[1]]) * (w[c.y[0]] + w[c.y[1]])); if (k < 1e-3) continue; const id = c.id, d = c.d; for (let j = 0; j < id.length; j++) { const z = d[j] * k; if (z < dz[id[j]]) dz[id[j]] = z; } }
-  for (let i = 0; i < Z.n; i++) a[i * 3 + 2] += dz[i]; Z.at.needsUpdate = true;
+  for (let i = 0; i < Z.n; i++) a[i * 3 + 2] += dz[i];
 }
 export function hdLash(H, mesh) { const D = mesh.morphTargetDictionary, W = mesh.morphTargetInfluences, w = H.w; for (const k in D) W[D[k]] = k === 'blinkHalf' ? 4 * w[H.J.blink] * (1 - w[H.J.blink]) : w[H.D[k]] || 0; }

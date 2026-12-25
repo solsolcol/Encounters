@@ -22,7 +22,7 @@ VERSION = "33.0"
 # shown beside the version on the title screen and on ?diag, so the build on a phone can be told at a glance and held
 # against a report. BUMPED WITH EVERY BUILD THAT GOES LIVE, in the commit that makes it; a new chapter's run starts
 # again at 1 with its own version above.
-BUILD = "218"
+BUILD = "219"
 
 d = pathlib.Path(__file__).resolve().parent
 # (24 Dec 2026, R225 and R228) WHAT HAS NOT CHANGED IS NOT DONE AGAIN: the name each asset's bytes give it, and what went into each sound pack, are kept from one build to the next in node_modules/.cache/enc-files.json, each
@@ -1502,6 +1502,23 @@ for key in ASSETS:
         continue
     assert f'__{key.upper()}_B64__' in bundle, f'__{key.upper()}_B64__ missing from bundle'
 assert '__ASSET_MAP_B64__' in bundle, '__ASSET_MAP_B64__ missing from bundle'
+
+# THE LIGHTER LISTS ARE CUT FROM OTHER MODELS' OWN TRIANGLES (assets/w55cuts.glb: tools/cutlists.mjs). A model made again no longer fits its lists, and the game then draws it whole and says nothing: the two leads' heads were made again in builds
+# 173 to 175 and until 197 every soft-focus frame drew 144,000 triangles more. The file keeps the print of each shape it was cut from (its index's and its points' own stored bytes): one that is another shape now stops the build (24 Dec 2026, H-SPEED)
+def _shape(p, name):
+    b = pathlib.Path(p).read_bytes(); n = int.from_bytes(b[12:16], 'little'); j = json.loads(b[20:20 + n]); h = hashlib.sha1()
+    q = next((j['meshes'][x['mesh']]['primitives'][0] for x in j['nodes'] if 'mesh' in x and x.get('name', '') == name), None)
+    for i in (q['indices'], q['attributes']['POSITION']) if q else ():
+        v = j['bufferViews'][j['accessors'][i]['bufferView']]; v = (v.get('extensions') or {}).get('EXT_meshopt_compression') or v; o = 28 + n + v.get('byteOffset', 0); h.update(b[o:o + v['byteLength']])
+    return h.hexdigest()[:16]
+def _lists_fresh(p):
+    e, c = p.stem[1], p.stem[2:-4]; key = f'ch{c}' if e == '1' else f'e{e}c{c}'; b = p.read_bytes(); made = (json.loads(b[20:20 + int.from_bytes(b[12:16], 'little')])['scenes'][0].get('extras') or {}).get('made') or {}
+    old = [f'{f} ({m})' for f, L in made.items() for m, h in L.items() if not pathlib.Path(f).exists() or _shape(f, m) != h]
+    assert made and not old, f'{p}: ' + (f'its lists were cut from another {", ".join(old)} than the one here' if old else 'it does not say what its lists were cut from') + ', so those models would be drawn whole a second time in every soft-focus frame. Cut them again (seconds, no browser, only what has changed): node tools/cutlists.mjs ' + key
+    # (and a model that goes by another name now: the finale's napkin, telephone and café chair were given names of their own on 23 Dec 2026, and nobody saw that their lists still said the old ones)
+    ch = pathlib.Path(f'src/chapters/{key}.js' if e == '1' else f'src/chapters/e{e}/{key}.js').read_text(encoding='utf-8'); gone = [f for f in made if f"'{pathlib.Path(f).stem}'" not in ch]
+    assert not gone, f'{p}: it holds lists for {", ".join(gone)}, which {key} does not load under that name: write its name of today in its props/cuts.json and cut the lists again'
+for _p in sorted(pathlib.Path('assets').glob('w[0-9]*cuts.glb')): _lists_fresh(_p)      # (w55cuts: the finale's; an older chapter lifted to its level gets its own the same way: node tools/cutlists.mjs e5c4)
 
 def swap(text, old, new, where):      # (24 Dec 2026, H-REVIEW: a word-for-word change that finds nothing does nothing and says nothing; here it stops the build, by name)
     assert old in text, f'{where}: {old[:80]!r} is not there to be replaced'

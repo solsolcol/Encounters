@@ -22,6 +22,14 @@
      Now a material keeps the last few answers beside everything they were made from: the same version, the same counts of lights and shadows, the same target, fog, sky, kind of body, and the same of its own switches and maps; where every one of them is
      the same the answer is the same, and only the wiring to this drawing's own lights is done, as three does it. Anything else goes three's own way. And a see-through thing with two sides, drawn back then front, no longer counts as a new material twice a drawing.
 
+   WHO STANDS IN FRONT IS DRAWN FIRST. three draws the solid things in the order their materials were made: the room before the person in it, for a person lands last. So every point a person covers was first painted as wall, glass and street, and then painted
+     over: in the finale's close shots 1.5 to 3.4 times over for each point seen, 1.2 where the people are drawn first (counted, tools/gpu/q/overdraw.js). Now, where the engine asks for it (`renderer.encFront`; main.js, `render: { frontFirst }`, a chapter's own word: one that says nothing keeps three's order whole, for where a skin and a thing meet to the last bit the last drawn is seen: 14 of 286 moments of thirteen older chapters had 1 to 6 such points of 1.3 million), a body with bones is drawn before the rest; and a thing may say its own place: `encFirst` on it, lower is
+     sooner (a body is -2, everything else 0; -3 for a glass that draws a picture of its own, so that picture is made before the frame is begun and not in the middle of it, which a phone's card pays for with the whole frame stored and fetched again). The picture is
+     the same to the point: solid things hide one another by their depth, never by their turn. Where that does not hold (a solid thing in the same list that takes no depth, keeps none, or adds itself to what is there), that whole drawing keeps three's own order.
+     A phone or a card that leaves out what stands behind (all but Apple's do it only for what is drawn after) is spared the rest.
+     AND THE NEAR BEFORE THE FAR (`renderer.encFront` is how far, in metres): the things that end nearer than that are drawn by how deep they reach, the furthest point of their own sphere from the lens, those of one paint together:
+     a cup before its table, the table before the floor and the wall it stands by; whatever reaches further keeps three's order after them. Of seven rules tried over twelve chapters this was the cheapest everywhere (1.47 paintings for each point seen, people first; 1.14 so)
+
    `npm run build` runs it before esbuild bundles three. It is idempotent (an already-patched file is left as it is),
    and it STOPS THE BUILD if one of three's lines is not there — an upgrade that moves it must have the patch redone, never
    dropped in silence (proven at v24.29 on a copy with the line changed).
@@ -232,6 +240,65 @@ function setValueV1fArray( gl, v ) {
   { what: 'what stands wholly outside the part of a picture that will be looked at is not sent',
     orig: '\t\t\t_frustum.setFromProjectionMatrix( _projScreenMatrix, WebGLCoordinateSystem, camera.reversedDepth );\n',
     ours: '\t\t\t_frustum.setFromProjectionMatrix( camera.encSeen ? seenPartOf( camera.encSeen, _projScreenMatrix ) : _projScreenMatrix, WebGLCoordinateSystem, camera.reversedDepth );      // encounters v34.0 (tools/patchthree.mjs)\n' },
+  { what: 'one number for every list begun',
+    orig: 'function WebGLRenderList() {\n',
+    ours: '/* encounters v34.0 (tools/patchthree.mjs): one number for every list begun, whichever scene\'s it is */\nlet _encTurn = 0;\n\nfunction WebGLRenderList() {\n' },
+  { what: 'who stands in front is drawn first: the list begun',
+    orig: '\tfunction init() {\n\n\t\trenderItemsIndex = 0;\n\n\t\topaque.length = 0;\n',
+    ours: '\tfunction init( front ) {\n\n\t\trenderItemsIndex = 0;\n\t\tranked = plain = false; limit = front > 0 ? front : 0; turn = ++ _encTurn;      // encounters v34.0 (tools/patchthree.mjs)\n\n\t\topaque.length = 0;\n' },
+  { what: 'and how far the near reaches, if the engine asks for that order too',
+    orig: '\t\t\tcurrentRenderList.init();\n',
+    ours: '\t\t\tcurrentRenderList.init( _this.encFront );      // encounters v34.0 (tools/patchthree.mjs)\n' },
+  { what: 'its place in the list',
+    orig: '\tconst opaque = [];\n\tconst transmissive = [];\n\tconst transparent = [];\n',
+    ours: `\tconst opaque = [];
+\tconst transmissive = [];
+\tconst transparent = [];
+
+\t/* encounters v34.0 (tools/patchthree.mjs): WHO STANDS IN FRONT IS DRAWN FIRST: each solid thing's own place among those of one renderOrder. \`plain\`: something here is painted by its turn and not by its depth, so the whole drawing keeps three's order */
+\tlet ranked = false, plain = false, limit = 0, turn = 0;
+
+\tfunction placeOf( item, object, material ) {
+
+\t\titem.first = 0; item.reach = Infinity;
+\t\tif ( object.renderOrder !== 0 ) return;
+\t\tif ( material.depthTest !== true || material.depthWrite !== true || material.colorWrite !== true || material.blending > 1 || material.stencilWrite === true || material.depthFunc !== 3 ) { plain = true; return; }      // (blending 0, 1: none, the plain one. depthFunc 3: LessEqualDepth)
+\t\tconst own = object.encFirst;
+\t\titem.first = own !== undefined ? own : limit > 0 && object.isSkinnedMesh === true ? - 2 : 0;
+\t\tif ( item.first !== 0 ) ranked = true;
+\t\telse if ( limit > 0 ) {
+
+\t\t\tconst ball = object.boundingSphere || item.geometry.boundingSphere, reach = ball ? item.z + ball.radius * object.matrixWorld.getMaxScaleOnAxis() : Infinity;
+\t\t\tif ( reach < limit ) {
+
+\t\t\t\titem.reach = reach; ranked = true;
+\t\t\t\tif ( material.encTurn !== turn ) { material.encTurn = turn; material.encReach = reach; } else if ( reach > material.encReach ) material.encReach = reach;
+
+\t\t\t}
+
+\t\t}
+
+\t}
+
+\tfunction painterFirst( a, b ) {
+
+\t\treturn a.groupOrder - b.groupOrder || a.renderOrder - b.renderOrder || a.first - b.first || byReach( a, b ) || a.material.id - b.material.id || a.materialVariant - b.materialVariant || a.reach - b.reach || a.z - b.z || a.id - b.id;
+
+\t}
+
+\tfunction byReach( a, b ) {
+
+\t\tif ( a.reach === Infinity ) return b.reach === Infinity ? 0 : 1;
+\t\treturn b.reach === Infinity ? - 1 : a.material.encReach - b.material.encReach;
+
+\t}
+` },
+  { what: 'each solid thing given it',
+    orig: '\t\t\topaque.push( renderItem );\n',
+    ours: '\t\t\tplaceOf( renderItem, object, material );      // encounters v34.0 (tools/patchthree.mjs)\n\t\t\topaque.push( renderItem );\n' },
+  { what: 'and the list laid by it',
+    orig: '\t\tif ( opaque.length > 1 ) opaque.sort( customOpaqueSort || painterSortStable );\n',
+    ours: '\t\tif ( opaque.length > 1 ) opaque.sort( customOpaqueSort || ( ranked === true && plain === false ? painterFirst : painterSortStable ) );      // encounters v34.0 (tools/patchthree.mjs)\n' },
   { what: 'a two-sided see-through thing turned over is not a new material',
     orig: '\t\t\t\tmaterial.side = BackSide;\n\t\t\t\tmaterial.needsUpdate = true;\n\t\t\t\t_this.renderBufferDirect( camera, scene, geometry, material, object, group );\n\n\t\t\t\tmaterial.side = FrontSide;\n\t\t\t\tmaterial.needsUpdate = true;\n',
     ours: '\t\t\t\tmaterial.side = BackSide;\n\t\t\t\tsideTurned( material );      // encounters v34.0 (tools/patchthree.mjs)\n\t\t\t\t_this.renderBufferDirect( camera, scene, geometry, material, object, group );\n\n\t\t\t\tmaterial.side = FrontSide;\n\t\t\t\tsideTurned( material );\n' },

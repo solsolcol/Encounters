@@ -1096,7 +1096,7 @@
         const J = new I.constructor(n); J.set(I); for (let i = 1, j = 1; j < at.length; j++) { const l = r.lv.find(q => q.e === at[j].e && q.ix.length === at[j].n); J.set(l.ix, at[j].s); }
         geo.set(g, { ix: new THREE.BufferAttribute(J, 1), at, r }); })))).then(() => { if (!alive) return;
         world.traverse(m => { const G = m.isMesh && !m.isInstancedMesh && geo.get(m.geometry); if (!G) return; const s = m.geometry, g = new THREE.BufferGeometry(); g.name = s.name; for (const k in s.attributes) g.setAttribute(k, s.attributes[k]);
-          g.setIndex(G.ix); g.morphAttributes = s.morphAttributes; g.morphTargetsRelative = s.morphTargetsRelative; if (!s.boundingSphere) s.computeBoundingSphere(); g.boundingSphere = s.boundingSphere; g.boundingBox = s.boundingBox; g.setDrawRange(0, G.at[0].n); owned.push(g); m.geometry = g;
+          g.setIndex(G.ix); g.morphAttributes = s.morphAttributes; g.morphTargetsRelative = s.morphTargetsRelative; if (!s.boundingSphere) s.computeBoundingSphere(); g.boundingSphere = s.boundingSphere; g.boundingBox = s.boundingBox; g.userData = { ...s.userData, own: G.at[0].n }; g.setDrawRange(0, G.at[0].n); owned.push(g); m.geometry = g;
           CUT55.list.push({ m, g, at: G.at, w: G.r.w, d: G.r.d, gl: G.r.gl, i: 0, was: 0, k: G.r.k }); });
         CUT55.laid = true; }).catch(e => { console.warn('w55cuts could not be laid', e); CUT55.laid = true; });
       return false; }
@@ -1830,7 +1830,15 @@
     }
     /* that part laid on the picture's target: all of it cleared first (a phone's chip, drawing in tiles, then has nothing of the last one to load back), then everything but the part shut off */
     function partOn(r, rt, S) { r.clear(); const x = Math.max(0, Math.floor(S.x0 * rt.width) - 2), y = Math.max(0, Math.floor(S.y0 * rt.height) - 2); rt.scissor.set(x, y, Math.min(rt.width, Math.ceil(S.x1 * rt.width) + 2) - x, Math.min(rt.height, Math.ceil(S.y1 * rt.height) + 2) - y); rt.scissorTest = true; r.setRenderTarget(rt); }
-    const MIR = { busy: false, n: 0, list: [], warmed: false, whole: false, part: null, sz: new THREE.Vector2(),
+    /* (24 Dec 2026, H-SPEED) A PICTURE INSIDE THE PICTURE IS MADE BEFORE THE FRAME IS BEGUN. A glass drew its picture when its own turn came, with half the room already on the page; the wet road, see-through, with nearly all of it. A phone's card draws in tiles: turned to another
+       picture half way it puts the whole half-made frame away, four samples a point, and fetches it back after. So a thing of no size, hung on the glass or the road and drawn before every solid thing (encFirst, tools/patchthree.mjs), asks for the picture; the glass keeps its own place in the order */
+    const ASK55 = { a: null, m: null };
+    function askFirst(host, fn) {
+      if (!ASK55.a) { ASK55.a = new THREE.BufferAttribute(new Float32Array(9), 3); ASK55.m = B({ color: 0x000000, fog: false }); } if (!host.geometry.boundingSphere) host.geometry.computeBoundingSphere();
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', ASK55.a); g.boundingSphere = host.geometry.boundingSphere; owned.push(g);      // (in the picture exactly when the glass is: a glass outside it draws nothing, and sets nothing for an eye of its own)
+      const q = new THREE.Mesh(g, ASK55.m); q.name = 'asks for the picture in it, before the frame'; q.frustumCulled = host.frustumCulled; q.castShadow = q.receiveShadow = false; q.encFirst = -3; q.onBeforeRender = (r, sc, cam) => { if (!MIR.busy) fn(r, sc, cam); }; host.add(q); return q;
+    }
+    const MIR = { busy: false, n: 0, list: [], warmed: false, whole: false, part: null, sz: new THREE.Vector2(), asked: null, askedAt: -1, holds: null,
                   rt: tex(new THREE.WebGLRenderTarget(256, 256, { samples: 4, type: THREE.HalfFloatType })) };
     /* (M6) THE CRACK: lines out from where it touched, each a little crooked, branching now and then, rings of short ones
        round the middle; drawn once, laid on the glass about the touch at a scale (small for a flinch, the whole glass when
@@ -2046,10 +2054,12 @@
         renderer.xr.enabled = xr; renderer.shadowMap.autoUpdate = prevAuto;
         renderer.setRenderTarget(prevT); mirrorOut(renderer, camera);
         const vp = camera.viewport; if (vp !== undefined) renderer.state.viewport(vp);
-        glass.visible = true; MIR.busy = false; MIR.n++;
+        glass.visible = true; MIR.busy = false; MIR.n++; MIR.holds = glass;
         if (glass.material !== mat) glass.material = mat;
       };
-      glass.onBeforeRender = draw;
+      /* (H-SPEED: ONE PICTURE SERVES EVERY GLASS (MIR.rt), each made as its glass's turn came. Asked for before the frame, two glasses in one lens (a desktop's, at 21 s of the mirror's film) would both show the last one asked for. So one glass a drawing asks ahead; and a glass at its own turn makes its picture there and then, as it always did, unless the one in it is its own, made for this very drawing) */
+      askFirst(glass, (r, sc, cam) => { if (MIR.asked !== null && MIR.askedAt === r.info.render.frame) return; const n = MIR.n; draw(r, sc, cam); if (MIR.n !== n) { MIR.asked = glass; MIR.askedAt = r.info.render.frame; } });
+      glass.onBeforeRender = (r, sc, cam) => { if (MIR.busy) return; const mine = MIR.asked === glass && MIR.askedAt === r.info.render.frame && MIR.holds === glass; if (!mine) draw(r, sc, cam); else MIR.asked = null; };
       /* under the curtain: drawn once from two metres in front of it, so every program its picture needs is built before
          the black lifts (v14.15), as the last chapter warmed its phone's picture */
       const wc = new THREE.PerspectiveCamera(72, 1, 0.08, 160), wv = new THREE.Vector3(), wn = new THREE.Vector3(), wr = new THREE.Matrix4();
@@ -3771,8 +3781,8 @@
         pl.setFromNormalAndCoplanarPoint(N, at); pl.applyMatrix4(cam.matrixWorldInverse); clip.set(pl.normal.x, pl.normal.y, pl.normal.z, pl.constant); const P = cam.projectionMatrix.elements; q.x = (Math.sign(clip.x) + P[8]) / P[0]; q.y = (Math.sign(clip.y) + P[9]) / P[5]; q.z = -1.0; q.w = (1.0 + P[10]) / P[14]; clip.multiplyScalar(2.0 / clip.dot(q)); P[2] = clip.x; P[6] = clip.y; P[10] = clip.z + 1.0 - 0.003; P[14] = clip.w;
         const S = MIR.whole ? null : seenPart(renderer, tm, corners, 0.02, 0.13); RMIR.part = S; if (S === 0) return;      // (v34.0: the road's part of its picture; its own shader draws a light out by 0.122 of the height at the most)
         MIR.busy = true; m.visible = false; const wv = WET.mesh && WET.mesh.visible; if (WET.mesh) WET.mesh.visible = false; const prevT = renderer.getRenderTarget(), au = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false;
-        try { renderer.setRenderTarget(RMIR.rt); renderer.state.buffers.depth.setMask(true); if (S) partOn(renderer, RMIR.rt, S); else if (renderer.autoClear === false) renderer.clear(); cam.encSeen = S; placedDraw(renderer, sc, cam); } finally { cam.encSeen = null; RMIR.rt.scissorTest = false; renderer.setRenderTarget(prevT); renderer.shadowMap.autoUpdate = au; m.visible = true; if (WET.mesh) WET.mesh.visible = wv; MIR.busy = false; const vp = camera.viewport; if (vp !== undefined) renderer.state.viewport(vp); } };
-      m.onBeforeRender = draw; }
+        try { renderer.setRenderTarget(RMIR.rt); renderer.state.buffers.depth.setMask(true); if (S) partOn(renderer, RMIR.rt, S); else if (renderer.autoClear === false) renderer.clear(); cam.encSeen = S; placedDraw(renderer, sc, cam); } finally { cam.encSeen = null; RMIR.rt.scissorTest = false; renderer.setRenderTarget(prevT); renderer.shadowMap.autoUpdate = au; m.visible = true; if (WET.mesh) WET.mesh.visible = wv; MIR.busy = false; const vp = camera.viewport; if (vp !== undefined) renderer.state.viewport(vp); } return true; };
+      m.onBeforeRender = () => {}; askFirst(m, (r, sc, cam) => { if (draw(r, sc, cam)) { cityPx(r, r.getRenderTarget()); worldTick(cam, r); } }); }      // (all that the street under the road set for its own eye, put back by the same tick that set it for the picture's)
     function roadMirror(on) { RMIR.on = !!on; if (RMIR.mesh) RMIR.mesh.visible = RMIR.on; }
     function wetTick(E) {
       const im = WET.mesh; if (!im) return;
@@ -4221,7 +4231,8 @@
         + '  gl_FragColor = vec4(b * E + S, 1.0);\n  #include <tonemapping_fragment>\n  #include <colorspace_fragment>\n}' });
     /* (R76, 22 Dec 2026) his backpack (the one he puts on his rack upstairs) stood on the seat between them: two friends travelling, each at their own window */
     if (have(WK.bag)) place('cabBag', WK.bag, 0.02, 0.53, 0.90, 0.12, { parent: cabG, h: 0.56, done: (m) => { CAB.bag = m; if (CAB.onBag) CAB.onBag(m); } });
-    { const g = place('cab', 'w55cab', 0, 0, 0, 0, { parent: cabG, done: (m) => { const mc = cabMat(), ud = m.userData && m.userData.lamps ? m.userData : (m.children[0] && m.children[0].userData.lamps ? m.children[0].userData : null); let d = ud;
+    { const g = place('cab', 'w55cab', 0, 0, 0, 0, { parent: cabG, done: (m) => { m.traverse(o => { if (o.isMesh) o.encFirst = -1; });      // (v34.0, H-SPEED: drawn after the people in it and before the street: tools/patchthree.mjs, who stands in front is drawn first)
+      const mc = cabMat(), ud = m.userData && m.userData.lamps ? m.userData : (m.children[0] && m.children[0].userData.lamps ? m.children[0].userData : null); let d = ud;
         m.traverse(o => { if (!d && o.userData && o.userData.lamps) d = o.userData; });
         m.traverse(o => { if (!o.isMesh) return; const s = o.material, nm = (s && s.name) || o.name; o.castShadow = o.receiveShadow = false; o.frustumCulled = false;
           if (nm === 'win') { CAB.win.value = s.map; s.map.colorSpace = THREE.NoColorSpace; s.map.generateMipmaps = false; s.map.minFilter = THREE.LinearFilter; s.map.wrapS = s.map.wrapT = THREE.ClampToEdgeWrapping; s.map.needsUpdate = true; o.visible = false; return; }
@@ -4347,6 +4358,11 @@
     /* what is drawn only from a room and only from the street, put right (said again every drawing and in the chapter's own frame: a warm pass flips what it finds) */
     function upRight(up) { if (gUp.visible !== up) gUp.visible = up; if (gDn.visible === up) gDn.visible = !up; for (const o of UPONLY) if (o.visible !== up) o.visible = up; }
     for (const L of Object.values(RLPLACE)) for (const p of L) rlLoad(p);      // (the hotel's real light, every place: with the chapter's other files, under the curtain)
+    /* (v34.0, 24 Dec 2026, H-SPEED) WHAT IS HIDDEN IS NOT GONE THROUGH. Before every drawing the engine goes over the whole world, 2,300 things and as many bones, to see which has moved: the floor and the street nobody is in, and whoever is not in the scene, half of them. In a
+       film and in play a hidden place or person is passed over, and gone through as it is shown (its own numbers say what has changed since, so nothing is ever left where it stood); under the curtain, where everything is drawn once, nothing is passed over. Whoever asks where a hidden
+       thing stands asks up its own line (getWorldPosition, updateWorldMatrix), as everybody here does */
+    const restful = new WeakSet(), rests = (g) => { if (!g || restful.has(g)) return; restful.add(g); const go = g.updateMatrixWorld; g.updateMatrixWorld = function (f) { if (!f && !this.visible) { const s = getState(); if (s === 'cine' || s === 'play') return; } go.call(this, f); }; };
+    for (const g of [g9, g12, gL, gLin]) rests(g);
     function worldTick(cam, r) {
       cityTick();
       cam.getWorldPosition(_camW); pplShow(cam);
@@ -4354,7 +4370,8 @@
       /* (e5c3's build 15: the engine's warm-up shows every hidden thing for one frame and turns each back after it; the place
          the lens stands in is never rightly hidden: when it is, every place is put right again) */
       const own = at === 'L' ? gL : at === '12' ? g12 : g9;
-      if (at !== pocketW || !own.visible) { pocketW = at; gL.visible = at === 'L'; g12.visible = at === '12'; g9.visible = at === '9'; }
+      if (at !== pocketW || !own.visible) { pocketW = at; gL.visible = at === 'L'; g12.visible = at === '12'; g9.visible = at === '9'; own.updateMatrixWorld(); }      // (v34.0: the engine went over the world before this: what it passed over is gone through as it is shown)
+      for (const P of people) if (P.group) rests(P.group);
       /* (R125) the street itself under the room the lens is in, back with the street when it is there */
       { const up = at === '9' ? UP55[9] : at === '12' ? UP55[12] : null;
         if (up !== upW) { upW = up; if (!dayW) ROOM55.k.value = up ? ROOM55.up : 1;
@@ -4368,7 +4385,7 @@
       /* the streaks are laid from where the PICTURE's lens stands: the wet road's mirror draws the street again from under the road as it is itself drawn, and that
          pass, laying them from its own lens down there, left none for whatever of the picture came after it (found 23 Dec 2026: at a man's height they were
          there or gone by the order two things happened to be drawn in) */
-      if (at === 'L') { const sn = CUT55.off || lobbySeen(_camW); if (gLin.visible !== sn) gLin.visible = sn; if (!MIR.busy) wetTick(_camW); trafficFacing(_camW); }
+      if (at === 'L') { const sn = CUT55.off || lobbySeen(_camW); if (gLin.visible !== sn) { gLin.visible = sn; if (sn) gLin.updateMatrixWorld(); } if (!MIR.busy) wetTick(_camW); trafficFacing(_camW); }
       rlTick(at);                                                         // (R69: the hotel's real light: after it is known whether the lobby is in the picture)
       filmLightTick(cam);                                                  // (R33, the AAA pass's A3: c_cast.js. After the place's light, 24 Dec 2026: the people read it, and read it before it was mixed they stood in the light of the picture before, at a cut the last shot's)
       cutTick(r, cam, _camW);                                              // (R157: each thing's level, for this drawing's own lens)

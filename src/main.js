@@ -877,7 +877,14 @@ function pixelRatioFor(ch, low = LOW, dpr = devicePixelRatio) {
    change of chapter (applyRender). `farFor` is a pure function the fixture proves both ways */
 const CAM_FAR = 160;
 function farFor(ch) { const f = ch && ch.render && ch.render.far; return f > 0 ? f : CAM_FAR; }
+/* v34.0 (24 Dec 2026, H-SPEED; R157: "do not cause sudden stutter, pauses or performance drops") · WHAT STANDS NEAR IS DRAWN BEFORE WHAT STANDS BEHIND IT (the hundred-and-thirteenth seam, `render: { frontFirst }`). The library draws a chapter's solid things in the order their
+   paints were made: the walls first, and every table, tree and stall over them, so each point of the picture is painted 1.4 to 2.3 times over. A chapter that declares `frontFirst: true` has whatever ends within 25 m of the lens drawn the nearest first (a number: that many metres), and
+   the rest after it in the old order (at a distance two faces a hand apart share one depth, and the one drawn last is the one seen: their order is left alone). And the people before everything (tools/patchthree.mjs, where both are done); `'people'` asks for that alone. The same picture to the point
+   wherever no two solid faces share a plane; a chapter that declares it proves it on its own shots (tools/gpu/hsame.mjs). Absent, 0: three's own order. `frontFor` is a pure function the fixture proves */
+const FRONT_FIRST = 25;
+function frontFor(ch) { const f = ch && ch.render && ch.render.frontFirst; return f === true ? FRONT_FIRST : f === 'people' ? 1e-6 : f > 0 ? f : 0; }
 function applyRender() {
+  renderer.encFront = frontFor(CH);
   const r = pixelRatioFor(CH);
   if (renderer.getPixelRatio() !== r) { renderer.setPixelRatio(r); renderer.setSize(innerWidth, innerHeight); }
   const far = farFor(CH);
@@ -891,6 +898,7 @@ renderer.setPixelRatio(pixelRatioFor(CH));
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.encFront = frontFor(CH);      // (v34.0: what stands near drawn before what stands behind it, for a chapter that declares it: applyRender)
 /* Nothing that casts a shadow in this scene ever moves. The block, the
    pillars, the trees, the lamps, the burner and the heap are all fixed; the
    ghost throws none by design and neither do you. So the two shadow maps
@@ -26658,7 +26666,7 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
                  get renderer() { return renderer; }, get scene() { return scene; },
                  pixelRatioFor,                            // v26.1: the forty-ninth seam's own function, for the fixture
                  /* v32.0: the ninetieth seam's own function (how far the lens draws), for the fixture */
-                 farFor,
+                 farFor, frontFor,
                  /* v15: the optimization switches and the passes they gate, for the pixel-identity probe */
                  opt: OPT, cullInstances: (sh) => cullInstances(camera, !!sh), get camera() { return camera; }, shadowCasterSync,
                  /* v26.11: the pictures freed (PICS) and their proofs: picsProve() decodes every picture that would be freed again

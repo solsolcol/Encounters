@@ -579,6 +579,10 @@ def write(C, folder=None, skip=(), out=None, check=False, over=False):
     os.replace(tmp, out)
     if own_file: wrote(C['out'], text.encode('utf-8'))
     print('wrote %s: %s' % (rel(out) if out.startswith(ROOT + os.sep) else out, say))      # (written beside and laid over: a kept copy of the project may share the old one's bytes)
+    # (v34.0, 24 Dec 2026, H-SPEED: a chapter with lighter lists of its own things, props/cuts.json: the lists of a thing made again are cut again here, by themselves; a fifth of a second when nothing has changed. A folder without the models or the tools is told so and left alone)
+    if folder is None and out == os.path.join(ROOT, C['out']) and os.path.isfile(os.path.join(os.path.dirname(configs().get(C['key'], '/')), 'props/cuts.json')):
+        r = subprocess.run(['node', 'tools/cutlists.mjs', C['key']], capture_output=True, text=True, cwd=ROOT)
+        print(r.stdout.strip().split('\n')[-1] if r.returncode == 0 else 'the cut lists were not looked at: ' + ([l for l in (r.stderr or r.stdout).split('\n') if 'Error' in l] or ['?'])[0][:160])
 
 
 def main():

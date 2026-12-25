@@ -501,6 +501,10 @@ def main():
     if table is not None: t = os.path.join(PARTS_DIR, 'a_twins.js'); open(t + '.tmp', 'w', encoding='utf-8').write(table); os.replace(t + '.tmp', t)
     os.replace(tmp, out)
     print('wrote %s: %s' % (os.path.relpath(out, ROOT), say))
+    # (v34.0, 24 Dec 2026, H-SPEED: a body's file made again leaves its cut lists lying on another shape, and the build stops for it: they are cut again here, by themselves, only those whose shape has changed; half a second when none has. A folder without the models or the tools is told so and left alone)
+    if out == OUT and not os.environ.get('ENC_PARTS'):
+        r = subprocess.run(['node', 'tools/cutlists.mjs', KEY], capture_output=True, text=True, cwd=ROOT)
+        print((r.stdout.strip().split('\n')[-1] if r.returncode == 0 else 'the cut lists were not looked at: ' + ([l for l in (r.stderr or r.stdout).split('\n') if 'Error' in l] or ['?'])[0][:160]))
 
 
 if __name__ == '__main__':

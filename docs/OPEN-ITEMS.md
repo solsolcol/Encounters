@@ -716,3 +716,6 @@ SINCE BUILD 170 (23 Dec 2026, R125's debug, docs/V33.0-E5C5-CODEREVIEW.md). LIST
 - **G (24 Dec 2026, found by the faces' research): episode 4 chapter 4's films draw Amma, Mala and Ravi from their lighter bodies however near the lens comes** (Amma at 0.74 m, Mala 0.95, Ravi 0.67; 185 s of readable faces; their full
   bodies are loaded and hidden). Its films never call the code that chooses the body (src/chapters/e4/e4c4.js: `peopleLevels` runs only in play; every later chapter calls it in films too). Against v26.5, live since that chapter's build. An
   old chapter's fault: listed for his word, not touched (v26.12).
+- **H (24 Dec 2026, found by H-SPEED while proving the frames' cost): episode 5 chapter 4's opening film is not quite the same picture from one start to the next.** The same build beside itself on a phone's page, the same seconds,
+  eleven starts: in five of them, at 3, 10 and 20 s of the opening, 28,000 to 83,000 of the picture's 1.3 million points differ by a level or two (under a thousand of them by more), which nobody could see; and in one start the picture at
+  3 s stood at another moment of the shot (the lens 6 cm aside, a body 25 cm). So something there waits on a file or on the real clock; what it is was not looked for. An old chapter's finding: listed for his word, not touched (v26.12).
