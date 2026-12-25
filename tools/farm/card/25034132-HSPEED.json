@@ -1,0 +1,15 @@
+{
+ "id": "25034132-HSPEED",
+ "by": "H-SPEED",
+ "commit": "064f3bd162598515bc2f543c3883678f6f44a29c",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "one mend of the parcel by itself, carried",
+   "run": "git apply --check farm-with/D65.diff && echo PASSED",
+   "mins": 3,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25034132-HSPEED.patch"
+}
