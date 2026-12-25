@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """wip.py · WHAT THE HELPERS HAVE NOT FINISHED IS SAFE OFF THIS MACHINE, BY ITSELF (R253, 25 Dec 2026, Chad: "I already told u to be well prepared for these sudden restarts and sudden crashes").
    python3 -I tools/wip.py <the session's scratchpad> [--every 600]      copies each lane's notes, patches and own small scripts (text alone) into masters/v35.0/wip/<lane>/, commits and pushes when something changed; with --every it goes on by itself.
+   python3 -I tools/wip.py <scratchpad> --whole       THE LAST SAVE BEFORE A PAUSE OF DAYS (R260, 25 Dec 2026): patches that carry a model as well, and room for every patch; the round of --every is stopped first, or it would take them out again
    python3 -I tools/wip.py <a new scratchpad> --back                      lays all of it back into <a new scratchpad>/ag/ on a new machine
 The repository is public: nothing with a signed address, a key or a pass in it is copied, a machine's id is written <id>, no picture and no film ever. The lanes are those of <scratchpad>/ag/LANES.json (who holds each is written there too); a lane keeps its newest megabyte."""
 import json, os, re, shutil, subprocess, sys, time
 from pathlib import Path
-R = Path(__file__).resolve().parent.parent; W = R / 'masters/v35.0/wip'; S = Path(sys.argv[1]); EVERY = int(sys.argv[sys.argv.index('--every') + 1]) if '--every' in sys.argv else 0
+R = Path(__file__).resolve().parent.parent; W = R / 'masters/v35.0/wip'; S = Path(sys.argv[1]); EVERY = int(sys.argv[sys.argv.index('--every') + 1]) if '--every' in sys.argv else 0; WHOLE = '--whole' in sys.argv
 SKIP = {'node_modules', '.git', 'dist', 'tree', 'wt', 'site', 'base', 'files', 'assets', 'frames', 'pairs', 'pk', '__pycache__', 'enc', 'out-dist', 't'}
 SECRET = re.compile(r'X-Amz-|netlify-mcp\.netlify\.app/proxy|eyJhbGciOi|Bearer [A-Za-z0-9]|api[_-]?key["\' ]*[:=]|BEGIN [A-Z ]*PRIVATE', re.I); ID = re.compile(r'\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b')
 def lane(d):
@@ -17,13 +18,13 @@ def lane(d):
             try: st = q.lstat()
             except OSError: continue
             if q.is_symlink(): continue
-            if e == '.md' and st.st_size < 300_000 or e in ('.diff', '.patch') and st.st_size < 1_500_000 or e in ('.py', '.mjs', '.js', '.sh', '.tsv', '.json') and st.st_size < 60_000 and st.st_mtime > day: got.append((e == '.md', st.st_mtime, q, st.st_size))
-    got.sort(reverse=True); keep, room = {}, 1_000_000
+            if e == '.md' and st.st_size < 300_000 or e in ('.diff', '.patch') and st.st_size < (25_000_000 if WHOLE else 1_500_000) or e in ('.py', '.mjs', '.js', '.sh', '.tsv', '.json') and st.st_size < 60_000 and st.st_mtime > day: got.append((e == '.md', st.st_mtime, q, st.st_size))
+    got.sort(reverse=True); keep, room = {}, 60_000_000 if WHOLE else 1_000_000
     for _, _, q, n in got:
         if n > room: continue
         try: t = q.read_text(encoding='utf-8')
         except (UnicodeDecodeError, OSError): continue
-        if 'GIT binary patch' in t or SECRET.search(t): continue
+        if 'GIT binary patch' in t and not WHOLE or SECRET.search(t): continue
         keep[str(q.relative_to(d))] = ID.sub('<id>', t); room -= n
     return keep
 def save():
