@@ -397,7 +397,7 @@ def harness(names, o):
         P = re.findall(r"'(\w+)'", re.search(r'const PARTS = \[([^\]]*)\]', (R / 'hudtest.mjs').read_text(encoding='utf-8'))[1]); at = next(i for i, j in enumerate(out) if j[0] == 'hud'); out[at:at + 1] = [('hud ' + k, f'HUD_ONLY={k} node runtests.mjs hud', HARD['hud']) for k in P if 'hud ' + k not in CARD]
     if net:      # (how every chapter moves, sounds and reads, held against what is kept of it: tools/net; the chapters in lots of about a machine's few minutes, read off its own list; one still being made is left out)
         S = R / 'tools/net/stamps.json'; S = json.loads(S.read_text(encoding='utf-8')) if S.exists() else {}; m = re.search(r'const LOT = (\[\[.*?\]\])', (R / 'tools/net/net.mjs').read_text(encoding='utf-8')) if (R / 'tools/net/net.mjs').exists() else None
-        if not m: say('tools/net/net.mjs names no lots: no chapter is held against what is kept of it')
+        if not m: print('tools/net/net.mjs names no lots: no chapter is held against what is kept of it', file=sys.stderr)      # (never among the answer: the plan on GitHub reads it as one)
         out += [('net ' + ' '.join(g), 'node tools/net/net.mjs check ' + ' '.join(g) + ' --moments', 30) for g in ([k for k in L_ if not (S.get(k) or {}).get('open')] for L_ in (json.loads(m[1].replace("'", '"')) if m else [])) if g]
     return out      # (through runtests.mjs: a harness that prints a fault and still ends well is red there)
 
