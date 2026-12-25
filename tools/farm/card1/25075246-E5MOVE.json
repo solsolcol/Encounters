@@ -1,0 +1,15 @@
+{
+ "id": "25075246-E5MOVE",
+ "by": "E5-MOVE",
+ "commit": "84d87531934daed6dc6586db2170252c865bde7f",
+ "rank": 2.0,
+ "jobs": [
+  {
+   "name": "chapter e4c5 moves and stands",
+   "run": "PLAIN=1 CH=e4c5 node tools/filmcheck/filmcheck.mjs; a=$?; FRAME=phone PLAIN=1 CH=e4c5 node tools/filmcheck/filmcheck.mjs; b=$?; node tools/inventory.mjs e4c5 --run; c=$?; echo ENDS $a $b $c; exit $((a | b | c))",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25075246-E5MOVE.patch"
+}
