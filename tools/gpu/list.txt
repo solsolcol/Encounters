@@ -56,12 +56,12 @@ assets/chair.b30e0438ae.glb
 assets/chtest.a90c9e75d9.js
 assets/curtain.f5170b60ce.glb
 assets/customer.bb5a200e18.glb
-assets/e2c1.c4b74ef073.js
-assets/e2c2.38461bc036.js
+assets/e2c1.ffd16fc0f6.js
+assets/e2c2.727e86172e.js
 assets/e2c3.6225f418d9.js
 assets/e2c4.8c5230cdfa.js
-assets/e2c5.9ef9c5f5b8.js
-assets/e3c1.1c6e5fe0fd.js
+assets/e2c5.dff0c44bac.js
+assets/e3c1.a2dbb75d1f.js
 assets/e3c2.218052663d.js
 assets/e3c3.64a2c826a2.js
 assets/e3c4.f67318ee22.js
@@ -306,7 +306,7 @@ assets/forest.64e5f367ef.glb
 assets/fx5burst.547bb4a045.png
 assets/fx5fire.f955ff0894.png
 assets/fx5smoke.4cd56c59cc.png
-assets/game.768e414133.js
+assets/game.9419735488.js
 assets/ghost.5620ed600d.glb
 assets/ghostcyclist.e22d0b0e7a.glb
 assets/ghostsoldier.cc992629a0.glb

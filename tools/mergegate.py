@@ -12,7 +12,7 @@ def old(p):
 TO = opt('--to')
 said = subprocess.run(['git', '-C', R, 'log', '--format=%B', f'{ref}..{TO or "HEAD"}'], capture_output=True, text=True).stdout + '\n' + opt('--said').replace('\\n', '\n')      # (--said: the message of the commit about to be made)
 okch |= {k for l in re.findall(r'(?mi)^chapters: *(.+)$', said) for k in re.findall(r'\b(?:ch[1-5]|e[2-9]c[1-5])\b', l)} | {'chtest'}      # (chtest: the fixture, no part of the game: its own test proves it)
-named |= {x.strip() for l in re.findall(r'(?mi)^gone, meant: *(.+)$', said) for x in l.split(',') if x.strip()}
+named |= {x.strip() for l in re.findall(r'(?mi)^gone, meant: *(.+)$', said) for x in re.sub(r'\(.*?\)', '', l).split(',') if x.strip()}      # (the reason in brackets is for people: with it "cy (a name inside the old painter)" was no name, 25 Dec 2026)
 def disk(p):
     try: return open(os.path.join(R, p), encoding='utf-8', errors='replace').read()
     except FileNotFoundError: return ''
