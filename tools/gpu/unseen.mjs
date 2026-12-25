@@ -10,6 +10,7 @@
      FINISH=1: the game's own finished frame is held so, not the world's drawing alone (his hands, the soft focus and the blur over it).
        WHERE THE STREET IS IN THE PICTURE IT READS THE STREET'S OWN LIFE (25 Dec 2026: 115 of 119 instants of the opening "not the same"): the game goes by its frame's own number for the traffic and the signs, and a frame cannot be had twice at one number, so from one to the next 900 to 1,800 points change with the rule and WITHOUT it alike.
        There, and for every film, PROVE alone is the proof: the world drawn twice at one true instant. FINISH is for a room, and for what lies over the world.
+     DESK=1 ON GITHUB: the finale's page at a computer's size overruns their 14 GB when Mesa draws it (every one of eight "Target crashed", 25 Dec 2026; a phone's page holds 10). Drawn by SwiftShader it holds 4: put `env -u VK_ICD_FILENAMES -u GPU_ARGS` before DESK=1 in the job's own words.
      VIEW=844x390x2 a page of another shape (width x height x points of the screen to one; a finger's device unless DESK=1): a phone on its side, a tablet, a wide screen. */
 import fs from 'node:fs'; import { chromium } from 'playwright'; import { LAUNCH } from '../../testlib.mjs'; import { hold, begin, start } from './still.mjs'; import { WAY, END, PLAY, LOOK } from '../net/ways.mjs';
 const [KEY = 'e5c5', ...ASK] = process.argv.slice(2), TOP = +(process.env.TOP || 14), T0 = Date.now(), say = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0).padStart(4) + 's', ...a), out = {};
