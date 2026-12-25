@@ -3092,7 +3092,7 @@ const GRADE_FRAG = `
 uniform sampler2D map; uniform vec2 res; uniform vec4 box; uniform float black; uniform float foot; uniform float contrast; uniform float sat;
 uniform float glow; uniform float knee; uniform float grain; uniform float vig; uniform float split; uniform float lod; uniform float seed;
 uniform vec3 shadowC; uniform vec3 highC;
-uniform sampler2D depthTex; uniform float focusOn; uniform float fDist; uniform float fRange; uniform float fBlur; uniform float cNear; uniform float cFar;
+uniform sampler2D depthTex; uniform sampler2D cocTex; uniform float focusOn; uniform float fDist; uniform float fRange; uniform float fBlur; uniform float cNear; uniform float cFar;
 varying vec2 vUv;
 #include <packing>
 /* the grain, and the turn of the soft focus's gathering: one number a pixel. (24 Dec 2026, evening: two judges saw a faint WOVEN pattern in the darkest parts. The old number was made of the pixel's place times 123.34 and 456.21, so it came back every
@@ -3113,7 +3113,34 @@ void main() {
   vec3 col;
   if (split > 0.0) { vec2 o = q * (split * r2) / res; col = vec3(textureLod(map, clamp(uv + o, lo, hi), 0.0).r, textureLod(map, uv, 0.0).g, textureLod(map, clamp(uv - o, lo, hi), 0.0).b); }
   else col = textureLod(map, uv, 0.0).rgb;
-  if (focusOn > 0.5) {
+  /* v35.0 · AN OUTLINE KEPT (a judge of the older chapters' films, 25 Dec 2026: "a stair-stepped edge round his hair and shoulders"; the finale had it too: his head against the city). The depth is read at half the picture's size, so where a sharp head stood before a soft room the room's softness began and ended two points at a time, cut into the head on one side and left a dark breath
+     of it on the other. Here what is soft is written down first (FOCUS_EDGE, at the depth's own size): how soft each place is, beyond the focus or nearer than it, nothing of it within a texel of anything that is sharp; so nothing sharp is ever gathered into what is soft, and an outline is the picture as it was drawn. The hair's breadth of the room beside an outline is written down
+     apart (its third number, its softness in the fourth), and there each point is asked whose it is, by its colour between the sharp thing's beside it and the soft room's behind: the room's is soft up to the very outline (a lit window beside his hair is no spark), the sharp thing's stays, a point of both is both. Asked for by kit.focus's "edge"; a film without it is softened as below, to the last bit */
+  if (focusOn > 1.5) {
+    vec4 f0 = texture2D(cocTex, uv); float lone = smoothstep(0.35, 0.65, f0.b), rc = max(max(f0.r, f0.g), lone * f0.a / max(f0.b, 0.01)) * fBlur;
+    if (rc > 0.5) {
+      float L = max(0.0, log2(rc / 3.0)), sp = gh(floor(p), 11.0) * 6.2831853, own = 1.0 - lone, rm = max(rc, 4.0 * lone); bool beyond = f0.r >= f0.g;
+      vec3 pic = col, acc = textureLod(map, uv, L).rgb * own; float wsum = own;
+      for (int i = 0; i < 12; i++) {
+        float fi = float(i), rr = rm * sqrt((fi + 0.5) / 12.0), aa = fi * 2.39996323 + sp;
+        vec2 su = clamp(uv + vec2(cos(aa), sin(aa)) * rr / res, lo, hi), s = texture2D(cocTex, su).rg * fBlur;
+        float w = smoothstep(0.25, 1.0, max(s.r, s.g)) * (beyond && s.g > s.r ? smoothstep(rr - 1.0, rr + 1.0, s.g) : 1.0);
+        acc += textureLod(map, su, L).rgb * w; wsum += w;
+      }
+      vec3 room = wsum > 0.01 ? acc / wsum : pic; float much = smoothstep(0.5, 2.0, rc);
+      if (lone > 0.0) {
+        ivec2 m = textureSize(cocTex, 0), q = ivec2(uv * vec2(m)); float a = 0.0, best = 1e3, nr = 9.0; vec3 d = vec3(0.0);
+        for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {      // (the sharp things round about, each by its own colour: the one this point is likest to)
+          ivec2 t = clamp(q + ivec2(i, j), ivec2(0), m - 1); vec4 s = texelFetch(cocTex, t, 0); if (s.r + s.g + s.b > 0.0) continue; nr = min(nr, length(max(abs(uv * vec2(m) - vec2(t) - 0.5) - 0.5, 0.0)));
+          vec3 e = textureLod(map, (vec2(t) + 0.5) / vec2(m), 0.0).rgb - room; float l2 = dot(e, e), k = mix(1.0, clamp(dot(pic - room, e) / max(l2, 1e-5), 0.0, 1.0), smoothstep(0.0006, 0.003, l2)); vec3 z = pic - room - e * k; float r = dot(z, z);
+          if (r < best) { best = r; a = k; d = e; }
+        }
+        a *= mix(1.0, smoothstep(0.7, 0.95, a), smoothstep(0.35, 0.65, nr));      // (more than a point away from the sharp thing the outline cannot be: only its very colour is let stand there, a hair's tip)
+        room = mix(room, mix(room + d * a, pic, smoothstep(0.55, 0.95, a)), lone);
+      }
+      col = mix(pic, room, much);
+    }
+  } else if (focusOn > 0.5) {
     /* (R36) the circle gathered as a lens's is: twelve points on a golden-angle spiral filling this pixel's own circle, each read
        from the level of the frame's mip chain whose texel is about its share of the disc (so twelve make a smooth disc), turned
        a little per pixel so no pattern shows. A point NEARER the lens than this pixel and itself sharp is something standing in
@@ -3190,7 +3217,7 @@ function gradeBuild() {
                 black: { value: 0 }, contrast: { value: 0 }, sat: { value: 1 }, glow: { value: 0 }, knee: { value: 0.7 }, grain: { value: 0 },
                 vig: { value: 0 }, split: { value: 0 }, foot: { value: 0 }, lod: { value: 3 }, seed: { value: 0 },
                 shadowC: { value: new THREE.Vector3(1, 1, 1) }, highC: { value: new THREE.Vector3(1, 1, 1) },
-                depthTex: { value: null }, focusOn: { value: 0 }, fDist: { value: 2 }, fRange: { value: 0.4 }, fBlur: { value: 3 },
+                depthTex: { value: null }, cocTex: { value: null }, focusOn: { value: 0 }, fDist: { value: 2 }, fRange: { value: 0.4 }, fBlur: { value: 3 },
                 cNear: { value: 0.08 }, cFar: { value: 160 } },
     vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
     fragmentShader: GRADE_FRAG, depthTest: false, depthWrite: false, toneMapped: false
@@ -3254,7 +3281,7 @@ function gradeLive() { return !!grade.decl && grade.ok && (state !== 'title' || 
    pixel by its distance from the focus. Never in play (the depth pass is a film's cost), never under Spirit Vision's own
    drawing. ABSENT (never asked), nothing is drawn: the look's pass as before, bit for bit */
 const focus = { on: false, at: null, dist: 2, range: 0.4, blur: 3, k: 0, to: 0, secs: 0.6, last: 0, rt: null, mat: null, w: 0, h: 0,
-                hide: null, hideN: -1, turn: -1, drawn: 0, calls: 0, cur: 2, lod: 0, skins: [] };
+                hide: null, hideN: -1, turn: -1, drawn: 0, edge: false, edges: 0, calls: 0, cur: 2, lod: 0, skins: [] };
 const _fov = new THREE.Vector3(), _fdw = new THREE.Vector2();
 function kitFocus(o, opts = {}) {
   gradeSync();
@@ -3266,13 +3293,14 @@ function kitFocus(o, opts = {}) {
   if (Number.isFinite(+o.dist)) focus.dist = Math.max(0.1, +o.dist);
   if (Number.isFinite(+o.range)) focus.range = Math.max(0, +o.range);
   if (Number.isFinite(+o.blur)) focus.blur = Math.max(0, Math.min(6, +o.blur));
+  focus.edge = !!o.edge;
   focus.on = true; focus.to = 1; focus.secs = secs; if (secs <= 0) focus.k = 1; focus.last = performance.now();
   return true;
 }
 /* (24 Dec 2026, evening, the opening measured as a phone meets it: since a film lets the focus go between two shots and asks for it again at the next, its small picture was thrown away and made again eight times in the opening, 1.3 MB at a time, in the very
    frame a new shot begins. It is kept now until the chapter's look goes (gradeSync), or the page changes its size) */
 function focusOff() { focus.on = false; focus.at = null; focus.k = focus.to = 0; focus.hide = null; focus.hideN = -1; }
-function focusFree() { focusOff(); if (focus.rt) { focus.rt.dispose(); focus.rt = null; } focus.w = focus.h = 0; focus.skins = []; }
+function focusFree() { focusOff(); if (focus.rt) { focus.rt.dispose(); focus.rt = null; } if (focus.er) { focus.er.dispose(); focus.er = null; } focus.w = focus.h = 0; focus.skins = []; }
 /* (25 Dec 2026) A FACE THAT MOVES BY ITS OWN LIST (seam 110, src/faces/skin.mjs) STANDS IN THE DEPTH WHERE THE PICTURE HAS IT: the one plain material laid over this drawing knows nothing of the list and drew every talking face with its mouth shut, and the city showed sharp in a strip along
    the chin and between the lips. Such a face is given its own depth material (fxDepth) while the pass draws, and its paint again after it. No such face in the world: nothing is swapped or made. `focusSkins(true)` returns what `focusSkins(false, that)` puts back. Proven by fixturetest (focusFace) */
 function focusSkins(on, was) {
@@ -3285,6 +3313,32 @@ function focusTick() {
   const now = performance.now(), dt = focus.last ? Math.min(0.25, (now - focus.last) / 1000) : 0; focus.last = now;
   if (focus.k !== focus.to) focus.k = focus.to > focus.k ? Math.min(focus.to, focus.k + dt / Math.max(0.01, focus.secs)) : Math.max(focus.to, focus.k - dt / Math.max(0.01, focus.secs));
   if (focus.k === 0 && focus.to === 0) focusOff();
+}
+/* (v35.0: what is soft, and how much, written down at the depth's own size for an outline kept: red beyond the focus, green nearer than it, in parts of the largest circle; nothing within a texel of what is sharp: the room's own places there are named in blue, their softness in the fourth) */
+const FOCUS_EDGE = `
+uniform sampler2D depthTex; uniform float fDist; uniform float fRange; uniform float fBlur; uniform float cNear; uniform float cFar;
+#include <packing>
+void main() {
+  ivec2 p = ivec2(gl_FragCoord.xy), m = textureSize(depthTex, 0) - 1; vec2 own = vec2(0.0); bool sharp = false;
+  for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+    float z = -perspectiveDepthToViewZ(unpackRGBAToDepth(texelFetch(depthTex, clamp(p + ivec2(i, j), ivec2(0), m), 0)), cNear, cFar), d = 1.0 / fDist - 1.0 / max(z, 0.05), c = clamp(abs(d) - fRange / (fDist * fDist), 0.0, 1.0);
+    if (c * fBlur < 0.5) sharp = true; if (i == 0 && j == 0) own = d > 0.0 ? vec2(c, 0.0) : vec2(0.0, c);
+  }
+  gl_FragColor = sharp ? vec4(0.0, 0.0, own.x * fBlur < 0.5 ? vec2(0.0) : vec2(1.0, own.x)) : vec4(own, 0.0, 0.0);
+}`;
+function focusEdgeBuild() {
+  if (focus.em) return; gradeBuild(); const mat = new THREE.ShaderMaterial({ uniforms: { depthTex: { value: null }, fDist: { value: 2 }, fRange: { value: 0.4 }, fBlur: { value: 3 }, cNear: { value: 0.08 }, cFar: { value: 160 } }, vertexShader: 'void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: FOCUS_EDGE, depthTest: false, depthWrite: false, toneMapped: false });
+  focus.em = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); focus.em.frustumCulled = false; focus.es = new THREE.Scene(); focus.es.add(focus.em);
+}
+function focusEdgeDraw(rt) {
+  const prevT = renderer.getRenderTarget(), sc = renderer.getScissorTest(), ac = renderer.autoClear; try { renderer.setScissorTest(false); renderer.setRenderTarget(rt); renderer.autoClear = true; renderer.render(focus.es, grade.cam); } finally { renderer.autoClear = ac; renderer.setRenderTarget(prevT); renderer.setScissorTest(sc); }
+}
+/* its one small program, made under the cover by drawing it once into a picture of its own (a program made for the screen is not the one made for a picture) */
+function focusEdgeWarm() { const t = new THREE.WebGLRenderTarget(2, 2, { depthBuffer: false }); try { focusEdgeBuild(); focusEdgeDraw(t); } catch { /* it costs a hitch later, never the chapter */ } finally { t.dispose(); } }
+function focusEdgePass(U) {
+  focusEdgeBuild(); if (!focus.er || focus.er.width !== focus.w || focus.er.height !== focus.h) { if (focus.er) focus.er.dispose(); focus.er = new THREE.WebGLRenderTarget(focus.w, focus.h, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false }); }
+  const E = focus.em.material.uniforms; for (const k of ['depthTex', 'fDist', 'fRange', 'fBlur', 'cNear', 'cFar']) E[k].value = U[k].value;
+  focusEdgeDraw(focus.er); focus.edges++; U.cocTex.value = focus.er.texture;
 }
 function focusLive() { return focus.on && focus.k > 0.002 && (state === 'cine' || pre.on) && gradeLive(); }
 /* the depth of the world as this frame's lens sees it, at half size: what is see-through, a sprite, or draws its own picture
@@ -3339,6 +3393,7 @@ function focusDepthPass() {
 function focusWarm() {
   if (CH.filmLife) { LIFE.warm(CH.filmLife); if (LIFE.asksLook(CH.filmLife)) gradeBuild(); }      // (seam 111: whoever a film may look at is read under the cover, and a film's look has its program made there)
   if (!gradeDeclOf(CH) && !(CH.filmLife && LIFE.asksFocus(CH.filmLife))) return;
+  focusEdgeWarm();
   if (!focus.mat) focus.mat = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
   const left = o => { const ms = Array.isArray(o.material) ? o.material : [o.material];
     return o.isSprite || o.isPoints || o.isLine || Object.prototype.hasOwnProperty.call(o, 'onBeforeRender') ||
@@ -3422,8 +3477,9 @@ function gradePass(band) {
       /* (R36) the largest blur's radius in this drawing buffer's pixels: 2^blur at an 800-pixel-tall screen, so a phone and a
          desktop soften alike, eased in and out by the pull */
       U.fBlur.value = focus.k * Math.pow(2, focus.blur) * Math.max(2, h) / 800; U.cNear.value = camera.near; U.cFar.value = camera.far;
+      if (focus.edge) focusEdgePass(U);
     }
-    U.focusOn.value = fl ? 1 : 0;
+    U.focusOn.value = fl ? (focus.edge ? 2 : 1) : 0;
     let y0 = 0, y1 = h;
     if (band && letterbox) { renderer.getSize(_grs); const sy = h / Math.max(1, _grs.y); y0 = letterbox.y * sy; y1 = Math.min(h, (letterbox.y + letterbox.h) * sy); }
     U.map.value = grade.tex; U.res.value.set(w, h); U.box.value.set(0, y0, w, y1);
@@ -26712,7 +26768,7 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
                  },
                  /* v29.0 (seam 81): the pressure, for the fixture and the probes — its level, its copies and draws */
                  shove: () => ({ on: shove.on, t: +shove.t.toFixed(3), secs: shove.secs, m: shove.m, done: +shove.done.toFixed(4), laid: shove.laid, n: shove.n }),   // v31.0 (seam 85)
-                 focus: () => ({ on: focus.on, k: +focus.k.toFixed(3), to: focus.to, live: focusLive(), drawn: focus.drawn, calls: focus.calls, rt: !!focus.rt, dist: +focus.cur.toFixed(3), range: focus.range, blur: focus.blur, faces: focus.hide ? focus.skins.length : 0 }),   // v33.0 (seam 95)
+                 focus: () => ({ on: focus.on, k: +focus.k.toFixed(3), to: focus.to, live: focusLive(), drawn: focus.drawn, calls: focus.calls, rt: !!focus.rt, dist: +focus.cur.toFixed(3), range: focus.range, blur: focus.blur, edge: focus.edge, edges: focus.edges, faces: focus.hide ? focus.skins.length : 0 }),   // v33.0 (seam 95)
                  grade: () => ({ decl: !!grade.decl, live: gradeLive(), ok: grade.ok, err: grade.err, drawn: grade.drawn, copied: grade.copied, calls: grade.calls,
                                  tex: !!grade.tex, built: !!grade.mesh, easing: !!grade.to, cur: grade.cur ? JSON.parse(JSON.stringify(grade.cur)) : null }),   // v33.0 (seam 94)
                  press: () => ({ k: +press.k.toFixed(3), to: press.to, beat: +press.beat.toFixed(3), cine: press.cine, live: pressLive(),

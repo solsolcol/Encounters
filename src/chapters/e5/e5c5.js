@@ -5342,6 +5342,7 @@
         rot.extractRotation(camera.matrixWorld); look.set(0, 0, -1).applyMatrix4(rot).add(eye);
         tgt.subVectors(at, look).reflect(nrm).negate().add(at);
         cam.position.copy(view); cam.up.set(0, 1, 0).applyMatrix4(rot).reflect(nrm); cam.lookAt(tgt);
+        cam.fov = camera.aspect > 1 ? camera.fov : 50; cam.aspect = Math.max(1, camera.aspect);      // (25 Dec 2026, H-SPEED: how wide this eye sees was never said: it stood at the library's 50 degrees and a square whatever the lens, and how finely a thing is drawn in the glass (cutTick) went by that. A page higher than it is wide keeps the square: nothing in it looks better)
         cam.far = camera.far; cam.near = camera.near; cam.updateMatrixWorld(); cam.projectionMatrix.copy(camera.projectionMatrix);
         tm.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1); tm.multiply(cam.projectionMatrix); tm.multiply(cam.matrixWorldInverse); tm.multiply(glass.matrixWorld);
         pl.setFromNormalAndCoplanarPoint(nrm, at); pl.applyMatrix4(cam.matrixWorldInverse);
@@ -5360,7 +5361,6 @@
         renderer.setRenderTarget(rt); renderer.state.buffers.depth.setMask(true);
         if (S) partOn(renderer, rt, S); else if (renderer.autoClear === false) renderer.clear();
         cam.encSeen = S;
-        filmLightAim(cam, 1.9);                                                       // (the people in the glass lit for the glass's own eye: c_cast.js)
         try { placedDraw(renderer, sc, cam); } finally { MIR.z = null; cam.encSeen = null; rt.scissorTest = false; }
         filmLightAim(camera); for (const P of people) if (P.plU && P.ready && P.group && P.group.visible) plTick(P);      // (24 Dec 2026, H-SPEED: and the place's light on each of them, which was left as it was worked out for the glass's eye: in the knock, at 18 s, the light on both of them stepped as a glass far back in his room came into the picture)
         renderer.xr.enabled = xr; renderer.shadowMap.autoUpdate = prevAuto;
@@ -5639,13 +5639,13 @@
         for (let r = 1; r < 5; r++) boxW(mWood, cx, inY + r * S - 0.01, zc, D, 0.014, 1.144, 4 | 16 | 32);
         for (let c = 1; c < 6; c++) boxW(mWood, cx, 1.655, zc - 0.6 + c * T, D, 0.83, 0.014, 1 | 2 | 4);
         const w2 = 0.0925;
-        for (let r = 0; r < 5; r++) for (let c = 0; c < 6; c++) { const y0 = inY + r * S - 0.003, y1 = inY + (r + 1) * S - 0.017, cz = kz - 0.5 + c * 0.2, no = r * 6 + c;
+        for (let r = 0; r < 5; r++) for (let c = 0; c < 6; c++) { const y0 = inY + r * S - 0.003, y1 = inY + (r + 1) * S - 0.017, cz = kz - 0.5 + c * 0.2, no = (4 - r) * 6 + 5 - c;      // (901 at the top left, as one reads it from the lobby)
           vquadX(mHole, X0 + 0.0085, cz - w2, cz + w2, y0, y1, 1, true);
           const [pu, pv] = [(no % 6) / 6, Math.floor(no / 6) * 0.05]; quadPart(mPost, [FX + 0.0012, y0 - 0.0145, cz + 0.018], [FX + 0.0012, y0 - 0.0145, cz - 0.018], [FX + 0.0012, y0 - 0.0015, cz - 0.018], [FX + 0.0012, y0 - 0.0015, cz + 0.018], [pu, pv, pu + 1 / 6, pv + 0.05]);
           if ((r * 7 + c * 3) % 5 === 1) { const k = (r + c) % 3, l = [0.012, -0.016, 0.006][k], u = (k % 2) * 0.5, v = 0.25 + (k > 1 ? 0.375 : 0), x1 = X0 + 0.075 + 0.016 * k, x2 = X0 + 0.02;      // (an envelope: its foot out on the shelf, its head against the back, a little aslant)
             quadPart(mPost, [x1, y0 + 0.001, cz + 0.062 + l], [x1 - 0.006, y0 + 0.001, cz - 0.062 + l], [x2, y0 + 0.094, cz - 0.062 - l], [x2 + 0.004, y0 + 0.094, cz + 0.062 - l], [u, v, u + 0.5, v + 0.375]); }
           else if ((r * 5 + c * 2) % 4 === 1) { const kx = X0 + 0.05, ky = y1 - 0.022;                    // (a key on its hook under the shelf, a brass fob below it)
-            bar(mBrass, [X0 + 0.01, ky + 0.012, cz], [kx + 0.006, ky + 0.012, cz], 0.0016, 5); quadPart(mPost, [kx, ky - 0.078, cz + 0.02], [kx, ky - 0.078, cz - 0.02], [kx, ky + 0.012, cz - 0.02], [kx, ky + 0.012, cz + 0.02], [0.5, 0.625, 0.72, 1.0]); }
+            bar(mBrass, [X0 + 0.01, ky + 0.012, cz], [kx + 0.006, ky + 0.012, cz], 0.0016, 5); quadPart(mPost, [kx, ky - 0.078, cz + 0.02], [kx, ky - 0.078, cz - 0.02], [kx, ky + 0.012, cz - 0.02], [kx, ky + 0.012, cz + 0.02], [0.508, 0.63, 0.72, 0.995]); }
         } }
       for (let i = 0; i < 4; i++) { const cz = LOB.z - 6.0 + i * 1.2, fx = wx + 0.012;
         quadPart(mSigns, [fx, 2.33, cz + 0.155], [fx, 2.33, cz - 0.155], [fx, 2.64, cz - 0.155], [fx, 2.64, cz + 0.155], SIGN55.faces[i]);
@@ -7109,7 +7109,7 @@
       mats.push(mat); const m = new THREE.Mesh(g, mat); m.name = "the wet road's mirror"; m.position.set(LOB.x, GY_ROAD + 0.009, (ST.road[0] + ST.road[1]) / 2); m.renderOrder = 2; m.visible = false; m.frustumCulled = false; gL.add(m); RMIR.mesh = m;
       const draw = (renderer, sc, camera) => { if (MIR.busy || !camera.isPerspectiveCamera) return; renderer.getDrawingBufferSize(RMIR.sz); const w = Math.max(64, Math.round(RMIR.sz.x * 0.5)), h = Math.max(64, Math.round(RMIR.sz.y * 0.5)); if (RMIR.rt.width !== w || RMIR.rt.height !== h) RMIR.rt.setSize(w, h);
         at.set(0, GY_ROAD, 0); eye.setFromMatrixPosition(camera.matrixWorld); if (eye.y <= GY_ROAD + 0.02) return; rot.extractRotation(camera.matrixWorld); lookP.set(0, 0, -1).applyMatrix4(rot).add(eye); up.set(0, 1, 0).applyMatrix4(rot).reflect(N);
-        cam.position.set(eye.x, 2 * GY_ROAD - eye.y, eye.z); cam.up.copy(up); lookP.y = 2 * GY_ROAD - lookP.y; cam.lookAt(lookP); cam.near = camera.near; cam.far = camera.far; cam.updateMatrixWorld(); cam.projectionMatrix.copy(camera.projectionMatrix); cam.projectionMatrixInverse.copy(camera.projectionMatrixInverse);
+        cam.position.set(eye.x, 2 * GY_ROAD - eye.y, eye.z); cam.up.copy(up); lookP.y = 2 * GY_ROAD - lookP.y; cam.lookAt(lookP); cam.fov = camera.aspect > 1 ? camera.fov : 50; cam.aspect = Math.max(1, camera.aspect); /* (as wide as the lens on a page wider than high, 25 Dec 2026: whoever stood at a desktop's sides had no reflection in the wet road, pplShow; the square holds all an upright phone shows) */ cam.near = camera.near; cam.far = camera.far; cam.updateMatrixWorld(); cam.projectionMatrix.copy(camera.projectionMatrix); cam.projectionMatrixInverse.copy(camera.projectionMatrixInverse);
         tm.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1).multiply(cam.projectionMatrix).multiply(cam.matrixWorldInverse);
         pl.setFromNormalAndCoplanarPoint(N, at); pl.applyMatrix4(cam.matrixWorldInverse); clip.set(pl.normal.x, pl.normal.y, pl.normal.z, pl.constant); const P = cam.projectionMatrix.elements; q.x = (Math.sign(clip.x) + P[8]) / P[0]; q.y = (Math.sign(clip.y) + P[9]) / P[5]; q.z = -1.0; q.w = (1.0 + P[10]) / P[14]; clip.multiplyScalar(2.0 / clip.dot(q)); P[2] = clip.x; P[6] = clip.y; P[10] = clip.z + 1.0 - 0.003; P[14] = clip.w;
         const S = MIR.whole ? null : seenPart(renderer, tm, corners, 0.02, 0.13); RMIR.part = S; if (S === 0) return;      // (v34.0: the road's part of its picture; its own shader draws a light out by 0.122 of the height at the most)
@@ -11233,7 +11233,7 @@
       flRim.setRGB(flRim.r + (L.rim[0] - flRim.r) * e, flRim.g + (L.rim[1] - flRim.g) * e, flRim.b + (L.rim[2] - flRim.b) * e);
       flKey.setRGB(flKey.r + (L.key[0] - flKey.r) * e, flKey.g + (L.key[1] - flKey.g) * e, flKey.b + (L.key[2] - flKey.b) * e);
       const fc = L.face || [0, 0, 0]; flFace.setRGB(flFace.r + (fc[0] - flFace.r) * e, flFace.g + (fc[1] - flFace.g) * e, flFace.b + (fc[2] - flFace.b) * e);
-      FLU.rc.value.copy(flRim); cam.getWorldPosition(_flP); { const cut = dt >= 1 || _flP.distanceTo(flWas) > 0.35, w = L.side || 1; flWas.copy(_flP); flSide = cut ? w : flSide + (w - flSide) * e; }      // (which side they stand on: at once on a cut, and within a shot over the same half second as their colours)
+      FLU.rc.value.copy(flRim); if (!MIR.busy) { cam.getWorldPosition(_flP); const cut = dt >= 1 || _flP.distanceTo(flWas) > 0.35, w = L.side || 1; flWas.copy(_flP); flSide = cut ? w : flSide + (w - flSide) * e; }      // (which side they stand on: at once on a cut, and within a shot over the same half second as their colours. By the picture's own lens alone, 25 Dec 2026: a glass's eye, metres off, read as a cut in every frame that held a glass, and there the side stepped)
       for (const P of people) if (P.faceU && P.ready && P.group && P.group.visible) facePlace(P); filmLightAim(cam); for (const P of people) if (P.plU && P.ready && P.group && P.group.visible) plTick(P);      // (the place's light on each of them: b_worldz_people.js, after the film's own key has its side)
     }
     /* where a face and its two irises are at this drawing: by the face's own points, through its head's bone (P.face: c_zface.js faceOf); a body with no moving face, by its head's bone alone.
@@ -11251,7 +11251,7 @@
         for (let i = 0; i < 2; i++) { const j = F.ir[i]; _fpV.set(pa.getX(j), pa.getY(j), pa.getZ(j)); if (v && lx && ly) { const a = 0.5 * (v[8] || 0), b = 0.5 * (v[9] || 0); const q = mp[i]; _fpV.x += q[0] * a + q[3] * b; _fpV.y += q[1] * a + q[4] * b; _fpV.z += q[2] * a + q[5] * b; } P.irisW[i].copy(_fpV).applyMatrix4(_fpM); if (P.plU) { const e = P.plU.eb.value[i]; _flV.setFromMatrixColumn(_fpM, 2).normalize(); _fpV.set(pa.getX(j), pa.getY(j), pa.getZ(j)).applyMatrix4(_fpM).addScaledVector(_flV, -0.0118); e.set(_fpV.x, _fpV.y, _fpV.z, Math.min(1, 1.4 * open)); } } U.k.value = 0.85 * open * Math.min(1, 2.2 * (flFace.r + flKey.r)); }
     }
     /* the two lights turned for one lens: the picture's own, and each mirror's (b_world.js: its room is drawn from behind the glass, so a face looking into it was lit from
-       behind by the picture's key, and his reflection spoke out of the dark). `k`: the key's strength in it (a mirror's glass takes some of the light away) */
+       behind by the picture's key, and his reflection spoke out of the dark) */
     const _flM = new THREE.Matrix4();
     /* how far a person's head is in this lens's picture: 1 in it, 0 a third of a half-width past its edge (cam's own matrices are fresh: filmLightAim has just read its place) */
     function flInPic(cam, P, r = 0) {
@@ -11259,8 +11259,8 @@
       _flO.applyMatrix4(_flM.copy(cam.matrixWorld).invert()); const z = -_flO.z; if (z < 0.1) return 0; _flO.applyMatrix4(cam.projectionMatrix); const hx = r * 0.115 * cam.projectionMatrix.elements[0] / z;      // (`r`: the share of a head's own half-width it may stand past the edge and still be in the picture)
       return (1 - smo(c01((Math.abs(_flO.x) - 1 - hx) / 0.3))) * (1 - smo(c01((Math.abs(_flO.y) - 1) / 0.3))) * smo(c01((z - 0.1) / 0.3));
     }
-    function filmLightAim(cam, k = 1) {
-      FLU.kc.value.copy(flKey).multiplyScalar(k); { const g = k > 1 ? 1 + (k - 1) * 0.5 : k; for (const P of people) if (P.faceU) { const f = P.faceK || FACE1; P.faceU.c.value.setRGB(flFace.r * f[0] * g, flFace.g * f[1] * g, flFace.b * f[2] * g); } }
+    function filmLightAim(cam) {
+      FLU.kc.value.copy(flKey); for (const P of people) if (P.faceU) { const f = P.faceK || FACE1; P.faceU.c.value.setRGB(flFace.r * f[0], flFace.g * f[1], flFace.b * f[2]); }
       cam.getWorldPosition(_flC);
       const C = cast.cheryl, P = C && C.ready && C.group.visible ? C : people.find(q => q.ready && q.group.visible);
       if (P) { P.group.getWorldPosition(_flP); _flP.y += 1.5; const Z = cast.zavier;
@@ -12831,7 +12831,7 @@
           const d = _flE.distanceTo(_flA), near = 1 - smo(c01((d - FOCUSNEAR) / Math.max(0.01, FOCUSFAR - FOCUSNEAR)));
           const px = pull * near * Math.pow(2, f && f.blur != null ? f.blur : FOCUSLENS);
           if (px < 0.75) kit.focus(null, { secs: 0 });
-          else kit.focus({ at: fat, range: f && f.range != null ? f.range : FOCUSBAND[0] + FOCUSBAND[1] * d, blur: Math.log2(px) }, { secs: 0 });
+          else kit.focus({ at: fat, range: f && f.range != null ? f.range : FOCUSBAND[0] + FOCUSBAND[1] * d, blur: Math.log2(px), edge: true }, { secs: 0 });      // (25 Dec 2026: an outline kept: his hair, nose and lips before the soft city were cut in steps of two points)
         }
       }
     }

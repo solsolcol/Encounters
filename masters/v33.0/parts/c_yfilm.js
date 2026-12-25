@@ -614,7 +614,7 @@
           const d = _flE.distanceTo(_flA), near = 1 - smo(c01((d - FOCUSNEAR) / Math.max(0.01, FOCUSFAR - FOCUSNEAR)));
           const px = pull * near * Math.pow(2, f && f.blur != null ? f.blur : FOCUSLENS);
           if (px < 0.75) kit.focus(null, { secs: 0 });
-          else kit.focus({ at: fat, range: f && f.range != null ? f.range : FOCUSBAND[0] + FOCUSBAND[1] * d, blur: Math.log2(px) }, { secs: 0 });
+          else kit.focus({ at: fat, range: f && f.range != null ? f.range : FOCUSBAND[0] + FOCUSBAND[1] * d, blur: Math.log2(px), edge: true }, { secs: 0 });      // (25 Dec 2026: an outline kept: his hair, nose and lips before the soft city were cut in steps of two points)
         }
       }
     }

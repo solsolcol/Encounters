@@ -303,7 +303,7 @@
       flRim.setRGB(flRim.r + (L.rim[0] - flRim.r) * e, flRim.g + (L.rim[1] - flRim.g) * e, flRim.b + (L.rim[2] - flRim.b) * e);
       flKey.setRGB(flKey.r + (L.key[0] - flKey.r) * e, flKey.g + (L.key[1] - flKey.g) * e, flKey.b + (L.key[2] - flKey.b) * e);
       const fc = L.face || [0, 0, 0]; flFace.setRGB(flFace.r + (fc[0] - flFace.r) * e, flFace.g + (fc[1] - flFace.g) * e, flFace.b + (fc[2] - flFace.b) * e);
-      FLU.rc.value.copy(flRim); cam.getWorldPosition(_flP); { const cut = dt >= 1 || _flP.distanceTo(flWas) > 0.35, w = L.side || 1; flWas.copy(_flP); flSide = cut ? w : flSide + (w - flSide) * e; }      // (which side they stand on: at once on a cut, and within a shot over the same half second as their colours)
+      FLU.rc.value.copy(flRim); if (!MIR.busy) { cam.getWorldPosition(_flP); const cut = dt >= 1 || _flP.distanceTo(flWas) > 0.35, w = L.side || 1; flWas.copy(_flP); flSide = cut ? w : flSide + (w - flSide) * e; }      // (which side they stand on: at once on a cut, and within a shot over the same half second as their colours. By the picture's own lens alone, 25 Dec 2026: a glass's eye, metres off, read as a cut in every frame that held a glass, and there the side stepped)
       for (const P of people) if (P.faceU && P.ready && P.group && P.group.visible) facePlace(P); filmLightAim(cam); for (const P of people) if (P.plU && P.ready && P.group && P.group.visible) plTick(P);      // (the place's light on each of them: b_worldz_people.js, after the film's own key has its side)
     }
     /* where a face and its two irises are at this drawing: by the face's own points, through its head's bone (P.face: c_zface.js faceOf); a body with no moving face, by its head's bone alone.
@@ -321,7 +321,7 @@
         for (let i = 0; i < 2; i++) { const j = F.ir[i]; _fpV.set(pa.getX(j), pa.getY(j), pa.getZ(j)); if (v && lx && ly) { const a = 0.5 * (v[8] || 0), b = 0.5 * (v[9] || 0); const q = mp[i]; _fpV.x += q[0] * a + q[3] * b; _fpV.y += q[1] * a + q[4] * b; _fpV.z += q[2] * a + q[5] * b; } P.irisW[i].copy(_fpV).applyMatrix4(_fpM); if (P.plU) { const e = P.plU.eb.value[i]; _flV.setFromMatrixColumn(_fpM, 2).normalize(); _fpV.set(pa.getX(j), pa.getY(j), pa.getZ(j)).applyMatrix4(_fpM).addScaledVector(_flV, -0.0118); e.set(_fpV.x, _fpV.y, _fpV.z, Math.min(1, 1.4 * open)); } } U.k.value = 0.85 * open * Math.min(1, 2.2 * (flFace.r + flKey.r)); }
     }
     /* the two lights turned for one lens: the picture's own, and each mirror's (b_world.js: its room is drawn from behind the glass, so a face looking into it was lit from
-       behind by the picture's key, and his reflection spoke out of the dark). `k`: the key's strength in it (a mirror's glass takes some of the light away) */
+       behind by the picture's key, and his reflection spoke out of the dark) */
     const _flM = new THREE.Matrix4();
     /* how far a person's head is in this lens's picture: 1 in it, 0 a third of a half-width past its edge (cam's own matrices are fresh: filmLightAim has just read its place) */
     function flInPic(cam, P, r = 0) {
@@ -329,8 +329,8 @@
       _flO.applyMatrix4(_flM.copy(cam.matrixWorld).invert()); const z = -_flO.z; if (z < 0.1) return 0; _flO.applyMatrix4(cam.projectionMatrix); const hx = r * 0.115 * cam.projectionMatrix.elements[0] / z;      // (`r`: the share of a head's own half-width it may stand past the edge and still be in the picture)
       return (1 - smo(c01((Math.abs(_flO.x) - 1 - hx) / 0.3))) * (1 - smo(c01((Math.abs(_flO.y) - 1) / 0.3))) * smo(c01((z - 0.1) / 0.3));
     }
-    function filmLightAim(cam, k = 1) {
-      FLU.kc.value.copy(flKey).multiplyScalar(k); { const g = k > 1 ? 1 + (k - 1) * 0.5 : k; for (const P of people) if (P.faceU) { const f = P.faceK || FACE1; P.faceU.c.value.setRGB(flFace.r * f[0] * g, flFace.g * f[1] * g, flFace.b * f[2] * g); } }
+    function filmLightAim(cam) {
+      FLU.kc.value.copy(flKey); for (const P of people) if (P.faceU) { const f = P.faceK || FACE1; P.faceU.c.value.setRGB(flFace.r * f[0], flFace.g * f[1], flFace.b * f[2]); }
       cam.getWorldPosition(_flC);
       const C = cast.cheryl, P = C && C.ready && C.group.visible ? C : people.find(q => q.ready && q.group.visible);
       if (P) { P.group.getWorldPosition(_flP); _flP.y += 1.5; const Z = cast.zavier;
