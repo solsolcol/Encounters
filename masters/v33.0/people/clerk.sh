@@ -38,3 +38,6 @@ node tools/sheetio.mjs put assets/e4devg.glb $D/uniform.png $D/body.glb
 rm -f $D/first-plain.glb $D/first.glb $D/mask.pgm $D/sheet.webp $D/uniform.webp; rm -rf $D/face
 sh tools/face/newface.sh p55clerk $D/body.glb --man --work $D/face --takes assets/p55clerk.glb
 echo "look at $D/face/face.sheet.png full size. These are the first eleven movements only: laid over assets/p55clerk.glb as it is, this file takes his acting, his teeth and his tongue out. NEXT: node tools/texfit.mjs $D/face/p55clerkh.glb masters/v33.0/src/people/face-clerk/eleven.glb c=1024 (the size he is seen at), then FIT=1 sh masters/v34.0/faces/rig/heads.sh clerk"
+# HOW HIS ARMS HANG (25 Dec 2026; the story: calm.sh, docs/research/V34.0-BODIES.md): the backs of both his hands looked at the guest, 57 and 56 degrees behind straight at the thigh; 14 and 21 now, the whole arm turned from the shoulder. Laid on the shipped file; his legs, behind his
+# desk, are his own take's. His file carries his face: after any change to it, sh tools/face/facecheck assets/p55clerk.glb
+node tools/carriage.mjs assets/p55clerk.glb assets/p55clerk.glb --cm 40 "Idle_3=palm=14,21;arms=6,3,7,5"
