@@ -1,7 +1,7 @@
 /* adopt.mjs · SOMEBODY ELSE'S BODY, READ (24 Dec 2026, R238 to R242). The game's people were made four ways: episode 1's groups with a mixer beside them, episode 2's rigs (mkRig), episode 3's people (the early mkPerson: `idle` and `talk`), and everybody since episode 4 chapter 3 (the late mkPerson: `acts`, `w`, `bone`). This finds in any of
    them the same few things, once: their bones by the names every one of our rigs has (Meshy's own, Mixamo's with whatever a converter hung on them), the head, the hips, what hangs between the hips and the group (each take stands a little elsewhere), their takes and how much of each is playing, and their two legs. Nothing of theirs is written to */
 const SIT = /sit|seat|kneel|squat|crouch|wai\b|pray|prostrat|seiza/i, WALK = /walk|run\b|running|jog|stride|flee|hurr|march/i, DOWN = /fall|lying|lies|sleep|faint|collaps|float|hang|push_?up/i;
-export const kindOf = (n) => DOWN.test(n) ? 'down' : SIT.test(n) ? 'sit' : WALK.test(n) ? 'walk' : 'stand';
+const KIND = new Map(); export const kindOf = (n) => { let k = KIND.get(n); if (k === undefined) KIND.set(n, k = DOWN.test(n) ? 'down' : SIT.test(n) ? 'sit' : WALK.test(n) ? 'walk' : 'stand'); return k; };
 /* a bone's plain name: 'mixamorigLeftUpLeg_056', 'mixamorig9:LeftUpLeg', 'LeftUpLeg' are one */
 export const plain = (n) => String(n).replace(/^mixamorig\d*[:_]?/i, '').replace(/_\d+$/, '').toLowerCase();
 export function adopt(THREE, X, P) {
