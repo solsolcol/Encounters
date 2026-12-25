@@ -459,6 +459,21 @@ def node_check(text):
         os.rmdir(d)
 
 
+def seams(text, mine):
+    """THE TABLE OF SEAMS WRITES ITSELF (24 Dec 2026). a_twins.js holds what the search for a seam's twins found in each body's file, so that no phone searches again; a body made again needs its row made again, and from build 199 to 207 nobody remembered.
+    So it is done here, before anything is written: tools/twins.mjs holds each file's sha1 against the one its row was made from (a tenth of a second where nothing has changed) and makes the rows of those that differ, with the chapter's own search taken from this very text:
+    in the text, and, when the chapter is put together in its own place, in the part as well, written with the chapter or not at all (commit both). tools/assemble.py does the same for any chapter with such a table"""
+    if 'THE FILES IT WAS MADE FROM' not in text: return text, None
+    with tempfile.TemporaryDirectory(prefix=KEY + '-') as d:
+        tmp = os.path.join(d, KEY + '.js'); open(tmp, 'w', encoding='utf-8').write(text); own = os.path.join(d, 'a_twins.js'); was = open(os.path.join(PARTS_DIR, 'a_twins.js'), encoding='utf-8').read() if mine else ''
+        if mine: open(own, 'w', encoding='utf-8').write(was)
+        r = subprocess.run(['node', os.path.join(ROOT, 'tools/twins.mjs'), KEY, '--write', '--from', tmp, tmp] + ([own] if mine else []), capture_output=True, text=True, cwd=ROOT)
+        if r.returncode: die('the table of seams could not be made again, and nothing is written (tools/twins.mjs):\n' + (r.stdout + r.stderr)[-3000:])
+        new, now = open(tmp, encoding='utf-8').read(), open(own, encoding='utf-8').read() if mine else ''
+    if new != text: print(r.stdout.strip() + (', in the part too' if mine else ' (in the text alone)'))
+    return new, now if now != was else None
+
+
 def main():
     args = sys.argv[1:]
     skip = set()
@@ -468,6 +483,7 @@ def main():
     if '--out' in args:
         i = args.index('--out'); out = os.path.abspath(args[i + 1]); del args[i:i + 2]
     text, parts, rows = assemble(skip)
+    text, table = seams(text, out == OUT and '--check' not in args)
     node_check(text)
     # (R159, 23 Dec 2026) no code swallowed by a comment laid in the middle of its line: caught here, the moment it is written, and again by the build
     r = subprocess.run(['node', os.path.join(ROOT, 'tools/swallowscan.mjs')] + [os.path.join(PARTS_DIR, p) for p in parts], capture_output=True, text=True)
@@ -482,6 +498,7 @@ def main():
     os.makedirs(os.path.dirname(out), exist_ok=True)
     tmp = out + '.tmp'
     open(tmp, 'w', encoding='utf-8').write(text)
+    if table is not None: t = os.path.join(PARTS_DIR, 'a_twins.js'); open(t + '.tmp', 'w', encoding='utf-8').write(table); os.replace(t + '.tmp', t)
     os.replace(tmp, out)
     print('wrote %s: %s' % (os.path.relpath(out, ROOT), say))
 

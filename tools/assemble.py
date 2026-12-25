@@ -542,19 +542,38 @@ def by_hand(C, text, out):
     if side in ('', 'parts'): return
     B = subprocess.run(['git', 'show', 'HEAD:' + C['out']], cwd=ROOT, capture_output=True).stdout if side == 'both' else made
     F, P, B = (collections.Counter(x.decode('utf-8', 'replace').split('\n')) for x in (there, made, B))
-    put, gone = [l for l in F if l.strip() and F[l] > max(P[l], B[l])], [l for l in B if l.strip() and F[l] < min(P[l], B[l])]
+    put, gone = [l for l in F if l.strip() and F[l] > max(P[l], B[l]) and not SEAM_ROW.match(l)], [l for l in B if l.strip() and F[l] < min(P[l], B[l]) and not SEAM_ROW.match(l)]
     if put or gone: die('%s holds what neither its parts nor the last commit has (%s): it was changed by hand, or is an older putting together. Nothing is written over it. Changed by hand: python3 -I tools/chapterparts.py take %s lays the change on the parts. Only older: --over' % (C['out'],
                         ' and '.join((['%d lines put in (the first: %s)' % (len(put), put[0].strip()[:100])] if put else []) + (['%d taken out (the first: %s)' % (len(gone), gone[0].strip()[:100])] if gone else [])), C['key']))
 
 
+def seams(C, text, part):
+    """(the text, and how the part is to read: written with the chapter, or not at all) A CHAPTER'S TABLE OF SEAMS WRITES ITSELF (24 Dec 2026): its a_twins.js holds what the search for a seam's twins found in each body's file, so that no phone searches again at every loading; a body made again needs its row made again. Before anything is written tools/twins.mjs
+    holds each file's sha1 against the one its row was made from, and makes the rows of those that differ with the chapter's own search: in the text, and in the part where the chapter is put together in its own place (commit both)"""
+    if 'THE FILES IT WAS MADE FROM' not in text: return text, None
+    with tempfile.TemporaryDirectory(prefix=C['key'] + '-') as d:
+        tmp = os.path.join(d, C['key'] + '.js'); open(tmp, 'w', encoding='utf-8').write(text); own = os.path.join(d, 'a_twins.js'); was = open(part, encoding='utf-8').read() if part else ''
+        if part: open(own, 'w', encoding='utf-8').write(was)
+        r = subprocess.run(['node', os.path.join(ROOT, 'tools/twins.mjs'), C['key'], '--write', '--from', tmp, tmp] + ([own] if part else []), capture_output=True, text=True, cwd=ROOT)
+        if r.returncode: die('the table of seams could not be made again, and nothing is written (tools/twins.mjs):\n' + (r.stdout + r.stderr)[-3000:])
+        new, now = open(tmp, encoding='utf-8').read(), open(own, encoding='utf-8').read() if part else ''
+    if new != text: print(r.stdout.strip() + (', in the part too' if part else ' (in the text alone)'))
+    return new, now if now != was else None
+
+
+SEAM_ROW = re.compile(r'\s*THE FILES IT WAS MADE FROM|\s+\w+: \{ (\d+: \[[^\]]*(\[[^\]]*\][^\]]*)*\](, )?)+ \},?$')      # (a line of that table: a machine's, nobody's change by hand)
+
+
 def write(C, folder=None, skip=(), out=None, check=False, over=False):
-    text, parts, rows = assemble(C, folder, skip)
+    text, parts, rows = assemble(C, folder, skip); mine = [p for p in parts if os.path.basename(p) == 'a_twins.js'] if out is None and not check else []
+    text, table = seams(C, text, mine[0] if mine else None)
     if C.get('node', C['join'] == 'bytes') or C.get('scans'): node_check(C, text, parts)
     say = summary(C, text, parts, rows)
     if check: print('ok: ' + say + ' (not written)'); return
     if C.get('ahead') and not out: print('NOTE: this puts into the game what its parts were ahead by: %s' % C['ahead']['why'])
     own_file = not out; out = os.path.abspath(out) if out else os.path.join(ROOT, C['out']); os.makedirs(os.path.dirname(out), exist_ok=True); tmp = out + '.tmp'
     if own_file and not over: by_hand(C, text, out)
+    if table is not None: open(mine[0] + '.tmp', 'w', encoding='utf-8').write(table); os.replace(mine[0] + '.tmp', mine[0])
     with open(tmp, 'wb') as f: f.write(text.encode('utf-8'))
     os.replace(tmp, out)
     if own_file: wrote(C['out'], text.encode('utf-8'))

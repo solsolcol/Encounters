@@ -18,6 +18,7 @@ import { readFileSync, readdirSync, existsSync, openSync, readSync, closeSync } 
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { DIR } from './testlib.mjs';
+import { homes, tag } from './tools/chapters.mjs';
 
 const errs = [];
 const bad = (ch, msg) => errs.push(`${ch}: ${msg}`);
@@ -888,6 +889,19 @@ for (const [k, ch] of Object.entries(chapters)) {
     if (weapon && vision && torch && btns.size >= 2) errs.push(`${f}: a weapon, the eye, a torch and ${btns.size} buttons of its own: the eye's word would run under the weapon's buttons (HUD plan row 48): mend the flow first`);
   }
   console.log(`no chapter has the six round buttons and a weapon (row 48): ${!errs.some(e => /row 48/.test(e))} (${sets} with a weapon and the eye)`); }
+
+/* v34.0 (24 Dec 2026, the wait before the finale's opening): THE TABLE OF SEAMS IS THE VERY FILES' THAT SHIP, of every chapter that has one. The finale does not search its people's skins for the twins of a seam at every loading: what the search found is written once a file (its parts/a_twins.js, tools/twins.mjs).
+   A body made again without the table is searched as it always was, right and slow, and nothing says so: Cheryl's two files and Zavier's new bag were, from build 199 on, a second and more of every phone's loading. The assembling makes a row again by itself; this says when a file was changed and
+   nothing was put together after it: every body with bones that a chapter loads has its row, every row is whole, and each was made from the file that ships */
+for (const H of Object.values(homes())) { const P = join(DIR, H.parts || H.dir, 'a_twins.js'), again = `python3 -I tools/assemble.py --chapter ${H.key} makes it by itself: commit the part and the chapter with the body`;
+  if (existsSync(P)) {
+    const TW = 'TWINS' + tag(H.key), t = readFileSync(P, 'utf8'), T = new Function(t.slice(t.indexOf(`const ${TW} = {`)) + `\nreturn ${TW};`)(), of = Object.fromEntries(((/THE FILES IT WAS MADE FROM[^:\n]*: ([^\n]*?) \*\//.exec(t) || [])[1] || '').split(', ').map(x => x.split(' ')));
+    const file = (k) => join(DIR, 'assets', k + '.glb'), bones = (f) => { const b = readFileSync(f); return b.toString('utf8', 20, 20 + b.readUInt32LE(12)).includes('"skins":['); }, list = (/\n\s*assets:\s*\[([\s\S]*?)\]/.exec(readFileSync(join(DIR, H.out), 'utf8')) || [])[1] || '', was = errs.length; let n = 0;
+    for (const m of list.matchAll(/'([a-z0-9_]+)'/g)) if (existsSync(file(m[1])) && bones(file(m[1])) && !T[m[1]]) errs.push(`twins: assets/${m[1]}.glb has bones and no row in ${H.key}'s table of seams, so every phone searches it at every loading: ${again}`);
+    for (const k in T) { n++; if (!Object.values(T[k]).every(r => Number.isInteger(r[0]) && Array.isArray(r[1]) && r[1].length === 6 && r[1].every(Number.isFinite) && r.length % 2 === 0 && r.slice(2).every(x => Number.isInteger(x) && x >= 0))) errs.push(`twins: ${k}'s row in ${H.key}'s a_twins.js is not a row (a print, its box of six, then points two by two): node tools/twins.mjs ${H.key} --write --all, then ${again}`);
+      if (existsSync(file(k)) && createHash('sha1').update(readFileSync(file(k))).digest('hex').slice(0, 12) !== of[k]) errs.push(`twins: assets/${k}.glb was made again after ${H.key}'s table of seams, so every phone searches it at every loading: ${again}`); }
+    console.log(`${H.key}'s table of seams is its bodies' own: ${errs.length === was} (${n} bodies)`);
+  } }
 
 console.log('errors:', errs.length ? errs : 'none');
 if (errs.length) process.exit(1);
