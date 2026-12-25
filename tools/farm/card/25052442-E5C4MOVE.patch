@@ -1,0 +1,14 @@
+diff --git a/masters/v32.0/parts/c_yfilm.js b/masters/v32.0/parts/c_yfilm.js
+--- a/masters/v32.0/parts/c_yfilm.js
++++ b/masters/v32.0/parts/c_yfilm.js
+@@ -1108,7 +1108,9 @@
+          scream takes half a second, a fright's own law, the first step in it; the legs run as fast as the ground asks; and Uncle Benny, going down, slides on a little as a running man does, his legs still
+          running into the fall) */
+       const laneOf = (q) => q.d < -0.01 ? q.d - 0.15 : q.d > 0.01 ? q.d + 0.25 : 0, RJ = {}, SLIDE = 0.75;
+-      const runWay = (n, i, q, acts) => journey(n, { at: [q.x, q.z], ry: q.ry, from: tRun - 0.1, to: T.village + 0.1, off: i * 0.41, beat: 0.1 + (i % 3) * 0.3, side: (i % 2 ? 1 : -1) * (n === 'desmond' || n === 'meiling' ? -1 : 1), quick: 222, acts });       // (not everybody round by the middle of the footway: two by the outside)
++      /* (nobody keeps step with whoever runs beside or before them for longer than a moment: read off their ways, picture by picture, from the scream to his fall) */
++      const STEP54 = { jason: -0.26, ravi: -0.2, mala: 0.05 };
++      const runWay = (n, i, q, acts) => journey(n, { at: [q.x, q.z], ry: q.ry, from: tRun - 0.1, to: T.village + 0.1, off: i * 0.41, beat: 0.1 + (i % 3) * 0.3 + (STEP54[n] || 0), side: (i % 2 ? 1 : -1) * (n === 'desmond' || n === 'meiling' ? -1 : 1), quick: 222, acts });       // (not everybody round by the middle of the footway: two by the outside)
+       const iB = others.indexOf('benny'), qB = spot('benny');
+       RJ.benny = runWay('benny', iB, qB, [{ t: startOf('benny'), go: roadWay(qB.s, qB.s - 45, qB.d, laneOf(qB)), v: runOf('benny').v, up: runOf('benny').A, flee: true }, { t: tFall, stop: SLIDE }]);
+       const sB = qB.s - journeyAt(RJ.benny, T.village)[7], dB = laneOf(qB);

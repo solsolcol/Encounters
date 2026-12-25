@@ -1,0 +1,33 @@
+{
+ "id": "25052442-E5C4MOVE",
+ "by": "E5C4-MOVE",
+ "commit": "4ef5a519e87ea534a3a17a14050be1f9dda53fc7",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "tree 12: motion, desktop",
+   "run": "CH=e5c4 PLAIN=1 node tools/filmcheck/filmcheck.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "tree 12: motion, phone",
+   "run": "FRAME=phone CH=e5c4 PLAIN=1 node tools/filmcheck/filmcheck.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "tree 12: the net",
+   "run": "node tools/net/net.mjs check e5c4",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "tree 12: words, nothing gone",
+   "run": "node chaptertest.mjs && node tools/namescan.mjs && node tools/inventory.mjs --check e5c4",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25052442-E5C4MOVE.patch"
+}
