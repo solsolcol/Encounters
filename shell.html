@@ -3319,6 +3319,13 @@ body.invopen .soundBtn{display:none}
    the page: 92.8vh wide is 40vh tall at its own shape, 1300 by 560. A picture may give up more than words may; on an
    upright phone and on a desktop the other two limits are the smaller, and nothing changes) */
 #logo{display:block;width:min(100%,600px,calc(92.8 * var(--pvh)));height:auto;margin:0 auto 2px}
+/* THE TITLE COMES UP WHEN IT CAN HEAR (25 Dec 2026, every press on it timed). Its buttons stood on the screen from the page's first frame, while the script was still building the world behind them: 1.4 s on a phone a quarter of this machine's
+   speed, 2.2 s on one a sixth of it, longer in a late chapter. A press in that time was not late but LOST: by the time the page could look, the logo and the words had come and the button had moved 48 px from under the finger. So the card is kept back
+   until its buttons are wired (main.js puts `hears` on the title in the same breath), and the loading word stands where every other wait has it */
+#title:not(.hears)>.card{visibility:hidden}
+#titleWait{position:absolute;left:0;right:0;z-index:2;bottom:max(12vh,calc(env(safe-area-inset-bottom) + 64px));text-align:center;opacity:.6}
+#title.hears>#titleWait{display:none}
+body:has(#title:not(.hears)) #mute{visibility:hidden}     /* (the sound's own button in the corner is wired by the same script; a browser too old for :has shows it as before) */
 #title h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;
   font-size:clamp(2.2rem,8vw,3.8rem);line-height:1;letter-spacing:-.015em;
   text-wrap:balance;margin-bottom:8px}
@@ -5271,6 +5278,7 @@ body.finePtr .galPull,body.finePtr .galEndHint{display:block}
   <video id="titleVid" class="titleVid" muted loop playsinline
          preload="none" aria-hidden="true" tabindex="-1"></video>
   <div class="titleScrim" aria-hidden="true"></div>
+  <span class="stencil" id="titleWait" data-t="chapter.loading">Loading&hellip;</span>
   <div class="card">
     <!-- The logo is painted into this canvas from the JS. `h1` is the fallback
          and stays hidden unless the paint fails, so the screen is never blank. -->

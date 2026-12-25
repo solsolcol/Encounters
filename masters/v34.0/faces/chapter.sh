@@ -15,7 +15,10 @@
 set -e; F=$(cd "$(dirname "$0")" && pwd); R=$(cd "$F/../../.." && pwd); P=${PY:-/home/user/mpenv/bin/python}; K=${1:?whose faces: a chapter, e5c5}; C=$F/chapters/$K.json; [ -f "$C" ] || { echo "$K tells nobody's face yet: write masters/v34.0/faces/chapters/$K.json (e5c5.json is the pattern)"; exit 2; }
 if [ -n "$2" ]; then mkdir -p "$2"; W=$(cd "$2" && pwd); else W=$(mktemp -d); trap 'rm -rf "$W"' EXIT; fi; has() { [ -f "$F/data/$K-$1.json.gz" ]; }
 has rows || { echo "$K has no lines yet: data/$K-rows.json.gz (tools/face/voice/speak.py @$K, then rows.py <out> @$K, gzipped)"; exit 2; }
-for q in rows beds acts rows-held; do if has $q; then gzip -dc "$F/data/$K-$q.json.gz" > "$W/$q.json"; else rm -f "$W/$q.json"; echo "no data/$K-$q.json.gz yet"; fi; done; gzip -dc "$F/data/life-rows.json.gz" > "$W/life.json"; mkdir -p "$W/marks" "$W/lipmarks"; L=$F/data/$K-lipmarks.json
+for q in rows beds acts rows-held; do if has $q; then gzip -dc "$F/data/$K-$q.json.gz" > "$W/$q.json"; else rm -f "$W/$q.json"; echo "no data/$K-$q.json.gz yet"; fi; done
+# (25 Dec 2026) A LINE CUT OUT OF ITS OWN TAKE (chapters/<key>.json names the page, `cuts`): whatever data/ keeps of it whole is cut with it here. UNCUT=1 leaves it whole: act/make.sh, which makes the performances from the whole takes
+[ -n "$UNCUT" ] || { T=$("$P" -c 'import json, sys; print(json.load(open(sys.argv[1])).get("cuts", ""))' "$C"); [ -z "$T" ] || "$P" "$F/cutlines.py" "$R/$T" "$W"; }
+gzip -dc "$F/data/life-rows.json.gz" > "$W/life.json"; mkdir -p "$W/marks" "$W/lipmarks"; L=$F/data/$K-lipmarks.json
 if [ -n "$MARKS" ]; then "$P" -c 'import json, sys
 for w, h in json.load(open(sys.argv[1]))["heads"].items(): print(w, h["glb"], h["marks"], h["mouth"])' "$C" > "$W/heads.txt"; while read -r w g l m; do node "$F/measure/marks.mjs" "$R/assets/$g.glb" "$R/$l" "$m" "$W/marks/$w.json" < /dev/null; done < "$W/heads.txt"
   "$P" - "$W" "$C" "$K" <<'PY'

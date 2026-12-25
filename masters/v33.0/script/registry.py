@@ -26,12 +26,14 @@ A1 = '        /* E5C5 LINES END */'
 def main():
     S = json.load(open(os.path.join(HERE, 'lines.json'), encoding='utf-8'))
     PR0 = json.load(open(os.path.join(HERE, '..', 'voices', 'prompts.json'), encoding='utf-8'))
+    cuts = os.path.join(HERE, '..', 'voices', 'cuts.json'); CUT = json.load(open(cuts, encoding='utf-8')) if os.path.exists(cuts) else {}
     rows, unmeasured = [], []
     for r in S['lines']:
         if not os.path.exists(os.path.join(ROOT, 'assets', 'audio', r['key'] + '.mp3')): continue
         if not isinstance(r.get('secs'), (int, float)): unmeasured.append(r['key']); continue
         who = S['speakers'][r['who']]['registry']
         text = (PR0.get(r['key']) or {}).get('prompt') or r.get('say') or r['text']
+        if r['key'] in CUT: text = text[:text.index('] ') + 2] + CUT[r['key']]['says']      # (a take cut afterwards says what is left of it: the registry records what is heard; its prompt stays whole in voices/prompts.json)
         row = '    { id: %s, who: %s, ch: "e5c5", where: %s,\n      text: %s, secs: %s' % (
             json.dumps(r['key']), json.dumps(who), json.dumps(r['where'], ensure_ascii=False),
             json.dumps(text, ensure_ascii=False), ('%.2f' % r['secs']).rstrip('0').rstrip('.'))

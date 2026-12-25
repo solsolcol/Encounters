@@ -2315,9 +2315,9 @@
         sees(T.zv55b1 - 0.15, T.zv55b1 + 3.7, 'toHim', 'zavier', HIMB, [0.22, 0.32]); sees(T.zv55b1 + 3.7, T.zv55b1 + 5.7, 'toHer', 'cheryl', HERB, [0.22, 0.33]); sees(T.zv55b1 + 5.7, T.ch55b5 - 0.15, 'toHim', 'zavier', HIMB, [0.26, 0.37]);
         sees(T.ch55b5 - 0.15, T.zv55b2 - 0.15, 'toHer', 'cheryl', HERB, [0.25, 0.36]);
         sees(T.zv55b2 - 0.15, T.ch55b7 - 0.15, 'toHim', 'zavier', HIMB, [0.28, 0.40]);
-        sees(T.ch55b7 - 0.15, T.ch55b7 + 4.3, 'clo', 'cheryl', HERB, [0.32, 0.45]);
+        sees(T.ch55b7 - 0.15, T.ch55b7 + 3.37, 'clo', 'cheryl', HERB, [0.32, 0.45]);
         /* "... and you didn't even blink." and his answer to it, one picture of him, THE NEAREST OF THE SCENE (it was said with his back to us): it stands as he takes it in and for "I could hear you"; in from there, on "I just couldn't" */
-        sees(T.ch55b7 + 4.3, T.lobby, 'toHim', 'zavier', HIMB, [0.32, 0.45], { on: [T.zv55b4 + 1.3, T.zv55b4 + 4.7], s: [0.46, 0.63] }, { side: [-0.06, null] });
+        sees(T.ch55b7 + 3.37, T.lobby, 'toHim', 'zavier', HIMB, [0.32, 0.45], { on: [T.zv55b4 + 1.3, T.zv55b4 + 4.7], s: [0.46, 0.63] }, { side: [-0.06, null] });
       } else if (k === 'C') {
         sees(tA, T.ch55c3 + 5.2, 'toHer', 'cheryl', E6(4.22, 1.60, 2.15), [0.23, 0.31], null, { side: [-0.13, -0.24] });
         sees(T.ch55c3 + 5.2, T.ch55c3 + 7.6, 'toHim', 'zavier', E6(4.85, 1.60, 2.50), [0.27, 0.33], null, { side: [0.10, 0.42] });      // (a desktop: he and the glass, whole behind him, as she tells him)

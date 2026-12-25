@@ -168,7 +168,7 @@
     'ch55m7': 5.82, 'ch55m1': 2.8, 'ch55m5': 4.18, 'ch55m8': 1.64, 'ch55m2': 3.75, 'ch55m6': 4.08, 'ch55m3': 3.88,
     'ch55m4': 5.47, 'ch55a1': 3.98, 'ch55a2': 5.64, 'ch55a9': 4.89, 'ch55a3': 6.01, 'ch55a4': 2.73, 'ch55a10': 4.3,
     'ch55a11': 4.4, 'ch55a5': 6.31, 'ch55a6': 3.66, 'ch55a7': 4.08, 'ch55b1': 2.82, 'ch55b2': 5, 'ch55b3': 4,
-    'ch55b4': 7.05, 'ch55b5': 2.89, 'ch55b7': 6.59, 'ch55b6': 8.77, 'ch55c1': 5.43, 'ch55c2': 3.28, 'ch55c3': 10.97,
+    'ch55b4': 7.05, 'ch55b5': 2.89, 'ch55b7': 5.66, 'ch55b6': 8.77, 'ch55c1': 5.43, 'ch55c2': 3.28, 'ch55c3': 10.97,
     'ch55c4': 6.56, 'ch55c5': 6.33, 'ch55d1': 4.75, 'ch55d2': 3.51, 'ch55d9': 3.35, 'ch55d8': 4.57, 'ch55d3': 5.5,
     'ch55d4': 2.39, 'ch55d10': 6.8, 'ch55d5': 3.61, 'ch55d6': 6.48,
     /* the night clerk */
@@ -284,7 +284,7 @@
     'zv55b1': ['zv', 'endB', "I don't know. I've never learned it. I could hear every word, and I didn't understand any of it."],
     'ch55b5': ['ch', 'endB', "Has this ever happened to you before?"],
     'zv55b2': ['zv', 'endB', "Something like it. But never like that."],
-    'ch55b7': ['ch', 'endB', "Your eyes were open the whole time. I was pulling your arm and calling your name, and you didn't even blink."],
+    'ch55b7': ['ch', 'endB', "Your eyes were open the whole time. I was calling your name, and you didn't even blink."],
     'zv55b4': ['zv', 'endB', "I could hear you. I wanted to answer you. I just couldn't."],
     'ck55b1': ['ck', 'endB', "No problem, khrap. I can move you to the twelfth floor. Twelve-oh-three, and twelve-oh-five."],
     'ck55b2': ['ck', 'endB', "Miss, your hand. I will bring you some ice, khrap."],
@@ -14451,9 +14451,9 @@
         sees(T.zv55b1 - 0.15, T.zv55b1 + 3.7, 'toHim', 'zavier', HIMB, [0.22, 0.32]); sees(T.zv55b1 + 3.7, T.zv55b1 + 5.7, 'toHer', 'cheryl', HERB, [0.22, 0.33]); sees(T.zv55b1 + 5.7, T.ch55b5 - 0.15, 'toHim', 'zavier', HIMB, [0.26, 0.37]);
         sees(T.ch55b5 - 0.15, T.zv55b2 - 0.15, 'toHer', 'cheryl', HERB, [0.25, 0.36]);
         sees(T.zv55b2 - 0.15, T.ch55b7 - 0.15, 'toHim', 'zavier', HIMB, [0.28, 0.40]);
-        sees(T.ch55b7 - 0.15, T.ch55b7 + 4.3, 'clo', 'cheryl', HERB, [0.32, 0.45]);
+        sees(T.ch55b7 - 0.15, T.ch55b7 + 3.37, 'clo', 'cheryl', HERB, [0.32, 0.45]);
         /* "... and you didn't even blink." and his answer to it, one picture of him, THE NEAREST OF THE SCENE (it was said with his back to us): it stands as he takes it in and for "I could hear you"; in from there, on "I just couldn't" */
-        sees(T.ch55b7 + 4.3, T.lobby, 'toHim', 'zavier', HIMB, [0.32, 0.45], { on: [T.zv55b4 + 1.3, T.zv55b4 + 4.7], s: [0.46, 0.63] }, { side: [-0.06, null] });
+        sees(T.ch55b7 + 3.37, T.lobby, 'toHim', 'zavier', HIMB, [0.32, 0.45], { on: [T.zv55b4 + 1.3, T.zv55b4 + 4.7], s: [0.46, 0.63] }, { side: [-0.06, null] });
       } else if (k === 'C') {
         sees(tA, T.ch55c3 + 5.2, 'toHer', 'cheryl', E6(4.22, 1.60, 2.15), [0.23, 0.31], null, { side: [-0.13, -0.24] });
         sees(T.ch55c3 + 5.2, T.ch55c3 + 7.6, 'toHim', 'zavier', E6(4.85, 1.60, 2.50), [0.27, 0.33], null, { side: [0.10, 0.42] });      // (a desktop: he and the glass, whole behind him, as she tells him)

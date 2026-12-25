@@ -121,7 +121,7 @@ ch55a10   ch take e  the tighter read               voice 0.08-4.20 s of 4.32, 2
 zv55a7    zv take e  the only clean and whole take  voice 0.12-7.60 s of 9.12, 1.60 words a second  (d 5.08 s (cut on a word)); its silent tail cut at the voice's end + 0.3 s  -> 7.91 s  [him]
 ch55a11   ch take e  the tighter read               voice 0.02-4.24 s of 4.48, 3.32 words a second  (d 4.30 s)  -> 4.40 s  [cast, RMS -16]
 zv55a8    zv take d  the tighter read               voice 0.06-2.78 s of 2.80, 2.57 words a second  (e 2.78 s)  -> 2.81 s  [him]
-ch55b7    ch take d  the tighter read               voice 0.18-6.44 s of 6.72, 3.35 words a second  (e 6.30 s)  -> 6.59 s  [cast, RMS -16]
+ch55b7    ch take d  the tighter read               voice 0.18-5.51 s of 5.79, 3.19 words a second  (e 6.30 s); 0.933 s cut out of it at 3.215: "pulling your arm and"  -> 5.66 s  [cast, RMS -16]
 zv55b4    zv take e  the only clean and whole take  voice 0.06-4.96 s of 5.84, 2.45 words a second  (d 4.52 s (cut on a word)); its silent tail cut at the voice's end + 0.3 s  -> 5.27 s  [him]
 ch55c5    ch take d  the tighter read               voice 0.10-6.18 s of 6.32, 3.12 words a second  (e 6.28 s)  -> 6.33 s  [cast, RMS -16]
 zv55c4    zv take d  not rushed                     voice 0.00-1.62 s of 1.68, 4.32 words a second  (e 1.50 s)  -> 1.69 s  [him]

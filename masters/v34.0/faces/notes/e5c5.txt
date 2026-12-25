@@ -936,11 +936,11 @@ Feels: near tears, clearly; uneasy, clearly.
 Looks: at the lift doors; at him from "calling"; at the lift doors from "blink".
 On "open": eyes widen, a little.
 On "whole": shakes her head.
-On "pulling": bows her brows.
+On "calling": bows her brows.
 On "name": pleads.
 On "blink": chin trembles.
 After: 2 seconds, swallows.
-Listening: Zavier, ashamed, clearly, from "pulling"; shuts his eyes on "name"; presses his lips on "blink".
+Listening: Zavier, ashamed, clearly, from "calling"; shuts his eyes on "name"; presses his lips on "blink".
 
 # zv55b4 | Zavier | he wants her to know he had not left
 Feels: tired, clearly; ashamed, clearly.

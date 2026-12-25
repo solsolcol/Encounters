@@ -10,6 +10,8 @@
 #   THE TWO CHANTS       RMS -17 (v25.5's chant level, a chant on the effects path under the lines, v24.0)
 #   every take           its last 0.12 s faded (0.03 s where the voice runs into its last 0.15 s: R106); a silent tail
 #                        longer than 0.45 s cut at the voice's end + 0.3 s; a lead longer than 0.3 s cut 0.15 s before
+#   A TAKE CUT           (cuts.json; 25 Dec 2026) some words of a line taken out of its own take where the breath is quiet on both sides, before anything else is done to it: whole thirtieths of a second, so that its lips and the
+#                        performer under it are cut by the very same (masters/v34.0/faces/cutlines.py)
 #   THE PHONE'S COPY     (phone.json: the barrier and the four endings' calls, plan 9.7 and 9.8) the prepped take through
 #                        a phone's band, 300 to 3400 Hz (two second-order passes each side, so it falls off steeply), a
 #                        little compression (3:1 over -24 dB, 5 ms / 120 ms) and the same RMS as its own take; written
@@ -25,6 +27,7 @@ P = json.load(open(os.path.join(HERE, 'picks.json'), encoding='utf-8'))
 C = {}
 PHONE = set(json.load(open(os.path.join(HERE, 'phone.json')))) if os.path.exists(os.path.join(HERE, 'phone.json')) else set()
 TRIM = {k: v for k, v in json.load(open(os.path.join(HERE, 'trims.json'), encoding='utf-8')).items() if k != 'about'} if os.path.exists(os.path.join(HERE, 'trims.json')) else {}
+CUTS = {k: v for k, v in json.load(open(os.path.join(HERE, 'cuts.json'), encoding='utf-8')).items() if k != 'about'} if os.path.exists(os.path.join(HERE, 'cuts.json')) else {}
 WALL = set(json.load(open(os.path.join(HERE, 'wall.json')))) if os.path.exists(os.path.join(HERE, 'wall.json')) else set()
 WALLBAND = 'highpass=f=110:poles=2,lowpass=f=1000:poles=2,lowpass=f=1000:poles=2'
 only = sys.argv[1:]
@@ -35,6 +38,11 @@ def run(*a, **k): return subprocess.run(list(a), check=True, capture_output=True
 def peak(f): return float(run('python3', PEAK, f).stdout.split('peak ')[1].split(' dBFS')[0])
 def dur(f): return float(run('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f).stdout.strip())
 def files(n): return os.path.join(ROOT, 'assets/audio/%s.mp3' % n), os.path.join(ROOT, 'assets/audio-opus/%s.ogg' % n)
+def cutout(src, out, at, frames, h=0.006):      # `frames` thirtieths of a second out of a take at `at`, its two silences laid over one another for 12 ms
+    import numpy as np, wave
+    sr = int(run('ffprobe', '-v', 'error', '-show_entries', 'stream=sample_rate', '-of', 'csv=p=0', src).stdout.strip()); x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', src, '-ac', '1', '-f', 'f32le', '-'], check=True, capture_output=True).stdout, np.float32)
+    a, n, h = round(at * sr), round(frames * sr / 30), round(h * sr); w = 0.5 - 0.5 * np.cos(np.pi * (np.arange(2 * h) + 0.5) / (2 * h)); y = np.concatenate([x[:a - h], x[a - h:a + h] * (1 - w) + x[a + n - h:a + n + h] * w, x[a + n + h:]])
+    f = wave.open(out, 'wb'); f.setnchannels(1); f.setsampwidth(2); f.setframerate(sr); f.writeframes((np.clip(y, -1, 1) * 32767).astype('<i2').tobytes()); f.close(); return n / sr
 def enc_peak(n, wav, tm, to):
     mp3, ogg = files(n)
     gm = go = tm - peak(wav)
@@ -53,6 +61,8 @@ items = list(P.items()) + [(k, dict(v, who='ph', chant=True)) for k, v in C.item
 for lid, v in items:
     if only and lid not in only: continue
     k = v['pick']; t = v['takes'][k]; src = os.path.join(HERE, v.get('raw', 'raw'), '%s_%s.mp3' % (lid, k)); opts = []; cut = []
+    if lid in CUTS and CUTS[lid]['take'] == k:
+        q = os.path.join(TMP, 'c_%s.wav' % lid); g = cutout(src, q, CUTS[lid]['at'], CUTS[lid]['frames']); src = q; t = dict(t, len=t['len'] - g, e_last=t['e_last'] - g, wps=len(CUTS[lid]['says'].split()) / (t['e_last'] - g - t['e_first'])); cut.append('%.3f s cut out of it at %.3f: "%s"' % (g, CUTS[lid]['at'], ' '.join(CUTS[lid]['gone'])))
     if t['len'] - t['e_last'] > 0.45: opts += ['--keep', '%.2f' % (t['e_last'] + 0.3)]; cut.append('its silent tail cut at the voice\'s end + 0.3 s')
     if t['e_first'] > 0.3: opts = ['--head', '%.2f' % (t['e_first'] - 0.15)] + ([opts[0], '%.2f' % (float(opts[1]) - (t['e_first'] - 0.15))] if opts else []); cut.append('its lead cut 0.15 s before the voice')
     opts += ['--fade', '0.03' if t['len'] - t['e_last'] < 0.15 and '--keep' not in opts else '0.12']

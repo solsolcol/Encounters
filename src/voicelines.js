@@ -4241,7 +4241,7 @@
     { id: "zv55b2", who: "jamesAdult", ch: "e5c5", where: "ending B (the plan's draft)",
       text: "[thoughtful] Something like it. But never like that.", secs: 3.69 },
     { id: "ch55b7", who: "cheryl55", ch: "e5c5", where: "ending B: in the lift down, a step behind him (R55 to R57: what happens that night, no history made up)",
-      text: "[shaken] Your eyes were open the whole time. I was pulling your arm and calling your name, and you didn't even blink.", secs: 6.59 },
+      text: "[shaken] Your eyes were open the whole time. I was calling your name, and you didn't even blink.", secs: 5.66 },
     { id: "zv55b4", who: "jamesAdult", ch: "e5c5", where: "ending B: in the lift down (the case file: \"I could see, I could hear\") (R55 to R57: what happens that night, no history made up)",
       text: "[apologetic] I could hear you. I wanted to answer you. I just couldn't.", secs: 5.27 },
     { id: "ck55b1", who: "clerk55", ch: "e5c5", where: "ending B: the lobby, the two new keys (the plan's draft)",

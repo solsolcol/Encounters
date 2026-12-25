@@ -24450,6 +24450,8 @@ function whenWorldReady(then, capMs = WORLD_CAP, keepWord = false, silent = fals
   gate();
 }
 
+const painted = () => new Promise(r => { let done = false; const go = () => { if (!done) { done = true; r(); } }; requestAnimationFrame(() => setTimeout(go, 0)); setTimeout(go, 80); });
+
 /* v33.0 · THE HUNDRED-AND-THIRD SEAM, a chapter's `cardOver: true`: THE CARD OVER THE PICTURE (R67 of episode 5 chapter 5,
    21 Dec 2026: "The camera does not flow seamless into the title chapter"). After a chapter's opening film the card came up
    as black over everything: the film stopped, the screen went to black, the title, then the night. A chapter declaring
@@ -24511,6 +24513,7 @@ function playChapterCard(then, afterFilm = false, over = false) {
       }, WORLD_CAP, false, afterFilm);
     }, CARD_HOLD);
   };
+  if (goingDark) return cover();     // (25 Dec 2026: the screen is black already, under goDark's cover: nothing to fade to, and the title must not be seen through a card half up as that cover goes)
   el.addEventListener('transitionend', cover, { once: true });
   setTimeout(cover, CARD_FADE + 1200);
 }
@@ -24608,7 +24611,7 @@ function enterWorld(place, opts = {}) {
      models, then the film — each capped, so nothing can hold the black
      forever. */
   const packWait = Promise.race([packLoad(CH_KEY), new Promise(r => setTimeout(r, 12000))]);
-  packWait.then(() => {
+  packWait.then(painted).then(() => {      // (25 Dec 2026: the black and its word drawn first, then the heavy part: the press used to wait 0.6 to 1.4 s for its first picture on a phone a quarter of this machine's speed)
     warmIntroSet();
     pre.intro = true;              // v33.0 (seam 107): this curtain is the one before the opening film
     /* (24 Dec 2026, the wait measured: the world used to be asked whether it was ready only once every one of the film's sounds was unpacked, or four seconds had gone; the finale has more of them than four seconds unpack, so its world
@@ -24755,11 +24758,16 @@ function newGame(wipe = true) {
 
 $('startBtn').onclick = () => {
   if (CH_ASKED) return newGame(false);   // a deep link plays what it names
+  /* (25 Dec 2026, every press on the title timed) CONTINUE INTO ANOTHER CHAPTER IS ANSWERED BEFORE THAT CHAPTER IS BUILT. The whole of its world was built inside the press, with the title standing still on the screen: 4.5 to 7.8 s from the
+     finger to the first change on a phone a quarter of this machine's speed, into episode 5 chapter 5. Dark first, with the loading word, then the change, as a chapter picked in the selector has gone since v15.3 */
+  const s = loadCheckpoint();
+  if (s && s.ch !== CH_KEY) { resumeAudio(); packLoad(s.ch); return goDark(() => { if (!resumeRun()) newGame(); }); }
   if (!resumeRun()) newGame();
 };
 $('newGameBtn').onclick = () => showNewConfirm(true);
-$('newYes').onclick = () => { showNewConfirm(false); newGame(); };
+$('newYes').onclick = () => { showNewConfirm(false); if (CH_KEY === BOOT_CH) return newGame(); resumeAudio(); packLoad(BOOT_CH); goDark(() => newGame()); };      // (and a new game from a title that stands in a later chapter, which has the first one to build)
 $('newNo').onclick = () => showNewConfirm(false);
+ui.title.classList.add('hears');     // (25 Dec 2026: and only now is the title's card shown: a button that can be seen can be pressed. shell.html, "THE TITLE COMES UP WHEN IT CAN HEAR")
 function showNewConfirm(on) { ui.newConfirm?.classList.toggle('hide', !on); }
 
 /* The title screen reads the save and says so: Continue when there is a run

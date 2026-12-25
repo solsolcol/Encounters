@@ -47,6 +47,31 @@ const titleBits = () => p.evaluate(() => ({
     ? null : document.getElementById('resumeNote')?.textContent,
 }));
 
+/* --- 0. a button that can be seen can be pressed (25 Dec 2026) --------------
+   The game's script is held back a second and a half, as a slow phone holds it back by its own speed: for all of that time
+   there must be no button on the title, and the loading word in its place. Every frame of the page is asked. */
+await p.addInitScript(() => {
+  const W = window.__deaf = { seen: 0, deaf: 0, mute: 0, waited: 0 };
+  const look = () => {
+    const q = document.getElementById('startBtn'), w = document.getElementById('titleWait');
+    if (q) {
+      const there = q.getBoundingClientRect().width > 0 && getComputedStyle(q).visibility === 'visible' && !document.getElementById('title').classList.contains('hide');
+      if (!q.onclick && getComputedStyle(document.getElementById('mute')).visibility === 'visible') W.mute++;
+      if (there) { W.seen++; if (!q.onclick) W.deaf++; }
+      else if (w && getComputedStyle(w).display !== 'none' && w.textContent.trim()) W.waited++;
+    }
+    if (W.seen < 30) requestAnimationFrame(look);
+  };
+  requestAnimationFrame(look);
+});
+{
+  const slow = async (r) => { await new Promise(q => setTimeout(q, 1500)); await r.continue(); }, at = /\/assets\/game\.[0-9a-f]+\.js/;
+  await p.route(at, slow); await boot(); await p.waitForFunction(() => window.__deaf.seen > 0, null, { timeout: 90000 });
+  const d = await p.evaluate(() => window.__deaf); await p.unroute(at, slow);
+  out.startSeenOnlyOnceItHears = d.deaf === 0 && d.mute === 0 && d.seen > 0; out.loadingWordUntilThen = d.waited > 0;
+  if (d.deaf || d.mute || !d.waited) console.log('the title before its script:', JSON.stringify(d));
+}
+
 // --- 1. a first-ever boot ---------------------------------------------------
 await boot();
 await p.evaluate(() => { window.__enc.clearCheckpoint(); });
@@ -225,6 +250,29 @@ out.faintSavesChapterStart = await p.evaluate(() => {
     && prev !== null, before);
 }
 
+/* --- 7d. a press is answered before anything is built (25 Dec 2026) --------
+   Continue into another chapter, and a new game from a title that stands in one: the screen is black with the loading word
+   on it before that chapter's world is begun, and the title is never seen again through the covers as they change over. */
+{
+  const away = () => p.goto(PAGE + (PAGE.includes('?') ? '&' : '?') + 'ch=chtest', { waitUntil: 'load' });
+  const watch = (chs) => p.evaluate((chs) => {
+    const W = window.__ans = { built: [], through: 0, frames: 0 }, op = (id) => { const e = document.getElementById(id); return e.classList.contains('hide') ? 0 : +getComputedStyle(e).opacity; };
+    for (const k of chs) { const c = window.__CHAPTERS__[k], was = c.build; c.build = function (...a) { c.build = was; W.built.push([k, op('swapCover'), document.getElementById('swapLoad').textContent.trim().length > 0]); return was.apply(this, a); }; }
+    const look = () => { if (W.built.length) { W.frames++; if (!document.getElementById('title').classList.contains('hide') && Math.max(op('swapCover'), op('chapter'), +getComputedStyle(document.getElementById('cineFade')).opacity) < 0.999) W.through++; } if (window.__enc.getState() !== 'play') requestAnimationFrame(look); };
+    requestAnimationFrame(look);
+  }, chs);
+  const plant = (at) => p.evaluate((at) => { localStorage.removeItem('mz.encounters.booting'); localStorage.setItem('mz.encounters.checkpoint', JSON.stringify({ v: 2, ch: 'ch2', stats: { sanity: 71, awareness: 44, wisdom: 33 }, inv: { gear: {}, bag: [] }, at, done: false, t: 1 })); }, at);
+  const spot = await p.evaluate(() => { const c = window.__CHAPTERS__.ch2.spawn; return { x: c.x, y: c.y, z: c.z, ry: 0 }; });
+  await away(); await plant(spot); await boot(); await watch(['ch2']); await play();                     // (a run in progress: straight to its card, no film)
+  const a = await p.evaluate(() => ({ ...window.__ans, ch: window.__enc.worldState().ch }));
+  await away(); await plant(spot); await boot(); await watch(['ch1']); await p.click('#newGameBtn'); await p.waitForTimeout(300); await p.click('#newYes'); await toPlay(p);
+  const c = await p.evaluate(() => ({ ...window.__ans, ch: window.__enc.worldState().ch }));
+  const dark = (r) => r.built.every(q => q[1] === 1 && q[2]) && r.through === 0;
+  out.continueGoesDarkBeforeTheBuild = a.ch === 'ch2' && dark(a); out.newGameGoesDarkBeforeTheBuild = c.ch === 'ch1' && dark(c); out.oneOfThemBuilt = a.built.length + c.built.length > 0;
+  if (!dark(a) || !dark(c) || !out.oneOfThemBuilt) console.log('a press and the build:', JSON.stringify({ continue: a, newGame: c }));
+  await away();
+}
+
 // --- 8. a save for a chapter this build no longer has ------------------------
 await p.evaluate(() => {
   localStorage.setItem('mz.encounters.checkpoint', JSON.stringify({
@@ -242,7 +290,7 @@ out.stillPlayableAfterGoneChapter = await p.evaluate(() =>
   window.__enc.getState() === 'play' && window.__enc.worldState().ch === 'ch1');
 
 console.log(JSON.stringify(out, null, 1));
-const MUST = ['freshSaysStart', 'freshHidesNewGame', 'freshHidesNote', 'freshHasNoSave',
+const MUST = ['startSeenOnlyOnceItHears', 'loadingWordUntilThen', 'continueGoesDarkBeforeTheBuild', 'newGameGoesDarkBeforeTheBuild', 'oneOfThemBuilt', 'freshSaysStart', 'freshHidesNewGame', 'freshHidesNote', 'freshHasNoSave',
   'savedOnEnteringPlay', 'saveHasPosition', 'autosaveRunsUnaided',
   'reloadSaysContinue', 'reloadShowsNewGame', 'reloadNamesChapter',
   'resumedExactly', 'amuletResumed', 'ghostRearmed', 'confirmAppears', 'cancelKeepsSave',

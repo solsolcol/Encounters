@@ -1,5 +1,6 @@
 {
  "about": "whose faces this chapter has, for chapter.sh: the two letters their lines begin with, their near body's file (the head the marks are measured on), its landmarks (tools/face/lm.py's), and how far the mouth's own mark stands from the lip line there",
+ "cuts": "masters/v33.0/voices/cuts.json",
  "heads": {
   "cheryl": {
    "lines": "ch",
