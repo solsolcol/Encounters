@@ -1,7 +1,7 @@
 {
- "id": "25042434-DESKA",
- "by": "DESK-A",
- "commit": "e6b58dd25a6a0d260162ecacdc9c63dba4cbc6cf",
+ "id": "25044111-HBODY",
+ "by": "H-BODY",
+ "commit": "781913e2556c42b30d8db126c6d2e39fb8b6261c",
  "rank": 0.5,
  "parts": [
   "motion check",
@@ -18,5 +18,5 @@
    "want": "build browser"
   }
  ],
- "patch": "25042434-DESKA.patch"
+ "patch": "25044111-HBODY.patch"
 }
