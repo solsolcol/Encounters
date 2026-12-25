@@ -209,7 +209,7 @@ def ask(jobs, o):
         if twin: return twin
     id_ = time.strftime('%d%H%M%S', time.gmtime()) + ('-' + re.sub(r'\W', '', o['by'])[:12] if o['by'] else ''); ASK.mkdir(parents=True, exist_ok=True)
     # what has been asked before is taken away with this push (an ask is read once, by the run its own push started)
-    old = [f for f in ASK.iterdir() if f.name != 'README.md' and time.time() - f.stat().st_mtime > 900]; [f.unlink() for f in old]
+    old = [f for f in ASK.iterdir() if f.suffix in ('.json', '.patch') and time.time() - f.stat().st_mtime > 900]; [f.unlink() for f in old]
     over = [] if o.get('keep') else overtaken(jobs, o, KEYS)
     A = {'id': id_, 'by': o['by'], 'commit': c, 'rank': k, **({'most': int(o['most'])} if o.get('most') else {}), 'jobs': [dict(name=n, run=r, mins=int(m or o['mins']), want='' if o.get('light') else o.get('want') or 'build browser') for n, r, m in jobs]}; paths = [ASK / (id_ + '.json')]
     if t:
