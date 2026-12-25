@@ -1,0 +1,51 @@
+{
+ "id": "25113024-R262C",
+ "by": "R262-C",
+ "commit": "a5ed470c226f6f4037f31649c5f9587504502324",
+ "rank": 0.0,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "raw three C1",
+   "run": "PROVE=2 SHOTS=$FARM_OUT SHOTN=8 node tools/gpu/unseen.mjs e5c5 C=0-60",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "raw three C2",
+   "run": "PROVE=2 SHOTS=$FARM_OUT SHOTN=8 node tools/gpu/unseen.mjs e5c5 C=60-120",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "raw three C3",
+   "run": "PROVE=2 SHOTS=$FARM_OUT SHOTN=8 node tools/gpu/unseen.mjs e5c5 C=120-400",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "raw three D1",
+   "run": "PROVE=2 SHOTS=$FARM_OUT SHOTN=8 node tools/gpu/unseen.mjs e5c5 D=0-60",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "raw three D2",
+   "run": "PROVE=2 SHOTS=$FARM_OUT SHOTN=8 node tools/gpu/unseen.mjs e5c5 D=60-120",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "raw three D3",
+   "run": "PROVE=2 SHOTS=$FARM_OUT SHOTN=8 node tools/gpu/unseen.mjs e5c5 D=120-180",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "raw three D4",
+   "run": "PROVE=2 SHOTS=$FARM_OUT SHOTN=8 node tools/gpu/unseen.mjs e5c5 D=180-400",
+   "mins": 60,
+   "want": "build browser"
+  }
+ ]
+}
