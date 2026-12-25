@@ -256,6 +256,7 @@ A = {
  250: [('Say whether work was lost by the stop', 'said', 'Nothing finished was lost; six minutes each, the tests under way on the machine switched off, two sets of small test scripts')],
  251: [('Never stop work he did not ask to stop', 'rule', '')],
  252: [('Say what is left in the latest chapter', 'doing', '')],
+ 253: [('Unfinished work safe off this machine every five minutes', 'doing', ''), ('One command after a restart', 'doing', '')],
 }
 LEFT = [("A camera that moves for a reason", "live: the opening, the knock, the mirror, the game on the mirror (the last of them in 209: people who talk look at each other across the cut, the lift opens on both of you), endings B and C since 214 (judged blind, 14 of 14 for the new), endings A and D since 221 (12 of 12), never the bed behind the two of them. Every film of this chapter is directed now", 'live'),
         ("Light on faces from the lamps you can see", "live everywhere in this chapter since build 222: one side of a face lit by the lamp beside it, the other in shade, the neck under the jaw’s shadow. Judged blind three times. Since 230 the mornings of endings C and D look like seven in the morning: low sun on the houses across the road, the day coming in through the glass doors (judged blind, 11 of 14 for the new, none lost)", 'live'),
