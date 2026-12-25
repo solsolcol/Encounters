@@ -179,7 +179,7 @@
       if (st !== 'cine') easePeople(wdt, false, null);
       if (st !== 'cine') { facePlay(wdt); peopleLevels(); lodTick(); }
     }
-    function worldReset() { worldAt = null; worldRest(); worldPhase('room', false); }
+    function worldReset() { worldAt = null; if (WORLD.keyCardsOn) { WORLD.keyCardsOn(false); if (WORLD.keyCardsOn.room) WORLD.keyCardsOn.room(false); } worldRest(); worldPhase('room', false); }
     /* ================================================================ THE PEOPLE LIT LIKE FILM (R32 and R33, 21 Dec 2026: the
        AAA pass's A3; docs/research/V33.0-UNTILDAWN.md §1: Until Dawn's "lighting rigs that only affected specific characters"
        and its per-shot lighting, faces modelled by light). Every person's own materials carry two painted lights of their own,
