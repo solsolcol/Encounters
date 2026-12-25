@@ -1,0 +1,1209 @@
+diff --git a/docs/V35.0-MOTION-FIRST.md b/docs/V35.0-MOTION-FIRST.md
+index a4f23ed..aa0e73e 100644
+--- a/docs/V35.0-MOTION-FIRST.md
++++ b/docs/V35.0-MOTION-FIRST.md
+@@ -1,3 +1,355 @@
++# The motion check on the older chapters: what it found, and what one mend would cure
++
++25 Dec 2026, L-TOOLS. All twenty-four older chapters can be stepped through every film now, on a desktop's frame and an upright phone's. This first part is the twenty of episodes 1 to 4, as they are live in build 211 (126 films, 99 minutes, read in under three minutes: `CH=<key> QUICK=1 LEAN=<lightpanda> ENC_DIST=<a build> node tools/filmcheck/filmcheck.mjs`; what a table says:
++`tools/filmcheck/films/README.md`). Episode 5's four, read the day before, stand below as they were.
++
++**2,615 faults today**: thrown 1331, turns 143, trembles 20, glides 36, too fast 44, lens 521, no breath 281, no step 92, in a wall 44, skin in a thing 75, in a door 12, too near 6, bent knees 10. None of them is on a known list: they are what each chapter's lift has to mend, and `node tools/filmcheck/filmcheck.mjs` says them again, film, second and person, in under a minute a chapter. "Out of sight": nobody sees it as the film is shot now, and somebody will the day it is shot another way. A build that changes one of these chapters cannot pass the deploy's gate before
++they are gone, unless its commit says `Unstepped: e3c2 (why)`.
++
++| chapter | films | minutes | faults, desktop | phone | out of sight | thrown | turns | lens | no breath | no step | glides, too fast | in things, doors | too near | trembles, bent |
++|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
++| e4c5 | 10 | 8.4 | **337** | 336 | 70 | 233 | 36 | 31 | 22 | 1 |  | 3 |  | 11 |
++| e4c4 | 7 | 5.7 | **404** | 403 | 51 | 229 | 23 | 23 | 27 | 4 | 1 | 86 | 5 | 6 |
++| e4c3 | 9 | 11.3 | **72** | 77 | 0 | 26 |  | 11 | 29 |  |  | 4 |  | 2 |
++| e4c2 | 9 | 9.4 | **82** | 87 | 4 | 41 | 4 | 20 | 15 | 1 |  | 1 |  |  |
++| e4c1 | 6 | 7.5 | **163** | 169 | 10 | 84 | 2 | 62 | 13 | 1 | 1 |  |  |  |
++| e3c5 | 11 | 11.8 | **126** | 131 | 0 |  |  | 66 | 35 | 11 | 7 | 7 |  |  |
++| e3c4 | 7 | 5.8 | **151** | 153 | 6 | 5 | 1 | 106 | 13 | 2 | 20 | 4 |  |  |
++| e3c3 | 7 | 7.0 | **300** | 299 | 32 | 159 | 15 | 63 | 20 | 5 | 20 | 17 | 1 |  |
++| e3c2 | 5 | 3.4 | **37** | 58 | 0 |  |  | 26 | 10 | 1 |  |  |  |  |
++| e3c1 | 5 | 4.6 | **84** | 84 | 0 |  |  | 48 | 8 | 23 | 5 |  |  |  |
++| e2c5 | 5 | 3.7 | **380** | 231 | 310 | 314 | 38 |  | 11 | 5 | 3 | 5 |  | 4 |
++| e2c4 | 5 | 1.8 | **18** | 18 | 0 |  |  | 10 | 5 | 1 | 2 |  |  |  |
++| e2c3 | 5 | 1.8 | **27** | 27 | 0 | 11 |  | 5 | 6 | 2 | 3 |  |  |  |
++| e2c2 | 5 | 2.2 | **26** | 26 | 0 | 14 | 1 | 2 | 6 | 2 | 1 |  |  |  |
++| e2c1 | 5 | 2.7 | **27** | 27 | 0 | 9 |  |  | 7 | 9 | 2 |  |  |  |
++| ch5 | 5 | 3.2 | **135** | 135 | 9 | 89 | 17 | 3 | 16 | 6 | 1 | 2 |  | 1 |
++| ch4 | 5 | 3.5 | **29** | 29 | 0 |  |  | 5 | 18 | 6 |  |  |  |  |
++| ch3 | 5 | 2.4 | **87** | 87 | 13 | 43 | 5 | 11 | 10 | 6 | 9 |  |  | 3 |
++| ch2 | 5 | 1.5 | **24** | 24 | 0 | 2 |  | 10 | 7 | 3 |  | 2 |  |  |
++| ch1 | 5 | 1.6 | **106** | 108 | 22 | 72 | 1 | 19 | 3 | 3 | 5 |  |  | 3 |
++
++## What one mend cures in many chapters
++
++Every chapter was read four times: as it is; as if it asked for the finale's shared people (`ctx.lib.people`, everybody, in its plainest form); for its shared camera (`filmLife: { '*': { hand: 1, breath: 0.8, walk: 1, soft: 1 } }`); and for both. Nothing is written into a chapter for this: `TRY=people,camera` before the check does it, for any of the twenty.
++
++| chapter | as it is | people asked | camera asked | both | thrown | thrown past twice the limit | turns | lens | no breath, no step | the rest |
++|---|---|---|---|---|---|---|---|---|---|---|
++| e4c5 | 337 | 315 | 315 | **273** | 233 to 197 | 184 to 114 | 36 to 13 | 31 to 32 | 23 to 0 | 14 to 31 |
++| e4c4 | 404 | 411 | 373 | **381** | 229 to 243 | 145 to 132 | 23 to 9 | 23 to 23 | 31 to 0 | 98 to 106 |
++| e4c3 | 72 | 68 | 28 | **18** | 26 to 5 | 7 to 1 |  | 11 to 11 | 29 to 0 | 6 to 2 |
++| e4c2 | 82 | 196 | 67 | **161** | 41 to 141 | 6 to 12 | 4 to 0 | 20 to 20 | 16 to 0 | 1 to 0 |
++| e4c1 | 163 | 214 | 164 | **219** | 84 to 138 | 28 to 33 | 2 to 0 | 62 to 79 | 14 to 1 | 1 to 1 |
++| e3c5 | 126 | 126 | 81 | **81** |  |  |  | 66 to 66 | 46 to 1 | 14 to 14 |
++| e3c4 | 151 | 153 | 138 | **139** | 5 to 14 | 2 to 5 | 1 to 0 | 106 to 106 | 15 to 2 | 24 to 17 |
++| e3c3 | 300 | 302 | 275 | **281** | 159 to 180 | 105 to 128 | 15 to 4 | 63 to 61 | 25 to 2 | 38 to 34 |
++| e3c2 | 37 | 37 | 26 | **27** |  |  |  | 26 to 27 | 11 to 0 |  |
++| e3c1 | 84 | 84 | 64 | **64** |  |  |  | 48 to 48 | 31 to 11 | 5 to 5 |
++| e2c5 | 383 | 396 | 367 | **388** | 314 to 297 | 296 to 244 | 38 to 36 |  | 16 to 1 | 15 to 54 |
++| e2c4 | 18 | 18 | 14 | **14** |  |  |  | 10 to 11 | 6 to 1 | 2 to 2 |
++| e2c3 | 26 | 61 | 28 | **63** | 10 to 42 | 6 to 20 |  | 5 to 15 | 8 to 0 | 3 to 6 |
++| e2c2 | 26 | 27 | 18 | **19** | 14 to 14 | 8 to 8 | 1 to 1 | 2 to 2 | 8 to 0 | 1 to 2 |
++| e2c1 | 27 | 31 | 15 | **19** | 9 to 13 | 4 to 6 |  | 0 to 1 | 16 to 3 | 2 to 2 |
++| ch5 | 135 | 103 | 115 | **82** | 89 to 60 | 70 to 24 | 17 to 3 | 3 to 3 | 22 to 1 | 4 to 15 |
++| ch4 | 29 | 29 | 7 | **7** |  |  |  | 5 to 5 | 24 to 2 |  |
++| ch3 | 87 | 103 | 74 | **89** | 43 to 58 | 28 to 35 | 5 to 4 | 11 to 12 | 16 to 1 | 12 to 14 |
++| ch2 | 24 | 26 | 14 | **16** | 2 to 3 |  |  | 10 to 10 | 10 to 0 | 2 to 3 |
++| ch1 | 107 | 112 | 98 | **103** | 73 to 57 | 58 to 33 | 1 to 0 | 19 to 16 | 6 to 0 | 8 to 30 |
++| all | **2618** | 2812 | 2281 | **2444** | 1331 to 1462 | 947 to 795 | 143 to 70 | 521 to 548 | 373 to 26 | 250 to 338 |
++
++(In the last six columns: as it is, to both.)
++
++1. **THE DEAD LENS IS CURED BY ONE LINE A CHAPTER: 373 to 26.** His own eyes standing still for two seconds to twenty-seven without a breath, and gliding over the ground without a step, in every one of the twenty. The shared camera takes nearly all of it at once; 11 of the 26 left are e3c1's.
++2. **THE ABRUPT LENS IS NOT: 521 to 548.** `soft: 1` halves a jump of the lens's way (e3c1, ending A: 1.02 to 0.44 metres a second in one picture, 1.10 to 0.49, 1.80 to 0.64) and leaves its turns as they were (48 to 50 degrees a second); a hand does 0.25 and 9. For L-CAM: a longer and larger softening there; or each chapter's own words at the seconds below.
++3. **THE TURN MADE IN ONE PICTURE IS HALVED BY THE SHARED PEOPLE: 143 to 70** (e4c5 36 to 13, e4c4 23 to 9, ch5 17 to 3, e3c3 15 to 4). Half of what is left are e2c5's two sweepers, who turn round at each end of their path behind the lens.
++4. **THROWN, 1,331: the corner of a path, one take giving way to another, a take's own seam.** The shared people take those past twice the limit from 947 to 795. In e4c5, where they were asked for its seven people by name, 183 to 121, those past five times the limit 72 to 45, the middle one from 3.6 times the limit to 2.2.
++   - **BUT THEY PUT A NEW FAULT INTO WALKS THE CHAPTERS HAD LOOPING CLEAN, ONCE A LOOP (PLAN-A's first).** Head and hips jump 2 to 3 cm, or a foot 17, every 1.00, 1.03 or 0.83 s, a loop's own length: e4c2's and e4c1's two in the mall (`wifewalk`, `fatherwalk`: none before, 78 and 67 after; opening from 19.9 and 25.4 s), e3c3's `botak` (17 to 99; opening from 28.9 s), e2c3's soldiers (opening 28.4 to 32.6 s), e4c5's Mr Koh (`devotee` from 2.4 s).
++     Also worse: ch3's standing man (0 to 22, 70 cm at 0.4 s of ending B), e4c4's Amma as she rises (ending A 9.2 and 51.9 s).
++   - **A CORNER WALKED AT FULL SPEED is now turned well and still cut in one picture**: Ton at 24.5 s of e4c5's opening goes from one straight line to the next between two pictures. A trial in a copy of `src/people` (a change of the ground's speed of more than 0.45 m/s in one picture is rounded as a setting off is, and what they are behind by is walked in again: two lines in `softly`) took that corner from 87 mm to 23.
++5. **A TAKE THAT CARRIES ITS BODY OFF ITS MARK, AND THE NEXT THAT BEGINS ON IT.** ch3's tang-ki jumps 84 cm in one picture as `magic` gives way to `idle3`, a metre and a half before the lens (ending B, 8.9 and 12.4 s); the same smaller in ch5 and e2c2. No easing hides that much: the next take is begun where the last one left him.
++6. **IN THINGS, 131, and 86 of them in e4c4**: everybody stands about Amma's wheelchair (x -0.2, z 3.8), the altar's table (x -0.9, z 4.0) and the sofa (x 0.7, z 3.5) nearer than their bodies allow. Read against what is DRAWN there, not against the boxes that keep the player's feet away.
++
++## Which chapters wear a walk that holds its first picture twice
++
++(E5C4-MOVE's find: 54 takes on 37 bodies; the walk stands still for a picture once a loop. The takes each chapter loads; a run only loaded is never played in most.)
++
++- **e4c5**: the walks of three of the nine Prai (`p5praicome`, `p5praiheavy`, `p5praihide`). **e4c4**: none. **e4c3**: `monkshop`'s run only.
++- **e4c2**: the walks of the man at the counter (`staffman`) and of the two in the mall (`wifewalk`, `fatherwalk`). **e4c1**: the same three, the taxi uncle's `Walk_to_Sit` (`owner`), the first master's run.
++- **e3c5**: `owner`'s `Walk_to_Sit`. **e3c4**: the walks of `admintee`, `botak`, `staffman`; `owner`'s `Walk_to_Sit`. **e3c3**: `botak`, `staffman`; `owner`'s `Walk_to_Sit`. **e3c2**: none. **e3c1**: runs only (`ajarn`, `customer`, `monk`).
++- **e2c5, e2c2**: `admintee`, `encik2` (and `botak` in e2c5, `fbosling` in e2c2). **e2c4, e2c3**: `fbosling`. **e2c1**: all four.
++- **ch5, ch4, ch3, ch2**: none. **ch1**: the boy's two (`young`: Walking and Female_Walk_Pick_Put_In_Pocket).
++- (Episode 5: e5c4 thirteen bodies, e5c3 three, e5c2 Darren, e5c1 Grace and Marcus.)
++
++## Chapter by chapter
++
++(The takes are what is most on the body as it is drawn. A thing is told by its place in the chapter's own metres.)
++
++### e4c5, The House With Nine Prai: 337 faults (336 on the phone's frame, 70 of them out of sight as it is shot now)
++
++| film | s | faults | what they are |
++|---|---|---|---|
++| intro | 33 | 58 | thrown 47, turns 4, lens 6, no breath 1 |
++| devotee | 56 | 61 | thrown 45, turns 10, trembles 3, lens 1, skin in a thing 1, in a door 1 |
++| prepare | 51 | 20 | thrown 13, turns 4, trembles 1, lens 1, no breath 1 |
++| together | 37 | 60 | thrown 42, turns 7, trembles 1, lens 10 |
++| bagtied | 92 | 89 | thrown 61, turns 11, trembles 6, lens 5, no breath 4, no step 1, skin in a thing 1 |
++| collector | 24 | 3 | lens 1, no breath 2 |
++| endA | 54 | 14 | thrown 10, no breath 4 |
++| endB | 58 | 9 | thrown 5, lens 1, no breath 3 |
++| endC | 50 | 12 | thrown 5, lens 4, no breath 3 |
++| endD | 50 | 11 | thrown 5, lens 2, no breath 4 |
++
++The worst: together 20.3 s (to 21.9 s): the lens turns off by 210 degrees a second in one picture; bagtied 85.7 s: jun turns 134 degrees in one picture in `Idle_3`; together 20.3 s: p5praiheavy 3: left hand goes 87 cm out of its way in one picture in `Idle_3`.
++
++### e4c4, The Woman Who Rose From Her Wheelchair: 404 faults (403 on the phone's frame, 51 of them out of sight as it is shot now)
++
++| film | s | faults | what they are |
++|---|---|---|---|
++| intro | 35 | 18 | thrown 9, turns 2, lens 1, no breath 1, no step 2, in a wall 1, skin in a thing 2 |
++| trance | 18 | 36 | thrown 23, turns 2, trembles 1, too fast 1, lens 6, no breath 1, in a wall 1, skin in a thing 1 |
++| lost | 7 | 39 | thrown 30, turns 5, in a door 4 |
++| endA | 67 | 56 | thrown 25, turns 5, lens 2, no breath 6, no step 1, in a wall 2, skin in a thing 13, in a door 1, too near 1 |
++| endB | 69 | 73 | thrown 34, turns 4, trembles 4, lens 8, no breath 5, in a wall 2, skin in a thing 12, in a door 1, too near 2, bent knees 1 |
++| endC | 71 | 92 | thrown 55, turns 3, lens 2, no breath 7, no step 1, in a wall 7, skin in a thing 16, in a door 1 |
++| endD | 76 | 90 | thrown 53, turns 2, lens 4, no breath 7, in a wall 5, skin in a thing 16, in a door 1, too near 2 |
++
++The worst: lost 4.2 s: p4wander 7: body goes 210 cm out of its way in one picture in `crawl`; lost 5.0 s: p4wander 5: body goes 198 cm out of its way in one picture in `crawl`; lost 5.4 s: p4wander 4: body goes 138 cm out of its way in one picture in `creep`.
++
++### e4c3, I Finally Found My Answers: 72 faults (77 on the phone's frame)
++
++| film | s | faults | what they are |
++|---|---|---|---|
++| intro | 55 | 6 | lens 1, no breath 5 |
++| festival | 47 | 4 | thrown 1, no breath 1, bent knees 2 |
++| between | 20 | 5 | thrown 4, no breath 1 |
++| tell | 31 | 4 | no breath 4 |
++| answers | 48 | 7 | lens 6, no breath 1 |
++| endA | 105 | 12 | thrown 5, lens 2, no breath 4, skin in a thing 1 |
++| endB | 124 | 10 | thrown 5, no breath 4, skin in a thing 1 |
++| endC | 113 | 11 | thrown 5, no breath 5, skin in a thing 1 |
++| endD | 135 | 13 | thrown 6, lens 2, no breath 4, skin in a thing 1 |
++
++The worst: endD 25.2 s: the lens jumps its zoom by 56 degrees in one picture; festival 26.4 s (to 28.5 s): goA stands on knees bent 161 degrees in `sway`; endC 59.0 s (to 74.2 s): his eyes stand dead still for 15.2 s.
++
++### e4c2, Not Every Master Should Be Trusted: 82 faults (87 on the phone's frame, 4 of them out of sight as it is shot now)
++
++| film | s | faults | what they are |
++|---|---|---|---|
++| intro | 35 | 10 | thrown 5, turns 1, lens 3, skin in a thing 1 |
++| call | 43 | 6 | lens 2, no breath 4 |
++| visit | 27 | 7 | thrown 4, lens 2, no breath 1 |
++| exam | 54 | 19 | thrown 12, lens 7 |
++| clear | 39 | 9 | thrown 7, lens 1, no breath 1 |
++| endA | 83 | 4 | no breath 4 |
++| endB | 102 | 9 | thrown 5, turns 1, lens 2, no breath 1 |
++| endC | 98 | 12 | thrown 6, turns 1, lens 3, no breath 2 |
++| endD | 84 | 6 | thrown 2, turns 1, no breath 2, no step 1 |
++
++The worst: visit 12.5 s: the lens turns off by 57 degrees a second in one picture; intro 17.8 s: woman turns 34 degrees in one picture in `Walking`; clear 30.0 s: lersi: right hand goes 17 cm out of its way in one picture in `Sit_Cross_Legged_on_Floor_lower`.
++
++### e4c1, The Master I Did Not Know: 163 faults (169 on the phone's frame, 10 of them out of sight as it is shot now)
++
++| film | s | faults | what they are |
++|---|---|---|---|
++| intro | 72 | 19 | thrown 8, too fast 1, lens 5, no breath 4, no step 1 |
++| storm | 17 | 4 | lens 3, no breath 1 |
++| endA | 94 | 32 | thrown 20, turns 1, lens 10, no breath 1 |
++| endB | 108 | 49 | thrown 27, lens 20, no breath 2 |
++| endC | 76 | 27 | thrown 12, lens 12, no breath 3 |
++| endD | 85 | 32 | thrown 17, turns 1, lens 12, no breath 2 |
++
++The worst: storm 6.3 s: the lens sets off or stops at 12.3 m/s in one picture; endD 24.3 s: pong turns 161 degrees in one picture in `Sit_Upright_lower`; intro 45.0 s (to 50.5 s): his eyes go 6.2 m/s.
++
++### e3c5, The Children On My Altar: 126 faults (131 on the phone's frame)
++
++| film | s | faults | what they are |
++|---|---|---|---|
++| intro | 23 | 11 | too fast 1, lens 8, no step 1, in a wall 1 |
++| made | 25 | 1 | in a wall 1 |
++| card | 53 | 4 | lens 1, no breath 2, in a wall 1 |
++| home | 35 | 6 | lens 1, no breath 1, no step 4 |
++| red | 38 | 33 | lens 31, no breath 2 |
++| shy | 38 | 17 | lens 11, no breath 6 |
++| little | 53 | 4 | lens 2, no breath 2 |
++| endA | 90 | 11 | too fast 1, lens 2, no breath 6, no step 1, in a wall 1 |
++| endB | 96 | 8 | too fast 1, lens 1, no breath 4, no step 1, in a wall 1 |
++| endC | 101 | 10 | too fast 1, lens 3, no breath 4, no step 1, in a wall 1 |
++| endD | 156 | 21 | too fast 3, lens 6, no breath 8, no step 3, in a wall 1 |
++
++The worst: endD 104.0 s: the lens sets off or stops at 10.7 m/s in one picture; endB 23.0 s (to 50.4 s): his eyes stand dead still for 27.4 s; card 0.0 s (to 52.7 s): owner 1 stands 7 cm into the solid at x 254.3, z -2.5 in `Talk_with_Hands_Open`.
++
++### e3c4, The Pieces That Answered: 151 faults (153 on the phone's frame, 6 of them out of sight as it is shot now)
++
++| film | s | faults | what they are |
++|---|---|---|---|
++| intro | 52 | 5 | lens 3, no step 1, in a wall 1 |
++| merit | 51 | 4 | lens 2, no breath 2 |
++| runout | 23 | 15 | glides 6, too fast 1, lens 7, in a wall 1 |
++| endA | 65 | 49 | thrown 5, turns 1, glides 12, lens 29, no breath 2 |
++| endB | 61 | 27 | too fast 1, lens 23, no breath 3 |
++| endC | 40 | 24 | lens 22, no breath 1, no step 1 |
++| endD | 56 | 27 | lens 20, no breath 5, in a wall 1, skin in a thing 1 |
++
++The worst: runout 0.2 s (to 1.4 s): the lens turns off by 163 degrees a second in one picture; endA 38.8 s: towkay 1 turns 33 degrees in one picture in `Idle_9`; runout 0.0 s (to 11.6 s): owner 1 stands 7 cm into the solid at x 254.3, z -2.5 in `Idle_9`.
++
++### e3c3, The Dance On Buddha Day: 300 faults (299 on the phone's frame, 32 of them out of sight as it is shot now)
++
++| film | s | faults | what they are |
++|---|---|---|---|
++| intro | 46 | 16 | too fast 3, lens 8, no breath 3, no step 1, in a wall 1 |
++| trance | 60 | 117 | thrown 87, turns 14, glides 6, too fast 2, lens 3, no breath 2, in a wall 1, skin in a thing 1, too near 1 |
++| roar | 21 | 30 | thrown 11, too fast 2, lens 9, no breath 1, no step 3, in a wall 2, skin in a thing 2 |
++| endA | 81 | 45 | thrown 33, lens 7, no breath 2, in a wall 3 |
++| endB | 57 | 24 | thrown 9, glides 2, lens 9, no breath 2, in a wall 1, skin in a thing 1 |
++| endC | 76 | 35 | thrown 9, turns 1, glides 2, lens 15, no breath 5, in a wall 2, skin in a thing 1 |
++| endD | 79 | 33 | thrown 10, glides 3, lens 12, no breath 5, no step 1, in a wall 1, skin in a thing 1 |
++
++The worst: endC 41.7 s: botak turns 180 degrees in one picture in `Walking`; trance 3.3 s: staffman turns 156 degrees in one picture in `Idle_9`; trance 33.3 s: owner turns 121 degrees in one picture in `Talk_with_Hands_Open`.
++
++### e3c2, The Hands That Moved: 37 faults (58 on the phone's frame)
++
++| film | s | faults | what they are |
++|---|---|---|---|
++| intro | 55 | 6 | lens 3, no breath 3 |
++| endA | 32 | 7 | lens 4, no breath 3 |
++| endB | 47 | 16 | lens 13, no breath 2, no step 1 |
++| endC | 38 | 3 | lens 2, no breath 1 |
++| endD | 34 | 5 | lens 4, no breath 1 |
++
++The worst: endB 15.9 s: the lens sets off or stops at 1.6 m/s in one picture; endB 21.0 s (to 27.6 s): his eyes stand dead still for 6.6 s.
++
++### e3c1, The Luck I Went Looking For: 84 faults (84 on the phone's frame)
++
++| film | s | faults | what they are |
++|---|---|---|---|
++| intro | 62 | 4 | too fast 1, no step 3 |
++| endA | 51 | 20 | too fast 1, lens 12, no breath 2, no step 5 |
++| endB | 50 | 20 | too fast 1, lens 12, no breath 2, no step 5 |
++| endC | 52 | 20 | too fast 1, lens 12, no breath 2, no step 5 |
++| endD | 59 | 20 | too fast 1, lens 12, no breath 2, no step 5 |
++
++The worst: endA 20.6 s: the lens sets off or stops at 1.8 m/s in one picture; endA 24.2 s (to 25.2 s): his eyes go 5.2 m/s; endD 1.0 s (to 20.2 s): his eyes stand dead still for 19.2 s.
++
++### e2c5, The Last Question: 380 faults (231 on the phone's frame, 310 of them out of sight as it is shot now)
++
++| film | s | faults | what they are |
++|---|---|---|---|
++| intro | 33 | 39 | thrown 32, turns 4, no breath 1, no step 1, in a wall 1 |
++| endA | 62 | 112 | thrown 94, turns 11, too fast 1, no breath 4, no step 1, in a wall 1 |
++| endB | 50 | 92 | thrown 77, turns 9, trembles 2, no breath 2, no step 1, in a wall 1 |
++| endC | 30 | 46 | thrown 37, turns 5, too fast 1, no breath 1, no step 1, in a wall 1 |
++| endD | 45 | 91 | thrown 74, turns 9, trembles 2, too fast 1, no breath 3, no step 1, in a wall 1 |
++
++The worst: endA 17.2 s: encik2: left hand goes 20 cm out of its way in one picture in `Idle_9`; endA 12.4 s (to 27.0 s): his eyes stand dead still for 14.7 s; endA 53.9 s: botak: left hand goes 167 cm out of its way in one picture in `Walking`, out of sight.
++
++### e2c4, The Ghost Cyclist: 18 faults (18 on the phone's frame)
++
++| film | s | faults | what they are |
++|---|---|---|---|
++| intro | 35 | 2 | lens 1, no step 1 |
++| endA | 22 | 2 | no breath 2 |
++| endB | 18 | 4 | too fast 2, lens 2 |
++| endC | 18 | 5 | lens 3, no breath 2 |
++| endD | 13 | 5 | lens 4, no breath 1 |
++
++The worst: endC 0.6 s: the lens sets off or stops at 6.1 m/s in one picture; endB 1.0 s (to 2.4 s): his eyes go 9.2 m/s; endC 2.3 s (to 10.1 s): his eyes stand dead still for 7.9 s.
++
++### e2c3, The Pressure: 27 faults (27 on the phone's frame)
++
++| film | s | faults | what they are |
++|---|---|---|---|
++| intro | 49 | 6 | thrown 3, too fast 1, no breath 1, no step 1 |
++| endA | 12 | 5 | thrown 2, too fast 1, lens 1, no breath 1 |
++| endB | 12 | 3 | lens 2, no breath 1 |
++| endC | 21 | 7 | thrown 4, lens 1, no breath 1, no step 1 |
++| endD | 12 | 6 | thrown 2, too fast 1, lens 1, no breath 2 |
++
++The worst: endA 0.7 s (to 1.9 s): fbosling 6: head goes 7 cm out of its way in one picture in `Idle_3`; endA 0.3 s (to 1.4 s): the lens turns off by 34 degrees a second in one picture; endC 18.9 s: fbosling 2: left hand goes 18 cm out of its way in one picture in `Idle_3`.
++
++### e2c2, Nobody There: 26 faults (26 on the phone's frame)
++
++| film | s | faults | what they are |
++|---|---|---|---|
++| intro | 53 | 0 | none |
++| endA | 19 | 10 | thrown 8, turns 1, no breath 1 |
++| endB | 17 | 2 | no breath 2 |
++| endC | 26 | 8 | thrown 1, too fast 1, lens 2, no breath 2, no step 2 |
++| endD | 16 | 6 | thrown 5, no breath 1 |
++
++The worst: endA 14.9 s: encik2 turns 47 degrees in one picture in `Idle_9`; endC 4.4 s (to 6.4 s): his eyes go 7.0 m/s; endD 1.0 s (to 15.6 s): his eyes stand dead still for 14.7 s.
++
++### e2c1, The Worst Bed: 27 faults (27 on the phone's frame)
++
++| film | s | faults | what they are |
++|---|---|---|---|
++| intro | 84 | 14 | thrown 4, too fast 1, no breath 2, no step 7 |
++| endA | 25 | 7 | thrown 2, too fast 1, no breath 2, no step 2 |
++| endB | 23 | 1 | no breath 1 |
++| endC | 18 | 5 | thrown 3, no breath 2 |
++| endD | 14 | 0 | none |
++
++The worst: endB 3.0 s (to 22.2 s): his eyes stand dead still for 19.2 s; intro 30.4 s (to 36.0 s): his eyes go 3.5 m/s; intro 52.3 s: fbosling: left hand goes 18 cm out of its way in one picture in `Idle_3`.
++
++### ch5, The Lesson: 135 faults (135 on the phone's frame, 9 of them out of sight as it is shot now)
++
++| film | s | faults | what they are |
++|---|---|---|---|
++| intro | 43 | 47 | thrown 34, turns 8, no breath 3, skin in a thing 1, in a door 1 |
++| endA | 39 | 24 | thrown 15, turns 3, lens 1, no breath 4, no step 1 |
++| endB | 36 | 9 | thrown 5, turns 1, no breath 2, no step 1 |
++| endC | 27 | 13 | thrown 5, turns 1, lens 2, no breath 3, no step 2 |
++| endD | 48 | 42 | thrown 30, turns 4, too fast 1, no breath 4, no step 2, bent knees 1 |
++
++The worst: endD 13.0 s: mother turns 130 degrees in one picture in `idle`; endD 2.0 s: tangki turns 115 degrees in one picture in `idle`; endA 17.0 s: the lens sets off or stops at 3.9 m/s in one picture.
++
++### ch4, Back Home: 29 faults (29 on the phone's frame)
++
++| film | s | faults | what they are |
++|---|---|---|---|
++| intro | 32 | 4 | no breath 2, no step 2 |
++| endA | 46 | 3 | no breath 2, no step 1 |
++| endB | 38 | 7 | lens 2, no breath 4, no step 1 |
++| endC | 43 | 9 | lens 2, no breath 5, no step 2 |
++| endD | 51 | 6 | lens 1, no breath 5 |
++
++The worst: endC 2.2 s (to 13.6 s): his eyes stand dead still for 11.4 s; endD 43.3 s (to 44.6 s): the lens turns off by 25 degrees a second in one picture; endB 1.2 s (to 2.8 s): he goes 1.3 m/s over the ground and no step in it.
++
++### ch3, The Gathering: 87 faults (87 on the phone's frame, 13 of them out of sight as it is shot now)
++
++| film | s | faults | what they are |
++|---|---|---|---|
++| intro | 48 | 5 | too fast 1, no breath 2, no step 2 |
++| endA | 20 | 13 | thrown 8, turns 1, no breath 2, no step 1, bent knees 1 |
++| endB | 22 | 36 | thrown 20, turns 1, glides 5, too fast 1, lens 4, no breath 1, no step 3, bent knees 1 |
++| endC | 30 | 27 | thrown 15, turns 3, too fast 1, lens 4, no breath 3, bent knees 1 |
++| endD | 22 | 6 | too fast 1, lens 3, no breath 2 |
++
++The worst: endB 8.9 s: tangki: body goes 84 cm out of its way in one picture in `idle3`; endC 23.3 s: granny: right hand goes 39 cm out of its way in one picture in `Stand_and_Chat`; endD 13.6 s (to 14.6 s): the lens turns off by 42 degrees a second in one picture.
++
++### ch2, The Presence: 24 faults (24 on the phone's frame)
++
++| film | s | faults | what they are |
++|---|---|---|---|
++| intro | 33 | 3 | no breath 3 |
++| endA | 7 | 5 | lens 4, no step 1 |
++| endB | 24 | 9 | thrown 2, lens 2, no breath 2, no step 1, in a door 2 |
++| endC | 12 | 6 | lens 4, no breath 1, no step 1 |
++| endD | 13 | 1 | no breath 1 |
++
++The worst: endB 0.9 s (to 19.3 s): his eyes stand dead still for 18.5 s; endA 4.0 s: the lens sets off or stops at 1.0 m/s in one picture; endB 7.9 s: mother is in door the bedroom door as it stands.
++
++### ch1, The Hell Note: 106 faults (108 on the phone's frame, 22 of them out of sight as it is shot now)
++
++| film | s | faults | what they are |
++|---|---|---|---|
++| intro | 62 | 36 | thrown 32, lens 1, bent knees 3 |
++| endA | 8 | 4 | too fast 1, lens 2, no breath 1 |
++| endB | 10 | 51 | thrown 38, turns 1, too fast 1, lens 10, no step 1 |
++| endC | 8 | 8 | too fast 2, lens 5, no step 1 |
++| endD | 9 | 7 | thrown 2, too fast 1, lens 1, no breath 2, no step 1 |
++
++The worst: endB 3.1 s (to 3.6 s): her: body goes 49 cm out of its way in one picture in `mixamo.com`; intro 27.4 s: young: body goes 26 cm out of its way in one picture in `Look_Around_Dumbfounded`; endB 8.6 s: the lens sets off or stops at 4.0 m/s in one picture.
++
+ # The motion check laid on episode 5's first four chapters: what it found, and what to mend first
+ 
+ 24 Dec 2026, L-TOOLS, on the chapters as they are live (build 199 to 204: e5c4 `afa285b47440`, e5c3 `4453d169f2c4`, e5c2 `b7959566d620`, e5c1 `0e7f8ed68daa`). Every film of the four stepped thirty times a second on a desktop's frame and on an upright phone's (tools/filmcheck, `CH=<key>`; how to run it and what each kind means:
+diff --git a/tools/filmcheck/chapter.mjs b/tools/filmcheck/chapter.mjs
+index d11594d..8ded396 100644
+--- a/tools/filmcheck/chapter.mjs
++++ b/tools/filmcheck/chapter.mjs
+@@ -2,7 +2,8 @@
+      pageFn('e5c4')   the one function a page evaluates inside the chapter's closure: (NAME, OPT) => JSON      (Python: pagefn.py)
+      lists('e5c4')    the folder of that chapter's own lists: allow.json (meant), baseline.json (known, to be mended), pass.json, last.json. The finale's stand where they always stood, in tools/filmcheck itself
+      filmFn('e5c4')   (NAME) => [film, times, clock]: one film alone, built as its table builds it, nothing measured (tools/face/lates/times.mjs)
+-     tables()         every chapter that has a table */
++     tables()         every chapter that has a table
++     byGame('e4c5')   whether its films are played by the game itself (its table says `by: 'game'`: play.js is laid in the page first, and playFn() is it) */
+ import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+ const HERE = path.dirname(fileURLToPath(import.meta.url)), MARK = '/*@@TABLE*/0';
+ export const tableFile = (CH) => path.join(HERE, 'films', CH + '.js');
+@@ -10,7 +11,10 @@ export const tables = () => fs.readdirSync(path.join(HERE, 'films')).filter(f =>
+ export const lists = (CH) => { const d = path.join(HERE, CH); return CH === 'e5c5' && !fs.existsSync(d) ? HERE : d; };
+ export function tableOf(CH) { const f = tableFile(CH); if (!fs.existsSync(f)) throw new Error(`${CH} has no table of its films for the motion check: write tools/filmcheck/films/${CH}.js (films/README.md says how; there are ${tables().join(', ')})`);
+   const s = fs.readFileSync(f, 'utf8'), i = s.indexOf('\n(K) => {'); if (i < 0) throw new Error(`tools/filmcheck/films/${CH}.js does not hold "(K) => {" at the beginning of a line`); return s.slice(i + 1).trim(); }
++export const byGame = (CH) => /\bby: 'game'/.test(tableOf(CH));
++export const playFn = (fps = 30) => { const s = fs.readFileSync(path.join(HERE, 'play.js'), 'utf8'); return '(' + s.slice(s.indexOf('\n(FPS) =>') + 1).trim() + ')(' + fps + ');'; };
+ export function pageFn(CH, plant = '') { const s = fs.readFileSync(path.join(HERE, 'page.js'), 'utf8'), fn = s.slice(s.indexOf('(NAME')); if (fn.split(MARK).length !== 2) throw new Error('page.js holds the mark of the table ' + (fn.split(MARK).length - 1) + ' times, not once'); let t = tableOf(CH);
++  const game = byGame(CH); if (game) t = `(K) => window.__play.table((${t})(K), K, { cast: typeof cast === 'object' && cast ? cast : {}, people: typeof people !== 'undefined' && Array.isArray(people) ? people : [], walls: typeof walls !== 'undefined' && Array.isArray(walls) ? walls : [], solids: typeof solids !== 'undefined' && Array.isArray(solids) ? solids : [] })`;      // (its films are descriptions of where each begins, made into films there; its people and its walls are found by the names the chapters give them, where the table does not say)
+   if (plant) { const p = fs.readFileSync(path.join(HERE, 'plant.js'), 'utf8'), w = p.slice(p.indexOf('\n(kind, C, K) =>') + 1).trim(); t = `(K) => (${w})(${JSON.stringify(plant)}, (${t})(K), K)`; }      // (plant.mjs: a fault put in on purpose)
+-  return fn.replace(MARK, () => t); }
++  const f = fn.replace(MARK, () => game ? 'TABLE_' : t); return game ? `(() => { const TABLE_ = ${t}, { THREE, scene, camera, yaw, pitch } = ctx, EYE = 1.62, F1 = window.__play, faceOf = undefined; return ${f.trim()}; })()` : f; }      // (`game`: what the measures ask of a closure, by the engine's own kit: not every older chapter takes all of it out of its `ctx`; F1.seg is the shot play.js counts. The table is made before the measures' own names are, so that a chapter's `door` is its door)
+ export function filmFn(CH) { const f = pageFn(CH), i = f.indexOf('  if (OPT.what) return'); if (i < 0) throw new Error('page.js: where its films are built has moved'); return f.slice(0, i).replace('(NAME, OPT) =>', '(NAME, OPT = {}) =>') + '  return FILMS[NAME](); }'; }
+diff --git a/tools/filmcheck/filmcheck.mjs b/tools/filmcheck/filmcheck.mjs
+index b156ad0..c152a69 100644
+--- a/tools/filmcheck/filmcheck.mjs
++++ b/tools/filmcheck/filmcheck.mjs
+@@ -5,11 +5,12 @@
+    CH=<key> reads another chapter (e5c5, the finale, unless said): its films are told by tools/filmcheck/films/<key>.js, its lists stand in tools/filmcheck/<key>/ (the finale's here).
+    FRAME=phone steps them as an upright phone frames them (every shot has a lens and often a place of its own there): the same measures, its lists baseline-phone.json, pass-phone.json and last-phone.json beside the others; allow.json is both's.
+    OUT=<file>: what was found written there, not into the chapter's last.json. PLANT=<kind>: a fault put in on purpose (plant.mjs).
++   TRY=people,camera (a chapter the game plays: episodes 1 to 4) measures it as if it asked for the finale's shared people, its shared camera, or both, in their plainest form: what is left is what its own lane has to mend; never a pass
+    CHFILE=<an assembled chapter> reads one that is not built yet over that build's files: such a run measures, it never passes a build.
+    A fault is NEW unless allow.json names it (something meant, with its reason: one moment of one film, never a kind) or baseline.json holds it (known when the check was first
+    laid on this chapter, each to be mended: the list may only shrink; --rebase writes it again and says so). No NEW fault and every film finished: pass.json is written with the
+    built chapter's own sha1, which is what the deploy reads. Exit 1 on a NEW fault, 2 where it could not run. */
+-import { chromium } from 'playwright'; import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { fileURLToPath } from 'node:url'; import { spawn } from 'node:child_process'; import { LAUNCH, PAGE } from '../../testlib.mjs'; import { openDoor } from '../lab/door.mjs'; import { feed } from './feed.mjs'; import { judge, seenIn } from './words.mjs'; import { lists, pageFn } from './chapter.mjs';
++import { chromium } from 'playwright'; import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { fileURLToPath } from 'node:url'; import { spawn } from 'node:child_process'; import { LAUNCH, PAGE } from '../../testlib.mjs'; import { openDoor } from '../lab/door.mjs'; import { feed } from './feed.mjs'; import { judge, seenIn } from './words.mjs'; import { byGame, lists, pageFn, playFn } from './chapter.mjs';
+ const HERE = path.dirname(fileURLToPath(import.meta.url)), DIST = process.env.ENC_DIST || 'dist', CH = process.env.CH || 'e5c5', REBASE = process.argv.includes('--rebase'), ONLY = process.argv.slice(2).filter(a => !a.startsWith('--')), LISTS = lists(CH), PLANT = process.env.PLANT || '', PHONE = process.env.FRAME === 'phone', SUF = PHONE ? '-phone' : '';
+ const J = (f, d) => { const g = path.join(LISTS, f); if (!fs.existsSync(g)) return d; try { return JSON.parse(fs.readFileSync(g, 'utf8')); } catch (e) { console.error(path.relative(process.cwd(), g) + ' cannot be read: ' + e.message); process.exit(2); } }, keep = (f, o) => { fs.mkdirSync(LISTS, { recursive: true }); fs.writeFileSync(path.join(LISTS, f), text(o)); };
+ /* (a known list, a fault a line: what is mended is a line gone) */
+@@ -17,7 +18,7 @@ const text = (o) => o.faults ? '{\n' + Object.entries(o).map(([k, v]) => ' ' + J
+ const asset = fs.readdirSync(path.join(DIST, 'assets')).find(f => new RegExp('^' + CH + '\\.[0-9a-f]+\\.js$').test(f)); if (!asset) { console.error('no ' + CH + ' in ' + DIST); process.exit(2); }
+ const raw = fs.readFileSync(process.env.CHFILE || path.join(DIST, 'assets', asset), 'utf8'), sha = crypto.createHash('sha1').update(raw).digest('hex');
+ let hooked; try { hooked = openDoor(raw); } catch { console.error('the built chapter has no place for the check\'s door (tools/lab/door.mjs)'); process.exit(2); }
+-let fn; try { fn = pageFn(CH, PLANT); } catch (e) { console.error(e.message); process.exit(2); }
++let fn, GAME; try { fn = pageFn(CH, PLANT); GAME = byGame(CH); } catch (e) { console.error(e.message); process.exit(2); }
+ const ALLOW = J('allow.json', []), BASED = J('baseline' + SUF + '.json', { faults: [] }), BASE = BASED.faults, OTHER = new Set(BASED.other || []), others = [], norm = (s) => String(s || '').replace(/-?\d+(\.\d+)?/g, '#');
+ const covers = (e, film, f) => e.film === film && e.kind === f.kind && e.who === f.who && norm(e.note) === norm(f.note) && f.t0 >= e.t0 - 0.6 && f.t1 <= e.t1 + 0.6 && (f.kind === 'apart' ? f.worst >= e.worst - 0.05 : f.worst <= e.worst * 1.3 + 1);
+ /* what is said of a whole run and not of one film's moment (a paint's words, a body's shade, a word of the game's own on the console): known when it stands in baseline.json's `other`, its numbers left out */
+@@ -28,9 +29,9 @@ const T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).to
+ const QUICK = !!process.env.QUICK, PAGES = Math.max(1, +process.env.PAGES || 1), BROWSERS = Math.min(PAGES, Math.max(1, +process.env.BROWSERS || (QUICK ? Math.ceil(PAGES / 3) : 1))), F = QUICK ? await feed(DIST, asset, hooked, CH) : null, STUB = QUICK ? fs.readFileSync(path.join(HERE, 'glstub.js'), 'utf8') : '';
+ /* (R223 and R227, 24 Dec 2026: "tons of ultralight versions of chromium ... superior to whatever you are using") LEAN=<Lightpanda's binary> (tools/gpu/lean.sh fetches it): a browser with no graphics at all, one to a page: the same 26 answers to the last digit, as quick on a quiet machine and a third quicker on
+    a full one; with QUICK=1 only (its graphics are glstub.js). Where it does not answer, Chrome does the work as ever */
+-const LEAN = QUICK && process.env.LEAN, bare = async (_, i) => { const port = 9500 + (process.pid % 400) * 16 + i, q = spawn(LEAN, ['serve', '--host', '127.0.0.1', '--port', String(port), '--http-max-host-open', '32', '--http-max-concurrent', '256', '--disable-metrics', '--log-level', 'error'], { env: { ...process.env, LIGHTPANDA_DISABLE_TELEMETRY: 'true' }, stdio: 'ignore' }); let gone = false; q.on('error', () => { gone = true; }); q.on('exit', () => { gone = true; }); process.on('exit', () => q.kill());
+-  for (let n = 0; ; n++) { try { return await chromium.connectOverCDP('ws://127.0.0.1:' + port); } catch (x) { if (gone || n > 100) throw x; await new Promise(o => setTimeout(o, 50)); } } };
+-let BARE1 = null; if (LEAN) try { BARE1 = await Promise.all(Array.from({ length: PAGES }, bare)); } catch (x) { console.log('the lean browser did not answer (' + String(x.message).split('\n')[0].slice(0, 100) + '): Chrome does it'); }
++const LEAN = QUICK && process.env.LEAN, bare = async (_, i) => { for (let a = 0; ; a++) try { return await bare1(i < 16 && !a ? 9500 + (process.pid % 400) * 16 + i : 17000 + (process.pid * 97 + (i + a * 1009) * 613) % 15000); } catch (x) { if (a > 3) throw x; } }, bare1 = async (port) => { const q = spawn(LEAN, ['serve', '--host', '127.0.0.1', '--port', String(port), '--http-max-host-open', '32', '--http-max-concurrent', '256', '--disable-metrics', '--log-level', 'error'], { env: { ...process.env, LIGHTPANDA_DISABLE_TELEMETRY: 'true' }, stdio: 'ignore' }); let gone = false; q.on('error', () => { gone = true; }); q.on('exit', () => { gone = true; }); process.on('exit', () => q.kill());
++  for (let n = 0; ; n++) { try { const b = await chromium.connectOverCDP('ws://127.0.0.1:' + port); b.off = async () => { await Promise.race([b.close().catch(() => {}), new Promise(o => setTimeout(o, 1500))]); q.kill(); }; return b; } catch (x) { if (gone || n > 400) { q.kill(); throw x; } await new Promise(o => setTimeout(o, 50)); } } };
++let BARE1 = null, NEXTB = 16; if (LEAN) try { BARE1 = await Promise.all(Array.from({ length: PAGES }, bare)); } catch (x) { console.log('the lean browser did not answer (' + String(x.message).split('\n')[0].slice(0, 100) + '): Chrome does it'); }
+ const BS = BARE1 || await Promise.all(Array.from({ length: BROWSERS }, () => chromium.launch(QUICK ? { executablePath: LAUNCH.executablePath, timeout: LAUNCH.timeout, args: ['--no-sandbox', '--disable-gpu', '--disable-gpu-compositing', '--disable-accelerated-2d-canvas', '--disable-software-rasterizer'] } : LAUNCH))); let errs = 0, tell = true; const told = new Set();
+ const open1 = async (_, i) => { const ctx = BARE1 ? BS[i].contexts()[0] || await BS[i].newContext() : await BS[i % BROWSERS].newContext(PHONE ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true } : { viewport: { width: 960, height: 540 }, deviceScaleFactor: 1 }), p = await ctx.newPage(), first = tell; tell = false;
+ p.on('pageerror', e => { errs++; log('PAGEERROR', e.message.slice(0, 200)); });
+@@ -42,6 +43,7 @@ if (/^(warning|error)$/.test(m.type()) && /\/assets\//.test(m.location().url) &&
+    (the lens, the bones, the skin, the solids) is all in the page's own numbers. A boot that took the memory of a whole game (2.6 GB, killed on a shared machine) and minutes of
+    software drawing takes a third of it. FULL=1 opens it as a player's */
+ /* (R222, 24 Dec 2026) QUICK=1: the graphics answered in the page itself (glstub.js): no shader compiled, no call that waits on the browser's graphics process, and the curtain's drawings of every shot and every light left out: nothing the check reads. Proved the same, film by film, frame by frame and fault by fault */
++if (GAME && process.env.TRY) await (BARE1 ? p : ctx).addInitScript('window.__TRY = ' + JSON.stringify(process.env.TRY) + ';'); if (GAME) await (BARE1 ? p : ctx).addInitScript(playFn());
+ if (BARE1) await p.addInitScript("if (typeof window.createImageBitmap !== 'function') window.createImageBitmap = async () => ({ width: 2, height: 2, close() {} });");
+ /* (it lays nothing out and has one window, 1920 by 1080, a desktop's shape: a phone's page is told to it in the words the game asks: how wide and high, a finger and no mouse. 25 Dec 2026, H-FARM: until then a phone's check in it would have been a desktop's under a phone's name) */
+ if (BARE1 && PHONE) await p.addInitScript(() => { const G = (o, k, v) => Object.defineProperty(o, k, { configurable: true, get: () => v }), Q = (q) => { let ok = true; for (const c of String(q).split(',')[0].match(/\([^)]*\)/g) || []) { const m = /\(\s*([\w-]+)\s*(?::\s*([^)]+?)\s*)?\)/.exec(c); if (!m) continue; const n = parseFloat(m[2]); ok = ok && ({ 'pointer': m[2] === 'coarse', 'any-pointer': m[2] === 'coarse', 'hover': m[2] === 'none', 'any-hover': m[2] === 'none', 'max-width': 390 <= n, 'min-width': 390 >= n, 'max-height': 844 <= n, 'min-height': 844 >= n, 'orientation': m[2] === 'portrait' }[m[1]] ?? false); } return ok; };
+@@ -54,10 +56,13 @@ if (BARE1 && PHONE) await p.addInitScript(() => { const G = (o, k, v) => Object.
+ });
+ if (!QUICK) await p.route(new RegExp('/assets/' + CH + '\\.[0-9a-f]+\\.js$'), (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: hooked }));
+ await p.goto((QUICK ? F.url : PAGE) + '?ch=' + CH + (QUICK ? '&opt=lightWarm:0,preroll:0' : ''), { waitUntil: QUICK ? 'commit' : 'load', timeout: 120000 }); await p.waitForFunction(() => !!window.__enc && !!document.getElementById('startBtn'), null, { timeout: 120000, polling: QUICK ? 60 : 'raf' });
++if (GAME) { await p.waitForFunction(() => typeof window.__labEval === 'function', null, { timeout: 120000, polling: 60 }); await p.evaluate(() => window.__play.open()); } else {
+ await p.evaluate(() => { const E = window.__enc; if (E.setMuted) E.setMuted(true); document.getElementById('startBtn').click(); });
+ await p.waitForFunction(() => window.__enc.getState() === 'cine' && typeof window.__labEval === 'function', null, { timeout: 600000, polling: QUICK ? 60 : 300 });
+-await p.evaluate(() => { const E = window.__enc; if (E.cineSeek) E.cineSeek(12.5); });       // (a seek holds the film where it is: nothing of the engine's poses the people while they are measured)
+-await new Promise(r => setTimeout(r, QUICK ? 300 : 1500)); if (first) { const w = JSON.parse(await call('', p, '{ what: true }')); if (w.length) log(CH + "'s table says nothing of: " + w.join(', ') + ' (not read)'); } if (first) log('the chapter is open: ' + asset + ' ' + sha.slice(0, 12) + (PAGES > 1 ? ' (' + PAGES + ' pages' + (BARE1 ? ', Lightpanda' : BROWSERS > 1 ? ', ' + BROWSERS + ' browsers' : '') + ')' : '')); return p; };
++await p.evaluate(() => { const E = window.__enc; if (E.cineSeek) E.cineSeek(12.5); }); }      // (a seek holds the film where it is: nothing of the engine's poses the people while they are measured)
++/* (25 Dec 2026) EVERYBODY HAS LANDED before the first film is read: on a full machine Darren's body came after the tug of war's first films had begun, three of its eight were read without him, and nobody was told (where the game plays the film, play.js waits: no timer of the page runs there but by its own clock) */
++if (!GAME) await p.waitForFunction(() => { const w = window, n = (w.__enc.loads && w.__enc.loads().pending) || 0; w.__fcLanded = n ? 0 : (w.__fcLanded || 0) + 1; return w.__fcLanded > 3; }, null, { timeout: 240000, polling: 80 });
++await new Promise(r => setTimeout(r, QUICK ? GAME ? 0 : 300 : 1500)); if (first) { const w = JSON.parse(await call('', p, '{ what: true }')); if (w.length) log(CH + "'s table says nothing of: " + w.join(', ') + ' (not read)'); } if (first) log('the chapter is open: ' + asset + ' ' + sha.slice(0, 12) + (PAGES > 1 ? ' (' + PAGES + ' pages' + (BARE1 ? ', Lightpanda' : BROWSERS > 1 ? ', ' + BROWSERS + ' browsers' : '') + ')' : '')); return p; };
+ const P = [];      // (the pages, in the order they opened: nobody waits for the last of them, each takes the longest film left the moment it stands)
+ /* LENS=<file>: every film's lens track written there as { film: [[t, x, y, z], ...] } (every sixth step and each cut): such a run only measures, it passes nothing */
+ const LENS = process.env.LENS || '', lensOut = {};
+@@ -65,17 +70,19 @@ const LENS = process.env.LENS || '', lensOut = {};
+ const EYES = process.env.EYES || '', eyesOut = {};
+ /* STANCE=1: how everybody who stands, stands: each person and take of the whole chapter, its head's height (of their own standing height) and its knees, printed after the films: what a chapter's agents mend first */
+ const STANCE = !!process.env.STANCE, stances = {};
+-const call = (name, p = P[0], opt = LENS ? '{ lens: 6 }' : EYES ? '{ eyes: true }' : STANCE ? '{ stance: true }' : '{}') => p.evaluate(({ fn, name, opt }) => window.__labEval('(' + fn + ')(' + JSON.stringify(name) + ', ' + opt + ')'), { fn, name, opt });
++const call = (name, p = P[0], opt = LENS ? '{ lens: 6 }' : EYES ? '{ eyes: true }' : STANCE ? '{ stance: true }' : '{}') => p.evaluate(async ({ fn, name, opt, game }) => { const ask = (n, o) => window.__labEval('(' + fn + ')(' + JSON.stringify(n) + ', ' + o + ')'); if (game && name) { const how = await ask('', '{ from: ' + JSON.stringify(name) + ' }'); if (how == null || how === 'null') throw new Error('its table has no such film'); await window.__play.begin(name, JSON.parse(how)); } return ask(name, opt); }, { fn, name, opt, game: GAME });
+ let films = [], LONGP = null; const out = { chapter: CH, ...(PHONE ? { frame: 'phone' } : {}), asset, sha1: sha, at: new Date().toISOString(), films: {} }; let fresh = 0, known = 0, meant = 0, dnf = 0; const now = [];
+ const LONG = ['endAp', 'endAx', 'endA', 'endBx', 'endB', 'endBp', 'endD', 'endDx', 'endDp', 'endC', 'endCx', 'endCp', 'open', 'close', 'bridge'], LAST = J('last' + SUF + '.json', { films: {} }).films || {}, took = (f) => (LAST[f] && LAST[f].frames) || 0, done = {}, inOrder = () => PAGES > 1 ? [...films].sort((x, y) => (took(y) - took(x)) || (LONG.indexOf(x) + 99) % 99 - (LONG.indexOf(y) + 99) % 99) : [...films], list = (p) => LONGP || (LONGP = (async () => { films = ONLY.length ? ONLY : JSON.parse(await call('', p)); order = inOrder(); })()); let order = [];
+-const LIMIT = PLANT ? 400 : 120, one = async (f, p) => {      // (a fault put in on purpose can make every picture a slow one)
+-  let d; try { d = JSON.parse(await Promise.race([call(f, p), new Promise((_, rej) => setTimeout(() => rej(new Error('did not finish in ' + LIMIT + ' s')), LIMIT * 1000))])); } catch (e) { dnf++; log(f.padEnd(9), 'DID NOT FINISH:', String(e.message).slice(0, 160)); done[f] = { error: String(e.message).slice(0, 300) }; return; }
++const twice = new Set(), LIMIT = GAME ? 900 : PLANT ? 400 : 120, one = async (f, p) => {      // (a fault put in on purpose can make every picture a slow one)
++  let d; try { d = JSON.parse(await Promise.race([call(f, p), new Promise((_, rej) => setTimeout(() => rej(new Error('did not finish in ' + LIMIT + ' s')), LIMIT * 1000))])); } catch (e) { if (GAME && !twice.has(f) && /closed|destroyed|disconnect|ECONN|crash/i.test(e.message)) { twice.add(f); order.push(f); log(f.padEnd(9), 'its browser died: played again in another'); return; } dnf++; log(f.padEnd(9), 'DID NOT FINISH:', String(e.message).slice(0, 160)); done[f] = { error: String(e.message).slice(0, 300) }; return; }
+   const rows = d.faults.map(q => { const a = ALLOW.find(e => covers(e, f, q)), k = !a && BASE.find(e => covers(e, f, q)); if (a) meant++; else if (k) known++; else fresh++; now.push(Object.assign({ film: f }, q)); return Object.assign({ state: a ? 'meant' : k ? 'known' : 'NEW' }, q); });
+   if (LENS && d.lens) lensOut[f] = d.lens; if (EYES && d.eyes) eyesOut[f] = d.eyes; for (const [k, n, bad, h, h0, kn, k1, on] of d.stance || []) { const s = stances[k] || (stances[k] = { n: 0, bad: 0, h: [], h0: 9, k: [], k1: 0, o: [], films: [] }); s.o.push([on, n]); s.n += n; s.bad += bad; s.h.push([h, n]); s.h0 = Math.min(s.h0, h0); s.k.push([kn, n]); s.k1 = Math.max(s.k1, k1); if (bad) s.films.push(f + ' ' + bad.toFixed(1)); }
+-  done[f] = { secs: d.secs, frames: d.frames, faults: rows, ...(PLANT ? { planted: !!d.planted } : {}) }; log(f.padEnd(9), (d.secs + ' s').padStart(8), String(d.frames).padStart(5) + ' frames', rows.filter(r => r.state === 'NEW').length + ' new,', rows.filter(r => r.state === 'known').length + ' known,', rows.filter(r => r.state === 'meant').length + ' meant');
++  done[f] = { secs: d.secs, frames: d.frames, ...(d.cuts ? { cuts: d.cuts } : {}), ...(d.waits ? { waits: d.waits } : {}), ...(d.absent && d.absent.length ? { absent: d.absent } : {}), ...(d.read ? { read: d.read } : {}), faults: rows, ...(PLANT ? { planted: d.planted || false } : {}) }; log(f.padEnd(9), (d.secs + ' s').padStart(8), String(d.frames).padStart(5) + ' frames', rows.filter(r => r.state === 'NEW').length + ' new,', rows.filter(r => r.state === 'known').length + ' known,', rows.filter(r => r.state === 'meant').length + ' meant' + (d.absent && d.absent.length ? ' (never landed, so not read: ' + d.absent.join(', ') + ')' : ''));
+   for (const r of rows) if (r.state !== 'meant') console.log('        ' + (PAGES > 1 ? (f.length < 9 ? f.padEnd(9) : f + ' ') : '') + r.state.padEnd(6) + r.kind.padEnd(6) + r.who.padEnd(17) + (r.t0.toFixed(2) + ' to ' + r.t1.toFixed(2)).padEnd(18) + ('x' + r.n).padEnd(6) + 'worst ' + String(r.worst).padEnd(9) + r.note.slice(0, 80));
+ };
+-await Promise.all(Array.from({ length: PAGES }, async (_, i) => { const p = await open1(_, i); P.push(p); await list(p); while (order.length) await one(order.shift(), p); })); for (const f of films) out.films[f] = done[f];
++/* (a film the game plays has a page of its own: what one left behind is not the next one's) */
++if (GAME) process.setMaxListeners(0); const page1 = async (i, anew) => { for (let a = 0; ; a++) try { if (BARE1 && (anew || a)) { await BS[i].off(); BS[i] = await bare(0, NEXTB++); } return await open1(0, i); } catch (x) { if (!GAME || a > 2) throw x; log('a browser died as it opened: another'); } };
++await Promise.all(Array.from({ length: PAGES }, async (_, i) => { let p = await page1(i); P.push(p); await list(p); while (order.length) { await one(order.shift(), p); if (GAME && order.length) { const c = p.context(), k = P.indexOf(p); if (!BARE1) await Promise.race([c.close().catch(() => {}), new Promise(o => setTimeout(o, 5000))]); p = await page1(i, true); P[k] = p; } } })); for (const f of films) out.films[f] = done[f];
+ /* (24 Dec 2026, HUNT-GONE's find: Zavier's white shoes were drawn black from build 179 to 181) EVERY PIECE OF EVERY BODY HAS A SHADE OF ITS OWN: a piece whose paint reads one and has none, or has one number for the whole of it (a body made again and its shade not: masters/v34.0/light/make.sh), is drawn as if shut from the light */
+ const BARE = `JSON.stringify((() => { const R = []; let n = 0; if (typeof people === 'undefined') return { n, R }; for (const Q of people) { if (!Q.group || !Q.plU) continue; Q.group.traverse(o => { if (!o.isMesh || !o.material || !o.geometry || !o.geometry.attributes.position) return; if (![].concat(o.material).some(m => m.userData && m.userData.flHook)) return; n++;
+   const s = o.geometry.attributes.aSky, w = Q.key + ' ' + (o.name || '?') + ' (' + o.geometry.attributes.position.count + ' points)'; if (!s) { R.push(w + ': none'); return; } let one = s.count > 500; for (let i = 0; i < s.count && one; i += 7) if (s.getW(i) !== s.getW(0)) one = false; if (one && !/mouth/i.test(o.name || '') && ![].concat(o.material).some(m => /filmMouth/.test(m.customProgramCacheKey ? m.customProgramCacheKey() : ''))) R.push(w + ': one number for all of it'); }); } return { n, R }; })())`;      // (a mouth's inside is left out of the shade on purpose, packsky.mjs: it is traced shut, and opens)
+@@ -88,7 +95,7 @@ if (REBASE && !ONLY.length) { const all = now.filter(q => !ALLOW.some(e => cover
+ out.new = fresh; out.known = known; out.meant = meant; out.dnf = dnf; out.errors = errs; if (process.env.OUT) fs.writeFileSync(process.env.OUT, JSON.stringify(out, null, 1) + '\n'); else if (!LENS && !PLANT) keep('last' + SUF + '.json', out);
+ if (EYES) { fs.writeFileSync(EYES, JSON.stringify(eyesOut) + '\n'); log('the eyes of ' + Object.keys(eyesOut).length + ' films written to ' + EYES); }
+ if (LENS) { fs.writeFileSync(LENS, JSON.stringify(lensOut) + '\n'); log('the lens tracks of ' + Object.keys(lensOut).length + ' films written to ' + LENS); }
+-const ok = !fresh && !dnf && !errs && !ONLY.length && !LENS && !EYES && !PLANT && !process.env.CHFILE;
++const ok = !fresh && !dnf && !errs && !ONLY.length && !LENS && !EYES && !PLANT && !process.env.CHFILE && !process.env.TRY;
+ if (ok) keep('pass' + SUF + '.json', { chapter: CH, asset, sha1: sha, build: crypto.createHash('sha1').update(fs.readdirSync(path.join(DIST, 'assets')).sort().join('\n')).digest('hex'), at: out.at, films: films.length, known, meant });
+ log(ok ? 'PASSED: ' + films.length + ' films, no new fault (' + known + ' known, ' + meant + ' meant); pass' + SUF + '.json written for ' + sha.slice(0, 12) : 'NOT PASSED: ' + fresh + ' new, ' + dnf + ' did not finish, ' + errs + ' page errors' + (process.env.CHFILE ? ' (a chapter not built yet never passes a build)' : ONLY.length ? ' (a run of some films never passes a build)' : ''));
+ process.exit(fresh || dnf || errs ? 1 : 0);
+diff --git a/tools/filmcheck/films/README.md b/tools/filmcheck/films/README.md
+index e2b5d88..6fc3457 100644
+--- a/tools/filmcheck/films/README.md
++++ b/tools/filmcheck/films/README.md
+@@ -6,7 +6,7 @@ its clocks and its builders are all in reach). A chapter without a table is refu
+     CH=e5c4 QUICK=1 PAGES=8 ENC_DIST=<a build> node tools/filmcheck/filmcheck.mjs [film ...] [--rebase]        its lists: tools/filmcheck/e5c4/ (the finale's stand in tools/filmcheck itself)
+     FRAME=phone CH=e5c4 ...                                                                                     the same films as an upright phone frames them: baseline-phone.json, pass-phone.json
+     STANCE=1 CH=e5c4 ...                                                                                        and how everybody who stands, stands (kind `stoop`)
+-    AT=8 QUICK=1 ENC_DIST=<a build> node tools/filmcheck/plant.mjs e5c4                                         twelve faults put into its films on purpose: each must be found ("nobody there to try it on": the opening has nobody it could be done to)
++    AT=8 QUICK=1 ENC_DIST=<a build> node tools/filmcheck/plant.mjs e5c4                                         fifteen faults put into its films on purpose: each must be found ("nobody there to try it on": the opening has nobody it could be done to; FILM=devotee tries another film)
+ 
+ | word | what it says | when absent |
+ |---|---|---|
+@@ -34,6 +34,33 @@ its clocks and its builders are all in reach). A chapter without a table is refu
+ | `moves` | more names of takes in which somebody rightly bends their knees (a pattern), beside the walks, falls, kneels, seats and dances the check knows by name: kind `stoop` | none |
+ | `snap` | other limits for a thrown head, hips, hand or foot (mm in a picture) | 16, 14, 46, 75 |
+ | `seen` | every finding of a person says on how many of its pictures they stood in the frame, and by which take | not said |
++| `rides` | `(who, person, film) => a car or null`: one person carried by a car while others stand in the street, and `eyes` for his own: measured in the car's own frame. `K.riders(() => car)`: whoever sits in its group, and a lens inside its body | nobody |
++
++## The chapters of episodes 1 to 4: `by: 'game'`
++
++Their films are written in the engine's own words (`camTo`, `yawTo`, `step`), and only the engine's own player plays them. So the game plays them here too, nothing of a chapter changed: `play.js` takes the page's clock, its frames, its timers and its chances, moves them a thirtieth of a second at a time, and reads everybody IN THE VERY MOMENT A PICTURE WOULD BE DRAWN, with whatever the engine
++lays on the lens and on the bodies for that picture alone (an operator's hand, `ctx.lib.people`). Nothing is read under the full black. A film waits on his hand: START, then a finger held, tapping or going round. Every film has a page of its own. Twenty chapters, 126 films, take under three minutes in the lean browser (`LEAN=<lightpanda>`), five pages a chapter, three chapters side by side.
++
++    films: { intro: {}, trance: { from: 'bless' }, red: { from: 'open1', hand: 'tap' }, endA: { from: 'kept' } }        from: the phase, as a save writes it (episode 1 has none); hand: 'hold' (left out), 'tap', 'round'
++
++What such a table says nothing of is taken as these chapters have it, so most of them are ten lines:
++
++| word | what it says | when absent |
++|---|---|---|
++| `people` | as above | the chapter's `cast` and `people`, and EVERY BODY NOBODY NAMED: each skeleton in the scene, under the name of the file it came from (`botak`, `botak 2`; the game's ghost is `her`) |
++| `names` | `{ 'botak 2': 'the sweeper' }` | the file's |
++| `solids` | as above; `window.__play.real(list)` leaves out what only keeps the player away (nothing drawn in it), `window.__play.boxes(boxes, grown)` makes walls of a chapter's boxes | what is drawn in `walls` and `solids` |
++| `solidOn(s)` | whether that wall stands just now (a gate, a lift's doors) | always |
++| `near` | metres: how near the lens somebody must be to be read against walls, doors and one another | 15 |
++| `own(film)` | when the lens is HIS OWN EYES: true, null, or `[[from, to]]` in the film's seconds. Then it is a body: `still` (two seconds and more without a breath), `slide` (over the ground and no step in it), `pace` (faster than `ownPace`, 1.9 m/s) | true: every shot |
++| `spirit` | a pattern: who walks through walls, stands in others and floats by right (kinds glide, pace, wall, apart, stoop) | `her` |
++| `floor`, `seen`, `crowd`, `seated`, `pace`, `moves` | as above | where each stands; yes; 0.4 m; by posture; 1.7 m/s; kneeling, giving, lying and crawling |
++
++ONE MOMENT, PICTURE BY PICTURE, before anything is mended and again after it: `ENC_DIST=<a build> [LEAN=<lightpanda>] node tools/filmcheck/see.mjs e3c3 trance 33.2 33.4 owner` (the take on him, where his hips are, which way he faces, how fast he goes, the shot and the lens).
++WHAT THE FINALE'S SHARED LIBRARIES WOULD DO TO A CHAPTER, before a line of it is written: `TRY=people`, `TRY=camera` or `TRY=people,camera` before the check: everybody given to `ctx.lib.people`, a hand, a breath, steps and soft beginnings under every film. What is left is what the chapter's own lane has to mend. Never a pass.
++
++WHOM IT READ is written with every film (`read` in OUT: each name and on how many pictures it was in sight), and who never landed is said in its line: a film with no fault and nobody read is no clean film. Somebody is where their hips are over the ground, whatever takes them there.
++The chapter's own names win over the check's in a table (`door` is its door), and a name it does not have stops the run.
+ 
+ THE KNOWN LIST. `--rebase` writes what is found into `baseline.json`: known, each to be mended, never a thing to live with. It may only shrink. What is meant goes to `allow.json`, one moment at a time, with the words of the plan or of Chad that make it so.
+ 
+diff --git b/tools/filmcheck/films/ch1.js b/tools/filmcheck/films/ch1.js
+new file mode 100644
+index 0000000..3372dba
+--- /dev/null
++++ b/tools/filmcheck/films/ch1.js
+@@ -0,0 +1,9 @@
++/* tools/filmcheck/films/ch1.js · EPISODE 1 CHAPTER 1, ITS TABLE FOR THE MOTION CHECK (25 Dec 2026, v35.0: before its own upgrade; what each word means, and what is taken for granted where a word is left out: films/README.md) */
++(K) => {
++  const from = (p) => ({ from: p });
++  return {
++    by: 'game',
++    films: { intro: {}, endA: {}, endB: {}, endC: {}, endD: {} },
++    own: (n) => n === 'intro' ? null : true      // (the prologue is the one film of episode 1 that shows him from outside)
++  };
++}
+diff --git b/tools/filmcheck/films/ch2.js b/tools/filmcheck/films/ch2.js
+new file mode 100644
+index 0000000..9750650
+--- /dev/null
++++ b/tools/filmcheck/films/ch2.js
+@@ -0,0 +1,9 @@
++/* tools/filmcheck/films/ch2.js · EPISODE 1 CHAPTER 2, ITS TABLE FOR THE MOTION CHECK (25 Dec 2026, v35.0: before its own upgrade; what each word means, and what is taken for granted where a word is left out: films/README.md) */
++(K) => {
++  const from = (p) => ({ from: p });
++  return {
++    by: 'game',
++    films: { intro: {}, endA: {}, endB: {}, endC: {}, endD: {} },
++    doors: () => [['the bedroom door', K.door(door)]]
++  };
++}
+diff --git b/tools/filmcheck/films/ch3.js b/tools/filmcheck/films/ch3.js
+new file mode 100644
+index 0000000..8465741
+--- /dev/null
++++ b/tools/filmcheck/films/ch3.js
+@@ -0,0 +1,9 @@
++/* tools/filmcheck/films/ch3.js · EPISODE 1 CHAPTER 3, ITS TABLE FOR THE MOTION CHECK (25 Dec 2026, v35.0: before its own upgrade; what each word means, and what is taken for granted where a word is left out: films/README.md) */
++(K) => {
++  const from = (p) => ({ from: p });
++  return {
++    by: 'game',
++    films: { intro: {}, endA: {}, endB: {}, endC: {}, endD: {} },
++    moves: /idle3/i      // (the tang-ki's own stance in his trance, low on both knees)
++  };
++}
+diff --git b/tools/filmcheck/films/ch4.js b/tools/filmcheck/films/ch4.js
+new file mode 100644
+index 0000000..5faf30e
+--- /dev/null
++++ b/tools/filmcheck/films/ch4.js
+@@ -0,0 +1,9 @@
++/* tools/filmcheck/films/ch4.js · EPISODE 1 CHAPTER 4, ITS TABLE FOR THE MOTION CHECK (25 Dec 2026, v35.0: before its own upgrade; what each word means, and what is taken for granted where a word is left out: films/README.md) */
++(K) => {
++  const from = (p) => ({ from: p });
++  return {
++    by: 'game',
++    films: { intro: {}, endA: {}, endB: {}, endC: {}, endD: {} },
++    doors: () => [['his bedroom door', K.door(bedDoor)], ['the front door', K.door(doorMain)]]
++  };
++}
+diff --git b/tools/filmcheck/films/ch5.js b/tools/filmcheck/films/ch5.js
+new file mode 100644
+index 0000000..95e2a2c
+--- /dev/null
++++ b/tools/filmcheck/films/ch5.js
+@@ -0,0 +1,9 @@
++/* tools/filmcheck/films/ch5.js · EPISODE 1 CHAPTER 5, ITS TABLE FOR THE MOTION CHECK (25 Dec 2026, v35.0: before its own upgrade; what each word means, and what is taken for granted where a word is left out: films/README.md) */
++(K) => {
++  const from = (p) => ({ from: p });
++  return {
++    by: 'game',
++    films: { intro: {}, endA: {}, endB: {}, endC: {}, endD: {} },
++    doors: () => [['his bedroom door', K.door(bedDoor)], ['the front door', K.door(doorMain)]]
++  };
++}
+diff --git b/tools/filmcheck/films/e2c1.js b/tools/filmcheck/films/e2c1.js
+new file mode 100644
+index 0000000..49e0d6e
+--- /dev/null
++++ b/tools/filmcheck/films/e2c1.js
+@@ -0,0 +1,9 @@
++/* tools/filmcheck/films/e2c1.js · EPISODE 2 CHAPTER 1, ITS TABLE FOR THE MOTION CHECK (25 Dec 2026, v35.0: before its own upgrade; what each word means, and what is taken for granted where a word is left out: films/README.md) */
++(K) => {
++  const from = (p) => ({ from: p });
++  return {
++    by: 'game',
++    films: { intro: {}, endA: from('decide'), endB: from('decide'), endC: from('decide'), endD: from('decide') },
++    doors: () => [['the bunk\'s door', K.door(doorPivot)]]
++  };
++}
+diff --git b/tools/filmcheck/films/e2c2.js b/tools/filmcheck/films/e2c2.js
+new file mode 100644
+index 0000000..078f548
+--- /dev/null
++++ b/tools/filmcheck/films/e2c2.js
+@@ -0,0 +1,9 @@
++/* tools/filmcheck/films/e2c2.js · EPISODE 2 CHAPTER 2, ITS TABLE FOR THE MOTION CHECK (25 Dec 2026, v35.0: before its own upgrade; what each word means, and what is taken for granted where a word is left out: films/README.md) */
++(K) => {
++  const from = (p) => ({ from: p });
++  return {
++    by: 'game',
++    films: { intro: {}, endA: from('encik'), endB: from('encik'), endC: from('encik'), endD: from('encik') },
++    doors: () => [['the bunk\'s door', K.door(doorPivot)]]
++  };
++}
+diff --git b/tools/filmcheck/films/e2c3.js b/tools/filmcheck/films/e2c3.js
+new file mode 100644
+index 0000000..ef15a6e
+--- /dev/null
++++ b/tools/filmcheck/films/e2c3.js
+@@ -0,0 +1,9 @@
++/* tools/filmcheck/films/e2c3.js · EPISODE 2 CHAPTER 3, ITS TABLE FOR THE MOTION CHECK (25 Dec 2026, v35.0: before its own upgrade; what each word means, and what is taken for granted where a word is left out: films/README.md) */
++(K) => {
++  const from = (p) => ({ from: p });
++  return {
++    by: 'game',
++    films: { intro: {}, endA: from('decide'), endB: from('decide'), endC: from('decide'), endD: from('decide') },
++    rides: K.riders(() => truck)      // (the tonner to the exercise)
++  };
++}
+diff --git b/tools/filmcheck/films/e2c4.js b/tools/filmcheck/films/e2c4.js
+new file mode 100644
+index 0000000..d2ea8e3
+--- /dev/null
++++ b/tools/filmcheck/films/e2c4.js
+@@ -0,0 +1,8 @@
++/* tools/filmcheck/films/e2c4.js · EPISODE 2 CHAPTER 4, ITS TABLE FOR THE MOTION CHECK (25 Dec 2026, v35.0: before its own upgrade; what each word means, and what is taken for granted where a word is left out: films/README.md) */
++(K) => {
++  const from = (p) => ({ from: p });
++  return {
++    by: 'game',
++    films: { intro: {}, endA: from('decide'), endB: from('decide'), endC: from('decide'), endD: from('decide') }
++  };
++}
+diff --git b/tools/filmcheck/films/e2c5.js b/tools/filmcheck/films/e2c5.js
+new file mode 100644
+index 0000000..42b50ec
+--- /dev/null
++++ b/tools/filmcheck/films/e2c5.js
+@@ -0,0 +1,8 @@
++/* tools/filmcheck/films/e2c5.js · EPISODE 2 CHAPTER 5, ITS TABLE FOR THE MOTION CHECK (25 Dec 2026, v35.0: before its own upgrade; what each word means, and what is taken for granted where a word is left out: films/README.md) */
++(K) => {
++  const from = (p) => ({ from: p });
++  return {
++    by: 'game',
++    films: { intro: {}, endA: from('decide'), endB: from('decide'), endC: from('decide'), endD: from('decide') }
++  };
++}
+diff --git b/tools/filmcheck/films/e3c1.js b/tools/filmcheck/films/e3c1.js
+new file mode 100644
+index 0000000..24a6ada
+--- /dev/null
++++ b/tools/filmcheck/films/e3c1.js
+@@ -0,0 +1,8 @@
++/* tools/filmcheck/films/e3c1.js · EPISODE 3 CHAPTER 1, ITS TABLE FOR THE MOTION CHECK (25 Dec 2026, v35.0: before its own upgrade; what each word means, and what is taken for granted where a word is left out: films/README.md) */
++(K) => {
++  const from = (p) => ({ from: p });
++  return {
++    by: 'game',
++    films: { intro: {}, endA: from('decide'), endB: from('decide'), endC: from('decide'), endD: from('decide') }
++  };
++}
+diff --git b/tools/filmcheck/films/e3c2.js b/tools/filmcheck/films/e3c2.js
+new file mode 100644
+index 0000000..afda047
+--- /dev/null
++++ b/tools/filmcheck/films/e3c2.js
+@@ -0,0 +1,8 @@
++/* tools/filmcheck/films/e3c2.js · EPISODE 3 CHAPTER 2, ITS TABLE FOR THE MOTION CHECK (25 Dec 2026, v35.0: before its own upgrade; what each word means, and what is taken for granted where a word is left out: films/README.md) */
++(K) => {
++  const from = (p) => ({ from: p });
++  return {
++    by: 'game',
++    films: { intro: {}, endA: from('decide'), endB: from('decide'), endC: from('decide'), endD: from('decide') }
++  };
++}
+diff --git b/tools/filmcheck/films/e3c3.js b/tools/filmcheck/films/e3c3.js
+new file mode 100644
+index 0000000..ce55163
+--- /dev/null
++++ b/tools/filmcheck/films/e3c3.js
+@@ -0,0 +1,8 @@
++/* tools/filmcheck/films/e3c3.js · EPISODE 3 CHAPTER 3, ITS TABLE FOR THE MOTION CHECK (25 Dec 2026, v35.0: before its own upgrade; what each word means, and what is taken for granted where a word is left out: films/README.md) */
++(K) => {
++  const from = (p) => ({ from: p });
++  return {
++    by: 'game',
++    films: { intro: {}, trance: from('trance'), roar: from('called'), endA: from('decide'), endB: from('decide'), endC: from('decide'), endD: from('decide') }
++  };
++}
+diff --git b/tools/filmcheck/films/e3c4.js b/tools/filmcheck/films/e3c4.js
+new file mode 100644
+index 0000000..a4ac4e2
+--- /dev/null
++++ b/tools/filmcheck/films/e3c4.js
+@@ -0,0 +1,9 @@
++/* tools/filmcheck/films/e3c4.js · EPISODE 3 CHAPTER 4, ITS TABLE FOR THE MOTION CHECK (25 Dec 2026, v35.0: before its own upgrade; what each word means, and what is taken for granted where a word is left out: films/README.md) */
++(K) => {
++  const from = (p) => ({ from: p });
++  return {
++    by: 'game',
++    films: { intro: {}, merit: from('yinDone'), runout: from('hanHold:done'), endA: from('decide'), endB: from('decide'), endC: from('decide'), endD: from('decide') },
++    doors: () => H.doorLeaves.map(l => [l.s < 0 ? "the shop door's left leaf" : "the shop door's right leaf", K.door(l.hinge)])
++  };
++}
+diff --git b/tools/filmcheck/films/e3c5.js b/tools/filmcheck/films/e3c5.js
+new file mode 100644
+index 0000000..39fb295
+--- /dev/null
++++ b/tools/filmcheck/films/e3c5.js
+@@ -0,0 +1,9 @@
++/* tools/filmcheck/films/e3c5.js · EPISODE 3 CHAPTER 5, ITS TABLE FOR THE MOTION CHECK (25 Dec 2026, v35.0: before its own upgrade; what each word means, and what is taken for granted where a word is left out: films/README.md) */
++(K) => {
++  const from = (p) => ({ from: p });
++  return {
++    by: 'game',
++    films: { intro: {}, made: from('counter'), card: from('counter:yin,m.red,m.shy,m.little,give'), home: from('counter:yin,m.red,m.shy,m.little,give,card,vow'), red: { from: 'open1', hand: 'tap' }, shy: from('open2'), little: from('open3'), endA: from('decide'), endB: from('decide'), endC: from('decide'), endD: from('decide') },
++    doors: () => SH.doorLeaves.map(l => [l.s < 0 ? "the shop door's left leaf" : "the shop door's right leaf", K.door(l.hinge)])
++  };
++}
+diff --git b/tools/filmcheck/films/e4c1.js b/tools/filmcheck/films/e4c1.js
+new file mode 100644
+index 0000000..977bfd4
+--- /dev/null
++++ b/tools/filmcheck/films/e4c1.js
+@@ -0,0 +1,10 @@
++/* tools/filmcheck/films/e4c1.js · EPISODE 4 CHAPTER 1, ITS TABLE FOR THE MOTION CHECK (25 Dec 2026, v35.0: before its own upgrade; what each word means, and what is taken for granted where a word is left out: films/README.md) */
++(K) => {
++  const from = (p) => ({ from: p });
++  return {
++    by: 'game',
++    films: { intro: {}, storm: from('storm'), endA: from('decide'), endB: from('decide'), endC: from('decide'), endD: from('decide') },
++    /* (Pong at the wheel of his pickup, and he beside him: measured in the car, whatever the car does) */
++    rides: K.riders(() => yard.pickup)
++  };
++}
+diff --git b/tools/filmcheck/films/e4c2.js b/tools/filmcheck/films/e4c2.js
+new file mode 100644
+index 0000000..a4bccba
+--- /dev/null
++++ b/tools/filmcheck/films/e4c2.js
+@@ -0,0 +1,8 @@
++/* tools/filmcheck/films/e4c2.js · EPISODE 4 CHAPTER 2, ITS TABLE FOR THE MOTION CHECK (25 Dec 2026, v35.0: before its own upgrade; what each word means, and what is taken for granted where a word is left out: films/README.md) */
++(K) => {
++  const from = (p) => ({ from: p });
++  return {
++    by: 'game',
++    films: { intro: {}, call: from('night'), visit: from('visit'), exam: from('clearing:k,b,tA'), clear: from('clearing:k,b,tA,x'), endA: from('decide'), endB: from('decide'), endC: from('decide'), endD: from('decide') }
++  };
++}
+diff --git b/tools/filmcheck/films/e4c3.js b/tools/filmcheck/films/e4c3.js
+new file mode 100644
+index 0000000..93c69bc
+--- /dev/null
++++ b/tools/filmcheck/films/e4c3.js
+@@ -0,0 +1,9 @@
++/* tools/filmcheck/films/e4c3.js · EPISODE 4 CHAPTER 3, ITS TABLE FOR THE MOTION CHECK (25 Dec 2026, v35.0: before its own upgrade; what each word means, and what is taken for granted where a word is left out: films/README.md)
++   THE CROWD ON THE TURF IS NOT READ HERE: forty people drawn again from a few bodies nobody sees (its c_crowd.js), whose bones are not where they stand */
++(K) => {
++  const from = (p) => ({ from: p });
++  return {
++    by: 'game',
++    films: { intro: {}, festival: from('place'), between: from('check'), tell: from('knelt'), answers: from('knelt'), endA: from('decide'), endB: from('decide'), endC: from('decide'), endD: from('decide') }
++  };
++}
+diff --git b/tools/filmcheck/films/e4c4.js b/tools/filmcheck/films/e4c4.js
+new file mode 100644
+index 0000000..14fafbe
+--- /dev/null
++++ b/tools/filmcheck/films/e4c4.js
+@@ -0,0 +1,10 @@
++/* tools/filmcheck/films/e4c4.js · EPISODE 4 CHAPTER 4, ITS TABLE FOR THE MOTION CHECK (25 Dec 2026, v35.0: before its own upgrade; what each word means, and what is taken for granted where a word is left out: films/README.md) */
++(K) => {
++  const from = (p) => ({ from: p });
++  return {
++    by: 'game',
++    films: { intro: {}, trance: from('bless'), lost: from('bless'), endA: from('kept'), endB: from('kept'), endC: from('kept'), endD: from('kept') },
++    doors: () => doorLeaves.map((d, i) => [['her front door', 'the master bedroom', 'bedroom 2', 'the bathroom', 'the store', 'bedroom 3'][i] || "a neighbour's door " + (i - 5), K.door(d.pivot)]),
++    spirit: /^p4(oppress|appa|wander|large)/      // (what only Spirit Vision shows)
++  };
++}
+diff --git b/tools/filmcheck/films/e4c5.js b/tools/filmcheck/films/e4c5.js
+new file mode 100644
+index 0000000..79024ca
+--- /dev/null
++++ b/tools/filmcheck/films/e4c5.js
+@@ -0,0 +1,19 @@
++/* tools/filmcheck/films/e4c5.js · EPISODE 4 CHAPTER 5, ITS TABLE FOR THE MOTION CHECK (25 Dec 2026, v35.0: before its own upgrade; what each word means: films/README.md) */
++(K) => {
++  const from = (p) => ({ from: p });
++  return {
++    by: 'game',
++    films: { intro: {}, devotee: from('walk'), prepare: from('hunt'), together: from('fight'), bagtied: from('fight'), collector: from('table'), endA: from('ask'), endB: from('ask'), endC: from('ask'), endD: from('ask') },
++    people: () => K.everyone(cast, people),
++    solids: () => window.__play.real(solids),
++    solidOn: (s) => { const b = S && S.blockers && S.blockers[solids.indexOf(s)]; return NAV5.shut.has(s) || (!NAV5.open.has(s) && !!b && !b.isEmpty()); },      // (a gate, a door or the lift the chapter or its film has open is no wall)
++    doors: () => [["Mr Koh's gate", K.door(gateHinge)], ["Mr Koh's front door", K.door(doorHinge)]],
++    floor: (P) => P.group.position.y,
++    seen: true, crowd: 0.4, seated: 'posture', near: 15,
++    moves: /mage_soell|Hit_Reaction|Electrocution|Block|Dying|Knock/i,      // (a spell's lunge and a blow taken are no way of standing)
++    spirit: /^p5prai/,      // (the nine)
++    pace: () => ({ all: 1.7 }),
++    /* his own eyes: everything but the crane over the estate, the fight seen from behind him, and the staff's rising with it */
++    own: (n) => ({ intro: [[OP5.estate, OP5.end]], prepare: [[0, PR5.leave]], together: null, bagtied: [[BT5.eyes, BT5.end]] })[n] ?? (n === 'together' ? null : true)
++  };
++}
+diff --git a/tools/filmcheck/page.js b/tools/filmcheck/page.js
+index 8851c5b..fabb6db 100644
+--- a/tools/filmcheck/page.js
++++ b/tools/filmcheck/page.js
+@@ -28,21 +28,27 @@
+   const at = (x, z, ry) => { yaw.position.set(x, EYE, z); yaw.rotation.y = ry; pitch.rotation.x = 0; yaw.updateMatrixWorld(true); };
+   /* what a table may ask for: `everyone`, the named people of a chapter and whoever else it has (each by its model's key and a number); `door`, a door told by its pivot alone; `cuts`, for a chapter whose lens track tells no shot's number: counted from its keys as the track is called */
+   const everyone = (named, all) => { const o = Object.assign({}, named), had = new Set(Object.values(named)), n = {}; for (const P of all) if (P && P.group && !had.has(P)) { n[P.key] = (n[P.key] || 0) + 1; o[P.key + ' ' + n[P.key]] = P; } return o; }, door = (piv) => ({ piv, k: piv ? Math.abs(piv.rotation.y) : 0, leaf: 'auto' });
+-  const C = (/*@@TABLE*/0)({ V, at, NAME, OPT, FPS, everyone, door, upright: (P) => upright(P, []), inSight: (P) => { const w = who.find(w => CAST[w] === P); return !!w && inPicture(w); } }), FILMS = C.films, CAST = C.people ? C.people() : cast;      // (`people`: everybody the films can show, by the names used here, where the chapter's own `cast` does not hold them all)
++  const CARB = new Map(), riders = (car) => (w, P) => { const c = car(); if (!c) return null; if (w !== 'eyes') { for (let o = P && P.group && (P.group.real || P.group); o; o = o.parent) if (o === c) return c; return null; } const l = window.__play && window.__play.lens; if (!l) return null; let b = CARB.get(c); c.updateWorldMatrix(true, true); const I = c.matrixWorld.clone().invert(); if (!b) { b = new THREE.Box3(); const m = new THREE.Matrix4(); c.traverse(o => { if (!o.isMesh || o.isSkinnedMesh || !o.geometry || !o.geometry.attributes.position) return; if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); b.union(o.geometry.boundingBox.clone().applyMatrix4(m.multiplyMatrices(I, o.matrixWorld))); }); CARB.set(c, b); } return b.containsPoint(V(l[0], l[1], l[2]).applyMatrix4(I)) ? c : null; };
++  const C = (/*@@TABLE*/0)({ V, at, NAME, OPT, FPS, everyone, door, riders, upright: (P) => upright(P, []), inSight: (P) => { const w = who.find(w => CAST[w] === P); return !!w && inPicture(w); } }), FILMS = C.films, CAST = C.people ? C.people() : cast;      // (`people`: everybody the films can show, by the names used here, where the chapter's own `cast` does not hold them all)
+   if (OPT.what) return JSON.stringify(['played', 'car', 'seats', 'doors', 'apart', 'pace'].filter(k => !C[k]));      // (what this chapter's table says nothing of: told in the check's first lines, never passed over in silence)
++  if (OPT.people) return CAST;
++  if (OPT.from) return JSON.stringify((C.from || {})[OPT.from] || null);      // (`by: 'game'`: where in play this film begins, as the table says it: play.js begin)
+   if (!NAME) return JSON.stringify(Object.keys(FILMS));
++  /* (v35.0, 25 Dec 2026) A FILM THE GAME ITSELF PLAYS (`by: 'game'`, play.js; the older chapters, whose films are written in the engine's own words): the lens is read as it was drawn, a picture nobody sees (under the full black) is not read, and only whoever is within `near` metres of the lens */
++  const GP = C.from ? window.__play : null, nigh = GP ? (P) => { if (!GP.shows(P)) return false; if (!C.near) return true; const g = P.group.position, l = GP.lens; return !l || Math.hypot(g.x - l[0], g.z - l[2]) < C.near; } : () => true;
+   /* (23 Dec 2026, R125's debug: EVERYONE WHERE PLAY HAS THEM AS THE FILM BEGINS. A film is told where a person stood in play and gives the place back; stepped from an empty room the two visions of
+      hers were passed for three days while Cheryl vanished from it after either) */
+   const PH = C.played ? C.played(NAME) : null; if (PH) { if (C.phase) C.phase(PH); else if (typeof worldPhase === 'function') worldPhase(PH, false); }
+   const WAS = {}; if (C.gives && C.gives.test(NAME)) for (const n of Object.keys(CAST)) { const P = CAST[n]; if (P && P.ready && !P.hidden && P.group.visible) WAS[n] = [P.group.position.x, P.group.position.z]; }
+   const bone = (P, re) => { for (const n in P.bone) if (re.test(n)) return P.bone[n]; return null; }, who = Object.keys(CAST).filter(n => CAST[n] && CAST[n].ready);
+   const B = {}; for (const w of who) { const P = CAST[w]; B[w] = { head: P.head || bone(P, /head$/i), hips: bone(P, /hips$/i), handL: bone(P, /lefthand$/i), handR: bone(P, /righthand$/i), footL: bone(P, /leftfoot$/i), footR: bone(P, /rightfoot$/i) }; }
++  const SPIRIT = C.spirit ? (w) => C.spirit.test(w) : () => false;
+   const PARTS = ['head', 'hips', 'handL', 'handR', 'footL', 'footR'], SNAP = Object.assign({ head: 16, hips: 14, handL: 46, handR: 46, footL: 75, footR: 75 }, C.snap), F = [], q = V(), inv = new THREE.Matrix4();
+   const SEENAT = new Map(), fault = (kind, w, t, amt, note = '') => { const L = F[F.length - 1], same = F.filter(f => f.kind === kind && f.who === w && f.note === note).pop(); if (same && t - same.t1 < 0.45) { same.t1 = +t.toFixed(2); same.n++; if (kind === 'apart' ? amt < same.worst : amt > same.worst) same.worst = +amt.toFixed(2); if (C.seen) same.seen += inSight(w, t); } else F.push(Object.assign({ kind, who: w, t0: +t.toFixed(2), t1: +t.toFixed(2), n: 1, worst: +amt.toFixed(2), note }, C.seen ? { seen: inSight(w, t), take: String(w).split(' and ').map(n => CAST[n] && CAST[n].cur || '').join(' and ') } : null)); };
+   /* (`seen`: every fault of a person says on how many of its steps they stood in the picture; 0: nobody can see it as the film is shot now, and somebody will the day it is shot another way) */
+   const inSight = (w, t) => { const S = SEENAT.get(t); return !S || !String(w).split(' and ').some(n => n in S) ? 1 : +String(w).split(' and ').some(n => S[n]); };
+-  const SM = new THREE.Matrix4(), SV = V(), sightAt = (t) => { camera.updateMatrixWorld(true); SM.copy(camera.matrixWorld).invert(); const tn = Math.tan(camera.fov * Math.PI / 360), as = Math.max(camera.aspect || 1.78, 0.4), S = {}; for (const w of who) { const P = CAST[w]; if (P.hidden || !P.group.visible) continue; S[w] = 0; for (const b of [B[w].head, B[w].hips, B[w].footL, B[w].handL, B[w].handR]) { if (!b) continue; b.getWorldPosition(SV).applyMatrix4(SM); const z = -SV.z; if (z > 0.06 && Math.abs(SV.y) < z * tn * 1.03 && Math.abs(SV.x) < z * tn * as * 1.03) { S[w] = 1; break; } } } SEENAT.set(t, S); };
+-  const t00 = performance.now(); let X, T, CL; camera.position.set(0, 0, 0); if (C.before) C.before(NAME); [X, T, CL] = FILMS[NAME](); const A0 = window.__FCA || (window.__FCA = [F1.api || (C.api ? C.api() : null), F1.s]); X.begin(A0[0], C.view ? C.view(NAME, A0[1]) : A0[1]);      // (`view`: the view of play a film is handed, where it begins from it)
++  const SM = new THREE.Matrix4(), SV = V(), sightAt = (t) => { camera.updateMatrixWorld(true); SM.copy(camera.matrixWorld).invert(); const tn = Math.tan(camera.fov * Math.PI / 360), as = Math.max(camera.aspect || 1.78, 0.4), S = {}; for (const w of who) { const P = CAST[w]; if (P.hidden || !P.group.visible || (GP && !GP.shows(P))) continue; S[w] = 0; for (const b of [B[w].head, B[w].hips, B[w].footL, B[w].handL, B[w].handR]) { if (!b) continue; b.getWorldPosition(SV).applyMatrix4(SM); const z = -SV.z; if (z > 0.06 && Math.abs(SV.y) < z * tn * 1.03 && Math.abs(SV.x) < z * tn * as * 1.03) { S[w] = 1; break; } } } SEENAT.set(t, S); };
++  const t00 = GP ? GP.now() : performance.now(); let X, T, CL; if (!GP) camera.position.set(0, 0, 0); if (C.before) C.before(NAME); [X, T, CL] = FILMS[NAME](); if (GP) X.begin(); else { const A0 = window.__FCA || (window.__FCA = [F1.api || (C.api ? C.api() : null), F1.s]); X.begin(A0[0], C.view ? C.view(NAME, A0[1]) : A0[1]); }      // (`view`: the view of play a film is handed, where it begins from it)
+   const END = T.end != null ? T.end : T.stop, R = [];
+   /* ---- the street's own triangles by the metre, for the taxi (`car`: the one that is in the picture now, its turn, its name here, a thing of the world it stands in, and what is a part of it): everything that stands still, once; what moves, as it is at each moment */
+   let CARS = null; const CARBOX = C.carBox || { L: 2.25, W: 0.93, y0: 0.25, y1: 1.5 };
+@@ -79,22 +85,24 @@
+     if (b.isEmpty()) return { x: [9, 9], y: [9, 9], z: [9, 9] }; const mx = (b.min.x + b.max.x) / 2, mz = (b.min.z + b.max.z) / 2, wide = b.max.x - b.min.x > b.max.z - b.min.z; q = { x: wide ? [b.min.x + 0.03, b.max.x] : [mx - 0.02, mx + 0.02], y: [0.02, Math.min(2.05, b.max.y)], z: wide ? [mz - 0.02, mz + 0.02] : [b.min.z + 0.03, b.max.z] }; LEAVES.set(g, q); return q; };
+   function doorsAt(t) {
+     for (const [no, D] of C.doors ? C.doors() : []) { if (!D || !D.piv || !(D.k > 0.01)) continue; const Q = D.leaf === 'auto' ? leafOf(D.piv) : D.leaf || LEAF; D.piv.updateWorldMatrix(true, true); inv.copy(D.piv.matrixWorld).invert(); const hx = D.piv.matrixWorld.elements[12], hz = D.piv.matrixWorld.elements[14];
+-      for (const w of who) { const P = CAST[w]; if (P.hidden || !P.group.visible) continue; const g = P.group.position; if (Math.hypot(g.x - hx, g.z - hz) > 1.6) continue; let n = 0; skinOf(P);
++      for (const w of who) { const P = CAST[w]; if (P.hidden || !P.group.visible || !nigh(P)) continue; const g = P.group.position; if (Math.hypot(g.x - hx, g.z - hz) > 1.6) continue; let n = 0; skinOf(P);
+         P.group.traverse(o => { if (!o.isSkinnedMesh || !o.visible || !o.geometry.attributes.position) return; skinEach(o, 700, (x, y, z) => { DV.set(x, y, z).applyMatrix4(inv); if (DV.z > Q.z[0] && DV.z < Q.z[1] && DV.y > Q.y[0] && DV.y < Q.y[1] && DV.x > Q.x[0] && DV.x < Q.x[1]) n++; }); });
+         if (n > 1) fault('door', w, t, n, 'door ' + no); } } }
+   /* (someone is RIDING in the taxi's cabin this frame: the film's own word for it, each frame. The cabin merely being drawn is not that: an open lab's paused opening shows it
+      between two films, and every check that steps aside for the cabin stepped aside for whole films: five runs on 22 Dec read 'no fault' where there were thirty) */
+   const RIDING = () => C.ride ? C.ride(who) : null;      // (`ride`: the cabin itself, or null)
++  /* (`rides`, 25 Dec 2026: ONE PERSON CARRIED BY A CAR while others stand in the street, and his own eyes in it: (who, person, film) => the car or null, K.riders(() => car) for whoever sits in its group and for a lens inside its body: measured in the car's own frame, and never inside the box that keeps the player out of it) */
++  const CARM = new THREE.Matrix4(), CARV = V(), rides = (w) => { const g = C.rides ? C.rides(w, CAST[w], NAME) : null; if (!g) return null; g.updateWorldMatrix(true, false); return CARM.copy(g.matrixWorld).invert(); }, inCar = (l, M) => { const e = M.elements, p = CARV.set(l[0], l[1], l[2]).applyMatrix4(M), o = [p.x, p.y, p.z]; for (const j of [0, 1, 2]) o.push(e[j] * l[3] + e[4 + j] * l[4] + e[8 + j] * l[5]); return o.concat(l.slice(6)); };
+   /* ---- a person's middle inside something solid */
+   /* (the chapter's own solids, as they stand at that moment: a door's goes under the floor while it is open. A body is a disc 0.17 m across its middle; seated or lying, it is in its seat) */
+   const SB = new THREE.Box3(), SOLS = C.solids ? C.solids() : typeof solids !== 'undefined' ? solids : [], SBS = new Map(), solBox = (s) => { if (s.children.length || !s.geometry) return SB.setFromObject(s); s.updateWorldMatrix(true, false); const e = s.matrixWorld.elements; let c = SBS.get(s); if (c && c.g === s.geometry) { let same = true; for (let i = 0; i < 16; i++) if (c.e[i] !== e[i]) { same = false; break; } if (same) return SB.copy(c.b); } SB.setFromObject(s); SBS.set(s, { g: s.geometry, e: Float64Array.from(e), b: SB.clone() }); return SB; };      // (a solid's box made again only where it has moved)
+   /* (`seated`: who is in a seat, on the ground or falling, and so rightly IN a thing: by the takes' names, or `posture`: the hips lower than 0.74 m over the ground they are on, whatever the take is called) */
+   const HV = V(), HIPY = (P) => { const w = who.find(w => CAST[w] === P), b = w && B[w].hips; return b ? b.getWorldPosition(HV).y - P.group.position.y : 9; };
+   const SEATED = C.seated === 'posture' ? { test: (n, P) => HIPY(P) < 0.74 } : C.seated || /Sit|Doze|Cry_Seated|Chair|Lying|Fall|Stand_Up/i, NAMED = C.nameOf || ((P) => who.find(w => CAST[w] === P) || 'someone'), FLOOR = C.floor || null;      // (`floor`: the height of the ground someone stands on, where it is not 0)
+-  function wallsAt(t) { if (RIDING()) return; const L = who.map(w => CAST[w]).filter(P => !P.hidden && P.group.visible && !SEATED.test(P.cur || '', P)); if (!L.length) return; const SKIN = new Map();
+-    for (const s of SOLS) { if (s.position.y < -1) continue; solBox(s); if (!FLOOR && (SB.max.y < 0.3 || SB.min.y > 1.3)) continue;
++  function wallsAt(t) { if (RIDING()) return; const L = who.map(w => CAST[w]).filter(P => !P.hidden && P.group.visible && nigh(P) && !(C.rides && rides(NAMED(P))) && !SPIRIT(NAMED(P)) && !SEATED.test(P.cur || '', P)); if (!L.length) return; const SKIN = new Map(), INW = new Map();
++    for (const s of SOLS) { if (s.position.y < -1 || (C.solidOn && !C.solidOn(s))) continue; solBox(s); if (!FLOOR && (SB.max.y < 0.3 || SB.min.y > 1.3)) continue;
+       for (const P of L) { const g = P.group.position; if (FLOOR) { const y = FLOOR(P); if (SB.max.y < y + 0.3 || SB.min.y > y + 1.3) continue; } const dx = Math.max(SB.min.x - g.x, 0, g.x - SB.max.x), dz = Math.max(SB.min.z - g.z, 0, g.z - SB.max.z), d = Math.hypot(dx, dz), nm = NAMED(P), at = () => 'the solid at x ' + ((SB.min.x + SB.max.x) / 2).toFixed(1) + ', z ' + ((SB.min.z + SB.max.z) / 2).toFixed(1);
+-        if (d < 0.17) fault('wall', nm, t, (0.17 - d) * 100, 'cm into ' + at());
++        if (d < 0.17) { if (!GP || C.planted) fault('wall', nm, t, (0.17 - d) * 100, 'cm into ' + at()); else { const a = GP.stands(s, SB, g.x, g.y, g.z, 0.17), w = INW.get(P); if (a > 0.005 && (!w || a > w[0] + 0.002 || (a > w[0] - 0.002 && d > w[2]))) INW.set(P, [a, at(), d]); } }
+         /* (22 Dec 2026, R118: "When cheryl exits the room, she clips into her room's cupboard": the disc at her feet read 2.6 cm into the wardrobe where her shoulder and her swinging
+            arm were through its doors) HER OWN SKIN against the solid, as a door's leaf is read: a body within 0.75 m of it has its posed skin sampled once this frame (900 points a
+            mesh) and the points more than a centimetre INSIDE the solid counted; three or more is a fault */
+@@ -102,7 +110,9 @@
+             P.group.traverse(o => { if (!o.isSkinnedMesh || !o.visible || !o.geometry.attributes.position) return; skinEach(o, 900, (x, y, z) => { pts.push(x, y, z); }); }); pts.lo = [Infinity, Infinity, Infinity]; pts.hi = [-Infinity, -Infinity, -Infinity]; for (let i = 0; i < pts.length; i++) { const j = i % 3, v = pts[i]; if (v < pts.lo[j]) pts.lo[j] = v; if (v > pts.hi[j]) pts.hi[j] = v; } SKIN.set(P, pts); }
+           if (!(pts.hi[0] > SB.min.x + 0.01 && pts.lo[0] < SB.max.x - 0.01 && pts.hi[1] > SB.min.y + 0.01 && pts.lo[1] < SB.max.y - 0.01 && pts.hi[2] > SB.min.z + 0.01 && pts.lo[2] < SB.max.z - 0.01)) continue;      // (not one point can be inside)
+           let n = 0; for (let i = 0; i < pts.length; i += 3) if (pts[i] > SB.min.x + 0.01 && pts[i] < SB.max.x - 0.01 && pts[i + 2] > SB.min.z + 0.01 && pts[i + 2] < SB.max.z - 0.01 && pts[i + 1] > SB.min.y + 0.01 && pts[i + 1] < SB.max.y - 0.01) n++;
+-          if (n >= 3) fault('skin', nm, t, n, 'points of the body inside ' + at()); } } } }
++          if (n >= 3 && GP && !C.planted) { const I = []; for (let i = 0; i < pts.length; i += 3) if (pts[i] > SB.min.x + 0.01 && pts[i] < SB.max.x - 0.01 && pts[i + 2] > SB.min.z + 0.01 && pts[i + 2] < SB.max.z - 0.01 && pts[i + 1] > SB.min.y + 0.01 && pts[i + 1] < SB.max.y - 0.01) I.push(i); const k = Math.max(1, Math.floor(I.length / 150)), J = I.filter((_, i) => i % k === 0); n = GP.touch(s, SB, (i) => [pts[J[i]], pts[J[i] + 1], pts[J[i] + 2]], J.length, 0.03) * k; }      // (in the box, and within 3 cm of something drawn in it)
++          if (n >= 3) fault('skin', nm, t, n, 'points of the body inside ' + at()); } } }
++    for (const [P, w] of INW) fault('wall', NAMED(P), t, w[0] * 100, 'cm into ' + w[1]); }      // (two boxes may hold the one counter he leans in: told once, by what is drawn)
+   /* ---- (R154, 23 Dec 2026: "Why is the driver clipping through his seat", his ring round the driver's seat back, his shirt showing through it from the back seat) SOMEONE RIDING,
+      THROUGH THEIR SEAT'S BACK. No check read a body against the cab's seats: the driver's place in his seat was never fitted again when his sitting take was changed (R94), and his
+      back stood up to 7 cm behind his seat back's rear face (2,096 skin points over five moments of his take, build 166, live). The cab's own shape is read once, in its own frame
+@@ -175,7 +185,7 @@
+     LEGS[w] = { L, tall: q.hd.clone().sub(mid).dot(up) / leg, v: Object.fromEntries(Object.keys(L).map(k => [k, V()])) }; }
+   const bend = (a, b, c) => { const ux = b.x - a.x, uy = b.y - a.y, uz = b.z - a.z, vx = c.x - b.x, vy = c.y - b.y, vz = c.z - b.z; return Math.acos(Math.max(-1, Math.min(1, (ux * vx + uy * vy + uz * vz) / ((Math.hypot(ux, uy, uz) * Math.hypot(vx, vy, vz)) || 1)))) * 57.3; };
+   function upright(P, L) { const W = P.w || {}; for (const n in W) if (W[n] > 0.2) L.push(n); if (!L.length) L.push(P.cur || ''); return !L.some(n => MOVES.test(n) || (C.moves && C.moves.test(n))); }
+-  function stoopAt(t, r, p) { for (const w in LEGS) { const o = r.P[w], P = CAST[w], G = LEGS[w], L = []; if (!o || (r.cab && P.carried) || !upright(P, L)) { delete STN[w]; continue; }
++  function stoopAt(t, r, p) { for (const w in LEGS) { if (SPIRIT(w)) continue; const o = r.P[w], P = CAST[w], G = LEGS[w], L = []; if (!o || (r.cab && P.carried) || !upright(P, L)) { delete STN[w]; continue; }
+       const v = G.v; for (const k in v) G.L[k].getWorldPosition(v[k]); const leg = v.ul.distanceTo(v.ll) + v.ll.distanceTo(v.lf), low = Math.min(v.lf.y, v.rf.y), H0 = G.tall * leg, off = Math.hypot(v.hp.x - (v.lf.x + v.rf.x) / 2, v.hp.z - (v.lf.z + v.rf.z) / 2), a = p && !r.cut && p.P[w], go = a ? Math.hypot(o.g[0] - a.g[0], o.g[1] - a.g[1]) / Math.max(1e-3, r.t - p.t) : 0; if (off > 0.14 * H0 || go > 0.2) { delete STN[w]; continue; }
+       const kL = bend(v.ul, v.ll, v.lf), kR = bend(v.ur, v.rl, v.rf), knee = Math.max(kL, kR), on = Math.min(kL, kR), head = (v.hd.y - low) / H0, low1 = head < 0.93 || (knee > 40 && !(on < 25 && head > 0.97)); if (OPT.stance) { const k = w + '|' + L.sort().join(' + '), s = STC[k] || (STC[k] = { n: 0, bad: 0, h: [], k: [], o: [] }); s.n++; s.h.push(head); s.k.push(knee); s.o.push(on); if (low1) s.bad++; }
+       /* (one knee bent under a body at its full height, the other leg straight, is somebody resting their weight on that leg: the night clerk behind his desk; no stoop) */
+@@ -183,16 +193,15 @@
+       const say = (at) => s.k > 40 ? fault('stoop', w, at, s.k, 'degrees of a bent knee, standing') : fault('stoop', w, at, (1 - s.h) * 100, 'per cent under their own height, standing'); if (!s.on) { s.on = true; for (let u = s.t0; u < t - 0.01; u += 0.4) say(u); } say(t); } }
+   const IPM = new THREE.Matrix4(), IPV = V(), inPicture = (w) => { camera.updateMatrixWorld(true); IPM.copy(camera.matrixWorld).invert(); const tn = Math.tan(camera.fov * Math.PI / 360), as = Math.max(camera.aspect || 1.78, 0.4); return [B[w].head, B[w].hips, B[w].footL].some(b => { if (!b) return false; b.getWorldPosition(IPV).applyMatrix4(IPM); const z = -IPV.z; return z > 0.06 && Math.abs(IPV.y) < z * tn && Math.abs(IPV.x) < z * tn * as; }); };
+   /* ---- the film, step by step */
+-  let seg = null, i = 0; const LK = [], LAY = window.__enc && window.__enc.peopleLay, SEG = C.seg || (() => F1.seg);      // (`LAY`: what a chapter has asked of ctx.lib.people is read as the picture has it, and taken off before the film goes on: seam 112)
+-           // (`seg`: which shot stands now: another one is a cut)
+-  for (let t = 0; t < END - 0.02; t += dt * (CL ? CL(t) : 1), i++) {
+-    X.frame(t); if (LAY) LAY({ film: true, id: { open: 'intro', opening: 'intro', endAhold: 'endA' }[NAME] || NAME, t });
++  let seg = null, i = 0; const LK = [], LAY = !GP && window.__enc && window.__enc.peopleLay, SEG = C.seg || (() => F1.seg);      // (`seg`: which shot stands now: another one is a cut. `LAY`: what a chapter has asked of ctx.lib.people is read as the picture has it, and taken off before the film goes on: seam 112; where the game itself plays the film it lays them itself)
++  const one = (t) => { X.frame(t); if (LAY) LAY({ film: true, id: { open: 'intro', opening: 'intro', endAhold: 'endA' }[NAME] || NAME, t });
+     const sg = SEG(), cut = seg != null && sg !== seg; seg = sg; const cab = RIDING(); if (cab) { cab.updateMatrixWorld(true); inv.copy(cab.matrixWorld).invert(); }
+-    const r = { t, cut, cab, P: {} }; const cp = Math.cos(pitch.rotation.x); LK.push([yaw.position.x, yaw.position.y, yaw.position.z, -Math.sin(yaw.rotation.y) * cp, Math.sin(pitch.rotation.x), -Math.cos(yaw.rotation.y) * cp, camera.fov]);
+-    for (const w of who) { const P = CAST[w]; if (P.hidden || !P.group.visible) continue; P.group.updateMatrixWorld(true); const o = { g: [P.group.position.x, P.group.position.z, P.group.rotation.y] }; for (const k of PARTS) { const b = B[w][k]; if (!b) continue; b.getWorldPosition(q); if (cab) q.applyMatrix4(inv); o[k] = [q.x, q.y, q.z]; } r.P[w] = o; }
++    const r = { t, cut, cab, P: {} }; if (GP && GP.wait) r.wait = true; const cp = Math.cos(pitch.rotation.x); const carM = GP && C.rides ? rides('eyes') : null; LK.push(GP ? carM ? inCar(GP.put || GP.lens, carM) : (GP.put || GP.lens).slice() : [yaw.position.x, yaw.position.y, yaw.position.z, -Math.sin(yaw.rotation.y) * cp, Math.sin(pitch.rotation.x), -Math.cos(yaw.rotation.y) * cp, camera.fov]); if (GP && GP.zoom) fault('lens', 'the camera', t, GP.zoom, 'degrees of its zoom in one picture, its eye and its look where they were: a jolt, no cut');
++    for (const w of who) { const P = CAST[w]; if (P.hidden || !P.group.visible || !nigh(P)) continue; if (!GP || C.planted) P.group.updateMatrixWorld(true); const o = { g: [P.group.position.x, P.group.position.z, P.group.rotation.y] }, M = C.rides ? rides(w) : null; if (M) { CARV.set(o.g[0], P.group.position.y, o.g[1]).applyMatrix4(M); o.g = [CARV.x, CARV.z, o.g[2] + Math.atan2(M.elements[8], M.elements[10])]; } for (const k of PARTS) { const b = B[w][k]; if (!b) continue; b.getWorldPosition(q); if (cab) q.applyMatrix4(inv); else if (M) q.applyMatrix4(M); o[k] = [q.x, q.y, q.z]; } if (GP) o.c = P.cur; r.P[w] = o; }
+     R.push(r); if (C.seen) sightAt(t); facesAt(t); stoopAt(t, r, R[R.length - 2]); if (i % 3 === 0) { skinFresh(); doorsAt(t); wallsAt(t); seatsAt(t); if (OPT.cars !== false) carsAt(t); }
+     if (LAY) window.__enc.peopleOff();
+-  }
++  };
++  const rest = () => {
+   /* (22 Dec 2026, build 156) HOW NEAR IS TOO NEAR, by his own words and not one number of mine for both: WALKING TOGETHER, 1.5 m
+      ("Increase the distance between zavier and cheryl, dont make them walk so close together", R115: said of the opening, held in
+      every film); STANDING, a metre (R37 and R76, where the two were first put "a metre from him, not two thirds of one", and he has
+@@ -206,24 +215,35 @@
+       const both = !cutIn && k > j && Math.hypot(a.g[0] - pa.g[0], a.g[1] - pa.g[1]) > 0.15 && Math.hypot(b.g[0] - pb.g[0], b.g[1] - pb.g[1]) > 0.15;
+       if (d < (both ? NW : NS)) fault('apart', Q.who, r.t, d, both ? 'both walking' : ''); } }
+   /* (`crowd`: how near two people's middles may be, metres: nearer, one body stands in the other. R84 and R112 of the tree chapter: "some clip into each other too") */
+-  if (C.crowd) for (let k = 0; k < R.length; k += 3) { const L = Object.entries(R[k].P); if (R[k].cab) continue; for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const a = L[i][1].g, b = L[j][1].g, d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (d < C.crowd && Math.abs(CAST[L[i][0]].group.position.y - CAST[L[j][0]].group.position.y) < 1) fault('apart', L[i][0] + ' and ' + L[j][0], R[k].t, d, 'm between their middles: one body in the other'); } }
++  if (C.crowd) for (let k = 0; k < R.length; k += 3) { const L = Object.entries(R[k].P).filter(q => !SPIRIT(q[0])); if (R[k].cab) continue; for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const a = L[i][1].g, b = L[j][1].g, d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (d < C.crowd && Math.abs(CAST[L[i][0]].group.position.y - CAST[L[j][0]].group.position.y) < 1) fault('apart', L[i][0] + ' and ' + L[j][0], R[k].t, d, 'm between their middles: one body in the other'); } }
+   const d2 = (a, b, c) => [c[0] - 2 * b[0] + a[0], c[1] - 2 * b[1] + a[1], c[2] - 2 * b[2] + a[2]], len = (v) => Math.hypot(v[0], v[1], v[2]);
+   for (let k = 2; k < R.length; k++) { if (R[k].cut || R[k - 1].cut) continue; const a = LK[k - 2], b = LK[k - 1], c = LK[k], e = len(d2(a, b, c)) * FPS, w = Math.hypot(c[3] - 2 * b[3] + a[3], c[4] - 2 * b[4] + a[4], c[5] - 2 * b[5] + a[5]) * FPS * 57.3, f = Math.abs(c[6] - 2 * b[6] + a[6]) * FPS; if (e > 0.25) fault('lens', 'the camera', R[k].t, e, 'its way, m/s changed in a frame'); if (w > 9) fault('lens', 'the camera', R[k].t, w, 'its look, degrees/s changed in a frame'); if (f > 9) fault('lens', 'the camera', R[k].t, f, 'its zoom'); }
++  /* (v35.0, 25 Dec 2026; MAIN: "films seen through his own eyes with nobody in them: there the lens itself is the body (steps, breath, a lens that sets off in one frame)") HIS OWN EYES (`own`: which seconds of a film they are), read as a body's: a lens that stands for two seconds without a breath in it (Chad's R244); one that goes over the ground
++     at a walker's pace with no step in it (R104 of the tree chapter: "instead of a straight camera glide, it should have natural bobbing effect"); one that goes faster than he walks (R59 of the tug of war's: "why did the player suddenly fly at so fast speed when walking in the corridor"). How it sets off and stops is `lens`, above, as for every film. While a minigame stands open his hand is at work, not his legs */
++  const OWN = GP && C.own ? C.own(NAME) : null; if (OWN) { const mine = (k) => !R[k].cut && !R[k].wait && (OWN === true || OWN.some(([a, b]) => R[k].t >= a && R[k].t <= b)), step = Math.round(FPS / 5), W1 = Math.round(1.2 * FPS), whole = (a, b) => { for (let j = a + 1; j <= b; j++) if (!mine(j)) return false; return true; };
++    for (let k = 1, a = 0; k <= R.length; k++) { if (k < R.length && mine(k)) { const u = LK[k - 1], v = LK[k]; if (Math.hypot(v[0] - u[0], v[1] - u[1], v[2] - u[2]) < 2e-4 && Math.hypot(v[3] - u[3], v[4] - u[4], v[5] - u[5]) < 9e-5 && Math.abs(v[6] - u[6]) < 0.01) continue; } const n = (k - 1 - a) / FPS; if (n >= 2) for (let j = a; j < k; j += 6) fault('still', 'his own eyes', R[j].t, n, 'seconds without a breath'); a = k; }
++    for (let k = W1; k < R.length; k += step) { const a = k - W1; if (!whole(a, k)) continue; const d = Math.hypot(LK[k][0] - LK[a][0], LK[k][2] - LK[a][2]) / 1.2; if (d < 0.5 || d > 3.4) continue; let sx = 0, sy = 0, sxx = 0, sxy = 0; const n = W1 + 1; for (let j = 0; j < n; j++) { const y = LK[a + j][1]; sx += j; sy += y; sxx += j * j; sxy += j * y; } const m = (n * sxy - sx * sy) / (n * sxx - sx * sx), c = (sy - m * sx) / n; let lo = 9, hi = -9; for (let j = 0; j < n; j++) { const e = LK[a + j][1] - m * j - c; if (e < lo) lo = e; if (e > hi) hi = e; } if (hi - lo < 0.008) fault('slide', 'his own eyes', R[k].t, d, 'm/s over the ground and no step in it'); }
++    for (let k = FPS; k < R.length; k += step) { const a = k - FPS; if (!whole(a, k)) continue; const d = Math.hypot(LK[k][0] - LK[a][0], LK[k][2] - LK[a][2]); if (d > (C.ownPace || 1.9)) fault('pace', 'his own eyes', R[k].t, d, 'm/s, faster than he walks'); } }
+   for (const w of who) for (const pt of PARTS) { const J = []; for (let k = 2; k < R.length; k++) { const a = R[k - 2].P[w], b = R[k - 1].P[w], c = R[k].P[w]; if (!a || !b || !c || !a[pt] || !b[pt] || !c[pt] || R[k].cut || R[k - 1].cut || R[k].cab !== R[k - 2].cab) { J.push(null); continue; } const v = d2(a[pt], b[pt], c[pt]), m = len(v) * 1000; J.push(v); const gv = /hand|foot/.test(pt) ? Math.hypot(c.g[0] - b.g[0], c.g[1] - b.g[1]) * FPS : 0; if (m > SNAP[pt] * (1 + 0.9 * gv)) fault('snap', w, R[k].t, m, pt); }   // (a hand or a foot is thrown further the faster the body goes: a heel coming down from a brisk stride stops from 4 m/s)
+     if (/foot/.test(pt)) continue; for (let k = 15; k < J.length; k++) { let fl = 0, s = 0, n = 0; for (let j = k - 14; j <= k; j++) { const u = J[j - 1], v = J[j]; if (!u || !v) continue; n++; s += len(v); if (u[0] * v[0] + u[1] * v[1] + u[2] * v[2] < -1e-6) fl++; } if (n > 9 && fl >= 7 && s / n > (/hand/.test(pt) ? 0.0045 : 0.0025)) fault('buzz', w, R[k + 2] ? R[k + 2].t : R[k].t, s / n * 1000, pt); } }
+   /* (R93, 23 Dec 2026: "cheryl's walking animations is very robotic and fast". Mended in build 153, undone by build 155's own rule, live for a day in nine of her eleven walks after the opening: found by reading the code,
+      because no check read how fast anyone goes. The ground gone over in a second with no cut in it. A moment that means her to hurry is named in allow.json) */
+   { const PACE = OPT.pace || (C.pace ? C.pace(NAME) : {}), paceOf = (w, t) => { const p = PACE[w] != null ? PACE[w] : PACE.all; return typeof p === 'function' ? p(t) : p; };      // (`pace`: metres a second, someone by someone, film by film; `all`: whoever is not named; a function: by the film's own second)
+-    for (const w of who) { if (!PACE[w] && !PACE.all) continue; for (let k = FPS; k < R.length; k++) { const a = R[k - FPS].P[w], c = R[k].P[w]; if (!a || !c) continue; let bad = false; for (let j = k - FPS; j <= k; j++) if (R[j].cab || !R[j].P[w] || (j > k - FPS && R[j].cut)) { bad = true; break; } if (bad) continue;
++    for (const w of who) { if ((!PACE[w] && !PACE.all) || SPIRIT(w)) continue; for (let k = FPS; k < R.length; k++) { const a = R[k - FPS].P[w], c = R[k].P[w]; if (!a || !c) continue; let bad = false; for (let j = k - FPS; j <= k; j++) if (R[j].cab || !R[j].P[w] || (j > k - FPS && R[j].cut)) { bad = true; break; } if (bad) continue;
+       const el = R[k].t - R[k - FPS].t; if (el < 0.5) continue; const v = Math.hypot(c.g[0] - a.g[0], c.g[1] - a.g[1]) / el; if (v > paceOf(w, R[k].t)) fault('pace', w, R[k].t, v, 'm/s, faster than their own walk'); } } }
++  /* (`spirit`: who is no living body, by their names here: they come over the ground without a step, through a wall and through one another; how they jump, tremble and turn is read as anybody's) */
+   for (const w of who) { for (let k = 1; k < R.length; k++) { const a = R[k - 1].P[w], b = R[k].P[w]; if (!a || !b || R[k].cut || R[k].cab) continue; let d = b.g[2] - a.g[2]; d = Math.atan2(Math.sin(d), Math.cos(d)); const s = Math.abs(d) * FPS * 57.3; if (s > 230) fault('spin', w, R[k].t, s); }
+-    for (let k = FPS; k < R.length; k += Math.round(FPS / 5)) { const a = R[k - FPS].P[w], c = R[k].P[w]; if (!a || !c || R[k].cab || R[k - FPS].cab) continue; let cutIn = false, lo = 9, hi = -9; const mx = c.g[0] - a.g[0], mz = c.g[1] - a.g[1], m = Math.hypot(mx, mz); if (m < 0.35) continue; for (let j = k - FPS; j <= k; j++) { const o = R[j].P[w]; if (R[j].cut || !o || !o.footL || !o.footR) { cutIn = true; break; } const s = ((o.footL[0] - o.footR[0]) * mx + (o.footL[2] - o.footR[2]) * mz) / m; lo = Math.min(lo, s); hi = Math.max(hi, s); } if (!cutIn && hi - lo < Math.min(0.26, 0.38 * m)) fault('glide', w, R[k].t, m, 'metres gone in a second, the feet ' + (hi - lo).toFixed(2) + ' m apart at most'); } }
++    if (!SPIRIT(w)) for (let k = FPS; k < R.length; k += Math.round(FPS / 5)) { const a = R[k - FPS].P[w], c = R[k].P[w]; if (!a || !c || R[k].cab || R[k - FPS].cab) continue; let cutIn = false, lo = 9, hi = -9; const mx = c.g[0] - a.g[0], mz = c.g[1] - a.g[1], m = Math.hypot(mx, mz); if (m < 0.35) continue; for (let j = k - FPS; j <= k; j++) { const o = R[j].P[w]; if (R[j].cut || !o || !o.footL || !o.footR) { cutIn = true; break; } const s = ((o.footL[0] - o.footR[0]) * mx + (o.footL[2] - o.footR[2]) * mz) / m; lo = Math.min(lo, s); hi = Math.max(hi, s); } if (!cutIn && hi - lo < Math.min(0.26, 0.38 * m)) fault('glide', w, R[k].t, m, 'metres gone in a second, the feet ' + (hi - lo).toFixed(2) + ' m apart at most'); } }
+   if (X.end) X.end();
+   /* (23 Dec 2026, R125's debug) WHO STOOD IN PLAY STANDS THERE STILL when a film that gives play back to the very same place is over: either vision of her room took Cheryl out of it for good, from build 121 to 169 */
+   for (const n in WAS) { const P = CAST[n], d = Math.hypot(P.group.position.x - WAS[n][0], P.group.position.z - WAS[n][1]); if (P.hidden || !P.group.visible) fault('gone', n, END, 1, 'not there any more as play takes over'); else if (d > 0.03) fault('gone', n, END, d, 'metres from where play had them'); }
+-  { const cp = camera.position, cr = camera.rotation, off = cp.length() + Math.abs(cr.x) + Math.abs(cr.y); if (off > 1e-4) fault('left', 'the camera', END, off, 'off its mount as the film ended: ' + [cp.x, cp.y, cp.z, cr.x, cr.y].map(q => +q.toFixed(3)).join(', ')); camera.position.set(0, 0, 0); }
++  { const cp = camera.position, cr = camera.rotation, off = cp.length() + Math.abs(cr.x) + Math.abs(cr.y); if (off > 1e-4 && !(GP && GP.boom())) fault('left', 'the camera', END, off, 'off its mount as the film ended: ' + [cp.x, cp.y, cp.z, cr.x, cr.y].map(q => +q.toFixed(3)).join(', ')); camera.position.set(0, 0, 0); }
+   /* (R153, 23 Dec 2026) WHERE THE LENS IS, every `OPT.lens`th step: [t, x, y, z] in the world, asked for by LENS=<file> (filmcheck.mjs), so a thing put into a
+      place a film crosses is put clear of the lens's own way instead of being found in front of it afterwards */
+   const lens = OPT.lens ? LK.map((q, k) => [R[k].t, q[0], q[1], q[2]].map(v => +v.toFixed(3))).filter((q, k) => k % OPT.lens === 0 || R[k].cut) : undefined;
+-  return JSON.stringify({ film: NAME, secs: +END.toFixed(1), frames: R.length, ms: Math.round((performance.now() - t00) / R.length * 10) / 10, faults: F, lens, planted: C.planted, eyes: EYES || undefined, stance: OPT.stance ? Object.entries(STC).map(([k, s]) => { const m = (a) => a.sort((x, y) => x - y)[a.length >> 1]; return [k, +(s.n / FPS).toFixed(1), +(s.bad / FPS).toFixed(1), +m(s.h).toFixed(3), +s.h[0].toFixed(3), +m(s.k).toFixed(0), +s.k[s.k.length - 1].toFixed(0), +m(s.o).toFixed(0)]; }) : undefined });
++  if (GP) for (const f of F) if (f.take) { const r = R.find(r => r.t > f.t0 - 0.006); f.take = String(f.who).split(' and ').map(n => r && r.P[n] && r.P[n].c || '').join(' and '); }      // (the take that was on them then: most kinds are read when the film is over)
++  return JSON.stringify({ film: NAME, secs: +END.toFixed(1), frames: R.length, ms: Math.round(((GP ? GP.now() : performance.now()) - t00) / R.length * 10) / 10, faults: F, lens, absent: Object.keys(CAST).filter(n => !CAST[n] || !CAST[n].ready), read: Object.fromEntries(who.map(w => [w, [...SEENAT.values()].filter(S => S && S[w]).length]).filter(e => e[1])), cuts: GP ? GP.cuts : undefined, waits: GP ? GP.hand.waits || undefined : undefined, planted: C.planted, eyes: EYES || undefined, stance: OPT.stance ? Object.entries(STC).map(([k, s]) => { const m = (a) => a.sort((x, y) => x - y)[a.length >> 1]; return [k, +(s.n / FPS).toFixed(1), +(s.bad / FPS).toFixed(1), +m(s.h).toFixed(3), +s.h[0].toFixed(3), +m(s.k).toFixed(0), +s.k[s.k.length - 1].toFixed(0), +m(s.o).toFixed(0)]; }) : undefined });
++  };
++  if (GP) return (async () => { while (await GP.step((t) => { one(t); i++; })); return rest(); })();      // (each picture read in the very moment it would be drawn: whatever is laid on the lens or on a body for that picture alone is in it)
++  for (let t = 0; t < END - 0.02; t += dt * (CL ? CL(t) : 1), i++) one(t); return rest();
+ }
+diff --git a/tools/filmcheck/plant.js b/tools/filmcheck/plant.js
+index f47ea7f..efd88ab 100644
+--- a/tools/filmcheck/plant.js
++++ b/tools/filmcheck/plant.js
+@@ -1,14 +1,18 @@
+ /* tools/filmcheck/plant.js · A FAULT PUT INTO A FILM ON PURPOSE, so that the check is seen to find it (v35.0, 24 Dec 2026; the rule: every check is proved by breaking what it guards, never the real thing). Laid round a chapter's table by chapter.mjs when PLANT=<kind> is asked:
+    from the first second somebody stands in the picture, for as long as each kind needs, after the film has laid its own frame. plant.mjs asks them all of every chapter and says which were missed */
+-(kind, C, K) => { const film = K.NAME && C.films[K.NAME]; if (!film) return C; C.planted = kind === 'lens' || kind === 'left'; const dt = 1 / K.FPS, box = new THREE.Box3();
++(kind, C, K) => { const film = K.NAME && C.films[K.NAME]; if (!film) return C; C.planted = /^(lens|left|still|slide|rush)$/.test(kind); const dt = 1 / K.FPS, box = new THREE.Box3();
+   C.films[K.NAME] = () => { const [X, T, CL] = film(), all = C.people ? C.people() : cast, END = T.end != null ? T.end : T.stop; let P = null, Q = null, t0 = 0, base = null, S = null, D = null;
+-    const on = (p) => p && p.ready && !p.hidden && p.group.visible, tall = (p) => { let h = null; p.group.updateMatrixWorld(true); p.group.traverse(o => { if (!h && o.isBone && /hips$/i.test(o.name)) h = o; }); return h && h.getWorldPosition(K.V()).y - p.group.position.y > 0.74; };
++    const on = (p) => p && p.ready && !p.hidden && p.group.visible && (!C.from || window.__play.shows(p)), tall = (p) => { let h = null; p.group.updateMatrixWorld(true); p.group.traverse(o => { if (!h && o.isBone && /hips$/i.test(o.name)) h = o; }); return h && h.getWorldPosition(K.V()).y - p.group.position.y > 0.74; };
+     /* (a solid as high as a man on the floor that man stands on, a door on his own floor: the love spell's opening begins in a street four metres under its flats, where there is neither) */
+-    const solidFor = (p) => { const y = p.group.position.y; for (const s of C.solids ? C.solids() : solids) { if (s.position.y < -1) continue; box.setFromObject(s); if (box.min.y < y + 0.5 && box.max.y > y + 1.15) return box.clone(); } return null; }, doorFor = (p) => (C.doors ? C.doors() : []).map(q => q[1]).find(q => q && q.piv && Math.abs(q.piv.getWorldPosition(K.V()).y - p.group.position.y) < 0.7);
+-    const fits = (p) => kind === 'stoop' ? K.upright(p) && K.inSight(p) : kind === 'skin' || kind === 'wall' ? !!solidFor(p) : kind === 'door' ? !!doorFor(p) : true;
++    const nigh = (x, z) => !C.near || Math.hypot(x - window.__play.lens[0], z - window.__play.lens[2]) < C.near - 2;      // (where the check reads at all)
++    const solidFor = (p) => { const y = p.group.position.y; for (const s of C.solids ? C.solids() : solids) { if (s.position.y < -1) continue; box.setFromObject(s); if (box.min.y < y + 0.5 && box.max.y > y + 1.15 && nigh((box.min.x + box.max.x) / 2, (box.min.z + box.max.z) / 2)) return box.clone(); } return null; }, doorFor = (p) => (C.doors ? C.doors() : []).map(q => q[1]).find(q => { const w = q && q.piv && q.piv.getWorldPosition(K.V()); return w && Math.abs(w.y - p.group.position.y) < 0.7 && nigh(w.x, w.z); });
++    const fits = (p) => kind === 'stoop' ? K.upright(p) && K.inSight(p) : kind === 'skin' || kind === 'wall' ? !!solidFor(p) : kind === 'door' ? !!doorFor(p) : kind === 'glide' && C.from ? !/walk|run|jog|stride/i.test(p.cur || '') : true;      // (a glide is put on somebody who stands: who walks and is moved has steps)
+     return [{ begin: (a, s) => X.begin(a, s), end: () => { if (X.end) X.end(); if (kind === 'left') camera.position.y = 0.3; },
+-      frame: (t) => { X.frame(t); const g = () => P.group; if (kind === 'lens') { if (t > 2 && !S) { S = 1; yaw.position.x += 0.12; } return; } if (kind === 'left') return;
+-        if (!P) { const L = Object.values(all).filter(p => on(p) && tall(p) && fits(p)); if (t < 1 || !L.length || (kind === 'apart' && L.length < 2) || t > END - 3) return; [P, Q] = L; C.planted = true; t0 = t; base = [g().position.x, g().position.z, g().rotation.y]; }
++      frame: (t) => { X.frame(t); const g = () => P.group; if (kind === 'lens') { const Y = window.__play; if (C.from && !S) { if (!D || D.seg !== Y.seg) D = { seg: Y.seg, n: 0 }; D.n++; } if (t > 2 && !S && (!C.from || D.n > 20)) {      /* (inside a shot: the first picture out of the black has nothing before it) */
++          S = 1; C.planted = { t0: t }; yaw.position.x += 0.12; } if (C.from) { const l = window.__play.lens.slice(); if (S) l[0] += 0.12; window.__play.put = l; } return; }
++        /* (his own eyes: held dead still, slid along at a walk, run along; only what is read of the lens is changed, for three seconds of one of its shots) */
++        if (/^(still|slide|rush)$/.test(kind)) { const Y = window.__play, W = C.own ? C.own(K.NAME) : null, mine = W === true || (W && W.some(([a, b]) => t > a + 0.5 && t < b - 0.5)); Y.put = null; if (S === 9) return; if (!mine || Y.wait) { S = null; return; } if (!S || S.seg !== Y.seg) { S = { seg: Y.seg, t, l: Y.lens.slice() }; C.planted = { t0: t }; } const u = t - S.t, v = kind === 'slide' ? 1.2 : kind === 'rush' ? 3 : 0, l = S.l.slice(); l[0] += u * v; if (kind === 'rush') l[1] += 0.03 * Math.sin(u * 12); Y.put = l; if (u > 3) { S = 9; Y.put = null; } return; } if (kind === 'left') return;
++        if (!P) { const L = Object.values(all).filter(p => on(p) && tall(p) && fits(p)); if (t < 1 || !L.length || (kind === 'apart' && L.length < 2) || t > END - 3) return; [P, Q] = L; C.planted = { who: Object.keys(all).find(n => all[n] === P), t0: t }; t0 = t; base = [g().position.x, g().position.z, g().rotation.y]; }
+         const u = t - t0, n = Math.round(u / dt); if (!on(P)) return;
+         if (kind === 'snap') { if (n === 3) g().position.x += 0.15; }
+         else if (kind === 'spin') { if (n < 10) g().rotation.y += n * 0.2; }
+diff --git a/tools/filmcheck/plant.mjs b/tools/filmcheck/plant.mjs
+index f590f79..1202c49 100644
+--- a/tools/filmcheck/plant.mjs
++++ b/tools/filmcheck/plant.mjs
+@@ -1,14 +1,16 @@
+ /* tools/filmcheck/plant.mjs · THE CHECK'S OWN STRENGTH, CHAPTER BY CHAPTER: every kind of fault put into its opening film on purpose (plant.js; a stoop into its first ending as well: somebody must be standing), and whether the check finds it. A miss is a blind spot of the check or a word missing from that chapter's table.
+      QUICK=1 ENC_DIST=<a build> CHROMIUM_PATH=... node tools/filmcheck/plant.mjs [chapter ...]        [AT=4 how many at once] [FILM=open]        a line a chapter as it is done; exit 1 where a fault is missed
+    (thirteen openings a chapter: about half a minute each on a free processor) */
+-import { spawn } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { tables } from './chapter.mjs';
+-const HERE = path.dirname(fileURLToPath(import.meta.url)), KINDS = ['lens', 'left', 'snap', 'spin', 'buzz', 'glide', 'pace', 'apart', 'skin', 'wall', 'door', 'stoop'], WANT = process.argv.slice(2), CHS = WANT.length ? WANT : tables(), FILM = process.env.FILM || 'open', TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'plant-'));
+-const filmsOf = (k) => k && k !== 'stoop' ? [FILM] : [...new Set([FILM, 'endA'])], jobs = CHS.flatMap(c => ['', ...KINDS].map(k => [c, k])), got = {}; let missed = 0;
++import { spawn } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { byGame, tables, tableOf } from './chapter.mjs';
++const HERE = path.dirname(fileURLToPath(import.meta.url)), KINDS = ['lens', 'left', 'snap', 'spin', 'buzz', 'glide', 'pace', 'apart', 'skin', 'wall', 'door', 'stoop', 'still', 'slide', 'rush'], OWN = (c) => /\n\s+own: /.test(tableOf(c)), kindsOf = (c) => OWN(c) ? KINDS : KINDS.slice(0, 12),      // (the last three: his own eyes, for a chapter that says which seconds they are)
++  WANT = process.argv.slice(2), CHS = WANT.length ? WANT : tables(), openOf = (c) => process.env.FILM || (byGame(c) ? 'intro' : 'open'), TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'plant-'));
++const filmsOf = (k, c) => k && k !== 'stoop' ? [openOf(c)] : [...new Set([openOf(c), 'endA'])], jobs = CHS.flatMap(c => ['', ...kindsOf(c)].map(k => [c, k])), got = {}; let missed = 0;
+ /* one chapter's answers read: what is there with the fault and was not there without it */
+-function read(c) { const none = got[c], line = []; if (typeof none === 'string') { console.log(c + ': ' + none); missed++; return; } for (const k of KINDS) { const L = got[c + k]; if (typeof L === 'string') { line.push(k + ' ' + L); missed++; continue; }
+-    const key = (f) => [f.film, f.kind, f.who, f.note.replace(/-?\d+(\.\d+)?/g, '#')].join('|'), had = new Set(none.map(f => key(f) + f.t0)), found = L.filter(f => f.kind === k && !had.has(key(f) + f.t0)); if (found.length) line.push(k + ' found (' + found[0].who + ', ' + found[0].worst + ')'); else if (L.none) line.push(k + ': nobody there to try it on'); else { missed++; line.push(k.toUpperCase() + ' MISSED'); } } console.log(c + ': ' + line.join('; ')); }
+-const run = ([c, k]) => new Promise(ok => { const out = path.join(TMP, c + '-' + (k || 'none') + '.json'), q = spawn(process.execPath, [path.join(HERE, 'filmcheck.mjs'), ...filmsOf(k)], { env: { ...process.env, CH: c, PLANT: k, OUT: out, PAGES: '1' }, stdio: ['ignore', 'pipe', 'pipe'] }); let said = ''; q.stdout.on('data', d => { said += d; }); q.stderr.on('data', d => { said += d; });
+-  q.on('close', () => { try { const A = JSON.parse(fs.readFileSync(out, 'utf8')).films, bad = filmsOf(k).find(n => !A[n] || !A[n].faults); got[c + k] = bad ? 'DID NOT RUN: ' + bad + ' ' + ((A[bad] || {}).error || '') : filmsOf(k).flatMap(n => A[n].faults.filter(f => f.state !== 'meant').map(f => ({ ...f, film: n }))); if (!bad && k && !filmsOf(k).some(n => A[n].planted)) got[c + k].none = true; }
+-    catch { got[c + k] = 'DID NOT RUN: ' + said.split('\n').filter(l => /rror|NOT/.test(l)).slice(0, 2).join(' | ').slice(0, 200); } if (['', ...KINDS].every(x => c + x in got)) read(c); ok(); }); });
++function read(c) { const none = got[c], line = []; if (typeof none === 'string') { console.log(c + ': ' + none); missed++; return; } for (const k of kindsOf(c)) { const L = got[c + k], kind = k === 'rush' ? 'pace' : k; if (typeof L === 'string') { line.push(k + ' ' + L); missed++; continue; }
++    const key = (f) => [f.film, f.kind, f.who, f.note.replace(/-?\d+(\.\d+)?/g, '#')].join('|'), had = new Set(none.map(f => key(f) + f.t0)), found = L.filter(f => f.kind === kind && (k !== 'rush' || f.who === 'his own eyes') && !had.has(key(f) + f.t0)); if (found.length) line.push(k + ' found (' + found[0].who + ', ' + found[0].worst + ')'); else if (L.none) line.push(k + ': nobody there to try it on'); else { missed++; line.push(k.toUpperCase() + ' MISSED'); } } console.log(c + ': ' + line.join('; ')); }
++const run = ([c, k]) => new Promise(ok => { const out = path.join(TMP, c + '-' + (k || 'none') + '.json'), q = spawn(process.execPath, [path.join(HERE, 'filmcheck.mjs'), ...filmsOf(k, c)], { env: { ...process.env, CH: c, PLANT: k, OUT: out, PAGES: '1' }, stdio: ['ignore', 'pipe', 'pipe'] }); let said = ''; q.stdout.on('data', d => { said += d; }); q.stderr.on('data', d => { said += d; });
++  q.on('close', () => { try { const A = JSON.parse(fs.readFileSync(out, 'utf8')).films, bad = filmsOf(k, c).find(n => !A[n] || !A[n].faults); const near = (n, f) => { const p = A[n].planted; return !k || !p || p.t0 == null || (f.t1 >= p.t0 - 0.6 && f.t0 <= p.t0 + 4 && (!p.who || k === 'apart' || String(f.who).split(' and ').includes(p.who))); };      /* (what is found is the fault that was put in: at its own moment, on that person) */
++    got[c + k] = bad ? 'DID NOT RUN: ' + bad + ' ' + ((A[bad] || {}).error || '') : filmsOf(k, c).flatMap(n => A[n].faults.filter(f => f.state !== 'meant' && near(n, f)).map(f => ({ ...f, film: n }))); if (!bad && k && !filmsOf(k, c).some(n => A[n].planted)) got[c + k].none = true; }
++    catch { got[c + k] = 'DID NOT RUN: ' + said.split('\n').filter(l => /rror|NOT/.test(l)).slice(0, 2).join(' | ').slice(0, 200); } if (['', ...kindsOf(c)].every(x => c + x in got)) read(c); ok(); }); });
+ await Promise.all(Array.from({ length: +(process.env.AT || 4) }, async () => { while (jobs.length) await run(jobs.shift()); }));
+ fs.rmSync(TMP, { recursive: true, force: true }); console.log(missed ? missed + ' MISSED' : 'every fault put in was found, in ' + CHS.length + ' chapters'); process.exit(missed ? 1 : 0);
+diff --git b/tools/filmcheck/play.js b/tools/filmcheck/play.js
+new file mode 100644
+index 0000000..c8fcca3
+--- /dev/null
++++ b/tools/filmcheck/play.js
+@@ -0,0 +1,104 @@
++/* tools/filmcheck/play.js · A FILM PLAYED BY THE GAME ITSELF, A THIRTIETH OF A SECOND A PICTURE (v35.0, 25 Dec 2026, for the twenty chapters of episodes 1 to 4: their films are written in the engine's own words, camTo, yawTo, step, and only the engine's own player plays them).
++   Laid in every page before the game's own code where a chapter's table says `by: 'game'` (filmcheck.mjs). ONE CLOCK for everything the page reads (performance.now, Date.now, the frames' stamps, setTimeout, setInterval), moved by step() alone: the camera, every body's mixer, the timers and the chapter's own frame go on together, however long a
++   picture takes, and it stands still while something is still landing. Chances fall the same every time. (The recorder of tools/gpu/recany.mjs plays films the same way, to film them: how each film is begun is its own, WAY and END there; here it stands in each chapter's table.)
++     window.__play.hook(ctx)          the engine's kit, as the chapter's build() is handed it (the door, tools/lab/door.mjs): the lens, the scene, every mixer and whose file each body came from
++     await open()                     from the page as it opened to its opening film, the clock taken
++     await begin(film, how)           that film begun as play begins it. how: { from: the phase, as a save writes it; hand: 'hold' | 'tap' | 'round' (a film that waits on his hand), last: seconds of the wait he takes }
++     await step(read)                 one picture; false when the film is over. read(t), t the film's own second, is called IN THE VERY MOMENT THE PICTURE WOULD BE DRAWN, with whatever the engine lays on the lens and on the bodies for that picture alone (an operator's hand, ctx.lib.people) and takes off after it; not at all for a picture
++                                      nobody sees (under the full black). Then `lens` is where the camera stands ([x, y, z, fx, fy, fz, degrees, roll]) and `seg` which shot it is
++     table(C, K)                      a chapter's table made fit for page.js: its films as functions, its people and walls found where it does not say */
++(FPS) => {
++  const P = performance, now0 = P.now.bind(P), date0 = Date.now.bind(Date), raf0 = window.requestAnimationFrame.bind(window), caf0 = window.cancelAnimationFrame.bind(window), st0 = window.setTimeout.bind(window), ct0 = window.clearTimeout.bind(window), C = { on: false, vt: 0, base: 0 };
++  P.now = () => (C.on ? C.vt : now0()); Date.now = () => (C.on ? Math.round(C.base + C.vt) : date0());
++  const T = new Map(); let nid = 1048576; const call = (e) => { try { if (typeof e.fn === 'function') e.fn(...e.a); else (0, eval)(String(e.fn)); } catch (x) { st0(() => { throw x; }, 0); } };      // (what a timer throws is a page error still)
++  const fire = (id) => { const e = T.get(id); if (!e) return; if (e.every) { e.due = P.now() + e.every; arm(id, e); } else T.delete(id); call(e); }, arm = (id, e) => { if (!C.on) e.real = st0(() => fire(id), Math.max(0, e.due - now0())); };
++  const make = (fn, ms, every, a) => { const id = nid++, w = Math.max(0, +ms || 0), e = { fn, a, due: P.now() + w, every: every ? Math.max(1, w) : 0, real: 0 }; T.set(id, e); arm(id, e); return id; };
++  window.setTimeout = (fn, ms, ...a) => make(fn, ms, false, a); window.setInterval = (fn, ms, ...a) => make(fn, ms, true, a); window.clearTimeout = window.clearInterval = (id) => { const e = T.get(id); if (e) { ct0(e.real); T.delete(id); } else ct0(id); };
++  let gate = false, held = [], hid = 0; window.requestAnimationFrame = (f) => { if (!gate) return raf0((t) => { if (gate) held.push([++hid, f]); else f(t); }); held.push([++hid, f]); return hid; }; window.cancelAnimationFrame = (id) => { held = held.filter(h => h[0] !== id); caf0(id); };
++  const frame = (t) => { const h = held; held = []; for (const x of h) { try { x[1](t); } catch (e) { st0(() => { throw e; }, 0); } } }, E = () => window.__enc;
++  let chance = 7; Math.random = () => { chance = chance + 0x6D2B79F5 | 0; let t = Math.imul(chance ^ chance >>> 15, 1 | chance); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
++  const tick = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => r(); c.port2.postMessage(0); }), wait0 = (ms) => new Promise(r => st0(r, ms)), pending = () => { try { return E().loads().pending || 0; } catch { return 0; } };
++  const landed = async (ms = 300000) => { const t = now0(); let q = 0; while (now0() - t < ms) { if (pending()) q = 0; else if (++q > 3) return true; await wait0(20); } say(pending() + ' files still landing after five minutes'); };      // (never a film read without its people: on a full machine the master of episode 4 chapter 3 took over a minute)
++  /* his hand, in a film that waits on it: START after a second and a half, then a finger held, tapping, or going round */
++  const hand = { how: 'hold', st: null, waits: 0 }, press = () => { const G = E(), v = G && G.evState && G.evState(), H = hand; if (!v || v.done === true) { if (H.st && H.st.down) { try { G.evRelease(); } catch { /* it is gone */ } } H.st = null; return; } if (!H.st) { H.st = { t: C.vt, down: false, a: 0, n: 0 }; H.waits++; }
++    const S = H.st, secs = (C.vt - S.t) / 1000, host = document.getElementById('event'), pe = (k, x, y) => host.dispatchEvent(new PointerEvent(k, { clientX: x, clientY: y, pointerId: 7, pointerType: 'touch', isPrimary: true, bubbles: true, cancelable: true, buttons: k === 'pointerup' ? 0 : 1 }));
++    if (document.body.classList.contains('evbrief')) { if (secs > 1.5) { const r = document.getElementById('evBtn').getBoundingClientRect(); G.evPress(r.left + r.width / 2, r.top + r.height / 2); G.evRelease(); S.t = C.vt; } return; }
++    if (secs < 0.5) return; if (H.how === 'tap') { if (secs > 0.5 + S.n * 0.35) { G.evPress(); G.evRelease(); S.n++; } return; }
++    if (H.how === 'round') { const x = innerWidth / 2, y = innerHeight * 0.56, R = Math.min(innerWidth, innerHeight) * 0.24; if (!S.down) { S.down = true; G.evPress(x + R, y); return; } S.a += 2 * Math.PI / 3 / 30; pe('pointermove', x + R * Math.cos(S.a), y + R * Math.sin(S.a)); return; } if (!S.down) { S.down = true; G.evPress(); } };
++  /* one step of the clock: the timers that fall due, each at its own moment, then the frames */
++  const go = (ms) => { const to = C.vt + ms; for (let g = 0; g < 4000; g++) { let b = null, id = 0; for (const [k, e] of T) if (e.due <= to && (!b || e.due < b.due || (e.due === b.due && k < id))) { b = e; id = k; } if (!b) break; C.vt = Math.max(C.vt, b.due); if (b.every) b.due = Math.max(b.due, C.vt - 1000) + b.every; else T.delete(id); call(b); } C.vt = to; press(); frame(to); };
++  const fast = async (secs, until, by = 1 / 30) => { for (let t = 0, i = 0; t < secs; t += by, i++) { if (until && until()) return true; go(by * 1000); await tick(); if (i % 10 === 9 && pending()) await landed(); } return !!(until && until()); };
++  const real = (ms, until) => new Promise(done => { const t0 = now0(), on = () => raf0((t) => { frame(t); if (until()) return done(true); if (now0() - t0 > ms) return done(false); on(); }); on(); });
++  let K = null, L = null, READ = null, BAD = null; const MIX = new Map(), KEY = new WeakMap(), SHN = new WeakMap(), WHO = new WeakMap(), TRI = new Map(), ROOTS = new Set();
++  const say = (x) => { throw new Error(x); };
++  /* the picture that is being drawn. A CUT, by the engine's own rule (src/films/over.mjs): the lens further on than it could have gone by itself in a thirtieth of a second; and what comes up out of the black is another shot */
++  const picture = () => { if (!E().cine.active()) return; const f = document.getElementById('cineFade'), o = f ? +(f.style.opacity || 0) : 0; if (o >= 0.92) { Y.drawn = false; return; } const w = Y.lens, l = L, v = E().evState && E().evState(); Y.t = E().cine.t(); Y.wait = !!(v && v.done !== true); Y.zoom = 0;
++    if (w && !Y.drawn) Y.seg++; else if (w) { const dp = Math.hypot(l[0] - w[0], l[1] - w[1], l[2] - w[2]), da = Math.acos(Math.max(-1, Math.min(1, l[3] * w[3] + l[4] * w[4] + l[5] * w[5]))) * 57.2958, df = Math.abs(l[6] - w[6]), g = 1 / FPS; if (dp > 0.12 + 9 * g || da > 4 + 200 * g || df > 2 + 60 * g) { Y.seg++; Y.cuts.push(+Y.t.toFixed(3)); if (dp < 0.06 && da < 2) Y.zoom = df; } }
++    Y.drawn = true; Y.lens = l; try { READ(Y.t); } catch (e) { BAD = e; } };
++  const Y = (window.__play = {
++    n: 0, put: null, drawn: false, wait: false, lens: null, seg: 0, cuts: [], name: '', dur: 0, hand, now: now0, tried: [],
++    hook(ctx) { if (K === ctx) return; K = ctx; const A = ctx.THREE.AnimationMixer.prototype, u = A.update; A.update = function (d) { MIX.set(this.getRoot(), this); return u.call(this, d); };
++      const get = ctx.assetBytes; ctx.assetBytes = (k, ...r) => Promise.resolve(get(k, ...r)).then(b => { try { KEY.set(b, k); } catch { /* no buffer: nothing to remember */ } return b; });      // (whose file: told by the bytes it was read from, and carried by every clone in its userData)
++      const G = ctx.GLTFLoader.prototype, parse = G.parse; G.parse = function (b, path, ok, no) { return parse.call(this, b, path, (g) => { const k = KEY.get(b); if (k && g && g.scene) g.scene.userData.encKey = k; return ok(g); }, no); };
++      /* TRY=people, TRY=camera, or both (filmcheck.mjs): what the finale's own two shared libraries would do to this chapter if it asked for them, in their plainest form, before a line of it is written: everybody given to ctx.lib.people, and an operator's hand, a breath, steps and soft beginnings under every film */
++      const TR = window.__TRY || ''; if (/camera/.test(TR)) for (const k in window.__CHAPTERS__ || {}) { const c = window.__CHAPTERS__[k]; if (c && !c.filmLife) c.filmLife = { '*': { hand: 1, breath: 0.8, walk: 1, soft: 1 } }; } if (/people/.test(TR) && ctx.lib && ctx.lib.people) { const who = {}; for (let i = 0; i < 24; i++) who['n' + i] = { P: () => Y.tried[i] || null }; ctx.lib.people(ctx.THREE, { who }); } },
++    /* somebody as that library takes them: the chapter's own person, or the highest thing over a found body that holds nobody else, with its mixer */
++    raw(Q) { if (!Q.root) return Object.getPrototypeOf(Q); const n = (o) => { let k = 0; o.traverse(m => { if (m.isSkinnedMesh) k++; }); return k; }, k = n(Q.root); let g = Q.root; while (g.parent && g.parent !== K.scene && n(g.parent) === k) g = g.parent; return { key: Q.key, group: g, mixer: Q.mixer }; },
++    async open() { gate = true; if (E().setMuted) E().setMuted(true); document.getElementById('startBtn').click(); const ok = await real(240000, () => E().cine.active() || E().getState() === 'play'); const n = now0(); C.base = date0() - n; C.vt = n; C.on = true; for (const e of T.values()) ct0(e.real);
++      /* the picture itself is not drawn: only where the lens stood as it would have been */
++      const R = E().renderer; R.render = (s, c) => { if (s.matrixWorldAutoUpdate) s.updateMatrixWorld(); if (c.parent === null && c.matrixWorldAutoUpdate) c.updateMatrixWorld(); if (K && s === K.scene && c === K.camera && !L) { const m = c.matrixWorld.elements; L = [m[12], m[13], m[14], -m[8], -m[9], -m[10], c.fov, Math.atan2(m[1], m[5]) * 57.2958]; if (READ) picture(); } };
++      if (!ok) say('it did not begin'); return E().getState(); },
++    /* from which moment of play a film is begun, as play begins it */
++    async begin(name, how) { const O = how || {}; hand.how = O.hand || 'hold'; Y.name = name; Y.seg = 0; Y.cuts = []; Y.drawn = false; Y.lens = null;
++      if (name === 'intro') { if (!E().cine.active()) say('the opening is not playing'); await landed(); }
++      else { if (E().cine.active()) E().cine.skip(); if (!await fast(90, () => E().getState() === 'play')) say('play did not begin: ' + E().getState()); await landed(); await fast(3); await landed(); const phase = async (ph) => { if (!E().stage.applyPhase) say('this chapter has no phases'); E().stage.applyPhase(ph); await fast(1.2, () => E().cine.active()); await landed(); };
++        if (/^end[A-H]$/.test(name)) { if (O.from) { await phase(O.from); if (E().cine.active()) E().cine.skip(); } else { const Q = E().yaw, H = E().chapter && (E().chapter.shrine || (E().chapter.data && E().chapter.data.shrine)); if (H) { const dx = Q.position.x - H.x, dz = Q.position.z - H.z, d = Math.hypot(dx, dz) || 1, r = Math.min(d, 1.5); Q.position.x = H.x + dx / d * r; Q.position.z = H.z + dz / d * r; Q.rotation.y = Math.atan2(dx, dz); } }
++          const w = O.from ? 45 : 1; await fast(w, () => E().getState() === 'decide' || E().cine.active()); if (E().cine.active()) { E().cine.skip(); await fast(w, () => E().getState() === 'decide'); } if (E().getState() !== 'decide') { E().decide(); await fast(1); } if (E().getState() !== 'decide') say('the question did not open: ' + E().getState());
++          await fast(2); await landed(); const b = [...document.querySelectorAll('#choices button.choice')]['ABCDEFGH'.indexOf(name[3])]; if (!b) say('no such choice'); b.click(); if (!await fast(8, () => E().cine.active())) say('its scene did not begin: ' + E().getState()); }
++        else { if (O.from) await phase(O.from); let on = E().cine.active(); for (let i = 0; i < 40 && !on; i++) { if (E().kit.film(name, { layFirst: true, onDone() {} })) { on = true; break; } await fast(0.25); on = E().cine.active(); } if (!on) say('kit.film refused ' + name + ' in ' + O.from); } }
++      Y.dur = E().cine.dur(); return Y.dur; },
++    async step(read) { Y.n++; if (!E().cine.active()) return false; if (pending()) await landed(); READ = read; BAD = null; L = null; go(1000 / FPS); READ = null; if (!L) Y.drawn = false; if (BAD) throw BAD; await tick(); return E().cine.active(); },
++    /* whether anything of somebody is drawn at all: a piece of their body shown, on a layer this lens draws (a spirit stands on Spirit Vision's own, drawn only while that is open), not faded out */
++    shows(P) { let c = SHN.get(P); if (!c) SHN.set(P, c = { L: null, k: 0, at: -1, v: false }); if (c.at === Y.n) return c.v; c.at = Y.n; if (!c.L || Y.n - c.k > 30) { c.L = []; c.k = Y.n; P.group.traverse(o => { if (o.isSkinnedMesh) c.L.push(o); }); if (!c.L.length) c.L = null; }
++      let sight = 0; if (K.visionLayer != null) { const v = E().vision && E().vision(); if (v && v.r > 0.5) sight = 1 << K.visionLayer; } const mask = K.camera.layers.mask | sight; return (c.v = (c.L || []).some(m => { if (!(m.layers.mask & mask) || ![].concat(m.material).some(q => q && q.visible !== false && !(q.transparent && q.opacity < 0.08))) return false; for (let o = m; o; o = o.parent) if (!o.visible) return false; return true; })); },
++    /* the fight's own camera stands behind him on a boom (the tag mode): no lens left off its mount */
++    boom() { const t = E().tag && E().tag(); return !!(t && t.on); },
++    /* ---- for the tables */
++    /* where somebody IS: over the ground where their hips are, whatever takes them there (a path moves the group, a take may carry the body off it: Ton's 'give' steps 0.77 m from his mark); turned as the group is; there while everything over them is shown */
++    placed(root, hips, tl, tr) { const TH = K.THREE, a = new TH.Vector3(), b = new TH.Vector3(), v = new TH.Vector3(), q = new TH.Quaternion(), at = () => { (hips || root).updateWorldMatrix(true, false); return v.setFromMatrixPosition((hips || root).matrixWorld); }, foot = () => { root.updateWorldMatrix(true, false); return root.matrixWorld.elements[13]; }, move = (k, to) => { root.position[k] += to - at()[k]; root.updateWorldMatrix(true, true); };
++      const g = { real: root, position: { get x() { return at().x; }, set x(n) { move('x', n); }, get y() { return foot(); }, get z() { return at().z; }, set z(n) { move('z', n); } }, rotation: { get y() { root.updateWorldMatrix(true, false);
++        /* (which way somebody FACES: across the tops of their thighs, for a take may turn a body on its own and hand it over to its group afterwards: the tang-ki's `turn` in chapter 5; lying, or their thighs unknown, by the group) */
++        if (tl && tr) { tl.updateWorldMatrix(true, false); tr.updateWorldMatrix(true, false); a.setFromMatrixPosition(tl.matrixWorld).sub(b.setFromMatrixPosition(tr.matrixWorld)); if (Math.hypot(a.x, a.z) > 0.6 * a.length()) return Math.atan2(-a.z, a.x); } root.getWorldQuaternion(q); return Math.atan2(2 * (q.w * q.y + q.x * q.z), 1 - 2 * (q.x * q.x + q.y * q.y)); }, set y(n) { root.rotation.y += n - g.rotation.y; root.updateWorldMatrix(true, true); } }, get visible() { for (let o = root; o; o = o.parent) if (!o.visible) return false; return true; },
++        traverse: (f) => root.traverse(f), updateMatrixWorld: (a) => { root.updateWorldMatrix(true, false); root.updateMatrixWorld(a); }, updateWorldMatrix: (a, b) => root.updateWorldMatrix(a, b), getWorldQuaternion: (a) => root.getWorldQuaternion(a), getWorldPosition: (a) => a.set(at().x, foot(), at().z) }; return g; },
++    /* a person of a chapter's own making (mkPerson's, of whichever year: the late ones say their bones, takes and weights themselves, the early ones a group and a mixer), read the same way: the same one each time */
++    whole(P) { if (!P || !P.group || P.group.real) return P; let Q = WHO.get(P); if (Q) return Q; Q = Object.create(P); WHO.set(P, Q); let b = null; const look = () => { if (b || !P.ready) return b; const f = Y.body(P.group, P.key); if (f) b = f; return b; }, placed = Y.placed(P.group, null), own = (k) => P[k] !== undefined && P[k] !== null, has = (k, f) => Object.defineProperty(Q, k, { configurable: true, get: f });
++      has('hidden', () => false); has('group', () => (look() ? b.group : placed));      /* (shown or not: what is drawn says it, never a chapter's own flag: the master in the hall was `hidden` and seen for a minute) */ if (!own('bone')) has('bone', () => (look() ? b.bone : {})); if (!own('head') || !P.head.isBone) has('head', () => (look() ? b.head : null)); has('hips', () => (P.hips || (look() ? b.hips : null))); has('cur', () => (look() && b.cur) || (typeof P.cur === 'string' ? P.cur : ''));      /* (the take that is most of them as they are drawn: a chapter's own word may say Idle of somebody a film walks) */ if (!P.w || typeof P.w !== 'object') has('w', () => (look() ? b.w : {})); return Q; },
++    /* one body, whatever holds it: `root` anything over its skinned meshes. It reads as the people of the newer chapters do (page.js): where it stands is where its hips are over the ground */
++    body(root, key) { if (!root) return null; let mixer = null, skin = null; const bone = {}; root.traverse(o => { if (!mixer && MIX.has(o)) mixer = MIX.get(o); if (o.isSkinnedMesh) skin = skin || o; if (o.isBone) { const n = o.name.replace(/_\d+$/, ''); if (!bone[n]) bone[n] = o; } }); if (!mixer) for (let o = root.parent; o && !mixer; o = o.parent) if (MIX.has(o)) mixer = MIX.get(o); if (!skin) return null;
++      const find = (re) => { for (const n in bone) if (re.test(n)) return bone[n]; return null; }, hips = find(/hips$/i), head = find(/head$/i), group = Y.placed(root, hips, find(/left_?upleg$/i), find(/right_?upleg$/i));
++      const acts = () => (mixer && mixer._actions || []).filter(a => a.isRunning() || a.paused).map(a => [a.getClip().name, a.getEffectiveWeight()]).filter(a => a[1] > 0.02).sort((a, b) => b[1] - a[1]);
++      let k0 = key; for (let o = skin; o && !k0; o = o.parent) k0 = o.userData && o.userData.encKey; if (!k0) root.traverse(o => { if (o.isMesh && [].concat(o.material).some(q => q && /voldemort/i.test(q.name))) k0 = 'her'; });      /* (the game's own ghost: the engine's, no chapter's file) */
++      return { key: k0 || 'somebody', group, bone, head, hips, ready: true, hidden: false, get cur() { const a = acts(); return a.length ? a[0][0] : ''; }, get w() { return Object.fromEntries(acts()); }, mixer, root }; },
++    /* every body in the picture's own scene that nobody named: each once, by the root of the mixer that moves it, else by the highest thing over it that holds no other body */
++    bodies(had = []) { const own = new Set(), out = [], skins = [], hb = new Set(); for (const h of had) { const g = h && h.group && (h.group.real || h.group); if (g && g.traverse) g.traverse(o => { if (o.isBone) hb.add(o); }); } for (const h of had) if (h && h.group) (h.group.real || h.group).traverse && (h.group.real || h.group).traverse(o => { if (o.isSkinnedMesh) own.add(o); }); K.scene.traverse(o => { if (o.isSkinnedMesh && !own.has(o)) skins.push(o); }); const roots = new Set();
++      for (const s of skins) { let r = null; for (let o = s; o; o = o.parent) if (MIX.has(o)) { r = o; break; } if (!r) { const b = s.skeleton && s.skeleton.bones[0]; for (let o = s.parent; o && !r; o = o.parent) { let in_ = false; for (let q = b; q; q = q.parent) if (q === o) { in_ = true; break; } if (in_) r = o; } } if (r) roots.add(r); } const at = new Map(); for (const r of roots) { const b = Y.body(r); if (!b || !b.hips || hb.has(b.hips)) continue; const w = at.get(b.hips); if (w == null) { at.set(b.hips, out.length); out.push(b); } else if (out[w].key === 'somebody') out[w] = b; } return out; },      // (two sets of skins on one skeleton are one person: chapter 3's scolding woman)
++    /* WHAT IS DRAWN IN A WALL. The box that keeps the player's feet off a wheelchair or out from behind a counter is mostly air: somebody is in the thing only where the thing is (Amma's nurse stood 15 cm inside her chair's box and touched nothing; a shopkeeper stands all day in the box that shuts his counter). Its triangles are found the first time somebody is said to be in it.
++       touch(s, box, at(i) => [x, y, z], n, r): how many of n points lie within r of something drawn in it; stands(s, box, x, y, z, r): how far within r of that upright line, from knee to chest, something drawn in it comes; 0: nothing does */
++    trisIn(s, box) { let D = TRI.get(s); if (D) return D; const TH = K.THREE, bb = box.clone().expandByScalar(0.05), t = new TH.Triangle(), a = new TH.Matrix4(), b = new TH.Box3(); D = []; K.scene.traverse(m => { if (!m.isMesh || m.isSkinnedMesh || !m.geometry || !m.geometry.attributes.position) return; for (let o = m; o; o = o.parent) if (!o.visible || ROOTS.has(o)) return;      /* (what somebody wears or holds is no wall) */
++        if ([].concat(m.material).every(q => !q || q.visible === false || (q.transparent && q.opacity < 0.08))) return; const g = m.geometry; if (!g.boundingBox) g.computeBoundingBox(); for (let i = 0; i < (m.isInstancedMesh ? m.count : 1); i++) { m.updateWorldMatrix(true, false); if (m.isInstancedMesh) { m.getMatrixAt(i, a); a.premultiply(m.matrixWorld); } else a.copy(m.matrixWorld); if (!b.copy(g.boundingBox).applyMatrix4(a).intersectsBox(bb)) continue;
++        const p = g.attributes.position, x = g.index, N = x ? x.count : p.count; for (let j = 0; j + 2 < N && D.length < 60000; j += 3) { t.a.fromBufferAttribute(p, x ? x.getX(j) : j).applyMatrix4(a); t.b.fromBufferAttribute(p, x ? x.getX(j + 1) : j + 1).applyMatrix4(a); t.c.fromBufferAttribute(p, x ? x.getX(j + 2) : j + 2).applyMatrix4(a); if (bb.intersectsTriangle(t)) D.push(t.clone()); } } }); TRI.set(s, D); return D; },
++    /* (those of a thing's triangles within r of a box of the room: each refused by its own box first, tens of thousands in a tenth of a millisecond) */
++    about(s, box, lo, hi, r) { const D = Y.trisIn(s, box), B = D.B || (D.B = Float32Array.from(D.flatMap(t => [Math.min(t.a.x, t.b.x, t.c.x), Math.max(t.a.x, t.b.x, t.c.x), Math.min(t.a.y, t.b.y, t.c.y), Math.max(t.a.y, t.b.y, t.c.y), Math.min(t.a.z, t.b.z, t.c.z), Math.max(t.a.z, t.b.z, t.c.z)]))), out = []; for (let i = 0, k = 0; i < D.length; i++, k += 6) if (B[k] <= hi[0] + r && B[k + 1] >= lo[0] - r && B[k + 2] <= hi[1] + r && B[k + 3] >= lo[1] - r && B[k + 4] <= hi[2] + r && B[k + 5] >= lo[2] - r) out.push(D[i]); return out; },
++    touch(s, box, at, n, r) { const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity], P = []; for (let i = 0; i < n; i++) { const a = at(i); P.push(a); for (let j = 0; j < 3; j++) { lo[j] = Math.min(lo[j], a[j]); hi[j] = Math.max(hi[j], a[j]); } } const D = Y.about(s, box, lo, hi, r), p = new K.THREE.Vector3(), q = new K.THREE.Vector3(); let c = 0; for (const a of P) { p.fromArray(a); for (const t of D) { if (p.y < Math.min(t.a.y, t.b.y, t.c.y) - r || p.y > Math.max(t.a.y, t.b.y, t.c.y) + r || p.x < Math.min(t.a.x, t.b.x, t.c.x) - r || p.x > Math.max(t.a.x, t.b.x, t.c.x) + r) continue; t.closestPointToPoint(p, q); if (q.distanceToSquared(p) < r * r) { c++; break; } } } return c; },
++    stands(s, box, x, y, z, r) { const D = Y.about(s, box, [x, y + 0.45, z], [x, y + 1.25, z], r), p = new K.THREE.Vector3(), q = new K.THREE.Vector3(); let d = r; for (const h of [0.45, 0.65, 0.85, 1.05, 1.25]) { p.set(x, y + h, z); for (const t of D) { t.closestPointToPoint(p, q); d = Math.min(d, q.distanceTo(p)); } } return r - d; },
++    /* walls told as boxes (a chapter's blockers): things a person can be inside of. `grown`: how much wider than what is drawn each was made for his eye */
++    boxes(list, grown = 0, keep = () => true) { const TH = K.THREE, g = new TH.BoxGeometry(1, 1, 1), c = new TH.Vector3(), s = new TH.Vector3(); return (list || []).filter(b => b && b.isBox3 && !b.isEmpty()).filter(keep).map(b => { const m = new TH.Mesh(g); b.getCenter(c); b.getSize(s); m.position.copy(c); m.scale.set(Math.max(0.02, s.x - 2 * grown), Math.max(0.02, s.y), Math.max(0.02, s.z - 2 * grown)); m.updateMatrixWorld(true); return m; }); },
++    /* of a chapter's walls, those with something drawn in them: the others only keep the player out of a place (a kerb he may not step off, the edge of the ground), and nobody can be seen to stand in one */
++    real(list) { const TH = K.THREE, own = new Set(list), M = [], bb = new TH.Box3(), t = new TH.Triangle(), a = new TH.Matrix4(); K.scene.updateMatrixWorld(true); K.scene.traverse(m => { if (!m.isMesh || m.isSkinnedMesh || own.has(m) || !m.geometry || !m.geometry.attributes.position) return; const g = m.geometry; if (!g.boundingBox) g.computeBoundingBox(); const n = m.isInstancedMesh ? m.count : 1; for (let i = 0; i < n; i++) { if (m.isInstancedMesh) { m.getMatrixAt(i, a); a.premultiply(m.matrixWorld); } else a.copy(m.matrixWorld); M.push([m, a.clone(), g.boundingBox.clone().applyMatrix4(a)]); } });
++      return list.filter(s => { bb.setFromObject(s); bb.expandByScalar(-0.02); if (bb.isEmpty()) bb.setFromObject(s); for (const [m, w, b] of M) { if (!b.intersectsBox(bb)) continue; const p = m.geometry.attributes.position, x = m.geometry.index, N = x ? x.count : p.count, st = 3 * Math.max(1, Math.floor(N / 3 / 40000)); for (let i = 0; i + 2 < N; i += st) { t.a.fromBufferAttribute(p, x ? x.getX(i) : i).applyMatrix4(w); t.b.fromBufferAttribute(p, x ? x.getX(i + 1) : i + 1).applyMatrix4(w); t.c.fromBufferAttribute(p, x ? x.getX(i + 2) : i + 2).applyMatrix4(w); if (bb.intersectsTriangle(t)) return true; } } return false; }); },
++    /* what a table says nothing of, as twenty chapters have it: everybody of `cast` and `people` and every body nobody named; the walls of `walls` and `solids` with something drawn in them; the ground where each stands; every shot his own eyes */
++    table(Q, K1, H) { const from = Q.films; Q.from = from; Q.films = {}; for (const n of Object.keys(from)) Q.films[n] = () => [{ begin() {}, frame() {}, end() {}, step: () => Y.step() }, { end: Y.dur }];
++      const some = Q.people || (() => K1.everyone(H.cast, H.people)); Q.people = () => { const o = { ...some() }, n = {}; for (const k in o) if (!o[k] || !o[k].group) delete o[k]; for (const b of Y.bodies(Object.values(o))) { const k = b.key in o || n[b.key] ? b.key + ' ' + (n[b.key] = (n[b.key] || 1) + 1) : b.key; n[b.key] = n[b.key] || 1; o[k] = b; } for (const k in Q.names) if (o[k]) { const b = o[k]; delete o[k]; o[Q.names[k]] = b; } for (const k in o) { ROOTS.add(o[k].group.real || o[k].group); o[k] = Y.whole(o[k]); } if (window.__TRY && !Y.tried.length) for (const k in o) Y.tried.push(Y.raw(o[k])); return o; };
++      const set = { solids: () => Y.real([...H.walls, ...H.solids]), floor: (P) => P.group.position.y, seen: true, crowd: 0.4, seated: 'posture', near: 15, pace: () => ({ all: 1.7 }), own: () => true, moves: /seiza|prostrat|kneel|give|sleep|lying|crawl|squat/i, spirit: /^her$/, names: {} }; for (const k in set) if (Q[k] === undefined) Q[k] = set[k]; return Q; }
++  });
++}
+diff --git b/tools/filmcheck/see.mjs b/tools/filmcheck/see.mjs
+new file mode 100644
+index 0000000..45b401c
+--- /dev/null
++++ b/tools/filmcheck/see.mjs
+@@ -0,0 +1,16 @@
++/* tools/filmcheck/see.mjs · ONE MOMENT OF A FILM, PICTURE BY PICTURE (25 Dec 2026, v35.0): what the motion check names (a film, a second, a person) read in numbers, before anything is mended and again after it. For the chapters the game plays (episodes 1 to 4: tools/filmcheck/films/<key>.js with `by: 'game'`).
++     ENC_DIST=<a build> [LEAN=<lightpanda>] [FRAME=phone] [CHFILE=<an assembled chapter>] [TRY=people,camera] node tools/filmcheck/see.mjs <chapter> <film> <from s> <to s> [<who> | "<js>"] [every n]
++   Told who (a name of the check's lists: ton, 'botak 2'), a line a picture: the take most on the body, where their hips are over the ground, which way they face, how fast they go, whether they are drawn, the shot's number and the lens. Told nothing: everybody drawn, and the lens. Told a piece of js, its answer: evaluated in the chapter's own closure, `W` its people by those names, `G` the player (G.lens, G.seg) */
++import { chromium } from 'playwright'; import fs from 'node:fs'; import path from 'node:path'; import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:url'; import { LAUNCH } from '../../testlib.mjs'; import { feed } from './feed.mjs'; import { openDoor } from '../lab/door.mjs'; import { playFn, pageFn, byGame } from './chapter.mjs';
++const HERE = path.dirname(fileURLToPath(import.meta.url)), [, , CH, FILM, A, B, WHAT = '', EV = '1'] = process.argv, PHONE = process.env.FRAME === 'phone', DIST = process.env.ENC_DIST || path.join(HERE, '../../dist'), LEAN = process.env.LEAN; if (!B || !byGame(CH)) { console.error(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(0, 3).join('\n') + (B ? '\n' + CH + ' is not a chapter the game plays' : '')); process.exit(2); }
++const EACH = `(b) => { const g = b.group.position, y = b.group.rotation.y * 57.2958; return (b.cur || '').slice(0, 26).padEnd(27) + g.x.toFixed(3).padStart(9) + g.z.toFixed(3).padStart(9) + (y.toFixed(0) + '\\u00b0').padStart(6) + (G.shows(b) ? '' : ' not drawn'); }`, LENS = `' | shot ' + G.seg + ' lens ' + G.lens.slice(0, 3).map(v => v.toFixed(2)).join(' ') + ' ' + G.lens[6].toFixed(0) + '\\u00b0'`;
++const EXPR = !WHAT ? `Object.keys(W).filter(n => W[n].ready && G.shows(W[n])).map(n => n + ' ' + (${EACH})(W[n])).join(' ; ') + ${LENS}` : /^[\w' ]+$/.test(WHAT) ? `(() => { const b = W[${JSON.stringify(WHAT)}]; if (!b) return 'nobody of that name; there are: ' + Object.keys(W).join(', '); const p = [b.group.position.x, b.group.position.z], o = window.__seeWas, v = o ? Math.hypot(p[0] - o[0], p[1] - o[1]) * 30 / ${+EV} : 0; window.__seeWas = p; return (${EACH})(b) + (v.toFixed(2) + ' m/s').padStart(10) + ${LENS}; })()` : WHAT;
++const a = fs.readdirSync(DIST + '/assets').find(f => f.startsWith(CH + '.') && f.endsWith('.js')), F = await feed(DIST, a, openDoor(fs.readFileSync(process.env.CHFILE || path.join(DIST, 'assets', a), 'utf8')), CH); let b, q = null;
++if (LEAN) { const port = 17000 + (process.pid * 97) % 15000; q = spawn(LEAN, ['serve', '--host', '127.0.0.1', '--port', String(port), '--http-max-host-open', '32', '--http-max-concurrent', '256', '--disable-metrics', '--log-level', 'error'], { env: { ...process.env, LIGHTPANDA_DISABLE_TELEMETRY: 'true' }, stdio: 'ignore' }); process.on('exit', () => q.kill()); for (let n = 0; !b; n++) try { b = await chromium.connectOverCDP('ws://127.0.0.1:' + port); } catch (x) { if (n > 400) throw x; await new Promise(o => setTimeout(o, 50)); } }
++else b = await chromium.launch({ executablePath: LAUNCH.executablePath, timeout: LAUNCH.timeout, args: ['--no-sandbox', '--disable-gpu', '--disable-gpu-compositing', '--disable-accelerated-2d-canvas', '--disable-software-rasterizer'] });
++const c = LEAN ? b.contexts()[0] || await b.newContext() : await b.newContext(PHONE ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true } : { viewport: { width: 960, height: 540 }, deviceScaleFactor: 1 }), p = await c.newPage(), T = LEAN ? p : c; p.on('pageerror', e => console.log('PAGEERROR', String(e.stack || e.message).slice(0, 600)));
++if (LEAN) await p.addInitScript("if (typeof window.createImageBitmap !== 'function') window.createImageBitmap = async () => ({ width: 2, height: 2, close() {} });"); if (process.env.TRY) await T.addInitScript('window.__TRY = ' + JSON.stringify(process.env.TRY)); await T.addInitScript(playFn()); await T.addInitScript(fs.readFileSync(path.join(HERE, 'glstub.js'), 'utf8'));
++await p.goto(F.url + '?ch=' + CH + '&opt=lightWarm:0,preroll:0', { waitUntil: 'commit' }); await p.waitForFunction(() => !!window.__enc && !!document.getElementById('startBtn') && typeof window.__labEval === 'function', null, { timeout: 240000, polling: 60 }); await p.evaluate(() => window.__play.open());
++const r = await p.evaluate(async ({ fn, FILM, A, B, EXPR, EV }) => { const how = await window.__labEval('(' + fn + ')("", { from: ' + JSON.stringify(FILM) + ' })'); if (how == null || how === 'null') throw new Error('its table has no such film'); const G = window.__play, dur = await G.begin(FILM, JSON.parse(how)), out = [FILM + ', ' + dur.toFixed(1) + ' s']; const W = window.__labEval('(' + fn + ')("", { people: true })'), f = window.__labEval('(W, G) => (' + EXPR + ')'); let n = 0, past = false;
++  const read = (t) => { if (t > B) { past = true; return; } if (t < A || n++ % EV) return; let v; try { v = f(W, G); } catch (e) { v = 'ERR ' + e.message; } out.push(t.toFixed(3) + ' s  ' + (typeof v === 'string' ? v : JSON.stringify(v))); }; while (!past && await G.step(read)); return out; }, { fn: pageFn(CH), FILM, A: +A, B: +B, EXPR, EV: +EV });
++console.log(r.join('\n')); process.exit(0);
+diff --git a/tools/filmcheck/words.mjs b/tools/filmcheck/words.mjs
+index b3ed1ad..f468869 100644
+--- a/tools/filmcheck/words.mjs
++++ b/tools/filmcheck/words.mjs
+@@ -58,10 +58,11 @@ export function judge(seen, { CH, ran, raw = ran, may } = {}) {
+ }
+ 
+ /* the finale's own page (its closure's door open): every body's near skin asked for and its hooks laid, whoever is in the picture; then the look */
+-const OWNER = '(o) => { for (let q = o; q; q = q.parent) { const Q = people.find(Q => Q.group === q); if (Q) return Q.key; } return ""; }';
++/* (an older chapter may keep no list of its people: then nobody owns a thing by name) */
++const ALL = '(typeof people === "undefined" ? [] : people)', OWNER = '(o) => { for (let q = o; q; q = q.parent) { const Q = ' + ALL + '.find(Q => Q.group === q); if (Q) return Q.key; } return ""; }';
+ export async function seenIn(p) { const go = (js) => p.evaluate(js => window.__labEval(js), js);
+-  await go('(() => { for (const Q of people) if (Q.o && Q.o.fullFilm && Q.lv && !Q.lv[0] && typeof fullOn === "function") fullOn(Q); })()'); for (let i = 0; i < 100 && await go('people.some(Q => Q.ready && Q.o && Q.o.fullFilm && Q.lv && !Q.lv[0])'); i++) await new Promise(r => setTimeout(r, 60));
+-  return go(`(() => { if (typeof filmLightHook === "function") for (const Q of people) if (Q.ready && Q.group) filmLightHook(Q); return (${look})(THREE, [scene], ${OWNER}); })()`); }
++  await go('(() => { for (const Q of ' + ALL + ') if (Q.o && Q.o.fullFilm && Q.lv && !Q.lv[0] && typeof fullOn === "function") fullOn(Q); })()'); for (let i = 0; i < 100 && await go(ALL + '.some(Q => Q.ready && Q.o && Q.o.fullFilm && Q.lv && !Q.lv[0])'); i++) await new Promise(r => setTimeout(r, 60));
++  return go(`(() => { if (typeof filmLightHook === "function") for (const Q of ${ALL}) if (Q.ready && Q.group) filmLightHook(Q); return (${look})(THREE, [scene], ${OWNER}); })()`); }
+ 
+ /* BY HAND, ANY CHAPTER */
+ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+diff --git a/tools/lab/door.mjs b/tools/lab/door.mjs
+index 4f83004..1b3811d 100644
+--- a/tools/lab/door.mjs
++++ b/tools/lab/door.mjs
+@@ -1,8 +1,8 @@
+ /* door.mjs · A DOOR INTO A CHAPTER'S OWN CLOSURE, for a check or a lab: openDoor(source) gives the chapter back with window.__labEval (code evaluated inside its scope) and F1.curFilm (the film being played), or throws.
+    ANY OTHER CHAPTER (v35.0, 24 Dec 2026, R238: the older chapters' turn) is opened at the head of its build(), which every one of the twenty-five has once: what is asked there is asked long after build() has run, and sees everything in it.
+    A chapter whose people play by the engine's cast module (src/faces/cast.mjs) keeps a named mark at its end, and its curFilm by itself; one built before that (up to build 173) is opened where its films were wrapped */
+-const NEW = '/* FILMS-DOOR */', OLD = "FILMSAPI.end = wrap(FILMSAPI.end, 'end'); }", HEAD = '\n  function build(ctx) {\n', FRAME = 'X.frame = (t) => { const r = f0.call(X, t);', EVAL = '\n    window.__labEval = (src) => eval(src);\n';
++const NEW = '/* FILMS-DOOR */', OLD = "FILMSAPI.end = wrap(FILMSAPI.end, 'end'); }", HEAD = '\n  function build(ctx) {\n', FRAME = 'X.frame = (t) => { const r = f0.call(X, t);', EVAL = '\n    window.__labEval = (src) => eval(src);\n', HOOK = '    if (window.__play) window.__play.hook(ctx);\n';      // (HOOK: where the motion check plays a chapter's films by the game itself, tools/filmcheck/play.js; nothing where nobody laid it)
+ export function openDoor(s, more = '') {
+   if (s.includes('window.__labEval')) return s; const one = (a) => s.split(a).length === 2;
+-  if (one(NEW)) return s.replace(NEW, () => NEW + EVAL + more); if (!one(OLD)) { if (!one(HEAD) || more) throw new Error('the door has no place in this chapter'); return s.replace(HEAD, () => HEAD.slice(0, -1) + EVAL); } if (one(FRAME)) s = s.replace(FRAME, () => 'F1.curFilm = X; ' + FRAME); return s.replace(OLD, () => OLD + EVAL + more);
++  if (one(NEW)) return s.replace(NEW, () => NEW + EVAL + more); if (!one(OLD)) { if (!one(HEAD) || more) throw new Error('the door has no place in this chapter'); return s.replace(HEAD, () => HEAD.slice(0, -1) + EVAL + HOOK); } if (one(FRAME)) s = s.replace(FRAME, () => 'F1.curFilm = X; ' + FRAME); return s.replace(OLD, () => OLD + EVAL + more);
+ }

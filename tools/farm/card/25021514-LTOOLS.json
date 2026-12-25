@@ -1,8 +1,8 @@
 {
- "id": "25015956-CITY",
- "by": "CITY",
- "commit": "0c3270d75f76294fe46d56f5808e49d663a692ba",
- "rank": 1,
+ "id": "25021514-LTOOLS",
+ "by": "L-TOOLS",
+ "commit": "c897d8261836bd046c25d62cb00eedd663140cb6",
+ "rank": 1.0,
  "jobs": [
   {
    "name": "motion check",
@@ -29,5 +29,5 @@
    "want": "build browser"
   }
  ],
- "patch": "25015956-CITY.patch"
+ "patch": "25021514-LTOOLS.patch"
 }
