@@ -1,0 +1,907 @@
+diff --git a/docs/SEAMS.md b/docs/SEAMS.md
+--- a/docs/SEAMS.md
++++ b/docs/SEAMS.md
+@@ -88,6 +88,7 @@
+ | event kind `echo` | v33.0 (the ninety-third seam; e5c5's exchange, R28/R29: "the mini game of holding the circle while banging is seriously lame and not fun at all"; his tap, "Answer it beat for beat"): ANSWER IT, a call and its answer on one line low in the middle (#evEcho): the chapter's `beats` knocked by it (`onCall(i, n)`) as a light runs along the line; the line laid again (`onCue`); the light runs it once more at the same pace and every dot is tapped as the light reaches it: a finger anywhere (every finger its own), a click, Space, E, Enter, F, J or K, each by its own time stamp on the engine's ladder (`tol`: PERFECT 45, GREAT 105, GOOD 180, SLIGHT 300 ms), told (`onTap(j, grade, err)`; a stray `onTap(-1, 'extra')`), a dot let pass told (`onMiss(j)`); taps before the answer's light sets off never counted; `pass` the share of `credit` kept, less `extraCost` a stray; `hold` its last picture; answers { ok, score, perfect, great, good, slight, misses, extra, early, taps, grades, errs }; its picture `echo`; nothing paid (the chapter pays, through evCut); fixturetest echoDemo, echoAbsent, echoExact, echoGrades, echoMissed, echoStrays, echoRealTap, echoKey, echoGoneAfter; the HUD net's state `echo` | — |
+ | `kit.press(k, { secs, cine })` | v29.0: THE PRESSURE (e5c1's three o'clock, plan §8.3, §12: "Like my head was in a vice"): the picture pressed in from every edge by k (0..1): the image near each edge pushed toward the middle by the same pixels from all four (a band as deep as the screen is half wide; the middle untouched), a dark edge closing in behind it, colour draining from the edges with a slight colour split there; eased to k over `secs` on wall time (0: at once); painted in play and the panels over it, in a film only when asked (`cine: true`); every beat of `kit.pulse` presses a little harder; `kit.pressState()` the read. One copy of the drawn frame and one full-screen quad of three samples after both passes (the smear's path: no render target, no light, no material of the world's touched), only while k > 0; its one small program built at the first call, so `kit.press(0)` from build() compiles it under the curtain; in a film's letterbox it presses from the band's edges; kitReset (and leaving a chapter) takes it back. fixturetest pressSeam (absent, warmed, on, eased off, the picture read at the edges and the middle, a film that has not asked and one that has) and pressClearedByReset. 81st seam | — (nothing copied or drawn) |
+ | v33.0's film pieces (seams 94 to 108) | THE FINALE'S (e5c5; docs/V33.0-E5C5-SEAMS.md, each still opt-in and proven by the fixture): `kit.grade(g, { secs })` the film's look (94: black, contrast, colour, glow, grain, vignette, shadows' and highlights' tints; `skin: 1`, v35.0: a face keeps its own hue and strength under it, its light going half the way: every look by name of the older chapters' films has it, the finale's names none and is as it was); `kit.focus({ at, range, blur, edge })` a lens focused by distance, films only (95; `edge: true`, 25 Dec 2026: an outline kept: a sharp head before a soft room keeps the edge the game drew, the room soft up to it, for one small pass at the depth's size; not named, the picture is as it was to the last bit); a film step's slow time under a quick moment (96); `motionLive` the hold kind by the phone's own stillness (97); `decideScene` the question over the picture (98); the night's map on the outcome card (99); `closing` a film after the season's last card (100); `api.roll` credits (101); `api.title` a film's titles (102); `cardOver` the chapter's title over the live picture (103: built, no chapter uses it since R92); echo's `strict: true`, a tap off the beat is a miss and spoils its dot (104); `kit.pop`'s `cine: true` and the tone `red` (105); `kit.smear`'s `cine: true` and `trail` seconds, a motion blur in a film (106); a stage's `preroll({ intro })`: an iterator whose every step stages one coming film shot, each drawn once by the engine through a film's own passes under the curtain, its `finally` putting the world back, the engine waiting after each until the graphics process has really drawn it, 12 s at most (107: R109; the finale's opening, 31 cuts); a stage's `depthLod(on)`: told before and after the soft focus's depth pass, which may so draw the stage's lighter bodies (108); a chapter's `introBeds: [names]`, the loops its opening plays under itself, unpacked with its cues before it begins (109); DON'T MOVE one finger's, the one that pressed START and stayed, still from where a hand on the mouse is first felt, asked for again after a call; the choice's `guard` seconds (docs/V33.0-E5C5-SEAMS.md section 13) | — (as before) |
++| `playUnder` | v35.0 (25 Dec 2026; the card of every save watched as it goes; the 118th seam): PLAY BEGINS UNDER ITS CARD. A chapter lays a saved phase on play's own first frame, and play began only when the card had gone: through its going the player saw the place as its build left it, from where he had saved, and was then thrown to where the phase puts him. `true`: play begins while the card is still black, its first frames pass under it, and the card goes over the game as it is played; only where no opening film has just been. A stage that has `warmPhase(phase)` is asked, as that card begins, to unpack the sounds the saved phase says first. Proven by fixturetest (playUnderAbsent, playUnder); a chapter that declares it by `node waystest.mjs <key> --card`, every save it can write | — (play begins when the card has gone); the finale lays its phase under the card itself |
+ | `render.curtainRest` | v35.0 (25 Dec 2026; the wait measured; the 117th seam): THE ENGINE RESTS UNDER THE BLACK. While a loading screen stands over the world, the engine's frame is worked out four times a second instead of as often as the screen can, and the time goes to what is being waited for. Nothing is drawn there either way; the forced frames at its end are drawn as ever; the loading word, the clock and the sounds do not hang on it. For a chapter whose readiness is not counted in its own frames. Proven by fixturetest (curtainRestAbsent, curtainRest) | the frames run on under the black; e5c5 |
+ | `ctx.cullBySphere(root, x, y, z, r, seen)` / `ctx.cullTurns()` | v35.0 (R157, R239: the older chapters' crowds on a phone; the hundred-and-fifteenth seam): WHO IS NOT IN THE PICTURE NEED NOT BE POSED. The sphere a chapter gives round a person's clone (v15: his meshes are not drawn while it is outside the lens) may carry a word of its own, `seen`: it is called at every drawing the sphere stands in the picture of (and at every shadow drawing of whoever casts one), after everything has moved and before anything is drawn. A chapter whose crowd wears the bones of a few bodies out of sight poses those there, for that moment, with the time that has gone by since; nobody in the picture is ever a drawing late. `cullTurns()` counts the drawings that have asked: where it stands still nothing is being drawn, and such a body is posed in its own tick as ever. With `?opt=poseSeen:0` it stands still and every `seen` is called at every drawing, so everybody is posed as before; the net and the motion check, which read every body, in the picture or not, set it so. Used by e4c3 (26 bodies for forty people: play 36.8 to 25.5 ms at a mid phone's speed) | — (no word given: the sphere hides and shows as it always did) |
+ | `ctx.faces` | v34.0 (build 173, R170 and R178; the hundred-and-tenth seam): THE EXPRESSION ENGINE (`src/faces`): a person's whole face for one moment of the clock, from the line's acting note, its own voice's lips, a real person's brows, lids and cheeks under it, the one who listens; `load(key)` the file of a chapter's lines (`assets/faces-<chapter>.json`), `person`/`ready`/`face`, a head of sixty-nine shapes (`hdOf`…) drawn from our own list a point (`fxLay`…). SINCE 25 DEC 2026: `film()` may say `shot`, the film's second its present shot began at: no blink is carried over a cut (absent: as before); whoever lights a face by a shade of its own reads `fcLidS` (how much of this place is lid now) and `fcShut` (how far down it is) under `#ifdef FC_LIDS`; the engine itself tells the cast how many points the picture has (`px`, main.js), so that no lash is drawn thinner than one. docs/V34.0-FACES-PLAN.md, docs/FACE-STANDARD.md section 5; fixturetest facesAbsent, facesClock, facesDrawn, facesLight. e5c5 | — (nothing asked, nothing drawn) |
+diff --git a/fixturetest.mjs b/fixturetest.mjs
+--- a/fixturetest.mjs
++++ b/fixturetest.mjs
+@@ -763,6 +763,13 @@
+     const o = { said, nothing: N[0] === 'shell far table cup body', people: A[0] === 'body shell far table cup', near: B[0] === 'body cup table shell far', byTurn: D[0] === 'shell far table cup body turn', back: Z[0] === N[0], picture: same(A[1], B[1]) && same(A[1], Z[1]) && same(A[1], N[1]) && new Set(A[1]).size > 6 }; return Object.values(o).every(v => v === true) ? true : { o, l: [N[0], A[0], B[0], D[0], Z[0]] };
+   } finally { R.encFront = was; R.setRenderTarget(wasT); rt.dispose(); for (const q of own) q.dispose(); }
+ }).catch(e => String(e && e.message || e)); K.frontSeam = front === true; if (!K.frontSeam) console.log('front seam:', JSON.stringify(front)); }
++/* v35.0 (25 Dec 2026, H-OWED) · PLAY BEGINS UNDER ITS CARD (the hundred-and-eighteenth seam, `playUnder: true`): the fixture declares none, and its play begins when the card has gone, as ever. Declared, play is there while the card is still black, more than one of its
++   frames has passed before the card begins to go, the card lies over what play lays over everything, and it is the same play when it has gone (begun once); and the stage has been asked, once and before play, to unpack what the phase says first */
++{ const c = await b.newContext({ viewport: { width: 900, height: 600 } }), q = await c.newPage(); q.on('pageerror', e => errs.push('pageerror (play under the card): ' + e.message)); try {
++  const go = async (on) => { await q.goto(PAGE + (PAGE.includes('?') ? '&' : '?') + 'ch=chtest', { waitUntil: 'load', timeout: 180000 }); await q.waitForFunction(() => !!window.__enc, null, { timeout: 180000 }); return q.evaluate((on) => new Promise(done => { const E = window.__enc, S = E.stage, el = document.getElementById('chapter'), u0 = S.updateNotes, o = { declared: E.chapter.playUnder === true, black: 0, going: 0, after: 0, z: 0, seen: [], warm: [] }; S.warmPhase = (p) => o.warm.push(E.getState());
++      if (on) E.chapter.playUnder = true; S.updateNotes = function (...a) { if (E.getState() === 'play') { const k = el.classList; if (k.contains('hide')) { if (++o.after === 3) { S.updateNotes = u0; delete S.warmPhase; done(o); } } else { if (k.contains('in')) o.black++; else o.going++; o.z = +getComputedStyle(el).zIndex; } } return u0.apply(this, a); };
++      const w = setInterval(() => { const s = E.getState() + ' ' + (el.classList.contains('hide') ? 'gone' : el.classList.contains('in') ? 'black' : 'going'); if (o.seen[o.seen.length - 1] !== s) o.seen.push(s); if (o.after > 2) clearInterval(w); }, 15); document.getElementById('startBtn').click(); }), on); };
++  const a = await go(false), r = await go(true); K.playUnderAbsent = !a.declared && a.black === 0 && a.going === 0 && a.after === 3 && !a.warm.length; K.playUnder = r.black >= 2 && r.after === 3 && r.z === 14 && r.warm.join() === 'chapter' && r.seen.filter(s => s.startsWith('play')).join() === 'play black,play going,play gone'; if (!K.playUnderAbsent || !K.playUnder) console.log('play under the card:', JSON.stringify([a, r])); } finally { await c.close(); } }
+ /* v35.0 (25 Dec 2026, H-LOAD) · THE ENGINE RESTS UNDER THE BLACK (the hundred-and-seventeenth seam, `render: { curtainRest: true }`): how many of the page's own frames the engine works out under a loading screen that a stage not ready holds for sixty of them: every one where nothing is declared, four a second where it is, and play comes all the same.
+    Each of those sixty is told to the page as a sixtieth of a second, whatever it took: held against a clock the count hung on the machine (with sixteen browsers on it a page has four frames in two seconds) */
+ { const c = await b.newContext({ viewport: { width: 900, height: 600 } }), q = await c.newPage(); q.on('pageerror', e => errs.push('pageerror (curtain rest): ' + e.message)); try {
+diff --git a/shell.html b/shell.html
+--- a/shell.html
++++ b/shell.html
+@@ -3483,6 +3483,10 @@
+    behind the words so they read over a lit room */
+ #chapter.over{background:radial-gradient(ellipse 70% 55% at 50% 50%,rgba(0,0,0,.62) 0%,rgba(0,0,0,.34) 55%,rgba(0,0,0,.1) 100%)}
+ #chapter.over .chapCard{text-shadow:0 2px 18px rgba(0,0,0,.85),0 0 4px rgba(0,0,0,.7)}
++/* v35.0 (seam 118, a chapter's playUnder): play has begun behind the black, and what it lays over everything (a brief's window, a button) stays
++   behind it until it has gone; the sound's own button is seen through it all, as ever */
++#chapter.under{z-index:14}
++body:has(#chapter.under) #mute{z-index:15}
+ .chapCard{text-align:center;padding:24px;max-width:min(760px,92vw)}
+ .chapCard .stencil{color:var(--seal);letter-spacing:.24em;margin-bottom:20px}
+ .chapCard .stencil.ep{color:#8A91A0;font-size:.86rem;margin-bottom:8px}   /* v6.0: the case above the chapter, one step dimmer */
+diff --git a/src/main.js b/src/main.js
+--- a/src/main.js
++++ b/src/main.js
+@@ -24570,7 +24570,14 @@
+    black anywhere. Only after an opening film (a Continue still gets the black card: the world is being placed behind
+    it). Absent, nothing about the card changes: the class is never set and worldCovered asks what it always asked. Proven
+    by fixturetest (cardOverAbsent, cardOverOn) */
+-function playChapterCard(then, afterFilm = false, over = false) {
++/* v35.0 · THE HUNDRED-AND-EIGHTEENTH SEAM, a chapter's `playUnder: true`: PLAY BEGINS UNDER ITS CARD (25 Dec 2026, H-OWED, watching the card of every save go: "Black over everything while the scene is already running behind it" is
++   what the card was written for, and nothing ran). A chapter lays a saved phase on play's own first frame (v9.3), and play began once the card had GONE: for the nine tenths of a second of its going the player saw the place as its build left
++   it, from the spot he had saved at, in another phase's light, a bare hand of his in the corner, and was then thrown to where the phase puts him; twenty of the twenty-four older chapters did it. Declared, play begins while the card is
++   still black: its first frames (the heaviest: the phase laid, what it shows first drawn) pass under it, and the card goes over the game as it is played. What play puts over everything waits behind the card until it has gone. Only where
++   no opening film has just been: play goes on from that one's last picture. Absent, as ever. Proven by fixturetest (playUnderAbsent, playUnder) and, for a chapter that declares it, by `node waystest.mjs <key> --card` */
++const underDrawn = (go) => { let n = 0, done = false; const t0 = performance.now(), end = () => { if (!done) { done = true; go(); } }, f = () => { if (++n >= 4 && performance.now() - t0 > 140) end(); else requestAnimationFrame(f); }; requestAnimationFrame(f); setTimeout(end, 2500); };      // (four of the page's frames, and time for three of the engine's own)
++function playChapterCard(then, afterFilm = false, over = false, under = false) {
++  if (under) packLoad(CH_KEY).then(() => { if (stage && stage.warmPhase) stage.warmPhase(kitPhase); }).catch(e => console.error('warmPhase', e));      // (what the saved phase says first is unpacked while the card stands: it is asked for on play's first frame, and what is not unpacked by then is not heard)
+   const el = ui.chapter;
+   el.classList.remove('hide');
+   if (over) { el.classList.add('over'); ui.hud.classList.add('hide'); }
+@@ -24613,13 +24620,14 @@
+          a loading screen — and says so, rather than dropping the player into
+          an empty night. The cap means a lost fetch can't hold it forever:
+          past it we proceed and models pop in late, exactly like today.     */
+-      whenWorldReady(() => {
++      const go = () => {
+         el.style.transition = '';            // hand it back to the stylesheet
+         void el.offsetWidth;
+         el.style.opacity = '';
+         el.classList.remove('in');
+-        setTimeout(() => { el.classList.add('hide'); el.classList.remove('over'); then(); }, CARD_FADE);
+-      }, WORLD_CAP, false, afterFilm);
++        setTimeout(() => { el.classList.add('hide'); el.classList.remove('over', 'under'); if (!under) then(); }, CARD_FADE);
++      };
++      whenWorldReady(under ? () => { el.classList.add('under'); then(); forceDraw = Math.max(forceDraw, 3); underDrawn(go); } : go, WORLD_CAP, false, afterFilm);
+     }, CARD_HOLD);
+   };
+   if (goingDark) return cover();     // (25 Dec 2026: the screen is black already, under goDark's cover: nothing to fade to, and the title must not be seen through a card half up as that cover goes)
+@@ -24677,7 +24685,7 @@
+     queueVoice();                  // his own voice, two seconds in
+     autosave(true);                // the run is recorded from its first moment
+     markReached(CH_KEY);           // and the chapter is open in the selector from now on (v5.12)
+-  }, !!intro, !!(intro && CH.cardOver));   // v19.0: after a film, the card says no "Loading…"; v33.0 (seam 103): over the picture
++  }, !!intro, !!(intro && CH.cardOver), !intro && CH.playUnder === true);   // v19.0: after a film, the card says no "Loading…"; v33.0 (seam 103): over the picture; v35.0 (seam 118): play begins under it
+ 
+   /* v8.2: BEFORE the branch, not inside the film's arm. This used to sit
+      below, on the film path only — so a chapter entered with no film (the
+diff --git a/masters/v32.0/parts/a_head.js b/masters/v32.0/parts/a_head.js
+--- a/masters/v32.0/parts/a_head.js
++++ b/masters/v32.0/parts/a_head.js
+@@ -98,6 +98,7 @@
+   const DATA = {
+     id: 4,
+     episode: 5,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     /* (the casebook's own title: v23.3) */
+     title: 'The Thing In The Tree',
+     cardLabel: 'Chapter 4',
+diff --git a/src/chapters/e5/e5c4.js b/src/chapters/e5/e5c4.js
+--- a/src/chapters/e5/e5c4.js
++++ b/src/chapters/e5/e5c4.js
+@@ -631,6 +631,7 @@
+   const DATA = {
+     id: 4,
+     episode: 5,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     /* (the casebook's own title: v23.3) */
+     title: 'The Thing In The Tree',
+     cardLabel: 'Chapter 4',
+@@ -14526,6 +14527,7 @@
+       arrivals: ARRIVALS, keepIn: KEEP, grounds: GROUNDS, groundAt: flatGround, pileVia: PILE_VIA,
+       get phase() { return phase; },
+       setPhase, applyPhase,
++      warmPhase: (p) => warm(String(p || 'in').split(':')[0]),      // (under Continue's card: seam 118)
+       presets: PRESETS,
+       /* (Spirit Vision opened or shut by the player: c_play.js onVision) */
+       onVision,
+diff --git a/masters/v32.0/parts/d_play.js b/masters/v32.0/parts/d_play.js
+--- a/masters/v32.0/parts/d_play.js
++++ b/masters/v32.0/parts/d_play.js
+@@ -108,6 +108,7 @@
+       arrivals: ARRIVALS, keepIn: KEEP, grounds: GROUNDS, groundAt: flatGround, pileVia: PILE_VIA,
+       get phase() { return phase; },
+       setPhase, applyPhase,
++      warmPhase: (p) => warm(String(p || 'in').split(':')[0]),      // (under Continue's card: seam 118)
+       presets: PRESETS,
+       /* (Spirit Vision opened or shut by the player: c_play.js onVision) */
+       onVision,
+diff --git a/masters/v31.0/parts/a_head.js b/masters/v31.0/parts/a_head.js
+--- a/masters/v31.0/parts/a_head.js
++++ b/masters/v31.0/parts/a_head.js
+@@ -125,6 +125,7 @@
+   const DATA = {
+     id: 3,
+     episode: 5,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     /* (the casebook's own title: v23.3) */
+     title: 'The Room That Didn’t Want Us There',
+     cardLabel: 'Chapter 3',
+diff --git a/src/chapters/e5/e5c3.js b/src/chapters/e5/e5c3.js
+--- a/src/chapters/e5/e5c3.js
++++ b/src/chapters/e5/e5c3.js
+@@ -268,6 +268,7 @@
+   const DATA = {
+     id: 3,
+     episode: 5,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     /* (the casebook's own title: v23.3) */
+     title: 'The Room That Didn’t Want Us There',
+     cardLabel: 'Chapter 3',
+@@ -9474,6 +9475,7 @@
+       arrivals: ARRIVALS, keepIn: KEEP, grounds: GROUNDS, groundAt: flatGround, pileVia: PILE_VIA,
+       get phase() { return phase; },
+       setPhase, applyPhase,
++      warmPhase: (p) => warm(String(p || 'room').split(':')[0]),      // (under Continue's card: seam 118)
+       presets: PRESETS,
+       /* (Spirit Vision opened or shut by the player: c_play.js onVision) */
+       onVision,
+diff --git a/masters/v31.0/parts/d_play.js b/masters/v31.0/parts/d_play.js
+--- a/masters/v31.0/parts/d_play.js
++++ b/masters/v31.0/parts/d_play.js
+@@ -107,6 +107,7 @@
+       arrivals: ARRIVALS, keepIn: KEEP, grounds: GROUNDS, groundAt: flatGround, pileVia: PILE_VIA,
+       get phase() { return phase; },
+       setPhase, applyPhase,
++      warmPhase: (p) => warm(String(p || 'room').split(':')[0]),      // (under Continue's card: seam 118)
+       presets: PRESETS,
+       /* (Spirit Vision opened or shut by the player: c_play.js onVision) */
+       onVision,
+diff --git a/masters/v30.0/parts/a_head.js b/masters/v30.0/parts/a_head.js
+--- a/masters/v30.0/parts/a_head.js
++++ b/masters/v30.0/parts/a_head.js
+@@ -114,6 +114,7 @@
+   const DATA = {
+     id: 2,
+     episode: 5,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     /* (the casebook's own title: v23.3) */
+     title: 'The Language I Couldn’t Understand',
+     cardLabel: 'Chapter 2',
+diff --git a/src/chapters/e5/e5c2.js b/src/chapters/e5/e5c2.js
+--- a/src/chapters/e5/e5c2.js
++++ b/src/chapters/e5/e5c2.js
+@@ -259,6 +259,7 @@
+   const DATA = {
+     id: 2,
+     episode: 5,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     /* (the casebook's own title: v23.3) */
+     title: 'The Language I Couldn’t Understand',
+     cardLabel: 'Chapter 2',
+@@ -9045,11 +9046,11 @@
+               'u52mrtin', 'u52mrtout'],                                      // (the night's trains, fourteen seconds each: the first of them went by without a sound)
+       safe: ['u52mrtin', 'u52mrtout', 'u52scrape', 'u52espresso', 'u52moto', 'u52bus', 'u52car', 'u52gecko', 'u52vison', 'u52visoff', 'u52heart', 'u52stcold', 'u52stlook', 'u52phi1', 'u52phi4',
+              'u52grn1', 'u52grn2', 'u52grn3', 'u52grn4', 'u52moan1', 'u52moan2', 'u52moan3', 'u52flicker', 'u52rattle', 'u52sttug'],
+-      tug: ['u52creak', 'u52yank', 'u52oof', 'u52heart', 'u52car', 'u52m3beat', 'u52tap', 'u52sttug', 'u52stspent', 'u52rspawn1', 'u52rspawn2', 'u52rspawn3',
++      tug: ['u52mrtin', 'u52mrtout', 'u52creak', 'u52yank', 'u52oof', 'u52heart', 'u52car', 'u52m3beat', 'u52tap', 'u52sttug', 'u52stspent', 'u52rspawn1', 'u52rspawn2', 'u52rspawn3',
+             'u52rgood1', 'u52rgood2', 'u52rgood3', 'u52roff1', 'u52roff2', 'u52rmiss1', 'u52rmiss2', 'u52rmiss3', 'u52wraith1', 'u52wraith2', 'u52wraith3',
+             'u52grl1', 'u52grl2', 'u52grl3', 'u52grn1', 'u52grn2', 'u52grn3', 'u52grn4', 'u52phi2', 'u52phi3'],
+-      sit: ['u52tap', 'u52glass', 'u52espresso', 'u52moto', 'u52bus', 'u52car', 'u52vison', 'u52visoff', 'u52heart'],
+-      ask: ['u52moto', 'u52bus', 'u52car', 'u52vison', 'u52visoff', 'u52heart', 'u52stthread']
++      sit: ['u52mrtin', 'u52mrtout', 'u52tap', 'u52glass', 'u52espresso', 'u52moto', 'u52bus', 'u52car', 'u52vison', 'u52visoff', 'u52heart'],
++      ask: ['u52mrtin', 'u52mrtout', 'u52moto', 'u52bus', 'u52car', 'u52vison', 'u52visoff', 'u52heart', 'u52stthread']
+     };
+     function warm(p) {
+       if (!warmSounds) return;
+@@ -10619,6 +10620,7 @@
+       arrivals: ARRIVALS, keepIn: KEEP, grounds: GROUNDS, groundAt: flatGround,
+       get phase() { return phase; },
+       setPhase, applyPhase,
++      warmPhase: (p) => warm(String(p || 'close').split(':')[0]),      // (under Continue's card: seam 118)
+       presets: PRESETS,
+       /* (Spirit Vision opened or shut by the player: c_play.js onVision) */
+       onVision,
+diff --git a/masters/v30.0/parts/d_play.js b/masters/v30.0/parts/d_play.js
+--- a/masters/v30.0/parts/d_play.js
++++ b/masters/v30.0/parts/d_play.js
+@@ -102,6 +102,7 @@
+       arrivals: ARRIVALS, keepIn: KEEP, grounds: GROUNDS, groundAt: flatGround,
+       get phase() { return phase; },
+       setPhase, applyPhase,
++      warmPhase: (p) => warm(String(p || 'close').split(':')[0]),      // (under Continue's card: seam 118)
+       presets: PRESETS,
+       /* (Spirit Vision opened or shut by the player: c_play.js onVision) */
+       onVision,
+diff --git a/masters/v30.0/parts/c_play.js b/masters/v30.0/parts/c_play.js
+--- a/masters/v30.0/parts/c_play.js
++++ b/masters/v30.0/parts/c_play.js
+@@ -939,11 +939,11 @@
+               'u52mrtin', 'u52mrtout'],                                      // (the night's trains, fourteen seconds each: the first of them went by without a sound)
+       safe: ['u52mrtin', 'u52mrtout', 'u52scrape', 'u52espresso', 'u52moto', 'u52bus', 'u52car', 'u52gecko', 'u52vison', 'u52visoff', 'u52heart', 'u52stcold', 'u52stlook', 'u52phi1', 'u52phi4',
+              'u52grn1', 'u52grn2', 'u52grn3', 'u52grn4', 'u52moan1', 'u52moan2', 'u52moan3', 'u52flicker', 'u52rattle', 'u52sttug'],
+-      tug: ['u52creak', 'u52yank', 'u52oof', 'u52heart', 'u52car', 'u52m3beat', 'u52tap', 'u52sttug', 'u52stspent', 'u52rspawn1', 'u52rspawn2', 'u52rspawn3',
++      tug: ['u52mrtin', 'u52mrtout', 'u52creak', 'u52yank', 'u52oof', 'u52heart', 'u52car', 'u52m3beat', 'u52tap', 'u52sttug', 'u52stspent', 'u52rspawn1', 'u52rspawn2', 'u52rspawn3',
+             'u52rgood1', 'u52rgood2', 'u52rgood3', 'u52roff1', 'u52roff2', 'u52rmiss1', 'u52rmiss2', 'u52rmiss3', 'u52wraith1', 'u52wraith2', 'u52wraith3',
+             'u52grl1', 'u52grl2', 'u52grl3', 'u52grn1', 'u52grn2', 'u52grn3', 'u52grn4', 'u52phi2', 'u52phi3'],
+-      sit: ['u52tap', 'u52glass', 'u52espresso', 'u52moto', 'u52bus', 'u52car', 'u52vison', 'u52visoff', 'u52heart'],
+-      ask: ['u52moto', 'u52bus', 'u52car', 'u52vison', 'u52visoff', 'u52heart', 'u52stthread']
++      sit: ['u52mrtin', 'u52mrtout', 'u52tap', 'u52glass', 'u52espresso', 'u52moto', 'u52bus', 'u52car', 'u52vison', 'u52visoff', 'u52heart'],
++      ask: ['u52mrtin', 'u52mrtout', 'u52moto', 'u52bus', 'u52car', 'u52vison', 'u52visoff', 'u52heart', 'u52stthread']
+     };
+     function warm(p) {
+       if (!warmSounds) return;
+diff --git a/masters/v30.0/chapter.json b/masters/v30.0/chapter.json
+--- a/masters/v30.0/chapter.json
++++ b/masters/v30.0/chapter.json
+@@ -4,8 +4,8 @@
+  "old": "masters/v30.0/assemble.py",
+  "ahead": {
+   "why": "Darren's moving face, begun and set aside on 24 Dec 2026 (R180, commit bcf2597a): not in the game yet",
+-  "file": "28a6a65213d57d675f563db35f8b5fa9d2067fc9",
+-  "made": "5287d6a2a3e3f04c10126ebabaad6c22c6d3cf54"
++  "file": "74db124c9533b7361bdc688b894b51ad7ad51bf5",
++  "made": "88f1e0274c6f8b412cbc2b17a79d60b59c1a46d0"
+  },
+  "script": {
+   "file": "script/lines.json",
+diff --git a/masters/v29.0/parts/a_head.js b/masters/v29.0/parts/a_head.js
+--- a/masters/v29.0/parts/a_head.js
++++ b/masters/v29.0/parts/a_head.js
+@@ -107,6 +107,7 @@
+   const DATA = {
+     id: 1,
+     episode: 5,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     /* (the casebook's own title: v23.3) */
+     title: 'The Love Spell That Followed Me Home',
+     cardLabel: 'Chapter 1',
+diff --git a/src/chapters/e5/e5c1.js b/src/chapters/e5/e5c1.js
+--- a/src/chapters/e5/e5c1.js
++++ b/src/chapters/e5/e5c1.js
+@@ -263,6 +263,7 @@
+   const DATA = {
+     id: 1,
+     episode: 5,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     /* (the casebook's own title: v23.3) */
+     title: 'The Love Spell That Followed Me Home',
+     cardLabel: 'Chapter 1',
+@@ -14316,6 +14317,7 @@
+       arrivals: ARRIVALS, keepIn: KEEP, grounds: GROUNDS, groundAt: flatGround,
+       get phase() { return phase; },
+       setPhase, applyPhase,
++      warmPhase: (p) => warm(String(p || 'room').split(':')[0]),      // (under Continue's card: seam 118)
+       presets: PRESETS,
+       plan: { ROOM, STREET, FLAT, STATION, SPOT, ROOMTHINGS, FLATTHINGS, KNEEL, LIE, BOWLHELD, BOWL_S, SURGE, bowlLook },
+       /* (PLAY.md: the chant across the keepsake, the breaking and the cord, and the beds a film may write) */
+diff --git a/masters/v29.0/parts/d_play.js b/masters/v29.0/parts/d_play.js
+--- a/masters/v29.0/parts/d_play.js
++++ b/masters/v29.0/parts/d_play.js
+@@ -94,6 +94,7 @@
+       arrivals: ARRIVALS, keepIn: KEEP, grounds: GROUNDS, groundAt: flatGround,
+       get phase() { return phase; },
+       setPhase, applyPhase,
++      warmPhase: (p) => warm(String(p || 'room').split(':')[0]),      // (under Continue's card: seam 118)
+       presets: PRESETS,
+       plan: { ROOM, STREET, FLAT, STATION, SPOT, ROOMTHINGS, FLATTHINGS, KNEEL, LIE, BOWLHELD, BOWL_S, SURGE, bowlLook },
+       /* (PLAY.md: the chant across the keepsake, the breaking and the cord, and the beds a film may write) */
+diff --git a/masters/v28.0/parts/a_head.js b/masters/v28.0/parts/a_head.js
+--- a/masters/v28.0/parts/a_head.js
++++ b/masters/v28.0/parts/a_head.js
+@@ -93,6 +93,7 @@
+   const DATA = {
+     id: 5,
+     episode: 4,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     /* (the casebook's own title until Chad names one: v23.3) */
+     title: 'The House With Nine Prai',
+     cardLabel: 'Chapter 5',
+diff --git a/src/chapters/e4/e4c5.js b/src/chapters/e4/e4c5.js
+--- a/src/chapters/e4/e4c5.js
++++ b/src/chapters/e4/e4c5.js
+@@ -347,6 +347,7 @@
+   const DATA = {
+     id: 5,
+     episode: 4,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     /* (the casebook's own title until Chad names one: v23.3) */
+     title: 'The House With Nine Prai',
+     cardLabel: 'Chapter 5',
+@@ -18105,6 +18106,7 @@
+       arrivals: ARRIVALS, keepIn: KEEP, grounds: GROUNDS, groundAt: flatGround, things: FLOOR.things,
+       get phase() { return phase; },
+       setPhase, applyPhase, onVision,
++      warmPhase: (p) => { if (/^fight/.test(p || '') && warmSounds) warmSounds(FS_WARM.concat(FIGHT.LINES)); },      // (under Continue's card: seam 118)
+       presets: PRESETS,
+       plan: { FLOOR, SPOT },
+       info: () => ({ phase, mark: mark(), t: +dayClock.t.toFixed(2), queued: lineQ.length, heard: [...heard], until: +speak.until.toFixed(2),
+diff --git a/masters/v28.0/parts/d_play.js b/masters/v28.0/parts/d_play.js
+--- a/masters/v28.0/parts/d_play.js
++++ b/masters/v28.0/parts/d_play.js
+@@ -104,6 +104,7 @@
+       arrivals: ARRIVALS, keepIn: KEEP, grounds: GROUNDS, groundAt: flatGround, things: FLOOR.things,
+       get phase() { return phase; },
+       setPhase, applyPhase, onVision,
++      warmPhase: (p) => { if (/^fight/.test(p || '') && warmSounds) warmSounds(FS_WARM.concat(FIGHT.LINES)); },      // (under Continue's card: seam 118)
+       presets: PRESETS,
+       plan: { FLOOR, SPOT },
+       info: () => ({ phase, mark: mark(), t: +dayClock.t.toFixed(2), queued: lineQ.length, heard: [...heard], until: +speak.until.toFixed(2),
+diff --git a/masters/v27.0/parts/a_head.js b/masters/v27.0/parts/a_head.js
+--- a/masters/v27.0/parts/a_head.js
++++ b/masters/v27.0/parts/a_head.js
+@@ -116,6 +116,7 @@
+   const DATA = {
+     id: 4,
+     episode: 4,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'The Woman Who Rose From Her Wheelchair',
+     cardLabel: 'Chapter 4',
+     cardTitle: 'The Woman Who Rose From Her Wheelchair',
+diff --git a/src/chapters/e4/e4c4.js b/src/chapters/e4/e4c4.js
+--- a/src/chapters/e4/e4c4.js
++++ b/src/chapters/e4/e4c4.js
+@@ -116,6 +116,7 @@
+   const DATA = {
+     id: 4,
+     episode: 4,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'The Woman Who Rose From Her Wheelchair',
+     cardLabel: 'Chapter 4',
+     cardTitle: 'The Woman Who Rose From Her Wheelchair',
+diff --git a/masters/v26.0/parts/a_head.js b/masters/v26.0/parts/a_head.js
+--- a/masters/v26.0/parts/a_head.js
++++ b/masters/v26.0/parts/a_head.js
+@@ -248,6 +248,7 @@
+   const DATA = {
+     id: 3,
+     episode: 4,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'I Finally Found My Answers',
+     cardLabel: 'Chapter 3',
+     cardTitle: 'I Finally Found My Answers',
+diff --git a/src/chapters/e4/e4c3.js b/src/chapters/e4/e4c3.js
+--- a/src/chapters/e4/e4c3.js
++++ b/src/chapters/e4/e4c3.js
+@@ -248,6 +248,7 @@
+   const DATA = {
+     id: 3,
+     episode: 4,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'I Finally Found My Answers',
+     cardLabel: 'Chapter 3',
+     cardTitle: 'I Finally Found My Answers',
+diff --git a/masters/v25.0/parts/a_head.js b/masters/v25.0/parts/a_head.js
+--- a/masters/v25.0/parts/a_head.js
++++ b/masters/v25.0/parts/a_head.js
+@@ -178,6 +178,7 @@
+   const DATA = {
+     id: 2,
+     episode: 4,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'Not Every Master Should Be Trusted',
+     cardLabel: 'Chapter 2',
+     cardTitle: 'Not Every Master Should Be Trusted',
+diff --git a/src/chapters/e4/e4c2.js b/src/chapters/e4/e4c2.js
+--- a/src/chapters/e4/e4c2.js
++++ b/src/chapters/e4/e4c2.js
+@@ -178,6 +178,7 @@
+   const DATA = {
+     id: 2,
+     episode: 4,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'Not Every Master Should Be Trusted',
+     cardLabel: 'Chapter 2',
+     cardTitle: 'Not Every Master Should Be Trusted',
+diff --git a/masters/up/e4c1/parts/head_words.js b/masters/up/e4c1/parts/head_words.js
+--- a/masters/up/e4c1/parts/head_words.js
++++ b/masters/up/e4c1/parts/head_words.js
+@@ -1,6 +1,7 @@
+   const DATA = {
+     id: 1,
+     episode: 4,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'The Master I Did Not Know',
+     cardLabel: 'Chapter 1',
+     cardTitle: 'The Master I Did Not Know',
+diff --git a/src/chapters/e4/e4c1.js b/src/chapters/e4/e4c1.js
+--- a/src/chapters/e4/e4c1.js
++++ b/src/chapters/e4/e4c1.js
+@@ -144,6 +144,7 @@
+   const DATA = {
+     id: 1,
+     episode: 4,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'The Master I Did Not Know',
+     cardLabel: 'Chapter 1',
+     cardTitle: 'The Master I Did Not Know',
+diff --git a/masters/up/e3c5/parts/head_words.js b/masters/up/e3c5/parts/head_words.js
+--- a/masters/up/e3c5/parts/head_words.js
++++ b/masters/up/e3c5/parts/head_words.js
+@@ -1,6 +1,7 @@
+   const DATA = {
+     id: 5,
+     episode: 3,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'The Children On My Altar',
+     cardLabel: 'Chapter 5',
+     cardTitle: 'The Children On My Altar',
+diff --git a/src/chapters/e3/e3c5.js b/src/chapters/e3/e3c5.js
+--- a/src/chapters/e3/e3c5.js
++++ b/src/chapters/e3/e3c5.js
+@@ -160,6 +160,7 @@
+   const DATA = {
+     id: 5,
+     episode: 3,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'The Children On My Altar',
+     cardLabel: 'Chapter 5',
+     cardTitle: 'The Children On My Altar',
+diff --git a/masters/up/e3c4/parts/head.js b/masters/up/e3c4/parts/head.js
+--- a/masters/up/e3c4/parts/head.js
++++ b/masters/up/e3c4/parts/head.js
+@@ -39,6 +39,7 @@
+   const DATA = {
+     id: 4,
+     episode: 3,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'The Pieces That Answered',
+     cardLabel: 'Chapter 4',
+     cardTitle: 'The Pieces That Answered',
+diff --git a/src/chapters/e3/e3c4.js b/src/chapters/e3/e3c4.js
+--- a/src/chapters/e3/e3c4.js
++++ b/src/chapters/e3/e3c4.js
+@@ -39,6 +39,7 @@
+   const DATA = {
+     id: 4,
+     episode: 3,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'The Pieces That Answered',
+     cardLabel: 'Chapter 4',
+     cardTitle: 'The Pieces That Answered',
+diff --git a/masters/up/e3c3/parts/head.js b/masters/up/e3c3/parts/head.js
+--- a/masters/up/e3c3/parts/head.js
++++ b/masters/up/e3c3/parts/head.js
+@@ -47,6 +47,7 @@
+   const DATA = {
+     id: 3,
+     episode: 3,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'The Dance On Buddha Day',
+     cardLabel: 'Chapter 3',
+     cardTitle: 'The Dance On Buddha Day',
+diff --git a/src/chapters/e3/e3c3.js b/src/chapters/e3/e3c3.js
+--- a/src/chapters/e3/e3c3.js
++++ b/src/chapters/e3/e3c3.js
+@@ -47,6 +47,7 @@
+   const DATA = {
+     id: 3,
+     episode: 3,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'The Dance On Buddha Day',
+     cardLabel: 'Chapter 3',
+     cardTitle: 'The Dance On Buddha Day',
+diff --git a/masters/up/e3c2/parts/head.js b/masters/up/e3c2/parts/head.js
+--- a/masters/up/e3c2/parts/head.js
++++ b/masters/up/e3c2/parts/head.js
+@@ -49,6 +49,7 @@
+   const DATA = {
+     id: 2,
+     episode: 3,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'The Hands That Moved',
+     cardLabel: 'Chapter 2',
+     cardTitle: 'The Hands That Moved',
+diff --git a/src/chapters/e3/e3c2.js b/src/chapters/e3/e3c2.js
+--- a/src/chapters/e3/e3c2.js
++++ b/src/chapters/e3/e3c2.js
+@@ -49,6 +49,7 @@
+   const DATA = {
+     id: 2,
+     episode: 3,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'The Hands That Moved',
+     cardLabel: 'Chapter 2',
+     cardTitle: 'The Hands That Moved',
+diff --git a/masters/up/e3c1/parts/head.js b/masters/up/e3c1/parts/head.js
+--- a/masters/up/e3c1/parts/head.js
++++ b/masters/up/e3c1/parts/head.js
+@@ -46,6 +46,7 @@
+   const DATA = {
+     id: 1,
+     episode: 3,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'The Luck I Went Looking For',
+     cardLabel: 'Chapter 1',
+     cardTitle: 'The Luck I Went Looking For',
+diff --git a/src/chapters/e3/e3c1.js b/src/chapters/e3/e3c1.js
+--- a/src/chapters/e3/e3c1.js
++++ b/src/chapters/e3/e3c1.js
+@@ -46,6 +46,7 @@
+   const DATA = {
+     id: 1,
+     episode: 3,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'The Luck I Went Looking For',
+     cardLabel: 'Chapter 1',
+     cardTitle: 'The Luck I Went Looking For',
+diff --git a/masters/up/e2c5/parts/head.js b/masters/up/e2c5/parts/head.js
+--- a/masters/up/e2c5/parts/head.js
++++ b/masters/up/e2c5/parts/head.js
+@@ -39,6 +39,7 @@
+     items: ['torch'],
+     id: 5,
+     episode: 2,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'The Last Question',
+     cardLabel: 'Chapter 5',
+     cardTitle: 'The Last Question',
+diff --git a/src/chapters/e2/e2c5.js b/src/chapters/e2/e2c5.js
+--- a/src/chapters/e2/e2c5.js
++++ b/src/chapters/e2/e2c5.js
+@@ -39,6 +39,7 @@
+     items: ['torch'],
+     id: 5,
+     episode: 2,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'The Last Question',
+     cardLabel: 'Chapter 5',
+     cardTitle: 'The Last Question',
+diff --git a/masters/up/e2c4/parts/head.js b/masters/up/e2c4/parts/head.js
+--- a/masters/up/e2c4/parts/head.js
++++ b/masters/up/e2c4/parts/head.js
+@@ -28,6 +28,7 @@
+   const DATA = {
+     id: 4,
+     episode: 2,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'The Ghost Cyclist',
+     cardLabel: 'Chapter 4',
+     cardTitle: 'The Ghost Cyclist',
+diff --git a/src/chapters/e2/e2c4.js b/src/chapters/e2/e2c4.js
+--- a/src/chapters/e2/e2c4.js
++++ b/src/chapters/e2/e2c4.js
+@@ -28,6 +28,7 @@
+   const DATA = {
+     id: 4,
+     episode: 2,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'The Ghost Cyclist',
+     cardLabel: 'Chapter 4',
+     cardTitle: 'The Ghost Cyclist',
+diff --git a/masters/up/e2c3/parts/head.js b/masters/up/e2c3/parts/head.js
+--- a/masters/up/e2c3/parts/head.js
++++ b/masters/up/e2c3/parts/head.js
+@@ -22,6 +22,7 @@
+     items: ['torch'],
+     id: 3,
+     episode: 2,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'The Pressure',
+     cardLabel: 'Chapter 3',
+     cardTitle: 'The Pressure',
+diff --git a/src/chapters/e2/e2c3.js b/src/chapters/e2/e2c3.js
+--- a/src/chapters/e2/e2c3.js
++++ b/src/chapters/e2/e2c3.js
+@@ -22,6 +22,7 @@
+     items: ['torch'],
+     id: 3,
+     episode: 2,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'The Pressure',
+     cardLabel: 'Chapter 3',
+     cardTitle: 'The Pressure',
+diff --git a/masters/up/e2c2/parts/head.js b/masters/up/e2c2/parts/head.js
+--- a/masters/up/e2c2/parts/head.js
++++ b/masters/up/e2c2/parts/head.js
+@@ -33,6 +33,7 @@
+   const DATA = {
+     id: 2,
+     episode: 2,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'Nobody There',
+     cardLabel: 'Chapter 2',
+     cardTitle: 'Nobody There',
+diff --git a/src/chapters/e2/e2c2.js b/src/chapters/e2/e2c2.js
+--- a/src/chapters/e2/e2c2.js
++++ b/src/chapters/e2/e2c2.js
+@@ -33,6 +33,7 @@
+   const DATA = {
+     id: 2,
+     episode: 2,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'Nobody There',
+     cardLabel: 'Chapter 2',
+     cardTitle: 'Nobody There',
+diff --git a/masters/up/e2c1/parts/head.js b/masters/up/e2c1/parts/head.js
+--- a/masters/up/e2c1/parts/head.js
++++ b/masters/up/e2c1/parts/head.js
+@@ -28,6 +28,7 @@
+   const DATA = {
+     id: 1,
+     episode: 2,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'The Worst Bed',
+     cardLabel: 'Chapter 1',
+     cardTitle: 'The Worst Bed',
+diff --git a/src/chapters/e2/e2c1.js b/src/chapters/e2/e2c1.js
+--- a/src/chapters/e2/e2c1.js
++++ b/src/chapters/e2/e2c1.js
+@@ -28,6 +28,7 @@
+   const DATA = {
+     id: 1,
+     episode: 2,
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'The Worst Bed',
+     cardLabel: 'Chapter 1',
+     cardTitle: 'The Worst Bed',
+diff --git a/masters/up/ch5/parts/head.js b/masters/up/ch5/parts/head.js
+--- a/masters/up/ch5/parts/head.js
++++ b/masters/up/ch5/parts/head.js
+@@ -29,6 +29,7 @@
+   const DATA = {
+     id: 5,
+     episode: 1,            // v6.0: the case file this chapter belongs to — docs/EPISODES-PLAN.md
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'The Lesson',
+ 
+     cardLabel: 'Chapter 5',
+diff --git a/src/chapters/ch5.js b/src/chapters/ch5.js
+--- a/src/chapters/ch5.js
++++ b/src/chapters/ch5.js
+@@ -29,6 +29,7 @@
+   const DATA = {
+     id: 5,
+     episode: 1,            // v6.0: the case file this chapter belongs to — docs/EPISODES-PLAN.md
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'The Lesson',
+ 
+     cardLabel: 'Chapter 5',
+diff --git a/masters/up/ch4/parts/head.js b/masters/up/ch4/parts/head.js
+--- a/masters/up/ch4/parts/head.js
++++ b/masters/up/ch4/parts/head.js
+@@ -32,6 +32,7 @@
+   const DATA = {
+     id: 4,
+     episode: 1,            // v6.0: the case file this chapter belongs to — docs/EPISODES-PLAN.md
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'Back Home',
+ 
+     cardLabel: 'Chapter 4',
+diff --git a/src/chapters/ch4.js b/src/chapters/ch4.js
+--- a/src/chapters/ch4.js
++++ b/src/chapters/ch4.js
+@@ -32,6 +32,7 @@
+   const DATA = {
+     id: 4,
+     episode: 1,            // v6.0: the case file this chapter belongs to — docs/EPISODES-PLAN.md
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'Back Home',
+ 
+     cardLabel: 'Chapter 4',
+diff --git a/masters/up/ch3/parts/head.js b/masters/up/ch3/parts/head.js
+--- a/masters/up/ch3/parts/head.js
++++ b/masters/up/ch3/parts/head.js
+@@ -42,6 +42,7 @@
+     items: ['amulet'],
+     id: 3,
+     episode: 1,            // v6.0: the case file this chapter belongs to — docs/EPISODES-PLAN.md
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'The Gathering',
+ 
+     cardLabel: 'Chapter 3',
+diff --git a/src/chapters/ch3.js b/src/chapters/ch3.js
+--- a/src/chapters/ch3.js
++++ b/src/chapters/ch3.js
+@@ -42,6 +42,7 @@
+     items: ['amulet'],
+     id: 3,
+     episode: 1,            // v6.0: the case file this chapter belongs to — docs/EPISODES-PLAN.md
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'The Gathering',
+ 
+     cardLabel: 'Chapter 3',
+diff --git a/masters/up/ch2/parts/head.js b/masters/up/ch2/parts/head.js
+--- a/masters/up/ch2/parts/head.js
++++ b/masters/up/ch2/parts/head.js
+@@ -32,6 +32,7 @@
+   const DATA = {
+     id: 2,
+     episode: 1,            // v6.0: the case file this chapter belongs to — docs/EPISODES-PLAN.md
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'The Presence',
+ 
+     cardLabel: 'Chapter 2',
+diff --git a/src/chapters/ch2.js b/src/chapters/ch2.js
+--- a/src/chapters/ch2.js
++++ b/src/chapters/ch2.js
+@@ -32,6 +32,7 @@
+   const DATA = {
+     id: 2,
+     episode: 1,            // v6.0: the case file this chapter belongs to — docs/EPISODES-PLAN.md
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'The Presence',
+ 
+     cardLabel: 'Chapter 2',
+diff --git a/masters/up/ch1/parts/head.js b/masters/up/ch1/parts/head.js
+--- a/masters/up/ch1/parts/head.js
++++ b/masters/up/ch1/parts/head.js
+@@ -31,6 +31,7 @@
+   const DATA = {
+     id: 1,
+     episode: 1,            // v6.0: the case file this chapter belongs to — docs/EPISODES-PLAN.md
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'The Hell Note',
+ 
+     // the black card shown between Start and the playable night
+diff --git a/src/chapters/ch1.js b/src/chapters/ch1.js
+--- a/src/chapters/ch1.js
++++ b/src/chapters/ch1.js
+@@ -31,6 +31,7 @@
+   const DATA = {
+     id: 1,
+     episode: 1,            // v6.0: the case file this chapter belongs to — docs/EPISODES-PLAN.md
++    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
+     title: 'The Hell Note',
+ 
+     // the black card shown between Start and the playable night
+diff --git a/waystest.mjs b/waystest.mjs
+index 44e4fa3..8131cfd 100644
+--- a/waystest.mjs
++++ b/waystest.mjs
+@@ -8,29 +8,37 @@
+    and at the same moments of each (its opening, its play as it begins, an ending) two things must be the same as by the address: the scene's own list (its lamps, fog, sky, the light it reflects, the lens, the renderer's tone and exposure, what
+    the engine still holds for a chapter, the loops still sounding, the page's classes and styles) and the picture, to the bit. Whatever is not is named.
+      ENC_DIST=<build> node waystest.mjs [<chapter> ...] [--ways list,continue,advance] [--at opening=3,78.5+play+A] [--desk] [--out <dir>] [--nopic]
+-     node waystest.mjs <chapter> --lamp [--desk]      what a lamp left behind DOES to a chapter: entered from the title, every moment of it (its opening, each phase of its play, its films, its endings) drawn twice, with the lamps
++     node waystest.mjs <chapter> --lamp [--desk] [--pick play-ahead,endingD-1]      (DPR=2: as a phone draws it, for a judge) what a lamp left behind DOES to a chapter: entered from the title, every moment of it (its opening, each phase of its play, its films, its endings) drawn twice, with the lamps
+                                                     another chapter left as they burn and with them at nothing; each moment that changes is told, its pair of pictures kept
+-     node waystest.mjs <chapter> --endings [ABCD] [--shots 5] [--desk]     each ending by Continue at its question against the same ending after everything before it (its opening, the phases of its play, its films, all drawn, in one
++       (UNDER=1: as if every chapter declared `playUnder`, the seam that begins play under the card)
++     node waystest.mjs <chapter> --endings [ABCD] [--shots 5 | 140,146.5,150] [--desk]     each ending by Continue at its question, and with the opening skipped at five seconds, against the same ending after everything before it (its opening, the phases of its play, its films, all drawn, in one
+                                                     sitting): a player comes back in the evening and answers; what the opening had made ready must be there for him too
++     node waystest.mjs <chapter> --card [--desk]      CONTINUE'S CARD AS IT GOES (25 Dec 2026, H-OWED): play begins only when the black card has gone, and it goes over nine tenths of a second; a chapter that lays a saved phase on play's
++                                                    first frame shows the room as its build left it, from the spot he saved at, and then throws him across it. For each phase a save can carry (and its question): the save made a step and a half from where the phase puts him, continued from
++                                                    the title; what stands, how it is lit and painted, where he is and looks, his hand, three frames before the card is gone, against the same as play begins (their pictures kept where a graphics card draws)
+    LISTS ALONE need no graphics card (--nopic, any machine: `NODRAW=1`); the pictures want one. Known and meant differences are named in KNOWN, each with its reason. Exit 1 when anything else differs. */
+ import fs from 'node:fs'; import path from 'node:path'; import { chromium } from 'playwright'; import { LAUNCH, PAGE } from './testlib.mjs'; import { hold, start } from './tools/gpu/still.mjs'; import { KEYS, WAY, END, PLAY } from './tools/net/ways.mjs';
+-const A = process.argv.slice(2), opt = (n, d) => { const i = A.indexOf('--' + n); if (i < 0) return d; const v = A[i + 1]; A.splice(i, 1); return v && !v.startsWith('--') && n !== 'desk' && n !== 'nopic' && n !== 'lamp' ? A.splice(i, 1)[0] : true; };
+-const DESK = !!opt('desk', false), LAMP = !!opt('lamp', false), ENDS = opt('endings', ''), SHOTS = +opt('shots', 5), NODRAW = process.env.NODRAW === '1', NOPIC = !!opt('nopic', false) || NODRAW, OUT = String(opt('out', process.env.OUT || '/tmp/ways')), WAYS = String(opt('ways', 'list,continue,advance')).split(','), AT = String(opt('at', 'opening=3+play+A')).split('+').map(q => { const [w, t] = q.split('='); return [w, t ? t.split(',').map(Number) : null]; }), L = A.length ? A : KEYS.filter(k => k !== 'ch1'), T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0).padStart(4) + 's', ...a); fs.mkdirSync(OUT, { recursive: true });
++const A = process.argv.slice(2), opt = (n, d) => { const i = A.indexOf('--' + n); if (i < 0) return d; const v = A[i + 1]; A.splice(i, 1); return v && !v.startsWith('--') && n !== 'desk' && n !== 'nopic' && n !== 'lamp' && n !== 'card' ? A.splice(i, 1)[0] : true; };
++const DESK = !!opt('desk', false), LAMP = !!opt('lamp', false), CARD = !!opt('card', false), PICK = (q => q ? new Set(String(q).split(',')) : null)(opt('pick', '')), ENDS = opt('endings', ''), SHOTS = String(opt('shots', 5)), TIMES = SHOTS.includes(',') ? SHOTS.split(',').map(Number) : null, NODRAW = process.env.NODRAW === '1', NOPIC = !!opt('nopic', false) || NODRAW, OUT = String(opt('out', process.env.OUT || '/tmp/ways')), WAYS = String(opt('ways', 'list,continue,advance')).split(','), AT = String(opt('at', 'opening=3+play+A')).split('+').map(q => { const [w, t] = q.split('='); return [w, t ? t.split(',').map(Number) : null]; }), L = A.length ? A : KEYS.filter(k => k !== 'ch1'), T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0).padStart(4) + 's', ...a); fs.mkdirSync(OUT, { recursive: true });
+ /* what is different and meant to be: [what, why] */
+ const KNOWN = [[/^info /, 'told, not judged'], [/^(vision\.(wt|mats)|press\.(calls|built|copied|drawn)|grade\.(calls|copied|drawn)|focus\.calls|ahead\..*|people\.frames|hush\.(gainNode|node|hz))$/, 'how often a thing was done, how long the page has stood, or a tool the engine makes once and keeps (the press\'s sheet, the hush\'s filter, wide open): a count, not a state'],
+   [/^sources that go round and round$/, 'told by name under loop; a bed fading out counts here a moment longer'], [/^at the scene's top: Mesh of 4800$/, 'the engine\'s own rain, made the first time a chapter asks for it and kept, hidden'],
+   [/^kit\.phase$/, 'the list and the advance name the phase a chapter begins in before its film, the address and Continue as play begins; no film reads it (told only at the opening: at play it is judged)', 'opening'],
+   [/^kit\.urge$/, 'an amulet he was told to wear and has not: the bag\'s button goes on asking in the next chapter too (episode 3 chapter 3\'s)']];
++/* and in an ending, which this check comes to by a leap of its own: what play leaves on the page and a film does not draw */
++const KNOWNEND = [[/^kit\.(objective|urge|waypoint)/, 'the last order of the phase this check leapt from; no film draws it'], [/^focus\.drawn$|^vision\.drawn$/, 'a count'], [/^stakes\.edge\.k$|^style of #edgeGlow$/, 'the edge\'s own beat'],
++  [/^style of #(bSan|bAwa|bWis)$|^kit\.conduct\./, 'this run\'s own numbers: a sitting has been played, a save begins with a hundred, fifty and fifty'], [/^kit\.(rooted|pose|eyeY|fade|timer)/, 'how he sat or lay in the last phase of the sitting: a film puts his eye itself'],
++  [/^the page's own style$|^style of #hudflash$/, 'where the HUD last stood; none is drawn in a film']];
+ /* a loop's loudness is eased on the page's own clock: the same bed, a little further on its way */
+-const near = (k, x, y) => { if (/^loop /.test(k)) return Math.abs((+x || 0) - (+y || 0)) < 0.17; const a = /^lamp: /.test(k) && /^burning ([\d.]+)$/.exec(x || ''), b = a && /^burning ([\d.]+)$/.exec(y || ''); return !!b && Math.abs(a[1] - b[1]) <= 0.4 * Math.max(+a[1], +b[1]) + 0.3; };      // (a flame flickers)
++const near = (k, x, y) => { if (/^loop /.test(k)) return Math.abs((+x || 0) - (+y || 0)) < 0.17; const a = /^lamp: /.test(k) && /^burning ([\d.]+)$/.exec(x || ''), b = a && /^burning ([\d.]+)$/.exec(y || ''); return !!b && Math.abs(a[1] - b[1]) <= 0.5 * Math.max(+a[1], +b[1]) + 0.5; };      // (a flame flickers)
+ const EYE = +(process.env.EYE || 0.3);      // (hundredths of the picture: a hair or an eyelash a frame further is no other picture; told all the same)
+ const b = await chromium.launch(LAUNCH); let bad = 0;
+ /* the chances are begun again as a chapter's world is built, whichever way it is come to: what it strews about lies the same */
+-const SAME = () => { const T = {}; window.__CHAPTERS__ = new Proxy(T, { set(t, k, v) { const f = v && v.build; if (typeof f === 'function') v.build = function (c) { if (window.__seed) window.__seed(77); return f.call(this, c); }; t[k] = v; return true; } });
++const SAME = () => { const T = {}; window.__CHAPTERS__ = new Proxy(T, { set(t, k, v) { const f = v && v.build; if (typeof f === 'function') v.build = function (c) { if (window.__seed) window.__seed(77); return f.call(this, c); }; if (window.__under && v) v.playUnder = true; t[k] = v; return true; } });
+   const live = window.__live = new Set(), st = AudioBufferSourceNode.prototype.start, sp = AudioBufferSourceNode.prototype.stop; AudioBufferSourceNode.prototype.start = function (...a) { if (this.loop) live.add(this); return st.apply(this, a); }; AudioBufferSourceNode.prototype.stop = function (...a) { live.delete(this); return sp.apply(this, a); }; };
+ /* THE SCENE'S OWN LIST: one line a thing, so that two ways are compared line by line */
+ const LIST = () => { const E = window.__enc, L = {}, r = (v) => typeof v === 'number' ? +v.toFixed(3) : v, put = (k, v) => { let q = k, i = 2; while (q in L) q = k + ' #' + i++; L[q] = typeof v === 'string' ? v : JSON.stringify(v); }, col = (c) => c && c.getHexString ? c.getHexString() : '-', at = (o) => [o.position.x, o.position.y, o.position.z].map(r).join(' '), tex = (t) => t ? (t.isTexture ? (t.image && (t.image.width || 0) + 'x' + (t.image.height || 0)) + ' map ' + t.mapping : col(t)) : 'none';
+-  const S = E.scene, R = E.renderer, C = E.camera, onShow = (o) => { for (let q = o; q; q = q.parent) if (!q.visible) return false; return true; }, lamps = []; S.traverse(o => { if (o.isLight) lamps.push([o.type + ' ' + col(o.color) + (o.distance ? ' reach ' + r(o.distance) : '') + ' at ' + at(o) + (o.castShadow ? ' with shadows' : ''), onShow(o) && o.intensity > 0.002 ? 'burning ' + r(o.intensity) : 'dark']); }); for (const [l, v] of lamps.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] < b[1] ? -1 : 1))) put('lamp: ' + l, v);
++  const S = E.scene, R = E.renderer, C = E.camera, onShow = (o) => { for (let q = o; q; q = q.parent) if (!q.visible) return false; return true; }, lamps = []; S.traverse(o => { if (o.isLight) { const on = onShow(o) && o.intensity > 0.002; lamps.push([o.type + ' ' + col(o.color) + (o.distance ? ' reach ' + r(o.distance) : '') + (on ? ' at ' + at(o) : '') + (o.castShadow ? ' with shadows' : ''), on ? 'burning ' + r(o.intensity) : 'dark']); } });      /* (a dark lamp waits wherever it was last wanted) */ for (const [l, v] of lamps.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] < b[1] ? -1 : 1))) put('lamp: ' + l, v);
+   for (const o of S.children) put('at the scene\'s top: ' + (o.name || o.type) + (o.isLight ? ' ' + col(o.color) : '') + (o.isMesh || o.isPoints ? ' of ' + (o.geometry.attributes.position || { count: 0 }).count : ''), o.isLight ? 'there' : o.visible ? 'shown' : 'hidden');
+   put('fog', S.fog ? [S.fog.type || (S.fog.isFogExp2 ? 'exp2' : 'fog'), col(S.fog.color), r(S.fog.near), r(S.fog.far), r(S.fog.density)] : null); put('sky', tex(S.background)); put('sky, how strong and how soft', [r(S.backgroundIntensity), r(S.backgroundBlurriness)]); put('what it reflects', tex(S.environment)); put('what it reflects, how strongly', [r(S.environmentIntensity), S.environmentRotation ? [r(S.environmentRotation.x), r(S.environmentRotation.y)] : null]); put('every thing painted over', !!S.overrideMaterial);
+   put('tone', R.toneMapping); put('exposure', r(R.toneMappingExposure)); put('colours out', R.outputColorSpace); put('shadows', [R.shadowMap.enabled, R.shadowMap.type, R.shadowMap.autoUpdate]); put('pixels', [r(R.getPixelRatio()), R.domElement.width, R.domElement.height]); put('cut planes', [R.clippingPlanes.length, R.localClippingEnabled]); put('order of drawing', R.sortObjects); put('drawing into', R.getRenderTarget() ? 'another sheet' : 'the page'); { const c = R.getClearColor(new (S.children.find(o => o.isLight).color.constructor)()); put('cleared to', [col(c), r(R.getClearAlpha()), R.autoClear]); }
+@@ -38,17 +46,18 @@ const LIST = () => { const E = window.__enc, L = {}, r = (v) => typeof v === 'nu
+   const flat = (n, v, d = 0) => { if (v === undefined || typeof v === 'function') return; if (v === null || typeof v !== 'object') { put(n, v === null ? 'null' : r(v)); return; } if (d > 3) return; if (Array.isArray(v)) { put(n, v.length > 12 ? v.length + ' of them' : v.map(x => typeof x === 'object' && x ? Object.keys(x).length : r(x))); return; } for (const k of Object.keys(v).sort()) flat(n + '.' + k, v[k], d + 1); };
+   for (const [n, f] of [['kit', 'kitDebug'], ['vision', 'vision'], ['press', 'press'], ['hush', 'hush'], ['stakes', 'stakes'], ['weather', 'wxState'], ['lens word', 'lens'], ['hands', 'hpose'], ['life bar', 'kitBar'], ['faces', 'faces'], ['people', 'people'], ['ahead', 'ahead'], ['stir', 'smear'], ['grade', 'grade'], ['focus', 'focus']]) { try { if (typeof E[f] === 'function') flat(n, E[f]()); } catch { /* not this chapter's */ } }
+   try { const P = E.pack(); for (const [k, v] of Object.entries(P.loops || {}).sort()) put('loop ' + k, typeof v === 'object' && v ? r(v.gain ?? v.vol ?? 0) : r(v)); } catch { /* no sound here */ } put('sources that go round and round', window.__live ? window.__live.size : 0);
+-  /* (a style as it is written: its words in order, one blank after a colon; the HUD's own three measures left out: they are written the first time it is placed, and measured again each time) */ const css = (s) => (s || '').split(';').map(q => q.trim().replace(/\s*:\s*/, ':').replace(/\s+/g, ' ')).filter(q => q && !/^--(statsRest|statT|capTop):/.test(q)).sort().join('; ');
++  /* (a style as it is written: its words in order, one blank after a colon; the HUD's own four measures left out: they are written the first time it is placed, and measured again each time) */ const css = (s) => (s || '').split(';').map(q => q.trim().replace(/\s*:\s*/, ':').replace(/\s+/g, ' ')).filter(q => q && !/^--(statsRest|statT|capTop|objH):/.test(q)).sort().join('; ');
+   put('the page\'s classes', [...document.body.classList].sort()); put('the page\'s own style', css(document.body.getAttribute('style')) + ' | ' + css(document.documentElement.getAttribute('style'))); for (const e of document.querySelectorAll('body > *[style], #hud *[style], #app > *[style]')) { const s = css(e.getAttribute('style')); if (s && e.id && !e.classList.contains('hide') && getComputedStyle(e).display !== 'none') put('style of #' + e.id, s); }
+   put('info programs', R.info.programs ? R.info.programs.length : 0); put('info shapes and sheets on the card', [R.info.memory.geometries, R.info.memory.textures]); return L; };
+-const pull = async (p, js, secs) => { for (let i = 0; i < secs * 4; i++) { if (await p.evaluate((js) => { try { return !!(new Function('E', 'return ' + js))(window.__enc); } catch { return false; } }, js)) return true; await p.evaluate(() => window.__roll(8, 1000 / 30)); await p.waitForTimeout(15); } return false; };
++const pull = async (p, js, secs) => { for (let i = 0; i < secs * 4; i++) { if (await p.evaluate((js) => { try { return !!(new Function('E', 'return ' + js))(window.__enc); } catch { return false; } }, js)) return true; await p.evaluate(async () => { const k = window.__enc.chapterKey(); await window.__roll(8, 1000 / 30); if (window.__enc.chapterKey() !== k) await window.__roll(2, 1000 / 30); }); await p.waitForTimeout(15); } return false; };
+ const click = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s); if (!e || !e.offsetParent || e.disabled || e.classList.contains('hide')) return false; e.click(); return true; }, sel);
+ /* to a sealed ending of the chapter that stands, by its question's first answer, its film passed over */
+ const toEnding = async (p, key, which = 0) => { if (await p.evaluate(() => window.__enc.getState()) === 'cine') { await p.evaluate(() => { const c = window.__enc.cine; c.resume(); c.skip(); }); } if (!await pull(p, "E.getState() === 'play'", 60)) return 'its play never began'; const ph = END[key]; if (ph) await p.evaluate((q) => { const s = window.__enc.stage; if (s.applyPhase) s.applyPhase(q); }, ph); await p.evaluate(() => window.__roll(20)); for (let i = 0; i < 40; i++) { const st = await p.evaluate(() => window.__enc.getState()); if (st === 'decide') break; if (st === 'cine') await p.evaluate(() => { const c = window.__enc.cine; c.resume(); c.skip(); }); else if (st === 'play' && i > 4) await p.evaluate(() => { const E = window.__enc; if (E.decide) E.decide(); }); await p.evaluate(() => window.__roll(20)); }
+   if (await p.evaluate(() => window.__enc.getState()) !== 'decide') return 'its question never opened'; await p.evaluate(() => window.__roll(40)); await p.evaluate((i) => window.__enc.pick(i), which); if (!await pull(p, "E.getState() === 'cine'", 30)) return 'its ending never began'; return ''; };
+-async function comeTo(key, way, save = null) { const p = await b.newPage(DESK ? { viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 } : { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true }); p.setDefaultTimeout(240000); p.on('pageerror', e => log(key, way, 'PAGE ERROR', String(e.message).slice(0, 200))); await p.addInitScript(SAME); await hold(p, key, log); if (NODRAW) await p.addInitScript(fs.readFileSync('tools/filmcheck/glstub.js', 'utf8'));
++async function comeTo(key, way, save = null, wait = false) { const p = await b.newPage(DESK ? { viewport: { width: 1280, height: 720 }, deviceScaleFactor: +(process.env.DPR || 1) } : { viewport: { width: 390, height: 844 }, deviceScaleFactor: +(process.env.DPR || 1), isMobile: true, hasTouch: true }); p.setDefaultTimeout(240000); if (process.env.UNDER === '1') await p.addInitScript(() => { window.__under = true; }); p.on('pageerror', e => log(key, way, 'PAGE ERROR', String(e.message).slice(0, 200))); await p.addInitScript(SAME); await hold(p, key, log); if (NODRAW) await p.addInitScript(fs.readFileSync('tools/filmcheck/glstub.js', 'utf8'));
+   await p.addInitScript(([key, way, save]) => { if (way === 'address') return; try { localStorage.setItem('mz.encounters.progress', JSON.stringify({ reached: 'e5c5', t: 1 })); if (way === 'continue') localStorage.setItem('mz.encounters.checkpoint', JSON.stringify({ v: 2, ch: key, stats: { sanity: 100, awareness: 50, wisdom: 50 }, inv: { gear: { head: null, neck: null, body: null, hand: null }, bag: Array(10).fill(null) }, choices: {}, done: false, t: 1798159621001, ...(save || {}) })); } catch { /* no storage */ } }, [key, way, save]);
+   await p.goto(PAGE + (way === 'address' ? '?ch=' + key + '&' : '?') + 'opt=lightWarm:0,preroll:0', { waitUntil: 'load', timeout: 240000 }); for (let i = 0; i < 2400 && !(await p.evaluate(() => !!window.__enc && window.__enc.getState() === 'title').catch(() => false)); i++) await p.waitForTimeout(100);
++  if (wait) return p;      // (at the title, nothing pressed)
+   const into = async (go) => { await p.evaluate(go); if (!await pull(p, "E.chapterKey() === " + JSON.stringify(key) + " && (E.getState() === 'cine' || E.getState() === 'play' || E.getState() === 'decide') && (!E.stage.ready || E.stage.ready())", 240)) throw new Error('never came into it'); };
+   if (way === 'address' || way === 'continue') { await start(p, log); await into(() => 0); }
+   else { await p.evaluate(() => { const E = window.__enc; if (E.setMuted) E.setMuted(true); window.__gate(1e6); window.__seed(1); }); const prev = KEYS[KEYS.indexOf(key) - 1];
+@@ -64,25 +73,68 @@ async function moments(p, key, way) { const M = {}; let hour = 1e7; const take =
+   return M; }
+ const cmp = await b.newPage(); const pics = (f, g) => cmp.evaluate(async ([a, c]) => { const load = async (s) => { const i = new Image(); i.src = 'data:image/png;base64,' + s; await i.decode(); const x = new OffscreenCanvas(i.width, i.height).getContext('2d'); x.drawImage(i, 0, 0); return x.getImageData(0, 0, i.width, i.height); }; const p = await load(a), q = await load(c); if (p.width !== q.width || p.height !== q.height) return { size: true }; let n = 0, m = 0, e = 0, x0 = 1e9, x1 = -1, y0 = 1e9, y1 = -1; for (let i = 0; i < p.data.length; i += 4) { const d = Math.max(Math.abs(p.data[i] - q.data[i]), Math.abs(p.data[i + 1] - q.data[i + 1]), Math.abs(p.data[i + 2] - q.data[i + 2])); if (d) { n++; if (d > 6) e++; if (d > m) m = d; const k = i / 4, X = k % p.width, Y = (k / p.width) | 0; if (X < x0) x0 = X; if (X > x1) x1 = X; if (Y < y0) y0 = Y; if (Y > y1) y1 = Y; } } return { n, eye: +(100 * e / (p.width * p.height)).toFixed(2), share: +(100 * n / (p.width * p.height)).toFixed(2), most: m, box: n ? [x0, y0, x1, y1] : null }; }, [fs.readFileSync(f).toString('base64'), fs.readFileSync(g).toString('base64')]);
+ /* EVERY THING ON SHOW AND HOW IT IS PAINTED (--endings): a thing by its place and its shape, its paint's numbers */
+-const PAINTS = () => { const E = window.__enc, L = {}, r = (v) => +(+v).toFixed(2), col = (c) => [c.r, c.g, c.b].map(r).join('/'), go = (o) => { if (!o.visible) return; if ((o.isMesh || o.isPoints || o.isSprite) && o.material) { const e = o.matrixWorld.elements, g = o.geometry, k0 = (o.name || o.type) + ' of ' + (g && g.attributes.position ? g.attributes.position.count : 0) + ' at ' + [e[12], e[13], e[14]].map(v => Math.round(v * 10) / 10).join(' '); let k = k0, i = 2; while (k in L) k = k0 + ' #' + i++; L[k] = [].concat(o.material).map(m => [m.type, m.color ? col(m.color) : '', 'opacity ' + r(m.opacity), m.emissive ? 'glow ' + col(m.emissive) + ' x' + r(m.emissiveIntensity) : '', m.envMapIntensity != null ? 'mirror ' + r(m.envMapIntensity) : '', m.map ? 'sheet ' + (m.map.image ? (m.map.image.width || 0) + 'x' + (m.map.image.height || 0) : 'NOT THERE') : '', m.uniforms ? Object.keys(m.uniforms).sort().map(n => { const v = m.uniforms[n].value; return n + '=' + (v == null ? 'none' : typeof v === 'number' ? r(v) : v.isColor ? col(v) : v.isTexture ? 'sheet ' + (v.image ? (v.image.width || 0) + 'x' + (v.image.height || 0) : 'NOT THERE') : v.toArray ? v.toArray().slice(0, 4).map(r).join('/') : typeof v); }).join(' ') : ''].filter(Boolean).join(', ')).join(' + '); } for (const c of o.children) if (!c.isBone) go(c); }; go(E.scene); return L; };
+-if (ENDS) { const want = ENDS === true ? 'ABCD' : ENDS; for (const key of L) { const sit = {}; let place = null, p = null;
+-    const film = async (k, cb) => { const d = await p.evaluate(() => window.__enc.cine.dur()); for (let i = 0; i < k; i++) { const t = +(d * (0.1 + 0.85 * i / Math.max(1, k - 1))).toFixed(1); await p.evaluate(u => { const c = window.__enc.cine; c.seek(u); c.resume(); }, Math.max(0, t - 0.4)); await p.evaluate(() => window.__roll(24)); if (!await p.evaluate(() => window.__enc.cine.active())) break; if (cb) await cb(t); } await p.evaluate(() => { const c = window.__enc.cine; if (c.active()) { c.resume(); c.skip(); } }); };
++const PAINTS = () => { const E = window.__enc, L = [], r = (v) => +(+v).toFixed(2), col = (c) => [c.r, c.g, c.b].map(r).join('/'), eye = E.camera.layers.mask, named = (o) => { if (o.name && !/^(output(_unwrapped)?|model|mesh|object|node|scene|root)[\d_.]*$/i.test(o.name)) return o.name; for (let q = o.parent, i = 0; q && i < 6; q = q.parent, i++) if (q.name && !/^(output(_unwrapped)?|model|mesh|object|node|scene|root|armature|world)[\d_.]*$/i.test(q.name)) return q.name + '/' + (o.name || o.type); return o.name || o.type; }, go = (o) => { if (!o.visible) return; if ((o.isMesh || o.isPoints || o.isSprite) && o.material && (o.layers.mask & eye) && [].concat(o.material).some(m => m.visible !== false && m.colorWrite !== false)) { const e = o.matrixWorld.elements, g = o.geometry, k0 = named(o) + ' of ' + (g && g.attributes.position ? g.attributes.position.count : 0) + ' at ' + [e[12], e[13], e[14]].map(v => Math.round(v * 10) / 10).join(' '); L.push([k0.replace(/ at .*/, ''), [e[12], e[13], e[14]].map(v => Math.round(v * 100) / 100), [].concat(o.material).map(m => [m.type, m.color ? col(m.color) : '', 'opacity ' + r(m.opacity), m.emissive ? 'glow ' + col(m.emissive) + ' x' + r(m.emissiveIntensity) : '', m.envMapIntensity != null ? 'mirror ' + r(m.envMapIntensity) : '', m.map ? 'sheet ' + (m.map.image ? (m.map.image.width || 0) + 'x' + (m.map.image.height || 0) : 'NOT THERE') : '', m.uniforms ? Object.keys(m.uniforms).sort().map(n => { const v = m.uniforms[n].value; return n + '=' + (v == null ? 'none' : typeof v === 'number' ? r(v) : v.isColor ? col(v) : v.isTexture ? 'sheet ' + (v.image ? (v.image.width || 0) + 'x' + (v.image.height || 0) : 'NOT THERE') : v.toArray ? v.toArray().slice(0, 4).map(r).join('/') : typeof v); }).join(' ') : ''].filter(Boolean).join(', ')).join(' + ')]); } for (const c of o.children) if (!c.isBone) go(c); }; go(E.scene); return L; };
++/* the two lists laid side by side: a thing by its name and its shape, matched with the nearest of its like that is painted the same, then with the nearest that is not; numbers a flame or a clock moves are near enough */
++const plain = (s) => s.replace(/ ?\b(rT|uT|uTime|time|uClock|ripple|textureMatrix|uTM|uTex)=\S+/g, '').replace(/\b(tDiffuse|tD|tScene)=sheet \S+/g, '$1'), numbers = (s) => (s.match(/-?\d+(?:\.\d+)?/g) || []).map(Number), shape = (s) => s.replace(/-?\d+(?:\.\d+)?/g, '#'), apart = (p, q) => { if (p === q) return 0; if (shape(p) !== shape(q)) return 9; const x = numbers(p), y = numbers(q); let d = 0; for (let i = 0; i < x.length; i++) d = Math.max(d, Math.abs(x[i] - y[i]) / Math.max(1, Math.abs(x[i]), Math.abs(y[i]))); return d; };
++const paintDiff = (A, B, TOLD = 0.1) => { const by = (L) => { const m = new Map(); for (const q of L) { if (!m.has(q[0])) m.set(q[0], []); m.get(q[0]).push([q[1], plain(q[2]), q[2]]); } return m; }, a = by(A), b = by(B), out = [], far = (x, y) => Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]), at = (q) => q[0].map(v => v.toFixed(1)).join(' ');
++  for (const id of new Set([...a.keys(), ...b.keys()])) { const p = a.get(id) || [], q = b.get(id) || [], P = []; p.forEach((x, i) => q.forEach((y, j) => { const d = apart(x[1], y[1]); P.push([d > TOLD ? 1 : 0, far(x[0], y[0]), i, j, d]); })); P.sort((u, v) => u[0] - v[0] || u[1] - v[1]); const ui = new Set(), uj = new Set();
++    for (const [no, f, i, j] of P) { if (ui.has(i) || uj.has(j)) continue; ui.add(i); uj.add(j); if (no) { const x = p[i][1].split(/(?<=,) | (?=\S+=)/), y = q[j][1].split(/(?<=,) | (?=\S+=)/); out.push(`paint of ${id} at ${at(p[i])}: ` + (x.length === y.length ? x.map((v, n) => v === y[n] ? '' : `${v} → ${y[n]}`).filter(Boolean).join('; ') : p[i][1] + ' → ' + q[j][1])); } else if (f > 0.6 && p.length === 1 && q.length === 1) out.push(`${id} stands at ${at(p[i])} → ${at(q[j])}`); }
++    p.forEach((x, i) => { if (!ui.has(i)) out.push(`gone: ${id} at ${at(x)}: ${x[1].slice(0, 140)}`); }); q.forEach((y, j) => { if (!uj.has(j)) out.push(`MORE: ${id} at ${at(y)}: ${y[1].slice(0, 140)}`); }); }
++  return out; };
++if (ENDS) { const want = ENDS === true ? 'ABCD' : ENDS; for (const key of L) { const sit = {}; let place = null, stats = null, p = null;
++    const film = async (k, cb) => { const d = await p.evaluate(() => window.__enc.cine.dur()); for (let i = 0; i < (k.length || k); i++) { const t = k.length ? k[i] : +(d * (0.1 + 0.85 * i / Math.max(1, k - 1))).toFixed(1); await p.evaluate(u => { const c = window.__enc.cine; c.seek(u); c.resume(); }, Math.max(0, t - 0.4)); await p.evaluate(() => window.__roll(24)); if (!await p.evaluate(() => window.__enc.cine.active())) break; if (cb) await cb(t); } await p.evaluate(() => { const c = window.__enc.cine; if (c.active()) { c.resume(); c.skip(); } }); };
+     const stand = async (ph) => { if (await p.evaluate(() => window.__enc.getState()) === 'cine') await p.evaluate(() => { const c = window.__enc.cine; c.resume(); c.skip(); }); await pull(p, "E.getState() === 'play'", 60); await p.evaluate((ph) => { const E = window.__enc, s = E.stage; try { if (E.kit.abortEvent) E.kit.abortEvent(); } catch { /* none open */ } if (ph !== null && s.applyPhase) s.applyPhase(ph); }, ph); await p.evaluate(() => window.__roll(30)); };
+-    const shoot = async (w, to, tag) => { const no = await toEnding(p, key, 'ABCD'.indexOf(w)); if (no) { log(key, w, tag, no); return; } let hour = 2e7 + 1e6 * w.charCodeAt(0); await film(SHOTS, async (t) => { await p.evaluate(([h, s, t]) => { window.__at(h); window.__even(); window.__seed(s); window.__enc.cine.seek(t); }, [hour += 1e5, hash(key + w + t), t]); await p.evaluate(() => window.__roll(1, 0)); const s = NOPIC ? null : await p.evaluate(() => window.__shot()), f = path.join(OUT, `${key}-${w}-${t}-${DESK ? 'desk' : 'phone'}-${tag}.png`); if (s) fs.writeFileSync(f, Buffer.from(s.pic, 'base64')); to[w + '-' + t] = { pic: s ? f : null, list: await p.evaluate(LIST), paints: await p.evaluate(PAINTS) }; }); };
++    const shoot = async (w, to, tag) => { const no = await toEnding(p, key, 'ABCD'.indexOf(w)); if (no) { log(key, w, tag, no); return; } let hour = 2e7 + 1e6 * w.charCodeAt(0); await film(TIMES || +SHOTS, async (t) => { await p.evaluate(([h, s, t]) => { window.__at(h); window.__even(); window.__seed(s); window.__enc.cine.seek(t); }, [hour += 1e5, hash(key + w + t), t]); await p.evaluate(() => window.__roll(1, 0)); const s = NOPIC ? null : await p.evaluate(() => window.__shot()), f = path.join(OUT, `${key}-${w}-${t}-${DESK ? 'desk' : 'phone'}-${tag}.png`); if (s) fs.writeFileSync(f, Buffer.from(s.pic, 'base64')); to[w + '-' + t] = { pic: s ? f : null, list: await p.evaluate(LIST), paints: await p.evaluate(PAINTS) }; }); };
+     try { p = await comeTo(key, 'address'); if (await p.evaluate(() => window.__enc.getState()) === 'cine') await film(9); for (const ph of [null, ...(PLAY[key] || [])]) await stand(ph); for (const w of Object.keys(WAY[key] || {})) { await stand(WAY[key][w]); const ok = await p.evaluate(k => window.__enc.kit.film(k), w); if (ok !== false && await pull(p, 'E.cine.active()', 8)) await film(5); }
+-      if (END[key]) { await stand(END[key]); place = await p.evaluate(() => { const y = window.__enc.yaw; return { x: y.position.x, y: y.position.y, z: y.position.z, ry: y.rotation.y }; }); } for (const w of want) { await shoot(w, sit, 'sitting'); for (let j = 0; j < 30 && await p.evaluate(() => window.__enc.getState()) !== 'play'; j++) { await p.evaluate(() => { const E = window.__enc, c = E.cine; if (c.active()) { c.resume(); c.skip(); } else E.restart(); }); await p.evaluate(() => window.__roll(20)); } } log(key, 'the whole sitting:', Object.keys(sit).length, 'moments'); } catch (e) { log(key, 'the sitting BROKE OFF', String(e.message).split('\n')[0].slice(0, 200)); bad++; } if (p) await p.close().catch(() => {});
+-    for (const w of want) { const back = {}; try { p = await comeTo(key, 'continue', { phase: END[key] || undefined, at: place || undefined }); await shoot(w, back, 'back'); } catch (e) { log(key, w, 'by Continue BROKE OFF', String(e.message).split('\n')[0].slice(0, 200)); bad++; } await p.close().catch(() => {});
+-      for (const n of Object.keys(sit).filter(n => n[0] === w)) { const a = sit[n], c = back[n]; if (!c) { log('NOT', key, n, ': by Continue it never came'); bad++; continue; } const D = []; for (const [what, x, y] of [['', a.list, c.list], ['paint ', a.paints, c.paints]]) for (const k of new Set([...Object.keys(x), ...Object.keys(y)])) { if (x[k] === y[k] || KNOWN.some(q => q[0].test(k)) || near(k, x[k], y[k])) continue; D.push(what + k + ': ' + (x[k] === undefined ? 'not there after a sitting' : x[k]) + ' → ' + (y[k] === undefined ? 'not there' : y[k])); } let P = ''; if (a.pic && c.pic) { const q = await pics(a.pic, c.pic); if (q.eye > EYE) P = `the picture: ${q.eye} % of it by more than 6 levels, at most ${q.most}, within ${q.box.join(' ')}`; } if (P || D.length) { if (P || NOPIC) bad++; log(P || NOPIC ? 'NOT' : 'ok ', key, n, 'by Continue at the question:', [P, ...D.slice(0, 30)].filter(Boolean).join('\n        ') + (D.length > 30 ? '\n        and ' + (D.length - 30) + ' more' : '')); } else log('ok ', key, n, 'by Continue at the question'); } } }
++      if (END[key]) { await stand(END[key]); place = await p.evaluate(() => { const y = window.__enc.yaw; return { x: y.position.x, y: y.position.y, z: y.position.z, ry: y.rotation.y }; }); } stats = await p.evaluate(() => { const q = window.__enc.stats; return q ? JSON.parse(JSON.stringify(q)) : null; }); for (const w of want) { await shoot(w, sit, 'sitting'); for (let j = 0; j < 30 && await p.evaluate(() => window.__enc.getState()) !== 'play'; j++) { await p.evaluate(() => { const E = window.__enc, c = E.cine; if (c.active()) { c.resume(); c.skip(); } else E.restart(); }); await p.evaluate(() => window.__roll(20)); } } log(key, 'the whole sitting:', Object.keys(sit).length, 'moments'); } catch (e) { log(key, 'the sitting BROKE OFF', String(e.message).split('\n')[0].slice(0, 200)); bad++; } if (p) await p.close().catch(() => {});
++    for (const w of want) for (const [tag, say] of [['back', 'by Continue at the question'], ['skipped', 'with the opening skipped at five seconds']]) { const back = {}; let lastD = ''; try { if (tag === 'back') p = await comeTo(key, 'continue', { phase: END[key] || undefined, at: place || undefined, ...(stats && 'sanity' in stats ? { stats } : {}) }); else { p = await comeTo(key, 'address'); if (await p.evaluate(() => window.__enc.getState()) !== 'cine') { await p.close(); continue; } await p.evaluate(() => { const c = window.__enc.cine; c.seek(4.6); c.resume(); }); await p.evaluate(() => window.__roll(24)); await stand(END[key] || null); } await shoot(w, back, tag); } catch (e) { log(key, w, say, 'BROKE OFF', String(e.message).split('\n')[0].slice(0, 200)); bad++; } await p.close().catch(() => {});
++      let fine = 0; for (const n of Object.keys(sit).filter(n => n[0] === w)) { const a = sit[n], c = back[n]; if (!c) { log('NOT', key, n, say + ': it never came'); bad++; continue; } const D = []; const x = a.list, y = c.list; for (const k of new Set([...Object.keys(x), ...Object.keys(y)])) { if (x[k] === y[k] || KNOWN.some(q => q[0].test(k)) || KNOWNEND.some(q => q[0].test(k)) || near(k, x[k], y[k])) continue; D.push(k + ': ' + (x[k] === undefined ? 'not there after a sitting' : x[k]) + ' → ' + (y[k] === undefined ? 'not there' : y[k])); } D.push(...paintDiff(a.paints, c.paints).filter(q => !(/^ch[12]$/.test(key) && /^Mesh\d+ of \d+ stands at /.test(q)) && !(key === 'ch2' && /^paint of Mesh of 24 at 1\.4 2\.5 3\.1/.test(q))));      /* (the hall's tube flickers; and in episode 1's first two chapters she walks by herself: where she is as an ending begins is where she had got to) */ let P = ''; if (a.pic && c.pic) { const q = await pics(a.pic, c.pic); if (q.eye > EYE) P = `the picture: ${q.eye} % of it by more than 6 levels, at most ${q.most}, within ${q.box.join(' ')}`; } if (P || D.length) { if (P || NOPIC) bad++; const same = D.length && D.join() === lastD; lastD = D.join(); log(P || NOPIC ? 'NOT' : 'ok ', key, n, say + ':', [P, ...(same ? [`the same ${D.length} as the moment before`] : D.slice(0, 10))].filter(Boolean).join('\n        ') + (!same && D.length > 10 ? '\n        and ' + (D.length - 10) + ' more' : '')); } else fine++; } if (fine) log('ok ', key, w, say + ':', fine, 'moments the same'); } }
+   log(bad ? bad + ' not the same' : 'every ending the same'); console.log('errors:', bad ? [bad + ' not the same'] : 'none'); await b.close(); process.exit(bad ? 1 : 0); }
++/* CONTINUE'S CARD AS IT GOES (--card) */
++/* (saves as a play writes them, where the plain phase is another place: a later stretch of a walk, a fight half fought, a table with something on it; found by the exam's own runs) */
++const SAVES = { e4c5: ['fight:tg', 'hunt:s1,s2,s3,n', 'table:m,k1'], e5c1: ['room:w,l,p,g'], e5c2: ['safe:t,l,c', 'close:a,b,k,m', 'sit:w'], e5c3: ['room:k', 'knock:r', 'fifth:g'], e5c4: ['back:st1', 'back:st4'] };
++if (CARD) { const SEEN = /^(lamp: |fog$|sky|what it reflects|tone$|exposure$|colours out$|cut planes$|lens$|lens, |his eye carries|his head carries|his neck carries|at the scene's top: )/;
++  const snap = async (p, name) => { const q = await p.evaluate(() => { const E = window.__enc, y = E.yaw, k = E.kitDebug ? E.kitDebug() : {}; return { st: E.getState(), at: [y.position.x, y.position.y, y.position.z, y.rotation.y, E.pitch ? E.pitch.rotation.x : 0, E.camera.rotation.z], hand: !!(E.vmVisible && E.vmVisible()), pose: (k.pose || 'standing') + '' }; }); q.list = await p.evaluate(LIST); q.paint = await p.evaluate(PAINTS); if (!NOPIC) { const s = await p.evaluate(() => window.__shot()); q.pic = path.join(OUT, name + '.png'); fs.writeFileSync(q.pic, Buffer.from(s.pic, 'base64')); } return q; };
++  /* PLAY HAS BEGUN UNDER IT (seam 118): the card goes over the game going on, so nothing of it stands still to be compared. What may not be seen is a JUMP: one frame to the next, thirty a second, from the first the black thins until it is gone: he a hand's breadth and more, his look five degrees (not on rails, where a whip of the lens to what is coming is the game), the lens three, a lamp on or off, a dozen things at once */
++  const goingOn = async (p) => { const look = () => p.evaluate(() => { const E = window.__enc, y = E.yaw, on = [], L = {}, go = (o) => { if (!o.visible) return; if (o.isMesh || o.isSprite || o.isPoints) { const m = Array.isArray(o.material) ? o.material[0] : o.material; if (!m || !m.transparent || m.opacity > 0.1) on.push(o.id); } if (o.isLight && o.intensity > 0.02) L[o.id] = [+o.intensity.toFixed(3), o.type + ' ' + o.color.getHexString()]; for (const k of o.children) go(k); }; go(E.scene); const c = document.getElementById('chapter'); return { st: E.getState(), up: !c.classList.contains('hide'), at: [y.position.x, y.position.y, y.position.z, y.rotation.y, E.pitch ? E.pitch.rotation.x : 0, E.camera.fov], hand: !!(E.vmVisible && E.vmVisible()), rails: document.body.classList.contains('railsOn'), on, L }; }), W = [], ang = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b))) * 57.3, lamps = {}; let a = await look();
++    for (let i = 0; i < 60 && a.up; i++) { await p.evaluate(() => window.__roll(1, 1000 / 30)); const b = await look(), d = Math.hypot(b.at[0] - a.at[0], b.at[2] - a.at[2]), t = (i / 30).toFixed(2) + ' s'; if (b.st !== 'play') { log('   it goes on into its', b.st === 'cine' ? 'film' : b.st, 'at', t); break; }      /* (a film opens on its own black, a question on its window) */
++      if (d > 0.15) W.push(`${t}: HE IS THROWN ${d.toFixed(2)} m`); if (Math.abs(b.at[1] - a.at[1]) > 0.06) W.push(`${t}: he drops or rises ${(100 * (b.at[1] - a.at[1])).toFixed(0)} cm`); if (!b.rails && ang(b.at[3], a.at[3]) > 5) W.push(`${t}: TURNED ${ang(b.at[3], a.at[3]).toFixed(0)} degrees`); if (!b.rails && ang(b.at[4], a.at[4]) > 5) W.push(`${t}: his look tipped ${ang(b.at[4], a.at[4]).toFixed(0)} degrees`); if (Math.abs(b.at[5] - a.at[5]) > 3) W.push(`${t}: the lens ${a.at[5].toFixed(0)} to ${b.at[5].toFixed(0)}`); if (a.hand && !b.hand) W.push(`${t}: a hand of his is put away`);
++      for (const k of new Set([...Object.keys(a.L), ...Object.keys(b.L)])) { const x = a.L[k] ? a.L[k][0] : 0, z = b.L[k] ? b.L[k][0] : 0; if (Math.abs(x - z) > 0.35 * Math.max(x, z) + 0.1) (lamps[k] = lamps[k] || []).push(`${t}: ${(a.L[k] || b.L[k])[1]} ${x} to ${z}`); }
++      const A = new Set(a.on), B = new Set(b.on), more = b.on.filter(k => !A.has(k)).length, less = a.on.filter(k => !B.has(k)).length; if (more + less > 12) W.push(`${t}: ${more} things come and ${less} go at once`); a = b; }
++    for (const k in lamps) if (lamps[k].length === 1) W.push(...lamps[k]); /* (one that jumps again and again is a tube that flickers, or the lightning) */ return W; };
++  for (const key of L) { let p = null; const spots = [], told = []; let good = 0;
++    /* where each phase puts him, and a free step and a half from there: no blocker on the way, inside the chapter's bounds; one who sits, lies or is rooted was saved where he is */
++    try { p = await comeTo(key, 'address'); const toPlay = async () => { for (let i = 0; i < 6; i++) { if (await p.evaluate(() => window.__enc.getState()) === 'cine') await p.evaluate(() => { const c = window.__enc.cine; c.resume(); c.skip(); }); if (await pull(p, "E.getState() === 'play'", 12)) return true; } return false; };
++      for (const ph of [...new Set([null, ...(PLAY[key] || []), ...(END[key] ? [END[key]] : []), ...(SAVES[key] || [])])]) { if (!await toPlay()) { log(key, ph, 'did not come to play'); continue; } if (ph !== null) { const ok = await p.evaluate((ph) => { const E = window.__enc, s = E.stage; try { if (E.kit.abortEvent) E.kit.abortEvent(); } catch { /* none open */ } if (!s.applyPhase) return false; s.applyPhase(ph); return true; }, ph); if (!ok) continue; } await p.evaluate(() => window.__roll(45)); if (!await toPlay()) { log(key, ph, 'went on and did not come back to play'); continue; }      /* (he is brought to his seat in two thirds of a second: his place is where he sits, not on the way) */
++        spots.push([ph, await p.evaluate(() => { const E = window.__enc, y = E.yaw.position, D = window.__CHAPTERS__[E.chapterKey()], N = E.bounds || D.bounds, k = E.kitDebug ? E.kitDebug() : {}, free = (x, z) => x > N.minX + 0.3 && x < N.maxX - 0.3 && z > N.minZ + 0.3 && z < N.maxZ - 0.3 && !E.blockers.some(b => b.min.x <= b.max.x && b.max.y > 0.2 && x > b.min.x - 0.08 && x < b.max.x + 0.08 && z > b.min.z - 0.08 && z < b.max.z + 0.08), still = (k.pose && k.pose !== 'standing') || k.rooted; if (!still) for (const r of [1.6, 1.1, 0.7]) for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8, x = y.x + r * Math.sin(a), z = y.z + r * Math.cos(a); if (free(x, z) && free((x + y.x) / 2, (z + y.z) / 2)) return { x, y: y.y, z, ry: E.yaw.rotation.y + 0.6 }; } return { x: y.x, y: y.y, z: y.z, ry: E.yaw.rotation.y + (still ? 0 : 0.6) }; })]); } } catch (e) { log(key, 'BROKE OFF', String(e.message).split('\n')[0].slice(0, 200)); bad++; } if (p) await p.close().catch(() => {});
++    for (const [ph, at] of spots) { const name = `${key}-${ph === null ? 'start' : ph.replace(/[^\w.]+/g, '_')}-${DESK ? 'desk' : 'phone'}`; try { p = await comeTo(key, 'continue', { ...(ph === null ? {} : { phase: ph }), at }, true); await p.evaluate(() => { const E = window.__enc; if (E.setMuted) E.setMuted(true); window.__gate(1e6); window.__seed(1); document.getElementById('startBtn').click(); });
++        let up = false, A = null, st = '', under = null; for (let i = 0; i < 2400; i++) { await p.evaluate(() => window.__roll(1, 1000 / 30)); if (i % 12 === 0) await p.waitForTimeout(12); const c = await p.evaluate(() => { const c = document.getElementById('chapter'); return [window.__enc.getState(), !c.classList.contains('hide'), c.classList.contains('in')]; }); st = c[0]; if (!c[1] && (st === 'play' || st === 'cine' || st === 'decide')) break; if (c[1] && c[2]) up = true; if (up && c[1] && !c[2]) { if (st !== 'chapter') { under = await goingOn(p); break; } await p.evaluate(() => window.__roll(22, 1000 / 30)); A = await snap(p, name + '-card'); break; } }
++        if (under) { if (under.length) { bad++; told.push([ph, under]); log('NOT', key, ph === null ? 'at its start' : ph, `(${under.length}):`, under.join('\n        ')); } else good++; await p.close(); continue; }
++        if (!A) { log('NOT', key, ph, 'its card was not seen going:', st); bad++; await p.close(); continue; } for (let i = 0; i < 90 && await p.evaluate(() => !document.getElementById('chapter').classList.contains('hide')); i++) await p.evaluate(() => window.__roll(1, 1000 / 30)); await p.evaluate(() => window.__roll(2, 1000 / 30)); const B = await snap(p, name + '-play'), W = []; const off = Math.hypot(B.at[0] - A.at[0], B.at[2] - A.at[2]), ang = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b))) * 57.3;
++        if (B.st !== 'play' && B.st !== A.st) { const film = B.st === 'cine' && await p.evaluate(() => window.__enc.cine.active()); log(film ? 'ok ' : 'NOT', key, ph, 'goes on into', film ? 'its film' : B.st); if (film) good++; else bad++; await p.close(); continue; } const thrown = off > 0.1 ? `HE IS THROWN ${off.toFixed(1)} m` : ''; if (Math.abs(B.at[1] - A.at[1]) > 0.06) W.push(`HE DROPS OR RISES ${(100 * (B.at[1] - A.at[1])).toFixed(0)} cm`); const turned = ang(B.at[3], A.at[3]) > 3 ? `TURNED ${ang(B.at[3], A.at[3]).toFixed(0)} degrees` : '', tipped = ang(B.at[4], A.at[4]) > 4 ? `HIS LOOK TIPPED ${ang(B.at[4], A.at[4]).toFixed(0)} degrees` : ''; if (A.hand !== B.hand) W.push(A.hand ? 'A HAND OF HIS IS PUT AWAY' : 'his hand comes'); if (A.pose !== B.pose) W.push(`${A.pose}, then ${B.pose}`);
++        const LW = [], lampAt = (k) => /^(lamp: .*?) at (-?[\d.]+) (-?[\d.]+) (-?[\d.]+)(.*)$/.exec(k), twin = (k, X, Y) => { const m = lampAt(k); return !!m && Object.keys(Y).some(q => { const n = lampAt(q); return n && !(q in X) && n[1] === m[1] && n[5] === m[5] && Math.hypot(n[2] - m[2], n[3] - m[3], n[4] - m[4]) < 0.05; }); };
++        for (const k of new Set([...Object.keys(A.list), ...Object.keys(B.list)])) if (SEEN.test(k) && !(B.list[k] === undefined && twin(k, A.list, B.list)) && !(A.list[k] === undefined && twin(k, B.list, A.list)) && A.list[k] !== B.list[k] && !near(k, A.list[k], B.list[k]) && !KNOWN.some(q => q[0].test(k))) LW.push([k, k + ': ' + (A.list[k] === undefined ? 'comes' : B.list[k] === undefined ? 'goes' : A.list[k] + ' → ' + B.list[k])]); const D = paintDiff(A.paint, B.paint);
++        /* WHAT MOVES BY ITSELF (a tube that flickers, a wave going out from him, a flame): looked at again three frames and a dozen later; whatever has changed again there is on its own clock, and a thing that came for a frame and is gone is no other picture. Told by number, not judged */
++        const own = [], place = (q) => { const m = /^(?:paint of |gone: |MORE: )?(.*?) (?:stands )?at (-?[\d.]+) (-?[\d.]+) (-?[\d.]+)(?::| →|$)/.exec(q); return m ? [m[1], +m[2], +m[3], +m[4]] : null; }, moves = (q) => { const m = place(q), to = / → (-?[\d.]+) (-?[\d.]+) (-?[\d.]+)$/.exec(q), at = m && to && / stands at /.test(q) ? [m[0], +to[1], +to[2], +to[3]] : m; return !!at && own.some(o => o[0] === at[0] && Math.hypot(o[1] - at[1], o[2] - at[2], o[3] - at[3]) < 0.6); };      /* (somebody walking is told by where he has got to) */ for (const n of [3, 9]) { await p.evaluate((n) => window.__roll(n, 1000 / 30), n); const c = await p.evaluate(PAINTS); for (const q of paintDiff(B.paint, c, 0.004)) { const m = place(q); if (m) own.push(m); } }
++        let self = 0; for (const q of D) if (moves(q)) self++; else W.push(q);
++        /* (he is carried along, a light goes on drifting: it has moved again a dozen frames later) */
++        const L2 = await p.evaluate(LIST), a2 = await p.evaluate(() => { const E = window.__enc, y = E.yaw.position; return [y.x, y.z, E.yaw.rotation.y, E.pitch ? E.pitch.rotation.x : 0]; }), on = Math.hypot(a2[0] - B.at[0], a2[1] - B.at[2]);
++        if (thrown) { if (off < 1.2 && on > 0.02 && on > off * 0.15) self++; else W.unshift(thrown); } if (turned) { if (ang(B.at[3], A.at[3]) < 30 && ang(a2[2], B.at[3]) > 0.4) self++; else W.push(turned); } if (tipped) { if (ang(B.at[4], A.at[4]) < 20 && ang(a2[3], B.at[4]) > 0.4) self++; else W.push(tipped); }      /* (his look is being turned, and is turning still) */
++        const comes = LW.filter(([k]) => A.list[k] === undefined), drifts = comes.length > 0 && comes.every(([k]) => L2[k] === undefined && Object.keys(L2).some(q => q.replace(/ [0-9a-f]{6}\b.*/, '') === k.replace(/ [0-9a-f]{6}\b.*/, '')));
++        for (const [k, t] of LW) if ((drifts && (A.list[k] === undefined || B.list[k] === undefined)) || (B.list[k] !== undefined && L2[k] !== undefined && A.list[k] !== undefined && L2[k] !== B.list[k])) self++; else W.push(t);
++        if (W.length) { bad++; told.push([ph, W]); log('NOT', key, ph === null ? 'at its start' : ph, `(${W.length}):`, W.slice(0, 14).map(q => q.slice(0, 150)).join('\n        ') + (W.length > 14 ? `\n        and ${W.length - 14} more` : '')); } else { good++; if (B.pic) for (const f of [A.pic, B.pic]) fs.rmSync(f, { force: true }); } } catch (e) { log(key, ph, 'BROKE OFF', String(e.message).split('\n')[0].slice(0, 200)); bad++; } await p.close().catch(() => {}); }
++    log(key + ':', good, 'of', spots.length, 'saves come back to one picture'); fs.writeFileSync(path.join(OUT, key + (DESK ? '-desk' : '-phone') + '-card.json'), JSON.stringify(told, null, 1)); }
++  log(bad ? bad + ' not one picture' : 'every card goes over play\'s own picture'); console.log('errors:', bad ? [bad + ' not one picture'] : 'none'); await b.close(); process.exit(bad ? 1 : 0); }
+ /* WHAT A LAMP LEFT BEHIND DOES (--lamp): the chapter from the title, each moment with it and without */
+ if (LAMP) { for (const key of L) { let p = null, n = 0; const seen = []; try { p = await comeTo(key, 'list'); const lamps = await p.evaluate(() => { const E = window.__enc; window.__strays = E.scene.children.filter(o => o.isPointLight || o.isSpotLight).filter(o => o.color.getHexString() === 'ff7a26').map(o => [o, o.intensity]); return window.__strays.map(([o, v]) => o.type + ' ' + o.color.getHexString() + ' ' + v.toFixed(1) + ' at ' + [o.position.x, o.position.y, o.position.z].map(q => q.toFixed(1)).join(' ')); }); log(key, 'left at the scene\'s top:', lamps.join('; ') || 'nothing'); let hour = 1e7;
+-    const two = async (name) => { const f = []; hour += 1e5; for (const on of [1, 0]) { await p.evaluate(([h, s, on]) => { window.__at(h); window.__seed(s); for (const [o, v] of window.__strays) o.intensity = on ? v : 0.001; }, [hour, hash(key + name), on]); await p.evaluate(() => window.__roll(1, 0)); await p.evaluate((s) => window.__seed(s), hash(key + name)); const s = await p.evaluate(() => window.__shot()); const q = path.join(OUT, `${key}-${name}-${DESK ? 'desk' : 'phone'}-${on ? 'with' : 'without'}.png`); fs.writeFileSync(q, Buffer.from(s.pic, 'base64')); f.push(q); } await p.evaluate(() => { for (const [o, v] of window.__strays) o.intensity = v; }); n++; const q = await pics(...f); if (q.eye > EYE) { seen.push([name, q.eye, q.most]); log(key, name + ':', q.eye, '% of the picture by more than 6 levels, at most', q.most); } else for (const g of f) fs.rmSync(g); };
++    /* (one frame after another, never the clock turned back: the engine draws nothing in a frame that is not later than the last, and the second of a pair was blank. Drawn with it, without it, and with it again: the first against the third is what two frames of the same differ by of themselves) */
++    const two = async (name) => { hour += 1e5; if (PICK && !PICK.has(name)) return; const f = []; for (const [k, on] of [[0, 1], [1, 0], [2, 1]]) { await p.evaluate(([h, s, on, k]) => { if (!k) window.__at(h); window.__seed(s); for (const [o, v] of window.__strays) o.intensity = on ? v : 0.001; }, [hour, hash(key + name), on, k]); await p.evaluate((k) => window.__roll(1, k ? 1000 / 60 : 0), k); await p.evaluate((s) => window.__seed(s), hash(key + name)); const s = await p.evaluate(() => window.__shot()); if (s.pic.length < 24000) { log(key, name, 'DREW NOTHING', s.pic.length); return; } const q = path.join(OUT, `${key}-${name}-${DESK ? 'desk' : 'phone'}-${['with', 'without', 'again'][k]}.png`); fs.writeFileSync(q, Buffer.from(s.pic, 'base64')); f.push(q); } n++; const q = await pics(f[0], f[1]), z = await pics(f[0], f[2]); fs.rmSync(f[2]); if (q.eye > EYE && q.eye > 2.5 * z.eye) { seen.push([name, q.eye, q.most, z.eye]); log(key, name + ':', q.eye, '% of the picture by more than 6 levels, at most', q.most, z.eye > 0.1 ? '(two frames of the same: ' + z.eye + ' %)' : ''); } else for (const g of f.slice(0, 2)) fs.rmSync(g); };
+     const film = async (name, k) => { const d = await p.evaluate(() => window.__enc.cine.dur()); for (let i = 0; i < k; i++) { const t = +(d * (0.08 + 0.84 * i / Math.max(1, k - 1))).toFixed(1); await p.evaluate(u => { const c = window.__enc.cine; c.seek(u); c.resume(); }, Math.max(0, t - 0.4)); await p.evaluate(() => window.__roll(24)); if (!await p.evaluate(() => window.__enc.cine.active())) break; await p.evaluate(u => window.__enc.cine.seek(u), t); await two(name + '-' + t); } await p.evaluate(() => { const c = window.__enc.cine; if (c.active()) { c.resume(); c.skip(); } }); }, toPlay = () => pull(p, "E.getState() === 'play'", 60), stand = async (ph) => { await toPlay(); await p.evaluate((ph) => { const E = window.__enc, s = E.stage; try { if (E.kit.abortEvent) E.kit.abortEvent(); } catch { /* none open */ } if (ph !== null && s.applyPhase) s.applyPhase(ph); }, ph); await p.evaluate(() => window.__roll(30)); for (let i = 0; i < 12 && await p.evaluate(() => window.__enc.getState()) !== 'play'; i++) { await p.evaluate(() => { const c = window.__enc.cine; if (c.active()) { c.resume(); c.skip(); } }); await p.evaluate(() => window.__roll(20)); } return await p.evaluate(() => window.__enc.getState()) === 'play'; };
+     if (await p.evaluate(() => window.__enc.getState()) === 'cine') await film('opening', 9);
+     for (const ph of [null, ...(PLAY[key] || [])]) { if (!await stand(ph)) { log(key, 'phase', ph, 'did not come to play'); continue; } for (let q = 0; q < 4; q++) { await p.evaluate((q) => { const E = window.__enc; if (!q) window.__y0 = E.yaw.rotation.y; E.yaw.rotation.y = window.__y0 + q * Math.PI / 2; }, q); await two('play' + (ph === null ? '' : '-' + ph.replace(/[^\w.]+/g, '_')) + '-' + 'ahead left behind right'.split(' ')[q]); } }
+     for (const w of Object.keys(WAY[key] || {})) { try { if (!await stand(WAY[key][w])) continue; const ok = await p.evaluate(k => window.__enc.kit.film(k), w); if (ok === false || !await pull(p, 'E.cine.active()', 8)) { log(key, 'film', w, 'did not begin'); continue; } await film('film_' + w, 5); } catch (e) { log(key, 'film', w, String(e.message).slice(0, 120)); } }
+     for (let i = 0; i < 4; i++) { try { const no = await toEnding(p, key, i); if (no) { log(key, 'ABCD'[i], no); continue; } await film('ending' + 'ABCD'[i], 5); for (let j = 0; j < 30 && await p.evaluate(() => window.__enc.getState()) !== 'play'; j++) { await p.evaluate(() => { const E = window.__enc, c = E.cine; if (c.active()) { c.resume(); c.skip(); } else E.restart(); }); await p.evaluate(() => window.__roll(20)); } } catch (e) { log(key, 'ending', 'ABCD'[i], String(e.message).slice(0, 120)); } }
+-    log(key + ':', n, 'moments drawn with and without;', seen.length ? 'SEEN in ' + seen.length + ', most in ' + seen.sort((a, b) => b[1] - a[1]).slice(0, 5).map(q => `${q[0]} (${q[1]} %, ${q[2]} levels)`).join(', ') : 'not seen in any'); fs.writeFileSync(path.join(OUT, key + (DESK ? '-desk' : '-phone') + '-lamp.json'), JSON.stringify({ lamps, n, seen })); } catch (e) { log(key, 'BROKE OFF', String(e.message).split('\n')[0].slice(0, 200)); } if (p) await p.close().catch(() => {}); } await b.close(); process.exit(0); }
++    log(key + ':', n, 'moments drawn with and without;', seen.length ? 'SEEN in ' + seen.length + ', most in ' + seen.sort((a, b) => b[1] - a[1]).slice(0, 5).map(q => `${q[0]} (${q[1]} %, ${q[2]} levels)`).join(', ') : 'not seen in any'); seen.sort((a, b) => b[1] - a[1]); for (const [m] of seen.slice(20)) for (const w of ['with', 'without']) fs.rmSync(path.join(OUT, `${key}-${m}-${DESK ? 'desk' : 'phone'}-${w}.png`), { force: true }); /* (the twenty strongest pairs are kept) */ fs.writeFileSync(path.join(OUT, key + (DESK ? '-desk' : '-phone') + '-lamp.json'), JSON.stringify({ lamps, n, seen })); } catch (e) { log(key, 'BROKE OFF', String(e.message).split('\n')[0].slice(0, 200)); } if (p) await p.close().catch(() => {}); } await b.close(); process.exit(0); }
+ for (const key of L) { let base = null; const table = {};
+   for (const way of ['address', ...WAYS]) { if (way === 'advance' && KEYS.indexOf(key) < 1) continue; let p = null, M = null; for (let k = 0; k < 2 && !M; k++) { try { p = await comeTo(key, way); M = await moments(p, key, way); } catch (e) { log(key, way, 'BROKE OFF', String(e.message).split('\n')[0].slice(0, 200)); if (k) { bad++; } } if (p) await p.close().catch(() => {}); } if (!M) continue; if (way === 'address') { base = M; continue; } if (!base) break;
+     for (const name of Object.keys(base)) { const a = base[name], c = M[name]; if (!c) { log('NOT', key, name, 'by', way + ': never came to it'); bad++; continue; } const D = []; for (const k of new Set([...Object.keys(a.list), ...Object.keys(c.list)])) { const x = a.list[k], y = c.list[k]; if (x === y || KNOWN.some(q => q[0].test(k) && (!q[2] || name.startsWith(q[2]))) || near(k, x, y)) continue; D.push(y === undefined ? 'gone: ' + k + ' (' + x + ')' : x === undefined ? 'MORE: ' + k + (y === 'there' ? '' : ' (' + y + ')') : k + ': ' + x + ' → ' + y); }

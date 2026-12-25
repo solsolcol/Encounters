@@ -13,10 +13,18 @@ def trains(c):      # (episode 5 chapter 2: the night's trains are decoded with 
     for a in ("      tug: ['u52creak', 'u52yank',","      sit: ['u52tap', 'u52glass',","      ask: ['u52moto', 'u52bus',"):
         assert c.count(a)==1,a; c=c.replace(a,a.replace("['","['u52mrtin', 'u52mrtout', '",1))
     return c
+# (what a saved phase says on its first frame is unpacked under the card: seam 118's warmPhase, beside applyPhase in the stage)
+PH={'e5c1':'room','e5c2':'close','e5c3':'room','e5c4':'in'}
+def warmth(k,c):
+    a='      setPhase, applyPhase, onVision,\n' if k=='e4c5' else '      setPhase, applyPhase,\n'
+    if c.count(a)!=1: a=[l for l in c.splitlines(True) if l.startswith('      setPhase, applyPhase,')]; assert len(a)==1,(k,a); a=a[0]
+    w="      warmPhase: (p) => { if (/^fight/.test(p || '') && warmSounds) warmSounds(FS_WARM.concat(FIGHT.LINES)); },      // (under Continue's card: seam 118)\n" if k=='e4c5' else f"      warmPhase: (p) => warm(String(p || '{PH[k]}').split(':')[0]),      // (under Continue's card: seam 118)\n"
+    return c.replace(a,a+w)
 out=''
 for k in sys.argv[1:]:
     d=f'masters/{V[k]}' if k in V else f'masters/up/{k}'; parts=[p for p in ls(d+'/parts') if p.endswith('.js') and re.search(r'^    episode: \d,',show(p),re.M)]; assert len(parts)==1,(k,parts)
-    f=f'src/chapters/{k}.js' if k.startswith('ch') else f'src/chapters/{k[:2]}/{k}.js'; a=show(parts[0]); out+=diff(parts[0],a,put(a)); more=trains if k=='e5c2' else (lambda c:c); f0=show(f); f1=more(put(f0)); out+=diff(f,f0,f1)
+    f=f'src/chapters/{k}.js' if k.startswith('ch') else f'src/chapters/{k[:2]}/{k}.js'; a=show(parts[0]); out+=diff(parts[0],a,put(a)); more=(lambda c: warmth(k,trains(c))) if k=='e5c2' else (lambda c: warmth(k,c)) if k in PH or k=='e4c5' else (lambda c:c); f0=show(f); f1=more(put(f0)); out+=diff(f,f0,f1)
+    if k in PH or k=='e4c5': c0=show(d+'/parts/d_play.js'); out+=diff(d+'/parts/d_play.js',c0,warmth(k,c0))
     if k=='e5c2': c0=show(d+'/parts/c_play.js'); out+=diff(d+'/parts/c_play.js',c0,trains(c0))
     j0=show(d+'/chapter.json'); J=json.loads(j0); A=J.get('ahead'); s0,s1=[hashlib.sha1(x.encode()).hexdigest() for x in (f0,f1)]
     if A:      # (something of it is set aside: the two sums in its chapter.json, of the file as it is live and of what its parts make)

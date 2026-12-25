@@ -1,30 +1,88 @@
+diff --git a/tools/filmcheck/README.md b/tools/filmcheck/README.md
+index f2e1c69..4801dc0 100644
+--- a/tools/filmcheck/README.md
++++ b/tools/filmcheck/README.md
+@@ -43,7 +43,7 @@ At every step it reads the lens, every person's head, hips, hands and feet, the
+ 
+ Three lists decide what a finding is (each chapter's own):
+ - `allow.json`: MEANT. One moment of one film, each with its reason. Never a whole kind, never a whole film.
+-- `baseline.json`: KNOWN when the check was first laid on the chapter, each still to be mended. It may only shrink. `--rebase` writes it again and prints that it did. (`other` in it: what is said of a whole run and of no film: kinds `words`, `said`, `shade`.) Episode 5's first four chapters came to the check on 24 Dec 2026 with 33 to some 780 of them: docs/V35.0-MOTION-FIRST.md says what they are and what to mend first
++- `baseline.json`: KNOWN when the check was first laid on the chapter, each still to be mended. IT IS LAID FROM THE CHAPTER AS IT IS LIVE, never from a file that is to replace it: NEW means new against what Chad has now, and it names no row the live chapter does not show (25 Dec 2026: lists laid from the mended files had called the live chapter's own faults new). `who` in it: where each man of one body stood as the chapter began, by which he keeps his name. It may only shrink. `--rebase` writes it again and prints that it did. (`other` in it: what is said of a whole run and of no film: kinds `words`, `said`, `shade`.) Episode 5's first four chapters came to the check on 24 Dec 2026 with 33 to some 780 of them: docs/V35.0-MOTION-FIRST.md says what they are and what to mend first
+ - anything else is NEW: the run fails, no `pass.json` is written, and `tools/netlifydeploy.py` will not send the build (`--no-filmcheck` sends it anyway and says so: for his own
+   "deploy now", never for hurry).
+ 
+diff --git a/tools/filmcheck/ask.mjs b/tools/filmcheck/ask.mjs
+index 5080526..d817bcf 100644
+--- a/tools/filmcheck/ask.mjs
++++ b/tools/filmcheck/ask.mjs
+@@ -6,14 +6,14 @@
+      NDC(x, y, z) or NDC(a bone)      where that point stands in the picture: [across, up] from -1 to 1, and whether it is before the lens. The film's bars hide what is past 0.75 up or down
+      YAW()                            which way the lens looks: [round, up] in degrees
+    One moment of a film read a line a picture without writing anything: see.mjs beside this. On the rented machine, with the picture drawn: tools/gpu/ask.mjs */
+-import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { openDoor } from '../lab/door.mjs'; import { pageFn, filmFn, playFn, byGame, tables } from './chapter.mjs'; import { plainBrowser } from './plainpage.mjs';
++import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { openDoor } from '../lab/door.mjs'; import { pageFn, filmFn, playFn, byGame, tables, opened, whoFn } from './chapter.mjs'; import { plainBrowser } from './plainpage.mjs';
+ const ME = fileURLToPath(import.meta.url), Q = process.argv.slice(2), CH = process.env.CH || 'e5c5', DIST = process.env.ENC_DIST || path.join(path.dirname(ME), '../../dist'), PHONE = process.env.FRAME === 'phone';
+ if (!Q.length || !tables().includes(CH)) { console.error(fs.readFileSync(ME, 'utf8').split('*/')[0].slice(3) + (Q.length ? '\n' + CH + ' has no table in tools/filmcheck/films' : '')); process.exit(2); }
+ const a = fs.readdirSync(DIST + '/assets').find(f => f.startsWith(CH + '.') && f.endsWith('.js')); if (!a) { console.error('no ' + CH + ' in ' + DIST); process.exit(2); }
+ const GAME = byGame(CH), b = await plainBrowser({ dist: DIST, ch: CH, phone: PHONE, hooked: openDoor(fs.readFileSync(process.env.CHFILE || path.join(DIST, 'assets', a), 'utf8')) }), p = await b.contexts()[0].newPage(); let bad = 0; p.on('pageerror', e => { bad++; console.log('PAGEERROR', String(e.stack || e.message).slice(0, 400)); });
+-await p.addInitScript("if (typeof window.createImageBitmap !== 'function') window.createImageBitmap = async () => ({ width: 2, height: 2, close() {} });"); if (process.env.TRY) await p.addInitScript('window.__TRY = ' + JSON.stringify(process.env.TRY)); if (GAME) await p.addInitScript(playFn());
+-await p.goto('http://localhost/?ch=' + CH + '&opt=lightWarm:0,preroll:0', { waitUntil: 'commit' }); await p.waitForFunction(() => !!window.__enc && !!document.getElementById('startBtn'), null, { timeout: 240000, polling: 60 });
+-if (GAME) { await p.waitForFunction(() => typeof window.__labEval === 'function', null, { timeout: 240000, polling: 60 }); await p.evaluate(() => window.__play.open()); }
++await p.addInitScript("if (typeof window.createImageBitmap !== 'function') window.createImageBitmap = async () => ({ width: 2, height: 2, close() {} });"); if (process.env.TRY) await p.addInitScript('window.__TRY = ' + JSON.stringify(process.env.TRY)); if (GAME) { await p.addInitScript(whoFn(CH, PHONE)); await p.addInitScript(playFn()); }
++await p.goto('http://localhost/?ch=' + CH + '&opt=lightWarm:0,preroll:0', { waitUntil: 'commit' }); if (!GAME) await p.waitForFunction(() => !!window.__enc && !!document.getElementById('startBtn'), null, { timeout: 240000, polling: 60 });
++if (GAME) { await opened(p); await p.evaluate(() => window.__play.open()); }
+ else { await p.evaluate(() => { if (window.__enc.setMuted) window.__enc.setMuted(true); document.getElementById('startBtn').click(); }); await p.waitForFunction(() => window.__enc.getState() === 'cine' && typeof window.__labEval === 'function', null, { timeout: 600000, polling: 60 }); await p.evaluate(() => { if (window.__enc.cineSeek) window.__enc.cineSeek(12.5); });
+   await p.waitForFunction(() => { const w = window, n = (w.__enc.loads && w.__enc.loads().pending) || 0; w.__askLanded = n ? 0 : (w.__askLanded || 0) + 1; return w.__askLanded > 3; }, null, { timeout: 240000, polling: 80 }); }
+ const WORDS = `const { THREE, camera } = ctx, _p = new THREE.Vector3(), NDC = (x, y, z) => { if (x && x.isObject3D) { x.updateWorldMatrix(true, false); _p.setFromMatrixPosition(x.matrixWorld); } else _p.set(x, y, z); camera.updateMatrixWorld(true); _p.project(camera); return [+_p.x.toFixed(3), +_p.y.toFixed(3), _p.z < 1 && _p.z > -1]; }, YAW = () => { camera.updateMatrixWorld(true); camera.getWorldDirection(_p); return [+(Math.atan2(-_p.x, -_p.z) * 57.29578).toFixed(2), +(Math.asin(_p.y) * 57.29578).toFixed(2)]; };`;
+diff --git a/tools/filmcheck/chapter.mjs b/tools/filmcheck/chapter.mjs
+index 8ded396..69e00b2 100644
+--- a/tools/filmcheck/chapter.mjs
++++ b/tools/filmcheck/chapter.mjs
+@@ -11,6 +11,10 @@ export const tables = () => fs.readdirSync(path.join(HERE, 'films')).filter(f =>
+ export const lists = (CH) => { const d = path.join(HERE, CH); return CH === 'e5c5' && !fs.existsSync(d) ? HERE : d; };
+ export function tableOf(CH) { const f = tableFile(CH); if (!fs.existsSync(f)) throw new Error(`${CH} has no table of its films for the motion check: write tools/filmcheck/films/${CH}.js (films/README.md says how; there are ${tables().join(', ')})`);
+   const s = fs.readFileSync(f, 'utf8'), i = s.indexOf('\n(K) => {'); if (i < 0) throw new Error(`tools/filmcheck/films/${CH}.js does not hold "(K) => {" at the beginning of a line`); return s.slice(i + 1).trim(); }
++/* where each man of one body stood as the chapter began, as its known list tells it (play.js `named`): laid in the page before play.js, so that a name means the same man in every tool */
++export const whoFn = (CH, phone) => { let w = {}; try { w = JSON.parse(fs.readFileSync(path.join(lists(CH), 'baseline' + (phone ? '-phone' : '') + '.json'), 'utf8')).who || {}; } catch { /* no list yet: west to east */ } return 'window.__WHO = ' + JSON.stringify(w) + ';'; };
++/* the page of a chapter the game plays, standing and ready for `__play.open()`. It keeps its timers and its frames for itself from its first line, so it is asked from out here, never by a wait that runs in it */
++export const opened = async (p, ms = 240000) => { for (const t = Date.now(); !await p.evaluate(() => !!window.__enc && !!document.getElementById('startBtn') && typeof window.__labEval === 'function' && !!window.__play);) { if (Date.now() - t > ms) throw new Error('the page did not open in ' + ms / 1000 + ' s'); await new Promise(r => setTimeout(r, 60)); } };
+ export const byGame = (CH) => /\bby: 'game'/.test(tableOf(CH));
+ export const playFn = (fps = 30) => { const s = fs.readFileSync(path.join(HERE, 'play.js'), 'utf8'); return '(' + s.slice(s.indexOf('\n(FPS) =>') + 1).trim() + ')(' + fps + ');'; };
+ export function pageFn(CH, plant = '') { const s = fs.readFileSync(path.join(HERE, 'page.js'), 'utf8'), fn = s.slice(s.indexOf('(NAME')); if (fn.split(MARK).length !== 2) throw new Error('page.js holds the mark of the table ' + (fn.split(MARK).length - 1) + ' times, not once'); let t = tableOf(CH);
 diff --git a/tools/filmcheck/filmcheck.mjs b/tools/filmcheck/filmcheck.mjs
-index d524bf5..638c7ff 100644
+index d524bf5..d266e27 100644
 --- a/tools/filmcheck/filmcheck.mjs
 +++ b/tools/filmcheck/filmcheck.mjs
+@@ -10,7 +10,7 @@
+    A fault is NEW unless allow.json names it (something meant, with its reason: one moment of one film, never a kind) or baseline.json holds it (known when the check was first
+    laid on this chapter, each to be mended: the list may only shrink; --rebase writes it again and says so). No NEW fault and every film finished: pass.json is written with the
+    built chapter's own sha1, which is what the deploy reads. Exit 1 on a NEW fault, 2 where it could not run. */
+-import { chromium } from 'playwright'; import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { fileURLToPath } from 'node:url'; import { spawn } from 'node:child_process'; import { LAUNCH, PAGE } from '../../testlib.mjs'; import { openDoor } from '../lab/door.mjs'; import { feed } from './feed.mjs'; import { judge, seenIn } from './words.mjs'; import { byGame, lists, pageFn, playFn } from './chapter.mjs'; import { plainBrowser } from './plainpage.mjs'; import os from 'node:os';
++import { chromium } from 'playwright'; import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { fileURLToPath } from 'node:url'; import { spawn } from 'node:child_process'; import { LAUNCH, PAGE } from '../../testlib.mjs'; import { openDoor } from '../lab/door.mjs'; import { feed } from './feed.mjs'; import { judge, seenIn } from './words.mjs'; import { byGame, lists, opened, pageFn, playFn, whoFn } from './chapter.mjs'; import { plainBrowser } from './plainpage.mjs'; import os from 'node:os';
+ const HERE = path.dirname(fileURLToPath(import.meta.url)), DIST = process.env.ENC_DIST || 'dist', CH = process.env.CH || 'e5c5', REBASE = process.argv.includes('--rebase'), ONLY = process.argv.slice(2).filter(a => !a.startsWith('--')), LISTS = lists(CH), PLANT = process.env.PLANT || '', PHONE = process.env.FRAME === 'phone', SUF = PHONE ? '-phone' : '';
+ const J = (f, d) => { const g = path.join(LISTS, f); if (!fs.existsSync(g)) return d; try { return JSON.parse(fs.readFileSync(g, 'utf8')); } catch (e) { console.error(path.relative(process.cwd(), g) + ' cannot be read: ' + e.message); process.exit(2); } }, keep = (f, o) => { fs.mkdirSync(LISTS, { recursive: true }); fs.writeFileSync(path.join(LISTS, f), text(o)); };
+ /* (a known list, a fault a line: what is mended is a line gone) */
 @@ -45,7 +45,7 @@ if (/^(warning|error)$/.test(m.type()) && /\/assets\//.test(m.location().url) &&
     (the lens, the bones, the skin, the solids) is all in the page's own numbers. A boot that took the memory of a whole game (2.6 GB, killed on a shared machine) and minutes of
     software drawing takes a third of it. FULL=1 opens it as a player's */
  /* (R222, 24 Dec 2026) QUICK=1: the graphics answered in the page itself (glstub.js): no shader compiled, no call that waits on the browser's graphics process, and the curtain's drawings of every shot and every light left out: nothing the check reads. Proved the same, film by film, frame by frame and fault by fault */
 -if (GAME && process.env.TRY) await (BARE1 ? p : ctx).addInitScript('window.__TRY = ' + JSON.stringify(process.env.TRY) + ';'); if (GAME) await (BARE1 ? p : ctx).addInitScript(playFn());
-+if (GAME && process.env.TRY) await (BARE1 ? p : ctx).addInitScript('window.__TRY = ' + JSON.stringify(process.env.TRY) + ';'); if (GAME) await (BARE1 ? p : ctx).addInitScript('window.__WHO = ' + JSON.stringify(BASED.who || {}) + ';' + (process.env.EARLY ? 'window.__EARLY = ' + (+process.env.EARLY || 0) + ';' : '')); if (GAME) await (BARE1 ? p : ctx).addInitScript(playFn());
++if (GAME && process.env.TRY) await (BARE1 ? p : ctx).addInitScript('window.__TRY = ' + JSON.stringify(process.env.TRY) + ';'); if (GAME) await (BARE1 ? p : ctx).addInitScript(whoFn(CH, PHONE) + (process.env.EARLY ? 'window.__EARLY = ' + (+process.env.EARLY || 0) + ';' : '')); if (GAME) await (BARE1 ? p : ctx).addInitScript(playFn());
  if (BARE1) await p.addInitScript("if (typeof window.createImageBitmap !== 'function') window.createImageBitmap = async () => ({ width: 2, height: 2, close() {} });");
  /* (it lays nothing out and has one window, 1920 by 1080, a desktop's shape: a phone's page is told to it in the words the game asks: how wide and high, a finger and no mouse. 25 Dec 2026, H-FARM: until then a phone's check in it would have been a desktop's under a phone's name) */
  if (BARE1 && PHONE) await p.addInitScript(() => { const G = (o, k, v) => Object.defineProperty(o, k, { configurable: true, get: () => v }), Q = (q) => { let ok = true; for (const c of String(q).split(',')[0].match(/\([^)]*\)/g) || []) { const m = /\(\s*([\w-]+)\s*(?::\s*([^)]+?)\s*)?\)/.exec(c); if (!m) continue; const n = parseFloat(m[2]); ok = ok && ({ 'pointer': m[2] === 'coarse', 'any-pointer': m[2] === 'coarse', 'hover': m[2] === 'none', 'any-hover': m[2] === 'none', 'max-width': 390 <= n, 'min-width': 390 >= n, 'max-height': 844 <= n, 'min-height': 844 >= n, 'orientation': m[2] === 'portrait' }[m[1]] ?? false); } return ok; };
-@@ -57,8 +57,10 @@ if (BARE1 && PHONE) await p.addInitScript(() => { const G = (o, k, v) => Object.
+@@ -57,8 +57,8 @@ if (BARE1 && PHONE) await p.addInitScript(() => { const G = (o, k, v) => Object.
    for (const A of [window.BaseAudioContext, window.AudioContext, window.OfflineAudioContext]) if (A && A.prototype.decodeAudioData) A.prototype.decodeAudioData = function (d, ok) { const B = this.createBuffer(1, 441, 44100); if (ok) ok(B); return Promise.resolve(B); };
  });
  if (!QUICK) await p.route(new RegExp('/assets/' + CH + '\\.[0-9a-f]+\\.js$'), (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: hooked }));
 -await p.goto((F ? F.url : PAGE) + '?ch=' + CH + (QUICK ? '&opt=lightWarm:0,preroll:0' : ''), { waitUntil: QUICK ? 'commit' : 'load', timeout: 120000 }); await p.waitForFunction(() => !!window.__enc && !!document.getElementById('startBtn'), null, { timeout: 120000, polling: QUICK ? 60 : 'raf' });
 -if (GAME) { await p.waitForFunction(() => typeof window.__labEval === 'function', null, { timeout: 120000, polling: 60 }); await p.evaluate(() => window.__play.open()); } else {
-+await p.goto((F ? F.url : PAGE) + '?ch=' + CH + (QUICK ? '&opt=lightWarm:0,preroll:0' : ''), { waitUntil: QUICK ? 'commit' : 'load', timeout: 120000 }); /* (a chapter the game plays keeps every timer of its page for itself from its first line, play.js: it is asked from here) */
-+const until = async (f, ms) => { for (const t = Date.now(); !await p.evaluate(f);) { if (Date.now() - t > ms) throw new Error('the page did not open in ' + ms / 1000 + ' s'); await new Promise(r => setTimeout(r, 60)); } };
-+if (GAME) await until(() => !!window.__enc && !!document.getElementById('startBtn'), 120000); else await p.waitForFunction(() => !!window.__enc && !!document.getElementById('startBtn'), null, { timeout: 120000, polling: QUICK ? 60 : 'raf' });
-+if (GAME) { await until(() => typeof window.__labEval === 'function', 120000); await p.evaluate(() => window.__play.open()); } else {
++await p.goto((F ? F.url : PAGE) + '?ch=' + CH + (QUICK ? '&opt=lightWarm:0,preroll:0' : ''), { waitUntil: QUICK ? 'commit' : 'load', timeout: 120000 }); if (GAME) await opened(p, 120000); else await p.waitForFunction(() => !!window.__enc && !!document.getElementById('startBtn'), null, { timeout: 120000, polling: QUICK ? 60 : 'raf' });
++if (GAME) { await p.evaluate(() => window.__play.open()); } else {
  await p.evaluate(() => { const E = window.__enc; if (E.setMuted) E.setMuted(true); if (E.opt) E.opt.poseSeen = false; document.getElementById('startBtn').click(); });       // (poseSeen: a crowd posed only while it is in the picture is posed whole here, where every body is read)
  await p.waitForFunction(() => window.__enc.getState() === 'cine' && typeof window.__labEval === 'function', null, { timeout: 600000, polling: QUICK ? 60 : 300 });
  await p.evaluate(() => { const E = window.__enc; if (E.cineSeek) E.cineSeek(12.5); }); }      // (a seek holds the film where it is: nothing of the engine's poses the people while they are measured)
-@@ -73,14 +75,14 @@ const EYES = process.env.EYES || '', eyesOut = {};
+@@ -73,14 +73,14 @@ const EYES = process.env.EYES || '', eyesOut = {};
  /* STANCE=1: how everybody who stands, stands: each person and take of the whole chapter, its head's height (of their own standing height) and its knees, printed after the films: what a chapter's agents mend first */
  const STANCE = !!process.env.STANCE, stances = {};
  const call = (name, p = P[0], opt = LENS ? '{ lens: 6 }' : EYES ? '{ eyes: true }' : STANCE ? '{ stance: true }' : '{}') => p.evaluate(async ({ fn, name, opt, game }) => { const ask = (n, o) => window.__labEval('(' + fn + ')(' + JSON.stringify(n) + ', ' + o + ')'); if (game && name) { const how = await ask('', '{ from: ' + JSON.stringify(name) + ' }'); if (how == null || how === 'null') throw new Error('its table has no such film'); await window.__play.begin(name, JSON.parse(how)); } return ask(name, opt); }, { fn, name, opt, game: GAME });
@@ -41,7 +99,7 @@ index d524bf5..638c7ff 100644
    for (const r of rows) if (r.state !== 'meant') console.log('        ' + (PAGES > 1 ? (f.length < 9 ? f.padEnd(9) : f + ' ') : '') + r.state.padEnd(6) + r.kind.padEnd(6) + r.who.padEnd(17) + (r.t0.toFixed(2) + ' to ' + r.t1.toFixed(2)).padEnd(18) + ('x' + r.n).padEnd(6) + 'worst ' + String(r.worst).padEnd(9) + r.note.slice(0, 80));
  };
  /* (a film the game plays has a page of its own: what one left behind is not the next one's) */
-@@ -97,8 +99,8 @@ if (!ONLY.length && !LENS && !EYES) { let q = { n: 0, R: [] }; try { q = JSON.pa
+@@ -97,8 +97,8 @@ if (!ONLY.length && !LENS && !EYES) { let q = { n: 0, R: [] }; try { q = JSON.pa
  if (!ONLY.length && !LENS && !EYES) { try { const W = judge(await Promise.all(P.map(seenIn)), { CH, ran: hooked, raw }); for (const r of [...W.lost, ...W.unasked]) if (other('words', r)) fresh++; log(W.said); } catch (e) { fresh++; console.log('        NEW   words not read: ' + String(e && e.message).slice(0, 200)); } }
  if (STANCE) { const mean = (a) => a.reduce((s, [v, n]) => s + v * n, 0) / Math.max(1e-6, a.reduce((s, [, n]) => s + n, 0)); console.log('HOW EVERYBODY WHO STANDS, STANDS (seconds; of those, seconds stooped; the head of their own height, usual and lowest; the more bent knee, usual and most; the leg stood on)'); for (const [k, s] of Object.entries(stances).sort((a, b) => b[1].bad - a[1].bad || b[1].n - a[1].n)) console.log('  ' + k.replace('|', '  ').padEnd(58) + s.n.toFixed(0).padStart(5) + (s.bad ? s.bad.toFixed(1) : '-').padStart(7) + '   head ' + mean(s.h).toFixed(3) + ' ' + s.h0.toFixed(3) + '   knee ' + mean(s.k).toFixed(0).padStart(3) + ' ' + String(s.k1).padStart(3) + '   leg ' + mean(s.o).toFixed(0).padStart(3) + (s.bad ? '   STOOPS in ' + s.films.join(', ') : '')); }
  await Promise.all(BS.map(b => b.close())); if (F) F.close();
@@ -52,11 +110,27 @@ index d524bf5..638c7ff 100644
  if (EYES) { fs.writeFileSync(EYES, JSON.stringify(eyesOut) + '\n'); log('the eyes of ' + Object.keys(eyesOut).length + ' films written to ' + EYES); }
  if (LENS) { fs.writeFileSync(LENS, JSON.stringify(lensOut) + '\n'); log('the lens tracks of ' + Object.keys(lensOut).length + ' films written to ' + LENS); }
  const clean = !fresh && !dnf && !errs && !ONLY.length && !LENS && !EYES && !PLANT && !process.env.CHFILE && !process.env.TRY, ok = clean && !ASKED;
+diff --git a/tools/filmcheck/films/README.md b/tools/filmcheck/films/README.md
+index 5272f53..6683e7f 100644
+--- a/tools/filmcheck/films/README.md
++++ b/tools/filmcheck/films/README.md
+@@ -40,7 +40,10 @@ its clocks and its builders are all in reach). A chapter without a table is refu
+ ## The chapters of episodes 1 to 4: `by: 'game'`
+ 
+ Their films are written in the engine's own words (`camTo`, `yawTo`, `step`), and only the engine's own player plays them. So the game plays them here too, nothing of a chapter changed: `play.js` takes the page's clock, its frames, its timers and its chances, moves them a thirtieth of a second at a time, and reads everybody IN THE VERY MOMENT A PICTURE WOULD BE DRAWN, with whatever the engine
+-lays on the lens and on the bodies for that picture alone (an operator's hand, `ctx.lib.people`). Nothing is read under the full black. A film waits on his hand: START, then a finger held, tapping or going round. Every film has a page of its own. Twenty chapters, 126 films, take under three minutes, three chapters side by side, eight pages each. They are read in plain Node (`plainpage.mjs`: by `PLAIN=1`, and by the quick check itself), the clock set to one hour, chances and every take begun from one place as the film's page is ready: the same run twice says the same faults to the last digit.
++lays on the lens and on the bodies for that picture alone (an operator's hand, `ctx.lib.people`). Nothing is read under the full black. A film waits on his hand: START, then a finger held, tapping or going round. Every film has a page of its own. Twenty chapters, 126 films, take under three minutes, three chapters side by side, eight pages each. They are read in plain Node (`plainpage.mjs`: by `PLAIN=1`, and by the quick check itself), and THE SAME RUN SAYS THE SAME FAULTS TO THE LAST DIGIT, here and in a browser, and in every file of the chapter alike (25 Dec 2026, L-TOOLS): the clock is the check's own from the page's first line, every file lands in the order it was asked for with nothing drawn in between, chances are dealt file by file, and UNDER THE CURTAIN THE STAGE STANDS STILL: a film begins from
++one state however long the curtain hung before it (`EARLY=300`: ten seconds more of it, and not a row moves). Until then a corporal who paces had come as far as the page had played, and stood in another place in every run.
++
++**The same man has the same name.** Men of one body are told apart by where they stood as the chapter began, west to east (`cg_man2`, `cg_man2 2`, ...), never by who landed first; the known list keeps that place (`who`, laid by `--rebase`), and in every later run and every later file of the chapter each name is the man nearest it.
+ 
+     films: { intro: {}, trance: { from: 'bless' }, red: { from: 'open1', hand: 'tap' }, endA: { from: 'kept' } }        from: the phase, as a save writes it (episode 1 has none); hand: 'hold' (left out), 'tap', 'round'
+ 
 diff --git a/tools/filmcheck/page.js b/tools/filmcheck/page.js
-index ac51472..2d95574 100644
+index e0e07cb..7eff9ed 100644
 --- a/tools/filmcheck/page.js
 +++ b/tools/filmcheck/page.js
-@@ -242,7 +242,7 @@
+@@ -245,7 +245,7 @@
       place a film crosses is put clear of the lens's own way instead of being found in front of it afterwards */
    const lens = OPT.lens ? LK.map((q, k) => [R[k].t, q[0], q[1], q[2]].map(v => +v.toFixed(3))).filter((q, k) => k % OPT.lens === 0 || R[k].cut) : undefined;
    if (GP) for (const f of F) if (f.take) { const r = R.find(r => r.t > f.t0 - 0.006); f.take = String(f.who).split(' and ').map(n => r && r.P[n] && r.P[n].c || '').join(' and '); }      // (the take that was on them then: most kinds are read when the film is over)
@@ -154,3 +228,27 @@ index f5f6765..2ab1d26 100644
        const set = { solids: () => Y.real([...H.walls, ...H.solids]), floor: (P) => P.group.position.y, seen: true, crowd: 0.4, seated: 'posture', near: 15, pace: () => ({ all: 1.7 }), own: () => true, moves: /seiza|prostrat|kneel|give|sleep|lying|crawl|squat/i, spirit: /^her$/, names: {} }; for (const k in set) if (Q[k] === undefined) Q[k] = set[k]; return Q; }
    });
  }
+diff --git a/tools/filmcheck/see.mjs b/tools/filmcheck/see.mjs
+index 4b5bd3b..133205d 100644
+--- a/tools/filmcheck/see.mjs
++++ b/tools/filmcheck/see.mjs
+@@ -1,7 +1,7 @@
+ /* tools/filmcheck/see.mjs · ONE MOMENT OF A FILM, PICTURE BY PICTURE (25 Dec 2026, v35.0): what the motion check names (a film, a second, a person) read in numbers, before anything is mended and again after it. For the chapters the game plays (episodes 1 to 4: tools/filmcheck/films/<key>.js with `by: 'game'`).
+      ENC_DIST=<a build> [PLAIN=1 | LEAN=<lightpanda>] [FRAME=phone] [CHFILE=<an assembled chapter>] [TRY=people,camera] node tools/filmcheck/see.mjs <chapter> <film> <from s> <to s> [<who> | "<js>"] [every n]
+    Told who (a name of the check's lists: ton, 'botak 2'), a line a picture: the take most on the body, where their hips are over the ground, which way they face, how fast they go, whether they are drawn, the shot's number and the lens. Told nothing: everybody drawn, and the lens. Told a piece of js, its answer: evaluated in the chapter's own closure, `W` its people by those names, `G` the player (G.lens, G.seg) */
+-import { chromium } from 'playwright'; import fs from 'node:fs'; import path from 'node:path'; import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:url'; import { LAUNCH } from '../../testlib.mjs'; import { feed } from './feed.mjs'; import { openDoor } from '../lab/door.mjs'; import { playFn, pageFn, byGame } from './chapter.mjs'; import { plainBrowser } from './plainpage.mjs';
++import { chromium } from 'playwright'; import fs from 'node:fs'; import path from 'node:path'; import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:url'; import { LAUNCH } from '../../testlib.mjs'; import { feed } from './feed.mjs'; import { openDoor } from '../lab/door.mjs'; import { playFn, pageFn, byGame, opened, whoFn } from './chapter.mjs'; import { plainBrowser } from './plainpage.mjs';
+ const HERE = path.dirname(fileURLToPath(import.meta.url)), [, , CH, FILM, A, B, WHAT = '', EV = '1'] = process.argv, PHONE = process.env.FRAME === 'phone', DIST = process.env.ENC_DIST || path.join(HERE, '../../dist'), PLAIN = !!process.env.PLAIN || process.env.LEAN === 'node', LEAN = PLAIN || process.env.LEAN; if (!B || !byGame(CH)) { console.error(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(0, 3).join('\n') + (B ? '\n' + CH + ' is not a chapter the game plays' : '')); process.exit(2); }
+ const EACH = `(b) => { const g = b.group.position, y = b.group.rotation.y * 57.2958; return (b.cur || '').slice(0, 26).padEnd(27) + g.x.toFixed(3).padStart(9) + g.z.toFixed(3).padStart(9) + (y.toFixed(0) + '\\u00b0').padStart(6) + (G.shows(b) ? '' : ' not drawn'); }`, LENS = `' | shot ' + G.seg + ' lens ' + G.lens.slice(0, 3).map(v => v.toFixed(2)).join(' ') + ' ' + G.lens[6].toFixed(0) + '\\u00b0'`;
+ const EXPR = !WHAT ? `Object.keys(W).filter(n => W[n].ready && G.shows(W[n])).map(n => n + ' ' + (${EACH})(W[n])).join(' ; ') + ${LENS}` : /^[\w' ]+$/.test(WHAT) ? `(() => { const b = W[${JSON.stringify(WHAT)}]; if (!b) return 'nobody of that name; there are: ' + Object.keys(W).join(', '); const p = [b.group.position.x, b.group.position.z], o = window.__seeWas, v = o ? Math.hypot(p[0] - o[0], p[1] - o[1]) * 30 / ${+EV} : 0; window.__seeWas = p; return (${EACH})(b) + (v.toFixed(2) + ' m/s').padStart(10) + ${LENS}; })()` : WHAT;
+@@ -9,8 +9,8 @@ const a = fs.readdirSync(DIST + '/assets').find(f => f.startsWith(CH + '.') && f
+ if (PLAIN) b = await plainBrowser({ dist: DIST, ch: CH, phone: PHONE, hooked }); else if (LEAN) { const port = 17000 + (process.pid * 97) % 15000; q = spawn(LEAN, ['serve', '--host', '127.0.0.1', '--port', String(port), '--http-max-host-open', '32', '--http-max-concurrent', '256', '--disable-metrics', '--log-level', 'error'], { env: { ...process.env, LIGHTPANDA_DISABLE_TELEMETRY: 'true' }, stdio: 'ignore' }); process.on('exit', () => q.kill()); for (let n = 0; !b; n++) try { b = await chromium.connectOverCDP('ws://127.0.0.1:' + port); } catch (x) { if (n > 400) throw x; await new Promise(o => setTimeout(o, 50)); } }
+ else b = await chromium.launch({ executablePath: LAUNCH.executablePath, timeout: LAUNCH.timeout, args: ['--no-sandbox', '--disable-gpu', '--disable-gpu-compositing', '--disable-accelerated-2d-canvas', '--disable-software-rasterizer'] });
+ const c = LEAN ? b.contexts()[0] || await b.newContext() : await b.newContext(PHONE ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true } : { viewport: { width: 960, height: 540 }, deviceScaleFactor: 1 }), p = await c.newPage(), T = LEAN ? p : c; p.on('pageerror', e => console.log('PAGEERROR', String(e.stack || e.message).slice(0, 600)));
+-if (LEAN) await p.addInitScript("if (typeof window.createImageBitmap !== 'function') window.createImageBitmap = async () => ({ width: 2, height: 2, close() {} });"); if (process.env.TRY) await T.addInitScript('window.__TRY = ' + JSON.stringify(process.env.TRY)); await T.addInitScript(playFn()); if (!PLAIN) await T.addInitScript(fs.readFileSync(path.join(HERE, 'glstub.js'), 'utf8'));
+-await p.goto(F.url + '?ch=' + CH + '&opt=lightWarm:0,preroll:0', { waitUntil: 'commit' }); await p.waitForFunction(() => !!window.__enc && !!document.getElementById('startBtn') && typeof window.__labEval === 'function', null, { timeout: 240000, polling: 60 }); await p.evaluate(() => window.__play.open());
++if (LEAN) await p.addInitScript("if (typeof window.createImageBitmap !== 'function') window.createImageBitmap = async () => ({ width: 2, height: 2, close() {} });"); if (process.env.TRY) await T.addInitScript('window.__TRY = ' + JSON.stringify(process.env.TRY)); await T.addInitScript(whoFn(CH, PHONE)); await T.addInitScript(playFn()); if (!PLAIN) await T.addInitScript(fs.readFileSync(path.join(HERE, 'glstub.js'), 'utf8'));
++await p.goto(F.url + '?ch=' + CH + '&opt=lightWarm:0,preroll:0', { waitUntil: 'commit' }); await opened(p); await p.evaluate(() => window.__play.open());
+ const r = await p.evaluate(async ({ fn, FILM, A, B, EXPR, EV }) => { const how = await window.__labEval('(' + fn + ')("", { from: ' + JSON.stringify(FILM) + ' })'); if (how == null || how === 'null') throw new Error('its table has no such film'); const G = window.__play, dur = await G.begin(FILM, JSON.parse(how)), out = [FILM + ', ' + dur.toFixed(1) + ' s']; const W = window.__labEval('(' + fn + ')("", { people: true })'), f = window.__labEval('(W, G) => (' + EXPR + ')'); let n = 0, past = false;
+   const read = (t) => { if (t > B) { past = true; return; } if (t < A || n++ % EV) return; let v; try { v = f(W, G); } catch (e) { v = 'ERR ' + e.message; } out.push(t.toFixed(3) + ' s  ' + (typeof v === 'string' ? v : JSON.stringify(v))); }; while (!past && await G.step(read)); return out; }, { fn: pageFn(CH), FILM, A: +A, B: +B, EXPR, EV: +EV });
+ console.log(r.join('\n')); process.exit(0);

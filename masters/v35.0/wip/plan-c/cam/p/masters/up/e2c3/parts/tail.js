@@ -4,7 +4,7 @@
     intro: { hand: 1.0, breath: 0.5, soft: 1, look: { name: 'night', k: 0.4 }, at: [[17.2, { hand: 0.9, walk: 1 }], [34.4, { hand: 0.35 }], [44.2, { hand: 0.22 }]] },
     endA: { hand: 0.6, breath: 0.6, walk: 1, soft: 1, look: { name: 'night', k: 0.4 } },
     endB: { hand: 0.5, breath: 0.7, soft: 1, look: { name: 'night', k: 0.4 } },
-    endC: { hand: 0.3, breath: 0.5, soft: 1, focus: true, place: 6, look: { name: 'night', k: 0.4 }, at: [[14.9, { hand: 0, breath: 0, focus: null, place: 0 }]] },
+    endC: { hand: 0.3, breath: 0.5, soft: 1, focus: [[0, null], [1.2, { on: 'face', k: 0.9, blur: 2.5 }]], place: 6, look: { name: 'night', k: 0.4 }, at: [[14.9, { hand: 0, breath: 0, focus: null, place: 0 }]] },
     endD: { hand: 0.9, breath: 0.8, soft: 1, look: { name: 'night', k: 0.4 } }
   };
 

@@ -3,7 +3,7 @@
   const LIFE = {
     intro: { hand: 0.4, breath: 0.6, soft: 1, focus: [[0, null], [10.0, { on: [-7.6, 0.95, 8.6], k: 0.8 }], [19.4, null]] },      // the live rounds sharp, the line of men behind them soft
     endA: { hand: 0.4, breath: 0.7, soft: 1, at: [[7.5, { hand: 0.9 }], [12.3, { hand: 0.6 }]] },
-    endB: { hand: 0.8, breath: 0.8, walk: 1, soft: 1 },
+    endB: { hand: 0.8, breath: 0.8, walk: 1, soft: [[2.6, 99]] },
     endC: { hand: 0.5, breath: 0.6, soft: 1, at: [[10.1, { hand: 1.7 }], [12.4, { hand: 0.12, breath: 0 }]] },
     endD: { hand: 1.1, breath: 0.6, walk: 1, soft: 1, at: [[1.0, { hand: 1.7 }], [8.6, { hand: 0.5 }]] }
   };

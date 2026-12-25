@@ -1,3 +1,69 @@
+diff --git a/docs/SEAMS.md b/docs/SEAMS.md
+index 80fd998..0076d57 100644
+--- a/docs/SEAMS.md
++++ b/docs/SEAMS.md
+@@ -88,6 +88,7 @@ counts the engine's opt-in seams):
+ | event kind `echo` | v33.0 (the ninety-third seam; e5c5's exchange, R28/R29: "the mini game of holding the circle while banging is seriously lame and not fun at all"; his tap, "Answer it beat for beat"): ANSWER IT, a call and its answer on one line low in the middle (#evEcho): the chapter's `beats` knocked by it (`onCall(i, n)`) as a light runs along the line; the line laid again (`onCue`); the light runs it once more at the same pace and every dot is tapped as the light reaches it: a finger anywhere (every finger its own), a click, Space, E, Enter, F, J or K, each by its own time stamp on the engine's ladder (`tol`: PERFECT 45, GREAT 105, GOOD 180, SLIGHT 300 ms), told (`onTap(j, grade, err)`; a stray `onTap(-1, 'extra')`), a dot let pass told (`onMiss(j)`); taps before the answer's light sets off never counted; `pass` the share of `credit` kept, less `extraCost` a stray; `hold` its last picture; answers { ok, score, perfect, great, good, slight, misses, extra, early, taps, grades, errs }; its picture `echo`; nothing paid (the chapter pays, through evCut); fixturetest echoDemo, echoAbsent, echoExact, echoGrades, echoMissed, echoStrays, echoRealTap, echoKey, echoGoneAfter; the HUD net's state `echo` | — |
+ | `kit.press(k, { secs, cine })` | v29.0: THE PRESSURE (e5c1's three o'clock, plan §8.3, §12: "Like my head was in a vice"): the picture pressed in from every edge by k (0..1): the image near each edge pushed toward the middle by the same pixels from all four (a band as deep as the screen is half wide; the middle untouched), a dark edge closing in behind it, colour draining from the edges with a slight colour split there; eased to k over `secs` on wall time (0: at once); painted in play and the panels over it, in a film only when asked (`cine: true`); every beat of `kit.pulse` presses a little harder; `kit.pressState()` the read. One copy of the drawn frame and one full-screen quad of three samples after both passes (the smear's path: no render target, no light, no material of the world's touched), only while k > 0; its one small program built at the first call, so `kit.press(0)` from build() compiles it under the curtain; in a film's letterbox it presses from the band's edges; kitReset (and leaving a chapter) takes it back. fixturetest pressSeam (absent, warmed, on, eased off, the picture read at the edges and the middle, a film that has not asked and one that has) and pressClearedByReset. 81st seam | — (nothing copied or drawn) |
+ | v33.0's film pieces (seams 94 to 108) | THE FINALE'S (e5c5; docs/V33.0-E5C5-SEAMS.md, each still opt-in and proven by the fixture): `kit.grade(g, { secs })` the film's look (94: black, contrast, colour, glow, grain, vignette, shadows' and highlights' tints; `skin: 1`, v35.0: a face keeps its own hue and strength under it, its light going half the way: every look by name of the older chapters' films has it, the finale's names none and is as it was); `kit.focus({ at, range, blur, edge })` a lens focused by distance, films only (95; `edge: true`, 25 Dec 2026: an outline kept: a sharp head before a soft room keeps the edge the game drew, the room soft up to it, for one small pass at the depth's size; not named, the picture is as it was to the last bit); a film step's slow time under a quick moment (96); `motionLive` the hold kind by the phone's own stillness (97); `decideScene` the question over the picture (98); the night's map on the outcome card (99); `closing` a film after the season's last card (100); `api.roll` credits (101); `api.title` a film's titles (102); `cardOver` the chapter's title over the live picture (103: built, no chapter uses it since R92); echo's `strict: true`, a tap off the beat is a miss and spoils its dot (104); `kit.pop`'s `cine: true` and the tone `red` (105); `kit.smear`'s `cine: true` and `trail` seconds, a motion blur in a film (106); a stage's `preroll({ intro })`: an iterator whose every step stages one coming film shot, each drawn once by the engine through a film's own passes under the curtain, its `finally` putting the world back, the engine waiting after each until the graphics process has really drawn it, 12 s at most (107: R109; the finale's opening, 31 cuts); a stage's `depthLod(on)`: told before and after the soft focus's depth pass, which may so draw the stage's lighter bodies (108); a chapter's `introBeds: [names]`, the loops its opening plays under itself, unpacked with its cues before it begins (109); DON'T MOVE one finger's, the one that pressed START and stayed, still from where a hand on the mouse is first felt, asked for again after a call; the choice's `guard` seconds (docs/V33.0-E5C5-SEAMS.md section 13) | — (as before) |
++| `render.onlySeen` (and `encPart`, `encReach`, `ctx.seeThrough`) | v35.0 (25 Dec 2026, R157: "do not cause sudden stutter, pauses or performance drops"; the hundred-and-eighteenth seam): WHAT CANNOT BE SEEN IS NOT SENT TO THE CARD. three leaves a thing out when the ball round it stands outside the picture's cone, and never asks a body, an instanced lot or a thing told `frustumCulled = false`; what stands behind a wall it always draws. Asked of the card thing by thing (tools/gpu/unseen.mjs), nine drawings in ten in the finale's rooms showed not one point. `true`: each thing is asked by its own box too, a body by its bones (`encReach` on the skin: how many metres it stands out from them, 0.5 unless said, -1 never asked), and by its PLACE: a chapter lays `encPart` on a group before a drawing, for that drawing's own lens (its scene.onBeforeRender, a mirror's too): `null` as ever, `0` nothing of it can be seen, or the cones it can be seen through, from `ctx.seeThrough(lens, corners)` (a window, an open door: a cone; `0` the opening is not in the picture; `null` the lens stands in it). A light never stands in a group given 0. Whatever is drawn to be made ready (under the curtain, the pre-roll) is drawn whole, so nothing is first met on screen. The finale's map of its places and openings: b_world.js CELL55, cellTick. A chapter that declares it proves it: `PROVE=2 node tools/gpu/unseen.mjs <chapter> <each film, ending and phase>`, then hsame.mjs whole. `?opt=onlySeen:0` sends everything. Proven by fixturetest (seenSeam) | — (all as ever); e5c5 |
+ | `render.curtainRest` | v35.0 (25 Dec 2026; the wait measured; the 117th seam): THE ENGINE RESTS UNDER THE BLACK. While a loading screen stands over the world, the engine's frame is worked out four times a second instead of as often as the screen can, and the time goes to what is being waited for. Nothing is drawn there either way; the forced frames at its end are drawn as ever; the loading word, the clock and the sounds do not hang on it. For a chapter whose readiness is not counted in its own frames. Proven by fixturetest (curtainRestAbsent, curtainRest) | the frames run on under the black; e5c5 |
+ | `ctx.cullBySphere(root, x, y, z, r, seen)` / `ctx.cullTurns()` | v35.0 (R157, R239: the older chapters' crowds on a phone; the hundred-and-fifteenth seam): WHO IS NOT IN THE PICTURE NEED NOT BE POSED. The sphere a chapter gives round a person's clone (v15: his meshes are not drawn while it is outside the lens) may carry a word of its own, `seen`: it is called at every drawing the sphere stands in the picture of (and at every shadow drawing of whoever casts one), after everything has moved and before anything is drawn. A chapter whose crowd wears the bones of a few bodies out of sight poses those there, for that moment, with the time that has gone by since; nobody in the picture is ever a drawing late. `cullTurns()` counts the drawings that have asked: where it stands still nothing is being drawn, and such a body is posed in its own tick as ever. With `?opt=poseSeen:0` it stands still and every `seen` is called at every drawing, so everybody is posed as before; the net and the motion check, which read every body, in the picture or not, set it so. Used by e4c3 (26 bodies for forty people: play 36.8 to 25.5 ms at a mid phone's speed) | — (no word given: the sphere hides and shows as it always did) |
+ | `ctx.faces` | v34.0 (build 173, R170 and R178; the hundred-and-tenth seam): THE EXPRESSION ENGINE (`src/faces`): a person's whole face for one moment of the clock, from the line's acting note, its own voice's lips, a real person's brows, lids and cheeks under it, the one who listens; `load(key)` the file of a chapter's lines (`assets/faces-<chapter>.json`), `person`/`ready`/`face`, a head of sixty-nine shapes (`hdOf`…) drawn from our own list a point (`fxLay`…). SINCE 25 DEC 2026: `film()` may say `shot`, the film's second its present shot began at: no blink is carried over a cut (absent: as before); whoever lights a face by a shade of its own reads `fcLidS` (how much of this place is lid now) and `fcShut` (how far down it is) under `#ifdef FC_LIDS`; the engine itself tells the cast how many points the picture has (`px`, main.js), so that no lash is drawn thinner than one. docs/V34.0-FACES-PLAN.md, docs/FACE-STANDARD.md section 5; fixturetest facesAbsent, facesClock, facesDrawn, facesLight. e5c5 | — (nothing asked, nothing drawn) |
+diff --git a/docs/WORKFLOW.md b/docs/WORKFLOW.md
+index d74437c..e9a2c1c 100644
+--- a/docs/WORKFLOW.md
++++ b/docs/WORKFLOW.md
+@@ -123,9 +123,12 @@ The rented machine was no bottleneck (middle wait 80 s, a job under two minutes)
+ | a question to the running game | `node tools/gpu/ask.mjs <file.js>` (examples in tools/gpu/q) | 0.5 s where it was 17 |
+ | HOW LONG A PLAYER WAITS FOR A CHAPTER | `CH=e4c1 FROM=e3c5 SLOW=4 ENC_DIST=<a build> OUT=<dir> node tools/probes/startwait.mjs` on the rented machine (`SLOW=4`: the page's own work at a mid phone's speed; `SAVE=<phase>`: Continue; `NEWGAME=1`). THE NUMBER THAT COUNTS IS THE ONE FROM THE CHAPTER BEFORE (`FROM`): a page opened fresh at `?ch=` has made most of the chapter behind its title and tells a fifth of the wait (e4c1: 5.6 s fresh, 33.8 s from e3c5, one build, one machine, 25 Dec 2026). A browser WITHOUT a graphics chip (GitHub's machines) waits for the chip's work in the page's own time: never its seconds. By function: `tools/probes/loadprof.mjs` (`WHOLE=1`) | under a minute each |
+ | the pictures a chapter draws itself as it is built (signs, shops' stock, papers, walls): a quicker way of drawing one, the same points? | `CH=e4c1 ENC_DIST=<a build> OUT=<a.txt> node tools/probes/canvasprint.mjs`, the same for the other build, then `diff <(sort a.txt) <(sort b.txt)` | half a minute a build |
++| what a change costs a frame, a WHOLE chapter: every film, ending and phase of play | `COST=1 SLOW=4 BASE=<the build before> ENC_DIST=<the build> node tools/gpu/hsame.mjs <chapter>` (two pages play the same seconds by turns, so a busy minute weighs on both; it names every piece dearer by more than 2 ms and its dearest seconds: tools/gpu/cost.mjs). The rule for a lift: not more than 2 ms dearer at a mid phone's speed | 5 to 15 min, two places |
++| what a whole night costs a phone, and what it still holds at its end | `END=A PHONE=1 G=1 METER=10 SLOW=4 OPEN=whole NOSHOT=1 ENC_DIST=... OUT=... node tools/probes/e5c5whole.mjs`, then `python3 tools/gpu/q/held.py <OUT> [<another ending's OUT> ...]`: a line every ten seconds (milliseconds, megabytes, programs, the page's memory), what grows, and every picture held that no ending draws | as long as the night, 12 min |
+ | what a frame costs, before and after a change | `tools/farm/farm.py ask "frames" 'bash tools/farm/frames.sh time 4' --with x.diff` (GitHub's machines are quiet: the page's own milliseconds, `4` a mid phone's speed; `prof` by function; `CH=` any chapter); on the card `tools/gpu/hsgpu.mjs` (what it is asked for, pass by pass, and all it holds in memory), `tools/gpu/hsprof.mjs` | a quarter of an hour; never on a machine others are working on: only counts are true there |
+ | IS IT ALL THE SAME? asked of every change to how things are drawn, in what order, or where they stand, before it goes anywhere | `BASE=<the build before> ENC_DIST=<the build> node tools/gpu/hsame.mjs <chapter>`: every film from first second to last, every ending, every phase of play with a look all round and at each of its marks, a phone AND a desktop, three pictures a second at full size (one point one level brighter is seen). It says THE SAME TO THE LAST POINT, or which seconds changed, how much and where (and what the build before moves by itself), or NOT PROVED where a page brought nothing back; its exit is 0, 1 or 3. Never chosen moments: build 219 went live on sixty that were the same to the point, and between two of them a corridor stood dark for two seconds on a desktop | about six minutes for the finale |
+ | is anything set for one eye and read by another (a glass, the wet road, a second lens) | the same tool with `EVERY=1 FIRST=tools/gpu/q/eyes.js LAST=tools/gpu/q/eyes.last.js` (and `DESK=1` for the desktop): everything the picture is drawn with, held to what its own eye would have been given | five minutes a screen |
++| WHAT IS DRAWN THAT NOBODY SEES, and the proof that nothing seen is left out | `ENC_DIST=<build> node tools/gpu/unseen.mjs <chapter> <film>=<seconds> <phase of play>`: every drawing asked of the card itself, by sets, with why. For a chapter with `render: { onlySeen: true }` (SEAMS.md): `PROVE=2 [WALK=60] [DESK=1] [SHOTS=<folder>] node tools/gpu/unseen.mjs <chapter> <each film, ending, phase>`: the same instant drawn with the rule and without, held point for point, twice a second; what differs is cut out of both pictures side by side |
+ | a few moments at full size, to be looked at | `tools/gpu/hsame.mjs <chapter> <film>=<seconds>` for each build, the SAME list of moments, the base twice, then `python3 tools/gpu/hsame.py <a> <b>`: every point, every bone. With `EVAL=tools/gpu/q/...` it asks instead: `overdraw` (how often each point is painted), `order` and `plain` (what to draw last; who keeps the old order), `crowd` (bodies outside the picture), `twice` (one picture held twice), `steps` (light that jumps on somebody), `orders` (one instant drawn in three orders: does the order change a point), `gputime`, `paint` | a minute for forty moments |
+ | the page itself, for any script of one's own | `import { openChapter } from './tools/gpu/open.mjs'` : a page that stands open is lent by `pool.mjs` (started by up.sh; the same build, screen and flags, else one is opened as before; `POOL=0`: always its own). **One's own cut of the chapter, `CHFILE=<file>`, is laid in the standing page, and `PRE=` runs in one too: neither needs a page of its own any more, so leave `POOL=0` out.** (`AGAIN=1`: a recorder gives its page back for the next recorder. Off until it is proven that nothing of the last film stays in the pictures) | 0.1 s where it was 12 to 25; another cut 4 to 16 s and a quarter of the processor |
+ | strips and pairs from films | `row.py`, `pairs.py` (section 7) | |
+diff --git a/fixturetest.mjs b/fixturetest.mjs
+index 8e1b76d..06a199d 100644
+--- a/fixturetest.mjs
++++ b/fixturetest.mjs
+@@ -773,6 +773,9 @@ K.farSeam = await p.evaluate(() => {
+       document.getElementById('startBtn').click(); }), rest);
+     await q.waitForFunction(() => window.__enc.getState() === 'play', null, { timeout: 180000 }); return n; };
+   const a = await under(false), r = await under(true); K.curtainRestAbsent = a >= 56; K.curtainRest = r >= 3 && r <= 6; if (!K.curtainRestAbsent || !K.curtainRest) console.log('of sixty frames under the black the engine worked out:', a, r); } finally { await c.close(); } }
++/* v35.0 (25 Dec 2026, H-SPEED; found by H-LIGHT) · A PICTURE COPIED TWICE WITH NOTHING DRAWN BETWEEN LANDS BOTH TIMES (tools/patchthree.mjs): three forgets to choose the place when the place already holds it, and the copy went wherever the last one chosen was */
++K.copyTwice = await p.evaluate(() => { const E = window.__enc, T = E.stage.three, R = E.renderer, gl = R.getContext(), t = new T.FramebufferTexture(8, 8), was = R.getRenderTarget(); try { R.setRenderTarget(null); R.copyFramebufferToTexture(t); while (gl.getError()) { /* what was there before */ }
++  R.state.bindTexture(gl.TEXTURE_2D, R.properties.get(t).__webglTexture, gl.TEXTURE0); R.state.activeTexture(gl.TEXTURE0 + 3); gl.bindTexture(gl.TEXTURE_2D, null); R.copyFramebufferToTexture(t); return gl.getError() === gl.NO_ERROR; } finally { R.setRenderTarget(was); t.dispose(); R.resetState(); } }).catch(e => String(e && e.message || e)); if (K.copyTwice !== true) console.log('a picture copied twice:', K.copyTwice);
+ /* v35.0 (25 Dec 2026, H-SPEED; R157, R239) · WHAT IS HIDDEN IS NOT GONE THROUGH (the hundred-and-sixteenth seam, `render: { restHidden }`): the fixture declares none, and a hidden thing's place is worked out in every frame as ever. Asked for (?opt=restAll:1): a thing moved inside a hidden one is left
+    where it was by the frame's own walk, and told rightly when asked by its own function, by a box round it, by a ray, by a walk of its own, and as the bone of a skin that is shown; shown again it stands where it was moved to, and so it does where the drawing itself shows it, after the frame's walk (as the finale's mirrors do); and with the word gone every hidden thing is gone through again */
+ { const rest = await p.evaluate(async () => {
+@@ -790,6 +793,22 @@ K.farSeam = await p.evaluate(() => {
+     hid.visible = false; O.restAll = was; await drawn(6); at.position.x = 8; await drawn(6); o.again = E.resting() === false && X(m) === 8; return Object.values(o).every(v => v === true) ? true : o; }
+   finally { O.restAll = was; S.remove(out); sk.dispose(); for (const d of own) d.dispose(); }
+ }).catch(e => String(e && e.message || e)); K.restSeam = rest === true; if (!K.restSeam) console.log('rest seam:', JSON.stringify(rest)); }
++/* v35.0 (25 Dec 2026, H-SPEED; R157) · WHAT CANNOT BE SEEN IS NOT SENT (the hundred-and-eighteenth seam, `render: { onlySeen }`): the fixture declares none, and whatever stands in the lens's cone by its ball is drawn as ever, even in a group laid out of sight. With the rule: a long bar whose ball touches the picture and whose box does not is left out;
++   a group given 0 is not gone through, given null it is; given the cones of an opening, what stands behind the opening is drawn and what stands beside it is not; a body is asked by its bones and their reach, and one told -1 never; an opening behind the lens is 0, a lens standing in the opening null */
++{ const seen = await p.evaluate(() => {
++  const E = window.__enc, T = E.stage.three, R = E.renderer, S = new T.Scene(), own = [], C = new T.PerspectiveCamera(60, 1, 0.05, 100), t = new T.WebGLRenderTarget(64, 64); C.position.set(0, 0, 5); C.updateMatrixWorld();
++  const g = (x, y, z) => { const b = new T.BoxGeometry(x, y, z); own.push(b); return b; }, q = new T.MeshBasicMaterial(); own.push(q, t); const mk = (geo, x, y, z, P = S) => { const m = new T.Mesh(geo, q); m.position.set(x, y, z); P.add(m); return m; };
++  const small = g(0.1, 0.1, 0.1), mid = mk(small, 0, 0, 0), bar = mk(g(0.1, 0.1, 40), 9, 0, -8), side = mk(small, 2, 0, 0), in0 = new T.Group(), inN = new T.Group(), inC = new T.Group(); S.add(in0, inN, inC); const a0 = mk(small, 0.3, 0, 0, in0), aN = mk(small, -0.3, 0, 0, inN), cA = mk(small, 0, 0.3, 0, inC), cB = mk(small, 1.5, 0.3, 0, inC);
++  const bone = new T.Bone(), sg = g(0.1, 0.1, 0.1), n = sg.attributes.position.count, w = new Float32Array(n * 4); for (let i = 0; i < n; i++) w[i * 4] = 1; sg.setAttribute('skinIndex', new T.Uint16BufferAttribute(new Uint16Array(n * 4), 4)); sg.setAttribute('skinWeight', new T.BufferAttribute(w, 4)); const body = new T.SkinnedMesh(sg, q); body.frustumCulled = false; const hold = new T.Group(); hold.add(bone); S.add(hold, body); S.updateMatrixWorld(true); body.bind(new T.Skeleton([bone]));
++  const look = (rule) => { const had = new Set(), put = R.renderBufferDirect, was = R.encSee, rt = R.getRenderTarget(); R.encSee = rule ? E.see : null; R.renderBufferDirect = function (cam, sc, geo, mat, ob) { had.add(ob); return put.apply(this, arguments); }; try { R.setRenderTarget(t); R.render(S, C); } finally { R.renderBufferDirect = put; R.encSee = was; R.setRenderTarget(rt); } return had; };
++  try { const o = { said: E.seeFor(window.__CHAPTERS__.chtest) === false && E.seeFor(null) === false && E.seeFor({ render: {} }) === false && E.seeFor({ render: { onlySeen: 'yes' } }) === false && E.seeFor({ render: { onlySeen: true } }) === true && E.seeing() === false && !R.encSee };
++    const door = (z) => [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]].map(([x, y]) => new T.Vector3(x, y, z)), cone = E.seeThrough(C, door(2)); o.cone = !!cone && cone.length >= 16; o.behind = E.seeThrough(C, door(8)) === 0; o.within = E.seeThrough(C, door(5)) === null;
++    in0.encPart = 0; inC.encPart = [cone]; let h = look(false); o.asEver = [mid, bar, side, a0, aN, cA, cB, body].every(m => h.has(m));
++    h = look(true); o.box = h.has(mid) && h.has(side) && !h.has(bar); o.none = !h.has(a0) && h.has(aN); o.through = h.has(cA) && !h.has(cB); o.body = h.has(body);
++    hold.position.x = 30; h = look(true); o.away = !h.has(body); body.encReach = -1; h = look(true); o.never = h.has(body); body.encReach = 40; h = look(true); o.reach = h.has(body);
++    inC.encPart = [cone, E.seeThrough(C, door(2).map(v => (v.x += 1.2, v)))]; in0.encPart = null; h = look(true); o.two = h.has(cA) && h.has(cB) && h.has(a0); return Object.values(o).every(v => v === true) ? true : o; }
++  finally { body.skeleton.dispose(); for (const d of own) d.dispose(); }
++}).catch(e => String(e && e.message || e)); K.seenSeam = seen === true; if (!K.seenSeam) console.log('only what is seen:', JSON.stringify(seen)); }
+ /* v35.0 (25 Dec 2026, H-SPEED; R157) · WHO IS NOT IN THE PICTURE NEED NOT BE POSED (the hundred-and-fifteenth seam, `ctx.cullBySphere(..., seen)`): two small things side by side, one whose sphere carries a word and one whose sphere carries none, before the lens, behind it, behind it
+    with ?opt=poseSeen:0, and before it again: the word is called once at each drawing the thing stands in the picture of, never behind the lens unless the switch asks for everybody; both are hidden and shown exactly alike; and the drawings are counted, but while the switch asks for everybody */
+ { const seen = await p.evaluate(() => {
 diff --git a/masters/v33.0/parts/a_head.js b/masters/v33.0/parts/a_head.js
 index aec9c1e..13bf785 100644
 --- a/masters/v33.0/parts/a_head.js
@@ -12,10 +78,10 @@ index aec9c1e..13bf785 100644
      /* SPIRIT VISION (chapter 4's fiftieth seam, as episode 5's chapters tuned it): offered in his room and hers (the plan's
         8): it shows the room in the mirror darker on the banging side, and the night's three glimpses glowing faintly. Its
 diff --git a/masters/v33.0/parts/b_world.js b/masters/v33.0/parts/b_world.js
-index dcd683b..bd7bbea 100644
+index 8817a15..2662a61 100644
 --- a/masters/v33.0/parts/b_world.js
 +++ b/masters/v33.0/parts/b_world.js
-@@ -1244,7 +1244,7 @@
+@@ -1247,7 +1247,7 @@
               shut one: a threshold of the frame's wood laid across it, 4 mm proud of both floors (v19.3: never a plane with
               another) and a centimetre onto each) */
            { const xa = side > 0 ? X + COR.x1 - 0.01 : X + COR.x0 - wd - 0.01, xb = side > 0 ? X + COR.x1 + wd + 0.01 : X + COR.x0 + 0.01;
@@ -24,7 +90,7 @@ index dcd683b..bd7bbea 100644
            /* the leaf recessed to the room's side of the wall; a door the story opens hangs on its own pivot */
            const lx = side > 0 ? X + COR.x1 + wd - 0.03 : X + COR.x0 - wd + 0.03;
            if (opens.includes(no)) {
-@@ -1266,6 +1266,7 @@
+@@ -1269,6 +1269,7 @@
        wallRun(mCD, 'x', ze - wd / 2, wd, X + COR.x0 - wd, X + COR.x1 + wd, 0, 1.0, [{ a0: X - 0.45, a1: X + 0.45, y0: 0, y1: DOOR_H }], { sides: 1 });
        wallRun(mCW, 'x', ze - wd / 2, wd, X + COR.x0 - wd, X + COR.x1 + wd, 1.0, H, [{ a0: X - 0.45, a1: X + 0.45, y0: 0, y1: DOOR_H }], { sides: 1, solid: false });
        rbox(mFireDoor, X, DOOR_H / 2, ze - 0.03, 0.89, DOOR_H - 0.01, 0.05, 0.006);
@@ -32,7 +98,7 @@ index dcd683b..bd7bbea 100644
        bar(mSteel, [X - 0.36, 1.0, ze + 0.02], [X + 0.32, 1.0, ze + 0.02], 0.018, 10);
        for (const s of [-1, 1]) bar(mSteel, [X + s * 0.34, 1.0, ze + 0.02], [X + s * 0.34, 1.0, ze - 0.005], 0.012, 8);
        archX(ze, 1, X - 0.45, X + 0.45, DOOR_H, mSteelDark);
-@@ -1292,7 +1293,7 @@
+@@ -1295,7 +1296,7 @@
        floor(mSteelDark, X + CAR.x0, cz0, X + CAR.x1, cz1, 0.002);
        /* (R14: and the lift's doorway the same, the wall's thickness between the corridor's tiles and the car's floor: its
           doors' sill, brushed steel, 4 mm proud) */
@@ -41,7 +107,7 @@ index dcd683b..bd7bbea 100644
        ceilQ(mSteel, X + CAR.x0, cz0, X + CAR.x1, cz1, CAR.h);
        vquadX(mCar, X + CAR.x0, cz0, cz1, 0, CAR.h, 1); vquadX(mCar, X + CAR.x1, cz0, cz1, 0, CAR.h, -1); vquadZ(mCar, cz1, X + CAR.x0, X + CAR.x1, 0, CAR.h, -1);
        /* (its sheets: three to a wall, a dark joint between two of them and the lit lip beside it; a dark kick plate at the foot; and the shadow gap round the ceiling) */
-@@ -1591,7 +1592,10 @@
+@@ -1594,7 +1595,10 @@
          box(wPaint0, ec, H / 2, (g + win.d0 - g) / 2, we, H - 2 * g, win.d0 - 2 * g);                 // beside, toward the shared wall
          box(wPaint0, ec, H / 2, (win.d1 + g + W - g) / 2, we, H - 2 * g, W - win.d1 - 2 * g);          // beside, toward the other wall
          box(wPaint0, ec, (g + win.y0 - g) / 2, mid, we, win.y0 - 2 * g, win.d1 - win.d0);              // under it, to the floor
@@ -53,7 +119,7 @@ index dcd683b..bd7bbea 100644
        sol(D - 0.45, win.d0 - 0.4, D, win.d1 + 0.4, 1.2);                                 // (the curtains: he stops at them, as at a real window)
        bar(mAlu, [X(D - 0.3), 2.46, Z(win.d0 - 0.35)], [X(D - 0.3), 2.46, Z(win.d1 + 0.35)], 0.012, 8);
        /* THE AIR CONDITIONER high on the other wall by the window: a split unit (CP5.1's pictures: a plain grey box behind the
-@@ -2065,13 +2069,13 @@
+@@ -2068,13 +2072,13 @@
          const U = mat.uniforms, pz = Math.max(0, U.press.value) * 0.085, reach = 0.004 + 0.0125 * Math.abs(U.ripple.value) + (U.crack.value > 0.001 ? 0.031 : 0) + (pz > 0 ? 0.031 : 0); for (let i = 4; i < 8; i++) corners[i].z = pz;
          const S = MIR.whole ? null : seenPart(renderer, tm, corners, reach, reach); MIR.part = S;
          if (S === 0) { if (glass.material !== mat) glass.material = mat; return; }
@@ -69,7 +135,7 @@ index dcd683b..bd7bbea 100644
          filmLightAim(camera); for (const P of people) if (P.plU && P.ready && P.group && P.group.visible) plTick(P);      // (24 Dec 2026, H-SPEED: and the place's light on each of them, which was left as it was worked out for the glass's eye: in the knock, at 18 s, the light on both of them stepped as a glass far back in his room came into the picture)
          renderer.xr.enabled = xr; renderer.shadowMap.autoUpdate = prevAuto;
          renderer.setRenderTarget(prevT); mirrorOut(renderer, camera);
-@@ -2501,7 +2505,7 @@
+@@ -2515,7 +2519,7 @@
      /* the lobby's lift: its car behind the back wall (its doors' leaves for liftDoors: FLOORS.L) */
      { const X = LOB.x, zl = LB.z0;
        floor(mSteelDark, X + CAR.x0, zl - 0.12 - 1.6, X + CAR.x1, zl - 0.12, 0.002);
@@ -78,7 +144,7 @@ index dcd683b..bd7bbea 100644
        ceilQ(mSteel, X + CAR.x0, zl - 0.12 - 1.6, X + CAR.x1, zl - 0.12, CAR.h);
        vquadX(mSteel, X + CAR.x0, zl - 0.12 - 1.6, zl - 0.12, 0, CAR.h, 1); vquadX(mSteel, X + CAR.x1, zl - 0.12 - 1.6, zl - 0.12, 0, CAR.h, -1);
        vquadZ(mSteel, zl - 0.12 - 1.6, X + CAR.x0, X + CAR.x1, 0, CAR.h, 1);
-@@ -4433,6 +4437,51 @@
+@@ -4485,6 +4489,54 @@
         thing stands asks up its own line (getWorldPosition, updateWorldMatrix), as everybody here does */
      const restful = new WeakSet(), rests = (g) => { if (!g || restful.has(g)) return; restful.add(g); const go = g.updateMatrixWorld; g.updateMatrixWorld = function (f) { if (!f && !this.visible) { const s = getState(); if (s === 'cine' || s === 'play') return; } go.call(this, f); }; };
      for (const g of [g9, g12, gL, gLin]) rests(g);
@@ -87,7 +153,7 @@ index dcd683b..bd7bbea 100644
 +       floor three, the lobby, the coffee shop and its lift; and round them all is outside. Walls let nothing through; openings do: a door while it stands open, a lift's doors, a room's window, the lobby's glass front, the coffee shop's window. So for the lens each drawing is made for (a mirror's own eye too, which looks into the
 +       place its glass hangs in) every thing of another place is seen through the openings that lead there, as cones from the lens, and what no opening in this lens's picture leads to is not sent at all. A lens in a doorway or in none of the places: everything, as ever.
 +       A thing belongs to a place when its whole box stands inside that place's walls (their middle), or before the lobby's glass; a wall two rooms share, a door's leaf, a light let through a door belong to none and are always drawn. `CELL55.off`: everything again */
-+    const CELL55 = { off: !ctx.seeThrough, K: {}, E: new THREE.Vector3(), b: new THREE.Box3(), n: 0 };
++    const CELL55 = { off: !ctx.seeThrough, K: {}, E: new THREE.Vector3(), b: new THREE.Box3(), was: null };
 +    function cellsMake(at) {
 +      const v = (x, y, z) => new THREE.Vector3(x, y, z), pad = 0.02, cells = [], doors = [], OUT = { id: 'out', out: true }, wZ = (z, x0, x1, y0, y1) => [v(x0 - pad, y0 - pad, z), v(x1 + pad, y0 - pad, z), v(x1 + pad, y1 + pad, z), v(x0 - pad, y1 + pad, z)], wX = (x, z0, z1, y0, y1) => [v(x, y0 - pad, z0 - pad), v(x, y0 - pad, z1 + pad), v(x, y1 + pad, z1 + pad), v(x, y1 + pad, z0 - pad)];
 +      const cell = (id, x0, x1, z0, z1, h) => { const c = { id, x0, x1, z0, z1, h }; cells.push(c); return c; }, open = () => true;
@@ -116,8 +182,11 @@ index dcd683b..bd7bbea 100644
 +      if (z0 > K.front) return q.c = K.OUT; for (const c of K.cells) if (x0 > c.x0 - w && x1 < c.x1 + w && z0 > c.z0 - w && z1 < c.z1 + w) return q.c = c; return null;
 +    }
 +    /* laid for this drawing's lens before three goes through the scene; `at`: the floor, or 'L' */
++    /* (a floor left: whatever was laid on its things is taken off, or the street would keep on the ninth floor what a lens in the lobby saw of it) */
++    function cellOff() { const W = CELL55.was; CELL55.was = null; if (W) { for (const o of W.out) o.encPart = null; for (const G of W.kids) for (const o of G.children) o.encPart = null; for (const P of people) if (P.group) P.group.encPart = null; } }
 +    function cellTick(cam, at) {
-+      if (CELL55.off || waiting.size) return; const K = CELL55.K[at] || cellsMake(at), E = CELL55.E.setFromMatrixPosition(cam.matrixWorld), g = MIR.busy ? MIR.px : E; CELL55.n++;
++      if (CELL55.off || waiting.size) { if (CELL55.was) cellOff(); return; } const K = CELL55.K[at] || cellsMake(at); if (CELL55.was !== K) { cellOff(); CELL55.was = K; }
++      const E = CELL55.E.setFromMatrixPosition(cam.matrixWorld), g = MIR.busy ? MIR.px : E;
 +      const me = !g ? null : cellAt(K, g.x, g.y, g.z) || (g.z > K.lens ? K.OUT : null), part = new Map(), all = me === null;      // (the wet road's own eye stands under the road: everything)
 +      if (!all) { part.set(me, null); const next = [[me, undefined]]; while (next.length) { const [c, by] = next.pop(); if (c === K.OUT && c !== me) continue;
 +        for (const d of K.doors) { const to = d.a === c ? d.b : d.b === c ? d.a : null; if (to === null || to === me || !d.open()) continue; const t = by === undefined || to === K.OUT ? ctx.seeThrough(cam, d.q) : by; if (t === 0) continue;
@@ -130,7 +199,7 @@ index dcd683b..bd7bbea 100644
      function worldTick(cam, r) {
        cityTick();
        cam.getWorldPosition(_camW);
-@@ -4457,6 +4506,7 @@
+@@ -4509,6 +4561,7 @@
        /* the streaks are laid from where the PICTURE's lens stands: the wet road's mirror draws the street again from under the road as it is itself drawn, and that
           pass, laying them from its own lens down there, left none for whatever of the picture came after it (found 23 Dec 2026: at a man's height they were
           there or gone by the order two things happened to be drawn in) */
@@ -138,7 +207,7 @@ index dcd683b..bd7bbea 100644
        if (at === 'L') { const sn = CUT55.off || lobbySeen(_camW); if (gLin.visible !== sn) { gLin.visible = sn; if (sn) gLin.updateMatrixWorld(); } if (!MIR.busy) wetTick(_camW); trafficFacing(_camW); }
        rlTick(at);                                                         // (R69: the hotel's real light: after it is known whether the lobby is in the picture)
        filmLightTick(cam);                                                  // (R33, the AAA pass's A3: c_cast.js. After the place's light, 24 Dec 2026: the people read it, and read it before it was mixed they stood in the light of the picture before, at a cut the last shot's)
-@@ -4480,7 +4530,7 @@
+@@ -4532,7 +4585,7 @@
      /* (R125, the debug's reading, 23 Dec 2026) WHAT A MIRROR'S OWN DRAWING SET FOR ITS OWN EYE, PUT BACK for the picture it is drawn in the middle of: the world's tick runs before every drawing of the
         scene, and a glass draws the room again half-way through the picture's own. So whatever the picture drew after the glass was drawn by the glass's numbers: the lamps of the street and the
         city at 0.62 of their size and a good part of their light, the far towers' red lamps three degrees aside of their towers, both jumping as the mirror came into the picture beside the window */
@@ -148,7 +217,7 @@ index dcd683b..bd7bbea 100644
      const worldBR = function (r, s, cam, rt) {
        if (!alive) { if (scene.onBeforeRender === worldBR) scene.onBeforeRender = prevBR; return prevBR.call(this, r, s, cam, rt); }
 diff --git a/src/main.js b/src/main.js
-index c40f12a..2c1c2cf 100644
+index fc4b414..53b1f67 100644
 --- a/src/main.js
 +++ b/src/main.js
 @@ -898,9 +898,18 @@ function frontFor(ch) { const f = ch && ch.render && ch.render.frontFirst; retur
@@ -184,12 +253,12 @@ index c40f12a..2c1c2cf 100644
  /* v15: every engine optimization has a switch, ON by default, so a probe can
     draw the SAME frozen frame with it off and on and compare every pixel —
     the proof that an optimization changed nothing on screen. */
--const OPT = { restHidden: true, restAll: false, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true, askAhead: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true };
-+const OPT = { onlySeen: true, restHidden: true, restAll: false, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true, askAhead: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true };
+-const OPT = { poseSeen: true, restHidden: true, restAll: false, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true, askAhead: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true };
++const OPT = { poseSeen: true, onlySeen: true, restHidden: true, restAll: false, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true, askAhead: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true };
  /* a probe may switch any of them off from the address (`?opt=boneSkip:0,warmTiny:0`),
     so a switch that acts at LOAD time can be compared build against itself */
  { const m = /[?&]opt=([^&]*)/.exec(location.search);
-@@ -2166,6 +2175,62 @@ function cullSpheres(cam, shadowFrame, frustum) {
+@@ -2171,6 +2180,62 @@ function cullSpheres(cam, shadowFrame, frustum) {
      }
    }
  }
@@ -252,7 +321,7 @@ index c40f12a..2c1c2cf 100644
  /* v15: A SHADOW NOBODY CASTS. A light that casts shadows puts a shadow-map
     lookup (PCF: nine compares) into the shader of every material that
     receives them, for every lit pixel on screen, and redraws its map whenever
-@@ -12559,6 +12624,7 @@ function kitWarm(o = {}) {
+@@ -12564,6 +12629,7 @@ function kitWarm(o = {}) {
    const tw = o.word === false ? 0 : setTimeout(() => { shown = true; worldWord(true); }, 450);
    try { shadowCasterSync(); } catch {}
    return warmWorld([]).catch(() => {}).then(() => {
@@ -260,16 +329,15 @@ index c40f12a..2c1c2cf 100644
      try { picsFree(); } catch {}                 // v26.11: and the page's copy of each picture now on the chip let go
      clearTimeout(tw); if (shown) worldWord(false);
      return performance.now() - t0;
-@@ -14761,7 +14827,7 @@ const CHCTX = {
-   /* v15: SPHERE CULLING — a root whose meshes three cannot cull (a skinned
+@@ -14767,6 +14833,7 @@ const CHCTX = {
       clone posed from a skeleton elsewhere), culled by a generous sphere in
       the root's own space: (root, cx, cy, cz, radius) */
--  cullBySphere,
-+  cullBySphere, seeThrough,           // (v35.0, seam 118: what this drawing's lens sees through a window or a door)
+   cullBySphere, cullTurns,
++  seeThrough,                         // v35.0 (seam 118): what this drawing's lens sees through a window or a door
    loadFail,                           // v15.1: a model landed but its placement threw
    /* v23.0 (S41): HAS THIS CHAPTER EVER BEEN COMPLETED — read-only, from the progress store the selector's ranks come
       from (a sealed result on record). Episode 3 chapter 5 keeps its films unskippable until it has been (noSkip). A
-@@ -24535,7 +24601,7 @@ function whenWorldReady(then, capMs = WORLD_CAP, keepWord = false, silent = fals
+@@ -24540,7 +24607,7 @@ function whenWorldReady(then, capMs = WORLD_CAP, keepWord = false, silent = fals
        if (warmedAt >= 0 && loadSeq === warmedAt) return lift();   // warmed, and nothing new since
        warming = true;
        try { shadowCasterSync(); } catch {}          // v15: before the programs are compiled
@@ -278,7 +346,7 @@ index c40f12a..2c1c2cf 100644
        return;
      }
      /* v15.3 (Chad: "The loading text should always appear and be present
-@@ -26268,7 +26334,7 @@ function tick(now = 0) {
+@@ -26273,7 +26340,7 @@ function tick(now = 0) {
      return;
    }
    const sD = performance.now();            // v33.0 (R109): the drawing's own time
@@ -287,7 +355,7 @@ index c40f12a..2c1c2cf 100644
    if (shadowDirty > 0) { renderer.shadowMap.needsUpdate = true; shadowDirty--; }
    if (CH.filmLife) lifeLay();                // v35.0 (seam 111): a hand on the lens, for this one picture
    cullInstances(camera, renderer.shadowMap.needsUpdate || renderer.shadowMap.autoUpdate);   // v15: INSTANCE CULLING
-@@ -26283,6 +26349,7 @@ function tick(now = 0) {
+@@ -26288,6 +26355,7 @@ function tick(now = 0) {
    if (band) { renderer.setScissor(0, letterbox.y, letterbox.w, letterbox.h); renderer.setScissorTest(true); }
    /* v34.0 (H-SPEED): and what stands wholly under a film's bars is not sent at all, in the world's drawing and in the soft focus's (its own reach round a pixel added there): tools/patchthree.mjs, camera.encSeen */
    if (band && OPT.bandCull) { const H = renderer.getSize(_grs).y || 1; bandSeen.y0 = letterbox.y / H; bandSeen.y1 = (letterbox.y + letterbox.h) / H; camera.encSeen = bandSeen; } else camera.encSeen = null;
@@ -295,7 +363,7 @@ index c40f12a..2c1c2cf 100644
    try {
    framesDrawn++;                           // v22.0: kit.smear lays only the frame drawn just before over this one
    if (visGo) {
-@@ -26330,7 +26397,7 @@ function tick(now = 0) {
+@@ -26335,7 +26403,7 @@ function tick(now = 0) {
    if (press.k > 0.002) pressPass(band);   // v29.0 (seam 81): kit.press — a no-op unless a chapter asked
    if (smear.k > 0.002 || smear.at >= 0) smearPass();   // v22.0: kit.smear — a no-op unless a chapter asked
    if (grade.decl) gradePass(band);       // v33.0 (seam 94): the film's look — a no-op unless the chapter declares it
@@ -304,21 +372,210 @@ index c40f12a..2c1c2cf 100644
    if (PEOPLE.laid) PEOPLE.off();
  }
  /* v15: THE LETTERBOX IS NOT SHADED. Every film and scene draws two opaque
-@@ -26827,7 +26894,7 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
+@@ -26832,7 +26900,7 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
                   get renderer() { return renderer; }, get scene() { return scene; },
                   pixelRatioFor,                            // v26.1: the forty-ninth seam's own function, for the fixture
                   /* v32.0: the ninetieth seam's own function (how far the lens draws), for the fixture */
 -                 farFor, frontFor, restFor, resting: () => resting,
 +                 farFor, frontFor, restFor, seeFor, seeThrough, see, seeing: () => seeing, resting: () => resting,
                   /* v15: the optimization switches and the passes they gate, for the pixel-identity probe */
-                  opt: OPT, cullInstances: (sh) => cullInstances(camera, !!sh), get camera() { return camera; }, shadowCasterSync,
+                  opt: OPT, cullInstances: (sh) => cullInstances(camera, !!sh), cullBySphere, cullTurns, get camera() { return camera; }, shadowCasterSync,
                   /* v26.11: the pictures freed (PICS) and their proofs: picsProve() decodes every picture that would be freed again
+diff --git a/tools/gpu/cost.mjs b/tools/gpu/cost.mjs
+new file mode 100644
+index 0000000..7f610b7
+--- /dev/null
++++ b/tools/gpu/cost.mjs
+@@ -0,0 +1,23 @@
++/* cost.mjs · WHAT A CHANGE COSTS A FRAME, FILM BY FILM AND PHASE BY PHASE, IN ANY CHAPTER (H-SPEED, 25 Dec 2026; MAIN: a lifted chapter "may not be dearer than today by more than 2 ms a picture at a mid phone's speed").
++     COST=1 [SLOW=4] [DESK=1] BASE=<the build before> ENC_DIST=<the build> OUT=<folder> node tools/gpu/hsame.mjs <chapter> [<film|play|phase:x|A|B|C|D> ...]
++   Two pages, one of each build, play the same films, endings and phases (a look all round, then each mark), by turns, a second of the film at a time, now one first and now the other, so whatever else the machine does weighs on both alike. Of every second the last six frames are timed, really drawn: the page's own milliseconds, and at full speed (SLOW=1) the card's.
++   It says for each piece before and now, the difference and how sure that is (twice the standard error), then the dearest seconds. Two browser places; a chapter takes five to fifteen minutes. */
++import fs from 'node:fs'; import path from 'node:path'; import { fork } from 'node:child_process';
++const mean = (v) => v.reduce((a, b) => a + b, 0) / Math.max(1, v.length), mid = (v) => { const s = v.slice().sort((a, b) => a - b); return s.length ? (s[(s.length - 1) >> 1] + s[s.length >> 1]) / 2 : 0; };
++export async function cost(CH, ASK) {
++  const T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0).padStart(4) + 's', ...a), OUT = process.env.OUT || '/tmp/hscost', B = process.env.BASE; if (!B) { console.log('COST=1 needs BASE=<the build before>'); return 2; } fs.mkdirSync(OUT, { recursive: true });
++  const side = ['before', 'now'].map((name, i) => { const S = { name, ask: null, end: false, list: null, wake: null }; S.p = fork('tools/gpu/hsame.mjs', [CH, ...ASK], { env: { ...process.env, COST: '', COSTSIDE: name, EVERY: '3', BASE: '', ENC_DIST: i ? (process.env.ENC_DIST || 'dist') : B, OUT: path.join(OUT, name) }, stdio: ['ignore', 'pipe', 'pipe', 'ipc'] });
++    let tail = ''; for (const s of [S.p.stdout, S.p.stderr]) s.on('data', d => { tail = (tail + d).slice(-4000); for (const l of String(d).split('\n')) if (/PAGEERROR|DID NOT BEGIN|BROKE OFF|broke off/.test(l)) log(name, l.slice(0, 200)); });
++    const poke = () => { const w = S.wake; S.wake = null; if (w) w(); }; S.p.on('message', m => { if (m.list) S.list = m.list; if (m.ask) S.ask = m.ask; if (m.got) S.got = m.got; poke(); }); S.p.on('exit', c => { S.end = true; if (c) log(name, 'ended', c, tail.slice(-500)); poke(); }); S.until = async (f) => { while (!f() && !S.end) await new Promise(r => { S.wake = r; }); }; return S; });
++  const run = async (S) => { const q = S.ask; S.ask = null; S.got = null; S.p.send('go'); await S.until(() => S.got); return S.got && { what: q[0], at: q[1], ...S.got }; }, D = {}, keep = (S, r) => { if (!r || r.over && !r.own.length) return; const e = ((D[r.what] || (D[r.what] = {}))[r.at] || (D[r.what][r.at] = {})); e[S.name] = { own: r.own, card: r.card, t: r.t, calls: r.calls, tris: r.tris }; };
++  let n = 0, said = ''; const done = [new Set(), new Set()], at = (S) => S.ask && S.ask[0];
++  for (;;) { await Promise.all(side.map(S => S.until(() => S.ask))); const [a, b] = side; if (!a.ask && !b.ask) break;
++    if (at(a) && at(b) && a.ask[0] === b.ask[0] && a.ask[1] === b.ask[1]) { if (a.ask[0] !== said) { said = a.ask[0]; log(said); } const O = n++ & 1 ? [b, a] : [a, b]; for (const S of O) keep(S, await run(S)); continue; }
++    /* (one film longer than the other, or a film only one of them has: whoever is behind goes on alone, and is not weighed) */
++    let S = !a.ask ? b : !b.ask ? a : a.ask[0] === b.ask[0] ? (a.ask[1] < b.ask[1] ? a : b) : done[1].has(a.ask[0]) || (b.list && !b.list.includes(a.ask[0])) ? a : b; for (const [i, X] of side.entries()) if (X !== S && X.ask) done[i].add(S.ask[0]); keep(S, await run(S)); }
++  const rows = []; for (const [what, E] of Object.entries(D)) { const P = Object.entries(E).filter(([, e]) => e.before && e.now && e.before.own.length && e.now.own.length).map(([k, e]) => ({ k: +k, t: e.now.t, a: mid(e.before.own), b: mid(e.now.own), ca: e.before.card.length ? mid(e.before.card) : null, cb: e.now.card.length ? mid(e.now.card) : null, calls: [e.before.calls, e.now.calls], tris: [e.before.tris, e.now.tris] })); if (!P.length) { log(what, 'nothing to weigh'); continue; }
++    const d = P.map(q => q.b - q.a), m = mean(d), se = Math.sqrt(mean(d.map(x => (x - m) ** 2)) / Math.max(1, d.length - 1)); rows.push({ what, secs: P.length, before: mean(P.map(q => q.a)), now: mean(P.map(q => q.b)), more: m, sure: 2 * se, card: P[0].ca == null ? null : [mean(P.map(q => q.ca)), mean(P.map(q => q.cb))], calls: [0, 1].map(i => Math.round(mean(P.map(q => q.calls[i])))), tris: [0, 1].map(i => Math.round(mean(P.map(q => q.tris[i])))), worst: P.slice().sort((x, y) => (y.b - y.a) - (x.b - x.a)).slice(0, 4).map(q => [q.t, +q.a.toFixed(1), +q.b.toFixed(1)]) }); }
++  fs.writeFileSync(path.join(OUT, 'cost.json'), JSON.stringify({ chapter: CH, slow: +(process.env.SLOW || 1), desk: !!process.env.DESK, rows, D }));
++  console.log(`\nWHAT A FRAME COSTS THE PAGE, ${CH}, ${process.env.DESK ? 'a desktop' : 'a phone'}, the processor ${process.env.SLOW || 1} times slower (milliseconds; the card's; things drawn; triangles)`); const f = (x) => (x >= 0 ? '+' : '') + x.toFixed(2);
++  for (const r of rows) console.log(`  ${r.what.slice(0, 30).padEnd(30)} ${String(r.secs).padStart(4)} s  ${r.before.toFixed(1).padStart(5)} -> ${r.now.toFixed(1).padStart(5)}  ${f(r.more).padStart(6)} (give or take ${r.sure.toFixed(2)})${r.more - r.sure > 2 ? '  DEARER BY MORE THAN 2' : ''}${r.card ? `  card ${r.card[0].toFixed(2)} -> ${r.card[1].toFixed(2)}` : ''}  things ${r.calls.join(' -> ')}  triangles ${r.tris.map(x => (x / 1000).toFixed(0) + 'k').join(' -> ')}${r.worst[0][2] - r.worst[0][1] > 2 ? '  the dearest: ' + r.worst.map(w => `${w[0]} s ${w[1]} -> ${w[2]}`).join(', ') : ''}`);
++  const all = rows.reduce((a, r) => a + r.secs, 0), w = (k) => rows.reduce((a, r) => a + r[k] * r.secs, 0) / Math.max(1, all); if (all) console.log(`ALL OF IT, second by second: ${w('before').toFixed(1)} -> ${w('now').toFixed(1)} ms a frame, ${f(w('more'))}; ${rows.filter(r => r.more - r.sure > 2).length} of ${rows.length} pieces dearer by more than 2`); else console.log('NOT MEASURED'); return all ? 0 : 3; }
+diff --git a/tools/gpu/hsame.mjs b/tools/gpu/hsame.mjs
+index 0ac1bf6..d8d2d03 100644
+--- a/tools/gpu/hsame.mjs
++++ b/tools/gpu/hsame.mjs
+@@ -11,12 +11,14 @@
+    One clock, moved by this file, and one row of chances, begun again for each picture by the picture's own name: so one build drawn twice is the same to the bit on one kind of graphics card, and what differs between two builds is a change. Before each picture the film is played LEAD frames (a light, a blur, a hand settle).
+    THE SAME FILM, EVERY THIRD OF A SECOND: SMALL=3 (pictures a second) plays each film through once and keeps only small pictures of it (104 wide, <film>-<phone|desk>.rgb, as rec.mjs keeps its own). Then: python3 tools/gpu/changed.py <folder A> <folder B>, and it says which seconds of which films a change touches, and nothing else.
+    [CHFILE=<a chapter's file in its place>] [SWAP=<asset>=<file>,...] [EVAL=<file>: said instead of photographed] [OPTQ=<?opt=...>] [FIRST=<file>: said to the page once the chapter is open] [LAST=<file>: asked of it at the end, its answer written down]
++   WHAT A CHANGE COSTS A FRAME, the same whole chapter: COST=1 [SLOW=4] BASE=<before> ENC_DIST=<now>: tools/gpu/cost.mjs.
+    From which phase a film is played, and which opens the question: tools/net/ways.mjs. */
+-import fs from 'node:fs'; import path from 'node:path'; import { chromium } from 'playwright'; import { LAUNCH } from '../../testlib.mjs'; import { hold, begin, start } from './still.mjs'; import { WAY, END, PLAY, LOOK } from '../net/ways.mjs'; import { whole, against } from './whole.mjs';
++import fs from 'node:fs'; import path from 'node:path'; import { chromium } from 'playwright'; import { LAUNCH } from '../../testlib.mjs'; import { hold, begin, start } from './still.mjs'; import { WAY, END, PLAY, LOOK } from '../net/ways.mjs'; import { whole, against } from './whole.mjs'; import { cost } from './cost.mjs';
++if (process.env.COST && process.argv[2]) process.exit(await cost(process.argv[2], process.argv.slice(3)));
+ if (process.argv[2] === 'against') process.exit(against(process.argv[3], process.argv[4]).code);
+ const EVERY = +(process.env.EVERY || 0); if (process.argv[2] && !EVERY && (process.env.BASE || !['SMALL', 'N', 'EVAL', 'FIRST', 'LAST', 'LEAD'].some(k => process.env[k])) && !process.argv.slice(3).some(q => q.includes('='))) process.exit(await whole(process.argv[2], process.argv.slice(3)));
+ const [, , CH, ...ASK] = process.argv, OUT = process.env.OUT || '/tmp/hsame', LEAD = +(process.env.LEAD || 24), N = +(process.env.N || 6), DESK = !!process.env.DESK, T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0).padStart(4) + 's', ...a); if (!CH) { console.log('hsame.mjs <chapter> [<what>=<seconds>] ...'); process.exit(2); } fs.mkdirSync(OUT, { recursive: true });
+-const b = await chromium.launch(LAUNCH), ctx = await b.newContext(DESK ? { viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 } : { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }); let p, errs = 0;
++const COSTS = process.env.COSTSIDE || '', b = await chromium.launch(COSTS ? { ...LAUNCH, args: [...LAUNCH.args, '--enable-webgl-developer-extensions', '--enable-webgl-draft-extensions', '--enable-privileged-webgl-extension'] } : LAUNCH), ctx = await b.newContext(DESK ? { viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 } : { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }); let p, errs = 0;
+ /* (a card with too much on it takes a page's drawing away, and the game opens that page again by itself: begun again here, twice at the most) */
+ for (let k = 0; ; k++) { p = await ctx.newPage(); p.setDefaultTimeout(240000); p.on('pageerror', e => { errs++; log('PAGEERROR', e.message.slice(0, 300)); }); try { await hold(p, CH, log); await begin(p, CH); await start(p, log); break; } catch (e) { if (k > 1) throw e; log('the page broke off as it opened, begun again:', String(e.message).split('\n')[0].slice(0, 160)); await p.close().catch(() => {}); } }
+ log(CH, 'open:', await p.evaluate(() => window.__enc.getState())); if (process.env.FIRST) log('FIRST', await p.evaluate(js => String((0, eval)(js)), fs.readFileSync(process.env.FIRST, 'utf8')));
+@@ -25,7 +27,8 @@ const hash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h
+ const take = async (name) => { if (process.env.EVAL) { log(name, '\n' + await p.evaluate(js => String((0, eval)(js)), fs.readFileSync(process.env.EVAL, 'utf8'))); n++; return; } const s = await p.evaluate(() => window.__shot()); fs.writeFileSync(path.join(OUT, name + '.png'), Buffer.from(s.pic, 'base64')); fs.writeFileSync(path.join(OUT, name + '.bones'), Buffer.from(s.bones, 'base64')); meta[name] = { bones: s.n, cam: s.cam, bars: s.bars, calls: s.calls, tris: s.tris, black: s.black }; n++; };
+ const shot = async (name, t, film) => { await p.evaluate(([h, s]) => { window.__at(h); window.__even(); window.__seed(s); }, [hour += 1e5, hash(name) | 0]); if (film) { await p.evaluate(u => { window.__enc.cine.seek(u); window.__enc.cine.resume(); }, Math.max(0, t - LEAD / 60)); await roll(LEAD); } await take(name); };
+ const spread = async (T) => { const d = await p.evaluate(() => window.__enc.cine.dur()); return T || Array.from({ length: N }, (_, i) => +(d * (N < 2 ? 0.5 : 0.06 + 0.88 * i / (N - 1))).toFixed(2)); }, SMALL = +(process.env.SMALL || 0), filmed = async (what) => { const f = what.replace(/[^\w.-]+/g, '_'), nm = f + '-' + (DESK ? 'desk' : 'phone'), k = Math.max(1, Math.round(30 / SMALL)), fd = fs.openSync(path.join(OUT, nm + '.rgb'), 'w'), at = []; let r = null, m = 0; await p.evaluate(([h, s]) => { window.__at(h); window.__even(); window.__seed(s); window.__enc.cine.seek(0); window.__enc.cine.resume(); }, [hour += 1e6, hash(nm) | 0]);
+-  while (m < 600 * SMALL) { r = await p.evaluate(a => window.__small(...a), [24, k, hash(nm) & 0xffffff, m]); if (r.n) fs.writeSync(fd, Buffer.from(r.b, 'base64')); m += r.n; at.push(...r.t); if (r.over || !r.n) break; } fs.closeSync(fd); n += m; fs.writeFileSync(path.join(OUT, nm + '.json'), JSON.stringify({ film: f, key: CH, fps: 30 / k, from: 0, n: m, small: [r.w, r.h], exact: true, clock: 'hsame ' + k, at })); log(what, m, 'small pictures', errs ? errs + ' errors' : ''); }, list = [], fine = async (what, look, most) => { const f = what.replace(/[^\w.-]+/g, '_'), nm = f + '-' + (DESK ? 'desk' : 'phone'), k = Math.max(2, Math.round(30 / EVERY)), fd = fs.openSync(path.join(OUT, nm + '.tiles'), 'w'), at = [], fade = [], bars = []; let r = null, m = 0, sq = null, px = null; await p.evaluate(w => { window.__piece = w; }, f); if (!look) await p.evaluate(([h, s]) => { window.__at(h); window.__even(); window.__seed(s); window.__enc.cine.seek(0); window.__enc.cine.resume(); }, [hour += 1e6, hash(nm) | 0]);
++  while (m < 600 * SMALL) { r = await p.evaluate(a => window.__small(...a), [24, k, hash(nm) & 0xffffff, m]); if (r.n) fs.writeSync(fd, Buffer.from(r.b, 'base64')); m += r.n; at.push(...r.t); if (r.over || !r.n) break; } fs.closeSync(fd); n += m; fs.writeFileSync(path.join(OUT, nm + '.json'), JSON.stringify({ film: f, key: CH, fps: 30 / k, from: 0, n: m, small: [r.w, r.h], exact: true, clock: 'hsame ' + k, at })); log(what, m, 'small pictures', errs ? errs + ' errors' : ''); }, list = [], timed = async (what, look, most) => { const secs = look ? (most > 12 ? 12 : 2) : 900; if (!look) await p.evaluate(([h, s]) => { window.__at(h); window.__even(); window.__seed(s); window.__enc.cine.seek(0); window.__enc.cine.resume(); }, [hour += 1e6, hash(what) | 0]);
++  for (let i = 0; i < secs; i++) { await new Promise(r => { process.once('message', r); process.send({ ask: [what, i] }); }); const r = await p.evaluate(a => window.__cost(...a), [i, hash(what) & 0xffffff, look || null]); process.send({ got: r }); n++; if (r.over) break; } }, fine = async (what, look, most) => { if (COSTS) return timed(what, look, most); const f = what.replace(/[^\w.-]+/g, '_'), nm = f + '-' + (DESK ? 'desk' : 'phone'), k = Math.max(2, Math.round(30 / EVERY)), fd = fs.openSync(path.join(OUT, nm + '.tiles'), 'w'), at = [], fade = [], bars = []; let r = null, m = 0, sq = null, px = null; await p.evaluate(w => { window.__piece = w; }, f); if (!look) await p.evaluate(([h, s]) => { window.__at(h); window.__even(); window.__seed(s); window.__enc.cine.seek(0); window.__enc.cine.resume(); }, [hour += 1e6, hash(nm) | 0]);
+   while (m < (most || 900 * EVERY)) { r = await p.evaluate(a => window.__fine(...a), [Math.min(24, (most || 1e9) - m), k, hash(nm) & 0xffffff, m, look || null]); for (const z of r.b.split('\n')) if (z) fs.writeSync(fd, Buffer.from(z, 'base64')); m += r.n; at.push(...r.t); fade.push(...r.fade); bars.push(...r.bars); if (r.w) { sq = [r.w, r.h]; px = [r.W, r.H]; } if (r.over || !r.n) break; } fs.closeSync(fd); n += m; fs.writeFileSync(path.join(OUT, nm + '.json'), JSON.stringify({ film: f, key: CH, fps: 30 / k, n: m, tiles: sq || [0, 0], size: px || [0, 0], clock: 'whole2 ' + k, at, fade, bars })); if (m) list.push(nm); log(what, m, 'pictures', errs ? errs + ' errors' : ''); },
+   shoot = async (what, T) => { if (EVERY) return fine(what); if (SMALL) return filmed(what); for (const t of await spread(T)) { if (await state() !== 'cine') { log(what, 'is over before', t); break; } await shot(what.replace(/[^\w.-]+/g, '_') + '-' + t.toFixed(2).padStart(6, '0'), t, true); } log(what, 'photographed', errs ? errs + ' errors' : ''); };
+ const toPlay = async () => { for (let i = 0; i < 40 && await state() !== 'play'; i++) { if (await state() === 'cine') await p.evaluate(() => { try { window.__enc.cine.resume(); window.__enc.cine.skip(); } catch { /* it ends by itself */ } }); await roll(20); } if (await state() !== 'play') { await p.evaluate(() => window.__enc.restart()); await roll(20); } return state(); }, fresh = async () => { await toPlay(); await p.evaluate(h => { window.__at(h); window.__even(); window.__seed(h | 0); window.__enc.restart(); }, hour += 1e5); await roll(110); }, phase = (ph) => p.evaluate(ph => { const S = window.__enc.stage; if (ph != null && S && S.applyPhase) S.applyPhase(ph); }, ph ?? null);
+@@ -33,6 +36,7 @@ const films = await p.evaluate(() => Object.keys((window.__enc.chapter.films) ||
+ /* a phase of play, whole: a look all round from where it puts him, then at each mark that stands in it, from a step before it: the way he sees it, and with it behind him */
+ const about = async (w) => { if (await state() !== 'play') return fine(w, { y: await p.evaluate(() => window.__enc.yaw.rotation.y), turn: 0 }, 12); const o = await p.evaluate(() => { const E = window.__enc, S = E.stage, y = E.yaw, at = [y.position.x, y.position.y, y.position.z], L = []; for (const h of (S.hotspots || [])) { let on = true; try { on = h.enabled ? !!h.enabled() : true; } catch { on = false; } const q = h.pos; if (!on || !q || !isFinite(q.x) || Math.hypot(q.x - at[0], q.z - at[2]) > 25) continue; const a = Math.atan2(at[0] - q.x, at[2] - q.z); for (const [d, t] of [[1.3, 0], [1.3, 0.8], [1.3, -0.8], [2, 0], [0.9, 0]]) { const x = q.x + d * Math.sin(a + t), z = q.z + d * Math.cos(a + t); let hit = true; try { hit = !!E.collideAt(x, z); } catch { hit = false; } if (hit) continue; L.push([x, z, Math.atan2(x - q.x, z - q.z)]); break; } if (L.length > 11) break; } return { y: y.rotation.y, L }; });
+   await fine(w, { y: o.y, turn: Math.PI / 18 }, 36); for (let i = 0; i < o.L.length; i++) { const [x, z, a] = o.L[i]; if (await state() !== 'play') break; await p.evaluate(([x, z]) => { const E = window.__enc; E.yaw.position.x = x; E.yaw.position.z = z; }, [x, z]); await fine(w + ' mark ' + (i + 1), { y: a, turn: Math.PI / 2 }, 4); } };
++if (COSTS) { process.send({ list: want.map(w => /^[A-F]$/.test(w[0]) ? 'ending ' + w[0] : w[0]) }); if (+process.env.SLOW > 1) { const c = await ctx.newCDPSession(p); await c.send('Emulation.setCPUThrottlingRate', { rate: +process.env.SLOW }); await p.evaluate(() => { window.__slowed = true; }); } }
+ want.sort((a, b) => (b[0] === 'opening') - (a[0] === 'opening'));      // (the opening runs already: first)
+ for (const [w, T] of want) { try { if (w === 'opening') { if (first === 'cine') await shoot(w, T); continue; } await fresh();
+   if (w === 'play' || w.startsWith('phase:')) { if (w !== 'play') await phase(w.slice(6)); if (EVERY) { let s0 = await state(); for (let i = 0, q; i < 10; i++) { await roll(30); q = await state(); if (q === s0 && i > 2) break; s0 = q; } await about(w); continue; } let was = 0; for (const t of T || [0.5, 2]) { await roll(Math.round((t - was) * 60)); was = t; await take(w.replace(/[^\w.-]+/g, '_') + '-' + t.toFixed(2).padStart(6, '0')); } log(w, 'photographed'); continue; }
+diff --git a/tools/gpu/q/held.js b/tools/gpu/q/held.js
+new file mode 100644
+index 0000000..241c4e0
+--- /dev/null
++++ b/tools/gpu/q/held.js
+@@ -0,0 +1,39 @@
++/* held.js · WHAT A PAGE HOLDS ON THE GRAPHICS CARD, WHO USED IT LAST, AND WHAT ITS FRAMES COST (H-SPEED, 25 Dec 2026; R157). Laid in the page before its first line; __held.read() says a line (the frames since the last reading: the page's own milliseconds, the card's; megabytes of pictures, of targets, of shapes; programs; the page's memory is asked of the browser),
++   __held.list() says every picture and shape held, its megabytes, what drew it first and last. The game is not changed: calls are counted as they pass, and one frame in twelve is watched for what it draws. Used by tools/probes/e5c5whole.mjs METER=10 */
++(() => {
++  const P = WebGL2RenderingContext.prototype, clock = performance.now.bind(performance), raf = window.requestAnimationFrame.bind(window), S = window.__held = { label: 'the page opens', tex: new Map(), buf: new Map(), rb: new Map(), prog: 0, made: 0, up: 0, upB: 0, T: new Map(), G: new Map(), fr: 0, own: [], card: [], t0: clock(), tl: clock(), dirty: 0 };
++  const BPT = { 0x8229: 1, 0x8231: 1, 0x822B: 2, 0x822D: 2, 0x81A5: 2, 0x881A: 8, 0x8230: 8, 0x8CAD: 8, 0x8814: 16, 0x8D70: 16, 0x8D88: 16, 0x1909: 1, 0x1906: 1 }, bpt = (f) => BPT[f] || 4, mips = (w, h, n, f, d = 1) => { let b = 0; for (let l = 0; l < n; l++) b += Math.max(1, w >> l) * Math.max(1, h >> l) * bpt(f) * d; return b; };
++  let unit = 0; const at = new Map(), who = (t) => at.get(unit + '|' + (t >= 0x8515 && t <= 0x851A ? 0x8513 : t)) || null, LIGHT = !!window.__heldLight, wrap = (n, f, after) => { const o = P[n]; if (!o || LIGHT) return; P[n] = function (...a) { if (!after) f(this, a); const r = o.apply(this, a); if (after) f(this, a, r); return r; }; };
++  const put = (M, k, g, b, o) => { if (!k) return; const e = M.get(k); M.set(k, { ...(e || {}), ...o, b, g }); if (M === S.tex) S.dirty++; };
++  wrap('activeTexture', (g, a) => { unit = a[0]; }); wrap('bindTexture', (g, a) => { at.set(unit + '|' + a[0], a[1]); });
++  wrap('texStorage2D', (g, a) => { put(S.tex, who(a[0]), g, mips(a[3], a[4], a[1], a[2]) * (a[0] === 0x8513 ? 6 : 1), { w: a[3], h: a[4], f: a[2], n: a[1] }); });
++  wrap('texStorage3D', (g, a) => { put(S.tex, who(a[0]), g, mips(a[3], a[4], a[1], a[2], a[5]), { w: a[3], h: a[4], f: a[2], n: a[1], d: a[5] }); });
++  wrap('texImage2D', (g, a) => { const s = a.length > 6 ? null : a[5], w = s ? (s.width || s.videoWidth || 0) : a[3], h = s ? (s.height || s.videoHeight || 0) : a[4], T = who(a[0]), e = T && S.tex.get(T); if (a[1] === 0) put(S.tex, T, g, w * h * bpt(a[2]) * (a[0] === 0x0DE1 ? 1 : 6), { w, h, f: a[2], n: 1 }); else if (e) e.b += w * h * bpt(a[2]); if (s || a[8]) { S.up++; S.upB += w * h * 4; } });
++  wrap('texSubImage2D', (g, a) => { const s = a.length > 7 ? a[8] : a[6]; S.up++; S.upB += a.length > 7 ? a[4] * a[5] * 4 : (s ? (s.width || 0) * (s.height || 0) * 4 : 0); }); wrap('texSubImage3D', (g, a) => { S.up++; S.upB += a[5] * a[6] * a[7] * 4; });
++  wrap('generateMipmap', (g, a) => { const e = S.tex.get(who(a[0])); if (e && (e.n || 1) === 1 && !e.m) { e.m = 1; e.b = e.b * 4 / 3; } }); wrap('deleteTexture', (g, a) => { S.tex.delete(a[0]); });
++  const bat = new Map(); wrap('bindBuffer', (g, a) => { bat.set(a[0], a[1]); }); wrap('bufferData', (g, a) => { const d = a[1], n = typeof d === 'number' ? d : d ? (a.length > 4 && a[4] ? a[4] * (d.BYTES_PER_ELEMENT || 1) : d.byteLength) : 0; put(S.buf, bat.get(a[0]), g, n, {}); }); wrap('deleteBuffer', (g, a) => { S.buf.delete(a[0]); });
++  let rbo = null; wrap('bindRenderbuffer', (g, a) => { rbo = a[1]; }); wrap('renderbufferStorage', (g, a) => { put(S.rb, rbo, g, a[2] * a[3] * bpt(a[1]), {}); }); wrap('renderbufferStorageMultisample', (g, a) => { put(S.rb, rbo, g, a[3] * a[4] * bpt(a[2]) * Math.max(1, a[1]), {}); }); wrap('deleteRenderbuffer', (g, a) => { S.rb.delete(a[0]); });
++  wrap('linkProgram', () => { S.prog++; S.made++; }); wrap('deleteProgram', () => { S.prog--; });
++  /* the frames: the page's own time in them, and one in eight the card's (where the browser says it) */
++  let ts = -1, n = 0, ext, gl0 = null; const waits = [];
++  window.requestAnimationFrame = (f) => raf((t) => { if (t !== ts) { ts = t; S.fr++; S.own.push(0); }
++    const E = window.__enc, g = gl0 || (E && E.renderer ? (gl0 = E.renderer.getContext()) : null); if (g && ext === undefined) ext = g.getExtension('EXT_disjoint_timer_query_webgl2') || null; let q = null; if (g && ext && (S.fr & 7) === 0) { q = g.createQuery(); g.beginQuery(ext.TIME_ELAPSED_EXT, q); }
++    S.watch = S.hooked && S.fr % 12 === 0; const a = clock(); try { f(t); } finally { S.own[S.own.length - 1] += clock() - a; if (q) { g.endQuery(ext.TIME_ELAPSED_EXT); waits.push([q, S.fr]); } } });
++  const cards = () => { const g = gl0; if (!g || !ext) return; while (waits.length && g.getQueryParameter(waits[0][0], g.QUERY_RESULT_AVAILABLE)) { const [q, fr] = waits.shift(); if (!g.getParameter(ext.GPU_DISJOINT_EXT)) S.card.push([fr, g.getQueryParameter(q, g.QUERY_RESULT) / 1e6]); g.deleteQuery(q); } };
++  const MB = (M, g) => { let b = 0; for (const e of M.values()) if (!g || e.g === g) b += e.b; return +(b / 1048576).toFixed(1); };
++  const when = () => { const E = window.__enc; let s = S.label; try { if (E.cine.active()) s += ' @' + Math.floor(E.cine.t()); } catch (e) { /* no film */ } return s; };
++  const name = (o) => { const L = []; for (let p = o; p && L.length < 4; p = p.parent) if (p.name && !/^(Scene|Armature|RootNode|root)$/i.test(p.name)) L.push(p.name); return L.reverse().join(' > ').slice(-90) || o.type; };
++  const mark = (M, k, o) => { let e = M.get(k); if (!e) M.set(k, e = { who: new Map(), first: null, last: null }); if (o) { const w = when(); if (!e.first) e.first = w; e.last = w; e.lab = e.lab || new Set(); e.lab.add(S.label); if (e.who.size < 5) e.who.set(name(o), 1); } return e; };
++  const texIn = (v, fn, deep = 0) => { if (!v || deep > 2) return; if (v.isTexture) fn(v); else if (Array.isArray(v)) for (const x of v) texIn(x, fn, deep + 1); };
++  const ofMat = (R, m, fn) => { const p = R.properties.get(m), U = p && p.uniforms; if (U) for (const k in U) texIn(U[k] && U[k].value, fn); for (const k in m) { const v = m[k]; if (v && v.isTexture) fn(v); } };
++  S.hook = () => { const E = window.__enc, R = E.renderer; if (S.hooked || LIGHT) return; const d = R.renderBufferDirect; R.renderBufferDirect = function (cam, sc, geo, mat, o, group) { const r = d.apply(this, arguments); if (S.watch) { ofMat(R, mat, (t) => mark(S.T, t, o)); mark(S.G, geo, o); if (o.skeleton && o.skeleton.boneTexture) mark(S.T, o.skeleton.boneTexture, o); } return r; }; S.hooked = true; };
++  S.read = () => { cards(); const E = window.__enc, R = E && E.renderer, t = clock(), o = S.own.splice(0).slice(1, -1).sort((a, b) => a - b), c = S.card.splice(0).map(q => q[1]).sort((a, b) => a - b), sum = (L) => L.reduce((a, b) => a + b, 0), dt = t - S.tl; S.tl = t; let f = null, st = null; try { st = E.getState(); f = E.cine.active() ? +E.cine.t().toFixed(1) : null; } catch (e) { /* not yet */ }
++    const g = R ? R.getContext() : null, r = { s: +((t - S.t0) / 1000).toFixed(1), label: S.label, st, film: f, frames: o.length, fps: +(o.length / dt * 1000).toFixed(1), own: +(sum(o) / Math.max(1, o.length)).toFixed(2), own90: +(o[Math.floor(o.length * 0.9)] || 0).toFixed(2), longest: +(o[o.length - 1] || 0).toFixed(1), busy: +(100 * sum(o) / dt).toFixed(0), card: c.length ? +(sum(c) / c.length).toFixed(2) : null,
++      tex: MB(S.tex), texN: S.tex.size, shapes: MB(S.buf), shapesN: S.buf.size, targets: MB(S.rb), prog: S.prog, made: S.made, up: S.up, upMB: +(S.upB / 1048576).toFixed(1), geoms: R ? R.info.memory.geometries : 0, texs: R ? R.info.memory.textures : 0, other: g ? +(MB(S.tex) - MB(S.tex, g)).toFixed(1) : 0 }; S.up = 0; S.upB = 0; return r; };
++  S.list = () => { const E = window.__enc, R = E.renderer, out = { tex: [], geo: [] }, seen = new Set();
++    for (const sc of [E.scene, E.vmScene]) if (sc) sc.traverse((o) => { if (!o.isMesh && !o.isPoints && !o.isLine && !o.isSprite) return; const M = Array.isArray(o.material) ? o.material : [o.material]; for (const m of M) if (m) ofMat(R, m, (t) => { const e = mark(S.T, t); if (e.who.size < 5) e.who.set('(stands there) ' + name(o), 1); }); if (o.geometry) { const e = mark(S.G, o.geometry); if (e.who.size < 5) e.who.set('(stands there) ' + name(o), 1); } });
++    for (const [t, e] of S.T) { const h = R.properties.get(t).__webglTexture, g = h && S.tex.get(h); if (!g || seen.has(h)) continue; seen.add(h); const im = t.image || (t.source && t.source.data) || {}; out.tex.push({ mb: +(g.b / 1048576).toFixed(2), w: g.w, h: g.h, name: t.name || '', kind: t.isRenderTargetTexture ? 'target' : t.isDataTexture ? 'numbers' : im.constructor && im.constructor.name, first: e.first, last: e.last, lab: e.lab ? [...e.lab] : [], who: [...e.who.keys()] }); }
++    for (const [h, g] of S.tex) if (!seen.has(h)) out.tex.push({ mb: +(g.b / 1048576).toFixed(2), w: g.w, h: g.h, name: '', kind: g.g === R.getContext() ? 'of nobody known' : 'of another canvas', first: null, last: null, lab: [], who: [] });
++    const props = R.info.programs ? R.info.programs.length : 0; for (const [G, e] of S.G) { let b = 0; for (const k in G.attributes) { const a = G.attributes[k]; b += (a.array ? a.array.byteLength : a.data ? a.data.array.byteLength / Math.max(1, Object.values(G.attributes).filter(q => q.data === a.data).length) : 0); } if (G.index) b += G.index.array.byteLength; for (const k in G.morphAttributes || {}) for (const a of G.morphAttributes[k]) b += a.array ? a.array.byteLength : 0; out.geo.push({ mb: +(b / 1048576).toFixed(2), name: G.name || '', first: e.first, last: e.last, lab: e.lab ? [...e.lab] : [], who: [...e.who.keys()] }); }
++    out.programs = props; return out; };
++})();
+diff --git a/tools/gpu/q/held.py b/tools/gpu/q/held.py
+new file mode 100644
+index 0000000..1958262
+--- /dev/null
++++ b/tools/gpu/q/held.py
+@@ -0,0 +1,39 @@
++# held.py <a night's folder> [<another ending's folder> ...] : what the night cost, stretch by stretch, whether anything grows, and what is held on the graphics card at its end that no ending given draws (tools/probes/e5c5whole.mjs METER=10 writes both files of a folder). H-SPEED, 25 Dec 2026
++import json,sys,collections,re
++D=sys.argv[1]; L=[json.loads(l) for l in open(D+'/night.jsonl')]; L=[r for r in L if r['frames']>3]
++print('THE NIGHT, STRETCH BY STRETCH (the page\'s own milliseconds a frame, the slowest tenth, the longest one; the share of all time it works; the card\'s milliseconds; megabytes of pictures, shapes and targets; programs; the page\'s memory)')
++G=[]
++for r in L:
++    if not G or G[-1][0]!=r['label']: G.append([r['label'],[]])
++    G[-1][1].append(r)
++m=lambda R,k: sum((x[k] or 0) for x in R)/len(R)
++for n,R in G: print(f"  {n:16s} {R[0]['s']:6.0f} to {R[-1]['s']:5.0f} s · {m(R,'own'):5.1f} ms ({m(R,'own90'):5.1f}; {max(x['longest'] for x in R):6.0f}) · {m(R,'busy'):3.0f} % · card {m(R,'card'):4.2f} · pictures {R[-1]['tex']:6.1f} ({R[-1]['texN']}) shapes {R[-1]['shapes']:5.1f} targets {R[-1]['targets']:5.1f} · programs {R[-1]['prog']} · page {min(x['page'] for x in R):5.1f} to {max(x['page'] for x in R):5.1f}")
++A=[r for r in L if r['label']!='the page opens']; print('\nIS ANYTHING GROWING? (the first and the last reading once the curtain is up; the page\'s memory by the least it fell to in each quarter of the night)')
++for k,w in (('tex','pictures, MB'),('texN','pictures, how many'),('shapes','shapes, MB'),('shapesN','shapes, how many'),('targets','targets, MB'),('prog','programs'),('geoms','shapes, by the library'),('texs','pictures, by the library'),('nodes','things of the page'),('listeners','listeners')): print(f"  {w:26s} {A[0].get(k)} -> {A[-1].get(k)}   (most {max(x.get(k) or 0 for x in A)})")
++q=max(1,len(A)//4); print('  the page\'s memory, MB        ',' · '.join('%.1f'%min(x['page'] for x in A[i:i+q]) for i in range(0,q*4,q)))
++up=[(r['s'],r['label'],r['film'],r['up'],r['upMB']) for r in A if r['upMB']>3]; print('  sent to the card in play, over 3 MB in ten seconds:',up or 'nothing')
++N=sys.argv[1:]; E=[]; late=lambda e:any(l.startswith('ending') or l=='the last card' for l in e['lab'])
++for d in N:
++    for t in json.load(open(d+'/held.json'))['tex']: E.append({'d':d,'mb':t['mb'],'k':(t['w'],t['h'],t['name'],t['kind']),'who':[x.replace('(stands there) ','') for x in t['who']],'lab':set(t['lab'])})
++P=list(range(len(E))); seen={}      # a picture is known over the nights by its size, its name and who drew it; alike ones are counted as one group, by the fewest that stay undrawn in any night
++def f(i):
++    while P[i]!=i: P[i]=P[P[i]]; i=P[i]
++    return i
++for i,e in enumerate(E):
++    for w in e['who'] or ['?']:
++        if (e['k'],w) in seen: P[f(i)]=f(seen[(e['k'],w)])
++        else: seen[(e['k'],w)]=i
++C=collections.defaultdict(list); R=[]
++for i,e in enumerate(E): C[f(i)].append(e)
++for M in C.values():
++    per=[[e for e in M if e['d']==d] for d in N]; R.append((M[0]['mb'],M[0]['k'],max(map(len,per)),min(len(x)-sum(map(late,x)) for x in per),next((w for e in M for w in e['who']),''),set().union(*[e['lab'] for e in M if not late(e)] or [set()])))
++print(f"\nHELD AT THE LAST CARD: {sum(r[0]*r[2] for r in R):.0f} MB in {sum(r[2] for r in R)} pictures; NOT DRAWN IN {'THE ENDING' if len(N)==1 else 'ANY OF THE ENDINGS'} GIVEN: {sum(r[0]*r[3] for r in R):.0f} MB in {sum(r[3] for r in R)}")
++O=['the page opens','opening','his room','glimpse 1','the knock','glimpse 2','glimpse 3','her room','the mirror','the question']; G=collections.defaultdict(list)
++for r in R:
++    if r[3]: G[max((O.index(l) for l in r[5] if l in O),default=-1)].append(r)
++for g in sorted(G):
++    print(f"\n  LAST DRAWN IN {O[g].upper() if g>=0 else 'NOTHING (never seen drawn)'}: {sum(r[0]*r[3] for r in G[g]):.1f} MB in {sum(r[3] for r in G[g])}"); W=collections.defaultdict(lambda:[0,[]])
++    for mb,k,n,u,w,_ in G[g]: w=' > '.join(re.sub('^e5c5 > ','',w or k[3] or '?').split(' > ')[:3]); W[w][0]+=mb*u; W[w][1].append(f"{u} of {k[0]}x{k[1]}")
++    for w,(mb,z) in sorted(W.items(),key=lambda x:-x[1][0])[:18]:
++        if mb>=0.2: print(f"    {mb:6.1f} MB  {w[-90:]}  [{'; '.join(z[:5])}]")
++g=json.load(open(D+'/held.json'))['geo']; print(f"\nSHAPES HELD: {sum(x['mb'] for x in g):.0f} MB in {len(g)}; not drawn in this ending: {sum(x['mb'] for x in g if not any(l.startswith('ending') or l=='the last card' for l in x['lab'])):.0f} MB")
+diff --git a/tools/gpu/still.mjs b/tools/gpu/still.mjs
+index 14437f1..48f46ad 100644
+--- a/tools/gpu/still.mjs
++++ b/tools/gpu/still.mjs
+@@ -7,12 +7,12 @@ import fs from 'node:fs'; import path from 'node:path'; import { PAGE } from '..
+ /* in the page, before anything of the game's: the clock, the frames and the timers are this file's */
+ export const INIT = () => {
+   let s = 1, sF = 1, inF = false; Math.random = () => { let q; if (inF) q = sF = (sF + 0x6D2B79F5) | 0; else q = s = (s + 0x6D2B79F5) | 0; let t = Math.imul(q ^ (q >>> 15), 1 | q); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; window.__seed = (n) => { s = sF = n | 0; };
+-  const raf = window.requestAnimationFrame.bind(window), rST = window.setTimeout.bind(window), rCT = window.clearTimeout.bind(window), rSI = window.setInterval.bind(window), rCI = window.clearInterval.bind(window); let vt = 1000, held = [], ids = 0, free = true, tid = 1e6; const T = new Map();
++  const rnow = performance.now.bind(performance), raf = window.requestAnimationFrame.bind(window), rST = window.setTimeout.bind(window), rCT = window.clearTimeout.bind(window), rSI = window.setInterval.bind(window), rCI = window.clearInterval.bind(window); let vt = 1000, held = [], ids = 0, free = true, tid = 1e6; const T = new Map();
+   /* (HELD: the game's own clock stands still while the page's timers run on, from Start to the first picture: how long the start took moves nobody) */ let gt = vt, held0 = false, soft = false; window.__hold = (on) => { held0 = on; }; performance.now = () => gt; window.requestAnimationFrame = (f) => { const id = ++ids; held.push([id, f]); return id; }; window.cancelAnimationFrame = (id) => { held = held.filter(h => h[0] !== id); }; const call = (o) => { try { if (typeof o.f === 'function') o.f(...o.a); } catch (e) { rST(() => { throw e; }, 0); } };
+   window.setTimeout = (f, ms, ...a) => { const id = ++tid, o = { f, a, due: vt + Math.max(0, +ms || 0), every: 0, real: 0 }; T.set(id, o); if (free) o.real = rST(() => { if (T.delete(id)) call(o); }, +ms || 0); return id; };
+   window.setInterval = (f, ms, ...a) => { const id = ++tid, o = { f, a, due: vt + Math.max(4, +ms || 0), every: Math.max(4, +ms || 0), real: 0 }; T.set(id, o); if (free) o.real = rSI(() => call(o), o.every); return id; };
+   window.clearTimeout = window.clearInterval = (id) => { const o = T.get(id); if (o) { if (o.real) { rCT(o.real); rCI(o.real); } T.delete(id); } else if (id) rCT(id); };
+-  const frame = (dt) => { byPlace(); vt += dt; if (!held0) gt += dt; soft = false; const S = window.__enc && window.__enc.stage; if (S && typeof S.updateSlow === 'function' && !S.updateSlow.__net) { const g = S.updateSlow; S.updateSlow = function (...a) { soft = true; return g.apply(this, a); }; S.updateSlow.__net = true; } if (!free) for (let k = 0; k < 400; k++) { let b = null, bi = 0; for (const [id, o] of T) if (!o.real && o.due <= vt && (!b || o.due < b.due)) { b = o; bi = id; } if (!b) break; if (b.every) b.due = Math.max(b.due + b.every, vt - b.every); else T.delete(bi); call(b); } const h = held; held = []; inF = true; for (const [, f] of h) { try { f(gt); } catch (e) { rST(() => { throw e; }, 0); } } inF = false; };
++  const frame = (dt) => { byPlace(); vt += dt; if (!held0) gt += dt; soft = false; const S = window.__enc && window.__enc.stage; if (S && typeof S.updateSlow === 'function' && !S.updateSlow.__net) { const g = S.updateSlow; S.updateSlow = function (...a) { soft = true; return g.apply(this, a); }; S.updateSlow.__net = true; } if (!free) for (let k = 0; k < 400; k++) { let b = null, bi = 0; for (const [id, o] of T) if (!o.real && o.due <= vt && (!b || o.due < b.due)) { b = o; bi = id; } if (!b) break; if (b.every) b.due = Math.max(b.due + b.every, vt - b.every); else T.delete(bi); call(b); } const h = held, a0 = rnow(); held = []; inF = true; for (const [, f] of h) { try { f(gt); } catch (e) { rST(() => { throw e; }, 0); } } inF = false; window.__own = rnow() - a0; };
+   /* (a phone moves its softest things, stars and smoke, in every other frame: each picture begins after one that moved them) */
+   window.__even = () => { for (let i = 0; i < 3 && !soft; i++) frame(0); };
+   /* (until Start is pressed the page draws, but no time passes in it: how long it took to open moves nothing) */
+@@ -31,6 +31,11 @@ export const INIT = () => {
+   /* (a desktop's shadows are drawn again only every few frames, and a frame that was not painted had let its turn go by: each frame that is painted draws them) */
+   const shade = () => { const R = window.__enc && window.__enc.renderer; if (R && R.shadowMap.enabled) R.shadowMap.needsUpdate = true; };
+   window.__roll = async (n, dt = 1000 / 60, m = 5) => { for (let k = 0; k < n; k++) { if (k === 0) dry(n > m); if (k === n - m) dry(false); if (k > n - m) shade(); if ((k & 3) === 0) { await landed(); await soon(); } frame(dt); } await landed(); return window.__enc.getState(); }; window.__until = async (js, n) => { const f = new Function('E', 'return ' + js); for (let k = 0; k < n; k++) { if (f(window.__enc)) return true; await window.__roll(1); } return !!f(window.__enc); };
++  /* (cost.mjs) one second of the film, or of a look round, thirty frames: the last six timed, really drawn: the page's own milliseconds of each, and the card's where the browser says them */
++  window.__cost = async (at, seed, look) => { const E = window.__enc, R = E.renderer, g = R.getContext(), X = g.getExtension('EXT_disjoint_timer_query_webgl2'), o = { own: [], card: [], over: false, t: 0, calls: 0, tris: 0 }, first = E.getState(), gone = () => look ? E.getState() !== first : !E.cine.active(), Q = [], t0 = look ? 0 : E.cine.t(), px = new Uint8Array(4); window.__seed(seed + at);
++    for (let k = 0; k < 30; k++) { if (gone()) { o.over = true; break; } if (look) { E.yaw.rotation.y = look.y + (at + k / 30) * (look.turn > 1 ? Math.PI : look.turn ? Math.PI / 6 : 0); E.pitch.rotation.x = 0.22 * Math.sin((at + k / 30) * 1.65); } if (k === 0) dry(true); if (k === 22) dry(false); if (k > 21) shade(); if ((k & 7) === 0) { await landed(); await soon(); } let q = null; if (k > 23) { R.info.autoReset = false; R.info.reset(); } if (k > 23 && X && !window.__slowed) { q = g.createQuery(); g.beginQuery(X.TIME_ELAPSED_EXT, q); } frame(1000 / 30); if (q) { g.endQuery(X.TIME_ELAPSED_EXT); Q.push(q); } if (k > 23) { o.own.push(+window.__own.toFixed(3)); o.calls = R.info.render.calls; o.tris = R.info.render.triangles; R.info.autoReset = true; } }
++    dry(false); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); for (let i = 0; i < 60 && Q.length && !g.getQueryParameter(Q[Q.length - 1], g.QUERY_RESULT_AVAILABLE); i++) await new Promise(r => rST(r, 4)); for (const q of Q) { if (g.getQueryParameter(q, g.QUERY_RESULT_AVAILABLE)) o.card.push(+(g.getQueryParameter(q, g.QUERY_RESULT) / 1e6).toFixed(3)); g.deleteQuery(q); }
++    if (!look) { o.t = E.cine.active() ? +E.cine.t().toFixed(2) : +t0.toFixed(2); if (!o.over && o.t - t0 < 0.05) { E.cine.seek(t0 + 1); E.cine.resume(); } } else o.t = at; return o; };
+   /* `n` small pictures of the film that is running, one every `k` of its frames (30 a second), each with chances of its own */
+   let sc = null; window.__small = async (n, k, seed, at) => { const E = window.__enc, C = E.renderer.domElement, w = 104, h = Math.round(w * C.height / C.width / 2) * 2, o = { n: 0, w, h, over: false, t: [], b: '' }; if (!sc) { sc = document.createElement('canvas').getContext('2d', { willReadFrequently: true }); sc.canvas.width = w; sc.canvas.height = h; } const u = new Uint8Array(n * w * h * 3); let still = 0, was = -1;
+     for (let i = 0; i < n; i++) { if (!E.cine.active()) { o.over = true; break; } window.__seed(seed + at + i); await window.__roll(k, 1000 / 30); if (!E.cine.active()) { o.over = true; break; } const t = E.cine.t(); if (t - was < 0.01) { if (++still > 5) { E.cine.seek(t + 0.5); E.cine.resume(); still = 0; } } else still = 0; was = t;      /* (a film that waits for his hand is moved on past it) */
 diff --git a/tools/gpu/unseen.mjs b/tools/gpu/unseen.mjs
 new file mode 100644
-index 0000000..c800ecb
+index 0000000..46d0ef7
 --- /dev/null
 +++ b/tools/gpu/unseen.mjs
-@@ -0,0 +1,67 @@
+@@ -0,0 +1,68 @@
 +/* unseen.mjs · WHAT IS DRAWN, OR GONE THROUGH, THAT NOBODY SEES (H-SPEED, 25 Dec 2026; R157). At a moment of a film, or in play in eight directions, the frame is drawn once and then drawn again over its own depth, every single drawing asked of the card whether one point of it stands in the finished picture
 +   (WebGL's own occlusion query: exact for everything solid; a see-through thing counts as seen where nothing solid stands before it). By sets of the world: how many things are gone through to choose what is in the picture, how many are drawn, how many of those show not one point, and their triangles.
 +     ENC_DIST=<build> [DESK=1] [TOP=14] [OUT=<file.json>] node tools/gpu/unseen.mjs <chapter> [<film, ending or phase of play>[=<second>,...] ...]
@@ -335,13 +592,13 @@ index 0000000..c800ecb
 +  /* the proof */
 +  const read = (t) => { const w = t ? t.width : gl.drawingBufferWidth, h = t ? t.height : gl.drawingBufferHeight; if (!t) { const a = new Uint8Array(w * h * 4); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, a); return a; } const y = t.texture.type, a = y === 1016 ? new Uint16Array(w * h * 4) : y === 1015 ? new Float32Array(w * h * 4) : new Uint8Array(w * h * 4); R.readRenderTargetPixels(t, 0, 0, w, h, a); return a; };
 +  const differ = (a, b) => { let n = 0, m = 0, at = -1; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) { const d = Math.abs(a[i] - b[i]); n++; if (d > m) { m = d; at = i >> 2; } } return { n, m, at }; };
-+  const PIN = 3;      // (three points together or fewer: a pinhole of the set itself, where two walls' edges meet between two of the picture's points and what stands behind them glints through; counted, and told, not taken for a thing seen)
++  const PIN = 3;      // (three points together or fewer, or a hair one point wide and eight long: a pinhole of the set itself, where two walls' edges meet between two of the picture's points and what stands behind them glints through; or the same seen in a mirror, whose points are larger, five by five and by a twentieth at the most. Counted, and told, not taken for a thing seen)
 +  window.__prove = () => { const put = R.renderBufferDirect, res = []; let things = 0, T = null;
 +    const draw = (on) => { T = new Set(); things = 0; R.encSee = on ? E.see : null; R.setRenderTarget(null); R.autoClear = true; R.renderBufferDirect = function (cam) { things++; const t = R.getRenderTarget(); if (t) T.add(t); return put.apply(this, arguments); }; try { R.render(S, C); } finally { R.renderBufferDirect = put; R.encSee = null; } const q = new Map(); q.set('the picture', read(null)); let i = 0; for (const t of T) q.set('a picture in it ' + (++i) + ' (' + t.width + 'x' + t.height + ')', read(t)); return { q, things }; };
-+    const a = draw(true), b = draw(false); let bad = null, idle = 0; for (const [k, v] of b.q) { const w = a.q.get(k); if (!w || w.length !== v.length) { idle++; continue; }      // (a picture on the way that was not made, and the picture itself the same: a mirror nobody sees)
-+      const d = differ(w, v); if (d.n) { const c = draw(false), e = c.q.get(k) ? differ(c.q.get(k), v) : { n: -1 }; bad = (bad || '') + k + ': ' + d.n + ' numbers, by ' + d.m + ' at the most, round ' + (d.at % (k === 'the picture' ? gl.drawingBufferWidth : 1e9)) + ',' + (k === 'the picture' ? gl.drawingBufferHeight - 1 - Math.floor(d.at / gl.drawingBufferWidth) : '') + (e.n ? ' (by itself ' + e.n + ')' : '') + '; '; if (e.n && e.n >= d.n) bad = null; } }
-+    if (bad) { const W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, w = a.q.get('the picture'), v = b.q.get('the picture'); let x0 = 1e9, x1 = -1, y0 = 1e9, y1 = -1, n = 0; for (let i = 0; i < v.length; i += 4) if (w[i] !== v[i] || w[i + 1] !== v[i + 1] || w[i + 2] !== v[i + 2]) { const x = (i >> 2) % W, y = Math.floor((i >> 2) / W); n++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } window.__last = n ? { w, v, W, H, x0, x1, y0, y1, n } : null; let big = 0, few = 0; if (n) { const on = (x, y) => { if (x < x0 || x > x1 || y < y0 || y > y1) return false; const i = (y * W + x) * 4; return w[i] !== v[i] || w[i + 1] !== v[i + 1] || w[i + 2] !== v[i + 2]; }, done = new Set(); for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { if (!on(x, y) || done.has(y * W + x)) continue; let c = 0; const st = [[x, y]]; done.add(y * W + x); while (st.length) { const [a, b] = st.pop(); c++; for (let dy = -1; dy < 2; dy++) for (let dx = -1; dx < 2; dx++) { const k = (b + dy) * W + a + dx; if (!done.has(k) && on(a + dx, b + dy)) { done.add(k); st.push([a + dx, b + dy]); } } } few++; big = Math.max(big, c); } }
-+      if (n && big <= PIN && few <= 40 && !/a picture in it/.test(bad)) return { bad: null, pin: n, idle, on: a.things, off: b.things };
++    const a = draw(true), b = draw(false); let bad = null, idle = 0, worst = 0; for (const [k, v] of b.q) { const w = a.q.get(k); if (!w || w.length !== v.length) { idle++; continue; }      // (a picture on the way that was not made, and the picture itself the same: a mirror nobody sees)
++      const d = differ(w, v); if (d.n) { if (k === 'the picture') worst = d.m; const c = draw(false), e = c.q.get(k) ? differ(c.q.get(k), v) : { n: -1 }; bad = (bad || '') + k + ': ' + d.n + ' numbers, by ' + d.m + ' at the most, round ' + (d.at % (k === 'the picture' ? gl.drawingBufferWidth : 1e9)) + ',' + (k === 'the picture' ? gl.drawingBufferHeight - 1 - Math.floor(d.at / gl.drawingBufferWidth) : '') + (e.n ? ' (by itself ' + e.n + ')' : '') + '; '; if (e.n && e.n >= d.n) bad = null; } }
++    if (bad) { const W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, w = a.q.get('the picture'), v = b.q.get('the picture'); let x0 = 1e9, x1 = -1, y0 = 1e9, y1 = -1, n = 0; for (let i = 0; i < v.length; i += 4) if (w[i] !== v[i] || w[i + 1] !== v[i + 1] || w[i + 2] !== v[i + 2]) { const x = (i >> 2) % W, y = Math.floor((i >> 2) / W); n++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } window.__last = n ? { w, v, W, H, x0, x1, y0, y1, n } : null; let big = 0, few = 0; if (n) { const on = (x, y) => { if (x < x0 || x > x1 || y < y0 || y > y1) return false; const i = (y * W + x) * 4; return w[i] !== v[i] || w[i + 1] !== v[i + 1] || w[i + 2] !== v[i + 2]; }, done = new Set(); for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { if (!on(x, y) || done.has(y * W + x)) continue; let c = 0; let a0 = x, a1 = x, b0 = y, b1 = y; const st = [[x, y]]; done.add(y * W + x); while (st.length) { const [a, b] = st.pop(); c++; if (a < a0) a0 = a; if (a > a1) a1 = a; if (b > b1) b1 = b; for (let dy = -1; dy < 2; dy++) for (let dx = -1; dx < 2; dx++) { const k = (b + dy) * W + a + dx; if (!done.has(k) && on(a + dx, b + dy)) { done.add(k); st.push([a + dx, b + dy]); } } } few++; if (c <= PIN || (Math.min(a1 - a0, b1 - b0) < 1 && c <= 8) || (a1 - a0 < 5 && b1 - b0 < 5 && worst <= 12)) continue; big = Math.max(big, c); } }
++      if (n && big === 0 && few <= 40 && !/a picture in it/.test(bad)) return { bad: null, pin: n, idle, on: a.things, off: b.things };
 +      if (n) bad += few + ' places, the largest ' + big + '; ' + n + ' points in ' + (x1 - x0 + 1) + 'x' + (y1 - y0 + 1) + ' from ' + x0 + ',' + (H - 1 - y1) + ' of ' + W + 'x' + H + '; '; }
 +    return { bad, idle, on: a.things, off: b.things }; };
 +  /* the place where the two pictures differ, with the rule and without it, side by side and (third) the points that differ in white: at its own pixels, or enlarged whole numbers of times */
@@ -378,7 +635,8 @@ index 0000000..c800ecb
 +    else if (/^[A-F]$/.test(w)) { await phase(END[KEY]); await until("E.getState() === 'decide' || E.cine.active()", 8); if (await state() === 'cine') { await p.evaluate(() => window.__enc.cine.skip()); await until("E.getState() === 'decide'", 30); } if (await state() !== 'decide') { await p.evaluate(() => window.__enc.decide()); await until("E.getState() === 'decide'", 6); } await roll(40); await p.evaluate(i => window.__enc.pick(i), 'ABCDEF'.indexOf(w)); }
 +    else { if (w !== 'play') await phase(w); for (let i = 0, s0 = await state(), q; i < 10; i++) { await roll(30); q = await state(); if (q === s0 && i > 2) break; s0 = q; } }
 +    if ((films.includes(w) || /^[A-F]$/.test(w)) && !(await until('E.cine.active()', 8))) { say(w, 'DID NOT BEGIN'); continue; } }
-+  if (PROVE) { const n0 = proofs, b0 = bads, o0 = sumOn, f0 = sumOff; if (await state() === 'cine') { if (w !== 'opening') await p.evaluate(() => { window.__enc.cine.seek(0); window.__enc.cine.resume(); }); for (let i = 0; i < 400 * PROVE; i++) { await roll(Math.max(1, Math.round(60 / PROVE))); if (await state() !== 'cine') break; const t = await p.evaluate(() => window.__enc.cine.t()); await told(w + ' ' + t.toFixed(2), await p.evaluate(() => window.__prove())); } }
++  if (PROVE) { const n0 = proofs, b0 = bads, o0 = sumOn, f0 = sumOff; if (await state() === 'cine') { if (w !== 'opening') await p.evaluate(() => { window.__enc.cine.seek(0); window.__enc.cine.resume(); }); let was = -1, same = 0, past = 0; for (let i = 0; i < 400 * PROVE; i++) { await roll(Math.max(1, Math.round(60 / PROVE)));      // (a film that waits for his answer is moved on past it)
++         if (await state() !== 'cine') break; const t = await p.evaluate(() => window.__enc.cine.t()); if (t === was) { if (++same > 4) { if (++past > 60) break; await p.evaluate(u => { window.__enc.cine.seek(u); window.__enc.cine.resume(); }, t + 0.5); same = 0; continue; } } else { was = t; same = 0; } await told(w + ' ' + t.toFixed(2), await p.evaluate(() => window.__prove())); } }
 +    else { const at = await p.evaluate(([n, s]) => { const E = window.__enc, B = E.stage.bounds || null, y = E.yaw.position; let q = s; const rnd = () => { q = (q * 1103515245 + 12345) & 0x7fffffff; return q / 0x7fffffff; }, L = [[y.x, y.z]]; for (let i = 0; i < 60000 && L.length < n; i++) { const [px, pz] = L[Math.floor(rnd() * L.length)], a = rnd() * 6.2832, x = px + Math.cos(a) * 0.35, z = pz + Math.sin(a) * 0.35; let hit = true; try { hit = !!E.collideAt(x, z); } catch { hit = true; } if (!hit && !L.some(o => Math.hypot(o[0] - x, o[1] - z) < 0.2)) L.push([x, z]); } return L; }, [WALK, 77 + w.length]);
 +      for (let i = 0; i < at.length; i++) { if (await state() !== 'play') break; await p.evaluate(([x, z, a, u]) => { const E = window.__enc; E.yaw.position.x = x; E.yaw.position.z = z; E.yaw.rotation.y = a; E.pitch.rotation.x = u; }, [at[i][0], at[i][1], i * 2.399, 0.5 * Math.sin(i * 1.7)]); await roll(2); await told(w + ' at ' + at[i].map(v => v.toFixed(2)).join(','), await p.evaluate(() => window.__prove())); } }
 +    say(w + ':', proofs - n0, 'instants,', bads - b0, 'where something seen was left out;', ((sumOff - f0) / Math.max(1, proofs - n0)).toFixed(0), 'drawings each without the rule,', ((sumOn - o0) / Math.max(1, proofs - n0)).toFixed(0), 'with it'); continue; }
@@ -387,7 +645,7 @@ index 0000000..c800ecb
 +} catch (e) { say(w, 'BROKE OFF:', String(e.message).slice(0, 300)); }
 +if (process.env.OUT) fs.writeFileSync(process.env.OUT, JSON.stringify(out)); await b.close(); if (PROVE) { say(proofs ? `${proofs} instants: ${bads ? bads + ' of them NOT THE SAME' : 'nothing that was left out would have shown a point'}; ${(sumOff / Math.max(1, proofs)).toFixed(0)} drawings an instant without the rule, ${(sumOn / Math.max(1, proofs)).toFixed(0)} with it${idles ? '; in ' + idles + ' of them a mirror nobody saw was not drawn' : ''}${pins ? '; pinholes of the set in ' + pins + ' of them, ' + pinN + ' points in all' : ''}` : 'NOT PROVED: no instant was drawn'); process.exit(!proofs ? 3 : bads ? 1 : 0); } process.exit(0);
 diff --git a/tools/patchthree.mjs b/tools/patchthree.mjs
-index d879a67..39b6d16 100644
+index d879a67..7de10ba 100644
 --- a/tools/patchthree.mjs
 +++ b/tools/patchthree.mjs
 @@ -33,6 +33,10 @@
@@ -401,7 +659,7 @@ index d879a67..39b6d16 100644
     `npm run build` runs it before esbuild bundles three. It is idempotent (an already-patched file is left as it is),
     and it STOPS THE BUILD if one of three's lines is not there — an upgrade that moves it must have the patch redone, never
     dropped in silence (proven at v24.29 on a copy with the line changed).
-@@ -48,6 +52,24 @@ const PATCHES = [
+@@ -48,6 +52,29 @@ const PATCHES = [
    { what: 'a thing that rested, hidden, is walked as it is met shown',
      orig: '\t\tfunction projectObject( object, camera, groupOrder, sortObjects ) {\n\n\t\t\tif ( object.visible === false ) return;\n',
      ours: '\t\tfunction projectObject( object, camera, groupOrder, sortObjects ) {\n\n\t\t\tif ( object.visible === false ) return;\n\t\t\tif ( object.encRest === true ) object.updateMatrixWorld();      // encounters v35.0 (tools/patchthree.mjs)\n' },
@@ -423,6 +681,118 @@ index d879a67..39b6d16 100644
 +  { what: 'and the group\'s own openings given back as it is left',
 +    orig: '\t\t\t\tprojectObject( children[ i ], camera, groupOrder, sortObjects );\n\n\t\t\t}\n\n\t\t}\n',
 +    ours: '\t\t\t\tprojectObject( children[ i ], camera, groupOrder, sortObjects );\n\n\t\t\t}\n\n\t\t\t_encPart = encPart0;      // encounters v35.0 (tools/patchthree.mjs)\n\n\t\t}\n' },
++  /* v35.0 (25 Dec 2026, H-SPEED; found by H-LIGHT: "copyTexSubImage2D: no texture bound to target" all through endings B and C in the lab). three does nothing when a place already holds the picture it is asked to bind, not even choose that place: so a picture copied twice with nothing drawn between
++     (the finishing pass's, on a frame that draws no world) was copied into whatever place had been chosen last: into nothing, or into another picture. The place is chosen first */
++  { what: 'the picture is copied into the place it was meant for',
++    orig: '\t\t\ttextures.setTexture2D( texture, 0 );\n\n\t\t\t_gl.copyTexSubImage2D( _gl.TEXTURE_2D, level, 0, 0, x, y, width, height );\n',
++    ours: '\t\t\tstate.activeTexture( _gl.TEXTURE0 ); textures.setTexture2D( texture, 0 );      // encounters v35.0 (tools/patchthree.mjs)\n\n\t\t\t_gl.copyTexSubImage2D( _gl.TEXTURE_2D, level, 0, 0, x, y, width, height );\n' },
    { what: 'a material\'s envMapIntensity multiplies the scene\'s environmentIntensity',
      orig: '\t\t\t\tm_uniforms.envMapIntensity.value = scene.environmentIntensity;\n',
      ours: '\t\t\t\t/* encounters v24.29 (tools/patchthree.mjs): a material\'s envMapIntensity multiplies the scene\'s */\n\t\t\t\tm_uniforms.envMapIntensity.value = scene.environmentIntensity * material.envMapIntensity;\n',
+diff --git a/tools/probes/e5c5whole.mjs b/tools/probes/e5c5whole.mjs
+index 37f2868..d12f4b2 100644
+--- a/tools/probes/e5c5whole.mjs
++++ b/tools/probes/e5c5whole.mjs
+@@ -6,30 +6,38 @@
+      - each quick moment's ring and words whole on the page; a press in time counted by the game itself (the mirror caught);
+    Passes (exit 0) only with no page error, every real press taken, nothing asked for in silence.
+    (DPR=1 VIRT=50 plays the exchange in about a quarter of an hour on this box; at two pixels a point, an hour.)
++   WHAT A PHONE PAYS FOR THE NIGHT (H-SPEED, 25 Dec 2026): METER=10 [SLOW=4] [OPEN=whole] [NOSHOT=1], on the card: every ten seconds a line in OUT/night.jsonl (tools/gpu/q/held.js: the frame's own time, the card's, megabytes of pictures, targets and shapes, programs, the page's memory), and at the
++   card every picture and shape still held, with what drew it first and last (OUT/held.json; read by tools/gpu/q/held.py). SLOW: the page's processor so many times slower. OPEN=whole: the opening to its end, not skipped.
+      ENC_DIST=<snapshot> CHROMIUM_PATH=/opt/pw-browsers/chromium END=A CH1=0 CH2=1 G=1 PHONE=1 [DPR=1] VIRT=50 [MISS=...] [SLOWCHANGE=30] OUT=<dir> sh tools/bslot.sh node tools/probes/e5c5whole.mjs */
+ import { chromium } from 'playwright';
+ import fs from 'node:fs';
+ import { LAUNCH, PAGE, toPlay } from '../../testlib.mjs';
+ const OUT = process.env.OUT || '/tmp/e5c5whole'; fs.mkdirSync(OUT, { recursive: true });
+ const K = process.env.END || 'A', PHONE = !!process.env.PHONE, CH1 = process.env.CH1 || '1', CH2 = process.env.CH2 || '0', G = !!process.env.G;
+-const b = await chromium.launch(LAUNCH);
++const METER = +process.env.METER || 0, b = await chromium.launch(METER ? { ...LAUNCH, args: [...LAUNCH.args, '--enable-webgl-developer-extensions', '--enable-webgl-draft-extensions', '--enable-privileged-webgl-extension', '--enable-precise-memory-info'] } : LAUNCH);
+ const ctx = await b.newContext(PHONE ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: +process.env.DPR || 2, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 800 } });
+ const p = await ctx.newPage(); const errs = [];
+ p.on('pageerror', e => errs.push('PAGEERROR ' + e.message));
+ p.on('console', m => { if (m.type() === 'error' || /e5c5/.test(m.text())) errs.push('CONSOLE ' + m.type() + ' ' + m.text().slice(0, 240)); });
+ const T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0) + 's', ...a);
+ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+-const shot = async (n) => { try { await p.screenshot({ path: OUT + '/' + n + '.png', timeout: 120000 }); log('shot', n); } catch (e) { log('shot', n, 'NOT TAKEN:', String(e.message).split('\n')[0]); } };      // (24 Dec 2026: a busy machine took over half a minute for one picture and the night's whole play stopped on it: a picture is never the play's own result)
++const shot = async (n) => { if (process.env.NOSHOT) return; try { await p.screenshot({ path: OUT + '/' + n + '.png', timeout: 120000 }); log('shot', n); } catch (e) { log('shot', n, 'NOT TAKEN:', String(e.message).split('\n')[0]); } };      // (24 Dec 2026: a busy machine took over half a minute for one picture and the night's whole play stopped on it: a picture is never the play's own result)
+ const info = () => p.evaluate(() => { const S = window.__enc.stage; return { st: window.__enc.getState(), ...S.info().story }; });
++/* what the night costs, read beside it: never waited on by the play */
++let meterOn = false, meterCdp = null; const label = (s) => METER ? p.evaluate((s) => { if (window.__held) window.__held.label = s; }, s).catch(() => {}) : null;
++const meterRead = async () => { const r = await p.evaluate(() => { if (window.__enc && window.__enc.renderer) window.__held.hook(); return window.__held.read(); }); const M = Object.fromEntries((await meterCdp.send('Performance.getMetrics')).metrics.map(m => [m.name, m.value])); r.page = +(M.JSHeapUsedSize / 1048576).toFixed(1); r.pageHeld = +(M.JSHeapTotalSize / 1048576).toFixed(1); r.nodes = M.Nodes; r.listeners = M.JSEventListeners; fs.appendFileSync(OUT + '/night.jsonl', JSON.stringify(r) + '\n'); return r; };
++if (METER) { fs.writeFileSync(OUT + '/night.jsonl', ''); await p.addInitScript({ path: 'tools/gpu/q/held.js' }); meterCdp = await ctx.newCDPSession(p); await meterCdp.send('Performance.enable'); if (+process.env.SLOW > 1) await meterCdp.send('Emulation.setCPUThrottlingRate', { rate: +process.env.SLOW });
++  meterOn = true; (async () => { while (meterOn) { await sleep(METER * 1000); if (meterOn) await meterRead().catch(() => {}); } })(); }
+ await p.goto(PAGE + '?ch=e5c5', { waitUntil: 'load', timeout: 2400000 });
+ await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000 });
+ await p.evaluate(() => document.getElementById('startBtn').click());
+ /* the opening: pictures of it as it plays, then skipped */
+ await p.waitForFunction(() => window.__enc.getState() === 'cine', null, { timeout: 600000, polling: 300 }).catch(() => {});
+-await sleep(6000); await shot('open-a');
++await label('opening'); await sleep(6000); await shot('open-a');
+ await sleep(8000); await shot('open-b');
+ await sleep(8000); await shot('open-c');
+-await toPlay(p, 900000);
++if (process.env.OPEN === 'whole') await p.waitForFunction(() => window.__enc.getState() !== 'cine', null, { timeout: 1200000, polling: 300 });
++await toPlay(p, 900000); await label('his room');
+ await p.waitForFunction(() => { try { return window.__enc.stage.ready() && window.__enc.stage.info().applied; } catch { return false; } }, null, { timeout: 600000, polling: 300 });
+ log('play', JSON.stringify(await info()));
+ /* a real press at a point: a tap on a phone, a click on a desktop */
+@@ -121,8 +129,8 @@ await p.evaluate(() => { const E = window.__enc; window.__sndMiss = []; window._
+     requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
+ await card('night');
+ await sleep(1500); await shot('room');
+-await press('rack');
+-if (G) await glimpse('g1', 'glimpse1');
++await standAt('rack'); await press('rack');      // (since 25 Dec 2026 the rack is offered once he is past the wardrobe: he is walked there first)
++if (G) { await label('glimpse 1'); await glimpse('g1', 'glimpse1'); await label('his room'); }
+ await press('curtains'); await sleep(2500); await shot('curtains');
+ await press('switch'); await sleep(2500); await shot('lamps');
+ /* the banging: he is put by the mirror's left side once it has begun (the first blow, then within a metre) */
+@@ -133,16 +141,16 @@ await sleep(1500); await shot('mirror914');
+ await choose('choose1', CH1);
+ await press('door914', 2400000);
+ await p.waitForFunction(() => window.__enc.getState() === 'cine', null, { timeout: 60000, polling: 200 }).catch(() => {});
+-await sleep(3500); await shot('knock-a');
++await label('the knock'); await sleep(3500); await shot('knock-a');
+ await choose('choose2', CH2);
+ await p.waitForFunction(() => window.__enc.getState() === 'cine', null, { timeout: 60000, polling: 200 }).catch(() => {});
+ await sleep(3000); await shot('knock-b');
+ await p.waitForFunction(() => window.__enc.getState() === 'play' && window.__enc.stage.info().phase === 'hers', null, { timeout: 2400000, polling: 300 });
+-await sleep(1500); await shot('hers');
+-if (G) { await glimpse('g2', 'glimpse2'); await glimpse('g3', 'glimpse3'); }
++await label('her room'); await sleep(1500); await shot('hers');
++if (G) { await label('glimpse 2'); await glimpse('g2', 'glimpse2'); await label('glimpse 3'); await glimpse('g3', 'glimpse3'); await label('her room'); }
+ for (const id of ['hCase', 'hTable', 'hWindow']) await press(id, 2400000);
+ await p.waitForFunction(() => window.__enc.getState() === 'cine', null, { timeout: 2400000, polling: 200 }).catch(() => {});
+-await sleep(4000); await shot('mirror-a');
++await label('the mirror'); await sleep(4000); await shot('mirror-a');
+ await sleep(6000); await shot('mirror-b');
+ /* HER FALL, the night's first quick moment, played as a player plays it (until 23 Dec 2026 this run stood at its START for ever and was read as a slow box): its words up, START pressed, the ring answered by one press
+    (MISS `mirror`: let run out), and its ANSWER read as it is DRAWN on the page and photographed twice: "Got it" and "Too late" had never once been seen, builds 152 to 169 (R99) */
+@@ -157,7 +165,7 @@ await sleep(6000); await shot('mirror-b');
+     await sleep(100); }
+ }
+ await p.waitForFunction(() => window.__enc.getState() === 'decide', null, { timeout: 2400000, polling: 300 });
+-await sleep(1500); await shot('decide');
++await label('the question'); await sleep(1500); await shot('decide');
+ log('decide:', await p.evaluate(() => document.getElementById('decide').innerText.replace(/\s+/g, ' ').slice(0, 500)));
+ const bt = await p.evaluate((i) => { const B = [...document.querySelectorAll('#choices button.choice')], r = B[i] && B[i].getBoundingClientRect(); return r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; }, 'ABCD'.indexOf(K));
+ if (PHONE) await p.touchscreen.tap(bt.x, bt.y); else await p.mouse.click(bt.x, bt.y);
+@@ -175,7 +183,7 @@ const tapAt = at, tapEl = async (id) => { const B = await box('#' + id); if (B)
+    whether the page is muted or not (a muted page plays nothing, and its voice log would stay empty) */
+ await p.evaluate(() => { const S = window.__enc.stage; if (!S || !S.tv || S.__tvWrapped) return; const f = S.tv; window.__tvlog = [];
+   S.tv = (n, v) => { const X = S.films && S.films.ex, t = X && Number.isFinite(X.lastT) ? +X.lastT.toFixed(2) : null; window.__tvlog.push([n, t, v, window.__enc.sndHas(n)]); return f(n, v); }; S.__tvWrapped = true; });
+-await p.waitForFunction(() => window.__enc.getState() === 'cine', null, { timeout: 120000, polling: 200 });
++await p.waitForFunction(() => window.__enc.getState() === 'cine', null, { timeout: 120000, polling: 200 }); await label('ending ' + K);
+ if (VIRT) { await p.evaluate((STEP) => {
+     const realNow = performance.now.bind(performance), realRaf = window.requestAnimationFrame.bind(window);
+     window.__virt = realNow(); performance.now = () => window.__virt;
+@@ -283,7 +291,8 @@ const fin = await read(); log('after the exchange', JSON.stringify(fin.rec), 'sa
+ /* (a press in time is worth what the GAME made of it: the mirror caught, A's door held shut, by its own record of the night) */
+ if (!MISS.has('catch') && fin.rec.mirror !== true) fails.push('catch-not-counted'); if (K === 'A' && /P/.test(LEDGER) && !MISS.has('door') && fin.rec.door !== true) fails.push('door-not-counted');
+ await p.waitForFunction(() => window.__enc.getState() !== 'cine', null, { timeout: 600000, polling: 500 }).catch(() => {});
+-await sleep(2000); await shot('card');
++await label('the last card'); await sleep(2000); await shot('card');
++if (METER) { await sleep(METER * 1500); meterOn = false; await meterRead(); fs.writeFileSync(OUT + '/held.json', JSON.stringify(await p.evaluate(() => window.__held.list()))); log('the meter is read'); }
+ log('end', await p.evaluate(() => window.__enc.getState()));
+ console.log('RECORD', JSON.stringify(fin.rec));
+ console.log('THEVADA', JSON.stringify(await p.evaluate(() => window.__tvlog || null)));

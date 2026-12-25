@@ -1,0 +1,28 @@
+diff --git a/masters/up/ch3/parts/people.js b/masters/up/ch3/parts/people.js
+index 77fc91bc..435eae12 100644
+--- a/masters/up/ch3/parts/people.js
++++ b/masters/up/ch3/parts/people.js
+@@ -430,6 +430,9 @@
+        the paragraph above has always said. */
+     auntie.rotation.y = Math.PI / 2 - 0.25;
+     world.add(auntie);
++    /* v35.0 (R238 to R242): THE AUNTIE STANDS AND TURNS AS PEOPLE DO, laid over the takes and the ways of the chapter for the one picture and taken off again (src/people/index.mjs), in the films alone; every arm its own take's. She was swung round on the spot in one picture as the last ending begins, and went from foot to foot as she spoke */
++    if (ctx.lib) { const her3 = { group: auntie, get mixer() { return auntMixer; }, get ready() { return !!auntMixer; } };
++      ctx.lib.people(THREE, { who: { auntie: { P: () => her3, not: ['play'], rock: true, seed: 47, leg: 0.6, slow: 1.2 } } }); }
+     const bun = new THREE.Mesh(new THREE.SphereGeometry(0.062, 8, 6), matHair);
+     bun.position.set(0, 1.60, -0.10);
+     bun.visible = false;                         // (v21.16: a part of the stand-in, never drawn — see figure())
+diff --git a/src/chapters/ch3.js b/src/chapters/ch3.js
+index f25646dd..67e653bb 100644
+--- a/src/chapters/ch3.js
++++ b/src/chapters/ch3.js
+@@ -1437,6 +1437,9 @@
+        the paragraph above has always said. */
+     auntie.rotation.y = Math.PI / 2 - 0.25;
+     world.add(auntie);
++    /* v35.0 (R238 to R242): THE AUNTIE STANDS AND TURNS AS PEOPLE DO, laid over the takes and the ways of the chapter for the one picture and taken off again (src/people/index.mjs), in the films alone; every arm its own take's. She was swung round on the spot in one picture as the last ending begins, and went from foot to foot as she spoke */
++    if (ctx.lib) { const her3 = { group: auntie, get mixer() { return auntMixer; }, get ready() { return !!auntMixer; } };
++      ctx.lib.people(THREE, { who: { auntie: { P: () => her3, not: ['play'], rock: true, seed: 47, leg: 0.6, slow: 1.2 } } }); }
+     const bun = new THREE.Mesh(new THREE.SphereGeometry(0.062, 8, 6), matHair);
+     bun.position.set(0, 1.60, -0.10);
+     bun.visible = false;                         // (v21.16: a part of the stand-in, never drawn — see figure())

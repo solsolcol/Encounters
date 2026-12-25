@@ -1,5 +1,5 @@
 diff --git a/build.py b/build.py
-index 2993457..7943af0 100644
+index 8f5659c..65588c1 100644
 --- a/build.py
 +++ b/build.py
 @@ -1216,10 +1216,8 @@ ASSETS = {
@@ -54,19 +54,10 @@ index aec9c1e..3b06200 100644
      ],
      /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
 diff --git a/masters/v33.0/parts/b_world.js b/masters/v33.0/parts/b_world.js
-index dcd683b..d0ce3af 100644
+index 8817a15..f84c79b 100644
 --- a/masters/v33.0/parts/b_world.js
 +++ b/masters/v33.0/parts/b_world.js
-@@ -2472,7 +2472,7 @@
-       const down = (x, y, z, r, wall) => {
-         lathe(mSodiumWarm, [[0.0, -0.002], [r - 0.01, -0.002], [r, 0.0]], x, y - 0.004, z, 20);
-         lathe(mBrass, [[r, -0.001], [r + 0.025, -0.001], [r + 0.025, 0.002], [r, 0.002]], x, y - 0.004, z, 20);
--        glow(x, y - 0.112, z, 0.21, 0xfff0d8, 0.42, 'lobby', gLin);      // (24 Dec 2026, H-OWED: half a metre wide and 6 cm under the ceiling, the card that faces the lens went up through it and was cut along a straight line: half-moons hanging from the lobby's lamps in every wide picture. Whole under it now; the bloom round a lamp is the finishing pass's own)
-+        haloOn(glow(x, y - 0.006, z, 0.30, 0xfff0d8, 0.42, 'lobby', gLin));      // (25 Dec 2026: round the lamp itself, read a hand nearer than it stands: under it, it hung in the air) (24 Dec 2026, H-OWED: half a metre wide and 6 cm under the ceiling, the card that faces the lens went up through it and was cut along a straight line: half-moons hanging from the lobby's lamps in every wide picture. Whole under it now; the bloom round a lamp is the finishing pass's own)
-         if (wall) { const [wx, wz, ry] = wall; pool(wx, 2.35, wz, 1.0, 2.0, 0xffdcb0, 0.12, { parent: gLin, ry, rx: 0, look: 'lobby' }); } };
-       for (const xx of [-4.2, -2.4, 2.4, 4.2]) down(LOB.x + xx, yb, LB.z0 + BW / 2, 0.06, [LOB.x + xx, LB.z0 + 0.008, 0]);
-       for (const zz of [71.8, 74.2, 77.4, 80.2]) down(LB.x0 + BW / 2, yb, LOB.z - 80 + zz, 0.06, [LB.x0 + 0.008, LOB.z - 80 + zz, Math.PI / 2]);
-@@ -2536,9 +2536,9 @@
+@@ -2550,9 +2550,9 @@
         room's length); the buffet along the back wall */
      const BKT = [LOB.x - 9.1, BR.z1 - 1.06];
      const BREAKFAST = [BKT, [LOB.x - 10.75, LOB.z - 4.7], [LOB.x - 7.45, LOB.z - 4.7], [LOB.x - 10.75, LOB.z - 1.4], [LOB.x - 7.45, LOB.z - 1.4]];
@@ -78,7 +69,7 @@ index dcd683b..d0ce3af 100644
        lathe(mSteelDark, [[0.04, 0], [0.04, 0.72], [0.0, 0.72]], tx, 0, tz, 12);
        lathe(mSteelDark, [[0.0, 0], [0.24, 0], [0.24, 0.015], [0.0, 0.015]], tx, 0, tz, 20);
        solidXZ(tx - 0.42, tz - 0.42, tx + 0.42, tz + 0.42, 0.8); }
-@@ -2563,11 +2563,8 @@
+@@ -2577,11 +2577,8 @@
         sized to the model as it lands (e5c1's holdPhone measures the same way), its top away from him */
      const bkScr = { m: null, k: 0 };
      function bkScreen(k) { bkScr.k = k; if (bkScr.m) { bkScr.m.visible = k > 0.005; bkScr.m.material.color.setScalar(Math.min(1, Math.max(0, k))); } }
@@ -92,7 +83,7 @@ index dcd683b..d0ce3af 100644
        place('bkPhone', 'w55handset', tx - 0.07, top, tz + 0.08, 0.12, { parent: gLin, done: (m, g) => {
          g.updateWorldMatrix(true, true);
          const inv = new THREE.Matrix4().copy(g.matrixWorld).invert(), bb = new THREE.Box3(), mm = new THREE.Matrix4();
-@@ -3270,7 +3267,7 @@
+@@ -3284,7 +3281,7 @@
        x.fillStyle = v; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over';
        return c; }
      const clothTex = [false, true].map((sh, i) => tex(done(THREE, wCloth(55350 + i, sh), false)));
@@ -101,7 +92,7 @@ index dcd683b..d0ce3af 100644
      const mKerbRed = M({ map: wPic(wKerbRed(), 2.0, 0.3), roughness: 0.8, emissive: 0x080808 });
      const mShopIn = B({ color: 0xd6d6d6 }), mShopInB = B({ color: 0x7e7e7e }), mSignLit = B({ color: 0xa8a8a8 }), mSignDim = M({ roughness: 0.75, emissive: 0x070707 });
      const mCross = B({ color: 0xffffff, alphaTest: 0.5, side: THREE.DoubleSide }), mCrossBox = B({ color: 0x23b35f });
-@@ -3343,10 +3340,7 @@
+@@ -3357,10 +3354,7 @@
          pool(cx, base + 0.006, Z(1.6), w, 3.0, k === 'pharm' ? 0xd8ffe8 : k === 'lobby' ? 0xffd8a0 : 0xe6eef8, k === 'lobby' ? 0.28 : 0.17, { parent: gL, look: 'street' });
          wetSrc(cx, base + 1.7, Z(0.3), Math.min(2.2, w * 0.55), k === 'pharm' ? 0xd8ffe8 : k === 'lobby' ? 0xffd8a0 : 0xe6eef8, k === 'lobby' ? 0.3 : 0.17);
          if (k === 'pharm') {                                          // its lit cross, out from the fascia's corner, both faces
@@ -113,7 +104,7 @@ index dcd683b..d0ce3af 100644
            glow(px, py, Z(0.5), 1.8, 0x40ff90, 0.5, 'street', gL); pool(px, base + 0.006, Z(1.2), 3.0, 3.0, 0x60ff98, 0.16, { parent: gL, look: 'street' });
            wetSrc(px, py, Z(0.5), 0.7, 0x40ff90, 0.5); }
        }
-@@ -3418,7 +3412,8 @@
+@@ -3432,7 +3426,8 @@
      const STREETGLOW = [], SIGNLIGHT = [[0.69, 0.42, 0.05], [0.55, 0.16, 0.14], [0.54, 0.75, 0.60], [0.60, 0.12, 0.62], [0.14, 0.26, 0.75], [0.62, 0.36, 0.12], [0.42, 0.12, 0.42], [0.10, 0.50, 0.62], [0.50, 0.56, 0.75], [0.16, 0.60, 0.32], [0.70, 0.10, 0.03], [0.65, 0.28, 0.08], [0.70, 0.55, 0.52], [0.30, 0.26, 0.75], [0.85, 0.30, 0.05], [0.65, 0.22, 0.42]];
      const mNeon = B({ color: 0xffffff }); mNeon.visible = false;
      if (have('w55neon')) loadImageTexture('w55neon', 'image/webp').then(t => { if (!t || !alive) return; madeTex.push(t); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; mNeon.map = t; mNeon.visible = true; mNeon.needsUpdate = true; }).catch(() => {}); else waiting.add('w55neon');
@@ -123,7 +114,7 @@ index dcd683b..d0ce3af 100644
        const zl = Math.min(za, zb), zr = Math.max(za, zb), r = cell;
        quadPart(mNeon, [x + t, y0, zr], [x + t, y0, zl], [x + t, y1, zl], [x + t, y1, zr], r); quadPart(mNeon, [x - t, y0, zl], [x - t, y0, zr], [x - t, y1, zr], [x - t, y1, zl], r);
        boxW(mSteelDark, x, (y0 + y1) / 2, (za + zb) / 2, t * 1.9, h + 0.05, w + 0.05, 63); for (const yb of [y0 + 0.35, y1 - 0.35]) bar(mSteelDark, [x, yb, zf], [x, yb, za], 0.022, 5);
-@@ -3490,9 +3485,9 @@
+@@ -3504,9 +3499,9 @@
        forecourtWalls([[1, rowE[0][2]], [-1, rowW[rowW.length - 1][2]]]);
        for (const [sx, o] of [[1, rowE[0][2]], [-1, rowW[rowW.length - 1][2]]]) {
          const X = LOB.x + sx * STX.hw + sx * 0.01, hh = SHOPH.gf + (o.storeys - 1) * SHOPH.st + (o.par || 0.95) + 0.08, y0 = GY_DRIVE, y1 = GY_DRIVE + hh;
@@ -135,7 +126,7 @@ index dcd683b..d0ce3af 100644
          for (let s = 1; s < o.storeys; s++) { const wy = GY_DRIVE + SHOPH.gf + (s - 1) * SHOPH.st + 1.2, wz = ST.porch + 3.2 + (s % 2) * 1.2;
            const zA = wz - 0.45, zB = wz + 0.45, mt = s % 3 === 1 ? mWinLit : mWinDark, cl = WINCELL(s % 3 === 1 ? 6 : 4);
            if (sx > 0) { quadPart(mt, [Xo, wy, zA], [Xo, wy, zB], [Xo, wy + 0.7, zB], [Xo, wy + 0.7, zA], cl); quadPart(mGrille, [Xo - sx * 0.05, wy - 0.03, zA - 0.03], [Xo - sx * 0.05, wy - 0.03, zB + 0.03], [Xo - sx * 0.05, wy + 0.73, zB + 0.03], [Xo - sx * 0.05, wy + 0.73, zA - 0.03], GRILLE(4)); }
-@@ -3577,7 +3572,7 @@
+@@ -3605,7 +3600,7 @@
        for (const [px, pz] of [[-3, 6], [3, 6], [-3, 10], [3, 10], [0, 8]]) { lathe(mSodiumWarm, [[0.0, -0.002], [0.11, -0.002], [0.12, 0.0]], LOB.x + px, 3.990, LOB.z + pz, 20);
          lathe(mSteelDark, [[0.12, -0.001], [0.15, -0.001], [0.15, 0.002], [0.12, 0.002]], LOB.x + px, 3.990, LOB.z + pz, 20);
          pool(LOB.x + px, 3.991, LOB.z + pz, 2.4, 2.4, 0xffe0b0, 0.18, { parent: gL, rx: Math.PI / 2, look: 'street' });
@@ -144,7 +135,7 @@ index dcd683b..d0ce3af 100644
        /* (its soffit a painted white under the slab, and the transom over the lobby's glass to the porch's roof: through the gap
           between them the night sky had shown, a band of navy over the doors) */
        vquadZ(mStonePale, ST.porch + 0.004, LOB.x - STX.hw, LOB.x + STX.hw, 3.6, 4.4, 1);
-@@ -3596,11 +3591,7 @@
+@@ -3628,11 +3623,7 @@
        rbox(mDeskTop, LOB.x + 2.7, GY_DRIVE + 1.12, ST.porch + 1.17, 0.62, 0.04, 0.5, 0.01);
        solidBox(0.6, 1.2, 0.5, LOB.x + 2.7, 0.6, ST.porch + 1.2);
        { const bx = LOB.x - 2.9, bz = ST.porch + 1.3, by = GY_DRIVE;
@@ -157,7 +148,7 @@ index dcd683b..d0ce3af 100644
          solidBox(1.1, 1.2, 0.7, bx, 0.6, bz); }
        if (have(WK.plant)) for (const [px, ry, i] of [[-1.75, 1.1, 0], [1.75, 3.9, 1]]) place('porchPalm' + i, WK.plant, LOB.x + px, GY_DRIVE, ST.porch + 0.75, ry, { parent: gL, h: 1.6, solid: [0.5, 0.5, 1.2] }); }
      /* (build 21) two noodle carts closed up on the pavement past the motorbikes, their serving sides to the pavement */
-@@ -3637,7 +3628,7 @@
+@@ -3669,7 +3660,7 @@
        stall('grillNear', 'w55grill', 2.55, -83.5, zNear - 1.3, 0.04, 0.25); stall('fruitNear0', 'w55fruit', 2.45, -31.0, zNear - 1.3, -0.05, 0.25); stall('fruitNear1', 'w55fruit', 2.45, 43.7, zNear - 1.3, 0.05, 0.25);
        if (have('w55mstand')) { place('motoStand', 'w55mstand', LOB.x + 31.0, GY_DRIVE, SHOPH.near + 0.78, 0, { parent: gLs, h: 2.6 }); solidBox(3.4, 2.4, 1.4, LOB.x + 31.0, GY_DRIVE + 1.2, SHOPH.near + 0.78); }
        if (have('e4moto')) [[28.6, -0.42], [29.5, -0.35], [33.4, -0.46]].forEach(([px, a], i) => place('standMoto' + i, 'e4moto', LOB.x + px, GY_DRIVE, zNear - 1.05, a, { parent: gL, h: 1.17 }));
@@ -166,7 +157,7 @@ index dcd683b..d0ce3af 100644
        if (have('w55trash')) [[51.9, zNear - 1.2, 0.4], [76.8, zNear - 1.2, 2.3], [48.2, zFar + 1.15, 1.1], [-173.2, zFar + 1.2, 3.7], [101.8, zFar + 1.15, 5.2]].forEach(([px, z, a], i) => place('kerbTrash' + i, 'w55trash', LOB.x + px, GY_DRIVE, z, a, { parent: gLs, h: 1.0 })); }
      /* (build 21) the taxi under the porch, its nose to +x as it pulls in (the films show it: WORLD.taxi; hidden in play) */
      const taxiG = new THREE.Group(); taxiG.name = 'the taxi at the porch (the films\' own)'; taxiG.visible = false; gL.add(taxiG);
-@@ -3866,7 +3857,7 @@
+@@ -3916,7 +3907,7 @@
         The silver sedan overtakes the cab as he talks and is the car crossing the porch's shot as it opens; the dark red one
         and the white one pass the cab the other way; the black SUV comes up the far side as the taxi turns in and crosses
         in front of the lens, over the stopped taxi, as the shot cuts to the desk (build 129's first cut had it cross at the
@@ -175,7 +166,7 @@ index dcd683b..d0ce3af 100644
      const LANE55 = { A: ST.road[0] + 2.3, B: ST.road[0] + 6.0, C: STX.medZ[1] + 2.2, D: STX.medZ[1] + 6.2 };
      const TRAF55 = [
        /* (R96, 22 Dec 2026: "we're still stuck in traffic", said in a cab with the road to itself) THE JAM: cars that go with the cab, each `far` metres from it while
-@@ -3897,7 +3888,7 @@
+@@ -3947,7 +3938,7 @@
      { const mH = new THREE.PointsMaterial({ map: glowTex, color: 0xfff4e4, size: 1.5, sizeAttenuation: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
        const mT = new THREE.PointsMaterial({ map: glowTex, color: 0xff3424, size: 0.85, sizeAttenuation: true, transparent: true, opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending });
        const mB = new THREE.MeshBasicMaterial({ map: poolTex, color: 0xdfe8f4, transparent: true, opacity: 0.2, depthWrite: false, blending: THREE.AdditiveBlending });
@@ -184,7 +175,7 @@ index dcd683b..d0ce3af 100644
        for (const R of TRAF55) {
          const g = new THREE.Group(); g.name = "the street's traffic: " + R.key; g.visible = false; gL.add(g); R.g = g;
          R.mh = mH.clone(); R.mt = mT.clone(); mats.push(R.mh, R.mt);
-@@ -3907,17 +3898,17 @@
+@@ -3957,17 +3948,17 @@
          pts(-R.half + 0.06, R.lamp, R.mh, R.lw != null ? R.lw : 0.62); pts(R.half - 0.05, R.lamp + 0.1, R.mt, R.tw != null ? R.tw : 0.62);
          const beam = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 7.5), mB); owned.push(beam.geometry);
          beam.rotation.x = -Math.PI / 2; beam.position.set(0, 0.03, -R.half - 3.6); beam.renderOrder = 2; g.add(beam);
@@ -206,7 +197,7 @@ index dcd683b..d0ce3af 100644
        if (taxiG.visible && TAXILAMP.f) { const k = face(TAXILAMP.f[0], TAXILAMP.f[1], TAXILAMP.at[0], TAXILAMP.at[1]);
          mTaxiHead.opacity = 0.06 + 0.94 * Math.pow(Math.max(0, k), 0.7); mTaxiTail.opacity = (0.7 + 0.3 * (TAXILAMP.b || 0)) * (0.2 + 0.8 * Math.pow(Math.max(0, -k), 0.5)); }
      }
-@@ -3929,13 +3920,14 @@
+@@ -3979,13 +3970,14 @@
          const x = !Number.isFinite(t) ? null : R.by ? (J ? J.x + (t - R.by[0]) * R.by[1] : null) : R.jam ? (J ? J.x + R.jam[1] + (R.jam[0] - R.jam[1]) * J.k + 0.45 * J.k * Math.sin(t * 0.37 + n * 2.1) : null) : loop ? LOB.x + (((({ red: 68, suv: 20, bus: 112, rider2: 44, white: 10, delivery: 52, tuk: 95 })[R.name] || 0) + R.dir * (R.lane === 'C' ? 9.5 : 11.5) * t) % loop + loop * 1.5) % loop - loop / 2 : LOB.x + R.x0 + R.dir * R.v * t;
          if (x == null || Math.abs(x - LOB.x) > 195) { R.g.visible = false; continue; }
          if (R.jam) R.mt.size = 0.85 * (1 + 0.5 * J.brake);                    // (their brake lamps, as the road fills)
@@ -222,7 +213,7 @@ index dcd683b..d0ce3af 100644
      }
      /* (R65 of the finale; the AAA pass's A4: "a street is never left empty", R49 of episode 5 chapter 2) THE STREET'S PEOPLE
         near midnight, a function of the film's clock like its traffic (streetPeople, from c_yfilm.js picOpen): six of episode 4
-@@ -3976,7 +3968,7 @@
+@@ -4026,7 +4018,7 @@
      function streetPeople(t) {
        PPL55.t = Number.isFinite(t) ? t : null; PPL55.n = (PPL55.n || 0) + 1;
        for (const X of PPL55.list) {
@@ -231,9 +222,9 @@ index dcd683b..d0ce3af 100644
          const T = PPL55.t + (X.phase || 0);
          if (X.path) { const P = X.L / X.speed + (X.gap || 0), u = ((T % P) + P) % P, d = u * X.speed;
            if (d > X.L) { X.on = false; X.g.visible = false; continue; }
-@@ -4393,7 +4385,7 @@
-       if (mornNew || !on) for (const q of MORNOWN) { q.m.color.copy(q.c); if (mornNew) q.m.color.multiplyScalar(M[q.k]); }
-       mGlass.opacity = mornNew ? M.pane : MORNOWN.pane; MGLASS.mesh.visible = mornNew; if (mornNew) { const u = MGLASS.u, g = M.glass; u.uS.value.set(g.k, g.soft, GY_DRIVE, 0); u.uSun.value.set(...g.sun); u.uShd.value.set(...g.shade); u.uSof.value.set(...g.soff); u.uLn.value.set(...M.line); WALL55.sun.set(...M.sun, 1); WALL55.shd.set(...M.shade, 0); WALL55.line.set(...M.line); } else WALL55.sun.set(0, 0, 0, 0);
+@@ -4445,7 +4437,7 @@
+       if (mornNew || !on) for (const q of MORNOWN) { q.m.color.copy(q.c); if (mornNew) { const w = M[q.k]; if (Array.isArray(w)) { q.m.color.r *= w[0]; q.m.color.g *= w[1]; q.m.color.b *= w[2]; } else q.m.color.multiplyScalar(w); } }
+       mGlass.opacity = mornNew ? M.pane : MORNOWN.pane; MGLASS.mesh.visible = mornNew; mFrost.emissiveIntensity = mornNew ? 0.6 : 0.05; FGLASS.u.uK.value.set(mornNew ? 0.16 : 0.10, mornNew ? 0.8 : 0.30); if (mornNew) { const u = MGLASS.u, g = M.glass; u.uS.value.set(g.k, g.soft, GY_DRIVE, g.tilt); u.uK.value.set(g.up, g.fade, g.joint, g.vein); u.uK2.value.set(g.line, g.worn, g.foot, 0); u.uSun.value.set(...g.sun); u.uShd.value.set(...g.shade); u.uSof.value.set(...g.soff); u.uLn.value.set(...M.line); WALL55.sun.set(...M.sun, 1); WALL55.shd.set(...M.shade, 0); WALL55.line.set(...M.line); } else WALL55.sun.set(0, 0, 0, 0);
        for (const n in things) if (/^(lobby|porch)Palm/.test(n)) things[n].traverse(o => { if (o.isMesh && o.material && o.material.color) o.material.color.setRGB(on ? 0.80 : 1, on ? 0.66 : 1, on ? 0.74 : 1); });      // (the hotel's palms by day: half as light again as at night, with the street's own paint, they were a flat bright green nothing else in ending C's morning has; toward the olive of the street behind them)
 -      ROOM55.k.value = on ? M.room : upW ? ROOM55.up : 1; WALL55.k.set(1.0, on ? 0 : 1.0, on ? M.high : 0.5, on ? 0.06 : 1.0); CITYK.k.w = on ? 0.06 : 1; CITYK.g.y = on ? M.far : 1;
 +      nearDay(on); ROOM55.k.value = on ? M.room : upW ? ROOM55.up : 1; WALL55.k.set(1.0, on ? 0 : 1.0, on ? M.high : 0.5, on ? 0.06 : 1.0); CITYK.k.w = on ? 0.06 : 1; CITYK.g.y = on ? M.far : 1;
@@ -553,7 +544,7 @@ index 4c018b4..afd5b38 100644
    "group": "the breakfast table's own copies, their sheets at the size they are seen at (23 Dec 2026, R157; tools/texfit.mjs)",
    "key": "w55handset",
 diff --git a/src/chapters/e5/e5c5.js b/src/chapters/e5/e5c5.js
-index 3e33440..5120e71 100644
+index 808fa9f..117394a 100644
 --- a/src/chapters/e5/e5c5.js
 +++ b/src/chapters/e5/e5c5.js
 @@ -446,12 +446,12 @@
@@ -575,25 +566,7 @@ index 3e33440..5120e71 100644
        /* <<< this chapter's own keys <<< */
      ],
      /* FRESH (chaptertest): what this chapter takes from episodes 1 to 3, declared (Chad, v17.4): nothing */
-@@ -617,7 +617,7 @@
-        shapes of its feelings, bones, weights, whose bone is whose), the box round it (the search measured it first, and it is left as it was), and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the
-        print again (a few thousandths of a second a body) and believes the row only where it is the same: a file made again without this table made again is searched as it always was, never wrong, only slower.
-        MADE AGAIN whenever a body's file is, by the assembling itself (tools/assemble.py and masters/v33.0/assemble.py run tools/twins.mjs, which runs this chapter's own search over the file): from build 199 to 207 three bodies had been made again and one was new, and every phone searched them, a second and more of its loading, without a word. chaptertest.mjs holds the line below to the files that ship
--       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4devaf 20f56cd156ac, e4devam 70a389489740, e4devbf 4a4a8a821364, e4devbm af831755058a, e4devcf 685a049d5878, e4devcm 486978c1a48b, e4devdf 60bbf17ec446, e4devdm 22208965902a, e4devef f2c951b29437, e4devem 53911484dc3b, e4devff 128959b0087a, e4devfm 495ccdf296aa, e4devgf 1ff143663cd0, e4devgm 41f0bfb66e39, p55cheryl c00c3a9e932b, p55cherylh 9d5dce75419a, p55clerk c54a7d236bc8, p55drv 6593cf0f4a0c, p55zav 0a61c999c59f, p55zavh 1c2ca550fa49, w55worn a37052b31a41 */
-+       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4devaf 20f56cd156ac, e4devam 70a389489740, e4devbf 4a4a8a821364, e4devbm af831755058a, e4devcf 685a049d5878, e4devcm 486978c1a48b, e4devdf 60bbf17ec446, e4devdm 22208965902a, e4devef f2c951b29437, e4devem 53911484dc3b, e4devff 128959b0087a, e4devfm 495ccdf296aa, e4devgf 1ff143663cd0, e4devgm 41f0bfb66e39, p55cheryl ab7d5a9616e7, p55cherylh 9d5dce75419a, p55clerk c54a7d236bc8, p55drv 6593cf0f4a0c, p55zav e663916558d2, p55zavh 1c2ca550fa49, w55worn a37052b31a41 */
-     const TWINS55 = {
-       e4devaf: { 0: [230894958, [-0.5126499221778008, -1, -0.19812616351817378, 0.5126499221778008, 1, 0.19812616351817378]] },
-       e4devam: { 0: [3419466860, [-0.5122837000640889, -1, -0.19885860774559772, 0.5122837000640889, 1, 0.19885860774559772]] },
-@@ -5762,7 +5762,7 @@
-       const down = (x, y, z, r, wall) => {
-         lathe(mSodiumWarm, [[0.0, -0.002], [r - 0.01, -0.002], [r, 0.0]], x, y - 0.004, z, 20);
-         lathe(mBrass, [[r, -0.001], [r + 0.025, -0.001], [r + 0.025, 0.002], [r, 0.002]], x, y - 0.004, z, 20);
--        glow(x, y - 0.112, z, 0.21, 0xfff0d8, 0.42, 'lobby', gLin);      // (24 Dec 2026, H-OWED: half a metre wide and 6 cm under the ceiling, the card that faces the lens went up through it and was cut along a straight line: half-moons hanging from the lobby's lamps in every wide picture. Whole under it now; the bloom round a lamp is the finishing pass's own)
-+        haloOn(glow(x, y - 0.006, z, 0.30, 0xfff0d8, 0.42, 'lobby', gLin));      // (25 Dec 2026: round the lamp itself, read a hand nearer than it stands: under it, it hung in the air) (24 Dec 2026, H-OWED: half a metre wide and 6 cm under the ceiling, the card that faces the lens went up through it and was cut along a straight line: half-moons hanging from the lobby's lamps in every wide picture. Whole under it now; the bloom round a lamp is the finishing pass's own)
-         if (wall) { const [wx, wz, ry] = wall; pool(wx, 2.35, wz, 1.0, 2.0, 0xffdcb0, 0.12, { parent: gLin, ry, rx: 0, look: 'lobby' }); } };
-       for (const xx of [-4.2, -2.4, 2.4, 4.2]) down(LOB.x + xx, yb, LB.z0 + BW / 2, 0.06, [LOB.x + xx, LB.z0 + 0.008, 0]);
-       for (const zz of [71.8, 74.2, 77.4, 80.2]) down(LB.x0 + BW / 2, yb, LOB.z - 80 + zz, 0.06, [LB.x0 + 0.008, LOB.z - 80 + zz, Math.PI / 2]);
-@@ -5826,9 +5826,9 @@
+@@ -5840,9 +5840,9 @@
         room's length); the buffet along the back wall */
      const BKT = [LOB.x - 9.1, BR.z1 - 1.06];
      const BREAKFAST = [BKT, [LOB.x - 10.75, LOB.z - 4.7], [LOB.x - 7.45, LOB.z - 4.7], [LOB.x - 10.75, LOB.z - 1.4], [LOB.x - 7.45, LOB.z - 1.4]];
@@ -605,7 +578,7 @@ index 3e33440..5120e71 100644
        lathe(mSteelDark, [[0.04, 0], [0.04, 0.72], [0.0, 0.72]], tx, 0, tz, 12);
        lathe(mSteelDark, [[0.0, 0], [0.24, 0], [0.24, 0.015], [0.0, 0.015]], tx, 0, tz, 20);
        solidXZ(tx - 0.42, tz - 0.42, tx + 0.42, tz + 0.42, 0.8); }
-@@ -5853,11 +5853,8 @@
+@@ -5867,11 +5867,8 @@
         sized to the model as it lands (e5c1's holdPhone measures the same way), its top away from him */
      const bkScr = { m: null, k: 0 };
      function bkScreen(k) { bkScr.k = k; if (bkScr.m) { bkScr.m.visible = k > 0.005; bkScr.m.material.color.setScalar(Math.min(1, Math.max(0, k))); } }
@@ -619,7 +592,7 @@ index 3e33440..5120e71 100644
        place('bkPhone', 'w55handset', tx - 0.07, top, tz + 0.08, 0.12, { parent: gLin, done: (m, g) => {
          g.updateWorldMatrix(true, true);
          const inv = new THREE.Matrix4().copy(g.matrixWorld).invert(), bb = new THREE.Box3(), mm = new THREE.Matrix4();
-@@ -6560,7 +6557,7 @@
+@@ -6574,7 +6571,7 @@
        x.fillStyle = v; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over';
        return c; }
      const clothTex = [false, true].map((sh, i) => tex(done(THREE, wCloth(55350 + i, sh), false)));
@@ -628,7 +601,7 @@ index 3e33440..5120e71 100644
      const mKerbRed = M({ map: wPic(wKerbRed(), 2.0, 0.3), roughness: 0.8, emissive: 0x080808 });
      const mShopIn = B({ color: 0xd6d6d6 }), mShopInB = B({ color: 0x7e7e7e }), mSignLit = B({ color: 0xa8a8a8 }), mSignDim = M({ roughness: 0.75, emissive: 0x070707 });
      const mCross = B({ color: 0xffffff, alphaTest: 0.5, side: THREE.DoubleSide }), mCrossBox = B({ color: 0x23b35f });
-@@ -6633,10 +6630,7 @@
+@@ -6647,10 +6644,7 @@
          pool(cx, base + 0.006, Z(1.6), w, 3.0, k === 'pharm' ? 0xd8ffe8 : k === 'lobby' ? 0xffd8a0 : 0xe6eef8, k === 'lobby' ? 0.28 : 0.17, { parent: gL, look: 'street' });
          wetSrc(cx, base + 1.7, Z(0.3), Math.min(2.2, w * 0.55), k === 'pharm' ? 0xd8ffe8 : k === 'lobby' ? 0xffd8a0 : 0xe6eef8, k === 'lobby' ? 0.3 : 0.17);
          if (k === 'pharm') {                                          // its lit cross, out from the fascia's corner, both faces
@@ -640,7 +613,7 @@ index 3e33440..5120e71 100644
            glow(px, py, Z(0.5), 1.8, 0x40ff90, 0.5, 'street', gL); pool(px, base + 0.006, Z(1.2), 3.0, 3.0, 0x60ff98, 0.16, { parent: gL, look: 'street' });
            wetSrc(px, py, Z(0.5), 0.7, 0x40ff90, 0.5); }
        }
-@@ -6708,7 +6702,8 @@
+@@ -6722,7 +6716,8 @@
      const STREETGLOW = [], SIGNLIGHT = [[0.69, 0.42, 0.05], [0.55, 0.16, 0.14], [0.54, 0.75, 0.60], [0.60, 0.12, 0.62], [0.14, 0.26, 0.75], [0.62, 0.36, 0.12], [0.42, 0.12, 0.42], [0.10, 0.50, 0.62], [0.50, 0.56, 0.75], [0.16, 0.60, 0.32], [0.70, 0.10, 0.03], [0.65, 0.28, 0.08], [0.70, 0.55, 0.52], [0.30, 0.26, 0.75], [0.85, 0.30, 0.05], [0.65, 0.22, 0.42]];
      const mNeon = B({ color: 0xffffff }); mNeon.visible = false;
      if (have('w55neon')) loadImageTexture('w55neon', 'image/webp').then(t => { if (!t || !alive) return; madeTex.push(t); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; mNeon.map = t; mNeon.visible = true; mNeon.needsUpdate = true; }).catch(() => {}); else waiting.add('w55neon');
@@ -650,7 +623,7 @@ index 3e33440..5120e71 100644
        const zl = Math.min(za, zb), zr = Math.max(za, zb), r = cell;
        quadPart(mNeon, [x + t, y0, zr], [x + t, y0, zl], [x + t, y1, zl], [x + t, y1, zr], r); quadPart(mNeon, [x - t, y0, zl], [x - t, y0, zr], [x - t, y1, zr], [x - t, y1, zl], r);
        boxW(mSteelDark, x, (y0 + y1) / 2, (za + zb) / 2, t * 1.9, h + 0.05, w + 0.05, 63); for (const yb of [y0 + 0.35, y1 - 0.35]) bar(mSteelDark, [x, yb, zf], [x, yb, za], 0.022, 5);
-@@ -6780,9 +6775,9 @@
+@@ -6794,9 +6789,9 @@
        forecourtWalls([[1, rowE[0][2]], [-1, rowW[rowW.length - 1][2]]]);
        for (const [sx, o] of [[1, rowE[0][2]], [-1, rowW[rowW.length - 1][2]]]) {
          const X = LOB.x + sx * STX.hw + sx * 0.01, hh = SHOPH.gf + (o.storeys - 1) * SHOPH.st + (o.par || 0.95) + 0.08, y0 = GY_DRIVE, y1 = GY_DRIVE + hh;
@@ -662,7 +635,7 @@ index 3e33440..5120e71 100644
          for (let s = 1; s < o.storeys; s++) { const wy = GY_DRIVE + SHOPH.gf + (s - 1) * SHOPH.st + 1.2, wz = ST.porch + 3.2 + (s % 2) * 1.2;
            const zA = wz - 0.45, zB = wz + 0.45, mt = s % 3 === 1 ? mWinLit : mWinDark, cl = WINCELL(s % 3 === 1 ? 6 : 4);
            if (sx > 0) { quadPart(mt, [Xo, wy, zA], [Xo, wy, zB], [Xo, wy + 0.7, zB], [Xo, wy + 0.7, zA], cl); quadPart(mGrille, [Xo - sx * 0.05, wy - 0.03, zA - 0.03], [Xo - sx * 0.05, wy - 0.03, zB + 0.03], [Xo - sx * 0.05, wy + 0.73, zB + 0.03], [Xo - sx * 0.05, wy + 0.73, zA - 0.03], GRILLE(4)); }
-@@ -6867,7 +6862,7 @@
+@@ -6895,7 +6890,7 @@
        for (const [px, pz] of [[-3, 6], [3, 6], [-3, 10], [3, 10], [0, 8]]) { lathe(mSodiumWarm, [[0.0, -0.002], [0.11, -0.002], [0.12, 0.0]], LOB.x + px, 3.990, LOB.z + pz, 20);
          lathe(mSteelDark, [[0.12, -0.001], [0.15, -0.001], [0.15, 0.002], [0.12, 0.002]], LOB.x + px, 3.990, LOB.z + pz, 20);
          pool(LOB.x + px, 3.991, LOB.z + pz, 2.4, 2.4, 0xffe0b0, 0.18, { parent: gL, rx: Math.PI / 2, look: 'street' });
@@ -671,7 +644,7 @@ index 3e33440..5120e71 100644
        /* (its soffit a painted white under the slab, and the transom over the lobby's glass to the porch's roof: through the gap
           between them the night sky had shown, a band of navy over the doors) */
        vquadZ(mStonePale, ST.porch + 0.004, LOB.x - STX.hw, LOB.x + STX.hw, 3.6, 4.4, 1);
-@@ -6886,11 +6881,7 @@
+@@ -6918,11 +6913,7 @@
        rbox(mDeskTop, LOB.x + 2.7, GY_DRIVE + 1.12, ST.porch + 1.17, 0.62, 0.04, 0.5, 0.01);
        solidBox(0.6, 1.2, 0.5, LOB.x + 2.7, 0.6, ST.porch + 1.2);
        { const bx = LOB.x - 2.9, bz = ST.porch + 1.3, by = GY_DRIVE;
@@ -684,7 +657,7 @@ index 3e33440..5120e71 100644
          solidBox(1.1, 1.2, 0.7, bx, 0.6, bz); }
        if (have(WK.plant)) for (const [px, ry, i] of [[-1.75, 1.1, 0], [1.75, 3.9, 1]]) place('porchPalm' + i, WK.plant, LOB.x + px, GY_DRIVE, ST.porch + 0.75, ry, { parent: gL, h: 1.6, solid: [0.5, 0.5, 1.2] }); }
      /* (build 21) two noodle carts closed up on the pavement past the motorbikes, their serving sides to the pavement */
-@@ -6927,7 +6918,7 @@
+@@ -6959,7 +6950,7 @@
        stall('grillNear', 'w55grill', 2.55, -83.5, zNear - 1.3, 0.04, 0.25); stall('fruitNear0', 'w55fruit', 2.45, -31.0, zNear - 1.3, -0.05, 0.25); stall('fruitNear1', 'w55fruit', 2.45, 43.7, zNear - 1.3, 0.05, 0.25);
        if (have('w55mstand')) { place('motoStand', 'w55mstand', LOB.x + 31.0, GY_DRIVE, SHOPH.near + 0.78, 0, { parent: gLs, h: 2.6 }); solidBox(3.4, 2.4, 1.4, LOB.x + 31.0, GY_DRIVE + 1.2, SHOPH.near + 0.78); }
        if (have('e4moto')) [[28.6, -0.42], [29.5, -0.35], [33.4, -0.46]].forEach(([px, a], i) => place('standMoto' + i, 'e4moto', LOB.x + px, GY_DRIVE, zNear - 1.05, a, { parent: gL, h: 1.17 }));
@@ -693,7 +666,7 @@ index 3e33440..5120e71 100644
        if (have('w55trash')) [[51.9, zNear - 1.2, 0.4], [76.8, zNear - 1.2, 2.3], [48.2, zFar + 1.15, 1.1], [-173.2, zFar + 1.2, 3.7], [101.8, zFar + 1.15, 5.2]].forEach(([px, z, a], i) => place('kerbTrash' + i, 'w55trash', LOB.x + px, GY_DRIVE, z, a, { parent: gLs, h: 1.0 })); }
      /* (build 21) the taxi under the porch, its nose to +x as it pulls in (the films show it: WORLD.taxi; hidden in play) */
      const taxiG = new THREE.Group(); taxiG.name = 'the taxi at the porch (the films\' own)'; taxiG.visible = false; gL.add(taxiG);
-@@ -7156,7 +7147,7 @@
+@@ -7206,7 +7197,7 @@
         The silver sedan overtakes the cab as he talks and is the car crossing the porch's shot as it opens; the dark red one
         and the white one pass the cab the other way; the black SUV comes up the far side as the taxi turns in and crosses
         in front of the lens, over the stopped taxi, as the shot cuts to the desk (build 129's first cut had it cross at the
@@ -702,7 +675,7 @@ index 3e33440..5120e71 100644
      const LANE55 = { A: ST.road[0] + 2.3, B: ST.road[0] + 6.0, C: STX.medZ[1] + 2.2, D: STX.medZ[1] + 6.2 };
      const TRAF55 = [
        /* (R96, 22 Dec 2026: "we're still stuck in traffic", said in a cab with the road to itself) THE JAM: cars that go with the cab, each `far` metres from it while
-@@ -7187,7 +7178,7 @@
+@@ -7237,7 +7228,7 @@
      { const mH = new THREE.PointsMaterial({ map: glowTex, color: 0xfff4e4, size: 1.5, sizeAttenuation: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
        const mT = new THREE.PointsMaterial({ map: glowTex, color: 0xff3424, size: 0.85, sizeAttenuation: true, transparent: true, opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending });
        const mB = new THREE.MeshBasicMaterial({ map: poolTex, color: 0xdfe8f4, transparent: true, opacity: 0.2, depthWrite: false, blending: THREE.AdditiveBlending });
@@ -711,7 +684,7 @@ index 3e33440..5120e71 100644
        for (const R of TRAF55) {
          const g = new THREE.Group(); g.name = "the street's traffic: " + R.key; g.visible = false; gL.add(g); R.g = g;
          R.mh = mH.clone(); R.mt = mT.clone(); mats.push(R.mh, R.mt);
-@@ -7197,17 +7188,17 @@
+@@ -7247,17 +7238,17 @@
          pts(-R.half + 0.06, R.lamp, R.mh, R.lw != null ? R.lw : 0.62); pts(R.half - 0.05, R.lamp + 0.1, R.mt, R.tw != null ? R.tw : 0.62);
          const beam = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 7.5), mB); owned.push(beam.geometry);
          beam.rotation.x = -Math.PI / 2; beam.position.set(0, 0.03, -R.half - 3.6); beam.renderOrder = 2; g.add(beam);
@@ -733,7 +706,7 @@ index 3e33440..5120e71 100644
        if (taxiG.visible && TAXILAMP.f) { const k = face(TAXILAMP.f[0], TAXILAMP.f[1], TAXILAMP.at[0], TAXILAMP.at[1]);
          mTaxiHead.opacity = 0.06 + 0.94 * Math.pow(Math.max(0, k), 0.7); mTaxiTail.opacity = (0.7 + 0.3 * (TAXILAMP.b || 0)) * (0.2 + 0.8 * Math.pow(Math.max(0, -k), 0.5)); }
      }
-@@ -7219,13 +7210,14 @@
+@@ -7269,13 +7260,14 @@
          const x = !Number.isFinite(t) ? null : R.by ? (J ? J.x + (t - R.by[0]) * R.by[1] : null) : R.jam ? (J ? J.x + R.jam[1] + (R.jam[0] - R.jam[1]) * J.k + 0.45 * J.k * Math.sin(t * 0.37 + n * 2.1) : null) : loop ? LOB.x + (((({ red: 68, suv: 20, bus: 112, rider2: 44, white: 10, delivery: 52, tuk: 95 })[R.name] || 0) + R.dir * (R.lane === 'C' ? 9.5 : 11.5) * t) % loop + loop * 1.5) % loop - loop / 2 : LOB.x + R.x0 + R.dir * R.v * t;
          if (x == null || Math.abs(x - LOB.x) > 195) { R.g.visible = false; continue; }
          if (R.jam) R.mt.size = 0.85 * (1 + 0.5 * J.brake);                    // (their brake lamps, as the road fills)
@@ -749,7 +722,7 @@ index 3e33440..5120e71 100644
      }
      /* (R65 of the finale; the AAA pass's A4: "a street is never left empty", R49 of episode 5 chapter 2) THE STREET'S PEOPLE
         near midnight, a function of the film's clock like its traffic (streetPeople, from c_yfilm.js picOpen): six of episode 4
-@@ -7266,7 +7258,7 @@
+@@ -7316,7 +7308,7 @@
      function streetPeople(t) {
        PPL55.t = Number.isFinite(t) ? t : null; PPL55.n = (PPL55.n || 0) + 1;
        for (const X of PPL55.list) {
@@ -758,16 +731,16 @@ index 3e33440..5120e71 100644
          const T = PPL55.t + (X.phase || 0);
          if (X.path) { const P = X.L / X.speed + (X.gap || 0), u = ((T % P) + P) % P, d = u * X.speed;
            if (d > X.L) { X.on = false; X.g.visible = false; continue; }
-@@ -7683,7 +7675,7 @@
-       if (mornNew || !on) for (const q of MORNOWN) { q.m.color.copy(q.c); if (mornNew) q.m.color.multiplyScalar(M[q.k]); }
-       mGlass.opacity = mornNew ? M.pane : MORNOWN.pane; MGLASS.mesh.visible = mornNew; if (mornNew) { const u = MGLASS.u, g = M.glass; u.uS.value.set(g.k, g.soft, GY_DRIVE, 0); u.uSun.value.set(...g.sun); u.uShd.value.set(...g.shade); u.uSof.value.set(...g.soff); u.uLn.value.set(...M.line); WALL55.sun.set(...M.sun, 1); WALL55.shd.set(...M.shade, 0); WALL55.line.set(...M.line); } else WALL55.sun.set(0, 0, 0, 0);
+@@ -7735,7 +7727,7 @@
+       if (mornNew || !on) for (const q of MORNOWN) { q.m.color.copy(q.c); if (mornNew) { const w = M[q.k]; if (Array.isArray(w)) { q.m.color.r *= w[0]; q.m.color.g *= w[1]; q.m.color.b *= w[2]; } else q.m.color.multiplyScalar(w); } }
+       mGlass.opacity = mornNew ? M.pane : MORNOWN.pane; MGLASS.mesh.visible = mornNew; mFrost.emissiveIntensity = mornNew ? 0.6 : 0.05; FGLASS.u.uK.value.set(mornNew ? 0.16 : 0.10, mornNew ? 0.8 : 0.30); if (mornNew) { const u = MGLASS.u, g = M.glass; u.uS.value.set(g.k, g.soft, GY_DRIVE, g.tilt); u.uK.value.set(g.up, g.fade, g.joint, g.vein); u.uK2.value.set(g.line, g.worn, g.foot, 0); u.uSun.value.set(...g.sun); u.uShd.value.set(...g.shade); u.uSof.value.set(...g.soff); u.uLn.value.set(...M.line); WALL55.sun.set(...M.sun, 1); WALL55.shd.set(...M.shade, 0); WALL55.line.set(...M.line); } else WALL55.sun.set(0, 0, 0, 0);
        for (const n in things) if (/^(lobby|porch)Palm/.test(n)) things[n].traverse(o => { if (o.isMesh && o.material && o.material.color) o.material.color.setRGB(on ? 0.80 : 1, on ? 0.66 : 1, on ? 0.74 : 1); });      // (the hotel's palms by day: half as light again as at night, with the street's own paint, they were a flat bright green nothing else in ending C's morning has; toward the olive of the street behind them)
 -      ROOM55.k.value = on ? M.room : upW ? ROOM55.up : 1; WALL55.k.set(1.0, on ? 0 : 1.0, on ? M.high : 0.5, on ? 0.06 : 1.0); CITYK.k.w = on ? 0.06 : 1; CITYK.g.y = on ? M.far : 1;
 +      nearDay(on); ROOM55.k.value = on ? M.room : upW ? ROOM55.up : 1; WALL55.k.set(1.0, on ? 0 : 1.0, on ? M.high : 0.5, on ? 0.06 : 1.0); CITYK.k.w = on ? 0.06 : 1; CITYK.g.y = on ? M.far : 1;
      }
      const lookOver = {};
      /* (R33, the AAA pass's A2: with less of the flat light where only lamps light the room (LAMPS) and in the corridor (HALL),
-@@ -8077,18 +8069,17 @@
+@@ -8129,18 +8121,17 @@
      /* THE NEIGHBOURS' BARE SIDES on the hotel's forecourt (each a party wall left open when the hotel was set back): what such a wall carries: the electricity meters and their conduits, a
         second pipe, a compressor to each floor with its stain, and on the noodle shop's side its kitchen's duct climbing past the roof; a caged lamp over the forecourt */
      function forecourtWalls(sides) {
@@ -790,7 +763,7 @@ index 3e33440..5120e71 100644
            if (sx < 0) { const z = ST.porch + 3.55; boxW(mGalv, xo(0.26), (2.7 + top + 1.3) / 2, z, 0.42, top + 1.3 - 2.7, 0.46, 63); boxW(mGalv, xo(0.12), 2.9, z, 0.24, 0.5, 0.46, 63); for (let y = 3.4; y < top + 1; y += 1.15) boxW(mSteelDark, xo(0.265), y, z, 0.47, 0.05, 0.51, 63); lathe(mGalv, [[0.0, 0], [0.24, 0], [0.24, 0.3], [0.36, 0.34], [0.05, 0.62], [0.0, 0.62]], xo(0.26), top + 1.3, z, 12); }
            { const y = 3.55, z = ST.porch + 5.55; rbox(mSteelDark, xo(0.1), y, z, 0.2, 0.16, 0.26, 0.02); boxW(mSodiumWarm, xo(0.13), y - 0.09, z, 0.13, 0.02, 0.18, 63); L.push([xo(0.03), y - 1.15, z, 0, 0, 1.5, 0, 1.5, 0, 0.24, 0.18, 0.10], [xo(1.0), GY_DRIVE + 0.007, z, 0, 0, 1.6, 1.5, 0, 0, 0.13, 0.095, 0.05]); } }
        }
-@@ -8649,7 +8640,8 @@
+@@ -8701,7 +8692,8 @@
        /* the motorbike taxi men in their orange vests at the stand past the porch, a third on his bike (lifeThings); a woman waiting by the tuk-tuks, a girl by the shut noodle cart */
        add('devc', 30.1, SHOPH.near + 1.95, 1.35, 'Stand_and_Chat', vest, grey); add('devd', 31.25, SHOPH.near + 2.05, -1.45, 'Listening_Gesture', vest, denim); add('devf', 26.3, N - 0.8, 0.9, I, grey, denim); add('deva', 21.2, N - 1.6, -0.4, I, forest, khaki);
        /* at the far kerb looking up the road for a taxi; at the bus stop, waiting */
@@ -800,7 +773,7 @@ index 3e33440..5120e71 100644
        /* the walkers: an old man walking the way the cab goes, a couple after him; a woman coming the other way past the hotel, a couple after her; a young man along the near fronts */
        walk('devd', -150, -86, F + 2.75, black, ink, 14.4); walk('devf', -80, -14, F + 2.42, brick, khaki); walk('devd', -80.1, -14.1, F + 2.86, mustard, khaki, 0.12);
        walk('devb', 45, -27, F + 3.45, navy, khaki, 2.7); walk('devg', 112, 46, F + 2.42, maroon, grey); walk('deva', 112.3, 46.3, F + 2.86, cream, denim, 0.1);
-@@ -8767,6 +8759,7 @@
+@@ -8819,6 +8811,7 @@
            lifeLimb(b[S + 'UpLeg'], b[S + 'Leg'], b[S + 'Foot'], V(sx * 0.25, 0.42, 0.04), V(sx * 0.62, 0.88, 0.75)); b[S + 'Foot'].quaternion.copy(b[S + 'Leg'].getWorldQuaternion(new THREE.Quaternion()).invert().multiply(fq)); t.updateMatrixWorld(true);
            if (!o.rest) lifeLimb(b[S + 'Arm'], b[S + 'ForeArm'], b[S + 'Hand'], V(sx * 0.345, 1.03, 0.19), V(sx * 0.75, 0.86, -0.25)); }
          const P = mesh.geometry.attributes.position, pos = new Float32Array(P.count * 3), v = V(0, 0, 0); mesh.updateWorldMatrix(true, false); const SM = FASTSKIN ? skinMats(mesh) : null; for (let i = 0; i < P.count; i++) { if (SM) skinVertex(mesh, i, v, SM); else mesh.getVertexPosition(i, v); v.applyMatrix4(mesh.matrixWorld); pos[i * 3] = v.x; pos[i * 3 + 1] = v.y; pos[i * 3 + 2] = v.z; }
@@ -808,7 +781,7 @@ index 3e33440..5120e71 100644
          if (!o.rest && o.bare !== true) { const mt = lifeMitts(mesh, pos, b); mt.name = 'his bike\'s rain mitts'; const mh = new THREE.Group(); mh.rotation.y = o.turn != null ? o.turn : Math.PI; mh.add(mt); g.add(mh); }
          const ge = new THREE.BufferGeometry(); ge.setAttribute('position', new THREE.BufferAttribute(pos, 3)); ge.setAttribute('uv', mesh.geometry.attributes.uv); ge.setAttribute('aH', mesh.geometry.attributes.position); if (mesh.geometry.index) ge.setIndex(mesh.geometry.index); ge.computeVertexNormals(); lifeSeams(ge); owned.push(ge);
          const mt = lifeStill(mesh.material, o.who, o.s, o.t); if (mt.map) sheetOf(key, mt.map); const still = new THREE.Mesh(ge, mt); still.name = 'a rider: ' + o.who; const h = new THREE.Group(); h.rotation.y = o.turn != null ? o.turn : Math.PI; h.add(still); g.add(h);
-@@ -8806,8 +8799,10 @@
+@@ -8858,8 +8851,10 @@
      function lifeCab(g) { if (!lifeCab.sg) { const [c, x] = wCanvas(256, 64); x.fillStyle = '#ffe9a0'; x.fillRect(0, 0, 256, 64); x.fillStyle = '#b01818'; x.font = 'bold 40px Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('TAXI-METER', 128, 34); lifeCab.sg = B({ map: tex(done(THREE, c, false)) });
          const [c2, x2] = wCanvas(128, 48); x2.fillStyle = '#2a0202'; x2.fillRect(0, 0, 128, 48); x2.fillStyle = '#ff2a1c'; x2.fillRect(6, 6, 116, 36); x2.fillStyle = '#ffd9d0'; x2.fillRect(14, 20, 100, 8); lifeCab.vg = B({ map: tex(done(THREE, c2, false)) }); }
        const base = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.03, 0.24), M({ color: 0x202226, roughness: 0.5 })); owned.push(base.geometry); base.position.set(0, 1.402, 0.4); g.add(base);
@@ -821,7 +794,7 @@ index 3e33440..5120e71 100644
      /* THE SMALL THINGS (R153's list), and the marks people leave: the dark under every pair of feet; a tree wrapped in coloured cloth with a shrine at its foot on the far kerb, garlands and a lamp, as
         Bangkok's old trees are kept; a bus stop with two people waiting; street trees along the far kerb clear of the cables; menu boards outside the lit shops; a motorbike taxi man on his bike */
      function lifeThings() {
-@@ -8833,6 +8828,211 @@
+@@ -8885,6 +8880,211 @@
        { const g = new THREE.Group(); g.position.set(LOB.x + 29.5, y, N - 1.05); g.rotation.y = -0.35; g.name = 'a motorbike taxi man on his bike'; gL.add(g); const k = 1.17 / 1.25; lifeRider(g, { who: 'devg', s: [0.95, 0.27, 0.03], t: [0.04, 0.04, 0.045], turn: 0, rest: true, lean: 0.04, seat: [0.815 * k, -0.2 * k] }); }
        flush(gLs);
      }

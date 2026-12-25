@@ -20,6 +20,25 @@ diff --git a/src/chapters/e5/e5c4.js b/src/chapters/e5/e5c4.js
      /* (the casebook's own title: v23.3) */
      title: 'The Thing In The Tree',
      cardLabel: 'Chapter 4',
+@@ -14526,6 +14527,7 @@
+       arrivals: ARRIVALS, keepIn: KEEP, grounds: GROUNDS, groundAt: flatGround, pileVia: PILE_VIA,
+       get phase() { return phase; },
+       setPhase, applyPhase,
++      warmPhase: (p) => warm(String(p || 'in').split(':')[0]),      // (under Continue's card: seam 118)
+       presets: PRESETS,
+       /* (Spirit Vision opened or shut by the player: c_play.js onVision) */
+       onVision,
+diff --git a/masters/v32.0/parts/d_play.js b/masters/v32.0/parts/d_play.js
+--- a/masters/v32.0/parts/d_play.js
++++ b/masters/v32.0/parts/d_play.js
+@@ -108,6 +108,7 @@
+       arrivals: ARRIVALS, keepIn: KEEP, grounds: GROUNDS, groundAt: flatGround, pileVia: PILE_VIA,
+       get phase() { return phase; },
+       setPhase, applyPhase,
++      warmPhase: (p) => warm(String(p || 'in').split(':')[0]),      // (under Continue's card: seam 118)
+       presets: PRESETS,
+       /* (Spirit Vision opened or shut by the player: c_play.js onVision) */
+       onVision,
 diff --git a/masters/v31.0/parts/a_head.js b/masters/v31.0/parts/a_head.js
 --- a/masters/v31.0/parts/a_head.js
 +++ b/masters/v31.0/parts/a_head.js
@@ -42,6 +61,25 @@ diff --git a/src/chapters/e5/e5c3.js b/src/chapters/e5/e5c3.js
      /* (the casebook's own title: v23.3) */
      title: 'The Room That Didn’t Want Us There',
      cardLabel: 'Chapter 3',
+@@ -9474,6 +9475,7 @@
+       arrivals: ARRIVALS, keepIn: KEEP, grounds: GROUNDS, groundAt: flatGround, pileVia: PILE_VIA,
+       get phase() { return phase; },
+       setPhase, applyPhase,
++      warmPhase: (p) => warm(String(p || 'room').split(':')[0]),      // (under Continue's card: seam 118)
+       presets: PRESETS,
+       /* (Spirit Vision opened or shut by the player: c_play.js onVision) */
+       onVision,
+diff --git a/masters/v31.0/parts/d_play.js b/masters/v31.0/parts/d_play.js
+--- a/masters/v31.0/parts/d_play.js
++++ b/masters/v31.0/parts/d_play.js
+@@ -107,6 +107,7 @@
+       arrivals: ARRIVALS, keepIn: KEEP, grounds: GROUNDS, groundAt: flatGround, pileVia: PILE_VIA,
+       get phase() { return phase; },
+       setPhase, applyPhase,
++      warmPhase: (p) => warm(String(p || 'room').split(':')[0]),      // (under Continue's card: seam 118)
+       presets: PRESETS,
+       /* (Spirit Vision opened or shut by the player: c_play.js onVision) */
+       onVision,
 diff --git a/masters/v30.0/parts/a_head.js b/masters/v30.0/parts/a_head.js
 --- a/masters/v30.0/parts/a_head.js
 +++ b/masters/v30.0/parts/a_head.js
@@ -64,7 +102,7 @@ diff --git a/src/chapters/e5/e5c2.js b/src/chapters/e5/e5c2.js
      /* (the casebook's own title: v23.3) */
      title: 'The Language I Couldn’t Understand',
      cardLabel: 'Chapter 2',
-@@ -9007,11 +9008,11 @@
+@@ -9045,11 +9046,11 @@
                'u52mrtin', 'u52mrtout'],                                      // (the night's trains, fourteen seconds each: the first of them went by without a sound)
        safe: ['u52mrtin', 'u52mrtout', 'u52scrape', 'u52espresso', 'u52moto', 'u52bus', 'u52car', 'u52gecko', 'u52vison', 'u52visoff', 'u52heart', 'u52stcold', 'u52stlook', 'u52phi1', 'u52phi4',
               'u52grn1', 'u52grn2', 'u52grn3', 'u52grn4', 'u52moan1', 'u52moan2', 'u52moan3', 'u52flicker', 'u52rattle', 'u52sttug'],
@@ -79,6 +117,25 @@ diff --git a/src/chapters/e5/e5c2.js b/src/chapters/e5/e5c2.js
      };
      function warm(p) {
        if (!warmSounds) return;
+@@ -10619,6 +10620,7 @@
+       arrivals: ARRIVALS, keepIn: KEEP, grounds: GROUNDS, groundAt: flatGround,
+       get phase() { return phase; },
+       setPhase, applyPhase,
++      warmPhase: (p) => warm(String(p || 'close').split(':')[0]),      // (under Continue's card: seam 118)
+       presets: PRESETS,
+       /* (Spirit Vision opened or shut by the player: c_play.js onVision) */
+       onVision,
+diff --git a/masters/v30.0/parts/d_play.js b/masters/v30.0/parts/d_play.js
+--- a/masters/v30.0/parts/d_play.js
++++ b/masters/v30.0/parts/d_play.js
+@@ -102,6 +102,7 @@
+       arrivals: ARRIVALS, keepIn: KEEP, grounds: GROUNDS, groundAt: flatGround,
+       get phase() { return phase; },
+       setPhase, applyPhase,
++      warmPhase: (p) => warm(String(p || 'close').split(':')[0]),      // (under Continue's card: seam 118)
+       presets: PRESETS,
+       /* (Spirit Vision opened or shut by the player: c_play.js onVision) */
+       onVision,
 diff --git a/masters/v30.0/parts/c_play.js b/masters/v30.0/parts/c_play.js
 --- a/masters/v30.0/parts/c_play.js
 +++ b/masters/v30.0/parts/c_play.js
@@ -104,10 +161,10 @@ diff --git a/masters/v30.0/chapter.json b/masters/v30.0/chapter.json
   "old": "masters/v30.0/assemble.py",
   "ahead": {
    "why": "Darren's moving face, begun and set aside on 24 Dec 2026 (R180, commit bcf2597a): not in the game yet",
--  "file": "0a0817283a32059ece9d7c305ec6776d1f2eebd6",
--  "made": "77198edc6bdf1f9ab6db73b1ac6e374e6d1ec633"
-+  "file": "6148bcf09b3fa91c890ffe8a97de6c13811bbe45",
-+  "made": "2c2293fdae3b550f538a771aa5ed980d8a2a8334"
+-  "file": "28a6a65213d57d675f563db35f8b5fa9d2067fc9",
+-  "made": "5287d6a2a3e3f04c10126ebabaad6c22c6d3cf54"
++  "file": "74db124c9533b7361bdc688b894b51ad7ad51bf5",
++  "made": "88f1e0274c6f8b412cbc2b17a79d60b59c1a46d0"
   },
   "script": {
    "file": "script/lines.json",
@@ -133,6 +190,25 @@ diff --git a/src/chapters/e5/e5c1.js b/src/chapters/e5/e5c1.js
      /* (the casebook's own title: v23.3) */
      title: 'The Love Spell That Followed Me Home',
      cardLabel: 'Chapter 1',
+@@ -14316,6 +14317,7 @@
+       arrivals: ARRIVALS, keepIn: KEEP, grounds: GROUNDS, groundAt: flatGround,
+       get phase() { return phase; },
+       setPhase, applyPhase,
++      warmPhase: (p) => warm(String(p || 'room').split(':')[0]),      // (under Continue's card: seam 118)
+       presets: PRESETS,
+       plan: { ROOM, STREET, FLAT, STATION, SPOT, ROOMTHINGS, FLATTHINGS, KNEEL, LIE, BOWLHELD, BOWL_S, SURGE, bowlLook },
+       /* (PLAY.md: the chant across the keepsake, the breaking and the cord, and the beds a film may write) */
+diff --git a/masters/v29.0/parts/d_play.js b/masters/v29.0/parts/d_play.js
+--- a/masters/v29.0/parts/d_play.js
++++ b/masters/v29.0/parts/d_play.js
+@@ -94,6 +94,7 @@
+       arrivals: ARRIVALS, keepIn: KEEP, grounds: GROUNDS, groundAt: flatGround,
+       get phase() { return phase; },
+       setPhase, applyPhase,
++      warmPhase: (p) => warm(String(p || 'room').split(':')[0]),      // (under Continue's card: seam 118)
+       presets: PRESETS,
+       plan: { ROOM, STREET, FLAT, STATION, SPOT, ROOMTHINGS, FLATTHINGS, KNEEL, LIE, BOWLHELD, BOWL_S, SURGE, bowlLook },
+       /* (PLAY.md: the chant across the keepsake, the breaking and the cord, and the beds a film may write) */
 diff --git a/masters/v28.0/parts/a_head.js b/masters/v28.0/parts/a_head.js
 --- a/masters/v28.0/parts/a_head.js
 +++ b/masters/v28.0/parts/a_head.js
@@ -155,6 +231,25 @@ diff --git a/src/chapters/e4/e4c5.js b/src/chapters/e4/e4c5.js
      /* (the casebook's own title until Chad names one: v23.3) */
      title: 'The House With Nine Prai',
      cardLabel: 'Chapter 5',
+@@ -18105,6 +18106,7 @@
+       arrivals: ARRIVALS, keepIn: KEEP, grounds: GROUNDS, groundAt: flatGround, things: FLOOR.things,
+       get phase() { return phase; },
+       setPhase, applyPhase, onVision,
++      warmPhase: (p) => { if (/^fight/.test(p || '') && warmSounds) warmSounds(FS_WARM.concat(FIGHT.LINES)); },      // (under Continue's card: seam 118)
+       presets: PRESETS,
+       plan: { FLOOR, SPOT },
+       info: () => ({ phase, mark: mark(), t: +dayClock.t.toFixed(2), queued: lineQ.length, heard: [...heard], until: +speak.until.toFixed(2),
+diff --git a/masters/v28.0/parts/d_play.js b/masters/v28.0/parts/d_play.js
+--- a/masters/v28.0/parts/d_play.js
++++ b/masters/v28.0/parts/d_play.js
+@@ -104,6 +104,7 @@
+       arrivals: ARRIVALS, keepIn: KEEP, grounds: GROUNDS, groundAt: flatGround, things: FLOOR.things,
+       get phase() { return phase; },
+       setPhase, applyPhase, onVision,
++      warmPhase: (p) => { if (/^fight/.test(p || '') && warmSounds) warmSounds(FS_WARM.concat(FIGHT.LINES)); },      // (under Continue's card: seam 118)
+       presets: PRESETS,
+       plan: { FLOOR, SPOT },
+       info: () => ({ phase, mark: mark(), t: +dayClock.t.toFixed(2), queued: lineQ.length, heard: [...heard], until: +speak.until.toFixed(2),
 diff --git a/masters/v27.0/parts/a_head.js b/masters/v27.0/parts/a_head.js
 --- a/masters/v27.0/parts/a_head.js
 +++ b/masters/v27.0/parts/a_head.js

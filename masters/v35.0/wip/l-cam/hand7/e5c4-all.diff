@@ -20,7 +20,7 @@ index 6d920fb..4cd95c7 100644
          /* the one cut: from above, through the leaves, straight down at his face (the limb's height, a little off the
             plumb line so his face is seen and not the top of his head) */
 diff --git a/masters/v32.0/parts/c_ymorning.js b/masters/v32.0/parts/c_ymorning.js
-index aab2b7d..ab7798f 100644
+index aab2b7d..f9e9122 100644
 --- a/masters/v32.0/parts/c_ymorning.js
 +++ b/masters/v32.0/parts/c_ymorning.js
 @@ -77,10 +77,12 @@
@@ -59,7 +59,7 @@ index aab2b7d..ab7798f 100644
 -      const long = inAt == null || inAt + 5.4 < T.altar - 1; if (inAt != null && long) keys.push(keyAt(inAt + 5.4, 'door', doorClose, [HX - 3.23, 1.36, -1.6], { fp: 55, fd: 45 }));                 // (and on both, once he is there, where the shot is long enough)
 -      keys.push(keyAt(T.altar - 0.01, 'door', doorClose, long ? [HX - 3.2, 1.35, -1.6] : headOfN('ryan', 0.02), { fp: 56, fd: 46 }));
 +      const long = inAt == null || inAt + 5.4 < T.altar - 1; if (inAt != null && long) keys.push(keyAt(inAt + 5.4, 'door', inEye, inTwo, { fp: 59, fd: 45 }));                 // (and on both, once he is there, where the shot is long enough)
-+      if (camera.aspect < 1 && (k === 'A' || k === 'D') && T[k === 'A' ? 'zv54A7' : 'zv54D5'] + 3.4 < T.altar - 1) keys.push(keyAt(T[k === 'A' ? 'zv54A7' : 'zv54D5'] + 3.4, 'door', inEye, inTwo, { fp: 62, fd: 45 }));      // (on a phone the lens is there as they are)
++      const twoAt = k === 'A' ? T.ry54A3 + 1.45 : k === 'D' ? T.zv54D5 + 3.4 : null; if (camera.aspect < 1 && twoAt && twoAt < T.altar - 1) keys.push(keyAt(twoAt, 'door', inEye, inTwo, { fp: 62, fd: 45 }));      // (on a phone the lens is there as they are: in A it is on Ryan's face as he speaks, and opens from him to the two of them)
 +      keys.push(keyAt(T.altar - 0.01, 'door', inEye, long ? inTwo : headOfN('ryan', 0.02), { fp: !long ? 56 : k === 'A' || k === 'D' ? 62 : 60, fd: 46 }));
        /* the altar: the bowl, the candle, the Buddha; a slow push in */
        const bowl = [HIS.altar.x + 0.2, HIS.altar.top + 0.08, HIS.altar.z - 0.03];
@@ -121,7 +121,7 @@ index db1326f..6355a54 100644
    });
  })();
 diff --git a/src/chapters/e5/e5c4.js b/src/chapters/e5/e5c4.js
-index 5e881cb..4682926 100644
+index 5e881cb..bdad038 100644
 --- a/src/chapters/e5/e5c4.js
 +++ b/src/chapters/e5/e5c4.js
 @@ -10253,11 +10253,12 @@
@@ -177,7 +177,7 @@ index 5e881cb..4682926 100644
 -      const long = inAt == null || inAt + 5.4 < T.altar - 1; if (inAt != null && long) keys.push(keyAt(inAt + 5.4, 'door', doorClose, [HX - 3.23, 1.36, -1.6], { fp: 55, fd: 45 }));                 // (and on both, once he is there, where the shot is long enough)
 -      keys.push(keyAt(T.altar - 0.01, 'door', doorClose, long ? [HX - 3.2, 1.35, -1.6] : headOfN('ryan', 0.02), { fp: 56, fd: 46 }));
 +      const long = inAt == null || inAt + 5.4 < T.altar - 1; if (inAt != null && long) keys.push(keyAt(inAt + 5.4, 'door', inEye, inTwo, { fp: 59, fd: 45 }));                 // (and on both, once he is there, where the shot is long enough)
-+      if (camera.aspect < 1 && (k === 'A' || k === 'D') && T[k === 'A' ? 'zv54A7' : 'zv54D5'] + 3.4 < T.altar - 1) keys.push(keyAt(T[k === 'A' ? 'zv54A7' : 'zv54D5'] + 3.4, 'door', inEye, inTwo, { fp: 62, fd: 45 }));      // (on a phone the lens is there as they are)
++      const twoAt = k === 'A' ? T.ry54A3 + 1.45 : k === 'D' ? T.zv54D5 + 3.4 : null; if (camera.aspect < 1 && twoAt && twoAt < T.altar - 1) keys.push(keyAt(twoAt, 'door', inEye, inTwo, { fp: 62, fd: 45 }));      // (on a phone the lens is there as they are: in A it is on Ryan's face as he speaks, and opens from him to the two of them)
 +      keys.push(keyAt(T.altar - 0.01, 'door', inEye, long ? inTwo : headOfN('ryan', 0.02), { fp: !long ? 56 : k === 'A' || k === 'D' ? 62 : 60, fd: 46 }));
        /* the altar: the bowl, the candle, the Buddha; a slow push in */
        const bowl = [HIS.altar.x + 0.2, HIS.altar.top + 0.08, HIS.altar.z - 0.03];
@@ -232,10 +232,10 @@ index 5e881cb..4682926 100644
  })();
 diff --git b/tools/net/allow/e5c4-2.json b/tools/net/allow/e5c4-2.json
 new file mode 100644
-index 0000000..8d3bfc3
+index 0000000..433a46f
 --- /dev/null
 +++ b/tools/net/allow/e5c4-2.json
-@@ -0,0 +1,128 @@
+@@ -0,0 +1,163 @@
 +[
 + {
 +  "chapter": "e5c4",
@@ -257,28 +257,8 @@ index 0000000..8d3bfc3
 +  "chapter": "e5c4",
 +  "seg": "opening",
 +  "kind": "seen",
-+  "who": "Buffer 205297 < e5c4",
-+  "sign": "gone",
-+  "from": 20.8,
-+  "to": 81.1,
-+  "why": "in the four close pictures laid over the opening (filmLife's `cut`, z_tail.js LIFE54) whoever stands in them is drawn from their full body, as in the chapter's own near pictures (v26.5), and from the one they had when it ends: Ryan 21 to 24 s and 78.2 to 80.9, Desmond 41.8 to 45.9, Auntie Lily 52.5 to 57.1, and whoever stands beside them (Buffer 205297 and char1 33276 are Ryan's, 196096 and 30823 Desmond's, 221816 and 37790 Auntie Lily's); nobody goes out of the picture"
-+ },
-+ {
-+  "chapter": "e5c4",
-+  "seg": "opening",
-+  "kind": "seen",
 +  "who": "char1 33276 < Armature",
 +  "sign": "new",
-+  "from": 20.8,
-+  "to": 81.1,
-+  "why": "in the four close pictures laid over the opening (filmLife's `cut`, z_tail.js LIFE54) whoever stands in them is drawn from their full body, as in the chapter's own near pictures (v26.5), and from the one they had when it ends: Ryan 21 to 24 s and 78.2 to 80.9, Desmond 41.8 to 45.9, Auntie Lily 52.5 to 57.1, and whoever stands beside them (Buffer 205297 and char1 33276 are Ryan's, 196096 and 30823 Desmond's, 221816 and 37790 Auntie Lily's); nobody goes out of the picture"
-+ },
-+ {
-+  "chapter": "e5c4",
-+  "seg": "opening",
-+  "kind": "seen",
-+  "who": "char1 33276 < Armature",
-+  "sign": "gone",
 +  "from": 20.8,
 +  "to": 81.1,
 +  "why": "in the four close pictures laid over the opening (filmLife's `cut`, z_tail.js LIFE54) whoever stands in them is drawn from their full body, as in the chapter's own near pictures (v26.5), and from the one they had when it ends: Ryan 21 to 24 s and 78.2 to 80.9, Desmond 41.8 to 45.9, Auntie Lily 52.5 to 57.1, and whoever stands beside them (Buffer 205297 and char1 33276 are Ryan's, 196096 and 30823 Desmond's, 221816 and 37790 Auntie Lily's); nobody goes out of the picture"
@@ -297,28 +277,8 @@ index 0000000..8d3bfc3
 +  "chapter": "e5c4",
 +  "seg": "opening",
 +  "kind": "seen",
-+  "who": "Buffer 196096 < e5c4",
-+  "sign": "gone",
-+  "from": 41.6,
-+  "to": 46.1,
-+  "why": "in the four close pictures laid over the opening (filmLife's `cut`, z_tail.js LIFE54) whoever stands in them is drawn from their full body, as in the chapter's own near pictures (v26.5), and from the one they had when it ends: Ryan 21 to 24 s and 78.2 to 80.9, Desmond 41.8 to 45.9, Auntie Lily 52.5 to 57.1, and whoever stands beside them (Buffer 205297 and char1 33276 are Ryan's, 196096 and 30823 Desmond's, 221816 and 37790 Auntie Lily's); nobody goes out of the picture"
-+ },
-+ {
-+  "chapter": "e5c4",
-+  "seg": "opening",
-+  "kind": "seen",
 +  "who": "char1 30823 < Armature",
 +  "sign": "new",
-+  "from": 41.6,
-+  "to": 46.1,
-+  "why": "in the four close pictures laid over the opening (filmLife's `cut`, z_tail.js LIFE54) whoever stands in them is drawn from their full body, as in the chapter's own near pictures (v26.5), and from the one they had when it ends: Ryan 21 to 24 s and 78.2 to 80.9, Desmond 41.8 to 45.9, Auntie Lily 52.5 to 57.1, and whoever stands beside them (Buffer 205297 and char1 33276 are Ryan's, 196096 and 30823 Desmond's, 221816 and 37790 Auntie Lily's); nobody goes out of the picture"
-+ },
-+ {
-+  "chapter": "e5c4",
-+  "seg": "opening",
-+  "kind": "seen",
-+  "who": "char1 30823 < Armature",
-+  "sign": "gone",
 +  "from": 41.6,
 +  "to": 46.1,
 +  "why": "in the four close pictures laid over the opening (filmLife's `cut`, z_tail.js LIFE54) whoever stands in them is drawn from their full body, as in the chapter's own near pictures (v26.5), and from the one they had when it ends: Ryan 21 to 24 s and 78.2 to 80.9, Desmond 41.8 to 45.9, Auntie Lily 52.5 to 57.1, and whoever stands beside them (Buffer 205297 and char1 33276 are Ryan's, 196096 and 30823 Desmond's, 221816 and 37790 Auntie Lily's); nobody goes out of the picture"
@@ -337,16 +297,6 @@ index 0000000..8d3bfc3
 +  "chapter": "e5c4",
 +  "seg": "opening",
 +  "kind": "seen",
-+  "who": "Buffer 221816 < e5c4",
-+  "sign": "gone",
-+  "from": 52.3,
-+  "to": 57.3,
-+  "why": "in the four close pictures laid over the opening (filmLife's `cut`, z_tail.js LIFE54) whoever stands in them is drawn from their full body, as in the chapter's own near pictures (v26.5), and from the one they had when it ends: Ryan 21 to 24 s and 78.2 to 80.9, Desmond 41.8 to 45.9, Auntie Lily 52.5 to 57.1, and whoever stands beside them (Buffer 205297 and char1 33276 are Ryan's, 196096 and 30823 Desmond's, 221816 and 37790 Auntie Lily's); nobody goes out of the picture"
-+ },
-+ {
-+  "chapter": "e5c4",
-+  "seg": "opening",
-+  "kind": "seen",
 +  "who": "char1 37790 < Armature",
 +  "sign": "new",
 +  "from": 52.3,
@@ -355,13 +305,98 @@ index 0000000..8d3bfc3
 + },
 + {
 +  "chapter": "e5c4",
-+  "seg": "opening",
++  "seg": "*",
++  "kind": "thing",
++  "who": "the view from his balcony 98 < his flat, the next morning",
++  "sign": "changed",
++  "why": "the town outside his window: the picture is on a curved wall that ended in the middle of the sky, a straight edge beside Ryan's head, in every shot on his balcony; the wall is turned 14 degrees along the way they look and its two ends go into the haze (the same picture, the same size)"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "ending A",
++  "kind": "lens",
++  "from": 73.0,
++  "to": 97.2,
++  "most": 175,
++  "why": "the doorway, the next morning: the lens ends where it holds everybody who comes in, whole, with the room to stand in (aimed at Ryan's place alone it cut Auntie Lily's face at a phone's side for the whole of the shot, and had the last of them as a green shoulder at a desktop's); the same shot, seconds and place"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "ending B",
++  "kind": "lens",
++  "from": 48.6,
++  "to": 67.0,
++  "most": 175,
++  "why": "the doorway, the next morning: the lens ends where it holds everybody who comes in, whole, with the room to stand in (aimed at Ryan's place alone it cut Auntie Lily's face at a phone's side for the whole of the shot, and had the last of them as a green shoulder at a desktop's); the same shot, seconds and place. In B Auntie Rose comes in as well, right up to where the lens stood: it backs before them into the room"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "ending D",
++  "kind": "lens",
++  "from": 48.4,
++  "to": 59.6,
++  "most": 175,
++  "why": "the doorway, the next morning: the lens ends where it holds everybody who comes in, whole, with the room to stand in (aimed at Ryan's place alone it cut Auntie Lily's face at a phone's side for the whole of the shot, and had the last of them as a green shoulder at a desktop's); the same shot, seconds and place"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "ending D",
 +  "kind": "seen",
-+  "who": "char1 37790 < Armature",
-+  "sign": "gone",
-+  "from": 52.3,
-+  "to": 57.3,
-+  "why": "in the four close pictures laid over the opening (filmLife's `cut`, z_tail.js LIFE54) whoever stands in them is drawn from their full body, as in the chapter's own near pictures (v26.5), and from the one they had when it ends: Ryan 21 to 24 s and 78.2 to 80.9, Desmond 41.8 to 45.9, Auntie Lily 52.5 to 57.1, and whoever stands beside them (Buffer 205297 and char1 33276 are Ryan's, 196096 and 30823 Desmond's, 221816 and 37790 Auntie Lily's); nobody goes out of the picture"
++  "who": "char1 31522 < Armature",
++  "sign": "new",
++  "from": 50.6,
++  "to": 56.2,
++  "why": "in the same shot, wider and turned towards them, whoever comes near the lens is drawn from their full body and from the lighter one as they walk on, as everywhere (v26.5): nobody goes out of the picture"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "ending D",
++  "kind": "seen",
++  "who": "Buffer 197180 < e5c4",
++  "sign": "new",
++  "from": 50.6,
++  "to": 56.2,
++  "why": "in the same shot, wider and turned towards them, whoever comes near the lens is drawn from their full body and from the lighter one as they walk on, as everywhere (v26.5): nobody goes out of the picture"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "ending D",
++  "kind": "seen",
++  "who": "char1 31233 < Armature",
++  "sign": "new",
++  "from": 50.6,
++  "to": 56.2,
++  "why": "in the same shot, wider and turned towards them, whoever comes near the lens is drawn from their full body and from the lighter one as they walk on, as everywhere (v26.5): nobody goes out of the picture"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "ending D",
++  "kind": "seen",
++  "who": "Buffer 200575 < e5c4",
++  "sign": "new",
++  "from": 50.6,
++  "to": 56.2,
++  "why": "in the same shot, wider and turned towards them, whoever comes near the lens is drawn from their full body and from the lighter one as they walk on, as everywhere (v26.5): nobody goes out of the picture"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "ending D",
++  "kind": "seen",
++  "who": "char1 31361 < Armature",
++  "sign": "new",
++  "from": 50.6,
++  "to": 56.2,
++  "why": "in the same shot, wider and turned towards them, whoever comes near the lens is drawn from their full body and from the lighter one as they walk on, as everywhere (v26.5): nobody goes out of the picture"
++ },
++ {
++  "chapter": "e5c4",
++  "seg": "ending D",
++  "kind": "seen",
++  "who": "Buffer 194297 < e5c4",
++  "sign": "new",
++  "from": 50.6,
++  "to": 56.2,
++  "why": "in the same shot, wider and turned towards them, whoever comes near the lens is drawn from their full body and from the lighter one as they walk on, as everywhere (v26.5): nobody goes out of the picture"
 + }
 +]
 \ No newline at end of file

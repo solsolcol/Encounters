@@ -20,7 +20,7 @@ index 6d920fb..4cd95c7 100644
          /* the one cut: from above, through the leaves, straight down at his face (the limb's height, a little off the
             plumb line so his face is seen and not the top of his head) */
 diff --git a/masters/v32.0/parts/c_ymorning.js b/masters/v32.0/parts/c_ymorning.js
-index aab2b7d..ab7798f 100644
+index aab2b7d..f9e9122 100644
 --- a/masters/v32.0/parts/c_ymorning.js
 +++ b/masters/v32.0/parts/c_ymorning.js
 @@ -77,10 +77,12 @@
@@ -59,7 +59,7 @@ index aab2b7d..ab7798f 100644
 -      const long = inAt == null || inAt + 5.4 < T.altar - 1; if (inAt != null && long) keys.push(keyAt(inAt + 5.4, 'door', doorClose, [HX - 3.23, 1.36, -1.6], { fp: 55, fd: 45 }));                 // (and on both, once he is there, where the shot is long enough)
 -      keys.push(keyAt(T.altar - 0.01, 'door', doorClose, long ? [HX - 3.2, 1.35, -1.6] : headOfN('ryan', 0.02), { fp: 56, fd: 46 }));
 +      const long = inAt == null || inAt + 5.4 < T.altar - 1; if (inAt != null && long) keys.push(keyAt(inAt + 5.4, 'door', inEye, inTwo, { fp: 59, fd: 45 }));                 // (and on both, once he is there, where the shot is long enough)
-+      if (camera.aspect < 1 && (k === 'A' || k === 'D') && T[k === 'A' ? 'zv54A7' : 'zv54D5'] + 3.4 < T.altar - 1) keys.push(keyAt(T[k === 'A' ? 'zv54A7' : 'zv54D5'] + 3.4, 'door', inEye, inTwo, { fp: 62, fd: 45 }));      // (on a phone the lens is there as they are)
++      const twoAt = k === 'A' ? T.ry54A3 + 1.45 : k === 'D' ? T.zv54D5 + 3.4 : null; if (camera.aspect < 1 && twoAt && twoAt < T.altar - 1) keys.push(keyAt(twoAt, 'door', inEye, inTwo, { fp: 62, fd: 45 }));      // (on a phone the lens is there as they are: in A it is on Ryan's face as he speaks, and opens from him to the two of them)
 +      keys.push(keyAt(T.altar - 0.01, 'door', inEye, long ? inTwo : headOfN('ryan', 0.02), { fp: !long ? 56 : k === 'A' || k === 'D' ? 62 : 60, fd: 46 }));
        /* the altar: the bowl, the candle, the Buddha; a slow push in */
        const bowl = [HIS.altar.x + 0.2, HIS.altar.top + 0.08, HIS.altar.z - 0.03];
@@ -121,7 +121,7 @@ index db1326f..6355a54 100644
    });
  })();
 diff --git a/src/chapters/e5/e5c4.js b/src/chapters/e5/e5c4.js
-index 5e881cb..4682926 100644
+index 5e881cb..bdad038 100644
 --- a/src/chapters/e5/e5c4.js
 +++ b/src/chapters/e5/e5c4.js
 @@ -10253,11 +10253,12 @@
@@ -177,7 +177,7 @@ index 5e881cb..4682926 100644
 -      const long = inAt == null || inAt + 5.4 < T.altar - 1; if (inAt != null && long) keys.push(keyAt(inAt + 5.4, 'door', doorClose, [HX - 3.23, 1.36, -1.6], { fp: 55, fd: 45 }));                 // (and on both, once he is there, where the shot is long enough)
 -      keys.push(keyAt(T.altar - 0.01, 'door', doorClose, long ? [HX - 3.2, 1.35, -1.6] : headOfN('ryan', 0.02), { fp: 56, fd: 46 }));
 +      const long = inAt == null || inAt + 5.4 < T.altar - 1; if (inAt != null && long) keys.push(keyAt(inAt + 5.4, 'door', inEye, inTwo, { fp: 59, fd: 45 }));                 // (and on both, once he is there, where the shot is long enough)
-+      if (camera.aspect < 1 && (k === 'A' || k === 'D') && T[k === 'A' ? 'zv54A7' : 'zv54D5'] + 3.4 < T.altar - 1) keys.push(keyAt(T[k === 'A' ? 'zv54A7' : 'zv54D5'] + 3.4, 'door', inEye, inTwo, { fp: 62, fd: 45 }));      // (on a phone the lens is there as they are)
++      const twoAt = k === 'A' ? T.ry54A3 + 1.45 : k === 'D' ? T.zv54D5 + 3.4 : null; if (camera.aspect < 1 && twoAt && twoAt < T.altar - 1) keys.push(keyAt(twoAt, 'door', inEye, inTwo, { fp: 62, fd: 45 }));      // (on a phone the lens is there as they are: in A it is on Ryan's face as he speaks, and opens from him to the two of them)
 +      keys.push(keyAt(T.altar - 0.01, 'door', inEye, long ? inTwo : headOfN('ryan', 0.02), { fp: !long ? 56 : k === 'A' || k === 'D' ? 62 : 60, fd: 46 }));
        /* the altar: the bowl, the candle, the Buddha; a slow push in */
        const bowl = [HIS.altar.x + 0.2, HIS.altar.top + 0.08, HIS.altar.z - 0.03];

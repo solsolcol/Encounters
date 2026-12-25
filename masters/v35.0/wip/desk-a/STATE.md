@@ -135,3 +135,6 @@
 - 05:53 UTC L7 CHECK 4 ok (25054259-DESKA). HANDED TO MAIN: out/LASTLOOK4.diff (2fad440a0664) with judge-O (6 pairs)
 - 05:58 UTC X7 CHECK 4 ok (25054436-DESKA). out/TAXI.diff = the taxi alone over LASTLOOK4 (out/LASTLOOK4-AND-TAXI.diff the two in one). judge-T ready. behind.py second form (the first look at him from behind stays as it was): NEXT step.sh B8 L7.diff behind.py, ask, film, pairs
 - 05:57 UTC B8 (chapter 1483e1b2367e, check 25055505-DESKA): D being filmed on machine 2 (goB8.sh), pairs by mk10.sh -> judge-B + b10p/b10d, comes home by r141 (slots140.txt). B7's pictures of A at 40-43, 96-99, 103-108, 124 hold for B8
+- 06:06 UTC B8 CHECK 4 ok (25055505-DESKA). MAIN has laid LASTLOOK4 in the working copy (chapter 15f12a9865fa, not yet committed): TAXI.diff and BEHIND.diff both lie on it (parts). Z8 = L7+taxi+behind asked too; out/BEHIND.diff alone, out/LASTLOOK4-TAXI-BEHIND.diff the three
+- 06:12 UTC BEHIND handed over (out/BEHIND.diff, judge-B, 6 pairs). NEXT: the camera of e4c3 by docs/V35.0-CAMERA.md, in cam/e4c3
+- 06:22 UTC e4c3's camera: my folder cam/ (ch/e4c3/base = the pushed tip + PLAN-B's final/e4c3.diff, base.js b6ecd5e64114); today's films as sheets pk6/x1..x6.jpg (every 2.5 s, phone); addresses r150 to r161 in slots150.txt; walks are run on machine 2 (/root/da/cam)

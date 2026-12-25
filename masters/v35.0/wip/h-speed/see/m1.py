@@ -49,7 +49,7 @@ function seeFor(ch) { return !!(ch && ch.render && ch.render.onlySeen === true);
 function restFrame() { resting = OPT.restHidden"""),
 ("  renderer.encFront = frontFor(CH); restHid = restFor(CH);\n","  renderer.encFront = frontFor(CH); restHid = restFor(CH); seeing = seeFor(CH);\n"),
 ("renderer.setPixelRatio(pixelRatioFor(CH)); restHid = restFor(CH);\n","renderer.setPixelRatio(pixelRatioFor(CH)); restHid = restFor(CH); seeing = seeFor(CH);\n"),
-("const OPT = { restHidden: true,","const OPT = { onlySeen: true, restHidden: true,"),
+("restHidden: true, restAll: false, bandCull: true,","onlySeen: true, restHidden: true, restAll: false, bandCull: true,"),
 ("""/* v15: A SHADOW NOBODY CASTS. A light that casts shadows puts a shadow-map
 ""","""/* v35.0 (seam 118, `onlySeen`, above) */
 THREE.Object3D.prototype.encPart = null;
@@ -109,7 +109,7 @@ function seeThrough(cam, C, near = 0.04) {
 }
 /* v15: A SHADOW NOBODY CASTS. A light that casts shadows puts a shadow-map
 """),
-("  cullBySphere,\n  loadFail, ","  cullBySphere, seeThrough,           // (v35.0, seam 118: what this drawing's lens sees through a window or a door)\n  loadFail, "),
+("  loadFail,                           // v15.1: a model landed but its placement threw\n","  seeThrough,                         // v35.0 (seam 118): what this drawing's lens sees through a window or a door\n  loadFail,                           // v15.1: a model landed but its placement threw\n"),
 ("  return warmWorld([]).catch(() => {}).then(() => {\n    try { picsFree(); } catch {} ","  return warmWorld([]).catch(() => {}).then(() => {\n    if (seeing) try { see.ready(scene); } catch {}\n    try { picsFree(); } catch {} "),
 ("      warmWorld(items).then(() => { try { picsFree(); } catch {} warming = false;","      warmWorld(items).then(() => { if (seeing) try { see.ready(scene); } catch {} try { picsFree(); } catch {} warming = false;"),
 ("  try {\n  framesDrawn++;                           // v22.0: kit.smear lays only the frame drawn just before over this one\n","  renderer.encSee = seeing && OPT.onlySeen && curtainsUp === 0 && !pre.on && !warmFrame ? see : null;      // v35.0 (seam 118): a frame of the game itself; whatever is drawn to be made ready is drawn whole\n  try {\n  framesDrawn++;                           // v22.0: kit.smear lays only the frame drawn just before over this one\n"),
