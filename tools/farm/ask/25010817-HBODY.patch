@@ -1,8 +1,632 @@
+diff --git a/assets/p55cheryl.glb b/assets/p55cheryl.glb
+index 40ea89ae7519e93cbbe58c73061e7c1d5dc90f35..182f4fe80f271a3f06992d83ebf65b62fab47d01 100644
+GIT binary patch
+delta 16067
+zcmYj&2Rv2(ANRS#9(UX0y7qQmTiIl1U6L(3BV@<5vrFQVk!%tvlod&+jCKjBNT}>m
+z#C^{F{h!zKdcH58v+vhApYs{-&p4&sm5{4hRS-`9U<VT@007u@NdO;|!r8?MIhItk
+zc~hRM1civhNknxGs+S5xulO893{Fy3QvUz<l-2&<9*m@{N_|0u=>7LQa8I4;sRGfb
+z{|rY`*3?i|kt29V`T6-qI0pL05VT15%#t9R5O7LmWvXWe#E_bt48bvIYAC6wQL8f{
+z1ZsaWgdIGsrb4Ywfe69Xlr&YT>&cKn1`Rb$B_*nB3gir2MN^eTMP)*wn1~uAB~=X-
+zs%|Re3`|2!nOdI;ImMu=q7GgPO@nwcXsD~Js!=V{AyJGPs;ZirYSb@j5FeNtkw`U5
+zhs1*anFL-snhqW#si;upGaxaH;Nz;0l&LKl;GF8<g~&|sAW4a+tgLb`KNBJZ5l~ar
+zBq}G$B@n#h&ih*WhWeimAZRITD5-0xDN(&LAhH*?FGB8ZUxdyMLo}&gLQo0nkU0!-
+zZ=eaP1*IQpfJjh1Ex{x5H^C!NO%>|HW+>@i#Vsfd0-pao4gNyU7KWhm+rs?lr?;A*
+zB<i_#s6TxtydB)R+yYgh>fMG)+-tRi@!(+ZdBrY{`NKehgTw$5BS=gjF@wYc5-Uh-
+zAhCnQ0TL%j2#}B<p+G`|gaHW)5)LFTkhnqO0f`qRK9KnDjrj}cHxVL?+$3}cue~e|
+zlQ%y!YByEA-JD&0RX^D|+GNlLnj9C9NtHngs$u$2C~{<UlYy8R0T&kzc+gNdY9vz7
+zl`x)n{Y55!@&(3~K+Eb%hh}-R3%rk}?`&HqB_*d8NLps~Qn!$T>ZT+9kWY$|^HrW=
+zay#k5M$p2qiTHq${zivY%;?U}?I^(}901fA!)-kA00f_bvjm($xn_?92vA^H%*epV
+z#KbQrC(DN#juJE`eA*At4D`L@{&s7cL53^nrsMt-#3iFW-@?fv_v&)p2ZlM+_b5Si
+z!d)db0d|64N!DqG`u(M!w<>Q<f1B^S6h(Pd<<aJMq?RvFC87ldA-2?$XhD67`;gDq
+z+h(1Aulh2map6M7cY4osi6wNGw{nH@T(uBQ!op+#U^nk+Q&v;DkBA6H-4+6v=s}dQ
+zL86-g-~iq*;<Ah>q!wCSK21EkKK1*f91rQ~H_dFX){yHrm*$Xbitn!=!70Ee161gj
+zOB#wmSs~mgRs|!wbCe*1V`|EL0(?9Ico`MEn3RkZo(BnD56;XE!07w{7ofg_e>89`
+z`QCYchq}z3g>p((7nWuI)Kub2Vtl$b`SIwdOfGAw!Tsl-0Nkgb;9J4-9#4X*6U`gq
+zON7N*wfrjHo|QclFfSOg|LZxvSmK1q($dDKUzDLvog<l-5sQC)N1vU8C)`ZK*f3N~
+z%bl)&<cPcSSw5=mn=iYUXcS+=I#Wr=&9Rup`onb(;$jj0#o51BzXC#FBMYC3d>-DY
+zw%G)F+tjZf-DkOC73iSwF^gQ^#K!v~*?9P(L~In^v21F1Xm>)sD~aJiws4r8y=EzR
+zmj95VarP67!E9$H%&Gr8d4CrE?8-x!Pj<#-<~HReyVu;Gk{gK*ME6nKE$h6?95>xm
+zGTIuBXs`e2Ax*L}jgXA&SS%M7&Cbfm%8o=MIXBiPn*5AJxRHa0W#tRAwgdzM0RTpR
+zcqkOgmgZmshneJL8W|axWceBSnRw$d6jhQE5{4t8h*0?RgMce8Lhe4+39kgF^3w_*
+zEmrQxF_^z`vtUl&e)vTVTU9KnVlG~@BSuiNhW6a%D;!brIykT5cmKNIV%KexKateS
+z7WW2(JB{C}ww|R%*S<Y7Y+LfJUY~r0DwJ#ab22KU^rYZQx1cm2oBzlLc{L~*pnz`}
+z&;x*E0N^lhF^JEqW^ISV2?X#S!4nV^#-6N7B7(OEE|GXV1PT{3B0#e0k|6*92PFgm
+zV05ui$ees{Sv&mudA~`0dk;)3#*Dq?_NcV7=>eOef*A)-m%ZV}(Y<Fz7cLRh6j8G!
+zA;nxLTy+DCZ78p<-JV~H$y*Ie!#T1Loy?albn<AeDUxME?sNHAo5eq>srrZ4lZpi2
+zdDPXoH5|V)p0wL+!t~*X=Lq*p?^ih@`gc85dy8M-zDleJdN3y3ANsaI^{2KAGb5~b
+z4x_FcO_|K_F=<>wo!IWOtfoGAS6J@yJymkNal0+oGKfSGg?}(5&1%=`HekHXvA=we
+z?HA^^ejaLgvOeUmH-;mWiOUzC=H_dS+%!B;@@;s-#F|;b8msq=BV{#W!^3m-rTn#;
+zm$yAW)46b3!fD>~%h+j4Ykn_jc2q|b)6X0^UgjbGjg&p^PgkBk(2h@d{Vmqh%XMnz
+z-BmVqzduhXzNSxvl=}!h8A~?Ko7+-m%;pJsGOj_$u*yrua={XW*y>b20>*aWmA$Y&
+zmvvCXmcLz<krYb`wK$hsdbavhVM*su?3XyCPA`R5He>921zbd<;b8A=k`ljm+NVt?
+zH600<B#b!S$$j(BcMGN9kGYa;sKDvH5&T@nW_<}or+Ei$#yVl4<#YM<<HE5v6)u*H
+zZ@aWN&4rCmK6fys=WwMJ+N4MrDL$#<pRWmx&CK~S7*n+R`?jBfhGX^c(9$Dbzf>Ov
+z{}?x3f|^MnnM|gokjZdxkW|TJB2iV9>>Nk7B@*ppkld^=7;LSYE;)EO0Bvc>Nv0U1
+zrD}jwhyVbY{|<wZ0h9-fVVBGUUWtbrfp%!65RO9{<FHV0`~ONDoz=7}qPxK((BMpy
+zo~mo&kIUyj^)|`Qn+fL0-3_%va^6tpFmZJpc!ozP3=XQacD<*#I|s_`>htih=(kL*
+z{9YSOues%3o{yoNM)bK)incvBJk)OaIuc*U>}347T}bv_J%{8KgTKXJDR&>93>qQ4
+zJjmTTC;#_+Smsn<(+ni!?cJe+3kJlS8O;Kt0*AXKu6uD68c$@U)SP`!nfyCncDG+K
+z^+p+&U1dj@={3HI!<K*2e)0;f9M7EEPpFo#E{Gg6tIJ&EAyHt2InmK=m#aag&!s;w
+zzt1@L>!1K4)Obme`{bo>7yDw2-!{iTtKR!#r<Jc%d^<70hdTC#|J$)I|J3PRSSw5I
+zb-5h}V`pNO&~Uu=d??fL+|;v-@WT0O9-@Vr@d<T)EFVf!S5;9Gg>`M+EB1)%IU2dv
+zviq?4Zw{YXhy{fkD&llDgv^UZGC~o&B;DiwiM~W0O9yi;Ej<GvL9ZKMSN5OWq^4w-
+z7nZ-;`u?gp&dJ%uOjneRStI&Na>V%{6EQAUP6gB82uE|zU>lSRa<rmrsIvC!YlPPq
+ziLLp?Pp$u+{hYMzm!5-<+1qZ}`dRd;tuPgqR8|eGyzQn$7>I7mUb`E8Vt=?Jhw16+
+zP;{TpRWaMbhxRRK=cVJx91|qy`LADk<WiSML)2DStv_}!%fxghuLsv3zIyg+g-osw
+z61D;GFj#U<GH9^?=9*N(e<lqSm}GsVo{=6Bz~cdCfa7fMR0<p}12-@bGcXFsYH3LK
+zF`z(^C<qdx>J%48wkMNFBvlLw0Eh%16C(pWYYhYr3LO?SbIG6=1Wn%m^@0KuSFXH!
+z@>$&J;NB0d^HtBfnj>R-b7`Yh=`UZGqc9t#jqt)f^{BMp3Oj+lKcvcU=N_AC(M#Fy
+z(V>m=6t(tGE?Q+?=GN4h*PsaPizoF}zOR5xGdIiVe7`VoQt>$REp5Xtwlj*JA((HC
+z8#l$CDoiNPoN;M*6u!N@qy6B`O4<2SCXU}Vbi4W<H;<Ir9nVGM_uuMywB?=}8L5Fz
+zb|Zl2b3$R|L~mweCZ~%Uh8B_@Q}4faPq)<#y4pTAISPBJ;k+!v;AJF6X}eJ#oQ`Sv
+zvw7@a<_lX!Z$<?znXj(9jBOVGQue96<W2m_)Z32*`h#{7BUfw3)=G~{wzk@8&}cW$
+z$`@XdxR~&?Ek7vy`JGScCw_Rqps``RSBlTvE_pMsq<3PZS3(CTKqkV;3a`%gRNTt;
+zu-eQWQ+pzrhh8bT#OqT$9z?1Am0$2Mv9mPu<Y=jS>e-ME%B#rj-xo1;`p48Cbr+oc
+zWL|EsW^Jc;U2G#mg7%mYy3iNX-tb7(7kfdud&%I@N_pztPt8{@$Pw4AX@B(9ooxKP
+z`;PuWP$U$F9BEIAo9VfyghByuW>zE`%Ok+Y2l{JH_8%>+Kbq3<A{1x<UOkR#BX;ri
+zQ&t!QtgVF+l9S^{KoW^01_mY;6u+P#FAjqO{Wu4xZwFB%avVxnL{x+yQxrT!I~oPW
+zpN9)iB*l?cm84ppHb5|{_DV(pEk34xAbj*B#g$dgQf*a{Pzae!nxOkjGjM@Ng0@T#
+z+@R21C?hyCrTVh(#_*792gCH6Z2hmDZ5K@LCvjRnit>||V6<2~DcoZ<8pa)N@@FV(
+zgT+B!hpE1E({QbPd)Yo+saxq(cG;x!Lm3Z6r~U~1<gqv-kCzRn!fSvBrdMAJ3ri0E
+zn>^P|8Cu}VOmS5+Or6Us9J`NJFDvhYQB-7R>eG6hbx8}(FBR|H{!^E@#r0QA@M^WR
+zanTKC$vM;ZK)n%2bh4Gw)7aNj;vajZ`9Em)zGWCorql%-f31yeV7ar#F3&&zXq8`S
+zYFg_zJjr`ZozQyb#viUXeJL(RU8khpbNSv!N$VDFdRA!3_OD6_N7l7$SkP$yfHRb-
+z4Sxkofk@eq8+0c89lIU~SWm6~8qyHw@^pY`UYg-AwS)3rh-{wtRbFJw#LHw>yu$Hf
+zxcjNvg`JU8H8;t}UEUU^RyAUGWFG|tIS`VrvIoqm^D}Y^C@T>dR9)NxqoU5(J4I2;
+zvjZu22l^h44PFmFA&=wXVurA>uu|{_Hd=T%N>mgBVdhd$QBc-W5#u7r$l>uq5*iv>
+zMg|6UdUAM9tjsYJa}ymgMiy0FUbK{kfdl~M<U}IbgoVX5_03#7PU`Dw8=uq^<wc<+
+z^$pcEPZ%2#aVQ*$g#p4TrhsQh$@22@<M{azC?-w;Jb{@Qn3xiC_9TVQ1(NPb3qvby
+z)f3ulWU{d>5{d`l$po3E8#t6c#~TJ1%+?J^RzQM26{%+c$Ac0>$7{)SYXs>12gK;c
+zNe{3DbpBg|GIdCY@Bip5H8KtM9j?}G4X(z&nrzzsG1P5-Qqm;+nSn^yn3pC+Xa3za
+znqXZe*I~WXYE_<0!-RXlTg;L2=2P>=YfCM2HXqU?mVK|WeN68ax#c6u!X~IY5^Vk>
+z^<<LbyQ^ZZA}rP;Osa|T);U|I$89t>F*_0WQzCtG#}nq_w~Ip8<2Knm84yml?L<@b
+z_qq6ty%cK58h6}Yyjc%PDs+<eqbNQJ)*>u+Ex2lBuOmZ(;m5jBH)jfDj(t%({rf1C
+zdRq7C!rjXiO&v@faXDR~ej)^}62IM}GkCaoe*fLSGNEci8K(@^KgglT$(>(#Fgy-c
+zd32Uu+V#Is@D9C`m+*tm1P4oVBO4VV9^GfpFN6+vHUB*<7Z)?I4hp4cG0J+~+IeUp
+zZ1rTTp10)F{hDOG<X6SdW;T8={Q5e!@$YCf)Eq4fvpxs;V7b)UT{X4!_ko{soUTCZ
+zDFp=~p<!F0bK~zWx>yWMj9kP0W_W#ebf}9VX!PjgsvFu{PBs7Av+F+_T9=mlOG-PB
+ze1%e1R;N5oEVVFa3NHmB0x0|W6n|pMyY<f42nAJP_a8Iu#WN!pxGZAQ&Ul=0vvR8c
+zaL&8!dmJ<JWSS;BJA+yAqphFcJLJV2BK%DC3{0c1*7Sdv8_tU`#cI_|wB31mziH}i
+zff(BfIul|ntZwv_XPmwCFqG^|CNl#JAfigvhX8m&R#p}suuR2M+5tcYMEnK@1_UIA
+zNH>%yV-x`j2V}C6p;F06Bo+(=^pSWdGair60w8b!z~nz6W2TECGd(Dzu$WOFq(g?r
+z6w7zKPcc8s6@P>)dF1fm!tv#Rm6<x^UC~XUlxFwXa!ww1Tfu1itNhzZRmRqRHW{}D
+zD8UtP)$`qFqbuS6Ze?s;Q1?-ORADuc-Z=M4uF70SE?DqM%G8<bja#Hugr(>9XJNB(
+z_KDq@=?lEk7Yn6brOY=R=68R2Dq_5bSp?@h7#zykpS%qCYp&5Z>=YBF?9K>3x>c&^
+zl&ZyS_3-n_up~o`-oOiK%-D)N`P%S@Bu>h){FWpaf@W|=+R3<=(O2H?F6d}-FmN68
+z3u|@D#$yA6`~B4MZ0czrg5U5c)V6nT-Kz0i*Q9gzqm4^Q2DNW@@U<zO3C~wAsWXVf
+z1h9fJwFwtH2FCW^=c6oQJTzWBUVjmuU6gU@OjPBLgWJsJOD*f$4JC(XImEDWlvGt)
+zAb$4jH%9@0G4u+QMd68Be?zXaqaO32?hWY9@XXgOp|oSZ_S!N9-_2Gqk6jG5`rer(
+zA~e)e@3egQ*3os_qJ&HB&A&_P^`l<>q8|p7khMn|KHhg4M&(kb5CXFmORpTIzv26Q
+zYH$yM*LnS4D=+=#(~sGX6+?U1^-{joUthfwp?oa(xZW2Ph7up$le)$~)AN>f{q`7(
+zI4UQ5p15?6SZM>Zj@j{sW7;N+mW#JuIvxD{^LvlZgeDeRUfm#mrzqqtx%qUl4FG|l
+z0D@Et-q;vmATy9%2`$sxpb<4P4VuE!XyZNv7z%~NV$l#J5`u}Vq|En~#So!lbi73{
+z3Tpk)vY%DW0EgS^<8Tg69%L|Jkda!;hO0W9hyk}@7_ur6vkA&9U~8lY2!Kfmx+$bb
+z2H>FELvVu~IH13fe!krMH^;N9Vr+HT3;F*@PMe%wXYW4i6&OqnpUF8m0Z|lpUZXH7
+z<OcuQ@A#35YhuyAUvT+`cxJjML$M*-tg-zi-ioP%+WQMjoek**ZmrW6#T$ce;k)`~
+z(Klx1HHt`aoSkP+eDP+q($BT2KGf*LeaK_jOJ#@=x?-RB!RV?<=e+UrjE-U9(HF1Y
+zb#NsHEj_?;Xe880S4;5mfBIJbRCr&P@&e+0CIZT=GxXN(Ec@jqXU@NrsM{v(DOF?J
+zED?w=)8r>_!}-6L_x4Ns{aE03meGGU(KuL@j+hVM;O3t5x8Ih0-QAh6-+OpvFPQ#9
+zA}`&H|B!Cms*~>1{9rxki<L(U90rGrd7=Ou2?IhR6qI1(O~6CY0a*m755>=@X`6SD
+z)^UL0#;|jtIk8+wB$AUE3PYecI1nr_7!w1887m+oCnd!5N5si)`lw|Mi9~1SOr=$V
+zTn0TH2#ru2Oe_pACMJ}ih`6-4AnuK6$^wnnqs%SHi$Sn*a&n^S&<ig{!1M922Q?LJ
+z&}c{ANIDu*=Yf%228wa^N@5HHw98X88Ulso;=$4%1&!q5;p4#~xww`99Qd|Dw<Zg^
+zJ@5@ffs4)Jg7=!mg^oEwXw*`YPz&|a1tFG`v_b9*J(t~8S!4M}j_y`klx42o3{4ZG
+z*j@Safhg8+sFaxcq@Xj|lUM_JC;f^?-u>-zO2yd-!OQYu>@Ofruef?Hl}0<e1+3f#
+znMt8hD^$RlEfeW8ua<`&$OV1Zn;5AyU2WMfIP!Ur&%dZS)&DV}N!a1J|L)Wc(?>o!
+zCF%{3HQ8_3MGVq&c~N+!uTR{HuGRgmaJbLn=6PpE`Yc-wjn>{q^+*(IH`(0We7?E)
+z(%imNHo>J0<O(f0N{vfGK#ahLX6FL4a-7VJkpD0!KQDOl{8~$k9}a`VAy9sK6XOK9
+zsV5m_1E=yQ35g<y7#R+Z;QNR4(E7i7H%$_{dy<AooQrv@C8AXtb1^vL0NODV3zbiN
+z*%9$wur3Vi{X224Qs>~tt1CZ)Cq*Bc{uzW1&iqnz*JO#e`2P8Pfq%t|;!@V_sRR#W
+zvc!Lr&Z>h9X{XQ`(!Q2{>eedj`8H*3TV*e{xx4Hc8@ru6ihKrBqaEo1wtij>uYUOb
+zwXiTAZ?;zd(cOJ>wM6okjq$JDt>LSGcQDR(W`y?EPN|>tTc%OkslybZ8a<lbL$^Q6
+zn)w_YOq_BG1Oc=FNQ}%_F&QBqJ~S%?iWcHxhB2{lpb!gvM20wJ6C(svEXxxGH_0&~
+zlOfd5WFbq=p(94x(GlG+{CCeHTHrkgr_k>?O|dU^A@=I!B9r-VlE%TGGNL*p7;ANo
+z4~)YX%5HzpNmqUm81nE%5d$Bu%2aI|>iMG!Hxo8qpDD+&ML$Kp*k9Cnd0d}jh<F7C
+z1E6?NQs^w!nQXim_(j*`PPH^U@?GKnJzbaKZASNV{8e@F#$qyl(3MEhz%VJ{84f=0
+zvDeB28hQ&3faMFd<}JUo8}H@)T)1h;y@>veJUejGBkHkKp}W>J>xAnK6^$nBXylJ|
+z{TNW2XxyU26PmJ;F4yCsLtoOgwB}9)_*fgM5YWsJ1~y^akjK?;aPI?7o8tNCN`u65
+zp_u^~8_t1D#!>&K3TX-sG1C6g;QOHdKmaDvQ1THC_7?y!Sx5hSmg7P#r)GdqKp&Wx
+zn4pziij{a^Evo%`PkXY#i#NK1?SxNCQu@vJYM)dso?y<zkK(s~+~K(XdnBpk{d3Rn
+zlaUFBrjUVhqioEl8Eu@sPu2$sY3WfWM(6)#|C>hVl)K;zi=gETCN>lb#VshQX+<^^
+zXW${=IoZVZo&5b>PAa19LeB?#pEf@RR%FDu*rDL1IBs4H28H1lk(3nW=U`x9!*HXR
+z%UXiS)b4a4e+rD5Zu0>>DE)ndPeva$Ah8d@;1fd=z&?$Ui5X-c?b%FjV<AI$T=u=;
+z($2RLaB}&(wX5#x@uWqsqPC(Jo1Ut*kPUy^=MGDonV+1Yen!8wP#q)AZntN{3>LjZ
+zmxuQ4UnK6UO+x&H68UN50H>fy`-x{1jPsyQV?3WwZbWPwJ4|M|X1C<8Oe6F3$WAw6
+zj}aCfL*b~5R%Pf?AmXjPmm_Tqq>7f{TJf>>(g7V@=;_6e9Sz#tR|BnipI`bHEq{2N
+zd{kE0X@hxTnxAAGKdq8Dd-(X`U+sFaS?YJc)F7pUwR3y5ksm$7*Vw;`?&zPRjH#Kw
+zG@YyS`kDEC;JSqeKib61saCw{_uG*+tqb=(iX{m5bb}~G2UAQ+bS|7J(}<Lq`6)KV
+zjw;~OHSdhPda2?Ls%Td`anG~+iFXHwhIERa#P!g1W-IEl*()~I_YG5hzs{D=dAF5h
+z=j7emeJ3Ny5FKACG*V~2W$}HF@`>|h>+1Q=q=APIH=VBch~?jW>1}S2bL&xB(I<t*
+z6O#v=PehWAU#b5h{IWHKa<7=f;QmtgDK(psT+OZvF_J34%ue{NOqY8Lv<nt<KBc?b
+z-xi?5(jTw2ygu=htyF@Uoki~3<zpL-3m(>KzaAv#7H3kLs8ZoxmhAcolz}9QY_F%x
+zBk%gpGH2~Aa+d@egW5N3<AcxZMhYuWSErT7zJC~19M>W+7RcfGJDWcxE~}-bWv%ZN
+zjh2pYr}4?jA^8N*bs`vhqN<ZUiA01DCGx7{$S42>!4T1=O$HdEn2FIA0ELHwA_V#|
+z^b$nE&%i(rLQd!@oA0AUq6uOIF);%I1PS-SqfI?siZA^UK>`FlG!g~%A)wHHetKY5
+z0ENWZqk~!u2m}CvK_P)HT#W4`BPSY*WMsnd^J3VTk*sit1AwE$7<yLVh`vD=?G%te
+zqz%gU5NOcAu^u1D@zH>%UhN_GA?0evr_pq`%Wv*YG>zm+n0;9OY3L~2{@A{;c0HjX
+z=<(8*?}K5gNpg}>d54NxsRL{m#ciC_IJEiD_UzO9*C4_U*1IxawfetYzRIFdb*xH8
+zcnI=zo8`AWziytmN%ar?!xcw%ALi7o@k=^V@nx#x?l$X}UBjcX@z)xmlc9W+Yl8f#
+zknR1v%m=ZLopkD9Nsoo!bW}8%wN7J?*Rqh!83qLAG2RzjMv3YC3t?%hLOY4?e%b$G
+zye5~pY+v_<r&CBD-Tq?R^h;{tv8OS79QbD%PZ=u(x_(crcxlyNc=;^P&V=>MD&a(x
+zxpG!{ZoHwfO^g<u3!0@quK-rckVAD7q;Jp3=hn}W>4DV*9mW(=<yW`KipxjCc>VUK
+z-fJs4f0^n&w7)uQ$b1=fX0hdpAXCO~+aDn@<@%8_bA8J}EX+JRpV6~o7eq#$T;_`B
+zUUcFyf!(`ov&p?1alh`@Qdhyww6bq=l)&kSQ7w|(=c6BVagb+AOtW?yZ%_ozpONf%
+zY|fY|xIZX`$l<&amudAa9Y6W;nyZ`#-s$j!+4MUITmCZz>ZJPRaXhrEBI)RDjnP`v
+zL*=fFech&i0w+S5#V;cUTN~YyzdxXkH#N>^i*bfz#TPowF{3Vj3-$Eun`=m^@)u`2
+zrJD6Qk^jNXD1=Y0l#=z$2Q6z95FW8|2#fF{7`Su{kixk3L<hkgZ@0fl1Oh3RbB3lS
+z`4@#k2!IT0Y49Nk$tcJOaY5{{M!53IXm<EV2mnQLfrv{0FTe?BWM$<N;zF~6l^s4Q
+z2|i}-vVopRP`1GmEFNuS0I`R+Z2YF|nIe%W+$EZi9|WaJvE`9MW9(y;kVrjT;=&&D
+z25l5TAVBYfbef$%h}4`%%omwt(P$2A4uZnm7#s>Ch+z~{P%|=D;$a2!aCBpxOqXzE
+zI(?Z;U+96dp8TJz&u?sTZwnIZh>iND!4Fe(!<WAwR!dd|=RPYW;?i%Y#87_!zG75X
+zc{aL3n8TKHG}nqdq}W#8Z2662p=`MNf@8E>Kb4w?xoW%-R?y@#oK1d;{Tvp{b*Js&
+zaA#mx$FIM6p^Q@OX+Jvae#V`8?-YtOjVsW%&y1A5<Sf!UVJ%;oukcQ1sx<DMT*{r<
+zKYJ5Yp4(pc_T*2erh5rFU;ODyA#`(HO=*pWzAJkD)NiNwxE;qE|Fet*tSV1_S?GRh
+zT{z57M;X2~wH}YmPk{6ca+A_x4+~^tgJ?`vwfbgNCXW~92Cm<J)xz)W@cq?|27BUu
+z%<0>%BvX@_;WWFTUV3hjMsk8Lwtaa$esS(ADeHweXZYn%XF`K)vr~Esh5Rx55=)C_
+zDQ?Ab>*~*m!_=9TciX;NLg}hNYL>?bxJ-`w^6Q@!t^V(r*8DjGEH+(_*}B)IAKwqF
+z-Ci{O_pPp@LTfg$%E+DL5rX2t?SH7V$a&28m`{34LcLRa$fSu{am)viiWbI>-<rO8
+zY>zHAUr@UnRX=@02+;IB$fm?31AmS}DDw&?qnbd{y?@lGf}pRvZ6A7vswAH~*X3W$
+zxa%)#JeqeZ;&#1pCbIvx>O`Q-rH3Q?8JW~_T?-G5n>GJ<wit)ZUw;UDy%C=D=q(GR
+zqrj|s^q6MsFX}EcNB_5>@UeqI8cm!ei(^B;&;nRCMQB8c*5~OZ)iBELAPtShf-wk=
+zo0|iUM#H#4c#METIJiX>#hDnP5C(8p(Z6i|nM7}DfDj`Lj<=4tHj#mIV_tA_adD!N
+z?5yBLEC`%1i73g-24!bQk({L&k+l)68%N?a8WxM;<rNg6r-8XexDhN2Ao}EB!(f>4
+zNck7?l-EA*SdH(Spw<yy(E^N&?2Hfuju(ewV&LGFC8-nboplA-@ysH|A`b4}N~n`j
+z1I_vlu3D#~PwSv@q!SrKZ9oB+h1aFp{k}uVtx`XNG6W8Xz`<m-n1%!v%7VfPaxe<;
+zppmv@2e4h?e|`X5gC(^8+yn)TfawYYumAwlSoIN{77Omv{s)AR$pGXNoaW9v^j}C!
+zqkZVAK`tZWtat#o`Un3iJdm5c`8fIfo%SY)WsQ$lZ4U`)7Wa0c04nKUgshQ;uQvO^
+zir%!|ms?ynp0VWNr^W95IOZ+dbR}D0?KsQ5pTtw#lm~CJ4`_TnkJbu`i46~~6#QT)
+zHROjkvQ+xov14x-1Ut;M_DF~nM?4pFrpj>LE{w`K+UY;)(%!I7dfS?H4R*!5ocKvw
+z=qzKgNv<yE>%ANwCyR!MAH8D5iA%wgqmpc!XO?mmbLWt-45b@t17DwtSO2TPe{=nc
+z*X<Q|k)ueb$k;G`6;_9vebTut&Fc-h+ak(t=zc+vqn=z)Yf|@(!T4RJ=*D|Y1uDxT
+z^gL(=ze^}!aaQ?_G1}rNroipatprURTu4F7K!Fpfb^5fqo`#x+3IWc5Rv<9Q+eW%D
+zp7OR-MnhmwMs`+q9s+@nl|{tZ&0diKEk;065c29IMaf<`6b1t&gI`wH*ifH{g2NHQ
+zqQd-wBGU4b7*07YEe#DNIRzDEIRY0uz~Ee7=9F;Q#f%u$r5*IdM9>i2+$b#m7mfB;
+zCNtBNU=emw5-~lZZfluAqaktp+z19{5YY3W+2Jf01cVdI3Fh}+!QwPFP!wK%ZXVi^
+zUfl0IS`C4~^9PG%5mqFD<vtA~4IxH0Zf-U*8Eoi)17KZ?Ze5f0{>$8f)iFBAfTQ)m
+z<$vG;T!R1uPG8Y&&R%O;@%Kk1{R)ex^N#zTRsPg%CpGC->Uytz{nExSnc?Z19+oOG
+zag?$OVad%fv!?>vXx&@CzE8D0e?OzBkLsSAxNr0P-oS(53-gz<^m3(s1%0WtDHpK)
+zF*$L(<LuB*BrOhDcwwQvYj)rAS7nO7ZE%i>?$ckB<DV8qH{<H`Q%b5XWCqzic@#V-
+z$NgEAW$K2Q?iDkZLAhrC7F)r4-^Zl=A`V_Zq%0OHt1&hIVmf&^JdqfMaCefurBEFf
+zD6R61rDS*WiFEaO;BL8=Xe@f5v{sEF=WdbAt-a8XagUY=KY!Rc$q4TfEaZD@^<a1G
+zO#y$IaSpE@ro+IMyYCYIE3mQ(Zp#$b)YlO%k3863dQsZBV15{>(Dkamd}T-(YpHKe
+zIg=lQH+0WjY<lIgx_%-wz^&#pDj?*ARqmgkhbFqIxAopP*9S8DK|Py%OEtpwm36j0
+z%aMwn^}C+9YH61myJJ>unN!vHrJwlVWo!;~Z_aro5pFiy=3R7g=gFG{4YDrmWTThD
+z<A0Ob+*_ynUd_o3`+a|I^u@feK+;J0xhJK|FjV}O@DGk)>18dV;i6U$D{QUm;LpO4
+zl11%a&uWtv?`3<mUC?osxRz-RzIj&_T8Qs$W7qVVd*4J@u`%N{{r2L$pNs2<jX%5)
+znB3P=75aI5<i?b2i1vGNqWxG0jW&1_#=^!XsHjfTjSB17nO@nutR==yH?We1h7@&@
+zZ<$HK-5gV>_8EO<a|87)-ik+eCi5U^UpQE^$zRj8IGHfAlH$Uk5tUXI;b7z<2p|Dw
+zE-oyO)G-?c0+d%oSQV_csh<#JSFt%2Y#>JvQ&1K_vO+<_&CSG)<z$wE0E}R*g%x1q
+z6_F)-SU8_J5l4MfsaDgS>_bsd(lAn!lao=<kWf&P!E>=Qg0LB)8dGL(y0Nc^#sUx+
+z6R$81f|U^yKm)w;wBPFu2JkF>dvz2BX}NBAou0(v=0<=eP1=uSmjx`J5TAg6C>dw0
+z58Blv*a4^ys4qxBmj*jL`XqEN8Gdx2M^}>nWupFTpn*f6bR7cKOOF{sKS5U@L)!v$
+z>E~dVDh;pGcJB;iu4Hp(cf5A(5pd{tIk<z<b+^7xc|GOWqn1saZoBN&9bTEC{Cq07
+zi;?+p_iokY>E(*<xd0I0_1e81y^dMj2=wqwsu!)PI<F(^Kab*gL)EjlPR^oS>{{Hd
+zGQMXZ4b;214ZH866d7gt9M_s}Ew#4&49GzCbM}s6)jGRYPSuWkEulLdwi>$f2Hu;T
+z(?3&^@KZ=2<>##vm6LxRR(bZ8w0NFQyvG&s>!kvlM0`NCy(A}d?t4U}t&ub=W`)f6
+zaQbyHH`CQy|6Yuw*(mt;rR6kH+{Wt;7o&5MpU~#(!eW9Aj88v4r6Y1?_-cnQoeQE2
+zHPQJ{#j6HUt#)%$XZuESYl|G-Fk<fpX4Jmq`#o&Br?o$lYhE=Oe-p8C#LY3$U$NPH
+ze9vBvRodXM`q;p%`$(J2@j0WpM!dk{fqBqc+0Nq_f6c|-?v{i6nVDG%O!&@P;|~oi
+z!6`Tpdeyo1-IJSMGKu*}t+s+}-J5@O>Vk4HzfU*o_lRT7jvcF{J|(Ij9pUBk^p(~t
+z4}aQKq15|>r<WKDCim37hVdGzt><4X=Cnne-@LY0^>*KqIDH!X%*w?k#SD@pUeJE;
+z=h1L#-P4XDM#dte>2lu?%I?6j%U#1iq3Q`spASg0M76-%)46*uXhYlT&?c~e&(hcO
+zU?0Lskl=x{pfF(a4ucaGIb5K11T+A_+z1>7i~w2TOe{={XdxLf83`<6PhxtDc8LRl
+zB1lPdqod02LMR>WGz5|hJ#HAoDEZ2o#>Geb*I)oZ@fZOL57Hhbf-5@*(3+INpcbWh
+zC`2=o;6o#L@DdVYJW!M%KQFJOyy3|cW@)$1m|uE*A=pGrfD6ga%$!L806fZ`h!k}y
+z0|Vk+AuT-#Y?P8707kqFOl<VQ!T}~;#3e=eQ7iyEnxL#_E`#UcgtPF=12$Ma5Q9(v
+zx+ek4jR1rxIT<)K1-Iz${mgUj{=m(v6)P_#N;fR9IqClKVZlG5dz`-AkqmW>tQOI&
+zdtf|Z6~mdvroG&#D)znUNa#syfJ&{k59-B<aF*}C!Z`8q4@x9`K5%FBx~qBWtgc?1
+zOg(Rl9lY^7F7lDQs>Wl%&y5HQ@mBvrtxaX$N$-}T33J$!*y=9}C8a|`KhJEDxr_S}
+zChwT~6r@NIde8Dlx2%8t6WvU5Y#5X8yrDnm8M6u8klsNY7(R1;W`FbFfihmVOG~n3
+zo~?1j#yiGZrCpyoy%94mdu!A(LJ0ZbdS$lHqQkzYO`TTZUFoq)3+tQ<6ymwhZ`X6q
+zJ$Ho3UVazds(LG8Mg6e+$};GoX|#a6luntWxss^*?p7ufx2#i@!k;sO-aR!f<uTVd
+zRv_HC-8jt@uKP0eHOt`!Jl@fZme3%o&~X2K$5~>QO;(WWqDUey>(eeZj!){!^%~Z}
+zGB1=KpE!=C-3=HtiGQE86G0hu$q7mP&S9O|74p7g_s(XC>f~$H%GLc5xDn-j&U;&k
+z)zZui%UiDD=$Qedq$>v>TvA*NlG4TWjelLQ<--`*K(&zRN?kUkHQd_D>@Lcfd|B5R
+zv`u%R<}2aGGD>vx?v*$}g-PGzmj23!4aT@X>hsu^wKs}S?D#JPCOo9%?Do|89Xo1D
+z-79|2A<=NgL^1tmwBh5EC5f)H1p^FVvU?3gA%gq}4g|lj2tN)bEH2CqVsk?hOn`u9
+zWe0mFp$u#&aZwRL1dKy5jp}^<>39|4Zfg461w0D|tSktMiU<p0AdCPwfuSZ*Qv8IW
+zFcK>ga#>#Uwj~9I<CWDl3~T-}?)Z1@cEeRiBQ-t%3L0@d9z<#Ys95({nTTY{_Z_1@
+z?s(}!u7LTv0Cxo`86_<lK30bRG?GS(2xw{1hwust<48_rwh|`ZE(bgl-nulJA_60S
+z(t~74`z5fS&V4s5UKy;9?0dN#+7ztQkO(Y=kB<{X{QSb=;-b>LtP%u*Etvt-f&YM%
+z9$t%{$DxC9_$Pn{H(&-p=L7)mknO{NjNmqsE+nK2xDFRr)ZAU2%+cBM-7pC?+9;0n
+z`%JmXz67^+{kcO?XID%ZY~D;S7xSI9-C)DZ`35aQCWq>vi~2?}Ls>M%^y-&y3j0m2
+zM(!KQ)vMtg20C)Y%X=ZlIa4Rk>b0liN0j9cySRP}_Vx&E&1n3<K5sTK`|@qZ;c2PH
+zDJ86TN(JOptFAgNx-ZQRkN22<cSFwf&CUgbk0;iKZ8>mf9ZoK0@>uj24Q-odZA;zz
+z#l0aGcWl-_lYv8+;*s&2-8*%BUT6E>7sG&}*!HJ1?79AQBzfjcuI<9^80p^fv+3Ve
+zE#8_P<$5Q%V<8?F2YSa|4z?Oz+dfv2Hj9Ykd3AG*Mq>sYJ&%l>gqRQ)l9>^J#ejJ?
+z9|JI1hJxb3JcB*NE?xKU;NLJX(!(Hsv}8({=wZMf9||OawnZBUt5-<0kr5t~2r`tL
+zpP!pwR90Rb$H0k~5n^ZK<;Q#$2ir5OG=%{vn}~vR8@M5*d2)6j#oqTi6<70puRGY`
+zw5t(Q+VUv~heGm)$)ZTN6XI|g0|Pl$L6WMx2m*b~Tn>M_X1F_<{UN(u^5xu7ps<>^
+zGL1r1jjHXLU2RA7S8B2_NQVq8bdh1KBH=qhh?7wddwGY$UoVj=6Yzht!DL7Ae}aJq
+zQs8<#sQ}Iv38dn785pV|5VTB9ixgNrCE43T={EE~BU<^~5l#S1>pkMrd#0evsyz31
+z3gITB;rBDnQl3>IiRF%;DYkcz>o?TArF*2~oYg~0&SErQDCCaksRA6gd?akZxN1Kg
+z8+lVdPM>_nl4rPj!KG+BdblSSmPcXOsox)Ha?_DQTS1@2zd^E|owus@xnC{SZS&y6
+zXH^acCu5}P(u$+C--|C5x|gOY!!~(<H+R&_?S5tq`N16fox<pKirFednF;#6<_u!x
+zhv3P+4}l1|MqG0Cn9{$e)lT=6*27}6LzS&VhT`A$w*PfixSx@)%-{Rrd18Y^RC`;y
+z`@rOJ3E8@U3o511{qCFM<04u*hOfW3ats$=RrejE(Dma-UsZgMY+lHpy+0hV<TbG_
+z$B98&h>gZdtp1BTl<SFNoka*pxXxMh-t#jVm*Ry!=;Zcy95$IfsOS<aZA%r1{MjJj
+zb-g@X9?8R`?MwaEpu)gzkay?mX&oMIE{ns6a#sJLzN;c)?&K#yJJwGR^>LUcLHLP#
+zos4F#eiqL=I{36)A-l3VdJ7!=ir72o=&!^cgx*i<uzBXkNDA4iZ9w{c%YL_2d4JOv
+zgAR9$1OV}^HI_{E3U|IO<$q_uW?x%Z_u7@D2k%b@<1*8$60AltsFRPDn4>&w7txbH
+zI@peJadYTAFSioKHJ`fW(amFZlq`4KgU8X|`CX!u!nua_`fDYUB7*#2Ga6Bnn}wMR
+zEQ$e8X4VBX7X>W!fQ?9Cu@L0cs9#prv=A2`0fgB9zy?Mr!GM6q>jC;?oE07hwxC6k
+z2n38h5>zUrsh^0Gy(-ZFtk>g3!5%$7qby*92AALh%SSxmT&)cTFf@pSd3cZ}-YBqb
+z-GK05t(xB03lN%g!MbpaEjoZ>kK%TS!WhxN7#IS(j_`EJ1-HSTw*Lee>J~IX-n)L5
+zX0iXS<bh@vSE$ZhuH#~*k<C*coK~(tDKYZfvTb%muk?p~eb=(8%N^ZcB#%{pKQoh0
+zI~NW;aVH^0D&}IcigO=kc^NmOvLHgMyQ%Uo#^qOC#1yapuip|B?F&10EqYVl^IGC@
+z{Z*^3VVg$R9}CUxZdlX?=<?sT8dQ0ci#*<5w~=y11@ZGA>*+@iBzr@OHbW|ajG}^D
+zi$4!9_BJUCX#{x-d%P%r+xgzqTs1Jh<6T0%%ta}4@mxP&50-|+l9&0GpD)$7jp*J#
+zf3x>ExuCB+%jsmLz8yvNBX*=%QjaT6F1^H-l}Y<_@M3<x*SvFV!Rg@?6%bZ|2L8x}
+z^WP)u8*eTYslXSd&k1~U7W<TzWLX>0e~&%X{<&1{LN@MljdGD*o`y_v`kgVxM*oo1
+z2)!?CUbEcn1D|Pia)a791f#|&YdPu0*;k>V0rA%&girJ+PgqgT883AXDqWnxV@E7>
+zUWq$9mbgoC>_t>LE{<=12|TBQ{c2skJhn2P4Ao+kgPHzyjAxerDe}RiP0{z`apQ<m
+zo>Xd+cDPl>x~0tL-T1P$_Mr=p-`tnn@Z=e$d9`*O>1eErOptp+k0dP-TM~gMp_w)-
+zHhLC(yFoG++2vd*A5k~X-8s*vU0B~-chdiwIpWiN(Z$TiU#{t)BNJN>G!#zQ$;{jg
+zY$-c)@m;40XGeA%oLJrdz)_4w+ajsj$B=P`A^FlI${wRP05~HMWpObi&<7X40hmz?
+zFft144S}eZv(xHu_Fz#HnfCU+0}KW?$}|u&jIk%%Qs7w=sUl#{34{oRZrKlv^hJ`C
+z+iB?rXf7mNkJ|&x%Ea`<*prATJYamf5B#<PimQyYqzz-S41f&;zIQR1;ed7sO0OQ6
+z`e29Ck!&(Zdh{1}hh<tYLn<&~X~MItH{nWV&*f8!VJ^+q{*TTd>+k3#3ez?z!`VId
+z+~)XYH<@gkAOEs3!v7HKCXbfKW^3<MB}~7GICT2h3av4z{gIYd@SsShK=UAej<4i8
+z*6sL&S#`GWLDnrPTqB(P;&Gu!OOf0guJ9r4N)eOWh7~sN-ygqw>bKw6X@!@!?kg(E
+z$<FYK#y*mJ`O|RvAIgmPgVk;{pheNAXjlGK7~?u&z_a_$a%a$uV43{p<x{eWipf{_
+z66}J-^O%?XY=(w`H{!8iIA~@4-O}rym9+Ki>bUb!9_)jMO(BVk@$#E%11hd24Da`E
+zC4I55IUD|7_gwc%tTvqsI=>ut^&XbNYWZ5rib~^TzOK~H{yn&6QQCeilSIkMA9Cd4
+zZ&3i;>hzFiVy8*h<NL&qAx!WneYWcDJS`=(Y@mL%;Ai7A?URoRrH|Eo&Q&$nDy*}s
+zD~>$u91vfcQQtd>Jn=ZuQkeWsf5v*rn2q=N5cjoY_QZuFr{mojaznRnfBbFd5_Mng
+z)2;h&oqmi;+c}*pTsz)5ZkMS|S)Jy*`#cqLJCEToP5$fAmR^l(nm$KC$O7%7>d)qc
+z?LeriSG>=?!dkz@wRh(d^yYIo@B86p;Dc&6Mtp?0<<$*SroTODPKnF4clh-4B65oD
+zQbpmoYUj7X0?x-eW1$;o+*<vbTS|^t9Hx>fw7WuJ5SQ{xk9!veBdL~^Q+n)4s)u9;
+zG6MtboQ%|Wu-C@ONR0l?n)BcGBYh$mOCbaVGBXVz>M>Dd5@6uxg*0u-)Wg|>&2}j8
+zI~xPYrWipOg(KNxeGDKZB-o|{O7j{77X^pCBbz9K!VdRq9j5#xURuLokXX8T9Rl$r
+zh$+Fr4(5O9qdpK}qDk8gNs4)KJIB92PTf3Y<p64AIz{bUaTX7gu}OqFu93gGUl+R5
+zm~3(INXbQzbYCu+up;hJ9JV70A&%A^<#<T?-p6eP4SWbBcx&CXOpN^MQ_3n@bpK@&
+z^!|{*rsK_;%9}B=!yh@vHCL3!9CFV+by=gVwlJxLJQlUl8sRnBEslD8@=f<*MaJxT
+zjlV@|OS>%hy9bRQZcjcBiZ1B#SA_&000_6HWAf839pW;HO}*!t_&8&$#LbJ}_vf*x
+zO+^N9pc+MTMx%pG_Eyi8MV_v3q^*o{txmsOzC17(iTob=`7M#P8PBc4zdz?TtCskH
+z(renp@k4SAPv-((DW11VO^g+WmE$q)dJ|&wpg%wkzAnYXvub1Q?Z|oY-)NBjy$pP7
+zaQ0~1(dvT-&CJp1$q%;H1Ju$-#>d}&c-oR~f@V<<ObBs4&W&~$dX-4oYH~-A4KX(3
+zkE{cbF6%7E0)O$>@Af22tzJyqNk2zv`bxU+PCj|1G$ho}OswGLb`6pC+^oy0(_{71
+zNPz)9DeZpZrMK3M(oQK|d-qe5nwGzP+ueLzG<iKk*e1s${6j^z-&DAyBYR7y)MpEs
+zE6>|bVX+3W71y$YZSn@>aU^nhcKu)<H7sprs-|h^!<Xl6O%1Vli~2W@D6+h16utEu
+zmJ#jJZy8^iZsM$*eT$31fCJ9V42J@{K1N~$!m})7ijf|3auz-XFd!rYvTz^nD5!x5
+z1TcnbCBvCBq!@6l0NfZQ(1Hbv(||hF9!zK9lUrn@s#EdlNC1O0&D0|k>EcFvjC`-i
+zb5|KFIUH*F(<Ze-i}LN1fqoq#a{a}HrLlm}<@@&=`u`kyahKgW{pMxiSdOZvvlVkx
+z|6U}j>W}2Sk{^xq3vnq=;~L*#HOBVa8=JEiHk+uro2QJOo~U^fg@$Jf9zL1=vUi)^
+z(NFV}n^es;KJ?Wer@Gg)4hRUp2Rb*`g5**S#C(jvZ=$5q33wxl9-4q6M-ia}LR&p#
+z7Y>5~G$rTQ9gk#vp(m3XY6oGyR>@~CwktG$ULARCCs*P$=Jx#uaAk^D5c4x>u~UPw
+z!{%*vXMum%3{Ia+I(vOrJ)R~x;eBq;;U?p2k=AgQ2L6ASABz?sgbg9*czfQ3&A$DG
+zIv@I~d7*Puw{n(ps^K&@^PSfDhUy+|vU6jX(y(P6XNwb3Ob-Wk(~2e(gZhdjfzAm^
+z@C)$s^9C?ZL=e=|6lt`nwGwJy9j7wS_s9I-NFS#2Oj>VM^y{4t%HO?m;uxWakMeQM
+z<!SMB_8T=!+xCezuZ$A=_Xz|ob&iwQ;IxoBPT%q%%EY*>!kd$>!sPJ_;$@shPb6jR
+zky&*t%2U?mDbY3}^SGej7Nw$k;w;)tvCgZ$Prf?@e|@Tk$YM}xz9RX{9PFvYt4D&S
+z2nv1^<70qFA;rLN|FW{^xR935k+TRn$3(rD6NBpg4OzD4xa$10vSZmx&2P0tsv_~T
+zP7(#@+I4C&BwJ!*+%-%5=6knCZ!b*_Zp}!+-8axw+Lljln}onqt~d4Dm)&I$+^6Ec
+zYp-fo@dz1kMm_d&bx*lwSN&MfJAx;0cEnTuO^y&xbv~ob)$N{(W)f9TOD)MMHUvQS
+z6Tkz9;{b>g?9djO3f?kZ7XLS>S{XvT7acN$KoSNC50VH-1dv2Q5(7#6o<oMj$eaHI
+DJZzxW
+
+delta 5898
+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
+
+diff --git a/assets/p55zav.glb b/assets/p55zav.glb
+index 11bcfa0a3e01664d0bced3088d539d350663630b..248c21589e16bf2f15ffef53e4009e5ef83fdb7d 100644
+GIT binary patch
+delta 5291
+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
+Xe`A79fnn|_PSTZf@0bQ{dF}K+YcY%X
+
+delta 5282
+zcmYkA2{e>%^vB;>?X!<%Y-5bEWFPwy#t{9Ib%;{Pp0(`7*c+5kno_n(GzvvZB1=>%
+zrHCvcDwUA3lr;ZW=l?(Ff6si*Jagu~&pgk4zVE&F9nQ}($Qcl!pfEREC;$M2n?f@M
+zFuJy3Q6A+qw(t~GU$^m6p#lVIWYpMGw4)vhBpgREARtf>7zi8$0fGb(01*Tc0ucrg
+z0TBfe13`hHK`<a#5F7{|gaASW5eJa~kpz(fA%RGP$biU#$bra%kU<ncC?JX;R1l>*
+zC<d)6i>>6*tC}(}t#_+5;_BDI$z{3IkK=0~DwMXBL$}HDK`x_wAe+jUs~Xj!QR7uR
+z?B*ofc0E$uSGKZj*j1~nu8)e7(eun4@O|{LJs^Li=B`mbcf<VN&c}2GCC<Jg?a4bs
+z-SfI(2W<FO-G)BD{#M_XwMo>NK<i6t9X0aMEoQHO!etG-_eF4F5`IP@3ks2Qne+Yv
+zrsWndSmquHd(^oBl+zY!_t{npbze@Y8lKBak+j_ZXb<P}YtrUkkqm=h%zUYenW&;4
+zhYP7G2R^7UYzG&eSG3Re>aAm|n6Ys-+hmQnx=q-H**e}|02pFx!Vp5mUj5ljjz0_`
+zz=jB7FmN<cLI6jW!5{&Z;7njA|1XY!BOu{WK@>Q^fF>#`$_r$|j`I1NL<tEZc9PF8
+zWLiRl(L|yIwuTIak}0;92s#!I4PKnXZ~{5G^N$0AIewP<u`C?`#&V^*s-XFATxyiP
+z&J=~E4IJTgH$GWg=$S%^7?Y=iV(E;UKMnm-N!;yEXwoDyfB{lLKpRY`yTReW5zx!^
+z^>DZXH}VOMOj#!={MUmK%`-Gj?_HVsZmspwy#`&mad)LPsMX3_RO8qO?#(AO0=r&T
+z@j}mKqaOpfwdL=TOqavIAPKQ)H^1k6{WIZ%KRt6{IN{9r!$Fs#J9>)8$+lWPuckcv
+zZ_th>@hS&~eDZ(oWiSr$9vk6WRhU2+aw7X?arc{^X+@+>OR0Xj67rmPqjV)tzQ-qP
+zR<+E1S{D|u@8<8n+7Vup<mSL{<-^|ln3-j1aGq<k-=)4%2SZl%k7nsgr&a!72<=kT
+zmDbgouhCU$IaB>D<|j&#jUqM^Hs5~o`FsH2^Ups;DI3bhoS)BrG;cD7ucB0{Tu{)w
+zfM3#hrm@{g(KDr!TiFM0arj}H#FK&#HK)y_wDo|(r`8eSrX0IkNz|-&<wL>T($V>i
+zw#GLfhY;_Ms7U%%i6u<+BVsDBU(P)~n*Kezpe3?r)>5lwpUR5^)s#yg^W2laMfRU%
+z-ud<Mr;wIc8z-jh*~gv3DTmN&O#xZsKClIgqi(fiLdcZSfy#FlkjL!pJGGHSltOnq
+zt?JL`9ePnydE2m3(PQg%@VhtKC$y#4?%P~&Ou~DGX19MRE`7Mui0XKSSH%K=uHVCO
+zIPf!=$Kmj<Qi6HB`aq_iB?E%RWASvB$BHXnpXJHto1(FJ{AT<Sk3^QMHW~_Z#n}2Y
+znNR|hLUppMhqK{<Oa_BVf#7v?01A^rfvDvWJIn#uAtx9NLfo`Lzz|VT6#zzn0}ue{
+z01%+21c9wF_-XV1qCInk@F?P>=rOh7_SCt3KX(@9)s`49p9cbNsOs*m2HNiDBzN4s
+zOv@Z<j<_JreOGeEq-$@fcVp5$_U@COKOgl`ZAQ!5gu{B>H&jci4-Vy({NY*0X4%Ou
+zbyW@BZbZeu@_Djk{4qp+q}YKWBR38k-?`AS<Z|NB+(~nXUh>}Na{sxz3v6R_w7g7x
+zTr_!AN8R=o)aas*L8O~^iQ&ZlQ%78b&l(oKd5)4ZJro9TVuxaQl6vNS59E@SL}nkC
+zo#>1-;Kve8Hp6-0ub;7vx{OH7(uT@dZr?K+iQPq#LBUaab__Kk*73q*Z`Zxy@kb6i
+zSlLImb=W-^x2bn{c_WG!UXu(%!7!S(K3CtpEQu;uzKmrhKDwnQtxwn2SAePO!d2<p
+zwke8<`!uW+A7po~-pxN8Q*t$xDXeI$Bm$tf>C=@(gazSHgqW0q0^N!(ElN|N$;pvD
+zC>XSsbM&|M=Qqx0<&>W;ef|C0>)J$D7R%aDS^%{@sVMz$OsK62Nf@JU8+O=zmtTYv
+z+QUF&aS2m5T4q`Ou8i=yrRCe`lbf?kr>-RHJ`G);NyU#p<lcKuBeT8nu`n16062m?
+z@JQi6E{9A8-v9s$$1vdl6s%CGz{}@U3T27Hq*5tVW?*RUDJo@ujTPJj244727Mq}h
+z<^QRHx9V{4ZUkAP`9Z;tFRh!p{UY<Fp4!8@&)yBr+_`0U^sp0Jx+S5htw%w-pRM(w
+z$M@;I+>vmTAEVzX4L>}+#$H!u2=!i3-Xp;ZB@2D<rA8?nzt0=a7)!q=^WH2;JFcec
+zhBT#*kEx6M8zqJkkW|e}u{Sna)=gNiinLi`oy@n*`eQe_Jy>hw20pp`PV&76xk;|^
+zv~q`&3*C&}Ok;1GXP0h2<peCrzt3cgpR~z8DwOuytUfY#CK`Bo-a}^p!R8=GUK2bc
+zL-(OdwTA-Te@CL{>4C{*A^dSAy%UF_8{2lay^m3BT>*DoyOnMDC3BB2nDyyapMLN2
+z-p%=j|L)?$z5a<R`Of{8l-hGG+x2!-<*FyL`<gQnyr*uBrdzK&V@Rq1jLkMjuXjBk
+zc%}l86LfCyxjh{%W}Q@g;B8-6`+Uf2ha49H)8BW!{L!}2=v1#+M@8;+tD6INUzi1*
+z{Tu1aDT}+Cly0@uVk%^sMO_PFzBN~-ycmAlt6MiRQy3!+sY)nFZN0d(>Jq&_K1Spw
+zs$L*7=9Xz7D*g(#BJP?n66V3?I&&Bhh%1K3V$qHFwzdvy16bq<J_gqm!9xPT-&42I
+zLNFLySdc^_ljTT~Boav!g#owxvyaEgCXnQ)Drz!h2$oLNPi%t`rHNQ98Y?CyhQ?yC
+z_>E$^exkEoJs!jVUE?e+Nf3m?^|3nIpoo|d3?7T6u$fE-s451-5>I#aV9`M@C`6y-
+zid_b#w+a}63Hc|mKj1hO1Og@>P^M&1Za@bTTn1l4&${}ILAQ3Lz)`=caWPo|vmD<j
+zk;S4EdBP4cygJvit4Pzz@Zf*M;i~NVM%$^+a*U{(*R;()uX4Kth1l(+o*ffKBg7*a
+z0Z9kq-lIkkZQ?O|+H#uFqUduG-pi$J4S(FcSwkgF!^qMRAWBpBO^)jRD}xSsjuxFl
+zsmeyyPF7!gpR0!NMWjXX8b4iqX(#&nIne=jaF0cTfAlzIKuz#O)1iTo%&EbR$UgW~
+zBJk(;Y?9+f>?xR7JcE6?ULDa4y%KdQ5s*6V`E{vcpmZ1eP&2YL#3?X;8nesesoLqp
+z0HJEzuV>fYa0(FlWvi>Q7pK)qPmh)FFFr^*1o7UAg4NjBV~DB9i}j@!F-@&&@V`m^
+zYltVA;U_}McddC12cO?R-)4Wv=~wsyX&?;{d#_CD{(}=F%d-n7U#(9!n#=GuHg8e2
+z!~<Q>_SJkHj;<^{#U}FSi}*wZb*in%kuQoHsYw@ME}PH%pLq)sl&2cEZ~wb(S*kuP
+zVi(}G&z{z7tpO7hCdr9oU-}-&$w`Y12sl49Gx>b+Rr95?n){mrSq=ibqe8t*w2hd-
+zVRjTi0D{pr+r^HdmgI7BQ+({Ut4kuJw#g%)q9n4qrGX?&iLRv}El<QM=v#;QN)sq*
+z>PTrZ6hTH!QV@bx(zkHjp^O(3lc(#*3P42^^u1Ut8-3RmI+m_OC+WM=Arvq*)z0H;
+z;BdGgShobB5CEF1)(0oJIRlecHY_mhbpUL@GR~68bVXpupuV78ptLYx$^-Kn_yP?A
+z);s{%+zN3>yVXM@`xB?0d=j)exUl~drX3fPTl@Zaq?lZ0;{tl2aW7=LraSL-F{)Ed
+zIJ8|?S7&JS1tF|d<_l!@l1)8vF+(6RVy5PJL$2xSLWA)LCA9I~6x(?$zFFQ4@#!VY
+zZ$(+P-uPNz5UM^oZz!u+s4exxuj$cc@4F>wdAUD#8J}Msrn$sv)Ln<tRNO8XY)d=Q
+zc4759r%n4w_}(AA%QTrH|N0RVbo#_++Cjvp-9=C@M3nuDt5bcyK5(upixob3x}kWs
+zK;=kRWkYh7^qv<}Cu#BQk&!RT6=T^c3W>o>wb=((1AaM3sO3dp5<PHBL}Bz{|5d1|
+znM!M#{5R;}%vKbtyKC7>K^e6@rNa3|GVwX?X=D@QfpfAGm%`#W`ExC?r$4XX3br(G
+ztB6RZr*3=st5@j7Vhi0e^u(2-{OqFrdg>WIzN;fg3+j+SuQP+4a&~Ye0q6XnMkcA$
+zx-uAd<-gA!RZo`^e!CAwxX{Fy1oc1y|94l!F5EWQ?ik4UZfH_U10~HlvsC$QQ}p4E
+z>iXhhb9R~7Q>P03jeD<FPk4R#9FlK2kGvfuSB_jRFzLfvgg8MQ${I*(<3Fxl9;m4H
+zw_fka$iAPSH2VA|yLv1l=vY=>)jPKMrEUisgSp&J{Hd?~QH0{oHHeq>f%%T~bJeLW
+zo$2;{o&jh1+e26^)-@J}iG$>k3C?ghi|CYUNhU+QSpbX-aUxRE@A2R~GEg|clEJFO
+z0jxf&oWC)N1`QVrz5cAmKadQNDbywgmGK0V&Q^gVyq$bt5|e5iP>`^Udj+XrU-!Sd
+z+X^_p{9>o>jg|Ll2U*^WbJvDmPy^c!)u}#IJcG-z`|^FT<07swz2ob#49l_HVan?S
+zlj+$?)iXBGlg&dO_M=*RMsrTO9$x$}z_+5fq4+C8V_M_XnUK)o-_1N*!_Wb?vg00$
+zYu^w^6W8K*0zq?oa;VRH0{cguH!k~{E<QF#>;SkoA6Y2A&s#ZjEiLe>#GY?DP9q&1
+zL|znS&knleuiGI%bL^`+c=zge&&H9*t}ijBETD*QHpt*E1A<!o2WcnM*PXwtJu}2z
+z?;iJTQt?hy>LeZQdTVH7n;8_?!Y*Yy18)X%=d5NLv0rUP!snCDm)v(aG~c)L3P%8Z
+z*6_`GirtEWLh_5z_1Qp`$;QLZaRHDPAIEO1zXiAf!QQaMrV>Gq295h~9gDSa?p)0t
+z;+x-yXAK!k-kr5i7wUp}KPp3FrL`?ZgD!Y_W>t5-Ia3MQTb|?OU|#ObCJBfLqr9lr
+zE7Gf8G?k;)F1wx9b(o>LZLAY}M!X+}@C8kSk_E&|Jx`*Ml4O&eOl=ZUj6lO62_$hf
+zTld2ix7y#W{aBs7e=%maxRUpg$RJ;PLmgS77*;<Z=i0TKL$SlH<)^aJj<TfT;@V~g
+zx&~%;jP2XisJgaM70vzZkFPpv(*3uKLow<*_qZ6y5d^VH7XMipTN~;a+IxEYdN}S-
+z!Ye6D$m)cG%A>ok#e&t59?tThgXIwdrP}&46rdCa1xv65Fjx#!jmIOhoPgv`miLyP
+zIsifP2mlq#Lz3ZO$+UWi0Xujo041k`eLM!hu>W=P|1Zm3pS-{Dbw)L4StXCLgJHUE
+zatCv0$UR3t|GLJM6V@w4Y?A)QylKp1mk9aNir<g;!4&hzzpvdcZL14k3AS+apshHX
+z+7f4cXC+>Qb#(hYph`N(UmOoL^jmCPZz|aZy&t1*1l#X0r~NQw#5+KgomZhjk($PO
+z8cy$^OC0V=th}%WzwhqQ-oH?AS%bWiA=d@XK9ZcN>4VwG<OC`}Tg2;-pX>r^KLx0z
+zKKQQ-ugTD?acNdMd$wiaJSye)Hz~(VUY&&I!>dQWOVSQ_NtlbCY?&B`nEig<dhE$*
+zJ|n(H*x+N~rbv0mJGs)53C)xB-st)AWbJ#tFU_8-bi-RW4)NN*h?7V%GLi)FxgCWP
+z6&6MD=Q$JwXs|E$=Lik#S#15N03H`w;|H}3w9Vze$G0{-;PVH>B}sA=vW&PmRo6&Y
+zMbpg8#K=GoEGS4Ao`@Gizyw5yQfS1^#Tvg~ZTw;k1&!rKQ<Y1>KLxN@329=KzytoK
+z6W<;SUX39<SPR4xRZj5HSPVg&B#9Fh7RC?=!bmuBpQtzlKoG!s^{+TtfaeJsCKVLK
+zzwU?)055&yYfH*swqa%S&pn`@qIF%S9*7h2nm(2xoON8zwgd9~d`M~Kr?O{joBDYR
+zroZ+09RQ&5CnxhU_xoEK+1OY~UP)0_1S2RQhQ`B0<)}CTWphJwLq$bA910VrsK_C8
+zg4pcH1IBn+4OuDWEq7^ILsfO|&QY2S))@dQ{?$*+zvc~S;Kq;AXvQlG;k)8RR71*!
+z_sMAGQWw?}T+=(G_Vq?@-|d>Fkw!YGSxmRdqNg*C+3nXWSoyOxtAqaHoxj{Squ`=c
+z{XTFV9IS2_9i5q9sVyCwtGU7pBS;4St~T7IbQR~mUom@-hMt%UDN4RtVK9=t<sJ-6
+z3jNI08lzEh&Tf`Oj}<`^@UDQ@fnUMfxISYv8RODnX+EZVGkR{+B;K;g>F(UAKQ60o
+z7v}~Z;0p+BgdkJI{W;;)T2ubSWs;s(R?^nA^o^7w%G}#y;HvcLrVcDudktw3q#Ttb
+zqpquGpoWr^5rq(ybm$V`&)|gd#`exE#~s!VzTx2^Tkak<_SOfusBs!q3;^#-0I-B_
+z9c2&KVw|RC3`npW9~({}Z7%qerW=lZ54^l!woO-W_R0ERxQzvhKsz?$^?iP+*gdD4
+zsN27R-<q-i+MI?Y_tH3xqRCICF%&$-F&G?X*x>JC-Bpev27^FAaWr*J8buO?lOzzt
+ew|p=d0;ZDteVj&yq~5_z&=gMI(F;``bo?I!9)i;V
+
 diff --git a/docs/SEAMS.md b/docs/SEAMS.md
-index c5545b2c522162655312b73ac8659e3b254342be..64c857984b25b016d4655b15abb245846193cd3e 100644
+index c24ff2f05f7dfba83cd9c0b6fecf0f5a0d08d332..0159948b6286f84f2ea47873422692d4c12ec863 100644
 --- a/docs/SEAMS.md
 +++ b/docs/SEAMS.md
-@@ -85,7 +85,7 @@ counts the engine's opt-in seams):
+@@ -86,7 +86,7 @@ counts the engine's opt-in seams):
  | event kind `echo` | v33.0 (the ninety-third seam; e5c5's exchange, R28/R29: "the mini game of holding the circle while banging is seriously lame and not fun at all"; his tap, "Answer it beat for beat"): ANSWER IT, a call and its answer on one line low in the middle (#evEcho): the chapter's `beats` knocked by it (`onCall(i, n)`) as a light runs along the line; the line laid again (`onCue`); the light runs it once more at the same pace and every dot is tapped as the light reaches it: a finger anywhere (every finger its own), a click, Space, E, Enter, F, J or K, each by its own time stamp on the engine's ladder (`tol`: PERFECT 45, GREAT 105, GOOD 180, SLIGHT 300 ms), told (`onTap(j, grade, err)`; a stray `onTap(-1, 'extra')`), a dot let pass told (`onMiss(j)`); taps before the answer's light sets off never counted; `pass` the share of `credit` kept, less `extraCost` a stray; `hold` its last picture; answers { ok, score, perfect, great, good, slight, misses, extra, early, taps, grades, errs }; its picture `echo`; nothing paid (the chapter pays, through evCut); fixturetest echoDemo, echoAbsent, echoExact, echoGrades, echoMissed, echoStrays, echoRealTap, echoKey, echoGoneAfter; the HUD net's state `echo` | — |
  | `kit.press(k, { secs, cine })` | v29.0: THE PRESSURE (e5c1's three o'clock, plan §8.3, §12: "Like my head was in a vice"): the picture pressed in from every edge by k (0..1): the image near each edge pushed toward the middle by the same pixels from all four (a band as deep as the screen is half wide; the middle untouched), a dark edge closing in behind it, colour draining from the edges with a slight colour split there; eased to k over `secs` on wall time (0: at once); painted in play and the panels over it, in a film only when asked (`cine: true`); every beat of `kit.pulse` presses a little harder; `kit.pressState()` the read. One copy of the drawn frame and one full-screen quad of three samples after both passes (the smear's path: no render target, no light, no material of the world's touched), only while k > 0; its one small program built at the first call, so `kit.press(0)` from build() compiles it under the curtain; in a film's letterbox it presses from the band's edges; kitReset (and leaving a chapter) takes it back. fixturetest pressSeam (absent, warmed, on, eased off, the picture read at the edges and the middle, a film that has not asked and one that has) and pressClearedByReset. 81st seam | — (nothing copied or drawn) |
  | v33.0's film pieces (seams 94 to 108) | THE FINALE'S (e5c5; docs/V33.0-E5C5-SEAMS.md, each still opt-in and proven by the fixture): `kit.grade(g, { secs })` the film's look (94: black, contrast, colour, glow, grain, vignette, shadows' and highlights' tints); `kit.focus({ at, range, blur })` a lens focused by distance, films only (95); a film step's slow time under a quick moment (96); `motionLive` the hold kind by the phone's own stillness (97); `decideScene` the question over the picture (98); the night's map on the outcome card (99); `closing` a film after the season's last card (100); `api.roll` credits (101); `api.title` a film's titles (102); `cardOver` the chapter's title over the live picture (103: built, no chapter uses it since R92); echo's `strict: true`, a tap off the beat is a miss and spoils its dot (104); `kit.pop`'s `cine: true` and the tone `red` (105); `kit.smear`'s `cine: true` and `trail` seconds, a motion blur in a film (106); a stage's `preroll({ intro })`: an iterator whose every step stages one coming film shot, each drawn once by the engine through a film's own passes under the curtain, its `finally` putting the world back, the engine waiting after each until the graphics process has really drawn it, 12 s at most (107: R109; the finale's opening, 31 cuts); a stage's `depthLod(on)`: told before and after the soft focus's depth pass, which may so draw the stage's lighter bodies (108); a chapter's `introBeds: [names]`, the loops its opening plays under itself, unpacked with its cues before it begins (109); DON'T MOVE one finger's, the one that pressed START and stayed, still from where a hand on the mouse is first felt, asked for again after a call; the choice's `guard` seconds (docs/V33.0-E5C5-SEAMS.md section 13) | — (as before) |
@@ -115,6 +739,19 @@ index 0000000000000000000000000000000000000000..dd301f68708bf31f1528b82ccf177c66
 +**Do not bend an arm or close hands by code on an older body.** Cheryl's held hands took a search on her own skin and three rounds of pictures; Zavier's bent arms were thrown out. Where a body wants its hands together, take a take that has them (docs/ANIMATION-LIBRARY.md).
 +
 +**Cost**: 0.07 to 0.15 ms a person a frame on a desktop's processor, so about half a millisecond a person on a middling phone.
+diff --git a/masters/v33.0/parts/a_twins.js b/masters/v33.0/parts/a_twins.js
+index ec62df2a28c5ce9f0b667a4f9462d553626c6985..212d6a29c2a3db51adfdac92008bbb6f9fe96fbc 100644
+--- a/masters/v33.0/parts/a_twins.js
++++ b/masters/v33.0/parts/a_twins.js
+@@ -4,7 +4,7 @@
+        shapes of its feelings, bones, weights, whose bone is whose), the box round it (the search measured it first, and it is left as it was), and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the
+        print again (a few thousandths of a second a body) and believes the row only where it is the same: a file made again without this table made again is searched as it always was, never wrong, only slower.
+        MADE AGAIN whenever a body's file is, by the assembling itself (tools/assemble.py and masters/v33.0/assemble.py run tools/twins.mjs, which runs this chapter's own search over the file): from build 199 to 207 three bodies had been made again and one was new, and every phone searched them, a second and more of its loading, without a word. chaptertest.mjs holds the line below to the files that ship
+-       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4devaf 20f56cd156ac, e4devam 70a389489740, e4devbf 4a4a8a821364, e4devbm af831755058a, e4devcf 685a049d5878, e4devcm 486978c1a48b, e4devdf 60bbf17ec446, e4devdm 22208965902a, e4devef f2c951b29437, e4devem 53911484dc3b, e4devff 128959b0087a, e4devfm 495ccdf296aa, e4devgf 1ff143663cd0, e4devgm 41f0bfb66e39, p55cheryl 48e6acd05f37, p55cherylh 9d5dce75419a, p55clerk 74f8508a7e38, p55drv 6593cf0f4a0c, p55zav c77f941453ee, p55zavh 1c2ca550fa49, w55worn a0dfb0bbb0de */
++       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4devaf 20f56cd156ac, e4devam 70a389489740, e4devbf 4a4a8a821364, e4devbm af831755058a, e4devcf 685a049d5878, e4devcm 486978c1a48b, e4devdf 60bbf17ec446, e4devdm 22208965902a, e4devef f2c951b29437, e4devem 53911484dc3b, e4devff 128959b0087a, e4devfm 495ccdf296aa, e4devgf 1ff143663cd0, e4devgm 41f0bfb66e39, p55cheryl 9d40842d48ca, p55cherylh 9d5dce75419a, p55clerk 74f8508a7e38, p55drv 6593cf0f4a0c, p55zav a2516a437794, p55zavh 1c2ca550fa49, w55worn a0dfb0bbb0de */
+     const TWINS55 = {
+       e4devaf: { 0: [230894958, [-0.5126499221778008, -1, -0.19812616351817378, 0.5126499221778008, 1, 0.19812616351817378]] },
+       e4devam: { 0: [3419466860, [-0.5122837000640889, -1, -0.19885860774559772, 0.5122837000640889, 1, 0.19885860774559772]] },
 diff --git a/masters/v33.0/parts/c_zface.js b/masters/v33.0/parts/c_zface.js
 index 96b53639c6d0680b4c5f9780daad5e85fcced9ca..05d4bb60075e8d7f6671d6d1034062e741f540c2 100644
 --- a/masters/v33.0/parts/c_zface.js
@@ -143,6 +780,19 @@ index 96b53639c6d0680b4c5f9780daad5e85fcced9ca..05d4bb60075e8d7f6671d6d1034062e7
         camera, lookSave: (P) => lookSave(P), book: () => FB55, clock: () => dayClock.t, film: () => ({ on: F1.film, seg: F1.seg, looks: F1.looks, eyesOn: F1.eyesOn, starts: F1.starts }), moods: MOOD55, cry: CRY55, startle: { cheryl: 0.9, zavier: 0.45, clerk: 0.9 },
        who: { cheryl: { P: () => cast.cheryl, self: SELF55.cheryl, re: /^ch55/, mute: MUTE55, play: true }, zavier: { P: () => cast.zavier, self: SELF55.zavier, re: /^zv55/, mute: /^zv55(t1|A|B|C|D|o1|o5|r1|r2|r4|k4|m1|m2|l1|l2|l3|q1|q2|a2|b3|c3|d3|e1|e2)$/ }, clerk: { P: () => cast.clerk, self: SELF55.clerk, re: /^ck55/, mute: /^$/ } },
        gaze: (who, name, T, t) => name === 'open' && t < (T.porch || 0) ? 0 : 0.9, onFilm: (X) => { F1.curFilm = X; } });      // (`curFilm`: the film being played, for the checks: tools/lab/door.mjs)
+diff --git a/masters/v33.0/people/calm.sh b/masters/v33.0/people/calm.sh
+index 162e31c8233eaa0b3c26c59cfdc15de15b90f753..1469901c24f8bf85b4187ff3de9c82ede7df3c92 100644
+--- a/masters/v33.0/people/calm.sh
++++ b/masters/v33.0/people/calm.sh
+@@ -31,6 +31,8 @@ node tools/carriage.mjs assets/p55cheryl.glb assets/p55cheryl.glb --cm 39 "Quick
+ # HER FEAR ON HER FEET (24 Dec 2026): Meshy's Tremble crouches below the waist from 2.45 to 4.2 s (both knees 46 to 50 degrees, her head 18 cm before her hips: tools/stance.mjs), and a film held it for two seconds. Its upper body on the hips and legs of her own
+ # calm stand: knees 2 and 9. A take that stands is read by tools/stance.mjs before it is cast, as a walk is by tools/gaitsym.mjs
+ node tools/takeblend.mjs assets/p55cheryl.glb assets/p55cheryl.glb "Shaken=Tremble+Idle@0:lower"
++# HER BACK STRAIGHTER IN HER FEAR (25 Dec 2026, the judge of ending A, 125.8 s: "bends again at the hips, her face on the door frame"): Meshy's Tremble leans its trunk 6 degrees forward from the hips the whole way (people at their ease 0 to 3), and the film's own fear leans it again. 3 now, her arms hanging as she stands
++node tools/carriage.mjs assets/p55cheryl.glb assets/p55cheryl.glb --cm 39 "Shaken=trunk=3;arms=9,-5"
+ node tools/stance.mjs assets/p55cheryl.glb Shaken | tail -n 1
+ # HIS HANDS QUIET: the fight's finger keys out of his walk and his stand; his wrists as he walks as they are when he stands
+ # (24 Dec 2026: since walks.sh his shipped file has no `Walking`: his two walks were made from it, quiet already. Asked for a take that is not there this stopped here with an error, her half done and his not)
 diff --git a/masters/v34.0/faces/act/README-body.txt b/masters/v34.0/faces/act/README-body.txt
 index ee4c170e8a03dcbd0aeceda1756e07ee2d94ff19..ac16bcd1ab9f848541dd2f044e6af8b1261bac7d 100644
 --- a/masters/v34.0/faces/act/README-body.txt
@@ -7993,10 +8643,19 @@ literal 0
 HcmV?d00001
 
 diff --git a/src/chapters/e5/e5c5.js b/src/chapters/e5/e5c5.js
-index 266a4499905638af0847036ea205c6e9a8c42bc6..b5f6895dc1e792bd7ce740cc689ca77b045bbae4 100644
+index f4ea8b379a19249478dd626864c8ea4ab776736e..0da78389e78f5ee86079610deb6a49e9d5cfe889 100644
 --- a/src/chapters/e5/e5c5.js
 +++ b/src/chapters/e5/e5c5.js
-@@ -14526,9 +14526,9 @@
+@@ -617,7 +617,7 @@
+        shapes of its feelings, bones, weights, whose bone is whose), the box round it (the search measured it first, and it is left as it was), and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the
+        print again (a few thousandths of a second a body) and believes the row only where it is the same: a file made again without this table made again is searched as it always was, never wrong, only slower.
+        MADE AGAIN whenever a body's file is, by the assembling itself (tools/assemble.py and masters/v33.0/assemble.py run tools/twins.mjs, which runs this chapter's own search over the file): from build 199 to 207 three bodies had been made again and one was new, and every phone searched them, a second and more of its loading, without a word. chaptertest.mjs holds the line below to the files that ship
+-       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4devaf 20f56cd156ac, e4devam 70a389489740, e4devbf 4a4a8a821364, e4devbm af831755058a, e4devcf 685a049d5878, e4devcm 486978c1a48b, e4devdf 60bbf17ec446, e4devdm 22208965902a, e4devef f2c951b29437, e4devem 53911484dc3b, e4devff 128959b0087a, e4devfm 495ccdf296aa, e4devgf 1ff143663cd0, e4devgm 41f0bfb66e39, p55cheryl 48e6acd05f37, p55cherylh 9d5dce75419a, p55clerk 74f8508a7e38, p55drv 6593cf0f4a0c, p55zav c77f941453ee, p55zavh 1c2ca550fa49, w55worn a0dfb0bbb0de */
++       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4devaf 20f56cd156ac, e4devam 70a389489740, e4devbf 4a4a8a821364, e4devbm af831755058a, e4devcf 685a049d5878, e4devcm 486978c1a48b, e4devdf 60bbf17ec446, e4devdm 22208965902a, e4devef f2c951b29437, e4devem 53911484dc3b, e4devff 128959b0087a, e4devfm 495ccdf296aa, e4devgf 1ff143663cd0, e4devgm 41f0bfb66e39, p55cheryl 9d40842d48ca, p55cherylh 9d5dce75419a, p55clerk 74f8508a7e38, p55drv 6593cf0f4a0c, p55zav a2516a437794, p55zavh 1c2ca550fa49, w55worn a0dfb0bbb0de */
+     const TWINS55 = {
+       e4devaf: { 0: [230894958, [-0.5126499221778008, -1, -0.19812616351817378, 0.5126499221778008, 1, 0.19812616351817378]] },
+       e4devam: { 0: [3419466860, [-0.5122837000640889, -1, -0.19885860774559772, 0.5122837000640889, 1, 0.19885860774559772]] },
+@@ -14625,9 +14625,9 @@
         look at, and what happens to them: FACE.face (src/faces/mix.mjs), a function of the clock and nothing else. What is said here is only the chapter's own: who is who, the moods, how a face is laid on this
         chapter's bodies. A body whose file still has the first eleven shapes takes the same script, said in those */
      const SELF55 = {      // THE QUIET FACE (R184 to R186, 24 Dec 2026: Chad, of builds 175 and 176: "Cheryl's eyes are always half closed all the time and overly twitchy and overly dramatic. Zavier's eyes also have that problem plus he keeps emoting for no good reason ... a smirk and smug for no reason"; "more neutral, calm, pensive and not too expressive, but still reactive in small ways"; "ease the facial expressions they are extremely rigid and stiff looking"). Still, eyes open, and what comes comes slowly, is small, and stays. No recorded listener's fidgeting under it (`alive`), hardly any of a recorded talker's brows (`bed`), and no two blinks nearer than two seconds (`apart`: they had come 21 to 25 a minute, a third of them a flutter)
@@ -8009,7 +8668,7 @@ index 266a4499905638af0847036ea205c6e9a8c42bc6..b5f6895dc1e792bd7ce740cc689ca77b
      /* what a scene is to them between the lines */
      const MOOD55 = { open: { cheryl: ['tired', 0.7], zavier: ['pensive', 1], clerk: ['polite', 0.5] }, knock: { cheryl: ['uneasy', 0.6], zavier: ['pensive', 1] }, knockB: { cheryl: ['uneasy', 0.75], zavier: ['pensive', 1] }, mirror: { cheryl: ['uneasy', 0.85], zavier: ['pensive', 1] }, mirrorB: { cheryl: ['frightened', 0.65], zavier: ['pensive', 1] },
        A: { cheryl: ['concerned', 0.6], zavier: ['pensive', 1], clerk: ['polite', 0.45] }, B: { cheryl: ['uneasy', 0.7], zavier: ['pensive', 1], clerk: ['polite', 0.45] }, C: { cheryl: ['uneasy', 0.65], zavier: ['pensive', 1], clerk: ['tired', 0.5] }, D: { cheryl: ['concerned', 0.6], zavier: ['pensive', 1], clerk: ['polite', 0.45] }, play: { cheryl: ['uneasy', 0.6] } };
-@@ -14565,7 +14565,9 @@
+@@ -14664,7 +14664,9 @@
        nose: [{ nostrilWideLeft: 0.5, nostrilWideRight: 0.5 }, -0.10, 0.22, 0.40], pant: [{ jawOpen: 0.13, mouthLowerDownLeft: 0.11, mouthLowerDownRight: 0.11, mouthStretchLeft: 0.06, mouthStretchRight: 0.06 }, -0.16, 0.28, 0.55] };
      const lipsOf = (how, t, len, k) => { const [v, e, ina, outb] = LIPS55[how]; return { t: t + e, to: Math.max(t + e + ina, t + len - 0.12), a: ina, b: outb, v: Object.fromEntries(Object.entries(v).map(([n, x]) => [n, x * k])) }; };
      const airKeeps = (name, who, T) => (AIR55[name] || []).filter((a) => a[0] === who && Number.isFinite(T[a[1]])).flatMap((a) => { const t = airAt(T, a), k = who === 'zavier' ? 0.7 : 1, L = a[4]; return a[5] === 'noseout' ? [lipsOf('nose', t, 0.38 * L, k), lipsOf('out', t + 0.44 * L, 0.56 * L, k)] : [lipsOf(a[5], t, L, k)]; });
@@ -8122,271 +8781,4 @@ index 27cfe8584cf5df6e016bf54113cbad98b9310e5d..3274991c2fd2b61845e6f4b4443b39e8
 +   of her talking. So an elbow at rest is bent to `hang` degrees (more in fear: `elbow`), and over that goes what the performer's own arm did on the words. The bend is the RIG'S OWN: about the one line its elbow turns on in every take that bends it (hingeOf: the same to a hundredth in all twenty of hers), the upper arm goes back a little as the
 +   forearm comes forward, AND TURNS ON ITS OWN LENGTH until the forearm goes forward and not across the body (a little in: her takes hold her upper arms 8 to 18 degrees off her sides, and a bent arm out there is a doll's, set down; a hanging arm is brought in to `aside` degrees, as near as their own clothes let it), and the wrist, the hand and the fingers stay as the take has them. An elbow the take already bends further is left alone, the one passing into the other over sixteen degrees (`hang` 0: the arms are the take's own: a clerk behind his desk) */
 +function hingeOf(P, x) {
-+  let best = 0.6, ax = null; const u = x.fore.position.clone().normalize(), h = x.hand.position.clone().normalize(), v = new T.Vector3(), q = new T.Quaternion();
-+  for (const n in P.acts || {}) { const c = P.acts[n] && P.acts[n].getClip ? P.acts[n].getClip() : P.acts[n], k = c && c.tracks && c.tracks.find(k => k.name === x.fore.name + '.quaternion'); if (!k) continue; const V = k.values, st = 4 * Math.max(1, Math.floor(V.length / 96)); for (let i = 0; i + 3 < V.length; i += st) { v.copy(h).applyQuaternion(q.set(V[i], V[i + 1], V[i + 2], V[i + 3])); const a = u.angleTo(v); if (a > best) { best = a; ax = u.clone().cross(v).normalize(); } } }
-+  return ax;
- }
-+function hang(P, B, b, o, w) {
-+  if (!B.hinge) { if (!P.acts) return; B.hinge = B.sh.map(x => hingeOf(P, x)); } const top = B.spine[B.spine.length - 1], fr = 1 - (o.round || 0); if (o.seg !== 'play') w *= fr; if (w < 0.002) return; top.b.getWorldQuaternion(_hq).multiply(top.r);      // (in a film, from the side or behind, the arms are the take's own)
-+       // (the arms' own forward and side are the chest's)
-+  for (let i = 0; i < B.sh.length; i++) { const x = B.sh[i], G = B.hinge[i], j = x.k > 0 ? 6 : 9; if (!G) continue; _u.copy(x.fore.position).normalize(); _v.copy(x.hand.position).normalize().applyQuaternion(x.fore.quaternion); const now = _u.angleTo(_v) / D2R, rest = o.hang ? 8 * Math.log(1 + Math.exp(Math.min(12, (o.hang + (o.elbow || 0) - now) / 8))) : 0, bend = w * Math.min(Math.max(0, 95 - now), rest + fr * b[j]), fore = w * (fr * b[j + 1] + (o.forward || 0) - 0.12 * rest), out = w * (Math.min(6, fr * b[j + 2]) - 0.85 * Math.max(0, Math.asin(Math.max(-1, Math.min(1, x.fore.getWorldPosition(_v).sub(x.arm.getWorldPosition(_a)).normalize().dot(_x.set(x.k, 0, 0).applyQuaternion(_hq))))) / D2R - (o.aside ?? 8))) * x.k;
-+    if (bend < 0.05 && Math.abs(fore) + Math.abs(out) < 0.05) continue; x.fore.quaternion.premultiply(_q.setFromAxisAngle(G, bend * D2R)); x.fore.updateWorldMatrix(false, true);
-+    { x.arm.getWorldPosition(_a); x.fore.getWorldPosition(_v); x.hand.getWorldPosition(_h); _u.subVectors(_v, _a).normalize(); _n.subVectors(_h, _v); _n.addScaledVector(_u, -_n.dot(_u)); _y.set(-Math.tan((o.inward ?? 12) * D2R) * x.k, 0, 1).applyQuaternion(_hq); _y.addScaledVector(_u, -_y.dot(_u)); const roll = Math.atan2(_x.crossVectors(_n, _y).dot(_u), _n.dot(_y)) * smo(c01(bend / 16)); turnW(x.arm, _q.setFromAxisAngle(_u, Math.max(-0.9, Math.min(0.9, roll)))); }
-+    turnW(x.arm, _q.setFromAxisAngle(_x.set(1, 0, 0).applyQuaternion(_hq), -fore * D2R)); turnW(x.arm, _q.setFromAxisAngle(_y.set(0, 0, 1).applyQuaternion(_hq), out * D2R)); x.arm.updateWorldMatrix(false, true); }
-+}
-+/* HOW THEY STAND (24 Dec 2026, H-BODY; the judge: "both shoulders level, a square block with both arms hanging alike"). Our takes stand dead square. The three people our faces are (BEAT, 15 minutes of them on their feet) have the hips to one side of their feet nearly always (8.7, 4.0 and 4.2 cm at the median), the pelvis 4.9, 4.3 and
-+   4.4 degrees higher over the leg they stand on, that knee straight (3) and the free one bent (12, 6, 21), the shoulders 2.1, 2.1 and 4.4 degrees off level the other way. `STANCE`: that, for the whole of the weight on one leg; `back`: the hips back over the heels (fear). The feet do not move: the hips are let down by the little the straight leg asks, what the take itself already leans is part of it (a clerk's stood 4 cm to one side, and the two together bent his free knee by 44); each leg
-+   laid back to its own ankle; the back leans the other way, and the head, as ever, is left facing as it did */
-+const STANCE = { side: 0.040, pelvis: 4.4, shoulders: 2.6 };
- /* the hips turned over the feet, the back the rest of the way, the head left facing as it did */
--function goWith(P, B, F) {
--  B.nk = true; B.nq.copy(B.neck.quaternion); B.dq.copy(P.head.quaternion); P.head.getWorldQuaternion(_hq); const yc = F[0] * D2R, yh = F[2] * D2R, nod = F[4] * D2R;
--  if (Math.abs(yh) > 1e-4) { for (const L of B.leg) { L.foot.getWorldPosition(L.w); L.foot.getWorldQuaternion(L.q); L.u.getWorldPosition(_a); L.low.getWorldPosition(_v); _u.subVectors(L.w, _a).normalize(); L.n.subVectors(_v, _a); L.n.addScaledVector(_u, -L.n.dot(_u)); if (L.n.lengthSq() < 4e-6) L.n.set(0, 0, 1).applyQuaternion(P.group.getWorldQuaternion(_r)); L.n.normalize().applyAxisAngle(_up, 0.33 * yh); } turnW(B.hips, _q.setFromAxisAngle(_up, yh)); B.hips.updateWorldMatrix(false, true);
--    for (const L of B.leg) { turnW(L.u, _q.setFromAxisAngle(_up, -0.67 * yh)); L.u.updateWorldMatrix(false, true); hold(L, 1); asWas(L.foot, L.q); L.foot.updateWorldMatrix(false, true); } }
--  for (const x of B.spine) x.b.quaternion.multiply(own(x, nod * x.k, (yc - yh) * x.k, 0)); B.spine[0].b.updateWorldMatrix(false, true);
--  P.group.getWorldQuaternion(_r); _x.set(1, 0, 0).applyQuaternion(_r); turnW(B.neck, _q.setFromAxisAngle(_up, -0.4 * yc)); turnW(B.neck, _q.setFromAxisAngle(_x, -0.4 * nod)); B.neck.updateWorldMatrix(false, false); asWas(P.head, _hq); P.head.updateWorldMatrix(false, true);
-+/* A FOOT GOES TOO, on a look that takes the hips round (24 Dec 2026, H-BODY): the foot on the side they turn to opens after the hips, four tenths of a second behind the head as people's does (Ashburn 2014: head 0.53 s, shoulders 0.54, hips 0.73, the first foot 0.93), the other a third of the way where the hips go far; each turns ON ITS OWN HEEL, the toes let up by five degrees as they go and set down again, and back
-+   again when they look back. (The whole foot lifted by as little as sixteen millimetres bent a leg that stands nearly straight by twenty-three degrees: a judge saw "both of them sink at the knees together".) `up`: the toes, now */
-+function feetGo(B, yh, at, d) {
-+  for (const L of B.leg) { const lead = L.k * yh > 0, want = at > 0.6 && Math.abs(yh) > 8 ? (lead ? 1.05 : Math.abs(yh) > 11 ? 0.4 : 0) * yh : 0;
-+    if (d > 1) { L.yw = want; L.step = -1; } else if (L.step < 0) { if (Math.abs(want - L.yw) > 4.5 && !B.leg.some(o => o !== L && o.step >= 0 && o.step < 0.7)) { L.step = 0; L.y0 = L.yw; L.y1 = want; } }
-+    if (L.step >= 0) { L.y1 += Math.max(-60 * d, Math.min(60 * d, want - L.y1)); L.step = Math.min(1, L.step + Math.max(0, d) / 0.42); L.yw = L.y0 + (L.y1 - L.y0) * smo(L.step); L.up = 5 * Math.sin(Math.PI * L.step); if (L.step >= 1) L.step = -1; } else L.up = 0; }
-+}
-+function goWith(P, B, F, leg, back, d, at, tilt, far) {
-+  B.nk = true; B.nq.copy(B.neck.quaternion); B.dq.copy(P.head.quaternion); P.head.getWorldQuaternion(_hq); const yc = F[0] * D2R, yh = F[2] * D2R, nod = F[4] * D2R, ro = STANCE.pelvis * leg * D2R, stood = leg !== 0 || back !== 0; feetGo(B, F[2], at, d); const foot = B.leg.some(L => L.step >= 0 || Math.abs(L.yw) > 0.05);
-+  if (Math.abs(yh) > 1e-4 || stood || foot) { for (const L of B.leg) { L.foot.getWorldPosition(L.w); L.foot.getWorldQuaternion(L.q); L.u.getWorldPosition(_a); L.low.getWorldPosition(_v); _u.subVectors(L.w, _a).normalize(); L.n.subVectors(_v, _a); L.n.addScaledVector(_u, -L.n.dot(_u)); if (L.n.lengthSq() < 4e-6) L.n.set(0, 0, 1).applyQuaternion(P.group.getWorldQuaternion(_r)); L.n.normalize().applyAxisAngle(_up, 0.33 * yh + 0.4 * L.yw * D2R); } if (stood) { P.group.getWorldQuaternion(_r); const D = B.st.dn, o = B.hips.getWorldPosition(_a).sub(_v.addVectors(B.leg[0].w, B.leg[1].w).multiplyScalar(0.5)).dot(_x.set(1, 0, 0).applyQuaternion(_r)); if (d > 1) { D[2] = o; D[3] = 0; } else if (d > 0) near(D, 2, o, 1.4, d); B.by.set((STANCE.side * leg - D[2] * Math.min(1, 2 * Math.abs(leg))) * far, 0, -0.01 * back).applyQuaternion(_r); turnW(B.hips, _q.setFromAxisAngle(_y.set(0, 0, 1).applyQuaternion(_r), ro)); } if (Math.abs(yh) > 1e-4) turnW(B.hips, _q.setFromAxisAngle(_up, yh)); B.hips.updateWorldMatrix(false, true);
-+    if (stood) { let dn = 0; for (const L of B.leg) { L.u.getWorldPosition(_a); L.low.getWorldPosition(_v); L.foot.getWorldPosition(_h); const R = (_v.distanceTo(_a) + _h.distanceTo(_v)) * 0.9985, x = _a.x + B.by.x - L.w.x, z = _a.z + B.by.z - L.w.z; dn = Math.max(dn, _a.y - L.w.y - Math.sqrt(Math.max(0, R * R - x * x - z * z))); } const D = B.st.dn; dn = Math.min(0.03, dn); if (d > 1) { D[0] = dn; D[1] = 0; } else if (d > 0) near(D, 0, dn, 16, d); B.by.y = -D[0]; B.hips.parent.getWorldQuaternion(_p); B.hips.parent.getWorldScale(_s); B.hips.position.add(_v.copy(B.by).applyQuaternion(_p.invert()).divide(_s)); B.hips.updateWorldMatrix(false, true); }
-+    for (const L of B.leg) { turnW(L.u, _q.setFromAxisAngle(_up, -0.67 * yh)); L.u.updateWorldMatrix(false, true); hold(L, 1); if (L.yw) L.q.premultiply(_q.setFromAxisAngle(_up, L.yw * D2R)); if (L.up) { P.group.getWorldQuaternion(_r); L.q.premultiply(_q.setFromAxisAngle(_x.set(1, 0, 0).applyQuaternion(_r).applyAxisAngle(_up, L.yw * D2R), -L.up * D2R)); } asWas(L.foot, L.q); L.foot.updateWorldMatrix(false, true); } }
-+  for (const x of B.spine) x.b.quaternion.multiply(own(x, nod * x.k, (yc - yh) * x.k, -(ro + tilt * leg * D2R) * x.k)); B.spine[0].b.updateWorldMatrix(false, true);
-+  P.group.getWorldQuaternion(_r); _x.set(1, 0, 0).applyQuaternion(_r); turnW(B.neck, _q.setFromAxisAngle(_up, -0.4 * yc)); turnW(B.neck, _q.setFromAxisAngle(_x, -0.4 * nod)); if (leg) turnW(B.neck, _q.setFromAxisAngle(_y.set(0, 0, 1).applyQuaternion(_r), 0.4 * tilt * leg * D2R)); B.neck.updateWorldMatrix(false, false); asWas(P.head, _hq); P.head.updateWorldMatrix(false, true);
-+}
-+/* HANDS HELD, IN FEAR (24 Dec 2026, H-BODY; the judge: "the hands never come in ... a frightened person's arms come in across the body"; BEAT's three in fear hold theirs 7 to 18 cm further in, the elbows 42 to 63 degrees further bent). No hand is posed by code (Chad's R17, R35 to R37): the arms are A TAKE OF THEIR OWN, laid from the shoulder joints down, as that take holds them against the chest, over whatever
-+   take the body stands in (THE COLLAR BONES STAY WHERE THE BODY STANDS: hers in tears let the shoulders down by eight centimetres, and the skin of her neck and jaw went with them, up to 65 mm: a wider jaw on a thicker neck, seen in the pictures): `arms`, the chapter's own word for one of the person's takes ({ take, at: its second, lean: how many times her chest's bow the arms hang back by (1.2: straight down), back, out, turn, bend: how many degrees its upper arms are let down, stand off the sides and turn in on their own length, and the elbows bend further: so that the forearms clear her shirt, measured on her skin; one number, or [left, right] }): hers is the first instant of Cry_Seated, one hand laid over the other low before her, every joint from the shoulder to the hand as that take has it. It comes over a second and goes in a third of one. THEY ARE SEEN FROM THE FRONT ONLY (`side`, `near`): the blind judge's letters, docs/research/V34.0-BODIES.md.
-+   What the performer's own arm does on a word takes that one hand off the other (`part`): out a little, then up, and back */
-+/* part of the way from a bone's turn to another's, THE SAME WAY ROUND AS THE FRAME BEFORE: an arm that swings as she walks off can stand half a turn from where it was held, and the shorter way round it is then one side in one frame and the other in the next (her left hand went half a metre in a thirtieth of a second: the motion check). `fresh`: the first frame of it takes the shorter way */
-+function toward(x, k, b, to, w, fresh) {
-+  const D = _d.copy(to).multiply(_w.copy(b.quaternion).invert()), p = x[k] || (x[k] = new T.Quaternion()); if (fresh ? D.w < 0 : D.x * p.x + D.y * p.y + D.z * p.z + D.w * p.w < 0) D.set(-D.x, -D.y, -D.z, -D.w); p.copy(D);
-+  const s = Math.hypot(D.x, D.y, D.z); if (s < 1e-7) return; const a = Math.atan2(s, D.w) * w, f = Math.sin(a) / s; b.quaternion.premultiply(_p.set(D.x * f, D.y * f, D.z * f, Math.cos(a)));
-+}
-+function clasp(P, B, H, w) {
-+  if (B.heldBy !== H) { B.heldBy = H; const of = (v, k) => Array.isArray(v) ? v[k > 0 ? 0 : 1] : v || 0, A = P.acts && P.acts[H.take], c = A && (A.getClip ? A.getClip() : A), top = B.spine[B.spine.length - 1], at = (b) => { const k = c.tracks.find(k => k.name === b.name + '.quaternion'); if (!k) return null; const v = k.createInterpolant(new Float32Array(4)).evaluate(H.at || 0); return new T.Quaternion(v[0], v[1], v[2], v[3]).normalize(); };
-+    B.held = c ? B.sh.map(x => { const s = at(x.b), a = at(x.arm), f = at(x.fore), h = at(x.hand); if (!s || !a || !f || !h) return null; const X = new T.Vector3(1, 0, 0), Z = new T.Vector3(0, 0, 1), q = new T.Quaternion().setFromAxisAngle(Z, of(H.out, x.k) * x.k * D2R).multiply(new T.Quaternion().setFromAxisAngle(X, of(H.back, x.k) * D2R)); q.premultiply(top.r).multiply(new T.Quaternion().copy(top.r).invert()); a.premultiply(q.premultiply(new T.Quaternion().copy(s).invert()).multiply(s)); if (H.turn) a.multiply(new T.Quaternion().setFromAxisAngle(x.fore.position.clone().normalize(), of(H.turn, x.k) * x.k * D2R)); if (H.bend) { if (!B.hinge) B.hinge = B.sh.map(y => hingeOf(P, y)); const G = B.hinge[B.sh.indexOf(x)]; if (G) f.premultiply(new T.Quaternion().setFromAxisAngle(G, of(H.bend, x.k) * D2R)); } return { a: s.multiply(a), f, h }; }) : []; }
-+  /* (and they hang by their own weight: a chest that bows does not carry them back into her) */
-+  const fresh = !B.hf; B.hf = true; const top = B.spine[B.spine.length - 1]; P.group.getWorldQuaternion(_r); _e.setFromQuaternion(_d.copy(_r).invert().multiply(top.b.getWorldQuaternion(_p)).multiply(top.r), 'YXZ'); const lean = Math.max(-0.2, Math.min(0.9, _e.x - 0.05)), bow = (lean > 0 ? (H.lean || 1.2) * lean : lean) * w; _x.set(1, 0, 0).applyQuaternion(_r);
-+  for (let i = 0; i < B.sh.length; i++) { const x = B.sh[i], h = B.held[i]; if (!h) continue; toward(x, 'da', x.arm, _q.copy(x.b.quaternion).invert().multiply(h.a), w, fresh); toward(x, 'df', x.fore, h.f, w, fresh); toward(x, 'dh', x.hand, h.h, w, fresh); x.b.updateWorldMatrix(false, true); turnW(x.arm, _q.setFromAxisAngle(_x, -bow)); x.arm.updateWorldMatrix(false, true); }
-+}
-+function part(P, B, b, w) {
-+  if (!B.hinge) { if (!P.acts) return; B.hinge = B.sh.map(x => hingeOf(P, x)); }
-+  for (let i = 0; i < B.sh.length; i++) { const x = B.sh[i], G = B.hinge[i], s = Math.max(0, b[x.k > 0 ? 6 : 9] - 4) * w; if (!G || s < 0.05) continue; x.fore.quaternion.premultiply(_q.setFromAxisAngle(G, 0.75 * Math.max(0, s - 3) * D2R)); x.arm.getWorldPosition(_a); x.fore.getWorldPosition(_v); _u.subVectors(_v, _a).normalize(); turnW(x.arm, _q.setFromAxisAngle(_u, -Math.min(56, 2.4 * s) * x.k * D2R)); x.arm.updateWorldMatrix(false, true); }
- }
- /* the wrist back where the take had it: the shoulder and the elbow, the elbow staying on its own side (c_yfilm.js seatLift's solve) */
- function hold(x, pin) {
-diff --git a/src/faces/cast.mjs b/src/faces/cast.mjs
-index a6e4479d346371cfb7941f284b36938c6dfabc77..4e9660dc92c719d1fc735c025aaa6f803f82e8eb 100644
---- a/src/faces/cast.mjs
-+++ b/src/faces/cast.mjs
-@@ -8,7 +8,10 @@
-        moods: { open: { darren: ['tired', 0.5] }, ..., play: { .. } }, startle: { darren: 0.9 }, cry: [[index, strength], ..],
-                                                      a mood may change inside a film: { darren: [['tired', 0.5], ['lift', 0.4, 'puzzled', 0.6]] } (a mark of its times, seconds after it, the mood); `play` may be a function of who
-        place: (what, who) => [x, y, z] | null,       where the things the notes' `Looks` name stand (given: the notes' own looks move the eyes, where the film does not; null: the lens)
--       stance: (P) => ({ stand, sit, walk }),        how a body stands now, each 0 to 1 (body.mjs: what of a line's own body is laid on it; the rest of 1 is a fall, someone getting up). None: half of the chest and nothing else
-+       stance: (P) => ({ stand, sit, walk }),        how a body stands now, each 0 to 1 (body.mjs: what of a line's own body is laid on it; the rest of 1 is a fall, someone getting up). None: half of the chest and nothing else.
-+                                                     `turn: 1` with it: THE WHOLE BODY ACTS (body.mjs, docs/research/V34.0-BODIES.md): the trunk goes with the head, the arms hang as arms do and move on the words, the weight stands on one leg and changes as the talk turns, a mood is in the shoulders, a listener nods. Of the person themselves (FACE.person): `elbow`,
-+                                                     `carry`, `slow`, `leg`, `arms`. It reads P.acts and P.cur (their takes, the one playing). Absent: none of it
-+       airs: (film, who, T) => [[when, how long, how, how much], ..],   the breaths that are heard, for the shoulders (mix.mjs breathAt); none: nothing
-        keeps: (film, who, T) => [{ t, to, a, b, v: { jawOpen: 0.1, .. } }, ..],   what a film's own clock asks of a face over whatever it plays: the lips of a breath (R198; none: nothing)
-        says: { turn: [['phi', 0, 'u52phi1'], ..] },  what comes out of a mouth at a mark and not under its own name: [mark, seconds after it, the line, until this mark]
-        times: { open: () => OP52, .. },              the clocks of films that are objects and not functions
-@@ -25,7 +28,7 @@
-      onFilm(X, name)               told of each film as it is made, if asked for
-      FC.clock(wdt), FC.play(wdt)   once a frame, before and after the bodies;  FC.say(line) as a line is spoken in play;  FC.full(P, d) whether the fuller body is to be drawn at d metres;  FC.of(P) a body's face, or null
-    Nothing here decides by chance and nothing but the eyes' own spring and a held breath of the clock is remembered from frame to frame. */
--import { M, I, ready, face, headAt, bodyAt, lookAway, eleven, blinkNear, chance } from './mix.mjs';
-+import { M, I, ready, face, headAt, bodyAt, carryAt, breathAt, legAt, lookAway, eleven, blinkNear, chance } from './mix.mjs';
- import { bodyLay, bodyBack } from './body.mjs';
- import { fxLay, fxHook, fxSet, edgeHook, edgeKey } from './skin.mjs';
- import { hdOf, hdDrive, hdMouth, hdMouthSet, hdLash } from './head.mjs';
-@@ -132,7 +135,14 @@ export function castOf(THREE, K) {
-   /* PLAYED TO THE LENS (R180): an actor does less in a close shot and more on a stage. A real brow raise of 2.2 mm is 9 pixels of a phone where the face fills the picture and 2 where it is a fifth of its height, so a face small in the
-      picture plays bigger than life, by the root of how much smaller, never more than `most`; from a third of the picture's height up it plays as it is. By the lens of the moment alone: a cut changes it with the picture, a push eases it */
-   const _rcV = V3(), REACH = { full: 0.34, most: 1.45, tall: 0.23 }, reach = (P) => { const c = K.camera; if (!P.head || !c.fov) return 1; c.updateWorldMatrix(true, false); const E = c.matrixWorld.elements; _rcV.setFromMatrixPosition(P.head.matrixWorld); const d = Math.hypot(_rcV.x - E[12], _rcV.y - E[13], _rcV.z - E[14]), f = REACH.tall / Math.max(0.05, 2 * d * Math.tan(c.fov * D2R / 2)); return Math.max(1, Math.min(REACH.most, Math.sqrt(REACH.full / Math.max(1e-3, f)))); };
--  const FO = new Float64Array(M), FE = new Float64Array(11), BO = new Float64Array(6);
-+  /* DOES SOMEBODY ELSE'S HAND LIE OVER HERS IN THE PICTURE? (24 Dec 2026; a judge who did not know which picture was new: "his hand covers hers in the picture, so they look as if they hold hands"; Chad's R37 and R110: friends, nothing else.) The place her hands are held at (low before her, by her own height), and every other person's hand from the wrist to its end:
-+     how far apart the lens sees them, in heights of her own head at her own distance. Under one they touch in the picture */
-+  const overHands = (P, E, H, G) => { let m = 9; const up = H[13] - G[13], ax = G[12] + G[8] * 0.11 * up - E[12], ay = G[13] + 0.56 * up - E[13], az = G[14] + G[10] * 0.11 * up - E[14], d = Math.hypot(ax, ay, az); if (!(d > 0.05)) return m;
-+    for (const w in WHO) { const Q = WHO[w].P(); if (!Q || Q === P || !Q.trunk || !Q.group.visible || Q.hidden) continue; for (const x of Q.trunk.sh) { const a = x.hand.matrixWorld.elements, b = x.fore.matrixWorld.elements; for (let u = 0; u < 0.8; u += 0.35) { const bx = a[12] + (a[12] - b[12]) * u - E[12], by = a[13] + (a[13] - b[13]) * u - E[13], bz = a[14] + (a[14] - b[14]) * u - E[14], e = Math.hypot(bx, by, bz); if (e > 0.05) m = Math.min(m, Math.hypot(ax / d - bx / e, ay / d - by / e, az / d - bz / e) * d / 0.23); } } } return m; };
-+  /* HOW THEY ARE SEEN (24 Dec 2026, H-BODY; twenty pictures read full size): `close`, 0 to 1 as the head grows from a sixth to under a third of the picture's height: there the hips' shift is not seen and only carries the head out of the frame that was set for it; `round`, 0 with the lens before them, 1 from the side or behind: hands held low that look right from before them stand off them from the side, and an arm that opens on a word reaches out at whoever is there. Smooth in the lens, set at once by a cut */
-+  const SEEN = [0, 0, 0, 9], seenOf = (P) => { const c = K.camera; SEEN[0] = SEEN[1] = SEEN[2] = 0; SEEN[3] = 9; if (!P.head || !c.fov) return SEEN; c.updateWorldMatrix(true, false); const E = c.matrixWorld.elements, H = P.head.matrixWorld.elements, G = P.group.matrixWorld.elements, x = E[12] - G[12], z = E[14] - G[14], s = (a) => { a = Math.max(0, Math.min(1, a)); return a * a * (3 - 2 * a); }, share = REACH.tall / Math.max(0.05, 2 * Math.hypot(E[12] - H[12], E[13] - H[13], E[14] - H[14]) * Math.tan(c.fov * D2R / 2));
-+    SEEN[0] = s((share - 0.16) / 0.14); SEEN[2] = Math.abs(Math.atan2(x * G[10] - z * G[8], x * G[8] + z * G[10])) / D2R; SEEN[1] = s((SEEN[2] - 40) / 25); if (P.self && P.self.arms) SEEN[3] = overHands(P, E, H, G); return SEEN; };
-+  const FO = new Float64Array(M), FE = new Float64Array(11), BO = new Float64Array(12), CA = new Float64Array(6);
-   /* the face laid on the body: the whole set where its file has it, the first eleven where it has not */
-   function write(P, F, o, key, taken) {
-     eleven(o, FE); if (F.hd) { const w = hdDrive(F.hd, o), J = F.q.morphTargetInfluences, X = F.q.userData.fx; FE[FM.blink] = w[F.hd.J.blink]; for (let i = 0; i < w.length; i++) J[i] = w[i]; if (X) fxSet(X, J); if (F.mouth) hdMouthSet(F.mouth, F.hd); if (P.skinMo) skMouthSet(P.skinMo, F.hd); if (F.lash) hdLash(F.hd, F.lash); }
-@@ -142,7 +152,7 @@ export function castOf(THREE, K) {
-     if (P.faceU && P.faceU.b) { P.faceU.b.value = FE[FM.blink]; if (P.faceU.s) P.faceU.s.value = P.self ? P.self.shut : 1; } (P.fv = P.fv || new Float64Array(M)).set(o); F.v = F.v || new Float64Array(11); F.v.set(FE); F.key = key; F.tk = taken; if (API.tap) API.tap(P, F, o, key, taken);      // (what the motion check reads: tools/filmcheck/page.js, kind `face`; `tap`: a measure's own ear, nothing in the game sets it)
-   }
-   function drive(P, F, q, t, id, at, sure, cue) {
--    const H = heldAt(P.key, id, t, q.say), live = t + H.h, hear = (l, u, own) => { const on = H.h - (H.at.has(l) ? H.at.get(l) : H.h), e = byEar(l, t - l.t + on); return u + on + (e ? own ? e.s : e.d : 0); }, cry = P.faceCry || 0, doze = P.faceDoze === true, taken = P.faceTaken || 0, shut = P.faceShut || 0, tears = P.faceTears || 0, S = K.film(); P.faceCry = P.faceTaken = P.faceShut = P.faceTears = 0; P.faceDoze = false; F.as = doze ? 1 : shut; F.cr = Math.max(cry, tears); P.group.updateWorldMatrix(true, true); const how = K.stance ? K.stance(P) : null, waited = (l) => H.h - (H.at.has(l) ? H.at.get(l) : H.h); bodyBack(P); if (!doze) { const h = headAt(P.self, q, t, hear), b = bodyAt(q, t, hear, BO), turn = !!(how && how.turn && P.headRest); if (turn && !(P.lkSave && P.lkSave.on)) K.lookSave(P); if (b || turn) bodyLay(THREE, P, b, h, { t: live, id, seg: S.on ? S.seg : 'play', how }); headBeat(P, h); }
-+    const H = heldAt(P.key, id, t, q.say), live = t + H.h, hear = (l, u, own) => { const on = H.h - (H.at.has(l) ? H.at.get(l) : H.h), e = byEar(l, t - l.t + on); return u + on + (e ? own ? e.s : e.d : 0); }, cry = P.faceCry || 0, doze = P.faceDoze === true, taken = P.faceTaken || 0, shut = P.faceShut || 0, tears = P.faceTears || 0, S = K.film(); P.faceCry = P.faceTaken = P.faceShut = P.faceTears = 0; P.faceDoze = false; F.as = doze ? 1 : shut; F.cr = Math.max(cry, tears); P.group.updateWorldMatrix(true, true); const how = K.stance ? K.stance(P) : null, waited = (l) => H.h - (H.at.has(l) ? H.at.get(l) : H.h); bodyBack(P); if (!doze) { const h = headAt(P.self, q, t, hear), b = bodyAt(q, t, hear, BO), turn = !!(how && how.turn && P.headRest); if (turn && !(P.lkSave && P.lkSave.on)) K.lookSave(P); if (turn) { carryAt(P.self, q, t, CA); const br = breathAt(q, t); BO[3] += CA[0] + br; BO[4] += CA[0] + br; BO[0] -= 0.7 * br; if (P.self.level) { BO[3] = Math.min(0.8, BO[3]); BO[4] = Math.min(0.8, BO[4]); } } if (b || turn) bodyLay(THREE, P, BO, h, { t: live, id, seg: S.on ? S.seg : 'play', how, said: !!b, bow: turn ? CA[1] : 0, elbow: CA[2], forward: CA[3], hang: P.self.elbow, aside: P.self.aside, inward: P.self.inward, take: P.cur, leg: turn ? legAt(P.self, q, t) * (1 - 0.45 * Math.min(1, CA[4] / 1.5)) : 0, back: turn ? CA[4] : 0, arms: P.self.arms, held: turn ? CA[5] : 0, level: P.self.level, close: turn ? seenOf(P)[0] : 0, round: turn ? SEEN[1] : 0, side: SEEN[2], near: SEEN[3] }); headBeat(P, h); }
-     /* (a big look has its blink on it, from a twentieth of a second into it: nearly always past 33 degrees, more often than not past 20 (Evinger 1994), never where they have just blinked or are about to) */
-     if (P.ride && (P.ride.id !== id || t < P.ride.t - 0.06)) P.ride = null;
-     const E = doze ? null : (() => { const y0 = F.yw, G0 = P.eyeG, seg = S.on ? S.seg : 'play', cut = !G0 || seg !== G0.seg || t < G0.t - 1e-4 || t - G0.t > 0.35, la = (sure > 0.5 || !at || !(sure > 1e-3)) && !(cry > 0 || tears > 0 || shut > 0 || taken > 0) && !(how && how.stand + how.sit + how.walk < 0.5) ? lookAway(q, t, waited) : null, cn = la ? cue + '~' + la.id : cue, since = cut ? 99 : G0.cue === cn ? t - G0.tc : 0, near = !cut && G0.cue === cn ? G0.near : 9, was = !cut && P.eyeAt ? eyesAsk(P, F, P.eyeAt, sure, since, near) : null, g = eyesAsk(P, F, at, sure, since, near), yb = Math.abs(F.yw || 0), _sd = la || P.eyeOff ? aside(P, F, la, g, was, !(sure > 1e-3) || !at) : 0, e = eyesGo(P, g[0], g[1], t, seg, cn, was, F.ek === undefined ? 1 : F.ek); e.near = Math.min(e.near, yb); P.eyeAt = at ? [at[0], at[1], at[2]] : null; if (e.went && y0 !== undefined) { const turn = Math.abs(Math.atan2(Math.sin(F.yw - y0), Math.cos(F.yw - y0))) / D2R; if (turn > 20 && (turn > 33 || chance(Math.round(t * 10), P.self.seed) < 0.6) && !blinkNear(P.self, q, t, live, 0.9, 0.4)) P.ride = { t: t + 0.05, id }; } return { x: (e.x + 0.018 * Math.sin(live * 0.83 + F.hi)) * 18, y: (e.y + 0.010 * Math.sin(live * 1.27 + F.hi)) * 12 }; })();
-@@ -162,10 +172,10 @@ export function castOf(THREE, K) {
-   /* a film's own: the script made once for each of its stretches (a list of looks is a stretch's own), from the film's times */
-   function filmScript(who, T, name, L) {
-     let m = SCR.get(T); if (!m) SCR.set(T, m = new Map()); const id = who + name, a = m.get(id) || []; if (!a.length) m.set(id, a); const old = a.find(s => s.seq === (L ? L.seq : null)); if (old) return old.q;
--    const W = WHO[who], B = K.book(), say = [], hear = []; for (const n in T) { const S = B.line(n); if (!S || !Number.isFinite(T[n])) continue; if (W.re.test(n)) say.push({ t: T[n], key: n, score: S, track: W.mute && W.mute.test(n) ? null : B.track(n), act: W.mute && W.mute.test(n) ? B.act(n, who) : B.act(n) }); else { const act = B.act(n, who); if (act || (S.hear && S.hear[who])) hear.push({ t: T[n], score: (S.hear && S.hear[who]) || { ev: [], pose: [], beat: [], blink: [] }, act }); } }
-+    const W = WHO[who], B = K.book(), say = [], hear = [], ends = []; for (const n in T) { const S = B.line(n); if (!S || !Number.isFinite(T[n])) continue; if (S.secs && !W.re.test(n)) ends.push(T[n] + S.secs); if (W.re.test(n)) say.push({ t: T[n], key: n, score: S, track: W.mute && W.mute.test(n) ? null : B.track(n), act: W.mute && W.mute.test(n) ? B.act(n, who) : B.act(n) }); else { const act = B.act(n, who); if (act || (S.hear && S.hear[who])) hear.push({ t: T[n], score: (S.hear && S.hear[who]) || { ev: [], pose: [], beat: [], blink: [] }, act }); } }
-     for (const [at, dt, n, till] of ((K.says || {})[name] || [])) if (W.re.test(n) && Number.isFinite(T[at])) { const k = B.track(n); say.push({ t: T[at] + dt, key: n, score: B.line(n), track: till && k ? { ...k, secs: Math.min(k.secs, T[till] - T[at] - dt) } : k, act: till ? null : W.mute && W.mute.test(n) ? B.act(n, who) : B.act(n) }); }
-     for (const b of B.beats) if (b.w === who && b.f === name && Number.isFinite(T[b.at])) say.push({ t: T[b.at] + b.dt, key: null, score: b.s, track: null });
--    const Q = ((K.moods || {})[name] || {})[who] || ['calm', 0.4], q = ready({ apart: W.self.apart, say, hear, mood: moodOf(B, Q, T), looks: K.place && !L ? undefined : false, look: L ? L.seq.map(([t, at]) => ({ t: t - 0.16, at, now: true })) : [{ t: -1e4, at: 'lens', now: true }], react: (K.film().starts || []).map(t => ({ t, name: 'startle', k: (K.startle || {})[who] == null ? 0.9 : K.startle[who] })), keep: K.keeps ? K.keeps(name, who, T) : [], known: true }, B.feels(who)); a.push({ seq: L ? L.seq : null, q }); return q;
-+    const Q = ((K.moods || {})[name] || {})[who] || ['calm', 0.4], q = ready({ apart: W.self.apart, say, hear, ends, mood: moodOf(B, Q, T), looks: K.place && !L ? undefined : false, look: L ? L.seq.map(([t, at]) => ({ t: t - 0.16, at, now: true })) : [{ t: -1e4, at: 'lens', now: true }], react: (K.film().starts || []).map(t => ({ t, name: 'startle', k: (K.startle || {})[who] == null ? 0.9 : K.startle[who] })), keep: K.keeps ? K.keeps(name, who, T) : [], air: K.airs ? K.airs(name, who, T) : [], known: true }, B.feels(who)); a.push({ seq: L ? L.seq : null, q }); return q;
-   }
-   const PL = {};      // (each person's own play: what they said and heard, whom they look at, the script it makes)
-   const lens = () => { const E = K.camera.matrixWorld.elements; return [E[12], E[13], E[14]]; };
-diff --git a/src/faces/index.mjs b/src/faces/index.mjs
-index c535e76a153578919cd54ee36f15c5a94d4c63ca..7ef28d23fa8c5f79bdfde25a36a67f01ecd140b7 100644
---- a/src/faces/index.mjs
-+++ b/src/faces/index.mjs
-@@ -8,6 +8,7 @@
-      lids.mjs   the lids as paint on the face's own skin, and the one set of lashes, from open to shut
-      surface.mjs what lives on a face besides its shape: lines that come and go, colour, tears, sheen (a chapter's `skin`)
-      body.mjs   what the same person's chest, shoulders and hips did at that moment, laid over whatever take plays
-+     stand.mjs  the same body for a chapter whose people have no recorded face: weight on a leg, a breath before a line, a chest that goes with the head, a listener who nods (`ctx.faces.stand`)
-      cast.mjs   a chapter's people and their faces: what a chapter asks for (`FACE.cast`), and all it has to do
-    A chapter's lines are one small file (assets/faces-<chapter>.json, made by masters/v34.0/faces/engine/pack.mjs from the acting notes and the finished lips): `book` opens it.
-    A chapter that asks for none of this is exactly as it was: nothing here runs, and nothing is fetched. */
-@@ -16,9 +17,10 @@ import { open } from './track.mjs';
- import { fxLay, fxHook, fxSet } from './skin.mjs';
- import { hdOf, hdDrive, hdMouth, hdMouthSet, hdLash } from './head.mjs';
- import { castOf } from './cast.mjs';
-+import { standOf } from './stand.mjs';
- const NG = [...NAMES, 'lipGap'];
- /* a chapter's lines: `line(key)` its score ({ secs, ev, look, beat, blink, pose, hear ... }, null for a line nobody's face says), `track(key)` its lips, opened once; `beats` what a face does with nothing to say; `life` how real people's faces go on while they listen, by its kinds (null: a file without); `feel` the feelings by their plain words, `feels(who)` the same as that person's own head looks them (R180) */
- export function book(J) { const TR = new Map(), L = J.lines || {}, life = J.life ? Object.fromEntries(Object.entries(J.life).map(([k, a]) => [k, a.map(s => open(s, LIFE, true))])) : null; return { life, gap: J.gap || 25, beats: J.beats || [], feel: J.feel || {}, feels: (who) => (J.feelOf && J.feelOf[who] ? { ...J.feel, ...J.feelOf[who] } : J.feel || {}), line: (k) => (Object.prototype.hasOwnProperty.call(L, k) && L[k].s) || null, has: (k) => Object.prototype.hasOwnProperty.call(L, k), names: () => Object.keys(L),
--  act(k, who) { const key = k + '|' + (who || ''); if (!TR.has(key)) { const q = Object.prototype.hasOwnProperty.call(L, k) ? L[k] : null, a = q && (who ? q.h && q.h[who] : q.a); let A = null; if (a) { const T = open(a.t, PLAYED, true); A = { T, H: a.r ? open(a.r, TURNED, true) : null, C: a.c ? open(a.c, BODIED, true) : null, G: a.g && a.g.length ? a.g : null, pre: T.pre, secs: T.secs, blink: a.b || [] }; } TR.set(key, A); } return TR.get(key); },
-+  act(k, who) { const key = k + '|' + (who || ''); if (!TR.has(key)) { const q = Object.prototype.hasOwnProperty.call(L, k) ? L[k] : null, a = q && (who ? q.h && q.h[who] : q.a); let A = null; if (a) { const T = open(a.t, PLAYED, true); A = { T, H: a.r ? open(a.r, TURNED, true) : null, C: a.d ? open(a.d, BODIED, true) : null, N: a.n && a.n.length ? a.n : null, G: a.g && a.g.length ? a.g : null, pre: T.pre, secs: T.secs, blink: a.b || [] }; } TR.set(key, A); } return TR.get(key); },
-   track(k) { if (!TR.has(k)) { const q = Object.prototype.hasOwnProperty.call(L, k) ? L[k] : null, T = q && q.t ? open(q.t, NG) : null; if (T) { T.gap = J.gap || 25; if (q.b) T.bed = open(q.b, BED); } TR.set(k, T); } return TR.get(k); } }; }
--export const FACES = { NAMES, M, I, person, ready, face, headAt, eleven, fxLay, fxHook, fxSet, hdOf, hdDrive, hdMouth, hdMouthSet, hdLash, book, cast: castOf };
-+export const FACES = { NAMES, M, I, person, ready, face, headAt, eleven, fxLay, fxHook, fxSet, hdOf, hdDrive, hdMouth, hdMouthSet, hdLash, book, cast: castOf, stand: standOf };
-diff --git a/src/faces/mix.mjs b/src/faces/mix.mjs
-index f80cc4090b4743bedc661577fff50a55eb36bc7f..b5e6149650de569fde9c5b3b6b1c6a3eeb3d48c7 100644
---- a/src/faces/mix.mjs
-+++ b/src/faces/mix.mjs
-@@ -48,7 +48,7 @@ function live1(P, S, live, k, off = 0) {
-    the blinks and the small turn of the head together, found by the rhythm of the voice, laid on our heads by the millimetre, over the posture actors hold in that feeling. And the one who listens has a stretch of theirs while they listened. While it plays
-    it takes the place of the mood, the events, the bed, the life, the beats and the blinks of its own; what remains over it: the voice's lips, what the film does to them (a start), what the shot asks (`keep`, `over`), the eyes. `PLAYED` is what of a face it holds */
- export const PLAYED = ('browInnerUp browDownLeft browDownRight browOuterUpLeft browOuterUpRight eyeSquintLeft eyeSquintRight eyeWideLeft eyeWideRight cheekSquintLeft cheekSquintRight noseSneerLeft noseSneerRight mouthSmileLeft mouthSmileRight mouthFrownLeft mouthFrownRight '
--  + 'mouthDimpleLeft mouthDimpleRight mouthPressLeft mouthPressRight mouthStretchLeft mouthStretchRight mouthRollLower mouthRollUpper mouthShrugLower mouthShrugUpper nostrilWideLeft nostrilWideRight').split(' '), BODIED = ['bow', 'twist', 'side', 'left', 'right', 'sway'], TURNED = ['turn', 'nod', 'tilt'];
-+  + 'mouthDimpleLeft mouthDimpleRight mouthPressLeft mouthPressRight mouthStretchLeft mouthStretchRight mouthRollLower mouthRollUpper mouthShrugLower mouthShrugUpper nostrilWideLeft nostrilWideRight').split(' '), BODIED = ['bow', 'twist', 'side', 'left', 'right', 'sway', 'elbowLeft', 'forwardLeft', 'outLeft', 'elbowRight', 'forwardRight', 'outRight'], BSPAN = [20, 24, 14, 14, 14, 10, 100, 50, 40, 100, 50, 40], BCLOCK = 1 / 1.5, TURNED = ['turn', 'nod', 'tilt'];
- const PN = PLAYED.length, PI = PLAYED.map(n => n === 'browInnerUp' ? [I.browInnerUp, I.browInnerUpLeft, I.browInnerUpRight] : [I[n]]), PV = new Float64Array(PN), PH = new Float64Array(3), PIN = 1.05, PO = 1.2, PC = new Set(['mouthSmileLeft', 'mouthSmileRight', 'mouthFrownLeft', 'mouthFrownRight', 'mouthDimpleLeft', 'mouthDimpleRight'].map(n => I[n]));
- /* (one stretch passing into the next: the first is kept whole until the second is all there, so the face is never on its way from two places at once) */
- const playedAt = (a, t, heard) => { const u = (a.l && heard ? heard(a.l, t - a.t, true) : t - a.t) + a.A.pre, v = a.from === undefined ? u : Math.min(u, t - a.from); if (u <= 0 || v <= 0) return null; if (a.to !== undefined) return t < a.to ? [Math.min(u, a.A.secs), step(v / PIN)] : null; return u < a.A.secs ? [u, step(v / PIN) * (1 - step((u - a.A.secs + PO) / PO))] : null; };      // (`from`: a line said in play, which nobody knew of before: its stretch had begun a second earlier in nobody's sight, so it came in whole under a third of a second's easing and the brows were thrown up at the first word: 24 Dec 2026)
-@@ -67,9 +67,9 @@ const wave = (x) => { x -= Math.floor(x); return x < 0.5 ? step(x * 2) : 1 - ste
-    four fifths of its size, a large one is held short of it, so a calm man still answers everything and never throws a face; speech is not held (his lips are his voice's). `blood`: how much of a feeling's colour and wet shows on their skin.
-    THE QUIET FACE (R185 and R186, 24 Dec 2026: "eyes are always half closed all the time and overly twitchy and overly dramatic ... a smirk and smug for no reason", "extremely rigid and stiff looking"). Measured on that build: her eyes stood under four fifths open 43 % of
-    the time, brows and lids turned back on themselves 33 times in ten seconds, one side of a mouth worked by itself nearly always. So: `ease`, seconds: whatever is felt comes and goes through one bell this wide, never quicker (0: as it was); `lids`: how much of the eye's
--   opening everything felt may ever take together (1: no such limit); `bed`: how much of the real person's brows under a line; `smile`: how much of a smile is theirs to show; `frown`: how much of a turned-down mouth, over their own resting one (outside tears and a fright, where all of it is); `shut`: how much of a shut eye's own line, fold and colour (lids.mjs SHUTGLSL) is theirs: 0, the lid as it was. And for everybody, always: A MOUTH IS EVEN (no corner by itself unless a line's own voice has it so) */
--export function person({ seed = 1, rest = {}, lead = null, uneven = 0.12, shows = 1, blink = 3.4, head = 1, eye = 45, alive = 1, turn = seed >> 2, hold = 0, blood = 1, ease = 0, lids = 1, bed = 1, smile = 1, frown = 1, shut = 1, twice = 0.17, apart = 0 } = {}) {
--  const left = lead === null ? chance(1, seed) < 0.5 : lead === 'left', skew = [left ? 1 : 1 - uneven, left ? 1 - uneven : 1]; return { seed, rest: Object.entries(rest).map(([n, v]) => { if (I[n] === undefined) throw new Error('no such shape: ' + n); return [I[n], v]; }), late: left ? [0, 0.05] : [0.05, 0], lead: left ? 0 : 1, skew, shows, blink, head, eye, alive, turn, hold, blood, ease, lids, bed, smile, frown, shut, twice, apart }; }
-+   opening everything felt may ever take together (1: no such limit); of the body (H-BODY): `elbow`, how far theirs is bent as an arm hangs, `carry`, how much of a feeling their shoulders and chest show, `slow`, how much slower than most they nod, `leg`, how far their weight goes onto one leg, `arms`, the take their hands are held as in fear ({ take, at, back, out, turn }: body.mjs clasp), `aside` and `inward`, how far off their side an arm hangs and how far in its forearm goes, in degrees (as their clothes let it: measured on their own skin), `level`, someone whose shoulders stay open and level (Chad's R237 of Master Zavier): never one lower than the other, never drawn up; `bed`: how much of the real person's brows under a line; `smile`: how much of a smile is theirs to show; `frown`: how much of a turned-down mouth, over their own resting one (outside tears and a fright, where all of it is); `shut`: how much of a shut eye's own line, fold and colour (lids.mjs SHUTGLSL) is theirs: 0, the lid as it was. And for everybody, always: A MOUTH IS EVEN (no corner by itself unless a line's own voice has it so) */
-+export function person({ seed = 1, rest = {}, lead = null, uneven = 0.12, shows = 1, blink = 3.4, head = 1, eye = 45, alive = 1, turn = seed >> 2, hold = 0, blood = 1, ease = 0, lids = 1, bed = 1, smile = 1, frown = 1, shut = 1, twice = 0.17, apart = 0, elbow = 25, carry = 1, slow = 1, leg = 0.8, arms = null, aside = 8, inward = 6, level = false } = {}) {
-+  const left = lead === null ? chance(1, seed) < 0.5 : lead === 'left', skew = [left ? 1 : 1 - uneven, left ? 1 - uneven : 1]; return { seed, rest: Object.entries(rest).map(([n, v]) => { if (I[n] === undefined) throw new Error('no such shape: ' + n); return [I[n], v]; }), late: left ? [0, 0.05] : [0.05, 0], lead: left ? 0 : 1, skew, shows, blink, head, eye, alive, turn, hold, blood, ease, lids, bed, smile, frown, shut, twice, apart, elbow, carry, slow, leg, arms, aside, inward, level }; }
- /* two that pull against each other: each gives way by the other's strength */
- const AGAINST = [['mouthSmile', 'mouthFrown', 0.9], ['eyeWide', 'eyeSquint', 0.35], ['browOuterUp', 'browDown', 0.35], ['mouthPucker', 'mouthStretch', 0.8], ['mouthFunnel', 'mouthPress', 0.8], ['mouthSmile', 'mouthPucker', 0.45], ['jawOpen', 'mouthPress', 0.85]]
-   .flatMap(([a, b, k]) => { const f = (n) => I[n] !== undefined ? [n] : [n + 'Left', n + 'Right'], A = f(a), B = f(b), o = []; for (let i = 0; i < Math.max(A.length, B.length); i++) o.push([I[A[i % A.length]], I[B[i % B.length]], k]); return o; });
-@@ -86,7 +86,7 @@ export const REACT = {
- export const EYE = { rest: 1.75, most: 1.35, least: 0.30, notice: 0.3, x: 18, y: 12 };      // (R169's own numbers: 45 degrees a second at its quickest, a second and three quarters from one going to the next)
- const held = (v, m) => m * Math.max(-1, Math.min(1, v / m));
- export function ready(s, feelings) {
--  const by = (a) => (a || []).map(x => ({ ...x, src: x.src || x })).sort((x, y) => x.t - y.t), q = { known: s.known === true, say: by(s.say), mood: by(s.mood), act: [], re: [], keep: by(s.keep).map(k => ({ a: 0.35, b: 0.45, ...k, v: Object.entries(k.v).map(([n, v]) => { if (I[n] === undefined) throw new Error('no such shape: ' + n); return [I[n], v]; }) })), enter: s.enter || null, still: (s.still || []).map(x => [...x]), hear: by(s.hear), look: [], ev: [], pose: [], beat: [], blink: [], lines: [] }, ask = by(s.look);
-+  const by = (a) => (a || []).map(x => ({ ...x, src: x.src || x })).sort((x, y) => x.t - y.t), q = { known: s.known === true, say: by(s.say), mood: by(s.mood), act: [], re: [], keep: by(s.keep).map(k => ({ a: 0.35, b: 0.45, ...k, v: Object.entries(k.v).map(([n, v]) => { if (I[n] === undefined) throw new Error('no such shape: ' + n); return [I[n], v]; }) })), enter: s.enter || null, air: s.air || [], still: (s.still || []).map(x => [...x]), hear: by(s.hear), ends: s.ends || [], look: [], ev: [], pose: [], beat: [], blink: [], lines: [] }, ask = by(s.look);
-   const lay = (E, t, k = 1) => { for (const e of E) q.ev.push([SLOT[e[0]], e[1] * k, t + e[2], e[3], t + e[4], e[5], e[6] || 0, e[7] === undefined ? 1 : e[7], e[8] || 0, e[9] || 0, e[10] || 0]); };
-   for (const l of q.say) { const c = l.score, A = c && c.blank ? null : l.act; if (A) { q.act.push({ t: l.t, l, A, from: q.known ? undefined : l.t }); for (const b of A.blink) q.blink.push([l.t + b, 1]); } if (!c) continue; if (!A) { lay(c.ev, l.t); for (const p of c.pose) q.pose.push([l.t + p[0], l.t + p[1], p[2], p[3], p[4]]); for (const b of c.beat) q.beat.push([l.t + b[0], b[1], b[2], b[3]]); for (const b of c.blink) q.blink.push([l.t + b[0], b[1]]); } if (s.looks !== false) for (const [t, at] of c.look) ask.push({ t: l.t + t, at }); q.lines.push([l.t - 0.6, l.t + c.end]); if (c.still !== null && c.still !== undefined) q.still.push([l.t + c.still, l.t + c.end]); if (c.blank) q.still.push([l.t - 1.4, l.t + c.end + 0.7]); }      // (`blank`: a voice that is not theirs speaks through them: the notes' own face, eyes held wide under a steady brow, and never a talker's performance over it: 24 Dec 2026, it had taken two thirds of the look away)
-   for (const h of by(s.hear)) { if (h.act) { q.act.push({ t: h.t, A: h.act, from: q.known ? undefined : h.t }); for (const b of h.act.blink) q.blink.push([h.t + b, 1]); q.lines.push([h.t - 0.3, h.t + h.act.secs - h.act.pre]); continue; } if (!h.score) continue; lay(h.score.ev, h.t); for (const p of h.score.pose) q.pose.push([h.t + p[0], h.t + p[1], p[2], p[3], p[4]]); for (const b of h.score.beat || []) q.beat.push([h.t + b[0], b[1], b[2], b[3]]); for (const b of h.score.blink || []) q.blink.push([h.t + b[0], b[1]]); }
-@@ -126,9 +126,26 @@ export function blinkNear(P, q, t, live, back, on) { for (let d = -back; d <= on
-    a second (eyelid flutter as seizures and trances have it, 3 to 6 a second), never at rest for long; how far down is mine */
- export const hang = (u) => { const b = wave(u / 2.9 + 0.2) * wave(u / 1.7 + 0.61); return 0.30 + 0.05 * wave(u / 4.1) + 0.11 * b * (0.5 + 0.5 * Math.sin(u * 34.0 + 2.0 * Math.sin(u * 5.1))); };
- /* THE BODY OF THE SAME MOMENT (24 Dec 2026). Whoever was filmed for a line had a body too, and it was recorded with the face: a chest that bows, turns and leans, two shoulders that rise, a weight that goes from one leg to the other. A face that acts on a body that stands still is half a performance. `BODIED`, on the line's own clock:
--   degrees forward, to their left, over; each shoulder's rise in degrees; the hips to their left in half centimetres. Small by nature (a chest three degrees at the most, a shoulder four, the hips under two centimetres) and never an arm, a hand or a finger. Written at half the face's points and read at half its clock. `out`: the six; nobody's body playing, null: nothing is laid */
--const PB = new Float64Array(6);
--export function bodyAt(q, t, heard, out) { let on = false; out.fill(0); for (const a of q.act) { if (!a.A.C) continue; const p = playedAt(a, t, heard); if (!p) continue; on = true; PB.fill(0.5); read(a.A.C, p[0] * 0.5, PB); for (let k = 0; k < 6; k++) out[k] = out[k] * (1 - p[1]) + (PB[k] - 0.5) * 10 * p[1]; } return on ? out : null; }
-+   degrees forward, to their left, over; each shoulder's rise in degrees; the hips to their left in half centimetres; and since H-BODY each arm's own strokes, over an arm at rest: the elbow's bend, the upper arm forward and out (never a hand or a finger). Small by nature (her chest five degrees at the most, his under four), but NOT SMOOTHED FLAT: a stroke keeps its moment and most of its speed, and what is still stays still (masters/v34.0/faces/act/act4.py). Written at two thirds of the face's points and read at two thirds of its clock; `BSPAN`: how many degrees the whole of each curve is. `out`: the six; nobody's body playing, null: nothing is laid */
-+const PB = new Float64Array(12);
-+export function bodyAt(q, t, heard, out) { let on = false; out.fill(0); for (const a of q.act) { if (!a.A.C) continue; const p = playedAt(a, t, heard); if (!p) continue; on = true; PB.fill(0.5); read(a.A.C, p[0] * BCLOCK, PB); for (let k = 0; k < 12; k++) out[k] = out[k] * (1 - p[1]) + (PB[k] - 0.5) * BSPAN[k] * p[1]; } return on ? out : null; }
-+/* WHAT A FEELING DOES TO A BODY, over seconds: the shoulders up, the chest bowed, the elbows bent and the arms forward, in degrees. By the same three people acting it (BEAT: against their own plain talk, in fear all three: shoulders up 4.3, 2.3 and 1.8 degrees, chest bowed 4.6, 7.9 and 4.4 further, elbows bent 63, 42 and 47 more
-+   with the hands 7 to 18 cm further in, and the whole body SLOWER, 0.92, 0.57 and 0.86 of its pace; in sadness the chest 3.3, 6.3 and 0, the shoulders down or level, the hands lower). Ours at half of the chest's and a third of the shoulders' and the elbows' (at two thirds a blind judge read a shrug, shoulders "close under the jaw", and her skin creased at the elbow), a phone's hands being shown only as their take has them; tiredness, shame and relief by the same reading of sadness and of rest.
-+   `P.carry`: how much of it a person shows (a calm man little) */
-+export const CARRY = { terrified: [2.4, 4.0, 10, 3, 3.0, 1], frightened: [1.7, 3.0, 7, 2, 2.5, 1], uneasy: [1.0, 1.2, 3, 1, 1.6, 1], sick: [0.2, 3.0, 5, 1, 0.8, 1], 'near tears': [-0.4, 3.0, 3, 1, 0.5, 1], hurt: [-0.3, 2.6, 3, 1, 0.5, 0.8], ashamed: [-1.0, 3.2, 0, 0, 0, 0.8], tired: [-1.3, 2.0, -4, 0, 0, 0], relieved: [-1.4, -0.6, -3, 0, 0, 0], concerned: [0.2, 1.0, 2, 1, 0.4, 0.6] };
-+export function carryAt(P, q, t, out) { out.fill(0); for (const m of q.mood) { if (t < m.t) break; const w = step((t - m.t) / Math.max(2.4, m.secs || 0)), c = CARRY[m.name]; for (let i = 0; i < 6; i++) out[i] = out[i] * (1 - w) + (c ? c[i] * (i === 5 ? 1 : (m.k ?? 1) * (P.carry ?? 1)) : 0) * w; } return out; }
-+/* WHICH LEG THEIR WEIGHT IS ON (24 Dec 2026, H-BODY): from -1 (all of it on their right) to 1. People change it WHERE THE TALK TURNS, five times oftener than within a turn: 0.27 times at every change of speaker, 0.54 where whoever begins begins something new, 0.13 as somebody's words end, and take two and a half seconds over it (Cassell, Nakano, Bickmore, Sidner and Rich,
-+   ACL 2001: 'Non-verbal cues for discourse structure', people talking in twos). So a listener shifts as the other's line lands, and a speaker as they begin: at the script's own moments, never two within five seconds, and one at the next of them when there has been none for sixteen. `P.leg`: how far a person's weight goes (0: they stand square) */
-+export function legAt(P, q, t) {
-+  if (!P.leg) return 0; if (!q.leg) { const sd = P.seed * 7 + 3, E = []; for (const l of q.say) if (l.score && !l.score.blank && l.key) { E.push([l.t - 0.35, 1]); E.push([l.t + (l.score.secs || 2) + 0.2, 2]); } for (const e of q.ends) E.push([e - 0.15, 3]); E.sort((a, b) => a[0] - b[0]);
-+    let s = chance(1, sd) < 0.5 ? -1 : 1, last = -1e9, end = -1e9, oe = -1e9, ou = 0; const y = (i) => s * (0.62 + 0.38 * chance(i, sd + 5)); q.leg = [[-1e9, y(0), 1]]; E.forEach(([at, k], i) => { const p = k === 1 ? (at - end > 2.2 ? 0.54 : 0.27) : k === 3 ? 0.27 : 0.13; const u = k === 1 ? chance(i + 11, sd) : chance(Math.round((k === 2 ? at - 0.2 : at + 0.15) * 2), 991); if (k === 3) { oe = at; ou = u; } if (k !== 1) end = Math.max(end, at); if (at - last < 5) return; const long = at - last > 16 && last > -1e8;      // (at the end of a line one number says who may move, the one who spoke or the one who heard: a judge saw "both people bob at the knees")
-+      if (k === 1 ? !(at - oe < 2.6 && ou > 0.5) && (u < p || long) : k === 2 ? u > 1 - p || long && u >= 0.5 : u < p || long && u < 0.5) { last = at; s = -s; q.leg.push([at, y(i + 1), 2.1 + 0.8 * chance(i, sd + 9)]); } }); }
-+  let y = q.leg[0][1]; for (let i = 1; i < q.leg.length; i++) { const e = q.leg[i]; if (t < e[0]) break; y += (e[1] - y) * step((t - e[0]) / e[2]); } return y * P.leg; }
-+/* A BREATH THAT IS HEARD IS SEEN: the shoulders rise as the air goes in and sink as it goes out, in degrees, on the breath's own second (the chapter's list: [when, how long, how, how much]). A caught breath is up in a quarter of a second, held, and let down over one; people take the breath before a line in four tenths of a
-+   second, their shoulders up by half a degree, and 1.0 to 1.7 at three quarters of their lines (BEAT, 1,114 lines after a silence); a caught one is taken at twice that */
-+export function breathAt(q, t) { let y = 0; for (const e of q.air || []) { const u = t - e[0], L = e[1], k = e[3]; if (u < -0.6 || u > L + 1.8) continue; const up = (a, b) => step((u - a) / (b - a)), how = e[2];
-+  y += k * (how === 'catch' ? 3.4 * up(-0.06, 0.24) * (1 - up(0.45, 1.6)) - 0.6 * up(1.0, 1.7) * (1 - up(1.7, L + 1.8)) : how === 'pant' ? 2.0 * Math.max(0, Math.sin(Math.PI * Math.min(3, Math.max(0, u / Math.max(0.24, L / 3))) % Math.PI)) * up(-0.1, 0.1) * (1 - up(L, L + 0.5))
-+    : how === 'in' || how === 'nose' ? (how === 'in' ? 2.4 : 1.7) * up(-0.05, Math.max(0.35, L * 0.8)) * (1 - up(L, L + 1.4)) : how === 'noseout' ? 2.0 * up(-0.05, 0.4 * L) * (1 - up(0.45 * L, L)) - 1.4 * up(0.5 * L, L) * (1 - up(L, L + 1.7)) : 1.1 * up(-0.6, 0) * (1 - up(0, 0.8 * L)) - 1.6 * up(0.1 * L, L) * (1 - up(L, L + 1.7))); } return y; }
- /* THE PERFORMER'S OWN LOOKS AWAY: a calm speaker leaves the one they talk to seven to sixteen times a minute (Until Dawn's, read frame by frame) and comes back; ours had done it under three. [when, for how long, degrees to their left, degrees up] on the line's clock, where they really looked away.
-    Never in or near a start, never where the shot itself has them look at something new, and never where it holds their eyes (`keep`). `held(line)`: how long the film has stood still since that line began (a look away does not last as long as a choice). Answers the look under way, by name, or nothing */
- const EYED = new Set(NAMES.map((n, i) => /^eyeLook/.test(n) ? i : -1).filter(i => i >= 0));
-@@ -142,7 +159,13 @@ export function lookAway(q, t, held) {
- export function headAt(P, q, t, heard) {
-   const head = [0, 0, 0]; for (const p of q.pose) { if (t < p[0] || t > p[1] + 1.5) continue; const w = window1(t, p[0], p[1], 1.1, 1.5); head[0] += p[2] * w; head[1] += p[3] * w; head[2] += p[4] * w; }
-   for (const b of q.beat) { const u = (t - b[0]) / b[2]; if (u <= 0 || u >= 1.7) continue; if (b[3]) { const n = u / 1.7; head[1] += b[1] * (wave(n * 2) - 1.15 * wave(n * 2 - 0.5) * step((n - 0.2) / 0.1) * (1 - step((n - 0.72) / 0.1))) * (1 - step((n - 0.8) / 0.2)); } else head[0] += b[1] * (wave(Math.min(1, u / 1.0)) - 0.2 * (u > 0.8 ? wave(Math.min(1, (u - 0.8) / 0.9)) : 0)); }
--  for (let i = 0; i < 3; i++) head[i] *= P.head; for (const a of q.act) { if (!a.A.H) continue; const p = playedAt(a, t, heard); if (!p) continue; PH.fill(0.5); read(a.A.H, p[0], PH); const d = (k) => (PH[k] - 0.5) * 20 * p[1]; head[0] = head[0] * (1 - p[1]) + d(1); head[1] = head[1] * (1 - p[1]) + d(0); head[2] = head[2] * (1 - p[1]) + d(2); } return head; }
-+  for (let i = 0; i < 3; i++) head[i] *= P.head; for (const a of q.act) { if (!a.A.H) continue; const p = playedAt(a, t, heard); if (!p) continue; PH.fill(0.5); read(a.A.H, p[0], PH); const d = (k) => (PH[k] - 0.5) * 20 * p[1]; head[0] = head[0] * (1 - p[1]) + d(1); head[1] = head[1] * (1 - p[1]) + d(0); head[2] = head[2] * (1 - p[1]) + d(2); }
-+  /* WHAT A LISTENER GIVES BACK (24 Dec 2026, H-BODY; the blind judge: "the listener gives nothing back"): a nod where the other's words have landed, chosen line by line by what is said (masters/v34.0/faces/act/answers.json), over whatever the head is doing. People nod about seven times a minute in talk, both of them (Novick 2012: 6.9, 4.8 to 10); he had
-+     done it once in one and a third minutes of listening. [when, degrees, how]: one, two (yes), a slow one, the chin up, a small shake, a tilt that is held */
-+  for (const a of q.act) { if (!a.A.N) continue; for (const n of a.A.N) { const u = t - a.t - n[0], k = n[2]; if (u < -0.35 || u > 3.2) continue; const D = P.slow || 1, w = (s, L) => wave(Math.max(0, Math.min(1, (u - s) / (L * D)))) * (u > s && u < s + L * D ? 1 : 0);
-+      if (k === 'nod') head[0] += n[1] * (w(-0.25, 0.72) - 0.16 * w(-0.25 + 0.6 * D, 0.5)); else if (k === 'yes') head[0] += n[1] * (w(-0.3, 0.58) + 0.62 * w(-0.3 + 0.5 * D, 0.55)); else if (k === 'slow') head[0] += n[1] * step((u + 0.3) / (0.55 * D)) * (1 - step((u - 0.55 * D) / (1.1 * D)));
-+      else if (k === 'up') head[0] -= n[1] * step((u + 0.15) / 0.28) * (1 - step((u - 0.35) / 0.9)); else if (k === 'no') head[1] += n[1] * (w(-0.2, 0.62) - 1.1 * w(0.16, 0.66) + 0.45 * w(0.6, 0.6)); else if (k === 'tilt') head[2] += n[1] * step((u + 0.3) / 0.6) * (1 - step((u - 1.3) / 0.9)); } }
-+  return head; }
- /* THE FACE AT A MOMENT. `env` is what only the engine knows: `aim(at)` where a thing it looks at stands now, against the face, { x, y } in degrees (null: straight ahead); `heard(line, u)` how far into a line the VOICE
-    is (a film may stand still for a choice while the voice goes on: the lips go with the voice, never with the film); `live` the clock of what a living face does by itself, which goes on while a film stands still;
-    `gap` this head's own lips: how many millimetres each shape parts them, so that an m shuts on every head; `over` the shot's own word worked out by the shot itself, { w, v: [[shape, 0..1], ...] } (a cry); `asleep` 0 to 1; `taken` 0 to 1, something else holds him (episode 5 chapter 2's friend: his eyes gone up under lids that hang and tremble; what speaks through him has his lips as any voice does); `gain` how much bigger than life they play for this lens (1; more where the face is small in the picture: cast.mjs reach); `under` a murmur that never stops, { track, u, k }: his lips on it where no line is being said; `life` what real people's faces do while they listen, by its kinds, { calm: [track, ..], uneasy: [..], .. } (book's: none, and the face is as it was before there was any); `eyes` where they are, { x, y } in degrees against the face, where the host keeps them itself (a body that walks and turns: the finale's eyesGo, R169). `out`: the shapes; answers { head: [nod, turn, tilt] in degrees, eyes: [x, y] } */
-diff --git b/src/faces/stand.mjs b/src/faces/stand.mjs
-new file mode 100644
-index 0000000000000000000000000000000000000000..354d97c1f46964deb04a3cd84f6d82b555f3f3bf
---- /dev/null
-+++ b/src/faces/stand.mjs
-@@ -0,0 +1,35 @@
-+/* stand.mjs · THE BODY FOR A CHAPTER WHOSE PEOPLE HAVE NO RECORDED FACE (24 Dec 2026, H-BODY; Chad's R238: every older chapter lifted to the finale's level). Heads that cannot move still belong to people who stand on one leg and change it where the talk turns, draw a breath before they speak, turn their chest after
-+   their head and nod as the other's words land: the same code and the same numbers as the finale's (body.mjs, mix.mjs; where each comes from: docs/research/V34.0-BODIES.md), asked for in one call and laid over whatever takes a chapter already plays. Nothing in a take, a look, a place or a line changes.
-+     const BODY = ctx.faces.stand(THREE, { camera, said, feels, how, who: { rose: { P: () => cast.rose, seed: 3, leg: 0.7 }, ... } });
-+     BODY.off()                 the FIRST thing in a frame, before any mixer, take or look (what was laid is taken off, bone for bone)
-+     BODY.on(id, t, seg)        the LAST thing, once every head points where it should: `id` the film's name (or 'play'), `t` its clock in seconds, `seg` a number that changes at every cut (a stance is set at once on a cut, eased anywhere else)
-+   `said(id)`: the lines round them on that clock, [[who, from, to], ...] in order; `feels(id)`, if anybody's body is to show a feeling: [[who, when, 'uneasy', how much], ...] by mix.mjs CARRY's names; `how(P)`: how much of them stands, sits and walks now ({ stand, sit, walk }), if the names of their takes do not say it, or null for somebody it must leave alone.
-+   A person: `P` (needs `group`, `head`, and `cur` and `acts`, or `w`, as mkPerson makes them; `headRest` is read off the skin where a chapter never kept it), `seed` (their own number), `leg` 0 to 1 (how far the weight goes: a woman 0.75, a calm man 0.5, somebody behind a desk or carrying something 0), `level` (shoulders never one lower), `nods` 0 to 1.3 (0: the dead, the possessed, a
-+   monk who chants), `breath` 0 to 1.5, `carry` (how much of a feeling shows), `slow` (1.3: an old or a calm man).
-+   SOMEBODY FAR OFF IS LEFT ALONE: with `camera` given, a person whose head is under a twenty-eighth of the picture's height gets none of it and costs nothing, whole from a fifteenth up. A person near costs 0.07 to 0.15 ms a frame of a desktop's processor: name the two or three the picture is about, never a crowd */
-+import { bodyLay, bodyBack, restFor } from './body.mjs';
-+import { person, headAt, legAt, carryAt, breathAt, chance } from './mix.mjs';
-+const D2R = Math.PI / 180, s01 = (a) => { a = a < 0 ? 0 : a > 1 ? 1 : a; return a * a * (3 - 2 * a); }, SIT = /sit|seat|kneel|squat|crouch|wai|pray|prostrat/i, WALK = /walk|run|jog|step|flee|hurr|march/i, DOWN = /fall|lying|lies|sleep|faint|collaps|float|hang/i;
-+export function standOf(THREE, K) {
-+  const S = {}, E = new THREE.Euler(), A = new THREE.Quaternion(), R = new THREE.Quaternion(), b = new Float64Array(12), CA = new Float64Array(6), NONE = () => 0;
-+  for (const w in K.who) S[w] = { ...K.who[w], self: person({ ...K.who[w], P: undefined, head: 1, elbow: 0, arms: null }), q: null, key: null, hq: new THREE.Quaternion(), on: false };
-+  const kind = (n) => DOWN.test(n) ? null : SIT.test(n) ? 'sit' : WALK.test(n) ? 'walk' : 'stand';
-+  const howOf = (P) => { if (K.how) return K.how(P); const o = { stand: 0, sit: 0, walk: 0 }; let all = 0; for (const n in P.w || {}) { const w = P.w[n] || 0; if (!(w > 0)) continue; all += w; const k = kind(n); if (k) o[k] += w; } if (all < 1e-3) { const k = kind(String(P.cur || '')); if (k) o[k] = 1; } else for (const n in o) o[n] /= all; return o; };
-+  /* what is said round one person, read once a film: their own lines, where the others' end, the breath before they speak, and where they nod (people nod about seven times a minute in talk; never over their own first words, never twice in four seconds) */
-+  function read(w, L, M) {
-+    const me = S[w], sd = me.self.seed * 13 + 5, mine = L.filter(l => l[0] === w), rest = L.filter(l => l[0] !== w), nods = me.nods ?? 1, N = []; let last = -1e9;
-+    const q = { say: mine.map(l => ({ t: l[1], key: w, score: { secs: l[2] - l[1] } })), ends: rest.map(l => l[2]), mood: M.filter(m => m[0] === w).map(m => ({ t: m[1], name: m[2], k: m[3] ?? 1 })).sort((a, c) => a.t - c.t), air: [], pose: [], beat: [], act: [] };
-+    mine.forEach((l, i) => { let quiet = 1e9; for (const o of L) if (o !== l && o[1] < l[1]) quiet = Math.min(quiet, l[1] - o[2]); if (quiet > 0.35) q.air.push([l[1] - 0.42, 0.42, 'in', (chance(i, sd) < 0.75 ? 0.55 : 0.2) * (me.breath ?? 1)]); });
-+    rest.forEach((l, i) => { const len = l[2] - l[1], at = []; if (len > 4.2) at.push([l[1] + len * (0.5 + 0.15 * chance(i, sd + 1)), 0.35]); if (len > 1) at.push([l[2] - 0.25, 0.5]); at.forEach(([t, p], j) => { if (t - last < 4 || chance(2 * i + j, sd + 2) >= p * nods || mine.some(m => t > m[1] - 0.9 && t < m[2] + 0.2)) return; last = t; const c = chance(2 * i + j, sd + 3); N.push([t, (c < 0.55 ? 3.0 : c < 0.8 ? 2.6 : 2.4) * Math.min(1, nods), c < 0.55 ? 'nod' : c < 0.8 ? 'slow' : 'yes']); }); });
-+    if (N.length) q.act.push({ t: 0, A: { N } }); return q;
-+  }
-+  const undo = (me, P) => { if (me.on) { P.head.quaternion.copy(me.hq); me.on = false; } bodyBack(P); };
-+  const seen = [0, 0, 1], look = (P) => { const c = K.camera; seen[0] = seen[1] = 0; seen[2] = 1; if (!c || !c.fov) return; c.updateWorldMatrix(true, false); const e = c.matrixWorld.elements, h = P.head.matrixWorld.elements, g = P.group.matrixWorld.elements, x = e[12] - g[12], z = e[14] - g[14]; const share = 0.23 / Math.max(0.05, 2 * Math.hypot(e[12] - h[12], e[13] - h[13], e[14] - h[14]) * Math.tan(c.fov * D2R / 2)); seen[0] = s01((share - 0.16) / 0.14); seen[2] = s01((share - 0.035) / 0.03); seen[1] = s01((Math.abs(Math.atan2(x * g[10] - z * g[8], x * g[8] + z * g[10])) / D2R - 40) / 25); };
-+  return { read: (w) => S[w] && S[w].q, off() { for (const w in S) { const P = S[w].P(); if (P && P.head) undo(S[w], P); } },
-+    on(id, t, seg = 0) {
-+      const L = (K.said && K.said(id)) || [], M = (K.feels && K.feels(id)) || [], key = id + '|' + L.length + '|' + M.length;
-+      for (const w in S) { const me = S[w], P = me.P(); if (!P || !P.head || !P.group || !P.group.visible || P.hidden) continue; undo(me, P); look(P); if (!(seen[2] > 0)) continue; P.group.updateWorldMatrix(true, true); if (!P.headRest) P.headRest = restFor(THREE, P, P.head); if (!P.headRest) continue;
-+        const how = howOf(P); if (!how) continue; if (me.key !== key) { me.key = key; me.q = read(w, L, M); } const q = me.q, h = headAt(me.self, q, t, NONE), br = breathAt(q, t); const far = seen[2]; carryAt(me.self, q, t, CA); for (let i = 0; i < 3; i++) h[i] *= far; b.fill(0); b[0] = -0.7 * br; b[3] = b[4] = CA[0] + br; if (me.self.level) b[3] = b[4] = Math.min(0.8, b[3]);
-+        bodyLay(THREE, P, b, h, { t, id, seg, how: { ...how, turn: 1 }, said: true, bow: CA[1], hang: 0, take: P.cur, all: far, leg: legAt(me.self, q, t) * (1 - 0.45 * Math.min(1, CA[4] / 1.5)), back: CA[4], held: 0, level: me.self.level, close: seen[0], round: seen[1] });
-+        if (Math.abs(h[0]) + Math.abs(h[1]) + Math.abs(h[2]) > 0.02) { me.hq.copy(P.head.quaternion); me.on = true; R.copy(P.headRest); A.setFromEuler(E.set(h[0] * D2R, h[1] * D2R, h[2] * D2R, 'YXZ')); P.head.quaternion.multiply(R).multiply(A).multiply(R.copy(P.headRest).invert()); P.head.updateWorldMatrix(false, true); } } } };
-+}
++  let best = 0

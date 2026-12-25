@@ -6,7 +6,7 @@ films: they need the card), and an empty file of links is enough.
 The rented machine's watch.sh builds and checks every push that brings a new BUILD number and sends it to the next of those addresses, the films to the one after. Whatever arrives here is taken at once: a build goes to tools/ship.py (which refuses one that did not
 pass, runs the merge gate, sends it, compares every served file and writes the records), films are laid in SHIPDIR/films-<build>. It says one line a thing that happened, so it is run under Monitor: LIVE, REFUSED, FILMS. The proxy address is good for thirty minutes and
 is only ever an argument; at twenty-seven it stops by itself and says so: start it again with a fresh one and the same file."""
-import io, json, os, re, subprocess, sys, tarfile, threading, time, urllib.request, zipfile
+import io, json, os, re, shutil, subprocess, sys, tarfile, threading, time, urllib.request, zipfile
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); PROXY, LINKS = sys.argv[1], sys.argv[2]; rd = lambda p: [l.strip() for l in open(p)] if os.path.exists(p) else []; left = lambda: [u for u in rd(LINKS) if u and u not in rd(LINKS + '.done')]; D = os.environ.get('SHIPDIR', '/tmp'); T0 = time.time(); tell = lambda *a: print(time.strftime('%H:%M:%S', time.gmtime()), *a, flush=True); lock = threading.Lock()
 def there(u):
     try: return urllib.request.urlopen(urllib.request.Request(u, method='HEAD'), timeout=8).status == 200
@@ -49,9 +49,13 @@ def take(u, f=None):
             except Exception: n = 0
             if n and n <= live_now(): os.remove(f); return      # (the other one was here first)
             r = subprocess.run([sys.executable, '-I', R + '/tools/ship.py', 'file://' + f, PROXY], capture_output=True, text=True, env=dict(os.environ, SHIPDIR=D)); o = (r.stdout + r.stderr).strip().split('\n')
-            live = [l.strip() for l in o if ' LIVE:' in l]; tell(live[0][:200] + ' · made by ' + whose if live else f'REFUSED ({r.returncode}), build {n} by {whose}: ' + ' | '.join(l.strip()[:200] for l in o if re.search(r'NEW|NOT SENT|STOP|FAILED|Error|GATE', l))[:900])
+            live = [l.strip() for l in o if ' LIVE:' in l]; tell(live[0][:200] + ' · made by ' + whose if live else f'REFUSED ({r.returncode}), build {n} by {whose}: ' + ' | '.join(l.strip()[:200] for l in o if re.search(r'NEW|NOT SENT|STOP|FAILED|Error|GATE', l))[:900] + ' · ITS LAST WORDS: ' + ' | '.join(l.strip().replace(PROXY, '(the address)')[:220] for l in o[-6:]))
     elif any(n.endswith('commit.txt') for n in names):      # (anything else is a job's own tar, sent home by one of these addresses: neither a build nor its films)
         c = tarfile.open(f).extractfile(next(n for n in names if n.endswith('commit.txt'))).read().decode().strip(); n = re.search(r'BUILD = "(\d+)"', subprocess.run(['git', '-C', R, 'show', c + ':build.py'], capture_output=True, text=True).stdout)[1]; o = os.path.join(D, 'films-' + n); os.makedirs(o, exist_ok=True)
+        for x in sorted((d for d in os.listdir(D) if re.match(r'films-\d+$', d) and int(d[6:]) < int(n)), key=lambda d: int(d[6:])):      # (THE DISK, 25 Dec 2026: a full one stopped a deploy halfway. What is home only to be looked at makes room for a build: the oldest films first, while under 1.2 GB is left)
+            if shutil.disk_usage(D).free > 1.2e9: break
+            shutil.rmtree(os.path.join(D, x)); tell('the disk is short:', x, 'let go')
+        if shutil.disk_usage(D).free < 0.6e9: tell('THE DISK IS FULL (' + str(int(shutil.disk_usage(D).free / 1e6)) + ' MB): the films of build', n, 'are not unpacked; clear something'); os.remove(f); return
         with tarfile.open(f) as t:
             for m in t.getmembers():
                 if m.isfile() and '/films/' in m.name: m.name = os.path.basename(m.name); t.extract(m, o, filter='data')
