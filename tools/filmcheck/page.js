@@ -183,12 +183,15 @@
       const say = (at) => s.k > 40 ? fault('stoop', w, at, s.k, 'degrees of a bent knee, standing') : fault('stoop', w, at, (1 - s.h) * 100, 'per cent under their own height, standing'); if (!s.on) { s.on = true; for (let u = s.t0; u < t - 0.01; u += 0.4) say(u); } say(t); } }
   const IPM = new THREE.Matrix4(), IPV = V(), inPicture = (w) => { camera.updateMatrixWorld(true); IPM.copy(camera.matrixWorld).invert(); const tn = Math.tan(camera.fov * Math.PI / 360), as = Math.max(camera.aspect || 1.78, 0.4); return [B[w].head, B[w].hips, B[w].footL].some(b => { if (!b) return false; b.getWorldPosition(IPV).applyMatrix4(IPM); const z = -IPV.z; return z > 0.06 && Math.abs(IPV.y) < z * tn && Math.abs(IPV.x) < z * tn * as; }); };
   /* ---- the film, step by step */
-  let seg = null, i = 0; const LK = [], SEG = C.seg || (() => F1.seg);      // (`seg`: which shot stands now: another one is a cut)
+  let seg = null, i = 0; const LK = [], LAY = window.__enc && window.__enc.peopleLay, SEG = C.seg || (() => F1.seg);      // (`LAY`: what a chapter has asked of ctx.lib.people is read as the picture has it, and taken off before the film goes on: seam 112)
+           // (`seg`: which shot stands now: another one is a cut)
   for (let t = 0; t < END - 0.02; t += dt * (CL ? CL(t) : 1), i++) {
-    X.frame(t); const sg = SEG(), cut = seg != null && sg !== seg; seg = sg; const cab = RIDING(); if (cab) { cab.updateMatrixWorld(true); inv.copy(cab.matrixWorld).invert(); }
+    X.frame(t); if (LAY) LAY({ film: true, id: { open: 'intro', opening: 'intro', endAhold: 'endA' }[NAME] || NAME, t });
+    const sg = SEG(), cut = seg != null && sg !== seg; seg = sg; const cab = RIDING(); if (cab) { cab.updateMatrixWorld(true); inv.copy(cab.matrixWorld).invert(); }
     const r = { t, cut, cab, P: {} }; const cp = Math.cos(pitch.rotation.x); LK.push([yaw.position.x, yaw.position.y, yaw.position.z, -Math.sin(yaw.rotation.y) * cp, Math.sin(pitch.rotation.x), -Math.cos(yaw.rotation.y) * cp, camera.fov]);
     for (const w of who) { const P = CAST[w]; if (P.hidden || !P.group.visible) continue; P.group.updateMatrixWorld(true); const o = { g: [P.group.position.x, P.group.position.z, P.group.rotation.y] }; for (const k of PARTS) { const b = B[w][k]; if (!b) continue; b.getWorldPosition(q); if (cab) q.applyMatrix4(inv); o[k] = [q.x, q.y, q.z]; } r.P[w] = o; }
     R.push(r); if (C.seen) sightAt(t); facesAt(t); stoopAt(t, r, R[R.length - 2]); if (i % 3 === 0) { skinFresh(); doorsAt(t); wallsAt(t); seatsAt(t); if (OPT.cars !== false) carsAt(t); }
+    if (LAY) window.__enc.peopleOff();
   }
   /* (22 Dec 2026, build 156) HOW NEAR IS TOO NEAR, by his own words and not one number of mine for both: WALKING TOGETHER, 1.5 m
      ("Increase the distance between zavier and cheryl, dont make them walk so close together", R115: said of the opening, held in

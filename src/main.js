@@ -6,6 +6,7 @@ import { clone as skeletonClone } from 'three/examples/jsm/utils/SkeletonUtils.j
 import LIGHT_SEEDS from './lightseeds.json';
 import HUD_LAYOUT from './hudlayout.json';   // v30.0: the HUD's one registry (docs/HUD-LAYOUT-PLAN.md §8): what stays, what gives way and how
 import { FACES } from './faces/index.mjs';      // v34.0: THE EXPRESSION ENGINE (the hundred-and-tenth seam)
+import { peopleLib } from './people/index.mjs';    // v35.0: WHAT THE FINALE'S BODIES DO, FOR ANYBODY (the hundred-and-twelfth seam)
 import { filmLife } from './films/over.mjs';    // v35.0: A HAND ON EVERY FILM'S CAMERA (the hundred-and-eleventh seam)
 import { makeVision, VIS_LAYER } from './vision.js';   // v27.0: SPIRIT VISION's picture (the fiftieth seam)   // v15.1: the light counts each chapter's films and scenes reach (THE LIGHT COUNTS)
 /* v14.14: every loader the engine hands out READS MESHOPT. Chad's amulets
@@ -14478,7 +14479,13 @@ function worldSfxKeep(s) {
   if (s) { liveWorldSfx.add(s); s.addEventListener('ended', () => liveWorldSfx.delete(s)); }
   return s;
 }
+/* v35.0 · THE HUNDRED-AND-TWELFTH SEAM, `ctx.lib.people` (Chad's R238 to R242, 24 Dec 2026: "improve every single chapter with this chapter 's same level of quality ... body movements"; "be very careful not to break anything"; "you can add more things ... but not delete or remove anything"): THE FINALE'S BODIES FOR
+   A CHAPTER WHOSE PEOPLE WERE MADE BEFORE THEM. A chapter names the two or three people a film is about (src/people/index.mjs: every word of it is written there), and what the finale's do is laid over them: a foot that is down stays down, a walk gathers its speed, a change of pose or place is gone into, seated hands lie on their own thighs.
+   LAID JUST BEFORE THE PICTURE IS DRAWN AND TAKEN OFF RIGHT AFTER IT, to the last bit: no take, path, look, film, game, save or chapter's frame ever reads a laid body (the fixture: people*). A chapter that names nobody: one test of an empty list a frame */
+const PEOPLE = peopleLib(THREE, { camera, stand: FACES.stand || null, film: () => state === 'cine', snd: (name, vol, rate, pan) => muted ? null : worldSfxKeep(snd(name, vol, rate, pan)) });
+const peopleAt = () => state === 'cine' && cine ? { film: true, t: cine.t, id: cine.name || cine.inPlay || (cine.film ? 'intro' : 'end' + ('ABCDEFGH'[chosen] || '')) } : { film: false, t: performance.now() / 1000, id: state === 'play' ? 'play' : state };
 const CHCTX = {
+  lib: { people: (T, K) => PEOPLE.people(T, K) },      // v35.0 (seam 112)
   THREE, GLTFLoader: GLTFLoaderMO, cloneSkinned, scene, camera, yaw, pitch, LOW,   // v8.7: `pitch` so a chapter may level the lens as well as turn it
   kit: KIT,                        // v7.0: the play kit — declared by a chapter, absent for chapters 1–5
   plantTrees,                      // v6.15: a stand of Chad's trees, mixed and dealt from a seed
@@ -14559,7 +14566,7 @@ const CHCTX = {
 if (typeof CH.build !== 'function') {
   throw new Error('chapter ' + CH_KEY + ' registered no build() — see chapters/ch1.js');
 }
-let stage = CH.build(CHCTX);         // reassigned by rebuildStage(), below
+let stage = (PEOPLE.clear(), CH.build(CHCTX));         // reassigned by rebuildStage(), below
 let titleVideo = null;               // the title screen's backdrop, if it loads
 
 /* The chapter's note ART, as opposed to the note drawn in code. A chapter
@@ -23119,7 +23126,7 @@ function rebuildStage(next) {
   picsLeave();                       // v26.11: the old chapter's freed pictures let go with it, nothing decoded again
   stage.dispose();
   for (const im of instCull) if (!inScene(im)) instCull.delete(im);
-  stage = ch.build(CHCTX);
+  stage = (PEOPLE.clear(), ch.build(CHCTX));
   stageDirty = false;                // v22.3: built, not yet played (freshStage reads it)
   stage.world.add(ghost);            // she is the engine's, but rides the world
   BLOCKERS = stage.blockers;
@@ -25577,6 +25584,7 @@ function tick(now = 0) {
   stallMark();                             // v33.0 (R109): a film's long frames, kept for ?diag
   if (state !== 'title') stageDirty = true;   // v22.3: a run has been entered on this world (freshStage reads it)
 
+  if (PEOPLE.laid) PEOPLE.off();           // (seam 112: only after a picture that broke while it was drawn)
   clock.update();
   const dt = Math.min(clock.getDelta(), 0.05);
   const t = clock.getElapsed();
@@ -25869,6 +25877,7 @@ function tick(now = 0) {
   if (PICS.hold || PICS.waits > 0 || worldCovered()) {   // (v26.11: the freed pictures being decoded again after a reset, or for a copy of one)
     scene.updateMatrixWorld();
     vmScene.updateMatrixWorld();
+    if (PEOPLE.any) PEOPLE.covered();
     smear.at = -1;                         // v22.0: a smear never lays a frame from before a cover over one after it
     stallLog.ownMs = performance.now() - stallLog.t0;
     return;
@@ -25881,6 +25890,7 @@ function tick(now = 0) {
   /* v27.0: SPIRIT VISION (the fiftieth seam). While its wave is out or moving, the world, his hands and the spirits are
      drawn through it (src/vision.js) and the letterbox's band is not used (the pass reads the whole picture); the
      moment it is home, every frame is drawn exactly as before. A chapter that declares no vision never comes here. */
+  if (PEOPLE.any) PEOPLE.lay(peopleAt());    // v35.0 (seam 112): the people a chapter has named, as the finale's stand and walk, for this one picture
   visionFrame();
   const gwOn = gwaveFrame();                 // v27.0 (seam 57): a coloured wave asks for the vision's pass, sight open or shut
   const visGo = state !== 'title' && (visionActive() || gwOn) && visionFx().state.ok;
@@ -25936,6 +25946,7 @@ function tick(now = 0) {
   if (smear.k > 0.002 || smear.at >= 0) smearPass();   // v22.0: kit.smear — a no-op unless a chapter asked
   if (grade.decl) gradePass(band);       // v33.0 (seam 94): the film's look — a no-op unless the chapter declares it
   } finally { if (LIFE.laid) LIFE.off(); camera.encSeen = null; if (band) renderer.setScissorTest(false); stallLog.drawMs = performance.now() - sD; stallLog.ownMs = performance.now() - stallLog.t0; }   // never left on, whatever a pass did
+  if (PEOPLE.laid) PEOPLE.off();
 }
 /* v15: THE LETTERBOX IS NOT SHADED. Every film and scene draws two opaque
    black bars (11vh each, over the canvas) — 22 % of the frame nobody can
@@ -26318,6 +26329,7 @@ async function skelLab(key, o = {}) {
   return out;
 }
 window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
+  people: () => PEOPLE.report(), peopleLay: (F) => { if (PEOPLE.any) PEOPLE.lay(F); }, peopleOff: () => PEOPLE.off(),   // v35.0 (seam 112): who is laid, their feet, their changes under way; and for a check that steps a film with nothing drawn (tools/filmcheck), the laying itself
   life: () => LIFE.report(),       // v35.0 (seam 111): what is laid on the lens, its cuts, whom it looks at
                  /* v33.0 (seam 103): the chapter card as an opening film hands it on, over the picture or not, for the fixture's
                     proof (cardOverAbsent, cardOverOn); nothing in the game calls it */
