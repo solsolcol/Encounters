@@ -62,7 +62,7 @@
       g.position.set(wall - top.max.x - altar.position.x, ALT_HANG - top.min.y,
                      ALTAR.z - (top.min.z + top.max.z) / 2 - altar.position.z);
       altar.add(g);
-      g.updateMatrixWorld(true);
+      altar.updateWorldMatrix(true, true);      // (v35.0, the desk's find of 25 Dec 2026: the altar itself too, or, landing before the first picture is drawn, as it does on a Continue, what follows is measured without the altar's place and the candle, the oranges and the red lamp hang in the middle of the room)
       const b = new THREE.Box3().setFromObject(tiers[tiers.length - 1].m);   // world, hung
       const fx = b.min.x + 0.10 - altar.position.x;   // its open front is the room side (-x)
       const fz = (b.min.z + b.max.z) / 2 - altar.position.z;
