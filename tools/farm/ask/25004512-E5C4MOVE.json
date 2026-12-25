@@ -1,0 +1,15 @@
+{
+ "id": "25004512-E5C4MOVE",
+ "by": "E5C4-MOVE",
+ "commit": "9deb7a233fbeeed3c8f8d5474a38021fcd8e9bb9",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "arms e5c4 new",
+   "run": "CH=e5c4 RUN=lab N=16 OUT=$FARM_OUT node tools/probes/e5c3arms.mjs",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25004512-E5C4MOVE.patch"
+}
