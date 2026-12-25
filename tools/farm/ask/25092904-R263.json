@@ -1,0 +1,17 @@
+{
+ "id": "25092904-R263",
+ "by": "R263",
+ "commit": "6cdc950ca2872f157470c03f593989c1707111f6",
+ "rank": 0.0,
+ "stay": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "r263 she waits before",
+   "run": "OUT=$FARM_OUT node tools/probes/e5c5doorwait.mjs || OUT=$FARM_OUT ROOT=$PWD node farm-with/e5c5doorwait.mjs",
+   "mins": 25,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25092904-R263.patch"
+}
