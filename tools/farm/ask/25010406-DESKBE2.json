@@ -1,0 +1,15 @@
+{
+ "id": "25010406-DESKBE2",
+ "by": "DESK-B-E2",
+ "commit": "2b65eba5813d3480d01958aac52587ce85c666ab",
+ "rank": 0.5,
+ "jobs": [
+  {
+   "name": "fixture",
+   "run": "node runtests.mjs fixture",
+   "mins": 120,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25010406-DESKBE2.patch"
+}
