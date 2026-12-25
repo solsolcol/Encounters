@@ -1,0 +1,15 @@
+{
+ "id": "25041944-E5C4MOVE",
+ "by": "E5C4-MOVE",
+ "commit": "31100f1a59672e6939c28f6f3eaee6cb419f9eac",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "films e5c4 cut 11, two upright",
+   "run": "bash farm-with/two.sh bash farm-with/filmit4.sh",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25041944-E5C4MOVE.patch"
+}
