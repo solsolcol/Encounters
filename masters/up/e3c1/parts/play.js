@@ -6,6 +6,7 @@
     const roomPhase = (p) => pIdx(p) >= pIdx('wait');
     let phase = 'stall';
     let booted = false;
+    let booked = 0;                  // (v35.0) until when the window for lines is kept for the chapter's own first one
     const dayClock = { t: 0 };
     let lastWall = 0;
     const todo = [];
@@ -72,7 +73,7 @@
                                 'trayset', 'coins', 'incenselit', 'e3gong',
                                 /* fired from walkOut()/ending(), helpers the engine's source scan cannot
                                    read (v10.2) — so warmed here, or the last line over the black is silent */
-                                'z1close', 'z1next', 'e3close', 'step']);
+                                'z1close', 'z1next', 'e3close', 'step1', 'step2', 'step3', 'step4']);   // (a footstep is one of these four: 'step' itself is in no pack, and nothing was warmed)
 
     function talk(rig, secs) {
       rig.nod = secs;
@@ -835,7 +836,7 @@
       const x = yaw.position.x, z = yaw.position.z;
       // the auntie greets him the first time he comes near
       if (phase === 'stall' && !heard.has('hi') && Math.hypot(x - STALL.x, z - STALL.z) < 6.0) {
-        heard.add('hi'); talk(auntie, SECS.au1hi); queueLine('au1hi');
+        heard.add('hi'); queueLine('au1hi', () => talk(auntie, SECS.au1hi));      // (v35.0: she talks as the line begins, now that it may wait for his)
       }
       // and calls after him if he walks into the sala in his shoes
       if (pIdx(phase) <= 1 && inSala(x, z) && !heard.has('shoes')) {
@@ -954,7 +955,15 @@
       const now = performance.now() / 1000;
       if (lastWall) dayClock.t += Math.min(0.5, now - lastWall);
       lastWall = now;
-      if (!booted) { booted = true; applyPhase(kit ? kit.getPhase() : null); }
+      if (!booted) {
+        booted = true;
+        /* (v35.0) the engine says this chapter's own first line ('z1arrive': "Five in the morning, and the temple was already awake.") about two seconds into play, outside the chapter's window for lines: the auntie, who stands within his reach as he comes in, began her greeting 1.3 s before he had
+           finished (v5.30: one voice at a time; found by the examiner, 25 Dec 2026). The window is booked for it, as the next chapter has done since v18.5; and, as there, only a run that begins in the courtyard says it: taken up again in the master's room it was not five in the morning any more */
+        const p0 = kit ? kit.getPhase() : null, fresh = !p0 || String(p0).split(':')[0] === PHASES[0];
+        DATA.voiceLine = fresh ? 'z1arrive' : null;
+        if (fresh) speak.until = booked = Math.max(speak.until, dayClock.t + 2.2 + SECS.z1arrive + 0.3);
+        applyPhase(p0);
+      }
       runTodo(); runSpeak(); runQueue();
       watchTick(); kneelTick(); blessTick(); turnTick(wdt); workTick(wdt);
     }
@@ -969,6 +978,7 @@
        question after the yant is asked again from the stool. */
     function applyPhase(p) {
       if (!PHASES.includes(p)) p = 'stall';
+      if (booked && pIdx(p) > 0) { if (speak.until === booked) speak.until = dayClock.t; booked = 0; }      // (put down further on in the morning, nothing waits for its first line)
       seated = null; kneel = null; turning = null; otherLeaving = null; blessing = null; entering = null;
       if (p === 'yant') p = 'seat';
       if (pIdx(p) >= pIdx('seat')) putOther(false); else putOther(true);
@@ -1047,7 +1057,8 @@
          bag's form — the torch precedent) */
       yantPick = null;
       if (kit) for (const y of YANTS) if (kit.has(y)) kit.take(y);
-      booted = false; dayClock.t = 0; lastWall = 0;
+      booted = false; booked = 0; dayClock.t = 0; lastWall = 0;
+      DATA.voiceLine = 'z1arrive';   // (v35.0) the boot decides again whether it is said
       pigeonReset(); bellNext = 2;                     // v16.4: the flock back on the paving
       seated = null; kneel = null; turning = null; otherLeaving = null; workOn = true; strikeAt = 0; burst = 0; warmK = 0;
       blessing = null; entering = null; helperLook = false; monkArmK = 0; monkArmFlick = 0;
@@ -1109,6 +1120,7 @@
     }
     function dispose() {
       alive = false;
+      DATA.voiceLine = 'z1arrive';   // (v35.0) DATA outlives the build
       if (treeStand) treeStand.userData.disposeTrees?.();   // BEFORE the sweep: the kit's maps are shared (v6.15)
       if (ordTrees) ordTrees.userData.disposeTrees?.();
       camera.remove(handTray);
