@@ -177,7 +177,7 @@ def lanes():
 
 def suite(h, n):
     """a new build's own tests that stay on a card. One still AT WORK for a build before is not begun again; one that only WAITED for it is taken over: it is the newest build that has to be told"""
-    R = F / 'repo'; r = sh(f"git sparse-checkout set --no-cone /tools/farm/ /tools/net/net.mjs /tools/net/stamps.json /build.py /runtests.mjs /walktest.mjs /hudtest.mjs && git -c advice.detachedHead=false checkout -q -f {h} && python3 -I tools/farm/farm.py list @card && python3 -I tools/farm/farm.py list all", R)
+    R = F / 'repo'; r = sh(f"git sparse-checkout set --no-cone /tools/farm/ /tools/net/net.mjs /tools/net/stamps.json /build.py /runtests.mjs /walktest.mjs /hudtest.mjs && git -c advice.detachedHead=false checkout -q -f {h} && python3 -I tools/farm/farm.py list @card && python3 -I tools/farm/farm.py list all && if grep -q '^half' tools/farm/card/on; then echo HALF; python3 -I tools/farm/farm.py list free; fi", R)
     if r.returncode: say(f'build {n}: its list could not be read: ' + r.stderr.strip()[-200:]); return
     at = set()
     for d in (F / 'asks').glob('build-*'):
@@ -186,7 +186,8 @@ def suite(h, n):
             w = next(iter(JOBS.glob(f'*_{d.name}_{i:02d}')), None)
             if w: w.unlink(missing_ok=True); o = F / 'out' / d.name / f'{i:02d}'; o.mkdir(parents=True, exist_ok=True); (o / 'words.txt').write_text(''); (o / 'verdict.json').write_text(json.dumps({'verdict': f'left to build {n}', 'secs': 0, 'all': 0, 'name': a['jobs'][i - 1]['name'], 'last': ''}))
         at |= {a['jobs'][i - 1]['name'] for i in a.get('take') or [] if not (F / 'out' / d.name / f'{i:02d}' / 'verdict.json').exists()}
-    A_ = [j for l in r.stdout.strip().split('\n') if l.startswith('[') for j in json.loads(l)]; J = [j for i, j in enumerate(A_) if j['name'] not in at and j['name'] not in [k['name'] for k in A_[:i]]]      # (those that need the card first, then all the others)
+    out, _, half = r.stdout.partition('HALF\n'); FREE_ = {j['name'] for l in half.split('\n') if l.startswith('[') for j in json.loads(l)}      # (what looks at no picture runs on GitHub: tools/farm/card/on, "half")
+    A_ = [j for l in out.strip().split('\n') if l.startswith('[') for j in json.loads(l) if j['name'] not in FREE_]; J = [j for i, j in enumerate(A_) if j['name'] not in at and j['name'] not in [k['name'] for k in A_[:i]]]      # (those that need the card first, then all the others)
     was = {}
     for v in (F / 'out').glob('build-*/*/verdict.json'): V = json.loads(v.read_text()); was[V['name']] = max(was.get(V['name'], 0), int(v.parent.parent.name[6:]) if V.get('secs', 0) > 5 else 0)
     J.sort(key=lambda j: was.get(j['name'], 0))      # (builds come faster than a whole suite ends: the one that has waited longest for an answer goes first, or the last of the list would never be asked at all)

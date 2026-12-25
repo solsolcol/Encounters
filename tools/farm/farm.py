@@ -109,7 +109,7 @@ def secs_of(name, on2):
     return T.get(n, (240, 45) if n.startswith('walk') else (260, 120))[1 if on2 else 0]
 def when(k=1):
     """how long an ask of now and of this rank would wait, in seconds: (at GitHub, at the second machine). GitHub's by what waits there over its twenty; the other's by what was asked of it and goes before this one, over its lanes (it cannot answer us from there: farm.py now)"""
-    try: W = waiting(); g = sum(35 if j['gone'] else secs_of(j['name'], 0) + 35 for j in W if not j['on']) / 20
+    try: W = [j for j in waiting() if not j['on']]; own = sum(bool(re.match(r'\d+ · ', j['name'])) and not j['gone'] for j in W); g = sum(35 if j['gone'] else secs_of(j['name'], 0) + 35 for j in W if j['gone'] or not re.match(r'\d+ · ', j['name'])) / (20 - min(8, own))
     except RuntimeError: g = 0
     with Ledger() as L: J = sorted((x['t'], x['secs']) for x in L if x['at'] == 'card2' and not x.get('gone') and x.get('rank', 1) <= k)
     f = 0
@@ -177,7 +177,7 @@ def line_up(k, jobs, o):
             for p in sorted(D.iterdir()):
                 if pathlib.Path('/proc/' + p.name.split('-')[2]).exists(): L.append(p.name)
                 else: p.unlink(missing_ok=True)
-            try: w = sum(not j['on'] and not j['gone'] for j in waiting(20))
+            try: w = sum(not j['on'] and not j['gone'] and not re.match(r'\d+ · ', j['name']) for j in waiting(20))      # (a build's own suite has eight machines at the most: what of it waits stands in nobody's way)
             except RuntimeError: w = 99
             if o['by'] and not o.get('keep') and any(float(q.split('-')[1]) > float(me.name.split('-')[1]) and (D / q).exists() and (D / q).read_text() == mine for q in L): say('a newer ask of yours for the same jobs stands in the line: this one leaves it, and nothing of it is pushed'); sys.exit(4)
             if L and L[0] == me.name and w < (14 if k <= 1 else 6): return
@@ -305,6 +305,7 @@ def builds(watch=False):
                 if j['status'] != 'completed' or h in D.get(b, {}): continue
                 try: V = words_of('build-' + b, j)
                 except RuntimeError: continue
+                if V['verdict'].startswith(('LEFT', 'DROPPED')): continue      # (its turn came after a newer build, or it was taken back)
                 ok = V['verdict'] == 'ok'; L = [l for l in V.get('last', '').split('\n') if l.strip()]; before = [D[q][h]['ok'] for q in order() if h in D[q] and int(q) < int(b)]
                 D.setdefault(b, {})[h] = {'ok': ok, 'secs': V['secs'], 'last': (L[-1] if L else '')[:160] if ok else V['verdict'] + ' · ' + why('build-' + b, j, V), 'job': j['id']}
                 if not ok and (not before or before[-1]): say(f'RED build {b} {h}: {D[b][h]["last"]} · words: {HOME}/build-{b}/{re.sub(r"[^A-Za-z0-9_.-]", "_", j["name"])}.txt')
@@ -375,6 +376,10 @@ def harness(names, o):
     HUDS = 'HUD_ONLY' in (R / 'hudtest.mjs').read_text(encoding='utf-8')
     # (@card: a build's tests that stay on a card, drawn: card.py begins them by itself on the second rented machine)
     if '@card' in names: return [(n, f'node runtests.mjs {n}', HARD.get(n, o['mins'])) for n, f, g in L if n in CARD] + [('walk e5c5', 'WALK_ONLY=e5c5 node runtests.mjs walk', HARD['walk'])] + ([('hud motion', 'HUD_ONLY=motion node runtests.mjs hud', HARD['hud'])] if HUDS else [])
+    # (free: of a build's own suite what looks at no picture, a machine of GitHub's each and nothing drawn, while the second rented machine draws the rest: tools/farm/card/on, "half")
+    if 'free' in names:
+        A = harness(['all'], dict(o, quiet=1)); C = {n for n, _, _ in harness(['@card'], dict(o, quiet=1))}
+        return [(n, r if '$NODRAW' in r or n.startswith('net ') else r.replace('node runtests.mjs', 'NODE_OPTIONS=$NODRAW node runtests.mjs', 1), m) for n, r, m in A if n not in C and (n.split()[0] in UNDRAWN or n.startswith('net '))]
     bare = not (o.get('drawn') or o.get('suite') or o.get('quiet')); go = lambda n, pre='', un=False: pre + ('NODE_OPTIONS=$NODRAW ' if (bare or un) and n in UNDRAWN else '') + 'node runtests.mjs ' + n
     if 'fixture' in names and o.get('on') != 'github' and not o.get('quiet') and place(o) == 'github':      # (24 Dec 2026: five of them at once held a quarter of GitHub's machines for an hour and a half)
         say('fixture is not asked of GitHub: 79 minutes there, 14 on a card. On the first rented machine: a job of its queue, `cd /root/enc && node runtests.mjs fixture` (a patch: tools/gpu/try.sh); on the second: --on card2 when it takes checks'); names = [n for n in names if n != 'fixture']
@@ -405,8 +410,11 @@ if __name__ == '__main__':
     elif do == 'builds': builds(o.get('watch'))
     elif do == 'busy': busy()
     elif do == 'now': now()
-    elif do == 'card2':      # (card2 on <session id> | held "<why>" | off)
+    elif do == 'card2':      # (card2 on <session id> | held "<why>" | off | half: a build's tests that look at no picture run on GitHub, the drawn ones there | whole: all of them there)
         M = R / 'tools/farm/card/on'; d = json.loads(CARD2.read_text()) if CARD2.exists() else {}
+        if rest[0] in ('half', 'whole'):
+            M.write_text('while this file is here a build\'s own suite runs on the second rented machine (tools/farm/card.py), not on GitHub (tools/farm/plan.mjs)\n' + ('half: what of it looks at no picture runs on GitHub all the same, eight machines at a time (farm.py list free)\n' if rest[0] == 'half' else ''))
+            r = sh('flock', '/tmp/enc-git.lock', 'env', 'ENC_COAUTHOR=Claude Opus 5.6', 'timeout', '100', 'sh', 'tools/gitsave.sh', 'farm: a build\'s own suite: ' + ('what looks at no picture on GitHub, the rest on the second machine' if rest[0] == 'half' else 'all of it on the second machine'), 'tools/farm/card/on'); say((r.stdout or r.stderr).strip().split('\n')[-1][:160]); sys.exit(0)
         if rest[0] == 'on': d = {'session': rest[1] if len(rest) > 1 else d['session']}; CARD2.write_text(json.dumps(d))
         elif rest[0] == 'held': d['held'] = rest[1]; CARD2.write_text(json.dumps(d))
         else: CARD2.unlink(missing_ok=True)
