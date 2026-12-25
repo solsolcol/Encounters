@@ -24865,6 +24865,7 @@ function advanceTo(nxt) {
   goDark(() => advanceToNow(nxt));
 }
 function advanceToNow(nxt) {
+  document.body.classList.remove('inplay');      // (25 Dec 2026, waystest.mjs: as startChapterNow, so that a film come to by the advance opens on the same page as one come to by the list)
   setChapter(nxt);
   for (const el of [ui.complete, ui.result, ui.over, ui.episode]) el?.classList.add('hide');
   /* v18.5: restart()'s autosave records the run AT THE SPAWN, which a

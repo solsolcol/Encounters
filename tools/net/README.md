@@ -35,6 +35,10 @@ A difference is told as film, second, who, how much: `film door · the lens 2 cm
 
 NOT HELD: the picture itself (light as it falls, shaders, what a phone really draws): that is the three tools below and the blind judge. A game's course in play beyond its first seconds. What a chapter was found to do a little differently after another beginning (a flame's phase, the pitch of a footstep) is written in its file as `loose`, by name and by how much, and only that much is let pass; a film or a phase that strayed far is stepped in a page of its own (`alone`), where it always begins the same.
 
+## A FIRST SITTING
+
+A chapter here is stepped in one page, so its sounds are mostly unpacked by the time a part asks for them; a player hears each for the first time. `node tools/net/net.mjs first [keys]` lets go, before every part, of whatever had not been unpacked as play began, steps at a phone's sixty frames a second, and lets unpacking take its time (`--wait 60,12`: 60 ms and 12 a second of sound, a slow phone; `--wait 2,0`: a fast machine). It tells what is asked for and never heard, and every line begun twice within a second and a half (then it ends with 1). Run it slow AND fast: a double of 24 Dec 2026 was heard only where a sound was unpacked in under ten milliseconds. A game's own course beyond its first seconds is not in it: that is the exam's.
+
 ## THE SAME PICTURE, of any chapter
 
 On a machine with the graphics card (`source /root/env.sh; export REAL_GPU=1`; `DESK=1` for the desktop's page). One build drawn twice is the same to the last level there, so whatever is told is a change:
