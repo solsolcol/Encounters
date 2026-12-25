@@ -1,0 +1,27 @@
+{
+ "id": "25002347-HFARM",
+ "by": "H-FARM",
+ "commit": "5fd4fd9db8b21a5a786bd8a6dde39b886d6ffac5",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "drawn e5c5",
+   "run": "bash farm-with/drawn.sh e5c5 mirror=0-#1 knock=0-#1",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "drawn e5c4",
+   "run": "bash farm-with/drawn.sh e5c4 fence=0-40#1",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "drawn e4c3",
+   "run": "bash farm-with/drawn.sh e4c3 festival=0-40#1",
+   "mins": 25,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25002347-HFARM.patch"
+}
