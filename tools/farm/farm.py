@@ -82,7 +82,7 @@ def waiting(fresh=60):
     L = [r for r in api('actions/workflows/farm.yml/runs?per_page=100', fresh=fresh).get('workflow_runs', []) if r['status'] != 'completed']
     with fu.ThreadPoolExecutor(4) as P: Q = list(P.map(lambda r: jobs_of(r['id'], 2 * fresh), L))
     dead = set((R / 'tools/farm/dropped.txt').read_text().split('\n')) if (R / 'tools/farm/dropped.txt').exists() else set(); of = {f.read_text().strip(): f.parent.name for f in HOME.glob('*/run')}
-    def gone(r, j): m = re.match(r'(\d+) · ', j['name']); return of.get(str(r['id'])) in dead or bool(m and 'build ' + m[1] in dead)      # (taken back: 15 seconds each when its turn comes)
+    def gone(r, j): m = re.match(r'(\d+) · ', j['name']); return (j['ask'] or of.get(str(r['id']))) in dead or bool(m and 'build ' + m[1] in dead)      # (taken back: 15 seconds each when its turn comes)
     # (a job GitHub is looking a machine for has the runner number 0; one that its own list still holds back, max-parallel, has none: it stands in nobody's way)
     return [dict(gone=gone(r, j), held=j['status'] != 'in_progress' and j.get('runner_id', 0) is None, run=str(r['id']), name=j['name'], on=j['status'] == 'in_progress', t=r['created_at'], since=j.get('started_at'), what=r['head_commit']['message'].splitlines()[0]) for r, J in zip(L, Q) for j in J if j['status'] != 'completed']
 
@@ -232,11 +232,13 @@ def run_of(id_):
     if f.exists() and f.read_text().strip(): return a, f.read_text().strip()
     want = {j['name'] for j in a['jobs']}; t = time.time()
     while time.time() - t < 420:
-        for r in api('actions/workflows/farm.yml/runs?per_page=30&event=push', fresh=15).get('workflow_runs', []):
+        # THE ASK'S OWN ID TELLS IT, never the names (25 Dec 2026, H-LOAD's find: every check's four jobs have the same names, and of two asks pushed within a minute the older was answered from the newer one's run: seven of a night's 112). The plan writes the id behind each name;
+        # a run from before that is told by its age: the oldest whose push carried this ask
+        for r in reversed(api('actions/workflows/farm.yml/runs?per_page=60&event=push', fresh=15).get('workflow_runs', [])):
             if r['head_sha'] == a['tip'] and r['status'] != 'completed': t = time.time()      # (it is there, and its plan waits for a machine like everything else)
             if r['head_sha'] == a['tip'] or sh('git', 'merge-base', '--is-ancestor', a['tip'], r['head_sha']).returncode == 0:
-                J = api(f'actions/runs/{r["id"]}/jobs?per_page=100&page=1', fresh=20)['jobs']
-                if want & {j['name'] for j in J}: f.write_text(str(r['id'])); return a, str(r['id'])
+                J = jobs_of(r['id'], 20); ids = {j['ask'] for j in J}
+                if a['id'] in ids or (ids == {None} and want & {j['name'] for j in J}): f.write_text(str(r['id'])); return a, str(r['id'])
                 if r['head_sha'] == a['tip'] and r['status'] == 'completed': sys.exit(f'the run of {id_} ended with no machine: its plan read no ask (https://github.com/solsolcol/Encounters/actions/runs/{r["id"]})')
         time.sleep(4)
     sys.exit(f'no run of the farm has begun for {id_} in seven minutes: gh api {REPO}/actions/runs')
@@ -245,7 +247,7 @@ def jobs_of(run, fresh=20):
     J, p = [], 1
     while True:
         x = api(f'actions/runs/{run}/jobs?per_page=100&page={p}', fresh=fresh)['jobs']; J += x
-        if len(x) < 100: return [j for j in J if j['name'] != 'plan']
+        if len(x) < 100: return [dict(j, name=m[1], ask=m[2]) for j in J if j['name'] != 'plan' for m in [re.match(r'(.*?)(?: · (\d{8}(?:-\w*)?))?$', j['name'], re.S)]]      # (the plan writes the ask's id behind the name of each of its jobs)
         p += 1
 
 def why(id_, j, V):
@@ -268,7 +270,7 @@ def wait(id_):
     a, run = run_of(id_); say(f'RUN https://github.com/solsolcol/Encounters/actions/runs/{run}'); seen, bad, t = set(), 0, time.time(); n = len(a['jobs']); names = {j['name'] for j in a['jobs']}; most = max(j['mins'] for j in a['jobs']) * 60 * (1 + (n - 1) // 20) + 2400
     while len(seen) < n and time.time() - t < most:
         for j in jobs_of(run):
-            if j['name'] not in names or j['id'] in seen or j['status'] != 'completed': continue
+            if j['name'] not in names or j['ask'] not in (None, a['id']) or j['id'] in seen or j['status'] != 'completed': continue
             try: V = words_of(id_, j)
             except RuntimeError: continue
             seen.add(j['id']); ok = V['verdict'] == 'ok'; bad += not ok; last = [l for l in V.get('last', '').split('\n') if l.strip()]
@@ -443,6 +445,6 @@ if __name__ == '__main__':
         sp = iu.spec_from_file_location('film', R / 'tools/farm/film.py'); F = iu.module_from_spec(sp); sp.loader.exec_module(F); sys.exit(F.main(rest, o, dict(ask=ask, wait=wait, files=files, say=say, commit_of=commit_of, HOME=HOME, R=R)) if do == 'film' else F.judged(rest))
     elif do == 'wait': sys.exit(wait(rest[0]))
     elif do == 'words':
-        a, run = run_of(rest[0]); [say(f'== {j["name"]}: {words_of(rest[0], j)["verdict"]}\n' + (HOME / rest[0] / (re.sub(r"[^\w.-]", "_", j["name"]) + ".txt")).read_text()) for j in jobs_of(run) if j['status'] == 'completed' and (len(rest) < 2 or j['name'] == rest[1])]
+        a, run = run_of(rest[0]); [say(f'== {j["name"]}: {words_of(rest[0], j)["verdict"]}\n' + (HOME / rest[0] / (re.sub(r"[^\w.-]", "_", j["name"]) + ".txt")).read_text()) for j in jobs_of(run) if j['status'] == 'completed' and j['ask'] in (None, a['id']) and (len(rest) < 2 or j['name'] == rest[1])]
     elif do == 'files': files(*rest[:2])
     else: print(__doc__); sys.exit(2)
