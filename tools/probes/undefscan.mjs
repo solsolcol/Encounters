@@ -14,7 +14,7 @@ const GLOBALS = new Set(`window document Math JSON Object Array Number String Bo
   Int8Array Int16Array Int32Array ArrayBuffer DataView Infinity NaN undefined isFinite isNaN parseFloat parseInt console
   performance requestAnimationFrame cancelAnimationFrame setTimeout clearTimeout setInterval clearInterval navigator
   location localStorage sessionStorage Image Blob URL fetch createImageBitmap OffscreenCanvas HTMLCanvasElement atob btoa
-  TextDecoder TextEncoder AudioContext OfflineAudioContext globalThis arguments structuredClone queueMicrotask BigInt
+  TextDecoder TextEncoder AudioContext OfflineAudioContext globalThis arguments structuredClone queueMicrotask BigInt MessageChannel
   Proxy Reflect encodeURIComponent decodeURIComponent alert getComputedStyle matchMedia devicePixelRatio screen
   innerWidth innerHeight ResizeObserver MutationObserver IntersectionObserver Event CustomEvent KeyboardEvent
   PointerEvent ImageData Path2D DOMParser WebGL2RenderingContext WebGLRenderingContext Worker WebAssembly Intl
