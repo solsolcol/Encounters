@@ -1,0 +1,23 @@
+{
+ "id": "25073328-PLANCE3",
+ "by": "PLAN-C-E3",
+ "commit": "809f2d9d75b8356bd854f5113b192e2d3d7c5bbe",
+ "rank": 3,
+ "most": 18,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "e3c2 as it is, phone 1",
+   "run": "bash farm-with/filmjob.sh e3c2 phone 3 intro=22.5-34.5#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e3c2 as it is, desk 1",
+   "run": "bash farm-with/filmjob.sh e3c2 desk 3 intro=22.5-34.5#1",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25073328-PLANCE3.patch"
+}
