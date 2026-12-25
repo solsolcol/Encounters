@@ -1,0 +1,21 @@
+{
+ "id": "25055700-PLANCVOICES",
+ "by": "PLAN-C-VOICES",
+ "commit": "1173cf7788ce112a5078a88a7a96f7bfdc790db9",
+ "rank": 4.0,
+ "jobs": [
+  {
+   "name": "two voices e2c1",
+   "run": "NODRAW=1 timeout 900 node tools/exam/exam.mjs e2c1 --screens phone --only play-phone-A --out $FARM_OUT",
+   "mins": 32,
+   "want": "build browser"
+  },
+  {
+   "name": "two voices e3c1",
+   "run": "NODRAW=1 timeout 900 node tools/exam/exam.mjs e3c1 --screens phone --only play-phone-A --out $FARM_OUT",
+   "mins": 32,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25055700-PLANCVOICES.patch"
+}
