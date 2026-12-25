@@ -1,0 +1,63 @@
+{
+ "id": "25024147-PLANB",
+ "by": "PLAN-B",
+ "commit": "bdb6e77d03e5838f1574cef1097deb5d6574fa8f",
+ "rank": 3.0,
+ "jobs": [
+  {
+   "name": "pic e4c4 f8 phone",
+   "run": "bash farm-with/farmpic.sh e4c4 f8 z-e4c4.json phone",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "pic e5c1 q2 phone",
+   "run": "bash farm-with/farmpic.sh e5c1 q2 z-e5c1.json phone",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "pic e5c1 q2 desk",
+   "run": "bash farm-with/farmpic.sh e5c1 q2 z-e5c1.json desk",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "pic e4c1 w1 desk",
+   "run": "bash farm-with/farmpic.sh e4c1 w1 z-e4c1.json desk",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "pic e4c1 head desk",
+   "run": "bash farm-with/farmpic.sh e4c1 head z-e4c1.json desk",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "pic e4c5 r9 desk",
+   "run": "bash farm-with/farmpic.sh e4c5 r9 z-e4c5.json desk",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "pic e4c5 head desk",
+   "run": "bash farm-with/farmpic.sh e4c5 head z-e4c5.json desk",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "pic e4c5 head phone",
+   "run": "bash farm-with/farmpic.sh e4c5 head z-e4c5.json phone",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "pic e4c3 p2 desk",
+   "run": "bash farm-with/farmpic.sh e4c3 p2 z-e4c3.json desk",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25024147-PLANB.patch"
+}
