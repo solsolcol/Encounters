@@ -1,0 +1,23 @@
+{
+ "id": "25061539-PLANCCAM",
+ "by": "PLAN-C-CAM",
+ "commit": "93f5a0a3c1cfab9fce75c1d12d385a5a042962cc",
+ "rank": 3,
+ "most": 18,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "e2c5 as it is, phone 1",
+   "run": "bash farm-with/filmjob.sh e2c5 phone 1 endA=25.5-26.5#1 endB=24.5-25.5#1 endC=10.5-11.5#1 endD=17.5-18.5#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e2c5 as it is, desk 1",
+   "run": "bash farm-with/filmjob.sh e2c5 desk 1 endA=25.5-26.5#1 endB=24.5-25.5#1 endC=10.5-11.5#1 endD=17.5-18.5#1",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25061539-PLANCCAM.patch"
+}
