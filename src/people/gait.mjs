@@ -14,6 +14,7 @@ export function clipOf(THREE, X, name) {
     if (R) { const z = new THREE.Quaternion(), l = R.t1 - R.t0, z1 = new THREE.Quaternion(); R.len = l + R.gap;
       /* (a joint in the middle of its swing: what a walk holds it at) */
       R.still = (q, out) => { if (!q.mean) { const s = [0, 0, 0, 0]; for (let k = 0; k < 16; k++) { R.turn(q, R.len * k / 16, z1); const g = s[0] * z1.x + s[1] * z1.y + s[2] * z1.z + s[3] * z1.w < 0 ? -1 : 1; s[0] += g * z1.x; s[1] += g * z1.y; s[2] += g * z1.z; s[3] += g * z1.w; } const l1 = Math.hypot(...s) || 1; q.mean = s.map(v => v / l1); } return out.fromArray(q.mean); };
+      R.hipsMid = () => { if (!R.mid && R.H) { const m = { x: 0, y: 0, z: 0 }, v = new THREE.Vector3(); for (let k = 0; k < 16; k++) { R.hipsAt(R.len * k / 16, v); m.x += v.x / 16; m.y += v.y / 16; m.z += v.z / 16; } R.mid = m; } return R.mid; };
       R.turn = (q, s, out) => { if (s <= l) return out.fromArray(q.at.evaluate(R.t0 + Math.max(0, s))); out.fromArray(q.at.evaluate(R.t1)); return out.slerp(z.fromArray(q.at.evaluate(R.t0)), (s - l) / R.gap); }; R.hipsAt = (s, out) => { if (s <= l) return out.fromArray(R.H.evaluate(R.t0 + Math.max(0, s))); out.fromArray(R.H.evaluate(R.t1)); const v = R.H.evaluate(R.t0), k = (s - l) / R.gap; out.x += (v[0] - out.x) * k; out.y += (v[1] - out.y) * k; out.z += (v[2] - out.z) * k; return out; }; } }
   M.set(name, [c, R]); return R;
 }

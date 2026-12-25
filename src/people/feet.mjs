@@ -75,8 +75,8 @@ export function feetKit(THREE, L) {
     F.hurry = 0; for (const i of T2) { const l = X.leg[i], f = F.f[i], w = W[i]; if (!moved && w.off < EPS) continue; at(l.up, h); at(l.fore, k); at(l.foot, a); const len = (h.distanceTo(k) + k.distanceTo(a)) * UP, far = (p1) => { heel(w, p1); return Math.hypot(w.x - h.x, w.y - h.y, w.z - h.z) - len; }; heel(w, 0);
       if (f.down && K > 0.5) { let want = 0; if (far(0) > 0) { let lo = 0, hi = HEEL; if (far(HEEL) > 0) want = HEEL; else { for (let j = 0; j < 7; j++) { const c = (lo + hi) / 2; if (far(c) > 0) lo = c; else hi = c; } want = hi; } } f.heel += (want - f.heel) * (1 - Math.exp(-d / (want > f.heel ? 0.05 : 0.12)));
         heel(w, f.heel); const dy = h.y - w.y, r = Math.hypot(w.x - h.x, w.z - h.z), most = Math.sqrt(Math.max(1e-4, len * len - dy * dy)); if (X.con && !F.f[1 - i].down && (w.x - h.x) * vx + (w.z - h.z) * vz < 0) F.hurry = c01((r / most - 0.78) / 0.22); if (r > most) { const kx = (h.x - w.x) * (1 - most / r), kz = (h.z - w.z) * (1 - most / r); f.x += kx; f.z += kz; w.x += kx; w.z += kz; } }
-      else { f.heel *= Math.exp(-d / 0.08); if (f.heel > 1e-3) heel(w, f.heel); }
-      legTo(l, t.set(w.x, w.y, w.z), sy, cy); q.copy(w.q).premultiply(y.setFromAxisAngle(Y, w.dy)); if (w.p > 1e-3) q.premultiply(y.setFromAxisAngle(g.set(Math.cos(w.yw), 0, -Math.sin(w.yw)), w.p)); ankle(l, w.yw); setTurn(l.foot, q); }
+      else { f.heel *= Math.exp(-d / 0.08); let p1 = f.heel; if (sh > 0 && !f.own) { const up = Math.atan2(w.oy, -(w.ox * Math.sin(w.yw) + w.oz * Math.cos(w.yw))) - Math.atan2(Math.max(0.02, low.a - low.t), 0.13); if (up > 0) p1 -= Math.min(up, 2) * 0.8 * sh * K; } if (Math.abs(p1) > 1e-3) heel(w, p1); }      // (a small step is taken with the foot nearly level: the heel thrown up behind is a stride's)
+      legTo(l, t.set(w.x, w.y, w.z), sy, cy); q.copy(w.q).premultiply(y.setFromAxisAngle(Y, w.dy)); if (Math.abs(w.p) > 1e-3) q.premultiply(y.setFromAxisAngle(g.set(Math.cos(w.yw), 0, -Math.sin(w.yw)), w.p)); ankle(l, w.yw); setTurn(l.foot, q); }
     return true;
   }, forget(X) { if (X.feet) { X.feet.seen = false; X.feet.hurry = 0; } X.stepping = 0; } };
 }
