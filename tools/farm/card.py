@@ -296,6 +296,15 @@ def slow(id_, i):
     """one of the five to fifteen minutes: three of them at once and no more, or they hold every lane while the short ones wait behind them (25 Dec 2026: six engine tests at once, and 9 jobs done in ten minutes where there had been 30)"""
     return named(id_, i) in SLOW
 
+def places(feel, ms, threads, waits, S=pathlib.Path('/root/seats')):
+    """HOW MANY BROWSERS MAY STAND OPEN IS MEASURED, NOT KEPT (25 Dec 2026, 08:04: 26 stood at the first machine's door, older chapters' films for a quarter of an hour, while its eighteen did four cores of work and a plain sum took its time at rest: a test that waits in real time holds a place and uses nothing).
+    Between eighteen and twenty-six: one more every half minute while a sum takes under one and a half times its time, the kernel answers at once, under 3,300 threads stand and somebody waits; one fewer past 2.2 times, or past 4,000 threads. By hand: /root/farm/seats.fixed keeps what /root/seats says"""
+    try: n = int(S.read_text())
+    except (OSError, ValueError): return
+    if (F / 'seats.fixed').exists(): return
+    m = min(26, n + 1) if waits > 1 and feel < 1.5 and ms <= .12 and threads < 3300 else max(18, n - 1) if n > 18 and (feel > 2.2 or ms > .3 or threads > 4000) else n
+    if m != n: q = S.with_name('seats.new'); q.write_text(f'{m}\n'); q.rename(S)
+
 def lanes():
     run, was, n = olds(), None, os.cpu_count(); here = pathlib.Path(__file__).resolve(); D, t, u = used(None); was = (D, t); looked = 0; B_ = 0
     for q in family([int(r[0].p) for r in run]):      # (whatever the feed before this one had stopped for a release)
@@ -306,6 +315,7 @@ def lanes():
         if t - looked > 30:
             looked = t; look(); B_ = sum(k[1] for k in SEEN.values())
             with open(F / 'pulse.log', 'a') as q: q.write(f'{time.strftime("%H:%M:%S", time.gmtime())} jobs {len(run)} wait {len(list(JOBS.iterdir()))} browsers {B_} threads {PULSE["threads"]} want {PULSE["wants"]} real {PULSE["user"]:.1f} kernel {PULSE["kernel"]:.1f} ms {PULSE["ms"]:.2f} sum {PULSE["sum"]:.0f} of {PULSE["rest"]:.0f} done {sum(time.time() - v.stat().st_mtime < 600 for v in (F / "out").glob("*/*/verdict.json"))}\n')      # (what this machine carries, half a minute a line: the only way to know how many are too many)
+            places(PULSE['sum'] / max(.01, PULSE['rest']), PULSE['ms'], PULSE['threads'], sum(any(x.endswith('seat.sh') for x in c[:3]) for c in words_()))
             try: strays({' '.join((c[c.index('job') + 1], str(int(c[c.index('job') + 2])))) for c in words_() if 'job' in c and len(c) > c.index('job') + 2 and any(x.endswith('card.py') for x in c)})
             except Exception as e: say('strays:', e)
         (F / 'state').write_text(f'{len(run)} {u:.1f} {n} {B_} {PULSE["ms"]:.2f} {"full" if full_ else "open"}')

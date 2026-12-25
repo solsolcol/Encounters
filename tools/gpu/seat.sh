@@ -16,6 +16,7 @@ W=1; A=" $PWD/ $(tr '\0' ' ' < /proc/$PPID/cmdline 2> /dev/null | cut -c1-900) "
   *) [[ $A != *e5c5* && $A =~ [^a-z0-9](ch[1-5]|e[2-4]c[1-5]|e5c[1-4])[^a-z0-9] ]] && W=2;; esac;; esac
 better() { [ $W -ge 1 ] && { flock -n 6 || return 0; flock -u 6; }; [ $W -ge 2 ] && { flock -n 8 || return 0; flock -u 8; }; return 1; }      # (somebody stands at a better door)
 mkdir -p $D; exec 6>> $D/door0 7>> $D/door2 8>> $D/door; case $W in 0) flock 6;; 1) flock 8;; 2) flock 7;; esac; while :; do
+  [ ! -s /root/seats ] || read -r N < /root/seats      # (the number moves while one waits: tools/farm/card.py places)
   if better && [ $SECONDS -le 1500 ]; then sleep 0.4; continue; fi
   if [ -z "$(find /root/release.on -mmin -8 2> /dev/null)" ] && { [ $W = 0 ] || [ ! -e /root/farm/full ] || [ -n "$(find /root/farm/full -mmin +1 2> /dev/null)" ]; }; then for (( i = ${ENC_SEAT_FROM:-1}; i <= N; i++ )); do exec 9>> $D/$i; if flock -n 9; then exec 6>&- 7>&- 8>&-; [ $SECONDS -gt 1 ] && echo "$(date -u +%H:%M:%S) $$ place $i after $SECONDS s: $(tr '\0' ' ' < /proc/$PPID/cmdline | cut -c1-140)" >> $D/log; go "$@"; fi; done; fi
   if [ $SECONDS -gt 1500 ]; then exec 6>&- 7>&- 8>&- 9>&-; echo "$(date -u +%H:%M:%S) $$ no place in 25 minutes: in all the same" >> $D/log; go "$@"; fi; sleep 0.4; done
