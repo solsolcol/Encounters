@@ -26,6 +26,10 @@ mirror() {
 }
 # (a path already staged as deleted, by git rm, is not added again: `git add` refuses it; the commit records it)
 for p in "$@"; do if [ -e "$p" ] || git ls-files --error-unmatch -- "$p" >/dev/null 2>&1; then git add -A -- "$p" || exit 1; fi; done
+# (25 Dec 2026: a remark in the middle of a line of one tool swallowed the rest of that line, and for seven minutes the build refused every tip, and with it every helper's check) WHAT THE BUILD WOULD REFUSE
+# DOES NOT GO OUT: the scripts this commit changes go through the build's own scan first, a fraction of a second
+js=$(git diff --cached --name-only --diff-filter=AM -- "$@" | grep -E '^(src/.*|masters/v[0-9.]+/parts/.*|tools/.*)\.js$')
+if [ -n "$js" ]; then say=$(node tools/swallowscan.mjs $js 2>&1) || { echo "gitsave: NOT SAVED, the build would refuse it:"; echo "$say" | tail -n 8; git reset -q -- "$@"; exit 3; }; fi
 git commit -q -m "$msg
 
 Co-Authored-By: ${ENC_COAUTHOR:-Claude Opus 5.5} <noreply@anthropic.com>
