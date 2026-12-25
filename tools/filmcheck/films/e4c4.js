@@ -2,6 +2,7 @@
 (K) => {
   const from = (p) => ({ from: p });
   return {
+    must: ['doors', 'walls', 'stoop'],      // (what a whole run must have had before it to read)
     by: 'game',
     films: { intro: {}, trance: from('bless'), lost: from('bless'), endA: from('kept'), endB: from('kept'), endC: from('kept'), endD: from('kept') },
     doors: () => doorLeaves.map((d, i) => [['her front door', 'the master bedroom', 'bedroom 2', 'the bathroom', 'the store', 'bedroom 3'][i] || "a neighbour's door " + (i - 5), K.door(d.pivot)]),

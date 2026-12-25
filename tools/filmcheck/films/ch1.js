@@ -2,6 +2,7 @@
 (K) => {
   const from = (p) => ({ from: p });
   return {
+    must: ['stoop'],      // (what a whole run must have had before it to read)
     by: 'game',
     films: { intro: {}, endA: {}, endB: {}, endC: {}, endD: {} },
     own: (n) => n === 'intro' ? null : true      // (the prologue is the one film of episode 1 that shows him from outside)

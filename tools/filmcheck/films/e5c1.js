@@ -9,6 +9,7 @@
   /* an ending's clock waits on his hand at the circle (y_endings.js: eventWait, CLOSE THE CIRCLE): stepped past it as the film goes on once it is closed. Nobody but him is there */
   for (const k of ['A', 'B', 'C', 'D']) FILMS['end' + k] = () => { const E = EN2[k]; let went = false; return [{ begin: (a, s) => E2.begin(k, a, s, E), frame: (t) => { if (!went && t >= E.bar.circle) { went = true; E2.circleDone({}); } E2.frame(t); }, end: () => E2.end() }, { end: E.end }]; };
   return {
+    must: ['doors', 'walls', 'stoop'],      // (what a whole run must have had before it to read)
     films: FILMS,
     api: () => ({ duck() {}, handPose() {}, handsRoot: new THREE.Group(), kit }),      // (its opening keeps no word of the engine's verbs: what its endings ask of them, answered here with nothing)
     view: (n, s) => /^end/.test(n) ? Object.assign({}, s, { yawPos: null }) : s,      // (an ending begins from where the question left him: with no view of play, its own place at his table)

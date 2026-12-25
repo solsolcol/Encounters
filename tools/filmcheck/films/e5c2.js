@@ -6,6 +6,7 @@
   const FILMS = { open: () => [FM.open, OP52], turn: () => [FM.turn, TN52], call: () => [FM.call, CL52], teach: () => [FM.teach, TC52] };
   for (const k of ['A', 'B', 'C', 'D']) FILMS['end' + k] = () => [FILMSAPI.end(k, END52[k]), END52[k]];
   return {
+    must: ['doors', 'walls', 'stoop'],      // (what a whole run must have had before it to read)
     films: FILMS,
     played: (n) => ({ turn: 'close', call: 'tug', teach: 'tug' }[n] || (/^end/.test(n) ? 'ask' : null)),
     seg: () => window.__fcCut.n,

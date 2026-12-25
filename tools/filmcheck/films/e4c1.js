@@ -2,6 +2,7 @@
 (K) => {
   const from = (p) => ({ from: p });
   return {
+    must: ['walls', 'stoop'],      // (what a whole run must have had before it to read)
     by: 'game',
     films: { intro: {}, storm: from('storm'), endA: from('decide'), endB: from('decide'), endC: from('decide'), endD: from('decide') },
     /* (Pong at the wheel of his pickup, and he beside him: measured in the car, whatever the car does) */

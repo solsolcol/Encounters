@@ -2,6 +2,7 @@
 (K) => {
   const from = (p) => ({ from: p });
   return {
+    must: ['stoop'],      // (what a whole run must have had before it to read)
     by: 'game',
     films: { intro: {}, endA: {}, endB: {}, endC: {}, endD: {} },
     moves: /idle3/i      // (the tang-ki's own stance in his trance, low on both knees)

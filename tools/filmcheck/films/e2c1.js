@@ -2,6 +2,7 @@
 (K) => {
   const from = (p) => ({ from: p });
   return {
+    must: ['doors', 'walls', 'stoop'],      // (what a whole run must have had before it to read)
     by: 'game',
     films: { intro: {}, endA: from('decide'), endB: from('decide'), endC: from('decide'), endD: from('decide') },
     doors: () => [['the bunk\'s door', K.door(doorPivot)]]

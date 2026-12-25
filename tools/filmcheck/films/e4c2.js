@@ -2,6 +2,7 @@
 (K) => {
   const from = (p) => ({ from: p });
   return {
+    must: ['walls', 'stoop'],      // (what a whole run must have had before it to read)
     by: 'game',
     films: { intro: {}, call: from('night'), visit: from('visit'), exam: from('clearing:k,b,tA'), clear: from('clearing:k,b,tA,x'), endA: from('decide'), endB: from('decide'), endC: from('decide'), endD: from('decide') }
   };

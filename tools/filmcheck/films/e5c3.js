@@ -6,6 +6,7 @@
   const FILMS = { open: () => [FM.open(OP53), OP53], door: () => [FM.door(DR53), DR53], lift: () => [FM.lift(LF53), LF53] };
   for (const k of ['A', 'B', 'C', 'D']) FILMS['end' + k] = () => [FILMSAPI.end(k, END53[k]), END53[k]];
   return {
+    must: ['doors', 'walls', 'stoop'],      // (what a whole run must have had before it to read)
     films: FILMS,
     played: (n) => ({ door: 'fifth', lift: 'retreat' }[n] || (/^end/.test(n) ? 'lift' : null)),
     seg: () => window.__fcCut.n,

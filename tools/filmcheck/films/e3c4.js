@@ -2,6 +2,7 @@
 (K) => {
   const from = (p) => ({ from: p });
   return {
+    must: ['doors', 'walls', 'stoop'],      // (what a whole run must have had before it to read)
     by: 'game',
     films: { intro: {}, merit: from('yinDone'), runout: from('hanHold:done'), endA: from('decide'), endB: from('decide'), endC: from('decide'), endD: from('decide') },
     doors: () => H.doorLeaves.map(l => [l.s < 0 ? "the shop door's left leaf" : "the shop door's right leaf", K.door(l.hinge)])

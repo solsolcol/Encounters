@@ -2,6 +2,7 @@
 (K) => {
   const from = (p) => ({ from: p });
   return {
+    must: ['doors', 'walls', 'stoop'],      // (what a whole run must have had before it to read)
     by: 'game',
     films: { intro: {}, endA: {}, endB: {}, endC: {}, endD: {} },
     doors: () => [['his bedroom door', K.door(bedDoor)], ['the front door', K.door(doorMain)]]
