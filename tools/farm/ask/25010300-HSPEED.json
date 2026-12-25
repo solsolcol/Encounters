@@ -1,0 +1,63 @@
+{
+ "id": "25010300-HSPEED",
+ "by": "H-SPEED",
+ "commit": "490531d6d7597bf3bf4c5fc1721619ac408934f9",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "rest ms e2c1",
+   "run": "cp farm-with/hsprof.mjs farm-with/hstime.py tools/gpu/; CH=e2c1 Q=\"open=3-33 play=0-30\" bash farm-with/frames.sh time 4",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "rest ms e3c3",
+   "run": "cp farm-with/hsprof.mjs farm-with/hstime.py tools/gpu/; CH=e3c3 Q=\"open=3-33 play=0-30\" bash farm-with/frames.sh time 4",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "rest ms e3c4",
+   "run": "cp farm-with/hsprof.mjs farm-with/hstime.py tools/gpu/; CH=e3c4 Q=\"open=3-33 play=0-30\" bash farm-with/frames.sh time 4",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "rest ms e4c1",
+   "run": "cp farm-with/hsprof.mjs farm-with/hstime.py tools/gpu/; CH=e4c1 Q=\"open=3-33 play=0-30\" bash farm-with/frames.sh time 4",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "rest ms e4c3",
+   "run": "cp farm-with/hsprof.mjs farm-with/hstime.py tools/gpu/; CH=e4c3 Q=\"open=3-33 play=0-30\" bash farm-with/frames.sh time 4",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "rest ms e4c4",
+   "run": "cp farm-with/hsprof.mjs farm-with/hstime.py tools/gpu/; CH=e4c4 Q=\"open=3-33 play=0-30\" bash farm-with/frames.sh time 4",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "rest ms e5c2",
+   "run": "cp farm-with/hsprof.mjs farm-with/hstime.py tools/gpu/; CH=e5c2 Q=\"open=3-33 play=0-30\" bash farm-with/frames.sh time 4",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "rest ms e5c4",
+   "run": "cp farm-with/hsprof.mjs farm-with/hstime.py tools/gpu/; CH=e5c4 Q=\"open=3-33 play=0-30\" bash farm-with/frames.sh time 4",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "rest ms e5c5",
+   "run": "cp farm-with/hsprof.mjs farm-with/hstime.py tools/gpu/; CH=e5c5 Q=\"open=5-40 mirror=0-20 play=0-30\" bash farm-with/frames.sh time 4",
+   "mins": 60,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25010300-HSPEED.patch"
+}
