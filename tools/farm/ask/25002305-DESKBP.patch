@@ -1,0 +1,63 @@
+diff --git a/fixturetest.mjs b/fixturetest.mjs
+index 4d93a2e..97b07d5 100644
+--- a/fixturetest.mjs
++++ b/fixturetest.mjs
+@@ -1295,22 +1295,23 @@ await p.evaluate(() => { window.__enc.stats.sanity = 100; });   // (v30.0: pinne
+      (10.57 against a limit of 10.56), with nothing beside it. The second pair now waits as long on the wall as the
+      first took, and the ghost is stood down for the three readings, so what moves in the middle is the fire's smoke
+      and embers alone) */
++  /* (24 Dec 2026, DESK B: AND NOW THE CLOCK STANDS STILL FOR ALL THREE. Red again on H-SPEED's cut, on a machine with eight browsers open: smoke and embers do not drift by the same amount in two equal waits. With the page's clock held nothing in the middle moves at all, so pressed and
++     not pressed are one picture, or the pass has touched the middle: no pairs, no medians, no luck) */
+   const ghost0 = await p.evaluate(() => { const E = window.__enc; if (!E.ghostOff) return null; E.ghostOff(true); return true; });
+-  const on2 = [], same2 = [];
++  const on2 = [], same2 = [], hf = (n) => p.evaluate((n) => window.__clk.frames(n), n);
++  await hf(2); await p.evaluate(() => window.__clk.hold()); await hf(3);
+   for (let i = 0; i < 3; i++) {
+     await p.evaluate(() => window.__enc.kit.press(1, { secs: 0 }));
+-    await p.waitForFunction(() => window.__enc.press().tex === true, null, { timeout: 120000, polling: 20 }); await fr(2);
+-    const X = await mid(), tX = Date.now();
++    await p.waitForFunction(() => window.__enc.press().tex === true, null, { timeout: 120000, polling: 20 }); await hf(3);
++    const X = await mid();
+     await p.evaluate(() => window.__enc.kit.press(0, { secs: 0 }));
+-    await p.waitForFunction(() => window.__enc.press().tex === false, null, { timeout: 120000, polling: 20 }); await fr(2);
+-    const Y = await mid(), tY = Date.now(); await fr(3);
+-    while (Date.now() - tY < tY - tX) await fr(1);
+-    const Z = await mid();
++    await p.waitForFunction(() => window.__enc.press().tex === false, null, { timeout: 120000, polling: 20 }); await hf(3);
++    const Y = await mid(); await hf(3); const Z = await mid();
+     on2.push(diff(X, Y)); same2.push(diff(Y, Z));
+   }
++  await p.evaluate(() => window.__clk.go());
+   if (ghost0 !== null) await p.evaluate(() => window.__enc.ghostOff(false));
+-  const med = (a) => [...a].sort((x, y) => x - y)[1];
+-  R.middleKept = med(on2) <= Math.max(1.5, 2 * med(same2) + 1);
++  R.middleKept = Math.max(...on2) <= 1.5 && Math.max(...same2) <= 1;
+   console.log('press: the middle, pressed against not', on2.map(v => v.toFixed(2)).join(' '), '| not against not', same2.map(v => v.toFixed(2)).join(' '));
+   console.log('press: edges pressed', dE.toFixed(2), '(mean', mA.toFixed(1), '->', mB.toFixed(1) + ') | middle on/off once', dM.toFixed(2),
+               '| noise edges', nE.toFixed(2), 'middle', nM.toFixed(2), '| warmed', diff(A2.e, W.e).toFixed(2),
+diff --git a/src/main.js b/src/main.js
+index a60d942..ceb4cba 100644
+--- a/src/main.js
++++ b/src/main.js
+@@ -2745,6 +2745,7 @@ void main() {
+   vec3 col = vec3(texture2D(map, clamp(sp + sh, lo, hi) / res).r, texture2D(map, clamp(sp, lo, hi) / res).g,
+                   texture2D(map, clamp(sp - sh, lo, hi) / res).b);
+   float v1 = 1.0 - 0.22 * k, v0 = max(0.05, v1 - 0.25 - 0.4 * k);
++  col *= 1.0 - 0.06 * k;
+   float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
+   col = mix(col, vec3(lum), smoothstep(max(0.0, v0 - 0.25), v1, mv) * min(1.0, 0.4 + k));
+   if (T > 0.5) {
+diff --git a/walktest.mjs b/walktest.mjs
+index 7e6c107..d943dc9 100644
+--- a/walktest.mjs
++++ b/walktest.mjs
+@@ -26,6 +26,9 @@ p.setDefaultTimeout(240000);
+ let where = 'boot';
+ const errs = [];
+ p.on('pageerror', e => errs.push(where + ': ' + e.message));
++/* 24 Dec 2026: a shader that does not compile throws nothing: it says so on the console, the thing it paints is simply not there, and of the twenty-five harnesses not one listened. This is the one that draws every chapter on every build
++   (a run with nothing drawn, tools/farm/nodraw.mjs, cannot hear it: the build's own suite is drawn) */
++p.on('console', m => { const t = m.text(); if (m.type() === 'error' && /Shader Error|WebGLProgram|VALIDATE_STATUS|could not compile/i.test(t)) errs.push(where + ': ' + t.replace(/\s+/g, ' ').slice(0, 300)); });
+ 
+ /* v14.7: and episode 1 chapter 3, the first base-game chapter with a HOTSPOT
+    (the amulet on the auntie's table, which must be reached before the altar

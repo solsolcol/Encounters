@@ -1,0 +1,15 @@
+{
+ "id": "25002305-DESKBP",
+ "by": "DESK-B-P",
+ "commit": "18a6830d0020ba3589783b2bab3f3bd5240c69ed",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "fixture",
+   "run": "node runtests.mjs fixture",
+   "mins": 120,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25002305-DESKBP.patch"
+}
