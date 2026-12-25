@@ -1,0 +1,15 @@
+{
+ "id": "25044510-E5C4MOVE",
+ "by": "E5C4-MOVE",
+ "commit": "3765e5934c24af11dcca393db02c36f5a37342c6",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "tree films, cut 11",
+   "run": "bash farm-with/two.sh bash farm-with/filmit4.sh",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25044510-E5C4MOVE.patch"
+}
