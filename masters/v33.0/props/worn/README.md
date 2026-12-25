@@ -1,10 +1,11 @@
-# His backpack, worn (`assets/w55worn.glb`, key `w55worn`; 24 Dec 2026, R234)
+# His backpack, worn (`assets/w55worn.glb`, key `w55worn`; 24 Dec 2026, R234 and R243)
 
-Chad, with a picture of the corridor at 86.6 and 89.8 s of the opening, his back ringed in red: *"Zavier's backpack bag straps clips into his body and is not properly worn"*.
+Chad, with a picture of the corridor at 86.6 and 89.8 s of the opening, his back ringed in red: *"Zavier's backpack bag straps clips into his body and is not properly worn"* (R234); and after the first cut of it was live: *"Looks like the backpack strap is still not fixed yet"* (R243).
 
 **What was wrong, measured.** Since R89 (22 Dec) the bag of his rack was hung whole at his spine: its two straps still stood in the loops they make on a table, so both ran into his coat (the two black points over the bag were all that came out again), its back panel stood 4 cm deep in his back, its foot 8 cm too low; and from the front there was no strap on him at all.
+**What was still wrong after the first cut (build 200), and why my measure had said it was right.** From behind it was worn; from the front his right strap stood off his cardigan like the edge of a hood and his left was a slab with a point beside his neck. My measure read the MIDDLE of a band. Both its EDGES stood in the air: the inner one 15 to 26 mm off his coat along a third of each strap, its face leaning 27 to 41 degrees. Three causes: (1) its road ran half ON his shawl collar, whose edge is a step of 22 to 28 mm; (2) the band was bent along one stiff frame, not laid on the coat; (3) the first 2.5 cm of each strap, from the bag's top seam, had been left stiff as part of the bag, pointing at his back.
 
-**What it is now.** The very bag he puts on the rack, every triangle of it and its own paint. Only its two straps are taken out of their loops and laid over his coat: from the bag's top seam over both shoulders outside his collar, down the chest to the buckle, the webbing under the arm to the bag's lower corner. Nothing of his body, face or coat is touched. The bag on his lap in the taxi and the one on the rack keep their own model with its loops.
+**What it is now.** The very bag he puts on the rack, every triangle of it and its own paint. Only its two straps are taken out of their loops, from the bag's own top seam on, and laid over his coat: in one line to his shoulder, over it outside his collar, down the chest to the buckle, the webbing under the arm to the bag's lower corner. Nothing of his body, face or coat is touched. The bag on his lap in the taxi and the one on the rack keep their own model with its loops.
 
 ## What a worn daypack is (the measures it was laid by)
 - The straps meet the pack 1 to 2 inches below the top of the shoulders, and no gap shows between strap and shoulder: https://www.rei.com/learn/expert-advice/backpacks-torso-hip-size.html
@@ -15,18 +16,27 @@ Pages read, no photograph kept.
 
 ## How (`sh masters/v33.0/props/worn/make.sh <a scratch folder>`)
 1. `dump.mjs`: the shipped bag and his two shipped bodies as plain numbers.
-2. `worn.py`: each point of a strap by where it lies on the model (along, across, through); the road of a strap over his coat as he stands, drawn taut; the coat's height under the band; the points laid on it, both ends still joined to the bag's own seam and corner; long edges halved so the band bends smoothly over a shoulder. Then the bones: a strap's point goes with the coat under it, the bag with his upper back, and the webbing under the arm by a fit: at ninety real moments of the opening (`poses.json`, asked of the game by `poses.js`) it is drawn taut over his moving coat, and each point gets the share of his bones that follows those lines best, a dip into the coat counted far worse than standing off a little.
+2. `worn.py`:
+   - each point of a strap by where it lies on the model: along (from the bag's top seam), across, and between its underside and its top;
+   - the road of a strap (`ROAD`): down the lane between his collar's edge and his sleeve, 5 to 6 cm wide; its middle runs 3 to 3.5 cm outside the collar's edge (that edge is itself 10 cm from his middle);
+   - the band walked out from its road, step by step over the coat's own surface, to both its edges (`Skin`, `Lay`): that is what makes both edges lie;
+   - the model's round roll (54 mm by 25, leaning) made the soft pad it is under a bag's weight: 9.5 mm in the middle, thinner to both sides, its edges round and lying down, its stitched line kept (`section`, `pad`);
+   - the bones: each point of the pad goes with the coat right under it (the coat's own weights there), the bag with his upper back, the strap's first 5 cm handed from one to the other, and the webbing under the arm by a fit: at ninety real moments of the opening (`poses.json`, asked of the game by `poses.js`) it is drawn taut over his moving coat, and each point gets the share of his bones that follows those lines best.
 3. `open.cpp`: how open the air is over every point of it with him in it (`_SKY`, as the bodies' own soft shade), and what the bag and its straps take of the light on his coat (`wornshade`: the coat's own triangles beside them, black by how much is shut).
 4. `glb.mjs`: one file, no picture in it. In the game (c_cast.js `WORN55`) it is bound once, under the curtain, to his bones by name, wears `w55bag`'s paint, is lit with him, and is shown and hidden by `packOn` (c_yfilm.js).
 
-**It is fitted to his coat: whenever `p55zavh.glb` or `p55zav.glb` changes shape or weights, run it again.** A new take or a new pose needs nothing.
+**It is fitted to his coat: whenever `p55zavh.glb` or `p55zav.glb` changes shape or weights, run it again.** A new take or a new pose needs nothing: the straps ride the coat.
 
-## Proved, and what is left
-Fitted to build 199's shoulders (R237). `contact.py` (his whole posed skin, 283,628 points, against every point of the bag, 165 moments from the taxi's door to his own; the recipe reads its 96) and `walls.js` (asked of the game):
-- Both padded straps over the shoulders and down the chest: their undersides 2 to 4 mm over his coat in the middle reading. The webbing 4 to 10 mm off his side.
-- What the film's own lens finds of either strap behind his coat: 7 pixels of some three thousand on average, 128 at the most (84.6 s).
-- The bag's back against his back: 3.7 mm in it in the middle reading, 9.4 at the most (it was 40), between the two, where nothing is seen. His arms against the bag: 10.9 mm clear in the middle reading, 9.2 mm in it at the most (103.4 s).
-- Walls, the lift's sides, doors: never through one in 132 moments; the nearest thing beyond the bag is 73 cm off (the lobby's glass door, 42.3 s).
-- Loaded and warmed with the curtain: programs, buffers and pictures on the card the same before and after it is first shown (338, 1,462, 400).
-- LEFT for the next one: his back is straighter since build 199, so the bag may stand 3 mm further off and a degree more upright (`STAND=0.0210; TILT=0.4`); his right strap's first centimetre at the bag's seam dips 6 mm in the middle reading (15 at 87.8 s), and that takes it out.
-What it does not do: the webbing hangs under his arms, and an arm that lies against his side lies on it: there it stands up to 2 cm in the sleeve, where nothing sees it.
+## Proved
+`edges.py` (at every centimetre of each strap, at every moment: the gap under its inner and its outer edge, the lean of its face against the coat's own under it, its section) and `contact.py` (his whole posed skin, 283,628 points, against every point of the bag). 332 moments from the taxi's door to his own; the recipe reads its 96.
+
+| | build 200 to 210 | now |
+|---|---|---|
+| an edge over its limit (5 mm; 8 over the top of the shoulder), his left strap / his right | 86 % / 79 % of all readings | 0.2 % / 0.0 % |
+| the worst edge | 26.6 / 23.6 mm | 8.3 mm (71.5 s, as he turns his head, behind his neck, the lens in front of him) / 5.1 mm |
+| the worst lean of its face | 41 / 36 degrees | 17 / 19 degrees (over 15 in 0.1 %) |
+| the pad's middle | 10 to 18 mm, creased | 9.5 to 10.5 mm, no gutter anywhere |
+
+- The bag's back against his back: 2.3 mm off it in the middle reading, 5.1 mm in it at the most. His arms against the bag: 15.6 mm clear in the middle reading, 0.7 mm in it at the most. His hair: 17 mm clear at the nearest.
+- The webbing hangs under his arms, and an arm that lies against his side lies on it: there it stands up to 2 cm in the sleeve, where nothing sees it.
+- A measure is believed only once it has seen the fault it is for: `edges.py` was run on the live file first, and said so.
