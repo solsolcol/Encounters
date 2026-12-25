@@ -215,7 +215,7 @@ assets/e5c1.10467ae834.js
 assets/e5c2.4e51f7eb85.js
 assets/e5c3.ec5ec8d63b.js
 assets/e5c4.beb26ae9f3.js
-assets/e5c5.bfd2d511d1.js
+assets/e5c5.80dfe6c288.js
 assets/encik.c57480426b.glb
 assets/encik2.935dd08eea.glb
 assets/fatherwalk.db07daacfc.glb
@@ -306,7 +306,7 @@ assets/forest.64e5f367ef.glb
 assets/fx5burst.547bb4a045.png
 assets/fx5fire.f955ff0894.png
 assets/fx5smoke.4cd56c59cc.png
-assets/game.27684a9fc0.js
+assets/game.57c86452dc.js
 assets/ghost.5620ed600d.glb
 assets/ghostcyclist.e22d0b0e7a.glb
 assets/ghostsoldier.cc992629a0.glb
