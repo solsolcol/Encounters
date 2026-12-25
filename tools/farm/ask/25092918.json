@@ -1,0 +1,23 @@
+{
+ "id": "25092918",
+ "by": "",
+ "commit": "8bac76afff7b895def3e08fe9579ea77e123515a",
+ "rank": 0,
+ "most": 18,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "e5c5 new, phone 1",
+   "run": "bash farm-with/filmjob.sh e5c5 phone 3 opening=94.5-112#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c5 new, desk 1",
+   "run": "bash farm-with/filmjob.sh e5c5 desk 3 opening=94.5-112#1",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25092918.patch"
+}
