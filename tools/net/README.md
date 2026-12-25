@@ -5,7 +5,7 @@ Chad, 24 Dec 2026 (R240 to R242): *"you need to be very careful not to break any
 `tools/inventory.mjs` keeps WHAT is in a chapter (films, lines, props, choices), and `check` runs it first. This keeps HOW IT GOES, from moment to moment: `tools/net/<chapter>.json.gz`, one file a chapter, made by stepping the BUILT game in plain Node: no browser, no graphics card, no pictures.
 
     node tools/net/net.mjs check [keys]            the build in dist/ against what is kept; exit 1 at one difference that is not allowed
-    node tools/net/net.mjs check e3c2 --allow tools/net/allow/e3c2-1.json
+    node tools/net/net.mjs against [keys]          the same build against the live site (or --from <a folder>): what a change to the engine does, whatever is kept
     node tools/net/net.mjs write e3c2              keeps what it does now (after its upgrade is live, in the same commit)
     node tools/net/net.mjs twice [keys]            steps each twice: they must be the same
     node tools/net/plant.mjs                       plants twenty faults, one at a time, and says which the net catches
@@ -13,9 +13,11 @@ Chad, 24 Dec 2026 (R240 to R242): *"you need to be very careful not to break any
 `keys`: `e3c2`, `e3` (an episode), `e1` (ch1 to ch5); none: all twenty-five. `--build <dir>`: another build. `--only "film door,ending A"`: a part, for the minutes in which a film is being worked on. A chapter whose scripts and files are the very ones it was last found the same with (`stamps.json`) is not stepped again; `--all` steps it, `--stamp` writes down that a check found nothing (the kept files themselves are only written again when a chapter was MEANT to change).
 What it costs: about half a minute to two minutes a chapter on one core and 2 GB; on GitHub's machines, all twenty-five side by side: `node tools/net/net.mjs farm --by <you>` (`--patch f.diff`: a piece not in the tree yet).
 
+**NOBODY HAS TO REMEMBER IT.** A build's own suite on GitHub's machines holds it by itself (`tools/farm/farm.py`, the jobs named `<build> · net <chapters>`): the chapters whose files the build changed, all of them when it changed the engine or a shared file; red in docs/FARM.md like any other harness. When a build that changed the engine has come out green there, `node tools/net/net.mjs stamp --build <its snapshot>` writes that down in a second, and the builds after it step only what they change themselves. A CHAPTER STILL BEING MADE changes with every build and is not held: `write <key> --open "why"` marks it so (the finale, until it is closed), `write <key>` without the word ends it; `against <key>` says meanwhile what a change to the engine does to it.
+
 ## What is held
 
-Each segment stands alone (the stage put back, its own row of chances, its own hour of the clock), so a film made longer or a phase added moves nothing in any other: the opening; play as it begins; every phase; every film; every ending by its own choice; every thing that can be pressed in every phase, and three seconds of what answers.
+Each segment stands alone (the stage put back, its own row of chances, its own hour of the clock), so a film made longer or a phase added moves nothing in any other. The game's clock stands still from Start to the opening's first picture: a start made faster or slower is no other film. The segments: the opening; play as it begins; every phase; every film; every ending by its own choice; every thing that can be pressed in every phase, and three seconds of what answers.
 
 | | how often | how fine |
 |---|---|---|
@@ -36,7 +38,7 @@ NOT HELD: the picture itself (light as it falls, shaders, what a phone really dr
 ## How a chapter's upgrade uses it, when things ARE MEANT to change
 
 1. **Before the first line is changed**: `check <key>` on the live build says `the same`. If not, the file is old: `write` it from the live build first, alone in its commit.
-2. **A parcel says beforehand what it will change**: `tools/net/allow/<key>-<n>.json`, a list. Everything that is not in it is refused.
+2. **A parcel says beforehand what it will change**: `tools/net/allow/<key>-<n>.json`, a list. Everything that is not in it is refused. The lists that lie there are read by themselves (`--allow none`: without them).
 
         [ { "chapter": "e3c2", "seg": "film book", "kind": "lens", "why": "R244: the film-maker's camera, shot by shot (plan, parcel 2)" },
           { "chapter": "e3c2", "seg": "film book", "kind": "body", "who": "p32*", "from": 4, "to": 9, "most": 12, "why": "the head and shoulders go with the talk; the hands stay where they were" },
@@ -44,8 +46,8 @@ NOT HELD: the picture itself (light as it falls, shaders, what a phone really dr
 
    `chapter`, `kind` and `why` always. `kind`: lens, body, mover, light, thing, paint, seen, look, sound, line, bed, words, press, state, length, segment, error. `who` and `seg`: names, with `*`, several with `|`. `from`, `to`: its seconds. `most`: how much at most (centimetres, degrees, seconds or per cent, as the kind has it).
 3. **What is GONE is never let pass by a wide line.** A line, a prop, a person, a sound, a thing to press that was there and is not: only an entry with `"sign": "gone"` that names it allows it, and his law gives no reason for one but his own word (a thing REPLACED by a better one is `gone` and `new`: both named, the reason saying which stands for which).
-4. **While it is built**: `check <key> --only "film book" --allow ...` after each step. A line of the list that allows nothing any more is told, and taken out.
-5. **Before it goes live**: the whole chapter with its list: `the same, 14 allowed`. And ALL twenty-five when the engine or the shared library was touched: there the list is empty, one difference refuses it.
-6. **Once it is live**: `write <key>` in the same commit as the build, the list kept beside it: it is the record of what was meant.
+4. **While it is built**: `check <key> --only "film book"` after each step. A line of the list that allows nothing any more is told, and taken out.
+5. **Before it goes live**: the whole chapter with its list: `the same, 14 allowed`. And ALL twenty-five when the engine or the shared library was touched: there one difference refuses it (`net.mjs farm --by <you> --patch f.diff`: about ten minutes when the machines are free).
+6. **Once it is live**: `write <key>`; it lays the chapter's lists in `allow/done`, each with its build's number: the record of what was meant.
 
 A new chapter: a row in `ways.mjs` (from which phase each film is played, which phase opens its question, its phases in order); then `write`.

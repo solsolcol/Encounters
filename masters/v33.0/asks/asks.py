@@ -4,7 +4,7 @@
 # Writes docs/V33.0-E5C5-ASKS.md, and the page he opens on his phone.
 import re, sys, json, html
 R = '/home/user/Encounters/'
-NOW = '210'
+NOW = '211'
 A = {
  10: [('The street built in code, no flat picture', 'live', '122 on; its buildings themselves: R156')],
  11: [('The shops\' insides sharp', 'live', 'redrawn at twice the size; too bright on the street, brought down with 168')],
@@ -237,7 +237,7 @@ A = {
  231: [('Say why the visions are black and white', 'live', ''), ('The visions in colour, told from the real corridor by a cold, wrong light', 'live', '')],
  232: [('Say what is still not done', 'live', ''), ('Speed it up, split the work wider', 'doing', '')],
  233: [('No check, picture or model made less for speed', 'rule', '')],
- 234: [('The bag worn properly, its straps over his shoulders and never into his body', 'doing', 'right from behind since build 200; close up from the front one strap still stands off his shoulder: being mended')],
+ 234: [('The bag worn properly, its straps over his shoulders and never into his body', 'live', 'from behind since build 200, from the front since 211')],
  235: [("Zavier's body in the taxi sits as a real man sits, elbows in, in every shot of the ride", 'live', 'build 198')],
  236: [('More hands on the narrow place: two merging desks at once', 'live', 'two merging desks at work since 20:32'), ('How else it can be faster, by measure', 'doing', '')],
  237: [('His shoulders open and level, standing, walking and sitting, in every take he wears', 'live', 'build 199')],
@@ -246,12 +246,11 @@ A = {
  240: [('The bar written into the plan and its checks', 'live', 'a judge who does not know which is new, phone and desktop; a tie keeps yours'), ('Every change to an older chapter proved clearly better, phone and desktop, nothing broken', 'open', '')],
  241: [('The list of everything in each older chapter, made before it is touched and checked on every build', 'live', 'all 24 lists made; every build is stopped if anything is missing')],
  242: [('Add, improve, refine, upgrade; never delete or remove', 'rule', '')],
- 243: [("The backpack's straps right, before anything else goes out", 'doing', 'live since build 200, not yet right close up from the front: being mended first')],
+ 243: [("The backpack's straps right, before anything else goes out", 'live', 'build 211: both straps lie on his shoulders from the front too; a judge who did not know which was new took it 10 times of 10')],
  244: [("The finale's camera (operator's hand, focus, moves with a reason, film look) in every older chapter", 'open', '')],
  245: [('Every core of both machines at work', 'doing', '')],
 }
-LEFT = [("Zavier’s backpack from the front", "right from behind since build 200; close up at his door one strap still stands off his shoulder and the other is a flat slab by his neck. Being mended first", 'open'),
-        ("A camera that moves for a reason", "live: the opening, the knock, the mirror, the game on the mirror (the last of them in 209: people who talk look at each other across the cut, the lift opens on both of you), endings A and D. Being made: endings B and C, a second pass on A and D", 'open'),
+LEFT = [("A camera that moves for a reason", "live: the opening, the knock, the mirror, the game on the mirror (the last of them in 209: people who talk look at each other across the cut, the lift opens on both of you), endings A and D. Being made: endings B and C, a second pass on A and D", 'open'),
         ("Light on faces from the lamps you can see", "live in the corridors, the bedrooms, the lobby and the taxi; her white shirt no longer outshines her face since build 204. Being made: the last of it, room by room", 'open'),
         ("Bodies that act", "live: shoulders and chest that turn with the head, his shoulders open and level, both of them sitting back in the taxi with their hands on their own legs (204). Being made: breath you can see, a listener who answers, arms that hang at their sides", 'open'),
         ("Small things seen on the way", "live since 210: her shut eyes are eyes (they were two pale smooth discs) and the corners of her mouth no longer hang; since 208 every shoe’s shade lies under its sole; since 207 her shirt’s hem, collar, hair and ears end cleanly; since 206 the windows across the road are lit again. Being made: heels that stand on the floor, arms at the sides as they walk, and more houses in the night view so that no empty band is left", 'open'),

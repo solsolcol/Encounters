@@ -335,8 +335,8 @@ def reach(J, patch):
     """of a list of harnesses, those a patch can reach: one that changes nothing but chapters' own files is walked in those chapters alone, and the two longest, which load no chapter but the fixture, are left to the build's own suite"""
     t = pathlib.Path(patch).read_text(encoding='utf-8'); F = sorted({f for f in re.findall(r'^(?:\+\+\+ b|--- a)/([^\t\n]+)', t, re.M) + re.findall(r'^diff --git a/(\S+) b/', t, re.M)}); F = [f for f in F if not re.match(r'(?:docs|masters(?!/(?:v[\d.]+|up/\w+)/(?:parts|pinned)/)|tools(?!/hud/)|\.github|\.claude)/|[^/]+\.(?:md|csv)$', f)]; own = whose(F)
     if not F or not all(own): return J
-    keep = [j for j in J if not (j[0].startswith('walk ') and j[0][5:] not in own) and j[0].split()[0] not in ('fixture', 'hud')]
-    if len(keep) < len(J): say(f'this patch changes nothing but {", ".join(sorted(set(own)))}: {len(keep)} of {len(J)} harnesses can be reached by it (the other chapters\' walks, the engine\'s test and the HUD\'s are left to the build\'s own suite; ask one by its name to have it all the same)')
+    keep = [j for j in J if not (j[0].startswith('walk ') and j[0][5:] not in own) and not (j[0].startswith('net ') and not set(j[0].split()[1:]) & set(own)) and j[0].split()[0] not in ('fixture', 'hud')]
+    if len(keep) < len(J): say(f'this patch changes nothing but {", ".join(sorted(set(own)))}: {len(keep)} of {len(J)} harnesses can be reached by it (the other chapters\' walks and their nets, the engine\'s test and the HUD\'s are left to the build\'s own suite; ask one by its name to have it all the same)')
     return keep
 
 def now():
@@ -380,7 +380,8 @@ def harness(names, o):
         if not names: sys.exit(2)
     pick = [n for n, f, g in L if n in names or ((not names or 'all' in names or '@' + g in names) and (n not in CARD or (bare and n in UNDRAWN)))]; pick.sort(key=lambda n: LONG.index(n) if n in LONG else 99)
     if (not names or 'all' in names) and not o.get('quiet'): say('these stay on the rented card: ' + '; '.join(f'{k} ({v})' for k, v in CARD.items() if not (bare and k in UNDRAWN)))
-    if not pick: sys.exit('no such harness: ' + ' '.join(n for n, _, _ in L))
+    net = not names or 'all' in names or 'net' in names
+    if not pick and not net: sys.exit('no such harness: ' + ' '.join(n for n, _, _ in L))
     out = [(n, go(n), HARD.get(n, o['mins'])) for n in pick if n != 'walk']
     if 'walk' in pick:      # (one chapter a machine, by the test's own list, so a chapter added to it is walked here too; three heavy ones in one browser took all of a machine's memory)
         K = re.findall(r"'(\w+)'", re.search(r'const KEYS = \[([^\]]*)\]', (R / 'walktest.mjs').read_text(encoding='utf-8'))[1]); at = min(len(out), sum(LONG.index(n) < 2 for n in pick if n in LONG and n != 'walk'))
@@ -388,6 +389,10 @@ def harness(names, o):
         out[at:at] = [('walk ' + k, go('walk', f'WALK_ONLY={k} ', k == 'e5c5'), HARD['walk']) for k in K]
     if 'hud' in pick and HUDS:      # (its eight checks, a machine each)
         P = re.findall(r"'(\w+)'", re.search(r'const PARTS = \[([^\]]*)\]', (R / 'hudtest.mjs').read_text(encoding='utf-8'))[1]); at = next(i for i, j in enumerate(out) if j[0] == 'hud'); out[at:at + 1] = [('hud ' + k, f'HUD_ONLY={k} node runtests.mjs hud', HARD['hud']) for k in P if 'hud ' + k not in CARD]
+    if net:      # (how every chapter moves, sounds and reads, held against what is kept of it: tools/net; the chapters in lots of about a machine's few minutes, read off its own list; one still being made is left out)
+        S = R / 'tools/net/stamps.json'; S = json.loads(S.read_text(encoding='utf-8')) if S.exists() else {}; m = re.search(r'const LOT = (\[\[.*?\]\])', (R / 'tools/net/net.mjs').read_text(encoding='utf-8')) if (R / 'tools/net/net.mjs').exists() else None
+        if not m: say('tools/net/net.mjs names no lots: no chapter is held against what is kept of it')
+        out += [('net ' + ' '.join(g), 'node tools/net/net.mjs check ' + ' '.join(g) + ' --moments', 30) for g in ([k for k in L_ if not (S.get(k) or {}).get('open')] for L_ in (json.loads(m[1].replace("'", '"')) if m else [])) if g]
     return out      # (through runtests.mjs: a harness that prints a fault and still ends well is red there)
 
 if __name__ == '__main__':
