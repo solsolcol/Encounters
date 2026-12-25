@@ -1,8 +1,8 @@
 {
- "id": "25031834-DESKBREST",
- "by": "DESK-B-REST",
- "commit": "270273588ac29dfee3ec4d56aa03c4d5897760d6",
- "rank": 0.5,
+ "id": "25033636-HSPEED",
+ "by": "H-SPEED",
+ "commit": "c93ceb6cfcfbae838312811eef0a8dccdd93e3bc",
+ "rank": 1,
  "jobs": [
   {
    "name": "motion check",
@@ -29,5 +29,5 @@
    "want": "build browser"
   }
  ],
- "patch": "25031834-DESKBREST.patch"
+ "patch": "25033636-HSPEED.patch"
 }
