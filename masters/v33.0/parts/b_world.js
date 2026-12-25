@@ -215,7 +215,7 @@
             for (const n of V.names) if (n[0] === 'd' && n !== 'down') { const no = n.slice(1), Q = ROOMS['r' + no], D = R.doors[no]; rlSet(V, n, (D ? Math.min(1, D.k * 1.6) : 0) * G.d * (0.45 * lightK(Q.look + 'Lamp') + 0.9 * lightK(Q.look + 'Light'))); }
             rlSet(V, 'lift', Math.max(0, Math.min(1, R.lift ? R.lift.k : 0)) * G.lift); }
         else { const G = RLG.L, k = lightK('lobby'); for (const n of ['cove', 'down', 'sconce', 'desk']) rlSet(V, n, k * G[n]);
-            if (dayW) rlSet(V, 'street', G.day, 0.55, 1.0, 1.9); else rlSet(V, 'street', lightK('street') * G.street); }      // (through the glass: the street's lamps by night, the sky by day)
+            if (dayW && mornNew) rlSet(V, 'street', MORN55.day, ...MORN55.sky); else if (dayW) rlSet(V, 'street', G.day, 0.55, 1.0, 1.9); else rlSet(V, 'street', lightK('street') * G.street); }      // (through the glass: the street's lamps by night, the sky by day)
         rlMix(V); }
       evTick(L, seen); const tag = at + ok; if (tag === rlAt) return; rlAt = tag; const T = [RLU.uRL0, RLU.uRL1, RLU.uRL2], W = [0, 0, 0];
       for (let i = 0; i < 3; i++) { const V = RLVOL[L[i]]; if (!V || !V.ready || !seen) { T[i].value = rlNo; continue; } T[i].value = V.tex; W[i] = 1; const b = V.box, q = RLW[L[i]]; RLU.uRLt.value[i].set(q[0], q[1], q[2], q[3]); RLU.uRLk.value[i].set(q[4], q[5], q[6]);
@@ -3093,7 +3093,7 @@
        kerbs, so the nearest is one mod), the colour of each hanging sign and lit shop on the wall beside it (one strip of a small picture a row: wallGlowDraw); (b) ITS WEATHER: the
        paints quieter, patches, the rain's dark runs under every ledge, each ledge's own shade, splashed dirt over the pavement; none of it a picture, so nothing repeats.
        WALL55.k: the weather's strength, the lamps', what is left of the even light above, the signs' and shops'. */
-    const WALL55 = { k: new THREE.Vector4(1.0, 1.0, 0.5, 1.0), lamp: new THREE.Vector4(LOB.x - 187.5, 8.9, ST.road[0] + 2.28, ST.road[1] - 2.43), fl: new THREE.Vector4(GY_DRIVE + SHOPH.gf, SHOPH.st, GY_DRIVE, LOB.x - 205),
+    const WALL55 = { k: new THREE.Vector4(1.0, 1.0, 0.5, 1.0), lamp: new THREE.Vector4(LOB.x - 187.5, 8.9, ST.road[0] + 2.28, ST.road[1] - 2.43), fl: new THREE.Vector4(GY_DRIVE + SHOPH.gf, SHOPH.st, GY_DRIVE, LOB.x - 205), sun: new THREE.Vector4(0, 0, 0, 0), shd: new THREE.Vector4(1, 1, 1, 0), line: new THREE.Vector2(5.1, 2.2),
       cv: wCanvas(2048, 16), glow: { value: null }, nz: null, m: null, signs: [], shops: [], cols: [] };
     { const [c, x] = WALL55.cv; x.fillStyle = '#000'; x.fillRect(0, 0, 2048, 16); const t = tex(done(THREE, c, false)); t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; t.anisotropy = 1; WALL55.glow.value = t; }
     const wlh = (n) => { const v = Math.sin(n * 91.7 + 1.3) * 43758.5453; return v - Math.floor(v); };
@@ -3109,7 +3109,7 @@
     /* (R125) after a lost graphics context the engine lays every painted canvas back and has each picture drawn from one uploaded again, finding them on the materials of the world (main.js canvBack). These
        reach their shaders through a hook alone, so no material named them; the solids' own, never drawn, names them for it: the walls' two here, the puddles' (THE WET ROAD) and the tower's (hvKit) */
     matProxy.keepWallGlow = WALL55.glow.value; matProxy.keepWallNoise = WALL55.nz.value;
-    const WALLGLSL = ['varying vec3 vWlP; varying vec3 vWlN; uniform vec4 uWlK; uniform vec4 uWlLamp; uniform vec4 uWlFl; uniform sampler2D uWlGlow; uniform sampler2D uWlNz;',
+    const WALLGLSL = ['varying vec3 vWlP; varying vec3 vWlN; uniform vec4 uWlK; uniform vec4 uWlLamp; uniform vec4 uWlFl; uniform sampler2D uWlGlow; uniform sampler2D uWlNz; uniform vec4 uWlSun; uniform vec4 uWlShd; uniform vec2 uWlLn;',
       'vec3 wlPaint(vec3 c) {',
       '  float s = abs(vWlN.x) > 0.5 ? vWlP.z + 0.7 * vWlP.x : vWlP.x, y = vWlP.y, up = step(abs(vWlN.y), 0.5), row = step(103.0, vWlP.z);',
       '  float below = uWlFl.y - mod(y - uWlFl.x, uWlFl.y);',                                    // metres under the ledge above
@@ -3131,13 +3131,15 @@
       '  float gx = (vWlP.x - uWlFl.w) / 410.0, vy = (y - 6.2) / 2.5;',
       '  vec3 sg = texture2D(uWlGlow, vec2(gx, mix(0.625, 0.125, far))).rgb * exp(-vy * vy);',
       '  vec3 sp = texture2D(uWlGlow, vec2(gx, mix(0.875, 0.375, far))).rgb * (1.0 - smoothstep(2.2, 4.4, y));',
-      '  return lit * mix(1.0, uWlK.z, smoothstep(4.0, 14.0, y)) + alb * (vec3(1.0, 0.6, 0.27) * e * uWlK.y + (sg * 1.25 + sp * 0.6) * uWlK.w * (0.3 + 0.7 * abs(n.z))); }',
+      '  vec3 o = lit * mix(1.0, uWlK.z, smoothstep(4.0, 14.0, y)) + alb * (vec3(1.0, 0.6, 0.27) * e * uWlK.y + (sg * 1.25 + sp * 0.6) * uWlK.w * (0.3 + 0.7 * abs(n.z)));',
+      '  if (uWlSun.w > 0.5) { float u = vWlP.x / 9.4 + 0.33, b = floor(u), h = uWlLn.x + uWlLn.y * mix(fract(sin((b - 1.0) * 12.9898) * 437.5453), fract(sin(b * 12.9898) * 437.5453), smoothstep(0.0, 0.05, u - b)); o *= mix(uWlShd.rgb, uWlSun.rgb, far * max(-n.z, 0.0) * smoothstep(h - 0.3, h + 0.3, y)); }',      // (THE MORNINGS: MORN55)
+      '  return o; }',
       /* dark glass by night: the hazy sky and the lit street in it, more the more it is seen aslant; only where the picture is glass (dark), never its frame */
       'vec3 wlGlass(vec3 o, vec3 alb) { float gl = 1.0 - smoothstep(0.02, 0.09, dot(alb, vec3(0.333))), k = 1.0 - abs(dot(normalize(cameraPosition - vWlP), normalize(vWlN))); return o + gl * vec3(0.30, 0.205, 0.155) * (0.03 + 0.42 * k * k * k); }'].join('\n');
     /* (kind 0: a paint, its weather and its light; 1: a thing on the front, its light alone; 2: dark glass in its frame, its light and what the glass gives back; 3: bars and lattices, blended) */
     function wallHook(m, kind = 0) { const prev = m.onBeforeCompile, key = m.customProgramCacheKey();
       m.onBeforeCompile = function (sh, r) { prev.call(this, sh, r);
-        sh.uniforms.uWlK = { value: WALL55.k }; sh.uniforms.uWlLamp = { value: WALL55.lamp }; sh.uniforms.uWlFl = { value: WALL55.fl }; sh.uniforms.uWlGlow = WALL55.glow; sh.uniforms.uWlNz = WALL55.nz;
+        sh.uniforms.uWlK = { value: WALL55.k }; sh.uniforms.uWlLamp = { value: WALL55.lamp }; sh.uniforms.uWlFl = { value: WALL55.fl }; sh.uniforms.uWlGlow = WALL55.glow; sh.uniforms.uWlNz = WALL55.nz; sh.uniforms.uWlSun = { value: WALL55.sun }; sh.uniforms.uWlShd = { value: WALL55.shd }; sh.uniforms.uWlLn = { value: WALL55.line };
         sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWlP; varying vec3 vWlN;')
           .replace('#include <fog_vertex>', '#include <fog_vertex>\n{ vec4 wq = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\n wq = instanceMatrix * wq;\n#endif\n vWlP = (modelMatrix * wq).xyz; vWlN = normalize(mat3(modelMatrix) * normal); }');
         sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + WALLGLSL);
@@ -3787,6 +3789,18 @@
         MIR.busy = true; m.visible = false; const wv = WET.mesh && WET.mesh.visible; if (WET.mesh) WET.mesh.visible = false; const prevT = renderer.getRenderTarget(), au = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false;
         try { renderer.setRenderTarget(RMIR.rt); renderer.state.buffers.depth.setMask(true); if (S) partOn(renderer, RMIR.rt, S); else if (renderer.autoClear === false) renderer.clear(); cam.encSeen = S; placedDraw(renderer, sc, cam); } finally { cam.encSeen = null; RMIR.rt.scissorTest = false; renderer.setRenderTarget(prevT); renderer.shadowMap.autoUpdate = au; m.visible = true; if (WET.mesh) WET.mesh.visible = wv; MIR.busy = false; const vp = camera.viewport; if (vp !== undefined) renderer.state.viewport(vp); } return true; };
       m.onBeforeRender = () => {}; askFirst(m, (r, sc, cam) => { if (draw(r, sc, cam)) { cityPx(r, r.getRenderTarget()); worldTick(cam, r); } }); }      // (all that the street under the road set for its own eye, put back by the same tick that set it for the picture's)
+    /* THE MORNING IN THE LOBBY'S FLOOR (MORN55): the glass front as a polished stone gives it back, worked out and not drawn: from each point of the floor the lens's own line, turned up, goes out between the glass's uprights, under the porch's ceiling or onto it, to the row across the road, sun over shade; softer the further it goes; a palm by the glass stands in it, and has its own soft shade under its pot. One square, by day only, laid OVER the stone by how much of the glass that angle gives back (the page's own colours are summed after the film's curve: added, a dim picture of a wall came out white) */
+    const MGLASS = { mesh: null, u: null };
+    { const zb = LOB.z - 6.5, g = new THREE.PlaneGeometry(LB.x1 - LB.x0, LB.z1 - 0.05 - zb); g.rotateX(-Math.PI / 2); owned.push(g); const G = MGLASS.u = { uG: { value: new THREE.Vector4(LB.x0, LB.x1, LB.z1, LB.h) }, uP: { value: new THREE.Vector4(LOB.x, ST.drive[1], 3.8, SHOPH.far) }, uS: { value: new THREE.Vector4(1, 0.03, GY_DRIVE, 0) }, uSun: { value: new THREE.Vector3() }, uShd: { value: new THREE.Vector3() }, uSof: { value: new THREE.Vector3() }, uLn: { value: new THREE.Vector2(5.1, 2.2) } };
+      const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: G,
+        vertexShader: 'varying vec3 vW;\nvoid main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
+        fragmentShader: '#include <common>\nvarying vec3 vW;\nuniform vec4 uG;\nuniform vec4 uP;\nuniform vec4 uS;\nuniform vec3 uSun;\nuniform vec3 uShd;\nuniform vec3 uSof;\nuniform vec2 uLn;\nfloat br(float x, float w, float b) { return (1.0 - smoothstep(w, w + b, abs(x))) * w * 2.0 / (w * 2.0 + b); }\n'
+          + 'void main() { vec3 d = normalize(vW - cameraPosition); float c = max(-d.y, 0.0); d.y = c; if (d.z < 0.03) discard; float F = 0.05 + 0.95 * pow(1.0 - c, 5.0), t = (uG.z - vW.z) / d.z, u = 1.0; vec2 g = vec2(vW.x + d.x * t, c * t); float b = 0.02 + uS.y * t;\n'
+          + '  float k = smoothstep(uG.x - b, uG.x + b, g.x) * (1.0 - smoothstep(uG.y - b, uG.y + b, g.x)) * (1.0 - smoothstep(uG.w - b * 2.0, uG.w + b * 2.0, g.y)), x = g.x - uP.x; u = (1.0 - 0.9 * br(x - 1.0, 0.05, b)) * (1.0 - 0.9 * br(x + 1.0, 0.05, b)) * (1.0 - 0.8 * br(x, 0.05, b));\n'
+          + '  float q = (uG.z - 0.7 - vW.z) / d.z; if (q > 0.0) { float px = (abs(vW.x + d.x * q - uP.x) - 1.75) / mix(0.20, 0.42, smoothstep(0.2, 1.0, q * d.z)); u *= 1.0 - 0.8 * exp(-px * px) * (1.0 - smoothstep(1.0, 1.7, c * q)); }\n'
+          + '  float tp = (uP.y - vW.z) / d.z, bp = 0.12 + uS.y * tp, tf = (uP.w - vW.z) / d.z, y = c * tf - uS.z, bf = 0.4 + uS.y * tf; vec3 o = mix(uShd, uSun, smoothstep(uLn.x - bf, uLn.x + uLn.y + bf, y)); o = mix(o, uSof, smoothstep(uP.z - bp, uP.z + bp, c * tp));\n'
+          + '  float al = min(0.85, F * k * uS.x), s = 0.5 * (1.0 - smoothstep(0.16, 0.50, length(vec2(abs(vW.x - uP.x) - 1.75, vW.z - uG.z + 0.7)))), A = 1.0 - (1.0 - al) * (1.0 - s); gl_FragColor = vec4(o * u * al * (1.0 - s) / max(A, 0.001), A);\n  #include <tonemapping_fragment>\n  #include <colorspace_fragment>\n}' });
+      mats.push(m); const q = new THREE.Mesh(g, m); q.name = "the morning in the lobby's floor"; q.position.set(LOB.x, 0.006, (zb + LB.z1 - 0.05) / 2); q.renderOrder = 2; q.visible = false; gLin.add(q); MGLASS.mesh = q; }
     function roadMirror(on) { RMIR.on = !!on; if (RMIR.mesh) RMIR.mesh.visible = RMIR.on; }
     function wetTick(E) {
       const im = WET.mesh; if (!im) return;
@@ -4319,17 +4333,30 @@
     /* `self`: what is left of a sign, a lit window, a tube; `paint`: the street's own paints and paving in the day, over the look's lights (they were mixed for the night); `high`: the walls'
        upper floors, in the low sun while the pavement is still in the shade; `room`: a lit room; `far`: the blocks' walls */
     const DAY55 = { self: 0.38, paint: 1.55, high: 1.7, room: 0.16, far: 6.0 };
+    /* THE MORNINGS (25 Dec 2026, MAIN of the last pictures of endings C and D: the lobby's floor the brightest thing, near white, and the street at 7:12 in it like dusk). By real photographs of lobbies that look out on a street early in the day, and of Charoen Krung itself (docs/research/V34.0-LIGHT-MEASURED.md): the paving outside is 2.4 to 4 times the floor inside;
+       the floor carries the glass's own picture, longer and softer the further from it; low warm sun stands on the upper storeys across the road, over a line as uneven as the roofs behind the lens, and the shops under it lie in a cool even shade, their signs and shutters their own colours; whoever sits before the glass has the day along their edge.
+       Worn by the two endings alone (c_yfilm.js: WORLD.morn, while the film's own frame asks); the vision of her asleep keeps DAY55, and at night nothing here is read. `on: 0` gives the old morning back whole.
+       pane: how much of the night's dark film is left in the glass one looks out through (0.28 of it by night: whatever stands behind it could come no nearer to white than two thirds, which was half of the dusk); self: a sign, a tube; paint: the street's paints; sun, shade: what the low sun and the open shade lay on the row across the road; line: how high the sun stands on it, from, and how much it goes up and down; pave, road, soff, clad: the porch's paving, the road, the porch's ceiling and columns; warm: how much of its lamps' warmth that ceiling keeps; stone, sill, table: the lobby's floor, the window's sill, his table;
+       day: the light through the glass and its colour; edge: the day along a person; hair: how much of that her hair takes; face: how much more of the place's light a person is given, so that her own face, near, stays as bright as it was; glass: the street in the floor (how strong, how soft a metre away, what of the sun's wall, what of the shade's, what of the porch's ceiling) */
+    const MORN55 = { on: 1, pane: 0.05, self: 0.45, paint: 1.6, high: 1.0, room: 0.16, far: 6.0, sun: [2.5, 2.02, 1.4], shade: [0.68, 0.72, 0.78], line: [5.1, 2.2], pave: 2.9, road: 1.3, soff: 1.6, warm: 0.5, clad: 1.4, stone: 0.16, sill: 0.70, table: 0.74, day: 1.5, sky: [1.0, 1.0, 1.0], edge: 20.0, hair: 0.45, face: 1.3,
+      glass: { k: 1.5, soft: 0.035, sun: [0.33, 0.27, 0.185], shade: [0.15, 0.16, 0.17], soff: [0.06, 0.052, 0.04] } };
+    let mornNew = false, MORNOWN = null;
+    function morn() { if (!dayW || mornNew || !MORN55.on) return; dayOut(false); mornNew = true; dayOut(true); }
     let NIGHTLIT = null, dayW = false;
     /* (24 Dec 2026, DESK B, found by every film held against the build before, second by second: ending C's morning street up to 40 levels darker, its signs lit for the night, whenever the first morning of the sitting came while the lens was in a room. The street hangs under that
        room then, not in the lobby's world, and of its 181 paints 8 were found, once and for good: it is read wherever it hangs) */
     function nightLit() { const inS = new Set(), out = new Set(), read = (o) => { if (!o.material || !(o.isMesh || o.isPoints)) return; let st = false; for (let p = o; p; p = p.parent) if (p === gLs) { st = true; break; } for (const m of [].concat(o.material)) if (m && (m.isMeshBasicMaterial || m.isMeshStandardMaterial) && m.color) (st ? inS : out).add(m); }; gL.traverse(read); if (gLs.parent !== gL) gLs.traverse(read);
       for (const m of [mShopIn, mSignLit, mNeon, mTube, mCross, mCrossBox, mWinLit, mSodium]) { inS.add(m); out.delete(m); }
-      return [...inS].filter(m => !out.has(m)).map(m => ({ m, c: m.color.clone(), k: m.isMeshBasicMaterial ? DAY55.self : DAY55.paint })); }
+      return [...inS].filter(m => !out.has(m)).map(m => ({ m, c: m.color.clone(), self: !!m.isMeshBasicMaterial })); }
     function dayOut(on) {
-      if (on === dayW) return; dayW = on; if (!NIGHTLIT) NIGHTLIT = nightLit();
-      for (const q of NIGHTLIT) { q.m.color.copy(q.c); if (on) q.m.color.multiplyScalar(q.k); }
+      if (on === dayW) return; dayW = on; if (!on) mornNew = false; if (!NIGHTLIT) NIGHTLIT = nightLit(); const M = mornNew ? MORN55 : DAY55;
+      for (const q of NIGHTLIT) { q.m.color.copy(q.c); if (on) q.m.color.multiplyScalar(q.self ? M.self : M.paint); }
+      if (!MORNOWN) { const K = hvKit.v || {}; MORNOWN = [[mPave, 'pave'], [mAsphalt, 'road'], [K.soff, 'soff'], [K.clad, 'clad'], [mStone, 'stone'], [mStonePale, 'sill'], [mTableTop, 'table']].filter(([m]) => m).map(([m, k]) => { const q = NIGHTLIT.find(q => q.m === m); return { m, k, c: q ? q.c : m.color.clone() }; }); MORNOWN.pane = mGlass.opacity; }      // (what has a share of its own in the endings' morning, each with the night's colour it goes back to)
+      if (hvKit.v && hvKit.v.soff) hvKit.v.soff.emissiveIntensity = mornNew ? M.warm : 1;
+      if (mornNew || !on) for (const q of MORNOWN) { q.m.color.copy(q.c); if (mornNew) q.m.color.multiplyScalar(M[q.k]); }
+      mGlass.opacity = mornNew ? M.pane : MORNOWN.pane; MGLASS.mesh.visible = mornNew; if (mornNew) { const u = MGLASS.u, g = M.glass; u.uS.value.set(g.k, g.soft, GY_DRIVE, 0); u.uSun.value.set(...g.sun); u.uShd.value.set(...g.shade); u.uSof.value.set(...g.soff); u.uLn.value.set(...M.line); WALL55.sun.set(...M.sun, 1); WALL55.shd.set(...M.shade, 0); WALL55.line.set(...M.line); } else WALL55.sun.set(0, 0, 0, 0);
       for (const n in things) if (/^(lobby|porch)Palm/.test(n)) things[n].traverse(o => { if (o.isMesh && o.material && o.material.color) o.material.color.setRGB(on ? 0.80 : 1, on ? 0.66 : 1, on ? 0.74 : 1); });      // (the hotel's palms by day: half as light again as at night, with the street's own paint, they were a flat bright green nothing else in ending C's morning has; toward the olive of the street behind them)
-      ROOM55.k.value = on ? DAY55.room : upW ? ROOM55.up : 1; WALL55.k.set(1.0, on ? 0 : 1.0, on ? DAY55.high : 0.5, on ? 0.06 : 1.0); CITYK.k.w = on ? 0.06 : 1; CITYK.g.y = on ? DAY55.far : 1;
+      ROOM55.k.value = on ? M.room : upW ? ROOM55.up : 1; WALL55.k.set(1.0, on ? 0 : 1.0, on ? M.high : 0.5, on ? 0.06 : 1.0); CITYK.k.w = on ? 0.06 : 1; CITYK.g.y = on ? M.far : 1;
     }
     const lookOver = {};
     /* (R33, the AAA pass's A2: with less of the flat light where only lamps light the room (LAMPS) and in the corridor (HALL),
@@ -4501,7 +4528,7 @@
     /* (build 7) his backpack on 914's rack, from the moment he puts it down (the play derives it from its ledger every frame) */
     function bagOn(on) { const g = ROOMS.r914 && ROOMS.r914.bagG; if (g && g.visible !== !!on) g.visible = !!on; }
     const WORLD = { things, look: worldLook, lookName: () => lookNameW, light: worldLight, gradeOver: worldGradeOver, rest: worldRest, doorOpen, doorLed, doorReader, liftDoors, lobbyDoors, liftCall, liftNum, lampK, lampsAll,
-                    curtainsAt, mirrorAt, mirrorPose, mirrorFx, rlHold, FLOORS, ROOMS, LOBCHAIR, bagOn, taxi: taxiG, bkScreen, taxiAt, cabAt, cabWorld, cabEye, CAB, CABGLSL, roadMirror, TAXI_REST, streetTraffic, TRAF55, streetPeople, streetPeopleRead, mirrorMarks, keyCardsOn, caseRoll, caseStand, packAt, packPaint, tvStatic, glimmer, RL: { P: RLP, U: RLU, G: RLG, V: RLVOL, tag: () => rlAt },
+                    curtainsAt, mirrorAt, mirrorPose, mirrorFx, rlHold, FLOORS, ROOMS, LOBCHAIR, bagOn, taxi: taxiG, bkScreen, taxiAt, cabAt, cabWorld, cabEye, CAB, CABGLSL, roadMirror, morn, TAXI_REST, streetTraffic, TRAF55, streetPeople, streetPeopleRead, mirrorMarks, keyCardsOn, caseRoll, caseStand, packAt, packPaint, tvStatic, glimmer, RL: { P: RLP, U: RLU, G: RLG, V: RLVOL, tag: () => rlAt },
                     skyTrain: (x) => { SKYTRAIN.auto = x == null; if (x != null) skyTrainAt(x); },
                     /* (R33's F2) the train in the city through the ninth floor's windows: its crossing held at u (0 its head entering
                        at the band's right end, 1 gone at the left), null back to its own clock */

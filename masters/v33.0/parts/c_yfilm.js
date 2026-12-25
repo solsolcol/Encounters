@@ -2521,7 +2521,7 @@
       const DOOR12K = { k: -1 }, OWNZ = { x: OWN[0], z: OWN[2] }, RYAFTER = ryZH + 1.25, RYDOOR = ryZH + angTo(ryZH, toward(HIM6, { x: FL9.x, z: dz6 })); let dm2in = false;
       const ryDesk = -Math.PI / 2, SCr = toward(SC, HC), HCr = toward(HC, SC), ZB = { x: R6.X(2.42), z: R6.Z(3.08) }, SB = { x: R6.X(1.0), z: R6.Z(2.90) };   // (R118: she stood at the wardrobe's corner, 26 cm from its doors)
       const LCH = { h: { x: LX + 4.30, z: LZ - 1.35 }, z: { x: LX + 2.98, z: LZ - 1.89 } };      // (R113: a metre and four tenths between them: at a metre, seen from past the sofas, their hands seemed to meet)
-      return stubFilm('end' + k, keys, looks, (t) => {
+      return stubFilm('end' + k, keys, looks, (t) => { if ((k === 'C' || k === 'D') && t >= T.after && WORLD.morn) WORLD.morn();
         FT55 = t; const C = cast.cheryl, Z = cast.zavier, pov = isPov(t) || (HK && t >= T.hook - 1.1 && t < T.zv55q2 - 0.15);
         /* (the voice's own picture in the second DON'T MOVE's place, only while he has not moved) */
         if (DM2.length && t >= T.dm2 && t < T.a6 - 0.9) { const want = !EX.flinch; if (want !== dm2in) { dm2in = want; if (want) { keys.push(...DM2); keys.sort((a, b) => a.t - b.t || (a.cut ? 1 : 0) - (b.cut ? 1 : 0)); } else for (const q of DM2) { const i = keys.indexOf(q); if (i >= 0) keys.splice(i, 1); } } }
