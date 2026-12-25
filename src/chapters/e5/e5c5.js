@@ -8847,7 +8847,7 @@
        `cloth` [how much is taken, from this red against blue, to that, how far from the head's middle the face ends (m)]: WHITE CLOTH UNDER A FACE, NOT OVER IT. Her white shirt stood brighter than her face in nearly every shot (measured, 1.2 to 1.6 times her cheek): its paint is half as light again as her skin's, and a film dyes such a shirt down. All her neutral paint by one share (shirt, stripes, trousers), so its pattern keeps its contrast; skin, hair, sandals, teeth and eyes never.
        `fringe` [how dark, from this height over the eyes, to that, and at the temples from this far aside, to that (m)]: THE SKIN A FRINGE HANGS OVER stands in the hair's shade. Nothing on a phone throws a shadow, so it glowed orange between his strands, and on their tips, whose paint is skin */
     const plVision = () => /^glimpse/.test(F1.film || '');      // (the night's three visions keep the light they were given)
-    const PLWHO = { p55cheryl: { cloth: [0.42, 1.5, 1.9, 0.135], ank: 0.129 }, p55zav: { fringe: [0.55, 0.026, 0.050, 0.052, 0.070], ank: 0.178 }, p55clerk: { ank: 0.120 }, p55drv: { ank: 0.147 } };
+    const PLWHO = { p55cheryl: { cloth: [0.42, 1.5, 1.9, 0.135], ank: 0.107 }, p55zav: { fringe: [0.55, 0.026, 0.050, 0.052, 0.070], ank: 0.138 }, p55clerk: { ank: 0.120 }, p55drv: { ank: 0.147 } };
     function plPaintOf(P, U) {
       const W = PLWHO[P.key.replace(/h$/, '')], c = W && W.cloth, f = W && W.fringe, F = P.face, v = plVision(); if (c) U.cl.value.set(v ? 0 : c[0], c[1], c[2], c[3]);
       if (v || !f || !F || !F.q || !F.ms || !P.head) { U.up.value.w = 0; return; }
@@ -12686,7 +12686,8 @@
              apart are no leap by any of the measures above. It was THE MODEL'S ROOT that moved, which every take stands a little elsewhere: eased with the pose (E.root). A rule
              on the hips' own speed, tried first, held her still for a frame in the middle of her step back and again as the fall's ring closed, where the film's clock changes
              pace under a body that does not: taken out the same day by the check's own reading) */
-          if ((n || fast) && ((n && (sum / n > (3 + 110 * d) * RADS || mx > (14 + 520 * d) * RADS)) || hj > 0.03 + 1.2 * d || (E.root && !sameTake && E.rS.distanceTo(E.root.position) > 0.006))) {   // (the root is watched only as the take changes: within a take that travels, her step back, it moves of itself, and was read as a jump)
+          const tk = sameTake ? 1 : 0.3;      // (a change of take is eased from a third of that: since her stand and her talk were brought near one another (24 Dec 2026, tools/carriage.mjs) the step between them was too small for the rule and still went in one frame, her hands by four centimetres)
+          if ((n || fast) && ((n && (sum / n > tk * (3 + 110 * d) * RADS || mx > tk * (14 + 520 * d) * RADS)) || hj > 0.03 + 1.2 * d || (E.root && !sameTake && E.rS.distanceTo(E.root.position) > 0.006))) {   // (the root is watched only as the take changes: within a take that travels, her step back, it moves of itself, and was read as a jump)
             if (E.root) E.rO.copy(E.rD).sub(E.root.position);
             let m2 = 0; for (let i = 0; i < E.B.length; i++) { E.O[i].copy(E.B[i].quaternion).invert().premultiply(E.D[i]); if (E.O[i].w < 0) E.O[i].set(-E.O[i].x, -E.O[i].y, -E.O[i].z, -E.O[i].w); if (E.main[i]) m2 = Math.max(m2, 2 * Math.acos(Math.min(1, E.O[i].w))); }
             if (E.hips) E.hO.copy(E.hD).sub(E.hips.position); E.u = 0; E.T = Math.max(0.5, Math.min(0.95, 0.4 + m2 / (200 * RADS)));
@@ -12964,7 +12965,7 @@
       const along = _ftB.dot(_ftA) - _ftB.dot(_ftE) * _ftA.dot(_ftE), x = Math.atan2(_ftB.cross(_ftA).dot(_ftE), along), soft = 0.56, room = 0.28; if (x < soft) { _ftY.setFromAxisAngle(_ftE, (soft - x - room * Math.tanh((soft - x) / room)) * hold); _ftQ.premultiply(_ftY); }
     }
     function feetLay(P, W, t, rest) {
-      const G = W.G, F = P.ft, T = F.T[W.take], S = F.S[rest], N = W.N, kap = (u) => (W.step(u).ph - G[0]) / G[1] + W.n0, K = kap(t), hold = smo(c01((t - W.tb) / 0.2)) * smo(c01((W.te - t) / 0.2)); if (!(hold > 0) || !(N > 0)) return;
+      const G = W.G, F = P.ft, T = F.T[W.take], S = F.S[rest], N = W.N, kap = (u) => (W.step(u).ph - G[0]) / G[1] + W.n0, K = kap(t), hold = smo(c01((t - W.tb) / 0.2)) * Math.max(smo(c01((W.te - t) / 0.2)), smo(c01(W.step(t).w / 0.12))); if (!(hold > 0) || !(N > 0)) return;      // (the last step of a turn: held to its print until the walk has gone out of the pose; let go a fifth of a second before the end, the foot went on with the stride, 6 cm past where it stands, and was pulled back: 25 Dec 2026)
       const when = (k) => { if (k <= 0) return W.tb; if (k >= N) return W.te; let a = W.tb, b = W.te; for (let i = 0; i < 26; i++) { const m = (a + b) / 2; if (kap(m) < k) a = m; else b = m; } return (a + b) / 2; };
       const print = (i, k) => { const u = when(k), B = W.at(u), w = k <= 0 || k >= N ? 0 : c01(W.step(u).w), x = lp(S[i][0], T.off[i][0], w), z = lp(S[i][2], T.off[i][1], w), c = Math.cos(B.ry), s = Math.sin(B.ry); return [B.x + x * c + z * s, B.z - x * s + z * c, B.ry]; };
       const Q = (i, s) => { const q = T.q[i], x = c01(s) * (q.length - 1), j = Math.min(q.length - 2, Math.floor(x)); return q[j] + (q[j + 1] - q[j]) * (x - j); };
@@ -13172,7 +13173,7 @@
          the case (90 degrees, shared by the upper arm and the forearm: measured, the palm then within 11 degrees of straight back), then the whole arm out from her side and behind her */
       const S0 = PULL.B.map(b => b.quaternion.clone()), qa = new THREE.Quaternion(), qp = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0), a = new THREE.Vector3(), b = new THREE.Vector3(); PULL.B.forEach((q, i) => q.quaternion.copy(PULL.Q[i]));
       PULL.B[1].quaternion.multiply(qa.setFromAxisAngle(Y, -0.72)); PULL.B[2].quaternion.multiply(qa.setFromAxisAngle(Y, -0.86)); P.group.updateWorldMatrix(true, true);
-      PULL.B[1].getWorldPosition(a); PULL.B[3].getWorldPosition(b).sub(a).normalize(); a.set(-0.15, -0.42, -0.22).applyQuaternion(P.group.getWorldQuaternion(qp)).normalize(); qa.setFromUnitVectors(b, a);
+      PULL.B[1].getWorldPosition(a); PULL.B[3].getWorldPosition(b).sub(a).normalize(); a.set(-0.09, -0.42, -0.22).applyQuaternion(P.group.getWorldQuaternion(qp)).normalize(); qa.setFromUnitVectors(b, a);
       PULL.B[1].parent.getWorldQuaternion(qp); PULL.B[1].quaternion.premultiply(qp).premultiply(qa).premultiply(qp.invert()); PULL.Q = PULL.B.map(q => q.quaternion.clone()); PULL.B.forEach((q, i) => q.quaternion.copy(S0[i]));
       return true;
     }
@@ -14420,7 +14421,7 @@
           else if (isB) { const ATD = [R6.X(0.80), R6.Z(2.75)], SILL = [R6.X(-0.05), R6.Z(3.46)], HBW = [[HB.x, HB.z], [R6.X(4.75), R6.Z(2.75)], [R6.X(1.6), R6.Z(2.70)], ATD], HBX = [ATD, SILL];
             /* (24 Dec 2026, a blind judge: "the door opens with her hands at her sides"; "he closes right up behind her in the doorway". She comes to a stop AT the door, her back to the picture and the handle before her, and it opens; she goes through it and turns in the doorway itself,
                a metre and a half from where he stops (R115): it was one, on the room's side of the sill. A hand's breadth to the hinges' side, so the corridor's lamp stands clear of her head in every picture of the two) */
-            C.gl55 = { t: her0 + 1.3, at: PT.glass }; const tD = her0 + walkSecs(HBW, VHURRY), tG = T.ch55b2 - 1.95; C.hold55 = (q) => q > tD - 0.6 && q < tG + 0.6 ? ['Walk_Flee', 0.958 + 0.24 * smo(c01((q - tG + 0.40) / 0.55)), smo(c01((q - tD + 0.55) / 0.45)) * (1 - smo(c01((q - tG - 0.12) / 0.45)))] : null;
+            C.gl55 = { t: her0 + 1.3, at: PT.glass }; const tD = her0 + walkSecs(HBW, VHURRY), tG = T.ch55b2 - 1.95; C.hold55 = (q) => q > tD - 0.6 && q < tG + 0.6 ? ['Walk_Flee', 0.958 + 0.24 * smo(c01((q - tG + 0.48) / 0.55)), smo(c01((q - tD + 0.55) / 0.45)) * (1 - smo(c01((q - tG - 0.12) / 0.45)))] : null;
             if (t < T.ch55b2 - 1.95) walkP(C, HBW, her0, her0 + walkSecs(HBW, VHURRY), t, toward({ x: ATD[0], z: ATD[1] }, { x: R6.X(0.03), z: R6.Z(2.95) }), ryHB, undefined, undefined, 0.6);
             else if (t < T.change + 0.3) walkP(C, HBX, T.ch55b2 - 1.95, T.ch55b2 - 1.95 + walkSecs(HBX, 1.5), t, toward({ x: SILL[0], z: SILL[1] }, OWNZ), toward({ x: ATD[0], z: ATD[1] }, { x: R6.X(0.03), z: R6.Z(2.95) }));
             else walkP(C, [SILL, [SB.x, SB.z]], T.change + 1.6, T.change + 1.6 + walkSecs([SILL, [SB.x, SB.z]], VHER), t, toward(SB, ZB), toward({ x: SILL[0], z: SILL[1] }, OWNZ)); }

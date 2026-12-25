@@ -182,7 +182,7 @@
        `cloth` [how much is taken, from this red against blue, to that, how far from the head's middle the face ends (m)]: WHITE CLOTH UNDER A FACE, NOT OVER IT. Her white shirt stood brighter than her face in nearly every shot (measured, 1.2 to 1.6 times her cheek): its paint is half as light again as her skin's, and a film dyes such a shirt down. All her neutral paint by one share (shirt, stripes, trousers), so its pattern keeps its contrast; skin, hair, sandals, teeth and eyes never.
        `fringe` [how dark, from this height over the eyes, to that, and at the temples from this far aside, to that (m)]: THE SKIN A FRINGE HANGS OVER stands in the hair's shade. Nothing on a phone throws a shadow, so it glowed orange between his strands, and on their tips, whose paint is skin */
     const plVision = () => /^glimpse/.test(F1.film || '');      // (the night's three visions keep the light they were given)
-    const PLWHO = { p55cheryl: { cloth: [0.42, 1.5, 1.9, 0.135], ank: 0.129 }, p55zav: { fringe: [0.55, 0.026, 0.050, 0.052, 0.070], ank: 0.178 }, p55clerk: { ank: 0.120 }, p55drv: { ank: 0.147 } };
+    const PLWHO = { p55cheryl: { cloth: [0.42, 1.5, 1.9, 0.135], ank: 0.107 }, p55zav: { fringe: [0.55, 0.026, 0.050, 0.052, 0.070], ank: 0.138 }, p55clerk: { ank: 0.120 }, p55drv: { ank: 0.147 } };
     function plPaintOf(P, U) {
       const W = PLWHO[P.key.replace(/h$/, '')], c = W && W.cloth, f = W && W.fringe, F = P.face, v = plVision(); if (c) U.cl.value.set(v ? 0 : c[0], c[1], c[2], c[3]);
       if (v || !f || !F || !F.q || !F.ms || !P.head) { U.up.value.w = 0; return; }
