@@ -1,0 +1,45 @@
+{
+ "id": "25004817-HOWED",
+ "by": "H-OWED",
+ "commit": "0bff620e74e3459c73745e4bfbda3d3958042a1d",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "sound",
+   "run": "node runtests.mjs sound",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "late e5c3 e5c2",
+   "run": "for k in e5c3 e5c2; do NODRAW=1 timeout 1500 node tools/exam/exam.mjs $k --screens phone --only play-phone-A --out $FARM_OUT; grep 'late \\|silent' $FARM_OUT/$k/play-phone-A/log.txt | cut -c1-120; done",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "late e4c3 e4c2",
+   "run": "for k in e4c3 e4c2; do NODRAW=1 timeout 1500 node tools/exam/exam.mjs $k --screens phone --only play-phone-A --out $FARM_OUT; grep 'late \\|silent' $FARM_OUT/$k/play-phone-A/log.txt | cut -c1-120; done",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "late e5c4 e5c1",
+   "run": "for k in e5c4 e5c1; do NODRAW=1 timeout 1500 node tools/exam/exam.mjs $k --screens phone --only play-phone-A --out $FARM_OUT; grep 'late \\|silent' $FARM_OUT/$k/play-phone-A/log.txt | cut -c1-120; done",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "finale desktop",
+   "run": "NODRAW=1 node tools/exam/exam.mjs e5c5 --screens desktop --out $FARM_OUT",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "finale twice",
+   "run": "NODRAW=1 node tools/exam/exam.mjs e5c5 --screens phone,small --only again --out $FARM_OUT",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25004817-HOWED.patch"
+}
