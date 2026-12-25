@@ -1,0 +1,69 @@
+{
+ "id": "25063541-PLANA",
+ "by": "PLAN-A",
+ "commit": "bdb3ae0762902db8fa37a11a3bf69d26fe6086fc",
+ "rank": 3.0,
+ "jobs": [
+  {
+   "name": "five e3c4 desk",
+   "run": "PLAIN=1 CH=e3c4 node tools/filmcheck/filmcheck.mjs; cp -r tools/filmcheck/last*.json $FARM_OUT/ 2>/dev/null; true",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "five e3c4 phone",
+   "run": "FRAME=phone PLAIN=1 CH=e3c4 node tools/filmcheck/filmcheck.mjs; cp -r tools/filmcheck/last*.json $FARM_OUT/ 2>/dev/null; true",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "five e3c3 desk",
+   "run": "PLAIN=1 CH=e3c3 node tools/filmcheck/filmcheck.mjs; cp -r tools/filmcheck/last*.json $FARM_OUT/ 2>/dev/null; true",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "five e3c3 phone",
+   "run": "FRAME=phone PLAIN=1 CH=e3c3 node tools/filmcheck/filmcheck.mjs; cp -r tools/filmcheck/last*.json $FARM_OUT/ 2>/dev/null; true",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "five ch5 desk",
+   "run": "PLAIN=1 CH=ch5 node tools/filmcheck/filmcheck.mjs; cp -r tools/filmcheck/last*.json $FARM_OUT/ 2>/dev/null; true",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "five ch5 phone",
+   "run": "FRAME=phone PLAIN=1 CH=ch5 node tools/filmcheck/filmcheck.mjs; cp -r tools/filmcheck/last*.json $FARM_OUT/ 2>/dev/null; true",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "five ch3 desk",
+   "run": "PLAIN=1 CH=ch3 node tools/filmcheck/filmcheck.mjs; cp -r tools/filmcheck/last*.json $FARM_OUT/ 2>/dev/null; true",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "five ch3 phone",
+   "run": "FRAME=phone PLAIN=1 CH=ch3 node tools/filmcheck/filmcheck.mjs; cp -r tools/filmcheck/last*.json $FARM_OUT/ 2>/dev/null; true",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "five ch2 desk",
+   "run": "PLAIN=1 CH=ch2 node tools/filmcheck/filmcheck.mjs; cp -r tools/filmcheck/last*.json $FARM_OUT/ 2>/dev/null; true",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "five ch2 phone",
+   "run": "FRAME=phone PLAIN=1 CH=ch2 node tools/filmcheck/filmcheck.mjs; cp -r tools/filmcheck/last*.json $FARM_OUT/ 2>/dev/null; true",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25063541-PLANA.patch"
+}
