@@ -1,0 +1,94 @@
+{
+ "id": "25070435-DESKB",
+ "by": "DESK-B",
+ "commit": "35fd4fc6fe9aaa8d0ea38368b2b789cb95b63b63",
+ "rank": 0.5,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "raw ch2",
+   "run": "CH=ch2 FROM=ch1 OUT=/tmp/p-ch2.json RAW=$FARM_OUT/ch2.gz timeout 1500 node tools/probes/loadprof.mjs | cut -c1-400",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "raw ch3",
+   "run": "CH=ch3 FROM=ch2 OUT=/tmp/p-ch3.json RAW=$FARM_OUT/ch3.gz timeout 1500 node tools/probes/loadprof.mjs | cut -c1-400",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "raw ch4",
+   "run": "CH=ch4 FROM=ch3 OUT=/tmp/p-ch4.json RAW=$FARM_OUT/ch4.gz timeout 1500 node tools/probes/loadprof.mjs | cut -c1-400",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "raw ch5",
+   "run": "CH=ch5 FROM=ch4 OUT=/tmp/p-ch5.json RAW=$FARM_OUT/ch5.gz timeout 1500 node tools/probes/loadprof.mjs | cut -c1-400",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "raw e2c1",
+   "run": "CH=e2c1 FROM=ch5 OUT=/tmp/p-e2c1.json RAW=$FARM_OUT/e2c1.gz timeout 1500 node tools/probes/loadprof.mjs | cut -c1-400",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "raw e2c2",
+   "run": "CH=e2c2 FROM=e2c1 OUT=/tmp/p-e2c2.json RAW=$FARM_OUT/e2c2.gz timeout 1500 node tools/probes/loadprof.mjs | cut -c1-400",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "raw e2c3",
+   "run": "CH=e2c3 FROM=e2c2 OUT=/tmp/p-e2c3.json RAW=$FARM_OUT/e2c3.gz timeout 1500 node tools/probes/loadprof.mjs | cut -c1-400",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "raw e2c4",
+   "run": "CH=e2c4 FROM=e2c3 OUT=/tmp/p-e2c4.json RAW=$FARM_OUT/e2c4.gz timeout 1500 node tools/probes/loadprof.mjs | cut -c1-400",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "raw e2c5",
+   "run": "CH=e2c5 FROM=e2c4 OUT=/tmp/p-e2c5.json RAW=$FARM_OUT/e2c5.gz timeout 1500 node tools/probes/loadprof.mjs | cut -c1-400",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "raw e3c1",
+   "run": "CH=e3c1 FROM=e2c5 OUT=/tmp/p-e3c1.json RAW=$FARM_OUT/e3c1.gz timeout 1500 node tools/probes/loadprof.mjs | cut -c1-400",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "raw e3c2",
+   "run": "CH=e3c2 FROM=e3c1 OUT=/tmp/p-e3c2.json RAW=$FARM_OUT/e3c2.gz timeout 1500 node tools/probes/loadprof.mjs | cut -c1-400",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "raw e3c3",
+   "run": "CH=e3c3 FROM=e3c2 OUT=/tmp/p-e3c3.json RAW=$FARM_OUT/e3c3.gz timeout 1500 node tools/probes/loadprof.mjs | cut -c1-400",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "raw e3c4",
+   "run": "CH=e3c4 FROM=e3c3 OUT=/tmp/p-e3c4.json RAW=$FARM_OUT/e3c4.gz timeout 1500 node tools/probes/loadprof.mjs | cut -c1-400",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "raw e3c5",
+   "run": "CH=e3c5 FROM=e3c4 OUT=/tmp/p-e3c5.json RAW=$FARM_OUT/e3c5.gz timeout 1500 node tools/probes/loadprof.mjs | cut -c1-400",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25070435-DESKB.patch"
+}
