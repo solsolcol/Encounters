@@ -756,8 +756,8 @@
              at 60, for the rest of the sitting, play and every later film alike; live since build 121. A film's own offset is laid after this, each frame, from nothing) */
           camera.position.set(0, 0, 0);
           noHands();
-          let lk = looks[0][1]; for (const [t0, n] of looks) if (t >= t0) lk = n;
-          f1Look(typeof lk === 'function' ? lk(t) : lk);
+          let lk = looks[0][1], ls = 0; for (const [t0, n, w] of looks) if (t >= t0) { lk = n; ls = w && t < t0 + w ? w : 0; }      // (a look's third number: the seconds it comes over, for one laid where the picture is not cut)
+          if (F1.litS && !ls) F1.lit = ''; F1.litS = ls; f1Look(typeof lk === 'function' ? lk(t) : lk, ls);      // (its seconds over, it is whole, by the film's own clock)
           for (const P of people) { blendBack(P); P.carried = false; }
           pullOff(); jerkOff(); for (const n in HEADH) headRead(n);
           if (onFrame) onFrame(t);
@@ -1434,9 +1434,11 @@
           /* (the drive lies 15 cm under the lobby's floor) */
           for (const P of [C, Z]) if (P && P.group.visible && t < T.desk) P.group.position.y = GY_DRIVE * smo(c01((P.group.position.z - PO - 0.05) / 0.5));
           /* HER CASE AND HIS BAG: pulled as she walks, stood by her where she stands; his bag on his back until his door has shut on him */
-          const wk = t < T.in ? smo(c01((t - ho0) / 0.6)) : t < T.desk ? 1 : t < T.lift ? 0 : t < T.ride ? 1 : t < hw0 ? 0 : t < T.doors ? smo(c01((t - hw0) / 0.6)) : t < hi0 ? 0 : 1;
+          const wk = t < T.in ? smo(c01((t - ho0) / 0.6)) : t < T.desk ? 1 : t < T.lift ? 0 : t < T.ride ? 1 : t < hw0 ? 0 : t < T.doors ? smo(c01((t - hw0 - 0.5) / 0.75)) : t < hi0 ? 0 : 1;
           const QO = [HO[0][0] + 0.40, HO[0][1] + 0.30, Math.PI + 0.20, GY_DRIVE];      // (at her right, the hand that pulls it)
-          if (C && C.group.visible && wk > (t < T.in ? 1e-4 : 0.02)) pullCase(C, wk, C.group.position.y, t < T.in ? QO : null);
+          /* (25 Dec 2026, the second hunt: as she set off from the lift the case jumped 66 cm in one picture, from where it stood at her left to its place behind the hand that pulls it, and that place was still in the car's walls) out of the car it stands until she has gone her arm's length, then swings round behind her: no leap, and in no wall */
+          const QS = t < T.in ? QO : t >= T.ride && t < T.doors ? [CASEC[0], CASEC[1], Math.PI, 0] : null;
+          if (C && C.group.visible && wk > (QS ? 1e-4 : 0.02)) pullCase(C, wk, C.group.position.y, QS);
           else if (C && C.group.visible) { const q = t < T.in ? QO : t < T.lift ? [CASEW[0], CASEW[1], -Math.PI / 2, 0] : t < T.doors ? [CASEC[0], CASEC[1], Math.PI, 0] : [D6[0] - 0.42, D6[1] + 0.02, 0.1, 0]; WORLD.caseStand(q[0], q[1], q[2], q[3]); }
           else WORLD.caseRoll(null);
           packOn(Z, Z && Z.group.visible);
@@ -1531,7 +1533,11 @@
       const LKH = [[-9, 'zv'], [T.ch55k1 + 2.05, 'door6'], [T.ch55k1 + 3.35, 'zv'], [T.ch55k7 + 2.3, 'hall'], [T.ch55k7 + 3.4, 'zv'], [T.ch55k7 + 4.9, 'lift'], [T.zv55k5 + 0.6, 'zv'], [T.ch55k2 + 1.5, 'room'], [T.ch55k2 + 3.1, 'zv'], [T.ch55k2 + 6.0, 'door6'], [T.hold + 0.2, 'zv']];
       const LKZ = [[-9, 'ch'], [T.ch55k1 + 2.5, 'door6'], [T.ch55k1 + 3.35, 'ch'], [T.ch55k7 + 5.0, 'lift'], [T.zv55k5 - 0.2, 'ch'], [T.zv55k5 + 2.5, 'floor'], [T.ch55k2 - 0.2, 'ch'], [T.ch55k2 + 6.3, 'door6']];
       FRAMED.add('knock');      // (directed as frameFace reads it: each face by its size and its eyes)
-      return stubFilm('knock', keys, [[0, 'LAMPS'], [T.her, 'HALL']], (t) => {
+      /* (25 Dec 2026, the second hunt) THE CORRIDOR'S LIGHT COMES IN WITH THE DOOR, and is whole at her first sight, where it was. There was a cut there once; since the film is one take (21 Dec) its look was laid in one picture in the middle of it: the two rooms' main lights on, which the room's own look has
+         off, and what falls out of their open doors three times as much; the wall beside her, she and her face all a fifth brighter at once */
+      const RM55 = ['r914Light', 'r916Light'], OPN = 1.25; let lit = false;
+      return stubFilm('knock', keys, [[0, 'LAMPS'], [T.her - OPN, 'HALL', OPN]], (t) => {
+        { const on = t < T.her + 0.25; if (on || lit) for (const n of RM55) WORLD.light(n, on ? smo(c01((t - T.her + OPN) / OPN)) : null); lit = on; }
         FT55 = t; const C = cast.cheryl, Z = cast.zavier, out = t >= cA && t < bk;
         /* (M8) his room's air, the corridor coming in as his door opens, his room's music under the knock's own (z_tail.js) */
         bedsFilm({ ac: 0.3, cor: 0.45 * smo(c01((t - W.open) / 1.1)), room: 0.55, herb: 0.4 * smo(c01((t - W.open - 0.6) / 0.8)) * airRest('knock', 'cheryl', T, t) });   // (R33's E3: her breath, frightened, at his door)
@@ -1542,7 +1548,7 @@
         if (out) { standF(Z, KNK.z.x, KNK.z.z, KNK.ry, t + 1.7, null); if (Z) Z.force = 0;
           eyesF('cheryl', LKH, PT, t); eyesF('zavier', LKZ, PT, t); }
         else { hideF(Z); F1.eyesOn = null; for (const P of [C, Z]) if (P) P.faceGaze = null; }
-      }, (t) => { if (t < cA) walkBob(t, walks); if (t < cA || t >= bk) herEyes(t, [['ch55k0', T.ch55k0], ['ch55k1', T.ch55k1], ['ch55k2', T.ch55k2]]); }, () => { hideF(cast.zavier); F1.eyesOn = null; for (const P of [cast.cheryl, cast.zavier]) if (P) { P.faceGaze = null; P.force = null; } });
+      }, (t) => { if (t < cA) walkBob(t, walks); if (t < cA || t >= bk) herEyes(t, [['ch55k0', T.ch55k0], ['ch55k1', T.ch55k1], ['ch55k2', T.ch55k2]]); }, () => { if (lit) for (const n of RM55) WORLD.light(n, null); lit = false; hideF(cast.zavier); F1.eyesOn = null; for (const P of [cast.cheryl, cast.zavier]) if (P) { P.faceGaze = null; P.force = null; } });
     }
     /* (R118) her room's entry, in the room's own measures. `wait`: the corner a walker turns at, half a metre off the wardrobe's own, and where someone waits for the door to open,
        outside its swing (its hinge is on the wardrobe's side: the leaf opens against the wardrobe's end); from there the way into the room runs straight, down the middle between the
@@ -2150,8 +2156,10 @@
         hers6 = (t0, t1, s, m) => sees(t0, t1, 'toHer', 'cheryl', E6(5.26, 1.56, 0.86), s, m, k === 'D' ? { pe: [E6(5.31, 1.56, 1.22)], side: [-0.02, null], high: [0.345, null] } : { pe: [E6(4.16, 1.58, 1.98)], side: [-0.06, null] });
       /* SOMETHING COMES UP BEHIND HIM: from the room's far corner (0), where the bed's corner is off his feet, to his shoulder, the whole glass beyond it (1), nearer every time the film comes back to it; and only when it has gone quiet does it draw
          away again. (A phone's aim: the lamp by the bed whole in its picture, or out of it; a desktop's: the top of the glass under the picture's edge) */
-      const behindAt = (u) => [E6(lp(3.40, 3.65, u), lp(2.44, 1.72, u), lp(3.98, 2.55, u)), E6(5.30, onBend([[0, 1.04], [0.45, 1.27], [1, 1.46]], u), 1.0), [lp(52, 50, u), lp(48, 38, u)], E6(onBend(camera.aspect > 0.53 ? [[0, 5.16], [0.45, 5.15], [0.62, 5.05], [0.7199, 5.05], [0.72, 5.55], [0.85, 5.45], [1, 5.33]] : [[0, 5.18], [0.45, 5.40], [0.62, 5.36], [0.85, 5.33], [1, 5.26]], u), lp(1.08, 1.38, u), 1.0)];
-      const behind = (t0, t1, u0, u1, on) => { const a = behindAt(u0), b = behindAt(u1); shot(t0, t1, 'alone', a[0], a[1], a[2], b[0], b[1], b[2], Object.assign({ focus: false, p: [null, a[3], null, b[3]] }, on ? { on } : { go: 1 })); };
+      /* (25 Dec 2026: from his left the glass showed the city and nobody, he before it: his own image hangs behind his own head from where one stands straight behind him. `was`: the lens as it stood, while he is only on his way to it) */
+      const behindAt = (u, was) => was ? [E6(lp(3.40, 3.65, u), lp(2.44, 1.72, u), lp(3.98, 2.55, u)), E6(5.30, onBend([[0, 1.04], [0.45, 1.27], [1, 1.46]], u), 1.0), [lp(52, 50, u), lp(48, 38, u)], E6(onBend(camera.aspect > 0.53 ? [[0, 5.16], [0.45, 5.15], [0.62, 5.05], [0.7199, 5.05], [0.72, 5.55], [0.85, 5.45], [1, 5.33]] : [[0, 5.18], [0.45, 5.40], [0.62, 5.36], [0.85, 5.33], [1, 5.26]], u), lp(1.08, 1.38, u), 1.0)]
+        : [E6(lp(3.45, 4.32, u), lp(2.44, 1.72, u), lp(3.98, 2.55, u)), E6(5.30, onBend([[0, 1.04], [0.45, 1.27], [1, 1.50]], u), 1.0), [lp(52, 50, u), lp(48, 38, u)], E6(onBend(camera.aspect > 0.53 ? [[0, 5.20], [0.45, 5.22], [0.62, 5.16], [0.7199, 5.16], [0.72, 5.45], [0.85, 5.38], [1, 5.30]] : [[0, 5.17], [0.45, 5.40], [0.62, 5.335], [0.72, 5.29], [1, 5.27]], u), lp(1.08, 1.38, u), 1.0)];
+      const behind = (t0, t1, u0, u1, on, was) => { const a = behindAt(u0, was), b = behindAt(u1, was); shot(t0, t1, 'alone', a[0], a[1], a[2], b[0], b[1], b[2], Object.assign({ focus: false, p: [null, a[3], null, b[3]] }, on ? { on } : { go: 1 })); };
       if (k === 'A') {
         const h1 = P ? T.ch55a9 : T.ch55a1, z2 = P ? T.zv55a9 : T.zv55a1;
         two6(0, T.zv55a0 + 2.7); his6(T.zv55a0 + 2.7, h1 - 0.15, [0.24, 0.35]); hers6(h1 - 0.15, z2 - 0.15, [0.28, 0.38]); his6(z2 - 0.15, T.ch55a2 - 0.15, [0.28, 0.39], { on: [z2 + 1.6, z2 + 3.8], s: [0.33, 0.47] }); hers6(T.ch55a2 - 0.15, T.ch55a2 + (P ? 1.7 : 1.5), [0.32, 0.44]);      // (in on "I've felt this before")
@@ -2165,9 +2173,9 @@
              bed's corner by: the shot was then taken from two metres behind him, a slip seen in build 156's own phone pictures) */
           { const hz = HD[HD.length - 1];
             keys.push(keyAt(T.door - 1.2, 'door', [hz[0], EYE, hz[1]], DOORPT, { cut: true, fp: 60, fd: 50 }), keyAt(T.door + 2.39, 'door', [hz[0] - 0.12, EYE, hz[1] + 0.02], DOORPT, { fp: 54, fd: 45 })); }
-          behind(T.door + 2.4, T.link - 0.05, 0, 0.45); }
+          behind(T.door + 2.4, T.link - 0.05, 0, 0.45, null, true); }
         else { herOut(T.ch55a2 + 1.5);
-          leaves(T.ch55a2 + 1.5, shut0); shuts(shut0, shut1); behind(shut1, T.link - 0.05, 0, 0.45, [T.zv55a2 - 0.3, T.link - 0.06]); }      // (it stands while he looks after her; as he turns his back on it, it sets off)
+          leaves(T.ch55a2 + 1.5, shut0); shuts(shut0, shut1); behind(shut1, T.link - 0.05, 0, 0.45, [T.zv55a2 - 0.3, T.link - 0.06], true); }      // (it stands while he looks after her; as he turns his back on it, it sets off)
       } else if (isB) {
         twoT(0, T.zv55b0 + 1.9); sees(T.zv55b0 + 1.9, T.ch55b1 - 0.3, 'toHim', 'zavier', HIMO, [0.24, 0.33], null, { pe: [HIM1], side: [0.10, 0.58] }); sees(T.ch55b1 - 0.3, T.ch55b1 + 1.0, 'toHer', 'cheryl', HER1, [0.24, 0.32]);
         /* (R207, 24 Dec 2026: "Even during the option when she say lets hurry and leave the room, she still walks slow") A HURRY: she is off as she says it, at the door in three seconds and a half, pulls it open and is on its sill; he after her, as quick, and stops a metre and a half short */
@@ -2196,7 +2204,7 @@
         /* (she has caught him out: "A while ago you said there was something in the wall." And it is on his face, saying nothing, that "All right. Maybe I'm just tired." is heard) */
         if (!P && last - a2 > 2.6) { hers6(a2 - 0.15, last - 0.35, [0.32, 0.44]); his6(last - 0.35, go + 0.3, [0.33, 0.48]); } else hers6(a2 - 0.15, go + 0.3, [0.32, 0.44]);
         herOut(go + 0.3);
-        leaves(go + 0.3, shut0); shuts(shut0, shut1); behind(shut1, T.link - 0.05, 0, 0.45, [shut1 + 0.6, T.link - 0.06]);
+        leaves(go + 0.3, shut0); shuts(shut0, shut1); behind(shut1, T.link - 0.05, 0, 0.45, [shut1 + 0.6, T.link - 0.06], true);
       }
       /* ---------------------------------------------------------------- THE EXCHANGE */
       const p0 = T.link + 4.3, p1 = p0 + 4.4, p2 = p1 + 3.0, HK = Number.isFinite(T.hook), tA = T.change + 0.3, tC = dir ? T.out + 0.62 : tA + 0.5; let DM2 = [];      // (tC: the picture goes out to the corridor)
