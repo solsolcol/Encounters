@@ -127,8 +127,10 @@
     // 3.5–7 down onto it, on his back, the fan overhead
     sfx(4.6, 'sofacreak', 0.85);
     camTo(4.4, 6.4, SOFAPT, LYING, smoothK);
-    pitchTo(4.4, 6.4, 0, 0.95, smoothK);          // face up
-    yawTo(4.4, 6.4, Math.PI / 2, Math.PI / 2, smoothK);
+    /* (v35.0) on a phone he lies with his face turned a little into the room: straight up, the lamp was cut by the edge and the fan was not there */
+    const N = narrowOf(api), UP = 0.95 - 0.15 * N, Y_LIE = Math.PI / 2 - 0.65 * N;
+    pitchTo(4.4, 6.4, 0, UP, smoothK);            // face up
+    yawTo(4.4, 6.4, Math.PI / 2, Y_LIE, smoothK);
 
     // 7–12 the lights go, one by one, and the clock walks him down into sleep
     tr(7.0, 9.0, k => { stage.lampLight.intensity = 1.7 * (1 - k); }, smoothK);
@@ -152,8 +154,8 @@
     fade(16.5, 18.5, 1, 0);
     sfx(18.0, 'v4wake3am', 1);
     camTo(16.5, 21.0, LYING, LYING);
-    pitchTo(16.5, 21.0, 0.95, 0.95);
-    yawTo(16.5, 21.0, Math.PI / 2, Math.PI / 2);
+    pitchTo(16.5, 21.0, UP, UP);
+    yawTo(16.5, 21.0, Y_LIE, Y_LIE);
 
     /* 21–29.5 the head turns. The kitchen doorway is a black he can feel —
        and NOTHING shows in it. What there is instead (v4.91, Chad's call:
@@ -161,8 +163,8 @@
        and a chair leg dragged one hand-span over terrazzo, in a flat with
        one person in it. He watches an empty doorway while the sounds move. */
     const TO_KITCH = faceFrom(LYING.x, LYING.z, -stage.R.x, stage.KDOOR.z);
-    pitchTo(21.0, 24.5, 0.95, 0.10, smoothK);
-    yawTo(21.0, 24.5, Math.PI / 2, TO_KITCH, smoothK);
+    pitchTo(21.0, 24.5, UP, 0.10, smoothK);
+    yawTo(21.0, 24.5, Y_LIE, TO_KITCH, smoothK);
     sfx(24.0, 'heart', 0.55);
     sfx(24.6, 'hallsteps', 0.75);              // in the kitchen. Slippers. Hers.
     sfx(27.6, 'chair', 0.8);                   // a chair moves where no one is
@@ -245,6 +247,9 @@
       camera.rotation.z = 0.05 * Math.sin(t2 * 9) * k;
     }, rawK);
     camTo(24.0, 28.0, { x: 0.0, y: EYE, z: 1.1 }, { x: 1.6, y: EYE - 0.1, z: 1.0 }, smoothK);
+    /* (v35.0) on a phone he keeps his eyes on it as he goes: a look that never turned left the telephone behind and held a bare wall for seven seconds */
+    const N = narrowOf(api), TO_PHONE2 = TO_PHONE + (faceFrom(1.6, 1.0, -0.4, stage.R.zNear - 0.3) + 0.10 - TO_PHONE) * N;
+    if (N) yawTo(24.0, 28.0, TO_PHONE, TO_PHONE2, smoothK);
 
     // 28 IT ALL STOPS. Dead. The cut is the scare.
     step(28.0, () => {
@@ -256,16 +261,16 @@
 
     // 30–35 in the silence, a dial tone: the handset hangs off its cord
     step(30.0, () => {
-      stage.handset.position.set(0.16, -0.35, 0.12);
-      stage.handset.rotation.set(0.4, 0.3, 1.45);
+      stage.handset.position.set(0.10, -0.36, -0.235);      // (v35.0: hanging, from its own cord, over the table's front edge)
+      stage.handset.rotation.set(Math.PI / 2 - 0.05, 0, 0.5);
     });
     tr(30.0, 38.0, (k, t2) => {
-      stage.handset.position.x = 0.16 + Math.sin(t2 * 1.7) * 0.025;
-      stage.handset.rotation.z = 1.45 + Math.sin(t2 * 1.7) * 0.14;
+      stage.handset.position.x = 0.10 + Math.sin(t2 * 1.7) * 0.025;
+      stage.handset.rotation.y = Math.sin(t2 * 1.7) * 0.07; stage.handset.rotation.z = 0.5 + Math.sin(t2 * 0.9) * 0.3;
     }, rawK);
     sfx(30.2, 'dialtone', 0.55);
     camTo(30.2, 33.0, { x: 1.6, y: EYE - 0.1, z: 1.0 }, { x: 0.3, y: 1.3, z: 1.6 }, smoothK);
-    yawTo(30.2, 33.0, TO_PHONE, faceFrom(0.3, 1.6, -0.4, stage.R.zNear - 0.3), smoothK);
+    yawTo(30.2, 33.0, TO_PHONE2, faceFrom(0.3, 1.6, -0.4, stage.R.zNear - 0.3), smoothK);
     pitchTo(30.2, 33.0, -0.30, -0.42, smoothK);   // on the hanging handset
     sfx(33.5, 'v4regret', 1);
     tr(36.0, 38.0, () => {}, rawK);
@@ -280,6 +285,24 @@
      Ma answers on the second ring. The scene is her voice in a quiet room,
      and the promise that carries chapter 5: tomorrow, the tang-ki comes to
      the house. He hangs up and the flat is 10 percent warmer.            */
+  /* (v35.0) the receiver between its cradle and where he holds it, `k` of the way, in the hands' own scene (its lens 52 degrees where the world's is wider: the same place in the picture,
+     so nothing jumps as it leaves the cradle or lies down on it). It comes straight at the lens and turns on the way: it never stands over the telephone. */
+  function receiverTaken(api, ear) {
+    const { THREE, camera, stage } = api, H = stage.handset, held = ear ? api.handsRoot : api.armR, wide = Math.tan(camera.fov * Math.PI / 360) / Math.tan(Math.PI * 26 / 180);
+    const up = new THREE.Vector3(0.35, 0.80, 0.48).normalize(), face = new THREE.Vector3(-0.45, 0.1, 0.9); face.addScaledVector(up, -face.dot(up)).normalize().negate();
+    const atEar = new THREE.Vector3(0.062, -0.082, -0.33).addScaledVector(up, 0.082), qEar = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(face.clone().cross(up), face, up));
+    const inHand = new THREE.Vector3(0.02, -0.03, -0.12), qHand = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.85, 0, 0.85)).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI));
+    const p0 = new THREE.Vector3(), q0 = new THREE.Quaternion(), p1 = new THREE.Vector3(), q1 = new THREE.Quaternion(), qc = new THREE.Quaternion();
+    return (k) => {
+      if (H.parent !== held) return;             // (on its cradle: a track that is over is still run every frame)
+      camera.updateWorldMatrix(true, false); stage.phone.updateWorldMatrix(true, false); held.updateWorldMatrix(true, false);
+      p0.copy(stage.HANDSET_HOME.pos); stage.phone.localToWorld(p0); camera.worldToLocal(p0); p0.z *= wide;
+      stage.phone.getWorldQuaternion(q0); q0.premultiply(camera.getWorldQuaternion(qc).invert()); held.getWorldQuaternion(qc);
+      if (ear) { p1.copy(atEar); q1.copy(qEar); } else { held.localToWorld(p1.copy(inHand)); q1.copy(qc).multiply(qHand); }
+      H.position.lerpVectors(p0, p1, k); H.quaternion.slerpQuaternions(q0, q1, k * k * (3 - 2 * k));
+      held.worldToLocal(H.position); H.quaternion.premultiply(qc.invert());      // (his hands' own sway taken off it: it leaves the cradle where the cradle is)
+    };
+  }
   function scCall(c, s, api) {
     const { tr, step, sfx, fade, camTo, yawTo, pitchTo, faceFrom, rawK, smoothK,
             duck, stage, ghostOpacity, handsRoot, armR, setHandCurl, rightHand } = api;
@@ -308,8 +331,13 @@
        layoutHands() puts the arm back; stage.restore() re-seats the
        receiver on the cradle whatever happens. */
     const ARM0 = { p: null, e: null };
+    /* (v35.0) ON AN UPRIGHT PHONE THE RECEIVER RESTS AT HIS EAR, INSIDE THE PICTURE. That picture is a hand and a half wide: his hand goes up past its edge, as it always did, and took the
+       receiver with it: the call was a telephone with no receiver, and one fingertip. The hand goes on as it did, wholly out of the picture; the receiver stays at the edge, where one held
+       to the ear is seen from. AND ON EVERY PAGE IT IS TAKEN: off its cradle and to where he holds it in one movement, `take`; it was in his hand from one frame to the next. */
+    const ear = api.camera.aspect < 0.8, take = receiverTaken(api, ear);
     step(3.7, () => {
       ARM0.p = armR.position.clone(); ARM0.e = armR.rotation.clone();
+      if (ear) { handsRoot.add(stage.handset); return; }
       armR.add(stage.handset);
       /* the receiver's long axis is its local z (22.6 cm, measured). v5.30
          laid it diagonally along the fingers (1.57, 0, 0.30); v6.1 stands it
@@ -320,7 +348,9 @@
          candidates over two rounds, not reasoned out. */
       stage.handset.position.set(0.02, -0.03, -0.12);
       stage.handset.rotation.set(0.85, 0.0, 0.85);
+      stage.handset.rotateY(Math.PI);              // (v35.0: it has two ends now: the mouthpiece, where its cord goes in, low in the palm, as v6.1 chose)
     });
+    tr(3.7, 4.3, k => take(k), smoothK);
     // the fingers close round it (the walking curl is a relaxed fist)
     tr(3.7, 4.3, k => { if (rightHand()) setHandCurl(rightHand(), 0.85 * k); }, smoothK);
     /* the hand at the lower right of frame, lifted toward the ear — a
@@ -332,6 +362,7 @@
       armR.position.set(ARM0.p.x + (ARM_UP.x - ARM0.p.x) * k, ARM0.p.y + (ARM_UP.y - ARM0.p.y) * k, ARM0.p.z + (ARM_UP.z - ARM0.p.z) * k);
       armR.rotation.set(ARM0.e.x + (ARM_UP.rx - ARM0.e.x) * k, ARM0.e.y + (ARM_UP.ry - ARM0.e.y) * k, ARM0.e.z + (ARM_UP.rz - ARM0.e.z) * k);
     }, smoothK);
+    if (ear) tr(3.75, 4.9, k => { armR.position.x += 0.34 * k; }, smoothK);      // (v35.0) with the receiver to the edge and past it, all of it (laid on the lift above, which sets the place anew every frame)
     pitchTo(3.7, 4.6, -0.62, -0.40, smoothK);     // lifts a shade as the handset does
     sfx(4.3, 'dialtone', 0.5);
     sfx(5.6, 'dialbeep', 0.8);
@@ -371,6 +402,8 @@
       armR.position.set(ARM_UP.x + (ARM0.p.x - ARM_UP.x) * k, ARM_UP.y + (ARM0.p.y - ARM_UP.y) * k, ARM_UP.z + (ARM0.p.z - ARM_UP.z) * k);
       armR.rotation.set(ARM_UP.rx + (ARM0.e.x - ARM_UP.rx) * k, ARM_UP.ry + (ARM0.e.y - ARM_UP.ry) * k, ARM_UP.rz + (ARM0.e.z - ARM_UP.rz) * k);
     }, smoothK);
+    if (ear) tr(43.3, 44.75, k => { const q = Math.max(0, (k * 1.45 - 0.3) / 1.15); armR.position.x += 0.34 * (1 - q * q * (3 - 2 * q)); }, rawK);      // (v35.0) the hand comes in with it from the edge it went out by
+    tr(44.3, 44.8, k => take(1 - k), smoothK);      // and the receiver goes down the same way, as the telephone comes before him
     sfx(44.7, 'phonedown', 0.85);
     tr(44.2, 44.8, k => { if (rightHand()) setHandCurl(rightHand(), 0.85 * (1 - k)); }, smoothK);
     step(44.8, () => {

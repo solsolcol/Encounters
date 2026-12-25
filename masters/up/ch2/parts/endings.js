@@ -2,6 +2,14 @@
      The worst answer, and the bravest, which is the teaching. He takes the
      edge of the mattress and puts his face over the slot, and the slot has
      been waiting for exactly that.                                        */
+  /* (v35.0) His own hand comes down, out of the picture, as he stops walking. It is the hand that swings in play: a scene that gave it nothing to do left it standing in the lens, one
+     still thing, to the end, over whoever was speaking. (Its place is given back unseen; the engine gives its switch back when the scene is over.) */
+  function handDown(api, t0, t1) {
+    const { tr, step, smoothK, armR } = api, y = armR.position.y;
+    tr(t0, t1, k => { armR.position.y = y - 0.42 * k; }, smoothK);
+    step(t1, () => { armR.visible = false; });
+    tr(t1 + 0.05, t1 + 0.1, k => { armR.position.y = y - 0.42 * (1 - k); });
+  }
   function scLook(c, s, api) {
     const { tr, step, sfx, fade, camTo, yawTo, pitchTo, faceFrom, rawK, smoothK,
             stage, camera, ghost, ghostOpacity, ghostLight,
@@ -39,6 +47,9 @@
     camTo(4.0, 5.2, { x: P.x - 0.52, y: 1.02, z: P.z - 0.06 },
                     { x: P.x + 0.34, y: 1.50, z: P.z + 0.55 }, rawK);
     pitchTo(4.0, 5.2, -0.86, -0.14, rawK);
+    /* (v35.0) on a phone his eyes stay on her as he goes: the look that did not turn left her half outside the edge for the whole of the scare */
+    const N = narrowOf(api), Y_SLOT = faceFrom(P.x, P.z, GAPW.x, GAPW.z);
+    if (N) yawTo(4.0, 5.2, Y_SLOT, Y_SLOT + (faceFrom(P.x + 0.34, P.z + 0.55, stage.GAP.x - 0.03, stage.BED.z - 0.05) - Y_SLOT) * 0.8 * N, rawK);
     tr(4.0, 6.2, k => { camera.rotation.z = 0.16 * Math.sin(k * Math.PI * 1.5); }, rawK);
     tr(4.0, 6.4, k => { stage.noteStorm = 1 + 5 * Math.sin(Math.PI * k); }, rawK);
     sfx(4.6, 'scream');
@@ -73,6 +84,7 @@
     const IN = { x: 1.10, z: 1.94 };
     const BACKOUT = { x: 1.42, z: 3.04 };        // clear of the closing leaf
     const mumAt = (x, z) => { mum.position.x = x; mum.position.z = z; };
+    handDown(api, 0.1, 0.9);
 
     camTo(0, 0.9, { x: s.yawPos.x, y: s.yawPos.y, z: s.yawPos.z }, P);
     yawTo(0, 0.9, s.yawRot, faceFrom(P.x, P.z, doorAt.x, doorAt.z));
@@ -223,6 +235,7 @@
     yawTo(0, 0.9, s.yawRot, faceFrom(P.x, P.z, doorAt.x, doorAt.z));
     pitchTo(0, 0.9, s.pitchX, -0.06);
     step(0, () => { ghostOpacity(0); });
+    handDown(api, 0.1, 0.9);
 
     sfx(0.9, 'breath', 0.55);
 
@@ -267,11 +280,13 @@
      on the fan, and time passes, and nothing is resolved — and beside his
      head the mattress takes someone's weight.                            */
   function scStill(c, s, api) {
-    const { tr, step, sfx, fade, camTo, yawTo, pitchTo, rawK, smoothK,
+    const { tr, step, sfx, fade, camTo, yawTo, pitchTo, faceFrom, rawK, smoothK,
             stage, camera, ghost, ghostOpacity, ghostLight, armR } = api;
 
     camTo(0, 1.4, { x: s.yawPos.x, y: s.yawPos.y, z: s.yawPos.z }, PILLOW, smoothK);
-    yawTo(0, 1.4, s.yawRot, 0, smoothK);
+    /* (v35.0) UP AT THE FAN, which is what he counts ("You lie still and count the fan going round"): it hangs over the room's middle, toward his feet, and looked
+       at with his face to the window it was behind the top of the picture for the whole scene: twelve seconds of bare dark ceiling. He turns as he lies down. */
+    yawTo(0, 2.3, s.yawRot, faceFrom(PILLOW.x, PILLOW.z, 0, -0.20), smoothK);
     pitchTo(0, 1.4, s.pitchX, 0.95, smoothK);     // flat on his back
     step(0, () => { ghostOpacity(0); armR.visible = false; });
     sfx(0.6, 'bedcreak', 0.6);

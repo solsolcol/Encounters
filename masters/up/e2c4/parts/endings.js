@@ -326,6 +326,7 @@
        of his starts while another voice is live). */
     sfx(13.1, 't4who');                     // "CEASE FIRE! Who fired? Lane six..." (4.72 s -> 17.82)
     step(13.8, () => { if (kit && kit.weaponOut) kit.weaponOut(false); });
+    step(14.05, () => { api.armR.visible = false; });      // (v35.0) the rifle is down and out of the picture; no bare hand jumps up in its place, over him
     pitchTo(13.4, 16.6, 0.02, -0.30, smoothK);
     step(16.8, () => { api.camera.rotation.z = 0; });
     fade(17.4, 18.4, 0, 1);

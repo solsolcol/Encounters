@@ -117,6 +117,24 @@
        (Mixamo keeps a sleeper's hips at standing height), so `lift` brings
        the back down onto the litter; a body sinks a little into leaf litter
        (the v9.3 law), which is where the last few centimetres go. */
+    /* (v35.0) A REAL FIELD PACK ON EACH BANK. A plain block stood for it, and in ending C it stands at his friend's elbow for twenty seconds. This is the pack off the men's own
+       backs: the triangles of his own model behind the shoulders, with their paint, laid down along the bank on its straps. Nothing is downloaded for it, its points are the
+       model's own, and the block stays if the model never lands. */
+    loadGltf('fbosling').then(gltf => {
+      if (!alive) return;
+      let man = null; gltf.scene.traverse(o => { if (o.isMesh && !man) man = o; });
+      const src = man && man.geometry, P = src && src.attributes.position, I = src && src.index; if (!P || !I) return;
+      const his = (i) => P.getZ(i) < -0.1207 && P.getY(i) > 0.035 && P.getY(i) < 0.759 && Math.abs(P.getX(i)) < 0.247, on = [];      // the model runs from -1 to 1 over his 1.74 m: a box behind the back
+      for (let t = 0; t < I.count; t += 3) { const a = I.getX(t), b = I.getX(t + 1), c = I.getX(t + 2); if (his(a) && his(b) && his(c)) on.push(a, b, c); }
+      if (on.length < 9000) { console.warn('e2c3: the field pack was not found on the soldier'); return; }
+      const geo = new THREE.BufferGeometry(); for (const k of ['position', 'normal', 'uv']) if (src.attributes[k]) geo.setAttribute(k, src.attributes[k]);
+      geo.setIndex(on); geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0.397, -0.23), 0.5);
+      const down = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, -1), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, -1, 0)));      // his height along the bank, his back on the ground
+      packs.forEach((block, i) => {
+        const at = new THREE.Group(), m = new THREE.Mesh(geo, man.material); at.position.set(0.55, 0.19, 0.49); at.rotation.set(0.18, (hash(i, 71) - 0.5) * 0.5, 0);
+        m.scale.setScalar(0.87); m.quaternion.copy(down); m.position.set(-0.345, -0.125, 0); m.castShadow = !LOW; m.receiveShadow = true; at.add(m); block.parent.add(at); block.visible = false;
+      });
+    }).catch(() => {});
     const lie = mkRig('fbosling', { x: LIE1.x, z: LIE1.z, ry: LIE1.ry, height: 1.74, idle: 'Sleep_Normally', rate: 0.8, lift: -0.58 });   // measured: at −0.80 the field pack under his back went 0.255 m into the litter; he lies ON it
 
     /* THE RUNNER — the same figure as the man in the shower, the tenth man and

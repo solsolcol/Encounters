@@ -29,7 +29,7 @@
        pillars: every dimension and colour is chapter 1's own. */
     const mem1 = new THREE.Group();
     memRoot.add(mem1);
-    const m1Floor = new THREE.Mesh(new THREE.PlaneGeometry(7, 7), matFloor);
+    const m1Floor = new THREE.Mesh(laid(7, 7), matFloor);
     m1Floor.rotation.x = -Math.PI / 2;
     mem1.add(m1Floor);
     const m1Ceil = new THREE.Mesh(new THREE.PlaneGeometry(7, 7),
@@ -157,7 +157,7 @@
     const m2MatWood = new THREE.MeshStandardMaterial({ color: 0x2e1f13, roughness: 0.8, metalness: 0.03 });
     const m2MatSheet = new THREE.MeshStandardMaterial({ color: 0xb9b3a4, roughness: 0.94 });
     const m2MatBlanket = new THREE.MeshStandardMaterial({ color: 0x4a5a6b, roughness: 0.95 });
-    const m2Floor = new THREE.Mesh(new THREE.PlaneGeometry(5, 5), matFloor);
+    const m2Floor = new THREE.Mesh(laid(5, 5), matFloor);
     m2Floor.rotation.x = -Math.PI / 2;
     mem2.add(m2Floor);
     const m2Wall = new THREE.Mesh(new THREE.BoxGeometry(0.12, 2.6, 4.2), matWall);
@@ -275,6 +275,26 @@
     m3Canvas.rotation.x = Math.PI / 2;
     m3Canvas.position.y = 2.7;
     mem3.add(m3Canvas);
+    /* (v35.0) AND IT IS CHAPTER 3'S OWN CANVAS (Chad, v4.91: the flashbacks "must look exactly like back in chapter 1, 2 and 3"): the red and white stripe drawn to
+       makeStripe's own recipe there, a skirt hanging off each side, four steel poles and one of its tubes. It was one plain white sheet over the chairs in the dark. */
+    {
+      const s = 256, c = document.createElement('canvas'); c.width = c.height = s; const x = c.getContext('2d');
+      let seed = 0x1f3a77 >>> 0; const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
+      x.fillStyle = '#b0a99b'; x.fillRect(0, 0, s, s); x.fillStyle = '#8c2a25'; for (let i = 0; i < 4; i++) x.fillRect(i * (s / 4) + s / 8, 0, s / 8, s);
+      x.globalAlpha = 0.16; for (let i = 0; i < 1600; i++) { x.fillStyle = rnd() < 0.5 ? '#000' : '#5a5348'; x.fillRect(rnd() * s, rnd() * s, 2 + rnd() * 7, 1.5); }
+      x.globalAlpha = 0.13; x.fillStyle = '#2a2620'; for (let i = 0; i < 40; i++) x.fillRect(rnd() * s, 0, 1 + rnd() * 3, s);
+      x.globalAlpha = 0.20; x.fillStyle = '#22211d'; for (let y = 0; y < s; y += 3) x.fillRect(0, y, s, 1);
+      const stripe = new THREE.CanvasTexture(c); stripe.colorSpace = THREE.SRGBColorSpace; stripe.wrapS = stripe.wrapT = THREE.RepeatWrapping; stripe.anisotropy = 4; stripe.repeat.set(1.53, 1.79);
+      const m = m3Canvas.material; m.color.set(0xffffff); m.map = stripe; m.emissive.set(0xffffff); m.emissiveMap = stripe; m.emissiveIntensity = 0.5; m.needsUpdate = true;
+      const hem = stripe.clone(); hem.repeat.set(1.53, 0.35); hem.needsUpdate = true;
+      const matHem = m.clone(); matHem.map = matHem.emissiveMap = hem; matHem.emissiveIntensity = 0.32;
+      const matPole = new THREE.MeshStandardMaterial({ color: 0x8b9096, roughness: 0.45, metalness: 0.6 });
+      for (const sx of [-1, 1]) {
+        const skirt = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 0.9), matHem); skirt.rotation.y = Math.PI / 2; skirt.position.set(sx * 2.3, 2.25, 0); mem3.add(skirt);
+        for (const sz of [-1, 1]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 2.7, 10), matPole); p.position.set(sx * 2.24, 1.35, sz * 2.24); mem3.add(p); }
+      }
+      const tube = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.055, 0.055), new THREE.MeshBasicMaterial({ color: 0xeef3f6, fog: false })); tube.position.set(0, 2.6, 1.5); mem3.add(tube);
+    }
     const matRed = new THREE.MeshStandardMaterial({ color: 0xb01a12, roughness: 0.5 });
     /* four chair anchors in one row; index 2 is the wrong-way one. The
        geometry faces -z at rotation 0, chapter 3's own convention. */

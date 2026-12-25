@@ -964,7 +964,30 @@
     for (const rx of ROW_X) for (const rz of bedZs(rx)) mkBed(rx, rz, rx < 0 ? -1 : 1);
     const hisBed = beds.find(b => b.his);
     function restOnDeck(b, obj, dy) { b.restOn.push({ obj, dy }); obj.position.y = b.deckTop + dy; }
-    function settleBed(b) { for (const r of b.restOn) r.obj.position.y = b.deckTop + r.dy; }
+    function settleBed(b) { for (const r of b.restOn) r.obj.position.y = (r.lie && b.lieTop || b.deckTop) + r.dy; }
+    /* (v35.0) WHERE A BACK LIES. Chad, three times: "the bunkmates are still floating on top of the bed". He was right and the measure was wrong: the box of the bunk's lower
+       deck tops out at its own PILLOW, 17 cm above the mattress, so every man, and the shade painted under him, was laid at the pillow's height. The mattress is read by a ray
+       down its middle now; a man sinks 3 cm into it, as v9.3 meant, lies LIE_DOWN further down the bed, so that the pillow is under his head and not in his shoulder, and his back
+       bends up to it, a little at each joint. */
+    const LIE_SINK = 0.03, LIE_DOWN = 0.09;
+    let lieDeck = 0;
+    function lieOn(b, obj, dy) { b.restOn.push({ obj, dy, lie: true }); obj.position.y = (b.lieTop || b.deckTop) + dy; }
+    function lieMeasure(b, m) {
+      if (!lieDeck) { const at = b.group.getWorldPosition(new THREE.Vector3()); at.y = 1.1; const hit = new THREE.Raycaster(at, new THREE.Vector3(0, -1, 0)).intersectObject(m, true)[0]; lieDeck = hit && hit.point.y > 0.2 && hit.point.y <= b.deckTop ? hit.point.y : b.deckTop - 0.168; }
+      b.lieTop = lieDeck;
+    }
+    const PROP = [[/Spine$/, 3.5], [/Spine1$/, 4], [/Spine2$/, 5], [/Neck$/, 7], [/Head$/, -5], [/UpLeg$/, 0]].map(([re, d]) => [re, d * Math.PI / 180]);
+    const _pa = new THREE.Vector3(), _pz = new THREE.Vector3(), _px = new THREE.Vector3(), _pq = new THREE.Quaternion(), _pr = new THREE.Quaternion();
+    /* after his take has moved him; and the joints put back as the take left them before it moves him again (an unchanged joint is not written, and the bend would add up) */
+    function propOff(rig) { if (rig.prop) for (const p of rig.prop) p.b.quaternion.copy(p.q); }
+    function propUp(rig) {
+      if (!rig.prop) { rig.prop = []; rig.group.traverse(o => { if (o.isBone) for (const [re, a] of PROP) if (re.test(o.name)) rig.prop.push({ b: o, a, q: new THREE.Quaternion() }); }); }
+      _pz.set(0, 0, 1).applyQuaternion(rig.group.getWorldQuaternion(_pq)); _px.set(1, 0, 0).applyQuaternion(_pq);   // across him, and along him; his head is toward the group's own +x
+      for (const p of rig.prop) {
+        p.q.copy(p.b.quaternion); const a = p.a || -(rig.turned || 0); if (!a) continue;     // `turned`: how far a scene has rolled him over; his legs stay down on the mattress
+        p.b.parent.getWorldQuaternion(_pq).invert(); p.b.quaternion.premultiply(_pr.setFromAxisAngle(_pa.copy(p.a ? _pz : _px).applyQuaternion(_pq), a));
+      }
+    }
     // the blanket over HIM, from the pillow, for the shots from his pillow
     const blanket = pbox(0.95, 0.06, BED.wid - 0.06, -hisBed.head * 0.32, 0, 0, pBlanket, hisBed.group);
     blanket.visible = false; restOnDeck(hisBed, blanket, 0.07);
@@ -981,7 +1004,7 @@
     const HIM_TILT = 0.06, HIM_CROWN = 0.10, HIM_SINK = 0.04;   // head a touch up the pillow; crown 10 cm off the bed's end
     const himRoot = new THREE.Group(); himRoot.visible = false; pocket.add(himRoot);
     const himBody = new THREE.Group(); himBody.position.set(HIS.x, 0, HIS.z); himRoot.add(himBody);
-    restOnDeck(hisBed, himBody, 0);
+    lieOn(hisBed, himBody, 0);      // (v35.0) he as well: he hung at the pillow's height, his own shade under him on the mattress
     const him = { model: null, mixer: null, body: himBody };
     function showHim(on) { himRoot.visible = !!on; blanket.visible = !on && pocket.visible; }   // the flat blanket would lie through him
     function dressHim(gltf, s) {
@@ -1013,6 +1036,16 @@
         const qw = hips.getWorldQuaternion(new Q());
         const pq = hips.parent.getWorldQuaternion(new Q()).invert();
         hips.quaternion.copy(pq.multiply(qLie.multiply(qw)));
+        /* (v35.0) and his back bends up to the pillow, as the others' do: from the spine to the head, each joint once, for he is laid down once and never moves */
+        const at = new THREE.Vector3(), iq = new Q(), dq = new Q();
+        m.traverse(o => { if (o.isBone) for (const [re, a] of PROP) if (a && re.test(o.name)) { o.parent.getWorldQuaternion(iq).invert(); o.quaternion.premultiply(dq.setFromAxisAngle(at.copy(axis).applyQuaternion(iq), a)); } });
+        /* and his arms, which hang behind him as he stands, are lifted at the shoulder until they lie beside him: laid down as he stood he rested on his two hands, all the rest of him in the air */
+        const lowOf = (want, p) => { let y = 9; const pv = new THREE.Vector3(); himBody.updateMatrixWorld(true); m.traverse(o => { if (!o.isSkinnedMesh) return; const si = o.geometry.attributes.skinIndex, sw = o.geometry.attributes.skinWeight;
+          for (let k = 0; k < si.count; k += 5) { let b = 0, w = -1; for (let j = 0; j < 4; j++) if (sw.getComponent(k, j) > w) { w = sw.getComponent(k, j); b = si.getComponent(k, j); } if (!want(o.skeleton.bones[b].name)) continue; o.getVertexPosition(k, pv).applyMatrix4(o.matrixWorld); if (pv.y < y) { y = pv.y; if (p) p.copy(pv); } } }); return y; };
+        const back = lowOf(n => !/Arm|Hand/.test(n)), sp = new THREE.Vector3();
+        for (const sd of ['Left', 'Right']) { let sh = null; m.traverse(o => { if (!sh && o.isBone && o.name.endsWith(sd + 'Arm')) sh = o; }); for (let i = 0; sh && i < 3; i++) {
+          const low = lowOf(n => n.includes(sd) && /Arm|Hand/.test(n), at); if (low > back - 0.004) break; sh.getWorldPosition(sp); at.sub(sp).setY(0); const reach = Math.max(0.1, at.length()); at.normalize().cross(sp.set(0, 1, 0));
+          sh.parent.getWorldQuaternion(iq).invert(); sh.quaternion.premultiply(dq.setFromAxisAngle(at.applyQuaternion(iq), Math.asin(Math.min(0.6, (back - low) / reach)))); } }
       }
       /* measured on the POSED skin (never a box — v5.21), in the bed's frame.
          `updateMatrixWorld`, NOT `updateWorldMatrix`: only the former reaches
@@ -1047,6 +1080,7 @@
         const bb = new THREE.Box3();
         m.traverse(o => { if (!o.isMesh) return; const ob = new THREE.Box3().setFromObject(o); if (ob.max.y < 1.0 && ob.max.y > 0.3) bb.union(ob); });   // the pocket sits at y 0, so world y IS local y
         if (!bb.isEmpty()) b.deckTop = bb.max.y;
+        lieMeasure(b, m);
         settleBed(b);
       });
       redoShadows();
@@ -1195,7 +1229,7 @@
       const w = Math.max(0.5, bb.max.x - bb.min.x) * 1.06, d = Math.max(0.4, bb.max.z - bb.min.z) * 1.30;
       const sh = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: shadeTex, transparent: true, opacity: 0.62, depthWrite: false, fog: false }));
       sh.rotation.x = -Math.PI / 2; sh.position.set((bb.min.x + bb.max.x) / 2, 0, (bb.min.z + bb.max.z) / 2); sh.renderOrder = 2;
-      parent.add(sh); restOnDeck(bed, sh, 0.004); return sh;
+      parent.add(sh); lieOn(bed, sh, 0.004); return sh;
     }
     const nfTraverse = (root) => root.traverse(o => { if (o.isMesh) { o.castShadow = !LOW; o.receiveShadow = false; for (const mm of (Array.isArray(o.material) ? o.material : [o.material])) mm.fog = false; } });
     assetBytes('sleeper').then(BUF => new GLTFLoader().parse(BUF, '', (gltf) => {
@@ -1210,7 +1244,7 @@
         const m = src.clone(); m.scale.setScalar(sc);
         m.rotation.y = long === 'z' ? -b.head * Math.PI / 2 : (b.head > 0 ? Math.PI : 0);
         m.position.set(b.x, 0, b.z); sleeperRoot.add(m);
-        restOnDeck(b, m, -bx.min.y * sc - SLEEP_SINK);
+        lieOn(b, m, -bx.min.y * sc - LIE_SINK);
         sleepShade(sleeperRoot, m, b);
         sleepers.push({ bed: b, obj: m });
       });
@@ -1220,7 +1254,7 @@
     for (const i of RIGGED) {
       const b = sleepBeds[i]; if (!b) continue;
       const g = new THREE.Group(); g.position.set(b.x, 0, b.z); g.rotation.y = (b.head < 0 ? Math.PI : 0); sleeperRoot.add(g);
-      restOnDeck(b, g, -SLEEP_SINK);
+      lieOn(b, g, -LIE_SINK);
       sleepRigs.push({ bed: b, group: g, mixer: null, acts: null, ready: false, take: SLEEP_TAKE[i] || REST_TAKE, rate: SLEEP_RATE[i] || 0.85, idx: i });
     }
     assetBytes('sleepanim').then(BUF => new GLTFLoader().parse(BUF, '', (gltf) => {
@@ -1256,7 +1290,7 @@
           take.reset(); take.setEffectiveTimeScale(rig.rate); take.play(); rig.mixer.update(0.2 + n * 0.7);
         }
         const boxC = skinBox(m, g), cC = boxC.getCenter(new THREE.Vector3());
-        m.position.x -= cC.x; m.position.z -= cC.z; m.position.y -= boxC.min.y;
+        m.position.x -= cC.x + LIE_DOWN; m.position.z -= cC.z; m.position.y -= boxC.min.y;
         sleepShade(sleeperRoot, m, b);
         rig.ready = true; sleepers.push({ bed: b, obj: m, rig });
       });
@@ -1477,7 +1511,7 @@
       if (ghostFlag.mixer && ghostFlag.group.visible) ghostFlag.mixer.update(dt);
       if (pocket.visible) {
         for (const f of fanBlades) f.rotation.y += dt * 6.5;
-        for (const r of sleepRigs) if (r.mixer) r.mixer.update(dt);
+        for (const r of sleepRigs) if (r.mixer) { propOff(r); r.mixer.update(dt); if (r.ready) propUp(r); }
         if (showerOn) {
           const pa = water.geometry.attributes.position;
           for (let i = 0; i < WATER_N; i++) { let y = pa.array[i * 3 + 1] - dt * 3.2; if (y < 0) y += 2.1; pa.array[i * 3 + 1] = y; }

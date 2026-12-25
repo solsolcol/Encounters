@@ -8268,10 +8268,11 @@
         x.fillStyle = '#ffffff'; x.font = 'bold 15px sans-serif'; pgText(x, 'REAL YIN BABY GHOST POSSESSION — SCARY!!', 22, 86, W - 44, 19);
         x.fillStyle = '#c8ccd2'; x.font = '12px sans-serif'; x.fillText('shared ' + (n | 0).toLocaleString('en-US') + ' times', 22, 150);
       } else if (state === 'member') {
-        x.fillStyle = 'rgba(242,244,247,0.97)'; x.fillRect(0, 176, W, H - 176);
+        x.fillStyle = 'rgba(242,244,247,0.97)'; x.fillRect(0, 187, W, H - 187);      // (v35.0: from under the red count; at 176 it cut the feet off "207 replies")
         x.fillStyle = '#fff8e6'; roundRect(12, 196, W - 24, 196, 12); x.fill(); x.strokeStyle = '#c9a24a'; x.lineWidth = 2; x.stroke();
         x.fillStyle = '#c9a24a'; x.beginPath(); x.arc(32, 220, 9, 0, Math.PI * 2); x.fill();
-        x.fillStyle = '#8a6a1a'; x.font = 'bold 11px sans-serif'; x.fillText('an old member  ·  pinned "What is a Yin amulet?"', 48, 224);
+        x.fillStyle = '#8a6a1a'; x.font = 'bold 11px sans-serif';
+        { const who = 'an old member  ·  pinned "What is a Yin amulet?"'; for (let f = 11; f > 8 && x.measureText(who).width > W - 72; f -= 0.25) x.font = 'bold ' + f + 'px sans-serif'; x.fillText(who, 48, 224); }      // (v35.0: made to fit its card; at 11 px its last word ran off the screen)
         x.fillStyle = '#20242c'; x.font = '15px sans-serif';
         pgText(x, 'They\'re not a horror story, brother. They\'re children a monk gave a home to. Please take this down. Somebody will try it.', 24, 256, W - 48, 19);
       } else if (state === 'dm' || state === 'delete' || state === 'deleted') {

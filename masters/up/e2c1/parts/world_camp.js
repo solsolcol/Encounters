@@ -70,6 +70,29 @@
         const head = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.03, 0.06, 10), matMetal);
         head.position.set(hx, 2.15, BLOCK.z1 - 0.14); head.rotation.x = 0.9; world.add(head);
       }
+      /* (v35.0) THE PIPE COMES OUT OF A TAP. It ended in the middle of the wall with nothing on it, under a man who has just said "a timer tap": the push button every
+         barracks shower has, its rose on the tile, the arm that carries the head, two clips, and a drain where the water goes. */
+      {
+        const matTap = new THREE.MeshStandardMaterial({ color: 0x9aa3aa, roughness: 0.34, metalness: 0.5 }), wall = BLOCK.z1, pz = wall - 0.06;
+        const [gc, gx] = cnv(128); gx.fillStyle = '#6d757b'; gx.fillRect(0, 0, 128, 128); gx.fillStyle = '#0b0d0f';
+        for (let r = 0; r < 7; r++) for (let k = 0; k < 2; k++) gx.fillRect(16 + k * 50, 15 + r * 15, 44, 7);
+        gx.strokeStyle = '#3a4046'; gx.lineWidth = 5; gx.strokeRect(3, 3, 122, 122);
+        const grate = new THREE.CanvasTexture(gc); grate.colorSpace = THREE.SRGBColorSpace; const matGrate = new THREE.MeshStandardMaterial({ map: grate, roughness: 0.42, metalness: 0.35 });
+        const taps = new THREE.Group(); world.add(taps); const bit = (geo, x, y, z, m = matTap) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); taps.add(o); return o; };
+        for (let i = 0; i < 4; i++) {
+          const hx = BLOCK.x0 + 0.65 + 1.35 * i, along = (r0, r1, l, y, z, n = 18) => { const o = bit(new THREE.CylinderGeometry(r0, r1, l, n), hx, y, z); o.rotation.x = Math.PI / 2; return o; };
+          bit(new THREE.SphereGeometry(0.019, 12, 9), hx, 2.15, pz, matMetal);                                    // the bend, and the arm out to the head
+          { const arm = bit(new THREE.CylinderGeometry(0.012, 0.012, 0.08, 8), hx, 2.152, pz - 0.04, matMetal); arm.rotation.x = Math.PI / 2; }
+          for (const y of [1.52, 1.94]) { bit(new THREE.BoxGeometry(0.052, 0.018, 0.012), hx, y, wall - 0.006, matMetal); bit(new THREE.BoxGeometry(0.034, 0.018, 0.056), hx, y, wall - 0.036, matMetal); }
+          bit(new THREE.CylinderGeometry(0.021, 0.021, 0.022, 6), hx, 1.255, pz);                                 // the nut the pipe goes into
+          bit(new THREE.CylinderGeometry(0.025, 0.025, 0.078, 18), hx, 1.206, pz); bit(new THREE.SphereGeometry(0.025, 18, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), hx, 1.167, pz).scale.y = 0.45;
+          along(0.044, 0.047, 0.012, 1.206, wall - 0.006, 26); along(0.015, 0.015, 0.05, 1.206, wall - 0.035);     // the rose on the tile, and the stub behind it
+          along(0.018, 0.02, 0.026, 1.206, pz - 0.034); along(0.027, 0.03, 0.014, 1.206, pz - 0.053, 26);          // the button's neck, and the button
+          { const cap = bit(new THREE.SphereGeometry(0.027, 26, 8, 0, Math.PI * 2, 0, Math.PI / 2), hx, 1.206, pz - 0.06); cap.rotation.x = -Math.PI / 2; cap.scale.y = 0.24; }
+          const dr = bit(new THREE.PlaneGeometry(0.15, 0.15), hx, 0.010, wall - 0.42, matGrate); dr.rotation.x = -Math.PI / 2; dr.receiveShadow = true;
+        }
+        fuse(THREE, taps);
+      }
       // a drain in the corridor, a timer tap on the partition
       const drain = new THREE.Mesh(new THREE.CircleGeometry(0.11, 12), matDrain);
       drain.rotation.x = -Math.PI / 2; drain.position.set(-3.2, 0.004, 5.2); world.add(drain);
@@ -81,17 +104,29 @@
     const WATER_N = LOW ? 60 : 140;
     const WATER_AT = { x: BLOCK.x0 + 0.65 + 1.35 * 3, z: BLOCK.z1 - 0.18 };
     const waterGeo = new THREE.BufferGeometry();
-    const waterPos = new Float32Array(WATER_N * 3);
+    const waterPos = new Float32Array(WATER_N * 3), waterOff = [];
+    /* (v35.0) THE WATER FALLS IN LINES. Each drop was a soft ball as wide as a hand; each is a thin line now, longer than it is wide by thirty, and they spread from the
+       head's own width to the width they had at the floor, where they break: small drops jump off the tile. */
+    const waterPut = (i, y) => { const w = 0.34 + 0.66 * Math.min(1, Math.max(0, 1 - y / 2.1)); waterPos[i * 3] = WATER_AT.x + waterOff[i][0] * w; waterPos[i * 3 + 1] = y; waterPos[i * 3 + 2] = WATER_AT.z + waterOff[i][1] * w; };
     for (let i = 0; i < WATER_N; i++) {
-      waterPos[i * 3] = WATER_AT.x + (Math.random() - 0.5) * 0.22;
-      waterPos[i * 3 + 1] = Math.random() * 2.1;
-      waterPos[i * 3 + 2] = WATER_AT.z + (Math.random() - 0.5) * 0.18;
+      waterOff.push([(Math.random() - 0.5) * 0.24, (Math.random() - 0.5) * 0.20]);
+      waterPut(i, Math.random() * 2.1);
     }
     waterGeo.setAttribute('position', new THREE.BufferAttribute(waterPos, 3));
+    const lineTex = makeWaterLine(THREE, cnv);
     const water = new THREE.Points(waterGeo, new THREE.PointsMaterial({
-      map: dotTex, color: 0xdde8ff, size: 0.085, transparent: true, opacity: 0.8, depthWrite: false }));
+      map: lineTex, color: 0xdde8ff, size: 0.20, transparent: true, opacity: 0.8, depthWrite: false }));
     water.visible = false;
     world.add(water);
+    const SPLASH_N = LOW ? 26 : 46, splashGeo = new THREE.BufferGeometry(), splashPos = new Float32Array(SPLASH_N * 3), splashOf = [];
+    for (let i = 0; i < SPLASH_N; i++) splashOf.push([Math.random() * Math.PI * 2, 0.35 + Math.random() * 0.65, Math.random(), (Math.random() - 0.5) * 0.18, (Math.random() - 0.5) * 0.14]);
+    splashGeo.setAttribute('position', new THREE.BufferAttribute(splashPos, 3));
+    let splashT = 0, showerTail = 0;
+    const splashPut = () => { splashOf.forEach(([a, k, ph, ox, oz], i) => { const u = (splashT * (2.2 + 1.3 * (1 - k)) + ph) % 1; splashPos[i * 3] = WATER_AT.x + ox + Math.sin(a) * 0.16 * k * u; splashPos[i * 3 + 1] = 0.015 + 0.17 * k * k * 4 * u * (1 - u); splashPos[i * 3 + 2] = WATER_AT.z + oz - Math.abs(Math.cos(a)) * 0.15 * k * u; }); };
+    splashPut();
+    const splash = new THREE.Points(splashGeo, new THREE.PointsMaterial({ map: dotTex, color: 0xdde8ff, size: 0.022, transparent: true, opacity: 0.85, depthWrite: false }));
+    splash.visible = false; splash.frustumCulled = false;
+    world.add(splash);
     /* and a falling SHEET behind the drops — white drops vanish against
        white tile (the scene frames showed a dry cubicle with the loop
        running), a scrolling streak plane does not */
@@ -111,7 +146,8 @@
     showerLight.position.set(WATER_AT.x, 1.6, WATER_AT.z - 0.4);
     scene.add(showerLight); owned.push(showerLight);
     let showerOn = false;
-    function setShower(on) { showerOn = !!on; water.visible = streak.visible = puddle.visible = showerOn; showerLight.intensity = showerOn ? 2.4 : 0; }
+    /* (v35.0) shut, it falls out: what has left the head still reaches the floor, half a second of it */
+    function setShower(on) { showerTail = !on && showerOn ? 0.55 : 0; showerOn = !!on; streak.material.opacity = 0.7; water.visible = streak.visible = puddle.visible = splash.visible = showerOn || showerTail > 0; showerLight.intensity = showerOn ? 2.4 : 0; }
 
     /* ----------------------------------------------------- the balcony --- */
     {

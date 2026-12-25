@@ -29,6 +29,9 @@
     const floorTex = makeTerrazzo4(cnv);
     const matFloor = new THREE.MeshStandardMaterial({
       map: floorTex, roughness: 0.6, metalness: 0.02 });
+    /* (v35.0) ITS CHIPS ARE THE SIZE OF CHIPS. One picture of the stone was stretched over each whole floor, so in here a chip was as wide as a plate, and another size again in
+       every other room. Every floor of it is laid at one scale now, 1.6 m to the picture: chips of 1 to 3 cm. The colours and the draw are as they were. */
+    const laid = (w, d) => { const g = new THREE.PlaneGeometry(w, d), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w / 1.6, uv.getY(i) * d / 1.6); return g; };
 
     const matWood = new THREE.MeshStandardMaterial({ color: 0x5d4023, roughness: 0.7, metalness: 0.03 });
     const matWoodDark = new THREE.MeshStandardMaterial({ color: 0x33241a, roughness: 0.8 });
@@ -48,7 +51,7 @@
 
     /* ---------------------------------------------------------- the shell */
     const floor = new THREE.Mesh(
-      new THREE.PlaneGeometry(R.x * 2, R.z + R.zNear), matFloor);
+      laid(R.x * 2, R.z + R.zNear), matFloor);
     floor.rotation.x = -Math.PI / 2;
     floor.position.z = (R.zNear - R.z) / 2;
     floor.receiveShadow = true;
@@ -92,7 +95,7 @@
     const kit = new THREE.Group();
     kit.position.set(-R.x - 1.0, 0, KDOOR.z);
     world.add(kit);
-    const kitFloor = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 2.2), matFloor);
+    const kitFloor = new THREE.Mesh(laid(2.0, 2.2), matFloor);
     kitFloor.rotation.x = -Math.PI / 2;
     kit.add(kitFloor);
     const kitBack = new THREE.Mesh(new THREE.PlaneGeometry(2.2, R.h), matWall);
@@ -149,7 +152,7 @@
     /* the floor runs 25 cm back INTO the doorway so the wall-thickness strip
        between the flat's floor and the hall's is covered — without the overlap
        the skydome shines up through that seam as a pink line at the threshold */
-    const hallFloor = new THREE.Mesh(new THREE.PlaneGeometry(CORR.x1 - CORR.x0 + 1.4, 3.25), matFloor);
+    const hallFloor = new THREE.Mesh(laid(CORR.x1 - CORR.x0 + 1.4, 3.25), matFloor);
     hallFloor.rotation.x = -Math.PI / 2;
     hallFloor.position.set((CORR.x0 + CORR.x1) / 2, 0.001, hz0 + 1.375);
     hall.add(hallFloor);
@@ -186,6 +189,28 @@
     calBar.rotation.y = -Math.PI / 2;
     calBar.position.set(CORR.x1 + 0.282, 1.68, hz0 + 1.2);
     hall.add(calBar);
+    /* (v35.0) A DOOR HAS A FRAME AND A KNOB, AND A CALENDAR HAS ITS MONTH. Lit, the two doors and the calendar were flush pale boards and nothing said what they were:
+       in the morning's light, four sheets of blank paper. The frame and the knob are chapter 2's own (these are its doors, seen from the other side), his own stands
+       ajar on a dark room, and the free calendar from the provision shop has its days on it. All of it added; the doors themselves are as they were. */
+    {
+      const matJamb = new THREE.MeshStandardMaterial({ color: 0xa79f8f, roughness: 0.8 }), face = CORR.x0 - 0.35 + R.wall / 2;
+      const bit = (w, h, d, x, y, z, m) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); hall.add(o); return o; };
+      for (const z of [hz0 + 0.85, hz0 + 2.3]) {
+        for (const s of [-1, 1]) bit(0.05, 2.03, 0.05, face + 0.02, 1.015, z + s * 0.432, matJamb);
+        bit(0.05, 0.052, 0.914, face + 0.02, 2.01, z, matJamb);
+      }
+      bit(0.004, 1.97, 0.81, face + 0.002, 0.985, hz0 + 0.85, new THREE.MeshStandardMaterial({ color: 0x0b0a0c, roughness: 1 }));      // the dark of his room, behind the leaf
+      const knob = (door, z) => { const k = new THREE.Mesh(new THREE.SphereGeometry(0.032, 12, 9), matMetal), r = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.012, 14), matMetal); r.rotation.z = Math.PI / 2; k.position.set(0.062, 0.04, z); r.position.set(0.03, 0.04, z); door.add(k, r); };
+      knob(bedDoor, 0.33); knob(maDoor, -0.33);
+      const cv = document.createElement('canvas'); cv.width = 300; cv.height = 420;
+      const x = cv.getContext('2d'); x.fillStyle = '#d9d2bf'; x.fillRect(0, 0, 300, 420); x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.fillStyle = '#8c1f18'; x.font = 'bold 40px Arial, Helvetica, sans-serif'; x.fillText('AUGUST', 150, 112);
+      'SMTWTFS'.split('').forEach((d, i) => { x.fillStyle = i ? '#4a443c' : '#8c1f18'; x.font = 'bold 19px Arial, Helvetica, sans-serif'; x.fillText(d, 36 + i * 38, 156); });
+      for (let n = 1; n <= 31; n++) { const i = (n + 3) % 7, w = Math.floor((n + 3) / 7); x.fillStyle = i ? '#38332c' : '#a02a20'; x.font = '23px Arial, Helvetica, sans-serif'; x.fillText(String(n), 36 + i * 38, 194 + w * 40); }
+      x.strokeStyle = 'rgba(60,50,40,0.35)'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(18, 172); x.lineTo(282, 172); x.stroke();
+      const month = new THREE.CanvasTexture(cv); month.colorSpace = THREE.SRGBColorSpace; month.anisotropy = 4;
+      calendar.material.map = month; calendar.material.color.set(0xffffff); calendar.material.needsUpdate = true;
+    }
 
     /* ------------------------------------------------------ the front door */
     /* Hinged at its low-x jamb and it opens INWARD, into the flat. The sign
@@ -230,12 +255,14 @@
        Only the opening film stands out here. */
     const outCorr = new THREE.Group();
     world.add(outCorr);
-    const ocFloor = new THREE.Mesh(new THREE.PlaneGeometry(6.0, 2.15), matFloor);
+    const ocFloor = new THREE.Mesh(laid(6.0, 2.15), matFloor);
     ocFloor.rotation.x = -Math.PI / 2;
     ocFloor.position.set(DOORM.x + 1.0, 0.0005, R.zNear + 0.925);
     outCorr.add(ocFloor);
-    const parapet = new THREE.Mesh(new THREE.BoxGeometry(6.0, 1.05, 0.14), matWall);
-    parapet.position.set(DOORM.x + 1.0, 0.525, R.zNear + 1.95);
+    /* (v35.0) the parapet ends at the flat's own wall: it went on through it and stood half a metre into the corridor inside, a brown box between the two doors */
+    const parX0 = DOORM.x - 2.0, parX1 = CORR.x0 - 0.35 - R.wall / 2;
+    const parapet = new THREE.Mesh(new THREE.BoxGeometry(parX1 - parX0, 1.05, 0.14), matWall);
+    parapet.position.set((parX0 + parX1) / 2, 0.525, R.zNear + 1.95);
     outCorr.add(parapet); walls.push(parapet);
     const ocCeil = new THREE.Mesh(new THREE.PlaneGeometry(6.0, 1.9), matCeil);
     ocCeil.rotation.x = Math.PI / 2;
@@ -246,7 +273,7 @@
     const facadeExt = new THREE.Mesh(new THREE.PlaneGeometry(4.4, R.h), matWall);
     facadeExt.position.set(-R.x - 2.2, R.h / 2, R.zNear + 0.001);
     outCorr.add(facadeExt);
-    const ocFloorW = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 2.15), matFloor);
+    const ocFloorW = new THREE.Mesh(laid(4.4, 2.15), matFloor);
     ocFloorW.rotation.x = -Math.PI / 2;
     ocFloorW.position.set(-R.x - 2.2, 0.0005, R.zNear + 0.925);
     outCorr.add(ocFloorW);

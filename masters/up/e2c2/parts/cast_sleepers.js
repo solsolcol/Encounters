@@ -30,7 +30,7 @@
       const w = Math.max(0.5, bb.max.x - bb.min.x) * 1.06, d = Math.max(0.4, bb.max.z - bb.min.z) * 1.30;
       const sh = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: shadeTex, transparent: true, opacity: 0.62, depthWrite: false, fog: false }));
       sh.rotation.x = -Math.PI / 2; sh.position.set((bb.min.x + bb.max.x) / 2, 0, (bb.min.z + bb.max.z) / 2); sh.renderOrder = 2;
-      parent.add(sh); restOnDeck(bed, sh, 0.004); return sh;
+      parent.add(sh); lieOn(bed, sh, 0.004); return sh;
     }
     const nfTraverse = (root) => root.traverse(o => { if (o.isMesh) { o.castShadow = !LOW; o.receiveShadow = false; for (const mm of (Array.isArray(o.material) ? o.material : [o.material])) mm.fog = false; } });
     assetBytes('sleeper').then(BUF => new GLTFLoader().parse(BUF, '', (gltf) => {
@@ -45,7 +45,7 @@
         const m = src.clone(); m.scale.setScalar(sc);
         m.rotation.y = long === 'z' ? -b.head * Math.PI / 2 : (b.head > 0 ? Math.PI : 0);
         m.position.set(b.x, 0, b.z); sleeperRoot.add(m);
-        restOnDeck(b, m, -bx.min.y * sc - SLEEP_SINK);
+        lieOn(b, m, -bx.min.y * sc - LIE_SINK);
         sleepShade(sleeperRoot, m, b);
         sleepers.push({ bed: b, obj: m });
       });
@@ -55,7 +55,7 @@
     for (const i of RIGGED) {
       const b = sleepBeds[i]; if (!b) continue;
       const g = new THREE.Group(); g.position.set(b.x, 0, b.z); g.rotation.y = (b.head < 0 ? Math.PI : 0); sleeperRoot.add(g);
-      restOnDeck(b, g, -SLEEP_SINK);
+      lieOn(b, g, -LIE_SINK);
       sleepRigs.push({ bed: b, group: g, mixer: null, acts: null, ready: false, take: SLEEP_TAKE[i] || REST_TAKE, rate: SLEEP_RATE[i] || 0.85, idx: i });
     }
     assetBytes('sleepanim').then(BUF => new GLTFLoader().parse(BUF, '', (gltf) => {
@@ -91,7 +91,7 @@
           take.reset(); take.setEffectiveTimeScale(rig.rate); take.play(); rig.mixer.update(0.2 + n * 0.7);
         }
         const boxC = skinBox(m, g), cC = boxC.getCenter(new THREE.Vector3());
-        m.position.x -= cC.x; m.position.z -= cC.z; m.position.y -= boxC.min.y;
+        m.position.x -= cC.x + LIE_DOWN; m.position.z -= cC.z; m.position.y -= boxC.min.y;
         sleepShade(sleeperRoot, m, b);
         rig.ready = true; sleepers.push({ bed: b, obj: m, rig });
       });

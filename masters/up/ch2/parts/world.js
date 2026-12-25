@@ -43,6 +43,9 @@
     const floorTex = makeTerrazzo(cnv);
     const matFloor = new THREE.MeshStandardMaterial({
       map: floorTex, roughness: 0.62, metalness: 0.02 });
+    /* (v35.0) ITS CHIPS ARE THE SIZE OF CHIPS. One picture of the stone was stretched over each whole floor, so in here a chip was as wide as a plate, and another size again in
+       every other room. Every floor of it is laid at one scale now, 1.6 m to the picture: chips of 1 to 3 cm. The colours and the draw are as they were. */
+    const laid = (w, d) => { const g = new THREE.PlaneGeometry(w, d), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w / 1.6, uv.getY(i) * d / 1.6); return g; };
 
     const matWood = new THREE.MeshStandardMaterial({ color: 0x53381f, roughness: 0.72, metalness: 0.03 });
     const matWoodDark = new THREE.MeshStandardMaterial({ color: 0x2e1f13, roughness: 0.8, metalness: 0.03 });
@@ -60,7 +63,7 @@
     scene.add(world);
 
     /* ---------------------------------------------------------- the shell */
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(R.x * 2, R.z * 2), matFloor);
+    const floor = new THREE.Mesh(laid(R.x * 2, R.z * 2), matFloor);
     floor.rotation.x = -Math.PI / 2;
     floor.receiveShadow = true;
     world.add(floor);

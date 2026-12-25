@@ -3,10 +3,10 @@
 
   // Terrazzo: the speckled floor every flat of this age has.
   function makeTerrazzo(cnv) {
-    const s = 256, [c, ctx] = cnv(s);
+    const s = 512, [c, ctx] = cnv(s);
     ctx.fillStyle = '#6f7178'; ctx.fillRect(0, 0, s, s);
     const chips = ['#9aa0a6', '#c9c4bb', '#4e5157', '#b8ada0', '#7d8a94'];
-    for (let i = 0; i < 900; i++) {
+    for (let i = 0; i < 3600; i++) {
       ctx.fillStyle = chips[(Math.random() * chips.length) | 0];
       ctx.globalAlpha = 0.5 + Math.random() * 0.5;
       const r = 1 + Math.random() * 3.4;

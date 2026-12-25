@@ -120,18 +120,35 @@
      the whisper; a beat; his blanket shifts; "Huh? ...what? Go sleep lah."
      He rolls over. The shower runs on. Back to the ceiling. */
   function scWhisper(c, s, api) {
-    const { tr, step, sfx, fade, yawTo, pitchTo, faceFrom, smoothK, stage, handsRoot } = api;
+    const { tr, step, sfx, fade, yawTo, pitchTo, faceFrom, smoothK, stage, handsRoot, THREE } = api;
     const P0 = P(s);
     const nb = stage.sleepers.find(o => o.bed.x < 0 && Math.abs(o.bed.z - 1.5) < 0.01) || null;
-    const Y_NEXT = faceFrom(P0.x, P0.z, stage.hisBed.x, 1.5);
+    /* (v35.0) a phone looks at his head and chest: aimed at the middle of his bed it saw his shorts, and his face was off its edge as he answered */
+    const upright = Math.min(1, Math.max(0, (1 - api.camera.aspect) / 0.35));
+    const Y_NEXT = faceFrom(P0.x, P0.z, stage.hisBed.x + (nb ? nb.bed.head * 0.45 * upright : 0), 1.5);
     const ry0 = nb ? nb.obj.rotation.y : 0, rz0 = nb ? nb.obj.rotation.z : 0;
+    /* (v35.0) HE TURNS OVER, ABOUT HIMSELF AND TOWARD THE WHISPER. The turn was written for a statue; since v9.1 the neighbour is a body that breathes, whose own origin is not
+       under his back: turned about it he went the other way, his head off the far side of the pillow and his shoulder out in the air, and stayed there to the end of the shot. In
+       his own frame (the mattress its floor, the pillow at +x) he rolls about his length: his middle stays where it lay and his back on the mattress (half as high as 17 cm and
+       half as wide as 29, measured on the take). */
+    const lie = nb && nb.rig ? nb.obj.parent : null, mid = new THREE.Vector3(0, 0.17, 0), q0 = nb ? nb.obj.quaternion.clone() : null, arm = new THREE.Vector3(), _v = new THREE.Vector3(), _q = new THREE.Quaternion(), AX = new THREE.Vector3(1, 0, 0);
+    if (lie) { lie.updateWorldMatrix(true, false); arm.copy(mid).sub(nb.obj.position).applyQuaternion(q0.clone().invert()); }
+    const side = lie && lie.worldToLocal(new THREE.Vector3(P0.x, 0, P0.z)).z < 0 ? -1 : 1;
+    const turn = (yaw, roll) => {
+      if (!nb) return;
+      if (!lie) { nb.obj.rotation.y = ry0 + yaw; nb.obj.rotation.z = rz0 + roll; return; }
+      nb.rig.turned = roll * 1.4 * side;
+      nb.obj.quaternion.copy(_q.setFromAxisAngle(AX, roll * 1.4 * side).multiply(q0));
+      nb.obj.position.copy(mid).sub(_v.copy(arm).applyQuaternion(_q));
+      nb.obj.position.y += Math.hypot(0.17 * Math.cos(roll * 1.4), 0.29 * Math.sin(roll * 1.4)) - 0.17;
+    };
     step(0, () => { handsRoot.visible = false; });
     tr(0.5, 2.4, k => { stage.nbLight.intensity = 2.8 * k; }, smoothK);     // v7.2: so the man he whispers to can be seen
-    yawTo(0.5, 2.0, s.yawRot, Y_NEXT, smoothK);
-    pitchTo(0.5, 2.0, s.pitchX, -0.06, smoothK);
+    yawTo(0.5, 2.0 + 0.2 * upright, s.yawRot, Y_NEXT, smoothK);      // (a phone goes further round, to his face: until the whisper itself)
+    pitchTo(0.5, 2.0 + 0.2 * upright, s.pitchX, -0.06, smoothK);
     sfx(2.2, 'n1C1');                           // the whisper, 1.65 s → 3.9
     sfx(5.6, 'blanket', 0.7);
-    tr(5.6, 7.2, k => { if (nb) nb.obj.rotation.z = rz0 + 0.22 * Math.sin(k * Math.PI); }, smoothK);
+    tr(5.6, 7.2, k => turn(0, 0.22 * Math.sin(k * Math.PI)), smoothK);
     /* v9.6, Chad: he "should at first be in the more idle animated sleeping
        animation, and only change to the groaning or moving one when he starts
        speaking." The take changes on the same frame the line does — a hard
@@ -141,7 +158,7 @@
     step(7.2, () => { if (nb) stage.sleepTake(nb.rig, stage.NB_WAKE, 0.85); });
     sfx(7.2, 'b1huh');                          // 3.4 s → 10.6
     sfx(8.8, 'blanket', 0.5);
-    tr(8.8, 10.8, k => { if (nb) { nb.obj.rotation.y = ry0 + 0.35 * k; nb.obj.rotation.z = rz0 + 0.30 * k; } }, smoothK);
+    tr(8.8, 10.8, k => turn(0.35 * k, 0.30 * k), smoothK);
     yawTo(12.0, 15.0, Y_NEXT, stage.LIE_YAW, smoothK);
     pitchTo(12.0, 15.0, -0.06, 0.95, smoothK);
     fade(16.2, 18.0, 0, 1);

@@ -7,6 +7,9 @@
      reason skipping and seeking work at all (see LEARNINGS).
 
      Where the camera lives in this room, in one place, so five scenes agree:  */
+  /* (v35.0) How far a page is from a wide one: nothing at all where it is wider than it is tall (every shot there is what it was, to the bit), all of it on a phone held
+     upright, which sees the middle third of a shot: what a shot needs and a phone loses at its sides is brought in by this much. */
+  const narrowOf = api => { const k = Math.min(1, Math.max(0, (1 - api.camera.aspect) / 0.35)); return k * k * (3 - 2 * k); };
   const EYE = 1.62;                              // standing
   /* v5.17: 0.60, not the 0.72 the primitive bed wanted. Chad's bed is a low
      one — measured, its pillow tops out at 0.52 where the box bed's was at

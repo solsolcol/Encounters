@@ -181,7 +181,7 @@
       if (ghostFlag.mixer && ghostFlag.group.visible) ghostFlag.mixer.update(dt);
       if (pocket.visible) {
         for (const f of fanBlades) f.rotation.y += dt * 6.5;
-        for (const r of sleepRigs) if (r.mixer) r.mixer.update(dt);
+        for (const r of sleepRigs) if (r.mixer) { propOff(r); r.mixer.update(dt); if (r.ready) propUp(r); }
         if (showerOn) {
           const pa = water.geometry.attributes.position;
           for (let i = 0; i < WATER_N; i++) { let y = pa.array[i * 3 + 1] - dt * 3.2; if (y < 0) y += 2.1; pa.array[i * 3 + 1] = y; }

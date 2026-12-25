@@ -1,6 +1,9 @@
   /* ====================================================================== */
   /* THE SCENES                                                             */
   /* ====================================================================== */
+  /* (v35.0) How far a page is from a wide one: nothing at all where it is wider than it is tall (every shot there is what it was, to the bit), all of it on a phone held
+     upright, which sees the middle third of a shot: what a shot needs and a phone loses at its sides is brought in by this much. */
+  const narrowOf = api => { const k = Math.min(1, Math.max(0, (1 - api.camera.aspect) / 0.35)); return k * k * (3 - 2 * k); };
   /* Where the camera lives in this flat, in one place, so six scenes agree: */
   const EYE = 1.62;                                  // standing
   const SEATED = 1.18;                               // on the dining chair

@@ -69,11 +69,13 @@
     let fanSpeed = 1;                 // scenes slow it and stop it
     let noteStorm = 1;                // the contract's name for "how much air"
 
-    const _m4 = new THREE.Matrix4();
+    const _m4 = new THREE.Matrix4(), mumShade = { x: 99, z: 99 };      // (where her shadow was last drawn)
     function updateNotes(dt, t) {
       // the mother's idle, while she is on screen — a mixer is cheap, but a
       // mixer for somebody behind a shut door is still work for nothing
       if (mumMixer && mother.visible) mumMixer.update(dt);
+      /* (v35.0) A SHADOW GOES WITH WHOEVER CASTS IT: the maps are drawn on demand (v15.0), and nobody asked as she walked. While she is on the move, comes or goes, they are drawn again; a phone draws none */
+      if (!LOW) { const x = mother.visible ? mother.position.x : 99, z = mother.visible ? mother.position.z : 99; if (Math.abs(x - mumShade.x) + Math.abs(z - mumShade.z) > 0.02) { mumShade.x = x; mumShade.z = z; redoShadows(); } }
       /* v4.8, the talking beat: the file ships one clip — a standing idle,
          no talk, no walk — so when she speaks the HEAD carries it: small
          nods laid on top of the idle after every mixer step. */

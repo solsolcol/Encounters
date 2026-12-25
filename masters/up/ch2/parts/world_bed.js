@@ -264,7 +264,7 @@
     const hz1 = HALL.z1;                        // the inner face of its far wall
     const hallW = HALL.x1 - HALL.x0, hallMidX = (HALL.x0 + HALL.x1) / 2;
 
-    const hallFloor = new THREE.Mesh(new THREE.PlaneGeometry(hallW, HALL.d + 0.1), matFloor);
+    const hallFloor = new THREE.Mesh(laid(hallW, HALL.d + 0.1), matFloor);
     hallFloor.rotation.x = -Math.PI / 2;
     hallFloor.position.set(hallMidX, 0.004, (hz0 + hz1) / 2);
     hallFloor.receiveShadow = true;

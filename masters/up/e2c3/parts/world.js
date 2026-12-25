@@ -52,6 +52,27 @@
         cx.save(); cx.translate(x, y); cx.rotate(a); cx.beginPath(); cx.ellipse(0, 0, r, r * 0.45, 0, 0, 7); cx.fill(); cx.restore();
       }
     }, [14, 14]));
+    /* (v35.0) THE FLOOR HE LOOKS DOWN AT. One sheet of 512 points lay over eight and a half metres of it: a leaf was as long as his forearm, soft as smoke, and cut off along a
+       straight line wherever two sheets met. The same earth and the same leaves (a hand of browns, one green in ten) at their own size, 5 to 14 cm: a sheet over three metres,
+       leaf on leaf with its rib and the shade it throws, and one that runs over the sheet's edge goes on at the other side. (The heaps, the film's far ground and the pressed
+       patch keep the old sheet.) */
+    const floorTex = mt(paint(1024, (cx, S) => {
+      cx.fillStyle = '#14110d'; cx.fillRect(0, 0, S, S);
+      const leaf = (x, y, r, w, a, bend) => { cx.setTransform(Math.cos(a), Math.sin(a), -Math.sin(a), Math.cos(a), x, y); cx.beginPath(); cx.moveTo(-r, 0); cx.quadraticCurveTo(-r * 0.25, -w * (1 + bend), r, 0); cx.quadraticCurveTo(-r * 0.25, w * (1 - bend), -r, 0); };
+      for (let i = 0; i < 2700; i++) {
+        const X = hash(i, 11) * S, Y = hash(i, 12) * S, r = 9 + hash(i, 13) * 15, w = r * (0.44 + hash(i, 14) * 0.34), a = hash(i, 15) * Math.PI * 2, b = (hash(i, 16) - 0.5) * 0.7, g = hash(i, 17), up = 0.55 + 0.45 * i / 2700;
+        const tone = g < 0.1 ? [44 + g * 160, 66 + g * 110, 28] : [40 + g * 44, 29 + g * 30, 15 + g * 13], c = (k) => `rgb(${tone.map(v => Math.round(v * k)).join(',')})`;
+        for (let dx = 0; dx <= 1; dx++) for (let dy = 0; dy <= 1; dy++) {
+          const x = X + (dx ? (X < S / 2 ? S : -S) : 0), y = Y + (dy ? (Y < S / 2 ? S : -S) : 0); if (x < -26 || x > S + 26 || y < -26 || y > S + 26) continue;
+          leaf(x + 2.2, y + 2.8, r, w, a, b); cx.fillStyle = 'rgba(6,5,3,0.5)'; cx.fill();                       // the shade it throws on the ones under it
+          leaf(x, y, r, w, a, b); cx.fillStyle = c(up); cx.fill();
+          cx.beginPath(); cx.moveTo(-r, 0); cx.quadraticCurveTo(-r * 0.25, w * (1 - b), r, 0); cx.quadraticCurveTo(0, b * w * -0.5, -r, 0); cx.fillStyle = 'rgba(0,0,0,0.20)'; cx.fill();      // the half that turns away
+          cx.beginPath(); cx.moveTo(-r * 1.12, 0); cx.quadraticCurveTo(0, -b * w * 0.5, r * 0.86, 0); cx.strokeStyle = c(up * 1.35); cx.lineWidth = 0.9; cx.stroke();                        // its rib and its stalk
+        }
+      }
+      cx.setTransform(1, 0, 0, 1, 0, 0);
+    }, [38, 38]));
+    floorTex.anisotropy = 8;
     // a fern card: fronds on transparent, drawn from the base
     const fernTex = mt(paint(256, (cx, S) => {
       cx.clearRect(0, 0, S, S);
@@ -84,7 +105,7 @@
     };
 
     /* --------------------------------------------------------- the ground */
-    const matLitter = nfm({ map: litterTex, color: 0x9a8a6a, roughness: 1 });
+    const matLitter = nfm({ map: floorTex, color: 0x9a8a6a, roughness: 1 });
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), matLitter);
     ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; world.add(ground);
     const matMud = nfm({ color: 0x0f0c08, roughness: 1 });
@@ -96,13 +117,14 @@
        shellscrape they digged"): a dark rectangle where the earth is gone,
        the spoil heaped on the outer lip, a pack and a rifle on it. Each lies
        tangent to the ring, outboard of its man. */
+    const packs = [];
     for (const s of SCRAPES) {
       const dx = s.x - CENTRE.x, dz = s.z - CENTRE.z, d = Math.hypot(dx, dz) || 1;
       const ox = dx / d, oz = dz / d;                    // outward
       const g = new THREE.Group(); g.position.set(s.x + ox * 0.95, 0, s.z + oz * 0.95); g.rotation.y = Math.atan2(ox, oz); world.add(g);
       const hole = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 0.62), matMud); hole.rotation.x = -Math.PI / 2; hole.position.y = 0.012; g.add(hole);
       const spoil = box(1.9, 0.20, 0.38, 0, 0.10, 0.48, matSpoil, g); spoil.rotation.x = 0.18;
-      box(0.42, 0.34, 0.26, 0.55, 0.37, 0.50, matPack, g);
+      packs.push(box(0.42, 0.34, 0.26, 0.55, 0.37, 0.50, matPack, g));
       const rifle = box(0.9, 0.05, 0.06, -0.35, 0.24, 0.50, matRifle, g); rifle.rotation.y = 0.12;
     }
 

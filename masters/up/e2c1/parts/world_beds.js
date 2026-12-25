@@ -83,6 +83,7 @@
             if (ob.max.y < 1.0 && ob.max.y > 0.3) bb.union(ob);   // the LOWER mattress: the only part topping out between the floor and the top deck
           });
           if (!bb.isEmpty()) b.deckTop = bb.max.y;
+          lieMeasure(b, m);
           settleBed(b);
         }
         /* v9.0 moved the primitive WIRE BASE down to 1.260 here, to sit just

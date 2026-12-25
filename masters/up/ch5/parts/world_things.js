@@ -13,6 +13,11 @@
       l.castShadow = true;
       table.add(l);
     }
+    /* (v35.0) THE TABLE, THE CHAIRS, THE TELEVISION AND THE REST ARE MADE (mkTable and the others, below): the same things in the same places and the same sizes, with a grain, rounded
+       edges and their parts. The plain boxes stay where they stood, not drawn: they are what a hand presses and a walk stops at. */
+    const woodM = woodOf(THREE, 0x5d4023, 0.62), woodD = woodOf(THREE, 0x33241a, 0.62, 5), brassM = new THREE.MeshStandardMaterial({ color: 0x9a7a3c, roughness: 0.35, metalness: 0.4 });
+    for (const o of table.children) o.visible = false;
+    mkTable(THREE, table, woodM, woodD);
     // a teapot and two cups: somebody lives here
     const pot = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 10), matCream);
     pot.scale.y = 0.8;
@@ -23,11 +28,17 @@
       const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.026, 0.05, 10), matCream);
       cup.position.set(cx, TABLE.top + 0.048, 0.16);
       table.add(cup);
+      cup.visible = false;                         // (v35.0: the peg that stood for it stays, not drawn; the cup is mkTeacup's, below)
+      const tea = mkTeacup(THREE, cx < 0 ? 0.62 : 0.7); tea.position.set(cx, TABLE.top + 0.0225, 0.16); tea.rotation.y = cx * 8; table.add(tea);
     }
+    pot.visible = false;                           // (v35.0: and the ball; the pot is mkTeapot's)
+    { const made = mkTeapot(THREE); made.position.set(-0.3, TABLE.top + 0.0225, 0.1); made.rotation.y = 0.6; table.add(made); }
     // the third cup, poured for the tang-ki — v5voice: he hasn't touched his
     const cup3 = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.026, 0.05, 10), matCream);
     cup3.position.set(0.42, TABLE.top + 0.048, -0.22);
     table.add(cup3);
+    cup3.visible = false;                          // (v35.0: his is full: he hasn't touched it)
+    { const tea = mkTeacup(THREE, 0.8); tea.position.set(0.42, TABLE.top + 0.0225, -0.22); tea.rotation.y = 2.2; table.add(tea); }
 
     function diningChair(x, z, ry) {
       const g = new THREE.Group();
@@ -44,6 +55,8 @@
         l.position.set(lx, 0.23, lz);
         g.add(l);
       }
+      for (const o of g.children) o.visible = false;
+      mkChair(THREE, g, woodM, woodD);
       world.add(g);
       return g;
     }
@@ -140,6 +153,9 @@
     const tvScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.54, 0.40), matScreen);
     tvScreen.position.set(0, 0.27, 0.132);
     tv.add(tvScreen);
+    for (const o of [tvConsole, tvBody, tvScreen]) o.visible = false;
+    const tvSnow = mkTelevision(THREE, tv, matScreen);                 // (its glass is the scenes' own screen, matScreen: snow when it is lit)
+    { const con = new THREE.Group(); con.position.set(-2.85, 0, 0.4); world.add(con); mkConsole(THREE, con, woodM, woodD, brassM); }
     // the static's own light, so the burst strobes the room; off until C
     const tvLight = new THREE.PointLight(0xcfd8e8, 0, 5.0, 1.5);
     tvLight.position.set(-2.4, 0.8, 0.4);
@@ -158,6 +174,9 @@
       l.position.set(lx, 0.39, lz);
       phoneTable.add(l);
     }
+    for (const o of phoneTable.children) o.visible = false;
+    mkPhoneTable(THREE, phoneTable, woodM, woodD, brassM);
+    { shoeRack.visible = false; const rack = new THREE.Group(); rack.position.set(DOORM.x + 1.0, 0, R.zNear - 0.22); world.add(rack); mkRack(THREE, rack, woodM, woodD); }
     const phone = new THREE.Group();
     phone.position.set(0, 0.7975, 0.02);
     phoneTable.add(phone);
@@ -207,6 +226,12 @@
       new THREE.MeshStandardMaterial({ color: 0xe8e0cc, roughness: 0.9 }));
     pad.position.set(0.16, 0.802 - 0.7975, 0.04);
     phone.add(pad);
+    /* (v35.0) THE TELEPHONE, MADE (mkTelephone, below). A red box with a bar across it stood for it; the same red, the same twelve keys, in the same place, and the boxes stay,
+       not drawn. The receiver is still `handset`, lying on its hook at HANDSET_HOME, and its cord follows it wherever a scene puts it. */
+    for (const o of phone.children) if (o !== handset && o !== pad) o.visible = false;
+    for (const o of handset.children) o.visible = false;
+    const TEL = mkTelephone(THREE, phone, handset); HANDSET_HOME.pos.copy(TEL.home); handset.position.copy(TEL.home);
+    const cordTick = cordFor(THREE, phone, handset, TEL, camera, LOW ? 34 : 44); cordTick();
 
     // the wall clock over the phone table
     const clockFace = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.03, 20),

@@ -54,11 +54,13 @@
       if (!rig || !rig.acts) return false;
       const nx = rig.acts[name];
       if (!nx) return false;
+      propOff(rig);
       for (const k in rig.acts) if (rig.acts[k] !== nx) rig.acts[k].stop();
       nx.reset();
       nx.setEffectiveTimeScale(rate || rig.rate || 0.85);
       nx.play();
       rig.mixer.update(0.001);
+      propUp(rig);
       return true;
     }
     /* and every man back on the take he was declared with — called by
@@ -208,17 +210,20 @@
       /* the CLOCKS run in every state (v5.19): a cutscene owns the poses,
          never the mixers */
       for (const r of [sergeant, buddy, bunkmate, encik, ghostFig, ghostLine, ghostWC]) if (r.mixer && r.group.visible) r.mixer.update(dt);
-      for (const r of sleepRigs) if (r.mixer && sleeperRoot.visible) r.mixer.update(dt);
+      for (const r of sleepRigs) if (r.mixer && sleeperRoot.visible) { propOff(r); r.mixer.update(dt); if (r.ready) propUp(r); }
       for (const f of fans) f.rotation.y += dt * 7.5 * fanSpeed;
       sqFurnitureTick(t, nightK);      // v9.3: the square's lamps and its flags
-      if (showerOn) {
+      if (showerOn || showerTail > 0) {
+        if (!showerOn) { showerTail = Math.max(0, showerTail - dt); streak.material.opacity = 0.7 * showerTail / 0.55; if (!showerTail) water.visible = streak.visible = puddle.visible = splash.visible = false; }
         streakTex.offset.y -= dt * 1.6;
         const a = waterGeo.attributes.position.array;
         for (let i = 0; i < WATER_N; i++) {
-          a[i * 3 + 1] -= dt * (2.6 + (i % 5) * 0.3);
-          if (a[i * 3 + 1] < 0.02) a[i * 3 + 1] = 2.1;
+          let y = a[i * 3 + 1] - dt * (3.6 + (i % 5) * 0.35);
+          if (y < 0.02) y = showerOn ? 2.1 - Math.random() * 0.1 : showerTail > 0 ? -1 : Math.random() * 2.1;
+          waterPut(i, y);
         }
         waterGeo.attributes.position.needsUpdate = true;
+        splashT += dt; splashPut(); splashGeo.attributes.position.needsUpdate = true;
       }
       if (ferryRoot.visible) ferryTick(dt);
       if (jettyRoot.visible) jettyWalk(dt);
@@ -331,7 +336,7 @@
                clockGlow: clockGlow.intensity, balc: balcLight.intensity,
                water: water.material.opacity, blanketHis: hisBed.low.on.visible,
                nightL: nightLight.intensity, blockL: blockLight.intensity, showerL: showerLight.intensity,
-               blanketCam: blanketCam.visible, sleepRot: sleepers.map(o => [o.obj.rotation.x, o.obj.rotation.y, o.obj.rotation.z]),
+               blanketCam: blanketCam.visible, sleepRot: sleepers.map(o => [o.obj.rotation.x, o.obj.rotation.y, o.obj.rotation.z]), sleepAt: sleepers.map(o => o.obj.position.toArray()),
                winK, blockBase, blockFlicker, nbL: nbLight.intensity };
     }
     function restore(s) {
@@ -346,6 +351,7 @@
       nbLight.intensity = s.nbL || 0;
       if (s.blockBase !== undefined) { blockBase = s.blockBase; blockFlicker = !!s.blockFlicker; blockLight.intensity = blockBase; blockTube.material.emissiveIntensity = 1.6; }
       if (s.sleepRot) sleepers.forEach((o, i) => { const r = s.sleepRot[i]; if (r) o.obj.rotation.set(r[0], r[1], r[2]); });
+      if (s.sleepAt) sleepers.forEach((o, i) => { const p = s.sleepAt[i]; if (p) o.obj.position.fromArray(p); if (o.rig) o.rig.turned = 0; });      // (v35.0: ending C turns one of them over about himself, which moves him)
       sergeant.group.visible = buddy.group.visible = bunkmate.group.visible = !s.night;
       encik.group.visible = !s.night;  // v8.2
       bunkCrowdShow(!s.night);
@@ -525,7 +531,7 @@
         o.obj.updateWorldMatrix(true, true);
         const box = new THREE.Box3().setFromObject(o.obj);
         return { i, bedZ: +o.bed.z.toFixed(2), take: run || null,
-                 sinkCm: +((o.bed.deckTop - box.min.y) * 100).toFixed(1) };
+                 sinkCm: +(((o.bed.lieTop || o.bed.deckTop) - box.min.y) * 100).toFixed(1) };
       }),
       countInfo: () => ({ left: countQ.length, at: +countAt.toFixed(2),
                           until: +speak.until.toFixed(2),

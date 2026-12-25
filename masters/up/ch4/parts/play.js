@@ -165,6 +165,8 @@
 
     function updateNotes(dt, t) {
       polterUpdate(dt);
+      if (matScreen.color.r > 0.1) tvSnow.offset.set(Math.random(), Math.random());      // (v35.0: the snow, while a scene has the glass lit)
+      cordTick();                                  // (v35.0: the receiver's cord, wherever the receiver is)
       fan.rotation.y += dt * 2.0 * fanSpeed;
 
       for (let i = 0; i < motes.length; i++) {

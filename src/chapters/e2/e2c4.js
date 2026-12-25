@@ -968,7 +968,7 @@
        a limitation — a rider who does not pedal is more wrong than one who
        does. It is prepped facing −z with its wheels on y = 0, so it is
        aimed with a plain rotation.y and placed with nothing to correct. */
-    const GHOST_A = 0.62;
+    const GHOST_A = 0.62, LAMP_AT = new THREE.Vector3(0.95, 0.85, -1.8), LAMP_K = 1.5, hisLamp = { value: new THREE.Vector3() }, _lq = new THREE.Quaternion();
     const cyc = { group: new THREE.Group(), model: null, mats: [], meshes: [], a: 0, ready: false };
     cyc.group.position.set(0, 0, -45); cyc.group.visible = false; world.add(cyc.group);
     const cycGlow = new THREE.PointLight(0xbcd0ff, 0, 14, 1.6); cycGlow.position.set(0, 1.1, 0); cyc.group.add(cycGlow);
@@ -1007,6 +1007,7 @@
       g.traverse(o => {
         if (!o.isMesh) return;
         o.castShadow = false; o.frustumCulled = false;
+        o.onBeforeRender = (r, sc, cam) => { hisLamp.value.copy(LAMP_AT).applyQuaternion(cyc.group.getWorldQuaternion(_lq)).applyQuaternion(cam.getWorldQuaternion(_lq).invert()); };
         o.material = Array.isArray(o.material) ? o.material.map(m => m.clone()) : o.material.clone();
         for (const m of (Array.isArray(o.material) ? o.material : [o.material])) {
           /* v12.4, Chad: "why cant u just use the ghost cyclist model the way
@@ -1029,6 +1030,18 @@
              it — rendered in red on its own it draws a complete, correct
              silhouette, which proves it was never occluding anything. It was
              a no-op, and it was reported as a fix; it is not one. */
+          /* (v35.0) HIS LAMP (cycGlow) STANDS INSIDE HIM, a hand's width behind his chest: it burnt what faced it to plain white and left the rest clay, in torn patches, no
+             cloth and no face left of the model as it was given. For his own body alone it stands LAMP_AT before him, so his own pale light lies on him as light does; on the
+             ground, the lane and the men it falls exactly as before, from where it always stood. */
+          m.onBeforeCompile = (sh) => {
+            sh.uniforms.uHisLamp = hisLamp;
+            const is = 'abs( pointLight.decay - 1.6 ) < 0.001 && abs( pointLight.distance - 14.0 ) < 0.01', was = THREE.ShaderChunk.lights_pars_begin;
+            const now = ('uniform vec3 uHisLamp;\n' + was).replace('vec3 lVector = pointLight.position - geometryPosition;', 'bool his = ' + is + '; vec3 lVector = pointLight.position + ( his ? uHisLamp : vec3( 0.0 ) ) - geometryPosition;')
+              .replace('light.color *= getDistanceAttenuation( lightDistance, pointLight.distance, pointLight.decay );', 'light.color *= getDistanceAttenuation( lightDistance, pointLight.distance, pointLight.decay ) * ( his ? ' + LAMP_K.toFixed(2) + ' : 1.0 );');
+            if (!/bool his/.test(now) || !/his \? [0-9]/.test(now)) { console.warn('e2c4: the cyclist is lit as before (three.js words its lamps another way)'); return; }
+            sh.fragmentShader = sh.fragmentShader.replace('#include <lights_pars_begin>', now);
+          };
+          m.customProgramCacheKey = () => 'cyclist-lamp-' + LAMP_K;
           cyc.mats.push(m);
         }
       });
@@ -3215,6 +3228,7 @@
        of his starts while another voice is live). */
     sfx(13.1, 't4who');                     // "CEASE FIRE! Who fired? Lane six..." (4.72 s -> 17.82)
     step(13.8, () => { if (kit && kit.weaponOut) kit.weaponOut(false); });
+    step(14.05, () => { api.armR.visible = false; });      // (v35.0) the rifle is down and out of the picture; no bare hand jumps up in its place, over him
     pitchTo(13.4, 16.6, 0.02, -0.30, smoothK);
     step(16.8, () => { api.camera.rotation.z = 0; });
     fade(17.4, 18.4, 0, 1);

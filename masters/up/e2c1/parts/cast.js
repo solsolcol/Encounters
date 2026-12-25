@@ -830,7 +830,7 @@
         m.rotation.y = long === 'z' ? -b.head * Math.PI / 2 : (b.head > 0 ? Math.PI : 0);
         m.position.set(b.x, 0, b.z);
         sleeperRoot.add(m);
-        restOnDeck(b, m, -box.min.y * sc - SLEEP_SINK);   // v9.2 put him ON it; v9.3 sinks him INTO it
+        lieOn(b, m, -box.min.y * sc - LIE_SINK);   // v9.2 put him ON it; v9.3 sinks him INTO it
         sleepShade(sleeperRoot, m, b);           // v9.3: the contact the phone's shadows cannot draw
         sleepers.push({ bed: b, obj: m });
       });
@@ -848,7 +848,7 @@
       g.position.set(b.x, 0, b.z);
       g.rotation.y = (b.head < 0 ? Math.PI : 0);
       sleeperRoot.add(g);
-      restOnDeck(b, g, -SLEEP_SINK);            // v9.2: the group's origin IS the mattress top; v9.3 sinks it
+      lieOn(b, g, -LIE_SINK);            // v9.2: the group's origin IS the mattress top; v9.3 sinks it
       const rig = { bed: b, group: g, mixer: null, acts: null, ready: false,
                     take: SLEEP_TAKE[i] || REST_TAKE, rate: SLEEP_RATE[i] || 0.85 };
       sleepRigs.push(rig);
@@ -932,6 +932,7 @@
         const boxC = skinBox(m, g), cC = boxC.getCenter(new THREE.Vector3());
         m.position.x -= cC.x; m.position.z -= cC.z;
         m.position.y -= boxC.min.y;             // g's own origin IS the mattress top
+        m.position.x -= LIE_DOWN;
         sleepShade(sleeperRoot, m, b);  // v9.3: the contact the phone's shadows cannot draw
         rig.ready = true;
         sleepers.push({ bed: b, obj: m, rig });

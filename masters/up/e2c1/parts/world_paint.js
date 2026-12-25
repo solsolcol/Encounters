@@ -132,6 +132,25 @@
     (shapes[label] || (() => { ctx.fillStyle = '#e8e2d2'; ctx.beginPath(); ctx.arc(48, 48, 30, 0, 7); ctx.fill(); }))();
     return c;
   }
+  /* ALL OF A THING'S PIECES OF ONE MATERIAL BECOME ONE: the four taps are sixty small shapes to make and three draws to show. What is hidden, instanced or named in `keep` is left as it is */
+  function fuse(THREE, g, keep = []) {
+    g.updateMatrixWorld(true); const inv = new THREE.Matrix4().copy(g.matrixWorld).invert(), by = new Map(), v = new THREE.Vector3(), N = new THREE.Matrix3(), gone = [];
+    const walk = (o) => { if (keep.includes(o) || !o.visible) return; if (o.isMesh && !o.isInstancedMesh && !Array.isArray(o.material)) { if (!by.has(o.material)) by.set(o.material, []); by.get(o.material).push(o); gone.push(o); } for (const c of o.children) walk(c); }; for (const c of g.children) walk(c);
+    for (const [mat, list] of by) { let nv = 0, ni = 0; for (const o of list) { nv += o.geometry.attributes.position.count; ni += o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count; }
+      const P = new Float32Array(nv * 3), M = new Float32Array(nv * 3), U = new Float32Array(nv * 2), I = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni); let a = 0, b = 0;
+      for (const o of list) { const m = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld), q = o.geometry, p = q.attributes.position, n = q.attributes.normal, u = q.attributes.uv, x = q.index, flip = m.determinant() < 0; N.getNormalMatrix(m);
+        for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(m).toArray(P, (a + i) * 3); v.fromBufferAttribute(n, i).applyMatrix3(N).normalize().toArray(M, (a + i) * 3); if (u) { U[(a + i) * 2] = u.getX(i); U[(a + i) * 2 + 1] = u.getY(i); } }
+        const c = x ? x.count : p.count; for (let i = 0; i < c; i += 3) { const e = [i, flip ? i + 2 : i + 1, flip ? i + 1 : i + 2]; for (let k = 0; k < 3; k++) I[b + i + k] = a + (x ? x.getX(e[k]) : e[k]); } a += p.count; b += c; }
+      const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(P, 3)); G.setAttribute('normal', new THREE.BufferAttribute(M, 3)); G.setAttribute('uv', new THREE.BufferAttribute(U, 2)); G.setIndex(new THREE.BufferAttribute(I, 1)); const one = new THREE.Mesh(G, mat); one.castShadow = list[0].castShadow; one.receiveShadow = list[0].receiveShadow; g.add(one); }
+    for (const o of gone) { o.parent.remove(o); } for (const o of new Set(gone.map(o => o.geometry))) o.dispose(); return g;
+  }
+  /* (v35.0) one line of falling water: thin, clear at its foot, gone at its head */
+  function makeWaterLine(THREE, cnv) {
+    const [c, x] = cnv(64), g = x.createLinearGradient(0, 2, 0, 62); x.clearRect(0, 0, 64, 64);
+    g.addColorStop(0, 'rgba(235,243,255,0)'); g.addColorStop(0.55, 'rgba(235,243,255,0.35)'); g.addColorStop(0.92, 'rgba(255,255,255,0.95)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    x.fillStyle = g; x.fillRect(31, 2, 2, 60); x.globalAlpha = 0.35; x.fillRect(30, 20, 4, 40);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  }
   function makeStreaks(THREE, cnv) {
     const s = 128, [c, ctx] = cnv(s);
     ctx.clearRect(0, 0, s, s);
@@ -140,7 +159,7 @@
       const g = ctx.createLinearGradient(0, y0, 0, y0 + len);
       g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, 'rgba(255,255,255,0.85)'); g.addColorStop(1, 'rgba(255,255,255,0)');
       ctx.fillStyle = g; ctx.fillRect(x, y0, 2, len);
-      if (y0 + len > s) ctx.fillRect(x, y0 - s, 2, len);     // wraps, so the scroll is seamless
+      if (y0 + len > s) { ctx.save(); ctx.translate(0, -s); ctx.fillRect(x, y0, 2, len); ctx.restore(); }     // wraps, so the scroll is seamless (v35.0: with its own shade: it was drawn in the clear end of it, and every such streak was cut off flat)
     }
     const tex = new THREE.CanvasTexture(c);
     tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(1, 3);

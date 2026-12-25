@@ -8,8 +8,12 @@
             duck, stage, ghostOpacity, handsRoot } = api;
     const Y_TANG = faceFrom(ATTABLE.x, ATTABLE.z, stage.tangki.position.x, stage.tangki.position.z);
     const RISEN = { x: 1.25, y: EYE, z: 1.3 };
-    const HALLCAM = { x: 1.15, y: EYE, z: 2.2 };
-    const HALLIN = { x: 2.05, y: EYE, z: 3.4 };   // corridor CENTRE, half a metre in
+    /* (v35.0) on a phone the lens goes straight to the corridor's mouth, clear of him, stops there and widens: half a metre in, all a phone saw of the corridor was
+       its bare end wall, for ten seconds of what he says about it */
+    const N = narrowOf(api);
+    const HALLCAM = { x: 1.15 + 0.95 * N, y: EYE, z: 2.2 - 0.2 * N };
+    const HALLIN = { x: 2.05 + 0.05 * N, y: EYE, z: 3.4 - 0.95 * N };   // corridor CENTRE, half a metre in
+    if (N) { api.lens(18.0, 23.0, 72, 72 + 16 * N, smoothK); api.lens(30.0, 32.5, 72 + 16 * N, 72, smoothK); }
     const Y_HALL = faceFrom(HALLCAM.x, HALLCAM.z, 2.05, stage.R.zNear + 2.2);
 
     step(0, () => { ghostOpacity(0); handsRoot.visible = false; });
@@ -40,11 +44,11 @@
     step(16.0, () => { handsRoot.visible = false; });
     /* two legs, because the straight line from the head of the table to the
        corridor mouth clips the table's corner */
-    const Y_L1 = faceFrom(0.35, -0.55, 0.3, 0.6) + Math.PI;
+    const Y_L1 = faceFrom(0.18, -0.55, 0.3, 0.6) + Math.PI;
     const Y_L2 = faceFrom(0.3, 0.6, 1.55, 2.35) + Math.PI;
     step(16.5, () => { stage.tangki.rotation.y = Y_L1; stage.tangPlay('walk', 0.45); });
     tr(16.5, 18.7, k => {
-      stage.tangki.position.set(0.35 + (0.3 - 0.35) * k, 0, -0.55 + (0.6 - -0.55) * k);
+      stage.tangki.position.set(0.18 + (0.3 - 0.18) * k, 0, -0.55 + (0.6 - -0.55) * k);
     }, smoothK);
     /* v5.07: the corner is WALKED — 38 degrees of yaw eased over the first
        stride of the second leg, feet still going. The turnaround take is
@@ -72,11 +76,12 @@
        HALLCAM and, held from inside, turned half the frame into the
        corridor's right wall at grazing angle.                            */
     camTo(22.5, 25.5, HALLCAM, HALLIN, smoothK);
-    const Y_HALLIN = faceFrom(HALLIN.x, HALLIN.z, 2.05, stage.R.zNear + 2.2);
+    const Y_HALLIN = faceFrom(HALLIN.x, HALLIN.z, 2.05, stage.R.zNear + 2.2) - 0.10 * N;
     yawTo(22.5, 25.5, Y_HALL, Y_HALLIN, smoothK);
 
     // 30-33.5 back to the room; a soft close
-    yawTo(30.0, 32.5, Y_HALLIN, faceFrom(HALLIN.x, HALLIN.z, 1.3, -0.6), smoothK);
+    yawTo(30.0, 32.5, Y_HALLIN, faceFrom(2.05, 3.4, 1.3, -0.6), smoothK);
+    if (N) camTo(30.0, 33.0, HALLIN, { x: 2.05, y: EYE, z: 3.4 }, smoothK);      // (he turns round into the corridor and ends where he always ended: the old man, and the room behind him)
     sfx(32.7, 'chime', 0.45);
     sfx(34.1, 'breath', 0.5);
     tr(34.0, 35.8, k => { duck('v5room', 0.5 + 0.5 * k); }, rawK);
@@ -98,16 +103,18 @@
     /* from the SOFA side: the old spot (0.55, 0.85) had the tang-ki dead on
        the line to the note, and his robe hid the scene's whole subject */
     const AT_TABLE = { x: 1.85, y: EYE, z: 0.75 };
-    const Y_NOTE = faceFrom(AT_TABLE.x, AT_TABLE.z, 0.98, -0.27);
+    const Y_NOTE = faceFrom(AT_TABLE.x, AT_TABLE.z, 0.98, -0.27) + 0.04 * narrowOf(api);      // (v35.0) a phone holds the two of them, him and the note
 
     step(0, () => { ghostOpacity(0); handsRoot.visible = false; });
     // he was already watching before you decided anything
     step(0.4, () => {
-      stage.tangki.rotation.y = faceFrom(0.35, -0.55, AT_TABLE.x, AT_TABLE.z) + Math.PI;
+      stage.tangki.rotation.y = faceFrom(0.18, -0.55, AT_TABLE.x, AT_TABLE.z) + Math.PI;
     });
     camTo(0, 2.2, { x: s.yawPos.x, y: s.yawPos.y, z: s.yawPos.z }, AT_TABLE, smoothK);
     yawTo(0, 2.2, s.yawRot, Y_NOTE, smoothK);
-    pitchTo(0, 2.2, s.pitchX, -0.54, smoothK);
+    /* (v35.0) -0.31, from -0.54: tilted that far down at the note, the upper bar cut his head off at the eyes on a phone and at the mouth on a desktop, and he
+       speaks here. The note lies in the lower half of the picture still. */
+    pitchTo(0, 2.2, s.pitchX, -0.31, smoothK);
 
     /* 3-6 the morning drains: the world outside whites into the fog, the
        room's fill dies, the altar ember goes out. Sound first, then light. */
@@ -143,7 +150,7 @@
       stage.altLight.intensity = 0.9;
       camera.rotation.z = 0;
     });
-    pitchTo(19.5, 22.0, -0.54, -0.10, smoothK);
+    pitchTo(19.5, 22.0, -0.31, -0.10, smoothK);
 
     /* 24.3-29.9 the boy, shaky (5.64 s). v5.30: 27.0 -> 24.3 — the old cue
        waited on a 9.33 s take that has been 6.53 s since v5.15, so four
@@ -168,13 +175,13 @@
     const { tr, step, sfx, fade, camTo, yawTo, pitchTo, faceFrom, rawK, smoothK,
             duck, stage, camera, ghostOpacity, handsRoot, yaw, pitch, mixAngle } = api;
     const AT_TABLE = { x: 1.7, y: EYE, z: 0.6 };  // sofa side: the note in the clear
-    const Y_NOTE = faceFrom(AT_TABLE.x, AT_TABLE.z, 0.98, -0.27);
+    const Y_NOTE = faceFrom(AT_TABLE.x, AT_TABLE.z, 0.98, -0.27) + 0.04 * narrowOf(api);
     const TO_WIN = faceFrom(0.2, -0.9, stage.WIN.x, -stage.R.z);
 
     step(0, () => { ghostOpacity(0); handsRoot.visible = false; });
     // he watches the dismissal without a word
     step(0.4, () => {
-      stage.tangki.rotation.y = faceFrom(0.35, -0.55, AT_TABLE.x, AT_TABLE.z) + Math.PI;
+      stage.tangki.rotation.y = faceFrom(0.18, -0.55, AT_TABLE.x, AT_TABLE.z) + Math.PI;
     });
     camTo(0, 2.0, { x: s.yawPos.x, y: s.yawPos.y, z: s.yawPos.z }, AT_TABLE, smoothK);
     yawTo(0, 2.0, s.yawRot, Y_NOTE, smoothK);
@@ -287,14 +294,17 @@
   function scLearn(c, s, api) {
     const { tr, step, sfx, fade, camTo, yawTo, pitchTo, faceFrom, rawK, smoothK,
             duck, stage, ghostOpacity, handsRoot } = api;
-    const WATCH = { x: 0.35, y: EYE, z: 0.5 };
-    const Y_TBL = faceFrom(WATCH.x, WATCH.z, 0.98, -0.27);
-    const ALTCAM = { x: -1.45, y: EYE, z: -0.55 };
-    const Y_ALT = faceFrom(ALTCAM.x, ALTCAM.z, -2.85, -2.15);
+    /* (v35.0) on a phone he watches from a step further back, turned between the two of them: from here he stood 39 degrees off the note and a phone sees 18 to a
+       side, so he spoke and took it outside the picture of an empty table. The same at the altar: she gave her thanks as an arm at the edge. */
+    const N = narrowOf(api);
+    const WATCH = { x: 0.18 + 0.27 * N, y: EYE, z: 0.5 + 1.05 * N };      // (v35.0) straight before him, as it was: he stands 17 cm further from the table now
+    const Y_TBL = faceFrom(WATCH.x, WATCH.z, 0.98, -0.27) + 0.195 * N + 0.075 * (1 - N);      // (v35.0) a hand's breadth to his side on a wide page: his arm was cut by the edge
+    const ALTCAM = { x: -1.45 + 0.55 * N, y: EYE, z: -0.55 + 0.60 * N };
+    const Y_ALT = faceFrom(ALTCAM.x, ALTCAM.z, -2.85, -2.15) + 0.078 * N;
 
     const turnTo = mkTurn(api);
     step(0, () => { ghostOpacity(0); handsRoot.visible = false; });
-    camTo(0, 2.4, { x: s.yawPos.x, y: s.yawPos.y, z: s.yawPos.z }, WATCH, smoothK);
+    camTo(0, 2.4 + 1.1 * N, { x: s.yawPos.x, y: s.yawPos.y, z: s.yawPos.z }, WATCH, smoothK);      // (a phone's place is a step further off: at the same walk)
     yawTo(0, 2.4, s.yawRot, Y_TBL, smoothK);
     pitchTo(0, 2.4, s.pitchX, -0.18, smoothK);
 
@@ -309,7 +319,7 @@
        approaches the table ... there is no need to show the hell note
        being burnt at the altar because it looks very fake." */
     step(2.0, () => {
-      stage.tangki.rotation.y = faceFrom(0.35, -0.55, 0.98, -0.27) + Math.PI;
+      stage.tangki.rotation.y = faceFrom(0.18, -0.55, 0.98, -0.27) + Math.PI;
     });
     tr(2.0, 4.6, k => { stage.tangBow = 0.20 * Math.sin(Math.PI * k); }, rawK);
     sfx(4.8, 'notepull', 0.5);
@@ -323,11 +333,11 @@
        line runs THROUGH the tabletop. Ma steps up to the edge of the rite,
        frame-left of the altar camera, where her thank-you can land on
        someone the player can see.                                       */
-    const Y_D1 = faceFrom(0.35, -0.55, 0.2, 0.15) + Math.PI;
+    const Y_D1 = faceFrom(0.18, -0.55, 0.2, 0.15) + Math.PI;
     const Y_D2 = faceFrom(0.2, 0.15, -2.35, -1.75) + Math.PI;
     step(8.5, () => { stage.tangki.rotation.y = Y_D1; stage.tangPlay('walk', 0.3); });
     tr(8.5, 10.6, k => {
-      stage.tangki.position.set(0.35 + (0.2 - 0.35) * k, 0, -0.55 + (0.15 - -0.55) * k);
+      stage.tangki.position.set(0.18 + (0.2 - 0.18) * k, 0, -0.55 + (0.15 - -0.55) * k);
     }, smoothK);
     /* the corner at the table's near end is 115 degrees — a turnaround by
        any honest measure, so the catwalk take carries it, quickened under
@@ -351,9 +361,12 @@
     // and she says her thank-you on the talking take, not standing frozen
     step(24.8, () => { stage.maPlay('talk'); });
     step(27.6, () => { stage.maPlay('idle'); });
-    camTo(8.5, 12.5, WATCH, ALTCAM, smoothK);
-    yawTo(8.5, 12.5, Y_TBL, Y_ALT, smoothK);
-    pitchTo(8.5, 12.5, -0.18, 0.05, smoothK);
+    /* (v35.0) HE STEPS BACK TO LET THE OLD MAN BY, AND GOES AFTER HIM. The lens went straight to the altar while the medium came round the table's end, both of them over the
+       same metre of floor: at 10 s it stood inside his head, an empty collar at the edge of the picture. He is whole in it now the whole way. */
+    const BACK = { x: -0.3 + 0.2 * N, y: EYE, z: 1.35 + 0.05 * N }, Y_BACK = -0.07 - 0.14 * N;
+    camTo(8.5, 10.2, WATCH, BACK, smoothK); camTo(10.2, 14.1, BACK, ALTCAM, smoothK);
+    yawTo(8.5, 10.2, Y_TBL, Y_BACK, smoothK); yawTo(10.2, 14.1, Y_BACK, Y_ALT, smoothK);
+    pitchTo(8.5, 14.1, -0.18, 0.05, smoothK);
 
     /* 13.6-27 THE RITE AT THE ALTAR — v5.07, to Chad's spec. He reaches
        up to the altar with the torch take (Unarmed Grab Torch From Wall,
@@ -386,7 +399,11 @@
     // he turns from the altar to the boy — the whole way round, on the take
     turnTo(27.5, faceFrom(-2.35, -1.75, -2.85, -2.15) + Math.PI,
            faceFrom(-2.35, -1.75, ALTCAM.x, ALTCAM.z) + Math.PI, 1, 'idle');
-    camTo(28.0, 44.5, ALTCAM, { x: -1.62, y: EYE - 0.02, z: -0.74 }, smoothK);
+    if (N) {      // (v35.0: a phone's lens stood further back for the two of them: it comes in to him as he turns round to speak, and from there goes on as it always did)
+      const IN = { x: ALTCAM.x + (-1.45 - ALTCAM.x) * N, y: EYE, z: ALTCAM.z + (-0.55 - ALTCAM.z) * N }, Y_HIM = faceFrom(-1.53, -0.64, -2.35, -1.75) + 0.024;
+      camTo(28.0, 31.6, ALTCAM, IN, smoothK); yawTo(28.0, 31.6, Y_ALT, Y_ALT + (Y_HIM - Y_ALT) * N, smoothK);
+      camTo(31.6, 44.5, IN, { x: -1.62, y: EYE - 0.02, z: -0.74 }, smoothK);
+    } else camTo(28.0, 44.5, ALTCAM, { x: -1.62, y: EYE - 0.02, z: -0.74 }, smoothK);
     sfx(28.2, 't5learnD2');                       // 5.56 s
     sfx(35.0, 'v5learnD');                        // 5.15 s
     sfx(41.0, 'chime', 0.5);
