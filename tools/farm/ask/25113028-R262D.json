@@ -1,0 +1,33 @@
+{
+ "id": "25113028-R262D",
+ "by": "R262-D",
+ "commit": "ee209016dfb7ad3f79722f4a17400c8250e8cf6d",
+ "rank": 0.0,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "raw rooms p1",
+   "run": "PROVE=1 WALK=90 SHOTS=$FARM_OUT SHOTN=8 node tools/gpu/unseen.mjs e5c5 play room",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "raw rooms p2",
+   "run": "PROVE=1 WALK=90 SHOTS=$FARM_OUT SHOTN=8 node tools/gpu/unseen.mjs e5c5 hers hers:s,t",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "raw rooms p3",
+   "run": "PROVE=1 WALK=90 SHOTS=$FARM_OUT SHOTN=8 node tools/gpu/unseen.mjs e5c5 lobby c9",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "raw rooms side",
+   "run": "VIEW=844x390x2 PROVE=1 WALK=60 SHOTS=$FARM_OUT SHOTN=8 node tools/gpu/unseen.mjs e5c5 room hers lobby",
+   "mins": 60,
+   "want": "build browser"
+  }
+ ]
+}
