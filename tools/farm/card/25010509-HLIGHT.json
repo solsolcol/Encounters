@@ -1,0 +1,15 @@
+{
+ "id": "25010509-HLIGHT",
+ "by": "H-LIGHT",
+ "commit": "914fe89c726ec2d063c33bc39a4f99bd8655520b",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "motion check, a phone's frame",
+   "run": "FRAME=phone QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25010509-HLIGHT.patch"
+}
