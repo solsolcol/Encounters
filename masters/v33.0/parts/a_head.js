@@ -210,7 +210,7 @@
     ghost: null,
     fireLight: null,
     daylight: ROOM,
-    render: { freePictures: true, frontFirst: true, restHidden: true, grade: GRADES.ROOM, far: 1700, noLight: true, ownLamps: true },   // (R33: the film's look, the AAA pass's A1; each place's own: GRADES)
+    render: { freePictures: true, frontFirst: true, restHidden: true, grade: GRADES.ROOM, far: 1700, noLight: true, ownLamps: true, curtainRest: true },   // (R33: the film's look, the AAA pass's A1; each place's own: GRADES)
     decideScene: true,   // (R33, the AAA pass's D3: the decision drawn over the picture, the engine's ninety-eighth seam; c_play.js decTick)
     /* SPIRIT VISION (chapter 4's fiftieth seam, as episode 5's chapters tuned it): offered in his room and hers (the plan's
        8): it shows the room in the mirror darker on the banging side, and the night's three glimpses glowing faintly. Its

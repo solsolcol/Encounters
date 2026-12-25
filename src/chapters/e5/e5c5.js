@@ -427,7 +427,7 @@
     ghost: null,
     fireLight: null,
     daylight: ROOM,
-    render: { freePictures: true, frontFirst: true, restHidden: true, grade: GRADES.ROOM, far: 1700, noLight: true, ownLamps: true },   // (R33: the film's look, the AAA pass's A1; each place's own: GRADES)
+    render: { freePictures: true, frontFirst: true, restHidden: true, grade: GRADES.ROOM, far: 1700, noLight: true, ownLamps: true, curtainRest: true },   // (R33: the film's look, the AAA pass's A1; each place's own: GRADES)
     decideScene: true,   // (R33, the AAA pass's D3: the decision drawn over the picture, the engine's ninety-eighth seam; c_play.js decTick)
     /* SPIRIT VISION (chapter 4's fiftieth seam, as episode 5's chapters tuned it): offered in his room and hers (the plan's
        8): it shows the room in the mirror darker on the banging side, and the night's three glimpses glowing faintly. Its
@@ -8684,7 +8684,9 @@
     /* what a body's skin says at the pose it stands in: the lowest point of its feet, or of its seat under the hips (in the body's own frame) */
     function lifeSkin(X, what) {
       const mesh = X.near[0], P = mesh.geometry.attributes.position, v = lfv(0), h = lfv(1); let lo = Infinity, n = 0; X.g.updateWorldMatrix(true, true); X.hips.getWorldPosition(h); X.g.worldToLocal(h);
-      for (let i = 0; i < P.count; i += 2) { const py = P.getY(i) * 0.5 + 0.5; if (what === 'feet' ? py > 0.06 : (py < 0.36 || py > 0.56)) continue; mesh.getVertexPosition(i, v); mesh.localToWorld(v); X.g.worldToLocal(v);
+      /* (24 Dec 2026, the wait before the opening measured: a second and more of it at a mid phone's speed was here. At every point three's localToWorld and worldToLocal ask every parent up to the world for its place again and turn a matrix over: asked once, for all of them, the same steps by the same numbers) */
+      mesh.updateWorldMatrix(true, false); X.g.updateWorldMatrix(true, false); const MW = mesh.matrixWorld, GI = new THREE.Matrix4().copy(X.g.matrixWorld).invert(), SM = FASTSKIN ? skinMats(mesh) : null;
+      for (let i = 0; i < P.count; i += 2) { const py = P.getY(i) * 0.5 + 0.5; if (what === 'feet' ? py > 0.06 : (py < 0.36 || py > 0.56)) continue; if (SM) skinVertex(mesh, i, v, SM); else mesh.getVertexPosition(i, v); v.applyMatrix4(MW); v.applyMatrix4(GI);
         if (what === 'seat' && (Math.abs(v.x - h.x) > 0.17 || Math.abs(v.z - h.z) > 0.12)) continue; if (v.y < lo) lo = v.y; n++; }
       return { lo: n ? lo : 0, n, hx: h.x, hy: h.y, hz: h.z };
     }
@@ -8764,7 +8766,7 @@
         for (const [S, sx] of [['Left', 1], ['Right', -1]]) { const fq = b[S + 'Foot'].getWorldQuaternion(new THREE.Quaternion());
           lifeLimb(b[S + 'UpLeg'], b[S + 'Leg'], b[S + 'Foot'], V(sx * 0.25, 0.42, 0.04), V(sx * 0.62, 0.88, 0.75)); b[S + 'Foot'].quaternion.copy(b[S + 'Leg'].getWorldQuaternion(new THREE.Quaternion()).invert().multiply(fq)); t.updateMatrixWorld(true);
           if (!o.rest) lifeLimb(b[S + 'Arm'], b[S + 'ForeArm'], b[S + 'Hand'], V(sx * 0.345, 1.03, 0.19), V(sx * 0.75, 0.86, -0.25)); }
-        const P = mesh.geometry.attributes.position, pos = new Float32Array(P.count * 3), v = V(0, 0, 0); for (let i = 0; i < P.count; i++) { mesh.getVertexPosition(i, v); mesh.localToWorld(v); pos.set([v.x, v.y, v.z], i * 3); }
+        const P = mesh.geometry.attributes.position, pos = new Float32Array(P.count * 3), v = V(0, 0, 0); mesh.updateWorldMatrix(true, false); const SM = FASTSKIN ? skinMats(mesh) : null; for (let i = 0; i < P.count; i++) { if (SM) skinVertex(mesh, i, v, SM); else mesh.getVertexPosition(i, v); v.applyMatrix4(mesh.matrixWorld); pos[i * 3] = v.x; pos[i * 3 + 1] = v.y; pos[i * 3 + 2] = v.z; }
         if (!o.rest && o.bare !== true) { const mt = lifeMitts(mesh, pos, b); mt.name = 'his bike\'s rain mitts'; const mh = new THREE.Group(); mh.rotation.y = o.turn != null ? o.turn : Math.PI; mh.add(mt); g.add(mh); }
         const ge = new THREE.BufferGeometry(); ge.setAttribute('position', new THREE.BufferAttribute(pos, 3)); ge.setAttribute('uv', mesh.geometry.attributes.uv); ge.setAttribute('aH', mesh.geometry.attributes.position); if (mesh.geometry.index) ge.setIndex(mesh.geometry.index); ge.computeVertexNormals(); lifeSeams(ge); owned.push(ge);
         const mt = lifeStill(mesh.material, o.who, o.s, o.t); if (mt.map) sheetOf(key, mt.map); const still = new THREE.Mesh(ge, mt); still.name = 'a rider: ' + o.who; const h = new THREE.Group(); h.rotation.y = o.turn != null ? o.turn : Math.PI; h.add(still); g.add(h);
@@ -11019,6 +11021,7 @@
       const P = mkPerson(key, S0.x, S0.z, S0.ry, { y: 0, take: T.rest, talk: T.talk, blobW: 0.7, blobD: 0.5,
         headDamp: T.damp === false ? null : { [T.talk]: [0.5] }, hdBones: ['Spine', 'neck', 'Head'], pace: true, mix: T.mix || null, loops: T.loops || null, skins: T.full ? { 0: T.full } : {} });
       P.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 };
+      if (T.full && have(T.full)) parseOnce(T.full).catch(() => {});      // (24 Dec 2026, the wait before the opening measured: the two heaviest files of the chapter, 8 and 7 MB, were asked for only once their lighter bodies stood, the last two to come, everything else waiting. Asked for with the rest; laid on the bones when those are there, as ever: addLevel, which says so if one never comes)
       if (have(key)) parseOnce(key).catch(() => { P.lost = true; });      // (a file that did not come: nobody is waited for who will not land. The curtain stood six seconds more at each wait and the opening's shots were never drawn under it)
       P.ht = null;                                                 // (R45 to R55 of e5c1: no code pass on a hand made here)
       P.stillTalk = true;

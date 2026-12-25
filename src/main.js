@@ -583,8 +583,8 @@ function cnv(s = 512) {
   c.width = c.height = s;
   return [c, c.getContext('2d')];
 }
-function noiseInto(ctx, s, amt, alpha = 1) {
-  const img = ctx.getImageData(0, 0, s, s), d = img.data;
+function noiseInto(ctx, s, amt, alpha = 1, img = ctx.getImageData(0, 0, s, s)) {
+  const d = img.data;
   for (let i = 0; i < d.length; i += 4) {
     const n = (Math.random() - 0.5) * amt;
     d[i] += n; d[i + 1] += n; d[i + 2] += n;
@@ -694,8 +694,12 @@ function makeLacquer() {
   return texFromField(f, S, (v) => [120 + v * 70, 14 + v * 18, 12 + v * 14]);
 }
 // --- hell note paper: pale yellow with red print bands
-function makeHellNote() {
-  const s = 256, [c, ctx] = cnv(s);
+/* (v35.0, 25 Dec 2026: the wait before a chapter) ITS PICTURE WITHOUT THE GRAIN IS READ BACK ONCE, AS THE PAGE OPENS, AND KEPT. A canvas lives on the graphics chip; asked for its points the page stands still until the chip has done all that was queued before (pictures sent, programs made, the last chapter's frames), and every chapter
+   makes this note in the first lines of its build: up to nine tenths of build() where the chip is busy. Read here, before the world's own drawing begins, there is nothing to wait for; every later note is these points with a grain of its own, the same numbers as ever. (tools/probes/readback.mjs times every reading back) */
+let noteBase = null;
+function hellNoteBase() {
+  if (noteBase) return noteBase;
+  const s = 256, [, ctx] = cnv(s);
   ctx.fillStyle = '#d8c489'; ctx.fillRect(0, 0, s, s);
   ctx.fillStyle = '#8d2b22';
   ctx.fillRect(0, s * 0.06, s, s * 0.10);
@@ -707,7 +711,12 @@ function makeHellNote() {
   ctx.globalAlpha = 1;
   ctx.strokeStyle = '#9a7a33'; ctx.lineWidth = 3;
   ctx.strokeRect(s * 0.03, s * 0.03, s * 0.94, s * 0.94);
-  noiseInto(ctx, s, 26);
+  return noteBase = ctx.getImageData(0, 0, s, s);
+}
+hellNoteBase();
+function makeHellNote() {
+  const s = 256, [c, ctx] = cnv(s);
+  noiseInto(ctx, s, 26, 1, new ImageData(new Uint8ClampedArray(hellNoteBase().data), s, s));
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
@@ -24459,8 +24468,9 @@ async function warmWorld(items) {
   forceDraw = 3;                             // v15: drawn although covered — that is what they are for
   await cap(new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))), 3000);
 }
+let curtainsUp = 0;      // (how many loading screens stand over the world: seam 117)
 function whenWorldReady(then, capMs = WORLD_CAP, keepWord = false, silent = false) {
-  const t0 = performance.now();
+  const t0 = performance.now(); curtainsUp++; restFrame();      // (whether what is hidden rests is asked as a frame begins: asked here too, the next one may be a quarter of a second away)
   /* v14.16: the word goes where the player can see it — on the chapter card
      when the card is up, and over the black before an opening film, where
      the card is hidden and the wait used to be a silent black screen */
@@ -24490,6 +24500,7 @@ function whenWorldReady(then, capMs = WORLD_CAP, keepWord = false, silent = fals
   Promise.all([packLoad(), packLoad(CH_KEY)]).then(() => { packsIn = true; }, () => { packsIn = true; });
   setTimeout(() => { packsIn = true; }, 20000);   // and never longer than this: sound is not worth a stuck curtain
   const lift = () => {
+    curtainsUp--;
     /* v15.3: the film path keeps the word up through its own last wait (the
        intro's decodes) and takes it down on the frame the film starts */
     if (!keepWord) load?.classList.add('hide');
@@ -25943,7 +25954,8 @@ let lastFrame = -1e9, slowFrame = 0, slowDt = 0;
 function tick(now = 0) {
   requestAnimationFrame(tick);
   if (document.hidden) { stallLog.was = false; return; }   // (v33.0: a frame after the page was away is no long frame of a film)
-  const gap = pre.on && OPT.preSkip ? 240 : state === 'title' ? IDLE_MIN_MS : FRAME_MIN_MS;      // (v34.0: under the curtain, while a film's shots are drawn one after another, the frame between two of them has nobody to see it: an eighth of that wait at a mid phone's speed)
+  /* (seam 117, `curtainRest`: the whole frame, every body's bones and every place in the world, was worked out thirty times a second under the loading screen, where nobody sees it. A frame that is wanted there, `forceDraw`, comes when it is asked for) */
+  const gap = (pre.on && OPT.preSkip) || (curtainsUp > 0 && !(forceDraw > 0) && CH.render && CH.render.curtainRest === true && worldCovered()) ? 240 : state === 'title' ? IDLE_MIN_MS : FRAME_MIN_MS;      // (v34.0: under the curtain, while a film's shots are drawn one after another, the frame between two of them has nobody to see it: an eighth of that wait at a mid phone's speed)
   if (gap && now - lastFrame < gap) return;
   /* (build 149: the gap since the frame before, for motionLive) */
   tickGapMs = Math.min(2000, Math.max(0, now - lastFrame));

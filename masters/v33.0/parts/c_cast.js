@@ -89,6 +89,7 @@
       const P = mkPerson(key, S0.x, S0.z, S0.ry, { y: 0, take: T.rest, talk: T.talk, blobW: 0.7, blobD: 0.5,
         headDamp: T.damp === false ? null : { [T.talk]: [0.5] }, hdBones: ['Spine', 'neck', 'Head'], pace: true, mix: T.mix || null, loops: T.loops || null, skins: T.full ? { 0: T.full } : {} });
       P.home = { x: S0.x, z: S0.z, ry: S0.ry, y: 0 };
+      if (T.full && have(T.full)) parseOnce(T.full).catch(() => {});      // (24 Dec 2026, the wait before the opening measured: the two heaviest files of the chapter, 8 and 7 MB, were asked for only once their lighter bodies stood, the last two to come, everything else waiting. Asked for with the rest; laid on the bones when those are there, as ever: addLevel, which says so if one never comes)
       if (have(key)) parseOnce(key).catch(() => { P.lost = true; });      // (a file that did not come: nobody is waited for who will not land. The curtain stood six seconds more at each wait and the opening's shots were never drawn under it)
       P.ht = null;                                                 // (R45 to R55 of e5c1: no code pass on a hand made here)
       P.stillTalk = true;

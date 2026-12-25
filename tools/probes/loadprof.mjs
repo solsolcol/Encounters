@@ -9,6 +9,8 @@
    self time, and the long tasks. This box draws in software, so an upload or a shader's compile costs what SwiftShader
    makes it cost, not a phone's; the JavaScript is the same code a phone runs.
 
+   `whole`: of the chapter's own functions (their names stand in the built file; the engine's do not), what each took with everything it called, of that what was the browser's own, and which of the engine's it asked for most (a build with names, not letters: esbuild without --minify in tools/build.mjs): 25 Dec 2026, for the older chapters' wait.
+
      CHROMIUM_PATH=... [CH=e4c3] [TOP=40] [QS='&opt=...'] [EVAL=<file>] OUT=<file.json> node tools/probes/loadprof.mjs
 */
 import { chromium } from 'playwright';
@@ -64,7 +66,14 @@ for (const [id, ms] of self) {
   const n = nodes.get(id), cf = n.callFrame, key = (cf.functionName || '(anon)') + ' ' + (cf.url || '').split('/').pop() + ':' + (cf.lineNumber + 1);
   fn.set(key, (fn.get(key) || 0) + ms); const k = kindOf(cf); kind.set(k, (kind.get(k) || 0) + ms);
 }
+/* the chapter's own functions, whole: a function inside itself counted once; `own` its own words, `web` what the browser did for it (a frame without an address: fillText, getImageData ...), with its dearest three */
+const kids = (n) => (n.children || []).map(i => nodes.get(i)), whole = new Map(), mine = (n) => new RegExp('/' + CH + '\\.').test(n.callFrame.url || ''), sum = new Map(), sumOf = (n) => { let t = self.get(n.id) || 0; for (const k of kids(n)) t += sumOf(k); sum.set(n.id, t); return t; }, web = new Map();
+const go = (n, open) => { const cf = n.callFrame, key = mine(n) ? (cf.functionName || '(anon)') + ':' + (cf.lineNumber + 1) : null, fresh = key && !open.includes(key); if (fresh) { const w = whole.get(key) || { ms: 0, own: 0, web: 0, by: {}, of: {} }; w.ms += sum.get(n.id); whole.set(key, w); } if (key) { const w = whole.get(key); w.own += self.get(n.id) || 0; if (fresh) for (const k of kids(n)) if (!mine(k)) { const q = (k.callFrame.functionName || '(anon)') + ':' + (k.callFrame.lineNumber + 1); w.of[q] = (w.of[q] || 0) + sum.get(k.id); } }
+  if (!cf.url && open.length && !/^\((idle|root|program|garbage)/.test(cf.functionName)) { const t = self.get(n.id) || 0; for (const k of open) { const w = whole.get(k); w.web += t; w.by[cf.functionName] = (w.by[cf.functionName] || 0) + t; } }
+  const o = fresh ? [...open, key] : open; for (const k of kids(n)) go(k, o); };
+{ const isKid = new Set(); for (const n of profile.nodes) for (const c of n.children || []) isKid.add(c); for (const n of profile.nodes) if (!isKid.has(n.id)) { sumOf(n); go(n, []); } }
 const out = {
+  whole: [...whole].sort((a, b) => b[1].ms - a[1].ms).slice(0, TOP).map(([k, w]) => ({ fn: k, ms: Math.round(w.ms), own: Math.round(w.own), web: Math.round(w.web), by: Object.entries(w.by).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([q, t]) => q + ' ' + Math.round(t)).join(', '), asks: Object.entries(w.of).sort((a, b) => b[1] - a[1]).slice(0, 7).filter(q => q[1] > 4).map(([q, t]) => q + ' ' + Math.round(t)).join(', ') })),
   ch: CH, qs: process.env.QS || '', msToBoot: tBoot, msToPlay: tPlay, msSampled: Math.round(total),
   kinds: Object.fromEntries([...kind].sort((a, b) => b[1] - a[1]).map(([k, v]) => [k, Math.round(v)])),
   top: [...fn].sort((a, b) => b[1] - a[1]).slice(0, TOP).map(([k, v]) => ({ fn: k, ms: Math.round(v) })),
@@ -73,5 +82,6 @@ const out = {
 };
 fs.writeFileSync(OUT, JSON.stringify(out, null, 1));
 console.log('to play', (tPlay / 1000).toFixed(0) + 's', 'main thread', JSON.stringify(out.kinds), 'long tasks', out.longTasks.count, out.longTasks.msTotal + 'ms', 'errs', errs.length);
+if (process.env.WHOLE) for (const w of out.whole) console.log(String(w.ms).padStart(7), 'ms', w.fn.padEnd(34), 'its own', String(w.own).padStart(5), ' the browser for it', String(w.web).padStart(5), w.by, w.asks ? '\n' + ' '.repeat(14) + 'asks the engine: ' + w.asks : '');
 await b.close();
 process.exit(errs.length ? 1 : 0);
