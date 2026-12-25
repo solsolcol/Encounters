@@ -1,6 +1,6 @@
-# The answers of the asks on the first rented machine since 06:00 UTC, 25 Dec 2026 (tools/farm/wind.sh; every word of them, and what they left, lies in /workspace/hf/keep-first.tar.zst)
+# The answers of the asks on the first rented machine since 06:00 UTC, 25 Dec 2026 (tools/farm/wind.sh; every word of them, and what they left, lies in /workspace/hf/keep-first.tar)
 
-KEPT ( bytes on the lasting disk, NOT READ BACK): 18477 text files and 5883 others (47245 left out for room), 8359 MB: h-speed 2667, db 2006, hunt-gone 1241, farm/out 582, fc 429, city 198, hm 193, h-lens-bc 172, h-load 114, e5c4-move 111, h-light 110, hf 85, fcast 81, h-lens 72, h-review5 50, h-review3 46, h-review16 28, h-review 26, h-review15 23, h-review14 22, hunt-world 19, h-breath-4 12, h-review7 11, h-lm 11, cabshots 9, hmove 8, h-body 7, owed2 7, h-review4 3, hunt-flow 2, h-review12 2, da 2, hunt-old 2, h-review11 2, hmove5 2, edge 2, dry 0, owed 0, zs 0, try 0
+KEPT in /workspace/hf/keep-first.tar only the texts and the farm's own answers of this (HANDOVER.md, section 2): 18477 text files and 5883 others (47245 left out for room), 8359 MB: h-speed 2667, db 2006, hunt-gone 1241, farm/out 582, fc 429, city 198, hm 193, h-lens-bc 172, h-load 114, e5c4-move 111, h-light 110, hf 85, fcast 81, h-lens 72, h-review5 50, h-review3 46, h-review16 28, h-review 26, h-review15 23, h-review14 22, hunt-world 19, h-breath-4 12, h-review7 11, h-lm 11, cabshots 9, hmove 8, h-body 7, owed2 7, h-review4 3, hunt-flow 2, h-review12 2, da 2, hunt-old 2, h-review11 2, hmove5 2, edge 2, dry 0, owed 0, zs 0, try 0
 
 ## Asked and NEVER ANSWERED (3): ask again what is still wanted
 - 25075617-PLANAfx (PLAN-A-fx) 1: fixture eleven

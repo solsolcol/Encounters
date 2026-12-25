@@ -2,7 +2,7 @@
 # wind.sh <name> <PUT address (application/json)> [HH:MM] · WHAT LIES ONLY ON A RENTED MACHINE IS KEPT BEFORE IT IS SWITCHED OFF (R260, 25 Dec 2026, Chad: "I need you to start gradually winding down so that everything is preserved properly, and can resume exactly from where we are").
 # Nothing new begins there from this second (/root/farm/hold); what is at work may end until HH:MM (UTC). Then: every folder of a lane, without the builds, the trees and the packages (of a tree what was changed in it), and what the farm's asks left since six in the morning, into /workspace/hf/keep-<name>.tar.zst, which outlives the machine and is laid by tools/farm/newbox.sh;
 # and the answers of every ask, as text, to that address, for home. That address filled = all of it done.
-N=$1; U=$2; AT=${3:-now}; mkdir -p /root/hf/trees /workspace/hf; touch /root/farm/hold; cd /root; say() { echo "$(date -u +%H:%M:%S) $*"; }
+N=$1; U=$2; AT=${3:-now}; mkdir -p /root/hf/trees /workspace/hf; touch /root/farm/hold; command -v zstd > /dev/null || { apt-get update -qq; apt-get install -y -qq zstd; } > /root/hf/apt.log 2>&1; cd /root; say() { echo "$(date -u +%H:%M:%S) $*"; }
 while [ "$AT" != now ] && [[ "$(date -u +%H:%M)" < "$AT" ]] && [ -n "$(pgrep -f 'card.py job ')" ]; do sleep 5; done; say "begun"
 python3 -I - "$N" <<'P'
 import calendar, collections, glob, json, os, re, stat, subprocess, sys, time
