@@ -470,16 +470,12 @@
     const birds = [];
     {
       const bm = new THREE.MeshBasicMaterial({ color: 0x2a2a2a, side: THREE.DoubleSide });
-      /* (v35.0) a wing lies flat, broad at the shoulder, swept back to a point, and beats UP AND DOWN: the plain strip was turned flat on the mesh and beaten about its
-         own face, so the two swung fore and aft like scissors and stood on the lens as bent black sticks. A slim body and a tail between them. */
-      const flat = (pts) => { const v = []; for (let i = 1; i < pts.length - 1; i++) for (const q of [pts[0], pts[i], pts[i + 1]]) v.push(q[0], q[2] || 0, q[1]); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); return g; };
-      const wing = flat([[0.02, 0.07], [0.02, -0.07], [0.17, -0.06], [0.30, -0.10], [0.40, -0.17], [0.31, -0.01], [0.17, 0.075]]);
-      const trunk = flat([[0, 0.21], [-0.022, 0.15], [-0.035, 0.05], [-0.030, -0.06], [-0.045, -0.24], [0.045, -0.24], [0.030, -0.06], [0.035, 0.05], [0.022, 0.15]]);
+      const wing = new THREE.PlaneGeometry(0.34, 0.12); wing.translate(0.17, 0, 0);
       for (let i = 0; i < 5; i++) {
         const g = new THREE.Group();
         const l = new THREE.Mesh(wing, bm), r = new THREE.Mesh(wing, bm);
-        r.scale.x = -1;
-        g.add(l, r, new THREE.Mesh(trunk, bm)); world.add(g);
+        l.rotation.x = r.rotation.x = -Math.PI / 2; r.scale.x = -1;
+        g.add(l, r); world.add(g);
         birds.push({ g, l, r, cx: -6 + hash(i, 61) * 18, cz: -4 + hash(i, 67) * 10,
                      rad: 9 + hash(i, 71) * 9, y: 16 + hash(i, 73) * 10,
                      sp: (0.16 + hash(i, 79) * 0.1) * (i % 2 ? 1 : -1), ph: hash(i, 83) * 6.3 });
