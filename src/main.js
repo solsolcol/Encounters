@@ -2956,9 +2956,9 @@ function pressOff() { press.k = press.to = 0; press.beat = 0; press.last = 0; pr
    copied or drawn: every chapter that does not declare it, bit for bit as before (the fixture: gradeAbsent). In a film's
    letterbox only the band is graded (the scissor stands); the title screen and the cards cover the world and are never
    graded. A browser whose drawing buffer cannot be copied turns it off for the session (one getError on the first copy). */
-const GRADE_NUM = ['black', 'contrast', 'sat', 'glow', 'knee', 'grain', 'vignette', 'split', 'foot'];
+const GRADE_NUM = ['black', 'contrast', 'sat', 'glow', 'knee', 'grain', 'vignette', 'split', 'foot', 'skin'];
 const GRADE_VEC = ['shadow', 'high'];
-const GRADE_NONE = { black: 0, contrast: 0, sat: 1, glow: 0, knee: 0.7, grain: 0, vignette: 0, split: 0, foot: 0, shadow: [1, 1, 1], high: [1, 1, 1] };
+const GRADE_NONE = { black: 0, contrast: 0, sat: 1, glow: 0, knee: 0.7, grain: 0, vignette: 0, split: 0, foot: 0, skin: 0, shadow: [1, 1, 1], high: [1, 1, 1] };
 /* v33.0 · THE HUNDRED-AND-SEVENTH SEAM, a stage's `preroll()`: A FILM'S SHOTS DRAWN ONCE UNDER THE CURTAIN (R109 of episode 5 chapter 5, 22 Dec 2026: "There are still so many
    problems with the opening cutscene, and the pause and stutter is still there", on his Samsung phone, at one moment of the opening, the fourth time he had said it; before it R40,
    R66 and R77, each answered by something measured here and mended: programs made on screen, a body's skin read by the processor in the middle of a shot). What was left no count
@@ -3094,12 +3094,12 @@ function gradeOf(o, base) {
   for (const k of GRADE_VEC) g[k] = o && Array.isArray(o[k]) && o[k].length === 3 ? o[k].map(v => Math.max(0, Math.min(2, +v || 0))) : base[k].slice();
   g.black = Math.max(0, Math.min(0.5, g.black)); g.contrast = Math.max(0, Math.min(1, g.contrast)); g.sat = Math.max(0, Math.min(2, g.sat));
   g.glow = Math.max(0, Math.min(3, g.glow)); g.knee = Math.max(0, Math.min(0.98, g.knee)); g.grain = Math.max(0, Math.min(0.3, g.grain));
-  g.vignette = Math.max(0, Math.min(1, g.vignette)); g.split = Math.max(0, Math.min(12, g.split)); g.foot = Math.max(0, Math.min(4, g.foot));
+  g.vignette = Math.max(0, Math.min(1, g.vignette)); g.split = Math.max(0, Math.min(12, g.split)); g.foot = Math.max(0, Math.min(4, g.foot)); g.skin = Math.max(0, Math.min(1, g.skin));
   return g;
 }
 const GRADE_FRAG = `
 uniform sampler2D map; uniform vec2 res; uniform vec4 box; uniform float black; uniform float foot; uniform float contrast; uniform float sat;
-uniform float glow; uniform float knee; uniform float grain; uniform float vig; uniform float split; uniform float lod; uniform float seed;
+uniform float glow; uniform float knee; uniform float grain; uniform float vig; uniform float split; uniform float lod; uniform float seed; uniform float skin;
 uniform vec3 shadowC; uniform vec3 highC;
 uniform sampler2D depthTex; uniform sampler2D cocTex; uniform float focusOn; uniform float fDist; uniform float fRange; uniform float fBlur; uniform float cNear; uniform float cFar;
 varying vec2 vUv;
@@ -3169,6 +3169,7 @@ void main() {
       col = mix(col, acc / wsum, smoothstep(0.5, 2.0, rc));
     }
   }
+  vec3 own = col;
   if (glow > 0.0) {
     vec3 g = 0.5 * textureLod(map, uv, lod).rgb + 0.3 * textureLod(map, uv, lod + 1.0).rgb + 0.2 * textureLod(map, uv, lod + 2.0).rgb;
     /* (24 Dec 2026, the finale's pictures: red blotches on a cream shirt under a warm lamp) each colour passes the knee by itself, so a place that only just reaches it passed
@@ -3185,6 +3186,10 @@ void main() {
   col *= mix(shadowC, highC, smoothstep(0.0, 0.85, lum));
   lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
   col = mix(vec3(lum), col, sat);
+  /* v35.0 (R240, a judge of an older chapter's films, 25 Dec 2026: "her skin is a shade too orange", "his face a shade darker and redder than it should be"): A FACE KEEPS ITS OWN COLOUR UNDER A FILM'S LOOK. The look bends each colour by itself, and skin, red first and blue last, comes out of it redder and stronger (a tan face: a degree and a
+     twentieth of its strength). Where a point has skin's colour, its own three colours stay in the measure they stood in, so its hue and its strength are to the last bit what the game drew, and only its light follows the look, half the way. "skin" 0 (every look that does not name it: the finale's own): not a word of this is run */
+  if (skin > 0.0) { float hi = own.r, lo = own.b, ch = hi - lo, tn = (own.g - lo) / max(ch, 1e-4), st = ch / max(hi, 1e-4), is = step(lo, own.g) * step(own.g, hi) * smoothstep(0.0, 0.08, tn) * (1.0 - smoothstep(0.55, 0.72, tn)) * smoothstep(0.06, 0.18, st) * (1.0 - smoothstep(0.72, 0.86, st));
+    float l0 = dot(own, vec3(0.2126, 0.7152, 0.0722)), l1 = 0.5 * (l0 + dot(col, vec3(0.2126, 0.7152, 0.0722))); col = mix(col, own * min(l1 / max(l0, 1e-4), 1.0 / max(hi, 1e-4)), skin * is); }
   col *= 1.0 - vig * smoothstep(0.12, 1.0, r2);
   col += (gh(floor(p), seed) - 0.5) * grain * (1.0 - 0.6 * lum);
   gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
@@ -3224,7 +3229,7 @@ function gradeBuild() {
   const mat = new THREE.ShaderMaterial({
     uniforms: { map: { value: null }, res: { value: new THREE.Vector2(1, 1) }, box: { value: new THREE.Vector4(0, 0, 1, 1) },
                 black: { value: 0 }, contrast: { value: 0 }, sat: { value: 1 }, glow: { value: 0 }, knee: { value: 0.7 }, grain: { value: 0 },
-                vig: { value: 0 }, split: { value: 0 }, foot: { value: 0 }, lod: { value: 3 }, seed: { value: 0 },
+                vig: { value: 0 }, split: { value: 0 }, foot: { value: 0 }, lod: { value: 3 }, seed: { value: 0 }, skin: { value: 0 },
                 shadowC: { value: new THREE.Vector3(1, 1, 1) }, highC: { value: new THREE.Vector3(1, 1, 1) },
                 depthTex: { value: null }, cocTex: { value: null }, focusOn: { value: 0 }, fDist: { value: 2 }, fRange: { value: 0.4 }, fBlur: { value: 3 },
                 cNear: { value: 0.08 }, cFar: { value: 160 } },
@@ -3493,7 +3498,7 @@ function gradePass(band) {
     if (band && letterbox) { renderer.getSize(_grs); const sy = h / Math.max(1, _grs.y); y0 = letterbox.y * sy; y1 = Math.min(h, (letterbox.y + letterbox.h) * sy); }
     U.map.value = grade.tex; U.res.value.set(w, h); U.box.value.set(0, y0, w, y1);
     U.black.value = G.black; U.contrast.value = G.contrast; U.sat.value = G.sat; U.glow.value = G.glow; U.knee.value = G.knee;
-    U.grain.value = G.grain; U.vig.value = G.vignette; U.split.value = G.split * pr; U.foot.value = G.foot;
+    U.grain.value = G.grain; U.vig.value = G.vignette; U.split.value = G.split * pr; U.foot.value = G.foot; U.skin.value = G.skin || 0;
     U.lod.value = Math.max(1, Math.log2(Math.max(2, y1 - y0) / 90));
     U.seed.value = (grade.seed = (grade.seed + 37.31) % 1000);
     U.shadowC.value.set(G.shadow[0], G.shadow[1], G.shadow[2]); U.highC.value.set(G.high[0], G.high[1], G.high[2]);

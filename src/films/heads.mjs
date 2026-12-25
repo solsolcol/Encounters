@@ -17,7 +17,9 @@ export function headsOf(THREE, scene) {
     M.multiplyMatrices(H.bone.matrixWorld, H.inv); H.scale = w.copy(H.u).applyMatrix4(M).sub(v.set(0, 0, 0).applyMatrix4(M)).length() || 1;
   }
   /* everybody with a head in the scene now. A body in several pieces, or drawn from several skins by its distance, is one person: whichever was measured first speaks for it */
-  function list() { const by = new Map(); scene.traverse(o => { if (!o.isSkinnedMesh || !o.skeleton) return; let H = known.get(o); if (H === undefined) { const i = o.skeleton.bones.findIndex(b => HEAD.test(b.name) && !NOT_HEAD.test(b.name)); H = i < 0 ? null : glance(o, i); known.set(o, H); } if (!H) return; const L = by.get(H.bone); if (L) L.push(H); else by.set(H.bone, [H]); });
+  let things = [], soon = null;      // (and on the same way through, whatever is no part of anybody and could be held in a hand: `nearest`; a wall or a floor is never asked again; `soon`: when each is worth asking again)
+  const big = (o) => { const B = o.geometry.boundingSphere; return !!B && up(o) && B.radius * o.matrixWorld.getMaxScaleOnAxis() > 0.6; };
+  function list() { const by = new Map(); things = []; soon = null; scene.traverse(o => { if (!o.isSkinnedMesh || !o.skeleton) { if (o.isMesh && !o.isInstancedMesh && o.geometry && o.geometry.attributes.position && !big(o)) things.push(o); return; } let H = known.get(o); if (H === undefined) { const i = o.skeleton.bones.findIndex(b => HEAD.test(b.name) && !NOT_HEAD.test(b.name)); H = i < 0 ? null : glance(o, i); known.set(o, H); } if (!H) return; const L = by.get(H.bone); if (L) L.push(H); else by.set(H.bone, [H]); });
     const out = []; for (const L of by.values()) { const H = L.find(q => q.eye) || L[0]; H.pieces = L; out.push(H); } return out; }
   const up = (m) => { for (let q = m; q; q = q.parent) if (!q.visible) return false; return true; }, seen = (H) => up(H.bone) && (H.pieces || [H]).some(p => up(p.mesh));
   /* where somebody's eyes are now (between them), and which way the face looks */
@@ -29,7 +31,10 @@ export function headsOf(THREE, scene) {
   }
   /* which way the body stands under it (radians, as a group's own turn): half its head's, half its chest's */
   function heading(H) { eyes(H, (H._o = H._o || {})); let x = H._o.f.x, z = H._o.f.z; if (H.chest) { H.chest.bone.updateWorldMatrix(true, false); M.multiplyMatrices(H.chest.bone.matrixWorld, H.chest.inv); w.copy(H.f).applyMatrix4(M).sub(v.set(0, 0, 0).applyMatrix4(M)).normalize(); x += w.x; z += w.z; } return Math.atan2(x, z); }
+  /* how far off (metres) the nearest small thing is that somebody holds up before the lens m: nearer than a metre, no longer than an arm, a twelfth of the picture across or more, its middle in the picture; null: none */
+  function nearest(m, th, tw, t, afresh) { let z0 = null; if (!soon || afresh) soon = new Float64Array(things.length); for (let i = 0; i < things.length; i++) { if (t < soon[i]) continue; const o = things[i], g = o.geometry; if (!g.boundingSphere) { if (g.attributes.position.count > 5000 || !up(o)) continue; g.computeBoundingSphere(); } const B = g.boundingSphere, e = o.matrixWorld.elements, c = B.center, dx = e[0] * c.x + e[4] * c.y + e[8] * c.z + e[12] - m[12], dy = e[1] * c.x + e[5] * c.y + e[9] * c.z + e[13] - m[13], dz = e[2] * c.x + e[6] * c.y + e[10] * c.z + e[14] - m[14], d2 = dx * dx + dy * dy + dz * dz; if (d2 > 1) { soon[i] = t + Math.min(0.5, (Math.sqrt(d2) - 1) / 6); continue; }      // (nothing comes nearer by more than six metres in a second; but a thing taken out of nowhere, a telephone just shown, is seen within half a second)
+    const z = -(dx * m[8] + dy * m[9] + dz * m[10]); if (z < 0.06 || (z0 !== null && z >= z0) || Math.abs(dx * m[0] + dy * m[1] + dz * m[2]) > z * tw || Math.abs(dx * m[4] + dy * m[5] + dz * m[6]) > z * th * 0.9) continue; const r = B.radius * o.matrixWorld.getMaxScaleOnAxis(); if (r < 0.35 && r > 0.08 * z * Math.min(th, tw) && up(o)) z0 = z; } return z0; }
   /* under the curtain: everybody measured, so that no film measures anybody on screen */
   function warm() { const L = list(), o = {}; for (const H of L) eyes(H, o); return L.length; }
-  return { list, seen, eyes, heading, warm };
+  return { list, seen, eyes, heading, warm, nearest };
 }

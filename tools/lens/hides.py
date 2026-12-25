@@ -5,6 +5,8 @@ for f in sys.argv[1:]:
     D = json.load(open(f)); T = D['ms'] / 1000
     for k, F in D['films'].items():
         R = F.get('rows') or []; run = None
+        for r in R:
+            if r[5] and r[5][9]: r[5][9].pop('eye', None)      # (where they stand in it now: not another picture)
         def look(r): return [-v for v in r[2][8:11]], r[2][12:15]
         def tell(run):
             a, b = R[run[0]], R[run[1]]; turn = went = fast = 0; at = None

@@ -1,7 +1,8 @@
 /* looks.mjs · A FILM'S LOOKS, BY NAME: the numbers the finale's places were judged into (masters/v33.0/parts/a_head.js GRADES; 21 to 24 Dec 2026, three ways, by blind judges), for the engine's own film look (render.grade, the ninety-fourth seam: what each number does is written there).
-   An older chapter was lit without a look, so a film of it takes one BY PART: { name: 'night', k: 0.6 } is six tenths of the way from its own picture to that look; any number named beside them stands as given. Asked for by a film's `look` (over.mjs) */
-export const NONE = { black: 0, contrast: 0, sat: 1, glow: 0, knee: 0.7, grain: 0, vignette: 0, split: 0, foot: 0, shadow: [1, 1, 1], high: [1, 1, 1] };
-const GR = (o) => Object.assign({ black: 0.02, contrast: 0.32, sat: 1.0, glow: 0.4, knee: 0.66, grain: 0.035, vignette: 0.38, split: 0.7, foot: 0, shadow: [0.93, 0.97, 1.07], high: [1.06, 1.0, 0.92] }, o);
+   An older chapter was lit without a look, so a film of it takes one BY PART: { name: 'night', k: 0.6 } is six tenths of the way from its own picture to that look; any number named beside them stands as given. Asked for by a film's `look` (over.mjs).
+   `skin` 1 in every one of them: A FACE KEEPS ITS OWN COLOUR (its hue and its strength to the last bit; its light goes half the way), whatever the look does to the room: the people of these chapters were painted and lit without a look, and a blind judge called them orange and red under one (25 Dec 2026). The finale's faces were made under theirs, and it declares none */
+export const NONE = { black: 0, contrast: 0, sat: 1, glow: 0, knee: 0.7, grain: 0, vignette: 0, split: 0, foot: 0, skin: 0, shadow: [1, 1, 1], high: [1, 1, 1] };
+const GR = (o) => Object.assign({ black: 0.02, contrast: 0.32, sat: 1.0, glow: 0.4, knee: 0.66, grain: 0.035, vignette: 0.38, split: 0.7, foot: 0, skin: 1, shadow: [0.93, 0.97, 1.07], high: [1.06, 1.0, 0.92] }, o);
 export const LOOKS = {
   /* nothing changed: what a film asks for that wants the soft focus alone */
   plain: Object.assign({}, NONE),
@@ -27,6 +28,6 @@ export const LOOKS = {
 export function lookFrom(d) {
   if (!d) return null; if (typeof d === 'string') d = { name: d };
   const L = LOOKS[d.name] || (d.name ? null : NONE), k = d.k == null ? 1 : Math.max(0, Math.min(1.5, +d.k || 0)), o = {}; if (!L) { console.warn('filmLife: no look is called ' + d.name); return null; }
-  for (const n in NONE) { const a = NONE[n], b = L[n]; o[n] = d[n] != null ? d[n] : Array.isArray(a) ? a.map((v, i) => v + (b[i] - v) * k) : n === 'knee' ? b : a + (b - a) * k; }
+  for (const n in NONE) { const a = NONE[n], b = L[n]; o[n] = d[n] != null ? d[n] : Array.isArray(a) ? a.map((v, i) => v + (b[i] - v) * k) : n === 'knee' || n === 'skin' ? b : a + (b - a) * k; }
   return o;
 }
