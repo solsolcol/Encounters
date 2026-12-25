@@ -1,8 +1,8 @@
 {
- "id": "25052150-HBODY",
- "by": "H-BODY",
- "commit": "261c139efb99348c673954e8d06dfee1e2dcc963",
- "rank": 0.5,
+ "id": "25054057-HBAG",
+ "by": "H-BAG",
+ "commit": "d66c09402a2b15c29d22e9c382abb1596234445b",
+ "rank": 1,
  "jobs": [
   {
    "name": "motion check",
@@ -29,5 +29,5 @@
    "want": "build browser"
   }
  ],
- "patch": "25052150-HBODY.patch"
+ "patch": "25054057-HBAG.patch"
 }
