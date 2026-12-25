@@ -345,7 +345,7 @@ def balance():
         J = [a['jobs'][i - 1] for i in todo]
         if a.get('stay') or time.time() - t < 45 or any('filmjob.sh' in j['run'] for j in J): continue
         at = min(takes, key=lambda k: room[k] + sum(secs_of(j['name'], k) * lanes_of(j['name']) for j in J) / LANE[k])
-        if not plain and room[at] > 90: continue
+        if room[at] > 90: continue
         b = dict(a, id=a['id'] + 'm', jobs=J); b.pop('solo', None); D = R / 'tools/farm' / ROOMS[at]; D.mkdir(parents=True, exist_ok=True); g = D / (b['id'] + '.json')
         if a.get('patch'):
             x = sh('git', 'show', f'{sha}:tools/farm/ask/{a["patch"]}')
