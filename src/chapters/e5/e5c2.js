@@ -421,6 +421,40 @@
      player's boot download. The films and the play cue each by its literal name; until every one is, this list keeps
      them in the chapter's pack. Their rows in the engine's table: src/main.js, E5C2 FX (masters/v30.0/voices/install.py) */
   const U52_SOUNDS = ['u52bcafe', 'u52bdoor', 'u52bin', 'u52binopen', 'u52blane', 'u52breath', 'u52bstop', 'u52bthai', 'u52bus', 'u52car', 'u52case', 'u52chair', 'u52clock', 'u52creak', 'u52cup', 'u52door', 'u52drone', 'u52espresso', 'u52flicker', 'u52fridge', 'u52gecko', 'u52glass', 'u52grl1', 'u52grl2', 'u52grl3', 'u52grn1', 'u52grn2', 'u52grn3', 'u52grn4', 'u52gust', 'u52hangup', 'u52hawker', 'u52heart', 'u52koel', 'u52lidrat', 'u52m1open', 'u52m1sus', 'u52m2dread', 'u52m2turn', 'u52m3beat', 'u52m3tug', 'u52m4call', 'u52m5lift', 'u52m5teach', 'u52m6after', 'u52m6conf', 'u52m7endA', 'u52m7endB', 'u52m7endC', 'u52m7endD', 'u52m8card', 'u52moan1', 'u52moan2', 'u52moan3', 'u52moto', 'u52mrtin', 'u52mrtout', 'u52mynah', 'u52oof', 'u52pant', 'u52pee', 'u52phi1', 'u52phi2', 'u52phi3', 'u52phi4', 'u52phi5', 'u52phi6', 'u52pho1', 'u52pho2', 'u52pho3', 'u52phonering', 'u52ptype', 'u52rattle', 'u52retch', 'u52rgood1', 'u52rgood2', 'u52rgood3', 'u52rmiss1', 'u52rmiss2', 'u52rmiss3', 'u52roff1', 'u52roff2', 'u52rspawn1', 'u52rspawn2', 'u52rspawn3', 'u52rummage', 'u52run', 'u52scrape', 'u52stback', 'u52stbin', 'u52stcall', 'u52stcold', 'u52stlook', 'u52stspent', 'u52stthread', 'u52sttrans', 'u52sttug', 'u52tap', 'u52throw', 'u52vcall', 'u52visbed', 'u52vismus', 'u52visoff', 'u52vison', 'u52vjoin', 'u52wraith1', 'u52wraith2', 'u52wraith3', 'u52yank', 'zv52o1', 'dr52o1', 'dr52o2', 'dr52o3', 'zv52o2', 'zv52k1', 'zv52k2', 'zv52c1', 'zv52c2', 'ph52c1', 'ph52c2', 'zv52t1', 'ph52t1', 'ph52t2', 'ph52t5', 'ph52t6', 'ph52t3', 'ph52t4', 'dr52s1', 'ph52ea1', 'dr52ea1', 'dr52ea2', 'zv52ea1', 'zv52ea2', 'am52eb1', 'ph52eb1', 'zv52eb1', 'dr52eb1', 'am52eb2', 'zv52eb2', 'dr52ec1', 'dr52ec2', 'zv52ec2', 'zv52ec3', 'ph52ec1', 'zv52ec4', 'dr52ec3', 'zv52ec5', 'zv52ec1', 'zv52ed0', 'dr52ed1', 'dr52ed2', 'zv52ed2', 'ph52ed1', 'ph52ed2', 'zv52ed1', 'zv52A', 'zv52B', 'zv52C', 'zv52D', 'zv52o3', 'dr52o4', 'zv52o4', 'dr52o5', 'zv52o5', 'dr52o6', 'zv52o6', 'dr52o7', 'zv52o7', 'dr52o8', 'zv52o8', 'zv52k3', 'zv52k4', 'zv52k5', 'zv52k6', 'zv52k7', 'zv52k8', 'zv52k9', 'zv52g1', 'zv52g2', 'zv52g3', 'zv52g4', 'zv52g5', 'zv52g6', 'zv52g7', 'zv52c4', 'dr52c1', 'zv52c5', 'zv52t2', 'zv52t3', 'zv52t4', 'zv52s1', 'dr52s2', 'dr52s3', 'zv52s2', 'zv52s3', 'zv52s4', 'dr52s4', 'ph52c1tel', 'ph52c2tel', 'ph52t1tel', 'ph52t2tel', 'ph52t5tel', 'ph52t6tel', 'ph52t3tel', 'ph52t4tel', 'ph52ea1tel', 'ph52eb1tel', 'ph52ec1tel', 'ph52ed1tel', 'ph52ed2tel', 'am52eb1tel', 'am52eb2tel', 'dr52ed2tel'];
+    /* ================================================================ THE SEAMS' TWINS, FOUND ONCE WHEN A BODY'S FILE IS MADE (25 Dec 2026, H-LOAD's measure of the wait before each chapter; the finale's own piece, masters/v33.0/parts/a_twins.js, which says it whole)
+       mendTwins (a seam's copies of one point must move as one) searched every point of every body for its twins at every loading, on every phone. Here is what it found, written by tools/twins.mjs: for each body's file, for each of its skins in the file's own order, a print of the very numbers the search reads,
+       the box round it, and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the print again and believes the row only where it is the same: a file made again without its row is searched as it always was, never wrong, only slower. MADE AGAIN BY THE ASSEMBLING ITSELF
+       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4deva ed9187d902ac, e4devam 70a389489740, e4devb 87fc266a59a3, e4devbm af831755058a, e4devc e042ece5322d, e4devcm 486978c1a48b, e4devd 6e22a0e90a8e, e4devdm 22208965902a, e4deve f4cce444ac9b, e4devem 53911484dc3b, e4devf b08f84e339c0, e4devfm 495ccdf296aa, e4devg 2c6e217dd31e, e4devgm 41f0bfb66e39, e4devh 266691dc6c9d, e4devhm 1429577ea2e8, p4mala 95cd962c6406, p4malam cfb2d5523c68, p4ravi 3026cae5a726, p4ravim 5548c13b8088, p52darren f439475817f2, p52darrenh c7777743652a, p5jun d1a3b5c4a8ac, p5junm 65b910a78c91, p5koh 63c7a86ddda0, p5kohm 6046873dcd07, pho df95bef025b1 */
+    const TWINS52 = {
+      e4deva: { 0: [2855623472, [-0.5126499221778008, -1, -0.19922482985930967, 0.5126499221778008, 1, 0.19922482985930967]] },
+      e4devam: { 0: [3419466860, [-0.5122837000640889, -1, -0.19885860774559772, 0.5122837000640889, 1, 0.19885860774559772]] },
+      e4devb: { 0: [634532872, [-0.5684377574999238, -1, -0.19544053468428602, 0.5684377574999238, 1, 0.19544053468428602]] },
+      e4devbm: { 0: [737721658, [-0.5688039796136357, -1, -0.19519638660847805, 0.5688039796136357, 1, 0.19519638660847805]] },
+      e4devc: { 0: [570457089, [-0.500442518387402, -1, -0.20203253273110142, 0.500442518387402, 1, 0.20203253273110142]] },
+      e4devcm: { 0: [2815317417, [-0.500442518387402, -1, -0.20142216254158146, 0.500442518387402, 1, 0.20142216254158146]] },
+      e4devd: { 0: [3595118138, [-0.5554979094821009, -1, -0.22193060090945158, 0.5554979094821009, 1, 0.22193060090945158]] },
+      e4devdm: { 0: [1677283765, [-0.5557420575579088, -1, -0.2218085268715476, 0.5557420575579088, 1, 0.2218085268715476]] },
+      e4deve: { 0: [1560026928, [-0.8339793084505752, -1, -0.23950926236762596, 0.8339793084505752, 1, 0.23950926236762596]] },
+      e4devem: { 0: [3840831221, [-0.8344676046021913, -1, -0.239265114291818, 0.8344676046021913, 1, 0.239265114291818]] },
+      e4devf: { 0: [2474222337, [-0.4904019287697989, -1, -0.23902096621601002, 0.4904019287697989, 1, 0.23902096621601002]] },
+      e4devfm: { 0: [3305269903, [-0.4882045960875271, -1, -0.23877681814020205, 0.4882045960875271, 1, 0.23877681814020205]] },
+      e4devg: { 0: [3706366863, [-0.49052400280770286, -1, -0.17297891170995208, 0.49052400280770286, 1, 0.17297891170995208]] },
+      e4devgm: { 0: [809788350, [-0.49052400280770286, -1, -0.1728568376720481, 0.49052400280770286, 1, 0.1728568376720481]] },
+      e4devh: { 0: [1160346555, [-0.5517136143070772, -1, -0.22644734031189917, 0.5517136143070772, 1, 0.22644734031189917]] },
+      e4devhm: { 0: [2252943380, [-0.5518356883449812, -1, -0.22656941434980316, 0.5518356883449812, 1, 0.22656941434980316]] },
+      p4mala: { 0: [3982936393, [-0.5873592333750419, -1, -0.23560289315469832, 0.5873592333750419, 1, 0.23560289315469832]] },
+      p4malam: { 0: [37711697, [-0.5876033814508499, -1, -0.23584704123050632, 0.5876033814508499, 1, 0.23584704123050632]] },
+      p4ravi: { 0: [3417998648, [-0.5083773308511612, -1, -0.2042298654133732, 0.5083773308511612, 1, 0.2042298654133732]] },
+      p4ravim: { 0: [3546897087, [-0.5087435529648732, -1, -0.2042298654133732, 0.5087435529648732, 1, 0.2042298654133732]] },
+      p52darren: { 0: [480443752, [-0.5377971739860226, -1, -0.1825006866664632, 0.5377971739860226, 1, 0.1825006866664632]] },
+      p52darrenh: { 0: [964790163, [-0.5375530259102146, -1, -0.18237861262855923, 0.5375530259102146, 1, 0.18237861262855923]] },
+      p5jun: { 0: [1519760058, [-0.7423932615131077, -1, -0.1944639423810541, 0.7423932615131077, 1, 0.1944639423810541]] },
+      p5junm: { 0: [694925017, [-0.7423932615131077, -1, -0.19409772026734215, 0.7423932615131077, 1, 0.19409772026734215]] },
+      p5koh: { 0: [1462720217, [-0.6855067598498489, -1, -0.27481917783135473, 0.6855067598498489, 1, 0.27481917783135473]] },
+      p5kohm: { 0: [1377143406, [-0.6851405377361369, -1, -0.2738425855281228, 0.6851405377361369, 1, 0.2738425855281228]] },
+      pho: { 0: [4219160735, [-0.6475417340617085, -1, -0.21045564134647665, 0.6352122562334056, 0.7400738547929319, 0.24756614886928924]], 1: [683452218, [-0.6472975859859005, -0.13293862727744377, -0.14941862239448225, 0.6475417340617085, 1, 0.2053285317545091]], 2: [4063413996, [-0.27762688070314645, -0.793084505752739, -0.2479323709830012, 0.36490981780449844, 0.19531846064638203, 0.2479323709830012]] }
+    };
+
   /* ================================================================ THE WORLD'S PLAN (WORLD, the tracker's M5; the plan's 3,
      5, 8 and 10). Read before build(): the numbers the chapter's data and every other part take from the places.
      masters/v30.0/WORLD.md writes every one of them out for PLAY and FILMS. Units metres, y up; a Mixamo body at a turn of
@@ -810,20 +844,24 @@
        knee carries it a metre off and three triangles of a 2 cm cap stretch into a needle across the floor. Twins at one
        place must deform as one: a vertex whose twins agree on a bone it carries no weight on at all takes their weights.
        Once a file, on the parse every clone shares; how many each file needed is kept (`stage.mends`) */
-    const twinMends = {};
+    const twinMends = {}, twinFound = {}; let twinLog = null;      // (twinFound: what the search had to find in this session, for tools/twins.mjs: nothing, while the table holds every file)
+    const twinPrint = (m, ...L) => { let h = 2166136261; const on = (x) => { h = Math.imul(h ^ x, 16777619); }; for (const a of L) { const A = a.array, b = new Uint8Array(A.buffer, A.byteOffset, A.byteLength), N = b.length & ~3; if (A.byteOffset & 3) for (let i = 0; i < N; i += 4) on(b[i] | b[i + 1] << 8 | b[i + 2] << 16 | b[i + 3] << 24); else { const w = new Uint32Array(A.buffer, A.byteOffset, N >> 2); for (let i = 0; i < w.length; i++) h = Math.imul(h ^ w[i], 16777619); } for (let i = N; i < b.length; i++) on(b[i]); on(a.count); } const B = m.skeleton ? m.skeleton.bones : []; for (const o of B) on(B.indexOf(o && o.parent)); return h >>> 0; };
     function mendTwins(key, root) {
-      let n = 0;
+      let n = 0, mk = -1;
       root.traverse(m => {
-        if (!m.isSkinnedMesh) return;
+        if (!m.isSkinnedMesh) return; mk++;
         const g = m.geometry, pa = g.attributes.position, si = g.attributes.skinIndex, sw = g.attributes.skinWeight;
         if (!pa || !si || !sw) return;
         let mine = 0;
+        const print = FASTTWINS ? twinPrint(m, pa, si, sw, ...(g.morphAttributes.position || [])) : 0, row = FASTTWINS && TWINS52[key] && TWINS52[key][mk];
+        if (row && row[0] === print) { const b = row[1]; if (g.boundingBox === null) g.boundingBox = new THREE.Box3(); g.boundingBox.min.set(b[0], b[1], b[2]); g.boundingBox.max.set(b[3], b[4], b[5]);
+          for (let a = 2; a < row.length; a += 2) for (let q = 0; q < 4; q++) { si.setComponent(row[a], q, si.getComponent(row[a + 1], q)); sw.setComponent(row[a], q, sw.getComponent(row[a + 1], q)); } const k = (row.length - 2) / 2; n += k; if (k) { si.needsUpdate = true; sw.needsUpdate = true; } return; }
         g.computeBoundingBox(); const bb = g.boundingBox;
         const tol = 1.5e-3 * Math.max(bb.max.x - bb.min.x, bb.max.y - bb.min.y, bb.max.z - bb.min.z);   // ~2.5 mm on a body
         const bones = m.skeleton ? m.skeleton.bones : [], near = (a, b2) => { const A = bones[a], B = bones[b2];
           return !A || !B || A === B || A.parent === B || B.parent === A; };   // a joint's own boundary is never mended
         if (!(tol > 0)) return;
-        const fast = FASTTWINS ? twinsFast(pa, si, sw, tol, near) : -1;
+        twinLog = [print, [bb.min.x, bb.min.y, bb.min.z, bb.max.x, bb.max.y, bb.max.z]]; const fast = FASTTWINS ? twinsFast(pa, si, sw, tol, near) : -1; if (fast >= 0) (twinFound[key] = twinFound[key] || {})[mk] = twinLog;
         if (fast >= 0) { n += fast; mine += fast; }
         else {
           const cell = (v) => Math.floor(v / tol), cells = new Map(), K = (a, b2, c) => a + ',' + b2 + ',' + c;
@@ -895,7 +933,7 @@
         const d0 = dom(tw[0]);
         if (!tw.every(j => dom(j) === d0) || weightOn(i, d0) > 0 || near(dom(i), d0)) continue;
         for (let q = 0; q < 4; q++) { si.setComponent(i, q, si.getComponent(tw[0], q)); sw.setComponent(i, q, sw.getComponent(tw[0], q)); }
-        mine++;
+        twinLog.push(i, tw[0]); mine++;
       }
       return mine;
     }
@@ -1478,11 +1516,11 @@
         if (P.hips && o.seat && (o.seat.legs || o.seat.floor || o.seat.down) && skins[0] && skins[0].skeleton) for (const name in P.acts) { if (o.seat.takes && !o.seat.takes.test(name)) continue;
           for (const k in P.acts) P.acts[k].setEffectiveWeight(k === name ? 1 : 0);
           P.acts[name].time = P.win && P.win[name] ? P.win[name][0] : 0; P.mixer.update(0); P.model.position.set(0, 0, 0); P.group.updateWorldMatrix(true, false); P.group.updateMatrixWorld(true);
-          const ys = [], feet = [];
+          const ys = [], feet = []; P.group.updateWorldMatrix(true, false); const gInv = new THREE.Matrix4().copy(P.group.matrixWorld).invert();      // (25 Dec 2026: his own place turned round once, not once a point: the same each time)
           for (const q of skins) { const pos = q.geometry.attributes.position, si = q.geometry.attributes.skinIndex, sw = q.geometry.attributes.skinWeight; if (!pos || !si || !sw || !q.skeleton) continue;
             const foot = q.skeleton.bones.map(b => /^(mixamorig:?)?(Left|Right)(Foot|Toe\w*)$/.test(b.name));
             const SM = FASTSKIN ? skinMats(q) : null;
-            for (let i = 0; i < pos.count; i++) { if (SM) skinVertex(q, i, _pv, SM); else q.getVertexPosition(i, _pv); _pv.applyMatrix4(q.matrixWorld); P.group.worldToLocal(_pv); ys.push(_pv.y);
+            for (let i = 0; i < pos.count; i++) { if (SM) skinVertex(q, i, _pv, SM); else q.getVertexPosition(i, _pv); _pv.applyMatrix4(q.matrixWorld).applyMatrix4(gInv); ys.push(_pv.y);
               let fw = 0; for (let c = 0; c < 4; c++) if (foot[si.getComponent(i, c)]) fw += sw.getComponent(i, c); if (fw >= 0.5) feet.push(_pv.y); } }
           if (ys.length < 30) { console.warn(key + ': too little skin to seat him by'); continue; }
           /* (his spot in the model's own frame: what `centre` or `ref` set for this take) */
@@ -2251,12 +2289,12 @@
     function seatDown(P, name, SE, skins) {
       const bone = (nm) => { const re = new RegExp('^(mixamorig:?)?' + nm + '$'); for (const n in P.bone) if (re.test(n)) return P.bone[n]; return null; };
       const v = new THREE.Vector3(), loc = (b) => { b.getWorldPosition(v); return P.group.worldToLocal(v.clone()); };
-      const under = [], feet = { Left: [], Right: [] };
+      const under = [], feet = { Left: [], Right: [] }; P.group.updateWorldMatrix(true, false); const gInv = new THREE.Matrix4().copy(P.group.matrixWorld).invert();
       for (const q of skins) { const pos = q.geometry.attributes.position, si = q.geometry.attributes.skinIndex, sw = q.geometry.attributes.skinWeight; if (!pos || !si || !sw || !q.skeleton) continue;
         const role = q.skeleton.bones.map(b => /^(mixamorig:?)?(Hips|(Left|Right)UpLeg)$/.test(b.name) ? 'U' : /^(mixamorig:?)?Left(Foot|Toe\w*)$/.test(b.name) ? 'Left' : /^(mixamorig:?)?Right(Foot|Toe\w*)$/.test(b.name) ? 'Right' : '');
         const SM = FASTSKIN ? skinMats(q) : null;
         for (let i = 0; i < pos.count; i++) { const w = { U: 0, Left: 0, Right: 0 }; for (let c = 0; c < 4; c++) { const r = role[si.getComponent(i, c)]; if (r) w[r] += sw.getComponent(i, c); }
-          if (w.U < 0.5 && w.Left < 0.5 && w.Right < 0.5) continue; if (SM) skinVertex(q, i, v, SM); else q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld); P.group.worldToLocal(v);
+          if (w.U < 0.5 && w.Left < 0.5 && w.Right < 0.5) continue; if (SM) skinVertex(q, i, v, SM); else q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld).applyMatrix4(gInv);
           if (w.U >= 0.5) under.push([v.y, v.z, v.x]); else feet[w.Left >= 0.5 ? 'Left' : 'Right'].push([v.x, v.y, v.z]); } }
       const H = loc(P.hips), K = SE.down, legs = { R: {}, wrote: false, keepKnee: K.knees === 'keep', tuck: K.tuck !== false };
       /* (his bottom: `hipOver` under his hip joints. Read from his skin it cannot be: his scan is his robe, and what
@@ -2463,12 +2501,12 @@
       const VC = 0.03, vox = new Map(), vk = (x, y, z) => ((Math.floor(x / VC) + 512) * 1024 + (Math.floor(y / VC) + 512)) * 1024 + (Math.floor(z / VC) + 512);
       /* (the heights are his LAP's: nothing over his hip joints by more than 30 cm is read into them. Sought nearer his
          hips, a palm's place came under his face, and the highest thing drawn there was his nose) */
-      const hipB = bone('Hips'), LAPTOP = hipB ? loc(hipB, new THREE.Vector3()).y + 0.3 : Infinity;
+      const hipB = bone('Hips'), LAPTOP = hipB ? loc(hipB, new THREE.Vector3()).y + 0.3 : Infinity; P.group.updateWorldMatrix(true, false); const gInv = new THREE.Matrix4().copy(P.group.matrixWorld).invert();
       for (const q of skins) { const pos = q.geometry.attributes.position, si = q.geometry.attributes.skinIndex, sw = q.geometry.attributes.skinWeight; if (!pos || !si || !sw || !q.skeleton) continue;
         const arm = q.skeleton.bones.map(b => /(Shoulder|Arm|Hand)|^Drape/.test(b.name));
         const SM = FASTSKIN ? skinMats(q) : null;
         for (let i = 0; i < pos.count; i++) { let a = 0; for (let c = 0; c < 4; c++) if (arm[si.getComponent(i, c)]) a += sw.getComponent(i, c); if (a > 0.3) continue;
-          if (SM) skinVertex(q, i, v, SM); else q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld); P.group.worldToLocal(v);
+          if (SM) skinVertex(q, i, v, SM); else q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld).applyMatrix4(gInv);
           { const k = vk(v.x, v.y, v.z); let L = vox.get(k); if (!L) vox.set(k, L = []); L.push(v.x, v.y, v.z); }
           if (v.y > LAPTOP) continue;
           const cx = Math.round((v.x - X0) / CELL), cz = Math.round((v.z - Z0) / CELL); if (cx < 0 || cz < 0 || cx >= NX || cz >= NZ) continue; if (v.y > H[cz * NX + cx]) H[cz * NX + cx] = v.y; } }

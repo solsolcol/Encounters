@@ -418,7 +418,7 @@
      own edge pixels, so no mipmap mixes two cells (v5.11); cells[name] is [u0, v0, u1, v1], a pixel in from its edge.
      (v24.33's painted strip, makeShopRow, is retired with this: git keeps it.) */
   function makeStoreAtlas(THREE, cnv) {
-    const S = 2048, G = 10, [c, x] = sized(cnv, S, S), r = rng(5351), cells = {};
+    const S = 2048, G = 10, [c, x] = sized(cnv, S, S), r = rng(5351), cells = {}, E = [];
     const EN = (px) => `bold ${px}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
     const ZH = (px) => `bold ${px}px "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", "WenQuanYi Zen Hei", sans-serif`;
     x.fillStyle = '#26262a'; x.fillRect(0, 0, S, S);
@@ -429,8 +429,7 @@
       const X = cx + G, Y = cy + G;
       x.save(); x.beginPath(); x.rect(X, Y, w, h); x.clip(); x.translate(X, Y); draw(w, h); x.restore();
       /* the gutter: the cell's own edges stretched out into it */
-      x.drawImage(c, X, Y, w, 1, X, Y - G, w, G); x.drawImage(c, X, Y + h - 1, w, 1, X, Y + h, w, G);
-      x.drawImage(c, X, Y - G, 1, h + 2 * G, X - G, Y - G, G, h + 2 * G); x.drawImage(c, X + w - 1, Y - G, 1, h + 2 * G, X + w, Y - G, G, h + 2 * G);
+      E.push([X, Y, w, h]);
       cells[name] = [(X + 1) / S, 1 - (Y + h - 1) / S, (X + w - 1) / S, 1 - (Y + 1) / S];
       cx += w + 2 * G; rowH = Math.max(rowH, h + 2 * G);
     };
@@ -739,6 +738,10 @@
         x.fillStyle = '#5a5a60'; for (let j = 0; j < 3; j++) x.fillRect(66, y + 4 + j * 9, 50 - j * 12 - r() * 8, 4); });
       x.strokeStyle = '#1e3c78'; x.lineWidth = 4; x.strokeRect(2, 2, w - 4, h - 4);
     });
+    /* every cell's own edges stretched out into its gutter, for all of them at once when the last is drawn: the tops and the bottoms from one copy of the sheet, then the sides and the corners from a second. (Cell by cell, the canvas drawn onto itself, the browser copied the whole sheet
+       first, four times a cell: 0.9 s before the chapter's first picture on a quick chip. The same points to the last: 25 Dec 2026, tools/probes/canvasprint.mjs) */
+    { const [d, z] = sized(cnv, S, S); z.drawImage(c, 0, 0); for (const [X, Y, w, h] of E) { x.drawImage(d, X, Y, w, 1, X, Y - G, w, G); x.drawImage(d, X, Y + h - 1, w, 1, X, Y + h, w, G); }
+      z.drawImage(c, 0, 0); for (const [X, Y, w, h] of E) { x.drawImage(d, X, Y - G, 1, h + 2 * G, X - G, Y - G, G, h + 2 * G); x.drawImage(d, X + w - 1, Y - G, 1, h + 2 * G, X + w, Y - G, G, h + 2 * G); } d.width = d.height = 0; }
     return { tex: done(THREE, c, false), cells };
   }
   /* (v24.37) THE MALL'S OWN PICTURES (Chad: "Why are other stores also closed"): what the open shops round his are stocked
@@ -747,15 +750,14 @@
      packets, the tailor's bolts of cloth, the prayer-goods shop's red and gold. One sheet with gutters (the street's way,
      makeStoreAtlas), its own seeded stream; generic, no brand (v9.3) */
   function makeMallAtlas(THREE, cnv) {
-    const S = 1024, G = 8, [c, x] = sized(cnv, S, S), r = rng(6151), cells = {};
+    const S = 1024, G = 8, [c, x] = sized(cnv, S, S), r = rng(6151), cells = {}, E = [];
     x.fillStyle = '#2a2a2e'; x.fillRect(0, 0, S, S);
     let cx = 0, cy = 0, rowH = 0;
     const cell = (name, w, h, draw) => {
       if (cx + w + 2 * G > S) { cx = 0; cy += rowH; rowH = 0; }
       const X = cx + G, Y = cy + G;
       x.save(); x.beginPath(); x.rect(X, Y, w, h); x.clip(); x.translate(X, Y); draw(w, h); x.restore();
-      x.drawImage(c, X, Y, w, 1, X, Y - G, w, G); x.drawImage(c, X, Y + h - 1, w, 1, X, Y + h, w, G);
-      x.drawImage(c, X, Y - G, 1, h + 2 * G, X - G, Y - G, G, h + 2 * G); x.drawImage(c, X + w - 1, Y - G, 1, h + 2 * G, X + w, Y - G, G, h + 2 * G);
+      E.push([X, Y, w, h]);
       cells[name] = [(X + 1) / S, 1 - (Y + h - 1) / S, (X + w - 1) / S, 1 - (Y + 1) / S];
       cx += w + 2 * G; rowH = Math.max(rowH, h + 2 * G);
     };
@@ -844,6 +846,10 @@
           else if (kind < 0.8) { const ww = 22 + r() * 10, hh = 10 + r() * 14; x.fillStyle = '#f2d04a'; x.fillRect(X, y1 - 4 - hh, ww, hh); x.fillStyle = '#c89a1a'; for (let q = 0; q < hh; q += 3) x.fillRect(X, y1 - 4 - hh + q, ww, 1); X += ww + 2; }
           else { x.fillStyle = '#e8302a'; x.fillRect(X, y1 - 4 - 22, 16, 22); x.fillStyle = '#f2c030'; x.fillRect(X + 4, y1 - 4 - 16, 8, 8); X += 18; } } }
     });
+    /* every cell's own edges stretched out into its gutter, for all of them at once when the last is drawn: the tops and the bottoms from one copy of the sheet, then the sides and the corners from a second. (Cell by cell, the canvas drawn onto itself, the browser copied the whole sheet
+       first, four times a cell: 0.9 s before the chapter's first picture on a quick chip. The same points to the last: 25 Dec 2026, tools/probes/canvasprint.mjs) */
+    { const [d, z] = sized(cnv, S, S); z.drawImage(c, 0, 0); for (const [X, Y, w, h] of E) { x.drawImage(d, X, Y, w, 1, X, Y - G, w, G); x.drawImage(d, X, Y + h - 1, w, 1, X, Y + h, w, G); }
+      z.drawImage(c, 0, 0); for (const [X, Y, w, h] of E) { x.drawImage(d, X, Y - G, 1, h + 2 * G, X - G, Y - G, G, h + 2 * G); x.drawImage(d, X + w - 1, Y - G, 1, h + 2 * G, X + w, Y - G, G, h + 2 * G); } d.width = d.height = 0; }
     return { tex: done(THREE, c, false), cells };
   }
   /* (v24.37) his door mat, inside the shutter's line: red, a gold border, 出入平安 (safe going out and coming in), as a

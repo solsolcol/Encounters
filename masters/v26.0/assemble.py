@@ -30,6 +30,32 @@ E4C2_SHA1 = '58d1018748593e5642c0ccc61c76584f57194a2c'      # chapter 2 as of v2
 
 # (old, new): each `old` must occur exactly once in the assembled text
 EDITS = [
+    # (25 Dec 2026, the finale's own four edits) THE SEAMS' TWINS FOUND ONCE, WHEN A FILE IS MADE, NOT AT EVERY LOADING: a_twins.js says what and why
+    ("""    const twinMends = {};
+    function mendTwins(key, root) {
+      let n = 0;
+      root.traverse(m => {
+        if (!m.isSkinnedMesh) return;
+        const g = m.geometry, pa""",
+     """    const twinMends = {}, twinFound = {}; let twinLog = null;      // (twinFound: what the search had to find in this session, for tools/twins.mjs: nothing, while the table holds every file)
+    const twinPrint = (m, ...L) => { let h = 2166136261; const on = (x) => { h = Math.imul(h ^ x, 16777619); }; for (const a of L) { const A = a.array, b = new Uint8Array(A.buffer, A.byteOffset, A.byteLength), N = b.length & ~3; if (A.byteOffset & 3) for (let i = 0; i < N; i += 4) on(b[i] | b[i + 1] << 8 | b[i + 2] << 16 | b[i + 3] << 24); else { const w = new Uint32Array(A.buffer, A.byteOffset, N >> 2); for (let i = 0; i < w.length; i++) h = Math.imul(h ^ w[i], 16777619); } for (let i = N; i < b.length; i++) on(b[i]); on(a.count); } const B = m.skeleton ? m.skeleton.bones : []; for (const o of B) on(B.indexOf(o && o.parent)); return h >>> 0; };
+    function mendTwins(key, root) {
+      let n = 0, mk = -1;
+      root.traverse(m => {
+        if (!m.isSkinnedMesh) return; mk++;
+        const g = m.geometry, pa"""),
+    ("""        g.computeBoundingBox(); const bb = g.boundingBox;
+        const tol = 1.5e-3""",
+     """        const print = FASTTWINS ? twinPrint(m, pa, si, sw, ...(g.morphAttributes.position || [])) : 0, row = FASTTWINS && TWINS43[key] && TWINS43[key][mk];
+        if (row && row[0] === print) { const b = row[1]; if (g.boundingBox === null) g.boundingBox = new THREE.Box3(); g.boundingBox.min.set(b[0], b[1], b[2]); g.boundingBox.max.set(b[3], b[4], b[5]);
+          for (let a = 2; a < row.length; a += 2) for (let q = 0; q < 4; q++) { si.setComponent(row[a], q, si.getComponent(row[a + 1], q)); sw.setComponent(row[a], q, sw.getComponent(row[a + 1], q)); } const k = (row.length - 2) / 2; n += k; if (k) { si.needsUpdate = true; sw.needsUpdate = true; } return; }
+        g.computeBoundingBox(); const bb = g.boundingBox;
+        const tol = 1.5e-3"""),
+    ("""        const fast = FASTTWINS ? twinsFast(pa, si, sw, tol, near) : -1;""",
+     """        twinLog = [print, [bb.min.x, bb.min.y, bb.min.z, bb.max.x, bb.max.y, bb.max.z]]; const fast = FASTTWINS ? twinsFast(pa, si, sw, tol, near) : -1; if (fast >= 0) (twinFound[key] = twinFound[key] || {})[mk] = twinLog;"""),
+    ("""sw.setComponent(i, q, sw.getComponent(tw[0], q)); }
+        mine++;""", """sw.setComponent(i, q, sw.getComponent(tw[0], q)); }
+        twinLog.push(i, tw[0]); mine++;"""),
     # camAt's copy is not taken; the fit helpers call this chapter's own. Nothing to edit yet.
 ]
 

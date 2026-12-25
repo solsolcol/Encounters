@@ -425,6 +425,20 @@
      nothing (c_play.js sfx53: SND53), so a beat never waits on a sound that is not there */
   const U53_SOUNDS = ['u53amulet', 'u53appear', 'u53bang', 'u53bdawn', 'u53bell', 'u53bhall', 'u53blift', 'u53blobby', 'u53blow', 'u53breath', 'u53broom', 'u53bstreet', 'u53btn', 'u53card', 'u53cardput', 'u53chant', 'u53click', 'u53creak', 'u53ding', 'u53dog', 'u53dread', 'u53flick', 'u53gecko', 'u53heart', 'u53hit', 'u53horn', 'u53latch', 'u53lopen', 'u53lshut', 'u53m1open', 'u53mback', 'u53mdoor', 'u53mendA', 'u53mendB', 'u53mendC', 'u53mendD', 'u53mlift', 'u53moto', 'u53motor', 'u53mroom', 'u53mwalk', 'u53mynah', 'u53ping', 'u53push', 'u53ring', 'u53roar', 'u53rush', 'u53shriek', 'u53sknock', 'u53slam', 'u53slide', 'u53ssee', 'u53static', 'u53step', 'u53tap', 'u53tbell', 'u53thud', 'u53tube', 'u53visbed', 'u53vismus', 'u53visoff', 'u53vison', 'u53wail', 'u53whisp'];
   const SND53 = new Set(U53_SOUNDS);
+    /* ================================================================ THE SEAMS' TWINS, FOUND ONCE WHEN A BODY'S FILE IS MADE (25 Dec 2026, H-LOAD's measure of the wait before each chapter; the finale's own piece, masters/v33.0/parts/a_twins.js, which says it whole)
+       mendTwins (a seam's copies of one point must move as one) searched every point of every body for its twins at every loading, on every phone. Here is what it found, written by tools/twins.mjs: for each body's file, for each of its skins in the file's own order, a print of the very numbers the search reads,
+       the box round it, and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the print again and believes the row only where it is the same: a file made again without its row is searched as it always was, never wrong, only slower. MADE AGAIN BY THE ASSEMBLING ITSELF
+       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4dog 24bdf76fd1d1, p53desmond edf542656bb4, p53desmondh 4d333352414e, p53lily 19cdd22238fc, p53lilyh 9c63db8830b8, p53pim 80475229b774, p53pimh 6a2c01d5228b */
+    const TWINS53 = {
+      e4dog: { 0: [3990346950, [-0.29984435560167244, -0.7234717856379894, -1, 0.29984435560167244, 0.7234717856379894, 1], 2726, 2725, 3727, 3731, 17726, 8750, 17731, 8691, 17737, 8526, 17738, 8514, 17739, 8695, 17860, 8476, 17865, 8636, 17868, 8435, 18015, 8435, 18016, 8634] },
+      p53desmond: { 0: [1006383785, [-0.575518051698355, -1, -0.18640705587939085, 0.575518051698355, 1, 0.18640705587939085]] },
+      p53desmondh: { 0: [3526797065, [-0.575273903622547, -1, -0.18628498184148687, 0.575273903622547, 1, 0.18628498184148687]] },
+      p53lily: { 0: [2202568670, [-0.5825983458967864, -1, -0.21936704611346783, 0.5825983458967864, 1, 0.21936704611346783]] },
+      p53lilyh: { 0: [2532677280, [-0.5824762718588824, -1, -0.21936704611346783, 0.5824762718588824, 1, 0.21936704611346783]] },
+      p53pim: { 0: [25454937, [-0.5304727317117832, -1, -0.18079165013580736, 0.5304727317117832, 1, 0.18079165013580736]] },
+      p53pimh: { 0: [2415783114, [-0.5304727317117832, -1, -0.18091372417371135, 0.5304727317117832, 1, 0.18091372417371135]] }
+    };
+
   /* ================================================================ THE WORLD'S PLAN (the tracker's M5; the plan's 3, 5, 8
      and 10). Read before build(): the numbers the chapter's data and every other part take from the places. Units metres,
      y up; a Mixamo body at a turn of 0 faces +z; the lens at a yaw of 0 looks -z.
@@ -747,20 +761,24 @@
        knee carries it a metre off and three triangles of a 2 cm cap stretch into a needle across the floor. Twins at one
        place must deform as one: a vertex whose twins agree on a bone it carries no weight on at all takes their weights.
        Once a file, on the parse every clone shares; how many each file needed is kept (`stage.mends`) */
-    const twinMends = {};
+    const twinMends = {}, twinFound = {}; let twinLog = null;      // (twinFound: what the search had to find in this session, for tools/twins.mjs: nothing, while the table holds every file)
+    const twinPrint = (m, ...L) => { let h = 2166136261; const on = (x) => { h = Math.imul(h ^ x, 16777619); }; for (const a of L) { const A = a.array, b = new Uint8Array(A.buffer, A.byteOffset, A.byteLength), N = b.length & ~3; if (A.byteOffset & 3) for (let i = 0; i < N; i += 4) on(b[i] | b[i + 1] << 8 | b[i + 2] << 16 | b[i + 3] << 24); else { const w = new Uint32Array(A.buffer, A.byteOffset, N >> 2); for (let i = 0; i < w.length; i++) h = Math.imul(h ^ w[i], 16777619); } for (let i = N; i < b.length; i++) on(b[i]); on(a.count); } const B = m.skeleton ? m.skeleton.bones : []; for (const o of B) on(B.indexOf(o && o.parent)); return h >>> 0; };
     function mendTwins(key, root) {
-      let n = 0;
+      let n = 0, mk = -1;
       root.traverse(m => {
-        if (!m.isSkinnedMesh) return;
+        if (!m.isSkinnedMesh) return; mk++;
         const g = m.geometry, pa = g.attributes.position, si = g.attributes.skinIndex, sw = g.attributes.skinWeight;
         if (!pa || !si || !sw) return;
         let mine = 0;
+        const print = FASTTWINS ? twinPrint(m, pa, si, sw, ...(g.morphAttributes.position || [])) : 0, row = FASTTWINS && TWINS53[key] && TWINS53[key][mk];
+        if (row && row[0] === print) { const b = row[1]; if (g.boundingBox === null) g.boundingBox = new THREE.Box3(); g.boundingBox.min.set(b[0], b[1], b[2]); g.boundingBox.max.set(b[3], b[4], b[5]);
+          for (let a = 2; a < row.length; a += 2) for (let q = 0; q < 4; q++) { si.setComponent(row[a], q, si.getComponent(row[a + 1], q)); sw.setComponent(row[a], q, sw.getComponent(row[a + 1], q)); } const k = (row.length - 2) / 2; n += k; if (k) { si.needsUpdate = true; sw.needsUpdate = true; } return; }
         g.computeBoundingBox(); const bb = g.boundingBox;
         const tol = 1.5e-3 * Math.max(bb.max.x - bb.min.x, bb.max.y - bb.min.y, bb.max.z - bb.min.z);   // ~2.5 mm on a body
         const bones = m.skeleton ? m.skeleton.bones : [], near = (a, b2) => { const A = bones[a], B = bones[b2];
           return !A || !B || A === B || A.parent === B || B.parent === A; };   // a joint's own boundary is never mended
         if (!(tol > 0)) return;
-        const fast = FASTTWINS ? twinsFast(pa, si, sw, tol, near) : -1;
+        twinLog = [print, [bb.min.x, bb.min.y, bb.min.z, bb.max.x, bb.max.y, bb.max.z]]; const fast = FASTTWINS ? twinsFast(pa, si, sw, tol, near) : -1; if (fast >= 0) (twinFound[key] = twinFound[key] || {})[mk] = twinLog;
         if (fast >= 0) { n += fast; mine += fast; }
         else {
           const cell = (v) => Math.floor(v / tol), cells = new Map(), K = (a, b2, c) => a + ',' + b2 + ',' + c;
@@ -832,7 +850,7 @@
         const d0 = dom(tw[0]);
         if (!tw.every(j => dom(j) === d0) || weightOn(i, d0) > 0 || near(dom(i), d0)) continue;
         for (let q = 0; q < 4; q++) { si.setComponent(i, q, si.getComponent(tw[0], q)); sw.setComponent(i, q, sw.getComponent(tw[0], q)); }
-        mine++;
+        twinLog.push(i, tw[0]); mine++;
       }
       return mine;
     }
@@ -1415,11 +1433,11 @@
         if (P.hips && o.seat && (o.seat.legs || o.seat.floor || o.seat.down) && skins[0] && skins[0].skeleton) for (const name in P.acts) { if (o.seat.takes && !o.seat.takes.test(name)) continue;
           for (const k in P.acts) P.acts[k].setEffectiveWeight(k === name ? 1 : 0);
           P.acts[name].time = P.win && P.win[name] ? P.win[name][0] : 0; P.mixer.update(0); P.model.position.set(0, 0, 0); P.group.updateWorldMatrix(true, false); P.group.updateMatrixWorld(true);
-          const ys = [], feet = [];
+          const ys = [], feet = []; P.group.updateWorldMatrix(true, false); const gInv = new THREE.Matrix4().copy(P.group.matrixWorld).invert();      // (25 Dec 2026: his own place turned round once, not once a point: the same each time)
           for (const q of skins) { const pos = q.geometry.attributes.position, si = q.geometry.attributes.skinIndex, sw = q.geometry.attributes.skinWeight; if (!pos || !si || !sw || !q.skeleton) continue;
             const foot = q.skeleton.bones.map(b => /^(mixamorig:?)?(Left|Right)(Foot|Toe\w*)$/.test(b.name));
             const SM = FASTSKIN ? skinMats(q) : null;
-            for (let i = 0; i < pos.count; i++) { if (SM) skinVertex(q, i, _pv, SM); else q.getVertexPosition(i, _pv); _pv.applyMatrix4(q.matrixWorld); P.group.worldToLocal(_pv); ys.push(_pv.y);
+            for (let i = 0; i < pos.count; i++) { if (SM) skinVertex(q, i, _pv, SM); else q.getVertexPosition(i, _pv); _pv.applyMatrix4(q.matrixWorld).applyMatrix4(gInv); ys.push(_pv.y);
               let fw = 0; for (let c = 0; c < 4; c++) if (foot[si.getComponent(i, c)]) fw += sw.getComponent(i, c); if (fw >= 0.5) feet.push(_pv.y); } }
           if (ys.length < 30) { console.warn(key + ': too little skin to seat him by'); continue; }
           /* (his spot in the model's own frame: what `centre` or `ref` set for this take) */
@@ -2188,12 +2206,12 @@
     function seatDown(P, name, SE, skins) {
       const bone = (nm) => { const re = new RegExp('^(mixamorig:?)?' + nm + '$'); for (const n in P.bone) if (re.test(n)) return P.bone[n]; return null; };
       const v = new THREE.Vector3(), loc = (b) => { b.getWorldPosition(v); return P.group.worldToLocal(v.clone()); };
-      const under = [], feet = { Left: [], Right: [] };
+      const under = [], feet = { Left: [], Right: [] }; P.group.updateWorldMatrix(true, false); const gInv = new THREE.Matrix4().copy(P.group.matrixWorld).invert();
       for (const q of skins) { const pos = q.geometry.attributes.position, si = q.geometry.attributes.skinIndex, sw = q.geometry.attributes.skinWeight; if (!pos || !si || !sw || !q.skeleton) continue;
         const role = q.skeleton.bones.map(b => /^(mixamorig:?)?(Hips|(Left|Right)UpLeg)$/.test(b.name) ? 'U' : /^(mixamorig:?)?Left(Foot|Toe\w*)$/.test(b.name) ? 'Left' : /^(mixamorig:?)?Right(Foot|Toe\w*)$/.test(b.name) ? 'Right' : '');
         const SM = FASTSKIN ? skinMats(q) : null;
         for (let i = 0; i < pos.count; i++) { const w = { U: 0, Left: 0, Right: 0 }; for (let c = 0; c < 4; c++) { const r = role[si.getComponent(i, c)]; if (r) w[r] += sw.getComponent(i, c); }
-          if (w.U < 0.5 && w.Left < 0.5 && w.Right < 0.5) continue; if (SM) skinVertex(q, i, v, SM); else q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld); P.group.worldToLocal(v);
+          if (w.U < 0.5 && w.Left < 0.5 && w.Right < 0.5) continue; if (SM) skinVertex(q, i, v, SM); else q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld).applyMatrix4(gInv);
           if (w.U >= 0.5) under.push([v.y, v.z, v.x]); else feet[w.Left >= 0.5 ? 'Left' : 'Right'].push([v.x, v.y, v.z]); } }
       const H = loc(P.hips), K = SE.down, legs = { R: {}, wrote: false, keepKnee: K.knees === 'keep', tuck: K.tuck !== false };
       /* (his bottom: `hipOver` under his hip joints. Read from his skin it cannot be: his scan is his robe, and what
@@ -2400,12 +2418,12 @@
       const VC = 0.03, vox = new Map(), vk = (x, y, z) => ((Math.floor(x / VC) + 512) * 1024 + (Math.floor(y / VC) + 512)) * 1024 + (Math.floor(z / VC) + 512);
       /* (the heights are his LAP's: nothing over his hip joints by more than 30 cm is read into them. Sought nearer his
          hips, a palm's place came under his face, and the highest thing drawn there was his nose) */
-      const hipB = bone('Hips'), LAPTOP = hipB ? loc(hipB, new THREE.Vector3()).y + 0.3 : Infinity;
+      const hipB = bone('Hips'), LAPTOP = hipB ? loc(hipB, new THREE.Vector3()).y + 0.3 : Infinity; P.group.updateWorldMatrix(true, false); const gInv = new THREE.Matrix4().copy(P.group.matrixWorld).invert();
       for (const q of skins) { const pos = q.geometry.attributes.position, si = q.geometry.attributes.skinIndex, sw = q.geometry.attributes.skinWeight; if (!pos || !si || !sw || !q.skeleton) continue;
         const arm = q.skeleton.bones.map(b => /(Shoulder|Arm|Hand)|^Drape/.test(b.name));
         const SM = FASTSKIN ? skinMats(q) : null;
         for (let i = 0; i < pos.count; i++) { let a = 0; for (let c = 0; c < 4; c++) if (arm[si.getComponent(i, c)]) a += sw.getComponent(i, c); if (a > 0.3) continue;
-          if (SM) skinVertex(q, i, v, SM); else q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld); P.group.worldToLocal(v);
+          if (SM) skinVertex(q, i, v, SM); else q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld).applyMatrix4(gInv);
           { const k = vk(v.x, v.y, v.z); let L = vox.get(k); if (!L) vox.set(k, L = []); L.push(v.x, v.y, v.z); }
           if (v.y > LAPTOP) continue;
           const cx = Math.round((v.x - X0) / CELL), cz = Math.round((v.z - Z0) / CELL); if (cx < 0 || cz < 0 || cx >= NX || cz >= NZ) continue; if (v.y > H[cz * NX + cx]) H[cz * NX + cx] = v.y; } }

@@ -362,6 +362,20 @@
     return (CHANT_CAPS[name] || []).map(([a, b, f0, f1]) => ({ at: f0 * L, end: f1 * L + (f1 >= 1 ? 0.4 : 0), text: W[a], sub: W[b] }));
   }
 
+    /* ================================================================ THE SEAMS' TWINS, FOUND ONCE WHEN A BODY'S FILE IS MADE (25 Dec 2026, H-LOAD's measure of the wait before each chapter; the finale's own piece, masters/v33.0/parts/a_twins.js, which says it whole)
+       mendTwins (a seam's copies of one point must move as one) searched every point of every body for its twins at every loading, on every phone. Here is what it found, written by tools/twins.mjs: for each body's file, for each of its skins in the file's own order, a print of the very numbers the search reads,
+       the box round it, and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the print again and believes the row only where it is the same: a file made again without its row is searched as it always was, never wrong, only slower. MADE AGAIN BY THE ASSEMBLING ITSELF
+       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4pong 5567e7c41d27, e4stall 8728ba661eec, lersichin 2bdfaa2f7c48, sitangry 130e79f2281e, sitwoman 11dc3a13767a, staffman ab438a8aa176 */
+    const TWINS42 = {
+      e4pong: { 0: [1678763126, [-0.46830652790917693, -1, -0.17468794824060793, 0.46830652790917693, 1, 0.17468794824060793]] },
+      e4stall: { 0: [1890593977, [-0.543656727805414, -1, -0.2164372692037721, 0.543656727805414, 1, 0.2164372692037721]] },
+      lersichin: { 0: [1157392834, [-0.6294747764519181, -1, -0.21423993652150028, 0.6294747764519181, 1, 0.21423993652150028]] },
+      sitangry: { 0: [2447095416, [-0.8899649381637573, 0.04797401651740074, -0.08567901700735092, 0.8900150060653687, 1.75969398021698, 0.14282923936843872]], 1: [4051207144, [-0.19722753763198853, 0.07750266790390015, -0.11625708639621735, 0.19993747770786285, 1.0219385623931885, 0.14020228385925293]], 2: [2539264779, [-0.7100170254707336, 0.9420461654663086, -0.12221834808588028, 0.6774880886077881, 1.530840277671814, 0.15672647953033447]], 3: [2138444484, [-0.08612029254436493, 1.4639297723770142, -0.06889864802360535, 0.08791837841272354, 1.552598237991333, 0.060081418603658676]], 4: [1056541192, [-0.05429799109697342, 1.641102910041809, 0.10170400142669678, 0.05429799109697342, 1.6611756086349487, 0.11912606656551361]], 5: [821092696, [-0.2407316118478775, -0.0019177199574187398, -0.1128278449177742, 0.23984767496585846, 0.11986572295427322, 0.2075314223766327]], 6: [2037672439, [-0.08877939730882645, 1.5673631429672241, -0.09032031148672104, 0.0921061784029007, 1.780165672302246, 0.10956963151693344]] },
+      sitwoman: { 0: [2985475, [-0.554277169103061, -1, -0.18836024048585467, 0.554277169103061, 1, 0.18836024048585467]] },
+      staffman: { 0: [4051934157, [-1, -0.8038270210882901, -0.12634662923062837, 1, 0.8038270210882901, 0.12634662923062837]], 1: [1969912939, [-0.5716116824854274, -0.4593951231421857, -1, 0.5716116824854274, 0.4593951231421857, 1]], 2: [471122330, [-0.5705130161442915, -0.45902890102847377, -1, 0.5705130161442915, 0.45902890102847377, 1]], 3: [666738789, [-0.4617145298623615, -1, -0.1867732779931028, 0.4617145298623615, 1, 0.1867732779931028], 3860, 120, 3861, 1660], 4: [103587635, [-0.631427961058382, -1, -0.6470534379100925, 0.631427961058382, 1, 0.6470534379100925]], 5: [3375731276, [-0.9257789849543748, -0.9259010589922788, -1, 0.9257789849543748, 0.9259010589922788, 1]], 6: [1566971144, [-0.924192022461623, -0.924314096499527, -1, 0.924192022461623, 0.924314096499527, 1]], 7: [1069528602, [-0.7010101626636555, -0.3642994476149785, -1, 0.7010101626636555, 0.3642994476149785, 1]], 8: [4281998495, [-0.6966154972991119, -0.3094882045960875, -1, 0.6966154972991119, 0.3094882045960875, 1]], 9: [2071423539, [-1, -0.19275490585039826, -0.15100558488723412, 1, 0.19275490585039826, 0.15100558488723412]] }
+    };
+
+
 
   function build(ctx) {
     const { THREE, GLTFLoader, cloneSkinned, scene, camera, yaw, pitch, LOW, kit, cnv,
@@ -486,41 +500,99 @@
        knee carries it a metre off and three triangles of a 2 cm cap stretch into a needle across the floor. Twins at one
        place must deform as one: a vertex whose twins agree on a bone it carries no weight on at all takes their weights.
        Once a file, on the parse every clone shares; how many each file needed is kept (`stage.mends`) */
-    const twinMends = {};
+    const FASTTWINS = !ctx.opt || ctx.opt('fastTwins');               // (the seams' twins found by whole-number cells: twinsFast; and once, when a body's file is made: a_twins.js)
+    const twinMends = {}, twinFound = {}; let twinLog = null;      // (twinFound: what the search had to find in this session, for tools/twins.mjs: nothing, while the table holds every file)
+    const twinPrint = (m, ...L) => { let h = 2166136261; const on = (x) => { h = Math.imul(h ^ x, 16777619); }; for (const a of L) { const A = a.array, b = new Uint8Array(A.buffer, A.byteOffset, A.byteLength), N = b.length & ~3; if (A.byteOffset & 3) for (let i = 0; i < N; i += 4) on(b[i] | b[i + 1] << 8 | b[i + 2] << 16 | b[i + 3] << 24); else { const w = new Uint32Array(A.buffer, A.byteOffset, N >> 2); for (let i = 0; i < w.length; i++) h = Math.imul(h ^ w[i], 16777619); } for (let i = N; i < b.length; i++) on(b[i]); on(a.count); } const B = m.skeleton ? m.skeleton.bones : []; for (const o of B) on(B.indexOf(o && o.parent)); return h >>> 0; };
     function mendTwins(key, root) {
-      let n = 0;
+      let n = 0, mk = -1;
       root.traverse(m => {
-        if (!m.isSkinnedMesh) return;
+        if (!m.isSkinnedMesh) return; mk++;
         const g = m.geometry, pa = g.attributes.position, si = g.attributes.skinIndex, sw = g.attributes.skinWeight;
         if (!pa || !si || !sw) return;
         let mine = 0;
+        const print = FASTTWINS ? twinPrint(m, pa, si, sw, ...(g.morphAttributes.position || [])) : 0, row = FASTTWINS && TWINS42[key] && TWINS42[key][mk];
+        if (row && row[0] === print) { const b = row[1]; if (g.boundingBox === null) g.boundingBox = new THREE.Box3(); g.boundingBox.min.set(b[0], b[1], b[2]); g.boundingBox.max.set(b[3], b[4], b[5]);
+          for (let a = 2; a < row.length; a += 2) for (let q = 0; q < 4; q++) { si.setComponent(row[a], q, si.getComponent(row[a + 1], q)); sw.setComponent(row[a], q, sw.getComponent(row[a + 1], q)); } const k = (row.length - 2) / 2; n += k; if (k) { si.needsUpdate = true; sw.needsUpdate = true; } return; }
         g.computeBoundingBox(); const bb = g.boundingBox;
         const tol = 1.5e-3 * Math.max(bb.max.x - bb.min.x, bb.max.y - bb.min.y, bb.max.z - bb.min.z);   // ~2.5 mm on a body
         const bones = m.skeleton ? m.skeleton.bones : [], near = (a, b2) => { const A = bones[a], B = bones[b2];
           return !A || !B || A === B || A.parent === B || B.parent === A; };   // a joint's own boundary is never mended
         if (!(tol > 0)) return;
-        const cell = (v) => Math.floor(v / tol), cells = new Map(), K = (a, b2, c) => a + ',' + b2 + ',' + c;
-        for (let i = 0; i < pa.count; i++) {
-          const k = K(cell(pa.getX(i)), cell(pa.getY(i)), cell(pa.getZ(i)));
-          let c = cells.get(k); if (!c) cells.set(k, c = []); c.push(i);
-        }
-        const dom = (i) => { let k = 0; for (let q = 1; q < 4; q++) if (sw.getComponent(i, q) > sw.getComponent(i, k)) k = q; return si.getComponent(i, k); };
-        const weightOn = (i, bone) => { let w = 0; for (let q = 0; q < 4; q++) if (si.getComponent(i, q) === bone) w += sw.getComponent(i, q); return w; };
-        for (let i = 0; i < pa.count; i++) {
-          const x = pa.getX(i), y = pa.getY(i), z = pa.getZ(i), cx = cell(x), cy = cell(y), cz = cell(z), tw = [];
-          for (let a = -1; a <= 1; a++) for (let b2 = -1; b2 <= 1; b2++) for (let c = -1; c <= 1; c++) {
-            const l = cells.get(K(cx + a, cy + b2, cz + c)); if (!l) continue;
-            for (const j of l) if (j !== i && Math.hypot(pa.getX(j) - x, pa.getY(j) - y, pa.getZ(j) - z) <= tol) tw.push(j);
+        twinLog = [print, [bb.min.x, bb.min.y, bb.min.z, bb.max.x, bb.max.y, bb.max.z]]; const fast = FASTTWINS ? twinsFast(pa, si, sw, tol, near) : -1; if (fast >= 0) (twinFound[key] = twinFound[key] || {})[mk] = twinLog;
+        if (fast >= 0) { n += fast; mine += fast; }
+        else {
+          const cell = (v) => Math.floor(v / tol), cells = new Map(), K = (a, b2, c) => a + ',' + b2 + ',' + c;
+          for (let i = 0; i < pa.count; i++) {
+            const k = K(cell(pa.getX(i)), cell(pa.getY(i)), cell(pa.getZ(i)));
+            let c = cells.get(k); if (!c) cells.set(k, c = []); c.push(i);
           }
-          if (tw.length < 2) continue;
-          const d0 = dom(tw[0]);
-          if (!tw.every(j => dom(j) === d0) || weightOn(i, d0) > 0 || near(dom(i), d0)) continue;
-          for (let q = 0; q < 4; q++) { si.setComponent(i, q, si.getComponent(tw[0], q)); sw.setComponent(i, q, sw.getComponent(tw[0], q)); }
-          n++; mine++;
+          const dom = (i) => { let k = 0; for (let q = 1; q < 4; q++) if (sw.getComponent(i, q) > sw.getComponent(i, k)) k = q; return si.getComponent(i, k); };
+          const weightOn = (i, bone) => { let w = 0; for (let q = 0; q < 4; q++) if (si.getComponent(i, q) === bone) w += sw.getComponent(i, q); return w; };
+          for (let i = 0; i < pa.count; i++) {
+            const x = pa.getX(i), y = pa.getY(i), z = pa.getZ(i), cx = cell(x), cy = cell(y), cz = cell(z), tw = [];
+            for (let a = -1; a <= 1; a++) for (let b2 = -1; b2 <= 1; b2++) for (let c = -1; c <= 1; c++) {
+              const l = cells.get(K(cx + a, cy + b2, cz + c)); if (!l) continue;
+              for (const j of l) if (j !== i && Math.hypot(pa.getX(j) - x, pa.getY(j) - y, pa.getZ(j) - z) <= tol) tw.push(j);
+            }
+            if (tw.length < 2) continue;
+            const d0 = dom(tw[0]);
+            if (!tw.every(j => dom(j) === d0) || weightOn(i, d0) > 0 || near(dom(i), d0)) continue;
+            for (let q = 0; q < 4; q++) { si.setComponent(i, q, si.getComponent(tw[0], q)); sw.setComponent(i, q, sw.getComponent(tw[0], q)); }
+            n++; mine++;
+          }
         }
         if (mine) { si.needsUpdate = true; sw.needsUpdate = true; }
       });
       if (n) twinMends[key] = n;
+    }
+
+    /* (v26.11, FASTTWINS: the speed-ups' third, the load's own work. The search above built a text key for every vertex and
+       twenty-seven more for its neighbours' cells, on every vertex of every body file: 31 of the 96 seconds this box took
+       to reach play. Here the same cells, of the same Math.floor(v / tol), are keyed by one exact whole number (the three
+       cell numbers in mixed radix over the file's own range of cells, -0 the same as 0 as the text was), each cell's list
+       in the vertices' own order, the neighbours visited in the same order, each position read once (the same doubles
+       getX gives), the same distance test: so every vertex finds the same twins in the same order and is mended with the
+       same weights. A file with a coordinate that is not a finite number takes the search above. `?opt=fastTwins:0`
+       takes it always; the proof hashes every mended skin both ways (stage.twinHash)) */
+    function twinsFast(pa, si, sw, tol, near) {
+      const N = pa.count, X = new Float64Array(N), Y = new Float64Array(N), Z = new Float64Array(N), C = new Float64Array(3 * N);
+      let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity;
+      for (let i = 0; i < N; i++) {
+        const x = pa.getX(i), y = pa.getY(i), z = pa.getZ(i);
+        if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(z)) return -1;
+        X[i] = x; Y[i] = y; Z[i] = z;
+        const cx = Math.floor(x / tol), cy = Math.floor(y / tol), cz = Math.floor(z / tol);
+        C[3 * i] = cx; C[3 * i + 1] = cy; C[3 * i + 2] = cz;
+        if (cx < x0) x0 = cx; if (cx > x1) x1 = cx; if (cy < y0) y0 = cy; if (cy > y1) y1 = cy; if (cz < z0) z0 = cz; if (cz > z1) z1 = cz;
+      }
+      if (!(N > 0)) return 0;
+      const sy = y1 - y0 + 3, sz = z1 - z0 + 3;
+      if (!((x1 - x0 + 3) * sy * sz < 4503599627370496)) return -1;          // (2^52: every key an exact whole number)
+      const key = (a, b2, c) => ((a - x0 + 1) * sy + (b2 - y0 + 1)) * sz + (c - z0 + 1);
+      const cells = new Map();
+      for (let i = 0; i < N; i++) { const k = key(C[3 * i], C[3 * i + 1], C[3 * i + 2]); let c = cells.get(k); if (!c) cells.set(k, c = []); c.push(i); }
+      const dom = (i) => { let k = 0; for (let q = 1; q < 4; q++) if (sw.getComponent(i, q) > sw.getComponent(i, k)) k = q; return si.getComponent(i, k); };
+      const weightOn = (i, bone) => { let w = 0; for (let q = 0; q < 4; q++) if (si.getComponent(i, q) === bone) w += sw.getComponent(i, q); return w; };
+      /* (a neighbour's key is the vertex's own plus a fixed whole number, in the old order: a, then b2, then c, each -1 to
+         1; and the distance test is decided by the squares where they are clear of tol by a millionth of a millionth,
+         Math.hypot only in between, so every decision is Math.hypot's own) */
+      const syz = sy * sz, OFF = [], t2 = tol * tol, t2lo = t2 * (1 - 1e-9), t2hi = t2 * (1 + 1e-9);
+      for (let a = -1; a <= 1; a++) for (let b2 = -1; b2 <= 1; b2++) for (let c = -1; c <= 1; c++) OFF.push(a * syz + b2 * sz + c);
+      let mine = 0; const tw = [];
+      for (let i = 0; i < N; i++) {
+        const x = X[i], y = Y[i], z = Z[i], kc = key(C[3 * i], C[3 * i + 1], C[3 * i + 2]); tw.length = 0;
+        for (let o = 0; o < 27; o++) {
+          const l = cells.get(kc + OFF[o]); if (!l) continue;
+          for (const j of l) { if (j === i) continue; const dx = X[j] - x, dy = Y[j] - y, dz = Z[j] - z, q = dx * dx + dy * dy + dz * dz;
+            if (q > t2hi) continue; if (q < t2lo || Math.hypot(dx, dy, dz) <= tol) tw.push(j); }
+        }
+        if (tw.length < 2) continue;
+        const d0 = dom(tw[0]);
+        if (!tw.every(j => dom(j) === d0) || weightOn(i, d0) > 0 || near(dom(i), d0)) continue;
+        for (let q = 0; q < 4; q++) { si.setComponent(i, q, si.getComponent(tw[0], q)); sw.setComponent(i, q, sw.getComponent(tw[0], q)); }
+        twinLog.push(i, tw[0]); mine++;
+      }
+      return mine;
     }
 
     /* ============================================== HIS SHOP (chapter 1's World S, copied: CP3, §6.2)
@@ -4072,16 +4144,24 @@
       /* (v25.2) on the real notebook (its pages bow up from the spine), the page is laid ON its pages: a grid each of
          whose points is dropped onto the page below it, a millimetre and a half over it (a flat sheet floated over the
          dip at the spine). Done once, when the model lands, under the curtain */
+      /* (25 Dec 2026, R239: the wait) WHERE MANY RAYS THAT FALL STRAIGHT DOWN MEET A MODEL: the library's own answer, ray by ray, each asked only of the triangles that lie over or under it, in the model's own order: the same numbers to the last bit. (All 441 through all 40,000 triangles of the book were 8 to 12 s of a slow phone's
+         wait.) `O` where each begins, in the world; `meshes` stand where they stand; -> what each meets first, or undefined */
+      const fallOn = (meshes, O) => { const C = 0.01, cells = new Map(), hits = O.map(() => []), rc = new THREE.Raycaster(), dn = new THREE.Vector3(0, -1, 0), v = new THREE.Vector3(), cell = (x, z) => Math.floor(x / C) * 100003 + Math.floor(z / C);
+        O.forEach((o, r) => { const k = cell(o.x, o.z); if (cells.has(k)) cells.get(k).push(r); else cells.set(k, [r]); });
+        for (const m of meshes) { const g = m.geometry, P = g.attributes.position, ix = g.index, n = ix ? ix.count : P.count, X = new Float64Array(P.count), Z = new Float64Array(P.count), L = O.map(() => null);
+          if (Array.isArray(m.material) || g.morphAttributes.position) { O.forEach((o, r) => { rc.set(o, dn); m.raycast(rc, hits[r]); }); continue; }
+          for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(m.matrixWorld); X[i] = v.x; Z[i] = v.z; }
+          for (let i = 0; i + 2 < n; i += 3) { const a = ix ? ix.getX(i) : i, b = ix ? ix.getX(i + 1) : i + 1, c = ix ? ix.getX(i + 2) : i + 2, e = 1e-5, x0 = Math.min(X[a], X[b], X[c]) - e, x1 = Math.max(X[a], X[b], X[c]) + e, z0 = Math.min(Z[a], Z[b], Z[c]) - e, z1 = Math.max(Z[a], Z[b], Z[c]) + e;
+            for (let p = Math.floor(x0 / C); p <= Math.floor(x1 / C); p++) for (let q = Math.floor(z0 / C); q <= Math.floor(z1 / C); q++) for (const r of cells.get(p * 100003 + q) || []) if (O[r].x >= x0 && O[r].x <= x1 && O[r].z >= z0 && O[r].z <= z1) (L[r] = L[r] || []).push(a, b, c); }
+          if (!g.boundingSphere) g.computeBoundingSphere(); const t = new THREE.Mesh(new THREE.BufferGeometry(), m.material); t.geometry.setAttribute('position', P); t.geometry.boundingSphere = g.boundingSphere; t.matrixWorld.copy(m.matrixWorld);
+          O.forEach((o, r) => { if (!L[r]) return; t.geometry.setIndex(L[r]); rc.set(o, dn); t.raycast(rc, hits[r]); }); }
+        return hits.map(h => h.sort((a, b) => a.distance - b.distance)[0]); };
       const onBook = (m) => {
         const bk = shop.ledger; bk.updateWorldMatrix(true, true);
-        const g = new THREE.PlaneGeometry(0.42, 0.28, 48, 8), pos = g.attributes.position, rc = new THREE.Raycaster();
+        const g = new THREE.PlaneGeometry(0.42, 0.28, 48, 8), pos = g.attributes.position;
         const meshes = []; m.traverse(c => { if (c.isMesh) meshes.push(c); });
-        const o = new THREE.Vector3(), dn = new THREE.Vector3(0, -1, 0);
-        for (let i = 0; i < pos.count; i++) {
-          o.set(-pos.getX(i), 0.3, pos.getY(i)); bk.localToWorld(o); rc.set(o, dn);   // the plane's (x, y) is the book's (-x, z)
-          const hit = rc.intersectObjects(meshes, false)[0];
-          pos.setZ(i, (hit ? bk.worldToLocal(hit.point).y : 0.04) + 0.0015 - pg.position.y);
-        }
+        const O = Array.from({ length: pos.count }, (_, i) => bk.localToWorld(new THREE.Vector3(-pos.getX(i), 0.3, pos.getY(i))));   // the plane's (x, y) is the book's (-x, z)
+        fallOn(meshes, O).forEach((hit, i) => pos.setZ(i, (hit ? bk.worldToLocal(hit.point).y : 0.04) + 0.0015 - pg.position.y));
         g.computeVertexNormals(); pg.geometry.dispose(); pg.geometry = g;
       };
       if (shop.ledger.userData.book) onBook(shop.ledger.userData.book); else shop.ledger.userData.onBook = onBook;
@@ -5965,15 +6045,14 @@
      packets, the tailor's bolts of cloth, the prayer-goods shop's red and gold. One sheet with gutters (the street's way,
      makeStoreAtlas), its own seeded stream; generic, no brand (v9.3) */
   function makeMallAtlas(THREE, cnv) {
-    const S = 1024, G = 8, [c, x] = sized(cnv, S, S), r = rng(6151), cells = {};
+    const S = 1024, G = 8, [c, x] = sized(cnv, S, S), r = rng(6151), cells = {}, E = [];
     x.fillStyle = '#2a2a2e'; x.fillRect(0, 0, S, S);
     let cx = 0, cy = 0, rowH = 0;
     const cell = (name, w, h, draw) => {
       if (cx + w + 2 * G > S) { cx = 0; cy += rowH; rowH = 0; }
       const X = cx + G, Y = cy + G;
       x.save(); x.beginPath(); x.rect(X, Y, w, h); x.clip(); x.translate(X, Y); draw(w, h); x.restore();
-      x.drawImage(c, X, Y, w, 1, X, Y - G, w, G); x.drawImage(c, X, Y + h - 1, w, 1, X, Y + h, w, G);
-      x.drawImage(c, X, Y - G, 1, h + 2 * G, X - G, Y - G, G, h + 2 * G); x.drawImage(c, X + w - 1, Y - G, 1, h + 2 * G, X + w, Y - G, G, h + 2 * G);
+      E.push([X, Y, w, h]);
       cells[name] = [(X + 1) / S, 1 - (Y + h - 1) / S, (X + w - 1) / S, 1 - (Y + 1) / S];
       cx += w + 2 * G; rowH = Math.max(rowH, h + 2 * G);
     };
@@ -6062,6 +6141,10 @@
           else if (kind < 0.8) { const ww = 22 + r() * 10, hh = 10 + r() * 14; x.fillStyle = '#f2d04a'; x.fillRect(X, y1 - 4 - hh, ww, hh); x.fillStyle = '#c89a1a'; for (let q = 0; q < hh; q += 3) x.fillRect(X, y1 - 4 - hh + q, ww, 1); X += ww + 2; }
           else { x.fillStyle = '#e8302a'; x.fillRect(X, y1 - 4 - 22, 16, 22); x.fillStyle = '#f2c030'; x.fillRect(X + 4, y1 - 4 - 16, 8, 8); X += 18; } } }
     });
+    /* every cell's own edges stretched out into its gutter, for all of them at once when the last is drawn: the tops and the bottoms from one copy of the sheet, then the sides and the corners from a second. (Cell by cell, the canvas drawn onto itself, the browser copied the whole sheet
+       first, four times a cell: 0.9 s before the chapter's first picture on a quick chip. The same points to the last: 25 Dec 2026, tools/probes/canvasprint.mjs) */
+    { const [d, z] = sized(cnv, S, S); z.drawImage(c, 0, 0); for (const [X, Y, w, h] of E) { x.drawImage(d, X, Y, w, 1, X, Y - G, w, G); x.drawImage(d, X, Y + h - 1, w, 1, X, Y + h, w, G); }
+      z.drawImage(c, 0, 0); for (const [X, Y, w, h] of E) { x.drawImage(d, X, Y - G, 1, h + 2 * G, X - G, Y - G, G, h + 2 * G); x.drawImage(d, X + w - 1, Y - G, 1, h + 2 * G, X + w, Y - G, G, h + 2 * G); } d.width = d.height = 0; }
     return { tex: done(THREE, c, false), cells };
   }
   /* (v24.37) his door mat, inside the shutter's line: red, a gold border, 出入平安 (safe going out and coming in), as a

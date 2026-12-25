@@ -294,13 +294,17 @@
       if (main && K.hem != null) rep.hem = crossHem(P, main, K.hem);
       armsBack(P); P.cross = K;
     }
+    /* (v34.0, 24 Dec 2026, H-SPEED) WHO IS PUT AWAY IS NOT WALKED. The place of every bone in the scene is gone through on every drawing, shown or not: of this chapter's 4,650 things 2,300 are bones of people who are put away, and 1,700 a crowd's drivers'. In a film and in play a hidden person's are left alone until he is
+       shown again or somebody asks for one (the engine knows by itself which places have grown old), and a driver's until it has been posed again */
+    function restsUnseen(P) { const g = P.group, go = g.updateMatrixWorld; P.posed = true;
+      g.updateMatrixWorld = function (all) { if (!all && (P.driver ? P.lazy && !P.posed : !this.visible)) { const st = getState(); if (st === 'play' || st === 'cine') return; } P.posed = false; go.call(this, all); }; }
     function mkPerson(key, x, z, ry, o = {}) {
       const P = { key, o, group: new THREE.Group(), ready: false, acts: {}, w: {}, off: {}, offY: {}, cur: o.take || 'Idle_3', fade: 0.4, win: o.win || null,
                   mixer: null, model: null, head: null, hips: null, bone: {}, lv: [null, null, null, null], lvNow: -1, force: null, members: [],
                   hidden: !!o.hidden, driver: !!o.driver, filmT: null, rate: o.rate || 1, phase: o.phase || 0, clock: (o.phase || 0) * 10, then: [],
                   span: null, gaze: null, gazeK: 0, rest: { take: o.take || 'Idle_3', win: o.win ? Object.assign({}, o.win) : null }, talkTake: o.talk || null, actN: 0 };
       P.group.position.set(x, o.y || 0, z); P.group.rotation.y = ry; P.group.visible = false; (o.parent || world).add(P.group);
-      people.push(P);
+      people.push(P); restsUnseen(P);
       if (!have(key)) { waiting.add(key); return P; }
       if (o.cross && o.cross.lap && !have(o.cross.lap)) waiting.add(o.cross.lap);
       (o.cross && o.cross.lap && have(o.cross.lap) ? Promise.all([parseOnce(key), parseOnce(o.cross.lap)]).then(([body, lap]) => { P.lapSrc = lap; return body; }) : parseOnce(key)).then(({ scene: src, animations }) => {
@@ -372,11 +376,11 @@
         if (P.hips && o.seat && (o.seat.legs || o.seat.floor || o.seat.down) && skins[0] && skins[0].skeleton) for (const name in P.acts) { if (o.seat.takes && !o.seat.takes.test(name)) continue;
           for (const k in P.acts) P.acts[k].setEffectiveWeight(k === name ? 1 : 0);
           P.acts[name].time = P.win && P.win[name] ? P.win[name][0] : 0; P.mixer.update(0); P.model.position.set(0, 0, 0); P.group.updateWorldMatrix(true, false); P.group.updateMatrixWorld(true);
-          const ys = [], feet = [];
+          const ys = [], feet = []; P.group.updateWorldMatrix(true, false); const gInv = new THREE.Matrix4().copy(P.group.matrixWorld).invert();      // (25 Dec 2026: his own place turned round once, not once a point: the same each time)
           for (const q of skins) { const pos = q.geometry.attributes.position, si = q.geometry.attributes.skinIndex, sw = q.geometry.attributes.skinWeight; if (!pos || !si || !sw || !q.skeleton) continue;
             const foot = q.skeleton.bones.map(b => /^(mixamorig:?)?(Left|Right)(Foot|Toe\w*)$/.test(b.name));
             const SM = FASTSKIN ? skinMats(q) : null;
-            for (let i = 0; i < pos.count; i++) { if (SM) skinVertex(q, i, _pv, SM); else q.getVertexPosition(i, _pv); _pv.applyMatrix4(q.matrixWorld); P.group.worldToLocal(_pv); ys.push(_pv.y);
+            for (let i = 0; i < pos.count; i++) { if (SM) skinVertex(q, i, _pv, SM); else q.getVertexPosition(i, _pv); _pv.applyMatrix4(q.matrixWorld).applyMatrix4(gInv); ys.push(_pv.y);
               let fw = 0; for (let c = 0; c < 4; c++) if (foot[si.getComponent(i, c)]) fw += sw.getComponent(i, c); if (fw >= 0.5) feet.push(_pv.y); } }
           if (ys.length < 30) { console.warn(key + ': too little skin to seat him by'); continue; }
           /* (his spot in the model's own frame: what `centre` or `ref` set for this take) */
@@ -644,7 +648,7 @@
       const M = H.take[best].M, kk = 1 - Math.min(1, cut);
       if (NOGARB) { const L = H.bones; for (let j = 0; j < L.length; j++) { const b = L[j]; _hdQ.copy(b.quaternion); b.quaternion.copy(M[j]).slerp(_hdQ, kk); } }
       else H.bones.forEach((b, j) => { _hdQ.copy(b.quaternion); b.quaternion.copy(M[j]).slerp(_hdQ, kk); });
-      H.bones[0].updateWorldMatrix(false, true);
+      if (!P.driver) H.bones[0].updateWorldMatrix(false, true);
     }
     /* THE SHOULDERS LET DOWN (o.shoulders: { take: k }; v26.8, Chad, 13 Nov 2026: "ton's natural resting posture while
        standing, has his shoulders very raised and tensed up, make it look more natural"). Measured (tools/probes/
@@ -693,7 +697,7 @@
         R.cl.quaternion.slerp(_sdq2, k);
         /* the upper arm: the same turn against the collar bone's parent as before (old collar * old arm = new collar * new arm) */
         R.up.quaternion.copy(R.cl.quaternion).invert().multiply(R.scl).multiply(R.sup);
-        R.cl.updateWorldMatrix(false, true);
+        if (!P.driver) R.cl.updateWorldMatrix(false, true);
       }
       H.on = true;
     }
@@ -702,7 +706,7 @@
       let i = 1; while (i < n - 1 && ts[i] < t) i++; const u = (t - ts[i - 1]) / (ts[i] - ts[i - 1]); return V[i - 1] + (V[i] - V[i - 1]) * u;
     }
     function personSettle(P) {
-      if (!P.model) return; let ox = 0, oz = 0, oy = 0, rk = 0;
+      if (!P.model) return; P.posed = true; let ox = 0, oz = 0, oy = 0, rk = 0;       // (posed: it is moved here, so it is gone through again: restsUnseen)
       /* (o.sink: a body's own measure for a take: the same written walk lays one dancer's feet 2.5 cm under the turf and
          the other's 1 cm over it: gait.mjs, each ankle against where it stands at rest) */
       const SK = P.o.sink;
@@ -732,6 +736,7 @@
       if (!P) return false;
       if (!P.ready) { P.cur = name; P.then.push(() => take(P, name, 0, restart)); return true; }
       if (!P.acts[name]) { console.warn(P.key + ' has no take ' + name); return false; }
+      if (P.owed > 0) poseOwed(P);                                              // (time still owed to a crowd's driver belongs to the takes as they were: poseOwed)
       if (restart || P.cur !== name) { if (restart || P.w[name] < 0.01) P.acts[name].time = 0; }
       if (P.span && P.span.name !== name) P.span = null;
       if (!(P.win && P.win[name]) && !(P.span && P.span.name === name)) P.acts[name].timeScale = 1;       // (a take once windowed runs again when its window is gone)
@@ -751,13 +756,14 @@
     function pose(P, name, t, loop = false, name2 = null, k2 = 0, t2 = 0, name3 = null, k3 = 0, t3 = 0) {
       if (!P || !P.ready) return;
       if (!P.acts[name]) { noTake(P, name); return; }
+      if (P.owed > 0) poseOwed(P);
       if (name2 && !P.acts[name2]) noTake(P, name2);
       if (name3 && !P.acts[name3]) noTake(P, name3);
       for (const k in P.acts) { const w = k === name ? 1 - (name2 ? k2 : 0) - (name3 ? k3 : 0) : (k === name2 ? k2 : (k === name3 ? k3 : 0)); P.w[k] = w; P.acts[k].setEffectiveWeight(w); }
       const A = P.acts[name], d = A.getClip().duration; A.time = loop ? ((t % d) + d) % d : Math.max(0, Math.min(d - 1e-3, t));
       if (name2 && P.acts[name2]) { const A2 = P.acts[name2], d2 = A2.getClip().duration; A2.time = Math.max(0, Math.min(d2 - 1e-3, t2)); }
       if (name3 && P.acts[name3]) { const A3 = P.acts[name3], d3 = A3.getClip().duration; A3.time = Math.max(0, Math.min(d3 - 1e-3, t3)); }
-      P.cur = name; P.filmT = t; armsBack(P); personSettle(P); P.mixer.update(0);
+      P.cur = name; P.filmT = t; P.posed = true; armsBack(P); personSettle(P); P.mixer.update(0);
       if (P.hd) headDampLay(P);
       if (P.shd) shouldersLay(P);
       if (P.restLegs) seatLegsLay(P);
@@ -769,7 +775,9 @@
     function put(P, x, z, ry, y = hallGround(x, z)) { if (!P) return; P.group.position.set(x, y, z); if (ry != null) P.group.rotation.y = ry; }
     const faceTo = (x, z, tx, tz) => Math.atan2(tx - x, tz - z);                 // the turn that faces a +z-facing body at a point
     /* every frame of play: weights eased on the wall clock, takes run, bodies settled */
+    let turnsSeen = -1;
     function peopleTick(wdt, live) {
+      const turns = ctx.cullTurns ? ctx.cullTurns() : -1, drawn = turns !== turnsSeen; turnsSeen = turns;      // (has anything been drawn since the last tick)
       for (const P of people) {
         if (!P.ready || (!P.group.visible && !P.driver) || (P.driver && P.idle)) continue;
         if (P.filmT != null && !live) continue;                                  // a film holds its people where it posed them
@@ -781,7 +789,16 @@
         P.clock += wdt * P.rate; windowTime(P);
         if (P.span) spanTick(P, wdt);
         if (P.rise) personSettle(P);
-        armsBack(P);
+        /* (v34.0, 24 Dec 2026, H-SPEED) A CROWD'S DRIVER IS POSED ONLY FOR SOMEBODY IN THE PICTURE. Its clock, its takes' weights and its place in a bow go on as ever; the bones themselves, the dearest thing in this chapter's frame (two dozen bodies, a tenth of a millisecond each on a fast machine), wait until the
+           engine finds one of its members in the picture of the drawing about to be made (memberSkin: cullBySphere's `seen`), and are then laid for that very moment, with all the time that has gone by since the last. Nobody else reads a driver's bones: it stands at the world's origin and is never drawn */
+        if (P.lazy && drawn && wdt > 0) { P.owed += wdt; continue; }           // (where nothing is drawn, as when the net or the motion check steps the game without a picture, nobody would ask for it: it is posed here, as ever; and so is a step of no length, which only a test makes: a head's calming, headDampLay, is laid once more in each)
+        const w = P.owed > 0 ? P.owed + wdt : wdt; P.owed = 0; poseNow(P, w);
+      }
+    }
+    function poseOwed(P) { if (!(P.owed > 0) || !P.ready || P.filmT != null) return; const w = P.owed; P.owed = 0; poseNow(P, w); }
+    /* a body laid for this moment, `wdt` seconds after it was last */
+    function poseNow(P, wdt) {
+        P.posed = true; armsBack(P);
         P.mixer.update(wdt * P.rate);
         if (P.hd) headDampLay(P);
         if (P.shd) shouldersLay(P);
@@ -790,7 +807,6 @@
         if (P.restLegs) seatLegsLay(P);
         if (P.restHands && !(P.layK > 0)) restHandsLay(P);
         if (!P.htLate) handsTrue(P);
-      }
     }
     /* A TAKE PLAYED ONCE between two of its own moments, over `secs` seconds, eased at both ends (t1 may be before t0:
        a rise played backwards is a sitting down), then HELD on a small window at its end (o.hold: seconds of the take,
@@ -1106,12 +1122,12 @@
     function seatDown(P, name, SE, skins) {
       const bone = (nm) => { const re = new RegExp('^(mixamorig:?)?' + nm + '$'); for (const n in P.bone) if (re.test(n)) return P.bone[n]; return null; };
       const v = new THREE.Vector3(), loc = (b) => { b.getWorldPosition(v); return P.group.worldToLocal(v.clone()); };
-      const under = [], feet = { Left: [], Right: [] };
+      const under = [], feet = { Left: [], Right: [] }; P.group.updateWorldMatrix(true, false); const gInv = new THREE.Matrix4().copy(P.group.matrixWorld).invert();
       for (const q of skins) { const pos = q.geometry.attributes.position, si = q.geometry.attributes.skinIndex, sw = q.geometry.attributes.skinWeight; if (!pos || !si || !sw || !q.skeleton) continue;
         const role = q.skeleton.bones.map(b => /^(mixamorig:?)?(Hips|(Left|Right)UpLeg)$/.test(b.name) ? 'U' : /^(mixamorig:?)?Left(Foot|Toe\w*)$/.test(b.name) ? 'Left' : /^(mixamorig:?)?Right(Foot|Toe\w*)$/.test(b.name) ? 'Right' : '');
         const SM = FASTSKIN ? skinMats(q) : null;
         for (let i = 0; i < pos.count; i++) { const w = { U: 0, Left: 0, Right: 0 }; for (let c = 0; c < 4; c++) { const r = role[si.getComponent(i, c)]; if (r) w[r] += sw.getComponent(i, c); }
-          if (w.U < 0.5 && w.Left < 0.5 && w.Right < 0.5) continue; if (SM) skinVertex(q, i, v, SM); else q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld); P.group.worldToLocal(v);
+          if (w.U < 0.5 && w.Left < 0.5 && w.Right < 0.5) continue; if (SM) skinVertex(q, i, v, SM); else q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld).applyMatrix4(gInv);
           if (w.U >= 0.5) under.push([v.y, v.z, v.x]); else feet[w.Left >= 0.5 ? 'Left' : 'Right'].push([v.x, v.y, v.z]); } }
       const H = loc(P.hips), K = SE.down, legs = { R: {}, wrote: false, keepKnee: K.knees === 'keep', tuck: K.tuck !== false };
       /* (his bottom: `hipOver` under his hip joints. Read from his skin it cannot be: his scan is his robe, and what
@@ -1317,12 +1333,12 @@
       const VC = 0.03, vox = new Map(), vk = (x, y, z) => ((Math.floor(x / VC) + 512) * 1024 + (Math.floor(y / VC) + 512)) * 1024 + (Math.floor(z / VC) + 512);
       /* (the heights are his LAP's: nothing over his hip joints by more than 30 cm is read into them. Sought nearer his
          hips, a palm's place came under his face, and the highest thing drawn there was his nose) */
-      const hipB = bone('Hips'), LAPTOP = hipB ? loc(hipB, new THREE.Vector3()).y + 0.3 : Infinity;
+      const hipB = bone('Hips'), LAPTOP = hipB ? loc(hipB, new THREE.Vector3()).y + 0.3 : Infinity; P.group.updateWorldMatrix(true, false); const gInv = new THREE.Matrix4().copy(P.group.matrixWorld).invert();
       for (const q of skins) { const pos = q.geometry.attributes.position, si = q.geometry.attributes.skinIndex, sw = q.geometry.attributes.skinWeight; if (!pos || !si || !sw || !q.skeleton) continue;
         const arm = q.skeleton.bones.map(b => /(Shoulder|Arm|Hand)/.test(b.name));
         const SM = FASTSKIN ? skinMats(q) : null;
         for (let i = 0; i < pos.count; i++) { let a = 0; for (let c = 0; c < 4; c++) if (arm[si.getComponent(i, c)]) a += sw.getComponent(i, c); if (a > 0.3) continue;
-          if (SM) skinVertex(q, i, v, SM); else q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld); P.group.worldToLocal(v);
+          if (SM) skinVertex(q, i, v, SM); else q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld).applyMatrix4(gInv);
           { const k = vk(v.x, v.y, v.z); let L = vox.get(k); if (!L) vox.set(k, L = []); L.push(v.x, v.y, v.z); }
           if (v.y > LAPTOP) continue;
           const cx = Math.round((v.x - X0) / CELL), cz = Math.round((v.z - Z0) / CELL); if (cx < 0 || cz < 0 || cx >= NX || cz >= NZ) continue; if (v.y > H[cz * NX + cx]) H[cz * NX + cx] = v.y; } }
@@ -1570,12 +1586,15 @@
     /* (the class of v26.1's first taper: a point that is not a number never reaches a bone. Once NaN is written into an
        arm it stays there, for the take does not write it back, and the arm is not drawn; so it is refused, and said) */
     const armBad = new Set();
+    /* (v34.0, H-SPEED: NOBODY READS A BONE OF A CROWD'S DRIVER BEFORE IT IS DRAWN. So while its arms are laid (`lean`) only the bones from its body to the hand are worked out, once each: 25 places an arm where the whole body, the arm and its fifteen finger bones were gone through ten times over, 250. The numbers are the same to the last bit) */
+    let lean = false; const _wqV = new THREE.Vector3(), _wqS = new THREE.Vector3(), worldQuat = (b, q) => { if (lean) { b.matrixWorld.decompose(_wqV, q, _wqS); return q; } return b.getWorldQuaternion(q); };
+    function armDown(a, from) { if (!a.path) { a.path = []; for (let b = a.hand; b; b = b.parent) { a.path.unshift(b); if (b === a.up) break; } } let on = false; for (const b of a.path) { on = on || b === from; if (on) b.updateWorldMatrix(b === a.up && from === a.up && !a.upSet, false); } }
     function armHinge(a, target, pdir) {
       if (!(Number.isFinite(target.x + target.y + target.z) && Number.isFinite(pdir.x + pdir.y + pdir.z))) {
         if (!armBad.has(a)) { armBad.add(a); console.warn('armHinge: a target that is not a number, refused'); } return; }
       const G = a.hinge; if (!G) { armTo(a, target, _ahP.copy(target).add(pdir)); return; }
-      a.up.updateWorldMatrix(true, true);
-      a.up.getWorldPosition(_ahS); a.fore.getWorldPosition(_ahE); a.hand.getWorldPosition(_ahW);
+      if (lean) { a.upSet = false; armDown(a, a.up); _ahS.setFromMatrixPosition(a.up.matrixWorld); _ahE.setFromMatrixPosition(a.fore.matrixWorld); _ahW.setFromMatrixPosition(a.hand.matrixWorld); }
+      else { a.up.updateWorldMatrix(true, true); a.up.getWorldPosition(_ahS); a.fore.getWorldPosition(_ahE); a.hand.getWorldPosition(_ahW); }
       const la = _ahS.distanceTo(_ahE), lb = _ahE.distanceTo(_ahW);
       _ahT.copy(target).sub(_ahS); const d0 = _ahT.length(); if (d0 < 1e-5 || la < 1e-5 || lb < 1e-5) return;
       _ahT.divideScalar(d0); const d = THREE.MathUtils.clamp(d0, Math.abs(la - lb) + 1e-3, la + lb - 1e-3);
@@ -1586,10 +1605,10 @@
       _ahV.copy(_ahT).multiplyScalar(d).addScaledVector(_ahU, -la).normalize();          // the forearm's line
       _ahZl.crossVectors(G.uL, G.h);
       _ahM.makeBasis(_ahU, _ahH, _ahZ); _ahM2.makeBasis(G.uL, G.h, _ahZl).transpose(); _ahM.multiply(_ahM2);
-      _ahQ.setFromRotationMatrix(_ahM); a.up.parent.getWorldQuaternion(_ahQp); a.up.quaternion.copy(_ahQ.premultiply(_ahQp.invert()));
-      a.up.updateWorldMatrix(false, true);
+      _ahQ.setFromRotationMatrix(_ahM); worldQuat(a.up.parent, _ahQp); a.up.quaternion.copy(_ahQ.premultiply(_ahQp.invert()));
+      if (!lean) a.up.updateWorldMatrix(false, true);
       a.fore.quaternion.setFromAxisAngle(G.h, Math.acos(THREE.MathUtils.clamp(_ahU.dot(_ahV), -1, 1))).multiply(G.rest);
-      a.fore.updateWorldMatrix(false, true);
+      if (lean) { a.upSet = true; armDown(a, a.up); } else a.fore.updateWorldMatrix(false, true);
     }
     /* (every frame, after the take has posed him) */
     /* (laid while he RESTS, by the rest take's weight: v26.3, the brown hermit, whose films bless with his hands (handson,
@@ -1604,14 +1623,15 @@
       /* (v26.18: hands laid for one take only (a kneel), whatever the person's rest is: kneelHands) */
       if (RH.only) { share = 0; for (const k in P.w) if (RH.only.test(k)) share += P.w[k]; share = Math.min(1, share); }
       if (!(share > 0.001)) return;
-      P.group.updateWorldMatrix(true, true); P.group.getWorldQuaternion(_rhQ);
+      lean = P.driver; if (lean) for (const sd in RH.R) if (!A[sd].hinge) lean = false;
+      if (!lean) P.group.updateWorldMatrix(true, true); P.group.getWorldQuaternion(_rhQ);
       for (const sd in RH.R) { const a = A[sd], r = RH.R[sd];
         if (!a.wrote) { a.qUp.copy(a.up.quaternion); a.qFore.copy(a.fore.quaternion); a.qHand.copy(a.hand.quaternion); a.wrote = true; }
         _rhA.copy(r.W); P.group.localToWorld(_rhA); _rhB.copy(r.pdir).applyQuaternion(_rhQ);
         armHinge(a, _rhA, _rhB);
         _rhC.copy(r.f).applyQuaternion(_rhQ); _rhD.copy(r.n).applyQuaternion(_rhQ);
         _ha.crossVectors(_rhD, _rhC); _hm.makeBasis(_ha, _rhD, _rhC); _hm2.makeBasis(r.aL || a.aL, r.nL || a.nL, r.fL || a.fL).transpose(); _hm.multiply(_hm2); _hq.setFromRotationMatrix(_hm);
-        a.hand.parent.getWorldQuaternion(_hq2); a.hand.quaternion.copy(_hq2.invert().multiply(_hq)); a.hand.updateWorldMatrix(false, true);
+        worldQuat(a.hand.parent, _hq2); a.hand.quaternion.copy(_hq2.invert().multiply(_hq)); if (!lean) a.hand.updateWorldMatrix(false, true);
         if (r.fing.length) { if (!a.fing) a.fing = []; if (!a.curled) { a.fingRest = NOGARB ? restList(a, 'frR', r.fing, 1) : r.fing.map(F => ({ b: F.b, q: F.b.quaternion.clone(), i: 1 })); a.curled = true; }
           for (const F of r.fing) F.b.quaternion.copy(F.q); }
         /* (part of the way, while a gesture fades in or out: each turn eased from the take's own) */
@@ -1620,12 +1640,13 @@
             _rhT.copy(a.hand.quaternion); a.hand.quaternion.copy(a.qHand).slerp(_rhT, share); }
           else for (const [b, q0] of [[a.up, a.qUp], [a.fore, a.qFore], [a.hand, a.qHand]]) { _rhT.copy(b.quaternion); b.quaternion.copy(q0).slerp(_rhT, share); }
           if (a.fingRest) for (const F of a.fingRest) { _rhT.copy(F.b.quaternion); F.b.quaternion.copy(F.q).slerp(_rhT, share); }
-          a.up.updateWorldMatrix(false, true); }
+          if (!lean) a.up.updateWorldMatrix(false, true); }
         /* (v26.18: bones that carry cloth hanging from this arm, and are its upper arm's brothers (his sleeve's drape), are
            given the turn the laying gave the upper arm: left as the take had them, the sleeve stood where the take's arm
            was and the laid arm came through it) */
         if (r.fol) { _rhT.copy(a.qUp).invert().premultiply(a.up.quaternion);
           for (const F of r.fol) { if (!F.on) { F.q.copy(F.b.quaternion); F.on = true; } F.b.quaternion.copy(F.q).premultiply(_rhT); } } }
+      lean = false;
     }
     /* THE HANDS HELD TRUE (v26.3: Chad, 13 Nov 2026, "You dont see the problem with the hands and fingers?", and of my
        answer, "Stop pretending you know what is the problem"). MEASURED on every person (tools/probes/jointscan.mjs),
@@ -1752,7 +1773,7 @@
       M0.lv[i] = src.map(sm => { const c = sm.clone(); c.bindMode = 'detached'; c.bindMatrix.identity(); c.bindMatrixInverse.identity();
         c.frustumCulled = false; c.visible = false; M0.group.add(c); return c; });
       M0.lvNow = -1;
-      if (ctx.cullBySphere) ctx.cullBySphere(M0.group, 0, 0.75, 0, 1.6);         // a sitter or a stander, and room for a bow
+      if (ctx.cullBySphere) { ctx.cullBySphere(M0.group, 0, 0.75, 0, 1.6, () => poseOwed(M0.D)); M0.D.lazy = !!M0.D.o.lazy; M0.D.owed = M0.D.owed || 0; }         // a sitter or a stander, and room for a bow
     }
 
     /* WHICH SKIN IS DRAWN, every frame, from the lens. b: a boundary is crossed only 7 % past it (no flicker). A missing

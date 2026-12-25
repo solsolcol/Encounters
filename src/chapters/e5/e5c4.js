@@ -925,6 +925,37 @@
     'u54vison', 'u54visoff', 'u54heart', 'u54visbed', 'u54vismus',
   ];
   const SND54 = new Set(U54_SOUNDS);
+    /* ================================================================ THE SEAMS' TWINS, FOUND ONCE WHEN A BODY'S FILE IS MADE (25 Dec 2026, H-LOAD's measure of the wait before each chapter; the finale's own piece, masters/v33.0/parts/a_twins.js, which says it whole)
+       mendTwins (a seam's copies of one point must move as one) searched every point of every body for its twins at every loading, on every phone. Here is what it found, written by tools/twins.mjs: for each body's file, for each of its skins in the file's own order, a print of the very numbers the search reads,
+       the box round it, and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the print again and believes the row only where it is the same: a file made again without its row is searched as it always was, never wrong, only slower. MADE AGAIN BY THE ASSEMBLING ITSELF
+       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: p4malah 5e01dd290629, p4malam cfb2d5523c68, p4ravih 992e9a2a530c, p4ravim 5548c13b8088, p53desmondh 4d333352414e, p53lilyh 9c63db8830b8, p54benny 56029eb2b483, p54bennyh b1a19302ac1f, p54desmond 2d02fc57560f, p54gpontianak 6a00bc2bdeb3, p54gredlady a160a6ea9974, p54gsoldier fb623d743908, p54gsoldierfar c1cb0069c7db, p54jason 3a07142cfcf6, p54jasonh 7a0a6492cd19, p54lily e24f82a5b967, p54mala 3a5867ca3c89, p54meiling e656523d951f, p54meilingh 15ca1a04d0a1, p54ravi 7e7d9f4712b4, p54rose ba983316a684, p54roseh 2da7a62e8a20, p54ryan 8ec5ea8d5ab1, p54ryanh b400c64aec37 */
+    const TWINS54 = {
+      p4malah: { 0: [2520857975, [-0.5872371593371379, -1, -0.23584704123050632, 0.5872371593371379, 1, 0.23584704123050632]] },
+      p4malam: { 0: [37711697, [-0.5876033814508499, -1, -0.23584704123050632, 0.5876033814508499, 1, 0.23584704123050632]] },
+      p4ravih: { 0: [2390953850, [-0.5086214789269692, -1, -0.2043519394512772, 0.5086214789269692, 1, 0.2043519394512772]] },
+      p4ravim: { 0: [3546897087, [-0.5087435529648732, -1, -0.2042298654133732, 0.5087435529648732, 1, 0.2042298654133732]] },
+      p53desmondh: { 0: [3526797065, [-0.575273903622547, -1, -0.18628498184148687, 0.575273903622547, 1, 0.18628498184148687]] },
+      p53lilyh: { 0: [2532677280, [-0.5824762718588824, -1, -0.21936704611346783, 0.5824762718588824, 1, 0.21936704611346783]] },
+      p54benny: { 0: [3519421822, [-0.5667287209692679, -1, -0.24073000274666587, 0.5667287209692679, 1, 0.24073000274666587]] },
+      p54bennyh: { 0: [212762234, [-0.5664845728934599, -1, -0.24097415082247384, 0.5664845728934599, 1, 0.24097415082247384]] },
+      p54desmond: { 0: [1006383785, [-0.575518051698355, -1, -0.18640705587939085, 0.575518051698355, 1, 0.18640705587939085]] },
+      p54gpontianak: { 0: [1852344498, [-0.4805139316995758, -1, -0.20252082888271736, 0.4805139316995758, 1, 0.20252082888271736]] },
+      p54gredlady: { 0: [3301971819, [-0.5409710989715262, -1, -0.18420972319711906, 0.5409710989715262, 1, 0.18420972319711906]] },
+      p54gsoldier: { 0: [2986458226, [-0.7478865932187871, -1, -0.21887874996185186, 0.7478865932187871, 1, 0.21887874996185186]] },
+      p54gsoldierfar: { 0: [179297468, [-0.7493514816736351, -1, -0.21912289803765983, 0.7493514816736351, 1, 0.21912289803765983]] },
+      p54jason: { 0: [2503057911, [-0.5417035431989502, -1, -0.1892147587511826, 0.5417035431989502, 1, 0.1892147587511826]] },
+      p54jasonh: { 0: [2238637624, [-0.5414593951231422, -1, -0.1892147587511826, 0.5414593951231422, 1, 0.1892147587511826]] },
+      p54lily: { 0: [2202568670, [-0.5825983458967864, -1, -0.21936704611346783, 0.5825983458967864, 1, 0.21936704611346783]] },
+      p54mala: { 0: [3982936393, [-0.5873592333750419, -1, -0.23560289315469832, 0.5873592333750419, 1, 0.23560289315469832]] },
+      p54meiling: { 0: [2593028283, [-0.4874721518601032, -1, -0.15735343485824152, 0.4874721518601032, 1, 0.15735343485824152]] },
+      p54meilingh: { 0: [2929870797, [-0.48759422589800716, -1, -0.1574755088961455, 0.48759422589800716, 1, 0.1574755088961455]] },
+      p54ravi: { 0: [3417998648, [-0.5083773308511612, -1, -0.2042298654133732, 0.5083773308511612, 1, 0.2042298654133732]] },
+      p54rose: { 0: [3907690627, [-0.5592822046571245, -1, -0.23096407971434676, 0.5592822046571245, 1, 0.23096407971434676]] },
+      p54roseh: { 0: [716793600, [-0.5592822046571245, -1, -0.23084200567644275, 0.5592822046571245, 1, 0.23084200567644275]] },
+      p54ryan: { 0: [107552343, [-0.4797814874721519, -1, -0.17261268959624013, 0.4797814874721519, 1, 0.17261268959624013]] },
+      p54ryanh: { 0: [2314557553, [-0.4797814874721519, -1, -0.17261268959624013, 0.4797814874721519, 1, 0.17261268959624013]] }
+    };
+
   /* ================================================================ THE WORLD'S PLAN (the tracker's M5; the plan's 6). Read
      before build(): the numbers the chapter's data and every other part take from the place. Units metres, y up; a body at
      a turn of 0 faces +z; the lens at a yaw of 0 looks -z.
@@ -1341,20 +1372,24 @@
        knee carries it a metre off and three triangles of a 2 cm cap stretch into a needle across the floor. Twins at one
        place must deform as one: a vertex whose twins agree on a bone it carries no weight on at all takes their weights.
        Once a file, on the parse every clone shares; how many each file needed is kept (`stage.mends`) */
-    const twinMends = {};
+    const twinMends = {}, twinFound = {}; let twinLog = null;      // (twinFound: what the search had to find in this session, for tools/twins.mjs: nothing, while the table holds every file)
+    const twinPrint = (m, ...L) => { let h = 2166136261; const on = (x) => { h = Math.imul(h ^ x, 16777619); }; for (const a of L) { const A = a.array, b = new Uint8Array(A.buffer, A.byteOffset, A.byteLength), N = b.length & ~3; if (A.byteOffset & 3) for (let i = 0; i < N; i += 4) on(b[i] | b[i + 1] << 8 | b[i + 2] << 16 | b[i + 3] << 24); else { const w = new Uint32Array(A.buffer, A.byteOffset, N >> 2); for (let i = 0; i < w.length; i++) h = Math.imul(h ^ w[i], 16777619); } for (let i = N; i < b.length; i++) on(b[i]); on(a.count); } const B = m.skeleton ? m.skeleton.bones : []; for (const o of B) on(B.indexOf(o && o.parent)); return h >>> 0; };
     function mendTwins(key, root) {
-      let n = 0;
+      let n = 0, mk = -1;
       root.traverse(m => {
-        if (!m.isSkinnedMesh) return;
+        if (!m.isSkinnedMesh) return; mk++;
         const g = m.geometry, pa = g.attributes.position, si = g.attributes.skinIndex, sw = g.attributes.skinWeight;
         if (!pa || !si || !sw) return;
         let mine = 0;
+        const print = FASTTWINS ? twinPrint(m, pa, si, sw, ...(g.morphAttributes.position || [])) : 0, row = FASTTWINS && TWINS54[key] && TWINS54[key][mk];
+        if (row && row[0] === print) { const b = row[1]; if (g.boundingBox === null) g.boundingBox = new THREE.Box3(); g.boundingBox.min.set(b[0], b[1], b[2]); g.boundingBox.max.set(b[3], b[4], b[5]);
+          for (let a = 2; a < row.length; a += 2) for (let q = 0; q < 4; q++) { si.setComponent(row[a], q, si.getComponent(row[a + 1], q)); sw.setComponent(row[a], q, sw.getComponent(row[a + 1], q)); } const k = (row.length - 2) / 2; n += k; if (k) { si.needsUpdate = true; sw.needsUpdate = true; } return; }
         g.computeBoundingBox(); const bb = g.boundingBox;
         const tol = 1.5e-3 * Math.max(bb.max.x - bb.min.x, bb.max.y - bb.min.y, bb.max.z - bb.min.z);   // ~2.5 mm on a body
         const bones = m.skeleton ? m.skeleton.bones : [], near = (a, b2) => { const A = bones[a], B = bones[b2];
           return !A || !B || A === B || A.parent === B || B.parent === A; };   // a joint's own boundary is never mended
         if (!(tol > 0)) return;
-        const fast = FASTTWINS ? twinsFast(pa, si, sw, tol, near) : -1;
+        twinLog = [print, [bb.min.x, bb.min.y, bb.min.z, bb.max.x, bb.max.y, bb.max.z]]; const fast = FASTTWINS ? twinsFast(pa, si, sw, tol, near) : -1; if (fast >= 0) (twinFound[key] = twinFound[key] || {})[mk] = twinLog;
         if (fast >= 0) { n += fast; mine += fast; }
         else {
           const cell = (v) => Math.floor(v / tol), cells = new Map(), K = (a, b2, c) => a + ',' + b2 + ',' + c;
@@ -1426,7 +1461,7 @@
         const d0 = dom(tw[0]);
         if (!tw.every(j => dom(j) === d0) || weightOn(i, d0) > 0 || near(dom(i), d0)) continue;
         for (let q = 0; q < 4; q++) { si.setComponent(i, q, si.getComponent(tw[0], q)); sw.setComponent(i, q, sw.getComponent(tw[0], q)); }
-        mine++;
+        twinLog.push(i, tw[0]); mine++;
       }
       return mine;
     }
@@ -2009,11 +2044,11 @@
         if (P.hips && o.seat && (o.seat.legs || o.seat.floor || o.seat.down) && skins[0] && skins[0].skeleton) for (const name in P.acts) { if (o.seat.takes && !o.seat.takes.test(name)) continue;
           for (const k in P.acts) P.acts[k].setEffectiveWeight(k === name ? 1 : 0);
           P.acts[name].time = P.win && P.win[name] ? P.win[name][0] : 0; P.mixer.update(0); P.model.position.set(0, 0, 0); P.group.updateWorldMatrix(true, false); P.group.updateMatrixWorld(true);
-          const ys = [], feet = [];
+          const ys = [], feet = []; P.group.updateWorldMatrix(true, false); const gInv = new THREE.Matrix4().copy(P.group.matrixWorld).invert();      // (25 Dec 2026: his own place turned round once, not once a point: the same each time)
           for (const q of skins) { const pos = q.geometry.attributes.position, si = q.geometry.attributes.skinIndex, sw = q.geometry.attributes.skinWeight; if (!pos || !si || !sw || !q.skeleton) continue;
             const foot = q.skeleton.bones.map(b => /^(mixamorig:?)?(Left|Right)(Foot|Toe\w*)$/.test(b.name));
             const SM = FASTSKIN ? skinMats(q) : null;
-            for (let i = 0; i < pos.count; i++) { if (SM) skinVertex(q, i, _pv, SM); else q.getVertexPosition(i, _pv); _pv.applyMatrix4(q.matrixWorld); P.group.worldToLocal(_pv); ys.push(_pv.y);
+            for (let i = 0; i < pos.count; i++) { if (SM) skinVertex(q, i, _pv, SM); else q.getVertexPosition(i, _pv); _pv.applyMatrix4(q.matrixWorld).applyMatrix4(gInv); ys.push(_pv.y);
               let fw = 0; for (let c = 0; c < 4; c++) if (foot[si.getComponent(i, c)]) fw += sw.getComponent(i, c); if (fw >= 0.5) feet.push(_pv.y); } }
           if (ys.length < 30) { console.warn(key + ': too little skin to seat him by'); continue; }
           /* (his spot in the model's own frame: what `centre` or `ref` set for this take) */
@@ -2782,12 +2817,12 @@
     function seatDown(P, name, SE, skins) {
       const bone = (nm) => { const re = new RegExp('^(mixamorig:?)?' + nm + '$'); for (const n in P.bone) if (re.test(n)) return P.bone[n]; return null; };
       const v = new THREE.Vector3(), loc = (b) => { b.getWorldPosition(v); return P.group.worldToLocal(v.clone()); };
-      const under = [], feet = { Left: [], Right: [] };
+      const under = [], feet = { Left: [], Right: [] }; P.group.updateWorldMatrix(true, false); const gInv = new THREE.Matrix4().copy(P.group.matrixWorld).invert();
       for (const q of skins) { const pos = q.geometry.attributes.position, si = q.geometry.attributes.skinIndex, sw = q.geometry.attributes.skinWeight; if (!pos || !si || !sw || !q.skeleton) continue;
         const role = q.skeleton.bones.map(b => /^(mixamorig:?)?(Hips|(Left|Right)UpLeg)$/.test(b.name) ? 'U' : /^(mixamorig:?)?Left(Foot|Toe\w*)$/.test(b.name) ? 'Left' : /^(mixamorig:?)?Right(Foot|Toe\w*)$/.test(b.name) ? 'Right' : '');
         const SM = FASTSKIN ? skinMats(q) : null;
         for (let i = 0; i < pos.count; i++) { const w = { U: 0, Left: 0, Right: 0 }; for (let c = 0; c < 4; c++) { const r = role[si.getComponent(i, c)]; if (r) w[r] += sw.getComponent(i, c); }
-          if (w.U < 0.5 && w.Left < 0.5 && w.Right < 0.5) continue; if (SM) skinVertex(q, i, v, SM); else q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld); P.group.worldToLocal(v);
+          if (w.U < 0.5 && w.Left < 0.5 && w.Right < 0.5) continue; if (SM) skinVertex(q, i, v, SM); else q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld).applyMatrix4(gInv);
           if (w.U >= 0.5) under.push([v.y, v.z, v.x]); else feet[w.Left >= 0.5 ? 'Left' : 'Right'].push([v.x, v.y, v.z]); } }
       const H = loc(P.hips), K = SE.down, legs = { R: {}, wrote: false, keepKnee: K.knees === 'keep', tuck: K.tuck !== false };
       /* (his bottom: `hipOver` under his hip joints. Read from his skin it cannot be: his scan is his robe, and what
@@ -2994,12 +3029,12 @@
       const VC = 0.03, vox = new Map(), vk = (x, y, z) => ((Math.floor(x / VC) + 512) * 1024 + (Math.floor(y / VC) + 512)) * 1024 + (Math.floor(z / VC) + 512);
       /* (the heights are his LAP's: nothing over his hip joints by more than 30 cm is read into them. Sought nearer his
          hips, a palm's place came under his face, and the highest thing drawn there was his nose) */
-      const hipB = bone('Hips'), LAPTOP = hipB ? loc(hipB, new THREE.Vector3()).y + 0.3 : Infinity;
+      const hipB = bone('Hips'), LAPTOP = hipB ? loc(hipB, new THREE.Vector3()).y + 0.3 : Infinity; P.group.updateWorldMatrix(true, false); const gInv = new THREE.Matrix4().copy(P.group.matrixWorld).invert();
       for (const q of skins) { const pos = q.geometry.attributes.position, si = q.geometry.attributes.skinIndex, sw = q.geometry.attributes.skinWeight; if (!pos || !si || !sw || !q.skeleton) continue;
         const arm = q.skeleton.bones.map(b => /(Shoulder|Arm|Hand)|^Drape/.test(b.name));
         const SM = FASTSKIN ? skinMats(q) : null;
         for (let i = 0; i < pos.count; i++) { let a = 0; for (let c = 0; c < 4; c++) if (arm[si.getComponent(i, c)]) a += sw.getComponent(i, c); if (a > 0.3) continue;
-          if (SM) skinVertex(q, i, v, SM); else q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld); P.group.worldToLocal(v);
+          if (SM) skinVertex(q, i, v, SM); else q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld).applyMatrix4(gInv);
           { const k = vk(v.x, v.y, v.z); let L = vox.get(k); if (!L) vox.set(k, L = []); L.push(v.x, v.y, v.z); }
           if (v.y > LAPTOP) continue;
           const cx = Math.round((v.x - X0) / CELL), cz = Math.round((v.z - Z0) / CELL); if (cx < 0 || cz < 0 || cx >= NX || cz >= NZ) continue; if (v.y > H[cz * NX + cx]) H[cz * NX + cx] = v.y; } }

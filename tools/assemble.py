@@ -636,7 +636,9 @@ def write(C, folder=None, skip=(), out=None, check=False, over=False, ahead=Fals
     if ahead and (out or not H): die('--with-ahead: %s' % ('a scratch copy (--out) is always all of its parts' if out else 'nothing is set aside in %s' % C['key']))
     if H and not out and not ahead:
         if skip or os.path.realpath(os.path.dirname(parts[0])) != os.path.realpath(os.path.join(C['here'], C.get('parts', 'parts'))): die('%s is held while its parts are ahead of it (%s): from other parts, or without one, only a scratch copy is made (--out)' % (C['key'], H['why']))
-        held(C, H, text, parts); return
+        held(C, H, text, parts)
+        if table is not None: open(mine[0] + '.tmp', 'w', encoding='utf-8').write(table); os.replace(mine[0] + '.tmp', mine[0])      # (its rows go into its part as they do in every other chapter: 25 Dec 2026, the first held chapter with a table)
+        return
     if ahead: print('%s: what was set aside goes into the game now: %s. `ahead` is out of %s' % (C['key'], H['why'], rel(C['told']))); hold(C); over = True
     own_file = not out; out = os.path.abspath(out) if out else os.path.join(ROOT, C['out']); os.makedirs(os.path.dirname(out), exist_ok=True); tmp = out + '.tmp'
     if own_file and not over: by_hand(C, text, out)

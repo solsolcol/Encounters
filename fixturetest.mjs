@@ -790,6 +790,15 @@ K.farSeam = await p.evaluate(() => {
     hid.visible = false; O.restAll = was; await drawn(6); at.position.x = 8; await drawn(6); o.again = E.resting() === false && X(m) === 8; return Object.values(o).every(v => v === true) ? true : o; }
   finally { O.restAll = was; S.remove(out); sk.dispose(); for (const d of own) d.dispose(); }
 }).catch(e => String(e && e.message || e)); K.restSeam = rest === true; if (!K.restSeam) console.log('rest seam:', JSON.stringify(rest)); }
+/* v35.0 (25 Dec 2026, H-SPEED; R157) · WHO IS NOT IN THE PICTURE NEED NOT BE POSED (the hundred-and-fifteenth seam, `ctx.cullBySphere(..., seen)`): two small things side by side, one whose sphere carries a word and one whose sphere carries none, before the lens, behind it, behind it
+   with ?opt=poseSeen:0, and before it again: the word is called once at each drawing the thing stands in the picture of, never behind the lens unless the switch asks for everybody; both are hidden and shown exactly alike; and the drawings are counted, but while the switch asks for everybody */
+{ const seen = await p.evaluate(() => {
+  const E = window.__enc, T = E.stage.three, cam = E.camera, g = new T.BoxGeometry(0.2, 0.2, 0.2), m = new T.MeshBasicMaterial(), mk = () => { const q = new T.Group(); q.add(new T.Mesh(g, m)); E.scene.add(q); return q; }, a = mk(), b = mk(), V = new T.Vector3(), was = E.opt.poseSeen; let n = 0;
+  E.cullBySphere(a, 0, 0, 0, 0.3, () => { n++; }); E.cullBySphere(b, 0, 0, 0, 0.3);
+  const ask = (d) => { cam.updateWorldMatrix(true, false); V.set(0, 0, d).applyMatrix4(cam.matrixWorld); for (const q of [a, b]) { q.position.copy(V); q.updateMatrixWorld(true); } n = 0; const t = E.cullTurns(); E.cullInstances(false); return [n, a.children[0].layers.mask, b.children[0].layers.mask, E.cullTurns() - t].join(); };
+  try { const L = [ask(-3), ask(3)]; E.opt.poseSeen = false; L.push(ask(3)); E.opt.poseSeen = was; L.push(ask(-3)); return was === true && L.join(' ') === '1,1,1,1 0,0,0,1 1,0,0,0 1,1,1,1' ? true : L.join(' '); }
+  finally { E.opt.poseSeen = was; for (const q of [a, b]) E.scene.remove(q); g.dispose(); m.dispose(); E.cullInstances(false); }
+}).catch(e => String(e && e.message || e)); K.seenSeam = seen === true; if (!K.seenSeam) console.log('seen seam:', JSON.stringify(seen)); }
 /* v33.0 (R109 of episode 5 chapter 5) · A STAGE'S COMING SHOTS, DRAWN UNDER THE CURTAIN (the hundred-and-seventh seam) — a stage with a `preroll()` has each step of its
    iterator drawn once by the engine before the curtain lifts, and the iterator closed (its own finally puts the world back); a stage without one is not touched. The
    fixture's stages two moments of its drum, a metre and two up: both were drawn, the second once more as `'all'` (everything staged, into one pixel), the drum is back where it

@@ -1389,7 +1389,7 @@ function treeKit() {
 /* v15: every engine optimization has a switch, ON by default, so a probe can
    draw the SAME frozen frame with it off and on and compare every pixel —
    the proof that an optimization changed nothing on screen. */
-const OPT = { restHidden: true, restAll: false, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true, askAhead: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true };
+const OPT = { poseSeen: true, restHidden: true, restAll: false, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true, askAhead: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true };
 /* a probe may switch any of them off from the address (`?opt=boneSkip:0,warmTiny:0`),
    so a switch that acts at LOAD time can be compared build against itself */
 { const m = /[?&]opt=([^&]*)/.exec(location.search);
@@ -2129,7 +2129,9 @@ function cullEachInstance(im) {
    frames and the loading warm-up restore everything. */
 const sphereCull = new Set();
 const _scV = new THREE.Vector3();
-function cullBySphere(root, cx, cy, cz, radius) {
+/* v34.0 (24 Dec 2026, H-SPEED) `seen`: called for this root on every drawing it stands in the picture of, after everything that moves has moved and before anything is drawn (cullSpheres: the lens is the one the drawing will be made from). Who poses a body there instead of in his own tick poses it only while
+   somebody can see it, and never a drawing late: `kit`'s own first user is episode 4 chapter 3's crowd, two dozen mixers for people behind the lens (`?opt=poseSeen:0` asks for every root, seen or not) */
+function cullBySphere(root, cx, cy, cz, radius, seen) {
   /* v26.8: a root registered AGAIN while it is culled (a chapter adding a body's level later) has its meshes' own masks
      given back first: read while culled, the cull's 0 was taken as theirs, and they were never drawn again (episode 4
      chapter 3's man in trance: his near body dark from the festival film's first frame, measured layers.mask 0 under
@@ -2138,7 +2140,7 @@ function cullBySphere(root, cx, cy, cz, radius) {
   const meshes = [];
   root.traverse(o => { if (o.isMesh || o.isPoints || o.isLine || o.isSprite) meshes.push(o); });
   if (!meshes.length || !(radius > 0)) return;
-  root.userData.__sc = { c: new THREE.Vector3(cx, cy, cz), r: radius, meshes, masks: meshes.map(m => m.layers.mask), out: false,
+  root.userData.__sc = { c: new THREE.Vector3(cx, cy, cz), r: radius, meshes, masks: meshes.map(m => m.layers.mask), out: false, seen: typeof seen === 'function' ? seen : null,
                          casts: meshes.some(m => m.castShadow) };
   sphereCull.add(root);
 }
@@ -2148,7 +2150,9 @@ function sphereCullShow(root) {
   u.meshes.forEach((m, i) => { m.layers.mask = u.masks[i]; });
   u.out = false;
 }
+let sphereTurn = 0; const cullTurns = () => (OPT.poseSeen ? sphereTurn : -1);      // how many drawings have asked who stands in them (a chapter that waits for `seen` sees by it whether anything is being drawn at all; with ?opt=poseSeen:0 it stands still, and everybody is posed in his own tick as ever)
 function cullSpheres(cam, shadowFrame, frustum) {
+  sphereTurn++;
   for (const root of sphereCull) {
     const u = root.userData.__sc;
     if (!u || !root.parent) { if (u) sphereCullShow(root); sphereCull.delete(root); continue; }
@@ -2159,6 +2163,7 @@ function cullSpheres(cam, shadowFrame, frustum) {
       const r = u.r * root.matrixWorld.getMaxScaleOnAxis();
       for (const pl of frustum.planes) if (pl.distanceToPoint(_scV) < -r) { inside = false; break; }
     }
+    if (u.seen !== null && (inside || !OPT.poseSeen)) u.seen();
     if (inside) { if (u.out) sphereCullShow(root); }
     else if (!u.out) {
       u.meshes.forEach((m, i) => { u.masks[i] = m.layers.mask; m.layers.mask = 0; });   // remember whatever it had
@@ -14761,7 +14766,7 @@ const CHCTX = {
   /* v15: SPHERE CULLING — a root whose meshes three cannot cull (a skinned
      clone posed from a skeleton elsewhere), culled by a generous sphere in
      the root's own space: (root, cx, cy, cz, radius) */
-  cullBySphere,
+  cullBySphere, cullTurns,
   loadFail,                           // v15.1: a model landed but its placement threw
   /* v23.0 (S41): HAS THIS CHAPTER EVER BEEN COMPLETED — read-only, from the progress store the selector's ranks come
      from (a sealed result on record). Episode 3 chapter 5 keeps its films unskippable until it has been (noSkip). A
@@ -26829,7 +26834,7 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
                  /* v32.0: the ninetieth seam's own function (how far the lens draws), for the fixture */
                  farFor, frontFor, restFor, resting: () => resting,
                  /* v15: the optimization switches and the passes they gate, for the pixel-identity probe */
-                 opt: OPT, cullInstances: (sh) => cullInstances(camera, !!sh), get camera() { return camera; }, shadowCasterSync,
+                 opt: OPT, cullInstances: (sh) => cullInstances(camera, !!sh), cullBySphere, cullTurns, get camera() { return camera; }, shadowCasterSync,
                  /* v26.11: the pictures freed (PICS) and their proofs: picsProve() decodes every picture that would be freed again
                     from its recipe and compares it, byte for byte through a 2D canvas, with the picture it would replace (run
                     with ?opt=freePics:0, when every copy is still open); picsReset() loses and restores the graphics, as a

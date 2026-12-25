@@ -29,6 +29,49 @@ E4C3_SHA1 = '7a8c4f42ecef78fb03407470ab57576f86b1301c'      # chapter 3 as of v2
 
 # (old, new): each `old` must occur exactly once in the assembled text
 EDITS = [
+    # (25 Dec 2026, the older chapters' wait) A BODY'S OWN PLACE TURNED ROUND ONCE, NOT ONCE A POINT, where a person's skin is read to seat him and to lay his hands: the very same matrix, so the very same numbers
+    (r"""          const ys = [], feet = [];
+          for (const q of skins) {""", r"""          const ys = [], feet = []; P.group.updateWorldMatrix(true, false); const gInv = new THREE.Matrix4().copy(P.group.matrixWorld).invert();      // (25 Dec 2026: his own place turned round once, not once a point: the same each time)
+          for (const q of skins) {"""),
+    (r"""else q.getVertexPosition(i, _pv); _pv.applyMatrix4(q.matrixWorld); P.group.worldToLocal(_pv); ys.push(_pv.y);""", r"""else q.getVertexPosition(i, _pv); _pv.applyMatrix4(q.matrixWorld).applyMatrix4(gInv); ys.push(_pv.y);"""),
+    (r"""      const under = [], feet = { Left: [], Right: [] };
+""", r"""      const under = [], feet = { Left: [], Right: [] }; P.group.updateWorldMatrix(true, false); const gInv = new THREE.Matrix4().copy(P.group.matrixWorld).invert();
+"""),
+    (r"""< 0.5) continue; if (SM) skinVertex(q, i, v, SM); else q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld); P.group.worldToLocal(v);
+          if (w.U >= 0.5)""", r"""< 0.5) continue; if (SM) skinVertex(q, i, v, SM); else q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld).applyMatrix4(gInv);
+          if (w.U >= 0.5)"""),
+    (r"""LAPTOP = hipB ? loc(hipB, new THREE.Vector3()).y + 0.3 : Infinity;
+""", r"""LAPTOP = hipB ? loc(hipB, new THREE.Vector3()).y + 0.3 : Infinity; P.group.updateWorldMatrix(true, false); const gInv = new THREE.Matrix4().copy(P.group.matrixWorld).invert();
+"""),
+    (r"""          if (SM) skinVertex(q, i, v, SM); else q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld); P.group.worldToLocal(v);
+          { const k = vk(""", r"""          if (SM) skinVertex(q, i, v, SM); else q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld).applyMatrix4(gInv);
+          { const k = vk("""),
+    # (25 Dec 2026, the finale's own four edits) THE SEAMS' TWINS FOUND ONCE, WHEN A FILE IS MADE, NOT AT EVERY LOADING: a_twins.js says what and why
+    ("""    const twinMends = {};
+    function mendTwins(key, root) {
+      let n = 0;
+      root.traverse(m => {
+        if (!m.isSkinnedMesh) return;
+        const g = m.geometry, pa""",
+     """    const twinMends = {}, twinFound = {}; let twinLog = null;      // (twinFound: what the search had to find in this session, for tools/twins.mjs: nothing, while the table holds every file)
+    const twinPrint = (m, ...L) => { let h = 2166136261; const on = (x) => { h = Math.imul(h ^ x, 16777619); }; for (const a of L) { const A = a.array, b = new Uint8Array(A.buffer, A.byteOffset, A.byteLength), N = b.length & ~3; if (A.byteOffset & 3) for (let i = 0; i < N; i += 4) on(b[i] | b[i + 1] << 8 | b[i + 2] << 16 | b[i + 3] << 24); else { const w = new Uint32Array(A.buffer, A.byteOffset, N >> 2); for (let i = 0; i < w.length; i++) h = Math.imul(h ^ w[i], 16777619); } for (let i = N; i < b.length; i++) on(b[i]); on(a.count); } const B = m.skeleton ? m.skeleton.bones : []; for (const o of B) on(B.indexOf(o && o.parent)); return h >>> 0; };
+    function mendTwins(key, root) {
+      let n = 0, mk = -1;
+      root.traverse(m => {
+        if (!m.isSkinnedMesh) return; mk++;
+        const g = m.geometry, pa"""),
+    ("""        g.computeBoundingBox(); const bb = g.boundingBox;
+        const tol = 1.5e-3""",
+     """        const print = FASTTWINS ? twinPrint(m, pa, si, sw, ...(g.morphAttributes.position || [])) : 0, row = FASTTWINS && TWINS44[key] && TWINS44[key][mk];
+        if (row && row[0] === print) { const b = row[1]; if (g.boundingBox === null) g.boundingBox = new THREE.Box3(); g.boundingBox.min.set(b[0], b[1], b[2]); g.boundingBox.max.set(b[3], b[4], b[5]);
+          for (let a = 2; a < row.length; a += 2) for (let q = 0; q < 4; q++) { si.setComponent(row[a], q, si.getComponent(row[a + 1], q)); sw.setComponent(row[a], q, sw.getComponent(row[a + 1], q)); } const k = (row.length - 2) / 2; n += k; if (k) { si.needsUpdate = true; sw.needsUpdate = true; } return; }
+        g.computeBoundingBox(); const bb = g.boundingBox;
+        const tol = 1.5e-3"""),
+    ("""        const fast = FASTTWINS ? twinsFast(pa, si, sw, tol, near) : -1;""",
+     """        twinLog = [print, [bb.min.x, bb.min.y, bb.min.z, bb.max.x, bb.max.y, bb.max.z]]; const fast = FASTTWINS ? twinsFast(pa, si, sw, tol, near) : -1; if (fast >= 0) (twinFound[key] = twinFound[key] || {})[mk] = twinLog;"""),
+    ("""sw.setComponent(i, q, sw.getComponent(tw[0], q)); }
+        mine++;""", """sw.setComponent(i, q, sw.getComponent(tw[0], q)); }
+        twinLog.push(i, tw[0]); mine++;"""),
     # the bodies this chapter made are keyed p4 (chapter 3's were e4): its sheets' rules are theirs
     ("const NOMIP = /^e4/;", "const NOMIP = /^p4/;"),
     # a person is set down on the flat's floor (chapter 3's on its hall's)

@@ -436,6 +436,86 @@
     sayPrefix: 'q3'
   };
 
+    /* ================================================================ THE SEAMS' TWINS, FOUND ONCE WHEN A BODY'S FILE IS MADE (25 Dec 2026, H-LOAD's measure of the wait before each chapter; the finale's own piece, masters/v33.0/parts/a_twins.js, which says it whole)
+       mendTwins (a seam's copies of one point must move as one) searched every point of every body for its twins at every loading, on every phone. Here is what it found, written by tools/twins.mjs: for each body's file, for each of its skins in the file's own order, a print of the very numbers the search reads,
+       the box round it, and after them the points it mended, two by two (this point takes that one's weights). mendTwins takes the print again and believes the row only where it is the same: a file made again without its row is searched as it always was, never wrong, only slower. MADE AGAIN BY THE ASSEMBLING ITSELF
+       THE FILES IT WAS MADE FROM, the first twelve of each one's sha1: e4bench a96126444363, e4benchf f99f7a3d354c, e4benchh deca7d104394, e4benchm 1b572cdb529e, e4boy 80c76f8d634e, e4boyf 4ac5e36b357f, e4boym 11955a1ba8b6, e4dancera ace6e64ff5ae, e4danceraf fc1c123ec664, e4danceram 86b75d23e6c7, e4dancerb 5aa24cd5f6da, e4dancerbf 0523a61253c3, e4dancerbm c3ac54d24308, e4deva ed9187d902ac, e4devaf 20f56cd156ac, e4devah da2c2dffaa87, e4devam 70a389489740, e4devb 87fc266a59a3, e4devbf 4a4a8a821364, e4devbm af831755058a, e4devc e042ece5322d, e4devcf 685a049d5878, e4devch 175715221114, e4devcm 486978c1a48b, e4devd 6e22a0e90a8e, e4devdf 60bbf17ec446, e4devdm 22208965902a, e4deve f4cce444ac9b, e4devef f2c951b29437, e4devem 53911484dc3b, e4devf b08f84e339c0, e4devff 128959b0087a, e4devfh cf8e0a3ccafd, e4devfm 495ccdf296aa, e4devg 2c6e217dd31e, e4devgf 1ff143663cd0, e4devgm 41f0bfb66e39, e4devh 266691dc6c9d, e4devhf bb856be12047, e4devhm 1429577ea2e8, e4girl 4e8948090253, e4girlf 2fab3c8d4c18, e4girlm 6265e21c6fea, e4hermita 43a3785c4f29, e4hermitaf e111daa5f270, e4hermitah 42872c5f57fb, e4hermitam 5ec589546f94, e4hermitb 515dd4b6d83c, e4hermitbf 81c5fe5415e2, e4hermitbh 0d6cbcad1630, e4hermitbm c41591857f00, e4monkb 9442fd6e440e, e4monkbf 447ac109829e, e4monkbm d831cb16fb14, e4monkc 1d29f7fb7a95, e4monkcf aca452c5e6ca, e4monkcm 4422e4351696, e4red b3eb52ae941e, e4redf 4c70e393dcb0, e4redh 2a5a7f8150de, e4redm 50a14f95493b, e4ton 54bcc1b68cc7, e4tonf b403fd16fbae, e4tonh 766c22ccc8c0, e4tonm 1eeeef344d98, e4white 2a27c0672e14, e4whitef 13e1d2adefb3, e4whiteh 6c34bdc1fd6d, e4whitem 6a16de45c894, monkrow 5902226e05ee, monkshop 3b09bef7de18, pho df95bef025b1, phof 2cf9f5a624fb */
+    const TWINS43 = {
+      e4bench: { 0: [2887969857, [-0.5083773308511612, -1, -0.20264290292062137, 0.5083773308511612, 1, 0.20264290292062137]] },
+      e4benchf: { 0: [3689562139, [-0.5065462202826014, -1, -0.2021546067690054, 0.5065462202826014, 1, 0.2021546067690054]] },
+      e4benchh: { 0: [1470458365, [-0.5088656270027772, -1, -0.20288705099642934, 0.5088656270027772, 1, 0.20288705099642934]] },
+      e4benchm: { 0: [1388122917, [-0.5074007385479293, -1, -0.2021546067690054, 0.5074007385479293, 1, 0.2021546067690054]] },
+      e4boy: { 0: [1097441165, [-0.5508590960417493, -1, -0.19824823755607776, 0.5508590960417493, 1, 0.19824823755607776]] },
+      e4boyf: { 0: [2180459141, [-0.5507370220038453, -1, -0.1976378673665578, 0.5507370220038453, 1, 0.1976378673665578]] },
+      e4boym: { 0: [1032402946, [-0.5497604297006135, -1, -0.19837031159398175, 0.5497604297006135, 1, 0.19837031159398175]] },
+      e4dancera: { 0: [843336651, [-0.5054475539414655, -1, -0.1881160924100467, 0.5054475539414655, 1, 0.1881160924100467]] },
+      e4danceraf: { 0: [3906085329, [-0.5039826654866176, -1, -0.18384350108340708, 0.5039826654866176, 1, 0.18384350108340708]] },
+      e4danceram: { 0: [3391355999, [-0.5048371837519455, -1, -0.185064241462447, 0.5048371837519455, 1, 0.185064241462447]] },
+      e4dancerb: { 0: [4028375839, [-0.4840540787987915, -1, -0.21729178746910002, 0.4840540787987915, 1, 0.21729178746910002]] },
+      e4dancerbf: { 0: [4287738127, [-0.4817346720786157, -1, -0.21704763939329202, 0.4817346720786157, 1, 0.21704763939329202]] },
+      e4dancerbm: { 0: [332249214, [-0.4840540787987915, -1, -0.21704763939329202, 0.4840540787987915, 1, 0.21704763939329202]] },
+      e4deva: { 0: [2855623472, [-0.5126499221778008, -1, -0.19922482985930967, 0.5126499221778008, 1, 0.19922482985930967]] },
+      e4devaf: { 0: [230894958, [-0.5126499221778008, -1, -0.19812616351817378, 0.5126499221778008, 1, 0.19812616351817378]] },
+      e4devah: { 0: [2226125786, [-0.4827112643818476, -1, -0.19946897793511764, 0.46806237983336896, 0.6599932859279153, 0.19946897793511764]], 1: [1211907665, [-0.5126499221778008, -0.21692556535538804, -0.1770073549607837, 0.5126499221778008, 1, 0.17236854152043216]] },
+      e4devam: { 0: [3419466860, [-0.5122837000640889, -1, -0.19885860774559772, 0.5122837000640889, 1, 0.19885860774559772]] },
+      e4devb: { 0: [634532872, [-0.5684377574999238, -1, -0.19544053468428602, 0.5684377574999238, 1, 0.19544053468428602]] },
+      e4devbf: { 0: [1721735501, [-0.5677053132724997, -1, -0.19507431257057406, 0.5677053132724997, 1, 0.19507431257057406]] },
+      e4devbm: { 0: [737721658, [-0.5688039796136357, -1, -0.19519638660847805, 0.5688039796136357, 1, 0.19519638660847805]] },
+      e4devc: { 0: [570457089, [-0.500442518387402, -1, -0.20203253273110142, 0.500442518387402, 1, 0.20203253273110142]] },
+      e4devcf: { 0: [2985566776, [-0.5006866664632099, -1, -0.19971312601092564, 0.5006866664632099, 1, 0.19971312601092564]] },
+      e4devch: { 0: [618958573, [-0.4651326029236732, -1, -0.20203253273110142, 0.4663533433027131, 0.7340922269356365, 0.20203253273110142]], 1: [984897036, [-0.500198370311594, -0.2434156315805536, -0.1835993530075991, 0.500198370311594, 1, 0.14087343974120303]] },
+      e4devcm: { 0: [2815317417, [-0.500442518387402, -1, -0.20142216254158146, 0.500442518387402, 1, 0.20142216254158146]] },
+      e4devd: { 0: [3595118138, [-0.5554979094821009, -1, -0.22193060090945158, 0.5554979094821009, 1, 0.22193060090945158]] },
+      e4devdf: { 0: [959625307, [-0.554521317178869, -1, -0.2218085268715476, 0.554521317178869, 1, 0.2218085268715476]] },
+      e4devdm: { 0: [1677283765, [-0.5557420575579088, -1, -0.2218085268715476, 0.5557420575579088, 1, 0.2218085268715476]] },
+      e4deve: { 0: [1560026928, [-0.8339793084505752, -1, -0.23950926236762596, 0.8339793084505752, 1, 0.23950926236762596]] },
+      e4devef: { 0: [3021568892, [-0.8334910122989593, -1, -0.23902096621601002, 0.8334910122989593, 1, 0.23902096621601002]] },
+      e4devem: { 0: [3840831221, [-0.8344676046021913, -1, -0.239265114291818, 0.8344676046021913, 1, 0.239265114291818]] },
+      e4devf: { 0: [2474222337, [-0.4904019287697989, -1, -0.23902096621601002, 0.4904019287697989, 1, 0.23902096621601002]] },
+      e4devff: { 0: [2994559196, [-0.48771629993591115, -1, -0.23743400372325815, 0.48771629993591115, 1, 0.23743400372325815]] },
+      e4devfh: { 0: [540501088, [-0.4407177953428755, -1, -0.23633533738212226, 0.4421826837977233, 0.8135929441206091, 0.23889889217810603]], 1: [3861665886, [-0.4901577806939909, -0.24280526139103367, -0.23889889217810603, 0.4901577806939909, 1, 0.1790826136051515]] },
+      e4devfm: { 0: [3305269903, [-0.4882045960875271, -1, -0.23877681814020205, 0.4882045960875271, 1, 0.23877681814020205]] },
+      e4devg: { 0: [3706366863, [-0.49052400280770286, -1, -0.17297891170995208, 0.49052400280770286, 1, 0.17297891170995208]] },
+      e4devgf: { 0: [18908435, [-0.4902798547318949, -1, -0.17297891170995208, 0.4902798547318949, 1, 0.17297891170995208]] },
+      e4devgm: { 0: [809788350, [-0.49052400280770286, -1, -0.1728568376720481, 0.49052400280770286, 1, 0.1728568376720481]] },
+      e4devh: { 0: [1160346555, [-0.5517136143070772, -1, -0.22644734031189917, 0.5517136143070772, 1, 0.22644734031189917]] },
+      e4devhf: { 0: [3533199119, [-0.5526902066103091, -1, -0.22449415570543535, 0.5526902066103091, 1, 0.22449415570543535]] },
+      e4devhm: { 0: [2252943380, [-0.5518356883449812, -1, -0.22656941434980316, 0.5518356883449812, 1, 0.22656941434980316]] },
+      e4girl: { 0: [3041401960, [-0.5688039796136357, -1, -0.17651905880916777, 0.5688039796136357, 1, 0.17651905880916777]] },
+      e4girlf: { 0: [3287042208, [-0.5690481276894437, -1, -0.17651905880916777, 0.5690481276894437, 1, 0.17651905880916777]] },
+      e4girlm: { 0: [820788981, [-0.5685598315378277, -1, -0.1762749107333598, 0.5685598315378277, 1, 0.1762749107333598]] },
+      e4hermita: { 0: [285951056, [-0.489303262428663, -1, -0.2490310373241371, 0.489303262428663, 1, 0.2490310373241371]] },
+      e4hermitaf: { 0: [204295291, [-0.489059114352855, -1, -0.23413800469985047, 0.489059114352855, 1, 0.23413800469985047]] },
+      e4hermitah: { 0: [2113749839, [-0.4369335001678518, -1, -0.249885555589465, 0.4330271309549242, 0.6494949186681722, 0.249885555589465]], 1: [2065786235, [-0.4883266701254311, -0.2858058412427137, -0.20996734519486068, 0.4883266701254311, 1, 0.21973326822717978]] },
+      e4hermitam: { 0: [1095719588, [-0.4902798547318949, -1, -0.2478102969450972, 0.4902798547318949, 1, 0.2478102969450972]] },
+      e4hermitb: { 0: [2220480612, [-0.5269325846125675, -1, -0.23584704123050632, 0.5269325846125675, 1, 0.23584704123050632]] },
+      e4hermitbf: { 0: [1994221830, [-0.5276650288399914, -1, -0.23621326334421827, 0.5276650288399914, 1, 0.23621326334421827]] },
+      e4hermitbh: { 0: [3556188843, [-0.4414502395702994, -1, -0.2360911893063143, 0.4447462385937071, 0.6901455732902005, 0.2360911893063143]], 1: [2852139731, [-0.5270546586504715, -0.2357249671926023, -0.17566454054383984, 0.5270546586504715, 1, 0.14270455030976287]] },
+      e4hermitbm: { 0: [3936676348, [-0.5264442884609516, -1, -0.2359691152684103, 0.5264442884609516, 1, 0.2359691152684103]] },
+      e4monkb: { 0: [492292232, [-0.6461989196447645, -1, -0.2750633259071627, 0.6461989196447645, 1, 0.2750633259071627]] },
+      e4monkbf: { 0: [2716283539, [-0.6446119571520127, -1, -0.2751853999450667, 0.6446119571520127, 1, 0.2751853999450667]] },
+      e4monkbm: { 0: [272041176, [-0.6465651417584766, -1, -0.2750633259071627, 0.6465651417584766, 1, 0.2750633259071627]] },
+      e4monkc: { 0: [3900543108, [-0.445722830896939, -1, -0.18335520493179114, 0.445722830896939, 1, 0.18335520493179114]] },
+      e4monkcf: { 0: [3585617472, [-0.445356608783227, -1, -0.18091372417371135, 0.445356608783227, 1, 0.18091372417371135]] },
+      e4monkcm: { 0: [3436298216, [-0.44584490493484297, -1, -0.18323313089388715, 0.44584490493484297, 1, 0.18323313089388715]] },
+      e4red: { 0: [1254638507, [-0.598101748710593, -1, -0.2801904354991302, 0.598101748710593, 1, 0.2801904354991302]] },
+      e4redf: { 0: [3259752017, [-0.5972472304452651, -1, -0.2783593249305704, 0.5972472304452651, 1, 0.2783593249305704]] },
+      e4redh: { 0: [3378012385, [-0.5807672353282266, -1, -0.2801904354991302, 0.5791802728354747, 0.7367778557695243, 0.2801904354991302]], 1: [3648368157, [-0.598101748710593, -0.2661519211401715, -0.17041535691396834, 0.598101748710593, 1, 0.162968840601825]] },
+      e4redm: { 0: [4061106197, [-0.597613452558977, -1, -0.2799462874233222, 0.597613452558977, 1, 0.2799462874233222]] },
+      e4ton: { 0: [3819510698, [-0.489547410504471, -1, -0.1773735770744957, 0.489547410504471, 1, 0.1773735770744957]] },
+      e4tonf: { 0: [3001501579, [-0.488814966277047, -1, -0.1762749107333598, 0.488814966277047, 1, 0.1762749107333598]] },
+      e4tonh: { 0: [2433977943, [-0.489547410504471, -1, -0.1773735770744957, 0.489547410504471, 0.6974700155644399, 0.1773735770744957]], 1: [363225683, [-0.1478316599017304, 0.5929746391186255, -0.13769951475569933, 0.11792352061525316, 1, 0.1348918118839076]] },
+      e4tonm: { 0: [3175439947, [-0.489547410504471, -1, -0.1770073549607837, 0.489547410504471, 1, 0.1770073549607837]] },
+      e4white: { 0: [2746034241, [-0.5142368846705527, -1, -0.2527237769707327, 0.5142368846705527, 1, 0.2527237769707327]] },
+      e4whitef: { 0: [4227610722, [-0.5135044404431287, -1, -0.2522354808191168, 0.5135044404431287, 1, 0.2522354808191168]] },
+      e4whiteh: { 0: [1648813291, [-0.4980925931577502, -1, -0.2527237769707327, 0.49955748161259805, 0.71736808374279, 0.2527237769707327]], 1: [3150198306, [-0.5141148106326487, -0.2527237769707327, -0.15662099063081758, 0.5141148106326487, 1, 0.13623462630085148]] },
+      e4whitem: { 0: [4075353453, [-0.5146031067842647, -1, -0.25235755485702077, 0.5146031067842647, 1, 0.25235755485702077]] },
+      monkrow: { 0: [2290366499, [-0.48783837397381513, -1, -0.2401196325571459, 0.48783837397381513, 1, 0.2401196325571459]] },
+      monkshop: { 0: [1523767200, [-0.4883266701254311, -1, -0.24097415082247384, 0.4883266701254311, 1, 0.24097415082247384]] },
+      pho: { 0: [4219160735, [-0.6475417340617085, -1, -0.21045564134647665, 0.6352122562334056, 0.7400738547929319, 0.24756614886928924]], 1: [683452218, [-0.6472975859859005, -0.13293862727744377, -0.14941862239448225, 0.6475417340617085, 1, 0.2053285317545091]], 2: [4063413996, [-0.27762688070314645, -0.793084505752739, -0.2479323709830012, 0.36490981780449844, 0.19531846064638203, 0.2479323709830012]] },
+      phof: { 0: [3677421166, [-0.6472975859859005, -1, -0.2108218634601886, 0.6349681081575976, 0.7405621509445479, 0.24597918637653737]], 1: [3381445505, [-0.6470534379100925, -0.13147373882259591, -0.15076143681142612, 0.6472975859859005, 1, 0.20398571733756524]], 2: [972335369, [-0.2782372508926664, -0.793084505752739, -0.24597918637653737, 0.3645435956907865, 0.195684682760094, 0.24512466811120945]] }
+    };
+
   function build(ctx) {
     const { THREE, GLTFLoader, cloneSkinned, scene, camera, yaw, pitch, LOW, kit, cnv, loadImageTexture,
             assetBytes, rescueTextures, getState, startDecision, worldSfx, warmSounds, soundOff, unifySkeletons,
@@ -743,20 +823,24 @@
        knee carries it a metre off and three triangles of a 2 cm cap stretch into a needle across the floor. Twins at one
        place must deform as one: a vertex whose twins agree on a bone it carries no weight on at all takes their weights.
        Once a file, on the parse every clone shares; how many each file needed is kept (`stage.mends`) */
-    const twinMends = {};
+    const twinMends = {}, twinFound = {}; let twinLog = null;      // (twinFound: what the search had to find in this session, for tools/twins.mjs: nothing, while the table holds every file)
+    const twinPrint = (m, ...L) => { let h = 2166136261; const on = (x) => { h = Math.imul(h ^ x, 16777619); }; for (const a of L) { const A = a.array, b = new Uint8Array(A.buffer, A.byteOffset, A.byteLength), N = b.length & ~3; if (A.byteOffset & 3) for (let i = 0; i < N; i += 4) on(b[i] | b[i + 1] << 8 | b[i + 2] << 16 | b[i + 3] << 24); else { const w = new Uint32Array(A.buffer, A.byteOffset, N >> 2); for (let i = 0; i < w.length; i++) h = Math.imul(h ^ w[i], 16777619); } for (let i = N; i < b.length; i++) on(b[i]); on(a.count); } const B = m.skeleton ? m.skeleton.bones : []; for (const o of B) on(B.indexOf(o && o.parent)); return h >>> 0; };
     function mendTwins(key, root) {
-      let n = 0;
+      let n = 0, mk = -1;
       root.traverse(m => {
-        if (!m.isSkinnedMesh) return;
+        if (!m.isSkinnedMesh) return; mk++;
         const g = m.geometry, pa = g.attributes.position, si = g.attributes.skinIndex, sw = g.attributes.skinWeight;
         if (!pa || !si || !sw) return;
         let mine = 0;
+        const print = FASTTWINS ? twinPrint(m, pa, si, sw, ...(g.morphAttributes.position || [])) : 0, row = FASTTWINS && TWINS43[key] && TWINS43[key][mk];
+        if (row && row[0] === print) { const b = row[1]; if (g.boundingBox === null) g.boundingBox = new THREE.Box3(); g.boundingBox.min.set(b[0], b[1], b[2]); g.boundingBox.max.set(b[3], b[4], b[5]);
+          for (let a = 2; a < row.length; a += 2) for (let q = 0; q < 4; q++) { si.setComponent(row[a], q, si.getComponent(row[a + 1], q)); sw.setComponent(row[a], q, sw.getComponent(row[a + 1], q)); } const k = (row.length - 2) / 2; n += k; if (k) { si.needsUpdate = true; sw.needsUpdate = true; } return; }
         g.computeBoundingBox(); const bb = g.boundingBox;
         const tol = 1.5e-3 * Math.max(bb.max.x - bb.min.x, bb.max.y - bb.min.y, bb.max.z - bb.min.z);   // ~2.5 mm on a body
         const bones = m.skeleton ? m.skeleton.bones : [], near = (a, b2) => { const A = bones[a], B = bones[b2];
           return !A || !B || A === B || A.parent === B || B.parent === A; };   // a joint's own boundary is never mended
         if (!(tol > 0)) return;
-        const fast = FASTTWINS ? twinsFast(pa, si, sw, tol, near) : -1;
+        twinLog = [print, [bb.min.x, bb.min.y, bb.min.z, bb.max.x, bb.max.y, bb.max.z]]; const fast = FASTTWINS ? twinsFast(pa, si, sw, tol, near) : -1; if (fast >= 0) (twinFound[key] = twinFound[key] || {})[mk] = twinLog;
         if (fast >= 0) { n += fast; mine += fast; }
         else {
           const cell = (v) => Math.floor(v / tol), cells = new Map(), K = (a, b2, c) => a + ',' + b2 + ',' + c;
@@ -828,7 +912,7 @@
         const d0 = dom(tw[0]);
         if (!tw.every(j => dom(j) === d0) || weightOn(i, d0) > 0 || near(dom(i), d0)) continue;
         for (let q = 0; q < 4; q++) { si.setComponent(i, q, si.getComponent(tw[0], q)); sw.setComponent(i, q, sw.getComponent(tw[0], q)); }
-        mine++;
+        twinLog.push(i, tw[0]); mine++;
       }
       return mine;
     }
@@ -3067,13 +3151,17 @@
       if (main && K.hem != null) rep.hem = crossHem(P, main, K.hem);
       armsBack(P); P.cross = K;
     }
+    /* (v34.0, 24 Dec 2026, H-SPEED) WHO IS PUT AWAY IS NOT WALKED. The place of every bone in the scene is gone through on every drawing, shown or not: of this chapter's 4,650 things 2,300 are bones of people who are put away, and 1,700 a crowd's drivers'. In a film and in play a hidden person's are left alone until he is
+       shown again or somebody asks for one (the engine knows by itself which places have grown old), and a driver's until it has been posed again */
+    function restsUnseen(P) { const g = P.group, go = g.updateMatrixWorld; P.posed = true;
+      g.updateMatrixWorld = function (all) { if (!all && (P.driver ? P.lazy && !P.posed : !this.visible)) { const st = getState(); if (st === 'play' || st === 'cine') return; } P.posed = false; go.call(this, all); }; }
     function mkPerson(key, x, z, ry, o = {}) {
       const P = { key, o, group: new THREE.Group(), ready: false, acts: {}, w: {}, off: {}, offY: {}, cur: o.take || 'Idle_3', fade: 0.4, win: o.win || null,
                   mixer: null, model: null, head: null, hips: null, bone: {}, lv: [null, null, null, null], lvNow: -1, force: null, members: [],
                   hidden: !!o.hidden, driver: !!o.driver, filmT: null, rate: o.rate || 1, phase: o.phase || 0, clock: (o.phase || 0) * 10, then: [],
                   span: null, gaze: null, gazeK: 0, rest: { take: o.take || 'Idle_3', win: o.win ? Object.assign({}, o.win) : null }, talkTake: o.talk || null, actN: 0 };
       P.group.position.set(x, o.y || 0, z); P.group.rotation.y = ry; P.group.visible = false; (o.parent || world).add(P.group);
-      people.push(P);
+      people.push(P); restsUnseen(P);
       if (!have(key)) { waiting.add(key); return P; }
       if (o.cross && o.cross.lap && !have(o.cross.lap)) waiting.add(o.cross.lap);
       (o.cross && o.cross.lap && have(o.cross.lap) ? Promise.all([parseOnce(key), parseOnce(o.cross.lap)]).then(([body, lap]) => { P.lapSrc = lap; return body; }) : parseOnce(key)).then(({ scene: src, animations }) => {
@@ -3145,11 +3233,11 @@
         if (P.hips && o.seat && (o.seat.legs || o.seat.floor || o.seat.down) && skins[0] && skins[0].skeleton) for (const name in P.acts) { if (o.seat.takes && !o.seat.takes.test(name)) continue;
           for (const k in P.acts) P.acts[k].setEffectiveWeight(k === name ? 1 : 0);
           P.acts[name].time = P.win && P.win[name] ? P.win[name][0] : 0; P.mixer.update(0); P.model.position.set(0, 0, 0); P.group.updateWorldMatrix(true, false); P.group.updateMatrixWorld(true);
-          const ys = [], feet = [];
+          const ys = [], feet = []; P.group.updateWorldMatrix(true, false); const gInv = new THREE.Matrix4().copy(P.group.matrixWorld).invert();      // (25 Dec 2026: his own place turned round once, not once a point: the same each time)
           for (const q of skins) { const pos = q.geometry.attributes.position, si = q.geometry.attributes.skinIndex, sw = q.geometry.attributes.skinWeight; if (!pos || !si || !sw || !q.skeleton) continue;
             const foot = q.skeleton.bones.map(b => /^(mixamorig:?)?(Left|Right)(Foot|Toe\w*)$/.test(b.name));
             const SM = FASTSKIN ? skinMats(q) : null;
-            for (let i = 0; i < pos.count; i++) { if (SM) skinVertex(q, i, _pv, SM); else q.getVertexPosition(i, _pv); _pv.applyMatrix4(q.matrixWorld); P.group.worldToLocal(_pv); ys.push(_pv.y);
+            for (let i = 0; i < pos.count; i++) { if (SM) skinVertex(q, i, _pv, SM); else q.getVertexPosition(i, _pv); _pv.applyMatrix4(q.matrixWorld).applyMatrix4(gInv); ys.push(_pv.y);
               let fw = 0; for (let c = 0; c < 4; c++) if (foot[si.getComponent(i, c)]) fw += sw.getComponent(i, c); if (fw >= 0.5) feet.push(_pv.y); } }
           if (ys.length < 30) { console.warn(key + ': too little skin to seat him by'); continue; }
           /* (his spot in the model's own frame: what `centre` or `ref` set for this take) */
@@ -3417,7 +3505,7 @@
       const M = H.take[best].M, kk = 1 - Math.min(1, cut);
       if (NOGARB) { const L = H.bones; for (let j = 0; j < L.length; j++) { const b = L[j]; _hdQ.copy(b.quaternion); b.quaternion.copy(M[j]).slerp(_hdQ, kk); } }
       else H.bones.forEach((b, j) => { _hdQ.copy(b.quaternion); b.quaternion.copy(M[j]).slerp(_hdQ, kk); });
-      H.bones[0].updateWorldMatrix(false, true);
+      if (!P.driver) H.bones[0].updateWorldMatrix(false, true);
     }
     /* THE SHOULDERS LET DOWN (o.shoulders: { take: k }; v26.8, Chad, 13 Nov 2026: "ton's natural resting posture while
        standing, has his shoulders very raised and tensed up, make it look more natural"). Measured (tools/probes/
@@ -3466,7 +3554,7 @@
         R.cl.quaternion.slerp(_sdq2, k);
         /* the upper arm: the same turn against the collar bone's parent as before (old collar * old arm = new collar * new arm) */
         R.up.quaternion.copy(R.cl.quaternion).invert().multiply(R.scl).multiply(R.sup);
-        R.cl.updateWorldMatrix(false, true);
+        if (!P.driver) R.cl.updateWorldMatrix(false, true);
       }
       H.on = true;
     }
@@ -3475,7 +3563,7 @@
       let i = 1; while (i < n - 1 && ts[i] < t) i++; const u = (t - ts[i - 1]) / (ts[i] - ts[i - 1]); return V[i - 1] + (V[i] - V[i - 1]) * u;
     }
     function personSettle(P) {
-      if (!P.model) return; let ox = 0, oz = 0, oy = 0, rk = 0;
+      if (!P.model) return; P.posed = true; let ox = 0, oz = 0, oy = 0, rk = 0;       // (posed: it is moved here, so it is gone through again: restsUnseen)
       /* (o.sink: a body's own measure for a take: the same written walk lays one dancer's feet 2.5 cm under the turf and
          the other's 1 cm over it: gait.mjs, each ankle against where it stands at rest) */
       const SK = P.o.sink;
@@ -3505,6 +3593,7 @@
       if (!P) return false;
       if (!P.ready) { P.cur = name; P.then.push(() => take(P, name, 0, restart)); return true; }
       if (!P.acts[name]) { console.warn(P.key + ' has no take ' + name); return false; }
+      if (P.owed > 0) poseOwed(P);                                              // (time still owed to a crowd's driver belongs to the takes as they were: poseOwed)
       if (restart || P.cur !== name) { if (restart || P.w[name] < 0.01) P.acts[name].time = 0; }
       if (P.span && P.span.name !== name) P.span = null;
       if (!(P.win && P.win[name]) && !(P.span && P.span.name === name)) P.acts[name].timeScale = 1;       // (a take once windowed runs again when its window is gone)
@@ -3524,13 +3613,14 @@
     function pose(P, name, t, loop = false, name2 = null, k2 = 0, t2 = 0, name3 = null, k3 = 0, t3 = 0) {
       if (!P || !P.ready) return;
       if (!P.acts[name]) { noTake(P, name); return; }
+      if (P.owed > 0) poseOwed(P);
       if (name2 && !P.acts[name2]) noTake(P, name2);
       if (name3 && !P.acts[name3]) noTake(P, name3);
       for (const k in P.acts) { const w = k === name ? 1 - (name2 ? k2 : 0) - (name3 ? k3 : 0) : (k === name2 ? k2 : (k === name3 ? k3 : 0)); P.w[k] = w; P.acts[k].setEffectiveWeight(w); }
       const A = P.acts[name], d = A.getClip().duration; A.time = loop ? ((t % d) + d) % d : Math.max(0, Math.min(d - 1e-3, t));
       if (name2 && P.acts[name2]) { const A2 = P.acts[name2], d2 = A2.getClip().duration; A2.time = Math.max(0, Math.min(d2 - 1e-3, t2)); }
       if (name3 && P.acts[name3]) { const A3 = P.acts[name3], d3 = A3.getClip().duration; A3.time = Math.max(0, Math.min(d3 - 1e-3, t3)); }
-      P.cur = name; P.filmT = t; armsBack(P); personSettle(P); P.mixer.update(0);
+      P.cur = name; P.filmT = t; P.posed = true; armsBack(P); personSettle(P); P.mixer.update(0);
       if (P.hd) headDampLay(P);
       if (P.shd) shouldersLay(P);
       if (P.restLegs) seatLegsLay(P);
@@ -3542,7 +3632,9 @@
     function put(P, x, z, ry, y = hallGround(x, z)) { if (!P) return; P.group.position.set(x, y, z); if (ry != null) P.group.rotation.y = ry; }
     const faceTo = (x, z, tx, tz) => Math.atan2(tx - x, tz - z);                 // the turn that faces a +z-facing body at a point
     /* every frame of play: weights eased on the wall clock, takes run, bodies settled */
+    let turnsSeen = -1;
     function peopleTick(wdt, live) {
+      const turns = ctx.cullTurns ? ctx.cullTurns() : -1, drawn = turns !== turnsSeen; turnsSeen = turns;      // (has anything been drawn since the last tick)
       for (const P of people) {
         if (!P.ready || (!P.group.visible && !P.driver) || (P.driver && P.idle)) continue;
         if (P.filmT != null && !live) continue;                                  // a film holds its people where it posed them
@@ -3554,7 +3646,16 @@
         P.clock += wdt * P.rate; windowTime(P);
         if (P.span) spanTick(P, wdt);
         if (P.rise) personSettle(P);
-        armsBack(P);
+        /* (v34.0, 24 Dec 2026, H-SPEED) A CROWD'S DRIVER IS POSED ONLY FOR SOMEBODY IN THE PICTURE. Its clock, its takes' weights and its place in a bow go on as ever; the bones themselves, the dearest thing in this chapter's frame (two dozen bodies, a tenth of a millisecond each on a fast machine), wait until the
+           engine finds one of its members in the picture of the drawing about to be made (memberSkin: cullBySphere's `seen`), and are then laid for that very moment, with all the time that has gone by since the last. Nobody else reads a driver's bones: it stands at the world's origin and is never drawn */
+        if (P.lazy && drawn && wdt > 0) { P.owed += wdt; continue; }           // (where nothing is drawn, as when the net or the motion check steps the game without a picture, nobody would ask for it: it is posed here, as ever; and so is a step of no length, which only a test makes: a head's calming, headDampLay, is laid once more in each)
+        const w = P.owed > 0 ? P.owed + wdt : wdt; P.owed = 0; poseNow(P, w);
+      }
+    }
+    function poseOwed(P) { if (!(P.owed > 0) || !P.ready || P.filmT != null) return; const w = P.owed; P.owed = 0; poseNow(P, w); }
+    /* a body laid for this moment, `wdt` seconds after it was last */
+    function poseNow(P, wdt) {
+        P.posed = true; armsBack(P);
         P.mixer.update(wdt * P.rate);
         if (P.hd) headDampLay(P);
         if (P.shd) shouldersLay(P);
@@ -3563,7 +3664,6 @@
         if (P.restLegs) seatLegsLay(P);
         if (P.restHands && !(P.layK > 0)) restHandsLay(P);
         if (!P.htLate) handsTrue(P);
-      }
     }
     /* A TAKE PLAYED ONCE between two of its own moments, over `secs` seconds, eased at both ends (t1 may be before t0:
        a rise played backwards is a sitting down), then HELD on a small window at its end (o.hold: seconds of the take,
@@ -3900,12 +4000,12 @@
     function seatDown(P, name, SE, skins) {
       const bone = (nm) => { const re = new RegExp('^(mixamorig:?)?' + nm + '$'); for (const n in P.bone) if (re.test(n)) return P.bone[n]; return null; };
       const v = new THREE.Vector3(), loc = (b) => { b.getWorldPosition(v); return P.group.worldToLocal(v.clone()); };
-      const under = [], feet = { Left: [], Right: [] };
+      const under = [], feet = { Left: [], Right: [] }; P.group.updateWorldMatrix(true, false); const gInv = new THREE.Matrix4().copy(P.group.matrixWorld).invert();
       for (const q of skins) { const pos = q.geometry.attributes.position, si = q.geometry.attributes.skinIndex, sw = q.geometry.attributes.skinWeight; if (!pos || !si || !sw || !q.skeleton) continue;
         const role = q.skeleton.bones.map(b => /^(mixamorig:?)?(Hips|(Left|Right)UpLeg)$/.test(b.name) ? 'U' : /^(mixamorig:?)?Left(Foot|Toe\w*)$/.test(b.name) ? 'Left' : /^(mixamorig:?)?Right(Foot|Toe\w*)$/.test(b.name) ? 'Right' : '');
         const SM = FASTSKIN ? skinMats(q) : null;
         for (let i = 0; i < pos.count; i++) { const w = { U: 0, Left: 0, Right: 0 }; for (let c = 0; c < 4; c++) { const r = role[si.getComponent(i, c)]; if (r) w[r] += sw.getComponent(i, c); }
-          if (w.U < 0.5 && w.Left < 0.5 && w.Right < 0.5) continue; if (SM) skinVertex(q, i, v, SM); else q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld); P.group.worldToLocal(v);
+          if (w.U < 0.5 && w.Left < 0.5 && w.Right < 0.5) continue; if (SM) skinVertex(q, i, v, SM); else q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld).applyMatrix4(gInv);
           if (w.U >= 0.5) under.push([v.y, v.z, v.x]); else feet[w.Left >= 0.5 ? 'Left' : 'Right'].push([v.x, v.y, v.z]); } }
       const H = loc(P.hips), K = SE.down, legs = { R: {}, wrote: false, keepKnee: K.knees === 'keep', tuck: K.tuck !== false };
       /* (his bottom: `hipOver` under his hip joints. Read from his skin it cannot be: his scan is his robe, and what
@@ -4111,12 +4211,12 @@
       const VC = 0.03, vox = new Map(), vk = (x, y, z) => ((Math.floor(x / VC) + 512) * 1024 + (Math.floor(y / VC) + 512)) * 1024 + (Math.floor(z / VC) + 512);
       /* (the heights are his LAP's: nothing over his hip joints by more than 30 cm is read into them. Sought nearer his
          hips, a palm's place came under his face, and the highest thing drawn there was his nose) */
-      const hipB = bone('Hips'), LAPTOP = hipB ? loc(hipB, new THREE.Vector3()).y + 0.3 : Infinity;
+      const hipB = bone('Hips'), LAPTOP = hipB ? loc(hipB, new THREE.Vector3()).y + 0.3 : Infinity; P.group.updateWorldMatrix(true, false); const gInv = new THREE.Matrix4().copy(P.group.matrixWorld).invert();
       for (const q of skins) { const pos = q.geometry.attributes.position, si = q.geometry.attributes.skinIndex, sw = q.geometry.attributes.skinWeight; if (!pos || !si || !sw || !q.skeleton) continue;
         const arm = q.skeleton.bones.map(b => /(Shoulder|Arm|Hand)/.test(b.name));
         const SM = FASTSKIN ? skinMats(q) : null;
         for (let i = 0; i < pos.count; i++) { let a = 0; for (let c = 0; c < 4; c++) if (arm[si.getComponent(i, c)]) a += sw.getComponent(i, c); if (a > 0.3) continue;
-          if (SM) skinVertex(q, i, v, SM); else q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld); P.group.worldToLocal(v);
+          if (SM) skinVertex(q, i, v, SM); else q.getVertexPosition(i, v); v.applyMatrix4(q.matrixWorld).applyMatrix4(gInv);
           { const k = vk(v.x, v.y, v.z); let L = vox.get(k); if (!L) vox.set(k, L = []); L.push(v.x, v.y, v.z); }
           if (v.y > LAPTOP) continue;
           const cx = Math.round((v.x - X0) / CELL), cz = Math.round((v.z - Z0) / CELL); if (cx < 0 || cz < 0 || cx >= NX || cz >= NZ) continue; if (v.y > H[cz * NX + cx]) H[cz * NX + cx] = v.y; } }
@@ -4364,12 +4464,15 @@
     /* (the class of v26.1's first taper: a point that is not a number never reaches a bone. Once NaN is written into an
        arm it stays there, for the take does not write it back, and the arm is not drawn; so it is refused, and said) */
     const armBad = new Set();
+    /* (v34.0, H-SPEED: NOBODY READS A BONE OF A CROWD'S DRIVER BEFORE IT IS DRAWN. So while its arms are laid (`lean`) only the bones from its body to the hand are worked out, once each: 25 places an arm where the whole body, the arm and its fifteen finger bones were gone through ten times over, 250. The numbers are the same to the last bit) */
+    let lean = false; const _wqV = new THREE.Vector3(), _wqS = new THREE.Vector3(), worldQuat = (b, q) => { if (lean) { b.matrixWorld.decompose(_wqV, q, _wqS); return q; } return b.getWorldQuaternion(q); };
+    function armDown(a, from) { if (!a.path) { a.path = []; for (let b = a.hand; b; b = b.parent) { a.path.unshift(b); if (b === a.up) break; } } let on = false; for (const b of a.path) { on = on || b === from; if (on) b.updateWorldMatrix(b === a.up && from === a.up && !a.upSet, false); } }
     function armHinge(a, target, pdir) {
       if (!(Number.isFinite(target.x + target.y + target.z) && Number.isFinite(pdir.x + pdir.y + pdir.z))) {
         if (!armBad.has(a)) { armBad.add(a); console.warn('armHinge: a target that is not a number, refused'); } return; }
       const G = a.hinge; if (!G) { armTo(a, target, _ahP.copy(target).add(pdir)); return; }
-      a.up.updateWorldMatrix(true, true);
-      a.up.getWorldPosition(_ahS); a.fore.getWorldPosition(_ahE); a.hand.getWorldPosition(_ahW);
+      if (lean) { a.upSet = false; armDown(a, a.up); _ahS.setFromMatrixPosition(a.up.matrixWorld); _ahE.setFromMatrixPosition(a.fore.matrixWorld); _ahW.setFromMatrixPosition(a.hand.matrixWorld); }
+      else { a.up.updateWorldMatrix(true, true); a.up.getWorldPosition(_ahS); a.fore.getWorldPosition(_ahE); a.hand.getWorldPosition(_ahW); }
       const la = _ahS.distanceTo(_ahE), lb = _ahE.distanceTo(_ahW);
       _ahT.copy(target).sub(_ahS); const d0 = _ahT.length(); if (d0 < 1e-5 || la < 1e-5 || lb < 1e-5) return;
       _ahT.divideScalar(d0); const d = THREE.MathUtils.clamp(d0, Math.abs(la - lb) + 1e-3, la + lb - 1e-3);
@@ -4380,10 +4483,10 @@
       _ahV.copy(_ahT).multiplyScalar(d).addScaledVector(_ahU, -la).normalize();          // the forearm's line
       _ahZl.crossVectors(G.uL, G.h);
       _ahM.makeBasis(_ahU, _ahH, _ahZ); _ahM2.makeBasis(G.uL, G.h, _ahZl).transpose(); _ahM.multiply(_ahM2);
-      _ahQ.setFromRotationMatrix(_ahM); a.up.parent.getWorldQuaternion(_ahQp); a.up.quaternion.copy(_ahQ.premultiply(_ahQp.invert()));
-      a.up.updateWorldMatrix(false, true);
+      _ahQ.setFromRotationMatrix(_ahM); worldQuat(a.up.parent, _ahQp); a.up.quaternion.copy(_ahQ.premultiply(_ahQp.invert()));
+      if (!lean) a.up.updateWorldMatrix(false, true);
       a.fore.quaternion.setFromAxisAngle(G.h, Math.acos(THREE.MathUtils.clamp(_ahU.dot(_ahV), -1, 1))).multiply(G.rest);
-      a.fore.updateWorldMatrix(false, true);
+      if (lean) { a.upSet = true; armDown(a, a.up); } else a.fore.updateWorldMatrix(false, true);
     }
     /* (every frame, after the take has posed him) */
     /* (laid while he RESTS, by the rest take's weight: v26.3, the brown hermit, whose films bless with his hands (handson,
@@ -4398,14 +4501,15 @@
       /* (v26.18: hands laid for one take only (a kneel), whatever the person's rest is: kneelHands) */
       if (RH.only) { share = 0; for (const k in P.w) if (RH.only.test(k)) share += P.w[k]; share = Math.min(1, share); }
       if (!(share > 0.001)) return;
-      P.group.updateWorldMatrix(true, true); P.group.getWorldQuaternion(_rhQ);
+      lean = P.driver; if (lean) for (const sd in RH.R) if (!A[sd].hinge) lean = false;
+      if (!lean) P.group.updateWorldMatrix(true, true); P.group.getWorldQuaternion(_rhQ);
       for (const sd in RH.R) { const a = A[sd], r = RH.R[sd];
         if (!a.wrote) { a.qUp.copy(a.up.quaternion); a.qFore.copy(a.fore.quaternion); a.qHand.copy(a.hand.quaternion); a.wrote = true; }
         _rhA.copy(r.W); P.group.localToWorld(_rhA); _rhB.copy(r.pdir).applyQuaternion(_rhQ);
         armHinge(a, _rhA, _rhB);
         _rhC.copy(r.f).applyQuaternion(_rhQ); _rhD.copy(r.n).applyQuaternion(_rhQ);
         _ha.crossVectors(_rhD, _rhC); _hm.makeBasis(_ha, _rhD, _rhC); _hm2.makeBasis(r.aL || a.aL, r.nL || a.nL, r.fL || a.fL).transpose(); _hm.multiply(_hm2); _hq.setFromRotationMatrix(_hm);
-        a.hand.parent.getWorldQuaternion(_hq2); a.hand.quaternion.copy(_hq2.invert().multiply(_hq)); a.hand.updateWorldMatrix(false, true);
+        worldQuat(a.hand.parent, _hq2); a.hand.quaternion.copy(_hq2.invert().multiply(_hq)); if (!lean) a.hand.updateWorldMatrix(false, true);
         if (r.fing.length) { if (!a.fing) a.fing = []; if (!a.curled) { a.fingRest = NOGARB ? restList(a, 'frR', r.fing, 1) : r.fing.map(F => ({ b: F.b, q: F.b.quaternion.clone(), i: 1 })); a.curled = true; }
           for (const F of r.fing) F.b.quaternion.copy(F.q); }
         /* (part of the way, while a gesture fades in or out: each turn eased from the take's own) */
@@ -4414,12 +4518,13 @@
             _rhT.copy(a.hand.quaternion); a.hand.quaternion.copy(a.qHand).slerp(_rhT, share); }
           else for (const [b, q0] of [[a.up, a.qUp], [a.fore, a.qFore], [a.hand, a.qHand]]) { _rhT.copy(b.quaternion); b.quaternion.copy(q0).slerp(_rhT, share); }
           if (a.fingRest) for (const F of a.fingRest) { _rhT.copy(F.b.quaternion); F.b.quaternion.copy(F.q).slerp(_rhT, share); }
-          a.up.updateWorldMatrix(false, true); }
+          if (!lean) a.up.updateWorldMatrix(false, true); }
         /* (v26.18: bones that carry cloth hanging from this arm, and are its upper arm's brothers (his sleeve's drape), are
            given the turn the laying gave the upper arm: left as the take had them, the sleeve stood where the take's arm
            was and the laid arm came through it) */
         if (r.fol) { _rhT.copy(a.qUp).invert().premultiply(a.up.quaternion);
           for (const F of r.fol) { if (!F.on) { F.q.copy(F.b.quaternion); F.on = true; } F.b.quaternion.copy(F.q).premultiply(_rhT); } } }
+      lean = false;
     }
     /* THE HANDS HELD TRUE (v26.3: Chad, 13 Nov 2026, "You dont see the problem with the hands and fingers?", and of my
        answer, "Stop pretending you know what is the problem"). MEASURED on every person (tools/probes/jointscan.mjs),
@@ -4546,7 +4651,7 @@
       M0.lv[i] = src.map(sm => { const c = sm.clone(); c.bindMode = 'detached'; c.bindMatrix.identity(); c.bindMatrixInverse.identity();
         c.frustumCulled = false; c.visible = false; M0.group.add(c); return c; });
       M0.lvNow = -1;
-      if (ctx.cullBySphere) ctx.cullBySphere(M0.group, 0, 0.75, 0, 1.6);         // a sitter or a stander, and room for a bow
+      if (ctx.cullBySphere) { ctx.cullBySphere(M0.group, 0, 0.75, 0, 1.6, () => poseOwed(M0.D)); M0.D.lazy = !!M0.D.o.lazy; M0.D.owed = M0.D.owed || 0; }         // a sitter or a stander, and room for a bow
     }
 
     /* WHICH SKIN IS DRAWN, every frame, from the lens. b: a boundary is crossed only 7 % past it (no flicker). A missing
@@ -5039,9 +5144,9 @@
     function buildCrowd() {
       planCrowd();
       for (const key of DEVOTEES) crowdDrivers[key] = {
-        A: mkDriver(key, { take: 'seiza', centre: true, win: SIT, headDamp: SEIZA_LOOK, handsOn: KNEEL_HANDS, shoulders: KNEEL_SH, phase: (0.07 + 0.11 * DEVOTEES.indexOf(key)) * SITSPREAD }),
-        B: mkDriver(key, { take: 'seiza', centre: true, win: SIT, headDamp: SEIZA_LOOK, handsOn: KNEEL_HANDS, shoulders: KNEEL_SH, phase: (0.55 + 0.09 * DEVOTEES.indexOf(key)) * SITSPREAD, rate: 0.86 }),
-        S: mkDriver(key, { take: 'Idle_3', centre: true, phase: 0.13 * DEVOTEES.indexOf(key) }) };
+        A: mkDriver(key, { take: 'seiza', centre: true, win: SIT, headDamp: SEIZA_LOOK, handsOn: KNEEL_HANDS, shoulders: KNEEL_SH, lazy: true, phase: (0.07 + 0.11 * DEVOTEES.indexOf(key)) * SITSPREAD }),
+        B: mkDriver(key, { take: 'seiza', centre: true, win: SIT, headDamp: SEIZA_LOOK, handsOn: KNEEL_HANDS, shoulders: KNEEL_SH, lazy: true, phase: (0.55 + 0.09 * DEVOTEES.indexOf(key)) * SITSPREAD, rate: 0.86 }),
+        S: mkDriver(key, { take: 'Idle_3', centre: true, lazy: true, phase: 0.13 * DEVOTEES.indexOf(key) }) };
       for (const s of crowdSeats) { const D = crowdDrivers[DEVOTEES[s.body]][s.kind === 'stand' ? 'S' : s.half], p = s.at.arrive;
         s.member = mkMember(D, p.x, p.z, p.ry, { s: s.s, mirror: s.mirror, parent: dayOne, blobW: s.kind === 'stand' ? 0.8 : 0.95, blobD: s.kind === 'stand' ? 0.7 : 1.0 });
         /* a person is a thing he walks round: a column from the ground (collide() samples at a metre). (v26.2 debug: 0.3 m
@@ -6310,10 +6415,21 @@
           const bb = new THREE.Box3().setFromObject(m), sz = bb.getSize(new THREE.Vector3()); m.scale.setScalar(0.46 / sz.x); m.updateMatrixWorld(true); bb.setFromObject(m);
           m.position.set(-(bb.min.x + bb.max.x) / 2, -bb.min.y, -(bb.min.z + bb.max.z) / 2); m.traverse(o => { if (o.isMesh) o.castShadow = false; });
           bk.add(m); bk.updateWorldMatrix(true, true);
-          const g = new THREE.PlaneGeometry(0.42, 0.28, 48, 8), pos = g.attributes.position, rc = new THREE.Raycaster(), meshes = []; m.traverse(q => { if (q.isMesh) meshes.push(q); });
-          const o = new THREE.Vector3(), dn = new THREE.Vector3(0, -1, 0);
-          for (let i = 0; i < pos.count; i++) { o.set(-pos.getX(i), 0.3, pos.getY(i)); bk.localToWorld(o); rc.set(o, dn);      // (the plane's (x, y) is the book's (-x, z))
-            const hit = rc.intersectObjects(meshes, false)[0]; pos.setZ(i, (hit ? bk.worldToLocal(hit.point).y : 0.04) + 0.0015 - pg.position.y); }
+          /* (25 Dec 2026, R239: the wait) WHERE MANY RAYS THAT FALL STRAIGHT DOWN MEET A MODEL: the library's own answer, ray by ray, each asked only of the triangles that lie over or under it, in the model's own order: the same numbers to the last bit. (All 441 through all 40,000 triangles of the book were 8 to 12 s of a slow phone's
+             wait.) `O` where each begins, in the world; `meshes` stand where they stand; -> what each meets first, or undefined */
+          const fallOn = (meshes, O) => { const C = 0.01, cells = new Map(), hits = O.map(() => []), rc = new THREE.Raycaster(), dn = new THREE.Vector3(0, -1, 0), v = new THREE.Vector3(), cell = (x, z) => Math.floor(x / C) * 100003 + Math.floor(z / C);
+            O.forEach((o, r) => { const k = cell(o.x, o.z); if (cells.has(k)) cells.get(k).push(r); else cells.set(k, [r]); });
+            for (const m of meshes) { const g = m.geometry, P = g.attributes.position, ix = g.index, n = ix ? ix.count : P.count, X = new Float64Array(P.count), Z = new Float64Array(P.count), L = O.map(() => null);
+              if (Array.isArray(m.material) || g.morphAttributes.position) { O.forEach((o, r) => { rc.set(o, dn); m.raycast(rc, hits[r]); }); continue; }
+              for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(m.matrixWorld); X[i] = v.x; Z[i] = v.z; }
+              for (let i = 0; i + 2 < n; i += 3) { const a = ix ? ix.getX(i) : i, b = ix ? ix.getX(i + 1) : i + 1, c = ix ? ix.getX(i + 2) : i + 2, e = 1e-5, x0 = Math.min(X[a], X[b], X[c]) - e, x1 = Math.max(X[a], X[b], X[c]) + e, z0 = Math.min(Z[a], Z[b], Z[c]) - e, z1 = Math.max(Z[a], Z[b], Z[c]) + e;
+                for (let p = Math.floor(x0 / C); p <= Math.floor(x1 / C); p++) for (let q = Math.floor(z0 / C); q <= Math.floor(z1 / C); q++) for (const r of cells.get(p * 100003 + q) || []) if (O[r].x >= x0 && O[r].x <= x1 && O[r].z >= z0 && O[r].z <= z1) (L[r] = L[r] || []).push(a, b, c); }
+              if (!g.boundingSphere) g.computeBoundingSphere(); const t = new THREE.Mesh(new THREE.BufferGeometry(), m.material); t.geometry.setAttribute('position', P); t.geometry.boundingSphere = g.boundingSphere; t.matrixWorld.copy(m.matrixWorld);
+              O.forEach((o, r) => { if (!L[r]) return; t.geometry.setIndex(L[r]); rc.set(o, dn); t.raycast(rc, hits[r]); }); }
+            return hits.map(h => h.sort((a, b) => a.distance - b.distance)[0]); };
+          const g = new THREE.PlaneGeometry(0.42, 0.28, 48, 8), pos = g.attributes.position, meshes = []; m.traverse(q => { if (q.isMesh) meshes.push(q); });
+          const O = Array.from({ length: pos.count }, (_, i) => bk.localToWorld(new THREE.Vector3(-pos.getX(i), 0.3, pos.getY(i))));      // (the plane's (x, y) is the book's (-x, z))
+          fallOn(meshes, O).forEach((hit, i) => pos.setZ(i, (hit ? bk.worldToLocal(hit.point).y : 0.04) + 0.0015 - pg.position.y));
           g.computeVertexNormals(); pg.geometry.dispose(); pg.geometry = g; pg.visible = true;
         }).catch(err => { console.warn('e4notebook failed to load', err); if (ctx.loadFail) ctx.loadFail('e4notebook', err); });
         else waiting.add('e4notebook'); }

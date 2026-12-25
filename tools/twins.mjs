@@ -14,6 +14,9 @@ const tableOf = (t) => { const i = t.indexOf(HEAD), j = t.indexOf('\n    };', i)
 const glb = (k) => path.join(ROOT, 'assets', k + '.glb'), sha = (k) => createHash('sha1').update(fs.readFileSync(glb(k))).digest('hex').slice(0, 12), bones = (k) => { const f = fs.openSync(glb(k), 'r'), h = Buffer.alloc(20); fs.readSync(f, h, 0, 20, 0); const b = Buffer.alloc(h.readUInt32LE(12)); fs.readSync(f, b, 0, b.length, 20); fs.closeSync(f); return b.includes('"skins":['); };
 const say = (T) => Object.keys(T).sort().map(k => '      ' + k + ': { ' + Object.keys(T[k]).map(Number).sort((x, y) => x - y).map(m => m + ': ' + JSON.stringify(T[k][m]).replace(/,/g, ', ')).join(', ') + ' }').join(',\n');
 
+/* (the chapter says itself which files it loads, as chaptertest.mjs asks it: what it adds to its written list further down, 24 of the 27 bodies of episode 5 chapter 2, had no row while only that list was read) */
+const loads = (src) => { const window = {}; new Function('window', src)(window); return window.__CHAPTERS__[CH].assets; };
+
 if (has('--page')) {
   const { chromium } = await import('playwright'), { PAGE, LAUNCH } = await import('../testlib.mjs'), { openDoor } = await import('./lab/door.mjs'), DIST = process.env.ENC_DIST || 'dist', asset = fs.readdirSync(path.join(DIST, 'assets')).find(f => new RegExp('^' + CH + '\\.[0-9a-f]+\\.js$').test(f)), src = openDoor(fs.readFileSync(process.env.CHFILE || path.join(DIST, 'assets', asset), 'utf8'));
   const b = await chromium.launch(LAUNCH), p = await (await b.newContext({ viewport: { width: 960, height: 540 } })).newPage(); await p.addInitScript(fs.readFileSync(path.join(ROOT, 'tools/filmcheck/glstub.js'), 'utf8')); await p.route(new RegExp('/assets/' + CH + '\\.[0-9a-f]+\\.js$'), r => r.fulfill({ status: 200, contentType: 'text/javascript', body: src }));
@@ -24,7 +27,7 @@ if (has('--page')) {
 
 const chapter = fs.readFileSync(from, 'utf8'), where = files.length ? files : [PART], first = fs.existsSync(where[0]) ? fs.readFileSync(where[0], 'utf8') : ''; if (!first.includes(HEAD)) { console.log(CH + ' has no table of twins (' + path.relative(ROOT, where[0]) + ', ' + TW + '): it finds them at every loading, or has none to find'); process.exit(2); }
 const { table } = tableOf(first), line = LINE.exec(first); if (!line) { console.log('the line of the files is gone from', where[0]); process.exit(2); }
-const of = Object.fromEntries(line[2].split(', ').filter(Boolean).map(x => x.split(' '))), list = ((/\n\s*assets:\s*\[([\s\S]*?)\]/.exec(chapter) || [])[1] || '').match(/'[a-z0-9_]+'/g) || [], every = [...new Set([...Object.keys(table), ...list.map(x => x.slice(1, -1)).filter(k => fs.existsSync(glb(k)) && bones(k))])].filter(k => fs.existsSync(glb(k)));
+const of = Object.fromEntries(line[2].split(', ').filter(Boolean).map(x => x.split(' '))), list = loads(chapter), every = [...new Set([...Object.keys(table), ...list.filter(k => fs.existsSync(glb(k)) && bones(k))])].filter(k => fs.existsSync(glb(k)));
 const old = every.filter(k => has('--all') || !table[k] || of[k] !== sha(k)); if (!old.length) { console.log(`${CH}: the table of seams is its bodies' own: ${every.length} bodies`); process.exit(0); }
 if (!has('--write') && !has('--json')) { console.log(CH + ': made again since the table was, or new to it:', old.join(', '), `· node tools/twins.mjs ${CH} --write (the assembling does it by itself)`); process.exit(3); }
 
