@@ -33,6 +33,10 @@
    v35.0 (25 Dec 2026, H-SPEED) · WHAT RESTED IS WALKED THE MOMENT IT IS DRAWN. In a chapter that declares `render: { restHidden: true }` the frame's walk over every thing's place leaves hidden things out and marks them (`encRest`, main.js). A thing shown after that walk, in the drawing itself, is met here still marked: its place, and all that
      hangs on it, is worked out before the renderer asks whether it stands in the picture. In any other chapter nothing is ever marked, and this asks one question of each thing and goes on.
 
+   v35.0 (25 Dec 2026, H-SPEED) · WHAT CANNOT BE SEEN IS NOT SENT. three asks of each thing whether the ball round it touches the picture's cone, and that is all it asks: a street under a hotel room is drawn whatever way one looks in the room, behind its walls. Where the engine gives it one (`renderer.encSee`, main.js; a chapter's
+     word, `render: { onlySeen: true }`), every thing that passes three's question is asked a second: `begin( lens, its cone )` once a drawing, then `may( thing, part )` of each. `encPart` on a group says through which openings the lens of THIS drawing sees it: null, as ever; 0, through none: nothing under it is gone through or drawn;
+     a list of cones: only what stands in one of them. No `encSee`, and nothing is asked.
+
    `npm run build` runs it before esbuild bundles three. It is idempotent (an already-patched file is left as it is),
    and it STOPS THE BUILD if one of three's lines is not there — an upgrade that moves it must have the patch redone, never
    dropped in silence (proven at v24.29 on a copy with the line changed).
@@ -48,6 +52,29 @@ const PATCHES = [
   { what: 'a thing that rested, hidden, is walked as it is met shown',
     orig: '\t\tfunction projectObject( object, camera, groupOrder, sortObjects ) {\n\n\t\t\tif ( object.visible === false ) return;\n',
     ours: '\t\tfunction projectObject( object, camera, groupOrder, sortObjects ) {\n\n\t\t\tif ( object.visible === false ) return;\n\t\t\tif ( object.encRest === true ) object.updateMatrixWorld();      // encounters v35.0 (tools/patchthree.mjs)\n' },
+  { what: 'what cannot be seen is not sent: whom to ask, and through what this part of the scene is seen',
+    orig: '\t\tconst _projScreenMatrix = new Matrix4();\n',
+    ours: '\t\tconst _projScreenMatrix = new Matrix4();\n\t\tlet _encSee = null, _encPart = null;      // encounters v35.0 (tools/patchthree.mjs)\n' },
+  { what: 'asked anew as each drawing begins',
+    orig: '\t\t\tprojectObject( scene, camera, 0, _this.sortObjects );\n',
+    ours: '\t\t\t_encSee = _this.encSee || null; _encPart = null; if ( _encSee !== null ) _encSee.begin( camera, _frustum );      // encounters v35.0 (tools/patchthree.mjs)\n\t\t\tprojectObject( scene, camera, 0, _this.sortObjects );\n' },
+  { what: 'a group seen through no opening is passed by, one seen through some says which',
+    orig: '\t\t\tconst visible = object.layers.test( camera.layers );\n\n\t\t\tif ( visible ) {\n\n\t\t\t\tif ( object.isGroup ) {\n\n\t\t\t\t\tgroupOrder = object.renderOrder;\n',
+    ours: '\t\t\tconst encPart0 = _encPart;      // encounters v35.0 (tools/patchthree.mjs)\n\t\t\tif ( _encSee !== null && object.encPart !== null && object.encPart !== undefined ) { if ( object.encPart === 0 ) return; _encPart = object.encPart; }\n\n\t\t\tconst visible = object.layers.test( camera.layers );\n\n\t\t\tif ( visible ) {\n\n\t\t\t\tif ( object.isGroup ) {\n\n\t\t\t\t\tgroupOrder = object.renderOrder;\n' },
+  { what: 'a card of light, asked',
+    orig: '\t\t\t\t\tif ( ! object.frustumCulled || _frustum.intersectsSprite( object ) ) {\n',
+    ours: '\t\t\t\t\tif ( ( ! object.frustumCulled || _frustum.intersectsSprite( object ) ) && ( _encSee === null || _encSee.may( object, _encPart ) ) ) {      // encounters v35.0 (tools/patchthree.mjs)\n' },
+  { what: 'and every other thing',
+    orig: '\t\t\t\t\tif ( ! object.frustumCulled || _frustum.intersectsObject( object ) ) {\n',
+    ours: '\t\t\t\t\tif ( ( ! object.frustumCulled || _frustum.intersectsObject( object ) ) && ( _encSee === null || _encSee.may( object, _encPart ) ) ) {      // encounters v35.0 (tools/patchthree.mjs)\n' },
+  { what: 'and the group\'s own openings given back as it is left',
+    orig: '\t\t\t\tprojectObject( children[ i ], camera, groupOrder, sortObjects );\n\n\t\t\t}\n\n\t\t}\n',
+    ours: '\t\t\t\tprojectObject( children[ i ], camera, groupOrder, sortObjects );\n\n\t\t\t}\n\n\t\t\t_encPart = encPart0;      // encounters v35.0 (tools/patchthree.mjs)\n\n\t\t}\n' },
+  /* v35.0 (25 Dec 2026, H-SPEED; found by H-LIGHT: "copyTexSubImage2D: no texture bound to target" all through endings B and C in the lab). three does nothing when a place already holds the picture it is asked to bind, not even choose that place: so a picture copied twice with nothing drawn between
+     (the finishing pass's, on a frame that draws no world) was copied into whatever place had been chosen last: into nothing, or into another picture. The place is chosen first */
+  { what: 'the picture is copied into the place it was meant for',
+    orig: '\t\t\ttextures.setTexture2D( texture, 0 );\n\n\t\t\t_gl.copyTexSubImage2D( _gl.TEXTURE_2D, level, 0, 0, x, y, width, height );\n',
+    ours: '\t\t\tstate.activeTexture( _gl.TEXTURE0 ); textures.setTexture2D( texture, 0 );      // encounters v35.0 (tools/patchthree.mjs)\n\n\t\t\t_gl.copyTexSubImage2D( _gl.TEXTURE_2D, level, 0, 0, x, y, width, height );\n' },
   { what: 'a material\'s envMapIntensity multiplies the scene\'s environmentIntensity',
     orig: '\t\t\t\tm_uniforms.envMapIntensity.value = scene.environmentIntensity;\n',
     ours: '\t\t\t\t/* encounters v24.29 (tools/patchthree.mjs): a material\'s envMapIntensity multiplies the scene\'s */\n\t\t\t\tm_uniforms.envMapIntensity.value = scene.environmentIntensity * material.envMapIntensity;\n',

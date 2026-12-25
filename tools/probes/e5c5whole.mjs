@@ -6,30 +6,38 @@
      - each quick moment's ring and words whole on the page; a press in time counted by the game itself (the mirror caught);
    Passes (exit 0) only with no page error, every real press taken, nothing asked for in silence.
    (DPR=1 VIRT=50 plays the exchange in about a quarter of an hour on this box; at two pixels a point, an hour.)
+   WHAT A PHONE PAYS FOR THE NIGHT (H-SPEED, 25 Dec 2026): METER=10 [SLOW=4] [OPEN=whole] [NOSHOT=1], on the card: every ten seconds a line in OUT/night.jsonl (tools/gpu/q/held.js: the frame's own time, the card's, megabytes of pictures, targets and shapes, programs, the page's memory), and at the
+   card every picture and shape still held, with what drew it first and last (OUT/held.json; read by tools/gpu/q/held.py). SLOW: the page's processor so many times slower. OPEN=whole: the opening to its end, not skipped.
      ENC_DIST=<snapshot> CHROMIUM_PATH=/opt/pw-browsers/chromium END=A CH1=0 CH2=1 G=1 PHONE=1 [DPR=1] VIRT=50 [MISS=...] [SLOWCHANGE=30] OUT=<dir> sh tools/bslot.sh node tools/probes/e5c5whole.mjs */
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import { LAUNCH, PAGE, toPlay } from '../../testlib.mjs';
 const OUT = process.env.OUT || '/tmp/e5c5whole'; fs.mkdirSync(OUT, { recursive: true });
 const K = process.env.END || 'A', PHONE = !!process.env.PHONE, CH1 = process.env.CH1 || '1', CH2 = process.env.CH2 || '0', G = !!process.env.G;
-const b = await chromium.launch(LAUNCH);
+const METER = +process.env.METER || 0, b = await chromium.launch(METER ? { ...LAUNCH, args: [...LAUNCH.args, '--enable-webgl-developer-extensions', '--enable-webgl-draft-extensions', '--enable-privileged-webgl-extension', '--enable-precise-memory-info'] } : LAUNCH);
 const ctx = await b.newContext(PHONE ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: +process.env.DPR || 2, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 800 } });
 const p = await ctx.newPage(); const errs = [];
 p.on('pageerror', e => errs.push('PAGEERROR ' + e.message));
 p.on('console', m => { if (m.type() === 'error' || /e5c5/.test(m.text())) errs.push('CONSOLE ' + m.type() + ' ' + m.text().slice(0, 240)); });
 const T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0) + 's', ...a);
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
-const shot = async (n) => { try { await p.screenshot({ path: OUT + '/' + n + '.png', timeout: 120000 }); log('shot', n); } catch (e) { log('shot', n, 'NOT TAKEN:', String(e.message).split('\n')[0]); } };      // (24 Dec 2026: a busy machine took over half a minute for one picture and the night's whole play stopped on it: a picture is never the play's own result)
+const shot = async (n) => { if (process.env.NOSHOT) return; try { await p.screenshot({ path: OUT + '/' + n + '.png', timeout: 120000 }); log('shot', n); } catch (e) { log('shot', n, 'NOT TAKEN:', String(e.message).split('\n')[0]); } };      // (24 Dec 2026: a busy machine took over half a minute for one picture and the night's whole play stopped on it: a picture is never the play's own result)
 const info = () => p.evaluate(() => { const S = window.__enc.stage; return { st: window.__enc.getState(), ...S.info().story }; });
+/* what the night costs, read beside it: never waited on by the play */
+let meterOn = false, meterCdp = null; const label = (s) => METER ? p.evaluate((s) => { if (window.__held) window.__held.label = s; }, s).catch(() => {}) : null;
+const meterRead = async () => { const r = await p.evaluate(() => { if (window.__enc && window.__enc.renderer) window.__held.hook(); return window.__held.read(); }); const M = Object.fromEntries((await meterCdp.send('Performance.getMetrics')).metrics.map(m => [m.name, m.value])); r.page = +(M.JSHeapUsedSize / 1048576).toFixed(1); r.pageHeld = +(M.JSHeapTotalSize / 1048576).toFixed(1); r.nodes = M.Nodes; r.listeners = M.JSEventListeners; fs.appendFileSync(OUT + '/night.jsonl', JSON.stringify(r) + '\n'); return r; };
+if (METER) { fs.writeFileSync(OUT + '/night.jsonl', ''); await p.addInitScript({ path: 'tools/gpu/q/held.js' }); meterCdp = await ctx.newCDPSession(p); await meterCdp.send('Performance.enable'); if (+process.env.SLOW > 1) await meterCdp.send('Emulation.setCPUThrottlingRate', { rate: +process.env.SLOW });
+  meterOn = true; (async () => { while (meterOn) { await sleep(METER * 1000); if (meterOn) await meterRead().catch(() => {}); } })(); }
 await p.goto(PAGE + '?ch=e5c5', { waitUntil: 'load', timeout: 2400000 });
 await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000 });
 await p.evaluate(() => document.getElementById('startBtn').click());
 /* the opening: pictures of it as it plays, then skipped */
 await p.waitForFunction(() => window.__enc.getState() === 'cine', null, { timeout: 600000, polling: 300 }).catch(() => {});
-await sleep(6000); await shot('open-a');
+await label('opening'); await sleep(6000); await shot('open-a');
 await sleep(8000); await shot('open-b');
 await sleep(8000); await shot('open-c');
-await toPlay(p, 900000);
+if (process.env.OPEN === 'whole') await p.waitForFunction(() => window.__enc.getState() !== 'cine', null, { timeout: 1200000, polling: 300 });
+await toPlay(p, 900000); await label('his room');
 await p.waitForFunction(() => { try { return window.__enc.stage.ready() && window.__enc.stage.info().applied; } catch { return false; } }, null, { timeout: 600000, polling: 300 });
 log('play', JSON.stringify(await info()));
 /* a real press at a point: a tap on a phone, a click on a desktop */
@@ -121,8 +129,8 @@ await p.evaluate(() => { const E = window.__enc; window.__sndMiss = []; window._
     requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
 await card('night');
 await sleep(1500); await shot('room');
-await press('rack');
-if (G) await glimpse('g1', 'glimpse1');
+await standAt('rack'); await press('rack');      // (since 25 Dec 2026 the rack is offered once he is past the wardrobe: he is walked there first)
+if (G) { await label('glimpse 1'); await glimpse('g1', 'glimpse1'); await label('his room'); }
 await press('curtains'); await sleep(2500); await shot('curtains');
 await press('switch'); await sleep(2500); await shot('lamps');
 /* the banging: he is put by the mirror's left side once it has begun (the first blow, then within a metre) */
@@ -133,16 +141,16 @@ await sleep(1500); await shot('mirror914');
 await choose('choose1', CH1);
 await press('door914', 2400000);
 await p.waitForFunction(() => window.__enc.getState() === 'cine', null, { timeout: 60000, polling: 200 }).catch(() => {});
-await sleep(3500); await shot('knock-a');
+await label('the knock'); await sleep(3500); await shot('knock-a');
 await choose('choose2', CH2);
 await p.waitForFunction(() => window.__enc.getState() === 'cine', null, { timeout: 60000, polling: 200 }).catch(() => {});
 await sleep(3000); await shot('knock-b');
 await p.waitForFunction(() => window.__enc.getState() === 'play' && window.__enc.stage.info().phase === 'hers', null, { timeout: 2400000, polling: 300 });
-await sleep(1500); await shot('hers');
-if (G) { await glimpse('g2', 'glimpse2'); await glimpse('g3', 'glimpse3'); }
+await label('her room'); await sleep(1500); await shot('hers');
+if (G) { await label('glimpse 2'); await glimpse('g2', 'glimpse2'); await label('glimpse 3'); await glimpse('g3', 'glimpse3'); await label('her room'); }
 for (const id of ['hCase', 'hTable', 'hWindow']) await press(id, 2400000);
 await p.waitForFunction(() => window.__enc.getState() === 'cine', null, { timeout: 2400000, polling: 200 }).catch(() => {});
-await sleep(4000); await shot('mirror-a');
+await label('the mirror'); await sleep(4000); await shot('mirror-a');
 await sleep(6000); await shot('mirror-b');
 /* HER FALL, the night's first quick moment, played as a player plays it (until 23 Dec 2026 this run stood at its START for ever and was read as a slow box): its words up, START pressed, the ring answered by one press
    (MISS `mirror`: let run out), and its ANSWER read as it is DRAWN on the page and photographed twice: "Got it" and "Too late" had never once been seen, builds 152 to 169 (R99) */
@@ -157,7 +165,7 @@ await sleep(6000); await shot('mirror-b');
     await sleep(100); }
 }
 await p.waitForFunction(() => window.__enc.getState() === 'decide', null, { timeout: 2400000, polling: 300 });
-await sleep(1500); await shot('decide');
+await label('the question'); await sleep(1500); await shot('decide');
 log('decide:', await p.evaluate(() => document.getElementById('decide').innerText.replace(/\s+/g, ' ').slice(0, 500)));
 const bt = await p.evaluate((i) => { const B = [...document.querySelectorAll('#choices button.choice')], r = B[i] && B[i].getBoundingClientRect(); return r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; }, 'ABCD'.indexOf(K));
 if (PHONE) await p.touchscreen.tap(bt.x, bt.y); else await p.mouse.click(bt.x, bt.y);
@@ -175,7 +183,7 @@ const tapAt = at, tapEl = async (id) => { const B = await box('#' + id); if (B) 
    whether the page is muted or not (a muted page plays nothing, and its voice log would stay empty) */
 await p.evaluate(() => { const S = window.__enc.stage; if (!S || !S.tv || S.__tvWrapped) return; const f = S.tv; window.__tvlog = [];
   S.tv = (n, v) => { const X = S.films && S.films.ex, t = X && Number.isFinite(X.lastT) ? +X.lastT.toFixed(2) : null; window.__tvlog.push([n, t, v, window.__enc.sndHas(n)]); return f(n, v); }; S.__tvWrapped = true; });
-await p.waitForFunction(() => window.__enc.getState() === 'cine', null, { timeout: 120000, polling: 200 });
+await p.waitForFunction(() => window.__enc.getState() === 'cine', null, { timeout: 120000, polling: 200 }); await label('ending ' + K);
 if (VIRT) { await p.evaluate((STEP) => {
     const realNow = performance.now.bind(performance), realRaf = window.requestAnimationFrame.bind(window);
     window.__virt = realNow(); performance.now = () => window.__virt;
@@ -283,7 +291,8 @@ const fin = await read(); log('after the exchange', JSON.stringify(fin.rec), 'sa
 /* (a press in time is worth what the GAME made of it: the mirror caught, A's door held shut, by its own record of the night) */
 if (!MISS.has('catch') && fin.rec.mirror !== true) fails.push('catch-not-counted'); if (K === 'A' && /P/.test(LEDGER) && !MISS.has('door') && fin.rec.door !== true) fails.push('door-not-counted');
 await p.waitForFunction(() => window.__enc.getState() !== 'cine', null, { timeout: 600000, polling: 500 }).catch(() => {});
-await sleep(2000); await shot('card');
+await label('the last card'); await sleep(2000); await shot('card');
+if (METER) { await sleep(METER * 1500); meterOn = false; await meterRead(); fs.writeFileSync(OUT + '/held.json', JSON.stringify(await p.evaluate(() => window.__held.list()))); log('the meter is read'); }
 log('end', await p.evaluate(() => window.__enc.getState()));
 console.log('RECORD', JSON.stringify(fin.rec));
 console.log('THEVADA', JSON.stringify(await p.evaluate(() => window.__tvlog || null)));

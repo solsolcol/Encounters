@@ -898,9 +898,18 @@ function frontFor(ch) { const f = ch && ch.render && ch.render.frontFirst; retur
    chapter that declares it proves by the net (tools/net) that nobody does. `?opt=restHidden:0` goes through everything; `?opt=restAll:1` asks it of every chapter that has not said `restHidden: false`. `restFor` is a pure function the fixture proves */
 let restHid = null, resting = false, restDeep = 0, restBones = null;
 function restFor(ch) { const r = ch && ch.render ? ch.render.restHidden : null; return r === true || r === false ? r : null; }
+/* v35.0 (25 Dec 2026, H-SPEED; R157: "do not cause sudden stutter, pauses or performance drops") · WHAT CANNOT BE SEEN IS NOT SENT (the hundred-and-nineteenth seam, `render: { onlySeen: true }`). Asked thing by thing of the card itself (tools/gpu/unseen.mjs), nine drawings in ten in the finale's rooms showed not
+   one point: the street and the city under the hotel, drawn behind the walls whatever way he looked; the two leads, up to 640,000 triangles, drawn while they stood behind the lens; long flat things whose ball touched the picture and whose box did not. Each costs a phone a tenth of a millisecond, seen or not. A chapter that declares it has
+   three more things asked of whatever three itself would draw (tools/patchthree.mjs, `see` below):
+   ITS OWN BOX, not the ball round it, against the picture's cone. A body: every bone of it, with `encReach` metres of skin round each (0.5 unless the skin says; -1: never asked). And THROUGH WHICH OPENINGS it is seen: a chapter that knows its walls lays `encPart` on a group before each drawing (its scene.onBeforeRender, for that
+   drawing's own lens, a mirror's too): null, as ever; 0, through none; or the cones `ctx.seeThrough(lens, corners)` gives, one for each window or open door the lens can see it through.
+   NEVER ASKED, and so always drawn: what says it must not be left out (frustumCulled off, a body apart), what draws or asks something of its own as it is drawn (its own onBeforeRender), what moves its own points in a shader of its own or on the page. Only in a frame of a film or of play: everything drawn under a curtain, to be made ready,
+   is drawn whole. A group given 0 holds no light. What is left out shows not one point: the chapter that declares it proves it (tools/gpu/unseen.mjs with PROVE=2, whole, both screens). `?opt=onlySeen:0` sends everything. Absent, nothing is asked. `seeFor` is a pure function the fixture proves */
+let seeing = false;
+function seeFor(ch) { return !!(ch && ch.render && ch.render.onlySeen === true); }
 function restFrame() { resting = OPT.restHidden && (restHid === true || (OPT.restAll && restHid === null)) && (state === 'play' || state === 'cine'); restDeep = 0; }
 function applyRender() {
-  renderer.encFront = frontFor(CH); restHid = restFor(CH);
+  renderer.encFront = frontFor(CH); restHid = restFor(CH); seeing = seeFor(CH);
   const r = pixelRatioFor(CH);
   if (renderer.getPixelRatio() !== r) { renderer.setPixelRatio(r); renderer.setSize(innerWidth, innerHeight); }
   const far = farFor(CH);
@@ -910,7 +919,7 @@ const canvas = document.getElementById('scene');
 /* (v26.1: smooth edges on a phone too, Chad's pick of 12 Nov 2026: a phone had no anti-aliasing, so every edge of a body,
    a roof or a pole stood in steps; a phone's graphics chip resolves it on the chip, where it costs least) */
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(pixelRatioFor(CH)); restHid = restFor(CH);
+renderer.setPixelRatio(pixelRatioFor(CH)); restHid = restFor(CH); seeing = seeFor(CH);
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -1389,7 +1398,7 @@ function treeKit() {
 /* v15: every engine optimization has a switch, ON by default, so a probe can
    draw the SAME frozen frame with it off and on and compare every pixel —
    the proof that an optimization changed nothing on screen. */
-const OPT = { poseSeen: true, restHidden: true, restAll: false, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true, askAhead: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true };
+const OPT = { poseSeen: true, onlySeen: true, restHidden: true, restAll: false, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true, askAhead: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true };
 /* a probe may switch any of them off from the address (`?opt=boneSkip:0,warmTiny:0`),
    so a switch that acts at LOAD time can be compared build against itself */
 { const m = /[?&]opt=([^&]*)/.exec(location.search);
@@ -2170,6 +2179,64 @@ function cullSpheres(cam, shadowFrame, frustum) {
       u.out = true;
     }
   }
+}
+/* v35.0 (seam 119, `onlySeen`, above) */
+THREE.Object3D.prototype.encPart = null;
+const see = (() => {
+  const F = new Float64Array(20), REACH = 0.5, has = Object.prototype.hasOwnProperty, c = new THREE.Vector3(), S = { turn: 0, asked: 0, left: 0 };
+  /* wholly on the far side of one of these planes? a box; or every bone of a body and its reach */
+  const boxOut = (A, q) => { for (let i = 0; i < A.length; i += 4) { const a = A[i], b = A[i + 1], d = A[i + 2]; if (a * q.x + b * q.y + d * q.z + A[i + 3] + Math.abs(a) * q.hx + Math.abs(b) * q.hy + Math.abs(d) * q.hz < 0) return true; } return false; };
+  const bodyOut = (A, B, r) => { for (let i = 0; i < A.length; i += 4) { const a = A[i], b = A[i + 1], d = A[i + 2], k = A[i + 3] + r; let all = true; for (let j = 0; j < B.length; j++) { if (!B[j]) continue; const e = B[j].matrixWorld.elements; if (a * e[12] + b * e[13] + d * e[14] + k >= 0) { all = false; break; } } if (all) return true; } return false; };
+  /* (a material whose own words move its points in the shader: its box on the page is not where it is drawn) */
+  const SHIFT = new WeakMap(), shifts = (m) => { const f = m.onBeforeCompile; if (typeof f !== 'function' || f === THREE.Material.prototype.onBeforeCompile) return false; let v = SHIFT.get(f); if (v === undefined) SHIFT.set(f, v = /begin_vertex|project_vertex|transformed|gl_Position/.test(String(f))); return v; };
+  const moved = (g) => { const p = g.attributes.position; return p === undefined ? -1 : p.isInterleavedBufferAttribute ? p.data.version : p.version; };
+  /* the box round a thing in the world, kept while it stands still. `box`: its own; else the box round its ball, which three has asked already (what a shader moves, or a ball laid by hand round more than the points) */
+  const boxOf = (o) => {
+    const g = o.geometry, m = o.matrixWorld.elements; let q = o.__see;
+    if (q !== undefined && q.g === g && q.m[12] === m[12] && q.m[13] === m[13] && q.m[14] === m[14] && q.m[0] === m[0] && q.m[1] === m[1] && q.m[2] === m[2] && q.m[4] === m[4] && q.m[5] === m[5] && q.m[6] === m[6] && q.m[8] === m[8] && q.m[9] === m[9] && q.m[10] === m[10] && q.v === moved(g)) return q;
+    if (q === undefined) q = o.__see = { g: null, m: new Float64Array(16), v: -1, anew: false, box: false, none: false, x: 0, y: 0, z: 0, hx: 0, hy: 0, hz: 0 };
+    if (q.g !== g) q.anew = false; else if (q.v !== moved(g)) q.anew = true; q.g = g; q.v = moved(g); q.m.set(m);
+    const ball = o.isInstancedMesh || o.isBatchedMesh ? o.boundingSphere : (g.boundingSphere === null && g.attributes.position !== undefined ? (g.computeBoundingSphere(), g.boundingSphere) : g.boundingSphere);
+    if (q.anew || !ball || !(ball.radius >= 0) || !Number.isFinite(ball.radius)) { q.none = true; return q; } q.none = false;      // (points laid anew on the page, once: nobody can say, then or later)
+    let plain = !(o.isInstancedMesh || o.isBatchedMesh) && !o.morphTargetInfluences && g.attributes.position !== undefined; for (const t of Array.isArray(o.material) ? o.material : [o.material]) if (!t || t.isShaderMaterial || shifts(t)) plain = false;
+    if (plain) { if (g.boundingBox === null) g.computeBoundingBox(); const b = g.boundingBox, hx = (b.max.x - b.min.x) / 2, hy = (b.max.y - b.min.y) / 2, hz = (b.max.z - b.min.z) / 2, x = b.min.x + hx, y = b.min.y + hy, z = b.min.z + hz, w = Math.sqrt(hx * hx + hy * hy + hz * hz);
+      plain = Number.isFinite(w) && ball.radius <= w * 1.0005 + 1e-5 && Math.abs(ball.center.x - x) + Math.abs(ball.center.y - y) + Math.abs(ball.center.z - z) <= w * 0.002 + 1e-4;
+      if (plain) { c.set(x, y, z).applyMatrix4(o.matrixWorld); q.x = c.x; q.y = c.y; q.z = c.z; q.hx = Math.abs(m[0]) * hx + Math.abs(m[4]) * hy + Math.abs(m[8]) * hz + 0.002; q.hy = Math.abs(m[1]) * hx + Math.abs(m[5]) * hy + Math.abs(m[9]) * hz + 0.002; q.hz = Math.abs(m[2]) * hx + Math.abs(m[6]) * hy + Math.abs(m[10]) * hz + 0.002; } }
+    if (!plain) { c.copy(ball.center).applyMatrix4(o.matrixWorld); q.x = c.x; q.y = c.y; q.z = c.z; q.hx = q.hy = q.hz = ball.radius * o.matrixWorld.getMaxScaleOnAxis() + 0.002; }
+    q.box = plain; return q;
+  };
+  /* the picture's four sides and its near one (a mirror's lens is cut off at its glass; its far side says nothing) */
+  S.begin = (cam, fr) => { S.turn++; const P = fr.planes; for (let i = 0; i < 5; i++) { const p = P[i < 4 ? i : cam.reversedDepth ? 4 : 5]; F[i * 4] = p.normal.x; F[i * 4 + 1] = p.normal.y; F[i * 4 + 2] = p.normal.z; F[i * 4 + 3] = p.constant; } };
+  S.may = (o, part) => {
+    S.asked++;
+    if (o.isSkinnedMesh) {
+      const sk = o.skeleton, r = o.encReach === undefined ? REACH : o.encReach; if (!(r >= 0) || !sk || o.bindMode === 'detached') return true;
+      let s = sk.__see; if (s === undefined) s = sk.__see = { turn: -1, part: null, r: 0, on: true };
+      if (s.turn !== S.turn || s.part !== part || s.r !== r) { if (resting) restBones(sk); s.turn = S.turn; s.part = part; s.r = r; s.on = !bodyOut(F, sk.bones, r); if (s.on && part !== null) { s.on = false; for (const p of part) if (!bodyOut(p, sk.bones, r)) { s.on = true; break; } } }
+      if (!s.on) S.left++; return s.on;
+    }
+    if (o.frustumCulled !== true || !o.isMesh || has.call(o, 'onBeforeRender')) return true;
+    const q = boxOf(o); if (q.none) return true;
+    if (q.box && boxOut(F, q)) { S.left++; return false; }
+    if (part !== null) { for (const p of part) if (!boxOut(p, q)) return true; S.left++; return false; }
+    return true;
+  };
+  /* every box worked out under the curtain, not at the first look toward a thing */
+  S.ready = (root) => root.traverse(o => { if (o.isMesh && !o.isSkinnedMesh && o.geometry && o.frustumCulled === true && !has.call(o, 'onBeforeRender')) boxOf(o); });
+  S.boxOf = boxOf;
+  return S;
+})();
+/* WHAT A LENS SEES THROUGH A FLAT OPENING, its corners in the world, in order (a window, an open door): the cone from the lens through it, as planes (Float64Array, four numbers each, the seen side positive). 0: the opening itself is not in this lens's picture. null: the lens stands in the opening, or in its plane, and nothing can be said */
+const _svM = new THREE.Matrix4(), _svE = new THREE.Vector3(), _svA = new THREE.Vector3(), _svB = new THREE.Vector3(), _svC = new THREE.Vector3();
+function seeThrough(cam, C, near = 0.04) {
+  _svE.setFromMatrixPosition(cam.matrixWorld); _svC.set(0, 0, 0); for (const p of C) _svC.add(p); _svC.divideScalar(C.length);
+  _svA.subVectors(C[1], C[0]); _svB.subVectors(C[2], C[0]); _svA.cross(_svB).normalize(); if (Math.abs(_svB.subVectors(_svE, C[0]).dot(_svA)) < near) return null;
+  _svM.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); const e = _svM.elements; let L = 0, R = 0, T = 0, D = 0, N = 0; const n = C.length;
+  for (const p of C) { const x = e[0] * p.x + e[4] * p.y + e[8] * p.z + e[12], y = e[1] * p.x + e[5] * p.y + e[9] * p.z + e[13], w = e[3] * p.x + e[7] * p.y + e[11] * p.z + e[15]; if (x < -w) L++; if (x > w) R++; if (y < -w) D++; if (y > w) T++; if (w <= 0.001) N++; }
+  if (L === n || R === n || T === n || D === n || N === n) return 0;
+  const A = new Float64Array(n * 4);
+  for (let i = 0; i < n; i++) { _svA.subVectors(C[i], _svE); _svB.subVectors(C[(i + 1) % n], _svE); _svA.cross(_svB).normalize(); let k = -_svA.dot(_svE); if (_svA.dot(_svC) + k < 0) { _svA.negate(); k = -k; } A[i * 4] = _svA.x; A[i * 4 + 1] = _svA.y; A[i * 4 + 2] = _svA.z; A[i * 4 + 3] = k + 0.01; }
+  return A;
 }
 /* v15: A SHADOW NOBODY CASTS. A light that casts shadows puts a shadow-map
    lookup (PCF: nine compares) into the shader of every material that
@@ -12564,6 +12631,7 @@ function kitWarm(o = {}) {
   const tw = o.word === false ? 0 : setTimeout(() => { shown = true; worldWord(true); }, 450);
   try { shadowCasterSync(); } catch {}
   return warmWorld([]).catch(() => {}).then(() => {
+    if (seeing) try { see.ready(scene); } catch {}
     try { picsFree(); } catch {}                 // v26.11: and the page's copy of each picture now on the chip let go
     clearTimeout(tw); if (shown) worldWord(false);
     return performance.now() - t0;
@@ -14767,6 +14835,7 @@ const CHCTX = {
      clone posed from a skeleton elsewhere), culled by a generous sphere in
      the root's own space: (root, cx, cy, cz, radius) */
   cullBySphere, cullTurns,
+  seeThrough,                         // v35.0 (seam 119): what this drawing's lens sees through a window or a door
   loadFail,                           // v15.1: a model landed but its placement threw
   /* v23.0 (S41): HAS THIS CHAPTER EVER BEEN COMPLETED — read-only, from the progress store the selector's ranks come
      from (a sealed result on record). Episode 3 chapter 5 keeps its films unskippable until it has been (noSkip). A
@@ -24540,7 +24609,7 @@ function whenWorldReady(then, capMs = WORLD_CAP, keepWord = false, silent = fals
       if (warmedAt >= 0 && loadSeq === warmedAt) return lift();   // warmed, and nothing new since
       warming = true;
       try { shadowCasterSync(); } catch {}          // v15: before the programs are compiled
-      warmWorld(items).then(() => { try { picsFree(); } catch {} warming = false; warmedAt = loadSeq; calm = 0; if (OPT.askAhead) { ahead.warm = stage; aheadDrop(); progSeen = -1; } setTimeout(gate, 30); });
+      warmWorld(items).then(() => { if (seeing) try { see.ready(scene); } catch {} try { picsFree(); } catch {} warming = false; warmedAt = loadSeq; calm = 0; if (OPT.askAhead) { ahead.warm = stage; aheadDrop(); progSeen = -1; } setTimeout(gate, 30); });
       return;
     }
     /* v15.3 (Chad: "The loading text should always appear and be present
@@ -26281,7 +26350,7 @@ function tick(now = 0) {
     return;
   }
   const sD = performance.now();            // v33.0 (R109): the drawing's own time
-  if (forceDraw > 0) forceDraw--;
+  const warmFrame = forceDraw > 0; if (warmFrame) forceDraw--;
   if (shadowDirty > 0) { renderer.shadowMap.needsUpdate = true; shadowDirty--; }
   if (CH.filmLife) lifeLay();                // v35.0 (seam 111): a hand on the lens, for this one picture
   cullInstances(camera, renderer.shadowMap.needsUpdate || renderer.shadowMap.autoUpdate);   // v15: INSTANCE CULLING
@@ -26296,6 +26365,7 @@ function tick(now = 0) {
   if (band) { renderer.setScissor(0, letterbox.y, letterbox.w, letterbox.h); renderer.setScissorTest(true); }
   /* v34.0 (H-SPEED): and what stands wholly under a film's bars is not sent at all, in the world's drawing and in the soft focus's (its own reach round a pixel added there): tools/patchthree.mjs, camera.encSeen */
   if (band && OPT.bandCull) { const H = renderer.getSize(_grs).y || 1; bandSeen.y0 = letterbox.y / H; bandSeen.y1 = (letterbox.y + letterbox.h) / H; camera.encSeen = bandSeen; } else camera.encSeen = null;
+  renderer.encSee = seeing && OPT.onlySeen && curtainsUp === 0 && !pre.on && !warmFrame ? see : null;      // v35.0 (seam 119): a frame of the game itself; whatever is drawn to be made ready is drawn whole
   try {
   framesDrawn++;                           // v22.0: kit.smear lays only the frame drawn just before over this one
   if (visGo) {
@@ -26343,7 +26413,7 @@ function tick(now = 0) {
   if (press.k > 0.002) pressPass(band);   // v29.0 (seam 81): kit.press — a no-op unless a chapter asked
   if (smear.k > 0.002 || smear.at >= 0) smearPass();   // v22.0: kit.smear — a no-op unless a chapter asked
   if (grade.decl) gradePass(band);       // v33.0 (seam 94): the film's look — a no-op unless the chapter declares it
-  } finally { if (LIFE.laid) LIFE.off(); camera.encSeen = null; if (band) renderer.setScissorTest(false); stallLog.drawMs = performance.now() - sD; stallLog.ownMs = performance.now() - stallLog.t0; }   // never left on, whatever a pass did
+  } finally { renderer.encSee = null; if (LIFE.laid) LIFE.off(); camera.encSeen = null; if (band) renderer.setScissorTest(false); stallLog.drawMs = performance.now() - sD; stallLog.ownMs = performance.now() - stallLog.t0; }   // never left on, whatever a pass did
   if (PEOPLE.laid) PEOPLE.off();
 }
 /* v15: THE LETTERBOX IS NOT SHADED. Every film and scene draws two opaque
@@ -26840,7 +26910,7 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
                  get renderer() { return renderer; }, get scene() { return scene; },
                  pixelRatioFor,                            // v26.1: the forty-ninth seam's own function, for the fixture
                  /* v32.0: the ninetieth seam's own function (how far the lens draws), for the fixture */
-                 farFor, frontFor, restFor, resting: () => resting,
+                 farFor, frontFor, restFor, seeFor, seeThrough, see, seeing: () => seeing, resting: () => resting,
                  /* v15: the optimization switches and the passes they gate, for the pixel-identity probe */
                  opt: OPT, cullInstances: (sh) => cullInstances(camera, !!sh), cullBySphere, cullTurns, get camera() { return camera; }, shadowCasterSync,
                  /* v26.11: the pictures freed (PICS) and their proofs: picsProve() decodes every picture that would be freed again

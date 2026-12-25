@@ -1252,7 +1252,7 @@
              shut one: a threshold of the frame's wood laid across it, 4 mm proud of both floors (v19.3: never a plane with
              another) and a centimetre onto each) */
           { const xa = side > 0 ? X + COR.x1 - 0.01 : X + COR.x0 - wd - 0.01, xb = side > 0 ? X + COR.x1 + wd + 0.01 : X + COR.x0 + 0.01;
-            boxW(mFrame, (xa + xb) / 2, 0.002, zc, xb - xa, 0.004, DOOR_W, 16); }
+            boxW(mFrame, (xa + xb) / 2, 0.002, zc, xb - xa, 0.004, DOOR_W, 4 | 8 | 16); }      // (25 Dec 2026, H-SPEED: its two edges too, 4 mm high: seen along the floor, the city below shone in under it)
           /* the leaf recessed to the room's side of the wall; a door the story opens hangs on its own pivot */
           const lx = side > 0 ? X + COR.x1 + wd - 0.03 : X + COR.x0 - wd + 0.03;
           if (opens.includes(no)) {
@@ -1274,6 +1274,7 @@
       wallRun(mCD, 'x', ze - wd / 2, wd, X + COR.x0 - wd, X + COR.x1 + wd, 0, 1.0, [{ a0: X - 0.45, a1: X + 0.45, y0: 0, y1: DOOR_H }], { sides: 1 });
       wallRun(mCW, 'x', ze - wd / 2, wd, X + COR.x0 - wd, X + COR.x1 + wd, 1.0, H, [{ a0: X - 0.45, a1: X + 0.45, y0: 0, y1: DOOR_H }], { sides: 1, solid: false });
       rbox(mFireDoor, X, DOOR_H / 2, ze - 0.03, 0.89, DOOR_H - 0.01, 0.05, 0.006);
+      vquadZ(mSteelDark, ze - 0.075, X - 0.55, X + 0.55, -0.05, DOOR_H + 0.06, 1);      // (25 Dec 2026, H-SPEED: the stairs behind it are dark; the five millimetres round it showed the city's lights in a bright hair)
       bar(mSteel, [X - 0.36, 1.0, ze + 0.02], [X + 0.32, 1.0, ze + 0.02], 0.018, 10);
       for (const s of [-1, 1]) bar(mSteel, [X + s * 0.34, 1.0, ze + 0.02], [X + s * 0.34, 1.0, ze - 0.005], 0.012, 8);
       archX(ze, 1, X - 0.45, X + 0.45, DOOR_H, mSteelDark);
@@ -1300,7 +1301,7 @@
       floor(mSteelDark, X + CAR.x0, cz0, X + CAR.x1, cz1, 0.002);
       /* (R14: and the lift's doorway the same, the wall's thickness between the corridor's tiles and the car's floor: its
          doors' sill, brushed steel, 4 mm proud) */
-      boxW(mSteel, X, 0.002, zl + wd / 2, 0.92, 0.004, wd + 0.02, 16);
+      boxW(mSteel, X, 0.002, zl + wd / 2, 0.92, 0.004, wd + 0.02, 1 | 2 | 16);      // (and its edges: down the whole corridor the city showed in a line under the doors)
       ceilQ(mSteel, X + CAR.x0, cz0, X + CAR.x1, cz1, CAR.h);
       vquadX(mCar, X + CAR.x0, cz0, cz1, 0, CAR.h, 1); vquadX(mCar, X + CAR.x1, cz0, cz1, 0, CAR.h, -1); vquadZ(mCar, cz1, X + CAR.x0, X + CAR.x1, 0, CAR.h, -1);
       /* (its sheets: three to a wall, a dark joint between two of them and the lit lip beside it; a dark kick plate at the foot; and the shadow gap round the ceiling) */
@@ -1599,7 +1600,10 @@
         box(wPaint0, ec, H / 2, (g + win.d0 - g) / 2, we, H - 2 * g, win.d0 - 2 * g);                 // beside, toward the shared wall
         box(wPaint0, ec, H / 2, (win.d1 + g + W - g) / 2, we, H - 2 * g, W - win.d1 - 2 * g);          // beside, toward the other wall
         box(wPaint0, ec, (g + win.y0 - g) / 2, mid, we, win.y0 - 2 * g, win.d1 - win.d0);              // under it, to the floor
-        box(wPaint0, ec, (win.y1 + g + H - g) / 2, mid, we, H - win.y1 - 2 * g, win.d1 - win.d0); }   // over it, to the ceiling
+        box(wPaint0, ec, (win.y1 + g + H - g) / 2, mid, we, H - win.y1 - 2 * g, win.d1 - win.d0);     // over it, to the ceiling
+        /* (25 Dec 2026, H-SPEED: the 3 mm between these boxes and the floor, the ceiling and the side walls let the street's lights in: a broken bright hair along the wall's foot and up both its corners, most of all as the train went by. The same paint once more, 4 cm behind them, wider than every one of those joints) */
+        const hid = (e, d0, d1, y0, y1) => box(wPaint0, e + 0.005, (y0 + y1) / 2, (d0 + d1) / 2, 0.01, y1 - y0, d1 - d0, 8), o = 0.2;
+        hid(D + 0.04, -o, win.d0 - g, -o, H + o); hid(D + 0.04, win.d1 + g, W + o, -o, H + o); hid(D + 0.046, win.d0 - o, win.d1 + o, -o, win.y0 - g); hid(D + 0.046, win.d0 - o, win.d1 + o, win.y1 + g, H + o); }
       sol(D - 0.45, win.d0 - 0.4, D, win.d1 + 0.4, 1.2);                                 // (the curtains: he stops at them, as at a real window)
       bar(mAlu, [X(D - 0.3), 2.46, Z(win.d0 - 0.35)], [X(D - 0.3), 2.46, Z(win.d1 + 0.35)], 0.012, 8);
       /* THE AIR CONDITIONER high on the other wall by the window: a split unit (CP5.1's pictures: a plain grey box behind the
@@ -2051,8 +2055,6 @@
       mats.push(mat);
       const draw = function (renderer, sc, camera) {
         if (MIR.busy || !camera.isPerspectiveCamera) return;
-        renderer.getDrawingBufferSize(MIR.sz);
-        glassK(cam.position, Math.tan((camera.fov || 60) * Math.PI / 360)); const w = Math.max(64, Math.round(MIR.sz.x * K)), h = Math.max(64, Math.round(MIR.sz.y * K)); if (rt.width !== w || rt.height !== h) rt.setSize(w, h);
         at.setFromMatrixPosition(glass.matrixWorld); eye.setFromMatrixPosition(camera.matrixWorld);
         rot.extractRotation(glass.matrixWorld); nrm.set(0, 0, 1).applyMatrix4(rot);
         view.subVectors(at, eye); if (view.dot(nrm) > 0) return;                       // (the lens behind the glass)
@@ -2073,13 +2075,17 @@
         const U = mat.uniforms, pz = Math.max(0, U.press.value) * 0.085, reach = 0.004 + 0.0125 * Math.abs(U.ripple.value) + (U.crack.value > 0.001 ? 0.031 : 0) + (pz > 0 ? 0.031 : 0); for (let i = 4; i < 8; i++) corners[i].z = pz;
         const S = MIR.whole ? null : seenPart(renderer, tm, corners, reach, reach); MIR.part = S;
         if (S === 0) { if (glass.material !== mat) glass.material = mat; return; }
-        MIR.busy = true; MIR.z = at.z; glass.visible = false;                          // (z: the place the GLASS stands in, which is the place it shows: worldTick)
+        /* (25 Dec 2026, H-SPEED) ITS SIZE IS SET HERE, AS ITS PICTURE IS ABOUT TO BE MADE. It was the first thing asked, of a glass that then made none too: his mirror hangs back to back with hers on the one wall, and with her room in the lens it set the one picture they share to its own size, which empties it, after hers was made and
+           before it was shown: her mirror stood black at the edge of a desktop's picture (ending A at 46.7 s, D at 42) */
+        renderer.getDrawingBufferSize(MIR.sz);
+        glassK(cam.position, Math.tan((camera.fov || 60) * Math.PI / 360)); const w = Math.max(64, Math.round(MIR.sz.x * K)), h = Math.max(64, Math.round(MIR.sz.y * K)); if (rt.width !== w || rt.height !== h) rt.setSize(w, h);
+        MIR.busy = true; MIR.z = at.z; MIR.px = (MIR.p0 || (MIR.p0 = new THREE.Vector3())).copy(nrm).multiplyScalar(0.3).add(at); glass.visible = false;                          // (z: the place the GLASS stands in, which is the place it shows: worldTick; px: a hand before it, in the room it hangs in: cellTick)
         const prevT = renderer.getRenderTarget(), prevAuto = renderer.shadowMap.autoUpdate, xr = renderer.xr.enabled;
         renderer.xr.enabled = false; renderer.shadowMap.autoUpdate = false;
         renderer.setRenderTarget(rt); renderer.state.buffers.depth.setMask(true);
         if (S) partOn(renderer, rt, S); else if (renderer.autoClear === false) renderer.clear();
         cam.encSeen = S;
-        try { placedDraw(renderer, sc, cam); } finally { MIR.z = null; cam.encSeen = null; rt.scissorTest = false; }
+        try { placedDraw(renderer, sc, cam); } finally { MIR.z = null; MIR.px = null; cam.encSeen = null; rt.scissorTest = false; }
         filmLightAim(camera); for (const P of people) if (P.plU && P.ready && P.group && P.group.visible) plTick(P);      // (24 Dec 2026, H-SPEED: and the place's light on each of them, which was left as it was worked out for the glass's eye: in the knock, at 18 s, the light on both of them stepped as a glass far back in his room came into the picture)
         renderer.xr.enabled = xr; renderer.shadowMap.autoUpdate = prevAuto;
         renderer.setRenderTarget(prevT); mirrorOut(renderer, camera);
@@ -2529,7 +2535,7 @@
     /* the lobby's lift: its car behind the back wall (its doors' leaves for liftDoors: FLOORS.L) */
     { const X = LOB.x, zl = LB.z0;
       floor(mSteelDark, X + CAR.x0, zl - 0.12 - 1.6, X + CAR.x1, zl - 0.12, 0.002);
-      boxW(mSteel, X, 0.002, zl - 0.06, 0.92, 0.004, 0.14, 16);      // (its doorway's sill, as the floors' lifts have theirs: 12 cm of the wall's thickness had no floor at all, a black slit under the doors)
+      boxW(mSteel, X, 0.002, zl - 0.06, 0.92, 0.004, 0.14, 1 | 2 | 16);      // (its doorway's sill, as the floors' lifts have theirs: 12 cm of the wall's thickness had no floor at all, a black slit under the doors)
       ceilQ(mSteel, X + CAR.x0, zl - 0.12 - 1.6, X + CAR.x1, zl - 0.12, CAR.h);
       vquadX(mSteel, X + CAR.x0, zl - 0.12 - 1.6, zl - 0.12, 0, CAR.h, 1); vquadX(mSteel, X + CAR.x1, zl - 0.12 - 1.6, zl - 0.12, 0, CAR.h, -1);
       vquadZ(mSteel, zl - 0.12 - 1.6, X + CAR.x0, X + CAR.x1, 0, CAR.h, 1);
@@ -4512,6 +4518,57 @@
        thing stands asks up its own line (getWorldPosition, updateWorldMatrix), as everybody here does */
     const restful = new WeakSet(), rests = (g) => { if (!g || restful.has(g)) return; restful.add(g); const go = g.updateMatrixWorld; g.updateMatrixWorld = function (f) { if (!f && !this.visible) { const s = getState(); if (s === 'cine' || s === 'play') return; } go.call(this, f); }; };
     for (const g of [g9, g12, gL, gLin]) rests(g);
+    /* ================================================================ WHAT A LENS CAN SEE FROM WHERE IT STANDS (25 Dec 2026, H-SPEED; R157: "do not cause sudden stutter, pauses or performance drops"; the engine's `onlySeen`, seam 119). Asked of the card thing by thing (tools/gpu/unseen.mjs), nine drawings in ten in the two rooms showed not one
+       point: the street, the houses behind it and the far city, hung under every room and drawn behind its walls whatever way he looked; the other room and the corridor behind a shut door; the street outside while the lens looked at the lobby's desk. A floor is four places, its two rooms, the corridor and the lift's car; the ground
+       floor three, the lobby, the coffee shop and its lift; and round them all is outside. Walls let nothing through; openings do: a door while it stands open, a lift's doors, a room's window, the lobby's glass front, the coffee shop's window. So for the lens each drawing is made for (a mirror's own eye too, which looks into the
+       place its glass hangs in) every thing of another place is seen through the openings that lead there, as cones from the lens, and what no opening in this lens's picture leads to is not sent at all. A lens in a doorway or in none of the places: everything, as ever.
+       A thing belongs to a place when its whole box stands inside that place's walls (their middle), or before the lobby's glass; a wall two rooms share, a door's leaf, a light let through a door belong to none and are always drawn. `CELL55.off`: everything again */
+    const CELL55 = { off: !ctx.seeThrough, K: {}, E: new THREE.Vector3(), b: new THREE.Box3(), was: null, n: 0 };
+    function cellsMake(at) {
+      const v = (x, y, z) => new THREE.Vector3(x, y, z), pad = 0.02, cells = [], doors = [], OUT = { id: 'out', out: true }, wZ = (z, x0, x1, y0, y1) => [v(x0 - pad, y0 - pad, z), v(x1 + pad, y0 - pad, z), v(x1 + pad, y1 + pad, z), v(x0 - pad, y1 + pad, z)], wX = (x, z0, z1, y0, y1) => [v(x, y0 - pad, z0 - pad), v(x, y0 - pad, z1 + pad), v(x, y1 + pad, z1 + pad), v(x, y1 + pad, z0 - pad)];
+      const cell = (id, x0, x1, z0, z1, h) => { const c = { id, x0, x1, z0, z1, h }; cells.push(c); return c; }, open = () => true;
+      if (at === 'L') {
+        const lob = cell('lobby', LB.x0, LB.x1, LB.z0, LB.z1, LB.h), caf = cell('cafe', BR.x0, BR.x1, BR.z0, BR.z1, LB.h), car = cell('lift', LOB.x + CAR.x0, LOB.x + CAR.x1, LB.z0 - 0.12 - 1.6, LB.z0 - 0.12, CAR.h);
+        doors.push({ a: lob, b: OUT, open, q: wZ(LB.z1, LB.x0, LB.x1, 0, LB.h) }, { a: caf, b: OUT, open, q: wZ(LB.z1 - 0.06, CAFEWIN.x0, CAFEWIN.x1, CAFEWIN.y0, CAFEWIN.y1) }, { a: lob, b: car, open, q: wZ(LB.z0 - 0.06, LOB.x - 0.46, LOB.x + 0.46, 0, DOOR_H) });
+        return CELL55.K.L = { cells, doors, OUT, front: LB.z1 + 0.06, lens: LB.z1 + 0.25, out: [gLs], kids: [gL, gLin], pass: new Set([gLs, gLin]) };
+      }
+      const F = +at, P = F === 9 ? FL9 : FL12, G = F === 9 ? g9 : g12, cor = cell('corridor', P.x + COR.x0, P.x + COR.x1, P.z + COR.ze, P.z + COR.zl, COR.h), car = cell('lift', P.x + CAR.x0, P.x + CAR.x1, P.z + CAR.z0, P.z + CAR.z1, CAR.h);
+      doors.push({ a: cor, b: car, open, q: wZ(P.z + COR.zl + COR.wall / 2, P.x - 0.46, P.x + 0.46, 0, DOOR_H) });      // (a lift's doors shut leave a hair between them: the car shows there)
+      for (const no of F === 9 ? ['914', '916'] : ['1203', '1205']) { const Q = ROOMS['r' + no], D = FLOORS[F].doors[no], xs = [Q.X(0), Q.X(Q.D)], zs = [Q.Z(0), Q.Z(Q.W)], c = cell(no, Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs), RIN.h), wz = [Q.Z(0.45), Q.Z(Q.W - 0.45)];
+        doors.push({ a: c, b: OUT, open, q: wX(Q.X(Q.D + 0.05), Math.min(...wz), Math.max(...wz), 0.55, 2.42) }, { a: cor, b: c, open: () => D.k > 0, q: wX(D.mid, D.zc - DOOR_W / 2, D.zc + DOOR_W / 2, 0, DOOR_H) }); }
+      const out = [gUp, CITYFAR.g[F === 9 ? 'w55city9' : 'w55city12'], F === 9 && ABOVE55.mid ? ABOVE55.mid.g : null].filter(Boolean);
+      return CELL55.K[at] = { cells, doors, OUT, front: Infinity, lens: Infinity, out, kids: [G], pass: new Set(out) };
+    }
+    /* the place a point stands in (`m`: so far inside its walls), or null */
+    const cellAt = (K, x, y, z, m = 0) => { for (const c of K.cells) if (x > c.x0 + m && x < c.x1 - m && z > c.z0 + m && z < c.z1 - m && y > -0.3 && y < c.h + 0.3) return c; return null; };
+    /* the place a thing belongs to: its whole box inside that place's walls, or wholly before the lobby's glass; or null (a card of light, which turns to whoever looks; a body; a lot whose copies are moved). Worked out again whenever it, or anything shown inside it that can move by itself, is not where it was */
+    let _c55 = 0, _k55 = 0; const cellSum = (o) => { if (!o.visible) return; if (o.encRest === true) o.updateMatrixWorld(); const e = o.matrixWorld.elements, c = o.children; _k55 = (_k55 + 0.6180339887) % 1; _c55 += (1 + _k55) * (1 + e[12] + e[13] * 1.3 + e[14] * 1.7 + e[0] * 2.3 + e[1] * 2.9 + e[2] * 3.7 + e[5] * 4.3 + e[8] * 5.3 + e[10] * 6.1);      // (each weighed by its turn: two leaves sliding apart do not cancel)
+      for (let i = 0; i < c.length; i++) cellSum(c[i]); };
+    const moves55 = (s) => s.matrixAutoUpdate !== false || s.children.some(moves55);
+    function cellOfThing(K, o) {
+      if (o.encRest === true) o.updateMatrixWorld(); const e = o.matrixWorld.elements, q = o.__c55 || (o.__c55 = { K: null, c: null, at: 0, still: false, n: -1, x: 0, y: 0, z: 0, a: 0, b: 0 });
+      if (q.K === K && q.still && q.n === o.children.length && q.x === e[12] && q.y === e[13] && q.z === e[14] && q.a === e[0] && q.b === e[2]) return q.c;
+      _c55 = _k55 = 0; cellSum(o); if (q.K === K && !q.still && q.at === _c55) return q.c;
+      q.K = K; q.at = _c55; q.c = null; q.still = !o.children.some(moves55); q.n = o.children.length; q.x = e[12]; q.y = e[13]; q.z = e[14]; q.a = e[0]; q.b = e[2]; let no = false; o.traverse(s => { if (s.isSprite || s.isPoints || s.isSkinnedMesh || (s.isInstancedMesh && s.instanceMatrix.usage === THREE.DynamicDrawUsage)) no = true; }); if (no) return null;
+      const B = CELL55.b.setFromObject(o), w = COR.wall / 2 - 0.005, x0 = B.min.x, x1 = B.max.x, z0 = B.min.z, z1 = B.max.z; if (B.isEmpty() || !Number.isFinite(x0 + x1 + z0 + z1)) return null;
+      if (z0 > K.front) return q.c = K.OUT; for (const c of K.cells) if (x0 > c.x0 - w && x1 < c.x1 + w && z0 > c.z0 - w && z1 < c.z1 + w) return q.c = c; return null;
+    }
+    /* (a floor left: whatever was laid on its things is taken off, or the street would keep on the ninth floor what a lens in the lobby saw of it) */
+    function cellOff() { const W = CELL55.was; CELL55.was = null; if (W) { for (const o of W.out) o.encPart = null; for (const G of W.kids) for (const o of G.children) o.encPart = null; for (const P of people) if (P.group) P.group.encPart = null; } }
+    /* (a thing with a light inside is never left out whole: the number of lights would change, and every shader be built again on the screen. None here has one; asked once of each, the first time it would be) */
+    const lay55 = (o, p) => { if (p === 0) { if (o.__lit55 === undefined) { o.__lit55 = false; o.traverse(s => { if (s.isLight) o.__lit55 = true; }); } if (o.__lit55) p = null; } o.encPart = p; };
+    function cellTick(cam, at) {
+      if (CELL55.off || waiting.size) { if (CELL55.was) cellOff(); return; } const K = CELL55.K[at] || cellsMake(at); if (CELL55.was !== K) { cellOff(); CELL55.was = K; }
+      const E = CELL55.E.setFromMatrixPosition(cam.matrixWorld), g = MIR.busy ? MIR.px : E;
+      const me = !g ? null : cellAt(K, g.x, g.y, g.z) || (g.z > K.lens ? K.OUT : null), part = new Map(), all = me === null;      // (the wet road's own eye stands under the road: everything)
+      if (!all) { part.set(me, null); const next = [[me, undefined]]; while (next.length) { const [c, by] = next.pop(); if (c === K.OUT && c !== me) continue;
+        for (const d of K.doors) { const to = d.a === c ? d.b : d.b === c ? d.a : null; if (to === null || to === me || !d.open()) continue; const t = by === undefined || to === K.OUT ? ctx.seeThrough(cam, d.q) : by; if (t === 0) continue;
+          const had = part.get(to); if (had === null || (had !== undefined && had.includes(t))) continue; if (t === null) part.set(to, null); else if (had === undefined) part.set(to, [t]); else had.push(t); next.push([to, t]); } } }
+      const of = (c) => { if (all || c === null) return null; const p = part.get(c); return p === undefined ? 0 : p; };
+      { const p = of(K.OUT); for (const o of K.out) lay55(o, p); }
+      CELL55.n++; let i = 0; for (const G of K.kids) for (const o of G.children) if (!K.pass.has(o)) { const q = o.__c55; i++; lay55(o, all || !o.visible || (q !== undefined && q.K === K && of(q.c) === null && ((CELL55.n + i) & 63) !== 0) ? null : of(cellOfThing(K, o))); }      // (what is drawn anyway is not asked; one in sixty-four is, each time, in case it has come to stand in one place)
+      for (const P of people) if (P.group) { const p = P.group.position; lay55(P.group, all || P.group.parent !== world ? null : of(cellAt(K, p.x, p.y, p.z, 0.55) || (p.z > K.front + 0.6 ? K.OUT : null))); }
+    }
     function worldTick(cam, r) {
       cityTick();
       cam.getWorldPosition(_camW);
@@ -4536,6 +4593,7 @@
       /* the streaks are laid from where the PICTURE's lens stands: the wet road's mirror draws the street again from under the road as it is itself drawn, and that
          pass, laying them from its own lens down there, left none for whatever of the picture came after it (found 23 Dec 2026: at a man's height they were
          there or gone by the order two things happened to be drawn in) */
+      cellTick(cam, at);                                                   // (seam 119: what this lens can see from where it stands)
       if (at === 'L') { const sn = CUT55.off || lobbySeen(_camW); if (gLin.visible !== sn) { gLin.visible = sn; if (sn) gLin.updateMatrixWorld(); } if (!MIR.busy) wetTick(_camW); trafficFacing(_camW); }
       rlTick(at);                                                         // (R69: the hotel's real light: after it is known whether the lobby is in the picture)
       filmLightTick(cam);                                                  // (R33, the AAA pass's A3: c_cast.js. After the place's light, 24 Dec 2026: the people read it, and read it before it was mixed they stood in the light of the picture before, at a cut the last shot's)
@@ -4559,7 +4617,7 @@
     /* (R125, the debug's reading, 23 Dec 2026) WHAT A MIRROR'S OWN DRAWING SET FOR ITS OWN EYE, PUT BACK for the picture it is drawn in the middle of: the world's tick runs before every drawing of the
        scene, and a glass draws the room again half-way through the picture's own. So whatever the picture drew after the glass was drawn by the glass's numbers: the lamps of the street and the
        city at 0.62 of their size and a good part of their light, the far towers' red lamps three degrees aside of their towers, both jumping as the mirror came into the picture beside the window */
-    function mirrorOut(r, cam) { cityPx(r, r.getRenderTarget()); cam.getWorldPosition(_camW); const fg = upW ? CITYFAR.g[upW === UP55[9] ? 'w55city9' : 'w55city12'] : null; if (fg) { fg.position.copy(_camW); fg.updateMatrixWorld(true); } cutTick(r, cam, _camW); }
+    function mirrorOut(r, cam) { cityPx(r, r.getRenderTarget()); cam.getWorldPosition(_camW); const fg = upW ? CITYFAR.g[upW === UP55[9] ? 'w55city9' : 'w55city12'] : null; if (fg) { fg.position.copy(_camW); fg.updateMatrixWorld(true); } cellTick(cam, _camW.z > 40 ? 'L' : _camW.z < -40 ? '12' : '9'); cutTick(r, cam, _camW); }
     const prevBR = scene.onBeforeRender;
     const worldBR = function (r, s, cam, rt) {
       if (!alive) { if (scene.onBeforeRender === worldBR) scene.onBeforeRender = prevBR; return prevBR.call(this, r, s, cam, rt); }
