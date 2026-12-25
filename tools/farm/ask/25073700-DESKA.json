@@ -1,0 +1,23 @@
+{
+ "id": "25073700-DESKA",
+ "by": "DESK-A",
+ "commit": "9fb874ce8f070ec05058fbfe355c42d4ccd0a80b",
+ "rank": 0.5,
+ "stay": 1,
+ "parts": [
+  "motion check e4c3",
+  "inventory e4c3",
+  "every chapter",
+  "text"
+ ],
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "motion check e4c3 + inventory e4c3 + every chapter + text",
+   "run": "d=$FARM_OUT/parts; mkdir -p $d; part() { local t=$(date +%s); bash -c \"$2\" > $d/$1.txt 2>&1; echo \"$? $(( $(date +%s) - t ))\" > $d/$1.end; }; part 1 'CH=e4c3 QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs; a=$?; CH=e4c3 FRAME=phone QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs; b=$?; exit $((a | b))' & part 2 'grep -q \"const fold\" tools/inventory.mjs 2> /dev/null || { echo \"NOT HELD: this commit is older than the inventory of whole rooms\"; exit 0; }; node tools/inventory.mjs e4c3 --run --brief' & part 3 'node runtests.mjs chapter && node tools/namescan.mjs | tail -n 3 && node tools/askscan.mjs | tail -n 3' & part 4 'node runtests.mjs text' & wait; x=0; for i in $(seq 4); do read e s < $d/$i.end; [ \"$e\" = 0 ] || x=1; echo \"=== part $i $e $s\"; cat $d/$i.txt; echo; done; exit $x",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25073700-DESKA.patch"
+}
