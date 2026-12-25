@@ -3712,7 +3712,7 @@
  {
   "key": "p55cheryl",
   "file": "assets/p55cheryl.glb",
-  "bytes": 2620244,
+  "bytes": 2704644,
   "rig": "meshy",
   "joints": 24,
   "fingers": false,
@@ -3836,7 +3836,7 @@
    },
    {
     "take": "Shaken",
-    "secs": 4.97,
+    "secs": 9.97,
     "kind": "react",
     "note": ""
    }
@@ -3845,7 +3845,7 @@
  {
   "key": "p55cherylh",
   "file": "assets/p55cherylh.glb",
-  "bytes": 7255880,
+  "bytes": 7235792,
   "rig": "meshy",
   "joints": 24,
   "fingers": false,
@@ -4014,7 +4014,7 @@
  {
   "key": "p55zav",
   "file": "assets/p55zav.glb",
-  "bytes": 2607288,
+  "bytes": 2754444,
   "rig": "mixamo",
   "joints": 66,
   "fingers": true,
@@ -4071,16 +4071,58 @@
     "note": ""
    },
    {
+    "take": "Rest",
+    "secs": 9.97,
+    "kind": "stand",
+    "note": "HIS STAND from build 252 (R271: 'he stands bent as though his butt is poking out'): Idle_3's own small life on the body as it was modelled, upright, feet planted 21 cm apart: tools/manwalk.mjs @Idle_3."
+   },
+   {
     "take": "Walk_Even",
-    "secs": 4.0,
+    "secs": 4.21,
     "kind": "walk",
-    "note": ""
+    "note": "HIS WALK from build 252 (R270): a man's own recorded walk (CMU 43_01), four strides, no two alike: tools/manwalk.mjs, masters/v33.0/people/man.sh. 1.31 m/s by the foot that is down, 114 steps a minute. Hips aside from under the shoulders 1.5 cm (real men 0.7 to 1.5; the one before it 2.5), steps even to 1 %, standing knee 14, elbows 27. For any man of ours: the same tool lays it on his body."
    },
    {
     "take": "Walk_Hurry",
-    "secs": 4.0,
+    "secs": 3.81,
     "kind": "walk",
-    "note": ""
+    "note": "His hurry: the same man, longer and quicker, 1.51 m/s (build 252)."
+   },
+   {
+    "take": "Turn_132",
+    "secs": 2.1,
+    "kind": "other",
+    "note": "A turn where he stands, a recorded man's (CMU 69_17, tools/manturn.mjs): 132 degrees to his left, 2.1 s, four steps. Begins and ends in Rest exactly; the film turns the body by c_yfilm.js TURN55, or the foot that is down slides."
+   },
+   {
+    "take": "Turn_157",
+    "secs": 2.3,
+    "kind": "other",
+    "note": "A turn where he stands, a recorded man's (CMU 69_17, tools/manturn.mjs): 157 to his left, 2.3 s, four steps. Begins and ends in Rest exactly; the film turns the body by c_yfilm.js TURN55, or the foot that is down slides."
+   },
+   {
+    "take": "Turn_123",
+    "secs": 2.0,
+    "kind": "other",
+    "note": "A turn where he stands, a recorded man's (CMU 69_17, tools/manturn.mjs): 123 to his left, 2.0 s, four steps. Begins and ends in Rest exactly; the film turns the body by c_yfilm.js TURN55, or the foot that is down slides."
+   },
+   {
+    "take": "Turn_70",
+    "secs": 1.3,
+    "kind": "other",
+    "note": "A turn where he stands, a recorded man's (CMU 69_17, tools/manturn.mjs): 70 to his left, 1.3 s, two steps. Begins and ends in Rest exactly; the film turns the body by c_yfilm.js TURN55, or the foot that is down slides."
+   },
+   {
+    "take": "Turn_88R",
+    "secs": 1.45,
+    "kind": "other",
+    "note": "A turn where he stands, a recorded man's (CMU 69_17, tools/manturn.mjs): 88 to his right, 1.45 s, two steps. Begins and ends in Rest exactly; the film turns the body by c_yfilm.js TURN55, or the foot that is down slides."
+   },
+   {
+    "take": "Turn_29R",
+    "secs": 0.9,
+    "kind": "other",
+    "note": "A turn where he stands, a recorded man's (CMU 69_17, tools/manturn.mjs): 29 to his right, 0.9 s, two small steps. Begins and ends in Rest exactly; the film turns the body by c_yfilm.js TURN55, or the foot that is down slides."
    }
   ]
  },

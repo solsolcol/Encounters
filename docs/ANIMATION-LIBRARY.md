@@ -12,7 +12,7 @@ generated only where nothing here fits. Run the tool again whenever a person or 
 **EVERY WALK PASSES `node tools/gaitsym.mjs <file> <take>` BEFORE IT IS CAST** (R207, 24 Dec 2026: "I dont know why cheryl walks as though she has a limp"): its left step against its right,
 the knees as the feet land, the push, the time each foot is down. A left step unlike the right one is a limp, and no still picture shows it.
 
-112 rigged files, 592 takes. Rig families: meshy 46, mixamo 64, other 2.
+112 rigged files, 599 takes. Rig families: meshy 46, mixamo 64, other 2.
 
 ## Seated, kneeling, lying (107)
 
@@ -126,7 +126,7 @@ the knees as the feet land, the push, the time each foot is down. A left step un
 | Walk_to_Sit | owner | mixamo | 8.33 | e3c3 e3c4 e3c5 e4c1 |  |
 | wsit | p4amma | mixamo | 7.97 | e4c4 | A wheelchair sit: hands in the lap, the back reclined 27 cm behind the hips (needs a seat back that takes it). |
 
-## Standing and resting (85)
+## Standing and resting (86)
 
 | take | body (file) | rig | secs | chapters | judged |
 |---|---|---|---|---|---|
@@ -212,6 +212,7 @@ the knees as the feet land, the push, the time each foot is down. A left step un
 | Relax_Stand | p54meiling | meshy, no fingers | 7.97 | e5c4 |  |
 | Relax_Stand | p54rose | meshy, no fingers | 7.97 | e5c4 |  |
 | Relax_Stand | p54ryan | meshy, no fingers | 7.97 | e5c4 |  |
+| Rest | p55zav | mixamo | 9.97 | e5c5 | HIS STAND from build 252 (R271: 'he stands bent as though his butt is poking out'): Idle_3's own small life on the body as it was modelled, upright, feet planted 21 cm apart: tools/manwalk.mjs @Idle_3. |
 | restpose | botak | mixamo | 0.08 | e2c1 e2c5 e3c3 e3c4 |  |
 | restpose | encik2 | mixamo | 0.08 | e2c1 e2c2 e2c5 |  |
 | stand | e4dog | other | 12.00 | e4c1 e5c3 |  |
@@ -268,10 +269,10 @@ the knees as the feet land, the push, the time each foot is down. A left step un
 | Unsteady_Walk | p5praicome | meshy, no fingers | 2.97 | e4c5 |  |
 | Unsteady_Walk | p5praiheavy | meshy, no fingers | 2.97 | e4c5 |  |
 | Unsteady_Walk | p5praihide | meshy, no fingers | 2.97 | e4c5 |  |
-| Walk_Even | p55zav | mixamo | 4.00 | e5c5 |  |
+| Walk_Even | p55zav | mixamo | 4.21 | e5c5 | HIS WALK from build 252 (R270): a man's own recorded walk (CMU 43_01), four strides, no two alike: tools/manwalk.mjs, masters/v33.0/people/man.sh. 1.31 m/s by the foot that is down, 114 steps a minute. Hips aside from under the shoulders 1.5 cm (real men 0.7 to 1.5; the one before it 2.5), steps even to 1 %, standing knee 14, elbows 27. For any man of ours: the same tool lays it on his body. |
 | Walk_Fight_Forward | owner | mixamo | 1.70 | e3c3 e3c4 e3c5 e4c1 |  |
 | Walk_Flee | p55cheryl | meshy, no fingers | 4.00 | e5c5 | HER HURRY from 24 Dec 2026 (a blind judge of the longer one, Walk_Hurry: "no fear in her hurry: the trunk upright, arms straight"). Quick_Walk's own legs under the trunk, shoulders and arms of Running (p54meiling's) laid on her rig, their swing drawn in (tools/fleewalk.mjs; masters/v33.0/people/walks.sh): trunk 7 degrees forward, elbows bent 70, shoulders up 4; both steps 29 cm; 1.41 m/s as made, played at 1.5 to 1.85 where she hurries (endings B and D). Its arms at 0.958 s (the right hand furthest before her) are also her hands at the door in ending B. |
-| Walk_Hurry | p55zav | mixamo | 4.00 | e5c5 |  |
+| Walk_Hurry | p55zav | mixamo | 3.81 | e5c5 | His hurry: the same man, longer and quicker, 1.51 m/s (build 252). |
 | walkdance | e4dancera | mixamo | 7.97 | e4c3 |  |
 | walkdance | e4dancerb | mixamo | 7.97 | e4c3 |  |
 | Walking | admintee | mixamo | 1.04 | e2c1 e2c2 e2c5 e3c4 |  |
@@ -446,7 +447,7 @@ the knees as the feet land, the push, the time each foot is down. A left step un
 | idle_to_push_up | admintee | mixamo | 2.71 | e2c1 e2c2 e2c5 e3c4 |  |
 | push_up | admintee | mixamo | 1.62 | e2c1 e2c2 e2c5 e3c4 |  |
 | push_up_to_idle | admintee | mixamo | 3.21 | e2c1 e2c2 e2c5 e3c4 |  |
-| Shaken | p55cheryl | meshy, no fingers | 4.97 | e5c5 |  |
+| Shaken | p55cheryl | meshy, no fingers | 9.97 | e5c5 |  |
 | Shot_and_Fall_Backward | p54gsoldier | meshy, no fingers | 3.50 | e5c4 |  |
 | Shot_and_Fall_Backward | p54gsoldierfar | meshy, no fingers | 3.50 | e5c4 |  |
 | Shot_and_Slow_Fall_Backward | p55cheryl | meshy, no fingers | 4.40 | e5c5 | Her fall (R59 to R61): chosen by joints and skin over falls with the arms out wide, which fold her armpits into flaps. Played slowed (R87) with the engine's motion blur. |
@@ -454,7 +455,7 @@ the knees as the feet land, the push, the time each foot is down. A left step un
 | Tremble | p55cheryl | meshy, no fingers | 4.97 | e5c5 |  |
 | Tremble | p55zav | mixamo | 4.97 | e5c5 |  |
 
-## Everything else (177)
+## Everything else (183)
 
 | take | body (file) | rig | secs | chapters | judged |
 |---|---|---|---|---|---|
@@ -631,6 +632,12 @@ the knees as the feet land, the push, the time each foot is down. A left step un
 | Taken2 | p52darren | meshy, no fingers | 9.97 | e5c2 e5c4 |  |
 | torn | p4oppress | mixamo | 2.97 | e4c4 |  |
 | trance | p4amma | mixamo | 9.97 | e4c4 |  |
+| Turn_123 | p55zav | mixamo | 2.00 | e5c5 | A turn where he stands, a recorded man's (CMU 69_17, tools/manturn.mjs): 123 to his left, 2.0 s, four steps. Begins and ends in Rest exactly; the film turns the body by c_yfilm.js TURN55, or the foot that is down slides. |
+| Turn_132 | p55zav | mixamo | 2.10 | e5c5 | A turn where he stands, a recorded man's (CMU 69_17, tools/manturn.mjs): 132 degrees to his left, 2.1 s, four steps. Begins and ends in Rest exactly; the film turns the body by c_yfilm.js TURN55, or the foot that is down slides. |
+| Turn_157 | p55zav | mixamo | 2.30 | e5c5 | A turn where he stands, a recorded man's (CMU 69_17, tools/manturn.mjs): 157 to his left, 2.3 s, four steps. Begins and ends in Rest exactly; the film turns the body by c_yfilm.js TURN55, or the foot that is down slides. |
+| Turn_29R | p55zav | mixamo | 0.90 | e5c5 | A turn where he stands, a recorded man's (CMU 69_17, tools/manturn.mjs): 29 to his right, 0.9 s, two small steps. Begins and ends in Rest exactly; the film turns the body by c_yfilm.js TURN55, or the foot that is down slides. |
+| Turn_70 | p55zav | mixamo | 1.30 | e5c5 | A turn where he stands, a recorded man's (CMU 69_17, tools/manturn.mjs): 70 to his left, 1.3 s, two steps. Begins and ends in Rest exactly; the film turns the body by c_yfilm.js TURN55, or the foot that is down slides. |
+| Turn_88R | p55zav | mixamo | 1.45 | e5c5 | A turn where he stands, a recorded man's (CMU 69_17, tools/manturn.mjs): 88 to his right, 1.45 s, two steps. Begins and ends in Rest exactly; the film turns the body by c_yfilm.js TURN55, or the foot that is down slides. |
 | Wake_Up_and_Look_Up | p52darren | meshy, no fingers | 3.50 | e5c2 e5c4 |  |
 | wturn | p4amma | mixamo | 3.97 | e4c4 |  |
 | Zombie_Scream | p54gpontianak | meshy, no fingers | 2.80 | e5c4 |  |
