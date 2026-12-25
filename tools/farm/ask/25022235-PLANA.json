@@ -1,0 +1,21 @@
+{
+ "id": "25022235-PLANA",
+ "by": "PLAN-A",
+ "commit": "dbe65473d8bfbf4fdf28f0ca05bbf98ddfb072d3",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "encik new phone",
+   "run": "STILL=0.3333333 BLIND=1 OUTW=0 SHOT=3 DPR=2 node farm-with/filmpart.mjs $FARM_OUT/new \"e2c5:endA=44.2-45.88#1\" \"e2c5:endA=46.7-48.38#2\" \"e2c5:endB=32.2-33.88#3\" \"e2c5:endD=29.0-30.68#4\" \"e2c5:endA=24.0-25.68#5\" \"e2c5:endC=13.9-15.58#6\"",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "encik new desk",
+   "run": "STILL=0.3333333 BLIND=1 OUTW=0 SHOT=3 DESK=1 DPR=1 node farm-with/filmpart.mjs $FARM_OUT/new \"e2c5:endA=44.2-45.88#1\" \"e2c5:endA=46.7-48.38#2\" \"e2c5:endB=32.2-33.88#3\" \"e2c5:endD=29.0-30.68#4\" \"e2c5:endA=24.0-25.68#5\" \"e2c5:endC=13.9-15.58#6\"",
+   "mins": 25,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25022235-PLANA.patch"
+}
