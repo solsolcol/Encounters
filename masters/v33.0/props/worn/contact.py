@@ -1,4 +1,4 @@
-"""contact.py <worn.py's folder> [every n-th moment] [phone|desk] · IS IT IN HIM ANYWHERE? His whole posed body (283,628 points) against every point of the worn bag, moment by moment: the true distance to the nearest triangle of his closed skin (contact.c; a reading deeper than 25 mm is a far surface seen from its other side and counts as none), and how many
+"""contact.py <worn.py's folder> [every n-th moment] [phone|desk] · IS IT IN HIM ANYWHERE? His whole posed body (283,628 points) against every point of the worn bag, moment by moment: the true distance to the nearest triangle of his closed skin (contact.c; a reading deeper than 20 mm is a far surface seen from its other side and counts as none), and how many
 pixels of a strap the film's own lens finds behind his coat by less than 25 mm. BONES=<a recording made by poses.js, 997 moments> reads the whole walk; without it, the 96 moments of poses.json"""
 import sys,os,json,subprocess; import numpy as np
 HERE=os.path.dirname(os.path.abspath(__file__))+'/'; sys.path.insert(0,HERE); import worn; from worn import *
@@ -22,7 +22,7 @@ def read(f):
         if p[0]=='F': F.append([float(p[1])]+[float(p[i]) for i in (3,4,6,7,12,13,15,17,19,23)])
         else: S.append([[float(x) for x in q.split('/')] for q in p[1:]])
     F=np.array(F); S=np.array(S).reshape(len(F),2,36,4); t=F[:,0]; S[...,:3]=np.where(abs(S[...,:3])>8.5,np.nan,S[...,:3]); print(len(F),'moments, %.1f to %.1f s'%(t[0],t[-1]))
-    for n,c in (('the bag against his coat',1),('the bag against an arm',3),('his hair against it',5)): v=np.where((F[:,c]>8.5)|(F[:,c]<-0.025),np.nan,F[:,c]); k=np.nanargmin(v); print('%-26s deepest %+.1f mm at %.2f s, middle %+.1f mm'%(n,v[k]*1e3,t[k],np.nanmedian(v)*1e3))
+    for n,c in (('the bag against his coat',1),('the bag against an arm',3),('his hair against it',5)): v=np.where((F[:,c]>8.5)|(F[:,c]<-0.02),np.nan,F[:,c]); k=np.nanargmin(v); print('%-26s deepest %+.1f mm at %.2f s, middle %+.1f mm'%(n,v[k]*1e3,t[k],np.nanmedian(v)*1e3))
     k=F[:,9].argmax(); print('a strap seen behind his coat: at the most %d of %d pixels, at %.2f s; %.1f on average'%(F[k,9],F[k,8],t[k],F[:,9].mean()))
     for a,n in ((0,'his left strap'),(1,'his right strap')):
         print(n)
