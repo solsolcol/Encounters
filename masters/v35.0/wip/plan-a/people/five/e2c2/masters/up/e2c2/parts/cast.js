@@ -66,7 +66,7 @@
     }
     const encik = mkRig('encik2', { x: ENC.x, z: ENC.z, ry: ENC.ry, height: 1.72, idle: 'Idle_9' });
     /* v35.0 (R238 to R242): THE SERGEANT STANDS, TURNS AND WALKS AS A MAN DOES, laid over his takes and the ways of the chapter for the one picture and taken off again (src/people/index.mjs), in the films alone; every arm his own take's. He came round by fifty degrees in one picture as he set off for the stairs, and his talking take leapt each time it began again */
-    if (ctx.lib) ctx.lib.people(THREE, { who: { encik: { P: () => encik, not: ['play'], rock: true, knee: true, seed: 23 } } });
+    if (ctx.lib) ctx.lib.people(THREE, { who: { encik: { P: () => encik, not: ['play'], least: 0.006, rock: true, knee: true, seed: 23 } } });
     const ENC_TALK = ['Talk_with_Left_Hand_on_Hip', 'Talk_with_Left_Hand_Raised'];
     const putEncik = () => {
       encik.group.position.set(ENC.x, 0, ENC.z); encik.group.rotation.y = ENC.ry;

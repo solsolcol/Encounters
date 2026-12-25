@@ -8,4 +8,4 @@ A=(); F="node tools/filmcheck/filmcheck.mjs"
 [[ $Q == *n* ]] && A+=("net $K" "node tools/net/net.mjs check $K --words 200")
 [[ $Q == *d* ]] && A+=("chapter $K data" "node chaptertest.mjs && python3 -I tools/assemble.py --same $K && node tools/clashscan.mjs")
 [[ $Q == *s* ]] && A+=("net seen $K" "node tools/net/seen.mjs $K --new src/chapters/e4/$K.js")
-setsid nohup python3 -I tools/farm/farm.py ask "${A[@]}" --mins 40 --patch $W/out/new/$K-whole.diff --by E5-MOVE > $W/run/farm-$K-$Q.txt 2>&1 &
+setsid nohup python3 -I tools/farm/farm.py ask "${A[@]}" --mins 40 --patch $W/out/new/$K-whole.diff --by E5-MOVE ${ON:+--on $ON} > $W/run/farm-$K-$Q.txt 2>&1 &

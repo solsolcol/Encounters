@@ -559,7 +559,7 @@
     const end = (T) => quiet(0.5, { at: [[T.rite, { hand: 0.3, place: 0 }], [T.co5z1, {}], [T.close, { hand: 0.3, place: 0 }]] });
     return {
       intro: quiet(0.6, { place: 0, at: [[0, none], [O.estate, { hand: 0.3, float: 0, focus: null }], [O.step, {}], [O.sour, { focus: null }]] }),
-      devotee: quiet(0.8, { cut: [[V.ko5d2 + 8.1, V.ko5d2 + SECS.ko5d2 + 0.3, { on: 'koh', size: [0.3, 0.35] }]],
+      devotee: quiet(0.8, { cut: [[V.ko5d2 + 8.1, V.ko5d2 + SECS.ko5d2 + 0.3, { on: 'koh', size: [0.27, 0.35] }]],
         at: [[0, { hand: 0.5, place: 0, focus: null }], [V.cut1, {}], [V.in, { place: 0, focus: null }], [V.room, {}], [V.ko5d4 + 1.5, { focus: [[0, 6.5]] }], [V.ko5d4 + 2.75, {}], [V.turn, { place: 0, focus: null }]] }),
       prepare: quiet(0.6, { at: [[R.hands, none]] }),
       together: 0,

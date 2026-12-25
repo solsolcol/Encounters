@@ -18,7 +18,6 @@ rep(U, """      frame(t) {
 """)
 rep(U, "        spiritsHome(); castSolid(); goHide();\n", "        spiritsHome(); castSolid(); goHide(); stoolAside(true);\n")
 rep('c_story.js', "chantNow = null; bowlsOnStool(false); waterLast = null;", "chantNow = null; stoolAside(false); bowlsOnStool(false); waterLast = null;")
-rep(U, "const KNEEL_R = { x: CHAIR.x + 0.45, z: CHAIR.z - 0.05 }", "const KNEEL_R = { x: CHAIR.x + 0.49, z: CHAIR.z - 0.05 }")
 rep(U, "P.group.position.z = MALA_T.z + 0.18 * w; }", "P.group.position.z = MALA_T.z + 0.10 * w; }")
 rep(U, "P.group.position.x = MALA_T.x + 0.12 * w;", "P.group.position.x = MALA_T.x + 0.08 * w;")
 rep(U, "a hand's breadth aside, taken while the light has everything white)", "a hand's breadth aside, taken while the light has everything white; and 8 cm less far back than at first, where her shoulder and her hair went 5 cm into the end of her mother's altar)")

@@ -8,7 +8,7 @@ ed('c_tail.js', "  (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e4c2 = Obje
      When Lersi Chin takes his wrist one thing comes into focus and stays: that face. AFTER THE WHITE EVERYTHING IN THE PICTURE IS SHARP, FRONT TO BACK, and it stays so: no ending has any soft focus (in C the grey itself creeps back, as it did). NO COLOUR ANYWHERE ('plain') */
   const LIFE42 = (() => {
     const O = OPEN, C = CALL, X = EXAM, K = CLEARF, soft = (on, k = 0.8, blur = 1.5) => ({ on, k, blur });
-    const end = (T, at) => ({ hand: 0.4, place: 3, at: (at || []).concat([[T.coda, { hand: 0.2, place: 0 }]]) });
+    const end = (T, at) => ({ hand: 0.4, place: 3, at: (at || []).concat([[T.coda, { hand: 0.28, place: 0 }]]) });
     return {
       intro: { hand: 0.5, look: 'plain', focus: [[0, soft(0.9, 0.7)], [O.q2o1 + 3.4, null], [O.o2, soft(0.95)], [O.q2o2b + 1.35, 'woman'], [O.cu2a1b + 1.45, soft(5.2, 1, 1.8)], [O.o3, null]] },
       call: { hand: 0.4, look: 'plain', focus: [[0, null], [C.ans + 1.3, soft(0.8, 0.8)], [C.q2c1 + 6.9, null], [C.offer + 1.2, soft(0.8, 0.7)], [C.offer + 5.6, null], [C.pg2c3 + 1.5, soft(0.8, 0.7)], [C.q2c3 + 0.5, null]] },
@@ -45,8 +45,8 @@ ed('b_build4.js', '''        fLens(lp(isNarrow() ? 52 : 44, isNarrow() ? 48 : 40
         return;
 ''', '''        fLens(lp(isNarrow() ? 52 : 44, isNarrow() ? 48 : 40, smo(sgk(t, 0, X.still))) - EXH.tight[isNarrow() ? 0 : 1] * (isNarrow() ? 0.4 : 1.2) * hold);
         /* (v35.0, docs/V35.0-E4C2.md 2: "he is one picture: straight on, dead in the middle, for a minute and a half, with a white counter behind his head") IT BEGINS AS IT STOOD, straight on, before the altar, formal; as he gives him his wrist he bows in to him, so the lens comes down, nearer and off the middle, and what stands over the master's head is his altar; it is back in the middle as the wrist is let go, for the stillness */
-        at[0] += (isNarrow() ? 0.02 : 0.08) * hold; at[1] -= 0.07 * hold;
-        camAt([KN_EYE[0] + 0.24 * hold, KN_EYE[1] - 0.35 * hold, KN_EYE[2] - 0.24 * hold], at);
+        at[0] += (isNarrow() ? 0.02 : 0.07) * hold;
+        camAt([KN_EYE[0] + 0.24 * hold, KN_EYE[1] - 0.22 * hold, KN_EYE[2] - 0.24 * hold], at);      // (no lower: at 35 cm his altar stood behind his very face, and his hand hung in the picture's middle, holding nothing: the wrist is the player's, and is not drawn)
         return;
 ''')
 # "I didn't say that. I said on you.": nearest
@@ -55,6 +55,6 @@ ed('b_build4.js', '''      fLens(lp(isNarrow() ? 50 : 42, isNarrow() ? 42 : 34, 
 ''', '''      /* (v35.0) and "I didn't say that. I said on you." is the nearest he is in the chapter: the whole of it is in that correction */
       const kY = smo(sgk(t, X.lc2e10 - 0.25, X.lc2e10 + 2.1));
       fLens(lp(isNarrow() ? 50 : 42, isNarrow() ? 42 : 34, smo(sgk(t, X.believe, X.q2e6))) - (isNarrow() ? 1 : 2) * kY);
-      camAt([KN_EYE[0] + 0.12 * kY, KN_EYE[1] - 0.28 * kY, KN_EYE[2] - 0.2 * kY], LC_HEAD());
+      camAt([KN_EYE[0] + 0.12 * kY, KN_EYE[1] - 0.18 * kY, KN_EYE[2] - 0.2 * kY], LC_HEAD());
 ''')
 print('mine42 laid')

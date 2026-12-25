@@ -165,3 +165,6 @@
 - 10:30 e4c2: mine42.py (declaration + fridge look, exam off the middle, nearest at 'on you') = out/E4C2-CAM.diff; its walks asked of GitHub (see farm ask); films next when the machine is freer
 - 10:55 e4c3 judge-43 ready (seed 4313, 9 pairs, brief written, proved), waits only for its checks 25071746-DESKA. e4c2 filmed (x_p, x_d): fridge picture slanted: put it square and lower; exam off the middle more (0.30); then pairs
 - 11:10 from CITY (lead, only if the opening is touched again): the walk in at 44 s from the lobby: her pink case shows beside HIS hip under his open hand: a step aside of the lens; heights there from WORLD.porchY(z)
+- 11:25 e4c3's checks asked again of GitHub on 9fb874ce (the tip's finale is not put together)
+- 11:45 e4c2 final numbers (lens 22 cm lower, 24 nearer, 24 aside; lower showed his hand holding nothing): out/E4C2-CAM.diff; checks asked of GitHub; exam films go4 -> judge-42 (seed 4219)
+- 12:05 e4c2: judge-42 home (seed 4219, 7 pairs, brief), coda hand 0.28 (motion check: 2.07 s without a breath); checks again 25073647 (e4c2) 25073700 (e4c3, its inventory red was npm's). NEXT: report both; then e4c1

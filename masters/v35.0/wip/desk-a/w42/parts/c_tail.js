@@ -596,7 +596,7 @@
      When Lersi Chin takes his wrist one thing comes into focus and stays: that face. AFTER THE WHITE EVERYTHING IN THE PICTURE IS SHARP, FRONT TO BACK, and it stays so: no ending has any soft focus (in C the grey itself creeps back, as it did). NO COLOUR ANYWHERE ('plain') */
   const LIFE42 = (() => {
     const O = OPEN, C = CALL, X = EXAM, K = CLEARF, soft = (on, k = 0.8, blur = 1.5) => ({ on, k, blur });
-    const end = (T, at) => ({ hand: 0.4, place: 3, at: (at || []).concat([[T.coda, { hand: 0.2, place: 0 }]]) });
+    const end = (T, at) => ({ hand: 0.4, place: 3, at: (at || []).concat([[T.coda, { hand: 0.28, place: 0 }]]) });
     return {
       intro: { hand: 0.5, look: 'plain', focus: [[0, soft(0.9, 0.7)], [O.q2o1 + 3.4, null], [O.o2, soft(0.95)], [O.q2o2b + 1.35, 'woman'], [O.cu2a1b + 1.45, soft(5.2, 1, 1.8)], [O.o3, null]] },
       call: { hand: 0.4, look: 'plain', focus: [[0, null], [C.ans + 1.3, soft(0.8, 0.8)], [C.q2c1 + 6.9, null], [C.offer + 1.2, soft(0.8, 0.7)], [C.offer + 5.6, null], [C.pg2c3 + 1.5, soft(0.8, 0.7)], [C.q2c3 + 0.5, null]] },

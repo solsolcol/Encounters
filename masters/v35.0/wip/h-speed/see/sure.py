@@ -42,3 +42,11 @@ assert L.count("P.group.encPart = ")==1 and L.endswith(";"), L
 L=L.replace("P.group.encPart = ","lay55(P.group, ")[:-1]+");"
 s=s[:i]+L+s[j:]
 open(sys.argv[2],'w',encoding='utf-8').write(s); print('no light is ever left out')
+# (the desktop's proof, 25 Dec 2026: ending A at 46.7 s and D at 42: a fault of the game's own that the rule happened to hide) a mirror's size is set as its picture is about to be made, not by a glass that makes none
+s=open(sys.argv[2],encoding='utf-8').read()
+top="        renderer.getDrawingBufferSize(MIR.sz);\n        glassK(cam.position, Math.tan((camera.fov || 60) * Math.PI / 360)); const w = Math.max(64, Math.round(MIR.sz.x * K)), h = Math.max(64, Math.round(MIR.sz.y * K)); if (rt.width !== w || rt.height !== h) rt.setSize(w, h);\n"
+one(top,"")
+one("        MIR.busy = true; MIR.z = at.z; MIR.px = ",
+    "        /* (25 Dec 2026, H-SPEED) ITS SIZE IS SET HERE, AS ITS PICTURE IS ABOUT TO BE MADE. It was the first thing asked, of a glass that then made none too: his mirror hangs back to back with hers on the one wall, and with her room in the lens it set the one picture they share to its own size, which empties it, after hers was made and\n           before it was shown: her mirror stood black at the edge of a desktop's picture (ending A at 46.7 s, D at 42) */\n"
+    + top + "        MIR.busy = true; MIR.z = at.z; MIR.px = ")
+open(sys.argv[2],'w',encoding='utf-8').write(s); print('a mirror sizes only its own picture')

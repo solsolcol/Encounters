@@ -1,0 +1,2 @@
+Four pictures. Each shows the same moment of a film twice (on a desktop one above the other, on a phone side by side): a man in white sits on the floor of his mother's flat before a small altar at night, his phone on the floor before him.
+You do not know which is new. For each picture say which of the two looks more like a real room and a finished game, why in one line, and how sure you are (1 to 5). Say also anything in either that looks wrong.

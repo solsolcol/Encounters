@@ -5,7 +5,7 @@ D = '/tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/desk-b/'; R = '/home
 shutil.rmtree(W, ignore_errors=True); os.makedirs(W + 'a'); os.makedirs(W + 'b')
 show = lambda p: subprocess.run(['git', '-C', R, 'show', 'HEAD:' + p], capture_output=True)
 def put(side, p, data): os.makedirs(os.path.dirname(W + side + '/' + p) or W + side, exist_ok=True); open(W + side + '/' + p, 'wb').write(data)
-for p in ('src/main.js', 'fixturetest.mjs', 'csptest.mjs', 'docs/WORKFLOW.md', 'src/chapters/e3/e3c4.js', 'src/chapters/e3/e3c5.js', 'masters/up/e3c4/world_paint_tray.js', 'masters/up/e3c5/world_paint.js'): o = show(p).stdout; assert o, p; put('a', p, o); put('b', p, o)
+for p in ('src/main.js', 'fixturetest.mjs', 'csptest.mjs', 'docs/WORKFLOW.md', 'src/chapters/e3/e3c4.js', 'src/chapters/e3/e3c5.js', 'masters/up/e3c4/parts/world_paint_tray.js', 'masters/up/e3c5/parts/world_paint.js'): o = show(p).stdout; assert o, p; put('a', p, o); put('b', p, o)
 for t in ('aside.py', 'asidetest.py', 'strictpage.py', 'skinengine.py', 'skintest.py', 'older5.py'):
     r = subprocess.run(['python3', '-I', D + t, W + 'b/'], capture_output=True, text=True); assert r.returncode == 0, (t, r.stderr[-700:]); print(t, r.stdout.strip()[-120:])
 p = W + 'b/docs/WORKFLOW.md'; s = open(p, encoding='utf-8').read(); a = "By function: `tools/probes/loadprof.mjs` (`WHOLE=1`) |"; assert s.count(a) == 1
