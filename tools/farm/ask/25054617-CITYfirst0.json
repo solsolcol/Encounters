@@ -1,0 +1,15 @@
+{
+ "id": "25054617-CITYfirst0",
+ "by": "CITY-first0",
+ "commit": "0a54669b1ed5a35a53f4fa384da57b2e97e0da8d",
+ "rank": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "first drawn, the opening, a phone, the live build",
+   "run": "PHONE=1 COUNT=1 PRECAP=400000 CAP=900 OUT=$FARM_OUT node tools/probes/glstate.mjs && cat $FARM_OUT/summary.txt",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ]
+}
