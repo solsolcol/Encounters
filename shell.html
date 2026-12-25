@@ -3152,6 +3152,9 @@ body.invopen .soundBtn{display:none}
   background:#0A0D12;border:1px solid #262D39;border-radius:6px;
   display:grid;place-items:center;cursor:pointer;
   transition:border-color .14s,background .14s,transform .1s}
+/* (v34.0, 24 Dec 2026, found by the exam's real finger) A FINGER ON A THING IS THE BAG'S OWN: it carries the thing, or pushes the rows where they have more than they show (main.js invPointerMove tells which was meant). Left to the browser, a drag was
+   taken for a scroll at its second move, on every phone page, and the thing hung in the air until the next tap. A finger on an empty box, or between the boxes, is the browser's as it was */
+.slot[data-item]{touch-action:none}
 .slot:hover,.slot:focus-visible{border-color:#3D4657;outline:none}
 .slot.gear{border-color:#333B4A;background:#0C1016}
 .slot .ghost{width:56%;height:56%;color:#3A4354}
