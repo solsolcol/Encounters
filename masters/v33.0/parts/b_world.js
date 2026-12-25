@@ -496,6 +496,28 @@
       String(no).split('').forEach((ch, i) => { const w = 84, h = 142, ox = 118 + i * 98 + (r() - 0.5) * 8, oy = 454 + (r() - 0.5) * 10; x.beginPath(); for (const q of D[ch]) { const v = q.slice(1).map((u, j) => (j % 2 ? oy + u * h : ox + u * w - (q[j + 2] || 0) * 0)); if (q[0] === 'M') x.moveTo(v[0], v[1]); else if (q[0] === 'L') x.lineTo(v[0], v[1]); else x.bezierCurveTo(v[0], v[1], v[2], v[3], v[4], v[5]); } x.stroke(); });
       return c;
     }
+    /* (25 Dec 2026) THE KEY CABINET'S PICTURES. The back of a pigeonhole, 185 by 153 mm: old veneer in the shade of its own four boards, darkest under the shelf above. And one sheet of what hangs and lies in it: thirty brass number plates (901 to 930, a stencil's strokes, no phone's font), three envelopes, a key on its fob */
+    function wKeyHole() {
+      const [c, x] = wCanvas(128, 106), r = rng(55641); x.fillStyle = '#4a2f1d'; x.fillRect(0, 0, 128, 106);
+      for (let i = 0; i < 90; i++) { x.fillStyle = `rgba(${r() < 0.4 ? '120,80,48' : '20,10,5'},${0.05 + r() * 0.08})`; x.fillRect(0, r() * 106, 128, 0.6 + r() * 1.6); }
+      let g = x.createLinearGradient(0, 0, 0, 106); g.addColorStop(0, 'rgba(0,0,0,0.90)'); g.addColorStop(0.45, 'rgba(0,0,0,0.58)'); g.addColorStop(1, 'rgba(0,0,0,0.42)'); x.fillStyle = g; x.fillRect(0, 0, 128, 106);
+      g = x.createLinearGradient(0, 0, 128, 0); g.addColorStop(0, 'rgba(0,0,0,0.6)'); g.addColorStop(0.2, 'rgba(0,0,0,0)'); g.addColorStop(0.8, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.6)'); x.fillStyle = g; x.fillRect(0, 0, 128, 106); return c; }
+    function wKeyPost(seed) {
+      const W = 768, H = 1024, [c, x] = wCanvas(W, H), r = rng(seed), SEG = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg' };
+      const digit = (d, ox, oy, w, h) => { const P = { a: [0, 0, 1, 0], b: [1, 0, 1, 0.5], c: [1, 0.5, 1, 1], d: [0, 1, 1, 1], e: [0, 0.5, 0, 1], f: [0, 0, 0, 0.5], g: [0, 0.5, 1, 0.5] }; x.beginPath(); for (const s of SEG[d]) { const q = P[s]; x.moveTo(ox + q[0] * w, oy + q[1] * h); x.lineTo(ox + q[2] * w, oy + q[3] * h); } x.stroke(); };
+      for (let n = 0; n < 30; n++) { const X = (n % 6) * 128, Y = Math.floor(n / 6) * 51.2, g = x.createLinearGradient(0, Y, 0, Y + 51); g.addColorStop(0, '#d9b566'); g.addColorStop(0.5, '#a9843c'); g.addColorStop(1, '#7c5c26'); x.fillStyle = '#3a2412'; x.fillRect(X, Y, 128, 52); x.fillStyle = g; x.fillRect(X + 4, Y + 4, 120, 43);
+        x.strokeStyle = 'rgba(48,30,10,0.92)'; x.lineWidth = 5; x.lineCap = 'round'; const s = String(901 + n); for (let i = 0; i < 3; i++) digit(s[i], X + 32 + i * 24, Y + 14, 13, 22); x.fillStyle = '#4a3212'; for (const q of [13, 115]) { x.beginPath(); x.arc(X + q, Y + 25.5, 3.4, 0, 7); x.fill(); } }
+      const env = (X, Y, w, h, base, kind) => { x.fillStyle = base; x.fillRect(X, Y, w, h); for (let i = 0; i < 900; i++) { x.fillStyle = `rgba(${r() < 0.5 ? '255,250,238' : '70,52,30'},${0.02 + r() * 0.04})`; x.fillRect(X + r() * w, Y + r() * h, 1 + r() * 5, 1); }
+        const g = x.createLinearGradient(X, Y, X, Y + h); g.addColorStop(0, 'rgba(0,0,0,0.34)'); g.addColorStop(0.3, 'rgba(0,0,0,0.10)'); g.addColorStop(1, 'rgba(0,0,0,0.05)'); x.fillStyle = g; x.fillRect(X, Y, w, h); x.strokeStyle = 'rgba(60,44,26,0.55)'; x.lineWidth = 3; x.strokeRect(X + 1.5, Y + 1.5, w - 3, h - 3);
+        if (kind === 1) { x.strokeStyle = 'rgba(70,52,30,0.55)'; x.lineWidth = 3.5; x.beginPath(); x.moveTo(X + 3, Y + 4); x.lineTo(X + w * 0.5, Y + h * 0.52); x.lineTo(X + w - 3, Y + 4); x.stroke(); x.strokeStyle = 'rgba(70,52,30,0.28)'; x.beginPath(); x.moveTo(X + 3, Y + h - 4); x.lineTo(X + w * 0.40, Y + h * 0.46); x.moveTo(X + w - 3, Y + h - 4); x.lineTo(X + w * 0.60, Y + h * 0.46); x.stroke(); }
+        else { x.fillStyle = '#23483a'; x.beginPath(); for (let k = 0; k < 5; k++) { const a = (k - 2) * 0.42, bx = X + 52, by = Y + 66; x.moveTo(bx, by); x.quadraticCurveTo(bx + Math.sin(a - 0.24) * 24, by - Math.cos(a - 0.24) * 24, bx + Math.sin(a) * 38, by - Math.cos(a) * 38); x.quadraticCurveTo(bx + Math.sin(a + 0.24) * 24, by - Math.cos(a + 0.24) * 24, bx, by); } x.fill();
+          x.fillStyle = '#9c3a2c'; x.fillRect(X + w - 84, Y + 24, 54, 66); x.strokeStyle = 'rgba(245,238,220,0.85)'; x.lineWidth = 3; x.strokeRect(X + w - 79, Y + 29, 44, 56); x.strokeStyle = 'rgba(30,36,82,0.85)'; x.lineWidth = 4; x.lineCap = 'round';
+          for (let l = 0; l < 3; l++) { x.beginPath(); let px = X + w * 0.34, py = Y + h * (0.50 + l * 0.13); x.moveTo(px, py); const e = X + w * (0.84 - 0.12 * l); while (px < e) { px += 7 + r() * 9; x.lineTo(px, py + (r() - 0.5) * 13); if (r() < 0.16) { px += 15; x.moveTo(px, py); } } x.stroke(); } } };
+      env(0, 256, 384, 384, '#d8cdb4', 0); env(384, 256, 384, 384, '#c9b48e', 1); env(0, 640, 384, 384, '#dfd9ca', 2);
+      /* the key: a ring, a stem with two teeth, and its fob, a brass drop */
+      { const X = 384, w = 169, mx = X + w / 2; x.strokeStyle = '#8c6d33'; x.fillStyle = '#b08c43'; x.lineWidth = 9; x.lineCap = 'round'; x.beginPath(); x.arc(mx, 676, 20, 0, 7); x.stroke(); x.lineWidth = 13; x.beginPath(); x.moveTo(mx - 16, 700); x.lineTo(mx - 30, 826); x.stroke(); x.lineWidth = 9; x.beginPath(); x.moveTo(mx - 28, 812); x.lineTo(mx - 6, 815); x.moveTo(mx - 26, 788); x.lineTo(mx - 8, 790); x.stroke();
+        x.lineWidth = 5; x.beginPath(); x.moveTo(mx + 14, 696); x.lineTo(mx + 26, 760); x.stroke(); const g = x.createLinearGradient(mx, 0, mx + 58, 0); g.addColorStop(0, '#e2c27a'); g.addColorStop(0.5, '#b08c43'); g.addColorStop(1, '#6f5223'); x.fillStyle = g; x.beginPath(); x.moveTo(mx + 26, 752); x.bezierCurveTo(mx + 66, 830, mx + 66, 930, mx + 28, 948); x.bezierCurveTo(mx - 8, 930, mx - 4, 830, mx + 26, 752); x.fill(); }
+      return c; }
     function wSoftShade() { const [c, x] = wCanvas(128, 128); x.shadowColor = 'rgba(0,0,0,1)'; x.shadowBlur = 20; x.shadowOffsetX = 400; x.fillStyle = '#000'; x.fillRect(26 - 400, 26, 76, 76); return c; }
     /* the fire stairs' sign: a green panel, a white running figure and its door, the words generic */
     /* (build 17) THE HOTEL'S TOWER FACE at night: `floors` of `bays` over the porch, drawn here (simple enough: R13 of e5c1):
@@ -2316,10 +2338,25 @@
        desk's front in raised panels with a brass kick rail; a brochure stand and a pen cup on the top; the clerk's monitor
        and the key cards' encoder on his side; a picture light over the painting */
     { const wx = LB.x0 + 0.005, kz = LOB.z - 4.2;
-      rbox(mWood, LB.x0 + 0.09, 1.62, kz, 0.18, 0.92, 1.18, 0.012);
-      for (let r = 0; r < 5; r++) for (let c = 0; c < 6; c++) { const cy = 1.25 + r * 0.17 + 0.075, cz = kz - 0.5 + c * 0.2;
-        boxW(mDeskTop, LB.x0 + 0.181, cy, cz, 0.002, 0.14, 0.17, 4);
-        if ((r * 7 + c * 3) % 5 === 1) rbox(mWhite, LB.x0 + 0.17, cy - 0.02, cz, 0.03, 0.07, 0.11, 0.004); }
+      /* (25 Dec 2026: the desk's near pictures, ten seconds of them: the cabinet was one block with thirty black squares painted on it and six blank white boxes stuck to them, the palest things beside the man's face) THE KEY CABINET IS A CABINET: a back, boards and
+         shelves, so each pigeonhole is as deep as it is; its back in the shade a hole has (darkest under the shelf above it), a brass plate with the room's number on every shelf's edge, an old brass key on its fob in some, and in the same six the letters: envelopes leaning against the back, a flap, a
+         stamp, somebody's hand on them. Nothing is lit that was not: the same paints, the room's own light */
+      { const X0 = LB.x0 + 0.004, D = 0.176, FX = LB.x0 + 0.18, zc = kz, yT = 2.08, yB = 1.16, mHole = M({ map: tex(done(THREE, wKeyHole(), false)), roughness: 0.8, emissive: 0x040201 }), mPost = M({ map: tex(done(THREE, wKeyPost(55640), false)), roughness: 0.72, alphaTest: 0.5, emissive: 0x0a0907 });
+        const cx = X0 + D / 2, inY = 1.25, S = 0.17, T = 0.2;
+        boxW(mWood, X0 + 0.004, (yT + yB) / 2, zc, 0.008, yT - yB, 1.18, 4);
+        rbox(mWood, cx, yT - 0.0125, zc, D, 0.025, 1.18, 0.006); rbox(mWood, cx, (yB + inY - 0.01) / 2, zc, D, inY - 0.01 - yB, 1.18, 0.006);
+        for (const e of [-1, 1]) rbox(mWood, cx, (yT + yB) / 2, zc + e * 0.5805, D, yT - yB, 0.019, 0.005);
+        for (let r = 1; r < 5; r++) boxW(mWood, cx, inY + r * S - 0.01, zc, D, 0.014, 1.144, 4 | 16 | 32);
+        for (let c = 1; c < 6; c++) boxW(mWood, cx, 1.655, zc - 0.6 + c * T, D, 0.83, 0.014, 1 | 2 | 4);
+        const w2 = 0.0925;
+        for (let r = 0; r < 5; r++) for (let c = 0; c < 6; c++) { const y0 = inY + r * S - 0.003, y1 = inY + (r + 1) * S - 0.017, cz = kz - 0.5 + c * 0.2, no = r * 6 + c;
+          vquadX(mHole, X0 + 0.0085, cz - w2, cz + w2, y0, y1, 1, true);
+          const [pu, pv] = [(no % 6) / 6, Math.floor(no / 6) * 0.05]; quadPart(mPost, [FX + 0.0012, y0 - 0.0145, cz + 0.018], [FX + 0.0012, y0 - 0.0145, cz - 0.018], [FX + 0.0012, y0 - 0.0015, cz - 0.018], [FX + 0.0012, y0 - 0.0015, cz + 0.018], [pu, pv, pu + 1 / 6, pv + 0.05]);
+          if ((r * 7 + c * 3) % 5 === 1) { const k = (r + c) % 3, l = [0.012, -0.016, 0.006][k], u = (k % 2) * 0.5, v = 0.25 + (k > 1 ? 0.375 : 0), x1 = X0 + 0.075 + 0.016 * k, x2 = X0 + 0.02;      // (an envelope: its foot out on the shelf, its head against the back, a little aslant)
+            quadPart(mPost, [x1, y0 + 0.001, cz + 0.062 + l], [x1 - 0.006, y0 + 0.001, cz - 0.062 + l], [x2, y0 + 0.094, cz - 0.062 - l], [x2 + 0.004, y0 + 0.094, cz + 0.062 - l], [u, v, u + 0.5, v + 0.375]); }
+          else if ((r * 5 + c * 2) % 4 === 1) { const kx = X0 + 0.05, ky = y1 - 0.022;                    // (a key on its hook under the shelf, a brass fob below it)
+            bar(mBrass, [X0 + 0.01, ky + 0.012, cz], [kx + 0.006, ky + 0.012, cz], 0.0016, 5); quadPart(mPost, [kx, ky - 0.078, cz + 0.02], [kx, ky - 0.078, cz - 0.02], [kx, ky + 0.012, cz - 0.02], [kx, ky + 0.012, cz + 0.02], [0.5, 0.625, 0.72, 1.0]); }
+        } }
       for (let i = 0; i < 4; i++) { const cz = LOB.z - 6.0 + i * 1.2, fx = wx + 0.012;
         quadPart(mSigns, [fx, 2.33, cz + 0.155], [fx, 2.33, cz - 0.155], [fx, 2.64, cz - 0.155], [fx, 2.64, cz + 0.155], SIGN55.faces[i]);
         quadPart(mSigns, [fx, 2.24, cz + 0.17], [fx, 2.24, cz - 0.17], [fx, 2.28, cz - 0.17], [fx, 2.28, cz + 0.17], SIGN55.plaques[i]); }
