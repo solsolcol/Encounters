@@ -1,0 +1,51 @@
+{
+ "id": "25035754-LIFT",
+ "by": "LIFT",
+ "commit": "3894d79be991dbf70956325795b0f3567eba203c",
+ "rank": 0.5,
+ "jobs": [
+  {
+   "name": "lift e5c4 motion, desktop",
+   "run": "bash farm-with/lift-recipe.sh && echo \"THE CHAPTER THERE: $(sha1sum src/chapters/e5/e5c4.js | cut -c1-12)\" && PLAIN=1 CH=e5c4 PAGES=3 node tools/filmcheck/filmcheck.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "lift e5c4 motion, phone",
+   "run": "bash farm-with/lift-recipe.sh && echo \"THE CHAPTER THERE: $(sha1sum src/chapters/e5/e5c4.js | cut -c1-12)\" && PLAIN=1 FRAME=phone CH=e5c4 PAGES=3 node tools/filmcheck/filmcheck.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "lift e5c4 net",
+   "run": "bash farm-with/lift-recipe.sh && echo \"THE CHAPTER THERE: $(sha1sum src/chapters/e5/e5c4.js | cut -c1-12)\" && node tools/net/net.mjs check e5c4 --moments --all --words 400",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "lift e5c4 inventory",
+   "run": "bash farm-with/lift-recipe.sh && echo \"THE CHAPTER THERE: $(sha1sum src/chapters/e5/e5c4.js | cut -c1-12)\" && node tools/inventory.mjs e5c4 --run --brief",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "lift e5c4 faces on their lines",
+   "run": "bash farm-with/lift-recipe.sh && echo \"THE CHAPTER THERE: $(sha1sum src/chapters/e5/e5c4.js | cut -c1-12)\" && node tools/face/lates.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "lift e5c4 words on the page",
+   "run": "bash farm-with/lift-recipe.sh && echo \"THE CHAPTER THERE: $(sha1sum src/chapters/e5/e5c4.js | cut -c1-12)\" && node runtests.mjs text",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "lift e5c4 ways in",
+   "run": "bash farm-with/lift-recipe.sh && echo \"THE CHAPTER THERE: $(sha1sum src/chapters/e5/e5c4.js | cut -c1-12)\" && NODE_OPTIONS=$NODRAW node waystest.mjs e5c4 --nopic",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25035754-LIFT.patch"
+}
