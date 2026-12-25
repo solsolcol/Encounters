@@ -53,7 +53,7 @@ assets/ch3.412068851f.js
 assets/ch4.c1a56ce1f7.js
 assets/ch5.57cc3f80b5.js
 assets/chair.b30e0438ae.glb
-assets/chtest.642fc9d845.js
+assets/chtest.cc12be2b57.js
 assets/curtain.f5170b60ce.glb
 assets/customer.bb5a200e18.glb
 assets/e2c1.c4b74ef073.js
@@ -306,7 +306,7 @@ assets/forest.64e5f367ef.glb
 assets/fx5burst.547bb4a045.png
 assets/fx5fire.f955ff0894.png
 assets/fx5smoke.4cd56c59cc.png
-assets/game.4486590914.js
+assets/game.e3fb06cd3e.js
 assets/ghost.5620ed600d.glb
 assets/ghostcyclist.e22d0b0e7a.glb
 assets/ghostsoldier.cc992629a0.glb
@@ -835,7 +835,7 @@ assets/w55trash.5b79c31238.glb
 assets/w55trolley.206cd6e65a.glb
 assets/w55tuk.67b7ea2997.glb
 assets/w55wires.0cc58b8dbe.glb
-assets/w55worn.99667eb8de.glb
+assets/w55worn.50bfc9a853.glb
 assets/w5altarshelf.72d3fdc0f4.glb
 assets/w5bagopen.cf6363cc66.glb
 assets/w5bagtied.ccab41449a.glb

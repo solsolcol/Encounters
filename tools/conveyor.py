@@ -30,6 +30,9 @@ def farm():      # (GitHub's own copy of the build)
                 open(f, 'wb').write(z.read('res.tar')); w = threading.Thread(target=take, args=(None, f)); w.start(); W.append(w)
             except Exception as e: tell('GITHUB: build', m[1], 'could not be fetched:', str(e)[:120])
         time.sleep(6)
+def only_lists(l, c):      # (the farm writes its lists of asks into the branch at any moment: a build made from such a commit straight after the one that was read is that one, if not one other file differs)
+    g = lambda *a: subprocess.run(['git', '-C', R, *a], capture_output=True, text=True); subprocess.run(['git', '-C', R, 'cat-file', '-e', c], capture_output=True).returncode and g('fetch', '-q', 'origin', 'claude/vigilant-maxwell-frsy11'); a = g('merge-base', '--is-ancestor', l[:8], c); d = g('diff', '--name-only', l[:8], c)
+    return a.returncode == 0 and d.returncode == 0 and all(re.match(r'tools/farm/(ask/|card/|dropped\.txt$|status)', f) for f in d.stdout.split())
 def take(u, f=None):
     whose = 'GitHub' if f else 'the card'
     if not f: f = os.path.join(D, 'conv-' + re.search(r'([0-9a-f-]{36})', u)[1] + '.tar'); urllib.request.urlretrieve(u, f)
@@ -37,7 +40,7 @@ def take(u, f=None):
     except tarfile.ReadError: os.remove(f); return      # (a picture somebody sent home by one of these addresses)
     if any(n.endswith('over.tgz') for n in names) or any(n.endswith('build.txt') for n in names):
         c = commit(f); said = False      # (R160, "Dont u need to review each agent's code and work too": a build waits here until the one who answers for it has read all of it and written its commit into SHIPDIR/read.txt. An agent's push with a new number goes nowhere by itself)
-        while not any(c[:8] == l[:8] for l in rd(os.path.join(D, 'read.txt')) if len(l) >= 8):      # (a parcel may carry the commit's short name)
+        while not any(c[:8] == l[:8] or only_lists(l, c) for l in rd(os.path.join(D, 'read.txt')) if len(l) >= 8):      # (a parcel may carry the commit's short name)
             if not said: said = True; tell('HELD: a build of', c[:8], 'by', whose, 'is ready and nobody has marked it as read (its commit into', os.path.join(D, 'read.txt') + ')')
             if time.time() - T0 > 26 * 60: return
             time.sleep(1)
