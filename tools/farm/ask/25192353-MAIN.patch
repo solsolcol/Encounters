@@ -1,0 +1,217 @@
+diff --git a/csptest.mjs b/csptest.mjs
+index 3bc43776..8b692c25 100644
+--- a/csptest.mjs
++++ b/csptest.mjs
+@@ -67,4 +67,11 @@ for (const [label, url] of [['no CSP (wrapped)','http://localhost:8099/nocsp'],
+   if (blocked.length) console.log('   CSP violations:', blocked.slice(0,3));
+   await p.close();
+ }
++/* v35.0 (25 Dec 2026) · THE SITE'S OWN FILES UNDER THE SAME POLICY. The reader beside the page (main.js, readAside) is a worker made from a blob, and this policy refuses it: the page must find that out by itself, ask for every file as it always did, and play must come. The same page without the policy beside it, where the reader reads */
++{ const { PAGE } = await import('./testlib.mjs'), seen = {};
++  for (const strict of [false, true]) { const c = await b.newContext({ viewport: { width: 600, height: 400 } }), p = await c.newPage(); let refused = 0, errs = []; p.on('console', m => { if (/worker/i.test(m.text()) && /Content Security|Refused/i.test(m.text())) refused++; }); p.on('pageerror', e => errs.push(e.message.slice(0, 160)));
++    if (strict) await p.route(u => u.href.split('?')[0] === PAGE, async r => { const a = await r.fetch(); await r.fulfill({ response: a, headers: { ...a.headers(), 'content-security-policy': CSP } }); });
++    await p.goto(PAGE + '?ch=chtest', { waitUntil: 'load', timeout: 180000 }); await p.waitForFunction(() => window.__enc && !window.__enc.readAside().waits && (window.__enc.readAside().read || window.__enc.readAside().off), null, { timeout: 180000, polling: 200 });
++    await p.evaluate(() => document.getElementById('startBtn').click()); await p.waitForFunction(() => window.__enc.getState() === 'play' && !window.__enc.loads().pending, null, { timeout: 180000, polling: 200 }); seen[strict ? 'strict' : 'open'] = { ...await p.evaluate(() => { const E = window.__enc, L = E.loads(); return { ...E.readAside(), failed: L.failed ? (L.failed.length ?? L.failed) : 0 }; }), refused, errs }; await c.close(); }
++  const O = seen.open, S = seen.strict, ok = O.at && !O.off && O.read > 0 && !O.back && !O.refused && S.refused > 0 && S.off && !S.at && !S.read && S.back > 0 && !O.errs.length && !S.errs.length; console.log('the site, a worker allowed and refused:', ok ? 'both play' : 'WRONG', JSON.stringify(seen)); if (!ok) process.exitCode = 1; }
+ await b.close(); srv.close();
+diff --git a/fixturetest.mjs b/fixturetest.mjs
+index 5617c9be..74683932 100644
+--- a/fixturetest.mjs
++++ b/fixturetest.mjs
+@@ -816,6 +816,27 @@ K.copyTwice = await p.evaluate(() => { const E = window.__enc, T = E.stage.three
+     inC.encPart = [cone, E.seeThrough(C, door(2).map(v => (v.x += 1.2, v)))]; in0.encPart = null; h = look(true); o.two = h.has(cA) && h.has(cB) && h.has(a0); return Object.values(o).every(v => v === true) ? true : o; }
+   finally { body.skeleton.dispose(); for (const d of own) d.dispose(); }
+ }).catch(e => String(e && e.message || e)); K.seenSeam = seen === true; if (!K.seenSeam) console.log('only what is seen:', JSON.stringify(seen)); }
++/* v35.0 (25 Dec 2026, DESK B; R238) · A POINT OF A POSED BODY READ WHERE ITS NUMBERS LIE (applyBoneTransform and normalizeSkinWeights, main.js) IS THREE'S OWN, TO THE LAST BIT: a body of 4,000 points on nine bones, its lists of every kind a file may carry (bytes, shorts and whole numbers for the weights, lists apart and laced
++   into one), each point asked of both; a point of no weight at all; a point asked for in four numbers. And the check itself: one weight moved by a thousandth is found */
++{ const skin = await p.evaluate(() => { const E = window.__enc, T = E.stage.three, three = E.skin3, SM = T.SkinnedMesh.prototype; if (!three || SM.applyBoneTransform === three.applyBoneTransform) return 'not laid'; let seed = 11; const R = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }, N = 4000, NB = 9, out = [], turn = () => new T.Quaternion(R() - 0.5, R() - 0.5, R() - 0.5, R() - 0.5).normalize();
++    const bones = [], inv = []; for (let i = 0; i < NB; i++) { const q = new T.Bone(); q.matrixWorld.compose(new T.Vector3(R() * 4, R() * 2, R() * 4), turn(), new T.Vector3(1.2, 1.2, 1.2)); bones.push(q); inv.push(new T.Matrix4().compose(new T.Vector3(R(), R(), R()), turn(), new T.Vector3(1, 1, 1)).invert()); }
++    for (const [W0, m] of [[Uint8Array, 255], [Uint16Array, 65535], [Float32Array, 0]]) for (const laced of [false, true]) { const P = new Int16Array(N * 3), I = new Uint8Array(N * 4), W = new W0(N * 4), g = new T.BufferGeometry(); for (let i = 0; i < P.length; i++) P[i] = Math.round((R() * 2 - 1) * 32767);
++      for (let i = 0; i < N; i++) for (let j = 0; j < 4; j++) { I[i * 4 + j] = Math.floor(R() * NB); const w = i === 7 || R() < 0.3 ? 0 : R(); W[i * 4 + j] = m ? Math.round(w * m) : w; }
++      const put = (n, A, w, nrm, st, at) => { if (!laced) return g.setAttribute(n, new T.BufferAttribute(A, w, nrm)); const L = new A.constructor(N * st); for (let i = 0; i < N; i++) for (let j = 0; j < w; j++) L[i * st + at + j] = A[i * w + j]; g.setAttribute(n, new T.InterleavedBufferAttribute(new T.InterleavedBuffer(L, st), w, at, nrm)); }; put('position', P, 3, true, 4, 0); put('skinIndex', I, 4, false, 5, 1); put('skinWeight', W, 4, !!m, 6, 2);
++      const b = new T.SkinnedMesh(g, new T.MeshBasicMaterial()); b.skeleton = new T.Skeleton(bones, inv); b.bindMatrix.compose(new T.Vector3(0.1, 0.2, 0.3), turn(), new T.Vector3(1.1, 1.1, 1.1)); b.bindMatrixInverse.copy(b.bindMatrix).invert();
++      const a = g.attributes.skinWeight, A = a.array, first = A.slice(); SM.normalizeSkinWeights.call(b); const mine = A.slice(); A.set(first); three.normalizeSkinWeights.call(b); let bad = 0; for (let i = 0; i < A.length; i++) if (!Object.is(A[i], mine[i])) bad++;
++      const u = new T.Vector3(), v = new T.Vector3(), ask = () => { let q = 0; for (let i = 0; i < N; i++) { u.fromBufferAttribute(g.attributes.position, i); v.copy(u); three.applyBoneTransform.call(b, i, u); SM.applyBoneTransform.call(b, i, v); if (!Object.is(u.x, v.x) || !Object.is(u.y, v.y) || !Object.is(u.z, v.z)) q++; } return q; }; bad += ask(); const x = new T.Vector4(1, 2, 3, 1), y = x.clone(); three.applyBoneTransform.call(b, 5, x); SM.applyBoneTransform.call(b, 5, y); if (!x.equals(y)) bad++;
++      out.push(bad); if (laced && !m) { const go = SM.applyBoneTransform; SM.applyBoneTransform = function (i, t) { go.call(this, i, t); if (i === 9) t.x += 1e-3; return t; }; out.push(ask() === 1 ? 0 : 'the check is blind'); SM.applyBoneTransform = go; } g.dispose(); }
++    return out.every(v => v === 0) ? true : out; }).catch(e => String(e && e.message || e)); K.skinSame = skin === true; if (!K.skinSame) console.log('a posed point, the quick way against three:', JSON.stringify(skin)); }
++/* v35.0 (25 Dec 2026, DESK B; R238, R239) · THE FILES READ BESIDE THE PAGE (readAside, main.js). On this page, long in play: some came by the reader, none had to be asked for again. Then the reader planted DEAF (made, and never a word from it): the page finds it out, asks for every file itself, and play comes all the same;
++   and planted as a browser that will not have it (its making throws): the page asks for itself from the first */
++{ const now = await p.evaluate(() => window.__enc.readAside()); K.asideReads = now.at === true && now.off === false && now.read > 0 && now.back === 0; if (!K.asideReads) console.log('the reader:', JSON.stringify(now));
++  const plant = (deaf) => { const B = window.Blob, U = URL.createObjectURL.bind(URL), W = window.Worker, mine = new Set(); window.Blob = class extends B { constructor(q, o) { super(q, o); this.mine = Array.isArray(q) && typeof q[0] === 'string' && q[0].includes('fetch(d.u'); } };
++    URL.createObjectURL = (x) => { const u = U(x); if (x && x.mine) mine.add(u); return u; }; window.Worker = function (u, o) { if (!mine.has(u)) return new W(u, o); window.__planted = (window.__planted || 0) + 1; if (!deaf) throw new Error('planted: no reader'); return { postMessage() {}, terminate() {} }; }; };
++  const open = async (deaf) => { const c = await b.newContext({ viewport: { width: 900, height: 600 } }), q = await c.newPage(); q.on('pageerror', e => errs.push('pageerror (the reader): ' + e.message)); try { await q.addInitScript(plant, deaf); await q.goto(PAGE + (PAGE.includes('?') ? '&' : '?') + 'ch=chtest', { waitUntil: 'load', timeout: 180000 });
++    await q.waitForFunction(() => { const E = window.__enc, r = E && E.readAside(); return r && r.off && !r.waits; }, null, { timeout: 180000, polling: 200 }); if (deaf) { await q.evaluate(() => document.getElementById('startBtn').click()); await q.waitForFunction(() => window.__enc.getState() === 'play', null, { timeout: 180000 }); }
++    return await q.evaluate(() => ({ ...window.__enc.readAside(), planted: window.__planted || 0, ready: window.__enc.getState() })); } finally { await c.close(); } };
++  const deaf = await open(true), none = await open(false); K.asideDeaf = deaf.planted === 1 && deaf.off && !deaf.at && deaf.read === 0 && deaf.back > 0 && deaf.ready === 'play'; K.asideNone = none.planted === 1 && none.off && !none.at && none.read === 0; if (!K.asideDeaf || !K.asideNone) console.log('the reader planted deaf, and refused:', JSON.stringify([deaf, none])); }
+ /* v35.0 (25 Dec 2026, H-SPEED; R157) · WHO IS NOT IN THE PICTURE NEED NOT BE POSED (the hundred-and-fifteenth seam, `ctx.cullBySphere(..., seen)`): two small things side by side, one whose sphere carries a word and one whose sphere carries none, before the lens, behind it, behind it
+    with ?opt=poseSeen:0, and before it again: the word is called once at each drawing the thing stands in the picture of, never behind the lens unless the switch asks for everybody; both are hidden and shown exactly alike; and the drawings are counted, but while the switch asks for everybody */
+ { const seen = await p.evaluate(() => {
+diff --git a/src/main.js b/src/main.js
+index fc118339..dbfb8220 100644
+--- a/src/main.js
++++ b/src/main.js
+@@ -350,6 +350,27 @@ function assetUrl(name) {
+   return HOSTED ? (ASSET_MAP[name] || null) : null;
+ }
+ 
++/* v35.0 · THE FILES READ BESIDE THE PAGE (25 Dec 2026; the wait before a chapter, by the browser's own record: tools/probes/loadtrace.mjs). A file asked for by the page is handed to it by the browser in pieces and joined there, on the one thread that also builds and draws the world: a chapter's two hundred files
++   were a quarter of its whole wait (episode 4 chapter 3: 7 s of 27), and the next chapter's, fetched ahead while one plays, small stops in play. A worker asks instead: the same address, the same store, the pieces joined on its own thread, and the whole handed over without a copy. What the page itself asked for as
++   it opened (its preloads) is still taken by the page, or it would be fetched twice. A worker that cannot be made, a file it cannot bring and a worker that has stopped answering all come to the same: the page asks for itself, as it always did. Only where the files are files (the site); `?opt=readAside:0` never uses it */
++const RDR = { w: null, off: false, seq: 0, wait: new Map(), pre: null, beat: 0, miss: 0, read: 0, back: 0 };
++const RDR_SRC = 'self.onmessage=function(e){var d=e.data;if(d.p){self.postMessage({p:1});return;}fetch(d.u,d.o).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);' +
++  'if(!d.d||!r.body)return r.arrayBuffer();var q=r.body.getReader(),f=function(c){return c.done?null:q.read().then(f);};return q.read().then(f);})' +      // (d: only so that the browser's store has it; read to its end and let go)
++  '.then(function(b){if(d.d||!b)self.postMessage({i:d.i});else self.postMessage({i:d.i,b:b},[b]);}).catch(function(x){self.postMessage({i:d.i,e:String(x&&x.message||x)});});};';
++function rdrStop() { RDR.off = true; clearInterval(RDR.beat); RDR.beat = 0; try { RDR.w && RDR.w.terminate(); } catch {} RDR.w = null; for (const p of [...RDR.wait.values()]) p.rej(new Error('the reader stopped')); RDR.wait.clear(); }
++const rdrBeat = () => { if (!RDR.wait.size) { clearInterval(RDR.beat); RDR.beat = 0; } else if (++RDR.miss > 2) rdrStop(); else RDR.w.postMessage({ p: 1 }); };      // (asked every four seconds while a file is awaited whether it still hears; three times unanswered, it has stopped)
++function readAside(url, opts, drain) {      // -> a file's bytes, read beside the page; null where the page must ask for itself
++  if (RDR.off || !HOSTED || !OPT.readAside || typeof Worker !== 'function') return null;
++  if (!RDR.pre) RDR.pre = new Set([...document.querySelectorAll('link[rel="preload"]')].map(l => l.href));
++  const u = new URL(url, location.href).href; if (RDR.pre.has(u)) return null;
++  if (!RDR.w) try {
++    const at = URL.createObjectURL(new Blob([RDR_SRC], { type: 'text/javascript' })), w = RDR.w = new Worker(at);
++    w.onmessage = (e) => { if (e.data.p) { URL.revokeObjectURL(at); RDR.miss = 0; return; } const p = RDR.wait.get(e.data.i); if (!p) return; RDR.wait.delete(e.data.i); if (e.data.e) p.rej(new Error(e.data.e)); else { RDR.read++; p.res(e.data.b); } };
++    w.onerror = (e) => { if (e && e.preventDefault) e.preventDefault(); rdrStop(); };
++  } catch { RDR.off = true; return null; }
++  return new Promise((res, rej) => { const i = ++RDR.seq; RDR.wait.set(i, { res, rej }); if (!RDR.beat) { RDR.miss = 0; RDR.w.postMessage({ p: 1 }); RDR.beat = setInterval(rdrBeat, 4000); } RDR.w.postMessage({ i, u, o: opts, d: drain ? 1 : 0 }); });
++}
++
+ function assetBytes(name, lowPriority) {       // -> Promise<ArrayBuffer>
+   if (_assetCache[name]) return _assetCache[name];
+   let p;
+@@ -357,11 +378,12 @@ function assetBytes(name, lowPriority) {       // -> Promise<ArrayBuffer>
+     const url = ASSET_MAP[name];
+     // `priority` keeps sound files from elbowing the world models on a slow
+     // connection; browsers that don't know the option simply ignore it
++    const own = () => fetch(url, lowPriority ? { priority: 'low' } : {}).then(r => {
++      if (!r.ok) throw new Error(`${name}: HTTP ${r.status}`);
++      return r.arrayBuffer();
++    }), beside = url && readAside(url, lowPriority ? { priority: 'low' } : {});
+     p = url
+-      ? fetch(url, lowPriority ? { priority: 'low' } : {}).then(r => {
+-          if (!r.ok) throw new Error(`${name}: HTTP ${r.status}`);
+-          return r.arrayBuffer();
+-        })
++      ? beside ? beside.catch(() => { RDR.back++; return own(); }) : own()
+       : Promise.reject(new Error(`${name}: not in the asset map`));
+   } else {
+     p = EMBED[name]
+@@ -1398,7 +1420,7 @@ function treeKit() {
+ /* v15: every engine optimization has a switch, ON by default, so a probe can
+    draw the SAME frozen frame with it off and on and compare every pixel —
+    the proof that an optimization changed nothing on screen. */
+-const OPT = { poseSeen: true, onlySeen: true, restHidden: true, restAll: false, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true, askAhead: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true };
++const OPT = { readAside: true, poseSeen: true, onlySeen: true, restHidden: true, restAll: false, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true, askAhead: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true };
+ /* a probe may switch any of them off from the address (`?opt=boneSkip:0,warmTiny:0`),
+    so a switch that acts at LOAD time can be compared build against itself */
+ { const m = /[?&]opt=([^&]*)/.exec(location.search);
+@@ -1705,6 +1727,32 @@ THREE.SkinnedMesh.prototype.computeBoundingSphere = function () {
+   }
+   if (this.boundingSphere === null) this.boundingSphere = new THREE.Sphere(); this.boundingSphere.center.set(cx, cy, cz); this.boundingSphere.radius = R;
+ };
++/* v35.0 · A POINT OF A POSED BODY, READ WHERE ITS NUMBERS LIE (25 Dec 2026; the wait before an older chapter). A chapter seats a person, lays a hand on him and finds the ground under him by asking three for the points of his skin as he is posed, one after another, a hundred thousand of them; a ray cast at a
++   body asks for three a triangle. For each three fetched twelve numbers through four calls apiece and wrote them into vectors to read them out again, and made each of its bones' products whole where three of their four rows are used. Here the same numbers are read from the file's own lists by three's own rule for each kind of
++   number, and every sum is three's own, in its own order: the point is the same to the last bit (the engine's own test holds the two against each other over every kind of list; tools/probes/posesame.mjs over every body of a chapter). A list of another kind, and a point asked for in four numbers, go three's own way */
++const skinBone3 = THREE.SkinnedMesh.prototype.applyBoneTransform, skinWeigh3 = THREE.SkinnedMesh.prototype.normalizeSkinWeights;
++let sbI = null, sbW = null, sbA = null, sbB = null;      // (the last lists read, and where their numbers lie: a body is read point after point)
++THREE.SkinnedMesh.prototype.applyBoneTransform = function (i, target) {
++  const t = this.geometry.attributes, ai = t.skinIndex, aw = t.skinWeight;
++  if (sbI !== ai || !sbA || sbA.A !== ai.array) { sbI = ai; sbA = skinRow(ai, 4); } if (sbW !== aw || !sbB || sbB.A !== aw.array) { sbW = aw; sbB = skinRow(aw, 4); }
++  const I = sbA, W = sbB; if (!I || !W || I.m || W.m === 32767 || W.m === 127 || target.isVector4) return skinBone3.call(this, i, target);
++  const S = this.skeleton, B = this.bindMatrix.elements, V = this.bindMatrixInverse.elements, x = target.x, y = target.y, z = target.z, q = W.at + i * W.st, p = I.at + i * I.st, WA = W.A, IA = I.A;
++  const bx = B[0] * x + B[4] * y + B[8] * z + B[12], by = B[1] * x + B[5] * y + B[9] * z + B[13], bz = B[2] * x + B[6] * y + B[10] * z + B[14], bw = B[3] * x + B[7] * y + B[11] * z + B[15]; let tx = 0, ty = 0, tz = 0;
++  for (let j = 0; j < 4; j++) { let k = WA[q + j]; if (k === 0) continue; if (W.m) k /= W.m; const b = IA[p + j], a = S.bones[b].matrixWorld.elements, c = S.boneInverses[b].elements;
++    const c0 = c[0], c1 = c[1], c2 = c[2], c3 = c[3], c4 = c[4], c5 = c[5], c6 = c[6], c7 = c[7], c8 = c[8], c9 = c[9], c10 = c[10], c11 = c[11], c12 = c[12], c13 = c[13], c14 = c[14], c15 = c[15];
++    let u = a[0], v = a[4], w = a[8], o = a[12];
++    tx += ((u * c0 + v * c1 + w * c2 + o * c3) * bx + (u * c4 + v * c5 + w * c6 + o * c7) * by + (u * c8 + v * c9 + w * c10 + o * c11) * bz + (u * c12 + v * c13 + w * c14 + o * c15) * bw) * k; u = a[1]; v = a[5]; w = a[9]; o = a[13];
++    ty += ((u * c0 + v * c1 + w * c2 + o * c3) * bx + (u * c4 + v * c5 + w * c6 + o * c7) * by + (u * c8 + v * c9 + w * c10 + o * c11) * bz + (u * c12 + v * c13 + w * c14 + o * c15) * bw) * k; u = a[2]; v = a[6]; w = a[10]; o = a[14];
++    tz += ((u * c0 + v * c1 + w * c2 + o * c3) * bx + (u * c4 + v * c5 + w * c6 + o * c7) * by + (u * c8 + v * c9 + w * c10 + o * c11) * bz + (u * c12 + v * c13 + w * c14 + o * c15) * bw) * k; }
++  const d = 1 / (V[3] * tx + V[7] * ty + V[11] * tz + V[15]); target.x = (V[0] * tx + V[4] * ty + V[8] * tz + V[12]) * d; target.y = (V[1] * tx + V[5] * ty + V[9] * tz + V[13]) * d; target.z = (V[2] * tx + V[6] * ty + V[10] * tz + V[14]) * d;
++  return target;
++};
++/* (and each point's four weights made to add up to one as a body lands, by the same sums on the same lists) */
++THREE.SkinnedMesh.prototype.normalizeSkinWeights = function () {
++  const a = this.geometry.attributes.skinWeight, W = skinRow(a, 4); if (!W || a.itemSize !== 4 || W.m === 32767 || W.m === 127 || !W.m && !(W.A instanceof Float32Array)) return skinWeigh3.call(this);
++  const A = W.A, m = W.m; for (let i = 0, p = W.at, n = a.count; i < n; i++, p += W.st) { let x = A[p], y = A[p + 1], z = A[p + 2], w = A[p + 3]; if (m) { x /= m; y /= m; z /= m; w /= m; } const s = 1.0 / (Math.abs(x) + Math.abs(y) + Math.abs(z) + Math.abs(w));
++    if (s !== Infinity) { x *= s; y *= s; z *= s; w *= s; } else { x = 1; y = z = w = 0; } if (m) { A[p] = Math.round(x * m); A[p + 1] = Math.round(y * m); A[p + 2] = Math.round(z * m); A[p + 3] = Math.round(w * m); } else { A[p] = x; A[p + 1] = y; A[p + 2] = z; A[p + 3] = w; } }
++};
+ const picsCopyOf = THREE.Texture.prototype.copy;
+ THREE.Texture.prototype.copy = function (from) {
+   const r = picsCopyOf.call(this, from);
+@@ -24168,8 +24216,8 @@ function prefetchPump() {
+     if (!rd) { await r.arrayBuffer(); return; }
+     for (;;) { const c = await rd.read(); if (c.done) break; }
+   };
+-  const go = () => fetch(ASSET_MAP[k], { priority: 'low' })
+-    .then(drain).catch(() => null)
++  const own = () => fetch(ASSET_MAP[k], { priority: 'low' }).then(drain), go = () => (readAside(ASSET_MAP[k], { priority: 'low' }, true) || own())
++    .catch(() => null)
+     .then(() => { prefetchBusy = false; setTimeout(prefetchPump, 400); });
+   if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 4000 }); else setTimeout(go, 300);
+ }
+@@ -26853,7 +26901,7 @@ async function skelLab(key, o = {}) {
+   normalMat.dispose(); rt.dispose();
+   return out;
+ }
+-window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
++window.__enc = { skin3: { applyBoneTransform: skinBone3, normalizeSkinWeights: skinWeigh3 }, readAside: () => ({ off: RDR.off, at: !!RDR.w, waits: RDR.wait.size, read: RDR.read, back: RDR.back }), cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
+   people: () => PEOPLE.report(), peopleLay: (F) => { if (PEOPLE.any) PEOPLE.lay(F); }, peopleOff: () => PEOPLE.off(),   // v35.0 (seam 112): who is laid, their feet, their changes under way; and for a check that steps a film with nothing drawn (tools/filmcheck), the laying itself
+   life: () => LIFE.report(),       // v35.0 (seam 111): what is laid on the lens, its cuts, whom it looks at
+                  /* v33.0 (seam 103): the chapter card as an opening film hands it on, over the picture or not, for the fixture's
+diff --git a/tools/probes/loadprof.mjs b/tools/probes/loadprof.mjs
+index efe444c8..c4cf6cb6 100644
+--- a/tools/probes/loadprof.mjs
++++ b/tools/probes/loadprof.mjs
+@@ -11,35 +11,45 @@
+ 
+    `whole`: of the chapter's own functions (their names stand in the built file; the engine's do not), what each took with everything it called, of that what was the browser's own, and which of the engine's it asked for most (a build with names, not letters: esbuild without --minify in tools/build.mjs): 25 Dec 2026, for the older chapters' wait.
+ 
+-     CHROMIUM_PATH=... [CH=e4c3] [TOP=40] [QS='&opt=...'] [EVAL=<file>] OUT=<file.json> node tools/probes/loadprof.mjs
++   FROM=<the chapter before>: what a player really waits for (25 Dec 2026): that chapter opened and played first, and the profile taken from the press that goes on to the first picture of this one, not from the page's first byte to play. A page opened fresh at ?ch= tells a fifth of it.
++   RAW=<file.gz>: the browser's own record kept, for tools/probes/loadtree.mjs, which prints the same wait as a tree: what asked for what.
++
++     CHROMIUM_PATH=... [CH=e4c3] [FROM=e4c2] [TOP=40] [QS='&opt=...'] [EVAL=<file>] [RAW=<file.gz>] OUT=<file.json> node tools/probes/loadprof.mjs
+ */
+ import { chromium } from 'playwright';
+-import fs from 'node:fs';
++import fs from 'node:fs'; import zlib from 'node:zlib';
+ import { LAUNCH, PAGE, toPlay } from '../../testlib.mjs';
+ const CH = process.env.CH || 'e4c3', TOP = +(process.env.TOP || 40), OUT = process.env.OUT || '/tmp/loadprof.json';
+-const b = await chromium.launch(LAUNCH);
+-const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true });
++const FROM = process.env.FROM || '', b = await chromium.launch({ ...LAUNCH, timeout: 1700000 });
++const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: FROM ? 2 : 1, hasTouch: true, isMobile: true });
+ const p = await ctx.newPage();
+ const errs = [];
+ p.on('pageerror', e => errs.push('PAGEERROR ' + e.message));
+ p.on('console', m => { if (m.type() === 'error') errs.push('CONSOLE ' + m.text().slice(0, 200)); });
+ await p.addInitScript(() => {
+-  window.__long = [];
++  window.__long = []; try { localStorage.setItem('mz.encounters.progress', JSON.stringify({ reached: 'e5c5', t: 1 })); } catch { /* no store */ }
+   try { new PerformanceObserver(l => { for (const e of l.getEntries()) window.__long.push([Math.round(e.startTime), Math.round(e.duration)]); }).observe({ type: 'longtask', buffered: true }); } catch {}
+ });
+ const cdp = await ctx.newCDPSession(p);
+ await cdp.send('Profiler.enable');
+ await cdp.send('Profiler.setSamplingInterval', { interval: 500 });
+-await cdp.send('Profiler.start');
+-const T0 = Date.now();
+-await p.goto(PAGE + '?ch=' + CH + (process.env.QS || ''), { waitUntil: 'load', timeout: 600000 });
++if (!FROM) await cdp.send('Profiler.start');
++let T0 = Date.now();
++await p.goto(PAGE + '?ch=' + (FROM || CH) + (process.env.QS || ''), { waitUntil: 'load', timeout: 600000 });
+ await p.waitForFunction(() => !!window.__enc, null, { timeout: 600000 });
+ const tBoot = Date.now() - T0;
+ await p.evaluate(() => document.getElementById('startBtn').click());
+ await toPlay(p, 1800000);
+ await p.waitForFunction(() => { try { return window.__enc.getState() === 'play'; } catch { return false; } }, null, { timeout: 600000, polling: 200 });
++if (FROM) {
++  await p.waitForFunction((c) => { const X = window.__enc; return X.chapterKey() === c && (!X.stage.ready || X.stage.ready()); }, FROM, { timeout: 600000, polling: 200 });
++  await p.waitForTimeout(6000); await p.evaluate(() => { window.__long = []; }); await cdp.send('Profiler.start'); T0 = Date.now();
++  if (!await p.evaluate((c) => { window.__enc.setMuted(true); return window.__enc.startChapter(c); }, CH)) throw new Error('startChapter refused ' + CH);
++  await p.waitForFunction((c) => { const X = window.__enc, s = X.getState(); return X.chapterKey() === c && (s === 'cine' && X.cine && X.cine.t && X.cine.t() > 0.02 || s === 'play'); }, CH, { timeout: 600000, polling: 20 });
++}
+ const tPlay = Date.now() - T0;
+ const { profile } = await cdp.send('Profiler.stop');
++if (process.env.RAW) fs.writeFileSync(process.env.RAW, zlib.gzipSync(JSON.stringify(profile)));
+ const long = await p.evaluate(() => window.__long);
+ /* (EVAL=<file>: an expression read from a file, evaluated once play has begun, its answer kept in the report: a census) */
+ const extra = process.env.EVAL ? await p.evaluate(new Function('const E = window.__enc; return (' + fs.readFileSync(process.env.EVAL, 'utf8') + ');')).catch(e => 'THREW ' + e.message) : null;

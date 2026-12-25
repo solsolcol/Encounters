@@ -1,0 +1,40 @@
+{
+ "id": "25192353-MAIN",
+ "by": "MAIN",
+ "commit": "ed198b62da8cf1b8f5dc2583f63b88c1e48c78dc",
+ "rank": 1,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "leak",
+   "run": "node runtests.mjs leak",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "resume",
+   "run": "NODE_OPTIONS=$NODRAW node runtests.mjs resume",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "sound",
+   "run": "node runtests.mjs sound",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "csp",
+   "run": "node runtests.mjs csp",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "hosted",
+   "run": "node runtests.mjs hosted",
+   "mins": 60,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25192353-MAIN.patch"
+}
