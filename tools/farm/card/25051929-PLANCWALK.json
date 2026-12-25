@@ -1,0 +1,69 @@
+{
+ "id": "25051929-PLANCWALK",
+ "by": "PLAN-C-WALK",
+ "commit": "879c70d2274e2d78fc5cd8150bfbb2f54f792260",
+ "rank": 3.0,
+ "jobs": [
+  {
+   "name": "walk e2c5",
+   "run": "bash farm-with/walk.sh e2c5; bash farm-with/net.sh e2c5",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "walk e2c4",
+   "run": "bash farm-with/walk.sh e2c4; bash farm-with/net.sh e2c4",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "walk e2c3",
+   "run": "bash farm-with/walk.sh e2c3; bash farm-with/net.sh e2c3",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "walk e2c2",
+   "run": "bash farm-with/walk.sh e2c2; bash farm-with/net.sh e2c2",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "walk e2c1",
+   "run": "bash farm-with/walk.sh e2c1; bash farm-with/net.sh e2c1",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "walk ch5",
+   "run": "bash farm-with/walk.sh ch5; bash farm-with/net.sh ch5",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "walk ch4",
+   "run": "bash farm-with/walk.sh ch4; bash farm-with/net.sh ch4",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "walk ch3",
+   "run": "bash farm-with/walk.sh ch3; bash farm-with/net.sh ch3",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "walk ch2",
+   "run": "bash farm-with/walk.sh ch2; bash farm-with/net.sh ch2",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "walk ch1",
+   "run": "bash farm-with/walk.sh ch1; bash farm-with/net.sh ch1",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25051929-PLANCWALK.patch"
+}
