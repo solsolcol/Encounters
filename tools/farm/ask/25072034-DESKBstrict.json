@@ -1,0 +1,28 @@
+{
+ "id": "25072034-DESKBstrict",
+ "by": "DESK-B-strict",
+ "commit": "3d4ac302febcc82259853ce5421388f750ddfe98",
+ "rank": 0.5,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "strict ch3 e2c1",
+   "run": "node farm-with/strict.mjs ch3 e2c1",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "strict e3c4",
+   "run": "node farm-with/strict.mjs e3c4",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "strict e5c3",
+   "run": "node farm-with/strict.mjs e5c3",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25072034-DESKBstrict.patch"
+}
