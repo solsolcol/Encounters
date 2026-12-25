@@ -1,67 +1,45 @@
---- a/masters/v33.0/parts/b_world.js
-+++ b/masters/v33.0/parts/b_world.js
-@@ -4377,8 +4377,10 @@
-        day: the light through the glass and its colour; edge: the day along a person; hair: how much of that her hair takes; face: how much more of the place's light a person is given, so that her own face, near, stays as bright as it was; glass: the street in the floor (how strong, how soft a metre away, what of the sun's wall, what of the shade's, what of the porch's ceiling) */
-     const MORN55 = { on: 1, pane: 0.05, self: 0.45, paint: 1.6, high: 1.0, room: 0.16, far: 6.0, sun: [2.5, 2.02, 1.4], shade: [0.68, 0.72, 0.78], line: [5.1, 2.2], pave: 2.9, road: 1.3, soff: 1.6, warm: 0.5, clad: 1.4, stone: 0.16, sill: 0.70, table: 0.74, day: 1.5, sky: [1.0, 1.0, 1.0], edge: 20.0, hair: 0.45, face: 1.3,
-       glass: { k: 1.5, soft: 0.035, sun: [0.33, 0.27, 0.185], shade: [0.15, 0.16, 0.17], soff: [0.06, 0.052, 0.04] } };
--    let mornNew = false, MORNOWN = null;
--    function morn() { if (!dayW || mornNew || !MORN55.on) return; dayOut(false); mornNew = true; dayOut(true); }
-+    let mornNew = false, mornNext = '', MORNOWN = null;
-+    /* (25 Dec 2026, the second hunt) A film asks for it in the very picture it cuts to the morning, when the night's look is still laid: it is taken up WITH the day then (`mornNext`, the film that asked), not a picture after it. The first picture of ending C's morning, and of ending D's, stood in the
-+       other day's light: her wall grey, the stone table 25 levels brighter, and right in the next one */
-+    function morn() { if (mornNew || !MORN55.on) return; if (!dayW) { mornNext = F1.film; return; } dayOut(false); mornNew = true; dayOut(true); }
-     let NIGHTLIT = null, dayW = false;
-     /* (24 Dec 2026, DESK B, found by every film held against the build before, second by second: ending C's morning street up to 40 levels darker, its signs lit for the night, whenever the first morning of the sitting came while the lens was in a room. The street hangs under that
-        room then, not in the lobby's world, and of its 181 paints 8 were found, once and for good: it is read wherever it hangs) */
-@@ -4386,7 +4388,7 @@
-       for (const m of [mShopIn, mSignLit, mNeon, mTube, mCross, mCrossBox, mWinLit, mSodium]) { inS.add(m); out.delete(m); }
-       return [...inS].filter(m => !out.has(m)).map(m => ({ m, c: m.color.clone(), self: !!m.isMeshBasicMaterial })); }
-     function dayOut(on) {
--      if (on === dayW) return; dayW = on; if (!on) mornNew = false; if (!NIGHTLIT) NIGHTLIT = nightLit(); const M = mornNew ? MORN55 : DAY55;
-+      if (on === dayW) return; dayW = on; mornNew = on && (mornNew || (!!mornNext && mornNext === F1.film)); if (on) mornNext = ''; if (!NIGHTLIT) NIGHTLIT = nightLit(); const M = mornNew ? MORN55 : DAY55;
-       for (const q of NIGHTLIT) { q.m.color.copy(q.c); if (on) q.m.color.multiplyScalar(q.self ? M.self : M.paint); }
-       if (!MORNOWN) { const K = hvKit.v || {}; MORNOWN = [[mPave, 'pave'], [mAsphalt, 'road'], [K.soff, 'soff'], [K.clad, 'clad'], [mStone, 'stone'], [mStonePale, 'sill'], [mTableTop, 'table']].filter(([m]) => m).map(([m, k]) => { const q = NIGHTLIT.find(q => q.m === m); return { m, k, c: q ? q.c : m.color.clone() }; }); MORNOWN.pane = mGlass.opacity; }      // (what has a share of its own in the endings' morning, each with the night's colour it goes back to)
-       if (hvKit.v && hvKit.v.soff) hvKit.v.soff.emissiveIntensity = mornNew ? M.warm : 1;
---- a/masters/v33.0/parts/c_yfilm.js
-+++ b/masters/v33.0/parts/c_yfilm.js
-@@ -2580,7 +2580,8 @@
-             WORLD.mirrorFx('r916', { ripple: EX.ripple, t: now, side: -1, press: EX.press, pc: EX.pc, crack: EX.crack, crackS: EX.crackS });
-             if (WORLD.mirrorMarks) WORLD.mirrorMarks('r916', exMarks(now));
-             exRoom(now, t, true, false); }
--          else { WORLD.mirrorPose('r916', EX.pose); WORLD.mirrorAt('r916', t < T.link ? 0.35 : 0, t, -1, 0); if (WORLD.mirrorMarks) WORLD.mirrorMarks('r916', null);
-+          else { WORLD.mirrorPose('r916', EX.pose); WORLD.mirrorAt('r916', t < T.link - 0.05 ? 0.35 : 0, t, -1, 0);      // (it stops with the cut, 0.05 s before the link: the still shot of the glass began with two pictures of the last shaking, and the city in it sprang 25 points as it stopped)
-+            if (WORLD.mirrorMarks) WORLD.mirrorMarks('r916', null);
-             exRoom(performance.now() / 1000, t, false, Number.isFinite(T.quiet) && t >= T.quiet); }
-         } else if (t < T.after) {
-           clerkAt(t);
---- a/masters/v33.0/parts/c_yfilm.js
-+++ b/masters/v33.0/parts/c_yfilm.js
-@@ -754,8 +754,8 @@
-              at 60, for the rest of the sitting, play and every later film alike; live since build 121. A film's own offset is laid after this, each frame, from nothing) */
-           camera.position.set(0, 0, 0);
-           noHands();
--          let lk = looks[0][1]; for (const [t0, n] of looks) if (t >= t0) lk = n;
--          f1Look(typeof lk === 'function' ? lk(t) : lk);
-+          let lk = looks[0][1], ls = 0; for (const [t0, n, w] of looks) if (t >= t0) { lk = n; ls = w && t < t0 + w ? w : 0; }      // (a look's third number: the seconds it comes over, for one laid where the picture is not cut)
-+          if (F1.litS && !ls) F1.lit = ''; F1.litS = ls; f1Look(typeof lk === 'function' ? lk(t) : lk, ls);      // (its seconds over, it is whole, by the film's own clock)
-           for (const P of people) { blendBack(P); P.carried = false; }
-           pullOff(); jerkOff(); for (const n in HEADH) headRead(n);
-           if (onFrame) onFrame(t);
-@@ -1520,7 +1520,8 @@
-       const LKH = [[-9, 'zv'], [T.ch55k7 + 2.3, 'hall'], [T.ch55k7 + 3.4, 'zv'], [T.ch55k7 + 4.9, 'lift'], [T.zv55k5 + 0.6, 'zv'], [T.ch55k2 + 1.5, 'room'], [T.ch55k2 + 3.1, 'zv'], [T.ch55k2 + 6.0, 'door6'], [T.hold + 0.2, 'zv']];
-       const LKZ = [[-9, 'ch'], [T.ch55k7 + 5.0, 'lift'], [T.zv55k5 - 0.2, 'ch'], [T.zv55k5 + 2.5, 'floor'], [T.ch55k2 - 0.2, 'ch'], [T.ch55k2 + 6.3, 'door6']];
-       FRAMED.add('knock');      // (directed as frameFace reads it: each face by its size and its eyes)
--      return stubFilm('knock', keys, [[0, 'LAMPS'], [T.her, 'HALL']], (t) => {
-+      /* (25 Dec 2026, the second hunt) the corridor's light comes in WITH the door as it opens, and is whole at her first sight, where it was. There was a cut there once; since the film is one take it was laid in one picture in the middle of it, and the wall, she and her face all grew a fifth brighter at once */
-+      return stubFilm('knock', keys, [[0, 'LAMPS'], [T.her - 1.25, 'HALL', 1.25]], (t) => {
-         FT55 = t; const C = cast.cheryl, Z = cast.zavier, out = t >= cA && t < bk;
-         /* (M8) his room's air, the corridor coming in as his door opens, his room's music under the knock's own (z_tail.js) */
-         bedsFilm({ ac: 0.3, cor: 0.45 * smo(c01((t - W.open) / 1.1)), room: 0.55, herb: 0.4 * smo(c01((t - W.open - 0.6) / 0.8)) * airRest('knock', 'cheryl', T, t) });   // (R33's E3: her breath, frightened, at his door)
+diff --git a/src/chapters/e5/e5c3.js b/src/chapters/e5/e5c3.js
+index 7dea8a2c..4938f3d4 100644
+--- a/src/chapters/e5/e5c3.js
++++ b/src/chapters/e5/e5c3.js
+@@ -6811,6 +6811,10 @@
+     cast.desmond = castOne('desmond', 'p53desmond', at0('knock', 'desmond'));
+     cast.pim = castOne('pim', 'p53pim', at0('lobby', 'pim'));
+     cast.lily = castOne('lily', 'p53lily', null);
++    /* v35.0 (R238 to R242): THE THREE STAND AS PEOPLE STAND, in the films alone: what is laid is laid over their takes and the ways above for the one picture and taken off again (src/people/index.mjs). Their standing takes rock from foot to foot without stopping, the head 12 cm to and fro (two judges of this chapter, of both versions alike: "everybody rocks, by up to a third of the
++       picture, while the lens stays put"): a fifth of that is left, and now and then a change of leg. Their walks, starts, stops and turns are gathered here already, so those are let be */
++    if (ctx.lib) { const OWN = { not: ['play'], pace: false, soft: false, ease: false, turns: 520, rock: true }; ctx.lib.people(THREE, { who: {
++      desmond: { ...OWN, P: () => cast.desmond, seed: 29, leg: 0.5 }, pim: { ...OWN, P: () => cast.pim, seed: 37, leg: 0.6 }, lily: { ...OWN, P: () => cast.lily, seed: 61, leg: 0.6, slow: 1.2 } } }); }
+ 
+     /* ================================================================ WHAT SPIRIT VISION SEES (the plan's 4 and 6): nothing on
+        the people; the force through 508's door is the play's and the films' own (c_play.js, c_yfilm.js) */
+diff --git a/src/people/rock.mjs b/src/people/rock.mjs
+index 615011e5..b9089b5f 100644
+--- a/src/people/rock.mjs
++++ b/src/people/rock.mjs
+@@ -4,7 +4,7 @@
+    (Duarte and Zatsiorsky, Patterns of center of pressure migration during prolonged unconstrained standing, Motor Control 1999, 3: 12 to 27; ten young adults). So: rest, and now and then a change of leg. A film shows somebody for ten seconds, not for half an hour, and people who wait or talk change oftener than people on a force plate: the half minute between
+    two changes here, and the 6 cm the hips go in one, are MAIN's numbers and not the study's.
+    WHAT IS LAID (`rock: true`, or how much of the take's own rocking is let through, 0.2: the hips then go 1.3 cm in ten seconds and the head 2.8): of every standing take the slow going from side to side, of the hips and of the trunk over them, is taken down to that share. Of a take that only stands (an idle, no talk and no gesture in it) the slow turning of the
+-   chest and the arms that swing to it come down to two fifths with it: an arm that swung to a rocking which is no longer there waves by itself. The breath, and everything somebody does with their hands as they talk, is as it was. Whose take stands on both legs alike stands on one here, and goes over to the other in a
++   chest comes down to two fifths with it. THE ARMS ARE THE TAKE'S OWN, to the last bit (Chad's rule of 30 Nov 2026: no arm of a body is turned by code without his word): beside the still hips the hands then go about no further than they do today, and lower; whoever asks for `arms` as well has their slow swing taken down with the chest's, never a hand's. The breath, and everything somebody does with their hands as they talk, is as it was. Whose take stands on both legs alike stands on one here, and goes over to the other in a
+    second and a half every 26 to 40 seconds (a take made to stand on one leg keeps to it), never two people at once, by the film's own clock. The feet are where they were, the legs laid to them again; the head looks where it looked */
+ export function rockKit(THREE, L) {
+   const { smo, c01, clipOf, kindOf, lineOf, feet } = L, D2R = Math.PI / 180, SHARE = 0.2, ROUND = 0.4, WAY = 0.032, TIP = 2.4 * D2R, IDLE = /idle|breath|wait|pocket|stand(?!_and)/i, ACTS = /talk|chat|gest|listen|expl|point|look|wave|phone|sing|pray|wai|bow|cry|laugh|tremb|scare/i, V = () => new THREE.Vector3(), Q = () => new THREE.Quaternion(), M = new THREE.Matrix4(), fwd = V(), side = V(), v = V(), v2 = V(), v3 = V(), a = Q(), b = Q(), w = Q(), w0 = Q(), hd = Q(), r1 = Q();
+@@ -19,7 +19,7 @@ export function rockKit(THREE, L) {
+     const line = X.line || (X.line = lineOf(X)); if (!line) return false; const share = X.o.rock === true ? SHARE : +X.o.rock, seed = X.o.seed ?? (S.seed || (S.seed = seedOf(X.name))), leg0 = legAt(seed, F.t + (S.film === F.id ? S.off : ((S.film = F.id), (S.off = seedOf(F.id) % 97))));
+     X.group.updateWorldMatrix(false, false); for (const o of X.over) o.updateWorldMatrix(false, false); X.hips.updateWorldMatrix(false, false); for (const l of X.leg) l.up.updateWorldMatrix(false, true); feet.keep(X); const ry = X.facing(); fwd.set(Math.sin(ry), 0, Math.cos(ry)); side.set(Math.cos(ry), 0, -Math.sin(ry));
+     /* every joint of the trunk as it stands in the world, its own forward line, and how far the takes tip it */
+-    if (!S.B || S.B[0].b !== X.hips) S.B = [{ b: X.hips, mid: [] }, ...line].map((e, i, A) => ({ ...e, ax: V(), up: V(), rv: V(), was: V(), e: V(), trunk: i <= X.spine.length })); if (S.arms === undefined) S.arms = X.arm ? X.arm.flatMap(A => [A.col, A.up, A.fore, A.hand]).filter(Boolean).map(b => ({ b, rv: V(), was: V(), e: V() })) : [];
++    if (!S.B || S.B[0].b !== X.hips) S.B = [{ b: X.hips, mid: [] }, ...line].map((e, i, A) => ({ ...e, ax: V(), up: V(), rv: V(), was: V(), e: V(), trunk: i <= X.spine.length })); if (S.arms === undefined) S.arms = X.arm && X.o.arms ? X.arm.flatMap(A => [A.col, A.up, A.fore]).filter(Boolean).map(b => ({ b, rv: V(), was: V(), e: V() })) : [];
+     w.setFromRotationMatrix(M.extractRotation(X.hips.matrixWorld)); w0.copy(w); S.B.forEach((e, i) => { if (i) { for (const o of e.mid) w.multiply(o.quaternion); w.multiply(e.b.quaternion); } if (e.trunk) { e.ax.copy(fwd).applyQuaternion(r1.copy(w).invert()); e.up.set(0, 1, 0).applyQuaternion(r1); e.rv.set(0, 0, 0); } }); hd.copy(w); for (const e of S.arms) e.rv.set(0, 0, 0);
+     let off = 0, rests = 0; const par = X.hips.parent, sc = par.matrixWorld.getMaxScaleOnAxis() || 1; v.copy(side).applyQuaternion(r1.setFromRotationMatrix(M.extractRotation(par.matrixWorld)).invert());
+     for (const n in X.w) { const ww = X.w[n]; if (!(ww > 0.01) || kindOf(n) !== 'stand') continue; const C = clipOf(THREE, X, n), t = X.acts[n].time; if (!C) continue; const by = C.by || (C.by = new Map(C.Q.map(q => [q.b, q]))); const idle = IDLE.test(n) && !ACTS.test(n); if (idle) rests += ww; for (const e of S.B) { const q = e.trunk && by.get(e.b); if (!q) continue; const r = away(C, q, t); e.rv.addScaledVector(e.ax, -ww * (1 - share) * r.dot(e.ax)); if (idle) e.rv.addScaledVector(e.up, -ww * (1 - ROUND) * r.dot(e.up)); } if (idle) for (const e of S.arms) { const q = by.get(e.b); if (q) e.rv.addScaledVector(away(C, q, t), -ww * (1 - ROUND)); } if (C.H) { const m = C.hipsMid(), p = C.H.evaluate(t); off += ww * ((p[0] - m.x) * v.x + (p[1] - m.y) * v.y + (p[2] - m.z) * v.z); } }
 diff --git a/farm-with/filmpart.mjs b/farm-with/filmpart.mjs
 new file mode 100644
 --- /dev/null
 +++ b/farm-with/filmpart.mjs
-@@ -0,0 +1,177 @@
+@@ -0,0 +1,176 @@
 +/* recany.mjs · ANY CHAPTER'S FILMS AS A PLAYER GETS THEM, AND WHAT HE SEES IN PLAY (Chad's R238 to R242, 24 Dec 2026: "Whatever you do for the older chapters need to be clearly superior and better to what currently exists"): the BEFORE that everything new is laid beside.
 +     node tools/gpu/recany.mjs <out folder> <chapter>:<film> [...]        a film by the engine's own names: intro, any of the chapter's `films` (fence, trance ...), endA to endD; `play`: the stills of play
 +     node tools/gpu/recany.mjs <out folder> <chapter>:*                   all of it, in one page
@@ -99,10 +77,9 @@ new file mode 100644
 +  window.setTimeout = (fn, ms, ...a) => make(fn, ms, false, a); window.setInterval = (fn, ms, ...a) => make(fn, ms, true, a); window.clearTimeout = window.clearInterval = (id) => { const e = T.get(id); if (e) { ct0(e.real); T.delete(id); } else ct0(id); };
 +  let gate = false, held = [], hid = 0, screen = 0; window.requestAnimationFrame = (f) => { if (!gate) return raf0((t) => { if (gate) held.push([++hid, f]); else f(t); }); held.push([++hid, f]); return hid; }; const caf0 = window.cancelAnimationFrame.bind(window); window.cancelAnimationFrame = (id) => { held = held.filter(h => h[0] !== id); caf0(id); };
 +  const frame = (t) => { const h = held; held = []; for (const x of h) { try { x[1](t); } catch (e) { st0(() => { throw e; }, 0); } } };
-+  window.__gate = () => { if (gate) return; gate = true; const R = window.__enc.renderer, f = R.render; R.render = function (s, c) { if (!this.getRenderTarget()) screen++; if (window.__blind) { if (s.matrixWorldAutoUpdate) s.updateMatrixWorld(); if (c.parent === null && c.matrixWorldAutoUpdate) c.updateMatrixWorld(); return; } return f.apply(this, arguments); }; };
++  window.__gate = () => { if (gate) return; gate = true; const R = window.__enc.renderer, f = R.render; R.render = function (s, c) { if (!this.getRenderTarget()) screen++; if (window.__blind) { if (s.matrixWorldAutoUpdate) s.updateMatrixWorld(); if (c.parent === null && c.matrixWorldAutoUpdate) c.updateMatrixWorld(); return; } const Y = window.__eye; if (Y && s === window.__enc.scene && c === window.__enc.camera) { /* (EYE: the same body, the same moment, seen from where the film does not stand) */ s.updateMatrixWorld(); const au = s.matrixWorldAutoUpdate, F0 = c.fov, W0 = c.matrixWorld.clone(), I0 = c.matrixWorldInverse.clone(), V = c.position.constructor, at = new V(Y[0], Y[1], Y[2]), to = new V(Y[3], Y[4], Y[5]); s.matrixWorldAutoUpdate = false; c.matrixWorld.lookAt(at, to, new V(0, 1, 0)); c.matrixWorld.setPosition(at); c.matrixWorldInverse.copy(c.matrixWorld).invert(); c.fov = Y[6]; c.updateProjectionMatrix(); try { return f.apply(this, arguments); } finally { s.matrixWorldAutoUpdate = au; c.fov = F0; c.updateProjectionMatrix(); c.matrixWorld.copy(W0); c.matrixWorldInverse.copy(I0); } } return f.apply(this, arguments); }; };
 +  /* from the wall's clock to this one: every timer that was waiting keeps what it had left */
-+  /* (25 Dec 2026, PLAN-B: it begins at one and the same hour in every run, an hour and the film's own second, not wherever the machine's stood: whoever breathes, sways or flickers by the page's clock stood at another point of it each time, and two recordings of one build were not the same picture) */
-+  window.__virtual = (at) => { if (C.on) return; const n = now0(), B = 3600000 + (at || 0) * 1000; C.base = 1.79e12 - 3600000; C.vt = B; C.on = true; for (const e of T.values()) { ct0(e.real); e.due += B - n; } };
++  window.__virtual = () => { if (C.on) return; const n = now0(); C.base = date0() - n; C.vt = n; C.on = true; for (const e of T.values()) ct0(e.real); };
 +  const tick = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => r(); c.port2.postMessage(0); }), wait0 = (ms) => new Promise(r => st0(r, ms));
 +  const pending = () => { try { return window.__enc.loads().pending || 0; } catch { return 0; } };
 +  /* everything asked for has landed (the clock stands meanwhile; the page's frames do too), `ms` at the most */
@@ -174,8 +151,8 @@ new file mode 100644
 +async function opened(key, box) {
 +  const p = await ctx.newPage(); p.on('pageerror', e => box.errs.push('PAGEERROR ' + e.message.slice(0, 240) + ' | ' + String(e.stack || '').split('\n').slice(1, 3).map(s => s.trim().slice(0, 120)).join(' < '))); p.on('console', m => { if (m.type() === 'error' && !/preload|AudioContext|404/.test(m.text())) box.errs.push('CONSOLE ' + m.text().slice(0, 300)); });
 +  if (process.env.CHFILE) await p.route(new RegExp('/assets/' + key + '\\.[0-9a-f]+\\.js$'), r => r.fulfill({ status: 200, contentType: 'text/javascript', body: fs.readFileSync(process.env.CHFILE, 'utf8') })); if (process.env.SWAP) await swapAssets(p);
-+  await p.goto(PAGE + '?ch=' + key + '&opt=lightWarm:0,preroll:0', { waitUntil: 'load', timeout: 180000 }); await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000, polling: 100 });
-+  const got = await p.evaluate(async () => { const E = window.__enc; if (E.setMuted) E.setMuted(true); window.__chance(7); window.__gate(); window.__blind = window.__blind0; document.getElementById('startBtn').click(); const ok = await window.__real(240000, () => E.cine.active() || E.getState() === 'play'); const f = E.cine.active() ? E.cine.t() : 0, k = Math.ceil(f * 30 + 0.5) / 30; window.__virtual(f); if (E.cine.active()) { E.cine.resume(); await window.__fast(k - f, null, k - f); } return ok && E.getState(); });
++  if (process.env.EYE) await p.addInitScript((e) => { window.__eye = e; }, process.env.EYE.split(',').map(Number)); await p.goto(PAGE + '?ch=' + key + '&opt=lightWarm:0,preroll:0', { waitUntil: 'load', timeout: 180000 }); await p.waitForFunction(() => !!window.__enc, null, { timeout: 180000, polling: 100 });
++  const got = await p.evaluate(async () => { const E = window.__enc; if (E.setMuted) E.setMuted(true); window.__chance(7); window.__gate(); window.__blind = window.__blind0; document.getElementById('startBtn').click(); const ok = await window.__real(240000, () => E.cine.active() || E.getState() === 'play'); window.__virtual(); return ok && E.getState(); });
 +  if (!got) throw new Error('it did not begin'); return p;
 +}
 +/* THE PAGE A CHAPTER IS FILMED IN. Opening one is what costs (a chapter's models and its drawing programs: half a minute to a minute of processor, against ten seconds for a minute of film), so it is kept from film to film, and before each the chapter begins again as the game itself begins it again (E.restart, what "play again"
@@ -201,7 +178,7 @@ new file mode 100644
 +    const dur = await p.evaluate((h) => { window.__hand.how = h; window.__hand.said = []; return window.__enc.cine.dur(); }, how), ready = ((Date.now() - t0) / 1000).toFixed(0), sk = await p.evaluate(([a, f, on]) => (a > 0.5 ? window.__rec.skip(a, f, 12) : ((window.__blind = false), null)), [STILL ? 0 : FROM, FPS, BLIND]), at = [], parts = [], smalls = [], N1 = Math.max(1, Math.round(SHOT * FOUT)), sum = { ms: 0, waited: 0, undrawn: 0 }; let over = false, line = Promise.resolve(), left = 0, size = null, shot = 0; log(key, name, SCR, 'STANDS READY after', ready, 's' + (sk ? ', blind to ' + sk.t.toFixed(1) + ' s of it: ' + sk.n + ' steps, ' + (sk.blind / Math.max(1, sk.n)).toFixed(0) + ' ms each; the settling pictures ' + (sk.settle / 12).toFixed(0) + ' ms each' : ''));
 +    const picture = async () => { const s = at.length ? at[at.length - 1] : 0; await p.screenshot({ path: path.join(dir, 'page', name + '-' + SCR + '-' + (over ? 'z-after' : s.toFixed(1).padStart(5, '0')) + '.jpg'), type: 'jpeg', quality: 86, scale: 'device', animations: 'allow', caret: 'initial', timeout: 30000 }); shot++; };      // (the last one: what the film hands over to)
 +    /* STILLS (STILL=3: a picture of the whole page every three seconds of the film, at the screen's own size): everything between them is played undrawn, two pictures are drawn for each and the second is kept. What a judge of light, framing and faces needs, at a tenth of the drawing */
-+    if (STILL) { let blind = 0; size = await p.evaluate(() => { const c = window.__enc.renderer.getContext(); return [c.drawingBufferWidth, c.drawingBufferHeight]; }); const to = async (t) => { const r = await p.evaluate(([a, f, m]) => window.__rec.skip(a, f, m), [t, FPS, +(process.env.DRAWN || 2)]); sum.ms += r.settle; blind += r.blind; return r.t; };
++    if (STILL) { let blind = 0; size = await p.evaluate(() => { const c = window.__enc.renderer.getContext(); return [c.drawingBufferWidth, c.drawingBufferHeight]; }); const to = async (t) => { const r = await p.evaluate(([a, f]) => window.__rec.skip(a, f, 2), [t, FPS]); sum.ms += r.settle; blind += r.blind; return r.t; };
 +      for (let k = Math.max(1, Math.ceil(FROM / STILL - 1e-6)); k * STILL < TO - 1e-6; k++) { const t = await to(k * STILL); if (t < 0) { over = true; break; } at.push(+t.toFixed(3)); await picture(); } if (!over && TO > 9e8) { await to(1e9); over = true; } if (over) { await p.evaluate(async (f) => { window.__blind = false; for (let i = 0; i < 2; i++) await window.__rec.one(f); }, FPS); await picture(); } log(key, name, SCR, at.length, 'stills of', size.join('x') + ',', (sum.ms / Math.max(1, at.length)).toFixed(0), 'ms of drawing each; played undrawn', (blind / 1000).toFixed(0), 's'); }
 +    while (!STILL && !over && at.length < MAX * FPS && !(at.length > 60 * FPS && at[at.length - 1] - at[at.length - 60 * FPS] < 0.01)) { const had = new Set(big(PROF)), id = SEQ++; let n = 0; await p.evaluate(n => window.__rec.open(n), 'any-' + id + '.raw');
 +      for (let k = 0; k < 3 && !over; k++) { const r = await p.evaluate(([n, f, e, u]) => window.__rec.go(n, f, e, u), [N1, FPS, EVERY, TO]); n += r.n; at.push(...r.t); over = r.over; size = [r.W, r.H]; if (r.n) log(key, name, SCR, 'to', r.t[r.t.length - 1].toFixed(1), 's:', r.n, 'pictures of', size.join('x') + ',', (r.ms / r.n).toFixed(0), 'ms each'); for (const x in sum) sum[x] += r[x]; if (r.n) await picture(); }
@@ -209,7 +186,7 @@ new file mode 100644
 +      const q = path.join(PARTS, id + '.mp4'), s = path.join(PARTS, id + '-s.mp4'); parts.push([q, n]); smalls.push([s, n]); left++; const vf = OUTW ? '[0:v]split=2[v][b];[b]scale=' + OUTW + ':-2:flags=area[s]' : '[0:v]null[v]';
 +      line = line.then(() => run(['-f', 'rawvideo', '-pix_fmt', 'yuv420p', '-s', size[0] + 'x' + size[1], '-r', String(FOUT), '-i', raw, '-filter_complex', vf, '-map', '[v]', ...code(24), '-g', '60', '-video_track_timescale', '15360', q, ...(OUTW ? ['-map', '[s]', ...code(29), '-g', '60', '-video_track_timescale', '15360', s] : [])])).then(() => { fs.rmSync(raw, { force: true }); left--; }); line.catch(() => {}); if (left > 3) await line; }
 +    await line; const join = async (L, f) => { const l = f + '.list'; fs.writeFileSync(l, L.map(([q, n]) => "file '" + q + "'\nduration " + (n / FOUT).toFixed(6)).join('\n') + '\n'); await run(['-f', 'concat', '-safe', '0', '-i', l, '-c', 'copy', ...(GPU ? ['-tag:v', 'hvc1'] : []), '-video_track_timescale', '15360', '-movflags', '+faststart', f]); fs.rmSync(l); for (const [q] of L) fs.rmSync(q, { force: true }); };
-+    if (!at.length && !(STILL && over)) throw new Error('not one picture'); if (!STILL) await join(parts, out + '.mp4'); if (OUTW && !STILL) await join(smalls, path.join(dir, 'small', name + '-' + SCR + '.mp4')); const hand = await p.evaluate(() => window.__hand.said);
++    if (!at.length) throw new Error('not one picture'); if (!STILL) await join(parts, out + '.mp4'); if (OUTW && !STILL) await join(smalls, path.join(dir, 'small', name + '-' + SCR + '.mp4')); const hand = await p.evaluate(() => window.__hand.said);
 +    fs.writeFileSync(out + '.json', JSON.stringify({ key, film: name, screen: SCR, from, again, asset: assetOf(DIST, key), fps: FOUT, still: STILL, part: PART, secs: +dur.toFixed(2), n: at.length, w: size[0], h: size[1], shots: shot, waits: hand, undrawn: sum.undrawn, whole: over, errs, at }));
 +    log(key, name, 'DONE', at.length, 'pictures, from', at[0], 'to', at[at.length - 1], 'of', size.join('x'), '· the film stood ready after', ready, 's' + (sk ? ' · blind to ' + sk.t.toFixed(1) + ': ' + sk.n + ' steps in ' + (sk.blind / 1000).toFixed(1) + ' s (' + (sk.blind / Math.max(1, sk.n)).toFixed(1) + ' ms each), the settling pictures ' + (sk.settle / 12).toFixed(0) + ' ms each' : '') + ' · film of', dur.toFixed(1) + ' s,', (sum.ms / at.length).toFixed(1), 'ms each,', ((Date.now() - t0) / 1000).toFixed(0) + ' s in all', from ? 'from ' + from : '', hand.length ? 'his hand: ' + hand.join() : '', sum.undrawn ? sum.undrawn + ' NOT DRAWN' : '', over ? '' : 'CUT AT ' + MAX + ' s', errs.length ? 'ERRORS ' + errs.length + ': ' + errs[0] : ''); bad = false;
 +  } catch (x) { const lost = /destroyed|context|Target|crash/i.test(x.message) || errs.some(e => /VALIDATE_STATUS|context lost/i.test(e)), T = out + '.tries', n = (fs.existsSync(T) ? +fs.readFileSync(T, 'utf8') : 0) + 1; if (lost && n < 5) { fs.writeFileSync(T, String(n)); if (AGAIN) AGAIN(key + ':' + name); log(key, name, 'its graphics were taken away: again later (' + n + ')'); return; }
@@ -239,21 +216,3 @@ new file mode 100644
 +async function one(key, name) { if (name === 'play') return stills(key); if (fs.existsSync(path.join(OUT, key, name + '-' + SCR + (PART && '-p' + PART) + '.json'))) return log(key, name, 'is there already'); let hung = null, late = false; await Promise.race([film(key, name), new Promise(r => { hung = setTimeout(() => { late = true; r(); }, 600000); })]); clearTimeout(hung); if (late) { log(key, name, 'DID NOT FINISH: ten minutes'); fs.writeFileSync(path.join(OUT, key, name + '-' + SCR + '.bad'), 'ten minutes\n'); await drop(); } }
 +for (let q; (q = NEXT());) { const m = /^(\w+):([\w*]+)(?:=([\d.]*)-([\d.]*))?(?:#(\w+))?$/.exec(q); if (!m) { log('not understood:', q); continue; } FROM = +(m[3] || process.env.FROM || 0); TO = +(m[4] || (m[3] === undefined && process.env.TO) || 1e9); PART = m[5] || process.env.PART || ''; for (const n of m[2] === '*' ? all(m[1]) : [m[2]]) { await one(m[1], n); if (LIST && fs.existsSync(LIST + '.halt')) break; } }
 +await drop(); await ctx.close().catch(() => {}); log('ALL DONE'); process.exit(0);
-diff --git a/farm-with/filmjob.sh b/farm-with/filmjob.sh
-new file mode 100644
---- /dev/null
-+++ b/farm-with/filmjob.sh
-@@ -0,0 +1,6 @@
-+#!/bin/bash
-+# filmjob.sh <chapter> <phone|desk> <seconds between stills, or 0 for the moving film at 15 pictures a second> <film>=<from>-<to>#<part> ... : what ONE of the farm's machines films, one film after the other in one page (film.py asks it; filmpart.mjs films). One page: two side by side gain a tenth, four nothing
-+K=$1 S=$2; export STILL=$3; shift 3; . farm-with/encoder.sh; O=$FARM_OUT/film; mkdir -p "$O"; export OUTW=0 BLIND=1 SHOT=3; [ "$STILL" = 0 ] && export EVERY=2; if [ "$S" = desk ]; then export DESK=1 DPR=1; else export DPR=2; fi
-+have() { local f=${1%%=*} n=${1##*#}; [ -f "$O/$K/$f-$S-p$n.json" ]; }
-+for go in 1 2 3; do L=(); for x in "$@"; do have "$x" || L+=("$K:$x"); done; [ ${#L[@]} = 0 ] && break; node farm-with/filmpart.mjs "$O" "${L[@]}" 2>&1 | grep -v "ALL DONE\|STANDS READY" | cut -c1-420; done      # (a page lost on the way: what is missing once more, in a new browser)
-+B=0; for x in "$@"; do have "$x" || { echo "NOT MADE: $x"; B=1; }; done; exit $B
-diff --git a/farm-with/encoder.sh b/farm-with/encoder.sh
-new file mode 100644
---- /dev/null
-+++ b/farm-with/encoder.sh
-@@ -0,0 +1,2 @@
-+# encoder.sh · GitHub's machines have no ffmpeg (24 Dec 2026: 443 seconds of drawing lost for want of it): one ready-made file from pip, 30 MB, 4 seconds, with x264. Sourced: `. farm-with/encoder.sh`
-+command -v ffmpeg > /dev/null || { D=${RUNNER_TEMP:-/tmp}/ff; mkdir -p "$D/bin" && (cd "$D" && for i in 1 2 3; do python3 -m pip download -q --no-deps --only-binary=:all: imageio-ffmpeg==0.6.0 -d . > pip.txt 2>&1 && break; sleep 3; done; python3 -m zipfile -e imageio_ffmpeg*.whl x && cp x/imageio_ffmpeg/binaries/ffmpeg-linux* bin/ffmpeg && chmod +x bin/ffmpeg); export PATH=$D/bin:$PATH; }; ffmpeg -version 2> /dev/null | head -1 | cut -c1-60
