@@ -110,9 +110,9 @@ def keys_of(jobs, o, c, patch):
     t = tree_of(c, patch); I = sh('git', 'rev-parse', '-q', '--verify', f'{c}:docs/inventory').stdout.strip() if any('tools/inventory' in str(r) for _, r, _ in jobs) else ''
     return [hashlib.sha1('\0'.join([t + (I if 'tools/inventory' in str(r) else ''), patch, str(r), '' if o.get('light') else o.get('want') or 'build browser']).encode()).hexdigest()[:20] for _, r, _ in jobs]
 def secs_of(name, at):
-    """about how long a job takes there, by its name (seconds): on GitHub, on the second machine, on the first"""
+    """about how long a job takes there, by its name (seconds): on GitHub, on a sandbox that a crowd wears out (the second machine until 25 Dec 2026, 06:05; the next one like it is told by its walks: 330 s where these take 20 to 40), on the two rented machines we have"""
     n = re.sub(r'^\d+ · ', '', name); k = n.count(' '); T = {'fixture': (4700, 1140, 860), 'hud': (1000, 500, 400), 'hud motion': (1500, 720, 500), 'hud phone': (2400, 3200, 900), 'hud realpage': (1000, 1080, 600), 'hud rewrite': (900, 830, 400), 'hud windows': (900, 540, 400), 'hud bars': (600, 500, 300), 'hud planted': (600, 550, 300), 'hud states': (1500, 900, 600), 'leak': (900, 540, 300), 'step': (400, 170, 100), 'cine': (500, 600, 150), 'resume': (320, 300, 105), 'inv': (230, 280, 50), 'restart': (200, 260, 80), 'menu': (190, 250, 40), 'final': (170, 250, 50), 'pile': (170, 250, 70), 'title': (150, 220, 30), 'tick': (200, 260, 90), 'ghost': (50, 510, 60), 'hosted': (70, 300, 60), 'perf': (130, 300, 60), 'sound': (190, 510, 100), 'state': (105, 300, 50), 'sanity': (105, 300, 60), 'census': (105, 200, 20), 'motion': (105, 200, 15), 'motion check': (110, 145, 80), 'every chapter': (30, 38, 25), 'faces on the lines': (15, 20, 15), 'text': (26, 180, 40)}      # (measured: two hours of the night of 24 Dec 2026, the second machine in its crowd; the first, 25 Dec, 05:45, seventeen jobs at once)
-    return T.get(n, (105, 330, 42) if n.startswith('walk') else (45 * k, 45 * k, 35 * k) if n.startswith('inventory') else (75 * k, 75 * k, 80 * k) if n.startswith('net ') else (110, 145, 60) if n.startswith('motion') else (260, 300, 120))[{'card2': 1, 'card1': 2}.get(at, 0)]
+    return T.get(n, (105, 330, 42) if n.startswith('walk') else (45 * k, 45 * k, 35 * k) if n.startswith('inventory') else (75 * k, 75 * k, 80 * k) if n.startswith('net ') else (110, 145, 60) if n.startswith('motion') else (260, 300, 120))[2 if at in CARDS else 0]
 def turn():
     """how long an ask pushed now waits on GitHub before its first job begins (seconds): what the last asks really waited, or the age of one that still waits. An ask stands in GitHub's line twice, its plan and then its jobs, and no sum over what waits there told that (25 Dec 2026: the sum said one minute, the last three asks had waited six)"""
     import calendar; T = lambda s: calendar.timegm(time.strptime(s, '%Y-%m-%dT%H:%M:%SZ')); now = time.time(); seen = []; still = [0]
@@ -123,7 +123,7 @@ def turn():
         if b and now - min(b) < 900: seen.append(min(b) - a)
         elif not b and r['status'] != 'completed': still.append(now - a)
     return max(sorted(seen)[len(seen) // 2] if seen else 25, max(still))
-LANE = {'card2': 10, 'card1': 14}      # (how many of the farm's own jobs hold a place there at once: the second machine's sixteen places are shared with whoever works on it by hand)
+LANE = {'card2': 14, 'card1': 14}      # (how many of the farm's own jobs hold a place there at once: each has eighteen places at its door, shared with whoever works on it by hand)
 def on_card(at, k=1):
     """how long an ask of now and of this rank waits there before it begins, in seconds, by that machine's own lanes: each job asked of it that goes before this one holds one for as long as such a one takes there (the machine cannot answer us: `card.py now`). What opens no browser holds none. And the first machine makes the builds: for three minutes after a push with a new number it begins little else"""
     import heapq

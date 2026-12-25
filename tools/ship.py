@@ -28,6 +28,10 @@ for g in sorted(glob.glob(Q + '/filmcheck-*.txt')):      # (the finale on a phon
     k, t = os.path.basename(g)[10:-4], open(g).read()
     if ('PASSED:' in t and 'NOT PASSED' not in t) or k.split('-')[0] in FREE: continue
     w = [l if ' NEW ' in l else 'NEW ' + l.strip() for l in t.split('\n') if re.search(r' NEW |PASSED|PAGEERROR|NO SUCH TAKE|DID NOT FINISH|no table|rror', l)]; say('NOT SENT: the motion check did not pass on ' + k); print('\n'.join(w[:60])); sys.exit(2)
+for g in sorted(glob.glob(Q + '/inventory-*.txt')):      # (what a player met in an older chapter is all still there: tools/inventory.mjs with its stage running, for every chapter this build changes: gate.sh)
+    k, t = os.path.basename(g)[10:-4], open(g).read()
+    if 'INVENTORY_EXIT 0' in t: continue
+    say('NOT SENT: something of ' + k + ' is gone (tools/inventory.mjs --run; what is meant goes into docs/inventory/allow.json with his own words)'); print('\n'.join('NEW ' + l.strip()[:220] for l in t.split('\n') if re.search(r'GONE|SHORT|STOP|rror', l))[:4000]); sys.exit(2)
 N = re.search(r'BUILD = "(\d+)"', run('git', '-C', R, 'show', (open(Q + '/commit.txt').read().strip() if os.path.exists(Q + '/commit.txt') else 'HEAD') + ':build.py').stdout)[1];      # (the number the build itself carries: the tree here may have gone on)
 J = json.load(open(R + '/tools/live.json')); live = J.get('snap') or max(glob.glob(HOME + '/e55-s*'), key=os.path.getmtime); snap = next(p for p in (f'{HOME}/e55-s{N}{c}' for c in 'abcdefghij') if not os.path.exists(p))
 subprocess.run(['cp', '-al', live, snap], check=True); subprocess.run(['tar', 'xzf', Q + '/over.tgz', '-C', snap, '--unlink-first'], check=True); want = dict(reversed(l.split(None, 1)) for l in open(Q + '/sha1.txt').read().strip().split('\n')); bad = 0
