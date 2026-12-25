@@ -215,3 +215,15 @@ index efe444c8..c4cf6cb6 100644
  const long = await p.evaluate(() => window.__long);
  /* (EVAL=<file>: an expression read from a file, evaluated once play has begun, its answer kept in the report: a census) */
  const extra = process.env.EVAL ? await p.evaluate(new Function('const E = window.__enc; return (' + fs.readFileSync(process.env.EVAL, 'utf8') + ');')).catch(e => 'THREW ' + e.message) : null;
+diff --git a/tools/build.mjs b/tools/build.mjs
+index 35630026..e9a6863a 100644
+--- a/tools/build.mjs
++++ b/tools/build.mjs
+@@ -23,6 +23,6 @@ const checks = [each('grammar', null, CH, grammar), each('usebefore', 'tools/pro
+ const must = async (name, cmd, args) => { const [, x, words] = await run(name, cmd, args); if (words.trim() && (x || !/^(patchthree)$/.test(name))) console.log(words.trimEnd()); console.log(at() + (x ? 'FAILED ' : 'ok ') + name); if (x) { await Promise.all(checks); process.exit(1); } };
+ /* (24 Dec 2026, H-LOAD's catch: these three were written INTO their old files, which a copy of the project made of hard links shares with every other copy: two builds in the same second could put one tree's engine into another's dist) */
+ for (const f of ['bundle.js', 'hellnote.html', 'wrapped.html']) fs.rmSync(f, { force: true });
+-await must('patchthree', process.execPath, ['tools/patchthree.mjs']); await must('esbuild', 'node_modules/.bin/esbuild', ['src/main.js', '--bundle', '--minify', '--format=iife', '--target=es2020', '--outfile=bundle.js']); await must('build.py', 'python3', ['build.py']); await must('wrap.py', 'python3', ['wrap.py']);
++await must('patchthree', process.execPath, ['tools/patchthree.mjs']); await must('esbuild', 'node_modules/.bin/esbuild', ['src/main.js', '--bundle', '--minify-syntax', '--minify-whitespace', '--format=iife', '--target=es2020', '--outfile=bundle.js']); await must('build.py', 'python3', ['build.py']); await must('wrap.py', 'python3', ['wrap.py']);
+ await Promise.all(checks); fs.mkdirSync(path.dirname(STORE), { recursive: true }); fs.writeFileSync(STORE + '.new', JSON.stringify({ ...mem, ...next })); fs.renameSync(STORE + '.new', STORE);
+ if (refused) { fs.rmSync('dist.refused', { recursive: true, force: true }); try { fs.renameSync('dist', 'dist.refused'); } catch { /* none was written */ } console.log(at() + 'REFUSED by ' + refused + ' of the checks: dist/ has been taken away (dist.refused)'); process.exit(1); } console.log(at() + 'built');

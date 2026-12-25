@@ -1,0 +1,17 @@
+{
+ "id": "25194257-MAIN",
+ "by": "MAIN",
+ "commit": "6415b7f30cd1fcfc9ed66576b873ef8e4517d233",
+ "rank": 1,
+ "stay": 1,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "prof e5c5",
+   "run": "NODE_OPTIONS=$NODRAW FROM=e5c4 CH=e5c5 WHOLE=1 RAW=$FARM_OUT/e5c5.gz node tools/probes/loadprof.mjs",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25194257-MAIN.patch"
+}
