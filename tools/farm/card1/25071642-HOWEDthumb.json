@@ -1,0 +1,33 @@
+{
+ "id": "25071642-HOWEDthumb",
+ "by": "H-OWED-thumb",
+ "commit": "4237eb008a1b081d355b51ff15f37181903d1e37",
+ "rank": 1.0,
+ "jobs": [
+  {
+   "name": "fixture, with the thumb and the sound",
+   "run": "node fixturetest.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "names, with the thumb and the sound",
+   "run": "node tools/namescan.mjs && node chaptertest.mjs | tail -n 3",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "the sound taken, mended, phone",
+   "run": "NODRAW=1 node tools/exam/broken.mjs e5c5 --lanes 2 --out $FARM_OUT --screens phone --what int,poke",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "the sound off and on under a walking thumb, mended",
+   "run": "OTHERTHUMB=1 NODRAW=1 node tools/exam/broken.mjs e5c5 --lanes 2 --out $FARM_OUT --screens phone --what mute,away",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25071642-HOWEDthumb.patch"
+}
