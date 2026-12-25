@@ -1,0 +1,63 @@
+{
+ "id": "25014212-HOWED",
+ "by": "H-OWED",
+ "commit": "cb4e6045355cdeaa925b82cac9a1dc1076c56883",
+ "rank": 1.0,
+ "jobs": [
+  {
+   "name": "ways ch2 ch3 ch4",
+   "run": "NODRAW=1 node waystest.mjs ch2 ch3 ch4 --nopic --out exam-out/ways",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "ways ch5 e2c1 e2c2",
+   "run": "NODRAW=1 node waystest.mjs ch5 e2c1 e2c2 --nopic --out exam-out/ways",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "ways e2c3 e2c4 e2c5",
+   "run": "NODRAW=1 node waystest.mjs e2c3 e2c4 e2c5 --nopic --out exam-out/ways",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "ways e3c1 e3c2 e3c3",
+   "run": "NODRAW=1 node waystest.mjs e3c1 e3c2 e3c3 --nopic --out exam-out/ways",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "ways e3c4 e3c5 e4c1",
+   "run": "NODRAW=1 node waystest.mjs e3c4 e3c5 e4c1 --nopic --out exam-out/ways",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "ways e4c2 e4c3",
+   "run": "NODRAW=1 node waystest.mjs e4c2 e4c3 --nopic --out exam-out/ways",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "ways e4c4 e4c5",
+   "run": "NODRAW=1 node waystest.mjs e4c4 e4c5 --nopic --out exam-out/ways",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "ways e5c1 e5c2",
+   "run": "NODRAW=1 node waystest.mjs e5c1 e5c2 --nopic --out exam-out/ways",
+   "mins": 25,
+   "want": "build browser"
+  },
+  {
+   "name": "ways e5c3 e5c4",
+   "run": "NODRAW=1 node waystest.mjs e5c3 e5c4 --nopic --out exam-out/ways",
+   "mins": 25,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25014212-HOWED.patch"
+}
