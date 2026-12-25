@@ -1,0 +1,21 @@
+{
+ "id": "25052409-HBAG",
+ "by": "H-BAG",
+ "commit": "6483c4651ac653f859f37084ae0ee5bb05d72620",
+ "rank": 1.0,
+ "jobs": [
+  {
+   "name": "first pictures phone",
+   "run": "node tools/gpu/rec.mjs $FARM_OUT endD=175.7-176.0 endC=144.6-144.95 endC=16.4-16.75 endA=31.1-31.45 && /usr/bin/python3 farm-with/firsts.py $FARM_OUT",
+   "mins": 15,
+   "want": "build browser"
+  },
+  {
+   "name": "first pictures desk",
+   "run": "DESK=1 node tools/gpu/rec.mjs $FARM_OUT endD=175.7-176.0 endC=144.6-144.95 endC=16.4-16.75 && /usr/bin/python3 farm-with/firsts.py $FARM_OUT",
+   "mins": 15,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25052409-HBAG.patch"
+}
