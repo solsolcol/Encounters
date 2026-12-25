@@ -35,7 +35,7 @@
 
    v35.0 (25 Dec 2026, H-SPEED) · WHAT CANNOT BE SEEN IS NOT SENT. three asks of each thing whether the ball round it touches the picture's cone, and that is all it asks: a street under a hotel room is drawn whatever way one looks in the room, behind its walls. Where the engine gives it one (`renderer.encSee`, main.js; a chapter's
      word, `render: { onlySeen: true }`), every thing that passes three's question is asked a second: `begin( lens, its cone )` once a drawing, then `may( thing, part )` of each. `encPart` on a group says through which openings the lens of THIS drawing sees it: null, as ever; 0, through none: nothing under it is gone through or drawn;
-     a list of cones: only what stands in one of them. No `encSee`, and nothing is asked.
+     a list of cones: only what stands in one of them. No `encSee`, and nothing is asked. `encSee.range`, after a yes: null, all of it; or the stretch of its index to be drawn ({ start, count }: main.js, `cellsOf`).
 
    `npm run build` runs it before esbuild bundles three. It is idempotent (an already-patched file is left as it is),
    and it STOPS THE BUILD if one of three's lines is not there — an upgrade that moves it must have the patch redone, never
@@ -67,6 +67,9 @@ const PATCHES = [
   { what: 'and every other thing',
     orig: '\t\t\t\t\tif ( ! object.frustumCulled || _frustum.intersectsObject( object ) ) {\n',
     ours: '\t\t\t\t\tif ( ( ! object.frustumCulled || _frustum.intersectsObject( object ) ) && ( _encSee === null || _encSee.may( object, _encPart ) ) ) {      // encounters v35.0 (tools/patchthree.mjs)\n' },
+  { what: 'of a long thing, the stretch of it that can be seen goes into the list with it (a drawing inside a drawing has its own)',
+    orig: '\t\t\t\t\t\t} else if ( material.visible ) {\n\n\t\t\t\t\t\t\tcurrentRenderList.push( object, geometry, material, groupOrder, _vector4.z, null );\n',
+    ours: '\t\t\t\t\t\t} else if ( material.visible ) {\n\n\t\t\t\t\t\t\tcurrentRenderList.push( object, geometry, material, groupOrder, _vector4.z, _encSee === null ? null : _encSee.range );      // encounters v35.0 (tools/patchthree.mjs)\n' },
   { what: 'and the group\'s own openings given back as it is left',
     orig: '\t\t\t\tprojectObject( children[ i ], camera, groupOrder, sortObjects );\n\n\t\t\t}\n\n\t\t}\n',
     ours: '\t\t\t\tprojectObject( children[ i ], camera, groupOrder, sortObjects );\n\n\t\t\t}\n\n\t\t\t_encPart = encPart0;      // encounters v35.0 (tools/patchthree.mjs)\n\n\t\t}\n' },

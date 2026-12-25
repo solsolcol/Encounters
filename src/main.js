@@ -1398,7 +1398,7 @@ function treeKit() {
 /* v15: every engine optimization has a switch, ON by default, so a probe can
    draw the SAME frozen frame with it off and on and compare every pixel —
    the proof that an optimization changed nothing on screen. */
-const OPT = { poseSeen: true, onlySeen: true, restHidden: true, restAll: false, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true, askAhead: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true };
+const OPT = { poseSeen: true, onlySeen: true, restHidden: true, restAll: false, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true, askAhead: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true, bodyLists: true };
 /* a probe may switch any of them off from the address (`?opt=boneSkip:0,warmTiny:0`),
    so a switch that acts at LOAD time can be compared build against itself */
 { const m = /[?&]opt=([^&]*)/.exec(location.search);
@@ -2203,12 +2203,26 @@ const see = (() => {
       plain = Number.isFinite(w) && ball.radius <= w * 1.0005 + 1e-5 && Math.abs(ball.center.x - x) + Math.abs(ball.center.y - y) + Math.abs(ball.center.z - z) <= w * 0.002 + 1e-4;
       if (plain) { c.set(x, y, z).applyMatrix4(o.matrixWorld); q.x = c.x; q.y = c.y; q.z = c.z; q.hx = Math.abs(m[0]) * hx + Math.abs(m[4]) * hy + Math.abs(m[8]) * hz + 0.002; q.hy = Math.abs(m[1]) * hx + Math.abs(m[5]) * hy + Math.abs(m[9]) * hz + 0.002; q.hz = Math.abs(m[2]) * hx + Math.abs(m[6]) * hy + Math.abs(m[10]) * hz + 0.002; } }
     if (!plain) { c.copy(ball.center).applyMatrix4(o.matrixWorld); q.x = c.x; q.y = c.y; q.z = c.z; q.hx = q.hy = q.hz = ball.radius * o.matrixWorld.getMaxScaleOnAxis() + 0.002; }
-    q.box = plain; return q;
+    q.box = plain; if (plain && g.encCells !== undefined) cellsIn(q, g.encCells, m); return q;
   };
   /* the picture's four sides and its near one (a mirror's lens is cut off at its glass; its far side says nothing) */
   S.begin = (cam, fr) => { S.turn++; const P = fr.planes; for (let i = 0; i < 5; i++) { const p = P[i < 4 ? i : cam.reversedDepth ? 4 : 5]; F[i * 4] = p.normal.x; F[i * 4 + 1] = p.normal.y; F[i * 4 + 2] = p.normal.z; F[i * 4 + 3] = p.constant; } };
+  /* (R264, 25 Dec 2026, Chad: "The performance in cheryl's room is really bad, how can we optimize or improve it without taking anything away or changing the look of anything at all?") TWO MORE THINGS CAN BE SAID OF A THING THAT PASSED. A LONG ONE (`geometry.encCells`, made by ctx.cellsOf: a street's walls, all of one paint, one mesh 360 metres long: some
+     bit of its box was always in the window, and 27,000 triangles were drawn for none seen): its triangles lie in its index stretch by stretch along it, each stretch in a box of its own; from the first that may be seen to the last is what is drawn. AND A LOT OF COPIES that says so (`encEach`: each copy stands where its own matrix says): not one of them in the picture, and none is sent */
+  const POOL = Array.from({ length: 1024 }, () => ({ start: 0, count: 0, materialIndex: 0 })); let pool = 0; const cell = { x: 0, y: 0, z: 0, hx: 0, hy: 0, hz: 0 }; S.range = null;
+  const cellsIn = (q, C, m) => { if (q.cw === undefined || q.cw.length !== C.n * 6) q.cw = new Float64Array(C.n * 6); const W = q.cw, B = C.b; for (let i = 0; i < C.n * 6; i += 6) { const hx = B[i + 3], hy = B[i + 4], hz = B[i + 5], x = B[i], y = B[i + 1], z = B[i + 2];
+    W[i] = m[0] * x + m[4] * y + m[8] * z + m[12]; W[i + 1] = m[1] * x + m[5] * y + m[9] * z + m[13]; W[i + 2] = m[2] * x + m[6] * y + m[10] * z + m[14]; W[i + 3] = Math.abs(m[0]) * hx + Math.abs(m[4]) * hy + Math.abs(m[8]) * hz + 0.002; W[i + 4] = Math.abs(m[1]) * hx + Math.abs(m[5]) * hy + Math.abs(m[9]) * hz + 0.002; W[i + 5] = Math.abs(m[2]) * hx + Math.abs(m[6]) * hy + Math.abs(m[10]) * hz + 0.002; } };
+  const seenAt = (part) => { if (boxOut(F, cell)) return false; if (part === null) return true; for (const p of part) if (!boxOut(p, cell)) return true; return false; };
+  const stretch = (q, C, part) => { const W = q.cw; let a = -1, z = -1; for (let i = 0; i < C.n; i++) { if (C.at[i] === C.at[i + 1]) continue; const k = i * 6; cell.x = W[k]; cell.y = W[k + 1]; cell.z = W[k + 2]; cell.hx = W[k + 3]; cell.hy = W[k + 4]; cell.hz = W[k + 5]; if (seenAt(part)) { if (a < 0) a = i; z = i; } }
+    if (a < 0) return false; const s = C.at[a], e = C.at[z + 1]; if (s > 0 || e < C.at[C.n]) { const g = POOL[pool = (pool + 1) & 1023]; g.start = s; g.count = e - s; S.range = g; } return true; };
+  const eachSeen = (o, part) => { const g = o.geometry; let q = o.__each; if (g.boundingSphere === null) g.computeBoundingSphere(); const b = g.boundingSphere; if (!b || !(b.radius >= 0)) return true; const M = o.matrixWorld.elements, v = o.instanceMatrix.version, n = o.count;
+    if (q === undefined) q = o.__each = { v: -1, n: -1, m: new Float64Array(16), s: null }; let same = q.v === v && q.n === n; for (let i = 0; i < 16 && same; i++) if (q.m[i] !== M[i]) same = false;
+    if (!same) { q.v = v; q.n = n; q.m.set(M); if (q.s === null || q.s.length < n * 4) q.s = new Float64Array(n * 4); const A = o.instanceMatrix.array, k = o.matrixWorld.getMaxScaleOnAxis(); for (let i = 0; i < n; i++) { const e = i * 16, x = b.center.x, y = b.center.y, z = b.center.z, px = A[e] * x + A[e + 4] * y + A[e + 8] * z + A[e + 12], py = A[e + 1] * x + A[e + 5] * y + A[e + 9] * z + A[e + 13], pz = A[e + 2] * x + A[e + 6] * y + A[e + 10] * z + A[e + 14];
+      q.s[i * 4] = M[0] * px + M[4] * py + M[8] * pz + M[12]; q.s[i * 4 + 1] = M[1] * px + M[5] * py + M[9] * pz + M[13]; q.s[i * 4 + 2] = M[2] * px + M[6] * py + M[10] * pz + M[14]; const s2 = Math.max(A[e] * A[e] + A[e + 1] * A[e + 1] + A[e + 2] * A[e + 2], A[e + 4] * A[e + 4] + A[e + 5] * A[e + 5] + A[e + 6] * A[e + 6], A[e + 8] * A[e + 8] + A[e + 9] * A[e + 9] + A[e + 10] * A[e + 10]); q.s[i * 4 + 3] = b.radius * Math.sqrt(s2) * k + 0.01; } }
+    const out = (P, i) => { for (let j = 0; j < P.length; j += 4) if (P[j] * q.s[i] + P[j + 1] * q.s[i + 1] + P[j + 2] * q.s[i + 2] + P[j + 3] + q.s[i + 3] < 0) return true; return false; };
+    for (let i = 0; i < n * 4; i += 4) { if (!Number.isFinite(q.s[i])) return true; if (out(F, i)) continue; if (part === null) return true; for (const p of part) if (!out(p, i)) return true; } return n === 0; };
   S.may = (o, part) => {
-    S.asked++;
+    S.asked++; S.range = null; if (o.encEach === true) { if (eachSeen(o, part)) return true; S.left++; return false; }
     if (o.isSkinnedMesh) {
       const sk = o.skeleton, r = o.encReach === undefined ? REACH : o.encReach; if (!(r >= 0) || !sk || o.bindMode === 'detached') return true;
       let s = sk.__see; if (s === undefined) s = sk.__see = { turn: -1, part: null, r: 0, on: true };
@@ -2218,7 +2232,8 @@ const see = (() => {
     if (o.frustumCulled !== true || !o.isMesh || has.call(o, 'onBeforeRender')) return true;
     const q = boxOf(o); if (q.none) return true;
     if (q.box && boxOut(F, q)) { S.left++; return false; }
-    if (part !== null) { for (const p of part) if (!boxOut(p, q)) return true; S.left++; return false; }
+    if (part !== null) { let on = false; for (const p of part) if (!boxOut(p, q)) { on = true; break; } if (!on) { S.left++; return false; } }
+    const C = o.geometry.encCells; if (C !== undefined && q.box && !stretch(q, C, part)) { S.left++; return false; }
     return true;
   };
   /* every box worked out under the curtain, not at the first look toward a thing */
@@ -2226,6 +2241,17 @@ const see = (() => {
   S.boxOf = boxOf;
   return S;
 })();
+/* A LONG THING'S INDEX LAID STRETCH BY STRETCH (R264; `see`, above): its triangles put in order along its longest side, so many metres to a stretch and at most 64, in the order they had within each; the same triangles, the same picture. Called of a mesh as it is made, before it is ever drawn. True where it was done: one plain solid paint, one list, longer than three stretches; anything else is left as it is */
+function cellsOf(o, step = 12) {
+  const g = o && o.geometry, m = o && o.material; if (!g || g.encCells !== undefined || !o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || o.isBatchedMesh || o.morphTargetInfluences || Array.isArray(m) || !m || m.transparent || m.isShaderMaterial || g.groups.length || g.drawRange.start !== 0 || g.drawRange.count !== Infinity) return false;
+  const P = g.attributes.position; if (!P) return false; if (g.boundingBox === null) g.computeBoundingBox(); const b = g.boundingBox, L = [b.max.x - b.min.x, b.max.y - b.min.y, b.max.z - b.min.z], ax = L[0] >= L[1] && L[0] >= L[2] ? 0 : L[1] >= L[2] ? 1 : 2, lo = [b.min.x, b.min.y, b.min.z][ax]; if (!(L[ax] > step * 3)) return false;
+  const n = Math.min(64, Math.ceil(L[ax] / step)), w = L[ax] / n, I = g.index ? g.index.array : Uint32Array.from({ length: P.count }, (_, i) => i), T = I.length / 3 | 0; if (T < 200 || T * 3 !== I.length) return false; const get = ax === 0 ? (i) => P.getX(i) : ax === 1 ? (i) => P.getY(i) : (i) => P.getZ(i);
+  const of = new Uint8Array(T), at = new Uint32Array(n + 1), lim = new Float64Array(n * 6); for (let i = 0; i < n; i++) { lim[i * 6] = lim[i * 6 + 1] = lim[i * 6 + 2] = Infinity; lim[i * 6 + 3] = lim[i * 6 + 4] = lim[i * 6 + 5] = -Infinity; }
+  for (let t = 0; t < T; t++) { const c = Math.max(0, Math.min(n - 1, Math.floor(((get(I[t * 3]) + get(I[t * 3 + 1]) + get(I[t * 3 + 2])) / 3 - lo) / w))); of[t] = c; at[c + 1] += 3; for (let k = 0; k < 3; k++) { const i = I[t * 3 + k], x = P.getX(i), y = P.getY(i), z = P.getZ(i), q = c * 6; if (x < lim[q]) lim[q] = x; if (y < lim[q + 1]) lim[q + 1] = y; if (z < lim[q + 2]) lim[q + 2] = z; if (x > lim[q + 3]) lim[q + 3] = x; if (y > lim[q + 4]) lim[q + 4] = y; if (z > lim[q + 5]) lim[q + 5] = z; } }
+  for (let i = 0; i < n; i++) at[i + 1] += at[i]; const to = at.slice(0, n), J = new I.constructor(I.length); for (let t = 0; t < T; t++) { const p = to[of[t]]; J[p] = I[t * 3]; J[p + 1] = I[t * 3 + 1]; J[p + 2] = I[t * 3 + 2]; to[of[t]] += 3; }
+  const B = new Float64Array(n * 6); for (let i = 0; i < n * 6; i += 6) for (let k = 0; k < 3; k++) { const e = lim[i] <= lim[i + 3]; B[i + k] = e ? (lim[i + k] + lim[i + 3 + k]) / 2 : 0; B[i + 3 + k] = e ? (lim[i + 3 + k] - lim[i + k]) / 2 : 0; }
+  g.setIndex(new THREE.BufferAttribute(J, 1)); g.encCells = { n, at, b: B, ax }; o.__see = undefined; return true;
+}
 /* WHAT A LENS SEES THROUGH A FLAT OPENING, its corners in the world, in order (a window, an open door): the cone from the lens through it, as planes (Float64Array, four numbers each, the seen side positive). 0: the opening itself is not in this lens's picture. null: the lens stands in the opening, or in its plane, and nothing can be said */
 const _svM = new THREE.Matrix4(), _svE = new THREE.Vector3(), _svA = new THREE.Vector3(), _svB = new THREE.Vector3(), _svC = new THREE.Vector3();
 function seeThrough(cam, C, near = 0.04) {
@@ -14836,6 +14862,7 @@ const CHCTX = {
      the root's own space: (root, cx, cy, cz, radius) */
   cullBySphere, cullTurns,
   seeThrough,                         // v35.0 (seam 119): what this drawing's lens sees through a window or a door
+  cellsOf,                            // v35.0 (R264, seam 119): a long thing's index laid stretch by stretch, so that only the stretches a lens can see are drawn
   loadFail,                           // v15.1: a model landed but its placement threw
   /* v23.0 (S41): HAS THIS CHAPTER EVER BEEN COMPLETED — read-only, from the progress store the selector's ranks come
      from (a sealed result on record). Episode 3 chapter 5 keeps its films unskippable until it has been (noSkip). A
@@ -26910,7 +26937,7 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
                  get renderer() { return renderer; }, get scene() { return scene; },
                  pixelRatioFor,                            // v26.1: the forty-ninth seam's own function, for the fixture
                  /* v32.0: the ninetieth seam's own function (how far the lens draws), for the fixture */
-                 farFor, frontFor, restFor, seeFor, seeThrough, see, seeing: () => seeing, resting: () => resting,
+                 farFor, frontFor, restFor, seeFor, seeThrough, cellsOf, see, seeing: () => seeing, resting: () => resting,
                  /* v15: the optimization switches and the passes they gate, for the pixel-identity probe */
                  opt: OPT, cullInstances: (sh) => cullInstances(camera, !!sh), cullBySphere, cullTurns, get camera() { return camera; }, shadowCasterSync,
                  /* v26.11: the pictures freed (PICS) and their proofs: picsProve() decodes every picture that would be freed again

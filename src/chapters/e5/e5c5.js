@@ -4402,14 +4402,14 @@
        from the whole model. They are laid behind each model's own index once, under the curtain, and one draw range picks the lightest whose straying is under CUT55.px of a pixel from
        where the lens stands: no switch can be seen by its measure, nothing is uploaded or made on screen, and the full level is the shipped file's own. The people and the cabin have
        lists for the DEPTH alone (cutDepth, the engine's hundred-and-eighth seam): the picture itself always draws every triangle of them */
-    const CUT55 = { key: 'w55cuts', px: 0.6, dpx: 1.0, list: [], by: null, laid: false, busy: false, off: false, v: new THREE.Vector3(), s: new THREE.Vector2(), H: 844 };
+    const CUT55 = { key: 'w55cuts', px: 0.6, dpx: 1.0, bpx: 0.15, mpx: 0.2, list: [], by: null, laid: false, busy: false, off: false, v: new THREE.Vector3(), s: new THREE.Vector2(), H: 844 };
     if (have(CUT55.key)) parseOnce(CUT55.key).then(({ scene: sc }) => { const by = new Map();
       sc.traverse(o => { const u = o.userData; if (!o.isMesh || !u || !u.k || !o.geometry.index) return; const id = u.k + '|' + u.m; let r = by.get(id); if (!r) by.set(id, r = { k: u.k, v: u.v, c: u.c, s: u.s, w: u.w || 0, d: !!u.d, gl: u.g || 1, lv: [] }); r.lv.push({ e: u.e, ix: o.geometry.index.array }); });
       CUT55.by = [...by.values()]; }).catch(e => { console.warn('w55cuts failed to load', e); if (ctx.loadFail) ctx.loadFail(CUT55.key, e); CUT55.laid = true; });
     else { waiting.add(CUT55.key); CUT55.laid = true; }
     /* (asked by the stage's ready until it says yes, once everything has landed: a mesh whose geometry is the shipped file's own, checked by its vertices, its index and the index's sum,
        draws from a geometry of its own over the same vertices, its index the file's with the lists behind it) */
-    function cutLay() { if (CUT55.laid) return true; if (!CUT55.by || CUT55.busy) return false; CUT55.busy = true; const geo = new Map();
+    function cutLay() { if (CUT55.laid) return cellsLay(); if (!CUT55.by || CUT55.busy) return false; CUT55.busy = true; const geo = new Map();
       Promise.all([...new Set(CUT55.by.map(r => r.k))].filter(k => parsedGlb.has(k)).map(k => parseOnce(k).then(({ scene: sc }) => sc.traverse(o => { const g = o.geometry; if (!o.isMesh || !g || !g.index || geo.has(g)) return;
         const I = g.index.array, r = CUT55.by.find(q => q.k === k && q.c === I.length && q.v === g.attributes.position.count); if (!r) return; let s = 0; for (let i = 0; i < I.length; i += 3) s = (s + I[i] + I[i + 1] * 3 + I[i + 2] * 7) >>> 0; if (s !== r.s) return;
         let n = I.length; const at = [{ s: 0, n, e: 0 }]; for (const l of r.lv.slice().sort((x, y) => x.e - y.e)) { at.push({ s: n, n: l.ix.length, e: l.e }); n += l.ix.length; }
@@ -4426,7 +4426,16 @@
       else { sc = M.getMaxScaleOnAxis(); d = Math.max(0.15, CUT55.v.copy(q.g.boundingSphere.center).applyMatrix4(M).distanceTo(E) - q.g.boundingSphere.radius * sc); }
       let i = 0; const u = sc * K / d; while (i + 1 < q.at.length && q.at[i + 1].e * u <= px) i++; return i; }
     /* each drawing of the world, by its own lens (worldTick); the lists for the depth alone are left out of it */
-    function cutTick(r, cam, E) { if (!CUT55.list.length) return; if (r) CUT55.H = r.getDrawingBufferSize(CUT55.s).y; const K = CUT55.H / (2 * Math.tan((cam.fov || 72) * Math.PI / 360)); for (const q of CUT55.list) if (!q.d && q.m.visible) cutTo(q, cutPick(q, K, CUT55.px / q.gl, E)); }   // (gl: a shining thing, stricter by so many times: what it mirrors shows a turn of its surface no outline does)
+    function cutTick(r, cam, E) { if (!CUT55.list.length) return; if (r) CUT55.H = r.getDrawingBufferSize(CUT55.s).y; const K = CUT55.H / (2 * Math.tan((cam.fov || 72) * Math.PI / 360)); const BL = ctx.opt('bodyLists'), Z = MIR.z != null ? K * (MIR.k || 1) : 0, lk = Math.tan((cam.fov || 72) * Math.PI / 360) / LENS0;
+      for (const q of CUT55.list) if (q.m.visible) { if (!q.d) cutTo(q, cutPick(q, K, CUT55.px / q.gl, E)); else if (q.m.isSkinnedMesh) cutTo(q, !BL ? 0 : Z > 0 ? cutPick(q, Z, CUT55.bpx, E) : bodyFar(q, lk, E) ? cutPick(q, K, CUT55.mpx, E) : 0); } }
+    const cutWho = (q) => { if (q.p === undefined) q.p = people.find(o => o.model && (o.lv[0] || []).includes(q.m)) || null; return q.p; }, bodyFar = (q, lk, E) => { const P = cutWho(q), g = P && P.group.position; return !!g && lk * Math.hypot(g.x - E.x, g.y + 1.0 - E.y, g.z - E.z) > 2.35; };      // (read through the lens, as a person's level is)
+    /* (R264, 25 Dec 2026: "The performance in cheryl's room is really bad, how can we optimize or improve it without taking anything away or changing the look of anything at all?") Facing her and the window his picture was 1,151,000 triangles in 250 drawings, and 3,000 to 13,000 whichever other way he turned. SHE was 370,000 of them,
+       every triangle the generator made, at 4.8 metres (her face moves on that body alone: faceFull). So past two metres and a third, read through the lens, and in a mirror's own picture (Z: how fine it is), a person is drawn from the lightest of their own lists that strays from them by under a fifth of a point of the picture (in a glass, of its own, under a sixth):
+       37,000 for her there. Nearer than that, every triangle, as before (v26.5). THE STREET was 632,000, drawn once in the window and once more in the glass: cellsLay, below. `?opt=bodyLists:0`: everybody whole, always; held one against the other at one instant by tools/gpu/unseen.mjs, FLIP=bodyLists FINISH=1 */
+    /* THE STREET'S LONG THINGS LAID STRETCH BY STRETCH, AND ITS LOTS ASKED COPY BY COPY (the same ask): from a room 92 of the 146 things in the picture showed not one point, for the houses' fronts, their ledges, wires and signs are each one mesh the street's whole length, 360 to 590 metres, and some bit of its box is always in the window; the trees, the parked cars and motorbikes one
+       lot each, never asked at all. The same triangles in the same places: only what no lens there can see is not sent (main.js, cellsOf and encEach). Once, when all has landed and before any of it is drawn */
+    let celled = false; function cellsLay() { if (celled) return true; celled = true; let n = 0, m = 0; for (const G of new Set([gL, gLs, gUp])) G.traverse(o => { if (!o.isMesh) return; if (o.isInstancedMesh) { if (o.count <= 64 && EACH55.test(o.name) && !o.material.isShaderMaterial) { o.encEach = true; m++; } } else if (ctx.cellsOf && ctx.cellsOf(o, 12)) n++; }); CUT55.cells = [n, m]; return true; }
+    const EACH55 = /^(the rain trees|the parked|cars parked|the noodle|the traffic's (bodies|tuk|bus|mot))/;   // (gl: a shining thing, stricter by so many times: what it mirrors shows a turn of its surface no outline does)
     /* the soft focus's second drawing, at half the size, for how far off each point is and nothing else */
     function cutDepth(on) { if (!CUT55.list.length) return; if (!on) { for (const q of CUT55.list) cutTo(q, q.was); return; } const E = camera.getWorldPosition(_camW), K = CUT55.H / (4 * Math.tan(camera.fov * Math.PI / 360)); for (const q of CUT55.list) { q.was = q.i; if (q.m.visible) cutTo(q, cutPick(q, K, CUT55.dpx, E)); } }
     /* (a probe's read: each piece, its level now and its triangles; and `off`, for the same frame drawn whole and compared: tools/probes/e5c5same.mjs) */
@@ -5369,7 +5378,7 @@
            before it was shown: her mirror stood black at the edge of a desktop's picture (ending A at 46.7 s, D at 42) */
         renderer.getDrawingBufferSize(MIR.sz);
         glassK(cam.position, Math.tan((camera.fov || 60) * Math.PI / 360)); const w = Math.max(64, Math.round(MIR.sz.x * K)), h = Math.max(64, Math.round(MIR.sz.y * K)); if (rt.width !== w || rt.height !== h) rt.setSize(w, h);
-        MIR.busy = true; MIR.z = at.z; MIR.px = (MIR.p0 || (MIR.p0 = new THREE.Vector3())).copy(nrm).multiplyScalar(0.3).add(at); glass.visible = false;                          // (z: the place the GLASS stands in, which is the place it shows: worldTick; px: a hand before it, in the room it hangs in: cellTick)
+        MIR.busy = true; MIR.k = K; MIR.z = at.z; MIR.px = (MIR.p0 || (MIR.p0 = new THREE.Vector3())).copy(nrm).multiplyScalar(0.3).add(at); glass.visible = false;                          // (z: the place the GLASS stands in, which is the place it shows: worldTick; px: a hand before it, in the room it hangs in: cellTick)
         const prevT = renderer.getRenderTarget(), prevAuto = renderer.shadowMap.autoUpdate, xr = renderer.xr.enabled;
         renderer.xr.enabled = false; renderer.shadowMap.autoUpdate = false;
         renderer.setRenderTarget(rt); renderer.state.buffers.depth.setMask(true);
