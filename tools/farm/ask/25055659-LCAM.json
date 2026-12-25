@@ -1,0 +1,65 @@
+{
+ "id": "25055659-LCAM",
+ "by": "L-CAM",
+ "commit": "1173cf7788ce112a5078a88a7a96f7bfdc790db9",
+ "rank": 3,
+ "most": 18,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "e5c1 as it is, phone 1",
+   "run": "bash farm-with/filmjob.sh e5c1 phone 3 endA=73.5-#2 endB=0-42#1 endD=0-30#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c1 as it is, phone 2",
+   "run": "bash farm-with/filmjob.sh e5c1 phone 3 intro=13.5-63#1 endA=0-73.5#1 keepsake=0-#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c1 as it is, phone 3",
+   "run": "bash farm-with/filmjob.sh e5c1 phone 3 cord=0-#1 endC=0-36#1 home=0-#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c1 as it is, desk 1",
+   "run": "bash farm-with/filmjob.sh e5c1 desk 3 home=0-#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c1 as it is, desk 2",
+   "run": "bash farm-with/filmjob.sh e5c1 desk 3 cord=0-#1 keepsake=0-#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c1 as it is, desk 3",
+   "run": "bash farm-with/filmjob.sh e5c1 desk 3 endA=97.5-#3",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c1 as it is, desk 4",
+   "run": "bash farm-with/filmjob.sh e5c1 desk 3 intro=13.5-63#1 endB=0-42#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c1 as it is, desk 5",
+   "run": "bash farm-with/filmjob.sh e5c1 desk 3 endA=0-49.5#1 endC=0-36#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c1 as it is, desk 6",
+   "run": "bash farm-with/filmjob.sh e5c1 desk 3 endA=49.5-97.5#2 endD=0-30#1",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25055659-LCAM.patch"
+}
