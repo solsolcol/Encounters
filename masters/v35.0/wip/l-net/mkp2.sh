@@ -1,0 +1,3 @@
+# mkp2.sh <out.diff> : pkg2's files of the net as one patch over the project's tip, laid by context (git merge-file) where the tip has moved since they were copied
+W=/tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/l-net; R=/home/user/Encounters; T=$(mktemp -d); cd $T || exit 1; git init -q . && git config user.email l@l && git config user.name l; mkdir -p tools/net
+for f in net.mjs plant.mjs README.md; do git -C $R show HEAD:tools/net/$f > tools/net/$f; done; git add -A . && git commit -q -m base; for f in net.mjs plant.mjs README.md; do cp $W/pkg2/tools/net/$f tools/net/$f; done; git add -A .; git diff --cached --binary > $W/$1; git diff --cached --stat | cat; cd $R && git apply --check $W/$1 && echo "it applies to $(git log --oneline -1 | cut -c1-8)"; rm -rf $T

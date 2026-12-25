@@ -1,0 +1,4 @@
+# her.sh <out> : her stand and her talk from the live file; numbers printed
+H=/tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/h-body; A=/home/user/Encounters/assets; O=$1; cd /home/user/Encounters; node tools/shoulders.mjs $A/p55cheryl.glb $O --cm 24 "Idle_Calm=16,${SH:--5.6},-1" "Talk_Calm=16,${SH:--5.6},-1" 2>&1 | grep -v everything | cut -c1-200; cd $H/tools
+node carriage.mjs $O $O --cm 39 "Idle=weight=${WT:--1,5.5,1.5,18.5,13,8,20}" "Idle_Calm=on=Idle:0;tilt=${TL:-2.5,-1.5};palm=${PL:-10,16};arms=${AR:-3,3,6,7};hang=${HG:-0.8,0.8}" "Talk_Calm=on=Idle:0;tilt=${TL:-2.5,-1.5};palm=${PL:-10,16};arms=${AT:-3,3,6,7};hang=${HG:-0.8,0.8}" 2>&1 | grep -v "everything\|  read" | cut -c1-900
+node gapsee.mjs $O Idle_Calm=Idle@0 Talk_Calm=Idle@0 --n 8 | sed 's/elbow.*| fore/fore/' | cut -c1-200; cd $H/run; node armsee.mjs $O Idle_Calm=Idle@0 Talk_Calm=Idle@0 --at 1,4,7 2>&1 | grep -v "thumb in" | cut -c1-330

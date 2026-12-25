@@ -1,0 +1,12 @@
+#!/bin/bash
+# trial.sh <name> <ask id> : the newest commit built as it is (x/<name>/old), then the same with the ask's bodies laid over it, their shade traced again as they now stand, and assembled (x/<name>/new)
+source /root/env.sh; N=$1; D=/root/h-body/$N; rm -rf $D /root/h-body/x/$N; mkdir -p $D /root/h-body/x/$N; cp -al /root/enc $D/enc; cd $D/enc || exit 3; rm -rf dist dist.refused .git/index.lock
+git fetch -q --depth 1 origin claude/vigilant-maxwell-frsy11 && git checkout -q -f FETCH_HEAD; git log -1 --format='tree: %h %s' | cut -c1-110; grep "^BUILD" build.py
+ENC_DISTLINK=1 npm run build > $D/build0.txt 2>&1; echo "OLD BUILD_EXIT $?"; [ -d dist.refused ] && { grep -n "REFUS\|NOT WHAT" $D/build0.txt | head -3 | cut -c1-200; mv dist.refused dist; }; mv dist /root/h-body/x/$N/old; date -u +%H:%M:%S
+for i in $(seq 1 30); do curl -sSf -o $D/p.diff https://raw.githubusercontent.com/solsolcol/Encounters/claude/vigilant-maxwell-frsy11/tools/farm/ask/$2.patch 2>/dev/null && break; sleep 2; done
+# (hard links: what is written in place would be written into /root/enc too)
+for f in assets/p55sky.glb masters/v33.0/parts/a_twins.js src/chapters/e5/e5c5.js; do cp $f $f.n && mv $f.n $f; done
+B=$(curl -sSf https://raw.githubusercontent.com/solsolcol/Encounters/claude/vigilant-maxwell-frsy11/tools/farm/ask/$2.json | python3 -c "import json,sys; print(json.load(sys.stdin)['commit'])"); git fetch -q --depth 1 origin $B; mkdir -p $D/lay/assets; for f in p55cheryl p55zav p55clerk; do git show $B:assets/$f.glb > $D/lay/assets/$f.glb; done; (cd $D/lay; git init -q .; git apply --binary --include='assets/*' ../p.diff && echo laid); for f in p55cheryl p55zav p55clerk; do cp $D/lay/assets/$f.glb assets/.n && mv assets/.n assets/$f.glb; done; sha1sum assets/p55{cheryl,zav,clerk}.glb | cut -c1-12 | tr '\n' ' '; echo
+sh tools/light/shade.sh e5c5 $D/sh > $D/shade.txt 2>&1; echo "SHADE_EXIT $?"; rm -rf $D/sh; sha1sum assets/p55sky.glb | cut -c1-12; date -u +%H:%M:%S
+python3 -I masters/v33.0/assemble.py > $D/asm.txt 2>&1; echo "ASM_EXIT $?"; grep "seams\|wrote" $D/asm.txt | cut -c1-160
+ENC_DISTLINK=1 npm run build > $D/build.txt 2>&1; echo "NEW BUILD_EXIT $?"; [ -d dist.refused ] && { grep -n "REFUS\|NOT WHAT" $D/build.txt | head -4 | cut -c1-200; mv dist.refused dist; }; mv dist /root/h-body/x/$N/new; git diff -- masters/v33.0/parts/a_twins.js src/chapters/e5/e5c5.js > $D/text.diff; date -u +%H:%M:%S; echo TRIAL DONE

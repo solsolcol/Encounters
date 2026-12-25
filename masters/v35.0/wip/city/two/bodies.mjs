@@ -1,0 +1,9 @@
+import { NodeIO } from '/home/user/deps/node_modules/@gltf-transform/core/dist/index.js';
+import * as EX from '/home/user/deps/node_modules/@gltf-transform/extensions/dist/index.js';
+import { MeshoptDecoder } from '/home/user/deps/node_modules/meshoptimizer/index.js';
+import fs from 'node:fs';
+await MeshoptDecoder.ready; const io = new NodeIO().registerExtensions(EX.ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder });
+for (const w of 'abcdefg') for (const L of ['f']) { const f = `/home/user/Encounters/assets/e4dev${w}${L}.glb`; if (!fs.existsSync(f)) { console.log(f, 'gone'); continue; } const d = await io.read(f);
+  for (const n of d.getRoot().listNodes()) { const m = n.getMesh(); if (!m) continue; for (const p of m.listPrimitives()) { const mt = p.getMaterial(), t = mt && mt.getBaseColorTexture(); console.log(w + L, n.getName(), p.getIndices().getCount() / 3, 'attrs', p.listSemantics().join(' '), 'tex', t ? t.getSize() + ' ' + t.getMimeType() : '-', 'mr', mt && !!mt.getMetallicRoughnessTexture(), 'n', mt && !!mt.getNormalTexture());
+    if (t) fs.writeFileSync(`/tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/city/two/tex/dev${w}.webp`, t.getImage()); } } }
+for (const w of 'bcdfg') { const d = await io.read(`/home/user/Encounters/assets/e4dev${w}f.glb`); for (const n of d.getRoot().listNodes()) { const m = n.getMesh(); if (!m) continue; const p = m.listPrimitives()[0]; const P = p.getAttribute('POSITION'), U = p.getAttribute('TEXCOORD_0'), I = p.getIndices(), v = [0,0,0], u = [0,0], out = []; for (let i = 0; i < P.getCount(); i++) { P.getElement(i, v); U.getElement(i, u); out.push([+v[0].toFixed(3), +v[1].toFixed(3), +v[2].toFixed(3), +u[0].toFixed(4), +u[1].toFixed(4)]); } fs.writeFileSync(`${process.argv[2]}/tex/dev${w}.json`, JSON.stringify(out)); } }

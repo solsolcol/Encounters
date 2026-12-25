@@ -1,0 +1,13 @@
+THE SHUT LIDS, FROM DESK A (24 Dec 2026, 23:15; judged by a fresh blind judge on six pairs: 6 of 6 for the new)
+WHAT WAS WRONG: a shut eye read as "two pale smooth discs", "balls under the skin": the lashes are thinner than a phone's point and are gone at two metres, and nothing else said where one lid ends and the other begins; and the light on the ball's own roundness made a pale bead in a dark ring.
+WHOSE IT IS: a number in the person's own row, `shut` (src/faces/mix.mjs person(), carried to the lids' shader as uLdS): 1 all of it (the default, Cheryl), 0 the lid bit for bit as it was (Zavier: his shut lids are Chad's own pick, R128 to R135; the clerk). A new face starts at 1; one of Chad's own faces, once he has picked its shut eye, is given 0.
+WHAT IS IN THE ENGINE (no file of a face changes):
+1. src/faces/lids.mjs, SHUTGLSL, laid as the lid comes down (b = how far shut, v = the lid's own height, 0 at the eye's open upper edge, 1 at the shut edge; d = metres from the lid's edge as it now is):
+   - THE LINE where the two lids meet: gauss of d, two widths: 0.95 mm above it (d < 0: 9.0e-7), 0.58 mm below (3.4e-7); strength 0.82, coloured (0.24, 0.18, 0.17) of the skin; from b 0.30 to 0.80; nothing at the two corners (wx).
+   - THE FOLD at v 0.25, a gauss 0.7 mm wide (5.0e-7), 0.17 deep, with 0.07 of shade fading over 1.6 mm over it; only from b 0.70 to 1, and only where the lid is over 2.2 to 5 mm high.
+   - THE LID'S SKIN: (0.97, 0.90, 0.88) of the paint, from b 0.70 to 1. More than this went "rather dark brown" in warm light: do not go further.
+2. src/faces/skin.mjs: on the lid's own skin alone its roundness is turned 0.7 of the way to straight out of the face, as far as the lid has come down: 0.7 is the number that takes the bead away.
+3. tools/face/lidatlas.py `compose` mirrors all of it at `shut` 1 (light there is on stored paint: each share to the power 1 / 2.2), so facecheck reads the lid a new face is drawn with.
+NEVER: a line at the sides of the lid, or anything on an open eye (his R130 to R132: "that black outline").
+HER MOUTH, the same parcel: src/faces/mix.mjs `frown` (0 to 1, a person's own: 1 = as it was): how much of a turned-down mouth is theirs to show, over their resting one; laid last, over the hold; tears and a fright keep theirs. Cheryl 0.55, because her corners stand turned down at rest already (`rest` 0.42: the cure for a smile her model was made with). For any new face: read the corners at rest against the lips' line first; if `rest` turns them down, give `frown` about 0.55; else leave it at 1.
+LEFT AS IT IS: her brows stay up and knitted through a blink (the judge, both rows); her nostrils are pure black.

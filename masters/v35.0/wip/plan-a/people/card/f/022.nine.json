@@ -1,0 +1,1 @@
+[["if (ctx.lib) ctx.lib.people(THREE, { most: 9, who: {", "const LIBP = ctx.lib && ctx.lib.people(THREE, { most: 9, who: {"], ["seed: 67, leg: 0.75 } } });", "seed: 67, leg: 0.75 } } }); window.__X = Object.fromEntries(NINE.map(n => [n, () => LIBP.of(n)]));"]]

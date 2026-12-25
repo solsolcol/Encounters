@@ -1,0 +1,79 @@
+134	sound	the four light slots begin as empty 1x1x1 fields; uEvC w -1 says unused until evLoad
+135	sound	read with the shader that takes it
+136	sound	rlRoom lifted out word for word; both callers read
+137	sound	mornNew and MORN55 are read at run time only, after they exist
+138	sound	evTick runs before the tag; while the bridge holds the light uRLw is 0
+139	sound	rlRoom lifted out word for word; both callers read
+140	sound	the sheet's cells agree with change 157
+141	sound	the car's own light is steady; no film shows the car open with its lamp out (looked for: lead E)
+142	sound	read
+143	sound	read
+144	sound	read
+145	sound	precedence, the bulge's hull, the bars and nothing-seen read
+147	sound	read with today's code round it
+149	sound	read with today's code round it
+150	sound	read with today's code round it
+151	sound	read with today's code round it
+152	sound	read with today's code round it
+154	sound	read with today's code round it
+155	sound	read with today's code round it
+156	sound	read with today's code round it
+157	sound	read with today's code round it
+158	meant	the plan's own (33 of the first hunt among them)
+159	meant	the plan's own (33 of the first hunt among them)
+160	sound	read with today's code round it
+161	sound	read with today's code round it
+162	sound	the middle distance only while the floor is the ninth (CITYK.g.z); its own program key; day's lights out by CITYK.k.w
+163	sound	the middle distance only while the floor is the ninth (CITYK.g.z); its own program key; day's lights out by CITYK.k.w
+164	sound	the middle distance only while the floor is the ninth (CITYK.g.z); its own program key; day's lights out by CITYK.k.w
+165	sound	the middle distance only while the floor is the ninth (CITYK.g.z); its own program key; day's lights out by CITYK.k.w
+166	sound	the middle distance only while the floor is the ninth (CITYK.g.z); its own program key; day's lights out by CITYK.k.w
+167	sound	the middle distance only while the floor is the ninth (CITYK.g.z); its own program key; day's lights out by CITYK.k.w
+168	sound	the middle distance only while the floor is the ninth (CITYK.g.z); its own program key; day's lights out by CITYK.k.w
+169	sound	the middle distance only while the floor is the ninth (CITYK.g.z); its own program key; day's lights out by CITYK.k.w
+170	sound	the middle distance only while the floor is the ninth (CITYK.g.z); its own program key; day's lights out by CITYK.k.w
+171	sound	the middle distance only while the floor is the ninth (CITYK.g.z); its own program key; day's lights out by CITYK.k.w
+172	sound	the middle distance only while the floor is the ninth (CITYK.g.z); its own program key; day's lights out by CITYK.k.w
+173	sound	the middle distance only while the floor is the ninth (CITYK.g.z); its own program key; day's lights out by CITYK.k.w
+174	sound	the middle distance only while the floor is the ninth (CITYK.g.z); its own program key; day's lights out by CITYK.k.w
+175	sound	the middle distance only while the floor is the ninth (CITYK.g.z); its own program key; day's lights out by CITYK.k.w
+176	sound	the middle distance only while the floor is the ninth (CITYK.g.z); its own program key; day's lights out by CITYK.k.w
+177	sound	the middle distance only while the floor is the ninth (CITYK.g.z); its own program key; day's lights out by CITYK.k.w
+178	sound	the middle distance only while the floor is the ninth (CITYK.g.z); its own program key; day's lights out by CITYK.k.w
+179	sound	WALL55.sun.w is 0 at night; ROOM55.up agrees with 198 and 203
+180	sound	WALL55.sun.w is 0 at night; ROOM55.up agrees with 198 and 203
+181	sound	WALL55.sun.w is 0 at night; ROOM55.up agrees with 198 and 203
+182	sound	WALL55.sun.w is 0 at night; ROOM55.up agrees with 198 and 203
+183	sound	WALL55.sun.w is 0 at night; ROOM55.up agrees with 198 and 203
+184	mine	the backpack's: H-FARM reads it
+185	mine	its packPaint half is the backpack's (H-FARM); caseRoll's q and k read by me: sound
+186	sound	the road's asker answers true only where it drew; MGLASS by day only
+187	sound	the road's asker answers true only where it drew; MGLASS by day only
+188	sound	the road's asker answers true only where it drew; MGLASS by day only
+189	sound	the road's asker answers true only where it drew; MGLASS by day only
+190	sound	the road's asker answers true only where it drew; MGLASS by day only
+191	meant	the plan's own (33 of the first hunt among them)
+192	sound	seats' fourth number is taken off by every pose's first line (c_yfilm 664); the night's colours are taken at the first day and put back
+193	sound	seats' fourth number is taken off by every pose's first line (c_yfilm 664); the night's colours are taken at the first day and put back
+194	sound	seats' fourth number is taken off by every pose's first line (c_yfilm 664); the night's colours are taken at the first day and put back
+195	sound	seats' fourth number is taken off by every pose's first line (c_yfilm 664); the night's colours are taken at the first day and put back
+196	sound	seats' fourth number is taken off by every pose's first line (c_yfilm 664); the night's colours are taken at the first day and put back
+197	sound	seats' fourth number is taken off by every pose's first line (c_yfilm 664); the night's colours are taken at the first day and put back
+198	sound	seats' fourth number is taken off by every pose's first line (c_yfilm 664); the night's colours are taken at the first day and put back
+199	sound	seats' fourth number is taken off by every pose's first line (c_yfilm 664); the night's colours are taken at the first day and put back
+201	sound	read; the shade under the crowd is laid for the picture's own eye alone
+202	sound	read; the shade under the crowd is laid for the picture's own eye alone
+203	sound	read; the shade under the crowd is laid for the picture's own eye alone
+204	sound	read; the shade under the crowd is laid for the picture's own eye alone
+205	sound	read; the shade under the crowd is laid for the picture's own eye alone
+206	mine	packPaint's export is the backpack's (H-FARM); morn's export read by me: sound
+207	sound	read; the shade under the crowd is laid for the picture's own eye alone
+208	sound	read; the shade under the crowd is laid for the picture's own eye alone
+209	sound	read; the shade under the crowd is laid for the picture's own eye alone
+210	meant	the plan's own (33 of the first hunt among them)
+211	sound	hidden root bones with hangOn; the quick skin gives the same numbers (FASTSKIN)
+212	sound	hidden root bones with hangOn; the quick skin gives the same numbers (FASTSKIN)
+213	sound	hidden root bones with hangOn; the quick skin gives the same numbers (FASTSKIN)
+214	sound	read; the shade under the crowd is laid for the picture's own eye alone
+215	sound	hidden root bones with hangOn; the quick skin gives the same numbers (FASTSKIN)
+242	mine	WORN55 is the backpack's: H-FARM reads it

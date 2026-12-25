@@ -1,0 +1,7 @@
+(() => { const out = []; let nf = 0;
+  for (const n of H.names) { let r; try { r = H.begin(n); } catch (e) { out.push(n + ' THREW ' + e.message); continue; } const K = F1.keysOf[F1.film]; nf++; const E = r[1].end != null ? r[1].end : r[1].stop; let prev = -1e9; const bad = []; let c = 0;
+    for (let i = 0; i < K.length; i++) { const k = K[i]; if (!Number.isFinite(k.t)) bad.push('#' + i + ' ' + k.name + ' t ' + k.t); if (k.t < prev - 1e-6) bad.push('#' + i + ' ' + k.name + ' goes back ' + (prev - k.t).toFixed(3) + ' at ' + k.t.toFixed(2)); prev = Math.max(prev, k.t); }
+    const cuts = K.map((k, i) => i).filter(i => K[i].cut || i === 0); for (let j = 0; j < cuts.length; j++) { const a = K[cuts[j]], b = j + 1 < cuts.length ? K[cuts[j + 1]].t : Math.min(E, K[K.length - 1].t); if (b - a.t < 0.7) bad.push('short ' + a.name + ' ' + a.t.toFixed(2) + ' for ' + (b - a.t).toFixed(2)); const last = K[(j + 1 < cuts.length ? cuts[j + 1] : K.length) - 1]; if (b - last.t > 0.2) bad.push('no key for ' + (b - last.t).toFixed(2) + ' s before the cut after ' + a.name + ' ' + a.t.toFixed(2)); }
+    H.run(n, { dt: 0.1, end: true, each: (t) => { const f = camera.fov; if (!(f > 8 && f < 87)) { if (c++ < 3) bad.push('lens ' + f + ' at ' + t.toFixed(1)); } } });
+    out.push(n + ': ' + K.length + ' keys, ' + cuts.length + ' shots, ' + E.toFixed(1) + ' s' + (bad.length ? ' :: ' + bad.join(' | ') : ' fine')); }
+  return out.join('\n'); })()

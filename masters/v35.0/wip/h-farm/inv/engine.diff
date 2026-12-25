@@ -1,0 +1,6 @@
+diff --git a/src/main.js b/src/main.js
+--- a/src/main.js
++++ b/src/main.js
+@@ -1 +1 @@
+-a
++b

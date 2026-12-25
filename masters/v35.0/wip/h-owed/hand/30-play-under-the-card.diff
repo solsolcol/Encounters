@@ -1,0 +1,87 @@
+diff --git a/docs/SEAMS.md b/docs/SEAMS.md
+--- a/docs/SEAMS.md
++++ b/docs/SEAMS.md
+@@ -88,6 +88,7 @@
+ | event kind `echo` | v33.0 (the ninety-third seam; e5c5's exchange, R28/R29: "the mini game of holding the circle while banging is seriously lame and not fun at all"; his tap, "Answer it beat for beat"): ANSWER IT, a call and its answer on one line low in the middle (#evEcho): the chapter's `beats` knocked by it (`onCall(i, n)`) as a light runs along the line; the line laid again (`onCue`); the light runs it once more at the same pace and every dot is tapped as the light reaches it: a finger anywhere (every finger its own), a click, Space, E, Enter, F, J or K, each by its own time stamp on the engine's ladder (`tol`: PERFECT 45, GREAT 105, GOOD 180, SLIGHT 300 ms), told (`onTap(j, grade, err)`; a stray `onTap(-1, 'extra')`), a dot let pass told (`onMiss(j)`); taps before the answer's light sets off never counted; `pass` the share of `credit` kept, less `extraCost` a stray; `hold` its last picture; answers { ok, score, perfect, great, good, slight, misses, extra, early, taps, grades, errs }; its picture `echo`; nothing paid (the chapter pays, through evCut); fixturetest echoDemo, echoAbsent, echoExact, echoGrades, echoMissed, echoStrays, echoRealTap, echoKey, echoGoneAfter; the HUD net's state `echo` | — |
+ | `kit.press(k, { secs, cine })` | v29.0: THE PRESSURE (e5c1's three o'clock, plan §8.3, §12: "Like my head was in a vice"): the picture pressed in from every edge by k (0..1): the image near each edge pushed toward the middle by the same pixels from all four (a band as deep as the screen is half wide; the middle untouched), a dark edge closing in behind it, colour draining from the edges with a slight colour split there; eased to k over `secs` on wall time (0: at once); painted in play and the panels over it, in a film only when asked (`cine: true`); every beat of `kit.pulse` presses a little harder; `kit.pressState()` the read. One copy of the drawn frame and one full-screen quad of three samples after both passes (the smear's path: no render target, no light, no material of the world's touched), only while k > 0; its one small program built at the first call, so `kit.press(0)` from build() compiles it under the curtain; in a film's letterbox it presses from the band's edges; kitReset (and leaving a chapter) takes it back. fixturetest pressSeam (absent, warmed, on, eased off, the picture read at the edges and the middle, a film that has not asked and one that has) and pressClearedByReset. 81st seam | — (nothing copied or drawn) |
+ | v33.0's film pieces (seams 94 to 108) | THE FINALE'S (e5c5; docs/V33.0-E5C5-SEAMS.md, each still opt-in and proven by the fixture): `kit.grade(g, { secs })` the film's look (94: black, contrast, colour, glow, grain, vignette, shadows' and highlights' tints; `skin: 1`, v35.0: a face keeps its own hue and strength under it, its light going half the way: every look by name of the older chapters' films has it, the finale's names none and is as it was); `kit.focus({ at, range, blur, edge })` a lens focused by distance, films only (95; `edge: true`, 25 Dec 2026: an outline kept: a sharp head before a soft room keeps the edge the game drew, the room soft up to it, for one small pass at the depth's size; not named, the picture is as it was to the last bit); a film step's slow time under a quick moment (96); `motionLive` the hold kind by the phone's own stillness (97); `decideScene` the question over the picture (98); the night's map on the outcome card (99); `closing` a film after the season's last card (100); `api.roll` credits (101); `api.title` a film's titles (102); `cardOver` the chapter's title over the live picture (103: built, no chapter uses it since R92); echo's `strict: true`, a tap off the beat is a miss and spoils its dot (104); `kit.pop`'s `cine: true` and the tone `red` (105); `kit.smear`'s `cine: true` and `trail` seconds, a motion blur in a film (106); a stage's `preroll({ intro })`: an iterator whose every step stages one coming film shot, each drawn once by the engine through a film's own passes under the curtain, its `finally` putting the world back, the engine waiting after each until the graphics process has really drawn it, 12 s at most (107: R109; the finale's opening, 31 cuts); a stage's `depthLod(on)`: told before and after the soft focus's depth pass, which may so draw the stage's lighter bodies (108); a chapter's `introBeds: [names]`, the loops its opening plays under itself, unpacked with its cues before it begins (109); DON'T MOVE one finger's, the one that pressed START and stayed, still from where a hand on the mouse is first felt, asked for again after a call; the choice's `guard` seconds (docs/V33.0-E5C5-SEAMS.md section 13) | — (as before) |
++| `playUnder` | v35.0 (25 Dec 2026; the card of every save watched as it goes; the 118th seam): PLAY BEGINS UNDER ITS CARD. A chapter lays a saved phase on play's own first frame, and play began only when the card had gone: through its going the player saw the place as its build left it, from where he had saved, and was then thrown to where the phase puts him. `true`: play begins while the card is still black, its first frames pass under it, and the card goes over the game as it is played; only where no opening film has just been. Proven by fixturetest (playUnderAbsent, playUnder); a chapter that declares it by `node waystest.mjs <key> --card`, every save it can write | — (play begins when the card has gone); the finale lays its phase under the card itself |
+ | `render.curtainRest` | v35.0 (25 Dec 2026; the wait measured; the 117th seam): THE ENGINE RESTS UNDER THE BLACK. While a loading screen stands over the world, the engine's frame is worked out four times a second instead of as often as the screen can, and the time goes to what is being waited for. Nothing is drawn there either way; the forced frames at its end are drawn as ever; the loading word, the clock and the sounds do not hang on it. For a chapter whose readiness is not counted in its own frames. Proven by fixturetest (curtainRestAbsent, curtainRest) | the frames run on under the black; e5c5 |
+ | `ctx.faces` | v34.0 (build 173, R170 and R178; the hundred-and-tenth seam): THE EXPRESSION ENGINE (`src/faces`): a person's whole face for one moment of the clock, from the line's acting note, its own voice's lips, a real person's brows, lids and cheeks under it, the one who listens; `load(key)` the file of a chapter's lines (`assets/faces-<chapter>.json`), `person`/`ready`/`face`, a head of sixty-nine shapes (`hdOf`…) drawn from our own list a point (`fxLay`…). docs/V34.0-FACES-PLAN.md, docs/FACE-STANDARD.md section 5; fixturetest facesAbsent, facesClock, facesDrawn, facesLight. e5c5 | — (nothing asked, nothing drawn) |
+ | `render.restHidden` | v35.0 (R157, R239: what a frame costs a phone in the older chapters; the hundred-and-sixteenth seam): WHAT IS HIDDEN IS NOT GONE THROUGH. Before every drawing the engine looks at the place of every thing in the scene, shown or not, and that is a fifth to a third of what a frame costs the page; of an older chapter's things 12 to 81 in a hundred are hidden (other scenes' people and their bones, a film's own set). `true`: while a film or play runs they are left alone, and each is gone through again in the very drawing it is shown in, even where a lens shows it only as it draws (tools/patchthree.mjs). Whoever asks where a hidden thing stands is still told rightly: by its own functions, by a box laid round it, by a ray sent at it (what stands for a tap is often hidden), and a shown body whose bones hang in a hidden one has them. Only a hidden thing's `matrixWorld` read straight, without asking for it first, is as old as its last walk: a chapter that declares it proves with the net that nobody lives by one (`TRUTH=<a folder> node tools/net/net.mjs check <key>` also holds every shown thing's place to its own numbers, at every drawing). All twenty-four older chapters were stepped so on 25 Dec 2026: 0 of 528 million places wrong. `false`: never, whatever is asked of all. `?opt=restHidden:0` goes through everything, `?opt=restAll:1` asks it of every chapter that has not said `false` | — (everything is gone through, as ever) |
+diff --git a/fixturetest.mjs b/fixturetest.mjs
+--- a/fixturetest.mjs
++++ b/fixturetest.mjs
+@@ -758,6 +758,13 @@
+     const o = { said, nothing: N[0] === 'shell far table cup body', people: A[0] === 'body shell far table cup', near: B[0] === 'body cup table shell far', byTurn: D[0] === 'shell far table cup body turn', back: Z[0] === N[0], picture: same(A[1], B[1]) && same(A[1], Z[1]) && same(A[1], N[1]) && new Set(A[1]).size > 6 }; return Object.values(o).every(v => v === true) ? true : { o, l: [N[0], A[0], B[0], D[0], Z[0]] };
+   } finally { R.encFront = was; R.setRenderTarget(wasT); rt.dispose(); for (const q of own) q.dispose(); }
+ }).catch(e => String(e && e.message || e)); K.frontSeam = front === true; if (!K.frontSeam) console.log('front seam:', JSON.stringify(front)); }
++/* v35.0 (25 Dec 2026, H-OWED) · PLAY BEGINS UNDER ITS CARD (the hundred-and-eighteenth seam, `playUnder: true`): the fixture declares none, and its play begins when the card has gone, as ever. Declared, play is there while the card is still black, more than one of its
++   frames has passed before the card begins to go, the card lies over what play lays over everything, and it is the same play when it has gone (begun once) */
++{ const c = await b.newContext({ viewport: { width: 900, height: 600 } }), q = await c.newPage(); q.on('pageerror', e => errs.push('pageerror (play under the card): ' + e.message)); try {
++  const go = async (on) => { await q.goto(PAGE + (PAGE.includes('?') ? '&' : '?') + 'ch=chtest', { waitUntil: 'load', timeout: 180000 }); await q.waitForFunction(() => !!window.__enc, null, { timeout: 180000 }); return q.evaluate((on) => new Promise(done => { const E = window.__enc, S = E.stage, el = document.getElementById('chapter'), u0 = S.updateNotes, o = { declared: E.chapter.playUnder === true, black: 0, going: 0, after: 0, z: 0, seen: [] };
++      if (on) E.chapter.playUnder = true; S.updateNotes = function (...a) { if (E.getState() === 'play') { const k = el.classList; if (k.contains('hide')) { if (++o.after === 3) { S.updateNotes = u0; done(o); } } else { if (k.contains('in')) o.black++; else o.going++; o.z = +getComputedStyle(el).zIndex; } } return u0.apply(this, a); };
++      const w = setInterval(() => { const s = E.getState() + ' ' + (el.classList.contains('hide') ? 'gone' : el.classList.contains('in') ? 'black' : 'going'); if (o.seen[o.seen.length - 1] !== s) o.seen.push(s); if (o.after > 2) clearInterval(w); }, 15); document.getElementById('startBtn').click(); }), on); };
++  const a = await go(false), r = await go(true); K.playUnderAbsent = !a.declared && a.black === 0 && a.going === 0 && a.after === 3; K.playUnder = r.black >= 2 && r.after === 3 && r.z === 14 && r.seen.filter(s => s.startsWith('play')).join() === 'play black,play going,play gone'; if (!K.playUnderAbsent || !K.playUnder) console.log('play under the card:', JSON.stringify([a, r])); } finally { await c.close(); } }
+ /* v35.0 (25 Dec 2026, H-LOAD) · THE ENGINE RESTS UNDER THE BLACK (the hundred-and-seventeenth seam, `render: { curtainRest: true }`): how many of the page's own frames the engine works out under a loading screen that a stage not ready holds for sixty of them: every one where nothing is declared, four a second where it is, and play comes all the same.
+    Each of those sixty is told to the page as a sixtieth of a second, whatever it took: held against a clock the count hung on the machine (with sixteen browsers on it a page has four frames in two seconds) */
+ { const c = await b.newContext({ viewport: { width: 900, height: 600 } }), q = await c.newPage(); q.on('pageerror', e => errs.push('pageerror (curtain rest): ' + e.message)); try {
+diff --git a/shell.html b/shell.html
+--- a/shell.html
++++ b/shell.html
+@@ -3483,6 +3483,10 @@
+    behind the words so they read over a lit room */
+ #chapter.over{background:radial-gradient(ellipse 70% 55% at 50% 50%,rgba(0,0,0,.62) 0%,rgba(0,0,0,.34) 55%,rgba(0,0,0,.1) 100%)}
+ #chapter.over .chapCard{text-shadow:0 2px 18px rgba(0,0,0,.85),0 0 4px rgba(0,0,0,.7)}
++/* v35.0 (seam 118, a chapter's playUnder): play has begun behind the black, and what it lays over everything (a brief's window, a button) stays
++   behind it until it has gone; the sound's own button is seen through it all, as ever */
++#chapter.under{z-index:14}
++body:has(#chapter.under) #mute{z-index:15}
+ .chapCard{text-align:center;padding:24px;max-width:min(760px,92vw)}
+ .chapCard .stencil{color:var(--seal);letter-spacing:.24em;margin-bottom:20px}
+ .chapCard .stencil.ep{color:#8A91A0;font-size:.86rem;margin-bottom:8px}   /* v6.0: the case above the chapter, one step dimmer */
+diff --git a/src/main.js b/src/main.js
+--- a/src/main.js
++++ b/src/main.js
+@@ -24565,7 +24565,13 @@
+    black anywhere. Only after an opening film (a Continue still gets the black card: the world is being placed behind
+    it). Absent, nothing about the card changes: the class is never set and worldCovered asks what it always asked. Proven
+    by fixturetest (cardOverAbsent, cardOverOn) */
+-function playChapterCard(then, afterFilm = false, over = false) {
++/* v35.0 · THE HUNDRED-AND-EIGHTEENTH SEAM, a chapter's `playUnder: true`: PLAY BEGINS UNDER ITS CARD (25 Dec 2026, H-OWED, watching the card of every save go: "Black over everything while the scene is already running behind it" is
++   what the card was written for, and nothing ran). A chapter lays a saved phase on play's own first frame (v9.3), and play began once the card had GONE: for the nine tenths of a second of its going the player saw the place as its build left
++   it, from the spot he had saved at, in another phase's light, a bare hand of his in the corner, and was then thrown to where the phase puts him; twenty of the twenty-four older chapters did it. Declared, play begins while the card is
++   still black: its first frames (the heaviest: the phase laid, what it shows first drawn) pass under it, and the card goes over the game as it is played. What play puts over everything waits behind the card until it has gone. Only where
++   no opening film has just been: play goes on from that one's last picture. Absent, as ever. Proven by fixturetest (playUnderAbsent, playUnder) and, for a chapter that declares it, by `node waystest.mjs <key> --card` */
++const underDrawn = (go) => { let n = 0, done = false; const t0 = performance.now(), end = () => { if (!done) { done = true; go(); } }, f = () => { if (++n >= 4 && performance.now() - t0 > 140) end(); else requestAnimationFrame(f); }; requestAnimationFrame(f); setTimeout(end, 2500); };      // (four of the page's frames, and time for three of the engine's own)
++function playChapterCard(then, afterFilm = false, over = false, under = false) {
+   const el = ui.chapter;
+   el.classList.remove('hide');
+   if (over) { el.classList.add('over'); ui.hud.classList.add('hide'); }
+@@ -24608,13 +24614,14 @@
+          a loading screen — and says so, rather than dropping the player into
+          an empty night. The cap means a lost fetch can't hold it forever:
+          past it we proceed and models pop in late, exactly like today.     */
+-      whenWorldReady(() => {
++      const go = () => {
+         el.style.transition = '';            // hand it back to the stylesheet
+         void el.offsetWidth;
+         el.style.opacity = '';
+         el.classList.remove('in');
+-        setTimeout(() => { el.classList.add('hide'); el.classList.remove('over'); then(); }, CARD_FADE);
+-      }, WORLD_CAP, false, afterFilm);
++        setTimeout(() => { el.classList.add('hide'); el.classList.remove('over', 'under'); if (!under) then(); }, CARD_FADE);
++      };
++      whenWorldReady(under ? () => { el.classList.add('under'); then(); forceDraw = Math.max(forceDraw, 3); underDrawn(go); } : go, WORLD_CAP, false, afterFilm);
+     }, CARD_HOLD);
+   };
+   if (goingDark) return cover();     // (25 Dec 2026: the screen is black already, under goDark's cover: nothing to fade to, and the title must not be seen through a card half up as that cover goes)
+@@ -24672,7 +24679,7 @@
+     queueVoice();                  // his own voice, two seconds in
+     autosave(true);                // the run is recorded from its first moment
+     markReached(CH_KEY);           // and the chapter is open in the selector from now on (v5.12)
+-  }, !!intro, !!(intro && CH.cardOver));   // v19.0: after a film, the card says no "Loading…"; v33.0 (seam 103): over the picture
++  }, !!intro, !!(intro && CH.cardOver), !intro && CH.playUnder === true);   // v19.0: after a film, the card says no "Loading…"; v33.0 (seam 103): over the picture; v35.0 (seam 118): play begins under it
+ 
+   /* v8.2: BEFORE the branch, not inside the film's arm. This used to sit
+      below, on the film path only — so a chapter entered with no film (the

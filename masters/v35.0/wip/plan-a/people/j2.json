@@ -1,0 +1,103 @@
+{
+ "head": "brief2.head.md",
+ "sets": [
+  {
+   "sc": "phone",
+   "new": "/tmp/enc-farm/25042510-PLANA/files/judge3_new_phone",
+   "old": "/tmp/enc-farm/25040903-PLANA/files/judge2_old_phone",
+   "n": 9,
+   "k": 0.42,
+   "moments": [
+    [
+     "endA",
+     36.6,
+     38.6,
+     "he talks to you, and is quiet for a moment"
+    ],
+    [
+     "endA",
+     44.0,
+     45.8,
+     "he turns from you and sets off"
+    ],
+    [
+     "endB",
+     32.0,
+     33.8,
+     "he turns from you and sets off"
+    ],
+    [
+     "endC",
+     13.9,
+     15.7,
+     "he walks away"
+    ]
+   ]
+  },
+  {
+   "sc": "desk",
+   "new": "/tmp/enc-farm/25042510-PLANA/files/desk_all",
+   "old": "/tmp/enc-farm/25040903-PLANA/files/judge2_old_desk",
+   "n": 9,
+   "k": 0.95,
+   "crop": [
+    400,
+    940
+   ],
+   "moments": [
+    [
+     "endA",
+     42.6,
+     44.4,
+     "he ends what he says to you and stands"
+    ],
+    [
+     "endA",
+     44.0,
+     45.8,
+     "he turns from you and sets off"
+    ],
+    [
+     "endD",
+     27.1,
+     28.9,
+     "he turns from you and sets off"
+    ],
+    [
+     "endD",
+     29.0,
+     30.8,
+     "he walks away"
+    ]
+   ],
+   "wrap": 5
+  },
+  {
+   "sc": "side",
+   "file": "desk",
+   "new": "/tmp/enc-farm/25042510-PLANA/files/judge3_new_side",
+   "old": "/tmp/enc-farm/25040903-PLANA/files/judge2_old_side",
+   "n": 9,
+   "k": 0.6,
+   "crop": [
+    200,
+    1080
+   ],
+   "moments": [
+    [
+     "endA",
+     45.9,
+     47.7,
+     "he walks past, seen from beside"
+    ],
+    [
+     "endB",
+     33.6,
+     35.4,
+     "he walks past, seen from beside"
+    ]
+   ],
+   "wrap": 5
+  }
+ ]
+}

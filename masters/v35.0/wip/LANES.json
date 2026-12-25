@@ -1,0 +1,78 @@
+{
+ "H-BODY": {
+  "agent": "a7521930ba18a4575",
+  "folder": "h-body"
+ },
+ "DESK A": {
+  "agent": "a798cf20deecfd399",
+  "folder": "desk-a"
+ },
+ "F-CAST": {
+  "agent": "a047fc90b58d75df8",
+  "folder": "f-cast"
+ },
+ "H-LIGHT": {
+  "agent": "aa28149211c214465",
+  "folder": "h-light5"
+ },
+ "CITY": {
+  "agent": "a03495741a4962077",
+  "folder": "city"
+ },
+ "H-LOAD": {
+  "agent": "ae4d3ef9263b4058b",
+  "folder": "h-load"
+ },
+ "H-OWED": {
+  "agent": "a6371b9edca4eab84",
+  "folder": "h-owed"
+ },
+ "H-SPEED": {
+  "agent": "a11229f0d9b841ae9",
+  "folder": "h-speed"
+ },
+ "PLAN-C": {
+  "agent": "a2d68458a92931144",
+  "folder": "plan-c"
+ },
+ "PLAN-B": {
+  "agent": "a64bba4dc9a354f88",
+  "folder": "plan-b"
+ },
+ "DESK B": {
+  "agent": "a102e15bd27cb4488",
+  "folder": "desk-b"
+ },
+ "L-CAM": {
+  "agent": "aaa453d640d21048c",
+  "folder": "l-cam"
+ },
+ "PLAN-A": {
+  "agent": "a64367590636dada9",
+  "folder": "plan-a"
+ },
+ "E5C4-MOVE": {
+  "agent": "a91897606daf6acf0",
+  "folder": "e5c4-move"
+ },
+ "E5-MOVE": {
+  "agent": "a18169dca6d3e18f3",
+  "folder": "e5-move"
+ },
+ "L-TOOLS": {
+  "agent": "a6744a97f2c63f65f",
+  "folder": "l-tools"
+ },
+ "L-NET": {
+  "agent": "ac21ce899434b78cf",
+  "folder": "l-net"
+ },
+ "H-FARM": {
+  "agent": "a48ac8ca4d6756ae5",
+  "folder": "h-farm"
+ },
+ "H-BAG": {
+  "agent": "acd9d7b81eaa96cfb",
+  "folder": "hunt2-bag"
+ }
+}

@@ -1,0 +1,121 @@
+diff --git a/masters/up/e3c1/parts/endings.js b/masters/up/e3c1/parts/endings.js
+index aba3e97..b09cddb 100644
+--- a/masters/up/e3c1/parts/endings.js
++++ b/masters/up/e3c1/parts/endings.js
+@@ -25,8 +25,9 @@
+           rack = { x: R.x + 0.15, y: 1.62, z: R.z + 1.4 }, yard = { x: 0.6, y: 1.62, z: 8.6 };
+     const RD = stage.RDOOR, door = { x: RD.x + 0.05, y: EYE, z: RD.z - 0.6 };      // just inside the room's door
+     // the wai: the head goes down and comes up
+-    pitchTo(T, T + 0.8, s.pitchX, -0.55, smoothK);
+-    pitchTo(T + 0.8, T + 1.7, -0.55, 0.0, smoothK);
++    pitchTo(T, T + 0.95, s.pitchX, -0.70, smoothK);
++    pitchTo(T + 0.95, T + 1.9, -0.70, 0.20, smoothK);
++    pitchTo(T + 1.9, T + 3.1, 0.20, 0.0, smoothK); api.lens(T + 1.9, T + 3.1, NEAR, FAR, smoothK);
+     sfx(T + 0.3, 'e3bell', 0.4);
+     /* v19.1 (Chad: "the player should also have a 'Thank you, Ajahn Krukai.'
+        voiceline play while the camera bows, before leaving the sakyant room
+@@ -40,7 +41,7 @@
+        to the sala floor before he walks */
+     const up = { x: p0.x - 0.15, y: stage.DAIS_TOP + 1.58, z: p0.z + 0.25 };
+     const down = { x: p0.x - 0.35, y: EYE, z: stage.DAIS.z + stage.DAIS.d / 2 + 0.55 };
+-    camTo(T + 1.9, T + 3.1, p0, up, smoothK);
++    camTo(T + 1.9, T + 3.1, aside(api, s), up, smoothK);
+     yawTo(T + 1.9, T + 3.4, s.yawRot, faceFrom(p0.x, p0.z, door.x, door.z), smoothK);
+     sfx(T + 2.0, 'barestep', 0.5);
+     camTo(T + 3.1, T + 3.9, up, down, smoothK);
+@@ -87,13 +88,24 @@
+     return T + 30.9;
+   }
+ 
++  /* (v35.0) How far a page is from a wide one: nothing at all where it is wider than it is tall (every shot there is what it was, to the bit), all of it on a phone held
++     upright, which sees the middle third of a shot: what a shot needs and a phone loses at its sides is brought in by this much. */
++  const narrowOf = api => { const k = Math.min(1, Math.max(0, (1 - api.camera.aspect) / 0.35)); return k * k * (3 - 2 * k); };
++  /* (v35.0) CLOSER ON HIM, HIS LAP UNDER THE PICTURE'S EDGE. The take he waits in was made on a slimmer body: in his wide trousers both hands hang 5 to 20 cm inside the thighs, and the fingertips came
++     out through the cloth at the bottom of every one of these pictures. His takes are played as they come (no arm of his is bent for it): the lens comes in as he speaks, its upper edge where it was, and
++     goes back as you stand. NEAR: the lens in degrees; UPTO: how far the eye looks up, so that the upper edge stays. */
++  const FAR = 72, NEAR = 56, UPTO = 0.2625;
++  /* where he sits through an ending: his own place, and on a phone a hand's breadth (14 cm) to the left of it */
++  function aside(api, s) { const p = P0(s); p.x -= 0.137 * narrowOf(api); return p; }
+   function opening(api, s) {
+-    const { step, yawTo, pitchTo, faceFrom, smoothK, stage, handsRoot } = api;
++    const { step, camTo, yawTo, pitchTo, faceFrom, smoothK, stage, handsRoot } = api;
+     const p0 = P0(s), A = stage.AJ;
+     step(0, () => { handsRoot.visible = false; stage.ajarnFace(true); stage.myShoes.visible = true; });
++    /* (v35.0) on a phone he sits a hand's breadth to the side the master leans to as he speaks, square to the wall as before: straight before him, the edge went through his eye each time he did */
++    if (narrowOf(api)) camTo(0, 1.0, p0, aside(api, s), smoothK);
+     yawTo(0, 1.0, s.yawRot, faceFrom(p0.x, p0.z, A.x, A.z), smoothK);
+-    pitchTo(0, 1.0, s.pitchX, 0.14, smoothK);
+-    s.yawRot = faceFrom(p0.x, p0.z, A.x, A.z); s.pitchX = 0.14;
++    pitchTo(0, 1.2, s.pitchX, UPTO, smoothK); api.lens(0, 1.2, FAR, NEAR, smoothK);
++    s.yawRot = faceFrom(p0.x, p0.z, A.x, A.z); s.pitchX = UPTO;
+   }
+   function ending(c, api, T) {
+     const { step, sfx, sfxFade, fade, handsRoot } = api;
+diff --git a/src/chapters/e3/e3c1.js b/src/chapters/e3/e3c1.js
+index 49c3139..a3c9962 100644
+--- a/src/chapters/e3/e3c1.js
++++ b/src/chapters/e3/e3c1.js
+@@ -5984,8 +5984,9 @@ vec3 frameCol(float d, vec2 q, float w){ float t = d / w;
+           rack = { x: R.x + 0.15, y: 1.62, z: R.z + 1.4 }, yard = { x: 0.6, y: 1.62, z: 8.6 };
+     const RD = stage.RDOOR, door = { x: RD.x + 0.05, y: EYE, z: RD.z - 0.6 };      // just inside the room's door
+     // the wai: the head goes down and comes up
+-    pitchTo(T, T + 0.8, s.pitchX, -0.55, smoothK);
+-    pitchTo(T + 0.8, T + 1.7, -0.55, 0.0, smoothK);
++    pitchTo(T, T + 0.95, s.pitchX, -0.70, smoothK);
++    pitchTo(T + 0.95, T + 1.9, -0.70, 0.20, smoothK);
++    pitchTo(T + 1.9, T + 3.1, 0.20, 0.0, smoothK); api.lens(T + 1.9, T + 3.1, NEAR, FAR, smoothK);
+     sfx(T + 0.3, 'e3bell', 0.4);
+     /* v19.1 (Chad: "the player should also have a 'Thank you, Ajahn Krukai.'
+        voiceline play while the camera bows, before leaving the sakyant room
+@@ -5999,7 +6000,7 @@ vec3 frameCol(float d, vec2 q, float w){ float t = d / w;
+        to the sala floor before he walks */
+     const up = { x: p0.x - 0.15, y: stage.DAIS_TOP + 1.58, z: p0.z + 0.25 };
+     const down = { x: p0.x - 0.35, y: EYE, z: stage.DAIS.z + stage.DAIS.d / 2 + 0.55 };
+-    camTo(T + 1.9, T + 3.1, p0, up, smoothK);
++    camTo(T + 1.9, T + 3.1, aside(api, s), up, smoothK);
+     yawTo(T + 1.9, T + 3.4, s.yawRot, faceFrom(p0.x, p0.z, door.x, door.z), smoothK);
+     sfx(T + 2.0, 'barestep', 0.5);
+     camTo(T + 3.1, T + 3.9, up, down, smoothK);
+@@ -6046,13 +6047,24 @@ vec3 frameCol(float d, vec2 q, float w){ float t = d / w;
+     return T + 30.9;
+   }
+ 
++  /* (v35.0) How far a page is from a wide one: nothing at all where it is wider than it is tall (every shot there is what it was, to the bit), all of it on a phone held
++     upright, which sees the middle third of a shot: what a shot needs and a phone loses at its sides is brought in by this much. */
++  const narrowOf = api => { const k = Math.min(1, Math.max(0, (1 - api.camera.aspect) / 0.35)); return k * k * (3 - 2 * k); };
++  /* (v35.0) CLOSER ON HIM, HIS LAP UNDER THE PICTURE'S EDGE. The take he waits in was made on a slimmer body: in his wide trousers both hands hang 5 to 20 cm inside the thighs, and the fingertips came
++     out through the cloth at the bottom of every one of these pictures. His takes are played as they come (no arm of his is bent for it): the lens comes in as he speaks, its upper edge where it was, and
++     goes back as you stand. NEAR: the lens in degrees; UPTO: how far the eye looks up, so that the upper edge stays. */
++  const FAR = 72, NEAR = 56, UPTO = 0.2625;
++  /* where he sits through an ending: his own place, and on a phone a hand's breadth (14 cm) to the left of it */
++  function aside(api, s) { const p = P0(s); p.x -= 0.137 * narrowOf(api); return p; }
+   function opening(api, s) {
+-    const { step, yawTo, pitchTo, faceFrom, smoothK, stage, handsRoot } = api;
++    const { step, camTo, yawTo, pitchTo, faceFrom, smoothK, stage, handsRoot } = api;
+     const p0 = P0(s), A = stage.AJ;
+     step(0, () => { handsRoot.visible = false; stage.ajarnFace(true); stage.myShoes.visible = true; });
++    /* (v35.0) on a phone he sits a hand's breadth to the side the master leans to as he speaks, square to the wall as before: straight before him, the edge went through his eye each time he did */
++    if (narrowOf(api)) camTo(0, 1.0, p0, aside(api, s), smoothK);
+     yawTo(0, 1.0, s.yawRot, faceFrom(p0.x, p0.z, A.x, A.z), smoothK);
+-    pitchTo(0, 1.0, s.pitchX, 0.14, smoothK);
+-    s.yawRot = faceFrom(p0.x, p0.z, A.x, A.z); s.pitchX = 0.14;
++    pitchTo(0, 1.2, s.pitchX, UPTO, smoothK); api.lens(0, 1.2, FAR, NEAR, smoothK);
++    s.yawRot = faceFrom(p0.x, p0.z, A.x, A.z); s.pitchX = UPTO;
+   }
+   function ending(c, api, T) {
+     const { step, sfx, sfxFade, fade, handsRoot } = api;
+diff --git a/tools/net/allow/e3c1-mend.json b/tools/net/allow/e3c1-mend.json
+new file mode 100644
+index 0000000..fefab0b
+--- /dev/null
++++ b/tools/net/allow/e3c1-mend.json
+@@ -0,0 +1,8 @@
++[
++ {
++  "chapter": "e3c1",
++  "seg": "ending A|ending B|ending C|ending D",
++  "kind": "lens",
++  "why": "the lens comes in on the master as he speaks, his lap under the picture's edge (the fingertips came out through his trousers there), and goes back as the player stands; on an upright phone his whole face stays in the picture as he leans in"
++ }
++]
+\ No newline at end of file

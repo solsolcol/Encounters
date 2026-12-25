@@ -1,0 +1,17 @@
+diff --git a/tools/filmcheck/words.json b/tools/filmcheck/words.json
+index 17c3e45..94f7fec 100644
+--- a/tools/filmcheck/words.json
++++ b/tools/filmcheck/words.json
+@@ -2,5 +2,12 @@
+  { "ch": "e5c5", "words": "#include <map_fragment>", "in": "hueTurn", "why": "a helper of the kit the chapters hand on (one soda bottle in three colours, episode 4 chapter 2): the finale turns no picture's hue" },
+  { "ch": "e5c5", "words": "#include <map_fragment>", "in": "lookD", "why": "Grandmaster Pho's own look, handed on with the kit: he is not in the finale" },
+  { "ch": "e5c5", "words": "#include <tonemapping_fragment>", "in": "lookD", "why": "Grandmaster Pho's own look, handed on with the kit: he is not in the finale" },
++ { "ch": "e5c2", "words": "#include <map_fragment>", "in": "hueTurn", "why": "a helper of the kit the chapters hand on (episode 4 chapter 2's soda bottles): this chapter turns no picture's hue" },
++ { "ch": "e5c3", "words": "#include <map_fragment>", "in": "hueTurn", "why": "a helper of the kit the chapters hand on (episode 4 chapter 2's soda bottles): this chapter turns no picture's hue" },
++ { "ch": "e5c3", "words": "#include <map_fragment>", "in": "lookD", "why": "Grandmaster Pho's own look, handed on with the kit: he is not in this chapter" },
++ { "ch": "e5c3", "words": "#include <tonemapping_fragment>", "in": "lookD", "why": "Grandmaster Pho's own look, handed on with the kit: he is not in this chapter" },
++ { "ch": "e5c4", "words": "#include <map_fragment>", "in": "hueTurn", "why": "a helper of the kit the chapters hand on (episode 4 chapter 2's soda bottles): this chapter turns no picture's hue" },
++ { "ch": "e5c4", "words": "#include <map_fragment>", "in": "lookD", "why": "Grandmaster Pho's own look, handed on with the kit: he is not in this chapter" },
++ { "ch": "e5c4", "words": "#include <tonemapping_fragment>", "in": "lookD", "why": "Grandmaster Pho's own look, handed on with the kit: he is not in this chapter" },
+  { "ch": "e4c5", "words": "vec3 unl = diffuseColor.rgb * uLevel;", "some": true, "why": "the fight's four lights are laid on every lit paint, and these words stand in Grandmaster Pho's own look alone, whose skin takes them too" }
+ ]

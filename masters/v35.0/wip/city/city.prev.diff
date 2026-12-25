@@ -1,0 +1,421 @@
+diff --git a/masters/v33.0/parts/b_world.js b/masters/v33.0/parts/b_world.js
+index 277da8f..44a8c16 100644
+--- a/masters/v33.0/parts/b_world.js
++++ b/masters/v33.0/parts/b_world.js
+@@ -2606,7 +2606,7 @@
+     const CITYGLSL = [
+       'varying vec3 vCityW; varying vec3 vCityL; varying vec3 vCityN; varying vec3 vCityS; varying vec4 vCityI; varying vec4 vCityJ;',
+       'uniform vec4 uCityK; uniform vec4 uCityG;',
+-      CITYSKY,
++      CITYSKY, midGLSL(),
+       'float cityH(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+       'float cityV(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(cityH(i), cityH(i + vec2(1.0, 0.0)), f.x), mix(cityH(i + vec2(0.0, 1.0)), cityH(i + vec2(1.0, 1.0)), f.x), f.y); }',
+       'float cityX(float v, float a, float b, float e) { return smoothstep(a - e, a + e, v) * (1.0 - smoothstep(b - e, b + e, v)); }',
+@@ -2617,20 +2617,24 @@
+       'vec3 cityShade() {',
+       '  float seed = floor(vCityI.x * 4096.0 + 0.5) / 4096.0, lit = vCityI.y, kind = floor(vCityI.w + 0.5);',
+       '  float d = distance(vCityW, cameraPosition);',
+-      '  if (uCityHaze.a > 0.5 && d > 168.0) discard;',
++      '  float mid = uCityHaze.a * uCityG.z;',                                                                  // (the ninth floor's middle distance: b_worldv_middle.js)
++      '  if (uCityHaze.a > 0.5 && d > 168.0 && mid < 0.5) discard;',
+       '  float hk = mix(1.0, 0.55, clamp((vCityW.y - uCityG.x) / 180.0, 0.0, 1.0));',
+       '  float fs = 1.0 - exp(-pow(d * uCityK.x * hk * (1.0 - 0.24 * uCityHaze.a), 2.0));',
+       '  float fl = exp(-pow(d * uCityK.y * hk, 2.0));',
+-      '  float up = uCityHaze.a * smoothstep(100.0, 165.0, d); fs = max(fs, up); fl *= 1.0 - up;',
++      '  float up = (uCityHaze.a - mid) * smoothstep(100.0, 165.0, d); fs = max(mix(fs, min(fs, cityMid(d)), mid), up); fl *= 1.0 - up;',
+       '  vec3 sky = citySky(vCityW);',
+       '  float thing = step(5.5, kind);',
++      '  float farK = mid * smoothstep(108.0, 200.0, d); fs = mix(fs, 1.0, farK * 0.30 * exp(-max(vCityW.y - uCityG.x, 0.0) / 5.0));',
+       '  float low = exp(-max(vCityL.y, 0.0) / 11.0) * (1.0 - thing) * (1.0 - step(0.5, vCityJ.w));',
+       '  float wg = uCityG.y;',
+-      '  vec3 glow = vec3(0.070, 0.058, 0.050) * wg;',
++      '  vec3 glow = vec3(0.070, 0.058, 0.050) * wg * (1.0 + farK * (vCityN.y > 0.5 ? 1.1 : (vCityN.x > 0.5 ? 3.6 : (vCityN.x < -0.5 ? 0.7 : 2.3))) * (0.10 + 1.50 * pow(fract(vCityI.x * 57.3), 1.5)));',
+       '  if (kind > 4.5 && kind < 5.5) {',
+       '    vec3 sc = seed < 0.25 ? vec3(1.0, 0.16, 0.14) : (seed < 0.5 ? vec3(0.25, 0.6, 1.0) : (seed < 0.75 ? vec3(0.25, 1.0, 0.5) : vec3(1.0, 0.9, 0.7)));',
+       '    float su = (abs(vCityN.x) > 0.5 ? vCityL.z : vCityL.x) / vCityS.y, sv = vCityL.y / vCityS.y;',
+       '    float glyph = step(0.42, cityH(floor(vec2(su * 2.6 + seed * 40.0, sv * 3.0)))) * step(0.18, sv) * step(sv, 0.82) * step(abs(su) * vCityS.y, (abs(vCityN.x) > 0.5 ? vCityS.z : vCityS.x) * 0.5 - 0.5);',
++      '    glyph = mix(glyph, smoothstep(0.40, 0.60, cityV(vec2(su * vCityS.y * 1.5 + seed * 40.0, sv * 3.4))) * cityX(sv, 0.16, 0.84, 0.04), mid);',
++      '    glyph = mix(glyph, 0.22 + 0.14 * smoothstep(0.75, 0.55, sv), mid * step(vCityS.z, 0.2));',                                              // (a lit blind, not a sign: b_worldv_middle.js)
+       '    float face = step(abs(vCityN.y), 0.5) * step(0.5, abs(vCityN.z) + abs(vCityN.x) * step(vCityS.x, vCityS.z));',
+       '    return mix(vec3(0.012), sky, fs) + sc * (0.16 + 0.84 * glyph) * face * 0.8 * uCityK.w * fl;',
+       '  }',
+@@ -2699,7 +2703,7 @@
+       '  float sty = fract(seed * 9.13);',
+       '  vec3 paint = mix(mix(cityPaint(seed), vec3(0.16, 0.19, 0.22), office * 0.7), cityRow(seed), own);',
+       '  vec3 alb = mix(paint, paint * 3.8, own);',
+-      '  vec3 lightW = mix(glow * (0.55 + 0.45 * faceK) + vec3(0.17, 0.105, 0.05) * wg * low * mix(0.45, 1.0, front), vec3(faceK * (0.12 + 0.5 * low)), own);',
++      '  vec3 lightW = mix(glow * (0.55 + 0.45 * faceK) + mix(vec3(0.17, 0.105, 0.05), vec3(0.150, 0.110, 0.074), farK) * wg * low * mix(0.45, 1.0, front) * (1.0 + 0.9 * farK), vec3(faceK * (0.12 + 0.5 * low)), own);',
+       '  vec3 lit1 = mix(lightW, lightW * 0.26, own);',
+       '  float st = 0.6 * cityV(vec2(u * 1.9 + seed * 50.0, y * 0.11)) + 0.4 * cityV(vec2(u * 0.33 + seed * 9.0, y * 0.5));',
+       '  float grime = mix(1.0, 0.45 + 0.8 * st, 0.8 - 0.5 * office) * (1.0 - (1.0 - smoothstep(0.0, 2.4, H - y)) * 0.4 * (0.4 + 0.6 * st));',
+@@ -2828,18 +2832,18 @@
+       '  vec3 emit = wc * wx * wy * max(on * br, core * 0.3) * norm * (1.0 - plant) * (1.0 - 0.45 * rail) + em;',
+       '  emit += vec3(0.30, 0.46, 0.85) * wx * wy * tvw * (1.0 - plant) * 0.20 * (0.62 + 0.38 * cityV(vec2(uCityK.z * 3.1, cell.x * 7.0 + cell.y * 13.0)));',
+       '  vec3 emitAvg = wc * avg * (1.0 - corr) + vec3(0.80, 0.95, 1.0) * 0.012 * corr;',
+-      '  return mix(mix(wallc, avgW, small), sky, fs) + (mix(emit, emitAvg, small) + cc * (crown * 0.5 + edge * 0.35)) * uCityK.w * fl;',
++      '  return mix(mix(wallc, avgW, small), sky, fs) + (mix(emit, emitAvg, small) + cc * (crown * 0.5 + edge * 0.35)) * uCityK.w * fl * (1.0 + 0.65 * farK);',
+       '}'].join('\n');
+     function cityMat() {
+       const m = B({ color: 0xffffff, fog: false });
+       m.onBeforeCompile = (sh) => {
+         sh.uniforms.uCityK = { value: CITYK.k }; sh.uniforms.uCityG = { value: CITYK.g }; sh.uniforms.uCitySky = CITYK.skyU; sh.uniforms.uCityHaze = { value: CITYK.hz };
+-        sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aCity; attribute vec4 aCity2;\nvarying vec3 vCityW; varying vec3 vCityL; varying vec3 vCityN; varying vec3 vCityS; varying vec4 vCityI; varying vec4 vCityJ;')
+-          .replace('#include <fog_vertex>', '#include <fog_vertex>\n{ vec4 wq = vec4(transformed, 1.0); vec3 sz = vec3(1.0);\n#ifdef USE_INSTANCING\n sz = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz)); wq = instanceMatrix * wq;\n#endif\n vCityW = (modelMatrix * wq).xyz; vCityL = position * sz; vCityN = normal; vCityS = sz; vCityI = aCity; vCityJ = aCity2; }');
++        sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform vec4 uCityHaze; uniform vec4 uCityG; attribute vec4 aCity; attribute vec4 aCity2;\nvarying vec3 vCityW; varying vec3 vCityL; varying vec3 vCityN; varying vec3 vCityS; varying vec4 vCityI; varying vec4 vCityJ;')
++          .replace('#include <fog_vertex>', '#include <fog_vertex>\n{ vec4 wq = vec4(transformed, 1.0); vec3 sz = vec3(1.0);\n#ifdef USE_INSTANCING\n sz = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz)); wq = instanceMatrix * wq;\n#endif\n vCityW = (modelMatrix * wq).xyz; vCityL = position * sz; vCityN = normal; vCityS = sz; vCityI = aCity; vCityJ = aCity2; }' + midCull());
+         sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + CITYGLSL)
+           .replace('#include <opaque_fragment>', 'outgoingLight = cityShade();\n#include <opaque_fragment>');
+       };
+-      m.customProgramCacheKey = () => 'city55f';
++      m.customProgramCacheKey = () => 'city55g';
+       return m;
+     }
+     /* the blocks: `list` of { x, y, z, w, d, h, ry, seed, lit (the share of its windows lit), tone (0 warm .. 1 cool), crown (0 none; 1 2 3 a lit top; 4 a block
+@@ -2888,7 +2892,7 @@
+           '  float hk = mix(1.0, 0.55, clamp((wp.y - uCityG.x) / 180.0, 0.0, 1.0));',
+           '  float vis = exp(-pow(d * uCityK.y * hk, 2.0));',
+           '  float bl = aL.y > 0.0 ? (fract(uCityK.z / aL.y + aL.z) < 0.42 ? 1.0 : 0.1) : 1.0;',
+-          '  vC = aC * vis * bl * min(1.0, (s * s) / 1.5625) * uCityK.w;',            // (a lamp smaller than the least it is drawn is dimmer by its area)
++          '  vC = aC * vis * bl * min(1.0, (s * s) / 1.5625) * (aL.x > 5.0 ? min(1.0, 900.0 / (core * core)) : 1.0) * uCityK.w;',            // (a lamp smaller than the least it is drawn is dimmer by its area)
+           '}'].join('\n'),
+         fragmentShader: ['varying vec3 vC;',
+           'void main() {',
+@@ -2910,9 +2914,9 @@
+       const g = new THREE.PlaneGeometry(size, size, 48, 48); g.rotateX(-Math.PI / 2); owned.push(g);   // in cells: one piece 3.4 km across has no true depth (runX)
+       /* (R125) from a room it is gone between 230 and 430 m (seen through: the far picture stands behind it there); from the street whole, as it was */
+       const m = new THREE.ShaderMaterial({ fog: false, transparent: true,
+-        uniforms: { uCitySky: CITYK.skyU, uCityHaze: { value: CITYK.hz }, uCityK: { value: CITYK.k }, uRoad: { value: new THREE.Vector2(road[0] - z, road[1]) } },
++        uniforms: { uCitySky: CITYK.skyU, uCityHaze: { value: CITYK.hz }, uCityK: { value: CITYK.k }, uCityG: { value: CITYK.g }, uRoad: { value: new THREE.Vector2(road[0] - z, road[1]) } },
+         vertexShader: 'varying vec3 vW; varying vec2 vP; void main() { vec4 wp = modelMatrix * vec4(position, 1.0); vW = wp.xyz; vP = position.xz; gl_Position = projectionMatrix * viewMatrix * wp; }',
+-        fragmentShader: ['varying vec3 vW; varying vec2 vP; uniform vec4 uCityK; uniform vec2 uRoad;', CITYSKY,
++        fragmentShader: ['varying vec3 vW; varying vec2 vP; uniform vec4 uCityK; uniform vec4 uCityG; uniform vec2 uRoad;', CITYSKY, midGLSL(),
+           'float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+           /* a round light of radius r0 at c, seen through this pixel's footprint (dx, dy: what one pixel covers on the ground) */
+           'float spot(vec2 q, float r0, vec2 dx, vec2 dy) {',
+@@ -2934,14 +2938,14 @@
+           '}',
+           'void main() {',
+           '  float d = distance(vW, cameraPosition);',
+-          '  float fs = 1.0 - exp(-pow(d * uCityK.x, 2.0)), fl = exp(-pow(d * uCityK.y, 2.0));',
++          '  float mid = uCityHaze.a * uCityG.z, fs = 1.0 - exp(-pow(d * uCityK.x, 2.0)), fl = exp(-pow(d * uCityK.y, 2.0)); fs = mix(fs, min(fs, cityMid(d)), mid);',
+           '  vec2 dx = dFdx(vP), dy = dFdy(vP); float foot = max(length(dx), length(dy));',
+           '  vec3 L = lights(vP, vec2(27.0, 92.0), vec2(0.12, 0.03), 0.84, 0.4, 0.0, dx, dy, foot) * 6.7',
+           '         + lights(vP, vec2(118.0, 27.0), vec2(0.03, 0.12), 0.84, 0.4, 1.0, dx, dy, foot) * 6.7',
+           '         + lights(vP, vec2(13.0, 13.0), vec2(0.6, 0.6), 0.16, 0.45, 2.0, dx, dy, foot) * 1.3;',
+           '  L *= step(uRoad.y, abs(vP.y - uRoad.x));',
+           '  float lot = 0.6 + 0.8 * h1(floor(vP / 21.0));',                                 // (roofs and yards: each lot its own dark)
+-          '  gl_FragColor = vec4(mix(vec3(0.011, 0.010, 0.011) * mix(lot, 1.0, clamp(foot / 12.0, 0.0, 1.0)), citySky(vW), fs) + L * uCityK.w * fl, 1.0 - uCityHaze.a * smoothstep(230.0, 430.0, d));',
++          '  gl_FragColor = vec4(mix(vec3(0.011, 0.010, 0.011) * mix(lot, 1.0, clamp(foot / 12.0, 0.0, 1.0)), citySky(vW), fs) + L * uCityK.w * fl, 1.0 - uCityHaze.a * mix(smoothstep(230.0, 430.0, d), smoothstep(400.0, 470.0, d), mid));',
+           '  #include <tonemapping_fragment>',
+           '  #include <colorspace_fragment>',
+           '}'].join('\n') });
+@@ -4105,6 +4109,7 @@
+         const xw = a.X(RIN.D) - dir * 0.1, zw = (a.Z(a.W / 2) + b.Z(b.W / 2)) / 2;
+         o[F] = { x: xw - zL, y: -yF, z: zw + ax, ry: Math.PI / 2, haze: CITY[F === 9 ? 'w55city9' : 'w55city12'].haze }; }
+       return o; })();
++    middleCity();                                                                                          // (the ninth floor's middle distance: b_worldv_middle.js)
+     let upW = null;
+ 
+     /* ================================================================ THE TAXI'S CABIN (R69, 22 Dec 2026: "The car interior is
+@@ -4377,7 +4382,7 @@
+       { const up = at === '9' ? UP55[9] : at === '12' ? UP55[12] : null;
+         if (up !== upW) { upW = up; if (!dayW) ROOM55.k.value = up ? ROOM55.up : 1;
+           if (up) { gUp.position.set(up.x, up.y, up.z); gUp.rotation.y = up.ry; gUp.add(gLs); } else gL.add(gLs);
+-          CITYK.g.x = GY_ROAD + (up ? up.y : 0); if (up) CITYK.hz.set(up.haze[0], up.haze[1], up.haze[2], 1); else CITYK.hz.w = 0; (up ? gUp : gLs).updateMatrixWorld(true); }
++          CITYK.g.x = GY_ROAD + (up ? up.y : 0); CITYK.g.z = at === '9' ? 1 : 0; if (up) CITYK.hz.set(up.haze[0], up.haze[1], up.haze[2], 1); else CITYK.hz.w = 0; (up ? gUp : gLs).updateMatrixWorld(true); }
+         upRight(!!up);
+         /* the far picture's middle is this drawing's own lens */
+         const fg = up ? CITYFAR.g[at === '9' ? 'w55city9' : 'w55city12'] : null; if (fg) { fg.position.copy(_camW); fg.updateMatrixWorld(true); } }
+diff --git a/masters/v33.0/parts/b_worldv_middle.js b/masters/v33.0/parts/b_worldv_middle.js
+new file mode 100644
+index 0000000..5e9c1ec
+--- /dev/null
++++ b/masters/v33.0/parts/b_worldv_middle.js
+@@ -0,0 +1,76 @@
++    /* ================================================================ THE MIDDLE DISTANCE (24 Dec 2026, CITY; R125 "the horizon is empty beyond a certain point. It needs to look full", R137, R153 "still too empty looking, both on
++       ground and the top down view", R156). From the ninth floor the city stopped twice: its blocks went into the haze between 100 and 165 m, and the far picture's houses end three degrees under the eye, so a bare band of haze ran between
++       them right across the window, and the far houses' feet hung over it on one level line. A mist over the feet was tried and refused (it ate lit houses): what was missing is houses. So from the ninth floor the haze goes on slowly
++       (cityMid) instead of closing at 165 m, and every lot that stands empty from there to MIDR metres before the window has a real block on it: three to twelve floors, flats, an office, an old house under tin; a floor set back, a lower wing; stair heads with a lamp
++       over the door, tanks, aerials, a yard's lamp, a lit sign here and there; the streets between them kept open where the city's own lamps run. The nearest of them end where the near roofs do and the last stand over the far houses' feet.
++       What a real one has was read from photographs of Bangkok at night: low dark houses strewn with small bright points, streets as warm gaps, windows far brighter than their walls.
++       Only from the ninth floor (its own group, g9), so the street's films and the twelfth floor's river pay nothing and show what they showed; four drawings, none of them in the soft focus's depth; by day its lights go out with the city's (CITYK.k, CITYK.g) */
++    function midAt() { return { R: 440, C: [LOB.x + 6, ST.porch] }; }                                       // (how far it goes, from the middle of the two rooms' windows)
++    /* how much of a block the haze has at most, seen from the ninth floor: what the far picture's own nearest houses have */
++    function midGLSL() { return 'float cityMid(float d) { return 0.38 + 0.22 * (1.0 - exp(-max(d - 120.0, 0.0) / 170.0)); }'; }
++    /* and a block past the last row left out whole, never cut through (measured from the windows' middle, so nothing comes or goes as the eye moves) */
++    function midCull() { const { R, C } = midAt(); return '\n#ifdef USE_INSTANCING\n if (uCityHaze.a * uCityG.z > 0.5 && distance(instanceMatrix[3].xz, vec2(' + C.map(v => v.toFixed(1)).join(', ') + ')) > ' + R.toFixed(1) + ') gl_Position = vec4(2.0, 2.0, 2.0, 1.0);\n#endif'; }
++    function middleCity() {
++      const U = UP55[9], { R: MIDR, C: MIDC } = midAt(), g = new THREE.Group(), R = rng(55810), CZ = ST.rail, y = GY_DRIVE, list = [], tanks = [], tins = [], lamps = [];
++      g.name = 'the middle distance, seen from the ninth floor'; g.position.set(U.x, U.y, U.z); g.rotation.y = U.ry; g9.add(g);
++      const taken = []; for (const L of ABOVE55.standing) for (const b of L) if ((b.y || 0) <= y + 0.5) taken.push([b.x, b.z, b.w / 2 + 1.5, b.d / 2 + 1.5]);
++      const free = (x, z, w, d) => { for (const q of taken) if (Math.abs(q[0] - x) < q[2] + w / 2 && Math.abs(q[1] - z) < q[3] + d / 2) return false; return true; };
++      const near = (v, step, at) => { const u = ((v - at) % step + step) % step; return Math.min(u, step - u); };
++      const CELL = 30, x0 = LOB.x - 450, x1 = LOB.x + 450;
++      /* one house by its place, of these or of any list; one that is not there is said, never passed over in silence */
++      const place = (x, z, L = list) => { const b = L.find(q => !q.crown && Math.hypot(q.x - x, q.z - z) < 0.5); if (!b) console.warn('the middle distance: no house at ' + x + ', ' + z); return b || null; };
++      for (let gx = x0; gx < x1; gx += CELL) for (let gz = CZ + 60; gz < CZ + 450; gz += CELL) {
++        const r = []; for (let k = 0; k < 16; k++) r.push(R());
++        const w = CELL * (0.56 + 0.34 * r[0]), d = CELL * (0.52 + 0.34 * r[1]); let x = gx + CELL * (0.5 + (r[2] - 0.5) * 0.22), z = gz + CELL * (0.5 + (r[3] - 0.5) * 0.22);
++        const far = Math.hypot(x - MIDC[0], z - MIDC[1]); if (far > MIDR - 6 || far < 150 || Math.abs(x - MIDC[0]) > (z - MIDC[1]) * 3.2 + 40) continue;
++        if (near(x - LOB.x, 118, 59) < w / 2 + 6 && r[4] < 0.9) { const s = ((x - LOB.x - 59) % 118 + 118) % 118 < 59 ? 1 : -1; x += s * (w / 2 + 6 - near(x - LOB.x, 118, 59)); }          // (the streets that run away from the window: kept open)
++        if (near(z - CZ, 92, 46) < d / 2 + 5 && r[15] < 0.8) { const s = ((z - CZ - 46) % 92 + 92) % 92 < 46 ? 1 : -1; z += s * (d / 2 + 5 - near(z - CZ, 92, 46)); }                  // (and those that run across)
++        if (!free(x, z, w, d)) continue;
++        const q = r[5], fl = 3.1 + 0.5 * r[6], n = (q < 0.34 ? 3 : q < 0.62 ? 4 : q < 0.82 ? 5 : q < 0.93 ? 6 + ((r[7] * 2) | 0) : q < 0.985 ? 8 + ((r[7] * 2) | 0) : 10 + ((r[7] * 3) | 0)) + (far > 330 && q < 0.93 ? 1 : 0), h = Math.min(n, far < 235 ? 5 : 99) * fl + 0.9;          // (within 235 m none is drawn over five floors: a tall plain box so near hid the far picture's best houses; what stands on its roof is dealt as if it had them)
++        let seed = Math.round(r[8] * 4096) / 4096, lit = 0.20 + 0.30 * r[9] * (0.6 + 0.4 * r[10]); const office = () => { const ty = (seed * 17.31 % 1) * 0.92; return ty >= 0.44 && ty < 0.67; };
++        if (office()) { if (r[10] < 0.3) lit = 0.95; else for (let k = 0; k < 40 && office(); k++) seed = (seed + 57 / 4096) % 1; }          // (an office's floors are lit whole or not at all, and one with none lit is a blank slab from here: few of them, and those at work)
++        const b = { x, z, y, w, d, h, ry: 0, seed, lit, tone: r[11] * 0.8, crown: 0, front: r[12] < 0.5 ? 4 : 3 }; b.back = 7 - b.front; list.push(b); taken.push([x, z, w / 2 + 0.5, d / 2 + 0.5]);
++        const top = y + h;
++        if (n <= 4 && r[13] < 0.5) { const long = w >= d; tins.push({ x, z, y: top, w: (long ? w : d) + 0.8, d: (long ? d : w) + 0.8, h: 1.6 + 1.2 * r[14], ry: long ? 0 : Math.PI / 2, seed, lit: 0, tone: 0, crown: 9 }); continue; }
++        const mx = Math.max(0, w / 2 - 3.4), mz = Math.max(0, d / 2 - 3.6), sw = 3.4 + 1.4 * R(), sd = 4.2 + 1.8 * R(), sh = 2.8 + 0.7 * R(), lx = (R() - 0.5) * 2 * mx, lz = (R() - 0.5) * 2 * mz, thing = (ox, oz, tw, td, th, o) => list.push(Object.assign({ x: x + ox, z: z + oz, y: top, w: tw, d: td, h: th, ry: 0, seed, lit: 0, tone: 0, crown: 6, front: b.front }, o));
++        thing(lx, lz, sw, sd, sh); if (R() < 0.42) { const wm = R() < 0.4; lamps.push([x + lx + (R() - 0.5) * sw * 0.6, top + 2.3, z + lz - sd / 2 - 0.25, 0.42, ...(wm ? [0.46, 0.30, 0.16] : [0.34, 0.43, 0.40]), 0, 0]); }          // (the lamp over the door on to the roof)
++        const nt = 1 + ((R() * 2.4) | 0); for (let i = 0; i < nt; i++) tanks.push({ x: x + lx - sw / 2 + 0.75 + i * 1.5, z: z + lz + (R() - 0.5) * 1.6, y: top + sh, w: 1.35, d: 1.35, h: 1.6 + 0.7 * R(), ry: 0, seed: R(), lit: 0, tone: 0, crown: 7 });
++        if (n >= 6 && r[15] < 0.55) thing(-lx * 0.7, -lz * 0.6, 4.2, 4.4, 3.8 + 1.2 * R());
++        { const a = R(), c = R(), e = R(), sg = R() < 0.5 ? -1 : 1;                      // (no plain boxes: a floor set back on the roof, a lower wing beside)
++          if (n > 3 && a < 0.34) list.push({ x: x - sg * w * 0.18, z: z + d * 0.12, y: top, w: w * (0.42 + 0.2 * c), d: d * 0.6, h: fl * (e < 0.3 ? 2 : 1) + 0.5, ry: 0, seed, lit: Math.min(0.9, lit * 1.6), tone: b.tone, crown: 0, front: b.front, back: b.back });
++          const ww = 6 + 5 * c, wd = d * (0.55 + 0.3 * e), wx = x + sg * (w / 2 + ww / 2), wz = z - (d - wd) / 2; if (n > 4 && a > 0.5 && near(wx - LOB.x, 118, 59) > ww / 2 + 5 && free(wx + sg * 0.6, wz, ww, wd)) { list.push({ x: wx, z: wz, y, w: ww, d: wd, h: h * (0.42 + 0.25 * e), ry: 0, seed, lit, tone: b.tone, crown: 0, front: b.front, back: b.back }); taken.push([wx, wz, ww / 2 + 0.5, wd / 2 + 0.5]); } }
++        if (r[14] < 0.4 && far < 250) { const mh = 4.5 + 3.5 * R(); thing(-lx, lz * 0.5, 0.32, 0.32, mh); if (n >= 6 && R() < 0.35) lamps.push([x - lx, top + mh, z + lz * 0.5, 0.5, 1.0, 0.10, 0.06, 2.4, R()]); }                         // an aerial's mast, on a few a red lamp
++        if (R() < 0.5) { const sx = R() < 0.5 ? -1 : 1; lamps.push([x + sx * (w / 2 + 0.6), y + 3.6 + 1.6 * R(), z - d / 2 - 0.8, 0.5, ...(R() < 0.55 ? [0.32, 0.43, 0.37] : [0.46, 0.31, 0.17]), 0, 0]); }          // (a yard's lamp at its corner)
++      }
++      /* the streets' lamps, one a side in turn, two in four of them past 300 m, and over every second one the light a lit street lifts into the haze: pale and low (orange and close together, seen along a street between two roofs, they added up and read as small fires: a blind judge, 25 Dec 2026).
++         Then six lit signs on the taller roofs, with no name on any */
++      const seenLamp = (x, z, i) => { const m = Math.hypot(x - MIDC[0], z - MIDC[1]); return m < MIDR && (m < 300 || i % 4 < 2) && free(x, z, 0.4, 0.4); }, LAMP = [0.62, 0.52, 0.315, 0.150, 0, 0], GLOW = [9, 0.026, 0.0170, 0.0100, 0, 0];
++      for (const sx of [-295, -177, -59, 59, 177, 295]) for (let z = CZ + 95, i = 0; z < CZ + 440; z += 27, i++) { const x = LOB.x + sx + (i % 2 ? 4.2 : -4.2); if (seenLamp(x, z, i)) lamps.push([x, y + 7.6, z, ...LAMP]); if (i % 2) lamps.push([LOB.x + sx, y + 11, z, ...GLOW]); }
++      for (let k = 1; k < 5; k++) for (let x = LOB.x - 330, i = 0; x < LOB.x + 331; x += 27, i++) { const z = CZ + 46 + 92 * k + (i % 2 ? 3.6 : -3.6); if (seenLamp(x, z, i)) { lamps.push([x, y + 7.6, z, ...LAMP]); if (i % 2) lamps.push([x, y + 11, CZ + 46 + 92 * k, ...GLOW]); } }
++      { const S = list.filter(b => b.crown === 0 && b.h > 16 && Math.abs(b.x - MIDC[0]) < 230 && Math.hypot(b.x - MIDC[0], b.z - MIDC[1]) > 175); for (let k = 0; k < 6 && S.length; k++) { const b = S.splice((R() * S.length) | 0, 1)[0], up = R() < 0.5, w = up ? 1.7 : Math.min(b.w * 0.7, 7 + 3 * R()), hh = up ? Math.min(b.h * 0.5, 7 + 3 * R()) : 2.1;
++        const sd = up && R() < 0.5 ? -1 : 1, on = k === 4 ? place(-12.9, 449.7) || b : b;                      // (the fifth, a tall blue one, stood on the line of his chin through the whole exchange: it hangs where it is as often seen and never nearer than two hands to a face)
++        list.push(Object.assign({}, on, { x: on.x + (up ? (k === 4 ? 1 : sd) * (on.w / 2 - 1.4) : 0), z: on.z - on.d / 2 - (up ? 0.2 : -0.6), y: up ? y + on.h - hh - 1.2 : y + on.h + 0.5, w, h: hh, d: 0.3, crown: 5, seed: [0.12, 0.62, 0.86, 0.9, 0.3, 0.95][k] })); } }
++      dressed();
++      /* A LITTLE OF EACH SMALL LAMP'S LIGHT on the wall and the roof beside it (a lamp that lights nothing is a disc: the same judge); and none at all where, in some shot of some film, it stood within half a hand of a face (measured in every film, every third second and closer, on both screens: their numbers, in the order they are made above) */
++      const BYFACE = new Set([10, 11, 25, 41, 43, 44, 52, 53, 55, 58, 60, 61, 62, 68]), lit = []; lamps.forEach((L, i) => { if (BYFACE.has(i)) return; lit.push(L); if (L[3] < 0.55 && !L[7]) lit.push([L[0], L[1] - 0.4, L[2] - 1.6, 2.8, L[4] * 0.075, L[5] * 0.075, L[6] * 0.075, 0, 0]); });
++      const off = (b) => (b.x - MIDC[0]) ** 2 + (b.z - MIDC[1]) ** 2; list.sort((a, b) => off(a) - off(b));                                         // (the nearest drawn first: what it hides is not painted for nothing)
++      ABOVE55.mid = { g, blocks: list.length, tanks: tanks.length, tins: tins.length, lamps: lit.length };
++      const M = []; if (list.length) M.push(cityBlocks(g, list, 'the middle distance: its blocks')); if (tanks.length) M.push(cityBlocks(g, tanks, 'the middle distance: its tanks', cityTankGeo())); if (tins.length) M.push(cityBlocks(g, tins, 'the middle distance: its tin roofs', cityRoofGeo()));
++      for (const m of M) m.onBeforeRender = () => {};                       // (left out of the soft focus's own drawing of the depth, by its rule for a thing that draws itself: past three metres its softness no longer grows, and these stand at 165 and more)
++      if (lit.length) cityLamps(g, lit, 'the middle distance: its lamps');
++      /* WHAT THE JUDGE'S EYE STUMBLED ON, one by one (25 Dec 2026), by chances of their own so that every house stands where it stood. (1) From his bed two houses with the same lit corridors, one right behind the other, the same paint: the far one has another paint and turns its windowed face. (2) Three plain brown
++         surfaces beside a face, all the near city's own: the wall whose top floor nobody lives on (beside her cheek in the mirror's film) gets two tenants up there, and what hangs on every such wall, air conditioners, tin over the windows, a pipe or two, and tanks on its roof; the great flat tin roof (under his chin in ending A) its
++         ridge's vent, the turning vents of such roofs, a room on its slope with somebody in it, two tanks, an aerial; the office with no light on (right under his chin in endings A and D) a side of flats, some of them at home. Nothing of theirs is moved or changed: these are laid on them, from the ninth floor alone */
++      function dressed() {
++        const Q = rng(55811), near0 = ABOVE55.standing.flat(), PALE = 292 / 4096, bit = (x, z, y, w, h, d, o) => list.push(Object.assign({ x, z, y, w, d, h, ry: 0, seed: PALE, lit: 0, tone: 0, crown: 6, front: 0 }, o)), tank = (x, z, y, s, h) => tanks.push({ x, z, y, w: s, d: s, h, ry: 0, seed: Math.min(Q(), 0.6), lit: 0, tone: 0, crown: 7 }), blind = (x, z, y, w, h, s) => bit(x, z, y, w, h, 0.10, { crown: 5, seed: s });          // (a blind with a light behind it: a lit sign's own box, a tenth of a metre deep, which the shader fills evenly)
++        { const b = place(-133.4, 330.2); if (b) { const s0 = b.seed; for (const q of list) if (q.seed === s0 && Math.hypot(q.x - b.x, q.z - b.z) < 30) { q.seed = 2316 / 4096; if (q.front) q.front = 4; if (q.back) q.back = 3; } } }
++        { const b = place(42.0, 178.7, near0); if (b) { const f = b.z - b.d / 2, top = (b.y || 0) + b.h, fh = b.h / 6; for (let k = 0; k < 6; k++) for (let n = 0; n < 6; n++) { const u = (n + 0.5) / 6 - 0.5 + (Q() - 0.5) * 0.05, a = Q(), c = Q(); if (a < (k > 3 ? 0.62 : 0.34)) bit(b.x + u * b.w + 1.0, f - 0.24, top - (6 - k) * fh + 0.35 + 0.5 * c, 0.95, 0.68, 0.46);
++              if (Q() < (k > 3 ? 0.55 : 0.25)) tins.push({ x: b.x + u * b.w, z: f - 0.36, y: top - (6 - k) * fh + fh * 0.84, w: 2.1 + 0.8 * c, d: 0.8, h: 0.22, ry: 0, seed: Q(), lit: 0, tone: 0, crown: 9 }); }
++            const bw = 3.0 + 1.6 * (b.seed * 3.17 % 1); for (const [i, k, s] of [[4, 5, 0.91], [1, 5, 0.86]]) blind(b.x - b.w / 2 + (i + 0.5) * bw, f - 0.07, top - (6 - k) * fh + 0.40 * fh, 0.70 * bw, 0.40 * fh, s);
++            for (const u of [-0.47, 0.17, 0.485]) bit(b.x + u * b.w, f - 0.09, top - 0.72 * b.h, 0.17, 0.72 * b.h, 0.16, { seed: 688 / 4096 });
++            for (const u of [0.40, -0.12]) { for (let n = 0; n < 3 - (u < 0); n++) tank(b.x + b.w * u - n * 1.7, f + 2.0, top + 0.9, 1.35, 1.8); bit(b.x + b.w * u - (u < 0 ? 0.85 : 1.7), f + 2.0, top, u < 0 ? 3.5 : 5.2, 0.9, 1.5); } bit(b.x + b.w * 0.05, f + 1.4, top, 0.12, 4.6, 0.12, { seed: 0.4 }); } }
++        { const b = place(107.9, 209.1, near0); if (b) list.push({ x: b.x - b.w / 2 - 0.08, z: b.z, y: b.y || 0, w: 0.14, d: b.d, h: b.h, ry: 0, seed: 36 / 4096, lit: 0.26, tone: 0.3, crown: 0, front: 2, back: 1 }); }
++        { const b = place(73.2, 205.3, near0); if (b) { const y0 = (b.y || 0) + b.h, rise = 2.3, at = (dz) => y0 + rise * (1 - Math.abs(dz) / 11.1) - 0.05; bit(b.x - 1.5, b.z, at(0) - 0.35, 13, 1.05, 1.7, { crown: 9, seed: 0.31 });
++            for (let n = 0; n < 5; n++) tank(b.x - 10.6 + n * 5.1 + Q(), b.z - 4.6 - 0.8 * Q(), at(4.9), 0.95, 1.05); for (let n = 0; n < 2; n++) tank(b.x + 9.3 + n * 1.7, b.z - 2.2, at(2.2) + 0.7, 1.4, 2.0); bit(b.x + 10.1, b.z - 2.2, at(3.0), 3.5, 0.95, 1.6); for (const u of [-7.4, 1.8]) { bit(b.x + u, b.z - 7.6, at(8.9), 3.6, 2.5, 2.8); tins.push({ x: b.x + u, z: b.z - 7.6, y: at(8.9) + 2.5, w: 4.2, d: 3.4, h: 0.5, ry: 0, seed: Q(), lit: 0, tone: 0, crown: 9 }); blind(b.x + u + 0.4, b.z - 9.07, at(8.9) + 1.0, 1.3, 0.85, 0.88); } bit(b.x + 5.6, b.z - 7.4, at(7.4), 0.11, 4.4, 0.11, { seed: 0.4 }); } }
++      }
++    }
+diff --git a/src/chapters/e5/e5c5.js b/src/chapters/e5/e5c5.js
+index 1eb6016..326ed0c 100644
+--- a/src/chapters/e5/e5c5.js
++++ b/src/chapters/e5/e5c5.js
+@@ -5896,7 +5896,7 @@
+     const CITYGLSL = [
+       'varying vec3 vCityW; varying vec3 vCityL; varying vec3 vCityN; varying vec3 vCityS; varying vec4 vCityI; varying vec4 vCityJ;',
+       'uniform vec4 uCityK; uniform vec4 uCityG;',
+-      CITYSKY,
++      CITYSKY, midGLSL(),
+       'float cityH(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+       'float cityV(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(cityH(i), cityH(i + vec2(1.0, 0.0)), f.x), mix(cityH(i + vec2(0.0, 1.0)), cityH(i + vec2(1.0, 1.0)), f.x), f.y); }',
+       'float cityX(float v, float a, float b, float e) { return smoothstep(a - e, a + e, v) * (1.0 - smoothstep(b - e, b + e, v)); }',
+@@ -5907,20 +5907,24 @@
+       'vec3 cityShade() {',
+       '  float seed = floor(vCityI.x * 4096.0 + 0.5) / 4096.0, lit = vCityI.y, kind = floor(vCityI.w + 0.5);',
+       '  float d = distance(vCityW, cameraPosition);',
+-      '  if (uCityHaze.a > 0.5 && d > 168.0) discard;',
++      '  float mid = uCityHaze.a * uCityG.z;',                                                                  // (the ninth floor's middle distance: b_worldv_middle.js)
++      '  if (uCityHaze.a > 0.5 && d > 168.0 && mid < 0.5) discard;',
+       '  float hk = mix(1.0, 0.55, clamp((vCityW.y - uCityG.x) / 180.0, 0.0, 1.0));',
+       '  float fs = 1.0 - exp(-pow(d * uCityK.x * hk * (1.0 - 0.24 * uCityHaze.a), 2.0));',
+       '  float fl = exp(-pow(d * uCityK.y * hk, 2.0));',
+-      '  float up = uCityHaze.a * smoothstep(100.0, 165.0, d); fs = max(fs, up); fl *= 1.0 - up;',
++      '  float up = (uCityHaze.a - mid) * smoothstep(100.0, 165.0, d); fs = max(mix(fs, min(fs, cityMid(d)), mid), up); fl *= 1.0 - up;',
+       '  vec3 sky = citySky(vCityW);',
+       '  float thing = step(5.5, kind);',
++      '  float farK = mid * smoothstep(108.0, 200.0, d); fs = mix(fs, 1.0, farK * 0.30 * exp(-max(vCityW.y - uCityG.x, 0.0) / 5.0));',
+       '  float low = exp(-max(vCityL.y, 0.0) / 11.0) * (1.0 - thing) * (1.0 - step(0.5, vCityJ.w));',
+       '  float wg = uCityG.y;',
+-      '  vec3 glow = vec3(0.070, 0.058, 0.050) * wg;',
++      '  vec3 glow = vec3(0.070, 0.058, 0.050) * wg * (1.0 + farK * (vCityN.y > 0.5 ? 1.1 : (vCityN.x > 0.5 ? 3.6 : (vCityN.x < -0.5 ? 0.7 : 2.3))) * (0.10 + 1.50 * pow(fract(vCityI.x * 57.3), 1.5)));',
+       '  if (kind > 4.5 && kind < 5.5) {',
+       '    vec3 sc = seed < 0.25 ? vec3(1.0, 0.16, 0.14) : (seed < 0.5 ? vec3(0.25, 0.6, 1.0) : (seed < 0.75 ? vec3(0.25, 1.0, 0.5) : vec3(1.0, 0.9, 0.7)));',
+       '    float su = (abs(vCityN.x) > 0.5 ? vCityL.z : vCityL.x) / vCityS.y, sv = vCityL.y / vCityS.y;',
+       '    float glyph = step(0.42, cityH(floor(vec2(su * 2.6 + seed * 40.0, sv * 3.0)))) * step(0.18, sv) * step(sv, 0.82) * step(abs(su) * vCityS.y, (abs(vCityN.x) > 0.5 ? vCityS.z : vCityS.x) * 0.5 - 0.5);',
++      '    glyph = mix(glyph, smoothstep(0.40, 0.60, cityV(vec2(su * vCityS.y * 1.5 + seed * 40.0, sv * 3.4))) * cityX(sv, 0.16, 0.84, 0.04), mid);',
++      '    glyph = mix(glyph, 0.22 + 0.14 * smoothstep(0.75, 0.55, sv), mid * step(vCityS.z, 0.2));',                                              // (a lit blind, not a sign: b_worldv_middle.js)
+       '    float face = step(abs(vCityN.y), 0.5) * step(0.5, abs(vCityN.z) + abs(vCityN.x) * step(vCityS.x, vCityS.z));',
+       '    return mix(vec3(0.012), sky, fs) + sc * (0.16 + 0.84 * glyph) * face * 0.8 * uCityK.w * fl;',
+       '  }',
+@@ -5989,7 +5993,7 @@
+       '  float sty = fract(seed * 9.13);',
+       '  vec3 paint = mix(mix(cityPaint(seed), vec3(0.16, 0.19, 0.22), office * 0.7), cityRow(seed), own);',
+       '  vec3 alb = mix(paint, paint * 3.8, own);',
+-      '  vec3 lightW = mix(glow * (0.55 + 0.45 * faceK) + vec3(0.17, 0.105, 0.05) * wg * low * mix(0.45, 1.0, front), vec3(faceK * (0.12 + 0.5 * low)), own);',
++      '  vec3 lightW = mix(glow * (0.55 + 0.45 * faceK) + mix(vec3(0.17, 0.105, 0.05), vec3(0.150, 0.110, 0.074), farK) * wg * low * mix(0.45, 1.0, front) * (1.0 + 0.9 * farK), vec3(faceK * (0.12 + 0.5 * low)), own);',
+       '  vec3 lit1 = mix(lightW, lightW * 0.26, own);',
+       '  float st = 0.6 * cityV(vec2(u * 1.9 + seed * 50.0, y * 0.11)) + 0.4 * cityV(vec2(u * 0.33 + seed * 9.0, y * 0.5));',
+       '  float grime = mix(1.0, 0.45 + 0.8 * st, 0.8 - 0.5 * office) * (1.0 - (1.0 - smoothstep(0.0, 2.4, H - y)) * 0.4 * (0.4 + 0.6 * st));',
+@@ -6118,18 +6122,18 @@
+       '  vec3 emit = wc * wx * wy * max(on * br, core * 0.3) * norm * (1.0 - plant) * (1.0 - 0.45 * rail) + em;',
+       '  emit += vec3(0.30, 0.46, 0.85) * wx * wy * tvw * (1.0 - plant) * 0.20 * (0.62 + 0.38 * cityV(vec2(uCityK.z * 3.1, cell.x * 7.0 + cell.y * 13.0)));',
+       '  vec3 emitAvg = wc * avg * (1.0 - corr) + vec3(0.80, 0.95, 1.0) * 0.012 * corr;',
+-      '  return mix(mix(wallc, avgW, small), sky, fs) + (mix(emit, emitAvg, small) + cc * (crown * 0.5 + edge * 0.35)) * uCityK.w * fl;',
++      '  return mix(mix(wallc, avgW, small), sky, fs) + (mix(emit, emitAvg, small) + cc * (crown * 0.5 + edge * 0.35)) * uCityK.w * fl * (1.0 + 0.65 * farK);',
+       '}'].join('\n');
+     function cityMat() {
+       const m = B({ color: 0xffffff, fog: false });
+       m.onBeforeCompile = (sh) => {
+         sh.uniforms.uCityK = { value: CITYK.k }; sh.uniforms.uCityG = { value: CITYK.g }; sh.uniforms.uCitySky = CITYK.skyU; sh.uniforms.uCityHaze = { value: CITYK.hz };
+-        sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aCity; attribute vec4 aCity2;\nvarying vec3 vCityW; varying vec3 vCityL; varying vec3 vCityN; varying vec3 vCityS; varying vec4 vCityI; varying vec4 vCityJ;')
+-          .replace('#include <fog_vertex>', '#include <fog_vertex>\n{ vec4 wq = vec4(transformed, 1.0); vec3 sz = vec3(1.0);\n#ifdef USE_INSTANCING\n sz = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz)); wq = instanceMatrix * wq;\n#endif\n vCityW = (modelMatrix * wq).xyz; vCityL = position * sz; vCityN = normal; vCityS = sz; vCityI = aCity; vCityJ = aCity2; }');
++        sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform vec4 uCityHaze; uniform vec4 uCityG; attribute vec4 aCity; attribute vec4 aCity2;\nvarying vec3 vCityW; varying vec3 vCityL; varying vec3 vCityN; varying vec3 vCityS; varying vec4 vCityI; varying vec4 vCityJ;')
++          .replace('#include <fog_vertex>', '#include <fog_vertex>\n{ vec4 wq = vec4(transformed, 1.0); vec3 sz = vec3(1.0);\n#ifdef USE_INSTANCING\n sz = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz)); wq = instanceMatrix * wq;\n#endif\n vCityW = (modelMatrix * wq).xyz; vCityL = position * sz; vCityN = normal; vCityS = sz; vCityI = aCity; vCityJ = aCity2; }' + midCull());
+         sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + CITYGLSL)
+           .replace('#include <opaque_fragment>', 'outgoingLight = cityShade();\n#include <opaque_fragment>');
+       };
+-      m.customProgramCacheKey = () => 'city55f';
++      m.customProgramCacheKey = () => 'city55g';
+       return m;
+     }
+     /* the blocks: `list` of { x, y, z, w, d, h, ry, seed, lit (the share of its windows lit), tone (0 warm .. 1 cool), crown (0 none; 1 2 3 a lit top; 4 a block
+@@ -6178,7 +6182,7 @@
+           '  float hk = mix(1.0, 0.55, clamp((wp.y - uCityG.x) / 180.0, 0.0, 1.0));',
+           '  float vis = exp(-pow(d * uCityK.y * hk, 2.0));',
+           '  float bl = aL.y > 0.0 ? (fract(uCityK.z / aL.y + aL.z) < 0.42 ? 1.0 : 0.1) : 1.0;',
+-          '  vC = aC * vis * bl * min(1.0, (s * s) / 1.5625) * uCityK.w;',            // (a lamp smaller than the least it is drawn is dimmer by its area)
++          '  vC = aC * vis * bl * min(1.0, (s * s) / 1.5625) * (aL.x > 5.0 ? min(1.0, 900.0 / (core * core)) : 1.0) * uCityK.w;',            // (a lamp smaller than the least it is drawn is dimmer by its area)
+           '}'].join('\n'),
+         fragmentShader: ['varying vec3 vC;',
+           'void main() {',
+@@ -6200,9 +6204,9 @@
+       const g = new THREE.PlaneGeometry(size, size, 48, 48); g.rotateX(-Math.PI / 2); owned.push(g);   // in cells: one piece 3.4 km across has no true depth (runX)
+       /* (R125) from a room it is gone between 230 and 430 m (seen through: the far picture stands behind it there); from the street whole, as it was */
+       const m = new THREE.ShaderMaterial({ fog: false, transparent: true,
+-        uniforms: { uCitySky: CITYK.skyU, uCityHaze: { value: CITYK.hz }, uCityK: { value: CITYK.k }, uRoad: { value: new THREE.Vector2(road[0] - z, road[1]) } },
++        uniforms: { uCitySky: CITYK.skyU, uCityHaze: { value: CITYK.hz }, uCityK: { value: CITYK.k }, uCityG: { value: CITYK.g }, uRoad: { value: new THREE.Vector2(road[0] - z, road[1]) } },
+         vertexShader: 'varying vec3 vW; varying vec2 vP; void main() { vec4 wp = modelMatrix * vec4(position, 1.0); vW = wp.xyz; vP = position.xz; gl_Position = projectionMatrix * viewMatrix * wp; }',
+-        fragmentShader: ['varying vec3 vW; varying vec2 vP; uniform vec4 uCityK; uniform vec2 uRoad;', CITYSKY,
++        fragmentShader: ['varying vec3 vW; varying vec2 vP; uniform vec4 uCityK; uniform vec4 uCityG; uniform vec2 uRoad;', CITYSKY, midGLSL(),
+           'float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+           /* a round light of radius r0 at c, seen through this pixel's footprint (dx, dy: what one pixel covers on the ground) */
+           'float spot(vec2 q, float r0, vec2 dx, vec2 dy) {',
+@@ -6224,14 +6228,14 @@
+           '}',
+           'void main() {',
+           '  float d = distance(vW, cameraPosition);',
+-          '  float fs = 1.0 - exp(-pow(d * uCityK.x, 2.0)), fl = exp(-pow(d * uCityK.y, 2.0));',
++          '  float mid = uCityHaze.a * uCityG.z, fs = 1.0 - exp(-pow(d * uCityK.x, 2.0)), fl = exp(-pow(d * uCityK.y, 2.0)); fs = mix(fs, min(fs, cityMid(d)), mid);',
+           '  vec2 dx = dFdx(vP), dy = dFdy(vP); float foot = max(length(dx), length(dy));',
+           '  vec3 L = lights(vP, vec2(27.0, 92.0), vec2(0.12, 0.03), 0.84, 0.4, 0.0, dx, dy, foot) * 6.7',
+           '         + lights(vP, vec2(118.0, 27.0), vec2(0.03, 0.12), 0.84, 0.4, 1.0, dx, dy, foot) * 6.7',
+           '         + lights(vP, vec2(13.0, 13.0), vec2(0.6, 0.6), 0.16, 0.45, 2.0, dx, dy, foot) * 1.3;',
+           '  L *= step(uRoad.y, abs(vP.y - uRoad.x));',
+           '  float lot = 0.6 + 0.8 * h1(floor(vP / 21.0));',                                 // (roofs and yards: each lot its own dark)
+-          '  gl_FragColor = vec4(mix(vec3(0.011, 0.010, 0.011) * mix(lot, 1.0, clamp(foot / 12.0, 0.0, 1.0)), citySky(vW), fs) + L * uCityK.w * fl, 1.0 - uCityHaze.a * smoothstep(230.0, 430.0, d));',
++          '  gl_FragColor = vec4(mix(vec3(0.011, 0.010, 0.011) * mix(lot, 1.0, clamp(foot / 12.0, 0.0, 1.0)), citySky(vW), fs) + L * uCityK.w * fl, 1.0 - uCityHaze.a * mix(smoothstep(230.0, 430.0, d), smoothstep(400.0, 470.0, d), mid));',
+           '  #include <tonemapping_fragment>',
+           '  #include <colorspace_fragment>',
+           '}'].join('\n') });
+@@ -7395,6 +7399,7 @@
+         const xw = a.X(RIN.D) - dir * 0.1, zw = (a.Z(a.W / 2) + b.Z(b.W / 2)) / 2;
+         o[F] = { x: xw - zL, y: -yF, z: zw + ax, ry: Math.PI / 2, haze: CITY[F === 9 ? 'w55city9' : 'w55city12'].haze }; }
+       return o; })();
++    middleCity();                                                                                          // (the ninth floor's middle distance: b_worldv_middle.js)
+     let upW = null;
+ 
+     /* ================================================================ THE TAXI'S CABIN (R69, 22 Dec 2026: "The car interior is
+@@ -7667,7 +7672,7 @@
+       { const up = at === '9' ? UP55[9] : at === '12' ? UP55[12] : null;
+         if (up !== upW) { upW = up; if (!dayW) ROOM55.k.value = up ? ROOM55.up : 1;
+           if (up) { gUp.position.set(up.x, up.y, up.z); gUp.rotation.y = up.ry; gUp.add(gLs); } else gL.add(gLs);
+-          CITYK.g.x = GY_ROAD + (up ? up.y : 0); if (up) CITYK.hz.set(up.haze[0], up.haze[1], up.haze[2], 1); else CITYK.hz.w = 0; (up ? gUp : gLs).updateMatrixWorld(true); }
++          CITYK.g.x = GY_ROAD + (up ? up.y : 0); CITYK.g.z = at === '9' ? 1 : 0; if (up) CITYK.hz.set(up.haze[0], up.haze[1], up.haze[2], 1); else CITYK.hz.w = 0; (up ? gUp : gLs).updateMatrixWorld(true); }
+         upRight(!!up);
+         /* the far picture's middle is this drawing's own lens */
+         const fg = up ? CITYFAR.g[at === '9' ? 'w55city9' : 'w55city12'] : null; if (fg) { fg.position.copy(_camW); fg.updateMatrixWorld(true); } }
+@@ -8472,6 +8477,82 @@
+         const m = new THREE.MeshBasicMaterial({ map: poolTex, color: 0xffb070, transparent: true, opacity: 0.42, depthWrite: false, blending: THREE.AdditiveBlending }); mats.push(m); const o = new THREE.Mesh(q, m); o.name = "the roofs' and the yard's pools of light, seen from a room"; o.renderOrder = 2; g.add(o); }
+       return g;
+     }
++    /* ================================================================ THE MIDDLE DISTANCE (24 Dec 2026, CITY; R125 "the horizon is empty beyond a certain point. It needs to look full", R137, R153 "still too empty looking, both on
++       ground and the top down view", R156). From the ninth floor the city stopped twice: its blocks went into the haze between 100 and 165 m, and the far picture's houses end three degrees under the eye, so a bare band of haze ran between
++       them right across the window, and the far houses' feet hung over it on one level line. A mist over the feet was tried and refused (it ate lit houses): what was missing is houses. So from the ninth floor the haze goes on slowly
++       (cityMid) instead of closing at 165 m, and every lot that stands empty from there to MIDR metres before the window has a real block on it: three to twelve floors, flats, an office, an old house under tin; a floor set back, a lower wing; stair heads with a lamp
++       over the door, tanks, aerials, a yard's lamp, a lit sign here and there; the streets between them kept open where the city's own lamps run. The nearest of them end where the near roofs do and the last stand over the far houses' feet.
++       What a real one has was read from photographs of Bangkok at night: low dark houses strewn with small bright points, streets as warm gaps, windows far brighter than their walls.
++       Only from the ninth floor (its own group, g9), so the street's films and the twelfth floor's river pay nothing and show what they showed; four drawings, none of them in the soft focus's depth; by day its lights go out with the city's (CITYK.k, CITYK.g) */
++    function midAt() { return { R: 440, C: [LOB.x + 6, ST.porch] }; }                                       // (how far it goes, from the middle of the two rooms' windows)
++    /* how much of a block the haze has at most, seen from the ninth floor: what the far picture's own nearest houses have */
++    function midGLSL() { return 'float cityMid(float d) { return 0.38 + 0.22 * (1.0 - exp(-max(d - 120.0, 0.0) / 170.0)); }'; }
++    /* and a block past the last row left out whole, never cut through (measured from the windows' middle, so nothing comes or goes as the eye moves) */
++    function midCull() { const { R, C } = midAt(); return '\n#ifdef USE_INSTANCING\n if (uCityHaze.a * uCityG.z > 0.5 && distance(instanceMatrix[3].xz, vec2(' + C.map(v => v.toFixed(1)).join(', ') + ')) > ' + R.toFixed(1) + ') gl_Position = vec4(2.0, 2.0, 2.0, 1.0);\n#endif'; }
++    function middleCity() {
++      const U = UP55[9], { R: MIDR, C: MIDC } = midAt(), g = new THREE.Group(), R = rng(55810), CZ = ST.rail, y = GY_DRIVE, list = [], tanks = [], tins = [], lamps = [];
++      g.name = 'the middle distance, seen from the ninth floor'; g.position.set(U.x, U.y, U.z); g.rotation.y = U.ry; g9.add(g);
++      const taken = []; for (const L of ABOVE55.standing) for (const b of L) if ((b.y || 0) <= y + 0.5) taken.push([b.x, b.z, b.w / 2 + 1.5, b.d / 2 + 1.5]);
++      const free = (x, z, w, d) => { for (const q of taken) if (Math.abs(q[0] - x) < q[2] + w / 2 && Math.abs(q[1] - z) < q[3] + d / 2) return false; return true; };
++      const near = (v, step, at) => { const u = ((v - at) % step + step) % step; return Math.min(u, step - u); };
++      const CELL = 30, x0 = LOB.x - 450, x1 = LOB.x + 450;
++      /* one house by its place, of these or of any list; one that is not there is said, never passed over in silence */
++      const place = (x, z, L = list) => { const b = L.find(q => !q.crown && Math.hypot(q.x - x, q.z - z) < 0.5); if (!b) console.warn('the middle distance: no house at ' + x + ', ' + z); return b || null; };
++      for (let gx = x0; gx < x1; gx += CELL) for (let gz = CZ + 60; gz < CZ + 450; gz += CELL) {
++        const r = []; for (let k = 0; k < 16; k++) r.push(R());
++        const w = CELL * (0.56 + 0.34 * r[0]), d = CELL * (0.52 + 0.34 * r[1]); let x = gx + CELL * (0.5 + (r[2] - 0.5) * 0.22), z = gz + CELL * (0.5 + (r[3] - 0.5) * 0.22);
++        const far = Math.hypot(x - MIDC[0], z - MIDC[1]); if (far > MIDR - 6 || far < 150 || Math.abs(x - MIDC[0]) > (z - MIDC[1]) * 3.2 + 40) continue;
++        if (near(x - LOB.x, 118, 59) < w / 2 + 6 && r[4] < 0.9) { const s = ((x - LOB.x - 59) % 118 + 118) % 118 < 59 ? 1 : -1; x += s * (w / 2 + 6 - near(x - LOB.x, 118, 59)); }          // (the streets that run away from the window: kept open)
++        if (near(z - CZ, 92, 46) < d / 2 + 5 && r[15] < 0.8) { const s = ((z - CZ - 46) % 92 + 92) % 92 < 46 ? 1 : -1; z += s * (d / 2 + 5 - near(z - CZ, 92, 46)); }                  // (and those that run across)
++        if (!free(x, z, w, d)) continue;
++        const q = r[5], fl = 3.1 + 0.5 * r[6], n = (q < 0.34 ? 3 : q < 0.62 ? 4 : q < 0.82 ? 5 : q < 0.93 ? 6 + ((r[7] * 2) | 0) : q < 0.985 ? 8 + ((r[7] * 2) | 0) : 10 + ((r[7] * 3) | 0)) + (far > 330 && q < 0.93 ? 1 : 0), h = Math.min(n, far < 235 ? 5 : 99) * fl + 0.9;          // (within 235 m none is drawn over five floors: a tall plain box so near hid the far picture's best houses; what stands on its roof is dealt as if it had them)
++        let seed = Math.round(r[8] * 4096) / 4096, lit = 0.20 + 0.30 * r[9] * (0.6 + 0.4 * r[10]); const office = () => { const ty = (seed * 17.31 % 1) * 0.92; return ty >= 0.44 && ty < 0.67; };
++        if (office()) { if (r[10] < 0.3) lit = 0.95; else for (let k = 0; k < 40 && office(); k++) seed = (seed + 57 / 4096) % 1; }          // (an office's floors are lit whole or not at all, and one with none lit is a blank slab from here: few of them, and those at work)
++        const b = { x, z, y, w, d, h, ry: 0, seed, lit, tone: r[11] * 0.8, crown: 0, front: r[12] < 0.5 ? 4 : 3 }; b.back = 7 - b.front; list.push(b); taken.push([x, z, w / 2 + 0.5, d / 2 + 0.5]);
++        const top = y + h;
++        if (n <= 4 && r[13] < 0.5) { const long = w >= d; tins.push({ x, z, y: top, w: (long ? w : d) + 0.8, d: (long ? d : w) + 0.8, h: 1.6 + 1.2 * r[14], ry: long ? 0 : Math.PI / 2, seed, lit: 0, tone: 0, crown: 9 }); continue; }
++        const mx = Math.max(0, w / 2 - 3.4), mz = Math.max(0, d / 2 - 3.6), sw = 3.4 + 1.4 * R(), sd = 4.2 + 1.8 * R(), sh = 2.8 + 0.7 * R(), lx = (R() - 0.5) * 2 * mx, lz = (R() - 0.5) * 2 * mz, thing = (ox, oz, tw, td, th, o) => list.push(Object.assign({ x: x + ox, z: z + oz, y: top, w: tw, d: td, h: th, ry: 0, seed, lit: 0, tone: 0, crown: 6, front: b.front }, o));
++        thing(lx, lz, sw, sd, sh); if (R() < 0.42) { const wm = R() < 0.4; lamps.push([x + lx + (R() - 0.5) * sw * 0.6, top + 2.3, z + lz - sd / 2 - 0.25, 0.42, ...(wm ? [0.46, 0.30, 0.16] : [0.34, 0.43, 0.40]), 0, 0]); }          // (the lamp over the door on to the roof)
++        const nt = 1 + ((R() * 2.4) | 0); for (let i = 0; i < nt; i++) tanks.push({ x: x + lx - sw / 2 + 0.75 + i * 1.5, z: z + lz + (R() - 0.5) * 1.6, y: top + sh, w: 1.35, d: 1.35, h: 1.6 + 0.7 * R(), ry: 0, seed: R(), lit: 0, tone: 0, crown: 7 });
++        if (n >= 6 && r[15] < 0.55) thing(-lx * 0.7, -lz * 0.6, 4.2, 4.4, 3.8 + 1.2 * R());
++        { const a = R(), c = R(), e = R(), sg = R() < 0.5 ? -1 : 1;                      // (no plain boxes: a floor set back on the roof, a lower wing beside)
++          if (n > 3 && a < 0.34) list.push({ x: x - sg * w * 0.18, z: z + d * 0.12, y: top, w: w * (0.42 + 0.2 * c), d: d * 0.6, h: fl * (e < 0.3 ? 2 : 1) + 0.5, ry: 0, seed, lit: Math.min(0.9, lit * 1.6), tone: b.tone, crown: 0, front: b.front, back: b.back });
++          const ww = 6 + 5 * c, wd = d * (0.55 + 0.3 * e), wx = x + sg * (w / 2 + ww / 2), wz = z - (d - wd) / 2; if (n > 4 && a > 0.5 && near(wx - LOB.x, 118, 59) > ww / 2 + 5 && free(wx + sg * 0.6, wz, ww, wd)) { list.push({ x: wx, z: wz, y, w: ww, d: wd, h: h * (0.42 + 0.25 * e), ry: 0, seed, lit, tone: b.tone, crown: 0, front: b.front, back: b.back }); taken.push([wx, wz, ww / 2 + 0.5, wd / 2 + 0.5]); } }
++        if (r[14] < 0.4 && far < 250) { const mh = 4.5 + 3.5 * R(); thing(-lx, lz * 0.5, 0.32, 0.32, mh); if (n >= 6 && R() < 0.35) lamps.push([x - lx, top + mh, z + lz * 0.5, 0.5, 1.0, 0.10, 0.06, 2.4, R()]); }                         // an aerial's mast, on a few a red lamp
++        if (R() < 0.5) { const sx = R() < 0.5 ? -1 : 1; lamps.push([x + sx * (w / 2 + 0.6), y + 3.6 + 1.6 * R(), z - d / 2 - 0.8, 0.5, ...(R() < 0.55 ? [0.32, 0.43, 0.37] : [0.46, 0.31, 0.17]), 0, 0]); }          // (a yard's lamp at its corner)
++      }
++      /* the streets' lamps, one a side in turn, two in four of them past 300 m, and over every second one the light a lit street lifts into the haze: pale and low (orange and close together, seen along a street between two roofs, they added up and read as small fires: a blind judge, 25 Dec 2026).
++         Then six lit signs on the taller roofs, with no name on any */
++      const seenLamp = (x, z, i) => { const m = Math.hypot(x - MIDC[0], z - MIDC[1]); return m < MIDR && (m < 300 || i % 4 < 2) && free(x, z, 0.4, 0.4); }, LAMP = [0.62, 0.52, 0.315, 0.150, 0, 0], GLOW = [9, 0.026, 0.0170, 0.0100, 0, 0];
++      for (const sx of [-295, -177, -59, 59, 177, 295]) for (let z = CZ + 95, i = 0; z < CZ + 440; z += 27, i++) { const x = LOB.x + sx + (i % 2 ? 4.2 : -4.2); if (seenLamp(x, z, i)) lamps.push([x, y + 7.6, z, ...LAMP]); if (i % 2) lamps.push([LOB.x + sx, y + 11, z, ...GLOW]); }
++      for (let k = 1; k < 5; k++) for (let x = LOB.x - 330, i = 0; x < LOB.x + 331; x += 27, i++) { const z = CZ + 46 + 92 * k + (i % 2 ? 3.6 : -3.6); if (seenLamp(x, z, i)) { lamps.push([x, y + 7.6, z, ...LAMP]); if (i % 2) lamps.push([x, y + 11, CZ + 46 + 92 * k, ...GLOW]); } }
++      { const S = list.filter(b => b.crown === 0 && b.h > 16 && Math.abs(b.x - MIDC[0]) < 230 && Math.hypot(b.x - MIDC[0], b.z - MIDC[1]) > 175); for (let k = 0; k < 6 && S.length; k++) { const b = S.splice((R() * S.length) | 0, 1)[0], up = R() < 0.5, w = up ? 1.7 : Math.min(b.w * 0.7, 7 + 3 * R()), hh = up ? Math.min(b.h * 0.5, 7 + 3 * R()) : 2.1;
++        const sd = up && R() < 0.5 ? -1 : 1, on = k === 4 ? place(-12.9, 449.7) || b : b;                      // (the fifth, a tall blue one, stood on the line of his chin through the whole exchange: it hangs where it is as often seen and never nearer than two hands to a face)
++        list.push(Object.assign({}, on, { x: on.x + (up ? (k === 4 ? 1 : sd) * (on.w / 2 - 1.4) : 0), z: on.z - on.d / 2 - (up ? 0.2 : -0.6), y: up ? y + on.h - hh - 1.2 : y + on.h + 0.5, w, h: hh, d: 0.3, crown: 5, seed: [0.12, 0.62, 0.86, 0.9, 0.3, 0.95][k] })); } }
++      dressed();
++      /* A LITTLE OF EACH SMALL LAMP'S LIGHT on the wall and the roof beside it (a lamp that lights nothing is a disc: the same judge); and none at all where, in some shot of some film, it stood within half a hand of a face (measured in every film, every third second and closer, on both screens: their numbers, in the order they are made above) */
++      const BYFACE = new Set([10, 11, 25, 41, 43, 44, 52, 53, 55, 58, 60, 61, 62, 68]), lit = []; lamps.forEach((L, i) => { if (BYFACE.has(i)) return; lit.push(L); if (L[3] < 0.55 && !L[7]) lit.push([L[0], L[1] - 0.4, L[2] - 1.6, 2.8, L[4] * 0.075, L[5] * 0.075, L[6] * 0.075, 0, 0]); });
++      const off = (b) => (b.x - MIDC[0]) ** 2 + (b.z - MIDC[1]) ** 2; list.sort((a, b) => off(a) - off(b));                                         // (the nearest drawn first: what it hides is not painted for nothing)
++      ABOVE55.mid = { g, blocks: list.length, tanks: tanks.length, tins: tins.length, lamps: lit.length };
++      const M = []; if (list.length) M.push(cityBlocks(g, list, 'the middle distance: its blocks')); if (tanks.length) M.push(cityBlocks(g, tanks, 'the middle distance: its tanks', cityTankGeo())); if (tins.length) M.push(cityBlocks(g, tins, 'the middle distance: its tin roofs', cityRoofGeo()));
++      for (const m of M) m.onBeforeRender = () => {};                       // (left out of the soft focus's own drawing of the depth, by its rule for a thing that draws itself: past three metres its softness no longer grows, and these stand at 165 and more)
++      if (lit.length) cityLamps(g, lit, 'the middle distance: its lamps');
++      /* WHAT THE JUDGE'S EYE STUMBLED ON, one by one (25 Dec 2026), by chances of their own so that every house stands where it stood. (1) From his bed two houses with the same lit corridors, one right behind the other, the same paint: the far one has another paint and turns its windowed face. (2) Three plain brown
++         surfaces beside a face, all the near city's own: the wall whose top floor nobody lives on (beside her cheek in the mirror's film) gets two tenants up there, and what hangs on every such wall, air conditioners, tin over the windows, a pipe or two, and tanks on its roof; the great flat tin roof (under his chin in ending A) its
++         ridge's vent, the turning vents of such roofs, a room on its slope with somebody in it, two tanks, an aerial; the office with no light on (right under his chin in endings A and D) a side of flats, some of them at home. Nothing of theirs is moved or changed: these are laid on them, from the ninth floor alone */
++      function dressed() {
++        const Q = rng(55811), near0 = ABOVE55.standing.flat(), PALE = 292 / 4096, bit = (x, z, y, w, h, d, o) => list.push(Object.assign({ x, z, y, w, d, h, ry: 0, seed: PALE, lit: 0, tone: 0, crown: 6, front: 0 }, o)), tank = (x, z, y, s, h) => tanks.push({ x, z, y, w: s, d: s, h, ry: 0, seed: Math.min(Q(), 0.6), lit: 0, tone: 0, crown: 7 }), blind = (x, z, y, w, h, s) => bit(x, z, y, w, h, 0.10, { crown: 5, seed: s });          // (a blind with a light behind it: a lit sign's own box, a tenth of a metre deep, which the shader fills evenly)
++        { const b = place(-133.4, 330.2); if (b) { const s0 = b.seed; for (const q of list) if (q.seed === s0 && Math.hypot(q.x - b.x, q.z - b.z) < 30) { q.seed = 2316 / 4096; if (q.front) q.front = 4; if (q.back) q.back = 3; } } }
++        { const b = place(42.0, 178.7, near0); if (b) { const f = b.z - b.d / 2, top = (b.y || 0) + b.h, fh = b.h / 6; for (let k = 0; k < 6; k++) for (let n = 0; n < 6; n++) { const u = (n + 0.5) / 6 - 0.5 + (Q() - 0.5) * 0.05, a = Q(), c = Q(); if (a < (k > 3 ? 0.62 : 0.34)) bit(b.x + u * b.w + 1.0, f - 0.24, top - (6 - k) * fh + 0.35 + 0.5 * c, 0.95, 0.68, 0.46);
++              if (Q() < (k > 3 ? 0.55 : 0.25)) tins.push({ x: b.x + u * b.w, z: f - 0.36, y: top - (6 - k) * fh + fh * 0.84, w: 2.1 + 0.8 * c, d: 0.8, h: 0.22, ry: 0, seed: Q(), lit: 0, tone: 0, crown: 9 }); }
++            const bw = 3.0 + 1.6 * (b.seed * 3.17 % 1); for (const [i, k, s] of [[4, 5, 0.91], [1, 5, 0.86]]) blind(b.x - b.w / 2 + (i + 0.5) * bw, f - 0.07, top - (6 - k) * fh + 0.40 * fh, 0.70 * bw, 0.40 * fh, s);
++            for (const u of [-0.47, 0.17, 0.485]) bit(b.x + u * b.w, f - 0.09, top - 0.72 * b.h, 0.17, 0.72 * b.h, 0.16, { seed: 688 / 4096 });
++            for (const u of [0.40, -0.12]) { for (let n = 0; n < 3 - (u < 0); n++) tank(b.x + b.w * u - n * 1.7, f + 2.0, top + 0.9, 1.35, 1.8); bit(b.x + b.w * u - (u < 0 ? 0.85 : 1.7), f + 2.0, top, u < 0 ? 3.5 : 5.2, 0.9, 1.5); } bit(b.x + b.w * 0.05, f + 1.4, top, 0.12, 4.6, 0.12, { seed: 0.4 }); } }
++        { const b = place(107.9, 209.1, near0); if (b) list.push({ x: b.x - b.w / 2 - 0.08, z: b.z, y: b.y || 0, w: 0.14, d: b.d, h: b.h, ry: 0, seed: 36 / 4096, lit: 0.26, tone: 0.3, crown: 0, front: 2, back: 1 }); }
++        { const b = place(73.2, 205.3, near0); if (b) { const y0 = (b.y || 0) + b.h, rise = 2.3, at = (dz) => y0 + rise * (1 - Math.abs(dz) / 11.1) - 0.05; bit(b.x - 1.5, b.z, at(0) - 0.35, 13, 1.05, 1.7, { crown: 9, seed: 0.31 });
++            for (let n = 0; n < 5; n++) tank(b.x - 10.6 + n * 5.1 + Q(), b.z - 4.6 - 0.8 * Q(), at(4.9), 0.95, 1.05); for (let n = 0; n < 2; n++) tank(b.x + 9.3 + n * 1.7, b.z - 2.2, at(2.2) + 0.7, 1.4, 2.0); bit(b.x + 10.1, b.z - 2.2, at(3.0), 3.5, 0.95, 1.6); for (const u of [-7.4, 1.8]) { bit(b.x + u, b.z - 7.6, at(8.9), 3.6, 2.5, 2.8); tins.push({ x: b.x + u, z: b.z - 7.6, y: at(8.9) + 2.5, w: 4.2, d: 3.4, h: 0.5, ry: 0, seed: Q(), lit: 0, tone: 0, crown: 9 }); blind(b.x + u + 0.4, b.z - 9.07, at(8.9) + 1.0, 1.3, 0.85, 0.88); } bit(b.x + 5.6, b.z - 7.4, at(7.4), 0.11, 4.4, 0.11, { seed: 0.4 }); } }
++      }
++    }
+     /* ================================================================ THE STREET'S LIFE (R153 and R159, 23 Dec 2026: "The streets is still too empty looking"; R33's "the street alive";
+        the written list docs/research/V33.0-STREET.md): who sells, eats, waits, rides and walks on the pavements either side of the taxi's way, and the small things a Bangkok pavement has beside
+        them. Called from b_world.js (functions only here, so nothing of it is read before it is written). Every place is taken from the street's own table: the kerbs at z 93 and 114, the fronts

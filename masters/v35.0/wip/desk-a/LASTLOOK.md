@@ -1,0 +1,34 @@
+# THE LAST LOOK on 222 (films /root/da/w, sheets ll/): raw notes, worst first later
+phone read so far: open knock mirror mirrorB endA endB(0-3)
+- A 204.8-209.2 both? : AN EMPTY WHITE DOUBLE BED fills the picture while her voice asks "So breakfast is still at seven?": reads as more than two friends. Mend: the wall only, no bed (one line). [MINE]
+- B 146.5-153: "I was pulling your arm and calling your name": in every picture she stands 2 m behind him in the doorway, arms hanging; never touches him. Words against picture. Mend: say it again without the arm.
+- A 75.5-87, B 65.5-77.5, D 78-90 : the mirror alone 11-12 s, nothing moves in it, and the same picture 8 times in 70 s. Mend: slow push into the glass through the thing's long line (one line each) [MINE?]; something moving in the glass (lane).
+- A 196.8 -> 200.0: two pictures of him alike one after another (a jump cut).
+- open 85.2-91.7: his rucksack a third of the picture 6.5 s while she speaks, a finger's nail high.
+- open 92-94: he alone square to the lens, whole, arms hanging, looks into the lens?
+- open 59, 61.5, 66, 68; A 177-181: a black block at the foot of every clerk picture (what is it?)
+- open 23.2-24.8, 26.8-29.5, 35.8-38.8: three times the same picture of him at the taxi's window.
+- open 17.0: his shot begins with half his head cut by the edge
+- mirror 14.3-15.5 phone: she covers his arm: they look shoulder to chest
+- knock 2.3-4.5: her first picture of the night: square, centred, arms like brackets (H-BODY)
+- B 12-18, 22-27, 35-45: she calls him in fear with both arms hanging (H-BODY)
+- C 150-154: road white when the opening was not played in the sitting (H-LIGHT's lead): to be proved
+- B 185.8-191.2: the EMPTY DOUBLE BED again, 5.5 s, under her voice on the telephone: same mend as A's.
+- C 64.7-68: "Zavier, wake up! Wake up!": the glass, then her face with her mouth shut?; and C 107-118 "You told me to shake you", 145 "I asked her to shake me, and she did": NO SHAKE IS SEEN OR FELT. Mend: his view of the glass jolted twice on her two "wake up" (one line). [MINE?]
+- C 70.7-80.3 the glass alone 10 s; C 59.8-66.2 6.7 s
+- C 90.5: she bends forward from the hips with both arms hanging (H-BODY)
+- C 123-144: "Can we just sit down here": they stand through the whole scene beside the sofa
+- B 171.3: her flat open hand big at the left edge as she turns from the desk (H-BODY)
+- C 149-156 road: grey as it should be on my page (which began at C): H-LIGHT's lead not seen here
+- D 12.3-18.6: "Here, take my key card.": no card in the picture, his arms hang, he looks aside. Mend: a second of the key card on the bedside table (lane).
+- D 144-148: "Yes. I knew. I'm sorry.": from below, head bowed, he looks up at the lens from under his brows at 146.3: reads as a threat, not as shame (to look at full size)
+- bridge 37-43: the phone's numbers lie as discs on a phone whose edge is sharp (he has said the bridge is good: leave)
+SEEN FULL SIZE (phone): C 64.5-66.3 the glass stands dead still while she cries "wake up" (no jolt at all): confirmed. D 146.3 eyes up from under a bowed brow, a second: reads as a threat: confirmed. mirror 14.3-15.5: her front lies over his arm in the picture: confirmed. open 60: a black box, unreadable: confirmed. A 199.4 -> 199.9 same angle, a hand nearer: a jump: confirmed. A 206 = the bed: confirmed. open 16.7-17.5 is one swing over the bag to him: fine, struck out.
+- STRUCK OUT: "the glass alone 11 s, eight times": those are the ROUNDS of the playable exchange (his own eyes, the player answers the knocks there); a film without the game shows them bare. Not a fault.
+- 1203: bed centred at e 3.6, lamps at e 2.41 and 4.79 (n 0.22, y 0.9); wall n 0. b2 of mirror: lens (6.45, 0.93), she (5.69,1.39), he (4.72,1.52): both on one line from there.
+- !!! knock 15.5-17.8 DESKTOP: THE CORRIDOR'S LIGHT IS GONE: ceiling flat dark grey, no streaks, walls flat (open 80.6 the same corridor has it all; the phone at the same second has it too). Being compared: 218, 221, 222 (goK.sh, /root/da/kn).
+- C 64.7: her shake IS in the game (y_endings 322: EX.jolt 1.2, the creak, the mirror leans): struck out as "no jolt"; what stays: the film's words "she shook me" are carried by the mirror's jolt only.
+- 02:10 CONFIRMED: the corridor's light on a desktop: 218 has it, 221/222 not (pk/k4.jpg). MAIN believes `render.frontFirst: true` (219) and takes it back to 'people' as a build of its own. MY ORDER: look for its KIND: every film, desktop (and phone): the same chapter with frontFirst true against 'people' (goM.sh -> /root/da/hs/{ff,pp}-{d,p}, changed.py), and 218 against 219 (d218, d219) for "what nobody can see is not drawn". Then the rest of my ten.
+- 02:13 MAIN: cause of the corridor's light: a GLASS draws its picture from an eye as far behind it; from the corridor's end that eye fell past z 40 and worldTick laid the LOBBY's light on the hall (since 219 the glass is drawn before the walls). Mended on the tip. ITS KIND: any second where a glass is in the picture with the lens 20 m or more off, or its eye passes z -40 or 40: say what the machine finds (fr/ffd against fr/ppd; ffp, ppp).
+- MINE NOW, ONE DIFF (before a judge): 2 (no bed: wall and lamp, or the window's dark city), 4, 5, 6, 7, 8 (her single on a phone for the second half of "Okay, this one's mine...", over his shoulder, never straight on, eyes within two thirds), 9 (the lobby's card on the bedside table a second, lit by the lamp, no hand). 3 is DESK B's ("I was calling your name the whole time."). 10 H-BODY's. THEN endings A and B again whole: does each end land?
+- DESIGN: 2 -> E12(3.62,1.46,1.95) to E12(3.85,1.46,1.80) looking at E12(5.62,1.42,0): the still mirror on the wall between the rooms, the lamp's glow. 4 -> lens E6(6.15,1.38,0.44) look E6(5.25,1.36,1.46). 6 -> one sees() with on:/s:/e:. 

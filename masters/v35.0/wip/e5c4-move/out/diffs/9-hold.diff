@@ -1,0 +1,75 @@
+diff --git a/masters/v32.0/parts/c_yfilm.js b/masters/v32.0/parts/c_yfilm.js
+--- a/masters/v32.0/parts/c_yfilm.js
++++ b/masters/v32.0/parts/c_yfilm.js
+@@ -393,9 +393,9 @@
+     const WLK = {};
+     /* (v35.0: `turn` was 0.08 of the ten seconds: half a circle from Ryan to the road in 0.8 s, and the walk begun at its full pace on the frame after. Two seconds and a fifth now, the walk picked up over
+        more than half a second and then at a metre a second. `at` is where the bodies are in the share held (`pos`): a quarter of a second behind it, so a hold let go or taken up again stops and starts nobody in one frame) */
+-    const WLKP = { s0: RS.ryan - 1.0, d0: -0.15, s1: RS.lampA - 0.6, d1: 0.25, turn: 0.22, start: 0.06, lag: 0.22, fill: 10, led: 28, ledV: 0.45, pay: 2.2, payMax: 16, go: 4.3 };
++    const WLKP = { s0: RS.ryan - 1.0, d0: -0.15, s1: RS.lampA - 0.6, d1: 0.25, turn: 0.22, start: 0.06, lag: 0.13, soft: 0.1, eyes: 0.22, fill: 10, led: 28, ledV: 0.45, pay: 2.2, payMax: 16, go: 4.3 };
+     function wkReset() { Object.assign(WLK, { pos: 0, at: 0, eMove: 0, over: null, up: 0, pull: 0, held: false, pressed: false, dist: 0, rDist: 0, rMove: 0, wall: 0, t0: 0, led: 0, paid: 0, owe: 0,
+-                                             upSaid: false, laughed: false, hairOff: 0, done: false, ft: 0, T: null }); }
++                                             upSaid: false, laughed: false, hairOff: 0, done: false, ft: 0, T: null, soft: {}, eyeUp: 0, eyePull: 0 }); }
+     wkReset();
+     /* the share of the hold that is walking (its first share is the turn), and where he and Ryan are on the footway */
+     const wkU = () => { const x = Math.max(0, WLK.at - WLKP.turn), a = WLKP.start; return c01((x < a ? x * x / (2 * a) : x - a / 2) / (1 - WLKP.turn - a / 2)); };
+@@ -418,7 +418,7 @@
+       let h = hF + dH * tk, p = lp(pF, pW, tk);
+       /* up: his eyes to the road ahead; pulled: round over his shoulder toward the tree, as far as a neck turns */
+       const [tx, tz] = roadPos(RS.tree, RS.treeD), hT = Math.atan2(tx - E[0], tz - E[2]);
+-      h += angTo(h, hT) * 0.42 * WLK.pull; p = lp(p, 0.05, WLK.up);
++      h += angTo(h, hT) * 0.42 * WLK.eyePull; p = lp(p, 0.05, WLK.eyeUp);
+       const cp = Math.cos(p);
+       return [E[0] + Math.sin(h) * cp * 3, E[1] + Math.sin(p) * 3, E[2] + Math.cos(h) * cp * 3];
+     }
+@@ -432,6 +432,11 @@
+       return [x + Math.sin(h) * bx, EYE + by, z + Math.cos(h) * bx];
+     }
+     const goAt = () => { const R = TURNAT.ryan; return [R.x, 1.55 - 0.1 * smo(goP().u), R.z]; };       // (from the height his eyes were on already: v35.0)
++    /* LET GO AND TAKEN AGAIN (v35.0). His eyes, his step and Ryan's each went for where they were wanted at full speed from the first frame: 121 to 180 degrees a second in one frame, each time a player let go
++       of the hold or took it again. They set off and arrive as a head and a body do: three small lags one behind another, of `lag` seconds each; and when the hold is over, what is left of them runs out by
++       itself, `x` lags later (a pure function of the film's clock again) */
++    function wkSoft(k, to, dt, lag) { const a = WLK.soft[k] || (WLK.soft[k] = [0, 0, 0]), q = 1 - Math.exp(-dt / lag); a[0] += (to - a[0]) * q; a[1] += (a[0] - a[1]) * q; a[2] += (a[1] - a[2]) * q; return a[2]; }
++    const wkLeft = (a, x) => (a[2] + a[1] * x + a[0] * x * x / 2) * Math.exp(-x);
+     /* THE HOLD'S FRAME (the event calls it every frame it runs: wall time) */
+     function wkHold(k, held) {
+       const now = performance.now() / 1000, dt = WLK.wall ? Math.min(0.1, now - WLK.wall) : 0; WLK.wall = now; if (!WLK.t0) WLK.t0 = now;
+@@ -441,9 +446,10 @@
+       WLK.pos = Math.max(WLK.pos, k);
+       if (WLK.led > 0 && !held) WLK.pos = Math.min(1, WLK.pos + dt * WLKP.ledV / L);
+       /* (each one's own steps by the ground each really covers) */
+-      const s1 = wkS(), r1 = wkRyanAt(); WLK.at += (WLK.pos - WLK.at) * (1 - Math.exp(-dt / WLKP.lag)); const s2 = wkS(), r2 = wkRyanAt(), go = Math.abs(s2 - s1), rGo = Math.hypot(r2[0] - r1[0], r2[1] - r1[1]);
++      const s1 = wkS(), r1 = wkRyanAt(); WLK.at = wkSoft('at', WLK.pos, dt, WLKP.lag); const s2 = wkS(), r2 = wkRyanAt(), go = Math.abs(s2 - s1), rGo = Math.hypot(r2[0] - r1[0], r2[1] - r1[1]);
+       WLK.dist += go; WLK.rDist += rGo;
+-      WLK.eMove += ((go > 0.15 * dt ? 1 : 0) - WLK.eMove) * Math.min(1, dt / 0.25); WLK.rMove += ((rGo > 0.15 * dt ? 1 : 0) - WLK.rMove) * Math.min(1, dt / 0.25);
++      /* (a walk is worn as much as they go: whole from 0.6 m a second) */
++      const e1 = Math.max(dt, 1e-3) * 0.6; WLK.eMove = wkSoft('e', smo(c01(go / e1)), dt, WLKP.soft); WLK.rMove = wkSoft('r', smo(c01(rGo / e1)), dt, WLKP.soft);
+       WLK.held = held;
+       WLK.hairOff = smo(c01((WLK.pos - 0.02) / 0.22));
+       if (was < 0.03 && WLK.pos >= 0.03) sfx54('u54hair', 0.8, 0.2);
+@@ -451,6 +457,7 @@
+       const upTo = (held || WLK.led > 0 || !WLK.pressed) ? 0 : 1;
+       WLK.up += (upTo - WLK.up) * Math.min(1, dt / 0.3);
+       WLK.pull = upTo ? Math.min(1, WLK.pull + dt / 2.6) : Math.max(0, WLK.pull - dt / 0.6);
++      WLK.eyeUp = wkSoft('up', upTo, dt, WLKP.eyes); WLK.eyePull = wkSoft('pull', WLK.pull, dt, WLKP.eyes);
+       if (WLK.up > 0.5 && !WLK.upSaid) { WLK.upSaid = true; sfx54('u54eyesup', 0.9); }
+       if (WLK.up < 0.2 && WLK.upSaid) { WLK.upSaid = false; if (held) sfx54('u54eyesdn', 0.8); }
+       if (WLK.pull > 0.55 && !WLK.laughed) { WLK.laughed = true; sfx54('u54plaugh', 0.95, -0.55); }
+@@ -463,7 +470,7 @@
+     /* where Ryan is on the walk: from under the tree to his side, then along with him (road metres) */
+     function wkRyanAt() { const e = smo(c01((WLK.at - 0.02) / 0.25)); return [lp(RS.ryan, wkS() + 0.3, e), lp(STATION.turn.ryan.d, -0.95, e)]; }
+     /* after the hold: the last of its way run out as the film goes on, `u` seconds after it */
+-    function wkAfter(u) { const O = WLK.over; if (!O) return; const e = Math.exp(-u / WLKP.lag); WLK.at = 1 - (1 - O.at) * e; WLK.rMove = O.r * e; WLK.eMove = O.e * e; }
++    function wkAfter(u) { const O = WLK.over; if (!O) return; WLK.at = 1 - wkLeft(O.at, u / WLKP.lag); WLK.rMove = wkLeft(O.r, u / WLKP.soft); WLK.eMove = wkLeft(O.e, u / WLKP.soft); WLK.eyeUp = wkLeft(O.up, u / WLKP.eyes); WLK.eyePull = wkLeft(O.pull, u / WLKP.eyes); }
+     /* RYAN THROUGH THE ENDING'S FIRST SCENE: facing the tree, turning to him on "Look at me", then at his side on the walk */
+     function wkRyan(t, T) {
+       const P = cast.ryan, R = TURNAT.ryan; if (!P) return;
+@@ -632,7 +639,7 @@
+                at: () => { const s = wkS() - 1.6, [x, z] = roadPos(s, lp(WLKP.d0, WLKP.d1, smo(wkU()))); return { x, y: 0.35, z }; },
+                onHold: wkHold };
+     }
+-    function walkADone() { WLK.pos = 1; if (WLK.at < 0.9) WLK.at = 1; WLK.over = { at: WLK.at, r: WLK.rMove, e: WLK.eMove }; WLK.up = 0; WLK.pull = 0; WLK.hairOff = 1; if (kit && kit.edge) kit.edge(null); }
++    function walkADone() { const S = (k) => (WLK.soft[k] || [0, 0, 0]).slice(), far = WLK.at < 0.9; WLK.pos = 1; if (far) WLK.at = 1; WLK.over = { at: far ? [0, 0, 0] : S('at').map(a => 1 - a), r: S('r'), e: S('e'), up: S('up'), pull: S('pull') }; WLK.up = 0; WLK.pull = 0; WLK.hairOff = 1; if (kit && kit.edge) kit.edge(null); }
+ 
+     /* ================================================================ ENDING B (15 Dec 2026, the tracker's CP7.6; the plan's
+        11 B): "Everybody stop. Stay where you are." He goes back fast, round Ryan, and stands between him and the tree, close,
