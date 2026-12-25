@@ -30,6 +30,9 @@ for p in "$@"; do if [ -e "$p" ] || git ls-files --error-unmatch -- "$p" >/dev/n
 # DOES NOT GO OUT: the scripts this commit changes go through the build's own scan first, a fraction of a second
 js=$(git diff --cached --name-only --diff-filter=AM -- "$@" | grep -E '^(src/.*|masters/v[0-9.]+/parts/.*|tools/.*)\.js$')
 if [ -n "$js" ]; then say=$(node tools/swallowscan.mjs $js 2>&1) || { echo "gitsave: NOT SAVED, the build would refuse it:"; echo "$say" | tail -n 8; git reset -q -- "$@"; exit 3; }; fi
+# (25 Dec 2026, L-CAM's find: a disk that filled for a minute cut the assembling off, the chapter's parts went out without the file they make, and for eight minutes nobody's check could build) A CHAPTER'S PARTS GO OUT
+# WITH THE FILE THEY MAKE: two seconds, asked only when parts or a chapter's file are in the commit
+if git diff --cached --name-only -- "$@" | grep -qE '^masters/(up|v[0-9.]+)/([a-z0-9]+/)?(parts|script|pinned)/|^masters/v[0-9.]+/assemble\.py$|^src/chapters/'; then say=$(python3 -I tools/assemble.py --same --brief 2>&1) || { echo "gitsave: NOT SAVED, a chapter is not the file its parts make (python3 -I tools/assemble.py --chapter <key>):"; echo "$say" | tail -n 6; git reset -q -- "$@"; exit 4; }; fi
 # (25 Dec 2026: a helper's broken command line committed into this tree instead of its own copy, and the next push carried it out. The hook, tools/hooks/pre-commit, laid here, refuses every commit in this tree but this one)
 cmp -s tools/hooks/pre-commit .git/hooks/pre-commit 2>/dev/null || { [ -d .git/hooks ] && cp tools/hooks/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit; }
 ENC_SAVE=1 git commit -q -m "$msg
