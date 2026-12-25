@@ -149,7 +149,7 @@ diff --git a/tools/exam/first.mjs b/tools/exam/first.mjs
 new file mode 100644
 --- /dev/null
 +++ b/tools/exam/first.mjs
-@@ -0,0 +1,29 @@
+@@ -0,0 +1,30 @@
 +#!/usr/bin/env node
 +/* tools/exam/first.mjs · THE FINALE'S FIRST ORDER AND HER ROOM'S FIRST LOOK, ON EVERY PAGE (25 Dec 2026, H-OWED). Two things a whole play passes without a word and an eye sees at once: a press offered while the thing it is about is out of
 +   the picture ("Put your bag down" at his own door, the rack behind the wardrobe: a thud, nothing seen), and a room with somebody in it whose first picture has nobody in it. Each page begins at his room's first moment and at her room's
@@ -168,14 +168,15 @@ new file mode 100644
 +  for (let i = 0; i <= 8; i++) for (let j = 0; j <= 4; j++) for (let k = 0; k <= 4; k++) { const p = [R.X(2.52 - 0.36 + 0.72 * i / 8), 0.02 + 0.45 * j / 4, R.Z(w - 0.46 + 0.42 * k / 4)], v = new c.position.constructor(...p).project(c); n++; if (v.z < 1 && Math.abs(v.x) < 1 && Math.abs(v.y) < 1) { inn++; if (!cut(p)) seen++; } }
 +  return { on, d: +Math.hypot(m.x - h.pos.x, m.z - h.pos.z).toFixed(2), seen: Math.round(100 * seen / n), inn: Math.round(100 * inn / n), words: on ? e.textContent.replace(/\s+/g, ' ').trim() : '', order: E.kitDebug().objective, phase: E.kit.getPhase() }; });
 +for (const pg of PAGES) { let P = null;
-+  try { P = await begin(pg, 'room:n', { x: 1.72, y: 1.62, z: -24.9, ry: -Math.PI / 2 }); await P.go(1.2); const a = await rack(P); say(pg, !a.on || a.seen >= 25, 'his room as play begins: the bag', a.on ? 'OFFERED at once' : 'not offered', a.d, 'm off,', a.seen, '% of the rack in the picture'); await pic(P, pg + '-bag-start');
++  try { P = await begin(pg, 'room:n', { x: 1.72, y: 1.62, z: -24.4, ry: -Math.PI / 2 }); await P.go(1.2); const a = await rack(P); say(pg, !a.on || a.seen >= 25, 'his room as play begins: the bag', a.on ? 'OFFERED at once' : 'not offered', a.d, 'm off,', a.seen, '% of the rack in the picture'); await pic(P, pg + '-bag-start');
 +    /* the thumb held forward, his look on the order's mark, as a player who follows it walks: up to eight seconds */
 +    let b = a, k = 0; const way = [], face = () => P.ev(() => { const E = window.__enc, h = E.kitDebug().waypoint || E.stage.hotspots.find(h => h.id === 'rack').pos; window.__x.face(h.x, h.y ?? 1.2, h.z); return [+E.yaw.position.x.toFixed(2), +E.yaw.position.z.toFixed(2)]; });
 +    if (!b.on) { await face(); if (P.desk) await P.keys.down('w'); else { await P.down(P.W * 0.2, P.H * 0.78, 5); await P.move(P.W * 0.2, P.H * 0.78 - 60, 5); } for (; k < 80 && !b.on; k++) { const q = await face(); if (k % 5 === 0) way.push(q.join(' ')); await P.go(0.1); b = await rack(P); } if (P.desk) await P.keys.up('w'); else await P.up(5); await P.go(0.1); b = await rack(P); }
 +    say(pg, b.on && b.seen >= 25, b.on ? 'offered after ' + (k / 10).toFixed(1) + ' s toward its mark: "' + b.words + '"' : 'NEVER OFFERED in ' + (k / 10).toFixed(1) + ' s, his way ' + way.join(', '), b.d, 'm off,', b.seen, '% of the rack in the picture'); await pic(P, pg + '-bag-offered');
 +    if (b.on) { if (P.desk) await P.key('e'); else { const q = await P.box('#interact .ibadge'); if (q) await P.tap(q[0], q[1]); } await P.go(0.8); const z = await rack(P); say(pg, z.phase !== a.phase, 'pressed: the night stands at', z.phase, '·', z.order); await pic(P, pg + '-bag-down'); }
 +  } catch (e) { say(pg, false, 'his room STOPPED', String(e.stack || e).slice(0, 260)); } if (P) await P.close(); P = null;
-+  try { P = await begin(pg, 'hers:H,P,1'); await P.go(0.3); const see = () => P.ev(() => { const E = window.__enc, C = E.stage.dbg.cast.cheryl, c = E.camera; c.updateMatrixWorld(true); const g = C.group.position, y = E.yaw.rotation.y, s = Math.sin(y) * 0.27, k = Math.cos(y) * 0.27, V = c.position.constructor, pr = (x, h, z) => new V(x, h, z).project(c), L = [[g.x - k, 0.03, g.z + s], [g.x + k, 0.03, g.z - s], [g.x - k, 1.2, g.z + s], [g.x + k, 1.2, g.z - s], [g.x, 1.64, g.z]].map(p => pr(...p)); return { turn: +((y + Math.PI / 2) * 57.3).toFixed(1), x0: +Math.min(...L.map(v => v.x)).toFixed(2), x1: +Math.max(...L.map(v => v.x)).toFixed(2), top: +Math.max(...L.map(v => v.y)).toFixed(2), foot: +Math.min(...L.map(v => v.y)).toFixed(2), on: C.group.visible && !C.hidden }; });
++  /* her room as he comes to it: from the last order of his own (the knock), by the door, both films and the choice between them; and the cut from the film's last picture to his own eyes */
++  try { P = await begin(pg, 'room:n,b,c,l,f,k,H,1', { x: 1.3, y: 1.62, z: -24.4, ry: Math.PI / 2 }); await P.play(async (Q) => Q.s.st === 'play' && /^hers/.test(Q.s.phase || '')); const ry0 = await P.ev(() => window.__enc.yaw.rotation.y); await P.go(0.3); const ry1 = await P.ev(() => window.__enc.yaw.rotation.y); say(pg, Math.abs(ry1 - ry0) < 0.02, 'his first look in her room stands:', ((ry1 - ry0) * 57.3).toFixed(1), 'degrees in its first third of a second'); const see = () => P.ev(() => { const E = window.__enc, C = E.stage.dbg.cast.cheryl, c = E.camera; c.updateMatrixWorld(true); const g = C.group.position, y = E.yaw.rotation.y, s = Math.sin(y) * 0.27, k = Math.cos(y) * 0.27, V = c.position.constructor, pr = (x, h, z) => new V(x, h, z).project(c), L = [[g.x - k, 0.03, g.z + s], [g.x + k, 0.03, g.z - s], [g.x - k, 1.2, g.z + s], [g.x + k, 1.2, g.z - s], [g.x, 1.64, g.z]].map(p => pr(...p)); return { turn: +((y + Math.PI / 2) * 57.3).toFixed(1), x0: +Math.min(...L.map(v => v.x)).toFixed(2), x1: +Math.max(...L.map(v => v.x)).toFixed(2), top: +Math.max(...L.map(v => v.y)).toFixed(2), foot: +Math.min(...L.map(v => v.y)).toFixed(2), on: C.group.visible && !C.hidden }; });
 +    const q = await see(); say(pg, q.on && Math.max(Math.abs(q.x0), Math.abs(q.x1)) < 1, 'her room\'s first look: turned', q.turn, 'degrees, she stands from', q.x0, 'to', q.x1, 'of half the picture, her head at', q.top, 'her feet at', q.foot); await pic(P, pg + '-hers');
 +  } catch (e) { say(pg, false, 'her room STOPPED', String(e.stack || e).slice(0, 260)); } if (P) await P.close(); }
 +console.log(bad ? bad + ' not right' : 'all right'); process.exit(bad ? 1 : 0);
@@ -362,7 +363,7 @@ diff --git a/tools/exam/player.mjs b/tools/exam/player.mjs
 new file mode 100644
 --- /dev/null
 +++ b/tools/exam/player.mjs
-@@ -0,0 +1,177 @@
+@@ -0,0 +1,178 @@
 +/* tools/exam/player.mjs · A PLAYER WITH REAL FINGERS (24 Dec 2026, H-OWED). One page of the built game, opened at its title as he opens it, played by touches (a phone) or by keys and a mouse (a desktop) sent through the browser's own input path, on page.js's one clock.
 +   It plays by what the game itself says is on: the order, the things that can be pressed, the open game and its own account of itself, the window on the screen. What only one chapter has (its rails, its fight, its shooting) is in chapters.mjs. Everything it meets is written down with its moment: log.txt, pictures, result.json. */
 +import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { chromium } from 'playwright'; import { LAUNCH, PAGE } from '../../testlib.mjs';
@@ -373,7 +374,8 @@ new file mode 100644
 +/* a phone's whole screen, the page Samsung's own browser leaves of it with its two bars (Chad's phone: 384 x 650), a desktop's window */
 +export const SCREEN = { phone: [390, 844], small: [384, 650], desktop: [1280, 720] };
 +export class Over extends Error {}      // the run ends here, its reason said
-+const QUIET = /preload|AudioContext|favicon|DevTools|GPU stall|GL Driver Message|swiftshader|willReadFrequently/i;
++/* (v2call, v2ma: chapter 2's two lines, which the engine makes ready at EVERY chapter's question, main.js startDecision: a word on the console, nothing else) */
++const QUIET = /in no pack: v2(call|ma)$|preload|AudioContext|favicon|DevTools|GPU stall|GL Driver Message|swiftshader|willReadFrequently/i;
 +export class Player {
 +  constructor({ dir, screen = 'phone', plan = {}, seed = null, name = '' }) { const desk = screen === 'desktop', [W, H] = SCREEN[screen]; Object.assign(this, { dir, desk, plan, seed, name, n: 0, ne: 0, shots: 0, faults: [], voices: [], said: [], done: new Map(), t0: Date.now(), W, H, fingers: new Map(), saves: {}, trail: [], ends: [], floor: [], reached: new Set(), s: null }); fs.mkdirSync(dir, { recursive: true }); this.file = path.join(dir, 'log.txt'); fs.writeFileSync(this.file, ''); }
 +  log(...a) { const l = [(this.s ? (this.s.vt / 1000).toFixed(1) : '0').padStart(7) + 's', ...a.map(q => typeof q === 'string' ? q : JSON.stringify(q))].join(' '); fs.appendFileSync(this.file, l + '\n'); }
@@ -564,7 +566,7 @@ diff --git a/waystest.mjs b/waystest.mjs
 new file mode 100644
 --- /dev/null
 +++ b/waystest.mjs
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,75 @@
 +#!/usr/bin/env node
 +/* waystest.mjs · A CHAPTER IS THE SAME BY EVERY WAY INTO IT (25 Dec 2026; Chad's R230, "What happened to the hotel room corridor lighting?": chapter 1's burner burned on in every chapter begun from the title, on the ceiling of the finale's
 +   ninth floor, and no check saw it, for each opened its chapter by its address). A player never comes by the address. Each chapter is entered here four ways, on one clock and one row of chances:
@@ -575,33 +577,39 @@ new file mode 100644
 +   and at the same moments of each (its opening, its play as it begins, an ending) two things must be the same as by the address: the scene's own list (its lamps, fog, sky, the light it reflects, the lens, the renderer's tone and exposure, what
 +   the engine still holds for a chapter, the loops still sounding, the page's classes and styles) and the picture, to the bit. Whatever is not is named.
 +     ENC_DIST=<build> node waystest.mjs [<chapter> ...] [--ways list,continue,advance] [--at opening=3,78.5+play+A] [--desk] [--out <dir>] [--nopic]
++     node waystest.mjs <chapter> --lamp [--desk]      what a lamp left behind DOES to a chapter: entered from the title, every moment of it (its opening, each phase of its play, its films, its endings) drawn twice, with the lamps
++                                                    another chapter left as they burn and with them at nothing; each moment that changes is told, its pair of pictures kept
 +   LISTS ALONE need no graphics card (--nopic, any machine: `NODRAW=1`); the pictures want one. Known and meant differences are named in KNOWN, each with its reason. Exit 1 when anything else differs. */
-+import fs from 'node:fs'; import path from 'node:path'; import { chromium } from 'playwright'; import { LAUNCH, PAGE } from './testlib.mjs'; import { hold, start } from './tools/gpu/still.mjs'; import { KEYS, WAY, END } from './tools/net/ways.mjs';
-+const A = process.argv.slice(2), opt = (n, d) => { const i = A.indexOf('--' + n); if (i < 0) return d; const v = A[i + 1]; A.splice(i, 1); return v && !v.startsWith('--') && n !== 'desk' && n !== 'nopic' ? A.splice(i, 1)[0] : true; };
-+const DESK = !!opt('desk', false), NODRAW = process.env.NODRAW === '1', NOPIC = !!opt('nopic', false) || NODRAW, OUT = String(opt('out', process.env.OUT || '/tmp/ways')), WAYS = String(opt('ways', 'list,continue,advance')).split(','), AT = String(opt('at', 'opening=3+play+A')).split('+').map(q => { const [w, t] = q.split('='); return [w, t ? t.split(',').map(Number) : null]; }), L = A.length ? A : KEYS.filter(k => k !== 'ch1'), T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0).padStart(4) + 's', ...a); fs.mkdirSync(OUT, { recursive: true });
++import fs from 'node:fs'; import path from 'node:path'; import { chromium } from 'playwright'; import { LAUNCH, PAGE } from './testlib.mjs'; import { hold, start } from './tools/gpu/still.mjs'; import { KEYS, WAY, END, PLAY } from './tools/net/ways.mjs';
++const A = process.argv.slice(2), opt = (n, d) => { const i = A.indexOf('--' + n); if (i < 0) return d; const v = A[i + 1]; A.splice(i, 1); return v && !v.startsWith('--') && n !== 'desk' && n !== 'nopic' && n !== 'lamp' ? A.splice(i, 1)[0] : true; };
++const DESK = !!opt('desk', false), LAMP = !!opt('lamp', false), NODRAW = process.env.NODRAW === '1', NOPIC = !!opt('nopic', false) || NODRAW, OUT = String(opt('out', process.env.OUT || '/tmp/ways')), WAYS = String(opt('ways', 'list,continue,advance')).split(','), AT = String(opt('at', 'opening=3+play+A')).split('+').map(q => { const [w, t] = q.split('='); return [w, t ? t.split(',').map(Number) : null]; }), L = A.length ? A : KEYS.filter(k => k !== 'ch1'), T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0).padStart(4) + 's', ...a); fs.mkdirSync(OUT, { recursive: true });
 +/* what is different and meant to be: [what, why] */
-+const KNOWN = [[/^info /, 'told, not judged']];
++const KNOWN = [[/^info /, 'told, not judged'], [/^(vision\.wt|press\.calls|grade\.(calls|copied|drawn)|focus\.calls|ahead\..*|people\.frames)$/, 'how often a thing was done, or how long the page has stood: a count, not a state'], [/^style of #wxflash$/, 'the lightning\'s white sheet, put out by every change of chapter: clear, and not on the page'], [/^vision\.mats$/, 'the spirit eye\'s own paints, made once and kept (src/vision.js)'], [/^sources that go round and round$/, 'told by name under loop; a bed fading out counts here a moment longer']];
++/* a loop's loudness is eased on the page's own clock: the same bed, a little further on its way */
++const near = (k, x, y) => { if (/^loop /.test(k)) return Math.abs((+x || 0) - (+y || 0)) < 0.17; const a = /^lamp: /.test(k) && /^burning ([\d.]+)$/.exec(x || ''), b = a && /^burning ([\d.]+)$/.exec(y || ''); return !!b && Math.abs(a[1] - b[1]) <= 0.4 * Math.max(+a[1], +b[1]) + 0.3; };      // (a flame flickers)
++const EYE = +(process.env.EYE || 0.3);      // (hundredths of the picture: a hair or an eyelash a frame further is no other picture; told all the same)
 +const b = await chromium.launch(LAUNCH); let bad = 0;
 +/* the chances are begun again as a chapter's world is built, whichever way it is come to: what it strews about lies the same */
 +const SAME = () => { const T = {}; window.__CHAPTERS__ = new Proxy(T, { set(t, k, v) { const f = v && v.build; if (typeof f === 'function') v.build = function (c) { if (window.__seed) window.__seed(77); return f.call(this, c); }; t[k] = v; return true; } });
 +  const live = window.__live = new Set(), st = AudioBufferSourceNode.prototype.start, sp = AudioBufferSourceNode.prototype.stop; AudioBufferSourceNode.prototype.start = function (...a) { if (this.loop) live.add(this); return st.apply(this, a); }; AudioBufferSourceNode.prototype.stop = function (...a) { live.delete(this); return sp.apply(this, a); }; };
 +/* THE SCENE'S OWN LIST: one line a thing, so that two ways are compared line by line */
 +const LIST = () => { const E = window.__enc, L = {}, r = (v) => typeof v === 'number' ? +v.toFixed(3) : v, put = (k, v) => { let q = k, i = 2; while (q in L) q = k + ' #' + i++; L[q] = typeof v === 'string' ? v : JSON.stringify(v); }, col = (c) => c && c.getHexString ? c.getHexString() : '-', at = (o) => [o.position.x, o.position.y, o.position.z].map(r).join(' '), tex = (t) => t ? (t.isTexture ? (t.image && (t.image.width || 0) + 'x' + (t.image.height || 0)) + ' map ' + t.mapping : col(t)) : 'none';
-+  const S = E.scene, R = E.renderer, C = E.camera, onShow = (o) => { for (let q = o; q; q = q.parent) if (!q.visible) return false; return true; }, lamps = []; S.traverse(o => { if (o.isLight) lamps.push((onShow(o) ? 'burning ' : 'dark ') + o.type + ' ' + col(o.color) + ' ' + r(o.intensity) + (o.distance ? ' reach ' + r(o.distance) : '') + ' at ' + at(o) + (o.castShadow ? ' with shadows' : '')); }); for (const l of lamps.sort()) put('lamp: ' + l, 'there');
-+  for (const o of S.children) put('at the scene\'s top: ' + (o.name || o.type) + (o.isLight ? ' ' + col(o.color) : '') + (o.isMesh || o.isPoints ? ' of ' + (o.geometry.attributes.position || { count: 0 }).count : ''), o.visible ? 'shown' : 'hidden');
++  const S = E.scene, R = E.renderer, C = E.camera, onShow = (o) => { for (let q = o; q; q = q.parent) if (!q.visible) return false; return true; }, lamps = []; S.traverse(o => { if (o.isLight) lamps.push([o.type + ' ' + col(o.color) + (o.distance ? ' reach ' + r(o.distance) : '') + ' at ' + at(o) + (o.castShadow ? ' with shadows' : ''), onShow(o) && o.intensity > 0.002 ? 'burning ' + r(o.intensity) : 'dark']); }); for (const [l, v] of lamps.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] < b[1] ? -1 : 1))) put('lamp: ' + l, v);
++  for (const o of S.children) put('at the scene\'s top: ' + (o.name || o.type) + (o.isLight ? ' ' + col(o.color) : '') + (o.isMesh || o.isPoints ? ' of ' + (o.geometry.attributes.position || { count: 0 }).count : ''), o.isLight ? 'there' : o.visible ? 'shown' : 'hidden');
 +  put('fog', S.fog ? [S.fog.type || (S.fog.isFogExp2 ? 'exp2' : 'fog'), col(S.fog.color), r(S.fog.near), r(S.fog.far), r(S.fog.density)] : null); put('sky', tex(S.background)); put('sky, how strong and how soft', [r(S.backgroundIntensity), r(S.backgroundBlurriness)]); put('what it reflects', tex(S.environment)); put('what it reflects, how strongly', [r(S.environmentIntensity), S.environmentRotation ? [r(S.environmentRotation.x), r(S.environmentRotation.y)] : null]); put('every thing painted over', !!S.overrideMaterial);
 +  put('tone', R.toneMapping); put('exposure', r(R.toneMappingExposure)); put('colours out', R.outputColorSpace); put('shadows', [R.shadowMap.enabled, R.shadowMap.type, R.shadowMap.autoUpdate]); put('pixels', [r(R.getPixelRatio()), R.domElement.width, R.domElement.height]); put('cut planes', [R.clippingPlanes.length, R.localClippingEnabled]); put('order of drawing', R.sortObjects); put('drawing into', R.getRenderTarget() ? 'another sheet' : 'the page'); { const c = R.getClearColor(new (S.children.find(o => o.isLight).color.constructor)()); put('cleared to', [col(c), r(R.getClearAlpha()), R.autoClear]); }
 +  put('lens', [r(C.fov), r(C.near), r(C.far), r(C.zoom), r(C.aspect), C.layers.mask]); put('lens, a cut of it', !!(C.view && C.view.enabled)); for (const [n, o] of [['his eye', C], ['his head', E.yaw], ['his neck', C.parent]]) for (const q of o.children) put(n + ' carries ' + (q.name || q.type), q.visible ? 'shown' : 'hidden');
 +  const flat = (n, v, d = 0) => { if (v === undefined || typeof v === 'function') return; if (v === null || typeof v !== 'object') { put(n, v === null ? 'null' : r(v)); return; } if (d > 3) return; if (Array.isArray(v)) { put(n, v.length > 12 ? v.length + ' of them' : v.map(x => typeof x === 'object' && x ? Object.keys(x).length : r(x))); return; } for (const k of Object.keys(v).sort()) flat(n + '.' + k, v[k], d + 1); };
 +  for (const [n, f] of [['kit', 'kitDebug'], ['vision', 'vision'], ['press', 'press'], ['hush', 'hush'], ['stakes', 'stakes'], ['weather', 'wxState'], ['lens word', 'lens'], ['hands', 'hpose'], ['life bar', 'kitBar'], ['faces', 'faces'], ['people', 'people'], ['ahead', 'ahead'], ['stir', 'smear'], ['grade', 'grade'], ['focus', 'focus']]) { try { if (typeof E[f] === 'function') flat(n, E[f]()); } catch { /* not this chapter's */ } }
 +  try { const P = E.pack(); for (const [k, v] of Object.entries(P.loops || {}).sort()) put('loop ' + k, typeof v === 'object' && v ? r(v.gain ?? v.vol ?? 0) : r(v)); } catch { /* no sound here */ } put('sources that go round and round', window.__live ? window.__live.size : 0);
-+  put('the page\'s classes', [...document.body.classList].sort()); put('the page\'s own style', (document.body.getAttribute('style') || '') + ' | ' + (document.documentElement.getAttribute('style') || '')); for (const e of document.querySelectorAll('body > *[style], #hud *[style], #app > *[style]')) { const s = e.getAttribute('style'); if (s && e.id) put('style of #' + e.id, s.replace(/\s+/g, ' ')); }
++  /* (a style as it is written: its words in order, one blank after a colon; the HUD's own three measures left out: they are written the first time it is placed, and measured again each time) */ const css = (s) => (s || '').split(';').map(q => q.trim().replace(/\s*:\s*/, ':').replace(/\s+/g, ' ')).filter(q => q && !/^--(statsRest|statT|capTop):/.test(q)).sort().join('; ');
++  put('the page\'s classes', [...document.body.classList].sort()); put('the page\'s own style', css(document.body.getAttribute('style')) + ' | ' + css(document.documentElement.getAttribute('style'))); for (const e of document.querySelectorAll('body > *[style], #hud *[style], #app > *[style]')) { const s = css(e.getAttribute('style')); if (s && e.id && !e.classList.contains('hide') && getComputedStyle(e).display !== 'none') put('style of #' + e.id, s); }
 +  put('info programs', R.info.programs ? R.info.programs.length : 0); put('info shapes and sheets on the card', [R.info.memory.geometries, R.info.memory.textures]); return L; };
 +const pull = async (p, js, secs) => { for (let i = 0; i < secs * 4; i++) { if (await p.evaluate((js) => { try { return !!(new Function('E', 'return ' + js))(window.__enc); } catch { return false; } }, js)) return true; await p.evaluate(() => window.__roll(8, 1000 / 30)); await p.waitForTimeout(15); } return false; };
 +const click = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s); if (!e || !e.offsetParent || e.disabled || e.classList.contains('hide')) return false; e.click(); return true; }, sel);
 +/* to a sealed ending of the chapter that stands, by its question's first answer, its film passed over */
-+const toEnding = async (p, key, play = false) => { if (await p.evaluate(() => window.__enc.getState()) === 'cine') { await p.evaluate(() => { const c = window.__enc.cine; c.resume(); c.skip(); }); } if (!await pull(p, "E.getState() === 'play'", 60)) return 'its play never began'; const ph = END[key]; if (ph) await p.evaluate((q) => { const s = window.__enc.stage; if (s.applyPhase) s.applyPhase(q); }, ph); await p.evaluate(() => window.__roll(20)); for (let i = 0; i < 40; i++) { const st = await p.evaluate(() => window.__enc.getState()); if (st === 'decide') break; if (st === 'cine') await p.evaluate(() => { const c = window.__enc.cine; c.resume(); c.skip(); }); else if (st === 'play' && i > 4) await p.evaluate(() => { const E = window.__enc; if (E.decide) E.decide(); }); await p.evaluate(() => window.__roll(20)); }
-+  if (await p.evaluate(() => window.__enc.getState()) !== 'decide') return 'its question never opened'; await p.evaluate(() => window.__enc.pick(0)); if (!await pull(p, "E.getState() === 'cine'", 30)) return 'its ending never began'; return ''; };
++const toEnding = async (p, key, which = 0) => { if (await p.evaluate(() => window.__enc.getState()) === 'cine') { await p.evaluate(() => { const c = window.__enc.cine; c.resume(); c.skip(); }); } if (!await pull(p, "E.getState() === 'play'", 60)) return 'its play never began'; const ph = END[key]; if (ph) await p.evaluate((q) => { const s = window.__enc.stage; if (s.applyPhase) s.applyPhase(q); }, ph); await p.evaluate(() => window.__roll(20)); for (let i = 0; i < 40; i++) { const st = await p.evaluate(() => window.__enc.getState()); if (st === 'decide') break; if (st === 'cine') await p.evaluate(() => { const c = window.__enc.cine; c.resume(); c.skip(); }); else if (st === 'play' && i > 4) await p.evaluate(() => { const E = window.__enc; if (E.decide) E.decide(); }); await p.evaluate(() => window.__roll(20)); }
++  if (await p.evaluate(() => window.__enc.getState()) !== 'decide') return 'its question never opened'; await p.evaluate(() => window.__roll(40)); await p.evaluate((i) => window.__enc.pick(i), which); if (!await pull(p, "E.getState() === 'cine'", 30)) return 'its ending never began'; return ''; };
 +async function comeTo(key, way) { const p = await b.newPage(DESK ? { viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 } : { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true }); p.setDefaultTimeout(240000); p.on('pageerror', e => log(key, way, 'PAGE ERROR', String(e.message).slice(0, 200))); await p.addInitScript(SAME); await hold(p, key, log); if (NODRAW) await p.addInitScript(fs.readFileSync('tools/filmcheck/glstub.js', 'utf8'));
 +  await p.addInitScript(([key, way]) => { if (way === 'address') return; try { localStorage.setItem('mz.encounters.progress', JSON.stringify({ reached: 'e5c5', t: 1 })); if (way === 'continue') localStorage.setItem('mz.encounters.checkpoint', JSON.stringify({ v: 2, ch: key, stats: { sanity: 100, awareness: 50, wisdom: 50 }, inv: { gear: { head: null, neck: null, body: null, hand: null }, bag: Array(10).fill(null) }, choices: {}, done: false, t: 1798159621001 })); } catch { /* no storage */ } }, [key, way]);
 +  await p.goto(PAGE + (way === 'address' ? '?ch=' + key + '&' : '?') + 'opt=lightWarm:0,preroll:0', { waitUntil: 'load', timeout: 240000 }); for (let i = 0; i < 2400 && !(await p.evaluate(() => !!window.__enc && window.__enc.getState() === 'title').catch(() => false)); i++) await p.waitForTimeout(100);
@@ -618,153 +626,348 @@ new file mode 100644
 +    else if (w === 'play') { if (await p.evaluate(() => window.__enc.getState()) === 'cine') await p.evaluate(() => { const c = window.__enc.cine; c.resume(); c.skip(); }); if (!await pull(p, "E.getState() === 'play'", 60)) { log(key, way, 'its play never began'); continue; } await begin('play'); await p.evaluate(() => window.__roll(60)); await take('play'); }
 +    else if (w === 'A') { const no = await toEnding(p, key); if (no) { log(key, way, no); continue; } const d = await p.evaluate(() => window.__enc.cine.dur()); for (const t of T || [+(d * 0.5).toFixed(1)]) { await begin('A' + t); await p.evaluate(u => { const c = window.__enc.cine; c.seek(u); c.resume(); }, Math.max(0, t - 0.4)); await p.evaluate(() => window.__roll(24)); await take('ending-' + t); } } }
 +  return M; }
-+const cmp = await b.newPage(); const pics = (f, g) => cmp.evaluate(async ([a, c]) => { const load = async (s) => { const i = new Image(); i.src = 'data:image/png;base64,' + s; await i.decode(); const x = new OffscreenCanvas(i.width, i.height).getContext('2d'); x.drawImage(i, 0, 0); return x.getImageData(0, 0, i.width, i.height); }; const p = await load(a), q = await load(c); if (p.width !== q.width || p.height !== q.height) return { size: true }; let n = 0, m = 0, x0 = 1e9, x1 = -1, y0 = 1e9, y1 = -1; for (let i = 0; i < p.data.length; i += 4) { const d = Math.max(Math.abs(p.data[i] - q.data[i]), Math.abs(p.data[i + 1] - q.data[i + 1]), Math.abs(p.data[i + 2] - q.data[i + 2])); if (d) { n++; if (d > m) m = d; const k = i / 4, X = k % p.width, Y = (k / p.width) | 0; if (X < x0) x0 = X; if (X > x1) x1 = X; if (Y < y0) y0 = Y; if (Y > y1) y1 = Y; } } return { n, share: +(100 * n / (p.width * p.height)).toFixed(2), most: m, box: n ? [x0, y0, x1, y1] : null }; }, [fs.readFileSync(f).toString('base64'), fs.readFileSync(g).toString('base64')]);
++const cmp = await b.newPage(); const pics = (f, g) => cmp.evaluate(async ([a, c]) => { const load = async (s) => { const i = new Image(); i.src = 'data:image/png;base64,' + s; await i.decode(); const x = new OffscreenCanvas(i.width, i.height).getContext('2d'); x.drawImage(i, 0, 0); return x.getImageData(0, 0, i.width, i.height); }; const p = await load(a), q = await load(c); if (p.width !== q.width || p.height !== q.height) return { size: true }; let n = 0, m = 0, e = 0, x0 = 1e9, x1 = -1, y0 = 1e9, y1 = -1; for (let i = 0; i < p.data.length; i += 4) { const d = Math.max(Math.abs(p.data[i] - q.data[i]), Math.abs(p.data[i + 1] - q.data[i + 1]), Math.abs(p.data[i + 2] - q.data[i + 2])); if (d) { n++; if (d > 6) e++; if (d > m) m = d; const k = i / 4, X = k % p.width, Y = (k / p.width) | 0; if (X < x0) x0 = X; if (X > x1) x1 = X; if (Y < y0) y0 = Y; if (Y > y1) y1 = Y; } } return { n, eye: +(100 * e / (p.width * p.height)).toFixed(2), share: +(100 * n / (p.width * p.height)).toFixed(2), most: m, box: n ? [x0, y0, x1, y1] : null }; }, [fs.readFileSync(f).toString('base64'), fs.readFileSync(g).toString('base64')]);
++/* WHAT A LAMP LEFT BEHIND DOES (--lamp): the chapter from the title, each moment with it and without */
++if (LAMP) { for (const key of L) { let p = null, n = 0; const seen = []; try { p = await comeTo(key, 'list'); const lamps = await p.evaluate(() => { const E = window.__enc; window.__strays = E.scene.children.filter(o => o.isPointLight || o.isSpotLight).filter(o => o.color.getHexString() === 'ff7a26').map(o => [o, o.intensity]); return window.__strays.map(([o, v]) => o.type + ' ' + o.color.getHexString() + ' ' + v.toFixed(1) + ' at ' + [o.position.x, o.position.y, o.position.z].map(q => q.toFixed(1)).join(' ')); }); log(key, 'left at the scene\'s top:', lamps.join('; ') || 'nothing'); let hour = 1e7;
++    const two = async (name) => { const f = []; hour += 1e5; for (const on of [1, 0]) { await p.evaluate(([h, s, on]) => { window.__at(h); window.__seed(s); for (const [o, v] of window.__strays) o.intensity = on ? v : 0.001; }, [hour, hash(key + name), on]); await p.evaluate(() => window.__roll(1, 0)); await p.evaluate((s) => window.__seed(s), hash(key + name)); const s = await p.evaluate(() => window.__shot()); const q = path.join(OUT, `${key}-${name}-${DESK ? 'desk' : 'phone'}-${on ? 'with' : 'without'}.png`); fs.writeFileSync(q, Buffer.from(s.pic, 'base64')); f.push(q); } await p.evaluate(() => { for (const [o, v] of window.__strays) o.intensity = v; }); n++; const q = await pics(...f); if (q.eye > EYE) { seen.push([name, q.eye, q.most]); log(key, name + ':', q.eye, '% of the picture by more than 6 levels, at most', q.most); } else for (const g of f) fs.rmSync(g); };
++    const film = async (name, k) => { const d = await p.evaluate(() => window.__enc.cine.dur()); for (let i = 0; i < k; i++) { const t = +(d * (0.08 + 0.84 * i / Math.max(1, k - 1))).toFixed(1); await p.evaluate(u => { const c = window.__enc.cine; c.seek(u); c.resume(); }, Math.max(0, t - 0.4)); await p.evaluate(() => window.__roll(24)); if (!await p.evaluate(() => window.__enc.cine.active())) break; await p.evaluate(u => window.__enc.cine.seek(u), t); await two(name + '-' + t); } await p.evaluate(() => { const c = window.__enc.cine; if (c.active()) { c.resume(); c.skip(); } }); }, toPlay = () => pull(p, "E.getState() === 'play'", 60), stand = async (ph) => { await toPlay(); await p.evaluate((ph) => { const E = window.__enc, s = E.stage; try { if (E.kit.abortEvent) E.kit.abortEvent(); } catch { /* none open */ } if (ph !== null && s.applyPhase) s.applyPhase(ph); }, ph); await p.evaluate(() => window.__roll(30)); for (let i = 0; i < 12 && await p.evaluate(() => window.__enc.getState()) !== 'play'; i++) { await p.evaluate(() => { const c = window.__enc.cine; if (c.active()) { c.resume(); c.skip(); } }); await p.evaluate(() => window.__roll(20)); } return await p.evaluate(() => window.__enc.getState()) === 'play'; };
++    if (await p.evaluate(() => window.__enc.getState()) === 'cine') await film('opening', 9);
++    for (const ph of [null, ...(PLAY[key] || [])]) { if (!await stand(ph)) { log(key, 'phase', ph, 'did not come to play'); continue; } for (let q = 0; q < 4; q++) { await p.evaluate((q) => { const E = window.__enc; if (!q) window.__y0 = E.yaw.rotation.y; E.yaw.rotation.y = window.__y0 + q * Math.PI / 2; }, q); await two('play' + (ph === null ? '' : '-' + ph.replace(/[^\w.]+/g, '_')) + '-' + 'ahead left behind right'.split(' ')[q]); } }
++    for (const w of Object.keys(WAY[key] || {})) { try { if (!await stand(WAY[key][w])) continue; const ok = await p.evaluate(k => window.__enc.kit.film(k), w); if (ok === false || !await pull(p, 'E.cine.active()', 8)) { log(key, 'film', w, 'did not begin'); continue; } await film('film_' + w, 5); } catch (e) { log(key, 'film', w, String(e.message).slice(0, 120)); } }
++    for (let i = 0; i < 4; i++) { try { const no = await toEnding(p, key, i); if (no) { log(key, 'ABCD'[i], no); continue; } await film('ending' + 'ABCD'[i], 5); for (let j = 0; j < 30 && await p.evaluate(() => window.__enc.getState()) !== 'play'; j++) { await p.evaluate(() => { const E = window.__enc, c = E.cine; if (c.active()) { c.resume(); c.skip(); } else E.restart(); }); await p.evaluate(() => window.__roll(20)); } } catch (e) { log(key, 'ending', 'ABCD'[i], String(e.message).slice(0, 120)); } }
++    log(key + ':', n, 'moments drawn with and without;', seen.length ? 'SEEN in ' + seen.length + ', most in ' + seen.sort((a, b) => b[1] - a[1]).slice(0, 5).map(q => `${q[0]} (${q[1]} %, ${q[2]} levels)`).join(', ') : 'not seen in any'); fs.writeFileSync(path.join(OUT, key + (DESK ? '-desk' : '-phone') + '-lamp.json'), JSON.stringify({ lamps, n, seen })); } catch (e) { log(key, 'BROKE OFF', String(e.message).split('\n')[0].slice(0, 200)); } if (p) await p.close().catch(() => {}); } await b.close(); process.exit(0); }
 +for (const key of L) { let base = null; const table = {};
 +  for (const way of ['address', ...WAYS]) { if (way === 'advance' && KEYS.indexOf(key) < 1) continue; let p = null, M = null; for (let k = 0; k < 2 && !M; k++) { try { p = await comeTo(key, way); M = await moments(p, key, way); } catch (e) { log(key, way, 'BROKE OFF', String(e.message).split('\n')[0].slice(0, 200)); if (k) { bad++; } } if (p) await p.close().catch(() => {}); } if (!M) continue; if (way === 'address') { base = M; continue; } if (!base) break;
-+    for (const name of Object.keys(base)) { const a = base[name], c = M[name]; if (!c) { log('NOT', key, name, 'by', way + ': never came to it'); bad++; continue; } const D = []; for (const k of new Set([...Object.keys(a.list), ...Object.keys(c.list)])) { const x = a.list[k], y = c.list[k]; if (x === y || KNOWN.some(q => q[0].test(k))) continue; D.push(y === undefined ? 'gone: ' + k + ' (' + x + ')' : x === undefined ? 'MORE: ' + k + (y === 'there' ? '' : ' (' + y + ')') : k + ': ' + x + ' → ' + y); }
-+      let P = ''; if (a.pic && c.pic) { const q = await pics(a.pic, c.pic); if (q.size) P = 'the picture has another size'; else if (q.n) P = `the picture: ${q.share} % of it, at most ${q.most} levels, within ${q.box.join(' ')}`; } if (D.length || P) { bad++; log('NOT', key, name, 'by', way + ':', [P, ...D.slice(0, 24)].filter(Boolean).join('\n        ') + (D.length > 24 ? '\n        and ' + (D.length - 24) + ' more' : '')); } else log('ok ', key, name, 'by', way); table[way + ' ' + name] = { list: D, picture: P }; } }
++    for (const name of Object.keys(base)) { const a = base[name], c = M[name]; if (!c) { log('NOT', key, name, 'by', way + ': never came to it'); bad++; continue; } const D = []; for (const k of new Set([...Object.keys(a.list), ...Object.keys(c.list)])) { const x = a.list[k], y = c.list[k]; if (x === y || KNOWN.some(q => q[0].test(k)) || near(k, x, y)) continue; D.push(y === undefined ? 'gone: ' + k + ' (' + x + ')' : x === undefined ? 'MORE: ' + k + (y === 'there' ? '' : ' (' + y + ')') : k + ': ' + x + ' → ' + y); }
++      let P = '', faint = ''; if (a.pic && c.pic) { const q = await pics(a.pic, c.pic); if (q.size) P = 'the picture has another size'; else if (q.n) { const w = `the picture: ${q.share} % of it at all, ${q.eye} % by more than 6 levels, at most ${q.most}, within ${q.box.join(' ')}`; if (q.eye > EYE) P = w; else faint = w; } } if (D.length || P) { bad++; log('NOT', key, name, 'by', way + ':', [P, ...D.slice(0, 24)].filter(Boolean).join('\n        ') + (D.length > 24 ? '\n        and ' + (D.length - 24) + ' more' : '')); } else log('ok ', key, name, 'by', way + (faint ? ' (' + faint + ')' : '')); table[way + ' ' + name] = { list: D, picture: P }; } }
 +  fs.writeFileSync(path.join(OUT, key + (DESK ? '-desk' : '-phone') + '.json'), JSON.stringify(table, null, 1)); }
 +log(bad ? bad + ' not the same' : 'every way the same'); console.log('errors:', bad ? [bad + ' not the same'] : 'none'); await b.close(); process.exit(bad ? 1 : 0);
-diff --git a/shell.html b/shell.html
---- a/shell.html
-+++ b/shell.html
-@@ -3650,8 +3650,8 @@
- /* (R34 and R35, 21 Dec 2026: "Why is the decision window transparent in background?"; his tap "Solid dark behind words": her
-    striped shirt showed through the question and the DECISION label was nearly invisible. The window is solid dark behind every
-    word now, her face on the picture above it; a soft shadow above its top edge, which lays nothing out, lets the dark meet the
--   picture with no hard line) */
--#decide.scene .panel{background:rgba(6,7,10,.96);box-shadow:0 -44px 44px -10px rgba(6,7,10,.82);
-+   picture with no hard line. 25 Dec 2026: whole, .96 until then: her hands and legs still showed faintly under B, C and D) */
-+#decide.scene .panel{background:rgb(6,7,10);box-shadow:0 -44px 44px -10px rgba(6,7,10,.82);
-   border-top:0;backdrop-filter:none;-webkit-backdrop-filter:none}
- #decide.scene #qtext{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:1.62rem;line-height:1.26;
-   text-shadow:0 2px 14px rgba(0,0,0,.92),0 0 2px rgba(0,0,0,.9)}
-diff --git a/masters/v33.0/parts/c_play.js b/masters/v33.0/parts/c_play.js
---- a/masters/v33.0/parts/c_play.js
-+++ b/masters/v33.0/parts/c_play.js
-@@ -123,7 +123,7 @@
-       if (!kit || play.busy) return;
-       let o = null, wp = null;
-       if (phase === 'room') {
--        if (!play.found.has('b')) { o = W.objBag; wp = SPOT.rack; }
-+        if (!play.found.has('b')) { o = W.objBag; room.bagAt = bagStage(); wp = room.bagAt === 1 ? BAGWAY : SPOT.rack; }
-         else if (!play.found.has('c')) { o = W.objCurtains; wp = SPOT.curtains; }
-         else if (!play.found.has('l')) { o = W.objLight; wp = SPOT.switch; }
-         /* (R48, 21 Dec 2026: "i cant even hear any banging, and i dont know where to go, the objective cant be cleared?":
-@@ -229,7 +229,15 @@
-        1.30 m from its left side, and the banging went on with nothing left to do (Chad, 21 Dec: "the objective cant be cleared?"). Before the stool, and in the corner on its other side, count now; the bed's foot, 2 m off, does not.
-        `far`: and nobody is left with it: from the sixth blow on the reach grows, to 2.3 m by the ninth, whoever stands listening in the room's middle) */
-     const BANG = { first: 2.2, gap: [2.6, 4.2], near: 1.45, far: 2.3 };
-+    /* (25 Dec 2026) THE BAG'S MARK LEADS HIM ROUND THE WARDROBE. From his own door the rack stands behind it: a mark on the rack pointed him, through the wardrobe, into the nook beside the door, and who followed it stood there. Until
-+       he is past the wardrobe's near end the mark stands in front of him, where his entry opens into the room; then on the rack, in sight by then */
-+    const BAGWAY = { x: ROOMS.r914.X(2.5), y: 1.3, z: SPOT.door914.z }, bagStage = () => (Math.abs(myX() - ROOMS.r914.X(0)) < (room.bagAt === 2 ? 0.95 : 1.15) ? 1 : 2);
-+    function bagTick() {
-+      if (phase !== 'room' || !room.bagAt || play.busy || play.found.has('b') || !kit) return;
-+      const k = bagStage(); if (k !== room.bagAt) { room.bagAt = k; kit.waypoint(k === 1 ? BAGWAY : SPOT.rack); }
-+    }
-     function roomBegin(found) {
-+      room.bagAt = 0;
-       lookAt0(found.includes('l') ? 'LAMPS' : 'ROOM');
-       WORLD.curtainsAt('r914', found.includes('c') ? 1 : 0);
-       if (found.includes('l')) WORLD.light('r914Light', 0);
-@@ -619,7 +627,8 @@
-        offered to him there, through the wall) those three are not pressed from his own room; everywhere else their marks stand as they did, and lead him back to hers */
-     const inHis = () => { const R = ROOMS.r914, a = R.Z(0), b = R.Z(R.W); return myX() > R.X(0) && myZ() > Math.min(a, b) && myZ() < Math.max(a, b); };
-     const hotspots = [
--      { id: 'rack', pos: SPOT.rack, radius: 2.2, prompt: W.hotBag, markY: 0, hits: markHit(() => SPOT.rack),
-+      /* (25 Dec 2026: 2.2 m until then, which reached him at his own door with the wardrobe between: one press and the bag was down, a thud, nothing seen. Now a step further in, the rack in sight) */
-+      { id: 'rack', pos: SPOT.rack, radius: 1.6, prompt: W.hotBag, markY: 0, hits: markHit(() => SPOT.rack),
-         enabled: () => phase === 'room' && !play.busy && !play.found.has('b'), onInteract() { return putBag(); } },
-       { id: 'curtains', pos: SPOT.curtains, radius: 2.4, prompt: W.hotCurtains, markY: 0, hits: markHit(() => SPOT.curtains),
-         enabled: () => phase === 'room' && !play.busy && play.found.has('b') && !play.found.has('c'), onInteract() { return closeCurtains(); } },
-@@ -683,7 +692,7 @@
+diff --git a/masters/v25.0/parts/b_build3.js b/masters/v25.0/parts/b_build3.js
+index 5ed1a80..44cf114 100644
+--- a/masters/v25.0/parts/b_build3.js
++++ b/masters/v25.0/parts/b_build3.js
+@@ -714,7 +714,7 @@
+       go();
      }
-     /* ================================================================ THE PLAY'S FRAME (d_play.js calls it every frame of
-        play, after the line queue; the effects' every frame whatever the state) */
--    function storyTick(wdt) { strainTick(wdt); bangTick(); shakeTick(); ambTick(); herTick(); }
-+    function storyTick(wdt) { strainTick(wdt); bagTick(); bangTick(); shakeTick(); ambTick(); herTick(); }
-     function fxTick(wdt, st) { flTick(wdt, st); curtTick(wdt, st); glimTick(wdt, st); decTick(wdt, st); bedsTick(wdt, st);
-       WORLD.bagOn(play.found.has('b') || (phase != null && phase !== 'room')); }   // (build 7: his backpack on the rack once he has put it down)
- 
-diff --git a/masters/v33.0/parts/c_cast.js b/masters/v33.0/parts/c_cast.js
---- a/masters/v33.0/parts/c_cast.js
-+++ b/masters/v33.0/parts/c_cast.js
-@@ -137,7 +137,14 @@
-       const st = STATION[p] || STATION.room; worldAt = p;
-       standAt(cast.cheryl, st.cheryl || null);
-       standAt(cast.clerk, st.clerk || null);
--      if (place && st.at) { yaw.position.set(st.at.x, EYE, st.at.z); yaw.rotation.y = st.at.ry; pitch.rotation.x = -0.05; }
-+      if (place && st.at) { yaw.position.set(st.at.x, EYE, st.at.z); yaw.rotation.y = st.at.ry + (p === 'hers' ? lookShe(st) : 0); pitch.rotation.x = -0.05; }
-+    }
-+    /* (25 Dec 2026) HIS FIRST LOOK IN HER ROOM HAS HER IN IT, after the knock's film and after a Continue alike. A phone held upright sees 18 degrees to each side of straight ahead and she stands 26
-+       to his right: its first picture was a dark wardrobe and an empty room. The look is turned toward her by what this page lacks, until she stands no further out than a little over half way to its
-+       edge; a page wide enough for her as it is (a desktop's, a phone on its side) is not turned at all */
-+    function lookShe(st) {
-+      const a = Math.atan2(-(st.cheryl.x - st.at.x), -(st.cheryl.z - st.at.z)) - st.at.ry, d = Math.atan2(Math.sin(a), Math.cos(a)), reach = Math.atan(0.56 * Math.tan(camera.fov * Math.PI / 360) * camera.aspect);
-+      return Math.sign(d) * Math.max(0, Math.abs(d) - reach);
+     /* THE SOUNDS PLAY ASKS FOR, warmed so the first of each is heard (CP13 of chapter 1: nothing warmed is silence) */
+-    const WARM_SHOP = ['q2till', 'q2bag', 'q2jacket', 'q2where', 'q2fridge', 'x2drawer', 'x2bagzip', 'x2cloth', 'x2fridge', 'x2wallet'];
++    const WARM_SHOP = ['q2till', 'q2bag', 'q2jacket', 'q2where', 'q2fridge', 'x2drawer', 'x2bagzip', 'x2cloth', 'x2fridge', 'x2wallet', 'x2shutter'];      // (x2shutter: in the black at the shop's end, asked for once)
+     const WARM_NIGHT = ['q2flowers', 'q2note', 'x2switch', 'x2rustle', 'x2breath', 'x2ledhum', 'x2breathslow'];
+     const WARM_CLEAR = ['lc2sit', 'lc2tell', 'q2tA', 'lc2tA', 'lc2w1', 'pg2w1', 'x2kneel', 'x2bow'];
+     if (warmSounds) warmSounds(WARM_SHOP.concat(WARM_NIGHT));
+diff --git a/masters/v28.0/parts/c_psound.js b/masters/v28.0/parts/c_psound.js
+index 236a903..6cbb6ef 100644
+--- a/masters/v28.0/parts/c_psound.js
++++ b/masters/v28.0/parts/c_psound.js
+@@ -127,7 +127,8 @@
+                             /* (R75's debug, V12: and the four endings' music, each the ending's one music cue at 0.2 s: left to the
+                                decision's own warming, among sixty others, a quick answer could begin its ending before its music
+                                had decoded, and a cue never comes again) */
+-                            'u5m15endA', 'u5m16endB', 'u5m17endC', 'u5m18endD'] };
++                            'u5m15endA', 'u5m16endB', 'u5m17endC', 'u5m18endD',
++                            'co5t7'] };      // (his "Take your time.", thirty seconds into the question: asked for once, and silent the first time)
+     function warm5(p) { if (warmSounds && WARM5[p]) warmSounds(WARM5[p]); }
+     function soundReset5() { for (const k of BED5_NAMES) BED5.mix[k] = 0; BED5.film = null; ambSeed5 = 0x2805; ambAt5 = 0; ambLast5 = ''; sniffN5 = 0;
+       kettleAt5 = 0; kettleDone5 = false;
+diff --git a/masters/v29.0/parts/c_play.js b/masters/v29.0/parts/c_play.js
+index 3ac9ebe..f458587 100644
+--- a/masters/v29.0/parts/c_play.js
++++ b/masters/v29.0/parts/c_play.js
+@@ -1925,7 +1925,8 @@
+       room: ['u51bflat', 'u51m2room', 'u51m3pull', 'u51pour', 'u51brass', 'u51lighter', 'u51wick', 'u51buzz', 'u51stand', 'u51sofa', 'u51vison', 'u51visoff', 'ph51ratana',
+              'u51gecko', 'u51moto', 'u51busaway', 'u51fantick', 'u51liftfar', 'u51strap', 'u51swell', 'u51whoosh'],
+       breaking: ['u51bflat', 'u51m4loop', 'u51lap', 'u51tremor', 'u51spill', 'u51dip', 'u51flick', 'u51fray', 'ph51ratana', 'ph51s1', 'u51gecko', 'u51fantick', 'u51moto', 'u51whoosh',
+-                 'u51brass'],                                                // (R110: the seesaw's good taps)
++                 'u51brass',                                                 // (R110: the seesaw's good taps)
++                 'u51wave'],                                                 // (the night's first wave, asked for in the frame that phase begins: made ready in this one)
+       night: ['u51bnight', 'u51bthree', 'u51m6a', 'u51m6b', 'u51m6c', 'u51tinnitus', 'u51breath', 'u51threads', 'u51heart', 'u51wave', 'u51glass', 'u51frames', 'u51liftfar', 'u51moto', 'u51busaway',
+               'u51gtick1', 'u51gtick2', 'u51bottle', 'u51floor', 'u51knee', 'u51vison', 'u51visoff', 'u51phoneup'],
+       ask: ['u51bthree', 'u51m6a', 'u51heart', 'u51brass']             // (R110: the circle's soft ring at each eighth, in every ending)
+diff --git a/masters/v30.0/chapter.json b/masters/v30.0/chapter.json
+index c0e5619..56596fb 100644
+--- a/masters/v30.0/chapter.json
++++ b/masters/v30.0/chapter.json
+@@ -4,8 +4,8 @@
+  "old": "masters/v30.0/assemble.py",
+  "ahead": {
+   "why": "Darren's moving face, begun and set aside on 24 Dec 2026 (R180, commit bcf2597a): not in the game yet",
+-  "file": "b7959566d620beb85267c8b7bfdd33609107e589",
+-  "made": "398c68556727e2877288def9128b21f3c69502d2"
++  "file": "0a0817283a32059ece9d7c305ec6776d1f2eebd6",
++  "made": "77198edc6bdf1f9ab6db73b1ac6e374e6d1ec633"
+  },
+  "script": {
+   "file": "script/lines.json",
+diff --git a/masters/v30.0/parts/c_play.js b/masters/v30.0/parts/c_play.js
+index ecd9531..9541b7d 100644
+--- a/masters/v30.0/parts/c_play.js
++++ b/masters/v30.0/parts/c_play.js
+@@ -935,8 +935,9 @@
      }
-     /* (R101, 22 Dec 2026: "As player clicks on different things in the room, cheryl should move her body angle to look at the direction of the
-        interaction but ease the speed and movements to avoid abrupt changes") SHE TURNS TO WHAT HE PRESSES, in play: her head first (gaze), then her
-diff --git a/src/chapters/e5/e5c5.js b/src/chapters/e5/e5c5.js
---- a/src/chapters/e5/e5c5.js
-+++ b/src/chapters/e5/e5c5.js
-@@ -10901,7 +10901,14 @@
-       const st = STATION[p] || STATION.room; worldAt = p;
-       standAt(cast.cheryl, st.cheryl || null);
-       standAt(cast.clerk, st.clerk || null);
--      if (place && st.at) { yaw.position.set(st.at.x, EYE, st.at.z); yaw.rotation.y = st.at.ry; pitch.rotation.x = -0.05; }
-+      if (place && st.at) { yaw.position.set(st.at.x, EYE, st.at.z); yaw.rotation.y = st.at.ry + (p === 'hers' ? lookShe(st) : 0); pitch.rotation.x = -0.05; }
-+    }
-+    /* (25 Dec 2026) HIS FIRST LOOK IN HER ROOM HAS HER IN IT, after the knock's film and after a Continue alike. A phone held upright sees 18 degrees to each side of straight ahead and she stands 26
-+       to his right: its first picture was a dark wardrobe and an empty room. The look is turned toward her by what this page lacks, until she stands no further out than a little over half way to its
-+       edge; a page wide enough for her as it is (a desktop's, a phone on its side) is not turned at all */
-+    function lookShe(st) {
-+      const a = Math.atan2(-(st.cheryl.x - st.at.x), -(st.cheryl.z - st.at.z)) - st.at.ry, d = Math.atan2(Math.sin(a), Math.cos(a)), reach = Math.atan(0.56 * Math.tan(camera.fov * Math.PI / 360) * camera.aspect);
-+      return Math.sign(d) * Math.max(0, Math.abs(d) - reach);
+     const LINE_WARM = { close: /^(zv52o[4-6]|dr52o[2567])$/, safe: /^zv52k/, tug: /^zv52g/, sit: /^(dr52s[123]|zv52s[12])$/, ask: /^(zv52s[34]|dr52s4|zv52[A-D])$/ };
+     const WARM52 = {
+-      close: ['u52chair', 'u52cup', 'u52espresso', 'u52moto', 'u52bus', 'u52car', 'u52gecko', 'u52vison', 'u52visoff', 'u52stlook', 'u52phi5', 'u52heart'],
+-      safe: ['u52scrape', 'u52espresso', 'u52moto', 'u52bus', 'u52car', 'u52gecko', 'u52vison', 'u52visoff', 'u52heart', 'u52stcold', 'u52stlook', 'u52phi1', 'u52phi4',
++      close: ['u52chair', 'u52cup', 'u52espresso', 'u52moto', 'u52bus', 'u52car', 'u52gecko', 'u52vison', 'u52visoff', 'u52stlook', 'u52phi5', 'u52heart',
++              'u52mrtin', 'u52mrtout'],                                      // (the night's trains, fourteen seconds each: the first of them went by without a sound)
++      safe: ['u52mrtin', 'u52mrtout', 'u52scrape', 'u52espresso', 'u52moto', 'u52bus', 'u52car', 'u52gecko', 'u52vison', 'u52visoff', 'u52heart', 'u52stcold', 'u52stlook', 'u52phi1', 'u52phi4',
+              'u52grn1', 'u52grn2', 'u52grn3', 'u52grn4', 'u52moan1', 'u52moan2', 'u52moan3', 'u52flicker', 'u52rattle', 'u52sttug'],
+       tug: ['u52creak', 'u52yank', 'u52oof', 'u52heart', 'u52car', 'u52m3beat', 'u52tap', 'u52sttug', 'u52stspent', 'u52rspawn1', 'u52rspawn2', 'u52rspawn3',
+             'u52rgood1', 'u52rgood2', 'u52rgood3', 'u52roff1', 'u52roff2', 'u52rmiss1', 'u52rmiss2', 'u52rmiss3', 'u52wraith1', 'u52wraith2', 'u52wraith3',
+diff --git a/masters/v31.0/parts/c_play.js b/masters/v31.0/parts/c_play.js
+index e967cdd..8bbf86e 100644
+--- a/masters/v31.0/parts/c_play.js
++++ b/masters/v31.0/parts/c_play.js
+@@ -1210,7 +1210,7 @@
      }
-     /* (R101, 22 Dec 2026: "As player clicks on different things in the room, cheryl should move her body angle to look at the direction of the
-        interaction but ease the speed and movements to avoid abrupt changes") SHE TURNS TO WHAT HE PRESSES, in play: her head first (gaze), then her
-@@ -11245,7 +11252,7 @@
-       if (!kit || play.busy) return;
-       let o = null, wp = null;
-       if (phase === 'room') {
--        if (!play.found.has('b')) { o = W.objBag; wp = SPOT.rack; }
-+        if (!play.found.has('b')) { o = W.objBag; room.bagAt = bagStage(); wp = room.bagAt === 1 ? BAGWAY : SPOT.rack; }
-         else if (!play.found.has('c')) { o = W.objCurtains; wp = SPOT.curtains; }
-         else if (!play.found.has('l')) { o = W.objLight; wp = SPOT.switch; }
-         /* (R48, 21 Dec 2026: "i cant even hear any banging, and i dont know where to go, the objective cant be cleared?":
-@@ -11351,7 +11358,15 @@
-        1.30 m from its left side, and the banging went on with nothing left to do (Chad, 21 Dec: "the objective cant be cleared?"). Before the stool, and in the corner on its other side, count now; the bed's foot, 2 m off, does not.
-        `far`: and nobody is left with it: from the sixth blow on the reach grows, to 2.3 m by the ninth, whoever stands listening in the room's middle) */
-     const BANG = { first: 2.2, gap: [2.6, 4.2], near: 1.45, far: 2.3 };
-+    /* (25 Dec 2026) THE BAG'S MARK LEADS HIM ROUND THE WARDROBE. From his own door the rack stands behind it: a mark on the rack pointed him, through the wardrobe, into the nook beside the door, and who followed it stood there. Until
-+       he is past the wardrobe's near end the mark stands in front of him, where his entry opens into the room; then on the rack, in sight by then */
-+    const BAGWAY = { x: ROOMS.r914.X(2.5), y: 1.3, z: SPOT.door914.z }, bagStage = () => (Math.abs(myX() - ROOMS.r914.X(0)) < (room.bagAt === 2 ? 0.95 : 1.15) ? 1 : 2);
-+    function bagTick() {
-+      if (phase !== 'room' || !room.bagAt || play.busy || play.found.has('b') || !kit) return;
-+      const k = bagStage(); if (k !== room.bagAt) { room.bagAt = k; kit.waypoint(k === 1 ? BAGWAY : SPOT.rack); }
-+    }
-     function roomBegin(found) {
-+      room.bagAt = 0;
-       lookAt0(found.includes('l') ? 'LAMPS' : 'ROOM');
-       WORLD.curtainsAt('r914', found.includes('c') ? 1 : 0);
-       if (found.includes('l')) WORLD.light('r914Light', 0);
-@@ -11741,7 +11756,8 @@
-        offered to him there, through the wall) those three are not pressed from his own room; everywhere else their marks stand as they did, and lead him back to hers */
-     const inHis = () => { const R = ROOMS.r914, a = R.Z(0), b = R.Z(R.W); return myX() > R.X(0) && myZ() > Math.min(a, b) && myZ() < Math.max(a, b); };
-     const hotspots = [
--      { id: 'rack', pos: SPOT.rack, radius: 2.2, prompt: W.hotBag, markY: 0, hits: markHit(() => SPOT.rack),
-+      /* (25 Dec 2026: 2.2 m until then, which reached him at his own door with the wardrobe between: one press and the bag was down, a thud, nothing seen. Now a step further in, the rack in sight) */
-+      { id: 'rack', pos: SPOT.rack, radius: 1.6, prompt: W.hotBag, markY: 0, hits: markHit(() => SPOT.rack),
-         enabled: () => phase === 'room' && !play.busy && !play.found.has('b'), onInteract() { return putBag(); } },
-       { id: 'curtains', pos: SPOT.curtains, radius: 2.4, prompt: W.hotCurtains, markY: 0, hits: markHit(() => SPOT.curtains),
-         enabled: () => phase === 'room' && !play.busy && play.found.has('b') && !play.found.has('c'), onInteract() { return closeCurtains(); } },
-@@ -11805,7 +11821,7 @@
+     function soundReset() { for (const k of BED_NAMES) BEDS.mix[k] = 0; for (const b of DATA.ambience.beds) { b[1] = 0; if (b.length > 3) b[3] = 1; } }
+     /* the lines and sounds each phase can ask for, warmed as it begins (v10.2) */
+-    const LINE_WARM = { room: /^zv53r1$|^zv53k1$|^ds53k1$/, knock: /^(ds53k1|zv53k1|zv53u1|ds53u[12])$/, fifth: /^ds53f1$/, retreat: /^(ds53b[1-4]|zv53e1)$/, lift: /^zv53[A-D]$/ };
++    const LINE_WARM = { room: /^zv53r1$|^zv53k1$|^ds53k1$/, knock: /^(ds53k1|zv53k1|zv53u1|ds53u[12])$/, fifth: /^ds53f1$/, retreat: /^(ds53b[1-4]|zv53e1|zv53g[1-4])$/, lift: /^zv53[A-D]$/ };
+     function warm(p) {
+       if (!warmSounds) return;
+       const list = Object.keys(LINES).filter(n => LINE_WARM[p] && LINE_WARM[p].test(n) && VOICED.has(n));
+diff --git a/masters/v32.0/parts/c_play.js b/masters/v32.0/parts/c_play.js
+index b53459b..f6938be 100644
+--- a/masters/v32.0/parts/c_play.js
++++ b/masters/v32.0/parts/c_play.js
+@@ -606,7 +606,7 @@
      }
-     /* ================================================================ THE PLAY'S FRAME (d_play.js calls it every frame of
-        play, after the line queue; the effects' every frame whatever the state) */
--    function storyTick(wdt) { strainTick(wdt); bangTick(); shakeTick(); ambTick(); herTick(); }
-+    function storyTick(wdt) { strainTick(wdt); bagTick(); bangTick(); shakeTick(); ambTick(); herTick(); }
-     function fxTick(wdt, st) { flTick(wdt, st); curtTick(wdt, st); glimTick(wdt, st); decTick(wdt, st); bedsTick(wdt, st);
-       WORLD.bagOn(play.found.has('b') || (phase != null && phase !== 'room')); }   // (build 7: his backpack on the rack once he has put it down)
- 
+     function soundReset() { scStop(); for (const k of BED_NAMES) BEDS.mix[k] = 0; BEDS.chDb = -50; for (const b of DATA.ambience.beds) { b[1] = 0; if (b.length > 3) b[3] = 1; } }
+     /* the lines and sounds each phase can ask for, warmed as it begins (v10.2) */
+-    const LINE_WARM = { in: /^(zv|ry|js|ly|ds|bn|rs|ml)54i\d+$/, fence: /^zv54b1$/, back: /^(zv|ry|js|ly|ds|bn|rs|ml)54b\d+$/, tree: /^(zv|ry|ly)54t\d+$/, turn: /^(zv54[A-D]|ly54x1|ml54x1)$/ };
++    const LINE_WARM = { in: /^(zv|ry|js|ly|ds|bn|rs|ml)54i\d+$/, fence: /^zv54b1$/, back: /^((zv|ry|js|ly|ds|bn|rs|ml)54b|zv54u)\d+$/, tree: /^((zv|ry|ly)54t|zv54u)\d+$/, turn: /^(zv54[A-D]|ly54x1|ml54x1)$/ };
+     function warm(p) {
+       if (!warmSounds) return;
+       const list = Object.keys(LINES).filter(n => LINE_WARM[p] && LINE_WARM[p].test(n) && VOICED.has(n));
+diff --git a/soundtest.mjs b/soundtest.mjs
+index 1666b2b..1f2258f 100644
+--- a/soundtest.mjs
++++ b/soundtest.mjs
+@@ -71,6 +71,43 @@ out.packScopedToThisChapter = Array.isArray(pk.packs) && pk.packs.length <= 2
+ for (const k of ['packFormatKnown', 'packScopedToThisChapter'])
+   if (out[k] !== true) errs.push(`ERR sound promise broken: ${k}`);
+ out.packLoopsDriven = pk.loops && typeof pk.loops.amb === 'number' && pk.loops.amb > 0;
++/* v34.0 (24 Dec 2026, found by the exam in every older chapter it played): A SHORT SOUND ASKED FOR BEFORE IT IS UNPACKED.
++   Asked for once, it is heard once, a moment late and never later than 350 ms; where a synthetic one answers for it, only
++   that is heard; asked again by the clock, every tenth of a second, until it is there, it is heard once. The world's own
++   frames stand still while this is asked (on a machine with no graphics chip one frame is longer than the moment meant);
++   what is counted is what really began, by its length. Only the leg whose sound is on can be asked */
++if (!(await audio()).muted) {
++  const r = out.late = await p.evaluate(async () => {
++    const E = window.__enc, wait = (ms) => new Promise(r => setTimeout(r, ms)), raf0 = window.requestAnimationFrame, seen = new Map(), kept = [];
++    let still = false;
++    window.requestAnimationFrame = (f) => { const n = (seen.get(f) || 0) + 1; seen.set(f, n);
++      if (!still) return raf0.call(window, f);
++      if (n > 2) { kept.push(f); return 0; }                          // a loop's own next frame: kept for afterwards
++      return setTimeout(() => f(performance.now()), 16); };
++    for (let i = 0; i < 300 && ![...seen.values()].some(n => n > 2); i++) await wait(200);
++    still = true; await wait(400);
++    const B = [], S = AudioBufferSourceNode.prototype, O = OscillatorNode.prototype, s0 = S.start, o0 = O.start; let osc = 0;
++    S.start = function (...a) { B.push([performance.now(), this.buffer ? this.buffer.duration : 0]); return s0.apply(this, a); };
++    O.start = function (...a) { osc++; return o0.apply(this, a); };
++    const cold = (L) => L.find(n => !E.sndHas(n)), long = (n) => { const s = E.snd(n, 0.0001), d = s ? s.buffer.duration : -1; if (s) s.stop(); return d; };
++    const began = (n, t, to) => { const L = B.filter(q => q[0] >= t && q[0] <= to), d = long(n); return L.filter(q => Math.abs(q[1] - d) < 1e-6).map(q => Math.round(q[0] - t)); };
++    const r = {};
++    { const n = cold(['beattick', 'beatmiss', 'matchbad', 'beathit']), t = performance.now(), at = !!E.snd(n, 0.01); await wait(900); r.once = { n, at, began: began(n, t, performance.now()) }; }
++    { const k = cold(['clang', 'whoosh', 'chime']), t = performance.now(), o = osc, b = B.length; E.sting(k, 0.01); await wait(900); const other = osc - o + B.length - b; r.synthetic = { n: k, began: began(k, t, performance.now()), other }; }
++    { const n = cold(['matchok', 'matchdone', 'beatperfect']), t = performance.now(); let asks = 0, s = null; while (asks < 9 && !s) { asks++; s = E.snd(n, 0.01); if (!s) await wait(100); } await wait(700); r.again = { n, asks, began: began(n, t, performance.now()) }; }
++    /* A LINE, ASKED AS EVERY CHAPTER ASKS FOR ONE (sayLine: once, and again on the first frame 0.2 s later by its own clock), is said once; a sound that is no voice, asked again that much later, is another blow, and sounds */
++    const frame = () => new Promise(q => setTimeout(q, 16));
++    { const n = cold(['vscare1', 'vscare2', 'vscare3', 'vscare4', 'vgasp', 'vghost', 'vscoff', 'vpant']), t = performance.now(); let at = E.snd(n, 0.01) ? 0 : null, next = 200; while (at === null && performance.now() - t < 4000) { await frame(); if (performance.now() - t >= next) { if (E.snd(n, 0.01)) at = Math.round(performance.now() - t); else next = performance.now() - t + 200; } } await wait(700); r.line = { n, at, began: began(n, t, performance.now()) }; }
++    { const n = cold(['paper', 'matchbad', 'beathit', 'beatmiss', 'matchdone']), t = performance.now(); let at = !!E.snd(n, 0.01), first = []; while (!at && !first.length && performance.now() - t < 900) { await frame(); first = B.filter(q => q[0] >= t); } const t1 = first.length ? first[0][0] : t; while (performance.now() < Math.max(t + 200, t1 + 180)) await frame(); const two = !!E.snd(n, 0.01); await wait(500); r.blows = { n, at, two, began: began(n, t, performance.now()) }; }
++    S.start = s0; O.start = o0; still = false; window.requestAnimationFrame = raf0; for (const f of kept) raf0.call(window, f);
++    return r;
++  });
++  if (!(r.once.n && !r.once.at && r.once.began.length === 1 && r.once.began[0] <= 350)) errs.push('ERR a sound asked for before it was unpacked was not heard once, within 350 ms: ' + JSON.stringify(r.once));
++  if (!(r.synthetic.n && r.synthetic.began.length === 0 && r.synthetic.other > 0)) errs.push('ERR a sound a synthetic one answers for was heard as well: ' + JSON.stringify(r.synthetic));
++  if (!(r.again.n && r.again.began.length === 1)) errs.push('ERR a sound asked for again until it was there was not heard once: ' + JSON.stringify(r.again));
++  if (!(r.line.n && r.line.began.length === 1)) errs.push('ERR a line asked for as a chapter asks, once and again after 0.2 s, was not said once: ' + JSON.stringify(r.line));
++  if (!(r.blows.n && r.blows.began.length === 2)) errs.push('ERR a sound that is no voice, asked for twice a fifth of a second apart, was not heard twice: ' + JSON.stringify(r.blows));
++}
+ await p.evaluate(() => { const e = window.__enc;
+   e.yaw.position.set(-1, 1.62, -3.6);
+   e.yaw.rotation.y = Math.atan2(-(e.PILE_POS.x + 1), -(e.PILE_POS.z + 3.6));
+diff --git a/src/chapters/e4/e4c2.js b/src/chapters/e4/e4c2.js
+index caf7ad1..c84130e 100644
+--- a/src/chapters/e4/e4c2.js
++++ b/src/chapters/e4/e4c2.js
+@@ -3012,7 +3012,7 @@
+       go();
+     }
+     /* THE SOUNDS PLAY ASKS FOR, warmed so the first of each is heard (CP13 of chapter 1: nothing warmed is silence) */
+-    const WARM_SHOP = ['q2till', 'q2bag', 'q2jacket', 'q2where', 'q2fridge', 'x2drawer', 'x2bagzip', 'x2cloth', 'x2fridge', 'x2wallet'];
++    const WARM_SHOP = ['q2till', 'q2bag', 'q2jacket', 'q2where', 'q2fridge', 'x2drawer', 'x2bagzip', 'x2cloth', 'x2fridge', 'x2wallet', 'x2shutter'];      // (x2shutter: in the black at the shop's end, asked for once)
+     const WARM_NIGHT = ['q2flowers', 'q2note', 'x2switch', 'x2rustle', 'x2breath', 'x2ledhum', 'x2breathslow'];
+     const WARM_CLEAR = ['lc2sit', 'lc2tell', 'q2tA', 'lc2tA', 'lc2w1', 'pg2w1', 'x2kneel', 'x2bow'];
+     if (warmSounds) warmSounds(WARM_SHOP.concat(WARM_NIGHT));
+diff --git a/src/chapters/e4/e4c5.js b/src/chapters/e4/e4c5.js
+index 99bcb54..bf0e12b 100644
+--- a/src/chapters/e4/e4c5.js
++++ b/src/chapters/e4/e4c5.js
+@@ -13837,7 +13837,8 @@
+                             /* (R75's debug, V12: and the four endings' music, each the ending's one music cue at 0.2 s: left to the
+                                decision's own warming, among sixty others, a quick answer could begin its ending before its music
+                                had decoded, and a cue never comes again) */
+-                            'u5m15endA', 'u5m16endB', 'u5m17endC', 'u5m18endD'] };
++                            'u5m15endA', 'u5m16endB', 'u5m17endC', 'u5m18endD',
++                            'co5t7'] };      // (his "Take your time.", thirty seconds into the question: asked for once, and silent the first time)
+     function warm5(p) { if (warmSounds && WARM5[p]) warmSounds(WARM5[p]); }
+     function soundReset5() { for (const k of BED5_NAMES) BED5.mix[k] = 0; BED5.film = null; ambSeed5 = 0x2805; ambAt5 = 0; ambLast5 = ''; sniffN5 = 0;
+       kettleAt5 = 0; kettleDone5 = false;
+diff --git a/src/chapters/e5/e5c1.js b/src/chapters/e5/e5c1.js
+index 1c639c3..c279531 100644
+--- a/src/chapters/e5/e5c1.js
++++ b/src/chapters/e5/e5c1.js
+@@ -9178,7 +9178,8 @@
+       room: ['u51bflat', 'u51m2room', 'u51m3pull', 'u51pour', 'u51brass', 'u51lighter', 'u51wick', 'u51buzz', 'u51stand', 'u51sofa', 'u51vison', 'u51visoff', 'ph51ratana',
+              'u51gecko', 'u51moto', 'u51busaway', 'u51fantick', 'u51liftfar', 'u51strap', 'u51swell', 'u51whoosh'],
+       breaking: ['u51bflat', 'u51m4loop', 'u51lap', 'u51tremor', 'u51spill', 'u51dip', 'u51flick', 'u51fray', 'ph51ratana', 'ph51s1', 'u51gecko', 'u51fantick', 'u51moto', 'u51whoosh',
+-                 'u51brass'],                                                // (R110: the seesaw's good taps)
++                 'u51brass',                                                 // (R110: the seesaw's good taps)
++                 'u51wave'],                                                 // (the night's first wave, asked for in the frame that phase begins: made ready in this one)
+       night: ['u51bnight', 'u51bthree', 'u51m6a', 'u51m6b', 'u51m6c', 'u51tinnitus', 'u51breath', 'u51threads', 'u51heart', 'u51wave', 'u51glass', 'u51frames', 'u51liftfar', 'u51moto', 'u51busaway',
+               'u51gtick1', 'u51gtick2', 'u51bottle', 'u51floor', 'u51knee', 'u51vison', 'u51visoff', 'u51phoneup'],
+       ask: ['u51bthree', 'u51m6a', 'u51heart', 'u51brass']             // (R110: the circle's soft ring at each eighth, in every ending)
+diff --git a/src/chapters/e5/e5c2.js b/src/chapters/e5/e5c2.js
+index 047ef3a..9bb7840 100644
+--- a/src/chapters/e5/e5c2.js
++++ b/src/chapters/e5/e5c2.js
+@@ -9003,8 +9003,9 @@
+     }
+     const LINE_WARM = { close: /^(zv52o[4-6]|dr52o[2567])$/, safe: /^zv52k/, tug: /^zv52g/, sit: /^(dr52s[123]|zv52s[12])$/, ask: /^(zv52s[34]|dr52s4|zv52[A-D])$/ };
+     const WARM52 = {
+-      close: ['u52chair', 'u52cup', 'u52espresso', 'u52moto', 'u52bus', 'u52car', 'u52gecko', 'u52vison', 'u52visoff', 'u52stlook', 'u52phi5', 'u52heart'],
+-      safe: ['u52scrape', 'u52espresso', 'u52moto', 'u52bus', 'u52car', 'u52gecko', 'u52vison', 'u52visoff', 'u52heart', 'u52stcold', 'u52stlook', 'u52phi1', 'u52phi4',
++      close: ['u52chair', 'u52cup', 'u52espresso', 'u52moto', 'u52bus', 'u52car', 'u52gecko', 'u52vison', 'u52visoff', 'u52stlook', 'u52phi5', 'u52heart',
++              'u52mrtin', 'u52mrtout'],                                      // (the night's trains, fourteen seconds each: the first of them went by without a sound)
++      safe: ['u52mrtin', 'u52mrtout', 'u52scrape', 'u52espresso', 'u52moto', 'u52bus', 'u52car', 'u52gecko', 'u52vison', 'u52visoff', 'u52heart', 'u52stcold', 'u52stlook', 'u52phi1', 'u52phi4',
+              'u52grn1', 'u52grn2', 'u52grn3', 'u52grn4', 'u52moan1', 'u52moan2', 'u52moan3', 'u52flicker', 'u52rattle', 'u52sttug'],
+       tug: ['u52creak', 'u52yank', 'u52oof', 'u52heart', 'u52car', 'u52m3beat', 'u52tap', 'u52sttug', 'u52stspent', 'u52rspawn1', 'u52rspawn2', 'u52rspawn3',
+             'u52rgood1', 'u52rgood2', 'u52rgood3', 'u52roff1', 'u52roff2', 'u52rmiss1', 'u52rmiss2', 'u52rmiss3', 'u52wraith1', 'u52wraith2', 'u52wraith3',
+diff --git a/src/chapters/e5/e5c3.js b/src/chapters/e5/e5c3.js
+index 58e98ae..ae40339 100644
+--- a/src/chapters/e5/e5c3.js
++++ b/src/chapters/e5/e5c3.js
+@@ -8035,7 +8035,7 @@
+     }
+     function soundReset() { for (const k of BED_NAMES) BEDS.mix[k] = 0; for (const b of DATA.ambience.beds) { b[1] = 0; if (b.length > 3) b[3] = 1; } }
+     /* the lines and sounds each phase can ask for, warmed as it begins (v10.2) */
+-    const LINE_WARM = { room: /^zv53r1$|^zv53k1$|^ds53k1$/, knock: /^(ds53k1|zv53k1|zv53u1|ds53u[12])$/, fifth: /^ds53f1$/, retreat: /^(ds53b[1-4]|zv53e1)$/, lift: /^zv53[A-D]$/ };
++    const LINE_WARM = { room: /^zv53r1$|^zv53k1$|^ds53k1$/, knock: /^(ds53k1|zv53k1|zv53u1|ds53u[12])$/, fifth: /^ds53f1$/, retreat: /^(ds53b[1-4]|zv53e1|zv53g[1-4])$/, lift: /^zv53[A-D]$/ };
+     function warm(p) {
+       if (!warmSounds) return;
+       const list = Object.keys(LINES).filter(n => LINE_WARM[p] && LINE_WARM[p].test(n) && VOICED.has(n));
+diff --git a/src/chapters/e5/e5c4.js b/src/chapters/e5/e5c4.js
+index bce660f..2da905c 100644
+--- a/src/chapters/e5/e5c4.js
++++ b/src/chapters/e5/e5c4.js
+@@ -9552,7 +9552,7 @@
+     }
+     function soundReset() { scStop(); for (const k of BED_NAMES) BEDS.mix[k] = 0; BEDS.chDb = -50; for (const b of DATA.ambience.beds) { b[1] = 0; if (b.length > 3) b[3] = 1; } }
+     /* the lines and sounds each phase can ask for, warmed as it begins (v10.2) */
+-    const LINE_WARM = { in: /^(zv|ry|js|ly|ds|bn|rs|ml)54i\d+$/, fence: /^zv54b1$/, back: /^(zv|ry|js|ly|ds|bn|rs|ml)54b\d+$/, tree: /^(zv|ry|ly)54t\d+$/, turn: /^(zv54[A-D]|ly54x1|ml54x1)$/ };
++    const LINE_WARM = { in: /^(zv|ry|js|ly|ds|bn|rs|ml)54i\d+$/, fence: /^zv54b1$/, back: /^((zv|ry|js|ly|ds|bn|rs|ml)54b|zv54u)\d+$/, tree: /^((zv|ry|ly)54t|zv54u)\d+$/, turn: /^(zv54[A-D]|ly54x1|ml54x1)$/ };
+     function warm(p) {
+       if (!warmSounds) return;
+       const list = Object.keys(LINES).filter(n => LINE_WARM[p] && LINE_WARM[p].test(n) && VOICED.has(n));
+diff --git a/src/main.js b/src/main.js
+index 4860ac5..a0c3a8a 100644
+--- a/src/main.js
++++ b/src/main.js
+@@ -11947,14 +11947,14 @@ function ledgerOpen(mode, id, opts) {
+   ledgerPaint(performance.now() / 1000);
+   led.root.visible = true;
+   ledgerHint(true);
+-  const sn = (led.opts.sound || {}).open; if (!(sn && snd(sn, 0.7))) snd('uiclick', 0.5);
++  const sn = (led.opts.sound || {}).open; if (!(sn && snd(sn, 0.7))) { if (sn) sndLateDrop(sn); snd('uiclick', 0.5); }
+   haptic(12);
+ }
+ function ledgerChoose(i) {
+   if (!led.open || led.mode !== 'write' || led.chosen >= 0 || i < 0 || i > 1) return false;
+   if (performance.now() - led.t0 < UNLOCK_GUARD) return false;
+   led.chosen = i; led.inkT0 = performance.now() / 1000;
+-  const sn = (led.opts.sound || {}).write; if (!(sn && snd(sn, 0.8))) snd('uiconfirm', 0.55);
++  const sn = (led.opts.sound || {}).write; if (!(sn && snd(sn, 0.8))) { if (sn) sndLateDrop(sn); snd('uiconfirm', 0.55); }
+   haptic([10, 30, 10, 30, 14]);
+   return true;
+ }
+@@ -14615,7 +14615,7 @@ const CHCTX = {
+      cutscene — footsteps in the kitchen, a chair dragged in an empty room.
+      Chapter 4's haunting is never seen, so this is the whole haunting. */
+   /* v29.0: `offset`, seconds into the sample (R77: e5c1's chant begun again at a stanza); absent, 0, as always */
+-  worldSfx: (name, vol, rate, pan, offset) => worldSfxKeep(snd(name, vol, rate, pan, offset)),
++  worldSfx: (name, vol, rate, pan, offset) => { const s = snd(name, vol, rate, pan, offset); if (!s && sndLate.has(name)) sndLate.get(name).world = true; return worldSfxKeep(s); },
+   /* v21.0: WHETHER THE GAME IS MUTED, read-only. A chapter that paces its
+      people on their lines holds a line whose sample has not decoded yet (the
+      v8.0 law) — and a muted game plays nothing, so every line was held, then
+@@ -17187,10 +17187,32 @@ function sndBuf(name) {              // AudioBuffer if ready, else kick a decode
+   /* a view into a binary pack is COPIED (decodeAudioData detaches what it is
+      given — v14.16's law), a base64 string decoded, as before */
+   actx.decodeAudioData(typeof src === 'string' ? b64ToBuffer(src) : src.slice().buffer)
+-    .then(buf => { if (packPending[name] === tok) packBufs[name] = buf; })
++    .then(buf => { if (packPending[name] === tok) { packBufs[name] = buf; sndLateLand(name); } })
+     .catch(() => { if (packPending[name] === tok) delete packPending[name]; });
+   return null;
+ }
++/* v34.0 · A ONE-SHOT ASKED FOR BEFORE IT IS UNPACKED IS HEARD A MOMENT LATE, NOT NEVER (24 Dec 2026, found by the exam in
++   every older chapter it has played: his groans at the first two blows in episode 5 chapter 3, the first train at Aljunied,
++   the first sounds of the yard at the Wai Kru: each was first unpacked at the moment it was asked for, so the first of its
++   kind in every sitting was silence, unless a list had named it). A short sound (three seconds at the most: a longer one is
++   held by whoever began it) that nobody asks for again while it is being unpacked, and that lands within a third of a
++   second with the game in the same state and the same film, is played then, just as it was asked for. One asked again, as a
++   line is held and asked for on every frame, stays its asker's: two frames are let pass after it lands, for him to come */
++const SND_LATE = 350, sndLate = new Map();
++function sndLateAsk(name, a) { const q = sndLate.get(name), now = performance.now(); if (q && now - q.at < SND_LATE) q.n++; else sndLate.set(name, { a, n: 1, at: now, st: state, film: cine, world: false }); }
++function sndLateLand(name) {
++  const q = sndLate.get(name); if (!q) return;
++  requestAnimationFrame(() => requestAnimationFrame(() => {
++    if (sndLate.get(name) !== q) return;            // (asked again since, and played, or asked anew)
++    sndLate.delete(name);
++    if (q.n > 1 || state !== q.st || cine !== q.film || performance.now() - q.at > SND_LATE || !packBufs[name] || packBufs[name].duration > 3) return;
++    if (isVoice(name) && liveVoices.size) return;      // (one voice at a time: somebody has begun to speak since)
++    const s = snd(name, ...q.a); if (!s) return; if (q.world) worldSfxKeep(s); if (q.kind) { s.__kind = q.kind; if (cine) cineVoices.push(s); }      // (a film's cue is the film's: a skip or a fade ends it as it ends the others)
++    q.src = s; q.begun = performance.now(); sndLate.set(name, q); setTimeout(() => { if (sndLate.get(name) === q) sndLate.delete(name); }, 200);
++  }));
++}
++/* (whoever had another answer for a sound that was not there, a synthetic one or a plainer one, has given it: the late one is let go, or both would be heard) */
++const sndLateDrop = (name) => { sndLate.delete(name); };
+ /* v14.16: a warm list is never a reason to decode ANOTHER chapter's own
+    sounds — WARM_WANT keeps every name a chapter ever asked for this session,
+    and without this each entry would re-decode what releaseChapterSounds let go */
+@@ -17252,7 +17274,8 @@ function snd(name, vol = 1, rate = 1, pan = 0, offset = 0) {
+   if (sndAsk) sndAsk.push([name, !!packBufs[name], state]);
+   if (muted) return null;
+   const buf = sndBuf(name);
+-  if (!buf || !actx || actx.state !== 'running') return null;
++  if (!buf || !actx || actx.state !== 'running') { if (!buf && actx && actx.state === 'running' && (cine || !isVoice(name))) sndLateAsk(name, [vol, rate, pan, offset]); return null; }      // (a line in play is not one of them: every chapter asks for its line again after 0.2 s by its own clock, sayLine, and with a late one begun meanwhile it was said twice: H-OWED heard it on a real clock)
++  if (sndLate.size) { const q = sndLate.get(name); sndLate.delete(name); if (q && q.src && performance.now() - q.begun < 160) return q.src; }   // (one that asks again by the clock, every tenth of a second, is handed the one that has just begun: never a second. Asked later than that it is another blow, another step, and sounds)
+   const s = actx.createBufferSource();
+   s.buffer = buf;
+   s.playbackRate.value = rate;
+@@ -19709,7 +19732,7 @@ function chooseSeal() {
+   el?.classList.add('sealing');
+   let played = false;
+   for (const [name, vol] of (cho.sound || [])) if (snd(name, vol == null ? 1 : vol)) played = true;
+-  if (!played) snd('uiconfirm', 0.7);
++  if (!played) { for (const [name] of (cho.sound || [])) sndLateDrop(name); snd('uiconfirm', 0.7); }
+   haptic([30, 50, 90, 40, 140]);
+   const t0 = performance.now(); let frames = 0;
+   const tick = () => {
+@@ -19902,7 +19925,7 @@ function galSnd(k, rate = 1, pan = 0, volK = 1) {
+   const s = gal.sounds && gal.sounds[k];
+   if (Array.isArray(s) && s[0] && snd(s[0], (s[1] == null ? 1 : s[1]) * volK, rate, pan)) return;
+   const fb = { open: ['itemunlock', 0.5], flip: ['uiclick', 0.45], read: null, done: ['uiconfirm', 0.8], close: ['uiconfirm', 0.4] }[k];
+-  if (fb) snd(fb[0], fb[1] * volK, rate, pan);
++  if (fb) { if (Array.isArray(s) && s[0]) sndLateDrop(s[0]); snd(fb[0], fb[1] * volK, rate, pan); }
+ }
+ function kitGallery(opts = {}) {
+   const pages = (Array.isArray(opts.pages) ? opts.pages : []).filter(p => p && p.name);
+@@ -23146,6 +23169,7 @@ function sting(kind, vol = 1) {
+     const src = snd(smp[0], smp[1] * vol);
+     if (src) { src.__kind = kind; if (cine) cineVoices.push(src); rec.how = 'sample'; return; }   // v15.3: named, for sfxFade
+     rec.how = packBufs[smp[0]] ? 'ctx-' + (actx ? actx.state : 'none') : (packJson && packJson[smp[0]] ? 'decoding' : 'no-pack');
++    if (STING_SYNTH.has(kind)) sndLateDrop(smp[0]); else if (sndLate.has(smp[0])) sndLate.get(smp[0]).kind = kind;
+   }
+   if (!STING_SYNTH.has(kind)) { if (!rec.how) rec.how = 'no-sample'; return; }
+   rec.how = rec.how ? rec.how + '+synth' : 'synth';
