@@ -1,0 +1,57 @@
+{
+ "id": "25001044-HSPEED",
+ "by": "H-SPEED",
+ "commit": "0b87c6d6b321eaa9bfbfb277bda21a339b17a042",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "cost e4c3 e4c2",
+   "run": "cp farm-with/hsprof.mjs tools/gpu/hsprof.mjs; CH=\"e4c3 e4c2\" bash farm-with/frames.sh all 4",
+   "mins": 85,
+   "want": "build browser"
+  },
+  {
+   "name": "cost e4c4 e4c1 ch1",
+   "run": "cp farm-with/hsprof.mjs tools/gpu/hsprof.mjs; CH=\"e4c4 e4c1 ch1\" bash farm-with/frames.sh all 4",
+   "mins": 85,
+   "want": "build browser"
+  },
+  {
+   "name": "cost e4c5 e3c5 ch2",
+   "run": "cp farm-with/hsprof.mjs tools/gpu/hsprof.mjs; CH=\"e4c5 e3c5 ch2\" bash farm-with/frames.sh all 4",
+   "mins": 85,
+   "want": "build browser"
+  },
+  {
+   "name": "cost e5c1 e3c4 ch3",
+   "run": "cp farm-with/hsprof.mjs tools/gpu/hsprof.mjs; CH=\"e5c1 e3c4 ch3\" bash farm-with/frames.sh all 4",
+   "mins": 85,
+   "want": "build browser"
+  },
+  {
+   "name": "cost e5c2 e3c3 ch4",
+   "run": "cp farm-with/hsprof.mjs tools/gpu/hsprof.mjs; CH=\"e5c2 e3c3 ch4\" bash farm-with/frames.sh all 4",
+   "mins": 85,
+   "want": "build browser"
+  },
+  {
+   "name": "cost e5c3 e3c2 ch5",
+   "run": "cp farm-with/hsprof.mjs tools/gpu/hsprof.mjs; CH=\"e5c3 e3c2 ch5\" bash farm-with/frames.sh all 4",
+   "mins": 85,
+   "want": "build browser"
+  },
+  {
+   "name": "cost e5c4 e3c1 e2c1",
+   "run": "cp farm-with/hsprof.mjs tools/gpu/hsprof.mjs; CH=\"e5c4 e3c1 e2c1\" bash farm-with/frames.sh all 4",
+   "mins": 85,
+   "want": "build browser"
+  },
+  {
+   "name": "cost e2c5 e2c4 e2c3 e2c2",
+   "run": "cp farm-with/hsprof.mjs tools/gpu/hsprof.mjs; CH=\"e2c5 e2c4 e2c3 e2c2\" bash farm-with/frames.sh all 4",
+   "mins": 85,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25001044-HSPEED.patch"
+}
