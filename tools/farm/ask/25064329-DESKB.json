@@ -1,0 +1,22 @@
+{
+ "id": "25064329-DESKB",
+ "by": "DESK-B",
+ "commit": "961fcb0e989a0b09b24dbc26ef78b3c667b3fc40",
+ "rank": 0.5,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "twice e4c3",
+   "run": "for q in '&opt=readAside:0' '' '&opt=readAside:0' '' '&opt=readAside:0' ''; do echo \"## $q\"; CH=e4c3 FROM=e4c2 QS=\"$q\" OUT=/tmp/p.json RAW=/tmp/p.gz timeout 1000 node tools/probes/loadprof.mjs | cut -c1-420; MIN=1.2 DEPTH=2 node tools/probes/loadtree.mjs /tmp/p.gz | cut -c1-150 | head -30; done",
+   "mins": 50,
+   "want": "build browser"
+  },
+  {
+   "name": "twice e3c4",
+   "run": "for q in '&opt=readAside:0' '' '&opt=readAside:0' '' '&opt=readAside:0' ''; do echo \"## $q\"; CH=e3c4 FROM=e3c3 QS=\"$q\" OUT=/tmp/p.json RAW=/tmp/p.gz timeout 1000 node tools/probes/loadprof.mjs | cut -c1-420; MIN=1.2 DEPTH=2 node tools/probes/loadtree.mjs /tmp/p.gz | cut -c1-150 | head -30; done",
+   "mins": 50,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25064329-DESKB.patch"
+}
