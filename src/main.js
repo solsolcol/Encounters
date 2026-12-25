@@ -883,8 +883,15 @@ function farFor(ch) { const f = ch && ch.render && ch.render.far; return f > 0 ?
    wherever no two solid faces share a plane; a chapter that declares it proves it on its own shots (tools/gpu/hsame.mjs). Absent, 0: three's own order. `frontFor` is a pure function the fixture proves */
 const FRONT_FIRST = 25;
 function frontFor(ch) { const f = ch && ch.render && ch.render.frontFirst; return f === true ? FRONT_FIRST : f === 'people' ? 1e-6 : f > 0 ? f : 0; }
+/* v35.0 (25 Dec 2026, H-SPEED; R157, R239) · WHAT IS HIDDEN IS NOT GONE THROUGH (the hundred-and-sixteenth seam, `render: { restHidden: true }`). Before every drawing the place of every thing in the scene is looked at, shown or not: a third of what a frame costs the page in an older chapter, and of its things
+   four in ten to eight in ten are hidden (the people of another scene, a film's own set, their bones). A chapter that declares it has them left alone while a film or play runs. Each is gone through again in the very drawing it is shown in, at the latest as the renderer comes to it; and whoever asks where a hidden thing stands is told rightly: by its own
+   functions (getWorldPosition and the like go up the whole chain), by a box laid round it, by a ray sent at it, and by a body that is shown while the bones it wears are not (below, where the places are worked out). Only a number read straight out of a hidden thing's `matrixWorld` is as old as its last walk: a
+   chapter that declares it proves by the net (tools/net) that nobody does. `?opt=restHidden:0` goes through everything; `?opt=restAll:1` asks it of every chapter that has not said `restHidden: false`. `restFor` is a pure function the fixture proves */
+let restHid = null, resting = false, restDeep = 0, restBones = null;
+function restFor(ch) { const r = ch && ch.render ? ch.render.restHidden : null; return r === true || r === false ? r : null; }
+function restFrame() { resting = OPT.restHidden && (restHid === true || (OPT.restAll && restHid === null)) && (state === 'play' || state === 'cine'); restDeep = 0; }
 function applyRender() {
-  renderer.encFront = frontFor(CH);
+  renderer.encFront = frontFor(CH); restHid = restFor(CH);
   const r = pixelRatioFor(CH);
   if (renderer.getPixelRatio() !== r) { renderer.setPixelRatio(r); renderer.setSize(innerWidth, innerHeight); }
   const far = farFor(CH);
@@ -894,7 +901,7 @@ const canvas = document.getElementById('scene');
 /* (v26.1: smooth edges on a phone too, Chad's pick of 12 Nov 2026: a phone had no anti-aliasing, so every edge of a body,
    a roof or a pole stood in steps; a phone's graphics chip resolves it on the chip, where it costs least) */
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(pixelRatioFor(CH));
+renderer.setPixelRatio(pixelRatioFor(CH)); restHid = restFor(CH);
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -1373,7 +1380,7 @@ function treeKit() {
 /* v15: every engine optimization has a switch, ON by default, so a probe can
    draw the SAME frozen frame with it off and on and compare every pixel —
    the proof that an optimization changed nothing on screen. */
-const OPT = { bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true, askAhead: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true };
+const OPT = { restHidden: true, restAll: false, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true, askAhead: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true };
 /* a probe may switch any of them off from the address (`?opt=boneSkip:0,warmTiny:0`),
    so a switch that acts at LOAD time can be compared build against itself */
 { const m = /[?&]opt=([^&]*)/.exec(location.search);
@@ -1886,23 +1893,47 @@ canvas.addEventListener('webglcontextrestored', () => {
     o.__mzW = ++seq;
     o.__mzPW = pa !== null ? pa.__mzW : 0;
   };
+  /* (v35.0, restHidden, above) While hidden things rest: `hidTop`, the topmost hidden thing above this one or itself, null where all is shown; `wakeTo`, every place from that one down to this, each from the one above it, as the walk would have worked them out. A thing moved with its parent is asked for by
+     `force` 1, not `true`: `true` is a caller's own and goes through everything, hidden or not. A bone is never left out for being hidden: its skin may be shown.
+     WHAT IS SHOWN ONLY AFTER THE WALK IS WALKED AS IT IS DRAWN. A chapter may show a thing in the drawing itself, for one lens and not another (the finale's street and lobby, by what each mirror and the screen can see; three's own LOD does it too), when the frame's walk is over. So what was left out is marked, `encRest`, and the renderer, meeting a marked thing shown, has it gone through there and then, before it asks anything of it (tools/patchthree.mjs) */
+  O.encRest = false;
+  const hidTop = (o) => { let h = null; for (let q = o; q !== null; q = q.parent) if (!q.visible) h = q; return h; };
+  const wakeTo = (o, h) => { const pa = o.parent; if (o !== h && pa !== null) wakeTo(pa, h); if (o.matrixAutoUpdate) o.updateMatrix(); if (o.matrixWorldNeedsUpdate || stale(o, pa)) compute(o, pa); };
+  const wakeAbove = (pa) => { const h = hidTop(pa); if (h !== null) wakeTo(pa, h); };
   O.updateMatrixWorld = function (force) {
-    if (this.matrixAutoUpdate) this.updateMatrix();
     const pa = this.parent;
-    if (this.matrixWorldNeedsUpdate || force || stale(this, pa)) { compute(this, pa); force = true; }
+    if (resting && restDeep === 0 && pa !== null) wakeAbove(pa);
+    if (this.encRest) this.encRest = false;
+    if (this.matrixAutoUpdate) this.updateMatrix();
+    if (this.matrixWorldNeedsUpdate || force || stale(this, pa)) { compute(this, pa); force = resting && force !== true ? 1 : true; }
     const children = this.children;
-    for (let i = 0, l = children.length; i < l; i++) children[i].updateMatrixWorld(force);
+    if (!resting) { for (let i = 0, l = children.length; i < l; i++) children[i].updateMatrixWorld(force); return; }
+    restDeep++;
+    if (force === true) for (let i = 0, l = children.length; i < l; i++) children[i].updateMatrixWorld(true);
+    else for (let i = 0, l = children.length; i < l; i++) { const c = children[i]; if (c.visible || c.isBone === true) c.updateMatrixWorld(force); else if (!c.encRest) c.encRest = true; }
+    restDeep--;
   };
   O.updateWorldMatrix = function (updateParents, updateChildren, force = false) {
     const pa = this.parent;
     if (updateParents === true && pa !== null) pa.updateWorldMatrix(true, false);
+    else if (resting && restDeep === 0 && pa !== null) wakeAbove(pa);
     if (this.matrixAutoUpdate) this.updateMatrix();
     if (this.matrixWorldNeedsUpdate || force || stale(this, pa)) { compute(this, pa); force = true; }
     if (updateChildren === true) {
       const children = this.children;
+      restDeep++;
       for (let i = 0, l = children.length; i < l; i++) children[i].updateWorldMatrix(false, true, force);
+      restDeep--;
     }
   };
+  /* a skin that is shown while its bones are not (a crowd wears the bones of a body put away): they are gone through before it is drawn */
+  restBones = (sk) => { const B = sk.bones; let T = sk.__mzTop;
+    if (T === undefined || T.n !== B.length || T.b !== B[0]) { const S = new Set(); for (let b of B) if (b) { while (b.parent !== null && b.parent.isBone === true) b = b.parent; S.add(b); } T = sk.__mzTop = { n: B.length, b: B[0], L: [...S] }; }
+    for (const t of T.L) if (hidTop(t) !== null) t.updateMatrixWorld(); };
+  /* a ray goes at hidden things too (what stands for a tap is often one) */
+  const wakeUnder = (o) => { for (const c of o.children) if (c.visible) wakeUnder(c); else c.updateWorldMatrix(false, true); };
+  const RC = THREE.Raycaster.prototype;
+  for (const k of ['intersectObject', 'intersectObjects']) { const f = RC[k]; RC[k] = function (o, all = true, hits) { if (resting) for (const q of Array.isArray(o) ? o : [o]) { if (hidTop(q) !== null) q.updateWorldMatrix(false, true); else if (all) wakeUnder(q); } return f.call(this, o, all, hits); }; }
 }
 /* v15: A SKELETON THAT DID NOT MOVE IS NOT RE-UPLOADED. three computes every
    bone's matrix into the skeleton's float array each frame and then flags the
@@ -1919,6 +1950,7 @@ canvas.addEventListener('webglcontextrestored', () => {
   const S = THREE.Skeleton.prototype, updateFull = S.update;
   const off = new THREE.Matrix4(), ident = new THREE.Matrix4();
   S.update = function () {
+    if (resting) restBones(this);
     if (!OPT.boneSkip) return updateFull.call(this);
     const bones = this.bones, inv = this.boneInverses, arr = this.boneMatrices, tex = this.boneTexture;
     let changed = tex !== null && tex.version === 0;
@@ -25861,6 +25893,7 @@ function tick(now = 0) {
   tickGapMs = Math.min(2000, Math.max(0, now - lastFrame));
   lastFrame = now;
   stallMark();                             // v33.0 (R109): a film's long frames, kept for ?diag
+  restFrame();                             // v35.0: what is hidden is not gone through, for a chapter that declares it
   if (state !== 'title') stageDirty = true;   // v22.3: a run has been entered on this world (freshStage reads it)
 
   if (PEOPLE.laid) PEOPLE.off();           // (seam 112: only after a picture that broke while it was drawn)
@@ -26721,7 +26754,7 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
                  get renderer() { return renderer; }, get scene() { return scene; },
                  pixelRatioFor,                            // v26.1: the forty-ninth seam's own function, for the fixture
                  /* v32.0: the ninetieth seam's own function (how far the lens draws), for the fixture */
-                 farFor, frontFor,
+                 farFor, frontFor, restFor, resting: () => resting,
                  /* v15: the optimization switches and the passes they gate, for the pixel-identity probe */
                  opt: OPT, cullInstances: (sh) => cullInstances(camera, !!sh), get camera() { return camera; }, shadowCasterSync,
                  /* v26.11: the pictures freed (PICS) and their proofs: picsProve() decodes every picture that would be freed again

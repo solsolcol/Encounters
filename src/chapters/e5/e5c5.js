@@ -427,7 +427,7 @@
     ghost: null,
     fireLight: null,
     daylight: ROOM,
-    render: { freePictures: true, frontFirst: true, grade: GRADES.ROOM, far: 1700, noLight: true, ownLamps: true },   // (R33: the film's look, the AAA pass's A1; each place's own: GRADES)
+    render: { freePictures: true, frontFirst: true, restHidden: true, grade: GRADES.ROOM, far: 1700, noLight: true, ownLamps: true },   // (R33: the film's look, the AAA pass's A1; each place's own: GRADES)
     decideScene: true,   // (R33, the AAA pass's D3: the decision drawn over the picture, the engine's ninety-eighth seam; c_play.js decTick)
     /* SPIRIT VISION (chapter 4's fiftieth seam, as episode 5's chapters tuned it): offered in his room and hers (the plan's
        8): it shows the room in the mirror darker on the banging side, and the night's three glimpses glowing faintly. Its
@@ -8666,7 +8666,7 @@
     function lifeInPic(E, f, fov, aspect) { const h = Math.hypot(f.x, f.z) || 1, ux = f.x / h, uz = f.z / h, p = Math.abs(f.y), k = Math.tan((fov || 50) * Math.PI / 360) * (aspect || 1) * 1.08, up = p * (Math.abs(E.y) + 1.5);
       return (dx, dz) => { const fw = dx * ux + dz * uz; return p > 0.35 ? fw > -3 - Math.hypot(dx, dz) * 0.2 : fw > -1.5 && Math.abs(dz * ux - dx * uz) - 1.5 < (Math.max(0, fw) + up) * k; }; }
     function pplShow(cam) {
-      if (PPL55.t == null) return; const E = lfv(3), f = lfv(4); cam.getWorldPosition(E); if (E.z < 40) return; cam.getWorldDirection(f); const sh = PPL55.shade; let n = 0;
+      if (PPL55.t == null) return; const E = lfv(3), f = lfv(4); cam.getWorldPosition(E); if (E.z < 40) return; cam.getWorldDirection(f); const sh = MIR.busy ? null : PPL55.shade; let n = 0;      // (25 Dec 2026, H-SPEED: the dark under them is laid for the picture's own eye alone. The card is handed a crowd's places as a drawing begins; from build 219 the wet road's picture is made inside the frame's, after that, and it laid the places of whoever ITS eye saw: for the first eight seconds of the opening one had none under their feet, and one lay where nobody stood. From under the road it is never seen)
       const inPic = lifeInPic(E, f, cam.fov, cam.aspect);
       for (const X of PPL55.list) {
         if (!X.on) { if (X.g.visible) X.g.visible = false; continue; }
