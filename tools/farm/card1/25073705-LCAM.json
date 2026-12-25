@@ -1,0 +1,33 @@
+{
+ "id": "25073705-LCAM",
+ "by": "L-CAM",
+ "commit": "656907fc6ba1e1617c9f4c1372e128a98e61ff3e",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "motion check e5c1, phone",
+   "run": "PLAIN=1 CH=e5c1 FRAME=phone node tools/filmcheck/filmcheck.mjs",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "motion check e5c1, desktop",
+   "run": "PLAIN=1 CH=e5c1 node tools/filmcheck/filmcheck.mjs",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "every chapter e5c1",
+   "run": "node chaptertest.mjs && node tools/namescan.mjs && node tools/inventory.mjs --check e5c1",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "seen e5c1",
+   "run": "node tools/net/seen.mjs e5c1 --new src/chapters/e5/e5c1.js --jobs 4",
+   "mins": 60,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25073705-LCAM.patch"
+}
