@@ -1,0 +1,15 @@
+{
+ "id": "25025618-HBODY",
+ "by": "H-BODY",
+ "commit": "bfd88a834ecd31b064d2e52115a397eb16e0ed84",
+ "rank": 0.5,
+ "jobs": [
+  {
+   "name": "bodies on trial a3",
+   "run": "ls -la assets/p55zav.glb",
+   "mins": 40,
+   "want": ""
+  }
+ ],
+ "patch": "25025618-HBODY.patch"
+}
