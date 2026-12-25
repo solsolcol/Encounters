@@ -1,0 +1,99 @@
+{
+ "id": "25195716-MAIN",
+ "by": "MAIN",
+ "commit": "28756e7a239704b9f7fd03dac9d59c0ce880b6e7",
+ "rank": 1,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "fixture",
+   "run": "node runtests.mjs fixture",
+   "mins": 120,
+   "want": "build browser"
+  },
+  {
+   "name": "hud planted",
+   "run": "HUD_ONLY=planted node runtests.mjs hud",
+   "mins": 120,
+   "want": "build browser"
+  },
+  {
+   "name": "hud rewrite",
+   "run": "HUD_ONLY=rewrite node runtests.mjs hud",
+   "mins": 120,
+   "want": "build browser"
+  },
+  {
+   "name": "hud states",
+   "run": "HUD_ONLY=states node runtests.mjs hud",
+   "mins": 120,
+   "want": "build browser"
+  },
+  {
+   "name": "hud phone",
+   "run": "HUD_ONLY=phone node runtests.mjs hud",
+   "mins": 120,
+   "want": "build browser"
+  },
+  {
+   "name": "hud bars",
+   "run": "HUD_ONLY=bars node runtests.mjs hud",
+   "mins": 120,
+   "want": "build browser"
+  },
+  {
+   "name": "hud windows",
+   "run": "HUD_ONLY=windows node runtests.mjs hud",
+   "mins": 120,
+   "want": "build browser"
+  },
+  {
+   "name": "hud realpage",
+   "run": "HUD_ONLY=realpage node runtests.mjs hud",
+   "mins": 120,
+   "want": "build browser"
+  },
+  {
+   "name": "leak",
+   "run": "node runtests.mjs leak",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "resume",
+   "run": "NODE_OPTIONS=$NODRAW node runtests.mjs resume",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "sound",
+   "run": "node runtests.mjs sound",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "csp",
+   "run": "node runtests.mjs csp",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "hosted",
+   "run": "node runtests.mjs hosted",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "text",
+   "run": "node runtests.mjs text",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "chapter",
+   "run": "node runtests.mjs chapter",
+   "mins": 60,
+   "want": "build browser"
+  }
+ ]
+}
