@@ -9,6 +9,8 @@
 
 **THE ORDER OF THE LINE** (24 Dec 2026): 0 the finale's judge folders, 1 the finale's checks, 2 the net, 3 older chapters' stills, 4 older chapters' checks; by who asks (`OLDER` in farm.py) and for what, `--rank` by hand. GitHub gives its machines in the order things were pushed, so what is not the finale's waits AT HOME until fewer than six jobs wait there (the program says so, and pushes by itself when its turn comes); the second machine keeps the same order. A release's own check never waits. **Asked twice is done once:** the same change on the same tree with the same command gives the answer that is there or coming (`--twice` to have it again). **An older ask of the same name overtaken by a newer patch is taken back** (`--keep` to keep both): so one `--by` for all variants of one piece.
 
+A waiting ask need not be asked again: run it in the background, it pushes itself. Of two asks of the same owner for the same jobs in the line at home the older leaves it by itself (exit 4). Without `--on` it goes to the second machine when that would be sooner.
+
 ## Stills of any film, before and after a change
 
 ```
