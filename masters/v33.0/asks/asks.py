@@ -4,7 +4,7 @@
 # Writes docs/V33.0-E5C5-ASKS.md, and the page he opens on his phone.
 import re, sys, json, html
 R = '/home/user/Encounters/'
-NOW = '221'
+NOW = '222'
 A = {
  10: [('The street built in code, no flat picture', 'live', '122 on; its buildings themselves: R156')],
  11: [('The shops\' insides sharp', 'live', 'redrawn at twice the size; too bright on the street, brought down with 168')],
@@ -251,8 +251,8 @@ A = {
  245: [('Every core of both machines at work', 'doing', '')],
 }
 LEFT = [("A camera that moves for a reason", "live: the opening, the knock, the mirror, the game on the mirror (the last of them in 209: people who talk look at each other across the cut, the lift opens on both of you), endings B and C since 214 (judged blind, 14 of 14 for the new), endings A and D since 221 (12 of 12), never the bed behind the two of them. Every film of this chapter is directed now", 'live'),
-        ("Light on faces from the lamps you can see", "live in the corridors, the bedrooms, the lobby and the taxi; her white shirt no longer outshines her face since build 204. Being made: the last of it, room by room", 'open'),
-        ("Bodies that act", "live: they stand and walk like people since 212 (both soles on the floor, shoulders down, arms by their sides, feet pointing where they face), shoulders and chest turn with the head, both sit back in the taxi with their hands on their own legs (204). Being made: breath you can see, a listener who answers", 'open'),
+        ("Light on faces from the lamps you can see", "live everywhere in this chapter since build 222: one side of a face lit by the lamp beside it, the other in shade, the neck under the jaw’s shadow. Judged blind three times", 'live'),
+        ("Bodies that act", "live: they stand and walk like people since 212 and 216 (both soles on the floor, shoulders down, feet pointing where they face), shoulders and chest turn with the head, both sit back in the taxi (204). Being made: arms that hang like real arms (they stand off the body, palms turned back), weight on one leg", 'open'), shoulders and chest turn with the head, both sit back in the taxi with their hands on their own legs (204). Being made: breath you can see, a listener who answers", 'open'),
         ("Small things seen on the way", "live since 210: her shut eyes are eyes (they were two pale smooth discs) and the corners of her mouth no longer hang; since 208 every shoe’s shade lies under its sole; since 207 her shirt’s hem, collar, hair and ears end cleanly; since 206 the windows across the road are lit again. Since 213 two taps in the bag put on the thing you tapped, and a finger can drag it on every phone. Being judged: many more houses in the night view, so that no empty band is left before the towers", 'open'),
         ("The wait from Start to the opening’s first picture", "a third shorter since build 215: on our own slow test machine 85 seconds became 55, because the work is done while the title is on the screen. More of it is being looked for", 'open'),
         ("The whole chapter walked and tapped to all four endings, phone and desktop, as a player does", "under way; its first find was yours of 21 December: about one player in six could not find the banging. Mended in build 203 (I first told you it was nearly everybody: that was wrong)", 'open'),
