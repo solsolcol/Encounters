@@ -1,0 +1,21 @@
+{
+ "id": "25050119-LNET",
+ "by": "LNET",
+ "commit": "872da769e66d41e5aabc5b923a49be88f6c28e2f",
+ "rank": 2,
+ "jobs": [
+  {
+   "name": "hunt2 old places",
+   "run": "NET_PAGE=$(node --input-type=module -e \"import(\\\"file://\\\"+process.cwd()+\\\"/tools/net/net.mjs\\\").then(m=>console.log(m.shelf()))\" | tail -n 1) ENC_ROOT=$PWD ENC_DIST=$PWD/dist node --max-old-space-size=12000 farm-with/stale.mjs e5c5",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "hunt2 old places, planted",
+   "run": "NET_PAGE=$(node --input-type=module -e \"import(\\\"file://\\\"+process.cwd()+\\\"/tools/net/net.mjs\\\").then(m=>console.log(m.shelf()))\" | tail -n 1) ENC_ROOT=$PWD ENC_DIST=$PWD/dist NOWAKE=1 FILMS=knock,mirror node --max-old-space-size=12000 farm-with/stale.mjs e5c5",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25050119-LNET.patch"
+}
