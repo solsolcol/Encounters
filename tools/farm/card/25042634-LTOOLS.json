@@ -1,0 +1,15 @@
+{
+ "id": "25042634-LTOOLS",
+ "by": "L-TOOLS",
+ "commit": "0fd444d43947b6033d43d026e96972e0035e0492",
+ "rank": 0.5,
+ "jobs": [
+  {
+   "name": "lift e5c2, the pieces that are here",
+   "run": "LIFTDIR=$FARM_OUT/lift PAGES=4 sh tools/lift.sh e5c2 farm-with/true-cuts.diff farm-with/e5c2-planb.diff farm-with/e5c2-tables.diff farm-with/e5c2-continue.diff --here ",
+   "mins": 40,
+   "want": "assets browser"
+  }
+ ],
+ "patch": "25042634-LTOOLS.patch"
+}
