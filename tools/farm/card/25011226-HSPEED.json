@@ -1,0 +1,15 @@
+{
+ "id": "25011226-HSPEED",
+ "by": "H-SPEED",
+ "commit": "9f4a27a06f1cd9cd1828495912285318d9c26502",
+ "rank": 2,
+ "jobs": [
+  {
+   "name": "rest3 e5c5",
+   "run": "mkdir -p $FARM_OUT/t; TRUTH=$FARM_OUT/t node tools/net/net.mjs against e5c5 --all; r=$?; cat $FARM_OUT/t/*.txt | cut -c1-600; exit $r",
+   "mins": 45,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25011226-HSPEED.patch"
+}
