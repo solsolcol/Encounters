@@ -31,6 +31,7 @@ its clocks and its builders are all in reach). A chapter without a table is refu
 | `crowd` | metres: any two people nearer than this stand in one another | not read |
 | `pace(name)` | `{ who: metres a second }`, `all` for whoever is not named, a function of the film's second for a run | not read |
 | `noSmile` | who never smiles | nobody |
+| `must` | what a whole run must have had before it to read, each at least once, or the build is stopped: `doors`, `walls`, `seats`, `car`, `faces`, `stoop` (somebody standing), `shade` (a body's own soft shade) | nothing asked |
 | `moves` | more names of takes in which somebody rightly bends their knees (a pattern), beside the walks, falls, kneels, seats and dances the check knows by name: kind `stoop` | none |
 | `snap` | other limits for a thrown head, hips, hand or foot (mm in a picture) | 16, 14, 46, 75 |
 | `seen` | every finding of a person says on how many of its pictures they stood in the frame, and by which take | not said |

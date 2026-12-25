@@ -1,8 +1,8 @@
 {
  "chapter": "e5c5",
- "asset": "e5c5.78c736b068.js",
- "sha1": "8ab1a8f1a6375b088895cd2dbddcc503b40c75e1",
- "at": "2026-12-25T03:24:35.366Z",
+ "asset": "e5c5.83177eee0c.js",
+ "sha1": "ca3ee8dcfeee2a512a91efbaac548f7d80dc322c",
+ "at": "2026-12-25T05:33:20.683Z",
  "films": {
   "knock": {
    "secs": 32.4,
@@ -16,7 +16,7 @@
      "t0": 20.77,
      "t1": 20.77,
      "n": 1,
-     "worst": 9.24,
+     "worst": 8.5,
      "note": "degrees: the eyes there and back"
     }
    ]

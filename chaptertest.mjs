@@ -910,5 +910,9 @@ for (const H of Object.values(homes())) { const L = join(DIR, H.dir, 'light', 'l
   for (const k of names) { const g = join(DIR, 'assets', k + '.glb'), now = existsSync(g) ? createHash('sha1').update(readFileSync(g)).digest('hex').slice(0, 12) : 'not there'; if (over[k] !== now) errs.push(`shade: assets/${k}.glb (${now}) is not the file ${H.key}'s soft shade was traced over (${over[k] || 'none named'}): the arms it had throw their shade on it still: ${again}`); }
   console.log(`${H.key}'s soft shade is its bodies' own: ${errs.length === was} (${names.length} files)`); }
 
+/* v35.0 (25 Dec 2026): THE BODIES' EASING THE OLDER CHAPTERS SHARE IS THE FINALE'S OWN. src/people/lifted.mjs is taken out of episode 5 chapter 5 by tools/people/lift.mjs, never written by hand; the finale's easing was mended (a change of take that moved both her hands four centimetres in one frame) and the copy went on without it, with nothing
+   saying so. The tool's own check is run here */
+if (existsSync(join(DIR, 'src', 'people', 'lifted.mjs'))) { const r = spawnSync(process.execPath, [join(DIR, 'tools', 'people', 'lift.mjs'), '--check'], { encoding: 'utf8' }); if (r.status !== 0) errs.push('people: src/people/lifted.mjs is not what the finale would give today: ' + String(r.stderr || r.stdout || r.error).trim().split('\n').pop()); console.log('the shared bodies are eased as the finale eases them:', r.status === 0); }
+
 console.log('errors:', errs.length ? errs : 'none');
 if (errs.length) process.exit(1);

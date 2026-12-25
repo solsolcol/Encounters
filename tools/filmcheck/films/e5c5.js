@@ -40,6 +40,8 @@
     /* his own words: 1.5 m walking together (R115), a metre standing (R37, R76: 0.95, the stations being set by hand) */
     apart: [{ two: ['zavier', 'cheryl'], who: 'the two of them', walk: 1.5, stand: 0.95 }],
     noSmile: ['zavier'],
+    /* what a whole run must have had before it to read, each at least once */
+    must: ['doors', 'walls', 'seats', 'car', 'faces', 'stoop', 'shade'],
     pace: (NAME) => ({ cheryl: /^endB/.test(NAME) ? 1.95 : /^endD/.test(NAME) ? 1.8 : 1.42, zavier: /^end[BD]/.test(NAME) ? 1.7 : 1.55 })      /* (R207: "she walks slowly. Even during the option when she say lets hurry": hers was held to 1.0; an easy 1.15 now, and in B a hurry) */
   };
 }
