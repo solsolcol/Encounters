@@ -90,56 +90,44 @@ A still of the whole page as the player sees it (picture, bars, captions, button
 
 Written by `python3 -I tools/farm/farm.py builds`; all above this line is written by hand. Every push with a new BUILD number runs them on GitHub's machines by itself. A gap: nothing that test reads had changed since the build before, or its run for that one was still at work. A number: green, in so many seconds, drawn in software. `fixture`, `step`, `cine`, `leak` and the HUD test's stillness are not here: they run on the second rented machine.
 
-**Red as they stand:** 
-- `hud` (build 199): RED: exit 1 · a phone is a phone whatever it says (951 s): phonetest: 11 check(s) FAILED
-- `walk e5c5` (build 202): RED: exit 1 · page.waitForFunction: Timeout 180000ms exceeded.
+**Red as they stand:** none
 
-| | 199 | 200 | 202 | 203 | 213 | 215 | 216 | 218 |
-|---|---|---|---|---|---|---|---|---|
-| hud | **RED** |  |  |  |  |  |  |  |
-| walk ch3 | 96 s | 85 s |  |  |  |  | 15 s |  |
-| walk e2c1 | 113 s | 130 s |  |  | 17 s | 16 s |  | 16 s |
-| walk e2c2 | 280 s | 163 s |  |  |  |  | 17 s | 15 s |
-| walk e2c3 | 127 s | 113 s |  |  | 15 s |  | 16 s |  |
-| walk e2c4 | 134 s | 146 s |  |  | 14 s |  | 14 s |  |
-| walk e2c5 | 107 s | 105 s |  |  |  | 14 s |  | 14 s |
-| walk e3c1 | 162 s | 141 s |  |  | 20 s |  | 18 s | 20 s |
-| walk e3c2 | 109 s | 87 s |  |  | 15 s | 17 s |  |  |
-| walk e3c3 | 131 s | 122 s |  |  |  |  | 17 s |  |
-| walk e3c4 | 125 s | 103 s |  |  |  |  | 17 s |  |
-| walk e3c5 | 80 s | 111 s |  |  |  |  | 16 s |  |
-| walk e4c1 | 106 s |  |  |  |  |  | 23 s |  |
-| walk e4c2 | 82 s |  |  |  |  |  | 18 s |  |
-| walk e4c3 | 175 s |  |  |  |  |  | 36 s |  |
-| walk e4c4 | 125 s |  |  |  |  |  | 22 s |  |
-| walk e4c5 | 110 s |  |  |  |  |  | 22 s |  |
-| walk e5c1 | 136 s |  |  |  |  |  | 19 s |  |
-| walk e5c2 | 105 s |  |  |  |  |  | 17 s |  |
-| walk e5c3 | 76 s |  |  |  |  |  | 17 s |  |
-| walk e5c4 | 279 s |  |  |  |  |  | 110 s |  |
-| walk e5c5 | **RED** |  | **RED** |  |  |  |  |  |
-| resume | 344 s |  | 501 s | 358 s |  |  | 67 s |  |
-| final | 217 s |  |  | 203 s |  |  | 42 s |  |
-| restart | 260 s |  |  | 203 s |  |  | 76 s |  |
-| inv | 286 s |  |  | 308 s |  |  | 45 s |  |
-| menu | 193 s |  |  | 191 s |  |  |  |  |
-| sound | 204 s |  |  | 160 s |  |  |  |  |
-| tick | 198 s |  |  |  |  |  |  |  |
-| perf | 128 s |  |  |  |  |  |  |  |
-| sanity | 129 s |  |  |  |  |  |  |  |
-| pile | 168 s |  |  |  |  |  |  |  |
-| state | 115 s |  |  |  |  |  |  |  |
-| census | 58 s |  |  |  |  |  |  |  |
-| chapter | 1 s |  |  |  |  |  |  |  |
-| csp | 27 s |  |  |  |  |  |  |  |
-| ghost | 46 s |  |  |  |  |  |  |  |
-| hosted | 69 s |  |  |  |  |  |  |  |
-| motion | 67 s |  |  |  |  |  |  |  |
-| net e4c3 |  |  |  |  |  |  | 107 s |  |
-| net e4c5 |  |  |  |  |  |  | 51 s |  |
-| net e5c1 |  |  |  |  |  |  | 74 s |  |
-| net e5c2 |  |  |  |  |  |  | 41 s |  |
-| net e5c3 ch1 |  |  |  |  |  |  | 32 s |  |
-| net e5c4 |  |  |  |  |  |  | 43 s |  |
-| text | 26 s |  |  |  |  |  |  |  |
-| title | 147 s |  |  |  |  |  |  |  |
+| | 213 | 215 | 216 | 218 | 231 | 233 | 234 | 235 | 237 | 238 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| hud bars |  |  |  |  |  |  | 18 s |  |  |  |
+| hud phone |  |  |  |  |  |  | 339 s |  |  |  |
+| hud planted |  |  |  |  |  |  | 40 s |  |  |  |
+| hud realpage |  |  |  |  |  |  | 742 s |  |  |  |
+| hud rewrite |  |  |  |  |  |  | 10 s |  |  |  |
+| hud states |  |  |  |  |  |  | 327 s |  |  |  |
+| hud windows |  |  |  |  |  |  | 25 s |  |  |  |
+| walk ch3 |  |  | 15 s |  | 15 s | 16 s | 123 s | 16 s | 16 s | 15 s |
+| walk e2c1 | 17 s | 16 s |  | 16 s | 15 s | 16 s |  | 16 s | 16 s | 15 s |
+| walk e2c2 |  |  | 17 s | 15 s |  |  |  | 15 s |  |  |
+| walk e2c3 | 15 s |  | 16 s |  |  | 15 s |  | 16 s |  | 15 s |
+| walk e2c4 | 14 s |  | 14 s |  |  | 17 s |  | 15 s |  |  |
+| walk e2c5 |  | 14 s |  | 14 s |  | 15 s |  | 15 s |  |  |
+| walk e3c1 | 20 s |  | 18 s | 20 s |  | 17 s |  | 19 s |  |  |
+| walk e3c2 | 15 s | 17 s |  |  |  | 16 s |  |  |  |  |
+| walk e3c3 |  |  | 17 s |  |  | 17 s |  |  |  |  |
+| walk e3c4 |  |  | 17 s |  |  |  |  |  |  |  |
+| walk e3c5 |  |  | 16 s |  |  |  |  |  |  |  |
+| walk e4c1 |  |  | 23 s |  |  |  |  |  |  |  |
+| walk e4c2 |  |  | 18 s |  |  |  |  |  |  |  |
+| walk e4c3 |  |  | 36 s |  |  |  |  |  |  |  |
+| walk e4c4 |  |  | 22 s |  |  |  |  |  |  |  |
+| walk e4c5 |  |  | 22 s |  |  |  |  |  |  |  |
+| walk e5c1 |  |  | 19 s |  |  |  |  |  |  |  |
+| walk e5c2 |  |  | 17 s |  |  |  |  |  |  |  |
+| walk e5c3 |  |  | 17 s |  |  |  |  |  |  |  |
+| walk e5c4 |  |  | 110 s |  |  |  |  |  |  |  |
+| resume |  |  | 67 s |  |  |  |  |  |  |  |
+| final |  |  | 42 s |  |  |  |  |  |  |  |
+| restart |  |  | 76 s |  |  |  |  |  |  |  |
+| inv |  |  | 45 s |  |  |  |  |  |  |  |
+| net e4c3 |  |  | 107 s |  |  |  |  |  |  |  |
+| net e4c5 |  |  | 51 s |  |  |  |  |  |  |  |
+| net e5c1 |  |  | 74 s |  |  |  |  |  |  |  |
+| net e5c2 |  |  | 41 s |  |  |  |  |  |  |  |
+| net e5c3 ch1 |  |  | 32 s |  |  |  |  |  |  |  |
+| net e5c4 |  |  | 43 s |  |  |  |  |  |  |  |
