@@ -1,0 +1,27 @@
+{
+ "id": "25071457-E5MOVE",
+ "by": "E5-MOVE",
+ "commit": "c29537b5c09ef9abec6123feec427da186bc4467",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "inventory e4c2",
+   "run": "node tools/inventory.mjs e4c2 --run",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "net e4c2",
+   "run": "node tools/net/net.mjs check e4c2 --words 200",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "net seen e4c2",
+   "run": "node tools/net/seen.mjs e4c2 --new src/chapters/e4/e4c2.js",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25071457-E5MOVE.patch"
+}
