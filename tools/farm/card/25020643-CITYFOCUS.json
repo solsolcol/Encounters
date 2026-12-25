@@ -1,0 +1,15 @@
+{
+ "id": "25020643-CITYFOCUS",
+ "by": "CITY-FOCUS",
+ "commit": "749d2768207da38ba87568daeff1b3502c086db8",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "fixture",
+   "run": "node runtests.mjs fixture",
+   "mins": 120,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25020643-CITYFOCUS.patch"
+}
