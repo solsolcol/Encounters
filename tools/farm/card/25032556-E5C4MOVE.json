@@ -1,0 +1,27 @@
+{
+ "id": "25032556-E5C4MOVE",
+ "by": "E5C4-MOVE",
+ "commit": "8b6aaf1f3eb9ca3a868fab9c696bc4910d4a1e0c",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "motion e5c4 desktop, cut 8",
+   "run": "CH=e5c4 QUICK=1 PAGES=2 bash farm-with/two.sh node tools/filmcheck/filmcheck.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "motion e5c4 phone, cut 8",
+   "run": "CH=e5c4 QUICK=1 PAGES=2 FRAME=phone bash farm-with/two.sh node tools/filmcheck/filmcheck.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "text, names, inventory e5c4, cut 8",
+   "run": "node chaptertest.mjs && node tools/namescan.mjs && node tools/inventory.mjs e5c4",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25032556-E5C4MOVE.patch"
+}
