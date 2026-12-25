@@ -1,0 +1,15 @@
+{
+ "id": "25025551-HSPEED",
+ "by": "H-SPEED",
+ "commit": "500d44c9c7f354282b16b0ccdb9fd9b166e6edd6",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "the tool and the two repairs, carried",
+   "run": "ls -la farm-with; git apply --check farm-with/TOOL.diff && echo PASSED",
+   "mins": 3,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25025551-HSPEED.patch"
+}
