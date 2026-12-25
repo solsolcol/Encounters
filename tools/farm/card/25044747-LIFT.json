@@ -1,0 +1,15 @@
+{
+ "id": "25044747-LIFT",
+ "by": "LIFT",
+ "commit": "f7b51f1e22793c3e433c9ceb16b56a822b1e2824",
+ "rank": 0.5,
+ "jobs": [
+  {
+   "name": "lift e5c3",
+   "run": "PIECES_ARE=019c7b8dde8c python3 -I farm-with/lift.py e5c3 farm-with/true-cuts.diff farm-with/e5c3-faults.diff farm-with/e5c3-tables.diff farm-with/e5c3-lift-line.diff farm-with/e5c3-camera.diff farm-with/e5c3-continue.diff",
+   "mins": 60,
+   "want": "assets browser"
+  }
+ ],
+ "patch": "25044747-LIFT.patch"
+}
