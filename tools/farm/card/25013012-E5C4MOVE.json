@@ -1,0 +1,21 @@
+{
+ "id": "25013012-E5C4MOVE",
+ "by": "E5C4-MOVE",
+ "commit": "4da1845281e2166a0985bb0382f54663ead70cd0",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "motion e5c4 desktop",
+   "run": "CH=e5c4 QUICK=1 PAGES=2 node tools/filmcheck/filmcheck.mjs --rebase",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "motion e5c4 phone",
+   "run": "CH=e5c4 QUICK=1 PAGES=2 FRAME=phone node tools/filmcheck/filmcheck.mjs --rebase",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25013012-E5C4MOVE.patch"
+}
