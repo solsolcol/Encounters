@@ -1,0 +1,27 @@
+{
+ "id": "25030643-HOWEDfinale",
+ "by": "H-OWED-finale",
+ "commit": "b09a3aa603b26c78211dede99caeb28a1812ec2e",
+ "rank": 0.0,
+ "jobs": [
+  {
+   "name": "finale 226 whole: phone",
+   "run": "NODRAW=1 node tools/exam/exam.mjs e5c5 --screens phone --lanes 3 --out $FARM_OUT | tail -n 40",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "finale 226 whole: small",
+   "run": "NODRAW=1 node tools/exam/exam.mjs e5c5 --screens small --lanes 3 --out $FARM_OUT | tail -n 40",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "finale 226 whole: desktop",
+   "run": "NODRAW=1 node tools/exam/exam.mjs e5c5 --screens desktop --lanes 3 --out $FARM_OUT | tail -n 40",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25030643-HOWEDfinale.patch"
+}
