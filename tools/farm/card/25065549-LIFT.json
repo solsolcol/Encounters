@@ -1,0 +1,15 @@
+{
+ "id": "25065549-LIFT",
+ "by": "LIFT",
+ "commit": "cfd75e90c615eab4d47d22a4be264da02f6bd350",
+ "rank": 0.5,
+ "jobs": [
+  {
+   "name": "lift e5c4 and 1 more",
+   "run": "PIECES_ARE=2ef882a4cb55 python3 -I farm-with/lift.py e5c4,e5c3 farm-with/0-desk-tools.diff --only 'ways in,inventory'",
+   "mins": 60,
+   "want": "assets browser"
+  }
+ ],
+ "patch": "25065549-LIFT.patch"
+}
