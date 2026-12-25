@@ -4,7 +4,7 @@
 # Writes docs/V33.0-E5C5-ASKS.md, and the page he opens on his phone.
 import re, sys, json, html
 R = '/home/user/Encounters/'
-NOW = '247'
+NOW = '248'
 A = {
  10: [('The street built in code, no flat picture', 'live', '122 on; its buildings themselves: R156')],
  11: [('The shops\' insides sharp', 'live', 'redrawn at twice the size; too bright on the street, brought down with 168')],
@@ -266,7 +266,7 @@ A = {
  260: [('Wind down in order, nothing cut off', 'live', 'Everybody ended in order between 08:08 and 08:21; nobody was cut off; both rented machines off'), ('Everything kept, and one page to go on from', 'live', 'Every piece compared with its original and on GitHub; the page to go on from: docs/V35.0-RESUME.md')],
  261: [('Half the load on a phone, live', 'live', 'Build 247, 25 Dec 08:52 UTC')],
  262: [('Say how sure, honestly', 'doing', ''), ('Check what was not covered', 'doing', '')],
- 263: [("Zavier's hips in his walk brought down to a man's walk", 'doing', ''), ("Cheryl's fidgeting outside his room slowed and eased", 'doing', '')],
+ 263: [("Zavier's hips in his walk brought down to a man's walk", 'live', "Build 248: his hips tip 6.5 degrees a stride (14 before), as a man's"), ("Cheryl's fidgeting outside his room slowed and eased", 'live', 'Build 248: her head and arms move at a quarter of the speed, eased, once in ten seconds')],
  264: [('Find what makes her room slow', 'doing', ''), ('Make it faster with the same picture', 'doing', '')],
 }
 LEFT = [("A camera that moves for a reason", "live: the opening, the knock, the mirror, the game on the mirror (the last of them in 209: people who talk look at each other across the cut, the lift opens on both of you), endings B and C since 214 (judged blind, 14 of 14 for the new), endings A and D since 221 (12 of 12), never the bed behind the two of them. Every film of this chapter is directed now", 'live'),
