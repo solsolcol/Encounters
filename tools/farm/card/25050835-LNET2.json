@@ -1,0 +1,14 @@
+{
+ "id": "25050835-LNET2",
+ "by": "LNET2",
+ "commit": "6a326ac94547df2a13606aa71700e42f23e14feb",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "blinded, as it is today",
+   "run": "sed \"s/\\bfaceOf\\b/faceOfZ/g\" dist/assets/e5c5.*.js > blind.js;  CHFILE=blind.js PLAIN=1 PAGES=8 node tools/filmcheck/filmcheck.mjs",
+   "mins": 20,
+   "want": "build"
+  }
+ ]
+}
