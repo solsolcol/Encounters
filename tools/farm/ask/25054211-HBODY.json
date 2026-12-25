@@ -1,0 +1,16 @@
+{
+ "id": "25054211-HBODY",
+ "by": "H-BODY",
+ "commit": "03dd55f5d3345920790683713ee63051f934cf32",
+ "rank": 0.5,
+ "solo": 1,
+ "jobs": [
+  {
+   "name": "the clerk on trial k1",
+   "run": "ls hbkit | wc -l",
+   "mins": 40,
+   "want": ""
+  }
+ ],
+ "patch": "25054211-HBODY.patch"
+}
