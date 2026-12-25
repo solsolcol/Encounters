@@ -1,0 +1,15 @@
+{
+ "id": "25075726-PLANCSA",
+ "by": "PLAN-C-SA",
+ "commit": "0021ef042d2d39cf26ceefb4e211d622ec69a8ed",
+ "rank": 4.0,
+ "jobs": [
+  {
+   "name": "seen after",
+   "run": "FPS=30 OUTW=0 SHOT=999 node farm-with/filmpart.mjs $FARM_OUT 'ch3:endC=20-28#1' 'ch5:endB=16-26#1' 'e2c1:endC=5-13#1' 'e2c3:endC=1.5-18.5#1'",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25075726-PLANCSA.patch"
+}
