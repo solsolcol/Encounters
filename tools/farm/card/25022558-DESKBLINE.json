@@ -1,8 +1,8 @@
 {
- "id": "25020900-HBAG",
- "by": "H-BAG",
- "commit": "8196d727f218b4e8eb049e4d403647a34eb8e88a",
- "rank": 1.0,
+ "id": "25022558-DESKBLINE",
+ "by": "DESK-B-LINE",
+ "commit": "e551dc5b27d489f60574f365d0354b21b13c7df4",
+ "rank": 0.5,
  "jobs": [
   {
    "name": "motion check",
@@ -29,5 +29,5 @@
    "want": "build browser"
   }
  ],
- "patch": "25020900-HBAG.patch"
+ "patch": "25022558-DESKBLINE.patch"
 }
