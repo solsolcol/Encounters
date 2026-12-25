@@ -1,0 +1,21 @@
+{
+ "id": "25005957-HBODY",
+ "by": "H-BODY",
+ "commit": "47ba3a6662a21b6a03edced93132efa541c9f1ed",
+ "rank": 0.5,
+ "jobs": [
+  {
+   "name": "motion check desktop, walk",
+   "run": "QUICK=1 PAGES=3 node tools/filmcheck/filmcheck.mjs",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "motion check phone, walk",
+   "run": "FRAME=phone QUICK=1 PAGES=3 node tools/filmcheck/filmcheck.mjs",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25005957-HBODY.patch"
+}
