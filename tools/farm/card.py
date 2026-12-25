@@ -360,6 +360,28 @@ def builds():
             v = F / 'out' / d.name / f'{i:02d}' / 'verdict.json'
             if v.exists() and json.loads(v.read_text())['verdict'] != 'ok' and not json.loads(v.read_text())['verdict'].startswith('left'): print(f'   {a["jobs"][i - 1]["name"]}: ' + ' / '.join(l.strip()[:200] for l in (v.parent / 'words.txt').read_text(errors='replace').split('\n') if re.search(r'ERR |broken|FAIL|Error|\bfalse\b', l))[:700])
 
+def back(t):
+    """a build that was refused, or overtaken before it went out (tools/conveyor.py writes it down: tools/gpu/refused.txt), gives its suite back at once, what is at work as well; and its films, whose recorders read the same list (/root/refused.txt: tools/gpu/older.sh, rec.mjs)"""
+    pathlib.Path('/root/refused.txt').write_text(t)
+    for n, c in re.findall(r'^(\d+) ([0-9a-f]{8})', t, re.M):
+        id_ = f'build-{n}'; f = F / 'asks' / id_ / 'ask.json'
+        if not f.exists() or not (a := json.loads(f.read_text()))['commit'].startswith(c) or (F / 'out' / id_ / 'GIVEN_BACK').exists(): continue
+        drop(id_); look(); k = 0
+        for w in list(words_()):
+            if 'job' not in w or 'bash' in w[0] or w[w.index('job') + 1:][:1] != [id_]: continue
+            k += 1; i = int(w[w.index('job') + 2]); o = F / 'out' / id_ / f'{i:02d}'; o.mkdir(parents=True, exist_ok=True); L = pids(id_, i); L += family(L)
+            for q in L:
+                try: os.kill(q, signal.SIGKILL)
+                except OSError: pass
+            (o / 'verdict.json').write_text(json.dumps({'verdict': 'left: its build never went out', 'secs': 0, 'all': 0, 'name': a['jobs'][i - 1]['name'], 'last': ''}))
+        (F / 'out' / id_).mkdir(parents=True, exist_ok=True); (F / 'out' / id_ / 'GIVEN_BACK').write_text(''); say(f'{id_} ({c}) never went out: its suite is given back, {k} of it at work')
+def pids(id_, i):
+    L = []
+    for p in list(FATHERS):
+        try: w = open(f'/proc/{p}/cmdline').read().split('\0')
+        except OSError: continue
+        if 'job' in w and 'bash' not in w[0] and any(x.endswith('card.py') for x in w) and w[w.index('job') + 1:][:2] == [id_, str(i)]: L.append(int(p))
+    return L
 def feed():
     p = F / 'feed.pid'
     if p.exists() and pathlib.Path('/proc/' + p.read_text().strip()).exists() and p.read_text().strip() != str(os.getpid()): sys.exit('one stands by already')
@@ -375,6 +397,7 @@ def feed():
                 if b and no.exists() and sh(f'git diff --quiet {json.loads((F / "asks" / f"build-{b}" / "ask.json").read_text())["commit"]} {h} -- . ":!tools/farm" ":!docs"', F / 'repo').returncode == 1:      # (a build whose first push could not be built is made again under the same number: it is this one that has to be told. 242, 25 Dec 2026)
                     say(f'build {b} was not built as first pushed: asked again as it is now'); [shutil.rmtree(F / x / f'build-{b}', ignore_errors=True) for x in ('asks', 'out', 'w')]; [p.unlink(missing_ok=True) for p in JOBS.glob(f'*_build-{b}_*')]; suite(h, b)
                 for id_ in sh(f'git show {h}:tools/farm/dropped.txt', F / 'repo').stdout.split(): drop(id_)
+                back(sh(f'git show {h}:tools/gpu/refused.txt', F / 'repo').stdout)
                 last = h
             except Exception as e: say('the push could not be read:', e)
         time.sleep(3)

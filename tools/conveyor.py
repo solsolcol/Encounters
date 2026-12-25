@@ -15,6 +15,12 @@ live_now = lambda: int(json.load(open(R + '/tools/live.json')).get('build') or 0
 commit = lambda f: (lambda t: t.extractfile(next(n for n in t.getnames() if n.endswith('commit.txt'))).read().decode().strip())(tarfile.open(f))
 def number(f):      # (the build a parcel says it is: its commit's own number)
     t = tarfile.open(f); c = t.extractfile(next(n for n in t.getnames() if n.endswith('commit.txt'))).read().decode().strip(); return int(re.search(r'BUILD = "(\d+)"', subprocess.run(['git', '-C', R, 'show', c + ':build.py'], capture_output=True, text=True).stdout)[1])
+def give_back(n, c, why):
+    """A BUILD THAT WILL NEVER GO OUT GIVES ITS FILMS AND ITS SUITE BACK AT ONCE (MAIN, 25 Dec 2026): written down here, "<number> <commit> <why>", and pushed; the rented machines read the list with every push (tools/farm/card.py feed) and end what they were making of it (tools/gpu/older.sh, rec.mjs). By its commit, for a build refused is often made again under the same number"""
+    p, w = R + '/tools/gpu/refused.txt', f'{n} {c[:8]}'
+    if any(l.startswith(w) for l in rd(p)): return
+    open(p, 'a', encoding='utf-8').write(f'{w} {time.strftime("%d %b %H:%M", time.gmtime())} UTC {why}\n'); r = subprocess.run(['flock', '-w', '120', '/tmp/enc-git.lock', 'timeout', '280', 'sh', R + '/tools/gitsave.sh', f'build {n} ({c[:8]}) will not go out ({why}): its films and its suite are given back', p], cwd=R, capture_output=True, text=True); tell('GIVEN BACK: the films and the suite of build', n, '(' + c[:8] + '):', why, '' if r.returncode == 0 else '· NOT PUSHED: ' + (r.stderr or r.stdout).strip()[-120:])
+ever = lambda: set(re.findall(r'^\+.*"build": *"?(\d+)', subprocess.run(['git', '-C', R, 'log', '-n', '40', '-p', '--format=', '--', 'tools/live.json'], capture_output=True, text=True).stdout, re.M))      # (every number that was live)
 def farm():      # (GitHub's own copy of the build)
     seen, api = set(), 'repos/solsolcol/encounters/actions/artifacts'
     while time.time() - T0 < 27 * 60:
@@ -47,9 +53,12 @@ def take(u, f=None):
         with lock:
             try: n = number(f)
             except Exception: n = 0
-            if n and n <= live_now(): os.remove(f); return      # (the other one was here first)
+            if n and n <= live_now():      # (the other one was here first; or a newer one went out before it)
+                if whose == 'the card' and n < live_now() and str(n) not in ever(): give_back(n, c, f'build {live_now()} went out before it')
+                os.remove(f); return
             r = subprocess.run([sys.executable, '-I', R + '/tools/ship.py', 'file://' + f, PROXY], capture_output=True, text=True, env=dict(os.environ, SHIPDIR=D)); o = (r.stdout + r.stderr).strip().split('\n')
             live = [l.strip() for l in o if ' LIVE:' in l]; tell(live[0][:200] + ' · made by ' + whose if live else f'REFUSED ({r.returncode}), build {n} by {whose}: ' + ' | '.join(l.strip()[:200] for l in o if re.search(r'NEW|NOT SENT|STOP|FAILED|Error|GATE', l))[:900] + ' · ITS LAST WORDS: ' + ' | '.join(l.strip().replace(PROXY, '(the address)')[:220] for l in o[-6:]))
+            if not live and n and whose == 'the card': give_back(n, c, 'refused at home')
     elif any(n.endswith('commit.txt') for n in names):      # (anything else is a job's own tar, sent home by one of these addresses: neither a build nor its films)
         c = tarfile.open(f).extractfile(next(n for n in names if n.endswith('commit.txt'))).read().decode().strip(); n = re.search(r'BUILD = "(\d+)"', subprocess.run(['git', '-C', R, 'show', c + ':build.py'], capture_output=True, text=True).stdout)[1]; o = os.path.join(D, 'films-' + n); os.makedirs(o, exist_ok=True)
         for x in sorted((d for d in os.listdir(D) if re.match(r'films-\d+$', d) and int(d[6:]) < int(n)), key=lambda d: int(d[6:])):      # (THE DISK, 25 Dec 2026: a full one stopped a deploy halfway. What is home only to be looked at makes room for a build: the oldest films first, while under 1.2 GB is left)
