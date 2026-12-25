@@ -1,0 +1,15 @@
+{
+ "id": "25041945-LTOOLS",
+ "by": "L-TOOLS",
+ "commit": "881b85237a9c4d6fb2137467b707d7a7810482ed",
+ "rank": 0.5,
+ "jobs": [
+  {
+   "name": "lift e5c4, the pieces that are here",
+   "run": "LIFTDIR=$FARM_OUT/lift PAGES=4 sh tools/lift.sh e5c4 farm-with/true-cuts.diff farm-with/e5c4-move.8.diff 'run:bash masters/v32.0/people/stand.sh' farm-with/e5c4-camera.diff farm-with/e5c4-continue.diff --here ",
+   "mins": 40,
+   "want": "assets browser"
+  }
+ ],
+ "patch": "25041945-LTOOLS.patch"
+}
