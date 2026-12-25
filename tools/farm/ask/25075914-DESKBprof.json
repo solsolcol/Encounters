@@ -1,0 +1,40 @@
+{
+ "id": "25075914-DESKBprof",
+ "by": "DESK-B-prof",
+ "commit": "6dd85891b680c42f822e4f827ec7dc2f8baac9fa",
+ "rank": 0.5,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "prof e5c4",
+   "run": "NODE_OPTIONS=$NODRAW FROM=e5c3 CH=e5c4 WHOLE=1 RAW=$FARM_OUT/e5c4.gz node tools/probes/loadprof.mjs",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "prof e4c3",
+   "run": "NODE_OPTIONS=$NODRAW FROM=e4c2 CH=e4c3 WHOLE=1 RAW=$FARM_OUT/e4c3.gz node tools/probes/loadprof.mjs",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "prof e4c5",
+   "run": "NODE_OPTIONS=$NODRAW FROM=e4c4 CH=e4c5 WHOLE=1 RAW=$FARM_OUT/e4c5.gz node tools/probes/loadprof.mjs",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "prof e5c1",
+   "run": "NODE_OPTIONS=$NODRAW FROM=e4c5 CH=e5c1 WHOLE=1 RAW=$FARM_OUT/e5c1.gz node tools/probes/loadprof.mjs",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "prof e5c3",
+   "run": "NODE_OPTIONS=$NODRAW FROM=e5c2 CH=e5c3 WHOLE=1 RAW=$FARM_OUT/e5c3.gz node tools/probes/loadprof.mjs",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25075914-DESKBprof.patch"
+}
