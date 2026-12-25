@@ -1,8 +1,8 @@
 {
- "id": "25014215-HBAG",
- "by": "H-BAG",
- "commit": "cb4e6045355cdeaa925b82cac9a1dc1076c56883",
- "rank": 1.0,
+ "id": "25015956-CITY",
+ "by": "CITY",
+ "commit": "0c3270d75f76294fe46d56f5808e49d663a692ba",
+ "rank": 1,
  "jobs": [
   {
    "name": "motion check",
@@ -29,5 +29,5 @@
    "want": "build browser"
   }
  ],
- "patch": "25014215-HBAG.patch"
+ "patch": "25015956-CITY.patch"
 }
