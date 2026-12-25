@@ -1,0 +1,15 @@
+{
+ "id": "25010854-HSPEED",
+ "by": "H-SPEED",
+ "commit": "5d78e6d8ec425349aed564b45b3bd7bc12731b6d",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "BC data",
+   "run": "node chaptertest.mjs",
+   "mins": 10,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25010854-HSPEED.patch"
+}
