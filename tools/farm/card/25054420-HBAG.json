@@ -1,0 +1,21 @@
+{
+ "id": "25054420-HBAG",
+ "by": "H-BAG",
+ "commit": "11b39745fc53d9be3a64f8aa14bf2a175528b4bc",
+ "rank": 1.0,
+ "jobs": [
+  {
+   "name": "the wall at the door, new",
+   "run": "OUTW=624 node tools/gpu/rec.mjs $FARM_OUT knock=1.2-3.3 && /usr/bin/python3 farm-with/wall.py $FARM_OUT",
+   "mins": 12,
+   "want": "build browser"
+  },
+  {
+   "name": "the wall at the door, as it is",
+   "run": "git apply -R $(ls tools/farm/*/*HBAG*.patch 2>/dev/null | tail -n 1) 2>/dev/null; OUTW=624 node tools/gpu/rec.mjs $FARM_OUT knock=1.2-3.3 && /usr/bin/python3 farm-with/wall.py $FARM_OUT",
+   "mins": 12,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25054420-HBAG.patch"
+}
