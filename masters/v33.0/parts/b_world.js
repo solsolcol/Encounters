@@ -1027,21 +1027,29 @@
          same box) drew the underside over every door a second time, in the corridor's own plane) */
       const solid = o.solid !== false, sides = o.sides || 3, mat2 = o.mat2 || mat, reveals = o.reveals !== false, caps = o.caps !== false, rm = o.revealMat || mat;     // (`revealMat`: what an opening's own thickness is lined with, its two sides and its head: the corridor's in the frames' wood)
       const cuts = opens.slice().sort((p, q) => p.a0 - q.a0); let at = a0; const hd = d / 2;
-      const piece = (a, b, ya, yb, sol, un = mat) => { if (b - a < 0.005 || yb - ya < 0.005) return;
+      /* (R267, 25 Dec 2026) NO HAIR OF LIGHT BESIDE A DOOR. A wall's piece beside an opening was one tall sheet, and the piece over the opening began half way up its edge: two sheets that share an edge and not its ends leave a crack between them, a hundredth of a point wide, and on a
+         computer the city behind the hotel stood in it as a line one point wide and forty tall, from a door's casing to the cornice. The tall sheet has the opening's own two heights on THAT edge now (`la`, `lb`), so both end in the same points; its other edge is as it was, for a corner of the
+         room would open the same crack there. The wall is where it was, to the last digit, its picture by the world's own metres */
+      const face = (m, a, b, ya, yb, f, la, lb) => { const s = f === 1 || f === 4 ? 1 : -1, X0 = mid + s * hd, in_ = (L) => [ya, ...L.filter(y => y > ya + 0.005 && y < yb - 0.005).sort((p, q) => p - q), yb], ea = in_(la), eb = in_(lb);
+        if (ea.length + eb.length === 4) { (along === 'x' ? vquadZ : vquadX)(m, X0, a, b, ya, yb, s); return; }
+        const fromA = (along === 'x') === (s > 0), E0 = fromA ? ea : eb, E1 = fromA ? eb : ea, p0 = fromA ? a : b, p1 = fromA ? b : a, u0 = fromA ? a : -b, Bt = batchOf(m), P = (k, y) => { Bt.p.push(...(along === 'x' ? [k ? p1 : p0, y, X0] : [X0, y, k ? p1 : p0])); Bt.n.push(along === 'x' ? 0 : s, 0, along === 'x' ? s : 0); Bt.u.push(u0 + (k ? b - a : 0), y); };
+        for (let i = 0, j = 0; i < E0.length - 1 || j < E1.length - 1;) { P(0, E0[i]); P(1, E1[j]); if (j === E1.length - 1 || (i < E0.length - 1 && E0[i + 1] <= E1[j + 1])) P(0, E0[++i]); else P(1, E1[++j]); } };
+      const piece = (a, b, ya, yb, sol, un = mat, la = [], lb = []) => { if (b - a < 0.005 || yb - ya < 0.005) return;
         const c = (a + b) / 2, h = yb - ya, yc = (ya + yb) / 2;
         if (along === 'x') {
-          if (sides & 1) boxW(mat, c, yc, mid, b - a, h, d, 1); if (sides & 2) boxW(mat2, c, yc, mid, b - a, h, d, 2); if (caps) { if (un === mat) boxW(mat, c, yc, mid, b - a, h, d, 16 | 32); else { boxW(mat, c, yc, mid, b - a, h, d, 16); boxW(un, c, yc, mid, b - a, h, d, 32); } }
+          if (sides & 1) face(mat, a, b, ya, yb, 1, la, lb); if (sides & 2) face(mat2, a, b, ya, yb, 2, la, lb); if (caps) { if (un === mat) boxW(mat, c, yc, mid, b - a, h, d, 16 | 32); else { boxW(mat, c, yc, mid, b - a, h, d, 16); boxW(un, c, yc, mid, b - a, h, d, 32); } }
           if (sol && solid) solidBox(b - a, Math.max(1.2, h), d, c, Math.max(0.6, yc), mid); }
         else {
-          if (sides & 1) boxW(mat, mid, yc, c, d, h, b - a, 4); if (sides & 2) boxW(mat2, mid, yc, c, d, h, b - a, 8); if (caps) { if (un === mat) boxW(mat, mid, yc, c, d, h, b - a, 16 | 32); else { boxW(mat, mid, yc, c, d, h, b - a, 16); boxW(un, mid, yc, c, d, h, b - a, 32); } }
+          if (sides & 1) face(mat, a, b, ya, yb, 4, la, lb); if (sides & 2) face(mat2, a, b, ya, yb, 8, la, lb); if (caps) { if (un === mat) boxW(mat, mid, yc, c, d, h, b - a, 16 | 32); else { boxW(mat, mid, yc, c, d, h, b - a, 16); boxW(un, mid, yc, c, d, h, b - a, 32); } }
           if (sol && solid) solidBox(d, Math.max(1.2, h), b - a, mid, Math.max(0.6, yc), c); } };
       const reveal = (a, ya, yb, f) => { if (!reveals || yb - ya < 0.005) return;
         if (along === 'x') vquadX(rm, a, mid - hd, mid + hd, ya, yb, f); else vquadZ(rm, a, mid - hd, mid + hd, ya, yb, f); };
+      let beside = [];
       for (const op of cuts) {
-        piece(at, op.a0, y0, y1, true); piece(op.a0, op.a1, y0, op.y0, op.y0 > 0.3); piece(op.a0, op.a1, op.y1, y1, false, rm);
+        piece(at, op.a0, y0, y1, true, mat, beside, [op.y0, op.y1]); beside = [op.y0, op.y1]; piece(op.a0, op.a1, y0, op.y0, op.y0 > 0.3); piece(op.a0, op.a1, op.y1, y1, false, rm);
         const ya = Math.max(y0, op.y0), yb = Math.min(y1, op.y1); reveal(op.a0, ya, yb, 1); reveal(op.a1, ya, yb, -1);
         at = op.a1; }
-      piece(at, a1, y0, y1, true);
+      piece(at, a1, y0, y1, true, mat, beside);
       /* (R48, Chad, 12 Dec 2026: "Look at this gap": a run's two ends were never drawn, as every run ended in another wall; the
          bathroom's front wall ends in the room, and through its open end a slit 10 cm wide ran floor to ceiling at the
          corner, into the wall's inside. `ends` draws an end that stands free: 1 the a0 end, 2 the a1 end) */
