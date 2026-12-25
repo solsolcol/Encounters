@@ -1,0 +1,45 @@
+{
+ "id": "25113016-R262A",
+ "by": "R262-A",
+ "commit": "634e252116bb7107e50cd3f1375102d3f05c4c48",
+ "rank": 0.0,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "raw one open1",
+   "run": "PROVE=2 SHOTS=$FARM_OUT SHOTN=8 node tools/gpu/unseen.mjs e5c5 opening=0-30",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "raw one open2",
+   "run": "PROVE=2 SHOTS=$FARM_OUT SHOTN=8 node tools/gpu/unseen.mjs e5c5 opening=30-60",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "raw one open3",
+   "run": "PROVE=2 SHOTS=$FARM_OUT SHOTN=8 node tools/gpu/unseen.mjs e5c5 opening=60-90",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "raw one open4",
+   "run": "PROVE=2 SHOTS=$FARM_OUT SHOTN=8 node tools/gpu/unseen.mjs e5c5 opening=90-140",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "raw one knock",
+   "run": "PROVE=2 SHOTS=$FARM_OUT SHOTN=8 node tools/gpu/unseen.mjs e5c5 knock knockB",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "raw one mirror",
+   "run": "PROVE=2 SHOTS=$FARM_OUT SHOTN=8 node tools/gpu/unseen.mjs e5c5 mirror mirrorB glimpse1 glimpse2 glimpse3",
+   "mins": 60,
+   "want": "build browser"
+  }
+ ]
+}
