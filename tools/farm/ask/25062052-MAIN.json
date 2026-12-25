@@ -1,0 +1,23 @@
+{
+ "id": "25062052-MAIN",
+ "by": "MAIN",
+ "commit": "42890e9067e66c98b10a899b02f106c8e9737f53",
+ "rank": 0,
+ "most": 18,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "e5c5 as it is, phone 1",
+   "run": "bash farm-with/filmjob.sh e5c5 phone 1 intro=87.5-98#1 knock=4.5-8#1",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "e5c5 as it is, desk 1",
+   "run": "bash farm-with/filmjob.sh e5c5 desk 1 intro=87.5-98#1 knock=4.5-8#1",
+   "mins": 30,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25062052-MAIN.patch"
+}
