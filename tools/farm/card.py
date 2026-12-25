@@ -308,7 +308,7 @@ def lanes():
         for at in J:
             # PLACES ARE GIVEN BY WHAT THE MACHINE STILL HAS, NOT BY A NUMBER (MAIN, 25 Dec 2026, 06:23): the next begins while a plain sum still takes nearly its time at rest and the kernel answers at once; and one after another, or ten have begun before the first has weighed anything (a job is heaviest fifteen seconds after it began, when its page opens)
             if feel > 2.2 or PULSE['ms'] > .3 or young >= (8 if feel < 1.3 else 5 if feel < 1.7 else 2): break
-            if sum(weight(*r[5]) for r in run if r[5]) + weight(*at.split('_')[1:]) > 1.5 * n: continue
+            if sum(weight(*r[5]) for r in run if r[5]) + weight(*at.split('_')[1:]) > 2.5 * n: continue
             k, id_, i = at.split('_'); lt = light(id_, i); W = [r for r in run if not r[3]]
             if rel and not lt: continue      # (behind a release only what opens no browser, on the half of the cores it leaves)
             if lt and named(id_, i).startswith('motion check') and sum(r[3] == 2 for r in run) >= 4: continue      # (each has four of those lean browsers at work, and they wear the sandbox's kernel as the others do: 13 of them 3.6 cores of it, 25 Dec 2026)
@@ -382,16 +382,13 @@ def show(id_, name=None):
     print(f'{sum(V["verdict"] == "ok" for V in D.values())} ok, {sum(V["verdict"] != "ok" for V in D.values())} not, {len(T) - len(D)} still at work or waiting; its files: {O}/<nn>/')
 
 def now():
-    """one glance: the cores by their own clocks over eight seconds, the card, the places free at the door; then the pages' real work beside the kernel's, what runs, what waits and since when, and what is red in the newest builds' own suites"""
-    n_, CARD1 = os.cpu_count(), (F / 'card1').exists()
-    def snap():
-        D = {}
-        for p in os.listdir('/proc'):
-            if p.isdigit():
-                try: f = open(f'/proc/{p}/stat').read().rsplit(')', 1)[1].split(); D[p] = (int(f[11]), int(f[12]))
-                except OSError: pass
-        return D
-    a, t = snap(), time.time(); time.sleep(8); b, d = snap(), time.time() - t; u, k = (sum(b[p][i] - a[p][i] for p in b if p in a) / os.sysconf('SC_CLK_TCK') / d for i in (0, 1)); r, _, n, *w = (F / 'state').read_text().split(); J = []
+    """one glance: how full the machine is, by how long a plain sum takes beside its time on an empty one (its own clock stands still at about ten cores: crowded()); the card, the places free at the door; what runs, what waits and since when, and what is red in the newest builds' own suites"""
+    n_, CARD1 = os.cpu_count(), (F / 'card1').exists(); clock = lambda: [int(l.split()[1]) for l in open('/sys/fs/cgroup/cpuacct/cpuacct.stat')]; a, t = clock(), time.time(); S = []
+    for _ in range(4):
+        time.sleep(.7); c = time.perf_counter(); x = 0
+        for i in range(800000): x += i * i % 7
+        S.append(1000 * (time.perf_counter() - c))
+    b, d = clock(), time.time() - t; u, k = ((b[i] - a[i]) / os.sysconf('SC_CLK_TCK') / d for i in (0, 1)); r, _, n, *w = (F / 'state').read_text().split(); feel = sum(S) / 4 / (float((F / 'rest').read_text()) if (F / 'rest').exists() else min(S)); J = []
     for p in sorted(JOBS.iterdir(), key=lambda p: (F / 'asks' / p.name.split('_')[1] / 'ask.json').stat().st_mtime): _, i, x = p.name.split('_'); A = json.loads((F / 'asks' / i / 'ask.json').read_text()); J.append((A.get('by') or '?', A['jobs'][int(x) - 1]['name'], (time.time() - (F / 'asks' / i / 'ask.json').stat().st_mtime) / 60))
     who = {}; [who.__setitem__(j[0], who.get(j[0], 0) + 1) for j in J]; q = subprocess.run(['nvidia-smi', '--query-gpu=utilization.gpu,memory.used', '--format=csv,noheader'], capture_output=True, text=True).stdout.strip(); done = sum(json.loads(v.read_text()).get('secs', 0) > 5 for v in (F / 'out').glob('*/*/verdict.json') if time.time() - v.stat().st_mtime < 600)      # (what was taken back or left to a newer build ends in a second: not work)
    
@@ -401,7 +398,7 @@ def now():
             with open(f'/dev/shm/enc-seats/{i}', 'a') as l: fcntl.flock(l, fcntl.LOCK_EX | fcntl.LOCK_NB); free += 1
         except OSError: free += not os.path.exists(f'/dev/shm/enc-seats/{i}')
     reds = [f'{d.name[6:]}: {V["name"]}' for d in sorted((F / 'out').glob('build-*'), key=lambda p: -int(p.name[6:]))[:3] for v in sorted(d.glob('*/verdict.json')) for V in [json.loads(v.read_text())] if V['verdict'].startswith(('RED', 'LATE', 'NOT'))]
-    print(f'{"THE FIRST MACHINE" if CARD1 else "THE SECOND MACHINE"}: {u + k:.1f} of {n} cores busy ({100 * (u + k) / n_:.0f} %), the card {q}, {free} of {N_ - 3 * CARD1} places free{"; FULL: nothing new begins until it has room (the kernel takes " + w[1] + " ms to say what one process does)" if len(w) > 2 and w[2] == "full" else ""}{"; A RELEASE IS ON: the rest stands still" if CARD1 and os.path.exists("/root/release.on") else ""} · {u:.1f} real work and {k:.1f} the sandbox\'s kernel, {w[0] if w else "?"} browsers open; the farm\'s jobs: {r} run, {len(J)} wait, {done} done in the last ten minutes' + (f'; the oldest waits {J[0][2]:.0f} min ({J[0][1]}, {J[0][0]}); whose: ' + ', '.join(f'{k} {v}' for k, v in sorted(who.items(), key=lambda x: -x[1])[:8]) if J else '') + (f'\nRED in a build\'s own suite: {"; ".join(reds)[:600]} (card.py builds)' if reds else ''))
+    print(f'{"THE FIRST MACHINE" if CARD1 else "THE SECOND MACHINE"}: a plain sum takes {feel:.1f} times its time on an empty machine ({"room for more" if feel < 1.5 else "every core at work" if feel < 2.2 else "MORE THAN IT CARRIES"}), the card {q}, {free} of {N_ - 3 * CARD1} places free{"; FULL: nothing new begins until it has room (the kernel takes " + w[1] + " ms to say what one process does)" if len(w) > 2 and w[2] == "full" else ""}{"; A RELEASE IS ON: the rest stands still" if CARD1 and os.path.exists("/root/release.on") else ""} · {w[0] if w else "?"} browsers open (by the sandbox\'s own clock, which stands still at about ten: {u:.1f} cores of real work, {k:.1f} of kernel); the farm\'s jobs: {r} run, {len(J)} wait, {done} done in the last ten minutes' + (f'; the oldest waits {J[0][2]:.0f} min ({J[0][1]}, {J[0][0]}); whose: ' + ', '.join(f'{k} {v}' for k, v in sorted(who.items(), key=lambda x: -x[1])[:8]) if J else '') + (f'\nRED in a build\'s own suite: {"; ".join(reds)[:600]} (card.py builds)' if reds else ''))
 
 def busy():
     r, u, n, *b = (F / 'state').read_text().split(); q = len(list(JOBS.iterdir())); d = len(list((F / 'out').glob('*/*/verdict.json'))); print(f'{r} of the farm\'s jobs run here, {q} wait, {d} have ended; {u} of {n} cores at work' + (f', {b[0]} browsers open on the whole machine' if b else ''))
