@@ -1,0 +1,33 @@
+{
+ "id": "25040426-PLANC",
+ "by": "PLAN-C",
+ "commit": "c2c2b2779800a7980c179bfa2823ba222532388a",
+ "rank": 4.0,
+ "jobs": [
+  {
+   "name": "last ch2 ch3",
+   "run": "for k in ch2 ch3; do NODRAW=1 timeout 900 node tools/exam/exam.mjs $k --screens phone --only play-phone-A --out $FARM_OUT; done",
+   "mins": 32,
+   "want": "build browser"
+  },
+  {
+   "name": "last ch5 e2c3",
+   "run": "for k in ch5 e2c3; do NODRAW=1 timeout 900 node tools/exam/exam.mjs $k --screens phone --only play-phone-A --out $FARM_OUT; done",
+   "mins": 32,
+   "want": "build browser"
+  },
+  {
+   "name": "last e2c1 e2c5",
+   "run": "for k in e2c1 e2c5; do NODRAW=1 timeout 900 node tools/exam/exam.mjs $k --screens phone --only play-phone-A --out $FARM_OUT; done",
+   "mins": 32,
+   "want": "build browser"
+  },
+  {
+   "name": "last e3c1",
+   "run": "for k in e3c1; do NODRAW=1 timeout 900 node tools/exam/exam.mjs $k --screens phone --only play-phone-A --out $FARM_OUT; done",
+   "mins": 32,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25040426-PLANC.patch"
+}
