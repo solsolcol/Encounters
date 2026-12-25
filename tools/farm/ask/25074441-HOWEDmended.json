@@ -1,0 +1,64 @@
+{
+ "id": "25074441-HOWEDmended",
+ "by": "H-OWED-mended",
+ "commit": "d24d6937ba42973a01e8903d90b709a1154ed95c",
+ "rank": 1.0,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "mended: slots",
+   "run": "NODRAW=1 node tools/exam/slitscan.mjs e5c5,e2c1,ch5,e4c4",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "mended: the sound taken",
+   "run": "NODRAW=1 node tools/exam/broken.mjs e5c5 --lanes 2 --out $FARM_OUT --what int --screens phone,desktop",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "mended: the window left, desktop",
+   "run": "NODRAW=1 node tools/exam/broken.mjs e5c5 --lanes 2 --out $FARM_OUT --what away --screens desktop",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "mended: the other thumb; three hours",
+   "run": "WALKING=1 NODRAW=1 node tools/exam/broken.mjs e5c5 --lanes 2 --out $FARM_OUT --what mute,night,thumb --screens phone",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "the night played a second time",
+   "run": "NODRAW=1 node tools/exam/broken.mjs e5c5 --lanes 2 --out $FARM_OUT --what second --screens phone,desktop",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "ending B as people live",
+   "run": "NODRAW=1 node tools/exam/broken.mjs e5c5 --lanes 2 --out $FARM_OUT --end B --what away,turn,skiplast,thumb --screens phone",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "ending C as people live",
+   "run": "NODRAW=1 node tools/exam/broken.mjs e5c5 --lanes 2 --out $FARM_OUT --end C --what away,turn,skiplast,thumb --screens phone",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "ending D as people live",
+   "run": "NODRAW=1 node tools/exam/broken.mjs e5c5 --lanes 2 --out $FARM_OUT --end D --what away,turn,skiplast,thumb --screens phone",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "mended: names and parts",
+   "run": "node chaptertest.mjs | tail -n 1; node tools/namescan.mjs | tail -n 2; node tools/clashscan.mjs | tail -n 2; python3 -I tools/assemble.py --same --brief | tail -n 2; python3 -I tools/hud/cssscan.py | tail -n 1",
+   "mins": 45,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25074441-HOWEDmended.patch"
+}
