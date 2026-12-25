@@ -1,0 +1,64 @@
+{
+ "id": "25063603-DESKB",
+ "by": "DESK-B",
+ "commit": "3979acb9d617cdf9bc963d41b7b05cbb5d389a99",
+ "rank": 0.5,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "why e3c4",
+   "run": "CH=e3c4 FROM=e3c3 OUT=/tmp/p-e3c4.json RAW=/tmp/p-e3c4.gz timeout 2200 node tools/probes/loadprof.mjs | cut -c1-300; MIN=0.5 DEPTH=11 node tools/probes/loadtree.mjs /tmp/p-e3c4.gz | head -n 190",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "why e3c3",
+   "run": "CH=e3c3 FROM=e3c2 OUT=/tmp/p-e3c3.json RAW=/tmp/p-e3c3.gz timeout 2200 node tools/probes/loadprof.mjs | cut -c1-300; MIN=0.5 DEPTH=11 node tools/probes/loadtree.mjs /tmp/p-e3c3.gz | head -n 190",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "why e3c5",
+   "run": "CH=e3c5 FROM=e3c4 OUT=/tmp/p-e3c5.json RAW=/tmp/p-e3c5.gz timeout 2200 node tools/probes/loadprof.mjs | cut -c1-300; MIN=0.5 DEPTH=11 node tools/probes/loadtree.mjs /tmp/p-e3c5.gz | head -n 190",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "why e3c1",
+   "run": "CH=e3c1 FROM=e2c5 OUT=/tmp/p-e3c1.json RAW=/tmp/p-e3c1.gz timeout 2200 node tools/probes/loadprof.mjs | cut -c1-300; MIN=0.5 DEPTH=11 node tools/probes/loadtree.mjs /tmp/p-e3c1.gz | head -n 190",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "why ch3",
+   "run": "CH=ch3 FROM=ch2 OUT=/tmp/p-ch3.json RAW=/tmp/p-ch3.gz timeout 2200 node tools/probes/loadprof.mjs | cut -c1-300; MIN=0.5 DEPTH=11 node tools/probes/loadtree.mjs /tmp/p-ch3.gz | head -n 190",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "why e2c1",
+   "run": "CH=e2c1 FROM=ch5 OUT=/tmp/p-e2c1.json RAW=/tmp/p-e2c1.gz timeout 2200 node tools/probes/loadprof.mjs | cut -c1-300; MIN=0.5 DEPTH=11 node tools/probes/loadtree.mjs /tmp/p-e2c1.gz | head -n 190",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "why e3c2",
+   "run": "CH=e3c2 FROM=e3c1 OUT=/tmp/p-e3c2.json RAW=/tmp/p-e3c2.gz timeout 2200 node tools/probes/loadprof.mjs | cut -c1-300; MIN=0.5 DEPTH=11 node tools/probes/loadtree.mjs /tmp/p-e3c2.gz | head -n 190",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "why e4c3",
+   "run": "CH=e4c3 FROM=e4c2 OUT=/tmp/p-e4c3.json RAW=/tmp/p-e4c3.gz timeout 2200 node tools/probes/loadprof.mjs | cut -c1-300; MIN=0.5 DEPTH=11 node tools/probes/loadtree.mjs /tmp/p-e4c3.gz | head -n 190",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "why e5c4",
+   "run": "CH=e5c4 FROM=e5c3 OUT=/tmp/p-e5c4.json RAW=/tmp/p-e5c4.gz timeout 2200 node tools/probes/loadprof.mjs | cut -c1-300; MIN=0.5 DEPTH=11 node tools/probes/loadtree.mjs /tmp/p-e5c4.gz | head -n 190",
+   "mins": 45,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25063603-DESKB.patch"
+}
