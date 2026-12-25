@@ -1,5 +1,0 @@
-#!/bin/sh
-# HER ELBOWS' CREASE (R267, 25 Dec 2026): last of all on assets/p55cherylh.glb, after heads.sh and herspots.sh. As her arm hangs, eight to forty small triangles in the crease of each elbow are turned over by the bones and are not drawn; the lit wall behind her stood in the pinhole as a bright chip.
-# elbows.json names the 339 that turn over in the crease in the movements she stands, talks and walks in (three moments of each of her twenty takes, posed by masters/v34.0/light/dump.mjs; a take in which more than 3 square centimetres of the crease turn over is a bent arm, whose folds lie inside it, and
-# is left as it is). Each gets a second side; no point, weight or paint of her is touched. Again from the top only if her body's own triangles are made again. Then: sh tools/light/shade.sh e5c5 <scratch>; node tools/cutlists.mjs e5c5; tools/face/facecheck assets/p55cherylh.glb
-cd "$(dirname "$0")/../../.." && node tools/face/backs.mjs assets/p55cherylh.glb assets/p55cherylh.glb Mesh_0 masters/v33.0/people/elbows.json
