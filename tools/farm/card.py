@@ -88,15 +88,15 @@ def wait(p, secs):
             if r.si_pid == p.pid: return p.wait()
             try: os.waitpid(r.si_pid, os.WNOHANG)
             except ChildProcessError: pass
-        if TOLD.get('why'): raise Told()
+        if TOLD.get('look') and TOLD['look'].exists(): TOLD['why'] = 'its build never went out'; raise Told()
         if time.time() > end: raise subprocess.TimeoutExpired(p.args, secs)
         time.sleep(.5)
 
 class Told(Exception): pass
-TOLD = {}      # (a job that is told to end, SIGTERM, ends as one past its time does: it takes everybody it began with it and says why. NOBODY ELSE ENDS IT: 25 Dec 2026, 07:43:42, the first trial of back() ended a job and its children from outside, by SIGKILL, and in that second the whole rented machine was gone, "runtime_failed", with everybody's work on it. Whether that was the cause is not known; it is not done again)
+TOLD = {}      # (A JOB ENDS ITSELF, BY A WORD IT LOOKS FOR: the file GIVEN_BACK beside its ask's answers. It ends as one past its time does, takes everybody it began with it and says why. Nobody ends it from outside: 25 Dec 2026, 07:43:42, the first trial of back() ended a job, which adopts what its children leave behind, and those children by SIGKILL, and in that second the whole rented machine was gone, "runtime_failed", with everybody's work on it. Whether that was the cause is not known; it is not done again)
 
 def job(id_, n):
-    signal.signal(signal.SIGTERM, lambda *a: TOLD.update(why='its build never went out')); ctypes.CDLL(None).prctl(36, 1, 0, 0, 0)      # (PR_SET_CHILD_SUBREAPER: see clear())
+    TOLD['look'] = F / 'out' / id_ / 'GIVEN_BACK'; ctypes.CDLL(None).prctl(36, 1, 0, 0, 0)      # (PR_SET_CHILD_SUBREAPER: see clear())
     a = json.loads((F / 'asks' / id_ / 'ask.json').read_text()); j = a['jobs'][n - 1]; o = F / 'out' / id_ / f'{n:02d}'; o.mkdir(parents=True, exist_ok=True); w = F / 'w' / id_; no = F / 'out' / id_ / 'NOT_RUN'; t0 = time.time()
     with Lock(F / 'w' / (id_ + '.lock')):
         if not (w / '.ready').exists() and not no.exists():
@@ -116,11 +116,11 @@ def job(id_, n):
             except Told: V['verdict'] = 'left: ' + TOLD['why']
             clear(p)
           # (a browser taken away from outside, as when somebody stops every browser on the machine, is no answer: once more. Nor is a harness that only ran out of its waiting time while twenty pages were opening beside it, 24 Dec 2026, build 205's `step`)
-          if V['verdict'] == 'ok' or TOLD or go == 2 or not re.search(rb'browser has been closed|browserType\.launch|Target closed|Browser closed|name: .TimeoutError', (o / 'words.txt').read_bytes()): break
+          if V['verdict'] == 'ok' or 'why' in TOLD or go == 2 or not re.search(rb'browser has been closed|browserType\.launch|Target closed|Browser closed|name: .TimeoutError', (o / 'words.txt').read_bytes()): break
           V['again'] = 1; print('once more:', j['name']); shutil.copy(o / 'words.txt', o / 'words-first.txt')
         V['secs'] = round(time.time() - t1)
         # A RELEASE'S OWN SUITE SAYS NO RED FOR THE CROWD (MAIN, 25 Dec 2026: build 242's `hud realpage`, read as a mark at the page's corner, was an answer that had lived and gone between two frames; alone, 30 of 30): what opens a browser and is red, or late, is asked once more when the machine is quiet, nothing beside it but what is at work already, and only that second answer counts. The first one's words stay (words-first.txt, first.json)
-        if id_.startswith('build-') and V['verdict'] != 'ok' and not TOLD and not light(id_, n):
+        if id_.startswith('build-') and V['verdict'] != 'ok' and 'why' not in TOLD and not light(id_, n):
             if not (o / 'first.json').exists(): (o / 'first.json').write_text(json.dumps(dict(V, name=j['name']))); shutil.copy(o / 'words.txt', o / 'words-first.txt'); (JOBS / f'0.050000000_{id_}_{n:02d}').write_text(''); print(V['verdict'], V['secs'], j['name'], '· asked once more, in a quiet machine'); return
             V['verdict'] += ', twice: the second time in a quiet machine'
         elif (o / 'first.json').exists(): V['crowd'] = json.loads((o / 'first.json').read_text())['verdict']
@@ -372,21 +372,8 @@ def back(t):
     for n, c in re.findall(r'^(\d+) ([0-9a-f]{8})', t, re.M):
         id_ = f'build-{n}'; f = F / 'asks' / id_ / 'ask.json'
         if not f.exists() or not (a := json.loads(f.read_text()))['commit'].startswith(c) or (F / 'out' / id_ / 'GIVEN_BACK').exists(): continue
-        drop(id_); look(); k = 0
-        for w in list(words_()):
-            if 'job' not in w or 'bash' in w[0] or w[w.index('job') + 1:][:1] != [id_]: continue
-            for p in pids(id_, w[w.index('job') + 2]):
-                try: os.kill(p, signal.SIGTERM); k += 1
-                except OSError: pass
-        (F / 'out' / id_).mkdir(parents=True, exist_ok=True); (F / 'out' / id_ / 'GIVEN_BACK').write_text(''); say(f'{id_} ({c}) never went out: its suite is given back, {k} of it at work')
-def pids(id_, i):
-    """the process of this very job, by its own exact words"""
-    L = []
-    for p in list(FATHERS):
-        try: w = open(f'/proc/{p}/cmdline').read().split('\0')
-        except OSError: continue
-        if 'job' in w and 'bash' not in w[0] and any(x.endswith('card.py') for x in w) and w[w.index('job') + 1:][:2] == [id_, str(i)]: L.append(int(p))
-    return L
+        look(); k = sum('job' in w and 'bash' not in w[0] and w[w.index('job') + 1:][:1] == [id_] for w in words_()); drop(id_)
+        (F / 'out' / id_).mkdir(parents=True, exist_ok=True); (F / 'out' / id_ / 'GIVEN_BACK').write_text(''); say(f'{id_} ({c}) never went out: its suite is given back, {k} of it at work are ending themselves')
 def feed():
     p = F / 'feed.pid'
     if p.exists() and pathlib.Path('/proc/' + p.read_text().strip()).exists() and p.read_text().strip() != str(os.getpid()): sys.exit('one stands by already')
