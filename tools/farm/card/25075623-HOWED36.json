@@ -1,0 +1,39 @@
+{
+ "id": "25075623-HOWED36",
+ "by": "H-OWED-36",
+ "commit": "e95f2e8c1adef7e8561d73b95568a661b6be2371",
+ "rank": 1.0,
+ "jobs": [
+  {
+   "name": "live36: fixture",
+   "run": "node fixturetest.mjs",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "live36: slots",
+   "run": "NODRAW=1 node tools/exam/slitscan.mjs e5c5,e2c1,ch5,e4c4",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "live36: the sound taken",
+   "run": "NODRAW=1 node tools/exam/broken.mjs e5c5 --lanes 2 --out $FARM_OUT --what int --screens phone,desktop",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "live36: the window left",
+   "run": "NODRAW=1 node tools/exam/broken.mjs e5c5 --lanes 2 --out $FARM_OUT --what away --screens desktop,phone",
+   "mins": 45,
+   "want": "build browser"
+  },
+  {
+   "name": "live36: the other thumb",
+   "run": "WALKING=1 NODRAW=1 node tools/exam/broken.mjs e5c5 --lanes 2 --out $FARM_OUT --what mute,thumb,night --screens phone",
+   "mins": 45,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25075623-HOWED36.patch"
+}
