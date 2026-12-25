@@ -1,0 +1,40 @@
+{
+ "id": "25073253-HOWEDslots",
+ "by": "H-OWED-slots",
+ "commit": "7b4cba5d1fe14d161bb3cad50f780c31780fa661",
+ "rank": 1.0,
+ "stay": 1,
+ "jobs": [
+  {
+   "name": "slots, the finale and e5",
+   "run": "NODRAW=1 LANES=2 node tools/exam/slitscan.mjs e5c5,e5c4,e5c3,e5c2,e5c1",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "slots, e4",
+   "run": "NODRAW=1 LANES=2 node tools/exam/slitscan.mjs e4c5,e4c4,e4c3,e4c2,e4c1",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "slots, e3",
+   "run": "NODRAW=1 LANES=2 node tools/exam/slitscan.mjs e3c5,e3c4,e3c3,e3c2,e3c1",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "slots, e2",
+   "run": "NODRAW=1 LANES=2 node tools/exam/slitscan.mjs e2c5,e2c4,e2c3,e2c2,e2c1",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "slots, e1",
+   "run": "NODRAW=1 LANES=2 node tools/exam/slitscan.mjs ch5,ch4,ch3,ch2,ch1",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25073253-HOWEDslots.patch"
+}
