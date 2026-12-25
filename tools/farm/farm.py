@@ -3,7 +3,7 @@
 NO GRAPHICS CARD there: pictures are drawn in software, as here. What needs the card, or real speed, stays on the rented machine (docs/WORKFLOW.md, "The farm").
 
   python3 -I tools/farm/farm.py ask "<name>" "<command>" [ "<name>" "<command>" ... ] [options]     each command on a machine of its own, in the project's folder, the build in dist/ (ENC_DIST), the browser ready
-  python3 -I tools/farm/farm.py check --patch <file.diff>     a piece that is not in the tree yet: the finale's motion check, the faces on their lines, every chapter's data and names, four machines, about two minutes (a patch of parts is put together there)
+  python3 -I tools/farm/farm.py check --patch <file.diff>     a piece that is not in the tree yet: the finale's motion check, the faces on their lines, every chapter's data and names, four machines, about two minutes (a patch of parts is put together there); of an older chapter's piece its own motion check, and that nothing in the chapter is gone
   python3 -I tools/farm/farm.py harness [all | @release | <names>] [options]                          the harnesses of runtests.mjs, one a machine
   python3 -I tools/farm/farm.py film <chapter> [<film>[=<from>-<to>] ...] [--patch <diff>] [--build N] [--vs <build>] [--pages phone,desk]      STILLS OF ITS FILMS WITHOUT A CARD: full size, every three seconds, phone and desktop; with a patch before and after, and the pairs for a blind judge (tools/farm/film.py); its answer is opened by: ... judged <folder> 1X 2Y 3=
   python3 -I tools/farm/farm.py now                   ONE GLANCE: what waits and runs, where, the oldest wait, whose
@@ -103,11 +103,12 @@ def tree_of(c, patch):
     return TREE[k]
 def keys_of(jobs, o, c, patch):
     import hashlib
-    t = tree_of(c, patch); return [hashlib.sha1('\0'.join([t, patch, str(r), '' if o.get('light') else o.get('want') or 'build browser']).encode()).hexdigest()[:20] for _, r, _ in jobs]
+    t = tree_of(c, patch); I = sh('git', 'rev-parse', '-q', '--verify', f'{c}:docs/inventory').stdout.strip() if any('tools/inventory' in str(r) for _, r, _ in jobs) else ''
+    return [hashlib.sha1('\0'.join([t + (I if 'tools/inventory' in str(r) else ''), patch, str(r), '' if o.get('light') else o.get('want') or 'build browser']).encode()).hexdigest()[:20] for _, r, _ in jobs]
 def secs_of(name, on2):
     """about how long a job takes there, by its name (seconds)"""
     n = re.sub(r'^\d+ · ', '', name); T = {'fixture': (4700, 900), 'hud': (1000, 400), 'hud motion': (1500, 480), 'leak': (900, 330), 'step': (400, 105), 'cine': (500, 150), 'resume': (340, 90), 'inv': (300, 90), 'restart': (260, 90), 'menu': (190, 60), 'sound': (200, 110), 'motion check': (100, 60), 'every chapter': (60, 40), 'text': (30, 20)}
-    return T.get(n, (240, 45) if n.startswith('walk') else (260, 120))[1 if on2 else 0]
+    return T.get(n, (240, 45) if n.startswith('walk') else (45 * n.count(' '),) * 2 if n.startswith('inventory') else (260, 120))[1 if on2 else 0]
 def when(k=1):
     """how long an ask of now and of this rank would wait, in seconds: (at GitHub, at the second machine). GitHub's by what waits there over its twenty; the other's by what was asked of it and goes before this one, over its lanes (it cannot answer us from there: farm.py now)"""
     try: g = sum(35 if j['gone'] else secs_of(j['name'], 0) + 35 for j in waiting() if not j['on'] and not j['held']) / 20
@@ -165,7 +166,7 @@ def rank(jobs, o):
     """0 to 4, by who asks and for what (--rank 0 to 4: said by hand). What a merging desk asks is 0.5 whatever it is (MAIN, 25 Dec 2026: "a merging desk's asks belong at the very front"), only the finale's judge folders go before it"""
     if o.get('rank') is not None: return float(o['rank'])
     film = all('filmjob.sh' in r for _, r, _ in jobs); net = all('tools/net/' in r for _, r, _ in jobs); C = set(re.findall(r'\b(ch[1-5]|e[2-5]c[1-5])\b', ' '.join(f'{n} {r}' for n, r, _ in jobs)))
-    old = o['by'] in OLDER or bool(C) and 'e5c5' not in C      # (who works for the older chapters, and whatever is about older chapters alone, whoever asks it)
+    old = o['by'] in OLDER or bool(C) and 'e5c5' not in C and 'motion check' not in [n for n, _, _ in jobs]      # (who works for the older chapters, and whatever is about older chapters alone, whoever asks it; the finale's own motion check in the list: it is not about them alone)
     if re.sub(r'\W', '', o['by']).upper().startswith(('DESKA', 'DESKB', 'HBODY', 'HLENS')): return 0 if film and not old else .5
     return 2 if net else (3 if film else 4) if old else 0 if film else 1
 def line_up(k, jobs, o):
@@ -251,7 +252,7 @@ def why(id_, j, V):
     """the one line of a red that says what is wrong: the test's own words for it, else its last line"""
     try: t = (HOME / id_ / (re.sub(r'[^\w.-]', '_', j['name']) + '.txt')).read_text()
     except OSError: t = ''
-    for q in (r'ERR .*', r'.*(?:promise broken|MISSED:|NOT PASSED| FAILED).*', r'.*(?:Error|Timeout \d+ms).*', r'.*\b(?:false|FAIL)\b.*'):
+    for q in (r'GONE  .*', r'ERR .*', r'.*(?:promise broken|MISSED:|NOT PASSED| FAILED).*', r'.*(?:Error|Timeout \d+ms).*', r'.*\b(?:false|FAIL)\b.*'):
         m = [x.strip().lstrip('! ') for x in re.findall(q, t) if not x.strip().startswith(('at ', '! at '))]
         if m: return re.sub(r'\s+', ' ', m[0])[:220]
     L = [l for l in V.get('last', '').split('\n') if l.strip()]; return (L[-1] if L else '').strip()[:220]
@@ -329,16 +330,21 @@ def whose(files):
     return [one(f) for f in files]
 
 def moves(o):
-    """the motion checks a patch can break: the finale's (and its faces) unless it changes nothing but older chapters' own files, and each touched chapter's that has a table (tools/filmcheck/films/), on a desktop's frame and a phone's (24 Dec 2026: every check of an older chapter's own patch had run the finale's)"""
+    """the motion checks a patch can break: the finale's (and its faces) unless it changes nothing but older chapters' own files, and each touched chapter's that has a table (tools/filmcheck/films/), on a desktop's frame and a phone's (24 Dec 2026: every check of an older chapter's own patch had run the finale's). And of every older chapter whose own files it changes, that nothing in it is gone (tools/inventory.mjs with its phases, its films and its rooms as they run: R241, R242)"""
     F = sorted(set(re.findall(r'^(?:\+\+\+ b|--- a)/([^\t\n]+)', sent(o), re.M))); F = [f for f in F if not re.match(r'(docs|tools|farm-with|\.github)/', f) and not re.match(r'[^/]*\.md$', f)]; own = whose(F) if F else ['']; both = lambda c: f'{c}QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs; a=$?; {c}FRAME=phone QUICK=1 PAGES=4 node tools/filmcheck/filmcheck.mjs; b=$?; exit $((a | b))'
     J = [('motion check', both(''), None), ('faces on the lines', 'node tools/face/lates.mjs', None)] if not all(own) or 'e5c5' in own else []
-    return J + [(f'motion check {c}', both(f'CH={c} '), None) for c in sorted(set(own) - {'', 'e5c5'}) if (R / f'tools/filmcheck/films/{c}.js').exists()]
+    K = sorted(set(own) - {'', 'e5c5'}); k = 1 if len(K) <= 6 else 4
+    return J + [(f'motion check {c}', both(f'CH={c} '), None) for c in K if (R / f'tools/filmcheck/films/{c}.js').exists()] + [gone(K[i:i + k]) for i in range(0, len(K), k)]
+
+def gone(K):
+    """NOTHING OF AN OLDER CHAPTER IS GONE (R241, R242; PLAN-A's guard, 25 Dec 2026): what docs/inventory keeps of it against the build made from this tree. Plain Node, 10 to 75 seconds a chapter. (A commit from before its rooms were read whole says so and is not held)"""
+    return ('inventory ' + ' '.join(K), 'grep -q "const fold" tools/inventory.mjs 2> /dev/null || { echo "NOT HELD: this commit is older than the inventory of whole rooms"; exit 0; }; node tools/inventory.mjs ' + ' '.join(K) + ' --run --brief', 20)
 
 def reach(J, patch):
     """of a list of harnesses, those a patch can reach: one that changes nothing but chapters' own files is walked in those chapters alone, and the two longest, which load no chapter but the fixture, are left to the build's own suite"""
     t = pathlib.Path(patch).read_text(encoding='utf-8'); F = sorted({f for f in re.findall(r'^(?:\+\+\+ b|--- a)/([^\t\n]+)', t, re.M) + re.findall(r'^diff --git a/(\S+) b/', t, re.M)}); F = [f for f in F if not re.match(r'(?:docs|masters(?!/(?:v[\d.]+|up/\w+)/(?:parts|pinned)/)|tools(?!/hud/)|\.github|\.claude)/|[^/]+\.(?:md|csv)$', f)]; own = whose(F)
     if not F or not all(own): return J
-    keep = [j for j in J if not (j[0].startswith('walk ') and j[0][5:] not in own) and not (j[0].startswith('net ') and not set(j[0].split()[1:]) & set(own)) and j[0].split()[0] not in ('fixture', 'hud')]
+    keep = [j for j in J if not (j[0].startswith('walk ') and j[0][5:] not in own) and not (j[0].startswith('net ') and not set(j[0].split()[1:]) & set(own)) and j[0].split()[0] not in ('fixture', 'hud') and not j[0].startswith('inventory ')] + [gone([k]) for k in sorted(set(own) & {k for n, _, _ in J if n.startswith('inventory ') for k in n.split()[1:]})]
     if len(keep) < len(J): say(f'this patch changes nothing but {", ".join(sorted(set(own)))}: {len(keep)} of {len(J)} harnesses can be reached by it (the other chapters\' walks and their nets, the engine\'s test and the HUD\'s are left to the build\'s own suite; ask one by its name to have it all the same)')
     return keep
 
@@ -380,7 +386,7 @@ def harness(names, o):
     # (free: of a build's own suite what looks at no picture, a machine of GitHub's each and nothing drawn, while the second rented machine draws the rest: tools/farm/card/on, "half")
     if 'free' in names:
         A = harness(['all'], dict(o, quiet=1)); C = {n for n, _, _ in harness(['@card'], dict(o, quiet=1))}
-        return [(n, r if '$NODRAW' in r or n.startswith('net ') else r.replace('node runtests.mjs', 'NODE_OPTIONS=$NODRAW node runtests.mjs', 1), m) for n, r, m in A if n not in C and (n.split()[0] in UNDRAWN or n.startswith('net '))]
+        return [(n, r if '$NODRAW' in r or n.startswith('net ') else r.replace('node runtests.mjs', 'NODE_OPTIONS=$NODRAW node runtests.mjs', 1), m) for n, r, m in A if n not in C and (n.split()[0] in UNDRAWN or n.startswith(('net ', 'inventory ')))]
     bare = not (o.get('drawn') or o.get('suite') or o.get('quiet')); go = lambda n, pre='', un=False: pre + ('NODE_OPTIONS=$NODRAW ' if (bare or un) and n in UNDRAWN else '') + 'node runtests.mjs ' + n
     if 'fixture' in names and o.get('on') != 'github' and not o.get('quiet') and place(o) == 'github':      # (24 Dec 2026: five of them at once held a quarter of GitHub's machines for an hour and a half)
         say('fixture is not asked of GitHub: 79 minutes there, 14 on a card. On the first rented machine: a job of its queue, `cd /root/enc && node runtests.mjs fixture` (a patch: tools/gpu/try.sh); on the second: --on card2 when it takes checks'); names = [n for n in names if n != 'fixture']
@@ -400,6 +406,8 @@ def harness(names, o):
         S = R / 'tools/net/stamps.json'; S = json.loads(S.read_text(encoding='utf-8')) if S.exists() else {}; m = re.search(r'const LOT = (\[\[.*?\]\])', (R / 'tools/net/net.mjs').read_text(encoding='utf-8')) if (R / 'tools/net/net.mjs').exists() else None
         if not m: print('tools/net/net.mjs names no lots: no chapter is held against what is kept of it', file=sys.stderr)      # (never among the answer: the plan on GitHub reads it as one)
         out += [('net ' + ' '.join(g), 'node tools/net/net.mjs check ' + ' '.join(g) + ' --moments', 30) for g in ([k for k in L_ if not (S.get(k) or {}).get('open')] for L_ in (json.loads(m[1].replace("'", '"')) if m else [])) if g]
+    if not names or 'all' in names:      # (and that nothing of the older chapters is gone, an episode a machine: every chapter docs/inventory keeps)
+        E = {}; [E.setdefault(m[1], []).append(m[0]) for m in re.finditer(r'(?<=inventory/)(e\d+(?=c)|ch)\w+(?=\.cells)', git('ls-tree', '--name-only', 'HEAD', 'docs/inventory/'))]; out += [gone(K) for K in E.values()]
     return out      # (through runtests.mjs: a harness that prints a fault and still ends well is red there)
 
 if __name__ == '__main__':
