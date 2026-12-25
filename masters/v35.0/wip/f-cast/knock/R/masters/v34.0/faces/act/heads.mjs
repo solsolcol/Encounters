@@ -1,5 +1,0 @@
-// heads.mjs: the three shipped heads' own words (movement names, extras) once, so that the engine's drive can be run on them without a picture
-import fs from 'node:fs'; import { createRequire } from 'node:module'; const R_ = createRequire('/home/user/deps/node_modules/x.js'), { NodeIO } = R_('@gltf-transform/core'), { ALL_EXTENSIONS } = R_('@gltf-transform/extensions'), { MeshoptDecoder } = R_('meshoptimizer'); await MeshoptDecoder.ready;
-const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder }), o = {};
-for (const [w, f] of [['cheryl', 'p55cherylh'], ['zavier', 'p55zavh'], ['clerk', 'p55clerk']]) { const d = await io.read('/tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/f-cast/knock/R/assets/' + f + '.glb'); for (const m of d.getRoot().listMeshes()) if (m.getName() === 'face') { const E = m.getExtras() || {}; o[w] = { names: E.targetNames, extras: E, n: m.listPrimitives()[0].getAttribute('POSITION').getCount() }; } console.log(w, f, o[w].n, o[w].names.length, o[w].names.includes('browWorryLeft'), Object.keys(o[w].extras).join(' ')); }
-fs.writeFileSync(process.argv[2], JSON.stringify(o));

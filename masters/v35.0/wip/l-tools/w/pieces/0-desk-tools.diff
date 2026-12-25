@@ -1,3 +1,16 @@
+diff --git a/docs/inventory/allow.json b/docs/inventory/allow.json
+index 5f16d30..308230d 100644
+--- a/docs/inventory/allow.json
++++ b/docs/inventory/allow.json
+@@ -68,7 +68,7 @@
+  "e2c5": [
+   {"what": "space empty now: 0.5 x 1.9 x 0.5 m round*", "his": "R242 (\"improve, enhance, refine, upgrade\"): not three things but one, read at three moments: the unseen stand-in that goes with the man who paces the apron at z -5.95. He stops and turns on his own feet now, so his way there and back is 3.8 s longer and at those moments he is 0.4 to 2.2 m further along it"},
+   {
+-   "what": "prop gone: Plane 4 -: 39 -> 29",
++   "what": "prop gone: Plane 4 -: 50 -> 40",
+    "his": "R242 (\"improve, enhance, refine, upgrade\"): the same five birds: their ten strips of wing made again in a wing's shape, a body and a tail between them: fifteen shapes in the place of ten (the strips beat about their own face and stood on the lens as bent black sticks)"
+   }
+  ],
 diff --git a/docs/inventory/ch1.json b/docs/inventory/ch1.json
 index e97b82a..d0c52ef 100644
 --- a/docs/inventory/ch1.json
@@ -210,7 +223,7 @@ index 9954aef..530a05b 100644
  /* ================================================================ */
  if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
 diff --git a/waystest.mjs b/waystest.mjs
-index 685072c..a30e103 100755
+index 685072c..781ec9d 100755
 --- a/waystest.mjs
 +++ b/waystest.mjs
 @@ -22,7 +22,7 @@ import fs from 'node:fs'; import path from 'node:path'; import { chromium } from
@@ -222,17 +235,19 @@ index 685072c..a30e103 100755
    [/^sources that go round and round$/, 'told by name under loop; a bed fading out counts here a moment longer'], [/^at the scene's top: Mesh of 4800$/, 'the engine\'s own rain, made the first time a chapter asks for it and kept, hidden'],
    [/^kit\.phase$/, 'the list and the advance name the phase a chapter begins in before its film, the address and Continue as play begins; no film reads it (told only at the opening: at play it is judged)', 'opening'],
    [/^kit\.urge$/, 'an amulet he was told to wear and has not: the bag\'s button goes on asking in the next chapter too (episode 3 chapter 3\'s)']];
-@@ -31,7 +31,8 @@ const KNOWNEND = [[/^kit\.(objective|urge|waypoint)/, 'the last order of the pha
+@@ -31,7 +31,10 @@ const KNOWNEND = [[/^kit\.(objective|urge|waypoint)/, 'the last order of the pha
    [/^style of #(bSan|bAwa|bWis)$|^kit\.conduct\./, 'this run\'s own numbers: a sitting has been played, a save begins with a hundred, fifty and fifty'], [/^kit\.(rooted|pose|eyeY|fade|timer)/, 'how he sat or lay in the last phase of the sitting: a film puts his eye itself'],
    [/^the page's own style$|^style of #hudflash$/, 'where the HUD last stood; none is drawn in a film']];
  /* a loop's loudness is eased on the page's own clock: the same bed, a little further on its way */
 -const near = (k, x, y) => { if (/^loop /.test(k)) return Math.abs((+x || 0) - (+y || 0)) < 0.17; const a = /^lamp: /.test(k) && /^burning ([\d.]+)$/.exec(x || ''), b = a && /^burning ([\d.]+)$/.exec(y || ''); return !!b && Math.abs(a[1] - b[1]) <= 0.5 * Math.max(+a[1], +b[1]) + 0.5; };      // (a flame flickers)
 +const near = (k, x, y) => { if (/^loop /.test(k)) return Math.abs((+x || 0) - (+y || 0)) < 0.17; if (/^people\.who\..+\.share$/.test(k)) return Math.abs((+x || 0) - (+y || 0)) < 0.004;      // (how much of the picture a head fills, told to three places)
 +  const a = /^lamp: /.test(k) && /^burning ([\d.]+)$/.exec(x || ''), b = a && /^burning ([\d.]+)$/.exec(y || ''); return !!b && Math.abs(a[1] - b[1]) <= 0.5 * Math.max(+a[1], +b[1]) + 0.5; };      // (a flame flickers)
++/* a light that goes by itself (the sun in episode 4 chapter 1's opening: a centimetre and a half in a frame) is the same light a frame further on its way */
++const AT3 = /^(lamp: .*? at )(-?[\d.]+) (-?[\d.]+) (-?[\d.]+)(.*)$/, twin = (k, L, O) => { const m = AT3.exec(k); return !!m && Object.keys(O).some(j => { const q = j in L ? null : AT3.exec(j); return !!q && q[1] === m[1] && q[5] === m[5] && Math.hypot(q[2] - m[2], q[3] - m[3], q[4] - m[4]) < 0.03 && (O[j] === L[k] || near(k, L[k], O[j])); }); };
  const EYE = +(process.env.EYE || 0.3);      // (hundredths of the picture: a hair or an eyelash a frame further is no other picture; told all the same)
  const b = await chromium.launch(LAUNCH); let bad = 0;
  /* the chances are begun again as a chapter's world is built, whichever way it is come to: what it strews about lies the same */
-@@ -45,7 +46,8 @@ const LIST = () => { const E = window.__enc, L = {}, r = (v) => typeof v === 'nu
+@@ -45,7 +48,8 @@ const LIST = () => { const E = window.__enc, L = {}, r = (v) => typeof v === 'nu
    put('tone', R.toneMapping); put('exposure', r(R.toneMappingExposure)); put('colours out', R.outputColorSpace); put('shadows', [R.shadowMap.enabled, R.shadowMap.type, R.shadowMap.autoUpdate]); put('pixels', [r(R.getPixelRatio()), R.domElement.width, R.domElement.height]); put('cut planes', [R.clippingPlanes.length, R.localClippingEnabled]); put('order of drawing', R.sortObjects); put('drawing into', R.getRenderTarget() ? 'another sheet' : 'the page'); { const c = R.getClearColor(new (S.children.find(o => o.isLight).color.constructor)()); put('cleared to', [col(c), r(R.getClearAlpha()), R.autoClear]); }
    put('lens', [r(C.fov), r(C.near), r(C.far), r(C.zoom), r(C.aspect), C.layers.mask]); put('lens, a cut of it', !!(C.view && C.view.enabled)); for (const [n, o] of [['his eye', C], ['his head', E.yaw], ['his neck', C.parent]]) for (const q of o.children) put(n + ' carries ' + (q.name || q.type), q.visible ? 'shown' : 'hidden');
    const flat = (n, v, d = 0) => { if (v === undefined || typeof v === 'function') return; if (v === null || typeof v !== 'object') { put(n, v === null ? 'null' : r(v)); return; } if (d > 3) return; if (Array.isArray(v)) { put(n, v.length > 12 ? v.length + ' of them' : v.map(x => typeof x === 'object' && x ? Object.keys(x).length : r(x))); return; } for (const k of Object.keys(v).sort()) flat(n + '.' + k, v[k], d + 1); };
@@ -242,7 +257,7 @@ index 685072c..a30e103 100755
    try { const P = E.pack(); for (const [k, v] of Object.entries(P.loops || {}).sort()) put('loop ' + k, typeof v === 'object' && v ? r(v.gain ?? v.vol ?? 0) : r(v)); } catch { /* no sound here */ } put('sources that go round and round', window.__live ? window.__live.size : 0);
    /* (a style as it is written: its words in order, one blank after a colon; the HUD's own four measures left out: they are written the first time it is placed, and measured again each time) */ const css = (s) => (s || '').split(';').map(q => q.trim().replace(/\s*:\s*/, ':').replace(/\s+/g, ' ')).filter(q => q && !/^--(statsRest|statT|capTop|objH):/.test(q)).sort().join('; ');
    put('the page\'s classes', [...document.body.classList].sort()); put('the page\'s own style', css(document.body.getAttribute('style')) + ' | ' + css(document.documentElement.getAttribute('style'))); for (const e of document.querySelectorAll('body > *[style], #hud *[style], #app > *[style]')) { const s = css(e.getAttribute('style')); if (s && e.id && !e.classList.contains('hide') && getComputedStyle(e).display !== 'none') put('style of #' + e.id, s); }
-@@ -67,10 +69,11 @@ async function comeTo(key, way, save = null, wait = false) { const p = await b.n
+@@ -67,10 +71,11 @@ async function comeTo(key, way, save = null, wait = false) { const p = await b.n
    return p; }
  const hash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h | 0; };
  /* the moments of one way, each: its list, and its picture */
@@ -257,3 +272,12 @@ index 685072c..a30e103 100755
    return M; }
  const cmp = await b.newPage(); const pics = (f, g) => cmp.evaluate(async ([a, c]) => { const load = async (s) => { const i = new Image(); i.src = 'data:image/png;base64,' + s; await i.decode(); const x = new OffscreenCanvas(i.width, i.height).getContext('2d'); x.drawImage(i, 0, 0); return x.getImageData(0, 0, i.width, i.height); }; const p = await load(a), q = await load(c); if (p.width !== q.width || p.height !== q.height) return { size: true }; let n = 0, m = 0, e = 0, x0 = 1e9, x1 = -1, y0 = 1e9, y1 = -1; for (let i = 0; i < p.data.length; i += 4) { const d = Math.max(Math.abs(p.data[i] - q.data[i]), Math.abs(p.data[i + 1] - q.data[i + 1]), Math.abs(p.data[i + 2] - q.data[i + 2])); if (d) { n++; if (d > 6) e++; if (d > m) m = d; const k = i / 4, X = k % p.width, Y = (k / p.width) | 0; if (X < x0) x0 = X; if (X > x1) x1 = X; if (Y < y0) y0 = Y; if (Y > y1) y1 = Y; } } return { n, eye: +(100 * e / (p.width * p.height)).toFixed(2), share: +(100 * n / (p.width * p.height)).toFixed(2), most: m, box: n ? [x0, y0, x1, y1] : null }; }, [fs.readFileSync(f).toString('base64'), fs.readFileSync(g).toString('base64')]);
  /* EVERY THING ON SHOW AND HOW IT IS PAINTED (--endings): a thing by its place and its shape, its paint's numbers */
+@@ -140,7 +145,7 @@ if (LAMP) { for (const key of L) { let p = null, n = 0; const seen = []; try { p
+     log(key + ':', n, 'moments drawn with and without;', seen.length ? 'SEEN in ' + seen.length + ', most in ' + seen.sort((a, b) => b[1] - a[1]).slice(0, 5).map(q => `${q[0]} (${q[1]} %, ${q[2]} levels)`).join(', ') : 'not seen in any'); seen.sort((a, b) => b[1] - a[1]); for (const [m] of seen.slice(20)) for (const w of ['with', 'without']) fs.rmSync(path.join(OUT, `${key}-${m}-${DESK ? 'desk' : 'phone'}-${w}.png`), { force: true }); /* (the twenty strongest pairs are kept) */ fs.writeFileSync(path.join(OUT, key + (DESK ? '-desk' : '-phone') + '-lamp.json'), JSON.stringify({ lamps, n, seen })); } catch (e) { log(key, 'BROKE OFF', String(e.message).split('\n')[0].slice(0, 200)); } if (p) await p.close().catch(() => {}); } await b.close(); process.exit(0); }
+ for (const key of L) { let base = null; const table = {};
+   for (const way of ['address', ...WAYS]) { if (way === 'advance' && KEYS.indexOf(key) < 1) continue; let p = null, M = null; for (let k = 0; k < 2 && !M; k++) { try { p = await comeTo(key, way); M = await moments(p, key, way); } catch (e) { log(key, way, 'BROKE OFF', String(e.message).split('\n')[0].slice(0, 200)); if (k) { bad++; } } if (p) await p.close().catch(() => {}); } if (!M) continue; if (way === 'address') { base = M; continue; } if (!base) break;
+-    for (const name of Object.keys(base)) { const a = base[name], c = M[name]; if (!c) { log('NOT', key, name, 'by', way + ': never came to it'); bad++; continue; } const D = []; for (const k of new Set([...Object.keys(a.list), ...Object.keys(c.list)])) { const x = a.list[k], y = c.list[k]; if (x === y || KNOWN.some(q => q[0].test(k) && (!q[2] || name.startsWith(q[2]))) || near(k, x, y)) continue; D.push(y === undefined ? 'gone: ' + k + ' (' + x + ')' : x === undefined ? 'MORE: ' + k + (y === 'there' ? '' : ' (' + y + ')') : k + ': ' + x + ' → ' + y); }
++    for (const name of Object.keys(base)) { const a = base[name], c = M[name]; if (!c) { log('NOT', key, name, 'by', way + ': never came to it'); bad++; continue; } const D = []; for (const k of new Set([...Object.keys(a.list), ...Object.keys(c.list)])) { const x = a.list[k], y = c.list[k]; if (x === y || KNOWN.some(q => q[0].test(k) && (!q[2] || name.startsWith(q[2]))) || near(k, x, y) || (y === undefined ? twin(k, a.list, c.list) : x === undefined && twin(k, c.list, a.list))) continue; D.push(y === undefined ? 'gone: ' + k + ' (' + x + ')' : x === undefined ? 'MORE: ' + k + (y === 'there' ? '' : ' (' + y + ')') : k + ': ' + x + ' → ' + y); }
+       let P = '', faint = ''; if (a.pic && c.pic) { const q = await pics(a.pic, c.pic); if (q.size) P = 'the picture has another size'; else if (q.n) { const w = `the picture: ${q.share} % of it at all, ${q.eye} % by more than 6 levels, at most ${q.most}, within ${q.box.join(' ')}`; if (q.eye > EYE) P = w; else faint = w; } } if (D.length || P) { bad++; log('NOT', key, name, 'by', way + ':', [P, ...D.slice(0, 24)].filter(Boolean).join('\n        ') + (D.length > 24 ? '\n        and ' + (D.length - 24) + ' more' : '')); } else log('ok ', key, name, 'by', way + (faint ? ' (' + faint + ')' : '')); table[way + ' ' + name] = { list: D, picture: P }; } }
+   fs.writeFileSync(path.join(OUT, key + (DESK ? '-desk' : '-phone') + '.json'), JSON.stringify(table, null, 1)); }
+ log(bad ? bad + ' not the same' : 'every way the same'); console.log('errors:', bad ? [bad + ' not the same'] : 'none'); await b.close(); process.exit(bad ? 1 : 0);

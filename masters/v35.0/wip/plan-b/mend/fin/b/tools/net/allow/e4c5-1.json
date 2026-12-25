@@ -1,0 +1,16 @@
+[
+  {"chapter": "e4c5", "seg": "*", "kind": "thing", "who": "the case's shade*|the receiving room's light*|the pieces' shade*", "sign": "new", "why": "the receiving room's own light and shade: still sheets laid on its walls, the table, the case and the pieces (R240)"},
+  {"chapter": "e4c5", "seg": "*", "kind": "mover", "who": "the case's shade*", "why": "it goes with the case"},
+  {"chapter": "e4c5", "seg": "*", "kind": "seen", "who": "the pieces' shade*", "why": "it comes and goes with the pieces"},
+  {"chapter": "e4c5", "seg": "film bagtied", "kind": "lens", "from": 36, "to": 79, "why": "Pho's and Mr Koh's faces on their lines; the long shot from behind stays beneath"},
+  {"chapter": "e4c5", "seg": "film bagtied", "kind": "body", "who": "p5koh|pho", "from": 40, "to": 80, "most": 2, "why": "a full body drawn where the lens is near: joints within a centimetre or two"},
+  {"chapter": "e4c5", "seg": "film bagtied", "kind": "mover", "who": "group #*", "why": "the lens's pivot"},
+  {"chapter": "e4c5", "seg": "film collector", "kind": "lens", "from": 0, "to": 24, "why": "the first shot from the doorway (it began inside Jun's neck); his face, then the look down to the case"},
+  {"chapter": "e4c5", "seg": "film collector", "kind": "body", "who": "pho", "from": 0, "to": 6.5, "most": 2, "why": "his eyes are on the man who has come to him, and go down to the case once it is on the cloth: his head alone turns"},
+  {"chapter": "e4c5", "seg": "film collector", "kind": "mover", "who": "group #*", "why": "the lens's pivot"},
+  {"chapter": "e4c5", "seg": "film collector", "kind": "seen", "who": "Buffer 33970*|Buffer 177705*", "from": 0, "to": 5, "why": "the collector's two bodies, far and near, change places a little later: he is seen from the door first"},
+  {"chapter": "e4c5", "seg": "ending A|ending B|ending C|ending D", "kind": "lens", "why": "the faces where a face belongs as they speak (R240, R25)"},
+  {"chapter": "e4c5", "seg": "ending A|ending B|ending C|ending D", "kind": "mover", "who": "group #*", "why": "the lens's pivot"},
+  {"chapter": "e4c5", "seg": "film collector|film bagtied|ending A|ending B|ending C|ending D", "kind": "body", "who": "p5collector", "most": 12, "why": "his neck 12 cm long and not 16, his head carried level as he listens (a bird's tilt of 13 to 28 degrees)"},
+  {"chapter": "e4c5", "seg": "film collector", "kind": "seen", "who": "output_unwrapped*|e4*", "from": 5.5, "to": 7.6, "why": "the pieces lie laid out a second sooner, before the look comes down to them"}
+]

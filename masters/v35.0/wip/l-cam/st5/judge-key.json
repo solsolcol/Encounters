@@ -1,0 +1,42 @@
+{
+ "1": {
+  "still": "bagtied-phone-051.0.jpg",
+  "new": "X",
+  "changed": 70.45
+ },
+ "2": {
+  "still": "endA-desk-030.0.jpg",
+  "new": "Y",
+  "changed": 70.9
+ },
+ "3": {
+  "still": "endA-desk-042.0.jpg",
+  "new": "Y",
+  "changed": 72.13
+ },
+ "4": {
+  "still": "endB-desk-042.0.jpg",
+  "new": "Y",
+  "changed": 70.96
+ },
+ "5": {
+  "still": "endB-desk-048.0.jpg",
+  "new": "X",
+  "changed": 72.03
+ },
+ "6": {
+  "still": "endC-desk-036.0.jpg",
+  "new": "Y",
+  "changed": 69.78
+ },
+ "7": {
+  "still": "endD-desk-009.0.jpg",
+  "new": "Y",
+  "changed": 70.82
+ },
+ "8": {
+  "still": "endD-desk-018.0.jpg",
+  "new": "X",
+  "changed": 71.45
+ }
+}

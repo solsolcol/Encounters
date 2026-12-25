@@ -1,5 +1,0 @@
-# final.py <in dir> <out dir> <symmetry> <keys>: the shipping solve: the model's skin, the lips' own gap kept, the script's p b m finished, left and right free of each other
-import sys; sys.path.insert(0,'port'); from lock import *
-PH=json.load(open('out/align.json')) if os.path.exists('out/align.json') else json.load(open('out/phones.json')); a,o,sy=sys.argv[1:4]; os.makedirs(o,exist_ok=True); ID={j['key']:j['id'] for f in ('out/jobs1.json','out/jobs2.json') for j in json.load(open(f))}
-for k in sys.argv[4:]:
-    Z=dict(np.load(f'{a}/{k}.npz')); idn=ID.get(k,'Claire' if k.startswith('ch') else 'James'); P=[(q[0],q[1],q[2]) for q in PH[k]['p']] if k in PH else []; g,n=locked(Z,P); raw=Z['lip']; Z['lip']=g; W,A=lipLocked(Z,idn,sym=float(sy)); np.savez_compressed(f'{o}/{k}.npz',w=W.astype(np.float32),names=np.array(A.names),lip=g,lip0=Z['lip0'],fps=60); r0=A.gap(np.zeros((1,52)))[0]; gg=A.gap(W)-r0; print(k,idn,'p b m',sum(bil(p) for p,_,_ in P),'finished by the rule',n,'| gap off the wanted rms %.2f mm'%np.sqrt(((gg-(g-Z['lip0'])*10)**2).mean()),flush=True)

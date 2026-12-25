@@ -28,3 +28,5 @@ e5c4 meanwhile: l9 runs on the new card (was, m1, m2); mk_e5c4.sh makes the whol
 07:18 full.sh n40 runs on card 2 (e5c4 whole set; home get4.sh n40 ff)
 07:32 lobby2 pairs home (lob2p/pr: rail, pots, hair read, good). Sofas seen only in glimpse2 1.5-6.5, B 170.5, C 123-127 + 141-156, D 159-161.5: lob3.sh on card 2 draws glimpse2 3/5.5, C 125/144, D 160 (way to be given: none left there but n40). e5c4 full set drawn (home n40 -> get4.sh n40 ff)
 ways u05..u12 (ids4 lines 5 to 12) given to card 2 as way/u05..; from here only u04 (line 4) is left
+07:12 MAIN's order: (1) lobby2.diff read whole, sound: judge's folder now, in ONE message -> next build; (2) then the rim on ZAVIER'S HAIR from behind by night, ending A 40-43, 96-99, 103-108 s (flat black cut-out): uPlHb strand by night from the lamps really there, small; (3) e5c4-light WAITS for the finale's close. Folder under 100 MB.
+07:16 card 2: lob3.sh -> home u05 (get4.sh u05 lob3p); hair trial A 41.5/97.5/105.5 hr1 (sets was,k1..k5 window.__HB, only p55zav by night) -> home u07 (get4.sh u07 hr1)

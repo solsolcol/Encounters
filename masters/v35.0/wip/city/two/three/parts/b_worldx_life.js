@@ -16,8 +16,8 @@
          picture) within a third of the picture of each other: 0 of 176 moments, where the first cast had 67. Thirty-seven people, thirty-seven different pairs of shirt and trousers, nobody in the crowd's
          temple white, no two like shirts side by side. A change of who stands where is dealt again by that tool */
       /* the noodle carts: each seller between his cart and the kerb, turned to the pavement; people at three of the four tin tables, on its own stools */
-      add('deve', -144.3, N - 0.36, Math.PI, C, navy, denim); add('devg', -143.6, N - 2.25, 0.15, I, black, grey);
-      add('devg', -109.6, N - 0.36, Math.PI, C, cream, black); add('deve', -71.1, N - 0.36, Math.PI, C, black, brown); add('devf', -47.6, N - 0.36, Math.PI, C, olive, ink);
+      add('deve', -144.3, N - 0.22, Math.PI, C, navy, denim); add('devg', -143.6, N - 2.25, 0.15, I, black, grey);
+      add('devg', -109.6, N - 0.22, Math.PI, C, cream, black); add('deve', -71.1, N - 0.22, Math.PI, C, black, brown); add('devf', -47.6, N - 0.22, Math.PI, C, olive, ink);
       eat('deva', -111.45, -0.2, -0.62, 0.0, E, olive, grey); eat('devf', -111.45, 0.62, 0.16, -Math.PI / 2, H, navy, black); eat('devd', -111.45, 0.32, -0.66, -0.12, H, mustard, ink);
       eat('devc', -69.05, -0.2, -0.62, 0.05, E, plum, grey); eat('devd', -69.05, 0.32, -0.66, -0.1, H, grey, khaki);
       eat('devb', -49.45, -0.2, -0.62, 0.0, E, mustard, black); eat('deva', -49.45, -0.18, 0.62, Math.PI, H, sky, black);

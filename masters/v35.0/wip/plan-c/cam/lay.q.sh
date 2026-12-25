@@ -1,3 +1,0 @@
-#!/bin/bash
-# lay.sh · the camera of the ten laid new on the private copy: life.py, then life2.py; assembled; cam10.diff cut and tried on the tip
-C=/tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/plan-c/cam; cd $C/q && git checkout -q . && git clean -fdq tools/net/allow && python3 -I ../life.q.py 3.5 && python3 -I ../life2.q.py && git status --porcelain | grep -v "^??" | cut -c4- | python3 -I tools/assemble.py --touched 2>&1 | grep "wrote\|rror\|efuse" | cut -c1-110; git add -A -N . && git diff > ../cam10.diff; for f in src/chapters/ch[1-5].js src/chapters/e2/e2c?.js; do node --check $f 2>&1 | head -2; done; cd /home/user/Encounters && git apply --check $C/cam10.diff 2>&1 | head -3 && echo "tried on the tip"

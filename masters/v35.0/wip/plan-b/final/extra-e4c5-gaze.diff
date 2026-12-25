@@ -24,3 +24,15 @@ index 58451e8..458f457 100644
          whenReady(cast.col, (P) => { const s0 = STATION.table.collector; put(P, s0.x, s0.z, s0.ry, CUSHION_TOP);
            fmSpeak(P, 'col', t, [[T.co5t1, SECS.co5t1, 'Sitting_Answering_Questions'], [T.co5t2, SECS.co5t2, 'Sitting_Answering_Questions']]);
            fmGaze(P, t, [[0, [R.cx - 0.1, 0.35, R.cz - 0.1]], [T.co5t1, () => fmHead(cast.phoS, [0, 0.95, 240.78])], [T.co5t2 + 3.0, 'lens']], 0.8, 0.7, 0.03, 0.6); });
+diff --git a/tools/net/allow/e4c5-1.json b/tools/net/allow/e4c5-1.json
+index 02e0334..5eb380b 100644
+--- a/tools/net/allow/e4c5-1.json
++++ b/tools/net/allow/e4c5-1.json
+@@ -6,6 +6,7 @@
+   {"chapter": "e4c5", "seg": "film bagtied", "kind": "body", "who": "p5koh|pho", "from": 40, "to": 80, "most": 2, "why": "a full body drawn where the lens is near: joints within a centimetre or two"},
+   {"chapter": "e4c5", "seg": "film bagtied", "kind": "mover", "who": "group #*", "why": "the lens's pivot"},
+   {"chapter": "e4c5", "seg": "film collector", "kind": "lens", "from": 0, "to": 24, "why": "the first shot from the doorway (it began inside Jun's neck); his face, then the look down to the case"},
++  {"chapter": "e4c5", "seg": "film collector", "kind": "body", "who": "pho", "from": 0, "to": 6.5, "most": 2, "why": "his eyes are on the man who has come to him, and go down to the case once it is on the cloth: his head alone turns"},
+   {"chapter": "e4c5", "seg": "film collector", "kind": "mover", "who": "group #*", "why": "the lens's pivot"},
+   {"chapter": "e4c5", "seg": "film collector", "kind": "seen", "who": "Buffer 33970*|Buffer 177705*", "from": 0, "to": 5, "why": "the collector's two bodies, far and near, change places a little later: he is seen from the door first"},
+   {"chapter": "e4c5", "seg": "ending A|ending B|ending C|ending D", "kind": "lens", "why": "the faces where a face belongs as they speak (R240, R25)"},

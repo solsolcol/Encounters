@@ -1,2 +1,0 @@
-import { transformSync } from '/home/user/Encounters/node_modules/esbuild/lib/main.js'; import fs from 'node:fs'; import crypto from 'node:crypto';
-for (const f of process.argv.slice(2)) { const s = 'function wrap(){' + fs.readFileSync(f, 'utf8') + '}'; const o = transformSync(s, { minifyWhitespace: true, legalComments: 'none' }).code; console.log(crypto.createHash('sha1').update(o).digest('hex').slice(0, 12), o.length, f.split('/').slice(-4).join('/')); }

@@ -1,0 +1,6 @@
+const [F, T] = FILM('endA'), out = [], P = cast.zav || cast.p55zav || Object.values(cast).find(p => p && p.key === 'p55zav'); out.push('keys ' + Object.keys(cast).filter(k => cast[k] && cast[k].key).map(k => k + ':' + cast[k].key).join(' '));
+const f2 = (a) => a.map(v => (+v).toFixed(2)).join(',');
+for (const t of [40, 41.5, 43, 96, 97.5, 99, 103, 105.5, 108]) { F.frame(t); try { plTick(); } catch (e) { if (t === 40) out.push('tick: ' + e.message); } camera.updateWorldMatrix(true, false); const c = new THREE.Vector3().setFromMatrixPosition(camera.matrixWorld), U = P.pl || P.plU || {}; const h = U.h ? U.h.value.toArray() : [0, 0, 0];
+  const d = U.bd ? U.bd.value.map((v, i) => f2(v.toArray()) + ' x ' + f2(U.bc.value[i].toArray())).join(' | ') : 'no U: ' + Object.keys(P).filter(k => /pl/i.test(k)).join(' ');
+  out.push(t + ' lens ' + f2(c.toArray()) + ' head ' + f2(h.slice(0, 3)) + ' away ' + Math.hypot(c.x - h[0], c.y - h[1], c.z - h[2]).toFixed(2) + ' behind: ' + d + ' | front ' + (U.d0 ? f2(U.d0.value.toArray()) + ' x ' + f2(U.l0.value.toArray()) + ' / ' + f2(U.d1.value.toArray()) + ' x ' + f2(U.l1.value.toArray()) : '') + ' nk ' + (U.nk ? f2(U.nk.value.toArray()) : '')); }
+return out.join('\n');

@@ -107,6 +107,7 @@
   const DATA = {
     id: 1,
     episode: 5,
+    playUnder: true,       // (v35.0, seam 118: play has begun under the card a Continue shows, and the card goes over it: docs/SEAMS.md)
     /* (the casebook's own title: v23.3) */
     title: 'The Love Spell That Followed Me Home',
     cardLabel: 'Chapter 1',
