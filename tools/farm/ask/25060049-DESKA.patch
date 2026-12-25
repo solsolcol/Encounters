@@ -103,7 +103,7 @@ index 0cba93c7..127c486d 100644
         AAA pass's A3; docs/research/V33.0-UNTILDAWN.md §1: Until Dawn's "lighting rigs that only affected specific characters"
         and its per-shot lighting, faces modelled by light). Every person's own materials carry two painted lights of their own,
 diff --git a/masters/v33.0/parts/c_yfilm.js b/masters/v33.0/parts/c_yfilm.js
-index 32c5dbb5..d3b84c26 100644
+index 32c5dbb5..509ca291 100644
 --- a/masters/v33.0/parts/c_yfilm.js
 +++ b/masters/v33.0/parts/c_yfilm.js
 @@ -523,7 +523,7 @@
@@ -231,7 +231,7 @@ index 32c5dbb5..d3b84c26 100644
          SH(T.b3 - 0.04, T.ch55m1 - 0.12, 'high', E6(3.75, 2.42, 3.80), E6(5.32, 1.16, 1.15), [62, 46], E6(3.77, 2.41, 3.77), E6(5.32, 1.16, 1.15), [61.5, 45.6], { focus: false, p: [null, E6(5.30, 1.02, 1.15), null, E6(5.30, 1.025, 1.15)] }),
          /* SHE SAYS IT OUT OF THE GLASS (24 Dec 2026, a judge who did not know which was new: the mirror is "the same angled picture every time, held up to two seconds with nobody in it ... show the person and the glass together, up close"):
             her own face in it, near, and right beside it the side of the frame that shakes; it goes in on the two of them as she says it */
-@@ -2130,13 +2139,13 @@
+@@ -2130,17 +2139,19 @@
           phone pictures) */
        const SHUTP = () => { const t = FT55, w = walkProf(t, her0, her1), h = alongPts(OUTW, w.u), kk = smo(c01((t - tIn - 0.35) / 0.8)); return [lp(FL9.x + 0.80, h[0] - 0.12 * w.v, kk), lp(1.22, 1.24, kk), lp(dz6 + 0.05, h[1], kk)]; };
        const shuts = (t0, t1) => shot(t0, t1, 'shut', [FL9.x - 0.66, 1.42, dz6 + 2.7], [FL9.x + 0.12, 1.40, dz6 + 0.05], [52, 40], [FL9.x - 0.64, 1.42, dz6 + 2.45], [FL9.x + 0.10, 1.41, dz6 + 0.05], [50, 38], { focus: false, p: [null, SHUTP, null, SHUTP] });
@@ -247,8 +247,28 @@ index 32c5dbb5..d3b84c26 100644
 +        hers6 = (t0, t1, s, m) => sees(t0, t1, 'toHer', 'cheryl', E6(5.26, 1.56, 0.86), s, m, k === 'D' ? { pe: [E6(5.31, 1.56, 1.22)], side: [-0.02, null], high: [0.345, null] } : { pe: [E6(4.16, 1.58, 1.98)], side: [-0.06, null] });
        /* SOMETHING COMES UP BEHIND HIM: from the room's far corner (0), where the bed's corner is off his feet, to his shoulder, the whole glass beyond it (1), nearer every time the film comes back to it; and only when it has gone quiet does it draw
           away again. (A phone's aim: the lamp by the bed whole in its picture, or out of it; a desktop's: the top of the glass under the picture's edge) */
-       const behindAt = (u) => [E6(lp(3.40, 3.65, u), lp(2.44, 1.72, u), lp(3.98, 2.55, u)), E6(5.30, onBend([[0, 1.04], [0.45, 1.27], [1, 1.46]], u), 1.0), [lp(52, 50, u), lp(48, 38, u)], E6(onBend(camera.aspect > 0.53 ? [[0, 5.16], [0.45, 5.15], [0.62, 5.05], [0.7199, 5.05], [0.72, 5.55], [0.85, 5.45], [1, 5.33]] : [[0, 5.18], [0.45, 5.40], [0.62, 5.36], [0.85, 5.33], [1, 5.26]], u), lp(1.08, 1.38, u), 1.0)];
-@@ -2181,7 +2190,7 @@
+-      const behindAt = (u) => [E6(lp(3.40, 3.65, u), lp(2.44, 1.72, u), lp(3.98, 2.55, u)), E6(5.30, onBend([[0, 1.04], [0.45, 1.27], [1, 1.46]], u), 1.0), [lp(52, 50, u), lp(48, 38, u)], E6(onBend(camera.aspect > 0.53 ? [[0, 5.16], [0.45, 5.15], [0.62, 5.05], [0.7199, 5.05], [0.72, 5.55], [0.85, 5.45], [1, 5.33]] : [[0, 5.18], [0.45, 5.40], [0.62, 5.36], [0.85, 5.33], [1, 5.26]], u), lp(1.08, 1.38, u), 1.0)];
+-      const behind = (t0, t1, u0, u1, on) => { const a = behindAt(u0), b = behindAt(u1); shot(t0, t1, 'alone', a[0], a[1], a[2], b[0], b[1], b[2], Object.assign({ focus: false, p: [null, a[3], null, b[3]] }, on ? { on } : { go: 1 })); };
++      /* (25 Dec 2026: from his left the glass showed the city and nobody, he before it: his own image hangs behind his own head from where one stands straight behind him. `was`: the lens as it stood, while he is only on his way to it) */
++      const behindAt = (u, was) => was ? [E6(lp(3.40, 3.65, u), lp(2.44, 1.72, u), lp(3.98, 2.55, u)), E6(5.30, onBend([[0, 1.04], [0.45, 1.27], [1, 1.46]], u), 1.0), [lp(52, 50, u), lp(48, 38, u)], E6(onBend(camera.aspect > 0.53 ? [[0, 5.16], [0.45, 5.15], [0.62, 5.05], [0.7199, 5.05], [0.72, 5.55], [0.85, 5.45], [1, 5.33]] : [[0, 5.18], [0.45, 5.40], [0.62, 5.36], [0.85, 5.33], [1, 5.26]], u), lp(1.08, 1.38, u), 1.0)]
++        : [E6(lp(3.45, 4.32, u), lp(2.44, 1.72, u), lp(3.98, 2.55, u)), E6(5.30, onBend([[0, 1.04], [0.45, 1.27], [1, 1.50]], u), 1.0), [lp(52, 50, u), lp(48, 38, u)], E6(onBend(camera.aspect > 0.53 ? [[0, 5.20], [0.45, 5.22], [0.62, 5.16], [0.7199, 5.16], [0.72, 5.45], [0.85, 5.38], [1, 5.30]] : [[0, 5.17], [0.45, 5.40], [0.62, 5.335], [0.72, 5.29], [1, 5.27]], u), lp(1.08, 1.38, u), 1.0)];
++      const behind = (t0, t1, u0, u1, on, was) => { const a = behindAt(u0, was), b = behindAt(u1, was); shot(t0, t1, 'alone', a[0], a[1], a[2], b[0], b[1], b[2], Object.assign({ focus: false, p: [null, a[3], null, b[3]] }, on ? { on } : { go: 1 })); };
+       if (k === 'A') {
+         const h1 = P ? T.ch55a9 : T.ch55a1, z2 = P ? T.zv55a9 : T.zv55a1;
+         two6(0, T.zv55a0 + 2.7); his6(T.zv55a0 + 2.7, h1 - 0.15, [0.24, 0.35]); hers6(h1 - 0.15, z2 - 0.15, [0.28, 0.38]); his6(z2 - 0.15, T.ch55a2 - 0.15, [0.28, 0.39], { on: [z2 + 1.6, z2 + 3.8], s: [0.33, 0.47] }); hers6(T.ch55a2 - 0.15, T.ch55a2 + (P ? 1.7 : 1.5), [0.32, 0.44]);      // (in on "I've felt this before")
+@@ -2154,9 +2165,9 @@
+              bed's corner by: the shot was then taken from two metres behind him, a slip seen in build 156's own phone pictures) */
+           { const hz = HD[HD.length - 1];
+             keys.push(keyAt(T.door - 1.2, 'door', [hz[0], EYE, hz[1]], DOORPT, { cut: true, fp: 60, fd: 50 }), keyAt(T.door + 2.39, 'door', [hz[0] - 0.12, EYE, hz[1] + 0.02], DOORPT, { fp: 54, fd: 45 })); }
+-          behind(T.door + 2.4, T.link - 0.05, 0, 0.45); }
++          behind(T.door + 2.4, T.link - 0.05, 0, 0.45, null, true); }
+         else { herOut(T.ch55a2 + 1.5);
+-          leaves(T.ch55a2 + 1.5, shut0); shuts(shut0, shut1); behind(shut1, T.link - 0.05, 0, 0.45, [T.zv55a2 - 0.3, T.link - 0.06]); }      // (it stands while he looks after her; as he turns his back on it, it sets off)
++          leaves(T.ch55a2 + 1.5, shut0); shuts(shut0, shut1); behind(shut1, T.link - 0.05, 0, 0.45, [T.zv55a2 - 0.3, T.link - 0.06], true); }      // (it stands while he looks after her; as he turns his back on it, it sets off)
+       } else if (isB) {
+         twoT(0, T.zv55b0 + 1.9); sees(T.zv55b0 + 1.9, T.ch55b1 - 0.3, 'toHim', 'zavier', HIMO, [0.24, 0.33], null, { pe: [HIM1], side: [0.10, 0.58] }); sees(T.ch55b1 - 0.3, T.ch55b1 + 1.0, 'toHer', 'cheryl', HER1, [0.24, 0.32]);
+         /* (R207, 24 Dec 2026: "Even during the option when she say lets hurry and leave the room, she still walks slow") A HURRY: she is off as she says it, at the door in three seconds and a half, pulls it open and is on its sill; he after her, as quick, and stops a metre and a half short */
+@@ -2181,11 +2192,11 @@
          sees(T.ch55c1 - 0.15, T.zv55c1 - 0.15, 'toHer', 'cheryl', HER1, [0.23, 0.295], { on: [T.ch55c1 + 2.8, T.ch55c1 + 5.3], s: [0.30, 0.325] }); sees(T.zv55c1 - 0.15, T.zv55c1 + 2.0, 'toHim', 'zavier', E6(5.38, 1.47, 1.99), [0.26, 0.37], null, { pe: [E6(5.28, 1.56, 2.20)], side: [0.10, 0.56] }); sees(T.zv55c1 + 2.0, T.link - 0.05, 'toHer', 'cheryl', HER1, [0.26, 0.37]);
        } else {
          const a2 = P ? T.ch55d2 : T.ch55d9, last = P ? T.ch55d2 : T.ch55d8, go = last + (P ? 1.2 : 1.4);
@@ -257,7 +277,12 @@ index 32c5dbb5..d3b84c26 100644
          /* (she has caught him out: "A while ago you said there was something in the wall." And it is on his face, saying nothing, that "All right. Maybe I'm just tired." is heard) */
          if (!P && last - a2 > 2.6) { hers6(a2 - 0.15, last - 0.35, [0.32, 0.44]); his6(last - 0.35, go + 0.3, [0.33, 0.48]); } else hers6(a2 - 0.15, go + 0.3, [0.32, 0.44]);
          herOut(go + 0.3);
-@@ -2398,22 +2407,21 @@
+-        leaves(go + 0.3, shut0); shuts(shut0, shut1); behind(shut1, T.link - 0.05, 0, 0.45, [shut1 + 0.6, T.link - 0.06]);
++        leaves(go + 0.3, shut0); shuts(shut0, shut1); behind(shut1, T.link - 0.05, 0, 0.45, [shut1 + 0.6, T.link - 0.06], true);
+       }
+       /* ---------------------------------------------------------------- THE EXCHANGE */
+       const p0 = T.link + 4.3, p1 = p0 + 4.4, p2 = p1 + 3.0, HK = Number.isFinite(T.hook), tA = T.change + 0.3, tC = dir ? T.out + 0.62 : tA + 0.5; let DM2 = [];      // (tC: the picture goes out to the corridor)
+@@ -2398,22 +2409,21 @@
        const zD = R12.P.z + doorZ(R12.bi, 12), E12 = (e, y, n) => [R12.X(e), y, R12.Z(n)], /* (22 Dec 2026, tools/filmcheck: his way in turned aside as soon as he was through the door, across the outer hand's width of its open leaf, which lies along the passage wall 0.93 m into the room: his side went through it for half a second, in A and in B. Straight on down the middle of the doorway until he is past it, then aside) */
        IN12 = [[R12.X(-0.62), zD], [R12.X(0.55), zD], [R12.X(1.25), zD - 0.30], [R12.X(2.2), R12.Z(2.86)], [R12.X(2.55), R12.Z(2.82)], [R12.X(4.1), R12.Z(2.70)], [R12.X(5.55), R12.Z(2.05)]], /* (between the open leaf on one side and the wardrobe's end on the other: 0.54 m of passage, down its middle) */ w12 = T.after + 1.25, e12 = w12 + walkSecs(IN12, 1.2), ryWin = toward({ x: R12.X(5.55), z: R12.Z(2.05) }, { x: R12.X(7.4), z: R12.Z(1.95) });
        if (k === 'A' || isB) {
@@ -285,7 +310,7 @@ index 32c5dbb5..d3b84c26 100644
            shot(T.ch55b6 + 5.4, T.end, 'last12', E12(1.75, 1.36, 3.15), E12(6.2, 1.26, 2.1), [44, 33], E12(1.45, 1.36, 3.18), E12(6.2, 1.26, 2.1), [46, 34.5], { focus: false });
          }
        }
-@@ -2516,7 +2524,7 @@
+@@ -2516,7 +2526,7 @@
        const LKZ = { A: [[-9, 'ch'], [her0 + 3.0, 'door'], [T.zv55a2 + 0.9, 'glass'], [T.link - 0.2, 'in'], [T.quiet + 1.2, 'down'], [T.zv55q1 + 4.4, 'glass'], [T.change + 0.4, 'door'], [T.out + 3.6, 'ch'], [T.zv55a3 + 2.4, 'floor'], [T.zv55a3 + 4.4, 'ch'], [T.zv55a7 + 1.4, 'floor'], [T.zv55a7 + 5.0, 'ch'], [T.lobby, 'clerk'], [CKE + 0.3, 'lift'], [T.after, 'win'], [T.ch55a7, 'wall'], [T.zv55a6, 'win']],
          B: [[-9, 'ch'], [her0 + 3.6, 'door'], [T.ch55b2 - 0.6, 'in'], [T.quiet + 1.2, 'down'], [T.zv55q1 + 4.4, 'glass'], [T.change + 0.6, 'ch'], [T.zv55b1 + 2.6, 'down'], [T.zv55b1 + 5.0, 'ch'], [T.zv55b2 + 1.6, 'down'], [T.ch55b7 - 0.2, 'ch'], [T.lobby, 'clerk'], [CKE + 0.3, 'lift'], [T.after, 'win'], [T.ch55b6 + 0.6, 'wall']],
          C: [[-9, 'ch'], [T.link - 0.2, 'in'], [T.quiet + 1.2, 'down'], [T.zv55q1 + 4.4, 'glass'], [T.change + 0.5, 'ch'], [T.lobby, 'ch'], [T.ch55c5 + 1.0, 'seat5'], [T.zv55c4 - 0.3, 'ch']],
@@ -294,7 +319,7 @@ index 32c5dbb5..d3b84c26 100644
        const LKC = k === 'A' ? [[-9, 'ch'], [T.ch55a5 - 0.3, 'zv']] : null;      // (the clerk, his line said, looks after them as they go)
        const DOOR12K = { k: -1 }, OWNZ = { x: OWN[0], z: OWN[2] }, RYAFTER = ryZH + 1.25, RYDOOR = ryZH + angTo(ryZH, toward(HIM6, { x: FL9.x, z: dz6 })); let dm2in = false;
        const ryDesk = -Math.PI / 2, SCr = toward(SC, HC), HCr = toward(HC, SC), ZB = { x: R6.X(2.42), z: R6.Z(3.08) }, SB = { x: R6.X(1.0), z: R6.Z(2.90) };   // (R118: she stood at the wardrobe's corner, 26 cm from its doors)
-@@ -2524,6 +2532,8 @@
+@@ -2524,6 +2534,8 @@
        return stubFilm('end' + k, keys, looks, (t) => { if ((k === 'C' || k === 'D') && t >= T.after && WORLD.morn) WORLD.morn();
          FT55 = t; const C = cast.cheryl, Z = cast.zavier, pov = isPov(t) || (HK && t >= T.hook - 1.1 && t < T.zv55q2 - 0.15);
          /* (the voice's own picture in the second DON'T MOVE's place, only while he has not moved) */
@@ -303,7 +328,7 @@ index 32c5dbb5..d3b84c26 100644
          if (DM2.length && t >= T.dm2 && t < T.a6 - 0.9) { const want = !EX.flinch; if (want !== dm2in) { dm2in = want; if (want) { keys.push(...DM2); keys.sort((a, b) => a.t - b.t || (a.cut ? 1 : 0) - (b.cut ? 1 : 0)); } else for (const q of DM2) { const i = keys.indexOf(q); if (i >= 0) keys.splice(i, 1); } } }
          const inDm2 = dm2in && t >= T.dm2 + 0.3 && t < T.dm2 + 4.4;
          bedsFilm(endBeds(t));
-@@ -2606,7 +2616,7 @@
+@@ -2606,7 +2618,7 @@
          const u = performance.now() / 1000 - EX.joltAt, k0 = EX.jolt * Math.exp(-u * 3.2);
          if (k0 < 0.002) { EX.jolt = 0; return; }
          camera.rotation.z += Math.sin(u * 23) * 0.03 * k0; camera.rotation.y = Math.sin(u * 17 + 0.7) * 0.05 * k0;
@@ -313,7 +338,7 @@ index 32c5dbb5..d3b84c26 100644
  
      /* ================================================================ (R33, the AAA pass's F4) THE SEASON'S CLOSE: dawn over
 diff --git a/src/chapters/e5/e5c5.js b/src/chapters/e5/e5c5.js
-index 3e334400..36369583 100644
+index 3e334400..e7b529a4 100644
 --- a/src/chapters/e5/e5c5.js
 +++ b/src/chapters/e5/e5c5.js
 @@ -4940,7 +4940,7 @@
@@ -537,7 +562,7 @@ index 3e334400..36369583 100644
          SH(T.b3 - 0.04, T.ch55m1 - 0.12, 'high', E6(3.75, 2.42, 3.80), E6(5.32, 1.16, 1.15), [62, 46], E6(3.77, 2.41, 3.77), E6(5.32, 1.16, 1.15), [61.5, 45.6], { focus: false, p: [null, E6(5.30, 1.02, 1.15), null, E6(5.30, 1.025, 1.15)] }),
          /* SHE SAYS IT OUT OF THE GLASS (24 Dec 2026, a judge who did not know which was new: the mirror is "the same angled picture every time, held up to two seconds with nobody in it ... show the person and the glass together, up close"):
             her own face in it, near, and right beside it the side of the frame that shakes; it goes in on the two of them as she says it */
-@@ -14354,13 +14368,13 @@
+@@ -14354,17 +14368,19 @@
           phone pictures) */
        const SHUTP = () => { const t = FT55, w = walkProf(t, her0, her1), h = alongPts(OUTW, w.u), kk = smo(c01((t - tIn - 0.35) / 0.8)); return [lp(FL9.x + 0.80, h[0] - 0.12 * w.v, kk), lp(1.22, 1.24, kk), lp(dz6 + 0.05, h[1], kk)]; };
        const shuts = (t0, t1) => shot(t0, t1, 'shut', [FL9.x - 0.66, 1.42, dz6 + 2.7], [FL9.x + 0.12, 1.40, dz6 + 0.05], [52, 40], [FL9.x - 0.64, 1.42, dz6 + 2.45], [FL9.x + 0.10, 1.41, dz6 + 0.05], [50, 38], { focus: false, p: [null, SHUTP, null, SHUTP] });
@@ -553,8 +578,28 @@ index 3e334400..36369583 100644
 +        hers6 = (t0, t1, s, m) => sees(t0, t1, 'toHer', 'cheryl', E6(5.26, 1.56, 0.86), s, m, k === 'D' ? { pe: [E6(5.31, 1.56, 1.22)], side: [-0.02, null], high: [0.345, null] } : { pe: [E6(4.16, 1.58, 1.98)], side: [-0.06, null] });
        /* SOMETHING COMES UP BEHIND HIM: from the room's far corner (0), where the bed's corner is off his feet, to his shoulder, the whole glass beyond it (1), nearer every time the film comes back to it; and only when it has gone quiet does it draw
           away again. (A phone's aim: the lamp by the bed whole in its picture, or out of it; a desktop's: the top of the glass under the picture's edge) */
-       const behindAt = (u) => [E6(lp(3.40, 3.65, u), lp(2.44, 1.72, u), lp(3.98, 2.55, u)), E6(5.30, onBend([[0, 1.04], [0.45, 1.27], [1, 1.46]], u), 1.0), [lp(52, 50, u), lp(48, 38, u)], E6(onBend(camera.aspect > 0.53 ? [[0, 5.16], [0.45, 5.15], [0.62, 5.05], [0.7199, 5.05], [0.72, 5.55], [0.85, 5.45], [1, 5.33]] : [[0, 5.18], [0.45, 5.40], [0.62, 5.36], [0.85, 5.33], [1, 5.26]], u), lp(1.08, 1.38, u), 1.0)];
-@@ -14405,7 +14419,7 @@
+-      const behindAt = (u) => [E6(lp(3.40, 3.65, u), lp(2.44, 1.72, u), lp(3.98, 2.55, u)), E6(5.30, onBend([[0, 1.04], [0.45, 1.27], [1, 1.46]], u), 1.0), [lp(52, 50, u), lp(48, 38, u)], E6(onBend(camera.aspect > 0.53 ? [[0, 5.16], [0.45, 5.15], [0.62, 5.05], [0.7199, 5.05], [0.72, 5.55], [0.85, 5.45], [1, 5.33]] : [[0, 5.18], [0.45, 5.40], [0.62, 5.36], [0.85, 5.33], [1, 5.26]], u), lp(1.08, 1.38, u), 1.0)];
+-      const behind = (t0, t1, u0, u1, on) => { const a = behindAt(u0), b = behindAt(u1); shot(t0, t1, 'alone', a[0], a[1], a[2], b[0], b[1], b[2], Object.assign({ focus: false, p: [null, a[3], null, b[3]] }, on ? { on } : { go: 1 })); };
++      /* (25 Dec 2026: from his left the glass showed the city and nobody, he before it: his own image hangs behind his own head from where one stands straight behind him. `was`: the lens as it stood, while he is only on his way to it) */
++      const behindAt = (u, was) => was ? [E6(lp(3.40, 3.65, u), lp(2.44, 1.72, u), lp(3.98, 2.55, u)), E6(5.30, onBend([[0, 1.04], [0.45, 1.27], [1, 1.46]], u), 1.0), [lp(52, 50, u), lp(48, 38, u)], E6(onBend(camera.aspect > 0.53 ? [[0, 5.16], [0.45, 5.15], [0.62, 5.05], [0.7199, 5.05], [0.72, 5.55], [0.85, 5.45], [1, 5.33]] : [[0, 5.18], [0.45, 5.40], [0.62, 5.36], [0.85, 5.33], [1, 5.26]], u), lp(1.08, 1.38, u), 1.0)]
++        : [E6(lp(3.45, 4.32, u), lp(2.44, 1.72, u), lp(3.98, 2.55, u)), E6(5.30, onBend([[0, 1.04], [0.45, 1.27], [1, 1.50]], u), 1.0), [lp(52, 50, u), lp(48, 38, u)], E6(onBend(camera.aspect > 0.53 ? [[0, 5.20], [0.45, 5.22], [0.62, 5.16], [0.7199, 5.16], [0.72, 5.45], [0.85, 5.38], [1, 5.30]] : [[0, 5.17], [0.45, 5.40], [0.62, 5.335], [0.72, 5.29], [1, 5.27]], u), lp(1.08, 1.38, u), 1.0)];
++      const behind = (t0, t1, u0, u1, on, was) => { const a = behindAt(u0, was), b = behindAt(u1, was); shot(t0, t1, 'alone', a[0], a[1], a[2], b[0], b[1], b[2], Object.assign({ focus: false, p: [null, a[3], null, b[3]] }, on ? { on } : { go: 1 })); };
+       if (k === 'A') {
+         const h1 = P ? T.ch55a9 : T.ch55a1, z2 = P ? T.zv55a9 : T.zv55a1;
+         two6(0, T.zv55a0 + 2.7); his6(T.zv55a0 + 2.7, h1 - 0.15, [0.24, 0.35]); hers6(h1 - 0.15, z2 - 0.15, [0.28, 0.38]); his6(z2 - 0.15, T.ch55a2 - 0.15, [0.28, 0.39], { on: [z2 + 1.6, z2 + 3.8], s: [0.33, 0.47] }); hers6(T.ch55a2 - 0.15, T.ch55a2 + (P ? 1.7 : 1.5), [0.32, 0.44]);      // (in on "I've felt this before")
+@@ -14378,9 +14394,9 @@
+              bed's corner by: the shot was then taken from two metres behind him, a slip seen in build 156's own phone pictures) */
+           { const hz = HD[HD.length - 1];
+             keys.push(keyAt(T.door - 1.2, 'door', [hz[0], EYE, hz[1]], DOORPT, { cut: true, fp: 60, fd: 50 }), keyAt(T.door + 2.39, 'door', [hz[0] - 0.12, EYE, hz[1] + 0.02], DOORPT, { fp: 54, fd: 45 })); }
+-          behind(T.door + 2.4, T.link - 0.05, 0, 0.45); }
++          behind(T.door + 2.4, T.link - 0.05, 0, 0.45, null, true); }
+         else { herOut(T.ch55a2 + 1.5);
+-          leaves(T.ch55a2 + 1.5, shut0); shuts(shut0, shut1); behind(shut1, T.link - 0.05, 0, 0.45, [T.zv55a2 - 0.3, T.link - 0.06]); }      // (it stands while he looks after her; as he turns his back on it, it sets off)
++          leaves(T.ch55a2 + 1.5, shut0); shuts(shut0, shut1); behind(shut1, T.link - 0.05, 0, 0.45, [T.zv55a2 - 0.3, T.link - 0.06], true); }      // (it stands while he looks after her; as he turns his back on it, it sets off)
+       } else if (isB) {
+         twoT(0, T.zv55b0 + 1.9); sees(T.zv55b0 + 1.9, T.ch55b1 - 0.3, 'toHim', 'zavier', HIMO, [0.24, 0.33], null, { pe: [HIM1], side: [0.10, 0.58] }); sees(T.ch55b1 - 0.3, T.ch55b1 + 1.0, 'toHer', 'cheryl', HER1, [0.24, 0.32]);
+         /* (R207, 24 Dec 2026: "Even during the option when she say lets hurry and leave the room, she still walks slow") A HURRY: she is off as she says it, at the door in three seconds and a half, pulls it open and is on its sill; he after her, as quick, and stops a metre and a half short */
+@@ -14405,11 +14421,11 @@
          sees(T.ch55c1 - 0.15, T.zv55c1 - 0.15, 'toHer', 'cheryl', HER1, [0.23, 0.295], { on: [T.ch55c1 + 2.8, T.ch55c1 + 5.3], s: [0.30, 0.325] }); sees(T.zv55c1 - 0.15, T.zv55c1 + 2.0, 'toHim', 'zavier', E6(5.38, 1.47, 1.99), [0.26, 0.37], null, { pe: [E6(5.28, 1.56, 2.20)], side: [0.10, 0.56] }); sees(T.zv55c1 + 2.0, T.link - 0.05, 'toHer', 'cheryl', HER1, [0.26, 0.37]);
        } else {
          const a2 = P ? T.ch55d2 : T.ch55d9, last = P ? T.ch55d2 : T.ch55d8, go = last + (P ? 1.2 : 1.4);
@@ -563,7 +608,12 @@ index 3e334400..36369583 100644
          /* (she has caught him out: "A while ago you said there was something in the wall." And it is on his face, saying nothing, that "All right. Maybe I'm just tired." is heard) */
          if (!P && last - a2 > 2.6) { hers6(a2 - 0.15, last - 0.35, [0.32, 0.44]); his6(last - 0.35, go + 0.3, [0.33, 0.48]); } else hers6(a2 - 0.15, go + 0.3, [0.32, 0.44]);
          herOut(go + 0.3);
-@@ -14622,22 +14636,21 @@
+-        leaves(go + 0.3, shut0); shuts(shut0, shut1); behind(shut1, T.link - 0.05, 0, 0.45, [shut1 + 0.6, T.link - 0.06]);
++        leaves(go + 0.3, shut0); shuts(shut0, shut1); behind(shut1, T.link - 0.05, 0, 0.45, [shut1 + 0.6, T.link - 0.06], true);
+       }
+       /* ---------------------------------------------------------------- THE EXCHANGE */
+       const p0 = T.link + 4.3, p1 = p0 + 4.4, p2 = p1 + 3.0, HK = Number.isFinite(T.hook), tA = T.change + 0.3, tC = dir ? T.out + 0.62 : tA + 0.5; let DM2 = [];      // (tC: the picture goes out to the corridor)
+@@ -14622,22 +14638,21 @@
        const zD = R12.P.z + doorZ(R12.bi, 12), E12 = (e, y, n) => [R12.X(e), y, R12.Z(n)], /* (22 Dec 2026, tools/filmcheck: his way in turned aside as soon as he was through the door, across the outer hand's width of its open leaf, which lies along the passage wall 0.93 m into the room: his side went through it for half a second, in A and in B. Straight on down the middle of the doorway until he is past it, then aside) */
        IN12 = [[R12.X(-0.62), zD], [R12.X(0.55), zD], [R12.X(1.25), zD - 0.30], [R12.X(2.2), R12.Z(2.86)], [R12.X(2.55), R12.Z(2.82)], [R12.X(4.1), R12.Z(2.70)], [R12.X(5.55), R12.Z(2.05)]], /* (between the open leaf on one side and the wardrobe's end on the other: 0.54 m of passage, down its middle) */ w12 = T.after + 1.25, e12 = w12 + walkSecs(IN12, 1.2), ryWin = toward({ x: R12.X(5.55), z: R12.Z(2.05) }, { x: R12.X(7.4), z: R12.Z(1.95) });
        if (k === 'A' || isB) {
@@ -591,7 +641,7 @@ index 3e334400..36369583 100644
            shot(T.ch55b6 + 5.4, T.end, 'last12', E12(1.75, 1.36, 3.15), E12(6.2, 1.26, 2.1), [44, 33], E12(1.45, 1.36, 3.18), E12(6.2, 1.26, 2.1), [46, 34.5], { focus: false });
          }
        }
-@@ -14740,7 +14753,7 @@
+@@ -14740,7 +14755,7 @@
        const LKZ = { A: [[-9, 'ch'], [her0 + 3.0, 'door'], [T.zv55a2 + 0.9, 'glass'], [T.link - 0.2, 'in'], [T.quiet + 1.2, 'down'], [T.zv55q1 + 4.4, 'glass'], [T.change + 0.4, 'door'], [T.out + 3.6, 'ch'], [T.zv55a3 + 2.4, 'floor'], [T.zv55a3 + 4.4, 'ch'], [T.zv55a7 + 1.4, 'floor'], [T.zv55a7 + 5.0, 'ch'], [T.lobby, 'clerk'], [CKE + 0.3, 'lift'], [T.after, 'win'], [T.ch55a7, 'wall'], [T.zv55a6, 'win']],
          B: [[-9, 'ch'], [her0 + 3.6, 'door'], [T.ch55b2 - 0.6, 'in'], [T.quiet + 1.2, 'down'], [T.zv55q1 + 4.4, 'glass'], [T.change + 0.6, 'ch'], [T.zv55b1 + 2.6, 'down'], [T.zv55b1 + 5.0, 'ch'], [T.zv55b2 + 1.6, 'down'], [T.ch55b7 - 0.2, 'ch'], [T.lobby, 'clerk'], [CKE + 0.3, 'lift'], [T.after, 'win'], [T.ch55b6 + 0.6, 'wall']],
          C: [[-9, 'ch'], [T.link - 0.2, 'in'], [T.quiet + 1.2, 'down'], [T.zv55q1 + 4.4, 'glass'], [T.change + 0.5, 'ch'], [T.lobby, 'ch'], [T.ch55c5 + 1.0, 'seat5'], [T.zv55c4 - 0.3, 'ch']],
@@ -600,7 +650,7 @@ index 3e334400..36369583 100644
        const LKC = k === 'A' ? [[-9, 'ch'], [T.ch55a5 - 0.3, 'zv']] : null;      // (the clerk, his line said, looks after them as they go)
        const DOOR12K = { k: -1 }, OWNZ = { x: OWN[0], z: OWN[2] }, RYAFTER = ryZH + 1.25, RYDOOR = ryZH + angTo(ryZH, toward(HIM6, { x: FL9.x, z: dz6 })); let dm2in = false;
        const ryDesk = -Math.PI / 2, SCr = toward(SC, HC), HCr = toward(HC, SC), ZB = { x: R6.X(2.42), z: R6.Z(3.08) }, SB = { x: R6.X(1.0), z: R6.Z(2.90) };   // (R118: she stood at the wardrobe's corner, 26 cm from its doors)
-@@ -14748,6 +14761,8 @@
+@@ -14748,6 +14763,8 @@
        return stubFilm('end' + k, keys, looks, (t) => { if ((k === 'C' || k === 'D') && t >= T.after && WORLD.morn) WORLD.morn();
          FT55 = t; const C = cast.cheryl, Z = cast.zavier, pov = isPov(t) || (HK && t >= T.hook - 1.1 && t < T.zv55q2 - 0.15);
          /* (the voice's own picture in the second DON'T MOVE's place, only while he has not moved) */
@@ -609,7 +659,7 @@ index 3e334400..36369583 100644
          if (DM2.length && t >= T.dm2 && t < T.a6 - 0.9) { const want = !EX.flinch; if (want !== dm2in) { dm2in = want; if (want) { keys.push(...DM2); keys.sort((a, b) => a.t - b.t || (a.cut ? 1 : 0) - (b.cut ? 1 : 0)); } else for (const q of DM2) { const i = keys.indexOf(q); if (i >= 0) keys.splice(i, 1); } } }
          const inDm2 = dm2in && t >= T.dm2 + 0.3 && t < T.dm2 + 4.4;
          bedsFilm(endBeds(t));
-@@ -14830,7 +14845,7 @@
+@@ -14830,7 +14847,7 @@
          const u = performance.now() / 1000 - EX.joltAt, k0 = EX.jolt * Math.exp(-u * 3.2);
          if (k0 < 0.002) { EX.jolt = 0; return; }
          camera.rotation.z += Math.sin(u * 23) * 0.03 * k0; camera.rotation.y = Math.sin(u * 17 + 0.7) * 0.05 * k0;
