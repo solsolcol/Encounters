@@ -131,3 +131,7 @@
 - 06:30 X7 = L7 + taxi3.py (steps/X7.diff 380fdef7a34a, chapter 55e493fbbce7), asked. NEXT: film both on machine 2 (dN = ee95e006 built)
 - 06:36 addresses r140 to r143 (slots140.txt), r134 left too
 - 06:48 judge-O (6 pairs of the last look's changed pieces, BRIEF, KEY) and judge-T (4 pairs of the taxi) ready; L7 and X7 seen on both screens: right; waiting for their checks
+- 05:52 UTC BEHIND HIM: steps/B7.diff = L7 + behind.py (chapter 03d48320d79f); being filmed on machine 2 (goB7.sh -> x8: boldp/d = L7, bnewp/d/s = B7; m9.py makes the sheets). The seconds seen from behind him in A: 25-31.3, 40-43, 96.3-99, 103.2-108, 123.7-125.3 (D: 31.3-34.6, 43.3-46.3, 99.1-101.5, 108-112.8, 128.5-130)
+- 05:53 UTC L7 CHECK 4 ok (25054259-DESKA). HANDED TO MAIN: out/LASTLOOK4.diff (2fad440a0664) with judge-O (6 pairs)
+- 05:58 UTC X7 CHECK 4 ok (25054436-DESKA). out/TAXI.diff = the taxi alone over LASTLOOK4 (out/LASTLOOK4-AND-TAXI.diff the two in one). judge-T ready. behind.py second form (the first look at him from behind stays as it was): NEXT step.sh B8 L7.diff behind.py, ask, film, pairs
+- 05:57 UTC B8 (chapter 1483e1b2367e, check 25055505-DESKA): D being filmed on machine 2 (goB8.sh), pairs by mk10.sh -> judge-B + b10p/b10d, comes home by r141 (slots140.txt). B7's pictures of A at 40-43, 96-99, 103-108, 124 hold for B8

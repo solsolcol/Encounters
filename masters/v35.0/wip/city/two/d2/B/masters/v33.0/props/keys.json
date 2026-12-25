@@ -1,0 +1,302 @@
+[
+ {
+  "group": "the rooms' things, made his way (18 Dec 2026)",
+  "key": "w55bed",
+  "file": "w55bed.glb",
+  "note": "the hotel's double bed (both rooms), Meshy 60,000"
+ },
+ {
+  "group": "the rooms' things, made his way (18 Dec 2026)",
+  "key": "w55chair",
+  "file": "w55chair.glb",
+  "note": "the armchair by the window (both rooms), Meshy 40,000"
+ },
+ {
+  "group": "the rooms' things, made his way (18 Dec 2026)",
+  "key": "w55case",
+  "file": "w55case.glb",
+  "note": "her suitcase on her rack (916), Meshy 20,000"
+ },
+ {
+  "group": "the rooms' things, made his way (18 Dec 2026)",
+  "key": "w55bag",
+  "file": "w55bag.glb",
+  "note": "his backpack on his rack once put down (914), Meshy 20,000"
+ },
+ {
+  "group": "the rooms' things, made his way (18 Dec 2026)",
+  "key": "w55worn",
+  "file": "w55worn.glb",
+  "note": "the same backpack WORN (R234): its own straps laid over his coat and bound to his bones by name (masters/v33.0/props/worn); it wears w55bag's paint, so no picture of its own"
+ },
+ {
+  "group": "the rooms' things, made his way (18 Dec 2026)",
+  "key": "w55slip",
+  "file": "w55slip.glb",
+  "note": "the hotel slippers by each bed (glimpse 1), Meshy 12,000"
+ },
+ {
+  "group": "the rooms' things, made his way (18 Dec 2026)",
+  "key": "w55mbag",
+  "file": "w55mbag.glb",
+  "note": "her make-up pouch on her dressing table (glimpse 3), Meshy 10,000"
+ },
+ {
+  "group": "the rooms' things, made his way (18 Dec 2026)",
+  "key": "w55kettle",
+  "file": "w55kettle.glb",
+  "note": "the kettle on each room's tray, Meshy 10,000"
+ },
+ {
+  "group": "the city through the windows (18 Dec 2026)",
+  "key": "w55city9",
+  "file": "w55city9.webp",
+  "note": "the city from the ninth floor's windows, its viaduct (props/city.py)"
+ },
+ {
+  "group": "the city through the windows (18 Dec 2026)",
+  "key": "w55city12",
+  "file": "w55city12.webp",
+  "note": "the city from the twelfth floor's windows, the river (props/city.py)"
+ },
+ {
+  "group": "the hotel's signs (18 Dec 2026)",
+  "key": "w55signs",
+  "file": "w55signs.webp",
+  "note": "the corridors' evacuation plans, the hose reel's front, the extinguisher's and the lift's fire signs, the do-not-disturb card: Thai and English drawn into one picture (props/signs.py)"
+ },
+ {
+  "group": "the hotel's things, made his way (18 Dec 2026)",
+  "key": "w55trolley",
+  "file": "w55trolley.glb",
+  "note": "the housekeeping cart parked in the ninth floor's corridor, Meshy 40,000 (props/PROMPTS.txt 10)"
+ },
+ {
+  "group": "the hotel's things, made his way (18 Dec 2026)",
+  "key": "w55plant",
+  "file": "w55plant.glb",
+  "note": "the potted areca palm in the lobby and by the porch's doors, Meshy 50,000 (props/PROMPTS.txt 11)"
+ },
+ {
+  "group": "the hotel's things, made his way (18 Dec 2026)",
+  "key": "w55painting",
+  "file": "w55painting.webp",
+  "note": "the lobby's Thai painting over the sofas: a canal at dawn in old Siam (props/painting.py)"
+ },
+ {
+  "group": "the hotel's things, made his way (18 Dec 2026)",
+  "key": "w55sofa",
+  "file": "w55sofa.glb",
+  "note": "the lobby's two sofas: a 1990s three-seater in burgundy velvet on carved teak, Meshy 40,000 (props/PROMPTS.txt 16)"
+ },
+ {
+  "group": "the hotel's things, made his way (18 Dec 2026)",
+  "key": "w55foodcart",
+  "file": "w55foodcart.glb",
+  "note": "the street's noodle carts closed for the night, Meshy 40,000 (props/PROMPTS.txt 15)"
+ },
+ {
+  "group": "the hotel's things, made his way (18 Dec 2026)",
+  "key": "w55taxi",
+  "file": "w55taxi.glb",
+  "note": "the opening's taxi at the porch, a Bangkok metered taxi, Meshy 60,000 (props/PROMPTS.txt 14)"
+ },
+ {
+  "group": "the street's shophouses, built in code (18 Dec 2026, R10)",
+  "key": "w55shopfronts",
+  "file": "w55shopfronts.webp",
+  "note": "the lit shops' insides behind their glass (mini mart, pharmacy, noodle shop, guest house), cut from the street's reference picture (props/shopfronts.py)"
+ },
+ {
+  "group": "the street's shophouses, built in code (18 Dec 2026, R10)",
+  "key": "w55shopsigns",
+  "file": "w55shopsigns.webp",
+  "note": "the shops' fascia signs in Thai and English, generic (no brand), and the pharmacy's lit cross (props/shopsigns.py)"
+ },
+ {
+  "group": "the taxi's cabin (22 Dec 2026, R69)",
+  "key": "w55cab",
+  "file": "w55cab.glb",
+  "note": "the taxi's cabin (R69): a real car's inside (\"Volvo S90 Recharge (Free)\" by lazercar, CC BY 4.0), right-hand drive, a taxi's things added, eight lamps' light baked at every point (masters/v33.0/cab)"
+ },
+ {
+  "group": "the street's shophouses, built in code (18 Dec 2026, R10)",
+  "key": "w55neon",
+  "file": "w55neon.webp",
+  "note": "sixteen hanging signs, light boxes and neon, Thai over English (props/neon.py)"
+ },
+ {
+  "group": "the street's shophouses, built in code (18 Dec 2026, R10)",
+  "key": "w55plate",
+  "file": "w55plate.webp",
+  "note": "the taxi's number plate, black on yellow, an invented number (props/neon.py)"
+ },
+ {
+  "group": "the street's own things, made his way (23 Dec 2026, R153)",
+  "key": "w55tuk",
+  "file": "w55tuk.glb",
+  "note": "a Bangkok tuk-tuk (two levels: Meshy's remesh cut to 10,000, a far cut of the same points)"
+ },
+ {
+  "group": "the street's own things, made his way (23 Dec 2026, R153)",
+  "key": "w55bus",
+  "file": "w55bus.glb",
+  "note": "an old city bus, cream over orange-red, no route, no operator (two levels: 8,040 and 2,715)"
+ },
+ {
+  "group": "the street's own things, made his way (23 Dec 2026, R153)",
+  "key": "w55grill",
+  "file": "w55grill.glb",
+  "note": "a grill stall under its red and white umbrella (two levels)"
+ },
+ {
+  "group": "the street's own things, made his way (23 Dec 2026, R153)",
+  "key": "w55fruit",
+  "file": "w55fruit.glb",
+  "note": "a fruit cart under its rainbow umbrella (two levels)"
+ },
+ {
+  "group": "the street's own things, made his way (23 Dec 2026, R153)",
+  "key": "w55wires",
+  "file": "w55wires.glb",
+  "note": "the top four metres of a utility pole in its tangle of cables, a transformer and a junction box (two levels)"
+ },
+ {
+  "group": "the street's own things, made his way (23 Dec 2026, R153)",
+  "key": "w55trash",
+  "file": "w55trash.glb",
+  "note": "rubbish put out at the kerb: black bags, bottles in clear bags, flat boxes, two crates (two levels)"
+ },
+ {
+  "group": "the street's own things, made his way (23 Dec 2026, R153)",
+  "key": "w55mstand",
+  "file": "w55mstand.glb",
+  "note": "a motorbike taxi stand with nobody at it: a tarpaulin roof, a bench, three vests, two helmets, a blank board (two levels)"
+ },
+ {
+  "group": "the street's own things, made his way (23 Dec 2026, R153)",
+  "key": "w55carup",
+  "file": "w55carup.glb",
+  "note": "a car's body for the road seen from a room: the game's own far sedan cut to 898 triangles, its paint as vertex colours (tools/farbody.cjs)"
+ },
+ {
+  "group": "the street's own things, made his way (23 Dec 2026, R153)",
+  "key": "w55suvup",
+  "file": "w55suvup.glb",
+  "note": "the same of the game's far SUV, 893 triangles"
+ },
+ {
+  "group": "the street's own things, made his way (23 Dec 2026, R153)",
+  "key": "w55cuts",
+  "file": "w55cuts.glb",
+  "note": "lighter levels of the street's and the lobby's models, and of the two full bodies for the soft focus's depth, as index lists over their own vertices (tools/cutlists.mjs)"
+ },
+ {
+  "group": "the street's own things, made his way (23 Dec 2026, R153)",
+  "key": "w55road",
+  "file": "w55road.webp",
+  "note": "the road's words on one sheet: the green direction board, the crossings' blue street name plates, the hotel's blade sign: plain names of real Bangkok roads, no emblem (props/road.py)"
+ },
+ {
+  "group": "the street's own things, made his way (23 Dec 2026, R153)",
+  "key": "w55shrine",
+  "file": "w55shrine.glb",
+  "note": "a Thai spirit house on its post for the foot of the wrapped tree on the far kerb, made his way (props/make.sh)"
+ },
+ {
+  "group": "the street's own things, made his way (23 Dec 2026, R153)",
+  "key": "w55busstop",
+  "file": "w55busstop.glb",
+  "note": "e5c2's bus stop (v30.0) for this street's far kerb, its sheets at 1024 for 2048 (tools/texfit.mjs): never nearer than 20 m, it held 64 MB of a phone's graphics memory"
+ },
+ {
+  "group": "the street's own things, made his way (23 Dec 2026, R153)",
+  "key": "w55bin",
+  "file": "w55bin.glb",
+  "note": "e5c2's wheeled bin (v30.0) for this street's kerbs, its sheets at the size it is seen at, 512 (tools/texfit.mjs): never nearer than 19 m"
+ },
+ {
+  "group": "the street's own things, made his way (23 Dec 2026, R153)",
+  "key": "w55cartup",
+  "file": "w55cartup.glb",
+  "note": "the noodle cart seen from a room, 894 triangles (tools/farbody.cjs assets/w55foodcart.glb <out> 900 0.12 --smooth)"
+ },
+ {
+  "group": "the street's own things, made his way (23 Dec 2026, R153)",
+  "key": "w55motoup",
+  "file": "w55motoup.glb",
+  "note": "the parked motorbike seen from a room, 1,482 triangles (tools/farbody.cjs assets/e4moto.glb <out> 1500 0.12 --smooth)"
+ },
+ {
+  "group": "the breakfast table's own copies, their sheets at the size they are seen at (23 Dec 2026, R157; tools/texfit.mjs)",
+  "key": "w55bistro",
+  "file": "w55bistro.glb",
+  "note": "e5c2's bentwood bistro chair (w52chair, v30.0), two at each breakfast table; its shine at 512"
+ },
+ {
+  "group": "the breakfast table's own copies, their sheets at the size they are seen at (23 Dec 2026, R157; tools/texfit.mjs)",
+  "key": "w55saucer",
+  "file": "w55saucer.glb",
+  "note": "e5c2's saucer and spoon (w52saucer, v30.0); its relief at 512, its shine at 256"
+ },
+ {
+  "group": "the breakfast table's own copies, their sheets at the size they are seen at (23 Dec 2026, R157; tools/texfit.mjs)",
+  "key": "w55kopi",
+  "file": "w55kopi.glb",
+  "note": "e5c2's cup of coffee (w52kopi, v30.0); its relief at 512, its shine at 256"
+ },
+ {
+  "group": "the breakfast table's own copies, their sheets at the size they are seen at (23 Dec 2026, R157; tools/texfit.mjs)",
+  "key": "w55handset",
+  "file": "w55handset.glb",
+  "note": "e4c2's phone, his own (e4phone, v25.5), face up on his table; its shine at 256"
+ },
+ {
+  "group": "the two bedrooms' real light, traced (R69, R72; judged and turned on 23 Dec 2026)",
+  "key": "w55ltr914",
+  "file": "w55ltr914.glb",
+  "note": "his room: what every lamp, the window and the door give at each point of the room, each apart, from six sides (masters/v33.0/light)"
+ },
+ {
+  "group": "the two bedrooms' real light, traced (R69, R72; judged and turned on 23 Dec 2026)",
+  "key": "w55ltr916",
+  "file": "w55ltr916.glb",
+  "note": "her room: what every lamp, the window and the door give at each point of the room, each apart, from six sides (masters/v33.0/light)"
+ },
+ {
+  "group": "the corridors' and the lobby's real light, each place in its own white (build 176)",
+  "key": "w55ltc9",
+  "file": "w55ltc9.glb",
+  "note": "the ninth floor's corridor: every bay's pair of lamps, the downlights, each open door and the lift, each apart (build 176)"
+ },
+ {
+  "group": "the corridors' and the lobby's real light, each place in its own white (build 176)",
+  "key": "w55ltc12",
+  "file": "w55ltc12.glb",
+  "note": "the twelfth floor's corridor, the same"
+ },
+ {
+  "group": "the corridors' and the lobby's real light, each place in its own white (build 176)",
+  "key": "w55ltlobby",
+  "file": "w55ltlobby.glb",
+  "note": "the lobby: its cove, downlights, wall lamps, desk and what comes in through its glass, each apart"
+ },
+ {
+  "group": "the light on people where the walls keep their own, and what each place gives back to whatever shines in it (24 Dec 2026, masters/v34.0/light)",
+  "key": "w55ltp",
+  "file": "w55ltp.glb",
+  "note": "the lift's car, room 1203, the porch and the street before it: what falls on a person there from six sides, each lamp group apart, coarse"
+ },
+ {
+  "group": "the light on people where the walls keep their own, and what each place gives back to whatever shines in it (24 Dec 2026, masters/v34.0/light)",
+  "key": "w55env",
+  "file": "w55env.glb",
+  "note": "eight places seen all round from their middle, true light, laid by as what a surface of four roughnesses gives back: stone, brass, eyes, lips, hair"
+ },
+ {
+  "group": "the bridge into Season 2",
+  "key": "w55season",
+  "file": "w55season.webp",
+  "note": "the season's twenty-five chapters, a picture and its depth each (bridge/season.py)"
+ }
+]

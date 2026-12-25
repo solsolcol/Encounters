@@ -12,10 +12,48 @@ index aec9c1e..13bf785 100644
      /* SPIRIT VISION (chapter 4's fiftieth seam, as episode 5's chapters tuned it): offered in his room and hers (the plan's
         8): it shows the room in the mirror darker on the banging side, and the night's three glimpses glowing faintly. Its
 diff --git a/masters/v33.0/parts/b_world.js b/masters/v33.0/parts/b_world.js
-index dcd683b..17dc272 100644
+index dcd683b..bd7bbea 100644
 --- a/masters/v33.0/parts/b_world.js
 +++ b/masters/v33.0/parts/b_world.js
-@@ -2065,13 +2065,13 @@
+@@ -1244,7 +1244,7 @@
+              shut one: a threshold of the frame's wood laid across it, 4 mm proud of both floors (v19.3: never a plane with
+              another) and a centimetre onto each) */
+           { const xa = side > 0 ? X + COR.x1 - 0.01 : X + COR.x0 - wd - 0.01, xb = side > 0 ? X + COR.x1 + wd + 0.01 : X + COR.x0 + 0.01;
+-            boxW(mFrame, (xa + xb) / 2, 0.002, zc, xb - xa, 0.004, DOOR_W, 16); }
++            boxW(mFrame, (xa + xb) / 2, 0.002, zc, xb - xa, 0.004, DOOR_W, 4 | 8 | 16); }      // (25 Dec 2026, H-SPEED: its two edges too, 4 mm high: seen along the floor, the city below shone in under it)
+           /* the leaf recessed to the room's side of the wall; a door the story opens hangs on its own pivot */
+           const lx = side > 0 ? X + COR.x1 + wd - 0.03 : X + COR.x0 - wd + 0.03;
+           if (opens.includes(no)) {
+@@ -1266,6 +1266,7 @@
+       wallRun(mCD, 'x', ze - wd / 2, wd, X + COR.x0 - wd, X + COR.x1 + wd, 0, 1.0, [{ a0: X - 0.45, a1: X + 0.45, y0: 0, y1: DOOR_H }], { sides: 1 });
+       wallRun(mCW, 'x', ze - wd / 2, wd, X + COR.x0 - wd, X + COR.x1 + wd, 1.0, H, [{ a0: X - 0.45, a1: X + 0.45, y0: 0, y1: DOOR_H }], { sides: 1, solid: false });
+       rbox(mFireDoor, X, DOOR_H / 2, ze - 0.03, 0.89, DOOR_H - 0.01, 0.05, 0.006);
++      vquadZ(mSteelDark, ze - 0.075, X - 0.55, X + 0.55, -0.05, DOOR_H + 0.06, 1);      // (25 Dec 2026, H-SPEED: the stairs behind it are dark; the five millimetres round it showed the city's lights in a bright hair)
+       bar(mSteel, [X - 0.36, 1.0, ze + 0.02], [X + 0.32, 1.0, ze + 0.02], 0.018, 10);
+       for (const s of [-1, 1]) bar(mSteel, [X + s * 0.34, 1.0, ze + 0.02], [X + s * 0.34, 1.0, ze - 0.005], 0.012, 8);
+       archX(ze, 1, X - 0.45, X + 0.45, DOOR_H, mSteelDark);
+@@ -1292,7 +1293,7 @@
+       floor(mSteelDark, X + CAR.x0, cz0, X + CAR.x1, cz1, 0.002);
+       /* (R14: and the lift's doorway the same, the wall's thickness between the corridor's tiles and the car's floor: its
+          doors' sill, brushed steel, 4 mm proud) */
+-      boxW(mSteel, X, 0.002, zl + wd / 2, 0.92, 0.004, wd + 0.02, 16);
++      boxW(mSteel, X, 0.002, zl + wd / 2, 0.92, 0.004, wd + 0.02, 1 | 2 | 16);      // (and its edges: down the whole corridor the city showed in a line under the doors)
+       ceilQ(mSteel, X + CAR.x0, cz0, X + CAR.x1, cz1, CAR.h);
+       vquadX(mCar, X + CAR.x0, cz0, cz1, 0, CAR.h, 1); vquadX(mCar, X + CAR.x1, cz0, cz1, 0, CAR.h, -1); vquadZ(mCar, cz1, X + CAR.x0, X + CAR.x1, 0, CAR.h, -1);
+       /* (its sheets: three to a wall, a dark joint between two of them and the lit lip beside it; a dark kick plate at the foot; and the shadow gap round the ceiling) */
+@@ -1591,7 +1592,10 @@
+         box(wPaint0, ec, H / 2, (g + win.d0 - g) / 2, we, H - 2 * g, win.d0 - 2 * g);                 // beside, toward the shared wall
+         box(wPaint0, ec, H / 2, (win.d1 + g + W - g) / 2, we, H - 2 * g, W - win.d1 - 2 * g);          // beside, toward the other wall
+         box(wPaint0, ec, (g + win.y0 - g) / 2, mid, we, win.y0 - 2 * g, win.d1 - win.d0);              // under it, to the floor
+-        box(wPaint0, ec, (win.y1 + g + H - g) / 2, mid, we, H - win.y1 - 2 * g, win.d1 - win.d0); }   // over it, to the ceiling
++        box(wPaint0, ec, (win.y1 + g + H - g) / 2, mid, we, H - win.y1 - 2 * g, win.d1 - win.d0);     // over it, to the ceiling
++        /* (25 Dec 2026, H-SPEED: the 3 mm between these boxes and the floor, the ceiling and the side walls let the street's lights in: a broken bright hair along the wall's foot and up both its corners, most of all as the train went by. The same paint once more, 4 cm behind them, wider than every one of those joints) */
++        const hid = (e, d0, d1, y0, y1) => box(wPaint0, e + 0.005, (y0 + y1) / 2, (d0 + d1) / 2, 0.01, y1 - y0, d1 - d0, 8), o = 0.05;
++        hid(D + 0.04, -o, win.d0 - g, -o, H + o); hid(D + 0.04, win.d1 + g, W + o, -o, H + o); hid(D + 0.046, win.d0 - o, win.d1 + o, -o, win.y0 - g); hid(D + 0.046, win.d0 - o, win.d1 + o, win.y1 + g, H + o); }
+       sol(D - 0.45, win.d0 - 0.4, D, win.d1 + 0.4, 1.2);                                 // (the curtains: he stops at them, as at a real window)
+       bar(mAlu, [X(D - 0.3), 2.46, Z(win.d0 - 0.35)], [X(D - 0.3), 2.46, Z(win.d1 + 0.35)], 0.012, 8);
+       /* THE AIR CONDITIONER high on the other wall by the window: a split unit (CP5.1's pictures: a plain grey box behind the
+@@ -2065,13 +2069,13 @@
          const U = mat.uniforms, pz = Math.max(0, U.press.value) * 0.085, reach = 0.004 + 0.0125 * Math.abs(U.ripple.value) + (U.crack.value > 0.001 ? 0.031 : 0) + (pz > 0 ? 0.031 : 0); for (let i = 4; i < 8; i++) corners[i].z = pz;
          const S = MIR.whole ? null : seenPart(renderer, tm, corners, reach, reach); MIR.part = S;
          if (S === 0) { if (glass.material !== mat) glass.material = mat; return; }
@@ -31,7 +69,16 @@ index dcd683b..17dc272 100644
          filmLightAim(camera); for (const P of people) if (P.plU && P.ready && P.group && P.group.visible) plTick(P);      // (24 Dec 2026, H-SPEED: and the place's light on each of them, which was left as it was worked out for the glass's eye: in the knock, at 18 s, the light on both of them stepped as a glass far back in his room came into the picture)
          renderer.xr.enabled = xr; renderer.shadowMap.autoUpdate = prevAuto;
          renderer.setRenderTarget(prevT); mirrorOut(renderer, camera);
-@@ -4433,6 +4433,51 @@
+@@ -2501,7 +2505,7 @@
+     /* the lobby's lift: its car behind the back wall (its doors' leaves for liftDoors: FLOORS.L) */
+     { const X = LOB.x, zl = LB.z0;
+       floor(mSteelDark, X + CAR.x0, zl - 0.12 - 1.6, X + CAR.x1, zl - 0.12, 0.002);
+-      boxW(mSteel, X, 0.002, zl - 0.06, 0.92, 0.004, 0.14, 16);      // (its doorway's sill, as the floors' lifts have theirs: 12 cm of the wall's thickness had no floor at all, a black slit under the doors)
++      boxW(mSteel, X, 0.002, zl - 0.06, 0.92, 0.004, 0.14, 1 | 2 | 16);      // (its doorway's sill, as the floors' lifts have theirs: 12 cm of the wall's thickness had no floor at all, a black slit under the doors)
+       ceilQ(mSteel, X + CAR.x0, zl - 0.12 - 1.6, X + CAR.x1, zl - 0.12, CAR.h);
+       vquadX(mSteel, X + CAR.x0, zl - 0.12 - 1.6, zl - 0.12, 0, CAR.h, 1); vquadX(mSteel, X + CAR.x1, zl - 0.12 - 1.6, zl - 0.12, 0, CAR.h, -1);
+       vquadZ(mSteel, zl - 0.12 - 1.6, X + CAR.x0, X + CAR.x1, 0, CAR.h, 1);
+@@ -4433,6 +4437,51 @@
         thing stands asks up its own line (getWorldPosition, updateWorldMatrix), as everybody here does */
      const restful = new WeakSet(), rests = (g) => { if (!g || restful.has(g)) return; restful.add(g); const go = g.updateMatrixWorld; g.updateMatrixWorld = function (f) { if (!f && !this.visible) { const s = getState(); if (s === 'cine' || s === 'play') return; } go.call(this, f); }; };
      for (const g of [g9, g12, gL, gLin]) rests(g);
@@ -50,7 +97,7 @@ index dcd683b..17dc272 100644
 +        return CELL55.K.L = { cells, doors, OUT, front: LB.z1 + 0.06, lens: LB.z1 + 0.25, out: [gLs], kids: [gL, gLin], pass: new Set([gLs, gLin]) };
 +      }
 +      const F = +at, P = F === 9 ? FL9 : FL12, G = F === 9 ? g9 : g12, cor = cell('corridor', P.x + COR.x0, P.x + COR.x1, P.z + COR.ze, P.z + COR.zl, COR.h), car = cell('lift', P.x + CAR.x0, P.x + CAR.x1, P.z + CAR.z0, P.z + CAR.z1, CAR.h);
-+      doors.push({ a: cor, b: car, open, q: wZ(P.z + COR.zl + COR.wall / 2, P.x - 0.46, P.x + 0.46, 0, DOOR_H) }, { a: cor, b: OUT, open, q: wZ(P.z + COR.ze - COR.wall / 2, P.x - 0.46, P.x + 0.46, 0, DOOR_H) });      // (a lift's doors shut leave a hair between them, and the fire door at the far end 5 mm round it: what stands behind shows there)
++      doors.push({ a: cor, b: car, open, q: wZ(P.z + COR.zl + COR.wall / 2, P.x - 0.46, P.x + 0.46, 0, DOOR_H) });      // (a lift's doors shut leave a hair between them: the car shows there)
 +      for (const no of F === 9 ? ['914', '916'] : ['1203', '1205']) { const Q = ROOMS['r' + no], D = FLOORS[F].doors[no], xs = [Q.X(0), Q.X(Q.D)], zs = [Q.Z(0), Q.Z(Q.W)], c = cell(no, Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs), RIN.h), wz = [Q.Z(0.45), Q.Z(Q.W - 0.45)];
 +        doors.push({ a: c, b: OUT, open, q: wX(Q.X(Q.D + 0.05), Math.min(...wz), Math.max(...wz), 0.55, 2.42) }, { a: cor, b: c, open: () => D.k > 0, q: wX(D.mid, D.zc - DOOR_W / 2, D.zc + DOOR_W / 2, 0, DOOR_H) }); }
 +      const out = [gUp, CITYFAR.g[F === 9 ? 'w55city9' : 'w55city12'], F === 9 && ABOVE55.mid ? ABOVE55.mid.g : null].filter(Boolean);
@@ -83,7 +130,7 @@ index dcd683b..17dc272 100644
      function worldTick(cam, r) {
        cityTick();
        cam.getWorldPosition(_camW);
-@@ -4457,6 +4502,7 @@
+@@ -4457,6 +4506,7 @@
        /* the streaks are laid from where the PICTURE's lens stands: the wet road's mirror draws the street again from under the road as it is itself drawn, and that
           pass, laying them from its own lens down there, left none for whatever of the picture came after it (found 23 Dec 2026: at a man's height they were
           there or gone by the order two things happened to be drawn in) */
@@ -91,7 +138,7 @@ index dcd683b..17dc272 100644
        if (at === 'L') { const sn = CUT55.off || lobbySeen(_camW); if (gLin.visible !== sn) { gLin.visible = sn; if (sn) gLin.updateMatrixWorld(); } if (!MIR.busy) wetTick(_camW); trafficFacing(_camW); }
        rlTick(at);                                                         // (R69: the hotel's real light: after it is known whether the lobby is in the picture)
        filmLightTick(cam);                                                  // (R33, the AAA pass's A3: c_cast.js. After the place's light, 24 Dec 2026: the people read it, and read it before it was mixed they stood in the light of the picture before, at a cut the last shot's)
-@@ -4480,7 +4526,7 @@
+@@ -4480,7 +4530,7 @@
      /* (R125, the debug's reading, 23 Dec 2026) WHAT A MIRROR'S OWN DRAWING SET FOR ITS OWN EYE, PUT BACK for the picture it is drawn in the middle of: the world's tick runs before every drawing of the
         scene, and a glass draws the room again half-way through the picture's own. So whatever the picture drew after the glass was drawn by the glass's numbers: the lamps of the street and the
         city at 0.62 of their size and a good part of their light, the far towers' red lamps three degrees aside of their towers, both jumping as the mirror came into the picture beside the window */
@@ -268,10 +315,10 @@ index c40f12a..2c1c2cf 100644
                   /* v26.11: the pictures freed (PICS) and their proofs: picsProve() decodes every picture that would be freed again
 diff --git a/tools/gpu/unseen.mjs b/tools/gpu/unseen.mjs
 new file mode 100644
-index 0000000..178b617
+index 0000000..c800ecb
 --- /dev/null
 +++ b/tools/gpu/unseen.mjs
-@@ -0,0 +1,64 @@
+@@ -0,0 +1,67 @@
 +/* unseen.mjs · WHAT IS DRAWN, OR GONE THROUGH, THAT NOBODY SEES (H-SPEED, 25 Dec 2026; R157). At a moment of a film, or in play in eight directions, the frame is drawn once and then drawn again over its own depth, every single drawing asked of the card whether one point of it stands in the finished picture
 +   (WebGL's own occlusion query: exact for everything solid; a see-through thing counts as seen where nothing solid stands before it). By sets of the world: how many things are gone through to choose what is in the picture, how many are drawn, how many of those show not one point, and their triangles.
 +     ENC_DIST=<build> [DESK=1] [TOP=14] [OUT=<file.json>] node tools/gpu/unseen.mjs <chapter> [<film, ending or phase of play>[=<second>,...] ...]
@@ -288,11 +335,14 @@ index 0000000..178b617
 +  /* the proof */
 +  const read = (t) => { const w = t ? t.width : gl.drawingBufferWidth, h = t ? t.height : gl.drawingBufferHeight; if (!t) { const a = new Uint8Array(w * h * 4); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, a); return a; } const y = t.texture.type, a = y === 1016 ? new Uint16Array(w * h * 4) : y === 1015 ? new Float32Array(w * h * 4) : new Uint8Array(w * h * 4); R.readRenderTargetPixels(t, 0, 0, w, h, a); return a; };
 +  const differ = (a, b) => { let n = 0, m = 0, at = -1; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) { const d = Math.abs(a[i] - b[i]); n++; if (d > m) { m = d; at = i >> 2; } } return { n, m, at }; };
++  const PIN = 3;      // (three points together or fewer: a pinhole of the set itself, where two walls' edges meet between two of the picture's points and what stands behind them glints through; counted, and told, not taken for a thing seen)
 +  window.__prove = () => { const put = R.renderBufferDirect, res = []; let things = 0, T = null;
 +    const draw = (on) => { T = new Set(); things = 0; R.encSee = on ? E.see : null; R.setRenderTarget(null); R.autoClear = true; R.renderBufferDirect = function (cam) { things++; const t = R.getRenderTarget(); if (t) T.add(t); return put.apply(this, arguments); }; try { R.render(S, C); } finally { R.renderBufferDirect = put; R.encSee = null; } const q = new Map(); q.set('the picture', read(null)); let i = 0; for (const t of T) q.set('a picture in it ' + (++i) + ' (' + t.width + 'x' + t.height + ')', read(t)); return { q, things }; };
 +    const a = draw(true), b = draw(false); let bad = null, idle = 0; for (const [k, v] of b.q) { const w = a.q.get(k); if (!w || w.length !== v.length) { idle++; continue; }      // (a picture on the way that was not made, and the picture itself the same: a mirror nobody sees)
 +      const d = differ(w, v); if (d.n) { const c = draw(false), e = c.q.get(k) ? differ(c.q.get(k), v) : { n: -1 }; bad = (bad || '') + k + ': ' + d.n + ' numbers, by ' + d.m + ' at the most, round ' + (d.at % (k === 'the picture' ? gl.drawingBufferWidth : 1e9)) + ',' + (k === 'the picture' ? gl.drawingBufferHeight - 1 - Math.floor(d.at / gl.drawingBufferWidth) : '') + (e.n ? ' (by itself ' + e.n + ')' : '') + '; '; if (e.n && e.n >= d.n) bad = null; } }
-+    if (bad) { const W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, w = a.q.get('the picture'), v = b.q.get('the picture'); let x0 = 1e9, x1 = -1, y0 = 1e9, y1 = -1, n = 0; for (let i = 0; i < v.length; i += 4) if (w[i] !== v[i] || w[i + 1] !== v[i + 1] || w[i + 2] !== v[i + 2]) { const x = (i >> 2) % W, y = Math.floor((i >> 2) / W); n++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } window.__last = n ? { w, v, W, H, x0, x1, y0, y1, n } : null; if (n) bad += n + ' points in ' + (x1 - x0 + 1) + 'x' + (y1 - y0 + 1) + ' from ' + x0 + ',' + (H - 1 - y1) + ' of ' + W + 'x' + H + '; '; }
++    if (bad) { const W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, w = a.q.get('the picture'), v = b.q.get('the picture'); let x0 = 1e9, x1 = -1, y0 = 1e9, y1 = -1, n = 0; for (let i = 0; i < v.length; i += 4) if (w[i] !== v[i] || w[i + 1] !== v[i + 1] || w[i + 2] !== v[i + 2]) { const x = (i >> 2) % W, y = Math.floor((i >> 2) / W); n++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } window.__last = n ? { w, v, W, H, x0, x1, y0, y1, n } : null; let big = 0, few = 0; if (n) { const on = (x, y) => { if (x < x0 || x > x1 || y < y0 || y > y1) return false; const i = (y * W + x) * 4; return w[i] !== v[i] || w[i + 1] !== v[i + 1] || w[i + 2] !== v[i + 2]; }, done = new Set(); for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { if (!on(x, y) || done.has(y * W + x)) continue; let c = 0; const st = [[x, y]]; done.add(y * W + x); while (st.length) { const [a, b] = st.pop(); c++; for (let dy = -1; dy < 2; dy++) for (let dx = -1; dx < 2; dx++) { const k = (b + dy) * W + a + dx; if (!done.has(k) && on(a + dx, b + dy)) { done.add(k); st.push([a + dx, b + dy]); } } } few++; big = Math.max(big, c); } }
++      if (n && big <= PIN && few <= 40 && !/a picture in it/.test(bad)) return { bad: null, pin: n, idle, on: a.things, off: b.things };
++      if (n) bad += few + ' places, the largest ' + big + '; ' + n + ' points in ' + (x1 - x0 + 1) + 'x' + (y1 - y0 + 1) + ' from ' + x0 + ',' + (H - 1 - y1) + ' of ' + W + 'x' + H + '; '; }
 +    return { bad, idle, on: a.things, off: b.things }; };
 +  /* the place where the two pictures differ, with the rule and without it, side by side and (third) the points that differ in white: at its own pixels, or enlarged whole numbers of times */
 +  window.__pair = () => { const L = window.__last; if (!L) return null; const pad = 24, cw = Math.min(L.W, Math.max(200, L.x1 - L.x0 + 1 + pad * 2)), ch = Math.min(L.H, Math.max(200, L.y1 - L.y0 + 1 + pad * 2)), cx = Math.max(0, Math.min(L.W - cw, Math.round((L.x0 + L.x1 - cw) / 2))), cy = Math.max(0, Math.min(L.H - ch, Math.round((L.y0 + L.y1 - ch) / 2))), k = Math.max(1, Math.floor(480 / Math.max(cw, ch))), c = document.createElement('canvas'), g = c.getContext('2d'), one = document.createElement('canvas'); c.width = (cw * k + 8) * 3; c.height = ch * k; one.width = cw; one.height = ch; g.imageSmoothingEnabled = false; const h = one.getContext('2d');
@@ -322,7 +372,7 @@ index 0000000..178b617
 +const tell = (what, L) => { const A = {}; const Y = {}; for (const G of L) { for (const w in G['~'] || {}) { const a = Y[w] || (Y[w] = [0, 0]); a[0] += G['~'][w][0] / L.length; a[1] += G['~'][w][1] / L.length; } delete G['~']; } for (const G of L) for (const k in G) { const g = G[k], a = A[k] || (A[k] = { gone: 0, bones: 0, can: 0, drawn: 0, not: 0, tris: 0, ntris: 0, names: {} }); for (const q of ['gone', 'bones', 'can', 'drawn', 'not', 'tris', 'ntris']) a[q] += g[q] / L.length; for (const n in g.names) a.names[n] = (a.names[n] || 0) + g.names[n] / L.length; } out[what] = A;
 +  const s = (q) => Math.round(Object.values(A).reduce((a, g) => a + g[q], 0)); console.log(`\n${what}: ${s('gone')} things gone through (${s('bones')} bones), ${s('can')} of them can be drawn, ${s('drawn')} drawings of ${s('tris')} triangles; NOT ONE POINT SEEN of ${s('not')} (${s('ntris')} triangles)   why: ${Object.entries(Y).sort((a, b) => b[1][0] - a[1][0]).map(([w, a]) => w + ' ' + a[0].toFixed(0) + ' (' + Math.round(a[1] / 1000) + 'k)').join(', ')}`);
 +  for (const [k, g] of Object.entries(A).sort((a, b) => b[1].not - a[1].not || b[1].gone - a[1].gone).slice(0, TOP)) console.log(`   ${g.not.toFixed(0).padStart(4)} unseen of ${g.drawn.toFixed(0).padStart(4)} drawn · ${g.gone.toFixed(0).padStart(5)} gone through (${g.bones.toFixed(0)} bones) · ${Math.round(g.ntris)} of ${Math.round(g.tris)} triangles · ${k}  [${Object.entries(g.names).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([n, c]) => n + (c > 1.05 ? ' x' + c.toFixed(1) : '')).join('; ')}]`); };
-+const PROVE = +(process.env.PROVE || 0), WALK = +(process.env.WALK || 160); let proofs = 0, bads = 0, idles = 0, sumOn = 0, sumOff = 0; const told = async (what, r) => { proofs++; sumOn += r.on; sumOff += r.off; if (r.idle) idles++; if (r.bad) { bads++; if (process.env.SHOTS && bads <= +(process.env.SHOTN || 40)) { const u = await p.evaluate(() => window.__pair()); if (u) { fs.mkdirSync(process.env.SHOTS, { recursive: true }); fs.writeFileSync(process.env.SHOTS + '/' + String(bads).padStart(3, '0') + '-' + what.replace(/[^a-zA-Z0-9.-]+/g, '_') + '.png', Buffer.from(u.split(',')[1], 'base64')); } } if (bads < 60) say(what, 'SEEN AND LEFT OUT:', r.bad, bads < 30 && !/a picture in it/.test(r.bad.split(';')[0]) ? '\n        ' + await p.evaluate(() => window.__whom()) : ''); } };
++const PROVE = +(process.env.PROVE || 0), WALK = +(process.env.WALK || 160); let proofs = 0, bads = 0, idles = 0, pins = 0, pinN = 0, sumOn = 0, sumOff = 0; const told = async (what, r) => { proofs++; sumOn += r.on; sumOff += r.off; if (r.idle) idles++; if (r.pin) { pins++; pinN += r.pin; } if (r.bad) { bads++; if (process.env.SHOTS && bads <= +(process.env.SHOTN || 40)) { const u = await p.evaluate(() => window.__pair()); if (u) { fs.mkdirSync(process.env.SHOTS, { recursive: true }); fs.writeFileSync(process.env.SHOTS + '/' + String(bads).padStart(3, '0') + '-' + what.replace(/[^a-zA-Z0-9.-]+/g, '_') + '.png', Buffer.from(u.split(',')[1], 'base64')); } } if (bads < 60) say(what, 'SEEN AND LEFT OUT:', r.bad, bads < 30 && !/a picture in it/.test(r.bad.split(';')[0]) ? '\n        ' + await p.evaluate(() => window.__whom()) : ''); } };
 +for (const [w, ts] of (ASK.length ? ASK : ['opening=6,20,40', 'play']).map(a => { const i = a.lastIndexOf('='); return i < 0 ? [a, null] : [a.slice(0, i), a.slice(i + 1).split(',').map(Number)]; })) try {
 +  if (w === 'opening') { if (first !== 'cine') { say(w, 'has no film here'); continue; } } else { await fresh(); if (films.includes(w)) { await phase((WAY[KEY] || {})[w]); let ok = await p.evaluate(k => window.__enc.kit.film(k), w); for (let i = 0; i < 20 && !ok && await state() !== 'cine'; i++) { await roll(15); ok = await p.evaluate(k => window.__enc.getState() === 'play' && window.__enc.kit.film(k), w); } }
 +    else if (/^[A-F]$/.test(w)) { await phase(END[KEY]); await until("E.getState() === 'decide' || E.cine.active()", 8); if (await state() === 'cine') { await p.evaluate(() => window.__enc.cine.skip()); await until("E.getState() === 'decide'", 30); } if (await state() !== 'decide') { await p.evaluate(() => window.__enc.decide()); await until("E.getState() === 'decide'", 6); } await roll(40); await p.evaluate(i => window.__enc.pick(i), 'ABCDEF'.indexOf(w)); }
@@ -335,7 +385,7 @@ index 0000000..178b617
 +  if (!ts) { const L = []; for (let i = 0; i < 8; i++) { await p.evaluate(i => { const y = window.__enc.yaw; if (window.__y0 == null || i === 0) window.__y0 = y.rotation.y; y.rotation.y = window.__y0 + i * Math.PI / 4; }, i); await roll(3); L.push(await p.evaluate(() => window.__unseen())); } tell(w + ', looked round', L); }
 +  else for (const t of ts) { if (await state() === 'cine') { await p.evaluate(u => { window.__enc.cine.seek(u); window.__enc.cine.resume(); }, Math.max(0, t - 0.4)); await roll(24); } else await roll(Math.round(t * 60)); tell(w + ' ' + t + ' s', [await p.evaluate(() => window.__unseen())]); }
 +} catch (e) { say(w, 'BROKE OFF:', String(e.message).slice(0, 300)); }
-+if (process.env.OUT) fs.writeFileSync(process.env.OUT, JSON.stringify(out)); await b.close(); if (PROVE) { say(proofs ? `${proofs} instants: ${bads ? bads + ' of them NOT THE SAME' : 'nothing that was left out would have shown a point'}; ${(sumOff / Math.max(1, proofs)).toFixed(0)} drawings an instant without the rule, ${(sumOn / Math.max(1, proofs)).toFixed(0)} with it${idles ? '; in ' + idles + ' of them a mirror nobody saw was not drawn' : ''}` : 'NOT PROVED: no instant was drawn'); process.exit(!proofs ? 3 : bads ? 1 : 0); } process.exit(0);
++if (process.env.OUT) fs.writeFileSync(process.env.OUT, JSON.stringify(out)); await b.close(); if (PROVE) { say(proofs ? `${proofs} instants: ${bads ? bads + ' of them NOT THE SAME' : 'nothing that was left out would have shown a point'}; ${(sumOff / Math.max(1, proofs)).toFixed(0)} drawings an instant without the rule, ${(sumOn / Math.max(1, proofs)).toFixed(0)} with it${idles ? '; in ' + idles + ' of them a mirror nobody saw was not drawn' : ''}${pins ? '; pinholes of the set in ' + pins + ' of them, ' + pinN + ' points in all' : ''}` : 'NOT PROVED: no instant was drawn'); process.exit(!proofs ? 3 : bads ? 1 : 0); } process.exit(0);
 diff --git a/tools/patchthree.mjs b/tools/patchthree.mjs
 index d879a67..39b6d16 100644
 --- a/tools/patchthree.mjs

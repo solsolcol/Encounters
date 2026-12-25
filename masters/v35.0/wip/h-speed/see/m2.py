@@ -23,7 +23,7 @@ edit('masters/v33.0/parts/b_world.js',[
         return CELL55.K.L = { cells, doors, OUT, front: LB.z1 + 0.06, lens: LB.z1 + 0.25, out: [gLs], kids: [gL, gLin], pass: new Set([gLs, gLin]) };
       }
       const F = +at, P = F === 9 ? FL9 : FL12, G = F === 9 ? g9 : g12, cor = cell('corridor', P.x + COR.x0, P.x + COR.x1, P.z + COR.ze, P.z + COR.zl, COR.h), car = cell('lift', P.x + CAR.x0, P.x + CAR.x1, P.z + CAR.z0, P.z + CAR.z1, CAR.h);
-      doors.push({ a: cor, b: car, open, q: wZ(P.z + COR.zl + COR.wall / 2, P.x - 0.46, P.x + 0.46, 0, DOOR_H) }, { a: cor, b: OUT, open, q: wZ(P.z + COR.ze - COR.wall / 2, P.x - 0.46, P.x + 0.46, 0, DOOR_H) });      // (a lift's doors shut leave a hair between them, and the fire door at the far end 5 mm round it: what stands behind shows there)
+      doors.push({ a: cor, b: car, open, q: wZ(P.z + COR.zl + COR.wall / 2, P.x - 0.46, P.x + 0.46, 0, DOOR_H) });      // (a lift's doors shut leave a hair between them: the car shows there)
       for (const no of F === 9 ? ['914', '916'] : ['1203', '1205']) { const Q = ROOMS['r' + no], D = FLOORS[F].doors[no], xs = [Q.X(0), Q.X(Q.D)], zs = [Q.Z(0), Q.Z(Q.W)], c = cell(no, Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs), RIN.h), wz = [Q.Z(0.45), Q.Z(Q.W - 0.45)];
         doors.push({ a: c, b: OUT, open, q: wX(Q.X(Q.D + 0.05), Math.min(...wz), Math.max(...wz), 0.55, 2.42) }, { a: cor, b: c, open: () => D.k > 0, q: wX(D.mid, D.zc - DOOR_W / 2, D.zc + DOOR_W / 2, 0, DOOR_H) }); }
       const out = [gUp, CITYFAR.g[F === 9 ? 'w55city9' : 'w55city12'], F === 9 && ABOVE55.mid ? ABOVE55.mid.g : null].filter(Boolean);
@@ -60,5 +60,14 @@ edit('masters/v33.0/parts/b_world.js',[
 ("        MIR.busy = true; MIR.z = at.z; glass.visible = false;                          // (z: the place the GLASS stands in, which is the place it shows: worldTick)\n",
  "        MIR.busy = true; MIR.z = at.z; MIR.px = (MIR.p0 || (MIR.p0 = new THREE.Vector3())).copy(nrm).multiplyScalar(0.3).add(at); glass.visible = false;                          // (z: the place the GLASS stands in, which is the place it shows: worldTick; px: a hand before it, in the room it hangs in: cellTick)\n"),
 ("finally { MIR.z = null; cam.encSeen = null; rt.scissorTest = false; }","finally { MIR.z = null; MIR.px = null; cam.encSeen = null; rt.scissorTest = false; }"),
+])
+edit('masters/v33.0/parts/b_world.js',[
+# THE SET'S OWN CRACKS, closed (each found by the proof: the street's lights came through them)
+("            boxW(mFrame, (xa + xb) / 2, 0.002, zc, xb - xa, 0.004, DOOR_W, 16); }\n","            boxW(mFrame, (xa + xb) / 2, 0.002, zc, xb - xa, 0.004, DOOR_W, 4 | 8 | 16); }      // (25 Dec 2026, H-SPEED: its two edges too, 4 mm high: seen along the floor, the city below shone in under it)\n"),
+("      boxW(mSteel, X, 0.002, zl + wd / 2, 0.92, 0.004, wd + 0.02, 16);\n","      boxW(mSteel, X, 0.002, zl + wd / 2, 0.92, 0.004, wd + 0.02, 1 | 2 | 16);      // (and its edges: down the whole corridor the city showed in a line under the doors)\n"),
+("      boxW(mSteel, X, 0.002, zl - 0.06, 0.92, 0.004, 0.14, 16);","      boxW(mSteel, X, 0.002, zl - 0.06, 0.92, 0.004, 0.14, 1 | 2 | 16);"),
+("      rbox(mFireDoor, X, DOOR_H / 2, ze - 0.03, 0.89, DOOR_H - 0.01, 0.05, 0.006);\n","      rbox(mFireDoor, X, DOOR_H / 2, ze - 0.03, 0.89, DOOR_H - 0.01, 0.05, 0.006);\n      vquadZ(mSteelDark, ze - 0.075, X - 0.55, X + 0.55, -0.05, DOOR_H + 0.06, 1);      // (25 Dec 2026, H-SPEED: the stairs behind it are dark; the five millimetres round it showed the city's lights in a bright hair)\n"),
+("        box(wPaint0, ec, (win.y1 + g + H - g) / 2, mid, we, H - win.y1 - 2 * g, win.d1 - win.d0); }   // over it, to the ceiling\n",
+ "        box(wPaint0, ec, (win.y1 + g + H - g) / 2, mid, we, H - win.y1 - 2 * g, win.d1 - win.d0);     // over it, to the ceiling\n        /* (25 Dec 2026, H-SPEED: the 3 mm between these boxes and the floor, the ceiling and the side walls let the street's lights in: a broken bright hair along the wall's foot and up both its corners, most of all as the train went by. The same paint once more, 4 cm behind them, wider than every one of those joints) */\n        const hid = (e, d0, d1, y0, y1) => box(wPaint0, e + 0.005, (y0 + y1) / 2, (d0 + d1) / 2, 0.01, y1 - y0, d1 - d0, 8), o = 0.05;\n        hid(D + 0.04, -o, win.d0 - g, -o, H + o); hid(D + 0.04, win.d1 + g, W + o, -o, H + o); hid(D + 0.046, win.d0 - o, win.d1 + o, -o, win.y0 - g); hid(D + 0.046, win.d0 - o, win.d1 + o, win.y1 + g, H + o); }\n"),
 ])
 edit('masters/v33.0/parts/a_head.js',[("restHidden: true, grade: GRADES.ROOM,","restHidden: true, onlySeen: true, grade: GRADES.ROOM,")])

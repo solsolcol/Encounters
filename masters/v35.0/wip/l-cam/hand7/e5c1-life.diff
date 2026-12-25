@@ -1,0 +1,184 @@
+diff --git a/masters/v29.0/parts/d_play.js b/masters/v29.0/parts/d_play.js
+index 38ded61..53e572d 100644
+--- a/masters/v29.0/parts/d_play.js
++++ b/masters/v29.0/parts/d_play.js
+@@ -106,6 +106,9 @@
+       /* (a probe's handle on the script as the chapter holds it) */
+       script: { SECS, LINES, SAID, CHANTS },
+       films: FILMSAPI,
++      /* (v35.0, the hundred-and-eleventh seam, z_tail.js LIFE51) whom the pictures added over the evening on the sofa are of */
++      filmHead: (n) => (cast[n] ? cast[n].group : null),
++      filmCut: (n, how) => { if (how === 'draw') { lodTick(); peopleLevels(); } },      // (and as each is drawn everybody's body is chosen by ITS lens: v26.5, the full one near it)
+       hotspots: worldHotspots(hotspots),
+       updateNotes, updatePile, updateFire, updateSlow,
+       snap, restore, reset, dispose
+diff --git a/masters/v29.0/parts/z_tail.js b/masters/v29.0/parts/z_tail.js
+index 1a51f4d..ac66995 100644
+--- a/masters/v29.0/parts/z_tail.js
++++ b/masters/v29.0/parts/z_tail.js
+@@ -296,10 +296,29 @@
+   Object.assign(DATA.reuseInEpisode, {
+     p5pho: "Grandmaster Pho STANDING, episode 4 chapter 5's copy of his body with finger bones on his right hand (R26), his own takes and look D: on the five-foot way, the stair and her landing in the opening (FILMS-2 stands him at the dawn with it)" });
+ 
++  /* v35.0 · THE HAND OF SOMEBODY BEHIND THE LENS (Chad's R244, 24 Dec 2026: "this same level of film autuer finesse and highly movie-like with a camera guy feel and natural camera shake and cinematic look should be upgraded to all the older chapters too"; and his R109 of this chapter: "Im not talking about
++     changing things but improving whats there"; docs/V35.0-E5C1.md 2): the engine's hundred-and-eleventh seam (src/films/over.mjs has every word of it), laid on the lens only while a picture is drawn: every shot of his, every turn, line and second is as it was. NO COLOUR IS LAID WHERE GRANDMASTER PHO STANDS ('plain': the
++     soft focus alone): his look is Chad's own. Small under the opening; in her room smaller; his own flat freer, until he lies down; the call at three the least steady, and as his teacher speaks it steadies with him; in the circle, with the chant, NOTHING moves; the dawn is calm.
++     TWO PICTURES ARE ADDED to the evening on the sofa (twelve seconds and twelve of one still picture, her face in it as small as a thumbnail): her face as she says "It's quiet now. I feel like myself again."; and, the nearest picture of the evening, her face as the telephone she has turned down goes on ringing in her and she lets it */
++  const LIFE51 = (() => {
++    const O = OP51, K = KS51, C = CD51, H = HM51, none = { hand: 0, float: 0, place: 0, focus: null }, room = (hand) => ({ hand, float: 1, focus: true, place: 6, look: 'plain' });
++    /* an ending: his own call (it is at its least steady before his teacher answers), the walk, the circle, the dawn. Its pictures at the door and across the table stand a hand's breadth over his teacher's hands (R17), so no lens there turns to place a face */
++    const end = (E) => ({ hand: 1, float: 1, focus: true, place: 0, look: 'plain', at: [[E.connect, { hand: 0.8 }], [E.b0, { hand: 0.6 }], [E.bar.sit0, none], [E.dawn.d0, { hand: 0.4 }]] });
++    return {
++      intro: Object.assign(room(0.6), { place: 0, at: [[0, { hand: 0.25, float: 0, place: 0, focus: null }], [O.out, {}], [O.inn, { hand: 0.45, focus: null }], [O.turnG, { hand: 0.3, focus: null }]] }),
++      keepsake: Object.assign(room(0.5), { at: [[K.place - 0.1, { hand: 0.3, place: 0, focus: null }], [K.turn, { place: 0 }], [K.lift, { hand: 0.3, place: 0 }], [K.down, none]] }),
++      cord: Object.assign(room(0.4), { cut: [[C.gr2 - 0.2, C.gr2 + SECS.gr51c2 + 0.5, { on: 'grace', size: [0.27, 0.32] }], [C.z1 + 0.15, C.z1 + SECS.zv51c1 + 0.35, { on: 'grace', size: [0.33, 0.39] }]],
++        at: [[0, { hand: 0.25, float: 0, place: 0, focus: null }], [C.cry, {}], [C.phone, { hand: 0.25, place: 0, focus: null }], [C.phone + 2.45, {}], [C.pour, { hand: 0.35, place: 0 }]] }),
++      home: { hand: 0.8, float: 1, look: 'film', at: [[H.table0, { hand: 0.5 }], [H.sit, { hand: 0.45 }], [H.lie, { hand: 0.3 }], [H.clock, { hand: 0.2, float: 0 }], [H.clock + 6, { hand: 0, float: 0 }]] },
++      endA: end(EN2.A), endB: end(EN2.B), endC: end(EN2.C), endD: end(EN2.D)
++    };
++  })();
++
+   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e5c1 = Object.assign(DATA, {
+     build,
+     intro,
+     films: { keepsake: filmKeepsake, cord: filmCord, home: filmHome },
++    filmLife: LIFE51,
+     scenes: [scCall, scWait, scPill, scSeek]
+   });
+ })();
+diff --git a/src/chapters/e5/e5c1.js b/src/chapters/e5/e5c1.js
+index 299f9ca..7e1382e 100644
+--- a/src/chapters/e5/e5c1.js
++++ b/src/chapters/e5/e5c1.js
+@@ -14562,6 +14562,9 @@
+       /* (a probe's handle on the script as the chapter holds it) */
+       script: { SECS, LINES, SAID, CHANTS },
+       films: FILMSAPI,
++      /* (v35.0, the hundred-and-eleventh seam, z_tail.js LIFE51) whom the pictures added over the evening on the sofa are of */
++      filmHead: (n) => (cast[n] ? cast[n].group : null),
++      filmCut: (n, how) => { if (how === 'draw') { lodTick(); peopleLevels(); } },      // (and as each is drawn everybody's body is chosen by ITS lens: v26.5, the full one near it)
+       hotspots: worldHotspots(hotspots),
+       updateNotes, updatePile, updateFire, updateSlow,
+       snap, restore, reset, dispose
+@@ -15180,10 +15183,29 @@
+   Object.assign(DATA.reuseInEpisode, {
+     p5pho: "Grandmaster Pho STANDING, episode 4 chapter 5's copy of his body with finger bones on his right hand (R26), his own takes and look D: on the five-foot way, the stair and her landing in the opening (FILMS-2 stands him at the dawn with it)" });
+ 
++  /* v35.0 · THE HAND OF SOMEBODY BEHIND THE LENS (Chad's R244, 24 Dec 2026: "this same level of film autuer finesse and highly movie-like with a camera guy feel and natural camera shake and cinematic look should be upgraded to all the older chapters too"; and his R109 of this chapter: "Im not talking about
++     changing things but improving whats there"; docs/V35.0-E5C1.md 2): the engine's hundred-and-eleventh seam (src/films/over.mjs has every word of it), laid on the lens only while a picture is drawn: every shot of his, every turn, line and second is as it was. NO COLOUR IS LAID WHERE GRANDMASTER PHO STANDS ('plain': the
++     soft focus alone): his look is Chad's own. Small under the opening; in her room smaller; his own flat freer, until he lies down; the call at three the least steady, and as his teacher speaks it steadies with him; in the circle, with the chant, NOTHING moves; the dawn is calm.
++     TWO PICTURES ARE ADDED to the evening on the sofa (twelve seconds and twelve of one still picture, her face in it as small as a thumbnail): her face as she says "It's quiet now. I feel like myself again."; and, the nearest picture of the evening, her face as the telephone she has turned down goes on ringing in her and she lets it */
++  const LIFE51 = (() => {
++    const O = OP51, K = KS51, C = CD51, H = HM51, none = { hand: 0, float: 0, place: 0, focus: null }, room = (hand) => ({ hand, float: 1, focus: true, place: 6, look: 'plain' });
++    /* an ending: his own call (it is at its least steady before his teacher answers), the walk, the circle, the dawn. Its pictures at the door and across the table stand a hand's breadth over his teacher's hands (R17), so no lens there turns to place a face */
++    const end = (E) => ({ hand: 1, float: 1, focus: true, place: 0, look: 'plain', at: [[E.connect, { hand: 0.8 }], [E.b0, { hand: 0.6 }], [E.bar.sit0, none], [E.dawn.d0, { hand: 0.4 }]] });
++    return {
++      intro: Object.assign(room(0.6), { place: 0, at: [[0, { hand: 0.25, float: 0, place: 0, focus: null }], [O.out, {}], [O.inn, { hand: 0.45, focus: null }], [O.turnG, { hand: 0.3, focus: null }]] }),
++      keepsake: Object.assign(room(0.5), { at: [[K.place - 0.1, { hand: 0.3, place: 0, focus: null }], [K.turn, { place: 0 }], [K.lift, { hand: 0.3, place: 0 }], [K.down, none]] }),
++      cord: Object.assign(room(0.4), { cut: [[C.gr2 - 0.2, C.gr2 + SECS.gr51c2 + 0.5, { on: 'grace', size: [0.27, 0.32] }], [C.z1 + 0.15, C.z1 + SECS.zv51c1 + 0.35, { on: 'grace', size: [0.33, 0.39] }]],
++        at: [[0, { hand: 0.25, float: 0, place: 0, focus: null }], [C.cry, {}], [C.phone, { hand: 0.25, place: 0, focus: null }], [C.phone + 2.45, {}], [C.pour, { hand: 0.35, place: 0 }]] }),
++      home: { hand: 0.8, float: 1, look: 'film', at: [[H.table0, { hand: 0.5 }], [H.sit, { hand: 0.45 }], [H.lie, { hand: 0.3 }], [H.clock, { hand: 0.2, float: 0 }], [H.clock + 6, { hand: 0, float: 0 }]] },
++      endA: end(EN2.A), endB: end(EN2.B), endC: end(EN2.C), endD: end(EN2.D)
++    };
++  })();
++
+   (window.__CHAPTERS__ = window.__CHAPTERS__ || {}).e5c1 = Object.assign(DATA, {
+     build,
+     intro,
+     films: { keepsake: filmKeepsake, cord: filmCord, home: filmHome },
++    filmLife: LIFE51,
+     scenes: [scCall, scWait, scPill, scSeek]
+   });
+ })();
+diff --git a/src/films/over.mjs b/src/films/over.mjs
+index 871e4b1..c178929 100644
+--- a/src/films/over.mjs
++++ b/src/films/over.mjs
+@@ -79,7 +79,7 @@ export function filmLife(THREE, K) {
+     let H = null; if (C.on != null) { const g = Array.isArray(C.on) ? C.on : K.head ? K.head(C.on) : null; if (!g) return null; H = g.isObject3D ? S.heads.find(h => HD.seen(h) && under(h.bone, g)) : S.heads.filter(h => HD.seen(h)).map(h => [h, HD.eyes(h, h._e || (h._e = {})).p]).map(([h, q]) => [h, Math.hypot(q.x - g[0], q.y - g[1], q.z - g[2])]).filter(q => q[1] < 0.8).sort((a, b) => a[1] - b[1]).map(q => q[0])[0]; } else { const th = Math.tan(camera.fov * Math.PI / 360), a = subject(m, th, th * camera.aspect, 0, true); H = a && a.H; }
+     if (!H) return null; const e = HD.eyes(H, {}), E = e.p.clone(), y = HD.heading(H), far = (C.far || CUTFAR) * H.tall, cs = Array.isArray(C.side) ? C.side[camera.aspect < 1 ? 0 : 1] : C.side, side = cs === 'left' ? 28 : cs === 'right' ? -28 : typeof cs === 'number' ? cs : null;
+     let film = turnTo(y, Math.atan2(m[12] - E.x, m[14] - E.z)) * 180 / Math.PI; const a0 = side != null ? side : (film < 0 ? -1 : 1) * Math.max(12, Math.min(40, Math.abs(film)));
+-    const clear = (x, yy, z) => { const L = Math.hypot(x - E.x, yy - E.y, z - E.z), n = Math.max(2, Math.ceil(L / 0.08)); for (let i = 0; i <= n; i++) { const k = i / n, d = k * L; if (d < 0.22) continue; V.set(E.x + (x - E.x) * k, E.y + (yy - E.y) * k, E.z + (z - E.z) * k); if (K.solid && K.solid(V)) return false; }
++    const clear = (x, yy, z) => { const L = Math.hypot(x - E.x, yy - E.y, z - E.z), n = Math.max(2, Math.ceil(L / 0.08)); for (let i = 0; i <= n; i++) { const k = i / n, d = k * L; if (d < 0.22) continue; V.set(E.x + (x - E.x) * k, E.y + (yy - E.y) * k, E.z + (z - E.z) * k); if (K.solid && K.solid(V, E)) return false; }
+       for (const h of S.heads) { if (h === H || !HD.seen(h)) continue; const o = HD.eyes(h, h._e || (h._e = {})).p, k = c01(((o.x - E.x) * (x - E.x) + (o.z - E.z) * (z - E.z)) / (L * L)), dx = E.x + (x - E.x) * k - o.x, dz = E.z + (z - E.z) * k - o.z; if (Math.hypot(dx, dz) < (k > 0.85 ? 0.42 : 0.24) && E.y + (yy - E.y) * k < o.y + 0.25) return false; } return true; };
+     /* the picture as it will be from there: which way its lens looks, how wide, and which side of it they stand on */
+     const asp = camera.aspect, nar = asp < 1, seenFrom = (x, yy, z) => { const X = { C, H, x, y: yy, z, E, yaw: Math.atan2(x - E.x, z - E.z), pitch: Math.atan2(E.y - yy, Math.hypot(x - E.x, z - E.z)), pf: placeStart(), t0: t }, h2 = Math.tan(cutFov(X) * Math.PI / 360), L = Math.hypot(x - E.x, yy - E.y, z - E.z);
+diff --git a/src/main.js b/src/main.js
+index fc4b414..36274db 100644
+--- a/src/main.js
++++ b/src/main.js
+@@ -1389,7 +1389,7 @@ function treeKit() {
+ /* v15: every engine optimization has a switch, ON by default, so a probe can
+    draw the SAME frozen frame with it off and on and compare every pixel —
+    the proof that an optimization changed nothing on screen. */
+-const OPT = { poseSeen: true, restHidden: true, restAll: false, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true, askAhead: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true };
++const OPT = { restHidden: true, restAll: false, bandCull: true, instCull: true, sphereCull: true, shadowTrim: true, coverSkip: true, vmSkip: true, letterbox: true, lightWarm: true, matSkip: true, boneSkip: true, warmTiny: true, lightSets: true, ctxRestore: true, herSounds: true, musicPark: true, lightMem: true, lightSeeds: true, skelMerge: true, ivSharp: true, ivMsaa: true, onePass: true, noGarbage: true, lazyRot: true, fastTwins: true, fastSkin: true, freePics: true, sheetOnce: true, keepShared: true, picRoute: true, gradeLean: true, depthLod: true, preroll: true, askAhead: true, glbWhole: true, picOff: true, preSkip: true, preWhole: true };
+ /* a probe may switch any of them off from the address (`?opt=boneSkip:0,warmTiny:0`),
+    so a switch that acts at LOAD time can be compared build against itself */
+ { const m = /[?&]opt=([^&]*)/.exec(location.search);
+@@ -2129,9 +2129,7 @@ function cullEachInstance(im) {
+    frames and the loading warm-up restore everything. */
+ const sphereCull = new Set();
+ const _scV = new THREE.Vector3();
+-/* v34.0 (24 Dec 2026, H-SPEED) `seen`: called for this root on every drawing it stands in the picture of, after everything that moves has moved and before anything is drawn (cullSpheres: the lens is the one the drawing will be made from). Who poses a body there instead of in his own tick poses it only while
+-   somebody can see it, and never a drawing late: `kit`'s own first user is episode 4 chapter 3's crowd, two dozen mixers for people behind the lens (`?opt=poseSeen:0` asks for every root, seen or not) */
+-function cullBySphere(root, cx, cy, cz, radius, seen) {
++function cullBySphere(root, cx, cy, cz, radius) {
+   /* v26.8: a root registered AGAIN while it is culled (a chapter adding a body's level later) has its meshes' own masks
+      given back first: read while culled, the cull's 0 was taken as theirs, and they were never drawn again (episode 4
+      chapter 3's man in trance: his near body dark from the festival film's first frame, measured layers.mask 0 under
+@@ -2140,7 +2138,7 @@ function cullBySphere(root, cx, cy, cz, radius, seen) {
+   const meshes = [];
+   root.traverse(o => { if (o.isMesh || o.isPoints || o.isLine || o.isSprite) meshes.push(o); });
+   if (!meshes.length || !(radius > 0)) return;
+-  root.userData.__sc = { c: new THREE.Vector3(cx, cy, cz), r: radius, meshes, masks: meshes.map(m => m.layers.mask), out: false, seen: typeof seen === 'function' ? seen : null,
++  root.userData.__sc = { c: new THREE.Vector3(cx, cy, cz), r: radius, meshes, masks: meshes.map(m => m.layers.mask), out: false,
+                          casts: meshes.some(m => m.castShadow) };
+   sphereCull.add(root);
+ }
+@@ -2150,9 +2148,7 @@ function sphereCullShow(root) {
+   u.meshes.forEach((m, i) => { m.layers.mask = u.masks[i]; });
+   u.out = false;
+ }
+-let sphereTurn = 0; const cullTurns = () => (OPT.poseSeen ? sphereTurn : -1);      // how many drawings have asked who stands in them (a chapter that waits for `seen` sees by it whether anything is being drawn at all; with ?opt=poseSeen:0 it stands still, and everybody is posed in his own tick as ever)
+ function cullSpheres(cam, shadowFrame, frustum) {
+-  sphereTurn++;
+   for (const root of sphereCull) {
+     const u = root.userData.__sc;
+     if (!u || !root.parent) { if (u) sphereCullShow(root); sphereCull.delete(root); continue; }
+@@ -2163,7 +2159,6 @@ function cullSpheres(cam, shadowFrame, frustum) {
+       const r = u.r * root.matrixWorld.getMaxScaleOnAxis();
+       for (const pl of frustum.planes) if (pl.distanceToPoint(_scV) < -r) { inside = false; break; }
+     }
+-    if (u.seen !== null && (inside || !OPT.poseSeen)) u.seen();
+     if (inside) { if (u.out) sphereCullShow(root); }
+     else if (!u.out) {
+       u.meshes.forEach((m, i) => { u.masks[i] = m.layers.mask; m.layers.mask = 0; });   // remember whatever it had
+@@ -3207,7 +3202,8 @@ function gradeDeclOf(ch) { return ch && ch.render && ch.render.grade && typeof c
+    A film's look rides the ninety-fourth seam: while the film plays, the chapter is as one that had declared it; it comes in from the picture as it stands (at once where the film begins on black) and goes out when the film is over, and play is never graded and pays nothing. A chapter with a look of its own (`render.grade`) keeps that.
+    ABSENT, or a film not named: nothing is laid, looked for or drawn, bit for bit as before (the fixture: life*) */
+ const LIFE = filmLife(THREE, { scene, camera, focus: o => kitFocus(o, { secs: 0 }), head: who => (stage && typeof stage.filmHead === 'function' ? stage.filmHead(who) : null),
+-  solid: v => BLOCKERS.some(b => b.containsPoint(v)), cue: (who, how) => { if (stage && typeof stage.filmCut === 'function') try { stage.filmCut(who, how); } catch (err) { console.warn('filmCut', err); } } });
++  solid: (v, e) => BLOCKERS.some(b => b.containsPoint(v) && !(e && b.containsPoint(e))),      // (a chair or a sofa is solid from the floor to a metre and more, and whoever sits in it has their eyes INSIDE that block: what holds the eyes hides nothing from a lens before them)
++  cue: (who, how) => { if (stage && typeof stage.filmCut === 'function') try { stage.filmCut(who, how); } catch (err) { console.warn('filmCut', err); } } });
+ let lifeC = null, lifeT0 = 0, lifeFilm = null;      // (lifeFilm: the film that is playing. `cine` itself is declared far below, and a stage may ask for a look while it is being built)
+ function lifeLay() {
+   const now = performance.now() / 1000, L = CH.filmLife;
+@@ -14766,7 +14762,7 @@ const CHCTX = {
+   /* v15: SPHERE CULLING — a root whose meshes three cannot cull (a skinned
+      clone posed from a skeleton elsewhere), culled by a generous sphere in
+      the root's own space: (root, cx, cy, cz, radius) */
+-  cullBySphere, cullTurns,
++  cullBySphere,
+   loadFail,                           // v15.1: a model landed but its placement threw
+   /* v23.0 (S41): HAS THIS CHAPTER EVER BEEN COMPLETED — read-only, from the progress store the selector's ranks come
+      from (a sealed result on record). Episode 3 chapter 5 keeps its films unskippable until it has been (noSkip). A
+@@ -26834,7 +26830,7 @@ window.__enc = { cardFit: () => fitCoreCard(), winFit: () => winFitAll(),
+                  /* v32.0: the ninetieth seam's own function (how far the lens draws), for the fixture */
+                  farFor, frontFor, restFor, resting: () => resting,
+                  /* v15: the optimization switches and the passes they gate, for the pixel-identity probe */
+-                 opt: OPT, cullInstances: (sh) => cullInstances(camera, !!sh), cullBySphere, cullTurns, get camera() { return camera; }, shadowCasterSync,
++                 opt: OPT, cullInstances: (sh) => cullInstances(camera, !!sh), get camera() { return camera; }, shadowCasterSync,
+                  /* v26.11: the pictures freed (PICS) and their proofs: picsProve() decodes every picture that would be freed again
+                     from its recipe and compares it, byte for byte through a 2D canvas, with the picture it would replace (run
+                     with ?opt=freePics:0, when every copy is still open); picsReset() loses and restores the graphics, as a

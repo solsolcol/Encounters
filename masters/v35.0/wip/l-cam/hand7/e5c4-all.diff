@@ -20,7 +20,7 @@ index 6d920fb..4cd95c7 100644
          /* the one cut: from above, through the leaves, straight down at his face (the limb's height, a little off the
             plumb line so his face is seen and not the top of his head) */
 diff --git a/masters/v32.0/parts/c_ymorning.js b/masters/v32.0/parts/c_ymorning.js
-index aab2b7d..6a29784 100644
+index aab2b7d..ab7798f 100644
 --- a/masters/v32.0/parts/c_ymorning.js
 +++ b/masters/v32.0/parts/c_ymorning.js
 @@ -77,10 +77,12 @@
@@ -48,7 +48,7 @@ index aab2b7d..6a29784 100644
 +      /* (v35.0: in B there are three of them: a hand's breadth further to the left, or Auntie Rose stands behind Auntie Lily's hair) */
 +      const doorClose = [k === 'B' ? HX - 4.02 : HX - 3.8, EYE, k === 'B' ? -0.5 : -0.55];
 +      /* (v35.0: where the lens ends as they come in. A phone's narrow frame was aimed at Ryan's place and cut Auntie Lily at its side; aimed between the two it holds both. In B Auntie Rose comes in as well, right up to where the lens stood: it backs before them into the room, and a desktop's frame has all three. In D five come in: a desktop's lens ends a foot further to the left, or the last of them, in green, is half a face at its side) */
-+      const inEye = k === 'B' ? [HX - 3.45, EYE, 0.35] : doorClose, inTwo = () => (camera.aspect < 1 ? (k === 'B' ? [HX - 3.27, 1.36, -1.75] : [HX - 3.34, 1.36, -1.66]) : k === 'B' ? [HX - 3.5, 1.36, -1.6] : k === 'D' ? [HX - 3.48, 1.35, -1.6] : [HX - 3.2, 1.35, -1.6]);
++      const inEye = k === 'B' ? [HX - 3.45, EYE, 0.35] : doorClose, inTwo = () => (camera.aspect < 1 ? (k === 'B' ? [HX - 3.27, 1.36, -1.75] : [HX - 3.34, 1.36, -1.66]) : k === 'B' ? [HX - 3.5, 1.36, -1.6] : k === 'D' ? [HX - 3.525, 1.35, -1.6] : [HX - 3.2, 1.35, -1.6]);
        keys.push(keyAt(T.morning + 1.6, 'door', doorClose, [HX - 3.8, 1.42, -3.0], { cut: true, fp: 50, fd: 42 }));
        /* (who speaks at the door: the lens eases onto their face; then, on "Come in", onto the two coming in) */
        /* (each line at the door eased onto its speaker from the close place, never back across the room) */
@@ -121,10 +121,10 @@ index db1326f..6355a54 100644
    });
  })();
 diff --git a/src/chapters/e5/e5c4.js b/src/chapters/e5/e5c4.js
-index 2d460e8..381738b 100644
+index 5e881cb..4682926 100644
 --- a/src/chapters/e5/e5c4.js
 +++ b/src/chapters/e5/e5c4.js
-@@ -10218,11 +10218,12 @@
+@@ -10253,11 +10253,12 @@
      }
      function picTurn(T) {
        const A = TURNAT.A, R = TURNAT.ryan, eye = [A.x, EYE, A.z], rface = [R.x, 1.55, R.z];
@@ -141,7 +141,7 @@ index 2d460e8..381738b 100644
          keyAt(T.above - 0.01, 'ryan', eye, rface, { fp: 52, fd: 42 }),
          /* the one cut: from above, through the leaves, straight down at his face (the limb's height, a little off the
             plumb line so his face is seen and not the top of his head) */
-@@ -11187,10 +11188,12 @@
+@@ -11222,10 +11223,12 @@
           behind everything of the flat. Unseen until its picture lands (v4.7) */
        const view = (() => { const R = 60, A = 65 * Math.PI / 180, N = 48, C = [HX, 0.5], arc = R * 2 * A, H = arc / (2240 / 960), top = EYE + 0.46 * H, bot = top - H;
          const pos = new Float32Array((N + 1) * 6), uv = new Float32Array((N + 1) * 4), idx = [];
@@ -158,7 +158,7 @@ index 2d460e8..381738b 100644
          const q = new THREE.Mesh(geo, m); q.name = 'the view from his balcony'; q.visible = false; q.renderOrder = -2; q.frustumCulled = false; g.add(q);
          if (!have('w54view')) waiting.add('w54view');
          else { parsePend++; loadImageTexture('w54view', 'image/webp').then(tx => { parsePend--; if (!alive) return;
-@@ -11276,7 +11279,10 @@
+@@ -11311,7 +11314,10 @@
        keys.push(keyAt(T.morning, 'door', doorEye, doorAt, { cut: true, fp: 56, fd: 46 }));
        /* (the room seen, then a cut in close on the doorway: who stands there, side by side, large enough to see their faces
           (build 75's: from the room's corner Ryan was hidden behind Lily and half the frame was wall)) */
@@ -166,11 +166,11 @@ index 2d460e8..381738b 100644
 +      /* (v35.0: in B there are three of them: a hand's breadth further to the left, or Auntie Rose stands behind Auntie Lily's hair) */
 +      const doorClose = [k === 'B' ? HX - 4.02 : HX - 3.8, EYE, k === 'B' ? -0.5 : -0.55];
 +      /* (v35.0: where the lens ends as they come in. A phone's narrow frame was aimed at Ryan's place and cut Auntie Lily at its side; aimed between the two it holds both. In B Auntie Rose comes in as well, right up to where the lens stood: it backs before them into the room, and a desktop's frame has all three. In D five come in: a desktop's lens ends a foot further to the left, or the last of them, in green, is half a face at its side) */
-+      const inEye = k === 'B' ? [HX - 3.45, EYE, 0.35] : doorClose, inTwo = () => (camera.aspect < 1 ? (k === 'B' ? [HX - 3.27, 1.36, -1.75] : [HX - 3.34, 1.36, -1.66]) : k === 'B' ? [HX - 3.5, 1.36, -1.6] : k === 'D' ? [HX - 3.48, 1.35, -1.6] : [HX - 3.2, 1.35, -1.6]);
++      const inEye = k === 'B' ? [HX - 3.45, EYE, 0.35] : doorClose, inTwo = () => (camera.aspect < 1 ? (k === 'B' ? [HX - 3.27, 1.36, -1.75] : [HX - 3.34, 1.36, -1.66]) : k === 'B' ? [HX - 3.5, 1.36, -1.6] : k === 'D' ? [HX - 3.525, 1.35, -1.6] : [HX - 3.2, 1.35, -1.6]);
        keys.push(keyAt(T.morning + 1.6, 'door', doorClose, [HX - 3.8, 1.42, -3.0], { cut: true, fp: 50, fd: 42 }));
        /* (who speaks at the door: the lens eases onto their face; then, on "Come in", onto the two coming in) */
        /* (each line at the door eased onto its speaker from the close place, never back across the room) */
-@@ -11288,8 +11294,9 @@
+@@ -11323,8 +11329,9 @@
        /* (v35.0: in B and C the lens began its way to where they will stand as soon as they had spoken, seven and ten seconds before the shot's end, and had the bare wall beside the door in the
           picture, Ryan cut by its edge, for two seconds before anybody came in. It stays with them now: on Lily's face as she comes in past his eyes, then on Ryan, who waits behind her in the doorway, and in with him) */
        const inAt = T[{ B: 'zv54B6', C: 'zv54C6' }[k]]; if (inAt != null) keys.push(keyAt(inAt + 1.2, 'door', doorClose, headOfN('lily', 0.02), { fp: 46, fd: 38 }), keyAt(inAt + 2.35, 'door', doorClose, headOfN('ryan', 0.02), { fp: 50, fd: 41 }), keyAt(inAt + 3.9, 'door', doorClose, headOfN('ryan', 0.02), { fp: 54, fd: 44 }));
@@ -182,7 +182,7 @@ index 2d460e8..381738b 100644
        /* the altar: the bowl, the candle, the Buddha; a slow push in */
        const bowl = [HIS.altar.x + 0.2, HIS.altar.top + 0.08, HIS.altar.z - 0.03];
        keys.push(keyAt(T.altar, 'altar', [HX - 2.75, 1.42, 0.62], bowl, { cut: true, fp: 46, fd: 38 }));
-@@ -14506,6 +14513,13 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
+@@ -14541,6 +14548,13 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
        /* (a probe's handle on the script as the chapter holds it) */
        script: { SECS, LINES, SAID, VOICED },
        films: FILMSAPI,
@@ -196,7 +196,7 @@ index 2d460e8..381738b 100644
        hotspots: worldHotspots(hotspots),
        updateNotes, updatePile, updateFire, updateSlow,
        snap, restore, reset, dispose
-@@ -14819,10 +14833,33 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
+@@ -14854,10 +14868,33 @@ float spN3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f
      step(T.end, () => { const K = api.kit; if (K && K.captions) K.captions(null); F.end(); });
    }
  

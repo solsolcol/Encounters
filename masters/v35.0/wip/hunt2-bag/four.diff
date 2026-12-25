@@ -47,16 +47,28 @@
            for (const P of people) { blendBack(P); P.carried = false; }
            pullOff(); jerkOff(); for (const n in HEADH) headRead(n);
            if (onFrame) onFrame(t);
-@@ -1520,7 +1520,8 @@
+@@ -1520,7 +1520,11 @@
        const LKH = [[-9, 'zv'], [T.ch55k7 + 2.3, 'hall'], [T.ch55k7 + 3.4, 'zv'], [T.ch55k7 + 4.9, 'lift'], [T.zv55k5 + 0.6, 'zv'], [T.ch55k2 + 1.5, 'room'], [T.ch55k2 + 3.1, 'zv'], [T.ch55k2 + 6.0, 'door6'], [T.hold + 0.2, 'zv']];
        const LKZ = [[-9, 'ch'], [T.ch55k7 + 5.0, 'lift'], [T.zv55k5 - 0.2, 'ch'], [T.zv55k5 + 2.5, 'floor'], [T.ch55k2 - 0.2, 'ch'], [T.ch55k2 + 6.3, 'door6']];
        FRAMED.add('knock');      // (directed as frameFace reads it: each face by its size and its eyes)
 -      return stubFilm('knock', keys, [[0, 'LAMPS'], [T.her, 'HALL']], (t) => {
-+      /* (25 Dec 2026, the second hunt) the corridor's light comes in WITH the door as it opens, and is whole at her first sight, where it was. There was a cut there once; since the film is one take it was laid in one picture in the middle of it, and the wall, she and her face all grew a fifth brighter at once */
-+      return stubFilm('knock', keys, [[0, 'LAMPS'], [T.her - 1.25, 'HALL', 1.25]], (t) => {
++      /* (25 Dec 2026, the second hunt) THE CORRIDOR'S LIGHT COMES IN WITH THE DOOR, and is whole at her first sight, where it was. There was a cut there once; since the film is one take (21 Dec) its look was laid in one picture in the middle of it: the two rooms' main lights on, which the room's own look has
++         off, and what falls out of their open doors three times as much; the wall beside her, she and her face all a fifth brighter at once */
++      const RM55 = ['r914Light', 'r916Light'], OPN = 1.25; let lit = false;
++      return stubFilm('knock', keys, [[0, 'LAMPS'], [T.her - OPN, 'HALL', OPN]], (t) => {
++        { const on = t < T.her + 0.25; if (on || lit) for (const n of RM55) WORLD.light(n, on ? smo(c01((t - T.her + OPN) / OPN)) : null); lit = on; }
          FT55 = t; const C = cast.cheryl, Z = cast.zavier, out = t >= cA && t < bk;
          /* (M8) his room's air, the corridor coming in as his door opens, his room's music under the knock's own (z_tail.js) */
          bedsFilm({ ac: 0.3, cor: 0.45 * smo(c01((t - W.open) / 1.1)), room: 0.55, herb: 0.4 * smo(c01((t - W.open - 0.6) / 0.8)) * airRest('knock', 'cheryl', T, t) });   // (R33's E3: her breath, frightened, at his door)
+@@ -1531,7 +1535,7 @@
+         if (out) { standF(Z, KNK.z.x, KNK.z.z, KNK.ry, t + 1.7, null); if (Z) Z.force = 0;
+           eyesF('cheryl', LKH, PT, t); eyesF('zavier', LKZ, PT, t); }
+         else { hideF(Z); F1.eyesOn = null; for (const P of [C, Z]) if (P) P.faceGaze = null; }
+-      }, (t) => { if (t < cA) walkBob(t, walks); if (t < cA || t >= bk) herEyes(t, [['ch55k0', T.ch55k0], ['ch55k1', T.ch55k1], ['ch55k2', T.ch55k2]]); }, () => { hideF(cast.zavier); F1.eyesOn = null; for (const P of [cast.cheryl, cast.zavier]) if (P) { P.faceGaze = null; P.force = null; } });
++      }, (t) => { if (t < cA) walkBob(t, walks); if (t < cA || t >= bk) herEyes(t, [['ch55k0', T.ch55k0], ['ch55k1', T.ch55k1], ['ch55k2', T.ch55k2]]); }, () => { if (lit) for (const n of RM55) WORLD.light(n, null); lit = false; hideF(cast.zavier); F1.eyesOn = null; for (const P of [cast.cheryl, cast.zavier]) if (P) { P.faceGaze = null; P.force = null; } });
+     }
+     /* (R118) her room's entry, in the room's own measures. `wait`: the corner a walker turns at, half a metre off the wardrobe's own, and where someone waits for the door to open,
+        outside its swing (its hinge is on the wardrobe's side: the leaf opens against the wardrobe's end); from there the way into the room runs straight, down the middle between the
 --- a/masters/v33.0/parts/c_yfilm.js
 +++ b/masters/v33.0/parts/c_yfilm.js
 @@ -389,7 +389,9 @@

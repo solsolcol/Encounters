@@ -1,0 +1,62 @@
+{
+ "01": {
+  "moment": "ending D, he looks up",
+  "name": "endD-184",
+  "screen": "desktop",
+  "new": "Y"
+ },
+ "02": {
+  "moment": "ending C, a bus goes by",
+  "name": "endC-155",
+  "screen": "phone",
+  "new": "X"
+ },
+ "03": {
+  "moment": "the opening, the street at night",
+  "name": "open-5",
+  "screen": "phone",
+  "new": "X"
+ },
+ "04": {
+  "moment": "ending D, his table",
+  "name": "endD-176.5",
+  "screen": "phone",
+  "new": "Y"
+ },
+ "05": {
+  "moment": "the opening, the jam",
+  "name": "open-25",
+  "screen": "desktop",
+  "new": "X"
+ },
+ "06": {
+  "moment": "ending C, the lobby at seven",
+  "name": "endC-150",
+  "screen": "desktop",
+  "new": "Y"
+ },
+ "07": {
+  "moment": "ending D, he looks up",
+  "name": "endD-181.5",
+  "screen": "phone",
+  "new": "Y"
+ },
+ "08": {
+  "moment": "ending C, the lobby at seven",
+  "name": "endC-150",
+  "screen": "phone",
+  "new": "Y"
+ },
+ "09": {
+  "moment": "the opening, walking in",
+  "name": "open-44",
+  "screen": "desktop",
+  "new": "X"
+ },
+ "10": {
+  "moment": "ending D, his table",
+  "name": "endD-176.5",
+  "screen": "desktop",
+  "new": "X"
+ }
+}

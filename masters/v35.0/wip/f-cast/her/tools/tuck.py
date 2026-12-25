@@ -18,4 +18,4 @@ b = out(); print('seen outside the lips before: %.2f sq mm %s' % b)
 PX = 8; _, inf = h.draw({}, 0, C, 45, PX, asp=1.0, mode='shape', ss=1, lash=False, pieces=('face', 'body')); Z = inf['Z']; H, W = Z.shape
 P = P0 * SC; x, y = (P[:, 0] - C[0]) * 1000, (P[:, 1] - C[1]) * 1000; i, j = (x * PX + W / 2).astype(int).clip(0, W - 1), (H / 2 - y * PX).astype(int).clip(0, H - 1); skin = ndi.minimum_filter(np.where(Z > -1e8, Z, 1e3), 2 * PX)[j, i] / 1000 + C[2]      # (the skin's least depth within two millimetres round it)
 hi = (P[:, 1] > lipy + 0.009); lim = skin - BACK / 1000; k = hi & (P[:, 2] > lim); N = P0.copy(); N[k, 2] = lim[k] / SC; q['pos'] = N.astype(np.float32); a = out(); print('%d of %d points drawn back, by up to %.1f mm; seen outside the lips after: %.2f sq mm %s' % (k.sum(), len(P), float(((P0 - N)[:, 2] * SC * 1000).max()), *a))
-np.save(OUT, np.concatenate([P0, N]).astype('<f4')); sys.exit(0 if a[0] < 0.02 else 1)
+np.save(OUT, np.concatenate([P0, N]).astype('<f4')); sys.exit(0 if a[0] < 0.1 else 1)

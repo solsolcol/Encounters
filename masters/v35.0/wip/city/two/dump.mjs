@@ -1,0 +1,9 @@
+// dump.mjs <key> <node name regex or .> : positions (world, metres), normals, uvs, index of a file's mesh as float32/uint32 files
+import { NodeIO } from '/home/user/deps/node_modules/@gltf-transform/core/dist/index.js';
+import * as EX from '/home/user/deps/node_modules/@gltf-transform/extensions/dist/index.js';
+import { MeshoptDecoder } from '/home/user/deps/node_modules/meshoptimizer/index.js'; import fs from 'node:fs';
+await MeshoptDecoder.ready; const io = new NodeIO().registerExtensions(EX.ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder });
+const [f, re] = process.argv.slice(2), d = await io.read('/home/user/Encounters/assets/' + f + '.glb'), O = '/tmp/claude-0/-home-user-Encounters/<id>/scratchpad/ag/city/two/tex/';
+for (const n of d.getRoot().listNodes()) { if (!n.getMesh() || !new RegExp(re || '.').test(n.getName())) continue; const p = n.getMesh().listPrimitives()[0], a = p.getAttribute('POSITION'), b = p.getAttribute('NORMAL'), u = p.getAttribute('TEXCOORD_0'), M = n.getWorldMatrix(), P = new Float32Array(a.getCount() * 3), N = new Float32Array(a.getCount() * 3), U = new Float32Array(a.getCount() * 2), v = [];
+  for (let i = 0; i < a.getCount(); i++) { a.getElement(i, v); for (let k = 0; k < 3; k++) P[i * 3 + k] = M[k] * v[0] + M[4 + k] * v[1] + M[8 + k] * v[2] + M[12 + k]; b.getElement(i, v); let l = 0; const q = [0, 0, 0]; for (let k = 0; k < 3; k++) { q[k] = M[k] * v[0] + M[4 + k] * v[1] + M[8 + k] * v[2]; l += q[k] * q[k]; } l = Math.sqrt(l) || 1; for (let k = 0; k < 3; k++) N[i * 3 + k] = q[k] / l; u.getElement(i, v); U[i * 2] = v[0]; U[i * 2 + 1] = v[1]; }
+  const I = Uint32Array.from(p.getIndices().getArray()); fs.writeFileSync(O + f + '.p', P); fs.writeFileSync(O + f + '.n', N); fs.writeFileSync(O + f + '.u', U); fs.writeFileSync(O + f + '.i', I); console.log(f, n.getName(), a.getCount(), I.length / 3); break; }

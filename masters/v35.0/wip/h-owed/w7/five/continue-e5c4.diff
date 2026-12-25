@@ -1,0 +1,69 @@
+diff --git a/masters/v32.0/parts/c_play.js b/masters/v32.0/parts/c_play.js
+--- a/masters/v32.0/parts/c_play.js
++++ b/masters/v32.0/parts/c_play.js
+@@ -518,7 +518,7 @@
+     function fenceBegin() {
+       phase = 'fence'; play.busy = false; lookAt0('HILL'); warm('fence');
+       worldPhase('fence'); folSet(LINE.back, STATION.fence.line.s, STATION.fence.line.dir); leadSet(STATION.fence.at.s, -1);
+-      if (kit) { kit.objective(W.objBack); kit.waypoint(SPOT.village); }
++      if (kit && !UC.on) { kit.objective(W.objBack); kit.waypoint(SPOT.village); }
+     }
+     function fenceTick() {
+       if (phase !== 'fence' || play.busy || getState() !== 'play') return;
+@@ -638,7 +638,7 @@
+     const HOLD54 = { live: false, on: false, t: 0 };
+     const HOLD_ST = new Set(['play', 'decide', 'menu', 'inventory']);
+     function holdTick(wdt, st) {
+-      if (HOLD54.live && phase === 'turn' && HOLD_ST.has(st)) { HOLD54.t += wdt; HOLD54.on = true; hairFilm(true, 0, HOLD54.t); }
++      if (HOLD54.live && phase === 'turn' && (HOLD_ST.has(st) || (st === 'chapter' && UC.key))) { HOLD54.t += wdt; HOLD54.on = true; hairFilm(true, 0, HOLD54.t); }
+       else if (HOLD54.on && st !== 'cine') { HOLD54.on = false; hairFilm(false); }
+     }
+ 
+@@ -657,6 +657,29 @@
+       flRestore();
+       if (kit.pose) kit.pose('standing', { secs: 0.05 });
+     }
++    /* (25 Dec 2026, H-OWED's exam: the card watched as it goes, a save at a time) CONTINUE'S CARD GOES OVER THE PLACE AS IT WILL BE PLAYED. The saved phase was laid on play's first frame alone, and play begins only when the card has
++       gone: for the nine tenths of a second of its going he saw the place from the spot he had saved at, in another phase's light, with a bare hand of his in the corner, and was then thrown to where the phase puts him. The phase is laid while the card is still black
++       (UC.on: no order is given there and no window opens; its lines and timers, which play alone runs, are let go; the save's own words are left as they were), again if a body lands meanwhile, and play's first frame lays it once
++       more, the same, and begins it. (Before an opening film there is no card yet, and over its last picture the film still runs: the card alone, in no film, is a Continue's) */
++    const UC = { key: '', on: false };
++    const cardUp = () => { const e = typeof document !== 'undefined' && document.getElementById('chapter'); return !!(e && !e.classList.contains('hide')); };
++    function underCard() {
++      if (!cardUp()) return;
++      flNoArms('play');
++      const p = kit ? kit.getPhase() : null, k = p + '|' + people.filter(P => P && P.ready).length;
++      if (k === UC.key) return; UC.key = k; UC.on = true;
++      try { applyPhase(/^fence/.test(p || '') ? 'back' : p); } finally { UC.on = false; }      // (the stair's foot is played for one frame: the way back's game begins there)
++      lineQ.length = 0; speakReset(); dropTodo(); if (kit) { kit.setPhase(p); if (kit.pulse) kit.pulse(null); }
++      underRails();
++    }
++    /* (the way back taken up at a later stretch: its rails open on play's first frame, a hundred metres up the road for the last of them. The lens stands where they begin under the card too, with their own width of view; what it was before is given back to the rails as they open) */
++    function underRails() {
++      if (phase !== 'back' || !RG.on || !RG.stg) return;
++      const q = rgPose(0, 0); yaw.position.set(q.x, q.y, q.z); yaw.rotation.y = q.yaw; pitch.rotation.x = q.pitch; camera.rotation.z = q.roll;
++      if (!UC.fov) UC.fov = camera.fov;
++      if (camera.fov !== q.fov) { camera.fov = q.fov; camera.updateProjectionMatrix(); }
++    }
++    function underRailsOff() { if (!UC.fov) return; camera.rotation.z = 0; camera.fov = UC.fov; camera.updateProjectionMatrix(); UC.fov = 0; }
+     function applyPhase(saved) {
+       const R = readMark(saved);
+       phase = R.p; play.run++; play.busy = false; play.found = new Set(R.found); decOpen = false;
+diff --git a/masters/v32.0/parts/d_play.js b/masters/v32.0/parts/d_play.js
+--- a/masters/v32.0/parts/d_play.js
++++ b/masters/v32.0/parts/d_play.js
+@@ -26,12 +26,13 @@
+       wallClock.t += wdt;
+       worldFrame(wdt, st);                                     // (the world's hook: its people and their levels)
+       fxTick(wdt, st);                                         // (the play's drawn things: c_play.js)
++      if (st === 'chapter' && !booted) underCard();             // (a Continue: beside applyPhase)
+       if (st !== 'play') { if (!pausedAt) pausedAt = now; lastWall = 0; return; }
+       if (pausedAt) { const away = Math.max(0, now - pausedAt); pausedAt = 0;
+         if (speak.voiceTo > dayClock.t) { const cut = Math.min(away, speak.voiceTo - dayClock.t); speak.until -= cut; speak.voiceTo -= cut; } }
+       if (lastWall) dayClock.t += Math.min(0.5, now - lastWall);
+       lastWall = now;
+-      if (!booted) { booted = true; applyPhase(kit ? kit.getPhase() : null); }
++      if (!booted) { booted = true; underRailsOff(); applyPhase(kit ? kit.getPhase() : null); if (UC.key) { for (const H of FL.held.values()) H.k = 1; underRails(); UC.fov = 0; } UC.key = ''; }
+       runTodo(); runSpeak(); runQueue();
+       storyTick(Math.min(0.25, wdt));
+     }
