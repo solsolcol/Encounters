@@ -1,0 +1,21 @@
+{
+ "id": "25025438-PLANB",
+ "by": "PLAN-B",
+ "commit": "5bf052a432692727b9bb6b1c60eee0bbaccab80a",
+ "rank": 3.0,
+ "jobs": [
+  {
+   "name": "pic e4c4 head desk",
+   "run": "bash farm-with/farmpic.sh e4c4 head z-e4c4.json desk",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "pic e5c1 head desk",
+   "run": "bash farm-with/farmpic.sh e5c1 head z-e5c1.json desk",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25025438-PLANB.patch"
+}
