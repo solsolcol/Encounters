@@ -1,0 +1,21 @@
+{
+ "id": "25002935-HSPEED",
+ "by": "H-SPEED",
+ "commit": "d2affea896797cd3e5a5d7065a472389106eb65c",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "finale frames x4",
+   "run": "bash farm-with/frames.sh time 4",
+   "mins": 95,
+   "want": "build browser"
+  },
+  {
+   "name": "finale frames x1",
+   "run": "bash farm-with/frames.sh time 1",
+   "mins": 95,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25002935-HSPEED.patch"
+}
