@@ -1,0 +1,33 @@
+{
+ "id": "25060329-LCAM",
+ "by": "L-CAM",
+ "commit": "0fc584090e7196a5a6a9835b180e91cdd54d1c5f",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "motion check e5c4, phone",
+   "run": "PLAIN=1 CH=e5c4 FRAME=phone node tools/filmcheck/filmcheck.mjs",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "motion check e5c4, desktop",
+   "run": "PLAIN=1 CH=e5c4 node tools/filmcheck/filmcheck.mjs",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "net e5c4",
+   "run": "node tools/net/net.mjs check e5c4 --all --jobs 4",
+   "mins": 60,
+   "want": "build browser"
+  },
+  {
+   "name": "every chapter",
+   "run": "node chaptertest.mjs && node tools/namescan.mjs && node tools/inventory.mjs --check e5c4",
+   "mins": 60,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25060329-LCAM.patch"
+}
