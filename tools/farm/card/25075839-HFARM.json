@@ -1,0 +1,20 @@
+{
+ "id": "25075839-HFARM",
+ "by": "H-FARM",
+ "commit": "413a57960ca8dbf5d81dc05537bc32b7158acb30",
+ "rank": 4,
+ "jobs": [
+  {
+   "name": "ways ch2 e3c4, the lamp known",
+   "run": "node waystest.mjs ch2 e3c4 --out $FARM_OUT/ways",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
+   "name": "hud marks",
+   "run": "ENC_FIRST=1 node tools/hud/markcheck.mjs",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ]
+}
