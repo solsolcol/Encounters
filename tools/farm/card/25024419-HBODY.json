@@ -1,7 +1,7 @@
 {
- "id": "25022558-DESKBLINE",
- "by": "DESK-B-LINE",
- "commit": "e551dc5b27d489f60574f365d0354b21b13c7df4",
+ "id": "25024419-HBODY",
+ "by": "H-BODY",
+ "commit": "8ac035d05b9bd79e8d6f8b789bc03e2b90e40540",
  "rank": 0.5,
  "jobs": [
   {
@@ -29,5 +29,5 @@
    "want": "build browser"
   }
  ],
- "patch": "25022558-DESKBLINE.patch"
+ "patch": "25024419-HBODY.patch"
 }
