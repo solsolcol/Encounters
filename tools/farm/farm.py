@@ -170,15 +170,16 @@ def rank(jobs, o):
 def line_up(k, jobs, o):
     """GitHub gives its machines in the order things were pushed, whoever's they are: so what is not the finale's waits HERE until fewer than six jobs wait there, and in the order of the ranks; the finale's is pushed at once. When the second machine would answer it sooner, it goes there ('card2'). (A place in the line is a file with the number of this program: it is gone with it)"""
     n = len(jobs); free = not o.get('on') and CARD2.exists() and not json.loads(CARD2.read_text()).get('held'); looked = time.time()
-    D = pathlib.Path('/tmp/enc-farm/line'); D.mkdir(parents=True, exist_ok=True); me = D / f'{k}-{time.time():.2f}-{os.getpid()}-{n}'; me.write_text(''); told = 0
+    D = pathlib.Path('/tmp/enc-farm/line'); D.mkdir(parents=True, exist_ok=True); me = D / f'{k}-{time.time():.2f}-{os.getpid()}-{n}'; mine = json.dumps([o['by'], sorted(j[0] for j in jobs)]); me.write_text(mine); told = 0
     try:
         while k > 1:
             L = []
             for p in sorted(D.iterdir()):
                 if pathlib.Path('/proc/' + p.name.split('-')[2]).exists(): L.append(p.name)
                 else: p.unlink(missing_ok=True)
-            try: w = sum(not j['on'] for j in waiting(20))
+            try: w = sum(not j['on'] and not j['gone'] for j in waiting(20))
             except RuntimeError: w = 99
+            if o['by'] and not o.get('keep') and any(float(q.split('-')[1]) > float(me.name.split('-')[1]) and (D / q).exists() and (D / q).read_text() == mine for q in L): say('a newer ask of yours for the same jobs stands in the line: this one leaves it, and nothing of it is pushed'); sys.exit(4)
             if L and L[0] == me.name and w < 6: return
             if free and time.time() - looked > 45:
                 looked = time.time(); g, c = when(k); A = sum(int(q.split('-')[3]) for q in L[:L.index(me.name)]) if me.name in L else 0; there = c + sum(secs_of(j[0], 1) * 1.3 for j in jobs) / 6; here = g + (A * 155 + sum(secs_of(j[0], 0) + 35 for j in jobs)) / 20
