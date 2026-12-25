@@ -1,0 +1,15 @@
+{
+ "id": "25014425-DESKBT3gh",
+ "by": "DESK-B-T3-gh",
+ "commit": "cdffaf556c69be0dfddf17697ae668516f805550",
+ "rank": 0.5,
+ "jobs": [
+  {
+   "name": "fixture",
+   "run": "node runtests.mjs fixture",
+   "mins": 120,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25014425-DESKBT3gh.patch"
+}
