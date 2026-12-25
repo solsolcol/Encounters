@@ -1,0 +1,15 @@
+{
+ "id": "25004051-HBODY",
+ "by": "H-BODY",
+ "commit": "96ea1306cacb6639630f8be75ac12d794872e388",
+ "rank": 1,
+ "jobs": [
+  {
+   "name": "text, second parcel",
+   "run": "node runtests.mjs text",
+   "mins": 40,
+   "want": "build browser"
+  }
+ ],
+ "patch": "25004051-HBODY.patch"
+}
