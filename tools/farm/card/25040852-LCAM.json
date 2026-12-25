@@ -1,8 +1,8 @@
 {
- "id": "25035346-DESKBH7",
- "by": "DESK-B-H7",
- "commit": "4e701a34c7b43e34de07c411a04e0c5c193521f9",
- "rank": 0.5,
+ "id": "25040852-LCAM",
+ "by": "L-CAM",
+ "commit": "244634adf2b246e302f870a61f85cdfd3700699d",
+ "rank": 4,
  "jobs": [
   {
    "name": "motion check",
@@ -29,5 +29,5 @@
    "want": "build browser"
   }
  ],
- "patch": "25035346-DESKBH7.patch"
+ "patch": "25040852-LCAM.patch"
 }
