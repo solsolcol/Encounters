@@ -128,13 +128,21 @@
          Ryan at its right a half step behind her, both whole in it, the others behind them in the corridor) */
       /* (build 78's D: Mei Ling's smile, her model's own face, between Lily's head and Ryan's the morning after the night that
          went wrong: the ones behind stand behind the two who matter, Mei Ling behind Ryan, Rose behind Lily, Benny at the frame) */
-      door:   { lily: [HX - 3.97, -2.86, 0.05], ryan: [HX - 3.62, -3.06, -0.08], rose: [HX - 4.05, -3.5, 0.2], meiling: [HX - 3.6, -3.95, 0.1], benny: [HX - 3.4, -3.8, -0.2] },
+      /* (v35.0, the motion check: Uncle Benny and Mei Ling stood 0.25 m from each other for D's whole first shot, one body in the other, and Lily and Ryan 0.40: now nobody stands nearer than 0.49
+         to anybody. Uncle Benny still at the frame, his face clear of it; Mei Ling seen between Lily and Ryan, not hidden behind him) */
+      door:   { lily: [HX - 3.93, -2.9, 0.05], ryan: [HX - 3.62, -3.3, -0.08], rose: [HX - 4.07, -3.5, 0.2], meiling: [HX - 3.79, -4.06, 0.05], benny: [HX - 3.37, -3.78, -0.2] },
       /* (build 102's D, photographed on a phone: Mei Ling's way to her place ran 6 cm from Auntie Rose standing in hers, as it
          had since the straight lines: the two places swapped, so the last in stops short of the one before her) */
-      inside: { lily: [HX - 3.55, -1.65, 0.6], ryan: [HX - 3.0, -1.95, 0.4], rose: [HX - 4.1, -0.9, 1.2], meiling: [HX - 4.05, -1.4, 0.9], benny: [HX - 2.6, -1.6, 0.2] },
-      /* (and Uncle Benny's, from the doorway's middle to his place past Ryan, ran 12 cm from Ryan standing in his: round behind
-         him now, along the wall, 0.33 m from his middle) */
-      via:    { benny: [[HX - 3.3, -2.36], [HX - 2.62, -2.18]] },
+      /* (v35.0: Uncle Benny, the last one in, stops just inside the door behind them all. Past Ryan there is no room for a man: his way there went along the wall, his shoulder in it and 0.32 m from
+         Ryan's middle, to a place with his legs against the sofa) */
+      inside: { lily: [HX - 3.5, -1.65, 0.6], ryan: [HX - 3.0, -1.95, 0.4], rose: [HX - 4.15, -0.9, 1.2], meiling: [HX - 4.02, -1.42, 0.9], benny: [HX - 3.8, -2.1, 0.25] },
+      /* THE WAYS BETWEEN (v35.0): in by `via`, out by `out0`, the middle of the opening (DOORIN) and `out1`; each through the middle of the opening, clear of its jambs and of the open door's leaf (it stands into the room along x HX-4.2 to z -1.7), round whoever
+         already stands in their place; the last point of each is the place itself */
+      via:    { lily: [[HX - 3.8, -2.7], [HX - 3.74, -2.2]], ryan: [[HX - 3.73, -3.0], [HX - 3.8, -2.66], [HX - 3.78, -2.34], [HX - 3.46, -2.16]], rose: [[HX - 3.86, -2.88], [HX - 3.84, -2.38], [HX - 3.95, -1.72]],
+                meiling: [[HX - 3.9, -3.5], [HX - 3.8, -2.78], [HX - 3.84, -2.25], [HX - 3.93, -1.8]], benny: [[HX - 3.62, -3.12], [HX - 3.8, -2.72]] },
+      /* (where they stand as the lens comes back to the door, long after: room round each to turn and go) */
+      leave:  { lily: [HX - 3.72, -1.78, 0.6], ryan: [HX - 3.0, -1.95, 0.4], rose: [HX - 4.1, -1.0, 1.2] },
+      out0:   { lily: [], ryan: [[HX - 3.46, -2.14]], rose: [[HX - 3.86, -1.62]] }, out1: { lily: [[HX - 3.8, -2.8], [HX - 3.55, -3.25]], ryan: [[HX - 3.8, -2.84], [HX - 3.6, -3.28]], rose: [[HX - 3.8, -2.88]] },
       /* where each goes as they leave: along the corridor to the right of his door, out of the doorway's sight from the room's
          corner (the shot that watches them go looks left through the opening). Each went 0.6 m back from where it had stood
          at the door, and in B Auntie Rose, last out, walked through Auntie Lily standing there (8 cm), as she had since the
@@ -167,7 +175,11 @@
       if (k === 'B') { talk('ly54B1', 'lily'); talk('rs54B3', 'rose'); }
       if (k === 'C') { talk('ly54C2', 'lily'); }
       if (k === 'D') { talk('zv54D5', 'ryan'); }
-      keys.push(keyAt(T.altar - 0.01, 'door', doorClose, [HX - 3.2, 1.35, -1.6], { fp: 56, fd: 46 }));
+      /* (v35.0: in B and C the lens began its way to where they will stand as soon as they had spoken, seven and ten seconds before the shot's end, and had the bare wall beside the door in the
+         picture, Ryan cut by its edge, for two seconds before anybody came in. It stays with them now: on Lily's face as she comes in past his eyes, then on Ryan, who waits behind her in the doorway, and in with him) */
+      const inAt = T[{ B: 'zv54B6', C: 'zv54C6' }[k]]; if (inAt != null) keys.push(keyAt(inAt + 1.2, 'door', doorClose, headOfN('lily', 0.02), { fp: 46, fd: 38 }), keyAt(inAt + 2.35, 'door', doorClose, headOfN('ryan', 0.02), { fp: 50, fd: 41 }), keyAt(inAt + 3.9, 'door', doorClose, headOfN('ryan', 0.02), { fp: 54, fd: 44 }));
+      const long = inAt == null || inAt + 5.4 < T.altar - 1; if (inAt != null && long) keys.push(keyAt(inAt + 5.4, 'door', doorClose, [HX - 3.23, 1.36, -1.6], { fp: 55, fd: 45 }));                 // (and on both, once he is there, where the shot is long enough)
+      keys.push(keyAt(T.altar - 0.01, 'door', doorClose, long ? [HX - 3.2, 1.35, -1.6] : headOfN('ryan', 0.02), { fp: 56, fd: 46 }));
       /* the altar: the bowl, the candle, the Buddha; a slow push in */
       const bowl = [HIS.altar.x + 0.2, HIS.altar.top + 0.08, HIS.altar.z - 0.03];
       keys.push(keyAt(T.altar, 'altar', [HX - 2.75, 1.42, 0.62], bowl, { cut: true, fp: 46, fd: 38 }));
@@ -228,39 +240,27 @@
     /* THROUGH THE DOORWAY (R65, 16 Dec 2026: "At the ending cutscene, back at the house, ryan clips through the wall when
        entering the house". Each walked a straight line from the corridor to his place in the room, and Ryan's (and Uncle
        Benny's, and Auntie Rose's) went through the wall beside the door, the opening x HX-4.2..-3.4. Now each comes to the
-       opening's front, inside its jambs (x HX-3.9..-3.7, z -2.95), through its middle (HX-3.8, -2.25), then to his place;
-       one after another, the nearest the door first, 0.8 s apart, at a walk (0.9 m/s on average); and out the same way) */
-    const DOORIN = [HX - 3.8, -2.25], doorOut = (x, z) => [Math.max(HX - 3.9, Math.min(HX - 3.7, x)), Math.max(z, -2.95)];
-    const pathIn = (n) => { const a = MORNAT.door[n], b = MORNAT.inside[n]; return [[a[0], a[1]], doorOut(a[0], a[1]), DOORIN, ...(MORNAT.via[n] || []), [b[0], b[1]]]; };
-    const pathOut = (n) => { const a = MORNAT.inside[n], q = MORNAT.door[n], e = MORNAT.out[n] || [q[0], q[1] - 0.6]; return [[a[0], a[1]], ...(MORNAT.via[n] || []).slice().reverse(), DOORIN, doorOut(e[0], -3), e]; };
-    const pathLen = (pts) => { let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return L; };
-    /* the order they go in: the nearest the opening first, so nobody walks through another still standing */
-    const doorOrder = (names) => names.slice().sort((x, y) => pathLen(pathIn(x).slice(0, 2)) - pathLen(pathIn(y).slice(0, 2)));
-    /* A PERSON WALKED BY A FILM'S CLOCK ALONG A PATH OF POINTS: eased at both ends over its whole length, heading the way it
-       goes through a 0.3 m chord (a corner is a turn, never a snap), the take's time read from the ground covered (walkF's
-       way), turned to `ryEnd` once there, standing at `ry0` before */
-    function walkPathF(P, pts, t0, t1, t, ryEnd, ry0) {
-      if (!P) return;
-      const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
-      const L = cum[cum.length - 1], k = smo(c01((t - t0) / Math.max(0.1, t1 - t0))), d = L * k;
-      const at = (dd) => { dd = Math.max(0, Math.min(L, dd)); let i = 1; while (i < pts.length - 1 && cum[i] < dd) i++;
-        const u = (dd - cum[i - 1]) / Math.max(1e-6, cum[i] - cum[i - 1]); return [lp(pts[i - 1][0], pts[i][0], u), lp(pts[i - 1][1], pts[i][1], u)]; };
-      const [x, z] = at(d), c0 = Math.max(0, Math.min(L - 0.3, d - 0.15)), q0 = at(c0), q1 = at(c0 + 0.3), hd = Math.atan2(q1[0] - q0[0], q1[1] - q0[1]);
-      const mv = t > t0 && t < t1 ? Math.min(1, 3 * Math.sin(Math.PI * c01((t - t0) / (t1 - t0)))) : 0;
-      let ry = hd;
-      if (t <= t0 && ry0 != null) ry = ry0;
-      else if (t >= t1 && ryEnd != null) ry = hd + angTo(hd, ryEnd) * smo(c01((t - t1) / 0.6));
-      else if (t < t0 + 0.4 && ry0 != null) ry = ry0 + angTo(ry0, hd) * smo(c01((t - t0) / 0.4));
-      const tk = P.takes54 && P.takes54.walk, rest = (P.takes54 && P.takes54.rest) || 'Idle_3', pace = (P.pace && tk && P.pace[tk]) || 1.2;
-      P.hidden = false; put(P, x, z, ry, 0); if (P.ready) P.group.visible = true;
-      if (P.acts && tk && P.acts[tk] && P.acts[rest] && mv > 0.001) pose(P, tk, d / pace, true, rest, 1 - mv, t % 4);
-      else if (P.acts && P.acts[rest]) pose(P, rest, t, true);
+       opening's front, inside its jambs, through its middle, then to his place; one after another, the nearest the door first, at
+       a walk; and out the same way) */
+    /* (v35.0, the motion check, 176 faults of the four mornings: each of them turned round half a circle in 0.4 to 0.6 s (up to 706 degrees a second), jumped by up to 15 cm where the standing take's
+       clock was changed as the walk began and as it ended, and went by each other at 0.32 to 0.38 m. The ways are journeys now (c_yfilm.js): the body comes round before it goes, the legs go as the
+       ground asks, and each waits for the one before to be through the door (DOOR_NEXT) and has room (0.45 m at the least, middle to middle, whoever stands or walks). As they leave, the lens finds them standing, and one after another they turn and go) */
+    const DOORIN = [HX - 3.8, -2.25], DOOR_V = 0.95, DOOR_ROOM = 0.45, DOOR_NEXT = 1.05, DOOR_FIRST = ['lily', 'ryan', 'rose', 'meiling', 'benny'], MWAYS = new WeakMap();
+    function morningWays(k, T) {
+      if (MWAYS.has(T)) return MWAYS.get(T);
+      const atDoor = END_AT_DOOR[k], names = DOOR_FIRST.filter(n => atDoor.includes(n)), comeIn = T[{ A: 'zv54A7', B: 'zv54B6', C: 'zv54C6', D: 'zv54D5' }[k]], later = T.later != null ? T.later : T.black;
+      /* "Come in" (the line that says it, or two seconds before the altar): the door group walks a step inside */
+      const tIn = comeIn != null ? comeIn + 1.2 : T.altar - 3;
+      const go = (n, j, a, way, b, turn, t0) => journey(n, { at: [a[0], a[1]], ry: a[2], from: t0, to: t0 + 11, off: atDoor.indexOf(n) * 0.4, beat: 0.15 + 0.5 * (j % 2),
+        acts: [{ t: t0, go: way.concat([[b[0], b[1]]]), v: Math.min(DOOR_V, 0.92 * GAIT54[n].w.pace), up: 0.6, down: 0.8, then: turn }] });
+      const W = { in: waysApart(names.map((n, j) => go(n, j, MORNAT.door[n], MORNAT.via[n], MORNAT.inside[n], MORNAT.inside[n][2], tIn + DOOR_NEXT * j)), DOOR_ROOM, tIn + 14, 'ending ' + k + ', coming in'),
+        out: k === 'D' ? null : waysApart(names.map((n, j) => go(n, j, MORNAT.leave[n], MORNAT.out0[n].concat([DOORIN], MORNAT.out1[n]), MORNAT.out[n], Math.PI / 2, later + 0.25 + 0.7 * j)), DOOR_ROOM, later + 12, 'ending ' + k + ', going') };
+      MWAYS.set(T, W); return W;
     }
-    const DOOR_GAP = 0.8, DOOR_V = 0.9;
     function morningFrame(k, T, t) {
       morningTorch(true);
       /* (the bowl is taken from his altar out to Ryan: build 78's pour had it still full on the altar behind him) */
-      if (things.mrnBowl) things.mrnBowl.visible = t < T.balcony - 0.05;
+      if (things.mrnBowl) things.mrnBowl.visible = t < T.balcony;       // (until the cut itself: a twentieth of a second before it, it was gone from the altar for the shot's last picture)
       MRN.flame.visible = true; MRN.flame.position.set(MRN.FLAME[0] + 0.0012 * Math.sin(t * 23.0), MRN.FLAME[1], MRN.FLAME[2]);
       MRN.flame.scale.set(0.02, 0.042 * (1 + 0.1 * Math.sin(t * 17.3) + 0.05 * Math.sin(t * 31.7)), 1);
       const atDoor = END_AT_DOOR[k], later = T.later != null ? T.later : T.black, onBalc = t >= T.balcony && t < later;
@@ -272,18 +272,12 @@
       if (things.hisDoorPivot) things.hisDoorPivot.rotation.y = -95 * DEG * doorOpen;
       if (things.hisDoorSolid) things.hisDoorSolid.position.y = doorOpen ? -5 : 1.05;
       if (things.balconySlide) things.balconySlide.position.x = t >= T.balcony - 0.2 ? -0.72 : 0;
-      /* "Come in" (the line that says it, or two seconds before the altar): the door group walks a step inside */
-      const comeIn = T[{ A: 'zv54A7', B: 'zv54B6', C: 'zv54C6', D: 'zv54D5' }[k]];
-      const tIn = comeIn != null ? comeIn + 1.2 : T.altar - 3;
-      const order = doorOrder(atDoor);
-      atDoor.forEach((n, i) => { const P = cast[n]; if (!P) return; const j = order.indexOf(n);
+      const W = morningWays(k, T);
+      atDoor.forEach((n, i) => { const P = cast[n]; if (!P) return;
         if (n === 'ryan' && onBalc) { const S = MORNAT.stool; standF(P, S[0], S[1], S[2], t, (ROLES.ryan.use && ROLES.ryan.use.sit) || 'Chair_Sit_Idle_M'); if (P.group) P.group.position.y = -0.05; return; }
         if (onBalc && MORNAT.watch[n]) { const q = MORNAT.watch[n]; standF(P, q[0], q[1], q[2], t + i * 0.3); return; }
-        if (t >= later && k !== 'D') { /* (later: they go out of the door, the first in the first out) */ const a = MORNAT.inside[n], po = pathOut(n), t0 = later + 0.6 + DOOR_GAP * j;
-          if (t < t0) standF(P, a[0], a[1], a[2], t + i * 0.4); else walkPathF(P, po, t0, t0 + Math.max(1.6, pathLen(po) / DOOR_V), t, Math.PI / 2, a[2]); return; }
-        const a = MORNAT.door[n], b = MORNAT.inside[n], pi = pathIn(n), t0 = tIn + DOOR_GAP * j;
-        if (t < t0) standF(P, a[0], a[1], a[2], t + i * 0.4);
-        else walkPathF(P, pi, t0, t0 + Math.max(1.6, pathLen(pi) / DOOR_V), t, b[2], a[2]); });
+        /* (later: they go out of the door, the first in the first out) */
+        journeyF(P, t >= later && W.out ? W.out[n] : W.in[n], t); });
       morningPour(k, T, t);
     }
     /* his crown: where the head bone is and the way its own up points (the doze take bows him), 0.17 m along it */

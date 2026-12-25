@@ -233,8 +233,10 @@
        the ground a second (pace), a cycle's length, the left heel's strike, the take's length. Pure walk to GAIT.v0, pure run from
        GAIT.v1, eased between (at his 2.55 m/s, a little under half the run: a cadence of two and a half steps a second)) */
     const GAIT = { v0: 1.4, v1: 4.0, up: 0.3, down: 0.4 };
-    const GW = (pace) => ({ pace, cyc: 1.0667, str: 0.2333, dur: 1.0667 }), GR = (pace) => ({ pace, cyc: 0.6667, str: 0.1667, dur: 0.6667 });
     const GW2 = (pace) => ({ pace, cyc: 1.0333, str: 0.2, dur: 1.0333 }), GR2 = (pace) => ({ pace, cyc: 0.6333, str: 0.1333, dur: 0.6333 });
+    /* (v35.0: GW and GR are the seven bodies whose walk and run held their first frame twice (c_cast.js LOOPS54): the paces below were read with that frame in them, a cycle of 32 and 20 frames.
+       It is 31 and 19 now, over the same ground, so a second of it covers that much more) */
+    const GW = (pace) => GW2(pace * 32 / 31), GR = (pace) => GR2(pace * 20 / 19);
     const GAIT54 = { ryan: { w: GW(1.1974), r: GR(4.3428) }, jason: { w: GW(1.1197), r: GR(4.1573) }, benny: { w: GW(1.0597), r: GR(4.065) },
                      rose: { w: GW(0.9864), r: GR(3.784) }, meiling: { w: GW(1.0343), r: GR(3.9892) }, lily: { w: GW(0.9494), r: GR(3.3499) },
                      desmond: { w: GW(1.1883), r: GR(4.4678) }, ravi: { w: GW2(1.2413), r: GR2(4.4945) }, mala: { w: GW2(1.131), r: GR2(3.5673) } };
