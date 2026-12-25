@@ -1,7 +1,8 @@
 {
- "id": "24234629-DESKB",
+ "id": "25000250-DESKB",
  "by": "DESK-B",
- "commit": "57002480b1b31f20b79cc45eeb0e92f5534314ff",
+ "commit": "f7815549208b2bb1fda5fd3ae12e3de320fc9897",
+ "rank": 1,
  "jobs": [
   {
    "name": "fixture",
@@ -22,11 +23,23 @@
    "want": "build browser"
   },
   {
+   "name": "sound",
+   "run": "node runtests.mjs sound",
+   "mins": 40,
+   "want": "build browser"
+  },
+  {
    "name": "step",
    "run": "NODE_OPTIONS=$NODRAW node runtests.mjs step",
    "mins": 40,
    "want": "build browser"
+  },
+  {
+   "name": "cine",
+   "run": "node runtests.mjs cine",
+   "mins": 40,
+   "want": "build browser"
   }
  ],
- "patch": "24234629-DESKB.patch"
+ "patch": "25000250-DESKB.patch"
 }
