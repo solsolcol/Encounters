@@ -1,118 +1,118 @@
 {
- "id": "25073546-PLANA",
+ "id": "25075122-PLANA",
  "by": "PLAN-A",
- "commit": "ecc927ef8f358d757f920f013091307ced0e670f",
+ "commit": "749cad2c32b03f0afed5c5c442390ad58df98e32",
  "rank": 2.0,
  "stay": 1,
  "jobs": [
   {
-   "name": "p8 ch5 phone",
+   "name": "p10 ch5 phone",
    "run": "FRAME=phone PLAIN=1 CH=ch5 node tools/filmcheck/filmcheck.mjs; mkdir -p $FARM_OUT; for f in tools/filmcheck/ch5/last*.json; do cp $f $FARM_OUT/ch5-phone-$(basename $f); done; true",
    "mins": 30,
    "want": "build browser"
   },
   {
-   "name": "p8 ch5 desk",
+   "name": "p10 ch5 desk",
    "run": "PLAIN=1 CH=ch5 node tools/filmcheck/filmcheck.mjs; mkdir -p $FARM_OUT; for f in tools/filmcheck/ch5/last*.json; do cp $f $FARM_OUT/ch5-desk-$(basename $f); done; true",
    "mins": 30,
    "want": "build browser"
   },
   {
-   "name": "p8 ch3 phone",
+   "name": "p10 ch3 phone",
    "run": "FRAME=phone PLAIN=1 CH=ch3 node tools/filmcheck/filmcheck.mjs; mkdir -p $FARM_OUT; for f in tools/filmcheck/ch3/last*.json; do cp $f $FARM_OUT/ch3-phone-$(basename $f); done; true",
    "mins": 30,
    "want": "build browser"
   },
   {
-   "name": "p8 ch3 desk",
+   "name": "p10 ch3 desk",
    "run": "PLAIN=1 CH=ch3 node tools/filmcheck/filmcheck.mjs; mkdir -p $FARM_OUT; for f in tools/filmcheck/ch3/last*.json; do cp $f $FARM_OUT/ch3-desk-$(basename $f); done; true",
    "mins": 30,
    "want": "build browser"
   },
   {
-   "name": "p8 ch2 phone",
-   "run": "FRAME=phone PLAIN=1 CH=ch2 node tools/filmcheck/filmcheck.mjs; mkdir -p $FARM_OUT; for f in tools/filmcheck/ch2/last*.json; do cp $f $FARM_OUT/ch2-phone-$(basename $f); done; true",
-   "mins": 30,
-   "want": "build browser"
-  },
-  {
-   "name": "p8 ch2 desk",
-   "run": "PLAIN=1 CH=ch2 node tools/filmcheck/filmcheck.mjs; mkdir -p $FARM_OUT; for f in tools/filmcheck/ch2/last*.json; do cp $f $FARM_OUT/ch2-desk-$(basename $f); done; true",
-   "mins": 30,
-   "want": "build browser"
-  },
-  {
-   "name": "p8 e3c3 phone",
+   "name": "p10 e3c3 phone",
    "run": "FRAME=phone PLAIN=1 CH=e3c3 node tools/filmcheck/filmcheck.mjs; mkdir -p $FARM_OUT; for f in tools/filmcheck/e3c3/last*.json; do cp $f $FARM_OUT/e3c3-phone-$(basename $f); done; true",
    "mins": 30,
    "want": "build browser"
   },
   {
-   "name": "p8 e3c3 desk",
+   "name": "p10 e3c3 desk",
    "run": "PLAIN=1 CH=e3c3 node tools/filmcheck/filmcheck.mjs; mkdir -p $FARM_OUT; for f in tools/filmcheck/e3c3/last*.json; do cp $f $FARM_OUT/e3c3-desk-$(basename $f); done; true",
    "mins": 30,
    "want": "build browser"
   },
   {
-   "name": "p8 e3c4 phone",
+   "name": "p10 e3c4 phone",
    "run": "FRAME=phone PLAIN=1 CH=e3c4 node tools/filmcheck/filmcheck.mjs; mkdir -p $FARM_OUT; for f in tools/filmcheck/e3c4/last*.json; do cp $f $FARM_OUT/e3c4-phone-$(basename $f); done; true",
    "mins": 30,
    "want": "build browser"
   },
   {
-   "name": "p8 e3c4 desk",
+   "name": "p10 e3c4 desk",
    "run": "PLAIN=1 CH=e3c4 node tools/filmcheck/filmcheck.mjs; mkdir -p $FARM_OUT; for f in tools/filmcheck/e3c4/last*.json; do cp $f $FARM_OUT/e3c4-desk-$(basename $f); done; true",
    "mins": 30,
    "want": "build browser"
   },
   {
-   "name": "p8 e2c2 phone",
+   "name": "p10 e2c2 phone",
    "run": "FRAME=phone PLAIN=1 CH=e2c2 node tools/filmcheck/filmcheck.mjs; mkdir -p $FARM_OUT; for f in tools/filmcheck/e2c2/last*.json; do cp $f $FARM_OUT/e2c2-phone-$(basename $f); done; true",
    "mins": 30,
    "want": "build browser"
   },
   {
-   "name": "p8 e2c2 desk",
+   "name": "p10 e2c2 desk",
    "run": "PLAIN=1 CH=e2c2 node tools/filmcheck/filmcheck.mjs; mkdir -p $FARM_OUT; for f in tools/filmcheck/e2c2/last*.json; do cp $f $FARM_OUT/e2c2-desk-$(basename $f); done; true",
    "mins": 30,
    "want": "build browser"
   },
   {
-   "name": "p8 e2c5 phone",
+   "name": "p10 e2c5 phone",
    "run": "FRAME=phone PLAIN=1 CH=e2c5 node tools/filmcheck/filmcheck.mjs; mkdir -p $FARM_OUT; for f in tools/filmcheck/e2c5/last*.json; do cp $f $FARM_OUT/e2c5-phone-$(basename $f); done; true",
    "mins": 30,
    "want": "build browser"
   },
   {
-   "name": "p8 e2c5 desk",
+   "name": "p10 e2c5 desk",
    "run": "PLAIN=1 CH=e2c5 node tools/filmcheck/filmcheck.mjs; mkdir -p $FARM_OUT; for f in tools/filmcheck/e2c5/last*.json; do cp $f $FARM_OUT/e2c5-desk-$(basename $f); done; true",
    "mins": 30,
    "want": "build browser"
   },
   {
-   "name": "p8 e5c3 phone",
+   "name": "p10 ch2 phone",
+   "run": "FRAME=phone PLAIN=1 CH=ch2 node tools/filmcheck/filmcheck.mjs; mkdir -p $FARM_OUT; for f in tools/filmcheck/ch2/last*.json; do cp $f $FARM_OUT/ch2-phone-$(basename $f); done; true",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "p10 ch2 desk",
+   "run": "PLAIN=1 CH=ch2 node tools/filmcheck/filmcheck.mjs; mkdir -p $FARM_OUT; for f in tools/filmcheck/ch2/last*.json; do cp $f $FARM_OUT/ch2-desk-$(basename $f); done; true",
+   "mins": 30,
+   "want": "build browser"
+  },
+  {
+   "name": "p10 e5c3 phone",
    "run": "FRAME=phone PLAIN=1 CH=e5c3 node tools/filmcheck/filmcheck.mjs; mkdir -p $FARM_OUT; for f in tools/filmcheck/e5c3/last*.json; do cp $f $FARM_OUT/e5c3-phone-$(basename $f); done; true",
    "mins": 30,
    "want": "build browser"
   },
   {
-   "name": "p8 e5c3 desk",
+   "name": "p10 e5c3 desk",
    "run": "PLAIN=1 CH=e5c3 node tools/filmcheck/filmcheck.mjs; mkdir -p $FARM_OUT; for f in tools/filmcheck/e5c3/last*.json; do cp $f $FARM_OUT/e5c3-desk-$(basename $f); done; true",
    "mins": 30,
    "want": "build browser"
   },
   {
-   "name": "p8 e5c4 phone",
+   "name": "p10 e5c4 phone",
    "run": "FRAME=phone PLAIN=1 CH=e5c4 node tools/filmcheck/filmcheck.mjs; mkdir -p $FARM_OUT; for f in tools/filmcheck/e5c4/last*.json; do cp $f $FARM_OUT/e5c4-phone-$(basename $f); done; true",
    "mins": 30,
    "want": "build browser"
   },
   {
-   "name": "p8 e5c4 desk",
+   "name": "p10 e5c4 desk",
    "run": "PLAIN=1 CH=e5c4 node tools/filmcheck/filmcheck.mjs; mkdir -p $FARM_OUT; for f in tools/filmcheck/e5c4/last*.json; do cp $f $FARM_OUT/e5c4-desk-$(basename $f); done; true",
    "mins": 30,
    "want": "build browser"
   }
  ],
- "patch": "25073546-PLANA.patch"
+ "patch": "25075122-PLANA.patch"
 }
